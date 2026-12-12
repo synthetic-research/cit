@@ -1,7 +1,7 @@
 # Computed checks
 
-These scripts compute both sides of the staging theorem of *The
-compositional structure of execution in transcendental syntax*,
+These scripts compute both sides of the staging theorem of *A Theory of
+Compositional Interaction I: Staging, Symmetry and Information Loss*,
 (X_A + W)_B ~ (X + W)_{A u B} for W free of A, and of some of its
 consequences, on small ground programmes with groups, by enumeration. The
 last subsection of Appendix C of the paper, "The computed check of the
