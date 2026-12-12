@@ -1,7 +1,7 @@
 # Computed checks
 
-These scripts accompany *The Logical Semantics of Execution in
-Transcendental Syntax*. They compute both sides of identities on examples
+These scripts accompany *A Theory of Compositional Interaction III:
+Types, Proofs and Exponentials*. They compute both sides of identities on examples
 and random series, exactly, with rational coefficients. Appendix B of the
 paper describes the two checks it uses, C9 and C10. The scripts need
 Python 3 and its standard library only.
@@ -28,8 +28,8 @@ values at z = 1.
 
 `checks.py` also holds the checks C0 to C8. C0 tests the shared code
 against brute force and a second unification algorithm; C1 to C8 test
-identities of the companion paper *Algebraic Execution in Transcendental
-Syntax*. This paper does not use them, and this file does not describe
+identities of the companion paper *A Theory of Compositional
+Interaction II: The Algebra of Execution*. This paper does not use them, and this file does not describe
 them further.
 
 ## Files

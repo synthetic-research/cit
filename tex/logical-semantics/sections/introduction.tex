@@ -2,109 +2,183 @@
 \section{Introduction}\label{sec:intro}
 % ===========================================================================
 
-\subsection{The logical problem}
+\subsection{The problem}
 
-Girard's transcendental syntax rebuilds logic from a model of computation
-whose programmes consist of clauses, lists of first-order literals
-\cite{Girard2017TS1, Girard2016TS2}, made precise by Eng and Seiller as
-stellar resolution \cite{EngSeiller2020,EngSeiller2022,Eng2023}. A series
-of clauses is executed by linking literals with the same symbol and
-opposite signs,
-solving the equations between their arguments by unification, and keeping
-what is left. For instance,
+What are types and proofs when they are read through execution? In the
+geometry of interaction and in Girard's transcendental syntax
+\cite{Girard2017TS1, Girard2016TS2}, logic is built from execution.
+Programmes interact by execution, two programmes are orthogonal when their
+execution passes a test, a type is a set of programmes equal to its
+biorthogonal, and the connectives of linear logic act on types. The
+question is adequacy: does the type of a formula contain exactly the
+programmes of its proofs? This paper answers it for multiplicative linear
+logic, for one model of execution and three ways of building types, and it
+builds an exponential.
+
+Here a programme is a family of clauses, lists of first-order literals and
+terms, as in stellar resolution, the form that Eng and Seiller give to
+transcendental syntax \cite{EngSeiller2020, EngSeiller2022, Eng2023}, and
+it presents a series of clauses. A series is executed on a set of symbols by linking literals with the same
+symbol and opposite signs, solving the equations between their arguments by
+unification, and keeping what is left. For instance,
 \[
   [\sy c^+(x), \sy d(x)] \quad\text{and}\quad [\sy c^-(\sy a)]
   \quad\text{execute on } \sy c \text{ to} \quad [\sy d(\sy a)]:
 \]
 the two literals on $\sy c$ are linked, the equation $x \eqd \sy a$ is
-solved, and the plain term $\sy d(x)$ remains, instantiated. Types are meant
-to emerge from this interaction. Two series are orthogonal when their
-execution passes a test, a type is a set of series equal to its
-biorthogonal, and the connectives of linear logic act on types. The logical
-question is adequacy: does the type of a formula contain exactly the series
-of its proofs?
+solved, and the plain term $\sy d(x)$ remains, instantiated. We execute
+under \emph{closure}: an interaction is accepted only when it is connected
+and solvable and links every literal on the executed symbols. Each
+accepted interaction is weighted by the inverse of the order of its
+automorphism group, as in \compII.
 
-We ask it of execution as the companion paper \compII{} defines it.
-Execution on a set of symbols keeps the connected, solvable interactions
-that link every literal on these symbols, and weights each with the inverse
-of the order of its automorphism group. The companion paper \compI{} studies
-what execution in stages keeps, and \compII{} the algebra of execution. This
-paper studies the logic that execution supports.
+\paragraph{The series.}
+This paper is the third of three under the common title \emph{A Theory of
+Compositional Interaction}. The series asks one question: when does the
+execution of interacting programmes compose? Our calculus extends stellar
+resolution, the model of execution of Girard's transcendental syntax in the
+form given by Eng and Seiller, but the question applies to interaction
+theories in general, such as the geometry of interaction, interaction nets,
+ludics and proof nets. One language serves throughout. For a fixed set of
+obligations, executing on a set of symbols is a polynomial functor on
+groupoids of programmes: its shapes are the accepted interactions, its
+leaves are their instances, and its output is the residual. Four problems
+organise the series: representation, what execution is as a functor;
+composition, when executing in stages agrees with executing at once;
+observation, what a context can see of an execution; and logic, what types
+and proofs are when they are read through execution. The papers move from
+structure to quantity to meaning. Paper~I \compI{} treats structure:
+staging, symmetry, and the information that execution loses. Paper~II
+\compII{} treats quantity: the weighted algebra of execution and the exact
+conditions under which it composes. Paper~III treats meaning: types, proofs
+and exponentials. Each theorem states its own domain, and the question of
+the series is wider than what these three papers prove.
 
-\subsection{Three constructions}
-
-At $z = 1$, with weights in $[0, \infty]$, interfaces of signed symbols and
-the series between them form a compact closed category $\Prog$, composed by
-execution, and executing a series is taking its trace
-(Section~\ref{sec:interfaces}). The tests of transcendental syntax are
-conditions on one number, the measurement (Section~\ref{sec:tests}), and
-they are focussed orthogonalities in Hyland and Schalk's sense
-(Section~\ref{sec:orthogonality}). Hyland and Schalk's framework of
-orthogonality categories offers several ways to build types over $\Prog$.
-We use three, each a $*$-autonomous category
-(Section~\ref{sec:types}): \emph{tight} types, whose points and tests are
-each the polar of the other; \emph{slack} types, whose points and tests need
-only be orthogonal; and slack types with \emph{closed sides}, whose points
-and tests are each closed under biorthogonality. They answer one question,
-which series are the points of a formula in every interpretation of its
-atoms, and they differ in what they close. Section~\ref{sec:proofs}
-compares what each recovers of the proofs of multiplicative linear logic.
+In this paper the obligations are those of closure: every literal on the
+executed symbols. That execution is a polynomial functor is proved in
+\compI; we use execution only through the definitions and the results of
+\compII{} that Subsection~\ref{sec:calculus} restates.
 
 \subsection{Results}
 
-\begin{enumerate}
-\item \emph{Interfaces and wires.} $\Prog$ is compact closed
-  (Theorem~\ref{thm:prog}), its part with positive interfaces is traced,
-  executing a series is its trace, and $\Prog$ is $\mathrm{Int}$ of that
-  part (Proposition~\ref{prop:trace}). Its identities are wires because
-  execution links every literal on the interface. Under Eng and Seiller's
-  saturation, which we call structural maximality, inserting a wire can
-  turn two classes into none, so no category with these wires as identities
-  determines the number of classes (Proposition~\ref{prop:wires}).
-\item \emph{Measurement.} The tests of finiteness and of uniqueness are
-  conditions on the augmentation of one execution
-  (Proposition~\ref{prop:tests}), and they survive execution in stages
-  (Corollary~\ref{cor:tests-staging}). The values of the measurement on
-  finite series are described, and the tests are decidable on them
-  (Proposition~\ref{prop:values} and Corollary~\ref{cor:decide}).
-\item \emph{Types.} For every focus, the tight construction gives a
-  $*$-autonomous category of types (Theorem~\ref{thm:types}); for
-  finiteness it satisfies the mix rule, for uniqueness it has no map $\bot
-  \to 1$, and for these foci and the focus of the geometry of interaction
-  it is not compact closed (Proposition~\ref{prop:units}).
-  Slack types with closed sides form a $*$-autonomous category too
-  (Theorem~\ref{thm:closed-sides}).
-\item \emph{Linkings.} For finiteness, for the geometry of interaction and
-  for a focus that sees only sets of clauses, the series of a linking of a
-  formula is a point of the formula in every interpretation of its atoms by
-  types exactly when the linking is a net with the mix rule
-  (Theorem~\ref{thm:linkings}). For every focus contained in uniqueness this
-  fails, and for many foci some such series come from no linking
-  (Propositions~\ref{prop:tight-proofs} and~\ref{prop:other-foci}).
-\item \emph{Slack types and closed sides.} For every focus that contains
-  the empty configuration, the series that are points of a formula in every
-  interpretation by slack types are exactly the series of its proof nets
-  (Theorem~\ref{thm:slack-proofs}). For the focus of the empty
-  configuration alone, the same holds with closed sides
-  (Theorem~\ref{thm:closed-proofs}).
-\item \emph{Finite tests.} For uniqueness, at most $3n + 9$ tests and the
-  switching tests single out the series of the proof nets of a sequent with
-  $n$ atoms and $n$ duals among the series on its interface without plain
-  terms (Proposition~\ref{prop:finite-tests}), and types characterise the proofs
-  of the sequents $X_1^\perp, \dots, X_n^\perp, Y_1 \otimes \dots \otimes
-  Y_m$ among the series without plain terms
-  (Proposition~\ref{prop:tensors-of-atoms}).
-\item \emph{Exponentials.} $\Prog$ and its types have no finite products
-  (Proposition~\ref{prop:no-products}). Once idempotents are split, packing
-  the outputs of each clause into one literal gives a linear exponential
-  comonad (Theorem~\ref{thm:exponential}), which lifts to the types for
-  every focus (Theorem~\ref{thm:exponential-types}).
-\item \emph{The sources.} Several of Eng and Seiller's typing statements
-  fail as printed (Appendix~\ref{app:typing}): their completeness theorem
-  for multiplicative linear logic with the mix rule, the lemma on which its
-  proof rests, two lemmas on behaviours, and, for one basis of
-  interpretation, their soundness theorem.
-\end{enumerate}
+\paragraph{Composition.}
+Under closure, execution composes series along interfaces. At $z = 1$,
+with weights in $[0, \infty]$, the interfaces, finite sets of symbols with
+one sign each, and the series between them form a compact closed category
+$\Prog$, composed by executing the interface that two series share
+(Theorem~\ref{thm:prog}). Its part with positive interfaces is traced,
+executing a series is taking its trace, and $\Prog$ is $\mathrm{Int}$ of
+that part (Proposition~\ref{prop:trace}). The identities of $\Prog$ are
+wires, and they are identities because closure obliges every literal on an
+interface to be linked. Under Eng and Seiller's saturation, which we call
+structural maximality, the obligations of a programme depend on the whole
+programme, and inserting a wire can turn two classes of execution into
+none; so no category with these wires as identities determines the number
+of classes (Proposition~\ref{prop:wires}).
+
+\paragraph{Types.}
+The tests of finiteness and of uniqueness are conditions on one number,
+the measurement, which is the augmentation of one execution
+(Proposition~\ref{prop:tests}). They survive execution in stages
+(Corollary~\ref{cor:tests-staging}), the values of the measurement on
+finite series are described, and the tests are decidable on them
+(Proposition~\ref{prop:values} and Corollary~\ref{cor:decide}). As
+conditions on the scalars of $\Prog$, the tests are focussed
+orthogonalities in Hyland and Schalk's sense
+(Section~\ref{sec:orthogonality}), and their framework builds types over
+$\Prog$. We use three constructions, each a $*$-autonomous category whose
+forgetful functor to $\Prog$ preserves the structure: \emph{tight} types,
+whose points and tests are each the polar of the other
+(Theorem~\ref{thm:types}); \emph{slack} types, whose points and tests need
+only be orthogonal; and slack types with \emph{closed sides}, whose points
+and tests are each closed under biorthogonality
+(Theorem~\ref{thm:closed-sides}). For finiteness the tight types satisfy
+the mix rule, for uniqueness they have no map $\bot \to 1$, and for these
+foci and the focus of the geometry of interaction they are not compact
+closed (Proposition~\ref{prop:units}).
+
+\paragraph{Proofs.}
+The three constructions answer the question of adequacy through one
+notion: a series is a \emph{uniform point} of a formula when it is a point
+of the formula in every interpretation of its atoms. With slack types, the
+uniform points of a formula are exactly the series of its proof nets, for
+every focus that contains the empty configuration
+(Theorem~\ref{thm:slack-proofs}); with closed sides, the same holds for the
+focus of the empty configuration alone (Theorem~\ref{thm:closed-proofs}).
+With tight types the answer depends on the focus. For finiteness, for the
+geometry of interaction and for a focus that sees only sets of clauses, the series of a linking is
+a uniform point exactly when the linking is a net with the mix rule
+(Theorem~\ref{thm:linkings}). Beyond linkings, tight types have uniform
+points that are not the series of proof nets: the wire of $X^\perp \parr
+X$ plus the clause $[\,]$, for finiteness and for the geometry of
+interaction; every series on the interface of some formula, for every
+focus contained in uniqueness; and such points for three classes of foci
+(Propositions~\ref{prop:tight-proofs} and~\ref{prop:other-foci}). For
+uniqueness, finitely many tests still single out proofs: at most $3n + 9$
+tests and the switching tests single out the series of the proof nets of a
+sequent with $n$ atoms and $n$ duals among the series on its interface
+without plain terms (Proposition~\ref{prop:finite-tests}), and tight types
+characterise the proofs of the sequents $X_1^\perp, \dots, X_n^\perp, Y_1
+\otimes \dots \otimes Y_m$ among the series without plain terms
+(Proposition~\ref{prop:tensors-of-atoms}).
+
+\paragraph{Exponentials.}
+$\Prog$ has no finite products, nor have its tight types for finiteness,
+uniqueness and the geometry of interaction, even after idempotents are
+split (Proposition~\ref{prop:no-products}). The series with one output
+literal in each clause form a cartesian subcategory of $\Prog$, whose
+inclusion has no right adjoint (Theorem~\ref{thm:no-adjoint}). Once
+idempotents are split, it has one, which packs the output literals of each
+clause into one literal, and the comonad of this adjunction is a linear
+exponential comonad (Theorem~\ref{thm:exponential}). It lifts to the tight
+types for every focus (Theorem~\ref{thm:exponential-types}). It does not
+restrict to $\Prog$, and neither $\Prog$ nor the category obtained by
+splitting its idempotents has a linear exponential comonad $!$ with $!I
+\iso I$ (Proposition~\ref{prop:unit-exponential}).
+
+\paragraph{The sources.}
+Several of Eng and Seiller's typing statements fail as printed
+(Appendix~\ref{app:typing}): their completeness theorem for multiplicative
+linear logic with the mix rule, the lemma on which its proof rests, two
+lemmas on behaviours, and, for one basis of interpretation, their soundness
+theorem.
+
+\subsection{Classical, adapted and new}
+
+The frameworks are classical: Hyland and Schalk's orthogonality categories
+\cite{HylandSchalk2003}, Joyal, Street and Verity's traced monoidal
+categories and their construction $\mathrm{Int}$
+\cite{JoyalStreetVerity1996}, and the switchings of Danos and Regnier's
+correctness criterion \cite{DanosRegnier1989}.
+
+Several results adapt these frameworks to execution; the work lies in the
+translation and in checking hypotheses. The tight types are Hyland and
+Schalk's tight orthogonality category for a focussed orthogonality, and
+their $*$-autonomy is Hyland and Schalk's Proposition~5.11; the slack
+types are their slack orthogonality category; and the exponential types
+are their Proposition~5.13 for focussed orthogonalities, with one of its
+conditions read as Section~\ref{sec:exponentials} explains. Slack types with
+closed sides extend their slack category: we keep the slack types whose
+points and tests are closed, and give them a tensor product that keeps
+both closed. That $\Prog$ is $\mathrm{Int}$ of its traced positive part
+applies Joyal, Street and Verity's construction. Reading orthogonality as
+a condition on one measurement of an interaction is the approach of
+Seiller's interaction graphs, where orthogonality asks the measurement to be
+neither $0$ nor $\infty$ \cite{Seiller2012IGM}; here the measurement is the
+augmentation of one execution, and finiteness and uniqueness ask it to be
+finite and to be $1$. We prove the compact closed structure of $\Prog$
+directly; whether it follows from Fong's theory of decorated corelations
+\cite{Fong2018DecoratedCorelations} is not settled.
+
+New, to our knowledge, are the characterisations of proofs and the
+obstructions. The characterisations are those by uniform points, of mix
+nets among linkings with tight types and of proof nets with slack types
+and with closed sides, and, for uniqueness, those by finite tests and on
+tensors of atoms; their nearest relatives are the full completeness
+theorems that Remark~\ref{rem:slack} compares. The obstructions are the
+wires under structural maximality, the uniform points of tight types that
+are not proofs, the absence of finite products, and the counterexamples to
+Eng and Seiller's typing statements.
 
 \subsection{Status and plan}
 
