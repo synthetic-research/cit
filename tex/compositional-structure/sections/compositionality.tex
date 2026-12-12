@@ -651,7 +651,10 @@ The representation invariant enters the proof only through
 Corollary~\ref{cor:survivors}: survivors are complementary neither to each
 other nor to an obligation. Executions relative to a fixed set of
 obligations, $\Int_{A,O}$ with $O$ not containing the labels, need not
-compose. Take the clause $K := [\sy c^+, \sy c^-]$, labelled by itself, and
+compose.
+
+\begin{example}[Fixed obligations]\label{ex:fixed-obligations}
+Take the clause $K := [\sy c^+, \sy c^-]$, labelled by itself, and
 $O := \emptyset$, so that nothing is required, and count the classes with one
 instance of $K$ in all. Executed once on $\sy c$ relative to $\emptyset$,
 there are two: $K$ alone, with residual $[\sy c^+, \sy c^-]$, and $K$ with
@@ -662,7 +665,10 @@ both stages; and $K$ alone in the first stage, with the loop formed in the
 second. The first and the third expand to the same interaction. With the
 obligations of a programme, $\{\sy c^+, \sy c^-\}$, both literals are
 required, every class is a cycle with residual $[\,]$, and no loop can be
-formed in the second stage.
+formed in the second stage. Theorem~\ref{thm:exactness} shows that this is
+the only way in which staging fails for a fixed set of obligations: a second
+stage that links two survivors of the first.
+\end{example}
 
 \subsection{The laws of composition}\label{sec:consequences}
 
