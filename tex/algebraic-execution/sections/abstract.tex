@@ -6,8 +6,9 @@ model of execution of Girard's transcendental syntax, in which clauses of
 first-order literals are executed by joining literals of opposite signs and
 unifying their arguments, and a set of obligations decides which literals
 must be joined. Under closure, staging holds on the sets of residuals but
-fails on their counts. It holds once each interaction is counted with its
-weight divided by the order of its automorphism group. The weighted image
+fails on their counts when the residuals of a first stage are fed back as
+plain clauses. It holds once each interaction is counted with its weight
+divided by the order of its automorphism group. The weighted image
 $\mu(X)$ of a programme $X$ is a series in an algebra of labelled
 configurations, and execution on a set of symbols $B$ acts on it by
 $S \mapsto S_B = \log \cp_{B,R} \, e^{\D_B} e^S$, where the contraction

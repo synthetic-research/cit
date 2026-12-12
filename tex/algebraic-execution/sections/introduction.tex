@@ -36,8 +36,11 @@ Two laws govern composition. \emph{Staging} says that executing on $A$ and
 then on $B$ is executing on $A \cup B$ at once; the \emph{module law} says
 that a part of the programme with nothing on the executed symbols passes
 through an execution unchanged. Under closure, staging holds on the sets of
-residuals but not on their counts, which record how many interactions
-produce each residual~\PaperI. The smallest witness uses the clauses
+residuals~\PaperI. It fails on their counts, which record how many
+interactions produce each residual, when the residuals of a first stage are
+fed back as plain clauses, without their symmetries; with the symmetries
+kept, counts stage too, by the staging theorem of~\PaperI. The smallest
+witness uses the clauses
 \[
   [\sy b^+, \sy b^-, \sy e^+], \qquad [\sy e^-, \sy a], \qquad
   [\sy e^-, \sy d].
@@ -45,10 +48,10 @@ produce each residual~\PaperI. The smallest witness uses the clauses
 On $\{\sy b, \sy e\}$, the residual $[\sy a, \sy d]$ comes from one
 interaction: two copies of the first clause joined in a cycle on $\sy b$,
 one capped by $\sy a$ and the other by $\sy d$ on $\sy e$. Executing on
-$\sy b$ first cuts the cycle into a clause $[\sy e^+, \sy e^+]$, and its two
-places can then be capped in two ways: two interactions, where there was
-one. The rotation of the cycle, which exchanges its two copies, was counted
-once and is now counted twice.
+$\sy b$ first cuts the cycle into a clause $[\sy e^+, \sy e^+]$. Fed back
+as a plain clause, its two places can then be capped in two ways: two
+interactions, where there was one. The rotation of the cycle, which
+exchanges its two copies, was counted once and is now counted twice.
 
 Counted with the right weights, the two sides agree. Count each interaction
 $\Gamma$ with its \emph{groupoid weight}, its weight divided by the order of
