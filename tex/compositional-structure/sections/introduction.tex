@@ -2,43 +2,68 @@
 \section{Introduction}\label{sec:intro}
 % ===========================================================================
 
-Girard's transcendental syntax proposes that logic should emerge from the
-interaction of computational objects rather than be supplied in advance
-\cite{Girard2017TS1,Girard2016TS2}. Stellar resolution, the calculus that Eng
-and Seiller extracted from it \cite{EngSeiller2020,EngSeiller2022,Eng2023}, is
-the source calculus of this paper. In our words, it executes a \emph{plain
-programme}, a family of \emph{clauses}, by linking complementary literals of
-instances of its clauses, and keeps the \emph{plain residuals} of the
-solvable interactions that are complete in a sense the sources call
+When does the execution of interacting programmes compose? Execution can be
+staged: part of a programme, or some of its symbols, is executed first, and
+the result is executed again with the rest. \emph{Staging} should give what
+executing at once gives, and no context should be able to tell the two
+apart. We ask this of stellar resolution, the calculus that Eng and Seiller
+extracted from Girard's transcendental syntax, in two papers, ES2020 and
+ES2022 \cite{EngSeiller2020,EngSeiller2022}, and in Eng's thesis
+\cite{Eng2023}. Transcendental syntax proposes that logic should emerge
+from the interaction of computational objects rather than be supplied in
+advance \cite{Girard2017TS1,Girard2016TS2}, and there the question carries
+the logic. Types arise from testing: ``Generalising the correctness
+criterion of proof-nets actually gives rise to a notion of type (or
+formula)'' \cite[p.~44]{EngSeiller2022}. For such types to form a logic,
+composition must behave well. Girard puts it as a requirement: ``the
+associativity of composition requires a Church-Rosser property, which
+belongs in the performative block'' \cite[p.~4]{Girard2017TS1}. ES2022 says
+what rests on it: ``The associativity of execution (Theorem 5.20) is
+essential for the associativity of the composition and the property of
+adjunction (Corollary 5.22) ensures a monoidal closure''
+\cite[p.~58]{EngSeiller2022}.
+
+The sources state a partial pre-execution lemma, a confluence theorem,
+associativity, the trefoil property and an adjunction, under premises that
+restrict the variables or the items that the parts of a programme share;
+Eng's thesis states confluence without a premise. They also know that some
+restriction is needed: ES2022 shows ``that associativity fails when
+execution is treated as a binary operator on constellations''
+\cite[p.~50]{EngSeiller2022}. We show that the printed premises do not
+suffice, and we ask what staging must keep in order to compose. The answer
+is: what execution reads. In our words, stellar resolution executes a
+\emph{plain programme}, a family of \emph{clauses}, by linking complementary
+literals of instances of its clauses, and keeps the \emph{plain residuals}
+of the solvable interactions that are complete in a sense the sources call
 saturation. We translate the sources' words once, here: their
 constellations, stars and rays are our plain programmes, clauses and items,
 their colours our signed symbols, their selections of colours our sets of
 symbols, their diagrams our interactions, their correct diagrams our
 solvable ones, their actualisations our plain residuals, and ES2022's
 saturation is our structural maximality (Definition~\ref{def:completion});
-Appendix~\ref{app:correspondence} states the correspondence. Types then
-arise from testing: ``Generalising the correctness criterion of proof-nets
-actually gives rise to a notion of type (or formula)''
-\cite[p.~44]{EngSeiller2022}. For such types to form a logic, composition
-must behave well. Girard puts it as a requirement: ``the associativity of
-composition requires a Church-Rosser property, which belongs in the
-performative block'' \cite[p.~4]{Girard2017TS1}. ES2022 says what rests on
-it: ``The associativity of execution (Theorem 5.20) is essential for the
-associativity of the composition and the property of adjunction (Corollary
-5.22) ensures a monoidal closure'' \cite[p.~58]{EngSeiller2022}. Execution
-must therefore support compositional reasoning: executing part of a programme
-first must not change what the rest can observe.
+Appendix~\ref{app:correspondence} states the correspondence.
 
-The sources state a partial pre-execution lemma, a confluence theorem,
-associativity, the trefoil property and an adjunction, under premises that
-restrict the variables or the items that the parts of a programme share;
-the thesis states confluence without a premise. They also know that some
-restriction is needed: ES2022 shows ``that associativity fails when
-execution is treated as a binary operator on constellations''
-\cite[p.~50]{EngSeiller2022}. We show that the printed premises do not
-suffice. We then ask what \emph{staging}, executing part of a programme
-first and executing the result again, must keep in order to compose, and
-we answer: what execution reads.
+\paragraph{The series.}
+This paper is the first of three under the common title \emph{A Theory of
+Compositional Interaction}. The series asks one question: when does the
+execution of interacting programmes compose? Our calculus extends stellar
+resolution, the model of execution of Girard's transcendental syntax in the
+form given by Eng and Seiller, but the question applies to interaction
+theories in general, such as the geometry of interaction, interaction nets,
+ludics and proof nets. One language serves throughout. For a fixed set of
+obligations, executing on a set of symbols is a polynomial functor on
+groupoids of programmes: its shapes are the accepted interactions, its
+leaves are their instances, and its output is the residual. Four problems
+organise the series: representation, what execution is as a functor;
+composition, when executing in stages agrees with executing at once;
+observation, what a context can see of an execution; and logic, what types
+and proofs are when they are read through execution. The papers move from
+structure to quantity to meaning. Paper~I treats structure: staging,
+symmetry, and the information that execution loses. Paper~II \compII{}
+treats quantity: the weighted algebra of execution and the exact conditions
+under which it composes. Paper~III \compIII{} treats meaning: types, proofs
+and exponentials. Each theorem states its own domain, and the question of
+the series is wider than what these three papers prove.
 
 \paragraph{Programmes and execution.}
 Execution reads three things beyond the values of the items. It reads the
@@ -57,7 +82,15 @@ read through the residual functor, it is again a programme, $X_A$, the
 \emph{residual programme} (Section~\ref{sec:execution}). Its observations
 form a hierarchy: the set of residuals, the counts of classes over each
 residual, and the weights, in which a class with $m$ automorphisms counts
-$1/m$, as a groupoid is counted \cite{BaezDolan2001}.
+$1/m$, as a groupoid is counted \cite{BaezDolan2001}. And for a fixed set
+of obligations $O$, execution is a polynomial functor on groupoids over
+$\Rc$ (Theorem~\ref{thm:representation}): naturally in $X$, the groupoid
+$\Int_{A,O}(X)$ of the interactions over $X$ accepted on $A$ relative to $O$
+is equivalent over $\Rc$ to the value at $X$ of a polynomial functor
+$\Pol_{A,O}$, whose shapes are the interactions accepted over the generic
+programme, $\Rc$ itself, whose leaves are their instances, and whose output
+is the residual. So an interaction over $X$ is a shape whose instances
+carry objects of $X$.
 
 \paragraph{The staging theorem.}
 Our principal result is the staging theorem (Theorem~\ref{thm:staging}).
@@ -86,6 +119,34 @@ under union, whose coherence isomorphisms are canonical renamings of
 instances (Proposition~\ref{prop:coherence}). For a programme whose groups
 are trivial, one execution, compared with direct execution, is the case of
 the theorem that Lean proves (Corollary~\ref{cor:one-execution}).
+
+\paragraph{Staging is substitution.}
+In the language of polynomial functors, the staging theorem is a property
+of one morphism of polynomials (Section~\ref{sec:polynomial}). Fix a set of
+obligations $O$. Expansion is a cartesian morphism from the substituted polynomial
+$\Pol_{B,O} \circ \Pol_{A,O}$ to $\Pol_{A \cup B, O}$, natural in every map
+over $\Rc$ (Theorem~\ref{thm:substitution}). It is essentially surjective,
+and up to equivalence the substituted polynomial is $\Pol_{A \cup B, O}$
+plus an \emph{excess}: the shapes whose second stage links two survivors of
+the first. The excess vanishes exactly when every two complementary labels on
+$A \cap B$ include a required one, and whether expansion is an equivalence
+at every programme is decided at one programme, the generic one
+(Theorem~\ref{thm:exactness}). Then every shape on $A \cup B$ factors into
+shapes on $A$ and a shape on $B$ over them, uniquely up to unique
+isomorphism (Corollary~\ref{cor:factorisation}). The condition holds under
+closure, where staging is substitution of polynomials, and for the
+obligations of a programme, where it gives back the staging theorem
+(Corollary~\ref{cor:substitution}). The coherence of the staging theorem
+lifts to the polynomials: for every set of obligations, execution is a lax
+action of the sets of symbols under union, by cartesian transformations and
+up to canonical renamings, and a pseudo-action exactly when the condition
+holds on all symbols (Proposition~\ref{prop:poly-coherence}). Execution on
+$A$ is a split idempotent exactly when the condition holds on $A$
+(Theorem~\ref{thm:idempotence}). Structural maximality has no such form. It
+executes each programme relative to its own obligations, which grow with
+the programme, while $\Pol_{A,O}$ shrinks as $O$ grows; it is not a functor
+on the inclusions of programmes (Theorem~\ref{thm:not-functor}), only a
+functor into partial maps (Proposition~\ref{prop:partial}).
 
 \paragraph{What each observation needs.}
 A residual programme can be represented by less (Section~\ref{sec:representations},
@@ -204,6 +265,32 @@ what some context observes, counting classes across a symmetric boundary
 needs a private cycle, and, with variables, a plain programme needs an
 internal link.
 
+\paragraph{What is classical, what is adapted, and what is new.}
+The language is classical. Polynomial functors, their substitution and
+their cartesian morphisms are those of Gambino and Kock
+\cite{GambinoKock2013} and, over groupoids, of Kock \cite{Kock2012}, and
+the weights are those of groupoid cardinality \cite{BaezDolan2001}. One
+result is classical too: on sets of plain residuals under closure, staging
+by parts with private symbols follows from the partial pre-execution
+corollary of Maestracci's thesis \cite[p.~143]{Maestracci2025}, read on
+sets, since privacy implies its premise (Theorem~\ref{thm:closure}(2)). Two
+results adapt known ones. Staging by symbols on sets of plain residuals
+under closure extends the Church--Rosser theorem of Maestracci's thesis
+\cite[p.~143]{Maestracci2025}, read on sets, from disjoint sets of symbols
+to any two (Theorem~\ref{thm:closure}(1)). And the facts about polynomials
+that we use, established by Gambino and Kock in locally cartesian closed
+categories and described by Kock for groupoids, we prove directly for the
+finite coverings that occur here (Section~\ref{sec:polynomials}). The rest
+is new as a statement: execution as a polynomial functor and staging as
+substitution; the staging theorem for programmes with groups, its coherence
+and its weighted form; the results on counts and symmetries, which correct
+the claim of Maestracci's thesis that its reduction and expansion are
+mutually inverse \cite[p.~143]{Maestracci2025}, a claim that fails on
+counts (Section~\ref{sec:related-stellar}); the results under structural
+maximality; the forced weights and what each observation needs; the
+representations by stubs and gadgets and their limits; and the failures of
+the sources' compositional statements.
+
 \paragraph{Scope and status.}
 All results concern the calculus of Section~\ref{sec:calculus}. It settles
 three points where the sources leave room (Appendix~\ref{app:correspondence}),
@@ -223,8 +310,8 @@ and, for programmes whose groups are trivial, the staging theorem for one
 execution, contextual staging on sets and, under rigidity, on counts, and the
 weighted counts when the symbols executed first are among those executed
 second. We prove the staging theorem for programmes with groups, its
-consequences and coherence, the weighted counts in general, the
-representations and the limits by hand; Appendix~\ref{app:check} describes a
+consequences and coherence, the weighted counts in general,
+Section~\ref{sec:polynomial}, the representations and the limits by hand; Appendix~\ref{app:check} describes a
 computation that checks the staging theorem on small ground programmes.
 Appendix~\ref{app:lean} lists the Lean declarations as items F1--F50 and
 C1--C6, numbered as in the library's results map; Section~\ref{sec:related}
@@ -237,7 +324,10 @@ Section~\ref{sec:calculus} presents the calculus: terms, programmes with
 groups and obligations, interactions and their completions.
 Section~\ref{sec:execution} defines the interaction groupoid, the residual
 programme and its observations. Section~\ref{sec:compositionality} proves
-the staging theorem and the laws of composition, and
+the staging theorem and the laws of composition.
+Section~\ref{sec:polynomial} shows that execution is a polynomial functor,
+that staging is substitution, exactly under a condition on the labels, and
+that structural maximality is not a functor.
 Section~\ref{sec:representations} says what each observation needs.
 Section~\ref{sec:loss} shows what plain staging loses, under closure and
 under structural maximality, and when it still composes.

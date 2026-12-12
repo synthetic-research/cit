@@ -1,37 +1,29 @@
 \begin{abstract}
-Girard's transcendental syntax proposes that logic should emerge from the
-interaction of computational objects. Its stellar resolution, in the form of
-Eng and Seiller, executes a family of clauses by linking complementary
-literals of instances of its clauses, and keeps the plain residuals of the
-solvable interactions that are complete. We show that execution composes once
-it keeps what it reads. A programme carries, besides its clauses, a label at
-each position, a set of obligations, weights, and a group of symmetries for
-each clause: it is a groupoid over the groupoid of labelled clauses.
-Executing a programme $X$ on a set of symbols $A$ gives a programme $X_A$,
-the groupoid of its accepted interactions. Our principal theorem, the staging
-theorem, says that for every programme $W$ that does not use $A$, expanding
-each residual clause into the interaction it records is an equivalence from
-the interactions of $X_A + W$ on $B$ onto those of $X + W$ on $A \cup B$,
-which keeps residuals, weights and degrees; its inverse cuts an interaction
-along its links on $A$. Hence executing in stages is executing at once,
-$(X_A)_B \simeq X_{A \cup B}$; executing commutes with adding a programme
-that does not use $A$, $(X + Y)_A \simeq X_A + Y$; and these equivalences
-compose coherently, so that execution is a pseudo-action of the monoid of
-sets of symbols. We then say what each observation needs. Sets of residuals
-need the labelled residuals; counts over each residual need the groups with
-their action on positions, and with the groups forgotten they compose
-exactly under a rigidity condition; weighted counts, with each class counted
-as the inverse of the number of its automorphisms, need only the orders of
-the groups, and no other weights compose. When the first stage is fed back as
-a plain programme, as in the sources, three kinds of information are lost,
-partners in the context, requirements and multiplicities, through
-competition, stranding, lost eligibility and witness symmetry. For two
-completions we give conditions under which plain staging still composes, and
-we show that the sources' compositional statements fail as printed. Finally
-we represent residual programmes by plain programmes, with stubs and
-gadgets, and prove limits that such representations cannot avoid. Lean
-proves the failures of the sources' statements, most results on plain
-staging, and the staging theorem for programmes whose groups are trivial; we
-prove the general case, its coherence, the weighted counts and the limits by
-hand.
+When does the execution of interacting programmes compose: does executing
+part of a programme first give what executing it at once gives, in every
+context? We answer for stellar resolution, the model of execution of
+Girard's transcendental syntax in the form of Eng and Seiller, by keeping
+what execution reads. Programmes are groupoids over the groupoid of labelled
+clauses, with obligations, weights and degrees, and for a fixed set of
+obligations, executing on a set of symbols is a polynomial functor: its
+shapes are the accepted interactions, its leaves their instances, its output
+the residual. Staging is substitution: expansion is a cartesian morphism
+from the composite of two executions to the execution on both sets of
+symbols, and an equivalence exactly when every two complementary labels on
+the shared symbols include a required one, as always under closure; one
+programme, the generic one, decides this. For the obligations of a programme
+it is our staging theorem: for every context $W$ free of $A$, the
+interactions of $X_A + W$ on $B$ and of $X + W$ on $A \cup B$ are
+equivalent, with the same residuals, weights and degrees, coherently. Under
+Eng and Seiller's saturation, whose requirement grows with the programme,
+execution is not a functor on the inclusions of programmes. Sets of
+residuals need the labels, counts the groups unless a rigidity condition
+holds, and weighted counts only the orders of the groups; no other weights
+compose. Feeding the first stage back as a plain programme, as the sources
+do, loses partners, requirements and multiplicities, through competition,
+stranding, lost eligibility and witness symmetry; the sources' compositional
+statements fail as printed. Stubs and gadgets represent residual programmes
+by plain ones, within limits that we prove unavoidable. Lean proves the
+failures, most results on plain staging, and the staging theorem for
+programmes with trivial groups; the rest is proved by hand.
 \end{abstract}
