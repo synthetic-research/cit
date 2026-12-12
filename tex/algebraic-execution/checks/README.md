@@ -1,8 +1,9 @@
 # Computed checks
 
-These scripts compute both sides of the main identities of *Algebraic
-Execution in Transcendental Syntax* on examples and random programmes,
-exactly, with rational coefficients. Appendix A of the paper describes them.
+These scripts compute both sides of the main identities of *A Theory of
+Compositional Interaction II: The Algebra of Execution* on examples and
+random programmes, exactly, with rational coefficients. Appendix A of the
+paper describes them.
 They need Python 3 and its standard library only. There are two groups:
 
 - the checks C0 to C8 compute under closure, on the algebra of
