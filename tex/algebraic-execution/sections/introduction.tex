@@ -2,15 +2,20 @@
 \section{Introduction}\label{sec:intro}
 % ===========================================================================
 
-\subsection{Execution and its laws}
+\subsection{The question}
 
-Girard's transcendental syntax rebuilds logic from a model of computation in
-which programmes are lists of first-order literals \cite{Girard2017TS1,
-Girard2016TS2}, made precise by Eng and Seiller as stellar resolution
-\cite{EngSeiller2020,EngSeiller2022,Eng2023}. A programme is executed by
-joining literals with the same symbol and opposite signs, solving the
-equations between their arguments by unification, and keeping what is left.
-For instance,
+When does executing a programme in stages agree with executing it at once,
+and when does a part of a programme that an execution does not touch pass
+through it unchanged? This paper finds the exact conditions for both, once
+every interaction is counted, for an extension of stellar resolution, the
+model of execution of Girard's transcendental syntax \cite{Girard2017TS1,
+Girard2016TS2} in the form given by Eng and Seiller
+\cite{EngSeiller2020,EngSeiller2022,Eng2023}.
+
+A programme is made of clauses, which are lists of first-order terms and
+signed literals. It is executed on a set of symbols by joining literals
+with the same symbol and opposite signs, solving the equations between
+their arguments by unification, and keeping what is left. For instance,
 \[
   [\sy c^+(x), \sy d(x)] \quad\text{and}\quad [\sy c^-(\sy a)]
   \quad\text{execute on } \sy c \text{ to} \quad [\sy d(\sy a)]:
@@ -27,14 +32,12 @@ execution keeps the interactions that are connected, solvable and link every
 required literal, and the \emph{residual} of each, what remains of its
 clauses under the principal unifier of its links.
 
-This paper determines the laws that executions satisfy, and finds that they
-are the laws of an algebra. Two laws matter. \emph{Staging} says that
-executing on $A$ and then on $B$ is executing on $A \cup B$ at once; the
-\emph{module law} says that a part of the programme with nothing on the
-executed symbols passes through an execution unchanged. Under closure,
-staging holds on the sets of residuals but not on their counts, which record
-how many interactions produce each residual~\PaperI. The smallest witness
-uses the clauses
+Two laws govern composition. \emph{Staging} says that executing on $A$ and
+then on $B$ is executing on $A \cup B$ at once; the \emph{module law} says
+that a part of the programme with nothing on the executed symbols passes
+through an execution unchanged. Under closure, staging holds on the sets of
+residuals but not on their counts, which record how many interactions
+produce each residual~\PaperI. The smallest witness uses the clauses
 \[
   [\sy b^+, \sy b^-, \sy e^+], \qquad [\sy e^-, \sy a], \qquad
   [\sy e^-, \sy d].
@@ -47,25 +50,50 @@ places can then be capped in two ways: two interactions, where there was
 one. The rotation of the cycle, which exchanges its two copies, was counted
 once and is now counted twice.
 
+Counted with the right weights, the two sides agree. Count each interaction
+$\Gamma$ with its \emph{groupoid weight}, its weight divided by the order of
+its automorphism group, $w(\Gamma) / \lvert\Aut\Gamma\rvert$. The rotated
+cycle above has the groupoid weight $1/2$, and the two capped interactions
+have the total $2 \times 1/2 = 1$ (Example~\ref{ex:witness}). We show that
+the weights agree for every programme, and that each law of composition
+then holds exactly under a condition on one graph.
+
+\paragraph{The series.}
+This paper is the second of three under the common title \emph{A Theory of
+Compositional Interaction}. The series asks one question: when does the
+execution of interacting programmes compose? Our calculus extends stellar
+resolution, the model of execution of Girard's transcendental syntax in the
+form given by Eng and Seiller, but the question applies to interaction
+theories in general, such as the geometry of interaction, interaction nets,
+ludics and proof nets. One language serves throughout. For a fixed set of
+obligations, executing on a set of symbols is a polynomial functor on
+groupoids of programmes: its shapes are the accepted interactions, its
+leaves are their instances, and its output is the residual. Four problems
+organise the series: representation, what execution is as a functor;
+composition, when executing in stages agrees with executing at once;
+observation, what a context can see of an execution; and logic, what types
+and proofs are when they are read through execution. The papers move from
+structure to quantity to meaning. Paper~I~\PaperI\ treats structure:
+staging, symmetry, and the information that execution loses. Paper~II
+treats quantity: the weighted algebra of execution and the exact conditions
+under which it composes. Paper~III~\PaperIII\ treats meaning: types, proofs
+and exponentials. Each theorem states its own domain, and the question of
+the series is wider than what these three papers prove.
+
 \subsection{One formula}
 
-Count each interaction $\Gamma$ with its \emph{groupoid weight}, its weight
-divided by the order of its automorphism group, $w(\Gamma) /
-\lvert\Aut\Gamma\rvert$. The rotated cycle above has the groupoid weight
-$1/2$, and the two capped interactions have the total $2 \times 1/2 = 1$:
-the weights agree (Example~\ref{ex:witness}). This paper shows that the
-agreement is general, and that the weighted image of an execution has a
-closed form in an algebra in which every notion of the calculus is an operation.
-
-Each item of a clause carries two things: its \emph{value}, what substitution
-has made of it, and its \emph{label}, the item as it was written. Links are
-formed on values, and requirement is read on labels. The algebra $\Lam$ has
-as basis the lists of labelled items up to renaming and permutation, which
-we call labelled \emph{configurations}; the product is concatenation with
-the variables renamed apart (Sections~\ref{sec:configurations}
-and~\ref{sec:algebra}). A programme presents a series $S$ of $\Lam$, with a
-variable $z$ that counts the uses of its clauses, together with its
-obligations $O$. Two operators act on series:
+Counted with groupoid weights, the interactions of an execution have a
+closed form in an algebra in which every notion of the calculus is an
+operation. Each item of a clause carries
+two things: its \emph{value}, what substitution has made of it, and its
+\emph{label}, the item as it was written. Links are formed on values, and
+requirement is read on labels. The algebra $\Lam$ has as basis the lists of
+labelled items up to renaming and permutation, which we call labelled
+\emph{configurations}; the product is concatenation with the variables
+renamed apart (Sections~\ref{sec:configurations} and~\ref{sec:algebra}). A
+programme presents a series $S$ of $\Lam$, with a variable $z$ that counts
+the uses of its clauses, together with its obligations $O$. Two operators
+act on series:
 \begin{leftdisplay}
 &\D_B && \text{removes one pair of complementary literals on } B,\\
 & && \text{applies their principal unifier, and sums over all such pairs}\\
@@ -97,49 +125,59 @@ staging survive unification, and the hinge is staged unification: solving
 some equations first and the rest afterwards, in the solved form, is solving
 all of them at once (Fact~\ref{fact:staged}).
 
-\subsection{Results}
+\subsection{Weighted cardinality}
 
-The principal results are three.
+The main object of this paper is the weighted image of a programme. A
+programme $X$ is a collection of labelled clauses $L_j$, each with a weight
+$w_j$, a degree $n_j$ and a finite group $G_j$ of symmetries, together with
+a set of obligations $\ob(X)$ that contains its labels
+(Definition~\ref{def:programme}). Its \emph{weighted image} is the pair
+\[
+  \mu(X) = \Bigl(\sum_j \frac{w_j}{|G_j|} \, z^{n_j} K_j, \; \ob(X)\Bigr),
+\]
+where $K_j$ is the labelled configuration of $L_j$. Executing $X$ on $B$
+gives the \emph{residual programme} $X_B$, with one clause for each
+isomorphism class of accepted interactions, carrying the automorphism group
+of the class (Definition~\ref{def:residual-programme}). So $\mu(X_B)$ counts
+each class of interactions with its weight divided by the order of its
+automorphism group, and records its degree and its residual. When every
+weight is $1$, $\mu(X_B)$ is the groupoid cardinality of the execution,
+graded by degree and residual (Section~\ref{sec:groupoids}); \PaperI\
+represents the same execution as a polynomial functor on groupoids of
+programmes. Execution acts on these pairs by
+\[
+  (S, O) \longmapsto (S_B, O), \qquad
+  S_B = \log \cp_{B,R} \, e^{\D_B} e^S, \quad R = \Req(O),
+\]
+and $\mu(X_B) = \mu(X)_B$ for every programme $X$ with finitely many indices
+of each degree, whatever its groups and its obligations
+(Theorem~\ref{thm:correspondence}): execution commutes with weighted
+cardinality.
+
+So composition becomes a question about the operators $S \mapsto S_B$, and
+the theorem on exact conditions answers it exactly
+(Theorem~\ref{thm:classification} and Corollary~\ref{cor:series-laws}). The
+conditions are read on one graph, the \emph{contraction graph} of the labels
+present, whose edges join complementary literals on the executed symbols.
+Staging, $(S_B)_{B'} = S_{B \cup B'}$ for every $S$, holds exactly in the
+\emph{covering regime} for the shared symbols, where every edge on $B \cap
+B'$ has an end in the requirement $R$. The module law, $(S + T)_B = S_B + T$
+for every $T$ in the image of $\cp_{B,R}$, holds exactly in the \emph{full
+regime}, where every vertex with an edge on $B$ lies in $R$; for every $T$
+with no occurrence on $B$ it holds always. Closure is in the full regime,
+and so is every pair whose obligations contain the labels of its series,
+an \emph{invariant pair}, such as the weighted image of a programme. On
+invariant pairs the operators form a strict action of the semilattice of
+sets of symbols under union (Proposition~\ref{prop:action}):
+\[
+  (S, O)_\emptyset = (S, O), \qquad
+  \bigl((S, O)_A\bigr)_B = (S, O)_{A \cup B}.
+\]
+
+\subsection{Further results}
+
+Around these results:
 \begin{enumerate}
-\item \emph{Correspondence} (Theorem~\ref{thm:correspondence}). For every
-  programme $X$, whose clauses may carry groups of symmetries, every set of
-  obligations and every set of symbols $B$, $S_B$ is the sum over the
-  isomorphism classes of accepted interactions of their groupoid weights,
-  times $z^{\deg\Gamma}$ and the residual. Execution commutes with taking
-  weighted images: $\mu(X_B) = \mu(X)_B$, where $\mu(X)$ is the series of
-  $X$ with its obligations, and $X_B$ the residual programme, with one clause
-  for each class, carrying its automorphism group.
-\item \emph{Exact conditions} (Theorem~\ref{thm:classification}). The laws
-  of composition hold exactly under conditions on one graph, the contraction
-  graph of the labels present, whose edges join complementary literals on
-  the executed symbols. The expectation has the tower property, and
-  execution stages, exactly when every edge on $B \cap B'$ has an end in the
-  requirement (the \emph{covering regime}); it is a conditional expectation,
-  linear over its image, exactly when every vertex with an edge on $B$ lies
-  in the requirement (the \emph{full regime}); and the module law for a part
-  with no occurrence on $B$ holds always. Closure is in the full regime, and
-  so are programmes, since their labels are among their obligations.
-\item \emph{The semilattice action} (Proposition~\ref{prop:action}). On the
-  pairs of a series and obligations that contain its labels, execution is a
-  strict action of the semilattice of sets of symbols under union.
-\end{enumerate}
-Around them:
-\begin{enumerate}
-\setcounter{enumi}{3}
-\item \emph{Order two} (Section~\ref{sec:contraction}). $\D_B$ is a
-  differential operator of order two. Its bracket
-  $\fus{F}{G}_B = \D_B(FG) - \D_B(F)G - F\D_B(G)$ joins a configuration of
-  $F$ to one of $G$ along a pair: this is Robinson's binary resolution
-  \cite{Robinson1965}, which we call \emph{fusion}.
-\item \emph{Flow} (Theorem~\ref{thm:flow}). Execution can be run one pair
-  at a time: $\Flow_\tau(S) = \log(e^{\tau\D_B} e^S)$ satisfies
-  \[
-    \partial_\tau \Flow_\tau(S) = \D_B \Flow_\tau(S)
-    + \tfrac12 \fus{\Flow_\tau(S)}{\Flow_\tau(S)}_B,
-  \]
-  whose two terms are contraction inside a connected piece and fusion of
-  two pieces, and $S_B = \cp_{B,\Req(O)} \Flow_1(S)$. With one parameter for
-  each symbol, the flows form a group.
 \item \emph{Weighted staging} (Theorem~\ref{thm:weighted-staging}). For
   programmes $X$ and $Y$, where $Y$ has no occurrence on $A$ and its
   obligations add no requirement on $A$ to the labels of $X$,
@@ -156,6 +194,20 @@ Around them:
   for which listing a clause twice, with weights $w_1$ and $w_2$, is the same
   as listing it once with weight $w_1 + w_2$. Staging alone forces the same
   weights on the cycles of the witness above.
+\item \emph{Order two} (Section~\ref{sec:contraction}). $\D_B$ is a
+  differential operator of order two. Its bracket
+  $\fus{F}{G}_B = \D_B(FG) - \D_B(F)G - F\D_B(G)$ joins a configuration of
+  $F$ to one of $G$ along a pair: this is Robinson's binary resolution
+  \cite{Robinson1965}, which we call \emph{fusion}.
+\item \emph{Flow} (Theorem~\ref{thm:flow}). Execution can be run one pair
+  at a time: $\Flow_\tau(S) = \log(e^{\tau\D_B} e^S)$ satisfies
+  \[
+    \partial_\tau \Flow_\tau(S) = \D_B \Flow_\tau(S)
+    + \tfrac12 \fus{\Flow_\tau(S)}{\Flow_\tau(S)}_B,
+  \]
+  whose two terms are contraction inside a connected piece and fusion of
+  two pieces, and $S_B = \cp_{B,\Req(O)} \Flow_1(S)$. With one parameter for
+  each symbol, the flows form a group.
 \item \emph{Gaussian integration and the geometry of interaction}
   (Section~\ref{sec:goi}). Without variables, the expectation is a formal
   Gaussian expectation and the correspondence is Wick's theorem. For
@@ -169,6 +221,48 @@ Around them:
   primitive cycles, $-\log(1 - x)$ is, up to a constant factor, the only
   one that merging parallel edges does not change.
 \end{enumerate}
+
+\subsection{What is classical and what is new}
+
+Several ingredients are classical. Fusion is Robinson's binary resolution,
+and the flow equation is the Hopf--Cole transform of the heat equation of
+the contraction operator. Without variables the correspondence is Wick's
+theorem \cite{Wick1950}, and on configurations of two literals the
+determinant comes from the classical expansion $-\log\det(1 - M) =
+\sum_{k \ge 1} \trace(M^k)/k$.
+
+Other results apply known mathematics to unification. The formula
+$S_B = \log \cp_{B,R} \, e^{\D_B} e^S$ has the shape of Getzler and
+Kapranov's formula
+$\operatorname{Log}(\exp(\Delta) \operatorname{Exp}(\operatorname{Ch} V))$
+for the characteristic of a free modular operad. In their proof the
+exponential of $\Delta$, an analogue of the Laplacian and an operator of
+order two, joins pairs of legs in all ways, and the logarithm discards the
+disconnected graphs \cite[(8.11), Prop.~8.12 and
+Thm~8.13]{GetzlerKapranov1998}. Their exponential and logarithm are
+plethystic, and there is neither unification nor a projection; here the
+input from unification is staged unification (Fact~\ref{fact:staged}).
+Their sums run over stable graphs, in which a vertex of genus zero has at
+least three legs, and stability makes each sum finite \cite[(2.8) and
+Lemma~2.16]{GetzlerKapranov1998}. A clause, read as a vertex of genus zero,
+may have two items or fewer, and here the degree in $z$, which counts
+instances, does that work. The correspondence combines orbit--stabiliser
+with the exponential principle, which Menni states for presheaves on the
+symmetric monoidal completion of any groupoid \cite[Prop.~1.4]{Menni2003}.
+Seiller's interaction graphs are represented: their execution and their
+measurement are the two parts of one execution, and his associativity up to
+merging parallel edges, his trefoil property, which holds here graded by
+$z$, and his adjunction follow from staging.
+
+The following are new: the obligations and the labels, which make
+requirement partial and read it on the items as they were written; the
+exact conditions of the laws; the action of the semilattice on invariant
+pairs; and weighted staging, which holds through unification and with no
+hypothesis on symmetries, and whose case without variables is integrating
+out in stages, Fubini's theorem for a Gaussian integral. As far as we have
+checked, it is also new that merging parallel edges forces the measurement
+$-\log(1 - x)$, and with it the determinant, up to a constant factor
+(Proposition~\ref{prop:goi-forced}).
 
 \subsection{Names}
 
@@ -212,15 +306,13 @@ saturation is the structural maximality of~\PaperI.}
 
 \subsection{Companion papers, status and plan}
 
-Two companion papers study the same execution. \PaperI\ gives its
-compositional structure: the interaction groupoid, what each observation of
-it needs, and the staging theorem, which states staging as an equivalence of
-groupoids. \PaperIII\ gives its logical semantics: the tests of
-orthogonality, the category of programmes at $z = 1$, and its types. This
-paper is self-contained. It cites \PaperI\ for the structural form of
-staging, which it compares with the algebraic one
-(Section~\ref{sec:two-routes}), and for what is known about staging on sets
-and on counts.
+This paper is self-contained. It cites \PaperI\ for the representation of
+execution as a polynomial functor, for the staging theorem, which states
+staging as an equivalence of groupoids and which
+Section~\ref{sec:two-routes} compares with the algebraic form, and for what
+is known about staging on sets and on counts. \PaperIII\ studies the
+logical semantics of the same execution: the tests of orthogonality, the
+category of programmes at $z = 1$, and its types.
 
 Every theorem, proposition, lemma and corollary is proved in the paper. The
 closure case on the unlabelled algebra is also proved in Lean, in the
