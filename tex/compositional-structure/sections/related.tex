@@ -558,7 +558,13 @@ Definition~\ref{def:readings} then count each class as their groupoid
 cardinality does, by the inverse of the order of its automorphism group,
 multiplied by its weight; and execution builds, over $\Rc$, the groupoid of
 interactions $X_A = \Int_A(X)$, with the functor $\res$
-(Definition~\ref{def:execution}). We claim nothing more for this reading.
+(Definition~\ref{def:execution}). Section~\ref{sec:polynomial} makes the
+reading precise for execution: for a fixed set of obligations, executing on
+a set of symbols is a polynomial functor on groupoids over $\Rc$, in the
+sense of Gambino and Kock and of Kock \cite{GambinoKock2013,Kock2012}, and
+staging is substitution of polynomials exactly when every two complementary
+labels on the symbols of both stages include a required one. We claim
+nothing more for this reading.
 
 \subsection{Mechanisation}\label{sec:mechanisation}
 
@@ -687,6 +693,7 @@ hand; formalising them is open. The main ones are:
   \ref{prop:privacy} and~\ref{prop:coherence}, Lemma~\ref{lem:inert},
   Corollary~\ref{cor:laws}, parts of Corollary~\ref{cor:sets}, and the
   equivalences of Theorem~\ref{thm:algebra} with the groups kept;
+\item Section~\ref{sec:polynomial}, all of it;
 \item in Section~\ref{sec:representations}, the general cases of
   Theorem~\ref{thm:forgetting}, Corollary~\ref{cor:forgetting-laws} and
   Lemma~\ref{lem:orbit-stabiliser}; in Theorem~\ref{thm:forgetting}, the
@@ -724,5 +731,6 @@ Lean replaces. ES2022's Theorem~4.31 is not rebuilt in the library
 If types are to emerge from interaction, as transcendental syntax proposes,
 composition is among the structures they must inherit, and the results
 above describe what an execution has to keep for that. The companion papers
-continue from here: \compII\ studies execution algebraically, and \compIII\
-its logical reading, with types and the tests that define them.
+continue from here: \compII\ treats the weighted algebra of execution and
+the exact conditions under which it composes, and \compIII\ types, proofs
+and exponentials, read through execution.
