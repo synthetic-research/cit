@@ -1,5 +1,5 @@
 import TranscendentalSyntax.Execution.ResourceFiniteSupport
-import TranscendentalSyntax.Execution.ResourceSplitScalar
+import TranscendentalSyntax.Execution.ResourceSplitFull
 import TranscendentalSyntax.Execution.ResourceSplitIntrinsic
 import TranscendentalSyntax.Execution.GroundFlatRank
 import TranscendentalSyntax.Execution.GroundProbeContexts
