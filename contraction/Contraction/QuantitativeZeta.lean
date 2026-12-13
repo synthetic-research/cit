@@ -1475,5 +1475,80 @@ theorem colour_orbit_card (f : Colouring e Γ) :
 
 end Colourings
 
+
+/-! ## Mapping actual interaction quotients -/
+
+section CoarseClasses
+universe u u'
+variable {I : Type u} {J : Type u'} [DecidableEq Symbol]
+variable (e : I → J) (P : I → Clause Symbol) (Q : J → Clause Symbol)
+variable (he : ∀ i, Q (e i) = P i) (hs : Function.Surjective e)
+variable (A : Symbol → Prop)
+
+theorem coarse_accepted (δ : Interaction I)
+    (h : (EnrichedObject.embed P).Accepted A δ) :
+    (EnrichedObject.embed Q).Accepted A (δ.reindex e) :=
+  EnrichedObject.accepted_embed.mpr
+    ((Interaction.accepted_reindex_iff he hs A .maximal δ).mpr
+      (EnrichedObject.accepted_embed.mp h))
+
+/-- Forget the refined source labels on the actual execution
+quotient. Surjectivity preserves the maximal partner condition. -/
+def coarseClass :
+    EnrichedExecution (EnrichedObject.embed P) A →
+      EnrichedExecution (EnrichedObject.embed Q) A :=
+  Quotient.lift
+    (fun x => EnrichedExecution.mk _ A (x.val.reindex e)
+      (coarse_accepted e P Q he hs A x.val x.property))
+    (fun x y h => (EnrichedExecution.mk_eq_mk _ A).mpr
+      (Interaction.Isomorphic.reindex e h))
+
+theorem coarseClass_mk (δ : Interaction I)
+    (h : (EnrichedObject.embed P).Accepted A δ) :
+    coarseClass e P Q he hs A (EnrichedExecution.mk _ A δ h) =
+      EnrichedExecution.mk _ A (δ.reindex e)
+        (coarse_accepted e P Q he hs A δ h) := rfl
+
+variable (Γ : Interaction J) (hΓ : (EnrichedObject.embed Q).Accepted A Γ)
+
+theorem colour_accepted (f : Colouring e Γ) :
+    (EnrichedObject.embed P).Accepted A (colourInteraction e Γ f) := by
+  apply EnrichedObject.accepted_embed.mpr
+  apply (Interaction.accepted_reindex_iff he hs A .maximal (colourInteraction e Γ f)).mp
+  rw [colour_reindex e Γ f]
+  exact EnrichedObject.accepted_embed.mp hΓ
+
+/-- Assigning colours at all vertices gives an actual refined class
+over the chosen coarse interaction. -/
+def colourClass (f : Colouring e Γ) :
+    EnrichedExecution (EnrichedObject.embed P) A :=
+  EnrichedExecution.mk _ A (colourInteraction e Γ f)
+    (colour_accepted e P Q he hs A Γ hΓ f)
+
+theorem coarse_colourClass (f : Colouring e Γ) :
+    coarseClass e P Q he hs A (colourClass e P Q he hs A Γ hΓ f) =
+      EnrichedExecution.mk _ A Γ hΓ := by
+  unfold colourClass
+  rw [coarseClass_mk]
+  apply (EnrichedExecution.mk_eq_mk _ A).mpr
+  rw [colour_reindex e Γ f]
+  exact Interaction.Isomorphic.refl Γ
+
+/-- The fibres of the colour-to-class map are precisely the orbits
+of the actual coarse automorphism group. -/
+theorem colourClass_eq_iff (f g : Colouring e Γ) :
+    colourClass e P Q he hs A Γ hΓ g = colourClass e P Q he hs A Γ hΓ f ↔
+      g ∈ MulAction.orbit (InstanceIso Γ Γ) f := by
+  unfold colourClass
+  rw [EnrichedExecution.mk_eq_mk,colour_orbit_iff]
+  have hf := linksAtInstances_of_admissible
+    (EnrichedObject.accepted_embed.mp (colour_accepted e P Q he hs A Γ hΓ f)).admissible
+  have hg := linksAtInstances_of_admissible
+    (EnrichedObject.accepted_embed.mp (colour_accepted e P Q he hs A Γ hΓ g)).admissible
+  exact ⟨fun h => (isomorphic_iff_nonempty_instanceIso hf hg).mp h.symm,
+    fun h => ((isomorphic_iff_nonempty_instanceIso hf hg).mpr h).symm⟩
+
+end CoarseClasses
+
 end QuantitativeZeta
 end Contraction
