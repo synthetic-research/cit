@@ -1,5 +1,5 @@
 import TranscendentalSyntax.Execution.ResourceInteraction
-import TranscendentalSyntax.Execution.Degree
+import TranscendentalSyntax.Execution.Completion
 
 /-!
 # Residual occurrences of a directed flow interaction
