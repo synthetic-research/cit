@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Execution.QuantitativeReverse
+import TranscendentalSyntax.Execution.QuantitativeCycleLabels
 
 /-!
 # Soundness of cyclic reverse-probe words
