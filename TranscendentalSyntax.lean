@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Terms.ResourceOverlay
+import TranscendentalSyntax.Terms.ProtectedFork
 import TranscendentalSyntax.Terms.TotalExecutableUnifier
 import TranscendentalSyntax.Terms.UnificationStableStatus
 import TranscendentalSyntax.Terms.Lists
