@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.GroundPairBasis
+import TranscendentalSyntax.Execution.GroundFlatRank
 import TranscendentalSyntax.Execution.GroundProbeContexts
 import TranscendentalSyntax.Execution.GroundProbeShape
 import TranscendentalSyntax.Execution.GroundRelabel
