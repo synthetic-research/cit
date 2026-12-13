@@ -1,14 +1,14 @@
-import TranscendentalSyntax.Terms.Term
+import TranscendentalSyntax.Terms.PrincipalRenaming
 import Lean.Elab.Tactic.Omega
 
 /-!
 # The combinatorial resource inequality for tree overlays (CR1)
 
 Research verification module. This uses the existing binary term syntax.
-An overlay is a structural operation, not yet the certified principal
-unifier. For fresh linear terms it represents the middle-pattern MGU;
-the bridge to the unification library and to outer flow endpoints is a
-separate obligation. All counts here are variable *occurrence* counts.
+An overlay is a structural operation. The later section connects it to
+the existing principal-unifier predicate on fresh linear middle terms.
+Transfer to outer flow endpoints is separate. Counts are variable
+*occurrence* counts.
 -/
 
 namespace TranscendentalSyntax
@@ -156,6 +156,208 @@ theorem cap_three_counterexample :
     .pair (.pair (.var 3) (.var 4)) (.var 5),
     .pair (.pair (.var 3) (.var 4)) (.pair (.var 1) (.var 2)), ?_, rfl, rfl, rfl⟩
   exact Overlay.pair (Overlay.left 0 _) (Overlay.right _ 5)
+
+
+/-! ## The bridge from structural overlays to principal unification -/
+
+/-- No variable occurs in both arguments. -/
+def Disjoint (a b : Term Symbol) : Prop :=
+  ∀ x : Nat, ¬ Term.Absent x a → Term.Absent x b
+
+/-- Each variable occurs at most once. -/
+def Linear : Term Symbol → Prop
+  | .var _ => True
+  | .symbol _ => True
+  | .pair a b => Linear a ∧ Linear b ∧ Disjoint a b
+
+/-- Shape refinement: a variable can be replaced by any subtree.
+For linear source terms the replacements can be realized by a single
+substitution. -/
+inductive Refines : Term Symbol → Term Symbol → Prop where
+  | var (x : Nat) (t : Term Symbol) : Refines (.var x) t
+  | symbol (s : Symbol) : Refines (.symbol s) (.symbol s)
+  | pair {a b c d : Term Symbol} :
+      Refines a c → Refines b d → Refines (.pair a b) (.pair c d)
+
+theorem refines_refl (t : Term Symbol) : Refines t t := by
+  induction t with
+  | var x => exact Refines.var x (.var x)
+  | symbol s => exact Refines.symbol s
+  | pair _ _ ih₁ ih₂ => exact Refines.pair ih₁ ih₂
+
+theorem Overlay.refines_left {a b c : Term Symbol} (h : Overlay a b c) :
+    Refines a c := by
+  induction h with
+  | left x t => exact Refines.var x t
+  | right t _ => exact refines_refl t
+  | symbol s => exact Refines.symbol s
+  | pair _ _ ih₁ ih₂ => exact Refines.pair ih₁ ih₂
+
+theorem Overlay.refines_right {a b c : Term Symbol} (h : Overlay a b c) :
+    Refines b c := by
+  induction h with
+  | left _ t => exact refines_refl t
+  | right t y => exact Refines.var y t
+  | symbol s => exact Refines.symbol s
+  | pair _ _ ih₁ ih₂ => exact Refines.pair ih₁ ih₂
+
+private theorem merge_substitutions {a b : Term Symbol} (h : Disjoint a b)
+    (ρ σ : Nat → Term Symbol) :
+    ∃ ν : Nat → Term Symbol,
+      a.subst ν = a.subst ρ ∧ b.subst ν = b.subst σ := by
+  classical
+  let ν : Nat → Term Symbol := fun x => if Term.Absent x a then σ x else ρ x
+  refine ⟨ν, ?_, ?_⟩
+  · apply Term.subst_congr_of_absent
+    intro x hx
+    simp [ν, hx]
+  · apply Term.subst_congr_of_absent
+    intro x hx
+    have ha : Term.Absent x a := by
+      by_contra hn
+      exact hx (h x hn)
+    simp [ν, ha]
+
+/-- Refining a linear pattern is exactly a possible substitution instance
+in the forward direction. -/
+theorem Refines.realize {a b : Term Symbol} (h : Refines a b) (hl : Linear a) :
+    ∃ ρ : Nat → Term Symbol, a.subst ρ = b := by
+  induction h with
+  | var _ t => exact ⟨fun _ => t, rfl⟩
+  | symbol _ => exact ⟨Term.var, rfl⟩
+  | pair _ _ ih₁ ih₂ =>
+    obtain ⟨ha, hb, hd⟩ := hl
+    obtain ⟨ρ, hρ⟩ := ih₁ ha
+    obtain ⟨σ, hσ⟩ := ih₂ hb
+    obtain ⟨ν, hνa, hνb⟩ := merge_substitutions hd ρ σ
+    exact ⟨ν, by simp only [Term.subst_pair, hνa, hνb, hρ, hσ]⟩
+
+/-- Fresh linear middle patterns have a joint substitution realizing
+their structural overlay. No idempotence assumption is needed. -/
+theorem Overlay.realize {a b c : Term Symbol} (h : Overlay a b c)
+    (ha : Linear a) (hb : Linear b) (hd : Disjoint a b) :
+    ∃ ρ : Nat → Term Symbol, a.subst ρ = c ∧ b.subst ρ = c := by
+  obtain ⟨ρ, hρ⟩ := h.refines_left.realize ha
+  obtain ⟨σ, hσ⟩ := h.refines_right.realize hb
+  obtain ⟨ν, hνa, hνb⟩ := merge_substitutions hd ρ σ
+  exact ⟨ν, hνa.trans hρ, hνb.trans hσ⟩
+
+/-- Every successful unification of two terms supplies a structural
+overlay, even before linearity is assumed. -/
+theorem overlay_exists {a b : Term Symbol} {ρ : Nat → Term Symbol}
+    (h : a.subst ρ = b.subst ρ) : ∃ c, Overlay a b c := by
+  induction a generalizing b with
+  | var x => exact ⟨b, Overlay.left x b⟩
+  | symbol s =>
+    cases b with
+    | var y => exact ⟨.symbol s, Overlay.right (.symbol s) y⟩
+    | symbol t =>
+      have he : s = t := by simpa only [Term.subst_symbol, Term.symbol.injEq] using h
+      subst t
+      exact ⟨.symbol s, Overlay.symbol s⟩
+    | pair _ _ => cases h
+  | pair a₁ a₂ ih₁ ih₂ =>
+    cases b with
+    | var y => exact ⟨.pair a₁ a₂, Overlay.right (.pair a₁ a₂) y⟩
+    | symbol _ => cases h
+    | pair b₁ b₂ =>
+      simp only [Term.subst_pair, Term.pair.injEq] at h
+      obtain ⟨c₁, hc₁⟩ := ih₁ h.1
+      obtain ⟨c₂, hc₂⟩ := ih₂ h.2
+      exact ⟨.pair c₁ c₂, Overlay.pair hc₁ hc₂⟩
+
+/-- Any common substitution instance of the two patterns is a
+substitution instance of their overlay under the same substitution. -/
+theorem Overlay.agrees {a b c : Term Symbol} (h : Overlay a b c)
+    (ρ : Nat → Term Symbol) (he : a.subst ρ = b.subst ρ) :
+    c.subst ρ = a.subst ρ := by
+  induction h with
+  | left _ _ => exact he.symm
+  | right _ _ => rfl
+  | symbol _ => rfl
+  | pair _ _ ih₁ ih₂ =>
+    simp only [Term.subst_pair, Term.pair.injEq] at he
+    simp only [Term.subst_pair, ih₁ he.1, ih₂ he.2]
+
+/-- Number of nodes, including constants and variables. -/
+def nodes : Term Symbol → Nat
+  | .var _ => 1
+  | .symbol _ => 1
+  | .pair a b => 1 + nodes a + nodes b
+
+theorem nodes_pos (t : Term Symbol) : 0 < nodes t := by
+  cases t <;> simp [nodes]
+
+theorem nodes_le_subst (ρ : Nat → Term Symbol) (t : Term Symbol) :
+    nodes t ≤ nodes (t.subst ρ) := by
+  induction t with
+  | var x => exact nodes_pos (ρ x)
+  | symbol _ => exact Nat.le_refl 1
+  | pair _ _ ih₁ ih₂ =>
+    simp only [nodes, Term.subst_pair]
+    omega
+
+/-- If substitution does not increase size, it cannot increase the
+number of variable occurrences. -/
+theorem holes_le_of_nodes_eq (ρ : Nat → Term Symbol) (t : Term Symbol)
+    (h : nodes t = nodes (t.subst ρ)) : holes (t.subst ρ) ≤ holes t := by
+  induction t with
+  | var x =>
+    cases he : ρ x with
+    | var _ => simp [holes, Term.subst_var, he]
+    | symbol _ => simp [holes, Term.subst_var, he]
+    | pair a b =>
+      simp only [nodes, Term.subst_var, he] at h
+      have ha := nodes_pos a
+      have hb := nodes_pos b
+      omega
+  | symbol _ => exact Nat.le_refl 0
+  | pair a b ih₁ ih₂ =>
+    simp only [nodes, Term.subst_pair] at h
+    have ha := nodes_le_subst ρ a
+    have hb := nodes_le_subst ρ b
+    have ea : nodes a = nodes (a.subst ρ) := by omega
+    have eb : nodes b = nodes (b.subst ρ) := by omega
+    exact Nat.add_le_add (ih₁ ea) (ih₂ eb)
+
+/-- Mutual substitution instances have equal occurrence counts. -/
+theorem holes_eq_of_instances {a b : Term Symbol} (ρ σ : Nat → Term Symbol)
+    (hab : a.subst ρ = b) (hba : b.subst σ = a) : holes a = holes b := by
+  have ha := nodes_le_subst ρ a
+  have hb := nodes_le_subst σ b
+  rw [hab] at ha
+  rw [hba] at hb
+  have hn := Nat.le_antisymm ha hb
+  have h₁ := holes_le_of_nodes_eq ρ a (by rw [hab]; exact hn)
+  have h₂ := holes_le_of_nodes_eq σ b (by rw [hba]; exact hn.symm)
+  rw [hab] at h₁
+  rw [hba] at h₂
+  exact Nat.le_antisymm h₂ h₁
+
+/-- The principal-unifier bridge: the middle term returned by any
+certified principal substitution for fresh linear patterns obeys the
+overlay resource bound. -/
+theorem principal_middle_holes {a b : Term Symbol} {μ : Nat → Term Symbol}
+    (ha : Linear a) (hb : Linear b) (hd : Disjoint a b)
+    (hμ : FiniteUnification.Principal [(a, b)] μ) :
+    holes (a.subst μ) ≤ resourceBound (holes a) (holes b) := by
+  have he := ((FiniteUnification.solves_cons_iff a b [] μ).mp hμ.1).1
+  obtain ⟨c, hc⟩ := overlay_exists he
+  obtain ⟨ν, hνa, hνb⟩ := hc.realize ha hb hd
+  have hν : FiniteUnification.Solves [(a, b)] ν :=
+    (FiniteUnification.solves_cons_iff a b [] ν).mpr
+      ⟨hνa.trans hνb.symm, by simp [FiniteUnification.Solves]⟩
+  obtain ⟨θ, hθ⟩ := hμ.2 ν hν
+  have hfactor : a.subst ν = (a.subst μ).subst θ := by
+    rw [Term.subst_comp]
+    apply Term.subst_congr_of_absent
+    intro x _
+    exact hθ x
+  have hback : c.subst μ = a.subst μ := hc.agrees μ he
+  have hforward : (a.subst μ).subst θ = c := hfactor.symm.trans hνa
+  have hcounts := holes_eq_of_instances μ θ hback hforward
+  rw [← hcounts]
+  exact holes_le_bound hc
 
 end ResourceOverlay
 end TranscendentalSyntax
