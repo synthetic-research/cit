@@ -48,6 +48,14 @@ theorem literal_shape {o : Occurrence} {a : Literal Symbol}
   · simp [programme,Flow.clause] at hk
 
 /-- Each existing link has one positive and one negative end. -/
+private theorem eq_neg {o : Occurrence} (h : o.pos = 0) : o = neg o.inst := by
+  cases o
+  simp_all [neg]
+
+private theorem eq_pos {o : Occurrence} (h : o.pos = 1) : o = pos o.inst := by
+  cases o
+  simp_all [pos]
+
 theorem link_shape (h : δ.Admissible (programme F) A) {l : Link} (hl : l ∈ δ.links) :
     (l.1 = pos l.1.inst ∧ l.2 = neg l.2.inst) ∨
       (l.1 = neg l.1.inst ∧ l.2 = pos l.2.inst) := by
@@ -56,9 +64,9 @@ theorem link_shape (h : δ.Admissible (programme F) A) {l : Link} (hl : l ∈ δ
     rcases literal_shape hb with ⟨hb₁,hb₂⟩ | ⟨hb₁,hb₂⟩
   · exact False.elim (hc.1 (ha₂.trans hb₂.symm))
   · right
-    exact ⟨by cases l.1; simp_all [neg],by cases l.2; simp_all [pos]⟩
+    exact ⟨eq_neg ha₁,eq_pos hb₁⟩
   · left
-    exact ⟨by cases l.1; simp_all [pos],by cases l.2; simp_all [neg]⟩
+    exact ⟨eq_pos ha₁,eq_neg hb₁⟩
   · exact False.elim (hc.1 (ha₂.trans hb₂.symm))
 
 theorem linked_unique (h : δ.endpoints.Nodup) {o p q : Occurrence}
@@ -68,13 +76,9 @@ theorem linked_unique (h : δ.endpoints.Nodup) {o p q : Occurrence}
   · have he := Interaction.link_eq_of_mem h hp hq (o := o) (Or.inl rfl) (Or.inl rfl)
     exact congrArg Prod.snd he
   · have he := Interaction.link_eq_of_mem h hp hq (o := o) (Or.inl rfl) (Or.inr rfl)
-    have hh := congrArg Prod.fst he
-    have hh' := congrArg Prod.snd he
-    exact False.elim (hne _ hp (hh.trans hh'.symm))
+    exact False.elim (hne _ hp ((congrArg Prod.snd he).symm))
   · have he := Interaction.link_eq_of_mem h hp hq (o := o) (Or.inr rfl) (Or.inl rfl)
-    have hh := congrArg Prod.fst he
-    have hh' := congrArg Prod.snd he
-    exact False.elim (hne _ hp (hh.trans hh'.symm))
+    exact False.elim (hne _ hp (congrArg Prod.fst he))
   · have he := Interaction.link_eq_of_mem h hp hq (o := o) (Or.inr rfl) (Or.inr rfl)
     exact congrArg Prod.fst he
 
@@ -126,8 +130,8 @@ theorem order_exists (h : δ.Admissible (programme F) A) :
   | refl => exact hstart
   | tail _ hadj ih =>
     rcases adjacent_edges h hadj with he | he
-    · exact ho _ _ he ih
-    · exact hi _ _ he ih
+    · exact ho _ _ he (ih (edge_bound h he).1)
+    · exact hi _ _ he (ih (edge_bound h he).2)
 
 /-- No incoming edge except possibly the closing edge at the start. -/
 theorem start_incoming {d : Nat} {x : Nat → Nat} (h : Order δ d x)
