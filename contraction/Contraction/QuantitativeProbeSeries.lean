@@ -66,8 +66,8 @@ theorem scalarSum_eq_series [Fintype (Matching P s t)] (hne : a ≠ b)
   let e : {c : C // grade c=k} ≃ {c : C // c ∈ L} :=
     Equiv.subtypeEquivRight (fun c => grade_image hne hs ht k c)
   calc (∑' c : {c : C // grade c=k}, W c.val) =
-      ∑' c : {c : C // c ∈ L}, W c.val := by
-      exact e.tsum_eq (fun c : {c : C // c ∈ L} => W c.val)
+      ∑' c : {c : C // c ∈ L}, W c.val :=
+        e.tsum_eq (fun c : {c : C // c ∈ L} => W c.val)
     _ = ∑ c ∈ L, W c := by rw [tsum_fintype]; exact Finset.sum_attach L W
     _ = _ := reverse_length_sum hs ht (k+1) (Nat.succ_pos k) w q
 
