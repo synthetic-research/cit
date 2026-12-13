@@ -3409,7 +3409,7 @@ theorem presentationRank_equiv (e : I ≃ H) (measure : Term Symbol → Nat)
   · apply Finset.sup_le
     intro j _
     have h := Finset.le_sup (f := fun i => measure ((P ∘ e) i)) (Finset.mem_univ (e.symm j))
-    simpa only [Function.comp_apply,e.apply_symm_apply] using h
+    simpa only [presentationRank,Function.comp_apply,e.apply_symm_apply] using h
 
 /-- Realize the attaining support in the source index universe.
 A finite enumeration avoids equating that universe with the symbol
