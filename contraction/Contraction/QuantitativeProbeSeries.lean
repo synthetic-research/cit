@@ -643,5 +643,30 @@ theorem weightedExecution_probe_offset_finite_iff {J : Type u}
   rw [weightedExecution_probe_offset hne hs ht, add_comm]
   exact finite_offset_threshold hv _
 
+
+/-- Finiteness tomography remains valid with independent finite
+source scalar offsets, even for infinite families of scalar indices. -/
+theorem weightedExecution_offset_tomography {K J L : Type u}
+    {Q : K → Term Symbol × Term Symbol}
+    [Fintype (Matching P s t)] [Fintype (Matching Q s t)]
+    (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTerm t)
+    (w : ι → ℝ≥0∞) (v : K → ℝ≥0∞)
+    (c : J → ℝ≥0∞) (d : L → ℝ≥0∞)
+    (hc : (∑' j, c j) < ∞) (hd : (∑' l, d l) < ∞)
+    (h : ∀ q : ℚ, 0 < q →
+      (weightedExecution
+        (EnrichedObject.embed (Sum.elim (ProbeProgramme a b P s t) (EmptyProgramme J Symbol)))
+        (Sum.elim (fun i => i.elim (ENNReal.ofReal (q : ℝ)) w) c)
+        (fun z => probeSelection a b z ∨ False) [] < ∞ ↔
+       weightedExecution
+        (EnrichedObject.embed (Sum.elim (ProbeProgramme a b Q s t) (EmptyProgramme L Symbol)))
+        (Sum.elim (fun i => i.elim (ENNReal.ofReal (q : ℝ)) v) d)
+        (fun z => probeSelection a b z ∨ False) [] < ∞)) :
+    (∑ i : Matching P s t, w i.val) = ∑ j : Matching Q s t, v j.val := by
+  apply rational_threshold_ext
+  intro q hq
+  exact (weightedExecution_probe_offset_finite_iff hne hs ht w _ c hc).symm.trans
+    ((h q hq).trans (weightedExecution_probe_offset_finite_iff hne hs ht v _ d hd))
+
 end QuantitativeCycle
 end Contraction
