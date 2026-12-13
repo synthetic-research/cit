@@ -91,7 +91,7 @@ theorem wordClass_length (a b : Symbol) (hs : GroundTerm s) (ht : GroundTerm t)
     (Execution.rep _ _ _ (wordClass a b hs ht hn f)).instances.length = 2*n := by
   have he := iso_length (Execution.isomorphic_rep _ _ _ _
     (matching_word_accepted a b hs ht hn f))
-  exact he.symm.trans (word_length _)
+  exact he.symm.trans (by rw [cycle_length,word_length])
 
 theorem wordClass_surjective_at_length (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTerm t)
     {n : Nat} (hn : 0<n)
@@ -107,7 +107,7 @@ theorem wordClass_surjective_at_length (hne : a ≠ b) (hs : GroundTerm s) (ht :
   have hmk : Execution.mk _ _ _ (Execution.rep _ _ _ c)
       (Execution.rep_accepted _ _ _ c) = c := Execution.mk_out _ _ _ c
   rw [← hmk]
-  exact (Execution.mk_eq_mk_iff _ _ _ _ _).mpr he
+  exact (Execution.mk_eq_mk_iff _ _).mpr he
 
 theorem class_even_length (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTerm t)
     (c : Execution (ResourceInteraction.programme (reverseFamily a b P s t))
