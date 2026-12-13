@@ -2003,5 +2003,178 @@ theorem contextual_pair_representatives [DecidableEq Symbol]
         (pairRepresentative_variant (P i)).1
     | inr k => exact ⟨Term.var,Clause.subst_var _⟩
 
+
+/-! ## Zero-support extension of scalar execution
+
+Maximal acceptance of arbitrary open interactions can depend on
+unused clauses. Empty residuals avoid that issue: all occurrences
+are already linked. No surjectivity assumption is necessary here.
+-/
+
+section ZeroExtension
+universe u
+variable {I J : Type u} [DecidableEq Symbol]
+variable (e : I → J) (P : I → Clause Symbol) (Q : J → Clause Symbol)
+variable (A : Symbol → Prop)
+
+/-- Scalar acceptance and emptiness transfer in both directions for
+exact reindexing, even when the index map is not surjective. -/
+theorem scalar_reindex_iff (he : ∀ i, Q (e i) = P i) (δ : Interaction I) :
+    ((EnrichedObject.embed P).Accepted A δ ∧ (EnrichedObject.embed P).residual δ = []) ↔
+    ((EnrichedObject.embed Q).Accepted A (δ.reindex e) ∧
+      (EnrichedObject.embed Q).residual (δ.reindex e) = []) := by
+  have hR : (EnrichedObject.embed P).residual δ = [] ↔
+      (EnrichedObject.embed Q).residual (δ.reindex e) = [] := by
+    rw [← labelled_values_nil_iff,← labelled_values_nil_iff,
+      EnrichedObject.residual_embed_values,EnrichedObject.residual_embed_values,
+      Interaction.resolvent_reindex he]
+  have hp : δ.resolvent P = [] ↔ (EnrichedObject.embed P).residual δ = [] := by
+    rw [← labelled_values_nil_iff,EnrichedObject.residual_embed_values]
+  have hq : (δ.reindex e).resolvent Q = [] ↔
+      (EnrichedObject.embed Q).residual (δ.reindex e) = [] := by
+    rw [← labelled_values_nil_iff,EnrichedObject.residual_embed_values]
+  have ha := Interaction.admissible_reindex_iff he A δ
+  have hs := Interaction.solvable_reindex_iff he δ
+  constructor
+  · rintro ⟨h,hr⟩
+    have h' := EnrichedObject.accepted_embed.mp h
+    have hr' := hR.mp hr
+    refine ⟨EnrichedObject.accepted_embed.mpr ⟨ha.mpr h'.admissible,
+      hs.mpr h'.solvable,?_⟩,hr'⟩
+    intro o l ho _
+    exact (resolvent_nil_iff_all_linked.mp (hq.mpr hr')) o
+      (Interaction.mem_occurrences_of_item_eq_some (Interaction.literal_eq_some.mp ho))
+  · rintro ⟨h,hr⟩
+    have h' := EnrichedObject.accepted_embed.mp h
+    have hr' := hR.mpr hr
+    refine ⟨EnrichedObject.accepted_embed.mpr ⟨ha.mp h'.admissible,
+      hs.mp h'.solvable,?_⟩,hr'⟩
+    intro o l ho _
+    exact (resolvent_nil_iff_all_linked.mp (hp.mpr hr')) o
+      (Interaction.mem_occurrences_of_item_eq_some (Interaction.literal_eq_some.mp ho))
+
+noncomputable def scalarEmbed (he : ∀ i, Q (e i) = P i) (c : ScalarClass P A) :
+    ScalarClass Q A :=
+  scalarMk Q A ((scalarRep P A c).reindex e)
+    ((scalar_reindex_iff e P Q A he _).mp
+      ⟨EnrichedExecution.rep_accepted _ A c.val,scalarRep_nil P A c⟩).1
+    ((scalar_reindex_iff e P Q A he _).mp
+      ⟨EnrichedExecution.rep_accepted _ A c.val,scalarRep_nil P A c⟩).2
+
+theorem scalarEmbed_iso (he : ∀ i, Q (e i) = P i) (c : ScalarClass P A) :
+    ((scalarRep P A c).reindex e).Isomorphic
+      (scalarRep Q A (scalarEmbed e P Q A he c)) :=
+  EnrichedExecution.isomorphic_rep _ A _ _
+
+/-- Injective reindexing reflects core isomorphisms. -/
+theorem reindex_reflect_iso (hinj : Function.Injective e) {δ γ : Interaction I}
+    (h : (δ.reindex e).Isomorphic (γ.reindex e)) : δ.Isomorphic γ := by
+  obtain ⟨g⟩ := h
+  refine ⟨{
+    toFun := g.toFun
+    invFun := g.invFun
+    toFun_lt := fun n hn => by simpa using g.toFun_lt n (by simpa using hn)
+    invFun_lt := fun n hn => by simpa using g.invFun_lt n (by simpa using hn)
+    left_inv := fun n hn => g.left_inv n (by simpa using hn)
+    right_inv := fun n hn => g.right_inv n (by simpa using hn)
+    label := ?_
+    links_fwd := g.links_fwd
+    links_bwd := g.links_bwd }⟩
+  intro n hn
+  have h := g.label n (by simpa using hn)
+  simp only [Interaction.reindex_instances,List.getElem?_map] at h
+  cases h₁ : γ.instances[g.toFun n]? <;> cases h₂ : δ.instances[n]? <;>
+    simp [h₁,h₂] at h ⊢
+  exact hinj h
+
+theorem scalarEmbed_injective (he : ∀ i, Q (e i) = P i)
+    (hinj : Function.Injective e) : Function.Injective (scalarEmbed e P Q A he) := by
+  intro c d h
+  have hi := (scalarEmbed_iso e P Q A he c).trans
+    ((show (scalarRep Q A (scalarEmbed e P Q A he c)).Isomorphic
+        (scalarRep Q A (scalarEmbed e P Q A he d)) by rw [h]; exact Interaction.Isomorphic.refl _).trans
+      (scalarEmbed_iso e P Q A he d).symm)
+  apply Subtype.ext
+  rw [← EnrichedExecution.mk_rep _ A c.val,← EnrichedExecution.mk_rep _ A d.val]
+  apply (EnrichedExecution.mk_eq_mk _ A).mpr
+  exact reindex_reflect_iso e hinj hi
+
+/-- Any interaction all of whose labels are in the image can be
+lifted literally, with the same list order and links. -/
+theorem exists_reindex_of_mem_range (δ : Interaction J)
+    (h : ∀ j ∈ δ.instances, j ∈ Set.range e) :
+    ∃ γ : Interaction I, γ.reindex e = δ := by
+  classical
+  let f : Fin δ.instances.length → I := fun n =>
+    Classical.choose (h δ.instances[n] (List.getElem_mem _))
+  let γ : Interaction I := ⟨List.ofFn f,δ.links⟩
+  refine ⟨γ,?_⟩
+  cases δ with
+  | mk L E =>
+    change Interaction.mk ((List.ofFn f).map e) E = Interaction.mk L E
+    congr 1
+    rw [List.map_ofFn]
+    apply List.ext_getElem
+    · simp
+    · intro n h₁ h₂
+      simp only [List.getElem_ofFn]
+      exact Classical.choose_spec (h L[n] (List.getElem_mem h₂))
+
+/-- Scalar classes that use only labels in the image of an extension
+are themselves in the image of the scalar quotient map. -/
+theorem scalarEmbed_range (he : ∀ i, Q (e i) = P i) (d : ScalarClass Q A)
+    (h : ∀ j ∈ (scalarRep Q A d).instances, j ∈ Set.range e) :
+    d ∈ Set.range (scalarEmbed e P Q A he) := by
+  obtain ⟨γ,hγ⟩ := exists_reindex_of_mem_range e (scalarRep Q A d) h
+  have hg := (scalar_reindex_iff e P Q A he γ).mpr (by
+    rw [hγ]
+    exact ⟨EnrichedExecution.rep_accepted _ A d.val,scalarRep_nil Q A d⟩)
+  let c := scalarMk P A γ hg.1 hg.2
+  refine ⟨c,?_⟩
+  have hi : γ.Isomorphic (scalarRep P A c) :=
+    EnrichedExecution.isomorphic_rep _ A _ _
+  have hi' := (hi.reindex e).trans (scalarEmbed_iso e P Q A he c)
+  rw [hγ] at hi'
+  apply Subtype.ext
+  rw [← EnrichedExecution.mk_rep _ A (scalarEmbed e P Q A he c).val,
+    ← EnrichedExecution.mk_rep _ A d.val]
+  exact (EnrichedExecution.mk_eq_mk _ A).mpr hi'.symm
+
+/-- Adjoining arbitrary zero-weight clauses does not affect any
+scalar observation. Unlike general maximal acceptance, scalar
+acceptance does not depend on the availability of unused partners. -/
+theorem scalar_weightedExecution_zero_extension
+    (he : ∀ i, Q (e i) = P i) (hinj : Function.Injective e)
+    (w : J → ℝ≥0∞) (hz : ∀ j ∉ Set.range e, w j = 0) :
+    weightedExecution (EnrichedObject.embed P) (w ∘ e) A [] =
+      weightedExecution (EnrichedObject.embed Q) w A [] := by
+  classical
+  let F := scalarEmbed e P Q A he
+  let g (d : ScalarClass Q A) := groupoidWeight w (scalarRep Q A d)
+  have hF : Function.Injective F := scalarEmbed_injective e P Q A he hinj
+  have hsupport : Function.support g ⊆ Set.range F := by
+    intro d hd
+    apply scalarEmbed_range e P Q A he d
+    intro j hj
+    by_contra hn
+    have hw : interactionWeight w (scalarRep Q A d) = 0 := by
+      by_contra hn'
+      exact ((list_weight_ne_zero w _).mp hn' j hj) (hz j hn)
+    apply hd
+    simp [g,groupoidWeight,hw]
+  change (∑' c : ScalarClass P A, groupoidWeight (w ∘ e) (scalarRep P A c)) =
+    ∑' d : ScalarClass Q A, g d
+  rw [← hF.tsum_eq hsupport]
+  apply tsum_congr
+  intro c
+  obtain ⟨iso⟩ := scalarEmbed_iso e P Q A he c
+  change groupoidWeight (w ∘ e) (scalarRep P A c) =
+    groupoidWeight w (scalarRep Q A (F c))
+  calc _ = groupoidWeight w ((scalarRep P A c).reindex e) :=
+      (QuantitativeCycle.groupoidWeight_reindex_injective e hinj _ w).symm
+    _ = _ := (groupoidWeight_eq (InstanceIso.ofIso iso)).symm
+
+end ZeroExtension
+
 end QuantitativeZeta
 end Contraction
