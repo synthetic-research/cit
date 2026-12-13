@@ -181,7 +181,8 @@ $(\phi, g^W)$ is an isomorphism from $\Gamma^\alpha$ onto $\Gamma'$ whose
 morphisms at the residual instances are identities, an isomorphism over
 $Y^\flat + W$, and $[\Gamma']^\flat = [\Gamma^\alpha]^\flat$. Conversely,
 $(\mathrm{id}, \alpha)$ is an isomorphism over $Y + W$, so
-$\Expand(\Gamma^\alpha) \cong \Expand(\Gamma)$, and $\Gamma^\alpha$ is
+$\Expand(\Gamma^\alpha) \cong \Expand(\Gamma)$, as expansion is a functor
+(Proposition~\ref{prop:expand}), and $\Gamma^\alpha$ is
 accepted (Lemma~\ref{lem:transport}). The choices $\alpha$ are finitely
 many, since an interaction has finitely many instances and the groups are
 finite. This gives the fibre, and the statement on injectivity is the
@@ -663,12 +664,16 @@ prove these values by hand.
 \end{example}
 
 \begin{proposition}[The weights are forced]\label{prop:weights-forced}
-Let $f$ be a function on the positive integers with $f(1) = 1$. Suppose that
-each class $\delta$ counts $w(\delta)\, f(|\Aut(\delta)|)$, that the
-representation of $X_A$ gives the clause of each class that weight, with
-trivial groups, and that the second identity of
-Theorem~\ref{thm:weights}(3) holds for these counts. Then $f(m) = 1/m$ for
-every $m \ge 1$.
+Suppose that each class $\delta$ has a weight $\varpi(\delta)$, equal to
+$w(\delta)$ when $\Aut(\delta)$ is trivial, that the representation of
+$X_A$ gives the clause of each class its weight, with trivial groups, and
+that the second identity of Theorem~\ref{thm:weights}(3) holds for these
+weights. For $m \ge 1$, let $c_m$ be the cycle of $m$ instances of the
+clause $[\sy b^+, \sy b^-, \sy e^+]$ with weight $1$, a class of its
+execution on $\sy b$ (Proposition~\ref{prop:hierarchy}). Then
+$\varpi(c_m) = 1/m = w(c_m)/|\Aut(c_m)|$. In particular, if
+$\varpi(\delta) = w(\delta)\, f(|\Aut(\delta)|)$ for a function $f$ on the
+positive integers with $f(1) = 1$, then $f(m) = 1/m$ for every $m \ge 1$.
 \end{proposition}
 % status: by hand, proof in the paper
 
@@ -682,10 +687,13 @@ $\Int_{\sy b}(X)$ are the cycles $c_k$, with $|\Aut(c_k)| = k$
 $[\sy a_1, \dots, \sy a_m]$, the classes of $(X + W)_B$ are the cycles $c_m$
 with each occurrence of $\sy e^+$ capped by a distinct
 $[\sy e^-, \sy a_i]$, up to rotation: $m!/m = (m - 1)!$ classes, since the
-rotations act freely on the cappings, each with trivial group, counting
-$1$. Those of the second stage, on $B$, are the $m!$ cappings of the clause
-$[\sy e^+, \dots, \sy e^+]$ of $c_m$, with trivial groups, each counting
-$f(m)$, the weight of that clause. So $m!\, f(m) = (m - 1)!$.
+rotations act freely on the cappings, each with a trivial group and weight
+$1$, so each weighs $1$. Those of the second stage, on $B$, are the $m!$
+cappings of the clause $[\sy e^+, \dots, \sy e^+]$ of $c_m$, with trivial
+groups, each weighing $\varpi(c_m)$, the weight of that clause. So
+$m!\, \varpi(c_m) = (m - 1)!$, that is, $\varpi(c_m) = 1/m$, while
+$w(c_m) = 1$ and $|\Aut(c_m)| = m$. When
+$\varpi(\delta) = w(\delta)\, f(|\Aut(\delta)|)$, this is $f(m) = 1/m$.
 \end{proof}
 
 \begin{remark}[What the weights do not give]\label{rem:weighted-limits}
@@ -958,6 +966,9 @@ $k = G h$ for a morphism $h \colon x \to x'$, and $\psi' = p(h)\, \psi$. It
 is onto, since $G$ is essentially surjective: a pair $(x'', \psi'')$ with an
 isomorphism $k \colon G x \to x''$ lies in the class of
 $(G x, p(k)^{-1} \psi'')$, the image of $[x, a_x^{-1} p(k)^{-1} \psi'']$.
+Programmes equivalent over $\Rc$ are related by such an equivalence, since
+the equivalences of Definition~\ref{def:equivalence} are equivalences over
+$\Rc$ that keep degrees (the text after Definition~\ref{def:over}).
 (2) The framed fibre of $X + W$ is the disjoint union of those of $X$ and of
 $W$, with the same actions.
 \end{proof}

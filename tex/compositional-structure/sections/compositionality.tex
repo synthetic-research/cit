@@ -64,8 +64,8 @@ on $H$.
 \begin{proposition}[The same clauses]\label{prop:same-clauses}
 Let $H$ be a set of symbols, and $X$ and $Y$ programmes.
 \begin{enumerate}
-\item If $X \simeq Y$, then $X \cxs{H} Y$, $X \cxc{H} Y$ and
-  $X \simeq^H_{\mu} Y$.
+\item If $X \simeq Y$, then $X$ and $Y$ have the same images, and
+  $X \cxs{H} Y$, $X \cxc{H} Y$ and $X \simeq^H_{\mu} Y$.
 \item If $X \apc Y$, then $X \cxc{H} Y$ and $X \cxs{H} Y$. If $X \aps Y$,
   then $X \cxs{H} Y$.
 \end{enumerate}
@@ -77,7 +77,8 @@ We prove this by hand. Let $W$ be free of $H$. (1) Sums respect $\simeq$, so
 $X + W \simeq Y + W$, and $(X + W)_{\Sym} \simeq (Y + W)_{\Sym}$ by
 Lemma~\ref{lem:A2}. An equivalence over $\Rc$ induces a bijection of classes
 that carries each labelled clause to a variant and keeps the weights and the
-automorphism groups, up to isomorphism; so the three images agree.
+automorphism groups, up to isomorphism; so equivalent programmes have the
+same images, and those of $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ agree.
 
 (2) By Lemma~\ref{lem:pruning}, removing items inert for $H$ from the
 supports changes no interaction groupoid $\Int_{\Sym}(X + W)$, so we may
@@ -558,7 +559,9 @@ identities. So $\Expand$ is an equivalence of groupoids with inverse
 $\Collapse$; it lies over $\Rc$ and keeps weights and degrees, by
 Proposition~\ref{prop:expand}. The obligations of $(X_A + W)_B$ and of
 $(X + W)_{A \cup B}$ are both $\ob(X) \cup \ob(W)$, which gives the first
-equivalence of programmes; the second is the case $W = 0$. For the third, an
+equivalence of programmes; the second is the case $W = 0$, since
+$X_A + 0 \cong X_A$ and $X + 0 \cong X$ (Definition~\ref{def:clauses})
+and execution respects $\simeq$ (Lemma~\ref{lem:A2}). For the third, an
 interaction accepted on $\emptyset$ has no link, hence, being connected, one
 instance; conversely, an interaction with one instance and no link is
 accepted on $\emptyset$, since it is solvable and nothing is required on
@@ -717,11 +720,12 @@ No isomorphism joins interactions of the two kinds, since an isomorphism
 carries objects of $X$ to objects of $X$. So $\Int_A(X + Y)$ is the disjoint
 union of $\Int_{A, \ob(X)}(X)$, which is $X_A$, and of
 $\Int_\emptyset(Y) \simeq Y$ (Theorem~\ref{thm:staging}), with the
-obligations $\ob(X) \cup \ob(Y)$ on both sides. For (4), by (L1), (L2) and
-Lemma~\ref{lem:A2},
+obligations $\ob(X) \cup \ob(Y)$ on both sides. For (4), by (L1), (L2),
+Lemma~\ref{lem:A2} and the commutativity of sums
+(Definition~\ref{def:clauses}),
 \[
   (X + Y)_{A \cup B} \simeq ((X + Y)_A)_B \simeq (X_A + Y)_B
-  \simeq (Y + X_A)_B \simeq Y_B + X_A,
+  \simeq (Y + X_A)_B \simeq Y_B + X_A \cong X_A + Y_B,
 \]
 since $Y$ is free of $A$, and $X_A$ is free of $B$, as $\ob(X_A) = \ob(X)$.
 (5) follows from (L1), since $A \cup A = A$ and $A \cup B = B \cup A$.
@@ -792,8 +796,8 @@ of an interaction over $Y + W$ that carries an index of $Y$ is a
 
 \begin{corollary}[One execution, with the groups of its classes]%
 \label{cor:one-execution}
-Let $X$ and $W$ be programmes whose groups are trivial, $W$ free of $A$, $B$
-a set of symbols, and $Y$ a skeletal presentation of $X_A$.
+Let $X$ and $W$ be programmes, $W$ free of $A$, $B$ a set of symbols, and
+$Y$ a skeletal presentation of $X_A$.
 \begin{enumerate}
 \item Expansion induces a bijection of classes, which keeps residuals up to
   variants:
@@ -809,21 +813,25 @@ a set of symbols, and $Y$ a skeletal presentation of $X_A$.
   in the class of $\Gamma$.
 \end{enumerate}
 \end{corollary}
-% status: Lean Contraction.SymmetricClass.expansionEquiv,
+% status: partly Lean: Contraction.SymmetricClass.expansionEquiv,
 % Contraction.SymmetricClass.expansionEquivOr,
 % Contraction.SymmetricClass.residual_expansionClass,
 % Contraction.SymmetricClass.residual_expansionEquivOr,
 % Contraction.autMulEquiv,
-% Contraction.expansionClass_eq_iff_toSymmetricClass_eq, at main 8438f77d
+% Contraction.expansionClass_eq_iff_toSymmetricClass_eq, at main 8438f77d,
+% for programmes whose groups are trivial; by hand: programmes with groups,
+% proof in the paper
 
 \begin{leanline}
+For programmes whose groups are trivial:
 \lean{Contraction.SymmetricClass.expansionEquiv}, for $A \subseteq B$, and
 \lean{Contraction.SymmetricClass.expansionEquivOr}, for all $A$ and $B$,
 with \lean{Contraction.SymmetricClass.residual\_expansionClass} and
 \lean{Contraction.SymmetricClass.residual\_expansionEquivOr} for the
 residuals; \lean{Contraction.autMulEquiv};
 \lean{Contraction.expansionClass\_eq\_iff\_toSymmetricClass\_eq}. Lean calls
-the isomorphisms of interactions over $Y + W$ \emph{symmetric}.
+the isomorphisms of interactions over $Y + W$ \emph{symmetric}. We prove
+the general case here.
 \end{leanline}
 
 \begin{proof}
@@ -1002,13 +1010,14 @@ groups kept here.
 \end{leanline}
 
 \begin{proof}
-We prove this by hand. (i) holds by reindexing. (ii) If $W$ is free of $H$
+We prove this by hand. (i) holds by reindexing
+(Definition~\ref{def:clauses}). (ii) If $W$ is free of $H$
 and $Z$ is free of $H$, then $Z + W$ is free of $H$, which gives the first
 statement. If $W$ is free of $H \cup A$, then by Theorem~\ref{thm:staging}
 $(X_A + W)_{\Sym} \simeq (X + W)_{\Sym}$, and likewise for $Y$; the images
 of $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ agree, since $W$ is free of $H$, and
 equivalent programmes have the same images
-(Proposition~\ref{prop:same-clauses}). (iii) and (v) are
+(Proposition~\ref{prop:same-clauses}(1)). (iii) and (v) are
 Corollary~\ref{cor:laws}. (iv) By Theorem~\ref{thm:staging}, with $Z$ as the
 programme free of $A$, $((X + Y)_A + Z)_B \simeq (X + Y + Z)_{A \cup B}$;
 with $X$ as the programme free of $B$, and Lemma~\ref{lem:A2} for the

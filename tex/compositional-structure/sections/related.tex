@@ -649,7 +649,9 @@ to~\ref{q:groups-plain}), and so is minimality.
 \paragraph{Groups.}
 Gassmann equivalence of subgroups is defined in
 Section~\ref{sec:characters}, which ends with the Gassmann obstruction
-(Corollary~\ref{thm:gassmann}).
+(Corollary~\ref{thm:gassmann}), under either completion.
+Example~\ref{ex:sixteen} shows the identification it forces, under
+structural maximality.
 
 \begin{example}[Sixteen positions]\label{ex:sixteen}
 For $d \geq 1$, let $L_d := [\sy e^+(\sy a), \ldots, \sy e^+(\sy a)]$ have
@@ -1054,7 +1056,14 @@ by hand.
 % status: by hand, proof in the paper
 
 \paragraph{Labels, obligations and weights.}
-Without groups, three more identifications are forced.
+Without groups, three more identifications are forced, all shown under
+structural maximality. Example~\ref{ex:invisible-label} shows two, on
+residual programmes whose values have both signs of one symbol: a label
+that every context requires, and obligations equivalent once the items
+inert for $H$ are pruned. Example~\ref{ex:redistributed-weights} shows the
+third, weights redistributed among indices with the same labelled clause.
+Under closure, on one-sided literal families, Theorem~\ref{thm:full-counts}
+makes every label invisible to counts.
 
 \begin{example}[An invisible label]\label{ex:invisible-label}
 Let $H := \{\sy h, \sy g\}$, let $\sy f$ be a symbol outside $H$, $\sy s$ a
@@ -1139,7 +1148,10 @@ requires, its value kept (Example~\ref{ex:invisible-label}); obligations
 that are
 equivalent once the items inert for $H$ are pruned
 (Lemma~\ref{lem:pruning}, Proposition~\ref{prop:obligations-equivalent}
-and Example~\ref{ex:invisible-label}); weights redistributed among indices
+and Example~\ref{ex:invisible-label}), that is, whose pruned obligations
+have the same bases up to variants (Corollary~\ref{cor:basis}(2)), which,
+given enough fresh symbols, are their most general literals
+(Corollary~\ref{cor:basis}(4)); weights redistributed among indices
 with the same labelled clause, degree and group
 (Example~\ref{ex:redistributed-weights}); and, with groups, a group
 replaced by one whose image is Gassmann equivalent, with $w/|G|$ kept
@@ -1150,8 +1162,10 @@ and $Y$ with private symbols $H$, the relations $X \cxc{H} Y$ and
 $X \simeq^H_\mu Y$ hold together exactly when $X_H \approx Y_H$. On one
 clause with interchangeable positions, the counts see exactly the Gassmann
 class of the image of the group, and the weights only its order
-(Theorem~\ref{thm:wheels}). Residual programmes of plain programmes have
-weights $1$, so for plain programmes the third identification does not
+(Theorem~\ref{thm:wheels}). Under closure, on one-sided literal families,
+Theorem~\ref{thm:full-counts} settles counts: refined by degree, they see
+exactly the character with labels forgotten. Residual programmes of plain
+programmes have weights $1$, so for plain programmes the third identification does not
 arise. For them the problem is open in general, and so is its version for
 weights alone: whether $X \simeq^H_\mu Y$ implies $X_H \approx Y_H$. On
 ground programmes with one partner, Theorem~\ref{thm:one-partner} proves
@@ -1200,7 +1214,10 @@ the computation above their parts over $K$ have the same character, and
 Corollary~\ref{cor:factoring}(2), with the other parts in the context,
 Lemma~\ref{lem:pruning} and Corollary~\ref{cor:laws}(3) give the counts.
 So the question asks what lies between the character, with the weights, and
-equivalence over $\Rc$. By Theorem~\ref{thm:one-partner}, in
+equivalence over $\Rc$. It is posed under structural maximality. Under
+closure, on one-sided literal families, Theorem~\ref{thm:full-counts}(1)
+answers it for counts, and only the realisability of such parts by plain
+programmes remains. By Theorem~\ref{thm:one-partner}, in
 Appendix~\ref{app:one-partner}, they cannot both be ground and one-partner
 on $H$, given enough symbols outside $H$.
 

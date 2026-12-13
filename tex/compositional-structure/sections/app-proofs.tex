@@ -641,7 +641,8 @@ and the last claim follows.
 (2) By~(1), $\mathrm{ef}_A(P)$ has, up to reindexing and variants, the
 clauses of $r(P^{\cl}_A)$, in which $\sy k$ does not occur, and two plain
 programmes related so have the same executions, up to variants of the plain
-residuals. Applying~(1) to $X := r(P^{\cl}_A)$ on $B$, and to $X := P$ on
+residuals (Lemma~\ref{lem:A2} and the text after
+Definition~\ref{def:equivalence}). Applying~(1) to $X := r(P^{\cl}_A)$ on $B$, and to $X := P$ on
 $A \cup B$, the two sides have the counts of
 $r((r(P^{\cl}_A))^{\cl}_B)$ and of $r(P^{\cl}_{A \cup B})$, which
 Theorem~\ref{thm:closure}(1) compares on sets, and
@@ -1039,7 +1040,8 @@ are some but not all of the nodes that hold $z$. So $g_1$ is a variant of an
 immediate generalisation of $m$, which therefore lies in $\Hull(T)$.
 
 Up to variants, $m$ has finitely many immediate generalisations, and
-membership in $\Hull(T)$ is decidable (Theorem~\ref{thm:deciding-hull}). By
+membership in $\Hull(T)$ is decidable: by Theorem~\ref{thm:deciding-hull}
+when $T$ is nonempty, and trivially when $T$ is empty, whose hull is empty. By
 Corollary~\ref{cor:basis}(3), a literal $f^s(m)$ lies in $\Basis_A(O)$ up
 to variants exactly when $f \in A$ and $m$ is most general in
 $\Hull(O_{f^s})$.
