@@ -213,9 +213,7 @@ private theorem merge_substitutions {a b : Term Symbol} (h : Disjoint a b)
     simp [ν, hx]
   · apply Term.subst_congr_of_absent
     intro x hx
-    have ha : Term.Absent x a := by
-      by_contra hn
-      exact hx (h x hn)
+    have ha : Term.Absent x a := Classical.byContradiction fun hn => hx (h x hn)
     simp [ν, ha]
 
 /-- Refining a linear pattern is exactly a possible substitution instance
@@ -286,7 +284,7 @@ def nodes : Term Symbol → Nat
   | .pair a b => 1 + nodes a + nodes b
 
 theorem nodes_pos (t : Term Symbol) : 0 < nodes t := by
-  cases t <;> simp [nodes]
+  cases t <;> simp [nodes] <;> omega
 
 theorem nodes_le_subst (ρ : Nat → Term Symbol) (t : Term Symbol) :
     nodes t ≤ nodes (t.subst ρ) := by
@@ -358,6 +356,66 @@ theorem principal_middle_holes {a b : Term Symbol} {μ : Nat → Term Symbol}
   have hcounts := holes_eq_of_instances μ θ hback hforward
   rw [← hcounts]
   exact holes_le_bound hc
+
+
+/-! ## Transfer to the two outer endpoints -/
+
+/-- Variable occurrence list, in tree order. -/
+def occurrences : Term Symbol → List Nat
+  | .var x => [x]
+  | .symbol _ => []
+  | .pair a b => occurrences a ++ occurrences b
+
+/-- After substitution, the occurrence count is the sum of the counts
+of the images of the original variable occurrences. -/
+theorem holes_subst_sum (ρ : Nat → Term Symbol) (t : Term Symbol) :
+    holes (t.subst ρ) = ((occurrences t).map fun x => holes (ρ x)).sum := by
+  induction t with
+  | var x => simp [occurrences, Term.subst_var]
+  | symbol s => simp [occurrences, Term.subst_symbol, holes]
+  | pair a b ih₁ ih₂ =>
+    simp only [Term.subst_pair, holes, occurrences, List.map_append,
+      List.sum_append, ih₁, ih₂]
+
+private theorem perm_sum_map (f : Nat → Nat) {xs ys : List Nat}
+    (h : xs.Perm ys) : (xs.map f).sum = (ys.map f).sum := by
+  induction h with
+  | nil => rfl
+  | cons _ _ ih => simp [ih]
+  | swap _ _ _ =>
+    simp only [List.map_cons, List.sum_cons]
+    omega
+  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+
+/-- The same variable multiset has the same occurrence count under
+every substitution, independent of the arrangement of the tree. -/
+theorem holes_subst_eq_of_perm {a b : Term Symbol} (ρ : Nat → Term Symbol)
+    (h : (occurrences a).Perm (occurrences b)) :
+    holes (a.subst ρ) = holes (b.subst ρ) := by
+  rw [holes_subst_sum, holes_subst_sum]
+  exact perm_sum_map (fun x => holes (ρ x)) h
+
+/-- Full binary-flow occurrence bound for a principal middle unifier.
+The endpoint permutation conditions express preservation of each
+variable's occurrence multiplicity within a source flow. Balance
+(depth preservation) is not required for this numerical bound. -/
+theorem principal_flow_holes {u v s t : Term Symbol} {μ : Nat → Term Symbol}
+    (hleft : (occurrences u).Perm (occurrences v))
+    (hright : (occurrences s).Perm (occurrences t))
+    (hv : Linear v) (hs : Linear s) (hd : Disjoint v s)
+    (hμ : FiniteUnification.Principal [(v, s)] μ) :
+    holes (u.subst μ) ≤ resourceBound (holes u) (holes s) ∧
+      holes (t.subst μ) = holes (u.subst μ) := by
+  have hm := principal_middle_holes hv hs hd hμ
+  have huv := holes_subst_eq_of_perm μ hleft
+  have hst := holes_subst_eq_of_perm μ hright
+  have he := ((FiniteUnification.solves_cons_iff v s [] μ).mp hμ.1).1
+  have hraw : holes u = holes v := by
+    simpa only [Term.subst_id] using holes_subst_eq_of_perm Term.var hleft
+  constructor
+  · rw [huv, hraw]
+    exact hm
+  · rw [← hst, ← he, huv]
 
 end ResourceOverlay
 end TranscendentalSyntax
