@@ -66,6 +66,32 @@ theorem pair_source_iff (c : Symbol) (s t : Term Symbol) :
       rfl
     · simp [family,hp,flowClause,Clause.subst,Item.subst,Literal.subst,hu,hv]
 
+theorem ground_support_of_pair_scalar (c : Symbol)
+    (F : ι → Option (Pair Symbol)) (G : ι' → Option (Pair Symbol))
+    (hsc : ScalarSupport F → ScalarSupport G)
+    (hpa : ∀ s t, PairSupport F s t → PairSupport G s t)
+    (D : Clause Symbol) (hD : SourceGroundSupport (family a b F) D) :
+    SourceGroundSupport (family a b G) D := by
+  obtain ⟨i,hi⟩ := hD
+  obtain ⟨ρ,hρ,hperm⟩ := (ground_instance_iff c _ _).mp hi
+  have hbase : SourceGroundSupport (family a b F) ((family a b F i).subst ρ) :=
+    ⟨i,(ground_instance_iff c _ _).mpr ⟨ρ,hρ,List.Perm.refl _⟩⟩
+  have hG : SourceGroundSupport (family a b G) ((family a b F i).subst ρ) := by
+    cases hf : F i with
+    | none =>
+      change SourceGroundSupport (family a b G) ((family a b F i).subst ρ)
+      rw [show (family a b F i).subst ρ = [] from by simp [family,hf,Clause.subst]]
+      exact scalar_source_iff.mpr (hsc ⟨i,hf⟩)
+    | some uv =>
+      obtain ⟨u,v⟩ := uv
+      rw [show (family a b F i).subst ρ = flowClause a b (u.subst ρ) (v.subst ρ) from by
+        simp [family,hf,flowClause,Clause.subst,Item.subst,Literal.subst]] at hbase ⊢
+      exact (pair_source_iff c _ _).mpr (hpa _ _ ((pair_source_iff c _ _).mp hbase))
+  obtain ⟨j,hj⟩ := hG
+  obtain ⟨σ,hσ,hp⟩ := (ground_instance_iff c _ _).mp hj
+  exact ⟨j,(ground_instance_iff c _ _).mpr ⟨σ,hσ,hp.trans hperm⟩⟩
+
+
 theorem ground_equivalent_iff (c : Symbol) (Q : ι' → Option (Pair Symbol)) :
     GroundEquivalent (family a b P) (family a b Q) ↔
       (ScalarSupport P ↔ ScalarSupport Q) ∧ (∀ s t, PairSupport P s t ↔ PairSupport Q s t) := by
@@ -76,32 +102,8 @@ theorem ground_equivalent_iff (c : Symbol) (Q : ι' → Option (Pair Symbol)) :
       (pair_source_iff (a := a) (b := b) (P := P) c s t).symm.trans
         ((h (flowClause a b s t)).trans (pair_source_iff c s t))⟩
   · rintro ⟨hscalar,hpair⟩ D
-    have transfer : ∀ {κ κ' : Type _} (F : κ → Option (Pair Symbol))
-        (G : κ' → Option (Pair Symbol)),
-        (ScalarSupport F → ScalarSupport G) →
-        (∀ s t, PairSupport F s t → PairSupport G s t) →
-        SourceGroundSupport (family a b F) D → SourceGroundSupport (family a b G) D := by
-      intro κ κ' F G hsc hpa hD
-      obtain ⟨i,hi⟩ := hD
-      obtain ⟨ρ,hρ,hperm⟩ := (ground_instance_iff c _ _).mp hi
-      have hbase : SourceGroundSupport (family a b F) ((family a b F i).subst ρ) :=
-        ⟨i,(ground_instance_iff c _ _).mpr ⟨ρ,hρ,List.Perm.refl _⟩⟩
-      have hG : SourceGroundSupport (family a b G) ((family a b F i).subst ρ) := by
-        cases hf : F i with
-        | none =>
-          change SourceGroundSupport (family a b G) ((family a b F i).subst ρ)
-          rw [show (family a b F i).subst ρ = [] from by simp [family,hf,Clause.subst]]
-          exact scalar_source_iff.mpr (hsc ⟨i,hf⟩)
-        | some uv =>
-          obtain ⟨u,v⟩ := uv
-          rw [show (family a b F i).subst ρ = flowClause a b (u.subst ρ) (v.subst ρ) from by
-            simp [family,hf,flowClause,Clause.subst,Item.subst,Literal.subst]] at hbase ⊢
-          exact (pair_source_iff c _ _).mpr (hpa _ _ ((pair_source_iff c _ _).mp hbase))
-      obtain ⟨j,hj⟩ := hG
-      obtain ⟨σ,hσ,hp⟩ := (ground_instance_iff c _ _).mp hj
-      exact ⟨j,(ground_instance_iff c _ _).mpr ⟨σ,hσ,hp.trans hperm⟩⟩
-    exact ⟨transfer P Q hscalar.mp (fun s t => (hpair s t).mp),
-      transfer Q P hscalar.mpr (fun s t => (hpair s t).mpr)⟩
+    exact ⟨ground_support_of_pair_scalar c P Q hscalar.mp (fun s t => (hpair s t).mp) D,
+      ground_support_of_pair_scalar c Q P hscalar.mpr (fun s t => (hpair s t).mpr) D⟩
 
 /-- The observation family is precisely ground support: one scalar
 observation and every singleton-marker pair test. -/
