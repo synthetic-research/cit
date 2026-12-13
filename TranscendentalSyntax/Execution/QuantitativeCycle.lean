@@ -1,3 +1,4 @@
+import TranscendentalSyntax.Examples.Loop
 import TranscendentalSyntax.Examples.Cycles
 import TranscendentalSyntax.Execution.ResourceInteraction
 import TranscendentalSyntax.Execution.Reindexing
