@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.QuantitativeCycle
+import TranscendentalSyntax.Execution.QuantitativeCycleLabels
 import TranscendentalSyntax.Execution.ResourceFiniteSupport
 import TranscendentalSyntax.Execution.ResourceSplitFull
 import TranscendentalSyntax.Execution.ResourceSplitIntrinsic
