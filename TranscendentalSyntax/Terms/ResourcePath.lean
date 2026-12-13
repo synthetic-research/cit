@@ -41,10 +41,10 @@ def allAbsent (x : Nat) : Path Symbol → Prop
   | .one a b => Term.Absent x a ∧ Term.Absent x b
   | .cons a b p => Term.Absent x a ∧ Term.Absent x b ∧ p.allAbsent x
 
-def scoped : Path Symbol → Prop
+def freshScopes : Path Symbol → Prop
   | .one _ _ => True
   | .cons a b p =>
-    (∀ x, ¬ Term.Absent x (.pair a b) → p.allAbsent x) ∧ p.scoped
+    (∀ x, ¬ Term.Absent x (.pair a b) → p.allAbsent x) ∧ p.freshScopes
 
 def allRules (P : Term Symbol → Term Symbol → Prop) : Path Symbol → Prop
   | .one a b => P a b
@@ -69,7 +69,8 @@ theorem congr_on (p : Path Symbol) {ρ σ : Nat → Term Symbol}
       Term.subst_congr_of_absent fun x hx => h x fun he => hx he.1
     have hb : b.subst ρ = b.subst σ :=
       Term.subst_congr_of_absent fun x hx => h x fun he => hx he.2
-    exact ⟨ha, hb, Iff.rfl⟩
+    refine ⟨ha, hb, ?_⟩
+    constructor <;> intro _ e he <;> cases he
   | cons a b p ih =>
     have ha : a.subst ρ = a.subst σ :=
       Term.subst_congr_of_absent fun x hx => h x fun he => hx he.1
@@ -95,7 +96,7 @@ theorem realizes_of_solves (p : Path Symbol) (ρ : Nat → Term Symbol)
 
 /-- Fresh copies permit merging all local witnesses into a single
 substitution that solves the actual finite list of path equations. -/
-theorem solves_of_realizes (p : Path Symbol) (hs : p.scoped)
+theorem solves_of_realizes (p : Path Symbol) (hs : p.freshScopes)
     {x y : Term Symbol} (h : p.realizes x y) :
     ∃ ρ : Nat → Term Symbol, Solves p.equations ρ ∧
       p.first.subst ρ = x ∧ p.last.subst ρ = y := by
@@ -170,7 +171,7 @@ theorem endpoint_factor (p : Path Symbol) {μ ν : Nat → Term Symbol}
 
 /-- Ground a principal realization, apply a rule-preserving operation,
 then factor the resulting realization through the same principal endpoints. -/
-theorem principal_map (p : Path Symbol) (hs : p.scoped)
+theorem principal_map (p : Path Symbol) (hs : p.freshScopes)
     (P : Term Symbol → Term Symbol → Prop) (hp : p.allRules P)
     {μ : Nat → Term Symbol} (hm : Principal p.equations μ)
     (d : Symbol) (F : Term Symbol → Term Symbol)
@@ -185,7 +186,8 @@ theorem principal_map (p : Path Symbol) (hs : p.scoped)
   have hρ : Solves p.equations ρ := by
     intro e he
     have hh := congrArg (Term.subst γ) (hm.1 e he)
-    simpa only [Term.subst_comp, ρ, compose] using hh
+    rw [Term.subst_comp, Term.subst_comp] at hh
+    exact hh
   have hr := p.realizes_of_solves ρ hρ
   have hmap := p.map_realization P hp F hF hr
   obtain ⟨ν, hn, hf, hl⟩ := p.solves_of_realizes hs hmap
@@ -202,7 +204,7 @@ def capTwoRule (M : Nat) (a b : Term Symbol) : Prop :=
 
 /-- Complete path-level pruning and principal factorization; only the
 height bound is a separate hypothesis. -/
-theorem principal_size_of_height (p : Path Symbol) (hs : p.scoped)
+theorem principal_size_of_height (p : Path Symbol) (hs : p.freshScopes)
     (M H : Nat) (hp : p.allRules (capTwoRule M))
     {μ : Nat → Term Symbol} (hm : Principal p.equations μ)
     (c d : Symbol) (hf : height (p.first.subst μ) ≤ H)
