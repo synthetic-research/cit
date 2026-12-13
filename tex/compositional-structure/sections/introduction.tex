@@ -358,9 +358,9 @@ sources' statements, most results on plain staging under both completions,
 and, for programmes whose groups are trivial, the staging theorem for one
 execution, contextual staging on sets and, under rigidity, on counts, and the
 weighted counts when the symbols executed first are among those executed
-second. We prove the normal forms of obligations, the staging theorem for
-programmes with groups, its consequences and coherence, the weighted counts
-in general, the counts theorem and full abstraction for counts,
+second. We prove the staging theorem for programmes with groups, its
+consequences and coherence, the normal forms of obligations, the weighted
+counts in general, the counts theorem and full abstraction for counts,
 Section~\ref{sec:polynomial}, the representations and the limits by hand.
 Appendix~\ref{app:check} describes a computation that checks the staging
 theorem on small ground programmes, and
@@ -374,15 +374,16 @@ found in the literature, we mean in the sources searched by our survey
 
 \paragraph{Plan of the paper.}
 Section~\ref{sec:calculus} presents the calculus: terms, programmes with
-groups and obligations, interactions and their completions, and normal
-forms of obligations.
+groups and obligations, interactions and their completions, and the
+equivalence of obligations.
 Section~\ref{sec:execution} defines the interaction groupoid, the residual
 programme and its observations. Section~\ref{sec:compositionality} proves
-the staging theorem and the laws of composition.
+the staging theorem and the laws of composition, and gives normal forms of
+obligations.
 Section~\ref{sec:polynomial} shows that execution is a polynomial functor,
 that staging is substitution, exactly under a condition on the labels,
-that structural maximality is not a functor, which properties of the
-calculus staging uses, and that staging adds multiplicities.
+that staging adds multiplicities, that structural maximality is not a
+functor, and which properties of the calculus staging uses.
 Section~\ref{sec:representations} says what each observation needs.
 Section~\ref{sec:loss} shows what plain staging loses, under closure and
 under structural maximality, and when it still composes.
@@ -393,5 +394,7 @@ Section~\ref{sec:related} discusses related work and ends with open problems
 Appendix~\ref{app:sources} lists the sources'
 statements that fail as printed, Appendix~\ref{app:correspondence} relates
 our definitions to ES2022's, Appendix~\ref{app:proofs} gives the longer
-proofs by hand and the computed checks, and Appendix~\ref{app:lean} lists
-the Lean declarations.
+proofs by hand and the computed checks, Appendix~\ref{app:maximality} proves
+the results on composition under structural maximality,
+Appendix~\ref{app:one-partner} proves the one-partner theorem, and
+Appendix~\ref{app:lean} lists the Lean declarations.

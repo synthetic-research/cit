@@ -8,8 +8,8 @@ of Section~\ref{sec:reconstruction}; in Appendix~\ref{app:limits}, limit
 results of Section~\ref{sec:limits}; in
 Appendix~\ref{app:explicit-forms}, the claims of
 Section~\ref{sec:explicit-forms} about explicit forms; and in
-Appendix~\ref{app:obligations}, results of Section~\ref{sec:finite-symbols}
-on obligations. The library states none of them, except the conclusion of
+Appendix~\ref{app:obligations}, results of
+Section~\ref{sec:obligations-context} on obligations. The library states none of them, except the conclusion of
 Proposition~\ref{prop:redundancy}, which is its theorem \leanref{F29}.
 Appendix~\ref{app:check} describes a computation that checks the staging
 theorem on small ground programmes, and
@@ -691,14 +691,173 @@ residuals has a literal, so by~(1) the two sides of~(3) have the classes and
 plain residuals of its staged and direct executions, which differ on counts.
 
 % ===========================================================================
-\subsection{Obligations over a finite set of symbols}\label{app:obligations}
+\subsection{Obligations}\label{app:obligations}
 % ===========================================================================
 
-We prove here Theorem~\ref{thm:deciding-hull} and the claims of
-Example~\ref{ex:infinite-basis}. Nodes, depths and the matching of terms
-are as in Section~\ref{sec:normal-forms}. Both proofs separate distinct
-terms by ground instances built from the terms $\nil_n$ of depth $n$, with
+We prove here Lemma~\ref{lem:generalisations},
+Theorems~\ref{thm:inclusion}, \ref{thm:most-general},
+\ref{thm:ground-instances} and~\ref{thm:deciding-hull},
+Propositions~\ref{prop:hull}, \ref{prop:linear}
+and~\ref{prop:basis-membership}, Corollary~\ref{cor:basis}, and the
+claims of Example~\ref{ex:infinite-basis}. Nodes, depths and the matching
+of terms are as in Section~\ref{sec:normal-forms}. The proofs of
+Theorem~\ref{thm:deciding-hull} and Example~\ref{ex:infinite-basis}
+separate distinct terms by ground instances built from the terms
+$\nil_n$ of depth $n$, with
 $\nil_0 := \nil$ and $\nil_{n+1} := (\nil_n, \nil)$.
+
+\paragraph{Proof of Lemma~\ref{lem:generalisations}.}
+We prove this by hand. (1) Let $e = \theta(e')$ and $e' = \theta'(e)$. Then
+$\theta' \circ \theta$ fixes every variable $y$ of $e'$, and, as in the
+proof of Lemma~\ref{lem:principal-unique}, $\theta(y)$ is a variable, since
+a substitution sends a symbol to itself and a pair to a pair, and
+$\theta(y_1) = \theta(y_2)$ gives $y_1 = y_2$. So $\theta$ is a renaming of
+the variables of $e'$, and it carries $e'$ onto $e$.
+
+(2) The generalisations of a literal $f^s(t)$ are the literals $f^s(g)$ for
+the generalisations $g$ of $t$, so we treat a term $t$. Let $t = \theta(g)$.
+By induction on $g$, every node of $g$ is a node of $t$, and $t$ holds there
+what $g$ holds, except at the nodes where $g$ holds a variable $y$, where
+the subterm of $t$ is $\theta(y)$. Let $V$ be the set of these nodes. The
+nodes of $g$ are the nodes of $t$ that have no proper prefix in $V$, so $g$
+is determined by $V$ and by the variable at each node of $V$, and, up to
+variants, by $V$ and by the partition of $V$ into the sets of nodes that
+hold the same variable. Since $t$ has finitely many nodes, there are
+finitely many such sets and partitions.
+
+(3) Let $e \in M$. By (2), the items of $M$ of which $e$ is an instance fall
+into finitely many classes of variants, and by (1) the instance relation
+orders these classes. Choose a class that is maximal among them, and an item
+$n$ in it. Then $n$ is most general in $M$: if $n$ is an instance of
+$n' \in M$, then so is $e$, so the class of $n'$ is among those considered,
+and by maximality it is the class of $n$, so that $n'$ is an instance of
+$n$. And $\Max(M)$ contains a variant of $n$, of which $e$ is an instance.
+
+\paragraph{Proof of Theorem~\ref{thm:inclusion}.}
+We prove this by hand. (1) Let $\ell \in \Req_A(O)$, with a partner $o$ in
+$O$. Then $o$ has the symbol of $\ell$, which lies in $A$, so
+$o = \theta(o')$ for a literal $o'$ of $O'$ and a substitution $\theta$, and
+Fact~\ref{fact:descent} gives $\ell \dual o'$. So $\ell \in \Req_A(O')$.
+
+(2) Let $x_1, \dots, x_k$ be the variables of $u$, let $\gamma$ be the
+substitution $x_i \mapsto c_i$, and let $g := \gamma(u)$, a ground term. The
+literal $f^{\bar s}(g)$ is complementary to $o$, since $g$ is a common
+instance of $g$ and $u$, and its symbol lies in $A$; so it lies in
+$\Req_A(O) \subseteq \Req_A(O')$, and it has a partner $o' = f^s(v)$ in
+$O'$. Then $\rho(g) = \theta(v)$ for some substitutions $\rho$ and $\theta$,
+and $g = \theta(v)$, since $g$ is ground. Let $\beta$ be the map on terms
+that replaces each symbol $c_i$ by the variable $x_i$, fixes the variables
+and the other symbols, and commutes with pairs; it is well defined because
+the $c_i$ are distinct. By induction on terms, $\beta(\gamma(u)) = u$,
+since no $c_i$ occurs in $u$, and $\beta(\theta(v)) = \theta'(v)$ for the
+substitution $\theta'(y) := \beta(\theta(y))$, since no $c_i$ occurs in $v$.
+So $u = \beta(\theta(v)) = \theta'(v)$, and $o = \theta'(o')$.
+
+\paragraph{Proof of Theorem~\ref{thm:most-general}.}
+We prove this by hand. (1) Since $\Max_A(O) \subseteq \lit_A(O)$,
+\[
+  \Req_A(\Max_A(O)) \subseteq \Req_A(\lit_A(O)) = \Req_A(O).
+\]
+Every literal of $\lit_A(O)$ is an instance of a literal of $\Max_A(O)$
+(Lemma~\ref{lem:generalisations}(3)), so Theorem~\ref{thm:inclusion}(1)
+gives the converse inclusion. If a literal $m$ of $\Max_A(O)$ is an instance
+of another, $m'$, then $m'$ is an instance of $m$, which is most general,
+and the two are variants (Lemma~\ref{lem:generalisations}(1)); but
+$\Max_A(O)$ contains one literal from each class.
+
+(2) Since $O$ and $O'$ have enough fresh symbols on $A$,
+Theorem~\ref{thm:inclusion}(2) applies to every literal of $O$ on $A$, with
+symbols that occur in the argument of no literal of $O$ or $O'$, and
+symmetrically to every literal of $O'$ on $A$; with
+Theorem~\ref{thm:inclusion}(1), (a) and (b) are equivalent. Assume (b),
+and let $m \in \Max_A(O)$. Then $m$ is an instance of a literal $m'$ of
+$O'$, which is an instance of a literal $m''$ of $O$.
+As $m$ is most general, $m''$ is an instance of $m$, hence so is $m'$, and
+$m$ and $m'$ are variants (Lemma~\ref{lem:generalisations}(1)). And $m'$ is
+most general in $\lit_A(O')$: if $m'$ is an instance of $n' \in \lit_A(O')$,
+then $n'$ is an instance of some $n \in \lit_A(O)$, of which $m$ is an
+instance; so $n$ is an instance of $m$, and $n'$ one of $m'$. So $m$ is a
+variant of a literal of $\Max_A(O')$, and symmetrically; this is (c).
+Conversely, if (c) holds, every literal of $O$ on $A$ is an instance of one
+of $\Max_A(O)$ (Lemma~\ref{lem:generalisations}(3)), which is a variant of
+one of $\Max_A(O') \subseteq O'$, and symmetrically; this is (b).
+
+(3) Since $\Max_A(O) \subseteq O$, the sets $O$ and $\Max_A(O)$ have the
+same literals as $O$ and $O$, so they have enough fresh symbols on $A$, and
+they are equivalent on $A$ by (1). If $O'$ is one of the sets considered,
+then by (2) every literal of $\Max_A(O)$ is a variant of a literal of
+$\Max_A(O') \subseteq O'$.
+
+(4) Matching every ordered pair of literals of $O$ on $A$ takes at most
+$|O|^2$ matchings, and decides which literals are most general, and which
+of these are variants of each other (Lemma~\ref{lem:generalisations}(1)).
+
+\paragraph{Proof of Theorem~\ref{thm:ground-instances}.}
+We prove this by hand. (1) A common ground instance $g = \rho(t) =
+\theta(u)$ makes the two literals complementary. Conversely, if
+$\rho(t) = \theta(u) =: w$, let $\sigma$ send every variable to $\nil$; then
+$\sigma(w)$ is ground, and $\sigma(w) = (\sigma \circ \rho)(t) =
+(\sigma \circ \theta)(u)$. (2) By (1), the partners of $f^{\bar s}(u)$ in
+$O$ are the literals $f^s(t)$, $t \in O_{f^s}$, such that $\Gr(u)$ meets
+$\Gr(t)$. (3) If the sets $\Gr(O_{f^s})$ and $\Gr(O'_{f^s})$ agree for every
+$f \in A$ and both signs, then $O$ and $O'$ require the same literals on $A$,
+by (2). Conversely, a ground term $g$ has $\Gr(g) = \{g\}$, so by (2) the
+literal $f^{\bar s}(g)$ lies in $\Req(O)$ exactly when $g \in \Gr(O_{f^s})$:
+for $f \in A$, $\Req_A(O)$ determines $\Gr(O_{f^s})$.
+
+\paragraph{Proof of Proposition~\ref{prop:hull}.}
+We prove this by hand. (1) Every partner of a literal of $O$ lies in
+$\Req(O)$, so $\lit_A(O) \subseteq \Hull_A(O)$. A literal that the hull
+requires on $A$ is a partner of a literal of the hull, so it lies in
+$\Req(O)$, and in $\Req_A(O)$; conversely,
+$\Req_A(O) = \Req_A(\lit_A(O)) \subseteq \Req_A(\Hull_A(O))$.
+(2) Every partner of a literal $\ell \in M$ has the symbol of $\ell$, which
+lies in $A$, so it lies in $\Req_A(M) \subseteq \Req_A(O)$, and
+$\ell \in \Hull_A(O)$. With (1), the hull is the largest set of literals on
+$A$ equivalent to $O$. If $O'$ is equivalent to $O$ on $A$, then
+$\Req_A(\Hull_A(O')) = \Req_A(O)$ by (1), so
+$\Hull_A(O') \subseteq \Hull_A(O)$, and symmetrically.
+(3) Let $f \in A$. If $\Gr(t) \subseteq \Gr(O_{f^s})$, every partner
+$f^{\bar s}(u)$ of $f^s(t)$ has a ground instance in $\Gr(t)$, by
+Theorem~\ref{thm:ground-instances}(1), hence in $\Gr(O_{f^s})$, so it lies
+in $\Req(O)$ by Theorem~\ref{thm:ground-instances}(2). If
+$g \in \Gr(t) \setminus \Gr(O_{f^s})$, then $f^{\bar s}(g)$ is a partner of
+$f^s(t)$, with the common instance $g$, and it does not lie in $\Req(O)$, by
+Theorem~\ref{thm:ground-instances}(2) and $\Gr(g) = \{g\}$. Finally,
+$\Gr(\theta(t)) \subseteq \Gr(t)$ for every substitution $\theta$.
+
+\paragraph{Proof of Corollary~\ref{cor:basis}.}
+We prove this by hand. (1) Every literal of the hull is an instance of one of
+the basis (Lemma~\ref{lem:generalisations}(3)), and every instance of a
+literal of the hull lies in the hull (Proposition~\ref{prop:hull}(3)). No
+literal of the basis is an instance of another, as in
+Theorem~\ref{thm:most-general}(1). The basis is contained in the hull, which
+is equivalent to $O$ on $A$ (Proposition~\ref{prop:hull}(1)), and
+$\Req_A(\Hull_A(O)) \subseteq \Req_A(\Basis_A(O))$ by
+Theorem~\ref{thm:inclusion}(1).
+(2) Sets equivalent on $A$ have the same hull
+(Proposition~\ref{prop:hull}(2)), whose most general literals give bases
+that agree up to variants. Conversely, sets that agree up to variants are
+equivalent on $A$, by Theorem~\ref{thm:inclusion}(1) applied both ways, so
+$O$, $\Basis_A(O)$, $\Basis_A(O')$ and $O'$ are equivalent on $A$.
+(3) A literal $f^s(t)$ is an instance of $f^s(t')$ exactly when $t$ is an
+instance of $t'$; apply Proposition~\ref{prop:hull}(3).
+(4) Let $\ell \in \Hull_A(O)$. Then $\Req_A(\{\ell\}) \subseteq \Req_A(O)$,
+and Theorem~\ref{thm:inclusion}(2), applied to $\{\ell\}$ and $O$, shows
+that $\ell$ is an instance of a literal of $O$, which has the symbol of
+$\ell$. Conversely, the instances of the literals of $O$ on $A$ lie in the
+hull, by Proposition~\ref{prop:hull}(1) and~(3). Let $m$ be most general in
+the hull. It is an instance of a literal $o$ of $O$ on $A$, which lies in
+the hull, so $o$ is an instance of $m$, and the two are variants. And $o$ is
+most general in $\lit_A(O)$: if $o$ is an instance of $o' \in \lit_A(O)$,
+then so is $m$, so $o'$ is an instance of $m$, hence of $o$. Conversely, a
+literal $o$ most general in $\lit_A(O)$ is most general in the hull: if $o$
+is an instance of a literal $h$ of the hull, then $h$ is an instance of some
+$o' \in \lit_A(O)$, of which $o$ is then an instance, so $o'$ is an
+instance of $o$, and so is $h$. Finally, if infinitely many symbols occur in
+the argument of no literal of $O$, then, since the argument of $\ell$ uses
+finitely many symbols, infinitely many occur in the argument of no literal
+of $O$ or $\{\ell\}$.
 
 \begin{lemma}[Separating instances]\label{lem:separating}
 Let $(s_k, s'_k)$, for $k = 1, \dots, K$, be pairs of distinct terms, let
@@ -759,6 +918,31 @@ case, one for each such $u$. Then $\sigma(t')$ has the distinct subterms
 $\sigma(t'|_p)$ and $\sigma(t'|_q)$ at $p$ and $q$, so it is not an instance
 of $u$ either. Hence the ground instance $\sigma(t')$ of $t$ lies outside
 $\Gr(T)$.
+
+\paragraph{Proof of Proposition~\ref{prop:linear}.}
+We prove this by hand. Let $t \in \Hull(T)$ hold a symbol or a pair at a
+node $p$ with $|p| > d$, and let $t'$ be $t$ with the subterm at $p$ replaced
+by a variable $z$ that does not occur in $t$. Then $t$ is an instance of
+$t'$, and $t'$ is not an instance of $t$, since every instance of $t$ holds
+a symbol or a pair at $p$. We show that $t' \in \Hull(T)$, so that $t$ is
+not most general. Let $\sigma'(t')$ be a ground instance of $t'$, and let
+$\sigma$ agree with $\sigma'$ on the variables of $t'$ and send the other
+variables to $\nil$. Then $\sigma(t)$ is a ground instance of $t$, hence an
+instance of a term $u \in T$. The terms $\sigma(t)$ and $\sigma'(t')$ differ
+only at $p$ and below it, so they have the same nodes of depth at most $d$,
+and hold the same there. As $u$ is linear, a term is an instance of $u$
+exactly when it holds what $u$ holds at each node where $u$ holds a symbol
+or a pair, and these nodes have depth at most $d$. So $\sigma'(t')$ is an
+instance of $u$, and $\Gr(t') \subseteq \Gr(T)$.
+
+So every most general term of $\Hull(T)$ has depth at most $d + 1$. Up to
+variants there are finitely many terms of depth at most $d + 1$, since
+$\Sym$ is finite. Listing them, keeping those in $\Hull(T)$
+(Theorem~\ref{thm:deciding-hull}), and then the most general of these gives
+$\Max(\Hull(T))$, since every term of $\Hull(T)$ is an instance of a most
+general one (Lemma~\ref{lem:generalisations}(3)), which is on the list. For
+$\Basis_A(O)$, apply this to each nonempty $O_{f^s}$ with $f \in A$, which
+are finitely many (Corollary~\ref{cor:basis}(3)).
 
 \paragraph{Proof of Example~\ref{ex:infinite-basis}.}
 We prove this by hand. Call the five terms of $T$ (1) to (5), in order. A
@@ -825,6 +1009,40 @@ $\theta$ is the subterm $y$ of $\pi[y]$ there, so it holds $y'$. So
 $g = ((G_1, G_2), (x', y'))$ is the image of $m_\pi$ under the renaming
 that sends $x$ to $x'$, $y$ to $y'$, and the variable of $\pi[x]$ at each
 $q$ to $V_q$.
+
+\paragraph{Proof of Proposition~\ref{prop:basis-membership}.}
+We prove this by hand. An immediate generalisation of $m$ has $m$ as an
+instance, by sending $z$ to the variable, the symbol or the pair that it
+replaced, and it has one variable more or one less than $m$. Variants have
+equally many variables, so it is not a variant of $m$, and not an instance
+of $m$ (Lemma~\ref{lem:generalisations}(1)). Hence no immediate
+generalisation of a most general term of $\Hull(T)$ lies in $\Hull(T)$.
+
+Conversely, let $m \in \Hull(T)$ be an instance of a term $g \in \Hull(T)$
+that is not an instance of $m$. By Lemma~\ref{lem:generalisations}, the
+generalisations of $m$ that are instances of $g$ and not variants of $m$
+fall into finitely many classes of variants, which the instance relation
+orders; let $g_1$ lie in a minimal class. Then $g_1 \in \Hull(T)$, since
+$\Hull(T)$ contains the instances of its terms, and $m = \theta(g_1)$ for a
+substitution $\theta$ that is not a renaming of the variables of $g_1$. So
+$g_1$ has a variable $z$ such that $\theta(z)$ is a symbol $c$, or a pair,
+or equal to $\theta(z')$ for another variable $z'$ of $g_1$. Let $g_2$ be,
+respectively, $g_1$ with $z$ replaced by $c$, $g_1$ with $z$ replaced by a
+pair $(z_1, z_2)$ of new variables, or $g_1$ with $z'$ replaced by $z$. Then
+$m$ is an instance of $g_2$, which is an instance of $g_1$ with one variable
+more or one less, hence not a variant of $g_1$; by the minimality of $g_1$,
+$g_2$ is a variant of $m$. So, up to a renaming, $g_1$ is obtained from $m$
+by replacing by a new variable, respectively, the symbol $c$ at the nodes
+where $g_1$ holds $z$; each subterm $(z_1, z_2)$, whose variables occur
+nowhere else; or the variable $z$ at the nodes where $g_1$ holds $z'$, which
+are some but not all of the nodes that hold $z$. So $g_1$ is a variant of an
+immediate generalisation of $m$, which therefore lies in $\Hull(T)$.
+
+Up to variants, $m$ has finitely many immediate generalisations, and
+membership in $\Hull(T)$ is decidable (Theorem~\ref{thm:deciding-hull}). By
+Corollary~\ref{cor:basis}(3), a literal $f^s(m)$ lies in $\Basis_A(O)$ up
+to variants exactly when $f \in A$ and $m$ is most general in
+$\Hull(O_{f^s})$.
 
 % ===========================================================================
 \subsection{The computed check of the staging theorem}\label{app:check}

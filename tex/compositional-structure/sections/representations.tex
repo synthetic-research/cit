@@ -50,6 +50,66 @@ moves to the position $\res(\alpha_v)(r)$.
 Neither condition depends on the representatives, since two
 representatives of one class are isomorphic.
 
+\begin{lemma}[Rigidity]\label{lem:rigidity}
+Let $\Gamma$ be an interaction over a programme whose groups are trivial,
+such as a plain programme. If $\Gamma$ is admissible on a set of symbols and
+its multigraph is a tree, then its only automorphism is the identity.
+\end{lemma}
+% status: partly Lean: for plain programmes,
+% Interaction.Iso.toFun_eq_self_of_isTree,
+% Interaction.Iso.exists_fixed_of_isTree, at main 8438f77d; by hand:
+% programmes whose groups are trivial, proof in the paper
+\begin{leanline}
+\leanref{F40}, for plain programmes:
+\lean{Interaction.Iso.toFun\_eq\_self\_of\_isTree},
+\lean{Interaction.Iso.exists\_fixed\_of\_isTree}: every automorphism of an
+admissible tree fixes every instance, with neither solvability nor a
+completion assumed. Lean proves the second step of the proof below by the
+displacement of an instance instead of the centre of the tree.
+\end{leanline}
+
+The $2$-cycle $\delta_2$ of Example~\ref{ex:symmetry} has a non-trivial
+automorphism, the exchange of its two instances; the lemma says that this
+needs a cycle. The hypothesis on the groups is needed: an interaction with
+one instance of an object $x$ and no link is a tree, and its automorphisms
+are those of $x$. The argument for the central link below is close to one of
+Girard's: in a tree interaction, an automorphism that exchanges two unlinked
+items reverses the path between them, so that either the middle link of the
+path would join two equal literals, which complementarity forbids, or its
+middle clause would have two equal items \cite[p.~8]{Girard2017TS1}.
+
+\begin{proof}
+\emph{Outline.} Positions pin everything down once one instance is fixed,
+and in a tree some instance must be fixed: otherwise the automorphism turns
+the central link round, and that link would join a literal to a renaming of
+itself.
+
+\emph{In a connected interaction, an automorphism $\alpha = (\phi, g)$ that
+fixes an instance $v$ is the identity.} The morphism $g_v$ is an automorphism
+of $x_v$, hence the identity, so the occurrence map fixes each occurrence
+$(v, p)$. Links are disjoint, so at most one link meets $(v, p)$, and the
+occurrence map carries it onto the link that meets the image $(v, p)$: onto
+itself. So it fixes the other end $(w, p')$ of that link, $\phi(w) = w$, and
+$g_w$ is the identity in turn. By connectedness $\phi$ fixes every instance,
+and every $g_u$ is an identity.
+
+\emph{In a tree, every automorphism $\alpha = (\phi, g)$ fixes an
+instance.} The centre of a finite tree, an instance or a link, is fixed by
+every automorphism of the tree, and $\alpha$ induces one of the multigraph
+of $\Gamma$. If the centre is an instance, we are done. If it is a link
+$\lambda$ between the occurrences $(v, p)$ and $(w, p')$, and $\phi$ does
+not fix $v$, then $\phi$ exchanges $v$ and $w$, and the image of $\lambda$
+is a link between $v$ and $w$, hence $\lambda$ itself, as a tree has no
+parallel links. So the occurrence map sends $(v, p)$ to $(w, p')$: the
+bijection $p(g_v)$ sends the position $p$ of $x_v$ to the position $p'$ of
+$x_w$. As $p(g_v)$ is a morphism of $\Rc$, the label at $(w, p')$ is a
+renaming of the label $\ell$ at $(v, p)$; for a plain programme, $g_v$ is an
+identity, $w$ is an instance of the clause of $v$, and $p' = p$. So
+$\lambda$ joins $\ell$ to a renaming of itself, and admissibility would need
+$\ell$ to be complementary to a renaming of itself, which is impossible
+(Definition~\ref{def:complementary}, \leanref{F4}).
+\end{proof}
+
 \begin{theorem}[Forgetting the groups]\label{thm:forgetting}
 In the setting above:
 \begin{enumerate}

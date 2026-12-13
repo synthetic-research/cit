@@ -1034,3 +1034,393 @@ statements Lean proves for programmes with trivial groups
 \lean{EnrichedObject.ContextEquivE.hide}). The theorem is stronger: the
 programmes themselves are equivalent, with their groups. Section~\ref{sec:representations}
 shows which images of $X_A$ keep which part of this.
+
+\subsection{Obligations in context}\label{sec:obligations-context}
+
+\subsubsection{Normal forms of obligations}\label{sec:normal-forms}
+
+Two sets of items $O$ and $O'$ are \emph{equivalent on} $A$ when
+$\Req_A(O) = \Req_A(O')$, the conditions of
+Proposition~\ref{prop:obligations-equivalent}. A literal is complementary
+only to literals with its own symbol, so only the literals of $O$ on $A$
+matter: $\Req_A(O) = \Req_A(\lit_A(O))$, where, as for programmes,
+$\lit_A(O)$ is the set of the literals of $O$ whose symbol lies in $A$. This
+subsection describes the classes of this equivalence.
+
+\begin{definition}[Instances and most general items]\label{def:instances}
+An item $e$ is an \emph{instance} of an item $e'$, and $e'$ a
+\emph{generalisation} of $e$, when $e = \theta(e')$ for a substitution
+$\theta$. An item is \emph{ground} when no variable occurs in it. We write
+$\Gr(t)$ for the set of the ground instances of a term $t$, and
+$\Gr(T) := \bigcup_{t \in T} \Gr(t)$ for a set of terms $T$. An item $m$ of
+a set $M$ of items is \emph{most general} in $M$ when every item of $M$ of
+which $m$ is an instance is an instance of $m$. We write $\Max(M)$ for a set
+of most general items of $M$ that contains one from each class of variants
+of them, and $\Max_A(O) := \Max(\lit_A(O))$ for a set of items $O$. Two sets
+of items \emph{agree up to variants} when each item of either is a variant
+of an item of the other.
+\end{definition}
+
+Every term has a ground instance, since $\nil$ is a symbol: replace each of
+its variables by $\nil$. An instance of an instance of $e$ is an instance of
+$e$, and variants are instances of each other, so $\Max(M)$ is determined up
+to variants. The \emph{nodes} of a term are words over $\{1, 2\}$: the empty
+word $\epsilon$ is a node of every term, and the nodes of a pair
+$(t_1, t_2)$ are also the words $i p$ for the nodes $p$ of $t_i$. The
+subterm of $t$ at a node $p$ is $t|_p$, with $t|_\epsilon := t$ and
+$(t_1, t_2)|_{ip} := t_i|_p$, and $t$ \emph{holds} at $p$ a variable, a
+symbol or a pair, as $t|_p$ is one. The \emph{depth} of a node is its length
+$|p|$, and the depth of a term is the greatest depth of its nodes. A term is
+\emph{linear} when no two of its nodes hold the same variable. A term $w$ is
+an instance of a term $u$ exactly when $w$ holds what $u$ holds at each node
+where $u$ holds a symbol or a pair, and has equal subterms at any two nodes
+where $u$ holds the same variable: then $\theta(u) = w$ for the substitution
+$\theta$ that sends each variable of $u$ to the subterm of $w$ at a node
+that holds it. Deciding this by one walk through $u$ and $w$ is a
+\emph{matching}.
+
+\begin{lemma}[Generalisations]\label{lem:generalisations}
+\leavevmode
+\begin{enumerate}
+\item Two items each of which is an instance of the other are variants.
+\item The generalisations of an item fall into finitely many classes of
+  variants.
+\item In every set $M$ of items, every item is an instance of an item of
+  $\Max(M)$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:obligations}.
+
+The normal form below needs symbols that the sets at hand do not use in
+arguments.
+
+\begin{definition}[Enough fresh symbols]\label{def:fresh-symbols}
+Let $O$ and $O'$ be sets of items and $A$ a set of symbols. We say that $O$
+and $O'$ have \emph{enough fresh symbols on $A$} when, for every literal
+$f^s(u)$ of $O$ or $O'$ with $f \in A$, the symbols that occur in the
+argument of no literal of $O$ or $O'$ are at least as many as the variables
+of $u$. A set $O$ has enough fresh symbols on $A$ when $O$ and $O$ have.
+\end{definition}
+
+This holds when $\Sym$ is infinite and $O \cup O'$ uses finitely many
+symbols, for instance when $O$ and $O'$ are finite. A symbol that occurs
+only at the head of literals counts as fresh, and a ground literal needs
+none.
+
+\begin{theorem}[Inclusion of requirements]\label{thm:inclusion}
+Let $O$ and $O'$ be sets of items, and $A$ a set of symbols.
+\begin{enumerate}
+\item If every literal of $O$ on $A$ is an instance of a literal of $O'$,
+  then $\Req_A(O) \subseteq \Req_A(O')$.
+\item Let $o = f^s(u)$ be a literal of $O$ with $f \in A$, and suppose that
+  $\Sym$ contains distinct symbols $c_1, \dots, c_k$, as many as $u$ has
+  variables, none of which occurs in $u$ or in the argument of a literal of
+  $O'$. If $\Req_A(O) \subseteq \Req_A(O')$, then $o$ is an instance of a
+  literal of $O'$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:obligations}.
+
+\begin{theorem}[Most general obligations]\label{thm:most-general}
+Let $O$ and $O'$ be sets of items, and $A$ a set of symbols.
+\begin{enumerate}
+\item $O$ and $\Max_A(O)$ are equivalent on $A$, and no literal of
+  $\Max_A(O)$ is an instance of another.
+\item If $O$ and $O'$ have enough fresh symbols on $A$, the following are
+  equivalent:
+  \begin{enumerate}
+  \item $O$ and $O'$ are equivalent on $A$;
+  \item every literal of $O$ on $A$ is an instance of a literal of $O'$,
+    and every literal of $O'$ on $A$ is an instance of a literal of $O$;
+  \item $\Max_A(O)$ and $\Max_A(O')$ agree up to variants.
+  \end{enumerate}
+\item If $O$ has enough fresh symbols on $A$, then $\Max_A(O)$ is, up to
+  variants, the least of the sets of items $O'$ that are equivalent to $O$
+  on $A$ and such that $O$ and $O'$ have enough fresh symbols on $A$: it is
+  one of them, and each of them contains a variant of every literal of
+  $\Max_A(O)$.
+\item If $O$ is finite, $\Max_A(O)$ is computed with at most $|O|^2$
+  matchings, each of which decides whether one literal is an instance of
+  another.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:obligations}.
+
+Without enough fresh symbols, Theorem~\ref{thm:most-general}(2) can fail,
+and so can~(3) without its restriction to sets with enough fresh symbols,
+even for finite sets over a finite set of symbols
+(Example~\ref{ex:fresh-needed}). For all sets
+of items and every set of symbols, the classes are described by ground
+instances. For a set of items $O$, a symbol $f$ and a sign $s$, let
+\[
+  O_{f^s} := \{ t : f^s(t) \in O \}
+\]
+be the set of the arguments of the literals of $O$ with the symbol $f$ and
+the sign $s$.
+
+\begin{theorem}[Requirement reads ground instances]\label{thm:ground-instances}
+Let $O$ and $O'$ be sets of items, and $A$ a set of symbols.
+\begin{enumerate}
+\item For a symbol $f$ and a sign $s$, two literals $f^s(t)$ and
+  $f^{\bar s}(u)$ are complementary exactly when $t$ and $u$ have a common
+  ground instance.
+\item For a symbol $f$ and a sign $s$, a literal $f^{\bar s}(u)$ lies in
+  $\Req(O)$ exactly when $\Gr(u)$ meets $\Gr(O_{f^s})$.
+\item $O$ and $O'$ are equivalent on $A$ exactly when
+  $\Gr(O_{f^s}) = \Gr(O'_{f^s})$ for every symbol $f \in A$ and every sign
+  $s$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:obligations}.
+
+So the class of a set of items $O$ on $A$ is given by the sets
+$\Gr(O_{f^s})$, one for each symbol $f \in A$ and each sign $s$: the ground
+instances of the arguments of the literals of $O$ with that symbol and sign.
+Each class has a largest set of literals.
+
+\begin{definition}[Hull and basis]\label{def:hull}
+The \emph{hull} of a set of terms $T$ is the set
+$\Hull(T) := \{ t : \Gr(t) \subseteq \Gr(T) \}$ of the terms whose ground
+instances are all instances of terms of $T$. The \emph{hull} of a set of
+items $O$ on a set of symbols $A$ is the set of the literals on $A$ whose
+partners all lie in $\Req(O)$,
+\[
+  \Hull_A(O) := \{ \ell : \sym(\ell) \in A \text{ and }
+    \Req(\{\ell\}) \subseteq \Req(O) \},
+\]
+and the \emph{basis} of $O$ on $A$ is $\Basis_A(O) := \Max(\Hull_A(O))$.
+\end{definition}
+
+Since $\Req(O \cup \{\ell\}) = \Req(O) \cup \Req(\{\ell\})$, the hull of
+$O$ on $A$ is the set of the literals on $A$ whose addition to $O$ changes
+no requirement.
+
+\begin{proposition}[The hull]\label{prop:hull}
+Let $O$ be a set of items and $A$ a set of symbols.
+\begin{enumerate}
+\item $\lit_A(O) \subseteq \Hull_A(O)$, and $\Hull_A(O)$ is equivalent to
+  $O$ on $A$.
+\item Every set $M$ of literals on $A$ with $\Req_A(M) \subseteq \Req_A(O)$
+  is contained in $\Hull_A(O)$. So $\Hull_A(O)$ is the largest set of
+  literals on $A$ that is equivalent to $O$ on $A$, and sets of items
+  equivalent on $A$ have the same hull on $A$.
+\item $\Hull_A(O) = \{ f^s(t) : f \in A,\ s \in \{+, -\},\
+  t \in \Hull(O_{f^s}) \}$. In particular, every instance of a literal of
+  $\Hull_A(O)$ lies in it.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:obligations}.
+
+\begin{corollary}[The basis]\label{cor:basis}
+Let $O$ and $O'$ be sets of items, and $A$ a set of symbols.
+\begin{enumerate}
+\item $\Hull_A(O)$ is the set of the instances of the literals of
+  $\Basis_A(O)$, no literal of $\Basis_A(O)$ is an instance of another, and
+  $\Basis_A(O)$ is equivalent to $O$ on $A$.
+\item $O$ and $O'$ are equivalent on $A$ exactly when $\Basis_A(O)$ and
+  $\Basis_A(O')$ agree up to variants.
+\item Up to variants, the literals of $\Basis_A(O)$ with the symbol $f$ and
+  the sign $s$ are the literals $f^s(m)$ for $m \in \Max(\Hull(O_{f^s}))$.
+\item Suppose that $O$ and $\{\ell\}$ have enough fresh symbols on $A$ for
+  every literal $\ell$ of $\Hull_A(O)$, as they do when infinitely many
+  symbols occur in the argument of no literal of $O$. Then $\Hull_A(O)$ is
+  the set of the instances of the literals of $O$ on $A$, and
+  $\Basis_A(O)$ and $\Max_A(O)$ agree up to variants.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:obligations}.
+
+So each class of the equivalence has one basis, up to variants, for every
+set of symbols, and under the hypothesis of (4) the basis consists of the
+most general literals of $O$ on $A$. Without fresh symbols, the most general
+literals of a set can miss the basis.
+
+\begin{example}[Fresh symbols are needed]\label{ex:fresh-needed}
+Let $\sy a$ be a symbol and $A$ a set of symbols that contains it.
+\begin{enumerate}
+\item Whatever the set of symbols, the set
+  $O := \{ \sy a^+(g) : g \text{ a ground term} \}$ of the ground instances
+  of $\sy a^+(x)$ is equivalent to $\{ \sy a^+(x) \}$ on $A$: both
+  $\Gr(O_{\sy a^+})$ and $\Gr(x)$ are the set of all ground terms, and the
+  other sets of Theorem~\ref{thm:ground-instances}(3) are empty on both
+  sides. A ground literal is an instance only of itself, so $\Max_A(O)$ is
+  $O$, an infinite set that contains no variant of $\sy a^+(x)$. So
+  Theorem~\ref{thm:most-general}(2) fails for $O$ and $\{ \sy a^+(x) \}$,
+  which do not have enough fresh symbols: every symbol $c$ occurs in the
+  argument of the literal $\sy a^+(c)$ of $O$, and $\sy a^+(x)$ has a
+  variable. And~(3) fails without its restriction to sets with enough fresh
+  symbols: the class of $O$ has no least set up to variants, since a set
+  whose literals on $A$ are variants both of literals of $O$ and of
+  $\sy a^+(x)$ has no literal on $A$, and is not equivalent to $O$. With the
+  restriction, (3) holds for $O$, which has enough fresh symbols since its
+  literals are ground: a set $O'$ such that $O$ and $O'$ have enough fresh
+  symbols has only ground literals on $A$, so if it is equivalent to $O$ on
+  $A$, it has the same literals on $A$ as $O$, by
+  Theorem~\ref{thm:ground-instances}(3).
+\item Let the set of symbols be $\{\nil, \sy a\}$. Then the finite sets
+  $\{ \sy a^+(x) \}$ and
+  $O' := \{ \sy a^+(\nil), \sy a^+(\sy a), \sy a^+((y, z)) \}$ are
+  equivalent on $A$: every ground term is $\nil$, $\sy a$ or a pair, so
+  $\Gr(O'_{\sy a^+})$ is the set of all ground terms. No two of $\nil$,
+  $\sy a$ and $(y, z)$ have a common instance, so $\Max_A(O')$ is $O'$,
+  which contains no variant of $\sy a^+(x)$. So
+  Theorem~\ref{thm:most-general}(2) fails for these two sets, and~(3),
+  without its restriction, fails for $\{ \sy a^+(x) \}$. Here both symbols
+  occur in arguments of $O'$.
+\end{enumerate}
+In both cases the two sets have the hull $\{ \sy a^+(t) : t \text{ a term}
+\}$ on $A$, and the basis $\{ \sy a^+(x) \}$.
+\end{example}
+% status: by hand, proof in the paper
+
+\subsubsection{A finite set of symbols}\label{sec:finite-symbols}
+
+When $\Sym$ is infinite, finite sets of items have enough fresh symbols, and
+Theorem~\ref{thm:most-general}(2) decides their equivalence by matching. In
+this subsection $\Sym$ is finite. By
+Theorem~\ref{thm:ground-instances}(3), finite sets of items $O$ and $O'$ are
+equivalent on $A$ exactly when, for every $f \in A$ and every sign $s$,
+every term of $O_{f^s}$ lies in $\Hull(O'_{f^s})$ and every term of
+$O'_{f^s}$ lies in $\Hull(O_{f^s})$; only finitely many $f$ and $s$ make
+$O_{f^s}$ or $O'_{f^s}$ nonempty. And a literal $f^s(t)$ with $f \in A$ lies
+in $\Hull_A(O)$ exactly when $t \in \Hull(O_{f^s})$
+(Proposition~\ref{prop:hull}(3)). So both questions come down to deciding
+whether a term lies in the hull of a finite set of terms. The hull of the
+empty set is empty, since every term has a ground instance.
+
+The terms of \emph{height} $h$, for a number $h$, are
+\[
+  \mathcal{T}_0 := \{ z \}, \qquad
+  \mathcal{T}_{h+1} := \Sym \cup \{ (a, b) : a, b \in \mathcal{T}_h \},
+\]
+where $z$ is a variable, and the variables of $a$ and $b$ are renamed apart.
+They are finitely many, and the variables of a term of height $h$ lie at
+nodes of depth $h$. For a variable $x$ of a term $t$, let $r(x)$ be the
+least depth of a node of $t$ that holds $x$.
+
+\begin{theorem}[Deciding the hull]\label{thm:deciding-hull}
+Let $\Sym$ be finite, $T$ a finite nonempty set of terms, $d$ the greatest
+depth of a term of $T$, and $t$ a term. Let $U$ be the set of the instances
+of $t$ obtained by replacing each variable $x$ of $t$ with $r(x) \le d$ by a
+term of $\mathcal{T}_{d + 1 - r(x)}$, the variables of the replacing terms
+renamed apart from each other and from $t$. Then $U$ is finite, and
+$t \in \Hull(T)$ exactly when every term of $U$ is an instance of a term of
+$T$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:obligations}. Every ground instance of
+$t$ is an instance of a term of $U$; conversely, when a term of $U$ is an
+instance of no term of $T$, a ground instance of it built from terms of
+distinct depths lies outside $\Gr(T)$.
+
+\begin{corollary}[Deciding equivalence]\label{cor:deciding-equivalence}
+Let $\Sym$ be finite, $O$ and $O'$ finite sets of items, and $A$ a set of
+symbols. It is decidable whether $O$ and $O'$ are equivalent on $A$, and
+whether a literal lies in $\Hull_A(O)$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. By the reduction above, each question comes down to
+finitely many questions whether a term lies in the hull of a finite set of
+terms, each of which Theorem~\ref{thm:deciding-hull} decides with finitely
+many matchings.
+\end{proof}
+
+That this is decidable is classical. A term $t$ lies in $\Hull(T)$ exactly
+when the algebra of ground terms satisfies the sentence
+\[
+  \forall \vec x \; \bigvee_{u \in T} \exists \vec y_u \; (t = u),
+\]
+where $\vec x$ lists the variables of $t$, and $\vec y_u$ those of $u$,
+renamed apart from $\vec x$. The ground terms are the finite trees over a
+finite set of function symbols: the symbols, as constants, and the pairing.
+The first-order theory of finite trees over a finite set of symbols is
+decidable \cite[Thm.~5, p.~74]{ComonKirchner2001}.
+Theorem~\ref{thm:deciding-hull} gives an explicit procedure.
+
+The basis can be computed when the arguments are linear.
+
+\begin{proposition}[Linear arguments]\label{prop:linear}
+Let $\Sym$ be finite, and $T$ a finite nonempty set of linear terms whose
+greatest depth is $d$. Every node of depth greater than $d$ of a most
+general term of $\Hull(T)$ holds a variable. So $\Max(\Hull(T))$ is finite
+and computable, and so is $\Basis_A(O)$ for every finite set of items $O$
+whose literals on $A$ have linear arguments.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:obligations}.
+
+Proposition~\ref{prop:linear} is close in spirit to a classical fact about
+complements. Over a finite signature, the ground terms that are not
+instances of a linear term are the ground instances of a finite set of
+terms, computed by an algorithm that Momigliano and Pfenning quote; they
+credit Lassez and Marriott with the seminal algorithm for relative
+complements of first-order terms, and with the restriction to linear terms
+\cite[Sec.~2, p.~3]{MomiglianoPfenning2001}. With nonlinear arguments, the
+basis of a finite set can be infinite.
+
+\begin{example}[An infinite basis]\label{ex:infinite-basis}
+Let $\Sym = \{\nil, \sy a\}$ and $A = \{\sy a\}$, let $T$ consist of the
+five terms
+\begin{gather*}
+  ((w, w), v), \quad (w, ((v_1, v_2), v_3)), \quad
+  (w, (v_3, (v_1, v_2))),\\
+  (w, (\nil, \sy a)), \quad (w, (\sy a, \nil)),
+\end{gather*}
+whose greatest depth is $3$, and let $O := \{ \sy a^+(u) : u \in T \}$. For
+a word $\pi$ over $\{1, 2\}$ and a term $t$, let $\pi[t]$ be the term that
+holds $t$ at the node $\pi$, a pair at each proper prefix of $\pi$, and
+distinct variables, not in $t$, at the other children of these pairs. For
+distinct variables $x$ and $y$, let
+\[
+  m_\pi := ((\pi[x], \pi[y]), (x, y)),
+\]
+where $\pi[x]$ and $\pi[y]$ have the same variables at the nodes off $\pi$,
+and these differ from $x$ and $y$. Then every $m_\pi$ is most general in
+$\Hull(T)$, and its depth is $|\pi| + 2$. So the basis $\Basis_A(O)$, which
+contains $\sy a^+(m_\pi)$ for every $\pi$ up to variants
+(Corollary~\ref{cor:basis}(3)), is infinite, although $O$ is finite.
+\end{example}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:obligations}. Membership in the basis is
+nevertheless decidable. The \emph{immediate generalisations} of a term $m$
+are the terms obtained from $m$ in one of three ways, with a variable $z$
+that does not occur in $m$:
+\begin{enumerate}
+\item replace a variable at some, but not all, of the nodes that hold it by
+  $z$;
+\item replace a symbol at some of the nodes that hold it, at least one, by
+  $z$;
+\item for distinct variables $y_1$ and $y_2$ that occur in $m$ only in
+  subterms $(y_1, y_2)$, replace each of these subterms by $z$.
+\end{enumerate}
+
+\begin{proposition}[Membership in the basis]\label{prop:basis-membership}
+Let $\Sym$ be finite, and $T$ a finite set of terms. A term $m$ is most
+general in $\Hull(T)$ exactly when $m \in \Hull(T)$ and no immediate
+generalisation of $m$ lies in $\Hull(T)$. So, for every finite set of items
+$O$, it is decidable whether a literal lies in $\Basis_A(O)$ up to variants.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:obligations}.
+
+So the basis of a finite set of obligations over a finite set of symbols is
+a decidable set, finite and computable when the arguments are linear, and
+possibly infinite otherwise.

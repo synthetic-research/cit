@@ -128,8 +128,9 @@ completions (\leanref{F39}). So the thesis proves the laws on sets for
 closure; we also study ES2022's saturation, structural maximality, and ask
 when the laws hold, on sets and on counts. We found in its Chapter~4 no
 counterpart of the residual programme, of the staging theorem
-(Theorem~\ref{thm:staging}), or of the results of
-Sections~\ref{sec:rigidity} and~\ref{sec:limits}, nor the observations
+(Theorem~\ref{thm:staging}), or of Lemma~\ref{lem:rigidity},
+Proposition~\ref{prop:rig-finite}, Corollary~\ref{cor:finite} and the
+results of Section~\ref{sec:limits}, nor the observations
 listed as not found at the end of Appendix~\ref{app:sources}; its
 Chapter~5 concerns interaction graphs, like the work of Maestracci and
 Seiller in Section~\ref{sec:related-ig}. Its Section~4.4.1 shows that an
@@ -313,7 +314,7 @@ Example~\ref{ex:eligibility}(3) keeps $\sy e^+(x)$ as the label of the value
 $\sy e^+(\sy a)$ (Example~\ref{ex:labels-at-work}(1)). In the witness for
 $\perp^R$, staging changes no plain residual, only the roots. Competition
 cannot occur in staging by symbols, since each literal has one symbol
-(Section~\ref{sec:symbols}); staging by symbols is how Girard means to
+(Appendix~\ref{sec:symbols}); staging by symbols is how Girard means to
 obtain the compositionality of cut \cite[pp.~12--13]{Girard2017TS1}, and
 our execution, too, proceeds by sets of symbols. As his normal forms are
 sets, and strong normalisation excludes our solvable cycles, since a
@@ -517,7 +518,7 @@ analogies; we prove nothing about them.
   by their orthogonals, and the separation fails without linearity
   \cite{BasaldellaTerui2010}. Linearity excludes competition, as do the
   located linear programmes of the library, in which each literal has at
-  most one partner (\leanref{F30}; Section~\ref{sec:library-relation}). In
+  most one partner (\leanref{F30}; Remark~\ref{rem:located-linear}). In
   Girard's geometry of interaction, staged execution needs only nilpotency
   \cite{Girard1995GoI3}.
 \item \emph{Game semantics.} Composition of strategies is parallel
@@ -1216,347 +1217,10 @@ groupoids over $\Rc$, with their weights and degrees; it does not compare
 the obligations.
 
 \paragraph{One partner.}
-For the next results, $X = (X_i)_{i \in I}$ is a plain programme with
-finitely many clauses whose items are ground, and $H$ is a set of symbols.
-
-\begin{definition}[One partner]\label{def:one-partner}
-\leavevmode
-\begin{enumerate}
-\item A \emph{private position} of $X$ is a pair $(i, r)$ of an index and a
-  position of $X_i$ whose item is a literal on $H$; the other positions are
-  \emph{public}. Two positions are \emph{partners} when their items are
-  complementary, which for ground literals means the same symbol, opposite
-  signs and equal arguments. $X$ is \emph{one-partner} on $H$ when every
-  private position has exactly one partner. Partners of private positions
-  are private, so the private positions then fall into pairs of a positive
-  and a negative literal.
-\item The \emph{matching graph} $M_X$ has the indices as vertices and, for
-  each pair of partners $(i, r)$ and $(i', r')$ with the item at $(i, r)$
-  positive, an edge from $i$ to $i'$, a loop when $i = i'$. For a connected
-  component $C$ of $M_X$, with $V_C$ vertices and $E_C$ edges, the
-  \emph{rank} is $\operatorname{rk} C := E_C - V_C + 1 \geq 0$, and $N(C)$
-  is the clause of the items at the public positions $(i, r)$ with $i$ in
-  $C$, in a fixed order.
-\item For $m \geq 0$, an \emph{$m$-set} is a finite nonempty set $\Omega$
-  with $m$ permutations $\pi_1, \ldots, \pi_m$ of $\Omega$, that is, a
-  finite set on which the free group on $m$ generators acts; it is
-  \emph{transitive} when any two of its elements are joined by applying the
-  $\pi_k$ and their inverses. A morphism of $m$-sets is a bijection that
-  commutes with the $\pi_k$. We write $\mathrm{tr}_m(n)$ for the number of
-  transitive $m$-sets on $\{1, \ldots, n\}$, and
-  $u_m(n) := \mathrm{tr}_m(n)/n!$.
-\item For an $m$-set $\Omega$ and a ground clause $N$ with positions $R$,
-  $\Omega \otimes N$ is the ground clause, labelled by itself, with the
-  positions $\Omega \times R$ and the item of $N$ at $p$ at each position
-  $(\omega, p)$; a morphism $f$ of $m$-sets gives the morphism
-  $f \times \mathrm{id}$ of $\Rc$. We write $N^n$ for $N$ repeated $n$
-  times, so that $\Omega \otimes N$ is a variant of $N^{|\Omega|}$.
-\end{enumerate}
-\end{definition}
-
-\begin{proposition}[Covers]\label{prop:covers}
-Let $X$ be one-partner on $H$. Then $X_H$ is equivalent over $\Rc$ to the
-programme $T_X$ whose objects are the pairs $(C, \Omega)$ of a component
-$C$ of $M_X$ and a transitive $(\operatorname{rk} C)$-set $\Omega$ on
-$\{1, \ldots, n\}$, for some $n \geq 1$, whose morphisms are the morphisms
-of $(\operatorname{rk} C)$-sets between objects with the same component,
-with $p(C, \Omega) := \Omega \otimes N(C)$, the weight $1$, the degree
-$|\Omega|\, V_C$, and the obligations $\ob(X)$. Hence
-\[
-  \mu(X_H) = \Bigl(\ob(X),\ \sum_C \sum_{n \geq 1}
-  u_{\operatorname{rk} C}(n)\, z^{n V_C}\, N(C)^n\Bigr).
-\]
-Moreover $u_0(n)$ is $1$ for $n = 1$ and $0$ otherwise, $u_1(n) = 1/n$, and
-$(n!)^{m-1}/n \leq u_m(n) \leq (n!)^{m-1}$ for $m \geq 1$. Under closure the
-same holds, with the obligations of $X^{\cl}$.
-\end{proposition}
-% status: by hand, proof in the paper
-
-\begin{proof}
-We prove this by hand.
-
-\emph{Accepted interactions.} The partner of a private position carries an
-obligation complementary to its label, so every private occurrence is
-required on $H$, under structural maximality as under closure; no public
-occurrence is required on $H$. A link of an interaction admissible on $H$
-joins occurrences with complementary labels and a symbol in $H$, so it
-joins an occurrence at a private position $(i, r)$ to one at the partner of
-$(i, r)$, which is unique. Its equation $t \eqd t$ is trivial, since the
-items are ground; so admissible interactions are solvable, with the
-identity as principal unifier. Let $\Gamma$ be accepted on $H$, and $V_i$
-the set of its instances with the index $i$. For an edge $e$ of $M_X$ from
-$i$ to $i'$, between the positions $r$ and $r'$, let
-$\sigma_e \colon V_i \to V_{i'}$ send $v$ to the instance whose occurrence
-at $r'$ is linked to $(v, r)$. Every private occurrence lies on exactly one
-link, and partners are unique, so $\sigma_e$ is a bijection. Conversely,
-finite sets $V_i$, not all empty, and bijections $\sigma_e$ for the edges
-determine an interaction that is admissible on $H$, solvable and complete,
-and it is accepted when it is connected. Links join instances whose indices
-are adjacent in $M_X$, so a connected $\Gamma$ lies over one component $C$,
-and as the $\sigma_e$ are bijections, $|V_i| = n$ for every vertex $i$ of
-$C$, for some $n \geq 1$.
-
-\emph{The base fibre.} Fix for each component $C$ a spanning tree, which
-has $V_C - 1$ edges, a vertex $i_C$, and an order $e_1, \ldots,
-e_{\operatorname{rk} C}$ on the other edges. For a vertex $i$ of $C$ let
-$\tau_i \colon V_{i_C} \to V_i$ be the composite of the bijections
-$\sigma_e$ and $\sigma_e^{-1}$ along the path of the tree from $i_C$ to
-$i$, and for $e_k$ from $i$ to $i'$ let
-$\pi_k := \tau_{i'}^{-1} \sigma_{e_k} \tau_i$. For a tree edge $e$ from
-$i$ to $i'$, $\tau_{i'} = \sigma_e \tau_i$. Let $b(v) := \tau_i^{-1}(v)$
-for $v \in V_i$. For an edge $e$ from $i$ to $i'$ and $v \in V_i$,
-$b(\sigma_e(v))$ is $b(v)$ if $e$ is in the tree and $\pi_k(b(v))$ if
-$e = e_k$, so instances joined by a path of links have their images under
-$b$ in one orbit of the $\pi_k$. Conversely $v$ is joined to $b(v)$ along
-the tree, and $\omega$ to $\pi_k(\omega)$ through $\tau_i(\omega)$ and
-$\sigma_{e_k}(\tau_i(\omega))$. So $\Gamma$ is connected exactly when the
-$(\operatorname{rk} C)$-set $(V_{i_C}, \pi_1, \ldots,
-\pi_{\operatorname{rk} C})$ is transitive.
-
-\emph{Isomorphisms.} An isomorphism $(\phi, 1) \colon \Gamma \to \Gamma'$
-keeps indices, so it is a family of bijections
-$\phi_i \colon V_i \to V'_i$, and it carries links onto links exactly when
-$\phi_{i'} \sigma_e = \sigma'_e \phi_i$ for every edge $e$ from $i$ to
-$i'$. Then $\phi_i \tau_i = \tau'_i \phi_{i_C}$, by induction along the
-tree, and $f := \phi_{i_C}$ is a morphism of $(\operatorname{rk} C)$-sets:
-for $e_k$ from $i$ to $i'$,
-\[
-  f \pi_k = f\, \tau_{i'}^{-1} \sigma_{e_k} \tau_i
-  = \tau'^{-1}_{i'}\, \phi_{i'}\, \sigma_{e_k} \tau_i
-  = \tau'^{-1}_{i'}\, \sigma'_{e_k}\, \phi_i \tau_i
-  = \tau'^{-1}_{i'}\, \sigma'_{e_k}\, \tau'_i f = \pi'_k f.
-\]
-Conversely, a morphism $f$ extends to exactly one isomorphism, by
-$\phi_i := \tau'_i f \tau_i^{-1}$, which commutes with the $\sigma_e$ on the
-tree by construction, and on the $e_k$ since $f \pi_k = \pi'_k f$.
-
-\emph{Residuals.} The unlinked occurrences of $\Gamma$ are its public ones,
-$(v, r)$ with $v \in V_i$ and $(i, r)$ public, and the value at each is the
-ground item $X_i(r)$, which is also its label. The bijection
-$(v, r) \mapsto (b(v), (i, r))$ carries $\res(\Gamma)$ onto
-$V_{i_C} \otimes N(C)$, and the residual of an isomorphism,
-$(v, r) \mapsto (\phi_i(v), r)$, onto $f \times \mathrm{id}$, since
-$b'(\phi_i(v)) = f(b(v))$.
-
-\emph{The equivalence.} Send $(C, \Omega)$ to the interaction with the
-instances $(\omega, i)$, for $\omega \in \Omega$ and $i$ a vertex of $C$,
-with the index $i$, and with the bijection $\sigma_e$ that keeps $\omega$
-for the tree edges and applies $\pi_k$ for $e_k$; its base fibre is
-$\Omega$, with the permutations $\pi_k$. With a morphism $f$ sent to the
-isomorphism $(\omega, i) \mapsto (f(\omega), i)$, and the natural
-isomorphism $(\omega, (i, r)) \mapsto ((\omega, i), r)$ from
-$\Omega \otimes N(C)$ to the residual, this is a functor from $T_X$ to
-$X_H$ over $\Rc$. By the two previous steps it is fully faithful, and it is
-essentially surjective, since $\Gamma$ is isomorphic to the image of
-$(C, \Omega)$ for $\Omega$ a copy of its base fibre on
-$\{1, \ldots, |V_{i_C}|\}$. It keeps weights, all $1$, and degrees, as
-$|\Omega|\, V_C$ instances of degree $1$; the obligations are $\ob(X)$ on
-both sides.
-
-\emph{Weights.} The permutations of $\{1, \ldots, n\}$ act on the
-transitive $m$-sets on it by conjugating the $\pi_k$; the orbits are the
-isomorphism classes, and the stabilisers the automorphism groups. By the
-orbit-stabiliser theorem, the sum of $1/|\Aut(\Omega)|$ over the classes
-of size $n$ is $\mathrm{tr}_m(n)/n!$, which gives $\mu(X_H)$. A transitive
-$0$-set has one element; one permutation is transitive exactly when it is
-an $n$-cycle, and there are $(n - 1)!$ of these; for $m \geq 1$, at most
-$(n!)^m$ families of $m$ permutations are transitive, and all those with
-$\pi_1$ an $n$-cycle are.
-\end{proof}
-
-The weights of the residual programme are read in one plain context. Let
-$F$ be a finite set of symbols outside $H$, and choose distinct symbols
-$\sy m_f$ and $\bar{\sy m}_f$, for $f \in F$, outside $H \cup F$. The
-\emph{capping context} is the plain programme
-\[
-  W_{\mathrm{cap}} := \sum_{f \in F} \bigl([f^-(x), \sy m_f^+(x)] +
-  [f^+(x), \bar{\sy m}_f^+(x)]\bigr),
-\]
-a plain context for $H$. We call its clauses \emph{caps}, their literals on
-$F$ \emph{ports}, and the others \emph{markers}.
-
-\begin{lemma}[Capping]\label{lem:capping}
-Let $Z$ and $Z'$ be programmes with skeletal presentations whose labels are
-ground, so that each value is its label, with finite weights and finitely
-many indices of each degree. Suppose that $F$ contains the symbol of every
-literal label of $Z$ and $Z'$, and that the marker symbols occur in no
-label and no obligation of $Z$ or $Z'$. If
-$(Z + W_{\mathrm{cap}})_{\Sym}$ and $(Z' + W_{\mathrm{cap}})_{\Sym}$ have
-the same weights, then $\mu(Z)$ and $\mu(Z')$ have the same formal sum.
-\end{lemma}
-% status: by hand, proof in the paper
-
-\begin{proof}
-We prove this by hand.
-
-\emph{Requirement.} In $Z + W_{\mathrm{cap}}$, every literal label
-$f^s(t)$ of $Z$ has the partner $f^{\bar s}(x)$ among the obligations of
-$W_{\mathrm{cap}}$, and so does every port. No label or obligation of $Z$,
-$Z'$ or $W_{\mathrm{cap}}$ is complementary to a marker, so markers are
-neither required nor linked; and terms are neither. So acceptance does not
-depend on the obligations of $Z$: replacing them by
-$O := \ob(Z) \cup \ob(Z')$ changes no interaction groupoid
-$\Int_{\Sym}(Y + W_{\mathrm{cap}})$, for $Y$ the restriction of $Z$ to some
-of its indices, and likewise for $Z'$.
-
-\emph{Degrees.} Each cap instance of an accepted interaction $\Gamma$
-leaves exactly one marker in its residual, so the number $c$ of markers is
-read on the residual, and the \emph{$Z$-degree} $n(\Gamma) - c$ is the sum
-of the degrees of the instances of $Z$. These degrees are at least $1$, so
-a class of $Z$-degree $n \geq 1$ has either one instance of $Z$, of degree
-$n$, or several, each of degree less than $n$.
-
-\emph{Several instances.} Let $Z_{<n}$ be the restriction of $Z$ to its
-indices of degree less than $n$, with the obligations $O$. The classes of
-$Z$-degree $n$ with several instances of $Z$ are the classes of
-$\Int_{\Sym}(Z_{<n} + W_{\mathrm{cap}})$ of $Z$-degree $n$, with the same
-groups, weights and residuals.
-
-\emph{One instance.} Let $\Gamma$ have one instance $v$ of $Z$, at an index
-with the labelled clause $L$, the group $G$ acting through $p$, the weight
-$w$ and the degree $n$. A cap linked to a cap would form with it a
-connected interaction of its own, so every cap of $\Gamma$ is linked to
-$v$. Thus $\Gamma$ is given by a \emph{self-matching} $M$ of $L$, a set of
-disjoint pairs of positions with complementary items, linked within $v$,
-together with a cap at each other literal position, $[f^-(x),
-\sy m_f^+(x)]$ at $f^+(t)$ and $[f^+(x), \bar{\sy m}_f^+(x)]$ at
-$f^-(t)$. Every self-matching gives an accepted interaction $\Gamma_M$:
-connected, solvable, since the items of $L$ are ground, and complete. Its
-residual $\mathrm{cap}_M(L)$ has the terms of $L$ and, at the capped
-positions, the markers $(\sy m_f^+(t) \mid \sy m_f^+(x))$ and
-$(\bar{\sy m}_f^+(t) \mid \bar{\sy m}_f^+(x))$: it has $c_L - 2|M|$
-markers, with $c_L$ the number of literal positions of $L$, and its degree
-is $n + c_L - 2|M|$. An isomorphism $\Gamma_M \to \Gamma_{M'}$ is an element
-$g \in G$ such that $p(g)$ carries $M$ onto $M'$, its action on the caps
-being forced; so these classes are the orbits of $G$ on the self-matchings,
-with the stabilisers as groups, and by the orbit-stabiliser theorem they
-contribute
-\[
-  \frac{w}{|G|} \sum_M z^{n + c_L - 2|M|}\, \mathrm{cap}_M(L)
-\]
-to the weights, the sum running over all self-matchings of $L$.
-
-\emph{Induction.} Let $S_n(Z) := \sum_j (w_j / |G_j|)\, L_j$, over the
-indices $j$ of degree $n$, a finite formal sum of labelled clauses up to
-variants, so that $\mu(Z)$ has the formal sum $\sum_n z^n S_n(Z)$. We show
-that $S_n(Z) = S_n(Z')$ by induction on $n$. If it holds below $n$, then
-$\mu(Z_{<n}) = \mu(Z'_{<n})$, the obligations being $O$ on both sides, and
-Theorem~\ref{thm:weights}(2), for the empty set of symbols, gives the same
-weights to $(Z_{<n} + W_{\mathrm{cap}})_{\Sym}$ and
-$(Z'_{<n} + W_{\mathrm{cap}})_{\Sym}$. So the classes of $Z$-degree $n$ with
-several instances of $Z$ contribute alike on both sides. The $Z$-degree of
-a class is read on its degree and its residual, the weights of
-$(Z + W_{\mathrm{cap}})_{\Sym}$ and $(Z' + W_{\mathrm{cap}})_{\Sym}$ agree by
-hypothesis, and all their coefficients are finite, since a class of degree
-$D$ has at most $D$ instances, of finitely many indices. So the classes
-with one instance of $Z$, of degree $n$, contribute alike too. With
-$\delta := S_n(Z) - S_n(Z')$, whose coefficient at $K$ is written
-$\delta_K$, the last display gives
-\[
-  \sum_K \delta_K \sum_M z^{n + c_K - 2|M|}\, \mathrm{cap}_M(K) = 0.
-\]
-If $\delta \neq 0$, take $K$ with $\delta_K \neq 0$ and $c_K$ largest. A
-term $\mathrm{cap}_M(K')$ with $\delta_{K'} \neq 0$ that is a variant of
-$\mathrm{cap}_\emptyset(K)$ has $c_K = c_{K'} - 2|M| \leq c_{K'} \leq c_K$
-markers, so $M = \emptyset$, and then $K' \var K$: the marker symbols are
-distinct and occur nowhere else, so the items of $K$ are read back from
-$\mathrm{cap}_\emptyset(K)$, $\sy m_f^+(t)$ as $f^+(t)$ and
-$\bar{\sy m}_f^+(t)$ as $f^-(t)$. So the coefficient of
-$z^{n + c_K}\, \mathrm{cap}_\emptyset(K)$ is $\delta_K \neq 0$, a
-contradiction.
-\end{proof}
-
-\begin{theorem}[One partner]\label{thm:one-partner}
-Let $X$ and $Y$ be plain programmes with finitely many clauses and ground
-items, both one-partner on $H$. Let $F$ be the set of the symbols of their
-public literals, and suppose that at least $2|F|$ symbols outside $H$ occur
-in neither programme; build $W_{\mathrm{cap}}$ with such symbols as
-markers. If $(X + W_{\mathrm{cap}})_{\Sym}$ and
-$(Y + W_{\mathrm{cap}})_{\Sym}$ have the same weights, in particular if
-$X \simeq^H_\mu Y$, then the components of
-$M_X$ and $M_Y$ have the same triples $(\operatorname{rk} C, V_C, N(C))$,
-counted with multiplicity and with $N(C)$ up to the order of its items, and
-$X_H$ and $Y_H$ are equivalent as groupoids over $\Rc$, by an equivalence
-that keeps weights and degrees.
-\end{theorem}
-% status: by hand, proof in the paper
-
-The obligations are not compared: an equivalence over $\Rc$ also needs
-$\ob(X) = \ob(Y)$.
-
-\begin{proof}
-We prove this by hand. $W_{\mathrm{cap}}$ is a plain context for $H$, and by
-Corollary~\ref{cor:laws}(3), Proposition~\ref{prop:covers} and
-Lemma~\ref{lem:A2}, $(X + W_{\mathrm{cap}})_{\Sym}$ is equivalent over $\Rc$
-to $(Z + W_{\mathrm{cap}})_{\Sym}$, for $Z$ a skeletal presentation of
-$T_X$, and likewise for $Y$ with $Z'$; equivalences over $\Rc$ keep the
-weights. $Z$ and $Z'$ satisfy the hypotheses of Lemma~\ref{lem:capping}:
-their labels are public items of $X$ and $Y$, ground, with the symbols of
-their literals in $F$; their labels and obligations are items of $X$ and
-$Y$, in which no marker occurs; their weights are $1$; and each degree $D$
-has finitely many indices, the classes of the $(C, \Omega)$ with
-$|\Omega|\, V_C = D$. So $\mu(X_H)$ and $\mu(Y_H)$ have
-the same formal sum, which Proposition~\ref{prop:covers} gives.
-
-A component $C$ contributes at the points $n \kappa_C$, $n \geq 1$, of the
-monoid of the pairs $(D, \nu)$ of a degree and a finite multiset of ground
-items, where $\kappa_C := (V_C, \nu_C)$ and $\nu_C$ is the multiset of the
-items of $N(C)$. A point $(D, \nu)$ with $D \geq 1$ is $k$ times a
-\emph{primitive} point, one whose coordinates, $D$ and the multiplicities
-in $\nu$, have greatest common divisor $1$, for exactly one $k$, the
-greatest common divisor of its coordinates. Write $\kappa_C = k_C\,
-\pi_C$ with $\pi_C$ primitive; then $n \kappa_C$ and $n' \kappa_{C'}$
-coincide only if $\pi_C = \pi_{C'}$. Fix a primitive $\pi$, and let
-$\delta_{m,k}$ be the number of components $C$ of $M_X$ with $\pi_C = \pi$,
-$\operatorname{rk} C = m$ and $k_C = k$, minus that for $M_Y$. Comparing
-coefficients at $j \pi$,
-\[
-  \sum_{m, k} \delta_{m,k}\, [k \mid j]\, u_m(j/k) = 0
-  \qquad (j \geq 1),
-\]
-with $[k \mid j]$ equal to $1$ if $k$ divides $j$ and to $0$ otherwise, and
-with finitely many $\delta_{m,k} \neq 0$. We show that every $\delta_{m,k}$
-is $0$.
-
-\emph{Ranks $m \geq 2$.} Since $\log n! = n \log n - n + \theta_n$ with
-$1 \leq \theta_n \leq 1 + \log n$, by comparing the sum with
-$\int_1^n \log x\, dx$, the bounds of Proposition~\ref{prop:covers} give,
-for $j = kn$ and $\varrho := (m - 1)/k$,
-\[
-  \bigl|\log u_m(j/k) - \varrho\, j \log j
-  + \varrho\, (1 + \log k)\, j\bigr| \leq m\, (1 + \log j).
-\]
-Suppose that some $\delta_{m,k}$ with $m \geq 2$ is not $0$, and among
-these take $\varrho$ largest and then $k$ smallest, at $(m^*, k^*)$, with
-$\varrho^* > 0$. For $j \in k^* \mathbb{N}$, the term of $(m^*, k^*)$
-outgrows every other: with $m \geq 2$, the ratio of another term to it is
-at most $\exp(-(\varrho^* - \varrho)\, j \log j + O(j))$ if
-$\varrho < \varrho^*$, and $\exp(-\varrho^*\, j \log(k/k^*) + O(\log j))$
-if $\varrho = \varrho^*$ and $k > k^*$; with $m \leq 1$, the term is at
-most $1$, while $u_{m^*}(j/k^*) \geq (j/k^* - 1)!$. So for large $j$ the sum
-is not $0$, a contradiction.
-
-\emph{Ranks $0$ and $1$.} Now $u_0(n)$ is $1$ for $n = 1$ and $0$
-otherwise, and $u_1(n) = 1/n$, so multiplying by $j$,
-\[
-  g(j) := \sum_{k \mid j} k\, \delta_{1,k} = -j\, \delta_{0,j}
-  \qquad (j \geq 1).
-\]
-The function $g$ is periodic, with period the least common multiple of the
-$k$ with $\delta_{1,k} \neq 0$, and it vanishes for large $j$; so it
-vanishes, and $\delta_{0,j} = 0$ for every $j$. Then
-$j\, \delta_{1,j} = -\sum_{k \mid j,\, k < j} k\, \delta_{1,k}$ gives
-$\delta_{1,j} = 0$ by induction on $j$.
-
-So the triples agree. Choose a bijection $C \mapsto C'$ between the
-components of $M_X$ and $M_Y$ that keeps them, and for each $C$ a bijection
-$s_C$ from the positions of $N(C)$ to those of $N(C')$ that keeps items.
-Then $(C, \Omega) \mapsto (C', \Omega)$, with the identity on morphisms,
-and the morphisms $\mathrm{id} \times s_C$ of $\Rc$ from
-$\Omega \otimes N(C)$ to $\Omega \otimes N(C')$ form an isomorphism from
-$T_X$ to $T_Y$ of groupoids over $\Rc$ that keeps weights and degrees, and
-Proposition~\ref{prop:covers} gives the equivalence of $X_H$ and $Y_H$.
-\end{proof}
+On ground plain programmes in which every private literal has exactly one
+partner, the weights in one plain context determine the residual programme
+up to its obligations (Theorem~\ref{thm:one-partner}).
+Appendix~\ref{app:one-partner} states and proves this theorem.
 
 \paragraph{Open cases.}
 Let $K := L_4$, the clause of Example~\ref{ex:sixteen} with four positions
@@ -1597,8 +1261,9 @@ the computation above their parts over $K$ have the same character, and
 Corollary~\ref{cor:factoring}(2), with the other parts in the context,
 Lemma~\ref{lem:pruning} and Corollary~\ref{cor:laws}(3) give the counts.
 So the question asks what lies between the character, with the weights, and
-equivalence over $\Rc$. By Theorem~\ref{thm:one-partner}, they cannot both
-be ground and one-partner on $H$, given enough symbols outside $H$.
+equivalence over $\Rc$. By Theorem~\ref{thm:one-partner}, in
+Appendix~\ref{app:one-partner}, they cannot both be ground and one-partner
+on $H$, given enough symbols outside $H$.
 
 A class of $X_H$ over the empty clause $[\,]$ has no occurrence. Beside a
 programme $W$ free of $H$, an instance of it is therefore linked to nothing
@@ -1620,8 +1285,9 @@ Such programmes would satisfy $X \simeq^H_\mu Y$, by
 Theorem~\ref{thm:weights}(2) and Corollary~\ref{cor:laws}(3). For instance,
 their parts over $[\,]$ could differ in one degree only, with two classes
 whose groups have order $2$ against one class with a trivial group. By
-Theorem~\ref{thm:one-partner}, they cannot both be ground and one-partner
-on $H$, given enough symbols outside $H$. Last, all the contexts used above
+Theorem~\ref{thm:one-partner}, in Appendix~\ref{app:one-partner}, they
+cannot both be ground and one-partner on $H$, given enough symbols outside
+$H$. Last, all the contexts used above
 to tell programmes apart are plain.
 
 \begin{question}\label{q:groups-plain}
@@ -1700,10 +1366,9 @@ Where a result is stated, the text marks the parts of it that are proved by
 hand; formalising them is open. The main ones are:
 \begin{itemize}
 \item in Section~\ref{sec:calculus}, Lemma~\ref{lem:principal-unique},
-  Corollary~\ref{cor:exposed}, the equivalence of obligations
+  Corollary~\ref{cor:exposed}, and the equivalence of obligations
   (Proposition~\ref{prop:obligations-equivalent} and
-  Corollary~\ref{cor:closure-obligations}), and all of
-  Sections~\ref{sec:normal-forms} and~\ref{sec:finite-symbols};
+  Corollary~\ref{cor:closure-obligations});
 \item in Section~\ref{sec:execution}, the groupoid of interactions of a
   programme with groups and its invariance (Lemmas~\ref{lem:transport}
   and~\ref{lem:A2}, Propositions~\ref{prop:groupoid}
@@ -1718,10 +1383,12 @@ hand; formalising them is open. The main ones are:
   for programmes whose clauses carry none, Theorem~\ref{thm:staging} among
   them; and, for all programmes, Propositions~\ref{prop:same-clauses},
   \ref{prop:privacy} and~\ref{prop:coherence}, Lemma~\ref{lem:inert},
-  Corollary~\ref{cor:laws}, parts of Corollary~\ref{cor:sets}, and the
-  equivalences of Theorem~\ref{thm:algebra} with the groups kept;
+  Corollary~\ref{cor:laws}, parts of Corollary~\ref{cor:sets}, the
+  equivalences of Theorem~\ref{thm:algebra} with the groups kept, and all of
+  Section~\ref{sec:obligations-context};
 \item Section~\ref{sec:polynomial}, all of it;
-\item in Section~\ref{sec:representations}, the general cases of
+\item in Section~\ref{sec:representations}, Lemma~\ref{lem:rigidity}
+  beyond plain programmes; the general cases of
   Theorem~\ref{thm:forgetting}, Corollary~\ref{cor:forgetting-laws} and
   Lemma~\ref{lem:orbit-stabiliser}; in Theorem~\ref{thm:forgetting}, the
   counts from injectivity and the necessity of rigidity; the criterion in
@@ -1737,10 +1404,9 @@ hand; formalising them is open. The main ones are:
   cycles are their rotations, its sets of plain residuals, and the counts of
   $[\sy a, \sy a, \sy d]$; Remark~\ref{rem:coincidence} and
   Example~\ref{ex:blocks}; in Section~\ref{sec:closure}, the classification
-  of the losses under closure that follows Theorem~\ref{thm:closure}; in
-  Section~\ref{sec:rigidity}, Lemma~\ref{lem:rigidity} beyond plain
-  programmes; and, in Section~\ref{sec:symbols}, one case of the remark on a
-  second programme next to the first stage;
+  of the losses under closure that follows Theorem~\ref{thm:closure}; and,
+  in Appendix~\ref{sec:symbols}, one case of the remark on a second
+  programme next to the first stage;
 \item Section~\ref{sec:reconstruction}, its limits included, apart from
   Proposition~\ref{prop:H} with the groups forgotten and one step of
   Proposition~\ref{prop:symmetric}, and the results of
@@ -1748,8 +1414,8 @@ hand; formalising them is open. The main ones are:
   Proposition~\ref{prop:redundancy};
 \item in this section, the readings of other calculi, the computations in
   them, Proposition~\ref{prop:explicit-forms}, and the results of
-  Section~\ref{sec:full-abstraction}, full abstraction for counts among
-  them;
+  Section~\ref{sec:full-abstraction} and Appendix~\ref{app:one-partner},
+  full abstraction for counts among them;
 \item in Appendix~\ref{app:sources}, the two claims of the table made by
   hand, and Remark~\ref{rem:inert} in general.
 \end{itemize}

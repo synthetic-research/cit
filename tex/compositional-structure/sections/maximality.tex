@@ -5,26 +5,8 @@
 
 In this subsection every execution is under structural maximality, so that
 $P^{\sm} = P$, with one set of symbols $A$ for both stages; $A$ is the set of
-all symbols unless stated otherwise. The second stage must select every
-symbol of the first, since expansion (Section~\ref{sec:lifts}) keeps the
-links of the first stage. With one set for both stages,
-\cond{keeps partners} and \cond{finds partners} make the expansion of a
-complete interaction complete (\lean{Staging.complete\_expand\_maximal}).
-With more symbols in the second stage they need not: a literal of $P$ whose
-symbol only the second stage selects may have a partner in $P$ itself, which
-the first stage leaves unlinked. For instance, with $Q = 0$,
-$A = \{\sy c\}$, $B = \{\sy a, \sy c\}$ and
-\[
-  P = [\sy a^+(x), \sy c^+(x)] + [\sy c^-(\sy 0)] + [\sy a^-(\sy 1)],
-\]
-where $\sy 0$ and $\sy 1$ are constants, the first stage gives
-$r(P_{\sy c}) = [\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]$, whose two literals are
-not complementary, so $\St = [\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]$; while
-$\Dir = 0$, since linking both literals of the first clause needs
-$x \mapsto \sy 0$ and $x \mapsto \sy 1$. Yet \cond{separated},
-\cond{keeps partners} and \cond{finds partners} hold, the last two because
-$Q = 0$. We check this by hand. Section~\ref{sec:symbols}, on staging by
-symbols, is the exception, with conditions of its own.
+all symbols unless stated otherwise. Proposition~\ref{prop:symbols}, on
+staging by symbols, is the exception, with conditions of its own.
 
 We use the notation of Section~\ref{sec:loss}: $P$ is executed first and $Q$
 is the rest, and $\delta_\kappa$, $\theta_\kappa$ and $r_\kappa$ are the
@@ -38,12 +20,6 @@ the direct execution
 The \emph{staged classes} are the classes of $(Q + r(P_A))_A$, and the
 \emph{direct classes} those of $(Q + P)_A$.
 
-\subsubsection{Expansion and collapse}\label{sec:lifts}
-
-By Corollary~\ref{cor:exposed}, no link of an interaction over
-$Q + r(P_A)$, admissible on $A$, joins two instances of clauses of
-$r(P_A)$, or two positions of one.
-
 \begin{definition}[Plain expansion]\label{def:expansion}
 Let $\varepsilon$ be an interaction over $Q + r(P_A)$. Its
 \emph{expansion} $\Expand(\varepsilon)$ replaces each instance of a clause
@@ -51,30 +27,6 @@ $r_\kappa$ by a copy of $\delta_\kappa$, with its variables renamed apart,
 and attaches each link at position $p$ of that instance to the unlinked
 occurrence of the copy that position $p$ of $r_\kappa$ comes from.
 \end{definition}
-
-Expansion, and collapse below, are the plain forms of those of
-Section~\ref{sec:expand-collapse}: they glue along values only, as in
-Definition~\ref{def:gluing} with each $s_v$ the identity of the positions of
-$r_\kappa$, which is a morphism of $\Rc$ only when every value of $r_\kappa$
-is a renaming of its item of $P$, since $r(P_A)$ is labelled by its values.
-So the parts of Lemma~\ref{lem:stages} that read only values hold with the
-same proofs: in~(1), the bijection of unlinked occurrences; in~(2),
-connectedness; and~(3), with the plain residuals in place of the residuals.
-The labels at corresponding occurrences, and with them admissibility and
-completeness, need not correspond; Lemma~\ref{lem:expansion} gives what
-remains of them, and this is where eligibility is lost.
-
-In Example~\ref{ex:blocks}, the staged class expands to the direct class:
-\[
-  [\sy e^-, \sy d] \lk{\sy e} [\sy e^+]
-  \quad\overset{\Expand}{\longmapsto}\quad
-  [\sy e^-, \sy d] \lk{\sy e} [\sy b^+, \sy e^+] \lk{\sy b} [\sy b^-].
-\]
-The instance of $[\sy e^+] = r_\kappa$ is replaced by a copy of
-$\delta_\kappa = [\sy b^+, \sy e^+] \lk{\sy b} [\sy b^-]$, and the
-$\sy e$-link is attached to the unlinked occurrence $\sy e^+$ of the copy.
-Collapse, defined below, goes back: it replaces each block by the plain
-residual of its class (Figure~\ref{fig:expansion}).
 
 \begin{figure}[tbp]
 \centering
@@ -113,202 +65,6 @@ have the plain residual $[\sy d]$.}
 \label{fig:expansion}
 \end{figure}
 
-\begin{lemma}[Plain expansion]\label{lem:expansion}
-Let $\varepsilon$ be a solvable interaction over $Q + r(P_A)$, admissible on
-$A$.
-\begin{enumerate}
-\item $\Expand(\varepsilon)$ is a solvable interaction over $Q + P$,
-  admissible on $A$, and its plain residual is a variant of that of
-  $\varepsilon$: $r(\Expand(\varepsilon)) \var r(\varepsilon)$.
-\item Isomorphic interactions have isomorphic expansions.
-\item If $\varepsilon$ is complete, and \cond{keeps partners} and
-  \cond{finds partners} hold, then $\Expand(\varepsilon)$ is complete.
-\end{enumerate}
-Hence, under \cond{keeps partners} and \cond{finds partners}, expansion
-induces a map of classes that keeps plain residuals up to variants:
-\[
-\begin{gathered}
-  \pz \Expand \colon \pz \Int_A\bigl(Q + r(P_A)\bigr) \to
-  \pz \Int_A(Q + P),\\
-  \pz \Expand[\varepsilon] := [\Expand(\varepsilon)].
-\end{gathered}
-\]
-\end{lemma}
-% status: Lean Staging.admissible_expand, Staging.solvable_expand_iff,
-% Staging.variant_resolvent_expand, Staging.expand_spec,
-% Staging.Isomorphic.expand, Staging.complete_expand_maximal,
-% Staging.accepted_expand_maximal, at main 8438f77d
-\begin{leanline}
-\leanref{F36}: \lean{Staging.accepted\_expand\_maximal},
-\lean{Staging.expand\_spec} (1), \lean{Staging.Isomorphic.expand} (2),
-\lean{Staging.complete\_expand\_maximal} (3). Items (1) and (2) hold for
-every completion; item (3) needs one set of symbols for both stages.
-\end{leanline}
-
-\begin{proof}
-\emph{Outline.} The expansion is solved in two stages: first inside each
-copy, which is what $r(P_A)$ keeps, then along the links of
-$\varepsilon$, which is what the solvability of $\varepsilon$ provides;
-Fact~\ref{fact:staged-unification}(2) glues the stages. An unlinked literal
-of the expansion is either one of a copy, which \cond{keeps partners} keeps
-without a partner in $Q$, or one of a $Q$-instance, which
-\cond{finds partners} keeps without a partner in $P$.
-
-(1) The links of $\varepsilon$ between $Q$-instances are kept, and the links
-inside the copies are links of the $\delta_\kappa$. A link of $\varepsilon$
-between position $p$ of $r_\kappa$, whose item is $\theta_\kappa(\ell)$ for
-the literal $\ell$ at the corresponding occurrence of $\delta_\kappa$, and a
-literal $m$ of a $Q$-instance has $\theta_\kappa(\ell) \dual m$, so
-$\ell \dual m$ by Fact~\ref{fact:descent}, and it becomes a cross link
-between complementary literals, on the same symbol. The expansion is
-connected when $\varepsilon$ is, because the $\delta_\kappa$ are, and its
-links are disjoint because theirs are and each unlinked occurrence of a copy
-receives at most the one link at its position in $\varepsilon$. Its
-equations are $E(\Expand(\varepsilon)) = E_{\mathrm{in}} \cup F$, where
-$E_{\mathrm{in}}$ is the union of the equations of the copies and $F$
-consists of the equations of the links of $\varepsilon$, read on the literals
-of $Q + P$. The copies have disjoint variables, and the copy at an instance
-$v$ of $r_\kappa$ has the principal unifier $\theta_v$, which is
-$\theta_\kappa$ renamed for that copy. So $E_{\mathrm{in}}$ has the principal
-unifier $\theta := \bigsqcup_v \theta_v$, with one part for each copy: two
-instances of the same clause get two renamings of $\theta_\kappa$. Up to
-renaming, $\theta(F)$ is $E(\varepsilon)$, which has a principal unifier
-$\theta_\varepsilon$ since $\varepsilon$ is solvable. By
-Fact~\ref{fact:staged-unification}(2), $\theta_\varepsilon \circ \theta$ is a
-principal unifier of the equations of the expansion. Its unlinked occurrences
-are those of $\varepsilon$, and $\theta_\varepsilon \circ \theta$ gives each
-of them, up to renaming, the item it has in the plain residual of
-$\varepsilon$.
-
-(2) An isomorphism $\varepsilon \to \varepsilon'$ keeps the index of each
-instance and the positions (Definition~\ref{def:iso}): it maps each instance
-of $r_\kappa$ to an instance of $r_\kappa$. Extend it by the identity of
-$\delta_\kappa$ on each copy.
-
-(3) Let $\ell$ be an unlinked literal of $\Expand(\varepsilon)$ whose symbol
-lies in $A$. \emph{If $\ell$ lies in a copy of $\delta_\kappa$}, unlinked at
-its position $p$ in $\varepsilon$, then $\ell$ is complementary to no
-literal of $P$, since $\delta_\kappa$ is complete relative to the items of
-$P$. If $\ell$ were complementary to a literal of $Q$, then by
-\cond{keeps partners} so would be $\theta_\kappa(\ell)$, and the unlinked
-position $p$ of $\varepsilon$ would hold a required literal, against the
-completeness of $\varepsilon$. \emph{If $\ell$ lies in a $Q$-instance},
-unlinked in $\varepsilon$, then $\ell$ is complementary to no literal of $Q$
-and to none of $r(P_A)$, since $\varepsilon$ is complete; by
-\cond{finds partners} it is then complementary to no literal of $P$ either.
-So no occurrence of $\Expand(\varepsilon)$ required relative to the items of
-$Q + P$ is unlinked, and $\Expand(\varepsilon)$ is complete
-(Definition~\ref{def:completion}).
-\end{proof}
-
-The complementarity of the cross links and the solvability of the expansion
-need no condition; its completeness uses \cond{keeps partners} at the
-unlinked occurrences of the copies and \cond{finds partners} at those of the
-$Q$-instances.
-
-\begin{lemma}[Plain collapse]\label{lem:plain-collapse}
-Assume \cond{separated}, and let $\delta \in \Int_A(Q + P)$.
-\begin{enumerate}
-\item Each block $b$ of $\delta$, as an interaction over $P$, lies in
-  $\Int_A(P)$; let $\kappa(b) \in \pz \Int_A(P)$ be its class.
-\item Choose isomorphisms $\phi_b \colon b \to \delta_{\kappa(b)}$.
-  Replacing each block $b$ by one instance of $r_{\kappa(b)}$, and attaching
-  each cross link at the position $\phi_b(o)$ of $r_{\kappa(b)}$, for the
-  occurrence $o$ of $b$ that it meets, gives an interaction
-  $\Collapse(\delta) \in \Int_A(Q + r(P_A))$, the \emph{collapse} of
-  $\delta$, whose plain residual is a variant of that of $\delta$:
-  $r(\Collapse(\delta)) \var r(\delta)$.
-\item $\Expand(\Collapse(\delta)) \cong \delta$.
-\end{enumerate}
-\end{lemma}
-% status: Lean Staging.admissible_blockOf, Staging.solvable_blockOf,
-% Staging.complete_blockOf_maximal, Staging.Contraction.admissible,
-% Staging.Contraction.solvable, Staging.Contraction.resolvent_variant,
-% Staging.Contraction.complete, Staging.Contraction.iso,
-% Staging.Contraction.nonempty, Staging.exists_class_of_blocks,
-% at main 8438f77d
-\begin{leanline}
-\leanref{F36}: \lean{Staging.complete\_blockOf\_maximal} (1),
-\lean{Staging.Contraction.complete} (2), \lean{Staging.Contraction.iso}
-(3); collapses exist, \lean{Staging.Contraction.nonempty}.
-\end{leanline}
-
-\begin{proof}
-\emph{Outline.} Cut the direct interaction along its cross links. Each block
-is a class of $P$, because a literal of the block on a cross link has a
-partner in $Q$, hence, by \cond{separated}, none in $P$. Replace each block
-by the plain residual of its class. The cross links survive, because a
-unifier of the whole interaction factors through the principal unifier of
-each block (Fact~\ref{fact:staged-unification}(1)), and the result is
-complete, because values have fewer partners than the literals they come
-from (Fact~\ref{fact:descent}) and never link to each other
-(Corollary~\ref{cor:exposed}).
-
-(1) The block $b$ is connected by definition, admissible on $A$, and its
-links are disjoint as links of $\delta$. Its equations are among those of
-$\delta$, so a unifier of $\delta$ unifies them, and $b$ is solvable. Let
-$o$ be an unlinked occurrence of $b$ with a literal $\ell$ whose symbol lies
-in $A$. Every link of $\delta$ is on $A$, so every link of $\delta$ between
-two $P$-instances at an instance of $b$ belongs to $b$. So either $o$ is
-unlinked in $\delta$, and $\ell$ is not required relative to the items of
-$Q + P$, because $\delta$ is complete, or $o$ lies on a cross link, and then
-$\ell$ is complementary to a literal of $Q$, hence by \cond{separated} to no
-literal of $P$. In both cases $\ell$ is complementary to no literal of $P$,
-so $b$ is complete relative to the items of $P$.
-
-(2) Let $\theta_b$ be the principal unifier of $b$; through $\phi_b$ it is
-$\theta_{\kappa(b)}$ up to renaming. A cross link of $\delta$ between an
-occurrence $o$ of $b$ with literal $\ell$ and an occurrence of a
-$Q$-instance with literal $m$ becomes a link between the position
-$\phi_b(o)$ of $r_{\kappa(b)}$, whose item is $\theta_b(\ell)$ up to
-renaming, and the same occurrence of the $Q$-instance. A unifier $\sigma$ of
-the equations of $\delta$ unifies those of each block $b$, so on the
-variables of $b$ it factors as $\theta' \circ \theta_b$
-(Fact~\ref{fact:staged-unification}(1)); the blocks have disjoint variables,
-so one substitution $\theta'$ serves for all of them, and the variables of
-the $Q$-instances, which no $\theta_b$ moves, we let $\theta'$ send where
-$\sigma$ does. Then
-$\theta'(\theta_b(\ell)) = \sigma(\ell)$ and $\sigma(m)$ have equal
-arguments, so the arguments of $\theta_b(\ell)$ and $m$ have a common
-instance, and $\theta_b(\ell) \dual m$. Thus $\Collapse(\delta)$ is an
-interaction, and its links join complementary literals, on $A$. It is
-connected because $\delta$ and the blocks are, and its links are disjoint
-because each position of $r_{\kappa(b)}$ is one unlinked occurrence of $b$.
-Write the equations of $\delta$ as $E(\delta) = E_{\mathrm{in}} \cup F$,
-with $E_{\mathrm{in}}$ the equations of the blocks and $F$ the equations of
-the links outside the blocks, and $\theta := \bigsqcup_b \theta_b$. Then the
-equations of $\Collapse(\delta)$ are $\theta(F)$ up to renaming, and
-$\theta'$ unifies them, so $\Collapse(\delta)$ is solvable; by
-Fact~\ref{fact:staged-unification}(2) its plain residual is a variant of
-that of $\delta$, as in Lemma~\ref{lem:expansion}(1). It remains to see that
-$\Collapse(\delta)$ is complete relative to the items of $Q + r(P_A)$. Let
-$m$ be one of its unlinked literals, with its symbol in $A$. \emph{If $m$
-lies in a $Q$-instance}, then $m$ is complementary to no literal of
-$Q + P$, since $\delta$ is complete; if $m$ were complementary to a literal
-$\theta_\kappa(\ell)$ of $r(P_A)$, then $m \dual \ell$ by
-Fact~\ref{fact:descent}, which is impossible. \emph{If $m$ is at a position of $r_{\kappa(b)}$},
-it is $\theta_b(\ell)$ for the literal $\ell$ of an occurrence of $b$ that is
-unlinked in $\delta$, and $\ell$ is complementary to no literal of $Q + P$;
-so $\theta_b(\ell)$ is complementary to no literal of $Q$, by
-Fact~\ref{fact:descent} again, and to no literal of $r(P_A)$, by
-Corollary~\ref{cor:exposed}.
-
-(3) Expanding $\Collapse(\delta)$ puts a copy of $\delta_{\kappa(b)}$ in
-place of each block, and $\phi_b^{-1}$ maps it onto $b$, compatibly with the
-cross links by construction.
-\end{proof}
-
-Only the proof of part~(1) uses \cond{separated}; parts~(2) and~(3) use it
-through the classes $\kappa(b)$ of~(1). Lemma~\ref{lem:plain-collapse} does not
-claim that $\Collapse(\delta)$ is determined by $\delta$ up to isomorphism:
-it depends on the choice of the $\phi_b$, and two choices that differ by an
-automorphism of a block moving its unlinked occurrences can give
-non-isomorphic staged classes. This is where rigidity enters. The collapse of
-Section~\ref{sec:expand-collapse} makes no such choice, since there each
-block is itself an object of the residual programme, which keeps its group.
-
-\subsubsection{The surjection}\label{sec:principal}
-
 \begin{theorem}[Expansion is a surjection]\label{thm:surjection}
 Assume \cond{separated}, \cond{keeps partners} and \cond{finds partners}.
 Expansion induces a surjection $\pz \Expand$ from the staged classes onto the
@@ -335,41 +91,7 @@ holds, $\pz \Expand$ is a bijection.
 without \cond{separated}, \lean{Staging.expandMaximal\_injective}.
 \end{leanline}
 
-\begin{proof}
-\emph{Outline.} Onto is the collapse read backwards. For one-to-one, an
-isomorphism between two expansions must map the inserted copies onto each
-other, since they are the blocks; on each copy it is an automorphism of a
-class of $P$, and \cond{rigid} says that such an automorphism does not move
-the occurrences where the rest of the interaction is attached, so it
-descends to an isomorphism of the staged interactions.
-
-By Lemma~\ref{lem:expansion}, $\pz \Expand$ is well defined and keeps plain
-residuals up to variants. By Lemma~\ref{lem:plain-collapse}, every direct
-class is the class of $\Expand(\Collapse(\delta))$ for some $\delta$, so
-$\pz \Expand$ is onto.
-
-Assume \cond{rigid}, and let
-$\phi \colon \Expand(\varepsilon_1) \to \Expand(\varepsilon_2)$ be an
-isomorphism. In $\Expand(\varepsilon_i)$ no link joins two different copies,
-since no link of $\varepsilon_i$ joins two instances of clauses of
-$r(P_A)$, and each copy is connected: the blocks of $\Expand(\varepsilon_i)$
-are exactly the copies. As $\phi$ preserves the index of each instance and
-the symbols of links, it maps blocks onto blocks: the copy of $\delta_\kappa$
-at an instance $v$ of $\varepsilon_1$ onto the copy of some
-$\delta_{\kappa'}$ at an instance $v'$ of $\varepsilon_2$. Then
-$\kappa = \kappa'$, since representatives of distinct classes are not
-isomorphic, and through the two copies $\phi$ restricts to an automorphism
-$\alpha_v$ of $\delta_\kappa$. Since $r_\kappa$ is the clause of the
-instance $v$ of the accepted interaction $\varepsilon_1$, \cond{rigid} says
-that $\alpha_v$ fixes every unlinked occurrence of $\delta_\kappa$. Define
-$\bar\phi \colon \varepsilon_1 \to \varepsilon_2$ as $\phi$ on
-$Q$-instances and on links, and by $v \mapsto v'$ on the other instances. A
-cross link at position $p$ of $v$ is, in $\Expand(\varepsilon_1)$, the link
-at the unlinked occurrence $p$ of the copy at $v$, which $\phi$ maps to the
-link at the occurrence $\alpha_v(p) = p$ of the copy at $v'$, that is, to
-the cross link at position $p$ of $v'$. So $\bar\phi$ is an isomorphism, and
-$\pz \Expand$ is one-to-one.
-\end{proof}
+The proof is in Appendix~\ref{sec:principal}.
 
 \begin{corollary}\label{cor:surjection}
 Assume \cond{separated}, \cond{keeps partners} and \cond{finds partners},
@@ -394,172 +116,10 @@ and let $\St(C)$ and $\Dir(C)$ be as in Definition~\ref{def:staging}. Then
 \lean{Staging.sameCounts\_maximal} (3).
 \end{leanline}
 
-\begin{proof}
-The surjection $\pz \Expand$ restricts to surjections
-$\St(C) \to \Dir(C)$, since it keeps plain residuals up to variants. So
-$\St(C)$ is nonempty exactly when $\Dir(C)$ is, which gives~(1). A
-surjection $\St(C) \to \Dir(C)$ has a section, chosen with the axiom of
-choice since programmes may be indexed by any set, and this gives~(2);
-Proposition~\ref{prop:split}(1) below gives it from \cond{separated} alone.
-And~(3) is the bijective case.
-\end{proof}
-
-\subsubsection{Fibres and the direction of failure}\label{sec:fibres}
+The proof is in Appendix~\ref{sec:principal}.
 
 The proof of Theorem~\ref{thm:surjection} splits by hypothesis, as
-Table~\ref{tab:hypotheses} summarises, and so does its conclusion. On counts
-the split needs rigidity stated exactly. Let $\varepsilon$ be an interaction
-over $Q + r(P_A)$, and choose, for each instance $v$ of a clause
-$r_{\kappa(v)}$, an automorphism $\alpha_v$ of $\delta_{\kappa(v)}$. The
-\emph{reattachment} $\varepsilon^\alpha$ moves each link at position $p$ of
-$v$ to the position $\alpha_v(p)$, that of the unlinked occurrence to which
-$\alpha_v$ maps the occurrence at $p$. The condition $\rigex$ holds at
-$\varepsilon$ when every reattachment of $\varepsilon$ is isomorphic to
-$\varepsilon$:
-\begin{description}
-\item[$\rigex$ at $\varepsilon$] $\varepsilon^\alpha \cong \varepsilon$, for
-  every choice $\alpha = (\alpha_v)_v$ of automorphisms.
-\end{description}
-These are the reattachment and the condition $\rigex$ of
-Definition~\ref{def:rigidity}, read on the plain programme $Q + r(P_A)$,
-whose clauses carry no group: the automorphisms $\alpha_v$ still act on the
-positions of $r_{\kappa(v)}$, although $r(P_A)$ has forgotten them.
-\cond{rigid} implies $\rigex$ at every accepted $\varepsilon$, since it makes
-every $\alpha_v$ fix the positions of $v$.
-
-\begin{proposition}[Counts, hypothesis by hypothesis]\label{prop:split}
-Let $\St(C)$ and $\Dir(C)$ be as in Definition~\ref{def:staging}.
-\begin{enumerate}
-\item Assume \cond{separated}. Choosing one collapse of each direct class
-  gives an injection that keeps plain residuals up to variants:
-  \[
-    \Dir(C) \hookrightarrow \St(C), \qquad\text{so}\qquad
-    |\Dir(C)| \le |\St(C)| \quad\text{for every clause } C.
-  \]
-\item Assume \cond{keeps partners} and \cond{finds partners}. The fibre of
-  $\pz \Expand$ over the class of $\Expand(\varepsilon)$ consists of the
-  classes of the reattachments of $\varepsilon$, and is finite. So
-  $\pz \Expand$ is injective at $[\varepsilon]$ if and only if $\rigex$
-  holds at $\varepsilon$:
-  \[
-  \begin{gathered}
-    (\pz \Expand)^{-1}\bigl(\pz \Expand[\varepsilon]\bigr) =
-    \{ [\varepsilon^\alpha] : \alpha \},\\
-    \pz \Expand \text{ is injective at } [\varepsilon] \iff
-    \rigex \text{ holds at } \varepsilon.
-  \end{gathered}
-  \]
-  Under \cond{rigid}, $\pz \Expand$ is injective, so that
-  $|\St(C)| \le |\Dir(C)|$ for every clause $C$. \cond{separated} is not
-  needed.
-\item Hence, for every clause $C$,
-  \begin{leftdisplay}
-  &|\Dir(C)| > |\St(C)| && \implies \cond{separated} \text{ fails},\\
-  &|\St(C)| > |\Dir(C)| && \implies \cond{keeps partners} \text{ or }
-    \cond{finds partners} \text{ fails,}\\
-  & && \phantom{{}\implies{}} \text{or $\rigex$ fails at a staged
-    class}\\
-  & && \phantom{{}\implies{}} \text{whose plain residual is a variant
-    of $C$.}
-  \end{leftdisplay}
-\end{enumerate}
-\end{proposition}
-% status: Lean Staging.contractMaximal, Staging.contractMaximal_injective,
-% Staging.exists_injective_contract_maximal,
-% Staging.exactlyWith_le_separated, Staging.expandMaximal_eq_iff,
-% Staging.exists_list_of_expandMaximal_eq,
-% Staging.expandMaximal_injectiveAt_iff,
-% Staging.exists_injective_expand_maximal,
-% Staging.exactlyWith_le_expand_maximal, Staging.RigidAt.of_rigid,
-% Staging.expandMaximal_injective, Staging.not_separated_of_count,
-% Staging.count_failure_maximal, at main 8438f77d
-\begin{leanline}
-\leanref{F39}: \lean{Staging.exists\_injective\_contract\_maximal} (1);
-\lean{Staging.expandMaximal\_eq\_iff},
-\lean{Staging.expandMaximal\_injectiveAt\_iff} (2);
-\lean{Staging.not\_separated\_of\_count},
-\lean{Staging.count\_failure\_maximal} (3). Lean proves item~(3) from the
-absence of an injection, which a strict inequality implies. The injection of
-item~(1) is a section of $\pz \Expand$ chosen through collapses; it can
-depend on the choice when \cond{rigid} fails.
-\end{leanline}
-
-\begin{proof}
-(1) By Lemma~\ref{lem:plain-collapse}, each direct class $\delta$ has a
-collapse $\Collapse(\delta)$, a staged class with a variant plain residual,
-and $\Expand(\Collapse(\delta)) \cong \delta$. If
-$\Collapse(\delta_1) \cong \Collapse(\delta_2)$, then
-$\delta_1 \cong \delta_2$, since isomorphic interactions have isomorphic
-expansions (Lemma~\ref{lem:expansion}(2), which uses no condition).
-(2) A reattachment $\varepsilon^\alpha$ of an accepted $\varepsilon$ is
-accepted, with a variant plain residual. Since $\res(\alpha_v)$ is an
-automorphism of $\res(\delta_\kappa)$ in $\Rc$
-(Proposition~\ref{prop:groupoid}(2)), one renaming $\tau_v$ carries the item
-of $r_\kappa$ at each position $p$ to the item at $\alpha_v(p)$
-(Definition~\ref{def:R}). The renaming that applies $\tau_v$ to the
-variables of each instance $v$ of a clause of $r(P_A)$ carries the equations
-of $\varepsilon$ onto those of $\varepsilon^\alpha$, and the literals at the
-ends of each link and at each unlinked position onto those at the
-corresponding ends and positions. Complementarity, requirement and
-solvability are unchanged by renaming, and the value at $\alpha_v(p)$ after
-unification is the value at $p$. The expansion of $\varepsilon^\alpha$ is
-isomorphic to $\Expand(\varepsilon)$, through $\alpha_v$ on each copy.
-Conversely, as in the proof of Theorem~\ref{thm:surjection}, an isomorphism
-$\Expand(\varepsilon_1) \to \Expand(\varepsilon_2)$ maps the copies, which
-are the blocks, onto copies of the same $\delta_\kappa$; on each copy it is
-an automorphism $\alpha_v$, and it induces an isomorphism from
-$\varepsilon_1^\alpha$ to $\varepsilon_2$. An interaction has finitely many
-instances, hence finitely many automorphisms, so there are finitely many
-choices $\alpha$. (3) follows from (1) and~(2).
-\end{proof}
-
-\begin{corollary}[Direction of failure]\label{cor:inclusions}
-Let $\Res(\Dir)$ and $\Res(\St)$ be the sets of plain residuals of $\Dir$
-and of $\St$, up to variants. Then
-\begin{leftdisplay}
-&\textup{(1)} && \Res(\Dir) \nsubseteq \Res(\St) && \implies
-  \cond{separated} \text{ fails};\\
-&\textup{(2)} && \Res(\St) \nsubseteq \Res(\Dir) && \implies
-  \cond{keeps partners} \text{ or } \cond{finds partners} \text{ fails}.
-\end{leftdisplay}
-\end{corollary}
-% status: Lean Staging.not_separated_of_direct_only,
-% Staging.not_keepsPartners_or_not_findsPartners_of_staged_only,
-% Staging.exists_staged_of_separated, Staging.exists_direct_of_keepsPartners,
-% at main 8438f77d
-\begin{leanline}
-\leanref{F36}: \lean{Staging.not\_separated\_of\_direct\_only} (1),
-\lean{Staging.not\_keepsPartners\_or\_not\_findsPartners\_of\_staged\_only}
-(2).
-\end{leanline}
-
-\begin{proof}
-By Lemma~\ref{lem:expansion}, \cond{keeps partners} and
-\cond{finds partners} give $\Res(\St) \subseteq \Res(\Dir)$; by
-Lemma~\ref{lem:plain-collapse}, \cond{separated} gives
-$\Res(\Dir) \subseteq \Res(\St)$.
-\end{proof}
-
-Corollary~\ref{cor:inclusions} is a diagnostic of the direction in which
-staging fails, not a characterisation. A plain residual that only the direct
-execution has points to competition; one that only the staged execution has
-points to lost eligibility. The converses fail: in
-Example~\ref{ex:competition}(1) \cond{separated} fails and
-$\Res(\Dir) = \Res(\St)$, and Remark~\ref{rem:coincidence} gives a failure of
-\cond{finds partners} with $\Res(\Dir) = \Res(\St)$. The examples of
-Section~\ref{sec:mechanisms} fit: in Example~\ref{ex:competition}(2), only
-\cond{separated} fails, and $\Res(\St) \subsetneq \Res(\Dir)$; in the
-drop-out and instantiation examples, \cond{separated} holds and
-$\Res(\Dir) \subsetneq \Res(\St)$. In the consumption example
-\cond{separated} and \cond{finds partners} both fail, and the staged side
-gains the plain residual $[\sy c^-]$.
-
-So the conditions act in opposite directions. When \cond{separated} holds,
-the direct execution never has more classes with a given plain residual than
-the staged one; when \cond{keeps partners}, \cond{finds partners} and
-$\rigex$ hold, the staged execution never has more. The same reattachments
-decide the counts when the groups of the residual programme are forgotten
-(Theorem~\ref{thm:forgetting}(2)).
+Table~\ref{tab:hypotheses} summarises, and so does its conclusion.
 
 \begin{table}[ht]
 \centering
@@ -595,68 +155,6 @@ Proposition~\ref{prop:split}.}
 \label{tab:hypotheses}
 \end{table}
 
-\subsubsection{Rigidity and the finite case}\label{sec:rigidity}
-
-\begin{lemma}[Rigidity]\label{lem:rigidity}
-Let $\Gamma$ be an interaction over a programme whose groups are trivial,
-such as a plain programme. If $\Gamma$ is admissible on a set of symbols and
-its multigraph is a tree, then its only automorphism is the identity.
-\end{lemma}
-% status: partly Lean: for plain programmes,
-% Interaction.Iso.toFun_eq_self_of_isTree,
-% Interaction.Iso.exists_fixed_of_isTree, at main 8438f77d; by hand:
-% programmes whose groups are trivial, proof in the paper
-\begin{leanline}
-\leanref{F40}, for plain programmes:
-\lean{Interaction.Iso.toFun\_eq\_self\_of\_isTree},
-\lean{Interaction.Iso.exists\_fixed\_of\_isTree}: every automorphism of an
-admissible tree fixes every instance, with neither solvability nor a
-completion assumed. Lean proves the second step of the proof below by the
-displacement of an instance instead of the centre of the tree.
-\end{leanline}
-
-The $2$-cycle $\delta_2$ of Example~\ref{ex:symmetry} has a non-trivial
-automorphism, the exchange of its two instances; the lemma says that this
-needs a cycle. The hypothesis on the groups is needed: an interaction with
-one instance of an object $x$ and no link is a tree, and its automorphisms
-are those of $x$. The argument for the central link below is close to one of
-Girard's: in a tree interaction, an automorphism that exchanges two unlinked
-items reverses the path between them, so that either the middle link of the
-path would join two equal literals, which complementarity forbids, or its
-middle clause would have two equal items \cite[p.~8]{Girard2017TS1}.
-
-\begin{proof}
-\emph{Outline.} Positions pin everything down once one instance is fixed,
-and in a tree some instance must be fixed: otherwise the automorphism turns
-the central link round, and that link would join a literal to a renaming of
-itself.
-
-\emph{In a connected interaction, an automorphism $\alpha = (\phi, g)$ that
-fixes an instance $v$ is the identity.} The morphism $g_v$ is an automorphism
-of $x_v$, hence the identity, so the occurrence map fixes each occurrence
-$(v, p)$. Links are disjoint, so at most one link meets $(v, p)$, and the
-occurrence map carries it onto the link that meets the image $(v, p)$: onto
-itself. So it fixes the other end $(w, p')$ of that link, $\phi(w) = w$, and
-$g_w$ is the identity in turn. By connectedness $\phi$ fixes every instance,
-and every $g_u$ is an identity.
-
-\emph{In a tree, every automorphism $\alpha = (\phi, g)$ fixes an
-instance.} The centre of a finite tree, an instance or a link, is fixed by
-every automorphism of the tree, and $\alpha$ induces one of the multigraph
-of $\Gamma$. If the centre is an instance, we are done. If it is a link
-$\lambda$ between the occurrences $(v, p)$ and $(w, p')$, and $\phi$ does
-not fix $v$, then $\phi$ exchanges $v$ and $w$, and the image of $\lambda$
-is a link between $v$ and $w$, hence $\lambda$ itself, as a tree has no
-parallel links. So the occurrence map sends $(v, p)$ to $(w, p')$: the
-bijection $p(g_v)$ sends the position $p$ of $x_v$ to the position $p'$ of
-$x_w$. As $p(g_v)$ is a morphism of $\Rc$, the label at $(w, p')$ is a
-renaming of the label $\ell$ at $(v, p)$; for a plain programme, $g_v$ is an
-identity, $w$ is an instance of the clause of $v$, and $p' = p$. So
-$\lambda$ joins $\ell$ to a renaming of itself, and admissibility would need
-$\ell$ to be complementary to a renaming of itself, which is impossible
-(Definition~\ref{def:complementary}, \leanref{F4}).
-\end{proof}
-
 \begin{proposition}[Rigidity from finiteness]\label{prop:rig-finite}
 \cond{rigid} holds in each of the following cases:
 \begin{enumerate}
@@ -675,15 +173,7 @@ completion of either stage, \lean{Staging.Rigid.of\_finiteClasses\_direct\_maxim
 \lean{Staging.isTree\_of\_isTree\_expand}.
 \end{leanline}
 
-\begin{proof}
-(1) By Fact~\ref{fact:covers}, every interaction in $\Int_A(P)$ is a tree,
-and Lemma~\ref{lem:rigidity} applies to each $\delta_\kappa$. (2) If
-$r_\kappa$ is the clause of an instance of an accepted interaction
-$\varepsilon$, then $\Expand(\varepsilon)$ lies in $\Int_A(Q + P)$ by
-Lemma~\ref{lem:expansion}, hence is a tree by Fact~\ref{fact:covers}; the
-copy of $\delta_\kappa$ in it is a connected part of a tree, hence a tree,
-and Lemma~\ref{lem:rigidity} applies.
-\end{proof}
+The proof is in Appendix~\ref{sec:rigidity}.
 
 \begin{corollary}[The finite case]\label{cor:finite}
 Assume \cond{separated}, \cond{keeps partners} and \cond{finds partners}. If
@@ -698,113 +188,11 @@ $\#(\Dir) = \#(\St)$.
 bijection $\St(C) \to \Dir(C)$ for every clause $C$.
 \end{leanline}
 
-\begin{proof}
-Proposition~\ref{prop:rig-finite} gives \cond{rigid}, and
-Corollary~\ref{cor:surjection}(3) applies.
-\end{proof}
+The proof is in Appendix~\ref{sec:rigidity}.
 
-Finite means finitely many classes (Remark~\ref{rem:finite}), and the
-finiteness may be that of $P_A$, of the direct execution or of the staged
-one: under \cond{separated}, \cond{keeps partners} and \cond{finds partners}
-the staged execution is finite exactly when the direct one is
-(\lean{Staging.finiteClasses\_iff\_maximal}), and when either is, expansion
-is a bijection (\lean{Staging.bijective\_of\_finiteClasses\_maximal}). The
-tree property is specific to accepted interactions: the plain programme
-$[\sy a^+, \sy b^+, \sy c^-, \sy c^+, \sy c^+] + [\sy a^-, \sy b^-]$ has no
-class, since its first clause is stuck as in Lemma~\ref{lem:stuck}, and its
-second clause has required literals whose only partners lie in the first;
-yet its two clauses form a solvable admissible interaction with a $2$-cycle
-of $\sy a$- and $\sy b$-links.
-
-\subsubsection{Instantiation and the ground case}\label{sec:ground}
-
-\begin{definition}[Conditions on instances]\label{def:inst}
-\leavevmode
-\begin{description}
-\item[\cond{in pieces}] $\ell \dual Q \implies$ some interaction in
-  $\Int_A(P)$ has an instance of $P_i$, for every index $i$ of $P$ and every
-  $\ell \in \lit(P_i)$: every clause of $P$ with a literal complementary to
-  a literal of $Q$ is the clause of an instance of an accepted interaction
-  over $P$.
-\item[\cond{keeps each partner}] $e_o \dual m \implies \theta_\kappa(e_o)
-  \dual m$, for every $\kappa \in \pz \Int_A(P)$, every unlinked occurrence
-  $o$ of $\delta_\kappa$ that holds a literal, and every $m \in \lit(Q)$.
-\item[\cond{variables separated}] $\ell \dual Q \wedge \ell' \dual P
-  \implies \ell$ and $\ell'$ share no variable, for all literals $\ell$ and
-  $\ell'$ of one clause of $P$: in no clause of $P$ does a variable occur
-  both in a literal complementary to a literal of $Q$ and in a literal
-  complementary to a literal of $P$.
-\end{description}
-\end{definition}
-
-\begin{proposition}\label{prop:instantiation}
-\cond{separated}, \cond{in pieces} and \cond{keeps each partner} imply
-\cond{keeps partners} and \cond{finds partners}.
-\end{proposition}
-% status: Lean Staging.keepsPartners_findsPartners_of_keepsEachPartner,
-% Staging.KeepsEachPartner.keepsPartners,
-% Staging.KeepsEachPartner.findsPartners, at main 8438f77d
-\begin{leanline}
-\leanref{F43}:
-\lean{Staging.keepsPartners\_findsPartners\_of\_keepsEachPartner},
-\lean{Staging.KeepsEachPartner.keepsPartners},
-\lean{Staging.KeepsEachPartner.findsPartners}.
-\end{leanline}
-
-\begin{proof}
-\cond{keeps partners} is a special case of \cond{keeps each partner}. For
-\cond{finds partners}, let $m$ be a literal of $Q$ on $A$ with no partner in
-$Q$ and a partner $\ell$ in $P$, at a position of a clause $C$ of $P$. Then
-$\ell$ is on $A$, and by \cond{separated} it has no partner in $P$, so its
-occurrence is unlinked in every admissible interaction over $P$. By
-\cond{in pieces}, $C$ is the clause of an instance of some $\delta_\kappa$,
-and by \cond{keeps each partner}, $\theta_\kappa(\ell) \dual m$, a literal
-of $r(P_A)$.
-\end{proof}
-
-\cond{in pieces} is not necessary for the conclusion: with
-\[
-  P = [\sy g^-, \sy g^+, \sy g^+, \sy c^+] + [\sy c^+], \qquad
-  Q = [\sy c^-],
-\]
-the first clause drops out, by Lemma~\ref{lem:stuck} read on $\sy g$, and
-\cond{in pieces} fails, but the second clause is a class of $P$ by itself,
-with the plain residual $[\sy c^+]$, and $\Dir$ and $\St$ have the same set
-of plain residuals, $\{[\,]\}$. In the drop-out row of
-Table~\ref{tab:irredundance}, \cond{separated} holds and
-\cond{finds partners} fails, so by Proposition~\ref{prop:instantiation}
-\cond{in pieces} or \cond{keeps each partner} fails; it is \cond{in pieces},
-since $K$ lies in no accepted interaction over $P$ while its $\sy e^+$ is
-complementary to the $\sy e^-$ of $Q$.
-% status: partly Lean: the failure of in pieces in the drop-out row,
-% Examples.Irredundance.FindsPartnersFailsByDropOut.row, at main 8438f77d;
-% by hand: the first example, proof in the paper
-
-\begin{proposition}\label{prop:hbr}
-\cond{variables separated} implies \cond{keeps each partner}.
-\end{proposition}
-% status: Lean Staging.VariablesSeparated.keepsEachPartner,
-% FiniteUnification.Principal.undo_unused, at main 8438f77d
-\begin{leanline}
-\leanref{F44}: \lean{Staging.VariablesSeparated.keepsEachPartner}, through
-\lean{FiniteUnification.Principal.undo\_unused}.
-\end{leanline}
-
-\begin{proof}
-Let $\ell$ be the literal at an unlinked occurrence of $\delta_\kappa$,
-complementary to a literal of $Q$. The equations of $\delta_\kappa$ come
-from links between literals complementary to literals of $P$, and by
-\cond{variables separated} none of them contains a variable of $\ell$,
-renamed for its instance. So some principal unifier of them fixes these
-variables, and, as principal unifiers are unique up to renaming
-(Lemma~\ref{lem:principal-unique}), $\theta_\kappa(\ell)$ is a renaming of
-$\ell$, complementary to the same literals.
-\end{proof}
-
-For $P$ without variables, \cond{keeps each partner} holds trivially, since
-$\theta_\kappa(\ell) = \ell$. Lean proves
-Propositions~\ref{prop:instantiation} and~\ref{prop:hbr} and this remark
-(\leanref{F43}, \leanref{F44}).
+The conditions \cond{in pieces}, \cond{keeps each partner} and
+\cond{variables separated} are those of Definition~\ref{def:inst}, in
+Appendix~\ref{sec:ground}.
 
 \begin{corollary}[The ground case]\label{cor:ground}
 Let $P$ have no variables, and assume \cond{separated} and
@@ -832,32 +220,7 @@ need groundness: \cond{separated}, \cond{in pieces} and
 (\lean{Staging.VariablesSeparated.sameResolvents}).
 \end{leanline}
 
-\begin{proof}
-For $P$ without variables \cond{keeps each partner} holds, so
-Proposition~\ref{prop:instantiation} gives \cond{keeps partners} and
-\cond{finds partners}; Corollary~\ref{cor:surjection}(1) gives the sets, and
-Corollary~\ref{cor:finite} the counts. For the triple, both stagings have
-the direct execution $(P + Q + R)_A$, so both staged executions have its
-counts.
-\end{proof}
-
-Corollary~\ref{cor:ground} assumes no locatedness, in the sense of the
-remark on located linear programmes below, and on sets no finiteness. With
-variables, \cond{separated} and \cond{in pieces} do not suffice: the
-instantiation example of Example~\ref{ex:eligibility} satisfies both, but
-not \cond{keeps each partner}. Replacing its $\sy e^+(x)$ by $\sy e^+(y)$
-restores \cond{variables separated}, hence \cond{keeps each partner}, and
-the two sides agree, with one class for each plain residual:
-\[
-  r\bigl((Q + P)_{\Sym}\bigr) = r\bigl((Q + r(P_{\Sym}))_{\Sym}\bigr) =
-  [\,] + [\sy d].
-\]
-We check these executions by hand.
-% status: partly Lean: the sets, an instance of
-% Staging.VariablesSeparated.sameResolvents, at main 8438f77d; by hand: the
-% classes, proof in the paper
-
-\subsubsection{Classification}\label{sec:classification}
+The proof is in Appendix~\ref{sec:ground}.
 
 \begin{proposition}[Every failure exhibits a mechanism]%
 \label{prop:classification}
@@ -906,54 +269,13 @@ both have infinitely many classes.
 Lean, case~(c) holds at every instance of $C$ in every representative.
 \end{leanline}
 
-\begin{proof}
-The first claim is Corollary~\ref{cor:surjection}(1). In case~2, $m$ and
-$\ell$ have a symbol in $A$; if $\ell$ has no partner in $P$, its occurrence
-is unlinked in every admissible interaction over $P$, so the three cases are
-exhaustive, and in case~(c) $\theta_\kappa(\ell) \ndual m$ because
-\cond{finds partners} fails at $m$. For the last claim, \cond{rigid} fails by
-Corollary~\ref{cor:surjection}(3). The class $\kappa$ at fault is not a tree,
-by Lemma~\ref{lem:rigidity}, so $P_A$ has infinitely many classes by
-Fact~\ref{fact:covers}; and $\delta_\kappa$ is a block of the expansion of a
-staged class, which is an accepted interaction over $Q + P$ by
-Lemma~\ref{lem:expansion} and is not a tree either, so $(Q + P)_A$ has
-infinitely many classes too.
-\end{proof}
-
-The proposition classifies failures; it does not explain them. It shows
-which condition fails, not that the corresponding mechanism causes the
-difference, and Remark~\ref{rem:coincidence} shows the mechanisms at work
-where the two sides agree. On counts, witness symmetry acts as follows: if a
-block $b$ has the automorphism group $\Aut(b)$, the staged execution counts
-the attachments to its unlinked occurrences as words, while the direct
-execution counts their $\Aut(b)$-orbits
-(Proposition~\ref{prop:split}(2)), whose number Burnside's lemma gives; the
-two agree when $\Aut(b)$ acts trivially on the attachments that occur. By
-Corollary~\ref{cor:finite}, witness symmetry cannot occur when $P_A$ or the
-direct execution has finitely many classes, nor when the staged execution
-has, since under \cond{separated}, \cond{keeps partners} and
-\cond{finds partners} it is finite exactly when the direct one is
-(Section~\ref{sec:rigidity}). Under staging by symbols
-(Proposition~\ref{prop:symbols}), competition cannot occur, since each
-literal has one symbol, and a failure on sets is a failure of
-\cond{keeps partners in plain residuals}: a literal $\ell$ on $B$ at an unlinked
-occurrence of some $\delta_\kappa$ has a partner $m$ in $P$, while its value
-has none in $r(P_A)$. The literal $m$ is on $B$, disjoint from $A$, so it is
-linked in no interaction over $P$ admissible on $A$; so either its clause
-lies in no accepted interaction, a drop-out, or it lies in some
-$\delta_{\kappa'}$ where $\theta_{\kappa'}(m)$ is not complementary to
-$\theta_\kappa(\ell)$, an instantiation.
-% status: by hand, proof in the paper
-
-\subsubsection{Staging by symbols and special cases}%
-\label{sec:symbols}\label{sec:library-relation}
+The proof is in Appendix~\ref{sec:classification}.
 
 Staging by symbols executes a plain programme $P$ on a set of symbols $A$,
 then the plain programme $r(P_A)$ on a set $B$, and compares
 $r(r(P_A)_B)$ with $r(P_{A \cup B})$ (Definition~\ref{def:staging}). For
 $\kappa \in \pz \Int_A(P)$, let $\delta_\kappa$, $\theta_\kappa$ and
-$r_\kappa$ be as above, for the execution of $P$ on $A$. The same expansion
-and collapse apply, with the components of the links on $A$ as blocks.
+$r_\kappa$ be as above, for the execution of $P$ on $A$.
 
 \begin{proposition}[Staging by symbols]\label{prop:symbols}
 Let $A$ and $B$ be disjoint sets of symbols, and $P$ a plain programme.
@@ -988,104 +310,12 @@ for the two conditions; compare \leanref{F28}. Lean proves the proposition
 for any two sets of symbols, disjoint or not.
 \end{leanline}
 
-\begin{proof}[Proof sketch]
-Each literal has one symbol, so a literal with its symbol in $B$ has no
-partner on $A$, and conversely: the analogue of \cond{separated} holds
-automatically. In an interaction in $\Int_{A \cup B}(P)$, the components of
-the links on $A$, an instance with no such link being a component by itself,
-are therefore interactions in $\Int_A(P)$, exactly as in
-Lemma~\ref{lem:plain-collapse}(1), and collapsing them gives an interaction
-in $\Int_B(r(P_A))$, with a variant plain residual: its unlinked values on
-$B$ come from literals with no partner in $P$, so they have none in
-$r(P_A)$, by Fact~\ref{fact:descent}. Conversely, the expansion of an
-interaction in $\Int_B(r(P_A))$ is a solvable interaction over $P$,
-admissible on $A \cup B$, with a variant plain residual, as in
-Lemma~\ref{lem:expansion}(1); links between two expanded instances are now
-allowed, and their literals are complementary by Fact~\ref{fact:descent}.
-Every unlinked occurrence of the expansion is an unlinked occurrence of a
-copy of some $\delta_\kappa$, not required on $A$ since $\delta_\kappa$ is
-complete on $A$, and not required on $B$ by
-\cond{keeps partners in plain residuals} and the completeness of the interaction
-on $B$. No analogue of \cond{finds partners} is needed, because every clause
-of $P$ goes through the first stage; a clause that drops out shows up as a
-failure of \cond{keeps partners in plain residuals} at its would-be partners.
-Injectivity under the rigidity hypothesis is proved as in
-Theorem~\ref{thm:surjection}.
-\end{proof}
+The proof is in Appendix~\ref{sec:symbols}.
 
-In the instantiation example for staging by symbols
-(Section~\ref{sec:mechanisms}, given in Appendix~\ref{app:sources}), with
-$\{\sy b, \sy c\}$ executed first, the literal $\sy a^+(x)$ is complementary
-to $\sy a^-(y)$, while its value $\sy a^+(\sy 0)$ is complementary to no
-literal of the first stage's plain residuals
-$[\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]$: \cond{keeps partners in plain residuals}
-fails by instantiation. The example of witness symmetry fails the rigidity
-hypothesis. Under closure, staging by symbols needs no condition on sets
-(Section~\ref{sec:closure}, \leanref{C2}), and on counts only the rigidity
-hypothesis (\lean{Staging.sameCounts\_twoStages\_closed}).
+Normalisation, in the next remark, is defined in
+Remark~\ref{rem:library-confluence}, in Appendix~\ref{sec:symbols}.
 
-\begin{remark}[The library's hypotheses]\label{rem:library-confluence}
-The library proves that staging by symbols, in either order of the stages,
-gives the same plain residuals as the execution on $A \cup B$
-(\leanref{F28}), under two hypotheses for each order: \emph{semantic
-separation}, that executing $A$ only renames the unlinked literals with a
-symbol in $B$, by a one-to-one map of variables, and \emph{normalisation},
-that every clause of $P$ is the clause of an instance of an interaction
-accepted on $A$. These imply \cond{keeps partners in plain residuals}
-(\lean{Staging.keepsPartnersInResolvents\_of\_onlyRenames}): if the literal
-$\ell$ of \cond{keeps partners in plain residuals} is complementary to a literal
-$m$ of $P$, the clause of $m$ is the clause of an instance of some
-$\delta_{\kappa'}$, where the occurrence of $m$ is unlinked because $m$ has
-no partner on $A$, and $\theta_\kappa(\ell)$ and $\theta_{\kappa'}(m)$ are
-renamings of $\ell$ and $m$, hence complementary. The converse fails: with
-$A = \{\sy b\}$ executed first and $B = \{\sy a\}$, the plain programme
-\[
-  P = [\sy b^+(x), \sy a^+(x)] + [\sy b^-(\sy 0)] + [\sy a^-(\sy 0)]
-\]
-satisfies \cond{keeps partners in plain residuals}, since the class of
-$[\sy b^+(x), \sy a^+(x)] \lk{\sy b} [\sy b^-(\sy 0)]$ has the plain
-residual $[\sy a^+(\sy 0)]$ and the clause $[\sy a^-(\sy 0)]$ alone has the
-plain residual $[\sy a^-(\sy 0)]$; but executing $A$ instantiates the
-unlinked $\sy a^+(x)$ to $\sy a^+(\sy 0)$, so semantic separation fails.
-\end{remark}
-% status: Lean Staging.sameResolvents_confluence,
-% Staging.sameResolvents_stages_comm, Staging.OnlyRenames,
-% Staging.EveryClauseInClass,
-% Staging.keepsPartnersInResolvents_of_onlyRenames,
-% Examples.OnlyRenames.not_onlyRenames,
-% Examples.OnlyRenames.keepsPartnersInResolvents,
-% Examples.OnlyRenames.sameResolvents_twoStages_example, at main 8438f77d
-
-\begin{remark}[A second programme next to the first stage]
-The library also stages by parts with two sets of symbols (\leanref{F29}).
-Let no literal of a plain programme $Q$ have its symbol in $A$, and assume
-semantic separation and normalisation for the execution of $P$ on $A$, as
-in Remark~\ref{rem:library-confluence}. Then
-\[
-  \Res\bigl(r((Q + r(P_A))_{A \cup B})\bigr) =
-  \Res\bigl(r((Q + P)_{A \cup B})\bigr),
-\]
-also with the second stage on $B$ alone. The library derives this from the
-conditions of this section, for a second stage on more symbols:
-\cond{private} gives \cond{separated} on $A$, and the other two hypotheses
-give \cond{finds partners}, and \cond{keeps partners} with partners taken in
-$Q + P$ for the literal and in $Q + r(P_A)$ for its value. When every
-literal of $P$ with a partner in $P$ has its symbol in a set $A'$ that no
-literal of $Q$ has, this result, with $A'$ executed first, gives
-$\Res(\Dir) = \Res(\St)$ under its hypotheses: then $\Int_{A'}(P)$ is
-$\Int_{\Sym}(P)$, and $r(P_{A'})$ is $r(P_{\Sym})$, since a literal of $P$ with a
-symbol outside $A'$ has no partner in $P$. We check this derivation by hand.
-Theorem~\ref{thm:surjection} adds the case where one symbol links both
-inside $P$ and across, and replaces the hypotheses by conditions that are
-irredundant (Proposition~\ref{prop:irredundance}).
-\end{remark}
-% status: partly Lean: Staging.sameResolvents_preExecution,
-% Staging.sameResolvents_preExecution_second, with Staging.Private,
-% Staging.OnlyRenames, Staging.EveryClauseInClass, at main 8438f77d; by
-% hand: the case where the symbols that link inside P are private, proof in
-% the paper
-
-\begin{remark}[Located linear programmes]
+\begin{remark}[Located linear programmes]\label{rem:located-linear}
 A plain programme is \emph{located linear} on $A$ when
 \begin{itemize}
 \item it has finitely many clauses;
