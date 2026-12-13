@@ -14,6 +14,9 @@ They need Python 3 and its standard library only. There are three groups:
   are fixed in every stage, for staging with multiplicities (Section 7.5 of
   the paper).
 
+The check Z1 computes cycle indices, for programmes with ground lists and
+groups (Section 6.7 of the paper).
+
 Run them from this folder:
 
     python3 -I -B checks.py                      the checks C0 to C8
@@ -31,6 +34,9 @@ Run them from this folder:
                                                  the check M4: seed 5, 120 biased cases
     python3 -I -B multiplicities_forced.py 7 120 3
                                                  the check M4 with an obligation on c: seed 7
+    python3 -I -B cycleindex.py 1 60 3           the check Z1: seed 1, 60 cases, degree 3
+    python3 -I -B cycleindex.py 3 300 4          the same, seed 3, 300 cases, degree 4
+    python3 -I -B cycleindex.py 4 100 5          the same, seed 4, 100 cases, degree 5
 
 The random generators have fixed seeds, so every run gives the same cases.
 
@@ -53,6 +59,7 @@ The random generators have fixed seeds, so every run gives the same cases.
 | `multiplicities.py` | the checks M1 to M3, self-contained: unification, canonical forms of labelled clauses, interactions relative to fixed obligations, stagings, and the series of an execution in stages against the prediction with the factor c_m of each interaction |
 | `multiplicities_mutants.py` | the check M4: staging commutes, the prediction holds, and two wrong predictions fail |
 | `multiplicities_forced.py` | the check M4 with an obligation on the shared symbol c, so that forced links on c are common |
+| `cycleindex.py` | the check Z1, self-contained: programmes with ground lists and groups; the cycle index of the accepted interactions, from their classes and automorphism groups, against Log, the pairing, the projection and Exp applied to the cycle index of the programme |
 
 `tsalg.py` and `interactions.py` do not import each other; each imports only
 `canonical`, `rename`, `substitute` and `unify` from `terms.py`. Likewise
@@ -62,7 +69,9 @@ takes the second unification algorithm from `checks.py`. `complexity.py`
 imports both sides, as `checks.py` does; its count by backtracking uses
 neither of them, nor the unification of `terms.py`. `multiplicities.py`
 imports none of the other files; `multiplicities_mutants.py` imports it, and
-`multiplicities_forced.py` imports both.
+`multiplicities_forced.py` imports both. `cycleindex.py` imports none of the
+other files; its two sides share only the polynomial arithmetic and the map
+from a list with a symmetry to its monomial.
 
 ## Reading of the definitions
 
@@ -97,6 +106,15 @@ imports none of the other files; `multiplicities_mutants.py` imports it, and
   prediction gives each interaction accepted on the union of the stages
   the product of m_f over its free links, where m_f is the number of stages
   that contain f.
+- In the check Z1 the lists are ground and labelled by themselves, so a
+  pair is admissible on the selection, and then solvable, exactly when it
+  holds f^+(t) and f^-(t) with f in the selection. A requirement set is
+  given by pairs (f, s) of a symbol and a sign, and contains f^s(t) for
+  every t: it is the requirement of the obligations f^{-s}(x). A group is
+  the list of the permutations of positions by which its elements act, one
+  for each element, so a kernel of order 2 lists each permutation twice.
+  The monomial of a list with a symmetry has one factor p[e,l] for each
+  cycle of length l on positions holding e.
 
 ## Runs
 
@@ -321,3 +339,30 @@ cases in which the prediction differs from execution on the union.
     m2_caught 11
     defect 11
     cases 120
+
+### Z1
+
+`cycleindex.py 1 60 3` (0.1 s), `cycleindex.py 3 300 4` (1.9 s) and
+`cycleindex.py 4 100 5` (30.4 s). The first line of each run is the case
+[b+, b-] on b under closure, with the trivial group and with a kernel of
+order 2: both sides give one class in each degree. In every random case the
+two sides agree; the last line counts the cases in which each of the two
+mutants of the algebra side fails, as it should in some.
+
+`cycleindex.py 1 60 3`:
+
+    [b+, b-] on b, degrees 1..5, without and with a kernel: 2 of 2 agree with one class in each degree
+    seed 1, 60 cases, degrees 1..3: 60 agree, 0 differ; 21 with no class; 90 classes, 27 with a nontrivial group, 15 whose group acts with a kernel on the residual
+    mutants that fail: no factor l in 6 cases, exp and log in 6 cases; 0.1 s
+
+`cycleindex.py 3 300 4`:
+
+    [b+, b-] on b, degrees 1..5, without and with a kernel: 2 of 2 agree with one class in each degree
+    seed 3, 300 cases, degrees 1..4: 300 agree, 0 differ; 95 with no class; 2299 classes, 789 with a nontrivial group, 619 whose group acts with a kernel on the residual
+    mutants that fail: no factor l in 73 cases, exp and log in 60 cases; 1.9 s
+
+`cycleindex.py 4 100 5`:
+
+    [b+, b-] on b, degrees 1..5, without and with a kernel: 2 of 2 agree with one class in each degree
+    seed 4, 100 cases, degrees 1..5: 100 agree, 0 differ; 36 with no class; 5745 classes, 5583 with a nontrivial group, 5504 whose group acts with a kernel on the residual
+    mutants that fail: no factor l in 25 cases, exp and log in 22 cases; 30.4 s

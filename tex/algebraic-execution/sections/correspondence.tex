@@ -1463,7 +1463,8 @@ symbols $B$ and a set of obligations $O$,
 In particular $Z(X_B) = \Log \Et_{B,\ob(X)}[\Exp Z(X)]$, and under closure
 $Z(X_B) = \Log \Et_B[\Exp Z(X)]$.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; computed on ground lists, check Z1 of
+% Appendix A
 
 \begin{proof}
 By Lemma~\ref{lem:all-interactions}, $\Et_{B,O}[\Exp Z(X)] =
@@ -1477,3 +1478,125 @@ This is the operator form $S_B = \log \E_{B,O}[e^S]$ of
 Definition~\ref{def:execution}, with the exponential, the expectation and
 the logarithm replaced by $\Exp$, $\Et_{B,O}$ and $\Log$, read on the cycle
 index instead of the series.
+
+\begin{proposition}[Counts and weights]\label{prop:counts-weights}
+Let $\eta \colon \series{\Zring} \to \series{\Lam}$ be the linear map that
+keeps the identity classes: $\eta[L; 1] := K$, the configuration of $L$, and
+$\eta[L; h] := 0$ for $h \ne 1$.
+\begin{enumerate}
+\item $\eta$ is an algebra homomorphism, $\eta \iota_1 = \mathrm{id}$, and
+  $\eta \psi_k [L; h] = 0$ for $k \ge 2$ unless $L$ is empty. For $h \ne 1$,
+  $\eta \Et_{B,R}[L; h]$ sums the $\ctr{K}{M}$ over the matchings $M$ of
+  $\Et_{B,R}[L; h]$ with $h_M = 1$.
+\item If the group $G_j$ of a programme $X$ acts with the kernel $N_j$, then
+  $\eta Z(X) - S(X) = \sum_j ((|N_j| - w_j) / |G_j|) \, z^{n_j} K_j$.
+\item If $X$ has weights $1$, then $\eta Z(X_B) - S(X_B)$ has nonnegative
+  coefficients, and it is $0$ exactly when every class of $\Igr_B(X)$ acts
+  faithfully on its residual.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) $h_1 \sqcup h_2$ is the identity exactly when $h_1$ and $h_2$ are, and
+for $k \ge 2$, $\tau_k(h)$ moves $(1, p)$ to $(2, p)$; the rest is the
+definition. (2) An element of $G_j$ acts as the identity exactly when it lies
+in $N_j$. (3) $X_B$ has the weights $1$ and the groups $\Aut\delta_\kappa$,
+so by~(2) the coefficient of $z^n K$ is the sum of $(|N_\kappa| - 1) /
+|\Aut\delta_\kappa| \ge 0$ over the classes of degree $n$ and residual $K$,
+where $N_\kappa$ is the kernel of the action on $\res\delta_\kappa$.
+\end{proof}
+
+So the cycle index carries the counts, and the weighted image the weights.
+On programmes with weights $1$ whose groups act faithfully, the weighted
+image is the identity part of the cycle index, by~(2), and execution keeps
+this exactly when no class has a kernel, by~(3). The two calculi part where
+(1) says: $\Exp$ has terms $\psi_k$, $k \ge 2$, that the identity part does
+not see, and the twisted expectation can send them to identity classes,
+which creates kernels, as for the $k$-cycles of Remark~\ref{rem:kernels}
+(Example~\ref{ex:cycle-index}).
+
+\begin{proposition}[Ground clauses]\label{prop:ground-cycle-index}
+Call a labelled list \emph{ground} when it is a ground list labelled by
+itself, and send a ground twisted configuration $[L; h]$ to the monomial
+$\prod_c p_{e_c, |c|}$ over the cycles $c$ of $h$, where $e_c$ is the item
+at the positions of $c$, and the $p_{e,l}$, for ground items $e$ and
+$l \ge 1$, are indeterminates. This is an isomorphism from the span of the
+ground twisted configurations onto the polynomial algebra $\mathbb{Q}[p]$,
+with $\psi_k p_{e,l} = p_{e,kl}$, and on this span
+\[
+  \Et_{B,R} = \cp_{B,R} \exp \sum_{\lambda \text{ on } B} \sum_{l \ge 1} l \,
+  \frac{\partial^2}{\partial p_{\lambda^+,l} \, \partial p_{\lambda^-,l}},
+\]
+with $\lambda$ over the locations on $B$ (Definition~\ref{def:goi-ground}),
+and $\cp_{B,R}$ setting $p_{e,l} := 0$ for the literals $e$ on $B$ in $R$.
+So for ground lists Theorem~\ref{thm:cycle-index} is an identity in
+$\series{\mathbb{Q}[p]}$, with the classical plethystic $\Exp$ and $\Log$.
+\end{proposition}
+% status: by hand, proof in the paper; computed, check Z1 of Appendix A
+
+\begin{proof}
+Renamings fix ground items, so $\Aut L$ is the product of the symmetric
+groups of the equal items; its classes are the cycle types on each item, and
+$\tau_k(h)$ turns a cycle of length $l$ into one of length $kl$. A pair is
+admissible on $B$ exactly when it holds $\lambda^+$ and $\lambda^-$ for a
+location $\lambda$ on $B$, and then it is solvable, with $\theta_M$ the
+identity. If $hM = M$ and $\{r, r'\} \in M$, with $r$ and $r'$ in the cycles
+$c$ and $c'$ of $h$, then $\{h^i r, h^i r'\} \in M$ for all $i$: so $c$ and
+$c'$ have one length $l$, $M$ pairs them position by position in one of $l$
+ways, and $c \ne c'$, as their items have opposite signs; and $h_M$ is $h$ on
+the other cycles. From $a$ such cycles on $\lambda^+$ and $b$ on
+$\lambda^-$, $n$ pairs can be formed in $\binom{a}{n} \binom{b}{n} n! \,
+l^n$ ways, the coefficient by which $\exp(l \, \partial^2 / \partial
+p_{\lambda^+,l} \partial p_{\lambda^-,l})$ sends $p_{\lambda^+,l}^a
+p_{\lambda^-,l}^b$ to $p_{\lambda^+,l}^{a-n} p_{\lambda^-,l}^{b-n}$; the
+operators of different pairs $(\lambda, l)$ commute. Finally $\cp_{B,R}$
+keeps the residuals with no required occurrence.
+\end{proof}
+
+This has the shape of Getzler and Kapranov's formula for the characteristic
+of a free modular operad \cite[(8.11) and Thm~8.13]{GetzlerKapranov1998},
+\[
+  \operatorname{Ch}(\mathbb{M}V) = \Log\bigl(\exp(\Delta)
+  \Exp(\operatorname{Ch} V)\bigr), \qquad \Delta = \sum_{n \ge 1} \hbar^n
+  \Bigl(\frac{n}{2} \frac{\partial^2}{\partial p_n^2} +
+  \frac{\partial}{\partial p_{2n}}\Bigr),
+\]
+with the pairing in the place of $\Delta$. Their operator joins legs of one
+kind, and its second term pairs a cycle of length $2n$ with itself. A link joins
+complementary literals, so here no term pairs a cycle with itself; and the
+projection, which their formula does not have, keeps the complete
+interactions. The terms with $l = 1$ are $\D_B$ on the ground algebra
+(Proposition~\ref{prop:goi-ground}).
+
+\begin{remark}[Classes, not cycle types]\label{rem:cycle-types}
+On ground lists a class is a cycle type on each item, and the cycle index is
+a classical one in many sorts. In general the classes of $\Aut K$ are
+needed: keeping only the cycle types of the symmetries on positions does not
+commute with the twisted expectation, by the proposition ``Cycle types do
+not suffice'' of~\PaperI, which uses two groups of order $2$ in a dihedral
+group of order $8$. The symmetries of $[\sy c^+(x), \sy c^+(x),
+\sy c^+(y), \sy c^+(y)]$, for instance, form such a group, in which
+$(1\,2)(3\,4)$ renames no variable and $(1\,3)(2\,4)$ exchanges $x$ and $y$:
+both have two cycles of length $2$, and they are not conjugate.
+\end{remark}
+
+\begin{example}[The $k$-cycles]\label{ex:cycle-index}
+For $X = [\sy b^+, \sy b^-]$ as in Remark~\ref{rem:kernels},
+$Z(X) = z [K; 1]$ and, by Lemma~\ref{lem:twisted-copies},
+$\Exp Z(X) = \sum_m (z^m / m!) \sum_{\beta \in \mathfrak{S}_m} [K^m; \beta]$,
+with $\beta$ permuting the copies. A complete matching of $K^m$ links the
+$\sy b^+$ of each copy $i$ to the $\sy b^-$ of a copy $\sigma(i)$; it is
+fixed by $\beta$ exactly when $\beta\sigma = \sigma\beta$, and leaves $[\,]$. A
+conjugacy class of $\mathfrak{S}_m$ has $m! / |C(\beta)|$ elements, so
+$\mathfrak{S}_m$ has $m! \operatorname{p}(m)$ commuting pairs, where
+$\operatorname{p}(m)$ is the number of partitions of $m$, and
+\[
+  \Et_{\sy b, \ob(X)}\bigl[\Exp Z(X)\bigr] = \sum_{m \ge 0}
+  \operatorname{p}(m) \, z^m [[\,]; 1] = \prod_{k \ge 1}
+  \frac{[[\,]; 1]}{1 - z^k} = \Exp \sum_{k \ge 1} z^k [[\,]; 1].
+\]
+So $Z(X_{\sy b}) = \sum_k z^k [[\,]; 1]$: one class in each degree, the
+$k$-cycle, whose group of order $k$ acts trivially on $[\,]$, against
+$\mu(X_{\sy b}) = \sum_k (z^k / k) [\,]$.
+\end{example}
