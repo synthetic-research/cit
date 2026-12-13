@@ -52,9 +52,10 @@ theorem cycle_accepted_of_local (F : ι → Flow Symbol) (A : Symbol → Prop)
       obtain ⟨hport,harg⟩ := hlocal n p q hp hq
       exact ⟨_,_,Interaction.literal_eq_some.mpr (neg_item (F := F) hp),
         Interaction.literal_eq_some.mpr (pos_item (F := F) hq),
-        (hA p).1,by decide,hport,σ n,σ ((n+1)%w.length),harg⟩
+        (hA p).1,by change Sign.neg ≠ Sign.pos; decide,hport,σ n,σ ((n+1)%w.length),harg⟩
     · intro m hm
       apply (Interaction.reaches_iff_of_links (δ := γ) (δ' := δ) rfl).mp
+      change m < w.length at hm
       exact hg.admissible.connected m (by simpa [γ] using hm)
   refine ⟨had,⟨merged σ,?_⟩,?_⟩
   · apply Interaction.solves_equations_iff.mpr
@@ -99,8 +100,12 @@ theorem reverse_cycle_complete (a b : Symbol) (P : ι → Term Symbol × Term Sy
       Option.some.inj (Option.some.inj ((Classical.choose_spec he).symm.trans hi))
     dsimp [σ]
     rw [dite_eq_left he]
-    have h := Classical.choose_spec (hm n (Classical.choose he) (Classical.choose_spec he))
-    rwa [hj] at h
+    let τ := Classical.choose (hm n (Classical.choose he) (Classical.choose_spec he))
+    have h : (P (Classical.choose he)).1.subst τ = s ∧
+        (P (Classical.choose he)).2.subst τ = t := Classical.choose_spec _
+    change (P i).1.subst τ = s ∧ (P i).2.subst τ = t
+    rw [← hj]
+    exact h
   apply cycle_accepted_of_local _ _ w hn (reverse_selected a b P s t) σ
   intro n p q hp hq
   have hb := (List.getElem?_eq_some_iff.mp hp).1
