@@ -122,13 +122,13 @@ theorem G_wire_maximal (D : Nat) : Maximal ((G D).map packFlow) (packFlow wire) 
     cases he
 
 theorem F_intrinsic (D : Nat) (hD : 0 < D) : intrinsicRank (F D) = 3 := by
-  apply Nat.le_antisymm ((intrinsic_le_flat _).trans (F_rank_bound D))
+  apply Nat.le_antisymm (Nat.le_trans (intrinsic_le_flat _) (F_rank_bound D))
   let f := splitFlow (downL D 0)
   have hs : downL D 0 ∈ source D := by
     apply List.mem_append_left
     exact List.mem_flatMap.mpr ⟨0,List.mem_range.mpr hD,by simp⟩
   have hf : f ∈ F D := List.mem_map.mpr
-    ⟨downL D 0,List.mem_filter.mpr ⟨hs,by decide⟩,rfl⟩
+    ⟨downL D 0,List.mem_filter.mpr ⟨hs,decide_eq_true (show (downL D 0).output = .p from rfl)⟩,rfl⟩
   have he := intrinsic_of_maximal _ f (F_maximal D f hf)
   change holes (splitFlow (downL D 0)).left ≤ intrinsicRank (F D) at he
   rw [split_left] at he
@@ -136,7 +136,7 @@ theorem F_intrinsic (D : Nat) (hD : 0 < D) : intrinsicRank (F D) = 3 := by
   rwa [split_holes] at he
 
 theorem G_intrinsic (D : Nat) : intrinsicRank (G D) = 1 := by
-  apply Nat.le_antisymm ((intrinsic_le_flat _).trans (G_rank_bound D))
+  apply Nat.le_antisymm (Nat.le_trans (intrinsic_le_flat _) (G_rank_bound D))
   exact intrinsic_of_maximal _ wire (G_wire_maximal D)
 
 end Split
