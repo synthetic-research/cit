@@ -1,0 +1,32 @@
+# Reproduction and literature checkpoint — 2026-12-13
+
+No new theorem exploration. This record updates the historical evidence labels in reproduction/README.md and three-variable-soundness.md; original source and historical outputs remain unchanged.
+
+## Fresh execution
+
+Four local files were verified by git hash-object against the blob SHA returned by GitHub fetch_file on this research branch, then executed under Python 3 with assertions enabled. All outputs agree with the previously recorded outputs. The actual Study 25 compiler also has the recorded SHA-256 8e01808061d2a6c94d675ccf2700d8a1be01482fffec526fb3b2eb26e400b556 (9,730 bytes).
+
+| File | Verified Git blob | Result |
+|---|---|---|
+| check_invariants.py | f167b9e61327698c6b22ddb94f53e1d25935e853 | PASS, matches all three recorded counts |
+| ts660_s24.py | 532bcb361fbcdf1ee754a93843c4849e81b4173f | PASS, 5,000 steps, 684 protected cuts, 556 with cuts and hole migration |
+| ts660_s25.py | 411038ee916b331cdd9ea9ed9d75d1f8fc3d5603 | PASS, 252 invalid-leaf tests, 40,800 root fixtures, 257,065 visited states, 30 larger runs |
+| ts660_phase_audit.py | c6b2dd9bb9f570462b8f9e3259f3e5bd75db4dc1 | PASS, 39 compilers, 3,985 tags, 210 recurrent scan SCCs, 3,558 guard checks, 119,589 starts, 363,385 visited states |
+
+Commands: cd reproduction; git hash-object FILE; python -u FILE. Local files copied/recovered rather than a live git checkout (container network unavailable). The blob hashes establish byte identity. All four are fresh reruns, not independent new implementations. Only check_invariants.py is the independent payload model. No proof of the unbounded theorem follows from testing. The other five recovered scripts (Study 23, 25 navigation, 26, 27, fixed signature) remain pending fresh execution in this checkpoint. Lean executable unavailable.
+
+## Priority comparison
+
+1. **Aubert, Bagnol, Pistone, Seiller (2014), Logic Programming and Logarithmic Space**, https://arxiv.org/abs/1406.2110. Primary text: Defs. 15–19, Lemma 20 and Theorem 34. Balance and nilpotency/acyclicity equivalence already established. Proposition 18 bounds the finite computation space; Theorem 34 uses fixed observation, hence bounded height and arity as word input varies. H4 varies the whole explicit rule family, including its height. Do not present the finite computation graph, cyclicity equivalence or fixed-height logarithmic-space algorithm as new. The EXPSPACE upper bound is an application of the known finite-space argument with height growing in input size.
+2. **Aubert, Bagnol, Seiller, Memoization for Unary Logic Programming: Characterizing PTIME / Unary Resolution: Characterizing PTIME**, https://arxiv.org/abs/1501.05104. Primary text checked: Theorem IV.10, Remark IV.11. Unary Stack nilpotency is in P even without fixed height by splitting long stack operations using fresh markers. Binary one-hole frames are not literally unary syntax; a turn can consume the whole remainder and replace the base. H4 must explicitly implement this and preserve recurrence; its proof dossier does so via exact ground-equality checks. The published word-query/observation hardness results are not automatically a proof of combined cycle-existence hardness for linear balanced binary one-hole flows. Credit stack memoization and polynomial pushdown decision as prior art.
+3. **Durand, Sénizergues, Sylvestre (2010), Termination of Linear Bounded Term Rewriting Systems**, DOI 10.4230/LIPIcs.RTA.2010.341; https://dept-info.labri.fr/~ges/rta10.pdf. Primary text: Theorem 5.3, Corollaries 5.4, 5.7, Definition 5.5. Their k bounds marked derivations in a contextual rewriting strategy, not the number of independently transported variables in a rule. They reduce bounded termination to ground rewriting, and obtain ordinary termination for length-preserving bounded classes. This is relevant for proof methods but not the same decision problem. Do not identify their length preservation of derivations with node-count preservation of each H4 root step. A reduction transferring their complexity results to the H4 fragment has not been established.
+4. **Barguno, Godoy, Huntingford, Tiwari (2010), Termination of Rewriting with Right-Flat Rules Modulo Permutative Theories**, https://arxiv.org/abs/1006.0706. Abstract and publication summaries establish decidability under right-shallow/right-linear restrictions and PSPACE hardness for shallow right-linear contextual termination. Unlike H4, root-only operation, preservation of variable depths, and a fixed maximum variable count are not the stated restrictions. This is not proof of novelty: proof-level inspection of the reduction, and comparison to Godoy–Tiwari's 2005 shallow/right-ground/collapsing work, remain open.
+5. Bagnol thesis (prior review cites perspectives, printed p. 76): recheck original text before quoting. The claimed anticipation of PSPACE remains historical evidence in #660, not independently reverified here.
+
+Search terms included balanced wirings nilpotency variable count complexity, root rewriting EXPSPACE termination, root rewriting depth preserving linear variables, and Durand–Sénizergues–Sylvestre/Godoy–Tiwari termination. No identical hierarchy located in these results. Primary PDF text retrieved for 1–3; page screenshots were attempted but unavailable. No claim of exhaustive literature coverage or priority.
+
+## Publication disposition
+
+The strongest candidate contribution remains the variable-count refinement, in particular the unconditional two/three-variable threshold (protected-fork pruning and depth-compensated zipper), supplemented by exact indexed witness compression and the signed-interface finiteness transfer. The lower bounds must be stated with their encoding and reduction assumptions; the fixed-signature construction is a separate reduction. The bounded-period table should remain subordinate pending the remaining exact-period checks.
+
+Before publication: recover or author a unified TeX proof manuscript (the current Markdown is a review reconstruction, not the original 16-page draft); run the remaining five scripts; check the three-hole compiler and two-hole pruning with an independent human reviewer; complete proof-level comparison of termination reductions and the thesis; mechanize where feasible. Do not label this record as external peer review or Lean certification. E5 unchecked; H5 suspended; no core or trilogy edits. No external reviewers contacted.
