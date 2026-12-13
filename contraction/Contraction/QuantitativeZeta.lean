@@ -2954,6 +2954,167 @@ theorem unit_focus_below_one_iff [Fintype I] [Fintype J]
     unfold contextualScalar
     rw [contextual_normal_adequacy a b P Q w v h C c A]
 
+
+/-! ## Unit saturation via support inflation
+
+Replace every nonzero forward weight by infinity, leaving the
+context unchanged. This preserves exactly the zero measurement
+predicate. The inflated ground zeta transform records only support,
+so the existing quantitative adequacy theorem can be reused.
+-/
+
+noncomputable def supportInflate (x : ℝ≥0∞) : ℝ≥0∞ :=
+  if x = 0 then 0 else ∞
+
+theorem supportInflate_zero_iff (x : ℝ≥0∞) :
+    supportInflate x = 0 ↔ x = 0 := by
+  by_cases h : x = 0 <;> simp [supportInflate,h]
+
+/-- The zero observation only depends on which individual source
+weights are zero. Infinite values cause no exception. -/
+theorem scalar_zero_of_weight_support
+    {H : Type u} (F : H → Clause Symbol) (w v : H → ℝ≥0∞)
+    (h : ∀ i, w i = 0 ↔ v i = 0) (A : Symbol → Prop) :
+    weightedExecution (EnrichedObject.embed F) w A [] = 0 ↔
+      weightedExecution (EnrichedObject.embed F) v A [] = 0 := by
+  change (∑' k : ScalarClass F A, groupoidWeight w (scalarRep F A k)) = 0 ↔
+    (∑' k : ScalarClass F A, groupoidWeight v (scalarRep F A k)) = 0
+  rw [ENNReal.tsum_eq_zero,ENNReal.tsum_eq_zero]
+  apply forall_congr'
+  intro k
+  let δ := scalarRep F A k
+  have hprod : interactionWeight w δ ≠ 0 ↔ interactionWeight v δ ≠ 0 := by
+    unfold interactionWeight
+    rw [list_weight_ne_zero,list_weight_ne_zero]
+    exact forall_congr' fun i => forall_congr' fun _ => not_congr (h i)
+  change groupoidWeight w δ = 0 ↔ groupoidWeight v δ = 0
+  rw [← not_iff_not]
+  unfold groupoidWeight
+  rw [ENNReal.div_ne_zero,ENNReal.div_ne_zero]
+  exact and_congr hprod Iff.rfl
+
+theorem indexedZeta_inflate [Fintype I] (P : I → Term Symbol) (w : I → ℝ≥0∞)
+    (s : Term Symbol) :
+    indexedZeta P (supportInflate ∘ w) s = supportInflate (indexedZeta P w s) := by
+  classical
+  unfold indexedZeta
+  let F := Finset.univ.filter (fun i => Instance s (P i))
+  change (∑ i ∈ F, supportInflate (w i)) = supportInflate (∑ i ∈ F,w i)
+  by_cases h : (∑ i ∈ F,w i) = 0
+  · rw [h]
+    have hz : ∀ i ∈ F, w i = 0 := by
+      intro i hi
+      have hl : w i ≤ ∑ j ∈ F,w j := Finset.single_le_sum (fun j _ => zero_le) hi
+      rw [h] at hl
+      exact le_antisymm hl zero_le
+    have H : (∑ i ∈ F,supportInflate (w i)) = 0 :=
+      Finset.sum_eq_zero fun i hi => (supportInflate_zero_iff _).mpr (hz i hi)
+    rw [H]
+    simp [supportInflate]
+  · have he : ∃ i ∈ F, w i ≠ 0 := by
+      by_contra hn
+      push_neg at hn
+      exact h (Finset.sum_eq_zero hn)
+    obtain ⟨i,hi,hwi⟩ := he
+    rw [show supportInflate (∑ i ∈ F,w i) = ∞ from if_neg h]
+    exact ENNReal.sum_eq_top.mpr ⟨i,hi,if_neg hwi⟩
+
+/-- Qualitative ground support determines whether the actual
+contextual scalar is zero, even for arbitrary clause contexts. -/
+theorem contextual_zero_of_ground_support [Fintype I] [Fintype J]
+    (fresh : FreshSupply Symbol)
+    (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (v : J → ℝ≥0∞)
+    (h : ∀ s, GroundTerm s →
+      (indexedZeta (fun i => pack (P i)) w s = 0 ↔
+       indexedZeta (fun j => pack (Q j)) v s = 0))
+    (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop) :
+    contextualScalar a b P w C c A = 0 ↔ contextualScalar a b Q v C c A = 0 := by
+  have hn : ∀ s, indexedNormal (fun i => pack (P i)) (supportInflate ∘ w) s =
+      indexedNormal (fun j => pack (Q j)) (supportInflate ∘ v) s := by
+    apply (indexed_normal_iff fresh _ _ _ _).mp
+    intro s hs
+    rw [indexedZeta_inflate,indexedZeta_inflate]
+    unfold supportInflate
+    rw [h s hs]
+  have he := contextual_normal_adequacy a b P Q (supportInflate ∘ w)
+    (supportInflate ∘ v) hn C c A
+  unfold contextualScalar
+  have hP := scalar_zero_of_weight_support
+    (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C)
+    (Sum.elim w c) (Sum.elim (supportInflate ∘ w) c) (by
+      intro i
+      cases i with
+      | inl i => exact (supportInflate_zero_iff (w i)).symm
+      | inr k => rfl) A
+  have hQ := scalar_zero_of_weight_support
+    (Sum.elim (fun j => GroundProbe.flowClause a b (Q j).1 (Q j).2) C)
+    (Sum.elim v c) (Sum.elim (supportInflate ∘ v) c) (by
+      intro j
+      cases j with
+      | inl j => exact (supportInflate_zero_iff (v j)).symm
+      | inr k => rfl) A
+  rw [he] at hP
+  exact hP.trans hQ.symm
+
+theorem logSeries_zero_iff (x : ℝ≥0∞) :
+    QuantitativeCycle.logSeries x = 0 ↔ x = 0 := by
+  unfold QuantitativeCycle.logSeries
+  constructor
+  · intro h
+    have H := (ENNReal.tsum_eq_zero.mp h) 0
+    simpa using H
+  · rintro rfl
+    apply ENNReal.tsum_eq_zero.mpr
+    intro n
+    simp
+
+theorem add_one_eq_one_iff (x : ℝ≥0∞) : x + 1 = 1 ↔ x = 0 := by
+  exact (show x + 1 = 0 + 1 ↔ x = 0 from ENNReal.add_left_inj ENNReal.one_ne_top)
+
+/-- At source offset exactly one, the complete observational
+invariant is qualitative ground support, not the weighted normal
+form. Necessity uses a unit-weight reverse probe. -/
+theorem unit_focus_at_one_iff [Fintype I] [Fintype J]
+    (fresh : FreshSupply Symbol) {a b : Symbol} (hne : a ≠ b)
+    (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (v : J → ℝ≥0∞) :
+    (∀ (K : Type u) (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop),
+      (contextualScalar a b P w C c A + 1 = 1 ↔
+       contextualScalar a b Q v C c A + 1 = 1)) ↔
+    (∀ s, GroundTerm s →
+      (indexedZeta (fun i => pack (P i)) w s = 0 ↔
+       indexedZeta (fun j => pack (Q j)) v s = 0)) := by
+  classical
+  constructor
+  · intro h z hz
+    cases z with
+    | var n =>
+      rw [indexedZeta_nonpair P w _ (by intro s t h; cases h),
+        indexedZeta_nonpair Q v _ (by intro s t h; cases h)]
+    | symbol z =>
+      rw [indexedZeta_nonpair P w _ (by intro s t h; cases h),
+        indexedZeta_nonpair Q v _ (by intro s t h; cases h)]
+    | pair s t =>
+      have hg := (pack_ground s t).mp hz
+      let : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching P s t) :=
+        Fintype.ofFinite _
+      let : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching Q s t) :=
+        Fintype.ofFinite _
+      have ht := h PUnit (fun _ => GroundProbe.flowClause b a t s)
+        (fun _ => 1) (TranscendentalSyntax.QuantitativeCycle.probeSelection a b)
+      rw [contextualScalar_reverse_probe,contextualScalar_reverse_probe,
+        QuantitativeCycle.weightedExecution_probe_scalar,
+        QuantitativeCycle.weightedExecution_probe_scalar,
+        QuantitativeCycle.scalarSum_eq_series hne hg.1 hg.2,
+        QuantitativeCycle.scalarSum_eq_series hne hg.1 hg.2] at ht
+      simp only [one_mul,add_one_eq_one_iff,logSeries_zero_iff] at ht
+      rw [indexedZeta_pair,indexedZeta_pair]
+      exact ht
+  · intro h K C c A
+    rw [add_one_eq_one_iff,add_one_eq_one_iff]
+    exact contextual_zero_of_ground_support fresh a b P Q w v h C c A
+
 end Focus
 
 end QuantitativeZeta
