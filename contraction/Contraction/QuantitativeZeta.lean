@@ -3960,6 +3960,139 @@ theorem split_scanner_groupoidWeight (D : Nat) (δ : Interaction (ResourceScanne
     groupoidWeight w δ = interactionWeight w δ := by
   simp [groupoidWeight,split_scanner_autCard_one D δ ha]
 
+
+/-- An exhaustive order enumerates all instances bijectively. -/
+noncomputable def orderEquiv {δ : Interaction H} {d : Nat} {x : Nat → Nat}
+    (ho : Order δ d x) : Fin (d+1) ≃ Fin δ.instances.length :=
+  Equiv.ofBijective (fun i => ⟨x i,ho.1.1 i (by omega)⟩) (by
+    constructor
+    · intro i j h
+      exact Fin.ext (ho.1.2.1 i (by omega) j (by omega) (congrArg Fin.val h))
+    · intro n
+      obtain ⟨i,hi,he⟩ := ho.2.1 n.val n.isLt
+      exact ⟨⟨i,by omega⟩,Fin.ext he⟩)
+
+theorem orderEquiv_val {δ : Interaction H} {d : Nat} {x : Nat → Nat}
+    (ho : Order δ d x) (i : Fin (d+1)) :
+    (orderEquiv ho i).val = x i := rfl
+
+theorem ordered_open_edge_iff {δ : Interaction H} {d : Nat} {x : Nat → Nat}
+    (ho : Order δ d x) (hc : ¬ Edge δ (x d) (x 0))
+    (i j : Fin (d+1)) :
+    Edge δ (x i) (x j) ↔ i.val < d ∧ j.val = i.val+1 := by
+  constructor
+  · intro h
+    rcases ho.2.2 i (by omega) j (by omega) h with he | ⟨hi,hj⟩
+    · exact he
+    · exact False.elim (hc (by simpa only [hi,hj] using h))
+  · rintro ⟨hi,hj⟩
+    rw [hj]
+    exact ho.1.2.2 i hi
+
+/-- Every link of a two-literal programme is a directed edge or its
+reverse, with the corresponding literal positions. -/
+theorem ordered_link_shape_iff {F : H → Flow Symbol} {A : Symbol → Prop}
+    {δ : Interaction H} (ha : δ.Admissible (programme F) A)
+    (n m p q : Nat) :
+    δ.Linked ⟨n,p⟩ ⟨m,q⟩ ↔
+      (p = 1 ∧ q = 0 ∧ Edge δ n m) ∨ (p = 0 ∧ q = 1 ∧ Edge δ m n) := by
+  constructor
+  · intro h
+    have hs : (p = 1 ∧ q = 0) ∨ (p = 0 ∧ q = 1) := by
+      rcases h with h | h
+      · rcases link_shape ha h with h' | h'
+        · exact Or.inl ⟨congrArg Occurrence.pos h'.1,congrArg Occurrence.pos h'.2⟩
+        · exact Or.inr ⟨congrArg Occurrence.pos h'.1,congrArg Occurrence.pos h'.2⟩
+      · rcases link_shape ha h with h' | h'
+        · exact Or.inr ⟨congrArg Occurrence.pos h'.2,congrArg Occurrence.pos h'.1⟩
+        · exact Or.inl ⟨congrArg Occurrence.pos h'.2,congrArg Occurrence.pos h'.1⟩
+    rcases hs with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+    · exact Or.inl ⟨rfl,rfl,h⟩
+    · exact Or.inr ⟨rfl,rfl,Interaction.Linked.symm h⟩
+  · rintro (⟨rfl,rfl,h⟩ | ⟨rfl,rfl,h⟩)
+    · exact h
+    · exact Interaction.Linked.symm h
+
+/-- Equal ordered source labels determine an actual instance
+isomorphism of exhaustive open two-literal interactions. -/
+noncomputable def ordered_open_iso {F : H → Flow Symbol} {A : Symbol → Prop}
+    {δ γ : Interaction H} {d : Nat} {x y : Nat → Nat}
+    (ho : Order δ d x) (hg : Order γ d y)
+    (ha : δ.Admissible (programme F) A) (hb : γ.Admissible (programme F) A)
+    (hc : ¬ Edge δ (x d) (x 0)) (hd : ¬ Edge γ (y d) (y 0))
+    (hl : ∀ i : Fin (d+1), γ.instances[orderEquiv hg i] = δ.instances[orderEquiv ho i]) :
+    InstanceIso δ γ where
+  toEquiv := (orderEquiv ho).symm.trans (orderEquiv hg)
+  index_eq n := by
+    let i := (orderEquiv ho).symm n
+    have he := hl i
+    have hi : orderEquiv ho i = n := (orderEquiv ho).apply_symm_apply n
+    rw [hi] at he
+    exact he
+  linked_iff n m p q := by
+    let i := (orderEquiv ho).symm n
+    let j := (orderEquiv ho).symm m
+    have hi : orderEquiv ho i = n := (orderEquiv ho).apply_symm_apply n
+    have hj : orderEquiv ho j = m := (orderEquiv ho).apply_symm_apply m
+    change δ.Linked ⟨n,p⟩ ⟨m,q⟩ ↔
+      γ.Linked ⟨orderEquiv hg i,p⟩ ⟨orderEquiv hg j,q⟩
+    rw [← hi,← hj,ordered_link_shape_iff ha,ordered_link_shape_iff hb]
+    simp only [orderEquiv_val,ordered_open_edge_iff ho hc,ordered_open_edge_iff hg hd]
+
+/-- The length and indexed lookup of a read word determine its
+depth and all labels. -/
+theorem wordFrom_length_exact (f : Nat → Flow ResourceScanner.Sym) (s d : Nat) :
+    (wordFrom f s d).length = d+1 := by
+  induction d generalizing s with
+  | zero => rfl
+  | succ d ih => simp only [wordFrom,List.length_cons,ih]
+
+theorem wordFrom_lookup_exact (f : Nat → Flow ResourceScanner.Sym) (s d i : Nat)
+    (hi : i ≤ d) : (wordFrom f s d)[i]? = some (f (s+i)) := by
+  induction d generalizing s i with
+  | zero =>
+    have he : i = 0 := by omega
+    subst i
+    simp [wordFrom]
+  | succ d ih =>
+    cases i with
+    | zero => simp [wordFrom]
+    | succ i =>
+      simp only [wordFrom,List.getElem?_cons_succ]
+      rw [ih (s+1) i (by omega),show s+1+i = s+(i+1) by omega]
+
+/-- Two accepted split scanner interactions have isomorphic
+instance carriers: exact word uniqueness fixes both length and
+every source label, while open order fixes every link. -/
+theorem split_scanner_unique_iso (D : Nat)
+    (δ γ : Interaction (ResourceScanner.Split.SplitSource D))
+    (ha : δ.Accepted (programme Subtype.val) ResourceScanner.Split.selected .closed)
+    (hb : γ.Accepted (programme Subtype.val) ResourceScanner.Split.selected .closed) :
+    Nonempty (InstanceIso δ γ) := by
+  obtain ⟨d,x,ho⟩ := order_exists ha.admissible
+  obtain ⟨e,y,hg⟩ := order_exists hb.admissible
+  have hc := ResourceScanner.Split.no_closed_cycle ho ha
+  have hd := ResourceScanner.Split.no_closed_cycle hg hb
+  obtain ⟨ρ,hρ⟩ := ha.solvable
+  obtain ⟨τ,hτ⟩ := hb.solvable
+  have hw := ResourceScanner.Split.split_open_word_exact ho ha hc ρ hρ
+  have hv := ResourceScanner.Split.split_open_word_exact hg hb hd τ hτ
+  have he := hw.trans hv.symm
+  have hlen := congrArg List.length he
+  rw [wordFrom_length_exact,wordFrom_length_exact] at hlen
+  have hde : d = e := by omega
+  subst e
+  refine ⟨ordered_open_iso ho hg ha.admissible hb.admissible hc hd ?_⟩
+  intro i
+  have hi : i.val ≤ d := by omega
+  have hlookup := congrArg (fun L : List (Flow ResourceScanner.Sym) => L[i.val]?) he
+  rw [wordFrom_lookup_exact _ _ _ _ hi,wordFrom_lookup_exact _ _ _ _ hi,
+    Nat.zero_add,Nat.zero_add] at hlookup
+  have hf := Option.some.inj hlookup
+  rw [ResourceScanner.Split.flowAt_eq _ (ho.1.1 _ hi),
+    ResourceScanner.Split.flowAt_eq _ (hg.1.1 _ hi)] at hf
+  exact Subtype.ext hf.symm
+
 end ScannerAutomorphisms
 
 end QuantitativeZeta
