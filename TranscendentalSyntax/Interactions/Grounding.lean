@@ -43,7 +43,7 @@ theorem ground_item_subst (ρ : Nat → Term Symbol) (h : GroundSub ρ)
   | literal a =>
     cases a
     simp only [Item.subst,Literal.subst,Item.literal.injEq,Literal.mk.injEq]
-    exact ground_term_subst ρ h _ θ
+    exact ⟨trivial,trivial,ground_term_subst ρ h _ θ⟩
 
 theorem ground_clause_subst (ρ : Nat → Term Symbol) (h : GroundSub ρ)
     (C : Clause Symbol) : GroundClause (C.subst ρ) := by
@@ -51,7 +51,7 @@ theorem ground_clause_subst (ρ : Nat → Term Symbol) (h : GroundSub ρ)
   induction C with
   | nil => rfl
   | cons x xs ih =>
-    change (x.subst ρ).subst θ :: (xs.subst ρ).subst θ = x.subst ρ :: xs.subst ρ
+    change (x.subst ρ).subst θ :: Clause.subst θ (Clause.subst ρ xs) = x.subst ρ :: Clause.subst ρ xs
     rw [ground_item_subst ρ h x θ,ih]
 
 def constantSub (c : Symbol) : Nat → Term Symbol := fun _ => .symbol c
