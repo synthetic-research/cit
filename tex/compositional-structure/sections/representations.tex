@@ -1218,9 +1218,121 @@ $\prod_i \mathfrak{S}_i \wr \mathfrak{S}_{\nu_i}$ of Kannan and Song
 characterises \cite[p.~8]{KannanSong2026}, with
 \mbox{$p_n(\mu) \mathbin{\tilde\circ} f = \psi_n(p_\mu^\perp f)$}, is the
 case of full symmetric groups. Here each clause $K$ has its own group $\Aut_{\Rc}(K)$, made by the
-variables that its positions share. We found no count-level substitution
-theorem for polynomials over groupoids whose groups are arbitrary, in the
-sources we read.
+variables that its positions share, and
+Proposition~\ref{prop:cycle-types} shows that the class of the holonomy in
+that group, and not its cycle type, is needed. We found no count-level
+substitution theorem for polynomials over groupoids whose groups are
+arbitrary, in the sources we read.
+
+\begin{proposition}[Cycle types do not suffice]\label{prop:cycle-types}
+Let $K$ be the clause
+\[
+  K := [\sy c^+(x), \sy c^+(x), \sy c^+(y), \sy c^+(y)],
+\]
+labelled by itself. $\Aut_{\Rc}(K)$ is the dihedral group of order $8$ of the
+permutations of positions that keep the blocks $\{1, 2\}$ and $\{3, 4\}$ or
+exchange them. For $i = 1, 2$, let $Z_i$ be the programme with one index,
+the labelled clause $K$, weight and degree $1$, the obligations
+$\{\sy c^+(x)\}$, and the group $H_i$ acting by inclusion, where
+$H_1 := \{1, (1\,2)(3\,4)\}$ and $H_2 := \{1, (1\,3)(2\,4)\}$.
+\begin{enumerate}
+\item On every set of symbols and under either completion, the executions
+  of $Z_1$ and of $Z_2$ have the same residuals, counts and weights.
+\item $H_1$ and $H_2$ are conjugate in the group of all permutations of the
+  positions, so their elements have the same cycle types. They are not
+  conjugate in $\Aut_{\Rc}(K)$, in which $H_1$ is central.
+\item Over $K$ and in degree $1$, $\chi_{Z_1}$ is $4$ at $1$ and at
+  $(1\,2)(3\,4)$, and $\chi_{Z_2}$ is $4$ at $1$ and $2$ at $(1\,3)(2\,4)$
+  and at $(1\,4)(2\,3)$; both are $0$ elsewhere.
+\item Let $T := [\sy c^-(u), \sy c^-(u), \sy m(u)]$. In degree $3$,
+  $(Z_1 + T)^{\cl}_{\{\sy c\}}$ has $6$ classes over
+  $[\sy m(x), \sy m(x)]$ and $2$ over $[\sy m(x), \sy m(y)]$, and
+  $(Z_2 + T)^{\cl}_{\{\sy c\}}$ has $5$ and $3$, these clauses being
+  labelled by themselves.
+\item Both groups arise from plain programmes. Executed on $\{\sy b\}$ under
+  closure, the interaction of two instances of
+  $[\sy b^+, \sy b^-, \sy c^+(x), \sy c^+(x)]$ in which the $\sy b^+$ of
+  each is linked to the $\sy b^-$ of the other has a residual that is a
+  variant of $K$, and, for a suitable frame, the framed image $H_2$ of its
+  automorphism group. For $[\sy b^+(x, y), \sy b^-(x, y), \sy c^+(x),
+  \sy c^+(y)]$ the framed image is $H_1$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) An interaction with two instances or more is
+connected only through links, and a link joins complementary literals;
+the literals of $K$ are all positive. So the interactions accepted over
+$Z_i$ are lone instances. Under structural maximality a lone instance is
+accepted on every set of symbols, as no obligation of $Z_i$ is
+complementary to a literal of $K$; under closure it is accepted on $B$
+exactly when $\sy c \notin B$. So each execution has no class, or one class
+over $K$ whose group is $H_i$, of order $2$, with the weights $0$ or
+$\frac12 z K$, for both $i$.
+
+(2) Conjugating by $(2\,3)$ carries $(1\,2)(3\,4)$ to $(1\,3)(2\,4)$. In
+$\Aut_{\Rc}(K)$, which $(1\,2)$ and $(1\,3)(2\,4)$ generate,
+$(1\,2)(3\,4)$ commutes with both generators, while conjugating
+$(1\,3)(2\,4)$ by $(1\,2)$ gives $(1\,4)(2\,3)$.
+
+(3) By (2), the conjugacy classes of $\Aut_{\Rc}(K)$ that meet $H_1$ or
+$H_2$ are $\{1\}$ and $\{(1\,2)(3\,4)\}$, with centralisers of order $8$,
+and $\{(1\,3)(2\,4), (1\,4)(2\,3)\}$, with centralisers of order $4$.
+Lemma~\ref{lem:cosets}, with the frame $\mathrm{id}_K$, gives the values.
+
+(4) Every degree is $1$, so the degree of an interaction is its number of
+instances. Under closure on $\{\sy c\}$ every literal on $\sy c$ must be
+linked, and a link joins a positive literal to a negative one; an
+instance of $Z_i$ has four positive ones and an instance of $T$ two
+negative ones. So an accepted interaction has twice as many instances of
+$T$ as of $Z_i$, and one of degree $3$ has one instance $z$ of $Z_i$ and
+two, $t_1$ and $t_2$, of $T$, and links the four literals of $z$
+bijectively to the four occurrences of $\sy c^-(u)$ in $t_1$ and $t_2$. Each of these $24$ linkings is solvable, and the residual
+is $[\sy m(u_1), \sy m(u_2)]$, where $u_k$ is unified with the variables of
+the positions of $z$ linked to $t_k$. In $16$ linkings each $t_k$ takes
+one position of each block, $x$ and $y$ are unified, and the residual is a
+variant of $[\sy m(x), \sy m(x)]$; in the other $8$, $t_1$ and $t_2$ take
+one block each, and the residual is a variant of $[\sy m(x), \sy m(y)]$.
+By the proof of Lemma~\ref{lem:orbit-stabiliser}, the classes are the
+orbits on these linkings of the group of order $4$ of the pairs of an
+element $h$ of $H_i$, moving the positions of $z$, and a permutation of
+$\{t_1, t_2\}$. The identity fixes every linking. A pair with $h \neq 1$
+and the identity of $\{t_1, t_2\}$, or with $h = 1$ and the exchange,
+fixes none, as it moves a position of $z$ or the occurrences of $t_1$ and
+$t_2$. The pair of $h \neq 1$ and the exchange fixes a linking exactly when
+the positions $r$ and $h(r)$ are linked to the occurrences at the same
+place of $t_1$ and of $t_2$, for every $r$. For $h = (1\,2)(3\,4)$, the
+positions $1$ and $2$ go to the same place of the two instances, $4$
+choices, and so do $3$ and $4$, $2$ choices: $8$ linkings, in each of
+which every $t_k$ takes one position of each block. For
+$h = (1\,3)(2\,4)$, the positions $1$ and $3$ go to the same place of the
+two instances, $4$ choices, and so do $2$ and $4$, $2$ choices: $8$
+linkings, in $4$ of which each $t_k$ takes a block, and in the other $4$
+one position of each block. Burnside's lemma gives $(16 + 8)/4 = 6$ and $(8 + 0)/4 = 2$
+for $Z_1$, and $(16 + 4)/4 = 5$ and $(8 + 4)/4 = 3$ for $Z_2$.
+
+(5) In the first interaction, write $x_1$ and $x_2$ for the variables of
+the two instances. The literals $\sy b^\pm$ have no variables, so the
+residual is $[\sy c^+(x_1), \sy c^+(x_1), \sy c^+(x_2), \sy c^+(x_2)]$, a
+variant of $K$, with the labels $\sy c^+(x)$. The instances carry objects
+of a plain programme, which have only identities, so the automorphisms are
+the identity and the exchange of the two instances, which carries each link
+to the other. Read through the frame that sends $1, 2$ to the positions of
+$\sy c^+(x_1)$ and $3, 4$ to those of $\sy c^+(x_2)$, in order, the
+exchange is $(1\,3)(2\,4)$. In the second interaction the links unify the
+variables $x$, and the variables $y$, of the two instances, and the residual is
+$[\sy c^+(x), \sy c^+(y), \sy c^+(x), \sy c^+(y)]$; through the frame that
+sends $1, 2$ to the positions of $\sy c^+(x)$ and $3, 4$ to those of
+$\sy c^+(y)$, each in the order of the instances, the exchange is
+$(1\,2)(3\,4)$.
+\end{proof}
+
+So the plain context $T$ separates by counts $Z_1$ and $Z_2$, whose groups
+have the same cycle types. The two occurrences of $\sy c^-(u)$ in $T$ share
+$u$, so the residual records whether each instance of $T$ takes positions
+of both variables of $K$; $(1\,2)(3\,4)$ keeps the blocks, and
+$(1\,3)(2\,4)$ exchanges them.
 
 \subsection{What each observation needs}\label{sec:needs}
 
