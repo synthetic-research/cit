@@ -1701,7 +1701,7 @@ theorem colourClass_weighted_sum
     unfold interactionWeight
     rw [← Fin.prod_univ_fun_getElem]
     refine Fintype.prod_equiv (colourPos e Γ f).symm _ _ (fun n => ?_)
-    rw [colour_index_symm]
+    exact congrArg w (colour_index_symm e Γ f n)
   have hcard : ∀ y ∈ Finset.univ.image c,
       (Finset.univ.filter fun f => c f = y).card * a y =
         InstanceIso.autCard Γ := by
@@ -1789,13 +1789,14 @@ theorem coarseClass_tsum_fibre
         coarseClass e P Q he hs A c = d},
         groupoidWeight w (EnrichedExecution.rep _ A c.val)) =
       ∑' c : {c // c ∈ F}, groupoidWeight w (EnrichedExecution.rep _ A c.val) :=
-        (E.tsum_eq (fun c => groupoidWeight w (EnrichedExecution.rep _ A c.val))).symm
+        (E.tsum_eq (fun c => groupoidWeight w (EnrichedExecution.rep _ A c.val)))
     _ = ∑ c ∈ F, groupoidWeight w (EnrichedExecution.rep _ A c) := by
       rw [tsum_fintype]
-      exact Finset.sum_attach F _
+      simpa only [Finset.univ_eq_attach] using (Finset.sum_attach F (fun c => groupoidWeight w (EnrichedExecution.rep _ A c)))
     _ = groupoidWeight (coarseWeight e w) Γ :=
       (colourClass_weighted_sum e P Q he hs A Γ hΓ w).symm
 
+include he hs in
 /-- Global scalar aggregation for a surjective map of exactly equal
 ordered clauses with finite source-index fibres. Infinite execution
 sums, zero coefficients and infinite coefficients are all allowed. -/
