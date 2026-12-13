@@ -34,7 +34,9 @@ theorem scalar_execution_iff [DecidableEq Symbol] :
     rw [Interaction.length_resolventWith] at hlen
     have hocc : δ.occurrences (family a b P) = [] := by
       have hu := List.length_eq_zero_iff.mp hlen
-      simpa [Interaction.unlinked,Interaction.endpoints,hlinks] using hu
+      have he : δ.unlinked (family a b P) = δ.occurrences (family a b P) := by
+        simp [Interaction.unlinked,Interaction.endpoints,hlinks]
+      exact he.symm.trans hu
     cases hi : δ.instances with
     | nil => exact False.elim (ha.admissible.nonempty hi)
     | cons i is =>
