@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.ResourceFiniteShape
+import TranscendentalSyntax.Execution.ResourceFiniteSupport
 import TranscendentalSyntax.Execution.ResourceSplitScalar
 import TranscendentalSyntax.Execution.ResourceSplitIntrinsic
 import TranscendentalSyntax.Execution.GroundFlatRank
