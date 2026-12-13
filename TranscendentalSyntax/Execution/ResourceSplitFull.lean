@@ -25,7 +25,7 @@ theorem combined_full_ground (D : Nat) :
     have hc := no_closed_cycle ho ha
     obtain ⟨μ,hμ⟩ := Interaction.solvable_iff_unifier.mp ha.solvable
     have hp := split_resolventWith_pair ho ha hc μ
-    change GroundInstance (δ.resolvent (programme Subtype.val)) C at hC
+    change GroundInstance (δ.resolvent (ResourceInteraction.programme Subtype.val)) C at hC
     rw [Interaction.resolvent,hμ,Option.getD_some] at hC
     have hC' := (ground_instance_variant (Clause.Variant.of_perm hp)).mp hC
     obtain ⟨θ,hθ,hperm⟩ := (ground_instance_iff .stop _ _).mp hC'
@@ -35,7 +35,7 @@ theorem combined_full_ground (D : Nat) :
     have hpair : ClassGroundSupport (operand (combined D)) selected
         (GroundProbe.flowClause .a .b s t) := by
       refine ⟨κ,?_⟩
-      change GroundInstance (δ.resolvent (programme Subtype.val)) _
+      change GroundInstance (δ.resolvent (ResourceInteraction.programme Subtype.val)) _
       rw [Interaction.resolvent,hμ,Option.getD_some]
       apply (ground_instance_variant (Clause.Variant.of_perm hp)).mpr
       exact (ground_instance_iff .stop _ _).mpr ⟨θ,hθ,List.Perm.refl _⟩
@@ -50,7 +50,7 @@ theorem combined_full_ground (D : Nat) :
     obtain ⟨ρ,hρ,hperm⟩ := (ground_instance_iff .stop _ _).mp hC
     let s := (template D .enter).subst ρ
     let t := (template D .done).subst ρ
-    have hp : ResourceRepresentation.TemplatePairs D s t :=
+    have hp : TemplatePairs D s t :=
       ⟨ρ,fun z => (ground_iff_holes _).mp (hρ z),rfl,rfl⟩
     obtain ⟨κ,hκ⟩ := (execution_template_exact D s t).mpr hp
     refine ⟨κ, ?_⟩
