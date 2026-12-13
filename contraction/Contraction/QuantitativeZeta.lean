@@ -1283,5 +1283,33 @@ theorem contextual_flow_deletion [DecidableEq Symbol]
 
 end FlowDeletion
 
+
+/-! ## Finite colour-assignment fibre summation
+
+The remaining aggregation problem is different from deleting masked
+weights: merging source labels changes stabilizers. The algebraic
+identity below separates that orbit-counting obligation from the
+product of sums of possible colours at each instance.
+-/
+
+theorem coloured_fibre_sum {N : Type*} [Fintype N]
+    {F : N → Type*} [∀ n, Fintype (F n)]
+    {Y : Type*} [DecidableEq Y]
+    (c : ((n : N) → F n) → Y) (W : Y → ℝ≥0∞)
+    (w : (n : N) → F n → ℝ≥0∞) (a : Y → ℕ) (m : ℕ)
+    (hw : ∀ f, W (c f) = ∏ n, w n (f n))
+    (hcard : ∀ y ∈ Finset.univ.image c,
+      (Finset.univ.filter fun f => c f = y).card * a y = m) :
+    (∏ n, ∑ i : F n, w n i) / (m : ℝ≥0∞) =
+      ∑ y ∈ Finset.univ.image c, W y / (a y : ℝ≥0∞) := by
+  classical
+  have he := QuantitativeCycle.weighted_fibre_sum c W a m hcard
+  have hs : (∑ f, W (c f)) = ∏ n, ∑ i : F n, w n i := by
+    calc (∑ f, W (c f)) = ∑ f : (n : N) → F n, ∏ n, w n (f n) :=
+      Finset.sum_congr rfl (fun f _ => hw f)
+    _ = _ := (Fintype.prod_sum w).symm
+  rw [hs] at he
+  exact he
+
 end QuantitativeZeta
 end Contraction
