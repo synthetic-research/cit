@@ -158,9 +158,9 @@ theorem sharp_overlay (m n : Nat) :
             rw [count_comb]
             by_cases hx : x = m+n-1
             · subst x
-              have h₁ : ¬ (m ≤ m+n-1 ∧ m+n-1 < m+(n-1)) := by omega
               have h₂ : m ≤ m+n-1 ∧ m+n-1 < m+n := by omega
-              simp [h₁,h₂]
+              simp [h₂]
+              omega
             · by_cases he : m ≤ x ∧ x < m+(n-1)
               · have hlt : m ≤ x ∧ x < m+n := by omega
                 simp [hx,he,hlt]
