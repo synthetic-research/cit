@@ -13,33 +13,33 @@ namespace QuantitativeCycle
 universe u
 variable {ι : Type u}
 
-def word {n : ℕ} (f : Fin n → ι) : List (Option ι) :=
+def word {n : Nat} (f : Fin n → ι) : List (Option ι) :=
   List.ofFn fun j : Fin (2*n) =>
     if j.val % 2 = 0 then some (f ⟨j.val/2,by omega⟩) else none
 
-@[simp] theorem word_length {n : ℕ} (f : Fin n → ι) : (word f).length = 2*n := by
+@[simp] theorem word_length {n : Nat} (f : Fin n → ι) : (word f).length = 2*n := by
   simp [word]
 
-theorem word_even {n : ℕ} (f : Fin n → ι) (j : Fin n) :
+theorem word_even {n : Nat} (f : Fin n → ι) (j : Fin n) :
     (word f)[2*j.val]? = some (some (f j)) := by
   have h : 2*j.val < (word f).length := by rw [word_length]; omega
   rw [List.getElem?_eq_getElem h]
   simp [word]
 
-theorem word_odd {n : ℕ} (f : Fin n → ι) (j : Fin n) :
+theorem word_odd {n : Nat} (f : Fin n → ι) (j : Fin n) :
     (word f)[2*j.val+1]? = some none := by
   have h : 2*j.val+1 < (word f).length := by rw [word_length]; omega
   rw [List.getElem?_eq_getElem h]
   simp [word]
 
-theorem word_injective {n : ℕ} : Function.Injective (word (ι := ι) (n := n)) := by
+theorem word_injective {n : Nat} : Function.Injective (word (ι := ι) (n := n)) := by
   intro f g h
   funext j
   have he := word_even f j
   rw [h,word_even] at he
   exact Option.some.inj (Option.some.inj he.symm)
 
-theorem word_alternating {n : ℕ} (f : Fin n → ι) : Alternating (word f) := by
+theorem word_alternating {n : Nat} (f : Fin n → ι) : Alternating (word f) := by
   intro m hm
   rw [word_length] at hm
   have hj : m/2 < n := by omega
@@ -80,7 +80,7 @@ theorem parity_of_alternating (w : List (Option ι)) (h : Alternating w) :
     · have he := hprev.mp h₀
       rw [h₁]
       simp only [Option.some.injEq,reduceCtorEq,false_iff]
-      omega
+      by_cases h₀ : w[0]? = some none <;> simp_all <;> omega
     · have he : ¬ (m%2=0 ↔ w[0]? = some none) := by
         intro he
         have hh := hprev.mpr he
@@ -88,7 +88,7 @@ theorem parity_of_alternating (w : List (Option ι)) (h : Alternating w) :
         cases hh
       rw [h₁]
       simp only [true_iff]
-      omega
+      by_cases h₀ : w[0]? = some none <;> simp_all <;> omega
 
 theorem alternating_even (w : List (Option ι)) (hn : 0 < w.length)
     (h : Alternating w) : ∃ n, w.length=2*n := by
@@ -112,7 +112,7 @@ theorem alternating_even (w : List (Option ι)) (hn : 0 < w.length)
 
 /-- Any two forward words are identified by their doubled cycles
 precisely when they are related by a forward rotation. -/
-def shift {n : ℕ} (f : Fin n → ι) (k : Fin n) : Fin n → ι :=
+def shift {n : Nat} (f : Fin n → ι) (k : Fin n) : Fin n → ι :=
   fun j => f (j+k)
 
 end QuantitativeCycle
