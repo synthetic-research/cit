@@ -1789,7 +1789,15 @@ theorem coarseClass_tsum_fibre
         coarseClass e P Q he hs A c = d},
         groupoidWeight w (EnrichedExecution.rep _ A c.val)) =
       ∑' c : {c // c ∈ F}, groupoidWeight w (EnrichedExecution.rep _ A c.val) :=
-        (E.tsum_eq (fun c => groupoidWeight w (EnrichedExecution.rep _ A c.val)))
+        by
+          calc
+            _ = ∑' c : {c : EnrichedExecution (EnrichedObject.embed P) A //
+                coarseClass e P Q he hs A c = d},
+                groupoidWeight w (EnrichedExecution.rep _ A (E c).val) := by
+                  apply tsum_congr
+                  intro c
+                  rfl
+            _ = _ := E.tsum_eq _
     _ = ∑ c ∈ F, groupoidWeight w (EnrichedExecution.rep _ A c) := by
       rw [tsum_fintype]
       simpa only [Finset.univ_eq_attach] using (Finset.sum_attach F (fun c => groupoidWeight w (EnrichedExecution.rep _ A c)))
