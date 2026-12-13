@@ -86,7 +86,7 @@ theorem prune_no_incomparable (M : Nat) (c : Symbol) (e : Bool) (t : Term Symbol
           rw [prune_no_fork M c _ b hb, hb]
         | true =>
           left
-          rw [hb, Bool.or_true]
+          rw [Bool.or_true]
           exact prune_true_no_fork M c a
 
 /-- Height in edges; leaves have height zero. -/
@@ -103,7 +103,7 @@ def largeCount (M : Nat) (t : Term Symbol) : Nat :=
 
 theorem largeCount_small {M : Nat} {t : Term Symbol} (h : nodes t ≤ M) :
     largeCount M t = 0 := by
-  rw [largeCount, if_pos h]
+  cases t <;> simp_all [largeCount]
 
 /-- Each small attachment contributes at most M nodes. -/
 theorem nodes_le_largeCount (M : Nat) (t : Term Symbol) :
@@ -111,17 +111,19 @@ theorem nodes_le_largeCount (M : Nat) (t : Term Symbol) :
   induction t with
   | var _ =>
     by_cases h : 1 ≤ M
-    · simpa [nodes, largeCount, h]
     · simp [nodes, largeCount, h]
+    · simp [nodes, largeCount, h]
+      omega
   | symbol _ =>
     by_cases h : 1 ≤ M
-    · simpa [nodes, largeCount, h]
     · simp [nodes, largeCount, h]
+    · simp [nodes, largeCount, h]
+      omega
   | pair a b ih₁ ih₂ =>
     by_cases h : nodes (.pair a b) ≤ M
     · rw [largeCount_small h]
       simpa using h
-    · rw [largeCount, if_neg h]
+    · rw [largeCount, ite_eq_right h]
       change 1 + nodes a + nodes b ≤
         (1 + 2 * M) * (1 + largeCount M a + largeCount M b) + M
       simp only [Nat.mul_add, Nat.mul_one]
@@ -158,7 +160,7 @@ theorem largeCount_chain (M : Nat) (t : Term Symbol)
     by_cases hs : nodes (.pair a b) ≤ M
     · rw [largeCount_small hs]
       omega
-    · rw [largeCount, if_neg hs]
+    · rw [largeCount, ite_eq_right hs]
       simp only [height]
       have hla := ih₁ ha
       have hlb := ih₂ hb
@@ -207,7 +209,7 @@ theorem largeCount_square (M H : Nat) (t : Term Symbol)
       by_cases hs : nodes (.pair a b) ≤ M
       · rw [largeCount_small hs]
         omega
-      · rw [largeCount, if_neg hs]
+      · rw [largeCount, ite_eq_right hs]
         change 1 + largeCount M a + largeCount M b ≤ (H + 2) * (H + 2)
         obtain ⟨hfa, hfb, hc⟩ := hf
         have hstep := square_step H
@@ -257,7 +259,7 @@ theorem prune_ground_fixed (M : Nat) (c d : Symbol) (e : Bool) (t : Term Symbol)
     split at h
     · cases h
     · rename_i hn
-      rw [if_neg hn]
+      rw [ite_eq_right hn]
       simp only [Term.pair.injEq] at h ⊢
       exact ⟨ih₁ _ h.1, ih₂ _ h.2⟩
 
