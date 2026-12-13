@@ -1,6 +1,6 @@
 import TranscendentalSyntax.Examples.Loop
 import TranscendentalSyntax.Examples.Cycles
-import TranscendentalSyntax.Execution.ResourceInteraction
+import TranscendentalSyntax.Execution.ResourcePathReading
 import TranscendentalSyntax.Execution.Reindexing
 
 /-!
@@ -68,8 +68,8 @@ def liftRotation {w z : List ι} (h : w.length = z.length) (k : Nat)
   refine {
     toFun := e.toFun
     invFun := e.invFun
-    toFun_lt := fun m hm => hlen'.symm ▸ e.toFun_lt m (hlen ▸ hm)
-    invFun_lt := fun m hm => hlen.symm ▸ e.invFun_lt m (hlen' ▸ hm)
+    toFun_lt := fun m hm => by rw [hlen']; exact e.toFun_lt m (hlen ▸ hm)
+    invFun_lt := fun m hm => by rw [hlen]; exact e.invFun_lt m (hlen' ▸ hm)
     left_inv := fun m hm => e.left_inv m (hlen ▸ hm)
     right_inv := fun m hm => e.right_inv m (hlen' ▸ hm)
     label := fun m hm => hk m hm
