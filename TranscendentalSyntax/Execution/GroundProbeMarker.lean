@@ -32,7 +32,7 @@ theorem unique_probe_of_marker [DecidableEq Symbol]
   | nil => simp [hu] at hl
   | cons o os =>
     rw [hu] at hl
-    have hos : os = [] := List.length_eq_zero_iff.mp (by simp at hl; omega)
+    have hos : os = [] := List.length_eq_zero_iff.mp (by simpa using hl)
     subst os
     have ho : o ∈ δ.unlinked (tested a b P s t m) := by rw [hu]; simp
     obtain ⟨hn,_⟩ := unlinked_probe ha ho
@@ -143,7 +143,8 @@ theorem witness_resolvent [DecidableEq Symbol] (i : ι) (u v : Term Symbol)
     rw [Interaction.resolventWith,he]
     simp only [List.filterMap_cons,List.filterMap_nil,hitem,Option.map_some,Item.rename,Item.subst]
     rw [hm (fun y => Term.var (slot 1 y)),hm ((Interaction.unifier (tested a b P s t m) (witness i)).getD Term.var)]
-    exact List.Perm.refl _
+    change [Item.term (m.subst Term.var)].Perm [.term m]
+    rw [hm Term.var]
 
 theorem marker_iff [DecidableEq Symbol] (hne : a ≠ b)
     (hs : GroundTerm s) (ht : GroundTerm t) (hm : GroundTerm m) :
