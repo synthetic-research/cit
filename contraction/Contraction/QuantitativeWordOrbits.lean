@@ -1,0 +1,84 @@
+import Contraction.QuantitativeCycle
+import TranscendentalSyntax.Execution.QuantitativeWordClasses
+import Mathlib.Algebra.Group.Fin.Basic
+import Mathlib.GroupTheory.GroupAction.Quotient
+
+/-!
+# Rotation orbits of forward words
+
+The cyclic group acts on the finite set of words. Its stabilizer
+is identified with the actual automorphisms of the alternating
+interaction, not with the full cyclic group of order 2n.
+-/
+namespace Contraction
+namespace QuantitativeCycle
+
+open TranscendentalSyntax
+open TranscendentalSyntax.QuantitativeCycle
+open scoped BigOperators
+
+universe u v
+variable {X : Type u} {Y : Type v} {n : ℕ} [NeZero n]
+
+local instance wordAction : AddAction (Fin n) (Fin n → X) where
+  vadd k f := shift f k
+  zero_vadd f := by funext j; simp [shift]
+  add_vadd k l f := by
+    funext j
+    change f (j+(k+l)) = f ((j+k)+l)
+    rw [add_assoc]
+
+theorem word_vadd (f : Fin n → X) (k : Fin n) :
+    k +ᵥ f = shift f k := rfl
+
+def doubledStabilizer (f : Fin n → X) :
+    AddAction.stabilizer (Fin n) f → Stabilizer (word f) :=
+  fun k => ⟨⟨2*k.val.val,by rw [word_length]; omega⟩,
+    (word_rotation f f k.val).mpr (fun j => congrFun k.property j)⟩
+
+theorem doubledStabilizer_bijective (f : Fin n → X) :
+    Function.Bijective (doubledStabilizer f) := by
+  constructor
+  · intro k l h
+    have he := congrArg (fun z : Stabilizer (word f) => z.val.val) h
+    change 2*k.val.val = 2*l.val.val at he
+    exact Subtype.ext (Fin.ext (by omega))
+  · intro k
+    have hn : 0<n := Nat.pos_of_ne_zero (NeZero.ne n)
+    have hk : k.val.val < 2*n := by simpa using k.val.isLt
+    have he := word_preserves_even f f hn hk k.property
+    let j : Fin n := ⟨k.val.val/2,by omega⟩
+    have hj : 2*j.val=k.val.val := by dsimp [j]; omega
+    have hp : preserves (word f) (word f) (2*j.val) := hj ▸ k.property
+    have hs : j +ᵥ f = f := funext ((word_rotation f f j).mp hp)
+    exact ⟨⟨j,hs⟩,Subtype.ext (Fin.ext hj)⟩
+
+theorem card_word_stabilizer (f : Fin n → X) :
+    Nat.card (AddAction.stabilizer (Fin n) f) = InstanceIso.autCard (cycle (word f)) := by
+  rw [autCard_stabilizer _ (by rw [word_length]; have := NeZero.ne n; omega)]
+  exact Nat.card_congr (Equiv.ofBijective _ (doubledStabilizer_bijective f))
+
+/-- A map that identifies exactly rotations has fibres of the
+correct cardinality for actual groupoid counting. -/
+theorem word_fibre_card [Fintype X] [DecidableEq Y] (c : (Fin n → X) → Y)
+    (hc : ∀ f g, c f = c g ↔ ∃ k : Fin n, ∀ j : Fin n, g (j+k)=f j)
+    (f : Fin n → X) :
+    (Finset.univ.filter fun g => c g=c f).card *
+      InstanceIso.autCard (cycle (word f)) = n := by
+  classical
+  have he : (↑(Finset.univ.filter fun g => c g=c f) : Set (Fin n → X)) =
+      AddAction.orbit (Fin n) f := by
+    ext g
+    simp only [Finset.coe_filter,Finset.coe_univ,Set.mem_setOf_eq,Set.mem_univ,true_and,
+      AddAction.mem_orbit_iff,hc]
+    constructor
+    · rintro ⟨k,h⟩
+      exact ⟨k,funext h⟩
+    · rintro ⟨k,h⟩
+      exact ⟨k,congrFun h⟩
+  rw [← card_word_stabilizer f,← Set.ncard_coe_finset,he,Set.ncard_eq_toNat_card,
+    ← Nat.card_prod, Nat.card_congr (AddAction.orbitProdStabilizerEquivAddGroup (Fin n) f)]
+  simp
+
+end QuantitativeCycle
+end Contraction
