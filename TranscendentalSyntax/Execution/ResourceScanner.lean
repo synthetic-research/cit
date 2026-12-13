@@ -110,9 +110,9 @@ theorem split_linear (D i : Nat) (q : Phase) : Linear (splitSource D i q) := by
   apply (linear_iff_count _).mpr
   intro x
   rw [countVar_measure x 0]
-  simp only [splitSource,measure_record,Nat.zero_add,ResourceClosure.measure]
+  simp only [splitSource,measure_record,ResourceClosure.measure]
   by_cases h₀ : x = 0 <;> by_cases h₁ : x = 1 <;> by_cases h₂ : x = 2 <;>
-    simp_all <;> omega
+    simp_all
 
 theorem split_holes (D i : Nat) (q : Phase) : holes (splitSource D i q) = 3 := by
   rw [← measure_ones 0]
@@ -123,15 +123,15 @@ theorem small_record_linear (D i : Nat) (q : Phase) :
   apply (linear_iff_count _).mpr
   intro x
   rw [countVar_measure x 0]
-  simp only [measure_record,Nat.zero_add,ResourceClosure.measure]
-  by_cases h₀ : x = 0 <;> by_cases h₁ : x = 1 <;> simp_all <;> omega
+  simp only [measure_record,ResourceClosure.measure]
+  by_cases h₀ : x = 0 <;> by_cases h₁ : x = 1 <;> simp_all
 
 theorem boundary_linear (D : Nat) (q : Phase) :
     Linear (record D 0 q (.var 0) (.symbol .stop)) := by
   apply (linear_iff_count _).mpr
   intro x
   rw [countVar_measure x 0]
-  simp only [measure_record,Nat.zero_add,ResourceClosure.measure]
+  simp only [measure_record,ResourceClosure.measure]
   split <;> omega
 
 theorem capped_of_profile {a b : T} (h : Profile a b) (ha : Linear a)
