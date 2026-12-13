@@ -1946,5 +1946,54 @@ theorem scalar_weightedExecution_ordered_variants
 
 end OrderedVariants
 
+
+/-! ## Canonical pair representatives inside arbitrary contexts -/
+
+noncomputable def pairRepresentative (p : GroundProbe.Pair Symbol) :
+    GroundProbe.Pair Symbol :=
+  match representative (pack p) with
+  | .pair s t => (s,t)
+  | _ => p
+
+theorem pack_pairRepresentative (p : GroundProbe.Pair Symbol) :
+    pack (pairRepresentative p) = representative (pack p) := by
+  obtain ⟨ρ,hρ⟩ := (representative_variant (pack p)).1
+  have he : representative (pack p) = .pair (p.1.subst ρ) (p.2.subst ρ) := hρ.symm
+  unfold pairRepresentative
+  rw [he]
+  rfl
+
+theorem pairRepresentative_variant (p : GroundProbe.Pair Symbol) :
+    Variant (pack (pairRepresentative p)) (pack p) := by
+  rw [pack_pairRepresentative]
+  exact representative_variant _
+
+/-- Canonicalize each source pair independently before merging its
+duplicate labels. The context is arbitrary and remains unchanged. -/
+theorem contextual_pair_representatives [DecidableEq Symbol]
+    {I K : Type*} (a b : Symbol) (P : I → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (C : K → Clause Symbol) (c : K → ℝ≥0∞)
+    (A : Symbol → Prop) :
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Sum.elim w c) A [] =
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b
+        (pairRepresentative (P i)).1 (pairRepresentative (P i)).2) C))
+      (Sum.elim w c) A [] := by
+  apply scalar_weightedExecution_ordered_variants
+  · intro i
+    cases i with
+    | inl i =>
+      exact flowClause_ordered_instance a b (P i) (pairRepresentative (P i))
+        (pairRepresentative_variant (P i)).2
+    | inr k => exact ⟨Term.var,Clause.subst_var _⟩
+  · intro i
+    cases i with
+    | inl i =>
+      exact flowClause_ordered_instance a b (pairRepresentative (P i)) (P i)
+        (pairRepresentative_variant (P i)).1
+    | inr k => exact ⟨Term.var,Clause.subst_var _⟩
+
 end QuantitativeZeta
 end Contraction
