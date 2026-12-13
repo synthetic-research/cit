@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.GroundClasses
+import TranscendentalSyntax.Execution.GroundCongruence
 import TranscendentalSyntax.Execution.ResourceSize
 import TranscendentalSyntax.Execution.ResourceScannerExecution
 import TranscendentalSyntax.Execution.ResourceRepresentation
