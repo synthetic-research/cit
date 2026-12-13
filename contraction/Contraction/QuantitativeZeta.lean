@@ -1636,6 +1636,37 @@ theorem colourClass_image_eq_fibre [Fintype (Colouring e Γ)]
     exact coarse_colourClass e P Q he hs A Γ hΓ f
   · exact colourClass_surjective_fibre e P Q he hs A Γ hΓ
 
+
+/-- The counting hypothesis of weighted fibre summation follows
+from the actual coarse quotient map and its colour stabilizers. -/
+theorem colourClass_card_fibre [Fintype (Colouring e Γ)]
+    (f : Colouring e Γ) :
+    letI := Classical.decEq (EnrichedExecution (EnrichedObject.embed P) A)
+    (Finset.univ.filter (fun g =>
+      colourClass e P Q he hs A Γ hΓ g = colourClass e P Q he hs A Γ hΓ f)).card *
+      InstanceIso.autCard (EnrichedExecution.rep _ A
+        (colourClass e P Q he hs A Γ hΓ f)) = InstanceIso.autCard Γ := by
+  classical
+  let F := Finset.univ.filter (fun g =>
+    colourClass e P Q he hs A Γ hΓ g = colourClass e P Q he hs A Γ hΓ f)
+  have hF : (↑F : Set (Colouring e Γ)) = MulAction.orbit (InstanceIso Γ Γ) f := by
+    ext g
+    simp only [F,Finset.mem_coe,Finset.mem_filter,Finset.mem_univ,true_and]
+    exact colourClass_eq_iff e P Q he hs A Γ hΓ f g
+  have hacc := colour_accepted e P Q he hs A Γ hΓ f
+  have hrep := EnrichedExecution.rep_accepted (EnrichedObject.embed P) A
+    (colourClass e P Q he hs A Γ hΓ f)
+  have hiso := EnrichedExecution.isomorphic_rep (EnrichedObject.embed P) A
+    (colourInteraction e Γ f) hacc
+  have hcard := InstanceIso.autCard_eq_of_isomorphic
+    (linksAtInstances_of_admissible (EnrichedObject.accepted_embed.mp hacc).admissible)
+    (linksAtInstances_of_admissible (EnrichedObject.accepted_embed.mp hrep).admissible)
+    hiso
+  change F.card * InstanceIso.autCard (EnrichedExecution.rep _ A
+    (colourClass e P Q he hs A Γ hΓ f)) = _
+  rw [hcard,← Set.ncard_coe_finset,hF]
+  exact colour_orbit_card e Γ f
+
 end CoarseClasses
 
 end QuantitativeZeta
