@@ -58,10 +58,11 @@ theorem project_instance [DecidableEq Symbol] (S : List Symbol) (c : Symbol)
     · exact ih₁ he.1 z hz
     · exact ih₂ he.2 z hz
 
-theorem principal_over [DecidableEq Symbol] (S : List Symbol) (c : Symbol) (hc : c ∈ S)
+theorem principal_over (S : List Symbol) (c : Symbol) (hc : c ∈ S)
     (eqs : List (Equation Symbol)) (μ : Nat → Term Symbol)
     (hm : Principal eqs μ) (he : ∀ e ∈ eqs, Over S e.1 ∧ Over S e.2) (t : Term Symbol)
     (ht : Over S t) : Over S (t.subst μ) := by
+  classical
   let ν := fun x => project S c (μ x)
   have hs : Solves eqs ν := by
     intro e h
