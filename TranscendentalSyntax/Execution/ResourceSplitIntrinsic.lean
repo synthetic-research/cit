@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Execution.ResourceSplitOperandRank
+import TranscendentalSyntax.Execution.ResourceSplitComposition
 
 /-!
 # Labelled basis and actual source support
