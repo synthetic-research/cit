@@ -231,7 +231,11 @@ Around these results:
   edges, his trefoil property and his adjunction follow from staging. Among
   measurements that add a power series without constant term over the
   primitive cycles, $-\log(1 - x)$ is, up to a constant factor, the only
-  one that merging parallel edges does not change.
+  one that merging parallel edges does not change. Restoring Costello's
+  parameter $\hbar$ grades each interaction by its cycle rank, and the
+  grading stages; for configurations of two literals the execution formula
+  is the part without $\hbar$, the tree level, and the determinant the part
+  with $\hbar$, the one-loop part (Section~\ref{sec:goi-loops}).
 \end{enumerate}
 
 \subsection{What is classical and what is new}
@@ -262,7 +266,12 @@ Lemma~2.16]{GetzlerKapranov1998}. A clause, read as a vertex of genus zero,
 may have two items or fewer, and here the degree in $z$ does that work: it
 counts the instances when every degree is $1$, and in general bounds their
 number, so that each degree of an execution is a finite sum
-(Proposition~\ref{prop:expectation}). The correspondence combines orbit--stabiliser
+(Proposition~\ref{prop:expectation}). Kept as a parameter, their $\hbar$
+counts the genus of a graph, its first Betti number plus the genera of its
+vertices \cite[(2.9) and the proof of Thm~8.13]{GetzlerKapranov1998}, as
+Costello's counts loops \cite[\S15.4]{Costello2007}; restored here, it grades
+each interaction by its cycle rank, and the grading stages
+(Section~\ref{sec:goi-loops}). The correspondence combines orbit--stabiliser
 with the exponential principle, which Menni states for presheaves on the
 symmetric monoidal completion of any groupoid \cite[Prop.~1.4]{Menni2003}.
 Seiller's interaction graphs are represented: their execution and their
@@ -361,6 +370,6 @@ interactions of programmes, reads it in terms of groupoids, and shows that
 computing one coefficient is hard.
 Section~\ref{sec:composition} determines the exact conditions of the laws,
 passes them to programmes as weighted staging, and shows that the weights
-are forced. Section~\ref{sec:goi} treats the ground case and the geometry of
-interaction, Section~\ref{sec:related} discusses related work, and
+are forced. Section~\ref{sec:goi} treats the ground case, the geometry of
+interaction and the loop expansion, Section~\ref{sec:related} discusses related work, and
 Section~\ref{sec:conclusion} concludes.

@@ -19,7 +19,9 @@ In the ground case the expectation is a Gaussian integral
 computes determinants and the execution formula of the geometry of
 interaction (Section~\ref{sec:goi-det}), and Seiller's interaction graphs
 encode into series whose execution is his execution of graphs
-(Section~\ref{sec:goi-ig}). The physics is a reading of the algebra and stays
+(Section~\ref{sec:goi-ig}). Restoring the parameter $\hbar$ of Costello's
+formula grades execution by the cycle ranks of interactions, compatibly with
+staging (Section~\ref{sec:goi-loops}). The physics is a reading of the algebra and stays
 subordinate to it: the dictionary at the end of
 Section~\ref{sec:goi-wick} says which identifications are theorems here.
 
@@ -139,11 +141,13 @@ form an unsolvable matching (Example~\ref{ex:each-not-both}), and the
 expectation is a Gaussian integral only in the ground case.
 
 \paragraph{A dictionary.}
-The table lists what corresponds to what. In its first nine rows the
+The table lists what corresponds to what. In its first ten rows the
 correspondence is a theorem of this paper for ground configurations under
 closure: Theorem~\ref{thm:goi-wick} identifies the expectation with a
-Gaussian integral, and Theorem~\ref{thm:correspondence} identifies the terms
-of the execution with the weighted connected diagrams. The next three rows
+Gaussian integral, Theorem~\ref{thm:correspondence} identifies the terms of
+the execution with the weighted connected diagrams, and
+Proposition~\ref{prop:loop-expansion} identifies the power of $\hbar$ with
+the number of loops. The next three rows
 are readings of the physics literature, which we do not prove; the last two
 have no counterpart.
 
@@ -161,6 +165,7 @@ residual & external legs & theorem\\
 $1 / \lvert\Aut\Gamma\rvert$ & symmetry factor & theorem\\
 logarithm & sum over connected diagrams & theorem\\
 $\E_A$, ground, under closure & Gaussian integral & theorem\\
+cycle rank, the power of $\hbar$ in $S^\hbar_A$ & number of loops & theorem\\
 \midrule
 $S_A$ & effective action in Wilson's sense: the fields on $A$ integrated
   out, up to sign conventions & reading\\
@@ -748,4 +753,245 @@ $\omega_{\widehat F} \omega_{\widehat G}$ satisfy $\lvert\eta\rvert < 1$,
 the series converges at $z = 1$ to the real number $\sum_\eta -\log(1 -
 \eta) = -\log\det(1 - \omega_{\widehat F}\omega_{\widehat G})$, which is
 $\sm FG$ by Lemma~\ref{lem:goi-graded}.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsection{The loop expansion}\label{sec:goi-loops}
+% ---------------------------------------------------------------------------
+
+Costello's $\Gamma(\Phi, S) = \hbar \log(\exp(\hbar\partial_\Phi)
+\exp(S/\hbar))$ keeps a parameter that execution sets to $1$ (the remark
+after Definition~\ref{def:execution}). He expands it over connected graphs,
+and the power of $\hbar$ of a graph is the sum of the powers carried by its
+vertices and of its first Betti number \cite[\S1.4 and
+\S15.4]{Costello2007}. Restoring the parameter grades execution in the same
+way. In this subsection programmes and requirement sets are arbitrary,
+except in Corollary~\ref{cor:goi-loops}, which is under closure on $\Alg$, as
+the rest of the section. We take the weights in the field
+$\field(\!(\hbar)\!)$ of formal Laurent series over $\field$, which has
+characteristic $0$, so Sections~\ref{sec:algebra} to~\ref{sec:composition}
+apply over it.
+
+\begin{definition}[Loop-graded execution]\label{def:loop-graded}
+For a set of symbols $B$, a requirement set $R$ and $S \in z\series{\Lam}$,
+write $S_{B,R} := \log \E_{B,R}[e^S]$, and
+\[
+  \E^\hbar_{B,R} := \cp_{B,R} \, e^{\hbar \D_B}, \qquad
+  S^\hbar_{B,R} := \hbar \log \E^\hbar_{B,R}\bigl[e^{S/\hbar}\bigr],
+\]
+with $S^\hbar_{B,O} := S^\hbar_{B,\Req(O)}$ for a set of obligations $O$, and
+$(S, O)^\hbar_B := (S^\hbar_{B,O}, O)$; under closure on $\Alg$,
+$S^\hbar_B := \hbar \log \cp_B e^{\hbar \D_B} e^{S/\hbar}$. The \emph{cycle
+rank} of an interaction $\Gamma$ is
+\[
+  b(\Gamma) := \lvert M_\Gamma \rvert - \lvert V_\Gamma \rvert + 1.
+\]
+For a programme $X$ and a set of symbols $B$, the programme $X^\hbar_B$ is
+the residual programme $X_B$ with the weight of each class $\kappa$
+multiplied by $\hbar^{b(\delta_\kappa)}$.
+\end{definition}
+
+The operator $e^{\hbar\D_B}$ is $e^{\D_\tau}$ for the parameter vector $\tau =
+\hbar 1_B$, which keeps the degree in $z$ and fixes $1$ (proof of
+Theorem~\ref{thm:flow}); so $\E^\hbar_{B,R}[e^{S/\hbar}] \in 1 +
+z\series{\Lam}$, and $S^\hbar_{B,R}$ is defined. When $\Gamma$ is connected,
+$b(\Gamma)$ is the first Betti number of its link graph, which has the
+instances as vertices and one edge for each link; so $b(\Gamma) \ge 0$, since
+a connected graph with $m$ vertices has at least $m - 1$ edges. Isomorphisms
+keep instances and links, hence the cycle rank, so $X^\hbar_B$ is defined as
+$X_B$ is. Dividing $S$ by $\hbar$ gives each instance the factor
+$\hbar^{-1}$, whatever its degree; replacing $z$ by $z/\hbar$ would do the
+same only when every degree is $1$.
+
+\begin{proposition}[Loop expansion]\label{prop:loop-expansion}
+Let $X$ be a programme with finitely many indices of each degree, $B$ a set
+of symbols and $O$ a set of obligations. Then
+\[
+  S(X)^\hbar_{B,O} = \sum_{[\Gamma]} \hbar^{b(\Gamma)} \,
+    \frac{w(\Gamma) \, z^{\deg \Gamma}}{\lvert\Aut\Gamma\rvert} \,
+    \res(\Gamma),
+\]
+summed over the classes of $\Igr_{B,O}(X)$. So $\mu(X)^\hbar_B =
+\mu(X^\hbar_B)$. If the weights of $X$ lie in $\field[\hbar]$, so do the
+coefficients of $S(X)^\hbar_{B,O}$, and at $\hbar = 1$ the identity is
+Theorem~\ref{thm:correspondence}; if they lie in $\field$, the coefficient of
+$\hbar^b$ sums the classes of cycle rank $b$, and those of cycle rank $0$ are
+the classes whose link graph is a tree.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $X/\hbar$ be $X$ with each weight divided by $\hbar$, so that
+$S(X/\hbar) = S(X)/\hbar$, and an interaction $\Gamma$ over $X/\hbar$ has the
+weight $w(\Gamma) \, \hbar^{-\lvert V_\Gamma\rvert}$. The projection
+$\cp_{B,\Req(O)}$ is an algebra homomorphism, applied coefficientwise, so it
+commutes with the logarithm, as in the proof of Theorem~\ref{thm:flow}(3),
+and
+\[
+  S(X)^\hbar_{B,O} = \hbar \, \cp_{B,\Req(O)} \log\bigl(e^{\hbar\D_B}
+    e^{S(X/\hbar)}\bigr).
+\]
+By Proposition~\ref{prop:flow-interactions} for $X/\hbar$ and a formal
+parameter $\tau$, $\log(e^{\tau\D_B} e^{S(X/\hbar)})$ is the sum of
+$\tau^{\lvert M_\Gamma\rvert} \, w(\Gamma) \, \hbar^{-\lvert V_\Gamma\rvert}
+\, z^{\deg\Gamma} \res(\Gamma) / \lvert\Aut\Gamma\rvert$ over the classes of
+the connected, solvable interactions over $X$ on $B$, and $\cp_{B,\Req(O)}$
+keeps those complete relative to $O$. In each degree in $z$ both sides are
+polynomials in $\tau$, and substituting $\hbar$ for $\tau$, a homomorphism
+applied in each degree, gives $\log(e^{\hbar\D_B} e^{S(X/\hbar)})$.
+Multiplying by $\hbar$ gives each accepted class the factor
+$\hbar^{\lvert M_\Gamma\rvert - \lvert V_\Gamma\rvert + 1} =
+\hbar^{b(\Gamma)}$. With $O = \ob(X)$ this is the series of $X^\hbar_B$, by
+the computation after Definition~\ref{def:residual-programme}. The rest
+follows from $b(\Gamma) \ge 0$ and from the finiteness of each degree: in
+degree $n$ there are finitely many classes.
+\end{proof}
+
+The grading is conjugate to execution by a rescaling, which carries the laws
+of composition over to it.
+
+\begin{lemma}[Rescaling]\label{lem:rescaling}
+For a labelled configuration $K$, let $p(K)$ be the number of its positions
+whose label is a positive literal, and let $\theta$ be the
+$\field(\!(\hbar)\!)$-linear map of $\series{\Lam}$, applied
+coefficientwise, with $\theta(K) := \hbar^{p(K) - 1} K$. Then for every set
+of symbols $B$, requirement set $R$ and $S \in z\series{\Lam}$,
+\[
+  \theta\bigl(S^\hbar_{B,R}\bigr) = (\theta S)_{B,R}.
+\]
+The same holds under closure on $\Alg$, with $p(K)$ the number of positive
+literals of $K$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $\sigma := \hbar\theta$, so that $\sigma(K) = \hbar^{p(K)} K$. Positions
+and labels add up in products, so $p(K K') = p(K) + p(K')$, and $\sigma$ is
+an algebra automorphism; it keeps the degree in $z$, so it commutes with
+exponentials and logarithms, and it commutes with $\cp_{B,R}$, which keeps or
+removes each configuration. A pair admissible on $B$ has labels of opposite
+signs, and contraction along it removes its two positions and keeps the
+other labels; so $p(\ctr{K}{P}) = p(K) - 1$, and $\D_B \sigma = \hbar \,
+\sigma \D_B$. Hence $\sigma^{-1} \D_B^k \sigma = \hbar^k \D_B^k$, and
+$e^{\hbar\D_B} = \sigma^{-1} e^{\D_B} \sigma$. Since $\sigma(S/\hbar) =
+\theta S$,
+\[
+  \E^\hbar_{B,R}\bigl[e^{S/\hbar}\bigr]
+  = \sigma^{-1} \cp_{B,R} \, e^{\D_B} e^{\theta S}
+  = \sigma^{-1} \E_{B,R}\bigl[e^{\theta S}\bigr],
+\]
+and $S^\hbar_{B,R} = \hbar \, \sigma^{-1} \log \E_{B,R}[e^{\theta S}] =
+\theta^{-1}((\theta S)_{B,R})$. Under closure on $\Alg$ the same argument
+applies, with the pairs on $B$.
+\end{proof}
+
+\begin{corollary}[The loop grading stages]\label{cor:loop-staging}
+\leavevmode
+\begin{enumerate}
+\item Corollaries~\ref{cor:series-laws}(1) and~(2), \ref{cor:independent}
+  and~\ref{cor:staging} hold for the loop-graded execution, under the same
+  hypotheses.
+\item Let $X$ and $Y$ be programmes with finitely many indices of each
+  degree, $A$ and $B$ sets of symbols, and let $Y$ satisfy (P1) and (P2)
+  relative to $X$ and $A$. Then
+  \[
+    \mu\bigl((X^\hbar_A + Y)^\hbar_B\bigr)
+    = \mu\bigl((X + Y)^\hbar_{A \cup B}\bigr).
+  \]
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The map $\theta$ is invertible and multiplies each configuration by a
+nonzero scalar, so $\theta S$ has the configurations of $S$, with the same
+labels and occurrences: $S$ and $\theta S$ satisfy the same hypotheses, and
+so do $T$ and $\theta T$. By Lemma~\ref{lem:rescaling}, each identity for the
+loop-graded execution is $\theta^{-1}$ applied to the same identity for
+$\theta S$ and $\theta T$. For staging, with $R$ fixed,
+\begin{align*}
+  (S^\hbar_B + T)^\hbar_{B'}
+  &= \theta^{-1}\bigl((\theta S^\hbar_B + \theta T)_{B'}\bigr)
+  = \theta^{-1}\bigl(((\theta S)_B + \theta T)_{B'}\bigr)\\
+  &= \theta^{-1}\bigl((\theta S + \theta T)_{B \cup B'}\bigr)
+  = (S + T)^\hbar_{B \cup B'}.
+\end{align*}
+(2) Let $O := \ob(X) \cup \ob(Y)$, the obligations of $X + Y$ and of
+$X^\hbar_A + Y$. By Proposition~\ref{prop:loop-expansion} for $X^\hbar_A +
+Y$, for $X$ and for $X + Y$,
+\begin{align*}
+  \mu\bigl((X^\hbar_A + Y)^\hbar_B\bigr)
+  &= \bigl(S(X)^\hbar_{A,\ob(X)} + S(Y), O\bigr)^\hbar_B,\\
+  \mu\bigl((X + Y)^\hbar_{A \cup B}\bigr)
+  &= \bigl(S(X) + S(Y), O\bigr)^\hbar_{A \cup B}.
+\end{align*}
+By Lemma~\ref{lem:rescaling}, $S(X)^\hbar_{A,\ob(X)} = \theta^{-1}((\theta
+S(X))_{A,\ob(X)})$, and $\theta S(X)$ has the labels of $X$; so step~2 of the
+proof of Theorem~\ref{thm:weighted-staging} gives $(\theta S(X))_{A,\ob(X)} =
+(\theta S(X))_{A,O}$, hence $S(X)^\hbar_{A,\ob(X)} = S(X)^\hbar_{A,O}$. By
+(P1), $S(Y)$ has no occurrence on $A$, and the labels of $X + Y$ lie in $O$,
+so they are in the full regime for every selection
+(Lemma~\ref{lem:regimes-source}(1)). Corollary~\ref{cor:series-laws}(1)
+relative to $O$, which holds for the loop-graded execution by~(1), gives
+$(S(X)^\hbar_{A,O} + S(Y))^\hbar_{B,O} = (S(X) + S(Y))^\hbar_{A \cup B,O}$.
+\end{proof}
+
+\begin{remark}[Genus]\label{rem:genus}
+Getzler and Kapranov keep the same parameter. In the proof of their
+Theorem~8.13, a vertex of genus $g$ carries $\hbar^{g-1}$, each edge
+introduced by the exponential of their operator $\Delta$ carries $\hbar$,
+and after their $\operatorname{Log}$ a connected graph $G$ carries
+$\hbar^{g(G) - 1}$ \cite[(2.9) and the proof of
+Thm~8.13]{GetzlerKapranov1998}, where
+\[
+  g(G) = \sum_v g(v) + b_1(G) = \sum_v \bigl(g(v) - 1\bigr)
+    + \lvert\operatorname{Edge}(G)\rvert + 1.
+\]
+The proof of
+Proposition~\ref{prop:loop-expansion} is this count for interactions, up to
+the factor $\hbar$ in front of the logarithm: dividing by $\hbar$ gives each
+instance the factor $\hbar^{-1}$, each link carries $\hbar$, and an instance
+whose weight carries $\hbar^g$ counts as a vertex of genus $g$; with weights
+in $\field$ every vertex has genus $0$, and the power is the cycle rank.
+Corollary~\ref{cor:loop-staging}(2) has the bookkeeping of their morphisms of
+labelled graphs, which give each vertex the genus of its inverse image
+\cite[(2.13)]{GetzlerKapranov1998}: the programme $X^\hbar_A$ gives the
+clause of each class $\delta$ the factor $\hbar^{b(\delta)}$, and cycle ranks
+add up as genera do. Under closure, in Lemma~\ref{lem:expansion}, the link
+graph of $\Delta$ is that of $E(\Delta)$ with each copy of a
+$\delta_\kappa$ contracted to one vertex, so $b(E(\Delta)) = b(\Delta) +
+\sum_v b(\delta_{\kappa(v)})$, over the instances $v$ of $\Delta$ of an index
+$\kappa(v)$ of $X_A$, since links and instances add up. In Costello's
+expansion and in theirs, the vertices of degree or genus zero have at least
+three legs, which keeps each sum finite \cite[\S15.4]{Costello2007},
+\cite[(2.8) and Lemma~2.16]{GetzlerKapranov1998}; here the grading by $z$
+does that work (Proposition~\ref{prop:expectation}). What unification adds
+is solvability, which is not a product over the links
+(Example~\ref{ex:each-not-both}), and the staging of the grading through it.
+\end{remark}
+
+For configurations of two literals, the grading separates the two parts of
+Theorem~\ref{thm:goi-det}.
+
+\begin{corollary}[Tree level and one loop]\label{cor:goi-loops}
+Under closure, for a series of edges $S$ and a set of symbols $A$,
+\[
+  S^\hbar_A = \sum_{\lambda, \mu \in U_\partial} \Omega^\partial_{\lambda\mu}
+    \, [\lambda^-, \mu^+]
+  + \hbar \, \bigl(-\log\det(1 - \Omega_{AA})\bigr) \, [\,].
+\]
+In the terms of perturbation theory, the execution formula is the tree level
+of the execution and the determinant its one-loop part, and there is no
+higher loop: the paths of Lemma~\ref{lem:goi-cycles-paths} have cycle rank
+$0$, and the cycles have cycle rank $1$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+An edge $[\lambda^-, \mu^+]$ has one positive literal, so $\theta$ fixes it
+and fixes $S$, while $\theta^{-1}([\,]) = \hbar \, [\,]$. By
+Lemma~\ref{lem:rescaling} on $\Alg$, $S^\hbar_A = \theta^{-1}(S_A)$, and
+Theorem~\ref{thm:goi-det} gives the formula. A path of $k$ instances has
+$k - 1$ links, and a cycle of $k$ instances has $k$ links, so their cycle
+ranks are $0$ and $1$, as Proposition~\ref{prop:loop-expansion} requires.
 \end{proof}
