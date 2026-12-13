@@ -257,10 +257,10 @@ theorem empty_instance_isolated {J : Type u} {F : J → Clause Symbol}
     obtain ⟨p,q,hp,hq,_,_⟩ := ha.complementary l hl
     rcases hxy with ⟨hx,hy⟩ | ⟨hx,hy⟩
     · exact ⟨fun e => bad l.1 (hx.trans e) p hp, fun e => bad l.2 (hy.trans e) q hq⟩
-    · exact ⟨fun e => bad l.1 (hy.trans e) p hp, fun e => bad l.2 (hx.trans e) q hq⟩
+    · exact ⟨fun e => bad l.2 (hy.trans e) q hq, fun e => bad l.1 (hx.trans e) p hp⟩
   have reaches_iff {x y : Nat} (h : δ.Reaches x y) : x = n ↔ y = n := by
     induction h with
-    | refl _ => rfl
+    | refl => rfl
     | tail _ hxy ih =>
       exact ⟨fun hx => False.elim ((noAdjacent _ _ hxy).1 (ih.mp hx)),
         fun hy => False.elim ((noAdjacent _ _ hxy).2 hy)⟩
@@ -306,7 +306,7 @@ theorem empty_singleton_accepted (J : Type u) (i : J) :
   · intro o l hl hr
     exact False.elim hr.1
 
-def emptyClass (i : J) : EmptyClass J Symbol :=
+def emptyClass {J : Type u} (i : J) : EmptyClass J Symbol :=
   Execution.mk _ _ _ ⟨[i], []⟩ (empty_singleton_accepted J i)
 
 theorem emptyClass_injective (J : Type u) :
@@ -344,7 +344,9 @@ theorem emptyClass_surjective (J : Type u) :
   unfold emptyClass
   rw [← hm]
   apply Quotient.sound
-  exact hd ▸ Interaction.Isomorphic.refl _
+  change Interaction.Isomorphic (⟨[i], []⟩ : Interaction J) δ
+  rw [hd]
+  exact Interaction.Isomorphic.refl _
 
 noncomputable def emptyClassEquiv (J : Type u) : J ≃ EmptyClass J Symbol :=
   Equiv.ofBijective emptyClass ⟨emptyClass_injective J, emptyClass_surjective J⟩
