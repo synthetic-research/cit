@@ -58,8 +58,9 @@ $\Gamma$ with its \emph{groupoid weight}, its weight divided by the order of
 its automorphism group, $w(\Gamma) / \lvert\Aut\Gamma\rvert$. The rotated
 cycle above has the groupoid weight $1/2$, and the two capped interactions
 have the total $2 \times 1/2 = 1$ (Example~\ref{ex:witness}). We show that
-the weights agree for every programme, and that each law of composition
-then holds exactly under a condition on one graph.
+the weights agree for every programme with finitely many clauses of each
+degree, and that each law of composition then holds exactly under a
+condition on one graph.
 
 \paragraph{The series.}
 This paper is the second of three under the common title \emph{A Theory of
@@ -94,9 +95,9 @@ algebra $\Lam$ has as basis the lists of labelled items up to renaming and
 permutation, which we call labelled \emph{configurations}; the product is
 concatenation with the variables renamed apart
 (Sections~\ref{sec:configurations} and~\ref{sec:algebra}). A programme
-presents a series $S$ of $\Lam$, with a variable $z$ that counts
-the uses of its clauses, together with its obligations $O$. Two operators
-act on series:
+presents a series $S$ of $\Lam$, together with its obligations $O$; the
+variable $z$ counts the degree, which counts the uses of clauses when every
+degree is $1$. Two operators act on series:
 \begin{leftdisplay}
 &\D_B && \text{removes one pair of complementary literals on } B,\\
 & && \text{applies their principal unifier, and sums over all such pairs}\\
@@ -191,9 +192,10 @@ Around these results:
   $[0, \infty]$ (Corollary~\ref{cor:at-one}). Staging on sets and, for
   finite executions, on counts follow
   (Corollaries~\ref{cor:staging-sets} and~\ref{cor:staging-counts}).
-\item \emph{The weights are forced} (Proposition~\ref{prop:forced}). Among
-  weights that depend only on the shape of an interaction and are $1$ on
-  interactions without symmetries, the groupoid weights are the only ones
+\item \emph{The weights are forced} (Proposition~\ref{prop:forced}). For
+  programmes under closure with trivial groups, among weights that depend
+  only on the shape of an interaction and are $1$ on interactions without
+  symmetries, the groupoid weights are the only ones
   for which listing a clause twice, with weights $w_1$ and $w_2$, is the same
   as listing it once with weight $w_1 + w_2$. Staging alone forces the same
   weights on the cycles of the witness above.
@@ -248,8 +250,10 @@ input from unification is staged unification (Fact~\ref{fact:staged}).
 Their sums run over stable graphs, in which a vertex of genus zero has at
 least three legs, and stability makes each sum finite \cite[(2.8) and
 Lemma~2.16]{GetzlerKapranov1998}. A clause, read as a vertex of genus zero,
-may have two items or fewer, and here the degree in $z$, which counts
-instances, does that work. The correspondence combines orbit--stabiliser
+may have two items or fewer, and here the degree in $z$ does that work: it
+counts the instances when every degree is $1$, and in general bounds their
+number, so that each degree of an execution is a finite sum
+(Proposition~\ref{prop:expectation}). The correspondence combines orbit--stabiliser
 with the exponential principle, which Menni states for presheaves on the
 symmetric monoidal completion of any groupoid \cite[Prop.~1.4]{Menni2003}.
 Seiller's interaction graphs are represented: their execution and their

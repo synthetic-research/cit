@@ -1,9 +1,9 @@
 """The configuration algebra and its operators: the algebra side of the checker.
 
-A graded element is a dict {(n, C): coefficient}.  Here n is the degree in z
-(z counts clause uses), C a canonical configuration (a tuple of items, see
-terms.py) and the coefficient a Fraction.  Every operation drops the terms
-of degree above a maximum degree N.
+A graded element is a dict {(n, C): coefficient}.  Here n is the degree in z,
+which counts clause uses when every degree is 1, C a canonical configuration
+(a tuple of items, see terms.py) and the coefficient a Fraction.  Every
+operation drops the terms of degree above a maximum degree N.
 
 This side shares only terms.py (unification and the canonical form) with
 the enumeration side, interactions.py.

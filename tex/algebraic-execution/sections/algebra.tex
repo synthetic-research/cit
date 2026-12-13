@@ -50,7 +50,7 @@ renamed one by one in any case.
 The algebras forget which literals were written in one list when they share
 no variable: $[\sy a^+, \sy b^+] = [\sy a^+] \, [\sy b^+]$. They do not
 forget how a programme groups them, because a programme records its clauses
-separately, with a grading that counts their uses.
+separately, as the terms of a series graded by degree.
 
 \begin{definition}[Series]\label{def:series}
 $\series{\Lam}$ is the algebra of formal series $F = \sum_{n \ge 0} F_n z^n$
@@ -70,8 +70,9 @@ its \emph{clauses} are the pairs $(n, K)$ with $s_{n, K} \ne 0$: the
 configuration $K$ with \emph{degree} $n$ and \emph{weight} $s_{n, K}$.
 \end{definition}
 
-The variable $z$ counts uses of clauses: a term of degree $n$ of a series
-built from $S$ uses $n$ clauses of degree one. Listing a configuration twice
+The variable $z$ counts the degree, which counts uses of clauses when every
+degree is $1$: a term of degree $n$ of a series built from $S$ uses clauses
+whose degrees add up to $n$. Listing a configuration twice
 adds its weights: $z K + z K = 2 z K$. Programmes, defined in
 Section~\ref{sec:correspondence}, are indexed by any set, and the
 presentation-invariance corollary there shows that, with the weights of this
