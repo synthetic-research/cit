@@ -581,5 +581,67 @@ theorem weightedExecution_embed_disjoint_union {J K : Type u}
   · apply tsum_congr
     exact moduleTerm_union_inr h₁ h₂ w v R
 
+
+/-- An empty-clause family contributes precisely its indexed weight sum. -/
+theorem weightedExecution_empty {J : Type u} (v : J → ℝ≥0∞) :
+    weightedExecution (EnrichedObject.embed (EmptyProgramme J Symbol)) v
+      (fun _ => False) [] = ∑' j, v j := by
+  classical
+  rw [weightedExecution_embed_moduleTerm]
+  let e := emptyClassEquiv (Symbol := Symbol) J
+  let W := moduleTerm (EmptyProgramme J Symbol) (fun _ => False) v []
+  change (∑' c, W c) = _
+  rw [← e.tsum_eq W]
+  apply tsum_congr
+  intro j
+  let δ : Interaction J := ⟨[j], []⟩
+  let h := empty_singleton_accepted (Symbol := Symbol) J j
+  change moduleTerm (EmptyProgramme J Symbol) (fun _ => False) v []
+    (Execution.mk _ _ _ δ h) = v j
+  have hr : (EnrichedObject.embed (EmptyProgramme J Symbol)).residual δ = [] := by
+    have hv := EnrichedObject.residual_embed_values (P := EmptyProgramme J Symbol) δ
+    have hn : δ.resolvent (EmptyProgramme J Symbol) = [] := by
+      simp [δ, Interaction.resolvent, Interaction.resolventWith, Interaction.unlinked,
+        Interaction.occurrences, Interaction.endpoints, EmptyProgramme]
+    rw [hn] at hv
+    simpa [LabelledClause.values] using hv
+  have hp := EnrichedObject.ofModule_clauses_mk h
+  rw [hr] at hp
+  have hi := Execution.isomorphic_rep _ _ .maximal δ h
+  unfold moduleTerm
+  rw [if_pos hp.symm]
+  rw [groupoidWeight_eq_of_isomorphic (linksAtInstances_of_admissible h.admissible)
+    (linksAtInstances_of_admissible (Execution.rep_accepted _ _ _ _).admissible) hi]
+  exact groupoidWeight_empty_singleton v j
+
+/-- Actual weighted coefficient with an arbitrary indexed family of
+source scalars; its total may be finite or infinite. -/
+theorem weightedExecution_probe_offset {J : Type u} [Fintype (Matching P s t)]
+    (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTerm t)
+    (w : ι → ℝ≥0∞) (q : ℝ≥0∞) (v : J → ℝ≥0∞) :
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (ProbeProgramme a b P s t) (EmptyProgramme J Symbol)))
+      (Sum.elim (fun i => i.elim q w) v) (fun z => probeSelection a b z ∨ False) [] =
+      logSeries (q * ∑ i : Matching P s t, w i.val) + ∑' j, v j := by
+  have h₁ : ∀ (i : Option ι) (l : Literal Symbol),
+      Item.literal l ∈ ProbeProgramme a b P s t i → ¬ False := fun _ _ _ => id
+  have h₂ : ∀ (j : J) (l : Literal Symbol),
+      Item.literal l ∈ EmptyProgramme J Symbol j → ¬ probeSelection a b l.symbol := by
+    intro j l h
+    cases h
+  rw [weightedExecution_embed_disjoint_union h₁ h₂, weightedExecution_empty,
+    weightedExecution_probe_scalar, scalarSum_eq_series hne hs ht]
+
+/-- A finite scalar offset does not alter the rational probe threshold. -/
+theorem weightedExecution_probe_offset_finite_iff {J : Type u}
+    [Fintype (Matching P s t)] (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTerm t)
+    (w : ι → ℝ≥0∞) (q : ℝ≥0∞) (v : J → ℝ≥0∞) (hv : (∑' j, v j) < ∞) :
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (ProbeProgramme a b P s t) (EmptyProgramme J Symbol)))
+      (Sum.elim (fun i => i.elim q w) v) (fun z => probeSelection a b z ∨ False) [] < ∞ ↔
+      q * (∑ i : Matching P s t, w i.val) < 1 := by
+  rw [weightedExecution_probe_offset hne hs ht, add_comm]
+  exact finite_offset_threshold hv _
+
 end QuantitativeCycle
 end Contraction
