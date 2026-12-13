@@ -1,3 +1,4 @@
+import TranscendentalSyntax.Terms.ResourceAlphabet
 import TranscendentalSyntax.Execution.ResourceSplitScalar
 import TranscendentalSyntax.Execution.ResourceSplitIntrinsic
 import TranscendentalSyntax.Execution.GroundFlatRank
