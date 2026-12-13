@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.ResourceSplitComposition
+import TranscendentalSyntax.Execution.ResourceSplitRank
 import TranscendentalSyntax.Terms.GroundMaxima
 
 /-!
