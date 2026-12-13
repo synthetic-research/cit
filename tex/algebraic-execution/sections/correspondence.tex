@@ -740,7 +740,8 @@ $\Igr_B(X)$ has an object exactly when the series of $\mu(X)_B$ is nonzero.
 \begin{proof}
 \emph{Membership.} Under closure every occurrence on $B$ is required, so an
 interaction is accepted when it is connected, solvable and links every
-occurrence on $B$. An interaction of degree $n$ has at most $n$ instances, so
+occurrence on $B$; the question depends only on $B$ and on the lists of $X$,
+which form the input. An interaction of degree $n$ has at most $n$ instances, so
 up to the numbering of its instances there are finitely many of degree $n$,
 and whether one is accepted is decided by unification \cite{Robinson1965}.
 Listing, for $n = 1, 2, \dots$, the interactions of degree $n$ over each of
@@ -758,8 +759,8 @@ $z^{\deg\Gamma} \res(\Gamma)$, and a finite sum of positive numbers is
 positive.
 \end{proof}
 
-So the general question is undecidable, and NP-hard already on a family on
-which it is decidable. All the undecidability lies in the quantifier over
+So the general question is undecidable, and NP-hard already on programmes
+for which it is decidable. All the undecidability lies in the quantifier over
 the degrees: each coefficient is computable, and no computable function of
 the programme bounds the degree of a smallest class, since with such a bound
 the finitely many interactions up to it would decide the question.
@@ -1076,14 +1077,14 @@ $\Gamma$ and a variant of the residual of $\Gamma^\tau$
 residuals are the ground instances of $\res(\Gamma)$.
 \end{proof}
 
-The comparison in~(2) is made class by class because sums can hide it: when
-$X$ has infinitely many indices of one degree, a coefficient of
-$\mu(X_B)^\gr$ can be infinite (Remark~\ref{rem:infinite}), and it then
-equals the corresponding coefficient of $\mu((X^\gr)_B)$, whatever the
-hidden parameters. With finitely many indices of each degree, the
-coefficients of $\mu(X_B)^\gr$ are finite, and a coefficient of the two sides
-agrees exactly when no class of positive weight with a hidden parameter
-contributes to it. On sets the two sides always agree, by~(3), which lifts
+The comparison in~(2) is made class by class, because a total can agree
+where a class does not: when $X$ has infinitely many indices of one degree,
+a coefficient of $\mu(X_B)^\gr$ can be infinite (Remark~\ref{rem:infinite}),
+and it then equals the corresponding coefficient of $\mu((X^\gr)_B)$,
+whatever the hidden parameters. With finitely many indices of each degree,
+the coefficients of $\mu(X_B)^\gr$ are finite, and a coefficient of the two
+sides agrees exactly when no class of positive weight with a hidden
+parameter contributes to it. On sets the two sides always agree, by~(3), which lifts
 every accepted interaction over $X^\gr$ to one over $X$: read on the sets of
 degrees and residuals, execution commutes with grounding.
 
