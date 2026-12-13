@@ -360,7 +360,7 @@ Domain & finite sets; pairwise disjoint rays, relaxed for invisible stars;
   no finiteness \\
 \addlinespace
 Law & the three ways agree (Church--Rosser), with the compositionality of
-  cut to follow & contextual staging, against contexts free of the symbols
+  cut to follow \cite[p.~13]{Girard2017TS1} & contextual staging, against contexts free of the symbols
   executed first, and the algebra of execution \\
 \addlinespace
 Counts & none: constellations and normal forms are sets & counts
@@ -469,26 +469,31 @@ analogies; we prove nothing about them.
   lose the clauses that served it, as \cond{in pieces} and
   \cond{finds partners} prevent here, and without independence a call can
   be served from two specialised sources, as \cond{separated} prevents.
-  Compositional semantics of logic programs under union
-  \cite{GaifmanShapiro1989,BossiGabbrielliLeviMeo1994} keep open programs or
-  sets of clauses as denotations; in Etalle and Gabbrielli's restatement, the
-  resultants whose remaining calls are all to open predicates
-  \cite[pp.~6--7]{EtalleGabbrielli1995}. Etalle and Gabbrielli's
+  In the semantics of logic programs of Bossi, Gabbrielli, Levi and Meo
+  \cite{BossiGabbrielliLeviMeo1994}, compositionality under union is
+  obtained ``by choosing a semantic domain based on clauses'', following an
+  idea of Gaifman and Shapiro \cite{GaifmanShapiro1989}, as Etalle and
+  Gabbrielli recount \cite[p.~6]{EtalleGabbrielli1995}; in their
+  restatement, the denotations are the resultants whose remaining calls are
+  all to open predicates \cite[pp.~6--7]{EtalleGabbrielli1995}. Etalle and
+  Gabbrielli's
   transformations of modules give the same answers as the original module in
   every union with a module that shares only open predicates
   \cite[Thm.~5.4]{EtalleGabbrielli1995}, the shape of contextual staging on
   sets (Corollary~\ref{cor:sets}(2)) and of Proposition~\ref{prop:H}. The
-  transformations never unfold a call to an open predicate, and their
-  examples show why: when the module does not define the predicate,
-  unfolding deletes the clause, and constraining the call by the module's
-  own answers is refuted by a module that defines the predicate otherwise
-  \cite[pp.~16--17]{EtalleGabbrielli1995}. The two examples are analogues of
-  drop-out and of instantiation, and the condition is an analogue of
-  Theorem~\ref{thm:C0}. The resultants semantics keeps an open call next to
+  transformations never unfold a call to an open predicate, their condition
+  (O1), and their first example shows why: when the module does not define
+  the predicate, unfolding deletes the clause. Their second example, for
+  constraint replacement, motivates their condition (O3): constraining the
+  call by the module's own answers is refuted by a module that defines the
+  predicate otherwise \cite[pp.~16--17]{EtalleGabbrielli1995}. The two
+  examples are analogues of drop-out and of instantiation, and the
+  condition (O1) is an analogue of Theorem~\ref{thm:C0}. The resultants semantics keeps an open call next to
   its resolutions \cite[Ex.~3.11]{EtalleGabbrielli1995}, and we found there
   no counterpart of Theorems~\ref{thm:C1prime} and~\ref{thm:C1star}.
 \item \emph{CSP.} The operator $P \setminus X$ makes the events of $X$
-  invisible without changing the transition system \cite[p.~78]{Roscoe1997},
+  invisible without changing the shape of the transition system
+  \cite[p.~78]{Roscoe1997},
   and its laws have the shape of contextual staging
   (Corollary~\ref{cor:laws}(3)) and of Theorem~\ref{thm:algebra}: it
   distributes over a parallel composition that does not synchronise on the
@@ -500,9 +505,10 @@ analogies; we prove nothing about them.
   is divergence, which it can introduce \cite[p.~83]{Roscoe1997}. Maximal
   observables are the closer analogue of structural maximality: a model that
   records, besides the traces, the traces on which a process can deadlock is
-  not a congruence for parallel composition with synchronisation, and
-  failures, which record what a process can still refuse, repair this
-  \cite[\S8.1, pp.~184--185]{Roscoe1997}. Structural maximality keeps only
+  not a congruence for parallel composition with synchronisation
+  \cite[\S8.1, pp.~184--185]{Roscoe1997}, and failures, which record what a
+  process can still refuse \cite[\S3.3, pp.~93--94]{Roscoe1997}, repair
+  this. Structural maximality keeps only
   maximal interactions, and the obligations of a residual programme keep the
   literals against which an unlinked literal is required, those of clauses
   that dropped out included. Unlike a refusal set, which depends on the
@@ -510,11 +516,12 @@ analogies; we prove nothing about them.
   decided relative to the obligations (Definition~\ref{def:completion}).
 \item \emph{Open systems.} For open Petri nets, the reachability semantics
   is only laxly compositional, because a token can cross the boundary back
-  and forth, while the operational semantics composes strictly
-  \cite{BaezMaster2020}.
+  and forth, while the operational semantics composes up to isomorphism
+  \cite[Section~6, pp.~23--24]{BaezMaster2020}.
 \item \emph{Linearity.} In interaction nets each port carries exactly one
-  wire, so distinct redexes are disjoint and reduction is strongly confluent
-  up to renaming \cite{deFalco2010}; linear designs in ludics are separated
+  wire, so distinct redexes are disjoint and, when each pair of symbols has
+  at most one rule, reduction is strongly confluent up to renaming
+  \cite[Cor.~5.4]{deFalco2010}; linear designs in ludics are separated
   by their orthogonals, and the separation fails without linearity
   \cite{BasaldellaTerui2010}. Linearity excludes competition, as do the
   located linear programmes of the library, in which each literal has at
@@ -526,9 +533,12 @@ analogies; we prove nothing about them.
   the outer moves, after the trace semantics of CSP
   \cite[p.~9]{AbramskyJagadeesanMalacaria}. Interaction sequences play the
   role of interactions, and that restriction the role of taking residuals.
-  Associativity rests on a zipping lemma, by which each play of a composite
-  has a unique interaction witness
-  \cite[Lemma~B.7, Prop.~B.8]{CastellanClairambault2024}. With symmetry,
+  Associativity rests on a zipping lemma
+  \cite[Lemma~B.7, Prop.~B.8]{CastellanClairambault2024}, and for
+  alternating strategies each play of a composite has a unique interaction
+  witness \cite[Lemma~B.4]{CastellanClairambault2024}; without alternation
+  the witness is not unique, and associativity still holds
+  \cite[Lemma~C.2, Prop.~C.3]{CastellanClairambault2024}. With symmetry,
   congruence relies on a condition on strategies, \emph{thin}, ``without
   which congruence fails'' \cite[p.~24:46]{CastellanClairambault2024}, as
   counts rely on rigidity here once the groups are forgotten
@@ -538,15 +548,15 @@ analogies; we prove nothing about them.
 % and 8.1), Baez--Master (sections 1 and 6), de Falco, Basaldella--Terui
 % and Abramsky--Jagadeesan--Malacaria in the relevant parts;
 % Lloyd--Shepherdson through Leuschel--Bruynooghe; Gaifman--Shapiro and
-% Bossi et al. through their abstracts only; GoI III at its Theorem 1
-% ("transitivity of cut") and Remark 4. The quotations above are from
-% Etalle--Gabbrielli (CWI report pp. 4-7 and 16-18), Roscoe pp. 77-83 and
-% 274 (pages of the revised edition), Castellan--Clairambault pp. 24:39,
-% 24:46 and 24:112, Seiller's habilitation pp. 185-188 and Girard's Wo
-% pp. 6-7. Not consulted: Abramsky--Jagadeesan's associativity proof, the
-% published version of Etalle--Gabbrielli. Wo is cited in its revision of
-% 24 November 2026; its version of 19 June 2024 has the same Section 2.1.3,
-% p. 7, except that it cites TS I as [1] where the revision has [3].
+% Bossi et al. through Etalle--Gabbrielli (CWI report p. 6); GoI III at its
+% Theorem 1 ("transitivity of cut") and Remark 4. The quotations above are
+% from Etalle--Gabbrielli (CWI report p. 6), Castellan--Clairambault
+% p. 24:46, Seiller's habilitation pp. 186-187 and Girard's Wo p. 7. Not
+% consulted: Abramsky--Jagadeesan's associativity proof, the published
+% version of Etalle--Gabbrielli. Wo is cited in its revision of 24 November
+% 2026; its version of 19 June 2024 differs in Section 2.1.3 by the wording
+% of p. 6, one formula on p. 7 and the reference numbers (TS I is [1] there
+% and [3] in the revision); the passages quoted are the same in both.
 
 \subsection{Programmes as groupoids}\label{sec:related-groupoids}
 
@@ -584,7 +594,7 @@ Section~\ref{sec:calculus} in Lean~4; we cite it at commit
 package in the same repository, whose declarations we cite with the prefix
 \texttt{Contraction}, depends on Mathlib and on the core. Its continuous
 integration builds both with every warning treated as an error, checks
-that every import is used, and runs an axiom audit, which checks that every
+that every project import is used, and runs an axiom audit, which checks that every
 declaration depends only on the axioms \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}, and fails on
 \texttt{sorry}. Its unifier, \lean{TotalExecutableUnifier.solve}, returns,

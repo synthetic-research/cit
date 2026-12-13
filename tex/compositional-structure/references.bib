@@ -76,9 +76,11 @@
   note   = {Preprint dated 19 June 2024, archived at
             \url{https://web.archive.org/web/20240622200427/https://girard.perso.math.cnrs.fr/wo.pdf};
             revised 24 November 2026,
-            \url{https://girard.perso.math.cnrs.fr/wo.pdf}, with the same
-            Section~2.1.3 on p.~7 except for reference numbers. The title's
-            first word is the katakana letter wo, transliterated here}
+            \url{https://girard.perso.math.cnrs.fr/wo.pdf}. The revision
+            rewords Section~2.1.3 on p.~6 and changes one formula and the
+            reference numbers on p.~7; the passages quoted here are the
+            same in both. The title's first word is the katakana letter
+            wo, transliterated here}
 }
 
 % ---------------------------------------------------------------------------
@@ -109,10 +111,12 @@
 
 @misc{Seiller2024HDR,
   author = {Seiller, Thomas},
-  title  = {Mathematical Informatics},
+  title  = {Mathematical Informatics: Outline of a mathematical theory of
+            computer science},
   year   = {2024},
   note   = {Habilitation thesis, Universit\'e Sorbonne Paris Nord, HAL
-            tel-04616661v1. Page numbers are the printed ones}
+            tel-04616661v1, revised as v3 on 20 May 2025. Page numbers are
+            the printed ones of v1}
 }
 
 @phdthesis{Maestracci2025,
@@ -197,21 +201,23 @@
              Bruynooghe (2002)}
 }
 
-% TODO: first names; the proceedings' full title (the survey records
-% "POPL 1989").
+% Initials and the proceedings' title from the reference list of Etalle and
+% Gabbrielli. TODO: first names.
 @inproceedings{GaifmanShapiro1989,
-  author    = {Gaifman and Shapiro},
+  author    = {Gaifman, H. and Shapiro, E.},
   title     = {Fully abstract compositional semantics for logic programs},
-  booktitle = {POPL 1989},
+  booktitle = {Proc. Sixteenth Annual ACM Symp. on Principles of Programming
+               Languages},
   pages     = {134--142},
   year      = {1989},
   doi       = {10.1145/75277.75289},
   note      = {Abstract only consulted}
 }
 
-% TODO: first names (not recorded in the survey).
+% Initials from the reference list of Etalle and Gabbrielli. TODO: first
+% names.
 @article{BossiGabbrielliLeviMeo1994,
-  author  = {Bossi and Gabbrielli and Levi and Meo},
+  author  = {Bossi, A. and Gabbrielli, M. and Levi, G. and Meo, M. C.},
   title   = {A compositional semantics for logic programs},
   journal = {Theoretical Computer Science},
   volume  = {122},
@@ -242,8 +248,6 @@
             page numbers are the revised edition's printed ones}
 }
 
-% TODO: volume, number and pages (registry data is not admitted by this
-% file's rule).
 @incollection{BaezDolan2001,
   author    = {Baez, John C. and Dolan, James},
   title     = {From finite sets to {Feynman} diagrams},
@@ -298,12 +302,18 @@
   note      = {\url{https://girard.perso.math.cnrs.fr/GOI3.pdf}}
 }
 
-% TODO: journal and year (the arXiv metadata gives a journal reference,
-% but registry data is not admitted by this file's rule).
-@misc{AbramskyJagadeesanMalacaria,
-  author = {Abramsky, Samson and Jagadeesan, Radha and Malacaria, Pasquale},
-  title  = {Full abstraction for {PCF}},
-  note   = {arXiv:1311.6125v2, 20 January 2014}
+% Journal data from the reference list of Castellan and Clairambault.
+@article{AbramskyJagadeesanMalacaria,
+  author  = {Abramsky, Samson and Jagadeesan, Radha and Malacaria, Pasquale},
+  title   = {Full abstraction for {PCF}},
+  journal = {Information and Computation},
+  volume  = {163},
+  number  = {2},
+  pages   = {409--470},
+  year    = {2000},
+  doi     = {10.1006/inco.2000.2930},
+  note    = {arXiv:1311.6125v2, 20 January 2014, whose page numbers are
+             cited}
 }
 
 @article{CastellanClairambault2024,
@@ -407,8 +417,20 @@
 }
 
 % ---------------------------------------------------------------------------
-% Terms (cited for the normal forms of obligations)
+% Terms (cited for unification and for the normal forms of obligations)
 % ---------------------------------------------------------------------------
+
+% From the DOI registry record, which this file otherwise does not admit.
+@article{Robinson1965,
+  author  = {Robinson, J. A.},
+  title   = {A machine-oriented logic based on the resolution principle},
+  journal = {Journal of the ACM},
+  volume  = {12},
+  number  = {1},
+  pages   = {23--41},
+  year    = {1965},
+  doi     = {10.1145/321250.321253}
+}
 
 % Authors, title, editors, volume, series, pages, publisher and year from the
 % first page of an open author copy of the chapter, which gives "CCL'99, LNCS
@@ -453,5 +475,5 @@
   year   = {2026},
   note   = {Lean~4 library,
             \url{https://github.com/synthetic-research/transcendental-syntax};
-            the declarations cited are at commit b95839e9 of its main branch}
+            the declarations cited are at commit 8438f77d of its main branch}
 }

@@ -82,7 +82,7 @@ factors as $\tau = \sigma \circ \theta$ for some substitution $\sigma$.
 \end{definition}
 
 Every solvable finite set of equations has a principal unifier, computed by
-Robinson's algorithm; the library uses a unifier proved total and principal
+Robinson's algorithm \cite{Robinson1965}; the library uses a unifier proved total and principal
 in Lean \cite{TSRepo}. A principal unifier is unique up to a renaming of what
 it produces.
 
@@ -479,8 +479,8 @@ with labels and obligations.
 
 \begin{fact}[Structural maximality is maximality]\label{fact:maximality}
 ES2022 orders diagrams by extension: ``$\delta \sqsubseteq \delta'$ if there
-exists an isomorphism $\phi$ from a graph $H \subseteq G_{\delta'}$ to
-$G_\delta$ such that $\delta = \delta' \circ \phi$. A maximal $A$-diagram
+exists an isomorphism $\varphi$ from a graph $H \subseteq G_{\delta'}$ to
+$G_\delta$ such that $\delta = \delta' \circ \varphi$. A maximal $A$-diagram
 w.r.t.\ $\sqsubseteq$ is called saturated'' \cite[Def.~2.19,
 p.~13]{EngSeiller2022}. For a plain programme $P$ and an interaction
 $\delta$ over $P$, admissible on $A$,
