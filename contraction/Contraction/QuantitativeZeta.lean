@@ -2340,12 +2340,12 @@ theorem contextual_aggregate_support
   | inl s =>
     simp only [Sum.elim_inl]
     unfold aggregate
-    have hfilter : Finset.univ.filter (fun i => e i = s) =
-        Finset.univ.filter (fun i => representative (pack (P i)) = s.val) := by
-      ext i
+    apply Finset.sum_congr
+    · ext i
       simp only [Finset.mem_filter,Finset.mem_univ,true_and]
       exact ⟨fun h => congrArg Subtype.val h,fun h => Subtype.ext h⟩
-    exact congrArg (fun F : Finset I => ∑ i ∈ F, w i) hfilter
+    · intro i _
+      rfl
 
 /-- Extend the aggregated family to any larger finite packed support,
 with zero coefficients at the extra indices. -/
