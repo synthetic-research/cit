@@ -63,12 +63,14 @@ theorem marker_instance_shape [DecidableEq Symbol] (hne : a ≠ b)
           · exact hno l.2 he.2 (Interaction.mem_endpoints.mpr ⟨l,hl,Or.inr rfl⟩)
         have hr : δ.Reaches k n := (ha.admissible.connected k hk).symm.trans
           (ha.admissible.connected n ((List.getElem?_eq_some_iff.mp hn).1))
-        have he : n = k := by
-          induction hr with
+        have hreach : ∀ j, δ.Reaches k j → j = k := by
+          intro j hreach
+          induction hreach with
           | refl => rfl
           | tail _ hj ih =>
             rw [ih] at hj
             exact False.elim (hAdj _ hj)
+        have he := hreach n hr
         rw [he,hidx] at hn
         cases hn
       | some uv =>
