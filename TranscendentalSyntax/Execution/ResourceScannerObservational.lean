@@ -170,6 +170,45 @@ theorem actual_open_word {D d : Nat} {δ : Interaction (Source D)} {x : Nat → 
   rw [hw] at hrun
   exact ⟨hw,hrun⟩
 
+/-- Joint ground endpoint solutions are exactly ground instances of
+the principal endpoints. Unused variables in the factor substitution
+may be grounded afterwards without changing either ground endpoint. -/
+theorem principal_ground_pairs (eqs : List (Equation Sym)) (u v : T)
+    (μ : Nat → T) (hm : Principal eqs μ) (s t : T) :
+    (∃ ρ : Nat → T, Solves eqs ρ ∧ u.subst ρ = s ∧ v.subst ρ = t ∧
+        holes s = 0 ∧ holes t = 0) ↔
+    (∃ θ : Nat → T, GroundSub θ ∧ (u.subst μ).subst θ = s ∧
+        (v.subst μ).subst θ = t) := by
+  constructor
+  · rintro ⟨ρ,hρ,hu,hv,hs,ht⟩
+    obtain ⟨θ,hθ⟩ := hm.2 ρ hρ
+    have he := (FactorsThrough.subst_eq hθ u).symm.trans hu
+    have he' := (FactorsThrough.subst_eq hθ v).symm.trans hv
+    let τ : Nat → T := fun z => (θ z).subst fun _ => .symbol .stop
+    refine ⟨τ,fun z => ground_all (θ z),?_,?_⟩
+    · rw [show (u.subst μ).subst τ =
+          ((u.subst μ).subst θ).subst (fun _ => .symbol .stop) from
+          (Term.subst_comp θ _ _).symm,he,holes_zero_subst s _ hs]
+    · rw [show (v.subst μ).subst τ =
+          ((v.subst μ).subst θ).subst (fun _ => .symbol .stop) from
+          (Term.subst_comp θ _ _).symm,he',holes_zero_subst t _ ht]
+  · rintro ⟨θ,hθ,hu,hv⟩
+    let ρ : Nat → T := fun z => (μ z).subst θ
+    have hg (w : T) : holes (w.subst θ) = 0 := by
+      induction w with
+      | var z => exact hθ z
+      | symbol _ => rfl
+      | pair a b ih₁ ih₂ => simp only [Term.subst_pair,holes,ih₁,ih₂,Nat.zero_add]
+    refine ⟨ρ,?_,?_,?_,by rw [← hu]; exact hg _,by rw [← hv]; exact hg _⟩
+    · intro e he
+      have h := hm.1 e he
+      change e.1.subst μ = e.2.subst μ at h
+      change e.1.subst ρ = e.2.subst ρ
+      rw [show e.1.subst ρ = (e.1.subst μ).subst θ from (Term.subst_comp μ θ _).symm,
+        show e.2.subst ρ = (e.2.subst μ).subst θ from (Term.subst_comp μ θ _).symm,h]
+    · exact (Term.subst_comp μ θ u).symm.trans hu
+    · exact (Term.subst_comp μ θ v).symm.trans hv
+
 /-- Ground endpoint pairs of actual accepted open interactions, using
 all joint solutions (equivalently instances of principal endpoints). -/
 def ActualGroundPairs (D : Nat) (s t : T) : Prop :=
@@ -204,6 +243,25 @@ theorem actual_representation_lower_bound (D : Nat) (L : List (Flow Sym))
     (he : ∀ s t, GroundPairs L s t ↔ ActualGroundPairs D s t) :
     ∃ f ∈ L, 2^D ≤ holes f.left :=
   finite_representation_lower_bound D L (fun s t => (he s t).trans (actual_ground_exact D s t))
+
+/-- A formulation directly in terms of the existing principal
+resolvent, for an actual accepted open interaction and its order. -/
+theorem actual_open_principal_ground {D d : Nat} {δ : Interaction (Source D)} {x : Nat → Nat}
+    (ho : Order δ d x) (ha : δ.Accepted (programme Subtype.val) selected .closed)
+    (hc : ¬ Edge δ (x d) (x 0)) (s t : T)
+    (h : ∃ ρ : Nat → T, Solves (δ.equations (programme Subtype.val)) ρ ∧
+      (leftArg Subtype.val δ (x 0)).subst ρ = s ∧
+      (rightArg Subtype.val δ (x d)).subst ρ = t ∧ holes s = 0 ∧ holes t = 0) :
+    ∃ a b : Literal Sym, a.sign = .neg ∧ b.sign = .pos ∧
+      (δ.resolvent (programme Subtype.val)).Perm [.literal a,.literal b] ∧
+      ∃ θ : Nat → T, GroundSub θ ∧ a.arg.subst θ = s ∧ b.arg.subst θ = t := by
+  obtain ⟨μ,hμ⟩ := Interaction.solvable_iff_unifier.mp ha.solvable
+  have hm := Interaction.unifier_principal hμ
+  obtain ⟨θ,hθ,hs,ht⟩ := (principal_ground_pairs _ _ _ μ hm s t).mp h
+  obtain ⟨a,b,han,hbp,harg,hbr,hperm⟩ := open_resolventWith_perm ho ha.admissible hc μ
+  refine ⟨a,b,han,hbp,?_,θ,hθ,by rw [harg]; exact hs,by rw [hbr]; exact ht⟩
+  rw [Interaction.resolvent,hμ,Option.getD_some]
+  exact hperm
 
 end ResourceScanner
 end TranscendentalSyntax
