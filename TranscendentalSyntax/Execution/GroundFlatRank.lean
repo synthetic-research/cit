@@ -17,7 +17,7 @@ universe v
 variable {Symbol : Type v}
 
 def FlatIndex (L : List (GroundProbe.Pair Symbol)) (scalar : Prop) :=
-  {p : GroundProbe.Pair Symbol // p ∈ L} ⊕ {u : Unit // scalar}
+  {p : GroundProbe.Pair Symbol // p ∈ L} ⊕ {_u : Unit // scalar}
 
 def flat (L : List (GroundProbe.Pair Symbol)) (scalar : Prop) :
     FlatIndex L scalar → Option (GroundProbe.Pair Symbol)
@@ -65,7 +65,7 @@ theorem flat_canonical (fresh : FreshSupply Symbol) (c a b : Symbol)
     GroundEquivalent (GroundProbe.family a b (flat L scalar))
       (GroundProbe.family a b (flat K scalar')) ↔
       (scalar ↔ scalar') ∧ PairSameVariants (pairMaxima L) (pairMaxima K) := by
-  rw [flat_equivalent,pair_equivalent_iff_maxima fresh]
+  rw [flat_equivalent c a b L K scalar scalar',pair_equivalent_iff_maxima fresh]
 
 /-- The canonical family itself is a permitted presentation whenever
 the original family satisfies a pointwise restriction. It minimizes
