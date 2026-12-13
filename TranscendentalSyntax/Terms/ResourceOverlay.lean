@@ -124,6 +124,7 @@ theorem holes_le_bound {a b c : Term Symbol} (h : Overlay a b c) :
   split
   next hzero =>
     rw [hz hzero]
+    exact Nat.le_refl 0
   next _ =>
     rcases hb with hm | hn | hs
     · exact Nat.le_trans hm (Nat.le_trans (Nat.le_max_left _ _) (Nat.le_max_left _ _))
