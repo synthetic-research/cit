@@ -127,6 +127,48 @@ theorem split_open_run {D d : Nat} {δ : Interaction (SplitSource D)} {x : Nat �
     exact hm j (by omega)
   exact portRun_run _ _ _ _ _ ((public_relation D _ _).mp ⟨_,hw,hr⟩)
 
+/-- Read the exact split word of every actual accepted open interaction. -/
+theorem split_open_word_exact {D d : Nat} {δ : Interaction (SplitSource D)} {x : Nat → Nat}
+    (ho : Order δ d x) (ha : δ.Accepted (programme Subtype.val) selected .closed)
+    (hc : ¬ Edge δ (x d) (x 0)) (ρ : Nat → T)
+    (hs : Solves (δ.equations (programme Subtype.val)) ρ) :
+    wordFrom (fun j => flowAt Subtype.val δ (entry D) (x j)) 0 d =
+      expand (publicWord D) := by
+  let fallback := entry D
+  let f := fun j => flowAt Subtype.val δ fallback (x j)
+  have hm : ∀ j ≤ d, f j ∈ combined D := by
+    intro j hj
+    change flowAt Subtype.val δ fallback (x j) ∈ combined D
+    rw [flowAt_eq fallback (ho.1.1 j hj)]
+    exact (δ.instances[x j]'(ho.1.1 j hj)).property
+  have h₀ := ho.1.1 0 (Nat.zero_le _)
+  have hd := ho.1.1 d (Nat.le_refl _)
+  have hneg := (path_unlinked ho ha.admissible hc (neg (x 0))).mpr (Or.inl rfl)
+  have hpos := (path_unlinked ho ha.admissible hc (pos (x d))).mpr (Or.inr rfl)
+  have hn := unlinked_unselected ha hneg
+    (Interaction.literal_eq_some.mpr (neg_item (F := Subtype.val) (List.getElem?_eq_getElem h₀)))
+  have hp := unlinked_unselected ha hpos
+    (Interaction.literal_eq_some.mpr (pos_item (F := Subtype.val) (List.getElem?_eq_getElem hd)))
+  have hin : (f 0).input = .a := by
+    apply (combined_ports D _ (hm 0 (Nat.zero_le _))).1.resolve_right
+    change ¬ selected (flowAt Subtype.val δ fallback (x 0)).input
+    rw [flowAt_eq fallback h₀]
+    exact hn
+  have hout : (f d).output = .b := by
+    apply (combined_ports D _ (hm d (Nat.le_refl _))).2.resolve_right
+    change ¬ selected (flowAt Subtype.val δ fallback (x d)).output
+    rw [flowAt_eq fallback hd]
+    exact hp
+  have hr : PortRun (wordFrom f 0 d) (f 0).input ((leftArg Subtype.val δ (x 0)).subst ρ)
+      (f d).output ((rightArg Subtype.val δ (x d)).subst ρ) :=
+    ordered_port_run fallback ho ha.admissible hc ρ hs
+  rw [hin,hout] at hr
+  have hw : ∀ g ∈ wordFrom f 0 d, g ∈ combined D := by
+    intro g hg
+    obtain ⟨j,_,hj,rfl⟩ := wordFrom_mem f 0 d g hg
+    exact hm j (by omega)
+  exact split_public_word_unique D _ _ _ hw hr
+
 end Split
 end ResourceScanner
 end TranscendentalSyntax
