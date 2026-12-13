@@ -1,5 +1,6 @@
 import TranscendentalSyntax.Execution.GroundPairBasis
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Quot
 
 /-!
 # Finite weighted symbolic reconstruction
@@ -124,6 +125,164 @@ theorem fresh_pair_instance_iff (e : Nat → Symbol)
   rw [← pack_instance, ← pack_instance]
   change Instance (encode e (pack p)) (pack q) ↔ Instance (pack p) (pack q)
   exact encode_instance_iff e he _ _ hp hq
+
+
+/-! ## Canonical aggregation of finite indexed families -/
+
+/-- The equivalence used here is mutual substitution instantiation,
+not equality of variable names. -/
+def variantSetoid (Symbol : Type v) : Setoid (Term Symbol) where
+  r := Variant
+  iseqv := ⟨fun s => ⟨Instance.refl s,Instance.refl s⟩,
+    fun h => ⟨h.2,h.1⟩,
+    fun h k => ⟨h.1.trans k.1,k.2.trans h.2⟩⟩
+
+/-- A choice of representative is useful for finite sums only.
+It is noncomputable and imposes no canonical variable naming. -/
+noncomputable def representative (s : Term Symbol) : Term Symbol :=
+  (Quotient.mk (variantSetoid Symbol) s).out
+
+theorem representative_variant (s : Term Symbol) : Variant (representative s) s :=
+  Quotient.exact (Quotient.out_eq (Quotient.mk (variantSetoid Symbol) s))
+
+theorem representative_eq_iff (s t : Term Symbol) :
+    representative s = representative t ↔ Variant s t := by
+  constructor
+  · intro h
+    have hs := representative_variant s
+    have ht := representative_variant t
+    rw [h] at hs
+    exact ⟨hs.2.trans ht.1,ht.2.trans hs.1⟩
+  · intro h
+    have he : Quotient.mk (variantSetoid Symbol) s =
+        Quotient.mk (variantSetoid Symbol) t := Quotient.sound h
+    exact congrArg Quotient.out he
+
+theorem representative_idem (s : Term Symbol) :
+    representative (representative s) = representative s :=
+  (representative_eq_iff _ _).mpr (representative_variant s)
+
+section Indexed
+universe u
+variable {I J : Type u} [Fintype I] [Fintype J]
+
+/-- Each source index is counted once even when two indices name
+the same pattern or variants of that pattern. -/
+noncomputable def indexedZeta (P : I → Term Symbol) (a : I → M)
+    (s : Term Symbol) : M := by
+  classical
+  exact ∑ i ∈ Finset.univ.filter (fun i => Instance s (P i)), a i
+
+noncomputable def classWeight (P : I → Term Symbol) (a : I → M)
+    (s : Term Symbol) : M := by
+  classical
+  exact ∑ i ∈ Finset.univ.filter (fun i => Variant (P i) s), a i
+
+noncomputable def aggregate (P : I → Term Symbol) (a : I → M)
+    (s : Term Symbol) : M := by
+  classical
+  exact ∑ i ∈ Finset.univ.filter (fun i => representative (P i) = s), a i
+
+theorem aggregate_classWeight (P : I → Term Symbol) (a : I → M)
+    (s : Term Symbol) : aggregate P a (representative s) = classWeight P a s := by
+  classical
+  unfold aggregate classWeight
+  congr 1
+  ext i
+  simp only [Finset.mem_filter, representative_eq_iff]
+
+theorem zeta_aggregate (P : I → Term Symbol) (a : I → M)
+    (T : Finset (Term Symbol)) (hT : ∀ i, representative (P i) ∈ T)
+    (s : Term Symbol) : zeta T (aggregate P a) s = indexedZeta P a s := by
+  classical
+  unfold zeta aggregate indexedZeta
+  rw [Finset.sum_fiberwise_eq_sum_filter]
+  congr 1
+  ext i
+  simp only [Finset.mem_filter,Finset.mem_univ,true_and]
+  exact ⟨fun h => h.2.trans (representative_variant (P i)).1,
+    fun h => ⟨hT i,h.trans (representative_variant (P i)).2⟩⟩
+
+theorem aggregate_eq_zero_of_absent (P : I → Term Symbol) (a : I → M)
+    (T : Finset (Term Symbol)) (hT : ∀ i, representative (P i) ∈ T)
+    (s : Term Symbol) (hs : s ∉ T) : aggregate P a s = 0 := by
+  classical
+  unfold aggregate
+  apply Finset.sum_eq_zero
+  intro i hi
+  exact False.elim (hs ((Finset.mem_filter.mp hi).2 ▸ hT i))
+
+/-- Two arbitrary finite indexed programmes have the same ground
+weight function only if every mutual-instantiation class has the
+same total coefficient. No matching of source indices is assumed. -/
+theorem indexed_ground_injective (fresh : FreshSupply Symbol)
+    (P : I → Term Symbol) (Q : J → Term Symbol) (a : I → M) (b : J → M)
+    (h : ∀ x, GroundTerm x → indexedZeta P a x = indexedZeta Q b x) :
+    ∀ s, classWeight P a s = classWeight Q b s := by
+  classical
+  let T := (Finset.univ.image (fun i => representative (P i))) ∪
+    (Finset.univ.image (fun j => representative (Q j)))
+  have hP : ∀ i, representative (P i) ∈ T := by
+    intro i
+    exact Finset.mem_union.mpr (Or.inl (Finset.mem_image.mpr ⟨i,Finset.mem_univ _,rfl⟩))
+  have hQ : ∀ j, representative (Q j) ∈ T := by
+    intro j
+    exact Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr ⟨j,Finset.mem_univ _,rfl⟩))
+  have hfix : ∀ s ∈ T, representative s = s := by
+    intro s hs
+    rcases Finset.mem_union.mp hs with hs | hs
+    · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hs
+      exact representative_idem _
+    · obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp hs
+      exact representative_idem _
+  have hsep : ∀ s ∈ T, ∀ t ∈ T, Variant s t → s = t := by
+    intro s hs t ht hv
+    rw [← hfix s hs,← hfix t ht]
+    exact (representative_eq_iff _ _).mpr hv
+  have he : ∀ s ∈ T, aggregate P a s = aggregate Q b s := by
+    apply ground_zeta_injective fresh T _ _ hsep
+    intro x hx
+    rw [zeta_aggregate P a T hP,zeta_aggregate Q b T hQ]
+    exact h x hx
+  intro s
+  rw [← aggregate_classWeight,← aggregate_classWeight]
+  by_cases hs : representative s ∈ T
+  · exact he _ hs
+  · rw [aggregate_eq_zero_of_absent P a T hP _ hs,
+      aggregate_eq_zero_of_absent Q b T hQ _ hs]
+
+/-- The converse needs no fresh supply: variant classes have the
+same matching predicates and their aggregated coefficients suffice. -/
+theorem indexed_ground_of_classWeight
+    (P : I → Term Symbol) (Q : J → Term Symbol) (a : I → M) (b : J → M)
+    (h : ∀ s, classWeight P a s = classWeight Q b s) :
+    ∀ s, indexedZeta P a s = indexedZeta Q b s := by
+  classical
+  let T := (Finset.univ.image (fun i => representative (P i))) ∪
+    (Finset.univ.image (fun j => representative (Q j)))
+  have hP : ∀ i, representative (P i) ∈ T := by
+    intro i
+    exact Finset.mem_union.mpr (Or.inl (Finset.mem_image.mpr ⟨i,Finset.mem_univ _,rfl⟩))
+  have hQ : ∀ j, representative (Q j) ∈ T := by
+    intro j
+    exact Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr ⟨j,Finset.mem_univ _,rfl⟩))
+  have hfix : ∀ s ∈ T, representative s = s := by
+    intro s hs
+    rcases Finset.mem_union.mp hs with hs | hs
+    · obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hs
+      exact representative_idem _
+    · obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp hs
+      exact representative_idem _
+  intro s
+  rw [← zeta_aggregate P a T hP,← zeta_aggregate Q b T hQ]
+  unfold zeta
+  apply Finset.sum_congr rfl
+  intro t ht
+  have htT := (Finset.mem_filter.mp ht).1
+  rw [← hfix t htT,aggregate_classWeight,aggregate_classWeight]
+  exact h t
+
+end Indexed
 
 end QuantitativeZeta
 end Contraction
