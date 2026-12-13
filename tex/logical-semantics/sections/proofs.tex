@@ -520,16 +520,19 @@ Let $p_i$ be a point of each leaf $i$ of a set $K$, and $C$ a
 configuration without literals at these leaves. Executing them in $\sum_{i \in
 K} p_i + \tau_K \, C$ gives $C$: since each $p_i$ has one literal, the
 only connected complete interaction joins one instance of every $p_i$ to one
-of $\tau_K \, C$, and its equations are solvable, separately for each $i$,
-without variables of $C$. We call this~$(*)$. With $C = [\,]$, it gives~(3)
-from~(2), by executing the leaves of $K$ last (Lemma~\ref{lem:at-one}(2)).
+of $\tau_K \, C$, with no automorphism but the identity
+(Lemma~\ref{lem:free-action}), and its equations are solvable, separately for
+each $i$, without variables of $C$. We call this~$(*)$. With $C = [\,]$, it
+gives~(3) from~(2), by executing the leaves of $K$ last
+(Lemma~\ref{lem:at-one}(2)).
 
 We prove (1) and~(2) by induction on $F$. For a leaf they are clear.
 
 Let $F = G \parr H$. Its block tests are those of $G$ and those of $H$, so
-(1) holds for $F$ when it does for $G$ and $H$. For~(2), let $K$ be a block
-of $G$, say. Executing the leaves of $H$ first, in $S$ and the block tests of
-$H$, gives a point of $G$, by~(1) for $H$; then (2) for $G$ applies.
+(1) holds for $F$ when it does for $G$ and $H$ (Definition~\ref{def:slack}).
+For~(2), let $K$ be a block of $G$, say. Executing the leaves of $H$ first,
+in $S$ and the block tests of $H$, gives a point of $G$, by~(1) for $H$; then
+(2) for $G$ applies.
 
 Let $F = G \otimes H$, with the root blocks $K_G$ of $G$ and $K_H$ of $H$;
 the root block of $F$ has the test $\tau_{K_G} \tau_{K_H}$. Let $u$ be a
@@ -540,7 +543,8 @@ p_i + \tau_{K_G} \tau_{K_H}$, and by~$(*)$ executing those of $K_G$ then
 leaves $\tau_{K_H}$. So executing the leaves of $G$ in $u + \sum_K \tau_K$
 leaves the sum of the block tests of $H$, a test of $H$ by~(1). The same
 holds with $G$ and $H$ exchanged, so (1) holds for $F$. For~(2), $S = u + v$
-with a point $u$ of $G$ and a point $v$ of $H$. If $K$ is the root block of
+with a point $u$ of $G$ and a point $v$ of $H$ (Definition~\ref{def:slack}).
+If $K$ is the root block of
 $F$, (2) for $G$ and for $H$ give the two parts of the sum
 (Lemma~\ref{lem:at-one}(3)). Otherwise $K$ is a block of $G$, say. Executing
 the leaves of $H$ first turns $v$, the block tests of $H$ other than
@@ -552,8 +556,9 @@ $\tau_{K_H}$, and $\tau_{K_G} \tau_{K_H}$ into $\tau_{K_G}$, as above; then
 By Danos and Regnier's theorem, a proof net comes from a proof of $F$, which
 a $*$-autonomous category
 interprets by a point of $F$ in every interpretation of the atoms. The
-forgetful functor preserves the structure, so this point is the
-interpretation of the proof in $\Prog$, which is the series of the net, the
+forgetful functor preserves the structure (Fact~\ref{fact:slack}), so this
+point is the interpretation of the proof in $\Prog$, which is the series of
+the net, the
 wires of its axioms. Indeed, by induction on a cut-free proof: an axiom is
 interpreted by the unit of a duality, the wires of an identity
 (Theorem~\ref{thm:prog}); the tensor of two morphisms is their sum; the
@@ -566,8 +571,8 @@ interpretation, a switching and tests $\tau_i$, we consider the accepted
 interactions of $S + \sum_K \tau_K$ on the symbols of all leaves. Their
 links join instances of clauses of $S$ to instances of block tests, since
 the signs of the two at a leaf are opposite. By
-Lemma~\ref{lem:block-tests}(3) there is an accepted interaction, and every
-accepted interaction has the residual $[\,]$.
+Lemma~\ref{lem:block-tests}(3) and Lemma~\ref{lem:at-one}(1) there is an
+accepted interaction, and every accepted interaction has the residual $[\,]$.
 
 (a) \emph{An accepted interaction $\Gamma$ is a tree, with one instance of
 each block test.} Remove the instances of $\tau_K$, for a block $K$. Each
@@ -607,8 +612,9 @@ leaves is $J$, for each $J$ in the partition. Then $W_J = 1$, and in every
 unary interpretation, any choice of one clause for each $J$, with the block
 tests, is an accepted interaction.} By (a) and~(b) an accepted interaction
 is such a choice, with its links determined, and it has no automorphism but
-the identity. In the free interpretation all choices are accepted: a
-choice links every literal, and each of its equations binds a variable of
+the identity (Lemma~\ref{lem:free-action}). In the free interpretation all
+choices are accepted: a choice links every literal, and each of its
+equations binds a variable of
 a block test that occurs once, so it is complete and solvable; and it is
 connected, since its graph, with a vertex for each $J$ and each block and
 an edge for each leaf, is the same for every choice, and is the graph of an
@@ -670,11 +676,13 @@ b_0^+(y)]$ must leave $[\sy b_1^-(y)]$, and conversely. Let
 &N := [\sy b_0^-(y), \sy a^+(c_0)] + [\sy b_1^-(y), \sy a^+(c_1)].
 \end{leftdisplay}
 Then $A$ is a slack type, and $M \colon A \to B$ and $N \colon B \to A$ are
-maps. Interpret every atom of $F$ by $A$. Composing the point $S$ with a
-copy of $M$ at each leaf $X$ and a copy of the dual map $N^\perp \colon
+maps (Definition~\ref{def:slack}). Interpret every atom of $F$ by $A$.
+Composing the point $S$ with a copy of $M$ at each leaf $X$ and a copy of the
+dual map $N^\perp \colon
 A^\perp \to B^\perp$ at each leaf $X^\perp$ gives a point $S'$ of $F'$ in
-the free interpretation, because $\otimes$ and $\parr$ are functors. Here
-$N^\perp$ is the series $N$ itself: a morphism $B \to A$ and a morphism
+the free interpretation, because $\otimes$ and $\parr$ are functors
+(Fact~\ref{fact:slack}). Here $N^\perp$ is the series $N$ itself: a morphism
+$B \to A$ and a morphism
 $A^\perp \to B^\perp$ lie on the same interface, and the two conditions
 for a map are the same. Each wire of a clause of $S$
 can be linked to the clauses with $c_0$ at both of its ends, or to those
@@ -732,10 +740,11 @@ a selected point. This is a consequence of the chosen points and tests
 and their tensor and par operations, not a restriction on the focus:
 it holds even when the focus contains $2 \cdot [\,]$.
 Other models that characterise the proofs by uniformity are Loader's
-totality spaces \cite{Loader1994} and Chu spaces
-\cite{DevarajanHughesPrattPlotkin1999}; Girard claims the case of the
-identity \cite[annex~A.1]{Girard2022TS4}. For realisability over nets,
-Ragot, Seiller and Tortora de Falco state it for every sequent and the
+totality spaces, for multiplicative linear logic with the mix rule
+\cite[Thm.~10]{Loader1994}, and Chu spaces, for multiplicative linear
+logic without it \cite{DevarajanHughesPrattPlotkin1999}; Girard claims the
+case of the identity \cite[annex~A.1]{Girard2022TS4}. For realisability over
+nets, Ragot, Seiller and Tortora de Falco state it for every sequent and the
 cut-free nets made of the syntactic forest of the sequent and of daimon
 links with two outputs at its leaves \cite[Thm.~88 and
 Rem.~68]{RagotSeillerTortoraDeFalco2025}; these nets pair the leaves, but
@@ -881,7 +890,8 @@ a^+(c_0)] + [\sy a^+(c_1)]$ in $[\,]$, and $r$ in $w_{c_i} [\,]$; so
 $w_{c_0} = w_{c_1} = 1$. For the fourth, the test $[\sy a^-(y), \sy
 a^-(y)]$ meets each $[\sy a^+(c_i)]$ in $[\,]$: in the only class, one
 instance of the test is linked to two instances of $[\sy a^+(c_i)]$, with
-the equations $y \eqd c_i$. It meets $r$ in $(w_{c_0}^2 + w_{c_1}^2) \,
+the equations $y \eqd c_i$ and no automorphism but the identity
+(Lemma~\ref{lem:free-action}). It meets $r$ in $(w_{c_0}^2 + w_{c_1}^2) \,
 [\,]$, since an instance of the test linked to $[\sy a^+(c_0)]$ and to $[\sy
 a^+(c_1)]$ is not solvable. So $w_{c_0}^2 + w_{c_1}^2 = 1 = (w_{c_0} +
 w_{c_1})^2$, one of the two weights is $0$, and $r$ is one of the two
@@ -897,8 +907,9 @@ Suppose that a clause $C$ of $r$ has a closed instance $[\sy a^+(s), \sy
 a^+(s')]$ other than $b$, and let $G := \{s, s'\}$. An instance of $C$ whose
 two literals are linked to instances of $[\sy a^-(s)]$ and $[\sy a^-(s')]$
 is a connected, complete and solvable interaction, with the residual $[\,]$,
-the weight $r(C)$ and no automorphism but the identity. So the test meets
-$r$ in a scalar whose coefficient of $[\,]$ is at least $1 + r(C) > 1$,
+the weight $r(C)$ and no automorphism but the identity
+(Lemma~\ref{lem:free-action}). So the test meets $r$ in a scalar whose
+coefficient of $[\,]$ is at least $1 + r(C) > 1$,
 which is impossible. Hence $b$ is the only closed instance of a clause of
 $r$, which therefore has no variable and is $b$; and $r = b$.
 
@@ -963,8 +974,9 @@ biorthogonal of these sums. The fourth is used only in~(2), for $F = G
 \mathbin{\hat{\otimes}} H$, whose points lie in $(U + V)^{\circ\circ}$, where
 $U$ and $V$ are the points of $G$ and of $H$. Fix a block $K$ of $F$, and
 let $\tau$ be the sum of the other block tests. By
-Lemma~\ref{lem:at-one}(2) and the identity law, executing the leaves outside
-$K$ in $S + \tau$ is, up to relabelling, the composite $h \circ S$ with the
+Lemma~\ref{lem:at-one}(2) and the identity law (Theorem~\ref{thm:prog}),
+executing the leaves outside $K$ in $S + \tau$ is, up to relabelling, the
+composite $h \circ S$ with the
 morphism $h := \tau + \mathrm{id}_{R_K}$. The proof of
 Lemma~\ref{lem:block-tests} shows that $h$ sends $U + V$ into $\Sigma_K$,
 using~(2) for all points of $G$ and of $H$, which the induction provides.

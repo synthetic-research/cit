@@ -76,9 +76,8 @@ Assume that $P + T$ satisfies \textup{(H)} on $A$.
 \item If every class has cycle rank at most $1$, then $\mval(x) = U(x) +
   C(x)$, where $U$ and $C$ are the sums of $w(\Gamma) z^{|V_\Gamma|} /
   |\Aut\Gamma|$ over the classes of cycle rank $0$ and $1$, computed in
-  Lemma~\ref{lem:trees-cycles}. If moreover the weights are rational, a class
-  has
-  cycle rank $1$, and $\mval < \infty$, then
+  Lemma~\ref{lem:trees-cycles} below. If moreover the weights are rational, a
+  class has cycle rank $1$, and $\mval < \infty$, then
   \[
     \mval = a - \tfrac12 \log d
   \]
@@ -98,7 +97,8 @@ $\mval = \infty$, with or without (H) (Theorem~\ref{thm:growth}(1)). The
 proof of Proposition~\ref{prop:values} uses two classical theorems from
 outside combinatorics. By Tarski's decision method
 \cite{Tarski1951}, every first-order formula about the ordered field of real
-numbers, with rational constants, is equivalent to one without quantifiers;
+numbers, with rational constants, is equivalent, after clearing
+denominators, to one without quantifiers;
 in particular, the truth of such sentences can be decided. By the
 Hermite--Lindemann theorem \cite{Lindemann1882}, $e^\alpha$ is transcendental
 for every nonzero algebraic number $\alpha$.
@@ -539,7 +539,7 @@ multinomial coefficient, at most $m_i^{h m_i}$.
   and for each class $\Gamma$ with $b_\Gamma \ge 2$ there is a $C'$ with
   $a_N \ge C'^{-N} (N!)^{\rho_\Gamma}/N$ for every multiple $N$ of
   $|V_\Gamma|$. So the series is Gevrey of order $\gamma$ and of no
-  smaller order, and no growth lies strictly between the exponential and
+  smaller order, and no growth order lies strictly between the exponential and
   the factorial of a positive order.
 \item Assume \textup{(H)}. If $\mathcal{N}$ is empty, there are no classes
   and $\gamma = 0$. Otherwise $\rho^* = -\chi_*$, some class has the excess
@@ -799,8 +799,8 @@ executed on $\{\sy a\}$.
   $\meas{\{\sy a\}}{\mu(P)}{\mu(T)} = \sum z^{k + 2}$, over the
   derivations.
 \item If $M$ halts on $w$ after $N - 2$ steps, then the measurement of
-  $P_M + I_w + H$ is $z^N$, and that of $P_M + I_w + H + W$ is $z^N/(1 -
-  z)$. If $M$ does not halt on $w$, both are $0$.
+  $P_M + I_w + H$ (Definition~\ref{def:clocked}) is $z^N$, and that of $P_M +
+  I_w + H + W$ is $z^N/(1 - z)$. If $M$ does not halt on $w$, both are $0$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper

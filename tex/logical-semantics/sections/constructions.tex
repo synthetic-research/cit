@@ -79,16 +79,19 @@ h)_{R \cup S} = ((u + h)_R + v)_S = h_u \circ v$, where $h_u := (u + h)_R$
 is a test of $S$. So $h \in (U + V)^\circ$ exactly when $h_u \in V^\circ$
 for every $u \in U$; since $V^\circ = (V^{\circ\circ})^\circ$, this says
 $h \in (U + V^{\circ\circ})^\circ$, and symmetrically in $U$. Likewise, by
-associativity, $y \circ f \circ u \in \mathcal{F}$ for all $u \in U$ and $y
-\in Y$ exactly when $y \circ f \in U^\circ = (U^{\circ\circ})^\circ$ for
-every $y$, and exactly when $f \circ u \in Y^\circ = (Y^{\circ\circ})^\circ$
-for every $u$.
+associativity (Theorem~\ref{thm:prog}), $y \circ f \circ u \in \mathcal{F}$ for
+all $u \in U$ and $y \in Y$ exactly when $y \circ f \in U^\circ =
+(U^{\circ\circ})^\circ$ for every $y$, and exactly when $f \circ u \in
+Y^\circ = (Y^{\circ\circ})^\circ$ for every $u$.
 \end{proof}
 
-Hyland and Schalk call these equalities stability \cite[Def.~11]{HylandSchalk2003}.
-They hold for focussed orthogonalities in general, as Tsukada and Asada
-remark for weighted relations: a focussed orthogonality ``automatically
-satisfies'' the conditions of Hyland and Schalk that the proof of Theorem~\ref{thm:types} uses \cite{TsukadaAsada2022}.
+These equalities imply what Hyland and Schalk call stability
+\cite[Def.~11]{HylandSchalk2003}. So, by Lemma~\ref{lem:stable}, every
+focussed orthogonality meets the conditions of Hyland and Schalk that the
+proof of Theorem~\ref{thm:types} uses;
+compare Tsukada and Asada, who remark for weighted relations that a
+focussed orthogonality ``automatically satisfies'' the conditions of
+Hyland and Schalk's result on exponentials \cite{TsukadaAsada2022}.
 
 Fix a focus $\mathcal{F}$. A type should interpret a formula of linear
 logic by an interface, a set of points and a set of tests, so that the
@@ -203,16 +206,18 @@ $\mathrm{id}_I = 0$ maps the points $\mathcal{F}_{\mathrm{GoI}}$ of $\bot$
 into $\mathcal{G}$.
 (4) Let $A = (R, U, X)$. The wires $\mathrm{cup}_R$ are $\mathrm{id}_R$
 read as a point of $R^* \otimes R$, and $\mathrm{id}_R$ is a map $A \to A$,
-so they are a point of $A \multimap A$. The tests of $A^\perp \otimes A$
-are $(X + U)^\circ$, and $\mathrm{id}_R$, read as a test of $R^* \otimes
-R$, is one of them: against $x + u$ it relabels, and gives $x \circ u \in
-\mathcal{F}$. Against $\mathrm{cup}_R$ it gives $\dim R = \infty \cdot
+so they are a point of $A \multimap A$ (Theorem~\ref{thm:types}). The tests of
+$A^\perp \otimes A$ are $(X + U)^\circ$, and $\mathrm{id}_R$, read as a test
+of $R^* \otimes R$, is one of them: against $x + u$ it relabels
+(Theorem~\ref{thm:prog}), and gives $x \circ u \in \mathcal{F}$. Against
+$\mathrm{cup}_R$ it gives $\dim R = \infty \cdot
 [\,]$ (Remark~\ref{rem:dimension}), which is not in $\mathcal{F}$; so
 $\mathrm{cup}_R$ is not in $(X + U)^{\circ\circ}$. Suppose that
 $\Tight_{\mathcal{F}}(\Prog)$ were compact closed. Then $A$ would have a
 dual, whose unit and counit the forgetful functor, which preserves the
-structure, would send to a duality between $R$ and an interface in
-$\Prog$; and the dimension of $A$, a map $1 \to 1$, would be sent to $\dim R
+structure (Theorem~\ref{thm:types}), would send to a duality between $R$ and an
+interface in $\Prog$; and the dimension of $A$, a map $1 \to 1$, would be
+sent to $\dim R
 = \infty \cdot [\,]$, since dimensions do not depend on the choice of a
 dual. But a map $1 \to 1$ is a scalar $f$ with $\mathcal{F} + f \subseteq
 \mathcal{F}$, and $\mathcal{F} + \infty \cdot [\,]$ is disjoint from
@@ -291,11 +296,17 @@ where $Z$ is the set of the tests $z$ of $R \otimes S$ with $(u + z)_R
 So the points of $A \otimes B$ are only the sums $u + v$. Dually, the tests
 of $A \parr B$ are the sums $x + y$ with $x \in T$ and $y \in W$, and its
 points are the series $p$ with $(x + p)_R \in V$ for all $x \in T$
-and $(y + p)_S \in U$ for all $y \in W$. Slack types and their maps form
-Hyland and Schalk's slack orthogonality category
-\cite[Def.~8]{HylandSchalk2003}. It is $*$-autonomous, with the unit $(I,
-\{0\}, \mathcal{F})$, and its forgetful functor to $\Prog$ preserves the
-structure \cite[Props~4.17 and~5.3]{HylandSchalk2003}. Types are slack
+and $(y + p)_S \in U$ for all $y \in W$.
+
+\begin{fact}[The category of slack types]\label{fact:slack}
+Slack types and their maps form Hyland and Schalk's slack orthogonality
+category \cite[Def.~8]{HylandSchalk2003}. It is $*$-autonomous, with the
+unit $(I, \{0\}, \mathcal{F})$, and its forgetful functor to $\Prog$
+preserves the structure \cite[Props~4.17 and~5.3]{HylandSchalk2003}.
+\end{fact}
+% status: cited, Hyland and Schalk Def. 8 and Props 4.17 and 5.3
+
+Types are slack
 types, with the same maps between them, but another tensor product: the
 points of a tensor product of types are closed under biorthogonality, and
 those of slack types are only the sums.

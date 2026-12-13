@@ -61,9 +61,9 @@ $(e^* \otimes \mathrm{id}_R) \circ \mathrm{cup}_R = (\mathrm{id}_{R^*}
 counit for $(R^*, e^*)$: each composite of a zigzag identity is the zigzag
 composite of $\mathbf{C}$ with copies of $e$ along its path, hence a power
 of $e$, which is $e$, the identity of $(R, e)$. In $\Prog$, composing with
-wires relabels, so the transpose of $f \colon R \to S$ is $f$ itself, read
-as a morphism $S^* \to R^*$; both lie on $R^* \otimes S$. Since
-$\mathrm{id}_I = 0$, every scalar is a morphism $(I, 0) \to (I, 0)$.
+wires relabels (Theorem~\ref{thm:prog}), so the transpose of $f \colon R \to S$
+is $f$ itself, read as a morphism $S^* \to R^*$; both lie on $R^* \otimes S$.
+Since $\mathrm{id}_I = 0$, every scalar is a morphism $(I, 0) \to (I, 0)$.
 
 (2) The proof of Theorem~\ref{thm:types} uses that the category is compact
 closed, which holds by~(1), and Lemma~\ref{lem:stable}. The proof of the
@@ -77,7 +77,7 @@ and the unit of interfaces are interfaces.
 
 \begin{proposition}[No finite products]\label{prop:no-products}
 Let $\mathbf{C}$ be $\Prog$ or $\mathrm{Kar}(\Prog)$, and call its unit, $I$
-or $(I, 0)$, the unit.
+or $(I, 0)$ (Lemma~\ref{lem:karoubi}), the unit.
 \begin{enumerate}
 \item $\mathbf{C}$ has no terminal object, and the unit has no product with
   itself.
@@ -120,9 +120,10 @@ weights are nonnegative, so $f \circ r = g \circ r = 0$, and every point $r
 + s$ is sent to $(s, s)$. So $(0, [\,])$ is not reached, a contradiction.
 
 (2) The scalar $\infty \cdot [\,]$ is a test of $R$, so $x := (\infty \cdot
-[\,]) \circ e$ is a test of $Z$. For every point $u$ of $Z$, $x \circ u =
-(\infty \cdot [\,]) \circ u$ is $\infty \cdot [\,]$ plus the clauses of $u$
-without literals, whose coefficient of $[\,]$ is $\infty$; so $x \circ u
+[\,]) \circ e$ is a test of $Z$. For every point $u$ of $Z$, by associativity
+(Theorem~\ref{thm:prog}), $x \circ u = (\infty \cdot [\,]) \circ u$ is
+$\infty \cdot [\,]$ plus the clauses of $u$ without literals, whose
+coefficient of $[\,]$ is $\infty$; so $x \circ u
 \notin \mathcal{F}$. Hence $A_Z := (Z, \emptyset, \emptyset^\circ)$, whose
 tests are all the tests of $Z$, is a type, and every morphism $Z \to Z'$ of
 $\mathbf{C}$ is a map from $A_Z$ to every type on $Z'$. If a type on $Z'$
@@ -178,8 +179,9 @@ morphism, and $I$ is terminal. Let $H \colon Z \to X \otimes Y$ have one
 output. In the composite of $H$ with the wires of $X$, the clauses of $H$
 with their output on $Y$ lie in no complete interaction, and those with
 their output on
-$X$ are relabelled, as in the proof of the identity law. So the projections
-send $F + G$ to $F$ and to $G$, and $H$ is the pairing of its two
+$X$ are relabelled, as in the proof of the identity law
+(Theorem~\ref{thm:prog}). So the projections send $F + G$ to $F$ and to $G$,
+and $H$ is the pairing of its two
 projections. The canonical isomorphisms of products are built from
 projections and pairings, so they are the sums of wires of $\Prog$; and the
 product $F + F'$ of two morphisms is their tensor product.
@@ -187,7 +189,8 @@ product $F + F'$ of two morphisms is their tensor product.
 (2) As for any cartesian category, the projections of $(X \otimes Y, e +
 e')$ are those of $\mathcal{K}$ followed by $e$ and $e'$, the pairing is that
 of $\mathcal{K}$, and $(I, 0)$ is terminal. The structure maps are those of
-$\mathcal{K}$ composed with idempotents, as in $\mathrm{Kar}(\Prog)$.
+$\mathcal{K}$ composed with idempotents, as in $\mathrm{Kar}(\Prog)$
+(Lemma~\ref{lem:karoubi}).
 \end{proof}
 
 \begin{lemma}[Bijective matrices]\label{lem:bijective-matrices}
@@ -213,7 +216,8 @@ $Z \ne Z_0$. So $M(C, Z) \ne 0$ exactly when $C = c(Z)$.
 \end{proof}
 
 \begin{theorem}[No right adjoint without splitting]\label{thm:no-adjoint}
-The inclusion of $\mathcal{K}$ in $\Prog$ has no right adjoint.
+The inclusion of $\mathcal{K}$ in $\Prog$ (Definition~\ref{def:one-output}
+and Lemma~\ref{lem:cartesian}(1)) has no right adjoint.
 \end{theorem}
 % status: by hand, proof in the paper
 
@@ -377,9 +381,10 @@ series on both sides.
 \mathrm{pk}_Y(f)$ and $d_Y \circ \mathrm{pk}_Y(f) = f$; and if $p_Y \circ h
 = h$, then $\mathrm{pk}_Y(d_Y \circ h) = p_Y \circ h = h$.
 
-(4) $\mathrm{pk}_Y(f) \circ g$ is in $\mathcal{K}(W, B)$, fixed by $p_Y$, and
-decoded by $d_Y$ to $f \circ g$, by~(3) and~(1). By~(3), it is
-$\mathrm{pk}_Y(f \circ g)$.
+(4) $\mathrm{pk}_Y(f) \circ g$ is in $\mathcal{K}(W, B)$
+(Lemma~\ref{lem:cartesian}(1)), fixed by $p_Y$, and decoded by $d_Y$ to $f
+\circ g$, by~(3), (1) and associativity (Theorem~\ref{thm:prog}). By~(3), it
+is $\mathrm{pk}_Y(f \circ g)$.
 \end{proof}
 
 We use Benton's definition of a linear category \cite[Def.~10]{Benton1994},
@@ -455,7 +460,7 @@ and $\Delta_X \colon X \to X \times X$ for the unique morphism and the
 diagonal, and $A, A'$ for objects $(Y, e), (Y', e')$ of
 $\mathrm{Kar}(\Prog)$. By Lemma~\ref{lem:cartesian}, $J(X \times X') = JX
 \otimes JX'$ and $J\top = (I, 0)$, and $J$ carries the symmetries of the
-products to those of $\mathrm{Kar}(\Prog)$.
+products to those of $\mathrm{Kar}(\Prog)$ (Lemma~\ref{lem:karoubi}).
 
 \emph{The comonad.} Since $J$ is strict symmetric monoidal, Kelly's
 doctrinal adjunction makes $J \dashv N$ a symmetric monoidal adjunction,
@@ -467,8 +472,10 @@ N(A \otimes A')$ are the images under the adjunction of $\mathrm{id}_{(I,
 \mathrm{pk}_\emptyset(0) = 0$ and $\nu_{A, A'} = \mathrm{pk}_{Y \otimes
 Y'}(e \circ d_Y + e' \circ d_{Y'})$; and $m$ is their image under $J$. So
 $(JN, \mathrm{der}, J \eta N, m)$ is a symmetric monoidal comonad
-\cite[Lemma~2]{Benton1994}, and $\mathrm{dig}_A = J\eta_{NA} = \eta_{(B,
-r_e)} = \mathrm{pk}_B(r_e)$. Two identities of the adjunction serve below:
+\cite[Lemma~2]{Benton1994} (he states it for LNL models, and its proof
+uses only the symmetric monoidal adjunction), and $\mathrm{dig}_A =
+J\eta_{NA} = \eta_{(B, r_e)} = \mathrm{pk}_B(r_e)$. Two identities of the
+adjunction serve below:
 \[
   \nu_0 = \eta_\top, \qquad
   \nu_{JX, JX'} \circ (\eta_X \times \eta_{X'}) = \eta_{X \times X'}
@@ -921,12 +928,6 @@ the display makes $k$ a morphism of comonoids.
 comonoid $(Q, \omega, \gamma)$, with $Q = (W, e)$, and a morphism $c \colon
 Q \to A$ have the universal property for these three comonoids.
 
-\emph{A morphism of comonoids $u$ from $((I, 0), 0, 0)$ to $(Q, \omega,
-\gamma)$ has no clause without literals.} Indeed $\omega \circ u = 0$, the
-counit of $((I, 0), 0, 0)$. Such a clause $E$ of $u$ has no literal on
-$W$, and Lemma~\ref{lem:surviving}(1) gives $u(E) \le (\omega \circ u)(E) =
-0$.
-
 \emph{Two morphisms with the same composite with $k$.} The object $A$ has
 the point $a := e_A \circ 0$, since $e_A \circ e_A = e_A$. Composites over
 $I$ are sums (Lemma~\ref{lem:at-one}(2)), so
@@ -989,8 +990,11 @@ interface (Remark~\ref{rem:dimension}) is idempotent, and $((I, \infty
 comonoid. Adding $\infty \cdot [\,]$ identifies the distinct points $0$
 and $[\,]$ of the unit and of each interface, but not the morphisms of
 comonoids from the unit comonoid over them, which have no clause without
-literals; so their composites with the counit $\infty \cdot [\,]$ break
-uniqueness.
+literals: such a morphism $u$ into a comonoid $(Q, \omega, \gamma)$, with
+$Q = (W, e)$, has $\omega \circ u = 0$, the counit of $((I, 0), 0, 0)$,
+and a clause $E$ of $u$ without literals has no literal on $W$, so
+Lemma~\ref{lem:surviving}(1) gives $u(E) \le (\omega \circ u)(E) = 0$. So
+their composites with the counit $\infty \cdot [\,]$ break uniqueness.
 
 \begin{remark}[Symmetrisers]\label{rem:symmetrisers}
 On the codes of shape $n$, $p_Y$ averages over the permutations of the

@@ -57,10 +57,11 @@ applied to every clause, which carries partners, accepted interactions and
 their residuals along.
 
 For a set $\mathbf{A}$ of constellations, $\mathbf{A}^\perp$ is the set of
-the constellations orthogonal to every member of $\mathbf{A}$, and a
-\emph{behaviour} is a set $\mathbf{B}^\perp$
-\cite[Def.~5.11]{EngSeiller2022}. As $\perp$ is symmetric, $\mathbf{A}
-\subseteq \mathbf{A}^{\perp\perp}$, the orthogonal reverses inclusions, and
+the constellations orthogonal to every member of $\mathbf{A}$
+\cite[p.~45]{EngSeiller2022}, and a \emph{behaviour} is a set
+$\mathbf{B}^\perp$ \cite[Def.~5.11]{EngSeiller2022}. As $\perp$ is symmetric,
+$\mathbf{A} \subseteq \mathbf{A}^{\perp\perp}$, the orthogonal reverses
+inclusions, and
 $\mathbf{A}^{\perp\perp\perp} = \mathbf{A}^\perp$; so the behaviours are
 the sets with $\mathbf{A} = \mathbf{A}^{\perp\perp}$
 \cite[Prop.~5.13]{EngSeiller2022}. Behaviours are closed under renaming
@@ -169,9 +170,10 @@ and recall that $\sy f(t) := (\sy f, t)$. Let
   \{\sy c\}.
 \end{leftdisplay}
 For a closed term $t$, $M \circ [\sy a^+(t)] = [\sy b^+(\sy f(t))]$ and
-$[\sy b^-(\sy f(t))] \circ M = [\sy a^-(t)]$. For the focus $\mathcal{F}_1$, let $B_t$ be the type
-whose points are those that meet the test $[\sy a^-(t)]$ once, $\{[\sy
-a^-(t)]\}^\circ$. By associativity, $M$ is a map from $B_t$ to the type
+$[\sy b^-(\sy f(t))] \circ M = [\sy a^-(t)]$. For the focus $\mathcal{F}_1$,
+let $B_t$ be the type (Theorem~\ref{thm:types}) whose points are those that
+meet the test $[\sy a^-(t)]$ once, $\{[\sy a^-(t)]\}^\circ$. By associativity
+(Theorem~\ref{thm:prog}), $M$ is a map from $B_t$ to the type
 $B_{\sy f(t)}$ on $\{\sy b\}$, and $N$ is a map from $B_{\sy f(t)}$ to
 $B_t$, on $\{\sy c\}$. Moreover $N \circ M$ is the wire from
 $\sy a$ to $\sy c$, an identity, while $M \circ N = [\sy b^-(\sy f(y)), \sy
@@ -209,8 +211,9 @@ i = \mathrm{id}_R$ for a morphism $i \colon R \to S$, then $i$ is a map $A
 % status: by hand, proof in the paper
 
 \begin{proof}
-By associativity, $(x \circ r) \circ v = x \circ (r \circ v)$, so $v \in (X
-\circ r)^\circ$ exactly when $r \circ v \in X^\circ = U$; the same holds
+By associativity (Theorem~\ref{thm:prog}), $(x \circ r) \circ v = x \circ
+(r \circ v)$, so $v \in (X \circ r)^\circ$ exactly when $r \circ v \in
+X^\circ = U$ (Theorem~\ref{thm:types}); the same holds
 with $T$ in place of $X$. If $r \circ i = \mathrm{id}_R$, then $r \circ (i
 \circ u) = u \in U$ for $u \in U$, so $i \circ U \subseteq V$.
 \end{proof}

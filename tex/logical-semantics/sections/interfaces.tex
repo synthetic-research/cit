@@ -473,9 +473,9 @@ are negative and those on $Y$ positive.
 \circ \mathrm{cup}_Z)$ is a trace of $F$, the canonical one
 \cite{JoyalStreetVerity1996}. In $\Prog$ its wires join the outputs of $F$
 on $Z'$ to its inputs on $Z$, through a path of three wires. By
-Lemma~\ref{lem:at-one}(2) and the identity law, which make composing with
-wires relabel, it is $(\rho F)_Z$. This is a morphism of $\Progp$ when
-$F$ is one, so the trace restricts to $\Progp$.
+Lemma~\ref{lem:at-one}(2) and the identity law (Theorem~\ref{thm:prog}),
+which make composing with wires relabel, it is $(\rho F)_Z$. This is a morphism
+of $\Progp$ when $F$ is one, so the trace restricts to $\Progp$.
 (2) is~(1) with $X = B \setminus A$, $Y = (B \setminus A)'$ and $Z = A$.
 (3) A morphism $F \colon X \to Y$ of $\Prog$ lies on $X^* \otimes Y$: its
 negative literals are on $X^+$ and $Y^-$, and its positive ones on $X^-$
@@ -765,8 +765,9 @@ $\Prog$, and its identities are the wires.
 
 \begin{proof}
 The first claim is Proposition~\ref{prop:typed-choices}. Then the category
-has the composition of $\Prog$, and a category has only one identity on
-each object.
+has the composition of $\Prog$, whose identities are the wires
+(Theorem~\ref{thm:prog}), and a category has only one identity on each
+object.
 \end{proof}
 
 The choice itself may still differ from closure, at literals that no
