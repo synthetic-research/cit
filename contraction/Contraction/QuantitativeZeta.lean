@@ -1312,5 +1312,125 @@ theorem coloured_fibre_sum {N : Type*} [Fintype N] [DecidableEq N]
   rw [hs] at he
   exact he
 
+
+/-! ## Colourings of a fixed coarse interaction -/
+
+section Colourings
+universe u u'
+variable {I : Type u} {J : Type u'} (e : I → J) (Γ : Interaction J)
+
+/-- A refinement of source labels, independently at every vertex of
+the coarse interaction. No global section of e is required. -/
+abbrev Colouring := (n : Fin Γ.instances.length) → {i : I // e i = Γ.instances[n]}
+
+def colourInteraction (f : Colouring e Γ) : Interaction I :=
+  ⟨List.ofFn (fun n => (f n).val),Γ.links⟩
+
+theorem colour_length (f : Colouring e Γ) :
+    (colourInteraction e Γ f).instances.length = Γ.instances.length := by
+  simp [colourInteraction]
+
+/-- Transport vertex indices without changing their numerical values. -/
+def colourPos (f : Colouring e Γ) :
+    Fin Γ.instances.length ≃ Fin (colourInteraction e Γ f).instances.length :=
+  Fin.castIso (colour_length e Γ f).symm
+
+theorem colour_index (f : Colouring e Γ) (n : Fin Γ.instances.length) :
+    (colourInteraction e Γ f).instances[colourPos e Γ f n] = (f n).val := by
+  simp [colourInteraction,colourPos,Fin.castIso]
+
+theorem colour_reindex (f : Colouring e Γ) :
+    (colourInteraction e Γ f).reindex e = Γ := by
+  cases Γ with
+  | mk L E =>
+    change Interaction.mk ((List.ofFn (fun n => (f n).val)).map e) E =
+      Interaction.mk L E
+    congr 1
+    rw [List.map_ofFn]
+    apply List.ext_getElem
+    · simp
+    · intro n h₁ h₂
+      simp only [List.getElem_ofFn]
+      exact (f ⟨n,h₂⟩).property
+
+/-- The coarse automorphism group acts by transporting each colour to
+the image vertex; the inverse permutation reads the old colour. -/
+instance colourAction : MulAction (InstanceIso Γ Γ) (Colouring e Γ) where
+  smul g f n := ⟨(f (g.toEquiv.symm n)).val,
+    (f (g.toEquiv.symm n)).property.trans (by
+      have h := g.index_eq (g.toEquiv.symm n)
+      simpa only [Equiv.apply_symm_apply] using h.symm)⟩
+  one_smul f := by
+    funext n
+    apply Subtype.ext
+    rfl
+  mul_smul g h f := by
+    funext n
+    apply Subtype.ext
+    rfl
+
+theorem colour_smul_val (g : InstanceIso Γ Γ) (f : Colouring e Γ)
+    (n : Fin Γ.instances.length) :
+    ((g • f) n).val = (f (g.toEquiv.symm n)).val := rfl
+
+/-- A coarse automorphism carrying one colouring to another is an
+isomorphism between the two refined interactions. -/
+def colourIso (f h : Colouring e Γ) (g : InstanceIso Γ Γ)
+    (hg : g • f = h) :
+    InstanceIso (colourInteraction e Γ f) (colourInteraction e Γ h) where
+  toEquiv := (colourPos e Γ f).symm.trans (g.toEquiv.trans (colourPos e Γ h))
+  index_eq n := by
+    let m := (colourPos e Γ f).symm n
+    change (colourInteraction e Γ h).instances[colourPos e Γ h (g.toEquiv m)] =
+      (colourInteraction e Γ f).instances[n]
+    rw [colour_index,← (colourPos e Γ f).apply_symm_apply n,colour_index]
+    rw [← hg,colour_smul_val,Equiv.symm_apply_apply]
+  linked_iff n m p q := by
+    let n' := (colourPos e Γ f).symm n
+    let m' := (colourPos e Γ f).symm m
+    exact g.linked_iff n' m' p q
+
+/-- Conversely, an isomorphism of refinements induces a coarse
+automorphism with the same action on vertex positions. -/
+def coarseIso (f h : Colouring e Γ)
+    (g : InstanceIso (colourInteraction e Γ f) (colourInteraction e Γ h)) :
+    InstanceIso Γ Γ where
+  toEquiv := (colourPos e Γ f).trans (g.toEquiv.trans (colourPos e Γ h).symm)
+  index_eq n := by
+    let m := (colourPos e Γ h).symm (g.toEquiv (colourPos e Γ f n))
+    have he := g.index_eq (colourPos e Γ f n)
+    change (colourInteraction e Γ h).instances[g.toEquiv (colourPos e Γ f n)] =
+      (colourInteraction e Γ f).instances[colourPos e Γ f n] at he
+    have hm : colourPos e Γ h m = g.toEquiv (colourPos e Γ f n) :=
+      (colourPos e Γ h).apply_symm_apply _
+    rw [← hm,colour_index,colour_index] at he
+    exact (h m).property.symm.trans ((congrArg e he).trans (f n).property)
+  linked_iff n m p q := by
+    exact g.linked_iff (colourPos e Γ f n) (colourPos e Γ f m) p q
+
+theorem coarseIso_smul (f h : Colouring e Γ)
+    (g : InstanceIso (colourInteraction e Γ f) (colourInteraction e Γ h)) :
+    coarseIso e Γ f h g • f = h := by
+  funext n
+  apply Subtype.ext
+  rw [colour_smul_val]
+  let m := (coarseIso e Γ f h g).toEquiv.symm n
+  have he := g.index_eq (colourPos e Γ f m)
+  have hm : g.toEquiv (colourPos e Γ f m) = colourPos e Γ h n := by
+    have hh := (coarseIso e Γ f h g).toEquiv.apply_symm_apply n
+    change (colourPos e Γ h).symm (g.toEquiv (colourPos e Γ f m)) = n at hh
+    exact (Equiv.symm_apply_eq _).mp hh
+  rw [hm,colour_index,colour_index] at he
+  exact he.symm
+
+theorem colour_orbit_iff (f h : Colouring e Γ) :
+    h ∈ MulAction.orbit (InstanceIso Γ Γ) f ↔
+      Nonempty (InstanceIso (colourInteraction e Γ f) (colourInteraction e Γ h)) := by
+  rw [MulAction.mem_orbit_iff]
+  exact ⟨fun ⟨g,hg⟩ => ⟨colourIso e Γ f h g hg⟩,
+    fun ⟨g⟩ => ⟨coarseIso e Γ f h g,coarseIso_smul e Γ f h g⟩⟩
+
+end Colourings
+
 end QuantitativeZeta
 end Contraction
