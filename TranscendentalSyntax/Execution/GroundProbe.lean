@@ -1,6 +1,5 @@
-import TranscendentalSyntax.Execution.GroundCongruence
+import TranscendentalSyntax.Interactions.Grounding
 import TranscendentalSyntax.Interactions.Transfer
-import TranscendentalSyntax.Execution.ResourceInteraction
 
 /-!
 # Characteristic probes for a fixed signed two-port interface
