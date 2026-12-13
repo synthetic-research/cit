@@ -28,7 +28,7 @@ def G (D : Nat) : List (Flow Sym) := [wire,exit D]
 
 def combined (D : Nat) : List (Flow Sym) := F D ++ G D
 
-def selected (p : Sym) : Prop := p = .p ∨ p = q
+def selected (port : Sym) : Prop := port = .p ∨ port = q
 
 theorem wire_step (x y : T) : Step wire x y ↔ x = y := by
   constructor
@@ -111,13 +111,13 @@ theorem expand_run (w : List (Flow Sym)) (port dest : Sym) (x y : T)
       exact ⟨by simpa only [splitFlow,ite_eq_right hh] using hi,z,
         (split_step f x z).mpr hs,by simpa only [splitFlow,ite_eq_right hh] using htail⟩
 
-def collapsePort (p : Sym) : Sym := if p = q then .p else p
+def collapsePort (port : Sym) : Sym := if port = q then .p else port
 
 theorem collapse_split (D : Nat) (f : Flow Sym) (hf : f ∈ source D) :
     collapsePort (splitFlow f).input = f.input ∧
       collapsePort (splitFlow f).output = f.output := by
   obtain ⟨r,_,rfl⟩ := source_rule D f hf
-  cases r <;> rfl
+  cases r <;> exact ⟨rfl,rfl⟩
 
 /-- Every successful word over the split source projects to a successful
 word over the original source. This includes arbitrary malformed
