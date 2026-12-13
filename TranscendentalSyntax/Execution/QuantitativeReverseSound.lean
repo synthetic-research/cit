@@ -30,7 +30,7 @@ theorem reverse_cycle_sound (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTerm
       (probeSelection a b) .closed) :
     ∃ w : List (Option ι), 0 < w.length ∧ w.length = δ.instances.length ∧
       Isomorphic (cycle w) δ ∧ Alternating w ∧
-      ∀ m i, w[m]? = some (some i) → Matches P s t i := by
+      ∀ (m : Nat) (i : ι), w[m]? = some (some i) → Matches P s t i := by
   obtain ⟨w,hw,⟨e⟩⟩ := labelled_cycle ha (reverse_selected a b P s t)
   have hn : 0 < w.length := hw ▸ List.length_pos_iff.mpr ha.admissible.nonempty
   refine ⟨w,hn,hw,⟨e⟩,?_,?_⟩
