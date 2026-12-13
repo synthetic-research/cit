@@ -560,11 +560,20 @@ Proposition~\ref{prop:expand}. The obligations of $(X_A + W)_B$ and of
 $(X + W)_{A \cup B}$ are both $\ob(X) \cup \ob(W)$, which gives the first
 equivalence of programmes; the second is the case $W = 0$. For the third, an
 interaction accepted on $\emptyset$ has no link, hence, being connected, one
-instance. So $x \mapsto$ the interaction with the one instance $x$, and
-$g \mapsto (\mathrm{id}, g)$, is an isomorphism of groupoids from $X$ onto
-$\Int_\emptyset(X)$. Its residual is a variant of $p(x)$ by the identity on
-positions (Definition~\ref{def:gluing}), naturally in $x$, and the weight,
-degree and obligations are those of $X$.
+instance; conversely, an interaction with one instance and no link is
+accepted on $\emptyset$, since it is solvable and nothing is required on
+$\emptyset$. Let $\lambda(x)$ be the interaction with one instance, named
+$1$, carrying $x$, and no link, and let $\lambda(g) := (\mathrm{id}, g)$.
+This is a functor $\lambda \colon X \to \Int_\emptyset(X)$. It is fully
+faithful: an isomorphism $\lambda(x) \to \lambda(x')$ is a bijection of
+$\{1\}$, the identity, with a morphism $x \to x'$ of $X$, and there are no
+links to carry. It is essentially surjective: an interaction with one
+instance $v$, carrying $x$, and no link is isomorphic to $\lambda(x)$ by
+$(v \mapsto 1, \mathrm{id}_x)$. So $\lambda$ is an equivalence of
+groupoids; it is not an isomorphism, as its image has only the instance
+name $1$. The residual of $\lambda(x)$ is a variant of $p(x)$ by the identity on positions
+(Definition~\ref{def:gluing}), naturally in $x$, so $\lambda$ lies over
+$\Rc$; and the weight, degree and obligations are those of $X$.
 \end{proof}
 
 The equivalence keeps whole automorphism groups, kernels included: the
