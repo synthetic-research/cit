@@ -80,9 +80,14 @@ of classes (Proposition~\ref{prop:wires}).
 The tests of finiteness and of uniqueness are conditions on one number,
 the measurement, which is the augmentation of one execution
 (Proposition~\ref{prop:tests}). They survive execution in stages
-(Corollary~\ref{cor:tests-staging}), the values of the measurement on
-finite series are described, and the tests are decidable on them
-(Proposition~\ref{prop:values} and Corollary~\ref{cor:decide}). As
+(Corollary~\ref{cor:tests-staging}). On finite series, the values of the
+measurement are described (Proposition~\ref{prop:values}); two of its
+three items assume a hypothesis (H): a matching is solvable as soon as
+each of its links joins literals that unify once their variables are
+renamed apart. (H) holds for ground programmes, and whenever no two
+literals on the executed symbols in one clause share a variable. Under
+(H) and with rational weights, the tests are decidable
+(Corollary~\ref{cor:decide}). As
 conditions on the scalars of $\Prog$, the tests are focussed
 orthogonalities in Hyland and Schalk's sense
 (Section~\ref{sec:orthogonality}), and their framework builds types over
