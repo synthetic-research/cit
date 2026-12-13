@@ -925,10 +925,14 @@ theorem LocalAgreement.admissible {ρ τ : Nat → Term Symbol}
     obtain ⟨a,b,ha',hb',hA,hc⟩ := ha.complementary l hm'
     obtain ⟨a',h₁,e₁⟩ := h.literal_transfer ha'
     obtain ⟨b',h₂,e₂⟩ := h.literal_transfer hb'
-    have eA : a.symbol = a'.symbol := congrArg Literal.symbol e₁
-    have eB : b.symbol = b'.symbol := congrArg Literal.symbol e₂
-    have eS : a.sign = a'.sign := congrArg Literal.sign e₁
-    have eT : b.sign = b'.sign := congrArg Literal.sign e₂
+    have eA : a.symbol = a'.symbol := by
+      simpa only [Literal.subst_symbol] using congrArg Literal.symbol e₁
+    have eB : b.symbol = b'.symbol := by
+      simpa only [Literal.subst_symbol] using congrArg Literal.symbol e₂
+    have eS : a.sign = a'.sign := by
+      simpa only [Literal.subst_sign] using congrArg Literal.sign e₁
+    have eT : b.sign = b'.sign := by
+      simpa only [Literal.subst_sign] using congrArg Literal.sign e₂
     have hd := hs _ (Interaction.mem_equations_of_mem_links (δ := δ) hm'
       (Interaction.argument_eq_some.mpr ⟨a,ha',rfl⟩)
       (Interaction.argument_eq_some.mpr ⟨b,hb',rfl⟩))
