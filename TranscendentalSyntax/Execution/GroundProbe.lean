@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Interactions.Grounding
+import TranscendentalSyntax.Execution.Completion
 import TranscendentalSyntax.Interactions.Transfer
 
 /-!
