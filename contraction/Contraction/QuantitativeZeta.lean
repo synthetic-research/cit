@@ -3115,6 +3115,43 @@ theorem unit_focus_at_one_iff [Fintype I] [Fintype J]
     rw [add_one_eq_one_iff,add_one_eq_one_iff]
     exact contextual_zero_of_ground_support fresh a b P Q w v h C c A
 
+
+/-- Complete exact-unit classification, including both saturation
+and collapse. The support observation at one is the vanishing
+predicate of the ground pair coefficients. -/
+theorem unit_focus_all_iff [Fintype I] [Fintype J]
+    (fresh : FreshSupply Symbol) {a b : Symbol} (hne : a ≠ b)
+    (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (v : J → ℝ≥0∞) (p q : ℝ≥0∞) :
+    (∀ (K : Type u) (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop),
+      (contextualScalar a b P w C c A + p = 1 ↔
+       contextualScalar a b Q v C c A + q = 1)) ↔
+    (1 < p ∧ 1 < q) ∨
+    (p = q ∧ p < 1 ∧ ∀ s, indexedNormal (fun i => pack (P i)) w s =
+      indexedNormal (fun j => pack (Q j)) v s) ∨
+    (p = 1 ∧ q = 1 ∧ ∀ s, GroundTerm s →
+      (indexedZeta (fun i => pack (P i)) w s = 0 ↔
+       indexedZeta (fun j => pack (Q j)) v s = 0)) := by
+  constructor
+  · intro h
+    rcases unit_focus_offsets a b P Q w v p q h with ht | ⟨he,hp⟩
+    · exact Or.inl ht
+    · subst q
+      rcases lt_or_eq_of_le hp with hlt | he
+      · exact Or.inr (Or.inl ⟨rfl,hlt,
+          (unit_focus_below_one_iff fresh hne P Q w v p hlt).mp h⟩)
+      · subst p
+        exact Or.inr (Or.inr ⟨rfl,rfl,(unit_focus_at_one_iff fresh hne P Q w v).mp h⟩)
+  · rintro (⟨hp,hq⟩ | ⟨rfl,hp,h⟩ | ⟨rfl,rfl,h⟩)
+    · intro K C c A
+      constructor
+      · intro he
+        exact False.elim ((not_le_of_gt hp) (he ▸ le_add_self))
+      · intro he
+        exact False.elim ((not_le_of_gt hq) (he ▸ le_add_self))
+    · exact (unit_focus_below_one_iff fresh hne P Q w v p hp).mpr h
+    · exact (unit_focus_at_one_iff fresh hne P Q w v).mpr h
+
 end Focus
 
 end QuantitativeZeta
