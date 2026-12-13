@@ -337,16 +337,16 @@ theorem finite_probe_classWeight [DecidableEq Symbol]
   apply fun p => he (fun x hx => ?_) (pack p)
   cases x with
   | var n =>
-    rw [indexedZeta_nonpair P w _ (by intros; contradiction),
-      indexedZeta_nonpair Q v _ (by intros; contradiction)]
+    rw [indexedZeta_nonpair P w _ (by intro s t h; cases h),
+      indexedZeta_nonpair Q v _ (by intro s t h; cases h)]
   | symbol z =>
-    rw [indexedZeta_nonpair P w _ (by intros; contradiction),
-      indexedZeta_nonpair Q v _ (by intros; contradiction)]
+    rw [indexedZeta_nonpair P w _ (by intro s t h; cases h),
+      indexedZeta_nonpair Q v _ (by intro s t h; cases h)]
   | pair s t =>
     have hg := (pack_ground s t).mp hx
-    letI : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching P s t) :=
+    let : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching P s t) :=
       Fintype.ofFinite _
-    letI : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching Q s t) :=
+    let : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching Q s t) :=
       Fintype.ofFinite _
     rw [indexedZeta_pair P w s t,indexedZeta_pair Q v s t]
     have hsum := QuantitativeCycle.weightedExecution_rational_tomography
