@@ -23,7 +23,10 @@ variable {X : Type u} {Y : Type v} {ι : Type*} {n : ℕ} [NeZero n]
 
 local instance wordAction : AddAction (Fin n) (Fin n → X) where
   vadd k f := shift f k
-  zero_vadd f := by funext j; simp [shift]
+  zero_vadd f := by
+    funext j
+    change f (j+0) = f j
+    rw [add_zero]
   add_vadd k l f := by
     funext j
     change f (j+(k+l)) = f ((j+k)+l)
@@ -70,13 +73,14 @@ theorem word_fibre_card [Fintype X] [DecidableEq Y] (c : (Fin n → X) → Y)
   have he : (↑(Finset.univ.filter fun g => c g=c f) : Set (Fin n → X)) =
       AddAction.orbit (Fin n) f := by
     ext g
-    simp only [Finset.coe_filter,Finset.coe_univ,Set.mem_setOf_eq,Set.mem_univ,true_and,
-      AddAction.mem_orbit_iff,hc]
+    change g ∈ Finset.univ.filter (fun x => c x=c f) ↔ _
+    rw [Finset.mem_filter,AddAction.mem_orbit_iff]
     constructor
+    · rintro ⟨_,h⟩
+      obtain ⟨k,hk⟩ := (hc g f).mp h
+      exact ⟨k,funext hk⟩
     · rintro ⟨k,h⟩
-      exact ⟨k,funext h⟩
-    · rintro ⟨k,h⟩
-      exact ⟨k,congrFun h⟩
+      exact ⟨Finset.mem_univ _,(hc g f).mpr ⟨k,congrFun h⟩⟩
   rw [← card_word_stabilizer label hinj f,← Set.ncard_coe_finset,he,← Nat.card_coe_set_eq,
     ← Nat.card_prod, Nat.card_congr (AddAction.orbitProdStabilizerEquivAddGroup (Fin n) f)]
   simp
