@@ -29,12 +29,14 @@ def rightArg (F : ι → Flow Symbol) (δ : Interaction ι) (n : Nat) : Term Sym
 theorem left_argument {n : Nat} {i : ι} (h : δ.instances[n]? = some i) :
     δ.argument (programme F) (neg n) = some ((F i).left.rename (slot n)) := by
   have hl := Interaction.literal_eq_some.mpr (neg_item (F := F) h)
-  simp [Interaction.argument,hl,neg]
+  rw [Interaction.argument,hl]
+  rfl
 
 theorem right_argument {n : Nat} {i : ι} (h : δ.instances[n]? = some i) :
     δ.argument (programme F) (pos n) = some ((F i).right.rename (slot n)) := by
   have hl := Interaction.literal_eq_some.mpr (pos_item (F := F) h)
-  simp [Interaction.argument,hl,pos]
+  rw [Interaction.argument,hl]
+  rfl
 
 theorem leftArg_eq {n : Nat} {i : ι} (h : δ.instances[n]? = some i) :
     leftArg F δ n = (F i).left.rename (slot n) := by
@@ -79,6 +81,7 @@ theorem read_equations (l r : Nat → Term Symbol) (x : Nat → Nat) (s d : Nat)
   | zero =>
     change q ∈ [] ↔ _
     simp
+    omega
   | succ d ih =>
     change q ∈ (r (x s),(readPath l r x (s+1) d).first)::(readPath l r x (s+1) d).equations ↔ _
     rw [read_first,List.mem_cons,ih]
@@ -201,7 +204,7 @@ theorem read_solves_iff {d : Nat} {x : Nat → Nat} (h : Order δ d x)
         rw [h₁] at ha₁
         rw [h₂] at ha₂
         have heq : q = (rightArg F δ (x i),leftArg F δ (x (i+1))) :=
-          Prod.ext (Option.some.inj ha₁) (Option.some.inj ha₂)
+          Prod.ext (by rw [hei]; exact Option.some.inj ha₁) (by rw [hej]; exact Option.some.inj ha₂)
         exact hs q ((read_equations _ _ x 0 d q).mpr ⟨i,by omega,by omega,heq⟩)
       · exact False.elim (hc he)
     · have he : Edge δ (x j) (x i) := Or.inr (by rwa [hei,hej,← hl'.1,← hl'.2])
@@ -214,7 +217,8 @@ theorem read_solves_iff {d : Nat} {x : Nat → Nat} (h : Order δ d x)
         rw [h₂] at ha₂
         have heq := hs (rightArg F δ (x j),leftArg F δ (x (j+1)))
           ((read_equations _ _ x 0 d _).mpr ⟨j,by omega,by omega,rfl⟩)
-        rw [← Option.some.inj ha₁,← Option.some.inj ha₂] at heq
+        change (rightArg F δ (x j)).subst ρ = (leftArg F δ (x (j+1))).subst ρ at heq
+        rw [hei,hej,← Option.some.inj ha₁,← Option.some.inj ha₂] at heq
         exact heq.symm
       · exact False.elim (hc he)
 
