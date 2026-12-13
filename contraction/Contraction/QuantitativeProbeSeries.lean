@@ -368,5 +368,69 @@ noncomputable def probeUnionEquiv (J : Type u) :
     (Equiv.ofBijective (EnrichedObject.unionClass h₁ h₂)
       ⟨EnrichedObject.unionClass_injective h₁ h₂, EnrichedObject.unionClass_surjective h₁ h₂⟩)
 
+
+/-- Injectively relabelling source indices preserves automorphisms,
+not just the existence of an isomorphism. -/
+noncomputable def reindexAutEquiv {J K : Type u} (f : J → K)
+    (hf : Function.Injective f) (δ : Interaction J) :
+    InstanceIso δ δ ≃ InstanceIso (δ.reindex f) (δ.reindex f) := by
+  let e : Fin δ.instances.length ≃ Fin (δ.reindex f).instances.length :=
+    finCongr (by simp)
+  have he (n : Fin δ.instances.length) : (e n).val = n.val := rfl
+  have hs (n : Fin (δ.reindex f).instances.length) : (e.symm n).val = n.val := rfl
+  let F (g : InstanceIso δ δ) : InstanceIso (δ.reindex f) (δ.reindex f) := {
+    toEquiv := e.symm.trans (g.toEquiv.trans e)
+    index_eq := by
+      intro n
+      have h := congrArg f (g.index_eq (e.symm n))
+      simpa only [Equiv.trans_apply, Interaction.reindex_instances, List.getElem_map, he, hs] using h
+    linked_iff := by
+      intro n m p q
+      simpa only [Equiv.trans_apply, Interaction.Linked, Interaction.reindex_links, he, hs] using
+        g.linked_iff (e.symm n) (e.symm m) p q }
+  let G (g : InstanceIso (δ.reindex f) (δ.reindex f)) : InstanceIso δ δ := {
+    toEquiv := e.trans (g.toEquiv.trans e.symm)
+    index_eq := by
+      intro n
+      apply hf
+      have h := g.index_eq (e n)
+      simpa only [Equiv.trans_apply, Interaction.reindex_instances, List.getElem_map, he, hs] using h
+    linked_iff := by
+      intro n m p q
+      simpa only [Equiv.trans_apply, Interaction.Linked, Interaction.reindex_links, he, hs] using
+        g.linked_iff (e n) (e m) p q }
+  refine ⟨F, G, ?_, ?_⟩
+  · intro g
+    apply InstanceIso.ext
+    apply Equiv.ext
+    intro n
+    simp [F,G]
+  · intro g
+    apply InstanceIso.ext
+    apply Equiv.ext
+    intro n
+    simp [F,G]
+
+theorem groupoidWeight_reindex_injective {J K : Type u} (f : J → K)
+    (hf : Function.Injective f) (δ : Interaction J) (w : K → ℝ≥0∞) :
+    groupoidWeight w (δ.reindex f) = groupoidWeight (w ∘ f) δ := by
+  have ha : InstanceIso.autCard (δ.reindex f) = InstanceIso.autCard δ :=
+    (Nat.card_congr (reindexAutEquiv f hf δ)).symm
+  rw [groupoidWeight,groupoidWeight,ha]
+  simp [interactionWeight,List.map_map,Function.comp_def]
+
+theorem groupoidWeight_empty_singleton {J : Type u} (w : J → ℝ≥0∞) (i : J) :
+    groupoidWeight w (⟨[i], []⟩ : Interaction J) = w i := by
+  have ha : InstanceIso.autCard (⟨[i], []⟩ : Interaction J) = 1 := by
+    apply InstanceIso.autCard_eq_one_iff.mpr
+    intro f n
+    apply Fin.ext
+    have h₁ := n.isLt
+    have h₂ := (f.toEquiv n).isLt
+    change n.val < 1 at h₁
+    change (f.toEquiv n).val < 1 at h₂
+    omega
+  simp [groupoidWeight,interactionWeight,ha]
+
 end QuantitativeCycle
 end Contraction
