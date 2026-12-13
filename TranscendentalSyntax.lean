@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.GroundProbeMarker
+import TranscendentalSyntax.Execution.GroundProbeAbstraction
 import TranscendentalSyntax.Execution.GroundRelabel
 import TranscendentalSyntax.Execution.ResourceSize
 import TranscendentalSyntax.Execution.ResourceScannerExecution
