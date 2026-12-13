@@ -1268,65 +1268,10 @@ By Lemma~\ref{lem:residual-functor}, $Z(\mathcal{C})$ does not depend on the
 representatives, and $Z(X_B) = Z(\Igr_B(X))$, over the classes of
 $\Igr_B(X)$ (Definition~\ref{def:residual-programme}).
 
-\begin{lemma}[Cycle index and character]\label{lem:two-forms}
-For a programme $X$ with finitely many indices of each degree,
-\[
-  Z(X) = \sum_{n, K} \frac{z^n}{|\Aut K|} \sum_{y \in \Aut K}
-    \chi_X[n, K](y) \, [L_K; y].
-\]
-So the coefficient of $z^n [L_K; y]$ in $Z(X)$ is $\chi_X[n, K](y) /
-|C(y)|$, where $C(y)$ is the centraliser of $y$ in $\Aut K$, and $Z(X)$ and
-$\chi_X$ determine each other.
-\end{lemma}
-% status: by hand, proof in the paper
-
-\begin{proof}
-Let $L_j$ be a variant of $L_K$, $b_j \colon L_j \to L_K$ a variant map, and
-$H_j$ the image of $g \mapsto b_j g b_j^{-1}$. Its fibres have
-$|G_j| / |H_j|$ elements, so the kernel cancels:
-$\frac{1}{|G_j|} \sum_{g} [L_j; g] = \frac{1}{|H_j|} \sum_{h \in H_j}
-[L_K; h]$. The variant maps $L_j \to L_K$ are the $y b_j$, and
-$(j, y b_j) = (j, y' b_j)$ exactly when $y' \in y H_j$. So the part of
-$F_X[n, K]$ over $j$ is the set of the cosets $c H_j$, and $c H_j$ is fixed
-by the elements $c h c^{-1}$, $h \in H_j$, with $[L_K; c h c^{-1}] =
-[L_K; h]$ by transport along $c$. Summing over the $|\Aut K| / |H_j|$
-cosets, the part over $j$ adds $(|\Aut K| / |H_j|) \sum_{h \in H_j}
-[L_K; h]$ to $\sum_y \chi_X[n, K](y) \, [L_K; y]$. A conjugacy class has
-$|\Aut K| / |C(y)|$ elements.
-\end{proof}
-
-\PaperI\ computes the character of an execution from that of the programme,
-by a substitution over interactions of clauses with all their symmetries.
-Let $U_X$ be the programme with one index for each labelled configuration $K$
-of a list of $X$, with the list $L_K$, the group $\Aut K$ acting by itself,
-degree and weight $1$, and the obligations of $X$. For an automorphism
-$\gamma = (\alpha, g)$ of an interaction over $U_X$ and a cycle
-$c = (v, \alpha(v), \dots, \alpha^{l-1}(v))$ of $\alpha$, of length
-$|c| = l$, on instances of index $K_c$, the class of the \emph{holonomy}
-$\hol_c \gamma := g_{\alpha^{l-1}(v)} \cdots g_{\alpha(v)} \, g_v \in
-\Aut K_c$ does not depend on $v$. By Lemma~\ref{lem:two-forms}, the theorem
-of~\PaperI\ reads as follows.
-
-\begin{theorem}[Counts compose~\PaperI]\label{thm:counts-compose}
-For a programme $X$ with finitely many indices of each degree, a set of
-symbols $B$ and a set of obligations $O$,
-\[
-  Z\bigl(\Igr_{B,O}(X)\bigr) = \sum_{[\Gamma]} \frac{1}{|\Aut\Gamma|}
-  \sum_{\gamma \in \Aut\Gamma} [\res\Gamma; \gamma] \prod_c
-  \chi_X[K_c](\hol_c \gamma)\bigl(z^{|c|}\bigr),
-\]
-over the classes of $\Igr_{B,O}(U_X)$ and the cycles $c$ of the permutation
-of instances of $\gamma$; only finitely many classes contribute in each
-degree.
-\end{theorem}
-% status: proved in [I], in its subsection Counts compose through
-% characters, in the form of characters; restated here with Lemma
-% lem:two-forms
-
-A cycle of length $l$ contributes the character of $X$ at its holonomy, with
-$z^l$ for $z$, as in P\'olya's substitution. The operator form below
-computes the same series with three operators; we prove it directly, in the
-numbered form of the proof of Theorem~\ref{thm:correspondence}.
+\PaperI\ computes the characters of an execution by a sum over
+interactions, in its corollary ``Characters of executions'';
+Theorem~\ref{thm:cycle-index} computes the cycle index of the same
+groupoid.
 
 \begin{definition}[Twisted expectation]\label{def:twisted-expectation}
 For a set of symbols $B$ and a requirement set $R$, the \emph{twisted

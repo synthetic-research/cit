@@ -192,9 +192,10 @@ Around these results:
     \mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((X + Y)_{A \cup B}\bigr).
   \]
   No rigidity is assumed, and the identity holds at $z = 1$ with weights in
-  $[0, \infty]$ (Corollary~\ref{cor:at-one}). Staging on sets and, for
-  finite executions, on counts follow
-  (Corollaries~\ref{cor:staging-sets} and~\ref{cor:staging-counts}).
+  $[0, \infty]$ (Corollary~\ref{cor:at-one}). Staging on sets follows
+  (Corollary~\ref{cor:staging-sets}); under closure, \PaperI\ proves
+  staging on counts for finite executions, in its theorem ``Counting under
+  closure''.
 \item \emph{Staging adds multiplicities} (Theorem~\ref{thm:multiplicities}).
   Execution extends to multiplicities $m$, functions from symbols to natural
   numbers, by $\E_{m,R} := \cp_{|m|,R} \, e^{\D_{m,R}}$, where $\D_{m,R}$
@@ -221,7 +222,8 @@ Around these results:
   symmetries, the groupoid weights are the only ones
   for which listing a clause twice, with weights $w_1$ and $w_2$, is the same
   as listing it once with weight $w_1 + w_2$. Staging alone forces the same
-  weights on the cycles of the witness above.
+  weights on the cycles of the witness above, as \PaperI\ shows in its
+  proposition ``The weights are forced''.
 \item \emph{Order two} (Section~\ref{sec:contraction}). $\D_B$ is a
   differential operator of order two. Its bracket
   $\fus{F}{G}_B = \D_B(FG) - \D_B(F)G - F\D_B(G)$ joins a configuration of
@@ -379,7 +381,7 @@ execution as a polynomial functor, for the staging theorem, which states
 staging as an equivalence of groupoids, with an exact condition for a fixed
 set of obligations, and which Section~\ref{sec:two-routes} compares with the
 algebraic form, for the groupoid form of staging with multiplicities, for
-the theorem that counts compose through characters, and for what is known
+the characters of executions, and for what is known
 about staging on sets and on counts. \PaperIII\ studies the
 logical semantics of the same execution: the tests of orthogonality, the
 category of programmes at $z = 1$, and its types. We cite it for the
@@ -388,8 +390,7 @@ and for the growth of the total weight of the classes.
 
 Every theorem, proposition, lemma and corollary is proved in the paper,
 except the hardness in Corollary~\ref{cor:has-class-undecidable}, which
-\PaperIII\ proves, and Theorem~\ref{thm:counts-compose}, which restates a
-theorem of~\PaperI. The
+\PaperIII\ proves. The
 closure case on the unlabelled algebra is also proved in Lean, in the
 library \cite{TSRepo}, in the following forms: Facts~\ref{fact:tidy}
 and~\ref{fact:staged}; Lemmas~\ref{lem:stages} and~\ref{lem:separate};

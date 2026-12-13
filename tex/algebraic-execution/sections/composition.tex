@@ -1214,153 +1214,18 @@ $z^n K$ in $\mu(X_B)$ is a sum of positive groupoid weights, one for each
 class of degree $n$ with residual $K$.
 \end{proof}
 
-For closure programmes, \PaperI\ proves staging on sets directly, by expanding
-and collapsing interactions. On counts, a class counts $1$, while its
-groupoid weight is its weight divided by the order of its automorphism group.
-The two agree when the weights are $1$ and the classes are \emph{rigid}: when
-their only automorphism is the identity. Two lemmas give rigidity when an
-execution is finite. The \emph{link graph} of an interaction has its
-instances as vertices and one edge for each link. It is a \emph{tree} when it
-is connected and has no cycle; in particular it then has no link inside one
-instance and no two links between the same two instances.
-
-\begin{lemma}[Finite executions are trees]\label{lem:trees}
-Let $Z$ be a programme and $B$ a set of symbols.
-\begin{enumerate}
-\item If $\Igr_B(Z)$ has finitely many classes, the link graph of every
-  accepted interaction over $Z$ on $B$ is a tree.
-\item If $Z$ has trivial groups, an accepted interaction whose link graph is
-  a tree has no automorphism other than the identity.
-\end{enumerate}
-\end{lemma}
-% status: by hand, proof in the paper
-
-\begin{proof}
-(1) Let $\Gamma$ be accepted, with a cycle in its link graph, and let
-$\{(u, p), (u', p')\}$ be a link on the cycle, with $u = u'$ when it lies
-inside one instance. Take two copies of $\Gamma$ on disjoint sets of new
-instances, writing $v^1$ and $v^2$ for the copies of $v$, and replace the two
-copies of this link by $\{(u^1, p), (u'^2, p')\}$ and $\{(u^2, p), (u'^1,
-p')\}$. Call the result $\Gamma_2$. Each link of $\Gamma_2$ joins the same
-two labelled items as a link of $\Gamma$, so it is admissible on $B$. The
-link removed lies on a cycle, so each copy stays connected without it, and
-the new links join the copies: $\Gamma_2$ is connected. An occurrence of
-$\Gamma_2$ is linked exactly when the occurrence of $\Gamma$ it copies is, and
-has the same label, so $\Gamma_2$ is complete. If $\theta$ unifies the
-equations of $\Gamma$, the substitution that sends the variable $x_{v^i}$ to
-$\theta(x_v)$ unifies those of $\Gamma_2$, since each link of $\Gamma_2$ is
-sent to a link of $\Gamma$ when the two copies are identified. So $\Gamma_2$
-is accepted, of degree $2 \deg \Gamma$. Its link graph has a cycle: a path
-from $u'$ to $u$ in $\Gamma$ that avoids the link, taken in both copies, with
-the two new links. Repeating gives accepted interactions of degree
-$2^m \deg \Gamma$ for every $m$, and $\deg \Gamma \ge 1$. Isomorphisms keep
-degrees, so these lie in infinitely many classes.
-
-(2) Let $\alpha$ be an automorphism; with trivial groups, it maps each
-occurrence $(v, p)$ to $(\alpha(v), p)$. It is an automorphism of the link
-graph, so it fixes the centre of the tree, which is a vertex or an edge:
-removing all the leaves of a finite tree repeatedly ends with one vertex or
-one edge, and automorphisms map leaves to leaves. Suppose that $\alpha$
-exchanges the two ends $u \ne u'$ of a link $\{(u, p), (u', p')\}$, the only
-link between them. Its image $\{(u', p), (u, p')\}$ is a link between the
-same instances, so it is the same link, and $p = p'$. Since $\alpha$ keeps
-indices, $u$ and $u'$ carry the same list, so the link joins two items with
-the same label, which have the same sign. A link joins labels of opposite
-signs, so this is impossible. So $\alpha$ fixes an instance $u$. For each
-link $\{(u, p), (v, q)\}$ at $u$, its image $\{(u, p), (\alpha(v), q)\}$ is a
-link at the occurrence $(u, p)$, which lies in only one link; so
-$\alpha(v) = v$. The link graph is connected, so $\alpha$ fixes every
-instance, and it is the identity.
-\end{proof}
-
-The second lemma expands an interaction of the second stage into one of the
-direct execution. It is the object part of the expansion of~\PaperI, under
-closure.
-
-\begin{lemma}[Expansion]\label{lem:expansion}
-Let $X$ and $Y$ be programmes under closure, $A$ and $B$ sets of symbols,
-and suppose that no literal of $Y$ is on $A$. Let $\Delta$ be an accepted
-interaction over $X_A + Y$ on $B$. Replace each instance $v$ of $\Delta$ of
-an index $\kappa$ of $X_A$ by a copy of $\delta_\kappa$ on new instances of
-$X$, and attach each link of $\Delta$ at the occurrences of these copies
-that its ends stand for: the position $p$ of $\res(\delta_\kappa)$ stands
-for an unlinked occurrence of $\delta_\kappa$. The result $E(\Delta)$ is an
-accepted interaction over $X + Y$ on $A \cup B$, whose residual is a variant
-of $\res(\Delta)$. The link graph of $\Delta$ is obtained from that of
-$E(\Delta)$ by contracting each copy of a $\delta_\kappa$, which is
-connected, to one vertex.
-\end{lemma}
-% status: by hand, proof in the paper
-
-\begin{proof}
-The links of the copies are on $A$ and those of $\Delta$ on $B$; they use
-disjoint sets of occurrences, since $\Delta$ links only occurrences left
-unlinked by the $\delta_\kappa$; and residuals keep labels, so every link is
-admissible on $A \cup B$. The copies are connected and $\Delta$ is connected,
-so $E(\Delta)$ is connected; and the last sentence holds by construction.
-Under closure an occurrence is required on $A \cup B$ exactly when its label
-is a literal on $A \cup B$. Such an occurrence of a copy is linked inside the
-copy if it is on $A$, since $\delta_\kappa$ is complete; otherwise it is on
-$B$, it stands for an occurrence of $\Delta$, and $\Delta$ links it. An
-occurrence of $Y$ is on no symbol of $A$, and if it is on $B$, $\Delta$ links
-it. So $E(\Delta)$ is complete.
-
-Let $E$ be the set of equations of the links of the copies, and $E'$ that of
-the links of $\Delta$, written between the values of $E(\Delta)$. The copies
-have their variables apart, so the union $\theta$ of tidy principal unifiers
-of their equations is a principal unifier of $E$. By
-Fact~\ref{fact:tidy}(2), $\theta$ sends the values of the unlinked
-occurrences of each copy to those of $\res(\delta_\kappa)$, up to a renaming
-of the variables of that copy; these renamings together form one renaming
-$\rho$, and $\theta(E')$ is $\rho$ applied to the equations of $\Delta$. By
-Fact~\ref{fact:staged}(2), $E \cup E'$ is solvable, since the equations of
-$\Delta$ are, and if $\sigma$ is a principal unifier of the equations of
-$\Delta$, then $\rho \sigma \rho^{-1} \circ \theta$ is a principal unifier of
-$E \cup E'$. The unlinked occurrences of $E(\Delta)$ are those of $\Delta$,
-with the same labels, and this unifier sends their values to $\rho$ applied
-to the values of $\res(\Delta)$.
-\end{proof}
-
-\begin{corollary}[Staging on counts]\label{cor:staging-counts}
-Let $X$ and $Y$ be closure programmes with finite index sets and with degrees
-and weights $1$, let $A$ and $B$ be sets of symbols, and let no literal of
-$Y$ be on $A$. Suppose that $(X_A^\flat + Y)_B$ or $(X + Y)_{A \cup B}$ has
-finitely many classes. Then both have finitely many, and the same number of
-classes with each residual, up to variants.
-\end{corollary}
-% status: by hand, proof in the paper
-
-\begin{proof}
-First, $(X + Y)_{A \cup B}$ has finitely many classes. If $(X_A^\flat +
-Y)_B$ has, so has $(X_A + Y)_B$, whose classes are unions of classes of the
-first, since the groups only add isomorphisms. The coefficients of
-$\mu((X_A + Y)_B)$ are then nonzero in finitely many degrees, and so are
-those of $\mu((X + Y)_{A \cup B})$, by
-Corollary~\ref{cor:closure-staging}. Every class of $(X + Y)_{A \cup B}$
-adds a positive term to the coefficient of its degree, so these classes
-occupy finitely many degrees, and each degree holds finitely many of them,
-since the index sets are finite and degrees are at least $1$.
-
-So, by Lemma~\ref{lem:trees}(1), the link graph of every accepted interaction
-over $X + Y$ on $A \cup B$ is a tree. Let $\Delta$ be an accepted interaction
-over $X_A + Y$ on $B$. By Lemma~\ref{lem:expansion}, the link graph of
-$E(\Delta)$ is a tree. Each copy of a $\delta_\kappa$ in it is a connected
-subgraph, hence a tree, so $\Aut\delta_\kappa$ is trivial, by
-Lemma~\ref{lem:trees}(2). The link graph of $\Delta$ is the tree with these
-subtrees contracted, so $\Delta$ is rigid, by Lemma~\ref{lem:trees}(2)
-applied to $X_A^\flat + Y$, and the groups of the clauses it uses are
-trivial. So the accepted interactions over $X_A + Y$ and over
-$X_A^\flat + Y$ have the same isomorphisms, and the same classes; every
-class on either side is rigid and has the weight $1$, hence the groupoid
-weight $1$. By Corollary~\ref{cor:closure-staging}, the coefficient of
-$z^n K$ counts the classes of degree $n$ with residual $K$ on each side, and
-these counts are equal. Summing over $n$ gives the claim, and the staged side
-also has finitely many classes.
-\end{proof}
-
-In~\PaperI, staging on counts also covers the case in which $X_A$ has
-finitely many classes. That case does not follow from the weighted identity
-alone, and we do not derive it here.
+On counts, a class counts $1$, while its groupoid weight is its weight
+divided by the order of its automorphism group. The two agree when the
+weights are $1$ and the classes are \emph{rigid}: when their only
+automorphism is the identity. Under closure, \PaperI\ proves staging on
+counts in its theorem ``Counting under closure'', for a second stage on a
+set of symbols that contains $A$ and a rest with no literal on $A$: the
+staged and the direct executions have the same number of classes with each
+residual, up to variants, when either of them has finitely many classes,
+and also when $X_A$ has. This applies to closure programmes $X$ and $Y$
+with no literal of $Y$ on $A$, and to every $B$: neither $X_A^\flat$ nor $Y$
+then has a literal on $A$, so $(X_A^\flat + Y)_B = (X_A^\flat + Y)_{A \cup B}$,
+a second stage on a set that contains $A$.
 
 \subsection{The witness, revisited}
 
@@ -1466,32 +1331,16 @@ its groupoid weight divided by its weight.
 Let $\varpi$ be a function on interactions of closure programmes, with
 $\varpi(\Gamma) = 1$ when $\Aut\Gamma$ is trivial, and write
 $\mu^\varpi(X_A)$ for the series with $\varpi(\Gamma) \, w(\Gamma)$ in place
-of $w(\Gamma) / |\Aut\Gamma|$.
-\begin{enumerate}
-\item Suppose that $\varpi$ depends only on the shape, and that for every
-  closure programme, splitting an index into two, with the same list and
-  degree and weights $w'$ and $w''$, leaves $\mu^\varpi(X_A)$ unchanged when
-  the original weight is $w' + w''$. Then $\varpi(\Gamma) = 1/|\Aut\Gamma|$ for
-  every accepted interaction $\Gamma$.
-\item Suppose that staging holds with $\varpi$ for the witness with $m$
-  distinct caps:
-  \[
-    \mu^\varpi\bigl((X^\varpi_{\sy b} + Y)_{\sy e}\bigr)
-    = \mu^\varpi\bigl((X + Y)_{\{\sy b, \sy e\}}\bigr),
-  \]
-  for $X = w z \, [\sy b^+, \sy b^-, \sy e^+]$ and
-  $Y = \sum_{i = 1}^m w_i z \, [\sy e^-, \sy a_i]$ with distinct constants
-  $\sy a_i$, where $X^\varpi_{\sy b}$ has the trivial group and the weight
-  $\varpi(\kappa) \, w(\kappa)$ on each class $\kappa$. Then $\varpi = 1/m$
-  on the $m$-cycle on $\sy b$, whose automorphism group is its rotation
-  group, of order $m$.
-\end{enumerate}
+of $w(\Gamma) / |\Aut\Gamma|$. Suppose that $\varpi$ depends only on the
+shape, and that for every closure programme, splitting an index into two,
+with the same list and degree and weights $w'$ and $w''$, leaves
+$\mu^\varpi(X_A)$ unchanged when the original weight is $w' + w''$. Then
+$\varpi(\Gamma) = 1/|\Aut\Gamma|$ for every accepted interaction $\Gamma$.
 \end{proposition}
-% status: by hand, proof in the paper; computed, checks C2 and C8 of
-% Appendix A
+% status: by hand, proof in the paper; computed, check C8 of Appendix A
 
 \begin{proof}
-(1) Let $\Gamma$ be an accepted interaction of $X$ on $A$, using the
+Let $\Gamma$ be an accepted interaction of $X$ on $A$, using the
 indices $j \in J'$, with $k_j$ instances of index $j$. We first build a
 closure programme in which an interaction of the same shape is the only class
 with its residual. For each $j \in J'$, with list $L_j = [e_1, \dots,
@@ -1529,23 +1378,9 @@ one instance, and has the weight $1$. Hence
 \]
 and $\varpi(\Gamma) = \varpi(\Gamma^\sharp) = 1/|\Aut\Gamma^\sharp| =
 1/|\Aut\Gamma|$, since $\Gamma$ and $\Gamma^\sharp$ have the same shape.
-
-(2) Compare the coefficients of $w^m w_1 \cdots w_m z^{2m}$ and of the
-residual $[\sy a_1, \dots, \sy a_m]$. On $\{\sy b\}$, the classes of $X$
-are the $k$-cycles, one for each $k \ge 1$, with residual
-$[\sy e^+, \dots, \sy e^+]$ of length $k$, and $X^\varpi_{\sy b}$ gives the
-$k$-cycle the weight $\varpi(\kappa_k) w^k$. A connected interaction of
-$X^\varpi_{\sy b}$ with $Y$ that uses each cap once has one instance of the
-residual of $\kappa_m$, capped in one of $m!$ ways; these classes are rigid,
-and contribute $m! \, \varpi(\kappa_m)$. A connected interaction of $X + Y$
-with this residual is a cycle of $m$ copies on $\sy b$, capped by the
-$\sy a_i$ in a cyclic order: $(m - 1)!$ classes, rigid since the caps are
-distinct, which contribute $(m - 1)!$. So
-$\varpi(\kappa_m) = (m - 1)!/m! = 1/m$.
 \end{proof}
 
-Item~(2) is the witness read backwards: counts fail staging exactly because
-they give the cycles the weight $1$. Item~(1) needs no staging at all.
+The proposition needs no staging at all.
 Presentation invariance alone forces the groupoid weights, and
 Theorem~\ref{thm:weighted-staging} then shows that the forced weights stage.
 
@@ -1615,7 +1450,8 @@ residual (Theorem~\ref{thm:weighted-staging}, Example~\ref{ex:witness}). The
 counts themselves give every class the weight $1$, and by
 Proposition~\ref{prop:forced} no weights on the interactions of closure
 programmes other than the groupoid weights are invariant under the
-presentation, or stage on the witness. Repairing the
+presentation; on the cycles of the witness, staging alone forces them, by
+the proposition ``The weights are forced'' of~\PaperI. Repairing the
 counts needs more than a number per class: the groups of the residual
 programme $X_A$, with their actions, which the structural route of~\PaperI\
 keeps.
@@ -1659,7 +1495,7 @@ are. Both examples break (P1), and the weights do not weaken it.
 
 \paragraph{Sets, counts and weights.}
 Staging on sets (Corollary~\ref{cor:staging-sets}) needs privacy, and
-staging on counts (Corollary~\ref{cor:staging-counts}) needs rigidity as
+staging on counts, which~\PaperI\ proves under closure, needs rigidity as
 well. Weighted staging has the hypotheses of staging on sets, because the
 weights make counting an algebra homomorphism: the augmentation of an
 execution is the logarithm of the augmentation of an expectation, and
