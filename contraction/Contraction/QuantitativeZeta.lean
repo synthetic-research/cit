@@ -4164,6 +4164,152 @@ theorem split_scanner_enriched_subsingleton (D : Nat)
   exact (EnrichedExecution.mk_rep X A c).symm.trans
     ((EnrichedExecution.mk_eq_mk X A).mpr hi |>.trans (EnrichedExecution.mk_rep X A c'))
 
+
+/-! ## CR3.T: discharge the maximal-completion partner condition -/
+
+open ResourceScanner.Split in
+private theorem split_partner_var (s : ResourceScanner.Sym) (t : ResourceScanner.T)
+    (sg sg' : Sign) (hne : sg ≠ sg') :
+    Literal.Complementary ⟨sg,s,t⟩ ⟨sg',s,.var 0⟩ := by
+  refine ⟨hne,rfl,Term.var,fun _ => t,?_⟩
+  exact Term.subst_id t
+
+open ResourceScanner.Split in
+private theorem split_partner_of_output (D : Nat)
+    (f : Flow ResourceScanner.Sym) (hf : f ∈ combined D)
+    (a : Literal ResourceScanner.Sym)
+    (hc : a.Complementary ⟨.pos,f.output,f.right⟩) :
+    HasPartner (ResourceInteraction.programme
+      (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)) a :=
+  ⟨⟨f,hf⟩,1,_,rfl,hc⟩
+
+open ResourceScanner.Split in
+private theorem split_partner_of_input (D : Nat)
+    (f : Flow ResourceScanner.Sym) (hf : f ∈ combined D)
+    (a : Literal ResourceScanner.Sym)
+    (hc : a.Complementary ⟨.neg,f.input,f.left⟩) :
+    HasPartner (ResourceInteraction.programme
+      (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)) a :=
+  ⟨⟨f,hf⟩,0,_,rfl,hc⟩
+
+open ResourceScanner.Split in
+private theorem split_exit_partner (D : Nat) :
+    HasPartner (ResourceInteraction.programme
+      (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))
+      ⟨.neg,.p,(exit D).left⟩ := by
+  cases D with
+  | zero =>
+    have hm : leaf 0 ∈ source 0 := by simp [source]
+    apply split_partner_of_output 0 (splitFlow (leaf 0)) (split_mem 0 _ hm)
+    refine ⟨by decide,rfl,Term.var,
+      fun n => if n = 0 then .var 0 else .symbol .stop,?_⟩
+    change (record 0 0 .done (.var 0) (.symbol .stop)).subst Term.var =
+      (record 0 0 .done (.var 0) (.var 1)).subst _
+    rw [Term.subst_id,scanner_record_subst]
+    rfl
+  | succ D =>
+    have hm : upR (D+1) 0 ∈ source (D+1) := by
+      unfold source
+      apply List.mem_append_left
+      exact List.mem_flatMap.mpr ⟨0,List.mem_range.mpr (by omega),by simp⟩
+    apply split_partner_of_output (D+1) (splitFlow (upR (D+1) 0))
+      (split_mem (D+1) _ hm)
+    refine ⟨by decide,rfl,
+      fun _ => .pair (.var 0) (.var 1),
+      fun n => if n = 2 then .symbol .stop else .var n,?_⟩
+    change (record (D+1) 0 .done (.var 0) (.symbol .stop)).subst _ =
+      (record (D+1) 0 .done (.pair (.var 0) (.var 1)) (.var 2)).subst _
+    rw [scanner_record_subst,scanner_record_subst]
+    rfl
+
+open ResourceScanner.Split in
+private theorem split_negative_partner (D : Nat) (f : Flow ResourceScanner.Sym)
+    (hf : f ∈ combined D) (hs : selected f.input) :
+    HasPartner (ResourceInteraction.programme
+      (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))
+      ⟨.neg,f.input,f.left⟩ := by
+  rw [combined,List.mem_append] at hf
+  rcases hf with hf | hf
+  · obtain ⟨g,hg,rfl⟩ := List.mem_map.mp hf
+    have hg' := (List.mem_filter.mp hg).1
+    have ho : g.output = .p := of_decide_eq_true (List.mem_filter.mp hg).2
+    rcases source_input_cases D g hg' with ha | hp
+    · have he := source_input_a D g hg' ha
+      subst g
+      change selected .a at hs
+      exact False.elim (by simpa [selected,q] using hs)
+    · have hin := (split_hidden g hp ho).1
+      apply split_partner_of_output D wire (wire_mem D)
+      rw [hin]
+      exact split_partner_var q _ .neg .pos (by decide)
+  · simp only [G,List.mem_cons,List.not_mem_nil,or_false] at hf
+    rcases hf with rfl | rfl
+    · have hm : entry D ∈ source D := by simp [source]
+      apply split_partner_of_output D (splitFlow (entry D)) (split_mem D _ hm)
+      exact (split_partner_var .p _ .pos .neg (by decide)).symm
+    · exact split_exit_partner D
+
+open ResourceScanner.Split in
+private theorem split_positive_partner (D : Nat) (f : Flow ResourceScanner.Sym)
+    (hf : f ∈ combined D) (hs : selected f.output) :
+    HasPartner (ResourceInteraction.programme
+      (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))
+      ⟨.pos,f.output,f.right⟩ := by
+  rw [combined,List.mem_append] at hf
+  rcases hf with hf | hf
+  · obtain ⟨g,hg,rfl⟩ := List.mem_map.mp hf
+    have hg' := (List.mem_filter.mp hg).1
+    have ho : g.output = .p := of_decide_eq_true (List.mem_filter.mp hg).2
+    rcases source_input_cases D g hg' with ha | hp
+    · have he := source_input_a D g hg' ha
+      subst g
+      apply split_partner_of_input D wire (wire_mem D)
+      exact split_partner_var .p _ .pos .neg (by decide)
+    · have hout := (split_hidden g hp ho).2
+      apply split_partner_of_input D wire (wire_mem D)
+      rw [hout]
+      exact split_partner_var .p _ .pos .neg (by decide)
+  · simp only [G,List.mem_cons,List.not_mem_nil,or_false] at hf
+    rcases hf with rfl | rfl
+    · have hm : leaf D ∈ source D := by simp [source]
+      apply split_partner_of_input D (splitFlow (leaf D)) (split_mem D _ hm)
+      exact (split_partner_var q _ .neg .pos (by decide)).symm
+    · exact False.elim (by simpa [exit,selected,q] using hs)
+
+open ResourceScanner.Split in
+/-- Every selected source literal of the split scanner has an
+actual complementary source partner. The boundary exit uses the
+leaf at depth zero and the final return rule at positive depth. -/
+theorem split_scanner_partners (D : Nat) (i : SplitSource D) (k : Nat)
+    (a : Literal ResourceScanner.Sym)
+    (hi : (ResourceInteraction.programme Subtype.val i)[k]? = some (Item.literal a))
+    (hs : selected a.symbol) :
+    HasPartner (ResourceInteraction.programme
+      (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)) a := by
+  rcases k with _ | _ | k
+  · have he : (⟨.neg,i.val.input,i.val.left⟩ : Literal ResourceScanner.Sym) = a :=
+      Item.literal.inj (Option.some.inj hi)
+    subst a
+    exact split_negative_partner D i.val i.property hs
+  · have he : (⟨.pos,i.val.output,i.val.right⟩ : Literal ResourceScanner.Sym) = a :=
+      Item.literal.inj (Option.some.inj hi)
+    subst a
+    exact split_positive_partner D i.val i.property hs
+  · simp [ResourceInteraction.programme,Flow.clause] at hi
+
+open ResourceScanner.Split in
+theorem split_scanner_maximal_iff_closed (D : Nat) (δ : Interaction (SplitSource D)) :
+    δ.Accepted (ResourceInteraction.programme Subtype.val) selected .maximal ↔
+      δ.Accepted (ResourceInteraction.programme Subtype.val) selected .closed :=
+  maximal_closed_of_partners (split_scanner_partners D) δ
+
+open ResourceScanner.Split in
+theorem split_scanner_weighted_subsingleton (D : Nat) :
+    Subsingleton (EnrichedExecution
+      (EnrichedObject.embed (ResourceInteraction.programme
+        (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) selected) :=
+  split_scanner_enriched_subsingleton D (split_scanner_partners D)
+
 end ScannerAutomorphisms
 
 end QuantitativeZeta
