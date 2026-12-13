@@ -1,5 +1,6 @@
 import TranscendentalSyntax.Execution.ResourceResidual
 import TranscendentalSyntax.Terms.ResourcePathClosure
+import TranscendentalSyntax.Interactions.Invariance
 
 /-!
 # Reading an ordered interaction as its scoped term path
@@ -149,10 +150,8 @@ private theorem absent_slot_other (a b z : Nat) (h : a ≠ b)
 /-- Every variable of a scoped term is an instance slot. -/
 private theorem occurs_slot (n z : Nat) (t : Term Symbol)
     (h : ¬ Term.Absent z (t.rename (slot n))) : ∃ y, z = slot n y := by
-  classical
-  by_contra hn
-  apply h
-  exact Term.absent_subst_var (fun k _ he => hn ⟨k,he.symm⟩)
+  exact Classical.byContradiction fun hn =>
+    h (Term.absent_subst_var (fun k _ he => hn ⟨k,he.symm⟩))
 
 theorem read_interaction_fresh {d : Nat} {x : Nat → Nat} (h : Order δ d x) :
     (readPath (leftArg F δ) (rightArg F δ) x 0 d).freshScopes := by
