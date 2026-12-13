@@ -1,5 +1,5 @@
 import TranscendentalSyntax.Execution.ResourceSize
-import TranscendentalSyntax.Execution.ResourceScannerSize
+import TranscendentalSyntax.Execution.ResourceScannerPrincipal
 import TranscendentalSyntax.Terms.ResourcePathClosure
 import TranscendentalSyntax.Terms.TotalExecutableUnifier
 import TranscendentalSyntax.Terms.UnificationStableStatus
