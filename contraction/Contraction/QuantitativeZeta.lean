@@ -3163,5 +3163,154 @@ theorem unit_focus_all_iff [Fintype I] [Fintype J]
 
 end Focus
 
+
+/-! ## CR3.L: intrinsic finite-presentation rank
+
+Rank uses the maximum of a variant-invariant resource measure.
+The nonzero canonical representatives are necessary in every
+equivalent finite presentation and suffice to present the same
+ground coefficient function.
+-/
+section IntrinsicRank
+universe u u'
+variable {I : Type u} {J : Type u'} [Fintype I] [Fintype J]
+
+noncomputable def normalSupport (P : I → Term Symbol) (w : I → ℝ≥0∞) :
+    Finset (Term Symbol) := by
+  classical
+  exact (representativeSupport P).filter (fun s => indexedNormal P w s ≠ 0)
+
+theorem mem_normalSupport (P : I → Term Symbol) (w : I → ℝ≥0∞) (s : Term Symbol) :
+    s ∈ normalSupport P w ↔ s ∈ representativeSupport P ∧ indexedNormal P w s ≠ 0 := by
+  classical
+  unfold normalSupport
+  exact Finset.mem_filter
+
+/-- Rank of a flat indexed presentation, including every listed
+pattern. The normal support removes zero entries before measuring. -/
+noncomputable def presentationRank (measure : Term Symbol → Nat) (P : I → Term Symbol) : Nat :=
+  Finset.univ.sup (fun i => measure (P i))
+
+noncomputable def normalRank (measure : Term Symbol → Nat) (P : I → Term Symbol)
+    (w : I → ℝ≥0∞) : Nat :=
+  (normalSupport P w).sup measure
+
+/-- Every retained variant must occur in any presentation with
+the same canonical coefficient function. -/
+theorem normal_variant_required
+    (P : I → Term Symbol) (Q : J → Term Symbol) (w : I → ℝ≥0∞) (v : J → ℝ≥0∞)
+    (h : ∀ s, indexedNormal P w s = indexedNormal Q v s)
+    {s : Term Symbol} (hs : s ∈ normalSupport P w) :
+    ∃ j, Variant s (Q j) := by
+  have hn := (mem_normalSupport P w s).mp hs
+  have hmem : representative s ∈ representativeSupport Q := by
+    by_contra hm
+    exact hn.2 ((h s).trans (indexedNormal_absent Q v s hm))
+  obtain ⟨j,hj⟩ := representativeSupport_witness Q _ hmem
+  exact ⟨j,(representative_eq_iff _ _).mp hj.symm⟩
+
+theorem normalRank_minimal
+    (measure : Term Symbol → Nat)
+    (hinv : ∀ s t, Variant s t → measure s = measure t)
+    (P : I → Term Symbol) (Q : J → Term Symbol) (w : I → ℝ≥0∞) (v : J → ℝ≥0∞)
+    (h : ∀ s, indexedNormal P w s = indexedNormal Q v s) :
+    normalRank measure P w ≤ presentationRank measure Q := by
+  apply Finset.sup_le
+  intro s hs
+  obtain ⟨j,hj⟩ := normal_variant_required P Q w v h hs
+  rw [hinv s (Q j) hj]
+  exact Finset.le_sup (f := fun j => measure (Q j)) (Finset.mem_univ j)
+
+/-- Select an original source pattern rather than renaming it.
+This preserves any pointwise source-side restriction, including
+balanced linearity, without an extra invariance assumption. -/
+noncomputable def normalSource (P : I → Term Symbol) (w : I → ℝ≥0∞)
+    (s : ↥(normalSupport P w)) : I :=
+  Classical.choose (representativeSupport_witness P s.val
+    ((mem_normalSupport P w s.val).mp s.property).1)
+
+theorem normalSource_rep (P : I → Term Symbol) (w : I → ℝ≥0∞)
+    (s : ↥(normalSupport P w)) :
+    representative (P (normalSource P w s)) = s.val :=
+  Classical.choose_spec (representativeSupport_witness P s.val
+    ((mem_normalSupport P w s.val).mp s.property).1)
+
+theorem normalSource_variant (P : I → Term Symbol) (w : I → ℝ≥0∞)
+    (s : ↥(normalSupport P w)) :
+    Variant (P (normalSource P w s)) s.val := by
+  apply (representative_eq_iff _ _).mp
+  rw [normalSource_rep,representativeSupport_fixed P s.val
+    ((mem_normalSupport P w s.val).mp s.property).1]
+
+/-- The nonzero normal support itself presents the same zeta
+function, not merely the same ground zero predicate. -/
+theorem indexedZeta_normalSupport (P : I → Term Symbol) (w : I → ℝ≥0∞)
+    (x : Term Symbol) :
+    indexedZeta (fun s : ↥(normalSupport P w) => P (normalSource P w s))
+      (fun s => indexedNormal P w s.val) x = indexedZeta P w x := by
+  classical
+  let T := representativeSupport P
+  let S := normalSupport P w
+  let a := aggregate P w
+  have hf (s : Term Symbol) (hs : s ∈ T) :
+      indexedNormal P w s = normalWeight T a s := by
+    unfold indexedNormal
+    rw [representativeSupport_fixed P s hs]
+  have hsub : S.filter (fun s => Instance x s) ⊆ T.filter (fun s => Instance x s) := by
+    intro s hs
+    obtain ⟨hs,hi⟩ := Finset.mem_filter.mp hs
+    exact Finset.mem_filter.mpr ⟨((mem_normalSupport P w s).mp hs).1,hi⟩
+  calc
+    _ = ∑ s ∈ S.filter (fun s => Instance x s), indexedNormal P w s := by
+      unfold indexedZeta
+      have he : Finset.univ.filter
+          (fun s : ↥S => Instance x (P (normalSource P w s))) =
+          Finset.univ.filter (fun s : ↥S => Instance x s.val) := by
+        ext s
+        simp only [Finset.mem_filter,Finset.mem_univ,true_and]
+        exact ⟨fun h => h.trans (normalSource_variant P w s).1,
+          fun h => h.trans (normalSource_variant P w s).2⟩
+      rw [he]
+      rw [← Finset.sum_attach]
+      rw [Finset.attach_filter]
+      rfl
+    _ = ∑ s ∈ T.filter (fun s => Instance x s), indexedNormal P w s := by
+      apply Finset.sum_subset hsub
+      intro s hs hn
+      have ht := Finset.mem_filter.mp hs
+      by_contra hne
+      exact hn (Finset.mem_filter.mpr ⟨(mem_normalSupport P w s).mpr ⟨ht.1,hne⟩,ht.2⟩)
+    _ = zeta T (normalWeight T a) x := by
+      unfold zeta
+      apply Finset.sum_congr rfl
+      intro s hs
+      exact hf s (Finset.mem_filter.mp hs).1
+    _ = zeta T a x := normal_zeta T a x
+    _ = _ := zeta_aggregate P w T (mem_representativeSupport P) x
+
+/-- Attainment with original-source representatives and the
+optimal maximum variant-invariant resource measure. -/
+theorem normalRank_attained
+    (fresh : FreshSupply Symbol) (measure : Term Symbol → Nat)
+    (hinv : ∀ s t, Variant s t → measure s = measure t)
+    (P : I → Term Symbol) (w : I → ℝ≥0∞) :
+    let Q := fun s : ↥(normalSupport P w) => P (normalSource P w s)
+    let v := fun s : ↥(normalSupport P w) => indexedNormal P w s.val
+    (∀ s, indexedNormal P w s = indexedNormal Q v s) ∧
+      presentationRank measure Q = normalRank measure P w := by
+  classical
+  dsimp
+  have h := (indexed_normal_iff fresh P
+    (fun s : ↥(normalSupport P w) => P (normalSource P w s)) w
+    (fun s => indexedNormal P w s.val)).mp
+    (fun x _ => (indexedZeta_normalSupport P w x).symm)
+  refine ⟨h,le_antisymm ?_ (normalRank_minimal measure hinv _ _ _ _ h)⟩
+  apply Finset.sup_le
+  intro s _
+  rw [hinv _ _ (normalSource_variant P w s)]
+  exact Finset.le_sup (f := measure) s.property
+
+end IntrinsicRank
+
 end QuantitativeZeta
 end Contraction
