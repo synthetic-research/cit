@@ -493,9 +493,10 @@ private theorem weightedExecution_embed_moduleTerm {J : Type u}
     exact groupoidWeight_rep_mk X w A h'
   unfold moduleTerm
   rw [Set.indicator_apply, hw]
+  simp only [Set.mem_setOf_eq]
   by_cases hp : LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c) R
-  · rw [if_pos hp, if_pos (hv'.mpr hp)]
-  · rw [if_neg hp, if_neg (fun hR => hp (hv'.mp hR))]
+  · rw [ite_eq_left hp, ite_eq_left (hv'.mpr hp)]
+  · rw [ite_eq_right hp, ite_eq_right (fun hR => hp (hv'.mp hR))]
 
 private theorem moduleTerm_union_inl {J K : Type u} {F : J → Clause Symbol}
     {G : K → Clause Symbol} {A B : Symbol → Prop}
@@ -524,8 +525,8 @@ private theorem moduleTerm_union_inl {J K : Type u} {F : J → Clause Symbol}
   unfold moduleTerm
   rw [hw]
   by_cases hp : LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c) R
-  · rw [if_pos hp, if_pos (hv.symm.trans hp)]
-  · rw [if_neg hp, if_neg (fun hR => hp (hv.trans hR))]
+  · rw [ite_eq_left hp, ite_eq_left (hv.symm.trans hp)]
+  · rw [ite_eq_right hp, ite_eq_right (fun hR => hp (hv.trans hR))]
 
 private theorem moduleTerm_union_inr {J K : Type u} {F : J → Clause Symbol}
     {G : K → Clause Symbol} {A B : Symbol → Prop}
@@ -554,8 +555,8 @@ private theorem moduleTerm_union_inr {J K : Type u} {F : J → Clause Symbol}
   unfold moduleTerm
   rw [hw]
   by_cases hp : LabelledClause.Variant ((EnrichedObject.ofModule G B).clauses c) R
-  · rw [if_pos hp, if_pos (hv.symm.trans hp)]
-  · rw [if_neg hp, if_neg (fun hR => hp (hv.trans hR))]
+  · rw [ite_eq_left hp, ite_eq_left (hv.symm.trans hp)]
+  · rw [ite_eq_right hp, ite_eq_right (fun hR => hp (hv.trans hR))]
 
 /-- Weighted execution of disjoint private modules is additive at
 every labelled residual coefficient, not only at the empty clause. -/
@@ -609,7 +610,7 @@ theorem weightedExecution_empty {J : Type u} (v : J → ℝ≥0∞) :
   rw [hr] at hp
   have hi := Execution.isomorphic_rep _ _ .maximal δ h
   unfold moduleTerm
-  rw [if_pos hp.symm]
+  rw [ite_eq_left hp.symm]
   rw [groupoidWeight_eq_of_isomorphic (linksAtInstances_of_admissible h.admissible)
     (linksAtInstances_of_admissible (Execution.rep_accepted _ _ _ _).admissible) hi]
   exact groupoidWeight_empty_singleton v j
