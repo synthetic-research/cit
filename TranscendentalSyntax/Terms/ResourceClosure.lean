@@ -102,8 +102,12 @@ theorem absent_iff_count_zero (x : Nat) (t : Term Symbol) :
     Term.Absent x t ↔ countVar x t = 0 := by
   induction t with
   | var y =>
-    change x ≠ y ↔ (if x = y then 1 else 0) = 0
-    by_cases h : x = y <;> simp [h]
+    change y ≠ x ↔ (if x = y then 1 else 0) = 0
+    by_cases h : x = y
+    · subst y
+      simp
+    · have hn : y ≠ x := Ne.symm h
+      simp [h, hn]
   | symbol _ => simp [Term.Absent, countVar]
   | pair a b ih₁ ih₂ =>
     change (Term.Absent x a ∧ Term.Absent x b) ↔ countVar x a + countVar x b = 0
@@ -183,7 +187,7 @@ theorem subst_eq_on_occ {t : Term Symbol} {ρ : Nat → Term Symbol}
     ρ x = .var x := by
   induction t with
   | var y =>
-    have he : x = y := Classical.byContradiction hx
+    have he : y = x := Classical.byContradiction hx
     subst y
     exact h
   | symbol _ => exact False.elim (hx trivial)
@@ -204,7 +208,7 @@ theorem count_le_subst {ρ : Nat → Term Symbol} {x y : Nat}
     · subst z
       simp [countVar, he]
     · simp [countVar, hz]
-  | symbol _ => rfl
+  | symbol _ => exact Nat.le_refl 0
   | pair a b ih₁ ih₂ =>
     simp only [countVar, Term.subst_pair]
     omega
