@@ -190,7 +190,14 @@ groups, the total number of classes and the tests of ES2022. They keep the
 counts over each residual exactly when every reattachment of a staged
 interaction is isomorphic to it, which holds under a rigidity condition, and
 not in general: forgetting the groups does not commute with execution
-(Example~\ref{ex:forgetting-twice}). The orders of the groups, as weights
+(Example~\ref{ex:forgetting-twice}). Counts need the characters, not the
+groups: the counts theorem computes the character of an execution, which
+counts the frames of its classes that each automorphism of a labelled
+clause fixes, from the character of the programme, as P\'olya's
+substitution does; so counts compose through characters over any number of
+stages, and the cycle types of the groups do not suffice
+(Theorem~\ref{thm:counts-compose}, Corollary~\ref{cor:factoring} and
+Proposition~\ref{prop:cycle-types}). The orders of the groups, as weights
 $w/|\Aut|$, keep the weighted counts with no rigidity hypothesis
 (Theorem~\ref{thm:weights}), and no other function of the order of the
 group does (Proposition~\ref{prop:weights-forced}).
@@ -326,6 +333,10 @@ the claim of Maestracci's thesis that its reduction and expansion are
 mutually inverse \cite[p.~143]{Maestracci2025}, a claim that fails on
 counts (Section~\ref{sec:related-stellar}); the results under structural
 maximality; the forced weights and what each observation needs; the
+counts theorem, which extends P\'olya's substitution to polynomials over
+groupoids with arbitrary groups (Theorem~\ref{thm:counts-compose}); full
+abstraction for counts under closure, when the residual values are literals
+with one sign for each symbol (Theorem~\ref{thm:full-counts}); the
 representations by stubs and gadgets and their limits; and the failures of
 the sources' compositional statements.
 
@@ -349,8 +360,8 @@ execution, contextual staging on sets and, under rigidity, on counts, and the
 weighted counts when the symbols executed first are among those executed
 second. We prove the normal forms of obligations, the staging theorem for
 programmes with groups, its consequences and coherence, the weighted counts
-in general, Section~\ref{sec:polynomial}, the representations and the
-limits by hand.
+in general, the counts theorem and full abstraction for counts,
+Section~\ref{sec:polynomial}, the representations and the limits by hand.
 Appendix~\ref{app:check} describes a computation that checks the staging
 theorem on small ground programmes, and
 Appendix~\ref{app:check-multiplicities} one that checks staging with
