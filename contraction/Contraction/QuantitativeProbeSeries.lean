@@ -235,11 +235,11 @@ theorem weightedExecution_rational_tomography {κ : Type u}
     ((h q hq).trans (weightedExecution_probe_finite_iff hne hs ht v _))
 
 
+omit [DecidableEq Symbol] in
 /-- An empty source clause has no link endpoints. If it occurs in a
 connected admissible interaction, that interaction must consist of
 that single instance, with no links. This applies even when the
 source has repeated empty clauses at different indices. -/
-omit [DecidableEq Symbol] in
 theorem empty_instance_isolated {J : Type u} {F : J → Clause Symbol}
     {A : Symbol → Prop} {δ : Interaction J}
     (ha : δ.Admissible F A) {n : Nat} {i : J}
@@ -311,6 +311,7 @@ theorem empty_singleton_accepted (J : Type u) (i : J) :
 def emptyClass {J : Type u} (i : J) : EmptyClass J Symbol :=
   Execution.mk _ _ _ ⟨[i], []⟩ (empty_singleton_accepted J i)
 
+omit [DecidableEq Symbol] in
 theorem emptyClass_injective (J : Type u) :
     Function.Injective (emptyClass (Symbol := Symbol) (J := J)) := by
   intro i j h
@@ -321,6 +322,7 @@ theorem emptyClass_injective (J : Type u) :
   rw [he] at hl
   exact (Option.some.inj hl).symm
 
+omit [DecidableEq Symbol] in
 theorem emptyClass_surjective (J : Type u) :
     Function.Surjective (emptyClass (Symbol := Symbol) (J := J)) := by
   intro c
@@ -421,12 +423,14 @@ noncomputable def reindexAutEquiv {J K : Type u} (f : J → K)
     apply InstanceIso.ext
     apply Equiv.ext
     intro n
-    simp [F,G,Equiv.trans_apply]
+    change e.symm (e (g.toEquiv (e.symm (e n)))) = g.toEquiv n
+    rw [e.symm_apply_apply, e.symm_apply_apply]
   · intro g
     apply InstanceIso.ext
     apply Equiv.ext
     intro n
-    simp [F,G,Equiv.trans_apply]
+    change e (e.symm (g.toEquiv (e (e.symm n)))) = g.toEquiv n
+    rw [e.apply_symm_apply, e.apply_symm_apply]
 
 theorem groupoidWeight_reindex_injective {J K : Type u} (f : J → K)
     (hf : Function.Injective f) (δ : Interaction J) (w : K → ℝ≥0∞) :
