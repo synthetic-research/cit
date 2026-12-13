@@ -24,6 +24,7 @@ theorem combined_full_ground (D : Nat) :
     obtain ⟨d,x,ho⟩ := order_exists ha.admissible
     have hc := no_closed_cycle ho ha
     obtain ⟨μ,hμ⟩ := Interaction.solvable_iff_unifier.mp ha.solvable
+    change δ.unifier (ResourceInteraction.programme Subtype.val) = some μ at hμ
     have hp := split_resolventWith_pair ho ha hc μ
     change GroundInstance (δ.resolvent (ResourceInteraction.programme Subtype.val)) C at hC
     rw [Interaction.resolvent,hμ,Option.getD_some] at hC
