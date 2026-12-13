@@ -1,5 +1,6 @@
 import Contraction.QuantitativeCycle
-import TranscendentalSyntax.Execution.QuantitativeWordClasses
+import TranscendentalSyntax.Execution.QuantitativeWords
+import TranscendentalSyntax.Execution.QuantitativeWordRotation
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.GroupTheory.GroupAction.Quotient
 
@@ -18,7 +19,7 @@ open TranscendentalSyntax.QuantitativeCycle
 open scoped BigOperators
 
 universe u v
-variable {X : Type u} {Y : Type v} {n : ℕ} [NeZero n]
+variable {X : Type u} {Y : Type v} {ι : Type*} {n : ℕ} [NeZero n]
 
 local instance wordAction : AddAction (Fin n) (Fin n → X) where
   vadd k f := shift f k
@@ -31,40 +32,40 @@ local instance wordAction : AddAction (Fin n) (Fin n → X) where
 theorem word_vadd (f : Fin n → X) (k : Fin n) :
     k +ᵥ f = shift f k := rfl
 
-def doubledStabilizer (f : Fin n → X) :
-    AddAction.stabilizer (Fin n) f → Stabilizer (word f) :=
+def doubledStabilizer (label : X → ι) (f : Fin n → X) :
+    AddAction.stabilizer (Fin n) f → Stabilizer (word (label ∘ f)) :=
   fun k => ⟨⟨2*k.val.val,by rw [word_length]; omega⟩,
-    (word_rotation f f k.val).mpr (fun j => congrFun k.property j)⟩
+    (word_rotation (label ∘ f) (label ∘ f) k.val).mpr (fun j => congrArg label (congrFun k.property j))⟩
 
-theorem doubledStabilizer_bijective (f : Fin n → X) :
-    Function.Bijective (doubledStabilizer f) := by
+theorem doubledStabilizer_bijective (label : X → ι) (hinj : Function.Injective label) (f : Fin n → X) :
+    Function.Bijective (doubledStabilizer label f) := by
   constructor
   · intro k l h
-    have he := congrArg (fun z : Stabilizer (word f) => z.val.val) h
+    have he := congrArg (fun z : Stabilizer (word (label ∘ f)) => z.val.val) h
     change 2*k.val.val = 2*l.val.val at he
     exact Subtype.ext (Fin.ext (by omega))
   · intro k
     have hn : 0<n := Nat.pos_of_ne_zero (NeZero.ne n)
     have hk : k.val.val < 2*n := by simpa using k.val.isLt
-    have he := word_preserves_even f f hn hk k.property
+    have he := word_preserves_even (label ∘ f) (label ∘ f) hn hk k.property
     let j : Fin n := ⟨k.val.val/2,by omega⟩
     have hj : 2*j.val=k.val.val := by dsimp [j]; omega
-    have hp : preserves (word f) (word f) (2*j.val) := hj ▸ k.property
-    have hs : j +ᵥ f = f := funext ((word_rotation f f j).mp hp)
+    have hp : preserves (word (label ∘ f)) (word (label ∘ f)) (2*j.val) := hj ▸ k.property
+    have hs : j +ᵥ f = f := funext (fun k => hinj ((word_rotation (label ∘ f) (label ∘ f) j).mp hp k))
     exact ⟨⟨j,hs⟩,Subtype.ext (Fin.ext hj)⟩
 
-theorem card_word_stabilizer (f : Fin n → X) :
-    Nat.card (AddAction.stabilizer (Fin n) f) = InstanceIso.autCard (cycle (word f)) := by
+theorem card_word_stabilizer (label : X → ι) (hinj : Function.Injective label) (f : Fin n → X) :
+    Nat.card (AddAction.stabilizer (Fin n) f) = InstanceIso.autCard (cycle (word (label ∘ f))) := by
   rw [autCard_stabilizer _ (by rw [word_length]; have := NeZero.ne n; omega)]
-  exact Nat.card_congr (Equiv.ofBijective _ (doubledStabilizer_bijective f))
+  exact Nat.card_congr (Equiv.ofBijective _ (doubledStabilizer_bijective label hinj f))
 
 /-- A map that identifies exactly rotations has fibres of the
 correct cardinality for actual groupoid counting. -/
 theorem word_fibre_card [Fintype X] [DecidableEq Y] (c : (Fin n → X) → Y)
     (hc : ∀ f g, c f = c g ↔ ∃ k : Fin n, ∀ j : Fin n, g (j+k)=f j)
-    (f : Fin n → X) :
+    (label : X → ι) (hinj : Function.Injective label) (f : Fin n → X) :
     (Finset.univ.filter fun g => c g=c f).card *
-      InstanceIso.autCard (cycle (word f)) = n := by
+      InstanceIso.autCard (cycle (word (label ∘ f))) = n := by
   classical
   have he : (↑(Finset.univ.filter fun g => c g=c f) : Set (Fin n → X)) =
       AddAction.orbit (Fin n) f := by
@@ -76,7 +77,7 @@ theorem word_fibre_card [Fintype X] [DecidableEq Y] (c : (Fin n → X) → Y)
       exact ⟨k,funext h⟩
     · rintro ⟨k,h⟩
       exact ⟨k,congrFun h⟩
-  rw [← card_word_stabilizer f,← Set.ncard_coe_finset,he,Set.ncard_eq_toNat_card,
+  rw [← card_word_stabilizer label hinj f,← Set.ncard_coe_finset,he,← Nat.card_coe_set_eq,
     ← Nat.card_prod, Nat.card_congr (AddAction.orbitProdStabilizerEquivAddGroup (Fin n) f)]
   simp
 
