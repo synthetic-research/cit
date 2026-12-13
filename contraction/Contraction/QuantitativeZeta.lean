@@ -1714,6 +1714,116 @@ theorem colourClass_weighted_sum
   rw [← Fin.prod_univ_fun_getElem]
   exact hsum
 
+
+/-- Empty labelled clauses are precisely those with empty values. -/
+private theorem labelled_values_nil_iff (R : LabelledClause Symbol) :
+    R.values = [] ↔ R = [] := by
+  cases R <;> simp [LabelledClause.values]
+
+private theorem labelled_variant_empty_iff (R : LabelledClause Symbol) :
+    LabelledClause.Variant R [] ↔ R = [] := by
+  constructor
+  · intro h
+    obtain ⟨ρ,hρ⟩ := h.1
+    have hl := hρ.length_eq
+    simpa [LabelledClause.instantiate] using hl
+  · rintro rfl
+    exact LabelledClause.Variant.refl _
+
+/-- Exact ordered reindexing preserves the scalar residual fibre. -/
+theorem coarseClass_scalar_iff [DecidableEq Symbol]
+    (c : EnrichedExecution (EnrichedObject.embed P) A) :
+    LabelledClause.Variant
+      (EnrichedExecution.residual (EnrichedObject.embed P) A c) [] ↔
+    LabelledClause.Variant
+      (EnrichedExecution.residual (EnrichedObject.embed Q) A
+        (coarseClass e P Q he hs A c)) [] := by
+  obtain ⟨δ,hδ,rfl⟩ := EnrichedExecution.exists_mk _ A c
+  rw [coarseClass_mk]
+  have h₁ := EnrichedExecution.residual_mk (EnrichedObject.embed P) A δ hδ
+  have h₂ := EnrichedExecution.residual_mk (EnrichedObject.embed Q) A
+    (δ.reindex e) (coarse_accepted e P Q he hs A δ hδ)
+  have hbare : (δ.reindex e).resolvent Q = δ.resolvent P :=
+    Interaction.resolvent_reindex he δ
+  have hv₁ := EnrichedObject.residual_embed_values (P := P) δ
+  have hv₂ := EnrichedObject.residual_embed_values (P := Q) (δ.reindex e)
+  have heq : (EnrichedObject.embed P).residual δ = [] ↔
+      (EnrichedObject.embed Q).residual (δ.reindex e) = [] := by
+    rw [← labelled_values_nil_iff,← labelled_values_nil_iff,hv₁,hv₂,hbare]
+  constructor
+  · intro h
+    have hn := (labelled_variant_empty_iff _).mp (h₁.trans h)
+    have hn' := heq.mp hn
+    rw [hn'] at h₂
+    exact h₂.symm
+  · intro h
+    have hn := (labelled_variant_empty_iff _).mp (h₂.trans h)
+    have hn' := heq.mpr hn
+    rw [hn'] at h₁
+    exact h₁.symm
+
+/-- The per-class finite sum is the unrestricted sum over the actual
+coarse fibre. This is a change of indexing, not a convergence claim. -/
+theorem coarseClass_tsum_fibre
+    [∀ j : J, Fintype {i : I // e i = j}] (w : I → ℝ≥0∞)
+    (d : EnrichedExecution (EnrichedObject.embed Q) A) :
+    (∑' c : {c : EnrichedExecution (EnrichedObject.embed P) A //
+      coarseClass e P Q he hs A c = d},
+      groupoidWeight w (EnrichedExecution.rep _ A c.val)) =
+      groupoidWeight (coarseWeight e w) (EnrichedExecution.rep _ A d) := by
+  classical
+  let Γ := EnrichedExecution.rep (EnrichedObject.embed Q) A d
+  let hΓ := EnrichedExecution.rep_accepted (EnrichedObject.embed Q) A d
+  let F := Finset.univ.image (colourClass e P Q he hs A Γ hΓ)
+  have hF : (↑F : Set (EnrichedExecution (EnrichedObject.embed P) A)) =
+      {c | coarseClass e P Q he hs A c = d} := by
+    have h := colourClass_image_eq_fibre e P Q he hs A Γ hΓ
+    rw [EnrichedExecution.mk_rep] at h
+    exact h
+  have E : {c : EnrichedExecution (EnrichedObject.embed P) A //
+      coarseClass e P Q he hs A c = d} ≃ {c // c ∈ F} :=
+    Equiv.subtypeEquivRight fun c => by
+      change c ∈ {c | coarseClass e P Q he hs A c = d} ↔ c ∈ (↑F : Set _)
+      rw [hF]
+  calc (∑' c : {c : EnrichedExecution (EnrichedObject.embed P) A //
+        coarseClass e P Q he hs A c = d},
+        groupoidWeight w (EnrichedExecution.rep _ A c.val)) =
+      ∑' c : {c // c ∈ F}, groupoidWeight w (EnrichedExecution.rep _ A c.val) :=
+        (E.tsum_eq (fun c => groupoidWeight w (EnrichedExecution.rep _ A c.val))).symm
+    _ = ∑ c ∈ F, groupoidWeight w (EnrichedExecution.rep _ A c) := by
+      rw [tsum_fintype]
+      exact Finset.sum_attach F _
+    _ = groupoidWeight (coarseWeight e w) Γ :=
+      (colourClass_weighted_sum e P Q he hs A Γ hΓ w).symm
+
+/-- Global scalar aggregation for a surjective map of exactly equal
+ordered clauses with finite source-index fibres. Infinite execution
+sums, zero coefficients and infinite coefficients are all allowed. -/
+theorem scalar_weightedExecution_aggregate [DecidableEq Symbol]
+    [∀ j : J, Fintype {i : I // e i = j}] (w : I → ℝ≥0∞) :
+    weightedExecution (EnrichedObject.embed P) w A [] =
+      weightedExecution (EnrichedObject.embed Q) (coarseWeight e w) A [] := by
+  rw [weightedExecution_eq_tsum,weightedExecution_eq_tsum,
+    ← (Equiv.sigmaFiberEquiv (coarseClass e P Q he hs A)).tsum_eq,
+    ENNReal.tsum_sigma']
+  refine tsum_congr fun d => ?_
+  simp only [Equiv.sigmaFiberEquiv_apply]
+  by_cases hd : LabelledClause.Variant
+      (EnrichedExecution.residual (EnrichedObject.embed Q) A d) []
+  · rw [Set.indicator_of_mem (s := {d | LabelledClause.Variant
+        (EnrichedExecution.residual (EnrichedObject.embed Q) A d) []}) hd,
+      ← coarseClass_tsum_fibre e P Q he hs A w d]
+    refine tsum_congr fun c => Set.indicator_of_mem ?_ _
+    have h := coarseClass_scalar_iff e P Q he hs A c.val
+    rw [c.property] at h
+    exact h.mpr hd
+  · rw [Set.indicator_of_notMem (s := {d | LabelledClause.Variant
+        (EnrichedExecution.residual (EnrichedObject.embed Q) A d) []}) hd]
+    refine ENNReal.tsum_eq_zero.2 fun c => Set.indicator_of_notMem (fun hc => hd ?_) _
+    have h := coarseClass_scalar_iff e P Q he hs A c.val
+    rw [c.property] at h
+    exact h.mp hc
+
 end CoarseClasses
 
 end QuantitativeZeta
