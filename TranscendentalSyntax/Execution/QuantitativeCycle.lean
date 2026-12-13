@@ -1,6 +1,7 @@
 import TranscendentalSyntax.Examples.Loop
 import TranscendentalSyntax.Examples.Cycles
-import TranscendentalSyntax.Execution.ResourcePathReading
+import TranscendentalSyntax.Execution.ResourceInteraction
+import TranscendentalSyntax.Execution.ResourceResidual
 import TranscendentalSyntax.Execution.Reindexing
 
 /-!
