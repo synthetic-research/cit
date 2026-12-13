@@ -241,11 +241,12 @@ theorem scanWord_mem (D i h : Nat) (hd : i+h = D) (f : Flow Sym)
       apply List.mem_append.mpr
       exact Or.inl (List.mem_flatMap.mpr ⟨i,List.mem_range.mpr hi,hg⟩)
     simp only [scanWord,List.mem_append,List.mem_cons,List.not_mem_nil,or_false] at hf
-    rcases hf with hf | hf | hf | hf | hf | hf
+    rcases hf with hf | hf | hf | hf | hf
     · exact hnav f (by simp [hf])
     · exact ih (i+1) hd' hf
-    · exact hnav f (by simp [hf])
-    · exact hnav f (by simp [hf])
+    · rcases hf with hf | hf
+      · exact hnav f (by simp [hf])
+      · exact hnav f (by simp [hf])
     · exact ih (i+1) hd' hf
     · exact hnav f (by simp [hf])
 
