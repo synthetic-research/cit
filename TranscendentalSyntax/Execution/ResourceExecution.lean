@@ -122,6 +122,35 @@ theorem open_resolventWith_perm {d : Nat} {x : Nat → Nat} (h : Order δ d x)
   rw [leftArg_eq (List.getElem?_eq_getElem h₀),rightArg_eq (List.getElem?_eq_getElem hd)]
   exact hmap
 
+theorem open_resolventWith_ports {d : Nat} {x : Nat → Nat} (h : Order δ d x)
+    (ha : δ.Admissible (programme F) A) (hc : ¬ Edge δ (x d) (x 0))
+    (μ : Nat → Term Symbol) :
+    (δ.resolventWith (programme F) μ).Perm
+      [.literal ⟨.neg,(F (δ.instances[x 0]'(h.1.1 0 (Nat.zero_le _)))).input,
+        (leftArg F δ (x 0)).subst μ⟩,
+       .literal ⟨.pos,(F (δ.instances[x d]'(h.1.1 d (Nat.le_refl _)))).output,
+        (rightArg F δ (x d)).subst μ⟩] := by
+  have h₀ := h.1.1 0 (Nat.zero_le _)
+  have hd := h.1.1 d (Nat.le_refl _)
+  let i := δ.instances[x 0]
+  let j := δ.instances[x d]
+  let a : Literal Symbol := ⟨.neg,(F i).input,(leftArg F δ (x 0)).subst μ⟩
+  let b : Literal Symbol := ⟨.pos,(F j).output,(rightArg F δ (x d)).subst μ⟩
+  change (δ.resolventWith (programme F) μ).Perm [.literal a,.literal b]
+  have hp : (δ.unlinked (programme F)).Perm [neg (x 0),pos (x d)] :=
+    perm_two_of_mem Interaction.unlinked_nodup (fun he => by
+      have hp := congrArg Occurrence.pos he
+      simp [neg,pos] at hp) (path_unlinked h ha hc)
+  unfold Interaction.resolventWith
+  have hmap := hp.filterMap (fun o => (δ.item (programme F) o).map fun y => (y.rename (slot o.inst)).subst μ)
+  have hneg := neg_item (F := F) (List.getElem?_eq_getElem h₀)
+  have hpos := pos_item (F := F) (List.getElem?_eq_getElem hd)
+  simp only [List.filterMap_cons,List.filterMap_nil,hneg,hpos,Option.map_some,
+    Item.rename,Item.subst,Literal.subst] at hmap
+  dsimp [a,b,i,j]
+  rw [leftArg_eq (List.getElem?_eq_getElem h₀),rightArg_eq (List.getElem?_eq_getElem hd)]
+  exact hmap
+
 theorem accepted_capped [DecidableEq Symbol] {k : Nat} (hk : k ≤ 2)
     (hF : ∀ i, cappedRule k (F i).left (F i).right)
     (h : δ.Accepted (programme F) A .closed) :
