@@ -3263,17 +3263,19 @@ theorem indexedZeta_normalSupport (P : I → Term Symbol) (w : I → ℝ≥0∞)
   calc
     _ = ∑ s ∈ S.filter (fun s => Instance x s), indexedNormal P w s := by
       unfold indexedZeta
-      have he : Finset.univ.filter
-          (fun s : ↥S => Instance x (P (normalSource P w s))) =
-          Finset.univ.filter (fun s : ↥S => Instance x s.val) := by
-        ext s
-        simp only [Finset.mem_filter,Finset.mem_univ,true_and]
-        exact ⟨fun h => h.trans (normalSource_variant P w s).1,
-          fun h => h.trans (normalSource_variant P w s).2⟩
-      rw [he]
-      rw [← Finset.sum_attach]
-      rw [Finset.attach_filter]
-      rfl
+      apply Finset.sum_bij (fun s _ => s.val)
+      · intro s hs
+        exact Finset.mem_filter.mpr ⟨s.property,
+          (Finset.mem_filter.mp hs).2.trans (normalSource_variant P w s).1⟩
+      · intro s _ t _ he
+        exact Subtype.ext he
+      · intro s hs
+        obtain ⟨hs,hi⟩ := Finset.mem_filter.mp hs
+        let t : ↥S := ⟨s,hs⟩
+        exact ⟨t,Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+          hi.trans (normalSource_variant P w t).2⟩,rfl⟩
+      · intro s _
+        rfl
     _ = ∑ s ∈ T.filter (fun s => Instance x s), indexedNormal P w s := by
       apply Finset.sum_subset hsub
       intro s hs hn
