@@ -162,5 +162,56 @@ theorem finite_representation_lower_bound (D : Nat) (L : List (Flow Sym))
   rw [template_holes] at hcap
   exact ⟨f,hf,hcap⟩
 
+/-- Constant grounding removes all holes, independently of the input. -/
+theorem ground_all (t : T) : holes (t.subst fun _ => .symbol .stop) = 0 := by
+  induction t with
+  | var _ => rfl
+  | symbol _ => rfl
+  | pair a b ih₁ ih₂ => simp only [Term.subst_pair,holes,ih₁,ih₂,Nat.zero_add]
+
+/-- The exact relation of the certified public word restricted to ground
+endpoints is precisely the ground-pair template relation. -/
+theorem ground_public_exact (D : Nat) (x y : T) :
+    (Run (publicWord D) x y ∧ holes x = 0 ∧ holes y = 0) ↔ TemplatePairs D x y := by
+  constructor
+  · rintro ⟨hr,hx,hy⟩
+    obtain ⟨F,hF,he,he'⟩ := (public_exact D x y).mp hr
+    obtain ⟨ρ,hρ⟩ := fullTree_instance D 0 F hF
+    have ha : (template D .enter).subst ρ = x := by
+      rw [template,subst_record,hρ,Term.subst_symbol,he]
+    have hb : (template D .done).subst ρ = y := by
+      rw [template,subst_record,hρ,Term.subst_symbol,he']
+    let σ : Nat → T := fun z => (ρ z).subst fun _ => .symbol .stop
+    refine ⟨σ,fun z => ground_all (ρ z),?_,?_⟩
+    · rw [show (template D .enter).subst σ =
+          ((template D .enter).subst ρ).subst (fun _ => .symbol .stop) from
+          (Term.subst_comp ρ _ _).symm,ha,holes_zero_subst x _ hx]
+    · rw [show (template D .done).subst σ =
+          ((template D .done).subst ρ).subst (fun _ => .symbol .stop) from
+          (Term.subst_comp ρ _ _).symm,hb,holes_zero_subst y _ hy]
+  · rintro ⟨ρ,hρ,rfl,rfl⟩
+    have hg (t : T) : holes (t.subst ρ) = 0 := by
+      induction t with
+      | var z => exact hρ z
+      | symbol _ => rfl
+      | pair a b ih₁ ih₂ => simp only [Term.subst_pair,holes,ih₁,ih₂,Nat.zero_add]
+    refine ⟨?_,hg _,hg _⟩
+    apply (public_exact D _ _).mpr
+    refine ⟨(fullTree D 0).subst ρ,?_,?_,?_⟩
+    · have hf (h s : Nat) : Full h ((fullTree h s).subst ρ) := by
+        induction h generalizing s with
+        | zero => trivial
+        | succ h ih => exact ⟨ih s,ih (s+2^h)⟩
+      exact hf D 0
+    · rw [template,subst_record,Term.subst_symbol]
+    · rw [template,subst_record,Term.subst_symbol]
+
+theorem finite_public_word_representation (D : Nat) (L : List (Flow Sym))
+    (he : ∀ x y, GroundPairs L x y ↔
+      Run (publicWord D) x y ∧ holes x = 0 ∧ holes y = 0) :
+    ∃ f ∈ L, 2^D ≤ holes f.left :=
+  finite_representation_lower_bound D L
+    (fun x y => (he x y).trans (ground_public_exact D x y))
+
 end ResourceScanner
 end TranscendentalSyntax
