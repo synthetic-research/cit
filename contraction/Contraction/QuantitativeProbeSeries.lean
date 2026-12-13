@@ -132,11 +132,12 @@ private theorem probe_closed_of_nil [DecidableEq Symbol] {δ : Interaction (Opti
   rw [he] at hr
   have hm : ∃ x, x ∈ δ.resolvent (ProbeProgramme a b P s t) := by
     unfold Interaction.resolvent Interaction.resolventWith
-    refine ⟨_, List.mem_filterMap.mpr ⟨o,hu,?_⟩⟩
-    rw [hi]
-    rfl
+    refine ⟨((Item.literal l).rename (slot o.inst)).subst
+      ((δ.unifier (ProbeProgramme a b P s t)).getD Term.var), ?_⟩
+    apply List.mem_filterMap.mpr
+    exact ⟨o, hu, by rw [hi]; rfl⟩
   rw [← hr] at hm
-  simpa [LabelledClause.values] using hm
+  simp [LabelledClause.values] at hm
 
 variable [DecidableEq Symbol]
 
