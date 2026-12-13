@@ -4310,6 +4310,44 @@ theorem split_scanner_weighted_subsingleton (D : Nat) :
         (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) selected) :=
   split_scanner_enriched_subsingleton D (split_scanner_partners D)
 
+
+open ResourceScanner.Split in
+/-- A public symbolic run supplies an actual accepted class.
+Combined with uniqueness, this gives exactly one enriched class. -/
+theorem split_scanner_weighted_unique (D : Nat) :
+    ∃ c : EnrichedExecution
+      (EnrichedObject.embed (ResourceInteraction.programme
+        (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) selected,
+      ∀ c', c' = c := by
+  obtain ⟨δ,d,x,ρ,ho,ha,hc,hs,hl,hr⟩ :=
+    split_word_witness D _ _ (public_symbolic D)
+  let P := ResourceInteraction.programme
+    (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)
+  let X := EnrichedObject.embed P
+  have hm : X.Accepted selected δ :=
+    EnrichedObject.accepted_embed.mpr ((split_scanner_maximal_iff_closed D δ).mpr ha)
+  exact ⟨EnrichedExecution.mk X selected δ hm,
+    fun c' => (split_scanner_weighted_subsingleton D).allEq c' _⟩
+
+open ResourceScanner.Split in
+/-- The unique hidden class carries exactly the product of its
+representative's source weights, with no symmetry denominator. -/
+theorem split_scanner_hiddenWeight_product (D : Nat)
+    (w : SplitSource D → ℝ≥0∞)
+    (c : EnrichedExecution
+      (EnrichedObject.embed (ResourceInteraction.programme
+        (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) selected) :
+    hiddenWeight _ w selected c =
+      interactionWeight w (EnrichedExecution.rep _ selected c) := by
+  let P := ResourceInteraction.programme
+    (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)
+  let X := EnrichedObject.embed P
+  let δ := EnrichedExecution.rep X selected c
+  have ha : δ.Accepted P selected .closed :=
+    (split_scanner_maximal_iff_closed D δ).mp
+      (EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted X selected c))
+  exact split_scanner_groupoidWeight D δ ha w
+
 end ScannerAutomorphisms
 
 end QuantitativeZeta
