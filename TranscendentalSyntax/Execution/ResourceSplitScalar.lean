@@ -40,7 +40,7 @@ theorem edge_values {D : Nat} {δ : Interaction (SplitSource D)} {i j : Nat}
     have he₂ := Option.some.inj (hb'.symm.trans hpos)
     subst a₀
     subst b₀
-    exact ⟨hc.2.1.symm,by rw [← hc.2.1]; exact hsel,
+    exact ⟨hc.2.1.symm,(congrArg selected hc.2.1).mp hsel,
       (hs _ (Interaction.mem_equations_of_mem_links he h₂ h₁)).symm⟩
 
 theorem no_closed_cycle {D d : Nat} {δ : Interaction (SplitSource D)} {x : Nat → Nat}
