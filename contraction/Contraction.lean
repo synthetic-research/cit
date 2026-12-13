@@ -29,3 +29,4 @@ import Contraction.SymmetricHiding.Decomposition
 import Contraction.SymmetricHiding.Isomorphisms
 import Contraction.SymmetricHiding.Adequacy
 import Contraction.SymmetricHiding.Selection
+import Contraction.QuantitativeCycle
