@@ -3694,7 +3694,7 @@ theorem supportRank_positive_representatives (measure : Term Symbol → Nat)
     intro s hs
     exact measure_le_rank measure _ s
       ((mem_maxima _ s).mpr ((inflated_normalSupport_maximal P w s).mp hs))
-  · apply rank_le
+  · apply GroundBasis.rank_le
     intro s hs
     exact Finset.le_sup (f := measure)
       ((inflated_normalSupport_maximal P w s).mpr ((mem_maxima _ s).mp hs))
