@@ -39,10 +39,10 @@ theorem forward_normalization (w : List (Option ι)) (hn : 0 < w.length)
     by_cases h₀ : w[0]? = some none
     · have hk' : k=1 := by simp [k,h₀]
       rw [hk'] at hp
-      omega
+      exact (by omega : ¬ ((2*j.val+1)%2=0)) (hp.mpr h₀)
     · have hk' : k=0 := by simp [k,h₀]
       rw [hk'] at hp
-      omega
+      exact h₀ (hp.mp (by omega))
   let f : Fin n → ι := fun j => Classical.choose (hfwd j)
   have hval : ∀ j : Fin n, w[2*j.val+k]? = some (some (f j)) :=
     fun j => Classical.choose_spec (hfwd j)
