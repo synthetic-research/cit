@@ -1,5 +1,5 @@
 import TranscendentalSyntax.Execution.ResourceResidual
-import TranscendentalSyntax.Terms.ResourcePathClosure
+import TranscendentalSyntax.Terms.ResourcePath
 import TranscendentalSyntax.Interactions.Invariance
 
 /-!
@@ -14,7 +14,7 @@ The two systems have exactly the same solutions.
 namespace TranscendentalSyntax
 namespace ResourceInteraction
 
-open ResourcePath ResourceOverlay ResourceClosure ProtectedFork FiniteUnification
+open ResourcePath ResourceOverlay FiniteUnification
 
 universe u v
 variable {ι : Type u} {Symbol : Type v}
