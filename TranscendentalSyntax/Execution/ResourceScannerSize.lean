@@ -15,7 +15,7 @@ open ResourceOverlay ResourceInteraction
 theorem nodes_pad (n : Nat) (t : T) :
     nodes (padN n t) = 2*n + nodes t := by
   induction n with
-  | zero => rfl
+  | zero => simp [padN]
   | succ n ih =>
     simp only [padN,nodes,ih]
     omega
@@ -52,14 +52,14 @@ theorem leftTarget_size (D i : Nat) (hi : i < D) (q : Phase) :
     nodes (leftTarget D i q) ≤ sourceBound D := by
   have h := record_size D (i+1) (by omega) q (.var 0) (frameL i (.var 1) (.var 2))
   simp only [frameL,nodes,nodes_pad] at h
-  unfold leftTarget sourceBound
+  unfold leftTarget sourceBound frameL
   omega
 
 theorem rightTarget_size (D i : Nat) (hi : i < D) (q : Phase) :
     nodes (rightTarget D i q) ≤ sourceBound D := by
   have h := record_size D (i+1) (by omega) q (.var 1) (frameR i (.var 0) (.var 2))
   simp only [frameR,nodes,nodes_pad] at h
-  unfold rightTarget sourceBound
+  unfold rightTarget sourceBound frameR
   omega
 
 theorem leaf_record_size (D : Nat) (q : Phase) :
@@ -127,7 +127,7 @@ theorem count_fullTree (h s x : Nat) :
       simp [hL,hR,hAll]
     · by_cases hR : s+2^h ≤ x ∧ x < s+2^h+2^h
       · have hAll : s ≤ x ∧ x < s+2^h*2 := by omega
-        simp [hL,hR,hAll]
+        simp [hR,hAll]
       · have hAll : ¬ (s ≤ x ∧ x < s+2^h*2) := by omega
         simp [hL,hR,hAll]
 
@@ -166,13 +166,13 @@ theorem public_exact (D : Nat) (x y : T) :
   simp only [publicWord,run_append,run_single]
   constructor
   · rintro ⟨a,he,b,hs,hx⟩
-    obtain ⟨F,hF,rfl⟩ := (entry_step D x a).mp he
-    obtain ⟨G,C,hG,hx',hb⟩ := (scan_exact D 0 D (by omega) x b).mp hs
-    obtain ⟨hFG,hC⟩ := record_inj (hF.symm.trans hx')
+    obtain ⟨F,hF,ha⟩ := (entry_step D x a).mp he
+    obtain ⟨G,C,hG,hx',hb⟩ := (scan_exact D 0 D (by omega) a b).mp hs
+    obtain ⟨hFG,hC⟩ := record_inj ((ha.trans hF).symm.trans hx')
     subst G
     subst C
-    obtain ⟨K,hK,rfl⟩ := (exit_step D b y).mp hx
-    exact ⟨F,hG,hF,hb⟩
+    obtain ⟨_,_,hy⟩ := (exit_step D b y).mp hx
+    exact ⟨F,hG,hF,hy.trans hb⟩
   · rintro ⟨F,hF,rfl,rfl⟩
     refine ⟨_,(entry_step D _ _).mpr ⟨F,rfl,rfl⟩,_,?_,(exit_step D _ _).mpr ⟨F,rfl,rfl⟩⟩
     exact (scan_exact D 0 D (by omega) _ _).mpr ⟨F,.symbol .stop,hF,rfl,rfl⟩
