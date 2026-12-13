@@ -2525,7 +2525,7 @@ theorem contextualScalar_with_offset {L : Type u}
     cases h
   have hA : (fun z => A z ∨ False) = A := by
     funext z
-    exact propext (or_false _)
+    exact or_false _
   rw [← hA,QuantitativeCycle.weightedExecution_embed_disjoint_union h₁ h₂,
     QuantitativeCycle.weightedExecution_empty]
   rw [hA]
