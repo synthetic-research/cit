@@ -763,3 +763,401 @@ which it is decidable. All the undecidability lies in the quantifier over
 the degrees: each coefficient is computable, and no computable function of
 the programme bounds the degree of a smallest class, since with such a bound
 the finitely many interactions up to it would decide the question.
+
+\subsection{Grounding}\label{sec:grounding}
+
+A clause with variables stands for its ground instances. Replacing each
+clause by them gives a programme without variables, with infinitely many
+clauses of a degree as soon as a clause of that degree has a variable. This
+subsection compares executing that programme with executing the original
+one. Each class of interactions becomes the action groupoid of its
+automorphisms on the ground solutions of its equations, and the two
+executions agree on a class exactly when its residual determines these
+solutions.
+
+\begin{definition}[Grounding]\label{def:grounding}
+A term, an item or a list is \emph{ground} when it has no variable, and
+$\Herb$ is the set of ground terms. A \emph{ground substitution} of a
+labelled list $L$ is a map $\nu$ from the variables of its values to
+$\Herb$, extended to a substitution that fixes every other variable, and
+$\nu(L)$, a \emph{ground instance} of $L$, is $L$ with $\nu$ applied to its
+values and its labels kept.
+\begin{itemize}
+\item The \emph{grounding} $X^\gr$ of a programme $X$ with trivial groups
+  has one index $(j, \sigma)$ for each $j \in J$ and each ground
+  substitution $\sigma$ of $L_j$, with the list $\sigma(L_j)$, the degree
+  $n_j$, the weight $w_j$ and the trivial group; its obligations are
+  $\ob(X)$.
+\item The \emph{grounding} of a labelled configuration $K$ with a
+  representative $L$ is the formal sum $K^\gr := \sum_\nu K_\nu$, where
+  $K_\nu$ is the labelled configuration of $\nu(L)$, over the ground
+  substitutions $\nu$ of $L$. The grounding $F^\gr$ of a formal sum $F$ of
+  terms $f z^n K$ with $f \in [0, \infty]$ replaces each $K$ by $K^\gr$,
+  coefficientwise in $[0, \infty]$, with $0 \cdot \infty = 0$.
+\end{itemize}
+\end{definition}
+
+The set $\Herb$ is infinite: it contains $\nil$, $(\nil, \nil)$, $(\nil,
+(\nil, \nil))$, and so on. The grounding is a programme: a value $\sigma(e)$
+is an instance of $e$, hence of its label, so (W1) holds, and the labels are
+those of $X$, which lie in $\ob(X)$. It keeps the labels, so requirement and
+admissibility are read on the clauses as they were written in $X$. Each
+configuration has a finite coefficient in $K^\gr$, since a ground
+substitution $\nu$ of $L$ is determined by the list $\nu(L)$, whose values
+are an ordering of the values of a representative of that configuration;
+and a variant of $L$ gives the same sum. As soon as a clause of $X$ has a
+variable, $X^\gr$ has infinitely many indices of its degree, and no series in
+$z\series{\Lam}$. With nonnegative real weights we read the weighted images
+of $X^\gr$ and of its residual programmes coefficientwise in $[0, \infty]$,
+as Remark~\ref{rem:infinite} allows: the coefficient of $z^n K$ is the sum of
+$w_j / |G_j|$ over the indices of degree $n$ with the configuration $K$, as
+in Definitions~\ref{def:programme} and~\ref{def:residual-programme}, and
+for a residual programme it is the weighted cardinality of the part of the
+interaction groupoid over $z^n K$. Then $\mu(X^\gr) = \mu(X)^\gr$, where
+$\mu(X)^\gr$ grounds the series of $\mu(X)$ and keeps its obligations: the
+indices $(j, \sigma)$ of $X^\gr$ give the terms of the groundings
+$K_j^\gr$, computed on the representatives $L_j$.
+
+Labelling each list $\sigma(L_j)$ by itself instead, and adding these labels
+to the obligations, gives the \emph{grounding with ground labels}, in which
+requirement is recomputed on the ground literals. The added obligations
+change no requirement: each is an instance of a label of $X$, and a literal
+complementary to an instance of a label is complementary to the label
+(Lemma~\ref{lem:descent}). Relative to obligations under which every
+literal has a partner, the two groundings have the same accepted
+interactions on every set of symbols $B$, the same isomorphisms, and
+residuals with the same values. Indeed both satisfy (W1) and have the same
+values, so they have the same solvable matchings on $B$
+(Lemma~\ref{lem:labels-values}); an occurrence on $B$ is then required in
+both exactly when its value is a literal on $B$; and isomorphisms read only
+indices and links. Relative to fixed obligations the two groundings differ
+(Example~\ref{ex:ground-labels}).
+
+Until Remark~\ref{rem:grounding-groups}, $X$ has trivial groups. For an
+interaction $\Gamma$ over $X$ on $B$, let $\Var_\Gamma$ be the set of the
+variables $x_v$ of the values of its lists. Its \emph{ground solutions} are
+the maps $\tau \colon \Var_\Gamma \to \Herb$ with $\tau(t) = \tau(u)$ for
+the equation $t \eqd u$ of each link; they form the set $\Sol(\Gamma)$, and
+a variable in no equation is free. An isomorphism $\alpha \colon \Gamma \to
+\Gamma'$ comes with the renaming $\rho_\alpha \colon x_v \mapsto
+x_{\alpha(v)}$ of $\Var_\Gamma$ onto $\Var_{\Gamma'}$, which carries the
+value at each occurrence $(v, p)$ to the value at $(\alpha(v), p)$, and so
+the equations of $\Gamma$ to those of $\Gamma'$; put $\Sol(\alpha)(\tau) :=
+\tau \circ \rho_\alpha^{-1}$. This makes $\Sol$ a functor from
+$\Igr_{B,O}(X)$ to sets. Its \emph{groupoid of elements} $\int \Sol$ has as
+objects the pairs $(\Gamma, \tau)$ with $\tau \in \Sol(\Gamma)$, and as
+morphisms $(\Gamma, \tau) \to (\Gamma', \tau')$ the isomorphisms $\alpha$
+with $\Sol(\alpha)(\tau) = \tau'$; the automorphisms of $(\Gamma, \tau)$
+form the stabiliser $\Stab(\tau)$ of $\tau$ in $\Aut\Gamma$. For $\tau \in
+\Sol(\Gamma)$ and an instance $v = (j, k)$ of $\Gamma$, let $\tau_v$ be the
+ground substitution $x \mapsto \tau(x_v)$ of $L_j$, and $v^\tau := ((j,
+\tau_v), k)$, an instance of $X^\gr$ with the list $\tau_v(L_j)$. The
+interaction $\Gamma^\tau$ over $X^\gr$ has the instances $v^\tau$, for $v \in
+V_\Gamma$, and the links of $\Gamma$, position for position. Its value at
+$(v^\tau, p)$ is $\tau$ applied to the value of $\Gamma$ at $(v, p)$, and
+its label is the same.
+
+\begin{theorem}[Grounding]\label{thm:grounding}
+Let $X$ be a programme with trivial groups, $B$ a set of symbols and $O$ a
+set of obligations.
+\begin{enumerate}
+\item For every $\Gamma \in \Igr_{B,O}(X)$ and $\tau \in \Sol(\Gamma)$, the
+  interaction $\Gamma^\tau$ is accepted relative to $O$, and the functor
+  that sends $(\Gamma, \tau)$ to $\Gamma^\tau$, and a morphism $\alpha \colon
+  (\Gamma, \tau) \to (\Gamma', \tau')$ to the bijection $v^\tau \mapsto
+  \alpha(v)^{\tau'}$, is an equivalence of groupoids
+  \[
+    \textstyle\int \Sol \;\simeq\; \Igr_{B,O}(X^\gr).
+  \]
+\item So $\Igr_{B,O}(X^\gr)$ is equivalent to the disjoint union, over the
+  classes of $\Igr_{B,O}(X)$ with representatives $\Gamma$, of the action
+  groupoids of $\Aut\Gamma$ on $\Sol(\Gamma)$: the classes over the class of
+  $\Gamma$ are the orbits, and the class of $\Gamma^\tau$ has the
+  automorphism group $\Stab(\tau)$.
+\item Let $\theta$ be a tidy principal unifier of the equations of $\Gamma$,
+  with which we read $\res(\Gamma)$. Every $\tau \in \Sol(\Gamma)$ is $\nu
+  \circ \theta$ on $\Var_\Gamma$ for a substitution $\nu$, and
+  $\res(\Gamma^\tau) = \nu(\res(\Gamma))$, with the labels kept. The
+  residuals of the interactions $\Gamma^\tau$, for $\tau \in \Sol(\Gamma)$,
+  are exactly the ground instances of $\res(\Gamma)$.
+\end{enumerate}
+When every literal has a partner in $O$, the same holds for the grounding
+with ground labels, whose residuals are labelled by their values.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) \emph{$\Gamma^\tau$ is accepted.} Its links are pairs of positions with
+the labels of $\Gamma$, so they are admissible on $B$. The values at its
+links are literals, since $\tau$ keeps literals literals, and the equation
+of each link is $\tau(t) \eqd \tau(u)$ for the equation $t \eqd u$ of the
+link in $\Gamma$, an identity, since $\tau \in \Sol(\Gamma)$; so the
+identity unifies them, and $\Gamma^\tau$ is solvable. It has the links of
+$\Gamma$, so it is connected, and its required occurrences are those of
+$\Gamma$, since requirement reads labels, so it is complete.
+
+\emph{A functor.} Let $\alpha \colon (\Gamma, \tau) \to (\Gamma', \tau')$.
+Since $\tau' \circ \rho_\alpha = \tau$, we have $\tau'_{\alpha(v)}(x) =
+\tau'(x_{\alpha(v)}) = \tau(x_v) = \tau_v(x)$, so $v^\tau$ and
+$\alpha(v)^{\tau'}$ have the same index $(j(v), \tau_v)$. The bijection
+$v^\tau \mapsto \alpha(v)^{\tau'}$ keeps indices and carries the links of
+$\Gamma^\tau$, which are those of $\Gamma$, onto those of
+$\Gamma'^{\tau'}$: it is an isomorphism. Identities and composites are
+kept.
+
+\emph{Full and faithful.} Let $\beta \colon \Gamma^\tau \to \Gamma'^{\tau'}$
+be an isomorphism, and define $\alpha \colon V_\Gamma \to V_{\Gamma'}$ by
+$\beta(v^\tau) = \alpha(v)^{\tau'}$. Since $\beta$ keeps indices,
+$j(\alpha(v)) = j(v)$ and $\tau'_{\alpha(v)} = \tau_v$; and $\alpha$ carries
+links onto links, as $\beta$ does. So $\alpha$ is an isomorphism $\Gamma \to
+\Gamma'$, and $\tau' \circ \rho_\alpha$ agrees with $\tau$ at every $x_v$:
+$\alpha$ is a morphism $(\Gamma, \tau) \to (\Gamma', \tau')$, and the only
+one sent to $\beta$.
+
+\emph{Essentially surjective.} Let $\Delta \in \Igr_{B,O}(X^\gr)$, with the
+instances $u = ((j_u, \sigma_u), k_u)$. Choose distinct instances $v(u) =
+(j_u, k'_u)$ of $X$, let $\Gamma$ have these instances and the links of
+$\Delta$, position for position, and put $\tau(x_{v(u)}) := \sigma_u(x)$.
+The labels of $\Gamma$ are those of $\Delta$, so $\Gamma$ is an interaction
+on $B$, and it is connected and complete relative to $O$, as $\Delta$ is.
+The value of $\Gamma$ at $(v(u), p)$ becomes under $\tau$ the value of
+$\Delta$ at $(u, p)$. So the values at the links of $\Gamma$ are literals, as
+those of $\Delta$ are, and $\tau$ turns each equation of $\Gamma$ into the
+equation of $\Delta$ at the same link, which holds, since $\Delta$ is
+solvable and ground terms have a unifier only when they are equal. So
+$\Gamma$ is solvable, $\tau \in \Sol(\Gamma)$, and $u \mapsto v(u)^\tau$ is
+an isomorphism $\Delta \to \Gamma^\tau$, since $\tau_{v(u)} = \sigma_u$.
+
+(2) In $\int \Sol$, an isomorphism $\alpha \colon \Gamma' \to \Gamma$ is a
+morphism $(\Gamma', \tau') \to (\Gamma, \Sol(\alpha)(\tau'))$, so every
+object over the class of $\Gamma$ is isomorphic to one of the form
+$(\Gamma, \tau)$; and the morphisms $(\Gamma, \tau) \to (\Gamma, \tau'')$ are
+the automorphisms $\alpha$ of $\Gamma$ with $\Sol(\alpha)(\tau) = \tau''$.
+This is the action groupoid of $\Aut\Gamma$ on $\Sol(\Gamma)$; apply~(1).
+
+(3) Extended by the identity, $\tau$ is a unifier of the equations of
+$\Gamma$, so $\tau = \nu \circ \theta$ for a substitution $\nu$, since
+$\theta$ is principal. The interaction $\Gamma^\tau$ is ground, so the
+equations of its links are identities, with the identity as tidy principal
+unifier, and its residual is the list of its unlinked occurrences with their
+values and labels. At an unlinked occurrence with the value $e$ in $\Gamma$,
+this value is $\tau(e) = \nu(\theta(e))$, and $\theta(e)$ is the value of
+$\res(\Gamma)$ there; so $\res(\Gamma^\tau) = \nu(\res(\Gamma))$, which is
+ground. Conversely, let $\nu'$ be a ground substitution of $\res(\Gamma)$.
+Extend it to the variables of all the terms $\theta(x)$, for $x \in
+\Var_\Gamma$, by any ground terms, and let $\tau := \nu' \circ \theta$ on
+$\Var_\Gamma$. It maps $\Var_\Gamma$ to $\Herb$, and $\tau(t) =
+\nu'(\theta(t)) = \nu'(\theta(u)) = \tau(u)$ for each equation $t \eqd u$ of
+$\Gamma$; so $\tau \in \Sol(\Gamma)$, and $\res(\Gamma^\tau) =
+\nu'(\res(\Gamma))$. The last sentence of the theorem holds because, when
+every literal has a partner in $O$, the two groundings have the same
+accepted interactions and isomorphisms, and residuals with the same
+values.
+\end{proof}
+
+Let $\Gamma$ be a solvable interaction over $X$ on $B$ and $\theta$ a tidy
+principal unifier of its equations, with which we read $\res(\Gamma)$. Let
+$Y(\Gamma)$ be the set of the variables of the terms $\theta(x)$, for $x \in
+\Var_\Gamma$, and $Y_{\res}(\Gamma)$ the set of the variables of the values
+of $\res(\Gamma)$. The \emph{hidden parameters} of $\Gamma$ are the elements
+of $Y(\Gamma) \setminus Y_{\res}(\Gamma)$, and
+\[
+  h(\Gamma) := \lvert Y(\Gamma) \setminus Y_{\res}(\Gamma) \rvert.
+\]
+
+\begin{proposition}[Hidden parameters]\label{prop:hidden}
+Let $\Gamma$ be a solvable interaction over $X$ on $B$.
+\begin{enumerate}
+\item The map $\nu \mapsto \nu \circ \theta$, restricted to $\Var_\Gamma$, is
+  a bijection from the maps $Y(\Gamma) \to \Herb$ onto $\Sol(\Gamma)$.
+\item $Y_{\res}(\Gamma) \subseteq Y(\Gamma)$, and the map from $\Sol(\Gamma)$
+  to the ground substitutions of $\res(\Gamma)$ that sends $\nu \circ
+  \theta$ to the restriction of $\nu$ to $Y_{\res}(\Gamma)$ is onto; each
+  of its fibres is in bijection with $\Herb^{h(\Gamma)}$.
+\item $h(\Gamma)$ does not depend on $\theta$, and isomorphic interactions
+  have the same number of hidden parameters.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) For $\nu \colon Y(\Gamma) \to \Herb$, the substitution $\nu \circ \theta$
+maps each $x \in \Var_\Gamma$ to a ground term, since the variables of
+$\theta(x)$ lie in $Y(\Gamma)$, and it unifies the equations of $\Gamma$,
+since $\theta$ does; so its restriction lies in $\Sol(\Gamma)$. Conversely,
+every $\tau \in \Sol(\Gamma)$, extended by the identity, is a unifier of the
+equations, hence $\nu \circ \theta$ for a substitution $\nu$, since $\theta$
+is principal; $\nu$ maps each variable of each $\theta(x)$ to a ground term,
+since $\nu(\theta(x)) = \tau(x)$ is ground. And $\tau$ determines $\nu$ on
+$Y(\Gamma)$: each $y \in Y(\Gamma)$ occurs in some $\theta(x)$, and $\nu(y)$
+is the subterm of $\tau(x)$ at the place of $y$ in $\theta(x)$.
+(2) The values of $\res(\Gamma)$ are terms $\theta(e)$ with the variables of
+$e$ in $\Var_\Gamma$, so $Y_{\res}(\Gamma) \subseteq Y(\Gamma)$. By~(1) the
+map is the restriction of the maps $Y(\Gamma) \to \Herb$ to
+$Y_{\res}(\Gamma)$. It is onto, since $\Herb$ is not empty, and the maps
+with a given restriction are the choices on $Y(\Gamma) \setminus
+Y_{\res}(\Gamma)$.
+(3) Another tidy principal unifier is $\rho \circ \theta$ for a renaming
+$\rho$ (Fact~\ref{fact:tidy}(2)), which replaces $Y(\Gamma)$ and
+$Y_{\res}(\Gamma)$ by their images under $\rho$. An isomorphism $\alpha \colon
+\Gamma \to \Gamma'$ carries the equations by $\rho_\alpha$, and $\rho_\alpha
+\theta \rho_\alpha^{-1}$ is a tidy principal unifier of those of $\Gamma'$,
+as in the proof of Lemma~\ref{lem:residual-functor}; with it, $Y(\Gamma')$
+and $Y_{\res}(\Gamma')$ are the images of $Y(\Gamma)$ and
+$Y_{\res}(\Gamma)$ under $\rho_\alpha$.
+\end{proof}
+
+By Theorem~\ref{thm:grounding}(3), the map of~(2) sends $\tau$ to the ground
+substitution $\nu'$ with $\res(\Gamma^\tau) = \nu'(\res(\Gamma))$. The
+proposition counts the ground solutions of one interaction, before the
+quotient by its automorphisms; the next corollary takes the quotient.
+
+\begin{corollary}[Grounding and counts]\label{cor:grounding-counts}
+Let $X$ be a programme with trivial groups and nonnegative real weights, and
+$B$ a set of symbols. Read weighted images coefficientwise in $[0, \infty]$,
+with $0 \cdot \infty = 0$, $\lvert\Herb\rvert^0 = 1$ and
+$\lvert\Herb\rvert^h = \infty$ for $h \ge 1$.
+\begin{enumerate}
+\item Coefficientwise,
+  \[
+    \mu\bigl((X^\gr)_B\bigr) = \Bigl(\sum_{[\Gamma]}
+    \lvert\Herb\rvert^{h(\Gamma)} \, \frac{w(\Gamma) \, z^{\deg\Gamma}}
+    {\lvert\Aut\Gamma\rvert} \, \res(\Gamma)^\gr, \; \ob(X)\Bigr),
+  \]
+  summed over the classes of $\Igr_B(X)$, where the term of the class of
+  $\Gamma$ collects the classes of $\Igr_B(X^\gr)$ over it. The term of the
+  class of $\Gamma$ in $\mu(X_B)^\gr$ is the same without the factor
+  $\lvert\Herb\rvert^{h(\Gamma)}$.
+\item So, class by class, executing the grounding agrees with grounding the
+  execution exactly on the classes without hidden parameters, and on those
+  of weight $0$.
+\item The pairs of the degree and the residual of the accepted interactions
+  over $X^\gr$ on $B$ are exactly the pairs $(\deg\Gamma, \nu(\res(\Gamma)))$
+  for the accepted interactions $\Gamma$ over $X$ on $B$ and the ground
+  substitutions $\nu$ of $\res(\Gamma)$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Fix a class of $\Igr_B(X)$ with representative $\Gamma$, and a labelled
+configuration $K$ with ground values. By Theorem~\ref{thm:grounding}(2), the
+classes of $\Igr_B(X^\gr)$ over it are the orbits of $\Aut\Gamma$ on
+$\Sol(\Gamma)$, the class of $\Gamma^\tau$ with the automorphism group
+$\Stab(\tau)$, the degree $\deg\Gamma$ and the weight $w(\Gamma)$, since the
+index $(j, \sigma)$ has the weight $w_j$. Residuals are constant on classes
+(Lemma~\ref{lem:residual-functor}). Let $T$ be the set of the $\tau \in
+\Sol(\Gamma)$ for which $\res(\Gamma^\tau)$ represents $K$. If $T$ is finite,
+the classes in it have the total groupoid weight $\sum w(\Gamma) /
+\lvert\Stab(\tau)\rvert$, over one $\tau$ in each orbit, which is
+$w(\Gamma) \lvert T \rvert / \lvert\Aut\Gamma\rvert$, since the orbit of
+$\tau$ has $\lvert\Aut\Gamma\rvert / \lvert\Stab(\tau)\rvert$ elements. If
+$T$ is infinite, it contains infinitely many orbits, since $\Aut\Gamma$ is
+finite, each of groupoid weight at least $w(\Gamma) /
+\lvert\Aut\Gamma\rvert$, and the total is again $w(\Gamma) \lvert T \rvert /
+\lvert\Aut\Gamma\rvert$ in $[0, \infty]$. By Theorem~\ref{thm:grounding}(3)
+and Proposition~\ref{prop:hidden}(2), $\lvert T \rvert = c \,
+\lvert\Herb\rvert^{h(\Gamma)}$, where $c$ is the number of ground
+substitutions $\nu$ of $\res(\Gamma)$ for which $\nu(\res(\Gamma))$
+represents $K$, that is, the coefficient of $K$ in $\res(\Gamma)^\gr$.
+Summing these nonnegative terms over the classes gives the formula; and the
+term of the class of $\Gamma$ in $\mu(X_B)$ is $w(\Gamma)
+z^{\deg\Gamma} \res(\Gamma) / \lvert\Aut\Gamma\rvert$
+(Definition~\ref{def:residual-programme}).
+(2) If $h(\Gamma) = 0$ or $w(\Gamma) = 0$ the two terms are equal.
+Otherwise let $K$ be the configuration of a ground instance of
+$\res(\Gamma)$, which exists since $\Herb$ is not empty: then $c \ge 1$, and
+the coefficient of $z^{\deg\Gamma} K$ in the term of the class is $\infty$
+in $\mu((X^\gr)_B)$, and finite in $\mu(X_B)^\gr$.
+(3) By Theorem~\ref{thm:grounding}(1), every accepted interaction over
+$X^\gr$ on $B$ is isomorphic to some $\Gamma^\tau$, so it has the degree of
+$\Gamma$ and a variant of the residual of $\Gamma^\tau$
+(Lemma~\ref{lem:residual-functor}); by Theorem~\ref{thm:grounding}(3), these
+residuals are the ground instances of $\res(\Gamma)$.
+\end{proof}
+
+The comparison in~(2) is made class by class because sums can hide it: when
+$X$ has infinitely many indices of one degree, a coefficient of
+$\mu(X_B)^\gr$ can be infinite (Remark~\ref{rem:infinite}), and it then
+equals the corresponding coefficient of $\mu((X^\gr)_B)$, whatever the
+hidden parameters. With finitely many indices of each degree, the
+coefficients of $\mu(X_B)^\gr$ are finite, and a coefficient of the two sides
+agrees exactly when no class of positive weight with a hidden parameter
+contributes to it. On sets the two sides always agree, by~(3), which lifts
+every accepted interaction over $X^\gr$ to one over $X$: read on the sets of
+degrees and residuals, execution commutes with grounding.
+
+\begin{example}[Ground labels]\label{ex:ground-labels}
+Let $X$ be the programme with the one list $[\sy a^-(x)]$, labelled by
+itself, of degree and weight $1$, with the obligations $\sy a^-(x)$ and
+$\sy a^+(\nil)$, and let $B := \{\sy a\}$. The literal $\sy a^-(x)$ is
+required on $B$, since $x$ and $\nil$ have a common instance, and no pair is
+admissible, since all the labels have the same sign. So no interaction is
+complete: $X_B$ and its grounding are empty, and so is $(X^\gr)_B$, as
+Theorem~\ref{thm:grounding} says. In the grounding with ground labels, the
+clause $[\sy a^-(g)]$, for $g \in \Herb$, has the label $\sy a^-(g)$. Its
+only possible partner among the obligations is $\sy a^+(\nil)$, and it is
+complementary to it only when $g = \nil$, since ground terms have a common
+instance only when they are equal. For $g \ne \nil$ the interaction with one
+instance of this clause is connected, solvable and complete, with nothing to
+link. So the grounding with ground labels has an execution with infinitely
+many classes, with the residuals $[\sy a^-(g)]$, while the grounding of
+$X_B$ is empty. Requirement is closed under generalisation
+(Lemma~\ref{lem:descent}), not under instantiation, and ground labels
+instantiate the labels.
+\end{example}
+
+\begin{example}[What the residual programme forgets]\label{ex:hidden}
+Let $O$ consist of $\sy a^+(\nil)$, $\sy a^-(\nil)$, and $f^+(x)$ and
+$f^-(x)$ for every symbol $f$. Let $X_1$ and $X_2$ be the closure programmes
+with the obligations $O$ and the lists $[\sy a^+(\nil)]$ and
+$[\sy a^-(\nil)]$, and $[\sy a^+(x)]$ and $[\sy a^-(y)]$, of degree and
+weight $1$, and let $B := \{\sy a\}$. Each has one class on $B$: one
+instance of each list, linked, with the residual $[\,]$, the degree $2$, the
+weight $1$ and no automorphism but the identity. So $X_1$ and $X_2$ have
+isomorphic residual programmes, and $\mu((X_1)_B) = \mu((X_2)_B) = (z^2
+[\,], O)$. The class of $X_1$ has no variable, hence no hidden parameter.
+That of $X_2$ has the equation $x_v \eqd y_{v'}$, a tidy principal unifier
+sends $x_v$ to $y_{v'}$, and $y_{v'}$ is a hidden parameter, since the
+residual is empty. Accordingly, $(X_1^\gr)_B$ has one class, while
+$(X_2^\gr)_B$ has one class for each $g \in \Herb$, which links
+$[\sy a^+(g)]$ to $[\sy a^-(g)]$: the coefficient of $z^2 [\,]$ is $1$ in
+$\mu((X_1^\gr)_B)$ and $\infty$ in $\mu((X_2^\gr)_B)$. The residual programme
+forgets the number of hidden parameters of each class; with these numbers,
+Corollary~\ref{cor:grounding-counts} recovers the counts of the grounding.
+\end{example}
+
+\begin{remark}[Groups]\label{rem:grounding-groups}
+For a programme $X$ with groups, the grounding keeps them. An element
+$g \in G_j$ acts on $L_j$ by a symmetry $s$ with a renaming $\rho$ of the
+values, which $s$ determines on the variables of the values, since
+$e_{s(p)} = \rho(e_p)$ for every position $p$; so $G_j$ acts on the ground
+substitutions of $L_j$ by $g \cdot \sigma := \sigma \circ \rho^{-1}$. The
+grounding has one index for each $j$ and each orbit, with a representative
+$\sigma$: the list $\sigma(L_j)$, the degree $n_j$, the weight $w_j$, and the
+stabiliser of $\sigma$ as group, acting by the symmetries of its elements,
+which are symmetries of $\sigma(L_j)$. The lists of an orbit are variants of $\sigma(L_j)$, so
+orbit--stabiliser gives the grounding the weighted image of the programme
+with trivial groups that has one index $(j, \sigma)$ of weight $w_j /
+|G_j|$ for each ground substitution, and again $\mu(X^\gr) = \mu(X)^\gr$. In
+particular $\mu(X_B)^\gr$, in Corollary~\ref{cor:grounding-counts}, is the
+weighted image of the grounding of the residual programme $X_B$, whose
+groups are the automorphism groups of the classes. The grounding and the
+programme with trivial groups have different interaction groupoids. On the empty set of
+symbols the accepted interactions are the single instances, whose
+automorphism groups are the groups of their clauses; and for the clause
+$[\sy c^+(x), \sy c^+(y)]$ with the group of order $2$ that exchanges its
+positions, the grounding has the index of $x, y \mapsto \nil$ with that
+group, where the programme with trivial groups has an index of half the
+weight and no automorphism. So only the weights agree. With the grounding
+that keeps the groups, Theorem~\ref{thm:grounding} and
+Corollary~\ref{cor:grounding-counts} hold for programmes with groups, with
+these changes in the proofs: an isomorphism $(\alpha, g)$ acts on ground
+solutions through the renaming of Lemma~\ref{lem:residual-functor}; the
+instance $v^\tau$ belongs to the index of the orbit of $\tau_v$, whose
+representative $\sigma$ satisfies $\tau_v = c_v \cdot \sigma$ for a chosen
+$c_v \in G_{j(v)}$, and the occurrence $(v, p)$ goes to the position
+$s_v^{-1}(p)$ of $v^\tau$, where $s_v$ is the symmetry of $c_v$; and
+$(\alpha, g)$ goes to the isomorphism with the group elements
+$c'^{-1}_{\alpha(v)} \, g_v \, c_v$, which lie in the stabilisers.
+\end{remark}

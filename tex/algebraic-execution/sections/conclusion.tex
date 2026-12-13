@@ -50,7 +50,10 @@ finite sum, but computing one is \#P-complete already for two clauses of
 degree $1$ on one symbol (Theorem~\ref{thm:complexity}). Whether an
 execution has a class at all is undecidable
 (Corollary~\ref{cor:has-class-undecidable}), and NP-hard already on a family
-on which it is decidable (Corollary~\ref{cor:has-class}).
+on which it is decidable (Corollary~\ref{cor:has-class}). Execution commutes
+with grounding exactly on the classes of interactions without hidden
+parameters, and always on the sets of degrees and residuals
+(Section~\ref{sec:grounding}).
 Restoring
 Costello's parameter $\hbar$ grades execution by the cycle ranks of
 interactions, compatibly with staging, and separates the execution formula
@@ -85,12 +88,6 @@ Several questions remain open.
   correspondence follow. Their necessity would need an axiom that realises
   every edge of the contraction graph by a nonzero contraction, since in an
   abstract system the witness of an edge could contract to zero.
-\item \emph{Grounding.} Replacing each clause by its ground instances turns
-  the calculus into the ground case, where execution is Wick's theorem
-  (Theorem~\ref{thm:goi-wick}). But the grounded programme has infinitely
-  many clauses of each degree (Remark~\ref{rem:infinite}), and one
-  interaction with variables stands for many ground ones, with other
-  symmetries. How execution commutes with grounding is open.
 \item \emph{Numbers.} All identities are between formal series.
   Corollary~\ref{cor:at-one} carries weighted staging to $z = 1$, with
   weights in $[0, \infty]$; identities that apply the exponential or the
