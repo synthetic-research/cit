@@ -102,9 +102,9 @@ theorem execution_pair_exact (D : Nat) (s t : T) :
     obtain ⟨he₁,he₂⟩ := pair_perm_args (hp.symm.trans hperm)
     refine ⟨δ,d,x,ρ,ho,ha,hc,hs,he₁,he₂,?_,?_⟩
     · rw [← he₁,← ground_iff_holes]
-      exact GroundSemantics.ground_term_subst θ hθ ((leftArg Subtype.val δ (x 0)).subst μ)
+      exact GroundSemantics.ground_term_subst ρ (fun z => GroundSemantics.ground_term_subst θ hθ (μ z)) _
     · rw [← he₂,← ground_iff_holes]
-      exact GroundSemantics.ground_term_subst θ hθ ((rightArg Subtype.val δ (x d)).subst μ)
+      exact GroundSemantics.ground_term_subst ρ (fun z => GroundSemantics.ground_term_subst θ hθ (μ z)) _
   · rintro ⟨δ,d,x,ρ,ho,ha,hc,hs,he₁,he₂,hg,hg'⟩
     obtain ⟨μ,hμ⟩ := Interaction.solvable_iff_unifier.mp ha.solvable
     obtain ⟨θ,hθ⟩ := Interaction.resolventWith_instanceOf (Interaction.unifier_principal hμ) hs
