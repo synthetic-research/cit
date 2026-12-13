@@ -24,7 +24,8 @@ theorem combined_add_equivalent (D : Nat) :
   constructor
   · rintro ⟨i,hi⟩
     have hm := i.property
-    rw [combined,List.mem_append] at hm
+    change i.val ∈ F D ++ G D at hm
+    rw [List.mem_append] at hm
     rcases hm with hf | hg
     · exact ⟨Sum.inl ⟨i.val,hf⟩,hi⟩
     · exact ⟨Sum.inr ⟨i.val,hg⟩,hi⟩
