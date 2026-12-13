@@ -30,7 +30,7 @@ theorem labelled_cycle {F : ι → ResourceInteraction.Flow Symbol}
     have he' : e.toFun n < δ.instances.length := by simpa using he
     rw [show w = (List.range δ.instances.length).map (fun n => (δ.instances[e.toFun n]?).getD i₀) from rfl,
       List.getElem?_map,List.getElem?_range h,List.getElem?_eq_getElem he']
-    rfl
+    simp only [Option.map_some,List.getElem?_eq_getElem he',Option.getD_some]
   refine ⟨w,hw,⟨{
     toFun := e.toFun
     invFun := e.invFun
