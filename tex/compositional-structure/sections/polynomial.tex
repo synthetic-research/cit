@@ -83,13 +83,14 @@ sense \cite[\S3.5]{Kock2012}: the fibres of $q$ are finite sets.
 \begin{definition}[Extension]\label{def:extension}
 Let $F$ be a polynomial from $I$ to $J$ and $X$ a groupoid over $I$. The
 \emph{extension} $\Ext_F(X)$ is the groupoid whose objects are the pairs
-$(b, x)$ of a shape $b$ and a family $x = (x_e, \chi_e)_{e \in E_b}$ of
-objects $x_e$ of $X$ with isomorphisms $\chi_e \colon s(e) \to p(x_e)$ of
-$I$. A morphism $(\beta, \xi) \colon (b, x) \to (b', x')$ is a morphism
+$(b, x)$ of a shape $b$ and a family $x = (x_e, \omega_e)_{e \in E_b}$ of
+objects $x_e$ of $X$ with isomorphisms $\omega_e \colon s(e) \to p(x_e)$ of
+$I$, the \emph{frames} of $x$. A morphism
+$(\beta, \xi) \colon (b, x) \to (b', x')$ is a morphism
 $\beta \colon b \to b'$ of $B$ with morphisms
 $\xi_e \colon x_e \to x'_{\beta_* e}$ of $X$ such that
 \[
-  p(\xi_e) \circ \chi_e = \chi'_{\beta_* e} \circ s(\beta_e)
+  p(\xi_e) \circ \omega_e = \omega'_{\beta_* e} \circ s(\beta_e)
   \qquad (e \in E_b), \tag{$\dagger$}
 \]
 and morphisms compose by
@@ -98,7 +99,7 @@ $(\beta', \xi') \circ (\beta, \xi) :=
 $(b, x) \mapsto t(b)$ and $(\beta, \xi) \mapsto t(\beta)$. A map
 $(G, a) \colon X \to Y$ over $I$ has the extension
 \[
-  \Ext_F(G, a)(b, x) := \bigl(b, (G x_e,\ a_{x_e}\, \chi_e)_e\bigr), \qquad
+  \Ext_F(G, a)(b, x) := \bigl(b, (G x_e,\ a_{x_e}\, \omega_e)_e\bigr), \qquad
   \Ext_F(G, a)(\beta, \xi) := \bigl(\beta, (G \xi_e)_e\bigr),
 \]
 a map over $J$ with the identity natural isomorphism.
@@ -138,28 +139,28 @@ We prove this by hand. (1) Let $(\beta, \xi) \colon (b, x) \to (b', x')$ and
 $(\beta', \xi') \colon (b', x') \to (b'', x'')$. For $e \in E_b$, by
 $(\dagger)$ twice,
 \begin{align*}
-  p(\xi'_{\beta_* e})\, p(\xi_e)\, \chi_e
-  &= p(\xi'_{\beta_* e})\, \chi'_{\beta_* e}\, s(\beta_e)
-   = \chi''_{\beta'_*\beta_* e}\, s(\beta'_{\beta_* e})\, s(\beta_e)\\
-  &= \chi''_{(\beta'\beta)_* e}\, s((\beta'\beta)_e),
+  p(\xi'_{\beta_* e})\, p(\xi_e)\, \omega_e
+  &= p(\xi'_{\beta_* e})\, \omega'_{\beta_* e}\, s(\beta_e)
+   = \omega''_{\beta'_*\beta_* e}\, s(\beta'_{\beta_* e})\, s(\beta_e)\\
+  &= \omega''_{(\beta'\beta)_* e}\, s((\beta'\beta)_e),
 \end{align*}
 so the composite satisfies $(\dagger)$. Composition is associative
 componentwise, $(\mathrm{id}_b, (\mathrm{id}_{x_e})_e)$ is an identity, and
 $(\beta^{-1}, (\xi^{-1}_{\beta^{-1}_* e'})_{e' \in E_{b'}})$ is an inverse:
 since $(\beta^{-1})_{\beta_* e} = (\beta_e)^{-1}$, its condition
 $(\dagger)$ is that of $(\beta, \xi)$ rearranged. And $t$ is a functor. By the naturality of $a$,
-$p(G \xi_e)\, a_{x_e} \chi_e = a_{x'_{\beta_* e}}\, p(\xi_e)\, \chi_e =
-a_{x'_{\beta_* e}}\, \chi'_{\beta_* e}\, s(\beta_e)$, which is $(\dagger)$
+$p(G \xi_e)\, a_{x_e} \omega_e = a_{x'_{\beta_* e}}\, p(\xi_e)\, \omega_e =
+a_{x'_{\beta_* e}}\, \omega'_{\beta_* e}\, s(\beta_e)$, which is $(\dagger)$
 for $\Ext_F(G, a)(\beta, \xi)$. Composites and identities are preserved,
 since everything is computed componentwise.
 
 Let $(G, a)$ be an equivalence over $I$. Given an object
-$(b, (y_e, \chi_e)_e)$ of $\Ext_F(Y)$, choose objects $x_e$ of $X$ with
+$(b, (y_e, \omega_e)_e)$ of $\Ext_F(Y)$, choose objects $x_e$ of $X$ with
 isomorphisms $k_e \colon G x_e \to y_e$, and put
-$\chi'_e := a_{x_e}^{-1}\, p(k_e)^{-1}\, \chi_e$. Then
+$\omega'_e := a_{x_e}^{-1}\, p(k_e)^{-1}\, \omega_e$. Then
 $(\mathrm{id}_b, (k_e)_e)$ is an isomorphism from
-$\Ext_F(G, a)(b, (x_e, \chi'_e)_e)$ to $(b, (y_e, \chi_e)_e)$, since
-$p(k_e)\, a_{x_e}\, \chi'_e = \chi_e$. A morphism $(\beta, \zeta)$ between
+$\Ext_F(G, a)(b, (x_e, \omega'_e)_e)$ to $(b, (y_e, \omega_e)_e)$, since
+$p(k_e)\, a_{x_e}\, \omega'_e = \omega_e$. A morphism $(\beta, \zeta)$ between
 two images has $\zeta_e = G(\xi_e)$ for exactly one $\xi_e$, as $G$ is fully
 faithful, and $(\beta, \xi)$ satisfies $(\dagger)$, because its image does
 and $a_{x'_{\beta_* e}}$ is invertible. So $\Ext_F(G, a)$ is essentially
@@ -170,8 +171,8 @@ $s(\beta_e) \circ \mathrm{id} = \mathrm{id} \circ s(\beta_e)$, and $\eta_F$ is
 a functor because $(\beta'\beta)_e = \beta'_{\beta_* e}\beta_e$. A morphism
 $(\beta, \xi) \colon \eta_F(b) \to \eta_F(b')$ has $\xi_e = s(\beta_e)$ by
 $(\dagger)$, so $\eta_F$ is fully faithful. An object
-$(b, (i_e, \chi_e)_e)$ of $\Ext_F(I)$ receives the isomorphism
-$(\mathrm{id}_b, (\chi_e)_e)$ from $\eta_F(b)$, so $\eta_F$ is essentially
+$(b, (i_e, \omega_e)_e)$ of $\Ext_F(I)$ receives the isomorphism
+$(\mathrm{id}_b, (\omega_e)_e)$ from $\eta_F(b)$, so $\eta_F$ is essentially
 surjective. Both lie over $t(b)$.
 
 (3) A morphism $(\beta, \xi)$ of $\Ext_F(X)$ lies over the morphism $\beta$
@@ -221,8 +222,8 @@ Let $F$ be a polynomial from $I$ to $J$ and $G$ one from $J$ to $J'$, and
 $X$ a groupoid over $I$. The functor
 $\Ext_{G \circ F}(X) \to \Ext_G(\Ext_F(X))$ given on objects by
 \[
-  \bigl(m, (x_n, \chi_n)_n\bigr) \mapsto
-  \Bigl(c, \bigl(\bigl(b_d, (x_{(d,e)}, \chi_{(d,e)})_e\bigr),\ \psi_d
+  \bigl(m, (x_n, \omega_n)_n\bigr) \mapsto
+  \Bigl(c, \bigl(\bigl(b_d, (x_{(d,e)}, \omega_{(d,e)})_e\bigr),\ \psi_d
   \bigr)_d\Bigr),
 \]
 where $m = (c, (b_d, \psi_d)_d)$, and on morphisms by
@@ -238,11 +239,11 @@ isomorphism. It commutes with the extensions of every map over $I$.
 \begin{proof}
 We prove this by hand. An object of $\Ext_G(\Ext_F(X))$ is a shape $c$ of
 $G$ with, at each leaf $d$, an object
-$w_d = (b_d, (x_{(d, e)}, \chi_{(d, e)})_e)$ of $\Ext_F(X)$ and an
+$w_d = (b_d, (x_{(d, e)}, \omega_{(d, e)})_e)$ of $\Ext_F(X)$ and an
 isomorphism $\psi_d \colon s_G(d) \to t_F(b_d)$, since $t_F(b_d)$ is the image
 of $w_d$ in $J$. These are the data of an object of $\Ext_{G \circ F}(X)$:
 the shape $(c, (b_d, \psi_d)_d)$ of $M$, and at each of its leaves $(d, e)$
-an object $x_{(d, e)}$ with $\chi_{(d, e)} \colon s_F(e) \to p(x_{(d, e)})$.
+an object $x_{(d, e)}$ with $\omega_{(d, e)} \colon s_F(e) \to p(x_{(d, e)})$.
 A morphism of $\Ext_G(\Ext_F(X))$ is a morphism $\gamma \colon c \to c'$
 with morphisms $(\beta_d, (\xi_{(d, e)})_e) \colon w_d \to w'_{\gamma_* d}$
 of $\Ext_F(X)$. Condition $(\dagger)$ for $G$ reads
@@ -253,7 +254,7 @@ the leaf $(d, e)$, since $(\gamma, \beta)_*(d, e) = (\gamma_* d,
 (\beta_d)_* e)$ and $s((\gamma, \beta)_{(d, e)}) = s_F((\beta_d)_e)$.
 Composition is componentwise on both sides, and both lie over $t_G(c)$. A
 map $(H, a)$ over $I$ acts on both sides by $x \mapsto H x$ and
-$\chi \mapsto a\chi$, and the identity natural isomorphism of
+$\omega \mapsto a\omega$, and the identity natural isomorphism of
 $\Ext_F(H, a)$ leaves the $\psi_d$ unchanged.
 \end{proof}
 
@@ -268,7 +269,7 @@ t\alpha$. For a groupoid $X$ over $I$ it induces the map
 $\alpha_X \colon \Ext_{F'}(X) \to \Ext_F(X)$ over $J$,
 \[
   \alpha_X(b', x) := \bigl(\alpha b',\ (x_{\bar\lambda e},\
-    \chi_{\bar\lambda e}\, \sigma^{-1}_{\bar\lambda e})_{e \in E_{\alpha b'}}
+    \omega_{\bar\lambda e}\, \sigma^{-1}_{\bar\lambda e})_{e \in E_{\alpha b'}}
     \bigr), \qquad
   \alpha_X(\gamma, \xi) := \bigl(\alpha\gamma,\ (\xi_{\bar\lambda e})_e
     \bigr),
@@ -324,15 +325,15 @@ $\alpha_X(\tilde b', \tilde x)$ has at $(\alpha\gamma)_* e =
 \lambda(\gamma_* e')$ the object $\tilde x_{\gamma_* e'}$, the target of
 $\xi_{e'}$; and by $(\dagger)$ and $(\ddagger)$,
 \[
-  p(\xi_{e'})\, \chi_{e'}\, \sigma^{-1}_{e'}
-  = \tilde\chi_{\gamma_* e'}\, s'(\gamma_{e'})\, \sigma^{-1}_{e'}
-  = \tilde\chi_{\gamma_* e'}\, \sigma^{-1}_{\gamma_* e'}\,
+  p(\xi_{e'})\, \omega_{e'}\, \sigma^{-1}_{e'}
+  = \tilde\omega_{\gamma_* e'}\, s'(\gamma_{e'})\, \sigma^{-1}_{e'}
+  = \tilde\omega_{\gamma_* e'}\, \sigma^{-1}_{\gamma_* e'}\,
     s\bigl((\alpha\gamma)_e\bigr),
 \]
 which is $(\dagger)$ for $\alpha_X(\gamma, \xi)$. $\alpha_X$ preserves
 composites and identities, componentwise, and $\rho$ is natural. Both
 composites in (1) send $(b', x)$ to
-$(\alpha b', (G x_{\bar\lambda e},\ a\, \chi_{\bar\lambda e}\,
+$(\alpha b', (G x_{\bar\lambda e},\ a\, \omega_{\bar\lambda e}\,
 \sigma^{-1}_{\bar\lambda e})_e)$ and $(\gamma, \xi)$ to
 $(\alpha\gamma, (G\xi_{\bar\lambda e})_e)$, with the natural isomorphism
 $\rho$.
@@ -350,39 +351,39 @@ $\Ext_F(X)$ with $\alpha_Y(\gamma, \zeta) = \Ext_F(G, a)(\beta, \xi)$, that
 is, with $\beta = \alpha\gamma$ and $\zeta_{e'} = G(\xi_{\lambda e'})$ for
 every $e'$. So it is determined by $\gamma$ and $\xi$. Condition $(\dagger)$
 for $(\alpha\gamma, \xi)$ at $e = \lambda e'$ reads
-$p(\xi_{\lambda e'})\, \chi_{e'}\, \sigma^{-1}_{e'} =
-\tilde\chi_{\gamma_* e'}\, \sigma^{-1}_{\gamma_* e'}\,
+$p(\xi_{\lambda e'})\, \omega_{e'}\, \sigma^{-1}_{e'} =
+\tilde\omega_{\gamma_* e'}\, \sigma^{-1}_{\gamma_* e'}\,
 s((\alpha\gamma)_{\lambda e'})$; by $(\ddagger)$ its right-hand side is
-$\tilde\chi_{\gamma_* e'}\, s'(\gamma_{e'})\, \sigma^{-1}_{e'}$, and
+$\tilde\omega_{\gamma_* e'}\, s'(\gamma_{e'})\, \sigma^{-1}_{e'}$, and
 cancelling $\sigma^{-1}_{e'}$ gives $(\dagger)$ for
 $(\gamma, (\xi_{\lambda e'})_{e'}) \colon v \to \tilde v$. Its image under
 $c$ is the given pair. So $c$ is bijective on hom-sets.
 
 \emph{The functor $c$ is essentially surjective.} An object of the homotopy pullback is a
-triple $(z, w, k)$ with $z = (b', (y_{e'}, \chi^z_{e'})_{e'})$,
-$w = (b, (x_e, \chi^w_e)_e)$ and $k = (\beta, \zeta) \colon \alpha_Y(z) \to
+triple $(z, w, k)$ with $z = (b', (y_{e'}, \omega^z_{e'})_{e'})$,
+$w = (b, (x_e, \omega^w_e)_e)$ and $k = (\beta, \zeta) \colon \alpha_Y(z) \to
 \Ext_F(G, a)(w)$, so that $\beta \colon \alpha b' \to b$ and
 $\zeta_e \colon y_{\bar\lambda e} \to G x_{\beta_* e}$ with
 \[
-  p(\zeta_e)\, \chi^z_{\bar\lambda e}\, \sigma^{-1}_{\bar\lambda e}
-  = a_{x_{\beta_* e}}\, \chi^w_{\beta_* e}\, s(\beta_e).
+  p(\zeta_e)\, \omega^z_{\bar\lambda e}\, \sigma^{-1}_{\bar\lambda e}
+  = a_{x_{\beta_* e}}\, \omega^w_{\beta_* e}\, s(\beta_e).
 \]
-Put $\hat\chi_{e'} := \chi^w_{\beta_*\lambda e'}\, s(\beta_{\lambda e'})\,
-\sigma_{e'}$ and $v := (b', (x_{\beta_*\lambda e'}, \hat\chi_{e'})_{e'})$.
-Then $\alpha_X(v) = (\alpha b', (x_{\beta_* e}, \chi^w_{\beta_* e}\,
-s(\beta_e))_e)$. The morphism $\omega := (\beta, (\mathrm{id})_e) \colon
+Put $\hat\omega_{e'} := \omega^w_{\beta_*\lambda e'}\, s(\beta_{\lambda e'})\,
+\sigma_{e'}$ and $v := (b', (x_{\beta_*\lambda e'}, \hat\omega_{e'})_{e'})$.
+Then $\alpha_X(v) = (\alpha b', (x_{\beta_* e}, \omega^w_{\beta_* e}\,
+s(\beta_e))_e)$. The morphism $\delta := (\beta, (\mathrm{id})_e) \colon
 \alpha_X(v) \to w$ satisfies $(\dagger)$ trivially, and
-$\omega' := (\mathrm{id}_{b'}, (\zeta^{-1}_{\lambda e'})_{e'}) \colon
+$\delta' := (\mathrm{id}_{b'}, (\zeta^{-1}_{\lambda e'})_{e'}) \colon
 \Ext_{F'}(G, a)(v) \to z$ satisfies it by the displayed equation. Since
-$k \circ \alpha_Y(\omega') = (\beta, (\mathrm{id})_e) =
-\Ext_F(G, a)(\omega)$, the pair $(\omega', \omega)$ is an isomorphism from
+$k \circ \alpha_Y(\delta') = (\beta, (\mathrm{id})_e) =
+\Ext_F(G, a)(\delta)$, the pair $(\delta', \delta)$ is an isomorphism from
 $c(v)$ to $(z, w, k)$.
 
 (3) Let $\alpha$ be fully faithful. A morphism $(\beta, \xi) \colon
 \alpha_X(b', x) \to \alpha_X(\tilde b', \tilde x)$ has $\beta = \alpha\gamma$
 for exactly one $\gamma$, and as in (2), $(\gamma, (\xi_{\lambda e'})_{e'})$
 is a morphism, the only one that $\alpha_X$ sends to $(\beta, \xi)$. Let
-$\alpha$ be essentially surjective, and $w = (b, (x_e, \chi^w_e)_e)$ an
+$\alpha$ be essentially surjective, and $w = (b, (x_e, \omega^w_e)_e)$ an
 object of $\Ext_F(X)$. Choose $b'$ and an isomorphism
 $\beta \colon \alpha b' \to b$; the object $v$ defined in (2) has the
 isomorphism $(\beta, (\mathrm{id})_e) \colon \alpha_X(v) \to w$. Finally,
@@ -394,9 +395,9 @@ surjective; and $\alpha_I$ is the case $X = I$.
 \end{proof}
 
 The identity polynomial on $I$ is $(I = I = I = I)$. Its extension at $X$
-has the objects $(i, (x, \chi))$ with $\chi \colon i \to p(x)$, and
+has the objects $(i, (x, \omega))$ with $\omega \colon i \to p(x)$, and
 $x \mapsto (p(x), (x, \mathrm{id}))$ is an equivalence over $I$ onto it: the
-isomorphism $(\chi, \mathrm{id}_x)$ joins $(i, (x, \chi))$ to the image of
+isomorphism $(\omega, \mathrm{id}_x)$ joins $(i, (x, \omega))$ to the image of
 $x$, and a morphism between images is determined by its component in $X$.
 
 \subsection{The polynomial of execution}\label{sec:polynomial-execution}
@@ -440,7 +441,7 @@ its instances, and one morphism $(\phi, g)_v \colon (\Gamma, v) \to
 where $q$ forgets the instance, $s(\Gamma, v) := K_v$ and
 $s((\phi, g)_v) := g_v$. We write $\Pol_{A,O}(X)$ for its extension
 $\Ext_{\Pol_{A,O}}(X)$. When $X$ is a programme, an object
-$(\Gamma, (x_v, \chi_v)_v)$ of $\Pol_{A,O}(X)$ has the weight
+$(\Gamma, (x_v, \omega_v)_v)$ of $\Pol_{A,O}(X)$ has the weight
 $\prod_v w(x_v)$ and the degree $\sum_v n(x_v)$. Finally
 $\Pol^{\cl}_A := \Pol_{A, O_{\cl}}$ for
 $O_{\cl} := \{ f^s(x) : f \in \Sym,\ s \in \{+, -\} \}$.
@@ -460,11 +461,11 @@ over $\Rc$, the functor
 \[
   \Phi_X \colon \Pol_{A,O}(X) \to \Int_{A,O}(X)
 \]
-that sends $(\Gamma, (x_v, \chi_v)_v)$ to the interaction $\chi_*\Gamma$ with
+that sends $(\Gamma, (x_v, \omega_v)_v)$ to the interaction $\omega_*\Gamma$ with
 the instances of $\Gamma$, the objects $x_v$, and the links of $\Gamma$ moved
-by $(v, r) \mapsto (v, \chi_v(r))$, and a morphism $((\phi, g), \xi)$ to
+by $(v, r) \mapsto (v, \omega_v(r))$, and a morphism $((\phi, g), \xi)$ to
 $(\phi, \xi)$, is an equivalence over $\Rc$, surjective on objects, whose
-natural isomorphism $\res(\Gamma) \to \res(\chi_*\Gamma)$ is the restriction
+natural isomorphism $\res(\Gamma) \to \res(\omega_*\Gamma)$ is the restriction
 of the same map of occurrences. It is natural: for every map
 $(G, a) \colon X \to Y$ over $\Rc$,
 \[
@@ -480,27 +481,27 @@ Lemma~\ref{lem:extension}(2).
 
 \begin{proof}
 We prove this by hand. \emph{The functor.} By Lemma~\ref{lem:transport},
-with $s_v := \chi_v$, the interaction $\chi_*\Gamma$ is accepted on $A$
+with $s_v := \omega_v$, the interaction $\omega_*\Gamma$ is accepted on $A$
 relative to $O$, as $\Gamma$ is, and the map of occurrences restricts to a
-morphism $c_{(\Gamma, x)} \colon \res(\Gamma) \to \res(\chi_*\Gamma)$ of
+morphism $c_{(\Gamma, x)} \colon \res(\Gamma) \to \res(\omega_*\Gamma)$ of
 $\Rc$. Let $((\phi, g), \xi) \colon (\Gamma, x) \to (\Gamma', x')$, so that
 $\xi_v \colon x_v \to x'_{\phi(v)}$ and, by $(\dagger)$,
-$p(\xi_v)\, \chi_v = \chi'_{\phi(v)}\, g_v$. The occurrence map of
-$(\phi, \xi)$ sends $(v, \chi_v(r))$ to
-$(\phi(v), \chi'_{\phi(v)}(g_v(r)))$. Since $(\phi, g)$ carries each link
+$p(\xi_v)\, \omega_v = \omega'_{\phi(v)}\, g_v$. The occurrence map of
+$(\phi, \xi)$ sends $(v, \omega_v(r))$ to
+$(\phi(v), \omega'_{\phi(v)}(g_v(r)))$. Since $(\phi, g)$ carries each link
 $\{(v, r), (w, r')\}$ of $\Gamma$ to the link
 $\{(\phi(v), g_v(r)), (\phi(w), g_w(r'))\}$ of $\Gamma'$, the occurrence map
-of $(\phi, \xi)$ carries the links of $\chi_*\Gamma$ onto those of
-$\chi'_*\Gamma'$, and $(\phi, \xi)$ is an isomorphism. $\Phi_X$ preserves
+of $(\phi, \xi)$ carries the links of $\omega_*\Gamma$ onto those of
+$\omega'_*\Gamma'$, and $(\phi, \xi)$ is an isomorphism. $\Phi_X$ preserves
 composites and identities, componentwise, and the same identity gives
 $\res(\phi, \xi) \circ c_{(\Gamma, x)} = c_{(\Gamma', x')} \circ
 \res(\phi, g)$, so $c$ is natural.
 
-\emph{Fully faithful.} Let $(\phi, h) \colon \chi_*\Gamma \to
-\chi'_*\Gamma'$ be an isomorphism of interactions over $X$, and put
-$g_v := \chi'^{-1}_{\phi(v)}\, p(h_v)\, \chi_v \colon K_v \to
+\emph{Fully faithful.} Let $(\phi, h) \colon \omega_*\Gamma \to
+\omega'_*\Gamma'$ be an isomorphism of interactions over $X$, and put
+$g_v := \omega'^{-1}_{\phi(v)}\, p(h_v)\, \omega_v \colon K_v \to
 K'_{\phi(v)}$. The occurrence map of $(\phi, g)$ is that of $(\phi, h)$ read
-through the $\chi_v$ and the $\chi'_{v'}$, so it carries the links of
+through the $\omega_v$ and the $\omega'_{v'}$, so it carries the links of
 $\Gamma$ onto those of $\Gamma'$: $(\phi, g)$ is an isomorphism of shapes,
 and $((\phi, g), h)$ satisfies $(\dagger)$ by the definition of $g$. It is
 the only morphism with the image $(\phi, h)$, since $(\dagger)$ determines
@@ -513,9 +514,9 @@ the links of $\Delta$ and the clauses $K_v := p(x_v)$; $\Gamma$ is accepted
 by Lemma~\ref{lem:transport}, with identities.
 
 \emph{Naturality.} $\Phi_Y(\Pol_{A,O}(G, a)(\Gamma, x))$ and
-$G_*(\chi_*\Gamma)$ both have the instances of $\Gamma$, the objects
+$G_*(\omega_*\Gamma)$ both have the instances of $\Gamma$, the objects
 $G(x_v)$, and the links of $\Gamma$ moved by
-$(v, r) \mapsto (v, a_{x_v}(\chi_v(r)))$; both send a morphism
+$(v, r) \mapsto (v, a_{x_v}(\omega_v(r)))$; both send a morphism
 $((\phi, g), \xi)$ to $(\phi, (G \xi_v)_v)$; and both natural isomorphisms
 are restrictions of this map of occurrences. $\Phi_X$ keeps the instances
 and their objects, so it keeps the weights and the degrees of
@@ -562,7 +563,7 @@ $\Int_{A,O}(\Rc_L)$ into $\Rc_L$, and $\Pol_{A,O}$ restricts to a polynomial
 $\Pol^L_{A,O}$ from $\Rc_L$ to $\Rc_L$, with the shapes
 $\Int_{A,O}(\Rc_L)$. For $X$ over $\Rc_L$,
 $\Pol^L_{A,O}(X) = \Pol_{A,O}(X)$, since an isomorphism
-$\chi_v \colon K_v \to p(x_v)$ makes each label of $K_v$ a renaming of a
+$\omega_v \colon K_v \to p(x_v)$ makes each label of $K_v$ a renaming of a
 label in $L$. A programme lies over $\Rc_L$ for $L$ the renamings of its
 labels.
 
@@ -738,14 +739,14 @@ $s(\mu_{(v,u)})$. So $s_C\lambda = s$, and $\mathrm{id}$ is a natural
 isomorphism; $\rho$ is natural, as the natural isomorphism of a map over
 $\Rc$. So $\varepsilon_{A,B}$ is a cartesian morphism.
 
-Let $(m, (x_n, \chi_n)_n)$ be an object of
+Let $(m, (x_n, \omega_n)_n)$ be an object of
 $\Ext_{\Pol_B \circ \Pol_A}(X)$, and $w$ its image under the isomorphism
 of Lemma~\ref{lem:substitution}. Following Definitions~\ref{def:cartesian}
 and~\ref{def:expansion-morphism} and Theorem~\ref{thm:representation}, both
 sides of the formula send $w$ to the interaction over $X$ with the instances
 $(v, u)$, the objects $x_{(v, u)}$, the links of each $\delta_v$ moved by the
-$\chi_{(v, u)}$, and the links of $\Gamma$, a link at the position $r$ of
-$K_v$ being attached at $((v, u), \chi_{(v, u)}(q))$ for
+$\omega_{(v, u)}$, and the links of $\Gamma$, a link at the position $r$ of
+$K_v$ being attached at $((v, u), \omega_{(v, u)}(q))$ for
 $(u, q) := \psi_v(r)$. On the left, $\theta_X$ keeps the decorations and
 $\Phi^C_X$ moves the links of $\varepsilon(m)$; on the right,
 $\Pol_B(\Phi^A_X)$ moves the links of each $\delta_v$ and composes each
@@ -754,7 +755,7 @@ links of $\Gamma$ accordingly, and $\Expand$ glues. Both sides send the
 image of a morphism $(\mu, \xi)$, with $\mu$ as above, to the isomorphism
 $(v, u) \mapsto (\phi(v), \phi_v(u))$ with the morphisms $\xi_{(v, u)}$; and
 both natural isomorphisms send an unlinked occurrence $(v, r)$ of $\Gamma$
-to $((v, u), \chi_{(v, u)}(q))$. Naturality and the homotopy pullbacks are
+to $((v, u), \omega_{(v, u)}(q))$. Naturality and the homotopy pullbacks are
 Lemma~\ref{lem:cartesian}(1) and~(2), with Lemma~\ref{lem:substitution}.
 
 (2) An isomorphism of $M$ carries the outer shape $\Gamma$ to $\Gamma'$ by an
@@ -1863,9 +1864,9 @@ Let $m$ be a multiplicity function and $X$ a groupoid over $\Rc$. The
 functor
 \[
   \Phi^m_X \colon \Pol_m(X) \to \Int_{m,O}(X), \qquad
-  \bigl((\Gamma, c), (x_v, \chi_v)_v\bigr) \mapsto (\chi_*\Gamma, c),
+  \bigl((\Gamma, c), (x_v, \omega_v)_v\bigr) \mapsto (\omega_*\Gamma, c),
 \]
-where each free link of $\chi_*\Gamma$ has the colour of the link of
+where each free link of $\omega_*\Gamma$ has the colour of the link of
 $\Gamma$ it is moved from, and which acts on morphisms as $\Phi_X$ of
 Theorem~\ref{thm:representation} does, is an equivalence over $\Rc$,
 surjective on objects, natural in every map over $\Rc$, and it keeps weights
@@ -1876,21 +1877,21 @@ of Lemma~\ref{lem:extension}(2).
 % status: by hand, proof in the paper
 
 \begin{proof}
-We prove this by hand. The links of $\chi_*\Gamma$ are those of $\Gamma$
-moved by $(v, r) \mapsto (v, \chi_v(r))$, and the label of $p(x_v)$ at
-$\chi_v(r)$ is a renaming of the label of $K_v$ at $r$, since $\chi_v$ is a
-morphism of $\Rc$. So a link of $\chi_*\Gamma$ is free exactly when the link
+We prove this by hand. The links of $\omega_*\Gamma$ are those of $\Gamma$
+moved by $(v, r) \mapsto (v, \omega_v(r))$, and the label of $p(x_v)$ at
+$\omega_v(r)$ is a renaming of the label of $K_v$ at $r$, since $\omega_v$ is a
+morphism of $\Rc$. So a link of $\omega_*\Gamma$ is free exactly when the link
 of $\Gamma$ it is moved from is, with the same symbol, and
-$(\chi_*\Gamma, c)$ is an object of $\Int_{m,O}(X)$. In the proof of
+$(\omega_*\Gamma, c)$ is an object of $\Int_{m,O}(X)$. In the proof of
 Theorem~\ref{thm:representation}, the occurrence map of
 $\Phi_X((\phi, g), \xi) = (\phi, \xi)$ is that of $(\phi, g)$ read through
-the $\chi_v$ and the $\chi'_{v'}$; so $(\phi, \xi)$ keeps colours exactly
+the $\omega_v$ and the $\omega'_{v'}$; so $(\phi, \xi)$ keeps colours exactly
 when $(\phi, g)$ does. Hence $\Phi^m_X$ is a functor, and it is fully
 faithful, since $\Phi_X$ is and the one morphism of $\Pol_{|m|,O}(X)$ that
 $\Phi_X$ sends to a given morphism keeps colours when that morphism does. It
 is surjective on objects: $(\Delta, c)$ is the image of the object built
 from $\Delta$ in that proof, whose shape has the links of $\Delta$, here
-with the colours of $c$, and whose isomorphisms $\chi_v$ are identities.
+with the colours of $c$, and whose isomorphisms $\omega_v$ are identities.
 Naturality, the weights and degrees, and $\Phi^m_{\Rc} \circ \eta =
 \mathrm{Id}$ follow as there, since every map involved carries each colour
 with its link.
@@ -2269,7 +2270,7 @@ $\Gamma$, with the same clauses and residual. The functor on shapes is
 faithful, and surjective on objects, since the colour $1$ on every free link
 is a colouring. By Definition~\ref{def:cartesian}, $\Phi^{|m|}_X \circ
 (u_m)_X$ and $\Phi^m_X$ followed by forgetting colours both send
-$((\Gamma, c), (x_v, \chi_v)_v)$ to $\chi_*\Gamma$.
+$((\Gamma, c), (x_v, \omega_v)_v)$ to $\omega_*\Gamma$.
 
 (2) (a) implies (b): a free link of a shape over $\Rc_L$, on a symbol $s$,
 joins complementary labels, renamings of literals of $L$, hence in $L$, with
@@ -2305,7 +2306,7 @@ that of Proposition~\ref{prop:poly-coherence}(1), as $\Pol_0 =
 (4) $\Fact(\Delta)$ is the homotopy fibre over $\Delta$ of $\varepsilon$,
 which is $u := u_{1_A+1_B}$ after an equivalence, the functor on shapes of
 $\varepsilon_{1_A,1_B}$ (Theorem~\ref{thm:multiplicities}(1)). Sending
-$(\omega, \kappa)$ to $(\varepsilon_{1_A,1_B}(\omega), \kappa)$ is therefore
+$(m, \kappa)$ to $(\varepsilon_{1_A,1_B}(m), \kappa)$ is therefore
 an equivalence from $\Fact(\Delta)$ onto the homotopy fibre of $u$ over
 $\Delta$, defined in the same way. An object of the latter, a pair
 $((\Delta', c), \kappa)$ with $\kappa \colon \Delta' \to \Delta$, is

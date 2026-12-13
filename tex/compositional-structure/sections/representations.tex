@@ -728,6 +728,199 @@ Corollary~\ref{cor:closure-tests} is the corresponding result for plain
 staging under closure, where the first stage is fed back as a plain
 programme.
 
+\subsection{Counts compose through characters}\label{sec:characters}
+
+The groups of a programme matter for the counts of its executions
+(Section~\ref{sec:forgetting}), but only through part of their action on
+positions. This section shows that the counts depend on the groups only
+through the permutation characters of the framed fibres below, the
+\emph{character} of the programme, and that the character of an execution is
+computed from that of the programme by a formula of P\'olya's kind.
+
+A groupoid over $\Rc$ has \emph{degrees} when each object $x$ has a degree
+$n(x) \geq 1$, equal on isomorphic objects. It is \emph{finite in each
+degree} when, moreover, each object has finitely many automorphisms and
+there are finitely many classes of each degree. A programme with a skeletal
+presentation that has finitely many indices of each degree is finite in
+each degree.
+
+\begin{definition}[Framed fibres and characters]\label{def:character}
+Let $X$ be a groupoid over $\Rc$ with degrees, finite in each degree, $K$ a
+labelled clause and $n \geq 1$. A \emph{frame} of an object $x$ by $K$ is a
+morphism $\psi \colon K \to p(x)$ of $\Rc$. The \emph{framed fibre}
+$F_X[n, K]$ is the set of the classes of the pairs $(x, \psi)$ of an object
+$x$ of degree $n$ and a frame $\psi$ of $x$ by $K$, where $(x, \psi)$ and
+$(x', \psi')$ lie in one class when $\psi' = p(h)\, \psi$ for a morphism
+$h \colon x \to x'$ of $X$. The group $\Aut_{\Rc}(K)$ acts on it by
+$y \cdot [x, \psi] := [x, \psi\, y^{-1}]$. The \emph{character} of $X$ at
+$n$ and $K$ is the permutation character of this action: $\chi_X[n, K](y)$
+is the number of elements of $F_X[n, K]$ that $y \in \Aut_{\Rc}(K)$ fixes.
+We write
+\[
+  \chi_X[K](y) := \sum_{n \geq 1} \chi_X[n, K](y)\, z^n,
+\]
+and call the family $\chi_X$ of these functions the \emph{character} of
+$X$.
+\end{definition}
+
+The framed fibre is finite, since an object has finitely many frames by $K$
+and there are finitely many classes of degree $n$. A morphism
+$k \colon K \to K'$ of $\Rc$ gives the bijection
+$[x, \psi] \mapsto [x, \psi k^{-1}]$ from $F_X[n, K]$ onto $F_X[n, K']$,
+which carries the action of $y$ to that of $k y k^{-1}$; so
+$\chi_X[n, K'](k y k^{-1}) = \chi_X[n, K](y)$. In particular $\chi_X[n, K]$
+is constant on conjugacy classes, and $K$ matters only up to variants.
+
+\begin{lemma}[Cosets]\label{lem:cosets}
+Let $X$ be as in Definition~\ref{def:character}. Choose an object $x_\kappa$
+in each class $\kappa$ of degree $n$ whose labelled clause is a variant of
+$K$, and a frame $\psi_\kappa$ of $x_\kappa$ by $K$, and put
+\[
+  H_\kappa := \psi_\kappa^{-1}\, p(\Aut(x_\kappa))\, \psi_\kappa
+  \leq \Aut_{\Rc}(K),
+\]
+the \emph{framed image} of the group of $\kappa$. Then $F_X[n, K]$ is
+isomorphic to the disjoint union of the sets of cosets
+$\Aut_{\Rc}(K)/H_\kappa$, on which $\Aut_{\Rc}(K)$ acts by multiplication
+on the left, and
+\[
+  \chi_X[n, K](y) = \sum_\kappa
+    \frac{|C(y)|\, |H_\kappa \cap y^{\Aut_{\Rc}(K)}|}{|H_\kappa|},
+\]
+where $C(y)$ is the centraliser of $y$ in $\Aut_{\Rc}(K)$ and
+$y^{\Aut_{\Rc}(K)}$ its conjugacy class.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. Write $P := \Aut_{\Rc}(K)$. A pair $(x, \psi)$ with
+$x$ in the class $\kappa$ lies in the class of the pair
+$(x_\kappa, p(h)\psi)$, for an isomorphism $h \colon x \to x_\kappa$, and
+pairs whose objects lie in distinct classes lie in distinct classes. The
+frames of $x_\kappa$ by $K$ are the $\psi_\kappa a$ for $a \in P$, and
+$(x_\kappa, \psi_\kappa a)$ and $(x_\kappa, \psi_\kappa a')$ lie in one
+class exactly when $\psi_\kappa a' = p(h)\, \psi_\kappa a$ for some
+$h \in \Aut(x_\kappa)$, that is, when $a' a^{-1} \in H_\kappa$. So the
+classes over $\kappa$ are the cosets $H_\kappa a$, on which $y$ acts by
+$H_\kappa a \mapsto H_\kappa a y^{-1}$, and $H_\kappa a \mapsto
+a^{-1} H_\kappa$ carries this action to multiplication on the left. A
+coset $a H$ of a subgroup $H$ is fixed by $y$ exactly when
+$a^{-1} y a \in H$. Each element of $H \cap y^P$ is $a^{-1} y a$ for
+exactly $|C(y)|$ elements $a$, and these elements $a$ form cosets $aH$;
+so $y$ fixes $|C(y)|\, |H \cap y^P| / |H|$ cosets of $H$.
+\end{proof}
+
+So the character of a programme with one class over $K$, of framed image
+$H$, records how many elements of $H$ fall in each conjugacy class of
+$\Aut_{\Rc}(K)$, and these numbers determine it: its value at the identity
+is $|\Aut_{\Rc}(K)|/|H|$, and $|H \cap y^{\Aut_{\Rc}(K)}| = \chi(y)\,
+|y^{\Aut_{\Rc}(K)}| / \chi(1)$. They are the conjugacy classes of the
+clause's own group $\Aut_{\Rc}(K)$, whose elements respect the variables
+that positions share, and not those of the group of all permutations of
+positions. Let $U$ be a finite group. Two subgroups $H$ and $H'$ of $U$ are
+\emph{Gassmann equivalent} in $U$ when $|H \cap \mathcal{C}| =
+|H' \cap \mathcal{C}|$ for every conjugacy class $\mathcal{C}$ of $U$;
+summing over the classes gives $|H| = |H'|$. The notion is named after
+Gassmann, and is also called rational equivalence
+\cite[Def.~2.8]{Sutherland2021}. Equivalently, every cyclic subgroup of $U$
+fixes as many cosets of $H$ as of $H'$, and the permutation representations
+of $U$ on the cosets of $H$ and of $H'$ are isomorphic over $\mathbb{Q}$
+\cite[Prop.~2.6]{Sutherland2021}. We use only the definition. By
+Lemma~\ref{lem:cosets}, two programmes with one class each, over $K$ and of
+one degree, have the same character exactly when the framed images of
+their groups are Gassmann equivalent in $\Aut_{\Rc}(K)$.
+
+\begin{lemma}[Twisted inertia]\label{lem:inertia}
+Let $X$ be as in Definition~\ref{def:character}, and
+$y \in \Aut_{\Rc}(K)$. For an object $x$, let $\Theta_y(x)$ be the set of
+the pairs $(\psi, g)$ of a frame $\psi$ of $x$ by $K$ and an automorphism
+$g$ of $x$ with $p(g)\, \psi = \psi y$. Then
+\[
+  \chi_X[n, K](y) = \sum_{[x]} \frac{|\Theta_y(x)|}{|\Aut(x)|},
+\]
+the sum running over the classes of degree $n$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. Fix $x$, with $G := \Aut(x)$ and $N$ the kernel of
+$p$ on $G$. By the proof of Lemma~\ref{lem:cosets}, the elements of the
+framed fibre with the object $x$ are the orbits of $G$ on the frames of $x$
+by $K$, acting by $g \cdot \psi := p(g)\, \psi$, and each orbit has
+$|G|/|N|$ frames, since $p(g)\, \psi = \psi$ only for $g \in N$. The orbit
+of $\psi$ is fixed by $y$ exactly when $\psi y^{-1} = p(g)\, \psi$ for some
+$g$, that is, when $p(g)\, \psi = \psi y$ for some $g$, and then for exactly
+the $|N|$ elements $g$ of a coset of $N$; and this condition holds for all
+the frames of the orbit, or for none, since $p(g)\, \psi = \psi y$ gives
+$p(h g h^{-1})\, p(h) \psi = p(h) \psi\, y$. So an orbit fixed by $y$
+contributes $(|G|/|N|) \cdot |N| = |G|$ elements to $\Theta_y(x)$, and the
+others none.
+\end{proof}
+
+For a groupoid $\mathcal{G}$ with degrees, finite in each degree, the
+\emph{cardinality} $|\mathcal{G}| := \sum_{[a]} z^{n(a)}/|\Aut(a)|$, the
+sum running over its classes, counts it as Baez and Dolan count groupoids
+\cite{BaezDolan2001}. An equivalence that keeps degrees keeps it, and if a
+finite group $G$ acts on a finite set $S$ of objects of degree $n$, the
+groupoid with the objects $S$ and the morphisms $g \colon a \to g a$ has
+the cardinality $z^n |S|/|G|$, by the orbit--stabiliser theorem. Let
+$\Lambda_{K,y}(X)$ be the groupoid of the triples $(x, \psi, g)$ of an
+object $x$, a frame $\psi$ of $x$ by $K$ and $g \in \Aut(x)$ with
+$p(g)\, \psi = \psi y$, whose morphisms
+$h \colon (x, \psi, g) \to (x', \psi', g')$ are the morphisms
+$h \colon x \to x'$ with $p(h)\, \psi = \psi'$ and $h g = g' h$, with the
+degree of $x$. Over the class of $x$ it is equivalent to the groupoid of
+the action $h \cdot (\psi, g) := (p(h)\, \psi, h g h^{-1})$ of $\Aut(x)$,
+so Lemma~\ref{lem:inertia} says that
+\[
+  |\Lambda_{K,y}(X)| = \chi_X[K](y).
+\]
+As the weights of a programme with weights $1$ are the cardinalities of its
+parts over the labelled clauses, the character is the cardinality of an
+inertia groupoid of the programme, twisted by $y$.
+
+\begin{lemma}[Invariance and sums]\label{lem:character-invariance}
+Let $X$ and $W$ be groupoids over $\Rc$ with degrees, finite in each degree.
+\begin{enumerate}
+\item If $(G, a) \colon X \to X'$ is an equivalence over $\Rc$ that keeps
+  degrees, then $\chi_X = \chi_{X'}$. In particular, programmes equivalent
+  over $\Rc$ have the same character.
+\item $\chi_{X + W} = \chi_X + \chi_W$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) The map $[x, \psi] \mapsto [G x, a_x \psi]$ from
+$F_X[n, K]$ to $F_{X'}[n, K]$ is well defined, since
+$a_{x'}\, p(h)\, \psi = p(G h)\, a_x \psi$ by naturality, and it commutes
+with the actions. It is injective, since $G$ is full: if
+$a_{x'} \psi' = p(k)\, a_x \psi$ for a morphism $k \colon G x \to G x'$, then
+$k = G h$ for a morphism $h \colon x \to x'$, and $\psi' = p(h)\, \psi$. It
+is onto, since $G$ is essentially surjective: a pair $(x'', \psi'')$ with an
+isomorphism $k \colon G x \to x''$ lies in the class of
+$(G x, p(k)^{-1} \psi'')$, the image of $[x, a_x^{-1} p(k)^{-1} \psi'']$.
+(2) The framed fibre of $X + W$ is the disjoint union of those of $X$ and of
+$W$, with the same actions.
+\end{proof}
+
+\begin{remark}[What the character forgets]\label{rem:character-forgets}
+By Lemma~\ref{lem:cosets}, the character sees the group of a class only
+through its framed image, so it forgets the kernels of the actions on
+positions. Let $V$ and $V'$ have one object each, with the empty clause
+$[\,]$, weight and degree $1$, and the groups $\mathbb{Z}/4$ and
+$\mathbb{Z}/2$, acting trivially. They have the same character, $1$ at the
+identity over $[\,]$ in degree $1$ and $0$ elsewhere. They are not
+equivalent over $\Rc$, as their automorphism groups are not isomorphic, and
+their weights are $\frac{1}{4}\, z\, [\,]$ and $\frac{1}{2}\, z\, [\,]$. The
+character forgets the weights as well: two programmes with one object, the
+clause $[\sy a]$, a trivial group and degree $1$, of weights $1$ and $2$,
+have the same character and the weights $z\, [\sy a]$ and
+$2 z\, [\sy a]$. So the character determines neither the weights nor the
+groupoid up to equivalence. We prove this by hand.
+\end{remark}
+% status: by hand, proof in the paper
+
 \subsection{What each observation needs}\label{sec:needs}
 
 Table~\ref{tab:needs} collects what the first stage must keep for each
