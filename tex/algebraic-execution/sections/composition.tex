@@ -13,8 +13,10 @@ Each holds exactly under a condition on one graph, the contraction graph of
 the labels present; the module law also holds with no condition when $T$ has
 no occurrence on $A$. Closure and structural maximality are both in the
 strongest regime, which is why their laws look alike, and the conditions
-locate where composition fails. The laws then pass to programmes through the
-correspondence, where they become weighted staging, and the section ends
+locate where composition fails. Where staging is not union, it adds
+multiplicities: executing in stages is executing with the number of stages
+on each symbol, in every regime. The laws then pass to programmes through
+the correspondence, where they become weighted staging, and the section ends
 with what the weights change.
 
 \subsection{The contraction graph and its regimes}
@@ -201,8 +203,11 @@ full module law: a conditional expectation & $R$ contains every vertex of
 
 \noindent We call these the \emph{unconditional}, \emph{covering} and
 \emph{full} regimes of composition. Execution is the same in all of them;
-they decide which laws of composition hold. Under closure every set of
-labels is in the full regime, and the theorem gives back the closure algebra.
+they decide which laws of composition hold. Where the tower fails, it fails
+in one way: $\E_{B'} \E_B$ is an execution in which the pairs on
+$B \cap B'$ with no required end count twice
+(Section~\ref{sec:multiplicities}). Under closure every set of labels is in
+the full regime, and the theorem gives back the closure algebra.
 
 \begin{corollary}[Closure is a conditional expectation]\label{thm:tower}
 Under closure, for sets of symbols $A$ and $B$ and $F \in \series{\Lam}$,
@@ -393,15 +398,473 @@ $A \cap B$, and Corollary~\ref{cor:series-laws}(1) with $T = 0$ gives the
 second. The module law is Corollary~\ref{cor:series-laws}(1).
 \end{proof}
 
-Off the invariant, execution is not an action. With $O = \emptyset$ and
+Off the invariant, execution is an action of multiplicities.
+Section~\ref{sec:multiplicities} extends execution to functions $m$ from
+symbols to natural numbers, with $(S, O)_A$ the case $m = 1_A$, and shows
+that $((S, O)_m)_{m'} = (S, O)_{m + m'}$ for every algebraic programme
+(Corollary~\ref{cor:multiplicities}). Its first nontrivial instance is the
+smallest one: with $O = \emptyset$ and
 $S = z[\lab{\sy c^+}{\sy c^+}, \lab{\sy c^-}{\sy c^-}]$, in degree $1$,
-$(S_{\sy c})_{\sy c}$ is $S + 2z[\,]$ while $S_{\sy c}$ is $S + z[\,]$. Nor
-is the full regime closed under sums, as noted after
-Definition~\ref{def:graph}: the pairs $(z[\lab{\sy c^+}{\sy c^+}],
-\emptyset)$ and $(z[\lab{\sy c^-}{\sy c^-}], \emptyset)$ are each in the full
-regime on $\sy c$, while their sum $(S', \emptyset)$ has, in degree $2$,
-$((S'_{\sy c})_{\sy c})$ with the term $2z^2[\,]$ and $S'_{\sy c}$ with
-$z^2[\,]$. Invariance is the condition that sums keep.
+$(S_{\sy c})_{\sy c} = S_{2 \cdot 1_{\sy c}}$ is $S + 2z[\,]$ while
+$S_{\sy c}$ is $S + z[\,]$, since the second stage contracts again the pair
+that nothing requires. On invariant pairs no pair is free, and the action of
+multiplicities reduces to the semilattice action
+(Corollary~\ref{cor:staging-monoid}(4)). The full regime is not closed under
+sums, as noted after Definition~\ref{def:graph}: the pairs
+$(z[\lab{\sy c^+}{\sy c^+}], \emptyset)$ and
+$(z[\lab{\sy c^-}{\sy c^-}], \emptyset)$ are each in the full regime on
+$\sy c$, while their sum $(S', \emptyset)$ has, in degree $2$,
+$(S'_{\sy c})_{\sy c} = S'_{2 \cdot 1_{\sy c}}$ with the term $2z^2[\,]$ and
+$S'_{\sy c}$ with $z^2[\,]$. Invariance is the condition that sums keep.
+
+\subsection{Staging adds multiplicities}\label{sec:multiplicities}
+
+Outside the covering regime staging is not union
+(Corollary~\ref{cor:series-laws}(3)), but it does not fail at random. A pair
+neither of whose labels is required can be contracted at every stage whose
+selection contains its symbol, and a second stage contracts it again.
+Counting, for each symbol, the stages that contain it gives an exact law of
+staging, in every regime. Throughout this subsection $R$ is a fixed
+requirement set, and free and forced are relative to it.
+
+\begin{definition}[Free pairs and multiplicities]\label{def:multiplicity}
+\leavevmode
+\begin{itemize}
+\item An edge of a contraction graph, or an admissible pair, is
+  \emph{free} when neither of its two labels lies in $R$, and
+  \emph{forced} otherwise. The \emph{symbol} of an edge, of a pair or of a
+  link is the symbol of its two labels.
+\item For a set $\Phi$ of edges of $\Graph_{\Sym}$, the operator $\D_\Phi$
+  sends a labelled configuration $K$ to the sum of $\ctr{K}{P}$ over the
+  solvable pairs $P$ of $K$ whose two labels form an edge in $\Phi$. For a
+  set of symbols $B$, $\Dforced_B$ and $\Dfree_B$ are $\D_\Phi$ for the
+  forced and for the free edges of $\Graph_B$; for a parameter vector
+  $\tau$, $\Dfree_\tau := \sum_{f \in \Sym} \tau_f \, \Dfree_{\{f\}}$.
+\item A \emph{multiplicity} is a function $m \colon \Sym \to \mathbb{N}$,
+  with \emph{support} $|m| := \{f : m_f \ne 0\}$. Multiplicities add
+  pointwise, and a set of symbols $B$ is the multiplicity $1_B$. For a
+  multiplicity $m$,
+  \[
+    \D_{m,R} := \Dforced_{|m|} + \Dfree_m, \qquad
+    \E_{m,R}[F] := \cp_{|m|,R} \, e^{\D_{m,R}} F,
+  \]
+  and $S_m := \log \E_{m,R}[e^S]$ for $S \in z\series{\Lam}$. For an
+  algebraic programme, $(S, O)_m := (\log \E_{m,\Req(O)}[e^S], O)$.
+\end{itemize}
+\end{definition}
+
+These operators are defined for every multiplicity, whatever its support.
+Only finitely many symbols occur in a configuration, so $\D_{m,R} K$ is a
+finite sum; each contraction removes two occurrences, so $\D_{m,R}$ is
+locally nilpotent; it keeps labels and (W1); and $\cp_{|m|,R}$ is defined
+for every set of symbols. So, as for $\E_{B,R}$, the operator $\E_{m,R}$ is
+linear over $\field[\![z]\!]$, keeps the degree in $z$, maps
+$\series{\Lam_L}$ into itself for every set of labels $L$, and sends $e^S$
+into $1 + z\series{\Lam}$. Since $\D_B = \Dforced_B + \Dfree_B$,
+\[
+  \D_{1_B,R} = \D_B, \qquad \E_{1_B,R} = \E_{B,R}, \qquad S_{1_B} = S_B,
+\]
+so every statement about sets of symbols is the case of the multiplicities
+$1_B$. The operator $\D_{m,R}$ contracts a forced pair on $f \in |m|$ with
+the factor $1$, and a free pair on $f$ with the factor $m_f$: on the free
+pairs it agrees with the operator $\D_\tau$ of the contraction flow at
+$\tau = m$ (Theorem~\ref{thm:flow}), and on the forced pairs with
+$\D_{|m|}$. Under closure no pair is free, and $\D_{m,R} = \D_{|m|}$. The
+multiplicities of finite support form the free commutative monoid on $\Sym$,
+and all of them form the monoid $\mathbb{N}^{\Sym}$.
+
+\begin{lemma}[Contractions selected by labels]\label{lem:selected}
+Let $\Phi$ and $\Psi$ be sets of edges of $\Graph_{\Sym}$, and $B$ a set of
+symbols.
+\begin{enumerate}
+\item $\D_\Phi \D_\Psi = \D_\Psi \D_\Phi$.
+\item $\cp_{B,R} \, \D_\Phi = \D_\Phi \, \cp_{B,R}$ if every edge of $\Phi$
+  is free or has its symbol outside $B$.
+\end{enumerate}
+In particular $\D_B$, $\Dforced_B$ and $\Dfree_\tau$ commute with each
+other, for all sets $B$ and parameter vectors $\tau$; and $\cp_{B,R}$
+commutes with $\Dfree_\tau$, also on the symbols of $B$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) This is the proof of Proposition~\ref{prop:laws}(1), read pair by pair.
+Let $K$ be a labelled configuration. By Lemma~\ref{lem:stages}, a pair $Q$
+of $\ctr{K}{P}$ is a pair of $K$ disjoint from $P$, with the same labels,
+solvable in $\ctr{K}{P}$ exactly when $\{P, Q\}$ is solvable in $K$, and
+then $\ctr{(\ctr{K}{P})}{Q} = \ctr{K}{\{P, Q\}}$. Whether a pair is
+selected by $\Phi$ or by $\Psi$ is read on its labels, which contraction
+keeps. So
+\[
+  \D_\Psi \D_\Phi K = \sum_{(P, Q)} \ctr{K}{\{P, Q\}},
+\]
+over the disjoint pairs $P$ and $Q$ of $K$ whose labels form an edge in
+$\Phi$ and an edge in $\Psi$ respectively, with $\{P, Q\}$ solvable; and
+$\D_\Phi \D_\Psi K$ is the same sum, with $Q$ contracted first.
+(2) Let $P$ be a pair that $\D_\Phi$ contracts. Contracting it removes its
+two occurrences and keeps the labels of the others. Neither removed
+occurrence is required on $B$: if the edge of $P$ is free, neither label
+lies in $R$, and otherwise neither occurrence is on $B$. So the occurrences
+required on $B$ are the same in $\ctr{K}{P}$ as in $K$, and, as in the proof
+of Proposition~\ref{prop:laws}(2), $\D_\Phi$ maps the configurations kept by
+$\cp_{B,R}$ to combinations of such configurations, and the others to
+combinations of others. The last sentence follows by linearity: $\D_B$,
+$\Dforced_B$ and each $\Dfree_{\{f\}}$ are operators $\D_\Phi$, and on a
+configuration the sum that defines $\Dfree_\tau$ is finite.
+\end{proof}
+
+\begin{theorem}[Staging adds multiplicities]\label{thm:multiplicities}
+For every requirement set $R$ and all multiplicities $m$ and $m'$,
+\[
+  \E_{m',R} \, \E_{m,R} = \E_{m + m',R} \qquad \text{on } \series{\Lam},
+\]
+and $\E_{0,R}$ is the identity.
+\end{theorem}
+% status: by hand, proof in the paper; computed indirectly, on the series of
+% programmes through Theorem thm:correspondence, checks M1, M3 and M4 of
+% Appendix A
+
+\begin{proof}
+Write $\cp_B := \cp_{B,R}$ and $\E_m := \E_{m,R}$, and let
+$V := \Img_{|m|,R}$, the span of the labelled configurations with no
+occurrence required on $|m|$. The operators act coefficientwise, so it is
+enough to compare them on $\Lam$.
+\begin{enumerate}
+\item \emph{Forced pairs vanish on $V$.} A forced pair on a symbol
+  $f \in |m|$ has an end whose label lies in $R$ and is on $f$, and that end
+  is required on $|m|$. A configuration in $V$ has no such end, so
+  $\Dforced_{\{f\}}$ vanishes on $V$ for every $f \in |m|$.
+\item \emph{What keeps $V$.} By Lemma~\ref{lem:selected}(2), $\cp_{|m|}$
+  commutes with $\Dfree_{\{f\}}$ for every $f$, and with
+  $\Dforced_{\{f\}}$ for every $f \notin |m|$. So these operators map $V$,
+  the image of $\cp_{|m|}$, into itself.
+\item \emph{The second stage on $V$.} Let
+  \[
+    \D' := \Dforced_{|m'| \setminus |m|} + \Dfree_{m'}.
+  \]
+  By step~1, $\D_{m',R} = \Dforced_{|m'|} + \Dfree_{m'}$ agrees with $\D'$
+  on $V$, and by step~2, $\D'$ maps $V$ into itself. So
+  $\D_{m',R}^k = \D'^k$ on $V$ for every $k$, and $e^{\D_{m',R}} = e^{\D'}$
+  on $V$.
+\item \emph{Moving the projection.} By Lemma~\ref{lem:selected},
+  $\cp_{|m|}$ commutes with $\D'$, and $\D'$ commutes with $\D_{m,R}$. Both
+  are locally nilpotent, and so is their sum, so $e^{\D'} e^{\D_{m,R}} =
+  e^{\D' + \D_{m,R}}$, as in the proof of Theorem~\ref{thm:flow}(1). The
+  operator $\cp_{|m|} e^{\D_{m,R}}$ takes its values in $V$, and
+  $\cp_{|m'|} \cp_{|m|} = \cp_{|m| \cup |m'|}$
+  (Proposition~\ref{prop:closure}(1)), with $|m| \cup |m'| = |m + m'|$. So
+  \[
+    \E_{m'} \E_m = \cp_{|m'|} \, e^{\D'} \cp_{|m|} \, e^{\D_{m,R}}
+    = \cp_{|m'|} \cp_{|m|} \, e^{\D'} e^{\D_{m,R}}
+    = \cp_{|m + m'|} \, e^{\D' + \D_{m,R}}.
+  \]
+\item \emph{Adding the operators.} The sets $|m'| \setminus |m|$ and $|m|$
+  are disjoint with union $|m + m'|$, and $\Dfree_\tau$ is linear in
+  $\tau$, so
+  \begin{align*}
+    \D' + \D_{m,R} &= \Dforced_{|m'| \setminus |m|} + \Dforced_{|m|}
+      + \Dfree_{m'} + \Dfree_m\\
+    &= \Dforced_{|m + m'|} + \Dfree_{m + m'} = \D_{m + m',R}.
+  \end{align*}
+  Hence $\E_{m'} \E_m = \E_{m + m'}$.
+\end{enumerate}
+Finally $|0| = \emptyset$ and $\D_{0,R} = 0$, and $\cp_{\emptyset,R}$ is
+the identity, since no occurrence is on $\emptyset$; so $\E_0$ is the
+identity.
+\end{proof}
+
+No regime is assumed: the identity holds on all of $\series{\Lam}$, for
+every requirement set. The proof shows where the multiplicities come from.
+A forced pair on $f$ has a required end, which must be linked at the first
+stage whose selection contains $f$; after that stage no required occurrence
+on $f$ is left, and no forced pair on $f$ can be formed. A free pair
+requires nothing, and it can be contracted at every stage that contains its
+symbol. So on the free pairs the stages add their parameters, as the
+contraction flow does (Theorem~\ref{thm:flow}(1)), while on the forced pairs
+only the first stage acts.
+
+\begin{corollary}[Execution is an action of multiplicities]%
+\label{cor:multiplicities}
+Let $S \in z\series{\Lam}$, let $m$ and $m'$ be multiplicities, and let $A$,
+$B$ and $A_1, \dots, A_n$ be sets of symbols.
+\begin{enumerate}
+\item $S_0 = S$ and $(S_m)_{m'} = S_{m + m'}$; for every algebraic
+  programme, $((S, O)_m)_{m'} = (S, O)_{m + m'}$.
+\item Executing in stages is executing with the number of stages on each
+  symbol:
+  \[
+    \bigl(\cdots(S_{A_1})_{A_2} \cdots\bigr)_{A_n} = S_m, \qquad
+    m = 1_{A_1} + \dots + 1_{A_n}.
+  \]
+  In particular staging commutes, in every regime: $(S_A)_B = (S_B)_A$.
+\item $(S_A)_B = \log \cp_{A \cup B,R} \,
+  e^{\D_{A \cup B} + \Dfree_{A \cap B}} e^S$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper; computed, (2) for two and three
+% stages on the series of programmes, checks M3 and M4 of Appendix A
+
+\begin{proof}
+(1) $e^{S_m} = \E_{m,R}[e^S]$, so by Theorem~\ref{thm:multiplicities}
+$e^{(S_m)_{m'}} = \E_{m',R}\bigl[\E_{m,R}[e^S]\bigr] = \E_{m + m',R}[e^S] =
+e^{S_{m + m'}}$; take logarithms. Since $\E_{0,R}$ is the identity,
+$S_0 = S$. For an algebraic programme take $R = \Req(O)$; execution keeps
+$O$.
+(2) By induction on $n$, with~(1) and $S_A = S_{1_A}$; addition of
+multiplicities is commutative.
+(3) The multiplicity $1_A + 1_B$ has the support $A \cup B$, the value $2$
+on $A \cap B$ and $1$ on the rest of its support, so
+$\D_{1_A + 1_B,R} = \Dforced_{A \cup B} + \Dfree_{A \cup B} +
+\Dfree_{A \cap B} = \D_{A \cup B} + \Dfree_{A \cap B}$. Apply~(2).
+\end{proof}
+
+So staging commutes even where it is not union, and~(3) is its exact form:
+executing on $A$ and then on $B$ contracts the free pairs on $A \cap B$ once
+more. On $\series{\Lam_L}$ the extra operator $\Dfree_{A \cap B}$ vanishes
+exactly when no edge of $\Graph_{A \cap B}[L]$ is free, that is, in the
+covering regime for $A \cap B$, which gives the sufficiency in
+Theorem~\ref{thm:classification}(3) again. The next corollary gives all the
+laws of staging that hold on the series over a set of labels.
+
+\begin{corollary}[The laws of staging]\label{cor:staging-monoid}
+Let $L$ be a set of labels. Let $\Sym_{\mathrm{free}}$ be the set of the
+symbols $f$ such that $\Graph_{\{f\}}[L]$ has a free edge, and
+$\Sym_{\mathrm{cov}}$ the set of the other symbols on which some label in
+$L$ lies in $R$; call the remaining symbols \emph{inert}. Consider the
+operators $\E_{m,R}$ on $\series{\Lam_L}$, and write
+$\E_f := \E_{\{f\},R}$.
+\begin{enumerate}
+\item $\E_{m,R} = \E_{m',R}$ on $\series{\Lam_L}$ if and only if
+  $m_f = m'_f$ for every $f \in \Sym_{\mathrm{free}}$ and
+  $|m| \cap \Sym_{\mathrm{cov}} = |m'| \cap \Sym_{\mathrm{cov}}$. So these
+  operators form a commutative monoid under composition, isomorphic to
+  $\mathbb{N}^{\Sym_{\mathrm{free}}} \times
+  \{0, 1\}^{\Sym_{\mathrm{cov}}}$, with addition on $\mathbb{N}$ and the
+  maximum on $\{0, 1\}$, by
+  \[
+    \E_{m,R} \longmapsto \bigl((m_f)_{f \in \Sym_{\mathrm{free}}},
+    (\min(m_f, 1))_{f \in \Sym_{\mathrm{cov}}}\bigr).
+  \]
+\item The composites of the $\E_f$ are the $\E_{m,R}$ with $m$ of finite
+  support. An identity between two such composites holds on
+  $\series{\Lam_L}$ if and only if it follows from the laws
+  \[
+    \E_f \E_g = \E_g \E_f, \qquad
+    \E_f \E_f = \E_f \ \ (f \in \Sym_{\mathrm{cov}}), \qquad
+    \E_f = \mathrm{id} \ \ (f \text{ inert}).
+  \]
+\item \emph{The tower.} $\E_{B',R} \E_{B,R} = \E_{B \cup B',R}$ on
+  $\series{\Lam_L}$ if and only if $L$ is in the covering regime for
+  $B \cap B'$ and $R$.
+\item \emph{The semilattice action.} If no edge of $\Graph_{\Sym}[L]$ is
+  free, in particular if $R = \Req(O)$ and every label in $L$ lies in $O$,
+  then $\E_{m,R} = \E_{|m|,R}$ on $\series{\Lam_L}$ for every
+  multiplicity $m$. Hence $((S, O)_A)_B = (S, O)_{A \cup B}$ for every
+  invariant pair $(S, O)$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Contraction and the projections keep labels, so on $\series{\Lam_L}$ only
+the labels in $L$ occur. If $f \notin \Sym_{\mathrm{free}}$, every edge of
+$\Graph_{\{f\}}[L]$ is forced, so $\Dfree_{\{f\}}$ vanishes on $\Lam_L$. If
+$f$ is inert, no label in $L$ on $f$ lies in $R$, so no occurrence on $f$
+is required, and $\Graph_{\{f\}}[L]$ has no forced edge, hence no edge, so
+$\D_{\{f\}}$ vanishes on $\Lam_L$.
+
+(1) \emph{Sufficiency.} By what precedes, on $\Lam_L$ the operator
+$\Dfree_m$ depends only on the values of $m$ on $\Sym_{\mathrm{free}}$; the
+operator $\Dforced_{|m|}$ depends only on
+$|m| \cap (\Sym_{\mathrm{free}} \cup \Sym_{\mathrm{cov}})$, which these
+values and $|m| \cap \Sym_{\mathrm{cov}}$ determine; and so does
+$\cp_{|m|,R}$, which reads only the occurrences on $|m|$ whose labels lie in
+$R$. \emph{Necessity.} The two witnesses lie in $\Lam_L$ and satisfy (W1).
+Suppose that $m_f \ne m'_f$ for some $f \in \Sym_{\mathrm{free}}$. Take a
+free edge $\{\ell, \ell'\}$ of $\Graph_{\{f\}}[L]$, and
+$K := [\lab{\ell}{\ell}, \lab{\rho(\ell')}{\ell'}]$, with $\rho$ renaming
+apart, as in the proof of Theorem~\ref{thm:classification}. Its only pair is
+free, on $f$, and solvable, and it contracts to $[\,]$; neither occurrence
+is required. So $\D_{m,R} K = m_f \, [\,]$, and
+\[
+  \E_{m,R}[z K] = z K + m_f \, z [\,],
+\]
+which differs for $m$ and $m'$. Suppose instead that some
+$f \in \Sym_{\mathrm{cov}}$ lies in $|m|$ and not in $|m'|$. Take a label
+$\ell \in L$ on $f$ that lies in $R$, and $K := [\lab{\ell}{\ell}]$. It has
+no pair, and its occurrence is required on $|m|$ and not on $|m'|$, so
+$\E_{m,R}[z K] = 0$ while $\E_{m',R}[z K] = z K$. Finally, the map
+$m \mapsto ((m_f)_{f \in \Sym_{\mathrm{free}}}, (\min(m_f, 1))_{f \in
+\Sym_{\mathrm{cov}}})$ is a homomorphism of monoids from the multiplicities
+onto the product, and by Theorem~\ref{thm:multiplicities} so is
+$m \mapsto \E_{m,R}$, onto the operators under composition. The two maps
+have the same fibres, so the operators form a monoid isomorphic to the
+product, which is commutative.
+
+(2) By Theorem~\ref{thm:multiplicities}, a composite of the $\E_f$ is
+$\E_{m,R}$ with $m_f$ the number of its factors $\E_f$, and $\E_{m,R}$, for
+$m$ of finite support, is the composite of the $\E_f$, each taken $m_f$
+times. The three laws hold, by Theorem~\ref{thm:multiplicities} and~(1).
+They rewrite every composite into a normal form, which takes the $\E_f$ in
+a fixed order of the symbols, $m_f$ times for $f \in \Sym_{\mathrm{free}}$
+and once for $f \in \Sym_{\mathrm{cov}} \cap |m|$. By~(1), two composites
+that agree on $\series{\Lam_L}$ have the same normal form.
+
+(3) By Theorem~\ref{thm:multiplicities},
+$\E_{B',R} \E_{B,R} = \E_{1_B + 1_{B'},R}$. The multiplicities
+$1_B + 1_{B'}$ and $1_{B \cup B'}$ have the same support, and differ exactly
+on $B \cap B'$, where the first is $2$. By~(1) the two operators agree on
+$\series{\Lam_L}$ exactly when no symbol of $B \cap B'$ lies in
+$\Sym_{\mathrm{free}}$, that is, when no edge of $\Graph_{B \cap B'}[L]$ is
+free: the covering regime for $B \cap B'$.
+
+(4) If every label in $L$ lies in $O$, two complementary labels in $L$ are
+partners of each other in $O$, so both lie in $\Req(O)$, and no edge is
+free. With $\Sym_{\mathrm{free}} = \emptyset$, (1) gives
+$\E_{m,R} = \E_{|m|,R}$, since $m$ and $1_{|m|}$ have the same support. For
+an invariant pair, take for $L$ the labels of $S$; then
+$((S, O)_A)_B = (S, O)_{1_A + 1_B} = (S, O)_{A \cup B}$, by
+Corollary~\ref{cor:multiplicities}(1).
+\end{proof}
+
+Items~(3) and~(4) are the tower of Theorem~\ref{thm:classification}(3) and
+the action of Proposition~\ref{prop:action}, recovered. The corollary is
+about the operators on all the series over $L$, and its two witnesses are
+what tells multiplicities apart. It does not describe the action on one
+series, which may identify more multiplicities, since the values can block
+the pairs that the labels allow. With constants $\sy a$ and $\sy b$ and
+$R = \emptyset$, the labels of
+$S = z \, [\lab{\sy c^+(\sy a)}{\sy c^+(x)}, \lab{\sy c^-(\sy b)}{\sy c^-(x)}]$
+form a free edge on $\sy c$, while no pair in the copies of its clause is
+solvable, so $S_m = S$ for every $m$.
+
+On programmes, the multiplicities put a factor on each interaction. The
+matching identity holds with a coefficient on each pair.
+
+\begin{proposition}[Matching identity with multiplicities]%
+\label{prop:matching-multiplicities}
+Let $m$ be a multiplicity, and for a matching $M$ on $|m|$ let $c_m(M)$ be
+the product of $m_f$ over the free pairs of $M$, with $f$ the symbol of the
+pair. For a labelled configuration $K$,
+\[
+  e^{\D_{m,R}} K = \sum_M c_m(M) \, \ctr{K}{M}, \qquad
+  \E_{m,R}[K] = \sum_{M'} c_m(M') \, \ctr{K}{M'},
+\]
+over the solvable matchings $M$ on $|m|$, and over those $M'$ among them
+that contain every occurrence of $K$ required on $|m|$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For a pair $P$ on $|m|$ let $c_m(P)$ be $m_f$ if $P$ is free and on $f$,
+and $1$ if it is forced, so that $\D_{m,R} K$ is the sum of
+$c_m(P) \, \ctr{K}{P}$ over the pairs $P$ of $K$ that are admissible on
+$|m|$ and solvable. As in the proof of Proposition~\ref{prop:matching}, by
+induction on $k$ with Lemma~\ref{lem:stages} at each step,
+$\D_{m,R}^k K$ is the sum of
+$c_m(P_1) \cdots c_m(P_k) \, \ctr{K}{\{P_1, \dots, P_k\}}$ over the
+sequences of pairwise disjoint pairs of $K$, admissible on $|m|$, whose set
+is solvable: the factor of a pair is read on its labels, which contraction
+keeps, so it is the same at every step. A solvable matching $M$ with $k$
+pairs arises from each of its $k!$ orderings, each with the factor
+$c_m(M)$. The second identity follows as in
+Proposition~\ref{prop:expectation}, since a residual keeps the occurrences
+outside $M'$ with their labels.
+\end{proof}
+
+\begin{corollary}[Staging counts free links]\label{cor:free-links}
+Let $X$ be a programme with finitely many indices of each degree, $O$ a set
+of obligations and $R := \Req(O)$, and let $m$ be a multiplicity. A link of
+an interaction is free when its pair is, and $c_m(\Gamma)$ is the product
+of $m_f$ over the free links of $\Gamma$, with $f$ the symbol of the link.
+Then
+\[
+  \log \E_{m,R}\bigl[e^{S(X)}\bigr] = \sum_{[\Gamma]} c_m(\Gamma) \,
+  \frac{w(\Gamma) \, z^{\deg \Gamma}}{|\Aut \Gamma|} \, \res(\Gamma),
+\]
+summed over the classes of $\Igr_{|m|,O}(X)$. In particular, executing
+$S(X)$ relative to $O$ in stages on $A_1, \dots, A_n$ is the case
+$m = 1_{A_1} + \dots + 1_{A_n}$, where $m_f$ counts the stages whose
+selection contains $f$. With two stages, on $A$ and then on $B$, the factor
+$c_m(\Gamma)$ is $2^{k(\Gamma)}$, where $k(\Gamma)$ is the number of free
+links of $\Gamma$ on $A \cap B$.
+\end{corollary}
+% status: by hand, proof in the paper; computed, checks M1 to M4 of
+% Appendix A, for programmes with trivial groups
+
+\begin{proof}
+Run the proof of Theorem~\ref{thm:correspondence} with
+Proposition~\ref{prop:matching-multiplicities} in place of
+Proposition~\ref{prop:expectation}. Each solvable interaction that is
+complete relative to $O$ then carries the factor $c_m$ of its matching,
+which is $c_m(\Gamma)$. This factor is constant on isomorphism classes,
+since an isomorphism carries links onto links and keeps their labels up to
+renaming (Lemma~\ref{lem:residual-functor}), and $R$ is closed under
+renaming; so Lemma~\ref{lem:orbits}(3) applies to it as to the weight and
+the residual. It is the product of the factors of the components, since
+every link lies in one component (Lemma~\ref{lem:components}). So the term
+of a class with $n_\kappa$ components in each class $\kappa$ is
+$\prod_\kappa x_\kappa^{n_\kappa} / n_\kappa!$, with
+$x_\kappa := c_m(\kappa) \, w(\kappa) \, z^{\deg \kappa} \res(\kappa) /
+|\Aut \kappa|$, and the exponential formula gives the claim. The stages
+give $S(X)_m$ by Corollary~\ref{cor:multiplicities}(2), and with two stages
+$m_f = 2$ exactly on $A \cap B$.
+\end{proof}
+
+Read on interactions, the factor counts stagings. A link on
+$A \setminus B$ can be formed only in the first stage, and a link on
+$B \setminus A$ only in the second. A forced link on $A \cap B$ has a
+required end, which the first stage must link, so it is formed in the
+first; a free link on $A \cap B$ can be formed in either. So an interaction
+with $k$ free links on $A \cap B$ arises from $2^k$ stagings. \PaperI\ proves
+this as an equivalence of groupoids, in the subsection ``Staging adds
+multiplicities'' of its section ``Execution is a polynomial functor'': with
+the obligations fixed, the interactions of the two stages correspond to the
+pairs of an interaction $\Gamma$ on $A \cup B$ and the set of its free links
+on $A \cap B$ formed in the second stage, and over the class of $\Gamma$
+their groupoid cardinality is $2^{k(\Gamma)} / |\Aut \Gamma|$, the
+coefficient of the corollary. Check~M2 of Appendix~\ref{app:checks} counts
+these stagings.
+
+\begin{example}[The wire]\label{ex:wire}
+Let $K := [\lab{\sy c^+(x)}{\sy c^+(x)}, \lab{\sy c^-(x)}{\sy c^-(x)}]$,
+$S := z K$ and $O := \emptyset$, so that every pair is free, and let
+$n \ge 1$. Over the programme with the one clause $K$, of degree and weight
+$1$, the accepted interactions on $\sy c$ relative to $\emptyset$ are the
+chains of $k \ge 1$ copies, with $k - 1$ links, the residual $K$ and no
+automorphism other than the identity, and the cycles of $k \ge 1$ copies,
+with $k$ links, the residual $[\,]$ and the rotation group of order $k$. By
+Corollaries~\ref{cor:free-links} and~\ref{cor:multiplicities}(2), executing
+$S$ in $n$ stages on $\sy c$ gives
+\[
+  S_{n 1_{\sy c}} = \sum_{k \ge 1} n^{k - 1} z^k K
+    + \sum_{k \ge 1} \frac{(n z)^k}{k} \, [\,]
+  = \frac{z K}{1 - n z} - \log(1 - n z) \, [\,]:
+\]
+each link can be formed at any of the $n$ stages. Relative to the
+obligations $\{\sy c^+(x), \sy c^-(x)\}$ every pair is forced, and every
+number of stages gives $-\log(1 - z) \, [\,]$, the execution in one stage.
+\end{example}
+
+\begin{remark}[Where multiplicities show]\label{rem:multiplicities-scope}
+A programme carries its labels among its obligations, and sums and
+executions of programmes keep this. If two labels of a programme are
+complementary, each is a partner of the other in its obligations, so both
+are required. So relative to its own obligations no link is free, every
+factor $c_m(\Gamma)$ is $1$, and by Corollary~\ref{cor:staging-monoid}(4)
+the action of multiplicities reduces to the semilattice action of
+Proposition~\ref{prop:action}. Under closure every literal is required, and
+the same holds. For programmes, staging,
+$\mu((X_A)_B) = \mu(X_{A \cup B})$, always holds
+(Corollary~\ref{cor:laws-programmes}(1)), and multiplicities do not show.
+They show where the obligations are a fixed parameter and the inputs are
+arbitrary: for the algebraic programmes that are not invariant, that is,
+for the operators $\E_{B,R}$ with any requirement set, and for the
+interactions of a programme relative to a fixed set of obligations, as in
+Theorem~\ref{thm:correspondence}. There Corollary~\ref{cor:series-laws}(3)
+says where staging is union, and Theorem~\ref{thm:multiplicities} says what
+staging is everywhere.
+\end{remark}
 
 \subsection{Forgetting labels and uncolouring}
 
@@ -1161,6 +1624,11 @@ $O = \emptyset$ and $S = z[\lab{\sy c^+}{\sy c^+}, \lab{\sy c^-}{\sy c^-}]$
 on $\sy c$, where $(S_{\sy c})_{\sy c}$ has the term $2z[\,]$ and
 $S_{\sy c}$ the term $z[\,]$: a link inside one instance formed in the first
 stage and one formed in the second expand to the same interaction.
+Theorem~\ref{thm:multiplicities} counts what the second stage adds:
+$(S_{\sy c})_{\sy c} = S_{2 \cdot 1_{\sy c}}$, and in general executing on
+$A$ and then on $B$ gives each interaction on $A \cup B$ the factor $2^k$
+for its $k$ free links on $A \cap B$ (Corollary~\ref{cor:free-links}), of
+which~\PaperI\ gives the groupoid form.
 Conversely, the structural proof of~\PaperI\ uses the obligations only
 through two facts about the occurrences on $A$ that survive the first stage,
 which~\PaperI\ states for all of $A$, in its corollary that survivors never
