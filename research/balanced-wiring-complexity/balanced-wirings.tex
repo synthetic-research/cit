@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[a4paper,margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -33,7 +33,9 @@ leaves. A flow is a rule $u\to v$ acting only at the root:
 $u\sigma\to v\sigma$ for a ground substitution $\sigma$. A finite indexed
 family $W$ is linear balanced if the variable sets of both sides
 coincide and each variable occurs exactly once on each side, at the
-same depth. The ground signature contains a constant. Ground rules are allowed. Let $\Cyc_k$
+same depth. The ground signature contains a constant; a fresh fallback
+can be identified with an existing constant if necessary. Ground rules
+are allowed. Let $\Cyc_k$
 ask whether $W$ with at most $k$ variables per flow admits a positive
 finite ground closed walk. There is no supplied starting term. Input
 length $N$ charges explicit syntax and identifier bits. Malformed input
@@ -70,7 +72,8 @@ and one joint ground substitution. The indexed rule word is preserved
 up to choice of cyclic cut. This is an existence bridge, not a count of
 ground substitutions or an identification with maximal matchings.
 
-Let $H$ be the maximum height of any source rule side. Collapse
+The empty family has no cycle. Otherwise let $H$ be the maximum
+height of any source rule side. Collapse
 non-source constants to a fixed fallback and truncate below depth $H$,
 replacing a subtree at the cutoff by the fallback if it is not already
 a source constant. More precisely, at remaining budget zero retain
@@ -150,7 +153,8 @@ between heads (control and top symbol), keeping the suffix below that
 top symbol fixed. Productions are empty paths, single height-preserving
 moves, concatenations and matched push--summary--pop moves. The
 compiler pushes a frame above the old top, pops only frames, and
-replaces a base only by a base. A summary involving a frame can be instantiated over a single
+replaces a base only by a base. A summary involving a frame can be
+instantiated over a single
 dictionary base as its protected suffix: the derivation never touches
 that suffix. A base head instead has empty suffix, and a base is never
 popped. There is always exactly one bottom base and frames above it.
@@ -432,7 +436,8 @@ k & \text{tree states}&\text{DAG/linear tree SLP states}
 \]
 For zero variables the explicit graph has a polynomial-length
 simple cycle with explicit states. For one variable the weighted
-summary proof gives a polynomial indexed word SLP. Every one-variable cyclic word has a polynomial-size
+summary proof gives a polynomial indexed word SLP. Every one-variable
+cyclic word has a polynomial-size
 configuration realization: after height truncation, the frame
 representation from the exact-return proof has at most $H$
 frames of explicit polynomial size, with a dictionary base.
@@ -477,7 +482,8 @@ $h$, and superpolynomial in explicit source size, not necessarily
 exponential in that source size. These statements concern existential
 uniform guarantees for exact representations, not arbitrary proof systems.
 
-For the connection to quantitative interaction, use the
+For the connection to quantitative interaction under the signed-interface
+conventions and finiteness focus of \cite{paperiii}, use the
 signed interface $R=\{a^-,b^+\}$, point clauses
 $[a^-(u_i),b^+(v_i)]$ and the dual test wire
 $[b^-(X),a^+(X)]$. At zero variables use ground identity
@@ -502,7 +508,9 @@ membership, arbitrary weights or infinite series.
 
 \section{Evidence, prior work and remaining review}
 The nine recovered finite-check scripts have all been rerun
-from hash-matched source, reproducing the recorded counts.
+from hash-matched source, reproducing the recorded counts. They test
+the constructions on finite fixtures; Study 26 checks the earlier
+nondeterministic circuit reduction, not the deterministic refinement.
 See the adjacent reproduction directory and the two
 reproduction checkpoint records. These finite checks do
 not prove the uniform statements. The full bounded-length
@@ -534,7 +542,11 @@ is not proof of priority. Further comparison and independent
 review are required before a novelty claim.
 No result here separates P and NP.
 
+\begingroup
+\small
 \begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
 \bibitem{abps} C. Aubert, M. Bagnol, P. Pistone, T. Seiller.
 Logic Programming and Logarithmic Space. 2014.
 \url{https://arxiv.org/abs/1406.2110}.
@@ -567,5 +579,10 @@ Towards a Definitive Compressibility Measure for Repetitive Sequences.
 \bibitem{ghln} M. Ganardi, D. Hucke, M. Lohrey, E. Noeth.
 Tree Compression Using String Grammars.
 \url{https://arxiv.org/abs/1504.05535}.
+\bibitem{paperiii} A Theory of Compositional Interaction III:
+Types, Proofs and Exponentials. Companion research manuscript,
+commit 76370b85, definitions of interfaces and foci and proposition
+Tests as conditions on the measurement.
 \end{thebibliography}
+\endgroup
 \end{document}
