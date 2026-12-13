@@ -118,10 +118,12 @@ theorem reverse_occurrence_match (hne : a ≠ b)
       · exact congrArg Occurrence.pos h.1
   have he₁ : Edge δ o.inst n := by
     have he : o = pos o.inst := by cases o; simp_all [pos]
+    unfold Edge
     rw [← he]
     exact ho.symm
   have he₂ : Edge δ n o'.inst := by
     have he : o' = neg o'.inst := by cases o'; simp_all [neg]
+    unfold Edge
     rw [← he]
     exact ho'
   have hb₁ := (edge_bound ha.admissible he₁).1
