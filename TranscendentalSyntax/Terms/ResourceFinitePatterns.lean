@@ -77,16 +77,16 @@ theorem occurrences_length (t : Term Symbol) : (occurrences t).length = holes t 
 
 theorem holes_le_nodes (t : Term Symbol) : holes t ≤ nodes t := by
   induction t with
-  | var _ => decide
-  | symbol _ => decide
+  | var _ => exact Nat.le_refl 1
+  | symbol _ => exact Nat.zero_le 1
   | pair a b ih₁ ih₂ =>
     change holes a + holes b ≤ 1 + nodes a + nodes b
     omega
 
 theorem height_le_nodes (t : Term Symbol) : height t ≤ nodes t := by
   induction t with
-  | var _ => decide
-  | symbol _ => decide
+  | var _ => exact Nat.zero_le 1
+  | symbol _ => exact Nat.zero_le 1
   | pair a b ih₁ ih₂ =>
     change 1 + max (height a) (height b) ≤ 1 + nodes a + nodes b
     omega
