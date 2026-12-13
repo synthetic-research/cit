@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Execution.GroundProbe
+import TranscendentalSyntax.Execution.GroundClasses
 
 /-!
 # The characteristic marker forces a matching pair
@@ -143,7 +144,7 @@ theorem witness_resolvent [DecidableEq Symbol] (i : ι) (u v : Term Symbol)
     simp only [List.filterMap_cons,List.filterMap_nil,hitem,Option.map_some,Item.rename,Item.subst,hm]
     exact List.Perm.refl _
 
-theorem marker_iff [DecidableEq Symbol] (c : Symbol) (hne : a ≠ b)
+theorem marker_iff [DecidableEq Symbol] (hne : a ≠ b)
     (hs : GroundTerm s) (ht : GroundTerm t) (hm : GroundTerm m) :
     ClassGroundSupport (tested a b P s t m) (selected a b) [.term m] ↔ PairSupport P s t := by
   rw [← symbolic_class_iff]
