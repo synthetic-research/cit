@@ -93,7 +93,7 @@ theorem reverse_length_sum [Fintype (Matching P s t)]
       groupoidWeight (fun i => i.elim q w) (Execution.rep _ _ _ c) =
       (q * ∑ i : Matching P s t, w i.val)^n / (n : ℝ≥0∞) := by
   classical
-  letI : NeZero n := ⟨hn.ne'⟩
+  let : NeZero n := ⟨hn.ne'⟩
   let c : (Fin n → Matching P s t) → ProbeClass a b P s t := wordClass a b hs ht hn
   let W := probeWeight a b P s t w q
   let A := probeAut a b P s t
