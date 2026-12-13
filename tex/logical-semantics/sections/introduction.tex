@@ -68,9 +68,12 @@ one sign each, and the series between them form a compact closed category
 $\Prog$, composed by executing the interface that two series share
 (Theorem~\ref{thm:prog}). Its part with positive interfaces is traced,
 executing a series is taking its trace, and $\Prog$ is $\mathrm{Int}$ of
-that part (Proposition~\ref{prop:trace}). The identities of $\Prog$ are
-wires, and they are identities because closure obliges every literal on an
-interface to be linked. Under Eng and Seiller's saturation, which we call
+that part (Proposition~\ref{prop:trace}). The wires are the identities of
+$\Prog$ because closure obliges every literal on an interface to be linked:
+among the choices of obligations that count partners, only closure keeps
+them as identities (Proposition~\ref{prop:partner-counts}), and a choice
+under which $\Prog$ is a category composes as closure does
+(Corollary~\ref{cor:choice-category}). Under Eng and Seiller's saturation, which we call
 structural maximality, the obligations of a programme depend on the whole
 programme, and inserting a wire can turn two classes of execution into
 none; so no category with these wires as identities determines the number
@@ -128,10 +131,11 @@ focus contained in uniqueness; and such points for three classes of foci
 uniqueness, finitely many tests still single out proofs: at most $3n + 9$
 tests and the switching tests single out the series of the proof nets of a
 sequent with $n$ atoms and $n$ duals among the series on its interface
-without plain terms (Proposition~\ref{prop:finite-tests}), and tight types
-characterise the proofs of the sequents $X_1^\perp, \dots, X_n^\perp, Y_1
-\otimes \dots \otimes Y_m$ among the series without plain terms
-(Proposition~\ref{prop:tensors-of-atoms}).
+without plain terms, and tight types characterise the proofs of the
+sequents $X_1^\perp, \dots, X_n^\perp, Y_1 \otimes \dots \otimes Y_m$
+among the series without plain terms (Propositions~\ref{prop:finite-tests}
+and~\ref{prop:tensors-of-atoms}); for the focus $\{[\,]\}$, both hold
+among all series (Corollary~\ref{cor:exact-focus}).
 
 \paragraph{Exponentials.}
 $\Prog$ has no finite products, nor have its tight types for finiteness,
