@@ -691,12 +691,9 @@ $f(m)$, the weight of that clause. So $m!\, f(m) = (m - 1)!$.
 \begin{remark}[What the weights do not give]\label{rem:weighted-limits}
 The weights forget the number of classes over each residual:
 Theorem~\ref{thm:weights} says nothing about counts, and
-Remark~\ref{rem:counting-obstruction} still applies to $(Y')_B$. With the
-groups kept, $\cxc{H}$ is a congruence for execution with no hypothesis
-(Theorem~\ref{thm:algebra}(ii)); whether it is one for execution followed by
-forgetting the groups, without rigidity, is open
-(Section~\ref{sec:open}). Like the staging theorem,
-Theorem~\ref{thm:weights} is adequacy, not full abstraction.
+Remark~\ref{rem:counting-obstruction} still applies to $(Y')_B$. The open
+problem this leaves for counts with the groups forgotten is stated in
+Section~\ref{sec:other-problems}.
 \end{remark}
 
 \subsection{Tests under execution}\label{sec:tests}
@@ -1393,6 +1390,57 @@ have the same cycle types. The two occurrences of $\sy c^-(u)$ in $T$ share
 $u$, so the residual records whether each instance of $T$ takes positions
 of both variables of $K$; $(1\,2)(3\,4)$ keeps the blocks, and
 $(1\,3)(2\,4)$ exchanges them.
+
+\begin{corollary}[The Gassmann obstruction]\label{thm:gassmann}
+Let $X$ and $X'$ be programmes with skeletal presentations that differ only
+at one index $j_0$: they have the same indices, labelled clauses,
+obligations and degrees, the same weights and groups at the other indices,
+and at $j_0$ the labelled clause $L$ with the groups $G$ and $G'$, acting
+through $\rho \colon G \to \Aut_{\Rc}(L)$ and
+$\rho' \colon G' \to \Aut_{\Rc}(L)$, and the weights $w$ and $w'$. Let $W$
+be a programme and $B$ a set of symbols.
+\begin{enumerate}
+\item $\Res((X + W)_B) = \Res((X' + W)_B)$.
+\item If $\rho(G)$ and $\rho'(G')$ are Gassmann equivalent in
+  $\Aut_{\Rc}(L)$, then $(X + W)_B$ and $(X' + W)_B$ have the same counts.
+\item If $w / |G| = w' / |G'|$, then $(X + W)_B$ and $(X' + W)_B$ have the
+  same weights. Under the hypothesis of (2), with both actions faithful,
+  this condition is $w = w'$.
+\end{enumerate}
+The same holds under closure. So $X \cxs{H} X'$ for every set of symbols
+$H$, $X \cxc{H} X'$ under the hypothesis of (2), and
+$X \simeq^H_\mu X'$ under that of (3).
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. A programme is equivalent over $\Rc$ to its
+skeletal presentations, sums and executions respect $\simeq$
+(Lemma~\ref{lem:A2}), and an equivalence over $\Rc$ keeps residuals,
+counts and weights (proof of Proposition~\ref{prop:same-clauses}); so we
+may take $W$ to be a skeletal presentation, and then $X + W$ and $X' + W$
+are skeletal presentations with the same indices. (1) By
+Lemma~\ref{lem:orbit-stabiliser}, the interactions over $X + W$ and
+$X' + W$ are those over these presentations with all groups made trivial,
+which have the same indices, labelled clauses and obligations; so they are
+the same, accepted on $B$ under the same conditions, with the same
+residuals. (2) Let $X_0$ and $X'_0$ be the presentations of the index
+$j_0$ alone, and $X_1$ that of the other indices, all with the obligations
+of $X$, so that $X = X_0 + X_1$ and $X' = X'_0 + X_1$. By
+Lemma~\ref{lem:cosets}, with the frame $\mathrm{id}_L$, the framed images
+of their groups are $\rho(G)$ and $\rho'(G')$, which are Gassmann
+equivalent; so $X_0$ and $X'_0$ have the same character over $L$ and, by
+the remarks after Definition~\ref{def:character}, over its variants, and
+both characters are $0$ elsewhere. They are finite in each degree, with the
+same obligations, and Corollary~\ref{cor:factoring}(2), with the context
+$X_1 + W$, gives (2). (3) The formal sums
+$\sum_j (w_j / |G_j|)\, z^{n_j} L_j$ of $X$ and $X'$ are equal, and
+Theorem~\ref{thm:weights}(2) gives (3); with faithful actions,
+$|G| = |\rho(G)| = |\rho'(G')| = |G'|$, as Gassmann equivalent subgroups
+have the same order. Under closure, $(X + W)^{\cl} = X^{\cl} + W$, and
+$X^{\cl}$ and $X'^{\cl}$ again differ only at $j_0$. The contextual
+equivalences are the case $B = \Sym$, with $W$ free of $H$.
+\end{proof}
 
 \subsection{What each observation needs}\label{sec:needs}
 

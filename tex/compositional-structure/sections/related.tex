@@ -631,7 +631,7 @@ only among counts of one form.
 The rest of this subsection proves what we know about full abstraction.
 Contexts see the group of a clause only up to Gassmann equivalence of its
 image, and on one clause with interchangeable positions plain contexts see
-exactly that much (Theorems~\ref{thm:gassmann} and~\ref{thm:wheels}).
+exactly that much (Corollary~\ref{thm:gassmann} and Theorem~\ref{thm:wheels}).
 Counts compose through characters (Section~\ref{sec:characters}), and under
 closure, when the residual programmes on the private symbols have literals
 as values, with one sign for each symbol, contexts see through counts
@@ -648,63 +648,8 @@ to~\ref{q:groups-plain}), and so is minimality.
 
 \paragraph{Groups.}
 Gassmann equivalence of subgroups is defined in
-Section~\ref{sec:characters}.
-
-\begin{theorem}[The Gassmann obstruction]\label{thm:gassmann}
-Let $X$ and $X'$ be programmes with skeletal presentations that differ only
-at one index $j_0$: they have the same indices, labelled clauses,
-obligations and degrees, the same weights and groups at the other indices,
-and at $j_0$ the labelled clause $L$ with the groups $G$ and $G'$, acting
-through $\rho \colon G \to \Aut_{\Rc}(L)$ and
-$\rho' \colon G' \to \Aut_{\Rc}(L)$, and the weights $w$ and $w'$. Let $W$
-be a programme and $B$ a set of symbols.
-\begin{enumerate}
-\item $\Res((X + W)_B) = \Res((X' + W)_B)$.
-\item If $\rho(G)$ and $\rho'(G')$ are Gassmann equivalent in
-  $\Aut_{\Rc}(L)$, then $(X + W)_B$ and $(X' + W)_B$ have the same counts.
-\item If $w / |G| = w' / |G'|$, then $(X + W)_B$ and $(X' + W)_B$ have the
-  same weights. Under the hypothesis of (2), with both actions faithful,
-  this condition is $w = w'$.
-\end{enumerate}
-The same holds under closure. So $X \cxs{H} X'$ for every set of symbols
-$H$, $X \cxc{H} X'$ under the hypothesis of (2), and
-$X \simeq^H_\mu X'$ under that of (3).
-\end{theorem}
-% status: by hand, proof in the paper
-
-\begin{proof}
-We prove this by hand. A programme is equivalent over $\Rc$ to each of its
-skeletal presentations, sums respect $\simeq$, so do executions
-(Lemma~\ref{lem:A2}), and an equivalence over $\Rc$ keeps residuals, counts
-and weights (proof of Proposition~\ref{prop:same-clauses}); so we may take
-$W$ to be a skeletal presentation. Then $Z := X + W$ and $Z' := X' + W$ are
-skeletal presentations with the same indices, and, as in the proof of
-Lemma~\ref{lem:orbit-stabiliser}, their interactions are the same, accepted
-on $B$ under the same conditions, with the same residuals. This gives (1).
-
-(2) Let $X_0$ be the presentation with the index $j_0$ alone and $X_1$ the
-one with the other indices, both with the obligations of $X$, so that
-$X = X_0 + X_1$, and likewise $X' = X'_0 + X_1$. By
-Lemma~\ref{lem:cosets}, with the frame $\mathrm{id}_L$, the framed images
-of the groups of $X_0$ and $X'_0$ are $\rho(G)$ and $\rho'(G')$, which are
-Gassmann equivalent; so $X_0$ and $X'_0$ have the same character over $L$,
-and hence, by the remarks after Definition~\ref{def:character}, over every
-variant of $L$. Over the other labelled clauses both characters are $0$.
-Both are finite in each degree, with the same obligations, and up to
-reindexing $Z$ and $Z'$ are $X_0 + (X_1 + W)$ and $X'_0 + (X_1 + W)$; so
-Corollary~\ref{cor:factoring}(2) gives (2), under either completion.
-
-(3) A skeletal presentation has the formal sum
-$\sum_j (w_j / |G_j|)\, z^{n_j} L_j$, so $\mu(X) = \mu(X')$, and
-Theorem~\ref{thm:weights}(2), for the empty set of symbols and with nothing
-removed, gives (3). Under the hypothesis of (2), with both actions
-faithful, $|G| = |\rho(G)| = |\rho'(G')| = |G'|$, as Gassmann
-equivalent subgroups have the same order.
-
-Under closure, $(X + W)^{\cl} = X^{\cl} + W$, and $X^{\cl}$ and $X'^{\cl}$
-again differ only at $j_0$. The contextual equivalences are the case
-$B = \Sym$, with $W$ free of $H$.
-\end{proof}
+Section~\ref{sec:characters}, which ends with the Gassmann obstruction
+(Corollary~\ref{thm:gassmann}).
 
 \begin{example}[Sixteen positions]\label{ex:sixteen}
 For $d \geq 1$, let $L_d := [\sy e^+(\sy a), \ldots, \sy e^+(\sy a)]$ have
@@ -729,7 +674,7 @@ of length $o$, and the conjugacy classes of $\mathfrak{S}_{16}$ are the
 cycle types; so $\rho(G)$ and $\rho'(G')$ meet the classes of the cycle
 types $1^{16}$, $2^8$ and $4^4$ in $1$, $3$ and $12$ elements and no other
 class, and they are Gassmann equivalent. The actions are faithful, so by
-Theorem~\ref{thm:gassmann}, $X_\rho \cxs{H} X_{\rho'}$,
+Corollary~\ref{thm:gassmann}, $X_\rho \cxs{H} X_{\rho'}$,
 $X_\rho \cxc{H} X_{\rho'}$ and $X_\rho \simeq^H_\mu X_{\rho'}$ for every
 $H$. Yet $X_\rho \not\simeq X_{\rho'}$: an equivalence over $\Rc$ would give
 an isomorphism between the automorphism groups of the two objects, $G$ and
@@ -737,7 +682,7 @@ $G'$, and $G$ is commutative while $G'$ is not. As each is equivalent to
 its own residual programme on $H$, a fully abstract equivalence must
 identify them. With weights $w$ and $w'$ in place of $1$, the empty context
 gives the weights $(w/16)\, z\, L_{16}$ and $(w'/16)\, z\, L_{16}$, so the
-condition of Theorem~\ref{thm:gassmann}(3) cannot be dropped. We prove this
+condition of Corollary~\ref{thm:gassmann}(3) cannot be dropped. We prove this
 by hand.
 \end{example}
 
@@ -778,9 +723,9 @@ $X_\rho \simeq^H_\mu X_{\rho'}$ exactly when $|G| = |G'|$.
 
 \begin{proof}
 We prove this by hand. The relation $\cxs{H}$, and (1) implies (2), are
-Theorem~\ref{thm:gassmann}(1) and~(2); (2) implies (3), since plain
+Corollary~\ref{thm:gassmann}(1) and~(2); (2) implies (3), since plain
 contexts are contexts, and (3) implies (4). If $|G| = |G'|$,
-Theorem~\ref{thm:gassmann}(3) gives $X_\rho \simeq^H_\mu X_{\rho'}$;
+Corollary~\ref{thm:gassmann}(3) gives $X_\rho \simeq^H_\mu X_{\rho'}$;
 conversely, the empty context gives $X_\rho$ the weights
 $(1/|G|)\, z\, L_d$ (Example~\ref{ex:sixteen}).
 
@@ -864,11 +809,8 @@ $\mathcal{C}$ of $\mathfrak{S}_d$, which is (1).
 \end{proof}
 
 \paragraph{Counts under closure.}
-Counts compose through characters (Corollary~\ref{cor:factoring}). Under
-closure, when the residual programmes on the private symbols have literals
-as values, with one sign for each symbol, contexts see exactly their
-characters, once the labels are forgotten. For a labelled clause $K$, let
-$K^{\mathrm{v}}$ be the clause of its values, labelled by itself. A morphism
+For a labelled clause $K$, let $K^{\mathrm{v}}$ be the clause of its
+values, labelled by itself. A morphism
 $K \to K'$ of $\Rc$ is also one from $K^{\mathrm{v}}$ to $K'^{\mathrm{v}}$,
 since the renaming that carries the values renames each value on its own;
 so $K \mapsto K^{\mathrm{v}}$ is a functor from $\Rc$ to itself. For a
@@ -1178,13 +1120,14 @@ hand.
 \begin{example}[Redistributed weights]\label{ex:redistributed-weights}
 Let $Y_1$ have two indices with the labelled clause $[\sy a]$, of weights
 $1$ and $3$, and $Y_2$ two with weights $2$ and $2$, with trivial groups,
-degrees $1$ and the obligations $\{\sy a\}$. The clause $[\sy a]$ has no
-literal, so beside any programme $W$, on any set of symbols, an instance of
-it is a class alone, with the residual $[\sy a]$ and a trivial group; the
-other classes are those of $W$, accepted relative to $\{\sy a\} \cup
-\ob(W)$ on both sides. So $(Y_1 + W)_B$ and $(Y_2 + W)_B$ have the same
-residuals, counts and weights, with the coefficient $4$ at $z\, [\sy a]$
-from $Y_1$ and from $Y_2$. Yet $Y_1 \not\simeq Y_2$, since an equivalence
+degrees $1$ and the obligations $\{\sy a\}$. Their formal sums are
+$4z\, [\sy a]$ on both sides, so Theorem~\ref{thm:weights}(2) gives
+$(Y_1 + W)_B$ and $(Y_2 + W)_B$ the same weights, for every programme $W$
+and set of symbols $B$. Their characters are $2$ at the identity over
+$[\sy a]$ in degree $1$, and both programmes are finite in each degree with
+equal obligations, so Corollary~\ref{cor:factoring}(2) gives them the same
+counts, refined by degree, and so the same residuals. Yet
+$Y_1 \not\simeq Y_2$, since an equivalence
 over $\Rc$ keeps the weights of the classes. Each is equivalent to its own
 residual programme, as in Example~\ref{ex:sixteen}. We prove this by hand.
 \end{example}
@@ -1200,7 +1143,7 @@ and Example~\ref{ex:invisible-label}); weights redistributed among indices
 with the same labelled clause, degree and group
 (Example~\ref{ex:redistributed-weights}); and, with groups, a group
 replaced by one whose image is Gassmann equivalent, with $w/|G|$ kept
-(Theorem~\ref{thm:gassmann} and Example~\ref{ex:sixteen}). The problem is
+(Corollary~\ref{thm:gassmann} and Example~\ref{ex:sixteen}). The problem is
 to find an equivalence $\approx$ of programmes, read on the programmes
 themselves and making these identifications, such that for all modules $X$
 and $Y$ with private symbols $H$, the relations $X \cxc{H} Y$ and
@@ -1233,12 +1176,8 @@ $\chi_A$ of the proof of Theorem~\ref{thm:wheels}: $6 + 6 + 24 = 3 \cdot
 12$ at the identity, $6 + 6 + 0 = 3 \cdot 4$ at the products of two
 disjoint transpositions, and $0$ elsewhere. By the formula for $\chi_A$,
 two subgroups of $\mathfrak{S}_d$ have the same character exactly when they
-are Gassmann equivalent, so for one class, as in the programmes $X_\rho$,
-the character is what the counts see (Theorem~\ref{thm:wheels}). Under
-closure, on one-sided literal families, the character with labels forgotten
-is what the counts see, refined by degree (Theorem~\ref{thm:full-counts});
-beyond them, under structural maximality, and, for plain contexts, beyond
-ground values, full abstraction for counts is open.
+are Gassmann equivalent. Beyond Theorems~\ref{thm:wheels}
+and~\ref{thm:full-counts}, full abstraction for counts is open.
 
 \begin{question}\label{q:four-ports}
 Are there plain programmes $X$ and $Y$ and a set of symbols $H$ such that
@@ -1254,7 +1193,7 @@ as $C_2$, $C_2$ and $C_2$, all six of one degree?
 Such programmes would satisfy $X \simeq^H_\mu Y$, by
 Theorem~\ref{thm:weights}(2) and Corollary~\ref{cor:laws}(3), while $X_H$
 and $Y_H$ are not equivalent as groupoids over $\Rc$, since their groups
-over $K$ differ; and Theorem~\ref{thm:gassmann} relates no class over $K$
+over $K$ differ; and Corollary~\ref{thm:gassmann} relates no class over $K$
 of one to a class over $K$ of the other, since Gassmann equivalent
 subgroups have the same order. They would also satisfy $X \cxc{H} Y$: by
 the computation above their parts over $K$ have the same character, and
@@ -1299,12 +1238,12 @@ weights for every context $W$ for $H$?
 \end{question}
 % status: open
 
-Given enough fresh symbols, plain contexts suffice on sets, and on counts
-against contexts with trivial groups (Corollary~\ref{cor:plain-contexts}).
-For two programmes $X_\rho$ and $X_{\rho'}$ of Example~\ref{ex:sixteen},
+What plain contexts with enough fresh symbols see in general is recalled
+in Section~\ref{sec:other-problems}, under plain representations. For two
+programmes $X_\rho$ and $X_{\rho'}$ of Example~\ref{ex:sixteen},
 with $\sy e \notin H$, the answer is yes: plain contexts see the Gassmann
 class of $\rho(G)$ (Theorem~\ref{thm:wheels}), the empty context sees
-$|G|$ (Example~\ref{ex:sixteen}), and by Theorem~\ref{thm:gassmann} no
+$|G|$ (Example~\ref{ex:sixteen}), and by Corollary~\ref{thm:gassmann} no
 context sees more. Under closure, for one-sided literal families with
 ground values, and again given enough fresh symbols, plain contexts suffice
 for counts refined by degree (Theorem~\ref{thm:full-counts}(2)); the
@@ -1318,8 +1257,7 @@ congruence for execution (Theorems~\ref{thm:staging}
 and~\ref{thm:algebra}(ii)). With the groups forgotten,
 Corollary~\ref{cor:forgetting-laws}(ii) proves the congruence under
 $\rigpub{A}{\Sym}$. Whether $X \cxc{H} Z$ implies
-$(X_A)^\flat \cxc{H \cup A} (Z_A)^\flat$ without rigidity is open
-(Remark~\ref{rem:weighted-limits}).
+$(X_A)^\flat \cxc{H \cup A} (Z_A)^\flat$ without rigidity is open.
 
 \paragraph{Obligations.}
 On a set of symbols $A$, two sets of obligations act alike in every context
