@@ -68,7 +68,9 @@ the series is wider than what these three papers prove.
 \paragraph{Programmes and execution.}
 Execution reads three things beyond the values of the items. It reads the
 \emph{labels} of occurrences, which decide links and requirement; the
-\emph{obligations}, the items that make other literals required; and, when
+\emph{obligations}, the items that make other literals required, which
+matter up to an equivalence whose classes have normal forms
+(Section~\ref{sec:obligations-context}); and, when
 classes are counted, the \emph{symmetries} of interactions. So our
 programmes carry them (Section~\ref{sec:calculus}). A \emph{programme} is a
 groupoid $X$ with a functor $p$ to the groupoid $\Rc$ of labelled clauses,
@@ -298,7 +300,9 @@ needs a private cycle, and, with variables, a plain programme needs an
 internal link.
 
 \paragraph{What is classical, what is adapted, and what is new.}
-The language is classical. Polynomial functors, their substitution and
+The language is classical, and so is the decidability of the equivalence
+of obligations over a finite set of symbols
+\cite[Thm.~5]{ComonKirchner2001}. Polynomial functors, their substitution and
 their cartesian morphisms are those of Gambino and Kock
 \cite{GambinoKock2013} and, over groupoids, of Kock \cite{Kock2012}, and
 the weights are those of groupoid cardinality \cite{BaezDolan2001}. One
@@ -358,7 +362,8 @@ found in the literature, we mean in the sources searched by our survey
 
 \paragraph{Plan of the paper.}
 Section~\ref{sec:calculus} presents the calculus: terms, programmes with
-groups and obligations, interactions and their completions.
+groups and obligations, interactions and their completions, and normal
+forms of obligations.
 Section~\ref{sec:execution} defines the interaction groupoid, the residual
 programme and its observations. Section~\ref{sec:compositionality} proves
 the staging theorem and the laws of composition.
