@@ -31,7 +31,7 @@ theorem run_last_port (w : List (Flow Sym)) (port dest : Sym) (s t : T)
     | zero =>
       have he : g = f := Option.some.inj hj
       subst f
-      have hnil : gs = [] := List.length_eq_zero_iff.mp (by simp at hl; omega)
+      have hnil : gs = [] := List.length_eq_zero_iff.mp (by change 0+1 = gs.length+1 at hl; omega)
       rw [hnil] at hr
       exact hr.1
     | succ j =>
