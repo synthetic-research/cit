@@ -73,5 +73,48 @@ theorem wordClass_eq_iff (a b : Symbol) (hs : GroundTerm s) (ht : GroundTerm t)
   · rintro ⟨k,h⟩
     exact ⟨k,fun j => congrArg Subtype.val (h j)⟩
 
+
+/-- Isomorphic finite interactions have the same number of instances. -/
+theorem iso_length {δ γ : Interaction ι} (h : Isomorphic δ γ) :
+    δ.instances.length = γ.instances.length := by
+  obtain ⟨e⟩ := h
+  apply Nat.le_antisymm
+  · apply le_of_injective_below e.toFun e.toFun_lt
+    intro i hi j hj he
+    rw [← e.left_inv i hi,← e.left_inv j hj,he]
+  · apply le_of_injective_below e.invFun e.invFun_lt
+    intro i hi j hj he
+    rw [← e.right_inv i hi,← e.right_inv j hj,he]
+
+theorem wordClass_length (a b : Symbol) (hs : GroundTerm s) (ht : GroundTerm t)
+    {n : Nat} (hn : 0<n) (f : Fin n → Matching P s t) :
+    (Execution.rep _ _ _ (wordClass a b hs ht hn f)).instances.length = 2*n := by
+  have he := iso_length (Execution.isomorphic_rep _ _ _ _
+    (matching_word_accepted a b hs ht hn f))
+  exact he.symm.trans (word_length _)
+
+theorem wordClass_surjective_at_length (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTerm t)
+    {n : Nat} (hn : 0<n)
+    (c : Execution (ResourceInteraction.programme (reverseFamily a b P s t))
+      (probeSelection a b) .closed)
+    (hc : (Execution.rep _ _ _ c).instances.length = 2*n) :
+    ∃ f : Fin n → Matching P s t, wordClass a b hs ht hn f = c := by
+  obtain ⟨m,hm,f,hlen,he⟩ := matching_word_exists hne hs ht
+    (Execution.rep_accepted _ _ _ c)
+  have e : m=n := by omega
+  subst m
+  refine ⟨f,?_⟩
+  have hmk : Execution.mk _ _ _ (Execution.rep _ _ _ c)
+      (Execution.rep_accepted _ _ _ c) = c := Execution.mk_out _ _ _ c
+  rw [← hmk]
+  exact (Execution.mk_eq_mk_iff _ _ _ _ _).mpr he
+
+theorem class_even_length (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTerm t)
+    (c : Execution (ResourceInteraction.programme (reverseFamily a b P s t))
+      (probeSelection a b) .closed) :
+    ∃ n, 0<n ∧ (Execution.rep _ _ _ c).instances.length=2*n := by
+  obtain ⟨n,hn,_,he,_⟩ := matching_word_exists hne hs ht (Execution.rep_accepted _ _ _ c)
+  exact ⟨n,hn,he⟩
+
 end QuantitativeCycle
 end TranscendentalSyntax
