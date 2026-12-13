@@ -432,5 +432,137 @@ theorem groupoidWeight_empty_singleton {J : Type u} (w : J → ℝ≥0∞) (i : 
     omega
   simp [groupoidWeight,interactionWeight,ha]
 
+
+/-! ## Weighted module union, read at a labelled coefficient -/
+
+noncomputable def moduleTerm {J : Type u} (F : J → Clause Symbol)
+    (A : Symbol → Prop) (w : J → ℝ≥0∞) (R : LabelledClause Symbol)
+    (c : Execution F A .maximal) : ℝ≥0∞ := by
+  classical
+  exact if LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c) R
+    then groupoidWeight w (Execution.rep F A .maximal c) else 0
+
+private theorem weightedExecution_embed_moduleTerm {J : Type u}
+    (F : J → Clause Symbol) (A : Symbol → Prop) (w : J → ℝ≥0∞)
+    (R : LabelledClause Symbol) :
+    weightedExecution (EnrichedObject.embed F) w A R =
+      ∑' c : Execution F A .maximal, moduleTerm F A w R c := by
+  classical
+  let X := EnrichedObject.embed F
+  let e : EnrichedExecution X A ≃ Execution F A .maximal :=
+    ⟨EnrichedObject.embedClass rfl A, EnrichedObject.embedClassInv rfl A,
+     EnrichedObject.embedClassInv_embedClass rfl, EnrichedObject.embedClass_embedClassInv rfl⟩
+  rw [weightedExecution_eq_tsum]
+  rw [← e.symm.tsum_eq (fun c : EnrichedExecution X A =>
+    {c | LabelledClause.Variant (EnrichedExecution.residual X A c) R}.indicator
+      (fun c => groupoidWeight w (EnrichedExecution.rep X A c)) c)]
+  apply tsum_congr
+  intro c
+  let δ := Execution.rep F A .maximal c
+  let h := Execution.rep_accepted F A .maximal c
+  let h' := EnrichedObject.accepted_embed.mpr h
+  have hc : Execution.mk F A .maximal δ h = c := Execution.mk_out _ _ _ c
+  have hm : e.symm c = EnrichedExecution.mk X A δ h' := by
+    rw [← hc]
+    rfl
+  have hv := EnrichedExecution.residual_mk X A δ h'
+  have hv' : LabelledClause.Variant (EnrichedExecution.residual X A (e.symm c)) R ↔
+      LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c) R := by
+    rw [hm]
+    exact ⟨fun hR => hv.trans hR, fun hR => hv.symm.trans hR⟩
+  have hw : groupoidWeight w (EnrichedExecution.rep X A (e.symm c)) =
+      groupoidWeight w δ := by
+    rw [hm]
+    exact groupoidWeight_rep_mk X w A h'
+  unfold moduleTerm
+  rw [Set.indicator_apply, hw]
+  by_cases hp : LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c) R
+  · rw [if_pos hp, if_pos (hv'.mpr hp)]
+  · rw [if_neg hp, if_neg (fun hR => hp (hv'.mp hR))]
+
+private theorem moduleTerm_union_inl {J K : Type u} {F : J → Clause Symbol}
+    {G : K → Clause Symbol} {A B : Symbol → Prop}
+    (h₁ : ∀ i l, Item.literal l ∈ F i → ¬ B l.symbol)
+    (h₂ : ∀ j l, Item.literal l ∈ G j → ¬ A l.symbol)
+    (w : J → ℝ≥0∞) (v : K → ℝ≥0∞) (R : LabelledClause Symbol)
+    (c : Execution F A .maximal) :
+    moduleTerm (Sum.elim F G) (fun z => A z ∨ B z) (Sum.elim w v) R
+        (EnrichedObject.unionClass h₁ h₂ (.inl c)) = moduleTerm F A w R c := by
+  classical
+  let δ := Execution.rep F A .maximal c
+  let h := Execution.rep_accepted F A .maximal c
+  have hc : Execution.mk F A .maximal δ h = c := Execution.mk_out _ _ _ c
+  have ha := (EnrichedObject.accepted_union_inl h₁ h₂).mpr h
+  have hi := Execution.isomorphic_rep _ _ .maximal (δ.reindex Sum.inl) ha
+  have hw : groupoidWeight (Sum.elim w v) (Execution.rep _ _ .maximal
+      (EnrichedObject.unionClass h₁ h₂ (.inl c))) = groupoidWeight w δ := by
+    rw [← hc, EnrichedObject.unionClass_inl]
+    rw [groupoidWeight_eq_of_isomorphic (linksAtInstances_of_admissible ha.admissible)
+      (linksAtInstances_of_admissible (Execution.rep_accepted _ _ _ _).admissible) hi]
+    exact groupoidWeight_reindex_injective Sum.inl Sum.inl_injective δ (Sum.elim w v)
+  have hv := EnrichedObject.ofModule_union_clauses h₁ h₂ (.inl c)
+  change LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c)
+    ((EnrichedObject.ofModule (Sum.elim F G) (fun z => A z ∨ B z)).clauses
+      (EnrichedObject.unionClass h₁ h₂ (.inl c))) at hv
+  unfold moduleTerm
+  rw [hw]
+  by_cases hp : LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c) R
+  · rw [if_pos hp, if_pos (hv.symm.trans hp)]
+  · rw [if_neg hp, if_neg (fun hR => hp (hv.trans hR))]
+
+private theorem moduleTerm_union_inr {J K : Type u} {F : J → Clause Symbol}
+    {G : K → Clause Symbol} {A B : Symbol → Prop}
+    (h₁ : ∀ i l, Item.literal l ∈ F i → ¬ B l.symbol)
+    (h₂ : ∀ j l, Item.literal l ∈ G j → ¬ A l.symbol)
+    (w : J → ℝ≥0∞) (v : K → ℝ≥0∞) (R : LabelledClause Symbol)
+    (c : Execution G B .maximal) :
+    moduleTerm (Sum.elim F G) (fun z => A z ∨ B z) (Sum.elim w v) R
+        (EnrichedObject.unionClass h₁ h₂ (.inr c)) = moduleTerm G B v R c := by
+  classical
+  let δ := Execution.rep G B .maximal c
+  let h := Execution.rep_accepted G B .maximal c
+  have hc : Execution.mk G B .maximal δ h = c := Execution.mk_out _ _ _ c
+  have ha := (EnrichedObject.accepted_union_inr h₁ h₂).mpr h
+  have hi := Execution.isomorphic_rep _ _ .maximal (δ.reindex Sum.inr) ha
+  have hw : groupoidWeight (Sum.elim w v) (Execution.rep _ _ .maximal
+      (EnrichedObject.unionClass h₁ h₂ (.inr c))) = groupoidWeight v δ := by
+    rw [← hc, EnrichedObject.unionClass_inr]
+    rw [groupoidWeight_eq_of_isomorphic (linksAtInstances_of_admissible ha.admissible)
+      (linksAtInstances_of_admissible (Execution.rep_accepted _ _ _ _).admissible) hi]
+    exact groupoidWeight_reindex_injective Sum.inr Sum.inr_injective δ (Sum.elim w v)
+  have hv := EnrichedObject.ofModule_union_clauses h₁ h₂ (.inr c)
+  change LabelledClause.Variant ((EnrichedObject.ofModule G B).clauses c)
+    ((EnrichedObject.ofModule (Sum.elim F G) (fun z => A z ∨ B z)).clauses
+      (EnrichedObject.unionClass h₁ h₂ (.inr c))) at hv
+  unfold moduleTerm
+  rw [hw]
+  by_cases hp : LabelledClause.Variant ((EnrichedObject.ofModule G B).clauses c) R
+  · rw [if_pos hp, if_pos (hv.symm.trans hp)]
+  · rw [if_neg hp, if_neg (fun hR => hp (hv.trans hR))]
+
+/-- Weighted execution of disjoint private modules is additive at
+every labelled residual coefficient, not only at the empty clause. -/
+theorem weightedExecution_embed_disjoint_union {J K : Type u}
+    {F : J → Clause Symbol} {G : K → Clause Symbol} {A B : Symbol → Prop}
+    (h₁ : ∀ i l, Item.literal l ∈ F i → ¬ B l.symbol)
+    (h₂ : ∀ j l, Item.literal l ∈ G j → ¬ A l.symbol)
+    (w : J → ℝ≥0∞) (v : K → ℝ≥0∞) (R : LabelledClause Symbol) :
+    weightedExecution (EnrichedObject.embed (Sum.elim F G)) (Sum.elim w v)
+      (fun z => A z ∨ B z) R =
+      weightedExecution (EnrichedObject.embed F) w A R +
+      weightedExecution (EnrichedObject.embed G) v B R := by
+  rw [weightedExecution_embed_moduleTerm, weightedExecution_embed_moduleTerm,
+    weightedExecution_embed_moduleTerm]
+  let e := Equiv.ofBijective (EnrichedObject.unionClass h₁ h₂)
+    ⟨EnrichedObject.unionClass_injective h₁ h₂, EnrichedObject.unionClass_surjective h₁ h₂⟩
+  let W := moduleTerm (Sum.elim F G) (fun z => A z ∨ B z) (Sum.elim w v) R
+  change (∑' c, W c) = _
+  rw [← e.tsum_eq W, ENNReal.summable.tsum_sum ENNReal.summable]
+  congr 1
+  · apply tsum_congr
+    exact moduleTerm_union_inl h₁ h₂ w v R
+  · apply tsum_congr
+    exact moduleTerm_union_inr h₁ h₂ w v R
+
 end QuantitativeCycle
 end Contraction
