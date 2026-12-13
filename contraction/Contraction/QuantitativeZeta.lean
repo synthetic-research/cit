@@ -2165,5 +2165,94 @@ theorem scalar_weightedExecution_zero_extension
 
 end ZeroExtension
 
+
+/-! ## Aggregation in a fixed arbitrary context -/
+section ContextAggregation
+universe u
+variable {I J K : Type u} [Fintype I]
+
+/-- The context labels are untouched by the coarse map. -/
+def contextIndexMap (e : I → J) : I ⊕ K → J ⊕ K :=
+  Sum.map e id
+
+def contextLeftFibre (e : I → J) (j : J) :
+    {x : I ⊕ K // contextIndexMap e x = Sum.inl j} ≃ {i : I // e i = j} where
+  toFun x := by
+    rcases x with ⟨i | k,h⟩
+    · exact ⟨i,Sum.inl.inj h⟩
+    · cases h
+  invFun x := ⟨Sum.inl x.val,congrArg Sum.inl x.property⟩
+  left_inv x := by
+    rcases x with ⟨i | k,h⟩
+    · rfl
+    · cases h
+  right_inv _ := rfl
+
+def contextRightFibre (e : I → J) (k : K) :
+    {x : I ⊕ K // contextIndexMap e x = Sum.inr k} ≃ PUnit where
+  toFun _ := PUnit.unit
+  invFun _ := ⟨Sum.inr k,rfl⟩
+  left_inv x := by
+    rcases x with ⟨i | l,h⟩
+    · cases h
+    · have he : l = k := Sum.inr.inj h
+      subst l
+      rfl
+  right_inv x := by cases x; rfl
+
+noncomputable def contextFintype (e : I → J) (j : J ⊕ K) :
+    Fintype {x : I ⊕ K // contextIndexMap e x = j} := by
+  classical
+  cases j with
+  | inl j => exact Fintype.ofEquiv _ (contextLeftFibre e j).symm
+  | inr k => exact Fintype.ofEquiv _ (contextRightFibre e k).symm
+
+theorem contextual_aggregate [DecidableEq Symbol]
+    (e : I → J) (hs : Function.Surjective e)
+    (P : I → Clause Symbol) (Q : J → Clause Symbol)
+    (he : ∀ i, Q (e i) = P i)
+    (w : I → ℝ≥0∞) (C : K → Clause Symbol) (c : K → ℝ≥0∞)
+    (A : Symbol → Prop) :
+    letI := Classical.decEq J
+    weightedExecution (EnrichedObject.embed (Sum.elim P C)) (Sum.elim w c) A [] =
+      weightedExecution (EnrichedObject.embed (Sum.elim Q C))
+        (Sum.elim (fun j => ∑ i ∈ Finset.univ.filter (fun i => e i = j), w i) c) A [] := by
+  classical
+  let E : I ⊕ K → J ⊕ K := contextIndexMap e
+  letI : ∀ j : J ⊕ K, Fintype {x : I ⊕ K // E x = j} :=
+    contextFintype e
+  have hE : Function.Surjective E := by
+    intro j
+    cases j with
+    | inl j => obtain ⟨i,hi⟩ := hs j; exact ⟨Sum.inl i,congrArg Sum.inl hi⟩
+    | inr k => exact ⟨Sum.inr k,rfl⟩
+  have hQ : ∀ x, Sum.elim Q C (E x) = Sum.elim P C x := by
+    intro x
+    cases x with
+    | inl i => exact he i
+    | inr k => rfl
+  rw [scalar_weightedExecution_aggregate E _ _ hQ hE A (Sum.elim w c)]
+  congr 1
+  funext j
+  cases j with
+  | inl j =>
+    unfold coarseWeight
+    change (∑ x : {x : I ⊕ K // contextIndexMap e x = Sum.inl j}, Sum.elim w c x.val) = _
+    rw [Finset.sum_subtype _ (fun i => by simp)]
+    exact Fintype.sum_equiv (contextLeftFibre e j) _ _ (fun x => by
+      rcases x with ⟨i | k,h⟩
+      · rfl
+      · cases h)
+  | inr k =>
+    unfold coarseWeight
+    change (∑ x : {x : I ⊕ K // contextIndexMap e x = Sum.inr k}, Sum.elim w c x.val) = _
+    calc _ = ∑ _ : PUnit, c k := Fintype.sum_equiv (contextRightFibre e k) _ _ (fun x => by
+          rcases x with ⟨i | l,h⟩
+          · cases h
+          · exact congrArg c (Sum.inr.inj h))
+      _ = _ := by simp
+
+end ContextAggregation
+
 end QuantitativeZeta
 end Contraction
