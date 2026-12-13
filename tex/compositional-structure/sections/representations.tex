@@ -735,7 +735,8 @@ The groups of a programme matter for the counts of its executions
 positions. This section shows that the counts depend on the groups only
 through the permutation characters of the framed fibres below, the
 \emph{character} of the programme, and that the character of an execution is
-computed from that of the programme by a formula of P\'olya's kind.
+computed from that of the programme by a formula of P\'olya's kind
+(Theorem~\ref{thm:counts-compose}).
 
 A groupoid over $\Rc$ has \emph{degrees} when each object $x$ has a degree
 $n(x) \geq 1$, equal on isomorphic objects. It is \emph{finite in each
@@ -920,6 +921,306 @@ $2 z\, [\sy a]$. So the character determines neither the weights nor the
 groupoid up to equivalence. We prove this by hand.
 \end{remark}
 % status: by hand, proof in the paper
+
+Let $F = (\Rc \xleftarrow{\;s\;} E \xrightarrow{\;q\;} B
+\xrightarrow{\;t\;} \Rc)$ be a polynomial from $\Rc$ to $\Rc$
+(Definition~\ref{def:polynomial}). We call $F$ \emph{locally finite} when
+every shape has finitely many automorphisms and at least one leaf, and, for
+every finite family of labelled clauses, finitely many classes of shapes
+have leaves whose clauses are, through some bijection, variants of the
+clauses of the family. For $X$ with degrees, an object $(b, x)$ of
+$\Ext_F(X)$ has the degree $\sum_{e \in E_b} n(x_e)$, as in
+Definition~\ref{def:polynomial-execution}. Let $b$ be a shape and
+$\beta \in \Aut(b)$. A \emph{cycle} of $\beta$ is a cycle
+$c = (e_1, \ldots, e_l)$ of the permutation $\beta_*$ of $E_b$, with
+$\beta_* e_i = e_{i+1}$ for $i < l$ and $\beta_* e_l = e_1$; its length is
+$|c| := l$, and its \emph{holonomy} is
+\[
+  \mathrm{hol}_c(\beta) := s(\beta_{e_l}) \cdots s(\beta_{e_2})\,
+  s(\beta_{e_1}) \in \Aut_{\Rc}(s(e_1)),
+\]
+the composite of the morphisms of clauses that $\beta$ gives around the
+cycle. Starting from $e_2$ instead conjugates it by $s(\beta_{e_1})$, so,
+by the remarks after Definition~\ref{def:character}, the value of a
+character at it does not depend on the starting leaf. When $t(b) \var K$
+and $y \in \Aut_{\Rc}(K)$, we say that $\beta$ \emph{lies over the class
+of} $y$ when $\psi^{-1}\, t(\beta)\, \psi$ is conjugate to $y$ in
+$\Aut_{\Rc}(K)$ for one, equivalently every, morphism
+$\psi \colon K \to t(b)$. For a series $f$ in $z$, $f(z^l)$ is the series
+with $z^l$ in place of $z$.
+
+\begin{theorem}[Counts compose]\label{thm:counts-compose}
+Let $F$ be a locally finite polynomial from $\Rc$ to $\Rc$, and $X$ a
+groupoid over $\Rc$ with degrees, finite in each degree. Then $\Ext_F(X)$ is
+finite in each degree, and for every labelled clause $K$ and every
+$y \in \Aut_{\Rc}(K)$, coefficientwise in $z$,
+\[
+  \chi_{\Ext_F(X)}[K](y) = |C(y)| \sum_{[b]} \frac{1}{|\Aut(b)|}
+  \sum_{\beta} \prod_{c}
+  \chi_X[s(e_c)]\bigl(\mathrm{hol}_c(\beta)\bigr)(z^{|c|}),
+\]
+where $[b]$ runs over the classes of shapes with $t(b) \var K$, $\beta$
+over the automorphisms of $b$ that lie over the class of $y$, $c$ over the
+cycles of $\beta$, and $e_c$ is a leaf of $c$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. Write $Z := \Ext_F(X)$.
+
+\emph{Finiteness.} An object $(b, x)$ of $Z$ of degree $m$ has at most $m$
+leaves, each carrying an object of degree at most $m$, since degrees are at
+least $1$. Up to variants, the objects of $X$ of degree at most $m$ have
+finitely many clauses, and the clause of each leaf is a variant of that of
+its object, through its frame; so the shapes of such objects lie in
+finitely many classes. For an isomorphism $\alpha \colon b \to b_0$, the
+object over $b_0$ with $x_e$ and the frame $\omega_e\, s(\alpha_e)^{-1}$ at
+$\alpha_* e$ receives from $(b, x)$ the morphism
+$(\alpha, (\mathrm{id}_{x_e})_e)$, which satisfies $(\dagger)$. By a
+morphism $(\mathrm{id}_{b_0}, (h_e)_e)$, with isomorphisms $h_e$ of $X$,
+this object is isomorphic to one whose leaves carry chosen objects of the
+classes of $X$, each with one of finitely many frames. So $Z$ has finitely
+many classes of each degree. An automorphism $(\beta, \xi)$ of $(b, x)$ is
+an automorphism of $b$ with morphisms between isomorphic objects of $X$,
+finitely many. So $Z$ is finite in each degree, and, by
+Lemma~\ref{lem:inertia} and the remarks after it,
+$\chi_Z[K](y) = |\Lambda_{K,y}(Z)|$.
+
+\emph{Step 1: shapes.} Read $B$ as a groupoid over $\Rc$ by $t$, and let
+$\Lambda_{K,y}(B)$, with the objects $(b, \psi, \beta)$, be defined as for
+$X$, without degrees. Sending $((b, x), \psi, (\beta, \xi))$ to
+$(b, \psi, \beta)$, and $(\alpha, \eta)$ to $\alpha$, is a functor
+$\pi \colon \Lambda_{K,y}(Z) \to \Lambda_{K,y}(B)$, since $Z$ lies over
+$\Rc$ by $(b, x) \mapsto t(b)$ and $(\alpha, \eta) \mapsto t(\alpha)$.
+Every morphism $\alpha \colon (b, \psi, \beta) \to (b', \psi', \beta')$
+lifts to every object $a = ((b, x), \psi, (\beta, \xi))$ over its source.
+Let $x = (x_e, \omega_e)_e$, and put
+\[
+  x'_{\alpha_* e} := x_e, \qquad
+  \omega'_{\alpha_* e} := \omega_e\, s(\alpha_e)^{-1}, \qquad
+  \xi'_{\alpha_* e} := \xi_e .
+\]
+This indexes $x'$ by $E_{b'}$, and $\xi'_{\alpha_* e}$ goes to
+$x'_{\alpha_* \beta_* e} = x'_{\beta'_* \alpha_* e}$, since
+$\alpha\beta = \beta'\alpha$. Condition $(\dagger)$ for $(\beta', \xi')$ at
+$\alpha_* e$, which reads
+\[
+  p(\xi_e)\, \omega_e\, s(\alpha_e)^{-1}
+  = \omega_{\beta_* e}\, s(\alpha_{\beta_* e})^{-1}\,
+    s(\beta'_{\alpha_* e}),
+\]
+is $(\dagger)$ for $(\beta, \xi)$ at $e$, since
+$\alpha_{\beta_* e}\, \beta_e = (\alpha\beta)_e = (\beta'\alpha)_e =
+\beta'_{\alpha_* e}\, \alpha_e$. So $a' := ((b', x'), \psi', (\beta',
+\xi'))$ is an object of $\Lambda_{K,y}(Z)$, and
+$(\alpha, (\mathrm{id}_{x_e})_e) \colon a \to a'$ is a morphism over
+$\alpha$: it satisfies $(\dagger)$ by the definition of $\omega'$, and both
+of its composites with the automorphisms are $(\alpha\beta, (\xi_e)_e)$.
+
+\emph{Step 2: a cardinality formula.} Let
+$\pi \colon \mathcal{A} \to \mathcal{C}$ be a functor of groupoids that
+lifts every morphism to every object over its source, where $\mathcal{A}$
+has degrees and is finite in each degree, and $\mathcal{C}$ has finite
+automorphism groups. Then
+\[
+  |\mathcal{A}| = \sum_{[c]} \frac{|\pi^{-1}(c)|}{|\Aut(c)|},
+\]
+the sum running over the classes of $\mathcal{C}$, where the fibre
+$\pi^{-1}(c)$ has the objects over $c$, the morphisms over
+$\mathrm{id}_c$ and the degrees of $\mathcal{A}$. Indeed, a class of
+$\mathcal{A}$ lies over one class $[c]$, and by lifting it meets the fibre
+over $c$. Lifts of one morphism to objects that are isomorphic in the fibre
+have targets that are isomorphic in the fibre, so lifting makes $\Aut(c)$
+act on the classes of $\pi^{-1}(c)$, and two objects over $c$ are
+isomorphic in $\mathcal{A}$ exactly when their classes lie in one orbit.
+For $a$ over $c$, the image of $\Aut_{\mathcal{A}}(a)$ in $\Aut(c)$ is the
+stabiliser of the class of $a$, and the kernel is
+$\Aut_{\pi^{-1}(c)}(a)$. The objects of one orbit have fibre automorphism
+groups of one order, conjugate by lifts, so an orbit of $k$ classes
+contributes $k/(|\Aut_{\pi^{-1}(c)}(a)|\, |\Aut(c)|) =
+1/|\Aut_{\mathcal{A}}(a)|$, with the degree of $a$. In each degree the sum
+is finite, since $\mathcal{A}$ has finitely many classes of that degree.
+
+\emph{Step 3: the fibres.} The fibre of $\pi$ over $(b, \psi, \beta)$ has
+as objects the families $(x_e, \omega_e, \xi_e)_{e \in E_b}$ of objects of
+$X$, frames and morphisms $\xi_e \colon x_e \to x_{\beta_* e}$ that satisfy
+$(\dagger)$, and as morphisms to $(x'_e, \omega'_e, \xi'_e)_e$ the families
+of morphisms $\eta_e \colon x_e \to x'_e$ with
+$p(\eta_e)\, \omega_e = \omega'_e$ and
+$\eta_{\beta_* e}\, \xi_e = \xi'_e\, \eta_e$. These conditions relate only
+the leaves of one cycle of $\beta$, so the fibre is the product, over the
+cycles $c$ of $\beta$, of the groupoids $\mathfrak{F}_c$ of the same data
+indexed by the leaves of $c$, with degrees added. Let
+$c = (e_1, \ldots, e_l)$, and $e_{l+1} := e_1$. By $(\dagger)$,
+$p(\xi_{e_i})\, \omega_{e_i} = \omega_{e_{i+1}}\, s(\beta_{e_i})$, so
+$g := \xi_{e_l} \cdots \xi_{e_1} \in \Aut(x_{e_1})$ satisfies
+\[
+  p(g)\, \omega_{e_1} = \omega_{e_1}\, \mathrm{hol}_c(\beta),
+\]
+and sending $(x_{e_i}, \omega_{e_i}, \xi_{e_i})_i$ to
+$(x_{e_1}, \omega_{e_1}, g)$, and $\eta$ to $\eta_{e_1}$, is a functor from
+$\mathfrak{F}_c$ to $\Lambda_{s(e_1), \mathrm{hol}_c(\beta)}(X)$. It is an
+equivalence. A morphism $\eta$ is determined by $\eta_{e_1}$, as
+$\eta_{e_{i+1}} = \xi'_{e_i}\, \eta_{e_i}\, \xi_{e_i}^{-1}$ for $i < l$.
+Conversely, for a morphism $h$ between two images, these formulas with
+$\eta_{e_1} := h$ satisfy the conditions on frames, by $(\dagger)$ and
+induction on $i$, and the last condition,
+$\eta_{e_1}\, \xi_{e_l} = \xi'_{e_l}\, \eta_{e_l}$, is $h g = g' h$. And
+an object $(x, \omega, g)$ is the image of the family with $x_{e_i} := x$,
+$\omega_{e_1} := \omega$, $\omega_{e_{i+1}} := \omega_{e_i}\,
+s(\beta_{e_i})^{-1}$ and $\xi_{e_i} := \mathrm{id}$ for $i < l$, and
+$\xi_{e_l} := g$, which satisfies $(\dagger)$ at $e_l$ since
+$p(g)\, \omega = \omega\, \mathrm{hol}_c(\beta)$. The objects $x_{e_i}$
+are isomorphic, so an object of $\mathfrak{F}_c$ has $l$ times the degree
+of its image, and $|\mathfrak{F}_c|$ is
+$|\Lambda_{s(e_1), \mathrm{hol}_c(\beta)}(X)|$ with $z^l$ in place of $z$.
+The cardinality of a product of groupoids, with degrees added, is the
+product of their cardinalities. So, by Lemma~\ref{lem:inertia} for $X$,
+\[
+  |\pi^{-1}(b, \psi, \beta)| = \prod_c
+  \chi_X[s(e_c)]\bigl(\mathrm{hol}_c(\beta)\bigr)(z^{|c|}).
+\]
+
+\emph{Step 4: assembly.} Over the class of a shape $b$,
+$\Lambda_{K,y}(B)$ is equivalent to the groupoid of the action
+$\alpha \cdot (\psi, \beta) := (t(\alpha)\, \psi, \alpha\beta\alpha^{-1})$
+of $\Aut(b)$ on the pairs $(\psi, \beta)$ with
+$t(\beta)\, \psi = \psi y$. The cycles of $\alpha\beta\alpha^{-1}$ are the
+images under $\alpha_*$ of those of $\beta$, with the holonomies
+$s(\alpha_{e_1})\, \mathrm{hol}_c(\beta)\, s(\alpha_{e_1})^{-1}$, so the
+cardinality of Step~3 is constant on orbits. By Steps 1 to 3 and the
+orbit--stabiliser theorem,
+\[
+  \chi_Z[K](y) = \sum_{[b]} \frac{1}{|\Aut(b)|} \sum_{\beta \in \Aut(b)}
+  N(\beta) \prod_c \chi_X[s(e_c)]\bigl(\mathrm{hol}_c(\beta)\bigr)(z^{|c|}),
+\]
+where $N(\beta)$ is the number of the morphisms $\psi \colon K \to t(b)$
+with $\psi^{-1}\, t(\beta)\, \psi = y$. It is $0$ unless $t(b) \var K$ and
+$\beta$ lies over the class of $y$; then, for one such $\psi_0$, the others
+are the $\psi_0 a$ with $a \in C(y)$, and $N(\beta) = |C(y)|$. In degree
+$m$ only the shapes with at most $m$ leaves, whose clauses are variants of
+clauses of objects of $X$ of degree at most $m$, contribute; by local
+finiteness the sums are finite.
+\end{proof}
+
+\begin{corollary}[Characters of executions]\label{cor:characters-executions}
+Let $X$ be a groupoid over $\Rc$ with degrees, finite in each degree, $A$ a
+set of symbols and $O$ a set of items, and give an interaction over $X$ the
+degree $\sum_v n(x_v)$. Then $\Int_{A,O}(X)$ is finite in each degree, and
+\[
+  \chi_{\Int_{A,O}(X)}[K](y) = |C(y)| \sum_{[\Gamma]}
+  \frac{1}{|\Aut(\Gamma)|} \sum_{(\phi, g)}
+  \prod_{(v_1 \cdots v_l)} \chi_X[K_{v_1}](g_{v_l} \cdots g_{v_1})(z^l),
+\]
+where $[\Gamma]$ runs over the classes of $\Sh_{A,O}$ with
+$\res(\Gamma) \var K$, $(\phi, g)$ over the automorphisms of $\Gamma$ that
+lie over the class of $y$, and $(v_1 \cdots v_l)$ over the cycles of
+$\phi$, with $\phi(v_i) = v_{i+1}$. For a programme $X$ finite in each
+degree, the character of $X_A$ is the case $O = \ob(X)$, and that of
+$X^{\cl}_A$ the case $O = O_{\cl}$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. The polynomial $\Pol_{A,O}$ is locally finite. A
+shape has finitely many instances, at least one, and finitely many
+automorphisms, by the proof of Proposition~\ref{prop:groupoid}(1), as the
+hom-sets of $\Rc$ are finite. A shape whose instances carry, through a
+bijection, variants of the clauses of a family $(L_1, \ldots, L_m)$ is
+isomorphic, by renaming its instances and by Lemma~\ref{lem:transport}, to
+one with the instances $1, \ldots, m$ carrying the clauses $L_i$, which is
+determined by its links, a set of pairs of its finitely many occurrences.
+The leaves of a shape are its instances, with $s((\phi, g)_v) = g_v$, and
+$(\phi, g)_*$ is $\phi$, so the holonomy of $(\phi, g)$ around a cycle
+$(v_1 \cdots v_l)$ of $\phi$ is $g_{v_l} \cdots g_{v_1}$.
+Theorem~\ref{thm:counts-compose} gives the formula for $\Pol_{A,O}(X)$, and
+Theorem~\ref{thm:representation} and
+Lemma~\ref{lem:character-invariance}(1) carry it to $\Int_{A,O}(X)$, since
+$\Phi_X$ keeps the instances and their objects, hence the degrees. The last
+statement is Corollary~\ref{cor:executions}.
+\end{proof}
+
+The holonomy of an isomorphism of interactions around a cycle of its
+instances is thus the product of its components around the cycle. For the
+elements of the groups $\prod_j G_j \wr \mathfrak{S}_{t_j}$ in the proof of
+Lemma~\ref{lem:orbit-stabiliser}, it is the classical cycle product of an
+element of a wreath product.
+
+\begin{corollary}[Factoring]\label{cor:factoring}
+Let $\gamma$ be a completion.
+\begin{enumerate}
+\item Let $X$ and $W_1, W_2, \ldots$ be programmes finite in each degree,
+  $A_1, A_2, \ldots$ sets of symbols, $Y_0 := X$ and
+  $Y_k := (Y_{k-1} + W_k)^\gamma_{A_k}$. Then each $Y_k$ is finite in each
+  degree, and its character and its obligations are determined by
+  $\chi_X$, $\ob(X)$, the $W_i$ and the $A_i$; under closure its character
+  does not depend on $\ob(X)$. So are its residuals and its counts, refined
+  by degree: the number of its classes of degree $n$ over $K$ is
+  \[
+    \frac{1}{|\Aut_{\Rc}(K)|} \sum_{y \in \Aut_{\Rc}(K)}
+    \chi_{Y_k}[n, K](y).
+  \]
+\item Let $X$ and $X'$ be programmes finite in each degree with
+  $\chi_X = \chi_{X'}$, and, under structural maximality,
+  $\ob(X) = \ob(X')$. Then for every programme $W$, finite in each degree
+  or not, and every set of symbols $B$, $(X + W)^\gamma_B$ and
+  $(X' + W)^\gamma_B$ have the same counts, refined by degree.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) By Definition~\ref{def:completion} and
+Proposition~\ref{prop:execution-programme},
+$Y_k = \Int_{A_k, O_k}(Y_{k-1} + W_k)$ and $\ob(Y_k) = O_k$, with
+$O_k := \ob(Y_{k-1}) \cup \ob(W_k)$ under structural maximality and
+$O_k := \ob(Y_{k-1}) \cup \ob(W_k) \cup O_{\cl}$ under closure; under
+closure $Y_k$ is also $\Int_{A_k, O_{\cl}}(Y_{k-1} + W_k)$, as in the
+proof of Corollary~\ref{cor:executions}(2). Induction on $k$, with
+Lemma~\ref{lem:character-invariance}(2) and
+Corollary~\ref{cor:characters-executions}, gives the first statement. By
+Lemma~\ref{lem:cosets}, each class of degree $n$ over $K$ gives one orbit
+of $\Aut_{\Rc}(K)$ on $F_{Y_k}[n, K]$, and distinct classes give distinct
+orbits; Burnside's lemma, which counts the orbits of a finite group on a
+finite set as the average number of fixed points, gives their number. The
+residuals are the labelled clauses with a nonzero count.
+
+(2) For a set $S$ of classes of $W$, let $W_S$ be the full subgroupoid of
+$W$ on the objects in the classes of $S$, with the weights, degrees and
+obligations of $W$, a programme. An isomorphism of interactions carries each
+instance to one whose object is isomorphic, so isomorphic interactions meet
+the same classes of $W$, finitely many. The interactions over $X + W_S$ are
+those over $X + W$ that meet only classes in $S$, accepted under the same
+conditions, as the obligations are the same, with the same residuals,
+degrees and isomorphisms. So, for finite $S$, the number $N_S$ of the
+classes of $(X + W_S)^\gamma_B$ of degree $n$ over $K$ is the sum of the
+numbers $c_{S'}$, for $S' \subseteq S$, of the classes of
+$(X + W)^\gamma_B$ of degree $n$ over $K$ that meet exactly the classes
+$S'$ of $W$, and by inclusion and exclusion
+\[
+  c_S = \sum_{S' \subseteq S} (-1)^{|S \setminus S'|}\, N_{S'}.
+\]
+By (1), with the single context $W_{S'}$, which has finitely many classes,
+each $N_{S'}$ is the same for $X$ and $X'$. So is each $c_S$, and so is
+their sum over the finite sets $S$, which is the number of classes of
+$(X + W)^\gamma_B$ of degree $n$ over $K$.
+\end{proof}
+
+The mechanism of Theorem~\ref{thm:counts-compose} is P\'olya's: a cycle of
+length $l$ of an automorphism of a shape contributes the inner series at
+$z^l$, evaluated at the holonomy. For species with an action of a fixed
+finite group, equation~(14) of Gainer-Dewar \cite[p.~9]{GainerDewar2015},
+which that paper attributes to Henderson, evaluates the inner cycle index,
+on an $i$-cycle, at the $i$-th power of the group element: this is the
+case in which every holonomy is a power of one element. For the groups
+$\prod_i \mathfrak{S}_i \wr \mathfrak{S}_{\nu_i}$ of Kannan and Song
+\cite[(1.1), p.~3]{KannanSong2026}, the action that their Lemma~2
+characterises \cite[p.~8]{KannanSong2026}, with
+\mbox{$p_n(\mu) \mathbin{\tilde\circ} f = \psi_n(p_\mu^\perp f)$}, is the
+case of full symmetric groups. Here each clause $K$ has its own group $\Aut_{\Rc}(K)$, made by the
+variables that its positions share. We found no count-level substitution
+theorem for polynomials over groupoids whose groups are arbitrary, in the
+sources we read.
 
 \subsection{What each observation needs}\label{sec:needs}
 

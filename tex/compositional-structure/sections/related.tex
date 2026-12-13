@@ -642,71 +642,7 @@ to~\ref{q:groups-plain}), and so is minimality.
 
 \paragraph{Groups.}
 Gassmann equivalence of subgroups is defined in
-Section~\ref{sec:characters}. Let $U$ be a finite group. For
-$t \geq 0$, the wreath
-product $U \wr \mathfrak{S}_t$ is the group of the pairs $(\phi, a)$ of a
-permutation $\phi$ of $\{1, \ldots, t\}$ and a family $a = (a_v)_v$ of
-elements of $U$, composed as isomorphisms of interactions are:
-\[
-  (\phi', a')(\phi, a) := \bigl(\phi'\phi, (a'_{\phi(v)}\, a_v)_v\bigr).
-\]
-For a subgroup $A$ of $U$, $A \wr \mathfrak{S}_t$ is the subgroup of the
-pairs with every $a_v$ in $A$. For a cycle $(v_1\, v_2\, \cdots\, v_m)$ of
-$\phi$, with $\phi(v_i) = v_{i+1}$ and $\phi(v_m) = v_1$, the \emph{cycle
-product} from $v_1$ is $a_{v_m} \cdots a_{v_2}\, a_{v_1}$. The cycle
-product from $v_2$ is its conjugate by $a_{v_1}$, so each cycle determines
-a conjugacy class of $U$. The \emph{cycle data} of $(\phi, a)$ is the
-multiset of the pairs of the length of a cycle of $\phi$ and this class.
-
-\begin{lemma}[Wreath products]\label{lem:wreath}
-Let $t \geq 0$. Elements of $U \wr \mathfrak{S}_t$ with the same cycle data
-are conjugate. If $A$ and $A'$ are Gassmann equivalent in $U$, then for
-every function $f$ on $U \wr \mathfrak{S}_t$ that is constant on conjugacy
-classes,
-\[
-  \sum_{k \in A \wr \mathfrak{S}_t} f(k)
-  = \sum_{k \in A' \wr \mathfrak{S}_t} f(k).
-\]
-\end{lemma}
-% status: by hand, proof in the paper
-
-\begin{proof}
-We prove this by hand. Conjugating $(\phi, a)$ by $(\mathrm{id}, c)$ gives
-\[
-  (\mathrm{id}, c)\, (\phi, a)\, (\mathrm{id}, c)^{-1}
-  = \bigl(\phi, (c_{\phi(v)}\, a_v\, c_v^{-1})_v\bigr).
-\]
-On a cycle $(v_1 \cdots v_m)$ of $\phi$, the choice $c_{v_1} := 1$ and $c_{v_{i+1}} := c_{v_i}\,
-a_{v_i}^{-1}$ for $i < m$, with $c_v := 1$ off the cycle, makes the
-components at $v_1, \ldots, v_{m-1}$ equal to $1$ and the component at
-$v_m$ equal to the cycle product from $v_1$; the choice $c_v := d$ on the
-cycle and $1$ off it conjugates the components on the cycle, and so its
-cycle product, by $d$. Conjugating by $(\sigma, 1)$, for a permutation
-$\sigma$, gives $(\sigma\phi\sigma^{-1}, (a_{\sigma^{-1}(v)})_v)$: the cycle
-$(v_1 \cdots v_m)$ becomes $(\sigma(v_1) \cdots \sigma(v_m))$, with the
-same cycle product from $\sigma(v_1)$. Now let $(\phi, a)$ and
-$(\phi', a')$ have the same cycle data. Choose a bijection from the cycles
-of $\phi$ to those of $\phi'$ that keeps lengths and classes, a point $v_1$
-on each cycle of $\phi$ and a point $v'_1$ on its image, and the
-permutation $\sigma$ with $\sigma(\phi^i(v_1)) = \phi'^i(v'_1)$, so that
-$\sigma\phi\sigma^{-1} = \phi'$. Conjugating the first element by
-$(\sigma, 1)$, and then normalising both elements cycle by cycle from the
-points $v'_1$, makes their components $1$ except at the points
-$\phi'^{-1}(v'_1)$, where they are conjugate in $U$; a last conjugation
-makes the two elements equal.
-
-So $f(\phi, a)$ depends only on $\phi$ and on the classes of the cycle
-products. Fix $\phi$ and, for each cycle $\gamma$ of $\phi$, of length
-$m_\gamma$, a conjugacy class $\mathcal{C}_\gamma$ of $U$. The families
-$a \in A^t$ whose cycle product on each $\gamma$ lies in
-$\mathcal{C}_\gamma$ number $\prod_\gamma |A|^{m_\gamma - 1}\,
-|A \cap \mathcal{C}_\gamma|$: distinct cycles use distinct components, and
-on one cycle the components other than $a_{v_1}$ are arbitrary, while the
-cycle product, a bijective function of $a_{v_1} \in A$, must lie in
-$A \cap \mathcal{C}_\gamma$. This number is the same for $A'$, since
-$|A| = |A'|$. Summing $f$ over the permutations $\phi$ and the classes
-$\mathcal{C}_\gamma$ gives the claim.
-\end{proof}
+Section~\ref{sec:characters}.
 
 \begin{theorem}[The Gassmann obstruction]\label{thm:gassmann}
 Let $X$ and $X'$ be programmes with skeletal presentations that differ only
@@ -740,51 +676,24 @@ skeletal presentations with the same indices, and, as in the proof of
 Lemma~\ref{lem:orbit-stabiliser}, their interactions are the same, accepted
 on $B$ under the same conditions, with the same residuals. This gives (1).
 
-(2) Fix a type $t$ (Lemma~\ref{lem:orbit-stabiliser}), a set $I$ of
-instances with $t_j$ of them assigned the index $j$, and a labelled clause
-$K$, and let $T_K$ be the finite set of the interactions accepted on $B$
-with the instances $I$ whose residual is a variant of $K$; it is the same
-for $Z$ and $Z'$. By the proof of Lemma~\ref{lem:orbit-stabiliser}, the
-classes of type $t$ over $K$ are the orbits on $T_K$ of the group
-$\prod_j G_j \wr \mathfrak{S}_{t_j}$, with $G_{j_0} = G$ for $Z$ and
-$G_{j_0} = G'$ for $Z'$; isomorphic interactions have variant residuals
-(Proposition~\ref{prop:groupoid}(3)). Let $U_j := \Aut_{\Rc}(L_j)$, for
-the labelled clauses $L_j$, and let $\mathcal{U} := \prod_j U_j \wr
-\mathfrak{S}_{t_j}$ be the group of the pairs $(\phi, s)$ of a permutation
-$\phi$ of $I$ that keeps indices and an element $s_v$ of $U_{j(v)}$ at each
-instance $v$. $\mathcal{U}$ acts on $T_K$: $(\phi, s)$ sends $\Delta$ to the
-interaction with the same instances and objects whose links are the images
-of those of $\Delta$ under $(v, r) \mapsto (\phi(v), s_v(r))$, which is
-accepted, with a variant residual, by Lemma~\ref{lem:transport}. The group
-$\prod_j G_j \wr \mathfrak{S}_{t_j}$ acts through the homomorphism
-$(\phi, g) \mapsto (\phi, (p_{j(v)}(g_v))_v)$ into $\mathcal{U}$, where
-$p_j$ is the action of $G_j$ on positions, with $p_{j_0} = \rho$ for $Z$
-and $p_{j_0} = \rho'$ for $Z'$. Its image is $\prod_j A_j \wr
-\mathfrak{S}_{t_j}$ with $A_j := p_j(G_j)$, and a group has the orbits of
-its image. Write $A := \rho(G)$, $A' := \rho'(G')$, $t_0 := t_{j_0}$, and
-$\mathcal{A} := \prod_{j \neq j_0} A_j \wr \mathfrak{S}_{t_j}$, the same
-for $Z$ and $Z'$. By Burnside's lemma, which counts the orbits of a finite
-group on a finite set as the average number of fixed points, the number of
-classes of type $t$ over $K$ is
-\[
-  \frac{1}{|A|^{t_0}\, t_0!\, |\mathcal{A}|}
-  \sum_{k \in A \wr \mathfrak{S}_{t_0}} f(k),
-  \qquad
-  f(k) := \sum_{q \in \mathcal{A}} |\mathrm{Fix}(k, q)|,
-\]
-for $Z$, and the same with $A'$ for $Z'$, where $\mathrm{Fix}(k, q)$ is the
-set of the elements of $T_K$ fixed by $(k, q)$. The function $f$ on
-$U_{j_0} \wr \mathfrak{S}_{t_0}$ is constant on conjugacy classes, since
-$(c k c^{-1}, q) = (c, 1)(k, q)(c, 1)^{-1}$ fixes the image under $(c, 1)$
-of what $(k, q)$ fixes. By Lemma~\ref{lem:wreath} and $|A| = |A'|$, the two
-numbers agree. So the counts agree even type by type, and the count over
-$K$ is their sum over the types.
+(2) Let $X_0$ be the presentation with the index $j_0$ alone and $X_1$ the
+one with the other indices, both with the obligations of $X$, so that
+$X = X_0 + X_1$, and likewise $X' = X'_0 + X_1$. By
+Lemma~\ref{lem:cosets}, with the frame $\mathrm{id}_L$, the framed images
+of the groups of $X_0$ and $X'_0$ are $\rho(G)$ and $\rho'(G')$, which are
+Gassmann equivalent; so $X_0$ and $X'_0$ have the same character over $L$,
+and hence, by the remarks after Definition~\ref{def:character}, over every
+variant of $L$. Over the other labelled clauses both characters are $0$.
+Both are finite in each degree, with the same obligations, and up to
+reindexing $Z$ and $Z'$ are $X_0 + (X_1 + W)$ and $X'_0 + (X_1 + W)$; so
+Corollary~\ref{cor:factoring}(2) gives (2), under either completion.
 
 (3) A skeletal presentation has the formal sum
 $\sum_j (w_j / |G_j|)\, z^{n_j} L_j$, so $\mu(X) = \mu(X')$, and
 Theorem~\ref{thm:weights}(2), for the empty set of symbols and with nothing
 removed, gives (3). Under the hypothesis of (2), with both actions
-faithful, $|G| = |A| = |A'| = |G'|$.
+faithful, $|G| = |\rho(G)| = |\rho'(G')| = |G'|$, as Gassmann
+equivalent subgroups have the same order.
 
 Under closure, $(X + W)^{\cl} = X^{\cl} + W$, and $X^{\cl}$ and $X'^{\cl}$
 again differ only at $j_0$. The contextual equivalences are the case
