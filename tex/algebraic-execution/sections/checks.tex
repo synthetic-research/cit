@@ -10,7 +10,7 @@ programmes, exactly, with rational coefficients, up to a fixed degree in
 $z$. The scripts use Python~3 and its standard library only. They are in the
 folder \texttt{tex/algebraic-execution/checks} of the repository
 \cite{TSRepo}, whose file \texttt{README.md} records the runs. There are two
-groups. The checks C0 to C8 compute under closure on $\Alg$, for closure
+groups. The checks C0 to C9 compute under closure on $\Alg$, for closure
 programmes; the checks L0 to L7, and the exact-conditions check, compute on
 $\Lam$, for every set of obligations.
 
@@ -47,10 +47,13 @@ lists represent the same configuration exactly when their canonical forms
 are equal. The test code, used by neither side, has a second unification
 algorithm, by elimination, the canonical forms by brute force, matchings by
 brute force, and, for the graphs of Section~\ref{sec:goi}, power series,
-determinants and paths.
+determinants and paths. For C9 it counts the solvable permutations of
+Section~\ref{sec:complexity} by backtracking, with a third unification
+algorithm, and computes permanents and proper colourings by brute force.
 
 \paragraph{The checks.}
-Tables~\ref{tab:checks} and~\ref{tab:labchecks} list them; all pass. The random closure programmes
+Tables~\ref{tab:checks}, \ref{tab:checks-more} and~\ref{tab:labchecks} list
+them; all pass. The random closure programmes
 have two or three clauses of one to three items, over two or three symbols,
 with terms built from two variables, two constants and a unary function
 symbol, and weights among $1$, $\frac12$, $\frac23$, $3$ and $\frac15$; each
@@ -90,6 +93,20 @@ C4 & Corollary~\ref{cor:staging}: $(S_A)_B = S_{A \cup B}$, and $(S_A +
   T)_B = (S + T)_{A \cup B}$ for $T$ with no literal on $A$, each on 294
   random series over all pairs of nonempty subsets of three symbols,
   disjoint, nested, overlapping or equal. & 5\\
+\bottomrule
+\end{tabularx}
+\caption{The checks under closure, C0 to C4. The degree is the largest power
+of $z$ compared; in C2 the enumeration stops at $z^8$.}
+\label{tab:checks}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l X r@{}}
+\toprule
+Check & Claim and cases & Degree\\
+\midrule
 C5 & Propositions~\ref{prop:order-two} and~\ref{prop:laws} on $\Alg$:
   $\D_A \D_B = \D_B \D_A$; $\cp_A \D_B = \D_B \cp_A$ for disjoint $A$ and
   $B$; $\D_A(F G) = \D_A(F) \, G$ for $A$-free $G$; the identity of order
@@ -109,11 +126,22 @@ C7 & Section~\ref{sec:goi}. Two graphs: the coefficient of $[\,]$ is the
 C8 & Corollary~\ref{cor:presentation}: a clause listed under two indices,
   once as a variant, with weights $w_1$ and $w_2$, gives the same series as
   the clause listed once with the weight $w_1 + w_2$ (62 cases). & 5\\
+C9 & Lemma~\ref{lem:two-clauses} and Theorem~\ref{thm:complexity}: the
+  coefficient of $z^2 \, [\,]$ for two clauses of degree $1$ on $\sy c$, by
+  both sides, with no other term up to $z^2$ and no class with a nontrivial
+  automorphism, against the count of solvable permutations and the closed
+  forms. All four agree on 200 random ground cases (110 nonzero), on 120
+  random matrices of $0$ and $1$ of size $n \le 6$ (73 nonzero), and on 40
+  random graphs for the construction of~(3) with two colours, which gives
+  $\chi_2(G)$ by the same argument. The count and the closed form alone
+  agree on 51 larger graphs with two colours, and on $(5!)^{\lvert E\rvert}
+  \chi_3(G)$ for paths with one and two edges, the triangle and $K_4$:
+  $720$, $172\,800$, $10\,368\,000$ and $0$. & 2\\
 \bottomrule
 \end{tabularx}
-\caption{The checks under closure. The degree is the largest power of $z$
-compared; in C2 the enumeration stops at $z^8$.}
-\label{tab:checks}
+\caption{The checks under closure, C5 to C9. The degree is the largest power
+of $z$ compared.}
+\label{tab:checks-more}
 \end{table}
 
 \begin{table}[ht]

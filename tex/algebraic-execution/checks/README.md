@@ -6,7 +6,7 @@ random programmes, exactly, with rational coefficients. Appendix A of the
 paper describes them.
 They need Python 3 and its standard library only. There are two groups:
 
-- the checks C0 to C8 compute under closure, on the algebra of
+- the checks C0 to C9 compute under closure, on the algebra of
   configurations, for closure programmes;
 - the checks L0 to L7, and the exact-conditions check, compute on labelled
   configurations, relative to a set of obligations.
@@ -15,6 +15,7 @@ Run them from this folder:
 
     python3 -I -B checks.py                      the checks C0 to C8
     python3 -I -B checks.py C3 C7                only the named checks
+    python3 -I -B complexity.py                  the check C9
     python3 -I -B labchecks.py                   the checks L0 to L7
     python3 -I -B labchecks.py L4 L5             only the named checks
     python3 -I -B reseed.py 1000 L4 L5 L7        the named checks among L1 to L7,
@@ -32,6 +33,7 @@ The random generators have fixed seeds, so every run gives the same cases.
 | `tsalg.py` | the algebra side under closure: the graded configuration algebra, the contraction operator, the closure projection, exponential and logarithm, expectation and execution, the fusion bracket, the contraction flow, the augmentation |
 | `interactions.py` | the enumeration side under closure: the series of the weighted image of a residual programme, by listing interactions, sorting them into isomorphism classes and counting automorphisms by brute force |
 | `checks.py` | runs the checks C0 to C8 and prints a table; it also holds the test-only code (a second unification algorithm, the brute-force canonical form, power series, determinants and graph walks) |
+| `complexity.py` | the check C9: for two clauses of degree 1 on one symbol, the coefficient of z^2 [ ] by both sides, against a count of the solvable permutations by backtracking, with its own unification, and against the closed forms (products of factorials, permanents, proper colourings) |
 | `mutations.py` | breaks one function at a time and records which of the checks C0 to C8 notice; a test of the checks, not part of them |
 | `labterms.py` | the code that both sides of the labelled checks share: labelled items and the canonical form of labelled configurations, complementarity and requirement |
 | `labalg.py` | the algebra side relative to obligations: contraction, the requirement projection, expectation and execution, on top of the series arithmetic of `tsalg.py` |
@@ -44,7 +46,9 @@ The random generators have fixed seeds, so every run gives the same cases.
 `canonical`, `rename`, `substitute` and `unify` from `terms.py`. Likewise
 `labalg.py` and `labinter.py` do not import each other, and `labinter.py`
 imports neither `tsalg.py` nor `labalg.py`. The test code of `labchecks.py`
-takes the second unification algorithm from `checks.py`.
+takes the second unification algorithm from `checks.py`. `complexity.py`
+imports both sides, as `checks.py` does; its count by backtracking uses
+neither of them, nor the unification of `terms.py`.
 
 ## Reading of the definitions
 
@@ -107,6 +111,24 @@ Every check passes; the run took 525.7 s.
 | C7b | three graphs, both orders (9 identities) | pass | z^1..z^6 | 9 | 108.0 |  |
 | C8 | mu(split indices) = mu(merged clause) | pass | z^1..z^5 | 62 | 3.3 |  |
 | C8 | plain class counts break presentation invariance | pass | z^1..z^5 | 2 shown; random: 11/60 differ | 0.0 | breaks, as it should |
+
+### C9
+
+Every comparison agrees; the run took 59.2 s. P2 and P3 are the paths with
+two and three vertices, K3 the triangle and K4 the complete graph on four
+vertices. With two colours the construction has one padding item per edge,
+and the coefficient is the number of proper 2-colourings.
+
+| check | what | result | cases | seconds | note |
+| --- | --- | --- | --- | --- | --- |
+| C9a | ground: coefficient = prod m_t! or 0 | pass | 200 (110 nonzero), n <= 6, all four computations | 0.4 |  |
+| C9b | separated: coefficient = perm(M) | pass | 120 random 0/1 matrices (73 nonzero), n <= 6, all four computations | 3.0 |  |
+| C9c | shared, 2 colours: coefficient = chi_2(G) | pass | 40 random graphs with at most 3 edges (33 2-colourable), all four computations | 0.5 |  |
+| C9c | shared, 2 colours, larger graphs | pass | 51 random graphs with up to 6 vertices (34 2-colourable), count and closed form | 0.0 |  |
+| C9d | shared, 3 colours, P2: coefficient = (5!)^\|E\| chi_3(G) | pass | n = 6, count 720, all four computations | 0.0 |  |
+| C9d | shared, 3 colours, P3: coefficient = (5!)^\|E\| chi_3(G) | pass | n = 12, count 172800, count and closed form | 0.9 |  |
+| C9d | shared, 3 colours, K3: coefficient = (5!)^\|E\| chi_3(G) | pass | n = 18, count 10368000, count and closed form | 54.4 |  |
+| C9d | shared, 3 colours, K4: coefficient = (5!)^\|E\| chi_3(G) | pass | n = 36, count 0, count and closed form | 0.0 |  |
 
 ### Mutation tests
 

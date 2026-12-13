@@ -213,6 +213,13 @@ Around these results:
   whose two terms are contraction inside a connected piece and fusion of
   two pieces, and $S_B = \cp_{B,\Req(O)} \Flow_1(S)$. With one parameter for
   each symbol, the flows form a group.
+\item \emph{Computing a coefficient} (Theorem~\ref{thm:complexity}). Each
+  coefficient of an execution is a finite sum, but computing one is
+  \#P-complete, already for two clauses of degree $1$ on one symbol, where
+  it counts the permutations that solve a system of equations. When no
+  variable is shared between the items of a clause, it is a permanent, and
+  whether it is nonzero is decided in polynomial time; with shared
+  variables, that question is NP-complete.
 \item \emph{Gaussian integration and the geometry of interaction}
   (Section~\ref{sec:goi}). Without variables, the expectation is a formal
   Gaussian expectation and the correspondence is Wick's theorem. For
@@ -234,7 +241,9 @@ and the flow equation is the Hopf--Cole transform of the heat equation of
 the contraction operator. Without variables the correspondence is Wick's
 theorem \cite{Wick1950}, and on configurations of two literals the
 determinant comes from the classical expansion $-\log\det(1 - M) =
-\sum_{k \ge 1} \trace(M^k)/k$.
+\sum_{k \ge 1} \trace(M^k)/k$. The hardness of computing a coefficient
+comes from classical reductions, from the permanent of a matrix of $0$ and
+$1$ and from the 3-colourability of graphs.
 
 Other results apply known mathematics to unification. The formula
 $S_B = \log \cp_{B,R} \, e^{\D_B} e^S$ has the shape of Getzler and
@@ -336,7 +345,8 @@ and~\ref{lem:orbits} in a form indexed by sequences of indices,
 Lemma~\ref{lem:components}(1), Corollary~\ref{cor:closure-staging}, and
 parts of Corollaries~\ref{cor:at-one} and~\ref{cor:staging-sets}. The
 labelled algebra, programmes with groups and obligations, the exact
-conditions, the flow and Section~\ref{sec:goi} are proved by hand. A
+conditions, the flow, Section~\ref{sec:complexity} and
+Section~\ref{sec:goi} are proved by hand. A
 reference implementation in Python computes both sides of the main
 identities on examples and on random programmes
 (Appendix~\ref{app:checks}).
@@ -347,7 +357,8 @@ algebras and the requirement projections. Section~\ref{sec:contraction}
 studies the contraction operator and fusion, and
 Section~\ref{sec:execution} defines the expectation, execution and the
 flow. Section~\ref{sec:correspondence} proves the correspondence with the
-interactions of programmes and reads it in terms of groupoids.
+interactions of programmes, reads it in terms of groupoids, and shows that
+computing one coefficient is hard.
 Section~\ref{sec:composition} determines the exact conditions of the laws,
 passes them to programmes as weighted staging, and shows that the weights
 are forced. Section~\ref{sec:goi} treats the ground case and the geometry of

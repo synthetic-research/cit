@@ -485,3 +485,191 @@ finite sets \cite{BaezDolan2001}, and $\mu$ is its cardinality.
 Corollary~\ref{cor:presentation} then says that execution commutes with
 taking cardinality. In this reading the groupoid weights are not a choice:
 they are what counting up to isomorphism means.
+
+\subsection{Computing a coefficient}\label{sec:complexity}
+
+By Theorem~\ref{thm:correspondence}, each coefficient of an execution is a
+finite sum of groupoid weights, one for each class of accepted interactions
+with the given degree and residual. Computing one coefficient is
+nevertheless hard, already for two clauses of degree $1$ on one symbol.
+
+Fix a symbol $\sy c$ and put $B := \{\sy c\}$. For $n \ge 1$ and terms
+$t_1, \dots, t_n$ and $u_1, \dots, u_n$, let
+\[
+  P := [\sy c^+(t_1), \dots, \sy c^+(t_n)], \qquad
+  Q := [\sy c^-(u_1), \dots, \sy c^-(u_n)],
+\]
+and let $X_{P,Q}$ be the closure programme with two indices, of lists $P$
+and $Q$ labelled by themselves, both of degree $1$ and weight $1$, whose
+obligations are its labels together with $\sy c^+(x)$ and $\sy c^-(x)$.
+Write $N(P, Q)$ for the coefficient of $z^2 \, [\,]$ in $\mu(X_{P,Q})_B$. A
+permutation $\sigma$ of $\{1, \dots, n\}$ is \emph{solvable} when the
+equations $t_i \eqd u_{\sigma(i)}$, for $1 \le i \le n$, with the variables
+of $Q$ renamed apart from those of $P$, have a common unifier.
+
+\begin{lemma}[Two clauses]\label{lem:two-clauses}
+The classes of accepted interactions of degree $2$ over $X_{P,Q}$ on $B$
+correspond one to one to the solvable permutations. Each has the residual
+$[\,]$ and no automorphism but the identity, and no accepted interaction has
+degree $1$. So the part of degree at most $2$ of $\mu(X_{P,Q})_B$ is
+$N(P, Q) \, z^2 \, [\,]$, and $N(P, Q)$ is the number of solvable
+permutations.
+\end{lemma}
+% status: by hand, proof in the paper; computed, check C9 of Appendix A
+
+\begin{proof}
+Every occurrence of an instance is on $B$, and under closure every
+occurrence on $B$ is required, so an accepted interaction links all its
+occurrences. A pair admissible on $B$ joins two literals of opposite signs
+(Definition~\ref{def:matching}). An interaction of degree $1$ has one
+instance, whose literals all have the same sign: it has no link, and it is
+not complete, since $n \ge 1$. An interaction of degree $2$ has two
+instances; if they carry the same list, all its literals have the same sign,
+and it has no link and is not connected. So an accepted interaction $\Gamma$
+of degree $2$ has one instance $v$ of $P$ and one instance $v'$ of $Q$, and
+its links join each occurrence of $v$ to one of $v'$ and cover all of them:
+they are the pairs $\{(v, i), (v', \sigma(i))\}$ for a permutation $\sigma$.
+The equations of these pairs are $t_i \eqd u_{\sigma(i)}$, with the
+variables renamed apart by the instances, so $\Gamma$ is solvable exactly
+when $\sigma$ is.
+
+Conversely, let $\sigma$ be solvable. A unifier of $t_i \eqd u_{\sigma(i)}$
+gives a common instance of the two arguments, renamed apart, so the pairs
+$\{(v, i), (v', \sigma(i))\}$ are admissible on $B$
+(Definition~\ref{def:complementary}), and they form an interaction
+$\Gamma_\sigma$ on the instances $v$ of $P$ and $v'$ of $Q$ numbered $1$. It
+is connected, since $n \ge 1$, solvable and complete, so it is accepted; its
+residual is $[\,]$, its degree $2$ and its weight $1$. The groups are trivial,
+so an isomorphism is a bijection between instances that keeps indices and
+carries links onto links, positions included. Hence every accepted
+interaction of degree $2$ is isomorphic to exactly one $\Gamma_\sigma$, the
+one with the same permutation, and $\Aut \Gamma_\sigma$ is trivial, since
+the two instances have different indices. By
+Theorem~\ref{thm:correspondence}, $\mu(X_{P,Q})_B$ has no term of degree
+$1$, and in degree $2$ it has the term $z^2 \, [\,]$ once for each solvable
+$\sigma$.
+\end{proof}
+
+By Proposition~\ref{prop:matching} on $\Alg$, $N(P, Q)$ is also the
+coefficient of $[\,]$ in $e^{\D_B}(P Q)$, a single term of the exponential of
+the contraction operator: only the matchings with $n$ pairs leave no item,
+and they are the solvable permutations. The size of the input is that of the
+lists written out, the number of occurrences of symbols and variables in $P$
+and $Q$. We take the class \#P and \#P-completeness from Valiant
+\cite[Sec.~2]{Valiant1979}: a function is in \#P when it counts the
+accepting computations of a nondeterministic Turing machine that runs in
+polynomial time, and it is \#P-complete when it is in \#P and every function
+in \#P can be computed in polynomial time with an oracle for it.
+
+\begin{theorem}[Computing a coefficient]\label{thm:complexity}
+Let $N := N(P, Q)$.
+\begin{enumerate}
+\item \emph{Ground arguments.} If no $t_i$ and no $u_j$ has a variable, then
+  $N = \prod_t m_t!$ when the lists $(t_1, \dots, t_n)$ and
+  $(u_1, \dots, u_n)$ are permutations of each other, where $m_t$ is the
+  number of indices $i$ with $t_i = t$; otherwise $N = 0$.
+\item \emph{Separated variables.} If no variable occurs in two items of $P$,
+  nor in two items of $Q$, then $N = \operatorname{perm}(M)$, the permanent
+  of the matrix with $M_{ij} = 1$ when $t_i$ and $u_j$, renamed apart, have a
+  unifier, and $M_{ij} = 0$ otherwise. Whether $N \ne 0$ is then decided in
+  polynomial time, and computing $N$ is \#P-complete, already when $P$ has
+  no variable.
+\item \emph{Shared variables.} For $P$ without variables and $Q$ arbitrary,
+  deciding whether $N \ne 0$ is NP-complete, and computing $N$ is
+  \#P-complete.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper; computed, check C9 of Appendix A
+
+\begin{proof}
+\emph{Membership.} By Lemma~\ref{lem:two-clauses}, $N$ is the number of
+solvable permutations. A permutation has size polynomial in $n$, and whether
+it is solvable is decided by unification, in time linear in the size of its
+equations \cite{PatersonWegman1978}. So deciding whether $N \ne 0$ is in NP,
+and computing $N$ is in \#P: guess a permutation, and accept when it is
+solvable.
+
+(1) A substitution fixes a term without variables, so two such terms have a
+unifier exactly when they are equal, and $\sigma$ is solvable exactly when
+$u_{\sigma(i)} = t_i$ for every $i$. Such permutations exist exactly when the
+two lists are permutations of each other, and they are then the bijections
+that send, for each term $t$, the $m_t$ positions of $t$ in $P$ to the $m_t$
+positions of $t$ in $Q$: there are $\prod_t m_t!$ of them.
+
+(2) After renaming apart, the equation $t_i \eqd u_{\sigma(i)}$ has only the
+variables of the item $i$ of $P$ and of the item $\sigma(i)$ of $Q$, so two
+equations of the system share no variable. Such a system has a unifier
+exactly when each of its equations has one: unifiers of the separate
+equations, each restricted to the variables of its own equation, combine into
+one substitution, which unifies them all. So $\sigma$ is solvable exactly
+when $M_{i\sigma(i)} = 1$ for every $i$, and $N = \sum_\sigma \prod_i
+M_{i\sigma(i)} = \operatorname{perm}(M)$. The matrix takes $n^2$
+unifications, and $\operatorname{perm}(M) \ne 0$ exactly when the bipartite
+graph with an edge from $i$ to $j$ whenever $M_{ij} = 1$ has a perfect
+matching, which Hopcroft and Karp's algorithm decides in polynomial time
+\cite{HopcroftKarp1973}. Computing the permanent of a matrix with entries
+$0$ and $1$ is \#P-complete \cite[Thm~1]{Valiant1979}, and every such matrix
+$M$ of size $n$ arises from lists in which $P$ has no variable. Take two
+symbols $\sy 0$ and $\sy 1$, write $\underline{m}$ for the symbol of an
+entry $m \in \{0, 1\}$ and $\langle s_1, \dots, s_n \rangle := (s_1, (s_2,
+\dots (s_n, \nil) \dots))$, and put
+\[
+  t_i := \langle \underline{M_{i1}}, \dots, \underline{M_{in}} \rangle,
+  \qquad
+  u_j := \langle y_{j1}, \dots, y_{j(j-1)}, \sy 1, y_{j(j+1)}, \dots,
+  y_{jn} \rangle,
+\]
+with distinct variables $y_{jk}$. Then $t_i$ and $u_j$ have a unifier
+exactly when the entry $j$ of $t_i$ is $\sy 1$, that is, when $M_{ij} = 1$;
+no variable occurs in two items, and the lists have size $O(n^2)$. If $\Sym$
+has too few symbols, distinct terms without variables can stand for $\sy 0$
+and $\sy 1$, here and below, since two such terms have a unifier only when
+they are equal.
+
+(3) Membership was shown above, and computing $N$ is \#P-hard by~(2), whose
+lists $P$ have no variable. For NP-hardness we reduce the 3-colourability of
+graphs, which is NP-complete \cite{GareyJohnsonStockmeyer1976}. A graph
+without edges is 3-colourable, and removing isolated vertices does not change
+3-colourability, so let $G = (V, E)$ be a finite graph with at least one edge
+and no isolated vertex, and orient each edge $e$ as $(p_e, q_e)$. Take a
+symbol $\sy g_e$ for each edge, and three symbols $\sy k_1$, $\sy k_2$ and
+$\sy k_3$ for the colours. Let
+\begin{itemize}
+\item $P$ have, for each edge $e$ and each ordered pair $(i, j)$ of distinct
+  colours, the item $\sy c^+(\langle \sy g_e, \sy k_i, \sy k_j \rangle)$:
+  $6 \lvert E \rvert$ items without variables;
+\item $Q$ have, for each edge $e$, the item $\sy c^-(\langle \sy g_e,
+  x_{p_e}, x_{q_e} \rangle)$, with one variable $x_p$ for each vertex $p$,
+  shared by the edges at $p$, and five items $\sy c^-(\langle \sy g_e,
+  y_{e,k}, y'_{e,k} \rangle)$, $1 \le k \le 5$, with variables of their own:
+  $6 \lvert E \rvert$ items.
+\end{itemize}
+We show that $N = (5!)^{\lvert E \rvert} \, \chi_3(G)$, where $\chi_3(G)$ is
+the number of proper colourings of $G$ with three colours, the maps $\kappa
+\colon V \to \{1, 2, 3\}$ with $\kappa(p_e) \ne \kappa(q_e)$ for every edge
+$e$. An item of $P$ for the edge $e$ has a unifier only with the items of $Q$
+for $e$, since distinct symbols have none; so a solvable $\sigma$ sends the
+six items of $P$ for each edge onto the six items of $Q$ for that edge. The
+item of $P$ sent to $\sy c^-(\langle \sy g_e, x_{p_e}, x_{q_e} \rangle)$ is
+some $\sy c^+(\langle \sy g_e, \sy k_i, \sy k_j \rangle)$ with $i \ne j$,
+and its equation binds $x_{p_e}$ to $\sy k_i$ and $x_{q_e}$ to $\sy k_j$; the
+other five equations for $e$ bind only their own variables, each to a colour.
+So the system of $\sigma$ has a unifier exactly when the colours bound to
+each $x_p$ agree, and these colours then form a proper colouring
+$\kappa_\sigma$, determined by $\sigma$, since every vertex lies on an edge.
+Conversely, for a proper colouring $\kappa$, the solvable $\sigma$ with
+$\kappa_\sigma = \kappa$ are those that send, for each edge $e$, the item
+$\sy c^+(\langle \sy g_e, \sy k_{\kappa(p_e)}, \sy k_{\kappa(q_e)} \rangle)$
+to $\sy c^-(\langle \sy g_e, x_{p_e}, x_{q_e} \rangle)$, and the five other
+items of $P$ for $e$ to the five other items of $Q$ for $e$, in any of $5!$
+ways. So $N = (5!)^{\lvert E \rvert} \, \chi_3(G)$, and $N \ne 0$ exactly
+when $G$ is 3-colourable. The lists have size polynomial in $\lvert V \rvert
++ \lvert E \rvert$.
+\end{proof}
+
+The hardness has two sources. With ground arguments both questions are easy,
+by~(1). With separated variables each link is solved on its own, and only the
+count is hard, as for perfect matchings, whose existence is easy and whose
+number is a permanent. With shared variables the links are solved together,
+and already their existence is hard. In every case the coefficient is a
+finite sum, and it is computable.
