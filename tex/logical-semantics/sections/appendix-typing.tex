@@ -18,65 +18,21 @@ own notions.
 
 \subsection{Reading the definitions}\label{app:reading}
 
-\paragraph{Words.}
-Eng and Seiller's words translate as follows.
-\begin{center}
-\small
-\begin{tabular}{@{}ll@{\hspace{2em}}ll@{}}
-\toprule
-Eng and Seiller & this paper & Eng and Seiller & this paper \\
-\midrule
-ray & item & duality & complementarity \\
-uncoloured ray & plain term & diagram & interaction \\
-coloured ray & literal & correctness & solvability \\
-colour & signed symbol & actualisation & residual \\
-star & clause & saturation & structural maximality \\
-constellation & programme & selection of colours & set of symbols \\
-\bottomrule
-\end{tabular}
-\end{center}
-A colour $\pm f$ is ``a polarity juxtaposed to a symbol''
-\cite[Def.~2.1]{EngSeiller2022}, and $f$ is its symbol. Their terms are
-first-order terms over function symbols with arities. We encode a term
-$f(t_1, \dots, t_n)$ as $(f, (t_1, (t_2, \dots (t_n, \nil))))$, with the
-$t_i$ encoded in turn and the variables kept, and as $(f, \nil)$ when $n =
-0$. A coloured ray $\pm f(t_1, \dots, t_n)$ becomes the literal $f^\pm$ of
-the encoded list $(t_1, (t_2, \dots (t_n, \nil)))$. The encoding is
-injective and commutes with substitutions. Robinson's algorithm decomposes
-the encoding of an equation $f(\vec t) \eqd g(\vec u)$ into $f \eqd g$ and
-the encodings of the equations $t_i \eqd u_i$, and it fails on it exactly
-when $f \ne g$ or the two lists of arguments have different lengths. So a
-set of equations is solvable exactly when its encoding is. We write an
-encoded term as Eng and Seiller write the term.
-
-\paragraph{Scope.}
-Eng and Seiller define rays with colours anywhere inside terms, but
-announce that ``only rays with colours as prefix will be used''
-\cite[p.~9]{EngSeiller2022}; in our calculus, signs occur only at the head
-of a literal. We read a selection of colours as a set of symbols, which
-contains both colours of each of its symbols, as in their Example~2.13:
-``We have $+c(X) \bowtie_{\{c\}} -c(0)$'' \cite[p.~11]{EngSeiller2022}. And
-we read a diagram as linking each occurrence of a ray at most once, as Eng's
-thesis \cite[\S49.16, p.~236]{Eng2023} and their earlier paper
-\cite[Def.~18]{EngSeiller2020} define diagrams: the links of our
-interactions are disjoint.
-
-\paragraph{Saturation and execution.}
-Eng and Seiller order diagrams by extension and call the maximal ones
-saturated \cite[Def.~2.19, p.~13]{EngSeiller2022}, and the execution of a
-constellation keeps the actualisations of its correct saturated diagrams
-\cite[Def.~2.27, p.~17]{EngSeiller2022}. Diagrams are connected, and their
-links join dual rays, that is, complementary literals; an extension adds
-instances and links. Among such interactions, being maximal under extension
-is linking every occurrence of an obligation under structural maximality
-(Subsection~\ref{sec:wires}). Indeed, an unlinked occurrence of an
-obligation can be linked to an occurrence of its partner in a new instance.
-Conversely, an extension that adds a link between two occurrences of the
-interaction, or a new instance, which must be linked to the interaction,
-links an occurrence that was unlinked to a complementary literal, so this
-occurrence is an obligation. So we read the execution of a constellation
-on all colours through the classes of its programme under structural
-maximality on all symbols, each with its residual.
+\paragraph{Words, scope and saturation.}
+We read Eng and Seiller's definitions through the appendix
+\emph{Correspondence with ES2022's definitions} of \compI: its dictionary
+of their words, its encoding of their terms, and its three readings of
+scope, under which colours occur only at the head of a ray, a selection of
+colours is a set of symbols, and the links of a diagram are disjoint.
+Three of our words differ from that dictionary: its terms, plain residuals
+and plain programmes are our plain terms, residuals and programmes. We
+write an encoded term as Eng and Seiller write the term. By the fact
+\emph{Structural maximality is maximality} of \compI, their saturated
+diagrams are the interactions that link every occurrence of an obligation
+under structural maximality (Subsection~\ref{sec:wires}); so we read the
+execution of a constellation on all colours through the classes of its
+programme under structural maximality on all symbols, each with its
+residual.
 
 \paragraph{Orthogonality and behaviours.}
 Eng and Seiller's Section~6.1 uses $\perp^{\mathrm{fin}}$ ``exclusively''
@@ -199,6 +155,72 @@ C_1, \ldots, C_n\rb := \lb C_1\rb \parr \cdots \parr \lb C_n\rb$
 X_i^\perp\rb = \Omega(X_i, i, X) \parr \Omega(X_i^\perp, i, X)^\perp$ (their
 Remark~6.3). These brackets are not the measurement of
 Section~\ref{sec:tests}, which does not appear in this appendix.
+
+\paragraph{Addresses and interfaces.}
+With variables, unification computes maps between types.
+
+\begin{example}[Constructors and addresses]\label{ex:constructors}
+Take interfaces $\{\sy a\}$, $\{\sy b\}$ and $\{\sy c\}$ with the sign $+$,
+and recall that $\sy f(t) := (\sy f, t)$. Let
+\begin{leftdisplay}
+&M := [\, \sy a^-(y),\ \sy b^+(\sy f(y)) \,] \colon \{\sy a\} \to
+  \{\sy b\},\\
+&N := [\, \sy b^-(\sy f(y)),\ \sy c^+(y) \,] \colon \{\sy b\} \to
+  \{\sy c\}.
+\end{leftdisplay}
+For a closed term $t$, $M \circ [\sy a^+(t)] = [\sy b^+(\sy f(t))]$ and
+$[\sy b^-(\sy f(t))] \circ M = [\sy a^-(t)]$. For the focus $\mathcal{F}_1$, let $B_t$ be the type
+whose points are those that meet the test $[\sy a^-(t)]$ once, $\{[\sy
+a^-(t)]\}^\circ$. By associativity, $M$ is a map from $B_t$ to the type
+$B_{\sy f(t)}$ on $\{\sy b\}$, and $N$ is a map from $B_{\sy f(t)}$ to
+$B_t$, on $\{\sy c\}$. Moreover $N \circ M$ is the wire from
+$\sy a$ to $\sy c$, an identity, while $M \circ N = [\sy b^-(\sy f(y)), \sy
+b'^+(\sy f(y))]$ is not: $B_t$ is a retract of $B_{\sy f(t)}$.
+
+In the same way, let
+\begin{leftdisplay}
+&M' := [\, \sy a^-(y),\ \sy c^+(\sy l(y)) \,] + [\, \sy b^-(y),\ \sy c^+(\sy
+  r(y)) \,] \colon \{\sy a, \sy b\} \to \{\sy c\},\\
+&N' := [\, \sy c^-(\sy l(y)),\ \sy a'^+(y) \,] + [\, \sy c^-(\sy r(y)),\
+  \sy b'^+(y) \,] \colon \{\sy c\} \to \{\sy a', \sy b'\}.
+\end{leftdisplay}
+Then $N' \circ M' = \mathrm{id}_{\{\sy a, \sy b\}}$, while
+\[
+  M' \circ N' = [\sy c^-(\sy l(y)), \sy c'^+(\sy l(y))] + [\sy c^-(\sy
+  r(y)), \sy c'^+(\sy r(y))]
+\]
+is not the identity: the interface $\{\sy a, \sy b\}$ is a retract of
+$\{\sy c\}$. These are Girard's partial isometries $p(x) \mapsto p(xg)$
+and $p(x) \mapsto p(xd)$ \cite[\S5.9]{Girard1995GoI3}, and $M' \circ N'$ is
+the projection that, for their binary forms, Girard observes is not $1$,
+``because there are terms that unify neither with $xg$ nor with $xd$''
+\cite[\S5.8]{Girard1995GoI3}.
+\end{example}
+% status: computed, check C10 of Appendix B
+
+\begin{lemma}[Inverse images]\label{lem:inverse-image}
+Let $r \colon S \to R$ be a morphism and $A = (R, U, X)$ a type, and let $V
+:= \{v : r \circ v \in U\}$. Then $V = (X \circ r)^\circ$, so $r^* A := (S,
+V, V^\circ)$ is a type and $r$ is a map $r^* A \to A$; and if $U =
+T^\circ$ for a set $T$ of tests, then $V = (T \circ r)^\circ$. If $r \circ
+i = \mathrm{id}_R$ for a morphism $i \colon R \to S$, then $i$ is a map $A
+\to r^* A$, and $A$ is a retract of $r^* A$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By associativity, $(x \circ r) \circ v = x \circ (r \circ v)$, so $v \in (X
+\circ r)^\circ$ exactly when $r \circ v \in X^\circ = U$; the same holds
+with $T$ in place of $X$. If $r \circ i = \mathrm{id}_R$, then $r \circ (i
+\circ u) = u \in U$ for $u \in U$, so $i \circ U \subseteq V$.
+\end{proof}
+
+With $r = N'$ and $i = M'$, every type on $\{\sy a, \sy b\}$ is a retract of
+a type on the single symbol $\sy c$, and if it is cut out by finitely many
+tests, so is its inverse image. Eng and Seiller interpret the subformulas
+of a formula at the addresses $\sy l \cdot t$ and $\sy r \cdot t$ of one
+symbol \cite[Def.~6.2]{EngSeiller2022}; the lemma relates such addresses to
+interfaces of several symbols.
 
 \paragraph{The statements.}
 A constellation is \emph{proof-like} for a sequent $\vdash \Gamma$ ``if it

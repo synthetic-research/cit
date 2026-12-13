@@ -58,31 +58,9 @@ variables.
   $\theta'(t) = \rho(\theta(t))$ for every term $t$.
 \end{enumerate}
 \end{fact}
-% status: Lean Contraction.exists_tidy_principal (1),
-% Contraction.tidy_unique (2), at main 5614c167
+% status: cited, [II] Tidy unifiers
 
-\begin{proof}
-(1) Robinson's unification algorithm computes a principal unifier of $E$
-\cite{Robinson1965}. Each of its steps binds a variable of the current
-equations to a term of them, and these contain only variables in $V$, so
-the unifier it computes is tidy.
-
-(2) As both are principal, $\theta' = \sigma \circ \theta$ and $\theta =
-\sigma' \circ \theta'$ for some substitutions $\sigma$ and $\sigma'$, so
-$\theta = \sigma' \circ \sigma \circ \theta$. Let $Y \subseteq V$ be the set
-of variables of the terms $\theta(x)$ with $x \in V$. A substitution that
-fixes a term fixes each of its variables, so $\sigma' \circ \sigma$ fixes
-every $y \in Y$. Hence $\sigma(y)$ is a variable, because a substitution
-maps a term that is not a variable to a term that is not a variable; and
-$\sigma$ is injective on $Y$. If $y$ occurs in $\theta(x)$ with $x \in V$,
-then $\sigma(y)$ occurs in $\theta'(x)$, so $\sigma(y) \in V$. If $x \notin
-V$, then $\sigma(x) = \sigma(\theta(x)) = \theta'(x) = x$. As $V$ is
-finite, the injection of $Y$ into $V$ that $\sigma$ defines extends to a
-bijection of $V$. Let $\rho$ be this bijection on $V$ and the identity
-outside $V$. The variables of a term $\theta(t)$ lie in $Y$ or outside $V$,
-where $\rho$ and $\sigma$ agree, so $\rho(\theta(t)) = \sigma(\theta(t)) =
-\theta'(t)$.
-\end{proof}
+This is the fact \emph{Tidy unifiers} of \compII, which proves it.
 
 \begin{definition}[Configurations]\label{def:configuration}
 Two lists are \emph{variants} when one is obtained from the other by a
@@ -234,7 +212,7 @@ it fixes every instance. So the automorphisms are determined by the image
 of one instance, which is an instance of the same index.
 \end{proof}
 
-We use four results of \compII, by name.
+We also use four results of \compII, by name.
 \begin{itemize}
 \item \emph{The correspondence.} For every programme $P$ and every set of
   symbols $A$, $\mu(P_A) = \mu(P)_A$.

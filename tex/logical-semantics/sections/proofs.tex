@@ -94,7 +94,7 @@ uniform point exactly when the linking is a mix net.
 % status: by hand, proof in the paper
 
 For every focus contained in $\mathcal{F}_1$, the theorem fails even for
-linkings: by Proposition~\ref{prop:tight-proofs}(2) below, the series of
+linkings: by Proposition~\ref{prop:tight-proofs}(3) below, the series of
 every linking of $D^\perp \parr D$ is a uniform point, for a formula $D$
 given there. This includes the linkings that pair the leaves $X$ and
 $X^\perp$ of $D$, which lie in one block of every switching.
@@ -328,76 +328,33 @@ formula is one.
 
 \begin{proposition}[Types do not characterise the
 proofs]\label{prop:tight-proofs}
-With the types of Theorem~\ref{thm:types}, a uniform point need not be the
-series of a proof net.
-\begin{enumerate}
-\item For $\mathcal{F}_{\mathrm{fin}}$ and $\mathcal{F}_{\mathrm{GoI}}$, the
-  wire of $X^\perp \parr X$ plus the clause $[\,]$ is a uniform point.
-\item For every focus contained in $\mathcal{F}_1$, such as
-  $\mathcal{F}_1$ and $\{[\,]\}$, every series on the interface of
-  $D^\perp \parr D$ is a uniform point, where $D := (X \otimes X^\perp)
-  \otimes (Y \otimes Y^\perp)$.
-\end{enumerate}
-\end{proposition}
-% status: by hand, proof in the paper
-
-\begin{proof}
-The points of $A^\perp \parr A$ are the maps $A \to A$. (1) Let $A$ be a
-type on $R$. For a point $u$ and a test $x$ of $A$, the clause $[\,]$ has
-nothing to link, so $x \circ (\mathrm{id}_R + [\,]) \circ u = x \circ u +
-[\,]$, which lies in the focus because $x \circ u$ does. So $\mathrm{id}_R +
-[\,]$ is a map $A \to A$.
-
-(2) Let $\mathcal{F} \subseteq \mathcal{F}_1$ be the focus, and $s(S) :=
-\aug(\mathrm{lf}(S))$ for a series $S$. Execution
-keeps these clauses, so $s(g \circ f) \ge s(f) + s(g)$. Let $A$ be a type
-with a point $u$ and a test $x$, and $f$ a map $A \to A$. Then $1 =
-\aug(x \circ f^n \circ u) \ge n \, s(f)$ for every $n$, so $s(f) = 0$. Now
-the tests of $A \otimes A^\perp$ are the maps $A \to A$, up to relabelling.
-Such a test $f$ meets a scalar $c \in \mathcal{F}$, which has no literals,
-in $c$ and in its own clauses without literals, since no two of its clauses
-can be linked; this is $c$, since $s(f) = 0$. So every scalar of
-$\mathcal{F}$ is a point of $A \otimes A^\perp$.
-
-Let $A$ and $B$ interpret $X$ and $Y$. If both have a point and a test, then
-$\mathcal{F}$ is not empty, and for $c \in \mathcal{F}$, $c + c$ is a point
-of $D$, which every test meets in a scalar of augmentation at least $2$; so
-$D$ has no test. Otherwise $A \otimes A^\perp$, say,
-has a factor without points. So every series on its dual interface is a
-test, and no series meets both the tests $0$ and $[\,]$ in scalars of
-augmentation $1$; so $A \otimes A^\perp$ has no point, and neither has $D$,
-for the same reason. In both cases every series on the interface is a map
-$D \to D$.
-\end{proof}
-
-Proposition~\ref{prop:tight-proofs} extends to many other foci; parts~(1)
-and~(3) below extend its two parts.
-
-\begin{proposition}[Other foci]\label{prop:other-foci}
 Let $\mathcal{F}$ be a focus. With the types of Theorem~\ref{thm:types}, a
 uniform point need not be the series of a proof net in each of the
 following cases.
 \begin{enumerate}
-\item Some scalar $c \ne 0$ has $c + \mathcal{F} \subseteq \mathcal{F}$.
-  Then $S + c$ is a uniform point of a formula whenever $S$ is one; for
-  instance, the wire of $X^\perp \parr X$ plus $c$.
+\item $\mathcal{F}$ is $\mathcal{F}_{\mathrm{fin}}$ or
+  $\mathcal{F}_{\mathrm{GoI}}$, with $c := [\,]$, or, in general, some
+  scalar $c \ne 0$ has $c + \mathcal{F} \subseteq \mathcal{F}$. Then $S +
+  c$ is a uniform point of a formula whenever $S$ is one; for instance, the
+  wire of $X^\perp \parr X$ plus $c$.
 \item $\mathcal{F}$ is closed under lowering coefficients: $s' \in
   \mathcal{F}$ whenever $s \in \mathcal{F}$ and $s'(C) \le s(C)$ for every
   configuration $C$, as for $\mathcal{F}_{\mathrm{fin}}$ and $\{0\}$. Then
   $0$ is a uniform point of every formula that has one, for instance of
   $X^\perp \parr X$.
-\item $\mathcal{F}$ has a scalar other than $0$, and $M_C := \sup_{s \in
-  \mathcal{F}} s(C)$ is finite for each configuration $C$ without literals.
-  Then every series on the interface of $D^\perp \parr D$ is a uniform
-  point, with $D$ as in Proposition~\ref{prop:tight-proofs}(2).
+\item $\mathcal{F}$ is $\mathcal{F}_1$ or $\{[\,]\}$, or, in general,
+  $\mathcal{F}$ is empty, or has a scalar other than $0$, and $M_C :=
+  \sup_{s \in \mathcal{F}} s(C)$ is finite for each configuration $C$
+  without literals. Then every series on the interface of $D^\perp \parr D$
+  is a uniform point, where $D := (X \otimes X^\perp) \otimes (Y \otimes
+  Y^\perp)$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
 
 \begin{proof}
-Two facts from the proof of Proposition~\ref{prop:tight-proofs} serve
-throughout. Execution keeps the clauses without literals, with their weights,
-so the coefficient of such a clause $C$ in $g \circ f$ is at least $f(C) +
+Two facts serve throughout. Execution keeps the clauses without literals,
+with their weights, so the coefficient of such a clause $C$ in $g \circ f$ is at least $f(C) +
 g(C)$. And a series that lies on an interface has one sign on each
 symbol, so none of its literals can be linked: a test $x$ meets a scalar $c$
 in $c + \mathrm{lf}(x)$.
@@ -416,8 +373,11 @@ first fact, and $x \circ u \in \mathcal{F}$; so $x \circ 0 \in \mathcal{F}$.
 Hence $0 \in X^\circ = U$: $0$ is a point of every type that has one. And
 $0$ is not the wire.
 
-(3) We follow the proof of Proposition~\ref{prop:tight-proofs}(2), which
-uses $\mathcal{F} \subseteq \mathcal{F}_1$ in three places. First, let $A$
+(3) If $\mathcal{F}$ is empty, no type has both a point and a test; so,
+if $A$ and $B$ interpret $X$ and $Y$, then $A \otimes A^\perp$ and $D$
+have no points, and every series on the interface of $D^\perp \parr D$ is
+a map $D \to D$. Otherwise $\mathcal{F}$ has a scalar other than $0$, and
+the proof has three steps. First, let $A$
 be a type with a point $u$ and a test $x$, and $f$ a map $A \to A$. For a
 configuration $C$ without literals, the coefficient of $C$ in $x \circ f^n
 \circ u$ is at least $n f(C)$, by the first fact, and at most $M_C$, since
@@ -454,7 +414,7 @@ $s(C)$ for $C$ in a finite set $K$.
 \begin{proof}
 In the second case, since $K$ is finite, one of the configurations
 $[\nil]$, $[\nil, \nil]$, \dots, which have no literals, is not in $K$;
-adding it keeps the focus, and Proposition~\ref{prop:other-foci}(1) applies.
+adding it keeps the focus, and Proposition~\ref{prop:tight-proofs}(1) applies.
 In the first case, let $\mathcal{F}$ be the focus, and recall that $\aug(s
 + s') = \aug(s) + \aug(s')$, and that $\aug(s) = 0$ only for $s = 0$. If $J
 \subseteq \{0\}$, then $\mathcal{F} \subseteq \{0\}$, and part~(2) applies.
@@ -513,8 +473,7 @@ foci differ.
   instance of it, and twice the series of a proof net.
 \end{enumerate}
 The wire plus $[\,]$ is a uniform point for all three foci, by
-Proposition~\ref{prop:tight-proofs}(1) and, for
-$\mathcal{F}_{\mathrm{set}}$, Proposition~\ref{prop:other-foci}(1).
+Proposition~\ref{prop:tight-proofs}(1).
 \end{remark}
 
 \subsection{Slack types}\label{sec:slack-proofs}
@@ -742,7 +701,7 @@ says it is, and nothing is generated by tests. So they are not the
 behaviours of Girard and of Eng and Seiller, which are closed under
 biorthogonality. The focus hardly matters: it may contain every scalar,
 which gives the double glueing of Hyland and Tan \cite{Tan1997}. For types,
-Proposition~\ref{prop:other-foci} and Corollary~\ref{cor:intervals} rule out every focus kept by adding a scalar
+Proposition~\ref{prop:tight-proofs} and Corollary~\ref{cor:intervals} rule out every focus kept by adding a scalar
 $c \ne 0$, every focus closed under lowering coefficients, and every focus
 on which each coefficient $s(C)$ is bounded. Whether some other focus
 characterises the proofs is open. The set of the scalars whose augmentation
@@ -1053,7 +1012,7 @@ closed sides whose tests are all the tests orthogonal to their points, with
 the same connectives (Proposition~\ref{prop:types-closed}). So, for every
 focus contained in $\mathcal{F}_1$, such as $\{[\,]\}$, interpretations of
 the atoms by types alone do not characterise the proofs: by
-Proposition~\ref{prop:tight-proofs}(2), every series on the interface of
+Proposition~\ref{prop:tight-proofs}(3), every series on the interface of
 $D^\perp \parr D$, among them $0$, which is not the series of a proof net,
 is a point of $D^\perp \parr D$ in all of them. The interpretations of
 Remark~\ref{rem:slack-closed} are not by types
@@ -1094,7 +1053,7 @@ where each closure acts.
 \item \emph{Types} close both sides and the points of tensor products. An
   interpretation by types is fixed by the points of the atoms, since the
   tests are their polar. In the proof of
-  Proposition~\ref{prop:tight-proofs}(2), the closed set of the points of
+  Proposition~\ref{prop:tight-proofs}(3), the closed set of the points of
   $A \otimes A^\perp$ contains every scalar of the focus, and then $D$ has
   no test, or no point, in every interpretation. For
   $\mathcal{F}_{\mathrm{fin}}$, $\mathcal{F}_{\mathrm{GoI}}$ and

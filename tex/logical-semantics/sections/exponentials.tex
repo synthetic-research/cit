@@ -723,11 +723,6 @@ and
   \to (Q, 0, \gamma)$ has $c \circ g = f$. Every object $A$ has such a
   morphism $f$, so no commutative comonoid of $\mathbf{C}$ whose counit is
   $0$ is cofree.
-\item For no object $A$ of $\mathrm{Kar}(\Prog)$ is $(!A, \mathrm{weak}_A,
-  \mathrm{dup}_A)$, with $\mathrm{der}_A$, cofree on $A$. For a symbol $\sy
-  z$ with the sign $+$, the wire $[\sy y^-(x), \sy z^+(x)] \colon \{\sy y\}
-  \to \{\sy z\}$ is $\mathrm{der}_{\{\sy z\}} \circ g$ for no morphism of
-  comonoids $g$ into $!\{\sy z\}$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
@@ -769,10 +764,6 @@ e \circ 0 \colon \{\sy y\} \to A$ is a morphism of $\mathbf{C}$, since $e
 literal on $\sy y$. Hence the comonoid $(\{\sy y\}, \mathrm{drop},
 \mathrm{copy})$ and $f$ have no morphism of comonoids as cofreeness
 requires.
-
-(3) By Theorem~\ref{thm:exponential}(2), $\mathrm{weak}_A = 0$; apply~(2)
-with $c = \mathrm{der}_A$. The wire has one clause, which has a literal
-on $\sy z$.
 \end{proof}
 
 \begin{proposition}[Cofree relative to the cartesian comonoids]\label{prop:relative-cofree}
@@ -980,6 +971,10 @@ by Lemma~\ref{lem:at-one}(3) and~(2), $\omega \circ g' = w \, [\sy y^-(x)]
 \circ g' = c \circ g = f$, a contradiction.
 \end{proof}
 
+The exponential of Theorem~\ref{thm:exponential} is therefore not cofree:
+for no object $A$ of $\mathrm{Kar}(\Prog)$ is $(!A, \mathrm{weak}_A,
+\mathrm{dup}_A)$, with $\mathrm{der}_A$, cofree on $A$.
+
 The proof uses the weight $\infty$: composing with $k$ multiplies by
 $\infty$ the weight of every clause with a literal on $\sy y$, and
 $\mathbb{Y}_\infty$ lies on an object of $\mathrm{Kar}(\Prog)$ that is not
@@ -1002,15 +997,6 @@ On the codes of shape $n$, $p_Y$ averages over the permutations of the
 slots of each block: it has the form of the symmetriser
 $\textstyle\frac{1}{|G_n|} \sum_{\beta \in G_n} \beta$, which projects
 tensor powers onto symmetric tensors in a bosonic Fock space, and $!Y = (B,
-p_Y)$ collects its images over all shapes. The weights $1 / |G_n|$ make
-$p_Y$ idempotent; with the weight $1$, $p_Y \circ p_Y$ would have the
-weight $|G_n|$ on each clause of shape $n$. Codes contain variables:
-nothing is grounded. When $Y \ne \emptyset$, $d_Y$ and $p_Y$ have
-infinitely many clauses, so the construction uses the infinite supports of
-Definition~\ref{def:at-one}. It is not Girard's exponential, which makes
-copies of a clause by addresses, replacing each literal $f^s(t)$ by $f^s(t
-\cdot y)$ for a fresh variable $y$ \cite[\S1.1]{Girard2016TS2}. How the two
-relate is open, and so are the additives: by
-Proposition~\ref{prop:no-products}, splitting idempotents gives no products.
+p_Y)$ collects its images over all shapes.
 \end{remark}
 

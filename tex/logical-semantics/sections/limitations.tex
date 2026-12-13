@@ -61,7 +61,7 @@ is not the series of a proof net, whose clause is the wire $[\sy a_1^-(y),
 \sy a_2^+(y)]$.
 
 \paragraph{Proofs by hand.}
-Fact~\ref{fact:tidy} and Lemma~\ref{lem:free-action} are also proved in
+Lemma~\ref{lem:free-action} is also proved in
 Lean. The other results are proved by hand only, and the computed checks of
 Appendix~\ref{app:checks} test some of them on examples.
 
@@ -95,6 +95,11 @@ be neither $0$ nor $\infty$. The measurement of Section~\ref{sec:tests}
 plays this part for execution. On ground configurations of two literals,
 which encode the edges of graphs, the focus $\mathcal{F}_{\mathrm{GoI}}$
 gives their orthogonality (Section~\ref{sec:orthogonality}).
+Lemma~\ref{lem:trees-cycles}, which sums the terms of the measurement over
+the classes of cycle rank $0$ and $1$, is a multitype form of formulas
+(3.3) and (3.4) of Janson, Knuth, {\L}uczak and Pittel, which give the
+generating functions of the trees and of the components with one cycle of
+labelled multigraphs \cite[\S3]{JansonKnuthLuczakPittel1993}.
 
 \paragraph{Categories and orthogonality.}
 Joyal, Street and Verity's construction $\mathrm{Int}$ turns a traced
@@ -148,7 +153,7 @@ with full completeness theorems obtained by double glueing.
 \paragraph{Logic.}
 \begin{itemize}
 \item \emph{Other foci.} Types do not characterise the proofs for the foci
-  of Propositions~\ref{prop:tight-proofs} and~\ref{prop:other-foci} and
+  of Proposition~\ref{prop:tight-proofs} and
   Corollary~\ref{cor:intervals}, while slack types do for every focus that
   contains $[\,]$ (Theorem~\ref{thm:slack-proofs}). Is there a focus for
   which types characterise the proofs of unit-free multiplicative linear
@@ -164,7 +169,7 @@ with full completeness theorems obtained by double glueing.
   (Corollary~\ref{cor:exact-focus}(2)). The question is open for the types
   that the connectives build from interpretations of the atoms, which at
   $\{[\,]\}$ need not single out the proofs
-  (Proposition~\ref{prop:tight-proofs}(2)).
+  (Proposition~\ref{prop:tight-proofs}(3)).
 \item \emph{Deciding (H).} The tests are decidable under (H)
   (Corollary~\ref{cor:decide}) and not in general
   (Proposition~\ref{prop:undecidable}). Is (H) decidable? A programme that

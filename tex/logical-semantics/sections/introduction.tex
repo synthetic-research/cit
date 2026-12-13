@@ -127,7 +127,7 @@ points that are not the series of proof nets: the wire of $X^\perp \parr
 X$ plus the clause $[\,]$, for finiteness and for the geometry of
 interaction; every series on the interface of some formula, for every
 focus contained in uniqueness; and such points for three classes of foci
-(Propositions~\ref{prop:tight-proofs} and~\ref{prop:other-foci}). For
+(Proposition~\ref{prop:tight-proofs}). For
 uniqueness, finitely many tests still single out proofs: at most $3n + 9$
 tests and the switching tests single out the series of the proof nets of a
 sequent with $n$ atoms and $n$ duals among the series on its interface
@@ -206,8 +206,9 @@ Seiller's typing statements.
 \subsection{Status and plan}
 
 Every theorem, proposition, lemma and corollary is proved in the paper,
-from the definitions of Subsection~\ref{sec:calculus} and four results of
-\compII, which that subsection states. The proofs also use Robinson's
+from the definitions of Subsection~\ref{sec:calculus} and five results of
+\compII, which that subsection states, among them its fact \emph{Tidy
+unifiers}. The proofs also use Robinson's
 unification algorithm \cite{Robinson1965}, Hyland and Schalk's
 constructions \cite{HylandSchalk2003}, Danos and Regnier's theorem
 \cite{DanosRegnier1989}, Fleury and Retor\'e's theorem
@@ -215,11 +216,12 @@ constructions \cite{HylandSchalk2003}, Danos and Regnier's theorem
 lemma of Benton \cite{Benton1994}, Tarski's decision method
 \cite{Tarski1951}, the Hermite--Lindemann theorem \cite{Lindemann1882} and
 Turing's undecidability theorem \cite{Turing1937}.
-Fact~\ref{fact:tidy} and Lemma~\ref{lem:free-action} are also proved in
+Lemma~\ref{lem:free-action} is also proved in
 Lean. A reference implementation in Python checks
 Theorem~\ref{thm:prog}, Propositions~\ref{prop:trace}
-and~\ref{prop:partitions} and Example~\ref{ex:constructors} on examples
-and random inputs (Appendix~\ref{app:checks}).
+and~\ref{prop:partitions} and Example~\ref{ex:constructors} of
+Appendix~\ref{app:typing} on examples and random inputs
+(Appendix~\ref{app:checks}).
 
 Section~\ref{sec:interfaces} restates the calculus and builds $\Prog$.
 Section~\ref{sec:tests} studies the tests and the measurement, and
