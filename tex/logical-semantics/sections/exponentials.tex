@@ -11,8 +11,9 @@ literal in each clause form a cartesian category, whose inclusion in
 $\Prog$ has no right adjoint. Once idempotents are split, the inclusion has
 one: a series packs the output literals of each clause into one literal,
 and an idempotent symmetrises them. The resulting linear exponential comonad
-lifts to the types, for every focus. Its comonoids are not cofree, but they
-are cofree relative to the comonoids that come from the cartesian category.
+lifts to the types, for every focus. After splitting, no object has a
+cofree commutative comonoid, but the comonoids of the comonad are cofree
+relative to those that come from the cartesian category.
 
 \begin{definition}[Split idempotents]\label{def:karoubi}
 The \emph{Karoubi envelope} $\mathrm{Kar}(\mathbf{C})$ of a category
@@ -650,8 +651,9 @@ proof above uses. We proved the theorem directly rather than check their
 proof under this reading.
 
 \paragraph{Cofreeness.}
-The comonoids $(!A, \mathrm{weak}_A, \mathrm{dup}_A)$ are not cofree, but
-they are cofree relative to the comonoids of $\mathrm{Kar}(\mathcal{K})$.
+No object of $\mathrm{Kar}(\Prog)$ has a cofree commutative comonoid, but
+the comonoids $(!A, \mathrm{weak}_A, \mathrm{dup}_A)$ are cofree relative
+to the comonoids of $\mathrm{Kar}(\mathcal{K})$.
 In a symmetric monoidal category, a \emph{morphism of comonoids} $g \colon
 (Q, \omega, \gamma) \to (Q', \omega', \gamma')$ is a morphism $g \colon Q
 \to Q'$ with
@@ -874,9 +876,126 @@ symmetric monoidal closed, since it is compact closed
 
 The comonoids of $\mathbf{M}$ have the counit $0$, and by
 Proposition~\ref{prop:not-cofree} no comonoid with this counit is cofree.
-Whether $\mathrm{Kar}(\Prog)$ is a Lafont category, that is, whether its
-objects have cofree commutative comonoids, is open; the counit of such a
-comonoid would not be $0$.
+In fact no commutative comonoid is cofree. For a series $S$, let $\infty
+\cdot S$ be $S$ with every weight multiplied by $\infty$: it has the
+clauses of $S$, each of weight $\infty$.
+
+\begin{proposition}[No cofree comonoids]\label{prop:no-cofree}
+Let $\sy y$, $\mathrm{drop}$ and $\mathrm{copy}$ be as in
+Proposition~\ref{prop:not-cofree}, $\mathbb{Y} := (\{\sy y\},
+\mathrm{drop}, \mathrm{copy})$, and $k := \infty \cdot
+\mathrm{id}_{\{\sy y\}}$.
+\begin{enumerate}
+\item $k \circ k = k$, and $\mathbb{Y}_\infty := ((\{\sy y\}, k), \infty
+  \cdot \mathrm{drop}, \infty \cdot \mathrm{copy})$ is a commutative
+  comonoid of $\mathrm{Kar}(\Prog)$, with a morphism of comonoids $k \colon
+  \mathbb{Y}_\infty \to \mathbb{Y}$.
+\item For every object $A$ of $\mathrm{Kar}(\Prog)$, no commutative
+  comonoid with a morphism to $A$ is cofree on $A$: the universal property
+  already fails for the three comonoids $((I, 0), 0, 0)$, $\mathbb{Y}$ and
+  $\mathbb{Y}_\infty$. So $\mathrm{Kar}(\Prog)$ is not a Lafont category.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The accepted interactions of an execution and their automorphisms do
+not depend on the weights of the clauses, which enter the weight of each
+class through a product. With the weight $1$ in place of $\infty$, each
+composite below is a composite with wires, which relabel (proof of
+Theorem~\ref{thm:prog}), or one of the composites of the proof of
+Proposition~\ref{prop:not-cofree}(1), and has one class, of weight $1$.
+With the weights $\infty$, that class has an instance of $k$, of $\infty
+\cdot \mathrm{drop}$ or of $\infty \cdot \mathrm{copy}$, and $1 \cdot
+\infty = \infty \cdot \infty = \infty$; so the composite is the one with
+the weight $1$, multiplied by $\infty$. This gives
+\begin{leftdisplay}
+&k \circ k = k, \qquad \mathrm{drop} \circ k = (\infty \cdot
+  \mathrm{drop}) \circ k = \infty \cdot \mathrm{drop},\\
+&\mathrm{copy} \circ k = (\infty \cdot \mathrm{copy}) \circ k = (k
+  \otimes k) \circ (\infty \cdot \mathrm{copy}) = \infty \cdot
+  \mathrm{copy};
+\end{leftdisplay}
+the counit laws of $\mathbb{Y}_\infty$, in which the identity of $(\{\sy
+y\}, k)$ is $k$, give $\infty \cdot \mathrm{id}_{\{\sy y\}} = k$; both
+sides of its coassociativity give $\infty \cdot [\sy y^-(x), \sy y_1^+(x),
+\sy y_2^+(x), \sy y_3^+(x)]$; and its symmetry, a relabelling composed with
+$k \otimes k$, keeps $\infty \cdot \mathrm{copy}$. So $(\{\sy y\}, k)$ is
+an object, $\infty \cdot \mathrm{drop}$, $\infty \cdot \mathrm{copy}$ and
+$k \colon (\{\sy y\}, k) \to \{\sy y\}$ are morphisms of
+$\mathrm{Kar}(\Prog)$, $\mathbb{Y}_\infty$ is a commutative comonoid, and
+the display makes $k$ a morphism of comonoids.
+
+(2) Let $A = (W_A, e_A)$ be an object, and suppose that a commutative
+comonoid $(Q, \omega, \gamma)$, with $Q = (W, e)$, and a morphism $c \colon
+Q \to A$ have the universal property for these three comonoids.
+
+\emph{A morphism of comonoids $u$ from $((I, 0), 0, 0)$ to $(Q, \omega,
+\gamma)$ has no clause without literals.} Indeed $\omega \circ u = 0$, the
+counit of $((I, 0), 0, 0)$. Such a clause $E$ of $u$ has no literal on
+$W$, and Lemma~\ref{lem:surviving}(1) gives $u(E) \le (\omega \circ u)(E) =
+0$.
+
+\emph{Two morphisms with the same composite with $k$.} The object $A$ has
+the point $a := e_A \circ 0$, since $e_A \circ e_A = e_A$. Composites over
+$I$ are sums (Lemma~\ref{lem:at-one}(2)), so
+\[
+  f := a \circ \mathrm{drop} = \mathrm{drop} + a, \qquad f' := a \circ
+  (\infty \cdot \mathrm{drop}) = \infty \cdot \mathrm{drop} + a
+\]
+are morphisms $\{\sy y\} \to A$. They differ at $[\sy y^-(x)]$, where $a$,
+a series on $W_A$, vanishes: $f$ has the weight $1$ there and $f'$ the
+weight $\infty$. By~(1), $f \circ k = a \circ (\mathrm{drop} \circ k) =
+f'$ and $f' \circ k = a \circ ((\infty \cdot \mathrm{drop}) \circ k) = f'$.
+
+\emph{Their lifts.} Let $u_a$ be the morphism of comonoids from $((I, 0),
+0, 0)$ with $c \circ u_a = a$. The counit $\mathrm{drop}$ is a morphism of
+comonoids from $\mathbb{Y}$ to $((I, 0), 0, 0)$, as the counit of every
+comonoid is, so $g := u_a \circ \mathrm{drop} = \mathrm{drop} + u_a$ is a
+morphism of comonoids from $\mathbb{Y}$ with $c \circ g = f$. Let $g'$ be
+the morphism of comonoids from $\mathbb{Y}$ with $c \circ g' = f'$. By~(1),
+$g \circ k$ and $g' \circ k$ are morphisms of comonoids from
+$\mathbb{Y}_\infty$, and $c \circ g \circ k = f \circ k = f' = f' \circ k
+= c \circ g' \circ k$. By uniqueness for $\mathbb{Y}_\infty$, $g \circ k =
+g' \circ k$.
+
+\emph{Composing with $k$.} Let $h \colon \{\sy y\} \to W$ be a morphism,
+and $m(E)$ the number of literals on $\sy y$ of a clause $E$ of $h$. The
+accepted interactions of $h \circ k$ and their automorphisms are those of
+$h \circ \mathrm{id}_{\{\sy y\}}$: by the proof of the identity law, one
+class for each clause $E$ of $h$, with the residual $E$, made of one
+instance of $E$ and one wire linked to each of its $m(E)$ literals on $\sy
+y$. With the weight $\infty$ on the wires, $h \circ k = \sum_E
+\infty^{m(E)} \, h(E) \, E$, where $\infty^0 = 1$. As $u_a$ has no literal
+on $\sy y$, $g \circ k = \infty \cdot \mathrm{drop} + u_a$. Then $g' \circ
+k = g \circ k$ forces the clauses of $g'$ without literals on $\sy y$ to be
+those of $u_a$, with their weights, and its only clause with a literal on
+$\sy y$ to be $[\sy y^-(x)]$: $g' = w \, [\sy y^-(x)] + u_a$ for some $w
+\in (0, \infty]$.
+
+\emph{The counit.} As $g'$ is a morphism of comonoids, $\omega \circ g' =
+\mathrm{drop}$. The series $w \, [\sy y^-(x)]$ has no literal on $W$, so
+by Lemma~\ref{lem:at-one}(3) and~(2), $\omega \circ g' = w \, [\sy y^-(x)]
++ \omega \circ u_a = w \, [\sy y^-(x)]$. So $w = 1$, $g' = g$, and $f' = c
+\circ g' = c \circ g = f$, a contradiction.
+\end{proof}
+
+The proof uses the weight $\infty$: composing with $k$ multiplies by
+$\infty$ the weight of every clause with a literal on $\sy y$, and
+$\mathbb{Y}_\infty$ lies on an object of $\mathrm{Kar}(\Prog)$ that is not
+an object of $\Prog$. So Proposition~\ref{prop:no-cofree} says nothing
+about $\Prog$ itself, in which not every idempotent splits
+(Proposition~\ref{prop:unit-exponential}(2)), nor about categories with
+finite weights, nor about the categories of types over
+$\mathrm{Kar}(\Prog)$. At the unit and at the interfaces, the obstruction
+is already a scalar. The dimension $\infty \cdot [\,]$ of a nonempty
+interface (Remark~\ref{rem:dimension}) is idempotent, and $((I, \infty
+\cdot [\,]), \infty \cdot [\,], \infty \cdot [\,])$ is a commutative
+comonoid. Adding $\infty \cdot [\,]$ identifies the distinct points $0$
+and $[\,]$ of the unit and of each interface, but not the morphisms of
+comonoids from the unit comonoid over them, which have no clause without
+literals; so their composites with the counit $\infty \cdot [\,]$ break
+uniqueness.
 
 \begin{remark}[Symmetrisers]\label{rem:symmetrisers}
 On the codes of shape $n$, $p_Y$ averages over the permutations of the
