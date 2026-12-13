@@ -100,7 +100,7 @@ theorem G_cap (D : Nat) (f : Flow Sym) (hf : f ∈ G D) :
       change holes (record D 0 .done (.var 0) (.symbol .stop)) = 1
       rw [← ResourceClosure.measure_ones 0]
       simp [measure_record,ResourceClosure.measure]
-    exact ⟨h.1,h.2.1,h.2.2.1,by rw [hh],by rw [← h.2.2.1.holes_eq,hh]⟩
+    exact ⟨h.1,h.2.1,h.2.2.1,by rw [hh]; exact Nat.le_refl _,by rw [← h.2.2.1.holes_eq,hh]; exact Nat.le_refl _⟩
 
 theorem F_rank_bound (D : Nat) : flatRank (F D) ≤ 3 :=
   flat_rank_le _ _ (fun f hf => (F_cap D f hf).2.2.2.1)
