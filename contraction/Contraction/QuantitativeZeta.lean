@@ -1189,5 +1189,99 @@ theorem scalar_weightedExecution_masked [DecidableEq Symbol]
 
 end MaskedDeletion
 
+
+/-! ## Deleting masked flows while retaining arbitrary tests -/
+
+section FlowDeletion
+universe u
+variable {I K : Type u} [Fintype I]
+
+def FlowMasked (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
+    (i : I) : Prop :=
+  ∃ j, Instance (pack (P i)) (pack (P j)) ∧
+    ¬ Instance (pack (P j)) (pack (P i)) ∧ w j = ∞
+
+noncomputable def retainedFlowWeight (P : I → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (i : I) : ℝ≥0∞ := by
+  classical
+  exact if FlowMasked P w i then 0 else w i
+
+theorem retainedFlowWeight_le (P : I → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (i : I) : retainedFlowWeight P w i ≤ w i := by
+  classical
+  unfold retainedFlowWeight
+  split
+  · exact zero_le
+  · exact le_rfl
+
+/-- Every strictly masked source index is covered by an infinite
+source index that survives deletion. This works before aggregating
+duplicate variants. -/
+theorem retainedFlow_cover (P : I → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (i : I) (hm : FlowMasked P w i) :
+    ∃ j, retainedFlowWeight P w j = ∞ ∧ Instance (pack (P i)) (pack (P j)) := by
+  classical
+  obtain ⟨j,hij,_,hj⟩ := hm
+  let T := (Finset.univ.filter (fun k => w k = ∞)).image (fun k => pack (P k))
+  have hjT : pack (P j) ∈ T.toList := Finset.mem_toList.mpr
+    (Finset.mem_image.mpr ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hj⟩,rfl⟩)
+  obtain ⟨t,ht,hjt⟩ := maximal_above T.toList (pack (P j)) hjT
+  obtain ⟨k,hk,hkt⟩ := Finset.mem_image.mp (Finset.mem_toList.mp ht.1)
+  have hki := (Finset.mem_filter.mp hk).2
+  have hnot : ¬ FlowMasked P w k := by
+    rintro ⟨l,hkl,hlk,hl⟩
+    have hlT : pack (P l) ∈ T.toList := Finset.mem_toList.mpr
+      (Finset.mem_image.mpr ⟨l,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hl⟩,rfl⟩)
+    apply hlk
+    rw [hkt]
+    exact ht.2 _ hlT (hkt ▸ hkl)
+  refine ⟨k,?_,?_⟩
+  · unfold retainedFlowWeight
+    rw [ite_eq_right hnot,hki]
+  · rw [hkt]
+    exact hij.trans hjt
+
+theorem flowClause_ordered_instance (a b : Symbol)
+    (p q : GroundProbe.Pair Symbol) (h : Instance (pack p) (pack q)) :
+    ∃ σ : Nat → Term Symbol,
+      (GroundProbe.flowClause a b q.1 q.2).subst σ =
+        GroundProbe.flowClause a b p.1 p.2 := by
+  obtain ⟨σ,h₁,h₂⟩ := (pack_instance p q).mp h
+  exact ⟨σ,by simp [GroundProbe.flowClause,Clause.subst,Item.subst,Literal.subst,h₁,h₂]⟩
+
+/-- Masked forward flows can be given weight zero in any context.
+The context can contain arbitrary clauses, including source scalars;
+its weights and index type are unchanged. -/
+theorem contextual_flow_deletion [DecidableEq Symbol]
+    (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
+    (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop) :
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Sum.elim w c) A [] =
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Sum.elim (retainedFlowWeight P w) c) A [] := by
+  classical
+  apply scalar_weightedExecution_masked
+  · intro i
+    cases i with
+    | inl i => exact retainedFlowWeight_le P w i
+    | inr k => exact le_rfl
+  · intro i _ hne
+    cases i with
+    | inr k => exact False.elim (hne rfl)
+    | inl i =>
+      have hm : FlowMasked P w i := by
+        by_contra hn
+        apply hne
+        change w i = retainedFlowWeight P w i
+        unfold retainedFlowWeight
+        rw [ite_eq_right hn]
+      obtain ⟨j,hj,hij⟩ := retainedFlow_cover P w i hm
+      obtain ⟨σ,hσ⟩ := flowClause_ordered_instance a b (P i) (P j) hij
+      exact ⟨Sum.inl j,hj,σ,hσ⟩
+
+end FlowDeletion
+
 end QuantitativeZeta
 end Contraction
