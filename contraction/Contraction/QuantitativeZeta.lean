@@ -1827,5 +1827,124 @@ theorem scalar_weightedExecution_aggregate [DecidableEq Symbol]
 
 end CoarseClasses
 
+
+/-! ## Scalar invariance under ordered mutual instantiation
+
+No renaming algorithm is needed at this gate. The two ordered
+substitution witnesses suffice to transfer solvability in both
+directions on the same finite interaction. This does not assert
+preservation of nonempty residuals.
+-/
+section OrderedVariants
+universe u
+variable {I : Type u} [DecidableEq Symbol]
+variable (P Q : I → Clause Symbol) (A : Symbol → Prop)
+
+abbrev ScalarClass (P : I → Clause Symbol) (A : Symbol → Prop) :=
+  {c : EnrichedExecution (EnrichedObject.embed P) A //
+    LabelledClause.Variant (EnrichedExecution.residual (EnrichedObject.embed P) A c) []}
+
+/-- On the same instance list and links, ordered generalization
+transfers scalar acceptance. -/
+theorem ordered_scalar_transfer
+    (h : ∀ i, ∃ σ : Nat → Term Symbol, (Q i).subst σ = P i)
+    (δ : Interaction I) (ha : (EnrichedObject.embed P).Accepted A δ)
+    (hr : (EnrichedObject.embed P).residual δ = []) :
+    (EnrichedObject.embed Q).Accepted A δ ∧
+      (EnrichedObject.embed Q).residual δ = [] := by
+  classical
+  obtain ⟨ρ,hρ⟩ := (EnrichedObject.accepted_embed.mp ha).solvable
+  let σ : I → Nat → Term Symbol := fun i => Classical.choose (h i)
+  let σ' : Nat → Nat → Term Symbol := fun n => (δ.instances[n]?).elim Term.var σ
+  have hc : ∀ n i j, δ.instances[n]? = some i →
+      δ.instances[n]? = some j → (Q j).subst (σ' n) = P i := by
+    intro n i j hi hj
+    have he : j = i := Option.some.inj (hj.symm.trans hi)
+    subst j
+    simpa only [σ',hi,Option.elim_some] using Classical.choose_spec (h i)
+  obtain ⟨τ,ht⟩ := localAgreement_of_ordered_instances (P := P) (Q := Q)
+    (δ := δ) (γ := δ) ρ σ' rfl hc
+  exact ht.accepted_scalar rfl rfl hρ ha hr
+
+noncomputable def scalarRep (c : ScalarClass P A) : Interaction I :=
+  EnrichedExecution.rep (EnrichedObject.embed P) A c.val
+
+theorem scalarRep_nil (c : ScalarClass P A) :
+    (EnrichedObject.embed P).residual (scalarRep P A c) = [] :=
+  (labelled_variant_empty_iff _).mp c.property
+
+/-- Use an accepted scalar interaction as a member of its actual
+scalar execution fibre. -/
+noncomputable def scalarMk (δ : Interaction I)
+    (ha : (EnrichedObject.embed P).Accepted A δ)
+    (hr : (EnrichedObject.embed P).residual δ = []) : ScalarClass P A :=
+  ⟨EnrichedExecution.mk _ A δ ha, by
+    have h := EnrichedExecution.residual_mk (EnrichedObject.embed P) A δ ha
+    rw [hr] at h
+    exact h.symm⟩
+
+theorem scalarMk_rep (c : ScalarClass P A) :
+    scalarMk P A (scalarRep P A c)
+      (EnrichedExecution.rep_accepted _ A c.val) (scalarRep_nil P A c) = c := by
+  apply Subtype.ext
+  exact EnrichedExecution.mk_rep _ A c.val
+
+noncomputable def scalarTransfer
+    (h : ∀ i, ∃ σ : Nat → Term Symbol, (Q i).subst σ = P i)
+    (c : ScalarClass P A) : ScalarClass Q A :=
+  scalarMk Q A (scalarRep P A c)
+    (ordered_scalar_transfer P Q A h _ (EnrichedExecution.rep_accepted _ A c.val)
+      (scalarRep_nil P A c)).1
+    (ordered_scalar_transfer P Q A h _ (EnrichedExecution.rep_accepted _ A c.val)
+      (scalarRep_nil P A c)).2
+
+theorem scalarTransfer_iso
+    (h : ∀ i, ∃ σ : Nat → Term Symbol, (Q i).subst σ = P i)
+    (c : ScalarClass P A) :
+    (scalarRep P A c).Isomorphic (scalarRep Q A (scalarTransfer P Q A h c)) :=
+  EnrichedExecution.isomorphic_rep _ A _ _
+
+/-- Mutual ordered instances yield inverse maps on the scalar
+quotient. The representative choices do not affect the result. -/
+theorem scalarTransfer_inverse
+    (h : ∀ i, ∃ σ : Nat → Term Symbol, (Q i).subst σ = P i)
+    (h' : ∀ i, ∃ σ : Nat → Term Symbol, (P i).subst σ = Q i)
+    (c : ScalarClass P A) :
+    scalarTransfer Q P A h' (scalarTransfer P Q A h c) = c := by
+  apply Subtype.ext
+  change EnrichedExecution.mk (EnrichedObject.embed P) A
+    (scalarRep Q A (scalarTransfer P Q A h c)) _ = c.val
+  rw [← EnrichedExecution.mk_rep (EnrichedObject.embed P) A c.val]
+  apply (EnrichedExecution.mk_eq_mk _ A).mpr
+  exact (scalarTransfer_iso P Q A h c).symm
+
+noncomputable def scalarVariantEquiv
+    (h : ∀ i, ∃ σ : Nat → Term Symbol, (Q i).subst σ = P i)
+    (h' : ∀ i, ∃ σ : Nat → Term Symbol, (P i).subst σ = Q i) :
+    ScalarClass P A ≃ ScalarClass Q A where
+  toFun := scalarTransfer P Q A h
+  invFun := scalarTransfer Q P A h'
+  left_inv := scalarTransfer_inverse P Q A h h'
+  right_inv := scalarTransfer_inverse Q P A h' h
+
+/-- Ordered mutual instantiation preserves the exact scalar
+measurement at every selection, with arbitrary source weights. -/
+theorem scalar_weightedExecution_ordered_variants
+    (h : ∀ i, ∃ σ : Nat → Term Symbol, (Q i).subst σ = P i)
+    (h' : ∀ i, ∃ σ : Nat → Term Symbol, (P i).subst σ = Q i)
+    (w : I → ℝ≥0∞) :
+    weightedExecution (EnrichedObject.embed P) w A [] =
+      weightedExecution (EnrichedObject.embed Q) w A [] := by
+  let E := scalarVariantEquiv P Q A h h'
+  change (∑' c : ScalarClass P A, groupoidWeight w (scalarRep P A c)) =
+    ∑' c : ScalarClass Q A, groupoidWeight w (scalarRep Q A c)
+  rw [← E.tsum_eq (fun c => groupoidWeight w (scalarRep Q A c))]
+  apply tsum_congr
+  intro c
+  obtain ⟨g⟩ := scalarTransfer_iso P Q A h c
+  exact (groupoidWeight_eq (InstanceIso.ofIso g)).symm
+
+end OrderedVariants
+
 end QuantitativeZeta
 end Contraction
