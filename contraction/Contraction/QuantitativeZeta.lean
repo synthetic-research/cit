@@ -2485,5 +2485,148 @@ theorem contextual_normal_adequacy
 
 end CommonSupport
 
+
+/-! ## CR3.H: actual scalar observations and finite focus
+
+The source empty-clause contribution is additive, even for an
+arbitrary clause context. We first classify the finite-offset
+finiteness observation; other scalar regimes are separate gates.
+-/
+
+section Focus
+universe u
+variable {I J K : Type u} [DecidableEq Symbol]
+
+noncomputable def contextualScalar (a b : Symbol)
+    (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
+    (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop) : ℝ≥0∞ :=
+  weightedExecution
+    (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+    (Sum.elim w c) A []
+
+/-- Source scalars do not interact with any context, and their
+total contribution is exactly their extended nonnegative sum. -/
+theorem contextualScalar_with_offset {L : Type u}
+    (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
+    (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop)
+    (d : L → ℝ≥0∞) :
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim
+        (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C)
+        (QuantitativeCycle.EmptyProgramme L Symbol)))
+      (Sum.elim (Sum.elim w c) d) A [] =
+      contextualScalar a b P w C c A + ∑' l, d l := by
+  have h₁ : ∀ i l, Item.literal l ∈
+      Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C i →
+      ¬ False := fun _ _ _ => id
+  have h₂ : ∀ j l, Item.literal l ∈ QuantitativeCycle.EmptyProgramme L Symbol j →
+      ¬ A l.symbol := by
+    intro j l h
+    cases h
+  have hA : (fun z => A z ∨ False) = A := by
+    funext z
+    exact propext (or_false _)
+  rw [← hA,QuantitativeCycle.weightedExecution_embed_disjoint_union h₁ h₂,
+    QuantitativeCycle.weightedExecution_empty]
+  rw [hA]
+  rfl
+
+/-- An ordinary one-clause context realizes the reverse probe,
+with no multiplicity change: its index sum is bijective to Option I. -/
+theorem contextualScalar_reverse_probe
+    (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
+    (s t : Term Symbol) (q : ℝ≥0∞) :
+    contextualScalar a b P w
+      (fun _ : PUnit.{u+1} => GroundProbe.flowClause b a t s) (fun _ => q)
+      (TranscendentalSyntax.QuantitativeCycle.probeSelection a b) =
+    weightedExecution (EnrichedObject.embed (QuantitativeCycle.ProbeProgramme a b P s t))
+      (fun i => i.elim q w)
+      (TranscendentalSyntax.QuantitativeCycle.probeSelection a b) [] := by
+  let e : I ⊕ PUnit.{u+1} → Option I := Sum.elim some (fun _ => none)
+  have hi : Function.Injective e := by
+    intro x y h
+    rcases x with i | k <;> rcases y with j | l
+    · have h' : some i = some j := h
+      exact congrArg Sum.inl (Option.some.inj h')
+    · change some i = none at h
+      cases h
+    · change none = some j at h
+      cases h
+    · cases k
+      cases l
+      rfl
+  have hs : Function.Surjective e := by
+    intro x
+    cases x with
+    | none => exact ⟨Sum.inr PUnit.unit,rfl⟩
+    | some i => exact ⟨Sum.inl i,rfl⟩
+  unfold contextualScalar
+  apply scalar_weightedExecution_zero_extension e
+    (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2)
+      (fun _ : PUnit.{u+1} => GroundProbe.flowClause b a t s))
+    (QuantitativeCycle.ProbeProgramme a b P s t) _
+  · intro x
+    cases x <;> rfl
+  · exact hi
+  · intro x hx
+    exact False.elim (hx (hs x))
+
+/-- Finiteness of an actual reverse-probe test with finite scalar
+offset depends only on the matching coefficient sum. -/
+theorem offsetProbeFinite_contextual
+    (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
+    (c : K → ℝ≥0∞) (s t : Term Symbol) (q : ℚ) :
+    OffsetProbeFinite a b P w c s t q ↔
+      contextualScalar a b P w
+        (fun _ : PUnit.{u+1} => GroundProbe.flowClause b a t s)
+        (fun _ => ENNReal.ofReal (q : ℝ))
+        (TranscendentalSyntax.QuantitativeCycle.probeSelection a b) + (∑' k, c k) < ∞ := by
+  unfold OffsetProbeFinite
+  have h₁ : ∀ i l, Item.literal l ∈ QuantitativeCycle.ProbeProgramme a b P s t i →
+      ¬ False := fun _ _ _ => id
+  have h₂ : ∀ j l, Item.literal l ∈ QuantitativeCycle.EmptyProgramme K Symbol j →
+      ¬ TranscendentalSyntax.QuantitativeCycle.probeSelection a b l.symbol := by
+    intro j l h
+    cases h
+  rw [QuantitativeCycle.weightedExecution_embed_disjoint_union h₁ h₂,
+    QuantitativeCycle.weightedExecution_empty,contextualScalar_reverse_probe]
+
+/-- First focus classification: for finite offsets, all arbitrary
+contextual finiteness tests agree iff the canonical normal forms
+agree. Tests may have infinite support and arbitrary clause arity.
+The empty-clause offsets are the actual scalar contributions by
+contextualScalar_with_offset. -/
+theorem finite_focus_iff [Fintype I] [Fintype J]
+    (fresh : FreshSupply Symbol) {a b : Symbol} (hne : a ≠ b)
+    (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (v : J → ℝ≥0∞)
+    (p q : ℝ≥0∞) (hp : p < ∞) (hq : q < ∞) :
+    (∀ (K : Type u) (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop),
+      (contextualScalar a b P w C c A + p < ∞ ↔
+       contextualScalar a b Q v C c A + q < ∞)) ↔
+    (∀ s, indexedNormal (fun i => pack (P i)) w s =
+      indexedNormal (fun j => pack (Q j)) v s) := by
+  constructor
+  · intro h
+    let cp : PUnit.{u+1} → ℝ≥0∞ := fun _ => p
+    let cq : PUnit.{u+1} → ℝ≥0∞ := fun _ => q
+    have hcp : (∑' k, cp k) = p := by rw [tsum_fintype]; simp [cp]
+    have hcq : (∑' k, cq k) = q := by rw [tsum_fintype]; simp [cq]
+    apply (offset_probe_normal_iff fresh hne P Q w v cp cq
+      (by rwa [hcp]) (by rwa [hcq])).mp
+    intro s t _ _ r _
+    rw [offsetProbeFinite_contextual,offsetProbeFinite_contextual,hcp,hcq]
+    exact h PUnit
+      (fun _ => GroundProbe.flowClause b a t s)
+      (fun _ => ENNReal.ofReal (r : ℝ))
+      (TranscendentalSyntax.QuantitativeCycle.probeSelection a b)
+  · intro h K C c A
+    have he := contextual_normal_adequacy a b P Q w v h C c A
+    unfold contextualScalar
+    rw [he,ENNReal.add_lt_top,ENNReal.add_lt_top]
+    exact and_congr_right (fun _ => iff_of_true hp hq)
+
+end Focus
+
 end QuantitativeZeta
 end Contraction
