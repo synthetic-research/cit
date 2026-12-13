@@ -975,6 +975,46 @@ theorem LocalAgreement.accepted_scalar [DecidableEq Symbol]
   | nil => rfl
   | cons x xs => simp [hR,LabelledClause.values] at hv
 
+
+/-- Assemble independently chosen local substitutions into a single
+slot substitution. Ordered clause subsumption is sufficient for the
+local agreement used in scalar replacement. -/
+theorem localAgreement_of_ordered_instances
+    (ρ : Nat → Term Symbol) (σ : Nat → Nat → Term Symbol)
+    (hn : γ.instances.length = δ.instances.length)
+    (hcover : ∀ n i j, δ.instances[n]? = some i →
+      γ.instances[n]? = some j → (Q j).subst (σ n) = P i) :
+    ∃ τ : Nat → Term Symbol, LocalAgreement δ P γ Q ρ τ := by
+  let τ : Nat → Term Symbol := fun z =>
+    match unslot z with
+    | some (n,x) => (σ n x).subst (fun y => ρ (slot n y))
+    | none => Term.var z
+  have hτ (n x : Nat) : τ (slot n x) =
+      (σ n x).subst (fun y => ρ (slot n y)) := by simp [τ]
+  refine ⟨τ,?_⟩
+  intro o
+  unfold Interaction.item
+  cases hi : δ.instances[o.inst]? with
+  | none =>
+    have hlt : δ.instances.length ≤ o.inst := List.getElem?_eq_none_iff.mp hi
+    have hj : γ.instances[o.inst]? = none := List.getElem?_eq_none_iff.mpr (hn.symm ▸ hlt)
+    rw [hj]
+    rfl
+  | some i =>
+    have hlt : o.inst < γ.instances.length := hn.symm ▸ (List.getElem?_eq_some_iff.mp hi).1
+    let j := γ.instances[o.inst]
+    have hj : γ.instances[o.inst]? = some j := List.getElem?_eq_getElem hlt
+    rw [hj]
+    change ((P i)[o.pos]?).map (Item.subst (fun x => ρ (slot o.inst x))) =
+      ((Q j)[o.pos]?).map (Item.subst (fun x => τ (slot o.inst x)))
+    have he : (P i).subst (fun x => ρ (slot o.inst x)) =
+        (Q j).subst (fun x => τ (slot o.inst x)) := by
+      rw [← hcover o.inst i j hi hj,Clause.subst_subst]
+      congr 1
+      exact funext (hτ o.inst).symm
+    have hh := congrArg (fun C : Clause Symbol => C[o.pos]?) he
+    simpa only [Clause.subst,List.getElem?_map] using hh
+
 end ScalarReplacement
 
 end QuantitativeZeta
