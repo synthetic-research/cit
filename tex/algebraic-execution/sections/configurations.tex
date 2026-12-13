@@ -110,7 +110,7 @@ A \emph{unifier} of a finite set $E$ of equations $t \eqd u$ is a
 substitution $\theta$ with $\theta(t) = \theta(u)$ for each of them, and $E$
 is \emph{solvable} when it has one. A unifier $\theta$ is \emph{principal}
 when every unifier is $\theta' \circ \theta$ for a substitution $\theta'$
-\cite[App.~A]{EngSeiller2022}. We apply only principal unifiers that leave
+\cite[cf.~App.~A]{EngSeiller2022}. We apply only principal unifiers that leave
 alone the variables outside their equations.
 
 \begin{fact}[Tidy unifiers]\label{fact:tidy}
@@ -130,9 +130,10 @@ variables.
 % unification algorithm, cited, and (2), proof in the paper
 
 \begin{proof}
-(1) The unification algorithm computes an idempotent principal unifier whose
-domain and values involve only variables of $E$ \cite{Robinson1965},
-\cite{BaaderSnyder2001}. (2) Write $\theta' = \sigma \circ \theta$ and
+(1) The unification algorithm computes an idempotent principal unifier
+\cite{Robinson1965}, \cite{BaaderSnyder2001} whose domain and values involve
+only variables of $E$ (no rule of the algorithm introduces a variable).
+(2) Write $\theta' = \sigma \circ \theta$ and
 $\theta = \sigma' \circ \theta'$. For $x \in V$, the substitution
 $\sigma' \circ \sigma$ fixes the term $\theta(x)$, hence each of its
 variables. So $\sigma$ maps the set $W$ of variables of the terms

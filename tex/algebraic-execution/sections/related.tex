@@ -21,11 +21,12 @@ that its proofs establish them on sets, and that they fail on counts. We
 know of no weights, exponentials or logarithms in this literature.
 
 \paragraph{Resolution and unification.}
-Fusion is Robinson's binary resolution \cite{Robinson1965}. The matchings
+Fusion is binary resolution, the case of Robinson's resolution principle
+with one literal from each clause \cite{Robinson1965}. The matchings
 that the exponential of the contraction operator sums over are close to the
 matings of Andrews \cite{Andrews1981} and the connections of Bibel
 \cite{Bibel1981}: sets of pairs of complementary literals, in copies of
-clauses, that unify together. There a literal may lie in several pairs, and
+formulas, that unify together. There a literal may lie in several pairs, and
 the sets serve to search for refutations, without weights. Girard's
 geometry of interaction for the additives composes its operators by
 unification \cite{Girard1995GoI3}, and Bagnol studies the resulting algebra
@@ -33,8 +34,9 @@ as the resolution semiring \cite{Bagnol2014}; its product joins two clauses
 by unification, as fusion does, but groupoid weights do not appear there.
 Stochastic logic programs put probabilities on refutations
 \cite{Cussens2001}, and Mjolsness gives rule-based systems an operator
-semantics with Feynman-diagram expansions \cite{Mjolsness2005}, but his
-encoding of logic programs is propositional. Compositional semantics of
+semantics with Feynman-diagram expansions \cite{Mjolsness2005}, but the
+encoding of logic programs that he writes out is propositional.
+Compositional semantics of
 logic programs, which compose the meanings of the parts of a programme
 \cite{BossiGabbrielliLeviMeo1994}, address a question related to staging.
 
@@ -122,7 +124,8 @@ and Regnier showed that the coefficient of a resource term is $1/m(t)$,
 where $m(t)$ is the order of its isotropy group \cite{EhrhardRegnier2008},
 as Tsukada, Asada and Ong recall; they and Olimpieri and Vaux Auclair
 explain it by groupoids of rigid terms
-\cite{TsukadaAsadaOng2017,TsukadaAsadaOng2018,OlimpieriVauxAuclair2022}.
+\cite{TsukadaAsadaOng2017,OlimpieriVauxAuclair2022}, and Tsukada, Asada and
+Ong extend the rigid Taylor expansion to weights \cite{TsukadaAsadaOng2018}.
 The groupoid weights of this paper are of the same nature, for resolution.
 
 \paragraph{Geometry of interaction.}
@@ -130,8 +133,9 @@ Girard's geometry of interaction measures the interaction of two operators
 by a determinant \cite{Girard2011GoI5}. Seiller's interaction graphs measure
 it by the sum of $-\log(1 - \omega(\xi))$ over the primitive alternating
 cycles $\xi$ of two graphs $F$ and $G$ \cite[Def.~14]{Seiller2012IGM},
-which is $-\log\det(1 - M_F M_G)$ for their matrices of weights $M_F$ and
-$M_G$ \cite[Cor.~61.1]{Seiller2012IGM}, and Seiller relates it to the zeta
+which, for operator graphs, is $-\log\det(1 - M_F M_G)$ for their matrices
+of weights $M_F$ and $M_G$ \cite[Cor.~61.1]{Seiller2012IGM}, and Seiller
+relates it to the zeta
 function of a graph \cite{Seiller2024Zeta}. He shows that the measurement
 is unchanged when parallel edges are merged, and remarks that the choice of
 $-\log(1 - x)$ is essential to this \cite[Prop.~16 and the remark after
@@ -142,7 +146,8 @@ graphs, the adjunction and the trefoil property hold for every measurement
 \cite[Thm~15 and the remark after Def.~14]{Seiller2012IGM},
 \cite[Prop.~12 and Cor.~13]{Seiller2016IGA}; on graphings, the trefoil
 property holds for measurements that satisfy conditions, which whole
-families of measurements do \cite[Thms~40 and~58]{Seiller2017IGG}.
+families of measurements do \cite[Thms~40 and~58]{Seiller2017IGG}, numbered
+as in arXiv:1405.6331v3.
 Section~\ref{sec:goi} derives the adjunction and the trefoil property, for
 $-\log(1 - x)$, from staging. The same logarithm of a determinant, with the
 weight $1/k$ for each oriented loop of $k$ vertices, appears in Abdesselam's
