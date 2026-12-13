@@ -1490,6 +1490,37 @@ theorem colour_orbit_card (f : Colouring e Γ) :
     mul_comm,Subgroup.card_mul_index]
   rfl
 
+
+/-- Every refined interaction whose forgotten labels are isomorphic
+to the coarse representative is isomorphic to a colouring of that
+representative. Pull the original labels back along the coarse
+isomorphism; links are transported without changing port positions. -/
+theorem exists_colour_of_reindex_iso (δ : Interaction I)
+    (h : InstanceIso Γ (δ.reindex e)) :
+    ∃ f : Colouring e Γ, Nonempty (InstanceIso (colourInteraction e Γ f) δ) := by
+  have hlen : (δ.reindex e).instances.length = δ.instances.length := by simp
+  let k : Fin (δ.reindex e).instances.length ≃ Fin δ.instances.length :=
+    { toFun := fun n => ⟨n.val, hlen ▸ n.isLt⟩
+      invFun := fun n => ⟨n.val, hlen.symm ▸ n.isLt⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  let g := h.toEquiv.trans k
+  let f : Colouring e Γ := fun n =>
+    ⟨δ.instances[g n],by
+      have he := h.index_eq n
+      change (δ.instances.map e)[(h.toEquiv n).val] = Γ.instances[n] at he
+      rw [List.getElem_map] at he
+      exact he⟩
+  refine ⟨f,⟨{
+    toEquiv := (colourPos e Γ f).symm.trans g
+    index_eq := ?_
+    linked_iff := ?_ }⟩⟩
+  · intro n
+    exact (colour_index_symm e Γ f n).symm
+  · intro n m p q
+    exact h.linked_iff ((colourPos e Γ f).symm n)
+      ((colourPos e Γ f).symm m) p q
+
 end Colourings
 
 
@@ -1568,6 +1599,42 @@ theorem colourClass_eq_iff (f g : Colouring e Γ) :
     (EnrichedObject.accepted_embed.mp (colour_accepted e P Q he hs A Γ hΓ g)).admissible
   exact ⟨fun h => (isomorphic_iff_nonempty_instanceIso hf hg).mp h.symm,
     fun h => ((isomorphic_iff_nonempty_instanceIso hf hg).mpr h).symm⟩
+
+
+/-- The colour map covers the entire fibre of the actual quotient
+map, not just a subset of conveniently represented interactions. -/
+theorem colourClass_surjective_fibre
+    (c : EnrichedExecution (EnrichedObject.embed P) A)
+    (hc : coarseClass e P Q he hs A c = EnrichedExecution.mk _ A Γ hΓ) :
+    ∃ f : Colouring e Γ, colourClass e P Q he hs A Γ hΓ f = c := by
+  obtain ⟨δ,hδ,rfl⟩ := EnrichedExecution.exists_mk _ A c
+  rw [coarseClass_mk] at hc
+  have hiso := (EnrichedExecution.mk_eq_mk _ A).mp hc
+  obtain ⟨h⟩ := hiso.symm
+  obtain ⟨f,⟨g⟩⟩ := exists_colour_of_reindex_iso e Γ δ (InstanceIso.ofIso h)
+  refine ⟨f,?_⟩
+  unfold colourClass
+  apply (EnrichedExecution.mk_eq_mk _ A).mpr
+  exact ⟨g.toIso
+    (linksAtInstances_of_admissible
+      (EnrichedObject.accepted_embed.mp (colour_accepted e P Q he hs A Γ hΓ f)).admissible)
+    (linksAtInstances_of_admissible (EnrichedObject.accepted_embed.mp hδ).admissible)⟩
+
+/-- The image of the finite colouring space is exactly the quotient
+fibre. In particular the fibre is finite whenever source-index fibres
+are finite, even if the whole source family is infinite. -/
+theorem colourClass_image_eq_fibre [Fintype (Colouring e Γ)]
+    [DecidableEq (EnrichedExecution (EnrichedObject.embed P) A)] :
+    (↑(Finset.univ.image (colourClass e P Q he hs A Γ hΓ)) :
+      Set (EnrichedExecution (EnrichedObject.embed P) A)) =
+    {c | coarseClass e P Q he hs A c = EnrichedExecution.mk _ A Γ hΓ} := by
+  classical
+  ext c
+  simp only [Finset.mem_coe,Finset.mem_image,Finset.mem_univ,true_and,Set.mem_ofPred_eq]
+  constructor
+  · rintro ⟨f,rfl⟩
+    exact coarse_colourClass e P Q he hs A Γ hΓ f
+  · exact colourClass_surjective_fibre e P Q he hs A Γ hΓ
 
 end CoarseClasses
 
