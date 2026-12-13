@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Execution.GroundPairBasis
+import Contraction.QuantitativeProbeSeries
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Quot
 
@@ -18,7 +19,7 @@ namespace Contraction
 namespace QuantitativeZeta
 
 open TranscendentalSyntax GroundBasis GroundSemantics
-open scoped BigOperators
+open scoped BigOperators ENNReal NNReal
 universe v w
 variable {Symbol : Type v} {M : Type w} [AddCancelCommMonoid M]
 
@@ -283,6 +284,78 @@ theorem indexed_ground_of_classWeight
   exact h t
 
 end Indexed
+
+
+/-! ## From actual reverse probes to finite symbolic coefficients -/
+
+section PairWeights
+universe u
+variable {I J : Type u} [Fintype I] [Fintype J]
+
+theorem indexedZeta_pair (P : I → GroundProbe.Pair Symbol) (a : I → M)
+    (s t : Term Symbol) [Fintype (TranscendentalSyntax.QuantitativeCycle.Matching P s t)] :
+    indexedZeta (fun i => pack (P i)) a (.pair s t) =
+      ∑ i : TranscendentalSyntax.QuantitativeCycle.Matching P s t, a i.val := by
+  classical
+  unfold indexedZeta
+  apply Finset.sum_subtype
+  intro i
+  simp only [Finset.mem_filter,Finset.mem_univ,true_and]
+  exact pack_instance (s,t) (P i)
+
+theorem indexedZeta_nonpair (P : I → GroundProbe.Pair Symbol) (a : I → M)
+    (x : Term Symbol) (hx : ∀ s t, x ≠ .pair s t) :
+    indexedZeta (fun i => pack (P i)) a x = 0 := by
+  classical
+  unfold indexedZeta
+  apply Finset.sum_eq_zero
+  intro i hi
+  obtain ⟨ρ,hρ⟩ := (Finset.mem_filter.mp hi).2
+  exact False.elim (hx ((P i).1.subst ρ) ((P i).2.subst ρ) hρ.symm)
+
+/-- Finite source coefficients can be read as NNReal. The actual
+reverse-probe scalar observations use their ENNReal embeddings. -/
+theorem finite_probe_classWeight [DecidableEq Symbol]
+    (fresh : FreshSupply Symbol) {a b : Symbol} (hne : a ≠ b)
+    (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0) (v : J → ℝ≥0)
+    (h : ∀ s t, GroundTerm s → GroundTerm t → ∀ q : ℚ, 0 < q →
+      (weightedExecution
+        (EnrichedObject.embed (QuantitativeCycle.ProbeProgramme a b P s t))
+        (fun i => i.elim (ENNReal.ofReal (q : ℝ)) (fun j => (w j : ℝ≥0∞)))
+        (TranscendentalSyntax.QuantitativeCycle.probeSelection a b) [] < ∞ ↔
+       weightedExecution
+        (EnrichedObject.embed (QuantitativeCycle.ProbeProgramme a b Q s t))
+        (fun i => i.elim (ENNReal.ofReal (q : ℝ)) (fun j => (v j : ℝ≥0∞)))
+        (TranscendentalSyntax.QuantitativeCycle.probeSelection a b) [] < ∞)) :
+    ∀ p : GroundProbe.Pair Symbol,
+      classWeight (fun i => pack (P i)) w (pack p) =
+        classWeight (fun j => pack (Q j)) v (pack p) := by
+  classical
+  have he := indexed_ground_injective fresh (fun i => pack (P i))
+    (fun j => pack (Q j)) w v
+  apply fun p => he (fun x hx => ?_) (pack p)
+  cases x with
+  | var n =>
+    rw [indexedZeta_nonpair P w _ (by intros; contradiction),
+      indexedZeta_nonpair Q v _ (by intros; contradiction)]
+  | symbol z =>
+    rw [indexedZeta_nonpair P w _ (by intros; contradiction),
+      indexedZeta_nonpair Q v _ (by intros; contradiction)]
+  | pair s t =>
+    have hg := (pack_ground s t).mp hx
+    letI : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching P s t) :=
+      Fintype.ofFinite _
+    letI : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching Q s t) :=
+      Fintype.ofFinite _
+    rw [indexedZeta_pair P w s t,indexedZeta_pair Q v s t]
+    have hsum := QuantitativeCycle.weightedExecution_rational_tomography
+      hne hg.1 hg.2 (fun i => (w i : ℝ≥0∞)) (fun j => (v j : ℝ≥0∞))
+      (h s t hg.1 hg.2)
+    rw [← ENNReal.ofNNReal_finsetSum,← ENNReal.ofNNReal_finsetSum] at hsum
+    exact ENNReal.coe_inj.mp hsum
+
+end PairWeights
 
 end QuantitativeZeta
 end Contraction
