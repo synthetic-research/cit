@@ -148,6 +148,38 @@ the programme, while $\Pol_{A,O}$ shrinks as $O$ grows; it is not a functor
 on the inclusions of programmes (Theorem~\ref{thm:not-functor}), only a
 functor into partial maps (Proposition~\ref{prop:partial}).
 
+\paragraph{Staging adds multiplicities.}
+When the condition fails, the two stages still compute an execution
+(Section~\ref{sec:multiplicities}). A link on $A \cap B$ whose labels are
+not required can be formed in either stage, so executing on $A$ and then on
+$B$ is executing on $A \cup B$ with the multiplicity $2$ on $A \cap B$,
+each such link coloured by the stage that forms it. Indexed by functions
+from symbols to multiplicities, executions compose by addition,
+\[
+  \Pol_{m'} \circ \Pol_m \simeq \Pol_{m+m'}, \qquad
+  \Pol_0 \simeq \mathrm{Id},
+\]
+by cartesian transformations, coherently, for every set of obligations and
+with no condition: execution is a strong monoidal functor from the
+commutative monoid of multiplicity functions
+(Theorem~\ref{thm:multiplicities}). The lax action by sets is this
+structure followed by forgetting colours; the excess is the part with a link
+formed in the second stage; a shape on $A \cup B$ with $k$ free links on
+$A \cap B$ has $2^k$ factorisations up to isomorphism; and $n$ executions
+on $\sy c$ of the
+clause $[\sy c^+, \sy c^-]$ relative to $\emptyset$ have the weights
+$-\log(1 - nz)$ at the empty residual
+(Corollaries~\ref{cor:two-stages}, \ref{cor:forgetting-colours}
+and~\ref{cor:counting-stages}). For a programme executed relative to its
+own obligations, and under closure, no link is free, and the theorem
+reduces to the staging theorem (Remark~\ref{rem:multiplicity-scope}). Here we follow one
+principle: when a law of composition fails, ask what the representation has
+forgotten. The earlier repairs keep symmetries, as groupoids whose groups
+keep their kernels (Example~\ref{ex:abstract-group}), and labels and
+obligations (Section~\ref{sec:three-kinds} and Table~\ref{tab:three-kinds}),
+and each is needed (Proposition~\ref{prop:staging-witnesses}(1), (6)
+and~(8)); multiplicities are the fourth.
+
 \paragraph{What each observation needs.}
 A residual programme can be represented by less (Section~\ref{sec:representations},
 Table~\ref{tab:needs}). Its labelled residuals with the groups forgotten,
@@ -283,7 +315,8 @@ that we use, established by Gambino and Kock in locally cartesian closed
 categories and described by Kock for groupoids, we prove directly for the
 finite coverings that occur here (Section~\ref{sec:polynomials}). The rest
 is new as a statement: execution as a polynomial functor and staging as
-substitution; the staging theorem for programmes with groups, its coherence
+substitution; staging with multiplicities, which composes with no
+condition; the staging theorem for programmes with groups, its coherence
 and its weighted form; the results on counts and symmetries, which correct
 the claim of Maestracci's thesis that its reduction and expansion are
 mutually inverse \cite[p.~143]{Maestracci2025}, a claim that fails on
@@ -312,8 +345,11 @@ execution, contextual staging on sets and, under rigidity, on counts, and the
 weighted counts when the symbols executed first are among those executed
 second. We prove the staging theorem for programmes with groups, its
 consequences and coherence, the weighted counts in general,
-Section~\ref{sec:polynomial}, the representations and the limits by hand; Appendix~\ref{app:check} describes a
-computation that checks the staging theorem on small ground programmes.
+Section~\ref{sec:polynomial}, the representations and the limits by hand.
+Appendix~\ref{app:check} describes a computation that checks the staging
+theorem on small ground programmes, and
+Appendix~\ref{app:check-multiplicities} one that checks staging with
+multiplicities on small programmes with variables.
 Appendix~\ref{app:lean} lists the Lean declarations as items F1--F50 and
 C1--C6, numbered as in the library's results map; Section~\ref{sec:related}
 describes the library and its checks. When we say that something was not
@@ -328,8 +364,8 @@ programme and its observations. Section~\ref{sec:compositionality} proves
 the staging theorem and the laws of composition.
 Section~\ref{sec:polynomial} shows that execution is a polynomial functor,
 that staging is substitution, exactly under a condition on the labels,
-that structural maximality is not a functor, and which properties of the
-calculus staging uses.
+that structural maximality is not a functor, which properties of the
+calculus staging uses, and that staging adds multiplicities.
 Section~\ref{sec:representations} says what each observation needs.
 Section~\ref{sec:loss} shows what plain staging loses, under closure and
 under structural maximality, and when it still composes.
@@ -340,5 +376,5 @@ Section~\ref{sec:related} discusses related work and ends with open problems
 Appendix~\ref{app:sources} lists the sources'
 statements that fail as printed, Appendix~\ref{app:correspondence} relates
 our definitions to ES2022's, Appendix~\ref{app:proofs} gives the longer
-proofs by hand and the computed check, and Appendix~\ref{app:lean} lists the
-Lean declarations.
+proofs by hand and the computed checks, and Appendix~\ref{app:lean} lists
+the Lean declarations.
