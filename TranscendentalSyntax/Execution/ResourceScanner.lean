@@ -1,4 +1,5 @@
-import TranscendentalSyntax.Execution.ResourceSize
+import TranscendentalSyntax.Execution.ResourceInteraction
+import TranscendentalSyntax.Terms.ResourcePathClosure
 
 /-!
 # The compensated scanner of CR1.D
