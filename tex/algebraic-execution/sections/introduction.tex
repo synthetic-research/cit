@@ -177,6 +177,9 @@ sets of symbols under union (Proposition~\ref{prop:action}):
   (S, O)_\emptyset = (S, O), \qquad
   \bigl((S, O)_A\bigr)_B = (S, O)_{A \cup B}.
 \]
+On all pairs, invariant or not, execution is an action of multiplicities,
+functions from symbols to natural numbers, and the action of sets is its
+restriction (Theorem~\ref{thm:multiplicities}).
 
 \subsection{Further results}
 
@@ -192,6 +195,26 @@ Around these results:
   $[0, \infty]$ (Corollary~\ref{cor:at-one}). Staging on sets and, for
   finite executions, on counts follow
   (Corollaries~\ref{cor:staging-sets} and~\ref{cor:staging-counts}).
+\item \emph{Staging adds multiplicities} (Theorem~\ref{thm:multiplicities}).
+  Execution extends to multiplicities $m$, functions from symbols to natural
+  numbers, by $\E_{m,R} := \cp_{|m|,R} \, e^{\D_{m,R}}$, where $\D_{m,R}$
+  contracts the pairs on $|m|$ with a required end once, and a pair on $f$
+  with no required end, a \emph{free} pair, with the factor $m_f$. For
+  every requirement set, in every regime,
+  \[
+    \E_{m',R} \, \E_{m,R} = \E_{m + m',R}.
+  \]
+  So executing on $A$ and then on $B$ is executing with $1_A + 1_B$:
+  staging always commutes, and it gives each interaction the factor $2^k$
+  for its $k$ free links on $A \cap B$ (Corollary~\ref{cor:free-links}). An
+  identity between composites of executions on single symbols holds on all
+  the series over a set of labels exactly when it follows from
+  commutativity, from idempotence on the symbols with a required label and
+  no free pair, and from triviality on the symbols with neither
+  (Corollary~\ref{cor:staging-monoid}). For programmes no link is free, and
+  the law reduces to the semilattice action. \PaperI\ proves its groupoid
+  form, in the subsection ``Staging adds multiplicities'' of its section
+  ``Execution is a polynomial functor''.
 \item \emph{The weights are forced} (Proposition~\ref{prop:forced}). For
   programmes under closure with trivial groups, among weights that depend
   only on the shape of an interaction and are $1$ on interactions without
@@ -284,7 +307,7 @@ $z$, and his adjunction follow from staging.
 The following are new: the obligations and the labels, which make
 requirement partial and read it on the items as they were written; the
 exact conditions of the laws; the action of the semilattice on invariant
-pairs; and weighted staging, which holds through unification and with no
+pairs, and of multiplicities on all pairs; and weighted staging, which holds through unification and with no
 hypothesis on symmetries, and whose case without variables is integrating
 out in stages, Fubini's theorem for a Gaussian integral. As far as we have
 checked, it is also new that merging parallel edges forces the measurement
@@ -337,7 +360,8 @@ This paper is self-contained. It cites \PaperI\ for the representation of
 execution as a polynomial functor, for the staging theorem, which states
 staging as an equivalence of groupoids, with an exact condition for a fixed
 set of obligations, and which Section~\ref{sec:two-routes} compares with the
-algebraic form, and for what is known about staging on sets and on counts. \PaperIII\ studies the
+algebraic form, for the groupoid form of staging with multiplicities, and
+for what is known about staging on sets and on counts. \PaperIII\ studies the
 logical semantics of the same execution: the tests of orthogonality, the
 category of programmes at $z = 1$, and its types.
 
@@ -356,7 +380,7 @@ and~\ref{lem:orbits} in a form indexed by sequences of indices,
 Lemma~\ref{lem:components}(1), Corollary~\ref{cor:closure-staging}, and
 parts of Corollaries~\ref{cor:at-one} and~\ref{cor:staging-sets}. The
 labelled algebra, programmes with groups and obligations, the exact
-conditions, the flow, Section~\ref{sec:complexity} and
+conditions, the multiplicities, the flow, Section~\ref{sec:complexity} and
 Section~\ref{sec:goi} are proved by hand. A
 reference implementation in Python computes both sides of the main
 identities on examples and on random programmes
@@ -371,7 +395,7 @@ flow. Section~\ref{sec:correspondence} proves the correspondence with the
 interactions of programmes, reads it in terms of groupoids, and shows that
 computing one coefficient is hard.
 Section~\ref{sec:composition} determines the exact conditions of the laws,
-passes them to programmes as weighted staging, and shows that the weights
-are forced. Section~\ref{sec:goi} treats the ground case, the geometry of
+shows that staging adds multiplicities, passes the laws to programmes as
+weighted staging, and shows that the weights are forced. Section~\ref{sec:goi} treats the ground case, the geometry of
 interaction and the loop expansion, Section~\ref{sec:related} discusses related work, and
 Section~\ref{sec:conclusion} concludes.
