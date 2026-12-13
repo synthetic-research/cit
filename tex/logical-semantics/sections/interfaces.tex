@@ -597,8 +597,300 @@ by~(1) the two series have two classes and none.
 Under closure neither programme has a class, and both composites are $0$,
 as Theorem~\ref{thm:prog} requires. Under structural maximality, the
 obligations of a programme depend on the whole programme, through its
-partners, and inserting a wire adds partners. Whether closure on the
-symbols of interfaces is the only choice of obligations, in a stated class
-of choices, under which the wires are identities is open
-(Section~\ref{sec:open}).
+partners, and inserting a wire adds partners. We now compare closure with
+every rule that selects obligations.
+
+\begin{definition}[Choices of obligations]\label{def:choice}
+A \emph{choice of obligations} $\mathcal{O}$ selects, for each programme
+$P$ and each set of symbols $A$, a set $\mathcal{O}(P, A)$ of literals on
+$A$ of the clauses of $P$, closed under renaming: the \emph{obligations} of
+$P$ on $A$. An interaction of $P$ on $A$ is \emph{accepted under}
+$\mathcal{O}$ when it is connected and solvable and links every occurrence
+of an obligation. For a series $S$ at $1$, the execution
+$S^{\mathcal{O}}_A$ is the sum of Definition~\ref{def:at-one} over the
+classes of the interactions on $A$ of the programme of the clauses of $S$
+that are accepted under $\mathcal{O}$, and
+\[
+  G \circ_{\mathcal{O}} F := (F + G)^{\mathcal{O}}_Y \qquad
+  (F \in \Prog(X, Y),\ G \in \Prog(Y, Z)).
+\]
+The wires are \emph{identities under} $\mathcal{O}$ when
+$\mathrm{id}_Y \circ_{\mathcal{O}} F = F = F \circ_{\mathcal{O}}
+\mathrm{id}_X$ for all interfaces $X$ and $Y$ and every $F \in \Prog(X,
+Y)$.
+\end{definition}
+
+Closure makes every literal on $A$ an obligation, and gives $S_A$ and
+$\circ$. Structural maximality makes a literal on $A$ an obligation when it
+has a partner among the literals of the clauses of $P$, and we write
+$\circ_{\mathrm{sm}}$ for its composition. The weights of series at $1$ are
+nonnegative, so no class cancels another. The results below compare
+choices of obligations within this notion of acceptance; they say nothing
+about other mechanisms of interaction, or about other categories. The wires
+are identities under a choice exactly when, in every composite with the
+wires, it makes every literal on the interface an obligation, and under no
+choice is another series a one-sided
+identity (Proposition~\ref{prop:choice-identities}). Among the choices that
+count partners, only closure keeps the wires as identities
+(Proposition~\ref{prop:partner-counts}), and a choice under which $\Prog$ is
+a category on its hom-sets composes as closure does
+(Corollary~\ref{cor:choice-category}). The choice of the literals with a
+partner or a variable argument keeps the wires as identities, and its
+composition is not associative (Proposition~\ref{prop:partner-or-variable}).
+
+\begin{lemma}[Choices and closure]\label{lem:choices}
+Let $\mathcal{O}$ be a choice of obligations, $S$ a series at $1$ and $A$ a
+set of symbols.
+\begin{enumerate}
+\item Every interaction accepted under closure is accepted under
+  $\mathcal{O}$, so $S_A \le S^{\mathcal{O}}_A$ coefficientwise.
+\item If an interaction accepted under $\mathcal{O}$ leaves an occurrence on
+  $A$ unlinked, then $S^{\mathcal{O}}_A$ has a clause with a literal on $A$.
+\item The following are equivalent: $S^{\mathcal{O}}_A = S_A$;
+  $S^{\mathcal{O}}_A$ has no literal on $A$; every interaction accepted
+  under $\mathcal{O}$ links every occurrence on $A$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) An interaction accepted under closure is connected and solvable and
+links every occurrence on $A$, in particular every occurrence of an
+obligation. Its class, residual and weight do not depend on the choice, and
+the weights lie in $[0, \infty]$.
+
+(2) Let $\Gamma$ be accepted under $\mathcal{O}$, with an occurrence of a
+literal $f^s(t)$, $f \in A$, in no link. Then $\res(\Gamma)$ contains the
+literal $f^s(\theta(t))$ on $A$, where $\theta$ is the unifier of the links
+of $\Gamma$. Each instance of $\Gamma$ is one of a clause $C$ of $S$, of
+weight $S(C) > 0$, so $w(\Gamma) > 0$. As the sum that defines
+$S^{\mathcal{O}}_A$ has nonnegative terms, the coefficient of
+$\res(\Gamma)$ in it is at least $w(\Gamma) / |\Aut\Gamma| > 0$.
+
+(3) An interaction that links every occurrence on $A$ has no literal on $A$
+in its residual, so $S_A$ has none. Hence the first condition implies the
+second, and the second implies the third by~(2). If every interaction
+accepted under $\mathcal{O}$ links every occurrence on $A$, it is accepted
+under closure, and by~(1) the two executions sum over the same classes.
+\end{proof}
+
+\begin{proposition}[One wire]\label{prop:one-wire}
+Let $0 \in \Prog(X, Y)$ be the zero series. Under structural maximality,
+$\mathrm{id}_Y \circ_{\mathrm{sm}} 0 = \mathrm{id}_Y$ and $0
+\circ_{\mathrm{sm}} \mathrm{id}_X = \mathrm{id}_X$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The clauses of $0 + \mathrm{id}_Y$ are the wires. Their literals on $Y$
+have the signs opposite to $\sigma(Y)$, so no two of them form a pair, and
+none has a partner: there is no obligation on $Y$. So a connected
+interaction on $Y$ has no link, hence one instance, and it is accepted, with
+its wire as residual and the weight $1$. Likewise on $X$, where the
+literals of the wires have the signs $\sigma(X)$.
+\end{proof}
+
+When $Y$ has one symbol, structural maximality keeps the one clause of
+$\mathrm{id}_Y$, which closure removes. So the wires are not identities,
+and unlike in Proposition~\ref{prop:wires}, no closed term is needed to see
+it.
+
+\begin{proposition}[Identities under a choice]\label{prop:choice-identities}
+Let $\mathcal{O}$ be a choice of obligations and $X$, $Y$ interfaces.
+\begin{enumerate}
+\item For $F \in \Prog(X, Y)$, $\mathrm{id}_Y \circ_{\mathcal{O}} F = F$ if
+  and only if every literal on $Y$ of the clauses of $F + \mathrm{id}_Y$ is
+  an obligation, and $F \circ_{\mathcal{O}} \mathrm{id}_X = F$ if and only
+  if every literal on $X$ of the clauses of $\mathrm{id}_X + F$ is one.
+\item If $e \in \Prog(Y, Y)$ satisfies $e \circ_{\mathcal{O}} \mathrm{id}_Y
+  = \mathrm{id}_Y$ or $\mathrm{id}_Y \circ_{\mathcal{O}} e =
+  \mathrm{id}_Y$, then $e = \mathrm{id}_Y$. So a left identity for the
+  morphisms into $Y$ is $\mathrm{id}_Y$, and so is a right identity for the
+  morphisms out of $Y$.
+\item Under structural maximality, if $Y$ is nonempty, no series is a left
+  identity for the morphisms into $Y$, nor a right identity for the
+  morphisms out of $Y$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let $P$ be the programme of the clauses of $F + \mathrm{id}_Y$. If every
+literal on $Y$ of $P$ is an obligation, the interactions accepted under
+$\mathcal{O}$ are those accepted under closure, and $\mathrm{id}_Y
+\circ_{\mathcal{O}} F = \mathrm{id}_Y \circ F = F$ by
+Theorem~\ref{thm:prog}. Otherwise, let $\ell$ be a literal on $Y$ of $P$
+that is not an obligation. If $\ell$ is the literal on $Y$ of a wire, the
+interaction with one instance of this wire and no link is accepted.
+Otherwise $\ell$ is a literal of a clause $C$ of $F$: take one instance of
+$C$ and, for each occurrence in it of an obligation, one instance of the
+wire of its symbol, linked to it. This interaction is connected, and
+solvable, since each equation binds the variable of its own wire; it links
+every occurrence of an obligation, as the literals of the wires on $Y$ are
+linked and their other literals are not on $Y$. Both interactions leave an
+occurrence of $\ell$ unlinked, so $\mathrm{id}_Y \circ_{\mathcal{O}} F$ has
+a literal on $Y$ by Lemma~\ref{lem:choices}(2), while $F$, relabelled, has
+none. The second equivalence is proved in the same way.
+
+(2) Let $e \circ_{\mathcal{O}} \mathrm{id}_Y = \mathrm{id}_Y$, where
+$\mathrm{id}_Y$ joins a relabelled copy $Y''$ of $Y$ to $Y$, and $e$ joins
+$Y$ to $Y'$. The composite, the wires from $Y''$ to $Y'$, has no literal on
+$Y$, so it is $e \circ \mathrm{id}_Y$ by Lemma~\ref{lem:choices}(3), for
+the series $\mathrm{id}_Y + e$ and the set $Y$; and this is $e$ relabelled from $Y$ to $Y''$ by Theorem~\ref{thm:prog}. So $e$,
+relabelled, consists of the wires from $Y''$ to $Y'$, and $e =
+\mathrm{id}_Y$. The other case is symmetric, with $\mathrm{id}_Y \circ e =
+e$. A left identity $e$ for the morphisms into $Y$ satisfies $e
+\circ_{\mathcal{O}} \mathrm{id}_Y = \mathrm{id}_Y$, and a right identity
+for the morphisms out of $Y$ satisfies $\mathrm{id}_Y \circ_{\mathcal{O}} e
+= \mathrm{id}_Y$.
+
+(3) If $Y$ is nonempty, then $\mathrm{id}_Y \ne 0$, so by
+Proposition~\ref{prop:one-wire} the wires are neither a left identity for
+$0 \in \Prog(X, Y)$ nor a right identity for $0 \in \Prog(Y, Z)$. By~(2),
+no other series is one.
+\end{proof}
+
+The wires that~(2) composes with have variables as arguments, and morphisms
+whose arguments on $Y$ are closed would not suffice: under closure, for $Y
+= \{\sy a\}$ with the sign $+$ and $\sy b$ the symbol of $\sy a$ in $Y'$,
+the series $\sum_{f \in \Sym} [\sy a^-(f), \sy b^+(f)] + [\sy a^-((x, y)),
+\sy b^+((x, y))]$ composes with every morphism into $Y$ whose arguments on
+$Y$ are closed as $\mathrm{id}_Y$ does, but not with $[\sy a^+(x)]$.
+
+\begin{proposition}[Typed choices]\label{prop:typed-choices}
+Let $\mathcal{O}$ be a choice of obligations, $F \in \Prog(X, Y)$ and $G \in
+\Prog(Y, Z)$. The following are equivalent:
+\begin{enumerate}
+\item $G \circ_{\mathcal{O}} F \in \Prog(X, Z)$;
+\item every interaction of $F + G$ on $Y$ accepted under $\mathcal{O}$ links
+  every occurrence on $Y$;
+\item $G \circ_{\mathcal{O}} F = G \circ F$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The literals of $G \circ_{\mathcal{O}} F$ are literals of $F$ or of $G$,
+with their symbols and signs, so~(1) says that it has no literal on $Y$.
+Lemma~\ref{lem:choices}(3), for the series $F + G$ and the set $Y$, gives
+the equivalences.
+\end{proof}
+
+\begin{corollary}[Categories under a choice]\label{cor:choice-category}
+If $\circ_{\mathcal{O}}$ maps $\Prog(X, Y) \times \Prog(Y, Z)$ into
+$\Prog(X, Z)$ for all interfaces $X$, $Y$ and $Z$, then $\circ_{\mathcal{O}}
+= \circ$. In particular, if the interfaces and the sets $\Prog(X, Y)$ form
+a category with the composition $\circ_{\mathcal{O}}$, this category is
+$\Prog$, and its identities are the wires.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The first claim is Proposition~\ref{prop:typed-choices}. Then the category
+has the composition of $\Prog$, and a category has only one identity on
+each object.
+\end{proof}
+
+The choice itself may still differ from closure, at literals that no
+interaction accepted under it can leave unlinked. For instance, closure
+without the literals that have a partner but occur only in clauses with a
+literal on $A$ that has none executes every series as closure does: neither
+choice accepts an interaction that contains such a clause, since a literal
+without partner cannot be linked, and on the other clauses both make every
+literal on $A$ an obligation.
+
+\begin{proposition}[Counting partners]\label{prop:partner-counts}
+Count the partners of a literal $\ell$ in a programme $P$ in one of two
+ways: as the literals of the clauses of $P$ complementary to $\ell$, up to
+renaming, or as the occurrences of such literals in the lists of $P$. For a
+set $K$ of cardinals, let $\mathcal{O}_K(P, A)$ be the set of the literals
+on $A$ of the clauses of $P$ whose number of partners lies in $K$. With
+either count, the wires are identities under $\mathcal{O}_K$ if and only
+if $K$ contains every cardinal $\kappa \le |\Sym|$, and then
+$\mathcal{O}_K$ executes every series at $1$ as closure does.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+There are $|\Sym|$ configurations, as $\Sym$ is infinite and $\Var$
+countable, so a series at $1$ has at most $|\Sym|$ clauses, and a literal
+has at most $|\Sym|$ partners in the programme of its clauses, with either
+count. So if $K$ contains every $\kappa \le |\Sym|$, then $\mathcal{O}_K$
+makes every literal on $A$ of these programmes an obligation, as closure
+does, and the wires are identities by Theorem~\ref{thm:prog}. Conversely,
+let $\kappa \le |\Sym|$, let $Y := \{\sy a\}$ with the sign $+$, and $\sy
+b$ the symbol of $\sy a$ in $Y'$. Take $\kappa$ different closed terms
+$c_j$, $j \in J$, which exist since every symbol is a closed term, and $F
+:= \sum_{j \in J} [\sy a^+(c_j)] \in \Prog(I, Y)$. In the clauses of $F +
+\mathrm{id}_Y$, the literal $\sy a^-(y)$ of the wire $[\sy a^-(y), \sy
+b^+(y)]$ has exactly $\kappa$ partners, with either count: the literals
+$\sy a^+(c_j)$, which are different and occur once each. If the wires are
+identities under $\mathcal{O}_K$, then $\sy a^-(y)$ is an obligation by
+Proposition~\ref{prop:choice-identities}(1), so $\kappa \in K$.
+\end{proof}
+
+On series at $1$, closure is $\mathcal{O}_K$ for the set $K$ of the
+cardinals $\kappa \le |\Sym|$, and structural maximality for its nonzero
+elements; for structural maximality, the case $\kappa = 0$ of the proof is
+Proposition~\ref{prop:one-wire}.
+
+\begin{proposition}[A partner or a variable]\label{prop:partner-or-variable}
+Let $\mathcal{O}_{\mathrm{pv}}(P, A)$ be the set of the literals on $A$ of
+the clauses of $P$ that have a partner among these literals or a variable as
+argument, and $\circ_{\mathrm{pv}}$ its composition.
+\begin{enumerate}
+\item The wires are identities under $\mathcal{O}_{\mathrm{pv}}$. On $\{\sy
+  a\}$, it executes $[\sy a^+(\nil)]$ as $[\sy a^+(\nil)]$ and $[\sy
+  a^+(x)]$ as $0$; so it is not closure, nor a choice $\mathcal{O}_K$ of
+  Proposition~\ref{prop:partner-counts}.
+\item Its composition is not associative. Let $Y := \{\sy a\}$ and $Z :=
+  \{\sy b\}$, with the sign $+$, and
+  \[
+    F := [\sy a^+((\nil, \nil))], \qquad
+    G := [\sy a^-(x), \sy b^+(x)], \qquad
+    K := [\sy b^-(\nil)],
+  \]
+  in $\Prog(I, Y)$, $\Prog(Y, Z)$ and $\Prog(Z, I)$. Then
+  \begin{leftdisplay}
+  &K \circ_{\mathrm{pv}} (G \circ_{\mathrm{pv}} F)
+    = [\sy b^+((\nil, \nil))] + [\sy b^-(\nil)],\\
+  &(K \circ_{\mathrm{pv}} G) \circ_{\mathrm{pv}} F
+    = [\sy a^+((\nil, \nil))] + [\sy a^-(\nil)].
+  \end{leftdisplay}
+  Neither is a scalar; under closure, both composites are $0$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) In the clauses of $F + \mathrm{id}_Y$, for $F \in \Prog(X, Y)$, the
+literals of the wires on $Y$ have variables as arguments, and each literal
+$f^s(t)$ of $F$ on $Y$ has a partner, the literal $f^{-s}(y)$ of the wire
+of $f$; likewise on $X$ in $\mathrm{id}_X + F$. So
+Proposition~\ref{prop:choice-identities}(1) applies. The literal $\sy
+a^+(\nil)$ has no partner and a closed argument, so it is no obligation, and
+the single instance of its clause is accepted. The literal $\sy a^+(x)$ is
+an obligation, and has no partner to be linked to. In both programmes the
+literal has no partner, so a choice $\mathcal{O}_K$ makes both obligations
+or neither.
+
+(2) In $F + G$, the literal $\sy a^+((\nil, \nil))$ has the partner $\sy
+a^-(x)$, which has a variable as argument, so both are obligations. Each
+clause has one literal on $Y$, so an accepted interaction has one instance
+of each clause, linked, with the residual $[\sy b^+((\nil, \nil))]$ and
+the weight $1$: this is $G \circ_{\mathrm{pv}} F$. Different closed terms
+have no common instance, so $\sy b^+((\nil, \nil))$ and $\sy b^-(\nil)$
+are not partners; their arguments are closed, so neither is an obligation,
+and as a link between them is not solvable, the accepted interactions are
+the two single instances. This gives $K \circ_{\mathrm{pv}} (G
+\circ_{\mathrm{pv}} F)$. In the same way $K \circ_{\mathrm{pv}} G = [\sy
+a^-(\nil)]$, as $\sy b^+(x)$ has a variable as argument and $\sy
+b^-(\nil)$ a partner, and $(K \circ_{\mathrm{pv}} G) \circ_{\mathrm{pv}}
+F$ follows. Under closure, the first compositions give the same series, and
+the second ones must link literals that do not unify, so they give $0$.
+\end{proof}
+
+In both bracketings, the first composition instantiates $x$, and the
+second computes the obligations of the instantiated literal, which has
+neither a variable as argument nor a partner.
 
