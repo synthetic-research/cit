@@ -212,7 +212,7 @@ theorem collapse_run_exact (D : Nat) (w : List (Flow Sym)) (port : Sym)
         subst g
         change Sym.a = port at hi
         subst port
-        have he' : fs = expand v := by simpa [entry, q] using he
+        have he' : fs = expand v := by simpa [split_entry,entry,q] using he
         refine ⟨entry D :: v,hmem,?_,?_⟩
         · exact ⟨rfl,z,hs,hvr⟩
         · simpa [expand,entry,splitFlow,q] using congrArg (List.cons (entry D)) he'
@@ -224,8 +224,12 @@ theorem collapse_run_exact (D : Nat) (w : List (Flow Sym)) (port : Sym)
           exact hvr
         have he' : fs = expand v := by simpa [houtput,q] using he
         refine ⟨g::v,hmem,?_,?_⟩
-        · exact ⟨hin,z,(split_step g x z).mp hs,by rw [hout]; exact hvr'⟩
-        · rw [ite_eq_left rfl]
+        · refine ⟨?_,z,(split_step g x z).mp hs,?_⟩
+          · rw [hinput]
+            exact hin
+          · rw [hout]
+            exact hvr'
+        · rw [hinput,ite_eq_left rfl]
           simp only [expand,ite_eq_left (show g.input = .p ∧ g.output = .p from ⟨hin,hout⟩),he']
     · simp only [G,List.mem_cons,List.not_mem_nil,or_false] at hf
       rcases hf with rfl | rfl
