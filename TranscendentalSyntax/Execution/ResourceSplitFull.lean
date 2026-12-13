@@ -46,7 +46,7 @@ theorem combined_full_ground (D : Nat) :
     change ((outputFlow D).clause.subst ρ).Perm C
     change (template D .enter).subst ρ = s at hs
     change (template D .done).subst ρ = t at ht
-    simpa only [outputFlow,Flow.clause,Clause.subst,List.map_cons,List.map_nil,Item.subst,Literal.subst,hs,ht] using hperm'
+    simpa only [GroundProbe.flowClause,outputFlow,Flow.clause,Clause.subst,List.map_cons,List.map_nil,Item.subst,Literal.subst,hs,ht] using hperm'
   · rintro ⟨_,hC⟩
     obtain ⟨ρ,hρ,hperm⟩ := (ground_instance_iff .stop _ _).mp hC
     let s := (template D .enter).subst ρ
