@@ -497,7 +497,7 @@ private theorem weightedExecution_embed_moduleTerm {J : Type u}
     exact groupoidWeight_rep_mk X w A h'
   unfold moduleTerm
   rw [Set.indicator_apply, hw]
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   by_cases hp : LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c) R
   · rw [ite_eq_left hp, ite_eq_left (hv'.mpr hp)]
   · rw [ite_eq_right hp, ite_eq_right (fun hR => hp (hv'.mp hR))]
