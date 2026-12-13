@@ -3709,6 +3709,78 @@ theorem supportRank_positive_basis (fresh : FreshSupply Symbol)
   rw [supportRank_positive_representatives]
   exact (rank_invariant fresh measure hinv _ _ (positive_basis_equivalent P w)).symm
 
+
+/-- Finite positive coefficients cannot mask any source variant.
+The canonical quantitative rank is then exactly the listed rank. -/
+theorem normalRank_of_finite_positive (measure : Term Symbol → Nat)
+    (hinv : ∀ s t, Variant s t → measure s = measure t)
+    (P : I → Term Symbol) (w : I → ℝ≥0∞)
+    (hpos : ∀ i, w i ≠ 0) (hfin : ∀ i, w i < ∞) :
+    normalRank measure P w = presentationRank measure P := by
+  classical
+  have hagg (s : Term Symbol) : aggregate P w s ≠ ∞ := by
+    unfold aggregate
+    exact ENNReal.sum_ne_top.mpr (fun i _ => (hfin i).ne)
+  apply le_antisymm
+  · exact normalRank_minimal measure hinv P P w w (fun _ => rfl)
+  · apply Finset.sup_le
+    intro i _
+    let s := representative (P i)
+    have hs : s ∈ representativeSupport P := mem_representativeSupport P i
+    have ha : aggregate P w s ≠ 0 := by
+      intro hz
+      have hl : w i ≤ aggregate P w s := by
+        unfold aggregate
+        exact Finset.single_le_sum (fun j _ => zero_le)
+          (Finset.mem_filter.mpr ⟨Finset.mem_univ _,rfl⟩)
+      rw [hz] at hl
+      exact hpos i (le_antisymm hl zero_le)
+    have hm : ¬ StrictMasked (representativeSupport P) (aggregate P w) s := by
+      rintro ⟨t,_,_,_,ht⟩
+      exact hagg t ht
+    have hn : s ∈ normalSupport P w := by
+      apply (mem_normalSupport P w s).mpr
+      refine ⟨hs,?_⟩
+      unfold indexedNormal
+      rw [representativeSupport_fixed P s hs]
+      simpa [normalWeight,hm] using ha
+    have h := Finset.le_sup (f := measure) hn
+    rw [hinv s (P i) (representative_variant (P i))] at h
+    exact h
+
+/-- If one positive pattern subsumes every positive source pattern,
+the saturated rank is the measure of that broad pattern alone.
+This is independent of the coefficient magnitudes. -/
+theorem supportRank_of_dominant (measure : Term Symbol → Nat)
+    (hinv : ∀ s t, Variant s t → measure s = measure t)
+    (P : I → Term Symbol) (w : I → ℝ≥0∞) (i : I)
+    (hi : w i ≠ 0)
+    (hdom : ∀ j, w j ≠ 0 → Instance (P j) (P i)) :
+    supportRank measure P w = measure (P i) := by
+  classical
+  let s := representative (P i)
+  let U := positiveRepresentatives P w
+  have hs : s ∈ U := (mem_positiveRepresentatives P w s).mpr ⟨i,hi,rfl⟩
+  have hc (t : Term Symbol) (ht : t ∈ U) : Instance t s := by
+    obtain ⟨j,hj,rfl⟩ := (mem_positiveRepresentatives P w t).mp ht
+    exact (representative_variant (P j)).1.trans
+      ((hdom j hj).trans (representative_variant (P i)).2)
+  have hmax : Maximal U.toList s :=
+    ⟨Finset.mem_toList.mpr hs,fun t ht _ => hc t (Finset.mem_toList.mp ht)⟩
+  unfold supportRank normalRank
+  apply le_antisymm
+  · apply Finset.sup_le
+    intro t ht
+    have hm := (inflated_normalSupport_maximal P w t).mp ht
+    have hts := hc t (Finset.mem_toList.mp hm.1)
+    have hst := hm.2 s (Finset.mem_toList.mpr hs) hts
+    exact le_of_eq (hinv t (P i) ⟨hts.trans (representative_variant (P i)).1,
+      (representative_variant (P i)).2.trans hst⟩)
+  · have h := Finset.le_sup (f := measure)
+      ((inflated_normalSupport_maximal P w s).mpr hmax)
+    rw [hinv s (P i) (representative_variant (P i))] at h
+    exact h
+
 end PositiveBasis
 
 end QuantitativeZeta
