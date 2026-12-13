@@ -239,6 +239,7 @@ theorem weightedExecution_rational_tomography {κ : Type u}
 connected admissible interaction, that interaction must consist of
 that single instance, with no links. This applies even when the
 source has repeated empty clauses at different indices. -/
+omit [DecidableEq Symbol] in
 theorem empty_instance_isolated {J : Type u} {F : J → Clause Symbol}
     {A : Symbol → Prop} {δ : Interaction J}
     (ha : δ.Admissible F A) {n : Nat} {i : J}
@@ -290,6 +291,7 @@ abbrev EmptyProgramme (J : Type u) (Symbol : Type v) : J → Clause Symbol :=
 abbrev EmptyClass (J : Type u) (Symbol : Type v) :=
   Execution (EmptyProgramme J Symbol) (fun _ => False) .maximal
 
+omit [DecidableEq Symbol] in
 theorem empty_singleton_accepted (J : Type u) (i : J) :
     (⟨[i], []⟩ : Interaction J).Accepted (EmptyProgramme J Symbol)
       (fun _ => False) .maximal := by
@@ -313,9 +315,9 @@ theorem emptyClass_injective (J : Type u) :
     Function.Injective (emptyClass (Symbol := Symbol) (J := J)) := by
   intro i j h
   obtain ⟨e⟩ := Quotient.exact h
-  have hlt : e.toFun 0 < 1 := e.toFun_lt 0 (by decide)
+  have hlt : e.toFun 0 < 1 := e.toFun_lt 0 (by change 0 < 1; omega)
   have he : e.toFun 0 = 0 := by omega
-  have hl := e.label 0 (by decide)
+  have hl := e.label 0 (by change 0 < 1; omega)
   rw [he] at hl
   exact (Option.some.inj hl).symm
 
@@ -330,14 +332,24 @@ theorem emptyClass_surjective (J : Type u) :
     | cons i is => exact ⟨i, rfl⟩
   obtain ⟨i, hi⟩ := hh
   obtain ⟨_, hl, he⟩ := empty_instance_isolated ha.admissible hi rfl
-  have hd : δ = ⟨[i], []⟩ := by
+  change δ.instances.length = 1 at hl
+  change δ.links = [] at he
+  have hinst : δ.instances = [i] := by
     cases h : δ.instances with
     | nil => simp [h] at hi
     | cons j js =>
         have hj : j = i := by simpa [h] using hi
         have hjs : js = [] := by simpa [h] using hl
-        cases δ
-        simp_all
+        rw [hj, hjs]
+  have hd : δ = ⟨[i], []⟩ := by
+    cases hδ : δ with
+    | mk I L =>
+      rw [hδ] at hinst he
+      change I = [i] at hinst
+      change L = [] at he
+      subst I
+      subst L
+      rfl
   refine ⟨i, ?_⟩
   have hm : Execution.mk (EmptyProgramme J Symbol) (fun _ => False) .maximal δ ha = c :=
     Execution.mk_out _ _ _ c
@@ -382,8 +394,10 @@ noncomputable def reindexAutEquiv {J K : Type u} (f : J → K)
     toEquiv := e.symm.trans (g.toEquiv.trans e)
     index_eq := by
       intro n
-      have h := congrArg f (g.index_eq (e.symm n))
-      simpa only [Equiv.trans_apply, Interaction.reindex_instances, List.getElem_map, he, hs] using h
+      change (δ.instances.map f)[(e (g.toEquiv (e.symm n))).val] =
+        (δ.instances.map f)[n.val]
+      rw [List.getElem_map, List.getElem_map]
+      exact congrArg f (g.index_eq (e.symm n))
     linked_iff := by
       intro n m p q
       simpa only [Equiv.trans_apply, Interaction.Linked, Interaction.reindex_links, he, hs] using
@@ -394,7 +408,10 @@ noncomputable def reindexAutEquiv {J K : Type u} (f : J → K)
       intro n
       apply hf
       have h := g.index_eq (e n)
-      simpa only [Equiv.trans_apply, Interaction.reindex_instances, List.getElem_map, he, hs] using h
+      change (δ.instances.map f)[(g.toEquiv (e n)).val] =
+        (δ.instances.map f)[(e n).val] at h
+      rw [List.getElem_map, List.getElem_map] at h
+      exact h
     linked_iff := by
       intro n m p q
       simpa only [Equiv.trans_apply, Interaction.Linked, Interaction.reindex_links, he, hs] using
@@ -404,12 +421,12 @@ noncomputable def reindexAutEquiv {J K : Type u} (f : J → K)
     apply InstanceIso.ext
     apply Equiv.ext
     intro n
-    simp [F,G]
+    simp [F,G,Equiv.trans_apply]
   · intro g
     apply InstanceIso.ext
     apply Equiv.ext
     intro n
-    simp [F,G]
+    simp [F,G,Equiv.trans_apply]
 
 theorem groupoidWeight_reindex_injective {J K : Type u} (f : J → K)
     (hf : Function.Injective f) (δ : Interaction J) (w : K → ℝ≥0∞) :
