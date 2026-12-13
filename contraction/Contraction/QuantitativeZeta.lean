@@ -3363,5 +3363,195 @@ theorem supportRank_attained
 
 end IntrinsicRank
 
+
+/-! ## CR3.M: observational rank in every focus regime -/
+
+inductive ScalarFocus
+  | finite
+  | goi
+  | unit
+
+def ScalarFocus.observes : ScalarFocus → ℝ≥0∞ → Prop
+  | .finite, x => x < ∞
+  | .goi, x => 0 < x ∧ x < ∞
+  | .unit, x => x = 1
+
+section FocusRank
+universe u u'
+variable {I : Type u} {H : Type u'} [Fintype I] [Fintype H]
+
+/-- Finite relabeling of source indices preserves the ground sum. -/
+theorem indexedZeta_equiv (e : I ≃ H) (P : H → Term Symbol) (w : H → ℝ≥0∞)
+    (s : Term Symbol) :
+    indexedZeta (P ∘ e) (w ∘ e) s = indexedZeta P w s := by
+  classical
+  unfold indexedZeta
+  apply Finset.sum_bij (fun i _ => e i)
+  · intro i hi
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
+  · intro i _ j _ h
+    exact e.injective h
+  · intro j hj
+    refine ⟨e.symm j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩,e.apply_symm_apply j⟩
+    change Instance s (P (e (e.symm j)))
+    rw [e.apply_symm_apply]
+    exact (Finset.mem_filter.mp hj).2
+  · intro i _
+    rfl
+
+theorem presentationRank_equiv (e : I ≃ H) (measure : Term Symbol → Nat)
+    (P : H → Term Symbol) :
+    presentationRank measure (P ∘ e) = presentationRank measure P := by
+  apply le_antisymm
+  · apply Finset.sup_le
+    intro i _
+    exact Finset.le_sup (f := fun j => measure (P j)) (Finset.mem_univ (e i))
+  · apply Finset.sup_le
+    intro j _
+    have h := Finset.le_sup (f := fun i => measure ((P ∘ e) i)) (Finset.mem_univ (e.symm j))
+    simpa only [Function.comp_apply,e.apply_symm_apply] using h
+
+/-- Realize the attaining support in the source index universe.
+A finite enumeration avoids equating that universe with the symbol
+universe. Every selected pair is literally an original source pair. -/
+theorem normalPair_attains
+    (fresh : FreshSupply Symbol) (measure : Term Symbol → Nat)
+    (hinv : ∀ s t, Variant s t → measure s = measure t)
+    (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞) :
+    ∃ (n : Nat) (Q : ULift.{u} (Fin n) → GroundProbe.Pair Symbol)
+      (v : ULift.{u} (Fin n) → ℝ≥0∞),
+      (∀ s, indexedZeta (fun j => pack (Q j)) v s = indexedZeta (fun i => pack (P i)) w s) ∧
+      presentationRank measure (fun j => pack (Q j)) = normalRank measure (fun i => pack (P i)) w ∧
+      (∀ j, ∃ i, Q j = P i) := by
+  classical
+  let F := fun i => pack (P i)
+  let S := normalSupport F w
+  let e : ULift.{u} (Fin (Fintype.card ↥S)) ≃ ↥S :=
+    Equiv.ulift.trans (Fintype.equivFin ↥S).symm
+  let Q₀ : ↥S → GroundProbe.Pair Symbol := fun s => P (normalSource F w s)
+  let v₀ : ↥S → ℝ≥0∞ := fun s => indexedNormal F w s.val
+  obtain ⟨_,hr⟩ := normalRank_attained fresh measure hinv F w
+  refine ⟨_,Q₀ ∘ e,v₀ ∘ e,?_,?_,?_⟩
+  · intro s
+    exact (indexedZeta_equiv e (fun j => pack (Q₀ j)) v₀ s).trans
+      (indexedZeta_normalSupport F w s)
+  · exact (presentationRank_equiv e measure (fun j => pack (Q₀ j))).trans hr
+  · intro j
+    exact ⟨normalSource F w (e j),rfl⟩
+
+variable [DecidableEq Symbol]
+variable {J : Type u} [Fintype J]
+
+def FocusEquivalent (focus : ScalarFocus) (a b : Symbol)
+    (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (v : J → ℝ≥0∞) (p q : ℝ≥0∞) : Prop :=
+  ∀ (K : Type u) (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop),
+    focus.observes (contextualScalar a b P w C c A + p) ↔
+    focus.observes (contextualScalar a b Q v C c A + q)
+
+noncomputable def focusRank (focus : ScalarFocus) (measure : Term Symbol → Nat)
+    (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞) (p : ℝ≥0∞) : Nat :=
+  match focus with
+  | .finite | .goi =>
+      if p < ∞ then normalRank measure (fun i => pack (P i)) w else 0
+  | .unit =>
+      if p < 1 then normalRank measure (fun i => pack (P i)) w
+      else if p = 1 then supportRank measure (fun i => pack (P i)) w else 0
+
+/-- No observationally equivalent finite flat programme can
+use a smaller maximum resource measure. The zero rank in collapsed
+regimes is included. -/
+theorem focusRank_minimal
+    (fresh : FreshSupply Symbol) {a b : Symbol} (hne : a ≠ b)
+    (focus : ScalarFocus) (measure : Term Symbol → Nat)
+    (hinv : ∀ s t, Variant s t → measure s = measure t)
+    (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (v : J → ℝ≥0∞) (p q : ℝ≥0∞)
+    (h : FocusEquivalent focus a b P Q w v p q) :
+    focusRank focus measure P w p ≤ presentationRank measure (fun j => pack (Q j)) := by
+  cases focus with
+  | finite =>
+    rcases (finite_focus_all_iff fresh hne P Q w v p q).mp h with ⟨rfl,_⟩ | ⟨hp,_,hn⟩
+    · simp [focusRank]
+    · simpa only [focusRank,ite_eq_left hp] using
+        normalRank_minimal measure hinv _ _ w v hn
+  | goi =>
+    rcases (goi_focus_iff fresh hne P Q w v p q).mp h with ⟨rfl,_⟩ | ⟨hp,_,_,hn⟩
+    · simp [focusRank]
+    · simpa only [focusRank,ite_eq_left hp] using
+        normalRank_minimal measure hinv _ _ w v hn
+  | unit =>
+    rcases (unit_focus_all_iff fresh hne P Q w v p q).mp h with
+      ⟨hp,_⟩ | ⟨_,hp,hn⟩ | ⟨rfl,_,hn⟩
+    · simp [focusRank,not_lt_of_gt hp,ne_of_gt hp]
+    · simpa only [focusRank,ite_eq_left hp] using
+        normalRank_minimal measure hinv _ _ w v hn
+    · simpa [focusRank] using supportRank_minimal fresh measure hinv _ _ w v hn
+
+/-- One attaining finite flat programme for every regime. In the
+collapsed regimes there are no forward clauses. The source scalar
+is kept unchanged, even where the focus does not observe its value. -/
+theorem focusRank_attained
+    (fresh : FreshSupply Symbol) {a b : Symbol} (hne : a ≠ b)
+    (focus : ScalarFocus) (measure : Term Symbol → Nat)
+    (hinv : ∀ s t, Variant s t → measure s = measure t)
+    (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞) (p : ℝ≥0∞) :
+    ∃ (n : Nat) (Q : ULift.{u} (Fin n) → GroundProbe.Pair Symbol)
+      (v : ULift.{u} (Fin n) → ℝ≥0∞),
+      FocusEquivalent focus a b P Q w v p p ∧
+      presentationRank measure (fun j => pack (Q j)) = focusRank focus measure P w p ∧
+      (∀ j, ∃ i, Q j = P i) := by
+  classical
+  have normal : ∃ (n : Nat) (Q : ULift.{u} (Fin n) → GroundProbe.Pair Symbol)
+      (v : ULift.{u} (Fin n) → ℝ≥0∞),
+      (∀ s, indexedNormal (fun i => pack (P i)) w s =
+        indexedNormal (fun j => pack (Q j)) v s) ∧
+      presentationRank measure (fun j => pack (Q j)) = normalRank measure (fun i => pack (P i)) w ∧
+      (∀ j, ∃ i, Q j = P i) := by
+    obtain ⟨n,Q,v,hz,hr,hs⟩ := normalPair_attains fresh measure hinv P w
+    exact ⟨n,Q,v,(indexed_normal_iff fresh _ _ w v).mp (fun s _ => (hz s).symm),hr,hs⟩
+  let E : ULift.{u} (Fin 0) → GroundProbe.Pair Symbol := fun j => Fin.elim0 j.down
+  let z : ULift.{u} (Fin 0) → ℝ≥0∞ := fun j => Fin.elim0 j.down
+  have hrE : presentationRank measure (fun j => pack (E j)) = 0 := by
+    apply Nat.eq_zero_of_le_zero
+    apply Finset.sup_le
+    intro j _
+    exact Fin.elim0 j.down
+  have hsE : ∀ j, ∃ i, E j = P i := fun j => Fin.elim0 j.down
+  cases focus with
+  | finite =>
+    by_cases hp : p < ∞
+    · obtain ⟨n,Q,v,hn,hr,hs⟩ := normal
+      exact ⟨n,Q,v,(finite_focus_all_iff fresh hne P Q w v p p).mpr
+        (Or.inr ⟨hp,hp,hn⟩),by simpa [focusRank,hp] using hr,hs⟩
+    · have ht : p = ∞ := top_unique (le_of_not_gt hp)
+      exact ⟨0,E,z,(finite_focus_all_iff fresh hne P E w z p p).mpr
+        (Or.inl ⟨ht,ht⟩),by simpa [focusRank,hp] using hrE,hsE⟩
+  | goi =>
+    by_cases hp : p < ∞
+    · obtain ⟨n,Q,v,hn,hr,hs⟩ := normal
+      exact ⟨n,Q,v,(goi_focus_iff fresh hne P Q w v p p).mpr
+        (Or.inr ⟨hp,hp,Iff.rfl,hn⟩),by simpa [focusRank,hp] using hr,hs⟩
+    · have ht : p = ∞ := top_unique (le_of_not_gt hp)
+      exact ⟨0,E,z,(goi_focus_iff fresh hne P E w z p p).mpr
+        (Or.inl ⟨ht,ht⟩),by simpa [focusRank,hp] using hrE,hsE⟩
+  | unit =>
+    rcases lt_trichotomy p 1 with hp | rfl | hp
+    · obtain ⟨n,Q,v,hn,hr,hs⟩ := normal
+      exact ⟨n,Q,v,(unit_focus_below_one_iff fresh hne P Q w v p hp).mpr hn,
+        by simpa [focusRank,hp] using hr,hs⟩
+    · obtain ⟨n,Q,v,hz,hr,hs⟩ := normalPair_attains fresh measure hinv P (supportInflate ∘ w)
+      have hn : ∀ s, GroundTerm s →
+          (indexedZeta (fun i => pack (P i)) w s = 0 ↔
+           indexedZeta (fun j => pack (Q j)) v s = 0) := by
+        intro s _
+        rw [hz,indexedZeta_inflate,supportInflate_zero_iff]
+      exact ⟨n,Q,v,(unit_focus_at_one_iff fresh hne P Q w v).mpr hn,
+        by simpa [focusRank,supportRank] using hr,hs⟩
+    · exact ⟨0,E,z,(unit_focus_all_iff fresh hne P E w z p p).mpr
+        (Or.inl ⟨hp,hp⟩),by simpa [focusRank,not_lt_of_gt hp,ne_of_gt hp] using hrE,hsE⟩
+
+end FocusRank
+
 end QuantitativeZeta
 end Contraction
