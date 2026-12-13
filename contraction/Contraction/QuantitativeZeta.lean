@@ -1,5 +1,5 @@
 import TranscendentalSyntax.Execution.GroundPairBasis
-import TranscendentalSyntax.Execution.ResourceScannerPrincipal
+import TranscendentalSyntax.Execution.ResourceSplitScalar
 import Contraction.QuantitativeProbeSeries
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Quot
@@ -3886,6 +3886,81 @@ theorem scanner_residual_focus_ranks (D : Nat) (w : Bool → ℝ≥0∞)
   simp [focusRank,hn,hg]
 
 end ScannerResidual
+
+
+/-! ## CR3.Q: automorphism weight of actual scanner paths -/
+
+section ScannerAutomorphisms
+open ResourceInteraction ResourceScanner
+universe u
+variable {H : Type u}
+
+/-- An exhaustive open directed order has no nontrivial instance
+automorphism. Fix the unique predecessor-free vertex, then follow
+the unique outgoing edge. This proof uses the actual linked relation. -/
+theorem ordered_open_autCard_one {F : H → Flow Symbol} {A : Symbol → Prop}
+    {δ : Interaction H} {d : Nat} {x : Nat → Nat}
+    (ho : Order δ d x) (ha : δ.Admissible (programme F) A)
+    (hc : ¬ Edge δ (x d) (x 0)) :
+    InstanceIso.autCard δ = 1 := by
+  apply InstanceIso.autCard_eq_one_iff.mpr
+  intro f n
+  let X : (i : Nat) → i ≤ d → Fin δ.instances.length :=
+    fun i hi => ⟨x i,ho.1.1 i hi⟩
+  have hno (v : Nat) : ¬ Edge δ v (x 0) := by
+    intro he
+    have hv := start_incoming ho ha he
+    exact hc (hv ▸ he)
+  have hstart : f.toEquiv (X 0 (Nat.zero_le _)) = X 0 (Nat.zero_le _) := by
+    obtain ⟨k,hk,he⟩ := ho.2.1 _ (f.toEquiv (X 0 (Nat.zero_le _))).isLt
+    have hk0 : k = 0 := by
+      by_contra hne
+      have hpred : k-1 < d := by omega
+      have hE := ho.1.2.2 (k-1) hpred
+      rw [show k-1+1 = k by omega,he] at hE
+      let p := f.toEquiv.symm (X (k-1) (by omega))
+      have H : Edge δ p.val (x 0) := by
+        apply (f.linked_iff p (X 0 (Nat.zero_le _)) 1 0).mpr
+        have hp : f.toEquiv p = X (k-1) (by omega) := f.toEquiv.apply_symm_apply _
+        rw [hp]
+        exact hE
+      exact hno _ H
+    subst k
+    exact Fin.ext he.symm
+  have hfix : ∀ i (hi : i ≤ d), f.toEquiv (X i hi) = X i hi := by
+    intro i
+    induction i with
+    | zero =>
+      intro hi
+      exact hstart
+    | succ i ih =>
+      intro hi
+      have hi' : i ≤ d := by omega
+      have he : Edge δ (x i) (x (i+1)) := ho.1.2.2 i (by omega)
+      have hE := (f.linked_iff (X i hi') (X (i+1) hi) 1 0).mp he
+      rw [ih hi'] at hE
+      exact Fin.ext (edge_out ha.disjoint hE he)
+  obtain ⟨i,hi,he⟩ := ho.2.1 n.val n.isLt
+  have hn : X i hi = n := Fin.ext he
+  rw [← hn]
+  exact hfix i hi
+
+/-- In particular all accepted interactions of the split scanner
+have unit automorphism cardinality, without any positivity or
+weight restriction. -/
+theorem split_scanner_autCard_one (D : Nat) (δ : Interaction (ResourceScanner.Split.SplitSource D))
+    (ha : δ.Accepted (programme Subtype.val) ResourceScanner.Split.selected .closed) :
+    InstanceIso.autCard δ = 1 := by
+  obtain ⟨d,x,ho⟩ := order_exists ha.admissible
+  exact ordered_open_autCard_one ho ha.admissible (ResourceScanner.Split.no_closed_cycle ho ha)
+
+theorem split_scanner_groupoidWeight (D : Nat) (δ : Interaction (ResourceScanner.Split.SplitSource D))
+    (ha : δ.Accepted (programme Subtype.val) ResourceScanner.Split.selected .closed)
+    (w : ResourceScanner.Split.SplitSource D → ℝ≥0∞) :
+    groupoidWeight w δ = interactionWeight w δ := by
+  simp [groupoidWeight,split_scanner_autCard_one D δ ha]
+
+end ScannerAutomorphisms
 
 end QuantitativeZeta
 end Contraction
