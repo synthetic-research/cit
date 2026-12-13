@@ -32,3 +32,4 @@ import Contraction.SymmetricHiding.Selection
 import Contraction.QuantitativeCycle
 import Contraction.QuantitativeFibreSum
 import Contraction.QuantitativeProbeSeries
+import Contraction.QuantitativeTomography
