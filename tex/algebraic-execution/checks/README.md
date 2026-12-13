@@ -4,12 +4,15 @@ These scripts compute both sides of the main identities of *A Theory of
 Compositional Interaction II: The Algebra of Execution* on examples and
 random programmes, exactly, with rational coefficients. Appendix A of the
 paper describes them.
-They need Python 3 and its standard library only. There are two groups:
+They need Python 3 and its standard library only. There are three groups:
 
 - the checks C0 to C9 compute under closure, on the algebra of
   configurations, for closure programmes;
 - the checks L0 to L7, and the exact-conditions check, compute on labelled
-  configurations, relative to a set of obligations.
+  configurations, relative to a set of obligations;
+- the checks M1 to M4 compute on interactions, relative to obligations that
+  are fixed in every stage, for staging with multiplicities (Section 7.5 of
+  the paper).
 
 Run them from this folder:
 
@@ -22,6 +25,12 @@ Run them from this folder:
                                                  with every seed increased by 1000
     python3 -I -B conditions.py 2001 2002 2003   the exact-conditions check, once per seed
     python3 -I -B mutations.py                   the mutation tests of C0 to C8
+    python3 -I -B multiplicities.py 1 30 3       the checks M1 to M3: seed 1, 30 cases, degree 3
+    python3 -I -B multiplicities.py 2 120 3 bias the same, seed 2, 120 biased cases
+    python3 -I -B multiplicities_mutants.py 5 120 3
+                                                 the check M4: seed 5, 120 biased cases
+    python3 -I -B multiplicities_forced.py 7 120 3
+                                                 the check M4 with an obligation on c: seed 7
 
 The random generators have fixed seeds, so every run gives the same cases.
 
@@ -41,6 +50,9 @@ The random generators have fixed seeds, so every run gives the same cases.
 | `labchecks.py` | runs the checks L0 to L7 and prints a table |
 | `reseed.py` | runs some of the checks L1 to L7 with every seed increased by a given offset |
 | `conditions.py` | the exact-conditions check: the identities T1 to T6 on random pools of labels that need not lie in the obligations |
+| `multiplicities.py` | the checks M1 to M3, self-contained: unification, canonical forms of labelled clauses, interactions relative to fixed obligations, stagings, and the series of an execution in stages against the prediction with the factor c_m of each interaction |
+| `multiplicities_mutants.py` | the check M4: staging commutes, the prediction holds, and two wrong predictions fail |
+| `multiplicities_forced.py` | the check M4 with an obligation on the shared symbol c, so that forced links on c are common |
 
 `tsalg.py` and `interactions.py` do not import each other; each imports only
 `canonical`, `rename`, `substitute` and `unify` from `terms.py`. Likewise
@@ -48,7 +60,9 @@ The random generators have fixed seeds, so every run gives the same cases.
 imports neither `tsalg.py` nor `labalg.py`. The test code of `labchecks.py`
 takes the second unification algorithm from `checks.py`. `complexity.py`
 imports both sides, as `checks.py` does; its count by backtracking uses
-neither of them, nor the unification of `terms.py`.
+neither of them, nor the unification of `terms.py`. `multiplicities.py`
+imports none of the other files; `multiplicities_mutants.py` imports it, and
+`multiplicities_forced.py` imports both.
 
 ## Reading of the definitions
 
@@ -73,6 +87,16 @@ neither of them, nor the unification of `terms.py`.
   clauses have the groups `Aut`, is listed with trivial groups and the
   weights `w / |Aut|`, which gives the same series (the presentation
   corollary of the paper).
+- In the checks M1 to M4 the obligations are fixed in every stage and need
+  not contain the labels. A link is free when neither of its labels is
+  required, and forced otherwise. A stage sums over all the accepted
+  interactions on its instances, with the weight divided by the factorials
+  of the numbers of instances of each index; this is the sum over classes
+  with the groupoid weights. The series of a stage is read as a programme
+  with trivial groups, one clause for each term, for the next stage. The
+  prediction gives each interaction accepted on the union of the stages
+  the product of m_f over its free links, where m_f is the number of stages
+  that contain f.
 
 ## Runs
 
@@ -246,3 +270,54 @@ Every identity holds in every case, for each seed (5.4 s, 19.5 s and 5.5 s).
 | T4a | L not all instances of O: 600; G with unrequired occurrences on B possible: 410 | L not all instances of O: 636; G with unrequired occurrences on B possible: 416 | L not all instances of O: 614; G with unrequired occurrences on B possible: 405 |
 | T5 | full regime: 1341 | full regime: 1343 | full regime: 1360 |
 | T6 | disjoint: 67; nontrivial outside the full regime for B u B' (covering, if B n B' is empty): 48 | disjoint: 71; nontrivial outside the full regime for B u B' (covering, if B n B' is empty): 52 | disjoint: 71; nontrivial outside the full regime for B u B' (covering, if B n B' is empty): 51 |
+
+### M1 to M4
+
+`multiplicities.py 1 30 3` (0.7 s) and `multiplicities.py 2 120 3 bias`
+(86.5 s) run M1 to M3; `multiplicities_mutants.py 5 120 3` (3.3 s) and
+`multiplicities_forced.py 7 120 3` (1.8 s) run M4. Every identity holds.
+"fibres" is M2 and "series" M3; the last line of each of the first two runs
+counts the two-stage cases in which staging differs from execution on the
+union in one stage. In M4, `comm_bad` and `pred_bad` count the failures of
+commutation and of the prediction, `m1_caught` and `m2_caught` the cases in
+which the two wrong predictions fail (the factor m_f on every link, forced
+links included, and execution on the union in one stage), and `defect` the
+cases in which the prediction differs from execution on the union.
+
+`multiplicities.py 1 30 3`:
+
+    wire, 1 stages, closed coefficients [Fraction(1, 1), Fraction(1, 2), Fraction(1, 3), Fraction(1, 4), Fraction(1, 5)] expected -log(1-1z): [Fraction(1, 1), Fraction(1, 2), Fraction(1, 3), Fraction(1, 4), Fraction(1, 5)] OK
+    wire, 2 stages, closed coefficients [Fraction(2, 1), Fraction(2, 1), Fraction(8, 3), Fraction(4, 1), Fraction(32, 5)] expected -log(1-2z): [Fraction(2, 1), Fraction(2, 1), Fraction(8, 3), Fraction(4, 1), Fraction(32, 5)] OK
+    wire, 3 stages, closed coefficients [Fraction(3, 1), Fraction(9, 2), Fraction(9, 1), Fraction(81, 4), Fraction(243, 5)] expected -log(1-3z): [Fraction(3, 1), Fraction(9, 2), Fraction(9, 1), Fraction(81, 4), Fraction(243, 5)] OK
+    seed 1, 30 trials, degree <= 3
+    fibres: 197 accepted interactions on C checked, 0 failures
+    series: 60 comparisons (two and three stages), 0 failures; two-stage cases where staging differs from direct execution: 4
+
+`multiplicities.py 2 120 3 bias`:
+
+    wire, 1 stages, closed coefficients [Fraction(1, 1), Fraction(1, 2), Fraction(1, 3), Fraction(1, 4), Fraction(1, 5)] expected -log(1-1z): [Fraction(1, 1), Fraction(1, 2), Fraction(1, 3), Fraction(1, 4), Fraction(1, 5)] OK
+    wire, 2 stages, closed coefficients [Fraction(2, 1), Fraction(2, 1), Fraction(8, 3), Fraction(4, 1), Fraction(32, 5)] expected -log(1-2z): [Fraction(2, 1), Fraction(2, 1), Fraction(8, 3), Fraction(4, 1), Fraction(32, 5)] OK
+    wire, 3 stages, closed coefficients [Fraction(3, 1), Fraction(9, 2), Fraction(9, 1), Fraction(81, 4), Fraction(243, 5)] expected -log(1-3z): [Fraction(3, 1), Fraction(9, 2), Fraction(9, 1), Fraction(81, 4), Fraction(243, 5)] OK
+    seed 2, 120 trials, degree <= 3
+    fibres: 628 accepted interactions on C checked, 0 failures
+    series: 240 comparisons (two and three stages), 0 failures; two-stage cases where staging differs from direct execution: 21
+
+`multiplicities_mutants.py 5 120 3`:
+
+    seed 5, 120 trials, degree <= 3
+    comm_bad 0
+    pred_bad 0
+    m1_caught 1
+    m2_caught 26
+    defect 26
+    cases 120
+
+`multiplicities_forced.py 7 120 3`:
+
+    seed 7, 120 trials, degree <= 3, obligations on c
+    comm_bad 0
+    pred_bad 0
+    m1_caught 22
+    m2_caught 11
+    defect 11
+    cases 120

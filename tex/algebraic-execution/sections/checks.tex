@@ -9,13 +9,16 @@ computed both sides of the main identities on examples and on random
 programmes, exactly, with rational coefficients, up to a fixed degree in
 $z$. The scripts use Python~3 and its standard library only. They are in the
 folder \texttt{tex/algebraic-execution/checks} of the repository
-\cite{TSRepo}, whose file \texttt{README.md} records the runs. There are two
+\cite{TSRepo}, whose file \texttt{README.md} records the runs. There are three
 groups. The checks C0 to C9 compute under closure on $\Alg$, for closure
 programmes; the checks L0 to L7, and the exact-conditions check, compute on
-$\Lam$, for every set of obligations.
+$\Lam$, for every set of obligations; and the checks M1 to M4 compute on
+interactions relative to fixed obligations, for staging with multiplicities
+(Section~\ref{sec:multiplicities}).
 
 \paragraph{Two sides.}
-In each group the \emph{algebra side} computes with the operators of
+In each of the first two groups the \emph{algebra side} computes with the
+operators of
 Sections~\ref{sec:algebra}--\ref{sec:execution}: the product, with the values
 renamed apart; the contraction operator $\D_B$, which applies the principal
 unifier of each solvable pair to the whole configuration; the projection,
@@ -219,6 +222,66 @@ witnesses of necessity fail every time: 221 of 221 for the tower outside
 the covering regime, and 355 of 355 for the module law outside the full
 regime. The seeds 2001 and 2003 give the same outcome.
 
+\paragraph{Multiplicities.}
+The checks M1 to M4 test Section~\ref{sec:multiplicities} on programmes with
+trivial groups, relative to obligations that are fixed in every stage and
+need not contain the labels. Their three scripts share no code with the
+others: they have their own unification, with the occurs check, and their
+own canonical form of labelled configurations, which sorts the items by the
+shape of their values and by their labels, and tries every order of the
+items that agree on both. They compute on interactions only. A stage lists,
+for every multiset of instances of total degree at most $N$, the matchings
+on its selection that are accepted, and adds their weights divided by the
+factorials of the numbers of instances of each index, which is the sum over
+the classes with the groupoid weights, by Lemma~\ref{lem:orbits}(3). The
+series of a stage is read as a programme with trivial groups, one clause for
+each term, and executed in the next stage with the same obligations. The
+prediction sums over the interactions accepted on the union of the
+selections, each with the factor $c_m(\Gamma)$ of
+Corollary~\ref{cor:free-links}. The random programmes have one to three
+clauses of one to three items on the symbols $\sy a$, $\sy b$ and $\sy c$,
+with degrees and weights $1$; their labels are built from two variables, a
+constant and a unary function symbol, and their values are instances of
+their labels. Up to three random obligations and two random selections
+complete a case. In the biased cases both selections contain $\sy c$ and the
+obligations are at most one ground literal, which makes free links on
+$\sy c$ common. Table~\ref{tab:multchecks} lists the checks; all pass.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l X r@{}}
+\toprule
+Check & Claim and cases & Degree\\
+\midrule
+M1 & Example~\ref{ex:wire}: the clause $[\sy c^+(x), \sy c^-(x)]$, labelled
+  by itself, relative to $O = \emptyset$, executed in $n = 1$, $2$ and $3$
+  stages on $\sy c$: the coefficients of $z^k \, [\,]$ are $n^k / k$, those
+  of $-\log(1 - n z)$. & 5\\
+M2 & The stagings behind Corollary~\ref{cor:free-links}: on a fixed set of
+  instances, every interaction accepted on $A \cup B$ is the union of
+  exactly $2^k$ stagings, where $k$ is its number of free links on
+  $A \cap B$; a staging is a first stage on $A$ whose components are
+  accepted, and a second stage on $B$ over their residuals that is
+  accepted; and the union of every staging is accepted on $A \cup B$. 197
+  interactions from 30 random cases, and 628 from 120 biased ones. & 3\\
+M3 & Corollary~\ref{cor:free-links} with
+  Corollary~\ref{cor:multiplicities}(2): the series executed in two stages,
+  on $A$ and then on $B$, and in three stages, with a third random
+  selection, equals the prediction; 60 and 240 comparisons, from the same
+  cases. Staging differs from execution on $A \cup B$ in 4 and 21 of the
+  two-stage comparisons. & 3\\
+M4 & Corollary~\ref{cor:multiplicities}(2): staging commutes,
+  $(S_A)_B = (S_B)_A$, and the prediction of M3 holds, in 120 biased cases,
+  and in 120 cases with one obligation on $\sy c$, which makes forced links
+  on $\sy c$ common. & 3\\
+\bottomrule
+\end{tabularx}
+\caption{The checks of multiplicities. The degree is the largest power of
+$z$ compared.}
+\label{tab:multchecks}
+\end{table}
+
 \paragraph{Controls.}
 Some identities must fail without their hypotheses, and they do. The second
 identity of C4 fails for some $T$ with a literal on $A$, in 15 of 37 random
@@ -240,7 +303,11 @@ Example~\ref{ex:privacy}(1). Among random cases built as in L5 the two
 variants fail in 9 and in 51 of 150. In the second, the identity with the
 algebra side fails only when the executions of $S(X)$ on $A$ relative to
 $\ob(X)$ and to $O$ differ, and with the first of them in place of the
-second it holds in all 150 cases.
+second it holds in all 150 cases. In M4 two wrong predictions fail: the
+factor $m_f$ on every link, forced links included, fails in 1 of the 120
+biased cases and in 22 of the 120 cases with an obligation on $\sy c$; and
+execution on $A \cup B$ in one stage fails in 26 and in 11 of them, which
+are all the cases in which the prediction differs from it.
 
 \paragraph{What the checks can and cannot see.}
 An error on one side would have to be matched by an equal error on the
@@ -267,4 +334,9 @@ Corollary~\ref{cor:presentation}, so the checks test
 Theorem~\ref{thm:correspondence} directly only for trivial groups. The
 programmes are small, the degrees are at most $6$, except in C2, and the
 canonical forms are compared with their brute-force definitions only on
-lists of up to six items. The checks are evidence on examples, not proofs.
+lists of up to six items. The checks M1 to M4 have no algebra side: both of
+their sides list interactions, so they test
+Corollary~\ref{cor:free-links}, and Theorem~\ref{thm:multiplicities} only
+through Theorem~\ref{thm:correspondence}; and M2 counts stagings on a fixed
+set of instances, not up to isomorphism. The checks are evidence on
+examples, not proofs.
