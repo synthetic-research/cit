@@ -146,10 +146,8 @@ theorem actual_open_word {D d : Nat} {δ : Interaction (Source D)} {x : Nat → 
     refine ⟨fun z => ρ (slot (x j) z),?_,?_⟩
     · change _ = (leftArg Subtype.val δ (x j)).subst ρ
       rw [readFlow_left hb,Term.subst_rename]
-      rfl
     · change _ = (rightArg Subtype.val δ (x j)).subst ρ
       rw [readFlow_right hb,Term.subst_rename]
-      rfl
   have hlink : ∀ j, 0 ≤ j → j < 0+d → (f j).output = (f (j+1)).input ∧ r j = l (j+1) := by
     intro j hj hjd
     have he := h.1.2.2 j (by omega)
