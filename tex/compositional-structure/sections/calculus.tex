@@ -600,8 +600,9 @@ programme. Lemma~\ref{lem:inert} sharpens this.
 Obligations decide the requirement of every label, including the labels that
 a context brings. Two sets of obligations therefore behave alike in every
 context exactly when they require the same literals, among all literals and
-not only among the labels present. Section~\ref{sec:normal-forms}
-describes the classes of this equivalence.
+not only among the labels present. Sections~\ref{sec:normal-forms}
+and~\ref{sec:finite-symbols} describe the classes of this equivalence, and
+decide it over a finite set of symbols.
 
 \begin{proposition}[Equivalent obligations]\label{prop:obligations-equivalent}
 Let $O$ and $O'$ be sets of items and $A$ a set of symbols. The following are
@@ -1054,3 +1055,200 @@ In both cases the two sets have the hull $\{ \sy a^+(t) : t \text{ a term}
 \}$ on $A$, and the basis $\{ \sy a^+(x) \}$.
 \end{example}
 % status: by hand, proof in the paper
+
+\subsubsection{A finite set of symbols}\label{sec:finite-symbols}
+
+When $\Sym$ is infinite, finite sets of items have enough fresh symbols, and
+Theorem~\ref{thm:most-general}(2) decides their equivalence by matching. In
+this subsection $\Sym$ is finite. By
+Theorem~\ref{thm:ground-instances}(3), finite sets of items $O$ and $O'$ are
+equivalent on $A$ exactly when, for every $f \in A$ and every sign $s$,
+every term of $O_{f^s}$ lies in $\Hull(O'_{f^s})$ and every term of
+$O'_{f^s}$ lies in $\Hull(O_{f^s})$; only finitely many $f$ and $s$ make
+$O_{f^s}$ or $O'_{f^s}$ nonempty. And a literal $f^s(t)$ with $f \in A$ lies
+in $\Hull_A(O)$ exactly when $t \in \Hull(O_{f^s})$
+(Proposition~\ref{prop:hull}(3)). So both questions come down to deciding
+whether a term lies in the hull of a finite set of terms. The hull of the
+empty set is empty, since every term has a ground instance.
+
+The terms of \emph{height} $h$, for a number $h$, are
+\[
+  \mathcal{T}_0 := \{ z \}, \qquad
+  \mathcal{T}_{h+1} := \Sym \cup \{ (a, b) : a, b \in \mathcal{T}_h \},
+\]
+where $z$ is a variable, and the variables of $a$ and $b$ are renamed apart.
+They are finitely many, and the variables of a term of height $h$ lie at
+nodes of depth $h$. For a variable $x$ of a term $t$, let $r(x)$ be the
+least depth of a node of $t$ that holds $x$.
+
+\begin{theorem}[Deciding the hull]\label{thm:deciding-hull}
+Let $\Sym$ be finite, $T$ a finite nonempty set of terms, $d$ the greatest
+depth of a term of $T$, and $t$ a term. Let $U$ be the set of the instances
+of $t$ obtained by replacing each variable $x$ of $t$ with $r(x) \le d$ by a
+term of $\mathcal{T}_{d + 1 - r(x)}$, the variables of the replacing terms
+renamed apart from each other and from $t$. Then $U$ is finite, and
+$t \in \Hull(T)$ exactly when every term of $U$ is an instance of a term of
+$T$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:obligations}. Every ground instance of
+$t$ is an instance of a term of $U$; conversely, when a term of $U$ is an
+instance of no term of $T$, a ground instance of it built from terms of
+distinct depths lies outside $\Gr(T)$.
+
+\begin{corollary}[Deciding equivalence]\label{cor:deciding-equivalence}
+Let $\Sym$ be finite, $O$ and $O'$ finite sets of items, and $A$ a set of
+symbols. It is decidable whether $O$ and $O'$ are equivalent on $A$, and
+whether a literal lies in $\Hull_A(O)$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. By the reduction above, each question comes down to
+finitely many questions whether a term lies in the hull of a finite set of
+terms, each of which Theorem~\ref{thm:deciding-hull} decides with finitely
+many matchings.
+\end{proof}
+
+That this is decidable is classical. A term $t$ lies in $\Hull(T)$ exactly
+when the algebra of ground terms satisfies the sentence
+\[
+  \forall \vec x \; \bigvee_{u \in T} \exists \vec y_u \; (t = u),
+\]
+where $\vec x$ lists the variables of $t$, and $\vec y_u$ those of $u$,
+renamed apart from $\vec x$. The ground terms are the finite trees over a
+finite set of function symbols: the symbols, as constants, and the pairing.
+The first-order theory of finite trees over a finite set of symbols is
+decidable \cite[Thm.~5, p.~74]{ComonKirchner2001}.
+Theorem~\ref{thm:deciding-hull} gives an explicit procedure.
+
+The basis can be computed when the arguments are linear.
+
+\begin{proposition}[Linear arguments]\label{prop:linear}
+Let $\Sym$ be finite, and $T$ a finite nonempty set of linear terms whose
+greatest depth is $d$. Every node of depth greater than $d$ of a most
+general term of $\Hull(T)$ holds a variable. So $\Max(\Hull(T))$ is finite
+and computable, and so is $\Basis_A(O)$ for every finite set of items $O$
+whose literals on $A$ have linear arguments.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. Let $t \in \Hull(T)$ hold a symbol or a pair at a
+node $p$ with $|p| > d$, and let $t'$ be $t$ with the subterm at $p$ replaced
+by a variable $z$ that does not occur in $t$. Then $t$ is an instance of
+$t'$, and $t'$ is not an instance of $t$, since every instance of $t$ holds
+a symbol or a pair at $p$. We show that $t' \in \Hull(T)$, so that $t$ is
+not most general. Let $\sigma'(t')$ be a ground instance of $t'$, and let
+$\sigma$ agree with $\sigma'$ on the variables of $t'$ and send the other
+variables to $\nil$. Then $\sigma(t)$ is a ground instance of $t$, hence an
+instance of a term $u \in T$. The terms $\sigma(t)$ and $\sigma'(t')$ differ
+only at $p$ and below it, so they have the same nodes of depth at most $d$,
+and hold the same there. As $u$ is linear, a term is an instance of $u$
+exactly when it holds what $u$ holds at each node where $u$ holds a symbol
+or a pair, and these nodes have depth at most $d$. So $\sigma'(t')$ is an
+instance of $u$, and $\Gr(t') \subseteq \Gr(T)$.
+
+So every most general term of $\Hull(T)$ has depth at most $d + 1$. Up to
+variants there are finitely many terms of depth at most $d + 1$, since
+$\Sym$ is finite. Listing them, keeping those in $\Hull(T)$
+(Theorem~\ref{thm:deciding-hull}), and then the most general of these gives
+$\Max(\Hull(T))$, since every term of $\Hull(T)$ is an instance of a most
+general one (Lemma~\ref{lem:generalisations}(3)), which is on the list. For
+$\Basis_A(O)$, apply this to each nonempty $O_{f^s}$ with $f \in A$, which
+are finitely many (Corollary~\ref{cor:basis}(3)).
+\end{proof}
+
+Proposition~\ref{prop:linear} is close in spirit to a classical fact about
+complements. Over a finite signature, the ground terms that are not
+instances of a linear term are the ground instances of a finite set of
+terms, computed by an algorithm that Momigliano and Pfenning quote; they
+credit Lassez and Marriott with the seminal algorithm for relative
+complements of first-order terms, and with the restriction to linear terms
+\cite[Sec.~2, p.~3]{MomiglianoPfenning2001}. With nonlinear arguments, the
+basis of a finite set can be infinite.
+
+\begin{example}[An infinite basis]\label{ex:infinite-basis}
+Let $\Sym = \{\nil, \sy a\}$ and $A = \{\sy a\}$, let $T$ consist of the
+five terms
+\begin{gather*}
+  ((w, w), v), \quad (w, ((v_1, v_2), v_3)), \quad
+  (w, (v_3, (v_1, v_2))),\\
+  (w, (\nil, \sy a)), \quad (w, (\sy a, \nil)),
+\end{gather*}
+whose greatest depth is $3$, and let $O := \{ \sy a^+(u) : u \in T \}$. For
+a word $\pi$ over $\{1, 2\}$ and a term $t$, let $\pi[t]$ be the term that
+holds $t$ at the node $\pi$, a pair at each proper prefix of $\pi$, and
+distinct variables, not in $t$, at the other children of these pairs. For
+distinct variables $x$ and $y$, let
+\[
+  m_\pi := ((\pi[x], \pi[y]), (x, y)),
+\]
+where $\pi[x]$ and $\pi[y]$ have the same variables at the nodes off $\pi$,
+and these differ from $x$ and $y$. Then every $m_\pi$ is most general in
+$\Hull(T)$, and its depth is $|\pi| + 2$. So the basis $\Basis_A(O)$, which
+contains $\sy a^+(m_\pi)$ for every $\pi$ up to variants
+(Corollary~\ref{cor:basis}(3)), is infinite, although $O$ is finite.
+\end{example}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:obligations}. Membership in the basis is
+nevertheless decidable. The \emph{immediate generalisations} of a term $m$
+are the terms obtained from $m$ in one of three ways, with a variable $z$
+that does not occur in $m$:
+\begin{enumerate}
+\item replace a variable at some, but not all, of the nodes that hold it by
+  $z$;
+\item replace a symbol at some of the nodes that hold it, at least one, by
+  $z$;
+\item for distinct variables $y_1$ and $y_2$ that occur in $m$ only in
+  subterms $(y_1, y_2)$, replace each of these subterms by $z$.
+\end{enumerate}
+
+\begin{proposition}[Membership in the basis]\label{prop:basis-membership}
+Let $\Sym$ be finite, and $T$ a finite set of terms. A term $m$ is most
+general in $\Hull(T)$ exactly when $m \in \Hull(T)$ and no immediate
+generalisation of $m$ lies in $\Hull(T)$. So, for every finite set of items
+$O$, it is decidable whether a literal lies in $\Basis_A(O)$ up to variants.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. An immediate generalisation of $m$ has $m$ as an
+instance, by sending $z$ to the variable, the symbol or the pair that it
+replaced, and it has one variable more or one less than $m$. Variants have
+equally many variables, so it is not a variant of $m$, and not an instance
+of $m$ (Lemma~\ref{lem:generalisations}(1)). Hence no immediate
+generalisation of a most general term of $\Hull(T)$ lies in $\Hull(T)$.
+
+Conversely, let $m \in \Hull(T)$ be an instance of a term $g \in \Hull(T)$
+that is not an instance of $m$. By Lemma~\ref{lem:generalisations}, the
+generalisations of $m$ that are instances of $g$ and not variants of $m$
+fall into finitely many classes of variants, which the instance relation
+orders; let $g_1$ lie in a minimal class. Then $g_1 \in \Hull(T)$, since
+$\Hull(T)$ contains the instances of its terms, and $m = \theta(g_1)$ for a
+substitution $\theta$ that is not a renaming of the variables of $g_1$. So
+$g_1$ has a variable $z$ such that $\theta(z)$ is a symbol $c$, or a pair,
+or equal to $\theta(z')$ for another variable $z'$ of $g_1$. Let $g_2$ be,
+respectively, $g_1$ with $z$ replaced by $c$, $g_1$ with $z$ replaced by a
+pair $(z_1, z_2)$ of new variables, or $g_1$ with $z'$ replaced by $z$. Then
+$m$ is an instance of $g_2$, which is an instance of $g_1$ with one variable
+more or one less, hence not a variant of $g_1$; by the minimality of $g_1$,
+$g_2$ is a variant of $m$. So, up to a renaming, $g_1$ is obtained from $m$
+by replacing by a new variable, respectively, the symbol $c$ at the nodes
+where $g_1$ holds $z$; each subterm $(z_1, z_2)$, whose variables occur
+nowhere else; or the variable $z$ at the nodes where $g_1$ holds $z'$, which
+are some but not all of the nodes that hold $z$. So $g_1$ is a variant of an
+immediate generalisation of $m$, which therefore lies in $\Hull(T)$.
+
+Up to variants, $m$ has finitely many immediate generalisations, and
+membership in $\Hull(T)$ is decidable (Theorem~\ref{thm:deciding-hull}). By
+Corollary~\ref{cor:basis}(3), a literal $f^s(m)$ lies in $\Basis_A(O)$ up
+to variants exactly when $f \in A$ and $m$ is most general in
+$\Hull(O_{f^s})$.
+\end{proof}
+
+So the basis of a finite set of obligations over a finite set of symbols is
+a decidable set, finite and computable when the arguments are linear, and
+possibly infinite otherwise.

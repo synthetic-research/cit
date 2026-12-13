@@ -5,12 +5,16 @@
 This appendix proves by hand results that the main text states without a
 full proof: in Appendix~\ref{app:representations}, representation results
 of Section~\ref{sec:reconstruction}; in Appendix~\ref{app:limits}, limit
-results of Section~\ref{sec:limits}; and in
+results of Section~\ref{sec:limits}; in
 Appendix~\ref{app:explicit-forms}, the claims of
-Section~\ref{sec:explicit-forms} about explicit forms. The library states
-none of them, except the conclusion of Proposition~\ref{prop:redundancy},
-which is its theorem \leanref{F29}. Appendix~\ref{app:check} describes a
-computation that checks the staging theorem on small ground programmes. In
+Section~\ref{sec:explicit-forms} about explicit forms; and in
+Appendix~\ref{app:obligations}, results of Section~\ref{sec:finite-symbols}
+on obligations. The library states none of them, except the conclusion of
+Proposition~\ref{prop:redundancy}, which is its theorem \leanref{F29}.
+Appendix~\ref{app:check} describes a computation that checks the staging
+theorem on small ground programmes, and
+Appendix~\ref{app:check-multiplicities} one that checks staging with
+multiplicities on small programmes with variables. In
 the first two, as in those sections, the completion is structural
 maximality, so that $X_A$ is $X^{\sm}_A$, and a final execution selects
 every symbol, as in $X_{\Sym}$.
@@ -685,6 +689,142 @@ every class. On counts, staging by parts can still differ:
 Example~\ref{ex:symmetry} satisfies \cond{separated}, and none of its plain
 residuals has a literal, so by~(1) the two sides of~(3) have the classes and
 plain residuals of its staged and direct executions, which differ on counts.
+
+% ===========================================================================
+\subsection{Obligations over a finite set of symbols}\label{app:obligations}
+% ===========================================================================
+
+We prove here Theorem~\ref{thm:deciding-hull} and the claims of
+Example~\ref{ex:infinite-basis}. Nodes, depths and the matching of terms
+are as in Section~\ref{sec:normal-forms}. Both proofs separate distinct
+terms by ground instances built from the terms $\nil_n$ of depth $n$, with
+$\nil_0 := \nil$ and $\nil_{n+1} := (\nil_n, \nil)$.
+
+\begin{lemma}[Separating instances]\label{lem:separating}
+Let $(s_k, s'_k)$, for $k = 1, \dots, K$, be pairs of distinct terms, let
+$N$ be greater than the depth of each of them, and let $x_0, \dots, x_J$ be
+their variables. Let $\sigma$ send $x_j$ to $\nil_{N(j+1)}$ for each $j$,
+and every other variable to $\nil$. Then $\sigma(s_k) \ne \sigma(s'_k)$ for
+every $k$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. Fix $k$, and write $s := s_k$ and $s' := s'_k$.
+Since $s \ne s'$, there is a node $r$ of both at which they hold different
+things: two different variables, a variable and something else, two
+different symbols, or a symbol and a pair. We show that the subterms of
+$\sigma(s)$ and $\sigma(s')$ at $r$ differ. If neither holds a variable at
+$r$, $\sigma$ keeps what each holds there. If they hold $x_i$ and $x_j$ with
+$i \ne j$, the terms $\nil_{N(i+1)}$ and $\nil_{N(j+1)}$ have different
+depths. Otherwise one of them holds a variable $x_j$, whose image has the
+depth $N(j+1)$, a multiple of $N$, and the other holds a symbol or a pair,
+with the subterm $w$. If $w$ is ground, $\sigma(w) = w$ has depth less than
+$N$. If not, every node of $w$ that holds a variable has a depth $q$ with
+$0 < q < N$, and the nodes of $\sigma(w)$ below it reach the depth
+$q + N(i+1) > N$ when it holds $x_i$, while the other nodes of $\sigma(w)$
+have depth less than $N$. So the depth of $\sigma(w)$ is $q + N(i+1)$ for
+one such node, which is not a multiple of $N$.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{thm:deciding-hull}.}
+We prove this by hand. By induction on $h$, every ground term is an instance
+of exactly one term of $\mathcal{T}_h$: for $h = 0$ this is clear, and for
+$h > 0$ a symbol is an instance of itself only, and a pair $(g_1, g_2)$ only
+of the terms $(a, b)$ with $g_1$ an instance of $a$ and $g_2$ of $b$, whose
+variables are apart. Since
+$\Sym$ is finite, each $\mathcal{T}_h$ is finite, and so is $U$.
+
+If every term of $U$ is an instance of a term of $T$, let $\sigma(t)$ be a
+ground instance of $t$. For each variable $x$ of $t$ with $r(x) \le d$, the
+term $\sigma(x)$ is an instance of one term of $\mathcal{T}_{d+1-r(x)}$, and
+these terms give a term of $U$ of which $\sigma(t)$ is an instance, since
+their variables are apart from each other and from $t$. So $\sigma(t)$ is an
+instance of a term of $T$, and $t \in \Hull(T)$.
+
+Conversely, let $t' \in U$ be an instance of no term of $T$; we build a
+ground instance of $t'$, hence of $t$, outside $\Gr(T)$. Every variable of
+$t'$ lies at nodes of depth at least $d + 1$: a variable $x$ of $t$ with
+$r(x) > d$ lies only at such nodes, and a variable of a term of
+$\mathcal{T}_{d+1-r(x)}$ that replaces $x$ lies at depth $d + 1 - r(x)$ in
+it, at a node of $t$ of depth at least $r(x)$. So a ground instance of
+$t'$ has the same nodes of depth at most $d$ as $t'$, and holds there what
+$t'$ holds. Let $u \in T$. Since $t'$ is not an instance of $u$,
+either $u$ holds a symbol or a pair at a node $p$, of depth at most $d$,
+where $t'$ does not hold the same, or $u$ holds one variable at two nodes
+$p$ and $q$ of $t'$ with $t'|_p \ne t'|_q$. In the first case no ground
+instance of $t'$ is an instance of $u$. Let $\sigma$ be the substitution of
+Lemma~\ref{lem:separating} for the pairs $(t'|_p, t'|_q)$ of the second
+case, one for each such $u$. Then $\sigma(t')$ has the distinct subterms
+$\sigma(t'|_p)$ and $\sigma(t'|_q)$ at $p$ and $q$, so it is not an instance
+of $u$ either. Hence the ground instance $\sigma(t')$ of $t$ lies outside
+$\Gr(T)$.
+
+\paragraph{Proof of Example~\ref{ex:infinite-basis}.}
+We prove this by hand. Call the five terms of $T$ (1) to (5), in order. A
+ground term lies in $\Gr(T)$ exactly when it is a pair $(P, Q)$ such that
+$P = (G, G)$ for a ground term $G$, by (1), or $Q$ is a pair with a pair as
+a component, by (2) and (3), or $Q$ is $(\nil, \sy a)$ or $(\sy a, \nil)$,
+by (4) and (5). The term $\pi[x]$ has depth $|\pi|$, so $m_\pi$ has depth
+$|\pi| + 2$.
+
+\emph{$m_\pi$ lies in $\Hull(T)$.} Let $\sigma$ be a ground substitution. If
+$\sigma(x) = \sigma(y)$, then $\sigma(\pi[x]) = \sigma(\pi[y])$, and
+$\sigma(m_\pi)$ is an instance of (1). Otherwise $\sigma(x)$ or $\sigma(y)$
+is a pair, and $\sigma(m_\pi)$ is an instance of (2) or (3), or they are
+the two symbols, and $\sigma(m_\pi)$ is an instance of (4) or (5).
+
+\emph{$m_\pi$ is most general.} Let $g \in \Hull(T)$ with
+$m_\pi = \theta(g)$; we show that $g$ is a variant of $m_\pi$. The term $g$
+is not a symbol, since $\theta(g)$ is a pair, and not a variable, since
+$\nil$ lies outside $\Gr(T)$. So $g = (g_1, g_2)$, with
+$\theta(g_1) = (\pi[x], \pi[y])$ and $\theta(g_2) = (x, y)$, and $g_2$ is a
+variable $Z$ or a pair $(x', y')$ of distinct variables with
+$\theta(x') = x$ and $\theta(y') = y$, since a substitution sends a symbol
+to itself and a pair to a pair.
+
+For every ground $\sigma$ with $\sigma(g_2) = (\nil, \nil)$, the term
+$\sigma(g)$ lies in $\Gr(T)$ by (1) only, so $\sigma(g_1)$ is a pair of
+equal terms. The term $g_1$ is not a symbol, since $\theta(g_1)$ is a pair,
+and not a variable. It is neither $x'$ nor $y'$, since $\theta(g_1)$ is a
+pair; if it is a variable that does not occur in $g_2$, sending it to
+$\nil$ and $g_2$ to $(\nil, \nil)$ gives a ground instance of $g$ outside
+$\Gr(T)$; and if $g_1 = Z = g_2$, sending $Z$ to $\nil$ does. So
+$g_1 = (G_1, G_2)$, with $\theta(G_1) = \pi[x]$ and $\theta(G_2) = \pi[y]$,
+and $\sigma(G_1) = \sigma(G_2)$ for every ground $\sigma$ with
+$\sigma(g_2) = (\nil, \nil)$.
+
+The term $g_2$ is not a variable. If $g_2 = Z$, then $Z$ occurs neither in
+$G_1$ nor in $G_2$, since $\theta(Z) = (x, y)$ is a subterm neither of
+$\pi[x]$, which does not contain $y$, nor of $\pi[y]$, which does not
+contain $x$. Changing a ground $\sigma$ at $Z$ to $(\nil, \nil)$ changes
+neither $\sigma(G_1)$ nor $\sigma(G_2)$, so $\sigma(G_1) = \sigma(G_2)$ for
+every ground $\sigma$, and $G_1 = G_2$ by Lemma~\ref{lem:separating}; then
+$\pi[x] = \theta(G_1) = \theta(G_2) = \pi[y]$, which is false.
+
+So $g_2 = (x', y')$. Let $G'_i$ be $G_i$ with $\nil$ in place of $x'$ and
+$y'$. Then $\sigma(G'_1) = \sigma(G'_2)$ for every ground $\sigma$, so
+$G'_1 = G'_2$ by Lemma~\ref{lem:separating}. The term $G'_i$ has the nodes
+of $G_i$, and holds what $G_i$ holds, except $\nil$ where $G_i$ holds $x'$
+or $y'$. Every node of $G_1$ is a node of $\theta(G_1) = \pi[x]$. Suppose
+that $G_1$ holds a variable $V$ at a prefix $p$ of $\pi$, with $V \ne x'$
+if $p = \pi$. Then $V$ is neither $x'$ nor $y'$, since $\theta(V)$ is the
+subterm of $\pi[x]$ at $p$, which is a pair if $p \ne \pi$, and $x$ if
+$p = \pi$. So $G'_1$ holds $V$ at $p$, and so do $G'_2$ and $G_2$; then
+$x$ occurs in $\theta(G_2) = \pi[y]$, which is false. Hence, following
+$\pi$ from the root, $G_1$ holds a pair at every proper prefix of $\pi$,
+since it holds neither a variable nor a symbol there, and at $\pi$ it holds
+a variable, since $\theta(G_1)$ holds $x$ there, which is $x'$. At each other
+child $q$ of a proper prefix of $\pi$, the term $\theta(G_1)$ holds the
+variable of $\pi[x]$ there, so $G_1$ holds a variable $V_q$, which is
+neither $x'$ nor $y'$, and the $V_q$ are distinct, since their images are.
+These are all the nodes of $G_1$. Then $G_2$ has the nodes of
+$G'_2 = G'_1$: it holds a pair at every proper prefix of $\pi$ and $V_q$ at
+each $q$, and at $\pi$ it holds $\nil$, $x'$ or $y'$, whose image under
+$\theta$ is the subterm $y$ of $\pi[y]$ there, so it holds $y'$. So
+$g = ((G_1, G_2), (x', y'))$ is the image of $m_\pi$ under the renaming
+that sends $x$ to $x'$, $y$ to $y'$, and the variable of $\pi[x]$ at each
+$q$ to $V_q$.
 
 % ===========================================================================
 \subsection{The computed check of the staging theorem}\label{app:check}
