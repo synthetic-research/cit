@@ -98,7 +98,7 @@ theorem split_open_run {D d : Nat} {δ : Interaction (SplitSource D)} {x : Nat �
     intro j hj
     change flowAt Subtype.val δ fallback (x j) ∈ combined D
     rw [flowAt_eq fallback (ho.1.1 j hj)]
-    exact δ.instances[x j].property
+    exact (δ.instances[x j]'(ho.1.1 j hj)).property
   have h₀ := ho.1.1 0 (Nat.zero_le _)
   have hd := ho.1.1 d (Nat.le_refl _)
   have hneg := (path_unlinked ho ha.admissible hc (neg (x 0))).mpr (Or.inl rfl)
