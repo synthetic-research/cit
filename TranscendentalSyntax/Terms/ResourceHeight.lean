@@ -109,7 +109,7 @@ theorem allRules_mono (p : Path Symbol) {P Q : Term Symbol → Term Symbol → P
 
 /-- Height preservation for any principal unifier of a fresh balanced path,
 without needing linearity, an iteration of binary products, or a cap. -/
-theorem principal_height (p : Path Symbol) (hs : p.scoped)
+theorem principal_height (p : Path Symbol) (hs : p.freshScopes)
     (H : Nat) (hp : p.allRules (balancedRule H))
     {μ : Nat → Term Symbol} (hm : Principal p.equations μ) (c : Symbol) :
     height (p.first.subst μ) ≤ H ∧ height (p.last.subst μ) ≤ H := by
@@ -125,7 +125,7 @@ theorem principal_height (p : Path Symbol) (hs : p.scoped)
 
 /-- CR1.C: the explicit size of both principal endpoints is polynomial
 in the maximal source size and height, independent of word length. -/
-theorem principal_size (p : Path Symbol) (hs : p.scoped)
+theorem principal_size (p : Path Symbol) (hs : p.freshScopes)
     (M H : Nat)
     (hp : p.allRules (fun a b => capTwoRule M a b ∧ balancedRule H a b))
     {μ : Nat → Term Symbol} (hm : Principal p.equations μ) (c : Symbol) :
