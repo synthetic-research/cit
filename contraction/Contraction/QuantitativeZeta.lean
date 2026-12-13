@@ -4092,6 +4092,78 @@ theorem split_scanner_unique_iso (D : Nat)
     ResourceScanner.Split.flowAt_eq _ (hg.1.1 _ hi)] at hf
   exact Subtype.ext hf.symm
 
+
+/-- The exact word determines a single closed execution class. -/
+theorem split_scanner_closed_subsingleton (D : Nat) :
+    Subsingleton (Execution (ResourceInteraction.programme
+      (Subtype.val : ResourceScanner.Split.SplitSource D → Flow ResourceScanner.Sym))
+      ResourceScanner.Split.selected .closed) := by
+  constructor
+  intro c c'
+  let P := ResourceInteraction.programme
+    (Subtype.val : ResourceScanner.Split.SplitSource D → Flow ResourceScanner.Sym)
+  let A := ResourceScanner.Split.selected
+  let δ := Execution.rep P A .closed c
+  let γ := Execution.rep P A .closed c'
+  have ha := Execution.rep_accepted P A .closed c
+  have hb := Execution.rep_accepted P A .closed c'
+  have h := (isomorphic_iff_nonempty_instanceIso
+    (linksAtInstances_of_admissible ha.admissible)
+    (linksAtInstances_of_admissible hb.admissible)).mpr
+      (split_scanner_unique_iso D δ γ ha hb)
+  exact (Execution.mk_out P A .closed c).symm.trans
+    ((Quotient.sound h).trans (Execution.mk_out P A .closed c'))
+
+/-- Every selected literal must have a partner before closed and
+structurally maximal completion may be identified. This is a
+source-side obligation, independent of solvability of whole paths. -/
+theorem maximal_closed_of_partners {F : H → Clause Symbol} {A : Symbol → Prop}
+    (hp : ∀ i k a, (F i)[k]? = some (Item.literal a) →
+      A a.symbol → HasPartner F a)
+    (δ : Interaction H) :
+    δ.Accepted F A .maximal ↔ δ.Accepted F A .closed := by
+  constructor
+  · intro h
+    refine ⟨h.admissible,h.solvable,?_⟩
+    intro o a ho hs
+    obtain ⟨i,_,hi⟩ := Interaction.item_eq_some.mp (Interaction.literal_eq_some.mp ho)
+    exact h.complete o a ho ⟨hs,hp i o.pos a hi hs⟩
+  · intro h
+    exact ⟨h.admissible,h.solvable,fun o a ho hs => h.complete o a ho hs.1⟩
+
+/-- Conditional weighted-hiding quotient uniqueness. The explicit
+partner hypothesis is not discharged by a closed execution theorem. -/
+theorem split_scanner_enriched_subsingleton (D : Nat)
+    (hp : ∀ (i : ResourceScanner.Split.SplitSource D) k a,
+      (ResourceInteraction.programme Subtype.val i)[k]? = some (Item.literal a) →
+      ResourceScanner.Split.selected a.symbol →
+        HasPartner (ResourceInteraction.programme Subtype.val :
+          ResourceScanner.Split.SplitSource D → Clause ResourceScanner.Sym) a) :
+    Subsingleton (EnrichedExecution
+      (EnrichedObject.embed (ResourceInteraction.programme
+        (Subtype.val : ResourceScanner.Split.SplitSource D → Flow ResourceScanner.Sym)))
+      ResourceScanner.Split.selected) := by
+  constructor
+  intro c c'
+  let P := ResourceInteraction.programme
+    (Subtype.val : ResourceScanner.Split.SplitSource D → Flow ResourceScanner.Sym)
+  let X := EnrichedObject.embed P
+  let A := ResourceScanner.Split.selected
+  let δ := EnrichedExecution.rep X A c
+  let γ := EnrichedExecution.rep X A c'
+  have ha := EnrichedExecution.rep_accepted X A c
+  have hb := EnrichedExecution.rep_accepted X A c'
+  have hδ : δ.Accepted P A .closed :=
+    (maximal_closed_of_partners hp δ).mp (EnrichedObject.accepted_embed.mp ha)
+  have hγ : γ.Accepted P A .closed :=
+    (maximal_closed_of_partners hp γ).mp (EnrichedObject.accepted_embed.mp hb)
+  have hi := (isomorphic_iff_nonempty_instanceIso
+    (linksAtInstances_of_admissible hδ.admissible)
+    (linksAtInstances_of_admissible hγ.admissible)).mpr
+      (split_scanner_unique_iso D δ γ hδ hγ)
+  exact (EnrichedExecution.mk_rep X A c).symm.trans
+    ((EnrichedExecution.mk_eq_mk X A).mpr hi |>.trans (EnrichedExecution.mk_rep X A c'))
+
 end ScannerAutomorphisms
 
 end QuantitativeZeta
