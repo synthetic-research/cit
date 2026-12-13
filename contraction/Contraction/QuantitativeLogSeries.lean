@@ -25,20 +25,21 @@ theorem logSeries_lt_one {x : ℝ≥0∞} (hx : x < 1) :
   intro n
   rw [ENNReal.ofReal_div_of_pos (by positivity), ENNReal.ofReal_pow ENNReal.toReal_nonneg,
     ENNReal.ofReal_toReal hf]
-  simp
+  rw [← Nat.cast_add_one,ENNReal.ofReal_natCast,Nat.cast_add_one]
 
 theorem logSeries_one : logSeries 1 = ∞ := by
   by_contra h
   have hs := ENNReal.summable_toReal h
   have hs' : Summable (fun n : ℕ => (1 / ((n : ℝ)+1))) := by
-    simpa [logSeries, ENNReal.toReal_div] using hs
+    change Summable (fun n : ℕ => (1^(n+1) / ((n+1 : ℕ) : ℝ≥0∞)).toReal) at hs
+    simpa only [one_pow,ENNReal.toReal_div,ENNReal.toReal_one,ENNReal.toReal_natCast,Nat.cast_add_one] using hs
   apply Real.not_summable_one_div_natCast
   apply (summable_nat_add_iff 1).mp
   simpa using hs'
 
 theorem logSeries_mono : Monotone logSeries := by
   intro x y h
-  exact ENNReal.tsum_le_tsum (fun n => div_le_div_right' (pow_le_pow_left' h _) _)
+  exact ENNReal.tsum_le_tsum (fun n => mul_le_mul_right' (pow_le_pow_left' h _) _)
 
 theorem logSeries_ge_one {x : ℝ≥0∞} (hx : 1 ≤ x) :
     logSeries x = ∞ := by
