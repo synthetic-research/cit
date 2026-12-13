@@ -1193,8 +1193,8 @@ end MaskedDeletion
 /-! ## Deleting masked flows while retaining arbitrary tests -/
 
 section FlowDeletion
-universe u
-variable {I K : Type u} [Fintype I]
+universe u u'
+variable {I : Type u} {K : Type u'} [Fintype I]
 
 def FlowMasked (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
     (i : I) : Prop :=
@@ -2005,8 +2005,8 @@ are already linked. No surjectivity assumption is necessary here.
 -/
 
 section ZeroExtension
-universe u
-variable {I J : Type u} [DecidableEq Symbol]
+universe u u'
+variable {I : Type u} {J : Type u'} [DecidableEq Symbol]
 variable (e : I → J) (P : I → Clause Symbol) (Q : J → Clause Symbol)
 variable (A : Symbol → Prop)
 
@@ -2172,8 +2172,8 @@ end ZeroExtension
 
 /-! ## Aggregation in a fixed arbitrary context -/
 section ContextAggregation
-universe u
-variable {I J K : Type u} [Fintype I]
+universe u u' u''
+variable {I : Type u} {J : Type u'} {K : Type u''} [Fintype I]
 
 /-- The context labels are untouched by the coarse map. -/
 def contextIndexMap (e : I → J) : I ⊕ K → J ⊕ K :=
@@ -2268,7 +2268,8 @@ end ContextAggregation
 /-! ## Common finite support normalization -/
 
 section CommonSupport
-variable {I K : Type v} [Fintype I]
+universe u
+variable {I K : Type u} [Fintype I]
 
 /-- The default branch is never read on a support of packed pairs. -/
 def unpackPair (s : Term Symbol) : GroundProbe.Pair Symbol :=
@@ -2438,7 +2439,7 @@ theorem contextual_normal_support
 normal forms implies equality of actual scalar observations for
 every unchanged arbitrary clause context and every selection. -/
 theorem contextual_normal_adequacy
-    {J : Type v} [Fintype J]
+    {J : Type u} [Fintype J]
     (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
     (w : I → ℝ≥0∞) (v : J → ℝ≥0∞)
     (h : ∀ s, indexedNormal (fun i => pack (P i)) w s =
