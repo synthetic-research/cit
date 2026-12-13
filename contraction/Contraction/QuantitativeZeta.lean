@@ -582,5 +582,115 @@ theorem normal_zeta_iff (fresh : FreshSupply Symbol)
     unfold zeta
     exact Finset.sum_congr rfl (fun t ht => h t (Finset.mem_filter.mp ht).1)
 
+
+/-! ## Presentation-independent normal form of finite indexed families -/
+
+section IndexedNormal
+universe u
+variable {I J : Type u} [Fintype I] [Fintype J]
+
+noncomputable def representativeSupport (P : I → Term Symbol) : Finset (Term Symbol) := by
+  classical
+  exact Finset.univ.image (fun i => representative (P i))
+
+theorem mem_representativeSupport (P : I → Term Symbol) (i : I) :
+    representative (P i) ∈ representativeSupport P := by
+  classical
+  exact Finset.mem_image.mpr ⟨i,Finset.mem_univ _,rfl⟩
+
+theorem representativeSupport_fixed (P : I → Term Symbol)
+    (s : Term Symbol) (hs : s ∈ representativeSupport P) : representative s = s := by
+  classical
+  obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hs
+  exact representative_idem _
+
+/-- The coefficient function of the normal form, on all variant
+classes. Its support is finite; omitted coefficients are zero. -/
+noncomputable def indexedNormal (P : I → Term Symbol) (a : I → ℝ≥0∞)
+    (s : Term Symbol) : ℝ≥0∞ :=
+  normalWeight (representativeSupport P) (aggregate P a) (representative s)
+
+theorem indexedNormal_variant (P : I → Term Symbol) (a : I → ℝ≥0∞)
+    {s t : Term Symbol} (h : Variant s t) :
+    indexedNormal P a s = indexedNormal P a t := by
+  unfold indexedNormal
+  rw [(representative_eq_iff s t).mpr h]
+
+theorem indexedNormal_on_extension (P : I → Term Symbol) (a : I → ℝ≥0∞)
+    (T : Finset (Term Symbol)) (hT : representativeSupport P ⊆ T)
+    (s : Term Symbol) :
+    indexedNormal P a s = normalWeight T (aggregate P a) (representative s) := by
+  classical
+  have he : StrictMasked (representativeSupport P) (aggregate P a) (representative s) ↔
+      StrictMasked T (aggregate P a) (representative s) := by
+    constructor
+    · rintro ⟨t,ht,hst,hts,ha⟩
+      exact ⟨t,hT ht,hst,hts,ha⟩
+    · rintro ⟨t,_,hst,hts,ha⟩
+      have ht : t ∈ representativeSupport P := by
+        by_contra hn
+        have hz := aggregate_eq_zero_of_absent P a (representativeSupport P)
+          (mem_representativeSupport P) t hn
+        exact zero_ne_top (hz.symm.trans ha)
+      exact ⟨t,ht,hst,hts,ha⟩
+  unfold indexedNormal normalWeight
+  rw [he]
+
+theorem indexedNormal_absent (P : I → Term Symbol) (a : I → ℝ≥0∞)
+    (s : Term Symbol) (hs : representative s ∉ representativeSupport P) :
+    indexedNormal P a s = 0 := by
+  classical
+  have hz := aggregate_eq_zero_of_absent P a (representativeSupport P)
+    (mem_representativeSupport P) _ hs
+  unfold indexedNormal normalWeight
+  rw [hz]
+  split <;> rfl
+
+/-- Two finite indexed extended-real pattern families have identical
+ground weights exactly when their canonical normal coefficients
+agree on every variant class. No common source support is assumed. -/
+theorem indexed_normal_iff (fresh : FreshSupply Symbol)
+    (P : I → Term Symbol) (Q : J → Term Symbol) (a : I → ℝ≥0∞) (b : J → ℝ≥0∞) :
+    (∀ x, GroundTerm x → indexedZeta P a x = indexedZeta Q b x) ↔
+      (∀ s, indexedNormal P a s = indexedNormal Q b s) := by
+  classical
+  let T := representativeSupport P ∪ representativeSupport Q
+  have hPT : representativeSupport P ⊆ T := Finset.subset_union_left
+  have hQT : representativeSupport Q ⊆ T := Finset.subset_union_right
+  have hfix : ∀ s ∈ T, representative s = s := by
+    intro s hs
+    rcases Finset.mem_union.mp hs with hs | hs
+    · exact representativeSupport_fixed P s hs
+    · exact representativeSupport_fixed Q s hs
+  have hsep : ∀ s ∈ T, ∀ t ∈ T, Variant s t → s = t := by
+    intro s hs t ht hv
+    rw [← hfix s hs,← hfix t ht]
+    exact (representative_eq_iff _ _).mpr hv
+  have hzP := zeta_aggregate P a T (fun i => hPT (mem_representativeSupport P i))
+  have hzQ := zeta_aggregate Q b T (fun j => hQT (mem_representativeSupport Q j))
+  constructor
+  · intro h
+    have hz : ∀ x, GroundTerm x → zeta T (aggregate P a) x = zeta T (aggregate Q b) x := by
+      intro x hx
+      rw [hzP,hzQ]
+      exact h x hx
+    have hn := (normal_zeta_iff fresh T _ _ hsep).mp hz
+    intro s
+    by_cases hs : representative s ∈ T
+    · rw [indexedNormal_on_extension P a T hPT,indexedNormal_on_extension Q b T hQT]
+      exact hn _ hs
+    · rw [indexedNormal_absent P a s (fun hp => hs (hPT hp)),
+        indexedNormal_absent Q b s (fun hq => hs (hQT hq))]
+  · intro h x hx
+    rw [← hzP,← hzQ]
+    apply (normal_zeta_iff fresh T _ _ hsep).mpr _ x hx
+    intro s hs
+    have he := h s
+    rw [indexedNormal_on_extension P a T hPT,
+      indexedNormal_on_extension Q b T hQT,hfix s hs] at he
+    exact he
+
+end IndexedNormal
+
 end QuantitativeZeta
 end Contraction
