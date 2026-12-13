@@ -284,7 +284,8 @@ def nodes : Term Symbol → Nat
   | .pair a b => 1 + nodes a + nodes b
 
 theorem nodes_pos (t : Term Symbol) : 0 < nodes t := by
-  cases t <;> simp [nodes] <;> omega
+  cases t <;> simp [nodes]
+  omega
 
 theorem nodes_le_subst (ρ : Nat → Term Symbol) (t : Term Symbol) :
     nodes t ≤ nodes (t.subst ρ) := by
