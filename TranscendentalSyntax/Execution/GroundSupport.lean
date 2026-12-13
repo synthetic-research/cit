@@ -120,7 +120,7 @@ theorem support_commutes [DecidableEq Symbol] (D : Clause Symbol) :
         cases hi : δ.item P o with
         | none => simp [hi] at ho
         | some w =>
-          have hx' : (w.rename (slot o.inst)).subst (merged c γ) = x := Option.some.inj ho
+          have hx' : (w.rename (slot o.inst)).subst (merged c γ) = x := Option.some.inj (by simpa only [hi,Option.map_some] using ho)
           rw [← hx']
           exact ground_item_subst _ (merged_ground c γ) _ τ
       have hf' : ∀ x ∈ D, x.subst τ = x := fun x hx => hf x (hperm.mem_iff.mpr hx)
