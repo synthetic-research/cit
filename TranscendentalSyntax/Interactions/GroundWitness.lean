@@ -94,8 +94,8 @@ theorem argument_ground (o : Occurrence) :
     rw [Term.subst_rename]
     simp only [merged_slot]
 
-/-- Grounded literal arguments are unchanged by every substitution. -/
 include c in
+/-- Grounded literal arguments are unchanged by every substitution. -/
 theorem argument_is_ground {o : Occurrence} {t : Term Symbol}
     (ht : δ.argument (programme P) o = some t) : GroundTerm t := by
   rw [argument_ground P c δ] at ht
