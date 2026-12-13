@@ -1341,6 +1341,7 @@ def colourPos (f : Colouring e Γ) :
 theorem colour_index (f : Colouring e Γ) (n : Fin Γ.instances.length) :
     (colourInteraction e Γ f).instances[colourPos e Γ f n] = (f n).val := by
   simp [colourInteraction,colourPos]
+  rfl
 
 theorem colour_index_symm (f : Colouring e Γ)
     (n : Fin (colourInteraction e Γ f).instances.length) :
@@ -1394,9 +1395,9 @@ def colourIso (f h : Colouring e Γ) (g : InstanceIso Γ Γ)
       (colourInteraction e Γ f).instances[n]
     have hh := colour_index e Γ h (g.toEquiv m)
     have hf := colour_index_symm e Γ f n
-    refine hh.trans (?_.trans hf.symm)
-    change (h (g.toEquiv m)).val = (f m).val
-    rw [← hg,colour_smul_val,Equiv.symm_apply_apply]
+    have he : (h (g.toEquiv m)).val = (f m).val := by
+      rw [← hg,colour_smul_val,Equiv.symm_apply_apply]
+    exact hh.trans (he.trans hf.symm)
   linked_iff n m p q := by
     let n' := (colourPos e Γ f).symm n
     let m' := (colourPos e Γ f).symm m
@@ -1528,7 +1529,7 @@ end Colourings
 
 section CoarseClasses
 universe u u'
-variable {I : Type u} {J : Type u'} [DecidableEq Symbol]
+variable {I : Type u} {J : Type u'}
 variable (e : I → J) (P : I → Clause Symbol) (Q : J → Clause Symbol)
 variable (he : ∀ i, Q (e i) = P i) (hs : Function.Surjective e)
 variable (A : Symbol → Prop)
@@ -1550,7 +1551,7 @@ def coarseClass :
   Quotient.lift
     (fun x => EnrichedExecution.mk _ A (x.val.reindex e)
       (coarse_accepted e P Q he hs A x.val x.property))
-    (fun x y h => (EnrichedExecution.mk_eq_mk _ A).mpr
+    (fun _ _ h => (EnrichedExecution.mk_eq_mk _ A).mpr
       (Interaction.Isomorphic.reindex e h))
 
 theorem coarseClass_mk (δ : Interaction I)
@@ -1634,7 +1635,7 @@ theorem colourClass_image_eq_fibre [Fintype (Colouring e Γ)]
   constructor
   · rintro ⟨f,rfl⟩
     exact coarse_colourClass e P Q he hs A Γ hΓ f
-  · exact colourClass_surjective_fibre e P Q he hs A Γ hΓ
+  · exact colourClass_surjective_fibre e P Q he hs A Γ hΓ c
 
 
 /-- The counting hypothesis of weighted fibre summation follows
@@ -1695,7 +1696,7 @@ theorem colourClass_weighted_sum
     have hi := EnrichedExecution.isomorphic_rep (EnrichedObject.embed P) A
       (colourInteraction e Γ f) ha
     obtain ⟨g⟩ := hi
-    change interactionWeight w (EnrichedExecution.rep _ A (c f)) = _
+    change interactionWeight w (EnrichedExecution.rep _ A (EnrichedExecution.mk _ A (colourInteraction e Γ f) ha)) = _
     rw [interactionWeight_eq (InstanceIso.ofIso g)]
     unfold interactionWeight
     rw [← Fin.prod_univ_fun_getElem]
