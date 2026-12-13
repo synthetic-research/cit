@@ -1,5 +1,5 @@
 import Contraction.QuantitativeLengthSum
-import Contraction.QuantitativeLogSeries
+import Contraction.QuantitativeTomography
 import TranscendentalSyntax.Composition.Hiding.Embedding
 
 /-!
@@ -212,6 +212,26 @@ theorem weightedExecution_probe_finite_iff [Fintype (Matching P s t)] (hne : a �
       (fun i => i.elim q w) (probeSelection a b) [] < ∞ ↔
         q * (∑ i : Matching P s t,w i.val) < 1 := by
   rw [weightedExecution_probe_scalar,scalarSum_finite_iff hne hs ht]
+
+
+/-- Rational reverse probes determine the total pair weight directly
+through the actual empty-residual coefficient of enriched execution.
+The two source index types need not agree. -/
+theorem weightedExecution_rational_tomography {κ : Type u}
+    {Q : κ → Term Symbol × Term Symbol}
+    [Fintype (Matching P s t)] [Fintype (Matching Q s t)]
+    (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTerm t)
+    (w : ι → ℝ≥0∞) (v : κ → ℝ≥0∞)
+    (h : ∀ q : ℚ, 0 < q →
+      (weightedExecution (EnrichedObject.embed (ProbeProgramme a b P s t))
+        (fun i => i.elim (ENNReal.ofReal (q : ℝ)) w) (probeSelection a b) [] < ∞ ↔
+       weightedExecution (EnrichedObject.embed (ProbeProgramme a b Q s t))
+        (fun i => i.elim (ENNReal.ofReal (q : ℝ)) v) (probeSelection a b) [] < ∞)) :
+    (∑ i : Matching P s t, w i.val) = ∑ j : Matching Q s t, v j.val := by
+  apply rational_threshold_ext
+  intro q hq
+  exact (weightedExecution_probe_finite_iff hne hs ht w _).symm.trans
+    ((h q hq).trans (weightedExecution_probe_finite_iff hne hs ht v _))
 
 end QuantitativeCycle
 end Contraction
