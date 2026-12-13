@@ -1,5 +1,4 @@
 import TranscendentalSyntax.Execution.DirectedChain
-import TranscendentalSyntax.Execution.Degree
 
 /-!
 # Directed paths and cycles in the actual interaction carrier
