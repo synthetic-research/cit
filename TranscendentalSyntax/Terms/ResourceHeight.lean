@@ -37,7 +37,7 @@ theorem height_clip (c : Symbol) (H : Nat) (t : Term Symbol) :
       have ha := ih₁ H
       have hb := ih₂ H
       have hm : max (height (clip c H a)) (height (clip c H b)) ≤ H :=
-        max_le ha hb
+        by omega
       omega
 
 theorem height_le_subst (ρ : Nat → Term Symbol) (t : Term Symbol) :
@@ -51,7 +51,7 @@ theorem height_le_subst (ρ : Nat → Term Symbol) (t : Term Symbol) :
     have ha := Nat.le_trans ih₁ (Nat.le_max_left (height (a.subst ρ)) (height (b.subst ρ)))
     have hb := Nat.le_trans ih₂ (Nat.le_max_right (height (a.subst ρ)) (height (b.subst ρ)))
     have hm : max (height a) (height b) ≤
-      max (height (a.subst ρ)) (height (b.subst ρ)) := max_le ha hb
+      max (height (a.subst ρ)) (height (b.subst ρ)) := by omega
     omega
 
 /-- Each occurrence is at the absolute depth assigned to its variable.
