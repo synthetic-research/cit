@@ -1307,3 +1307,173 @@ exactly when $c^{-1} y c \in H_j$. Hence
 \end{align*}
 by transport along $c$. A conjugacy class has $|\Aut K| / |C(y)|$ elements.
 \end{proof}
+
+\PaperI\ computes the character of an execution from that of the programme,
+by a substitution over the accepted interactions of clauses with their
+symmetries. Let $U_X$ be the programme with one index for each labelled
+configuration $K$ of a list of $X$, with the list $L_K$, the group $\Aut K$
+acting by itself, degree and weight $1$, and the obligations of $X$. For an
+automorphism $\gamma = (\alpha, g)$ of an interaction over $U_X$ and a cycle
+$c = (v, \alpha(v), \dots, \alpha^{l-1}(v))$ of $\alpha$, of length
+$|c| = l$, whose instances have the index $K_c$, the \emph{holonomy} is
+$\hol_c \gamma := g_{\alpha^{l-1}(v)} \cdots g_{\alpha(v)} \, g_v \in
+\Aut K_c$; its class does not depend on $v$. By Lemma~\ref{lem:two-forms},
+the theorem of~\PaperI\ reads as follows.
+
+\begin{theorem}[Counts compose~\PaperI]\label{thm:counts-compose}
+For a programme $X$ with finitely many indices of each degree, a set of
+symbols $B$ and a set of obligations $O$,
+\[
+  Z\bigl(\Igr_{B,O}(X)\bigr) = \sum_{[\Gamma]} \frac{1}{|\Aut\Gamma|}
+  \sum_{\gamma \in \Aut\Gamma} [\res\Gamma; \gamma] \prod_c
+  \chi_X[K_c](\hol_c \gamma)\bigl(z^{|c|}\bigr),
+\]
+over the classes of $\Igr_{B,O}(U_X)$ and the cycles $c$ of the permutation
+of instances of $\gamma$; only finitely many classes contribute in each
+degree.
+\end{theorem}
+% status: proved in [I], in its subsection Counts compose through
+% characters, in the form of characters; restated here with Lemma
+% lem:two-forms
+
+So a cycle of length $l$ contributes the character of $X$ at its holonomy,
+with $z^l$ in the place of $z$, as in P\'olya's substitution. The operator
+form below computes the same series with three operators; we prove it
+directly, in the numbered form of the proof of
+Theorem~\ref{thm:correspondence}.
+
+\begin{definition}[Twisted expectation]\label{def:twisted-expectation}
+For a set of symbols $B$ and a requirement set $R$, the \emph{twisted
+expectation} is the linear map of $\series{\Zring}$ with
+\[
+  \Et_{B,R}[L; h] := \sum_{M} [\ctr{L}{M}; h_M],
+\]
+over the solvable matchings $M$ on $B$ of $L$ that contain every occurrence
+required on $B$ relative to $R$ and satisfy $h M = M$; here $\ctr{L}{M}$
+lists the positions outside $M$, with $\theta_M$ applied to their values, and
+$h_M$ is the restriction of $h$ to them. We write
+$\Et_{B,O} := \Et_{B,\Req(O)}$, and $\Et_B$ under closure.
+\end{definition}
+
+\begin{lemma}[Twisted expectation]\label{lem:twisted-expectation}
+$\Et_{B,R}$ is well defined, and on identity classes it is the expectation,
+the contraction $e^{\D_B}$ followed by the projection $\cp_{B,R}$:
+$\Et_{B,R}[K; 1] = \iota_1 \E_{B,R}[K]$ for every labelled configuration
+$K$, where $\iota_1$ is the linear map $K' \mapsto [K'; 1]$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+If $h$ renames the values by $\rho$ and $hM = M$, then
+$\rho \theta_M \rho^{-1}$ is a tidy principal unifier of $E(M)$, so
+$\rho \theta_M \rho^{-1} = \rho' \theta_M$ for a renaming $\rho'$
+(Fact~\ref{fact:tidy}(2)), and the value of $\ctr{L}{M}$ at $h(r)$ is
+$\theta_M(\rho(e_r)) = \rho'^{-1} \rho(\theta_M(e_r))$: $h_M$ is a symmetry.
+By the same argument, a variant map $b \colon L \to L'$ carries the
+matchings of the sum for $[L; h]$ to those for $[L'; b h b^{-1}]$, and
+restricts to variant maps $\ctr{L}{M} \to \ctr{L'}{bM}$ that conjugate $h_M$
+to $(b h b^{-1})_{bM}$. On the identity every matching is fixed, and the sum
+is that of Proposition~\ref{prop:expectation}.
+\end{proof}
+
+\begin{lemma}[Copies with their symmetries]\label{lem:twisted-copies}
+For a programme $X$ with finitely many indices of each degree, with the
+notation of Lemmas~\ref{lem:copies} and~\ref{lem:orbits},
+\[
+  \Exp Z(X) = \sum_m \frac{z^{n \cdot m}}{|H_m|} \sum_{h \in H_m}
+  [L_m; h],
+\]
+where $h = (\beta, g)$ acts on the positions of $L_m$ by its occurrence map
+$(v, p) \mapsto (\beta(v), g_v \cdot p)$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Reordering the positions of $L_m$ by the cycles of $\beta$ gives
+$[L_m; h] = \prod_c [L_c; h_c]$, with $L_c$ the list of the instances of the
+cycle $c$ and $h_c$ the restriction of $h$. Let $c = (v_1, \dots, v_l)$,
+with $\beta(v_i) = v_{i+1}$, indices modulo $l$, and index $j$; put
+$\hol_c := g_{v_l} \cdots g_{v_1}$ and $a_i := (g_{v_{i-1}} \cdots
+g_{v_1})^{-1}$. The variant map $(v_i, p) \mapsto (i, a_i \cdot p)$ from
+$L_c$ to $L_j^l$ conjugates $h_c$ to $\tau_l(\hol_c)$, so
+$[L_c; h_c] = \psi_l [L_j; \hol_c]$; and as $(g_{v_1}, \dots, g_{v_l})$ runs
+over $G_j^l$, $\hol_c$ takes each value $|G_j|^{l-1}$ times. Since
+$|H_m| = \prod_j m_j! \, |G_j|^{m_j}$, the right side is
+\[
+  \sum_m \prod_j \frac{1}{m_j!} \sum_{\beta \in \mathfrak{S}_{m_j}}
+  \prod_{c} \psi_{|c|} Z_j, \qquad Z_j := \frac{z^{n_j}}{|G_j|}
+  \sum_{g \in G_j} [L_j; g],
+\]
+with $c$ over the cycles of $\beta$. There are $m! / \prod_l l^{k_l} k_l!$
+permutations of $m$ elements with $k_l$ cycles of length $l$, so
+$\sum_{m \ge 0} \frac{1}{m!} \sum_{\beta \in \mathfrak{S}_m} \prod_c
+q_{|c|} = \exp \sum_l q_l / l$ for $q_l$ of degree at least $l$ in a
+commutative algebra of series. With $q_l := \psi_l Z_j$, and as finitely
+many $j$ contribute in each degree, the right side is
+$\prod_j \Exp Z_j = \Exp Z(X)$.
+\end{proof}
+
+The right side is the cycle index of the finite families of instances of
+$X$, with the groups $H_m$.
+
+\begin{lemma}[All interactions]\label{lem:all-interactions}
+For $X$ as above, a set of symbols $B$ and a set of obligations $O$,
+\[
+  \Et_{B,O}\bigl[\Exp Z(X)\bigr] = Z(\mathcal{C}_{B,O}) =
+  \Exp Z\bigl(\Igr_{B,O}(X)\bigr),
+\]
+where $\mathcal{C}_{B,O}$ is the set of the classes of solvable interactions
+over $X$ on $B$ that are complete relative to $O$, connected or not, the
+empty one included.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{lem:twisted-copies}, exchanging the sums over $h$ and $M$,
+\[
+  \Et_{B,O}\bigl[\Exp Z(X)\bigr] = \sum_m \frac{z^{n \cdot m}}{|H_m|}
+  \sum_{M} \sum_{h \in \Stab M} [\ctr{L_m}{M}; h_M],
+\]
+over the solvable matchings $M$ on $B$ of $L_m$ that contain every occurrence
+required relative to $O$. The pairs $(V_m, M)$ are the solvable interactions
+with set of instances $V_m$ complete relative to $O$, with residual
+$\ctr{L_m}{M}$, and $\Stab M$ is their automorphism group, acting on the
+residual by $h \mapsto h_M$ (Lemma~\ref{lem:orbits}(1)). The function
+$\Gamma \mapsto \sum_{\gamma \in \Aut\Gamma} [\res\Gamma; \gamma]$ is
+constant on classes, by Lemma~\ref{lem:residual-functor}, so
+Lemma~\ref{lem:orbits}(3) gives the first equality. For the second, let $Y$
+be the programme of the classes $\kappa$ of $\Igr_{B,O}(X)$, with the lists
+$\res\delta_\kappa$, the degrees $\deg\delta_\kappa$, the groups
+$\Aut\delta_\kappa$, the weights $w(\delta_\kappa)$ and the obligations of
+$X$, so that $Z(Y) = Z(\Igr_{B,O}(X))$. By Lemma~\ref{lem:components}, the
+classes of $\mathcal{C}_{B,O}$ correspond to the families $m =
+(m_\kappa)_\kappa$, the class of $m$ is that of $m_\kappa$ copies of each
+$\delta_\kappa$ side by side, and its automorphisms form the group $H_m$ of
+$Y$, acting on the concatenation of the $\res\delta_\kappa$ as in
+Lemma~\ref{lem:twisted-copies}. So $Z(\mathcal{C}_{B,O}) = \Exp Z(Y)$ by
+that lemma.
+\end{proof}
+
+\begin{theorem}[Cycle-index form of execution]\label{thm:cycle-index}
+For a programme $X$ with finitely many indices of each degree, a set of
+symbols $B$ and a set of obligations $O$,
+\[
+  Z\bigl(\Igr_{B,O}(X)\bigr) = \Log \Et_{B,O}\bigl[\Exp Z(X)\bigr].
+\]
+In particular $Z(X_B) = \Log \Et_{B,\ob(X)}[\Exp Z(X)]$, and under closure
+$Z(X_B) = \Log \Et_B[\Exp Z(X)]$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{lem:all-interactions}, $\Et_{B,O}[\Exp Z(X)] =
+\Exp Z(\Igr_{B,O}(X))$, and $Z(\Igr_{B,O}(X))$ has positive degree, since an
+accepted interaction has an instance. Apply $\Log$
+(Lemma~\ref{lem:zring}). With $O = \ob(X)$, $Z(\Igr_B(X)) = Z(X_B)$; under
+closure every literal lies in $\Req(\ob(X))$.
+\end{proof}
+
+This is the operator form $S_B = \log \E_{B,O}[e^S]$ of
+Definition~\ref{def:execution}, with the exponential, the expectation and
+the logarithm replaced by $\Exp$, $\Et_{B,O}$ and $\Log$, read on the cycle
+index instead of the series.
