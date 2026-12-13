@@ -760,11 +760,11 @@ $\sm FG$ by Lemma~\ref{lem:goi-graded}.
 % ---------------------------------------------------------------------------
 
 Costello's $\Gamma(\Phi, S) = \hbar \log(\exp(\hbar\partial_\Phi)
-\exp(S/\hbar))$ keeps a parameter that execution sets to $1$ (the remark
+\exp(S/\hbar))$ keeps a parameter that execution sets to $1$ (the paragraph
 after Definition~\ref{def:execution}). He expands it over connected graphs,
 and the power of $\hbar$ of a graph is the sum of the powers carried by its
-vertices and of its first Betti number \cite[\S1.4 and
-\S15.4]{Costello2007}. Restoring the parameter grades execution in the same
+vertices and of its first Betti number \cite[\S15.4]{Costello2007}.
+Restoring the parameter grades execution in the same
 way. In this subsection programmes and requirement sets are arbitrary,
 except in Corollary~\ref{cor:goi-loops}, which is under closure on $\Alg$, as
 the rest of the section. We take the weights in the field
@@ -926,9 +926,11 @@ Y$, for $X$ and for $X + Y$,
   &= \bigl(S(X) + S(Y), O\bigr)^\hbar_{A \cup B}.
 \end{align*}
 By Lemma~\ref{lem:rescaling}, $S(X)^\hbar_{A,\ob(X)} = \theta^{-1}((\theta
-S(X))_{A,\ob(X)})$, and $\theta S(X)$ has the labels of $X$; so step~2 of the
-proof of Theorem~\ref{thm:weighted-staging} gives $(\theta S(X))_{A,\ob(X)} =
-(\theta S(X))_{A,O}$, hence $S(X)^\hbar_{A,\ob(X)} = S(X)^\hbar_{A,O}$. By
+S(X))_{A,\ob(X)})$. The series $\theta S(X)$ lies in $z\series{\Lam_{L_X}}$,
+where $L_X$ is the set of labels of $X$, and step~2 of the proof of
+Theorem~\ref{thm:weighted-staging} applies to every series there:
+$(\theta S(X))_{A,\ob(X)} = (\theta S(X))_{A,O}$. Hence
+$S(X)^\hbar_{A,\ob(X)} = S(X)^\hbar_{A,O}$. By
 (P1), $S(Y)$ has no occurrence on $A$, and the labels of $X + Y$ lie in $O$,
 so they are in the full regime for every selection
 (Lemma~\ref{lem:regimes-source}(1)). Corollary~\ref{cor:series-laws}(1)
@@ -962,10 +964,11 @@ graph of $\Delta$ is that of $E(\Delta)$ with each copy of a
 $\delta_\kappa$ contracted to one vertex, so $b(E(\Delta)) = b(\Delta) +
 \sum_v b(\delta_{\kappa(v)})$, over the instances $v$ of $\Delta$ of an index
 $\kappa(v)$ of $X_A$, since links and instances add up. In Costello's
-expansion and in theirs, the vertices of degree or genus zero have at least
-three legs, which keeps each sum finite \cite[\S15.4]{Costello2007},
-\cite[(2.8) and Lemma~2.16]{GetzlerKapranov1998}; here the grading by $z$
-does that work (Proposition~\ref{prop:expectation}). What unification adds
+expansion the vertices of degree zero are at least trivalent, and each
+coefficient is a finite sum over graphs \cite[\S15.4]{Costello2007}; their
+sums run over stable graphs, which makes them finite \cite[(2.8) and
+Lemma~2.16]{GetzlerKapranov1998}. Here the grading by $z$ does that work
+(Proposition~\ref{prop:expectation}). What unification adds
 is solvability, which is not a product over the links
 (Example~\ref{ex:each-not-both}), and the staging of the grading through it.
 \end{remark}
