@@ -88,7 +88,8 @@ theorem pairMaxima_pack (L : List (GroundProbe.Pair Symbol)) :
   classical
   unfold pairMaxima maxima PairMaximal
   rw [List.filter_map]
-  
+  rfl
+
 def PairVariant (s t : GroundProbe.Pair Symbol) : Prop :=
   PairInstance s t ∧ PairInstance t s
 
