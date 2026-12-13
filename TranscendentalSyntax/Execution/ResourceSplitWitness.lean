@@ -35,7 +35,7 @@ theorem run_last_port (w : List (Flow Sym)) (port dest : Sym) (s t : T)
       rw [hnil] at hr
       exact hr.1
     | succ j =>
-      exact ih g.output z hr j hj (by simp at hl ⊢; omega)
+      exact ih g.output z hr j hj (by change j+1+1 = gs.length+1 at hl; omega)
 
 theorem run_adjacent_ports (w : List (Flow Sym)) (port dest : Sym) (s t : T)
     (h : PortRun w port s dest t) (j : Nat) (f g : Flow Sym)
@@ -105,6 +105,7 @@ theorem chain_run_solution (is : List ι) (s t : T)
       have hmem := (read_equations (leftArg F₀ (chain is)) (rightArg F₀ (chain is))
         id 0 (is.length-1) _).mpr ⟨j,by omega,by omega,rfl⟩
       have hsol := hρ _ hmem
+      change (rightArg F₀ (chain is) j).subst ρ = (leftArg F₀ (chain is) (j+1)).subst ρ at hsol
       rw [← Option.some.inj ha',← Option.some.inj hb'] at hsol
       exact hsol
     · simpa only [read_first,id_eq] using h₁
@@ -170,6 +171,7 @@ theorem chain_run_accepted (is : List ι) (s t : T)
             rw [hw] at hget hr
             have hf : f = F₀ i := Option.some.inj hget
             exact hf ▸ hr.1
+        change selected a₀.symbol at hsel
         rw [hsym,hport] at hsel
         rcases hsel with h | h <;> cases h
       · omega
@@ -185,6 +187,7 @@ theorem chain_run_accepted (is : List ι) (s t : T)
       · have hget : (is.map F₀)[o.inst]? = some (F₀ i) := by
           rw [List.getElem?_map,hi]; rfl
         have hport := run_last_port _ _ _ _ _ hr o.inst _ hget (by simpa using hz)
+        change selected a₀.symbol at hsel
         rw [hsym,hport] at hsel
         rcases hsel with h | h <;> cases h
       · omega
@@ -205,7 +208,6 @@ theorem original_public_portRun (D : Nat) (s t : T)
       intro port s t hr hp _
       obtain ⟨z,hs,ht⟩ := hr
       have hf := hp 0 f rfl
-      simp only [ite_eq_left rfl] at hf
       refine ⟨hf.1,z,hs,?_⟩
       cases fs with
       | nil => exact ⟨by simpa using hf.2,ht⟩
@@ -219,8 +221,17 @@ theorem original_public_portRun (D : Nat) (s t : T)
           have he := hp (j+1) k hk
           have hj : ¬ j+1 = 0 := by omega
           refine ⟨by simpa only [ite_eq_right hj,ite_self] using he.1,?_⟩
-          have hlen : (j+1+1=(f::g::gs).length) = (j+1=(g::gs).length) := by simp
-          rwa [hlen] at he
+          by_cases hj' : j+1=(g::gs).length
+          · rw [ite_eq_left hj']
+            have hh : j+1+1=(f::g::gs).length := by simpa only [List.length_cons] using congrArg (fun n => n+1) hj'
+            simpa only [ite_eq_left hh] using he.2
+          · rw [ite_eq_right hj']
+            have hh : ¬ j+1+1=(f::g::gs).length := by
+              intro h'
+              apply hj'
+              change j+1+1=(g::gs).length+1 at h'
+              omega
+            simpa only [ite_eq_right hh] using he.2
         · simp
   exact hgeneral _ _ _ _ h (public_ports D) (by simp [publicWord])
 
