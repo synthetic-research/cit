@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.QuantitativeReverseComplete
+import TranscendentalSyntax.Execution.QuantitativeReverseSound
 
 /-!
 # Alternating cycles as forward words
