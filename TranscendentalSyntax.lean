@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.QuantitativeReverseSound
+import TranscendentalSyntax.Execution.QuantitativeReverseComplete
 import TranscendentalSyntax.Execution.ResourceFiniteSupport
 import TranscendentalSyntax.Execution.ResourceSplitFull
 import TranscendentalSyntax.Execution.ResourceSplitIntrinsic
