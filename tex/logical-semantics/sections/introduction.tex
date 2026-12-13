@@ -81,13 +81,19 @@ The tests of finiteness and of uniqueness are conditions on one number,
 the measurement, which is the augmentation of one execution
 (Proposition~\ref{prop:tests}). They survive execution in stages
 (Corollary~\ref{cor:tests-staging}). On finite series, the values of the
-measurement are described (Proposition~\ref{prop:values}); two of its
-three items assume a hypothesis (H): a matching is solvable as soon as
-each of its links joins literals that unify once their variables are
-renamed apart. (H) holds for ground programmes, and whenever no two
-literals on the executed symbols in one clause share a variable. Under
-(H) and with rational weights, the tests are decidable
-(Corollary~\ref{cor:decide}). As
+measurement are described under a hypothesis (H): a matching is solvable
+as soon as each of its links joins literals that unify once their
+variables are renamed apart (Proposition~\ref{prop:values}). (H) holds for
+ground programmes, and whenever no two literals on the executed symbols in
+one clause share a variable. Under (H) and with rational weights, the
+tests are decidable (Corollary~\ref{cor:decide}). Without assuming (H),
+for finite programmes with degrees $1$ and positive weights, the series of
+the measurement converges near $0$ exactly when no class has two
+independent cycles, and otherwise grows factorially
+(Theorem~\ref{thm:growth}); and for clauses of at most two literals on one
+symbol, with weights $1$, the tests are undecidable: $\perp^{\mathrm{fin}}$
+is $\Sigma^0_2$-complete, and $\perp^1$ is complete for the differences of
+recursively enumerable sets (Proposition~\ref{prop:undecidable}). As
 conditions on the scalars of $\Prog$, the tests are focussed
 orthogonalities in Hyland and Schalk's sense
 (Section~\ref{sec:orthogonality}), and their framework builds types over
@@ -203,7 +209,8 @@ constructions \cite{HylandSchalk2003}, Danos and Regnier's theorem
 \cite{DanosRegnier1989}, Fleury and Retor\'e's theorem
 \cite{FleuryRetore1994}, Kelly's doctrinal adjunction \cite{Kelly1974}, a
 lemma of Benton \cite{Benton1994}, Tarski's decision method
-\cite{Tarski1951} and the Hermite--Lindemann theorem \cite{Lindemann1882}.
+\cite{Tarski1951}, the Hermite--Lindemann theorem \cite{Lindemann1882} and
+Turing's undecidability theorem \cite{Turing1937}.
 Fact~\ref{fact:tidy} and Lemma~\ref{lem:free-action} are also proved in
 Lean. A reference implementation in Python checks
 Theorem~\ref{thm:prog}, Propositions~\ref{prop:trace}

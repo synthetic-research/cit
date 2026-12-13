@@ -14,7 +14,12 @@ And the symbols of an interface carry one sign each, while a series may
 carry both signs on one symbol (Proposition~\ref{prop:trace}). The points
 of a type lie on its interface, so a series with other literals must be
 executed on them first. Within this setting, the paper treats the
-multiplicatives and one exponential, and not the additives.
+multiplicatives and one exponential, and not the additives. The values of
+the measurement are computed under (H) only, while its growth is described
+for all finite programmes with degrees $1$ and positive weights
+(Theorem~\ref{thm:growth}), and without (H) the tests are undecidable,
+already for clauses of at most two literals on one symbol
+(Proposition~\ref{prop:undecidable}).
 
 \paragraph{Adequacy.}
 The question of the introduction, whether the type of a formula of
@@ -72,6 +77,13 @@ it calls saturation \cite[p.~126 and Def.~431, p.~128]{Maestracci2025}. The
 companion paper \compI\ studies what execution in stages keeps, under
 closure and under structural maximality, and \compII\ the algebra of
 execution. This paper asks which logic execution supports.
+Eng and Seiller encode Turing machines and show that whether an execution
+is nonempty in their semantics is undecidable
+\cite[Cor.~3.5]{EngSeiller2022}; their encoding needs no clock, since a
+solvable cycle yields the empty star, which their semantics erases, while
+here it would be a class. Devienne, Leb\`egue and Routier show that whether
+resolution stops is undecidable already for one right-linear binary Horn
+clause and a goal \cite[Thm~8]{DevienneLebegueRoutier1993}.
 
 \paragraph{Geometry of interaction.}
 Girard's geometry of interaction measures the interaction of two operators
@@ -161,6 +173,13 @@ them, and structural maximality those that have a partner.
   $(R, U, X)$ the set $T^\circ$ for a finite set $T$ of tests? This asks
   for $T^\circ \subseteq U$, that passing the tests suffices, and for $T
   \subseteq X$, which says $U \subseteq T^\circ$.
+\item \emph{Deciding (H).} The tests are decidable under (H)
+  (Corollary~\ref{cor:decide}) and not in general
+  (Proposition~\ref{prop:undecidable}). Is (H) decidable? A programme that
+  violates it has a finite matching whose pairs join partners and which is
+  not solvable, so the programmes that satisfy (H) form a $\Pi^0_1$ set; the
+  sufficient condition of Subsection~\ref{sec:values}, that no two literals
+  on $A$ of one clause share a variable, is decidable.
 \item \emph{The test $\perp^R$.} It is not focussed
   (Section~\ref{sec:orthogonality}), so the constructions of
   Section~\ref{sec:types} do not apply to it as they stand. Which types does

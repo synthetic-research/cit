@@ -25,8 +25,11 @@ configurations of plain terms of its clauses. This section shows that the
 three tests are conditions on execution, the first two on a single number.
 Subsection~\ref{sec:values} computes that number for rational weights,
 under a condition on unification that programmes without variables meet:
-it is rational, infinite or transcendental, and the first two tests are
-decidable.
+it is rational, infinite or transcendental.
+Subsection~\ref{sec:growth} describes how fast the measurement grows,
+without the condition, and decides the first two tests under it;
+Subsection~\ref{sec:undecidable} shows that without it they are
+undecidable.
 
 \subsection{The tests and the measurement}\label{sec:measurement}
 
@@ -125,10 +128,12 @@ configuration in ours.
 With weights $1$, an interaction with a cycle makes $\mval$ infinite, as in
 the proof above. With smaller weights, the covers of an interaction with one
 cycle can have a finite total. For rational weights,
-Section~\ref{sec:values} shows that $\mval$ is rational, infinite or
-transcendental, and that whether $\mval = 1$ and whether $\mval < \infty$
-are decidable, for ground programmes and more generally under a condition on
-unification (Proposition~\ref{prop:values} and Corollary~\ref{cor:decide}).
+Subsections~\ref{sec:values} and~\ref{sec:growth} show that $\mval$ is
+rational, infinite or transcendental, and that whether $\mval = 1$ and
+whether $\mval < \infty$ are decidable, for ground programmes and more
+generally under a condition on unification (Proposition~\ref{prop:values}
+and Corollary~\ref{cor:decide}); without the condition, they are not
+(Proposition~\ref{prop:undecidable}).
 
 Staging gives the tests against a staged series without any condition on
 symmetries.
@@ -173,8 +178,8 @@ makes this precise.
 
 \subsection{Values of the measurement}\label{sec:values}
 
-In this subsection $P$ and $T$ are finite programmes with degrees $1$ and
-positive real weights, executed together on $A$. Interactions are those of
+In this subsection and the next, $P$ and $T$ are finite programmes with
+degrees $1$ and positive real weights, executed together on $A$. Interactions are those of
 $P + T$ on $A$, and $I$ is its set of indices. A \emph{class} is an
 isomorphism class of accepted interactions. As in
 Proposition~\ref{prop:tests}, $\mval := \meas{A}{\mu(P)}{\mu(T)}(1)$; and $\mval(x)$
@@ -229,13 +234,10 @@ If it is $1$, the graph has exactly one cycle, possibly a loop or two
 parallel links, and every other link is a bridge.
 
 \begin{proposition}[Values of the measurement]\label{prop:values}
-Items~\textup{(1)} and~\textup{(3)} assume that $P + T$ satisfies
-\textup{(H)} on $A$; item~\textup{(2)} does not.
+Assume that $P + T$ satisfies \textup{(H)} on $A$.
 \begin{enumerate}
 \item If every class is a tree, the classes are finitely many; so $\mval$ is
   finite, and rational when the weights are.
-\item If a class has cycle rank at least $2$, that is, two independent
-  cycles, then $\mval = \infty$.
 \item If every class has cycle rank at most $1$, then $\mval(x) = U(x) +
   C(x)$, where $U$ and $C$ are the sums of $w(\Gamma) z^{|V_\Gamma|} /
   |\Aut\Gamma|$ over the classes of cycle rank $0$ and $1$, computed in
@@ -255,8 +257,11 @@ For instance, for the clause $[\sy a^-, \sy a^+]$ with weight $w$, on $A =
 \{\sy a\}$ and with $T$ empty, the classes are the cycles of $k$ instances.
 The cycle of $k$ instances has the weight $w^k$ and its $k$ rotations as
 automorphisms, so $\mval = \sum_{k \ge 1} w^k / k = -\log(1 - w)$ if $w <
-1$, with $a = 0$ and $d = (1 - w)^2$, and $\mval = \infty$ if $w \ge 1$. The proof uses two
-classical theorems from outside combinatorics. By Tarski's decision method
+1$, with $a = 0$ and $d = (1 - w)^2$, and $\mval = \infty$ if $w \ge 1$. If
+a class has cycle rank at least $2$, that is, two independent cycles, then
+$\mval = \infty$, with or without (H) (Theorem~\ref{thm:growth}(1)). The
+proof of Proposition~\ref{prop:values} uses two classical theorems from
+outside combinatorics. By Tarski's decision method
 \cite{Tarski1951}, every first-order formula about the ordered field of real
 numbers, with rational constants, is equivalent to one without quantifiers;
 in particular, the truth of such sentences can be decided. By the
@@ -541,54 +546,7 @@ So $Y(x)$ is finite, and $\mathrm{LS}(x, Y(x))$ by the proof of (1).
 0$ and every class has at most $1/\chi_*$ instances; finitely many classes
 do. So $\mval$ is a finite sum of numbers $w(\Gamma)/|\Aut\Gamma|$.
 
-(2) Let $\Gamma$ be a class with cycle rank $b \ge 2$ and $m_i$ instances of
-each index $i$. Renumbering the instances of each index, we may take
-$V_\Gamma = V_m := \{(i, j) : 1 \le j \le m_i\}$.
-Let $h \ge 1$, $hm := (h m_i)_i$, and $\beta$ a bijection from $V_m \times
-\{1, \dots, h\}$ onto $V_{hm}$ that keeps indices. Each link of $\Gamma$
-has one positive end $(v, p)$. A choice $\sigma$ of permutations
-$\sigma_{v, p}$ of $\{1, \dots, h\}$, one for each link, defines an
-interaction $\Gamma_\sigma$ with set of instances $V_{hm}$: for each link
-$\{(v, p), (v', p')\}$ of $\Gamma$ with $p$ positive, and each $j$, it links
-$(\beta(v, j), p)$ to $(\beta(v', \sigma_{v, p}(j)), p')$. It is complete.
-It is solvable: if $\theta$ unifies the equations of $\Gamma$, the
-substitution that sends each variable of the instance $\beta(v, j)$ to the
-value of $\theta$ at the corresponding variable of $v$ unifies those of
-$\Gamma_\sigma$, since each link of $\Gamma_\sigma$ asks for the equation
-of a link of $\Gamma$, with the variables of each end renamed in this way.
-This needs no (H). And $\Gamma_\sigma$ determines $\sigma$. For
-permutations $g_v$ of $\{1, \dots, h\}$, $v \in V_m$, the bijection
-$\beta(v, j) \mapsto \beta(v, g_v(j))$ keeps
-indices and maps $\Gamma_\sigma$ onto $\Gamma_{\sigma'}$, where
-$\sigma'_{v, p} = g_{v'} \sigma_{v, p} g_v^{-1}$ for the link $\{(v, p),
-(v', p')\}$. Fix a spanning tree of the graph of $\Gamma$, that is,
-$|V_\Gamma| - 1$ links that join all its instances, and a link outside it,
-with positive end $(v_1, p_1)$. Given $\sigma$ on the tree, choosing the
-$g_v$ along the tree from one instance makes $\sigma'$ the identity on its
-links. Then these links join the $\beta(v, j)$ with one $j$, and
-$\Gamma_{\sigma'}$ is connected when $\sigma'_{v_1, p_1}$ is a cycle of
-length $h$. For fixed $g$, $\sigma_{v, p} \mapsto \sigma'_{v, p}$ is a
-bijection on each of the $b$ links outside the tree. So at least
-$(h!)^{|V_\Gamma| - 1} (h - 1)! \, (h!)^{b - 1}$ choices $\sigma$ give a
-connected $\Gamma_\sigma$. The group of the bijections of $V_{hm}$ that
-keep indices, of order $(hm)! := \prod_i (h m_i)!$, acts on the
-interactions with the set of instances $V_{hm}$. Two of them are isomorphic
-exactly when they lie in one orbit, and the stabiliser of $\Gamma'$ is
-$\Aut\Gamma'$; so each class with $h m_i$ instances of each index $i$ has
-$(hm)!/|\Aut\Gamma'|$ representatives with the set of instances $V_{hm}$.
-So the total groupoid weight of these classes is the number of accepted
-interactions with the set of instances $V_{hm}$, divided by $(hm)!$, and
-the connected $\Gamma_\sigma$ show that it is at least
-\[
-  \frac{(h!)^{|V_\Gamma| + b - 2} \, (h - 1)!}{(hm)!}
-  \ge \frac{(h!)^{b - 2} \, (h - 1)!}{c^h}, \qquad
-  c := \prod_i m_i^{m_i},
-\]
-since $(h m_i)!/(h!)^{m_i}$ is a multinomial coefficient, at most $m_i^{h
-m_i}$. Each of them has the weight $w(\Gamma)^h$. As $b \ge 2$, $\mval \ge
-\sum_{h \ge 1} (h - 1)! \, (w(\Gamma)/c)^h = \infty$.
-
-(3) Every class has cycle rank $0$ or $1$, so $\mval(x) = U(x) + C(x)$. Now
+(2) Every class has cycle rank $0$ or $1$, so $\mval(x) = U(x) + C(x)$. Now
 let the weights be rational, a class have cycle rank $1$, and $\mval <
 \infty$. By Lemma~\ref{lem:below-one}, for $0 < x < 1$ exactly one $\eta$
 satisfies $\mathrm{LS}(x, \eta)$, and since $C(x) \le \mval < \infty$,
@@ -613,6 +571,233 @@ C(1) = a - \frac12 \log d$. If $\mval$ were algebraic, so would be $\log d =
 e^{\log d}$ would be transcendental.
 \end{proof}
 
+\begin{remark}[Random graphs]\label{rem:random-graphs}
+Lemma~\ref{lem:trees-cycles} is a multitype form of formulas (3.3) and (3.4) of
+Janson, Knuth, {\L}uczak and Pittel \cite[\S3]{JansonKnuthLuczakPittel1993}.
+For labelled multigraphs, with the tree function $\mathcal{T} = z
+e^{\mathcal{T}}$ of rooted trees, they give $\mathcal{T} - \frac12
+\mathcal{T}^2$ for trees and $\frac12 \log (1 - \mathcal{T})^{-1}$ for the
+components with one cycle, a cycle of length $k$ having the weight
+$\mathcal{T}^k/2k$. For $k \ge 3$ the component is a sequence of $k$ rooted
+trees, ``divided by $2k$ to account for cyclic order and change of
+orientation''; for loops and double edges the factor comes from the
+compensation factor $\frac12$ of multigraphs. Here $U_1$ and $U_2$ take the
+places of $\mathcal{T}$ and $\frac12 \mathcal{T}^2$. Positions tell apart
+the two ends of a loop and the two links of a double link, so the $2k$
+markings treat every $k$ alike. And $B$ takes the place of $\mathcal{T}$: it
+is the Jacobian matrix of the equations of Lemma~\ref{lem:trees-cycles}(1),
+$B_{pr} = \partial F_p / \partial Y_r$ for $F_p := w_{i(p)} z \prod_{r' \ne
+p} \bar Y_{r'}$, just as $\mathcal{T}$ is the derivative of $z
+e^{\mathcal{T}}$ in $\mathcal{T}$.
+\end{remark}
+
+\subsection{Growth of the measurement}\label{sec:growth}
+
+We keep the setting of Subsection~\ref{sec:values}, but do not assume (H):
+$P$ and $T$ are finite programmes with degrees $1$ and positive real
+weights, executed together on $A$, and $I$ is the set of indices of $P +
+T$. Write
+\[
+  \meas{A}{\mu(P)}{\mu(T)} = \sum_{n \ge 1} a_n z^n,
+\]
+so that $a_n$ is the sum of $w(\Gamma)/|\Aut\Gamma|$ over the classes with
+$n$ instances. The \emph{excess} of a class is $\rho_\Gamma := (|M_\Gamma|
+- |V_\Gamma|)/|V_\Gamma| = (b_\Gamma - 1)/|V_\Gamma|$, so that $\rho_\Gamma
+> 0$ exactly when $b_\Gamma \ge 2$, and $\rho^*$ is the supremum of the
+excesses of the classes, or $-\infty$ if there is none. It is finite: if
+each index has at most $d$ positions on $A$, then $|M_\Gamma| \le d \,
+|V_\Gamma|/2$. Let $\bar w := \max(1, \max_i w_i)$. The series has the
+radius of convergence $1/\limsup_n a_n^{1/n} \in [0, \infty]$ and the
+\emph{growth order}
+\[
+  \gamma := \limsup_{n \to \infty} \frac{\log \max(1, a_n)}{n \log n};
+\]
+a series $\sum_n a_n z^n$ is \emph{Gevrey of order} $\gamma \ge 0$ when $a_n
+\le C^n (n!)^\gamma$ for some $C$ and all $n \ge 1$. For a vector $m =
+(m_i)_{i \in I}$ of natural numbers, let $V_m := \{(i, j) : 1 \le j \le
+m_i\}$, $|m| := \sum_i m_i$, $m! := \prod_i m_i!$ and $w^m := \prod_i
+w_i^{m_i}$, and let $\mathrm{Acc}(V_m)$ be the set of the accepted
+interactions with the set of instances $V_m$.
+
+\begin{lemma}[Numbered instances]\label{lem:numbered}
+The classes with $m_i$ instances of each index $i$ have the total groupoid
+weight $w^m \, |\mathrm{Acc}(V_m)| / m!$. So $a_n = \sum_{|m| = n} w^m \,
+|\mathrm{Acc}(V_m)| / m!$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The bijections of $V_m$ that keep indices form a group of order $m!$, which
+acts on the interactions with the set of instances $V_m$: a bijection $g$
+carries each link $\{(v, p), (v', p')\}$ to $\{(g v, p), (g v', p')\}$. It
+is an isomorphism onto the image, whose equations are those of the
+interaction with each variable $x_v$ renamed $x_{g v}$; so the action keeps
+acceptance. Renumbering the instances of each index, every class with $m_i$
+instances of each index $i$ has representatives with the set of instances
+$V_m$; two of them are isomorphic exactly when they lie in one orbit; and
+the stabiliser of $\Gamma$ is $\Aut\Gamma$. So the class of $\Gamma$ has
+$m!/|\Aut\Gamma|$ representatives in $\mathrm{Acc}(V_m)$, and the sum of
+$1/|\Aut\Gamma|$ over these classes is $|\mathrm{Acc}(V_m)|/m!$. Each of
+them has the weight $w^m$ and $|m|$ instances.
+\end{proof}
+
+\begin{lemma}[Upper bound]\label{lem:upper-bound}
+If a class has $n$ instances, then
+\[
+  a_n \le (n + 1)^{|I|} \, \bigl(|I| \, \bar w\bigr)^n \,
+    \frac{\lfloor n (1 + \rho^*) \rfloor!}{n!}.
+\]
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $|m| = n$, with $\mathrm{Acc}(V_m)$ nonempty. An accepted interaction
+with the set of instances $V_m$ links every occurrence on $A$, so the
+number $e$ of its links is half the number of occurrences on $A$ in $V_m$,
+and it is determined by a bijection, for each $f \in A$, from the positive
+occurrences of $f$ to the negative ones. If $f$ has $e_f$ positive
+occurrences, there are at most $\prod_f e_f! \le e!$ such bijections. As
+the excess $(e - n)/n$ of the interaction is at most $\rho^*$, $e \le
+\lfloor n (1 + \rho^*) \rfloor$, and $|\mathrm{Acc}(V_m)| \le \lfloor n (1 +
+\rho^*) \rfloor!$. Moreover $w^m \le \bar w^n$, and $1/m! \le |I|^n/n!$,
+since the multinomial coefficient $n!/m!$ is at most $\sum_{|m'| = n}
+n!/m'! = |I|^n$. There are at most $(n + 1)^{|I|}$ vectors $m$ with $|m| =
+n$, and Lemma~\ref{lem:numbered} gives the bound.
+\end{proof}
+
+\begin{lemma}[Covers]\label{lem:covers}
+Let $\Gamma$ be a class with cycle rank $b \ge 2$ and $n_0$ instances,
+$m_i$ of each index $i$, and let $c := \prod_i m_i^{m_i}$. For every $h \ge
+1$,
+\[
+  a_{h n_0} \ge w(\Gamma)^h \, \frac{(h!)^{b - 2} \, (h - 1)!}{c^h}.
+\]
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Renumbering the instances of each index, we may take $V_\Gamma = V_m$. Let
+$hm := (h m_i)_i$, and $\beta$ a bijection from $V_m \times \{1, \dots,
+h\}$ onto $V_{hm}$ that keeps indices. Each link of $\Gamma$ has one
+positive end $(v, p)$. A choice $\sigma$ of permutations $\sigma_{v, p}$ of
+$\{1, \dots, h\}$, one for each link, defines an interaction $\Gamma_\sigma$
+with the set of instances $V_{hm}$: for each link $\{(v, p), (v', p')\}$ of
+$\Gamma$ with $p$ positive, and each $j$, it links $(\beta(v, j), p)$ to
+$(\beta(v', \sigma_{v, p}(j)), p')$. It is complete. It is solvable: if
+$\theta$ unifies the equations of $\Gamma$, the substitution that sends
+each variable of the instance $\beta(v, j)$ to the value of $\theta$ at the
+corresponding variable of $v$ unifies those of $\Gamma_\sigma$, since each
+link of $\Gamma_\sigma$ asks for the equation of a link of $\Gamma$, with
+the variables of each end renamed in this way. And $\Gamma_\sigma$
+determines $\sigma$. For permutations $g_v$ of $\{1, \dots, h\}$, $v \in
+V_m$, the bijection $\beta(v, j) \mapsto \beta(v, g_v(j))$ keeps indices
+and maps $\Gamma_\sigma$ onto $\Gamma_{\sigma'}$, where $\sigma'_{v, p} =
+g_{v'} \sigma_{v, p} g_v^{-1}$ for the link $\{(v, p), (v', p')\}$. Fix a
+spanning tree of the graph of $\Gamma$, that is, $n_0 - 1$ links that join
+all its instances, and a link outside it, with positive end $(v_1, p_1)$.
+Given $\sigma$ on the tree, choosing the $g_v$ along the tree from one
+instance makes $\sigma'$ the identity on its links. Then these links join
+the $\beta(v, j)$ with one $j$, and $\Gamma_{\sigma'}$, hence
+$\Gamma_\sigma$, is connected when $\sigma'_{v_1, p_1}$ is a cycle of
+length $h$. For fixed $g$, $\sigma_{v, p} \mapsto \sigma'_{v, p}$ is a
+bijection on each of the $b$ links outside the tree. So at least $(h!)^{n_0
+- 1} (h - 1)! \, (h!)^{b - 1}$ choices $\sigma$ give an accepted
+$\Gamma_\sigma$, and these are pairwise different. They have $h n_0$
+instances, and $w^{hm} = w(\Gamma)^h$; so by Lemma~\ref{lem:numbered}
+\[
+  a_{h n_0} \ge w(\Gamma)^h \, \frac{(h!)^{n_0 + b - 2} \, (h - 1)!}{(hm)!}
+  \ge w(\Gamma)^h \, \frac{(h!)^{b - 2} \, (h - 1)!}{c^h},
+\]
+since $(hm)! \le (h!)^{n_0} c^h$: each $(h m_i)!/(h!)^{m_i}$ is a
+multinomial coefficient, at most $m_i^{h m_i}$.
+\end{proof}
+
+\begin{theorem}[Growth]\label{thm:growth}
+\begin{enumerate}
+\item The series $\meas{A}{\mu(P)}{\mu(T)}$ has a positive radius of
+  convergence exactly when every class has cycle rank at most $1$.
+  Otherwise $\mval(x) = \infty$ for every $x > 0$; in particular $\mval =
+  \infty$.
+\item Its growth order is $\gamma = \max(0, \rho^*)$.
+\item If $\gamma = 0$, then $a_n \le C^n$ for some $C$ and all $n$. If
+  $\gamma > 0$, then $a_n \le C^n (n!)^\gamma$ for some $C$ and all $n$,
+  and for each class $\Gamma$ with $b_\Gamma \ge 2$ there is a $C'$ with
+  $a_N \ge C'^{-N} (N!)^{\rho_\Gamma}/N$ for every multiple $N$ of
+  $|V_\Gamma|$. So the series is Gevrey of order $\gamma$ and of no
+  smaller order, and no growth lies strictly between the exponential and
+  the factorial of a positive order.
+\item Assume \textup{(H)}. If $\mathcal{N}$ is empty, there are no classes
+  and $\gamma = 0$. Otherwise $\rho^* = -\chi_*$, some class has the excess
+  $-\chi_*$, and $\gamma = \max(0, -\chi_*)$, which is rational and
+  computed from the partner relation.
+\item If each index has at most two positions on $A$, then every class has
+  cycle rank at most $1$, the radius of convergence is at least $1/(|I| \,
+  \bar w)$, and $\gamma = 0$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) If every class has cycle rank at most $1$, then $\rho^* \le 0$, and
+Lemma~\ref{lem:upper-bound} gives $a_n \le (n + 1)^{|I|} (|I| \, \bar
+w)^n$ for every $n$; so the radius of convergence is at least $1/(|I| \,
+\bar w)$. If a class $\Gamma$ has cycle rank $b \ge 2$ and $n_0$
+instances, Lemma~\ref{lem:covers} gives $a_{h n_0} \ge (h - 1)! \,
+(w(\Gamma)/c)^h$, whose root of order $h n_0$ tends to infinity with $h$.
+So the radius is $0$, and $\mval(x) \ge a_{h n_0} x^{h n_0}$ is infinite
+for every $x > 0$.
+
+(2) By definition $\gamma \ge 0$. If $\rho^* \le 0$, the bound in (1) gives
+$\log \max(1, a_n) = O(n)$, so $\gamma = 0$. If $\rho^* > 0$,
+Lemma~\ref{lem:upper-bound} and $\lfloor n (1 + \rho^*) \rfloor!/n! \le (n
+(1 + \rho^*))^{\rho^* n}$ give $\log \max(1, a_n) \le \rho^* n \log n +
+O(n)$, so $\gamma \le \rho^*$. Conversely, let $\Gamma$ be a class with $b
+:= b_\Gamma \ge 2$ and $n_0$ instances, and $N := h n_0$. As $\log h! = h
+\log h + O(h)$, Lemma~\ref{lem:covers} gives $\log a_N \ge (b - 1) h \log h
+- O(h)$, while $N \log N = n_0 h \log h + O(h)$; so $\gamma \ge (b -
+1)/n_0 = \rho_\Gamma$. The other classes have $\rho_\Gamma \le 0$, so
+$\gamma \ge \rho^*$.
+
+(3) By (1) and (2), $\gamma = 0$ exactly when $\rho^* \le 0$, that is,
+when every class has cycle rank at most $1$, and then (1) gives $a_n \le (n
++ 1)^{|I|} (|I| \, \bar w)^n \le (2^{|I|} |I| \, \bar w)^n$. If $\gamma =
+\rho^* > 0$, then $n^{\rho^* n} \le e^{\rho^* n} (n!)^{\rho^*}$, since $n!
+\ge (n/e)^n$, and the bound in (2) gives $a_n \le C^n (n!)^{\rho^*}$. For a
+class $\Gamma$ with $b \ge 2$ and $n_0$ instances, and $N = h n_0$, the
+multinomial coefficient $(h n_0)!/(h!)^{n_0}$ is at most $n_0^{h n_0}$; so
+$(N!)^{\rho_\Gamma} \le (h!)^{b - 1} n_0^{h (b - 1)}$, and
+Lemma~\ref{lem:covers}, with $(h - 1)! = h!/h \ge h!/N$, gives $a_N \ge
+C'^{-N} (N!)^{\rho_\Gamma}/N$ for $C' := (c \, n_0^{b - 1}/w(\Gamma))^{1 /
+n_0}$. If $\gamma' < \gamma$, some class has $\rho_\Gamma > \gamma'$, and
+then $a_N/(C^N (N!)^{\gamma'})$ is unbounded for every $C$; so the series is
+not Gevrey of order $\gamma'$.
+
+(4) If $\mathcal{N}$ is empty, there are no classes by
+Lemma~\ref{lem:balance}(1). Otherwise, each class $\Gamma$ gives a point of
+$\mathcal{N}$ where $\chi = (1 - b_\Gamma)/|V_\Gamma| = -\rho_\Gamma$ (proof
+of Lemma~\ref{lem:balance}); so $\rho_\Gamma \le -\chi_*$. Conversely,
+$\chi$ attains $\chi_*$ at a rational point of $\mathcal{N}$. Times a common
+denominator $D$ of its coordinates, it gives a complete, solvable
+interaction whose components $\Gamma_1, \dots, \Gamma_r$ are classes, with
+$\sum_j |V_{\Gamma_j}| = D$ and $\sum_j (|V_{\Gamma_j}| - |M_{\Gamma_j}|) =
+D \chi_*$ (proof of Lemma~\ref{lem:balance}). So $-\chi_* = \sum_j
+(|V_{\Gamma_j}|/D) \, \rho_{\Gamma_j}$ is an average of the excesses
+$\rho_{\Gamma_j}$, and one of them is at least $-\chi_*$. Hence $\rho^* =
+-\chi_*$, attained, and (2) gives $\gamma$; Lemma~\ref{lem:balance}(1)
+computes $\chi_*$.
+
+(5) Each instance has at most two occurrences on $A$, so each vertex of the
+graph of an interaction is an end of at most two links, a loop counting
+twice. A finite connected graph with this property is a path or a cycle, so
+$|M_\Gamma| \le |V_\Gamma|$ and $b_\Gamma \le 1$ for every class; then (1)
+and (2) apply.
+\end{proof}
+
+Only item~(4) assumes (H). The programmes of \compII\ may carry groups of
+symmetries on their clauses; by presentation invariance, a clause with the
+group $G$ and the weight $w$ executes as the clause with the trivial group
+and the weight $w/|G|$ \compII, so the theorem applies to them too.
+
 \begin{corollary}[Deciding the tests]\label{cor:decide}
 Let $P + T$ satisfy \textup{(H)} on $A$, and let the weights be rational.
 Then whether $\mval < \infty$ and whether $\mval = 1$ are decidable, and
@@ -628,10 +813,11 @@ The partners are decided by the unification algorithm \cite{Robinson1965}.
 Compute $\mathcal{N}$ and $\chi_*$ (Lemma~\ref{lem:balance}). If
 $\mathcal{N}$ is empty, $\mval = 0$. If $\chi_* > 0$, the classes are trees
 with at most $1/\chi_*$ instances, and listing them computes the rational
-number $\mval$. If $\chi_* < 0$, then $\mval = \infty$ by
-Proposition~\ref{prop:values}(2). If $\chi_* = 0$, every class has cycle rank
+number $\mval$. If $\chi_* < 0$, a class has cycle rank at least $2$
+(Lemma~\ref{lem:balance}(2)), so $\mval = \infty$ by
+Theorem~\ref{thm:growth}(1). If $\chi_* = 0$, every class has cycle rank
 at most $1$ and one has cycle rank $1$. So $\mval \ne 1$ by
-Proposition~\ref{prop:values}(3), and $\mval < \infty$ exactly when the
+Proposition~\ref{prop:values}(2), and $\mval < \infty$ exactly when the
 sentence
 \begin{leftdisplay}
 &\exists c \ \exists \delta > 0 \ \forall x \in {]0, 1[} \ \exists \eta \
@@ -652,22 +838,343 @@ $1$, a class with a cycle makes $\mval$ infinite (proof of
 Proposition~\ref{prop:tests}), and Lemma~\ref{lem:balance} gives the rest.
 \end{proof}
 
-\begin{remark}[Random graphs]\label{rem:random-graphs}
-Lemma~\ref{lem:trees-cycles} is a multitype form of formulas (3.3) and (3.4) of
-Janson, Knuth, {\L}uczak and Pittel \cite[\S3]{JansonKnuthLuczakPittel1993}.
-For labelled multigraphs, with the tree function $\mathcal{T} = z
-e^{\mathcal{T}}$ of rooted trees, they give $\mathcal{T} - \frac12
-\mathcal{T}^2$ for trees and $\frac12 \log (1 - \mathcal{T})^{-1}$ for the
-components with one cycle, a cycle of length $k$ having the weight
-$\mathcal{T}^k/2k$. For $k \ge 3$ the component is a sequence of $k$ rooted
-trees, ``divided by $2k$ to account for cyclic order and change of
-orientation''; for loops and double edges the factor comes from the
-compensation factor $\frac12$ of multigraphs. Here $U_1$ and $U_2$ take the
-places of $\mathcal{T}$ and $\frac12 \mathcal{T}^2$. Positions tell apart
-the two ends of a loop and the two links of a double link, so the $2k$
-markings treat every $k$ alike. And $B$ takes the place of $\mathcal{T}$: it
-is the Jacobian matrix of the equations of Lemma~\ref{lem:trees-cycles}(1),
-$B_{pr} = \partial F_p / \partial Y_r$ for $F_p := w_{i(p)} z \prod_{r' \ne
-p} \bar Y_{r'}$, just as $\mathcal{T}$ is the derivative of $z
-e^{\mathcal{T}}$ in $\mathcal{T}$.
-\end{remark}
+\subsection{Undecidability without (H)}\label{sec:undecidable}
+
+Without (H), the tests are undecidable, already for clauses of at most two
+literals on one symbol. We encode Turing machines in programmes, with a
+clock that makes every cycle unsolvable.
+
+A \emph{machine} $M = (Q, \Sigma, \delta, q_0, q_h)$ is a deterministic
+Turing machine with one tape, infinite in both directions: a finite set $Q$
+of \emph{states}, with the initial state $q_0$ and the halting state $q_h$,
+a finite set $\Sigma$ of \emph{letters}, with the blank $\mdlgwhtsquare$, and a
+function $\delta \colon (Q \setminus \{q_h\}) \times \Sigma \to Q \times
+\Sigma \times \{{\leftarrow}, {\rightarrow}\}$. It \emph{halts} on a word
+$w$ when its run from the tape that holds $w$, with the head on the first
+letter of $w$, reaches $q_h$. Words, machines and finite programmes are
+coded by words. A set of words is \emph{recursively enumerable}, or
+\emph{r.e.}, when it is the set of the words on which some machine halts. A
+\emph{difference of r.e.\ sets} is a set $U \setminus V$ with $U$ and $V$
+r.e. A set $E$ is $\Sigma^0_1$ when, for a decidable relation $R$, $e \in E$
+exactly when $R(e, j)$ holds for some $j$. It is $\Sigma^0_2$ when, for a
+decidable relation $R$, $e \in E$ exactly when there is a $j$ such that
+$R(e, j, l)$ holds for every $l$. It is $\Pi^0_1$ when its complement is
+$\Sigma^0_1$. The $\Sigma^0_1$ sets are the r.e.\ sets: a machine can
+search for $j$, and a machine halts on $e$ exactly when, for some $j$, it
+halts on $e$ within $j$ steps. A set $E$ \emph{reduces} to $E'$ when, for a
+computable function $f$, $e \in E$ exactly when $f(e) \in E'$; and $E'$ is
+\emph{complete} for a class of sets when it lies in the class and every set
+of the class reduces to it. The set of the pairs $(M, w)$ such that $M$
+halts on $w$ is r.e., by a universal machine \cite[\S\S6--7]{Turing1937},
+and it is not decidable: Turing shows that no machine decides whether a
+given machine ever prints a given symbol \cite[\S8]{Turing1937}, and a
+machine that runs a given one, and halts as soon as this one is about to
+print the symbol, halts exactly when it prints it. Each of the four classes
+above contains this set or its complement, so no set that is complete for
+one of them is decidable.
+
+To encode a machine $M$, we take its states and letters to be symbols
+other than $\nil$, $\sy s$, $\sy a$, $\sy u$ and $\sy v$, and write $(t_1)
+:= t_1$, $(t_1, t_2, \dots, t_n) := (t_1, (t_2, \dots, t_n))$, $\sy s(t) :=
+(\sy s, t)$ and $\sy a^\pm(t, u) := \sy a^\pm((t, u))$, so that an
+equation $(t, u) \eqd (t', u')$ asks for $t \eqd t'$ and $u \eqd u'$. A
+\emph{list of letters} is $\nil$ or a pair $(c, r)$ of a letter $c$ and a
+list of letters $r$. A \emph{snapshot} of $M$ is a term $(q, \ell, r)$ with
+$q \in Q$ and lists of letters $\ell$ and $r$: the letters left of the
+head, nearest first, and the letters from the head rightwards, with $\nil$
+for the blank cells beyond. So the head reads $c$ if $r = (c, r')$, and
+$\mdlgwhtsquare$ if $r = \nil$. The snapshot of a word $w = w_1 \cdots w_n$ is
+$g_w := (q_0, \nil, (w_1, \dots, w_n, \nil))$.
+
+\begin{definition}[Clocked encoding]\label{def:clocked}
+The clauses of a machine $M$, on the one symbol $\sy a$, are
+\[
+  H := [\sy a^-((q_h, y, z), t)], \qquad
+  W := [\sy a^-((q_h, y, z), t), \ \sy a^+((q_h, y, z), \sy s(t))],
+\]
+the clause $I_w := [\sy a^+(g_w, \nil)]$ for each word $w$, and, for each
+state $q \ne q_h$ and letter $c$, with $\delta(q, c) = (q', c', d)$, the
+\emph{transition clauses}
+\[
+  [\sy a^-((q, \ell_{\mathrm{in}}, r_{\mathrm{in}}), t), \
+  \sy a^+((q', \ell_{\mathrm{out}}, r_{\mathrm{out}}), \sy s(t))]
+\]
+for the rows of this table with the move $d$, those with $r_{\mathrm{in}}
+= \nil$ only if $c = \mdlgwhtsquare$:
+\[
+  \begin{array}{ccccc}
+    d & \ell_{\mathrm{in}} & r_{\mathrm{in}} & \ell_{\mathrm{out}} &
+      r_{\mathrm{out}}\\
+    \hline
+    \rightarrow & y & (c, z) & (c', y) & z\\
+    \rightarrow & y & \nil & (c', y) & \nil\\
+    \leftarrow & (x, y) & (c, z) & y & (x, c', z)\\
+    \leftarrow & \nil & (c, z) & \nil & (\mdlgwhtsquare, c', z)\\
+    \leftarrow & (x, y) & \nil & y & (x, c', \nil)\\
+    \leftarrow & \nil & \nil & \nil & (\mdlgwhtsquare, c', \nil)
+  \end{array}
+\]
+Here $x$, $y$, $z$ and $t$ are variables, and $t$ is the \emph{clock}.
+$P_M$ is the programme of the transition clauses, and every clause has
+degree and weight $1$.
+\end{definition}
+
+The rows perform the step of $M$ on the two halves of the tape: a move to
+the right pushes $c'$ onto the left half; a move to the left takes the
+nearest letter $x$ off the left half, or a blank if it is $\nil$, and
+pushes $x$ and $c'$ onto the right half. A step of $M$ leads from a
+snapshot whose state is not $q_h$ to the \emph{next} snapshot, and the
+\emph{run} of $M$ on $w$ is the sequence of the snapshots from $g_w$; $M$
+halts on $w$ after $k$ steps when its $k$-th snapshot is the first with the
+state $q_h$.
+
+\begin{lemma}[Determinism]\label{lem:determinism}
+Let $g$ be a snapshot of $M$ with the state $q$.
+\begin{enumerate}
+\item If $q \ne q_h$, exactly one transition clause has an input $\sy
+  a^-(u, t)$ with $\sigma(u) = g$ for a substitution $\sigma$. Its output
+  $\sy a^+(u', \sy s(t))$ then has $\sigma(u')$ ground, and $\sigma(u')$
+  is the next snapshot.
+\item If $q = q_h$, no transition clause has such an input. The clauses $H$
+  and $W$ have one, and $\sigma(u') = g$ for $W$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+An input with the state $q''$ has $g$ as an instance only if $q'' = q$.
+There are transition clauses only for the states other than $q_h$, and $H$
+and $W$ have the state $q_h$; this gives (2), with $\sigma(u') =
+\sigma((q_h, y, z)) = g$ for $W$. Let $q \ne q_h$. The transition clauses
+with the state $q$ differ by the letter $c$ that they read, and for one
+letter by whether $r_{\mathrm{in}}$ is $\nil$ or a pair, and for a move to
+the left by whether $\ell_{\mathrm{in}}$ is. As $\ell$ and $r$ are each
+$\nil$ or a pair, exactly one of these clauses has an input with the
+instance $g$: the one for the letter that the head reads. Each variable
+occurs once in its input, so $\sigma$ exists and maps $x$, $y$ and $z$ to
+ground subterms of $g$. The output has no other variables, so $\sigma(u')$
+is ground, and it is the next snapshot by the description of the rows.
+\end{proof}
+
+More generally, call a programme on the one symbol $\sy a$, with degrees
+and weights $1$, \emph{clocked} when each of its clauses is a \emph{start}
+$[\sy a^+(g, \nil)]$ with $g$ ground, a \emph{stop} $[\sy a^-(u, t)]$, or a
+\emph{transition} $[\sy a^-(u, t), \sy a^+(u', \sy s(t))]$, where the
+variable $t$ occurs neither in $u$ nor in $u'$, and every variable of $u'$
+occurs in $u$. A \emph{derivation} is a sequence of a start, transitions
+$\kappa_1, \dots, \kappa_k$ with $k \ge 0$, and a stop, with ground terms
+$g_0, \dots, g_k$: $g_0$ is the term $g$ of the start, $g_{j - 1} =
+\sigma_j(u)$ and $g_j = \sigma_j(u')$ for the terms $u$ and $u'$ of
+$\kappa_j$ and a substitution $\sigma_j$, and $g_k = \sigma(u)$ for the
+term $u$ of the stop and a substitution $\sigma$. The terms $g_j$ are
+determined by the sequence, since the variables of $u'$ occur in $u$. The
+programmes $P_M + I_w + H$ and $P_M + I_w + H + W$ are clocked.
+
+\begin{proposition}[Runs]\label{prop:runs}
+Let $X$ be a clocked programme, split in any way as $X = P + T$, and
+executed on $\{\sy a\}$.
+\begin{enumerate}
+\item Every connected interaction is a path or a cycle, and no cycle is
+  solvable.
+\item Every accepted interaction is a path from an instance of a start,
+  through instances of transitions, to an instance of a stop, and its
+  sequence of indices is a derivation. This gives a bijection from the
+  classes onto the derivations. The class of a derivation with $k$
+  transitions is rigid and has $k + 2$ instances, so
+  $\meas{\{\sy a\}}{\mu(P)}{\mu(T)} = \sum z^{k + 2}$, over the
+  derivations.
+\item If $M$ halts on $w$ after $N - 2$ steps, then the measurement of
+  $P_M + I_w + H$ is $z^N$, and that of $P_M + I_w + H + W$ is $z^N/(1 -
+  z)$. If $M$ does not halt on $w$, both are $0$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Each instance has at most two occurrences, all on $\sy a$, so each
+vertex of the graph of an interaction is an end of at most two links, a
+loop counting twice; so a connected interaction is a path or a cycle. In a
+cycle, every instance has two linked occurrences, so it is an instance of a
+transition, and each link joins the output of an instance to the input of
+an instance. So the cycle runs through instances $v_1, \dots, v_r$, the
+output of $v_j$ linked to the input of $v_{j + 1}$, with $v_{r + 1} :=
+v_1$. With $t_v$ the clock of $v$, the equation of this link contains $\sy
+s(t_{v_j}) \eqd t_{v_{j + 1}}$. A unifier $\theta$ would make each
+$\theta(t_{v_j})$ a proper subterm of $\theta(t_{v_{j + 1}})$, and so
+$\theta(t_{v_1})$ a proper subterm of itself.
+
+(2) An accepted interaction $\Gamma$ is connected and solvable, so it is a
+path by (1). Every clause has a literal, so a complete interaction has a
+link, and the path has two ends, each with one linked occurrence; as
+$\Gamma$ is complete, its ends are instances of starts or stops, and its
+other instances are instances of transitions. Each link joins an output to
+an input, so the path runs from an instance $v_0$ of a start, through
+instances $v_1, \dots, v_k$ of transitions $\kappa_1, \dots, \kappa_k$, to
+an instance $v_{k + 1}$ of a stop. By induction on $j \le k$, the
+equations of the links between $v_0, \dots, v_j$ have a unifier exactly
+when the start and $\kappa_1, \dots, \kappa_j$ have ground terms $g_0,
+\dots, g_j$ as in a derivation, and every such unifier then maps the output
+of $v_j$ to $\sy a^+(g_j, \sy s^j(\nil))$. Indeed, once a unifier of the
+earlier equations is applied, the link from $v_j$ to $v_{j + 1}$ asks for
+$(g_j, \sy s^j(\nil)) \eqd (u, t)$, where $\sy a^-(u, t)$ is the input of
+$v_{j + 1}$, whose variables occur in no earlier equation. This is
+solvable exactly when $g_j = \sigma(u)$ for a substitution $\sigma$, and
+every unifier then maps the output $\sy a^+(u', \sy s(t))$ of $v_{j + 1}$,
+if there is one, to $\sy a^+(\sigma(u'), \sy s^{j + 1}(\nil))$, since the
+variables of $u'$ occur in $u$. With the link into $v_{k + 1}$, $\Gamma$ is
+solvable exactly when its sequence of indices is a derivation, and the
+path of a derivation is accepted. An isomorphism
+keeps indices and links, so it maps the instance of a start to the
+instance of a start, and the path onto the path in order; so two such
+paths are isomorphic exactly when they have the same sequence of indices.
+Each class has one instance of a start, which its automorphisms fix, so it
+is rigid by Lemma~\ref{lem:free-action}. It has $k + 2$ instances, each
+of degree and weight $1$.
+
+(3) Let $g_0 = g_w, g_1, \dots$ be the run. By
+Lemma~\ref{lem:determinism}, as long as the state of $g_{j - 1}$ is not
+$q_h$, the only transition with an input of which $g_{j - 1}$ is an
+instance is the transition clause that gives $g_j$; when it is $q_h$, the
+only one is $W$, if present, which gives $g_{j - 1}$ again; and the input
+of $H$ has exactly the snapshots with the state $q_h$ as instances. So if $M$ halts on $w$ after $N - 2$ steps, the only derivation of
+$P_M + I_w + H$ is the run, and those of $P_M + I_w + H + W$ are the run
+followed by $j \ge 0$ instances of $W$; if $M$ does not halt on $w$, there
+are none. By (2), the measurements are $z^N$ and $\sum_{j \ge 0} z^{N + j}
+= z^N/(1 - z)$, or $0$.
+\end{proof}
+
+\begin{proposition}[Undecidable tests]\label{prop:undecidable}
+Consider finite programmes $X$ with degrees and weights $1$, executed on
+the set $A$ of the symbols of their literals, and let $\mval$ be the value
+at $1$ of the measurement of $X$, split in any way as $X = P + T$.
+\begin{enumerate}
+\item Whether $X$ has a class is $\Sigma^0_1$-complete.
+\item Whether $\mval = 1$, that is, whether $T \perp^1 P$, is complete for
+  the differences of r.e.\ sets.
+\item Whether $\mval < \infty$, that is, whether $T \perp^{\mathrm{fin}}
+  P$, is $\Sigma^0_2$-complete.
+\item Whether the measurement has a positive radius of convergence is
+  $\Pi^0_1$-complete.
+\end{enumerate}
+Items~\textup{(1)} to~\textup{(3)} hold already for clocked programmes,
+whose clauses have at most two literals, all on one symbol, and
+item~\textup{(4)} for clauses of at most three literals; for clauses of at
+most two literals the radius is always positive
+(Theorem~\ref{thm:growth}(5)). So none of these questions is decidable,
+and no computable function of $X$ bounds the number of instances of a
+smallest class of $X$, when $X$ has a class.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+\emph{Membership.} The finite interactions of $X$ can be listed. Whether
+one of them is accepted is decidable, by the unification algorithm
+\cite{Robinson1965}, and so is whether two of them are isomorphic. (1) So
+the programmes with a class form an r.e.\ set. (2) By
+Proposition~\ref{prop:tests}, $\mval = 1$ exactly when $X$ has exactly one
+class, that is, a class but not two classes; both conditions are r.e. (3)
+By Proposition~\ref{prop:tests}, $\mval < \infty$ exactly when the classes
+are finitely many, that is, when there is an $n$ such that no interaction
+with more than $n$ instances is accepted; this is $\Sigma^0_2$. (4) By
+Theorem~\ref{thm:growth}(1), the radius is positive exactly when no
+accepted interaction has cycle rank at least $2$; this is $\Pi^0_1$.
+
+\emph{Hardness.} Let $U$ and $V$ be r.e., the sets of the words on which
+the machines $M$ and $M'$ halt, whose sets of states we take disjoint.
+
+(1) The map $w \mapsto P_M + I_w + H$ is computable, and by
+Proposition~\ref{prop:runs}(3) the programme has a class exactly when $w
+\in U$.
+
+(2) For a word $w$, let $g'_w$ be its snapshot for $M'$, $H'$ the clause
+$H$ of $M'$, and
+\[
+  X_w := I_w + P_M + H + [\sy a^-((q_h, y, z), t), \
+    \sy a^+(g'_w, \sy s(t))] + P_{M'} + H'.
+\]
+It is clocked, and the transition clauses of each machine have inputs
+only with its own states. So, by Lemma~\ref{lem:determinism} for $M$ and
+for $M'$, its derivations are the run of $M$ on $w$ followed by $H$, if $M$
+halts on $w$, and the run of $M$ on $w$ followed by the new transition, the
+run of $M'$ on $w$ and $H'$, if both halt. By
+Proposition~\ref{prop:runs}(2), $\mval$ is the number of derivations, so
+$\mval = 1$ exactly when $w \in U \setminus V$.
+
+(3) Let $E$ be $\Sigma^0_2$: $e \in E$ exactly when there is a $j$ such
+that $R(e, j, l)$ for every $l$. Let $M_e$ be a machine with a letter $1$
+that, on the word $1^n$ of $n$ letters $1$, looks for each $j \le n$ in
+turn for an $l$ such that $R(e, j, l)$ fails, and halts when it has found
+one for every $j \le n$. If $e \in E$, with such a $j$, then $M_e$ halts on
+no $1^n$ with $n \ge j$; otherwise it halts on every $1^n$. So it halts on
+finitely many words $1^n$ exactly when $e \in E$. With a new state $q_g$,
+let
+\begin{leftdisplay}
+X_e := {} & [\sy a^+((q_g, \nil, \nil), \nil)]
+  + [\sy a^-((q_g, \nil, x), t), \ \sy a^+((q_g, \nil, (1, x)), \sy
+  s(t))]\\
+  & {} + [\sy a^-((q_g, \nil, x), t), \ \sy a^+((q_0, \nil, x), \sy s(t))]
+  + P_{M_e} + H.
+\end{leftdisplay}
+It is clocked. Only its second and third clauses have inputs with the
+state $q_g$, so by Lemma~\ref{lem:determinism} its derivations go from
+$(q_g, \nil, \nil)$ through $n \ge 0$ instances of the second clause to
+$(q_g, \nil, 1^n)$, where $1^n$ also stands for the list of $n$ letters
+$1$, then through the third clause to the snapshot of $1^n$, and through
+the run of $M_e$ on $1^n$ to $H$: one for each $n$ such that $M_e$ halts on
+$1^n$. By Proposition~\ref{prop:runs}(2), $\mval < \infty$ exactly when $e
+\in E$.
+
+(4) For a word $w$, let
+\[
+  Y_w := P_M + [\sy a^+(g_w, \nil), \sy u^+, \sy v^+]
+    + [\sy a^-((q_h, y, z), t), \sy u^-, \sy v^-],
+\]
+executed on $\{\sy a, \sy u, \sy v\}$. In an accepted interaction, every
+instance has one or two occurrences on $\sy a$, all linked, so the links on
+$\sy a$ form paths and cycles, and as in the proof of
+Proposition~\ref{prop:runs}(1) the cycles are not solvable. So every
+instance lies on a path of links on $\sy a$, whose ends are instances of
+the two new clauses. The literals on $\sy u$ and $\sy v$ play no part in
+the equations of these links, so, as in the proof of
+Proposition~\ref{prop:runs}(2) and~(3), such a path is solvable only if it
+follows the run of $M$ on $w$ to the state $q_h$. So if $w \notin U$, then
+$Y_w$ has no class, and its measurement $0$ has an infinite radius of
+convergence. If $w \in U$, the path of the run, with its two ends also
+linked on $\sy u$ and on $\sy v$, is an accepted interaction of cycle rank
+$2$, and the radius is $0$ by Theorem~\ref{thm:growth}(1). So $w \notin U$
+exactly when the radius is positive.
+
+By the remark before Definition~\ref{def:clocked}, none of the four sets
+is decidable. Finally, if a computable function $f$ bounded the number of
+instances of a smallest class of $X$, listing the interactions of $X$ with
+at most $f(X)$ instances would decide whether $X$ has a class, against
+(1).
+\end{proof}
+
+Proposition~\ref{prop:values}(1) and Lemma~\ref{lem:balance} assume (H),
+and the programme
+\[
+  X_0 := [\sy a^+(\nil)] + [\sy a^-(x), \ \sy a^+(\sy s(x))] + [\sy a^-(y)],
+\]
+executed on $\{\sy a\}$, shows that it cannot be dropped from them. The
+proof of Proposition~\ref{prop:runs}(1) and~(2), with $x$ and $y$ as the
+clocks and no terms $u$ and $u'$, shows that its classes are the paths
+from $[\sy a^+(\nil)]$ through $k \ge 0$ instances of the middle clause to
+$[\sy a^-(y)]$, each a rigid tree with $k + 2$ instances. So every class is
+a tree, but they are infinitely many, and the measurement is $z^2/(1 - z)$.
+The two positions of the middle clause are partners, but the link between
+the two occurrences of one instance asks for $\sy s(x) \eqd x$, which is
+not solvable: (H) fails. The point of $\mathcal{N}$ with one instance of
+the middle clause and one link between its two positions has $\chi = 0$,
+although no class has a cycle.
+
+Under (H), whether there is a class is decidable, since there is none
+exactly when $\mathcal{N}$ is empty (Lemma~\ref{lem:balance}); so is
+whether the radius is positive, since it is exactly when $\mathcal{N}$ is
+empty or $\chi_* \ge 0$ (Theorem~\ref{thm:growth}(1) and
+Lemma~\ref{lem:balance}(2)); and with
+rational weights so are the tests (Corollary~\ref{cor:decide}). So every
+family of finite programmes with degrees $1$ and rational weights on which
+one of these questions is undecidable contains infinitely many programmes
+that violate (H): otherwise these algorithms, with a finite table for the
+other programmes, would decide it.
