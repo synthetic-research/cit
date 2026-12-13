@@ -157,7 +157,8 @@ unifier of $E$.
   \]
 \end{enumerate}
 \end{fact}
-% status: Lean FiniteUnification.Principal.factor_append (1),
+% status: by hand, proof in the paper; Lean
+% FiniteUnification.Principal.factor_append (1),
 % FiniteUnification.Principal.compose_append and
 % FiniteUnification.Principal.solvable_append_iff (2), at main 5614c167
 \begin{leanline}
@@ -169,6 +170,21 @@ unifier of $E$.
 on which equations a system contains,
 \lean{FiniteUnification.principal\_congr\_mem}.
 \end{leanline}
+
+\begin{proof}
+(1) A unifier of $E \cup E'$ unifies $E$, so it is $\sigma \circ \theta$ for
+some $\sigma$, since $\theta$ is principal.
+(2) The substitution $\rho \circ \theta$ unifies $E$, since $\theta$ does,
+and $E'$, since $\rho$ unifies $\theta(E')$. By~(1), every unifier of
+$E \cup E'$ is $\sigma \circ \theta$, and $\sigma$ unifies $\theta(E')$,
+since $\sigma(\theta(t)) = \sigma(\theta(u))$ for each equation $t \eqd u$
+of $E'$; so $\sigma = \sigma' \circ \rho$ for some $\sigma'$, since $\rho$ is
+principal, and the unifier is $\sigma' \circ (\rho \circ \theta)$. So
+$\rho \circ \theta$ is principal. Solvability holds both ways: a unifier
+$\sigma \circ \theta$ of $E \cup E'$ gives the unifier $\sigma$ of
+$\theta(E')$, and a unifier $\sigma$ of $\theta(E')$ gives the unifier
+$\sigma \circ \theta$ of $E \cup E'$, since $\theta$ unifies $E$.
+\end{proof}
 
 Staged unification is the hinge of the paper. It says that solving some
 equations first and the rest afterwards, in the solved form, is the same as
@@ -321,7 +337,8 @@ they are in $K$; and a pair of $M_2$ with equation $t \eqd u$ in $K$ has the
 equation $\theta_{M_1}(t) \eqd \theta_{M_1}(u)$ in $\ctr{K}{M_1}$. So the
 equations of $M_2$ in $\ctr{K}{M_1}$ are $\theta_{M_1}(E(M_2))$, and
 Fact~\ref{fact:staged}(2) gives the equivalence. If $\rho$ is a tidy
-principal unifier of $\theta_{M_1}(E(M_2))$, then $\rho \circ \theta_{M_1}$ is
+principal unifier of $\theta_{M_1}(E(M_2))$ (Fact~\ref{fact:tidy}(1)), then
+$\rho \circ \theta_{M_1}$ is
 a principal unifier of $E(M)$, by the same fact, and it is tidy: both
 substitutions fix the variables outside $E(M)$ and introduce only variables
 of $E(M)$. Applied to the values outside $M$, it gives the values of
@@ -352,7 +369,8 @@ In particular $\ctr{(K_1 K_2)}{M_1} = (\ctr{K_1}{M_1}) \, K_2$.
 
 \begin{proof}
 A unifier of $E(M_1) \cup E(M_2)$ unifies each part. Conversely, if both
-parts are solvable, let $\theta_j$ be a tidy principal unifier of $E(M_j)$;
+parts are solvable, let $\theta_j$ be a tidy principal unifier of $E(M_j)$
+(Fact~\ref{fact:tidy}(1));
 for $M_2 = \emptyset$ it is the identity. The unifier $\theta_1$
 fixes the variables of the values of $L_2$, so $\theta_1(E(M_2)) = E(M_2)$,
 and by Fact~\ref{fact:staged}(2) the composite $\theta_2 \circ \theta_1$ is a

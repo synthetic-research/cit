@@ -382,7 +382,7 @@ only as the permutations of positions it induces. Take the plain programme $X
 both are required on $\sy b$, and the classes of $\Igr_{\sy b}(X)$ are the
 $k$-cycles, for $k \ge 1$: each has the empty residual and the rotation group
 of order $k$, which acts trivially on the positions of $[\,]$. The correspondence
-gives $\mu(X_{\sy b}) = -\log(1 - z) \, [\,]$, with the coefficient $1/k$ in
+gives $S(X_{\sy b}) = -\log(1 - z) \, [\,]$, with the coefficient $1/k$ in
 degree $k$: it needs all $k$ elements of each group.
 \end{remark}
 
@@ -562,6 +562,56 @@ accepting computations of a nondeterministic Turing machine that runs in
 polynomial time, and it is \#P-complete when it is in \#P and every function
 in \#P can be computed in polynomial time with an oracle for it.
 
+\begin{lemma}[Colouring lists]\label{lem:colouring-lists}
+Let $G = (V, E)$ be a finite graph with at least one edge and no isolated
+vertex, and orient each edge $e$ as $(p_e, q_e)$. Take a symbol $\sy g_e$
+for each edge, and three symbols $\sy k_1$, $\sy k_2$ and $\sy k_3$ for the
+colours, and write $\langle s_1, \dots, s_n \rangle := (s_1, (s_2, \dots
+(s_n, \nil) \dots))$. The \emph{colouring lists} of $G$ are the lists
+$P_G$ and $Q_G$ in which
+\begin{itemize}
+\item $P_G$ has, for each edge $e$ and each ordered pair $(i, j)$ of
+  distinct colours, the item
+  $\sy c^+(\langle \sy g_e, \sy k_i, \sy k_j \rangle)$:
+  $6 \lvert E \rvert$ items without variables;
+\item $Q_G$ has, for each edge $e$, the item $\sy c^-(\langle \sy g_e,
+  x_{p_e}, x_{q_e} \rangle)$, with one variable $x_p$ for each vertex $p$,
+  shared by the edges at $p$, and five items $\sy c^-(\langle \sy g_e,
+  y_{e,k}, y'_{e,k} \rangle)$, $1 \le k \le 5$, with variables of their own:
+  $6 \lvert E \rvert$ items.
+\end{itemize}
+They have size polynomial in $\lvert V \rvert + \lvert E \rvert$, and
+$N(P_G, Q_G) = (5!)^{\lvert E \rvert} \, \chi_3(G)$, where $\chi_3(G)$ is
+the number of proper colourings of $G$ with three colours, the maps $\kappa
+\colon V \to \{1, 2, 3\}$ with $\kappa(p_e) \ne \kappa(q_e)$ for every edge
+$e$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{lem:two-clauses}, $N(P_G, Q_G)$ is the number of solvable
+permutations. An item of $P_G$ for the edge $e$ has a unifier only with the
+items of $Q_G$ for $e$, since distinct symbols have none; so a solvable
+$\sigma$ sends the six items of $P_G$ for each edge onto the six items of
+$Q_G$ for that edge. The item of $P_G$ sent to
+$\sy c^-(\langle \sy g_e, x_{p_e}, x_{q_e} \rangle)$ is
+some $\sy c^+(\langle \sy g_e, \sy k_i, \sy k_j \rangle)$ with $i \ne j$,
+and its equation binds $x_{p_e}$ to $\sy k_i$ and $x_{q_e}$ to $\sy k_j$; the
+other five equations for $e$ bind only their own variables, each to a colour.
+So the system of $\sigma$ has a unifier exactly when the colours bound to
+each $x_p$ agree, and these colours then form a proper colouring
+$\kappa_\sigma$, determined by $\sigma$, since every vertex lies on an edge.
+Conversely, for a proper colouring $\kappa$, the solvable $\sigma$ with
+$\kappa_\sigma = \kappa$ are those that send, for each edge $e$, the item
+$\sy c^+(\langle \sy g_e, \sy k_{\kappa(p_e)}, \sy k_{\kappa(q_e)} \rangle)$
+to $\sy c^-(\langle \sy g_e, x_{p_e}, x_{q_e} \rangle)$, and the five other
+items of $P_G$ for $e$ to the five other items of $Q_G$ for $e$, in any of
+$5!$ ways. So $N(P_G, Q_G) = (5!)^{\lvert E \rvert} \, \chi_3(G)$. If
+$\Sym$ has too few symbols, distinct terms without variables can stand for
+the $\sy g_e$ and the $\sy k_i$, since two such terms have a unifier only
+when they are equal.
+\end{proof}
+
 \begin{theorem}[Computing a coefficient]\label{thm:complexity}
 Let $N := N(P, Q)$.
 \begin{enumerate}
@@ -612,8 +662,8 @@ matching, which Hopcroft and Karp's algorithm decides in polynomial time
 $0$ and $1$ is \#P-complete \cite[Thm~1]{Valiant1979}, and every such matrix
 $M$ of size $n$ arises from lists in which $P$ has no variable. Take two
 symbols $\sy 0$ and $\sy 1$, write $\underline{m}$ for the symbol of an
-entry $m \in \{0, 1\}$ and $\langle s_1, \dots, s_n \rangle := (s_1, (s_2,
-\dots (s_n, \nil) \dots))$, and put
+entry $m \in \{0, 1\}$, with $\langle s_1, \dots, s_n \rangle$ as in
+Lemma~\ref{lem:colouring-lists}, and put
 \[
   t_i := \langle \underline{M_{i1}}, \dots, \underline{M_{in}} \rangle,
   \qquad
@@ -624,7 +674,7 @@ with distinct variables $y_{jk}$. Then $t_i$ and $u_j$ have a unifier
 exactly when the entry $j$ of $t_i$ is $\sy 1$, that is, when $M_{ij} = 1$;
 no variable occurs in two items, and the lists have size $O(n^2)$. If $\Sym$
 has too few symbols, distinct terms without variables can stand for $\sy 0$
-and $\sy 1$, here and below, since two such terms have a unifier only when
+and $\sy 1$, since two such terms have a unifier only when
 they are equal.
 
 (3) Membership was shown above, and computing $N$ is \#P-hard by~(2), whose
@@ -632,48 +682,19 @@ lists $P$ have no variable. For NP-hardness we reduce the 3-colourability of
 graphs, which is NP-complete \cite{GareyJohnsonStockmeyer1976}. A graph
 without edges is 3-colourable, and removing isolated vertices does not change
 3-colourability, so let $G = (V, E)$ be a finite graph with at least one edge
-and no isolated vertex, and orient each edge $e$ as $(p_e, q_e)$. Take a
-symbol $\sy g_e$ for each edge, and three symbols $\sy k_1$, $\sy k_2$ and
-$\sy k_3$ for the colours. Let
-\begin{itemize}
-\item $P$ have, for each edge $e$ and each ordered pair $(i, j)$ of distinct
-  colours, the item $\sy c^+(\langle \sy g_e, \sy k_i, \sy k_j \rangle)$:
-  $6 \lvert E \rvert$ items without variables;
-\item $Q$ have, for each edge $e$, the item $\sy c^-(\langle \sy g_e,
-  x_{p_e}, x_{q_e} \rangle)$, with one variable $x_p$ for each vertex $p$,
-  shared by the edges at $p$, and five items $\sy c^-(\langle \sy g_e,
-  y_{e,k}, y'_{e,k} \rangle)$, $1 \le k \le 5$, with variables of their own:
-  $6 \lvert E \rvert$ items.
-\end{itemize}
-We show that $N = (5!)^{\lvert E \rvert} \, \chi_3(G)$, where $\chi_3(G)$ is
-the number of proper colourings of $G$ with three colours, the maps $\kappa
-\colon V \to \{1, 2, 3\}$ with $\kappa(p_e) \ne \kappa(q_e)$ for every edge
-$e$. An item of $P$ for the edge $e$ has a unifier only with the items of $Q$
-for $e$, since distinct symbols have none; so a solvable $\sigma$ sends the
-six items of $P$ for each edge onto the six items of $Q$ for that edge. The
-item of $P$ sent to $\sy c^-(\langle \sy g_e, x_{p_e}, x_{q_e} \rangle)$ is
-some $\sy c^+(\langle \sy g_e, \sy k_i, \sy k_j \rangle)$ with $i \ne j$,
-and its equation binds $x_{p_e}$ to $\sy k_i$ and $x_{q_e}$ to $\sy k_j$; the
-other five equations for $e$ bind only their own variables, each to a colour.
-So the system of $\sigma$ has a unifier exactly when the colours bound to
-each $x_p$ agree, and these colours then form a proper colouring
-$\kappa_\sigma$, determined by $\sigma$, since every vertex lies on an edge.
-Conversely, for a proper colouring $\kappa$, the solvable $\sigma$ with
-$\kappa_\sigma = \kappa$ are those that send, for each edge $e$, the item
-$\sy c^+(\langle \sy g_e, \sy k_{\kappa(p_e)}, \sy k_{\kappa(q_e)} \rangle)$
-to $\sy c^-(\langle \sy g_e, x_{p_e}, x_{q_e} \rangle)$, and the five other
-items of $P$ for $e$ to the five other items of $Q$ for $e$, in any of $5!$
-ways. So $N = (5!)^{\lvert E \rvert} \, \chi_3(G)$, and $N \ne 0$ exactly
-when $G$ is 3-colourable. The lists have size polynomial in $\lvert V \rvert
-+ \lvert E \rvert$.
+and no isolated vertex. Its colouring lists $P_G$ and $Q_G$
+(Lemma~\ref{lem:colouring-lists}) have size polynomial in
+$\lvert V \rvert + \lvert E \rvert$, $P_G$ has no variable, and
+$N(P_G, Q_G) = (5!)^{\lvert E \rvert} \, \chi_3(G)$ is nonzero exactly
+when $G$ is 3-colourable.
 \end{proof}
 
 With the same construction, already the question whether an execution has
 a class, in any degree, is hard.
 
 \begin{corollary}[Whether execution has a class]\label{cor:has-class}
-Let $P$ and $Q$ be the lists built from a graph $G$ in the proof of
-Theorem~\ref{thm:complexity}(3). Every accepted interaction over $X_{P,Q}$ on
+Let $P := P_G$ and $Q := Q_G$ be the colouring lists of a graph $G$
+(Lemma~\ref{lem:colouring-lists}). Every accepted interaction over $X_{P,Q}$ on
 $B$, of any degree, has the residual $[\,]$, and there is one exactly when $G$
 is 3-colourable. So deciding whether $\Igr_B(X)$ has an object, for a closure
 programme $X$ with finitely many indices and a set of symbols $B$, is
@@ -701,7 +722,8 @@ vertex lies on an edge, so $\theta(x_{p,v}) = \sy k_{\kappa(p)}$ for a map
 $\kappa \colon V \to \{1, 2, 3\}$, and $\kappa(p_e) \ne \kappa(q_e)$ for every
 edge $e$: $\kappa$ is a proper colouring of $G$ with three colours.
 Conversely, if $G$ is 3-colourable, then $N(P, Q) = (5!)^{\lvert E \rvert}
-\, \chi_3(G) \ne 0$, and Lemma~\ref{lem:two-clauses} gives an accepted
+\, \chi_3(G) \ne 0$, by Lemma~\ref{lem:colouring-lists}, and
+Lemma~\ref{lem:two-clauses} gives an accepted
 interaction of degree $2$. The lists are built in polynomial time, and
 3-colourability is NP-complete \cite{GareyJohnsonStockmeyer1976}, so the
 question is NP-hard. The weights of $X_{P,Q}$ are $1$, so by
@@ -746,12 +768,9 @@ up to the numbering of its instances there are finitely many of degree $n$,
 and whether one is accepted is decided by unification \cite{Robinson1965}.
 Listing, for $n = 1, 2, \dots$, the interactions of degree $n$ over each of
 the first $n$ inputs, and keeping the inputs for which one is accepted, lists
-exactly the inputs with an object. \emph{Hardness.} \PaperIII\ shows, in its
-subsection ``Undecidability without (H)'', by running a deterministic Turing
-machine as a chain of clauses, that the question is $\Sigma^0_1$-complete,
-hence undecidable, already for the closure programmes with degrees and
-weights $1$ whose lists have at most two items, all literals on one symbol
-$\sy a$, with $B = \{\sy a\}$. There every item is a literal on $B$, so an
+exactly the inputs with an object. \emph{Hardness.} \PaperIII\ proves it,
+in its subsection ``Undecidability without (H)''. In the programmes for
+which the statement asserts hardness, every item is a literal on $B$, so an
 accepted interaction links all its items, and its residual is $[\,]$.
 \emph{Positive weights.} By Theorem~\ref{thm:correspondence} each class adds
 $w(\Gamma) / \lvert\Aut\Gamma\rvert > 0$ to the coefficient of
@@ -954,7 +973,8 @@ $\Gamma$; so $\tau \in \Sol(\Gamma)$, and $\res(\Gamma^\tau) =
 \nu'(\res(\Gamma))$. The last sentence of the theorem holds because, when
 every literal has a partner in $O$, the two groundings have the same
 accepted interactions and isomorphisms, and residuals with the same
-values.
+values, as shown after Definition~\ref{def:grounding}, by
+Lemmas~\ref{lem:descent} and~\ref{lem:labels-values}.
 \end{proof}
 
 Let $\Gamma$ be a solvable interaction over $X$ on $B$ and $\theta$ a tidy
@@ -1290,7 +1310,8 @@ g_{v_1})^{-1}$. The variant map $(v_i, p) \mapsto (i, a_i \cdot p)$ from
 $L_c$ to $L_j^l$ conjugates $h_c$ to $\tau_l(\hol_c)$, so
 $[L_c; h_c] = \psi_l [L_j; \hol_c]$; and as $(g_{v_1}, \dots, g_{v_l})$ runs
 over $G_j^l$, $\hol_c$ takes each value $|G_j|^{l-1}$ times. Since
-$|H_m| = \prod_j m_j! \, |G_j|^{m_j}$, the right side is
+$|H_m| = \prod_j m_j! \, |G_j|^{m_j}$ is the order of $H_m$
+(Lemma~\ref{lem:orbits}(1)), the right side is
 \[
   \sum_m \prod_j \frac{1}{m_j!} \sum_{\beta \in \mathfrak{S}_{m_j}}
   \prod_{c} \psi_{|c|} Z_j, \qquad Z_j := \frac{z^{n_j}}{|G_j|}
@@ -1302,7 +1323,7 @@ $\sum_{m \ge 0} \frac{1}{m!} \sum_{\beta \in \mathfrak{S}_m} \prod_c
 q_{|c|} = \exp \sum_l q_l / l$ for $q_l$ of degree at least $l$ in a
 commutative algebra of series. With $q_l := \psi_l Z_j$, and as finitely
 many $j$ contribute in each degree, the right side is
-$\prod_j \Exp Z_j = \Exp Z(X)$.
+$\prod_j \Exp Z_j = \Exp Z(X)$, by Lemma~\ref{lem:zring}.
 \end{proof}
 
 The right side is the cycle index of the finite families of instances of
@@ -1321,7 +1342,8 @@ included. Then
 % status: by hand, proof in the paper
 
 \begin{proof}
-By Lemma~\ref{lem:twisted-copies}, exchanging the sums over $h$ and $M$,
+By Lemma~\ref{lem:twisted-copies}, and as $\Et_{B,O}$ is well defined
+(Lemma~\ref{lem:twisted-expectation}), exchanging the sums over $h$ and $M$,
 \[
   \Et_{B,O}\bigl[\Exp Z(X)\bigr] = \sum_m \frac{z^{n \cdot m}}{|H_m|}
   \sum_{M} \sum_{h \in \Stab M} [\ctr{L_m}{M}; h_M],
@@ -1420,7 +1442,8 @@ with $\psi_k p_{e,l} = p_{e,kl}$, and on this span
   \Et_{B,R} = \cp_{B,R} \exp \sum_{\lambda \text{ on } B} \sum_{l \ge 1} l \,
   \frac{\partial^2}{\partial p_{\lambda^+,l} \, \partial p_{\lambda^-,l}},
 \]
-with $\lambda$ over the locations on $B$ (Definition~\ref{def:goi-ground}),
+with $\lambda$ over the \emph{locations} on $B$, the pairs $\lambda = (f, t)$
+of a symbol $f \in B$ and a ground term $t$, with $\lambda^s := f^s(t)$,
 and $\cp_{B,R}$ setting $p_{e,l} := 0$ for the literals $e$ on $B$ in $R$.
 So for ground lists Theorem~\ref{thm:cycle-index} is an identity in
 $\series{\mathbb{Q}[p]}$, with the classical plethystic $\Exp$ and $\Log$.
