@@ -1,5 +1,6 @@
 import TranscendentalSyntax.Execution.ResourcePathReading
 import TranscendentalSyntax.Execution.Execution
+import TranscendentalSyntax.Interactions.Slots
 
 /-!
 # Resource closure of actual two-literal resolvents
@@ -65,12 +66,32 @@ def CappedClause (k : Nat) (C : Clause Symbol) : Prop :=
 private theorem perm_two_of_mem {α : Type _} {l : List α} {a b : α}
     (hnd : l.Nodup) (hne : a ≠ b) (hm : ∀ z, z ∈ l ↔ z = a ∨ z = b) :
     l.Perm [a,b] := by
-  apply List.Perm.of_nodup_nodup
-  · exact hnd
-  · simp [hne]
-  · intro z
-    rw [hm]
-    simp
+  have hsub : l ⊆ [a,b] := fun z hz => by
+    rcases (hm z).mp hz with rfl | rfl <;> simp
+  have hlen := hnd.length_le_of_subset hsub
+  have ha := (hm a).mpr (Or.inl rfl)
+  have hb := (hm b).mpr (Or.inr rfl)
+  cases l with
+  | nil => simp at ha
+  | cons x xs =>
+    cases xs with
+    | nil =>
+      simp only [List.mem_singleton] at ha hb
+      exact False.elim (hne (ha.trans hb.symm))
+    | cons y ys =>
+      cases ys with
+      | nil =>
+        have hx := (hm x).mp (by simp)
+        have hy := (hm y).mp (by simp)
+        have hxy : x ≠ y := by
+          intro he
+          exact (List.nodup_cons.mp hnd).1 (by simp [he])
+        rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
+        · exact False.elim (hxy rfl)
+        · exact List.Perm.refl _
+        · exact List.Perm.swap _ _ []
+        · exact False.elim (hxy rfl)
+      | cons z zs => simp at hlen
 
 theorem open_resolventWith_perm {d : Nat} {x : Nat → Nat} (h : Order δ d x)
     (ha : δ.Admissible (programme F) A) (hc : ¬ Edge δ (x d) (x 0))
@@ -96,6 +117,8 @@ theorem open_resolventWith_perm {d : Nat} {x : Nat → Nat} (h : Order δ d x)
   have hpos := pos_item (F := F) (List.getElem?_eq_getElem hd)
   simp only [List.filterMap_cons,List.filterMap_nil,hneg,hpos,Option.map_some,
     Item.rename,Item.subst,Literal.subst] at hmap
+  dsimp [a,b,i,j]
+  rw [leftArg_eq (List.getElem?_eq_getElem h₀),rightArg_eq (List.getElem?_eq_getElem hd)]
   exact hmap
 
 theorem accepted_capped [DecidableEq Symbol] {k : Nat} (hk : k ≤ 2)
