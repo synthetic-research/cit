@@ -456,5 +456,131 @@ theorem extended_zeta_iff (fresh : FreshSupply Symbol)
       obtain ⟨htT,hst⟩ := Finset.mem_filter.mp ht
       exact hc t htT (fun hmt => hs (masked_of_instance hst hmt))
 
+
+/-! ## Canonical normal form on a common finite support -/
+
+def StrictMasked (T : Finset (Term Symbol)) (a : Term Symbol → ℝ≥0∞)
+    (s : Term Symbol) : Prop :=
+  ∃ t ∈ T, Instance s t ∧ ¬ Instance t s ∧ a t = ∞
+
+theorem strictMasked_iff (T : Finset (Term Symbol)) (a : Term Symbol → ℝ≥0∞)
+    (s : Term Symbol) :
+    StrictMasked T a s ↔ ∃ t ∈ T, Instance s t ∧ ¬ Instance t s ∧ Masked T a t := by
+  constructor
+  · rintro ⟨t,ht,hst,hts,ha⟩
+    exact ⟨t,ht,hst,hts,t,ht,Instance.refl t,ha⟩
+  · rintro ⟨t,_,hst,hts,u,hu,htu,ha⟩
+    exact ⟨u,hu,hst.trans htu,fun hus => hts (htu.trans hus),ha⟩
+
+theorem strictMasked_congr (T : Finset (Term Symbol)) (a b : Term Symbol → ℝ≥0∞)
+    (h : ∀ s, Masked T a s ↔ Masked T b s) (s : Term Symbol) :
+    StrictMasked T a s ↔ StrictMasked T b s := by
+  rw [strictMasked_iff,strictMasked_iff]
+  constructor
+  · rintro ⟨t,ht,hst,hts,hm⟩
+    exact ⟨t,ht,hst,hts,(h t).mp hm⟩
+  · rintro ⟨t,ht,hst,hts,hm⟩
+    exact ⟨t,ht,hst,hts,(h t).mpr hm⟩
+
+noncomputable def normalWeight (T : Finset (Term Symbol))
+    (a : Term Symbol → ℝ≥0∞) (s : Term Symbol) : ℝ≥0∞ := by
+  classical
+  exact if StrictMasked T a s then 0 else a s
+
+theorem normalWeight_of_unmasked (T : Finset (Term Symbol))
+    (a : Term Symbol → ℝ≥0∞) (s : Term Symbol) (h : ¬ Masked T a s) :
+    normalWeight T a s = a s := by
+  classical
+  unfold normalWeight
+  apply ite_eq_right
+  rintro ⟨t,ht,hst,_,ha⟩
+  exact h ⟨t,ht,hst,ha⟩
+
+theorem normal_mask (T : Finset (Term Symbol)) (a : Term Symbol → ℝ≥0∞)
+    (s : Term Symbol) : Masked T (normalWeight T a) s ↔ Masked T a s := by
+  classical
+  constructor
+  · rintro ⟨t,ht,hst,hn⟩
+    unfold normalWeight at hn
+    by_cases hm : StrictMasked T a t
+    · rw [ite_eq_left hm] at hn
+      exact False.elim (zero_ne_top hn)
+    · rw [ite_eq_right hm] at hn
+      exact ⟨t,ht,hst,hn⟩
+  · rintro ⟨t,ht,hst,ha⟩
+    let L := (T.filter (fun t => a t = ∞)).toList
+    have htL : t ∈ L := Finset.mem_toList.mpr (Finset.mem_filter.mpr ⟨ht,ha⟩)
+    obtain ⟨u,hu,htu⟩ := maximal_above L t htL
+    obtain ⟨huT,huA⟩ := Finset.mem_filter.mp (Finset.mem_toList.mp hu.1)
+    have hn : ¬ StrictMasked T a u := by
+      rintro ⟨v,hv,huv,hvu,hva⟩
+      exact hvu (hu.2 v (Finset.mem_toList.mpr (Finset.mem_filter.mpr ⟨hv,hva⟩)) huv)
+    refine ⟨u,huT,hst.trans htu,?_⟩
+    unfold normalWeight
+    rw [ite_eq_right hn,huA]
+
+/-- Deleting all strictly masked coefficients preserves every symbolic
+zeta sum, not just ground observations. -/
+theorem normal_zeta (T : Finset (Term Symbol)) (a : Term Symbol → ℝ≥0∞)
+    (s : Term Symbol) : zeta T (normalWeight T a) s = zeta T a s := by
+  classical
+  by_cases hm : Masked T a s
+  · rw [(zeta_eq_top_iff T a s).mpr hm,
+      (zeta_eq_top_iff T (normalWeight T a) s).mpr ((normal_mask T a s).mpr hm)]
+  · unfold zeta
+    apply Finset.sum_congr rfl
+    intro t ht
+    exact normalWeight_of_unmasked T a t
+      (fun h => hm (masked_of_instance (Finset.mem_filter.mp ht).2 h))
+
+theorem normalWeight_idem (T : Finset (Term Symbol)) (a : Term Symbol → ℝ≥0∞)
+    (s : Term Symbol) : normalWeight T (normalWeight T a) s = normalWeight T a s := by
+  classical
+  have he := strictMasked_congr T (normalWeight T a) a (normal_mask T a) s
+  by_cases hs : StrictMasked T a s
+  · unfold normalWeight
+    rw [ite_eq_left (he.mpr hs),ite_eq_left hs]
+  · unfold normalWeight
+    rw [ite_eq_right (fun h => hs (he.mp h)),ite_eq_right hs]
+
+/-- Equality of ground functions is exactly equality of normal
+coefficients on the common support. Zero entries may be omitted. -/
+theorem normal_zeta_iff (fresh : FreshSupply Symbol)
+    (T : Finset (Term Symbol)) (a b : Term Symbol → ℝ≥0∞)
+    (hsep : ∀ s ∈ T, ∀ t ∈ T, Variant s t → s = t) :
+    (∀ s, GroundTerm s → zeta T a s = zeta T b s) ↔
+      (∀ s ∈ T, normalWeight T a s = normalWeight T b s) := by
+  classical
+  constructor
+  · intro h
+    obtain ⟨hm,hc⟩ := (extended_zeta_iff fresh T a b hsep).mp h
+    intro s hs
+    have he := strictMasked_congr T a b hm s
+    by_cases hstrict : StrictMasked T a s
+    · unfold normalWeight
+      rw [ite_eq_left hstrict,ite_eq_left (he.mp hstrict)]
+    · by_cases hmask : Masked T a s
+      · have ha : a s = ∞ := by
+          obtain ⟨t,ht,hst,hat⟩ := hmask
+          have hts : Instance t s := by
+            by_contra hn
+            exact hstrict ⟨t,ht,hst,hn,hat⟩
+          rwa [hsep s hs t ht ⟨hst,hts⟩]
+        have hb : b s = ∞ := by
+          obtain ⟨t,ht,hst,hbt⟩ := (hm s).mp hmask
+          have hts : Instance t s := by
+            by_contra hn
+            exact hstrict (he.mpr ⟨t,ht,hst,hn,hbt⟩)
+          rwa [hsep s hs t ht ⟨hst,hts⟩]
+        unfold normalWeight
+        rw [ite_eq_right hstrict,ite_eq_right (fun h => hstrict (he.mpr h)),ha,hb]
+      · rw [normalWeight_of_unmasked T a s hmask,
+          normalWeight_of_unmasked T b s (fun h => hmask ((hm s).mpr h))]
+        exact hc s hs hmask
+  · intro h s _
+    rw [← normal_zeta T a s,← normal_zeta T b s]
+    unfold zeta
+    exact Finset.sum_congr rfl (fun t ht => h t (Finset.mem_filter.mp ht).1)
+
 end QuantitativeZeta
 end Contraction
