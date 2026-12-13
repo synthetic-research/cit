@@ -1,5 +1,6 @@
 import Contraction.QuantitativeLengthSum
 import Contraction.QuantitativeLogSeries
+import TranscendentalSyntax.Composition.Hiding.Embedding
 
 /-!
 # The complete reverse-probe series
@@ -81,6 +82,135 @@ theorem scalarSum_log [Fintype (Matching P s t)] (hne : a ≠ b)
     scalarSum a b P s t w q =
       ENNReal.ofReal (-Real.log (1-(q * ∑ i : Matching P s t,w i.val).toReal)) := by
   rw [scalarSum_eq_series hne hs ht,logSeries_lt_one h]
+
+
+/-! ## Scalar coefficient of enriched weighted execution -/
+
+abbrev ProbeProgramme (a b : Symbol) (P : ι → Term Symbol × Term Symbol)
+    (s t : Term Symbol) :=
+  ResourceInteraction.programme (reverseFamily a b P s t)
+
+abbrev ProbeScalar [DecidableEq Symbol] (a b : Symbol) (P : ι → Term Symbol × Term Symbol)
+    (s t : Term Symbol) :=
+  {c : EnrichedExecution (EnrichedObject.embed (ProbeProgramme a b P s t)) (probeSelection a b) //
+    LabelledClause.Variant
+      (EnrichedExecution.residual (EnrichedObject.embed (ProbeProgramme a b P s t))
+        (probeSelection a b) c) []}
+
+private theorem labelled_variant_nil (R : LabelledClause Symbol)
+    (h : LabelledClause.Variant R []) : R = [] := by
+  obtain ⟨ρ,hρ⟩ := h.1
+  have hl := hρ.length_eq
+  simpa [LabelledClause.instantiate] using hl
+
+private theorem probe_embed_of_closed {δ : Interaction (Option ι)}
+    (h : δ.Accepted (ProbeProgramme a b P s t) (probeSelection a b) .closed) :
+    (EnrichedObject.embed (ProbeProgramme a b P s t)).Accepted (probeSelection a b) δ := by
+  apply EnrichedObject.accepted_embed.mpr
+  refine ⟨h.admissible,h.solvable,?_⟩
+  intro o l hl hr
+  exact h.complete o l hl hr.1
+
+private theorem probe_residual_nil [DecidableEq Symbol] {δ : Interaction (Option ι)}
+    (h : δ.Accepted (ProbeProgramme a b P s t) (probeSelection a b) .closed) :
+    (EnrichedObject.embed (ProbeProgramme a b P s t)).residual δ = [] := by
+  have hv := EnrichedObject.residual_embed_values (P := ProbeProgramme a b P s t) δ
+  rw [fully_selected_resolvent_empty h (reverse_selected a b P s t)] at hv
+  simpa [LabelledClause.values] using hv
+
+private theorem probe_closed_of_nil [DecidableEq Symbol] {δ : Interaction (Option ι)}
+    (h : (EnrichedObject.embed (ProbeProgramme a b P s t)).Accepted (probeSelection a b) δ)
+    (he : (EnrichedObject.embed (ProbeProgramme a b P s t)).residual δ = []) :
+    δ.Accepted (ProbeProgramme a b P s t) (probeSelection a b) .closed := by
+  have ha := EnrichedObject.accepted_embed.mp h
+  refine ⟨ha.admissible,ha.solvable,?_⟩
+  intro o l hl _
+  by_contra hn
+  have hi := Interaction.literal_eq_some.mp hl
+  have hu := Interaction.mem_unlinked.mpr ⟨Interaction.mem_occurrences_of_item_eq_some hi,hn⟩
+  have hr := EnrichedObject.residual_embed_values (P := ProbeProgramme a b P s t) δ
+  rw [he] at hr
+  have hm : ∃ x, x ∈ δ.resolvent (ProbeProgramme a b P s t) := by
+    unfold Interaction.resolvent Interaction.resolventWith
+    refine ⟨_, List.mem_filterMap.mpr ⟨o,hu,?_⟩⟩
+    rw [hi]
+    rfl
+  rw [← hr] at hm
+  simpa [LabelledClause.values] using hm
+
+variable [DecidableEq Symbol]
+
+noncomputable def toProbeScalar (c : ProbeClass a b P s t) : ProbeScalar a b P s t := by
+  let δ := Execution.rep (ProbeProgramme a b P s t) (probeSelection a b) .closed c
+  let h := Execution.rep_accepted (ProbeProgramme a b P s t) (probeSelection a b) .closed c
+  let he := probe_embed_of_closed h
+  refine ⟨EnrichedExecution.mk _ _ δ he,?_⟩
+  have hv := EnrichedExecution.residual_mk _ _ δ he
+  rw [probe_residual_nil h] at hv
+  exact hv.symm
+
+noncomputable def fromProbeScalar (c : ProbeScalar a b P s t) : ProbeClass a b P s t := by
+  let δ := EnrichedExecution.rep (EnrichedObject.embed (ProbeProgramme a b P s t))
+    (probeSelection a b) c.val
+  let h := EnrichedExecution.rep_accepted (EnrichedObject.embed (ProbeProgramme a b P s t))
+    (probeSelection a b) c.val
+  have he : (EnrichedObject.embed (ProbeProgramme a b P s t)).residual δ = [] :=
+    labelled_variant_nil _ c.property
+  exact Execution.mk _ _ .closed δ (probe_closed_of_nil h he)
+
+theorem from_to_probe (c : ProbeClass a b P s t) :
+    fromProbeScalar (toProbeScalar c) = c := by
+  let δ := Execution.rep (ProbeProgramme a b P s t) (probeSelection a b) .closed c
+  let h := Execution.rep_accepted (ProbeProgramme a b P s t) (probeSelection a b) .closed c
+  have hi := EnrichedExecution.isomorphic_rep _ _ δ (probe_embed_of_closed h)
+  calc fromProbeScalar (toProbeScalar c) = Execution.mk _ _ .closed δ h := by
+        apply Quotient.sound
+        exact Interaction.Isomorphic.symm hi
+    _ = c := Execution.mk_out _ _ _ c
+
+theorem to_from_probe (c : ProbeScalar a b P s t) :
+    toProbeScalar (fromProbeScalar c) = c := by
+  let δ := EnrichedExecution.rep (EnrichedObject.embed (ProbeProgramme a b P s t))
+    (probeSelection a b) c.val
+  let h := EnrichedExecution.rep_accepted (EnrichedObject.embed (ProbeProgramme a b P s t))
+    (probeSelection a b) c.val
+  have he : (EnrichedObject.embed (ProbeProgramme a b P s t)).residual δ = [] :=
+    labelled_variant_nil _ c.property
+  have hi := Execution.isomorphic_rep _ _ .closed δ (probe_closed_of_nil h he)
+  apply Subtype.ext
+  calc (toProbeScalar (fromProbeScalar c)).val = EnrichedExecution.mk _ _ δ h := by
+        apply Quotient.sound
+        exact Interaction.Isomorphic.symm hi
+    _ = c.val := EnrichedExecution.mk_rep _ _ c.val
+
+noncomputable def probeScalarEquiv :
+    ProbeClass a b P s t ≃ ProbeScalar a b P s t where
+  toFun := toProbeScalar
+  invFun := fromProbeScalar
+  left_inv := from_to_probe
+  right_inv := to_from_probe
+
+/-- The closed quotient sum computes the actual empty-residual
+coefficient of the embedded programme, with the original groupoid weights. -/
+theorem weightedExecution_probe_scalar (w : ι → ℝ≥0∞) (q : ℝ≥0∞) :
+    weightedExecution (EnrichedObject.embed (ProbeProgramme a b P s t))
+      (fun i => i.elim q w) (probeSelection a b) [] = scalarSum a b P s t w q := by
+  let e : ProbeClass a b P s t ≃ ProbeScalar a b P s t := probeScalarEquiv
+  let W : ProbeScalar a b P s t → ℝ≥0∞ := fun c =>
+    groupoidWeight (fun i => i.elim q w) (EnrichedExecution.rep _ _ c.val)
+  change (∑' c, W c) = _
+  rw [← e.tsum_eq W]
+  unfold scalarSum
+  apply tsum_congr
+  intro c
+  exact groupoidWeight_rep_mk _ _ _ (probe_embed_of_closed (Execution.rep_accepted _ _ _ c))
+
+theorem weightedExecution_probe_finite_iff [Fintype (Matching P s t)] (hne : a ≠ b)
+    (hs : GroundTerm s) (ht : GroundTerm t) (w : ι → ℝ≥0∞) (q : ℝ≥0∞) :
+    weightedExecution (EnrichedObject.embed (ProbeProgramme a b P s t))
+      (fun i => i.elim q w) (probeSelection a b) [] < ∞ ↔
+        q * (∑ i : Matching P s t,w i.val) < 1 := by
+  rw [weightedExecution_probe_scalar,scalarSum_finite_iff hne hs ht]
 
 end QuantitativeCycle
 end Contraction
