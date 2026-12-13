@@ -1667,6 +1667,52 @@ theorem colourClass_card_fibre [Fintype (Colouring e Γ)]
   rw [hcard,← Set.ncard_coe_finset,hF]
   exact colour_orbit_card e Γ f
 
+
+/-- Aggregate weights in finite source-index fibres. The whole
+index type need not be finite (e.g. an arbitrary unchanged test). -/
+noncomputable def coarseWeight [∀ j : J, Fintype {i : I // e i = j}]
+    (w : I → ℝ≥0∞) (j : J) : ℝ≥0∞ :=
+  ∑ i : {i : I // e i = j}, w i.val
+
+/-- The total weight of the refined classes over one coarse class
+equals its groupoid weight with aggregated coefficients. The
+finite image is the entire coarse fibre by colourClass_image_eq_fibre. -/
+theorem colourClass_weighted_sum
+    [∀ j : J, Fintype {i : I // e i = j}] (w : I → ℝ≥0∞) :
+    letI := Classical.decEq (EnrichedExecution (EnrichedObject.embed P) A)
+    groupoidWeight (coarseWeight e w) Γ =
+      ∑ c ∈ Finset.univ.image (colourClass e P Q he hs A Γ hΓ),
+        groupoidWeight w (EnrichedExecution.rep _ A c) := by
+  classical
+  let c := colourClass e P Q he hs A Γ hΓ
+  let W (k : EnrichedExecution (EnrichedObject.embed P) A) :=
+    interactionWeight w (EnrichedExecution.rep _ A k)
+  let a (k : EnrichedExecution (EnrichedObject.embed P) A) :=
+    InstanceIso.autCard (EnrichedExecution.rep _ A k)
+  have hw (f : Colouring e Γ) : W (c f) =
+      ∏ n : Fin Γ.instances.length, w (f n).val := by
+    have ha := colour_accepted e P Q he hs A Γ hΓ f
+    have hi := EnrichedExecution.isomorphic_rep (EnrichedObject.embed P) A
+      (colourInteraction e Γ f) ha
+    obtain ⟨g⟩ := hi
+    change interactionWeight w (EnrichedExecution.rep _ A (c f)) = _
+    rw [interactionWeight_eq (InstanceIso.ofIso g)]
+    unfold interactionWeight
+    rw [← Fin.prod_univ_fun_getElem]
+    refine Fintype.prod_equiv (colourPos e Γ f).symm _ _ (fun n => ?_)
+    rw [colour_index_symm]
+  have hcard : ∀ y ∈ Finset.univ.image c,
+      (Finset.univ.filter fun f => c f = y).card * a y =
+        InstanceIso.autCard Γ := by
+    intro y hy
+    obtain ⟨f,_,rfl⟩ := Finset.mem_image.mp hy
+    exact colourClass_card_fibre e P Q he hs A Γ hΓ f
+  have hsum := coloured_fibre_sum c W (fun _ i => w i.val) a
+    (InstanceIso.autCard Γ) hw hcard
+  unfold groupoidWeight interactionWeight
+  rw [← Fin.prod_univ_fun_getElem]
+  exact hsum
+
 end CoarseClasses
 
 end QuantitativeZeta
