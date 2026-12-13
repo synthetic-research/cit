@@ -2371,6 +2371,89 @@ theorem contextual_common_support
   rw [hv] at H
   exact H
 
+
+/-- Delete strictly masked weights after aggregation on the common
+support. The retained weight is exactly the previously certified
+symbolic normal weight, not another independently chosen normal form. -/
+theorem contextual_normal_support
+    (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
+    (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop)
+    (T : Finset (Term Symbol))
+    (hT : representativeSupport (fun i => pack (P i)) ⊆ T)
+    (hpack : ∀ s ∈ T, pack (unpackPair s) = s)
+    (hfix : ∀ s ∈ T, representative s = s) :
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Sum.elim w c) A [] =
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (fun s : ↥T => GroundProbe.flowClause a b
+        (unpackPair s.val).1 (unpackPair s.val).2) C))
+      (Sum.elim (fun s : ↥T => indexedNormal (fun i => pack (P i)) w s.val) c) A [] := by
+  classical
+  rw [contextual_common_support a b P w C c A T hT]
+  let R : ↥T → GroundProbe.Pair Symbol := fun s => unpackPair s.val
+  let v : ↥T → ℝ≥0∞ := fun s => aggregate (fun i => pack (P i)) w s.val
+  have he (s : ↥T) : FlowMasked R v s ↔
+      StrictMasked T (aggregate (fun i => pack (P i)) w) s.val := by
+    constructor
+    · rintro ⟨t,hst,hts,hw⟩
+      change Instance (pack (unpackPair s.val)) (pack (unpackPair t.val)) at hst
+      change ¬ Instance (pack (unpackPair t.val)) (pack (unpackPair s.val)) at hts
+      rw [hpack _ s.property,hpack _ t.property] at hst hts
+      exact ⟨t.val,t.property,hst,hts,hw⟩
+    · rintro ⟨t,ht,hst,hts,hw⟩
+      refine ⟨⟨t,ht⟩,?_,?_,hw⟩
+      · change Instance (pack (unpackPair s.val)) (pack (unpackPair t))
+        rwa [hpack _ s.property,hpack _ ht]
+      · change ¬ Instance (pack (unpackPair t)) (pack (unpackPair s.val))
+        rwa [hpack _ ht,hpack _ s.property]
+  have hv : retainedFlowWeight R v =
+      fun s : ↥T => indexedNormal (fun i => pack (P i)) w s.val := by
+    funext s
+    rw [indexedNormal_on_extension _ _ T hT,hfix _ s.property]
+    unfold retainedFlowWeight normalWeight
+    rw [he s]
+  have h := contextual_flow_deletion a b R v C c A
+  rw [hv] at h
+  exact h
+
+/-- CR3 contextual sufficiency: equality of the finite symbolic
+normal forms implies equality of actual scalar observations for
+every unchanged arbitrary clause context and every selection. -/
+theorem contextual_normal_adequacy
+    {J : Type u} [Fintype J]
+    (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (v : J → ℝ≥0∞)
+    (h : ∀ s, indexedNormal (fun i => pack (P i)) w s =
+      indexedNormal (fun j => pack (Q j)) v s)
+    (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop) :
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Sum.elim w c) A [] =
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (fun j => GroundProbe.flowClause a b (Q j).1 (Q j).2) C))
+      (Sum.elim v c) A [] := by
+  classical
+  let T := representativeSupport (fun i => pack (P i)) ∪
+    representativeSupport (fun j => pack (Q j))
+  have hP : representativeSupport (fun i => pack (P i)) ⊆ T := Finset.subset_union_left
+  have hQ : representativeSupport (fun j => pack (Q j)) ⊆ T := Finset.subset_union_right
+  have hpack (s : Term Symbol) (hs : s ∈ T) : pack (unpackPair s) = s := by
+    rcases Finset.mem_union.mp hs with hs | hs
+    · exact support_packed P s hs
+    · exact support_packed Q s hs
+  have hfix (s : Term Symbol) (hs : s ∈ T) : representative s = s := by
+    rcases Finset.mem_union.mp hs with hs | hs
+    · exact representativeSupport_fixed _ s hs
+    · exact representativeSupport_fixed _ s hs
+  rw [contextual_normal_support a b P w C c A T hP hpack hfix,
+    contextual_normal_support a b Q v C c A T hQ hpack hfix]
+  congr 1
+  funext s
+  cases s with
+  | inl s => exact h s.val
+  | inr _ => rfl
+
 end CommonSupport
 
 end QuantitativeZeta
