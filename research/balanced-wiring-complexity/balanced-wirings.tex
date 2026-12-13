@@ -31,8 +31,9 @@ external certification nor priority is claimed.
 Terms are finite ordered binary trees with constants and variables as
 leaves. A flow is a rule $u\to v$ acting only at the root:
 $u\sigma\to v\sigma$ for a ground substitution $\sigma$. A finite indexed
-family $W$ is linear balanced if each variable of a rule occurs once on
-each side, at the same depth. Ground rules are allowed. Let $\Cyc_k$
+family $W$ is linear balanced if the variable sets of both sides
+coincide and each variable occurs exactly once on each side, at the
+same depth. The ground signature contains a constant. Ground rules are allowed. Let $\Cyc_k$
 ask whether $W$ with at most $k$ variables per flow admits a positive
 finite ground closed walk. There is no supplied starting term. Input
 length $N$ charges explicit syntax and identifier bits. Malformed input
@@ -78,15 +79,26 @@ recurse on pairs. For a variable at depth $d$, its image is truncated
 at budget $H-d$ on either side. Thus the operation commutes with each
 indexed step, including ground steps. Every cyclic word has a
 realization on height-$H$ terms over a finite alphabet. This is the
-finite separating-space argument of \cite{abps}, whose nilpotency
-criterion identifies acyclicity of that finite graph. A state has
+finite separating-space argument of \cite[Definitions 15--19 and
+Lemma 20]{abps}. In their semiring a rule $u\to v$ is the flow
+$v\leftarrow u$. A nonzero product of $n$ flows amounts to a jointly
+unifiable chain of $n$ rule instances: successive most general unifiers
+compose, and any simultaneous solution factors through them. Grounding
+remaining variables gives a ground path, and conversely such a path
+supplies a simultaneous solution. Nilpotency therefore means a uniform
+bound on path lengths, not just termination from one initial term.
+Truncation preserves every finite indexed path. Arbitrarily long paths
+exist exactly when the finite graph has a cycle, so $\Cyc_k$ decides
+non-nilpotency on this fragment. A state has
 $2^{O(H)}$ nodes and polynomial identifier cost per node. Guess a start,
 current state and positive walk of length at most the number of states;
 a binary counter needs at most exponential space in $N$. This gives
 EXPSPACE by nondeterministic space closure. For $k=0$ the graph is
 explicit, and NL membership follows. NL hardness uses a layered
 reachability graph with a return edge from the final target to the
-initial source. Layering makes every cycle traverse that edge.
+initial source. Waiting edges allow shorter paths to reach the final
+layer. Every cycle traverses the return edge. Distinct vertices have
+distinct explicit ground encodings, generated in logspace.
 
 \section{One variable: frames and periods}
 Write a one-hole context as a word of oriented frames $(s,g)$, where
@@ -138,8 +150,10 @@ between heads (control and top symbol), keeping the suffix below that
 top symbol fixed. Productions are empty paths, single height-preserving
 moves, concatenations and matched push--summary--pop moves. The
 compiler pushes a frame above the old top, pops only frames, and
-replaces a base only by a base. A summary involving a frame therefore
-has a legal suffix consisting of a base; a base head has empty suffix.
+replaces a base only by a base. A summary involving a frame can be instantiated over a single
+dictionary base as its protected suffix: the derivation never touches
+that suffix. A base head instead has empty suffix, and a base is never
+popped. There is always exactly one bottom base and frames above it.
 Cut a periodic stack run at minimum height to obtain a diagonal
 summary. Conversely such a positive diagonal summary can be realized
 over a legal suffix, repeated, and rotated to source completion.
@@ -153,7 +167,10 @@ repeated nonterminal on a branch: replacing the ancestor by the
 descendant cannot increase cost and decreases node count. Thus
 height at most the number of nonterminals suffices. Iterating
 height-bounded minima computes the answer in polynomial bit complexity
-(the binary grammar's derivations have at most exponential size).
+(the grammar has at most binary branching, and production costs
+are zero or one). Compare the general use of compressed positive
+certificates and inductive negative invariants for CFL and pushdown
+reachability in \cite{cms}.
 One optimal production per nonterminal, chosen with smallest
 derivation height among equal minima, yields an acyclic production
 DAG. Projecting its terminals to indexed completion rules gives a
@@ -162,7 +179,10 @@ To certify optimality at proposed length $L$, additionally give capped
 minima $d_A$ satisfying
 $d_A\le\min(L,w+\sum_i d_{A_i})$ for every production
 $A\to A_1\cdots A_j$ of cost $w$, with goal value $L$ (a fresh goal
-chooses positive diagonal summaries). Induction on derivations proves
+chooses positive diagonal summaries). Require integral
+$0\le d_A\le L$; unreachable nonterminals may have value $L$.
+True minima capped at $L$ satisfy these inequalities.
+Induction on derivations proves
 the lower bound. The production DAG supplies feasibility, not
 optimality alone.
 
@@ -231,16 +251,26 @@ A right transfer has fields
 (P^{L-j}(X),P^j((a,Y)))\ \longrightarrow\
 (P^{L-j-1}((b,X)),P^{j+1}(Y)).
 \]
-The reverse transfer is the left move; writes change only a constant.
+A left transfer reading $a$ on the left stack is
+\[
+(P^{L-j}((a,X)),P^j(Y))\longrightarrow
+(P^{L-j+1}(X),P^{j-1}((a,Y))).
+\]
+A same-cut write changes a ground cell constant; a left-moving
+write is a write followed by a left transfer with a fresh tag.
 Each preserves variable depths and node count. Scan to the clock,
 increment by carrying until a zero digit, return to the saved head,
 and simulate the instruction. Overflow stops. Each scan has acyclic
 control because its cut index progresses monotonically through its
-finite phase. The clock value is total on malformed stacks by
-reading legal digits at the prescribed slots and zero otherwise.
-Every returning increment changes exactly a maximal low suffix and
-one zero digit; untouched slots remain at the same virtual tape
-addresses, hence the value increases. Only acceptance enters reset:
+finite phase. Define a total virtual tape at cut $j$ by reading the first $j$
+cons slots of the left payload in reverse order, then the first
+$L-j$ slots of the right payload. Missing or illegal symbols are
+assigned an invalid marker; extra tails are ignored. Successful
+transfers preserve every virtual slot except the explicit written
+cell, even with malformed tails. Interpret invalid clock digits as
+zero. Every returning increment changes exactly a maximal low suffix
+and one zero digit, hence increases the clock by one; the simulated
+instruction cannot access clock cells. Only acceptance enters reset:
 move to the left end and require exact nil, overwrite all $L$ cells
 with canonical tape and zero clock, require exact right nil, and
 return to the initial cut. Every closed walk must visit dispatch,
@@ -251,7 +281,10 @@ rules are polynomial in $L$, with disjoint guards. No initial
 configuration is supplied to the decision problem.
 
 \section{Three variables: depth-compensated navigation}
-Let $D=h+1$, logical memory height, $S=2^h$ cells per half. At focus
+Ordinary focus/context zippers are due to Huet \cite{huet}. Here
+navigation is compiled to depth-balanced, size-preserving root rules
+with three variables. Let $D=h+1$ be the logical memory height,
+with $S=2^h$ cells per half. At focus
 depth $i$ use the record
 \[
 (q_i,(B_i,(P^{2D+i}(F),P^{2D-2i}(C)))) .
@@ -380,7 +413,26 @@ words, length and disjointness of guards. Output generation is
 logspace by rescanning source identifiers.
 
 \section{Compression and observation}
-Every one-variable cyclic word has a polynomial-size
+An SLP is an explicitly presented acyclic grammar for one string;
+tree SLPs use linear parameters. Size charges explicit productions
+and parameter occurrences. An indexed witness is a nonempty
+realizable cyclic rule word at a chosen cut, not a proof of existence
+or a program that searches for a witness.
+The following table concerns uniform polynomial guarantees over
+positive inputs; a negative entry asserts a family without such
+a guarantee.
+\[
+\begin{array}{c|ccc}
+k & \text{tree states}&\text{DAG/linear tree SLP states}
+  &\text{indexed word SLP}\\\hline
+0,1 & \text{yes}&\text{yes}&\text{yes}\\
+2 & \text{yes}&\text{yes}&\text{no}\\
+\ge3 & \text{no}&\text{no}&\text{no}
+\end{array}
+\]
+For zero variables the explicit graph has a polynomial-length
+simple cycle with explicit states. For one variable the weighted
+summary proof gives a polynomial indexed word SLP. Every one-variable cyclic word has a polynomial-size
 configuration realization: after height truncation, the frame
 representation from the exact-return proof has at most $H$
 frames of explicit polynomial size, with a dictionary base.
@@ -395,7 +447,8 @@ Every cycle traverses the unique canonical computation; its
 projected word is a cyclic rotation of repetitions of the
 enumeration. At most $h-1$ of the $2^h$ distinct length-$h$
 factors are lost at a cut. An SLP with $g$ binary concatenations
-has at most $g(h-1)$ distinct length-$h$ factors (associate
+has at most $g(h-1)$ distinct length-$h$ factors; this standard
+substring-complexity bound is related to \cite{knp} (associate
 each factor with its lowest crossing production and offset).
 Projection by an erasing letter homomorphism costs only
 linear SLP size. Thus the exact indexed witness may require
@@ -410,15 +463,19 @@ superpolynomial ordinary DAG size, and the preorder strings
 of those blocks give $2^h$ distinct factors of length $O(h)$.
 A linear tree SLP converts to a preorder SLP of polynomial
 size by representing each linear context as its ordered
-parameter slots with intervening compressed strings.
+parameter slots with intervening compressed strings; see the
+tree-to-preorder SLP conversion discussed in \cite{ghln}.
 Consequently linear tree SLPs do not restore a uniform
 polynomial bound. With the fixed-signature translation choose
 a fresh fallback distinct from tape symbols; encoded
 fallback-free subtrees have unique preimages and are actual
 subtrees of any decoding target. The factor length becomes
 $O(h\log(h+2))$, still giving a superpolynomial obstruction.
-These statements concern existential uniform guarantees for
-exact representations, not arbitrary proof systems.
+The indexed-word obstruction persists at higher caps by inclusion.
+The state lower bounds are exponential in the construction parameter
+$h$, and superpolynomial in explicit source size, not necessarily
+exponential in that source size. These statements concern existential
+uniform guarantees for exact representations, not arbitrary proof systems.
 
 For the connection to quantitative interaction, use the
 signed interface $R=\{a^-,b^+\}$, point clauses
@@ -457,17 +514,27 @@ determination, or external human review is claimed.
 
 The nilpotency and finite-space framework is due to
 \cite{abps}; their logarithmic-space characterization uses
-fixed observations, unlike our combined complexity. Unary
+fixed observations, with height and maximal arity fixed as the word
+input varies (Theorem 34). Bagnol \cite[p.~76, Perspectives]{bagnol}
+explicitly proposed PSPACE as a next target, citing growth of the
+computation space with maximal arity. Here arity is fixed at two
+and we vary the whole wiring, refining complexity by variable count. Unary
 Stack nilpotency is polynomial even without fixed height
 \cite[Theorem IV.10 and Remark IV.11]{abs}; binary spine turns
 require the additional representation argument above.
-Contextual termination for bounded marked derivations
-\cite{dss} and shallow right-linear rewriting \cite{bght}
-uses different restrictions. Further proof-level comparison
-and independent review are required before a novelty claim.
+Contextual termination for bounded marked derivations \cite{dss}
+bounds marked derivations, not variables per flow.
+Bargu\~n\'o et al.\ \cite[Theorem 7.1]{bght} reduce automata
+intersection to contextual nontermination of flat right-linear
+TRSs. Their construction uses a function of growing arity and
+a left-nonlinear equality-test rule whose variable is erased.
+Neither that test nor the contextual generation of its arguments
+is allowed here. This distinguishes the actual reductions, but
+is not proof of priority. Further comparison and independent
+review are required before a novelty claim.
 No result here separates P and NP.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{abps} C. Aubert, M. Bagnol, P. Pistone, T. Seiller.
 Logic Programming and Logarithmic Space. 2014.
 \url{https://arxiv.org/abs/1406.2110}.
@@ -485,5 +552,20 @@ Termination of Linear Bounded Term Rewriting Systems. RTA 2010.
 \bibitem{bght} L. Bargu\~n\'o, G. Godoy, E. Huntingford, A. Tiwari.
 Termination of Rewriting with Right-Flat Rules Modulo Permutative
 Theories. 2010. \url{https://arxiv.org/abs/1006.0706}.
+\bibitem{bagnol} M. Bagnol. On the Resolution Semiring.
+PhD thesis, Aix-Marseille Universit\'e, 2014.
+\url{https://www.normalesup.org/~bagnol/phd/these_screen.pdf}.
+\bibitem{huet} G. Huet. The Zipper. Journal of Functional
+Programming 7(5), 549--554, 1997.
+\url{https://doi.org/10.1017/S0956796897002864}.
+\bibitem{cms} D. Chistikov, R. Majumdar, P. Schepper.
+Subcubic Certificates for CFL Reachability.
+\url{https://arxiv.org/abs/2102.13095}.
+\bibitem{knp} T. Kociumaka, G. Navarro, N. Prezza.
+Towards a Definitive Compressibility Measure for Repetitive Sequences.
+\url{https://arxiv.org/abs/1910.02151}.
+\bibitem{ghln} M. Ganardi, D. Hucke, M. Lohrey, E. Noeth.
+Tree Compression Using String Grammars.
+\url{https://arxiv.org/abs/1504.05535}.
 \end{thebibliography}
 \end{document}
