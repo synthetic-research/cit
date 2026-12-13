@@ -1784,9 +1784,13 @@ theorem coarseClass_tsum_fibre
         coarseClass e P Q he hs A c = d},
         groupoidWeight w (EnrichedExecution.rep _ A c.val)) =
       ∑' c : {c // c ∈ F}, groupoidWeight w (EnrichedExecution.rep _ A c.val) :=
-        tsum_congr_subtype _ (fun c => by
-          change c ∈ {c | coarseClass e P Q he hs A c = d} ↔ c ∈ (↑F : Set _)
-          rw [hF])
+        by
+          change (∑' c : ({c | coarseClass e P Q he hs A c = d} :
+            Set (EnrichedExecution (EnrichedObject.embed P) A)),
+              groupoidWeight w (EnrichedExecution.rep _ A c.val)) =
+            ∑' c : (↑F : Set (EnrichedExecution (EnrichedObject.embed P) A)),
+              groupoidWeight w (EnrichedExecution.rep _ A c.val)
+          rw [hF]
     _ = ∑ c ∈ F, groupoidWeight w (EnrichedExecution.rep _ A c) := by
       rw [tsum_fintype]
       simpa only [Finset.univ_eq_attach] using (Finset.sum_attach F (fun c => groupoidWeight w (EnrichedExecution.rep _ A c)))
@@ -2189,7 +2193,7 @@ def contextLeftFibre (e : I → J) (j : J) :
   right_inv _ := rfl
 
 def contextRightFibre (e : I → J) (k : K) :
-    {x : I ⊕ K // contextIndexMap e x = Sum.inr k} ≃ PUnit where
+    {x : I ⊕ K // contextIndexMap e x = Sum.inr k} ≃ PUnit.{1} where
   toFun _ := PUnit.unit
   invFun _ := ⟨Sum.inr k,rfl⟩
   left_inv x := by
@@ -2200,7 +2204,7 @@ def contextRightFibre (e : I → J) (k : K) :
       rfl
   right_inv x := by cases x; rfl
 
-noncomputable def contextFintype (e : I → J) (j : J ⊕ K) :
+@[instance_reducible] noncomputable def contextFintype (e : I → J) (j : J ⊕ K) :
     Fintype {x : I ⊕ K // contextIndexMap e x = j} := by
   classical
   cases j with
@@ -2213,7 +2217,7 @@ theorem contextual_aggregate [DecidableEq Symbol]
     (he : ∀ i, Q (e i) = P i)
     (w : I → ℝ≥0∞) (C : K → Clause Symbol) (c : K → ℝ≥0∞)
     (A : Symbol → Prop) :
-    letI := Classical.decEq J
+    let _ := Classical.decEq J
     weightedExecution (EnrichedObject.embed (Sum.elim P C)) (Sum.elim w c) A [] =
       weightedExecution (EnrichedObject.embed (Sum.elim Q C))
         (Sum.elim (fun j => ∑ i ∈ Finset.univ.filter (fun i => e i = j), w i) c) A [] := by
@@ -2238,15 +2242,21 @@ theorem contextual_aggregate [DecidableEq Symbol]
   | inl j =>
     unfold coarseWeight
     change (∑ x : {x : I ⊕ K // contextIndexMap e x = Sum.inl j}, Sum.elim w c x.val) = _
-    rw [Finset.sum_subtype _ (fun i => by simp)]
-    exact Fintype.sum_equiv (contextLeftFibre e j) _ _ (fun x => by
-      rcases x with ⟨i | k,h⟩
-      · rfl
-      · cases h)
+    calc
+      _ = ∑ i : {i : I // e i = j}, w i.val :=
+        Fintype.sum_equiv (contextLeftFibre (K := K) e j)
+          (fun x => Sum.elim w c x.val) (fun i => w i.val) (fun x => by
+            rcases x with ⟨i | k,h⟩
+            · rfl
+            · cases h)
+      _ = ∑ i ∈ Finset.univ.filter (fun i => e i = j), w i :=
+        (Finset.sum_subtype (Finset.univ.filter (fun i => e i = j))
+          (fun i => by simp) w).symm
   | inr k =>
     unfold coarseWeight
     change (∑ x : {x : I ⊕ K // contextIndexMap e x = Sum.inr k}, Sum.elim w c x.val) = _
-    calc _ = ∑ _ : PUnit, c k := Fintype.sum_equiv (contextRightFibre e k) _ _ (fun x => by
+    calc _ = ∑ _ : PUnit.{1}, c k := Fintype.sum_equiv (contextRightFibre e k)
+        (fun x => Sum.elim w c x.val) (fun _ => c k) (fun x => by
           rcases x with ⟨i | l,h⟩
           · cases h
           · exact congrArg c (Sum.inr.inj h))
@@ -2258,8 +2268,7 @@ end ContextAggregation
 /-! ## Common finite support normalization -/
 
 section CommonSupport
-universe u
-variable {I K : Type u} [Fintype I] [DecidableEq Symbol]
+variable {I K : Type v} [Fintype I]
 
 /-- The default branch is never read on a support of packed pairs. -/
 def unpackPair (s : Term Symbol) : GroundProbe.Pair Symbol :=
@@ -2271,15 +2280,24 @@ theorem unpack_pack (p : GroundProbe.Pair Symbol) : unpackPair (pack p) = p := b
   cases p
   rfl
 
+theorem representativeSupport_witness (P : I → Term Symbol)
+    (s : Term Symbol) (hs : s ∈ representativeSupport P) :
+    ∃ i, representative (P i) = s := by
+  classical
+  obtain ⟨i,_,hi⟩ := Finset.mem_image.mp hs
+  exact ⟨i,hi⟩
+
 theorem support_packed (P : I → GroundProbe.Pair Symbol)
     (s : Term Symbol) (hs : s ∈ representativeSupport (fun i => pack (P i))) :
     pack (unpackPair s) = s := by
   classical
-  obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hs
+  obtain ⟨i,rfl⟩ := representativeSupport_witness _ s hs
   rw [← pack_pairRepresentative (P i),unpack_pack]
 
 /-- First aggregate the canonical representative family on exactly
 its own support. This is still the actual contextual scalar sum. -/
+variable [DecidableEq Symbol]
+
 theorem contextual_aggregate_support
     (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
     (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop) :
@@ -2296,7 +2314,7 @@ theorem contextual_aggregate_support
   let e : I → ↥S := fun i => ⟨representative (pack (P i)),mem_representativeSupport _ i⟩
   have he : Function.Surjective e := by
     intro s
-    obtain ⟨i,_,hi⟩ := Finset.mem_image.mp s.property
+    obtain ⟨i,hi⟩ := representativeSupport_witness _ s.val s.property
     exact ⟨i,Subtype.ext hi⟩
   rw [contextual_pair_representatives a b P w C c A]
   let L : I → Clause Symbol := fun i => GroundProbe.flowClause a b
@@ -2307,8 +2325,7 @@ theorem contextual_aggregate_support
     change GroundProbe.flowClause a b (unpackPair (representative (pack (P i)))).1
       (unpackPair (representative (pack (P i)))).2 = L i
     rw [← pack_pairRepresentative (P i),unpack_pack]
-    rfl
-  have h := contextual_aggregate e he L R hR w C c A
+  have h := contextual_aggregate (I := I) (J := ↥S) (K := K) e he L R hR w C c A
   change weightedExecution (EnrichedObject.embed (Sum.elim L C)) (Sum.elim w c) A [] =
     weightedExecution (EnrichedObject.embed (Sum.elim R C))
       (Sum.elim (fun s : ↥S => aggregate (fun i => pack (P i)) w s.val) c) A []
@@ -2350,7 +2367,7 @@ theorem contextual_common_support
   have he : ∀ i, R (e i) = L i := by intro i; cases i <;> rfl
   have hi : Function.Injective e := by
     intro x y h
-    cases x <;> cases y
+    cases x <;> cases y <;> simp only [e,Sum.map_inl,Sum.map_inr,id_eq] at h
     · exact congrArg Sum.inl (Subtype.ext (congrArg Subtype.val (Sum.inl.inj h)))
     · cases h
     · cases h
@@ -2421,7 +2438,7 @@ theorem contextual_normal_support
 normal forms implies equality of actual scalar observations for
 every unchanged arbitrary clause context and every selection. -/
 theorem contextual_normal_adequacy
-    {J : Type u} [Fintype J]
+    {J : Type v} [Fintype J]
     (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
     (w : I → ℝ≥0∞) (v : J → ℝ≥0∞)
     (h : ∀ s, indexedNormal (fun i => pack (P i)) w s =
