@@ -176,6 +176,86 @@ theorem public_relation (D : Nat) (x y : T) :
     exact ⟨expand (publicWord D),fun f hf => expand_mem D _ (public_mem D) f hf,
       expand_run _ _ _ _ _ h⟩
 
+
+/-- A run ending at the public output is not merely represented by
+a collapsed word: its original split word is recovered exactly.
+At the intermediate port q the leading wire has already been
+consumed, so prepend it before comparing with the expansion. -/
+theorem collapse_run_exact (D : Nat) (w : List (Flow Sym)) (port : Sym)
+    (x y : T) (hw : ∀ f ∈ w, f ∈ combined D) (hr : PortRun w port x .b y) :
+    ∃ v : List (Flow Sym), (∀ f ∈ v, f ∈ source D) ∧
+      PortRun v (collapsePort port) x .b y ∧
+      (if port = q then wire :: w else w) = expand v := by
+  induction w generalizing port x with
+  | nil =>
+    have hp : port = .b := hr.1
+    subst port
+    exact ⟨[],fun _ h => False.elim (List.not_mem_nil h),
+      ⟨rfl,hr.2⟩,rfl⟩
+  | cons f fs ih =>
+    obtain ⟨hi,z,hs,ht⟩ := hr
+    obtain ⟨v,hv,hvr,he⟩ := ih f.output z
+      (fun g hg => hw g (List.mem_cons_of_mem _ hg)) ht
+    have hf := hw f (by simp)
+    rw [combined,List.mem_append] at hf
+    rcases hf with hf | hf
+    · obtain ⟨g,hg,rfl⟩ := List.mem_map.mp hf
+      have hg' := (List.mem_filter.mp hg).1
+      have hout : g.output = .p := of_decide_eq_true (List.mem_filter.mp hg).2
+      have hmem : ∀ t ∈ g::v, t ∈ source D := by
+        intro t ht'
+        rcases List.mem_cons.mp ht' with rfl | ht'
+        · exact hg'
+        · exact hv t ht'
+      rcases source_input_cases D g hg' with hin | hin
+      · have hgentry := source_input_a D g hg' hin
+        subst g
+        change Sym.a = port at hi
+        subst port
+        have he' : fs = expand v := by simpa [entry, q] using he
+        refine ⟨entry D :: v,hmem,?_,?_⟩
+        · exact ⟨rfl,z,hs,hvr⟩
+        · simpa [expand,entry,splitFlow,q] using congrArg (List.cons (entry D)) he'
+      · obtain ⟨hinput,houtput⟩ := split_hidden g hin hout
+        have hp : port = q := hi.symm.trans hinput
+        subst port
+        have hvr' : PortRun v .p z .b y := by
+          rw [houtput] at hvr
+          exact hvr
+        have he' : fs = expand v := by simpa [houtput,q] using he
+        refine ⟨g::v,hmem,?_,?_⟩
+        · exact ⟨hin,z,(split_step g x z).mp hs,by rw [hout]; exact hvr'⟩
+        · rw [ite_eq_left rfl]
+          simp only [expand,ite_eq_left (show g.input = .p ∧ g.output = .p from ⟨hin,hout⟩),he']
+    · simp only [G,List.mem_cons,List.not_mem_nil,or_false] at hf
+      rcases hf with rfl | rfl
+      · have hsame := (wire_step x z).mp hs
+        subst z
+        have hp : port = .p := hi.symm
+        subst port
+        exact ⟨v,hv,hvr,by simpa [wire,q] using he⟩
+      · have hp : port = .p := hi.symm
+        subst port
+        have hmem : ∀ t ∈ exit D :: v, t ∈ source D := by
+          intro t ht'
+          rcases List.mem_cons.mp ht' with rfl | ht'
+          · simp [source]
+          · exact hv t ht'
+        have he' : fs = expand v := by simpa [exit,q] using he
+        refine ⟨exit D::v,hmem,?_,?_⟩
+        · exact ⟨rfl,z,hs,hvr⟩
+        · simpa [expand,exit,splitFlow,q] using congrArg (List.cons (exit D)) he'
+
+/-- The public split word is unique, not just its endpoint
+relation. In particular no extra hidden wire loops are possible. -/
+theorem split_public_word_unique (D : Nat) (w : List (Flow Sym)) (x y : T)
+    (hw : ∀ f ∈ w, f ∈ combined D) (hr : PortRun w .a x .b y) :
+    w = expand (publicWord D) := by
+  obtain ⟨v,hv,hvr,he⟩ := collapse_run_exact D w .a x y hw hr
+  change PortRun v .a x .b y at hvr
+  rw [public_word_unique D v x y hv hvr] at he
+  exact he
+
 end Split
 end ResourceScanner
 end TranscendentalSyntax
