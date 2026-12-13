@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Execution.ResourceScannerChain
+import TranscendentalSyntax.Execution.ResourceExecution
 
 /-!
 # Accepted public scanner interaction
