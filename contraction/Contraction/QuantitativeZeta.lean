@@ -2788,12 +2788,13 @@ theorem goi_focus_iff [Fintype I] [Fintype J]
       have hzero (x y : ℝ≥0∞) : x + y = 0 ↔ x = 0 ∧ y = 0 := by
         constructor
         · intro h
-          exact ⟨le_antisymm (h ▸ le_self_add) (zero_le _),
-            le_antisymm (h ▸ le_add_self) (zero_le _)⟩
+          exact ⟨le_antisymm (h ▸ le_self_add) zero_le,
+            le_antisymm (h ▸ le_add_self) zero_le⟩
         · rintro ⟨rfl,rfl⟩
           simp
-      simp only [ENNReal.add_lt_top,hp,hq,and_true,pos_iff_ne_zero,hzero]
-      rw [hz]
+      simp only [ENNReal.add_lt_top,hp,hq,and_true,pos_iff_ne_zero]
+      exact and_congr (not_congr ((hzero _ _).trans
+        ((and_congr_right fun _ => hz).trans (hzero _ _).symm))) Iff.rfl
 
 
 /-- Strict increase of the cycle measurement from any subcritical
