@@ -504,7 +504,7 @@ theorem normal_mask (T : Finset (Term Symbol)) (a : Term Symbol → ℝ≥0∞)
     unfold normalWeight at hn
     by_cases hm : StrictMasked T a t
     · rw [ite_eq_left hm] at hn
-      exact False.elim (zero_ne_top hn)
+      exact False.elim (ENNReal.zero_ne_top hn)
     · rw [ite_eq_right hm] at hn
       exact ⟨t,ht,hst,hn⟩
   · rintro ⟨t,ht,hst,ha⟩
@@ -537,11 +537,12 @@ theorem normalWeight_idem (T : Finset (Term Symbol)) (a : Term Symbol → ℝ≥
     (s : Term Symbol) : normalWeight T (normalWeight T a) s = normalWeight T a s := by
   classical
   have he := strictMasked_congr T (normalWeight T a) a (normal_mask T a) s
+  change (if StrictMasked T (normalWeight T a) s then 0 else normalWeight T a s) =
+    normalWeight T a s
   by_cases hs : StrictMasked T a s
-  · unfold normalWeight
-    rw [ite_eq_left (he.mpr hs),ite_eq_left hs]
-  · unfold normalWeight
-    rw [ite_eq_right (fun h => hs (he.mp h)),ite_eq_right hs]
+  · rw [ite_eq_left (he.mpr hs)]
+    exact (ite_eq_left hs : (if StrictMasked T a s then 0 else a s) = 0).symm
+  · rw [ite_eq_right (fun h => hs (he.mp h))]
 
 /-- Equality of ground functions is exactly equality of normal
 coefficients on the common support. Zero entries may be omitted. -/
@@ -631,7 +632,7 @@ theorem indexedNormal_on_extension (P : I → Term Symbol) (a : I → ℝ≥0∞
         by_contra hn
         have hz := aggregate_eq_zero_of_absent P a (representativeSupport P)
           (mem_representativeSupport P) t hn
-        exact zero_ne_top (hz.symm.trans ha)
+        exact ENNReal.zero_ne_top (hz.symm.trans ha)
       exact ⟨t,ht,hst,hts,ha⟩
   unfold indexedNormal normalWeight
   rw [he]
