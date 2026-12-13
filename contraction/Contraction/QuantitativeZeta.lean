@@ -2795,6 +2795,164 @@ theorem goi_focus_iff [Fintype I] [Fintype J]
       simp only [ENNReal.add_lt_top,hp,hq,and_true,pos_iff_ne_zero,hzero]
       rw [hz]
 
+
+/-- Strict increase of the cycle measurement from any subcritical
+argument, including comparison with an infinite argument. -/
+theorem logSeries_strict_below_one {x y : ℝ≥0∞}
+    (hx : x < 1) (hxy : x < y) :
+    QuantitativeCycle.logSeries x < QuantitativeCycle.logSeries y := by
+  have hf := (QuantitativeCycle.logSeries_finite_iff x).mpr hx
+  unfold QuantitativeCycle.logSeries at hf ⊢
+  apply ENNReal.tsum_lt_tsum (i := 0) hf.ne
+    (fun n => ENNReal.div_le_div_right (pow_le_pow_left' hxy.le _) _)
+  simpa using hxy
+
+/-- Every positive finite scalar budget has a positive subcritical
+log-series argument attaining it. -/
+theorem logSeries_attains {r : ℝ≥0∞} (hr : 0 < r) (hf : r < ∞) :
+    ∃ z : ℝ≥0∞, 0 < z ∧ z < 1 ∧ QuantitativeCycle.logSeries z = r := by
+  have hreal : 0 < r.toReal := ENNReal.toReal_pos hr.ne' hf.ne
+  let z := ENNReal.ofReal (1 - Real.exp (-r.toReal))
+  have hexp : Real.exp (-r.toReal) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
+  have hpos : 0 < 1 - Real.exp (-r.toReal) := sub_pos.mpr hexp
+  have hz : z < 1 := ENNReal.ofReal_lt_one.mpr (by
+    have h := Real.exp_pos (-r.toReal)
+    linarith)
+  refine ⟨z,ENNReal.ofReal_pos.mpr hpos,hz,?_⟩
+  rw [QuantitativeCycle.logSeries_lt_one hz]
+  change ENNReal.ofReal (-Real.log (1 - (ENNReal.ofReal
+    (1 - Real.exp (-r.toReal))).toReal)) = r
+  rw [ENNReal.toReal_ofReal hpos.le]
+  have he : 1 - (1 - Real.exp (-r.toReal)) = Real.exp (-r.toReal) := by ring
+  rw [he,Real.log_exp,neg_neg,ENNReal.ofReal_toReal hf.ne]
+
+/-- Different matching coefficients are separated below saturation
+by a finite positive probe weight and a nonnegative scalar
+supplement. The supplement need not be rational. -/
+theorem unit_probe_separates {p x y : ℝ≥0∞} (hp : p < 1) (hxy : x < y) :
+    ∃ q d : ℝ≥0∞, 0 < q ∧ q < ∞ ∧
+      QuantitativeCycle.logSeries (q*x) + d + p = 1 ∧
+      QuantitativeCycle.logSeries (q*y) + d + p ≠ 1 := by
+  have hx : x < ∞ := hxy.trans_le le_top
+  have hr : 0 < 1 - p := tsub_pos_of_lt hp
+  have hrf : 1 - p < ∞ := (tsub_le_self : 1 - p ≤ 1).trans_lt ENNReal.one_lt_top
+  obtain ⟨z,hz,hz1,he⟩ := logSeries_attains hr hrf
+  let q := z / (x+1)
+  have hxn : x+1 ≠ 0 := by simp
+  have hxf : x+1 ≠ ∞ := (ENNReal.add_lt_top.mpr ⟨hx,ENNReal.one_lt_top⟩).ne
+  have hq : 0 < q := ENNReal.div_pos hz.ne' hxf
+  have hqf : q < ∞ := ENNReal.div_lt_top (hz1.trans ENNReal.one_lt_top).ne hxn
+  have hsmall : q*x < z := by
+    calc q*x < q*(x+1) := ENNReal.mul_lt_mul_right hq.ne' hqf.ne
+          (by simpa using ENNReal.add_lt_add_left hx.ne zero_lt_one)
+      _ = z := ENNReal.div_mul_cancel hxn hxf
+  have hlt := logSeries_strict_below_one (hsmall.trans hz1) hsmall
+  rw [he] at hlt
+  have hbudget : QuantitativeCycle.logSeries (q*x) + p < 1 :=
+    calc
+      _ < (1-p)+p := ENNReal.add_lt_add_right (ne_top_of_lt (hp.trans ENNReal.one_lt_top)) hlt
+      _ = 1 := tsub_add_cancel_of_le hp.le
+  let d := 1 - (QuantitativeCycle.logSeries (q*x) + p)
+  have hd : d + (QuantitativeCycle.logSeries (q*x) + p) = 1 :=
+    tsub_add_cancel_of_le hbudget.le
+  have heq : QuantitativeCycle.logSeries (q*x) + d + p = 1 := by
+    simpa only [add_assoc,add_left_comm,add_comm] using hd
+  have hstrict := logSeries_strict_below_one (hsmall.trans hz1)
+    (ENNReal.mul_lt_mul_right hq.ne' hqf.ne hxy)
+  have hdf : d ≠ ∞ := ne_top_of_le_ne_top ENNReal.one_ne_top tsub_le_self
+  have hpf : p ≠ ∞ := ne_top_of_lt (hp.trans ENNReal.one_lt_top)
+  refine ⟨q,d,hq,hqf,heq,?_⟩
+  have h := ENNReal.add_lt_add_right hpf (ENNReal.add_lt_add_right hdf hstrict)
+  rw [heq] at h
+  exact ne_of_gt h
+
+/-- Scalar-only tests recover the exact source offset unless both
+programmes are above unit saturation. -/
+theorem unit_focus_offsets
+    (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (v : J → ℝ≥0∞) (p q : ℝ≥0∞)
+    (h : ∀ (K : Type u) (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop),
+      (contextualScalar a b P w C c A + p = 1 ↔
+       contextualScalar a b Q v C c A + q = 1)) :
+    (1 < p ∧ 1 < q) ∨ (p = q ∧ p ≤ 1) := by
+  have ht (d : ℝ≥0∞) : d+p = 1 ↔ d+q = 1 := by
+    have H := h PUnit (QuantitativeCycle.EmptyProgramme PUnit Symbol)
+      (fun _ => d) (fun _ => False)
+    rw [contextualScalar_scalar_test,contextualScalar_scalar_test] at H
+    exact H
+  by_cases hp : p ≤ 1
+  · right
+    have he : (1-p)+p = 1 := tsub_add_cancel_of_le hp
+    have he' := (ht (1-p)).mp he
+    have hf : 1-p ≠ ∞ := ne_top_of_le_ne_top ENNReal.one_ne_top tsub_le_self
+    exact ⟨(ENNReal.add_right_inj hf).mp (he.trans he'.symm),hp⟩
+  · left
+    refine ⟨lt_of_not_ge hp,?_⟩
+    by_contra hn
+    have hq : q ≤ 1 := le_of_not_gt hn
+    have he : (1-q)+q = 1 := tsub_add_cancel_of_le hq
+    have he' := (ht (1-q)).mpr he
+    exact hp (he' ▸ le_add_self)
+
+/-- At common offsets strictly below one, equality of all unit
+tests recovers all matching coefficients and hence the existing
+canonical normal form. -/
+theorem unit_focus_below_one_iff [Fintype I] [Fintype J]
+    (fresh : FreshSupply Symbol) {a b : Symbol} (hne : a ≠ b)
+    (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (v : J → ℝ≥0∞) (p : ℝ≥0∞) (hp : p < 1) :
+    (∀ (K : Type u) (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop),
+      (contextualScalar a b P w C c A + p = 1 ↔
+       contextualScalar a b Q v C c A + p = 1)) ↔
+    (∀ s, indexedNormal (fun i => pack (P i)) w s =
+      indexedNormal (fun j => pack (Q j)) v s) := by
+  classical
+  constructor
+  · intro h
+    apply (indexed_normal_iff fresh _ _ w v).mp
+    intro z hz
+    cases z with
+    | var n =>
+      rw [indexedZeta_nonpair P w _ (by intro s t h; cases h),
+        indexedZeta_nonpair Q v _ (by intro s t h; cases h)]
+    | symbol z =>
+      rw [indexedZeta_nonpair P w _ (by intro s t h; cases h),
+        indexedZeta_nonpair Q v _ (by intro s t h; cases h)]
+    | pair s t =>
+      have hg := (pack_ground s t).mp hz
+      let : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching P s t) :=
+        Fintype.ofFinite _
+      let : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching Q s t) :=
+        Fintype.ofFinite _
+      rw [indexedZeta_pair,indexedZeta_pair]
+      let x := ∑ i : TranscendentalSyntax.QuantitativeCycle.Matching P s t, w i.val
+      let y := ∑ j : TranscendentalSyntax.QuantitativeCycle.Matching Q s t, v j.val
+      have H (q d : ℝ≥0∞) :
+          (QuantitativeCycle.logSeries (q*x) + d + p = 1 ↔
+           QuantitativeCycle.logSeries (q*y) + d + p = 1) := by
+        let C : PUnit.{u+1} → Clause Symbol := fun _ => GroundProbe.flowClause b a t s
+        let A := TranscendentalSyntax.QuantitativeCycle.probeSelection a b
+        have ht := h (PUnit.{u+1} ⊕ PUnit.{u+1})
+          (Sum.elim C (QuantitativeCycle.EmptyProgramme PUnit Symbol))
+          (Sum.elim (fun _ => q) (fun _ => d)) A
+        rw [contextualScalar_supplement,contextualScalar_supplement] at ht
+        unfold C A at ht
+        rw [contextualScalar_reverse_probe,contextualScalar_reverse_probe,
+          QuantitativeCycle.weightedExecution_probe_scalar,
+          QuantitativeCycle.weightedExecution_probe_scalar,
+          QuantitativeCycle.scalarSum_eq_series hne hg.1 hg.2,
+          QuantitativeCycle.scalarSum_eq_series hne hg.1 hg.2] at ht
+        exact ht
+      rcases lt_trichotomy x y with hxy | he | hyx
+      · obtain ⟨q,d,_,_,h₁,h₂⟩ := unit_probe_separates hp hxy
+        exact False.elim (h₂ ((H q d).mp h₁))
+      · exact he
+      · obtain ⟨q,d,_,_,h₁,h₂⟩ := unit_probe_separates hp hyx
+        exact False.elim (h₂ ((H q d).mpr h₁))
+  · intro h K C c A
+    unfold contextualScalar
+    rw [contextual_normal_adequacy a b P Q w v h C c A]
+
 end Focus
 
 end QuantitativeZeta
