@@ -14,12 +14,12 @@ namespace ResourceScanner
 open ResourceInteraction
 
 def PortRun : List (Flow Sym) → Sym → T → Sym → T → Prop
-  | [],p,x,q,y => p = q ∧ x = y
-  | f::fs,p,x,q,y => f.input = p ∧ ∃ z, Step f x z ∧ PortRun fs f.output z q y
+  | [],port,x,dest,y => port = dest ∧ x = y
+  | f::fs,port,x,dest,y => f.input = port ∧ ∃ z, Step f x z ∧ PortRun fs f.output z dest y
 
-theorem portRun_run (w : List (Flow Sym)) (p q : Sym) (x y : T)
-    (h : PortRun w p x q y) : Run w x y := by
-  induction w generalizing p x with
+theorem portRun_run (w : List (Flow Sym)) (port dest : Sym) (x y : T)
+    (h : PortRun w port x dest y) : Run w x y := by
+  induction w generalizing port x with
   | nil => exact h.2
   | cons f fs ih =>
     obtain ⟨_,z,hz,hr⟩ := h
@@ -32,9 +32,9 @@ theorem portRun_exit_empty (D : Nat) (w : List (Flow Sym)) (x y : T)
   | nil => exact ⟨rfl,h.2⟩
   | cons f fs => exact False.elim (source_no_b D f (hw f (by simp)) h.1)
 
-theorem consume_rule (D : Nat) (w : List (Flow Sym)) (p : Sym) (x y : T)
-    (hw : ∀ f ∈ w, f ∈ source D) (h : PortRun w p x .b y) (hp : p ≠ .b)
-    (r : Rule) (hr : r.valid D) (hg : guard D p x = some (r.key D)) :
+theorem consume_rule (D : Nat) (w : List (Flow Sym)) (port : Sym) (x y : T)
+    (hw : ∀ f ∈ w, f ∈ source D) (h : PortRun w port x .b y) (hp : port ≠ .b)
+    (r : Rule) (hr : r.valid D) (hg : guard D port x = some (r.key D)) :
     ∃ rest z, w = r.flow D :: rest ∧ Step (r.flow D) x z ∧
       PortRun rest (r.flow D).output z .b y ∧ ∀ f ∈ rest, f ∈ source D := by
   cases w with
@@ -126,8 +126,8 @@ theorem public_word_unique (D : Nat) (w : List (Flow Sym)) (x y : T)
     obtain ⟨F,hx,hz⟩ := (entry_step D x z).mp hs
     rw [hz,hx] at ht
     have hm : ∀ g ∈ fs, g ∈ source D := fun g hg => hw g (List.mem_cons.mpr (Or.inr hg))
-    obtain ⟨rest,he,hF,hr,hm'⟩ := scan_prefix D 0 D (by omega) fs F (.symbol .stop) y hm ht
-    obtain ⟨tail,z',he',hs',hr',hm''⟩ := consume_rule D rest .p _ y hm' hr (by decide)
+    obtain ⟨rest,he,_,hr,hm'⟩ := scan_prefix D 0 D (by omega) fs F (.symbol .stop) y hm ht
+    obtain ⟨tail,z',he',_,hr',hm''⟩ := consume_rule D rest .p _ y hm' hr (by decide)
       .exit trivial (guard_record D 0 .p .done F (.symbol .stop))
     have htail := (portRun_exit_empty D tail z' y hm'' hr').1
     rw [he,he',htail]
