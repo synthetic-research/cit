@@ -43,7 +43,7 @@ theorem wordWeight_prod {n : ℕ} (f : Fin n → ι) (w : ι → ℝ≥0∞) (q 
   rw [List.getElem?_eq_getElem hb₁] at h₁
   have hv₀ : v (e (j,0)) = w (f j) := by
     change (word f)[(e (j,0)).val].elim q w = _
-    have h : (e (j,0)).val = 2*j.val := by rw [he]; rfl
+    have h : (e (j,0)).val = 2*j.val := by rw [he]; change 0+2*j.val=2*j.val; omega
     simp only [h,Option.some.inj h₀,Option.elim_some]
   have hv₁ : v (e (j,1)) = q := by
     change (word f)[(e (j,1)).val].elim q w = _
@@ -80,7 +80,7 @@ theorem probeWeight_word (hs : GroundTerm s) (ht : GroundTerm t)
   obtain ⟨e⟩ := (isomorphic_iff_nonempty_instanceIso
     (linksAtInstances_cycle _) (linksAtInstances_of_admissible (Execution.rep_accepted _ _ _ _).admissible)).mp
     (Execution.isomorphic_rep _ _ _ _ (matching_word_accepted a b hs ht hn f))
-  rw [probeWeight,interactionWeight_eq e,wordWeight_prod]
+  rw [probeWeight,wordClass,interactionWeight_eq e,wordWeight_prod]
 
 /-- Each positive length contributes exactly the power divided by
 the number of forward positions. The sum is over the actual
@@ -89,12 +89,12 @@ theorem reverse_length_sum [Fintype (Matching P s t)]
     (hs : GroundTerm s) (ht : GroundTerm t) (n : ℕ) (hn : 0<n)
     (w : ι → ℝ≥0∞) (q : ℝ≥0∞) :
     letI := Classical.decEq (ProbeClass a b P s t)
-    ∑ c ∈ Finset.univ.image (wordClass a b hs ht hn),
+    ∑ c ∈ Finset.univ.image (wordClass (P := P) a b hs ht hn),
       groupoidWeight (fun i => i.elim q w) (Execution.rep _ _ _ c) =
       (q * ∑ i : Matching P s t, w i.val)^n / (n : ℝ≥0∞) := by
   classical
   letI : NeZero n := ⟨hn.ne'⟩
-  let c := wordClass a b hs ht hn
+  let c : (Fin n → Matching P s t) → ProbeClass a b P s t := wordClass a b hs ht hn
   let W := probeWeight a b P s t w q
   let A := probeAut a b P s t
   have hcard : ∀ y ∈ Finset.univ.image c,
