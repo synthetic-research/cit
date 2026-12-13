@@ -30,3 +30,4 @@ import Contraction.SymmetricHiding.Isomorphisms
 import Contraction.SymmetricHiding.Adequacy
 import Contraction.SymmetricHiding.Selection
 import Contraction.QuantitativeCycle
+import Contraction.QuantitativeFibreSum
