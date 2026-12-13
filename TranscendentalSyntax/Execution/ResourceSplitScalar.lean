@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Execution.ResourceSplitPotential
+import TranscendentalSyntax.Execution.ResourceSplitComposition
 
 /-!
 # No hidden scalar cycle in the split scanner
