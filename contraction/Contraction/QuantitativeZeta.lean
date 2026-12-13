@@ -807,5 +807,175 @@ theorem weightedExecution_eq_of_masked_differences {I : Type*}
   unfold weightedExecution
   exact tsum_eq_of_masked_differences _ _ hle hmask
 
+
+/-! ## Position-preserving replacement of scalar interactions -/
+
+section ScalarReplacement
+universe u u'
+variable {I : Type u} {J : Type u'}
+variable {P : I → Clause Symbol} {Q : J → Clause Symbol}
+variable {δ : Interaction I} {γ : Interaction J}
+
+/-- Substitution cannot remove an occurrence. In particular an empty
+resolvent means every item is linked, independently of the unifier. -/
+theorem resolvent_nil_iff_all_linked [DecidableEq Symbol] :
+    δ.resolvent P = [] ↔ ∀ o ∈ δ.occurrences P, o ∈ δ.endpoints := by
+  constructor
+  · intro h o ho
+    by_contra hn
+    obtain ⟨x,hx⟩ := Interaction.mem_occurrences_iff.mp ho
+    have hu := Interaction.mem_unlinked.mpr ⟨ho,hn⟩
+    have hm : ∃ y, y ∈ δ.resolvent P := by
+      unfold Interaction.resolvent Interaction.resolventWith
+      refine ⟨(x.rename (slot o.inst)).subst ((δ.unifier P).getD Term.var),?_⟩
+      exact List.mem_filterMap.mpr ⟨o,hu,by rw [hx]; rfl⟩
+    rw [h] at hm
+    simp at hm
+  · intro h
+    have hu : δ.unlinked P = [] := by
+      apply List.eq_nil_iff_forall_not_mem.mpr
+      intro o ho
+      obtain ⟨ho,hn⟩ := Interaction.mem_unlinked.mp ho
+      exact hn (h o ho)
+    simp [Interaction.resolvent,Interaction.resolventWith,hu]
+
+/-- The new and old occurrence data have a common local instance.
+This is an ordered condition: it does not identify the two ports of
+a flow or allow permutations of the positions of a test clause. -/
+def LocalAgreement (δ : Interaction I) (P : I → Clause Symbol)
+    (γ : Interaction J) (Q : J → Clause Symbol)
+    (ρ τ : Nat → Term Symbol) : Prop :=
+  ∀ o, (δ.item P o).map (Item.subst (fun x => ρ (slot o.inst x))) =
+    (γ.item Q o).map (Item.subst (fun x => τ (slot o.inst x)))
+
+theorem LocalAgreement.literal_transfer {ρ τ : Nat → Term Symbol}
+    (h : LocalAgreement δ P γ Q ρ τ) {o : Occurrence} {a : Literal Symbol}
+    (ha : δ.literal P o = some a) :
+    ∃ b, γ.literal Q o = some b ∧
+      a.subst (fun x => ρ (slot o.inst x)) = b.subst (fun x => τ (slot o.inst x)) := by
+  have hi := Interaction.literal_eq_some.mp ha
+  have he := h o
+  rw [hi] at he
+  cases hj : γ.item Q o with
+  | none => simp [hj] at he
+  | some y =>
+    cases y with
+    | term t => simp [hj,Item.subst] at he
+    | literal b =>
+      refine ⟨b,Interaction.literal_eq_some.mpr hj,?_⟩
+      exact Item.literal.inj (Option.some.inj (by simpa only [hj,Option.map_some,Item.subst] using he))
+
+theorem LocalAgreement.symm {ρ τ : Nat → Term Symbol}
+    (h : LocalAgreement δ P γ Q ρ τ) : LocalAgreement γ Q δ P τ ρ :=
+  fun o => (h o).symm
+
+theorem LocalAgreement.occurrences_iff {ρ τ : Nat → Term Symbol}
+    (h : LocalAgreement δ P γ Q ρ τ) (o : Occurrence) :
+    o ∈ δ.occurrences P ↔ o ∈ γ.occurrences Q := by
+  rw [Interaction.mem_occurrences_iff,Interaction.mem_occurrences_iff]
+  have he := h o
+  cases hd : δ.item P o <;> cases hg : γ.item Q o <;> simp_all
+
+/-- If the old interaction is solvable, agreement of instantiated
+items transfers the equation witness to the new interaction, with
+the same links. This is independent of completion and weights. -/
+theorem LocalAgreement.solves {ρ τ : Nat → Term Symbol}
+    (h : LocalAgreement δ P γ Q ρ τ) (hl : γ.links = δ.links)
+    (hs : FiniteUnification.Solves (δ.equations P) ρ) :
+    FiniteUnification.Solves (γ.equations Q) τ := by
+  intro e he
+  obtain ⟨l,hl',h₁,h₂⟩ := Interaction.mem_equations.mp he
+  obtain ⟨a,ha,ea⟩ := Interaction.argument_eq_some.mp h₁
+  obtain ⟨b,hb,eb⟩ := Interaction.argument_eq_some.mp h₂
+  obtain ⟨a',ha',hA⟩ := h.symm.literal_transfer ha
+  obtain ⟨b',hb',hB⟩ := h.symm.literal_transfer hb
+  have hd := hs _ (Interaction.mem_equations_of_mem_links (δ := δ)
+    (hl ▸ hl') (Interaction.argument_eq_some.mpr ⟨a',ha',rfl⟩)
+    (Interaction.argument_eq_some.mpr ⟨b',hb',rfl⟩))
+  change (a'.arg.rename (slot l.1.inst)).subst ρ =
+    (b'.arg.rename (slot l.2.inst)).subst ρ at hd
+  change e.1.subst τ = e.2.subst τ
+  rw [← ea,← eb,Term.subst_rename,Term.subst_rename]
+  rw [Term.subst_rename,Term.subst_rename] at hd
+  exact (congrArg Literal.arg hA).trans (hd.trans (congrArg Literal.arg hB).symm)
+
+theorem reaches_of_same_links (hl : γ.links = δ.links) {n m : Nat}
+    (h : δ.Reaches n m) : γ.Reaches n m := by
+  induction h with
+  | refl => exact .refl _
+  | tail _ he ih =>
+    apply Interaction.Reaches.tail ih
+    obtain ⟨l,hm,he⟩ := he
+    exact ⟨l,hl.symm ▸ hm,he⟩
+
+/-- Transfer admissibility on the same graph. The old solution and
+the common local instances certify the new complementarity. -/
+theorem LocalAgreement.admissible {ρ τ : Nat → Term Symbol}
+    (h : LocalAgreement δ P γ Q ρ τ) (hl : γ.links = δ.links)
+    (hn : γ.instances.length = δ.instances.length)
+    (hs : FiniteUnification.Solves (δ.equations P) ρ)
+    {A : Symbol → Prop} (ha : δ.Admissible P A) : γ.Admissible Q A := by
+  refine ⟨?_,?_,?_,?_⟩
+  · intro he
+    have hz := congrArg List.length he
+    rw [hn] at hz
+    exact ha.nonempty (List.length_eq_zero_iff.mp hz)
+  · intro l hm
+    have hm' : l ∈ δ.links := hl ▸ hm
+    obtain ⟨a,b,ha',hb',hA,hc⟩ := ha.complementary l hm'
+    obtain ⟨a',h₁,e₁⟩ := h.literal_transfer ha'
+    obtain ⟨b',h₂,e₂⟩ := h.literal_transfer hb'
+    have eA : a.symbol = a'.symbol := congrArg Literal.symbol e₁
+    have eB : b.symbol = b'.symbol := congrArg Literal.symbol e₂
+    have eS : a.sign = a'.sign := congrArg Literal.sign e₁
+    have eT : b.sign = b'.sign := congrArg Literal.sign e₂
+    have hd := hs _ (Interaction.mem_equations_of_mem_links (δ := δ) hm'
+      (Interaction.argument_eq_some.mpr ⟨a,ha',rfl⟩)
+      (Interaction.argument_eq_some.mpr ⟨b,hb',rfl⟩))
+    change (a.arg.rename (slot l.1.inst)).subst ρ =
+      (b.arg.rename (slot l.2.inst)).subst ρ at hd
+    rw [Term.subst_rename,Term.subst_rename] at hd
+    exact ⟨a',b',h₁,h₂,eA ▸ hA,
+      fun he => hc.1 (eS.trans (he.trans eT.symm)),
+      eA.symm.trans (hc.2.1.trans eB),
+      fun x => τ (slot l.1.inst x),fun x => τ (slot l.2.inst x),
+      (congrArg Literal.arg e₁).symm.trans (hd.trans (congrArg Literal.arg e₂))⟩
+  · simpa only [Interaction.endpoints,hl] using ha.disjoint
+  · intro n hlt
+    exact reaches_of_same_links hl (ha.connected n (hn ▸ hlt))
+
+/-- Local replacement of an accepted empty-residual interaction
+preserves actual maximal acceptance and its empty residual. The
+new programme may have arbitrary arity and arbitrary source indices.
+The hypothesis concerns only the particular finite interaction. -/
+theorem LocalAgreement.accepted_scalar [DecidableEq Symbol]
+    {ρ τ : Nat → Term Symbol} (h : LocalAgreement δ P γ Q ρ τ)
+    (hl : γ.links = δ.links) (hn : γ.instances.length = δ.instances.length)
+    (hs : FiniteUnification.Solves (δ.equations P) ρ)
+    {A : Symbol → Prop} (ha : (EnrichedObject.embed P).Accepted A δ)
+    (he : (EnrichedObject.embed P).residual δ = []) :
+    (EnrichedObject.embed Q).Accepted A γ ∧ (EnrichedObject.embed Q).residual γ = [] := by
+  have hP := EnrichedObject.accepted_embed.mp ha
+  have hr := EnrichedObject.residual_embed_values (P := P) δ
+  rw [he] at hr
+  have hnil : δ.resolvent P = [] := by simpa [LabelledClause.values] using hr.symm
+  have hall := resolvent_nil_iff_all_linked.mp hnil
+  have hall' : ∀ o ∈ γ.occurrences Q, o ∈ γ.endpoints := by
+    intro o ho
+    simpa only [Interaction.endpoints,hl] using hall o ((h.occurrences_iff o).mpr ho)
+  have hacc : γ.Accepted Q A .maximal := by
+    refine ⟨h.admissible hl hn hs hP.admissible,⟨τ,h.solves hl hs⟩,?_⟩
+    intro o a ho _
+    exact hall' o (Interaction.mem_occurrences_of_item_eq_some (Interaction.literal_eq_some.mp ho))
+  have hnil' : γ.resolvent Q = [] := resolvent_nil_iff_all_linked.mpr hall'
+  have hv := EnrichedObject.residual_embed_values (P := Q) γ
+  rw [hnil'] at hv
+  refine ⟨EnrichedObject.accepted_embed.mpr hacc,?_⟩
+  cases hR : (EnrichedObject.embed Q).residual γ with
+  | nil => rfl
+  | cons x xs => simp [hR,LabelledClause.values] at hv
+
+end ScalarReplacement
+
 end QuantitativeZeta
 end Contraction
