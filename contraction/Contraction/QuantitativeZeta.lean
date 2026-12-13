@@ -1333,11 +1333,20 @@ theorem colour_length (f : Colouring e Γ) :
 /-- Transport vertex indices without changing their numerical values. -/
 def colourPos (f : Colouring e Γ) :
     Fin Γ.instances.length ≃ Fin (colourInteraction e Γ f).instances.length :=
-  Fin.castIso (colour_length e Γ f).symm
+  { toFun := fun n => ⟨n.val, (colour_length e Γ f).symm ▸ n.isLt⟩
+    invFun := fun n => ⟨n.val, colour_length e Γ f ▸ n.isLt⟩
+    left_inv := fun _ => rfl
+    right_inv := fun _ => rfl }
 
 theorem colour_index (f : Colouring e Γ) (n : Fin Γ.instances.length) :
     (colourInteraction e Γ f).instances[colourPos e Γ f n] = (f n).val := by
-  simp [colourInteraction,colourPos,Fin.castIso]
+  simp [colourInteraction,colourPos]
+
+theorem colour_index_symm (f : Colouring e Γ)
+    (n : Fin (colourInteraction e Γ f).instances.length) :
+    (colourInteraction e Γ f).instances[n] = (f ((colourPos e Γ f).symm n)).val := by
+  have h := colour_index e Γ f ((colourPos e Γ f).symm n)
+  simpa only [Equiv.apply_symm_apply] using h
 
 theorem colour_reindex (f : Colouring e Γ) :
     (colourInteraction e Γ f).reindex e = Γ := by
@@ -1383,7 +1392,10 @@ def colourIso (f h : Colouring e Γ) (g : InstanceIso Γ Γ)
     let m := (colourPos e Γ f).symm n
     change (colourInteraction e Γ h).instances[colourPos e Γ h (g.toEquiv m)] =
       (colourInteraction e Γ f).instances[n]
-    rw [colour_index,← (colourPos e Γ f).apply_symm_apply n,colour_index]
+    have hh := colour_index e Γ h (g.toEquiv m)
+    have hf := colour_index_symm e Γ f n
+    refine hh.trans (?_.trans hf.symm)
+    change (h (g.toEquiv m)).val = (f m).val
     rw [← hg,colour_smul_val,Equiv.symm_apply_apply]
   linked_iff n m p q := by
     let n' := (colourPos e Γ f).symm n
@@ -1401,10 +1413,10 @@ def coarseIso (f h : Colouring e Γ)
     have he := g.index_eq (colourPos e Γ f n)
     change (colourInteraction e Γ h).instances[g.toEquiv (colourPos e Γ f n)] =
       (colourInteraction e Γ f).instances[colourPos e Γ f n] at he
-    have hm : colourPos e Γ h m = g.toEquiv (colourPos e Γ f n) :=
-      (colourPos e Γ h).apply_symm_apply _
-    rw [← hm,colour_index,colour_index] at he
-    exact (h m).property.symm.trans ((congrArg e he).trans (f n).property)
+    have hh := colour_index_symm e Γ h (g.toEquiv (colourPos e Γ f n))
+    have hf := colour_index e Γ f n
+    have he' : (h m).val = (f n).val := hh.symm.trans (he.trans hf)
+    exact (h m).property.symm.trans ((congrArg e he').trans (f n).property)
   linked_iff n m p q := by
     exact g.linked_iff (colourPos e Γ f n) (colourPos e Γ f m) p q
 
@@ -1420,8 +1432,13 @@ theorem coarseIso_smul (f h : Colouring e Γ)
     have hh := (coarseIso e Γ f h g).toEquiv.apply_symm_apply n
     change (colourPos e Γ h).symm (g.toEquiv (colourPos e Γ f m)) = n at hh
     exact (Equiv.symm_apply_eq _).mp hh
-  rw [hm,colour_index,colour_index] at he
-  exact he.symm
+  have hh := colour_index_symm e Γ h (g.toEquiv (colourPos e Γ f m))
+  have hf := colour_index e Γ f m
+  have he' := hh.symm.trans (he.trans hf)
+  have he'' : (colourPos e Γ h).symm (g.toEquiv (colourPos e Γ f m)) = n := by
+    rw [hm,Equiv.symm_apply_apply]
+  rw [he''] at he'
+  exact he'.symm
 
 theorem colour_orbit_iff (f h : Colouring e Γ) :
     h ∈ MulAction.orbit (InstanceIso Γ Γ) f ↔
@@ -1485,6 +1502,7 @@ variable (e : I → J) (P : I → Clause Symbol) (Q : J → Clause Symbol)
 variable (he : ∀ i, Q (e i) = P i) (hs : Function.Surjective e)
 variable (A : Symbol → Prop)
 
+include he hs in
 theorem coarse_accepted (δ : Interaction I)
     (h : (EnrichedObject.embed P).Accepted A δ) :
     (EnrichedObject.embed Q).Accepted A (δ.reindex e) :=
@@ -1492,6 +1510,7 @@ theorem coarse_accepted (δ : Interaction I)
     ((Interaction.accepted_reindex_iff he hs A .maximal δ).mpr
       (EnrichedObject.accepted_embed.mp h))
 
+include he hs in
 /-- Forget the refined source labels on the actual execution
 quotient. Surjectivity preserves the maximal partner condition. -/
 def coarseClass :
@@ -1511,6 +1530,7 @@ theorem coarseClass_mk (δ : Interaction I)
 
 variable (Γ : Interaction J) (hΓ : (EnrichedObject.embed Q).Accepted A Γ)
 
+include he hs hΓ in
 theorem colour_accepted (f : Colouring e Γ) :
     (EnrichedObject.embed P).Accepted A (colourInteraction e Γ f) := by
   apply EnrichedObject.accepted_embed.mpr
@@ -1518,6 +1538,7 @@ theorem colour_accepted (f : Colouring e Γ) :
   rw [colour_reindex e Γ f]
   exact EnrichedObject.accepted_embed.mp hΓ
 
+include he hs hΓ in
 /-- Assigning colours at all vertices gives an actual refined class
 over the chosen coarse interaction. -/
 def colourClass (f : Colouring e Γ) :
