@@ -760,5 +760,52 @@ theorem offset_probe_normal_iff [DecidableEq Symbol]
 
 end OffsetNormal
 
+
+/-! ## Summation gate for contextual masking
+
+To establish actual contextual adequacy it is enough to construct,
+for every changed positive scalar contribution, an infinite
+contribution of the retained programme. The following lemma isolates
+the analytic step on the genuine execution fibre. It does not assert
+that the required replacement of interactions has been constructed.
+-/
+
+theorem tsum_eq_of_masked_differences {K : Type*} (f g : K → ℝ≥0∞)
+    (hle : ∀ k, g k ≤ f k)
+    (hmask : ∀ k, f k ≠ g k → ∃ j, g j = ∞) :
+    (∑' k, f k) = ∑' k, g k := by
+  classical
+  by_cases h : ∃ k, f k ≠ g k
+  · obtain ⟨k,hk⟩ := h
+    obtain ⟨j,hj⟩ := hmask k hk
+    have hf : f j = ∞ := top_unique (hj ▸ hle j)
+    rw [ENNReal.tsum_eq_top_of_eq_top ⟨j,hf⟩,
+      ENNReal.tsum_eq_top_of_eq_top ⟨j,hj⟩]
+  · apply tsum_congr
+    intro k
+    by_contra hk
+    exact h ⟨k,hk⟩
+
+/-- On a fixed enriched programme, weight deletion preserves an
+actual measured coefficient if every changed contribution has an
+infinite retained witness in that same labelled residual fibre. -/
+theorem weightedExecution_eq_of_masked_differences {I : Type*}
+    [DecidableEq Symbol] (X : EnrichedObject I Symbol)
+    (w v : I → ℝ≥0∞) (B : Symbol → Prop) (R : LabelledClause Symbol)
+    (hle : ∀ k : {k : EnrichedExecution X B //
+      LabelledClause.Variant (EnrichedExecution.residual X B k) R},
+      groupoidWeight v (EnrichedExecution.rep X B k.val) ≤
+        groupoidWeight w (EnrichedExecution.rep X B k.val))
+    (hmask : ∀ k : {k : EnrichedExecution X B //
+      LabelledClause.Variant (EnrichedExecution.residual X B k) R},
+      groupoidWeight w (EnrichedExecution.rep X B k.val) ≠
+        groupoidWeight v (EnrichedExecution.rep X B k.val) →
+      ∃ j : {j : EnrichedExecution X B //
+        LabelledClause.Variant (EnrichedExecution.residual X B j) R},
+        groupoidWeight v (EnrichedExecution.rep X B j.val) = ∞) :
+    weightedExecution X w B R = weightedExecution X v B R := by
+  unfold weightedExecution
+  exact tsum_eq_of_masked_differences _ _ hle hmask
+
 end QuantitativeZeta
 end Contraction
