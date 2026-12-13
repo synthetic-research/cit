@@ -186,9 +186,28 @@ theorem principal_path_cap {k : Nat} (hk : k ≤ 2) (p : Path Symbol)
     have hcap : cappedRule k ((Path.cons a b p).first.subst (compose ν τ))
         ((Path.cons a b p).last.subst (compose ν τ)) := by
       change cappedRule k (a.subst (compose ν τ)) (p.last.subst (compose ν τ))
-      rw [← Term.subst_comp,← Term.subst_comp]
+      rw [Term.subst_comp,Term.subst_comp] at hcomp
       exact hcomp
     exact capped_of_principal hm hwhole hcap hprof
+
+
+/-- The sharp bound is attained by an actual certified principal unifier,
+not only a structural overlay. Identity flows on the two input terms
+are linear and have the same variable-depth profile on both sides. -/
+theorem sharp_principal (m n : Nat) :
+    ∃ a b : Term Unit, ∃ μ : Nat → Term Unit,
+      Linear a ∧ Linear b ∧ Disjoint a b ∧ Principal [(a,b)] μ ∧
+      holes a = m ∧ holes b = n ∧ holes (a.subst μ) = resourceBound m n := by
+  obtain ⟨a,b,c,ha,hb,hd,hc,ham,hbn,hcB⟩ := sharp_overlay m n
+  obtain ⟨ν,hνa,hνb⟩ := hc.realize ha hb hd
+  have hν : Solves [(a,b)] ν :=
+    (solves_cons_iff a b [] ν).mpr ⟨hνa.trans hνb.symm, by simp [Solves]⟩
+  obtain ⟨μ,hm⟩ := principal_exists ⟨ν,hν⟩
+  have he := ((solves_cons_iff a b [] μ).mp hm.1).1
+  obtain ⟨θ,hθ⟩ := hm.2 ν hν
+  have hf := FactorsThrough.subst_eq hθ a
+  have hcounts := holes_eq_of_instances μ θ (hc.agrees μ he) (hf.symm.trans hνa)
+  exact ⟨a,b,μ,ha,hb,hd,hm,ham,hbn,hcounts.symm.trans hcB⟩
 
 end ResourceClosure
 end TranscendentalSyntax
