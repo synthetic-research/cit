@@ -94,44 +94,14 @@ theorem reverse_occurrence_match (hne : a ≠ b)
   have hp := Interaction.literal_eq_some.mpr (pos_item (F := F) hi)
   have hln := ha.complete _ _ hn (Or.inl rfl)
   have hlp := ha.complete _ _ hp (Or.inr rfl)
-  obtain ⟨o,ho⟩ := Interaction.exists_linked_of_mem_endpoints hln
-  obtain ⟨o',ho'⟩ := Interaction.exists_linked_of_mem_endpoints hlp
-  have hpos : o.pos = 1 := by
-    rcases ho with he | he
-    · rcases link_shape ha.admissible he with h | h
-      · have he' := congrArg Occurrence.pos h.1
-        cases he'
-      · exact congrArg Occurrence.pos h.2
-    · rcases link_shape ha.admissible he with h | h
-      · exact congrArg Occurrence.pos h.1
-      · have he' := congrArg Occurrence.pos h.2
-        cases he'
-  have hneg : o'.pos = 0 := by
-    rcases ho' with he | he
-    · rcases link_shape ha.admissible he with h | h
-      · exact congrArg Occurrence.pos h.2
-      · have he' := congrArg Occurrence.pos h.1
-        cases he'
-    · rcases link_shape ha.admissible he with h | h
-      · have he' := congrArg Occurrence.pos h.2
-        cases he'
-      · exact congrArg Occurrence.pos h.1
-  have he₁ : Edge δ o.inst n := by
-    have he : o = pos o.inst := by cases o; simp_all [pos]
-    unfold Edge
-    rw [← he]
-    exact ho.symm
-  have he₂ : Edge δ n o'.inst := by
-    have he : o' = neg o'.inst := by cases o'; simp_all [neg]
-    unfold Edge
-    rw [← he]
-    exact ho'
+  obtain ⟨j₀,he₁⟩ := (neg_linked_iff ha.admissible n).mp hln
+  obtain ⟨k₀,he₂⟩ := (pos_linked_iff ha.admissible n).mp hlp
   have hb₁ := (edge_bound ha.admissible he₁).1
   have hb₂ := (edge_bound ha.admissible he₂).2
-  let j := δ.instances[o.inst]
-  let k := δ.instances[o'.inst]
-  have hj : δ.instances[o.inst]? = some j := List.getElem?_eq_getElem hb₁
-  have hk : δ.instances[o'.inst]? = some k := List.getElem?_eq_getElem hb₂
+  let j := δ.instances[j₀]
+  let k := δ.instances[k₀]
+  have hj : δ.instances[j₀]? = some j := List.getElem?_eq_getElem hb₁
+  have hk : δ.instances[k₀]? = some k := List.getElem?_eq_getElem hb₂
   obtain ⟨hport,harg⟩ := reverse_edge_data ha.admissible hj hi he₁ ρ hρ
   obtain ⟨hport',harg'⟩ := reverse_edge_data ha.admissible hi hk he₂ ρ hρ
   have hj' : j = none := by
