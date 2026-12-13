@@ -3949,13 +3949,13 @@ theorem ordered_open_autCard_one {F : H → Flow Symbol} {A : Symbol → Prop}
 have unit automorphism cardinality, without any positivity or
 weight restriction. -/
 theorem split_scanner_autCard_one (D : Nat) (δ : Interaction (ResourceScanner.Split.SplitSource D))
-    (ha : δ.Accepted (programme Subtype.val) ResourceScanner.Split.selected .closed) :
+    (ha : δ.Accepted (ResourceInteraction.programme Subtype.val) ResourceScanner.Split.selected .closed) :
     InstanceIso.autCard δ = 1 := by
   obtain ⟨d,x,ho⟩ := order_exists ha.admissible
   exact ordered_open_autCard_one ho ha.admissible (ResourceScanner.Split.no_closed_cycle ho ha)
 
 theorem split_scanner_groupoidWeight (D : Nat) (δ : Interaction (ResourceScanner.Split.SplitSource D))
-    (ha : δ.Accepted (programme Subtype.val) ResourceScanner.Split.selected .closed)
+    (ha : δ.Accepted (ResourceInteraction.programme Subtype.val) ResourceScanner.Split.selected .closed)
     (w : ResourceScanner.Split.SplitSource D → ℝ≥0∞) :
     groupoidWeight w δ = interactionWeight w δ := by
   simp [groupoidWeight,split_scanner_autCard_one D δ ha]
@@ -4027,8 +4027,7 @@ noncomputable def ordered_open_iso {F : H → Flow Symbol} {A : Symbol → Prop}
     let i := (orderEquiv ho).symm n
     have he := hl i
     have hi : orderEquiv ho i = n := (orderEquiv ho).apply_symm_apply n
-    rw [hi] at he
-    exact he
+    exact he.trans (congrArg (fun k : Fin δ.instances.length => δ.instances[k]) hi)
   linked_iff n m p q := by
     let i := (orderEquiv ho).symm n
     let j := (orderEquiv ho).symm m
@@ -4066,8 +4065,8 @@ instance carriers: exact word uniqueness fixes both length and
 every source label, while open order fixes every link. -/
 theorem split_scanner_unique_iso (D : Nat)
     (δ γ : Interaction (ResourceScanner.Split.SplitSource D))
-    (ha : δ.Accepted (programme Subtype.val) ResourceScanner.Split.selected .closed)
-    (hb : γ.Accepted (programme Subtype.val) ResourceScanner.Split.selected .closed) :
+    (ha : δ.Accepted (ResourceInteraction.programme Subtype.val) ResourceScanner.Split.selected .closed)
+    (hb : γ.Accepted (ResourceInteraction.programme Subtype.val) ResourceScanner.Split.selected .closed) :
     Nonempty (InstanceIso δ γ) := by
   obtain ⟨d,x,ho⟩ := order_exists ha.admissible
   obtain ⟨e,y,hg⟩ := order_exists hb.admissible
