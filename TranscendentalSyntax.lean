@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Terms.ProtectedPruning
+import TranscendentalSyntax.Terms.ProtectedSize
 import TranscendentalSyntax.Terms.TotalExecutableUnifier
 import TranscendentalSyntax.Terms.UnificationStableStatus
 import TranscendentalSyntax.Terms.Lists
