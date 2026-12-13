@@ -1,5 +1,5 @@
 import TranscendentalSyntax.Execution.ResourceScannerWord
-import TranscendentalSyntax.Execution.ResourceExecution
+import TranscendentalSyntax.Execution.ResourcePathReading
 
 /-!
 # Realizing a finite public word by an actual interaction
