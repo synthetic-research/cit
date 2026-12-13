@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Terms.ResourcePath
+import TranscendentalSyntax.Terms.ResourceHeight
 import TranscendentalSyntax.Terms.TotalExecutableUnifier
 import TranscendentalSyntax.Terms.UnificationStableStatus
 import TranscendentalSyntax.Terms.Lists
