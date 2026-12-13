@@ -2631,6 +2631,163 @@ theorem finite_focus_iff [Fintype I] [Fintype J]
     rw [he,ENNReal.add_lt_top,ENNReal.add_lt_top]
     exact and_congr_right (fun _ => iff_of_true hp hq)
 
+
+/-- The no-selection forward family has no scalar interaction:
+its nonempty clauses have occurrences, but no link is selectable. -/
+theorem forward_scalar_false (a b : Symbol) (P : I → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) :
+    weightedExecution
+      (EnrichedObject.embed (fun i => GroundProbe.flowClause a b (P i).1 (P i).2))
+      w (fun _ => False) [] = 0 := by
+  let F : I → Clause Symbol := fun i => GroundProbe.flowClause a b (P i).1 (P i).2
+  change (∑' c : ScalarClass F (fun _ => False),
+    groupoidWeight w (scalarRep F _ c)) = 0
+  apply ENNReal.tsum_eq_zero.2
+  intro c
+  let δ := scalarRep F (fun _ => False) c
+  have ha := EnrichedObject.accepted_embed.mp
+    (EnrichedExecution.rep_accepted (EnrichedObject.embed F) (fun _ => False) c.val)
+  have hr := EnrichedObject.residual_embed_values (P := F) δ
+  rw [scalarRep_nil F (fun _ => False) c] at hr
+  have hn : δ.resolvent F = [] := by simpa [LabelledClause.values] using hr.symm
+  have hlinks : δ.links = [] := by
+    apply List.eq_nil_iff_forall_not_mem.mpr
+    intro l hl
+    obtain ⟨x,y,_,_,hf,_⟩ := ha.admissible.complementary l hl
+    exact hf
+  have hlen : 0 < δ.instances.length := List.length_pos_iff.mpr ha.admissible.nonempty
+  let i := δ.instances[0]
+  have hi : δ.instances[0]? = some i := List.getElem?_eq_getElem hlen
+  have ho : (⟨0,0⟩ : Occurrence) ∈ δ.occurrences F := by
+    apply Interaction.mem_occurrences_of_item_eq_some
+    apply Interaction.item_eq_some.mpr
+    exact ⟨i,hi,rfl⟩
+  have hh := resolvent_nil_iff_all_linked.mp hn _ ho
+  simp [Interaction.endpoints,hlinks] at hh
+
+/-- An arbitrary scalar-only test is realized by a single empty
+clause. This separates source scalar regimes. -/
+theorem contextualScalar_scalar_test (a b : Symbol)
+    (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞) (d : ℝ≥0∞) :
+    contextualScalar a b P w
+      (QuantitativeCycle.EmptyProgramme PUnit.{u+1} Symbol) (fun _ => d)
+      (fun _ => False) = d := by
+  unfold contextualScalar
+  have h₁ : ∀ i l, Item.literal l ∈ GroundProbe.flowClause a b (P i).1 (P i).2 →
+      ¬ False := fun _ _ _ => id
+  have h₂ : ∀ j l, Item.literal l ∈ QuantitativeCycle.EmptyProgramme PUnit.{u+1} Symbol j →
+      ¬ False := fun _ _ _ => id
+  have hA : (fun _ : Symbol => False ∨ False) = (fun _ => False) := by
+    funext z
+    exact or_false _
+  rw [← hA,QuantitativeCycle.weightedExecution_embed_disjoint_union h₁ h₂,
+    forward_scalar_false,QuantitativeCycle.weightedExecution_empty,zero_add,tsum_fintype]
+  simp
+
+/-- Append a scalar-only test to an arbitrary context, respecting
+the actual sum-indexed source family and groupoid weights. -/
+theorem contextualScalar_supplement
+    (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
+    (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop) (d : ℝ≥0∞) :
+    contextualScalar a b P w
+      (Sum.elim C (QuantitativeCycle.EmptyProgramme PUnit.{u+1} Symbol))
+      (Sum.elim c (fun _ => d)) A =
+      contextualScalar a b P w C c A + d := by
+  let D := QuantitativeCycle.EmptyProgramme PUnit.{u+1} Symbol
+  let F : I → Clause Symbol := fun i => GroundProbe.flowClause a b (P i).1 (P i).2
+  let e : (I ⊕ K) ⊕ PUnit.{u+1} ≃ I ⊕ (K ⊕ PUnit.{u+1}) := Equiv.sumAssoc _ _ _
+  let V : I ⊕ (K ⊕ PUnit.{u+1}) → ℝ≥0∞ := Sum.elim w (Sum.elim c (fun _ => d))
+  have he : ∀ x, Sum.elim F (Sum.elim C D) (e x) = Sum.elim (Sum.elim F C) D x := by
+    rintro ((i | k) | l) <;> rfl
+  have hv : V ∘ e = Sum.elim (Sum.elim w c) (fun _ => d) := by
+    funext x
+    rcases x with (i | k) | l <;> rfl
+  have hz : ∀ x ∉ Set.range e, V x = 0 := fun x hx => False.elim (hx (e.surjective x))
+  have h := scalar_weightedExecution_zero_extension e
+    (Sum.elim (Sum.elim F C) D) (Sum.elim F (Sum.elim C D)) A he e.injective V hz
+  rw [hv,contextualScalar_with_offset a b P w C c A] at h
+  rw [tsum_fintype] at h
+  simpa [contextualScalar,F,D,V] using h.symm
+
+/-- Finiteness classification including the saturated infinite
+source offset. -/
+theorem finite_focus_all_iff [Fintype I] [Fintype J]
+    (fresh : FreshSupply Symbol) {a b : Symbol} (hne : a ≠ b)
+    (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (v : J → ℝ≥0∞) (p q : ℝ≥0∞) :
+    (∀ (K : Type u) (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop),
+      (contextualScalar a b P w C c A + p < ∞ ↔
+       contextualScalar a b Q v C c A + q < ∞)) ↔
+    (p = ∞ ∧ q = ∞) ∨ (p < ∞ ∧ q < ∞ ∧
+      ∀ s, indexedNormal (fun i => pack (P i)) w s =
+        indexedNormal (fun j => pack (Q j)) v s) := by
+  constructor
+  · intro h
+    have hfin : p < ∞ ↔ q < ∞ := by
+      have ht := h PUnit (QuantitativeCycle.EmptyProgramme PUnit Symbol)
+        (fun _ => 0) (fun _ => False)
+      rw [contextualScalar_scalar_test,contextualScalar_scalar_test,zero_add,zero_add] at ht
+      exact ht
+    by_cases hp : p = ∞
+    · left
+      refine ⟨hp,?_⟩
+      by_contra hq
+      exact (not_lt_of_ge (le_of_eq hp.symm)) (hfin.mpr (lt_top_iff_ne_top.mpr hq))
+    · right
+      have hp' := lt_top_iff_ne_top.mpr hp
+      have hq' := hfin.mp hp'
+      exact ⟨hp',hq',(finite_focus_iff fresh hne P Q w v p q hp' hq').mp h⟩
+  · rintro (⟨rfl,rfl⟩ | ⟨hp,hq,h⟩)
+    · intro K C c A
+      simp
+    · exact (finite_focus_iff fresh hne P Q w v p q hp hq).mpr h
+
+/-- GoI tests are strictly positive finite scalar measurements.
+A unit scalar supplement makes positivity automatic, reducing
+necessity of the quantitative invariant to the finiteness focus. -/
+theorem goi_focus_iff [Fintype I] [Fintype J]
+    (fresh : FreshSupply Symbol) {a b : Symbol} (hne : a ≠ b)
+    (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (v : J → ℝ≥0∞) (p q : ℝ≥0∞) :
+    (∀ (K : Type u) (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop),
+      ((0 < contextualScalar a b P w C c A + p ∧ contextualScalar a b P w C c A + p < ∞) ↔
+       (0 < contextualScalar a b Q v C c A + q ∧ contextualScalar a b Q v C c A + q < ∞))) ↔
+    (p = ∞ ∧ q = ∞) ∨ (p < ∞ ∧ q < ∞ ∧ (p = 0 ↔ q = 0) ∧
+      ∀ s, indexedNormal (fun i => pack (P i)) w s =
+        indexedNormal (fun j => pack (Q j)) v s) := by
+  constructor
+  · intro h
+    have hf : ∀ (K : Type u) (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop),
+        (contextualScalar a b P w C c A + p < ∞ ↔
+         contextualScalar a b Q v C c A + q < ∞) := by
+      intro K C c A
+      have ht := h (K ⊕ PUnit.{u+1})
+        (Sum.elim C (QuantitativeCycle.EmptyProgramme PUnit Symbol))
+        (Sum.elim c (fun _ => 1)) A
+      rw [contextualScalar_supplement,contextualScalar_supplement] at ht
+      have hpos (x y : ℝ≥0∞) : 0 < x + 1 + y :=
+        pos_iff_ne_zero.mpr (by simp [add_eq_zero])
+      simp only [hpos,true_and,ENNReal.add_lt_top,ENNReal.one_lt_top,and_true] at ht ⊢
+      exact ht
+    rcases (finite_focus_all_iff fresh hne P Q w v p q).mp hf with htop | ⟨hp,hq,hn⟩
+    · exact Or.inl htop
+    · right
+      refine ⟨hp,hq,?_,hn⟩
+      have ht := h PUnit (QuantitativeCycle.EmptyProgramme PUnit Symbol)
+        (fun _ => 0) (fun _ => False)
+      rw [contextualScalar_scalar_test,contextualScalar_scalar_test,zero_add,zero_add] at ht
+      simp only [hp,hq,and_true] at ht
+      simpa only [pos_iff_ne_zero,not_iff_not] using ht
+  · rintro (⟨rfl,rfl⟩ | ⟨hp,hq,hz,hn⟩)
+    · intro K C c A
+      simp
+    · intro K C c A
+      have he := contextual_normal_adequacy a b P Q w v hn C c A
+      unfold contextualScalar
+      rw [he]
+      simp only [ENNReal.add_lt_top,hp,hq,and_true,pos_iff_ne_zero,add_eq_zero]
+      rw [hz]
+
 end Focus
 
 end QuantitativeZeta
