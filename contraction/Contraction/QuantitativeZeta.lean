@@ -1015,7 +1015,7 @@ theorem localAgreement_of_ordered_instances
         (Q j).subst (fun x => τ (slot o.inst x)) := by
       rw [← hcover o.inst i j hi hj,Clause.subst_subst]
       congr 1
-      exact funext (hτ o.inst).symm
+      exact funext (fun x => (hτ o.inst x).symm)
     have hh := congrArg (fun C : Clause Symbol => C[o.pos]?) he
     simpa only [Clause.subst,List.getElem?_map] using hh
 
