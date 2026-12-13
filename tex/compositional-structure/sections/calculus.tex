@@ -600,7 +600,8 @@ programme. Lemma~\ref{lem:inert} sharpens this.
 Obligations decide the requirement of every label, including the labels that
 a context brings. Two sets of obligations therefore behave alike in every
 context exactly when they require the same literals, among all literals and
-not only among the labels present.
+not only among the labels present. Section~\ref{sec:normal-forms}
+describes the classes of this equivalence.
 
 \begin{proposition}[Equivalent obligations]\label{prop:obligations-equivalent}
 Let $O$ and $O'$ be sets of items and $A$ a set of symbols. The following are
@@ -668,3 +669,388 @@ may \emph{fix} them, as closure on $A$ requires every literal on $A$. An
 execution reads the union of the three; by
 Proposition~\ref{prop:obligations-equivalent}, only the literals they
 require matter.
+
+\subsubsection{Normal forms of obligations}\label{sec:normal-forms}
+
+Two sets of items $O$ and $O'$ are \emph{equivalent on} $A$ when
+$\Req_A(O) = \Req_A(O')$, the conditions of
+Proposition~\ref{prop:obligations-equivalent}. A literal is complementary
+only to literals with its own symbol, so only the literals of $O$ on $A$
+matter: $\Req_A(O) = \Req_A(\lit_A(O))$, where, as for programmes,
+$\lit_A(O)$ is the set of the literals of $O$ whose symbol lies in $A$. This
+subsection describes the classes of this equivalence.
+
+\begin{definition}[Instances and most general items]\label{def:instances}
+An item $e$ is an \emph{instance} of an item $e'$, and $e'$ a
+\emph{generalisation} of $e$, when $e = \theta(e')$ for a substitution
+$\theta$. An item is \emph{ground} when no variable occurs in it. We write
+$\Gr(t)$ for the set of the ground instances of a term $t$, and
+$\Gr(T) := \bigcup_{t \in T} \Gr(t)$ for a set of terms $T$. An item $m$ of
+a set $M$ of items is \emph{most general} in $M$ when every item of $M$ of
+which $m$ is an instance is an instance of $m$. We write $\Max(M)$ for a set
+of most general items of $M$ that contains one from each class of variants
+of them, and $\Max_A(O) := \Max(\lit_A(O))$ for a set of items $O$. Two sets
+of items \emph{agree up to variants} when each item of either is a variant
+of an item of the other.
+\end{definition}
+
+Every term has a ground instance, since $\nil$ is a symbol: replace each of
+its variables by $\nil$. An instance of an instance of $e$ is an instance of
+$e$, and variants are instances of each other, so $\Max(M)$ is determined up
+to variants. The \emph{nodes} of a term are words over $\{1, 2\}$: the empty
+word $\epsilon$ is a node of every term, and the nodes of a pair
+$(t_1, t_2)$ are also the words $i p$ for the nodes $p$ of $t_i$. The
+subterm of $t$ at a node $p$ is $t|_p$, with $t|_\epsilon := t$ and
+$(t_1, t_2)|_{ip} := t_i|_p$, and $t$ \emph{holds} at $p$ a variable, a
+symbol or a pair, as $t|_p$ is one. The \emph{depth} of a node is its length
+$|p|$, and the depth of a term is the greatest depth of its nodes. A term is
+\emph{linear} when no two of its nodes hold the same variable. A term $w$ is
+an instance of a term $u$ exactly when $w$ holds what $u$ holds at each node
+where $u$ holds a symbol or a pair, and has equal subterms at any two nodes
+where $u$ holds the same variable: then $\theta(u) = w$ for the substitution
+$\theta$ that sends each variable of $u$ to the subterm of $w$ at a node
+that holds it. Deciding this by one walk through $u$ and $w$ is a
+\emph{matching}.
+
+\begin{lemma}[Generalisations]\label{lem:generalisations}
+\leavevmode
+\begin{enumerate}
+\item Two items each of which is an instance of the other are variants.
+\item The generalisations of an item fall into finitely many classes of
+  variants.
+\item In every set $M$ of items, every item is an instance of an item of
+  $\Max(M)$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) Let $e = \theta(e')$ and $e' = \theta'(e)$. Then
+$\theta' \circ \theta$ fixes every variable $y$ of $e'$, and, as in the
+proof of Lemma~\ref{lem:principal-unique}, $\theta(y)$ is a variable, since
+a substitution sends a symbol to itself and a pair to a pair, and
+$\theta(y_1) = \theta(y_2)$ gives $y_1 = y_2$. So $\theta$ is a renaming of
+the variables of $e'$, and it carries $e'$ onto $e$.
+
+(2) The generalisations of a literal $f^s(t)$ are the literals $f^s(g)$ for
+the generalisations $g$ of $t$, so we treat a term $t$. Let $t = \theta(g)$.
+By induction on $g$, every node of $g$ is a node of $t$, and $t$ holds there
+what $g$ holds, except at the nodes where $g$ holds a variable $y$, where
+the subterm of $t$ is $\theta(y)$. Let $V$ be the set of these nodes. The
+nodes of $g$ are the nodes of $t$ that have no proper prefix in $V$, so $g$
+is determined by $V$ and by the variable at each node of $V$, and, up to
+variants, by $V$ and by the partition of $V$ into the sets of nodes that
+hold the same variable. Since $t$ has finitely many nodes, there are
+finitely many such sets and partitions.
+
+(3) Let $e \in M$. By (2), the items of $M$ of which $e$ is an instance fall
+into finitely many classes of variants, and by (1) the instance relation
+orders these classes. Choose a class that is maximal among them, and an item
+$n$ in it. Then $n$ is most general in $M$: if $n$ is an instance of
+$n' \in M$, then so is $e$, so the class of $n'$ is among those considered,
+and by maximality it is the class of $n$, so that $n'$ is an instance of
+$n$. And $\Max(M)$ contains a variant of $n$, of which $e$ is an instance.
+\end{proof}
+
+The normal form below needs symbols that the sets at hand do not use in
+arguments.
+
+\begin{definition}[Enough fresh symbols]\label{def:fresh-symbols}
+Let $O$ and $O'$ be sets of items and $A$ a set of symbols. We say that $O$
+and $O'$ have \emph{enough fresh symbols on $A$} when, for every literal
+$f^s(u)$ of $O$ or $O'$ with $f \in A$, the symbols that occur in the
+argument of no literal of $O$ or $O'$ are at least as many as the variables
+of $u$. A set $O$ has enough fresh symbols on $A$ when $O$ and $O$ have.
+\end{definition}
+
+This holds when $\Sym$ is infinite and $O \cup O'$ uses finitely many
+symbols, for instance when $O$ and $O'$ are finite. A symbol that occurs
+only at the head of literals counts as fresh, and a ground literal needs
+none.
+
+\begin{theorem}[Inclusion of requirements]\label{thm:inclusion}
+Let $O$ and $O'$ be sets of items, and $A$ a set of symbols.
+\begin{enumerate}
+\item If every literal of $O$ on $A$ is an instance of a literal of $O'$,
+  then $\Req_A(O) \subseteq \Req_A(O')$.
+\item Let $o = f^s(u)$ be a literal of $O$ with $f \in A$, and suppose that
+  $\Sym$ contains distinct symbols $c_1, \dots, c_k$, as many as $u$ has
+  variables, none of which occurs in $u$ or in the argument of a literal of
+  $O'$. If $\Req_A(O) \subseteq \Req_A(O')$, then $o$ is an instance of a
+  literal of $O'$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) Let $\ell \in \Req_A(O)$, with a partner $o$ in
+$O$. Then $o$ has the symbol of $\ell$, which lies in $A$, so
+$o = \theta(o')$ for a literal $o'$ of $O'$ and a substitution $\theta$, and
+Fact~\ref{fact:descent} gives $\ell \dual o'$. So $\ell \in \Req_A(O')$.
+
+(2) Let $x_1, \dots, x_k$ be the variables of $u$, let $\gamma$ be the
+substitution $x_i \mapsto c_i$, and let $g := \gamma(u)$, a ground term. The
+literal $f^{\bar s}(g)$ is complementary to $o$, since $g$ is a common
+instance of $g$ and $u$, and its symbol lies in $A$; so it lies in
+$\Req_A(O) \subseteq \Req_A(O')$, and it has a partner $o' = f^s(v)$ in
+$O'$. Then $\rho(g) = \theta(v)$ for some substitutions $\rho$ and $\theta$,
+and $g = \theta(v)$, since $g$ is ground. Let $\beta$ be the map on terms
+that replaces each symbol $c_i$ by the variable $x_i$, fixes the variables
+and the other symbols, and commutes with pairs; it is well defined because
+the $c_i$ are distinct. By induction on terms, $\beta(\gamma(u)) = u$,
+since no $c_i$ occurs in $u$, and $\beta(\theta(v)) = \theta'(v)$ for the
+substitution $\theta'(y) := \beta(\theta(y))$, since no $c_i$ occurs in $v$.
+So $u = \beta(\theta(v)) = \theta'(v)$, and $o = \theta'(o')$.
+\end{proof}
+
+\begin{theorem}[Most general obligations]\label{thm:most-general}
+Let $O$ and $O'$ be sets of items, and $A$ a set of symbols.
+\begin{enumerate}
+\item $O$ and $\Max_A(O)$ are equivalent on $A$, and no literal of
+  $\Max_A(O)$ is an instance of another.
+\item If $O$ and $O'$ have enough fresh symbols on $A$, the following are
+  equivalent:
+  \begin{enumerate}
+  \item $O$ and $O'$ are equivalent on $A$;
+  \item every literal of $O$ on $A$ is an instance of a literal of $O'$,
+    and every literal of $O'$ on $A$ is an instance of a literal of $O$;
+  \item $\Max_A(O)$ and $\Max_A(O')$ agree up to variants.
+  \end{enumerate}
+\item If $O$ has enough fresh symbols on $A$, then $\Max_A(O)$ is, up to
+  variants, the least of the sets of items $O'$ that are equivalent to $O$
+  on $A$ and such that $O$ and $O'$ have enough fresh symbols on $A$: it is
+  one of them, and each of them contains a variant of every literal of
+  $\Max_A(O)$.
+\item If $O$ is finite, $\Max_A(O)$ is computed with at most $|O|^2$
+  matchings, each of which decides whether one literal is an instance of
+  another.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) Since $\Max_A(O) \subseteq \lit_A(O)$,
+\[
+  \Req_A(\Max_A(O)) \subseteq \Req_A(\lit_A(O)) = \Req_A(O).
+\]
+Every literal of $\lit_A(O)$ is an instance of a literal of $\Max_A(O)$
+(Lemma~\ref{lem:generalisations}(3)), so Theorem~\ref{thm:inclusion}(1)
+gives the converse inclusion. If a literal $m$ of $\Max_A(O)$ is an instance
+of another, $m'$, then $m'$ is an instance of $m$, which is most general,
+and the two are variants (Lemma~\ref{lem:generalisations}(1)); but
+$\Max_A(O)$ contains one literal from each class.
+
+(2) Since $O$ and $O'$ have enough fresh symbols on $A$,
+Theorem~\ref{thm:inclusion}(2) applies to every literal of $O$ on $A$, with
+symbols that occur in the argument of no literal of $O$ or $O'$, and
+symmetrically to every literal of $O'$ on $A$; with
+Theorem~\ref{thm:inclusion}(1), (a) and (b) are equivalent. Assume (b),
+and let $m \in \Max_A(O)$. Then $m$ is an instance of a literal $m'$ of
+$O'$, which is an instance of a literal $m''$ of $O$.
+As $m$ is most general, $m''$ is an instance of $m$, hence so is $m'$, and
+$m$ and $m'$ are variants (Lemma~\ref{lem:generalisations}(1)). And $m'$ is
+most general in $\lit_A(O')$: if $m'$ is an instance of $n' \in \lit_A(O')$,
+then $n'$ is an instance of some $n \in \lit_A(O)$, of which $m$ is an
+instance; so $n$ is an instance of $m$, and $n'$ one of $m'$. So $m$ is a
+variant of a literal of $\Max_A(O')$, and symmetrically; this is (c).
+Conversely, if (c) holds, every literal of $O$ on $A$ is an instance of one
+of $\Max_A(O)$ (Lemma~\ref{lem:generalisations}(3)), which is a variant of
+one of $\Max_A(O') \subseteq O'$, and symmetrically; this is (b).
+
+(3) Since $\Max_A(O) \subseteq O$, the sets $O$ and $\Max_A(O)$ have the
+same literals as $O$ and $O$, so they have enough fresh symbols on $A$, and
+they are equivalent on $A$ by (1). If $O'$ is one of the sets considered,
+then by (2) every literal of $\Max_A(O)$ is a variant of a literal of
+$\Max_A(O') \subseteq O'$.
+
+(4) Matching every ordered pair of literals of $O$ on $A$ takes at most
+$|O|^2$ matchings, and decides which literals are most general, and which
+of these are variants of each other (Lemma~\ref{lem:generalisations}(1)).
+\end{proof}
+
+Without enough fresh symbols, Theorem~\ref{thm:most-general}(2) and~(3) can
+fail, even for finite sets over a finite set of symbols
+(Example~\ref{ex:fresh-needed}). For all sets
+of items and every set of symbols, the classes are described by ground
+instances. For a set of items $O$, a symbol $f$ and a sign $s$, let
+\[
+  O_{f^s} := \{ t : f^s(t) \in O \}
+\]
+be the set of the arguments of the literals of $O$ with the symbol $f$ and
+the sign $s$.
+
+\begin{theorem}[Requirement reads ground instances]\label{thm:ground-instances}
+Let $O$ and $O'$ be sets of items, and $A$ a set of symbols.
+\begin{enumerate}
+\item For a symbol $f$ and a sign $s$, two literals $f^s(t)$ and
+  $f^{\bar s}(u)$ are complementary exactly when $t$ and $u$ have a common
+  ground instance.
+\item For a symbol $f$ and a sign $s$, a literal $f^{\bar s}(u)$ lies in
+  $\Req(O)$ exactly when $\Gr(u)$ meets $\Gr(O_{f^s})$.
+\item $O$ and $O'$ are equivalent on $A$ exactly when
+  $\Gr(O_{f^s}) = \Gr(O'_{f^s})$ for every symbol $f \in A$ and every sign
+  $s$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) A common ground instance $g = \rho(t) =
+\theta(u)$ makes the two literals complementary. Conversely, if
+$\rho(t) = \theta(u) =: w$, let $\sigma$ send every variable to $\nil$; then
+$\sigma(w)$ is ground, and $\sigma(w) = (\sigma \circ \rho)(t) =
+(\sigma \circ \theta)(u)$. (2) By (1), the partners of $f^{\bar s}(u)$ in
+$O$ are the literals $f^s(t)$, $t \in O_{f^s}$, such that $\Gr(u)$ meets
+$\Gr(t)$. (3) If the sets $\Gr(O_{f^s})$ and $\Gr(O'_{f^s})$ agree for every
+$f \in A$ and both signs, then $O$ and $O'$ require the same literals on $A$,
+by (2). Conversely, a ground term $g$ has $\Gr(g) = \{g\}$, so by (2) the
+literal $f^{\bar s}(g)$ lies in $\Req(O)$ exactly when $g \in \Gr(O_{f^s})$:
+for $f \in A$, $\Req_A(O)$ determines $\Gr(O_{f^s})$.
+\end{proof}
+
+So the class of a set of items $O$ on $A$ is given by the sets
+$\Gr(O_{f^s})$, one for each symbol $f \in A$ and each sign $s$: the ground
+instances of the arguments of the literals of $O$ with that symbol and sign.
+Each class has a largest set of literals.
+
+\begin{definition}[Hull and basis]\label{def:hull}
+The \emph{hull} of a set of terms $T$ is the set
+$\Hull(T) := \{ t : \Gr(t) \subseteq \Gr(T) \}$ of the terms whose ground
+instances are all instances of terms of $T$. The \emph{hull} of a set of
+items $O$ on a set of symbols $A$ is the set of the literals on $A$ whose
+partners all lie in $\Req(O)$,
+\[
+  \Hull_A(O) := \{ \ell : \sym(\ell) \in A \text{ and }
+    \Req(\{\ell\}) \subseteq \Req(O) \},
+\]
+and the \emph{basis} of $O$ on $A$ is $\Basis_A(O) := \Max(\Hull_A(O))$.
+\end{definition}
+
+Since $\Req(O \cup \{\ell\}) = \Req(O) \cup \Req(\{\ell\})$, the hull of
+$O$ on $A$ is the set of the literals on $A$ whose addition to $O$ changes
+no requirement.
+
+\begin{proposition}[The hull]\label{prop:hull}
+Let $O$ be a set of items and $A$ a set of symbols.
+\begin{enumerate}
+\item $\lit_A(O) \subseteq \Hull_A(O)$, and $\Hull_A(O)$ is equivalent to
+  $O$ on $A$.
+\item Every set $M$ of literals on $A$ with $\Req_A(M) \subseteq \Req_A(O)$
+  is contained in $\Hull_A(O)$. So $\Hull_A(O)$ is the largest set of
+  literals on $A$ that is equivalent to $O$ on $A$, and sets of items
+  equivalent on $A$ have the same hull on $A$.
+\item $\Hull_A(O) = \{ f^s(t) : f \in A,\ s \in \{+, -\},\
+  t \in \Hull(O_{f^s}) \}$. In particular, every instance of a literal of
+  $\Hull_A(O)$ lies in it.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) Every partner of a literal of $O$ lies in
+$\Req(O)$, so $\lit_A(O) \subseteq \Hull_A(O)$. A literal that the hull
+requires on $A$ is a partner of a literal of the hull, so it lies in
+$\Req(O)$, and in $\Req_A(O)$; conversely,
+$\Req_A(O) = \Req_A(\lit_A(O)) \subseteq \Req_A(\Hull_A(O))$.
+(2) Every partner of a literal $\ell \in M$ has the symbol of $\ell$, which
+lies in $A$, so it lies in $\Req_A(M) \subseteq \Req_A(O)$, and
+$\ell \in \Hull_A(O)$. With (1), the hull is the largest set of literals on
+$A$ equivalent to $O$. If $O'$ is equivalent to $O$ on $A$, then
+$\Req_A(\Hull_A(O')) = \Req_A(O)$ by (1), so
+$\Hull_A(O') \subseteq \Hull_A(O)$, and symmetrically.
+(3) Let $f \in A$. If $\Gr(t) \subseteq \Gr(O_{f^s})$, every partner
+$f^{\bar s}(u)$ of $f^s(t)$ has a ground instance in $\Gr(t)$, by
+Theorem~\ref{thm:ground-instances}(1), hence in $\Gr(O_{f^s})$, so it lies
+in $\Req(O)$ by Theorem~\ref{thm:ground-instances}(2). If
+$g \in \Gr(t) \setminus \Gr(O_{f^s})$, then $f^{\bar s}(g)$ is a partner of
+$f^s(t)$, with the common instance $g$, and it does not lie in $\Req(O)$, by
+Theorem~\ref{thm:ground-instances}(2) and $\Gr(g) = \{g\}$. Finally,
+$\Gr(\theta(t)) \subseteq \Gr(t)$ for every substitution $\theta$.
+\end{proof}
+
+\begin{corollary}[The basis]\label{cor:basis}
+Let $O$ and $O'$ be sets of items, and $A$ a set of symbols.
+\begin{enumerate}
+\item $\Hull_A(O)$ is the set of the instances of the literals of
+  $\Basis_A(O)$, no literal of $\Basis_A(O)$ is an instance of another, and
+  $\Basis_A(O)$ is equivalent to $O$ on $A$.
+\item $O$ and $O'$ are equivalent on $A$ exactly when $\Basis_A(O)$ and
+  $\Basis_A(O')$ agree up to variants.
+\item Up to variants, the literals of $\Basis_A(O)$ with the symbol $f$ and
+  the sign $s$ are the literals $f^s(m)$ for $m \in \Max(\Hull(O_{f^s}))$.
+\item Suppose that $O$ and $\{\ell\}$ have enough fresh symbols on $A$ for
+  every literal $\ell$ of $\Hull_A(O)$, as they do when infinitely many
+  symbols occur in the argument of no literal of $O$. Then $\Hull_A(O)$ is
+  the set of the instances of the literals of $O$ on $A$, and
+  $\Basis_A(O)$ and $\Max_A(O)$ agree up to variants.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) Every literal of the hull is an instance of one of
+the basis (Lemma~\ref{lem:generalisations}(3)), and every instance of a
+literal of the hull lies in the hull (Proposition~\ref{prop:hull}(3)). No
+literal of the basis is an instance of another, as in
+Theorem~\ref{thm:most-general}(1). The basis is contained in the hull, which
+is equivalent to $O$ on $A$ (Proposition~\ref{prop:hull}(1)), and
+$\Req_A(\Hull_A(O)) \subseteq \Req_A(\Basis_A(O))$ by
+Theorem~\ref{thm:inclusion}(1).
+(2) Sets equivalent on $A$ have the same hull
+(Proposition~\ref{prop:hull}(2)), whose most general literals give bases
+that agree up to variants. Conversely, sets that agree up to variants are
+equivalent on $A$, by Theorem~\ref{thm:inclusion}(1) applied both ways, so
+$O$, $\Basis_A(O)$, $\Basis_A(O')$ and $O'$ are equivalent on $A$.
+(3) A literal $f^s(t)$ is an instance of $f^s(t')$ exactly when $t$ is an
+instance of $t'$; apply Proposition~\ref{prop:hull}(3).
+(4) Let $\ell \in \Hull_A(O)$. Then $\Req_A(\{\ell\}) \subseteq \Req_A(O)$,
+and Theorem~\ref{thm:inclusion}(2), applied to $\{\ell\}$ and $O$, shows
+that $\ell$ is an instance of a literal of $O$, which has the symbol of
+$\ell$. Conversely, the instances of the literals of $O$ on $A$ lie in the
+hull, by Proposition~\ref{prop:hull}(1) and~(3). Let $m$ be most general in
+the hull. It is an instance of a literal $o$ of $O$ on $A$, which lies in
+the hull, so $o$ is an instance of $m$, and the two are variants. And $o$ is
+most general in $\lit_A(O)$: if $o$ is an instance of $o' \in \lit_A(O)$,
+then so is $m$, so $o'$ is an instance of $m$, hence of $o$. Conversely, a
+literal $o$ most general in $\lit_A(O)$ is most general in the hull: if $o$
+is an instance of a literal $h$ of the hull, then $h$ is an instance of some
+$o' \in \lit_A(O)$, of which $o$ is then an instance, so $o'$ is an
+instance of $o$, and so is $h$. Finally, if infinitely many symbols occur in
+the argument of no literal of $O$, then, since the argument of $\ell$ uses
+finitely many symbols, infinitely many occur in the argument of no literal
+of $O$ or $\{\ell\}$.
+\end{proof}
+
+So each class of the equivalence has one basis, up to variants, for every
+set of symbols, and under the hypothesis of (4) the basis consists of the
+most general literals of $O$ on $A$. Without fresh symbols, the most general
+literals of a set can miss the basis.
+
+\begin{example}[Fresh symbols are needed]\label{ex:fresh-needed}
+Let $\sy a$ be a symbol and $A$ a set of symbols that contains it.
+\begin{enumerate}
+\item Whatever the set of symbols, the set
+  $O := \{ \sy a^+(g) : g \text{ a ground term} \}$ of the ground instances
+  of $\sy a^+(x)$ is equivalent to $\{ \sy a^+(x) \}$ on $A$: both
+  $\Gr(O_{\sy a^+})$ and $\Gr(x)$ are the set of all ground terms, and the
+  other sets of Theorem~\ref{thm:ground-instances}(3) are empty on both
+  sides. A ground literal is an instance only of itself, so $\Max_A(O)$ is
+  $O$, an infinite set that contains no variant of $\sy a^+(x)$: the
+  conclusions of Theorem~\ref{thm:most-general}(2) and~(3) fail. In fact the
+  class of $O$ has no least set up to variants: a set whose literals on $A$
+  are variants both of literals of $O$ and of $\sy a^+(x)$ has no literal on
+  $A$, and is not equivalent to $O$. What is missing is fresh symbols: every
+  symbol $c$ occurs in the argument of the literal $\sy a^+(c)$ of $O$.
+\item Let the set of symbols be $\{\nil, \sy a\}$. Then the finite sets
+  $\{ \sy a^+(x) \}$ and
+  $O' := \{ \sy a^+(\nil), \sy a^+(\sy a), \sy a^+((y, z)) \}$ are
+  equivalent on $A$: every ground term is $\nil$, $\sy a$ or a pair, so
+  $\Gr(O'_{\sy a^+})$ is the set of all ground terms. No two of $\nil$,
+  $\sy a$ and $(y, z)$ have a common instance, so $\Max_A(O')$ is $O'$,
+  which contains no variant of $\sy a^+(x)$. Here both symbols occur in
+  arguments of $O'$.
+\end{enumerate}
+In both cases the two sets have the hull $\{ \sy a^+(t) : t \text{ a term}
+\}$ on $A$, and the basis $\{ \sy a^+(x) \}$.
+\end{example}
+% status: by hand, proof in the paper
