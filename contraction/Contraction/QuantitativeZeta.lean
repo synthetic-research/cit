@@ -1041,13 +1041,15 @@ private theorem list_weight_ne_zero (w : I → ℝ≥0∞) (L : List I) :
   induction L with
   | nil => simp
   | cons i L ih =>
-    simp only [List.map_cons,List.prod_cons,mul_eq_zero,not_or,ih,List.mem_cons]
+    simp only [List.map_cons,List.prod_cons]
+    rw [← pos_iff_ne_zero,ENNReal.mul_pos_iff,pos_iff_ne_zero,pos_iff_ne_zero,ih]
     constructor
-    · rintro ⟨hi,hL⟩ j (rfl | hj)
+    · rintro ⟨hi,hL⟩ j hj
+      rcases List.mem_cons.mp hj with rfl | hj
       · exact hi
       · exact hL j hj
     · intro h
-      exact ⟨h i (Or.inl rfl),fun j hj => h j (Or.inr hj)⟩
+      exact ⟨h i (List.mem_cons_self ..),fun j hj => h j (List.mem_cons_of_mem i hj)⟩
 
 private theorem list_weight_top (w : I → ℝ≥0∞) (L : List I)
     (hn : ∀ i ∈ L, w i ≠ 0) (ht : ∃ i ∈ L, w i = ∞) :
@@ -1057,8 +1059,9 @@ private theorem list_weight_top (w : I → ℝ≥0∞) (L : List I)
   | cons i L ih =>
     obtain ⟨j,hj,he⟩ := ht
     simp only [List.map_cons,List.prod_cons]
-    rcases List.mem_cons.mp hj with rfl | hj
-    · rw [he,ENNReal.top_mul ((list_weight_ne_zero w L).mpr
+    rcases List.mem_cons.mp hj with hji | hj
+    · subst j
+      rw [he,ENNReal.top_mul ((list_weight_ne_zero w L).mpr
         (fun k hk => hn k (List.mem_cons_of_mem i hk)))]
     · rw [ih (fun k hk => hn k (List.mem_cons_of_mem i hk)) ⟨j,hj,he⟩,
         ENNReal.mul_top (hn i (by simp))]
@@ -1115,7 +1118,10 @@ theorem scalar_weightedExecution_masked [DecidableEq Symbol]
     let X := EnrichedObject.embed P
     let δ := EnrichedExecution.rep X A k.val
     have ha : X.Accepted A δ := EnrichedExecution.rep_accepted X A k.val
-    have he : X.residual δ = [] := QuantitativeCycle.labelled_variant_nil _ k.property
+    have he : X.residual δ = [] := by
+      obtain ⟨ρ,hρ⟩ := k.property.1
+      have hl := hρ.length_eq
+      simpa [X,δ,EnrichedExecution.residual,LabelledClause.instantiate] using hl
     have hneq : groupoidWeight w δ ≠ groupoidWeight v δ := hk
     have hpos : interactionWeight w δ ≠ 0 := by
       intro hz
@@ -1123,7 +1129,7 @@ theorem scalar_weightedExecution_masked [DecidableEq Symbol]
         apply le_antisymm
         · rw [← hz]
           exact list_weight_mono w v hle δ.instances
-        · exact zero_le _
+        · exact zero_le
       apply hneq
       simp [groupoidWeight,hz,hv]
     have hn : ∀ i ∈ δ.instances, w i ≠ 0 :=
