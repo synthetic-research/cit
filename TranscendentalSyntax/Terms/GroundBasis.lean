@@ -40,12 +40,12 @@ noncomputable def decode (e : Nat → Symbol) : Term Symbol → Term Symbol
 theorem decode_fresh (e : Nat → Symbol) (a : Symbol) (h : ∀ x, e x ≠ a) :
     decode e (.symbol a) = .symbol a := by
   unfold decode decodeSymbol
-  rw [dif_neg (fun ⟨x,hx⟩ => h x hx)]
+  rw [dite_eq_right (fun ⟨x,hx⟩ => h x hx)]
 
 theorem decode_code (e : Nat → Symbol) (he : ∀ x y, e x = e y → x = y) (x : Nat) :
     decode e (.symbol (e x)) = .var x := by
   unfold decode decodeSymbol
-  rw [dif_pos (show ∃ z, e z = e x from ⟨x,rfl⟩)]
+  rw [dite_eq_left (show ∃ z, e z = e x from ⟨x,rfl⟩)]
   congr 1
   exact he _ _ (Classical.choose_spec (show ∃ z, e z = e x from ⟨x,rfl⟩))
 
