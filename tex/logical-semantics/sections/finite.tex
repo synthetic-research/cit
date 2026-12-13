@@ -1,7 +1,8 @@
 % ===========================================================================
 \section{Finite observations and restricted fragments}\label{sec:finite-tests}
 % ===========================================================================
-This section works with the focus $\mathcal{F}_1$. Among the points
+This section works with the focus $\mathcal{F}_1$, and
+Corollary~\ref{cor:exact-focus} with $\{[\,]\}$. Among the points
 without plain terms, finitely many tests single out the series of the
 proof nets of a sequent (Proposition~\ref{prop:finite-tests}). Among
 the series without plain terms, the types of Theorem~\ref{thm:types}
@@ -402,7 +403,8 @@ $X_{\omega(j)} = Y_j$ for every $j$, and $f$ is the series of a proof net.
 
 \begin{remark}[Plain terms]\label{rem:plain-terms}
 The condition on plain terms in Propositions~\ref{prop:finite-tests}
-and~\ref{prop:tensors-of-atoms} cannot be dropped. Compute execution with the programme
+and~\ref{prop:tensors-of-atoms} cannot be dropped at the focus
+$\mathcal{F}_1$. Compute execution with the programme
 of the clauses (Lemma~\ref{lem:at-one}(1)), and add a plain term to the
 configuration of one index. Its instances keep their literals, so the
 interactions before and after correspond, with the same links, equations,
@@ -413,4 +415,75 @@ series of the net is. In the setting of
 Proposition~\ref{prop:tensors-of-atoms} it is also a uniform point, since $h \circ
 (f \circ u) = (u + f + h)_{R \cup R'}$ by Lemma~\ref{lem:at-one}(2).
 \end{remark}
+
+At the focus $\{[\,]\}$, the condition can be dropped.
+
+\begin{corollary}[{The focus $\{[\,]\}$}]\label{cor:exact-focus}
+Take the focus $\{[\,]\}$.
+\begin{enumerate}
+\item Let $\Gamma$, $n$, $R$ and $\mathcal{T}_\Gamma$ be as in
+  Proposition~\ref{prop:finite-tests} and its proof. A point $u$ of $R$,
+  with weights in $[0, \infty]$ and plain terms allowed, is orthogonal to
+  the tests of $\mathcal{T}_\Gamma$ and to the switching tests of all
+  switchings of $\Gamma$ exactly when $u$ is the series of a proof net of
+  $\Gamma$.
+\item So the series of the proof nets of $\Gamma$ form the set $T^\circ$,
+  where $T$ is the set of these tests, which has at most $3n + 9 + 2^p$
+  elements if $\Gamma$ has $p$ pars. They are the points of the type $(R,
+  T^\circ, T^{\circ\circ})$.
+\item Let $\Gamma$ be as in Proposition~\ref{prop:tensors-of-atoms}. With
+  the types of Theorem~\ref{thm:types}, a series, plain terms allowed, is a
+  uniform point of $\Gamma$ exactly when it is the series of a proof net of
+  $\Gamma$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The focus $\{[\,]\}$ is contained in $\mathcal{F}_1$. Let $u$ be the
+series of a proof net. No clause of $u$ or of a test has a plain term, and
+every literal of $u$ and of a test is on $R$, so an accepted interaction
+links all its items and has the residual $[\,]$. Hence a test $x$ meets $u$
+in $\aug(x \circ u) \, [\,]$, which is $[\,]$ by
+Proposition~\ref{prop:finite-tests}. Conversely, let $u$ be orthogonal to
+these tests. Then it is orthogonal to them for $\mathcal{F}_1$, and by
+Proposition~\ref{prop:finite-tests} it suffices to show that $u$ has no
+plain term. Let $C$ be a clause of $u$ with a plain term. The base test
+$\Lambda(\beta, y)$ has positive weights and variables as arguments, so,
+by Lemma~\ref{lem:stars}, $C$ has one cover, whose star is solvable, with
+the weight $u(C) \, \beta^C > 0$ and the residual $C$ without its literals:
+the configuration of the plain terms of $C$, which is not $[\,]$. All terms
+are nonnegative, so $\Lambda(\beta, y) \circ u$ has a nonzero coefficient
+at this configuration, and it is not $[\,]$.
+
+(2) By~(1), $T^\circ$ is the set of the series of the proof nets. The set
+$\mathcal{T}_\Gamma$ has at most $3n + 9$ tests, and a switching chooses a
+side of each of the $p$ pars. As $T^{\circ\circ\circ} = T^\circ$, the
+triple $(R, T^\circ, T^{\circ\circ})$ is a type.
+
+(3) The series of a proof net is a uniform point for every focus, as the
+paragraph on proof nets in the proof of
+Proposition~\ref{prop:tensors-of-atoms} shows. Conversely, let $f$ be a
+uniform point. In the five interpretations of that proof, the elements of
+$G(B)$ and the tests $h$ that the proof uses have no plain terms, and each
+such $h$ meets each element of $G(B)$ in a scalar of augmentation $1$. As
+in~(1), this scalar is $[\,]$, so these tests lie in $G(B)^\circ$ for
+$\{[\,]\}$ too, and $(*)$, for the focus $\{[\,]\}$, gives $h \circ (f
+\circ g) = [\,]$, which lies in $\mathcal{F}_1$. So the proof applies to
+$f$ as soon as $f$ has no plain term. Let $C$ be a clause of $f$ with a
+plain term, and take the interpretation of step~(1) of that proof. By
+Lemma~\ref{lem:stars}, the only element $g$ of $G(A)$ has the image $f
+\circ g = \sum_{C'} f(C') \, \mathrm{out}(C')$, where $\mathrm{out}(C')$ is
+$C'$ without its literals on $R$; the plain terms of $C$ stay in
+$\mathrm{out}(C)$, whose literals are on $R'$. By Lemma~\ref{lem:stars}
+again, the cap test $\Lambda(1/m, y)$ of that step meets $f \circ g$ in a
+series whose coefficient at the configuration of the plain terms of $C$ is
+at least $f(C) \, m^{-k} > 0$, where $k$ is the number of literals of
+$\mathrm{out}(C)$. As this configuration is not $[\,]$, this
+contradicts~$(*)$.
+\end{proof}
+
+The focus $\{[\,]\}$ sees the residuals of execution, while
+$\mathcal{F}_1$ sees only their augmentations, which a plain term does not
+change.
 
