@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Interactions.GroundWitness
+import TranscendentalSyntax.Execution.GroundSupport
 import TranscendentalSyntax.Execution.ResourceSize
 import TranscendentalSyntax.Execution.ResourceScannerExecution
 import TranscendentalSyntax.Execution.ResourceRepresentation
