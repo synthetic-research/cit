@@ -2785,7 +2785,14 @@ theorem goi_focus_iff [Fintype I] [Fintype J]
       have he := contextual_normal_adequacy a b P Q w v hn C c A
       unfold contextualScalar
       rw [he]
-      simp only [ENNReal.add_lt_top,hp,hq,and_true,pos_iff_ne_zero,add_eq_zero]
+      have hzero (x y : ℝ≥0∞) : x + y = 0 ↔ x = 0 ∧ y = 0 := by
+        constructor
+        · intro h
+          exact ⟨le_antisymm (h ▸ le_self_add) (zero_le _),
+            le_antisymm (h ▸ le_add_self) (zero_le _)⟩
+        · rintro ⟨rfl,rfl⟩
+          simp
+      simp only [ENNReal.add_lt_top,hp,hq,and_true,pos_iff_ne_zero,hzero]
       rw [hz]
 
 end Focus
