@@ -70,24 +70,24 @@ def exit (D : Nat) : Flow Sym :=
     record D 0 .done (.var 0) (.symbol .stop)⟩
 
 theorem measure_pad (f : Nat → Nat → Nat) (d n : Nat) (t : T) :
-    measure f d (padN n t) = measure f (d+n) t := by
+    ResourceClosure.measure f d (padN n t) = ResourceClosure.measure f (d+n) t := by
   induction n generalizing d with
   | zero => rfl
   | succ n ih =>
-    simp only [padN,measure,Nat.zero_add,ih]
+    simp only [padN,ResourceClosure.measure,Nat.zero_add,ih]
     rw [show d+1+n = d+(n+1) by omega]
 
 theorem measure_record (f : Nat → Nat → Nat) (d D i : Nat) (q : Phase) (F C : T) :
-    measure f d (record D i q F C) =
-      measure f (d+leftDepth D i) F + measure f (d+rightDepth D i) C := by
-  simp only [record,ballast,measure,measure_pad,Nat.zero_add,leftDepth,rightDepth]
+    ResourceClosure.measure f d (record D i q F C) =
+      ResourceClosure.measure f (d+leftDepth D i) F + ResourceClosure.measure f (d+rightDepth D i) C := by
+  simp only [record,ballast,ResourceClosure.measure,measure_pad,Nat.zero_add,leftDepth,rightDepth]
   rw [show d+1+1+1+(2*D+i) = d+(3+(2*D+i)) by omega,
       show d+1+1+1+(2*D-2*i) = d+(3+(2*D-2*i)) by omega]
 
 theorem left_profile (D i : Nat) (hi : i < D) (q q' : Phase) :
     Profile (splitSource D i q) (leftTarget D i q') := by
   intro f
-  simp only [splitSource,leftTarget,frameL,measure_record,Nat.zero_add,measure,measure_pad]
+  simp only [splitSource,leftTarget,frameL,measure_record,Nat.zero_add,ResourceClosure.measure,measure_pad]
   have hL : leftDepth D (i+1) = leftDepth D i + 1 := by simp [leftDepth]; omega
   have hR : rightDepth D (i+1)+1+1 = rightDepth D i := by simp [rightDepth]; omega
   have hY : rightDepth D (i+1)+1+1+(3*i+1) = leftDepth D i+1 := by
@@ -98,7 +98,7 @@ theorem left_profile (D i : Nat) (hi : i < D) (q q' : Phase) :
 theorem right_profile (D i : Nat) (hi : i < D) (q q' : Phase) :
     Profile (splitSource D i q) (rightTarget D i q') := by
   intro f
-  simp only [splitSource,rightTarget,frameR,measure_record,Nat.zero_add,measure,measure_pad]
+  simp only [splitSource,rightTarget,frameR,measure_record,Nat.zero_add,ResourceClosure.measure,measure_pad]
   have hL : leftDepth D (i+1) = leftDepth D i + 1 := by simp [leftDepth]; omega
   have hR : rightDepth D (i+1)+1+1 = rightDepth D i := by simp [rightDepth]; omega
   have hX : rightDepth D (i+1)+1+1+(3*i+1) = leftDepth D i+1 := by
@@ -110,20 +110,20 @@ theorem split_linear (D i : Nat) (q : Phase) : Linear (splitSource D i q) := by
   apply (linear_iff_count _).mpr
   intro x
   rw [countVar_measure x 0]
-  simp only [splitSource,measure_record,Nat.zero_add,measure]
+  simp only [splitSource,measure_record,Nat.zero_add,ResourceClosure.measure]
   by_cases h₀ : x = 0 <;> by_cases h₁ : x = 1 <;> by_cases h₂ : x = 2 <;>
     simp_all <;> omega
 
 theorem split_holes (D i : Nat) (q : Phase) : holes (splitSource D i q) = 3 := by
   rw [← measure_ones 0]
-  simp [splitSource,measure_record,measure]
+  simp [splitSource,measure_record,ResourceClosure.measure]
 
 theorem small_record_linear (D i : Nat) (q : Phase) :
     Linear (record D i q (.var 0) (.var 1)) := by
   apply (linear_iff_count _).mpr
   intro x
   rw [countVar_measure x 0]
-  simp only [measure_record,Nat.zero_add,measure]
+  simp only [measure_record,Nat.zero_add,ResourceClosure.measure]
   by_cases h₀ : x = 0 <;> by_cases h₁ : x = 1 <;> simp_all <;> omega
 
 theorem boundary_linear (D : Nat) (q : Phase) :
@@ -131,7 +131,7 @@ theorem boundary_linear (D : Nat) (q : Phase) :
   apply (linear_iff_count _).mpr
   intro x
   rw [countVar_measure x 0]
-  simp only [measure_record,Nat.zero_add,measure]
+  simp only [measure_record,Nat.zero_add,ResourceClosure.measure]
   split <;> omega
 
 theorem capped_of_profile {a b : T} (h : Profile a b) (ha : Linear a)
@@ -170,19 +170,19 @@ theorem leaf_capped (D : Nat) : cappedRule 3 (leaf D).left (leaf D).right := by
   · exact small_record_linear D D .enter
   · change holes (record D D .enter (.var 0) (.var 1)) ≤ 3
     rw [← measure_ones 0]
-    simp [measure_record,measure]
+    simp [measure_record,ResourceClosure.measure]
 
 theorem entry_capped (D : Nat) : cappedRule 3 (entry D).left (entry D).right := by
   apply capped_of_profile (fun _ => rfl) (boundary_linear D .enter)
   change holes (record D 0 .enter (.var 0) (.symbol .stop)) ≤ 3
   rw [← measure_ones 0]
-  simp [measure_record,measure]
+  simp [measure_record,ResourceClosure.measure]
 
 theorem exit_capped (D : Nat) : cappedRule 3 (exit D).left (exit D).right := by
   apply capped_of_profile (fun _ => rfl) (boundary_linear D .done)
   change holes (record D 0 .done (.var 0) (.symbol .stop)) ≤ 3
   rw [← measure_ones 0]
-  simp [measure_record,measure]
+  simp [measure_record,ResourceClosure.measure]
 
 /-- The finite source contains four navigation rules per level, one
 leaf rule and two boundary rules. -/
