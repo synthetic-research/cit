@@ -11,7 +11,8 @@ literal in each clause form a cartesian category, whose inclusion in
 $\Prog$ has no right adjoint. Once idempotents are split, the inclusion has
 one: a series packs the output literals of each clause into one literal,
 and an idempotent symmetrises them. The resulting linear exponential comonad
-lifts to the types, for every focus.
+lifts to the types, for every focus. Its comonoids are not cofree, but they
+are cofree relative to the comonoids that come from the cartesian category.
 
 \begin{definition}[Split idempotents]\label{def:karoubi}
 The \emph{Karoubi envelope} $\mathrm{Kar}(\mathbf{C})$ of a category
@@ -647,6 +648,235 @@ $\kappa_I(\mathrm{id}_I) = m_I$, which holds here (take $u =
 \mathrm{id}_I$ in Theorem~\ref{thm:exponential}(2)) and is all that the
 proof above uses. We proved the theorem directly rather than check their
 proof under this reading.
+
+\paragraph{Cofreeness.}
+The comonoids $(!A, \mathrm{weak}_A, \mathrm{dup}_A)$ are not cofree, but
+they are cofree relative to the comonoids of $\mathrm{Kar}(\mathcal{K})$.
+In a symmetric monoidal category, a \emph{morphism of comonoids} $g \colon
+(Q, \omega, \gamma) \to (Q', \omega', \gamma')$ is a morphism $g \colon Q
+\to Q'$ with
+$\omega' \circ g = \omega$ and $\gamma' \circ g = (g \otimes g) \circ
+\gamma$. A commutative comonoid $(Q, \omega, \gamma)$ with a morphism $c
+\colon Q \to A$ is \emph{cofree on $A$} when, for every commutative
+comonoid $(Q', \omega', \gamma')$ and every morphism $f \colon Q' \to A$,
+exactly one morphism of comonoids $g \colon (Q', \omega', \gamma') \to (Q,
+\omega, \gamma)$ has $c \circ g = f$. A symmetric monoidal closed category
+is a \emph{Lafont category} when every object has a cofree commutative
+comonoid, that is, when the forgetful functor from its commutative
+comonoids has a right adjoint \cite[\S7.2]{Mellies2009}. Given a full
+subcategory $\mathbf{M}$ of the commutative comonoids of such a category,
+which contains the unit comonoid and is closed under tensor products,
+Melli\`es calls the category a \emph{new-Lafont category} when the
+forgetful functor from $\mathbf{M}$ has a right adjoint
+\cite[pp.~144--145]{Mellies2009}.
+
+\begin{lemma}[Surviving clauses]\label{lem:surviving}
+Let $h \colon X \to R$ and $k \colon R \to Z$ be morphisms of $\Prog$.
+\begin{enumerate}
+\item If $E$ is a clause of $h$ without literals on $R$, then $(k \circ
+  h)(E) \ge h(E)$.
+\item For the morphism $0 \colon R \to Z$, $0 \circ h$ is the sum of the
+  $h(E) \, E$ over the clauses $E$ of $h$ without literals on $R$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{lem:at-one}(1), $k \circ h = (h + k)_R$ may be computed with
+the programme that has an index for each clause of $h$ and one for each
+clause of $k$, with their weights. A pair on $R$ joins a literal of $h$ to
+a literal of $k$ (Subsection~\ref{sec:prog}).
+
+(1) One instance of $E$, without links, is an accepted interaction: it is
+connected, its empty matching is solvable, and it is complete, since $E$
+has no literal on $R$. Its weight is $h(E)$, its residual is $E$, and its
+only automorphism is the identity. The other classes add terms in $[0,
+\infty]$.
+
+(2) The morphism $0$ has no clause, so no interaction of $h + 0$ has a
+link. An accepted interaction is then one instance of a clause of $h$,
+without literals on $R$ by completeness, and~(1) gives its term.
+\end{proof}
+
+So the empty series is not a zero morphism: it is $\mathrm{id}_I$
+(Theorem~\ref{thm:prog}), and composing with it keeps every clause without
+literals on the executed interface.
+
+\begin{proposition}[The exponential is not cofree]\label{prop:not-cofree}
+Let $\mathbf{C}$ be $\Prog$ or $\mathrm{Kar}(\Prog)$. Let $\sy y$ be a
+symbol with the sign $+$, $\sy y'$ and $\sy y''$ relabelled copies of it,
+and
+\begin{leftdisplay}
+&\mathrm{copy} := [\sy y^-(x),\ \sy y'^{\,+}(x),\ \sy y''^{\,+}(x)]
+  \colon \{\sy y\} \to \{\sy y'\} \otimes \{\sy y''\},\\
+&\mathrm{drop} := [\sy y^-(x)] \colon \{\sy y\} \to I.
+\end{leftdisplay}
+\begin{enumerate}
+\item $(\{\sy y\}, \mathrm{drop}, \mathrm{copy})$ is a commutative comonoid
+  of $\mathbf{C}$.
+\item Let $(Q, 0, \gamma)$ be a commutative comonoid of $\mathbf{C}$ whose
+  counit is $0$, let $c \colon Q \to A$ be a morphism, and let $f \colon
+  \{\sy y\} \to A$ be a morphism without the clause $[\sy y^-(x)]$. Then no
+  morphism of comonoids $g \colon (\{\sy y\}, \mathrm{drop}, \mathrm{copy})
+  \to (Q, 0, \gamma)$ has $c \circ g = f$. Every object $A$ has such a
+  morphism $f$, so no commutative comonoid of $\mathbf{C}$ whose counit is
+  $0$ is cofree.
+\item For no object $A$ of $\mathrm{Kar}(\Prog)$ is $(!A, \mathrm{weak}_A,
+  \mathrm{dup}_A)$, with $\mathrm{der}_A$, cofree on $A$. For a symbol $\sy
+  z$ with the sign $+$, the wire $[\sy y^-(x), \sy z^+(x)] \colon \{\sy y\}
+  \to \{\sy z\}$ is $\mathrm{der}_{\{\sy z\}} \circ g$ for no morphism of
+  comonoids $g$ into $!\{\sy z\}$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Composing with wires relabels (proof of Theorem~\ref{thm:prog}), so
+$\swap \circ \mathrm{copy}$ is $\mathrm{copy}$ with $\sy y'$ and $\sy y''$
+exchanged, which is $\mathrm{copy}$, since a configuration does not depend
+on the order of its items. The counit laws compose $\mathrm{copy}$ with a
+copy of $\mathrm{drop}$ on one of $\sy y'$ and $\sy y''$ and a wire on the
+other, and the two sides of coassociativity with a copy of $\mathrm{copy}$
+on one of them and a wire on the other. In each case $\mathrm{copy}$ is
+executed on $\{\sy y', \sy y''\}$ with two series of one clause each, of
+weight $1$, each clause with one literal on the executed symbols, which is
+negative; the literals of $\mathrm{copy}$ on them are positive. So every
+link joins an instance of $\mathrm{copy}$ to an instance of one of the
+other clauses, which has no other literal to link, and a connected
+complete interaction is one instance of $\mathrm{copy}$, with one instance
+of a clause linked to each of its literals on $\sy y'$ and $\sy y''$. Its
+equations equate the variables of these two instances with that of the
+instance of $\mathrm{copy}$, so it is solvable; its weight is $1$; and its
+only automorphism is the identity (Lemma~\ref{lem:free-action}). So each
+composite is one clause of weight $1$: the wire $[\sy y^-(x), \sy y'''^{\,+}(x)]$ to a copy of $\sy y$, for
+the counit laws; and, for both sides of coassociativity, a clause $[\sy
+y^-(x), \sy y_1^+(x), \sy y_2^+(x), \sy y_3^+(x)]$ on three copies $\sy
+y_1, \sy y_2, \sy y_3$ of $\sy y$, which the associativity isomorphism, a
+relabelling, carries from one side to the other. In $\mathrm{Kar}(\Prog)$
+the same holds, since $\Prog$ is a full subcategory closed under its
+structure (Lemma~\ref{lem:karoubi}).
+
+(2) Let $g$ be such a morphism of comonoids. Then $0 \circ g =
+\mathrm{drop}$, so by Lemma~\ref{lem:surviving}(2) the clauses of $g$
+without literals on $Q$ add up to $[\sy y^-(x)]$: it is a clause of $g$, of
+weight $1$, without literals on $Q$. By Lemma~\ref{lem:surviving}(1), $(c
+\circ g)([\sy y^-(x)]) \ge 1$, so $c \circ g \ne f$. For an object $A = (W,
+e)$, with $e = \mathrm{id}_W$ if $\mathbf{C} = \Prog$, the morphism $f :=
+e \circ 0 \colon \{\sy y\} \to A$ is a morphism of $\mathbf{C}$, since $e
+\circ e = e$, and it executes the clauses of $e$ alone, so it has no
+literal on $\sy y$. Hence the comonoid $(\{\sy y\}, \mathrm{drop},
+\mathrm{copy})$ and $f$ have no morphism of comonoids as cofreeness
+requires.
+
+(3) By Theorem~\ref{thm:exponential}(2), $\mathrm{weak}_A = 0$; apply~(2)
+with $c = \mathrm{der}_A$. The wire has one clause, which has a literal
+on $\sy z$.
+\end{proof}
+
+\begin{proposition}[Cofree relative to the cartesian comonoids]\label{prop:relative-cofree}
+For an object $(X, q)$ of $\mathrm{Kar}(\mathcal{K})$, let $\bar J(X, q) :=
+((X, q), 0, q_1 + q_2)$, where $q_1 + q_2$ is its diagonal in
+$\mathrm{Kar}(\mathcal{K})$ (Lemma~\ref{lem:cartesian}), and $q_i$ is $q$
+with its target relabelled to the $i$-th of two copies of $X$; and let
+$\bar J(g) := g$ for morphisms $g$.
+\begin{enumerate}
+\item $\bar J$ is a full and faithful functor from
+  $\mathrm{Kar}(\mathcal{K})$ to the commutative comonoids of
+  $\mathrm{Kar}(\Prog)$ and their morphisms: every morphism of comonoids
+  $\bar J(X, q) \to \bar J(X', q')$ has one output.
+\item The comonoids $\bar J(X, q)$ form a full subcategory $\mathbf{M}$ of
+  the commutative comonoids of $\mathrm{Kar}(\Prog)$, isomorphic to
+  $\mathrm{Kar}(\mathcal{K})$ by $\bar J$. It contains the unit comonoid
+  $((I, 0), 0, 0)$ and is closed under tensor products.
+\item The forgetful functor from $\mathbf{M}$ to $\mathrm{Kar}(\Prog)$ has
+  a right adjoint, which sends $A$ to $\bar J(NA) = (!A, \mathrm{weak}_A,
+  \mathrm{dup}_A)$, with the counit $\mathrm{der}$. So
+  $\mathrm{Kar}(\Prog)$ is a new-Lafont category for $\mathbf{M}$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) In the cartesian category $\mathrm{Kar}(\mathcal{K})$, every object is
+a commutative comonoid, with the morphism $0$ to the terminal object $(I,
+0)$ and the diagonal, and every morphism is a morphism of comonoids. The
+functor $J$ is strict symmetric monoidal (Lemma~\ref{lem:cartesian}), so
+it carries them to commutative comonoids of $\mathrm{Kar}(\Prog)$ and their
+morphisms. So $\bar J$ is a functor, and it is faithful. Let $F \colon \bar
+J(X, q) \to \bar J(X', q')$ be a morphism of comonoids: $q' \circ F = F =
+F \circ q$, $0 \circ F = 0$ and $(q'_1 + q'_2) \circ F = (F \otimes F)
+\circ (q_1 + q_2)$.
+
+\emph{Every clause of $F$ has a literal on $X'$}, by $0 \circ F = 0$ and
+Lemma~\ref{lem:surviving}(2).
+
+\emph{No clause of $(F \otimes F) \circ (q_1 + q_2)$ has literals on both
+copies of $X'$.} Here $F \otimes F = F_1 + F_2$, where $F_i$ is $F$ from the
+$i$-th copy of $X$ to the $i$-th copy of $X'$. The series $q_1 + F_1$ has no
+literal on the second copy of $X$, and $q_2 + F_2$ none on the first, so by
+Lemma~\ref{lem:at-one}(3) the composite is $F_1 \circ q_1 + F_2 \circ q_2$,
+the sum of two copies of $F \circ q = F$, with the target relabelled to the
+first and to the second copy of $X'$.
+
+\emph{In the computation of $q' \circ F$, every accepted interaction of
+positive weight has at most one instance of a clause of $q'$.} Compute
+$q' \circ F = (F + q')_{X'}$, with the target of $q'$ relabelled to a copy
+$X''$, and $(q'_1 + q'_2) \circ F = (F + q'_1 + q'_2)_{X'}$, with the
+programmes that have an index for each clause of each summand
+(Lemma~\ref{lem:at-one}(1)). Let
+$\Gamma$ be an accepted interaction of the first, of positive weight, and
+give each of its instances of clauses of $q'$ the label $1$ or $2$.
+Replacing each of them by an instance of the corresponding clause of
+$q'_1$ or of $q'_2$, as the label says, keeps the literals on $X'$, hence
+the links, the equations, connectedness, solvability, completeness and the
+weight; it
+relabels the literals on $X''$ of the residual to the copies of $X'$ that
+the labels name. Each clause of $q'$ has one literal on $X''$, since $q'$
+has one output. If $\Gamma$ had two instances of clauses of $q'$, labelling
+one $1$ and the other $2$ would give a class of positive weight whose
+residual has literals on both copies of $X'$: a clause of $(q'_1 + q'_2)
+\circ F$ with literals on both. By the law of comultiplication and the
+previous step, there is none.
+
+\emph{$F$ has one output.} Let $D$ be a clause of $q' \circ F$, which is
+$F$ with its target relabelled to $X''$. Some accepted interaction $\Gamma$
+of positive weight has the residual $D$. Pairs on $X'$ join literals of
+$F$ to literals of $q'$, so without an instance of a clause of $q'$,
+$\Gamma$ would have no link and would be one instance of a clause of $F$
+without literals on $X'$, which the first step excludes. So $\Gamma$ has
+exactly one instance of a clause of $q'$, and $D$ has exactly one literal
+on $X''$, that of this instance, since the clauses of $F$ have none. So $F
+\in \mathcal{K}(X, X')$, and $F$ is a morphism of
+$\mathrm{Kar}(\mathcal{K})$ with $\bar J(F) = F$.
+
+(2) By~(1), $\bar J$ is full, faithful and injective on objects, so its
+image $\mathbf{M}$ is a full subcategory and $\bar J$ is an isomorphism onto
+it. As $\mathrm{id}_{(I, 0)} = 0$ and $(I, 0) \otimes (I, 0) = (I, 0)$,
+the unit comonoid is $((I, 0), 0, 0) = \bar J(I, 0)$. In a cartesian
+category, the comonoid of a product $X \times X'$ is the tensor product of
+those of $X$ and $X'$: its morphism to the terminal object is $t_X \times
+t_{X'}$, and its diagonal is $\Delta_X \times \Delta_{X'}$ followed by the
+symmetry that exchanges the middle factors. As $J$ is strict symmetric
+monoidal and $(X \otimes X', q + q')$ is the product of $(X, q)$ and $(X',
+q')$ in $\mathrm{Kar}(\mathcal{K})$ (Lemma~\ref{lem:cartesian}), $\bar J(X,
+q) \otimes \bar J(X', q') = \bar J(X \otimes X', q + q')$.
+
+(3) By Theorem~\ref{thm:exponential}(2), $\bar J(NA) = (!A,
+\mathrm{weak}_A, \mathrm{dup}_A)$. Let $f \colon J(X, q) \to A$ be a
+morphism. By~(1), the morphisms of comonoids $\bar J(X, q) \to \bar J(NA)$
+are the morphisms $(X, q) \to NA$ of $\mathrm{Kar}(\mathcal{K})$, and by
+Theorem~\ref{thm:exponential}(1) exactly one of them, $h$, has
+$\mathrm{der}_A \circ h = f$. This is the universal property of a right
+adjoint with the counit $\mathrm{der}$. And $\mathrm{Kar}(\Prog)$ is
+symmetric monoidal closed, since it is compact closed
+(Lemma~\ref{lem:karoubi}).
+\end{proof}
+
+The comonoids of $\mathbf{M}$ have the counit $0$, and by
+Proposition~\ref{prop:not-cofree} no comonoid with this counit is cofree.
+Whether $\mathrm{Kar}(\Prog)$ is a Lafont category, that is, whether its
+objects have cofree commutative comonoids, is open; the counit of such a
+comonoid would not be $0$.
 
 \begin{remark}[Symmetrisers]\label{rem:symmetrisers}
 On the codes of shape $n$, $p_Y$ averages over the permutations of the

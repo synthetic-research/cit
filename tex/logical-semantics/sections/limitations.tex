@@ -149,9 +149,9 @@ them, and structural maximality those that have a partner.
   of Propositions~\ref{prop:tight-proofs} and~\ref{prop:other-foci} and
   Corollary~\ref{cor:intervals}, while slack types do for every focus that
   contains $[\,]$ (Theorem~\ref{thm:slack-proofs}). Is there a focus for
-  which types characterise the proofs of multiplicative linear logic? The
-  scalars whose augmentation is a power of $2$ form a focus that these
-  results do not rule out (Remark~\ref{rem:slack}).
+  which types characterise the proofs of unit-free multiplicative linear
+  logic? The scalars whose augmentation is a power of $2$ form a focus
+  that these results do not rule out (Remark~\ref{rem:slack}).
 \item \emph{Finite tests for types.} When are the points $U$ of a type
   $(R, U, X)$ the set $T^\circ$ for a finite set $T$ of tests? This asks
   for $T^\circ \subseteq U$, that passing the tests suffices, and for $T
@@ -163,10 +163,16 @@ them, and structural maximality those that have a partner.
 \item \emph{Exponentials.} Does $\Prog$ itself have a linear exponential
   comonad? None has $!I \iso I$, and the comonad of
   Theorem~\ref{thm:exponential} does not restrict to $\Prog$
-  (Proposition~\ref{prop:unit-exponential}). Does some construction of
+  (Proposition~\ref{prop:unit-exponential}). Is $\mathrm{Kar}(\Prog)$ a
+  Lafont category, that is, do its objects have cofree commutative
+  comonoids? Their counits would not be $0$
+  (Proposition~\ref{prop:not-cofree}), so they would differ from the
+  comonoids of Theorem~\ref{thm:exponential}, which are cofree relative to
+  the comonoids of $\mathrm{Kar}(\mathcal{K})$
+  (Proposition~\ref{prop:relative-cofree}). Does some construction of
   types with an exponential characterise the proofs of multiplicative
-  exponential linear logic, as slack types do those of multiplicative
-  linear logic? Girard's exponential by addresses
+  exponential linear logic, as slack types do those of unit-free
+  multiplicative linear logic? Girard's exponential by addresses
   \cite[\S1.1]{Girard2016TS2} is another approach to the exponential, which
   we have not studied.
 \item \emph{The additives.} Which construction gives the additive
