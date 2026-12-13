@@ -91,8 +91,8 @@ def guard (D : Nat) (port : Sym) (t : T) : Option Guard :=
     some (port,q,i,contextKey q (unpad (2*D-2*i) C))
   | _ => none
 
-theorem guard_record (D i : Nat) (p : Sym) (q : Phase) (F C : T) :
-    guard D port (record D i q F C) = some (p,q,i,contextKey q C) := by
+theorem guard_record (D i : Nat) (port : Sym) (q : Phase) (F C : T) :
+    guard D port (record D i q F C) = some (port,q,i,contextKey q C) := by
   simp only [guard,record,unpad_pad]
 
 theorem rule_step_guard (D : Nat) (r : Rule) (x y : T)
