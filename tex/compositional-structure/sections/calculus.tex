@@ -869,8 +869,9 @@ $|O|^2$ matchings, and decides which literals are most general, and which
 of these are variants of each other (Lemma~\ref{lem:generalisations}(1)).
 \end{proof}
 
-Without enough fresh symbols, Theorem~\ref{thm:most-general}(2) and~(3) can
-fail, even for finite sets over a finite set of symbols
+Without enough fresh symbols, Theorem~\ref{thm:most-general}(2) can fail,
+and so can~(3) without its restriction to sets with enough fresh symbols,
+even for finite sets over a finite set of symbols
 (Example~\ref{ex:fresh-needed}). For all sets
 of items and every set of symbols, the classes are described by ground
 instances. For a set of items $O$, a symbol $f$ and a sign $s$, let
@@ -1036,20 +1037,29 @@ Let $\sy a$ be a symbol and $A$ a set of symbols that contains it.
   $\Gr(O_{\sy a^+})$ and $\Gr(x)$ are the set of all ground terms, and the
   other sets of Theorem~\ref{thm:ground-instances}(3) are empty on both
   sides. A ground literal is an instance only of itself, so $\Max_A(O)$ is
-  $O$, an infinite set that contains no variant of $\sy a^+(x)$: the
-  conclusions of Theorem~\ref{thm:most-general}(2) and~(3) fail. In fact the
-  class of $O$ has no least set up to variants: a set whose literals on $A$
-  are variants both of literals of $O$ and of $\sy a^+(x)$ has no literal on
-  $A$, and is not equivalent to $O$. What is missing is fresh symbols: every
-  symbol $c$ occurs in the argument of the literal $\sy a^+(c)$ of $O$.
+  $O$, an infinite set that contains no variant of $\sy a^+(x)$. So
+  Theorem~\ref{thm:most-general}(2) fails for $O$ and $\{ \sy a^+(x) \}$,
+  which do not have enough fresh symbols: every symbol $c$ occurs in the
+  argument of the literal $\sy a^+(c)$ of $O$, and $\sy a^+(x)$ has a
+  variable. And~(3) fails without its restriction to sets with enough fresh
+  symbols: the class of $O$ has no least set up to variants, since a set
+  whose literals on $A$ are variants both of literals of $O$ and of
+  $\sy a^+(x)$ has no literal on $A$, and is not equivalent to $O$. With the
+  restriction, (3) holds for $O$, which has enough fresh symbols since its
+  literals are ground: a set $O'$ such that $O$ and $O'$ have enough fresh
+  symbols has only ground literals on $A$, so if it is equivalent to $O$ on
+  $A$, it has the same literals on $A$ as $O$, by
+  Theorem~\ref{thm:ground-instances}(3).
 \item Let the set of symbols be $\{\nil, \sy a\}$. Then the finite sets
   $\{ \sy a^+(x) \}$ and
   $O' := \{ \sy a^+(\nil), \sy a^+(\sy a), \sy a^+((y, z)) \}$ are
   equivalent on $A$: every ground term is $\nil$, $\sy a$ or a pair, so
   $\Gr(O'_{\sy a^+})$ is the set of all ground terms. No two of $\nil$,
   $\sy a$ and $(y, z)$ have a common instance, so $\Max_A(O')$ is $O'$,
-  which contains no variant of $\sy a^+(x)$. Here both symbols occur in
-  arguments of $O'$.
+  which contains no variant of $\sy a^+(x)$. So
+  Theorem~\ref{thm:most-general}(2) fails for these two sets, and~(3),
+  without its restriction, fails for $\{ \sy a^+(x) \}$. Here both symbols
+  occur in arguments of $O'$.
 \end{enumerate}
 In both cases the two sets have the hull $\{ \sy a^+(t) : t \text{ a term}
 \}$ on $A$, and the basis $\{ \sy a^+(x) \}$.
