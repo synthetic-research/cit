@@ -247,6 +247,18 @@ Around these results:
   in~\PaperIII\ (Corollary~\ref{cor:has-class-undecidable}), and NP-hard
   already for the programmes of two clauses built from graphs, on which it
   is decidable (Corollary~\ref{cor:has-class}).
+\item \emph{Grounding and counts} (Sections~\ref{sec:grounding}
+  and~\ref{sec:cycle-index}). For programmes with trivial groups and
+  nonnegative weights, executing the ground instances of the clauses agrees
+  with grounding the execution exactly on the classes whose residual
+  determines the ground solutions of their equations, and on those of
+  weight $0$ (Theorem~\ref{thm:grounding} and
+  Corollary~\ref{cor:grounding-counts}). The classes of an execution, with
+  their groups and how these act, are computed by the operator form read on
+  the cycle index $Z$, with the plethystic exponential and logarithm and an
+  expectation $\Et$ twisted by the symmetries:
+  $Z(X_B) = \Log \Et_{B,\ob(X)}[\Exp Z(X)]$
+  (Theorem~\ref{thm:cycle-index}).
 \item \emph{Gaussian integration and the geometry of interaction}
   (Section~\ref{sec:goi}). Without variables, the expectation is a formal
   Gaussian expectation and the correspondence is Wick's theorem. For
@@ -286,7 +298,10 @@ order two, joins pairs of legs in all ways, and the logarithm discards the
 disconnected graphs \cite[(8.11), Prop.~8.12 and
 Thm~8.13]{GetzlerKapranov1998}. Their exponential and logarithm are
 plethystic, and there is neither unification nor a projection; here the
-input from unification is staged unification (Fact~\ref{fact:staged}).
+input from unification is staged unification (Fact~\ref{fact:staged}). At
+the level of counts the formula has their shape exactly, with their
+plethystic exponential and logarithm and an expectation twisted by the
+symmetries (Section~\ref{sec:cycle-index}).
 Their sums run over stable graphs, in which a vertex of genus zero has at
 least three legs, and stability makes each sum finite \cite[(2.8) and
 Lemma~2.16]{GetzlerKapranov1998}. A clause, read as a vertex of genus zero,
@@ -363,8 +378,9 @@ This paper is self-contained. It cites \PaperI\ for the representation of
 execution as a polynomial functor, for the staging theorem, which states
 staging as an equivalence of groupoids, with an exact condition for a fixed
 set of obligations, and which Section~\ref{sec:two-routes} compares with the
-algebraic form, for the groupoid form of staging with multiplicities, and
-for what is known about staging on sets and on counts. \PaperIII\ studies the
+algebraic form, for the groupoid form of staging with multiplicities, for
+the theorem that counts compose through characters, and for what is known
+about staging on sets and on counts. \PaperIII\ studies the
 logical semantics of the same execution: the tests of orthogonality, the
 category of programmes at $z = 1$, and its types. We cite it for the
 encoding of Turing machines that makes the existence of a class undecidable,
@@ -372,7 +388,8 @@ and for the growth of the total weight of the classes.
 
 Every theorem, proposition, lemma and corollary is proved in the paper,
 except the hardness in Corollary~\ref{cor:has-class-undecidable}, which
-\PaperIII\ proves. The
+\PaperIII\ proves, and Theorem~\ref{thm:counts-compose}, which restates a
+theorem of~\PaperI. The
 closure case on the unlabelled algebra is also proved in Lean, in the
 library \cite{TSRepo}, in the following forms: Facts~\ref{fact:tidy}
 and~\ref{fact:staged}; Lemmas~\ref{lem:stages} and~\ref{lem:separate};
@@ -387,8 +404,9 @@ and~\ref{lem:orbits} in a form indexed by sequences of indices,
 Lemma~\ref{lem:components}(1), Corollary~\ref{cor:closure-staging}, and
 parts of Corollaries~\ref{cor:at-one} and~\ref{cor:staging-sets}. The
 labelled algebra, programmes with groups and obligations, the exact
-conditions, the multiplicities, the flow, Sections~\ref{sec:complexity}
-and~\ref{sec:grounding}, and Section~\ref{sec:goi} are proved by hand. A
+conditions, the multiplicities, the flow, Sections~\ref{sec:complexity},
+\ref{sec:grounding} and~\ref{sec:cycle-index}, and Section~\ref{sec:goi}
+are proved by hand. A
 reference implementation in Python computes both sides of the main
 identities on examples and on random programmes
 (Appendix~\ref{app:checks}).
@@ -400,7 +418,9 @@ studies the contraction operator and fusion, and
 Section~\ref{sec:execution} defines the expectation, execution and the
 flow. Section~\ref{sec:correspondence} proves the correspondence with the
 interactions of programmes, reads it in terms of groupoids, shows that
-computing one coefficient is hard, and compares execution with grounding.
+computing one coefficient is hard, compares execution with grounding, and
+computes the classes with their groups by the cycle-index form of
+execution.
 Section~\ref{sec:composition} determines the exact conditions of the laws,
 shows that staging adds multiplicities, passes the laws to programmes as
 weighted staging, and shows that the weights are forced. Section~\ref{sec:goi} treats the ground case, the geometry of
