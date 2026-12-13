@@ -43,7 +43,7 @@ theorem matching_word_exists (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTer
     {δ : Interaction (Option ι)}
     (ha : δ.Accepted (ResourceInteraction.programme (reverseFamily a b P s t))
       (probeSelection a b) .closed) :
-    ∃ (n : Nat) (hn : 0<n) (f : Fin n → Matching P s t),
+    ∃ (n : Nat) (_hn : 0<n) (f : Fin n → Matching P s t),
       δ.instances.length=2*n ∧ Isomorphic (cycle (word (fun j => (f j).val))) δ := by
   obtain ⟨w,hw,hlen,he,hAlt,hm⟩ := reverse_cycle_sound hne hs ht ha
   obtain ⟨n,f,k,hn,hn',_,hr⟩ := forward_normalization w hw hAlt
