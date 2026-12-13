@@ -1206,6 +1206,7 @@ noncomputable def retainedFlowWeight (P : I → GroundProbe.Pair Symbol)
   classical
   exact if FlowMasked P w i then 0 else w i
 
+omit [Fintype I] in
 theorem retainedFlowWeight_le (P : I → GroundProbe.Pair Symbol)
     (w : I → ℝ≥0∞) (i : I) : retainedFlowWeight P w i ≤ w i := by
   classical
@@ -1292,7 +1293,7 @@ identity below separates that orbit-counting obligation from the
 product of sums of possible colours at each instance.
 -/
 
-theorem coloured_fibre_sum {N : Type*} [Fintype N]
+theorem coloured_fibre_sum {N : Type*} [Fintype N] [DecidableEq N]
     {F : N → Type*} [∀ n, Fintype (F n)]
     {Y : Type*} [DecidableEq Y]
     (c : ((n : N) → F n) → Y) (W : Y → ℝ≥0∞)
