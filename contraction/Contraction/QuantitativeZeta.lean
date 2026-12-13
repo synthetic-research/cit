@@ -2560,16 +2560,21 @@ theorem contextualScalar_reverse_probe
     cases x with
     | none => exact ⟨Sum.inr PUnit.unit,rfl⟩
     | some i => exact ⟨Sum.inl i,rfl⟩
-  unfold contextualScalar
-  apply scalar_weightedExecution_zero_extension e
-    (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2)
-      (fun _ : PUnit.{u+1} => GroundProbe.flowClause b a t s))
-    (QuantitativeCycle.ProbeProgramme a b P s t) _
-  · intro x
+  let F : I ⊕ PUnit.{u+1} → Clause Symbol :=
+    Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2)
+      (fun _ => GroundProbe.flowClause b a t s)
+  let G := QuantitativeCycle.ProbeProgramme a b P s t
+  let W : Option I → ℝ≥0∞ := fun i => i.elim q w
+  have he : ∀ x, G (e x) = F x := by intro x; cases x <;> rfl
+  have hw : W ∘ e = Sum.elim w (fun _ : PUnit.{u+1} => q) := by
+    funext x
     cases x <;> rfl
-  · exact hi
-  · intro x hx
-    exact False.elim (hx (hs x))
+  have hz : ∀ x ∉ Set.range e, W x = 0 :=
+    fun x hx => False.elim (hx (hs x))
+  have h := scalar_weightedExecution_zero_extension e F G
+    (TranscendentalSyntax.QuantitativeCycle.probeSelection a b) he hi W hz
+  rw [hw] at h
+  exact h
 
 /-- Finiteness of an actual reverse-probe test with finite scalar
 offset depends only on the matching coefficient sum. -/
