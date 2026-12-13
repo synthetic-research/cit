@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Execution.ResourcePathReading
+import TranscendentalSyntax.Terms.ResourcePathClosure
 import TranscendentalSyntax.Execution.Execution
 import TranscendentalSyntax.Interactions.Slots
 
