@@ -1430,6 +1430,49 @@ theorem colour_orbit_iff (f h : Colouring e Γ) :
   exact ⟨fun ⟨g,hg⟩ => ⟨colourIso e Γ f h g hg⟩,
     fun ⟨g⟩ => ⟨coarseIso e Γ f h g,coarseIso_smul e Γ f h g⟩⟩
 
+
+/-- Colour-preserving coarse automorphisms are exactly the refined
+automorphisms. Both maps keep the same finite vertex permutation. -/
+def colourStabilizerEquiv (f : Colouring e Γ) :
+    MulAction.stabilizer (InstanceIso Γ Γ) f ≃
+      InstanceIso (colourInteraction e Γ f) (colourInteraction e Γ f) where
+  toFun g := colourIso e Γ f f g.val (MulAction.mem_stabilizer_iff.mp g.property)
+  invFun g := ⟨coarseIso e Γ f f g,
+    MulAction.mem_stabilizer_iff.mpr (coarseIso_smul e Γ f f g)⟩
+  left_inv g := by
+    apply Subtype.ext
+    apply InstanceIso.ext
+    apply Equiv.ext
+    intro n
+    change (colourPos e Γ f).symm
+      (colourPos e Γ f (g.val.toEquiv
+        ((colourPos e Γ f).symm (colourPos e Γ f n)))) = g.val.toEquiv n
+    rw [Equiv.symm_apply_apply,Equiv.symm_apply_apply]
+  right_inv g := by
+    apply InstanceIso.ext
+    apply Equiv.ext
+    intro n
+    change colourPos e Γ f
+      ((colourPos e Γ f).symm (g.toEquiv
+        (colourPos e Γ f ((colourPos e Γ f).symm n)))) = g.toEquiv n
+    rw [Equiv.apply_symm_apply,Equiv.apply_symm_apply]
+
+theorem colour_card_stabilizer (f : Colouring e Γ) :
+    Nat.card (MulAction.stabilizer (InstanceIso Γ Γ) f) =
+      InstanceIso.autCard (colourInteraction e Γ f) :=
+  Nat.card_congr (colourStabilizerEquiv e Γ f)
+
+/-- Finite colour orbit size compensates exactly for the change
+of automorphism order. This uses the actual core interactions, not
+an abstract replacement for their automorphism groups. -/
+theorem colour_orbit_card (f : Colouring e Γ) :
+    (MulAction.orbit (InstanceIso Γ Γ) f).ncard *
+      InstanceIso.autCard (colourInteraction e Γ f) =
+      InstanceIso.autCard Γ := by
+  rw [← colour_card_stabilizer e Γ f,← MulAction.index_stabilizer,
+    mul_comm,Subgroup.card_mul_index]
+  rfl
+
 end Colourings
 
 end QuantitativeZeta
