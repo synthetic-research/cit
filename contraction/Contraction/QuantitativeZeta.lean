@@ -3312,6 +3312,55 @@ theorem normalRank_attained
   rw [hinv _ _ (normalSource_variant P w s)]
   exact Finset.le_sup (f := measure) s.property
 
+
+/-- At unit saturation, measure the nonzero normal support of the
+inflated family. This removes every strict positive subsumer's
+instances, regardless of their original finite coefficients. -/
+noncomputable def supportRank (measure : Term Symbol → Nat) (P : I → Term Symbol)
+    (w : I → ℝ≥0∞) : Nat :=
+  normalRank measure P (supportInflate ∘ w)
+
+theorem supportRank_minimal
+    (fresh : FreshSupply Symbol) (measure : Term Symbol → Nat)
+    (hinv : ∀ s t, Variant s t → measure s = measure t)
+    (P : I → Term Symbol) (Q : J → Term Symbol) (w : I → ℝ≥0∞) (v : J → ℝ≥0∞)
+    (h : ∀ s, GroundTerm s → (indexedZeta P w s = 0 ↔ indexedZeta Q v s = 0)) :
+    supportRank measure P w ≤ presentationRank measure Q := by
+  unfold supportRank
+  apply normalRank_minimal measure hinv P Q (supportInflate ∘ w) (supportInflate ∘ v)
+  apply (indexed_normal_iff fresh _ _ _ _).mp
+  intro s hs
+  rw [indexedZeta_inflate,indexedZeta_inflate]
+  by_cases hz : indexedZeta P w s = 0
+  · have hz' := (h s hs).mp hz
+    simp [supportInflate,hz,hz']
+  · have hz' : indexedZeta Q v s ≠ 0 := fun he => hz ((h s hs).mpr he)
+    simp [supportInflate,hz,hz']
+
+/-- The saturated rank is attained by a subfamily of original
+patterns, with extended nonnegative coefficients. -/
+theorem supportRank_attained
+    (fresh : FreshSupply Symbol) (measure : Term Symbol → Nat)
+    (hinv : ∀ s t, Variant s t → measure s = measure t)
+    (P : I → Term Symbol) (w : I → ℝ≥0∞) :
+    let a := supportInflate ∘ w
+    let Q := fun s : ↥(normalSupport P a) => P (normalSource P a s)
+    let v := fun s : ↥(normalSupport P a) => indexedNormal P a s.val
+    (∀ s, GroundTerm s → (indexedZeta P w s = 0 ↔ indexedZeta Q v s = 0)) ∧
+      presentationRank measure Q = supportRank measure P w := by
+  classical
+  let a := supportInflate ∘ w
+  let Q := fun s : ↥(normalSupport P a) => P (normalSource P a s)
+  let v := fun s : ↥(normalSupport P a) => indexedNormal P a s.val
+  obtain ⟨_,hr⟩ := normalRank_attained fresh measure hinv P a
+  change (∀ s, GroundTerm s → (indexedZeta P w s = 0 ↔ indexedZeta Q v s = 0)) ∧
+    presentationRank measure Q = normalRank measure P a
+  refine ⟨?_,hr⟩
+  intro s _
+  have he : indexedZeta Q v s = indexedZeta P a s := indexedZeta_normalSupport P a s
+  rw [he,show indexedZeta P a s = supportInflate (indexedZeta P w s) from
+    indexedZeta_inflate P w s,supportInflate_zero_iff]
+
 end IntrinsicRank
 
 end QuantitativeZeta
