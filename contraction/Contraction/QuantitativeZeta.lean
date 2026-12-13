@@ -692,5 +692,72 @@ theorem indexed_normal_iff (fresh : FreshSupply Symbol)
 
 end IndexedNormal
 
+
+/-! ## Actual extended-real probe classification with finite offsets -/
+
+section OffsetNormal
+universe u
+variable {I J K L : Type u} [Fintype I] [Fintype J]
+
+/-- Finiteness of the genuine weighted execution coefficient against
+a rational reverse ground probe, including a family of source scalars. -/
+def OffsetProbeFinite [DecidableEq Symbol] {I K : Type u}
+    (a b : Symbol) (P : I → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (c : K → ℝ≥0∞)
+    (s t : Term Symbol) (q : ℚ) : Prop :=
+  weightedExecution
+    (EnrichedObject.embed (Sum.elim (QuantitativeCycle.ProbeProgramme a b P s t)
+      (QuantitativeCycle.EmptyProgramme K Symbol)))
+    (Sum.elim (fun i => i.elim (ENNReal.ofReal (q : ℝ)) w) c)
+    (fun z => TranscendentalSyntax.QuantitativeCycle.probeSelection a b z ∨ False) [] < ∞
+
+/-- With finite total source scalars and arbitrary finite indexed
+extended-real forward weights, all rational reverse ground probes
+agree on finiteness iff the weighted symbolic normal forms agree.
+This is a restricted test characterization, not yet adequacy for
+all dual-interface contexts. -/
+theorem offset_probe_normal_iff [DecidableEq Symbol]
+    (fresh : FreshSupply Symbol) {a b : Symbol} (hne : a ≠ b)
+    (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)
+    (w : I → ℝ≥0∞) (v : J → ℝ≥0∞)
+    (c : K → ℝ≥0∞) (d : L → ℝ≥0∞)
+    (hc : (∑' k, c k) < ∞) (hd : (∑' l, d l) < ∞) :
+    (∀ s t, GroundTerm s → GroundTerm t → ∀ q : ℚ, 0 < q →
+      (OffsetProbeFinite a b P w c s t q ↔ OffsetProbeFinite a b Q v d s t q)) ↔
+    (∀ p, indexedNormal (fun i => pack (P i)) w p =
+      indexedNormal (fun j => pack (Q j)) v p) := by
+  classical
+  rw [← indexed_normal_iff fresh]
+  constructor
+  · intro h x hx
+    cases x with
+    | var n =>
+      rw [indexedZeta_nonpair P w _ (by intro s t h; cases h),
+        indexedZeta_nonpair Q v _ (by intro s t h; cases h)]
+    | symbol z =>
+      rw [indexedZeta_nonpair P w _ (by intro s t h; cases h),
+        indexedZeta_nonpair Q v _ (by intro s t h; cases h)]
+    | pair s t =>
+      have hg := (pack_ground s t).mp hx
+      let : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching P s t) :=
+        Fintype.ofFinite _
+      let : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching Q s t) :=
+        Fintype.ofFinite _
+      rw [indexedZeta_pair P w s t,indexedZeta_pair Q v s t]
+      exact QuantitativeCycle.weightedExecution_offset_tomography
+        hne hg.1 hg.2 w v c d hc hd (h s t hg.1 hg.2)
+  · intro h s t hs ht q _
+    let : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching P s t) :=
+      Fintype.ofFinite _
+    let : Fintype (TranscendentalSyntax.QuantitativeCycle.Matching Q s t) :=
+      Fintype.ofFinite _
+    have he := h (.pair s t) ((pack_ground s t).mpr ⟨hs,ht⟩)
+    rw [indexedZeta_pair P w s t,indexedZeta_pair Q v s t] at he
+    unfold OffsetProbeFinite
+    rw [QuantitativeCycle.weightedExecution_probe_offset_finite_iff hne hs ht w _ c hc,
+      QuantitativeCycle.weightedExecution_probe_offset_finite_iff hne hs ht v _ d hd,he]
+
+end OffsetNormal
+
 end QuantitativeZeta
 end Contraction
