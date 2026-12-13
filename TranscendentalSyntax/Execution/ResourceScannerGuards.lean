@@ -25,9 +25,9 @@ def Rule.flow (D : Nat) : Rule → Flow Sym
   | .ul i => upL D i
   | .dr i => downR D i
   | .ur i => upR D i
-  | .leaf => leaf D
-  | .entry => entry D
-  | .exit => exit D
+  | .leaf => ResourceScanner.leaf D
+  | .entry => ResourceScanner.entry D
+  | .exit => ResourceScanner.exit D
 
 def Rule.valid (D : Nat) : Rule → Prop
   | .dl i | .ul i | .dr i | .ur i => i < D
@@ -64,7 +64,7 @@ theorem source_rule (D : Nat) (f : Flow Sym) (hf : f ∈ source D) :
 
 theorem Rule.key_injective (D : Nat) (r s : Rule)
     (hr : r.valid D) (hs : s.valid D) (he : r.key D = s.key D) : r = s := by
-  cases r <;> cases s <;> simp_all [Rule.key,Rule.valid] <;> omega
+  cases r <;> cases s <;> simp_all [Rule.key,Rule.valid]
 
 def unpad : Nat → T → T
   | 0,t => t
@@ -85,14 +85,14 @@ def contextKey : Phase → T → Option Sym
   | .done,t => contextHead t
   | _,_ => none
 
-def guard (D : Nat) (p : Sym) (t : T) : Option Guard :=
+def guard (D : Nat) (port : Sym) (t : T) : Option Guard :=
   match t with
   | .pair (.symbol (.tag q i)) (.pair _ (.pair _ C)) =>
-    some (p,q,i,contextKey q (unpad (2*D-2*i) C))
+    some (port,q,i,contextKey q (unpad (2*D-2*i) C))
   | _ => none
 
 theorem guard_record (D i : Nat) (p : Sym) (q : Phase) (F C : T) :
-    guard D p (record D i q F C) = some (p,q,i,contextKey q C) := by
+    guard D port (record D i q F C) = some (p,q,i,contextKey q C) := by
   simp only [guard,record,unpad_pad]
 
 theorem rule_step_guard (D : Nat) (r : Rule) (x y : T)
