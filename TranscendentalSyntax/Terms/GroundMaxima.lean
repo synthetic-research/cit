@@ -63,7 +63,12 @@ noncomputable def maxima (L : List (Term Symbol)) : List (Term Symbol) := by
 theorem mem_maxima (L : List (Term Symbol)) (s : Term Symbol) :
     s ∈ maxima L ↔ Maximal L s := by
   classical
-  simp [maxima,Maximal]
+  constructor
+  · intro h
+    have he := (List.mem_filter.mp h).2
+    exact of_decide_eq_true he
+  · intro h
+    exact List.mem_filter.mpr ⟨h.1,decide_eq_true h⟩
 
 theorem maxima_equivalent (L : List (Term Symbol)) : Equivalent L (maxima L) := by
   intro x
