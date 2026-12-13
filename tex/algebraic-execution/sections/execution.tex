@@ -38,9 +38,14 @@ behind the configurations: on configurations themselves, the logarithm does
 not select connected ones (Remark~\ref{rem:flattening}). Execution keeps the
 obligations, and $S_B = \log \E_{B,O}[e^S]$ is a definition, not a law: the
 laws of composition are the subject of Section~\ref{sec:composition}. Under
-closure and without variables, the formula is the effective interaction of
-perturbative quantum field theory with $\hbar = 1$, followed by evaluation at
-zero \cite[Def.~6.6.1]{Costello2007} (Section~\ref{sec:goi}).
+closure and without variables, the formula has the form of Costello's
+$\Gamma(\Phi, S) = \hbar \log(\exp(\hbar\partial_\Phi) \exp(S/\hbar))$ at
+$\hbar = 1$, followed by evaluation at zero \cite[Def.~6.6.1]{Costello2007}:
+the renormalisation group flow of perturbative quantum field theory, which
+takes an effective action at one scale to the effective action at another
+\cite[\S1.3]{Costello2007} (Sections~\ref{sec:goi} and~\ref{sec:related}).
+Costello assumes $S$ at least cubic modulo $\hbar$; here the grading by $z$
+does that work, by the next proposition.
 
 \begin{proposition}[Expectation of a configuration]\label{prop:expectation}
 The expectation $\E_{B,R}$ is linear over $\field[\![z]\!]$, keeps the
@@ -219,8 +224,7 @@ the Hopf--Cole transform \cite{Hopf1950,Cole1951} of the heat equation
 $\partial_\tau U = \D_B U$, with $U = e^\Flow$, and half the fusion bracket,
 $\frac12 \fus{F}{G}_B$, is the \emph{carr\'e du champ} of $\D_B$
 \cite{BakryGentilLedoux2014}. With a Gaussian Laplacian in place of $\D_B$,
-it is Polchinski's equation for an effective interaction
-\cite{Polchinski1984}, \cite[Prop.~3.4]{BauerschmidtBodineauDagallier2024},
+it is Polchinski's equation \cite{Polchinski1984}, \cite[Prop.~3.4]{BauerschmidtBodineauDagallier2024},
 whose expansion in connected graphs Brydges and Kennedy studied
 \cite{BrydgesKennedy1987}. We use only the algebraic identity.
 

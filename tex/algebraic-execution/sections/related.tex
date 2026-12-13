@@ -39,7 +39,7 @@ logic programs, which compose the meanings of the parts of a programme
 \cite{BossiGabbrielliLeviMeo1994}, address a question related to staging.
 
 \paragraph{Rewriting and rule algebras.}
-Behr, Danos and Garnier represent graph rewriting rules as operators on the
+Behr and coauthors represent graph rewriting rules as operators on the
 vector space spanned by isomorphism classes of graphs, with commutation
 relations that generalise those of the Heisenberg--Weyl algebra, normal
 ordering and exponential generating functions
@@ -60,20 +60,28 @@ zero, which is Wick's theorem \cite{Wick1950}, in the form given by
 Bauerschmidt, Brydges and Slade
 \cite[Prop.~2.1.6]{BauerschmidtBrydgesSlade2019}; its logarithm keeps the
 connected graphs, with the weights $1/\lvert\Aut\Gamma\rvert$
-\cite[Prop.~2.20]{Polyak2005}. Costello defines the effective interaction
+\cite[Prop.~2.20]{Polyak2005}. Costello defines
 \[
-  \hbar \log\bigl(\exp(\hbar\partial_\Phi) \exp(S/\hbar)\bigr)
+  \Gamma(\Phi, S) := \hbar \log\bigl(\exp(\hbar\partial_\Phi)
+    \exp(S/\hbar)\bigr)
 \]
-for an order two operator $\partial_\Phi$ \cite[Def.~6.6.1]{Costello2007},
-expands it over connected graphs with these weights
-\cite[\S15.4]{Costello2007}, and states its semigroup law, a form of the
-exact renormalisation group equation \cite[\S1.3]{Costello2007}.
-Bauerschmidt, Brydges and Slade prove the same law for Gaussian
-convolutions \cite[Cor.~2.1.11]{BauerschmidtBrydgesSlade2019}. Execution
-under closure is this effective interaction with $\hbar = 1$ and the
-contraction operator of unification in place of $\partial_\Phi$, followed by
-the closure projection, which in the ground case sets the indeterminates of
-the locations on $A$ to zero (Theorem~\ref{thm:goi-wick}). We read the
+for an order two operator $\partial_\Phi$ and an $S$ that is at least cubic
+modulo $\hbar$, a hypothesis without which the expression would contain
+non-convergent infinite sums \cite[Def.~6.6.1]{Costello2007}. He expands it
+over connected graphs with these weights \cite[\S15.4]{Costello2007}. With
+the propagator between two scales in place of $\Phi$, it takes an effective
+action at one scale to the effective action at the other, and it satisfies a
+semigroup law, a form of the exact renormalisation group equation
+\cite[\S1.3]{Costello2007}. Bauerschmidt, Brydges and Slade prove the same
+law for Gaussian convolutions \cite[Cor.~2.1.11]{BauerschmidtBrydgesSlade2019}.
+Execution under closure has the form of $\Gamma(\Phi, S)$ at $\hbar = 1$,
+with the contraction operator of unification in place of $\partial_\Phi$,
+followed by the closure projection, which in the ground case sets the
+indeterminates of the locations on $A$ to zero
+(Theorem~\ref{thm:goi-wick}). The grading by $z$ takes the place of the
+cubic hypothesis: every clause has degree at least $1$, so each degree of an
+execution is a finite sum (Definition~\ref{def:series} and
+Proposition~\ref{prop:expectation}). We read the
 tower property as the semigroup law, with sets of symbols in place of
 scales. With a Gaussian Laplacian in place of the contraction operator, the
 contraction flow has the form of Polchinski's equation
@@ -103,7 +111,7 @@ Groupoid cardinality explains the weights $1/\lvert\Aut\Gamma\rvert$
 factors of Feynman diagrams as ``a natural consequence of groupoid
 cardinality'' \cite[\S4.1]{BaezHoffnungWalker2010}. The exponential formula
 is that of combinatorial species
-\cite{Joyal1981,BergeronLabelleLeroux1998}, \cite[\S5.1]{StanleyEC2}, and
+\cite{Joyal1981,BergeronLabelleLeroux1998}, \cite[Ch.~5]{StanleyEC2}, and
 Menni studies its form for symmetric monoidal completions \cite{Menni2003}.
 The same weights occur in the Taylor expansion of $\lambda$-terms. Ehrhard
 and Regnier showed that the coefficient of a resource term is $1/m(t)$,
