@@ -1017,5 +1017,167 @@ theorem localAgreement_of_ordered_instances
 
 end ScalarReplacement
 
+
+/-! ## Masked weight deletion in arbitrary scalar contexts -/
+
+section MaskedDeletion
+universe u
+variable {I : Type u}
+
+private theorem list_weight_mono (w v : I → ℝ≥0∞) (h : ∀ i, v i ≤ w i)
+    (L : List I) : (L.map v).prod ≤ (L.map w).prod := by
+  induction L with
+  | nil => exact le_rfl
+  | cons i L ih =>
+    simp only [List.map_cons,List.prod_cons]
+    exact mul_le_mul' (h i) ih
+
+private theorem list_weight_ne_zero (w : I → ℝ≥0∞) (L : List I) :
+    (L.map w).prod ≠ 0 ↔ ∀ i ∈ L, w i ≠ 0 := by
+  induction L with
+  | nil => simp
+  | cons i L ih =>
+    simp only [List.map_cons,List.prod_cons,mul_eq_zero,not_or,ih,List.mem_cons]
+    constructor
+    · rintro ⟨hi,hL⟩ j (rfl | hj)
+      · exact hi
+      · exact hL j hj
+    · intro h
+      exact ⟨h i (Or.inl rfl),fun j hj => h j (Or.inr hj)⟩
+
+private theorem list_weight_top (w : I → ℝ≥0∞) (L : List I)
+    (hn : ∀ i ∈ L, w i ≠ 0) (ht : ∃ i ∈ L, w i = ∞) :
+    (L.map w).prod = ∞ := by
+  induction L with
+  | nil => simp at ht
+  | cons i L ih =>
+    obtain ⟨j,hj,he⟩ := ht
+    simp only [List.map_cons,List.prod_cons]
+    rcases List.mem_cons.mp hj with rfl | hj
+    · rw [he,ENNReal.top_mul ((list_weight_ne_zero w L).mpr
+        (fun k hk => hn k (List.mem_cons_of_mem i hk)))]
+    · rw [ih (fun k hk => hn k (List.mem_cons_of_mem i hk)) ⟨j,hj,he⟩,
+        ENNReal.mul_top (hn i (by simp))]
+
+private theorem list_weight_congr (w v : I → ℝ≥0∞) (L : List I)
+    (h : ∀ i ∈ L, w i = v i) : (L.map w).prod = (L.map v).prod := by
+  rw [List.map_congr_left h]
+
+/-- A map of source indices with ordered subsumption witnesses
+preserves every accepted scalar interaction. It need not be injective. -/
+theorem reindex_ordered_scalar [DecidableEq Symbol]
+    (P : I → Clause Symbol) (e : I → I)
+    (σ : I → Nat → Term Symbol) (hcover : ∀ i, (P (e i)).subst (σ i) = P i)
+    (A : Symbol → Prop) (δ : Interaction I)
+    (ha : (EnrichedObject.embed P).Accepted A δ)
+    (he : (EnrichedObject.embed P).residual δ = []) :
+    (EnrichedObject.embed P).Accepted A (δ.reindex e) ∧
+      (EnrichedObject.embed P).residual (δ.reindex e) = [] := by
+  let γ := δ.reindex e
+  obtain ⟨ρ,hρ⟩ := (EnrichedObject.accepted_embed.mp ha).solvable
+  let σ' : Nat → Nat → Term Symbol := fun n => (δ.instances[n]?).elim Term.var σ
+  have hn : γ.instances.length = δ.instances.length := by simp [γ]
+  have hc : ∀ n i j, δ.instances[n]? = some i →
+      γ.instances[n]? = some j → (P j).subst (σ' n) = P i := by
+    intro n i j hi hj
+    have hj' : γ.instances[n]? = some (e i) := by
+      simp [γ,Interaction.reindex,List.getElem?_map,hi]
+    have heq : j = e i := Option.some.inj (hj.symm.trans hj')
+    rw [heq]
+    simpa [σ',hi] using hcover i
+  obtain ⟨τ,ht⟩ := localAgreement_of_ordered_instances ρ σ' hn hc
+  exact ht.accepted_scalar rfl hn hρ ha he
+
+/-- Contextual masking, on the actual empty coefficient, for a
+fixed embedded programme. Every changed positive source coefficient
+must admit an ordered infinite-weight replacement in the retained
+weights. Test clauses can be arbitrary and unchanged; no bound on
+the number of source indices or accepted classes is needed. -/
+theorem scalar_weightedExecution_masked [DecidableEq Symbol]
+    (P : I → Clause Symbol) (w v : I → ℝ≥0∞)
+    (hle : ∀ i, v i ≤ w i)
+    (hcover : ∀ i, w i ≠ 0 → w i ≠ v i →
+      ∃ j, v j = ∞ ∧ ∃ σ : Nat → Term Symbol, (P j).subst σ = P i)
+    (A : Symbol → Prop) :
+    weightedExecution (EnrichedObject.embed P) w A [] =
+      weightedExecution (EnrichedObject.embed P) v A [] := by
+  classical
+  apply weightedExecution_eq_of_masked_differences
+  · intro k
+    unfold groupoidWeight interactionWeight
+    rw [div_eq_mul_inv,div_eq_mul_inv]
+    exact mul_le_mul' (list_weight_mono w v hle _) le_rfl
+  · intro k hk
+    let X := EnrichedObject.embed P
+    let δ := EnrichedExecution.rep X A k.val
+    have ha : X.Accepted A δ := EnrichedExecution.rep_accepted X A k.val
+    have he : X.residual δ = [] := QuantitativeCycle.labelled_variant_nil _ k.property
+    have hneq : groupoidWeight w δ ≠ groupoidWeight v δ := hk
+    have hpos : interactionWeight w δ ≠ 0 := by
+      intro hz
+      have hv : interactionWeight v δ = 0 := by
+        apply le_antisymm
+        · rw [← hz]
+          exact list_weight_mono w v hle δ.instances
+        · exact zero_le _
+      apply hneq
+      simp [groupoidWeight,hz,hv]
+    have hn : ∀ i ∈ δ.instances, w i ≠ 0 :=
+      (list_weight_ne_zero w δ.instances).mp hpos
+    have hchanged : ∃ i ∈ δ.instances, w i ≠ v i := by
+      by_contra h
+      apply hneq
+      have heq : ∀ i ∈ δ.instances, w i = v i := by
+        intro i hi
+        by_contra hne
+        exact h ⟨i,hi,hne⟩
+      unfold groupoidWeight interactionWeight
+      rw [list_weight_congr w v δ.instances heq]
+    let H (i : I) : Prop := w i ≠ 0 ∧ w i ≠ v i
+    let e (i : I) : I := if h : H i then Classical.choose (hcover i h.1 h.2) else i
+    have eh (i : I) (h : H i) : v (e i) = ∞ ∧
+        ∃ σ : Nat → Term Symbol, (P (e i)).subst σ = P i := by
+      unfold e
+      rw [dite_eq_left h]
+      exact Classical.choose_spec (hcover i h.1 h.2)
+    have ec (i : I) : ∃ σ : Nat → Term Symbol, (P (e i)).subst σ = P i := by
+      by_cases h : H i
+      · exact (eh i h).2
+      · refine ⟨Term.var,?_⟩
+        unfold e
+        rw [dite_eq_right h,Clause.subst_var]
+    let σ : I → Nat → Term Symbol := fun i => Classical.choose (ec i)
+    let γ := δ.reindex e
+    obtain ⟨hg,hgR⟩ := reindex_ordered_scalar P e σ
+      (fun i => Classical.choose_spec (ec i)) A δ ha he
+    have hvn : ∀ j ∈ γ.instances, v j ≠ 0 := by
+      intro j hj
+      obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hj
+      by_cases h : H i
+      · rw [(eh i h).1]
+        exact ENNReal.top_ne_zero
+      · have hsame : w i = v i := by
+          by_contra hne
+          exact h ⟨hn i hi,hne⟩
+        unfold e
+        rw [dite_eq_right h,← hsame]
+        exact hn i hi
+    have hvt : ∃ j ∈ γ.instances, v j = ∞ := by
+      obtain ⟨i,hi,hne⟩ := hchanged
+      exact ⟨e i,List.mem_map.mpr ⟨i,hi,rfl⟩,(eh i ⟨hn i hi,hne⟩).1⟩
+    have hwγ : groupoidWeight v γ = ∞ := by
+      unfold groupoidWeight interactionWeight
+      rw [list_weight_top v γ.instances hvn hvt]
+      exact ENNReal.top_div_of_ne_top (ENNReal.natCast_ne_top _)
+    let j := EnrichedExecution.mk X A γ hg
+    have hj : LabelledClause.Variant (EnrichedExecution.residual X A j) [] := by
+      have hr := EnrichedExecution.residual_mk X A γ hg
+      rw [hgR] at hr
+      exact hr.symm
+    refine ⟨⟨j,hj⟩,?_⟩
+    exact (groupoidWeight_rep_mk X v A hg).trans hwγ
+
+end MaskedDeletion
+
 end QuantitativeZeta
 end Contraction
