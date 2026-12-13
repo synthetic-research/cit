@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.ResourceScannerConservation
+import TranscendentalSyntax.Execution.ResourceScannerSize
 
 /-!
 # Disjoint scanner guards
