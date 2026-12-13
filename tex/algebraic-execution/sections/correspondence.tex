@@ -1170,10 +1170,9 @@ $c'^{-1}_{\alpha(v)} \, g_v \, c_v$, which lie in the stabilisers.
 Theorem~\ref{thm:correspondence} counts each class with its weight divided by
 the order of its group. The classes themselves, with their groups and how
 these act (Remark~\ref{rem:kernels}), compose too, through the characters of
-the groups (\PaperI, subsection ``Counts compose through characters''). This
-subsection computes them by the three steps of
-Definition~\ref{def:execution}, in a ring of configurations with a symmetry.
-Weights play no part in it.
+the groups (\PaperI, subsection ``Counts compose through characters''). We
+compute them by the three steps of Definition~\ref{def:execution}, in a ring
+of configurations with a symmetry; weights play no part.
 
 \begin{definition}[The cycle-index ring]\label{def:twisted}
 A \emph{twisted configuration} $[L; h]$ is a labelled list $L$ with a
@@ -1185,17 +1184,13 @@ symmetries of a representative. The \emph{cycle-index ring} $\Zring$ is the
 vector space over $\mathbb{Q}$ with basis the twisted configurations, the
 product $[L_1; h_1] \, [L_2; h_2] := [L_1 \mathbin{+\!\!+} L_2; h_1 \sqcup
 h_2]$, for representatives with their values apart, and the unit
-$[[\,]; 1]$. For $k \ge 1$, the \emph{Adams operation} $\psi_k$ is the linear
-map with $\psi_k(z) := z^k$ and
-\[
-  \psi_k [L; h] := [L^k; \tau_k(h)], \qquad
-  \tau_k(h)(i, p) := \begin{cases} (i + 1, p) & \text{for } i < k,\\
-    (1, h(p)) & \text{for } i = k, \end{cases}
-\]
-where $L^k$ is the concatenation of $k$ copies of $L$ with their values
-apart, with the positions $(i, p)$. For $F \in z\series{\Zring}$ and
-$G \in 1 + z\series{\Zring}$, the \emph{plethystic exponential and logarithm}
-are
+$[[\,]; 1]$. The \emph{Adams operation} $\psi_k$, for $k \ge 1$, is linear,
+with $\psi_k(z) := z^k$ and $\psi_k [L; h] := [L^k; \tau_k(h)]$, where $L^k$
+is the concatenation of $k$ copies of $L$ with their values apart, with the
+positions $(i, p)$, and $\tau_k(h)$ moves $(i, p)$ to $(i + 1, p)$ for
+$i < k$ and $(k, p)$ to $(1, h(p))$. For $F \in z\series{\Zring}$ and
+$G \in 1 + z\series{\Zring}$, the \emph{plethystic exponential and
+logarithm} are
 \[
   \Exp F := \exp \sum_{k \ge 1} \frac{\psi_k F}{k}, \qquad
   \Log G := \sum_{k \ge 1} \frac{\mob(k)}{k} \, \psi_k \log G,
@@ -1203,52 +1198,48 @@ are
 with $\mob$ the M\"obius function.
 \end{definition}
 
-A product can have more symmetries than its factors: the exchange of the two
-positions of $[\sy b^+] \, [\sy b^+] = [\sy b^+, \sy b^+]$ gives
-$\psi_2 [[\sy b^+]; 1]$, which is not the product of two twisted
-configurations of $[\sy b^+]$. Conjugacy classes are taken in the symmetries
-of the product.
+Conjugacy classes are taken in the symmetries of the product, which can be
+more than those of the factors: $[[\sy b^+, \sy b^+]; (1\,2)] =
+\psi_2 [[\sy b^+]; 1]$ is no product of twisted configurations of
+$[\sy b^+]$.
 
 \begin{lemma}[The cycle-index ring]\label{lem:zring}
 $\Zring$ is a commutative $\mathbb{Q}$-algebra. Each $\psi_k$ is a
-well-defined algebra endomorphism of $\series{\Zring}$, with
-$\psi_1 = \mathrm{id}$ and $\psi_k \psi_l = \psi_{kl}$. $\Exp$ and $\Log$ are
-inverse bijections between $z\series{\Zring}$ and $1 + z\series{\Zring}$,
-and $\Exp(F + G) = \Exp F \, \Exp G$.
+well-defined algebra endomorphism of $\series{\Zring}$, $\psi_1 =
+\mathrm{id}$ and $\psi_k \psi_l = \psi_{kl}$. $\Exp$ and $\Log$ are inverse
+bijections between $z\series{\Zring}$ and $1 + z\series{\Zring}$, and
+$\Exp(F + G) = \Exp F \, \Exp G$.
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
-Variant maps $b_1$ and $b_2$ of two factors form a variant map of their
-product, since their renamings of the values have disjoint domains and
-images; it conjugates $h_1 \sqcup h_2$ to $b_1 h_1 b_1^{-1} \sqcup b_2 h_2
-b_2^{-1}$. Exchanging the two blocks conjugates $h_1 \sqcup h_2$ to
-$h_2 \sqcup h_1$, and concatenation is associative. The map $\tau_k(h)$ is a
-symmetry of $L^k$: it renames copy $i$ to copy $i + 1$, and copy $k$ by the
-renaming of $h$ and then to copy $1$. A variant map $b$, applied in each
-copy, conjugates $\tau_k(h)$ to $\tau_k(b h b^{-1})$; and reordering the
-positions $(i, (a, p))$ of $(L_1 \mathbin{+\!\!+} L_2)^k$ as $(a, (i, p))$
-conjugates $\tau_k(h_1 \sqcup h_2)$ to $\tau_k(h_1) \sqcup \tau_k(h_2)$.
-Clearly $\tau_1(h) = h$. On $(L^l)^k$, $\tau_k(\tau_l(h))$ moves
-$(i, (j, p))$ to $(i + 1, (j, p))$ for $i < k$, $(k, (j, p))$ to
-$(1, (j + 1, p))$ for $j < l$, and $(k, (l, p))$ to $(1, (1, h(p)))$:
-numbering $(i, j)$ as $(j - 1) k + i$ turns it into $\tau_{kl}(h)$. An
-algebra endomorphism that multiplies degrees by $k$ commutes with $\exp$ and
-$\log$, so, collecting the terms $\psi_k \psi_l = \psi_n$ with $kl = n$,
-\[
-  \Exp \Log G = \exp \sum_{n \ge 1} \frac{1}{n} \Bigl(\sum_{l \mid n}
-  \mob(l)\Bigr) \psi_n \log G = G,
-\]
-as $\sum_{l \mid n} \mob(l)$ is $1$ for $n = 1$ and $0$ otherwise; likewise
-$\Log \Exp F = F$. The sums are finite in each degree, since $\psi_k F$ has
-degree at least $k$.
+Variant maps of two factors, whose renamings of the values have disjoint
+domains and images, form one of their product, which conjugates
+$h_1 \sqcup h_2$ to the union of the conjugates; exchanging the blocks
+conjugates $h_1 \sqcup h_2$ to $h_2 \sqcup h_1$, and concatenation is
+associative. The map $\tau_k(h)$ is a symmetry: it renames copy $i$ to copy $i + 1$, and copy $k$ by the renaming
+of $h$ and then to copy $1$. A variant map $b$ applied in each copy
+conjugates $\tau_k(h)$ to $\tau_k(b h b^{-1})$, and reordering the positions
+$(i, (a, p))$ of $(L_1 \mathbin{+\!\!+} L_2)^k$ as $(a, (i, p))$ conjugates
+$\tau_k(h_1 \sqcup h_2)$ to $\tau_k(h_1) \sqcup \tau_k(h_2)$. Clearly
+$\tau_1(h) = h$. On $(L^l)^k$,
+$\tau_k(\tau_l(h))$ moves $(i, (j, p))$ to $(i + 1, (j, p))$ for $i < k$,
+$(k, (j, p))$ to $(1, (j + 1, p))$ for $j < l$, and $(k, (l, p))$ to
+$(1, (1, h(p)))$: numbering $(i, j)$ as $(j - 1) k + i$ makes it
+$\tau_{kl}(h)$. As the $\psi_k$ are linear and $\psi_k$ multiplies degrees
+by $k$, collecting the terms $\psi_k \psi_l = \psi_n$ with $kl = n$ gives
+$\Exp \Log G = \exp \sum_{n \ge 1} \frac{1}{n} (\sum_{l \mid n} \mob(l)) \,
+\psi_n \log G = G$, as $\sum_{l \mid n} \mob(l)$ is $1$ for $n = 1$ and $0$
+otherwise; likewise $\Log \Exp F = F$, and $\Exp(F + G) = \Exp F \, \Exp G$.
+The sums are finite in each degree, since $\psi_k F$ has degree at least
+$k$.
 \end{proof}
 
 These are Getzler and Kapranov's plethystic exponential and logarithm
 \cite[(8.4) and Prop.~8.6]{GetzlerKapranov1998}, with $\psi_k$ in the place
-of their plethysm $p_k \circ (-)$ \cite[(8.1)]{GetzlerKapranov1998}. On
-ground lists, whose symmetries permute equal items, $\psi_k$ turns a cycle of
-length $l$ into one of length $kl$, as $p_k \circ p_l = p_{kl}$.
+of their plethysm $p_k \circ (-)$ \cite[(8.1)]{GetzlerKapranov1998}; on
+ground lists $\psi_k$ sends $p_{e,l}$ to $p_{e,kl}$, as $p_k \circ p_l =
+p_{kl}$ (Proposition~\ref{prop:ground-cycle-index}).
 
 \begin{definition}[Cycle index and character]\label{def:cycle-index}
 Write $[L_j; g]$ for $L_j$ with the symmetry $p \mapsto g \cdot p$ of
@@ -1264,19 +1255,18 @@ finitely many of each degree, are
     \frac{z^{\deg\Gamma}}{|\Aut\Gamma|} \sum_{\gamma \in \Aut\Gamma}
     [\res\Gamma; \gamma].
 \]
-Fix a representative $L_K$ of each labelled configuration $K$, with
+Fix a representative $L_K$ of each labelled configuration $K$, and let
 $\Aut K := \Aut L_K$. The \emph{framed fibre} $F_X[n, K]$ is the set of the
 pairs $(j, b)$ of an index of degree $n$ and a variant map
-$b \colon L_j \to L_K$, in which $(j, b) = (j, b g)$ for $g \in G_j$, acting
-on positions; $y \in \Aut K$ acts on it by $y (j, b) := (j, y b)$. The
-\emph{character} $\chi_X[n, K]$ is its permutation character:
-$\chi_X[n, K](y)$ is the number of fixed points of $y$. We write
+$b \colon L_j \to L_K$, with $(j, b) = (j, b g)$ for $g \in G_j$; $\Aut K$
+acts on it by $y (j, b) := (j, y b)$. The \emph{character}
+$\chi_X[n, K](y)$ is the number of fixed points of $y \in \Aut K$, and
 $\chi_X[K](y) := \sum_n \chi_X[n, K](y) \, z^n$.
 \end{definition}
 
 By Lemma~\ref{lem:residual-functor}, $Z(\mathcal{C})$ does not depend on the
-representatives, and $Z(X_B) = Z(\Igr_B(X))$, the cycle index of the classes
-of $\Igr_B(X)$, by Definition~\ref{def:residual-programme}.
+representatives, and $Z(X_B) = Z(\Igr_B(X))$, over the classes of
+$\Igr_B(X)$ (Definition~\ref{def:residual-programme}).
 
 \begin{lemma}[Cycle index and character]\label{lem:two-forms}
 For a programme $X$ with finitely many indices of each degree,
@@ -1285,40 +1275,37 @@ For a programme $X$ with finitely many indices of each degree,
     \chi_X[n, K](y) \, [L_K; y].
 \]
 So the coefficient of $z^n [L_K; y]$ in $Z(X)$ is $\chi_X[n, K](y) /
-|C(y)|$, with $C(y)$ the centraliser of $y$ in $\Aut K$, and $Z(X)$ and
+|C(y)|$, where $C(y)$ is the centraliser of $y$ in $\Aut K$, and $Z(X)$ and
 $\chi_X$ determine each other.
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
 Let $L_j$ be a variant of $L_K$, $b_j \colon L_j \to L_K$ a variant map, and
-$H_j \le \Aut K$ the image of $g \mapsto b_j g b_j^{-1}$. Its fibres have
+$H_j$ the image of $g \mapsto b_j g b_j^{-1}$. Its fibres have
 $|G_j| / |H_j|$ elements, so the kernel cancels:
 $\frac{1}{|G_j|} \sum_{g} [L_j; g] = \frac{1}{|H_j|} \sum_{h \in H_j}
 [L_K; h]$. The variant maps $L_j \to L_K$ are the $y b_j$, and
-$(j, y b_j) = (j, y' b_j)$ exactly when $y' \in y H_j$; so the part of
-$F_X[n, K]$ over $j$ is the set of the cosets $c H_j$, and $y$ fixes $c H_j$
-exactly when $c^{-1} y c \in H_j$. Hence
-\begin{align*}
-  \sum_{y} \#\{c H_j : c^{-1} y c \in H_j\} \, [L_K; y]
-  &= \frac{1}{|H_j|} \sum_{c \in \Aut K} \sum_{h \in H_j}
-    [L_K; c h c^{-1}]\\
-  &= \frac{|\Aut K|}{|H_j|} \sum_{h \in H_j} [L_K; h],
-\end{align*}
-by transport along $c$. A conjugacy class has $|\Aut K| / |C(y)|$ elements.
+$(j, y b_j) = (j, y' b_j)$ exactly when $y' \in y H_j$. So the part of
+$F_X[n, K]$ over $j$ is the set of the cosets $c H_j$, and $c H_j$ is fixed
+by the elements $c h c^{-1}$, $h \in H_j$, with $[L_K; c h c^{-1}] =
+[L_K; h]$ by transport along $c$. Summing over the $|\Aut K| / |H_j|$
+cosets, the part over $j$ adds $(|\Aut K| / |H_j|) \sum_{h \in H_j}
+[L_K; h]$ to $\sum_y \chi_X[n, K](y) \, [L_K; y]$. A conjugacy class has
+$|\Aut K| / |C(y)|$ elements.
 \end{proof}
 
 \PaperI\ computes the character of an execution from that of the programme,
-by a substitution over the accepted interactions of clauses with their
-symmetries. Let $U_X$ be the programme with one index for each labelled
-configuration $K$ of a list of $X$, with the list $L_K$, the group $\Aut K$
-acting by itself, degree and weight $1$, and the obligations of $X$. For an
-automorphism $\gamma = (\alpha, g)$ of an interaction over $U_X$ and a cycle
+by a substitution over interactions of clauses with all their symmetries.
+Let $U_X$ be the programme with one index for each labelled configuration $K$
+of a list of $X$, with the list $L_K$, the group $\Aut K$ acting by itself,
+degree and weight $1$, and the obligations of $X$. For an automorphism
+$\gamma = (\alpha, g)$ of an interaction over $U_X$ and a cycle
 $c = (v, \alpha(v), \dots, \alpha^{l-1}(v))$ of $\alpha$, of length
-$|c| = l$, whose instances have the index $K_c$, the \emph{holonomy} is
+$|c| = l$, on instances of index $K_c$, the class of the \emph{holonomy}
 $\hol_c \gamma := g_{\alpha^{l-1}(v)} \cdots g_{\alpha(v)} \, g_v \in
-\Aut K_c$; its class does not depend on $v$. By Lemma~\ref{lem:two-forms},
-the theorem of~\PaperI\ reads as follows.
+\Aut K_c$ does not depend on $v$. By Lemma~\ref{lem:two-forms}, the theorem
+of~\PaperI\ reads as follows.
 
 \begin{theorem}[Counts compose~\PaperI]\label{thm:counts-compose}
 For a programme $X$ with finitely many indices of each degree, a set of
@@ -1336,23 +1323,19 @@ degree.
 % characters, in the form of characters; restated here with Lemma
 % lem:two-forms
 
-So a cycle of length $l$ contributes the character of $X$ at its holonomy,
-with $z^l$ in the place of $z$, as in P\'olya's substitution. The operator
-form below computes the same series with three operators; we prove it
-directly, in the numbered form of the proof of
-Theorem~\ref{thm:correspondence}.
+A cycle of length $l$ contributes the character of $X$ at its holonomy, with
+$z^l$ for $z$, as in P\'olya's substitution. The operator form below
+computes the same series with three operators; we prove it directly, in the
+numbered form of the proof of Theorem~\ref{thm:correspondence}.
 
 \begin{definition}[Twisted expectation]\label{def:twisted-expectation}
 For a set of symbols $B$ and a requirement set $R$, the \emph{twisted
 expectation} is the linear map of $\series{\Zring}$ with
-\[
-  \Et_{B,R}[L; h] := \sum_{M} [\ctr{L}{M}; h_M],
-\]
-over the solvable matchings $M$ on $B$ of $L$ that contain every occurrence
-required on $B$ relative to $R$ and satisfy $h M = M$; here $\ctr{L}{M}$
-lists the positions outside $M$, with $\theta_M$ applied to their values, and
-$h_M$ is the restriction of $h$ to them. We write
-$\Et_{B,O} := \Et_{B,\Req(O)}$, and $\Et_B$ under closure.
+$\Et_{B,R}[L; h] := \sum_M [\ctr{L}{M}; h_M]$, over the solvable matchings
+$M$ on $B$ of $L$ that contain every occurrence required on $B$ relative to
+$R$ and satisfy $h M = M$, where $\ctr{L}{M}$ lists the positions outside
+$M$ with $\theta_M$ applied to their values, and $h_M$ restricts $h$ to
+them. We write $\Et_{B,O} := \Et_{B,\Req(O)}$, and $\Et_B$ under closure.
 \end{definition}
 
 \begin{lemma}[Twisted expectation]\label{lem:twisted-expectation}
@@ -1378,13 +1361,13 @@ is that of Proposition~\ref{prop:expectation}.
 
 \begin{lemma}[Copies with their symmetries]\label{lem:twisted-copies}
 For a programme $X$ with finitely many indices of each degree, with the
-notation of Lemmas~\ref{lem:copies} and~\ref{lem:orbits},
+notation of Lemmas~\ref{lem:copies} and~\ref{lem:orbits}, and with
+$h = (\beta, g) \in H_m$ acting on the positions of $L_m$ by its occurrence
+map $(v, p) \mapsto (\beta(v), g_v \cdot p)$,
 \[
   \Exp Z(X) = \sum_m \frac{z^{n \cdot m}}{|H_m|} \sum_{h \in H_m}
-  [L_m; h],
+  [L_m; h].
 \]
-where $h = (\beta, g)$ acts on the positions of $L_m$ by its occurrence map
-$(v, p) \mapsto (\beta(v), g_v \cdot p)$.
 \end{lemma}
 % status: by hand, proof in the paper
 
@@ -1417,14 +1400,14 @@ The right side is the cycle index of the finite families of instances of
 $X$, with the groups $H_m$.
 
 \begin{lemma}[All interactions]\label{lem:all-interactions}
-For $X$ as above, a set of symbols $B$ and a set of obligations $O$,
+For $X$ as above, a set of symbols $B$ and a set of obligations $O$, let
+$\mathcal{C}_{B,O}$ be the set of the classes of solvable interactions over
+$X$ on $B$ complete relative to $O$, connected or not, the empty one
+included. Then
 \[
   \Et_{B,O}\bigl[\Exp Z(X)\bigr] = Z(\mathcal{C}_{B,O}) =
-  \Exp Z\bigl(\Igr_{B,O}(X)\bigr),
+  \Exp Z\bigl(\Igr_{B,O}(X)\bigr).
 \]
-where $\mathcal{C}_{B,O}$ is the set of the classes of solvable interactions
-over $X$ on $B$ that are complete relative to $O$, connected or not, the
-empty one included.
 \end{lemma}
 % status: by hand, proof in the paper
 
@@ -1486,8 +1469,9 @@ $\eta[L; h] := 0$ for $h \ne 1$.
 \begin{enumerate}
 \item $\eta$ is an algebra homomorphism, $\eta \iota_1 = \mathrm{id}$, and
   $\eta \psi_k [L; h] = 0$ for $k \ge 2$ unless $L$ is empty. For $h \ne 1$,
-  $\eta \Et_{B,R}[L; h]$ sums the $\ctr{K}{M}$ over the matchings $M$ of
-  $\Et_{B,R}[L; h]$ with $h_M = 1$.
+  $\eta \Et_{B,R}[L; h]$ is the sum of the configurations of the
+  $\ctr{L}{M}$ over the matchings $M$ of
+  Definition~\ref{def:twisted-expectation} with $h_M = 1$.
 \item If the group $G_j$ of a programme $X$ acts with the kernel $N_j$, then
   $\eta Z(X) - S(X) = \sum_j ((|N_j| - w_j) / |G_j|) \, z^{n_j} K_j$.
 \item If $X$ has weights $1$, then $\eta Z(X_B) - S(X_B)$ has nonnegative
@@ -1507,13 +1491,12 @@ so by~(2) the coefficient of $z^n K$ is the sum of $(|N_\kappa| - 1) /
 where $N_\kappa$ is the kernel of the action on $\res\delta_\kappa$.
 \end{proof}
 
-So the cycle index carries the counts, and the weighted image the weights.
-On programmes with weights $1$ whose groups act faithfully, the weighted
-image is the identity part of the cycle index, by~(2), and execution keeps
-this exactly when no class has a kernel, by~(3). The two calculi part where
-(1) says: $\Exp$ has terms $\psi_k$, $k \ge 2$, that the identity part does
-not see, and the twisted expectation can send them to identity classes,
-which creates kernels, as for the $k$-cycles of Remark~\ref{rem:kernels}
+So the cycle index carries the counts, and the series the weights. With
+weights $1$ and faithful groups, the series is the identity part of the
+cycle index, by~(2), and execution keeps this exactly when no class has a
+kernel, by~(3). By~(1), the two part because $\Exp$ has terms $\psi_k$,
+$k \ge 2$, that the identity part does not see, and which the twisted
+expectation can send to identity classes, creating kernels
 (Example~\ref{ex:cycle-index}).
 
 \begin{proposition}[Ground clauses]\label{prop:ground-cycle-index}
@@ -1563,40 +1546,40 @@ of a free modular operad \cite[(8.11) and Thm~8.13]{GetzlerKapranov1998},
   \frac{\partial}{\partial p_{2n}}\Bigr),
 \]
 with the pairing in the place of $\Delta$. Their operator joins legs of one
-kind, and its second term pairs a cycle of length $2n$ with itself. A link joins
-complementary literals, so here no term pairs a cycle with itself; and the
-projection, which their formula does not have, keeps the complete
+kind, and its second term pairs a cycle of length $2n$ with itself. A link
+joins complementary literals, so here no term pairs a cycle with itself; and
+the projection, which their formula does not have, keeps the complete
 interactions. The terms with $l = 1$ are $\D_B$ on the ground algebra
 (Proposition~\ref{prop:goi-ground}).
 
 \begin{remark}[Classes, not cycle types]\label{rem:cycle-types}
-On ground lists a class is a cycle type on each item, and the cycle index is
-a classical one in many sorts. In general the classes of $\Aut K$ are
-needed: keeping only the cycle types of the symmetries on positions does not
-commute with the twisted expectation, by the proposition ``Cycle types do
-not suffice'' of~\PaperI, which uses two groups of order $2$ in a dihedral
-group of order $8$. The symmetries of $[\sy c^+(x), \sy c^+(x),
-\sy c^+(y), \sy c^+(y)]$, for instance, form such a group, in which
-$(1\,2)(3\,4)$ renames no variable and $(1\,3)(2\,4)$ exchanges $x$ and $y$:
-both have two cycles of length $2$, and they are not conjugate.
+On ground lists a class is a cycle type on each item, and $Z$ is a classical
+cycle index in many sorts. In general the classes of $\Aut K$ are needed:
+keeping only the cycle types on positions does not commute with the twisted
+expectation, by the proposition ``Cycle types do not suffice''
+of~\PaperI, with two groups of order~$2$ in a dihedral group of order~$8$.
+In the dihedral group of the symmetries of $[\sy c^+(x), \sy c^+(x),
+\sy c^+(y), \sy c^+(y)]$, for instance, $(1\,2)(3\,4)$ renames no variable
+and $(1\,3)(2\,4)$ exchanges $x$ and $y$: they have the same cycle type, and
+they are not conjugate.
 \end{remark}
 
 \begin{example}[The $k$-cycles]\label{ex:cycle-index}
-For $X = [\sy b^+, \sy b^-]$ as in Remark~\ref{rem:kernels},
-$Z(X) = z [K; 1]$ and, by Lemma~\ref{lem:twisted-copies},
-$\Exp Z(X) = \sum_m (z^m / m!) \sum_{\beta \in \mathfrak{S}_m} [K^m; \beta]$,
-with $\beta$ permuting the copies. A complete matching of $K^m$ links the
+Let $X$ be the plain programme $[\sy b^+, \sy b^-]$ of
+Remark~\ref{rem:kernels}, with the configuration $K$. Then $Z(X) = z [K; 1]$
+and $\Exp Z(X) = \sum_m (z^m / m!) \sum_{\beta \in \mathfrak{S}_m}
+[K^m; \beta]$, with $\beta$ permuting the copies
+(Lemma~\ref{lem:twisted-copies}). A complete matching of $K^m$ links the
 $\sy b^+$ of each copy $i$ to the $\sy b^-$ of a copy $\sigma(i)$; it is
-fixed by $\beta$ exactly when $\beta\sigma = \sigma\beta$, and leaves $[\,]$. A
-conjugacy class of $\mathfrak{S}_m$ has $m! / |C(\beta)|$ elements, so
-$\mathfrak{S}_m$ has $m! \operatorname{p}(m)$ commuting pairs, where
+fixed by $\beta$ exactly when $\beta\sigma = \sigma\beta$, and leaves
+$[\,]$. A conjugacy class of $\mathfrak{S}_m$ has $m! / |C(\beta)|$
+elements, so there are $m! \operatorname{p}(m)$ commuting pairs, where
 $\operatorname{p}(m)$ is the number of partitions of $m$, and
 \[
   \Et_{\sy b, \ob(X)}\bigl[\Exp Z(X)\bigr] = \sum_{m \ge 0}
   \operatorname{p}(m) \, z^m [[\,]; 1] = \prod_{k \ge 1}
   \frac{[[\,]; 1]}{1 - z^k} = \Exp \sum_{k \ge 1} z^k [[\,]; 1].
 \]
-So $Z(X_{\sy b}) = \sum_k z^k [[\,]; 1]$: one class in each degree, the
-$k$-cycle, whose group of order $k$ acts trivially on $[\,]$, against
-$\mu(X_{\sy b}) = \sum_k (z^k / k) [\,]$.
+So $Z(X_{\sy b}) = \sum_k z^k [[\,]; 1]$: one class in each degree, the $k$-cycle, whose group of order $k$ acts trivially on $[\,]$,
+against $S(X_{\sy b}) = \sum_k (z^k / k) [\,]$.
 \end{example}
