@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Execution.GroundPairBasis
+import TranscendentalSyntax.Execution.ResourceScannerPrincipal
 import Contraction.QuantitativeProbeSeries
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Quot
@@ -3782,6 +3783,109 @@ theorem supportRank_of_dominant (measure : Term Symbol → Nat)
     exact h
 
 end PositiveBasis
+
+
+/-! ## CR3.P: concrete scanner-template residual rank gap
+
+This is a statement about the two public patterns as a finite
+weighted presentation, not yet a statement about their coefficients
+after actual weighted hiding of the scanner source.
+-/
+section ScannerResidual
+open ResourceScanner ResourceOverlay ResourceClosure
+
+def scannerBroadPair (D : Nat) : GroundProbe.Pair Sym :=
+  (record D 0 .enter (.var 0) (.symbol .stop),
+   record D 0 .done (.var 0) (.symbol .stop))
+
+def scannerFinePair (D : Nat) : GroundProbe.Pair Sym :=
+  (template D .enter,template D .done)
+
+def scannerResidualPairs (D : Nat) : Bool → GroundProbe.Pair Sym
+  | false => scannerBroadPair D
+  | true => scannerFinePair D
+
+private theorem scanner_pad_subst (n : Nat) (t : T) (ρ : Nat → T) :
+    (padN n t).subst ρ = padN n (t.subst ρ) := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [padN,Term.subst_pair,Term.subst_symbol,ih]
+
+private theorem scanner_ballast_subst (D i : Nat) (ρ : Nat → T) :
+    (ballast D i).subst ρ = ballast D i := by
+  unfold ballast
+  rw [scanner_pad_subst,Term.subst_symbol]
+
+private theorem scanner_record_subst (D i : Nat) (q : Phase) (F C : T) (ρ : Nat → T) :
+    (record D i q F C).subst ρ = record D i q (F.subst ρ) (C.subst ρ) := by
+  simp only [record,Term.subst_pair,Term.subst_symbol,scanner_ballast_subst,scanner_pad_subst]
+
+theorem scanner_fine_instance_broad (D : Nat) :
+    Instance (pack (scannerFinePair D)) (pack (scannerBroadPair D)) := by
+  apply (pack_instance _ _).mpr
+  refine ⟨fun _ => fullTree D 0,?_,?_⟩ <;>
+    simp only [scannerFinePair,scannerBroadPair,template,scanner_record_subst,
+      Term.subst_var,Term.subst_symbol]
+
+theorem scanner_broad_measure (D : Nat) :
+    leftHoles (pack (scannerBroadPair D)) = 1 := by
+  change holes (record D 0 .enter (.var 0) (.symbol .stop)) = 1
+  rw [← measure_ones 0]
+  simp only [measure_record,ResourceClosure.measure,Nat.add_zero]
+
+theorem scanner_fine_measure (D : Nat) :
+    leftHoles (pack (scannerFinePair D)) = 2^D :=
+  template_holes D .enter
+
+theorem scanner_residual_presentationRank (D : Nat) :
+    presentationRank leftHoles (fun i => pack (scannerResidualPairs D i)) = 2^D := by
+  apply le_antisymm
+  · apply Finset.sup_le
+    intro i _
+    cases i with
+    | false =>
+      change leftHoles (pack (scannerBroadPair D)) ≤ 2^D
+      rw [scanner_broad_measure]
+      have h : 0 < (2 : Nat)^D := Nat.pow_pos (by decide)
+      omega
+    | true =>
+      change leftHoles (pack (scannerFinePair D)) ≤ 2^D
+      rw [scanner_fine_measure]
+  · have h := Finset.le_sup
+      (f := fun i => leftHoles (pack (scannerResidualPairs D i))) (Finset.mem_univ true)
+    change leftHoles (pack (scannerFinePair D)) ≤ _ at h
+    rw [scanner_fine_measure] at h
+    exact h
+
+/-- The two public scanner patterns have exponential quantitative
+rank but qualitative rank one, for every finite positive choice of
+their coefficients. No equality of the two coefficients is needed. -/
+theorem scanner_residual_rank_gap (D : Nat) (w : Bool → ℝ≥0∞)
+    (hp : ∀ i, w i ≠ 0) (hf : ∀ i, w i < ∞) :
+    normalRank leftHoles (fun i => pack (scannerResidualPairs D i)) w = 2^D ∧
+    supportRank leftHoles (fun i => pack (scannerResidualPairs D i)) w = 1 := by
+  constructor
+  · rw [normalRank_of_finite_positive leftHoles leftHoles_variant _ w hp hf,
+      scanner_residual_presentationRank]
+  · rw [supportRank_of_dominant leftHoles leftHoles_variant _ w false (hp false) (by
+      intro j _
+      cases j with
+      | false => exact Instance.refl _
+      | true => exact scanner_fine_instance_broad D)]
+    exact scanner_broad_measure D
+
+/-- All three nonsaturated observational ranks exhibit the gap
+against unit saturation on this same public pattern family. -/
+theorem scanner_residual_focus_ranks (D : Nat) (w : Bool → ℝ≥0∞)
+    (hp : ∀ i, w i ≠ 0) (hf : ∀ i, w i < ∞) :
+    focusRank .finite leftHoles (scannerResidualPairs D) w 0 = 2^D ∧
+    focusRank .goi leftHoles (scannerResidualPairs D) w 0 = 2^D ∧
+    focusRank .unit leftHoles (scannerResidualPairs D) w 0 = 2^D ∧
+    focusRank .unit leftHoles (scannerResidualPairs D) w 1 = 1 := by
+  obtain ⟨hn,hg⟩ := scanner_residual_rank_gap D w hp hf
+  simp [focusRank,hn,hg]
+
+end ScannerResidual
 
 end QuantitativeZeta
 end Contraction
