@@ -142,11 +142,13 @@ theorem downL_capped (D i : Nat) (hi : i < D) :
     cappedRule 3 (downL D i).left (downL D i).right := by
   apply capped_of_profile (left_profile D i hi .enter .enter) (split_linear D i .enter)
   rw [split_holes]
+  exact Nat.le_refl _
 
 theorem downR_capped (D i : Nat) (hi : i < D) :
     cappedRule 3 (downR D i).left (downR D i).right := by
   apply capped_of_profile (right_profile D i hi .turn .enter) (split_linear D i .turn)
   rw [split_holes]
+  exact Nat.le_refl _
 
 theorem capped_reverse {a b : T} (h : cappedRule 3 a b) : cappedRule 3 b a :=
   ⟨h.2.1,h.1,h.2.2.1.symm,h.2.2.2.2,h.2.2.2.1⟩
@@ -156,12 +158,14 @@ theorem upL_capped (D i : Nat) (hi : i < D) :
   apply capped_reverse
   apply capped_of_profile (left_profile D i hi .turn .done) (split_linear D i .turn)
   rw [split_holes]
+  exact Nat.le_refl _
 
 theorem upR_capped (D i : Nat) (hi : i < D) :
     cappedRule 3 (upR D i).left (upR D i).right := by
   apply capped_reverse
   apply capped_of_profile (right_profile D i hi .done .done) (split_linear D i .done)
   rw [split_holes]
+  exact Nat.le_refl _
 
 theorem leaf_capped (D : Nat) : cappedRule 3 (leaf D).left (leaf D).right := by
   apply capped_of_profile
