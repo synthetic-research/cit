@@ -1,5 +1,5 @@
 import TranscendentalSyntax.Terms.GroundMaxima
-import TranscendentalSyntax.Execution.GroundProbeAbstraction
+import TranscendentalSyntax.Execution.GroundProbe
 
 /-!
 # Canonical bases for simultaneous argument pairs
