@@ -668,9 +668,54 @@ when $G$ is 3-colourable. The lists have size polynomial in $\lvert V \rvert
 + \lvert E \rvert$.
 \end{proof}
 
+With the same construction, already the question whether an execution has
+a class, in any degree, is hard.
+
+\begin{corollary}[Whether execution has a class]\label{cor:has-class}
+Let $P$ and $Q$ be the lists built from a graph $G$ in the proof of
+Theorem~\ref{thm:complexity}(3). Every accepted interaction over $X_{P,Q}$ on
+$B$, of any degree, has the residual $[\,]$, and there is one exactly when $G$
+is 3-colourable. So deciding whether $\Igr_B(X)$ has an object, for a closure
+programme $X$ with finitely many indices and a set of symbols $B$, is
+NP-hard, already for the programmes $X_{P,Q}$ with $P$ without variables;
+for these, it is the question whether the series of $\mu(X_{P,Q})_B$ is
+nonzero.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $\Gamma$ be an accepted interaction over $X_{P,Q}$ on $B$. As in the
+proof of Lemma~\ref{lem:two-clauses}, every occurrence of $\Gamma$ is
+required, so $\Gamma$ links all its occurrences and its residual is $[\,]$.
+A link joins two literals of opposite signs, so it joins an occurrence of an
+instance of $P$, whose literals are positive, to one of an instance of $Q$,
+whose literals are negative. Since $V_\Gamma$ is not empty and the lists are
+not, $\Gamma$ has a link, hence an instance $v$ of $Q$. Let $\theta$ be a
+unifier of the equations of $\Gamma$, and for a vertex $p$ of $G$ write
+$x_{p,v}$ for the variable $x_p$ renamed in $v$. The item of $v$ for an edge
+$e$, $\sy c^-(\langle \sy g_e, x_{p_e,v}, x_{q_e,v} \rangle)$, is linked to
+an item $\sy c^+(\langle \sy g_{e'}, \sy k_i, \sy k_j \rangle)$ of an
+instance of $P$, with $i \ne j$; distinct symbols have no unifier, so $e' =
+e$, $\theta(x_{p_e,v}) = \sy k_i$ and $\theta(x_{q_e,v}) = \sy k_j$. Every
+vertex lies on an edge, so $\theta(x_{p,v}) = \sy k_{\kappa(p)}$ for a map
+$\kappa \colon V \to \{1, 2, 3\}$, and $\kappa(p_e) \ne \kappa(q_e)$ for every
+edge $e$: $\kappa$ is a proper colouring of $G$ with three colours.
+Conversely, if $G$ is 3-colourable, then $N(P, Q) = (5!)^{\lvert E \rvert}
+\, \chi_3(G) \ne 0$, and Lemma~\ref{lem:two-clauses} gives an accepted
+interaction of degree $2$. The lists are built in polynomial time, and
+3-colourability is NP-complete \cite{GareyJohnsonStockmeyer1976}, so the
+question is NP-hard. The weights of $X_{P,Q}$ are $1$, so by
+Theorem~\ref{thm:correspondence} each class adds $1 / \lvert\Aut\Gamma\rvert
+> 0$ to the coefficient of $z^{\deg\Gamma} \, [\,]$, and the series of
+$\mu(X_{P,Q})_B$ is nonzero exactly when there is a class.
+\end{proof}
+
 The hardness has two sources. With ground arguments both questions are easy,
 by~(1). With separated variables each link is solved on its own, and only the
 count is hard, as for perfect matchings, whose existence is easy and whose
 number is a permanent. With shared variables the links are solved together,
-and already their existence is hard. In every case the coefficient is a
-finite sum, and it is computable.
+and already their existence is hard. In every case a coefficient is a finite
+sum, and it is computable. Whether some coefficient is nonzero is a question
+about all degrees at once: Corollary~\ref{cor:has-class} shows it NP-hard, and
+we do not claim that it is in NP, since classes of every degree count and we
+give no bound on the degree of a smallest one.
