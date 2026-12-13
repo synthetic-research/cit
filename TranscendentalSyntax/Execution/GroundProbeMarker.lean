@@ -21,7 +21,7 @@ variable {δ : Interaction (Option ι)}
 theorem unique_probe_of_marker [DecidableEq Symbol]
     (ha : δ.Accepted (tested a b P s t m) (selected a b) .closed)
     (hm : GroundInstance (δ.resolvent (tested a b P s t m)) [.term m]) :
-    ∃ n, δ.instances[n]? = some none ∧ ∀ j, δ.instances[j]? = some none → j = n := by
+    ∃ n : Nat, δ.instances[n]? = some none ∧ ∀ j : Nat, δ.instances[j]? = some none → j = n := by
   obtain ⟨_,θ,hθ⟩ := hm
   have hl := hθ.length_eq
   change ((δ.resolvent (tested a b P s t m)).map (Item.subst θ)).length = 1 at hl
@@ -84,18 +84,18 @@ theorem witness_accepted (i : ι) (u v : Term Symbol) (hP : P i = some (u,v))
     simp [witness,Interaction.literal,Interaction.item,tested,family,hP,flowClause]
   have h₃ : (witness i).literal (tested a b P s t m) ⟨1,0⟩ = some ⟨.pos,a,s⟩ := rfl
   have h₄ : (witness i).literal (tested a b P s t m) ⟨1,1⟩ = some ⟨.neg,b,t⟩ := rfl
-  refine ⟨⟨by simp [witness],?_,by decide,?_⟩,⟨witnessSub ρ,?_⟩,?_⟩
+  refine ⟨⟨by simp [witness],?_,by change ([⟨0,0⟩,⟨1,0⟩,⟨0,1⟩,⟨1,1⟩] : List Occurrence).Nodup; decide,?_⟩,⟨witnessSub ρ,?_⟩,?_⟩
   · intro l hl
     simp only [witness,List.mem_cons,List.not_mem_nil,or_false] at hl
     rcases hl with rfl | rfl
-    · exact ⟨_,_,h₁,h₃,Or.inl rfl,by decide,rfl,ρ,Term.var,hu.trans (Term.subst_id s).symm⟩
-    · exact ⟨_,_,h₂,h₄,Or.inr rfl,by decide,rfl,ρ,Term.var,hv.trans (Term.subst_id t).symm⟩
+    · exact ⟨_,_,h₁,h₃,Or.inl rfl,by change Sign.neg ≠ Sign.pos; decide,rfl,ρ,Term.var,hu.trans (Term.subst_id s).symm⟩
+    · exact ⟨_,_,h₂,h₄,Or.inr rfl,by change Sign.pos ≠ Sign.neg; decide,rfl,ρ,Term.var,hv.trans (Term.subst_id t).symm⟩
   · intro n hn
     change n < 2 at hn
     have he : n = 0 ∨ n = 1 := by omega
     rcases he with rfl | rfl
     · exact .refl 0
-    · exact .tail (.refl 0) ⟨_,by simp [witness],Or.inl ⟨rfl,rfl⟩⟩
+    · exact .tail (.refl 0) ⟨(⟨0,0⟩,⟨1,0⟩),by simp [witness],Or.inl ⟨rfl,rfl⟩⟩
   · apply Interaction.solves_equations_iff.mpr
     intro l hl x y hx hy
     simp only [witness,List.mem_cons,List.not_mem_nil,or_false] at hl
@@ -141,7 +141,8 @@ theorem witness_resolvent [DecidableEq Symbol] (i : ι) (u v : Term Symbol)
     refine ⟨Term.var,?_⟩
     unfold Interaction.resolvent
     rw [Interaction.resolventWith,he]
-    simp only [List.filterMap_cons,List.filterMap_nil,hitem,Option.map_some,Item.rename,Item.subst,hm]
+    simp only [List.filterMap_cons,List.filterMap_nil,hitem,Option.map_some,Item.rename,Item.subst]
+    rw [hm (fun y => Term.var (slot 1 y)),hm ((Interaction.unifier (tested a b P s t m) (witness i)).getD Term.var)]
     exact List.Perm.refl _
 
 theorem marker_iff [DecidableEq Symbol] (hne : a ≠ b)
