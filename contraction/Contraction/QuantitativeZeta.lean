@@ -21,7 +21,7 @@ namespace QuantitativeZeta
 open TranscendentalSyntax GroundBasis GroundSemantics
 open scoped BigOperators ENNReal NNReal
 universe v w
-variable {Symbol : Type v} {M : Type w} [AddCancelCommMonoid M]
+variable {Symbol : Type v} {M : Type w}
 
 /-- A single fresh ground instance witnesses precisely subsumption. -/
 theorem encode_instance_iff (e : Nat → Symbol)
@@ -39,12 +39,12 @@ theorem encode_instance_iff (e : Nat → Symbol)
 
 /-- Zeta sum over symbolic supersumers (or, at a ground point,
 over the matching patterns). -/
-noncomputable def zeta (T : Finset (Term Symbol)) (a : Term Symbol → M)
+noncomputable def zeta [AddCommMonoid M] (T : Finset (Term Symbol)) (a : Term Symbol → M)
     (s : Term Symbol) : M := by
   classical
   exact ∑ t ∈ T.filter (fun t => Instance s t), a t
 
-theorem zeta_encode (T : Finset (Term Symbol)) (a : Term Symbol → M)
+theorem zeta_encode [AddCommMonoid M] (T : Finset (Term Symbol)) (a : Term Symbol → M)
     (s : Term Symbol) (e : Nat → Symbol)
     (he : ∀ x y, e x = e y → x = y)
     (hs : ∀ x, e x ∉ symbols s)
@@ -59,7 +59,7 @@ theorem zeta_encode (T : Finset (Term Symbol)) (a : Term Symbol → M)
     fun h => ⟨h.1,(encode_instance_iff e he s t hs (ht t h.1)).mpr h.2⟩⟩
 
 /-- All the symbolic sums are recovered from ground observations. -/
-theorem symbolic_zeta_of_ground (fresh : FreshSupply Symbol)
+theorem symbolic_zeta_of_ground [AddCommMonoid M] (fresh : FreshSupply Symbol)
     (T : Finset (Term Symbol)) (a b : Term Symbol → M)
     (h : ∀ x, GroundTerm x → zeta T a x = zeta T b x) :
     ∀ s, zeta T a s = zeta T b s := by
@@ -79,7 +79,7 @@ theorem symbolic_zeta_of_ground (fresh : FreshSupply Symbol)
 /-- Finite triangular reconstruction: maximal disagreement cannot be
 hidden by strictly more general patterns. No order on variable names
 or arbitrary linear extension of the subsumption preorder is needed. -/
-theorem zeta_injective_on (T : Finset (Term Symbol)) (a b : Term Symbol → M)
+theorem zeta_injective_on [AddCancelCommMonoid M] (T : Finset (Term Symbol)) (a b : Term Symbol → M)
     (hsep : ∀ s ∈ T, ∀ t ∈ T, Variant s t → s = t)
     (h : ∀ s ∈ T, zeta T a s = zeta T b s) :
     ∀ s ∈ T, a s = b s := by
@@ -108,7 +108,7 @@ theorem zeta_injective_on (T : Finset (Term Symbol)) (a b : Term Symbol → M)
 
 /-- Equality of all ground weights implies equality of all finite
 symbolic coefficients on a common variant-separated support. -/
-theorem ground_zeta_injective (fresh : FreshSupply Symbol)
+theorem ground_zeta_injective [AddCancelCommMonoid M] (fresh : FreshSupply Symbol)
     (T : Finset (Term Symbol)) (a b : Term Symbol → M)
     (hsep : ∀ s ∈ T, ∀ t ∈ T, Variant s t → s = t)
     (h : ∀ x, GroundTerm x → zeta T a x = zeta T b x) :
@@ -169,22 +169,22 @@ variable {I J : Type u} [Fintype I] [Fintype J]
 
 /-- Each source index is counted once even when two indices name
 the same pattern or variants of that pattern. -/
-noncomputable def indexedZeta (P : I → Term Symbol) (a : I → M)
+noncomputable def indexedZeta [AddCommMonoid M] (P : I → Term Symbol) (a : I → M)
     (s : Term Symbol) : M := by
   classical
   exact ∑ i ∈ Finset.univ.filter (fun i => Instance s (P i)), a i
 
-noncomputable def classWeight (P : I → Term Symbol) (a : I → M)
+noncomputable def classWeight [AddCommMonoid M] (P : I → Term Symbol) (a : I → M)
     (s : Term Symbol) : M := by
   classical
   exact ∑ i ∈ Finset.univ.filter (fun i => Variant (P i) s), a i
 
-noncomputable def aggregate (P : I → Term Symbol) (a : I → M)
+noncomputable def aggregate [AddCommMonoid M] (P : I → Term Symbol) (a : I → M)
     (s : Term Symbol) : M := by
   classical
   exact ∑ i ∈ Finset.univ.filter (fun i => representative (P i) = s), a i
 
-theorem aggregate_classWeight (P : I → Term Symbol) (a : I → M)
+theorem aggregate_classWeight [AddCommMonoid M] (P : I → Term Symbol) (a : I → M)
     (s : Term Symbol) : aggregate P a (representative s) = classWeight P a s := by
   classical
   unfold aggregate classWeight
@@ -192,7 +192,7 @@ theorem aggregate_classWeight (P : I → Term Symbol) (a : I → M)
   ext i
   simp only [Finset.mem_filter, representative_eq_iff]
 
-theorem zeta_aggregate (P : I → Term Symbol) (a : I → M)
+theorem zeta_aggregate [AddCommMonoid M] (P : I → Term Symbol) (a : I → M)
     (T : Finset (Term Symbol)) (hT : ∀ i, representative (P i) ∈ T)
     (s : Term Symbol) : zeta T (aggregate P a) s = indexedZeta P a s := by
   classical
@@ -204,7 +204,7 @@ theorem zeta_aggregate (P : I → Term Symbol) (a : I → M)
   exact ⟨fun h => h.2.trans (representative_variant (P i)).1,
     fun h => ⟨hT i,h.trans (representative_variant (P i)).2⟩⟩
 
-theorem aggregate_eq_zero_of_absent (P : I → Term Symbol) (a : I → M)
+theorem aggregate_eq_zero_of_absent [AddCommMonoid M] (P : I → Term Symbol) (a : I → M)
     (T : Finset (Term Symbol)) (hT : ∀ i, representative (P i) ∈ T)
     (s : Term Symbol) (hs : s ∉ T) : aggregate P a s = 0 := by
   classical
@@ -216,7 +216,7 @@ theorem aggregate_eq_zero_of_absent (P : I → Term Symbol) (a : I → M)
 /-- Two arbitrary finite indexed programmes have the same ground
 weight function only if every mutual-instantiation class has the
 same total coefficient. No matching of source indices is assumed. -/
-theorem indexed_ground_injective (fresh : FreshSupply Symbol)
+theorem indexed_ground_injective [AddCancelCommMonoid M] (fresh : FreshSupply Symbol)
     (P : I → Term Symbol) (Q : J → Term Symbol) (a : I → M) (b : J → M)
     (h : ∀ x, GroundTerm x → indexedZeta P a x = indexedZeta Q b x) :
     ∀ s, classWeight P a s = classWeight Q b s := by
@@ -254,7 +254,7 @@ theorem indexed_ground_injective (fresh : FreshSupply Symbol)
 
 /-- The converse needs no fresh supply: variant classes have the
 same matching predicates and their aggregated coefficients suffice. -/
-theorem indexed_ground_of_classWeight
+theorem indexed_ground_of_classWeight [AddCommMonoid M]
     (P : I → Term Symbol) (Q : J → Term Symbol) (a : I → M) (b : J → M)
     (h : ∀ s, classWeight P a s = classWeight Q b s) :
     ∀ s, indexedZeta P a s = indexedZeta Q b s := by
@@ -292,7 +292,7 @@ section PairWeights
 universe u
 variable {I J : Type u} [Fintype I] [Fintype J]
 
-theorem indexedZeta_pair (P : I → GroundProbe.Pair Symbol) (a : I → M)
+theorem indexedZeta_pair [AddCommMonoid M] (P : I → GroundProbe.Pair Symbol) (a : I → M)
     (s t : Term Symbol) [Fintype (TranscendentalSyntax.QuantitativeCycle.Matching P s t)] :
     indexedZeta (fun i => pack (P i)) a (.pair s t) =
       ∑ i : TranscendentalSyntax.QuantitativeCycle.Matching P s t, a i.val := by
@@ -303,7 +303,7 @@ theorem indexedZeta_pair (P : I → GroundProbe.Pair Symbol) (a : I → M)
   simp only [Finset.mem_filter,Finset.mem_univ,true_and]
   exact pack_instance (s,t) (P i)
 
-theorem indexedZeta_nonpair (P : I → GroundProbe.Pair Symbol) (a : I → M)
+theorem indexedZeta_nonpair [AddCommMonoid M] (P : I → GroundProbe.Pair Symbol) (a : I → M)
     (x : Term Symbol) (hx : ∀ s t, x ≠ .pair s t) :
     indexedZeta (fun i => pack (P i)) a x = 0 := by
   classical
@@ -356,6 +356,105 @@ theorem finite_probe_classWeight [DecidableEq Symbol]
     exact ENNReal.coe_inj.mp hsum
 
 end PairWeights
+
+
+/-! ## Extended-real coefficients: the infinity mask -/
+
+/-- A pattern is masked when an infinite-weight supersumer covers it. -/
+def Masked (T : Finset (Term Symbol)) (a : Term Symbol → ℝ≥0∞)
+    (s : Term Symbol) : Prop :=
+  ∃ t ∈ T, Instance s t ∧ a t = ∞
+
+theorem masked_of_instance {T : Finset (Term Symbol)} {a : Term Symbol → ℝ≥0∞}
+    {s t : Term Symbol} (h : Instance s t) (ht : Masked T a t) : Masked T a s := by
+  obtain ⟨u,hu,htu,ha⟩ := ht
+  exact ⟨u,hu,h.trans htu,ha⟩
+
+theorem zeta_ne_top_iff (T : Finset (Term Symbol)) (a : Term Symbol → ℝ≥0∞)
+    (s : Term Symbol) : zeta T a s ≠ ∞ ↔ ¬ Masked T a s := by
+  classical
+  unfold zeta
+  rw [ENNReal.sum_ne_top]
+  constructor
+  · intro h ⟨t,ht,hst,ha⟩
+    exact h t (Finset.mem_filter.mpr ⟨ht,hst⟩) ha
+  · intro h t ht ha
+    obtain ⟨htT,hst⟩ := Finset.mem_filter.mp ht
+    exact h ⟨t,htT,hst,ha⟩
+
+theorem zeta_eq_top_iff (T : Finset (Term Symbol)) (a : Term Symbol → ℝ≥0∞)
+    (s : Term Symbol) : zeta T a s = ∞ ↔ Masked T a s := by
+  classical
+  constructor
+  · intro h
+    by_contra hm
+    exact ((zeta_ne_top_iff T a s).mpr hm) h
+  · intro h
+    by_contra hz
+    exact ((zeta_ne_top_iff T a s).mp hz) h
+
+/-- Unmasked patterns form an upward-closed part of the finite
+subsumption order; zeta inversion can be performed there in NNReal. -/
+theorem unmasked_coefficients (T : Finset (Term Symbol)) (a b : Term Symbol → ℝ≥0∞)
+    (hsep : ∀ s ∈ T, ∀ t ∈ T, Variant s t → s = t)
+    (h : ∀ s, zeta T a s = zeta T b s) :
+    ∀ s ∈ T, ¬ Masked T a s → a s = b s := by
+  classical
+  have hm (s : Term Symbol) : Masked T a s ↔ Masked T b s := by
+    rw [← zeta_eq_top_iff,← zeta_eq_top_iff,h s]
+  let U := T.filter (fun s => ¬ Masked T a s)
+  have hu (s : Term Symbol) (hs : s ∈ U) :
+      T.filter (fun t => Instance s t) = U.filter (fun t => Instance s t) := by
+    ext t
+    simp only [U,Finset.mem_filter]
+    exact ⟨fun ⟨ht,hst⟩ =>
+      ⟨⟨ht,fun ht' => (Finset.mem_filter.mp hs).2 (masked_of_instance hst ht')⟩,hst⟩,
+      fun ⟨⟨ht,_⟩,hst⟩ => ⟨ht,hst⟩⟩
+  have ha (s : Term Symbol) (hs : s ∈ U) : a s ≠ ∞ := by
+    obtain ⟨hsT,hsM⟩ := Finset.mem_filter.mp hs
+    exact fun he => hsM ⟨s,hsT,Instance.refl s,he⟩
+  have hb (s : Term Symbol) (hs : s ∈ U) : b s ≠ ∞ := by
+    obtain ⟨hsT,hsM⟩ := Finset.mem_filter.mp hs
+    exact fun he => hsM ((hm s).mpr ⟨s,hsT,Instance.refl s,he⟩)
+  have hz (s : Term Symbol) (hs : s ∈ U) :
+      zeta U (fun t => (a t).toNNReal) s = zeta U (fun t => (b t).toNNReal) s := by
+    have he := congrArg ENNReal.toNNReal (h s)
+    unfold zeta at he ⊢
+    rw [hu s hs,
+      ENNReal.toNNReal_sum (fun t ht => ha t (Finset.mem_filter.mp ht).1),
+      ENNReal.toNNReal_sum (fun t ht => hb t (Finset.mem_filter.mp ht).1)] at he
+    exact he
+  have hf := zeta_injective_on U (fun t => (a t).toNNReal) (fun t => (b t).toNNReal)
+    (fun s hs t ht => hsep s (Finset.mem_filter.mp hs).1 t (Finset.mem_filter.mp ht).1) hz
+  intro s hs hmask
+  have hsU : s ∈ U := Finset.mem_filter.mpr ⟨hs,hmask⟩
+  have he := congrArg (fun x : ℝ≥0 => (x : ℝ≥0∞)) (hf s hsU)
+  rw [ENNReal.coe_toNNReal (ha s hsU),ENNReal.coe_toNNReal (hb s hsU)] at he
+  exact he
+
+/-- Exact observable data: the entire downward infinity mask, and
+the coefficients on its complement. This does not cancel infinity. -/
+theorem extended_zeta_iff (fresh : FreshSupply Symbol)
+    (T : Finset (Term Symbol)) (a b : Term Symbol → ℝ≥0∞)
+    (hsep : ∀ s ∈ T, ∀ t ∈ T, Variant s t → s = t) :
+    (∀ s, GroundTerm s → zeta T a s = zeta T b s) ↔
+      (∀ s, Masked T a s ↔ Masked T b s) ∧
+      (∀ s ∈ T, ¬ Masked T a s → a s = b s) := by
+  classical
+  constructor
+  · intro h
+    have hz := symbolic_zeta_of_ground fresh T a b h
+    refine ⟨fun s => ?_,unmasked_coefficients T a b hsep hz⟩
+    rw [← zeta_eq_top_iff,← zeta_eq_top_iff,hz s]
+  · rintro ⟨hm,hc⟩ s _
+    by_cases hs : Masked T a s
+    · rw [(zeta_eq_top_iff T a s).mpr hs,
+        (zeta_eq_top_iff T b s).mpr ((hm s).mp hs)]
+    · unfold zeta
+      apply Finset.sum_congr rfl
+      intro t ht
+      obtain ⟨htT,hst⟩ := Finset.mem_filter.mp ht
+      exact hc t htT (fun hmt => hs (masked_of_instance hst hmt))
 
 end QuantitativeZeta
 end Contraction
