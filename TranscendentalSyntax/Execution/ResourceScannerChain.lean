@@ -60,7 +60,7 @@ theorem chain_open (is : List ι) : ¬ Edge (chain is) (is.length-1) 0 :=
   fun h => Nat.lt_irrefl _ (chain_edge.mp h).1
 
 theorem chain_disjoint (is : List ι) : (chain is).endpoints.Nodup := by
-  simp only [Interaction.endpoints,chain,List.flatMap_map,Function.comp_def,List.Nodup,List.pairwise_flatMap]
+  simp only [Interaction.endpoints,chain,List.flatMap_map,List.Nodup,List.pairwise_flatMap]
   constructor
   · intro i _
     simp [pos,neg]
