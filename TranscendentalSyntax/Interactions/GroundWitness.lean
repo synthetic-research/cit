@@ -58,16 +58,18 @@ theorem unlinked_ground :
     δ.unlinked (programme P) = (erase δ).unlinked P := by
   simp only [Interaction.unlinked,occurrences_ground P δ,erase_endpoints]
 
+include c in
 theorem item_is_ground {o : Occurrence} {x : Item Symbol}
     (hx : δ.item (programme P) o = some x) : GroundItem x := by
   rw [item_ground P c δ] at hx
   cases h : (erase δ).item P o with
   | none => simp [h] at hx
   | some y =>
-    have he : y.subst (localSub c δ o.inst) = x := Option.some.inj hx
+    have he : y.subst (localSub c δ o.inst) = x := Option.some.inj (by simpa only [h,Option.map_some] using hx)
     rw [← he]
     exact ground_item_subst _ (local_ground c δ _) y
 
+include c in
 theorem literal_is_ground {o : Occurrence} {a : Literal Symbol}
     (ha : δ.literal (programme P) o = some a) : GroundTerm a.arg := by
   have h := item_is_ground P c δ (Interaction.literal_eq_some.mp ha)
@@ -93,13 +95,14 @@ theorem argument_ground (o : Occurrence) :
     simp only [merged_slot]
 
 /-- Grounded literal arguments are unchanged by every substitution. -/
+include c in
 theorem argument_is_ground {o : Occurrence} {t : Term Symbol}
     (ht : δ.argument (programme P) o = some t) : GroundTerm t := by
   rw [argument_ground P c δ] at ht
   cases h : (erase δ).argument P o with
   | none => simp [h] at ht
   | some a =>
-    have he : a.subst (merged c δ) = t := Option.some.inj ht
+    have he : a.subst (merged c δ) = t := Option.some.inj (by simpa only [h,Option.map_some] using ht)
     rw [← he]
     exact ground_term_subst _ (merged_ground c δ) a
 
@@ -113,7 +116,7 @@ theorem solves_ground_iff :
       rw [argument_ground P c δ,ha]; rfl
     have h₂ : δ.argument (programme P) l.2 = some (q.2.subst (merged c δ)) := by
       rw [argument_ground P c δ,hb]; rfl
-    have he := h _ (Interaction.mem_equations_of_mem_links hl h₁ h₂)
+    have he := h _ (Interaction.mem_equations_of_mem_links (δ := δ) hl h₁ h₂)
     simpa only [Term.subst_id] using he
   · intro h q hq
     obtain ⟨l,hl,ha,hb⟩ := Interaction.mem_equations.mp hq
@@ -125,8 +128,8 @@ theorem solves_ground_iff :
       | none => simp [h₂] at hb
       | some t =>
         have he := h _ (Interaction.mem_equations_of_mem_links (δ := erase δ) hl h₁ h₂)
-        have hs : s.subst (merged c δ) = q.1 := Option.some.inj ha
-        have ht : t.subst (merged c δ) = q.2 := Option.some.inj hb
+        have hs : s.subst (merged c δ) = q.1 := Option.some.inj (by simpa only [h₁,Option.map_some] using ha)
+        have ht : t.subst (merged c δ) = q.2 := Option.some.inj (by simpa only [h₂,Option.map_some] using hb)
         change s.subst (merged c δ) = t.subst (merged c δ) at he
         rw [hs,ht] at he
         simpa only [Term.subst_id] using he
@@ -149,13 +152,14 @@ theorem reaches_erase (a b : Nat) :
   constructor
   · intro h
     induction h with
-    | refl n => exact .refl n
+    | refl => exact .refl _
     | tail _ he ih => exact .tail ih he
   · intro h
     induction h with
-    | refl n => exact .refl n
+    | refl => exact .refl _
     | tail _ he ih => exact .tail ih he
 
+include c in
 theorem admissible_erase {A : Symbol → Prop}
     (h : δ.Admissible (programme P) A) : (erase δ).Admissible P A := by
   refine ⟨?_,?_,h.disjoint,?_⟩
@@ -172,8 +176,8 @@ theorem admissible_erase {A : Symbol → Prop}
       cases h₂ : (erase δ).literal P l.2 with
       | none => simp [h₂] at hb
       | some b' =>
-        have hea : a'.subst (localSub c δ l.1.inst) = a := Option.some.inj ha
-        have heb : b'.subst (localSub c δ l.2.inst) = b := Option.some.inj hb
+        have hea : a'.subst (localSub c δ l.1.inst) = a := Option.some.inj (by simpa only [h₁,Option.map_some] using ha)
+        have heb : b'.subst (localSub c δ l.2.inst) = b := Option.some.inj (by simpa only [h₂,Option.map_some] using hb)
         rw [← hea,← heb] at hc
         rw [← hea,Literal.subst_symbol] at hA
         exact ⟨a',b',rfl,rfl,hA,hc.of_subst⟩
@@ -194,7 +198,7 @@ theorem admissible_lift {A : Symbol → Prop}
       Interaction.argument_eq_some.mpr ⟨a,ha,rfl⟩
     have he₂ : (erase δ).argument P l.2 = some (b.arg.rename (slot l.2.inst)) :=
       Interaction.argument_eq_some.mpr ⟨b,hb,rfl⟩
-    have he := hs _ (Interaction.mem_equations_of_mem_links hl he₁ he₂)
+    have he := hs _ (Interaction.mem_equations_of_mem_links (δ := erase δ) hl he₁ he₂)
     change (a.arg.rename (slot l.1.inst)).subst (merged c δ) =
       (b.arg.rename (slot l.2.inst)).subst (merged c δ) at he
     rw [Term.subst_rename,Term.subst_rename] at he
@@ -207,6 +211,7 @@ theorem admissible_lift {A : Symbol → Prop}
   · intro n hn
     exact (reaches_erase δ 0 n).mpr (h.connected n (by simpa using hn))
 
+include c in
 theorem complete_closed_iff {A : Symbol → Prop} :
     δ.Complete (programme P) A .closed ↔ (erase δ).Complete P A .closed := by
   constructor
@@ -219,7 +224,7 @@ theorem complete_closed_iff {A : Symbol → Prop} :
     cases he : (erase δ).literal P o with
     | none => simp [he] at ha
     | some b =>
-      have hb : b.subst (localSub c δ o.inst) = a := Option.some.inj ha
+      have hb : b.subst (localSub c δ o.inst) = a := Option.some.inj (by simpa only [he,Option.map_some] using ha)
       rw [← hb] at hA
       exact h o b he hA
 
@@ -248,7 +253,7 @@ theorem resolvent_ground (μ : Nat → Term Symbol) :
     change some (((x.subst (localSub c δ o.inst)).rename (slot o.inst)).subst μ) =
       some ((x.rename (slot o.inst)).subst (merged c δ))
     congr 1
-    have hg := ground_item_subst _ (local_ground c δ _) x
+    have hg := ground_item_subst (localSub c δ o.inst) (local_ground c δ o.inst) x
     rw [show (x.subst (localSub c δ o.inst)).rename (slot o.inst) =
       x.subst (localSub c δ o.inst) from hg _,hg μ]
     rw [Item.rename,Item.subst_comp]
