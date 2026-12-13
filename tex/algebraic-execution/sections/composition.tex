@@ -94,338 +94,16 @@ the requirement in every extension. Programmes carry their labels among their
 obligations, and sums and executions keep this.
 \end{remark}
 
-\subsection{The laws and their exact conditions}
-
-\begin{theorem}[Exact conditions]\label{thm:classification}
-Let $L$ be a set of labels, $B$ and $B'$ sets of symbols, and $R$ a
-requirement set; write $\E_B := \E_{B,R}$ and $\Img := \Img_{B,R}$, and work
-in $\series{\Lam_L}$.
-\begin{enumerate}
-\item \emph{Image.} $\E_B[F] \in \series{\Img}$ for every $F$. Moreover
-  $\E_B[G] = G$ for every $G \in \series{\Img \cap \Lam_L}$ if and only if
-  $L$ is in the covering regime for $B$ and $R$.
-\item \emph{Module law.} $\E_B[F G] = \E_B[F] \, G$ for every $F$ and every
-  $G$ with no occurrence on $B$, whatever $L$. It holds for every $F$ and
-  every $G \in \series{\Img \cap \Lam_L}$ if and only if $L$ is in the full
-  regime for $B$ and $R$.
-\item \emph{Tower.} $\E_{B'} \E_B = \E_{B \cup B'}$ on $\series{\Lam_L}$ if
-  and only if $L$ is in the covering regime for $B \cap B'$ and $R$. In
-  particular it holds for every $L$ and $R$ when $B \cap B' = \emptyset$.
-\end{enumerate}
-\end{theorem}
-% status: by hand, proof in the paper; computed, checks L2 and L3 and the
-% exact-conditions check of Appendix A
-
-\begin{proof}
-\emph{Sufficiency.} (1) $\cp_{B,R}$ projects onto $\Img$. Let $K \in \Img
-\cap \Lam_L$ be a configuration. An admissible pair of $K$ on $B$ has labels
-that form an edge of $\Graph_B[L]$; in the covering regime one end lies in
-$R$, and it is on $B$, so $K$ would have a required occurrence. So $\D_B K =
-0$, and $\E_B[K] = \cp_{B,R} K = K$.
-(2) If $G$ has no occurrence on $B$, then $\D_B^k(F G) = \D_B^k(F) \, G$ for
-every $k$, by Proposition~\ref{prop:laws}(3), and
-$\cp_{B,R}(H G) = \cp_{B,R}(H) \, G$ for every $H$, since $\cp_{B,R}$ is a
-homomorphism that fixes $G$ (Proposition~\ref{prop:closure}). Now let $L$ be
-in the full regime, and let $K, K' \in \Lam_L$ be configurations, with
-$K' \in \Img$. An admissible pair on $B$ of $K K'$ with an end $p$ in $K'$
-has labels that form an edge of $\Graph_B[L]$, so the label of $p$ lies in
-$R$ and $p$ is required on $B$, which is impossible. So every admissible pair
-on $B$ of $K K'$ lies in $K$, and $\D_B(K K') = \D_B(K) \, K'$ by
-Lemma~\ref{lem:separate}. Since $\D_B K \in \Lam_L$, induction gives
-$\D_B^k(K K') = \D_B^k(K) \, K'$, and the projection is handled as before.
-(3) Let $V$ be the span of the configurations of $\Lam_L$ with no occurrence
-required on $B$; it contains the image of $\cp_{B,R}$ on $\Lam_L$. A
-configuration in $V$ has no admissible pair on $B \cap B'$, by the argument
-of~(1) applied to $\Graph_{B \cap B'}[L]$, since an occurrence on
-$B \cap B'$ with its label in $R$ is required on $B$. Contraction on
-$B' \setminus B$ keeps labels and removes no occurrence on $B$, so it maps $V$
-into $V$. Hence on $V$ the operator $\D_{B'} = \D_{B' \setminus B} +
-\D_{B \cap B'}$ equals $\D_{B' \setminus B}$, and $e^{\D_{B'}} =
-e^{\D_{B' \setminus B}}$. By Proposition~\ref{prop:laws}(2), $\cp_{B,R}$
-commutes with $\D_{B' \setminus B}$; by Proposition~\ref{prop:laws}(1) the
-contractions commute; and by Proposition~\ref{prop:closure}(1),
-\[
-  \E_{B'} \E_B
-  = \cp_{B',R} e^{\D_{B' \setminus B}} \cp_{B,R} e^{\D_B}
-  = \cp_{B',R} \cp_{B,R} e^{\D_{B' \setminus B}} e^{\D_B}
-  = \cp_{B \cup B', R} \, e^{\D_{B \cup B'}}.
-\]
-When $B \cap B' = \emptyset$ the graph $\Graph_{B \cap B'}[L]$ has no edge.
-
-\emph{Necessity.} Let $\{\ell, \ell'\}$ be an edge of $\Graph_{B''}[L]$, with
-$B'' = B$ for~(1) and~(2) and $B'' = B \cap B'$ for~(3), and let $\rho$
-rename the variables of $\ell'$ apart from those of $\ell$. The labelled
-configuration
-\[
-  K := [\lab{\ell}{\ell}, \lab{\rho(\ell')}{\ell'}]
-\]
-lies in $\Lam_L$ and satisfies (W1). Its only pair is admissible on $B''$, and
-solvable: if $\ell = f^+(t)$ and $\ell' = f^-(u)$, a common instance
-$\sigma(t) = \sigma'(u)$ gives a unifier of $t \eqd \rho(u)$, equal to
-$\sigma$ on the variables of $t$ and to $\sigma' \circ \rho^{-1}$ on those of
-$\rho(u)$. It contracts to $[\,]$.
-(1) and (3): suppose that neither end lies in $R$. Then $K \in \Img$, and
-$\E_B[z K] = z K + z [\,] \ne z K$. For~(3), $z K + z[\,] \in \Img$ is
-contracted again on $B'$, so
-\[
-  \E_{B'} \E_B [z K] = z K + 2 z [\,], \qquad
-  \E_{B \cup B'}[z K] = z K + z [\,].
-\]
-(2): suppose that $\ell' \notin R$, and take $F = z [\lab{\ell}{\ell}]$ and
-$G = z [\lab{\ell'}{\ell'}] \in \Img$. Then $F G = z^2 K$, and $\E_B[F G]$
-contains the term $z^2 [\,]$, while $\E_B[F] \, G = \cp_{B,R}(F) \, G$ is $0$
-or $z^2 K$.
-\end{proof}
-
-So in the full regime $\E_{B,R}$ is a \emph{conditional expectation} of
-$\series{\Lam_L}$ onto its subalgebra $\series{\Img \cap \Lam_L}$: a
-projection onto the subalgebra that is linear over it. In the covering regime
-it is an idempotent with the tower property, linear only against factors with
-no occurrence on $B$. The witnesses need two literals of the same symbol, so
-products create the pairs that break the laws: in the second, $F$ and $G$
-alone have no admissible pair. The exact conditions read as follows.
-
-\begin{center}
-\begin{tabular}{@{}L{0.5\linewidth}L{0.4\linewidth}@{}}
-\toprule
-law & condition on $R$ and $\Graph[L]$\\
-\midrule
-correspondence (Theorem~\ref{thm:correspondence}) & none\\
-tower on disjoint selections & none\\
-module law, factor with no occurrence on the selection & none\\
-idempotence on $B$; tower on $B$ and $B'$ & $R$ covers $\Graph_B[L]$;
-  $R$ covers $\Graph_{B \cap B'}[L]$\\
-full module law: a conditional expectation & $R$ contains every vertex of
-  $\Graph_B[L]$ with an edge\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\noindent We call these the \emph{unconditional}, \emph{covering} and
-\emph{full} regimes of composition. Execution is the same in all of them;
-they decide which laws of composition hold. Where the tower fails, it fails
-in one way: $\E_{B'} \E_B$ is an execution in which the pairs on
-$B \cap B'$ with no required end count twice
-(Section~\ref{sec:multiplicities}). Under closure every set of labels is in
-the full regime, and the theorem gives back the closure algebra.
-
-\begin{corollary}[Closure is a conditional expectation]\label{thm:tower}
-Under closure, for sets of symbols $A$ and $B$ and $F \in \series{\Lam}$,
-\begin{leftdisplay}
-&\textup{(1)} && \E_A[G] = G \text{ for } G \text{ with no occurrence on }
-  A, \qquad \E_A[F] \in \series{\Img_A},\\
-&\textup{(2)} && \E_A[F G] = \E_A[F] \, G \text{ for } G \text{ with no
-  occurrence on } A,\\
-&\textup{(3)} && \E_B\bigl[\E_A[F]\bigr] = \E_{A \cup B}[F].
-\end{leftdisplay}
-The same holds on $\series{\Alg}$, with $G \in \series{\Free{A}}$ and
-$\E_A[F] \in \series{\Free{A}}$.
-\end{corollary}
-% status: partly Lean: on the unlabelled algebra,
-% Contraction.expectation_of_isFreeSeries and
-% Contraction.isFreeSeries_expectation (1),
-% Contraction.expectation_mul_of_isFreeSeries (2) and
-% Contraction.expectation_expectation (3), at main 5614c167; by hand: the
-% labelled form, proof in the paper; computed, checks L2 and L3 of Appendix A
-
-\begin{proof}
-Under closure $\Img_A$ is spanned by the configurations with no occurrence on
-$A$, and every $L$ is in the full regime for every selection, so
-Theorem~\ref{thm:classification} applies with $L$ the set of all labels. On
-$\Alg$, apply it to $\iota F$ and $\iota G$, which satisfy (W1), and map back
-by $\Forget$, which carries $\E_{A}$ to $\E_A$ by
-Corollary~\ref{cor:closure-forgets}.
-\end{proof}
-
-The name is earned twice over: in the ground case $\E_A$ is a formal Gaussian
-expectation (Section~\ref{sec:goi}), and in general it has the algebraic
-properties that define conditional expectations onto subalgebras. Item~(3) is
-the \emph{tower property} of iterated conditional expectations.
-
-\subsection{Staging and the module law on series}
-
-For a fixed requirement set $R$ write $S_B := \log \E_{B,R}[e^S]$, as in
-Definition~\ref{def:execution}.
-
-\begin{corollary}[Staging and the module law]\label{cor:series-laws}
-Let $S, T \in z\series{\Lam_L}$ and fix $R$.
-\begin{enumerate}
-\item If $T$ has no occurrence on $B$, then $(S + T)_B = S_B + T$. If
-  moreover $L$ is in the covering regime for $B \cap B'$ and $R$, which holds
-  whenever $B \cap B' = \emptyset$, then
-  \[
-    (S_B + T)_{B'} = (S + T)_{B \cup B'}.
-  \]
-\item If $L$ is in the full regime for $B$ and $R$, the same two identities
-  hold for every $T \in z\series{\Img_{B,R} \cap \Lam_L}$.
-\item The conditions are exact: $(S_B)_{B'} = S_{B \cup B'}$ holds for every
-  $S \in z\series{\Lam_L}$ if and only if $L$ is in the covering regime for
-  $B \cap B'$ and $R$; and $(S + T)_B = S_B + T$ holds for all
-  $S \in z\series{\Lam_L}$ and $T \in z\series{\Img_{B,R} \cap \Lam_L}$ if
-  and only if $L$ is in the full regime for $B$ and $R$.
-\end{enumerate}
-\end{corollary}
-% status: by hand, proof in the paper; computed, the exact-conditions check
-% of Appendix A
-
-\begin{proof}
-(1) The configurations of $e^T$ are products of those of $T$, so they have
-no occurrence on $B$. By Theorem~\ref{thm:classification}(2),
-$e^{(S + T)_B} = \E_B[e^S e^T] = \E_B[e^S] \, e^T = e^{S_B + T}$. By
-Theorem~\ref{thm:classification}(3) and~(2),
-\[
-  e^{(S + T)_{B \cup B'}} = \E_{B \cup B'}\bigl[e^S e^T\bigr]
-  = \E_{B'}\bigl[\E_B[e^S e^T]\bigr]
-  = \E_{B'}\bigl[\E_B[e^S] \, e^T\bigr]
-  = e^{(S_B + T)_{B'}}.
-\]
-Take logarithms. Every series here lies in $\series{\Lam_L}$, since
-contraction keeps labels.
-(2) The same computation, with the full module law; the full regime for $B$
-implies the covering regime for $B \cap B'$. Here $e^T \in
-\series{\Img_{B,R}}$, since $\Img_{B,R}$ is a subalgebra.
-(3) Sufficiency is~(1) and~(2) with $T = 0$ and with $T$ as stated. For
-necessity take the witnesses of Theorem~\ref{thm:classification}. In degree
-$1$, $S_B = z \E_B[s_1] + O(z^2)$, where $s_1$ is the coefficient of $z$ in $S$. With
-$S = z K$ and neither end of the edge in $R$, the degree-$1$ terms are
-$z (K + 2[\,])$ for $(S_B)_{B'}$ and $z(K + [\,])$ for $S_{B \cup B'}$. With
-$S = z[\lab{\ell}{\ell}]$ and $T = z[\lab{\ell'}{\ell'}]$, where
-$\ell' \notin R$: no configuration of $e^S$ or $e^T$ has an admissible pair,
-since their labels all have one sign; so $S_B = \cp_{B,R}(S)$, and $S_B + T$
-has no term in $[\,]$. In degree $2$, $(S + T)_B$ has the term $\E_B[S T] -
-\cp_{B,R}(S) \, T$ from $\log$, and this is $z^2 [\,]$.
-\end{proof}
-
-The degree-$2$ computation in~(3) uses that $\cp_{B,R}$ is a homomorphism:
-the terms of $\E_B[e^{S + T}]$ in degree $2$ are $\cp_{B,R}(S^2/2 + S T +
-T^2/2) + z^2[\,]$, and those of $\frac12(\cp_{B,R}(S) + T)^2$ cancel all but
-$z^2 [\,]$.
-
-Two consequences hold with no condition at all. A selection on which nothing
-is linked changes nothing, and executions on disjoint parts can be done
-apart.
-
-\begin{corollary}[Independent parts]\label{cor:independent}
-Fix $R$, and let $S, T \in z\series{\Lam}$.
-\begin{enumerate}
-\item $S_\emptyset = S$, and $(S + T)_A = S_A + T$ when $T$ has no occurrence
-  on $A$.
-\item If $S$ has no occurrence on $B$ and $T$ none on $A$, then
-  \[
-    (S + T)_{A \cup B} = S_A + T_B.
-  \]
-\item Under closure, (1) and (2) hold for $S, T \in z\series{\Alg}$, with
-  ``no literal on'' in place of ``no occurrence on''.
-\end{enumerate}
-\end{corollary}
-% status: partly Lean: (3), Contraction.hide_empty,
-% Contraction.hide_add_of_isFreeSeries and Contraction.hide_union_add, at main
-% 5614c167; by hand: (1) and (2), proof in the paper
-
-\begin{proof}
-(1) $\D_\emptyset = 0$, and $\cp_{\emptyset,R}$ is the identity, since no
-occurrence is on $\emptyset$; so $\E_\emptyset$ is the identity. The rest is
-Corollary~\ref{cor:series-laws}(1). (2) Let $L$ be the set of labels of $S$
-and $T$. No label in $L$ is a literal on $A \cap B$, so $\Graph_{A \cap
-B}[L]$ has no edge, and $L$ is in the covering regime for $A \cap B$. By
-Corollary~\ref{cor:series-laws}(1), $(S + T)_{A \cup B} = (S_A + T)_B$. The
-labels of $S_A$ are labels of $S$, so $S_A$ has no occurrence on $B$, and
-the module law gives $(T + S_A)_B = T_B + S_A$. The sets $A$ and $B$ need not
-be disjoint. (3) Apply (1) and (2) to $\iota S$ and $\iota T$, which have no
-occurrence where $S$ and $T$ have no literal, and map back by $\Forget$, by
-Corollary~\ref{cor:closure-forgets}.
-\end{proof}
-
-Under closure on $\Alg$ these are the familiar laws.
-
-\begin{corollary}[Staging under closure]\label{cor:staging}
-Under closure, for $S, T \in z\series{\Alg}$ with no literal of $T$ on $A$,
-\[
-  (S_A + T)_B = (S + T)_{A \cup B},
-  \qquad\text{in particular}\qquad
-  (S_A)_B = S_{A \cup B}.
-\]
-\end{corollary}
-% status: Lean Contraction.hide_hide_add and Contraction.hide_hide, at main
-% 5614c167; computed, check C4 of Appendix A
-
-\begin{proof}
-Under closure $\iota S$ and $\iota T$ are in the full regime for every
-selection, and $\iota T$ has no occurrence on $A$; apply
-Corollary~\ref{cor:series-laws}(1) and map back by $\Forget$, using
-Corollary~\ref{cor:closure-forgets} at each execution.
-\end{proof}
-
-So under closure the executions form an action of the monoid of sets of
-symbols under union: $S_\emptyset = S$, and executing in two stages is
-executing at once, with no hypothesis on symmetries.
-
-\subsection{Invariant pairs and the semilattice action}
-
-\begin{definition}[Invariant pairs]\label{def:invariant}
-An algebraic programme $(S, O)$ is \emph{invariant} when every label of $S$
-lies in $O$, each up to renaming.
-\end{definition}
-
-The weighted image $\mu(X)$ of a programme is invariant, by the
-representation invariant.
-
-\begin{proposition}[The semilattice action]\label{prop:action}
-Invariant pairs are closed under sums and under execution, and on them
-execution is a strict action of the semilattice $(\mathcal{P}(\Sym), \cup,
-\emptyset)$:
-\[
-  (S, O)_\emptyset = (S, O), \qquad
-  \bigl((S, O)_A\bigr)_B = (S, O)_{A \cup B}.
-\]
-In particular execution is idempotent, $((S, O)_A)_A = (S, O)_A$, and
-commutative, $((S, O)_A)_B = ((S, O)_B)_A$. The module law
-$(S + T, O)_A = (S_A + T, O)$ holds for every $T$ with no occurrence on $A$
-whose labels lie in $O$.
-\end{proposition}
-% status: partly Lean: under closure on the unlabelled algebra,
-% Contraction.hide_empty and Contraction.hide_hide, at main 5614c167; by hand:
-% the rest, proof in the paper
-
-\begin{proof}
-The labels of $S + T$ are labels of $S$ or of $T$, and those of $S_A$ are
-labels of $S$, since contraction keeps labels and the projection only
-removes configurations; execution keeps $O$, and sums take the union of the
-obligations. The first identity is Corollary~\ref{cor:independent}(1). The
-labels of $S$ lie in $O$, so by Lemma~\ref{lem:regimes-source}(1) they are in
-the full regime for every selection, hence in the covering regime for
-$A \cap B$, and Corollary~\ref{cor:series-laws}(1) with $T = 0$ gives the
-second. The module law is Corollary~\ref{cor:series-laws}(1).
-\end{proof}
-
-Off the invariant, execution is an action of multiplicities.
-Section~\ref{sec:multiplicities} extends execution to functions $m$ from
-symbols to natural numbers, with $(S, O)_A$ the case $m = 1_A$, and shows
-that $((S, O)_m)_{m'} = (S, O)_{m + m'}$ for every algebraic programme
-(Corollary~\ref{cor:multiplicities}). Its first nontrivial instance is the
-smallest one: with $O = \emptyset$ and
-$S = z[\lab{\sy c^+}{\sy c^+}, \lab{\sy c^-}{\sy c^-}]$, in degree $1$,
-$(S_{\sy c})_{\sy c} = S_{2 \cdot 1_{\sy c}}$ is $S + 2z[\,]$ while
-$S_{\sy c}$ is $S + z[\,]$, since the second stage contracts again the pair
-that nothing requires. On invariant pairs no pair is free, and the action of
-multiplicities reduces to the semilattice action
-(Corollary~\ref{cor:staging-monoid}(4)). The full regime is not closed under
-sums, as noted after Definition~\ref{def:graph}: the pairs
-$(z[\lab{\sy c^+}{\sy c^+}], \emptyset)$ and
-$(z[\lab{\sy c^-}{\sy c^-}], \emptyset)$ are each in the full regime on
-$\sy c$, while their sum $(S', \emptyset)$ has, in degree $2$,
-$(S'_{\sy c})_{\sy c} = S'_{2 \cdot 1_{\sy c}}$ with the term $2z^2[\,]$ and
-$S'_{\sy c}$ with $z^2[\,]$. Invariance is the condition that sums keep.
-
 \subsection{Staging adds multiplicities}\label{sec:multiplicities}
 
 Outside the covering regime staging is not union
-(Corollary~\ref{cor:series-laws}(3)), but it does not fail at random. A pair
+(Corollary~\ref{cor:staging-monoid}(3)), but it does not fail at random. A pair
 neither of whose labels is required can be contracted at every stage whose
 selection contains its symbol, and a second stage contracts it again.
 Counting, for each symbol, the stages that contain it gives an exact law of
 staging, in every regime. Throughout this subsection $R$ is a fixed
-requirement set, and free and forced are relative to it.
+requirement set, free and forced are relative to it, and
+$S_B := \log \E_{B,R}[e^S]$, as in Definition~\ref{def:execution}.
 
 \begin{definition}[Free pairs and multiplicities]\label{def:multiplicity}
 \leavevmode
@@ -624,9 +302,8 @@ So staging commutes even where it is not union, and~(3) is its exact form:
 executing on $A$ and then on $B$ contracts the free pairs on $A \cap B$ once
 more. On $\series{\Lam_L}$ the extra operator $\Dfree_{A \cap B}$ vanishes
 exactly when no edge of $\Graph_{A \cap B}[L]$ is free, that is, in the
-covering regime for $A \cap B$, which gives the sufficiency in
-Theorem~\ref{thm:classification}(3) again. The next corollary gives all the
-laws of staging that hold on the series over a set of labels.
+covering regime for $A \cap B$. The next corollary gives all the laws of
+staging that hold on the series over a set of labels.
 
 \begin{corollary}[The laws of staging]\label{cor:staging-monoid}
 Let $L$ be a set of labels. Let $\Sym_{\mathrm{free}}$ be the set of the
@@ -658,14 +335,10 @@ $\E_f := \E_{\{f\},R}$.
 \item \emph{The tower.} $\E_{B',R} \E_{B,R} = \E_{B \cup B',R}$ on
   $\series{\Lam_L}$ if and only if $L$ is in the covering regime for
   $B \cap B'$ and $R$.
-\item \emph{The semilattice action.} If no edge of $\Graph_{\Sym}[L]$ is
-  free, in particular if $R = \Req(O)$ and every label in $L$ lies in $O$,
-  then $\E_{m,R} = \E_{|m|,R}$ on $\series{\Lam_L}$ for every
-  multiplicity $m$. Hence $((S, O)_A)_B = (S, O)_{A \cup B}$ for every
-  invariant pair $(S, O)$.
 \end{enumerate}
 \end{corollary}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; computed, (3) in check L3 and in the
+% exact-conditions check of Appendix A
 
 \begin{proof}
 Contraction and the projections keep labels, so on $\series{\Lam_L}$ only
@@ -683,11 +356,16 @@ values and $|m| \cap \Sym_{\mathrm{cov}}$ determine; and so does
 $\cp_{|m|,R}$, which reads only the occurrences on $|m|$ whose labels lie in
 $R$. \emph{Necessity.} The two witnesses lie in $\Lam_L$ and satisfy (W1).
 Suppose that $m_f \ne m'_f$ for some $f \in \Sym_{\mathrm{free}}$. Take a
-free edge $\{\ell, \ell'\}$ of $\Graph_{\{f\}}[L]$, and
-$K := [\lab{\ell}{\ell}, \lab{\rho(\ell')}{\ell'}]$, with $\rho$ renaming
-apart, as in the proof of Theorem~\ref{thm:classification}. Its only pair is
-free, on $f$, and solvable, and it contracts to $[\,]$; neither occurrence
-is required. So $\D_{m,R} K = m_f \, [\,]$, and
+free edge $\{\ell, \ell'\}$ of $\Graph_{\{f\}}[L]$, let $\rho$ rename the
+variables of $\ell'$ apart from those of $\ell$, and let
+\[
+  K := [\lab{\ell}{\ell}, \lab{\rho(\ell')}{\ell'}].
+\]
+Its only pair is free, on $f$, and solvable: if $\ell = f^+(t)$ and
+$\ell' = f^-(u)$, a common instance $\sigma(t) = \sigma'(u)$ gives a unifier
+of $t \eqd \rho(u)$, equal to $\sigma$ on the variables of $t$ and to
+$\sigma' \circ \rho^{-1}$ on those of $\rho(u)$. It contracts to $[\,]$,
+and neither occurrence is required. So $\D_{m,R} K = m_f \, [\,]$, and
 \[
   \E_{m,R}[z K] = z K + m_f \, z [\,],
 \]
@@ -719,23 +397,13 @@ on $B \cap B'$, where the first is $2$. By~(1) the two operators agree on
 $\series{\Lam_L}$ exactly when no symbol of $B \cap B'$ lies in
 $\Sym_{\mathrm{free}}$, that is, when no edge of $\Graph_{B \cap B'}[L]$ is
 free: the covering regime for $B \cap B'$.
-
-(4) If every label in $L$ lies in $O$, two complementary labels in $L$ are
-partners of each other in $O$, so both lie in $\Req(O)$, and no edge is
-free. With $\Sym_{\mathrm{free}} = \emptyset$, (1) gives
-$\E_{m,R} = \E_{|m|,R}$, since $m$ and $1_{|m|}$ have the same support. For
-an invariant pair, take for $L$ the labels of $S$; then
-$((S, O)_A)_B = (S, O)_{1_A + 1_B} = (S, O)_{A \cup B}$, by
-Corollary~\ref{cor:multiplicities}(1).
 \end{proof}
 
-Items~(3) and~(4) are the tower of Theorem~\ref{thm:classification}(3) and
-the action of Proposition~\ref{prop:action}, recovered. The corollary is
-about the operators on all the series over $L$, and its two witnesses are
-what tells multiplicities apart. It does not describe the action on one
-series, which may identify more multiplicities, since the values can block
-the pairs that the labels allow. With constants $\sy a$ and $\sy b$ and
-$R = \emptyset$, the labels of
+The corollary is about the operators on all the series over $L$, and its
+two witnesses are what tells multiplicities apart. It does not describe the
+action on one series, which may identify more multiplicities, since the
+values can block the pairs that the labels allow. With constants $\sy a$ and
+$\sy b$ and $R = \emptyset$, the labels of
 $S = z \, [\lab{\sy c^+(\sy a)}{\sy c^+(x)}, \lab{\sy c^-(\sy b)}{\sy c^-(x)}]$
 form a free edge on $\sy c$, while no pair in the copies of its clause is
 solvable, so $S_m = S$ for every $m$.
@@ -848,24 +516,308 @@ obligations $\{\sy c^+(x), \sy c^-(x)\}$ every pair is forced, and every
 number of stages gives $-\log(1 - z) \, [\,]$, the execution in one stage.
 \end{example}
 
+\subsection{The laws and their exact conditions}
+
+\begin{theorem}[Exact conditions]\label{thm:classification}
+Let $L$ be a set of labels, $B$ a set of symbols, and $R$ a
+requirement set; write $\E_B := \E_{B,R}$ and $\Img := \Img_{B,R}$, and work
+in $\series{\Lam_L}$.
+\begin{enumerate}
+\item \emph{Image.} $\E_B[F] \in \series{\Img}$ for every $F$. Moreover
+  $\E_B[G] = G$ for every $G \in \series{\Img \cap \Lam_L}$ if and only if
+  $L$ is in the covering regime for $B$ and $R$.
+\item \emph{Module law.} $\E_B[F G] = \E_B[F] \, G$ for every $F$ and every
+  $G$ with no occurrence on $B$, whatever $L$. It holds for every $F$ and
+  every $G \in \series{\Img \cap \Lam_L}$ if and only if $L$ is in the full
+  regime for $B$ and $R$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper; computed, check L2 and the
+% exact-conditions check of Appendix A
+
+\begin{proof}
+\emph{Sufficiency.} (1) $\cp_{B,R}$ projects onto $\Img$. Let $K \in \Img
+\cap \Lam_L$ be a configuration. An admissible pair of $K$ on $B$ has labels
+that form an edge of $\Graph_B[L]$; in the covering regime one end lies in
+$R$, and it is on $B$, so $K$ would have a required occurrence. So $\D_B K =
+0$, and $\E_B[K] = \cp_{B,R} K = K$.
+(2) If $G$ has no occurrence on $B$, then $\D_B^k(F G) = \D_B^k(F) \, G$ for
+every $k$, by Proposition~\ref{prop:laws}(3), and
+$\cp_{B,R}(H G) = \cp_{B,R}(H) \, G$ for every $H$, since $\cp_{B,R}$ is a
+homomorphism that fixes $G$ (Proposition~\ref{prop:closure}). Now let $L$ be
+in the full regime, and let $K, K' \in \Lam_L$ be configurations, with
+$K' \in \Img$. An admissible pair on $B$ of $K K'$ with an end $p$ in $K'$
+has labels that form an edge of $\Graph_B[L]$, so the label of $p$ lies in
+$R$ and $p$ is required on $B$, which is impossible. So every admissible pair
+on $B$ of $K K'$ lies in $K$, and $\D_B(K K') = \D_B(K) \, K'$ by
+Lemma~\ref{lem:separate}. Since $\D_B K \in \Lam_L$, induction gives
+$\D_B^k(K K') = \D_B^k(K) \, K'$, and the projection is handled as before.
+
+\emph{Necessity.} Let $\{\ell, \ell'\}$ be an edge of $\Graph_B[L]$, and
+build from it the labelled configuration
+$K := [\lab{\ell}{\ell}, \lab{\rho(\ell')}{\ell'}]$ as in the proof of
+Corollary~\ref{cor:staging-monoid}(1). It lies in $\Lam_L$ and satisfies
+(W1); its only pair is admissible on $B$, and solvable, and it contracts to
+$[\,]$.
+(1): suppose that neither end lies in $R$. Then $K \in \Img$, and
+$\E_B[z K] = z K + z [\,] \ne z K$.
+(2): suppose that $\ell' \notin R$, and take $F = z [\lab{\ell}{\ell}]$ and
+$G = z [\lab{\ell'}{\ell'}] \in \Img$. Then $F G = z^2 K$, and $\E_B[F G]$
+contains the term $z^2 [\,]$, while $\E_B[F] \, G = \cp_{B,R}(F) \, G$ is $0$
+or $z^2 K$.
+\end{proof}
+
+So in the full regime $\E_{B,R}$ is a \emph{conditional expectation} of
+$\series{\Lam_L}$ onto its subalgebra $\series{\Img \cap \Lam_L}$: a
+projection onto the subalgebra that is linear over it. In the covering regime
+it is an idempotent with the tower property, linear only against factors with
+no occurrence on $B$. The witnesses need two literals of the same symbol, so
+products create the pairs that break the laws: in the second, $F$ and $G$
+alone have no admissible pair. The exact conditions read as follows.
+
+\begin{center}
+\begin{tabular}{@{}L{0.5\linewidth}L{0.4\linewidth}@{}}
+\toprule
+law & condition on $R$ and $\Graph[L]$\\
+\midrule
+correspondence (Theorem~\ref{thm:correspondence}) & none\\
+tower on disjoint selections & none\\
+module law, factor with no occurrence on the selection & none\\
+idempotence on $B$; tower on $B$ and $B'$ & $R$ covers $\Graph_B[L]$;
+  $R$ covers $\Graph_{B \cap B'}[L]$\\
+full module law: a conditional expectation & $R$ contains every vertex of
+  $\Graph_B[L]$ with an edge\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent We call these the \emph{unconditional}, \emph{covering} and
+\emph{full} regimes of composition. Execution is the same in all of them;
+they decide which laws of composition hold. Where the tower fails, it fails
+in one way: $\E_{B'} \E_B$ is an execution in which the pairs on
+$B \cap B'$ with no required end count twice
+(Section~\ref{sec:multiplicities}). Under closure every set of labels is in
+the full regime, and the theorem, with Corollary~\ref{cor:staging-monoid}(3),
+gives back the closure algebra.
+
+\begin{corollary}[Closure is a conditional expectation]\label{thm:tower}
+Under closure, for sets of symbols $A$ and $B$ and $F \in \series{\Lam}$,
+\begin{leftdisplay}
+&\textup{(1)} && \E_A[G] = G \text{ for } G \text{ with no occurrence on }
+  A, \qquad \E_A[F] \in \series{\Img_A},\\
+&\textup{(2)} && \E_A[F G] = \E_A[F] \, G \text{ for } G \text{ with no
+  occurrence on } A,\\
+&\textup{(3)} && \E_B\bigl[\E_A[F]\bigr] = \E_{A \cup B}[F].
+\end{leftdisplay}
+The same holds on $\series{\Alg}$, with $G \in \series{\Free{A}}$ and
+$\E_A[F] \in \series{\Free{A}}$.
+\end{corollary}
+% status: partly Lean: on the unlabelled algebra,
+% Contraction.expectation_of_isFreeSeries and
+% Contraction.isFreeSeries_expectation (1),
+% Contraction.expectation_mul_of_isFreeSeries (2) and
+% Contraction.expectation_expectation (3), at main 5614c167; by hand: the
+% labelled form, proof in the paper; computed, checks L2 and L3 of Appendix A
+
+\begin{proof}
+Under closure $\Img_A$ is spanned by the configurations with no occurrence on
+$A$, and every $L$ is in the full regime for every selection, hence in the
+covering regime. So, with $L$ the set of all labels,
+Theorem~\ref{thm:classification} gives~(1) and~(2), and
+Corollary~\ref{cor:staging-monoid}(3) gives~(3). On
+$\Alg$, apply them to $\iota F$ and $\iota G$, which satisfy (W1), and map back
+by $\Forget$, which carries $\E_{A}$ to $\E_A$ by
+Corollary~\ref{cor:closure-forgets}.
+\end{proof}
+
+The name is earned twice over: in the ground case $\E_A$ is a formal Gaussian
+expectation (Section~\ref{sec:goi}), and in general it has the algebraic
+properties that define conditional expectations onto subalgebras. Item~(3) is
+the \emph{tower property} of iterated conditional expectations.
+
+\subsection{Staging and the module law on series}
+
+For a fixed requirement set $R$ write $S_B := \log \E_{B,R}[e^S]$, as in
+Definition~\ref{def:execution}.
+
+\begin{corollary}[Staging and the module law]\label{cor:series-laws}
+Let $S, T \in z\series{\Lam_L}$ and fix $R$.
+\begin{enumerate}
+\item If $T$ has no occurrence on $B$, then $(S + T)_B = S_B + T$. If
+  moreover $L$ is in the covering regime for $B \cap B'$ and $R$, which holds
+  whenever $B \cap B' = \emptyset$, then
+  \[
+    (S_B + T)_{B'} = (S + T)_{B \cup B'}.
+  \]
+\item If $L$ is in the full regime for $B$ and $R$, the same two identities
+  hold for every $T \in z\series{\Img_{B,R} \cap \Lam_L}$.
+\item The conditions are exact: $(S_B)_{B'} = S_{B \cup B'}$ holds for every
+  $S \in z\series{\Lam_L}$ if and only if $L$ is in the covering regime for
+  $B \cap B'$ and $R$; and $(S + T)_B = S_B + T$ holds for all
+  $S \in z\series{\Lam_L}$ and $T \in z\series{\Img_{B,R} \cap \Lam_L}$ if
+  and only if $L$ is in the full regime for $B$ and $R$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper; computed, the exact-conditions check
+% of Appendix A
+
+\begin{proof}
+(1) The configurations of $e^T$ are products of those of $T$, so they have
+no occurrence on $B$. By Theorem~\ref{thm:classification}(2),
+$e^{(S + T)_B} = \E_B[e^S e^T] = \E_B[e^S] \, e^T = e^{S_B + T}$. By
+Corollary~\ref{cor:staging-monoid}(3) and Theorem~\ref{thm:classification}(2),
+\[
+  e^{(S + T)_{B \cup B'}} = \E_{B \cup B'}\bigl[e^S e^T\bigr]
+  = \E_{B'}\bigl[\E_B[e^S e^T]\bigr]
+  = \E_{B'}\bigl[\E_B[e^S] \, e^T\bigr]
+  = e^{(S_B + T)_{B'}}.
+\]
+Take logarithms. Every series here lies in $\series{\Lam_L}$, since
+contraction keeps labels.
+(2) The same computation, with the full module law; the full regime for $B$
+implies the covering regime for $B \cap B'$. Here $e^T \in
+\series{\Img_{B,R}}$, since $\Img_{B,R}$ is a subalgebra.
+(3) Sufficiency is~(1) and~(2) with $T = 0$ and with $T$ as stated. For
+necessity take the witnesses of Corollary~\ref{cor:staging-monoid}(1) and
+Theorem~\ref{thm:classification}(2). In degree
+$1$, $S_B = z \E_B[s_1] + O(z^2)$, where $s_1$ is the coefficient of $z$ in $S$. With
+$S = z K$ and neither end of the edge in $R$, the degree-$1$ terms are
+$z (K + 2[\,])$ for $(S_B)_{B'}$ and $z(K + [\,])$ for $S_{B \cup B'}$. With
+$S = z[\lab{\ell}{\ell}]$ and $T = z[\lab{\ell'}{\ell'}]$, where
+$\ell' \notin R$: no configuration of $e^S$ or $e^T$ has an admissible pair,
+since their labels all have one sign; so $S_B = \cp_{B,R}(S)$, and $S_B + T$
+has no term in $[\,]$. In degree $2$, $(S + T)_B$ has the term $\E_B[S T] -
+\cp_{B,R}(S) \, T$ from $\log$, and this is $z^2 [\,]$.
+\end{proof}
+
+The degree-$2$ computation in~(3) uses that $\cp_{B,R}$ is a homomorphism:
+the terms of $\E_B[e^{S + T}]$ in degree $2$ are $\cp_{B,R}(S^2/2 + S T +
+T^2/2) + z^2[\,]$, and those of $\frac12(\cp_{B,R}(S) + T)^2$ cancel all but
+$z^2 [\,]$.
+
+Two consequences hold with no condition at all. A selection on which nothing
+is linked changes nothing, and executions on disjoint parts can be done
+apart.
+
+\begin{corollary}[Independent parts]\label{cor:independent}
+Fix $R$, and let $S, T \in z\series{\Lam}$.
+\begin{enumerate}
+\item $S_\emptyset = S$, and $(S + T)_A = S_A + T$ when $T$ has no occurrence
+  on $A$.
+\item If $S$ has no occurrence on $B$ and $T$ none on $A$, then
+  \[
+    (S + T)_{A \cup B} = S_A + T_B.
+  \]
+\item Under closure, (1) and (2) hold for $S, T \in z\series{\Alg}$, with
+  ``no literal on'' in place of ``no occurrence on''.
+\end{enumerate}
+\end{corollary}
+% status: partly Lean: (3), Contraction.hide_empty,
+% Contraction.hide_add_of_isFreeSeries and Contraction.hide_union_add, at main
+% 5614c167; by hand: (1) and (2), proof in the paper
+
+\begin{proof}
+(1) $\D_\emptyset = 0$, and $\cp_{\emptyset,R}$ is the identity, since no
+occurrence is on $\emptyset$; so $\E_\emptyset$ is the identity. The rest is
+Corollary~\ref{cor:series-laws}(1). (2) Let $L$ be the set of labels of $S$
+and $T$. No label in $L$ is a literal on $A \cap B$, so $\Graph_{A \cap
+B}[L]$ has no edge, and $L$ is in the covering regime for $A \cap B$. By
+Corollary~\ref{cor:series-laws}(1), $(S + T)_{A \cup B} = (S_A + T)_B$. The
+labels of $S_A$ are labels of $S$, so $S_A$ has no occurrence on $B$, and
+the module law gives $(T + S_A)_B = T_B + S_A$. The sets $A$ and $B$ need not
+be disjoint. (3) Apply (1) and (2) to $\iota S$ and $\iota T$, which have no
+occurrence where $S$ and $T$ have no literal, and map back by $\Forget$, by
+Corollary~\ref{cor:closure-forgets}.
+\end{proof}
+
+Under closure on $\Alg$ these are the familiar laws.
+
+\begin{corollary}[Staging under closure]\label{cor:staging}
+Under closure, for $S, T \in z\series{\Alg}$ with no literal of $T$ on $A$,
+\[
+  (S_A + T)_B = (S + T)_{A \cup B},
+  \qquad\text{in particular}\qquad
+  (S_A)_B = S_{A \cup B}.
+\]
+\end{corollary}
+% status: Lean Contraction.hide_hide_add and Contraction.hide_hide, at main
+% 5614c167; computed, check C4 of Appendix A
+
+\begin{proof}
+Under closure $\iota S$ and $\iota T$ are in the full regime for every
+selection, and $\iota T$ has no occurrence on $A$; apply
+Corollary~\ref{cor:series-laws}(1) and map back by $\Forget$, using
+Corollary~\ref{cor:closure-forgets} at each execution.
+\end{proof}
+
+So under closure the executions form an action of the monoid of sets of
+symbols under union: $S_\emptyset = S$, and executing in two stages is
+executing at once, with no hypothesis on symmetries.
+
+\subsection{Invariant pairs and the semilattice action}
+
+\begin{definition}[Invariant pairs]\label{def:invariant}
+An algebraic programme $(S, O)$ is \emph{invariant} when every label of $S$
+lies in $O$, each up to renaming.
+\end{definition}
+
+The weighted image $\mu(X)$ of a programme is invariant, by the
+representation invariant.
+
+\begin{proposition}[The semilattice action]\label{prop:action}
+Invariant pairs are closed under sums and under execution, and on them
+execution is a strict action of the semilattice $(\mathcal{P}(\Sym), \cup,
+\emptyset)$:
+\[
+  (S, O)_\emptyset = (S, O), \qquad
+  \bigl((S, O)_A\bigr)_B = (S, O)_{A \cup B}.
+\]
+In particular execution is idempotent, $((S, O)_A)_A = (S, O)_A$, and
+commutative, $((S, O)_A)_B = ((S, O)_B)_A$. The module law
+$(S + T, O)_A = (S_A + T, O)$ holds for every $T$ with no occurrence on $A$
+whose labels lie in $O$.
+\end{proposition}
+% status: partly Lean: under closure on the unlabelled algebra,
+% Contraction.hide_empty and Contraction.hide_hide, at main 5614c167; by hand:
+% the rest, proof in the paper
+
+\begin{proof}
+The labels of $S + T$ are labels of $S$ or of $T$, and those of $S_A$ are
+labels of $S$, since contraction keeps labels and the projection only
+removes configurations; execution keeps $O$, and sums take the union of the
+obligations. The first identity is Corollary~\ref{cor:independent}(1). The
+labels of $S$ lie in $O$, so by Lemma~\ref{lem:regimes-source}(1) they are in
+the full regime for every selection, hence in the covering regime for
+$A \cap B$, and Corollary~\ref{cor:series-laws}(1) with $T = 0$ gives the
+second. The module law is Corollary~\ref{cor:series-laws}(1).
+\end{proof}
+
+Off the invariant, execution is an action of multiplicities.
+Section~\ref{sec:multiplicities} extends execution to functions $m$ from
+symbols to natural numbers, with $(S, O)_A$ the case $m = 1_A$, and shows
+that $((S, O)_m)_{m'} = (S, O)_{m + m'}$ for every algebraic programme
+(Corollary~\ref{cor:multiplicities}). Its first nontrivial instance is the
+smallest one: with $O = \emptyset$ and
+$S = z[\lab{\sy c^+}{\sy c^+}, \lab{\sy c^-}{\sy c^-}]$, in degree $1$,
+$(S_{\sy c})_{\sy c} = S_{2 \cdot 1_{\sy c}}$ is $S + 2z[\,]$ while
+$S_{\sy c}$ is $S + z[\,]$, since the second stage contracts again the pair
+that nothing requires. On invariant pairs no pair is free, since two
+complementary labels in $O$ are partners of each other, so both lie in
+$\Req(O)$; by Corollary~\ref{cor:staging-monoid}(1), the action of
+multiplicities then reduces to the semilattice action. The full regime is not
+closed under sums, as noted after Definition~\ref{def:graph}: the pairs
+$(z[\lab{\sy c^+}{\sy c^+}], \emptyset)$ and
+$(z[\lab{\sy c^-}{\sy c^-}], \emptyset)$ are each in the full regime on
+$\sy c$, while their sum $(S', \emptyset)$ has, in degree $2$,
+$(S'_{\sy c})_{\sy c} = S'_{2 \cdot 1_{\sy c}}$ with the term $2z^2[\,]$ and
+$S'_{\sy c}$ with $z^2[\,]$. Invariance is the condition that sums keep.
+
 \begin{remark}[Where multiplicities show]\label{rem:multiplicities-scope}
-A programme carries its labels among its obligations, and sums and
-executions of programmes keep this. If two labels of a programme are
-complementary, each is a partner of the other in its obligations, so both
-are required. So relative to its own obligations no link is free, every
-factor $c_m(\Gamma)$ is $1$, and by Corollary~\ref{cor:staging-monoid}(4)
-the action of multiplicities reduces to the semilattice action of
-Proposition~\ref{prop:action}. Under closure every literal is required, and
-the same holds. For programmes, staging,
-$\mu((X_A)_B) = \mu(X_{A \cup B})$, always holds
-(Corollary~\ref{cor:laws-programmes}(1)), and multiplicities do not show.
-They show where the obligations are a fixed parameter and the inputs are
-arbitrary: for the algebraic programmes that are not invariant, that is,
-for the operators $\E_{B,R}$ with any requirement set, and for the
+Multiplicities show only where the obligations are a fixed parameter and the
+inputs are arbitrary: for the algebraic programmes that are not invariant,
+that is, for the operators $\E_{B,R}$ with any requirement set, and for the
 interactions of a programme relative to a fixed set of obligations, as in
-Theorem~\ref{thm:correspondence}. There Corollary~\ref{cor:series-laws}(3)
-says where staging is union, and Theorem~\ref{thm:multiplicities} says what
-staging is everywhere.
+Theorem~\ref{thm:correspondence}.
 \end{remark}
 
 \subsection{Forgetting labels and uncolouring}
