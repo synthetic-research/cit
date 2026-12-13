@@ -2988,11 +2988,13 @@ theorem scalar_zero_of_weight_support
     rw [list_weight_ne_zero,list_weight_ne_zero]
     exact forall_congr' fun i => forall_congr' fun _ => not_congr (h i)
   change groupoidWeight w δ = 0 ↔ groupoidWeight v δ = 0
-  rw [← not_iff_not]
+  apply not_iff_not.mp
+  change groupoidWeight w δ ≠ 0 ↔ groupoidWeight v δ ≠ 0
   unfold groupoidWeight
-  rw [ENNReal.div_ne_zero,ENNReal.div_ne_zero]
-  exact and_congr hprod Iff.rfl
+  exact ENNReal.div_ne_zero.trans
+    ((and_congr hprod Iff.rfl).trans ENNReal.div_ne_zero.symm)
 
+omit [DecidableEq Symbol] in
 theorem indexedZeta_inflate [Fintype I] (P : I → Term Symbol) (w : I → ℝ≥0∞)
     (s : Term Symbol) :
     indexedZeta P (supportInflate ∘ w) s = supportInflate (indexedZeta P w s) := by
@@ -3013,11 +3015,14 @@ theorem indexedZeta_inflate [Fintype I] (P : I → Term Symbol) (w : I → ℝ�
     simp [supportInflate]
   · have he : ∃ i ∈ F, w i ≠ 0 := by
       by_contra hn
-      push_neg at hn
-      exact h (Finset.sum_eq_zero hn)
+      apply h
+      apply Finset.sum_eq_zero
+      intro i hi
+      by_contra hwi
+      exact hn ⟨i,hi,hwi⟩
     obtain ⟨i,hi,hwi⟩ := he
-    rw [show supportInflate (∑ i ∈ F,w i) = ∞ from if_neg h]
-    exact ENNReal.sum_eq_top.mpr ⟨i,hi,if_neg hwi⟩
+    rw [show supportInflate (∑ i ∈ F,w i) = ∞ from by simp [supportInflate,h]]
+    exact ENNReal.sum_eq_top.mpr ⟨i,hi,by simp [supportInflate,hwi]⟩
 
 /-- Qualitative ground support determines whether the actual
 contextual scalar is zero, even for arbitrary clause contexts. -/
@@ -3035,8 +3040,11 @@ theorem contextual_zero_of_ground_support [Fintype I] [Fintype J]
     apply (indexed_normal_iff fresh _ _ _ _).mp
     intro s hs
     rw [indexedZeta_inflate,indexedZeta_inflate]
-    unfold supportInflate
-    rw [h s hs]
+    by_cases hz : indexedZeta (fun i => pack (P i)) w s = 0
+    · have hz' := (h s hs).mp hz
+      simp [supportInflate,hz,hz']
+    · have hz' : indexedZeta (fun j => pack (Q j)) v s ≠ 0 := fun he => hz ((h s hs).mpr he)
+      simp [supportInflate,hz,hz']
   have he := contextual_normal_adequacy a b P Q (supportInflate ∘ w)
     (supportInflate ∘ v) hn C c A
   unfold contextualScalar
@@ -3070,7 +3078,8 @@ theorem logSeries_zero_iff (x : ℝ≥0∞) :
     simp
 
 theorem add_one_eq_one_iff (x : ℝ≥0∞) : x + 1 = 1 ↔ x = 0 := by
-  exact (show x + 1 = 0 + 1 ↔ x = 0 from ENNReal.add_left_inj ENNReal.one_ne_top)
+  simpa only [zero_add] using
+    (ENNReal.add_left_inj (a := (1 : ℝ≥0∞)) (b := x) (c := 0) ENNReal.one_ne_top)
 
 /-- At source offset exactly one, the complete observational
 invariant is qualitative ground support, not the weighted normal
