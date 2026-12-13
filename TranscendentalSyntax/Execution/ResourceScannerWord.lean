@@ -1,5 +1,5 @@
 import TranscendentalSyntax.Execution.ResourceScannerPrincipal
-import TranscendentalSyntax.Execution.ResourcePathReading
+import TranscendentalSyntax.Interactions.Slots
 
 /-!
 # Reading finite words with actual instance-slot scoping
