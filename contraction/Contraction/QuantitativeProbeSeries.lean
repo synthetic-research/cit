@@ -18,7 +18,7 @@ open TranscendentalSyntax.QuantitativeCycle
 open GroundSemantics
 open scoped ENNReal BigOperators
 
-universe u v
+universe u v u'
 variable {ι : Type u} {Symbol : Type v}
 variable {a b : Symbol} {P : ι → Term Symbol × Term Symbol} {s t : Term Symbol}
 
@@ -385,7 +385,7 @@ noncomputable def probeUnionEquiv (J : Type u) :
 
 /-- Injectively relabelling source indices preserves automorphisms,
 not just the existence of an isomorphism. -/
-noncomputable def reindexAutEquiv {J K : Type u} (f : J → K)
+noncomputable def reindexAutEquiv {J : Type u} {K : Type u'} (f : J → K)
     (hf : Function.Injective f) (δ : Interaction J) :
     InstanceIso δ δ ≃ InstanceIso (δ.reindex f) (δ.reindex f) := by
   let e : Fin δ.instances.length ≃ Fin (δ.reindex f).instances.length :=
@@ -432,7 +432,7 @@ noncomputable def reindexAutEquiv {J K : Type u} (f : J → K)
     change e (e.symm (g.toEquiv (e (e.symm n)))) = g.toEquiv n
     rw [e.apply_symm_apply, e.apply_symm_apply]
 
-theorem groupoidWeight_reindex_injective {J K : Type u} (f : J → K)
+theorem groupoidWeight_reindex_injective {J : Type u} {K : Type u'} (f : J → K)
     (hf : Function.Injective f) (δ : Interaction J) (w : K → ℝ≥0∞) :
     groupoidWeight w (δ.reindex f) = groupoidWeight (w ∘ f) δ := by
   have ha : InstanceIso.autCard (δ.reindex f) = InstanceIso.autCard δ :=
