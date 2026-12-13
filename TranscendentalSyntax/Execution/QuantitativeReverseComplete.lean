@@ -102,7 +102,7 @@ theorem reverse_cycle_complete (a b : Symbol) (P : ι → Term Symbol × Term Sy
     rw [dite_eq_left he]
     let τ := Classical.choose (hm n (Classical.choose he) (Classical.choose_spec he))
     have h : (P (Classical.choose he)).1.subst τ = s ∧
-        (P (Classical.choose he)).2.subst τ = t := Classical.choose_spec _
+        (P (Classical.choose he)).2.subst τ = t := Classical.choose_spec (hm n (Classical.choose he) (Classical.choose_spec he))
     change (P i).1.subst τ = s ∧ (P i).2.subst τ = t
     rw [← hj]
     exact h
