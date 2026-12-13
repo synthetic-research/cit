@@ -835,7 +835,7 @@ both exactly when its value is a literal on $B$; and isomorphisms read only
 indices and links. Relative to fixed obligations the two groundings differ
 (Example~\ref{ex:ground-labels}).
 
-Until Remark~\ref{rem:grounding-groups}, $X$ has trivial groups. For an
+In the rest of this subsection, $X$ has trivial groups. For an
 interaction $\Gamma$ over $X$ on $B$, let $\Var_\Gamma$ be the set of the
 variables $x_v$ of the values of its lists. Its \emph{ground solutions} are
 the maps $\tau \colon \Var_\Gamma \to \Herb$ with $\tau(t) = \tau(u)$ for
@@ -1128,42 +1128,6 @@ $\mu((X_1^\gr)_B)$ and $\infty$ in $\mu((X_2^\gr)_B)$. The residual programme
 forgets the number of hidden parameters of each class; with these numbers,
 Corollary~\ref{cor:grounding-counts} recovers the counts of the grounding.
 \end{example}
-
-\begin{remark}[Groups]\label{rem:grounding-groups}
-For a programme $X$ with groups, the grounding keeps them. An element
-$g \in G_j$ acts on $L_j$ by a symmetry $s$ with a renaming $\rho$ of the
-values, which $s$ determines on the variables of the values, since
-$e_{s(p)} = \rho(e_p)$ for every position $p$; so $G_j$ acts on the ground
-substitutions of $L_j$ by $g \cdot \sigma := \sigma \circ \rho^{-1}$. The
-grounding has one index for each $j$ and each orbit, with a representative
-$\sigma$: the list $\sigma(L_j)$, the degree $n_j$, the weight $w_j$, and the
-stabiliser of $\sigma$ as group, acting by the symmetries of its elements,
-which are symmetries of $\sigma(L_j)$. The lists of an orbit are variants of
-$\sigma(L_j)$, so orbit--stabiliser gives the grounding the weighted image of
-the programme with trivial groups that has one index $(j, \sigma)$ of weight
-$w_j / |G_j|$ for each ground substitution, and again $\mu(X^\gr) =
-\mu(X)^\gr$. In particular $\mu(X_B)^\gr$, in
-Corollary~\ref{cor:grounding-counts}, is the weighted image of the grounding
-of the residual programme $X_B$, whose groups are the automorphism groups of
-the classes. The grounding and the programme with trivial groups have
-different interaction groupoids. On the empty set of symbols the accepted
-interactions are the single instances, whose automorphism groups are the
-groups of their clauses; and for the clause
-$[\sy c^+(x), \sy c^+(y)]$ with the group of order $2$ that exchanges its
-positions, the grounding has the index of $x, y \mapsto \nil$ with that
-group, where the programme with trivial groups has an index of half the
-weight and no automorphism. So only the weights agree. With the grounding
-that keeps the groups, Theorem~\ref{thm:grounding} and
-Corollary~\ref{cor:grounding-counts} hold for programmes with groups, with
-these changes in the proofs: an isomorphism $(\alpha, g)$ acts on ground
-solutions through the renaming of Lemma~\ref{lem:residual-functor}; the
-instance $v^\tau$ belongs to the index of the orbit of $\tau_v$, whose
-representative $\sigma$ satisfies $\tau_v = c_v \cdot \sigma$ for a chosen
-$c_v \in G_{j(v)}$, and the occurrence $(v, p)$ goes to the position
-$s_v^{-1}(p)$ of $v^\tau$, where $s_v$ is the symmetry of $c_v$; and
-$(\alpha, g)$ goes to the isomorphism with the group elements
-$c'^{-1}_{\alpha(v)} \, g_v \, c_v$, which lie in the stabilisers.
-\end{remark}
 
 \subsection{Counts: the cycle-index form}\label{sec:cycle-index}
 
