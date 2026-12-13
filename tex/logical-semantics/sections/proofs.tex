@@ -593,8 +593,14 @@ $\tau_{K_H}$, and $\tau_{K_G} \tau_{K_H}$ into $\tau_{K_G}$, as above; then
 By Danos and Regnier's theorem, a proof net comes from a proof of $F$, which
 a $*$-autonomous category
 interprets by a point of $F$ in every interpretation of the atoms. The
-forgetful functor preserves the structure, so this point is the series of
-the net: the wires of the axioms.
+forgetful functor preserves the structure, so this point is the
+interpretation of the proof in $\Prog$, which is the series of the net, the
+wires of its axioms. Indeed, by induction on a cut-free proof: an axiom is
+interpreted by the unit of a duality, the wires of an identity
+(Theorem~\ref{thm:prog}); the tensor of two morphisms is their sum; the
+linear distributivity of the tensor rule, the par rule and exchange are
+structural isomorphisms of the compact closed category $\Prog$, hence wires
+between relabelled copies; and composing with wires relabels.
 
 Conversely, let $S$ be a uniform point of $F$. Given a unary
 interpretation, a switching and tests $\tau_i$, we consider the accepted
@@ -642,10 +648,28 @@ leaves is $J$, for each $J$ in the partition. Then $W_J = 1$, and in every
 unary interpretation, any choice of one clause for each $J$, with the block
 tests, is an accepted interaction.} By (a) and~(b) an accepted interaction
 is such a choice, with its links determined, and it has no automorphism but
-the identity. In the free interpretation all choices are accepted. Consider
-the side of $S$ of the link at a leaf $i$. By
-Lemma~\ref{lem:block-tests}(2), the product of the $W_J$ on this side is
-$1$. The side consists of the $J$ that contains $i$, of block tests, and of
+the identity. In the free interpretation all choices are accepted: a
+choice links every literal, and each of its equations binds a variable of
+a block test that occurs once, so it is complete and solvable; and it is
+connected, since its graph, with a vertex for each $J$ and each block and
+an edge for each leaf, is the same for every choice, and is the graph of an
+accepted interaction, which exists by Lemma~\ref{lem:block-tests}(3) and is
+a choice. Consider the side of $S$
+of the link at a leaf $i$ of a block $K$, and a \emph{side choice}: one
+clause for each $J$ on this side, with the block tests on it. The side
+choices are the accepted interactions of the execution of
+Lemma~\ref{lem:block-tests}(2) whose residual lies at $i$. Indeed, a side
+choice is part of a choice, which is accepted, and only the link at $i$
+leaves it, so it is connected, solvable and complete on the leaves outside
+$K$. Conversely, such an interaction, completed by an instance of $\tau_K$
+and side choices at the other leaves of $K$, is accepted, since each new
+equation binds a variable of $\tau_K$ that occurs once; so it is a choice,
+by (a) and~(b), and the interaction is its side. A side choice has one
+instance for each $J$ and each block on its side, so side choices have no
+automorphism but the identity and are pairwise not isomorphic, and their
+total weight is the product of the $W_J$ on the side. By
+Lemma~\ref{lem:block-tests}(2), where $p_i$ is one literal of weight $1$,
+this product is $1$. The side consists of the $J$ that contains $i$, of block tests, and of
 the sides of other links, for which the product is $1$ too; so $W_J = 1$. In
 any unary interpretation, the accepted choices then have the total weight
 $1$, by Lemma~\ref{lem:block-tests}(3), and all choices have the total
@@ -677,9 +701,9 @@ $X$ replaced by $X_0 \otimes X_1$, and so $X^\perp$ by $X_0^\perp \parr
 X_1^\perp$; let $B$ interpret $X_0 \otimes X_1$ in the free
 interpretation, on the symbols $\sy b_0$ and $\sy b_1$. Its only
 point is $[\sy b_0^+(y)] + [\sy b_1^+(y)]$. Its tests are the series of
-total weight $1$ with clauses $[\sy b_0^-(y), \sy b_1^-(y)]$ and $[\sy
-b_0^-(y), \sy b_1^-(y')]$, since execution $\sy b_0$ against $[\sy b_0^+(y)]$
-must leave $[\sy b_1^-(y)]$, and conversely. Let
+total weight $1$ whose clauses are among $[\sy b_0^-(y), \sy b_1^-(y)]$ and
+$[\sy b_0^-(y), \sy b_1^-(y')]$, since executing $\sy b_0$ against $[\sy
+b_0^+(y)]$ must leave $[\sy b_1^-(y)]$, and conversely. Let
 \begin{leftdisplay}
 &A := \bigl(\{\sy a\},\ \{[\sy a^+(c_0)] + [\sy a^+(c_1)]\},\ \{[\sy
   a^-(c_0), \sy a^-(c_1)]\}\bigr),\\
@@ -707,7 +731,7 @@ two choices that differ for one of them only would give two clauses of
 $S'$ whose sets of leaves meet without being equal, against~(b) for
 $S'$ and $F'$, which uses only the free interpretation.
 
-By (b), (c) and~(e), $S$ is the series of a linking of $F$. By~(a), its
+By (b) to~(e), $S$ is the series of a linking of $F$. By~(a), its
 wires and the block tests of any switching form a tree, so the linking is a
 proof net.
 \end{proof}
@@ -787,7 +811,7 @@ for slack types with closed sides (Theorem~\ref{thm:closed-proofs}). We
 first describe the biorthogonals of some sets of points.
 
 \begin{lemma}[Moments]\label{lem:moments}
-Let $\mathcal{F} = \{[\,]\}$, $d \ge 1$ and $m > 0$, and let $L$ be a set of
+Let $\mathcal{F} = \{[\,]\}$, $d \ge 1$ and $0 < m < \infty$, and let $L$ be a set of
 points of an interface $R$ such that, for every $u \in L$, the clauses of
 $u$ have no plain term and $d$ literals each, and $\aug(u) = m$. Then every
 point in $L^{\circ\circ}$ has the same properties.
@@ -963,8 +987,8 @@ $\mathbin{\hat{\otimes}}$ and $\mathbin{\hat{\parr}}$.
 \begin{proof}
 For a block $K$, let $R_K$ be the interface of its leaves, and $\Sigma_K$
 the set of the sums $\sum_{i \in K} p_i$ of a point of each of its
-leaves. The points of a leaf $X$ are those of the type of $X$, and the
-points of a leaf $X^\perp$ are the tests of the type of $X$, relabelled:
+leaves. The points of a leaf $X$ are those of the slack type that
+interprets $X$, and the points of a leaf $X^\perp$ are its tests, relabelled:
 closed sets of single literals. So $\Sigma_K$ is closed, by
 Lemma~\ref{lem:sums}.
 
@@ -992,9 +1016,11 @@ $\Sigma_K$, which is~(2) for $F$.
 \begin{theorem}[Closed sides characterise the proofs]\label{thm:closed-proofs}
 Let $\mathcal{F} = \{[\,]\}$. For slack types with closed sides, with the
 connectives $\mathbin{\hat{\otimes}}$ and $\mathbin{\hat{\parr}}$, the uniform
-points of a formula are exactly the series of its proof nets. A
-series that is a point of the formula in the interpretations of
-Remark~\ref{rem:slack-closed} is already the series of a proof net.
+points of a formula are exactly the series of its proof nets. If the
+formula has $k$ different atoms, a series that is a point of it in the $8 +
+k$ interpretations of Remark~\ref{rem:slack-closed}, or in its $8 + \lceil
+\log_2 k \rceil$ interpretations with binary codes, is already the series
+of a proof net.
 \end{theorem}
 % status: by hand, proof in the paper
 
