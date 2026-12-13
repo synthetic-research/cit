@@ -242,8 +242,11 @@ Around these results:
   it counts the permutations that solve a system of equations. When no
   variable is shared between the items of a clause, it is a permanent, and
   whether it is nonzero is decided in polynomial time; with shared
-  variables, that question is NP-complete, and whether an execution has a
-  class at all, in any degree, is NP-hard (Corollary~\ref{cor:has-class}).
+  variables, that question is NP-complete. Whether an execution has a class
+  at all, in any degree, is undecidable, by an encoding of Turing machines
+  in~\PaperIII\ (Corollary~\ref{cor:has-class-undecidable}), and NP-hard
+  already for the programmes of two clauses built from graphs, on which it
+  is decidable (Corollary~\ref{cor:has-class}).
 \item \emph{Gaussian integration and the geometry of interaction}
   (Section~\ref{sec:goi}). Without variables, the expectation is a formal
   Gaussian expectation and the correspondence is Wick's theorem. For
@@ -363,9 +366,12 @@ set of obligations, and which Section~\ref{sec:two-routes} compares with the
 algebraic form, for the groupoid form of staging with multiplicities, and
 for what is known about staging on sets and on counts. \PaperIII\ studies the
 logical semantics of the same execution: the tests of orthogonality, the
-category of programmes at $z = 1$, and its types.
+category of programmes at $z = 1$, and its types. We cite it for the
+encoding of Turing machines that makes the existence of a class undecidable.
 
-Every theorem, proposition, lemma and corollary is proved in the paper. The
+Every theorem, proposition, lemma and corollary is proved in the paper,
+except the hardness in Corollary~\ref{cor:has-class-undecidable}, which
+\PaperIII\ proves. The
 closure case on the unlabelled algebra is also proved in Lean, in the
 library \cite{TSRepo}, in the following forms: Facts~\ref{fact:tidy}
 and~\ref{fact:staged}; Lemmas~\ref{lem:stages} and~\ref{lem:separate};

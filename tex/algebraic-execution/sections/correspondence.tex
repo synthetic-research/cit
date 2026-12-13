@@ -716,6 +716,50 @@ count is hard, as for perfect matchings, whose existence is easy and whose
 number is a permanent. With shared variables the links are solved together,
 and already their existence is hard. In every case a coefficient is a finite
 sum, and it is computable. Whether some coefficient is nonzero is a question
-about all degrees at once: Corollary~\ref{cor:has-class} shows it NP-hard, and
-we do not claim that it is in NP, since classes of every degree count and we
-give no bound on the degree of a smallest one.
+about all degrees at once. On the programmes of
+Corollary~\ref{cor:has-class} it is the 3-colourability of a graph:
+decidable, but NP-hard. In general it is undecidable. A set of inputs
+is \emph{$\Sigma^0_1$-complete} when an algorithm lists exactly its elements,
+and every set that an algorithm lists reduces to it: some computable map
+sends exactly the elements of that set into it.
+
+\begin{corollary}[Whether execution has a class, over all
+degrees]\label{cor:has-class-undecidable}
+The set of the inputs $(X, B)$, of a closure programme $X$ with finitely many
+indices and a finite set of symbols $B$, for which $\Igr_B(X)$ has an object,
+is $\Sigma^0_1$-complete; so whether $\Igr_B(X)$ has an object is
+undecidable. Hardness holds already when the
+degrees and weights are $1$, each list has at most two items, all literals on
+one symbol $\sy a$, and $B = \{\sy a\}$; every class then has the residual
+$[\,]$. When the weights are positive reals, as when they are $1$,
+$\Igr_B(X)$ has an object exactly when the series of $\mu(X)_B$ is nonzero.
+\end{corollary}
+% status: by hand, proof in the paper, except the hardness, which is proved
+% in [III], in its subsection Undecidability without (H)
+
+\begin{proof}
+\emph{Membership.} Under closure every occurrence on $B$ is required, so an
+interaction is accepted when it is connected, solvable and links every
+occurrence on $B$. An interaction of degree $n$ has at most $n$ instances, so
+up to the numbering of its instances there are finitely many of degree $n$,
+and whether one is accepted is decided by unification \cite{Robinson1965}.
+Listing, for $n = 1, 2, \dots$, the interactions of degree $n$ over each of
+the first $n$ inputs, and keeping the inputs for which one is accepted, lists
+exactly the inputs with an object. \emph{Hardness.} \PaperIII\ shows, in its
+subsection ``Undecidability without (H)'', by running a deterministic Turing
+machine as a chain of clauses, that the question is $\Sigma^0_1$-complete,
+hence undecidable, already for the closure programmes with degrees and
+weights $1$ whose lists have at most two items, all literals on one symbol
+$\sy a$, with $B = \{\sy a\}$. There every item is a literal on $B$, so an
+accepted interaction links all its items, and its residual is $[\,]$.
+\emph{Positive weights.} By Theorem~\ref{thm:correspondence} each class adds
+$w(\Gamma) / \lvert\Aut\Gamma\rvert > 0$ to the coefficient of
+$z^{\deg\Gamma} \res(\Gamma)$, and a finite sum of positive numbers is
+positive.
+\end{proof}
+
+So the general question is undecidable, and NP-hard already on a family on
+which it is decidable. All the undecidability lies in the quantifier over
+the degrees: each coefficient is computable, and no computable function of
+the programme bounds the degree of a smallest class, since with such a bound
+the finitely many interactions up to it would decide the question.
