@@ -39,8 +39,8 @@ theorem prune_no_fork (M : Nat) (c : Symbol) (e : Bool) (t : Term Symbol)
       cases hr : rootFork M (.pair a b) <;> cases ha : hasFork M a <;>
         cases hb : hasFork M b <;> simp_all
     rw [prune, hh.1, Bool.and_false]
-    change (.pair (prune M c (e || hasFork M b) a)
-      (prune M c (e || hasFork M a) b)) = .pair a b
+    change (Term.pair (prune M c (e || hasFork M b) a)
+      (prune M c (e || hasFork M a) b)) = Term.pair a b
     rw [ih₁ _ hh.2.1, ih₂ _ hh.2.2]
 
 private theorem prune_and_self (M : Nat) (c : Symbol) (e : Bool) (t : Term Symbol) :
@@ -121,7 +121,7 @@ theorem prune_one {M : Nat} (c : Symbol) (ρ : Nat → Term Symbol) (t : Term Sy
       have hqa := subst_of_no_holes (fun x => prune M c e (ρ x)) a ha
       have hsa := subst_of_no_holes ρ a ha
       rw [Term.subst_pair, Term.subst_pair, prune, hr, Bool.and_false]
-      change .pair (prune M c (e || hasFork M (b.subst ρ)) (a.subst ρ))
+      change Term.pair (prune M c (e || hasFork M (b.subst ρ)) (a.subst ρ))
         (prune M c (e || hasFork M (a.subst ρ)) (b.subst ρ)) = _
       rw [hpa, hfa, Bool.or_false, ih₂ (by omega) (by omega) e, hqa, hsa]
     · have hb : holes b = 0 := by omega
@@ -130,7 +130,7 @@ theorem prune_one {M : Nat} (c : Symbol) (ρ : Nat → Term Symbol) (t : Term Sy
       have hqb := subst_of_no_holes (fun x => prune M c e (ρ x)) b hb
       have hsb := subst_of_no_holes ρ b hb
       rw [Term.subst_pair, Term.subst_pair, prune, hr, Bool.and_false]
-      change .pair (prune M c (e || hasFork M (b.subst ρ)) (a.subst ρ))
+      change Term.pair (prune M c (e || hasFork M (b.subst ρ)) (a.subst ρ))
         (prune M c (e || hasFork M (a.subst ρ)) (b.subst ρ)) = _
       rw [hfb, Bool.or_false, ih₁ (by omega) (by omega) e, hpb, hqb, hsb]
 
