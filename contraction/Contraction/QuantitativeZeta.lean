@@ -2223,7 +2223,7 @@ theorem contextual_aggregate [DecidableEq Symbol]
         (Sum.elim (fun j => ∑ i ∈ Finset.univ.filter (fun i => e i = j), w i) c) A [] := by
   classical
   let E : I ⊕ K → J ⊕ K := contextIndexMap e
-  letI : ∀ j : J ⊕ K, Fintype {x : I ⊕ K // E x = j} :=
+  let _ : ∀ j : J ⊕ K, Fintype {x : I ⊕ K // E x = j} :=
     contextFintype e
   have hE : Function.Surjective E := by
     intro j
@@ -2255,11 +2255,13 @@ theorem contextual_aggregate [DecidableEq Symbol]
   | inr k =>
     unfold coarseWeight
     change (∑ x : {x : I ⊕ K // contextIndexMap e x = Sum.inr k}, Sum.elim w c x.val) = _
-    calc _ = ∑ _ : PUnit.{1}, c k := Fintype.sum_equiv (contextRightFibre e k)
-        (fun x => Sum.elim w c x.val) (fun _ => c k) (fun x => by
-          rcases x with ⟨i | l,h⟩
-          · cases h
-          · exact congrArg c (Sum.inr.inj h))
+    calc
+      _ = ∑ _ : PUnit.{1}, c k :=
+        Fintype.sum_equiv (contextRightFibre e k)
+          (fun x => Sum.elim w c x.val) (fun _ => c k) (fun x => by
+            rcases x with ⟨i | l,h⟩
+            · cases h
+            · exact congrArg c (Sum.inr.inj h))
       _ = _ := by simp
 
 end ContextAggregation
@@ -2295,10 +2297,10 @@ theorem support_packed (P : I → GroundProbe.Pair Symbol)
   obtain ⟨i,rfl⟩ := representativeSupport_witness _ s hs
   rw [← pack_pairRepresentative (P i),unpack_pack]
 
-/-- First aggregate the canonical representative family on exactly
-its own support. This is still the actual contextual scalar sum. -/
 variable [DecidableEq Symbol]
 
+/-- First aggregate the canonical representative family on exactly
+its own support. This is still the actual contextual scalar sum. -/
 theorem contextual_aggregate_support
     (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
     (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop) :
@@ -2336,11 +2338,15 @@ theorem contextual_aggregate_support
   cases s with
   | inr k => rfl
   | inl s =>
+    change (∑ i ∈ Finset.univ.filter (fun i => e i = s), w i) =
+      aggregate (fun i => pack (P i)) w s.val
     unfold aggregate
-    congr 1
-    ext i
-    simp only [Finset.mem_filter,Finset.mem_univ,true_and]
-    exact ⟨fun h => congrArg Subtype.val h,fun h => Subtype.ext h⟩
+    have hfilter : Finset.univ.filter (fun i => e i = s) =
+        Finset.univ.filter (fun i => representative (pack (P i)) = s.val) := by
+      ext i
+      simp only [Finset.mem_filter,Finset.mem_univ,true_and]
+      exact ⟨fun h => congrArg Subtype.val h,fun h => Subtype.ext h⟩
+    exact congrArg (fun F : Finset I => ∑ i ∈ F, w i) hfilter
 
 /-- Extend the aggregated family to any larger finite packed support,
 with zero coefficients at the extra indices. -/
@@ -2368,11 +2374,14 @@ theorem contextual_common_support
   have he : ∀ i, R (e i) = L i := by intro i; cases i <;> rfl
   have hi : Function.Injective e := by
     intro x y h
-    cases x <;> cases y <;> simp only [e,Sum.map_inl,Sum.map_inr,id_eq] at h
-    · exact congrArg Sum.inl (Subtype.ext (congrArg Subtype.val (Sum.inl.inj h)))
-    · cases h
-    · cases h
-    · exact congrArg Sum.inr (Sum.inr.inj h)
+    rcases x with x | x <;> rcases y with y | y
+    · have h' : (⟨x.val,hT x.property⟩ : ↥T) = ⟨y.val,hT y.property⟩ :=
+        Sum.inl.inj (show (Sum.inl (⟨x.val,hT x.property⟩ : ↥T) : ↥T ⊕ K) =
+          Sum.inl ⟨y.val,hT y.property⟩ from h)
+      exact congrArg Sum.inl (Subtype.ext (congrArg Subtype.val h'))
+    · exact False.elim (Sum.noConfusion h)
+    · exact False.elim (Sum.noConfusion h)
+    · exact congrArg Sum.inr (Sum.inr.inj (show (Sum.inr x : ↥T ⊕ K) = Sum.inr y from h))
   have hz : ∀ j ∉ Set.range e, v j = 0 := by
     intro j hj
     cases j with
