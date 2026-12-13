@@ -1357,8 +1357,11 @@ residuals & the labelled residuals: $(X_A)^\flat$ &
 total number of classes; tests $\perp^{\mathrm{fin}}$, $\perp^1$ &
   the labelled residuals, one for each class: $(X_A)^\flat$, for $X$
   with trivial groups & Corollary~\ref{cor:tests} & no \\
-counts over each residual & the groups, with their action on positions:
-  $X_A$ & Theorem~\ref{thm:staging}, Corollary~\ref{cor:one-execution} &
+counts over each residual & the character $\chi_{X_A}$, and the
+  obligations under structural maximality &
+  Corollary~\ref{cor:factoring}, Theorem~\ref{thm:staging} & no \\
+ & or the groups, with their action on positions: $X_A$ &
+  Theorem~\ref{thm:staging}, Corollary~\ref{cor:one-execution} &
   trivial groups \\
 the same, groups forgotten & $(X_A)^\flat$: exact when $\rigex$ holds at
   every staged interaction; $\rigpub{A}{B}$ suffices, and is not necessary &
@@ -1372,7 +1375,8 @@ the groupoid, up to equivalence & the groups with their actions: $X_A$ &
 \end{tabularx}
 \caption{What the first stage must keep for each observation to compose
 (Section~\ref{sec:needs}). ``Trivial groups'' means that Lean proves the row
-for programmes whose groups are trivial.}
+for programmes whose groups are trivial. The row of the character is for
+programmes $X$ finite in each degree.}
 \label{tab:needs}
 \end{table}
 
@@ -1383,5 +1387,9 @@ execution, so the comparison of one stage with direct execution iterates:
 Theorem~\ref{thm:staging} applies again to $X_A$, and the comparisons
 compose coherently (Proposition~\ref{prop:coherence}). With the groups
 forgotten, it iterates only under rigidity
-(Corollary~\ref{cor:forgetting-laws}). Whether less data suffices for some
-row, and full abstraction, are open (Section~\ref{sec:open}).
+(Corollary~\ref{cor:forgetting-laws}). For counts less data suffices: the
+character of $X_A$, which forgets the kernels of the actions on positions
+(Corollary~\ref{cor:factoring} and Remark~\ref{rem:character-forgets}), and
+characters compose over any number of stages. Whether the data of each row
+is the least that suffices, and full abstraction, are open
+(Section~\ref{sec:open}).
