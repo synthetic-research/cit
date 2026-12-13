@@ -3553,5 +3553,163 @@ theorem focusRank_attained
 
 end FocusRank
 
+
+/-! ## CR3.N: identify the saturated support with CR2 maxima -/
+
+section PositiveBasis
+universe u
+variable {I : Type u} [Fintype I]
+
+/-- Original positive patterns, with duplicates removed. -/
+noncomputable def positivePatterns (P : I → Term Symbol) (w : I → ℝ≥0∞) :
+    Finset (Term Symbol) := by
+  classical
+  exact (Finset.univ.filter (fun i => w i ≠ 0)).image P
+
+theorem mem_positivePatterns (P : I → Term Symbol) (w : I → ℝ≥0∞)
+    (s : Term Symbol) : s ∈ positivePatterns P w ↔ ∃ i, w i ≠ 0 ∧ P i = s := by
+  classical
+  unfold positivePatterns
+  simp only [Finset.mem_image,Finset.mem_filter,Finset.mem_univ,true_and]
+
+/-- One representative per variant class with a positive source
+coefficient. Zero coefficients contribute no qualitative support. -/
+noncomputable def positiveRepresentatives (P : I → Term Symbol) (w : I → ℝ≥0∞) :
+    Finset (Term Symbol) := by
+  classical
+  exact (Finset.univ.filter (fun i => w i ≠ 0)).image (fun i => representative (P i))
+
+theorem mem_positiveRepresentatives (P : I → Term Symbol) (w : I → ℝ≥0∞)
+    (s : Term Symbol) :
+    s ∈ positiveRepresentatives P w ↔ ∃ i, w i ≠ 0 ∧ representative (P i) = s := by
+  classical
+  unfold positiveRepresentatives
+  simp only [Finset.mem_image,Finset.mem_filter,Finset.mem_univ,true_and]
+
+theorem positiveRepresentatives_subset (P : I → Term Symbol) (w : I → ℝ≥0∞) :
+    positiveRepresentatives P w ⊆ representativeSupport P := by
+  intro s hs
+  obtain ⟨i,_,rfl⟩ := (mem_positiveRepresentatives P w s).mp hs
+  exact mem_representativeSupport P i
+
+theorem aggregate_inflate_top (P : I → Term Symbol) (w : I → ℝ≥0∞)
+    (s : Term Symbol) :
+    aggregate P (supportInflate ∘ w) s = ∞ ↔ s ∈ positiveRepresentatives P w := by
+  classical
+  rw [mem_positiveRepresentatives]
+  unfold aggregate
+  rw [ENNReal.sum_eq_top]
+  constructor
+  · rintro ⟨i,hi,ht⟩
+    refine ⟨i,?_,(Finset.mem_filter.mp hi).2⟩
+    intro hz
+    have hzero : supportInflate (w i) = 0 := (supportInflate_zero_iff _).mpr hz
+    exact ENNReal.zero_ne_top (hzero.symm.trans ht)
+  · rintro ⟨i,hi,he⟩
+    exact ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,he⟩,by
+      simp [Function.comp_apply,supportInflate,hi]⟩
+
+theorem aggregate_inflate_zero (P : I → Term Symbol) (w : I → ℝ≥0∞)
+    (s : Term Symbol) (hs : s ∉ positiveRepresentatives P w) :
+    aggregate P (supportInflate ∘ w) s = 0 := by
+  classical
+  unfold aggregate
+  apply Finset.sum_eq_zero
+  intro i hi
+  apply (supportInflate_zero_iff _).mpr
+  by_contra hn
+  exact hs ((mem_positiveRepresentatives P w s).mpr ⟨i,hn,(Finset.mem_filter.mp hi).2⟩)
+
+/-- Exact identification: the nonzero inflated normal support is
+the CR2 maximal basis of the positive representative family. -/
+theorem inflated_normalSupport_maximal (P : I → Term Symbol) (w : I → ℝ≥0∞)
+    (s : Term Symbol) :
+    s ∈ normalSupport P (supportInflate ∘ w) ↔
+      Maximal (positiveRepresentatives P w).toList s := by
+  classical
+  let T := representativeSupport P
+  let a := aggregate P (supportInflate ∘ w)
+  let U := positiveRepresentatives P w
+  have ha (t : Term Symbol) : a t = ∞ ↔ t ∈ U := aggregate_inflate_top P w t
+  have hz (t : Term Symbol) (ht : t ∉ U) : a t = 0 := aggregate_inflate_zero P w t ht
+  have hsub : U ⊆ T := positiveRepresentatives_subset P w
+  have hm (t : Term Symbol) :
+      StrictMasked T a t ↔ ∃ z ∈ U, Instance t z ∧ ¬ Instance z t := by
+    constructor
+    · rintro ⟨z,_,htz,hzt,hza⟩
+      exact ⟨z,(ha z).mp hza,htz,hzt⟩
+    · rintro ⟨z,hz,htz,hzt⟩
+      exact ⟨z,hsub hz,htz,hzt,(ha z).mpr hz⟩
+  rw [mem_normalSupport]
+  constructor
+  · rintro ⟨hs,hn⟩
+    have hs' : representative s = s := representativeSupport_fixed P s hs
+    change normalWeight T a (representative s) ≠ 0 at hn
+    rw [hs'] at hn
+    have hmask : ¬ StrictMasked T a s := by
+      intro h
+      exact hn (by simp [normalWeight,h])
+    have hpos : s ∈ U := by
+      by_contra h
+      exact hn (by simp [normalWeight,hmask,hz s h])
+    refine ⟨Finset.mem_toList.mpr hpos,?_⟩
+    intro t ht hst
+    by_contra hts
+    exact hmask ((hm s).mpr ⟨t,Finset.mem_toList.mp ht,hst,hts⟩)
+  · intro hs
+    have hpos : s ∈ U := Finset.mem_toList.mp hs.1
+    have ht : s ∈ T := hsub hpos
+    refine ⟨ht,?_⟩
+    change normalWeight T a (representative s) ≠ 0
+    rw [representativeSupport_fixed P s ht]
+    have hmask : ¬ StrictMasked T a s := by
+      intro h
+      obtain ⟨t,ht,hst,hts⟩ := (hm s).mp h
+      exact hts (hs.2 t (Finset.mem_toList.mpr ht) hst)
+    simp [normalWeight,hmask,(ha s).mpr hpos]
+
+/-- Positive source patterns and their canonical representatives
+cover each other by variants, with no fresh-alphabet hypothesis. -/
+theorem positive_basis_equivalent (P : I → Term Symbol) (w : I → ℝ≥0∞) :
+    Equivalent (positivePatterns P w).toList (positiveRepresentatives P w).toList := by
+  intro x
+  constructor
+  · rintro ⟨hg,s,hs,hxs⟩
+    obtain ⟨i,hi,rfl⟩ := (mem_positivePatterns P w s).mp (Finset.mem_toList.mp hs)
+    exact ⟨hg,representative (P i),Finset.mem_toList.mpr
+      ((mem_positiveRepresentatives P w _).mpr ⟨i,hi,rfl⟩),
+      hxs.trans (representative_variant (P i)).2⟩
+  · rintro ⟨hg,s,hs,hxs⟩
+    obtain ⟨i,hi,rfl⟩ := (mem_positiveRepresentatives P w s).mp (Finset.mem_toList.mp hs)
+    exact ⟨hg,P i,Finset.mem_toList.mpr
+      ((mem_positivePatterns P w _).mpr ⟨i,hi,rfl⟩),
+      hxs.trans (representative_variant (P i)).1⟩
+
+theorem supportRank_positive_representatives (measure : Term Symbol → Nat)
+    (P : I → Term Symbol) (w : I → ℝ≥0∞) :
+    supportRank measure P w = rank measure (maxima (positiveRepresentatives P w).toList) := by
+  unfold supportRank normalRank
+  apply le_antisymm
+  · apply Finset.sup_le
+    intro s hs
+    exact measure_le_rank measure _ s
+      ((mem_maxima _ s).mpr ((inflated_normalSupport_maximal P w s).mp hs))
+  · apply rank_le
+    intro s hs
+    exact Finset.le_sup (f := measure)
+      ((inflated_normalSupport_maximal P w s).mpr ((mem_maxima _ s).mp hs))
+
+/-- The saturated rank is precisely CR2's maximal positive-basis
+rank on the original patterns, for every variant-invariant measure. -/
+theorem supportRank_positive_basis (fresh : FreshSupply Symbol)
+    (measure : Term Symbol → Nat)
+    (hinv : ∀ s t, Variant s t → measure s = measure t)
+    (P : I → Term Symbol) (w : I → ℝ≥0∞) :
+    supportRank measure P w = rank measure (maxima (positivePatterns P w).toList) := by
+  rw [supportRank_positive_representatives]
+  exact (rank_invariant fresh measure hinv _ _ (positive_basis_equivalent P w)).symm
+
+end PositiveBasis
+
 end QuantitativeZeta
 end Contraction
