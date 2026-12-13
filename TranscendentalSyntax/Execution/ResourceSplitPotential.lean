@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.ResourceSplitIntrinsic
+import TranscendentalSyntax.Execution.ResourceScannerSplit
 
 /-!
 # A decreasing potential for arbitrary scanner states
