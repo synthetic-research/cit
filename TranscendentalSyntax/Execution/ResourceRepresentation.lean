@@ -73,7 +73,7 @@ theorem largeTree_ground (c : Symbol) (n : Nat) : holes (largeTree c n) = 0 := b
 
 theorem largeTree_size (c : Symbol) (n : Nat) : n < nodes (largeTree c n) := by
   induction n with
-  | zero => decide
+  | zero => exact nodes_pos _
   | succ n ih => simp only [largeTree,nodes]; omega
 
 def inputBound (L : List (Term Symbol)) : Nat := (L.map nodes).sum
