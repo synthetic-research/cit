@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.ResourceInteraction
+import TranscendentalSyntax.Execution.ResourceResidual
 import TranscendentalSyntax.Terms.ResourcePathClosure
 import TranscendentalSyntax.Terms.TotalExecutableUnifier
 import TranscendentalSyntax.Terms.UnificationStableStatus
