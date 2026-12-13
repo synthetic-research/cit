@@ -1,12 +1,26 @@
 # Computed checks
 
-These scripts compute both sides of the staging theorem of *A Theory of
-Compositional Interaction I: Staging, Symmetry and Information Loss*,
-(X_A + W)_B ~ (X + W)_{A u B} for W free of A, and of some of its
-consequences, on small ground programmes with groups, by enumeration. The
-last subsection of Appendix C of the paper, "The computed check of the
-staging theorem", describes them. They need Python 3 and its standard
-library only. Run them from this folder:
+These scripts check results of *A Theory of Compositional Interaction I:
+Staging, Symmetry and Information Loss* by enumeration. They need Python 3
+and its standard library only. There are two sets:
+
+- `staging_check.py`, `staging_targeted.py` and `staging_mutations.py`
+  compute both sides of the staging theorem,
+  (X_A + W)_B ~ (X + W)_{A u B} for W free of A, and of some of its
+  consequences, on small ground programmes with groups. The subsection
+  "The computed check of the staging theorem" of Appendix C of the paper
+  describes them.
+- `multiplicity_check.py`, `multiplicity_mutations.py` and
+  `multiplicity_forced.py` check that staging adds multiplicities, for a
+  fixed set of obligations, on small plain programmes with variables. The
+  subsection "The computed check of staging with multiplicities" of
+  Appendix C describes them, and the section
+  [Staging with multiplicities](#staging-with-multiplicities) below says
+  how to run them.
+
+## The staging theorem
+
+Run the first set from this folder:
 
     python3 -I -B staging_check.py 5 400 3        hand-picked cases, then 400 random programmes
     python3 -I -B staging_mutations.py 5 400      the mutation tests
@@ -22,7 +36,7 @@ not on the import path, so `staging_targeted.py` and `staging_mutations.py`
 add their own folder before importing `staging_check.py`; `-B` keeps Python
 from writing a `__pycache__` folder.
 
-## Files
+### Files
 
 | file | contents |
 | --- | --- |
@@ -44,7 +58,7 @@ The comparisons:
    executed relative to the obligations of X only, and Y with no label on A
    but with obligations on A.
 
-## Reading of the definitions
+### Reading of the definitions
 
 - Every item is ground: a literal is one of the symbols b, c, e with a sign
   (its argument is nil), and a term is one of the constants a, d. Every
@@ -78,7 +92,7 @@ The comparisons:
 - A case is skipped when computing the action of an automorphism group on
   positions would enumerate more than 400000 group elements.
 
-## Recorded runs
+### Recorded runs
 
 The five runs below were made with these files and Python 3.14.0, and their
 output is kept in the logs. The last line of each log, added by the shell
@@ -106,3 +120,108 @@ clause with the exchange of its positions, Y = [e-, a] with the obligation
 c-, A = {c}, B = {c, e} and then B = {e}. In the last case A is not
 contained in B, and the staged side has a class with the residual [c+, a]
 and the leaves [c+, e+] and [e-, a] that the direct side does not have.
+
+## Staging with multiplicities
+
+Run the second set from this folder:
+
+    python3 -I -B multiplicity_check.py 1 30 3              the wire, then 30 random programmes
+    python3 -I -B multiplicity_check.py 2 120 3 bias        the wire, then 120 programmes that favour free links on A n B
+    python3 -I -B multiplicity_mutations.py 5 120 3         commutation and the two mutants, on 120 such programmes
+    python3 -I -B multiplicity_forced.py 7 120 3            the same, with one obligation on c
+
+The arguments are the seed of the random generator, the number of random
+programmes and N, the largest degree, that is number of instances, that is
+enumerated. With `bias`, `multiplicity_check.py` draws O, A and B so as to
+favour free links on A n B: O has none or one literal, with a constant
+argument, and A and B each contain c and none or one other symbol.
+`multiplicity_mutations.py` always draws them so, and
+`multiplicity_forced.py` draws A and B so and takes for O one literal on c.
+Every run with the same arguments gives the same cases. The two other scripts add
+their own folder to the import path before importing
+`multiplicity_check.py`.
+
+### Files
+
+| file | contents |
+| --- | --- |
+| `multiplicity_check.py` | the enumeration: accepted interactions of a plain programme with labelled items relative to a fixed set of obligations O, the formal sum of weights, the two-stage execution; comparisons 1 to 3 below |
+| `multiplicity_mutations.py` | comparisons 4 and 5 on programmes that favour free links on A n B |
+| `multiplicity_forced.py` | comparisons 4 and 5 with O one literal on c, so that forced links on A n B are common |
+| `run-multiplicities-seed1.log`, `run-multiplicities-seed2.log`, `run-multiplicities-mutations.log`, `run-multiplicities-forced.log` | the output of the four recorded runs |
+
+The comparisons:
+
+1. the wire: for the clause [c+(x), c-(x)], labelled by itself, with O
+   empty and A = {c}, executed n = 1, 2, 3 times, the coefficients of the
+   part at the empty residual up to degree 5 against those of
+   -log(1 - n z);
+2. fibres: for each interaction accepted on A u B, with named instances, the
+   pairs (L1, L2) of a first stage L1 on A whose components are accepted and
+   a second stage L2 on B over their residuals that is accepted, with
+   L1 u L2 the links of the interaction, number exactly 2^k, where k is the
+   number of its links on A n B neither of whose labels is required (its
+   free links there); and every such pair is accepted on A u B;
+3. series: the formal sum of the execution on A and then on B against that
+   of the execution on A u B with each interaction counted N_m times, the
+   product of m_s over its free links, for m_s the number of stages that
+   contain s; likewise for three stages, the third on a random set;
+4. commutation: the execution on A and then on B against the execution on
+   B and then on A;
+5. mutants, which the check must tell from the staged side: (M1) each link
+   on a symbol of A n B counted twice, forced or free; (M2) every link
+   counted once, which is the execution on A u B.
+
+### Reading of the definitions
+
+- A term is a variable (a string), a constant or a compound with the unary
+  symbol g. A literal is a symbol among a, b and c, a sign and a term; these
+  three are symbols of literals, and the constants are a0 and b0. A
+  labelled item is a pair of a value and a label, two literals with the
+  same symbol and sign, the value an instance of the label.
+- A plain programme is a list of clauses, each a tuple of labelled items,
+  with weight 1 and degree 1. The obligations O are a list of literals,
+  the same in every stage. A label is required on a set of symbols D when
+  its symbol is in D and it is complementary to an element of O: same
+  symbol, opposite signs, and arguments that unify once their variables are
+  renamed apart. Unification is syntactic, with the occurs check.
+- An interaction is a set of disjoint links between the occurrences of
+  numbered instances, each joining two complementary labels on a selected
+  symbol. It is accepted when it is connected, complete (every occurrence
+  required on the selection is linked) and solvable (the equations between
+  the values at the ends of its links, renamed apart by instance, unify).
+  Its residual is the list of the labelled items at its unlinked
+  occurrences, values under the unifier and labels kept, up to variants.
+- For t_j instances of each clause j, each accepted interaction is counted
+  with the weight 1 / prod_j t_j!; summed over a class, this gives
+  1 / |Aut|. The formal sum maps each degree and residual to the sum of
+  these weights.
+- The second stage executes the formal sum of the first as a plain
+  programme, one clause for each degree and residual, whose weight is the
+  coefficient. Every enumeration stops at the degree N, and degrees add up
+  along the stages, so each comparison is exact up to the degree N.
+- A link is free when neither of its labels is required. The prediction
+  counts each accepted interaction on A u B the product of m_s over its
+  free links.
+
+### Recorded runs
+
+The four runs below were made with these files and Python 3.14.0, and their
+output is kept in the logs. The last line of each log, added by the shell
+that ran the command, gives its exit status and its time in seconds. In the
+mutation logs, `comm_bad` counts the programmes for which comparison 4
+fails, `pred_bad` those for which comparison 3 fails, `m1_caught` and
+`m2_caught` those for which the mutants differ from the staged side, and
+`defect` those for which the prediction differs from the execution on
+A u B.
+
+| run | command | result | seconds | log |
+| --- | --- | --- | --- | --- |
+| first | `multiplicity_check.py 1 30 3` | wire OK for n = 1, 2, 3; fibres: 197 accepted interactions, 0 failures; series: 60 comparisons, 0 failures; the two-stage execution differs from the execution on A u B for 4 programmes | 1 | `run-multiplicities-seed1.log` |
+| favoured | `multiplicity_check.py 2 120 3 bias` | wire OK; fibres: 628, 0 failures; series: 240, 0 failures; differs for 21 programmes | 101 | `run-multiplicities-seed2.log` |
+| mutants | `multiplicity_mutations.py 5 120 3` | comm_bad 0, pred_bad 0, m1_caught 1, m2_caught 26, defect 26 | 3 | `run-multiplicities-mutations.log` |
+| forced | `multiplicity_forced.py 7 120 3` | comm_bad 0, pred_bad 0, m1_caught 22, m2_caught 11, defect 11 | 2 | `run-multiplicities-forced.log` |
+
+The checks are evidence on examples, not proofs: they compare formal sums,
+not classes and automorphism groups one by one, and count the splittings of
+interactions with named instances, not the morphisms of the groupoids.

@@ -15,7 +15,13 @@ complementary labels on $A \cap B$ include a required one
 (Theorem~\ref{thm:exactness}), so always under closure and always for the
 obligations of a programme, where it gives back Theorem~\ref{thm:staging}.
 Whether it is an equivalence at every programme is decided at one programme,
-the generic one. Execution under structural maximality has no such form: it
+the generic one. When it is not, staging still computes an execution:
+executing on $A$ and then on $B$ is executing on $A \cup B$ with the
+multiplicity $2$ on $A \cap B$. For multiplicity functions $m$ and $m'$,
+which give each symbol a number of executions,
+$\Pol_{m'} \circ \Pol_m \simeq \Pol_{m+m'}$, coherently and with no
+condition (Theorem~\ref{thm:multiplicities}).
+Execution under structural maximality has no such form: it
 is not a functor on the inclusions of programmes
 (Theorem~\ref{thm:not-functor}). We use the theory of polynomial functors as
 a language only. The polynomials of execution have finite coverings as their
@@ -779,7 +785,10 @@ $\Req(O)$ is closed under renaming.
 The excess consists of the two-stage interactions whose second stage links
 two survivors of the first. Expansion of shapes is essentially surjective
 for every $O$, and two shapes with isomorphic expansions are isomorphic
-unless one of them lies in the excess.
+unless one of them lies in the excess. Corollary~\ref{cor:two-stages}
+describes the excess exactly: up to equivalence, its shapes are the pairs of
+a shape on $A \cup B$ and a nonempty set of its free links on $A \cap B$, the
+links made in the second stage.
 
 Let $L$ be a set of items closed under renaming. Theorem~\ref{thm:substitution}
 and its proof hold verbatim for the polynomials $\Pol^L_{A,O}$ over $\Rc_L$,
@@ -849,7 +858,10 @@ $A = B = \{\sy c\}$, the shapes $m_1$ and $m_0$ are the first and the third
 interactions of Example~\ref{ex:fixed-obligations}. Conditions (c) and (d)
 say that one programme decides for all: the generic one. A single other
 programme does not decide; for instance $\theta_X$ is an equivalence for the
-empty groupoid $X$ whatever $L$ is.
+empty groupoid $X$ whatever $L$ is. Theorem~\ref{thm:multiplicities} gives
+this theorem back: $\theta$ is an equivalence followed by forgetting
+colours, and forgetting colours is an equivalence exactly under covering
+(Corollary~\ref{cor:forgetting-colours}).
 
 \begin{corollary}[Staging under closure, and for programmes]%
 \label{cor:substitution}
@@ -934,7 +946,10 @@ no morphism joins the two, as $M^\circ$ is a union of components.
 So every interaction accepted on $A \cup B$ is, in exactly one way up to
 unique isomorphism, an interaction accepted on $B$ whose links avoid $A$,
 over interactions accepted on $A$; collapse computes it. Under closure this
-is every factorisation.
+is every factorisation. In general the factorisations of $\Delta$ are, up to
+isomorphism, the subsets of the set of its free links on $A \cap B$, each
+with only the identity as automorphism
+(Corollary~\ref{cor:forgetting-colours}(4)).
 
 \begin{proposition}[Unit and coherence]\label{prop:poly-coherence}
 Fix a set of items $O$.
@@ -1038,7 +1053,11 @@ programme as soon as it is one at the generic programme
 (Lemma~\ref{lem:cartesian}(3)). And under closure it is one family of
 polynomial functors, the same for all programmes, where
 Proposition~\ref{prop:coherence} gives a pseudo-action for each programme's
-own obligations.
+own obligations. Indexed by multiplicities in place of sets, the structure
+is strong for every set of obligations, and the lax structure of (3) is that
+strong structure followed by forgetting colours
+(Theorem~\ref{thm:multiplicities} and
+Corollary~\ref{cor:forgetting-colours}(3)).
 
 \begin{theorem}[Idempotence]\label{thm:idempotence}
 Let $O$ be a set of items, $A$ a set of symbols and $L$ a set of items
@@ -1185,6 +1204,12 @@ possible over $\Rc_L$, $\Pol_{A,O}(X)$ is equivalent to the full
 subgroupoid of $X$ on the objects with no label on $A$ in $\Req(O)$, and
 $\Pol_{A,O}$ is a coreflection onto the groupoids with no such label; it is
 equivalent to the identity when no literal of $L$ on $A$ is required.
+
+The two values of (4) are the cases $n = 1$ and $n = 2$ of $-\log(1 - nz)$,
+the part at $[\,]$ of the weights of $n$ executions on $A$
+(Corollary~\ref{cor:counting-stages}(2)): the term of a cycle of $k$ links
+is multiplied by $n^k$, a factor $n$ for each link, for the choice of the
+execution that forms it.
 
 \subsection{Structural maximality is not a functor}\label{sec:not-functor}
 
@@ -1762,3 +1787,643 @@ these proofs, not a theorem about other calculi.
 Proposition~\ref{prop:staging-witnesses} gives independence in the
 following sense: for each property, a change of the calculus or of the data
 that keeps the seven others and breaks staging.
+
+\subsection{Staging adds multiplicities}\label{sec:multiplicities}
+
+Without (S7), staging is not substitution: a second stage can link two
+survivors of the first, on a symbol of $A \cap B$, whose labels are not
+required (Theorem~\ref{thm:substitution}(3)). The two-stage execution is
+still an execution. A symbol of $A \cap B$ is executed twice, and a link on
+$A \cap B$ whose labels are not required can be formed in either execution:
+executing
+on $A$ and then on $B$ is executing on $A \cup B$ with the multiplicity $2$
+on $A \cap B$. This subsection indexes executions by multiplicities in place
+of sets, and proves that substitution then adds multiplicities, for every set
+of obligations and with no condition. Throughout, $O$ is a fixed set of
+items.
+
+\begin{definition}[Multiplicities and colours]\label{def:multiplicities}
+A \emph{multiplicity function} is a function $m \colon \Sym \to \mathbb{N}$,
+with any \emph{support} $|m| := \{ s : m_s \geq 1 \}$; such functions add
+pointwise. A link of an admissible interaction is \emph{free} when neither of
+the labels at its ends is in $\Req(O)$, and \emph{forced} otherwise. Let
+$\Gamma$ be an interaction accepted on $|m|$ relative to $O$. A
+\emph{colouring} of $\Gamma$ for $m$ is a function $c$ that gives each free
+link $e$ of $\Gamma$ a \emph{colour} $c(e) \in \{1, \dots, m_{\sym(e)}\}$,
+where $\sym(e)$ is the symbol of $e$, which lies in $|m|$. For a groupoid $X$ over
+$\Rc$, $\Int_{m,O}(X)$ is the groupoid whose objects are the pairs
+$(\Gamma, c)$ of an interaction $\Gamma \in \Int_{|m|,O}(X)$ and a colouring
+$c$ of $\Gamma$ for $m$, and whose morphisms $(\Gamma, c) \to (\Gamma', c')$
+are the isomorphisms $\Gamma \to \Gamma'$ whose occurrence maps carry each
+free link $e$ of $\Gamma$ to a free link of $\Gamma'$ with the colour $c(e)$;
+it is a groupoid over $\Rc$ by $(\Gamma, c) \mapsto \res(\Gamma)$, and when
+$X$ is a programme, $(\Gamma, c)$ has the weight and the degree of $\Gamma$.
+The
+\emph{polynomial of execution} with the multiplicity $m$ relative to $O$ is
+\[
+  \Pol_{m,O} := \bigl( \Rc \xleftarrow{\;s\;} \Lf_{m,O}
+    \xrightarrow{\;q\;} \Sh_{m,O} \xrightarrow{\;\res\;} \Rc \bigr),
+\]
+with the shapes $\Sh_{m,O} := \Int_{m,O}(\Rc)$, whose leaves are their
+instances: $\Lf_{m,O}$, $q$, $s$, the weights and the degrees are as in
+Definition~\ref{def:polynomial-execution}.
+\end{definition}
+
+An isomorphism of interactions carries the links of its source onto those of
+its target, and the label at the image of an occurrence is a renaming of the
+label there, since morphisms of $\Rc$ keep labels up to renaming. As
+$\Req(O)$ is closed under renaming, an isomorphism carries free links onto
+free links, on the same symbols. So $\Int_{m,O}(X)$ is a groupoid, whose
+morphisms are the isomorphisms that keep colours. As in
+Section~\ref{sec:polynomial-execution}, $q$ is a finite covering, so
+$\Pol_{m,O}$ is a polynomial from $\Rc$ to $\Rc$, and a map
+$G \colon X \to Y$ over $\Rc$ induces a map
+$G_* \colon \Int_{m,O}(X) \to \Int_{m,O}(Y)$ over $\Rc$, which carries each
+colour with its link. We write $\Pol_m$ for $\Pol_{m,O}$
+and $\Pol_m(X)$ for its extension at $X$. These colours are not the colours
+of the sources, which are our signed symbols.
+
+A set of symbols $A$ is the multiplicity function $1_A$, which is $1$ on $A$
+and $0$ elsewhere. For $m = 1_A$ every colour is $1$: each interaction
+accepted on $A$ has exactly one colouring, which every isomorphism keeps, and
+forgetting it is an isomorphism from $\Pol_{1_A,O}$ onto $\Pol_{A,O}$, by
+which we identify the two. So no earlier statement is narrowed. In
+particular $\Pol_{0,O} = \Pol_{\emptyset,O}$, and $1_A + 1_B$ is $2$ on
+$A \cap B$, $1$ on the rest of $A \cup B$, and $0$ elsewhere. Under addition
+the multiplicity functions form the commutative monoid
+$(\mathbb{N}^{\Sym}, +, 0)$. Those with finite support are the multisets of
+symbols, the free commutative monoid on $\Sym$; we allow any support, as we
+allow any set of symbols. Whether a link is free depends only on its labels
+and on $O$. When $O$ contains the labels, as for a programme executed
+relative to its own obligations, and under closure, no link is free
+(Remark~\ref{rem:multiplicity-scope}).
+
+\begin{lemma}[Colours are carried along]\label{lem:colours}
+Let $m$ be a multiplicity function and $X$ a groupoid over $\Rc$. The
+functor
+\[
+  \Phi^m_X \colon \Pol_m(X) \to \Int_{m,O}(X), \qquad
+  \bigl((\Gamma, c), (x_v, \chi_v)_v\bigr) \mapsto (\chi_*\Gamma, c),
+\]
+where each free link of $\chi_*\Gamma$ has the colour of the link of
+$\Gamma$ it is moved from, and which acts on morphisms as $\Phi_X$ of
+Theorem~\ref{thm:representation} does, is an equivalence over $\Rc$,
+surjective on objects, natural in every map over $\Rc$, and it keeps weights
+and degrees when $X$ is a programme; and $\Phi^m_{\Rc} \circ \eta =
+\mathrm{Id}$, for the equivalence $\eta \colon \Sh_{m,O} \to \Pol_m(\Rc)$
+of Lemma~\ref{lem:extension}(2).
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. The links of $\chi_*\Gamma$ are those of $\Gamma$
+moved by $(v, r) \mapsto (v, \chi_v(r))$, and the label of $p(x_v)$ at
+$\chi_v(r)$ is a renaming of the label of $K_v$ at $r$, since $\chi_v$ is a
+morphism of $\Rc$. So a link of $\chi_*\Gamma$ is free exactly when the link
+of $\Gamma$ it is moved from is, with the same symbol, and
+$(\chi_*\Gamma, c)$ is an object of $\Int_{m,O}(X)$. In the proof of
+Theorem~\ref{thm:representation}, the occurrence map of
+$\Phi_X((\phi, g), \xi) = (\phi, \xi)$ is that of $(\phi, g)$ read through
+the $\chi_v$ and the $\chi'_{v'}$; so $(\phi, \xi)$ keeps colours exactly
+when $(\phi, g)$ does. Hence $\Phi^m_X$ is a functor, and it is fully
+faithful, since $\Phi_X$ is and the one morphism of $\Pol_{|m|,O}(X)$ that
+$\Phi_X$ sends to a given morphism keeps colours when that morphism does. It
+is surjective on objects: $(\Delta, c)$ is the image of the object built
+from $\Delta$ in that proof, whose shape has the links of $\Delta$, here
+with the colours of $c$, and whose isomorphisms $\chi_v$ are identities.
+Naturality, the weights and degrees, and $\Phi^m_{\Rc} \circ \eta =
+\mathrm{Id}$ follow as there, since every map involved carries each colour
+with its link.
+\end{proof}
+
+\begin{lemma}[Expansion and collapse with multiplicities]%
+\label{lem:expand-multiplicities}
+Let $m$ and $m'$ be multiplicity functions, $C := |m + m'| = |m| \cup |m'|$,
+and $X$ a groupoid over $\Rc$. Write an object of
+$\Int_{m',O}(\Int_{m,O}(X))$ as $(\Gamma, c')$, with the objects
+$(\delta_v, c_v)$ at the instances $v$ of $\Gamma$. For an object
+$(\Delta, c)$ of $\Int_{m+m',O}(X)$, a link $e$ of $\Delta$ on a symbol $s$
+is \emph{of the first stage} when $s \in |m|$ and $e$ is forced or
+$c(e) \leq m_s$, and \emph{of the second stage} otherwise; the
+\emph{first-stage components} of $\Delta$ are the classes of its instances
+under paths of links of the first stage.
+\begin{enumerate}
+\item The \emph{expansion} $\Expand(\Gamma, c')$ is the expansion
+  $\Gamma[\delta]$ of Lemma~\ref{lem:expand-fixed}, with each free inner link
+  coloured as in its $\delta_v$, and each free outer link that comes from a
+  link $e$ of $\Gamma$ on $s$ coloured $m_s + c'(e)$. It lies in
+  $\Int_{m+m',O}(X)$, and its links of the first stage are exactly its inner
+  links. Expansion, defined on isomorphisms as in
+  Definition~\ref{def:expand}, is a functor and a map over $\Rc$, with the
+  natural isomorphism of Lemma~\ref{lem:expand-fixed}, and it keeps weights
+  and degrees when $X$ is a programme.
+\item For each first-stage component $D$ of $(\Delta, c)$, let $\Delta|_D$
+  have the instances of $D$ and the links of the first stage between them.
+  Then $(\Delta|_D, c|_D) \in \Int_{m,O}(X)$, where $c|_D$ is the
+  restriction of $c$. The \emph{collapse} $\Collapse(\Delta, c)$ has one
+  instance for each first-stage component $D$, carrying
+  $(\Delta|_D, c|_D)$, and as links the links of the second stage, an end
+  $(u, q)$ in $D$ read as the position $(u, q)$ of $\res(\Delta|_D)$, each
+  free one, $e$ on $s$, with the colour $c(e) - m_s$. It lies in
+  $\Int_{m',O}(\Int_{m,O}(X))$, and collapse, defined on isomorphisms by
+  restriction as in Definition~\ref{def:collapse}, is a functor.
+\item $\Expand \circ \Collapse$ and $\Collapse \circ \Expand$ are isomorphic
+  to the identities by the canonical renamings of instances. So expansion is
+  an equivalence over $\Rc$, with the inverse collapse.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) Forgetting colourings is a map over $\Rc$ from
+$\Int_{m,O}(X)$ to $\Int_{|m|,O}(X)$, with the identity natural isomorphism,
+and it changes neither the clauses nor the links of $\Gamma$. So
+Lemma~\ref{lem:expand-fixed}, with $A := |m|$ and $B := |m'|$, makes
+$\Gamma[\delta]$ an object of $\Int_{C,O}(X)$, and expansion a functor and a
+map over $\Rc$ that keeps weights and degrees. The labels at the ends of an
+inner link are those that $\delta_v$ has there, and those at the ends of an
+outer link are those at the ends of the link of $\Gamma$ it comes from, as
+in the proof of Lemma~\ref{lem:stages}(1) and~(2), with the identities
+$s_v$. So the free links of
+$\Gamma[\delta]$ are the free links of the $\delta_v$ and those that come
+from the free links of $\Gamma$, on the same symbols. A free link of
+$\delta_v$ on $s$ has a colour at most $m_s$, and a free link $e$ of
+$\Gamma$ on $s$ has $1 \leq c'(e) \leq m'_s$, so that
+$m_s < m_s + c'(e) \leq (m + m')_s$: the colours form a colouring for
+$m + m'$.
+
+An inner link is a link of some $\delta_v$, which is admissible on $|m|$, so
+it is on $|m|$, and it is forced or has a colour at most $m_s$: it is of the
+first stage. An outer link on a symbol $s \in |m|$ joins two unlinked
+occurrences of the $\delta_v$ whose labels have the symbol $s$: survivors on
+$|m|$. By Lemma~\ref{lem:inert} no element of $O$ is complementary to their
+labels, so neither label is in $\Req(O)$; the link is free, with a colour
+greater than $m_s$, and of the second stage. An outer link on a symbol not
+in $|m|$ is of the second stage by definition. Finally, an isomorphism
+$(\phi, h)$ of $\Int_{m',O}(\Int_{m,O}(X))$ keeps $c'$, and each $h_v$ keeps
+$c_v$. $\Expand(\phi, h)$ carries the inner links through the $h_v$, and the
+outer links as $(\phi, h)$ carries the links of $\Gamma$ (proof of
+Proposition~\ref{prop:expand}); so it keeps colours.
+
+(2) A forced link on $|m|$ is of the first stage, so a forced link of the
+second stage is on $C \setminus |m| \subseteq |m'|$. A free link $e$ of the
+second stage on $s$ either is on $s \notin |m|$, where $m_s = 0$ and
+$1 \leq c(e) \leq m'_s$, or has $m_s < c(e) \leq m_s + m'_s$. So every link
+of the second stage is on $|m'|$, and $1 \leq c(e) - m_s \leq m'_s$ for each
+free one.
+
+$\Delta|_D$ is admissible on $|m|$, as its links are links of $\Delta$ on
+$|m|$; connected, by the definition of a first-stage component; and
+solvable, as its equations are among those of $\Delta$. It is complete on
+$|m|$ relative to $O$: an occurrence of $\Delta|_D$ required on $|m|$ is
+required on $C$, so $\Delta$ links it, by a link on the symbol of its label,
+which lies in $|m|$; this link is forced, as one of its labels is required,
+hence of the first stage, and its other end lies in $D$. The free links of
+$\Delta|_D$ are links of the first stage, whose colours are at most $m_s$.
+So $(\Delta|_D, c|_D) \in \Int_{m,O}(X)$.
+
+The ends of a link of the second stage are unlinked in the $\Delta|_D$, as
+the links of $\Delta$ are disjoint, so they are positions of the residuals;
+so $\Gamma := \Collapse(\Delta, c)$, its colours forgotten, is an
+interaction over $\Int_{m,O}(X)$. Up to the renaming of each instance $u$ of
+$\Delta$ to $(D, u)$, for its component $D$, $\Delta$ is the gluing
+$\Gamma[\delta]$ with $\delta_D := \Delta|_D$ and the identities $s_D$: its
+inner links are the links of the first stage, and its outer links those of
+the second. By Lemma~\ref{lem:stages}, $\Gamma$ is connected, solvable and
+complete on $C$, hence on $|m'|$, relative to $O$, as $\Delta$ is. It is
+admissible on $|m'|$, since its links are the links of the second stage,
+with the labels that $\Delta$ has at their ends; for the same reason its
+free links are the free links of the second stage, and the colours
+$c(e) - m_s$ form a colouring of it for $m'$. So
+$\Collapse(\Delta, c) \in \Int_{m',O}(\Int_{m,O}(X))$.
+
+An isomorphism $(\phi, g) \colon (\Delta, c) \to (\Delta', c')$ keeps labels
+up to renaming, hence the symbols of links and which links are free, and it
+keeps colours; so it carries the links of the first stage onto those of the
+first stage, and first-stage components onto first-stage components. Its
+restriction to a component $D$ is an isomorphism
+$\Delta|_D \to \Delta'|_{\phi(D)}$ that keeps colours, a morphism of
+$\Int_{m,O}(X)$, whose image under $\res$ is the restriction of the
+occurrence map of $(\phi, g)$; so $\Collapse(\phi, g)$ carries the links of
+the second stage of $\Delta$ onto those of $\Delta'$, with their colours.
+Restriction preserves identities and composites.
+
+(3) By the description of $\Delta$ as a gluing in (2),
+$\Expand(\Collapse(\Delta, c))$ is $\Delta$ with each instance $u$ renamed
+$(D, u)$; a free link of the first stage keeps its colour, and a free link
+$e$ of the second stage on $s$ gets $m_s + (c(e) - m_s) = c(e)$. By (1), the
+links of the first stage of $\Expand(\Gamma, c')$ are its inner links. As
+each $\delta_v$ is connected, its first-stage components are the sets
+$\{(v, u) : u \text{ an instance of } \delta_v\}$, and the restriction to
+the component of $v$ is $(\delta_v, c_v)$ with its instances renamed; its
+links of the second stage are the outer links, at the positions of the links
+of $\Gamma$, each free one with the colour $(m_s + c'(e)) - m_s = c'(e)$. So
+$\Collapse(\Expand(\Gamma, c'))$ is $(\Gamma, c')$ with each
+$(\delta_v, c_v)$ replaced by its copy with each instance $u$ renamed
+$(v, u)$. As in Proposition~\ref{prop:collapse}(3), these renamings, with
+identity morphisms, are isomorphisms, natural in $(\Delta, c)$ and in
+$(\Gamma, c')$, and they keep colours. So expansion is an equivalence of
+groupoids with the inverse collapse, and by (1) an equivalence over $\Rc$.
+\end{proof}
+
+\begin{theorem}[Staging adds multiplicities]\label{thm:multiplicities}
+Let $O$ be a set of items, and $m$, $m'$ and $m''$ multiplicity functions.
+\begin{enumerate}
+\item Let $M_{m,m'} := \Pol_{m'}(\Sh_{m,O})$ be the groupoid of shapes of
+  $\Pol_{m'} \circ \Pol_m$, and $\varepsilon := \Expand \circ
+  \Phi^{m'}_{\Sh_{m,O}} \colon M_{m,m'} \to \Sh_{m+m',O}$, with the
+  expansion of Lemma~\ref{lem:expand-multiplicities}. With $\lambda$ on
+  leaves and $\rho$ given by the formulas of
+  Definition~\ref{def:expansion-morphism},
+  \[
+    \varepsilon_{m,m'} := (\varepsilon, \lambda, \mathrm{id}, \rho) \colon
+    \Pol_{m'} \circ \Pol_m \to \Pol_{m+m'}
+  \]
+  is a cartesian morphism whose functor $\varepsilon$ on shapes is an
+  equivalence. So, for every groupoid $X$ over $\Rc$, the map
+  $\theta^{m,m'}_X \colon \Pol_{m'}(\Pol_m(X)) \to \Pol_{m+m'}(X)$, which
+  is $(\varepsilon_{m,m'})_X$ composed with the inverse of the isomorphism of
+  Lemma~\ref{lem:substitution}, is an equivalence over $\Rc$, natural in
+  every map over $\Rc$, with homotopy pullbacks as naturality squares; it
+  keeps weights and degrees when $X$ is a programme, and
+  \[
+    \Phi^{m+m'}_X \circ \theta^{m,m'}_X = \Expand \circ
+    \Phi^{m'}_{\Int_{m,O}(X)} \circ \Pol_{m'}(\Phi^m_X).
+  \]
+\item The unit $\iota_X \colon X \to \Pol_0(X) = \Pol_{\emptyset,O}(X)$ of
+  Proposition~\ref{prop:poly-coherence}(1) is an equivalence over $\Rc$,
+  natural in $X$.
+\item The two maps $\theta^{m+m',m''} \circ \Pol_{m''}(\theta^{m,m'})$ and
+  $\theta^{m,m'+m''} \circ \theta^{m',m''}$ from
+  $\Pol_{m''}(\Pol_{m'}(\Pol_m(X)))$ to $\Pol_{m+m'+m''}(X)$, the second
+  $\theta^{m',m''}$ taken at $\Pol_m(X)$, are isomorphic by the natural
+  isomorphism that lifts the renaming of instances
+  $(t, (v, u)) \mapsto ((t, v), u)$. Likewise
+  $\theta^{0,m} \circ \Pol_m(\iota_X)$ and
+  $\theta^{m,0} \circ \iota_{\Pol_m(X)}$ are isomorphic to the identity of
+  $\Pol_m(X)$ by such renamings.
+\item So $m \mapsto \Pol_{m,O}$, with the transformations $\theta^{m,m'}$
+  and the unit $\iota$, satisfies the unit and associativity laws of a
+  strong monoidal functor from the discrete monoidal category
+  $(\mathbb{N}^{\Sym}, +, 0)$ to polynomial functors on groupoids over $\Rc$
+  under composition, up to canonical renamings, with cartesian
+  transformations as structure maps:
+  \[
+    \Pol_{m'} \circ \Pol_m \simeq \Pol_{m+m'}, \qquad
+    \Pol_0 \simeq \mathrm{Id},
+  \]
+  coherently, for every set of obligations.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) By Lemma~\ref{lem:colours} at the groupoid
+$\Sh_{m,O}$ over $\Rc$, $\Phi^{m'}_{\Sh_{m,O}}$ is an equivalence over
+$\Rc$, and by Lemma~\ref{lem:expand-multiplicities} at $X = \Rc$ so is
+expansion. So $\varepsilon$ is an equivalence of groupoids, and a map over
+$\Rc$ with the natural isomorphism $\rho$. The proof of
+Theorem~\ref{thm:substitution}(1) applies word for word, with $\Phi^m$,
+$\Phi^{m'}$, $\Phi^{m+m'}$ and the expansion of
+Lemma~\ref{lem:expand-multiplicities} in place of $\Phi^A$, $\Phi^B$,
+$\Phi^C$ and the expansion of Lemma~\ref{lem:expand-fixed}. It reads the
+shapes through their instances, clauses and links, and expansion through
+the gluing, which the colours do not change; and both sides of the formula
+give each link that comes from a $\delta_v$ its colour there, and each link
+that comes from a free link $e$ of the outer shape on $s$ the colour
+$m_s + c'(e)$. So $\varepsilon_{m,m'}$ is a cartesian morphism, and the
+formula holds. By Lemma~\ref{lem:cartesian}(3) every $\theta^{m,m'}_X$ is
+an equivalence, and by Lemma~\ref{lem:cartesian}(1) and~(2), with
+Lemma~\ref{lem:substitution}, it is natural, with homotopy pullbacks as
+naturality squares. It keeps the objects of $X$ at the leaves, so it keeps
+weights and degrees.
+
+(2) is Proposition~\ref{prop:poly-coherence}(1), since $\Pol_0 =
+\Pol_{\emptyset,O}$.
+
+(3) Let $R$ be the equivalence $\Phi^{m''} \circ \Pol_{m''}(\Phi^{m'}
+\circ \Pol_{m'}(\Phi^m_X))$ onto
+$\Int_{m'',O}(\Int_{m',O}(\Int_{m,O}(X)))$, the representations taken at
+the appropriate groupoids, and $E$ the expansion of
+Lemma~\ref{lem:expand-multiplicities}. As in the proof of
+Proposition~\ref{prop:poly-coherence}(2), by (1) applied twice and the
+naturality of the representations and of $\theta$ (Lemma~\ref{lem:colours}
+and~(1)), the two maps followed by
+$\Phi^{m+m'+m''}_X$ are $E_{m+m',m''} \circ (E_{m,m'})_* \circ R$ and
+$E_{m,m'+m''} \circ E^{\Int_{m,O}(X)}_{m',m''} \circ R$. Colours
+forgotten, these are the two composites of
+Proposition~\ref{prop:coherence}, read for the fixed set $O$ and the
+groupoid $X$, whose proof uses nothing about the obligations: they differ
+by the renaming $(t, (v, u)) \mapsto ((t, v), u)$, which is an isomorphism,
+natural in the object. It keeps colours. Let an object of
+$\Int_{m'',O}(\Int_{m',O}(\Int_{m,O}(X)))$ be $(\Gamma, c'')$, whose
+instances $t$ carry $(\gamma_t, c'_t)$, whose instances $v$ carry
+$(\delta_{t,v}, c_{t,v})$. Both composites give a free link that comes from
+a link $e$ of $\delta_{t,v}$ the colour $c_{t,v}(e)$, one that comes from a
+link $e$ of $\gamma_t$ on $s$ the colour $m_s + c'_t(e)$, and one that comes
+from a link $e$ of $\Gamma$ on $s$ the colour $m_s + m'_s + c''(e)$: the
+first composite as $(m + m')_s + c''(e)$, the second as
+$m_s + (m'_s + c''(e))$. Since $\Phi^{m+m'+m''}_X$ is fully faithful, the
+renaming lifts to a unique natural isomorphism between the two maps. For the
+units, the same computation, with $\Phi \circ \iota$ the lone instances,
+gives $E_{0,m} \circ (\text{lone})_*$ and $E_{m,0} \circ \text{lone}$, which
+send $(\delta, c)$ to $\delta$ with each instance $u$ renamed $(u, 1)$ or
+$(1, u)$, with the colours $0 + c(e)$ or $c(e)$; these renamings lift in the
+same way.
+
+(4) The laws are (2) and (3). The structure maps are cartesian
+transformations by (1), and equivalences by (1) and (2). As in the proof of
+Proposition~\ref{prop:coherence}, under the representations every composite
+of these maps sends an object to an interaction with the same leaves,
+objects, morphisms, links and colours, and differs from any other only by
+how the names of the leaves are bracketed; any two composites of renamings
+between the same two bracketings are the same renaming, and so are their
+lifts, as $\Phi$ is fully faithful.
+\end{proof}
+
+So staging always composes once executions are indexed by multiplicities.
+Executing on $A$ and then on $B$ is executing with the multiplicity
+$1_A + 1_B$; since $1_A + 1_B = 1_B + 1_A$, we have
+$\Pol_B \circ \Pol_A \simeq \Pol_A \circ \Pol_B$ for every set of
+obligations, whether or not staging is substitution; and $n$ executions on
+$A$ are one execution with the multiplicity $n 1_A$.
+Theorem~\ref{thm:multiplicities} has no covering hypothesis: among the
+properties of Section~\ref{sec:staging-uses}, the colours take the place of
+(S7).
+
+\begin{corollary}[Two stages]\label{cor:two-stages}
+Let $A$ and $B$ be sets of symbols, $C := A \cup B$, and $X$ a groupoid
+over $\Rc$. For $\Delta \in \Int_{C,O}(X)$, let $\mathrm{fr}(\Delta)$ be
+the set of its free links on $A \cap B$, and $k(\Delta)$ their number.
+\begin{enumerate}
+\item Let $\mathcal{T}(X)$ be the groupoid of the pairs $(\Delta, T)$ of an
+  interaction $\Delta \in \Int_{C,O}(X)$ and a set
+  $T \subseteq \mathrm{fr}(\Delta)$, whose morphisms
+  $(\Delta, T) \to (\Delta', T')$ are the isomorphisms
+  $\Delta \to \Delta'$ whose occurrence maps carry $T$ onto $T'$, over $\Rc$
+  by $\res(\Delta)$. Then $\Pol_B(\Pol_A(X)) \simeq \mathcal{T}(X)$ over
+  $\Rc$, naturally in $X$, keeping weights and degrees when $X$ is a
+  programme. Under this equivalence $T$ is the set of the links made in the
+  second stage on $A$, those that come from the links on $A$ of the outer
+  shape: an object whose shape lies in $M^\circ$
+  (Theorem~\ref{thm:substitution}(2)) goes to a pair with $T = \emptyset$,
+  and one whose shape lies in $M^{\mathrm{exc}}$ to a pair with
+  $T \neq \emptyset$.
+\item If $\Aut(\Delta)$ is finite, the classes of the pairs $(\Delta', T)$
+  with $\Delta' \cong \Delta$ satisfy
+  \[
+    \sum_{[(\Delta', T)]} \frac{1}{|\Aut(\Delta', T)|}
+    = \frac{2^{k(\Delta)}}{|\Aut(\Delta)|}.
+  \]
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) Let $m := 1_A + 1_B$, so that $|m| = C$, and
+$m$ is $2$ on $A \cap B$ and $1$ on the rest of $C$. A colouring of
+$\Delta \in \Int_{C,O}(X)$ for $m$ gives each free link on $A \cap B$ the
+colour $1$ or $2$ and every other free link the colour $1$, so it is
+determined by the set $T$ of its links of colour $2$, which may be any
+subset of $\mathrm{fr}(\Delta)$; and an isomorphism keeps colours exactly
+when its occurrence map carries $T$ onto $T'$. So $\mathcal{T}(X)$ is
+$\Int_{m,O}(X)$, up to this bijection, and by Lemma~\ref{lem:colours} and
+Theorem~\ref{thm:multiplicities}(1),
+\[
+  \Pol_B(\Pol_A(X)) = \Pol_{1_B}(\Pol_{1_A}(X)) \simeq \Pol_m(X) \simeq
+  \Int_{m,O}(X),
+\]
+naturally in $X$, keeping weights and degrees. In the expansion of
+Lemma~\ref{lem:expand-multiplicities}, with $1_A$ and $1_B$, every free inner
+link has the colour $1$, and a free outer link on $s$ the colour
+$1_A(s) + 1$, which is $2$ exactly when $s \in A$; and the outer links on
+$A$ are free (Theorem~\ref{thm:substitution}(3)). So $T$ is the set of the
+links that come from the links on $A$ of the outer shape, which is empty
+exactly for the shapes of $M^\circ$.
+
+(2) Every pair $(\Delta', T')$ with an isomorphism
+$\kappa \colon \Delta' \to \Delta$ is isomorphic, by $\kappa$, to
+$(\Delta, \kappa(T'))$, and $(\Delta, T_1) \cong (\Delta, T_2)$ exactly when
+an automorphism of $\Delta$ carries $T_1$ onto $T_2$. Isomorphisms keep free
+links and their symbols, so $\Aut(\Delta)$ permutes the $2^{k(\Delta)}$
+subsets of $\mathrm{fr}(\Delta)$; the classes in question are its orbits,
+and $\Aut(\Delta, T)$ is the stabiliser of $T$. By the orbit-stabiliser
+theorem, the sum is $\sum_{\text{orbits}} |\text{orbit}| / |\Aut(\Delta)| =
+2^{k(\Delta)} / |\Aut(\Delta)|$.
+\end{proof}
+
+In Proposition~\ref{prop:staging-witnesses}(7), the class $\gamma$ of the
+direct execution over $[\sy d]$ has one link $e$, free and on
+$\sy c \in A \cap B$, and a trivial automorphism group: the two classes of
+the two-stage execution over $[\sy d]$ are $(\gamma, \emptyset)$ and
+$(\gamma, \{e\})$.
+
+\begin{corollary}[Forgetting colours]\label{cor:forgetting-colours}
+Let $m$ be a multiplicity function, and $L$ a set of items closed under
+renaming.
+\begin{enumerate}
+\item Forgetting colours, $(\Gamma, c) \mapsto \Gamma$ on shapes and
+  $((\Gamma, c), v) \mapsto (\Gamma, v)$ on leaves, with identity natural
+  isomorphisms, is a cartesian morphism
+  $u_m \colon \Pol_{m,O} \to \Pol_{|m|,O}$. Its functor on shapes is
+  faithful and surjective on objects, and under the representations its
+  induced maps forget colours.
+\item Read the polynomials over $\Rc_L$, where
+  Theorem~\ref{thm:multiplicities} and its proof hold verbatim, as
+  Theorem~\ref{thm:substitution} does. The following are equivalent:
+  \begin{enumerate}
+  \item[\textup{(a)}] $L$ is covering relative to $O$ on the set of the
+    symbols $s$ with $m_s \geq 2$;
+  \item[\textup{(b)}] no shape of $\Pol_{m,O}$ has a free link on a symbol
+    $s$ with $m_s \geq 2$;
+  \item[\textup{(c)}] the map that $u_m$ induces at every groupoid over
+    $\Rc_L$ is an equivalence over $\Rc$;
+  \item[\textup{(d)}] the map that $u_m$ induces at the generic programme
+    $\Rc_L$ is an equivalence.
+  \end{enumerate}
+\item For sets of symbols $A$ and $B$, the expansion of shapes $\varepsilon$
+  of Definition~\ref{def:expansion-morphism} is $u_{1_A+1_B}$ after the
+  functor on shapes of $\varepsilon_{1_A,1_B}$, and
+  $\theta_{A,B} = (u_{1_A+1_B})_X \circ \theta^{1_A,1_B}_X$ for every
+  groupoid $X$ over $\Rc$; the units of
+  Proposition~\ref{prop:poly-coherence}(1) and
+  Theorem~\ref{thm:multiplicities}(2) are the same. So the lax structure of
+  Proposition~\ref{prop:poly-coherence} is the strong structure of
+  Theorem~\ref{thm:multiplicities} followed by forgetting colours.
+\item For every shape $\Delta$ on $A \cup B$, the groupoid $\Fact(\Delta)$
+  of Corollary~\ref{cor:factorisation} is equivalent to the discrete
+  groupoid on the subsets of the set of the free links of $\Delta$ on
+  $A \cap B$: with $k(\Delta)$ as in Corollary~\ref{cor:two-stages},
+  $\Delta$ has $2^{k(\Delta)}$ factorisations up to isomorphism, each with
+  only the identity as automorphism.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) The morphisms of $\Sh_{m,O}$ are morphisms of
+$\Sh_{|m|,O}$, and $\Lf_{m,O}$ has over each of them the morphisms that
+$\Lf_{|m|,O}$ has; so the two functors are well defined, they commute with
+$q$, and the leaves of $(\Gamma, c)$ are mapped bijectively onto those of
+$\Gamma$, with the same clauses and residual. The functor on shapes is
+faithful, and surjective on objects, since the colour $1$ on every free link
+is a colouring. By Definition~\ref{def:cartesian}, $\Phi^{|m|}_X \circ
+(u_m)_X$ and $\Phi^m_X$ followed by forgetting colours both send
+$((\Gamma, c), (x_v, \chi_v)_v)$ to $\chi_*\Gamma$.
+
+(2) (a) implies (b): a free link of a shape over $\Rc_L$, on a symbol $s$,
+joins complementary labels, renamings of literals of $L$, hence in $L$, with
+the symbol $s$, and neither is in $\Req(O)$. (b) implies (c): every free
+link of a shape is on a symbol of $|m|$, where $m$ is then $1$, so each
+shape has exactly one colouring, which every isomorphism keeps, and $u_m$ is
+an isomorphism on shapes; by Lemma~\ref{lem:cartesian}(3) every induced map
+is an equivalence. (c) implies (d). (d) implies (a): suppose that
+$\ell, \ell' \in L$ are complementary, on a symbol $s$ with $m_s \geq 2$,
+and that neither is in $\Req(O)$. With $K := [\ell, \nu(\ell')]$ as in the
+proof of Theorem~\ref{thm:exactness}, the interaction $\delta_1$ with one
+instance of $K$ and the link between its two positions is a shape on $|m|$
+over $\Rc_L$, as $s \in |m|$, and its link is free. It has the two
+colourings $c_1$ and $c_2$ with the colours $1$ and $2$. The identity of
+$\delta_1$ is a morphism from $u_m(\delta_1, c_1)$ to $u_m(\delta_1, c_2)$,
+and it is the image of no morphism, since the only candidate is the identity,
+which does not keep colours. So the functor of $u_m$ on shapes is not full,
+and by Lemma~\ref{lem:cartesian}(3) its induced map at $\Rc_L$ is not an
+equivalence.
+
+(3) Under the identifications of $\Pol_{1_A}$ with $\Pol_A$ and of
+$\Pol_{1_B}$ with $\Pol_B$, $\Phi^{1_B}$ is $\Phi^B$, and forgetting the
+colours of the expansion of Lemma~\ref{lem:expand-multiplicities} gives the
+expansion of Lemma~\ref{lem:expand-fixed}. So forgetting the colours of the
+functor on shapes of $\varepsilon_{1_A,1_B}$ gives $\varepsilon$; the two
+morphisms have the same $\lambda$ on leaves and the same $\rho$, and $u$ has
+identity natural isomorphisms. By the formula of
+Definition~\ref{def:cartesian}, the induced maps compose, which gives
+$\theta_{A,B} = (u_{1_A+1_B})_X \circ \theta^{1_A,1_B}_X$. Both units are
+that of Proposition~\ref{prop:poly-coherence}(1), as $\Pol_0 =
+\Pol_\emptyset$.
+
+(4) $\Fact(\Delta)$ is the homotopy fibre over $\Delta$ of $\varepsilon$,
+which is $u := u_{1_A+1_B}$ after an equivalence, the functor on shapes of
+$\varepsilon_{1_A,1_B}$ (Theorem~\ref{thm:multiplicities}(1)). Sending
+$(\omega, \kappa)$ to $(\varepsilon_{1_A,1_B}(\omega), \kappa)$ is therefore
+an equivalence from $\Fact(\Delta)$ onto the homotopy fibre of $u$ over
+$\Delta$, defined in the same way. An object of the latter, a pair
+$((\Delta', c), \kappa)$ with $\kappa \colon \Delta' \to \Delta$, is
+isomorphic by $\kappa$ to $((\Delta, \kappa_* c), \mathrm{id})$, where
+$\kappa_* c$ moves each colour along $\kappa$; and a morphism
+$((\Delta, c_1), \mathrm{id}) \to ((\Delta, c_2), \mathrm{id})$ is a
+morphism whose image under $u$ is the identity of $\Delta$, and there is
+one exactly when $c_1 = c_2$. So the homotopy fibre of $u$ is equivalent to
+the discrete groupoid on the colourings of $\Delta$ for $1_A + 1_B$, which
+are the subsets of the set of its free links on $A \cap B$, by the proof of
+Corollary~\ref{cor:two-stages}(1).
+\end{proof}
+
+So the earlier results on staging for a fixed set of obligations are the
+case $m = 1_A + 1_B$ of Theorem~\ref{thm:multiplicities}, read through
+forgetting colours. By (2) and~(3), $\theta_{A,B}$ is an equivalence at
+every groupoid over $\Rc_L$, or at $\Rc_L$ alone, exactly when $L$ is
+covering on $A \cap B$, the set on which $1_A + 1_B$ is $2$: this is
+Theorem~\ref{thm:exactness}. The shapes of $\Pol_{1_A+1_B}$ with no link of
+colour $2$ form a union of components that $u_{1_A+1_B}$ maps isomorphically
+onto $\Sh_C$, and they correspond to the shapes of $M^\circ$
+(Corollary~\ref{cor:two-stages}(1)): this is
+Theorem~\ref{thm:substitution}(2), and the excess is the part with a link of
+colour $2$. Item~(4) counts all the factorisations of
+Corollary~\ref{cor:factorisation}, and by (3) the structure of
+Proposition~\ref{prop:poly-coherence} is strong over $\Rc_L$ exactly when
+every $u_{1_A+1_B}$ is an equivalence there.
+
+\begin{corollary}[Counting stages]\label{cor:counting-stages}
+Let $m$ be a multiplicity function and $X$ a groupoid over $\Rc$.
+\begin{enumerate}
+\item Let $\Delta \in \Int_{|m|,O}(X)$ have a finite automorphism group, and
+  let $N_m(\Delta)$ be the product of the numbers $m_{\sym(e)}$ over the
+  free links $e$ of $\Delta$, the number of its colourings for $m$. The
+  classes of the pairs $(\Delta', c) \in \Int_{m,O}(X)$ with
+  $\Delta' \cong \Delta$ satisfy
+  \[
+    \sum_{[(\Delta', c)]} \frac{1}{|\Aut(\Delta', c)|}
+    = \frac{N_m(\Delta)}{|\Aut(\Delta)|}.
+  \]
+  Let $X$ be a programme, $A_1, \dots, A_n$ sets of symbols, and
+  $m := 1_{A_1} + \dots + 1_{A_n}$. The formal sum of
+  Definition~\ref{def:readings}(3) is the same for
+  $\Pol_{A_n}(\cdots \Pol_{A_1}(X) \cdots)$ as for
+  $\Int_{A_1 \cup \dots \cup A_n, O}(X)$, over $\Rc$ by the residual, with
+  the term of each class $[\Delta]$ multiplied by $N_m(\Delta)$, the
+  product, over the free links of $\Delta$, of the number of stages that
+  contain their symbols. For two stages,
+  $N_{1_A + 1_B}(\Delta) = 2^{k(\Delta)}$.
+\item Let $\ell$, $\ell'$, $\nu$ and $K := [\ell, \nu(\ell')]$ be as in
+  Theorem~\ref{thm:idempotence}(4), with $\ell$ and $\ell'$ complementary on
+  a symbol of $A$ and neither in $\Req(O)$. For $n \geq 1$, the part at
+  $[\,]$ of the weights of $\Pol_{A,O}$ applied $n$ times to $K$, read as a
+  plain programme, is $-\log(1 - nz)$. For $K = [\sy c^+, \sy c^-]$,
+  $O = \emptyset$ and $n = 1, 2$, these are the two values computed in
+  Theorem~\ref{thm:idempotence}(4).
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) Isomorphisms keep free links and their symbols,
+so $\Aut(\Delta)$ permutes the $N_m(\Delta)$ colourings of $\Delta$. A pair
+$(\Delta', c')$ with an isomorphism $\kappa \colon \Delta' \to \Delta$ is
+isomorphic by $\kappa$ to $(\Delta, \kappa_* c')$, where $\kappa_* c'$ moves
+each colour along $\kappa$; $(\Delta, c_1) \cong (\Delta, c_2)$ exactly when
+an automorphism of $\Delta$ carries $c_1$ to $c_2$; and $\Aut(\Delta, c)$ is
+the stabiliser of $c$. By the orbit-stabiliser theorem the sum is
+$\sum_{\text{orbits}} |\text{orbit}| / |\Aut(\Delta)| =
+N_m(\Delta) / |\Aut(\Delta)|$. For the weights: by
+Theorem~\ref{thm:multiplicities}(1), applied $n - 1$ times, and
+Lemma~\ref{lem:extension}(1),
+$\Pol_{A_n}(\cdots \Pol_{A_1}(X) \cdots) \simeq \Pol_m(X)$ over $\Rc$, and
+$\Pol_m(X) \simeq \Int_{m,O}(X)$ by Lemma~\ref{lem:colours}; these
+equivalences keep weights and degrees, as the extension of a map that keeps
+them does, the weights being products and the degrees sums over the leaves.
+An equivalence over $\Rc$ keeps the classes, the automorphism groups up to
+isomorphism and the residuals up to variants. The hom-sets of $X$ are
+finite, so every automorphism group is finite; the pair $(\Delta', c)$ has
+the weight, degree and residual of $\Delta'$; and regrouping the classes of
+$\Int_{m,O}(X)$ by the classes of $\Int_{|m|,O}(X)$ below them gives the
+claim, as sums in $[0, \infty]$ may be regrouped. A free link $e$ has
+$m_{\sym(e)}$ colours, the number of stages that contain $\sym(e)$; for
+two stages this is $2$ on $A \cap B$ and $1$ elsewhere.
+
+(2) By the proof of Theorem~\ref{thm:idempotence}(4), the classes of
+$\Int_{A,O}(K)$ over $[\,]$ are the cycles of $k \geq 1$ instances and $k$
+links, of degree $k$ and weight $1$, whose automorphism groups have order
+$k$. Their links join $\ell$ to $\nu(\ell')$, so they are free, on a symbol
+where $n 1_A$ is $n$: each cycle has $n^k$ colourings for $n 1_A$. By~(1),
+with $A_1 = \dots = A_n := A$ and $m = n 1_A$, the part at $[\,]$ of the
+weights of $\Pol_{A,O}$ applied $n$ times to $K$ is
+$\sum_{k \geq 1} n^k z^k / k = -\log(1 - nz)$.
+\end{proof}
+
+\begin{remark}[Where multiplicities matter]\label{rem:multiplicity-scope}
+Colours sit on free links only, and a programme executed relative to its own
+obligations has none. Let $O$ contain every label of a groupoid $X$ over
+$\Rc$, up to renaming, as the representation invariant ensures for
+$O := \ob(X) \cup \ob(W)$ at $X + W$, the setting of
+Theorem~\ref{thm:staging} and Corollary~\ref{cor:substitution}(2). A link of
+an admissible interaction over $X$ joins two complementary labels, each a
+renaming of an element of $O$; so each is complementary to an element of
+$O$, both are in $\Req(O)$, and the link is forced. Under closure every
+literal is in $\Req(O_{\cl})$, and again every link is forced. In both
+cases the set $L$ of the renamings of the labels of $X$, or of all items,
+is covering on every set of symbols, so every $u_m$ is an equivalence at
+every groupoid over $\Rc_L$ (Corollary~\ref{cor:forgetting-colours}(2)),
+and Theorem~\ref{thm:multiplicities} reduces to the staging of sets, which
+holds: Theorem~\ref{thm:staging} for programmes, and
+Corollary~\ref{cor:substitution}(1) under closure. The theorem says
+something new where the obligations are a fixed parameter and the input is
+any groupoid over $\Rc$, as for the polynomial functors $\Pol_{A,O}$ of this
+section applied to groupoids whose labels need not lie among the
+obligations. There the two-stage execution is always the execution with the
+multiplicity $1_A + 1_B$ (Corollary~\ref{cor:two-stages}), and this is the
+execution on $A \cup B$, at every groupoid over $\Rc_L$, exactly when $L$ is
+covering on $A \cap B$ (Corollary~\ref{cor:forgetting-colours}(2)
+and~(3)).
+\end{remark}
+% status: by hand, proof in the paper

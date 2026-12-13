@@ -713,7 +713,7 @@ which gives a kernel (Definition~\ref{def:presentation}). Every weight and
 degree is $1$. The obligations are the labels, with, in some programmes, one
 more literal.
 
-For each vector $t$ of multiplicities, $t_j$ instances of the clause $j$,
+For each vector $t$ of numbers of instances, $t_j$ of the clause $j$,
 the scripts list the sets of links between the occurrences that make an
 interaction accepted: admissible, complete and connected. The group
 \[
@@ -882,3 +882,142 @@ concern classes, residuals and the orders of automorphism groups, not the
 groups themselves, nor the equivalences between the two sides: coherence
 (Proposition~\ref{prop:coherence}) is not tested. The checks are evidence on
 examples, not proofs.
+
+% ===========================================================================
+\subsection{The computed check of staging with multiplicities}%
+\label{app:check-multiplicities}
+% ===========================================================================
+
+Theorem~\ref{thm:multiplicities} and its corollaries are proved by hand. As
+a check on the proofs, and on our reading of the definitions, we computed
+both sides of Corollaries~\ref{cor:two-stages}(1)
+and~\ref{cor:counting-stages}, and of the commutation
+$\Pol_B \circ \Pol_A \simeq \Pol_A \circ \Pol_B$, on small programmes with
+variables, by enumeration. The three scripts use Python~3 and its standard
+library only. They are in the same folder \texttt{checks} as those of
+Appendix~\ref{app:check}, with the output of the four runs of
+Table~\ref{tab:check-multiplicities}, and its file \texttt{README.md} says
+how to run them.
+
+\paragraph{What is computed.}
+The programmes are plain, with every weight and degree $1$, and their items
+are labelled. A literal has one of three symbols, among them $\sy c$, and an
+argument built from the variables $x$ and $y$, two constants and one unary
+symbol; its label is a literal with the same symbol and sign, and its value
+an instance of its label. A programme has one to three clauses, each of one
+to three items. The obligations are a fixed set $O$ of literals, used in
+every stage, as in Section~\ref{sec:polynomial}. Unification is syntactic,
+with the occurs check; two labels are complementary as in
+Definition~\ref{def:complementary}, and a label is required on $D$ when it
+lies in $\Req_D(O)$.
+
+For each vector $t$, with $t_j$ instances of the clause $j$, the scripts list
+the sets of links between the occurrences that make an interaction accepted
+on a set of symbols relative to $O$: admissible, connected, complete and
+solvable. Each such interaction is counted with the weight
+$1 / \prod_j t_j!$, so that, by the orbit-stabiliser theorem as in the proof
+of Lemma~\ref{lem:orbit-stabiliser}, each class $\Delta$ contributes
+$1 / |\Aut(\Delta)|$. This gives the formal sum of
+Definition~\ref{def:readings}(3), with the residuals up to variants. The
+second stage executes the formal sum of the first, read as a plain
+programme: one clause for each degree and residual, whose weight is its
+coefficient. By Lemma~\ref{lem:orbit-stabiliser} and the proof of
+Theorem~\ref{thm:weights}(2), which read the obligations only through
+acceptance and so hold for a fixed set $O$, this gives the formal sum of the
+two-stage execution. Every enumeration stops at the degree $N$, the number
+of instances, and degrees add up along the stages, so each comparison is
+exact up to the degree $N$.
+
+The comparisons are:
+\begin{enumerate}
+\item \emph{the series of the wire}: for the clause
+  $[\sy c^+(x), \sy c^-(x)]$, labelled by itself, with $O := \emptyset$ and
+  $A := \{\sy c\}$, executed $n = 1, 2, 3$ times, the coefficients of the
+  part at $[\,]$ up to the degree $5$ against those of $-\log(1 - nz)$. As in
+  the proof of Theorem~\ref{thm:idempotence}(4), the classes over $[\,]$ are
+  the cycles of $k$ instances, with $k$ links, all free, and $k$
+  automorphisms, so Corollary~\ref{cor:counting-stages}(1) gives this
+  series;
+\item \emph{fibres}: for each interaction $\Delta$ accepted on $A \cup B$,
+  with named instances, the pairs of a first stage on $A$, a set of links
+  whose components are accepted on $A$, and a second stage on $B$ over their
+  residuals, accepted on $B$, whose links together are those of $\Delta$,
+  number exactly $2^{k(\Delta)}$; and the links of every such pair make an
+  interaction accepted on $A \cup B$ (Corollary~\ref{cor:two-stages} and
+  Lemma~\ref{lem:expand-multiplicities});
+\item \emph{series}: the formal sum of the execution on $A$ and then on $B$
+  against the formal sum of the execution on $A \cup B$ with each
+  interaction counted $N_m(\Delta)$ times, for $m := 1_A + 1_B$; and the
+  same for three stages, on $A$, on $B$ and on a random third set
+  (Corollary~\ref{cor:counting-stages}(1));
+\item \emph{commutation}: the formal sums of the execution on $A$ and then
+  on $B$ and of the execution on $B$ and then on $A$
+  (Theorem~\ref{thm:multiplicities});
+\item \emph{mutants}: two wrong predictions, which the check must tell from
+  the staged side: (M1) each link on a symbol $s$ with $m_s = 2$ counted
+  twice, forced or free; and (M2) every link counted once, that is, the
+  execution on $A \cup B$.
+\end{enumerate}
+Comparisons~1 to~3 are made by \texttt{multiplicity\_check.py}, and~4
+and~5 by the other two scripts.
+
+\paragraph{The programmes.}
+In the first run, $O$ has none to three literals, each with a random
+symbol, a random sign and the argument $x$ or a constant, and $A$ and $B$
+are random nonempty sets of the three symbols. The second and third runs
+favour free links on $A \cap B$: $O$ has none or one literal, with a
+constant as its argument, and $A$ and $B$ each contain $\sy c$ and none or
+one other symbol. In the last run, $A$ and $B$ are drawn in the same way and
+$O$ is one literal on $\sy c$, with the argument $x$ or a constant, so that
+forced links on $A \cap B$ are common and (M1) is put to the test. Every run
+takes $N = 3$, and computes the wire up to the degree $5$.
+
+\paragraph{The runs.}
+Table~\ref{tab:check-multiplicities} gives the four runs. Every comparison
+holds in every run. Each mutant fails for some programmes; (M2) fails
+exactly for the programmes whose execution on $A$ and then on $B$ differs
+from the execution on $A \cup B$. Mutant (M1) is caught once in the third
+run, where forced links on $A \cap B$ are rare, and $22$ times in the last.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Run & Programmes & Results & s \\
+\midrule
+first & $30$ random, seed $1$ &
+  wire: the coefficients agree for $n = 1, 2, 3$; fibres: comparison~2
+  holds for all $197$ interactions accepted on $A \cup B$; series: $60$
+  comparisons, two and three stages, all hold; the two-stage execution
+  differs from the execution on $A \cup B$ for $4$ programmes & $1$ \\
+favoured & $120$, seed $2$ &
+  wire as above; fibres: $628$ interactions, all hold; series: $240$
+  comparisons, all hold; the two-stage execution differs from the
+  execution on $A \cup B$ for $21$ programmes & $101$ \\
+mutants & $120$, seed $5$, as in the second run &
+  commutation and series hold for all $120$; (M1) fails for $1$
+  programme, (M2) for $26$, the programmes whose two-stage execution
+  differs from the execution on $A \cup B$ & $3$ \\
+forced & $120$, seed $7$, $O$ on $\sy c$ &
+  commutation and series hold for all $120$; (M1) fails for $22$
+  programmes, (M2) for $11$, again those whose two-stage execution differs
+  from the execution on $A \cup B$ & $2$ \\
+\bottomrule
+\end{tabularx}
+\caption{The four runs of the computed check of staging with
+multiplicities, with Python~3.14.0 and $N = 3$. The last column gives the
+time in seconds.}
+\label{tab:check-multiplicities}
+\end{table}
+
+\paragraph{What is not compared.}
+The comparisons of series concern formal sums, that is, sums of
+$w / |\Aut|$ over classes, not the classes or their automorphism groups one
+by one. The comparison of fibres counts the splittings of interactions with
+named instances, not the morphisms of the groupoids, and the equivalences
+of Theorem~\ref{thm:multiplicities} and their coherence are not tested. The
+programmes are small: three symbols, at most three clauses of at most three
+items, and at most three instances in a class. They are plain, with every
+weight $1$, so the groups of the first stage enter the second only through
+its weights. The checks are evidence on examples, not proofs.
