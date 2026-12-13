@@ -55,12 +55,12 @@ theorem neg_linked_iff (h : δ.Admissible (programme F) A) (n : Nat) :
         simp [neg,pos] at hp
       · have hi := congrArg Occurrence.inst he
         refine ⟨l.1.inst,Or.inl ?_⟩
-        rw [← hs.1,← hi,← hs.2]
+        rw [← hs.1,he]
         exact hl
     · rcases he with he | he
       · have hi := congrArg Occurrence.inst he
         refine ⟨l.2.inst,Or.inr ?_⟩
-        rw [← hs.2,← hi,← hs.1]
+        rw [← hs.2,he]
         exact hl
       · have hp := congrArg Occurrence.pos (he.trans hs.2)
         simp [neg,pos] at hp
@@ -76,7 +76,7 @@ theorem pos_linked_iff (h : δ.Admissible (programme F) A) (n : Nat) :
     · rcases he with he | he
       · have hi := congrArg Occurrence.inst he
         refine ⟨l.2.inst,Or.inl ?_⟩
-        rw [← hs.2,← hi,← hs.1]
+        rw [← hs.2,he]
         exact hl
       · have hp := congrArg Occurrence.pos (he.trans hs.2)
         simp [neg,pos] at hp
@@ -85,7 +85,7 @@ theorem pos_linked_iff (h : δ.Admissible (programme F) A) (n : Nat) :
         simp [neg,pos] at hp
       · have hi := congrArg Occurrence.inst he
         refine ⟨l.1.inst,Or.inr ?_⟩
-        rw [← hs.1,← hi,← hs.2]
+        rw [← hs.1,he]
         exact hl
   · rintro ⟨v,hv⟩
     exact Interaction.Linked.left_mem_endpoints hv
