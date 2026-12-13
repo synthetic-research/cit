@@ -4085,8 +4085,8 @@ theorem split_scanner_unique_iso (D : Nat)
   intro i
   have hi : i.val ≤ d := by omega
   have hlookup := congrArg (fun L : List (Flow ResourceScanner.Sym) => L[i.val]?) he
-  rw [wordFrom_lookup_exact _ _ _ _ hi,wordFrom_lookup_exact _ _ _ _ hi,
-    Nat.zero_add,Nat.zero_add] at hlookup
+  rw [wordFrom_lookup_exact _ _ _ _ hi,wordFrom_lookup_exact _ _ _ _ hi] at hlookup
+  simp only [Nat.zero_add] at hlookup
   have hf := Option.some.inj hlookup
   rw [ResourceScanner.Split.flowAt_eq _ (ho.1.1 _ hi),
     ResourceScanner.Split.flowAt_eq _ (hg.1.1 _ hi)] at hf
