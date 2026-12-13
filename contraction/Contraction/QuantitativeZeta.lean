@@ -2338,8 +2338,7 @@ theorem contextual_aggregate_support
   cases s with
   | inr k => rfl
   | inl s =>
-    change (∑ i ∈ Finset.univ.filter (fun i => e i = s), w i) =
-      aggregate (fun i => pack (P i)) w s.val
+    simp only [Sum.elim_inl]
     unfold aggregate
     have hfilter : Finset.univ.filter (fun i => e i = s) =
         Finset.univ.filter (fun i => representative (pack (P i)) = s.val) := by
@@ -2378,9 +2377,12 @@ theorem contextual_common_support
     · have h' : (⟨x.val,hT x.property⟩ : ↥T) = ⟨y.val,hT y.property⟩ :=
         Sum.inl.inj (show (Sum.inl (⟨x.val,hT x.property⟩ : ↥T) : ↥T ⊕ K) =
           Sum.inl ⟨y.val,hT y.property⟩ from h)
-      exact congrArg Sum.inl (Subtype.ext (congrArg Subtype.val h'))
-    · exact False.elim (Sum.noConfusion h)
-    · exact False.elim (Sum.noConfusion h)
+      have hxy : x = y := Subtype.ext (congrArg (fun z : ↥T => z.val) h')
+      rw [hxy]
+    · change (Sum.inl (⟨x.val,hT x.property⟩ : ↥T) : ↥T ⊕ K) = Sum.inr y at h
+      cases h
+    · change (Sum.inr x : ↥T ⊕ K) = Sum.inl ⟨y.val,hT y.property⟩ at h
+      cases h
     · exact congrArg Sum.inr (Sum.inr.inj (show (Sum.inr x : ↥T ⊕ K) = Sum.inr y from h))
   have hz : ∀ j ∉ Set.range e, v j = 0 := by
     intro j hj
