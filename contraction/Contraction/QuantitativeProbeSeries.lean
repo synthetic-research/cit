@@ -1,6 +1,7 @@
 import Contraction.QuantitativeLengthSum
 import Contraction.QuantitativeTomography
 import TranscendentalSyntax.Composition.Hiding.Embedding
+import TranscendentalSyntax.Composition.Hiding.Union
 
 /-!
 # The complete reverse-probe series
@@ -275,6 +276,95 @@ theorem empty_instance_isolated {J : Type u} {F : J → Clause Symbol}
   obtain ⟨p,_,hp,_,_,_⟩ := ha.complementary l hl
   have hlt := Interaction.inst_lt_of_literal_eq_some hp
   exact bad l.1 (by omega) p hp
+
+
+/-! ## Scalar classes as a disjoint union
+
+The existing module union theorem already provides the exhaustive
+decomposition at structural maximality. Empty clauses contribute no
+private literals; their own selection can be empty. -/
+
+abbrev EmptyProgramme (J : Type u) (Symbol : Type v) : J → Clause Symbol :=
+  fun _ => []
+
+abbrev EmptyClass (J : Type u) (Symbol : Type v) :=
+  Execution (EmptyProgramme J Symbol) (fun _ => False) .maximal
+
+theorem empty_singleton_accepted (J : Type u) (i : J) :
+    (⟨[i], []⟩ : Interaction J).Accepted (EmptyProgramme J Symbol)
+      (fun _ => False) .maximal := by
+  refine ⟨⟨by simp, ?_, by simp [Interaction.endpoints], ?_⟩, ⟨Term.var, ?_⟩, ?_⟩
+  · intro l hl
+    cases hl
+  · intro n hn
+    change n < 1 at hn
+    have he : n = 0 := by omega
+    rw [he]
+    exact .refl 0
+  · intro e he
+    cases he
+  · intro o l hl hr
+    exact False.elim hr.1
+
+def emptyClass (i : J) : EmptyClass J Symbol :=
+  Execution.mk _ _ _ ⟨[i], []⟩ (empty_singleton_accepted J i)
+
+theorem emptyClass_injective (J : Type u) :
+    Function.Injective (emptyClass (Symbol := Symbol) (J := J)) := by
+  intro i j h
+  obtain ⟨e⟩ := Quotient.exact h
+  have hlt : e.toFun 0 < 1 := e.toFun_lt 0 (by decide)
+  have he : e.toFun 0 = 0 := by omega
+  have hl := e.label 0 (by decide)
+  rw [he] at hl
+  exact (Option.some.inj hl).symm
+
+theorem emptyClass_surjective (J : Type u) :
+    Function.Surjective (emptyClass (Symbol := Symbol) (J := J)) := by
+  intro c
+  let δ := Execution.rep (EmptyProgramme J Symbol) (fun _ => False) .maximal c
+  have ha := Execution.rep_accepted (EmptyProgramme J Symbol) (fun _ => False) .maximal c
+  have hh : ∃ i, δ.instances[0]? = some i := by
+    cases h : δ.instances with
+    | nil => exact False.elim (ha.admissible.nonempty h)
+    | cons i is => exact ⟨i, rfl⟩
+  obtain ⟨i, hi⟩ := hh
+  obtain ⟨_, hl, he⟩ := empty_instance_isolated ha.admissible hi rfl
+  have hd : δ = ⟨[i], []⟩ := by
+    cases h : δ.instances with
+    | nil => simp [h] at hi
+    | cons j js =>
+        have hj : j = i := by simpa [h] using hi
+        have hjs : js = [] := by simpa [h] using hl
+        cases δ
+        simp_all
+  refine ⟨i, ?_⟩
+  have hm : Execution.mk (EmptyProgramme J Symbol) (fun _ => False) .maximal δ ha = c :=
+    Execution.mk_out _ _ _ c
+  unfold emptyClass
+  rw [← hm]
+  apply Quotient.sound
+  exact hd ▸ Interaction.Isomorphic.refl _
+
+noncomputable def emptyClassEquiv (J : Type u) : J ≃ EmptyClass J Symbol :=
+  Equiv.ofBijective emptyClass ⟨emptyClass_injective J, emptyClass_surjective J⟩
+
+/-- All scalar indices survive as distinct classes; the other summand
+contains the original maximal probe execution (including any nonempty
+residuals, which will subsequently be removed by the scalar fibre). -/
+noncomputable def probeUnionEquiv (J : Type u) :
+    (Execution (ProbeProgramme a b P s t) (probeSelection a b) .maximal ⊕ J) ≃
+    Execution (Sum.elim (ProbeProgramme a b P s t) (EmptyProgramme J Symbol))
+      (fun z => probeSelection a b z ∨ False) .maximal := by
+  let h₁ : ∀ (i : Option ι) (l : Literal Symbol),
+      Item.literal l ∈ ProbeProgramme a b P s t i → ¬ False := fun _ _ _ => id
+  let h₂ : ∀ (j : J) (l : Literal Symbol),
+      Item.literal l ∈ EmptyProgramme J Symbol j → ¬ probeSelection a b l.symbol := by
+    intro j l h
+    cases h
+  exact (Equiv.sumCongr (Equiv.refl _) (emptyClassEquiv (Symbol := Symbol) J)).trans
+    (Equiv.ofBijective (EnrichedObject.unionClass h₁ h₂)
+      ⟨EnrichedObject.unionClass_injective h₁ h₂, EnrichedObject.unionClass_surjective h₁ h₂⟩)
 
 end QuantitativeCycle
 end Contraction
