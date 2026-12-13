@@ -34,14 +34,20 @@ theorem prune_no_fork (M : Nat) (c : Symbol) (e : Bool) (t : Term Symbol)
   | var _ => rfl
   | symbol _ => rfl
   | pair a b ih₁ ih₂ =>
-    simp only [hasFork, Bool.or_eq_false] at h
-    simp [prune, h.1.1, h.1.2, h.2, ih₁ _ h.1.2, ih₂ _ h.2]
+    have hh : rootFork M (.pair a b) = false ∧ hasFork M a = false ∧ hasFork M b = false := by
+      change (rootFork M (.pair a b) || hasFork M a || hasFork M b) = false at h
+      cases hr : rootFork M (.pair a b) <;> cases ha : hasFork M a <;>
+        cases hb : hasFork M b <;> simp_all
+    rw [prune, hh.1, Bool.and_false]
+    change (.pair (prune M c (e || hasFork M b) a)
+      (prune M c (e || hasFork M a) b)) = .pair a b
+    rw [ih₁ _ hh.2.1, ih₂ _ hh.2.2]
 
 private theorem prune_and_self (M : Nat) (c : Symbol) (e : Bool) (t : Term Symbol) :
     prune M c (e && hasFork M t) t = prune M c e t := by
   cases h : hasFork M t with
-  | false => simp [h, prune_no_fork M c _ t h]
-  | true => simp [h]
+  | false => simp [prune_no_fork M c _ t h]
+  | true => simp
 
 /-- Count variable occurrences whose substitution image contains a fork.
 The constant is only a dummy for an image that does not contain one. -/
@@ -114,15 +120,19 @@ theorem prune_one {M : Nat} (c : Symbol) (ρ : Nat → Term Symbol) (t : Term Sy
       have hpa := prune_no_fork M c (e || hasFork M (b.subst ρ)) (a.subst ρ) hfa
       have hqa := subst_of_no_holes (fun x => prune M c e (ρ x)) a ha
       have hsa := subst_of_no_holes ρ a ha
-      simp only [Term.subst_pair, prune, hr, Bool.and_false, Bool.false_eq_true,
-        ↓reduceIte, hfa, Bool.or_false, hpa, hqa, hsa, ih₂ (by omega) (by omega) e]
+      rw [Term.subst_pair, Term.subst_pair, prune, hr, Bool.and_false]
+      change .pair (prune M c (e || hasFork M (b.subst ρ)) (a.subst ρ))
+        (prune M c (e || hasFork M (a.subst ρ)) (b.subst ρ)) = _
+      rw [hpa, hfa, Bool.or_false, ih₂ (by omega) (by omega) e, hqa, hsa]
     · have hb : holes b = 0 := by omega
       have hfb := ground_child_no_fork (ρ := ρ) (by omega : nodes b ≤ M) hb
       have hpb := prune_no_fork M c (e || hasFork M (a.subst ρ)) (b.subst ρ) hfb
       have hqb := subst_of_no_holes (fun x => prune M c e (ρ x)) b hb
       have hsb := subst_of_no_holes ρ b hb
-      simp only [Term.subst_pair, prune, hr, Bool.and_false, Bool.false_eq_true,
-        ↓reduceIte, hfb, Bool.or_false, hpb, hqb, hsb, ih₁ (by omega) (by omega) e]
+      rw [Term.subst_pair, Term.subst_pair, prune, hr, Bool.and_false]
+      change .pair (prune M c (e || hasFork M (b.subst ρ)) (a.subst ρ))
+        (prune M c (e || hasFork M (a.subst ρ)) (b.subst ρ)) = _
+      rw [hfb, Bool.or_false, ih₁ (by omega) (by omega) e, hpb, hqb, hsb]
 
 private theorem forkImages_zero {M : Nat} (c : Symbol) (ρ : Nat → Term Symbol)
     {t : Term Symbol} (h : holes t = 0) : forkImages M c ρ t = 0 := by
