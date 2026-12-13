@@ -1,3 +1,4 @@
+import TranscendentalSyntax.Terms.GroundBasis
 import TranscendentalSyntax.Execution.GroundProbeContexts
 import TranscendentalSyntax.Execution.GroundProbeShape
 import TranscendentalSyntax.Execution.GroundRelabel
