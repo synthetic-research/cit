@@ -1,5 +1,4 @@
 import TranscendentalSyntax.Interactions.GroundWitness
-import TranscendentalSyntax.Execution.Execution
 
 /-!
 # Grounding commutes with closed execution (support only)
