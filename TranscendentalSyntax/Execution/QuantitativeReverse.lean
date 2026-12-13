@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.QuantitativeCycleLabels
+import TranscendentalSyntax.Execution.ResourcePathReading
 import TranscendentalSyntax.Interactions.Grounding
 
 /-!
