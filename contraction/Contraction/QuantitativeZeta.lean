@@ -2254,5 +2254,124 @@ theorem contextual_aggregate [DecidableEq Symbol]
 
 end ContextAggregation
 
+
+/-! ## Common finite support normalization -/
+
+section CommonSupport
+universe u
+variable {I K : Type u} [Fintype I] [DecidableEq Symbol]
+
+/-- The default branch is never read on a support of packed pairs. -/
+def unpackPair (s : Term Symbol) : GroundProbe.Pair Symbol :=
+  match s with
+  | .pair x y => (x,y)
+  | _ => (.var 0,.var 0)
+
+theorem unpack_pack (p : GroundProbe.Pair Symbol) : unpackPair (pack p) = p := by
+  cases p
+  rfl
+
+theorem support_packed (P : I → GroundProbe.Pair Symbol)
+    (s : Term Symbol) (hs : s ∈ representativeSupport (fun i => pack (P i))) :
+    pack (unpackPair s) = s := by
+  classical
+  obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hs
+  rw [← pack_pairRepresentative (P i),unpack_pack]
+
+/-- First aggregate the canonical representative family on exactly
+its own support. This is still the actual contextual scalar sum. -/
+theorem contextual_aggregate_support
+    (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
+    (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop) :
+    let S := representativeSupport (fun i => pack (P i))
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Sum.elim w c) A [] =
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (fun s : ↥S => GroundProbe.flowClause a b
+        (unpackPair s.val).1 (unpackPair s.val).2) C))
+      (Sum.elim (fun s : ↥S => aggregate (fun i => pack (P i)) w s.val) c) A [] := by
+  classical
+  let S := representativeSupport (fun i => pack (P i))
+  let e : I → ↥S := fun i => ⟨representative (pack (P i)),mem_representativeSupport _ i⟩
+  have he : Function.Surjective e := by
+    intro s
+    obtain ⟨i,_,hi⟩ := Finset.mem_image.mp s.property
+    exact ⟨i,Subtype.ext hi⟩
+  rw [contextual_pair_representatives a b P w C c A]
+  let L : I → Clause Symbol := fun i => GroundProbe.flowClause a b
+    (pairRepresentative (P i)).1 (pairRepresentative (P i)).2
+  let R : ↥S → Clause Symbol := fun s => GroundProbe.flowClause a b
+    (unpackPair s.val).1 (unpackPair s.val).2
+  have hR (i : I) : R (e i) = L i := by
+    change GroundProbe.flowClause a b (unpackPair (representative (pack (P i)))).1
+      (unpackPair (representative (pack (P i)))).2 = L i
+    rw [← pack_pairRepresentative (P i),unpack_pack]
+    rfl
+  have h := contextual_aggregate e he L R hR w C c A
+  change weightedExecution (EnrichedObject.embed (Sum.elim L C)) (Sum.elim w c) A [] =
+    weightedExecution (EnrichedObject.embed (Sum.elim R C))
+      (Sum.elim (fun s : ↥S => aggregate (fun i => pack (P i)) w s.val) c) A []
+  rw [h]
+  congr 1
+  funext s
+  cases s with
+  | inr k => rfl
+  | inl s =>
+    unfold aggregate
+    congr 1
+    ext i
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and]
+    exact ⟨fun h => congrArg Subtype.val h,fun h => Subtype.ext h⟩
+
+/-- Extend the aggregated family to any larger finite packed support,
+with zero coefficients at the extra indices. -/
+theorem contextual_common_support
+    (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
+    (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop)
+    (T : Finset (Term Symbol))
+    (hT : representativeSupport (fun i => pack (P i)) ⊆ T) :
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Sum.elim w c) A [] =
+    weightedExecution
+      (EnrichedObject.embed (Sum.elim (fun s : ↥T => GroundProbe.flowClause a b
+        (unpackPair s.val).1 (unpackPair s.val).2) C))
+      (Sum.elim (fun s : ↥T => aggregate (fun i => pack (P i)) w s.val) c) A [] := by
+  classical
+  rw [contextual_aggregate_support a b P w C c A]
+  let S := representativeSupport (fun i => pack (P i))
+  let e : ↥S ⊕ K → ↥T ⊕ K := Sum.map (fun s => ⟨s.val,hT s.property⟩) id
+  let L : ↥S ⊕ K → Clause Symbol := Sum.elim (fun s => GroundProbe.flowClause a b
+    (unpackPair s.val).1 (unpackPair s.val).2) C
+  let R : ↥T ⊕ K → Clause Symbol := Sum.elim (fun s => GroundProbe.flowClause a b
+    (unpackPair s.val).1 (unpackPair s.val).2) C
+  let v : ↥T ⊕ K → ℝ≥0∞ := Sum.elim (fun s => aggregate (fun i => pack (P i)) w s.val) c
+  have he : ∀ i, R (e i) = L i := by intro i; cases i <;> rfl
+  have hi : Function.Injective e := by
+    intro x y h
+    cases x <;> cases y
+    · exact congrArg Sum.inl (Subtype.ext (congrArg Subtype.val (Sum.inl.inj h)))
+    · cases h
+    · cases h
+    · exact congrArg Sum.inr (Sum.inr.inj h)
+  have hz : ∀ j ∉ Set.range e, v j = 0 := by
+    intro j hj
+    cases j with
+    | inr k => exact False.elim (hj ⟨Sum.inr k,rfl⟩)
+    | inl s =>
+      apply aggregate_eq_zero_of_absent (fun i => pack (P i)) w S
+        (mem_representativeSupport _) s.val
+      intro hs
+      exact hj ⟨Sum.inl ⟨s.val,hs⟩,congrArg Sum.inl (Subtype.ext rfl)⟩
+  have H := scalar_weightedExecution_zero_extension e L R A he hi v hz
+  have hv : v ∘ e = Sum.elim (fun s : ↥S => aggregate (fun i => pack (P i)) w s.val) c := by
+    funext i
+    cases i <;> rfl
+  rw [hv] at H
+  exact H
+
+end CommonSupport
+
 end QuantitativeZeta
 end Contraction
