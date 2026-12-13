@@ -768,13 +768,13 @@ the finitely many interactions up to it would decide the question.
 \subsection{Grounding}\label{sec:grounding}
 
 A clause with variables stands for its ground instances. Replacing each
-clause by them gives a programme without variables, with infinitely many
-clauses of a degree as soon as a clause of that degree has a variable. This
-subsection compares executing that programme with executing the original
-one. Each class of interactions becomes the action groupoid of its
-automorphisms on the ground solutions of its equations, and the two
-executions agree on a class exactly when its residual determines these
-solutions.
+clause by them gives a programme with ground values, with infinitely many
+clauses of a degree as soon as a value of a clause of that degree has a
+variable. This subsection compares executing that programme with executing
+the original one. Each class of interactions becomes the action groupoid of
+its automorphisms on the ground solutions of its equations, and on a class
+of positive weight the two executions agree exactly when its residual
+determines these solutions.
 
 \begin{definition}[Grounding]\label{def:grounding}
 A term, an item or a list is \emph{ground} when it has no variable, and
@@ -806,18 +806,19 @@ admissibility are read on the clauses as they were written in $X$. Each
 configuration has a finite coefficient in $K^\gr$, since a ground
 substitution $\nu$ of $L$ is determined by the list $\nu(L)$, whose values
 are an ordering of the values of a representative of that configuration;
-and a variant of $L$ gives the same sum. As soon as a clause of $X$ has a
-variable, $X^\gr$ has infinitely many indices of its degree, and no series in
-$z\series{\Lam}$. With nonnegative real weights we read the weighted images
-of $X^\gr$ and of its residual programmes coefficientwise in $[0, \infty]$,
-as Remark~\ref{rem:infinite} allows: the coefficient of $z^n K$ is the sum of
-$w_j / |G_j|$ over the indices of degree $n$ with the configuration $K$, as
-in Definitions~\ref{def:programme} and~\ref{def:residual-programme}, and
-for a residual programme it is the weighted cardinality of the part of the
-interaction groupoid over $z^n K$. Then $\mu(X^\gr) = \mu(X)^\gr$, where
-$\mu(X)^\gr$ grounds the series of $\mu(X)$ and keeps its obligations: the
-indices $(j, \sigma)$ of $X^\gr$ give the terms of the groundings
-$K_j^\gr$, computed on the representatives $L_j$.
+and a variant of $L$ gives the same sum. As soon as a value of a clause of
+$X$ has a variable, $X^\gr$ has infinitely many indices of its degree, and no
+series in $z\series{\Lam}$. With nonnegative real weights we read the
+weighted images of $X^\gr$ and of its residual programmes coefficientwise in
+$[0, \infty]$, as in Remark~\ref{rem:infinite}: the coefficient of $z^n K$
+is the sum of $w_j / |G_j|$ over the indices of degree $n$ with the
+configuration $K$, as in Definitions~\ref{def:programme}
+and~\ref{def:residual-programme}, and for a residual programme it is the
+weighted cardinality of the part of the interaction groupoid over $z^n K$.
+Then $\mu(X^\gr) = \mu(X)^\gr$, where $\mu(X)^\gr$ grounds the series of
+$\mu(X)$ and keeps its obligations: the indices $(j, \sigma)$ of $X^\gr$ give
+the terms of the groundings $K_j^\gr$, computed on the representatives
+$L_j$.
 
 Labelling each list $\sigma(L_j)$ by itself instead, and adding these labels
 to the obligations, gives the \emph{grounding with ground labels}, in which
@@ -1084,9 +1085,9 @@ and it then equals the corresponding coefficient of $\mu((X^\gr)_B)$,
 whatever the hidden parameters. With finitely many indices of each degree,
 the coefficients of $\mu(X_B)^\gr$ are finite, and a coefficient of the two
 sides agrees exactly when no class of positive weight with a hidden
-parameter contributes to it. On sets the two sides always agree, by~(3), which lifts
-every accepted interaction over $X^\gr$ to one over $X$: read on the sets of
-degrees and residuals, execution commutes with grounding.
+parameter contributes to it. On sets the two sides always agree, by~(3),
+which lifts every accepted interaction over $X^\gr$ to one over $X$: read on
+the sets of degrees and residuals, execution commutes with grounding.
 
 \begin{example}[Ground labels]\label{ex:ground-labels}
 Let $X$ be the programme with the one list $[\sy a^-(x)]$, labelled by
@@ -1137,16 +1138,17 @@ substitutions of $L_j$ by $g \cdot \sigma := \sigma \circ \rho^{-1}$. The
 grounding has one index for each $j$ and each orbit, with a representative
 $\sigma$: the list $\sigma(L_j)$, the degree $n_j$, the weight $w_j$, and the
 stabiliser of $\sigma$ as group, acting by the symmetries of its elements,
-which are symmetries of $\sigma(L_j)$. The lists of an orbit are variants of $\sigma(L_j)$, so
-orbit--stabiliser gives the grounding the weighted image of the programme
-with trivial groups that has one index $(j, \sigma)$ of weight $w_j /
-|G_j|$ for each ground substitution, and again $\mu(X^\gr) = \mu(X)^\gr$. In
-particular $\mu(X_B)^\gr$, in Corollary~\ref{cor:grounding-counts}, is the
-weighted image of the grounding of the residual programme $X_B$, whose
-groups are the automorphism groups of the classes. The grounding and the
-programme with trivial groups have different interaction groupoids. On the empty set of
-symbols the accepted interactions are the single instances, whose
-automorphism groups are the groups of their clauses; and for the clause
+which are symmetries of $\sigma(L_j)$. The lists of an orbit are variants of
+$\sigma(L_j)$, so orbit--stabiliser gives the grounding the weighted image of
+the programme with trivial groups that has one index $(j, \sigma)$ of weight
+$w_j / |G_j|$ for each ground substitution, and again $\mu(X^\gr) =
+\mu(X)^\gr$. In particular $\mu(X_B)^\gr$, in
+Corollary~\ref{cor:grounding-counts}, is the weighted image of the grounding
+of the residual programme $X_B$, whose groups are the automorphism groups of
+the classes. The grounding and the programme with trivial groups have
+different interaction groupoids. On the empty set of symbols the accepted
+interactions are the single instances, whose automorphism groups are the
+groups of their clauses; and for the clause
 $[\sy c^+(x), \sy c^+(y)]$ with the group of order $2$ that exchanges its
 positions, the grounding has the index of $x, y \mapsto \nil$ with that
 group, where the programme with trivial groups has an index of half the
