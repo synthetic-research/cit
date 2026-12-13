@@ -233,5 +233,48 @@ theorem weightedExecution_rational_tomography {κ : Type u}
   exact (weightedExecution_probe_finite_iff hne hs ht w _).symm.trans
     ((h q hq).trans (weightedExecution_probe_finite_iff hne hs ht v _))
 
+
+/-- An empty source clause has no link endpoints. If it occurs in a
+connected admissible interaction, that interaction must consist of
+that single instance, with no links. This applies even when the
+source has repeated empty clauses at different indices. -/
+theorem empty_instance_isolated {J : Type u} {F : J → Clause Symbol}
+    {A : Symbol → Prop} {δ : Interaction J}
+    (ha : δ.Admissible F A) {n : Nat} {i : J}
+    (hi : δ.instances[n]? = some i) (he : F i = []) :
+    n = 0 ∧ δ.instances.length = 1 ∧ δ.links = [] := by
+  have bad (o : Occurrence) (ho : o.inst = n) (l : Literal Symbol)
+      (hl : δ.literal F o = some l) : False := by
+    obtain ⟨j,hj,hk⟩ := Interaction.item_eq_some.mp (Interaction.literal_eq_some.mp hl)
+    rw [ho,hi] at hj
+    have hji : j = i := Option.some.inj hj.symm
+    subst j
+    rw [he] at hk
+    simp at hk
+  have noAdjacent (x y : Nat) (h : δ.Adjacent x y) : x ≠ n ∧ y ≠ n := by
+    obtain ⟨l,hl,hxy⟩ := h
+    obtain ⟨p,q,hp,hq,_,_⟩ := ha.complementary l hl
+    rcases hxy with ⟨hx,hy⟩ | ⟨hx,hy⟩
+    · exact ⟨fun e => bad l.1 (hx.trans e) p hp, fun e => bad l.2 (hy.trans e) q hq⟩
+    · exact ⟨fun e => bad l.1 (hy.trans e) p hp, fun e => bad l.2 (hx.trans e) q hq⟩
+  have reaches_iff {x y : Nat} (h : δ.Reaches x y) : x = n ↔ y = n := by
+    induction h with
+    | refl _ => rfl
+    | tail _ hxy ih =>
+      exact ⟨fun hx => False.elim ((noAdjacent _ _ hxy).1 (ih.mp hx)),
+        fun hy => False.elim ((noAdjacent _ _ hxy).2 hy)⟩
+  have hn : n < δ.instances.length := (List.getElem?_eq_some_iff.mp hi).1
+  have hzero : 0 = n := (reaches_iff (ha.connected n hn)).mpr rfl
+  have hlen : δ.instances.length = 1 := by
+    by_contra hne
+    have h1 : 1 < δ.instances.length := by omega
+    have h' := (reaches_iff (ha.connected 1 h1)).mp hzero
+    omega
+  refine ⟨hzero.symm,hlen,List.eq_nil_iff_forall_not_mem.mpr ?_⟩
+  intro l hl
+  obtain ⟨p,_,hp,_,_,_⟩ := ha.complementary l hl
+  have hlt := Interaction.inst_lt_of_literal_eq_some hp
+  exact bad l.1 (by omega) p hp
+
 end QuantitativeCycle
 end Contraction
