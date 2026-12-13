@@ -31,3 +31,4 @@ import Contraction.SymmetricHiding.Adequacy
 import Contraction.SymmetricHiding.Selection
 import Contraction.QuantitativeCycle
 import Contraction.QuantitativeFibreSum
+import Contraction.QuantitativeWordOrbits
