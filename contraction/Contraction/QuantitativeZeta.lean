@@ -587,8 +587,8 @@ theorem normal_zeta_iff (fresh : FreshSupply Symbol)
 /-! ## Presentation-independent normal form of finite indexed families -/
 
 section IndexedNormal
-universe u
-variable {I J : Type u} [Fintype I] [Fintype J]
+universe u u'
+variable {I : Type u} {J : Type u'} [Fintype I] [Fintype J]
 
 noncomputable def representativeSupport (P : I → Term Symbol) : Finset (Term Symbol) := by
   classical
