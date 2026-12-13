@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.ResourceSplitOperandRank
+import TranscendentalSyntax.Execution.ResourceSplitIntrinsic
 import TranscendentalSyntax.Execution.GroundFlatRank
 import TranscendentalSyntax.Execution.GroundProbeContexts
 import TranscendentalSyntax.Execution.GroundProbeShape
