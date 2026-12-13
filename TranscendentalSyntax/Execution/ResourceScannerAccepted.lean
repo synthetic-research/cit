@@ -36,13 +36,12 @@ theorem public_ports (D n : Nat) (f : Flow Sym)
       f.output = (if n+1 = (publicWord D).length then .b else .p) := by
   have hn := (List.getElem?_eq_some_iff.mp h).1
   have hlen : (publicWord D).length = (scanWord D 0 D).length+2 := by
-    simp [publicWord]; omega
+    simp [publicWord]
   cases n with
   | zero =>
     have hf : entry D = f := Option.some.inj h
     subst f
     simp [entry,hlen]
-    omega
   | succ n =>
     change (scanWord D 0 D ++ [exit D])[n]? = some f at h
     by_cases hs : n < (scanWord D 0 D).length
@@ -50,7 +49,7 @@ theorem public_ports (D n : Nat) (f : Flow Sym)
       have hmem : f ∈ scanWord D 0 D := List.mem_of_getElem? h
       obtain ⟨hi,ho⟩ := scan_hidden D 0 D f hmem
       refine ⟨by simpa using hi,?_⟩
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       exact ho
     · have he : n = (scanWord D 0 D).length := by omega
       rw [List.getElem?_append_right (by omega),he,Nat.sub_self] at h
@@ -128,15 +127,15 @@ theorem public_admissible (D : Nat) :
   have hk : (publicIndices D)[j+1]? = some k := List.getElem?_eq_getElem h₂
   have hip := (indices_ports D j i hi).2
   have hkp := (indices_ports D (j+1) k hk).1
-  rw [if_neg (by omega)] at hip
-  rw [if_neg (by omega)] at hkp
+  rw [ite_eq_right (by omega)] at hip
+  rw [ite_eq_right (by omega)] at hkp
   let a : Literal Sym := ⟨.pos,i.1.output,i.1.right⟩
   let b : Literal Sym := ⟨.neg,k.1.input,k.1.left⟩
   have hla : (publicInteraction D).literal (programme Subtype.val) (pos j) = some a :=
     Interaction.literal_eq_some.mpr (pos_item (F := Subtype.val) hi)
   have hlb : (publicInteraction D).literal (programme Subtype.val) (neg (j+1)) = some b :=
     Interaction.literal_eq_some.mpr (neg_item (F := Subtype.val) hk)
-  refine ⟨a,b,hla,hlb,hip,by decide,hip.trans hkp.symm,?_⟩
+  refine ⟨a,b,hla,hlb,hip,by change Sign.pos ≠ Sign.neg; decide,hip.trans hkp.symm,?_⟩
   have har := right_argument (F := Subtype.val) (δ := publicInteraction D) hi
   have hbr := left_argument (F := Subtype.val) (δ := publicInteraction D) hk
   have he := hρ _ (Interaction.mem_equations_of_mem_links hl har hbr)
@@ -161,7 +160,7 @@ theorem public_complete (D : Nat) :
     have hport := (indices_ports D o.inst i hi).1
     have hpos : 0 < o.inst := by
       by_cases hz : o.inst = 0
-      · rw [hz,if_pos rfl] at hport
+      · rw [hz,ite_eq_left rfl] at hport
         change a.symbol = .p at hs
         rw [hs,hport] at hsym
         cases hsym
@@ -176,7 +175,7 @@ theorem public_complete (D : Nat) :
     have hport := (indices_ports D o.inst i hi).2
     have hlt : o.inst < (publicIndices D).length-1 := by
       by_cases hz : o.inst+1 = (publicIndices D).length
-      · rw [if_pos hz] at hport
+      · rw [ite_eq_left hz] at hport
         change a.symbol = .p at hs
         rw [hs,hport] at hsym
         cases hsym
@@ -199,6 +198,7 @@ theorem public_resolvent (D : Nat) :
   have ha := public_admissible D
   obtain ⟨μ,hμ⟩ := Interaction.solvable_iff_unifier.mp (public_solves D)
   have hm := read_principal ho ha hc (Interaction.unifier_principal hμ)
+  change Principal (readPath (leftArg Subtype.val (publicInteraction D)) (rightArg Subtype.val (publicInteraction D)) id 0 ((publicIndices D).length-1)).equations μ at hm
   rw [public_read D] at hm
   have hcounts := principal_template_counts D _ (publicPath_fresh D) (publicPath_realizes D) hm
   have hread := public_read D
