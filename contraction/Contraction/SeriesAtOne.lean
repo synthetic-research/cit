@@ -981,6 +981,77 @@ theorem tsum_assignmentClass_aggregate (f : ι → κ) (Q : κ → Clause Symbol
   simp only [Fin.getElem_fin]
 
 
+
+/-- Source collapse preserves the residual configuration of the
+execution class itself, not just the residual of a representative. -/
+theorem collapseClass_residual [DecidableEq Symbol] (f : ι → κ)
+    (Q : κ → Clause Symbol) (A : Symbol → Prop)
+    (c : Execution (Q ∘ f) A .closed) :
+    Configuration.mk (Execution.resolvent Q A .closed (collapseClass f Q A c)) =
+      Configuration.mk (Execution.resolvent (Q ∘ f) A .closed c) := by
+  induction c using Quotient.inductionOn with
+  | h δ =>
+    change Configuration.mk (Execution.resolvent Q A .closed
+      (collapseClass f Q A (Execution.mk (Q ∘ f) A .closed δ.1 δ.2))) =
+      Configuration.mk (Execution.resolvent (Q ∘ f) A .closed
+        (Execution.mk (Q ∘ f) A .closed δ.1 δ.2))
+    rw [collapseClass_mk, residualConfiguration_mk, residualConfiguration_mk,
+      collapse_resolvent]
+
+/-- The weighted aggregation equality on the full fibre of a native
+collapsed execution class, independent of its chosen representative. -/
+theorem tsum_collapseClass_aggregate (f : ι → κ) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (w : ι → ℝ≥0∞) (c₀ : Execution Q A .closed) :
+    (∑' c : {c : Execution (Q ∘ f) A .closed // collapseClass f Q A c = c₀},
+      groupoidWeight w (Execution.rep (Q ∘ f) A .closed c.1)) =
+    groupoidWeight (aggregateWeights f w) (Execution.rep Q A .closed c₀) := by
+  conv_lhs => rw [← Execution.mk_out Q A .closed c₀]
+  exact tsum_assignmentClass_aggregate f Q A (Execution.rep Q A .closed c₀)
+    (Execution.rep_accepted Q A .closed c₀) w
+
+/-- Restrict collapse to executions of a fixed residual configuration. -/
+def collapseResidualClass [DecidableEq Symbol] (f : ι → κ)
+    (Q : κ → Clause Symbol) (A : Symbol → Prop) (C : Configuration Symbol) :
+    {c : Execution (Q ∘ f) A .closed //
+      Configuration.mk (Execution.resolvent (Q ∘ f) A .closed c) = C} →
+    {c : Execution Q A .closed //
+      Configuration.mk (Execution.resolvent Q A .closed c) = C} :=
+  fun c => ⟨collapseClass f Q A c.1, (collapseClass_residual f Q A c.1).trans c.2⟩
+
+/-- A residual-restricted fibre is the entire native collapse fibre:
+the residual condition is automatic by preservation of configurations. -/
+def collapseResidualFibreEquiv [DecidableEq Symbol] (f : ι → κ)
+    (Q : κ → Clause Symbol) (A : Symbol → Prop) (C : Configuration Symbol)
+    (c₀ : {c : Execution Q A .closed //
+      Configuration.mk (Execution.resolvent Q A .closed c) = C}) :
+    {c // collapseResidualClass f Q A C c = c₀} ≃
+    {c : Execution (Q ∘ f) A .closed // collapseClass f Q A c = c₀.1} where
+  toFun c := ⟨c.1.1, congrArg Subtype.val c.2⟩
+  invFun c := ⟨⟨c.1, by
+    rw [← collapseClass_residual f Q A c.1, c.2]
+    exact c₀.2⟩, Subtype.ext c.2⟩
+  left_inv c := by apply Subtype.ext; apply Subtype.ext; rfl
+  right_inv c := by apply Subtype.ext; rfl
+
+/-- **Global weighted source aggregation for exactly shared clause
+representatives.** No finite support, finite weights, or surjectivity
+assumption on the source map is needed. -/
+theorem executeIndexed_aggregate [DecidableEq Symbol] (f : ι → κ)
+    (Q : κ → Clause Symbol) (A : Symbol → Prop) (w : ι → ℝ≥0∞) :
+    executeIndexed (Q ∘ f) w A = executeIndexed Q (aggregateWeights f w) A := by
+  funext C
+  unfold executeIndexed
+  let q := collapseResidualClass f Q A C
+  rw [← (Equiv.sigmaFiberEquiv q).tsum_eq
+    (fun c => groupoidWeight w (Execution.rep (Q ∘ f) A .closed c.1)),
+    ENNReal.tsum_sigma']
+  refine tsum_congr fun c₀ => ?_
+  calc
+    _ = ∑' c : {c : Execution (Q ∘ f) A .closed // collapseClass f Q A c = c₀.1},
+        groupoidWeight w (Execution.rep (Q ∘ f) A .closed c.1) :=
+      (collapseResidualFibreEquiv f Q A C c₀).tsum_eq _
+    _ = _ := tsum_collapseClass_aggregate f Q A w c₀.1
+
 end SourceRefinement
 
 end SeriesAtOne
