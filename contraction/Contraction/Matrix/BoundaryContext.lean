@@ -24,6 +24,7 @@ noncomputable def measurement {X : Type*} [Fintype X] [DecidableEq X]
     (M : Matrix X X (PowerSeries (AddMonoidAlgebra K L))) : PowerSeries K :=
   chargeProjection 0 (harmonic M)
 
+omit [CharZero K] [Fintype B] [DecidableEq B] in
 /-- A boundary context changes only the direct boundary block. -/
 theorem effectiveBoundary_add_context {H : Type*} [Fintype H] [DecidableEq H]
     (A N : Matrix B B (PowerSeries (AddMonoidAlgebra K L)))
@@ -76,6 +77,7 @@ theorem measurement_context_congr
     (hD₁ : ∀ i j, (D₁ i j).constantCoeff = 0)
     (hU₂ : ∀ i j, (U₂ i j).constantCoeff = 0)
     (hV₂ : ∀ i j, (V₂ i j).constantCoeff = 0)
+    (hD₂ : ∀ i j, (D₂ i j).constantCoeff = 0)
     (hE : effectiveBoundary A₁ U₁ V₁ D₁ = effectiveBoundary A₂ U₂ V₂ D₂)
     (hh : measurement D₁ = measurement D₂) :
     measurement (Matrix.fromBlocks (A₁ + N) U₁ V₁ D₁) =
