@@ -1,4 +1,4 @@
-import Contraction.SeriesAtOneCategory
+import Contraction.SeriesAtOneTagged
 import Contraction.SeriesAtOnePorts
 
 /-!
