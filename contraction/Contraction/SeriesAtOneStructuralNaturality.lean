@@ -28,7 +28,7 @@ theorem compose_right_transport [DecidableEq B]
       (Tagged.compose F e.arrow).1 = portSeries p F.1 := by
   obtain ⟨p,hout,hfix,h⟩ := e.execute_right (X := X)
     (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide) F
-  let q := Tagged.tagPerm (Equiv.swap 1 2)
+  let q : Equiv.Perm (ℕ × B) := Tagged.tagPerm (Equiv.swap 1 2)
   let r := (q.trans p).trans (Tagged.tagPerm Tagged.returnPerm)
   refine ⟨r, ?_, ?_, ?_⟩
   · intro b
@@ -53,7 +53,7 @@ theorem compose_right_transport [DecidableEq B]
     rw [e.series_tag, Tagged.stepPerm_zero, Tagged.stepPerm_one]
     change execute (F.1 + e.series 1 2) _ = portSeries p (portSeries q F.1) at h
     rw [h, portSeries_comp, portSeries_comp]
-    rfl
+    <;> rfl
 
 /-- Precomposition in the fixed-copy category acts on input heads
 by the inverse structural port map, fixing all output heads. -/
@@ -66,8 +66,8 @@ theorem compose_left_transport [DecidableEq B]
   obtain ⟨p,hin,hfix,h⟩ := e.execute_left (Z := Z)
     (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide)
     (Tagged.shiftRight F)
-  let q := Tagged.tagPerm (Equiv.swap 0 1)
-  let r := (((Tagged.tagPerm Tagged.stepPerm).trans q).trans p).trans
+  let q : Equiv.Perm (ℕ × B) := Tagged.tagPerm (Equiv.swap 0 1)
+  let r := (((Tagged.tagPerm (Base := B) Tagged.stepPerm).trans q).trans p).trans
     (Tagged.tagPerm Tagged.returnPerm)
   refine ⟨r, ?_, ?_, ?_⟩
   · intro b
