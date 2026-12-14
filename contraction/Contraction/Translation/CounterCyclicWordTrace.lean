@@ -72,7 +72,7 @@ theorem sum_charge_iff (d : Nat) (r : ι → Nat → UnaryCounter.Rule)
       UnaryCounter.charge ((List.ofFn w).map fun i => r i k.val) =
         (∑ j, counterCharge d r (w j)) k := by
     rw [charge_eq_sum_map, List.map_ofFn, List.map_ofFn, List.sum_ofFn]
-    simp only [Finset.sum_apply, counterCharge]
+    simp only [Finset.sum_apply, counterCharge, Function.comp_def]
   constructor
   · intro h k hk
     rw [hcoord ⟨k, hk⟩, h]
@@ -107,8 +107,10 @@ theorem trace_counter_tupleMass [Fintype X] [DecidableEq X] [Fintype ι]
   unfold tupleMass
   apply Finset.sum_congr rfl
   intro w _
-  rw [control_charge_iff_local c nil base d tag ht src dst r n w]
-  simp only [ite_mul, one_mul, zero_mul]
+  have he := control_charge_iff_local c nil base d tag ht src dst r n w
+  by_cases h : Trace.controlCloses src dst w ∧ (∑ j, counterCharge d r (w j)) = 0
+  · rw [ite_eq_left h, ite_eq_left (he.mp h), one_mul]
+  · rw [ite_eq_right h, ite_eq_right (fun hs => h (he.mpr hs)), zero_mul]
 
 /-- The constant Laurent coefficient is the original accepted rooted
 word sum, for arbitrary semiring weights. -/
