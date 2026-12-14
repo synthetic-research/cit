@@ -1,0 +1,8 @@
+400 random concrete matchings: {'stack relation checks': 1600, 'solvable': 343, 'max stable round on soluble': 3, 'unsolvable': 57}
+ladder 1 stable round 1 height 1
+ladder 2 stable round 1 height 2
+ladder 4 stable round 1 height 4
+ladder 8 stable round 1 height 8
+ladder 16 stable round 1 height 16
+5 finite ladders and 5 cyclic ladders passed
+7 nonlinear-leaf tree controls; 56 rank-one closures rejected by ordinary unification

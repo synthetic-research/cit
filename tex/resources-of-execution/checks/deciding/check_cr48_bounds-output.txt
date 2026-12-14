@@ -1,0 +1,11 @@
+slp_bound=3000
+filter_cases=400
+filter_values=1219
+filter_slp_cases=200
+norm_cases=120
+circuit_cases=120
+max_circuit=120
+excursion_cases=97
+excursion_states=3028
+finite_cases=46
+PASS
