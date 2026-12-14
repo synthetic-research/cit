@@ -107,7 +107,7 @@ theorem generic_coefficient_one (y : B) :
 /-- The actual selected interface of the singleton probe. -/
 theorem probe_cut_iff (y : B) (i : ℕ) (s : ℕ × B) :
     s ∈ ((Y y).tagged i).ports ↔ s = (i,y) := by
-  rw [SignedInterface.mem_tagged_ports]
+  refine (SignedInterface.mem_tagged_ports (Y y) i s).trans ?_
   change s.1 = i ∧ s.2 ∈ ({y} : Finset B) ↔ _
   rw [Finset.mem_singleton]
   exact ⟨fun h => Prod.ext h.1 h.2,fun h => ⟨congrArg Prod.fst h,congrArg Prod.snd h⟩⟩
@@ -153,7 +153,11 @@ theorem execute_constant_drop [DecidableEq B] (y : B) (t : Term (ℕ × B))
       change m.val < 1 at hm
       omega
     · intro n
-      have hn : n = ⟨0,by decide⟩ := Fin.ext (by have h := n.isLt; change n.val < 1 at h; omega)
+      have hn : n = ⟨0,by decide⟩ := Fin.ext (by
+        have h := n.isLt
+        change n.val < 1 at h
+        change n.val = 0
+        omega)
       subst n
       rfl
     · rintro n
@@ -161,7 +165,7 @@ theorem execute_constant_drop [DecidableEq B] (y : B) (t : Term (ℕ × B))
     · intro n
       exact (probe_cut_iff y 1 _).2 rfl
     · intro n
-      refine ⟨by decide,rfl,Term.var,fun _ => ground y,?_⟩
+      refine ⟨(by change Sign.pos ≠ Sign.neg; decide),rfl,Term.var,fun _ => ground y,?_⟩
       rcases ht with rfl | rfl <;> rfl
   have hcomplete := expandStar_complete P Q A PUnit.unit L 0 hcover hpos
   let μ : Nat → Term (ℕ × B) := fun n =>
@@ -331,7 +335,11 @@ theorem execute_constant_copy [DecidableEq B] (T : TensorPorts B) (y : B) :
       change m.val < 1 at hm
       omega
     · intro n
-      have hn : n = ⟨0,by decide⟩ := Fin.ext (by have h := n.isLt; change n.val < 1 at h; omega)
+      have hn : n = ⟨0,by decide⟩ := Fin.ext (by
+        have h := n.isLt
+        change n.val < 1 at h
+        change n.val = 0
+        omega)
       subst n
       rfl
     · intro n
@@ -339,7 +347,7 @@ theorem execute_constant_copy [DecidableEq B] (T : TensorPorts B) (y : B) :
     · intro n
       exact (probe_cut_iff y 1 _).2 rfl
     · intro n
-      exact ⟨by decide,rfl,Term.var,fun _ => ground y,rfl⟩
+      exact ⟨(by change Sign.pos ≠ Sign.neg; decide),rfl,Term.var,fun _ => ground y,rfl⟩
     · intro n
       rfl
     · exact hcover
