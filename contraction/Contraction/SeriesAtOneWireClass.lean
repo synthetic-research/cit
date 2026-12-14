@@ -222,6 +222,62 @@ theorem executeIndexed_wire_output [DecidableEq Base] (X Y : SignedInterface Bas
   · intro b p a hp hs
     exact wire_selected_output_position X hij b hp hs
 
+
+/-- Replace zero-weight representatives by empty clauses, so every
+source in the presentation satisfies the actual interface bound. -/
+noncomputable def typedPresentation (S : SeriesAtOne (ℕ × Base)) :
+    Configuration (ℕ × Base) → Clause (ℕ × Base) := by
+  classical
+  exact fun C => if S C = 0 then [] else representative C
+
+theorem typedPresentation_present (S : SeriesAtOne (ℕ × Base)) :
+    present (typedPresentation S) S = S := by
+  classical
+  calc
+    _ = present representative S := by
+      apply present_congr_of_ne_zero
+      intro C h
+      simp [typedPresentation, h]
+    _ = _ := present_representative S
+
+theorem typedPresentation_bound (S : SeriesAtOne (ℕ × Base))
+    (B : (ℕ × Base) → Sign → Prop) (hS : SignedSupport S B) :
+    ∀ C a, Item.literal a ∈ typedPresentation S C → B a.symbol a.sign := by
+  classical
+  intro C a ha
+  by_cases h : S C = 0
+  · simp [typedPresentation, h] at ha
+  · exact hS C h a (by simpa [typedPresentation, h] using ha)
+
+theorem execute_wire_input [DecidableEq Base] (X Y : SignedInterface Base)
+    {i j k : ℕ} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (F : SignedInterface.Program (X.tagged i) (Y.tagged j)) :
+    execute (F.1 + wireSeries Y j k) (fun s => s ∈ (Y.tagged j).ports) =
+      portSeries (tagPerm (Equiv.swap j k)) F.1 := by
+  let P := typedPresentation F.1
+  have h := executeIndexed_wire_input X Y hij hjk hik P F.1
+    (typedPresentation_bound F.1 _ F.2)
+  change executeIndexed (Sum.elim P (wireClause Y j k)) (Sum.elim F.1 (fun _ => 1)) _ =
+    present (portClause (tagPerm (Equiv.swap j k)) ∘ P) F.1 at h
+  rw [executeIndexed_present, present_sum, present_port] at h
+  rw [show present P F.1 = F.1 from typedPresentation_present F.1] at h
+  exact h
+
+theorem execute_wire_output [DecidableEq Base] (X Y : SignedInterface Base)
+    {i j k : ℕ} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (F : SignedInterface.Program (X.tagged j) (Y.tagged k)) :
+    execute (F.1 + wireSeries X i j) (fun s => s ∈ (X.tagged j).ports) =
+      portSeries (tagPerm (Equiv.swap i j)) F.1 := by
+  let P := typedPresentation F.1
+  have h := executeIndexed_wire_output X Y hij hjk hik P F.1
+    (typedPresentation_bound F.1 _ F.2)
+  change executeIndexed (Sum.elim P (wireClause X i j)) (Sum.elim F.1 (fun _ => 1)) _ =
+    present (portClause (tagPerm (Equiv.swap i j)) ∘ P) F.1 at h
+  rw [executeIndexed_present, present_sum, present_port] at h
+  rw [show present P F.1 = F.1 from typedPresentation_present F.1] at h
+  exact h
+
+
 end Tagged
 
 end SeriesAtOne
