@@ -89,8 +89,7 @@ noncomputable def starInstanceIso {S : Type z}
   toEquiv := e.symm.trans e'
   index_eq n := by
     have h := hlabel (e.symm n)
-    rw [Equiv.apply_symm_apply] at h
-    exact h
+    exact h.trans (congrArg (fun m : Fin δ.instances.length => δ.instances[m.val]) (e.apply_symm_apply n))
   linked_iff n m p q := by
     have h := (hlinks (e.symm n) (e.symm m) p q).trans
       (hlinks' (e.symm n) (e.symm m) p q).symm
