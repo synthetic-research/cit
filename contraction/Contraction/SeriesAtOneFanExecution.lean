@@ -205,6 +205,66 @@ theorem execute_copy_fans [DecidableEq B] (T : TensorPorts B) (y : B) (l r : Fan
 
 
 
+
+/-- The one-port wire family is a one-clause series. -/
+theorem singleton_identity [DecidableEq B] (y : B) :
+    (Tagged.identity (Y y)).1 = oneClause
+      [Item.literal ⟨.neg,(0,y),.var 0⟩,Item.literal ⟨.pos,(1,y),.var 0⟩] := by
+  let e : PUnit.{v+1} ≃ (Y y).Port :=
+    { toFun := fun _ => ⟨y,Finset.mem_singleton_self y⟩
+      invFun := fun _ => PUnit.unit
+      left_inv := fun _ => Subsingleton.elim _ _
+      right_inv := fun b => Subtype.ext (Finset.mem_singleton.1 b.2).symm }
+  change present (Tagged.wireClause (Y y) 0 1) (fun _ => 1) = _
+  symm
+  exact present_equiv e (Tagged.wireClause (Y y) 0 1) (fun _ => 1)
+
+/-- The tensor and shift of any two typed one-clause arrows
+is the sum of the corresponding two shifted, embedded clauses. -/
+theorem shifted_tensor_oneClauses [DecidableEq B] (T : TensorPorts B)
+    {X Y U V : SignedInterface B} (F : Tagged.Arrow X Y) (G : Tagged.Arrow U V)
+    (P Q : Clause (ℕ × B)) (hF : F.1 = oneClause P) (hG : G.1 = oneClause Q)
+    (hp : ∀ a, Item.literal a ∈ P →
+      SignedInterface.HomBound (X.tagged 0) (Y.tagged 1) a.symbol a.sign)
+    (hq : ∀ a, Item.literal a ∈ Q →
+      SignedInterface.HomBound (U.tagged 0) (V.tagged 1) a.symbol a.sign) :
+    (Tagged.shiftRight (T.tensorArrow F G)).1 =
+      oneClause (portClause (Tagged.tagPerm Tagged.stepPerm)
+        (portClause (liftPortEmbedding T.left) P)) +
+      oneClause (portClause (Tagged.tagPerm Tagged.stepPerm)
+        (portClause (liftPortEmbedding T.right) Q)) := by
+  change portSeries (Tagged.tagPerm Tagged.stepPerm)
+    (embeddedSeries (liftPortEmbedding T.left) F.1 +
+      embeddedSeries (liftPortEmbedding T.right) G.1) = _
+  rw [hF,hG]
+  have heP : embeddedSeries (liftPortEmbedding T.left) (oneClause P) =
+      oneClause (portClause (liftPortEmbedding T.left) P) :=
+    embedded_typed_family _ _ X Y 0 1 (fun (_ : PUnit.{v+1}) => hp)
+  have heQ : embeddedSeries (liftPortEmbedding T.right) (oneClause Q) =
+      oneClause (portClause (liftPortEmbedding T.right) Q) :=
+    embedded_typed_family _ _ U V 0 1 (fun (_ : PUnit.{v+1}) => hq)
+  rw [heP,heQ,portSeries_add,oneClause_transport,oneClause_transport]
+
+/-- Apply the common fan calculation to an actual categorical
+composition. Its only premise beyond typing is the exact
+two-clause presentation of the shifted tensor. -/
+theorem delta_fan_series [DecidableEq B] (T : TensorPorts B) (y : B)
+    {Z : SignedInterface B}
+    (F : Tagged.Arrow (T.tensorObj (Y y) (Y y)) Z)
+    (l r : FanTail B)
+    (h : (Tagged.shiftRight F).1 = present (fanLeaves T y l r) (fun _ => 1)) :
+    (Tagged.compose (delta T y) F).1 =
+      oneClause (portClause (Tagged.tagPerm Tagged.returnPerm) (fanResidual y l r)) := by
+  change portSeries (Tagged.tagPerm Tagged.returnPerm)
+    (execute (oneClause (copyClause T y 0 1) + (Tagged.shiftRight F).1)
+      (fun s => s ∈ ((T.tensorObj (Y y) (Y y)).tagged 1).ports)) = _
+  rw [h]
+  have hcut : (fun s => s ∈ ((T.tensorObj (Y y) (Y y)).tagged 1).ports) =
+      (fun s : ℕ × B => s = (1,T.left y) ∨ s = (1,T.right y)) :=
+    funext fun s => propext (copy_cut_iff T y s)
+  rw [hcut,execute_copy_fans,oneClause_transport]
+
+
 end ConstantProbes
 end SeriesAtOne
 end Contraction
