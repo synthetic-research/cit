@@ -529,16 +529,18 @@ def liftRotation {w z : List ι} (h : w.length = z.length) (k : Nat)
       rw [← shape_interaction w]
       exact List.mem_map.mpr ⟨l, hl, rfl⟩
     have hh := e.links_fwd _ hs
-    rw [h, ← shape_interaction z] at hh
+    have hs' : shape (interaction z) = Examples.Loop.cycle w.length := by
+      rw [shape_interaction, ← h]
     apply (shape_linked (interaction z) _ _).mp
+    rw [hs']
     simpa only [flipLink, flip_relabel] using hh
   · intro l hl
     have hs : flipLink l ∈ (Examples.Loop.cycle w.length).links := by
       rw [h, ← shape_interaction z]
       exact List.mem_map.mpr ⟨l, hl, rfl⟩
     have hh := e.links_bwd _ hs
-    rw [← shape_interaction w] at hh
     apply (shape_linked (interaction w) _ _).mp
+    rw [shape_interaction]
     simpa only [flipLink, flip_relabel] using hh
 
 @[simp] theorem liftRotation_toFun {w z : List ι} (h : w.length = z.length)
