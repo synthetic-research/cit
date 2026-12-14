@@ -4573,8 +4573,11 @@ private theorem scanner_list_weight_finite {I : Type u} (w : I → ℝ≥0∞)
 theorem scannerWeight_positive_finite (D : Nat) (w : SplitSource D → ℝ≥0∞)
     (hp : ∀ i, w i ≠ 0) (hf : ∀ i, w i < ∞) :
     scannerWeight D w ≠ 0 ∧ scannerWeight D w < ∞ := by
-  unfold scannerWeight scannerObject
-  rw [split_scanner_hiddenWeight_product]
+  have he : scannerWeight D w =
+      interactionWeight w (EnrichedExecution.rep (scannerObject D)
+        ResourceScanner.Split.selected (scannerClass D)) :=
+    split_scanner_hiddenWeight_product D w (scannerClass D)
+  rw [he]
   unfold interactionWeight
   exact ⟨(list_weight_ne_zero _ _).mpr (fun i _ => hp i),
     scanner_list_weight_finite w hf _⟩
