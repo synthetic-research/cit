@@ -80,20 +80,20 @@ variable {k : Type*}
 theorem classWeight_word [CommMonoid k] (P : Family k Symbol ι) (A : Set Symbol)
     (w : AcceptedWord P.clause (· ∈ A)) :
     P.classWeight A (wordClass P.clause (· ∈ A) w) = (w.val.map P.weight).prod :=
-  P.classWeight_mk A w.property
+  Family.classWeight_mk (P := P) (A := A) w.property
 
 /-- The existing class degree is the sum of the word's indexed degrees. -/
 theorem classDegree_word (P : Family k Symbol ι) (A : Set Symbol)
     (w : AcceptedWord P.clause (· ∈ A)) :
     P.classDegree A (wordClass P.clause (· ∈ A) w) = (w.val.map P.degree).sum :=
-  P.classDegree_mk A w.property
+  Family.classDegree_mk (P := P) (A := A) w.property
 
 /-- The existing class symmetry cardinality is the word's automorphism cardinality. -/
 theorem classAutCard_word (P : Family k Symbol ι) (A : Set Symbol)
     (w : AcceptedWord P.clause (· ∈ A)) :
     P.classAutCard A (wordClass P.clause (· ∈ A) w) =
       InstanceIso.autCard (interaction w.val) :=
-  P.classAutCard_mk A w.property
+  Family.classAutCard_mk (P := P) (A := A) w.property
 
 /-- The actual execution class fibre has cardinality n / |Aut|. -/
 theorem card_classFibre_mul (P : Family k Symbol ι) (A : Set Symbol)
