@@ -198,7 +198,7 @@ and $\rk E = \rk(t_1'[\theta])$.
 ground term obtained from $t$ by putting $\nil$ at each of its variables,
 and take $E_1 := [\sy a^-(t_0), \sy b^+(t_0)]$ and $E_2 := [\sy b^-(t),
 \sy c^+(t)]$; the product is $[\sy a^-(t_0), \sy c^+(t_0)]$, of rank $0$.
-Symmetrically if $l = 0$. If $k = 1$, take $E_1 := [\sy a^-(y), \sy
+Symmetrically if $l = 0$. If $k = 1$ and $l \ge 1$, take $E_1 := [\sy a^-(y), \sy
 b^+(y)]$; with $E_2$ as before the product is $[\sy a^-(t), \sy c^+(t)]$,
 of rank $l = \max(1, l, l - 1)$. Symmetrically if $l = 1$. If $k, l \ge
 2$, let $t$ be a linear term with $k - 1$ variables and $t'$ one with $l -
@@ -429,7 +429,7 @@ can its arguments get? A path of flows of rank $2$ can copy a subtree to a
 deeper place and fill in the rest, and nothing in the bound on ranks stops
 a residual from growing with the length of the path. Height does not grow:
 for balanced flows a principal residual is no higher than the arguments of
-the flows, as shown below. For one product of two flows this is Lemma~14 of
+the flows (Lemma~\ref{flows:balanced}). For one product of two flows this is Lemma~14 of
 \cite{AubertBagnolPistoneSeiller2014}, whose balanced flows include ours.
 Size is the issue, since a term of height $h$
 can have $2^{h+1} - 1$ nodes. The answer is that at rank $2$ a principal
