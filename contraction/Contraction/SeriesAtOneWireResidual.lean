@@ -420,6 +420,71 @@ theorem wire_output_arg (X : SignedInterface Base) (i j : ℕ)
     a.arg = Term.var 0 := by
   exact congrArg Literal.arg (Item.literal.inj (Option.some.inj h)).symm
 
+
+/-- A wire's other end has the same sign as the centre literal
+and its head is the transposed tag. -/
+theorem wire_input_other (X : SignedInterface Base) {j k : ℕ}
+    (P : I → Clause (ℕ × Base))
+    {δ : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ X.ports})}
+    (h : δ.Admissible (Sum.elim P (wireClause X j k))
+      (fun s => s ∈ (X.tagged j).ports))
+    {o : Occurrence} {n : ℕ} {a : Literal (ℕ × Base)}
+    (b : {b // b ∈ X.ports})
+    (ha : δ.literal (Sum.elim P (wireClause X j k)) o = some a)
+    (hi : δ.instances[n]? = some (.inr b))
+    (hl : δ.Linked o ⟨n, 0⟩) :
+    δ.literal (Sum.elim P (wireClause X j k)) ⟨n, 1⟩ =
+      some ⟨a.sign, tagPerm (Equiv.swap j k) a.symbol, .var 0⟩ := by
+  have hb : δ.literal (Sum.elim P (wireClause X j k)) ⟨n, 0⟩ =
+      some ⟨(X.sign b).flip, (j, b.1), .var 0⟩ :=
+    Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hi, rfl⟩)
+  obtain ⟨a', b', ha', hb', _, hne, he⟩ :=
+    (linksMatch_of_admissible h).literals_of_linked hl
+  rw [ha] at ha'
+  rw [hb] at hb'
+  cases ha'
+  cases hb'
+  have hs : a.sign = X.sign b := by
+    change a.sign ≠ (X.sign b).flip at hne
+    cases haS : a.sign <;> cases hbS : X.sign b <;> simp [haS, hbS, Sign.flip] at hne ⊢
+  have ht : tagPerm (Equiv.swap j k) a.symbol = (k, b.1) := by
+    rw [he]
+    change ((Equiv.swap j k) j, b.1) = (k, b.1)
+    rw [Equiv.swap_apply_left]
+  rw [hs, ht]
+  exact Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hi, rfl⟩)
+
+theorem wire_output_other (X : SignedInterface Base) {i j : ℕ}
+    (P : I → Clause (ℕ × Base))
+    {δ : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ X.ports})}
+    (h : δ.Admissible (Sum.elim P (wireClause X i j))
+      (fun s => s ∈ (X.tagged j).ports))
+    {o : Occurrence} {n : ℕ} {a : Literal (ℕ × Base)}
+    (b : {b // b ∈ X.ports})
+    (ha : δ.literal (Sum.elim P (wireClause X i j)) o = some a)
+    (hi : δ.instances[n]? = some (.inr b))
+    (hl : δ.Linked o ⟨n, 1⟩) :
+    δ.literal (Sum.elim P (wireClause X i j)) ⟨n, 0⟩ =
+      some ⟨a.sign, tagPerm (Equiv.swap i j) a.symbol, .var 0⟩ := by
+  have hb : δ.literal (Sum.elim P (wireClause X i j)) ⟨n, 1⟩ =
+      some ⟨X.sign b, (j, b.1), .var 0⟩ :=
+    Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hi, rfl⟩)
+  obtain ⟨a', b', ha', hb', _, hne, he⟩ :=
+    (linksMatch_of_admissible h).literals_of_linked hl
+  rw [ha] at ha'
+  rw [hb] at hb'
+  cases ha'
+  cases hb'
+  have hs : a.sign = (X.sign b).flip := by
+    change a.sign ≠ X.sign b at hne
+    cases haS : a.sign <;> cases hbS : X.sign b <;> simp [haS, hbS, Sign.flip] at hne ⊢
+  have ht : tagPerm (Equiv.swap i j) a.symbol = (i, b.1) := by
+    rw [he]
+    change ((Equiv.swap i j) j, b.1) = (i, b.1)
+    rw [Equiv.swap_apply_right]
+  rw [hs, ht]
+  exact Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hi, rfl⟩)
+
 end Tagged
 
 end SeriesAtOne
