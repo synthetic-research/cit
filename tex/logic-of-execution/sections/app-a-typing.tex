@@ -77,9 +77,10 @@ symmetric, $\mathbf{A} \subseteq \mathbf{A}^{\perp\perp}$, the orthogonal
 reverses inclusions, and $\mathbf{A}^{\perp\perp\perp} = \mathbf{A}^\perp$,
 as in Lemma~\ref{lem:polars}; so the behaviours are the sets with
 $\mathbf{A} = \mathbf{A}^{\perp\perp}$ \cite[Prop.~5.13]{EngSeiller2022}.
-Behaviours are closed under renaming indices and changing the lists that
-give clauses, and $\rho(\mathbf{A}^\perp) = \rho(\mathbf{A})^\perp$ for a
-relabelling $\rho$.
+Renaming the indices of a member of a behaviour, or changing the lists
+that give its clauses, gives a member of the behaviour; and
+$\rho(\mathbf{A}^\perp) = \rho(\mathbf{A})^\perp$ for a relabelling
+$\rho$.
 
 \paragraph{Disjointness, tensor and par.}
 Two behaviours $\mathbf{A}$ and $\mathbf{B}$ are \emph{disjoint} for a set
@@ -428,8 +429,8 @@ and Seiller holds for this axiom if and only if $\Omega(\beta) + w
 The axiom has no cut, and the two literals of $w$ are positive, so neither
 is required in $w$: the accepted interactions over $w$ are its single
 instances, and it has one class, whose plain residual is the configuration
-of $w$. As behaviours are closed under renaming indices and changing the
-lists that give clauses, Theorem~6.7 says here that $w \in \lb \vdash X_i,
+of $w$. As renaming indices and changing the lists that give clauses keep
+the members of a behaviour, Theorem~6.7 says here that $w \in \lb \vdash X_i,
 X_i^\perp\rb$. With $\mathbf{A} := \Omega(\alpha)$ and $\mathbf{B} :=
 \Omega(\beta) = \mathbf{B}^{\perp\perp}$, their Remark~6.3 and the
 definitions give
@@ -562,7 +563,7 @@ colour in $C'$, so none is dual for $C'$ to a ray, and $\Phi \Cap_{C'}
 
 \begin{proposition}[The basis of axiom links]\label{prop:axiom-basis}
 Let $\mathcal{L}$ be the set of the finite plain programmes whose clauses
-are stars $w_{\alpha\beta}$, for any locations $\alpha$ and $\beta$, and
+all have the form $w_{\alpha\beta}$, for locations $\alpha$ and $\beta$, and
 let $\Omega_{\mathrm{ax}}$ give $\mathcal{L}^{\perp\perp}$ at every
 location.
 \begin{enumerate}
@@ -610,12 +611,12 @@ $\zs \in \mathcal{L} \subseteq \mathbf{A}_{\mathtt{l}}$, and $w_C \in
 whose literals are all positive, has no link and so finitely many classes,
 for $\lambda \in \mathcal{L}$. So $\zs + w_C \in \mathbf{A}_{\mathtt{l}}
 \odot \mathbf{A}_{\mathtt{r}}^\perp \subseteq \lb \vdash C\rb$, and so is
-$w_C$, which is $\zs + w_C$ with its indices renamed. Its one star joins
+$w_C$, which is $\zs + w_C$ with its indices renamed. Its one clause joins
 the two atoms of $C$, so it is the vehicle of no proof net (proof of
 Proposition~\ref{prop:empty-basis}).
 \end{proof}
 
-\begin{proposition}[A basis of two-ray stars]\label{prop:two-ray-basis}
+\begin{proposition}[A basis of two-literal clauses]\label{prop:two-ray-basis}
 For a location $\alpha = (A, i, t)$, let $d_\alpha := d$ if the path $t$ is
 $d \cdot u$, and $d_\alpha := \mathtt{l}$ if $t$ is a variable, and let
 \[
@@ -698,8 +699,9 @@ literal of $T$ is required in $T + w_C$ exactly when it is required in $T
 interaction over $T + w_C$. Its instances of $w_C$, whose literals are
 positive, are linked only to instances of clauses of $T$. Removing them
 leaves connected parts, the \emph{pieces} of $\delta$. An occurrence of a
-piece linked to an instance of $w_C$ is an \emph{attachment}, on the side
-$d$ of the literal of $w_C$ it is linked to. A piece is solvable, and each
+literal in a piece that is linked to an instance of $w_C$ is an
+\emph{attachment}, on the side $d$ of the literal of $w_C$ it is linked
+to. A piece is solvable, and each
 occurrence of a literal that it leaves unlinked is an attachment or is not
 required.
 
