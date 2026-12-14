@@ -165,7 +165,15 @@ theorem closedPath_iff_finite (R : ι → Term Symbol × Term Symbol)
     intro j hj i hi
     have hk : (j + 1) % w.length < w.length := Nat.mod_lt _ (Nat.zero_lt_of_lt hj)
     change Step R S H i (Q j) (Q ((j + 1) % w.length))
-    simpa only [Q, dite_eq_left hj, dite_eq_left hk] using hq ⟨j, hj⟩ i hi
+    have hQ : ∀ k (hk' : k < w.length), Q k = q ⟨k, hk'⟩ := by
+      intro k hk'
+      dsimp only [Q]
+      split
+      · rfl
+      · rename_i hn
+        exact False.elim (hn hk')
+    rw [hQ j hj, hQ _ hk]
+    exact hq ⟨j, hj⟩ i hi
 
 /-- Substitutions agreeing on an instantiated pattern agree on every
 variable of that pattern, by injectivity of the term constructors. -/
