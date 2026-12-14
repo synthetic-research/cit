@@ -4772,9 +4772,8 @@ theorem movePositions_groupoidWeight (w : H → ℝ≥0∞) {δ : Interaction H}
     (ha : δ.Admissible P A) :
     groupoidWeight w (δ.movePositions (Interaction.Renamings.pos R)) =
       groupoidWeight w δ := by
-  unfold groupoidWeight
-  rw [movePositions_autCard_eq R ha]
-  rfl
+  simp only [groupoidWeight,movePositions_autCard_eq R ha,interactionWeight,
+    Interaction.movePositions_instances]
 
 /-- The scalar subfibre transports through the existing core
 correspondence, including arbitrary permutations of clause items. -/
@@ -4848,6 +4847,69 @@ theorem scalar_weightedExecution_variants (hv : ∀ i, Clause.Variant (P i) (Q i
   scalar_weightedExecution_renamings (fun i => Classical.choice (hv i).renaming) w
 
 end WeightedVariants
+
+
+/-! ## CR3.Z: canonical weighted public presentation and rank -/
+section ScannerCanonical
+open ResourceInteraction ResourceScanner ResourceScanner.Split
+variable {K : Type}
+
+/-- The two actual public residual values can be replaced by the
+canonical broad and fine patterns even if the chosen representative
+lists the literal positions in the opposite order. -/
+theorem scanner_public_canonical (D : Nat) (w : SplitSource D → ℝ≥0∞)
+    (α : ℝ≥0∞) (C : K → Clause ResourceScanner.Sym) (c : K → ℝ≥0∞)
+    (A : ResourceScanner.Sym → Prop) :
+    weightedExecution (EnrichedObject.embed (Sum.elim (scannerPublicValues D) C))
+      (Sum.elim (scannerPublicWeights D w α) c) A [] =
+    contextualScalar .a .b (scannerResidualPairs D) (scannerPublicWeights D w α) C c A := by
+  unfold contextualScalar
+  apply scalar_weightedExecution_variants
+  intro i
+  cases i with
+  | inl i => exact scannerPublicValues_variant D i
+  | inr k => exact Clause.Variant.refl _
+
+theorem scanner_hidden_canonical (D : Nat) (w : SplitSource D → ℝ≥0∞)
+    (α : ℝ≥0∞) (C : K → Clause ResourceScanner.Sym) (c : K → ℝ≥0∞)
+    (A : ResourceScanner.Sym → Prop) :
+    weightedExecution
+      (((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+        ((scannerObject D).hide ResourceScanner.Split.selected)).union
+        (EnrichedObject.embed C))
+      (Sum.elim (Sum.elim (fun _ => α)
+        (hiddenWeight (scannerObject D) w ResourceScanner.Split.selected)) c) A [] =
+    contextualScalar .a .b (scannerResidualPairs D) (scannerPublicWeights D w α) C c A :=
+  (scanner_public_scalar_exact D w α C c A).trans (scanner_public_canonical D w α C c A)
+
+theorem scanner_source_canonical (D : Nat) (w : SplitSource D → ℝ≥0∞)
+    (α : ℝ≥0∞) (C : K → Clause ResourceScanner.Sym) (c : K → ℝ≥0∞)
+    (A : ResourceScanner.Sym → Prop)
+    (hA : ∀ s, ResourceScanner.Split.selected s → A s)
+    (hW : ((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+      (EnrichedObject.embed C)).Avoids ResourceScanner.Split.selected) :
+    weightedExecution
+      (((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+        (EnrichedObject.embed C)).union (scannerObject D))
+      (Sum.elim (Sum.elim (fun _ => α) c) w) A [] =
+    contextualScalar .a .b (scannerResidualPairs D) (scannerPublicWeights D w α) C c A :=
+  (scanner_source_scalar_exact D w α C c A hA hW).trans
+    (scanner_public_canonical D w α C c A)
+
+/-- The canonical presentation of the actual weighted hidden
+programme has the certified exponential gap whenever all source
+weights, including the direct broad weight, are finite positive. -/
+theorem scanner_hidden_rank_gap (D : Nat) (w : SplitSource D → ℝ≥0∞)
+    (α : ℝ≥0∞) (ha : α ≠ 0) (hb : α < ∞)
+    (hp : ∀ i, w i ≠ 0) (hf : ∀ i, w i < ∞) :
+    focusRank .finite leftHoles (scannerResidualPairs D) (scannerPublicWeights D w α) 0 = 2^D ∧
+    focusRank .goi leftHoles (scannerResidualPairs D) (scannerPublicWeights D w α) 0 = 2^D ∧
+    focusRank .unit leftHoles (scannerResidualPairs D) (scannerPublicWeights D w α) 0 = 2^D ∧
+    focusRank .unit leftHoles (scannerResidualPairs D) (scannerPublicWeights D w α) 1 = 1 := by
+  obtain ⟨hpos,hfin⟩ := scannerPublicWeights_positive_finite D w α ha hb hp hf
+  exact scanner_residual_focus_ranks D _ hpos hfin
+
+end ScannerCanonical
 
 end QuantitativeZeta
 end Contraction
