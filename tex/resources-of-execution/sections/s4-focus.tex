@@ -110,9 +110,9 @@ Let $E$ be a flow.
   neither $E$ nor $E'$. Then the ground pair of $E^\sharp$ is an instance
   of $E'$ exactly when $E \preceq E'$.
   \proofsitemlabel{focus:fresh-1}
-\item \emph{Covering.} Finitely many flows $E_1', \dots, E_n'$ have among
-  their ground instances all those of $E$ exactly when $E \preceq E_j'$ for
-  some $j$.
+\item \emph{Covering.} With the infinite set of symbols of \PaperIII,
+  finitely many flows $E_1', \dots, E_n'$ have among their ground
+  instances all those of $E$ exactly when $E \preceq E_j'$ for some $j$.
   \proofsitemlabel{focus:fresh-2}
 \end{enumerate}
 \end{lemma}
@@ -291,10 +291,11 @@ Let the weights lie in $[0, \infty]$.
   with the same ground support then give outcomes with the same ground
   support against every test, and in every context of $\Prog$.
   \proofsitemlabel{focus:ground-2}
-\item \emph{Canonical bases.} Let $u$ and $v$ be finite flat points. Then
-  $\gr(u) \subseteq \gr(v)$ exactly when every flow of $u$ is an instance
-  of a flow of $v$. So $\gr(u) = \gr(v)$ exactly when $u$ and $v$ have the
-  same maximal flows. The least rank of a finite flat point with the ground
+\item \emph{Canonical bases.} Let $u$ and $v$ be finite flat points, with
+  the infinite set of symbols of \PaperIII. Then $\gr(u) \subseteq
+  \gr(v)$ exactly when every flow of $u$ is an instance of a flow of $v$.
+  So $\gr(u) = \gr(v)$ exactly when $u$ and $v$ have the same maximal
+  flows. The least rank of a finite flat point with the ground
   support of $u$ is the largest rank of a maximal flow of $u$, or $0$ if
   $u$ has no flow; it is attained by the maximal flows of $u$, with their
   weights, plus $u(\emptyconf)\, \emptyconf$.
@@ -383,9 +384,10 @@ $\{\sy b\}$; its series lies on $R$, so it is a point of $R$.
 \begin{proposition}[Composition amplifies rank]\label{focus:amplification}
 Let $D \ge 1$, and let $f_D$ and $g_D$ be the morphisms of
 Proposition~\ref{comp:split}, of ranks $3$ and $1$. Their composite $g_D
-\circ f_D = E_{\mathrm{fine}}$ is a finite flat point of rank $2^D$, and
-every finite flat point $v$ with $\gr(v) = \gr(g_D \circ f_D)$ has
-$E_{\mathrm{fine}}$ among its flows, so $\rk v \ge 2^D$. The least rank of
+\circ f_D = E_{\mathrm{fine}}$ is a finite flat point of rank $2^D$. With
+the infinite set of symbols of \PaperIII, every finite flat point $v$ with
+$\gr(v) = \gr(g_D \circ f_D)$ has $E_{\mathrm{fine}}$ among its flows, so
+$\rk v \ge 2^D$. The least rank of
 a finite flat point with the ground relation of a composite is therefore
 bounded by no function of the ranks of its operands.
 \end{proposition}
@@ -896,14 +898,15 @@ gives~(4) for the attainment.
 \end{proof}
 
 At ranks $1$ and $2$ execution never forces a focus to more than rank $2$.
-Let $\sigma$ be a series with finitely many clauses, each a balanced flow
-of rank at most $2$, and $S$ a finite set of symbols other than $\sy a$
-and $\sy b$, such that every literal of $\sigma$ has a symbol in $S$ or is
-a literal $\sy a^-$ or $\sy b^+$.
 
 \begin{corollary}[Hidden rank two]\label{focus:rank-two}
-The execution $\sigma_S$ is a finite flat point of rank at most $2$. So
-$\rk_\foc\bigl(\cl_\foc\eqto{\sigma_S}\bigr) \le 2$ at each of the five foci.
+Let $\sigma$ be a series with finitely many clauses, each a balanced flow
+of rank at most $2$, with weights in $(0, \infty]$, and $S$ a finite set of
+symbols other than $\sy a$ and $\sy b$, such that every literal of
+$\sigma$ has a symbol in $S$ or is a literal $\sy a^-$ or $\sy b^+$. Then
+the execution $\sigma_S$ is a finite flat point of rank at most $2$. So
+$\rk_\foc\bigl(\cl_\foc\eqto{\sigma_S}\bigr) \le 2$ at each of the five
+foci.
 \end{corollary}
 % status: partly Lean: finite_capped_support (a finite list of residuals
 % with the same ground instances as all the residuals, at rank at most 2
