@@ -1,4 +1,979 @@
-% Owner: Part B. Stub of the skeleton.
+% Owner: Part B.
+% Macros introduced by Part B (reported to the coordinator).
+\providecommand{\fl}{\mathrm{fl}}            % the flow part u_fl of a point
+\providecommand{\gs}{\operatorname{gs}}      % the ground support of a series
+% ===========================================================================
 \section{What a focus sees}\label{sec:focus}
+% ===========================================================================
 
-Part B writes this section.
+A focus does not see a point. It sees which tests the point passes, and
+different points can pass the same tests. Which differences between two
+points can a focus detect? And what is the least rank of a point that
+passes exactly the tests that a given point passes?
+
+Section~\ref{sec:cost} met the smallest example. Let $R$ be the interface
+whose symbol $\sy a$ is negative and whose symbol $\sy b$ is positive, and
+take its points
+\begin{leftdisplay}
+u &:= [\sy a^-(y), \sy b^+(y)], & v &:= u + [\sy a^-(\sy c), \sy
+  b^+(\sy c)].
+\end{leftdisplay}
+The flow of $u$ relates each ground term to itself, and the second flow of
+$v$ relates $\sy c$ to $\sy c$ once more; so $u$ and $v$ relate the same
+ground terms. Yet the test $x := \frac{3}{4}\, [\sy a^+(\sy c), \sy
+b^-(\sy c)]$ tells them apart:
+\begin{leftdisplay}
+x \circ u &= \sum_{n \ge 1} \frac{(3/4)^n}{n}\, \emptyconf = (\log 4)\,
+  \emptyconf, &
+x \circ v &= \sum_{n \ge 1} \frac{(3/2)^n}{n}\, \emptyconf = \infty\,
+  \emptyconf.
+\end{leftdisplay}
+The test closes cycles with the flows that relate $\sy c$ to $\sy c$.
+Counted with their symmetries, the cycles through $n$ instances of the
+test contribute $(3/4)^n/n$ against $u$, where one such flow is available,
+and $(3/2)^n/n$ against $v$, where there are two
+(Proposition~\ref{focus:reverse-probe}). So $x$ separates $u$ from $v$ at
+$\Ffin$; at $\Fset$, on the other hand, no test separates them
+(Theorem~\ref{thm:transport}). A weight $\infty$ can also hide a flow from
+every focus: the points $\infty\, u$ and $\infty\, u + [\sy a^-(\sy c),
+\sy b^+(\sy c)]$ pass the same tests at all five foci, because an
+interaction that uses the second flow can use the first one instead, with
+the weight $\infty$ (Lemma~\ref{focus:masking} and
+Theorem~\ref{thm:transport}).
+
+So what a focus sees of a point lies between the point itself and the
+relation that the point computes on ground terms, and where it lies
+depends on the focus.
+
+% ---------------------------------------------------------------------------
+\subsection{Finite flat points}\label{focus:flat}
+% ---------------------------------------------------------------------------
+
+Throughout this section $R$ is the interface above. Its points are the
+series whose literals are $\sy a^-$ and $\sy b^+$, and its tests the series
+whose literals are $\sy a^+$ and $\sy b^-$; both may have plain terms and
+infinitely many clauses (\PaperIII, Definition ``Outcomes and foci''). So
+every link of an interaction of $u + x$, for a point $u$ and a test $x$,
+joins an instance of a clause of $u$ to an instance of a clause of $x$. We
+write $\pol_\foc$ and $\cl_\foc$ for the polar and the closure of
+\PaperIII\ at the focus $\foc$, so that $\cl_\foc\eqto{u}$ is the least
+closed predicate that the point $u$ satisfies.
+
+\begin{definition}[Finite flat points]\label{def:flat-point}
+\begin{enumerate}
+\item A \emph{finite flat point} is a point of $R$ with finitely many
+  clauses, each a flow or the empty configuration:
+  \begin{leftdisplay}
+  u = \sum_{i=1}^{n} w_i\, [\sy a^-(t_i), \sy b^+(t_i')] +
+    u(\emptyconf)\, \emptyconf,
+  \end{leftdisplay}
+  with distinct flows, $w_i \in (0, \infty]$ and $u(\emptyconf) \in [0,
+  \infty]$. No balance and no bound on the rank is assumed. Its
+  \emph{flow part} $u_{\fl}$ is $u$ without the term $u(\emptyconf)\,
+  \emptyconf$, again a finite flat point.
+\item A \emph{ground pair} $(t, t')$ is a pair of ground terms. It is an
+  \emph{instance} of the flow $[\sy a^-(t_i), \sy b^+(t_i')]$ when $t =
+  t_i[\theta]$ and $t' = t_i'[\theta]$ for one substitution $\theta$. The
+  \emph{ground weight} $\gw{u}(t, t') \in [0, \infty]$ is the sum of the
+  weights $w_i$ of the flows of $u$ of which $(t, t')$ is an instance.
+\item The \emph{ground relation} of $u$ is $\gr(u) := \{(t, t') \mid
+  \gw{u}(t, t') > 0\}$.
+\end{enumerate}
+\end{definition}
+
+Overlapping flows add up. The point
+\begin{leftdisplay}
+2\, [\sy a^-(y), \sy b^+(y)] + [\sy a^-((y, y')), \sy b^+((y', y))]
+\end{leftdisplay}
+has the ground weight $3$ at the pairs $((t, t), (t, t))$, which are
+instances of both flows; $2$ at the other pairs $(t', t')$; $1$ at the
+pairs $((t, t'), (t', t))$ with $t \ne t'$; and $0$ elsewhere.
+
+The flows of a finite flat point are ordered by instantiation. Write $E
+\preceq E'$ when the flow $E$ is an instance of the flow $E'$, with one
+substitution for both literals, and $E \prec E'$ when moreover $E'$ is not
+an instance of $E$. Two flows that are instances of each other are
+variants, which \PaperIII\ identifies, so $\preceq$ is an order on the
+flows of $u$. Its maximal elements are the \emph{maximal flows} of $u$; in
+the example both flows are maximal. If $E \preceq E'$, every ground pair
+that is an instance of $E$ is an instance of $E'$. The converse holds as
+soon as one ground pair is generic enough, and this is where the infinite
+set of symbols, a standing assumption of \PaperIII, enters. For a flow
+$E$, let $E^\sharp$ be the ground flow obtained from $E$ by putting
+distinct symbols, chosen outside a given finite set of symbols, for its
+distinct variables.
+
+\begin{lemma}[New symbols]\label{focus:fresh}
+Let $E$ be a flow.
+\begin{enumerate}
+\item Let $E'$ be a flow, and let the symbols put into $E^\sharp$ occur in
+  neither $E$ nor $E'$. Then the ground pair of $E^\sharp$ is an instance
+  of $E'$ exactly when $E \preceq E'$.
+  \proofsitemlabel{focus:fresh-1}
+\item \emph{Covering.} Finitely many flows $E_1', \dots, E_n'$ have among
+  their ground instances all those of $E$ exactly when $E \preceq E_j'$ for
+  some $j$.
+  \proofsitemlabel{focus:fresh-2}
+\end{enumerate}
+\end{lemma}
+% status: partly Lean: decode_subst and decode_encode (the two steps of
+% the proof of (1)), singleton_cover and cover_iff (2), all for single
+% terms with an explicit supply of new symbols, a flow being read as the
+% pair of its arguments, at main 603d9447; by hand: proof in the paper
+
+\begin{proof}
+(1) If $E = E'[\theta]$, then $E^\sharp$ is the instance of $E'$ by
+$\theta$ followed by the substitution of the new symbols. Conversely, let
+$E^\sharp = E'[\theta']$, and let $\delta$ be the map on terms that puts
+back, for each new symbol, the variable of $E$ that it replaced. Since $E'$
+contains no new symbol, $\delta$ commutes with the substitution:
+$\delta(E'[\theta']) = E'[\theta'']$, where $\theta''$ sends each variable
+$y$ to $\delta(y[\theta'])$. Since $E$ contains no new symbol either, $E =
+\delta(E^\sharp) = E'[\theta'']$.
+
+(2) If $E \preceq E_j'$, every ground instance of $E$ is one of $E_j'$.
+Conversely, the symbols are infinitely many, so $E^\sharp$ can use symbols
+that occur in none of $E, E_1', \dots, E_n'$. It is a ground instance of
+$E$, so of some $E_j'$, and $E \preceq E_j'$ by~(1). For $n = 0$ both sides
+fail, as $E$ has ground instances.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsection{Probes}\label{focus:probes}
+% ---------------------------------------------------------------------------
+
+How can a test read the ground weight of a point? The simplest test that
+meets a flow is one ground clause in the opposite direction, a
+\emph{reverse probe}. The point and the test carry opposite signs, so
+their instances can only alternate, and the accepted interactions are
+cycles (Figure~\ref{focus:fig-cycle}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[ts clause=2] (f1) at (0, 0)
+    {$\sy a^-(t_{i_1})$ \nodepart{two} $\sy b^+(t'_{i_1})$};
+  \node[ts clause=2] (x1) at (5.2, 0)
+    {$\sy b^-(t')$ \nodepart{two} $\sy a^+(t)$};
+  \node[ts clause=2] (f2) at (5.2, -1.7)
+    {$\sy b^+(t'_{i_2})$ \nodepart{two} $\sy a^-(t_{i_2})$};
+  \node[ts clause=2] (x2) at (0, -1.7)
+    {$\sy a^+(t)$ \nodepart{two} $\sy b^-(t')$};
+  \draw[ts link] (f1.east) -- node[above, ts symbol] {$\sy b$} (x1.west);
+  \draw[ts link] (x1.two south) -- node[right, ts symbol] {$\sy a$}
+    (f2.two north);
+  \draw[ts link] (f2.west) -- node[below, ts symbol] {$\sy b$} (x2.east);
+  \draw[ts link] (x2.one north) -- node[left, ts symbol] {$\sy a$}
+    (f1.one south);
+  \node[ts label, anchor=east] at (-1.7, 0) {flow $i_1$};
+  \node[ts label, anchor=west] at (6.85, 0) {probe};
+  \node[ts label, anchor=west] at (6.85, -1.7) {flow $i_2$};
+  \node[ts label, anchor=east] at (-1.7, -1.7) {probe};
+\end{tikzpicture}
+\caption{An accepted interaction of $u + r\, [\sy a^+(t), \sy b^-(t')]$ on
+$R$, with two instances of flows of $u$ and two of the probe; the items of
+an instance may be drawn in any order. It is solvable exactly when $(t,
+t')$ is an instance of both flows, and then its residual is $\emptyconf$.
+With plain terms in the probe, each instance of the probe leaves a copy of
+them in the residual.}
+\label{focus:fig-cycle}
+\end{figure}
+
+\begin{proposition}[Reverse probes]\label{focus:reverse-probe}
+Let $u$ be a finite flat point, $(t, t')$ a ground pair, $r \in (0,
+\infty)$, and $L$ a finite list of ground plain terms, possibly empty. The
+test $x := r\, [\sy a^+(t), \sy b^-(t'), L]$ has the outcome
+\begin{leftdisplay}
+x \circ u = u(\emptyconf)\, \emptyconf + \sum_{n \ge 1} \frac{(r\,
+  \gw{u}(t, t'))^n}{n}\, [L^n],
+\end{leftdisplay}
+where $[L^n]$ is the configuration whose items are $n$ copies of those of
+$L$. In particular, for $L$ empty,
+\begin{leftdisplay}
+x \circ u = \begin{cases}
+\bigl(u(\emptyconf) - \log(1 - r\, \gw{u}(t, t'))\bigr)\, \emptyconf &
+  \text{if } r\, \gw{u}(t, t') < 1,\\
+\infty\, \emptyconf & \text{otherwise.}
+\end{cases}
+\end{leftdisplay}
+\end{proposition}
+% status: partly Lean: groupoidWeight_cycle (the weight of a class of
+% cycles), scalarSum_eq_series and weightedExecution_probe_offset (the
+% series for L empty, with a scalar offset), contextualScalar_reverse_probe
+% (the probe as a clause context), at main 603d9447; by hand: proof in the
+% paper, including the plain terms L
+
+\begin{proof}
+Compute $x \circ u = (u + x)_R$ with the programme of the clauses of $u$
+and of $x$ (\PaperIII, Lemma ``Three rules'', (X1)). The clause
+$\emptyconf$ of $u$ has no literal, so it forms an accepted interaction
+alone, of weight $u(\emptyconf)$ and residual $\emptyconf$, and no other
+connected interaction contains it. Every other accepted interaction is
+connected and links all its literals, and each link joins a flow instance
+to a probe instance. So each flow instance has its literal $\sy b^+$ linked
+to the literal $\sy b^-$ of a probe instance, whose literal $\sy a^+$ is
+linked to the literal $\sy a^-$ of a flow instance, and so on: the
+interaction is a cycle of $n \ge 1$ flow instances, of indices $i_1, \dots,
+i_n$ in the order of the cycle, alternating with $n$ probe instances. The
+equations at the instance of the flow $i_j$ are $t_{i_j} \eqd t$ and
+$t'_{i_j} \eqd t'$, in its own variables, so the cycle is solvable exactly
+when $(t, t')$ is an instance of every flow that it uses. Its residual is
+then $[L^n]$, the plain terms of its probe instances.
+
+An isomorphism of cycles that sends the $j$-th flow instance to the $k$-th
+sends, following the links at the positions of $\sy b^+$ and of $\sy a^+$,
+each next instance to the next instance; so it is a rotation by $k - j$,
+and it keeps the indices exactly when the two words $i_1 \cdots i_n$ agree
+after that rotation. Hence the classes of cycles with $n$ flow instances
+correspond to the words up to rotation, and the automorphisms of a cycle
+to the rotations that fix its word. By the orbit-stabiliser theorem,
+summing $w(\Gamma)/|\Aut\Gamma|$ over these classes amounts to summing
+$w(\Gamma)/n$ over the words. With $J$ the set of the indices $i$ of the
+flows of which $(t, t')$ is an instance,
+\begin{leftdisplay}
+\sum_{[\Gamma]} \frac{w(\Gamma)}{|\Aut\Gamma|} = \frac{1}{n}
+  \sum_{i_1, \dots, i_n \in J} \prod_{j=1}^{n} r\, w_{i_j} = \frac{1}{n}
+  \Bigl(r \sum_{i \in J} w_i\Bigr)^{n} = \frac{(r\, \gw{u}(t, t'))^n}{n}.
+\end{leftdisplay}
+All terms lie in $[0, \infty]$, so this holds with infinite weights too.
+For $L$ empty all residuals are $\emptyconf$, and $\sum_{n \ge 1} z^n/n$ is
+$-\log(1 - z)$ for $z < 1$ and $\infty$ for $z \ge 1$.
+\end{proof}
+
+So a reverse probe reads the ground weight through a threshold: if
+$u(\emptyconf)$ is finite, the outcome of $r\, [\sy a^+(t), \sy b^-(t')]$
+is finite exactly when $r\, \gw{u}(t, t') < 1$. With a plain term in it, a
+probe also reads whether the pair is related at all. The \emph{marked
+test} of a ground pair is
+\begin{leftdisplay}
+m_{t, t'} := [\sy a^+(t), \sy b^-(t'), \sy c],
+\end{leftdisplay}
+with a symbol $\sy c$ as its plain term. By the proposition,
+\begin{leftdisplay}
+m_{t, t'} \circ u = u(\emptyconf)\, \emptyconf + \sum_{n \ge 1}
+  \frac{\gw{u}(t, t')^n}{n}\, [\sy c^n],
+\end{leftdisplay}
+where $[\sy c^n]$ has $n$ items $\sy c$. The coefficient of $[\sy c]$ is
+$\gw{u}(t, t')$, so $m_{t, t'} \circ u$ has a clause other than
+$\emptyconf$ exactly when $(t, t') \in \gr(u)$, whatever the weights.
+
+% ---------------------------------------------------------------------------
+\subsection{The ground relation}\label{focus:ground-relation}
+% ---------------------------------------------------------------------------
+
+What does a point determine once the weights are forgotten, and only the
+ground instances of its clauses are kept? For a series $\sigma$, let its
+\emph{ground support} $\gs(\sigma)$ be the set of the ground configurations
+that are instances of clauses of $\sigma$. For a finite flat point $u$,
+$\gs(u)$ consists of the ground flows $[\sy a^-(t), \sy b^+(t')]$ with $(t,
+t') \in \gr(u)$, and of $\emptyconf$ when $u(\emptyconf) > 0$.
+
+\begin{proposition}[The ground relation]\label{focus:ground}
+Let the weights lie in $[0, \infty]$.
+\begin{enumerate}
+\item \emph{Grounding commutes with execution.} For every series $\sigma$
+  and every set $S$ of symbols, $\gs(\sigma_S)$ is the set of the residuals
+  of the accepted interactions on $S$ of the programme that has one index
+  for each configuration of $\gs(\sigma)$. Hence equality of ground
+  supports is kept by sums, executions and relabellings, so by composition
+  and tensor in $\Prog$: it is a congruence.
+  \proofsitemlabel{focus:ground-1}
+\item \emph{Marked tests are fully abstract.} Two finite flat points $u$
+  and $v$ have the same ground support exactly when $\zs \circ u$ and $\zs
+  \circ v$ are both $\zs$ or both not, and, for every ground pair $(t, t')$,
+  the configuration $[\sy c]$ is a clause of both $m_{t, t'} \circ u$ and
+  $m_{t, t'} \circ v$ or of neither. By~(1), points with the same ground
+  support then give outcomes with the same ground support against every
+  test, and in every context of $\Prog$.
+  \proofsitemlabel{focus:ground-2}
+\item \emph{Canonical bases.} Let $u$ and $v$ be finite flat points. Then
+  $\gr(u) \subseteq \gr(v)$ exactly when every flow of $u$ is an instance
+  of a flow of $v$. So $\gr(u) = \gr(v)$ exactly when $u$ and $v$ have the
+  same maximal flows. The least rank of a finite flat point with the ground
+  support of $u$ is the largest rank of a maximal flow of $u$, or $0$ if
+  $u$ has no flow; it is attained by the maximal flows of $u$, with their
+  weights, plus $u(\emptyconf)\, \emptyconf$.
+  \proofsitemlabel{focus:ground-3}
+\end{enumerate}
+\end{proposition}
+% status: partly Lean: support_commutes (grounding commutes with
+% execution, for programmes without weights), execution_ground_congruence,
+% contextual_ground_congruence and staged_ground_congruence (the
+% congruence, with relabelling by any map of symbols),
+% contextual_probe_full_abstraction (2), flat_canonical and
+% flat_rank_attained (3, with occurrences of variables counted and an
+% explicit supply of new symbols), at main 603d9447; by hand: proof in the
+% paper, with weights
+
+\begin{proof}
+(1) Every clause of $\sigma$ has a nonzero weight, so every interaction of
+the programme of its clauses has a nonzero weight, and the clauses of
+$\sigma_S$ are the residuals of its accepted interactions on $S$. Grounding
+an accepted interaction gives an accepted interaction of ground instances,
+and an accepted interaction of ground instances lifts to an accepted
+interaction of clauses of $\sigma$ of which it is an instance; the details
+are in Appendix~\ref{app:proofs-focus}. A sum has as clauses the clauses of
+its terms, a relabelling replaces the symbols of the literals and commutes
+with substitutions, and in $\Prog$ a composite is a sum followed by an
+execution and a tensor is a sum.
+
+(2) By Proposition~\ref{focus:reverse-probe}, as computed above, $[\sy c]$
+is a clause of $m_{t, t'} \circ u$ exactly when $(t, t') \in \gr(u)$; and
+$\zs \circ u = u(\emptyconf)\, \emptyconf$. These facts determine $\gs(u)$,
+and $\gs(u)$ determines them.
+
+(3) If every flow of $u$ is an instance of a flow of $v$, every ground pair
+of a flow of $u$ is one of a flow of $v$. Conversely, let $E$ be a flow of
+$u$. The ground pairs of its ground instances lie in $\gr(u) \subseteq
+\gr(v)$, so each of these instances is one of the finitely many flows of
+$v$, and $E \preceq E'$ for a flow $E'$ of $v$ by
+Lemma~\ref{focus:fresh}(2). Now
+let $\gr(u) = \gr(v)$, and let $E$ be maximal in $u$. Then $E \preceq E'
+\preceq E''$ for a flow $E'$ of $v$ and a flow $E''$ of $u$, so $E = E''$
+and $E'$ is a variant of $E$, that is $E' = E$; and $E$ is maximal in $v$,
+since a flow of $v$ above $E$ lies below a flow of $u$. So the maximal
+flows agree. Every flow lies below a maximal one, so the ground relation of
+a finite flat point is that of its maximal flows; this gives the converse,
+and that the proposed point has the ground support of $u$. A finite flat
+point with the ground support of $u$ has the maximal flows of $u$ among its
+flows, which gives the lower bound on its rank.
+\end{proof}
+
+Part~(2) uses the signs that the interface fixes. A point of $R$ has only
+the literals $\sy a^-$ and $\sy b^+$, and a test only $\sy a^+$ and $\sy
+b^-$, so no two flows of the point can be linked, and an accepted
+interaction with one instance of a marked test contains exactly one flow
+instance. If one symbol carried both signs, flows could be linked into
+chains, and a marked test would see the composites of the flows rather than
+the flows. Part~(3) rests on the covering statement of
+Lemma~\ref{focus:fresh}(2), which is universal: it is about all the ground
+instances of a flow, and it needs infinitely many symbols. An existential
+statement of the same kind is Colmerauer's independence of inequations: a
+finite system of equations together with inequations $t_1 \ne t_1', \dots,
+t_n \ne t_n'$, all of whose variables are existentially quantified, is
+solvable in finite and infinite trees exactly when each of the systems
+with one of the inequations is \cite[\S4.1, p.~97]{Colmerauer1984}. Finite
+explicit representations of the terms that are defined by counterexamples
+are the subject of \cite{LassezMarriott1987}.
+
+The ground relation forgets the weights, and with them the difference
+between the points $u$ and $v$ of the opening, which have the same ground
+relation and are separated at $\Ffin$. A gap of the same kind, between the
+models of a logic program and what a computation with it shows, is the
+starting point of the s-semantics
+\cite{FalaschiLeviPalamidessiMartelli1989}. With $\sy a$ and $\sy b$ as
+predicate symbols and $\sy c$ as a constant, the programs with the facts
+$\sy a(y)$, $\sy a(\sy c)$ and $\sy b(\sy c)$, and with the facts $\sy
+a(y)$ and $\sy b(\sy c)$ only, have the same Herbrand models, yet only the
+first answers the goal $\sy a(y)$ with the substitution of $\sy c$ for $y$
+\cite[\S4, p.~295]{FalaschiLeviPalamidessiMartelli1989}; later work
+separates the ground and the non-ground levels of this gap
+\cite[Examples~2.1 and~2.2]{FalaschiLeviMartelliPalamidessi1993}. Here the
+computation that shows the difference is a weighted test.
+
+Can composition make the ground relation expensive to present? The
+composite of Proposition~\ref{comp:split} is a morphism from $\{\sy a\}$ to
+$\{\sy b\}$; its series lies on $R$, so it is a point of $R$.
+
+\begin{proposition}[Composition amplifies rank]\label{focus:amplification}
+Let $D \ge 1$, and let $f_D$ and $g_D$ be the morphisms of
+Proposition~\ref{comp:split}, of ranks $3$ and $1$. Their composite $g_D
+\circ f_D = E_{\mathrm{fine}}$ is a finite flat point of rank $2^D$, and
+every finite flat point $v$ with $\gr(v) = \gr(g_D \circ f_D)$ has
+$E_{\mathrm{fine}}$ among its flows, so $\rk v \ge 2^D$. The least rank of
+a finite flat point with the ground relation of a composite is therefore
+bounded by no function of the ranks of its operands.
+\end{proposition}
+% status: partly Lean: composition_amplification and output_rank_minimal
+% (the ground relation of the composite and the lower bound, with
+% occurrences of variables counted and with no supply of new symbols; the
+% ranks 3 and 1 as upper bounds), at main 603d9447; by hand: proof in the
+% paper
+
+\begin{proof}
+By Proposition~\ref{comp:split}, $g_D \circ f_D = E_{\mathrm{fine}}$, a
+single flow of weight $1$ and rank $2^D$. It is the only maximal flow, so
+by Proposition~\ref{focus:ground}(3) every finite flat point with its
+ground relation has $E_{\mathrm{fine}}$ among its flows.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsection{The normal form}\label{focus:normal}
+% ---------------------------------------------------------------------------
+
+The ground relation is what a marked test sees. A reverse probe without a
+marker reads more: if $u(\emptyconf)$ is finite, its outcome tells whether
+$r\, \gw{u}(t, t') < 1$, for every $r \in (0, \infty)$, and so it reads the
+ground weight $\gw{u}(t, t')$ itself. When do two finite flat points have
+the same ground weights? A flow of weight $\infty$ hides every flow below
+it, as in the opening, and nothing else is lost.
+
+\begin{definition}[Normal form]\label{def:normal-form}
+The \emph{normal form} $N(u)$ of a finite flat point $u$ is its flow part
+$u_{\fl}$ with every flow removed that is a proper instance of a flow of
+$u$ of weight $\infty$. The removed flows are \emph{masked}.
+\end{definition}
+
+So $N(u)$ is a finite flat point without $\emptyconf$, and $N(N(u)) = N(u)$:
+a flow of $N(u)$ is not a proper instance of a flow of $u$ of weight
+$\infty$, so not of one of $N(u)$.
+
+\begin{theorem}[Normal form]\label{thm:normal-form}
+Let $u$ and $v$ be finite flat points.
+\begin{enumerate}
+\item $\gw{u} = \gw{N(u)}$; so $N(u) = N(v)$ implies $\gw{u} = \gw{v}$.
+  \proofsitemlabel{focus:normal-1}
+\item If $\gw{u} = \gw{v}$, then $N(u) = N(v)$. This part uses that the set
+  of symbols is infinite.
+  \proofsitemlabel{focus:normal-2}
+\end{enumerate}
+\end{theorem}
+% status: partly Lean: indexed_normal_iff (both parts, a flow packed as
+% one term, with an explicit supply of new symbols), at main 603d9447; by
+% hand: proof in the paper
+
+\begin{proof}
+(1) Let $(t, t')$ be a ground pair. If it is an instance of a masked flow
+$E$, choose a flow $E'$ of weight $\infty$ with $E \prec E'$ that is
+maximal among the flows of weight $\infty$; then $E'$ is not masked, and
+$(t, t')$ is an instance of $E'$, so $\gw{u}(t, t') = \infty =
+\gw{N(u)}(t, t')$. Otherwise the flows of which $(t, t')$ is an instance
+are the same in $u$ and in $N(u)$, with the same weights.
+
+(2) Let $T$ be the finite set of the flows of $u$ and of $v$, with $u(E) =
+0$ for a flow $E$ of $T$ that is not a flow of $u$, and likewise for $v$.
+For $E \in T$ let $(t_E, t'_E)$ be the ground pair of $E^\sharp$, with
+symbols that occur in no flow of $T$. By Lemma~\ref{focus:fresh}(1), the
+flows of $T$ of which $(t_E, t'_E)$ is an instance are those above $E$, so
+\begin{leftdisplay}
+\gw{u}(t_E, t'_E) = \sum_{E' \in T,\ E \preceq E'} u(E') =: u^{\uparrow}(E),
+\end{leftdisplay}
+and likewise for $v$; the hypothesis gives $u^{\uparrow} = v^{\uparrow}$ on
+$T$. Let $K$ be the set of the $E \in T$ with $u^{\uparrow}(E) = \infty$.
+If $E \preceq E'$, then $u^{\uparrow}(E) \ge u^{\uparrow}(E')$, so $T
+\setminus K$ is closed upwards. On $T \setminus K$ all the weights $u(E')$
+are finite, and
+\begin{leftdisplay}
+u(E) = u^{\uparrow}(E) - \sum_{E' \in T,\ E \prec E'} u(E')
+\end{leftdisplay}
+determines $u$ on $T \setminus K$ from $u^{\uparrow}$, by induction from
+the maximal elements down; so $u = v$ on $T \setminus K$. Each $E \in T$ is
+a flow of $u$ or of $v$, so it is a flow of both when $E \notin K$. A
+maximal element $E$ of $K$ has $u^{\uparrow}(E) = \infty$, while every $E'
+\succ E$ lies outside $K$ and has a finite weight; so $u(E) = \infty$, and
+likewise $v(E) = \infty$. Every other element of $K$ lies strictly below a
+maximal one, so it is masked in $u$ and in $v$ if it is a flow of them.
+Conversely, a flow of weight $\infty$ lies in $K$, so a masked flow lies
+strictly below an element of $K$, and is not a maximal element of $K$ or
+an element of $T \setminus K$. Hence $N(u)$ and $N(v)$ both consist of the
+maximal elements of $K$, with the weight $\infty$, and of the elements of
+$T \setminus K$, with their common finite weights.
+\end{proof}
+
+The theorem needs infinitely many symbols. If the arguments could use the
+symbol $\nil$ only, every ground term would be $\nil$ or a pair, and the
+points $[\sy a^-(y), \sy b^+(y)]$ and $[\sy a^-(\nil), \sy b^+(\nil)] +
+[\sy a^-((y, y')), \sy b^+((y, y'))]$ would have the same ground weights,
+$1$ at each pair $(t, t)$ and $0$ elsewhere, but different normal forms,
+of ranks $1$ and $2$. Ground comparisons of logic programs depend on the
+symbols in the same way: two programs with one constant can have the same
+ground success set, and a second constant can separate them
+\cite[Example~2.1]{FalaschiLeviMartelliPalamidessi1993}.
+
+The ground weights are what the reverse probes see. What all the tests see
+of the flow part is also controlled by the normal form, at least in the
+coefficient of $\emptyconf$.
+
+\begin{lemma}[Masking]\label{focus:masking}
+Let $u$ be a finite flat point and $x$ any test of $R$. Then
+\begin{leftdisplay}
+(x \circ u_{\fl})(\emptyconf) = (x \circ N(u))(\emptyconf).
+\end{leftdisplay}
+\end{lemma}
+% status: partly Lean: contextual_normal_adequacy (families of flows with
+% equal normal forms have equal coefficients of [ ] in every clause context
+% and on every set of symbols; here applied to u_fl and N(u)), at main
+% 603d9447; by hand: proof in the paper
+
+\begin{proof}
+The point $N(u)$ keeps some of the clauses of $u_{\fl}$, with their
+weights, and no clause of $x$ is a flow $[\sy a^-(t), \sy b^+(t')]$. So the
+classes of accepted interactions of $N(u) + x$ on $R$ are those of
+$u_{\fl} + x$ that use no masked flow, with the same weights and groups.
+Every class has a nonzero weight, as every clause does and every group is
+finite (\PaperIII, Lemma ``Free action''). If no class with
+the residual $\emptyconf$ uses a masked flow, the two coefficients are the
+same sum. Otherwise take such an interaction $\Gamma$, and replace each
+instance of a masked flow $E$ by a new instance of a flow $E'$ of weight
+$\infty$ with $E \prec E'$ that is not masked. The literal positions and
+the links stay, and the equations stay solvable: a unifier of $\Gamma$,
+composed on each new instance with the substitution that takes $E'$ to
+$E$, solves them. So the new interaction is accepted; its unlinked
+occurrences are those of $\Gamma$, none, so its residual is $\emptyconf$;
+and its weight is $\infty$, so its class has the weight $\infty$. It uses
+no masked flow, so both coefficients are $\infty$.
+\end{proof}
+
+The replacement in the proof keeps the number of items of a residual, not
+the residual itself: a plain term of the test may become less
+instantiated. So the lemma is about the coefficient of $\emptyconf$. The
+next subsection shows that this coefficient is all that three of the foci
+read.
+
+% ---------------------------------------------------------------------------
+\subsection{Erasing plain terms}\label{focus:erasure-sec}
+% ---------------------------------------------------------------------------
+
+The tests of \PaperIII\ may have plain terms, which no link touches and
+which survive into the outcome. Which foci look at them? For a
+configuration $E$, let $e(E)$ be $E$ with its plain terms deleted. For a
+series $\sigma$ let
+\begin{leftdisplay}
+\er\, \sigma &:= \sum_E \sigma(E)\, e(E), &
+\pf\, \sigma &:= \sum_{E \text{ without plain terms}} \sigma(E)\, E.
+\end{leftdisplay}
+The \emph{erasure} $\er$ deletes the plain terms of each clause and adds up
+the weights of the clauses that become equal; the \emph{plain-free part}
+$\pf$ drops the clauses that have plain terms. Let $\Prog_0$ be the
+subcategory of $\Prog$ with all the interfaces and the morphisms without
+plain terms.
+
+\begin{lemma}[Erasure]\label{lem:erasure}
+Let the weights lie in $[0, \infty]$.
+\begin{enumerate}
+\item For every series $\sigma$ and every set $S$ of symbols,
+  $\er(\sigma_S) = (\er\, \sigma)_S$ and $\pf(\sigma_S) = (\pf\,
+  \sigma)_S$.
+  \proofsitemlabel{focus:erasure-1}
+\item $\er$ and $\pf$, acting as the identity on interfaces, are strict
+  monoidal functors from $\Prog$ onto $\Prog_0$ that restrict to the
+  identity on $\Prog_0$, and $\er \circ \pf = \pf$ and $\pf \circ \er =
+  \er$.
+  \proofsitemlabel{focus:erasure-2}
+\item For every point $u$ and every test $x$ of an interface $Q$,
+  \begin{leftdisplay}
+  \aug(x \circ u) &= \bigl((\er\, u + \er\, x)_Q\bigr)(\emptyconf),\\
+  (x \circ u)(\emptyconf) &= \bigl((\pf\, u + \pf\, x)_Q\bigr)(\emptyconf).
+  \end{leftdisplay}
+  So the verdicts of $\Ffin$ and $\Fone$ depend only on $\er\, u$ and
+  $\er\, x$, and that of $\FGoI$ only on $\pf\, u$ and $\pf\, x$.
+  \proofsitemlabel{focus:erasure-3}
+\item The verdict of $\Fset$ is not a function of the images of the outcome
+  under $\er$ and $\pf$: the scalars $\infty\, \emptyconf$ and $\infty\,
+  \emptyconf + [\sy c]$ have the same images under $\er$ and under $\pf$,
+  and $\Fset$ accepts the first only.
+  \proofsitemlabel{focus:erasure-4}
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) is proved in Appendix~\ref{app:proofs-focus}. For $\er$, delete the
+plain positions of each instance: the links, the equations and the
+automorphisms stay, and the residual of the new interaction is the erased
+residual. For $\pf$, a residual has a plain term exactly when one of the
+instances has one, since plain terms are never linked.
+
+(2) A wire has no plain term, so $\er$ and $\pf$ fix identities; they keep
+the literals of each clause, so they keep the interfaces on which series
+lie; and they preserve sums. By~(1), $\er(g \circ f) = \er((f + g)_S) =
+(\er\, f + \er\, g)_S = \er\, g \circ \er\, f$, and likewise for $\pf$. A
+tensor is a sum. The other identities hold clause by clause.
+
+(3) A scalar $s$ has no literal, so $\er\, s = \aug(s)\, \emptyconf$ and
+$\pf\, s = s(\emptyconf)\, \emptyconf$. Apply~(1) to $x \circ u = (u +
+x)_Q$.
+
+(4) $\er(\infty\, \emptyconf + [\sy c]) = (\infty + 1)\, \emptyconf =
+\infty\, \emptyconf$ and $\pf(\infty\, \emptyconf + [\sy c]) = \infty\,
+\emptyconf$, while $\Fset$ asks that the outcome be a multiple $\lambda\,
+\emptyconf$ of $\emptyconf$.
+\end{proof}
+
+A finite flat point $u$ has no plain term, so $\er\, u = \pf\, u = u$, and
+the lemma gives $\aug(x \circ u) = (\er\, x \circ u)(\emptyconf)$ and $(x
+\circ u)(\emptyconf) = (\pf\, x \circ u)(\emptyconf)$. At $\Ffin$, $\Fone$
+and $\FGoI$, therefore, a test may be replaced by a test without plain
+terms, and only the coefficient of $\emptyconf$ matters. The foci $\Fe$
+and $\Fset$ also ask that no configuration other than $\emptyconf$ appear
+in the outcome; that condition reads the plain terms of the test, and the
+lemma of the next subsection handles it.
+
+% ---------------------------------------------------------------------------
+\subsection{The transport theorem}\label{focus:transport-sec}
+% ---------------------------------------------------------------------------
+
+Three quantities of a test $x$ against a finite flat point $u$ decide
+every verdict. The clause $\emptyconf$ of $u$ forms an accepted interaction
+alone, and independent parts (\PaperIII, Lemma ``Three rules'', (X3), with
+(X2)) give
+\begin{leftdisplay}
+x \circ u = x \circ u_{\fl} + u(\emptyconf)\, \emptyconf.
+\end{leftdisplay}
+With Lemma~\ref{lem:erasure}(3) and the definitions of the foci, the five
+verdicts read
+\begin{leftdisplay}
+&\Ffin: && u(\emptyconf) + (\er\, x \circ u_{\fl})(\emptyconf) < \infty,\\
+&\Fone: && u(\emptyconf) + (\er\, x \circ u_{\fl})(\emptyconf) = 1,\\
+&\FGoI: && 0 < u(\emptyconf) + (x \circ u_{\fl})(\emptyconf) < \infty,\\
+&\Fe: && u(\emptyconf) + (x \circ u_{\fl})(\emptyconf) = 1, \text{ and } x
+  \circ u_{\fl} \text{ has no clause other than } \emptyconf,\\
+&\Fset: && u(\emptyconf) + (x \circ u_{\fl})(\emptyconf) > 0, \text{ and }
+  x \circ u_{\fl} \text{ has no clause other than } \emptyconf.
+\end{leftdisplay}
+By Lemma~\ref{focus:masking}, applied to $x$ and to $\er\, x$, the
+coefficients depend only on the normal form. Whether they vanish, and
+whether other clauses appear, depends only on the ground relation:
+
+\begin{lemma}[Marked support]\label{focus:marked-support}
+Let $u$ and $v$ be finite flat points with $\gr(u) = \gr(v)$, $x$ any test
+of $R$, and $k \ge 0$. Then $x \circ u_{\fl}$ has a clause with $k$ items
+exactly when $x \circ v_{\fl}$ has one. In particular $(x \circ
+u_{\fl})(\emptyconf) > 0$ exactly when $(x \circ v_{\fl})(\emptyconf) > 0$,
+and $x \circ u_{\fl}$ has a clause other than $\emptyconf$ exactly when $x
+\circ v_{\fl}$ has one.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+A clause of $x \circ u_{\fl}$ is the residual of an accepted interaction
+$\Gamma$ of $u_{\fl} + x$ on $R$, and conversely, since every class has a
+nonzero weight: every clause has one, and every group is finite.
+Every literal of $\Gamma$ is linked and the flows have no plain term, so
+the residual consists of the plain terms of the test instances. Take a
+unifier of $\Gamma$, followed by the substitution of $\nil$ for every
+variable. Each flow instance then becomes a ground flow, whose ground pair
+lies in $\gr(u) = \gr(v)$, since the flow has a nonzero weight; so the pair
+is an instance of a flow of $v$. Replace each flow instance by a new
+instance of such a flow of $v$, and keep the test instances and the
+links. Every link joins a flow instance to a test instance, so the
+equations stay solvable, with the same values on the test instances and
+the matching substitution on each new instance. The new interaction is
+connected and accepted, its residual again consists of the plain terms of
+the test instances, so it has $k$ items, and its weight is nonzero.
+Exchange $u$ and $v$ for the converse.
+\end{proof}
+
+We can now say what each focus sees.
+
+\begin{definition}[Normal form at a focus]\label{def:normal-at-focus}
+Let $u$ be a finite flat point and $\foc$ one of the five foci. The
+\emph{normal form at $\foc$}, $N_\foc(u)$, consists of the regime of $u$,
+read from $u(\emptyconf)$ in the second column of Table~\ref{focus:table},
+and of the datum in the third column. So $N_\foc(u) = N_\foc(v)$ means
+that $u$ and $v$ are in the same regime and have the same datum.
+\end{definition}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}l@{\qquad}l@{\qquad}l@{}}
+\toprule
+Focus $\foc$ & Regime & Datum of $N_\foc(u)$\\
+\midrule
+$\Ffin$ & $u(\emptyconf) = \infty$ & none: one class\\
+$\Ffin$ & $u(\emptyconf) < \infty$ & $N(u)$\\
+$\FGoI$ & $u(\emptyconf) = \infty$ & none: one class\\
+$\FGoI$ & $u(\emptyconf) < \infty$ & $N(u)$, and whether $u(\emptyconf) =
+  0$\\
+$\Fone$ and $\Fe$ & $u(\emptyconf) > 1$ & none: one class\\
+$\Fone$ and $\Fe$ & $u(\emptyconf) < 1$ & $u(\emptyconf)$ and $N(u)$\\
+$\Fone$ and $\Fe$ & $u(\emptyconf) = 1$ & $\gr(u)$\\
+$\Fset$ & any & $\gr(u)$, and whether $u(\emptyconf) = 0$\\
+\bottomrule
+\end{tabular}
+\caption{The normal form at each focus of a finite flat point $u$.}
+\label{focus:table}
+\end{table}
+
+\begin{theorem}[Transport]\label{thm:transport}
+Let $u$ and $v$ be finite flat points of $R$, with weights in $[0, \infty]$
+and the infinite set of symbols of \PaperIII, and let $\foc$ be one of the
+five foci. The following are equivalent:
+\begin{enumerate}
+\item $\cl_\foc\eqto{u} = \cl_\foc\eqto{v}$;
+\item $u$ and $v$ pass the same tests of $R$ at $\foc$, among all the tests
+  of \PaperIII: tests with infinitely many clauses, with plain terms, and
+  with any weights in $[0, \infty]$;
+\item $N_\foc(u) = N_\foc(v)$.
+\end{enumerate}
+The foci $\Fone$ and $\Fe$ give the same equivalence on finite flat points.
+Their verdicts on single tests differ: against every finite flat point $u$
+with $u(\emptyconf) = 0$, the test $[\sy c]$ passes $\Fone$ and fails
+$\Fe$.
+\end{theorem}
+% status: partly Lean: finite_focus_all_iff, goi_focus_iff and
+% unit_focus_all_iff (F_fin, F_GoI and F_1, for the coefficient of [ ]
+% against every clause context and on every set of symbols, with an
+% explicit supply of new symbols), at main 603d9447; by hand: the transport
+% to the tests of [III], the foci F_[ ] and F_set, and the proof in the
+% paper
+
+\begin{proof}
+\emph{(1) and (2).} If $\cl_\foc\eqto{u} = \cl_\foc\eqto{v}$, then
+$\pol_\foc\eqto{u} = \pol_\foc\eqto{v}$ by \PaperIII, Lemma ``Polars''(2);
+conversely, closures are polars of polars. And $\pol_\foc\eqto{u}$ is
+satisfied exactly by the tests that $u$ passes.
+
+\emph{(3) implies (2).} The datum $N(u)$ determines $\gw{u}$, so $\gr(u)$,
+by Theorem~\ref{thm:normal-form}(1). By Lemma~\ref{focus:masking}, $N(u)$
+determines $(y \circ u_{\fl})(\emptyconf)$ for every test $y$, in
+particular for $y = x$ and $y = \er\, x$. By
+Lemma~\ref{focus:marked-support}, $\gr(u)$ determines whether $(y \circ
+u_{\fl})(\emptyconf) > 0$, and whether $x \circ u_{\fl}$ has a clause
+other than $\emptyconf$. Now read the verdicts above, regime by regime. If
+$u(\emptyconf) = \infty$, every test fails at $\Ffin$ and at $\FGoI$; if
+$u(\emptyconf) > 1$, every test fails at $\Fone$ and at $\Fe$; so in the
+one-class regimes $u$ and $v$ both fail every test. In the regimes whose
+datum contains $N(u)$, the verdict depends on $u(\emptyconf)$ only through
+what the regime and the datum record: its finiteness at $\Ffin$; its
+finiteness and whether it is $0$ at $\FGoI$; its value at $\Fone$ and
+$\Fe$. At $\Fone$ and $\Fe$ with $u(\emptyconf) = 1$, the verdict asks that
+a coefficient be $0$, and at $\Fe$ also that no other clause appear; at
+$\Fset$, that $u(\emptyconf)$ or a coefficient be positive, and that no
+other clause appear. These depend only on $\gr(u)$ and on whether
+$u(\emptyconf) = 0$.
+
+\emph{(2) implies (3).} The separating tests are scalars $d\,
+\emptyconf$, reverse probes and marked tests. For $d \in [0, \infty)$, the
+test $d\, \emptyconf$ gives $(u(\emptyconf) + d)\, \emptyconf$, also for
+$d = 0$, the empty test $\zs$. With
+Proposition~\ref{focus:reverse-probe} and the rule (X3) again,
+\begin{leftdisplay}
+\bigl(r\, [\sy a^+(t), \sy b^-(t')] + d\, \emptyconf\bigr) \circ u &=
+  \Bigl(u(\emptyconf) + d + \sum_{n \ge 1} \frac{(r\, \gw{u}(t,
+  t'))^n}{n}\Bigr)\, \emptyconf,\\
+\bigl(m_{t, t'} + \emptyconf\bigr) \circ u &= \bigl(u(\emptyconf) +
+  1\bigr)\, \emptyconf + \sum_{n \ge 1} \frac{\gw{u}(t, t')^n}{n}\,
+  [\sy c^n].
+\end{leftdisplay}
+Suppose that $u$ and $v$ pass the same tests at $\foc$.
+
+$\Ffin$: the test $\zs$ passes exactly when $u(\emptyconf) < \infty$. If
+$u(\emptyconf)$ and $v(\emptyconf)$ are finite, the probe with $d = 0$
+passes exactly when $r\, \gw{u}(t, t') < 1$. As $r$ ranges over $(0,
+\infty)$, this determines $\gw{u}(t, t')$; so $\gw{u} = \gw{v}$, and $N(u)
+= N(v)$ by Theorem~\ref{thm:normal-form}(2).
+
+$\FGoI$: the test $\emptyconf$ passes exactly when $u(\emptyconf) <
+\infty$, and then $\zs$ passes exactly when $u(\emptyconf) > 0$. If both
+are finite, the probe with $d = 1$ passes exactly when $r\, \gw{u}(t, t')
+< 1$, and $N(u) = N(v)$ follows as before.
+
+$\Fone$: if $u(\emptyconf) \le 1$, the test $(1 - u(\emptyconf))\,
+\emptyconf$ passes against $u$, so against $v$, and $v(\emptyconf) =
+u(\emptyconf)$; likewise with $u$ and $v$ exchanged. So either both
+$u(\emptyconf)$ and $v(\emptyconf)$ exceed $1$, or they are equal. Let
+$u(\emptyconf) = v(\emptyconf) < 1$, and suppose that $\gw{u}(t, t') <
+\gw{v}(t, t')$ for a ground pair. Choose $r$ so small that $-\log(1 - r\,
+\gw{u}(t, t')) \le 1 - u(\emptyconf)$, and let
+\begin{leftdisplay}
+d := 1 - u(\emptyconf) + \log\bigl(1 - r\, \gw{u}(t, t')\bigr) \ge 0.
+\end{leftdisplay}
+The probe with this $d$ has the outcome $\emptyconf$ against $u$, so it
+passes, and it fails against $v$, since $\sum_{n \ge 1} z^n/n$ grows
+strictly with $z$. With $u$ and $v$ exchanged, $\gw{u} = \gw{v}$, and $N(u)
+= N(v)$. The weight $d$ is a real number, in general irrational, which
+\PaperIII\ allows. If $u(\emptyconf) = v(\emptyconf) = 1$, the probe with
+$r = 1$ and $d = 0$ passes exactly when $\gw{u}(t, t') = 0$, so $\gr(u) =
+\gr(v)$.
+
+$\Fe$: the tests used for $\Fone$ have no plain term. Against a finite
+flat point, such a test has a scalar multiple of $\emptyconf$ as its
+outcome, as every literal is linked and no item is left; so it passes $\Fe$
+exactly when it passes $\Fone$, and the argument for $\Fone$ applies.
+
+$\Fset$: the test $\zs$ passes exactly when $u(\emptyconf) > 0$, and the
+test $m_{t, t'} + \emptyconf$ exactly when $\gw{u}(t, t') = 0$; so $\gr(u)
+= \gr(v)$.
+
+\emph{The two foci.} The table gives $\Fone$ and $\Fe$ the same normal
+form, so the same equivalence. Against $u$ with $u(\emptyconf) = 0$, the
+outcome of $[\sy c]$ is $[\sy c]$, of augmentation $1$, but not equal to
+$\emptyconf$.
+\end{proof}
+
+For the points of the opening, $N(u) \ne N(v)$, since $v$ has a flow of
+finite weight that $u$ lacks, while $\gr(u) = \gr(v)$ and $u(\emptyconf) =
+v(\emptyconf) = 0$. So $u$ and $v$ are separated at $\Ffin$, $\FGoI$,
+$\Fone$ and $\Fe$, whose data in the regime $u(\emptyconf) = 0$ contain the
+normal form, and not at $\Fset$. The points $\infty\, u$ and $\infty\, u +
+[\sy a^-(\sy c), \sy b^+(\sy c)]$ have the same normal form, since the
+second flow is masked, and the same ground relation, so no focus separates
+them.
+
+The theorem places each focus. The focus $\Fset$ sees exactly the ground
+support: a finite flat point is seen as the set of the ground instances of
+its clauses, and nothing more. The foci $\Ffin$ and $\FGoI$, and $\Fone$
+and $\Fe$ below one, see the normal form, weights included. At $\Fone$ and
+$\Fe$ exactly at one, the empty test already has the outcome $\emptyconf$,
+every further contribution must vanish, and only the ground relation
+matters.
+
+% ---------------------------------------------------------------------------
+\subsection{Rank at a focus}\label{focus:rank}
+% ---------------------------------------------------------------------------
+
+The rank of a point is a property of one series. What a focus sees is the
+closure $\cl_\foc\eqto{u}$, and many points have it. How few variables does
+a point with that closure need?
+
+\begin{definition}[Rank at a focus]\label{def:rank-focus}
+Let $U$ be a closed predicate on the points of $R$ at a focus $\foc$. Its
+\emph{rank at $\foc$} is
+\begin{leftdisplay}
+\rk_\foc(U) := \min\{\rk v \mid v \text{ a finite flat point with }
+  \cl_\foc\eqto{v} = U\},
+\end{leftdisplay}
+defined only when $U = \cl_\foc\eqto{v}$ for some finite flat point $v$.
+Nothing is claimed about presentations of $U$ by other points.
+\end{definition}
+
+\begin{theorem}[Rank at a focus]\label{thm:rank-focus}
+Let $u$ be a finite flat point, with weights in $[0, \infty]$ and the
+infinite set of symbols of \PaperIII, let $\foc$ be one of the five foci,
+and $U := \cl_\foc\eqto{u}$.
+\begin{enumerate}
+\item In the regimes of Table~\ref{focus:table} whose datum contains $N(u)$,
+  $\rk_\foc(U) = \rk N(u)$, attained by $N(u) + u(\emptyconf)\,
+  \emptyconf$.
+  \proofsitemlabel{focus:rank-1}
+\item In the regimes whose datum contains $\gr(u)$, $\rk_\foc(U)$ is the
+  largest rank of a maximal flow of $u$, or $0$ if $u$ has no flow,
+  attained by the maximal flows of $u$, with their weights, plus
+  $u(\emptyconf)\, \emptyconf$.
+  \proofsitemlabel{focus:rank-2}
+\item In the one-class regimes, $\rk_\foc(U) = 0$, attained by
+  $u(\emptyconf)\, \emptyconf$.
+  \proofsitemlabel{focus:rank-3}
+\item The same holds with $\rk$ replaced, in the rank of a point, in the
+  rank at a focus and in~(1)-(3), by any function from flows to the
+  natural numbers that takes the same value on variants.
+  \proofsitemlabel{focus:rank-4}
+\end{enumerate}
+\end{theorem}
+% status: partly Lean: normalRank_minimal, normalRank_attained,
+% focusRank_minimal, focusRank_attained, supportRank_minimal and
+% supportRank_attained (for every measure invariant under variants, at
+% F_fin, F_GoI and F_1, with an explicit supply of new symbols), at main
+% 603d9447; by hand: the transport to F_[ ] and F_set, and the proof in
+% the paper
+
+\begin{proof}
+Let $v$ be a finite flat point with $\cl_\foc\eqto{v} = U$. By
+Theorem~\ref{thm:transport}, $N_\foc(v) = N_\foc(u)$. In the regimes
+of~(1), $N(v) = N(u)$, and the flows of $N(v)$ are flows of $v$; so the
+flows of $N(u)$ are flows of $v$, and $\rk v \ge \rk N(u)$. In those
+of~(2), $\gr(v) = \gr(u)$, and $v$ has the maximal flows of $u$ among its
+flows by Proposition~\ref{focus:ground}(3). The lower bounds use only the
+values of the rank on these flows, which are fixed up to variants; this
+gives~(4) for them. For the attainment, the proposed point $v$ has
+$v(\emptyconf) = u(\emptyconf)$, so it is in the regime of $u$. In~(1),
+$N(v) = N(N(u)) = N(u)$. In~(2), every flow of $u$ lies below a maximal
+one, so $\gr(v) = \gr(u)$. In~(3) there is nothing more to check. So
+$N_\foc(v) = N_\foc(u)$ in each case, and $\cl_\foc\eqto{v} = U$ by
+Theorem~\ref{thm:transport}; the flows of $v$ are those named, which
+gives~(4) for the attainment.
+\end{proof}
+
+At ranks $1$ and $2$ execution never forces a focus to more than rank $2$.
+Let $\sigma$ be a series with finitely many clauses, each a balanced flow
+of rank at most $2$, and $S$ a finite set of symbols other than $\sy a$
+and $\sy b$, such that every literal of $\sigma$ has a symbol in $S$ or is
+a literal $\sy a^-$ or $\sy b^+$.
+
+\begin{corollary}[Hidden rank two]\label{focus:rank-two}
+The execution $\sigma_S$ is a finite flat point of rank at most $2$. So
+$\rk_\foc\bigl(\cl_\foc\eqto{\sigma_S}\bigr) \le 2$ at each of the five foci.
+\end{corollary}
+% status: partly Lean: finite_capped_support (a finite list of residuals
+% with the same ground instances as all the residuals, at rank at most 2
+% with bounds on size and height), at main 603d9447; by hand: proof in the
+% paper
+
+\begin{proof}
+The accepted interactions of $\sigma$ on $S$ are paths and cycles
+(Proposition~\ref{prop:paths-cycles}). The literals on $S$ are all linked,
+so a path begins with a flow whose negative literal, and ends with a flow
+whose positive literal, is not on $S$; its residual is a flow $[\sy a^-(t),
+\sy b^+(t')]$. A cycle leaves $\emptyconf$. By
+Theorems~\ref{thm:composition-bound}(3) and~\ref{thm:polynomial-residuals},
+the residual flows are balanced, of rank at most $2$, and have at most
+$(1 + 2m)(h + 1)^2 + m$ nodes in each argument, where $m$ and $h$ bound
+the sizes and the heights of the arguments of $\sigma$. Their symbols are
+those of $\sigma$, so up to variants there are finitely many of them, and
+$\sigma_S$ is a finite flat point; some of its weights may be $\infty$. Its
+rank is at most $2$, and so is the rank at each focus of its closure.
+\end{proof}
+
+At rank $3$ the picture changes, and it depends on the focus. The point
+of the next theorem is the composite of Proposition~\ref{comp:split}
+together with one flow of rank $1$ that does not touch the hidden symbols:
+\begin{leftdisplay}
+E_{\mathrm{broad}} := [\sy a^-(\rec{enter}_0(y, \sy{stop})), \sy
+  b^+(\rec{done}_0(y, \sy{stop}))].
+\end{leftdisplay}
+It relates $\rec{enter}_0(t, \sy{stop})$ to $\rec{done}_0(t, \sy{stop})$
+for every ground term $t$, so $E_{\mathrm{fine}}$ is a proper instance of
+it when $D \ge 1$.
+
+\begin{theorem}[The scanner at the five foci]\label{thm:scanner-closures}
+Let $D \ge 1$ and $w, w' \in (0, \infty)$, and let
+\begin{leftdisplay}
+u_D := w\, E_{\mathrm{broad}} + w'\, E_{\mathrm{fine}},
+\end{leftdisplay}
+which is $w\, E_{\mathrm{broad}} + g_D \circ f_D$ when the flows of $f_D$
+and $g_D$ carry weights in $(0, \infty)$ whose product along the path of
+Proposition~\ref{comp:split} is $w'$. With the infinite set of symbols of
+\PaperIII:
+\begin{enumerate}
+\item $\rk_\foc\bigl(\cl_\foc\eqto{u_D}\bigr) = 2^D$ at $\Ffin$, $\FGoI$,
+  $\Fone$ and $\Fe$;
+  \proofsitemlabel{focus:scanner-1}
+\item $\rk_\foc\bigl(\cl_\foc\eqto{u_D}\bigr) = 1$ at $\Fset$;
+  \proofsitemlabel{focus:scanner-2}
+\item $\rk_\foc\bigl(\cl_\foc\eqto{u_D + \emptyconf}\bigr) = 1$ at
+  $\Fone$, $\Fe$ and $\Fset$, and $2^D$ at $\Ffin$ and $\FGoI$;
+  \proofsitemlabel{focus:scanner-3}
+\item $\gr(u_D) = \gr(E_{\mathrm{broad}})$: the ground relation has a
+  presentation of rank $1$, while the weighted foci need rank $2^D$.
+  \proofsitemlabel{focus:scanner-4}
+\end{enumerate}
+\end{theorem}
+% status: partly Lean: scanner_hidden_rank_gap (the ranks at F_fin, F_GoI
+% and F_1, and at F_1 with [ ] added, with occurrences of variables
+% counted), scanner_hidden_presentation_rank_lower_bound (the lower bound
+% against all contexts), split_scanner_weighted_unique and
+% split_scanner_enriched_principal_values (the hidden split scanner is a
+% multiple of E_fine), template_linear and template_holes (E_fine has 2^D
+% distinct variables), at main 603d9447; by hand: proof in the paper,
+% including F_[ ], F_set and the count of distinct variables
+
+\begin{proof}
+The weights are finite, so no flow is masked, $N(u_D) = u_D$, and $\rk
+N(u_D) = 2^D$, the rank of $E_{\mathrm{fine}}$
+(Theorem~\ref{thm:scanner}(2)). The only maximal flow is
+$E_{\mathrm{broad}}$, of rank $1$. Now $u_D(\emptyconf) = 0$, which is
+finite and below one, so Theorem~\ref{thm:rank-focus}(1) gives~(1), and~(2)
+is Theorem~\ref{thm:rank-focus}(2). For $u_D + \emptyconf$, the regime at
+$\Fone$ and $\Fe$ is that of $\gr$, which gives $1$, as at $\Fset$; at
+$\Ffin$ and $\FGoI$ it is that of $N$, which gives $2^D$. Finally every
+ground pair of $E_{\mathrm{fine}}$ is one of $E_{\mathrm{broad}}$.
+\end{proof}
+
+So the rank of what a focus sees depends on the focus. A focus that only
+asks where an outcome is positive, as $\Fset$ does, sees the broad flow and
+needs one variable. A focus that weighs what it sees, as $\Ffin$, $\FGoI$,
+$\Fone$ and $\Fe$ do at $u_D$, sees both flows with their weights, and
+the reverse probes at the ground instances of $E_{\mathrm{fine}}$ force
+every point with the same closure to have $E_{\mathrm{fine}}$ among its
+flows. The exponential rank of Section~\ref{sec:composition} is therefore
+not an artefact of one presentation: at four of the five foci, every
+finite flat point that passes the same tests as $u_D$ has it.
+
+What a reverse probe measures is a sum over cycles, $\sum_{n \ge 1} (r\,
+\gw{u}(t, t'))^n/n$, in which each flow instance is followed at once by an
+instance of the probe. In a programme whose flows link to one another, the
+cycles run through the programme itself, through any number of its flows,
+and whether the sum over them is finite is a question about all the cycles
+of the programme at once. Section~\ref{sec:automaton} takes it up.
