@@ -27,6 +27,7 @@ import Contraction.Matrix.IndexedTrace
 import Contraction.Matrix.ControlTrace
 import Contraction.Translation.CyclicWordTrace
 import Contraction.Translation.CounterCyclicWordTrace
+import Contraction.Translation.CounterCyclicWordGrading
 import Contraction.Matrix.HarmonicTrace
 import Contraction.Translation.Occurrences
 import Contraction.Translation.Interactions
