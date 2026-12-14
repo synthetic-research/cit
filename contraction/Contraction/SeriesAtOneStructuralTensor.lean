@@ -1,0 +1,224 @@
+import Contraction.SeriesAtOneStructuralIso
+import Contraction.SeriesAtOneTensorInterchange
+
+/-!
+# Structural maps of the tensor
+
+Use the actual disjoint port equivalence of tensorObj, rather than
+assuming the chosen embeddings are strictly associative or unital.
+These constructions give the candidate structural isomorphisms.
+Naturality and coherence are separate theorems.
+-/
+
+namespace Contraction
+open TranscendentalSyntax
+
+namespace SeriesAtOne
+
+universe v
+variable {B : Type v}
+
+namespace SignedInterface
+
+/-- The finite port subtype, used in structural bijections. -/
+abbrev Port (X : SignedInterface B) := {b // b ∈ X.ports}
+
+end SignedInterface
+
+namespace TensorPorts
+
+variable [DecidableEq B] (T : TensorPorts B)
+
+/-- The two inclusions into a tensor preserve the corresponding
+sign, regardless of whether the original port names coincide. -/
+theorem tensorPort_sign (X Y : SignedInterface B) (b : X.Port ⊕ Y.Port) :
+    (T.tensorObj X Y).sign (T.tensorPortEquiv X Y b) =
+      Sum.elim X.sign Y.sign b := by
+  cases b with
+  | inl b =>
+    obtain ⟨h, hs⟩ := (T.tensorObj_allows X Y (T.left b.1) (X.sign b)).2
+      (Or.inl ⟨b.1, rfl, b.2, rfl⟩)
+    exact hs
+  | inr b =>
+    obtain ⟨h, hs⟩ := (T.tensorObj_allows X Y (T.right b.1) (Y.sign b)).2
+      (Or.inr ⟨b.1, rfl, b.2, rfl⟩)
+    exact hs
+
+/-- Tensor two structural bijections by conjugating the sum of
+their port maps with the actual tensor port equivalences. -/
+noncomputable def tensorPortIso {X Y Z W : SignedInterface B}
+    (e : PortIso X Y) (f : PortIso Z W) :
+    PortIso (T.tensorObj X Z) (T.tensorObj Y W) where
+  equiv := (T.tensorPortEquiv X Z).symm.trans
+    ((Equiv.sumCongr e.equiv f.equiv).trans (T.tensorPortEquiv Y W))
+  sign_eq := by
+    intro b
+    obtain ⟨c, rfl⟩ := (T.tensorPortEquiv X Z).surjective b
+    change (T.tensorObj Y W).sign
+      (T.tensorPortEquiv Y W (Equiv.sumCongr e.equiv f.equiv
+        ((T.tensorPortEquiv X Z).symm (T.tensorPortEquiv X Z c)))) =
+      (T.tensorObj X Z).sign (T.tensorPortEquiv X Z c)
+    rw [Equiv.symm_apply_apply, T.tensorPort_sign, T.tensorPort_sign]
+    cases c with
+    | inl c => exact e.sign_eq c
+    | inr c => exact f.sign_eq c
+
+/-- A structural map acts independently on the left and right
+inclusions. These are the basic equations for coherence. -/
+theorem tensorPortIso_inl {X Y Z W : SignedInterface B}
+    (e : PortIso X Y) (f : PortIso Z W) (b : X.Port) :
+    (T.tensorPortIso e f).equiv (T.tensorPortEquiv X Z (.inl b)) =
+      T.tensorPortEquiv Y W (.inl (e.equiv b)) := by
+  change T.tensorPortEquiv Y W (Equiv.sumCongr e.equiv f.equiv
+    ((T.tensorPortEquiv X Z).symm (T.tensorPortEquiv X Z (.inl b)))) = _
+  rw [Equiv.symm_apply_apply]
+  rfl
+
+theorem tensorPortIso_inr {X Y Z W : SignedInterface B}
+    (e : PortIso X Y) (f : PortIso Z W) (b : Z.Port) :
+    (T.tensorPortIso e f).equiv (T.tensorPortEquiv X Z (.inr b)) =
+      T.tensorPortEquiv Y W (.inr (f.equiv b)) := by
+  change T.tensorPortEquiv Y W (Equiv.sumCongr e.equiv f.equiv
+    ((T.tensorPortEquiv X Z).symm (T.tensorPortEquiv X Z (.inr b)))) = _
+  rw [Equiv.symm_apply_apply]
+  rfl
+
+/-- Flatten the left-associated and right-associated port sets. -/
+noncomputable def leftTriple (X Y Z : SignedInterface B) :
+    (X.Port ⊕ Y.Port) ⊕ Z.Port ≃ (T.tensorObj (T.tensorObj X Y) Z).Port :=
+  (Equiv.sumCongr (T.tensorPortEquiv X Y) (Equiv.refl _)).trans
+    (T.tensorPortEquiv (T.tensorObj X Y) Z)
+
+noncomputable def rightTriple (X Y Z : SignedInterface B) :
+    X.Port ⊕ (Y.Port ⊕ Z.Port) ≃ (T.tensorObj X (T.tensorObj Y Z)).Port :=
+  (Equiv.sumCongr (Equiv.refl _) (T.tensorPortEquiv Y Z)).trans
+    (T.tensorPortEquiv X (T.tensorObj Y Z))
+
+theorem leftTriple_sign (X Y Z : SignedInterface B)
+    (b : (X.Port ⊕ Y.Port) ⊕ Z.Port) :
+    (T.tensorObj (T.tensorObj X Y) Z).sign (T.leftTriple X Y Z b) =
+      Sum.elim (Sum.elim X.sign Y.sign) Z.sign b := by
+  cases b with
+  | inl b =>
+    change (T.tensorObj (T.tensorObj X Y) Z).sign
+      (T.tensorPortEquiv (T.tensorObj X Y) Z (.inl (T.tensorPortEquiv X Y b))) = _
+    rw [T.tensorPort_sign]
+    exact T.tensorPort_sign X Y b
+  | inr b =>
+    exact T.tensorPort_sign (T.tensorObj X Y) Z (.inr b)
+
+theorem rightTriple_sign (X Y Z : SignedInterface B)
+    (b : X.Port ⊕ (Y.Port ⊕ Z.Port)) :
+    (T.tensorObj X (T.tensorObj Y Z)).sign (T.rightTriple X Y Z b) =
+      Sum.elim X.sign (Sum.elim Y.sign Z.sign) b := by
+  cases b with
+  | inl b => exact T.tensorPort_sign X (T.tensorObj Y Z) (.inl b)
+  | inr b =>
+    change (T.tensorObj X (T.tensorObj Y Z)).sign
+      (T.tensorPortEquiv X (T.tensorObj Y Z) (.inr (T.tensorPortEquiv Y Z b))) = _
+    rw [T.tensorPort_sign]
+    exact T.tensorPort_sign Y Z b
+
+/-- The associator is induced by the ordinary reassociation of a
+three-way disjoint sum. No strict equality of encoded objects is
+required. -/
+noncomputable def associatorPorts (X Y Z : SignedInterface B) :
+    PortIso (T.tensorObj (T.tensorObj X Y) Z) (T.tensorObj X (T.tensorObj Y Z)) where
+  equiv := (T.leftTriple X Y Z).symm.trans
+    ((Equiv.sumAssoc X.Port Y.Port Z.Port).trans (T.rightTriple X Y Z))
+  sign_eq := by
+    intro b
+    obtain ⟨c, rfl⟩ := (T.leftTriple X Y Z).surjective b
+    change (T.tensorObj X (T.tensorObj Y Z)).sign
+      (T.rightTriple X Y Z (Equiv.sumAssoc X.Port Y.Port Z.Port
+        ((T.leftTriple X Y Z).symm (T.leftTriple X Y Z c)))) = _
+    rw [Equiv.symm_apply_apply, T.rightTriple_sign, T.leftTriple_sign]
+    rcases c with (a | b) | c <;> rfl
+
+/-- Swapping the two sum components supplies the symmetry. -/
+noncomputable def symmetryPorts (X Y : SignedInterface B) :
+    PortIso (T.tensorObj X Y) (T.tensorObj Y X) where
+  equiv := (T.tensorPortEquiv X Y).symm.trans
+    ((Equiv.sumComm X.Port Y.Port).trans (T.tensorPortEquiv Y X))
+  sign_eq := by
+    intro b
+    obtain ⟨c, rfl⟩ := (T.tensorPortEquiv X Y).surjective b
+    change (T.tensorObj Y X).sign (T.tensorPortEquiv Y X
+      (Equiv.sumComm X.Port Y.Port
+        ((T.tensorPortEquiv X Y).symm (T.tensorPortEquiv X Y c)))) = _
+    rw [Equiv.symm_apply_apply, T.tensorPort_sign, T.tensorPort_sign]
+    cases c <;> rfl
+
+private def emptyPortElim (b : (SignedInterface.empty : SignedInterface B).Port) : False :=
+  Finset.notMem_empty _ b.2
+
+private def leftEmptyEquiv (X : SignedInterface B) :
+    (SignedInterface.empty : SignedInterface B).Port ⊕ X.Port ≃ X.Port where
+  toFun := Sum.elim (fun b => (emptyPortElim b).elim) id
+  invFun := Sum.inr
+  left_inv := by
+    intro b
+    cases b with
+    | inl b => exact (emptyPortElim b).elim
+    | inr b => rfl
+  right_inv _ := rfl
+
+private def rightEmptyEquiv (X : SignedInterface B) :
+    X.Port ⊕ (SignedInterface.empty : SignedInterface B).Port ≃ X.Port where
+  toFun := Sum.elim id (fun b => (emptyPortElim b).elim)
+  invFun := Sum.inl
+  left_inv := by
+    intro b
+    cases b with
+    | inl b => rfl
+    | inr b => exact (emptyPortElim b).elim
+  right_inv _ := rfl
+
+/-- Empty signed interface is the tensor unit. -/
+noncomputable def leftUnitorPorts (X : SignedInterface B) :
+    PortIso (T.tensorObj SignedInterface.empty X) X where
+  equiv := (T.tensorPortEquiv SignedInterface.empty X).symm.trans (leftEmptyEquiv X)
+  sign_eq := by
+    intro b
+    obtain ⟨c, rfl⟩ := (T.tensorPortEquiv SignedInterface.empty X).surjective b
+    change X.sign (leftEmptyEquiv X ((T.tensorPortEquiv SignedInterface.empty X).symm
+      (T.tensorPortEquiv SignedInterface.empty X c))) = _
+    rw [Equiv.symm_apply_apply, T.tensorPort_sign]
+    cases c with
+    | inl c => exact (emptyPortElim c).elim
+    | inr c => rfl
+
+noncomputable def rightUnitorPorts (X : SignedInterface B) :
+    PortIso (T.tensorObj X SignedInterface.empty) X where
+  equiv := (T.tensorPortEquiv X SignedInterface.empty).symm.trans (rightEmptyEquiv X)
+  sign_eq := by
+    intro b
+    obtain ⟨c, rfl⟩ := (T.tensorPortEquiv X SignedInterface.empty).surjective b
+    change X.sign (rightEmptyEquiv X ((T.tensorPortEquiv X SignedInterface.empty).symm
+      (T.tensorPortEquiv X SignedInterface.empty c))) = _
+    rw [Equiv.symm_apply_apply, T.tensorPort_sign]
+    cases c with
+    | inl c => rfl
+    | inr c => exact (emptyPortElim c).elim
+
+open CategoryTheory
+
+noncomputable def associatorIso (X Y Z : Prog B) :
+    (T.tensorObj (T.tensorObj X Y) Z : Prog B) ≅ T.tensorObj X (T.tensorObj Y Z) :=
+  (T.associatorPorts X Y Z).toIso
+
+noncomputable def symmetryIso (X Y : Prog B) :
+    (T.tensorObj X Y : Prog B) ≅ T.tensorObj Y X :=
+  (T.symmetryPorts X Y).toIso
+
+noncomputable def leftUnitorIso (X : Prog B) :
+    (T.tensorObj SignedInterface.empty X : Prog B) ≅ X :=
+  (T.leftUnitorPorts X).toIso
+
+noncomputable def rightUnitorIso (X : Prog B) :
+    (T.tensorObj X SignedInterface.empty : Prog B) ≅ X :=
+  (T.rightUnitorPorts X).toIso
+
+end TensorPorts
+end SeriesAtOne
+end Contraction
