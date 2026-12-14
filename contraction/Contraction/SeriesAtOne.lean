@@ -609,6 +609,85 @@ theorem assignmentClass_eq_iff (f : ι → κ) (Q : κ → Clause Symbol)
       (linksAtInstances_of_admissible hx.admissible)
       (linksAtInstances_of_admissible hy.admissible)⟩
 
+
+/-- Isomorphisms of realizations correspond to automorphisms of their
+common skeleton transporting one assignment to the other. -/
+def realizeIsoEquiv (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (x y : Assignments f γ) :
+    InstanceIso (realize f γ x) (realize f γ y) ≃
+      {e : InstanceIso γ γ // ∀ n, (y (e.toEquiv n)).1 = (x n).1} where
+  toFun e := ⟨skeletonIso f γ x y e, skeletonIso_preserves f γ x y e⟩
+  invFun e := realizeIso f γ x y e.1 e.2
+  left_inv e := by
+    apply InstanceIso.ext
+    apply Equiv.ext
+    intro n
+    simp [realizeIso, skeletonIso]
+  right_inv e := by
+    apply Subtype.ext
+    apply InstanceIso.ext
+    apply Equiv.ext
+    intro n
+    simp [realizeIso, skeletonIso]
+
+/-- For the prescribed skeleton, its assignment stabilizer counts
+the actual automorphisms of the realization. -/
+theorem realize_autCard (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (x : Assignments f γ) :
+    InstanceIso.autCard (realize f γ x) =
+      Nat.card {e : InstanceIso γ γ // ∀ n, (x (e.toEquiv n)).1 = (x n).1} :=
+  Nat.card_congr (realizeIsoEquiv f γ x x)
+
+/-- The weight of a realization is the product of the weights at
+the vertices of its prescribed skeleton. -/
+theorem realize_weight (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (w : ι → ℝ≥0∞) (x : Assignments f γ) :
+    interactionWeight w (realize f γ x) = ∏ n, w (x n).1 := by
+  unfold interactionWeight realize
+  rw [List.map_ofFn]
+  change (List.ofFn (fun n => w (x n).1)).prod = _
+  exact List.prod_ofFn _
+
+/-- Transport an assignment by an automorphism of the skeleton.
+The inverse permutation makes this a left action. -/
+def transportAssignment (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (e : InstanceIso γ γ) (x : Assignments f γ) : Assignments f γ :=
+  fun n => ⟨(x (e.toEquiv.symm n)).1, by
+    have h := e.index_eq (e.toEquiv.symm n)
+    have he : γ.instances[n] = γ.instances[e.toEquiv.symm n] := by
+      simpa only [Equiv.apply_symm_apply] using h
+    exact (x (e.toEquiv.symm n)).2.trans he.symm⟩
+
+theorem transportAssignment_apply (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (e : InstanceIso γ γ) (x : Assignments f γ) (n : Fin γ.instances.length) :
+    (transportAssignment f γ e x (e.toEquiv n)).1 = (x n).1 := by
+  simp only [transportAssignment, Equiv.symm_apply_apply]
+
+theorem transportAssignment_eq_iff (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (e : InstanceIso γ γ) (x y : Assignments f γ) :
+    transportAssignment f γ e x = y ↔
+      ∀ n, (y (e.toEquiv n)).1 = (x n).1 := by
+  constructor
+  · intro h n
+    rw [← h, transportAssignment_apply]
+  · intro h
+    funext n
+    apply Subtype.ext
+    have he := h (e.toEquiv.symm n)
+    simpa only [transportAssignment, Equiv.apply_symm_apply] using he.symm
+
+/-- Every assignment over the same execution class is the transport
+of a chosen assignment by a skeleton automorphism. -/
+theorem assignmentClass_eq_iff_transport (f : ι → κ)
+    (Q : κ → Clause Symbol) (A : Symbol → Prop)
+    (γ : TranscendentalSyntax.Interaction κ) (hγ : γ.Accepted Q A .closed)
+    (x y : Assignments f γ) :
+    assignmentClass f Q A γ hγ x = assignmentClass f Q A γ hγ y ↔
+      ∃ e : InstanceIso γ γ, transportAssignment f γ e x = y := by
+  rw [assignmentClass_eq_iff]
+  exact ⟨fun ⟨e, h⟩ => ⟨e, (transportAssignment_eq_iff f γ e x y).2 h⟩,
+    fun ⟨e, h⟩ => ⟨e, (transportAssignment_eq_iff f γ e x y).1 h⟩⟩
+
 end SourceRefinement
 
 end SeriesAtOne
