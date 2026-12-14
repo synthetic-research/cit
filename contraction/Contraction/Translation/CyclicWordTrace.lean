@@ -270,7 +270,7 @@ theorem valueAtOne_hide_finite_iff_spectralRadius [Fintype ι]
     (hf : ∀ a, f a ∈ alphabet) (b : ι → Nat → Nat)
     (hfit : ∀ i, Fits f (b i) H (R i).1 ∧ Fits f (b i) H (R i).2)
     (hr : ∀ i, ∀ x ∈ (R i).2.vars, x ∈ (R i).1.vars)
-    [Fintype (State (· ∈ alphabet) H)] [DecidableEq (State (· ∈ alphabet) H)] :
+    [Fintype (State (· ∈ alphabet) H)] :
     valueAtOne (seriesAugmentation (hide ℝ A P.programme)) < ⊤ ↔
       spectralRadius ℂ
         ((Trace.adjacency (Step R (· ∈ alphabet) H) P.weight).map Complex.ofRealHom) < 1 := by
