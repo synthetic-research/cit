@@ -15,13 +15,15 @@ instance $v$ to the literal at the position $p'$ of the instance $v'$.
 
 \emph{Trees are rigid.} Let $\alpha$ be an automorphism of a tree
 interaction. It is an automorphism of the graph, which is a finite tree,
-so it fixes a vertex or exchanges the two ends of an edge. It cannot
-exchange the ends $v$ and $v'$ of a link $\{(v, p), (v', p')\}$: it would
-carry the link to $\{(v', p), (v, p')\}$, which is another link between $v$
-and $v'$ if $p \ne p'$, against the tree; and if $p = p'$, then $v$ and
-$v'$ are instances of one index, whose literals at the position $p$ have
-the same sign and cannot be linked. So $\alpha$ fixes an instance, and it
-is the identity, since automorphisms act freely on instances.
+so it fixes a vertex or exchanges the two ends of an edge. Suppose that
+it exchanges the ends $v$ and $v'$ of a link $\{(v, p), (v', p')\}$. As
+automorphisms preserve indices, $v$ and $v'$ are instances of one index,
+and $\alpha$ carries the link to $\{(v', p), (v, p')\}$. If $p \ne p'$,
+this is another link between $v$ and $v'$, against the tree; if $p = p'$,
+both literals of the link are copies of the literal at the position $p$ of
+one clause, with one sign, and cannot be linked. So $\alpha$ fixes an
+instance, and it is the identity, since automorphisms act freely on
+instances.
 
 \emph{Covers.} Let $\ell = \{(v_0, p_0), (v'_0, p'_0)\}$ be a link of
 $\Gamma$ that is not a bridge, and let $d \ge 1$. The $d$-fold cover of
@@ -53,6 +55,50 @@ there is one class, it is a rigid tree, so $\mval = 1$; conversely, $\mval
 one. For the third: if $(\mu(P) + \mu(T))_R(1)$ is the roots, with the
 coefficient $1$, then $\mval = 1$, so there is one class, and its residual
 is the roots; the converse is clear. \qed
+
+\subsection{Proof of Lemma~\ref{lem:polars}}\label{app:polars}
+
+(1) Both say that every element of $U$ is orthogonal to every element of
+$X$. (2) The first claim is clear. Then (1) with $X := U^\perp$ gives $U
+\subseteq U^{\perp\perp}$; the same for the set of tests $U^\perp$ gives
+$U^\perp \subseteq U^{\perp\perp\perp}$, and the first claim applied to $U
+\subseteq U^{\perp\perp}$ gives the converse. (3) By~(2) for tests,
+$X^{\perp\perp\perp} = X^\perp$, so a polar is closed; and a closed set
+$U$ is the polar of $U^\perp$. If $K$ is closed and contains $U$, then
+$U^{\perp\perp} \subseteq K^{\perp\perp} = K$ by~(2). (4) The first claim
+holds by definition; so an intersection $\bigcap_i X_i^\perp$ of closed
+sets is the polar $(\bigcup_i X_i)^\perp$. (5) follows from (3), (4) and
+(2): a closed set $U$ has $U = (U^\perp)^\perp$, and a closed set of tests
+$X$ has $X = (X^\perp)^\perp$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:stability}}\label{app:stability}
+
+(2) The condition on $f$ says $f \circ U \subseteq Y^\perp$, and (T$'$)
+says that it is equivalent to $f \circ U^{\perp\perp} \subseteq Y^\perp$,
+the condition for $U^{\perp\perp}$, and to $Y^{\perp\perp} \circ f
+\subseteq U^\perp$, the condition for $Y^{\perp\perp}$. (1) For $u \in U$,
+the morphism $u \otimes \mathrm{id}_S \colon S \to R \otimes S$ sends a
+point $v$ of $S$ to $u + v$, by independent parts and the identity law. So
+a test $h$ of $R \otimes S$ lies in $(U + V)^\perp$ exactly when $(u
+\otimes \mathrm{id}_S) \circ V \subseteq \{h\}^\perp$ for every $u \in U$.
+By~(2), this holds exactly when $(u \otimes \mathrm{id}_S) \circ
+V^{\perp\perp} \subseteq \{h\}^\perp$ for every $u \in U$, that is, when
+$h \in (U + V^{\perp\perp})^\perp$. The other equality is symmetric. \qed
+
+\subsection{Proof of Lemma~\ref{lem:empty-closed}}\label{app:empty-closed}
+
+The empty set is closed when $\emptyset^{\perp\perp} = \emptyset$, that is,
+when no point is orthogonal to every test. A scalar $s$ lies on every
+interface, so it is a test of every $R$. A point $u$ of $R$ has one sign
+on each symbol, so no two of its literals can be linked; an accepted
+interaction of $u + s$ on $R$ is then a single clause, of $s$ or of $u$
+without literals, and $s \circ u$ is $s$ plus the clauses of $u$ without
+literals. Take $s := [\nil]$ at $\Fe$ and $\Fset$, so that $s \circ u$ has
+the clause $[\nil]$; $s := 2 \emptyconf$ at $\Fone$, so that its
+augmentation is at least $2$; and $s := \infty \cdot \emptyconf$ at $\Ffin$
+and $\FGoI$, so that its coefficient of $\emptyconf$ is $\infty$. In each
+case $s \circ u \notin \Ff$. The same scalars, read as points, give the
+claim for tests. \qed
 
 \subsection{Proof of Proposition~\ref{prop:closed-scalars}}\label{app:closed-scalars}
 
@@ -88,6 +134,24 @@ $\emptyconf + x$ cannot both be $\emptyconf$; at $\Fone$, that of $\{0\}
 \cup \Fone$ is empty, since $\aug(x)$ cannot be both $1$ and $0$. So the
 closure of the union is $\Sc$, and the union is not closed. (2) A union of
 members of a chain of closed sets is the largest of them, or empty. \qed
+
+\subsection{Proof of Proposition~\ref{prop:closing}}\label{app:closing}
+
+(1) Since $U \subseteq X^\perp$ and $X^\perp$ is closed, $U^{\perp\perp}
+\subseteq X^\perp$ (Lemma~\ref{lem:polars}(3)), so $\clp A$ is a slack
+type. If $f \circ U \subseteq V$, then $f \circ U^{\perp\perp} \subseteq
+V^{\perp\perp}$ by Corollary~\ref{cor:closure-maps}, as $V^{\perp\perp}$ is
+closed; so $\clp$ is a functor. For $B$ with closed points, $f \circ U
+\subseteq V$ exactly when $f \circ U^{\perp\perp} \subseteq V$, by the same
+corollary and $U \subseteq U^{\perp\perp}$, and the test conditions are the
+same; this bijection is the identity on series, hence natural. The unit is
+a map since $U \subseteq U^{\perp\perp}$, and its inverse, the identity, is
+a map exactly when $U^{\perp\perp} \subseteq U$. (2) is dual, with
+Corollary~\ref{cor:closure-maps}(2). (3) The first claim is clear. The
+identity is a map $A \to \clb A$ exactly when $X^{\perp\perp} \subseteq X$,
+and a map $\clb A \to A$ exactly when $U^{\perp\perp} \subseteq U$; the
+other conditions hold as $U \subseteq U^{\perp\perp}$ and $X \subseteq
+X^{\perp\perp}$. The restrictions have the same proofs. \qed
 
 \subsection{Proof of Theorem~\ref{thm:no-closing}}\label{app:no-closing}
 
@@ -299,12 +363,38 @@ independent parts, and it lies in $\Ff$, since $x \circ f \in \Ff$ and $c
 \perp x \circ f$; so $f + c \in U^{\perp\perp} = U$. Finally, for $U = U'$
 and $V = V'$ the formulas are those of Theorem~\ref{thm:types}. \qed
 
+\subsection{Proof of Proposition~\ref{prop:ends-connectives}}\label{app:ends-connectives}
+
+We use Proposition~\ref{prop:interval-connectives}. (1) Both sides of the
+first equation are $\ival{(U + V)^{\perp\perp}}{(U + V)^{\perp\perp}}$. The
+par of the lower ends has the points $(U^\perp + V^\perp)^\perp$, which lie
+in $(U'^\perp + V^\perp)^\perp \cap (U^\perp + V'^\perp)^\perp$, since
+$U'^\perp \subseteq U^\perp$ and $V'^\perp \subseteq V^\perp$; between
+types the point condition suffices. (2) Both sides of the first equation
+are $\ival{(U'^\perp + V'^\perp)^\perp}{(U'^\perp + V'^\perp)^\perp}$, and
+$((U + V') \cup (U' + V))^{\perp\perp} \subseteq (U' + V')^{\perp\perp}$.
+The units are types, which $\lowf$ and $\upf$ fix. \qed
+
+\subsection{Proof of Proposition~\ref{prop:slack-on-types}}\label{app:slack-on-types}
+
+(1) By Proposition~\ref{prop:closing-connectives}(1), with $Y^\perp = V$
+and $X^\perp = U$, the tests are $(U + V)^\perp$. (2) At $\Fe$, $\{\frac35
+\emptyconf\}^\perp = \{\frac25 \emptyconf\}$, and $\frac65 \emptyconf$
+meets no scalar in $\emptyconf$, so the tests of $A \stp A$ are empty,
+whose polar is $\Sc$. At $\Fone$, $L_{3/5}^\perp = L_{2/5}$; every scalar
+$s$ of augmentation $\frac65$ is $\frac12 s + \frac12 s$, so $L_{3/5} +
+L_{3/5} = L_{6/5}$, and no scalar meets it in $\Fone$. (3) Its points
+$\{0\}$ are not $\Ff^\perp$, which is $\Ffin$, $\Gg$ or $\Mm$
+(Proposition~\ref{prop:units}). \qed
+
 \subsection{Proof of Proposition~\ref{prop:units}}\label{app:units}
 
 Weights are nonnegative, so $\aug(s + s') = \aug(s) + \aug(s')$, and
 $\aug(s) = 0$ only for $s = 0$. On $I$, $x \circ u = u + x$. As $0 \in
 \Ffin$, a scalar $u$ with $u + \Ffin \subseteq \Ffin$ has $\aug(u) <
-\infty$, and conversely; so $\Ffin^\perp = \Ffin$. A scalar $u$ with $u +
+\infty$, and conversely; so $\Ffin^\perp = \Ffin$, and $\unitp = \unitm$,
+whose identity is the map $\unitm \to \unitp$ that the mix rule asks
+for. A scalar $u$ with $u +
 \Fone \subseteq \Fone$ has $\aug(u) = 0$, so $\Fone^\perp = \{0\}$; and a
 map $\unitm \to \unitp$ would be a scalar $f$ with $f + s = 0$ for $s \in
 \Fone$, while $\aug(f + s) \ge 1$. Adding a scalar of $\Gg$ to one of

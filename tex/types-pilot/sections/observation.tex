@@ -182,9 +182,10 @@ The first two tests thus ask whether one number is finite, or equal to
 $1$. The third asks for the residual too: it is a condition on the
 execution $(\mu(P) + \mu(T))_R$, not only on its augmentation. With
 weights smaller than $1$, the covers of an interaction with one cycle can
-have a finite total weight. Section~6 computes the values of $\mval$, and
-shows that the first two tests are decidable under a condition on
-unification, and undecidable without it.
+have a finite total weight. For rational weights, Section~7 computes the
+values of $\mval$, and shows that the first two tests are decidable under
+a condition on unification, which ground programmes meet, and undecidable
+without it.
 
 Since the measurement is an augmentation of execution, it inherits the
 rules of execution. Staging gives the tests against a staged series, with
@@ -422,20 +423,9 @@ Let $U$ and $U'$ be sets of points of $R$, and $X$ a set of tests of $R$.
 \end{lemma}
 % status: by hand, proof in the paper
 
-\begin{proof}
-(1) Both say that every element of $U$ is orthogonal to every element of
-$X$. (2) The first claim is clear. Then (1) with $X := U^\perp$ gives $U
-\subseteq U^{\perp\perp}$; the same for the set of tests $U^\perp$ gives
-$U^\perp \subseteq U^{\perp\perp\perp}$, and the first claim applied to $U
-\subseteq U^{\perp\perp}$ gives the converse. (3) By~(2) for tests,
-$X^{\perp\perp\perp} = X^\perp$, so a polar is closed; and a closed set
-$U$ is the polar of $U^\perp$. If $K$ is closed and contains $U$, then
-$U^{\perp\perp} \subseteq K^{\perp\perp} = K$ by~(2). (4) The first claim
-holds by definition; so an intersection $\bigcap_i X_i^\perp$ of closed
-sets is the polar $(\bigcup_i X_i)^\perp$. (5) follows from (3), (4) and
-(2): a closed set $U$ has $U = (U^\perp)^\perp$, and a closed set of tests
-$X$ has $X = (X^\perp)^\perp$.
-\end{proof}
+The proof (Appendix~\ref{app:polars}) is the usual one for a Galois
+connection: (1) holds because both sides say that every element of $U$ is
+orthogonal to every element of $X$, and the rest follows from~(1).
 
 Polars move along morphisms by one rule.
 
@@ -493,19 +483,9 @@ Let $U$ be a set of points of $R$.
 \end{corollary}
 % status: by hand, proof in the paper
 
-\begin{proof}
-(2) The condition on $f$ says $f \circ U \subseteq Y^\perp$, and (T$'$)
-says that it is equivalent to $f \circ U^{\perp\perp} \subseteq Y^\perp$,
-the condition for $U^{\perp\perp}$, and to $Y^{\perp\perp} \circ f
-\subseteq U^\perp$, the condition for $Y^{\perp\perp}$. (1) For $u \in U$,
-the morphism $u \otimes \mathrm{id}_S \colon S \to R \otimes S$ sends a
-point $v$ of $S$ to $u + v$, by independent parts and the identity law. So
-a test $h$ of $R \otimes S$ lies in $(U + V)^\perp$ exactly when $(u
-\otimes \mathrm{id}_S) \circ V \subseteq \{h\}^\perp$ for every $u \in U$.
-By~(2), this holds exactly when $(u \otimes \mathrm{id}_S) \circ
-V^{\perp\perp} \subseteq \{h\}^\perp$ for every $u \in U$, that is, when
-$h \in (U + V^{\perp\perp})^\perp$. The other equality is symmetric.
-\end{proof}
+In the proof (Appendix~\ref{app:stability}), (2) is (T$'$), and (1)
+applies (2) to the morphisms $u \otimes \mathrm{id}_S \colon S \to R \otimes
+S$, which send a point $v$ to $u + v$.
 
 \begin{corollary}[Closure and maps]\label{cor:closure-maps}
 Let $f \colon R \to S$ be a morphism.
@@ -532,20 +512,12 @@ tests, of every interface.
 \end{lemma}
 % status: by hand, proof in the paper
 
-\begin{proof}
-The empty set is closed when $\emptyset^{\perp\perp} = \emptyset$, that is,
-when no point is orthogonal to every test. A scalar $s$ lies on every
-interface, so it is a test of every $R$. A point $u$ of $R$ has one sign
-on each symbol, so no two of its literals can be linked; an accepted
-interaction of $u + s$ on $R$ is then a single clause, of $s$ or of $u$
-without literals, and $s \circ u$ is $s$ plus the clauses of $u$ without
-literals. Take $s := [\nil]$ at $\Fe$ and $\Fset$, so that $s \circ u$ has
-the clause $[\nil]$; $s := 2 \emptyconf$ at $\Fone$, so that its
-augmentation is at least $2$; and $s := \infty \cdot \emptyconf$ at $\Ffin$
-and $\FGoI$, so that its coefficient of $\emptyconf$ is $\infty$. In each
-case $s \circ u \notin \Ff$. The same scalars, read as points, give the
-claim for tests.
-\end{proof}
+The proof (Appendix~\ref{app:empty-closed}) tests with scalars. A
+scalar $s$ is a test of every interface, $s \circ u$ is $s$ plus the
+clauses of $u$ without literals, and at each focus some $s$ puts $s \circ
+u$ outside $\Ff$ for every $u$: $[\nil]$ at $\Fe$ and $\Fset$, $2
+\emptyconf$ at $\Fone$, and $\infty \cdot \emptyconf$ at $\Ffin$ and
+$\FGoI$.
 
 On the empty interface, points and tests are scalars, and every closed set
 can be listed.

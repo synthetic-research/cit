@@ -191,23 +191,9 @@ on objects, and let all three act on maps as the identity on series.
 \end{proposition}
 % status: by hand, proof in the paper
 
-\begin{proof}
-(1) Since $U \subseteq X^\perp$ and $X^\perp$ is closed, $U^{\perp\perp}
-\subseteq X^\perp$ (Lemma~\ref{lem:polars}(3)), so $\clp A$ is a slack
-type. If $f \circ U \subseteq V$, then $f \circ U^{\perp\perp} \subseteq
-V^{\perp\perp}$ by Corollary~\ref{cor:closure-maps}, as $V^{\perp\perp}$ is
-closed; so $\clp$ is a functor. For $B$ with closed points, $f \circ U
-\subseteq V$ exactly when $f \circ U^{\perp\perp} \subseteq V$, by the same
-corollary and $U \subseteq U^{\perp\perp}$, and the test conditions are the
-same; this bijection is the identity on series, hence natural. The unit is
-a map since $U \subseteq U^{\perp\perp}$, and its inverse, the identity, is
-a map exactly when $U^{\perp\perp} \subseteq U$. (2) is dual, with
-Corollary~\ref{cor:closure-maps}(2). (3) The first claim is clear. The
-identity is a map $A \to \clb A$ exactly when $X^{\perp\perp} \subseteq X$,
-and a map $\clb A \to A$ exactly when $U^{\perp\perp} \subseteq U$; the
-other conditions hold as $U \subseteq U^{\perp\perp}$ and $X \subseteq
-X^{\perp\perp}$. The restrictions have the same proofs.
-\end{proof}
+The proof (Appendix~\ref{app:closing}) moves closures along maps with
+Corollary~\ref{cor:closure-maps}: a morphism that sends a set of points into
+a closed set sends its closure there too, and dually for tests.
 
 So closing the points and closing the tests are each universal, and the
 identities form a commutative square of maps
@@ -260,9 +246,11 @@ of every interface, as at the five foci (Lemma~\ref{lem:empty-closed}).
 
 The idea of the proof (Appendix~\ref{app:no-closing}) is that a reflection
 $\eta \colon (R, \emptyset, Y) \to (R', U', X')$ is forced to be small.
-It has a map to $(S, \emptyset, \emptyset)$ for every $S$, so $U' =
-\emptyset$; then every morphism $R' \to S$ is a map, and the universal
-property makes $\eta$ an isomorphism $R \cong R'$ of $\Prog$. Pulled back
+Every morphism is a map from $(R, \emptyset, Y)$ to $(S, \emptyset,
+\emptyset)$, so the reflection has maps to $(S, \emptyset, \emptyset)$
+too, and $U' = \emptyset$; then every morphism $R' \to S$ is a map, and
+the universal property makes $\eta$ an isomorphism $R \cong R'$ of
+$\Prog$. Pulled back
 along it, $X'$ becomes a closed subset of $Y$ that contains every closed
 subset of $Y$. Part~(3) then follows from
 Proposition~\ref{prop:closed-scalars}(1): $\{0\}$ and $\Ff$ are closed, and
@@ -276,9 +264,9 @@ have a left or a right adjoint?
 
 On $I$ these foci give no obstruction, since there every union of closed
 sets is closed (Proposition~\ref{prop:closed-scalars}(2)); on larger
-interfaces no proof and no counterexample is known. Even where every set
-of tests has a largest closed subset, it is not known whether closing the
-points and taking that subset of the tests gives a left adjoint.
+interfaces we know neither a proof nor a counterexample. Even where every
+set of tests has a largest closed subset, we do not know whether closing
+the points and taking that subset of the tests gives a left adjoint.
 
 % ---------------------------------------------------------------------------
 \subsection{Intervals}\label{sec:intervals}
@@ -689,17 +677,9 @@ All the comparison maps below are identities of $\Prog$.
 \end{proposition}
 % status: by hand, proof in the paper
 
-\begin{proof}
-We use Proposition~\ref{prop:interval-connectives}. (1) Both sides of the
-first equation are $\ival{(U + V)^{\perp\perp}}{(U + V)^{\perp\perp}}$. The
-par of the lower ends has the points $(U^\perp + V^\perp)^\perp$, which lie
-in $(U'^\perp + V^\perp)^\perp \cap (U^\perp + V'^\perp)^\perp$, since
-$U'^\perp \subseteq U^\perp$ and $V'^\perp \subseteq V^\perp$; between
-types the point condition suffices. (2) Both sides of the first equation
-are $\ival{(U'^\perp + V'^\perp)^\perp}{(U'^\perp + V'^\perp)^\perp}$, and
-$((U + V') \cup (U' + V))^{\perp\perp} \subseteq (U' + V')^{\perp\perp}$.
-The units are types, which $\lowf$ and $\upf$ fix.
-\end{proof}
+The proof (Appendix~\ref{app:ends-connectives}) compares the ends given
+by Proposition~\ref{prop:interval-connectives}; between types, the point
+condition suffices.
 
 \begin{example}[The comparisons need not be invertible]\label{ex:comparisons}
 \leavevmode
@@ -755,17 +735,9 @@ tensor, and, at $\Ffin$, $\FGoI$ and $\Fset$, in the unit.
 \end{proposition}
 % status: by hand, proof in the paper
 
-\begin{proof}
-(1) By Proposition~\ref{prop:closing-connectives}(1), with $Y^\perp = V$
-and $X^\perp = U$, the tests are $(U + V)^\perp$. (2) At $\Fe$, $\{\frac35
-\emptyconf\}^\perp = \{\frac25 \emptyconf\}$, and $\frac65 \emptyconf$
-meets no scalar in $\emptyconf$, so the tests of $A \stp A$ are empty,
-whose polar is $\Sc$. At $\Fone$, $L_{3/5}^\perp = L_{2/5}$; every scalar
-$s$ of augmentation $\frac65$ is $\frac12 s + \frac12 s$, so $L_{3/5} +
-L_{3/5} = L_{6/5}$, and no scalar meets it in $\Fone$. (3) Its points
-$\{0\}$ are not $\Ff^\perp$, which is $\Ffin$, $\Gg$ or $\Mm$
-(Proposition~\ref{prop:units} below).
-\end{proof}
+Part~(1) is Proposition~\ref{prop:closing-connectives}(1) with $Y^\perp =
+V$ and $X^\perp = U$; parts (2) and~(3) compute polars on $I$
+(Appendix~\ref{app:slack-on-types}).
 
 The slack tensor does not even act on intervals: slack types with the same
 intervals can have tensors with different intervals.
@@ -1069,14 +1041,16 @@ then each coefficient of $x \circ u'$ is at most that of $x \circ u$, by
 rule (X1), and $\Ffin$ is closed under lowering coefficients. (3) At
 $\Fset$, changing nonzero weights to nonzero weights, or adding instances
 of clauses, keeps orthogonality, as Section~5 shows. None of the series
-is a sum of wires with the weight $1$.
+is the series of a linking: $\alpha^* \tm \alpha$ has the single linking
+$w$, and in~(1) the series $u + c$ has the clauses of $c$, which are not
+wires.
 \end{proof}
 
-The results of Section~5 complete the picture. We state those that
-compare the constructions; their proofs need the switchings and the tests
-of that section.
+The results of Sections~5 and~6 complete the picture. We state those
+that compare the constructions; their proofs need the switchings and the
+tests of those sections.
 
-\begin{theorem}[Proved in Section~5]\label{thm:section5}
+\begin{theorem}[Proved in Sections~5 and~6]\label{thm:section5}
 \leavevmode
 \begin{enumerate}
 \item At $\Ffin$, $\FGoI$ and $\Fset$, with types, the series of a linking
@@ -1110,6 +1084,10 @@ of that section.
   exactly $w$, and $\alpha^* \tm \beta$ has none. So at $\Fe$ types
   characterise the proofs of $\alpha^* \tm \alpha$, though not those of
   $D^* \tm D$.
+\item At $\Fe$, every family of interpretations by closed sides whose
+  common points of $D^* \tm D$ are exactly the series of its proof nets
+  interprets some atom by a slack type with closed sides that is not a
+  type.
 \end{enumerate}
 \end{corollary}
 % status: by hand, proof in the paper
@@ -1123,8 +1101,18 @@ as $0$ is not the series of a proof net. (3) By
 Theorem~\ref{thm:section5}(4), the closed-sides uniform points of $\alpha^*
 \tm \alpha$ are $w$ alone, and $\alpha^* \tm \beta$ has none, having no
 linking; Proposition~\ref{prop:closed-vs-types}(2) transfers this to
-types. The rest is Theorem~\ref{thm:section5}(2).
+types. The rest is Theorem~\ref{thm:section5}(2). (4) In an interpretation
+by types, $D^* \tm D$ stands for the same object as with closed sides, as
+$\iota$ preserves the connectives
+(Proposition~\ref{prop:interval-connectives}), and every series on its
+interface is a point of it (Theorem~\ref{thm:section5}(2)), including $0$,
+which is not the series of a proof net.
 \end{proof}
+
+So closed sides single out the proofs at $\Fe$ only by interpreting some
+atoms by intervals that are not types, such as that of
+Figure~\ref{fig:interval}; the interpretations of Section~5 have such
+atoms. This says that such atoms are needed, not why they suffice.
 
 Table~\ref{tab:recovers} collects what each construction recovers of the
 proofs at the five foci. Among them, the contrast ``types fail where
@@ -1189,12 +1177,13 @@ Several questions remain open.
 % status: open
 
 What this section has shown is how much each answer to its opening
-question specifies, and what that costs. Types close both sides, and
-closed sides close each side; in both, the uniform points of a formula
+question specifies, and what that costs. Types make each side the polar
+of the other, and closed sides only close each side; in both, the uniform
+points of a formula
 form a closed set, so every operation that keeps orthogonality keeps them,
 and at every focus determined by the augmentation they include series that
 are not proofs. Slack types close nothing, and their tensor does not act
 on intervals. Closed sides are intervals of types: their maps are pairs of
-maps of types, and their connectives mix the ends. Section~5 proves the
-characterisations stated above, with tests built from the switchings of
-formulas.
+maps of types, and their connectives mix the ends. Sections~5 and~6
+prove the characterisations stated above, with tests built from the
+switchings of formulas.
