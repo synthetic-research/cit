@@ -34,8 +34,11 @@ $r(P_{\Sym})$ executes all symbols. Plain programmes are compared through
 their residuals $\Res$ and their counts $\#$
 (Definition~\ref{def:readings}).
 
-Each failure in the table is proved in Lean, except one, marked by hand.
-The library refutes each statement for the selections closed under $\op$, % sources' notation
+Every statement in the table has a failure proved in Lean. Two further
+failures are marked by hand: the last witness of Lemma~5.2, and the
+consumption triple of Theorem~5.21 for $\perp^{\mathrm{roots}}$, which
+rests on a failure of Corollary~5.22 that Lean proves (\emph{Two claims of
+the table by hand}, below). The library refutes each statement for the selections closed under $\op$, % sources' notation
 which the printed statement implies. That a failure also refutes the
 published statement rests on the scope set out in
 Appendix~\ref{app:es2022} and, for a premise marked with a dagger, on our
@@ -276,8 +279,8 @@ no partner. In the triple $\mathcal{B} = ([\sy e^-], K, G)$, the left side
 of Theorem~5.20 executes $K + G$ first: $K$ drops out, so
 $r((K + G)_{\Sym}) = G$. The right side executes $[\sy e^-] + K$ first: the
 only partner of $\sy e^-$ is the $\sy e^+$ of $K$, which is stuck, so
-$r(([\sy e^-] + K)_{\Sym}) = \zs$, and the right side is also the execution of
-the union:
+$r(([\sy e^-] + K)_{\Sym}) = \zs$, and the right side is also the execution
+of the union:
 \begin{leftdisplay}
 &\rowlabel{left side} && r\bigl(([\sy e^-] + r((K + G)_{\Sym}))_{\Sym}\bigr)
   = r(([\sy e^-] + G)_{\Sym}) = [\sy e^-] + G\\
@@ -300,7 +303,7 @@ is stuck. So the two sides of Theorem~5.21 differ:
 &\rowlabel{left side} && J \perp^{\mathrm{fin}} r(K_{\Sym}) \text{ fails:}\\
 & && r\bigl((J + r(K_{\Sym}))_{\Sym}\bigr) = r(J_{\Sym}) \text{ is infinite
   in both readings}\\
-&\rowlabel{right side} && r((J + K)_{\Sym}) \perp^{\mathrm{fin}} 0
+&\rowlabel{right side} && r((J + K)_{\Sym}) \perp^{\mathrm{fin}} \zs
   \text{ holds:} \quad r((J + K)_{\Sym}) = \zs
 \end{leftdisplay}
 The definition reads
@@ -664,12 +667,13 @@ ask when the laws hold, on sets and on counts. We found in its Chapter~4 no
 counterpart of the residual programme, of the staging theorem
 (Theorem~\ref{thm:staging}), or of Lemma~\ref{lem:rigidity},
 Proposition~\ref{prop:rig-finite}, Corollary~\ref{cor:finite} and the
-results on the limits of plain representations (Section~\ref{sec:plain}),
-nor the observations listed as not found in the paragraph \emph{What the sources diagnose}; its Chapter~5
-concerns interaction graphs, like the work of Maestracci and Seiller in
-Section~\ref{sec:related-ig}. Its Section~4.4.1 shows that an execution
-that builds correct diagrams from the ground up is not confluent, because it
-may not terminate, and cites Girard's invisible stars
+results on the limits of plain representations (Section~\ref{sec:limits}),
+nor the observations listed as not found in the paragraph \emph{What the
+sources diagnose}; its Chapter~5 concerns interaction graphs, like the work
+of Maestracci and Seiller in Section~\ref{sec:related-ig}. Its
+Section~4.4.1 shows that an execution that builds correct diagrams from the
+ground up is not confluent, because it may not terminate, and cites
+Girard's invisible stars
 (Section~\ref{sec:explicit-forms}) among the attempts to repair this, of
 which ``none are considered to be completely satisfactory''
 \cite[p.~176]{Maestracci2025}.

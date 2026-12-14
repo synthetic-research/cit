@@ -43,7 +43,7 @@ relates ES2022's terms, diagrams and execution to the library's
 (Appendix~\ref{app:es2022}). Its results map (\texttt{docs/results-map.md})
 names, for each item F1--F50 and C1--C6 below, the modules that prove it.
 The results on the limits of plain representations in
-Section~\ref{sec:plain}, among them sealing (Theorem~\ref{thm:C0}), the
+Section~\ref{sec:limits}, among them sealing (Theorem~\ref{thm:C0}), the
 counts (Theorem~\ref{thm:C1}) and the lower bounds
 (Proposition~\ref{prop:LB}), are not formalised.
 % From README.md, contraction/README.md, the lakefiles and the workflow
@@ -138,8 +138,8 @@ programme. The dictionary follows.
   instance of a clause $\kappa$ of $Y$, that carries the links onto the
   links. \lean{Contraction.SymmetricClass}: the classes of
   $\Int_B(Y + W)$. \lean{Contraction.groupoidWeight}: the groupoid weight
-  $\mu(\Gamma) = w(\Gamma)/|\Aut(\Gamma)|$. \lean{Contraction.hiddenWeight}:
-  the weights $\mu(\delta_\kappa)$ of $Y'$, the programme $Z'$ of
+  $w(\Gamma)/|\Aut(\Gamma)|$. \lean{Contraction.hiddenWeight}: the weights
+  $w(\delta_\kappa)/|\Aut(\delta_\kappa)|$ of $Y'$, the programme $Z'$ of
   Theorem~\ref{thm:weights}(1) for $Z = Y$.
   \lean{Contraction.weightedExecution}: the weights of an execution at a
   labelled configuration $K$, the sum of the groupoid weights of the
@@ -584,7 +584,7 @@ support.
   instances, so a value is complementary to no more literals than the
   literal it comes from. Corollary~\ref{cor:exposed}, the lifts of
   Appendix~\ref{sec:lifts} and the proofs on the limits of plain
-  representations (Section~\ref{sec:plain}) use it.}
+  representations (Section~\ref{sec:limits}) use it.}
   {\lean{Literal.Complementary.of\_subst}; in ES2022's words,
   \lean{ES2022.Dual.of\_subst}}
 \leanitem{F32}{Fact~\ref{fact:maximality}: for a plain programme $P$, a
@@ -1166,12 +1166,12 @@ class that contains it.
 Theorem~\ref{thm:weights}(3), for $A \subseteq B$, so that
 $A \cup B = B$, with weights on the indices, each a nonnegative real
 number or infinity, and no degrees. The first identity of the lemma, for
-$Z = Y + W$ with $J'$ the indices of $Y$, is the first identity of (3); Lean states it over the
-classes contained in a class of $\Int_B(Y + W)$, and over a fibre of $q$,
-with $|\Aut(\Expand(\Gamma))|$ in place of $|\Aut(\Gamma)|$. Its second
-identity is stated over a fibre of $q$: the groupoid weights over $Y' + W$
-of the classes in the fibre add up to the groupoid weight of the direct
-class. When $W$ is also free of $A$, the second display of (3) holds at
+$Z = Y + W$ with $J'$ the indices of $Y$, is the first identity of (3);
+Lean states it over the classes contained in a class of $\Int_B(Y + W)$,
+and over a fibre of $q$, with $|\Aut(\Expand(\Gamma))|$ in place of
+$|\Aut(\Gamma)|$. Its second identity is stated over a fibre of $q$: the
+groupoid weights over $Y' + W$ of the classes in the fibre add up to the
+groupoid weight of the direct class. When $W$ is also free of $A$, the second display of (3) holds at
 every labelled configuration: the weights of $(Y' + W)_B$ and of
 $(X + W)_B$ there agree, summed over the degrees; the obligations, which
 agree by Proposition~\ref{prop:execution-programme}, are not compared. By

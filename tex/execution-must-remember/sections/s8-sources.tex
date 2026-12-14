@@ -253,9 +253,9 @@ them within the scope of Appendix~\ref{app:es2022}, objective
 constellations with selections closed under $\op$, which the printed
 statements cover, for sets of plain residuals up to variants, which
 ES2022's Definition~2.27 forms, or for counts, which its p.~17 and the
-thesis ask for. Each failure is proved in Lean but one, which is checked by
-hand. The logical reading of execution, types defined by tests, is the
-subject of~\compIII.
+thesis ask for. Each statement has a failure proved in Lean; two further
+failures are checked by hand. The logical reading of execution, types
+defined by tests, is the subject of~\compIII.
 
 The premises restrict the variables (ES2022) or the rays (the thesis) that
 the parties share, while every witness of consumption, competition and
@@ -272,10 +272,11 @@ And no premise on what all three parties share can rescue associativity:
 such a premise holds as soon as one party is inert, and the triples
 $\mathcal{A}$, $\mathcal{A}'$ and $\mathcal{B}$ of Table~\ref{tab:audit},
 whose third party is inert or empty, refute associativity by consumption,
-competition and drop-out (Remark~\ref{rem:inert}). The sources diagnose competition and consumption
-between two parties; Appendix~\ref{app:failing} lists what we did not find
-in them. The thesis knows that the trefoil property depends on these statements:
-``This trefoil property is often the consequence of associativity of binary
+competition and drop-out (Remark~\ref{rem:inert}). The sources diagnose
+competition and consumption between two parties;
+Appendix~\ref{app:failing} lists what we did not find in them. The thesis
+knows that the trefoil property depends on these statements: ``This
+trefoil property is often the consequence of associativity of binary
 execution which itself comes from confluence. Both only hold under some
 conditions as explained above'' \cite[\S65.4, p.~304]{Eng2023}. ES2020
 states associativity under a premise on locations
@@ -434,9 +435,10 @@ pieces} with \cond{finds partners} and of \cond{separated}. In CSP,
 failures, which record what a process can still refuse
 \cite[\S3.3, pp.~93--94]{Roscoe1997}, give a congruence for parallel
 composition with synchronisation where the traces on which a process can
-deadlock do not \cite[\S8.1, pp.~184--185]{Roscoe1997}. Linearity excludes competition, as in
-interaction nets \cite[Cor.~5.4]{deFalco2010}, and in Girard's geometry of
-interaction staged execution needs only nilpotency \cite{Girard1995GoI3}.
+deadlock do not \cite[\S8.1, pp.~184--185]{Roscoe1997}. Linearity excludes
+competition, as in interaction nets \cite[Cor.~5.4]{deFalco2010}, and in
+Girard's geometry of interaction staged execution needs only nilpotency
+\cite{Girard1995GoI3}.
 In game semantics with symmetry, congruence relies on thin strategies,
 ``without which congruence fails''
 \cite[p.~24:46]{CastellanClairambault2024}, as counts rely on rigidity here
@@ -460,6 +462,7 @@ decides requirement relative to the programme at hand, so a part cannot
 know what the whole will require, and feeding back plain residuals
 composes only under conditions that the printed premises do not state.
 Completeness removes this obstacle, since it requires every literal on the
-executed symbols whatever the programme, and labels with obligations carry
-the requirement along (Section~\ref{sec:remember}); the losses of partners
-and of symmetries remain, and privacy and groups answer them.
+executed symbols whatever the programme; under structural maximality,
+labels with obligations carry the requirement along
+(Section~\ref{sec:remember}). The losses of partners and of symmetries
+remain under both completions, and privacy and groups answer them.

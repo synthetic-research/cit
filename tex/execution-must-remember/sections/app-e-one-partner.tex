@@ -54,8 +54,8 @@ of $(\operatorname{rk} C)$-sets between objects with the same component,
 with $p(C, \Omega) := N(C)^{\Omega}$, the weight $1$, the degree
 $|\Omega|\, V_C$, and the obligations $\ob(X)$. Hence
 \[
-  \mu(X_H) = \Bigl(\ob(X),\ \sum_C \sum_{n \geq 1}
-  u_{\operatorname{rk} C}(n)\, z^{n V_C}\, N(C)^n\Bigr).
+  \mu(X_H) = \sum_C \sum_{n \geq 1}
+  u_{\operatorname{rk} C}(n)\, z^{n V_C}\, N(C)^n.
 \]
 Moreover $u_0(n)$ is $1$ for $n = 1$ and $0$ otherwise, $u_1(n) = 1/n$, and
 $(n!)^{m-1}/n \leq u_m(n) \leq (n!)^{m-1}$ for $m \geq 1$. Under
@@ -173,7 +173,7 @@ many indices of each degree. Suppose that $F$ contains the symbol of every
 literal label of $Z$ and $Z'$, and that the marker symbols occur in no
 label and no obligation of $Z$ or $Z'$. If
 $(Z + W_{\mathrm{cap}})_{\Sym}$ and $(Z' + W_{\mathrm{cap}})_{\Sym}$ have
-the same weights, then $\mu(Z)$ and $\mu(Z')$ have the same formal sum.
+the same weights, then $\mu(Z) = \mu(Z')$.
 \end{lemma}
 % status: by hand, proof in the paper
 
@@ -229,10 +229,10 @@ to the weights, the sum running over all self-matchings of $L$.
 
 \emph{Induction.} Let $S_n(Z) := \sum_j (w_j / |G_j|)\, L_j$, over the
 indices $j$ of degree $n$, a finite formal sum of labelled configurations,
-so that $\mu(Z)$ has the formal sum $\sum_n z^n S_n(Z)$. We show that
+so that $\mu(Z) = \sum_n z^n S_n(Z)$. We show that
 $S_n(Z) = S_n(Z')$ by induction on $n$. If it holds below $n$, then
-$\mu(Z_{<n}) = \mu(Z'_{<n})$, the obligations being $O$ on both sides, and
-Theorem~\ref{thm:weights}(2), for the empty set of symbols, gives the same
+$\mu(Z_{<n}) = \mu(Z'_{<n})$, the obligations are $O$ on both sides, and
+Theorem~\ref{thm:weights}(2), with its set $H$ empty, gives the same
 weights to $(Z_{<n} + W_{\mathrm{cap}})_{\Sym}$ and
 $(Z'_{<n} + W_{\mathrm{cap}})_{\Sym}$. So the classes of $Z$-degree $n$
 with several instances of $Z$ contribute alike on both sides. The
@@ -286,8 +286,9 @@ their labels are public expressions of $X$ and $Y$, ground, with the
 symbols of their literals in $F$; their labels and obligations are
 expressions of $X$ and $Y$, in which no marker occurs; their weights are
 $1$; and each degree $D$ has finitely many indices, the classes of the
-$(C, \Omega)$ with $|\Omega|\, V_C = D$. So $\mu(X_H)$ and $\mu(Y_H)$ have
-the same formal sum, which Proposition~\ref{prop:covers} gives.
+$(C, \Omega)$ with $|\Omega|\, V_C = D$. So $\mu(Z) = \mu(Z')$, that is,
+$\mu(X_H) = \mu(Y_H)$, the series that Proposition~\ref{prop:covers}
+gives.
 
 A component $C$ contributes at the points $n \kappa_C$, $n \geq 1$, of the
 monoid of the pairs $(D, \nu)$ of a degree and a finite multiset of ground

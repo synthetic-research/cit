@@ -16,7 +16,8 @@ plain programme
   \{\sy k\},\ s \in \{+, -\}}.
 \]
 Since $f^s(x)$ is complementary to every literal $f^{\bar s}(t)$, every
-literal whose symbol lies in $A$ has a partner in $\mathrm{CA}_A$. The
+literal whose symbol lies in $A$ and is not $\sy k$ has a partner in
+$\mathrm{CA}_A$. The
 \emph{projection} $\mathrm{pr}$ keeps, of the plain residuals $r(Z_A)$ of an
 execution, the clauses that do not contain $\sy k$, one for each class whose
 plain residual does not contain $\sy k$. The \emph{explicit form} on $A$ of
@@ -80,9 +81,9 @@ and $A$ and $B$ sets of symbols.
 \begin{proof}
 We prove this by hand.
 
-(1) Over $X + \mathrm{CA}_A$, every literal whose symbol lies in $A$ has a
-partner, so structural maximality on $A$ requires exactly the literals that
-completeness on $A$ requires. By the remark above, the classes whose plain
+(1) Every literal of $X + \mathrm{CA}_A$ whose symbol lies in $A$ has a
+partner there, so on $A$ structural maximality requires exactly the
+literals that completeness requires. By the remark above, the classes whose plain
 residual does not contain $\sy k$ are those with no instance of a
 catch-all: the classes of the interactions over $X$ that are connected,
 admissible on $A$ and solvable, and that link every occurrence of a literal
@@ -152,9 +153,9 @@ plain residuals of its staged and direct executions, which differ on counts.
 \paragraph{The triples.}
 On the triples $\mathcal{A}$ and $\mathcal{B}$ of Table~\ref{tab:audit},
 explicit forms with the first stage under structural maximality keep the
-complete parts of the executions (Proposition~\ref{prop:explicit-forms}(1)). In the triple
-$\mathcal{B}$, the right staging gives $[\sy e^-] + G$ and the direct
-execution $G$ (Example~\ref{ex:eligibility}(2)), and the left staging gives
+complete parts of the executions (Proposition~\ref{prop:explicit-forms}(1)).
+In the triple $\mathcal{B}$, the right staging gives $[\sy e^-] + G$ and
+the direct execution $G$ (Example~\ref{ex:eligibility}(2)), and the left staging gives
 $G$ too, since $r(([\sy e^-] + K)_{\Sym}) = \zs$: $K$ lies in no class
 (Lemma~\ref{lem:stuck}), and $\sy e^-$ is required and has its only partner
 in $K$. Every plain residual there has a literal, so the three complete
