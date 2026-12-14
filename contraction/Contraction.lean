@@ -23,6 +23,7 @@ import Contraction.Translation.CyclicWord
 import Contraction.Translation.CyclicWordExecution
 import Contraction.Translation.CyclicWordMultiplicity
 import Contraction.Matrix.IndexedTrace
+import Contraction.Matrix.ControlTrace
 import Contraction.Translation.CyclicWordTrace
 import Contraction.Matrix.HarmonicTrace
 import Contraction.Translation.Occurrences
