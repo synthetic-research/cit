@@ -24,7 +24,7 @@ def expansionPos (L : List (ℕ × J)) (n : ℕ) : ℕ :=
 
 theorem expansionPos_at (L : List (ℕ × J)) (n : Fin L.length) :
     expansionPos L n.val = (L[n.val]).1 := by
-  simp [expansionPos, List.getElem?_eq_getElem n.isLt]
+  simp [expansionPos]
 
 def expansionLink (L : List (ℕ × J)) (k n : ℕ) : Link :=
   (⟨0, expansionPos L n⟩, ⟨n + 1, k⟩)
@@ -38,14 +38,14 @@ def expandStar (i : I) (L : List (ℕ × J)) (k : ℕ) :
 
 theorem expandStar_length (i : I) (L : List (ℕ × J)) (k : ℕ) :
     (expandStar i L k).instances.length = L.length + 1 := by
-  simp [expandStar, Nat.add_comm]
+  simp [expandStar]
 
 theorem expandStar_centre (i : I) (L : List (ℕ × J)) (k : ℕ) :
     (expandStar i L k).instances[0]? = some (.inl i) := rfl
 
 theorem expandStar_leaf (i : I) (L : List (ℕ × J)) (k : ℕ) (n : Fin L.length) :
     (expandStar i L k).instances[n.val + 1]? = some (.inr (L[n.val]).2) := by
-  simp [expandStar, List.getElem?_eq_getElem n.isLt]
+  simp [expandStar]
 
 theorem expandStar_link_mem (i : I) (L : List (ℕ × J)) (k : ℕ) (n : Fin L.length) :
     expansionLink L k n.val ∈ (expandStar i L k).links :=
@@ -91,7 +91,7 @@ theorem expandStar_disjoint (i : I) (L : List (ℕ × J)) (k : ℕ)
       · intro he
         have h := congrArg Occurrence.inst he
         change n'.val + 1 = m'.val + 1 at h
-        exact hnm (by omega))
+        exact hnm (Nat.add_right_cancel h))
 
 theorem expandStar_connected (i : I) (L : List (ℕ × J)) (k : ℕ) :
     ∀ n < (expandStar i L k).instances.length, (expandStar i L k).Reaches 0 n := by
