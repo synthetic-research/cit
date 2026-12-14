@@ -11,11 +11,77 @@ therefore splits the joint cut, including scalar-only clauses.
 
 namespace Contraction
 open TranscendentalSyntax
+open scoped ENNReal
 
 namespace SeriesAtOne
 
 universe v
 variable {B : Type v}
+
+
+/-- Each mapped port corresponds to exactly one original port. -/
+noncomputable def mappedPortEquiv (e : B ↪ B) (X : SignedInterface B) :
+    {b // b ∈ X.ports} ≃ {b // b ∈ (X.mapPorts e).ports} :=
+  Equiv.ofBijective (fun b => ⟨e b.1, Finset.mem_map.2 ⟨b.1, b.2, rfl⟩⟩)
+    ⟨fun a b h => Subtype.ext (e.injective (congrArg Subtype.val h)),
+      fun b => by
+        obtain ⟨a, ha, he⟩ := Finset.mem_map.1 b.2
+        exact ⟨⟨a, ha⟩, Subtype.ext he⟩⟩
+
+/-- Transport of the indexed wire family along a finite extension
+of the head embedding. The original signs and variable are retained. -/
+theorem embeddedSeries_wire (e : B ↪ B)
+    (X : SignedInterface B) (i j : ℕ) :
+    embeddedSeries (liftPortEmbedding e) (Tagged.wireSeries X i j) =
+      Tagged.wireSeries (X.mapPorts e) i j := by
+  classical
+  let U := (X.tagged i).ports ∪ (X.tagged j).ports
+  obtain ⟨p, hp, he⟩ := embeddedSeries_eq_portSeries (liftPortEmbedding e)
+    (Tagged.wireSeries X i j) U
+    (arrow_finite_heads (Tagged.wireProgram X i j) U
+      Finset.subset_union_left Finset.subset_union_right)
+  rw [he]
+  let d := mappedPortEquiv e X
+  have hcl (b : {b // b ∈ X.ports}) :
+      portClause p (Tagged.wireClause X i j b) =
+        Tagged.wireClause (X.mapPorts e) i j (d b) := by
+    have hi : (i, b.1) ∈ U :=
+      Finset.mem_union.2 (Or.inl ((SignedInterface.mem_tagged_ports X i _).2 ⟨rfl, b.2⟩))
+    have hj : (j, b.1) ∈ U :=
+      Finset.mem_union.2 (Or.inr ((SignedInterface.mem_tagged_ports X j _).2 ⟨rfl, b.2⟩))
+    have hpi := hp (i, b.1) hi
+    have hpj := hp (j, b.1) hj
+    change p (i,b.1) = (i,e b.1) at hpi
+    change p (j,b.1) = (j,e b.1) at hpj
+    have hs : (X.mapPorts e).sign (d b) = X.sign b :=
+      X.mapPorts_sign e b.1 b.2 (d b).2
+    simp only [Tagged.wireClause, portClause, List.map_cons, List.map_nil,
+      portItem, portLiteral, hpi, hpj, hs]
+    rfl
+  unfold Tagged.wireSeries
+  rw [← present_port]
+  funext C
+  let E : {b : {b // b ∈ X.ports} //
+        Configuration.mk ((portClause p ∘ Tagged.wireClause X i j) b) = C} ≃
+      {b : {b // b ∈ (X.mapPorts e).ports} //
+        Configuration.mk (Tagged.wireClause (X.mapPorts e) i j b) = C} :=
+    Equiv.ofBijective (fun b => ⟨d b.1, by rw [← hcl]; exact b.2⟩) (by
+      constructor
+      · intro a b h
+        exact Subtype.ext (d.injective (congrArg Subtype.val h))
+      · intro b
+        obtain ⟨a, ha⟩ := d.surjective b.1
+        refine ⟨⟨a, ?_⟩, Subtype.ext ha⟩
+        change Configuration.mk (portClause p (Tagged.wireClause X i j a)) = C
+        rw [hcl, ha]
+        exact b.2)
+  exact (E.tsum_eq (fun _ => (1 : ENNReal))).symm
+
+theorem embedArrow_identity (e : B ↪ B) (X : SignedInterface B) :
+    embedArrow e (Tagged.identity X) = Tagged.identity (X.mapPorts e) := by
+  apply Subtype.ext
+  exact embeddedSeries_wire e X 0 1
+
 
 namespace TensorPorts
 
