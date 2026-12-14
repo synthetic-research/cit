@@ -65,7 +65,7 @@ theorem copying_comm (y : ℕ × B) :
 theorem unit_comm :
     letI := (Comon.trivial P).comon
     IsCommComonObj (Comon.trivial P).X := by
-  letI := (Comon.trivial P).comon
+  let := (Comon.trivial P).comon
   constructor
   change (λ_ (𝟙_ P)).inv ≫ (β_ (𝟙_ P) (𝟙_ P)).hom = (λ_ (𝟙_ P)).inv
   rw [braiding_tensorUnit_left, ← Category.assoc, Iso.inv_hom_id,
