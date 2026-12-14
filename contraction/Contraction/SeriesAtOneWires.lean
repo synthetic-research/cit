@@ -102,8 +102,9 @@ theorem reaches_centre_or_leaf (centre : ℕ → Prop)
   induction hr with
   | refl => exact Or.inl rfl
   | @tail m k _ hm ih =>
-    rcases ih with rfl | ⟨hn, hcn⟩
-    · exact Or.inr ⟨(hcross c k hm).elim And.right
+    rcases ih with he | ⟨hn, hcn⟩
+    · rw [he] at hm
+      exact Or.inr ⟨(hcross c k hm).elim And.right
         (fun h => False.elim (h.1 hc)), hm⟩
     · exact Or.inl (hdegree m k c hn hm hcn.symm)
 
