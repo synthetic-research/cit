@@ -529,32 +529,32 @@ Programmes are compared up to equivalence, which keeps everything that an
 execution reads.
 
 \begin{definition}[Equivalence over $\Rc$]\label{def:equivalence}
-An \emph{equivalence over $\Rc$}, $F \colon X \to Y$, is an equivalence of
-groupoids with a natural isomorphism $\alpha \colon p_X \Rightarrow p_Y
-\circ F$, such that $F$ keeps weights and degrees and $\ob(X) = \ob(Y)$. We
-write $X \simeq Y$ when there is one.
+An \emph{equivalence over $\Rc$}, $(G, a) \colon X \to Y$, is an
+equivalence of groupoids $G \colon X \to Y$ with a natural isomorphism
+$a \colon p_X \Rightarrow p_Y \circ G$, such that $G$ keeps weights and
+degrees and $\ob(X) = \ob(Y)$. We write $X \simeq Y$ when there is one.
 \end{definition}
 
 A programme is equivalent over $\Rc$ to each of its skeletal presentations:
-the inclusion of the chosen objects is an equivalence, with $\alpha$ the
+the inclusion of the chosen objects is an equivalence, with $a$ the
 identity. Two skeletal presentations are equivalent over $\Rc$ exactly when
 a bijection of their indices carries each labelled list to a variant, by a
-morphism $\alpha_j$ of $\Rc$, and keeps weights, degrees, and groups with
-their actions up to conjugation by $\alpha_j$, and the obligations are
+morphism $a_j$ of $\Rc$, and keeps weights, degrees, and groups with
+their actions up to conjugation by $a_j$, and the obligations are
 equal. Sums respect $\simeq$: if $X \simeq X'$, then $X + Y \simeq X' + Y$.
 
 \begin{lemma}[Execution respects equivalence]\label{lem:A2}
-Let $F \colon X \to Y$ be an equivalence over $\Rc$. For every set of
-symbols $A$ and set of expressions $O$, $F$ induces an equivalence
-$F_* \colon \Int_{A,O}(X) \to \Int_{A,O}(Y)$ over $\Rc$, through $\res$,
+Let $(G, a) \colon X \to Y$ be an equivalence over $\Rc$. For every set of
+symbols $A$ and set of expressions $O$, $G$ induces an equivalence
+$G_* \colon \Int_{A,O}(X) \to \Int_{A,O}(Y)$ over $\Rc$, through $\res$,
 that keeps weights and degrees. In particular $X_A \simeq Y_A$.
 \end{lemma}
 % status: by hand, proof in the paper
 
-The functor $F_*$ keeps the instances, applies $F$ to the object at each
-of them, and moves the links along the components of $\alpha$;
+The functor $G_*$ keeps the instances, applies $G$ to the object at each
+of them, and moves the links along the components of $a$;
 Lemma~\ref{lem:transport} shows that acceptance and residuals follow, and
-$F_*$ is fully faithful and essentially surjective because $F$ is. The
+$G_*$ is fully faithful and essentially surjective because $G$ is. The
 proof is in Appendix~\ref{proofs-calculus:A2}. So execution is defined on
 programmes up to equivalence over $\Rc$, and a skeletal presentation may be
 used at every stage. In particular, replacing a clause of a plain programme

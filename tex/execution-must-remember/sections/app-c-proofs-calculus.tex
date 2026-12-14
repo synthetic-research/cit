@@ -175,40 +175,40 @@ residuals are variants, and the plain residuals are their lists of values.
 \subsubsection{Execution respects equivalence}\label{proofs-calculus:A2}
 
 \begin{proof}[Proof of Lemma~\ref{lem:A2}]
-Let $\alpha_x \colon p_X(x) \to p_Y(F x)$ be the components of the natural
+Let $a_x \colon p_X(x) \to p_Y(G x)$ be the components of the natural
 isomorphism.
 
-\emph{The functor.} For an interaction $\Gamma$ over $X$, let $F_*\Gamma$
-have the same instances, the objects $F(x_v)$, and as links the images of
-the links of $\Gamma$ under $(v, r) \mapsto (v, \alpha_{x_v}(r))$. By
-Lemma~\ref{lem:transport}, $F_*\Gamma$ is accepted on $A$ relative to $O$
+\emph{The functor.} For an interaction $\Gamma$ over $X$, let $G_*\Gamma$
+have the same instances, the objects $G(x_v)$, and as links the images of
+the links of $\Gamma$ under $(v, r) \mapsto (v, a_{x_v}(r))$. By
+Lemma~\ref{lem:transport}, $G_*\Gamma$ is accepted on $A$ relative to $O$
 exactly when $\Gamma$ is, and the same map gives a morphism
-$a_\Gamma \colon \res(\Gamma) \to \res(F_*\Gamma)$ of $\Rc$. For an
-isomorphism $(\phi, g)$ let $F_*(\phi, g) := (\phi, (F g_v)_v)$. By
-naturality, $p_Y(F g_v) \circ \alpha_{x_v} = \alpha_{x'_{\phi(v)}} \circ
-p_X(g_v)$. So the occurrence map of $F_*(\phi, g)$ carries the links of
-$F_*\Gamma$ onto those of $F_*\Gamma'$, and
-$\res(F_*(\phi, g)) \circ a_\Gamma = a_{\Gamma'} \circ \res(\phi, g)$. So
-$F_*$ is a functor, $a$ is a natural isomorphism
-$\res \Rightarrow \res \circ F_*$, and $F_*$ keeps weights and degrees
-because $F$ does.
+$\hat a_\Gamma \colon \res(\Gamma) \to \res(G_*\Gamma)$ of $\Rc$. For an
+isomorphism $(\phi, g)$ let $G_*(\phi, g) := (\phi, (G g_v)_v)$. By
+naturality, $p_Y(G g_v) \circ a_{x_v} = a_{x'_{\phi(v)}} \circ
+p_X(g_v)$. So the occurrence map of $G_*(\phi, g)$ carries the links of
+$G_*\Gamma$ onto those of $G_*\Gamma'$, and
+$\res(G_*(\phi, g)) \circ \hat a_\Gamma =
+\hat a_{\Gamma'} \circ \res(\phi, g)$. So $G_*$ is a functor, $\hat a$ is a
+natural isomorphism $\res \Rightarrow \res \circ G_*$, and $G_*$ keeps
+weights and degrees because $G$ does.
 
-\emph{Fully faithful.} Let $(\psi, h) \colon F_*\Gamma \to F_*\Gamma'$, with
-$h_v \colon F(x_v) \to F(x'_{\psi(v)})$. Since $F$ is fully faithful,
-$h_v = F(g_v)$ for exactly one $g_v \colon x_v \to x'_{\psi(v)}$. By the
+\emph{Fully faithful.} Let $(\psi, h) \colon G_*\Gamma \to G_*\Gamma'$, with
+$h_v \colon G(x_v) \to G(x'_{\psi(v)})$. Since $G$ is fully faithful,
+$h_v = G(g_v)$ for exactly one $g_v \colon x_v \to x'_{\psi(v)}$. By the
 naturality square above, read backwards, the occurrence map of
-$(\psi, g)$ carries the links of $\Gamma$ onto those of $\Gamma'$. So $F_*$
+$(\psi, g)$ carries the links of $\Gamma$ onto those of $\Gamma'$. So $G_*$
 is bijective on hom-sets.
 
 \emph{Essentially surjective.} Let $\Delta$ be accepted over $Y$, with
-objects $y_v$. Since $F$ is essentially surjective, choose objects $x_v$ of
-$X$ and isomorphisms $k_v \colon F(x_v) \to y_v$. Let $\Gamma$ have the
+objects $y_v$. Since $G$ is essentially surjective, choose objects $x_v$ of
+$X$ and isomorphisms $k_v \colon G(x_v) \to y_v$. Let $\Gamma$ have the
 objects $x_v$, and as links the preimages of the links of $\Delta$ under the
-bijection $(v, r) \mapsto (v, p_Y(k_v)(\alpha_{x_v}(r)))$. By
+bijection $(v, r) \mapsto (v, p_Y(k_v)(a_{x_v}(r)))$. By
 Lemma~\ref{lem:transport}, $\Gamma$ is accepted, and
-$(\mathrm{id}, k) \colon F_*\Gamma \to \Delta$ is an isomorphism: its
+$(\mathrm{id}, k) \colon G_*\Gamma \to \Delta$ is an isomorphism: its
 occurrence map $(v, r) \mapsto (v, p_Y(k_v)(r))$ carries the links of
-$F_*\Gamma$, the images of those of $\Gamma$ under $\alpha$, onto those of
+$G_*\Gamma$, the images of those of $\Gamma$ under $a$, onto those of
 $\Delta$.
 
 With $O = \ob(X) = \ob(Y)$, this gives $X_A \simeq Y_A$.

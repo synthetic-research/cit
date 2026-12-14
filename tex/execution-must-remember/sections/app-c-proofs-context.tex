@@ -674,8 +674,8 @@ an inertia groupoid of the programme, twisted by $y$.
 Let $X$ and $W$ be groupoids over $\Rc$ with degrees, finite in each
 degree.
 \begin{enumerate}
-\item If $F \colon X \to X'$, with the natural isomorphism $\alpha$, is
-  an equivalence over $\Rc$ that keeps degrees, then
+\item If $(G, a) \colon X \to X'$ is an equivalence over $\Rc$ that keeps
+  degrees, then
   $\chi_X = \chi_{X'}$. In particular, programmes equivalent
   over $\Rc$ have the same character.
 \item $\chi_{X + W} = \chi_X + \chi_W$.
@@ -685,15 +685,15 @@ degree.
 
 \begin{proof}
 (1) The map from $F_X(n, K)$ to $F_{X'}(n, K)$ that sends the class of
-$(x, \psi)$ to the class of $(F x, \alpha_x \psi)$ is well defined, since
-$\alpha_{x'}\, p(h)\, \psi = p(F h)\, \alpha_x \psi$ by naturality, and it
-commutes with the actions. It is injective, since $F$ is full: if
-$\alpha_{x'} \psi' = p(k)\, \alpha_x \psi$ for a morphism
-$k \colon F x \to F x'$, then $k = F h$ for a morphism $h \colon x \to x'$,
-and $\psi' = p(h)\, \psi$. It is onto, since $F$ is essentially surjective:
-a pair $(x'', \psi'')$ with an isomorphism $k \colon F x \to x''$ lies in
-the class of $(F x, p(k)^{-1} \psi'')$, the image of the class of
-$(x, \alpha_x^{-1} p(k)^{-1} \psi'')$. Programmes equivalent over $\Rc$ are
+$(x, \psi)$ to the class of $(G x, a_x \psi)$ is well defined, since
+$a_{x'}\, p(h)\, \psi = p(G h)\, a_x \psi$ by naturality, and it
+commutes with the actions. It is injective, since $G$ is full: if
+$a_{x'} \psi' = p(k)\, a_x \psi$ for a morphism
+$k \colon G x \to G x'$, then $k = G h$ for a morphism $h \colon x \to x'$,
+and $\psi' = p(h)\, \psi$. It is onto, since $G$ is essentially surjective:
+a pair $(x'', \psi'')$ with an isomorphism $k \colon G x \to x''$ lies in
+the class of $(G x, p(k)^{-1} \psi'')$, the image of the class of
+$(x, a_x^{-1} p(k)^{-1} \psi'')$. Programmes equivalent over $\Rc$ are
 related by such an equivalence, since the equivalences of
 Definition~\ref{def:equivalence} are equivalences over $\Rc$ that keep
 degrees. (2) The framed fibre of $X + W$ is the disjoint union of those of
