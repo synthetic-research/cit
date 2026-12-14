@@ -12,6 +12,7 @@ Naturality and coherence are separate theorems.
 
 namespace Contraction
 open TranscendentalSyntax
+open scoped ENNReal
 
 namespace SeriesAtOne
 
@@ -260,6 +261,82 @@ theorem symmetry_arrow_involutive (X Y : SignedInterface B) :
     Tagged.compose (T.symmetryPorts X Y).arrow (T.symmetryPorts Y X).arrow =
       Tagged.identity (T.tensorObj X Y) := by
   rw [PortIso.arrow_trans, T.symmetryPorts_involutive, PortIso.refl_arrow]
+
+
+
+/-- The embedded structural family is the original indexed family
+with just its literal heads embedded. The source indices and unit
+weights are unchanged. -/
+theorem _root_.Contraction.SeriesAtOne.PortIso.embedded_series
+    {X Y : SignedInterface B} (e : PortIso X Y) (g : B ↪ B) (i j : ℕ) :
+    embeddedSeries (liftPortEmbedding g) (e.series i j) =
+      present (portClause (liftPortEmbedding g) ∘ e.clause i j) (fun _ => 1) := by
+  classical
+  let U := (X.tagged i).ports ∪ (Y.tagged j).ports
+  obtain ⟨p,hp,he⟩ := embeddedSeries_eq_portSeries (liftPortEmbedding g)
+    (e.series i j) U (arrow_finite_heads (e.program i j) U
+      Finset.subset_union_left Finset.subset_union_right)
+  rw [he]
+  unfold PortIso.series
+  rw [← present_port]
+  congr 1
+  funext b
+  apply portClause_congr
+  intro a ha
+  apply hp
+  rcases e.clause_bound i j b a ha with hx | hy
+  · exact Finset.mem_union.2 (Or.inl (SignedInterface.dual_allows_mem hx))
+  · exact Finset.mem_union.2 (Or.inr (SignedInterface.allows_mem hy))
+
+/-- Tensoring structural wires is exactly the wire family of the
+tensor port bijection. Reindex by the original disjoint sum, with
+no need to choose or compare ambient permutation extensions. -/
+theorem tensorPortIso_series {X Y Z W : SignedInterface B}
+    (e : PortIso X Y) (f : PortIso Z W) (i j : ℕ) :
+    (T.tensorPortIso e f).series i j =
+      embeddedSeries (liftPortEmbedding T.left) (e.series i j) +
+      embeddedSeries (liftPortEmbedding T.right) (f.series i j) := by
+  rw [e.embedded_series, f.embedded_series]
+  let d := T.tensorPortEquiv X Z
+  let P : X.Port ⊕ Z.Port → Clause (ℕ × B) :=
+    Sum.elim (portClause (liftPortEmbedding T.left) ∘ e.clause i j)
+      (portClause (liftPortEmbedding T.right) ∘ f.clause i j)
+  have hcl (b : X.Port ⊕ Z.Port) :
+      (T.tensorPortIso e f).clause i j (d b) = P b := by
+    cases b with
+    | inl b =>
+      change (T.tensorPortIso e f).clause i j (T.tensorPortEquiv X Z (.inl b)) =
+        portClause (liftPortEmbedding T.left) (e.clause i j b)
+      unfold PortIso.clause
+      rw [T.tensorPortIso_inl, T.tensorPort_sign]
+      rfl
+    | inr b =>
+      change (T.tensorPortIso e f).clause i j (T.tensorPortEquiv X Z (.inr b)) =
+        portClause (liftPortEmbedding T.right) (f.clause i j b)
+      unfold PortIso.clause
+      rw [T.tensorPortIso_inr, T.tensorPort_sign]
+      rfl
+  have hpres : (T.tensorPortIso e f).series i j = present P (fun _ => 1) := by
+    funext C
+    let E : {b : X.Port ⊕ Z.Port // Configuration.mk (P b) = C} ≃
+        {b : (T.tensorObj X Z).Port //
+          Configuration.mk ((T.tensorPortIso e f).clause i j b) = C} :=
+      d.subtypeEquiv (fun b => by rw [hcl b])
+    exact (E.tsum_eq (fun _ => (1 : ENNReal))).symm
+  rw [hpres]
+  have hw : (fun (_ : X.Port ⊕ Z.Port) => (1 : ENNReal)) =
+      Sum.elim (fun _ => 1) (fun _ => 1) := by
+    funext b
+    cases b <;> rfl
+  rw [hw]
+  unfold P
+  rw [present_sum]
+
+theorem tensorPortIso_arrow {X Y Z W : SignedInterface B}
+    (e : PortIso X Y) (f : PortIso Z W) :
+    (T.tensorPortIso e f).arrow = T.tensorArrow e.arrow f.arrow := by
+  apply Subtype.ext
+  exact T.tensorPortIso_series e f 0 1
 
 
 open CategoryTheory
