@@ -164,6 +164,119 @@ theorem tensor_compose [DecidableEq B] (T : TensorPorts B)
     embedArrow_compose, embedArrow_compose]
   rfl
 
+
+/-- The ports of the tensor object are the disjoint sum of the
+original port sets, with their chosen embeddings. -/
+noncomputable def tensorPortEquiv [DecidableEq B] (T : TensorPorts B)
+    (X Y : SignedInterface B) :
+    ({b // b ∈ X.ports} ⊕ {b // b ∈ Y.ports}) ≃
+      {b // b ∈ (T.tensorObj X Y).ports} := by
+  let d : ({b // b ∈ X.ports} ⊕ {b // b ∈ Y.ports}) →
+      {b // b ∈ (T.tensorObj X Y).ports} :=
+    Sum.elim
+      (fun b => ⟨T.left b.1, Finset.mem_union.2
+        (Or.inl (Finset.mem_map.2 ⟨b.1, b.2, rfl⟩))⟩)
+      (fun b => ⟨T.right b.1, Finset.mem_union.2
+        (Or.inr (Finset.mem_map.2 ⟨b.1, b.2, rfl⟩))⟩)
+  refine Equiv.ofBijective d ⟨?_, ?_⟩
+  · intro a b h
+    have he := congrArg Subtype.val h
+    cases a with
+    | inl a =>
+      cases b with
+      | inl b =>
+        exact congrArg Sum.inl (Subtype.ext (T.left.injective he))
+      | inr b => exact False.elim (T.separate a.1 b.1 he)
+    | inr a =>
+      cases b with
+      | inl b => exact False.elim (T.separate b.1 a.1 he.symm)
+      | inr b =>
+        exact congrArg Sum.inr (Subtype.ext (T.right.injective he))
+  · intro b
+    have hb : b.1 ∈ (X.mapPorts T.left).ports ∪ (Y.mapPorts T.right).ports := b.2
+    rcases Finset.mem_union.1 hb with hl | hr
+    · obtain ⟨a, ha, he⟩ := Finset.mem_map.1 hl
+      exact ⟨.inl ⟨a, ha⟩, Subtype.ext he⟩
+    · obtain ⟨a, ha, he⟩ := Finset.mem_map.1 hr
+      exact ⟨.inr ⟨a, ha⟩, Subtype.ext he⟩
+
+/-- The identity on the tensor object is the sum of the two
+mapped identity wire families. -/
+theorem tensor_wireSeries [DecidableEq B] (T : TensorPorts B)
+    (X Y : SignedInterface B) (i j : ℕ) :
+    Tagged.wireSeries (T.tensorObj X Y) i j =
+      Tagged.wireSeries (X.mapPorts T.left) i j +
+      Tagged.wireSeries (Y.mapPorts T.right) i j := by
+  let d := T.tensorPortEquiv X Y
+  let P := Sum.elim
+    (Tagged.wireClause (X.mapPorts T.left) i j ∘ mappedPortEquiv T.left X)
+    (Tagged.wireClause (Y.mapPorts T.right) i j ∘ mappedPortEquiv T.right Y)
+  have hcl (b : {b // b ∈ X.ports} ⊕ {b // b ∈ Y.ports}) :
+      Tagged.wireClause (T.tensorObj X Y) i j (d b) = P b := by
+    cases b with
+    | inl b =>
+      have hs : (T.tensorObj X Y).Allows (T.left b.1)
+          (X.sign b) :=
+        (T.tensorObj_allows X Y _ _).2 (Or.inl ⟨b.1, rfl, b.2, rfl⟩)
+      obtain ⟨hb, hs⟩ := hs
+      have hm := X.mapPorts_sign T.left b.1 b.2 (mappedPortEquiv T.left X b).2
+      change (T.tensorObj X Y).sign (d (.inl b)) = X.sign b at hs
+      change Tagged.wireClause (T.tensorObj X Y) i j (d (.inl b)) =
+        Tagged.wireClause (X.mapPorts T.left) i j (mappedPortEquiv T.left X b)
+      simp only [Tagged.wireClause, hs, hm]
+      rfl
+    | inr b =>
+      have hs : (T.tensorObj X Y).Allows (T.right b.1)
+          (Y.sign b) :=
+        (T.tensorObj_allows X Y _ _).2 (Or.inr ⟨b.1, rfl, b.2, rfl⟩)
+      obtain ⟨hb, hs⟩ := hs
+      have hm := Y.mapPorts_sign T.right b.1 b.2 (mappedPortEquiv T.right Y b).2
+      change (T.tensorObj X Y).sign (d (.inr b)) = Y.sign b at hs
+      change Tagged.wireClause (T.tensorObj X Y) i j (d (.inr b)) =
+        Tagged.wireClause (Y.mapPorts T.right) i j (mappedPortEquiv T.right Y b)
+      simp only [Tagged.wireClause, hs, hm]
+      rfl
+  have hp : Tagged.wireSeries (T.tensorObj X Y) i j = present P (fun _ => 1) := by
+    funext C
+    let E : {b : {b // b ∈ X.ports} ⊕ {b // b ∈ Y.ports} //
+          Configuration.mk (P b) = C} ≃
+        {b : {b // b ∈ (T.tensorObj X Y).ports} //
+          Configuration.mk (Tagged.wireClause (T.tensorObj X Y) i j b) = C} :=
+      Equiv.ofBijective (fun b => ⟨d b.1, by rw [hcl]; exact b.2⟩) (by
+        constructor
+        · intro a b h
+          exact Subtype.ext (d.injective (congrArg Subtype.val h))
+        · intro b
+          obtain ⟨a, ha⟩ := d.surjective b.1
+          refine ⟨⟨a, ?_⟩, Subtype.ext ha⟩
+          rw [← hcl, ha]
+          exact b.2)
+    exact E.tsum_eq (fun _ => (1 : ENNReal))
+  have reindex_wire (e : B ↪ B) (Z : SignedInterface B) :
+      present (Tagged.wireClause (Z.mapPorts e) i j ∘ mappedPortEquiv e Z)
+        (fun _ => 1) = Tagged.wireSeries (Z.mapPorts e) i j := by
+    funext C
+    let E := (mappedPortEquiv e Z).subtypeEquiv
+      (fun (_ : {b // b ∈ Z.ports}) => Iff.rfl :
+        ∀ b, Configuration.mk ((Tagged.wireClause (Z.mapPorts e) i j ∘ mappedPortEquiv e Z) b) = C ↔
+          Configuration.mk (Tagged.wireClause (Z.mapPorts e) i j (mappedPortEquiv e Z b)) = C)
+    exact (E.tsum_eq (fun _ => (1 : ENNReal))).symm
+  rw [hp]
+  change present (Sum.elim _ _) (Sum.elim (fun _ => 1) (fun _ => 1)) = _
+  rw [present_sum, reindex_wire, reindex_wire]
+
+theorem tensor_identity [DecidableEq B] (T : TensorPorts B)
+    (X Y : SignedInterface B) :
+    T.tensorArrow (Tagged.identity X) (Tagged.identity Y) =
+      Tagged.identity (T.tensorObj X Y) := by
+  apply Subtype.ext
+  change (embedArrow T.left (Tagged.identity X)).1 +
+    (embedArrow T.right (Tagged.identity Y)).1 =
+      Tagged.wireSeries (T.tensorObj X Y) 0 1
+  rw [embedArrow_identity, embedArrow_identity, tensor_wireSeries]
+  rfl
+
+
 end TensorPorts
 end SeriesAtOne
 end Contraction
