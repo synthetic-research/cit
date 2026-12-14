@@ -20,9 +20,9 @@ The code, its comments and the tables it prints keep the names of an
 earlier draft of the paper: *closure* is completeness, an *item* is an
 expression, a *selection* is a set of executed symbols, `S(X)`, the
 *weighted image* of a programme `X`, is its series mu(X), a *residual
-programme* is an execution, *uncolouring* (`Unc_O`) is freezing, and
-`chi_k(G)` is the number of proper colourings of the graph `G` with `k`
-colours. The tables below are copied from the runs, so they keep these
+programme* is an execution, *uncolouring* (`Unc_O`) is freezing, the
+indeterminate `p[e,l]` of the check Z1 is zeta_{e,l}, and `chi_k(G)` is
+the number of proper colourings of the graph `G` with `k` colours. The tables below are copied from the runs, so they keep these
 names.
 
 Run them from this folder:
