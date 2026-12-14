@@ -133,6 +133,83 @@ theorem average_tendsto_zero_of_harmonic_summable (a : ℕ → ℝ)
   rw [hsplit, add_div]
   linarith
 
+/-- Normalize a finite complex power sum by a maximal-modulus member.
+Its averages converge to the multiplicity of that member, including
+when other members have the same modulus. -/
+theorem normalized_powerSum_average [Fintype J] (lam : J → ℂ) (j₀ : J)
+    (hne : lam j₀ ≠ 0) (hmax : ∀ j, ‖lam j‖ ≤ ‖lam j₀‖) :
+    Tendsto (fun N : ℕ =>
+      (∑ n ∈ Finset.range N, ∑ j, (lam j / lam j₀) ^ n) / (N : ℂ))
+      atTop (𝓝 (∑ j, if lam j = lam j₀ then (1 : ℂ) else 0)) := by
+  classical
+  have hterm (j : J) :
+      Tendsto (fun N : ℕ =>
+        (∑ n ∈ Finset.range N, (lam j / lam j₀) ^ n) / (N : ℂ))
+        atTop (𝓝 (if lam j = lam j₀ then (1 : ℂ) else 0)) := by
+    by_cases hj : lam j = lam j₀
+    · rw [if_pos hj, hj, div_self hne]
+      refine tendsto_const_nhds.congr' ?_
+      filter_upwards [eventually_gt_atTop (0 : ℕ)] with N hN
+      simp [Nat.ne_of_gt hN, nsmul_eq_mul]
+    · rw [if_neg hj]
+      apply geometric_average_tendsto_zero
+      · rw [norm_div]
+        exact (div_le_iff₀ (norm_pos_iff.mpr hne)).2 (by simpa using hmax j)
+      · intro he
+        apply hj
+        have hh := (div_eq_iff hne).mp he
+        simpa using hh
+  have ht := tendsto_finsetSum Finset.univ (fun j _ => hterm j)
+  refine ht.congr fun N => ?_
+  rw [Finset.sum_comm (s := Finset.range N) (t := Finset.univ)]
+  simp only [div_eq_mul_inv, Finset.sum_mul]
+
+/-- The converse to harmonic_powerSum_finite, with a maximal member
+supplied explicitly. Absolute summability rules out modulus ≥ 1
+without using positivity of the complex power sums themselves. -/
+theorem maximal_norm_lt_one_of_harmonic_finite [Fintype J] (lam : J → ℂ) (j₀ : J)
+    (hmax : ∀ j, ‖lam j‖ ≤ ‖lam j₀‖)
+    (h : (∑' n : ℕ, ENNReal.ofReal (‖∑ j, lam j ^ n‖ / (n : ℝ))) < ⊤) :
+    ‖lam j₀‖ < 1 := by
+  classical
+  by_contra! hbig
+  have hne : lam j₀ ≠ 0 := by
+    intro he
+    rw [he, norm_zero] at hbig
+    norm_num at hbig
+  let a : ℕ → ℝ := fun n => ‖∑ j, lam j ^ n‖
+  have ha (n : ℕ) : 0 ≤ a n := norm_nonneg _
+  have havg := average_tendsto_zero_of_harmonic_summable a ha
+    (harmonic_summable_of_finite a ha h)
+  let B : ℕ → ℂ := fun N =>
+    (∑ n ∈ Finset.range N, ∑ j, (lam j / lam j₀) ^ n) / (N : ℂ)
+  have hnorm (n : ℕ) : ‖∑ j, (lam j / lam j₀) ^ n‖ ≤ a n := by
+    have he : (∑ j, (lam j / lam j₀) ^ n) =
+        (∑ j, lam j ^ n) / lam j₀ ^ n := by
+      simp only [div_pow, div_eq_mul_inv, Finset.sum_mul]
+    rw [he, norm_div, norm_pow]
+    exact div_le_self (ha n) (one_le_pow₀ hbig)
+  have hzero : Tendsto B atTop (𝓝 0) := by
+    refine squeeze_zero_norm ?_ havg
+    intro N
+    dsimp [B]
+    rw [norm_div, Complex.norm_natCast]
+    apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg N)
+    calc
+      _ ≤ ∑ n ∈ Finset.range N, ‖∑ j, (lam j / lam j₀) ^ n‖ := norm_sum_le _ _
+      _ ≤ _ := Finset.sum_le_sum fun n _ => hnorm n
+  have hlim : Tendsto B atTop (𝓝 (∑ j, if lam j = lam j₀ then (1 : ℂ) else 0)) :=
+    normalized_powerSum_average lam j₀ hne hmax
+  have hz := tendsto_nhds_unique hlim hzero
+  let s := Finset.univ.filter fun j => lam j = lam j₀
+  have hcard : 0 < s.card := Finset.card_pos.mpr
+    ⟨j₀, Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩⟩
+  have he : (∑ j, if lam j = lam j₀ then (1 : ℂ) else 0) = (s.card : ℂ) := by
+    rw [← Finset.sum_filter]
+    simp [s]
+  rw [he] at hz
+  exact (Nat.ne_of_gt hcard) (by exact_mod_cast hz)
+
 end Spectral
 end CyclicWord
 end Contraction
