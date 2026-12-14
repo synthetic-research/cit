@@ -42,18 +42,25 @@ def equations (P : ι → Clause Symbol) (δ : Interaction ι) : List (Equation 
 def Solvable (P : ι → Clause Symbol) (δ : Interaction ι) : Prop :=
   ∃ ρ : Nat → Term Symbol, Solves (δ.equations P) ρ
 
+/-- Extract the substitution from the certified solver, forgetting the
+certificate. Naming this function allows congruence on equation lists
+without rewriting underneath a dependent match. -/
+abbrev unifierOfEquations [DecidableEq Symbol] (E : List (Equation Symbol)) :
+    Option (Nat → Term Symbol) :=
+  match TotalExecutableUnifier.solve E with
+  | .solved μ _ => some μ
+  | .impossible _ => none
+
 /-- The principal unifier of an interaction's equations, if they have a unifier,
 computed by the certified unifier. -/
 def unifier [DecidableEq Symbol] (P : ι → Clause Symbol) (δ : Interaction ι) :
     Option (Nat → Term Symbol) :=
-  match TotalExecutableUnifier.solve (δ.equations P) with
-  | .solved μ _ => some μ
-  | .impossible _ => none
+  unifierOfEquations (δ.equations P)
 
 theorem unifier_principal [DecidableEq Symbol] {P : ι → Clause Symbol}
     {δ : Interaction ι} {μ : Nat → Term Symbol} (h : δ.unifier P = some μ) :
     Principal (δ.equations P) μ := by
-  unfold unifier at h
+  unfold unifier unifierOfEquations at h
   split at h
   · rename_i ν d _
     cases h
@@ -64,7 +71,7 @@ theorem solvable_iff_unifier [DecidableEq Symbol] {P : ι → Clause Symbol}
     {δ : Interaction ι} : δ.Solvable P ↔ ∃ μ, δ.unifier P = some μ := by
   constructor
   · rintro ⟨ρ, hρ⟩
-    unfold unifier
+    unfold unifier unifierOfEquations
     split
     · exact ⟨_, rfl⟩
     · rename_i r _
