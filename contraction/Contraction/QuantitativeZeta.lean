@@ -4545,7 +4545,7 @@ end ScalarErasure
 section ScannerPublic
 open ResourceInteraction ResourceScanner ResourceScanner.Split
 universe u
-variable {K : Type u}
+variable {K : Type}
 
 def scannerObject (D : Nat) : EnrichedObject (SplitSource D) ResourceScanner.Sym :=
   EnrichedObject.embed (ResourceInteraction.programme Subtype.val)
@@ -4568,12 +4568,12 @@ private theorem scanner_list_weight_finite {I : Type u} (w : I → ℝ≥0∞)
   | nil => simp
   | cons i L ih =>
     simp only [List.map_cons,List.prod_cons]
-    exact ENNReal.mul_lt_top (hf i).ne ih.ne
+    exact ENNReal.mul_lt_top (hf i) ih
 
 theorem scannerWeight_positive_finite (D : Nat) (w : SplitSource D → ℝ≥0∞)
     (hp : ∀ i, w i ≠ 0) (hf : ∀ i, w i < ∞) :
     scannerWeight D w ≠ 0 ∧ scannerWeight D w < ∞ := by
-  unfold scannerWeight
+  unfold scannerWeight scannerObject
   rw [split_scanner_hiddenWeight_product]
   unfold interactionWeight
   exact ⟨(list_weight_ne_zero _ _).mpr (fun i _ => hp i),
