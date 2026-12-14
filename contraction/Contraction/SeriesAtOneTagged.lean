@@ -207,6 +207,64 @@ theorem compose_transport [DecidableEq Base] {X Y Z : SignedInterface Base}
           (fun s => s ∈ (Y.tagged 1).ports)) = _
       rw [tagExecute, portSeries_add, tagSeries_comp]
 
+
+/-- Transport by a tag permutation is injective on series. -/
+theorem tagSeries_injective (p : Equiv.Perm ℕ) :
+    Function.Injective (portSeries (tagPerm (Base := Base) p)) := by
+  intro S T h
+  funext C
+  have hc := congrFun h (portConfigurationEquiv (tagPerm p) C)
+  simpa only [portSeries_apply] using hc
+
+/-- Global associativity. Both bracketings are compared on the
+same four-tag chain, with cuts on tags 1 and 2, and with endpoints
+0 and 3. The agreement lemmas discard the unused tag choices. -/
+theorem compose_assoc [DecidableEq Base] {X Y Z W : SignedInterface Base}
+    (F : Arrow X Y) (G : Arrow Y Z) (K : Arrow Z W) :
+    compose (compose F G) K = compose F (compose G K) := by
+  apply Subtype.ext
+  let r : Equiv.Perm ℕ := Equiv.swap 1 3
+  let l : Equiv.Perm ℕ := (Equiv.swap 1 2).trans (Equiv.swap 1 3)
+  let m : Equiv.Perm ℕ := Equiv.swap 2 3
+  let n : Equiv.Perm ℕ := stepPerm.trans (Equiv.swap 0 3)
+  let k : Equiv.Perm ℕ := stepPerm.trans l
+  apply tagSeries_injective r
+  have hl := compose_transport (compose F G) K l r (by decide) (by decide)
+  have hli := compose_transport F G (Equiv.refl ℕ) l (by decide) (by decide)
+  have hr := compose_transport F (compose G K) m r (by decide) (by decide)
+  have hri := compose_transport G K n (stepPerm.trans m) (by decide) (by decide)
+  have hf : portSeries (tagPerm m) F.1 = F.1 :=
+    (transport_congr F m (Equiv.refl ℕ) (by decide) (by decide)).trans
+      (tagSeries_refl _)
+  have hg : portSeries (tagPerm (stepPerm.trans (Equiv.refl ℕ))) G.1 =
+      portSeries (tagPerm stepPerm) G.1 :=
+    transport_congr G _ _ (by decide) (by decide)
+  have hg' : portSeries (tagPerm n) G.1 = portSeries (tagPerm stepPerm) G.1 :=
+    transport_congr G n stepPerm (by decide) (by decide)
+  have hk : portSeries (tagPerm (stepPerm.trans n)) K.1 =
+      portSeries (tagPerm k) K.1 :=
+    transport_congr K _ k (by decide) (by decide)
+  have hF : AvoidsSelection F.1 (fun s => s ∈ (Z.tagged 2).ports) :=
+    SignedInterface.program_avoids
+      (SignedInterface.tagged_disjoint X Z (by decide))
+      (SignedInterface.tagged_disjoint Y Z (by decide)) F
+  have hK : AvoidsSelection (portSeries (tagPerm k) K.1)
+      (fun s => s ∈ (Y.tagged 1).ports) :=
+    SignedInterface.program_avoids
+      (SignedInterface.tagged_disjoint Z Y (show k 0 ≠ 1 by decide))
+      (SignedInterface.tagged_disjoint W Y (show k 1 ≠ 1 by decide))
+      (moveProgram k K)
+  rw [hl, hli, hr, hri, tagSeries_refl, hf, hg, hg', hk]
+  change execute
+      (execute (F.1 + portSeries (tagPerm stepPerm) G.1)
+        (fun s => s ∈ (Y.tagged 1).ports) + portSeries (tagPerm k) K.1)
+      (fun s => s ∈ (Z.tagged 2).ports) =
+    execute
+      (F.1 + execute (portSeries (tagPerm stepPerm) G.1 + portSeries (tagPerm k) K.1)
+        (fun s => s ∈ (Z.tagged 2).ports))
+      (fun s => s ∈ (Y.tagged 1).ports)
+  exact execute_comp_assoc _ _ _ _ _ hF hK
+
 end Tagged
 end SeriesAtOne
 end Contraction
