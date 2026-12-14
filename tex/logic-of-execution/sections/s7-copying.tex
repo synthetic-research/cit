@@ -225,7 +225,7 @@ weight $\infty$ at every configuration that lies on them. A product of
 $R$ and $S$ would have points with the projections $(\bar u, \zs)$ and
 $(\zs, \bar v)$, and by Lemma~\ref{lem:surviving}(1) they have no clause
 without literals. Their sum $u$ has the projections $\bar u$ and $\bar
-v$, and so has $u + \emptyconf$, as $\bar u$ and $\bar v$ already have
+v$, as composition is monotone, and so has $u + \emptyconf$, as $\bar u$ and $\bar v$ already have
 the weight $\infty$ at $\emptyconf$. In $\Kar(\Prog)$ an idempotent with
 the weight $\infty$ at $\emptyconf$ absorbs the added $\emptyconf$, and
 other morphisms serve. For~(2), every point is a map from the type
@@ -507,8 +507,8 @@ morphism $(R, \varphi) \to (\{\sy b\}, \hat\psi)$ of $\Kar(\Kc)$ with
 $\der_{(S, \psi)} \circ \pk_S(f) = f$, and it is the only one, as $\hat\psi
 \circ h = \pk_S(\psi \circ \dec(S) \circ h)$ for every morphism $h$ with
 one output into $\{\sy b\}$ (Lemma~\ref{lem:packing}(4) and~(1)).
-Part~(2) needs only that $\Kar(\Kc)$ has finite products and that $J$ is
-strict symmetric monoidal (Lemma~\ref{lem:cartesian}). Kelly's doctrinal
+Given~(1), part~(2) needs only that $\Kar(\Kc)$ has finite products and
+that $J$ is strict symmetric monoidal (Lemma~\ref{lem:cartesian}). Kelly's doctrinal
 adjunction makes $J \dashv N$ a symmetric monoidal adjunction
 \cite{Kelly1974}, \cite[\S2.1]{Benton1994}; discarding and duplication
 are the images under $J$ of the cartesian structure of $\Kar(\Kc)$; and
@@ -522,16 +522,16 @@ list $n$, $\symm(R)$ averages over the permutations of the slots of each
 block: it has the form of the symmetriser $\frac{1}{|G_n|} \sum_{\xi \in
 G_n} \xi$, which projects tensor powers onto symmetric tensors in a
 bosonic Fock space, and ${!R}$ collects its images over all size lists.
-At the unit, ${!(I, \zs)} = (\{\sy b\}, \symm(\emptyset))$, with
-$\symm(\emptyset) = [\sy b^-(\nil), \sy b'^{\,+}(\nil)]$.
+At the unit, ${!(I, \zs)} = (\{\sy b\}, \symm(I))$, with
+$\symm(I) = [\sy b^-(\nil), \sy b'^{\,+}(\nil)]$.
 
 \begin{proposition}[No exponential with ${!I} \iso I$]\label{prop:unit-exponential}
 \leavevmode
 \begin{enumerate}
 \item Neither $\Prog$ nor $\Kar(\Prog)$ has a linear exponential comonad
   $!$ with ${!I} \iso I$.
-\item The idempotent $\symm(\emptyset)$ does not split in $\Prog$. So
-  $(\{\sy b\}, \symm(\emptyset))$ is isomorphic to no object of $\Prog$,
+\item The idempotent $\symm(I)$ does not split in $\Prog$. So
+  $(\{\sy b\}, \symm(I))$ is isomorphic to no object of $\Prog$,
   and the comonad of Theorem~\ref{thm:exponential} does not restrict to
   $\Prog$.
 \end{enumerate}
@@ -550,9 +550,11 @@ of $\weak$ and of $\der$ gives $\zeta \circ {!s} = \zeta$ and $\zeta
 fails for $s = \emptyconf$.
 
 (2) A splitting would be a pair $f \colon \{\sy b\} \to S$, $g \colon S
-\to \{\sy b\}$ with $g \circ f = \symm(\emptyset)$ and $f \circ g =
-\mathrm{id}_S$. Then $g = \symm(\emptyset) \circ g$ and $f = f \circ
-\symm(\emptyset)$ have only the argument $\nil$ on $\sy b$, so the links
+\to \{\sy b\}$ with $g \circ f = \symm(I)$ and $f \circ g =
+\mathrm{id}_S$. If $S$ is empty, no clause of $g \circ f = f + g$ has
+literals on both copies of $\sy b$, as the clause of $\symm(I)$
+has. Otherwise $g = \symm(I) \circ g$ and $f = f \circ
+\symm(I)$ have only the argument $\nil$ on $\sy b$, so the links
 of $f \circ g$ bind no variable, and none of its clauses has a variable
 on both copies of $S$, as the wires of $\mathrm{id}_S$ have
 (Appendix~\ref{copying:app-unit-exponential}).
@@ -597,7 +599,7 @@ points $u$ of $A$ and $v$ of a \tgt\ type on $(S, \psi)$, and a map $g
 &{!g} \circ \pk_R(u) = \pk_{R'}(g \circ u), &&m \circ (\pk_R(u) +
   \pk_S(v)) = \pk_{R \otimes S}(u + v),
 \end{leftdisplay}
-and $m_I \circ \zs = \zs = \pk_\emptyset(\zs)$. The equations of a linear
+and $m_I \circ \zs = \zs = \pk_I(\zs)$. The equations of a linear
 exponential comonad then hold for \tgt\ types because they hold in
 $\Kar(\Prog)$ (Appendix~\ref{copying:app-exponential-types}).
 
@@ -723,8 +725,9 @@ The comonoids of $\mathbf{M}$ have the counit $\zs$, and by
 Proposition~\ref{prop:not-cofree} no comonoid with this counit is cofree.
 In fact no commutative comonoid of $\Prog$ or of $\Kar(\Prog)$ is cofree,
 and weights $1$ show it. Besides $\drp$ and $\cpy$, the proof uses the
-test $[\sy a^-(\nil)]$ of $\{\sy a\}$, which discards only the argument
-$\nil$, and the morphism that replaces every argument by $\nil$,
+test $[\sy a^-(\nil)]$ of $\{\sy a\}$, which, unlike $\drp$, links only
+to arguments that unify with $\nil$, and the morphism that replaces every
+argument by $\nil$,
 \[
   \rst := [\sy a^-(y), \sy a'^{\,+}(\nil)] \colon \{\sy a\} \to \{\sy
   a\},
@@ -782,6 +785,7 @@ and the rest of the proof applies to $g'$. So no such choice of lifts
 exists, and the universal property does not fail through uniqueness
 alone.
 \end{remark}
+% status: by hand, proof in the paper
 
 \paragraph{What was learned.} A series with one output is copied by the
 sum of two wires and discarded by $\zs$; a clause without output survives

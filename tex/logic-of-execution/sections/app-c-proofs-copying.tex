@@ -101,9 +101,9 @@ Composition is monotone in each argument, as execution is. If a series
 $s$ has no literal on the interface that a composition executes,
 independent parts and staging give
 \[
-  g \circ (f + s) = (g + s) \circ f = g \circ f + s;
+  g \circ (f + s) = g \circ f + s, \qquad (g + s) \circ f = g \circ f + s,
 \]
-this holds for every scalar $s$.
+whenever the sums are morphisms; in particular for every scalar $s$.
 
 (1) \emph{In $\Prog$.} The points $\zs$ and $\emptyconf$ of an interface
 $Q$ differ, so $Q$ is not terminal. Suppose that $Q$, with the
@@ -118,10 +118,10 @@ So $u \le \bar u$ for every point $u$ of $R$, and $\bar u(\emptyconf) =
   \zs, \qquad g \circ u_2 = \bar v.
 \]
 By Lemma~\ref{lem:surviving}(1), a clause of $u_1$ without literals would
-keep its weight in $g \circ u_1 = \zs$; so $u_1$ has none, and likewise
+keep at least its weight in $g \circ u_1 = \zs$; so $u_1$ has none, and likewise
 $u_2$. Let $u := u_1 + u_2$. By monotonicity, $f \circ u \ge f \circ u_1
 = \bar u$, so $f \circ u = \bar u$, and likewise $g \circ u = \bar v$. By
-the identity above,
+the identities above,
 \[
   f \circ (u + \emptyconf) = \bar u + \emptyconf = \bar u, \qquad g \circ
   (u + \emptyconf) = \bar v + \emptyconf = \bar v.
@@ -131,7 +131,7 @@ points $u$ and $u + \emptyconf$ of $Q$ differ and have the same
 projections, a contradiction.
 
 \emph{In $\Kar(\Prog)$.} Let $(R, \varphi)$ be an object, and $\sy a
-\notin R$ a symbol with the sign $+$. By the identity above, $\varphi
+\notin R$ a symbol with the sign $+$. By the identities above, $\varphi
 \circ \zs$ and $\varphi \circ \zs + [\sy a^-(y)]$ are morphisms $\{\sy
 a\} \to (R, \varphi)$, and they differ, as $\varphi \circ \zs$ has no
 literal on $\sy a$. So $(R, \varphi)$ is not terminal.
@@ -171,7 +171,7 @@ another.
 \varphi$ is a test of $(R, \varphi)$. It meets every point $u$ of $(R,
 \varphi)$ in $(\infty \cdot \emptyconf) \circ u$, which is $\infty \cdot
 \emptyconf$ plus the clauses of $u$ without literals, with their weights,
-by the identity above and Lemma~\ref{lem:surviving}(2). Its coefficient
+by the identities above and Lemma~\ref{lem:surviving}(2). Its coefficient
 of $\emptyconf$ is $\infty$, so $\foc$ rejects it. Hence $\pol(\true) =
 \false$, and $\ival{\false}{\false} = ((R, \varphi), \false, \true)$ is
 a \tgt\ type. Every morphism $(R, \varphi) \to (S, \psi)$ is a map from
@@ -201,11 +201,11 @@ objects and products. \qed
 
 If $f \sim f'$ and $g \sim g'$, then $g \circ f \sim g \circ f' \sim g'
 \circ f'$; so the classes compose, and $\Prog/{\sim}$ is a category. We
-use the identity, the monotonicity and the points $\bar u$ and $\bar v$
+use the identities, the monotonicity and the points $\bar u$ and $\bar v$
 of the proof of Proposition~\ref{prop:no-products}.
 
 \emph{What the two foci see.} Let $u$ be a point of an interface $S$,
-and read the scalar $\emptyconf$ as a test of $S$. By the identity, with
+and read the scalar $\emptyconf$ as a test of $S$. By the identities, with
 the empty test $\zs$ of $S$,
 \[
   \emptyconf \circ u = \zs \circ u + \emptyconf,
@@ -232,7 +232,7 @@ by Lemma~\ref{lem:surviving}(1) neither has $u_1$; likewise $u_2$. As
 $\bar u(\emptyconf) = \infty$, $(f \circ u_1)(\emptyconf) = \infty$, and
 likewise $(g \circ u_2)(\emptyconf) = \infty$. Let $u := u_1 + u_2$. By
 monotonicity, $(f \circ u)(\emptyconf) = (g \circ u)(\emptyconf) =
-\infty$, so by the identity
+\infty$, so by the identities
 \[
   f \circ (u + \emptyconf) = f \circ u + \emptyconf = f \circ u, \qquad g
   \circ (u + \emptyconf) = g \circ u + \emptyconf = g \circ u.
@@ -250,7 +250,7 @@ tells apart; so $[\zs] \ne [\emptyconf]$, and $Q$ is not terminal.
 with the weight $\infty$ at every configuration that lies on $R^*$ and on
 $S^*$ in place of $\bar u$ and $\bar v$, the point $\emptyconf$ in place
 of the test $\emptyconf$, and the empty point in place of the empty test.
-Lemma~\ref{lem:surviving} and the identity hold on both sides of a
+Lemma~\ref{lem:surviving} and the identities hold on both sides of a
 composite, so the same steps show that $\Prog/{\sim}$ has no initial
 object, and that no two interfaces have a coproduct in it. \qed
 
@@ -265,7 +265,7 @@ $f$ has one literal on $S$. So a connected complete interaction of $f +
 g$ on $S$ is one instance of a clause of $g$, with an instance of $f$
 linked to each of its literals on $S$, and its residual has the one
 literal on $Q$ of that clause: $g \circ f$ has one output. A clause of a
-morphism $R \to I$ with one output would have a literal on $\emptyset$,
+morphism $R \to I$ with one output would have a literal on $I$,
 so $\zs$ is the only such morphism, and $I$ is terminal. Let $h \colon Q
 \to R \otimes S$ have one output. In the composite of $h$ with the wires
 of $R$, the clauses of $h$ with their output on $S$ lie in no complete
@@ -319,14 +319,16 @@ I)$. For a symbol of $Q$, write $\pm$ for its sign in $Q$.
 (a) By Lemma~\ref{lem:surviving}(1), a clause of $x$ without literals
 keeps at least its weight in every $x \circ h$; as $\zs$ is in the image
 of $\Theta_S$, $x$ has none, and $\Theta_I(\zs) = \zs$ by
-Lemma~\ref{lem:surviving}(2). And $Q \ne \emptyset$, since $\Kc(I,
-\emptyset) = \{\zs\}$ while there are other scalars.
+Lemma~\ref{lem:surviving}(2). And $Q$ is not empty, since $\zs$ is the
+only morphism $I \to I$ with one output, while there are other
+scalars.
 
-(b) Let $h_\infty \in \Kc(I, Q)$ have the coefficient $\infty$ at each
-configuration that consists of one literal $\sy a^\pm(t)$, with $\sy a$ in
-$Q$, and of plain terms, and let $s_\infty$ be the scalar with the
-coefficient $\infty$ at each configuration without literals. Every $h \in \Kc(I, Q)$ has $h \le
-h_\infty$, so $x \circ h \le x \circ h_\infty \le s_\infty$, and some $h$
+(b) Let $h_\infty \colon I \to Q$ be the morphism with one output with
+the coefficient $\infty$ at each configuration that consists of one
+literal $\sy a^\pm(t)$, with $\sy a$ in $Q$, and of plain terms, and let
+$s_\infty$ be the scalar with the coefficient $\infty$ at each
+configuration without literals. Every morphism $h \colon I \to Q$ with
+one output has $h \le h_\infty$, so $x \circ h \le x \circ h_\infty \le s_\infty$, and some $h$
 has $x \circ h = s_\infty$. So $h_\infty$ is the one $h$ with
 $\Theta_I(h) = s_\infty$.
 
@@ -359,7 +361,8 @@ on $\sy c$. So $x \circ h = f$ would have a clause with two literals on
 $\sy c$, which it has not. By~(a), every clause of $x$ thus has exactly
 one literal.
 
-(e) For $g \in \Kc(I, Q)$, a connected complete interaction of $g + x$ on
+(e) For a morphism $g \colon I \to Q$ with one output, a connected
+complete interaction of $g + x$ on
 $Q$ then links one instance of a clause $E$ of $g$ to one instance of a
 clause $E'$ of $x$, and has no automorphism but the identity. So
 $\Theta_I(g)(K) = \sum_E g(E) \, H(E, K)$, where $H(E, K)$ is the sum of
@@ -448,8 +451,9 @@ which sends $f$ to $\pk_S(f)$. Then $N(g)$ and $\eta_{(R, \varphi)}$ are
 the images under it of $g \circ \der_{(R, \varphi)} = g \circ \dec(R)$
 and of $\mathrm{id}_{J(R, \varphi)} = \varphi$.
 
-(2) The argument uses only that $\mathbf{L} := \Kar(\Kc)$ has finite products
-and that $J$ is strict symmetric monoidal (Lemma~\ref{lem:cartesian}).
+(2) Given~(1), the argument uses only that $\mathbf{L} := \Kar(\Kc)$ has
+finite products and that $J$ is strict symmetric monoidal
+(Lemma~\ref{lem:cartesian}).
 For objects $\Phi$ and $\Phi'$ of $\mathbf{L}$, write $\Phi \times \Phi'$
 for their product, $I = (I, \zs)$ for the terminal object, and
 $\omega_\Phi \colon \Phi \to I$ and $\Delta_\Phi \colon \Phi \to \Phi
@@ -466,7 +470,7 @@ maps $\nu_0 \colon I \to N(I, \zs)$ and $\nu_{\Psi, \Psi'} \colon N\Psi
 \times N\Psi' \to N(\Psi \otimes \Psi')$ are the images under the
 adjunction of $\mathrm{id}_{(I, \zs)} = \zs$ and of $\der_\Psi \otimes
 \der_{\Psi'}$. By Theorem~\ref{thm:exponential}(1), $\nu_0 =
-\pk_\emptyset(\zs) = \zs$, and $\nu_{\Psi, \Psi'} = \pk_{R \otimes
+\pk_I(\zs) = \zs$, and $\nu_{\Psi, \Psi'} = \pk_{R \otimes
 S}(\varphi \circ \dec(R) + \psi \circ \dec(S))$ for $\Psi = (R, \varphi)$
 and $\Psi' = (S, \psi)$; and $m$ is the image of $\nu$ under $J$. So $(JN,
 \der, J\eta N, m)$ is a symmetric monoidal comonad
@@ -536,9 +540,9 @@ closed category \cite[\S2.2.1 and Cor.~8]{Benton1994}.
 \end{itemize}
 
 Finally, for a point $u$ of $(R, \varphi)$, ${!u} = \pk_R(u \circ
-\dec(\emptyset)) = \pk_R(\dec(\emptyset)) + \pk_R(u)$, where
-$\dec(\emptyset) = [\sy b^-(\nil)]$ and $u \circ \dec(\emptyset) =
-\dec(\emptyset) + u$ executes nothing. Composing with $m_I = \zs$ keeps
+\dec(I)) = \pk_R(\dec(I)) + \pk_R(u)$, where
+$\dec(I) = [\sy b^-(\nil)]$ and $u \circ \dec(I) =
+\dec(I) + u$ executes nothing. Composing with $m_I = \zs$ keeps
 the clauses without literals on the source (Lemma~\ref{lem:surviving}(2)),
 which are those of $\pk_R(u)$. \qed
 
@@ -547,22 +551,22 @@ which are those of $\pk_R(u)$. \qed
 % ---------------------------------------------------------------------------
 
 Suppose that $f \colon \{\sy b\} \to S$ and $g \colon S \to \{\sy b\}$
-in $\Prog$ have $g \circ f = \symm(\emptyset)$ and $f \circ g =
+in $\Prog$ have $g \circ f = \symm(I)$ and $f \circ g =
 \mathrm{id}_S$. If $S$ is empty, nothing is executed and $g \circ f = f +
 g$, whose clauses have literals on the source of $f$ only or on the
-target of $g$ only, unlike the clause of $\symm(\emptyset)$. Otherwise
-$\symm(\emptyset) \circ g = g \circ f \circ g = g$ and $f \circ
-\symm(\emptyset) = f$. The literals of $\symm(\emptyset) \circ g$ on its
-target are those of instances of $\symm(\emptyset)$, so every literal of
+target of $g$ only, unlike the clause of $\symm(I)$. Otherwise
+$\symm(I) \circ g = g \circ f \circ g = g$ and $f \circ
+\symm(I) = f$. The literals of $\symm(I) \circ g$ on its
+target are those of instances of $\symm(I)$, so every literal of
 $g$ on its target has the argument $\nil$; likewise every literal of $f$
 on its source has the argument $\nil$. So the links of $f \circ g$
 equate $\nil$ with $\nil$ and bind no variable. Its literals on $S$ come from instances of $g$, and
 those on the copy $S'$ of its target from instances of $f$, which share
 no variable; so none of its clauses has a variable on both $S$ and $S'$,
 but the wires of $\mathrm{id}_S$ have one. An isomorphism between
-$(\{\sy b\}, \symm(\emptyset))$ and $S$ in $\Kar(\Prog)$ would be such a
+$(\{\sy b\}, \symm(I))$ and $S$ in $\Kar(\Prog)$ would be such a
 pair. And $(I, \zs)$ is an object of $\Prog$ with ${!(I, \zs)} = (\{\sy
-b\}, \symm(\emptyset))$. \qed
+b\}, \symm(I))$. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{thm:exponential-types}}\label{copying:app-exponential-types}
@@ -600,14 +604,14 @@ and $v$ of $A_2$ and a map $g \colon A \to A'$:
   + \psi \circ v) = \pk_{R \otimes S}(u + v)$, by
   Lemma~\ref{lem:packing}(4), independent parts and
   Lemma~\ref{lem:packing}(1), as $\pk_R(u) + \pk_S(v)$ has one output;
-\item $m_I \circ \zs = \zs = \pk_\emptyset(\zs)$.
+\item $m_I \circ \zs = \zs = \pk_I(\zs)$.
 \end{itemize}
 Each result is a point of the target: $u$ of $A$ and $\zs$ of $\unitp$;
 $\pk_{\{\sy b\}}(\pk_R(u))$ of ${!{!A}}$, and $\pk_R(u)' + \pk_R(u)''$
 of ${!A} \tp {!A}$, as $\pk_R(u)$ is a point of ${!A}$; $\pk_{R'}(g
 \circ u)$ of ${!A'}$, as $g \circ u$ is a point of $A'$; $\pk_{R \otimes
 S}(u + v)$ of ${!(A \tp A_2)}$, as $u + v$ is a point of $A \tp A_2$; and
-$\zs = \pk_\emptyset(\zs)$ of ${!\unitp}$. So the structure maps are maps
+$\zs = \pk_I(\zs)$ of ${!\unitp}$. So the structure maps are maps
 of \tgt\ types. The forgetful
 functor is faithful and preserves the $*$-autonomous structure
 (Lemma~\ref{lem:karoubi}), so the equations that define a linear
@@ -618,7 +622,7 @@ $\Kar(\Prog)$; and a morphism of coalgebras between free coalgebras of
 \emph{Hyland and Schalk's condition.} Drawn as $\kappa_I(s) = m_I \circ
 s$ for every scalar $s$, their condition that $\kappa$ be monoidal would
 give, with their condition $\weak_I \circ \kappa_I(s) = \mathrm{id}_I$,
-that every scalar is $\weak_I \circ m_I \circ s = \mathrm{id}_I$. That
+that every scalar $s = \weak_I \circ m_I \circ s$ is $\mathrm{id}_I$. That
 fails here, and already for relations, to which their Examples~5.15(2)
 apply their Proposition~5.13 \cite{HylandSchalk2003}. We read it as
 $\kappa_I(\mathrm{id}_I) = m_I$, which holds here (take $u =
