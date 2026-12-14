@@ -195,6 +195,75 @@ theorem snakeReverse_middle_series (X : SignedInterface B) :
     ac_rfl
   rw [hsum,T.execute_snakeReverseLayout]
 
+
+/-- Unique original port in X*⊗I. -/
+noncomputable def snakeReverseInputEquiv (X : SignedInterface B) :
+    X.Port ≃ (T.tensorObj X SignedInterface.empty).Port :=
+  Equiv.ofBijective (fun b => T.tensorPortEquiv X SignedInterface.empty (.inl b))
+    ⟨fun a b h => Sum.inl.inj ((T.tensorPortEquiv X SignedInterface.empty).injective h),
+      fun c => by
+        obtain ⟨b,rfl⟩ := (T.tensorPortEquiv X SignedInterface.empty).surjective c
+        cases b with
+        | inl b => exact ⟨b,rfl⟩
+        | inr b => exact False.elim (Finset.notMem_empty _ b.2)⟩
+
+theorem snakeReverse_middle_arrow (X : SignedInterface B) :
+    Tagged.compose
+      (Tagged.compose (T.tensorArrow (Tagged.identity X.dual) (T.coevaluation X))
+        (T.associatorPorts X.dual X X.dual).symm.arrow)
+      (T.tensorArrow (T.evaluation X) (Tagged.identity X.dual)) =
+      ((T.rightUnitorPorts X.dual).trans (T.leftUnitorPorts X.dual).symm).arrow := by
+  apply Subtype.ext
+  rw [T.snakeReverse_middle_series]
+  let e := (T.rightUnitorPorts X.dual).trans (T.leftUnitorPorts X.dual).symm
+  let d := T.snakeReverseInputEquiv X.dual
+  change portSeries (Tagged.tagPerm Tagged.returnPerm)
+    (Tagged.layoutSeries X.dual T.snakeReverseLayout 0 4) = e.series 0 1
+  unfold Tagged.layoutSeries
+  rw [← present_port]
+  have he (b : X.dual.Port) : e.equiv (d b) =
+      T.tensorPortEquiv SignedInterface.empty X.dual (.inr b) := by
+    change (T.leftUnitorPorts X.dual).equiv.symm
+      ((T.rightUnitorPorts X.dual).equiv
+        (T.tensorPortEquiv X.dual SignedInterface.empty (.inl b))) = _
+    rw [T.rightUnitorPorts_inl]
+    apply (T.leftUnitorPorts X.dual).equiv.injective
+    rw [Equiv.apply_symm_apply,T.leftUnitorPorts_inr]
+  let P := portClause (Tagged.tagPerm Tagged.returnPerm) ∘
+    Tagged.layoutClause X.dual T.snakeReverseLayout 0 4
+  have hcl (b : X.dual.Port) : P b = e.clause 0 1 (d b) := by
+    have hs : (T.tensorObj X.dual SignedInterface.empty).sign (d b) = X.dual.sign b :=
+      T.tensorPort_sign X.dual SignedInterface.empty (.inl b)
+    change
+      [Item.literal ⟨(X.dual.sign b).flip,(Tagged.returnPerm 0,T.left b.1),.var 0⟩,
+       Item.literal ⟨X.dual.sign b,(Tagged.returnPerm 2,T.right b.1),.var 0⟩] =
+        e.clause 0 1 (d b)
+    rw [Tagged.returnPerm_zero,Tagged.returnPerm_two]
+    unfold PortIso.clause
+    rw [he,hs]
+    rfl
+  funext C
+  let E : {b : X.dual.Port // Configuration.mk (P b) = C} ≃
+      {b : (T.tensorObj X.dual SignedInterface.empty).Port //
+        Configuration.mk (e.clause 0 1 b) = C} :=
+    d.subtypeEquiv (fun b => by rw [hcl b])
+  exact E.tsum_eq (fun _ => (1 : ENNReal))
+
+/-- Opposite snake by native execution and structural inverses. -/
+theorem snake_second (X : SignedInterface B) :
+    Tagged.compose
+      (Tagged.compose (T.rightUnitorPorts X.dual).symm.arrow
+        (Tagged.compose
+          (Tagged.compose (T.tensorArrow (Tagged.identity X.dual) (T.coevaluation X))
+            (T.associatorPorts X.dual X X.dual).symm.arrow)
+          (T.tensorArrow (T.evaluation X) (Tagged.identity X.dual))))
+      (T.leftUnitorPorts X.dual).arrow = Tagged.identity X.dual := by
+  rw [T.snakeReverse_middle_arrow, ← PortIso.arrow_trans]
+  rw [← Tagged.compose_assoc (T.rightUnitorPorts X.dual).symm.arrow
+      (T.rightUnitorPorts X.dual).arrow (T.leftUnitorPorts X.dual).symm.arrow,
+    PortIso.arrow_symm_trans, Tagged.identity_compose, PortIso.arrow_symm_trans]
+
+
 end TensorPorts
 end SeriesAtOne
 end Contraction
