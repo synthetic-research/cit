@@ -61,7 +61,7 @@ theorem single_slot_configuration (L : Clause Symbol) :
   have he : L.map (Item.rename (slot 0)) = L.map (Item.rename p) := by
     apply List.map_congr_left
     intro e he
-    exact rename_congr fun x hx => (hp x (mem_varSet.2 ⟨e, he, hx⟩)).symm
+    exact Item.subst_congr fun x hx => by rw [hp x (mem_varSet.2 ⟨e, he, hx⟩)]
   rw [he, Configuration.mk_map_rename]
 
 /-- A singleton's identity substitution is principal because there
