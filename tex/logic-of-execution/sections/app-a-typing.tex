@@ -642,6 +642,29 @@ and read on counts.
 At each atom of $C$, both rays of $g_\alpha$, which are literals, lie at
 the address of that atom.
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \foreach \j in {1, 2, 3, 4} {
+    \node[ts box, minimum width=12mm] (Q\j) at (3.2*\j - 3.2, 0) {$Q_{\j}$};
+  }
+  % odd j: every attachment but o_2, glued to Q_{j+1}
+  \draw[ts link] (Q1.north east) to[bend left=30]
+    node[above, ts symbol] {$o_1, o_3, \ldots$} (Q2.north west);
+  \draw[ts link] (Q3.north east) to[bend left=30]
+    node[above, ts symbol] {$o_1, o_3, \ldots$} (Q4.north west);
+  % even j: o_2 glued to Q_{j+1}
+  \draw[ts link] (Q2.east) -- node[above, ts symbol] {$o_2$} (Q3.west);
+  \draw[ts link] (Q4.south) to[out=-90, in=-90, looseness=0.35]
+    node[below, ts symbol] {$o_2$} (Q1.south);
+\end{tikzpicture}
+\caption{The ring of the proof of Proposition~\ref{prop:two-ray-basis}(3),
+for $k = 4$. Each arc stands for instances of $g_{\mathtt{l}}$ or
+$g_{\mathtt{r}}$, one for each attachment it names, each joining that
+attachment in one copy to the same attachment in the next.}
+\label{typing:fig:ring}
+\end{figure}
+
 \begin{proof}
 (1) For locations $\alpha = (A, i, t)$ and $\beta = (B, i, u)$, let $\rho$
 exchange $\sy p_A$ with $\sy p_B$ if $A \ne B$, and $\mathtt{l}$ with
@@ -738,25 +761,3 @@ by removing the instance of $g_d$. So $T + g_{\mathtt{l}} +
 g_{\mathtt{r}}$ has infinitely many classes again.
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=0.9]
-  \foreach \j in {1, 2, 3, 4} {
-    \node[ts box, minimum width=12mm] (Q\j) at (3.2*\j - 3.2, 0) {$Q_{\j}$};
-  }
-  % odd j: every attachment but o_2, glued to Q_{j+1}
-  \draw[ts link] (Q1.north east) to[bend left=30]
-    node[above, ts symbol] {$o_1, o_3, \ldots$} (Q2.north west);
-  \draw[ts link] (Q3.north east) to[bend left=30]
-    node[above, ts symbol] {$o_1, o_3, \ldots$} (Q4.north west);
-  % even j: o_2 glued to Q_{j+1}
-  \draw[ts link] (Q2.east) -- node[above, ts symbol] {$o_2$} (Q3.west);
-  \draw[ts link] (Q4.south) to[out=-90, in=-90, looseness=0.35]
-    node[below, ts symbol] {$o_2$} (Q1.south);
-\end{tikzpicture}
-\caption{The ring of the proof of Proposition~\ref{prop:two-ray-basis}(3),
-for $k = 4$. Each arc stands for instances of $g_{\mathtt{l}}$ or
-$g_{\mathtt{r}}$, one for each attachment it names, each joining that
-attachment in one copy to the same attachment in the next.}
-\label{typing:fig:ring}
-\end{figure}
