@@ -1,4 +1,5 @@
-import Contraction.SeriesAtOneTensorInterchange
+import Contraction.SeriesAtOneWires
+import Contraction.SeriesAtOnePorts
 
 /-!
 # Structural wire programmes
