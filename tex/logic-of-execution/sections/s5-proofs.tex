@@ -616,9 +616,14 @@ Theorem~\ref{thm:plain-terms}, whatever the set of the augmentations that
 they accept. Raising coefficients is another matter. At $\Ffin$, $w$ plus
 an instance of it is not a uniform point of $\alpha^* \tm \alpha$,
 although it is one at $\Fset$, and neither is $\lambda w$ for $\lambda >
-1$: interpret $\alpha$ by the \tgt\ type $\ival{\cl\eqto{u}}{\cl\eqto{u}}$,
-where $u := [\sy a^+(y)]$, and test with clauses of every length $j$, of weight $2^{-j}$ or
-$\lambda^{-j}$, which count the cappings (Appendix~\ref{proofs:app-beyond}).
+1$. Interpret $\alpha$ by the \tgt\ type
+$\ival{\cl\eqto{u}}{\cl\eqto{u}}$, where $u := [\sy a^+(y)]$. By
+Lemma~\ref{lem:stars}, the clause $[\sy a^-(y_1), \dots, \sy a^-(y_j)]$
+meets $u$ in $\emptyconf$, but it meets the image $u + [\sy a^+(c_0)]$
+of $u$ under the first series in $2^j \emptyconf$, and the image $\lambda
+u$ under the second in $\lambda^j \emptyconf$. So the sums of these
+clauses over $j \ge 1$, with the weights $2^{-j}$ or $\lambda^{-j}$, are
+tests that the images fail (Appendix~\ref{proofs:app-beyond}).
 
 % ===========================================================================
 \subsection{Compatible types}\label{sec:slack-proofs}
