@@ -87,6 +87,43 @@ free of `A`, with `U` on `A ∪ B`. They use the frames of
 isomorphism to the isomorphisms of expansions is stated there for two interactions. Example 6.34,
 Remark 6.35 and Corollary 6.36 are not formalised.
 
+## Quantitative contextual observation
+
+The quantitative research formalisation extends the existing weighted execution,
+rather than defining a second execution calculus. Its scope is finite indexed
+two-literal source presentations with nonnegative extended-real weights, fresh
+constants for symbolic reconstruction, and arbitrary nonnegative scalar tests.
+The following modules provide the quantitative normal forms and actual scanner
+lower bound developed in [research issue #660](https://github.com/synthetic-research/transcendental-syntax/issues/660).
+
+| Module | Formalised result |
+| --- | --- |
+| `Contraction/QuantitativeCycle.lean` | Indexed cycle and scalar interaction correspondences. |
+| `Contraction/QuantitativeFibreSum.lean` | Finite weighted fibres and symmetry-weighted sums. |
+| `Contraction/QuantitativeTomography.lean` | Ground reverse probes and their matching weights. |
+| `Contraction/QuantitativeProbeSeries.lean` | Exact reverse-probe harmonic series, scalar offsets and finite-focus tomography. |
+| `Contraction/QuantitativeZeta/NormalForms.lean` | Fresh-instance reconstruction, weighted aggregation, infinity masking and canonical finite-family normal forms. |
+| `Contraction/QuantitativeZeta.lean` | Actual scalar adequacy under replacement, masking, relabelling, aggregation and common-support normalisation. |
+| `Contraction/QuantitativeZeta/Focus.lean` | Complete finite, GoI and unit focus classifications and minimum finite-presentation rank. |
+| `Contraction/QuantitativeZeta/ScannerTransport.lean` | Concrete broad/fine residual ranks, the actual hidden scanner's weight and residual, scalar erasure and clause-variant transport. |
+| `Contraction/QuantitativeZeta/ScannerObservation.lean` | Canonical contextual observation of actual weighted hiding and the lower bound `scanner_hidden_presentation_rank_lower_bound`; exact correspondence to original operand indices. |
+
+The scanner lower bound is 2^D for the left-hole presentation rank of any
+observationally equivalent finite flat presentation under the explicit fresh
+symbol supply, finite positive source/broad weight and zero source offset
+hypotheses. The competitor may have a nonnegative scalar offset. This is not
+a lower bound on arbitrary compressed representations or on observation time.
+The below-unit focus uses real nonnegative test weights, not just rational ones.
+
+The complete mathematical formalisation passed strict CI at
+[`c65fb20`](https://github.com/synthetic-research/transcendental-syntax/commit/c65fb2022e069c6ca4e8faeb123c041cae7d9283)
+([run 49254187470](https://github.com/synthetic-research/transcendental-syntax/actions/runs/49254187470));
+the first module extraction also passed at
+[`5be75a5`](https://github.com/synthetic-research/transcendental-syntax/commit/5be75a55549774c44bf6cefd5b7fc386e088ad92)
+([run 49255199458](https://github.com/synthetic-research/transcendental-syntax/actions/runs/49255199458)).
+The finer module split retains the mathematical theorem statements and proofs;
+its new checkpoint requires a fresh strict build and audit.
+
 ## Build and check
 
 From this directory:
