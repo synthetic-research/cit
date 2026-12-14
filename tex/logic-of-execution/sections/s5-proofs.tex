@@ -114,7 +114,7 @@ focus.
 \begin{proof}
 Let $u'$ be obtained from a point $u$ by adding a plain term to the
 configuration of one index of a programme that presents $u$, and compute
-$x \circ u$ with this programme, as Lemma~\ref{lem:at-one} allows. The instances of the
+$x \circ u$ with this programme, as rule (X1) allows. The instances of the
 changed index keep their literals, so the interactions before and after
 the change correspond, with the same links, equations, weights and
 automorphisms; only residuals change, and the augmentation of an
@@ -144,7 +144,7 @@ By Proposition~\ref{prop:uniform}(1), it suffices that $\pol\eqto{u} \le
 By independent parts, $x \circ (u + \emptyconf) = x \circ u +
 \emptyconf$, which these foci accept when they accept $x \circ u$.
 At $\Ffin$, lowering the coefficients of $u$ lowers those of $x \circ u$,
-by Lemma~\ref{lem:at-one}, and so keeps the augmentation finite. At $\Fset$, orthogonality
+by rule (X1), and so keeps the augmentation finite. At $\Fset$, orthogonality
 depends only on the residuals of the accepted interactions of clauses with
 nonzero weights. Changing nonzero weights keeps them; an interaction that
 uses an instance of a clause is an instance of one that uses the clause,
@@ -220,7 +220,7 @@ Figure~\ref{fig:interval}, as the interpretations used later in this
 section do. This says that such atoms are needed, not why they suffice:
 the interval picture of Section~\ref{sec:types} explains the categories,
 the ends and the formulas, but it does not derive
-Theorem~\ref{thm:later}(4). Table~\ref{tab:recovers} sums up.
+Theorem~\ref{thm:later}(4). Table~\ref{tab:recovers} sums up.\label{sec:recovers}
 
 \begin{table}[ht]
 \centering
@@ -336,8 +336,8 @@ without its literals on $A$.
 % status: by hand, proof in the paper
 
 \begin{proof}
-The programme of the clauses of $\sigma$ and of $\tau$, with their
-weights, computes $(\sigma + \tau)_A$ (Lemma~\ref{lem:at-one}). By the
+By rule (X1), the programme of the clauses of $\sigma$ and of $\tau$,
+with their weights, computes $(\sigma + \tau)_A$. By the
 condition on signs, no link joins two instances of clauses of $\sigma$,
 or two of clauses of $\tau$. An instance of a clause of $\tau$ has one
 literal, on $A$, so it has at most one link, and alone it is not complete
@@ -556,10 +556,10 @@ Fix a focus $\foc$.
   $\foc(s')$ whenever $\foc(s)$ and $s'(E) \le s(E)$ for every
   configuration $E$, then, with \intv\ types and with \tgt\ types, $\zs$
   is a uniform point of every formula that has one.
-\item If $\foc$ is $\false$, or accepts a scalar other than $\zs$ and has
-  a finite $M_E := \sup_{\foc(s)} s(E)$ for every configuration $E$
-  without literals, then, with \tgt\ types, every series on the interface
-  of $D^* \tm D$ is a uniform point.
+\item If $\foc \ne \eqto{\zs}$, and $M_E := \sup_{\foc(s)} s(E)$ is
+  finite for every configuration $E$ without literals, then, with \tgt\
+  types, every series on the interface of $D^* \tm D$ is a uniform
+  point.
 \end{enumerate}
 The series $u + c$ and $\zs$ are not series of proof nets, so in each
 case these kinds do not characterise the proofs at $\foc$.
@@ -582,7 +582,8 @@ its points are $\pol(\true) = \false$; likewise $D$ has no point. So
 every series is a map $D \to D$, that is, a point of $D^* \tm D$
 (Theorem~\ref{thm:interval-formulas}(2)).
 
-Otherwise the proof has three steps. First, let $A$ be a \tgt\ type with
+Otherwise $\foc$ accepts a scalar other than $\zs$, and the proof has
+three steps. First, let $A$ be a \tgt\ type with
 a point $u$ and a test $x$, and $f$ a map $A \to A$. For a configuration
 $E$ without literals, the coefficient of $E$ in $x \circ f^n \circ u$ is
 at least $n f(E)$, and at most $M_E$, as $f^n \circ u$ is a point of
@@ -611,9 +612,9 @@ point, and again every series is a map $D \to D$.
 
 At the five foci, (1) applies with $c = \emptyconf$ at $\Ffin$, $\FGoI$
 and $\Fset$, and (2) at $\Ffin$: these are the cases of
-Proposition~\ref{prop:beyond-linkings}. A focus $\foc \le \Fone$ is
-$\false$, or accepts a scalar of augmentation $1$, and the scalars it
-accepts have coefficients at most $1$; so (3) applies to it, which proves
+Proposition~\ref{prop:beyond-linkings}. A focus $\foc \le \Fone$
+rejects $\zs$, whose augmentation is $0$, and the scalars it accepts
+have coefficients at most $1$; so (3) applies to it, which proves
 Theorem~\ref{thm:later}(2). With \intv\ types, (3) fails at $\Fe$, by
 Theorem~\ref{thm:later}(4). A focus that reads only finitely many
 coefficients, as $\FGoI$ does, is another case of~(1).
@@ -657,3 +658,197 @@ is not a map from this type to itself, nor a point of $\alpha^* \tm
 \, \emptyconf$ and $\lambda u$ in $\infty \cdot \emptyconf$. So neither
 series is a uniform point for \tgt\ types, nor, by
 Proposition~\ref{prop:uniform}(2), for \intv\ types.
+
+% ===========================================================================
+\subsection{Compatible types}\label{sec:slack-proofs}
+% ===========================================================================
+
+The points of an \intv\ or \tgt\ type form a closed predicate, which
+contains, with a point, every series that passes all the tests that the
+point passes; most of the series of Section~\ref{sec:beyond-linkings}
+were found in this way. \Compat\ types close nothing: an interpretation
+chooses the points and the tests of each atom, and the points of $A \ctp
+B$ are only the sums of points. Do they characterise the proofs?
+
+Take $\alpha^* \tm \alpha$ once more, and interpret $\alpha$ by
+\[
+  A := \bigl(\{\sy a\},\ \eqto{[\sy a^+(y)]},\ \eqto{[\sy a^-(y)]}\bigr),
+\]
+a \compat\ type at every focus that accepts $\emptyconf$, as $[\sy
+a^-(y)]$ meets $[\sy a^+(y)]$ in $\emptyconf$. The points of $A^* \ctm A$ are the maps $A \to
+A$ (Proposition~\ref{prop:compatible-maps}(1)), the series $f$ with $f
+\circ [\sy a_1^+(y)] = [\sy a_2^+(y)]$ and $[\sy a_2^-(y)] \circ f = [\sy
+a_1^-(y)]$. By Lemma~\ref{lem:stars}, $f \circ [\sy a_1^+(y)]$ is the sum
+of the clauses of $f$ without their literals on $\sy a_1$, with their
+weights. So each clause of $f$ has one literal on $\sy a_2$, whose
+argument is a variable, and no plain term, and the weights of $f$ add up
+to $1$; likewise with $\sy a_1$ and $\sy a_2$ exchanged. Hence $f =
+\lambda w + (1 - \lambda) [\sy a_1^-(y), \sy a_2^+(y')]$ for some $\lambda$
+in $[0, 1]$. Interpreting $\alpha$ by $(\{\sy a\}, \eqto{[\sy a^+(c_0)]},
+\eqto{[\sy a^-(c_0)]})$ instead, $f$ sends $[\sy a_1^+(c_0)]$ to $\lambda
+[\sy a_2^+(c_0)] + (1 - \lambda) [\sy a_2^+(y')]$, which is $[\sy
+a_2^+(c_0)]$ only when $\lambda = 1$. So in these two interpretations
+the type of $\alpha^* \tm \alpha$ has the one common point $w$, which is
+a uniform point by the theorem below. The first interpretation alone rejects $w + \emptyconf$,
+$\lambda w$ for $\lambda \ne 1$, $w$ with a plain term and $w$ plus an
+instance. For a general formula, tests built from the
+switchings take the place of $[\sy a^-(y)]$.
+
+\paragraph{Unary interpretations and block tests.} A \emph{unary}
+interpretation assigns to each atom $\alpha$ a \compat\ type $(\{\sy a\},
+U_\alpha, X_\alpha)$ in which the points satisfying $U_\alpha$ are single
+literals $[\sy a^+(t)]$, the tests satisfying $X_\alpha$ are single
+literals $[\sy a^-(t')]$, there is at least one of each, and each such
+$t$ unifies with each such $t'$, renamed apart. Then every test of
+$\alpha$ meets every point in $\emptyconf$, so this is a \compat\ type at
+every focus that accepts $\emptyconf$. The \emph{free} interpretation
+gives every atom the point $[\sy a^+(y)]$ and the test $[\sy a^-(y)]$
+alone. Given a switching of a formula and a test $\tau^i$ of each leaf
+$i$, a single literal at $i$, the \emph{block test} of a block $b$ is the
+product $\tau^b := \prod_{i \in b} \tau^i$: one clause, with a literal at
+each leaf of $b$ and no variable in two literals. To execute a leaf is to
+execute its symbol.
+
+\begin{lemma}\label{lem:block-tests}
+Let $u$ be a point of a formula $F$ in a unary interpretation, and
+$\tau^b$ the block tests of a switching of $F$.
+\begin{enumerate}
+\item $\sum_b \tau^b$ is a test of $F$.
+\item For each block $b$, executing the leaves outside $b$ in $u +
+  \sum_{b' \ne b} \tau^{b'}$ gives $\sum_{i \in b} v^i$, where $v^i$ is a
+  point of the leaf $i$.
+\item Executing all the leaves in $u + \sum_b \tau^b$ gives
+  $\emptyconf$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-compatible}) is an induction on $F$
+that rests on one computation. Let $v^i$ be a point of each leaf $i$ of a
+set $b$, and $E$ a configuration without literals at these leaves. By
+Lemma~\ref{lem:stars}, executing these leaves in $\sum_{i \in b} v^i +
+\tau^b E$ gives $E$: each literal of $\tau^b$ is capped by the single
+literal $v^i$, and the equations, one for each leaf, are solvable, as
+unary interpretations ask, without binding a variable of $E$. With $E =
+\emptyconf$ this gives~(3) from~(2). A tensor merges two blocks, and the
+test of the merged block is the product of their tests; executing the
+leaves of one premise turns this product back into the test of the
+other's block.
+
+\begin{proof}[Proof of Theorem~\ref{thm:later}(3)]
+The series of a proof net is a uniform point, at every focus: the
+induction of Lemma~\ref{lem:nets-uniform}, without the mix rule, goes
+through for \compat\ types, with Proposition~\ref{prop:compatible-maps}
+in place of Theorem~\ref{thm:interval-formulas} and with the
+functoriality of $\ctp$ (Appendix~\ref{proofs:app-compatible}).
+
+Conversely, let $u$ be a uniform point of a formula $F$. In a unary
+interpretation, take a switching, a test $\tau^i$ of each leaf, and the
+accepted interactions of $u + \sum_b \tau^b$ on the symbols of all the
+leaves. Their links join instances of clauses of $u$ to instances of
+block tests, as the signs at a leaf are opposite. By
+Lemma~\ref{lem:block-tests}(3), the execution is $\emptyconf$: there is
+an accepted interaction, the accepted interactions have the total weight
+$1$, and each has the residual $\emptyconf$. Five steps follow
+(Appendix~\ref{proofs:app-compatible}).
+\begin{enumerate}
+\item[(a)] \emph{An accepted interaction is a tree, with one instance of
+  each block test.} Removing the instances of one block test leaves
+  pieces that Lemma~\ref{lem:block-tests}(2) sees as single literals, so
+  each piece was linked to them once.
+\item[(b)] \emph{The sets of leaves of the clauses of $u$ partition the
+  leaves of $F$, and a clause has one literal at each of its leaves and
+  no plain term.} In the free interpretation, the part of an accepted
+  interaction beyond a leaf can be grafted onto any literal at that leaf,
+  and (a) applies to the result.
+\item[(c)] \emph{The clauses of $u$ with a given set $J$ of leaves have
+  the total weight $1$, and in every unary interpretation any choice of
+  one clause for each $J$, with the block tests, is accepted.}
+\item[(d)] \emph{Each clause of $u$ is a product of wires, each between a
+  leaf $\alpha$ and a leaf $\alpha^*$ of the same atom.} By~(c), in each
+  unary interpretation the arguments of a clause unify at once with those
+  of any tests at its leaves; and by Lemma~\ref{lem:block-tests}(2), the
+  literal that the other leaves leave at a leaf is a point of that leaf.
+  Only variables unify with both $c_0$ and $c_1$. So the point $[\sy
+  a^+(c_j)]$ and the test $[\sy a^-(c_j)]$ for every atom, for $j = 0$
+  and then $j = 1$, show that the arguments are variables; $c_0$ for one
+  atom and $c_1$ for the others, that a variable stays among the leaves of
+  one atom; the point $[\sy a^+(y)]$ with the two tests $[\sy a^-(c_0)]$
+  and $[\sy a^-(c_1)]$, and the converse, that it occurs at one leaf of
+  each sign at most; and the point $[\sy a^+(c_0)]$ with the test $[\sy
+  a^-(y)]$, and the converse, that it occurs at two leaves at least.
+\item[(e)] \emph{Each clause of $u$ is one wire.} Replace each atom
+  $\alpha$ of $F$ by $\alpha_0 \tp \alpha_1$, and interpret $\alpha$ by
+  the type $(\{\sy a\}, \eqto{[\sy a^+(c_0)] + [\sy a^+(c_1)]}, \eqto{[\sy
+  a^-(c_0), \sy a^-(c_1)]})$, which maps to and from the free
+  interpretation of $\alpha_0 \tp \alpha_1$. Composing $u$ with these maps
+  at the leaves gives a point of the new formula in the free
+  interpretation, in which a clause of $u$ with two wires would give two
+  clauses whose sets of leaves meet without being equal, against~(b).
+\end{enumerate}
+By (b) to~(e), $u$ is the series of a linking, and by~(a) its pairs and
+the blocks of any switching form a tree, so the linking is a proof net.
+\end{proof}
+
+The proof uses finitely many interpretations
+(Corollary~\ref{rem:slack-closed}), and the same interpretations serve
+\intv\ types at $\Fe$ (Section~\ref{sec:closed-proofs}).
+
+\begin{remark}\label{rem:slack}
+\Compat\ types are chosen: a point of an atom is whatever the
+interpretation says it is, and nothing is generated by tests. So they
+are not the behaviours of Girard and of Eng and Seiller, which are closed
+predicates. The focus hardly matters: it may accept every scalar, which
+gives the double glueing of Hyland and Tan \cite{Tan1997}. For \tgt\
+types, Proposition~\ref{prop:tight-proofs},
+Corollary~\ref{cor:intervals} and Theorem~\ref{thm:plain-terms} rule out
+every focus that a scalar $c \ne \zs$ keeps, every focus closed under
+lowering coefficients, every focus other than $\eqto{\zs}$ whose
+coefficients are bounded, every focus that reads finitely many
+coefficients, and every focus determined by the augmentation; for
+\intv\ types, all but the third. Whether some other focus lets them
+characterise the proofs is open (see the questions after
+Table~\ref{tab:recovers}). At $\Fone$,
+\tgt\ types characterise the proofs of one class of sequents among the
+series without plain terms (Theorem~\ref{thm:later}(5)), and for each
+such sequent seven interpretations suffice, by \tgt\ types generated by
+one or two points.
+
+Full completeness by double glueing is known for other categories. Tan
+proves it over relations \cite[Thm.~2.2.14]{Tan1997}. Schalk and Steele
+prove it, without the mix rule, over compact closed categories with
+finite biproducts that satisfy a weak completeness hypothesis, feeble full
+completeness \cite[Def.~2.7 and Thm.~4.24]{SchalkSteele2015}; their
+theorem does not cover $\Prog$, which has no finite products
+(Proposition~\ref{prop:no-products}). With the mix rule, Haghverdi proves
+it over categories obtained by $\mathrm{Int}$ from partially additive
+ones \cite[abstract, p.~iv, and Thm.~10.6.11,
+pp.~199--200]{Haghverdi2000}, and Schalk and Steele over those of their
+categories that are zero-sum-free, for the focus that accepts only the
+canonical map from the unit of the tensor to that of the par
+\cite[Fact~2.12 and Thm.~5.11]{SchalkSteele2015}. Here the mix rule
+fails: a linking with two components in a switching meets its block
+tests in $2 \emptyconf$, whereas Lemma~\ref{lem:block-tests}(3) asks
+$\emptyconf$ of a point. This comes from the chosen points and tests and
+their tensor and par, not from the focus: it holds even when the focus
+accepts $2 \emptyconf$. Other models that characterise the proofs by
+uniformity are Loader's totality spaces, for multiplicative linear logic
+with the mix rule \cite[Thm.~10]{Loader1994}, and Chu spaces, for
+multiplicative linear logic without it
+\cite{DevarajanHughesPrattPlotkin1999}; Girard claims the case of the
+identity \cite[annex~A.1]{Girard2022TS4}. For realisability over nets,
+Ragot, Seiller and Tortora de Falco state it for every sequent and the
+cut-free nets made of the syntactic forest of the sequent and of daimon
+links with two outputs at its leaves \cite[Thm.~88 and
+Rem.~68]{RagotSeillerTortoraDeFalco2025}; these nets pair the leaves, but
+not necessarily $\alpha$ with $\alpha^*$. In the case of a tensor, their
+proof assumes that the two subproofs have no propositional variable in
+common, without giving a reason
+\cite[App.~G.6]{RagotSeillerTortoraDeFalco2025}. Read literally, the
+hypothesis of their theorem is never met: their interpretation bases
+\cite[Def.~57]{RagotSeillerTortoraDeFalco2025} include the one that
+interprets every atom by the empty set of nets, which is a type in
+their sense, and in it no net realises a sequent; so the
+bases have to be restricted.
+\end{remark}
+% status: cited, Tan Thm 2.2.14; Schalk and Steele Thms 4.24 and 5.11; Haghverdi Thm 10.6.11; Loader Thm 10; Ragot, Seiller and Tortora de Falco Thm 88
