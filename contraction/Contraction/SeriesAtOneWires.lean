@@ -15,9 +15,10 @@ open TranscendentalSyntax
 open scoped ENNReal
 
 namespace SeriesAtOne
-namespace Tagged
 
-universe v
+universe u v
+
+namespace Tagged
 variable {Base : Type v}
 
 /-- The input end has reversed sign, the output end original sign. -/
@@ -128,8 +129,6 @@ theorem wire_selected_output_position (X : SignedInterface Base) {i j : ℕ}
 end Tagged
 
 section StarShape
-
-universe u
 variable {ι : Type u} {κ : Type u} {Symbol : Type v}
 
 /-- A centre instance comes from the ordinary source family. -/
