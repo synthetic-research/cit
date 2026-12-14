@@ -54,16 +54,16 @@ theorem geometric_fromBlocks_toBlocks₁₁
     Matrix.toBlocks_fromBlocks₂₁] at hbot
   rw [Matrix.neg_mul] at hbot htop
   have hb' : (1 - D) * G.toBlocks₂₁ = V * G.toBlocks₁₁ := by
-    exact neg_add_eq_zero.mp hbot
+    exact (neg_add_eq_zero.mp hbot).symm
   have hsol : G.toBlocks₂₁ = geometric D * V * G.toBlocks₁₁ := by
     calc
       G.toBlocks₂₁ = (geometric D * (1 - D)) * G.toBlocks₂₁ := by
-        rw [geometric_mul_one_sub D hD, one_mul]
-      _ = geometric D * ((1 - D) * G.toBlocks₂₁) := by rw [mul_assoc]
-      _ = geometric D * V * G.toBlocks₁₁ := by rw [hb', mul_assoc]
+        rw [geometric_mul_one_sub D hD, Matrix.one_mul]
+      _ = geometric D * ((1 - D) * G.toBlocks₂₁) := by rw [Matrix.mul_assoc]
+      _ = geometric D * V * G.toBlocks₁₁ := by rw [hb', Matrix.mul_assoc]
   have he : (1 - effectiveBoundary A U V D) * G.toBlocks₁₁ = 1 := by
     unfold effectiveBoundary
-    rw [← sub_sub, Matrix.sub_mul, Matrix.sub_mul]
+    rw [← sub_sub, Matrix.sub_mul]
     rw [hsol] at htop
     rw [← Matrix.mul_assoc, ← Matrix.mul_assoc] at htop
     simpa only [sub_eq_add_neg] using htop
