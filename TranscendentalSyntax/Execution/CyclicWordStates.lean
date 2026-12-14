@@ -206,6 +206,47 @@ theorem step_functional (R : ι → Term Symbol × Term Symbol)
     Term.subst_congr fun x hx => ha x (hr x hx)
   exact Subtype.ext (hρ'.symm.trans (he.trans hσ'))
 
+/-- Closed paths of a nonempty word in a partial-function graph are
+determined by their initial state. -/
+theorem finitePath_eq_of_root (R : ι → Term Symbol × Term Symbol)
+    (S : Symbol → Prop) (H : Nat) (w : List ι) (hn : 0 < w.length)
+    (hr : ∀ i, ∀ x ∈ (R i).2.vars, x ∈ (R i).1.vars)
+    {q q' : Fin w.length → State S H}
+    (hq : FiniteClosedPath R S H w q) (hq' : FiniteClosedPath R S H w q')
+    (hroot : q ⟨0, hn⟩ = q' ⟨0, hn⟩) : q = q' := by
+  have he : ∀ n (h : n < w.length), q ⟨n, h⟩ = q' ⟨n, h⟩ := by
+    intro n
+    induction n with
+    | zero => intro _; exact hroot
+    | succ n ih =>
+      intro hs
+      have hp : n < w.length := by omega
+      let i := w[n]
+      have hi : w[n]? = some i := List.getElem?_eq_getElem hp
+      have ha := hq ⟨n, hp⟩ i hi
+      have hb := hq' ⟨n, hp⟩ i hi
+      have hk : (⟨(n + 1) % w.length, Nat.mod_lt _ hn⟩ : Fin w.length) =
+          ⟨n + 1, hs⟩ := Fin.ext (Nat.mod_eq_of_lt hs)
+      change Step R S H i (q ⟨n, hp⟩)
+        (q ⟨(n + 1) % w.length, Nat.mod_lt _ hn⟩) at ha
+      change Step R S H i (q' ⟨n, hp⟩)
+        (q' ⟨(n + 1) % w.length, Nat.mod_lt _ hn⟩) at hb
+      rw [hk, ih hp] at ha
+      rw [hk] at hb
+      exact step_functional R S H i (hr i) ha hb
+  funext j
+  exact he j.val j.isLt
+
+/-- Exact correspondence using only the finite position domain. -/
+theorem localSolves_iff_finitePath (R : ι → Term Symbol × Term Symbol)
+    (w : List ι) (H : Nat) (f : Symbol → Symbol) (c : Symbol)
+    (S : Symbol → Prop) (hc : S c) (hf : ∀ a, S (f a))
+    (b : ι → Nat → Nat)
+    (hfit : ∀ i, Fits f (b i) H (R i).1 ∧ Fits f (b i) H (R i).2) :
+    (∃ σ, LocalSolves R w σ) ↔ ∃ q, FiniteClosedPath R S H w q :=
+  (localSolves_iff_closedPath R w H f c S hc hf b hfit).trans
+    (closedPath_iff_finite R S H c hc w)
+
 end Truncation
 end CyclicWord
 end TranscendentalSyntax
