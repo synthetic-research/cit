@@ -45,8 +45,8 @@ theorem cut_bounded (f : Symbol → Symbol) (c : Symbol) (S : Symbol → Prop)
     (hc : S c) (hf : ∀ a, S (f a)) (h : Nat) (t : Term Symbol) :
     BoundedGround S h (cut f c h t) := by
   induction t generalizing h with
-  | var x => exact .symbol h c hc
-  | symbol a => exact .symbol h (f a) (hf a)
+  | var x => simpa only [cut] using (BoundedGround.symbol h c hc)
+  | symbol a => simpa only [cut] using (BoundedGround.symbol h (f a) (hf a))
   | pair l r ihl ihr =>
     cases h with
     | zero => exact .symbol 0 c hc
