@@ -483,8 +483,7 @@ def isoRealizeAlong (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
       (realizePositions f γ (assignmentAlong f δ γ e) (e.toEquiv (collapsePositions f δ n))) =
       δ.instances.get n
     exact (realize_index f γ _ _).trans (by
-      simp only [assignmentAlong, originalIndex, Equiv.symm_apply_apply]
-      rfl)
+      simp only [assignmentAlong, originalIndex, Equiv.symm_apply_apply])
   linked_iff n m p q :=
     e.linked_iff (collapsePositions f δ n) (collapsePositions f δ m) p q
 
@@ -539,6 +538,25 @@ def realizeIso (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
     e.linked_iff ((realizePositions f γ x).symm n)
       ((realizePositions f γ x).symm m) p q
 
+/-- Read a refined isomorphism as an equality between two assignments
+on the transported numbered positions. -/
+private theorem transported_index (f : ι → κ)
+    (γ : TranscendentalSyntax.Interaction κ) (x y : Assignments f γ)
+    (e : InstanceIso (realize f γ x) (realize f γ y))
+    (n : Fin γ.instances.length) :
+    (y ((realizePositions f γ y).symm
+      (e.toEquiv (realizePositions f γ x n)))).1 = (x n).1 := by
+  let m := e.toEquiv (realizePositions f γ x n)
+  have he : (realize f γ y).instances.get m =
+      (realize f γ x).instances.get (realizePositions f γ x n) :=
+    e.index_eq (realizePositions f γ x n)
+  have hy : (realize f γ y).instances.get
+      (realizePositions f γ y ((realizePositions f γ y).symm m)) =
+      (y ((realizePositions f γ y).symm m)).1 :=
+    realize_index f γ y _
+  rw [Equiv.apply_symm_apply] at hy
+  exact hy.symm.trans (he.trans (realize_index f γ x n))
+
 /-- Conversely, a refined isomorphism determines a skeleton
 automorphism and transports the two assignments. -/
 def skeletonIso (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
@@ -547,33 +565,17 @@ def skeletonIso (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
   toEquiv := (realizePositions f γ x).trans
     (e.toEquiv.trans (realizePositions f γ y).symm)
   index_eq n := by
-    have he := e.index_eq (realizePositions f γ x n)
-    rw [realize_index] at he
-    have hy := realize_index f γ y
-      ((realizePositions f γ y).symm (e.toEquiv (realizePositions f γ x n)))
-    change (realize f γ y).instances.get
-      (realizePositions f γ y ((realizePositions f γ y).symm
-        (e.toEquiv (realizePositions f γ x n)))) = _ at hy
-    change (realize f γ y).instances.get
-    (realizePositions f γ y ((realizePositions f γ y).symm
-      (e.toEquiv (realizePositions f γ x n)))) = _ at hy
-  rw [Equiv.apply_symm_apply] at hy
-    have hxy := congrArg f (hy.symm.trans he)
-    rw [(y _).2, (x n).2] at hxy
-    exact hxy
+    let m := (realizePositions f γ y).symm (e.toEquiv (realizePositions f γ x n))
+    change γ.instances.get m = γ.instances.get n
+    exact (y m).2.symm.trans ((congrArg f (transported_index f γ x y e n)).trans (x n).2)
   linked_iff n m p q :=
     e.linked_iff (realizePositions f γ x n) (realizePositions f γ x m) p q
 
 theorem skeletonIso_preserves (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
     (x y : Assignments f γ) (e : InstanceIso (realize f γ x) (realize f γ y))
     (n : Fin γ.instances.length) :
-    (y ((skeletonIso f γ x y e).toEquiv n)).1 = (x n).1 := by
-  have he := e.index_eq (realizePositions f γ x n)
-  rw [realize_index] at he
-  have hy := realize_index f γ y
-    ((realizePositions f γ y).symm (e.toEquiv (realizePositions f γ x n)))
-  rw [Equiv.apply_symm_apply] at hy
-  exact hy.symm.trans he
+    (y ((skeletonIso f γ x y e).toEquiv n)).1 = (x n).1 :=
+  transported_index f γ x y e n
 
 /-- The equality relation in the fibre is exactly the orbit relation
 of the automorphisms of the collapsed skeleton acting on assignments. -/
