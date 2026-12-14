@@ -41,11 +41,10 @@ theorem coeff_regroup (f : AddMonoidAlgebra K (Nat × L)) (m : Nat) (b : L) :
     ((polynomialEquiv f : Polynomial (AddMonoidAlgebra K L)) :
       PowerSeries (AddMonoidAlgebra K L))).coeff b = _
   rw [Polynomial.coeff_coe, ← Polynomial.toFinsupp_apply]
-  change ((Polynomial.toFinsuppIso (AddMonoidAlgebra K L))
+  change (((Polynomial.toFinsuppIso (AddMonoidAlgebra K L))
     ((Polynomial.toFinsuppIso (AddMonoidAlgebra K L)).symm
-      (AddMonoidAlgebra.curryRingEquiv f))).coeff m |>.coeff b = _
-  rw [RingEquiv.apply_symm_apply]
-  rfl
+      (AddMonoidAlgebra.curryRingEquiv f))).coeff m).coeff b = _
+  rw [RingEquiv.apply_symm_apply]; rfl
 
 /-- A single marked edge becomes one ordinary monomial with a
 charge-algebra coefficient. -/
