@@ -2,9 +2,7 @@
 \section{Scope, related work, open problems}\label{sec:limitations}\label{sec:outlook}
 % ===========================================================================
 
-What has been shown, under which hypotheses, and what is left? This
-section states the scope of the results, places them among the work they
-answer or borrow from, and collects the questions that remain.
+What has been shown, under which hypotheses, and what is left?
 
 % ---------------------------------------------------------------------------
 \subsection{Scope}\label{sec:scope}
@@ -17,42 +15,48 @@ executed symbols, while Eng and Seiller's saturation, which \PaperI\ reads
 as structural maximality, links only the literals that have a partner
 (Section~\ref{sec:wires} and Appendix~\ref{app:typing}). We weight each
 interaction with its groupoid weight, and evaluate execution at $z = 1$,
-with weights in $[0, \infty]$. And the symbols of an interface carry one
+with coefficients in $[0, \infty]$. And the symbols of an interface carry one
 sign each, while a series may carry both signs on one symbol
 (Proposition~\ref{prop:trace}). Points and tests lie on interfaces, so a
 series with literals on other symbols must be executed on them first.
-Within this setting, the paper treats the multiplicatives without units
-and one exponential, and not the additives.
+Within this setting, the paper treats the multiplicatives, with their
+units, and one exponential, and not the additives; its characterisations
+of proofs concern unit-free multiplicative linear logic.
 
 \paragraph{What is proved, and where.}
-Each characterisation of the proofs of unit-free multiplicative linear
-logic holds for one kind of type at the foci it names, and
-Table~\ref{tab:recovers} records them. \Compat\ types characterise the
-proofs at every focus that accepts $\emptyconf$, so at each of the five
-foci (Theorem~\ref{thm:later}(3)). \Intv\ types characterise them at $\Fe$
-(Theorem~\ref{thm:later}(4)); they fail at $\Fone$
-(Theorem~\ref{thm:plain-terms}), and at $\Ffin$, $\FGoI$ and $\Fset$ they
-recover, among linkings, exactly the mix nets, as \tgt\ types do
-(Corollary~\ref{cor:compare}(1)). \Tgt\ types characterise the proofs only
-of particular sequents: those of Theorem~\ref{thm:later}(5) at $\Fone$,
-among series without plain terms, and those of Theorem~\ref{thm:later}(6)
-and $\alpha^* \tm \alpha$ at $\Fe$ (Corollary~\ref{cor:compare}(3)). That
-the interval picture explains which kind succeeds is a hypothesis, not a
-result (the end of the opening of Section~\ref{sec:proofs}).
+Which kind of type characterises the proofs of unit-free multiplicative
+linear logic depends on the focus, and Table~\ref{tab:recovers} records
+where. \Compat\ types characterise them at every focus that accepts
+$\emptyconf$, so at each of the five foci (Theorem~\ref{thm:later}(3)).
+\Intv\ types characterise them at $\Fe$ (Theorem~\ref{thm:later}(4)), and
+fail at $\Fone$ (Theorem~\ref{thm:plain-terms}). At $\Ffin$, $\FGoI$ and
+$\Fset$, \intv\ and \tgt\ types recover, among linkings, exactly the mix
+nets (Corollary~\ref{cor:compare}(1) and Theorem~\ref{thm:later}(1)), and
+they have uniform points that are not linkings
+(Proposition~\ref{prop:beyond-linkings}). \Tgt\ types characterise the
+proofs of particular sequents: at $\Fone$, among series without plain
+terms, those of Theorem~\ref{thm:later}(5); at $\Fe$, $\alpha^* \tm
+\alpha$ and those of Theorem~\ref{thm:later}(6)
+(Corollary~\ref{cor:compare}(3)); but at $\Fone$ and at $\Fe$ not those
+of $D^* \tm D$ (Theorem~\ref{thm:later}(2)). The interval picture of
+Section~\ref{sec:types} is the structure in which an explanation of these
+differences is sought; that it gives one is a hypothesis, not a result
+(the end of the opening of Section~\ref{sec:proofs}).
 
 The values of the measurement are computed under (H) only
 (Section~\ref{sec:values}), while its growth is described for all finite
 programmes with degrees $1$ and positive weights
-(Theorem~\ref{thm:growth}). Under (H), with rational weights, the tests are
-decidable (Corollary~\ref{cor:decide}); without (H) they are undecidable,
+(Theorem~\ref{thm:growth}). Under (H), with rational weights, whether the
+measurement is finite and whether it is $1$ are decidable
+(Corollary~\ref{cor:decide}); without (H) these questions are undecidable,
 already for clauses of at most two literals on one symbol
 (Proposition~\ref{prop:undecidable}).
 
 \paragraph{Adequacy in the sources.}
 The question of Section~\ref{sec:question}, whether the type of a formula
 contains exactly the series of its proofs, is Eng and Seiller's question
-for their own behaviours, sets of constellations equal to their
-biorthogonal for the test $\perp^{\mathrm{fin}}$ under saturation, and, in
+for their own behaviours, sets of constellations, our plain programmes,
+equal to their biorthogonal for the test $\perp^{\mathrm{fin}}$ under saturation, and, in
 their Section~6.2, for the tests $\perp^1$ and $\perp^{\rts}$ too
 \cite[\S6]{EngSeiller2022}. Their Theorem~6.11, for multiplicative linear
 logic with the mix rule, fails as printed, and so does their Lemma~6.8, on
@@ -125,8 +129,8 @@ is undecidable already for one right-linear binary Horn clause and a goal
 \cite[Thm~8]{DevienneLebegueRoutier1993}.
 
 \paragraph{Generating functions.}
-Section~\ref{sec:measurement} relates the focus $\FGoI$ to the
-orthogonality of the geometry of interaction. On the side of counting,
+The geometry of interaction enters through the focus $\FGoI$
+(Section~\ref{sec:foci}). On the side of counting,
 Lemma~\ref{lem:trees-cycles}, which sums the terms of the measurement over
 the classes of cycle rank $0$ and $1$, is a multitype form of formulas
 (3.3) and (3.4) of Janson, Knuth, {\L}uczak and Pittel, which give the
@@ -181,7 +185,7 @@ vehicles as morphisms'', and omit it for lack of space
 constellation should define a trace'' \cite[\S7]{EngSeiller2022}.
 Proposition~\ref{prop:trace} and Theorem~\ref{thm:interval-formulas}(3)
 give both, under completeness and with the groupoid weights, with \tgt\
-types in the part of conducts. Remark~\ref{rem:slack} compares
+types as the conducts. Remark~\ref{rem:slack} compares
 Theorem~\ref{thm:later}(3) with full completeness theorems obtained by
 double glueing.
 
@@ -191,8 +195,8 @@ double glueing.
 
 Some questions are asked where they arise: those on foci and kinds of type
 at the end of the opening of Section~\ref{sec:proofs}, and that on adjoints
-of the inclusion $\CatI \to \CatC$ after Theorem~\ref{thm:no-closing}.
-Five more remain.
+of the inclusion $\CatI \to \CatC$ at $\Ffin$, $\FGoI$ and $\Fset$, after
+Theorem~\ref{thm:no-closing}. Five more remain.
 \begin{itemize}
 \item \emph{Finite tests for \tgt\ types.} When are the points $U$ of a
   \tgt\ type $\ival{U}{U}$ the polar $\pol(X)$ of a predicate $X$ that
@@ -204,9 +208,9 @@ Five more remain.
   types that the connectives build from interpretations of the atoms,
   which at $\Fe$ need not single out the proofs
   (Theorem~\ref{thm:later}(2)).
-\item \emph{Deciding (H).} The tests are decidable under (H)
-  (Corollary~\ref{cor:decide}) and not in general
-  (Proposition~\ref{prop:undecidable}). Is (H) decidable? A programme that
+\item \emph{Deciding (H).} Whether the measurement is finite and whether
+  it is $1$ are decidable under (H) (Corollary~\ref{cor:decide}), and not
+  in general (Proposition~\ref{prop:undecidable}). Is (H) decidable? A programme that
   violates it has a finite matching whose pairs join partners and which is
   not solvable, so the programmes that satisfy (H) form a $\Pi^0_1$ set;
   the sufficient condition of Section~\ref{sec:values}, that no two
@@ -219,9 +223,9 @@ Five more remain.
   comonad? None has $!I \iso I$, and the comonad of
   Theorem~\ref{thm:exponential} does not restrict to $\Prog$
   (Proposition~\ref{prop:unit-exponential}). Is $\Prog$ itself a Lafont
-  category? The first case is the unit, and the comonoids that the proof
-  of Proposition~\ref{prop:no-cofree} uses lie on objects of
-  $\mathrm{Kar}(\Prog)$ that are not objects of $\Prog$. Is a category of
+  category? The first case is the unit; and one of the three comonoids
+  that the proof of Proposition~\ref{prop:no-cofree} uses lies on an object
+  of $\mathrm{Kar}(\Prog)$ that is not an object of $\Prog$. Is a category of
   \compat, \intv\ or \tgt\ types over $\mathrm{Kar}(\Prog)$ a Lafont
   category? Does some kind of type with an exponential characterise the
   proofs of multiplicative exponential linear logic, as \compat\ types do

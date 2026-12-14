@@ -26,15 +26,15 @@ words and their notation, with ours beside them.
 We read Eng and Seiller's definitions \cite{EngSeiller2022} through the
 appendix \emph{ES2022's definitions} of \PaperI, which calls their paper
 ES2022: its dictionary of their words, its encoding of their terms, and its
-three
-statements of scope, under which colours occur only at the head of a ray,
-a selection of colours is a set of symbols, and the links of a diagram are
-disjoint. In that dictionary a star is a clause, a ray an expression, a
-coloured ray a literal, an uncoloured ray a plain term, a colour a signed
-symbol, a constellation a plain programme, a diagram an interaction and an
-actualisation a plain residual. We write an encoded term as Eng and Seiller
-write the term. Their execution keeps the saturated diagrams, which are the
-maximal ones. By the fact \emph{Structural maximality is maximality} of
+three statements of scope, under which colours occur only at the head of a
+ray, a selection of colours is a set of symbols, and the links of a diagram
+are disjoint. In that dictionary a star is a clause, a ray an expression, a
+coloured ray a literal and an uncoloured ray a term, which as an expression
+is a plain term; a colour is a signed symbol, a constellation a plain
+programme, a diagram an interaction and an actualisation a plain
+residual. We write an encoded term as Eng and Seiller
+write the term. Their execution keeps the diagrams that are saturated,
+which means maximal, and correct, which means solvable. By the fact \emph{Structural maximality is maximality} of
 \PaperI, a connected interaction over a plain programme $P$, admissible on
 a set of symbols $A$, is maximal exactly when it is complete on $A$
 relative to the obligations $\ob(P)$; these require on $A$ the literals
@@ -175,9 +175,10 @@ Remark~6.3). These brackets are not those of the measurement
 (Section~\ref{sec:measurement}), which this appendix does not use.
 
 \paragraph{Addresses and interfaces.}
-Eng and Seiller place all the atoms of a conclusion on one symbol, at
-different addresses; Section~\ref{sec:proofs} gives each leaf a symbol of
-its own. With variables, unification computes maps between \tgt\ types that
+Read in this way, Eng and Seiller place all the atoms of a sequent on one
+symbol, $\sy t$, and tell them apart by their arguments $\sy p_A(t)$, which
+carry the conclusion $A$ and the address $t$ of the atom in it;
+Section~\ref{sec:proofs} gives each leaf a symbol of its own. With variables, unification computes maps between \tgt\ types that
 relate the two.
 
 \begin{example}[Constructors and addresses]\label{ex:constructors}
@@ -194,8 +195,8 @@ $[\sy b^-(\sy f(t))] \circ M = [\sy a^-(t)]$. At the focus $\Fone$, let
 $B_t := \ival{\pol\eqto{x_t}}{\pol\eqto{x_t}}$ be the \tgt\ type on $\{\sy
 a\}$ whose points meet the test $x_t := [\sy a^-(t)]$ in an outcome of
 augmentation $1$, and define $B_{\sy f(t)}$ on $\{\sy b\}$ in the same way,
-with the test $[\sy b^-(\sy f(t))]$. By associativity
-(Theorem~\ref{thm:prog}), $[\sy b^-(\sy f(t))] \circ (M \circ u) = x_t
+with the test $[\sy b^-(\sy f(t))]$. By transfer
+(Lemma~\ref{lem:transfer}), $[\sy b^-(\sy f(t))] \circ (M \circ u) = x_t
 \circ u$ for every point $u$ of $\{\sy a\}$, so $M$ sends the points of
 $B_t$ to points of $B_{\sy f(t)}$, and it is a map $B_t \to B_{\sy f(t)}$
 (Theorem~\ref{thm:intervals}(4)). In the same way $N$ is a map from
@@ -238,8 +239,8 @@ $X(x)$:
 \[
   (X \circ r)(y) := (x : \Test(R)) \times X(x) \times (y = x \circ r).
 \]
-Then $X \circ r \le Y$ says $(x : \Test(R)) \to X(x) \to Y(x \circ r)$, the
-meaning that Section~\ref{sec:polars} gives it.
+Then $X \circ r \le Y$ says that $x \circ r$ satisfies $Y$ whenever $x$
+satisfies $X$, the meaning that Section~\ref{sec:polars} gives it.
 
 \begin{lemma}[Inverse images]\label{lem:inverse-image}
 Fix a focus. Let $r \colon S \to R$ be a morphism and $A = \ival{U}{U}$ a
@@ -265,7 +266,7 @@ makes a morphism a map (Theorem~\ref{thm:intervals}(4)), and $r \circ V \le
 U$ holds by the definition of $V$. If $r \circ i = \mathrm{id}_R$, then
 $r \circ (i \circ u) = u$ for every point $u$ of $R$ (Theorem~\ref{thm:prog}),
 so $i \circ U \le V$, and $i$ is a map $A \to r^* A$ with $r \circ i =
-\mathrm{id}_R$.
+\mathrm{id}_R$: $A$ is a retract of $r^* A$.
 \end{proof}
 
 If $U = \pol(X)$ for a predicate $X$ that finitely many tests satisfy, then
@@ -637,8 +638,8 @@ and read on counts.
 \end{proposition}
 % status: by hand, proof in the paper
 
-At the two atoms of $C$, both rays of $g_\alpha$, two literals, are at the
-atom's own address.
+At each atom of $C$, both rays of $g_\alpha$, which are literals, lie at
+the address of that atom.
 
 \begin{proof}
 (1) For locations $\alpha = (A, i, t)$ and $\beta = (B, i, u)$, let $\rho$
