@@ -29,7 +29,7 @@ private theorem sum_pairs {α B C : Type*} [AddCommMonoid B] [AddCommMonoid C]
   induction s using Finset.induction_on with
   | empty => rfl
   | @insert a s ha ih =>
-    simp only [Finset.sum_insert ha, ih] <;> rfl
+    simp only [Finset.sum_insert ha, ih]; rfl
 
 private theorem list_prod_marked [CommSemiring K] (degree : ι → Nat)
     (weight : ι → K) (w : List ι) :
@@ -76,9 +76,9 @@ theorem trace_counter_degree_wordSum [Fintype X] [DecidableEq X] [Fintype ι]
     · rw [ite_eq_left h]
       by_cases hd : (∑ j, degree (w j)) = m
       · rw [ite_eq_left (hj.mpr ⟨h, hd⟩)]
-        simp [marked, AddMonoidAlgebra.coeff_single_apply, hd]
+        simp [marked, hd]
       · rw [ite_eq_right (fun hz => hd (hj.mp hz).2)]
-        simp [marked, AddMonoidAlgebra.coeff_single_apply, hd]
+        simp [marked, hd]
     · rw [ite_eq_right h, ite_eq_right (fun hz => h (hj.mp hz).1)]
       rfl
   rw [htrace, hword]
@@ -87,7 +87,7 @@ theorem trace_counter_degree_wordSum [Fintype X] [DecidableEq X] [Fintype ι]
   intro w _
   change ((w.val.map (fun i => AddMonoidAlgebra.single (degree i) (weight i))).prod).coeff m = _
   rw [list_prod_marked]
-  exact AddMonoidAlgebra.coeff_single_apply
+  exact Finsupp.single_apply
 
 /-- Exact coefficient of the repository's augmented execution for
 positive, not necessarily unit, source degrees. The zero-length term
