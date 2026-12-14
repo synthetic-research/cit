@@ -42,6 +42,7 @@ import Contraction.Matrix.BoundaryContext
 import Contraction.Matrix.EdgeProbe
 import Contraction.Matrix.LogLeadingCoefficient
 import Contraction.Matrix.ChargeProbe
+import Contraction.Matrix.FiniteChargeProbe
 import Contraction.Matrix.BoundaryFullAbstraction
 import Contraction.Matrix.BlockFullAbstraction
 import Contraction.Matrix.DegreeCharge
