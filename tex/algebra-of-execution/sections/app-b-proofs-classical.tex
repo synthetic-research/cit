@@ -134,11 +134,13 @@ edge from $v'$ to $v$, of weight $1$. The alternating circuits are the words
 $\mathbf i = i_1 \cdots i_n$ over $\{1, \dots, k\}$ up to rotation, with the
 weights $w^{\mathbf i} := w_{i_1} \cdots w_{i_n} < \delta$; the 1-circuits
 are the primitive words. After merging there is one 1-circuit, of weight
-$w_1 + \dots + w_k < \delta$. For $0 \le r \le \delta$, $\sum_j \lvert
+$w_1 + \dots + w_k < \delta$. Below, $\mathbf i$ runs over the primitive words
+up to rotation. For $0 \le r \le \delta$, $\sum_j \lvert
 c_j\rvert r^j \le c_\delta \, r$ with $c_\delta := \sum_j \lvert c_j\rvert
 \delta^{j-1} < \infty$, and the words of length $n$ have the total weight
-$(w_1 + \dots + w_k)^n < \delta^n$; so $\sum_{\mathbf i} \sum_j \lvert c_j
-\rvert (w^{\mathbf i})^j \le c_\delta \sum_n \delta^n < \infty$, and the same
+$(w_1 + \dots + w_k)^n < \delta^n$; so, bounding the primitive words up to
+rotation by all words, $\sum_{\mathbf i} \sum_j \lvert c_j \rvert
+(w^{\mathbf i})^j \le c_\delta \sum_n \delta^n < \infty$, and the same
 bound holds for complex $w_i$ with $\lvert w_i\rvert < \delta/k$. Hence
 $\sm FG_m - \sm F{\widehat G}_m = \sum_{\mathbf i} m(w^{\mathbf i}) - m(w_1
 + \dots + w_k)$ is a power series in $w_1, \dots, w_k$, convergent on this
