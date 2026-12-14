@@ -414,6 +414,37 @@ $S = z \, [\lab{\sy c^+(\sy a)}{\sy c^+(x)},
 \lab{\sy c^-(\sy b)}{\sy c^-(x)}]$ form a free edge on $\sy c$, while no
 pair in the copies of its clause is solvable, so $S_m = S$ for every $m$.
 
+\paragraph{Requirements that change.}\label{rem:changing-requirements}
+All of this fixes the requirement set. When it changes from stage to
+stage, the two facts of Lemma~\ref{lem:selected} still give the composite,
+but staging need not commute. Let the first stage execute $B_1$ relative to
+$R_1$ and the second $B_2$ relative to $R_2$, and let $\Phi$ be the set of
+the edges of $\Graph_{B_2}$ with no end on $B_1$ in $R_1$. A configuration
+that $\cp_{B_1,R_1}$ keeps has no pair whose labels form another edge of
+$\Graph_{B_2}$, so on the image of $\cp_{B_1,R_1}$ the operator
+$\D_{B_2}$ acts as $\D_\Phi$; every edge of $\Phi$ on $B_1$ is free
+relative to $R_1$, so $\D_\Phi$ commutes with $\cp_{B_1,R_1}$ by
+Lemma~\ref{lem:selected}(2), and with $\D_{B_1}$ by
+Lemma~\ref{lem:selected}(1). Hence
+\begin{leftdisplay}
+&\E_{B_2,R_2} \, \E_{B_1,R_1} = \cp_{B_2,R_2} \, \cp_{B_1,R_1} \,
+  e^{\D_{B_1} + \D_\Phi},
+\end{leftdisplay}
+which for $R_1 = R_2$ is Theorem~\ref{thm:multiplicities} with
+$m = 1_{B_1}$ and $m' = 1_{B_2}$. The pair of $K$ in
+Example~\ref{composition:twice} is free relative to $\emptyset$ and forced
+relative to $\{\sy c^+\}$, and the two orders differ:
+\begin{leftdisplay}
+&\E_{\{\sy c\},\{\sy c^+\}} \, \E_{\{\sy c\},\emptyset}[z K]
+  = 2 z \, \emptyconf, \qquad
+  \E_{\{\sy c\},\emptyset} \, \E_{\{\sy c\},\{\sy c^+\}}[z K]
+  = z \, \emptyconf.
+\end{leftdisplay}
+In the first order each stage may contract the pair, and the second
+removes $K$; in the other, the first stage contracts the pair and removes
+$K$, and the second finds nothing to link.
+% status: by hand, proof in the paper
+
 On programmes, the multiplicities put a factor on each interaction. The
 matching identity (Proposition~\ref{prop:matching}) holds with a factor on
 each pair.
