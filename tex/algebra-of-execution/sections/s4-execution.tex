@@ -373,7 +373,7 @@ commutes: the series of the execution is the execution of the series.
 
 The theorem needs no condition relating the labels to $O$: requirement is
 read on labels, and contraction keeps them. Its proof, in
-Appendix~\ref{app:proofs-execution}, combines the two counts of the opening example.
+Appendix~\ref{execution:app-proofs}, combines the two counts of the opening example.
 First, $e^{\mu(X)}$ is a sum over the families $m = (m_j)_j$ of numbers of
 copies, and the numbered copies carry the factor $1 / \lvert H_m \rvert$,
 where $H_m := \prod_j G_j \wr \mathfrak{S}_{m_j}$ is the group that
@@ -383,16 +383,16 @@ $\E_{B,O}[e^{\mu(X)}]$ then sums over the solvable interactions on these
 copies that are admissible and complete on $B$. The key lemma is
 orbit--stabiliser: $H_m$ acts on these interactions, its orbits are the
 classes, and the stabiliser of $\Gamma$ is $\Aut\Gamma$
-(Lemma~\ref{lem:orbits}), so that for every function $\psi$ constant on
+(Lemma~\ref{lem:orbits}), so that for every function $\Xi$ constant on
 classes
 \begin{leftdisplay}
-\frac{1}{\lvert H_m \rvert} \sum_{V_\Gamma = V_m} \psi(\Gamma)
-  = \sum_{[\Gamma]} \frac{\psi(\Gamma)}{\lvert\Aut\Gamma\rvert}.
+\frac{1}{\lvert H_m \rvert} \sum_{V_\Gamma = V_m} \Xi(\Gamma)
+  = \sum_{[\Gamma]} \frac{\Xi(\Gamma)}{\lvert\Aut\Gamma\rvert}.
 \end{leftdisplay}
 Second, an interaction is solvable and complete exactly when its connected
-components are, and with $c_\kappa$ components in each class $\kappa$ its
+components are, and with $m_\kappa$ components in each class $\kappa$ its
 automorphism group has the order
-$\prod_\kappa c_\kappa! \, \lvert\Aut\kappa\rvert^{c_\kappa}$
+$\prod_\kappa m_\kappa! \, \lvert\Aut\kappa\rvert^{m_\kappa}$
 (Lemma~\ref{lem:components}). This is the exponential formula: the sum
 over all classes is the exponential of the sum over the connected ones,
 and the logarithm gives the theorem. Its first consequence is that an
@@ -452,7 +452,7 @@ clause: here the clause $[\sy a^+, \sy b^+]$, of degree $2$.
 \begin{remark}[Infinitely many clauses of one degree]\label{rem:infinite}
 Programmes may have infinitely many classes of objects of one degree, and
 then a coefficient of an execution can be infinite: the clauses
-$[\sy a^+(t), \sy a^-(t), \sy d]$, one for each closed term $t$, each give
+$[\sy a^+(t), \sy a^-(t), \sy d]$, one for each ground term $t$, each give
 an interaction on $\{\sy a\}$ with residual $[\sy d]$. Such programmes have
 no series in $z\series{\Lam}$. Giving each clause its own grading variable
 instead of $z$ restores finiteness, and the proofs go through unchanged.
@@ -631,7 +631,7 @@ those complete on $B$ relative to $O$.
 % status: by hand, proof in the paper; computed under completeness, for the
 % value at 1 only, checks C3 and C6 of Appendix A
 
-The proof, in Appendix~\ref{app:proofs-execution}, is that of
+The proof, in Appendix~\ref{execution:app-proofs}, is that of
 Theorem~\ref{thm:correspondence} without the projection:
 $e^{\tau \D_B} K = \sum_M \tau^{\lvert M \rvert} \ctr{K}{M}$ over the
 solvable matchings $M$ on $B$, by Proposition~\ref{prop:matching}, and the
@@ -702,15 +702,16 @@ weight $1 / \lvert\Aut x\rvert$: the \emph{cardinality} of a groupoid
 whose objects have finite automorphism groups is
 $\sum_{[x]} 1 / \lvert\Aut x\rvert$, when the sum converges
 \cite{BaezDolan2001}. Two rules make it computable. The action groupoid of
-a finite group $H$ on a finite set $Y$, with a morphism $h \colon y \to h
-y$ for each $h \in H$, has the cardinality $\lvert Y \rvert / \lvert H
-\rvert$, by the orbit--stabiliser theorem: the orbit of $y$ has $\lvert H
-\rvert / \lvert \Stab(y) \rvert$ elements, and $\Stab(y)$ is the
-automorphism group of $y$. And the groupoid of the finite families of
+a finite group $H$ acting on a finite set has the points as objects, and a
+morphism from each point to its image under each element of $H$; its
+cardinality is the number of points divided by $\lvert H \rvert$, by the
+orbit--stabiliser theorem: the orbit of a point has $\lvert H \rvert$
+divided by the order of its stabiliser elements, and that stabiliser is
+the automorphism group of the point. And the groupoid of the finite families of
 objects of a groupoid, the free symmetric monoidal groupoid on it, has the
 exponential of its cardinality as cardinality, since a family with
-$c_\kappa$ members in each class $\kappa$ has $\prod_\kappa c_\kappa! \,
-\lvert\Aut\kappa\rvert^{c_\kappa}$ automorphisms.
+$m_\kappa$ members in each class $\kappa$ has $\prod_\kappa m_\kappa! \,
+\lvert\Aut\kappa\rvert^{m_\kappa}$ automorphisms.
 
 Theorem~\ref{thm:correspondence} says that $\mu(X_B)$ is the cardinality
 of the interaction groupoid $\Igr_B(X)$, with values in $\Lam$ through

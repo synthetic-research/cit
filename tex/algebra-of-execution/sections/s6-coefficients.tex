@@ -1,2 +1,835 @@
 % Part B writes this file.
+% ===========================================================================
 \section{What a coefficient costs and what it keeps}\label{sec:coefficients}
+% ===========================================================================
+
+By Theorem~\ref{thm:correspondence}, each coefficient of an execution is a
+finite sum of groupoid weights, one for each class of accepted interactions
+with the given degree and residual. What does computing one coefficient
+cost, and what does a coefficient keep of the interactions it counts?
+
+The smallest example already shows where the cost lies. Execute on
+$\sy c$, under completeness, the two clauses $[\sy c^+(\sy a), \sy
+c^+(\sy b)]$ and $[\sy c^-(x), \sy c^-(y)]$, with constants $\sy a \neq
+\sy b$. An accepted interaction of degree $2$ has one instance of each
+clause, and its links pair the two literals of the first with those of the
+second by a permutation. Both permutations are solvable, by $x \mapsto \sy
+a$, $y \mapsto \sy b$ and by $x \mapsto \sy b$, $y \mapsto \sy a$, so the
+coefficient of $z^2 \emptyconf$ is $2$. Replace the second clause by
+$[\sy c^-(x), \sy c^-(x)]$: each permutation now asks for $x \eqd \sy a$
+and $x \eqd \sy b$ together, and the coefficient of $z^2 \emptyconf$ is
+$0$. The links of one interaction are solved together, through the
+variables that the positions of a clause share, and counting the solvable
+ones can be as hard as counting the colourings of a graph. What a
+coefficient keeps is a second question. It sums $w(\Gamma) /
+\lvert\Aut\Gamma\rvert$ over the classes, so it forgets how many classes
+there are and with which groups; and a clause with variables stands for
+its ground instances, whose execution a coefficient need not determine.
+
+% ---------------------------------------------------------------------------
+\subsection{Computing a coefficient}\label{sec:complexity}
+% ---------------------------------------------------------------------------
+
+Computing one coefficient is hard already for two clauses of degree $1$ on
+one symbol. Fix a symbol $\sy c$ and put $B := \{\sy c\}$. For $d \geq 1$
+and terms $t_1, \dots, t_d$ and $u_1, \dots, u_d$, let
+\begin{leftdisplay}
+L^+ &:= [\sy c^+(t_1), \dots, \sy c^+(t_d)], &
+L^- &:= [\sy c^-(u_1), \dots, \sy c^-(u_d)],
+\end{leftdisplay}
+and let $X(L^+, L^-)$ be the plain programme with the two clauses $L^+$
+and $L^-$, under completeness: its lists are labelled by themselves, with
+degree and weight $1$, and its obligations are its expressions together
+with $f^+(x)$ and $f^-(x)$ for every symbol $f$. Write $N(L^+, L^-)$ for
+the coefficient of $z^2 \emptyconf$ in $\mu(X(L^+, L^-))_B$. A permutation
+$\beta$ of $\{1, \dots, d\}$ is \emph{solvable} when the equations $t_i
+\eqd u_{\beta(i)}$, for $1 \leq i \leq d$, with the variables of $L^-$
+renamed apart from those of $L^+$, have a common unifier.
+
+\begin{lemma}[Two clauses]\label{lem:two-clauses}
+The classes of accepted interactions of degree $2$ over $X(L^+, L^-)$ on
+$B$ correspond one to one to the solvable permutations. Each has the
+residual $\emptyconf$ and no automorphism but the identity, and no accepted
+interaction has degree $1$. So the part of degree at most $2$ of
+$\mu(X(L^+, L^-))_B$ is $N(L^+, L^-) \, z^2 \emptyconf$, and $N(L^+,
+L^-)$ is the number of solvable permutations.
+\end{lemma}
+% status: by hand, proof in the paper; computed, check C9 of Appendix A
+
+Every occurrence is on $B$ and required, so an accepted interaction links
+all its occurrences, and a link joins a positive literal to a negative one;
+the proof, in Appendix~\ref{execution:app-proofs}, reads the permutation
+off the links of an instance of $L^+$ and one of $L^-$. By
+Proposition~\ref{prop:matching} on $\Alg$, $N(L^+, L^-)$ is also the
+coefficient of $\emptyconf$ in $e^{\D_B}(L^+ L^-)$, a single term of the
+exponential of the contraction operator: only the matchings with $d$ pairs
+leave no expression, and they are the solvable permutations. The size of
+the input is that of the lists written out, the number of occurrences of
+symbols and variables in $L^+$ and $L^-$. We take the class \#P from
+Valiant \cite[Sec.~2]{Valiant1979}: a function is in \#P when it counts the
+accepting computations of a nondeterministic Turing machine that runs in
+polynomial time. It is \emph{\#P-hard} when every function in \#P can be
+computed in polynomial time with an oracle for it, and \emph{\#P-complete}
+when it is moreover in \#P.
+
+The hard instances come from graphs. Let $\mathsf{G}$ be a finite graph,
+with the set of vertices $\mathsf{V}$ and the set of edges $\mathsf{E}$. A
+\emph{proper colouring} of $\mathsf{G}$ with three colours is a map
+$\mathsf{c} \colon \mathsf{V} \to \{1, 2, 3\}$ that gives the two ends of
+every edge different values, and $\operatorname{col}_3(\mathsf{G})$ is
+their number.
+
+\begin{lemma}[Lists that count colourings]\label{lem:colouring-lists}
+Let $\mathsf{G}$ have at least one edge and no isolated vertex, and orient
+each edge as a pair $(\mathsf{p}, \mathsf{q})$ of vertices. Take a symbol
+$\sy g_{\mathsf{pq}}$ for each edge, three symbols $\sy k_1$, $\sy k_2$
+and $\sy k_3$ for the colours, and a variable $x_{\mathsf{p}}$ for each
+vertex. The lists $L^+_{\mathsf{G}}$ and $L^-_{\mathsf{G}}$ have, for each
+edge $(\mathsf{p}, \mathsf{q})$:
+\begin{itemize}
+\item in $L^+_{\mathsf{G}}$, the six expressions $\sy c^+(\sy
+  g_{\mathsf{pq}}(\sy k_i, \sy k_{i'}))$, one for each ordered pair $(i,
+  i')$ of distinct colours;
+\item in $L^-_{\mathsf{G}}$, the expression $\sy c^-(\sy
+  g_{\mathsf{pq}}(x_{\mathsf{p}}, x_{\mathsf{q}}))$, whose variables are
+  shared with the edges at $\mathsf{p}$ and at $\mathsf{q}$, and five
+  expressions $\sy c^-(\sy g_{\mathsf{pq}}(y_k, y'_k))$, $1 \leq k \leq 5$,
+  whose variables occur nowhere else.
+\end{itemize}
+They have size polynomial in $\lvert \mathsf{V} \rvert + \lvert \mathsf{E}
+\rvert$, $L^+_{\mathsf{G}}$ has no variable, and
+\begin{leftdisplay}
+N(L^+_{\mathsf{G}}, L^-_{\mathsf{G}}) = (5!)^{\lvert \mathsf{E} \rvert} \,
+  \operatorname{col}_3(\mathsf{G}).
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+An expression of $L^+_{\mathsf{G}}$ for one edge can only be paired with
+one of $L^-_{\mathsf{G}}$ for the same edge, since distinct symbols have no
+unifier. The expression with $x_{\mathsf{p}}$ and $x_{\mathsf{q}}$ then
+receives the colours of the two ends, the five others receive the remaining
+pairs in any of $5!$ orders, and the shared variables make the colours of a
+vertex agree across its edges (Appendix~\ref{execution:app-proofs}).
+
+\begin{theorem}[Computing a coefficient]\label{thm:complexity}
+Let $N := N(L^+, L^-)$.
+\begin{enumerate}
+\item \emph{Ground arguments.} If no $t_i$ and no $u_i$ has a variable,
+  then $N = \prod_t m_t!$ when the lists $(t_1, \dots, t_d)$ and $(u_1,
+  \dots, u_d)$ are permutations of each other, where $m_t$ is the number of
+  indices $i$ with $t_i = t$; otherwise $N = 0$.
+\item \emph{Separated variables.} If no variable occurs in two expressions
+  of $L^+$, nor in two expressions of $L^-$, then $N =
+  \operatorname{perm}(A)$, the permanent of the matrix with $A_{ii'} = 1$
+  when $t_i$ and $u_{i'}$, renamed apart, have a unifier, and $A_{ii'} = 0$
+  otherwise. Whether $N \neq 0$ is then decided in polynomial time, and
+  computing $N$ is \#P-complete, already when $L^+$ has no variable.
+\item \emph{Shared variables.} For $L^+$ without variables and $L^-$
+  arbitrary, deciding whether $N \neq 0$ is NP-complete, and computing $N$
+  is \#P-complete.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper; computed, check C9 of Appendix A
+
+The proof is in Appendix~\ref{execution:app-proofs}. Membership is direct:
+a permutation is a certificate, checked by unification in linear time
+\cite{PatersonWegman1978}. With ground arguments a permutation is solvable
+exactly when it matches equal terms. With separated variables the
+equations of a permutation share no variable, so it is solvable exactly
+when each of its equations is, and $N$ is a permanent. Computing the
+permanent of a matrix of zeros and ones is \#P-complete \cite[Abstract and
+Thm~1]{Valiant1979}, every such matrix arises, and whether the permanent is
+nonzero is whether a bipartite graph has a perfect matching, which Hopcroft
+and Karp's algorithm decides in polynomial time \cite{HopcroftKarp1973}.
+With shared variables, Lemma~\ref{lem:colouring-lists} reduces
+3-colourability, which is NP-complete \cite{GareyJohnsonStockmeyer1976}, to
+the nonvanishing of $N$.
+
+So $N(L^+, L^-)$, a number of solvable permutations, is \#P-complete to
+compute on these inputs. A coefficient of an execution in general is a sum
+of groupoid weights, a rational number when the weights are, and not a
+number of accepting computations; what the theorem shows for it is that
+computing a coefficient is \#P-hard in general. The same lists show that
+already the existence of a class, in any degree, is hard.
+
+\begin{corollary}[Whether execution has a class]\label{cor:has-class}
+Let $\mathsf{G}$ be as in Lemma~\ref{lem:colouring-lists}, and $X :=
+X(L^+_{\mathsf{G}}, L^-_{\mathsf{G}})$. Every accepted interaction over $X$
+on $B$, of any degree, has the residual $\emptyconf$, and there is one
+exactly when $\mathsf{G}$ is 3-colourable. So deciding whether $\Igr_B(X)$
+has an object, for a weighted plain programme $X$ under completeness with
+finitely many clauses and a set of symbols $B$, is NP-hard, already for
+the programmes $X(L^+, L^-)$ with $L^+$ without variables; for these, it is
+the question whether the series $\mu(X(L^+, L^-))_B$ is nonzero.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The hardness has two sources. With ground arguments both questions are
+easy, by~(1). With separated variables each link is solved on its own, and
+only the count is hard, as for perfect matchings, whose existence is easy
+and whose number is a permanent. With shared variables the links are
+solved together, and already their existence is hard. In every case a
+coefficient is a finite sum, and it is computable. Whether some
+coefficient is nonzero is a question about all degrees at once. On the
+programmes of Corollary~\ref{cor:has-class} it is the 3-colourability of a
+graph: decidable, but NP-hard. In general it is undecidable. A set of
+inputs is \emph{$\Sigma^0_1$-complete} when an algorithm lists exactly its
+elements, and every set that an algorithm lists reduces to it: some
+computable map sends exactly the elements of that set into it.
+
+\begin{corollary}[Whether execution has a class, over all
+degrees]\label{cor:has-class-undecidable}
+For a weighted plain programme $X$ under completeness with finitely many
+clauses and a finite set of symbols $B$, whether $\Igr_B(X)$ has an object
+depends only on $B$ and on the lists of $X$, and the set of the pairs of
+$B$ and the lists of $X$ for which it has one is $\Sigma^0_1$-complete; so
+the question is undecidable.
+Hardness holds already when the degrees and weights are $1$, each list has
+at most two expressions, all of them literals on one symbol $\sy a$, and $B
+= \{\sy a\}$; every class then has the residual $\emptyconf$. When the
+weights are positive real numbers, as when they are $1$, $\Igr_B(X)$ has an
+object exactly when the series $\mu(X)_B$ is nonzero.
+\end{corollary}
+% status: by hand, proof in the paper, except the hardness, which is proved
+% in [III], in its subsection Undecidability without (H)
+
+The interactions of each degree are finitely many up to the naming of their
+instances, and whether one is accepted is decided by unification, so an
+algorithm lists the inputs with an object; the hardness is \PaperIII's,
+in its proposition ``Undecidable tests''
+(Appendix~\ref{execution:app-proofs}). So the general question is
+undecidable, and NP-hard already on programmes for which it is decidable.
+All the undecidability lies in the quantifier over the degrees: each
+coefficient is computable, and no computable function of the programme
+bounds the degree of a smallest class, since with such a bound the finitely
+many interactions up to it would decide the question.
+
+% ---------------------------------------------------------------------------
+\subsection{Grounding}\label{sec:grounding}
+% ---------------------------------------------------------------------------
+
+A clause with variables stands for its ground instances. Does executing a
+programme compute the execution of its ground instances? Replacing each
+clause by its ground instances gives a programme with ground values, with
+infinitely many clauses of a degree as soon as a value of a clause of that
+degree has a variable. Each class of interactions becomes the action
+groupoid of its automorphisms on the ground solutions of its equations, and
+on a class of positive weight the two executions agree exactly when its
+residual determines these solutions.
+
+\begin{definition}[Grounding]\label{def:grounding}
+A term, an expression or a list is \emph{ground} when it has no variable,
+and $\Herb$ is the set of ground terms. A \emph{ground substitution} of a
+labelled list $L$ is a substitution $\sigma$ that sends each variable of
+its values to a ground term and fixes every other variable; $L[\sigma]$,
+the list $L$ with $\sigma$ applied to its values and its labels kept, is a
+\emph{ground instance} of $L$.
+\begin{enumerate}
+\item The \emph{grounding} $X^\gr$ of a programme $X$ given by a skeletal
+  presentation with trivial groups has one index $(j, \sigma)$ for each
+  index $j$ and each ground substitution $\sigma$ of $L_j$, with the list
+  $L_j[\sigma]$, the degree $n_j$, the weight $w_j$ and the trivial group;
+  its obligations are $\ob(X)$.
+\item The \emph{grounding} of a labelled configuration $K$ with a
+  representative $L$ is the formal sum $K^\gr := \sum_\nu K_\nu$, where
+  $K_\nu$ is the labelled configuration of $L[\nu]$, over the ground
+  substitutions $\nu$ of $L$. The grounding $F^\gr$ of a formal sum $F$ of
+  terms $f z^n K$, with $f$ a nonnegative real number or $\infty$, replaces
+  each $K$ by $K^\gr$, coefficientwise, with $0 \cdot \infty = 0$.
+\end{enumerate}
+\end{definition}
+
+The set $\Herb$ is infinite: it contains $\nil$, $(\nil, \nil)$,
+$(\nil, (\nil, \nil))$, and so on. The grounding is a programme: a value
+$e[\sigma]$ is an instance of $e$, hence of its label, so (W1) holds, and
+the labels are those of $X$, which lie in $\ob(X)$. It keeps the labels,
+so requirement and admissibility are read on the clauses as they were
+written in $X$. Each configuration has a finite coefficient in $K^\gr$,
+since a ground substitution $\nu$ of $L$ is determined by the list
+$L[\nu]$, whose values are an ordering of the values of a representative
+of that configuration; and a variant of $L$ gives the same sum. As soon as
+a value of a clause of $X$ has a variable, $X^\gr$ has infinitely many
+indices of its degree, and no series in $z\series{\Lam}$. With weights that
+are nonnegative real numbers, we read the series of $X^\gr$ and of its
+executions coefficientwise, with values that are nonnegative real numbers
+or $\infty$, as in Remark~\ref{rem:infinite}: the coefficient of $z^n K$ is
+the sum of the weights of the indices of degree $n$ with the configuration
+$K$, and for an execution it is the weighted cardinality of the part of the
+interaction groupoid over $z^n K$. Then $\mu(X^\gr) = \mu(X)^\gr$: the
+indices $(j, \sigma)$ of $X^\gr$ give the terms of the groundings
+$K_j^\gr$, computed on the representatives $L_j$.
+
+Labelling each list $L_j[\sigma]$ by itself instead, and adding these
+labels to the obligations, gives the \emph{grounding with ground labels},
+in which requirement is recomputed on the ground literals. The added
+obligations change no requirement: each is an instance of a label of $X$,
+and a literal complementary to an instance of a label is complementary to
+the label (Lemma~\ref{lem:descent}). Relative to obligations under which
+every literal has a partner, the two groundings have the same accepted
+interactions on every set of symbols $B$, the same isomorphisms, and
+residuals with the same values. Indeed both satisfy (W1) and have the same
+values, so they have the same solvable matchings on $B$
+(Lemma~\ref{lem:labels-values}); an occurrence on $B$ is then required in
+both exactly when its value is a literal on $B$; and isomorphisms read only
+indices and links. Relative to fixed obligations the two groundings differ
+(Example~\ref{ex:ground-labels}).
+
+In the rest of this subsection, $X$ is given by a skeletal presentation
+with trivial groups, so that an isomorphism of interactions over $X$ is a
+bijection $\phi$ of their instances that keeps indices and carries links
+onto links. For an interaction $\Gamma$ over $X$, let $\Var_\Gamma$ be the
+set of the variables $y_v$ of its values. Its \emph{ground solutions} are
+the maps $\sigma \colon \Var_\Gamma \to \Herb$, read as substitutions, with
+$t[\sigma] = u[\sigma]$ for the equation $t \eqd u$ of each link; they form
+the set $\Sol(\Gamma)$. An isomorphism $\phi \colon \Gamma \to \Gamma'$
+comes with the renaming $\rho_\phi \colon y_v \mapsto y_{\phi(v)}$ of
+$\Var_\Gamma$ onto $\Var_{\Gamma'}$, which carries the value at each
+occurrence $(v, r)$ to the value at $(\phi(v), r)$, and so the equations of
+$\Gamma$ to those of $\Gamma'$; put $\Sol(\phi)(\sigma) := \rho_\phi^{-1}
+\sigma$, the map $y' \mapsto y'[\rho_\phi^{-1} \sigma]$ on
+$\Var_{\Gamma'}$. This makes $\Sol$ a functor from $\Igr_{B,O}(X)$ to
+sets. Its \emph{groupoid of elements} $\int \Sol$ has as objects the pairs
+$(\Gamma, \sigma)$ with $\sigma \in \Sol(\Gamma)$, and as morphisms
+$(\Gamma, \sigma) \to (\Gamma', \sigma')$ the isomorphisms $\phi$ with
+$\Sol(\phi)(\sigma) = \sigma'$; the automorphisms of $(\Gamma, \sigma)$
+form the stabiliser $\Stab(\sigma)$ of $\sigma$ in $\Aut\Gamma$. For $\sigma
+\in \Sol(\Gamma)$ and an instance $v$ of index $j$, let $\sigma_v$ be the
+ground substitution $y \mapsto y_v[\sigma]$ of $L_j$. The interaction
+$\Gamma^\sigma$ over $X^\gr$ has the instances of $\Gamma$, the index $(j,
+\sigma_v)$ at each instance $v$ of index $j$, and the links of $\Gamma$,
+position for position; its value at $(v, r)$ is the value of $\Gamma$
+there under $\sigma$, and its label is the same.
+
+\begin{theorem}[Grounding]\label{thm:grounding}
+Let $X$ be given by a skeletal presentation with trivial groups, $B$ a set
+of symbols and $O$ a set of expressions.
+\begin{enumerate}
+\item For every $\Gamma \in \Igr_{B,O}(X)$ and $\sigma \in \Sol(\Gamma)$,
+  the interaction $\Gamma^\sigma$ is accepted on $B$ relative to $O$, and
+  the functor that sends $(\Gamma, \sigma)$ to $\Gamma^\sigma$, and a
+  morphism $\phi \colon (\Gamma, \sigma) \to (\Gamma', \sigma')$ to the same
+  bijection of instances, is an equivalence of groupoids
+  \begin{leftdisplay}
+  \textstyle\int \Sol \;\simeq\; \Igr_{B,O}(X^\gr).
+  \end{leftdisplay}
+\item So $\Igr_{B,O}(X^\gr)$ is equivalent to the disjoint union, over the
+  classes of $\Igr_{B,O}(X)$ with representatives $\Gamma$, of the action
+  groupoids of $\Aut\Gamma$ on $\Sol(\Gamma)$: the classes over the class
+  of $\Gamma$ are the orbits, and the class of $\Gamma^\sigma$ has the
+  automorphism group $\Stab(\sigma)$.
+\item Let $\theta$ be a tidy principal unifier of $E(\Gamma)$, with which
+  we read $\res(\Gamma)$. Every $\sigma \in \Sol(\Gamma)$ is $\theta\nu$ on
+  $\Var_\Gamma$ for a substitution $\nu$, and $\res(\Gamma^\sigma) =
+  \res(\Gamma)[\nu]$, with the labels kept. The residuals of the
+  interactions $\Gamma^\sigma$, for $\sigma \in \Sol(\Gamma)$, are exactly
+  the ground instances of $\res(\Gamma)$.
+\end{enumerate}
+When every literal has a partner in $O$, the same holds for the grounding
+with ground labels, whose residuals are labelled by their values.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The functor is full and faithful because an isomorphism of ground
+interactions keeps indices, and so the ground substitutions of the
+instances it matches; it is essentially surjective because the ground
+values of an interaction over $X^\gr$, read back through the indices,
+define a ground solution of the interaction over $X$ with the same links.
+Part~(3) is the principality of $\theta$: a ground solution unifies the
+equations, so it factors through $\theta$. The proof is in
+Appendix~\ref{execution:app-proofs}. What a class keeps of its ground
+solutions is measured by the variables that $\theta$ leaves and the
+residual does not show.
+
+Let $\Gamma$ be a solvable interaction over $X$ and $\theta$ a tidy
+principal unifier of $E(\Gamma)$, with which we read $\res(\Gamma)$. Let
+$\mathcal{Y}(\Gamma)$ be the set of the variables of the terms
+$y[\theta]$, for $y \in \Var_\Gamma$, and $\mathcal{Y}_{\res}(\Gamma)$ the
+set of the variables of the values of $\res(\Gamma)$. The \emph{hidden
+parameters} of $\Gamma$ are the elements of $\mathcal{Y}(\Gamma) \setminus
+\mathcal{Y}_{\res}(\Gamma)$, and
+\begin{leftdisplay}
+\operatorname{hid}(\Gamma) := \lvert \mathcal{Y}(\Gamma) \setminus
+  \mathcal{Y}_{\res}(\Gamma) \rvert.
+\end{leftdisplay}
+
+\begin{proposition}[Hidden parameters]\label{prop:hidden}
+Let $\Gamma$ be a solvable interaction over $X$.
+\begin{enumerate}
+\item The map $\nu \mapsto \theta\nu$, restricted to $\Var_\Gamma$, is a
+  bijection from the maps $\mathcal{Y}(\Gamma) \to \Herb$, read as
+  substitutions, onto $\Sol(\Gamma)$.
+\item $\mathcal{Y}_{\res}(\Gamma) \subseteq \mathcal{Y}(\Gamma)$, and the
+  map from $\Sol(\Gamma)$ to the ground substitutions of $\res(\Gamma)$
+  that sends $\theta\nu$ to the restriction of $\nu$ to
+  $\mathcal{Y}_{\res}(\Gamma)$ is onto; each of its fibres is in bijection
+  with $\Herb^{\operatorname{hid}(\Gamma)}$.
+\item $\operatorname{hid}(\Gamma)$ does not depend on $\theta$, and
+  isomorphic interactions have the same number of hidden parameters.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+By Theorem~\ref{thm:grounding}(3), the map of~(2) sends $\sigma$ to the
+ground substitution $\nu'$ with $\res(\Gamma^\sigma) =
+\res(\Gamma)[\nu']$. The proposition, proved in
+Appendix~\ref{execution:app-proofs}, counts the ground solutions of one
+interaction, before the quotient by its automorphisms; the next corollary
+takes the quotient.
+
+\begin{corollary}[Grounding and counts]\label{cor:grounding-counts}
+Let $X$ be given by a skeletal presentation with trivial groups and
+weights that are nonnegative real numbers, and $B$ a set of symbols. Read
+series coefficientwise, with values that are nonnegative real numbers or
+$\infty$, with $0 \cdot \infty = 0$, $\lvert\Herb\rvert^0 = 1$ and
+$\lvert\Herb\rvert^k = \infty$ for $k \geq 1$.
+\begin{enumerate}
+\item Coefficientwise,
+  \begin{leftdisplay}
+  \mu\bigl((X^\gr)_B\bigr) = \sum_{[\Gamma]}
+    \lvert\Herb\rvert^{\operatorname{hid}(\Gamma)} \,
+    \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
+    \res(\Gamma)^\gr,
+  \end{leftdisplay}
+  summed over the classes of $\Igr_B(X)$, where the term of the class of
+  $\Gamma$ collects the classes of $\Igr_B(X^\gr)$ over it. The term of the
+  class of $\Gamma$ in $\mu(X_B)^\gr$ is the same without the factor
+  $\lvert\Herb\rvert^{\operatorname{hid}(\Gamma)}$.
+\item So, class by class, executing the grounding agrees with grounding
+  the execution exactly on the classes without hidden parameters, and on
+  those of weight $0$.
+\item The pairs of the degree and the residual of the accepted
+  interactions over $X^\gr$ on $B$ are exactly the pairs $(n(\Gamma),
+  \res(\Gamma)[\nu])$ for the accepted interactions $\Gamma$ over $X$ on
+  $B$ and the ground substitutions $\nu$ of $\res(\Gamma)$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{execution:app-proofs}, is orbit--stabiliser
+again, on the infinite set $\Sol(\Gamma)$: the orbits of the finite group
+$\Aut\Gamma$ on the ground solutions with a given residual have the total
+groupoid weight $w(\Gamma)$ times their number divided by
+$\lvert\Aut\Gamma\rvert$, and Proposition~\ref{prop:hidden}(2) counts
+them. The comparison in~(2) is made class by class, because a total can
+agree where a class does not. When $X$ has infinitely many indices of one
+degree, a coefficient of $\mu(X_B)^\gr$ can be infinite
+(Remark~\ref{rem:infinite}), and it then equals the corresponding
+coefficient of $\mu((X^\gr)_B)$, whatever the hidden parameters. With
+finitely many indices of each degree, the coefficients of $\mu(X_B)^\gr$
+are finite, and a coefficient of the two sides agrees exactly when no
+class of positive weight with a hidden parameter contributes to it. On sets
+the two sides always agree, by~(3), which lifts every accepted interaction
+over $X^\gr$ to one over $X$: read on the sets of degrees and residuals,
+execution commutes with grounding.
+
+\begin{example}[Ground labels]\label{ex:ground-labels}
+Let $X$ be the programme with the one list $[\sy a^-(x)]$, labelled by
+itself, of degree and weight $1$, with the obligations $\sy a^-(x)$ and
+$\sy a^+(\nil)$, and let $B := \{\sy a\}$. The literal $\sy a^-(x)$ is
+required on $B$, since $x$ and $\nil$ have a common instance, and no link
+is admissible, since all the labels have the same sign. So no interaction
+is complete: $X_B$ and its grounding are empty, and so is $(X^\gr)_B$, as
+Theorem~\ref{thm:grounding} says. In the grounding with ground labels, the
+clause $[\sy a^-(g)]$, for $g \in \Herb$, has the label $\sy a^-(g)$. Its
+only possible partner among the obligations is $\sy a^+(\nil)$, and it is
+complementary to it only when $g = \nil$, since ground terms have a common
+instance only when they are equal. For $g \neq \nil$ the interaction with
+one instance of this clause is connected, solvable and complete, with
+nothing to link. So the grounding with ground labels has an execution with
+infinitely many classes, with the residuals $[\sy a^-(g)]$, while the
+grounding of $X_B$ is empty. Requirement is closed under generalisation
+(Lemma~\ref{lem:descent}), not under instantiation, and ground labels
+instantiate the labels.
+\end{example}
+
+\begin{example}[What the residual programme forgets]\label{ex:hidden}
+Let $O$ consist of $\sy a^+(\nil)$, $\sy a^-(\nil)$, and $f^+(x)$ and
+$f^-(x)$ for every symbol $f$. Let $X$ and $X'$ be the programmes with the
+obligations $O$ and, respectively, the lists $[\sy a^+(\nil)]$ and $[\sy
+a^-(\nil)]$, and the lists $[\sy a^+(y)]$ and $[\sy a^-(y')]$, labelled by
+themselves, of degree and weight $1$; let $B := \{\sy a\}$
+(Figure~\ref{coefficients:fig-ground}). Each has one class on $B$: one
+instance of each list, linked, with the residual $\emptyconf$, the degree
+$2$, the weight $1$ and no automorphism but the identity. So $X$ and $X'$
+have isomorphic residual programmes, and $\mu(X_B) = \mu(X'_B) = z^2
+\emptyconf$. The class of $X$ has no variable, hence no hidden parameter.
+That of $X'$, on the instances $v$ and $v'$, has the equation $y_v \eqd
+y'_{v'}$, a tidy principal unifier sends $y_v$ to $y'_{v'}$, and $y'_{v'}$
+is a hidden parameter, since the residual is empty. Accordingly,
+$(X^\gr)_B$ has one class, while $(X'^\gr)_B$ has one class for each $g
+\in \Herb$, which links $[\sy a^+(g)]$ to $[\sy a^-(g)]$: the coefficient
+of $z^2 \emptyconf$ is $1$ in $\mu((X^\gr)_B)$ and $\infty$ in
+$\mu((X'^\gr)_B)$. The residual programme forgets the number of hidden
+parameters of each class; with these numbers,
+Corollary~\ref{cor:grounding-counts} recovers the counts of the grounding.
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\node[ts star=1, anchor=east] (p) at (0,0) {$\sy a^+(y)$};
+\node[ts star=1, anchor=west] (q) at (14mm,0) {$\sy a^-(y')$};
+\draw[ts link] (p.north) to[bend left=35]
+  node[ts colour, above] {$\sy a$} (q.north);
+\node[ts note, align=center, anchor=north] at
+  ($(p.south east)!0.5!(q.south west)+(0,-3mm)$)
+  {residual $\emptyconf$;\\ hidden parameter $y'$};
+\draw[ts arrow] (34mm,0) -- node[ts colour, above] {ground} (46mm,0);
+\foreach \g/\yy in {{\nil}/10mm, {(\nil, \nil)}/0mm,
+    {(\nil, (\nil, \nil))}/-10mm} {
+  \node[ts star=1, anchor=east] (pg) at (76mm,\yy) {$\sy a^+(\g)$};
+  \node[ts star=1, anchor=west] (qg) at (82mm,\yy) {$\sy a^-(\g)$};
+  \draw[ts link] (pg.east) -- (qg.west);
+}
+\node[ts note] at (79mm,-17mm) {$\vdots$};
+\end{tikzpicture}
+\caption{The grounding fibre of the class of $X'$ in
+Example~\ref{ex:hidden}. On the left, the one class of $X'_{\sy a}$: its
+equation leaves one variable, which the empty residual does not show. On
+the right, the classes of $(X'^\gr)_{\sy a}$ over it, one for each ground
+term, each with one link on $\sy a$.}
+\label{coefficients:fig-ground}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{The cycle-index form}\label{sec:cycle-index}
+% ---------------------------------------------------------------------------
+
+What does a coefficient keep of the symmetries? Only the orders of the
+groups: a class with two automorphisms, and two classes with four each,
+give the same coefficient $\frac12$. The counts, the numbers of classes of
+each degree over each residual, are lost. \PaperI\ shows that the counts
+of an execution are not determined by its weights (Proposition ``Counts
+and weights are independent''), and that they are determined by less than
+the groups: by the characters $\chi_X$, which compose from stage to stage
+(Theorem ``Counts compose''). Can the formula compute the characters?
+
+Classical counting with symmetry shows how. How many multisets of objects
+are there, when $a_n$ objects have size $n$? The exponential $e^f$ of $f =
+\sum_n a_n z^n$ counts the sequences of $k$ objects with the factor $1 /
+k!$: it counts a family of distinct objects once, but a family with
+repetitions by a fraction. Burnside's lemma counts the orbits of a finite
+group as the average number of points that its elements fix, the average
+of its \emph{permutation character}. A sequence of $m$ objects is fixed by
+a permutation of its places exactly when it is constant on each cycle, and
+a cycle of length $k$ then carries one object $k$ times, counted by
+$f(z^k)$. Averaging over the permutations, by their cycles, gives the
+\emph{plethystic exponential}
+\begin{leftdisplay}
+\exp \sum_{k \geq 1} \frac{f(z^k)}{k} = \prod_n (1 - z^n)^{-a_n},
+\end{leftdisplay}
+which counts the multisets. Recording the cycles instead of evaluating them
+gives the \emph{cycle index} of a group of permutations, the average over
+its elements of a monomial in one indeterminate for each length of cycle;
+for species it is Joyal's cycle index series
+\cite{Joyal1981,BergeronLabelleLeroux1998}. When the objects carry
+symmetries themselves, a cycle of length $k$ must also record how going
+once round it acts on its object: on a labelled list, by a symmetry, up to
+conjugacy. This is the ring below.
+
+\begin{definition}[The cycle-index ring]\label{def:twisted}
+A \emph{twisted configuration} $[L; h]$ is a labelled list $L$ with a
+symmetry $h \in \Aut_{\Rcat}(L)$, up to \emph{transport}: $[L; h] = [L'; b
+h b^{-1}]$ for every morphism $b \colon L \to L'$ of $\Rcat$. So it is a
+labelled configuration with a conjugacy class of the symmetries of a
+representative. The \emph{cycle-index ring} $\Zring$ is the vector space
+over $\mathbb{Q}$ with basis the twisted configurations, with the product
+\begin{leftdisplay}
+[L_1; h_1] \, [L_2; h_2] := [L_1 \mathbin{+\!\!+} L_2; h_1 \times h_2],
+\end{leftdisplay}
+for representatives whose values share no variable, where $h_1 \times h_2$
+acts as $h_1$ on the positions of $L_1$ and as $h_2$ on those of $L_2$, and
+with the unit $[\emptyconf; 1]$. The \emph{Adams operation} $\psi_k$, for
+$k \geq 1$, is linear, with $\psi_k(z) := z^k$ and $\psi_k [L; h] := [L^k;
+\operatorname{rot}_k(h)]$, where $L^k$ is the concatenation of $k$ copies of
+$L$ whose values share no variable, with the positions $(i, r)$, and the
+\emph{rotation} $\operatorname{rot}_k(h)$ moves $(i, r)$ to $(i + 1, r)$
+for $i < k$ and $(k, r)$ to $(1, h(r))$. For $F \in z\series{\Zring}$ and
+$F' \in 1 + z\series{\Zring}$, the \emph{plethystic exponential and
+logarithm} are
+\begin{leftdisplay}
+\Exp F &:= \exp \sum_{k \geq 1} \frac{\psi_k F}{k}, &
+\Log F' &:= \sum_{k \geq 1} \frac{\mob(k)}{k} \, \psi_k \log F',
+\end{leftdisplay}
+with $\mob$ the M\"obius function.
+\end{definition}
+
+Conjugacy classes are taken in the symmetries of the product, which can be
+more than those of the factors: $[[\sy b^+, \sy b^+]; (1\,2)] = \psi_2
+[[\sy b^+]; 1]$ is no product of twisted configurations of $[\sy b^+]$.
+The ring $\Zring$ is a commutative $\mathbb{Q}$-algebra, each $\psi_k$ is
+an algebra endomorphism of $\series{\Zring}$, with $\psi_1 = \mathrm{id}$
+and $\psi_k \psi_l = \psi_{kl}$, and $\Exp$ and $\Log$ are inverse
+bijections between $z\series{\Zring}$ and $1 + z\series{\Zring}$, with
+$\Exp(F_1 + F_2) = \Exp F_1 \, \Exp F_2$ (Lemma~\ref{lem:zring}, in
+Appendix~\ref{execution:app-proofs}). These are Getzler and Kapranov's
+plethystic exponential and logarithm \cite[(8.4) and
+Prop.~8.6]{GetzlerKapranov1998}, with $\psi_k$ in the place of their
+plethysm $p_k \circ (-)$ \cite[(8.1)]{GetzlerKapranov1998}; on ground
+lists $\psi_k$ multiplies the lengths of cycles by $k$, as $p_k \circ p_l =
+p_{kl}$ (Proposition~\ref{prop:ground-cycle-index}).
+
+\begin{definition}[Cycle index and character]\label{def:cycle-index}
+Let $X$ be a programme finite in each degree, with a skeletal presentation
+$(L, \ob(X), w, G)$ with one index in each class. Write $[L_j; g]$ for
+$L_j$ with the symmetry $p_j(g)$, for $g \in G_j$, and $[\res\Gamma; h]$ for
+the residual of a solvable interaction $\Gamma$ with the symmetry by which
+$h \in \Aut\Gamma$ acts on it. The \emph{cycle index} of $X$, and of a set
+$\mathcal{C}$ of classes of solvable interactions with finitely many of
+each degree, are the averages over the groups
+\begin{leftdisplay}
+Z(X) &:= \sum_{j} \frac{z^{n_j}}{\lvert G_j \rvert} \sum_{g \in G_j}
+  [L_j; g], &
+Z(\mathcal{C}) &:= \sum_{[\Gamma] \in \mathcal{C}}
+  \frac{z^{n(\Gamma)}}{\lvert\Aut\Gamma\rvert}
+  \sum_{h \in \Aut\Gamma} [\res\Gamma; h].
+\end{leftdisplay}
+The \emph{character} $\chi_X$ is that of \PaperI\ (Definition ``Framed
+fibres and characters''). For a labelled list $K$ and $n \geq 1$, the
+\emph{framed fibre} of $X$ at $n$ and $K$ is the set of the classes of the
+pairs $(x, b)$ of an object $x$ of degree $n$ and a morphism $b \colon K
+\to p(x)$ of $\Rcat$, the \emph{frame}, where $(x, b)$ and $(x', p(g) \,
+b)$ lie in one class for every morphism $g \colon x \to x'$ of $X$. The
+group $\Aut_{\Rcat}(K)$ acts on it by $h [x, b] := [x, b h^{-1}]$, and
+$\chi_X(n, K; h)$ is the number of the elements that $h$ fixes; $\chi_X(K;
+h) := \sum_n \chi_X(n, K; h) \, z^n$.
+\end{definition}
+
+The cycle index does not depend on the presentation, nor $Z(\mathcal{C})$
+on the representatives, since isomorphisms act on residuals by symmetries
+(\PaperI, Proposition ``The residual functor''); and $Z(X_B) =
+Z(\Igr_B(X))$, the cycle index of the set of the classes of $\Igr_B(X)$.
+\PaperI\ computes the characters of an execution by a sum over its
+interactions and their automorphisms, as a case of its Theorem ``Counts
+compose''. The cycle index keeps exactly the characters and the counts,
+and not the groups.
+
+\begin{proposition}[What the cycle index keeps]\label{coefficients:keeps}
+Let $X$ be a programme finite in each degree, $K$ a labelled list, $n \geq
+1$, and $h \in \Aut_{\Rcat}(K)$, with the centraliser $C(h)$.
+\begin{enumerate}
+\item The coefficient of $z^n [K; h]$ in $Z(X)$ is $\chi_X(n, K; h) /
+  \lvert C(h) \rvert$.
+\item The number of classes of objects of $X$ of degree $n$ whose lists are
+  variants of $K$ is the sum of the coefficients of $z^n [K; h']$ in
+  $Z(X)$, over one element $h'$ of each conjugacy class of
+  $\Aut_{\Rcat}(K)$.
+\end{enumerate}
+So $Z(X)$ and $\chi_X$ determine each other, and they determine the counts
+by degree. They do not determine the groups: the programmes with one clause
+$\emptyconf$ of degree and weight $1$ and the groups $\mathbb{Z}/4$ and
+$\mathbb{Z}/2$, acting trivially, have the same cycle index $z \,
+[\emptyconf; 1]$, and the series $\frac14 z \emptyconf$ and $\frac12 z
+\emptyconf$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+An index $j$ over $K$, with the framed image $\hat G_j \leq
+\Aut_{\Rcat}(K)$ of its group, adds $\lvert \hat G_j \cap \mathcal{K}
+\rvert / \lvert \hat G_j \rvert$ to the coefficient of each conjugacy class
+$\mathcal{K}$, and $\lvert C(h) \rvert$ times as much to the character at
+an element $h$ of $\mathcal{K}$, as in \PaperI; the proof is in
+Appendix~\ref{execution:app-proofs}. Execution is computed on cycle indices
+by a twisted form of the expectation, which contracts only the matchings
+that a symmetry fixes.
+
+\begin{definition}[Twisted expectation]\label{def:twisted-expectation}
+For a set of symbols $B$ and a requirement set $R$, the \emph{twisted
+expectation} is the linear map of $\series{\Zring}$ with
+\begin{leftdisplay}
+\Et_{B,R}[L; h] := \sum_M [\ctr{L}{M}; h_M],
+\end{leftdisplay}
+over the solvable matchings $M$ on $B$ of $L$ that contain every occurrence
+required on $B$ relative to $R$ and satisfy $h M = M$, where $\ctr{L}{M}$
+is the labelled list of the positions outside the pairs of $M$, with
+$\theta_M$ applied to their values (Definition~\ref{def:matching}), and
+$h_M$ restricts $h$ to them. We write $\Et_{B,O} := \Et_{B,\Req(O)}$, and
+$\Et_B$ under completeness.
+\end{definition}
+
+The twisted expectation is well defined, and on the identity classes it is
+the expectation: $\Et_{B,R}[K; 1] = \iota_1 \E_{B,R}[K]$, where $\iota_1$
+sends each labelled configuration $K'$ to $[K'; 1]$, extended linearly to
+sums with rational coefficients (Lemma~\ref{lem:twisted-expectation}, in
+Appendix~\ref{execution:app-proofs}). The point is that $h_M$ is a symmetry
+of $\ctr{L}{M}$: a symmetry that fixes a matching renames its equations
+among themselves, so it conjugates a principal unifier into one, and by
+uniqueness up to renaming it acts on the residual by a renaming. The key
+lemma is P\'olya's: the plethystic exponential of a cycle index is the
+cycle index of the finite families of copies.
+
+\begin{lemma}[Copies with their symmetries]\label{lem:twisted-copies}
+Let $X$ be a programme finite in each degree, with a skeletal presentation
+indexed by $J$. For a finitely supported family $m = (m_j)_{j \in J}$ of
+natural numbers, let $L_m$ be the concatenation of $m_j$ copies of each
+$L_j$, whose values share no variable, put $n \cdot m := \sum_j n_j m_j$,
+and let $H_m := \prod_j G_j \wr \mathfrak{S}_{m_j}$ be the group of the
+pairs $h = (\beta, g)$ of a permutation $\beta$ of the copies that keeps
+their indices and an element $g_v$ of the group of each copy $v$; it acts
+on the positions of $L_m$ by the symmetries $(v, r) \mapsto (\beta(v),
+p_j(g_v)(r))$, for $v$ a copy of $L_j$. Then
+\begin{leftdisplay}
+\Exp Z(X) = \sum_m \frac{z^{n \cdot m}}{\lvert H_m \rvert} \sum_{h \in
+  H_m} [L_m; h].
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+Reordering the positions of $L_m$ by the cycles of $\beta$ writes $[L_m;
+h]$ as a product over the cycles. A cycle $c = (v_1, \dots, v_l)$ of copies
+of $L_j$ gives $\psi_l [L_j; \hol_c]$, where the \emph{holonomy} $\hol_c :=
+g_{v_l} \cdots g_{v_1} \in G_j$ is the product of the group elements
+around the cycle; as the $g_{v_i}$ run over $G_j$, it takes each value
+equally often, and summing over the permutations by their cycles gives the
+exponential of $\sum_l \psi_l Z(X) / l$
+(Appendix~\ref{execution:app-proofs}). The right side is the cycle index of
+the finite families of instances of $X$, with the groups $H_m$ of
+Lemma~\ref{lem:orbits}.
+
+\begin{theorem}[Cycle-index form of execution]\label{thm:cycle-index}
+For a programme $X$ finite in each degree, a set of symbols $B$ and a set
+of expressions $O$,
+\begin{leftdisplay}
+Z\bigl(\Igr_{B,O}(X)\bigr) = \Log \Et_{B,O}\bigl[\Exp Z(X)\bigr].
+\end{leftdisplay}
+In particular $Z(X_B) = \Log \Et_{B,\ob(X)}[\Exp Z(X)]$, and under
+completeness $Z(X_B) = \Log \Et_B[\Exp Z(X)]$.
+\end{theorem}
+% status: by hand, proof in the paper; computed on ground lists, check Z1 of
+% Appendix A
+
+The proof, in Appendix~\ref{execution:app-proofs}, follows that of
+Theorem~\ref{thm:correspondence}, with each sum over a group kept as a sum
+of twisted configurations instead of its order. By
+Lemma~\ref{lem:twisted-copies}, the twisted expectation of $\Exp Z(X)$
+sums over the interactions on the instances $V_m$ with their automorphisms,
+and Lemmas~\ref{lem:orbits} and~\ref{lem:components} turn this sum into
+$\Exp$ of the cycle index of the connected ones
+(Lemma~\ref{lem:all-interactions}). This is the operator form $S_B = \log
+\E_{B,O}[e^S]$ of Definition~\ref{def:execution}, with the exponential, the
+expectation and the logarithm replaced by $\Exp$, $\Et_{B,O}$ and $\Log$,
+read on the cycle index instead of the series. By
+Proposition~\ref{coefficients:keeps}, it computes the characters of the
+execution and its counts by degree, from those of the programme; the
+groups of the execution are not computed.
+
+\begin{proposition}[Counts and weights]\label{prop:counts-weights}
+Let $\eta \colon \series{\Zring} \to \series{\Lam}$ be the linear map that
+keeps the identity classes: $\eta[L; 1] := K$, the labelled configuration
+of $L$, and $\eta[L; h] := 0$ for $h \neq 1$.
+\begin{enumerate}
+\item $\eta$ is an algebra homomorphism, $\eta \iota_1 = \mathrm{id}$, and
+  $\eta \psi_k [L; h] = 0$ for $k \geq 2$ unless $L$ is empty. For $h \neq
+  1$, $\eta \Et_{B,R}[L; h]$ is the sum of the labelled configurations of
+  the $\ctr{L}{M}$ over the matchings $M$ of
+  Definition~\ref{def:twisted-expectation} with $h_M = 1$.
+\item For a programme $X$ finite in each degree,
+  \begin{leftdisplay}
+  \eta Z(X) - \mu(X) = \sum_j \frac{\lvert \ker p_j \rvert - w_j}{\lvert
+    G_j \rvert} \, z^{n_j} K_j.
+  \end{leftdisplay}
+\item If moreover $X$ has weights $1$, then $\eta Z(X_B) - \mu(X_B)$ has
+  nonnegative coefficients, and it vanishes exactly when every class of
+  $\Igr_B(X)$ acts faithfully on its residual.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+So the cycle index carries the counts, and the series the weights. With
+weights $1$ and faithful groups, the series is the identity part of the
+cycle index, by~(2), and execution keeps this exactly when no class has a
+kernel, by~(3). By~(1), the two part because $\Exp$ has terms $\psi_k$, $k
+\geq 2$, that the identity part does not see, and which the twisted
+expectation can send to identity classes, creating kernels
+(Example~\ref{ex:cycle-index}). The proofs are in
+Appendix~\ref{execution:app-proofs}. On ground lists the ring is a
+polynomial ring, and the theorem becomes an identity of classical
+plethystic calculus.
+
+\begin{proposition}[Ground clauses]\label{prop:ground-cycle-index}
+Call a labelled list \emph{ground} when it is a ground list labelled by
+itself, and send a ground twisted configuration $[L; h]$ to the monomial
+$\prod_c \zeta_{e_c, \lvert c \rvert}$ over the cycles $c$ of $h$, where
+$e_c$ is the expression at the positions of $c$, and the $\zeta_{e,l}$, for
+ground expressions $e$ and $l \geq 1$, are indeterminates. This is an
+isomorphism from the span of the ground twisted configurations onto the
+polynomial algebra $\mathbb{Q}[\zeta]$, with $\psi_k \zeta_{e,l} =
+\zeta_{e,kl}$, and on this span
+\begin{leftdisplay}
+\Et_{B,R} = \cp_{B,R} \exp \sum_{(f, t)} \sum_{l \geq 1} l \,
+  \frac{\partial^2}{\partial \zeta_{f^+(t),l} \, \partial
+  \zeta_{f^-(t),l}},
+\end{leftdisplay}
+with $(f, t)$ over the pairs of a symbol $f \in B$ and a ground term $t$,
+and $\cp_{B,R}$ setting $\zeta_{e,l} := 0$ for the literals $e$ on $B$ in
+$R$. So for ground lists Theorem~\ref{thm:cycle-index} is an identity in
+$\series{\mathbb{Q}[\zeta]}$, with the classical plethystic $\Exp$ and
+$\Log$.
+\end{proposition}
+% status: by hand, proof in the paper; computed, check Z1 of Appendix A
+
+A symmetry of a ground list permutes equal expressions, and a matching
+fixed by it pairs two of its cycles of one length, position by position, in
+one of $l$ ways (Appendix~\ref{execution:app-proofs}). This has the shape
+of Getzler and Kapranov's formula for the characteristic of a free modular
+operad \cite[(8.11) and Thm~8.13]{GetzlerKapranov1998}, which in their
+notation reads
+\begin{leftdisplay}
+\operatorname{Ch}(\mathbb{M}V) = \Log\bigl(\exp(\Delta)
+  \Exp(\operatorname{Ch} V)\bigr), \qquad \Delta = \sum_{n \geq 1} \hbar^n
+  \Bigl(\frac{n}{2} \frac{\partial^2}{\partial p_n^2} +
+  \frac{\partial}{\partial p_{2n}}\Bigr),
+\end{leftdisplay}
+with the pairing in the place of $\Delta$. Their operator joins legs of one
+kind, and its second term pairs a cycle of length $2n$ with itself. A link
+joins complementary literals, so here no term pairs a cycle with itself;
+and the projection, which their formula does not have, keeps the complete
+interactions. The terms with $l = 1$ are $\D_B$ on the ground algebra
+(Proposition~\ref{prop:goi-ground}).
+
+\begin{remark}[Classes, not cycle types]\label{rem:cycle-types}
+On ground lists a conjugacy class of symmetries is a cycle type on each
+expression, and $Z$ is a classical cycle index in many sorts. In general
+the conjugacy classes of $\Aut_{\Rcat}(K)$ are needed: keeping only the
+cycle types on positions does not commute with the twisted expectation, by
+the proposition ``Cycle types do not suffice'' of~\PaperI, with two groups
+of order~$2$ in a dihedral group of order~$8$.
+\end{remark}
+
+\begin{example}[The $k$-cycles]\label{ex:cycle-index}
+Let $X$ be the plain programme $[\sy b^+, \sy b^-]$ of the opening example
+of Section~\ref{sec:execution} (Remark~\ref{rem:kernels}), with the
+configuration $K$. Then $Z(X) = z [K; 1]$, and by
+Lemma~\ref{lem:twisted-copies}
+\begin{leftdisplay}
+\Exp Z(X) = \sum_{m \geq 0} \frac{z^m}{m!} \sum_{\beta \in
+  \mathfrak{S}_m} [K^m; \beta],
+\end{leftdisplay}
+with $\beta$ permuting the copies. A complete matching of $K^m$ links the
+$\sy b^+$ of each copy $i$ to the $\sy b^-$ of a copy $\alpha(i)$, for a
+permutation $\alpha$; it is fixed by $\beta$ exactly when $\beta\alpha =
+\alpha\beta$, and it leaves $\emptyconf$. A conjugacy class of
+$\mathfrak{S}_m$ has $m! / \lvert C(\beta) \rvert$ elements, so there are
+$m! \operatorname{p}(m)$ commuting pairs, where $\operatorname{p}(m)$ is
+the number of partitions of $m$, and
+\begin{leftdisplay}
+\Et_{\sy b, \ob(X)}\bigl[\Exp Z(X)\bigr] &= \sum_{m \geq 0}
+  \operatorname{p}(m) \, z^m [\emptyconf; 1] = \prod_{k \geq 1}
+  \frac{[\emptyconf; 1]}{1 - z^k}\\
+  &= \Exp \sum_{k \geq 1} z^k [\emptyconf; 1].
+\end{leftdisplay}
+So $Z(X_{\sy b}) = \sum_k z^k [\emptyconf; 1]$: one class in each degree,
+the $k$-cycle, whose group of order $k$ acts trivially on $\emptyconf$,
+against $\mu(X_{\sy b}) = \sum_k (z^k / k) \emptyconf$. The cycle index
+counts the class and does not see its group; the series sees the order of
+the group and does not count the class.
+\end{example}
+
+So a coefficient is computable, but computing it is \#P-hard in general,
+and whether some coefficient is nonzero is undecidable. A coefficient
+forgets the ground solutions that its residual does not show, and the
+number of classes behind it. The cycle index, which averages over each
+group instead of dividing by its order, recovers the counts through the
+characters, by the same three steps read with the plethystic exponential
+and logarithm; the groups themselves are not recovered.
