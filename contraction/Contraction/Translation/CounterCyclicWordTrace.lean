@@ -1,6 +1,6 @@
 import Contraction.Matrix.ControlTrace
 import Contraction.Translation.CyclicWordTrace
-import TranscendentalSyntax.Execution.CounterCyclicWord
+import TranscendentalSyntax.Terms.CounterTuple
 
 /-!
 # Weighted Laurent realization of accepted counter words
