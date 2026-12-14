@@ -443,5 +443,37 @@ theorem execute_port_fixed_external [DecidableEq Symbol]
         (fun s t h => hfix s t h.1 h.2)
     _ = _ := portSeries_refl _
 
+
+/-- Relabelling transports signed support along the inverse port map. -/
+theorem portSeries_signedSupport (p : Equiv.Perm Symbol)
+    (S : SeriesAtOne Symbol) (D : Symbol → Sign → Prop)
+    (hS : SignedSupport S D) :
+    SignedSupport (portSeries p S) (fun s t => D (p.symm s) t) := by
+  intro C hC a ha
+  obtain ⟨K, rfl⟩ := (portConfigurationEquiv p).surjective C
+  rw [portSeries_apply] at hC
+  have he : Configuration.mk (representative (portConfigurationEquiv p K)) =
+      Configuration.mk (portClause p (representative K)) := by
+    rw [mk_representative, ← portConfiguration_mk, mk_representative]
+    rfl
+  have hv := configuration_eq_iff_clauseVariant.1 he
+  obtain ⟨b, hb, hs, ht⟩ := instanceOf_signed_symbol hv.1 ha
+  unfold portClause at hb
+  obtain ⟨x, hx, he⟩ := List.mem_map.1 hb
+  cases x with
+  | term t => cases he
+  | literal d =>
+    have hd : portLiteral p d = b := Item.literal.inj he
+    have hs' : p d.symbol = a.symbol := by
+      rw [← hd] at hs
+      exact hs
+    have ht' : d.sign = a.sign := by
+      rw [← hd] at ht
+      exact ht
+    have hds : p.symm a.symbol = d.symbol := by
+      rw [← hs', Equiv.symm_apply_apply]
+    rw [hds, ← ht']
+    exact hS K hC d hx
+
 end SeriesAtOne
 end Contraction
