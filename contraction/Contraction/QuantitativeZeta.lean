@@ -4432,5 +4432,111 @@ theorem split_scanner_enriched_principal_values (D : Nat)
 
 end ScannerAutomorphisms
 
+
+/-! ## CR3.W: scalar-only erasure of enriched labels and obligations
+
+This deliberately does not assert equivalence of nonempty labelled
+residuals. An empty residual forces every occurrence to be linked,
+so completeness becomes independent of the labels and support.
+-/
+section ScalarErasure
+universe u
+variable {H : Type u} [DecidableEq Symbol]
+variable (X Y : EnrichedObject H Symbol) (A : Symbol → Prop)
+
+theorem enriched_scalar_iff (δ : Interaction H) :
+    (X.Accepted A δ ∧ X.residual δ = []) ↔
+      (δ.Admissible X.values A ∧ δ.Solvable X.values ∧
+        δ.resolvent X.values = []) := by
+  constructor
+  · rintro ⟨ha,hr⟩
+    exact ⟨ha.admissible,ha.solvable,by
+      rw [← EnrichedObject.residual_values,hr]; rfl⟩
+  · rintro ⟨ha,hs,hr⟩
+    refine ⟨⟨ha,hs,?_⟩,?_⟩
+    · intro o a ho _
+      obtain ⟨σ,hσ⟩ := X.literal_values_of_labels ho
+      exact (resolvent_nil_iff_all_linked.mp hr) o
+        (Interaction.mem_occurrences_iff.mpr
+          ⟨_,Interaction.literal_eq_some.mp hσ⟩)
+    · apply (labelled_values_nil_iff _).mp
+      rw [EnrichedObject.residual_values,hr]
+
+theorem enriched_scalar_transfer (he : X.values = Y.values) (δ : Interaction H) :
+    (X.Accepted A δ ∧ X.residual δ = []) ↔
+      (Y.Accepted A δ ∧ Y.residual δ = []) := by
+  rw [enriched_scalar_iff X A δ,enriched_scalar_iff Y A δ,he]
+
+abbrev EnrichedScalarClass :=
+  {c : EnrichedExecution X A //
+    LabelledClause.Variant (EnrichedExecution.residual X A c) []}
+
+noncomputable def enrichedScalarRep (c : EnrichedScalarClass X A) : Interaction H :=
+  EnrichedExecution.rep X A c.val
+
+theorem enrichedScalarRep_nil (c : EnrichedScalarClass X A) :
+    X.residual (enrichedScalarRep X A c) = [] :=
+  (labelled_variant_empty_iff _).mp c.property
+
+noncomputable def enrichedScalarMk (δ : Interaction H)
+    (ha : X.Accepted A δ) (hr : X.residual δ = []) :
+    EnrichedScalarClass X A :=
+  ⟨EnrichedExecution.mk X A δ ha,by
+    have h := EnrichedExecution.residual_mk X A δ ha
+    rw [hr] at h
+    exact h.symm⟩
+
+noncomputable def enrichedScalarTransfer (he : X.values = Y.values)
+    (c : EnrichedScalarClass X A) : EnrichedScalarClass Y A :=
+  enrichedScalarMk Y A (enrichedScalarRep X A c)
+    ((enriched_scalar_transfer X Y A he _).mp
+      ⟨EnrichedExecution.rep_accepted X A c.val,enrichedScalarRep_nil X A c⟩).1
+    ((enriched_scalar_transfer X Y A he _).mp
+      ⟨EnrichedExecution.rep_accepted X A c.val,enrichedScalarRep_nil X A c⟩).2
+
+theorem enrichedScalarTransfer_iso (he : X.values = Y.values)
+    (c : EnrichedScalarClass X A) :
+    (enrichedScalarRep X A c).Isomorphic
+      (enrichedScalarRep Y A (enrichedScalarTransfer X Y A he c)) :=
+  EnrichedExecution.isomorphic_rep Y A _ _
+
+theorem enrichedScalarTransfer_inverse (he : X.values = Y.values)
+    (c : EnrichedScalarClass X A) :
+    enrichedScalarTransfer Y X A he.symm (enrichedScalarTransfer X Y A he c) = c := by
+  apply Subtype.ext
+  change EnrichedExecution.mk X A
+    (enrichedScalarRep Y A (enrichedScalarTransfer X Y A he c)) _ = c.val
+  rw [← EnrichedExecution.mk_rep X A c.val]
+  apply (EnrichedExecution.mk_eq_mk X A).mpr
+  exact (enrichedScalarTransfer_iso X Y A he c).symm
+
+noncomputable def enrichedScalarEquiv (he : X.values = Y.values) :
+    EnrichedScalarClass X A ≃ EnrichedScalarClass Y A where
+  toFun := enrichedScalarTransfer X Y A he
+  invFun := enrichedScalarTransfer Y X A he.symm
+  left_inv := enrichedScalarTransfer_inverse X Y A he
+  right_inv := enrichedScalarTransfer_inverse Y X A he.symm
+
+/-- Exact equality of scalar measurements for arbitrary weights,
+contexts and selections when the indexed values agree. -/
+theorem scalar_weightedExecution_values (he : X.values = Y.values)
+    (w : H → ℝ≥0∞) :
+    weightedExecution X w A [] = weightedExecution Y w A [] := by
+  let E := enrichedScalarEquiv X Y A he
+  change (∑' c : EnrichedScalarClass X A, groupoidWeight w (enrichedScalarRep X A c)) =
+    ∑' c : EnrichedScalarClass Y A, groupoidWeight w (enrichedScalarRep Y A c)
+  rw [← E.tsum_eq (fun c => groupoidWeight w (enrichedScalarRep Y A c))]
+  apply tsum_congr
+  intro c
+  obtain ⟨g⟩ := enrichedScalarTransfer_iso X Y A he c
+  exact (groupoidWeight_eq (InstanceIso.ofIso g)).symm
+
+theorem scalar_weightedExecution_erase (w : H → ℝ≥0∞) :
+    weightedExecution X w A [] =
+      weightedExecution (EnrichedObject.embed X.values) w A [] :=
+  scalar_weightedExecution_values X _ A (EnrichedObject.embed_values _).symm w
+
+end ScalarErasure
+
 end QuantitativeZeta
 end Contraction
