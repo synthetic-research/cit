@@ -55,3 +55,4 @@ import Contraction.SeriesAtOneStructuralTensor
 import Contraction.SeriesAtOneStructuralNaturality
 import Contraction.SeriesAtOneMonoidal
 import Contraction.SeriesAtOneDuality
+import Contraction.SeriesAtOneWirePaths
