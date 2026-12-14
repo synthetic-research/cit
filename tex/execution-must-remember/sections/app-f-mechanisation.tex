@@ -1,2 +1,1614 @@
 % Part E writes this file.
-\section{Mechanisation and computed checks}\label{app:mechanisation}
+\section{Mechanisation and computed checks}\label{app:mechanisation}%
+\label{app:lean}
+
+How can a reader check the results of this paper by machine? A Lean
+library proves the results listed in
+Section~\ref{mechanisation:declarations}, each as stated or in the reading
+that its entry gives. Python scripts compute both sides of the staging
+theorem, and of staging with multiplicities, on small programmes; they are
+evidence on examples, not proofs.
+
+% ---------------------------------------------------------------------------
+\subsection{The library}\label{mechanisation:library}
+% ---------------------------------------------------------------------------
+
+We did not find, in the sources searched, a mechanised formalisation of
+stellar resolution. The implementations we found are executable prototypes:
+the program of Eng's thesis \cite[\S51.1]{Eng2023}, and Stellogen
+(\url{https://github.com/engboris/stellogen}), which presents itself as an
+experimental proof of concept.
+% Eng's repository engboris/transcendental-syntax is, by its author's
+% account, an experiment. The searches paired "stellar resolution" and
+% "transcendental syntax" with Coq/Rocq, Agda, Isabelle and Lean.
+
+Our library \cite{TSRepo} formalises the calculus of
+Sections~\ref{sec:calculus} and~\ref{sec:remember} in Lean~4. We cite it
+at commit \texttt{8438f77d}, and each declaration name below links to its
+line there. Its core depends on nothing beyond Lean itself, and its names
+omit the prefix \texttt{TranscendentalSyntax}. A second package in the same
+repository, in the folder \texttt{contraction/Contraction}, depends on
+Mathlib and on the core; its names begin with \texttt{Contraction}. Its
+continuous integration builds both with every warning treated as an error,
+checks that every project import is used, and runs an axiom audit, which
+checks that every declaration depends only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, and fails on
+\texttt{sorry}. Its unifier, \lean{TotalExecutableUnifier.solve}, returns,
+with no fuel, either a principal unifier with its certificate or a proof
+that there is none. The proofs are classical, and the library computes
+principal unifiers but not executions: it takes the classes of accepted
+interactions as a quotient, with chosen representatives. Its directory
+\texttt{Sources/} states the sources' definitions in their own words, and
+relates ES2022's terms, diagrams and execution to the library's
+(Appendix~\ref{app:es2022}). Its results map (\texttt{docs/results-map.md})
+names, for each item F1--F50 and C1--C6 below, the modules that prove it.
+The results on the limits of plain representations in
+Section~\ref{sec:limits}, among them sealing (Theorem~\ref{thm:C0}), the
+counts (Theorem~\ref{thm:C1}) and the lower bounds
+(Proposition~\ref{prop:LB}), are not formalised.
+% From README.md, contraction/README.md, the lakefiles and the workflow
+% file lean.yaml at 8438f77d: Lean v4.35.0 (lean-toolchain); the root
+% lakefile requires nothing; contraction/ requires Mathlib at v4.35.0 and
+% the core by path; both packages are built with --wfail and checked by the
+% scripts CheckImports.lean and CheckAxioms.lean (propext,
+% Classical.choice, Quot.sound; it fails on sorry, native_decide and any
+% other axiom); Sources/ is described in README.md.
+
+\paragraph{Names.} The declarations keep the library's spelling, which uses
+other words for some notions. The library's general objects are programmes
+whose groups are trivial; they carry no weights and no degrees, which no
+residual and no count reads, and the package gives weights beside a
+programme. The dictionary follows.
+\begin{itemize}\raggedright
+\item \lean{Item}: an expression. \lean{Clause}: a list of expressions.
+\item \lean{EnrichedObject}: a programme whose groups are trivial, given by
+  a family of labelled lists, indexed by any type, and its support, a set
+  of literals. Its obligations, \lean{EnrichedObject.Obligation}, are the
+  literals among its labels and its support; plain terms, which no
+  requirement reads, are left out.
+\item \lean{EnrichedObject.embed}: a plain programme read as a programme,
+  each expression labelled by itself and the support empty, so that its
+  obligations are its literals. The text writes it as the plain programme
+  itself.
+\item \lean{EnrichedObject.union}: the sum; \texttt{W.union X} is $W + X$,
+  with the context first.
+\item \lean{EnrichedObject.hide}: execution. \texttt{X.hide A} is the
+  skeletal presentation of $X_A$ with its groups forgotten, $(X_A)^\flat$:
+  one labelled list for each class, the residual of a chosen
+  representative, and as support the obligations of $X$.
+  \lean{EnrichedObject.compose}: \texttt{X.compose A Y} is
+  $((X + Y)_A)^\flat$.
+\item \lean{EnrichedObject.ofModule}: for a plain module $P$ with private
+  symbols $H$, the programme $(P_H)^\flat$ with its obligations pruned to
+  its labels and the public literals of $P$
+  (Proposition~\ref{prop:private-execution}).
+\item \lean{Execution}: the classes of the execution $P^\gamma_A$ of a
+  plain programme $P$ under a completion $\gamma$. Of the constructors of
+  \lean{Completion}, \texttt{maximal} is structural maximality and
+  \texttt{closed} is completeness, and declaration names use the two words
+  in these senses; a third constructor, \texttt{all}, requires nothing and
+  is not used here. \lean{EnrichedExecution}: the classes of $X_A$, for a
+  programme $X$ whose groups are trivial. \lean{Execution.rep} and
+  \lean{EnrichedExecution.rep} choose their representatives
+  $\delta_\kappa$.
+\item \texttt{resolvent}, as in \lean{Execution.resolvent} and
+  \lean{EnrichedExecution.resolvent}: the plain residual of a class;
+  \texttt{residual}, as in \lean{EnrichedExecution.residual}: its residual.
+\item \lean{Clause.Variant}: variants of lists;
+  \lean{LabelledClause.Variant}: variants of labelled lists that keep the
+  labels as they are, which is finer than isomorphism of labelled lists.
+\item \lean{Readings.SameClauses} and \lean{Readings.SameCounts}: two plain
+  programmes have the same image under $\Res$, or under $\#$.
+  \lean{Execution.SameResolvents} and \lean{Execution.SameCounts}:
+  $\Res(r(P^\gamma_A)) = \Res(r(Q^{\gamma'}_B))$ and
+  $\#(r(P^\gamma_A)) = \#(r(Q^{\gamma'}_B))$.
+  \lean{EnrichedObject.ResolventsAgree} and
+  \lean{EnrichedObject.CountsAgree}: the same comparisons of $r(X_A)$ and
+  $r(Y_B)$, for programmes whose groups are trivial. So the library
+  compares executions by their plain residuals.
+\item \lean{EnrichedObject.SameClauses} and
+  \lean{EnrichedObject.SameCounts}: $\aps$ and $\apc$
+  (Definition~\ref{def:ctx-equiv}(2)) in a finer reading, which keeps
+  labels and asks for equal obligations, with no expression removed.
+\item \lean{EnrichedObject.ContextEquivE} and
+  \lean{EnrichedObject.ContextEquivN}: the contextual equivalences on sets
+  and on counts, $\cxs{H}$ and $\cxc{H}$
+  (Definition~\ref{def:ctx-equiv}(1)), for programmes whose groups are
+  trivial, read on plain residuals and against contexts whose groups are
+  trivial.
+\item \lean{EnrichedObject.Avoids}: free of.
+  \lean{EnrichedObject.LabelsUnlinkable}: well formed.
+\item \lean{EnrichedObject.expansionClass}: the comparison $q$ of
+  Theorem~\ref{thm:forgetting}, the map on classes induced by expansion,
+  defined when $A \subseteq B$.
+\item \lean{EnrichedObject.RigidPub}: $\rigpub{A}{B}$.
+  \lean{Staging.RigidAt}: $\rigex$ at an interaction. \lean{Staging.Rigid}:
+  the condition \cond{rigid} (Definition~\ref{def:conditions}).
+\item \lean{Staging.staged} and \lean{Staging.direct}: the plain programmes
+  $Q + r(P_A)$, with the plain residuals of the chosen representatives, and
+  $Q + P$, whose executions are the staged and direct executions of
+  Definition~\ref{def:staging}. \lean{Staging.expand} is expansion, from
+  the interactions over the first to those over the second, and
+  \lean{Staging.Contraction} a collapse of a direct interaction into
+  blocks (Lemmas~\ref{lem:expansion} and~\ref{lem:plain-collapse}).
+\item In the package, \lean{Contraction.SymmetricIso}: an isomorphism of
+  interactions over $Y + W$, where $Y$ is a skeletal presentation of $X_A$
+  with its groups (Section~\ref{sec:staging}): a bijection of instances
+  that keeps indices, with an automorphism of $\delta_\kappa$ at each
+  instance of a clause $\kappa$ of $Y$, that carries the links onto the
+  links. \lean{Contraction.SymmetricClass}: the classes of
+  $\Int_B(Y + W)$. \lean{Contraction.groupoidWeight}: the groupoid weight
+  $w(\Gamma)/|\Aut(\Gamma)|$. \lean{Contraction.hiddenWeight}: the weights
+  $w(\delta_\kappa)/|\Aut(\delta_\kappa)|$ of $Y'$, the programme $Z'$ of
+  Theorem~\ref{thm:weights}(1) for $Z = Y$.
+  \lean{Contraction.weightedExecution}: the weights of an execution at a
+  labelled configuration $K$, the sum of the groupoid weights of the
+  classes whose residual is a variant of $K$.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\subsection{The declarations}\label{mechanisation:declarations}
+% ---------------------------------------------------------------------------
+
+Items F1--F50 and C1--C6 have the numbers of the results map, and the text
+cites them by these numbers. Each points to the result that it proves and
+says what Lean proves, in the terms of this paper. Where a Lean statement
+is more general or narrower than the text's, or states it in another form,
+the item says how, and it says which parts are proved by hand. The
+declarations of the package, and those that the text cites outside the
+items, follow the items, without numbers, grouped by the result they
+support.
+
+\begin{leanindex}
+\leanitem{F1}{The syntax of Section~\ref{sec:calculus}. Signs occur only at
+  the head of a literal, so every clause lies in the fragment of ES2022's
+  syntax to which this paper is restricted, and every plain programme is
+  the translation of one written in ES2022's syntax
+  (Appendix~\ref{app:es2022}, \emph{Scope~1}). Against that fragment the
+  library's syntax is a reformulation, and more general: terms are built
+  from pairs, a literal has one argument, so that several arguments form a
+  list, one set of symbols serves in literals and in terms, no arities are
+  imposed, and plain programmes may be indexed by any set.}
+  {The syntax: \lean{Literal}, \lean{Item}, \lean{Clause}. In ES2022's
+  words: \lean{ES2022.Ray}, \lean{ES2022.Ray.toItem},
+  \lean{ES2022.programme\_constellation}}
+\leanitem{F2}{Sets of symbols in place of ES2022's sets of signed symbols
+  (Appendix~\ref{app:es2022}, \emph{Scope~2}): a set of symbols, read as a
+  set of signed symbols, contains both signs of each of its symbols, and
+  the sets of signed symbols closed under ES2022's $\op$ % sources' notation
+  are exactly those of this form. In the library this holds by definition;
+  the declarations state it in ES2022's words.}
+  {\lean{ES2022.OpClosed}, \lean{ES2022.OpClosed.mem\_iff},
+  \lean{ES2022.colours\_opClosed}, \lean{ES2022.underlyingSymbols\_colours}}
+\leanitem{F3}{A failure outside the paper's scope
+  (Appendix~\ref{app:es2022}, \emph{Scope~2}, and
+  Appendix~\ref{app:failing}, \emph{Further statements}): with sets of
+  signed symbols not closed under $\op$, % sources' notation
+  the plain programme $[\sy a^+(x)] + [\sy a^-(y)]$, with the sets of
+  signed symbols $A = \{+a\}$ and $B = \{-a\}$, % sources' notation
+  refutes both equations of ES2022's Theorem~3.18 and the thesis's
+  Theorem~64.10, since its one link is allowed by $A \cup B$ but by neither
+  $A$ nor $B$. The library's calculus cannot express such sets, so Lean
+  states the failure in ES2022's words.}
+  {\lean{ES2022.SignedSelections.not\_theorem318},
+  \lean{ES2022.SignedSelections.not\_theorem318\_second},
+  \lean{ES2022.SignedSelections.not\_theorem6410}}
+\leanitem{F4}{No literal is complementary to itself, since its sign is not
+  opposite to its own (Section~\ref{sec:calculus}). The proofs of
+  Proposition~\ref{prop:obligations-equivalent},
+  Lemma~\ref{lem:rigidity}, Theorem~\ref{thm:C0},
+  Proposition~\ref{prop:LB} and Theorem~\ref{thm:C1star} use it.}
+  {\lean{Literal.not\_complementary\_self}; in ES2022's words,
+  \lean{ES2022.not\_dual\_self}}
+\leanitem{F5}{A reading of ES2022's Definition~2.16 that
+  Appendix~\ref{app:es2022} sets aside (\emph{Scope~3}). ES2022's diagrams
+  are our interactions; read with occurrences as vertices, its condition
+  that the graph of links be simple leaves no diagram with a link that is
+  saturated, that is, maximal for ES2022's order of extension among the
+  diagrams that meet the condition. Interactions have disjoint links
+  instead (Definition~\ref{def:interaction}).}
+  {\lean{ES2022.SimpleDiagram.not\_saturated\_of\_edge},
+  \lean{ES2022.SimpleDiagram.edgeCount\_eq\_zero\_of\_saturated}}
+\leanitem{F6}{What ES2022 calls correctness (Appendix~\ref{app:es2022},
+  \emph{Correctness}): for links between complementary literals, its
+  unification problem has the solutions of the equations of
+  Definition~\ref{def:solvable}, so it is solvability.}
+  {\lean{ES2022.Diagram.Correct}, \lean{ES2022.Diagram.solves\_problem\_iff},
+  \lean{ES2022.Diagram.solves\_equations\_iff},
+  \lean{ES2022.Diagram.correct\_iff\_solvable}}
+\leanitem{F7}{The execution of a plain programme, read through its plain
+  residuals: the plain programme $r(P^\gamma_A)$, with one clause for each
+  class (Definitions~\ref{def:execution} and~\ref{def:forget}). The plain
+  residual of a class does not depend, up to variants, on its
+  representative or on the principal unifier (Definition~\ref{def:solvable}
+  and Proposition~\ref{prop:groupoid}(3)). Lean defines this execution for
+  every completion (Definition~\ref{def:completion}) and any index set.
+  ES2022's execution on a set of signed symbols closed under
+  $\op$ % sources' notation
+  is in bijection with the library's under structural maximality on its
+  symbols, with plain residuals that are variants
+  (Appendix~\ref{app:es2022}, \emph{Saturation and execution}).}
+  {\lean{Execution}, \lean{Execution.rep}, \lean{Execution.resolvent},
+  \lean{Execution.resolvent\_mk\_variant},
+  \lean{Interaction.Iso.resolvent\_variant}. ES2022's execution as classes,
+  in bijection with the library's: \lean{ES2022.Execution},
+  \lean{ES2022.Execution.toExecution}, \lean{ES2022.Execution.ofExecution},
+  \lean{ES2022.Execution.ofExecution\_toExecution},
+  \lean{ES2022.Execution.toExecution\_ofExecution},
+  \lean{ES2022.Execution.actualisation\_variant\_resolvent}; as a plain
+  programme, \lean{ES2022.ex}}
+\leanitem{F8}{The observations $\Res$ and $\#$ of
+  Definition~\ref{def:readings} on plain programmes, and the comparisons of
+  executions that follow it, $\Res(r(P_A)) = \Res(r(Q_B))$ and
+  $\#(r(P_A)) = \#(r(Q_B))$. Lean has no object for the set of plain
+  residuals or for the counts, only these relations between plain
+  programmes and between executions. Two variants differ by a permutation
+  and a renaming.}
+  {\lean{Execution.SameResolvents}, \lean{Execution.sameResolvents\_iff},
+  \lean{Readings.SameClauses}, \lean{Execution.SameCounts}; variants,
+  \lean{Clause.Variant.renaming}; in ES2022's words,
+  \lean{ES2022.same\_entries\_iff}}
+\leanitem{F9}{Remark~\ref{rem:finite}: executed on $\{\sy b\}$, the plain
+  programme $[\sy b^+(x), \sy b^-(x)]$ has infinitely many classes and,
+  under both completions, the single plain residual $\emptyconf$. Lean
+  proves the infinitely many classes for every completion, and that the
+  cycles are covers of the loop, accepted and pairwise not isomorphic. It
+  does not state that every class is a cycle, which the remark proves by
+  hand.}
+  {\lean{Examples.Loop.not\_finiteClasses},
+  \lean{Examples.Loop.execution\_resolvent\_eq\_nil},
+  \lean{Examples.Loop.execution\_resolvent\_variant},
+  \lean{Examples.Loop.nonempty\_execution}; the cycles,
+  \lean{Examples.Loop.cover\_loop}, \lean{Examples.Loop.cycle\_accepted},
+  \lean{Examples.Loop.cycle\_not\_isomorphic}}
+\leanitem{F10}{The triples $\mathcal{A}$ (consumption,
+  Example~\ref{ex:tripleA}), $\mathcal{A}'$ (competition,
+  Example~\ref{ex:competition}(1)) and $\mathcal{B}$ (drop-out,
+  Example~\ref{ex:eligibility}(2)) as failures of associativity, of
+  ES2022's Theorem~5.20 and of the thesis's \S69.43, with their premises
+  proved (Table~\ref{tab:audit}): $\mathcal{A}$ and $\mathcal{B}$ on sets
+  and on counts, $\mathcal{A}'$ on counts. For $\mathcal{A}$, the left
+  staging is faithful on counts and the right one is not faithful on sets.
+  Through $\mathcal{A}'$ and $\mathcal{B}$, the rows of
+  Table~\ref{tab:irredundance} where \cond{separated} fails on counts and
+  where \cond{finds partners} fails by drop-out, each with every condition
+  checked. For the drop-out example, the right bracketing of $\mathcal{B}$,
+  Lean lists the classes of the first stage and of both sides, as
+  Example~\ref{ex:eligibility}(2) gives them, and proves that the two sides
+  differ on sets.}
+  {$\mathcal{A}$: \lean{ES2022.Consumption.not\_theorem520\_tripleA},
+  \lean{ES2022.Consumption.not\_theorem6943\_tripleA},
+  \lean{Examples.TripleA.bracketings\_differ},
+  \lean{Examples.TripleA.left\_faithful},
+  \lean{Examples.TripleA.right\_unfaithful}. $\mathcal{A}'$:
+  \lean{ES2022.Competition.not\_theorem520\_counts},
+  \lean{ES2022.Competition.not\_theorem6943\_counts},
+  \lean{Examples.Competition.OnCounts.bracketings\_differ},
+  \lean{Examples.Competition.OnCounts.sameResolvents},
+  \lean{Examples.Competition.OnCounts.not\_sameCounts}. $\mathcal{B}$:
+  \lean{ES2022.DropOut.not\_theorem520},
+  \lean{ES2022.DropOut.not\_theorem6943},
+  \lean{Examples.DropOut.bracketings\_differ}; the drop-out example, with
+  the first stage \lean{Examples.DropOut.First.listing}, the staged side
+  \lean{Examples.DropOut.Staged.staged} and
+  \lean{Examples.DropOut.Staged.listing}, the direct side
+  \lean{Examples.DropOut.direct} and \lean{Examples.DropOut.Union.listing},
+  and the comparison \lean{Examples.DropOut.not\_sameResolvents}. The two
+  rows:
+  \lean{Examples.Irredundance.SeparatedFailsOnCounts.row},
+  \lean{Examples.Irredundance.FindsPartnersFailsByDropOut.row}}
+\leanitem{F11}{The consumption example (Example~\ref{ex:eligibility}(1)):
+  with $[\sy c^+] + [\sy c^-]$ executed first and $[\sy c^-]$ the rest,
+  $\St = [\sy c^-] + \emptyconf$ and $\Dir = \emptyconf + \emptyconf$, so
+  that $\Res(\St) \ne \Res(\Dir)$; and the same pair as a failure of
+  ES2022's Lemma~3.17, on sets and on counts (Table~\ref{tab:audit}).
+  Lean lists the classes of the first stage and of both sides, as given
+  here, and proves that the two sides differ on sets.
+  Example~\ref{ex:readings} uses the listing of the direct classes.}
+  {\lean{ES2022.Consumption.not\_lemma317},
+  \lean{ES2022.Consumption.not\_lemma317\_all}; the executions, with the
+  first stage \lean{Examples.Pair.listing}, the staged side
+  \lean{Examples.Consumed.staged} and \lean{Examples.Consumed.listing},
+  the direct side \lean{Examples.Consumed.direct} and
+  \lean{Examples.Three.listing}, and the comparison
+  \lean{Examples.Consumed.not\_sameResolvents}}
+\leanitem{F12}{The instantiation example (Example~\ref{ex:eligibility}(3),
+  Figure~\ref{fig:instantiation}): the first stage has exactly one class,
+  $[\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]$;
+  $\Dir$ has exactly one class, with the
+  plain residual $[\sy d]$, and $\St$ exactly three, with the plain
+  residuals $[\sy e^+(\sy a)]$, $[\sy e^-(\sy b)]$ and $[\sy d]$. As a
+  failure of ES2022's Corollary~5.22 and of the thesis's \S69.46, for
+  $\perp^1$ and $\perp^{\mathrm{roots}}$ on sets and on counts, with the
+  premise proved (Table~\ref{tab:audit}); and the row of
+  Table~\ref{tab:irredundance} where \cond{keeps partners} and \cond{finds
+  partners} fail by instantiation, with every condition checked.
+  Example~\ref{ex:labels-at-work}(1) reuses the two plain programmes.}
+  {\lean{ES2022.Adjunction.not\_corollary522\_one},
+  \lean{ES2022.Adjunction.not\_corollary522\_roots},
+  \lean{ES2022.Adjunction.not\_corollary6946\_one},
+  \lean{ES2022.Adjunction.not\_corollary6946\_roots}; the classes,
+  \lean{Examples.Eligibility.first\_maximal},
+  \lean{Examples.Eligibility.direct\_maximal},
+  \lean{Examples.Eligibility.staged\_maximal}; the row,
+  \lean{Examples.Irredundance.BothFailByInstantiation.row}}
+\leanitem{F13}{The automorphisms of the cycles that cover the loop
+  $[\sy b^+(x), \sy b^-(x)]$ (Remark~\ref{rem:finite}): every automorphism
+  of the cycle of $n$ instances is a rotation, and the rotations form a
+  group of order $n$. Example~\ref{ex:symmetry} and
+  Proposition~\ref{prop:hierarchy} use this for the cycles of
+  $[\sy b^+, \sy b^-, \sy e^+]$, whose instances are of another clause;
+  Lean states it for the cycles of the loop only. The library builds the
+  cycles of every clause alike, so the proof carries over unchanged; this
+  step is by hand.}
+  {\lean{Examples.Loop.aut\_cyclic}, \lean{Examples.Loop.eq\_rotation},
+  \lean{Examples.Loop.rotation\_trans}, \lean{Examples.Loop.rotation\_inj},
+  \lean{Examples.Loop.cycle\_not\_isomorphic},
+  \lean{Examples.Loop.cover\_loop}}
+\leanitem{F14}{Example~\ref{ex:competition}(2), with both sets of plain
+  residuals, and three rows of Table~\ref{tab:irredundance}: where
+  \cond{separated} fails on sets, which is that example, where only
+  \cond{keeps partners} fails, and where only \cond{finds partners} fails.
+  In each row the conditions hold and fail as the row says. For the last
+  two rows Lean computes the plain residual at which the two sides differ,
+  not the full sets of the table, which are computed by hand.}
+  {The rows: \lean{Examples.Irredundance.SeparatedFailsOnSets.row},
+  \lean{Examples.Irredundance.KeepsPartnersFails.row},
+  \lean{Examples.Irredundance.FindsPartnersFails.row}; the example,
+  \lean{Examples.Competition.OnSets.not\_sameResolvents}, with the sets
+  \lean{Examples.Competition.OnSets.Union.resolventsAre},
+  \lean{Examples.Competition.OnSets.Staged.resolventsAre}}
+\leanitem{F15}{Witness symmetry (Example~\ref{ex:symmetry}) and the row of
+  Table~\ref{tab:irredundance} where \cond{rigid} fails: expansion is not
+  injective, and over the plain residual $[\sy a, \sy d]$ there are exactly
+  one direct class and exactly two staged classes, under structural
+  maximality and under completeness; \cond{rigid} fails, and, as
+  Proposition~\ref{prop:classification} then says, an automorphism of a
+  class of the first stage moves an unlinked occurrence. The proof of
+  Proposition~\ref{prop:symmetric} uses the direct count, and
+  Appendix~\ref{app:failing}, \emph{Maestracci's staging laws}, both
+  counts. The rest of the example is by hand: the description of the
+  classes, $\Res(\St) = \Res(\Dir)$, and the counts over
+  $[\sy a, \sy a, \sy d]$.}
+  {\lean{Examples.WitnessSymmetry.expand\_not\_injective},
+  \lean{Examples.Irredundance.RigidFails.row}; the counts,
+  \lean{Examples.WitnessSymmetry.direct\_maximal},
+  \lean{Examples.WitnessSymmetry.staged\_maximal},
+  \lean{Examples.Irredundance.RigidFails.not\_sameCounts},
+  \lean{Examples.Irredundance.RigidFails.not\_rigid},
+  \lean{Examples.Irredundance.RigidFails.symmetry}; under completeness,
+  \lean{Examples.WitnessSymmetry.direct\_closed},
+  \lean{Examples.WitnessSymmetry.staged\_closed}}
+\leanitem{F16}{The first witness of staging by symbols, by instantiation
+  (Appendix~\ref{app:failing}, \emph{The witnesses of staging by
+  symbols}): executing $\{\sy b, \sy c\}$ first gives two classes, and
+  executing the three symbols at once none, so ES2022's Theorem~3.18 and
+  the thesis's Theorem~64.10 fail, on sets and on counts
+  (Table~\ref{tab:audit}). Under completeness neither side has a class.}
+  {\lean{ES2022.ColourBracketing.not\_theorem318},
+  \lean{ES2022.ColourBracketing.not\_theorem6410}; the classes,
+  \lean{Examples.StagingBySymbols.first\_maximal},
+  \lean{Examples.StagingBySymbols.direct\_maximal},
+  \lean{Examples.StagingBySymbols.staged\_maximal}; under completeness,
+  \lean{Examples.StagingBySymbols.direct\_closed},
+  \lean{Examples.StagingBySymbols.staged\_closed}}
+\leanitem{F17}{The second witness of staging by symbols, by witness
+  symmetry (as for \leanref{F16}): executing $\{\sy a, \sy b\}$ at once
+  gives exactly one class whose plain residual consists of a plain term
+  $\sy d(x)$ and a plain term $\sy e(y)$, and executing $\{\sy b\}$ first
+  gives exactly two, so ES2022's Theorem~3.18 and the thesis's
+  Theorem~64.10 fail on counts (Table~\ref{tab:audit}). Lean proves the
+  failure on counts; that the two sides agree on sets is by hand.}
+  {\lean{ES2022.WitnessSymmetry.not\_theorem318\_counts},
+  \lean{ES2022.WitnessSymmetry.not\_theorem6410\_counts}; the classes,
+  \lean{Examples.WitnessSymmetryBySymbols.direct\_maximal},
+  \lean{Examples.WitnessSymmetryBySymbols.staged\_maximal},
+  \lean{Examples.WitnessSymmetryBySymbols.expand\_not\_injective}}
+\leanitem{F18}{The two witnesses of staging by symbols as failures of
+  ES2022's Lemma~3.17 and of the thesis's Lemma~64.9 with their second
+  plain programme empty (Table~\ref{tab:audit}): instantiation on sets and
+  on counts, witness symmetry on counts.}
+  {Instantiation: \lean{ES2022.ColourBracketing.not\_lemma317},
+  \lean{ES2022.ColourBracketing.not\_lemma649}. Witness symmetry:
+  \lean{ES2022.WitnessSymmetry.not\_lemma317\_counts},
+  \lean{ES2022.WitnessSymmetry.not\_lemma649\_counts}}
+\leanitem{F19}{ES2022's Lemma~5.2 (Table~\ref{tab:audit}): the four
+  witnesses of the table's row that Lean proves, in its order, and a fifth
+  that the table does not list, $K + G$ against $[\sy e^-]$, for $\perp^1$
+  on sets and on counts. That $\perp^1$ and $\perp^{\mathrm{fin}}$ do not
+  separate the two-symbol witness on sets, the table's ``alone'', is by
+  hand (Appendix~\ref{app:failing}, \emph{Two claims of the table by
+  hand}).}
+  {$[\sy c^+] + [\sy c^-]$ against $[\sy c^-]$:
+  \lean{ES2022.Consumption.not\_lemma52\_one\_entries},
+  \lean{ES2022.Consumption.not\_lemma52\_roots\_entries}.
+  $[\sy c^+, \sy d^+] + [\sy c^-]$ against $[\sy c^-, \sy d^-]$:
+  \lean{ES2022.TwoColours.not\_lemma52\_roots\_entries},
+  \lean{ES2022.TwoColours.not\_lemma52\_one\_counts},
+  \lean{ES2022.TwoColours.not\_lemma52\_fin\_counts}. $K + [\sy d]$
+  against $[\sy e^-]$: \lean{ES2022.DropOutUncoloured.not\_lemma52\_one},
+  \lean{ES2022.DropOutUncoloured.not\_lemma52\_roots}. $G + K$ against
+  $[\sy b^-, \sy b'^-, \sy e^-]$:
+  \lean{ES2022.DropOutCycles.not\_lemma52\_fin}. The fifth witness:
+  \lean{ES2022.DropOut.not\_lemma52\_one}}
+\leanitem{F20}{ES2022's Lemma~5.12, which has no premise
+  (Table~\ref{tab:audit}): a pair $(P, Q)$ that refutes Lemma~5.2 refutes
+  Lemma~5.12 through the biorthogonally closed set $\{Q\}^{\perp}$. One
+  general lemma, with an instance for each failure of Lemma~5.2 in
+  \leanref{F19}.}
+  {\lean{ES2022.not\_lemma512}; the instances,
+  \lean{ES2022.Consumption.not\_lemma512\_one\_entries},
+  \lean{ES2022.Consumption.not\_lemma512\_roots\_entries},
+  \lean{ES2022.TwoColours.not\_lemma512\_roots\_entries},
+  \lean{ES2022.TwoColours.not\_lemma512\_one\_counts},
+  \lean{ES2022.TwoColours.not\_lemma512\_fin\_counts},
+  \lean{ES2022.DropOut.not\_lemma512\_one},
+  \lean{ES2022.DropOutUncoloured.not\_lemma512\_one},
+  \lean{ES2022.DropOutUncoloured.not\_lemma512\_roots},
+  \lean{ES2022.DropOutCycles.not\_lemma512\_fin}}
+\leanitem{F21}{The consumption triple $([\sy c^+], [\sy c^-], [\sy c^-])$
+  as a failure of associativity, ES2022's Theorem~5.20, on sets and on
+  counts (Table~\ref{tab:audit}).}
+  {\lean{ES2022.Consumption.not\_theorem520}}
+\leanitem{F22}{The same triple as a failure of ES2022's Theorem~5.21 for
+  $\perp^1$ on sets (Table~\ref{tab:audit}). The theorem fails for
+  $\perp^{\mathrm{roots}}$ on sets too, since this instance of it is an
+  instance of Corollary~5.22, which fails there (\leanref{F24}); only that
+  identification is by hand (Appendix~\ref{app:failing}, \emph{Two claims
+  of the table by hand}).}
+  {\lean{ES2022.Consumption.not\_theorem521\_one\_entries}}
+\leanitem{F23}{The drop-out triples $([\sy e^-], K, G)$ for $\perp^1$,
+  $([\sy e^-], K, [\sy d])$ for $\perp^{\mathrm{roots}}$ and $(J, K, \zs)$
+  for $\perp^{\mathrm{fin}}$, with $J = [\sy a^+, \sy a^-, \sy e^-]$, as
+  failures of ES2022's Theorem~5.21 and of the thesis's \S69.44, on sets
+  and on counts (Table~\ref{tab:audit}; Appendix~\ref{app:failing},
+  \emph{Two witnesses in words}). Their third parties are empty or link
+  nothing outside themselves, so the premises hold (\leanref{F26}).}
+  {$\perp^1$: \lean{ES2022.DropOut.not\_theorem521\_one},
+  \lean{ES2022.DropOut.not\_theorem6944\_one}. $\perp^{\mathrm{roots}}$:
+  \lean{ES2022.DropOutUncoloured.not\_theorem521\_roots},
+  \lean{ES2022.DropOutUncoloured.not\_theorem6944\_roots}.
+  $\perp^{\mathrm{fin}}$: \lean{ES2022.DropOutCycles.not\_theorem521\_fin},
+  \lean{ES2022.DropOutCycles.not\_theorem6944\_fin}}
+\leanitem{F24}{ES2022's Corollary~5.22, for its consumption witnesses
+  (Table~\ref{tab:audit}): $([\sy c^+], [\sy c^-], [\sy c^-])$, for
+  $\perp^1$ and $\perp^{\mathrm{roots}}$ on sets, and
+  $([\sy c^+, \sy d^+], [\sy c^-], [\sy c^-, \sy d^-])$, for
+  $\perp^{\mathrm{roots}}$ on sets and for $\perp^1$ and
+  $\perp^{\mathrm{fin}}$ on counts. That $\perp^1$ and
+  $\perp^{\mathrm{fin}}$ do not separate the second triple on sets is by
+  hand (Appendix~\ref{app:failing}, \emph{Two claims of the table by
+  hand}).}
+  {\lean{ES2022.Consumption.not\_corollary522\_one\_entries},
+  \lean{ES2022.Consumption.not\_corollary522\_roots\_entries},
+  \lean{ES2022.TwoColours.not\_corollary522\_roots\_entries},
+  \lean{ES2022.TwoColours.not\_corollary522\_one\_counts},
+  \lean{ES2022.TwoColours.not\_corollary522\_fin\_counts}}
+\leanitem{F25}{The thesis's \S69.46 for the two consumption triples
+  (Table~\ref{tab:audit}), with its premise read over the sum of the last
+  two plain programmes of the triple,
+  $\Phi_a \uplus \Phi_b$ in the thesis's notation, % sources' notation
+  and proved (\leanref{F27}). The one-symbol triple separates the two
+  sides only on sets, which Lean proves too
+  (\lean{ES2022.Consumption.counts\_iff}); since the thesis counts classes,
+  in its reading the failure rests on the two-symbol triple, for $\perp^1$
+  and $\perp^{\mathrm{fin}}$ on counts.}
+  {\lean{ES2022.Consumption.not\_corollary6946\_one\_entries},
+  \lean{ES2022.Consumption.not\_corollary6946\_roots\_entries},
+  \lean{ES2022.TwoColours.not\_corollary6946\_roots\_entries},
+  \lean{ES2022.TwoColours.not\_corollary6946\_one\_counts},
+  \lean{ES2022.TwoColours.not\_corollary6946\_fin\_counts}}
+\leanitem{F26}{Lemma~\ref{lem:separated}: when no literal of one of three
+  plain programmes (ES2022's constellations), with its symbol in $A$, is
+  complementary to a literal of the other two, the three share no
+  variable, in the sense of ES2022's Definition~3.15, and no ray (an
+  expression), in that of the thesis's \S64.7, both read with walks; and
+  the third parties of the triples of \leanref{F23} are of this kind. That
+  paths and single links, which are walks, give the same conclusion is by
+  hand.}
+  {\lean{ES2022.Separated},
+  \lean{ES2022.noSharedVariables$_3$\_of\_separated},
+  \lean{ES2022.noSharedRays$_3$\_of\_separated},
+  \lean{ES2022.separated\_of\_isolated}; the third parties,
+  \lean{ES2022.DropOut.separated\_G},
+  \lean{ES2022.DropOutUncoloured.separated\_D},
+  \lean{ES2022.DropOutCycles.separated\_empty}}
+\leanitem{F27}{Lemma~\ref{lem:no-link-across}: when no literal of $P$ with
+  its symbol in $A$ is complementary to a literal of $Q$, the two share no
+  variable, in the sense of ES2022's Definition~3.15, and no ray, in that
+  of the thesis's \S64.7 read over $P + Q$, both read with walks. This
+  gives the two-party premise of the thesis's \S69.46 for the two
+  consumption triples of \leanref{F25}.}
+  {\lean{ES2022.NoLinkAcross}, \lean{ES2022.NoLinkAcross.noSharedVariables},
+  \lean{ES2022.NoLinkAcross.noSharedRays},
+  \lean{ES2022.noLinkAcross\_of\_isolated}; the two triples,
+  \lean{ES2022.Consumption.noSharedRays\_minusMinus},
+  \lean{ES2022.TwoColours.noSharedRays\_ab}}
+\leanitem{F28}{Remark~\ref{rem:library-confluence}: under semantic
+  separation and normalisation for each order of the stages, staging by
+  symbols gives the same plain residuals as the execution on $A \cup B$,
+  in either order; the two hypotheses imply the condition of
+  Proposition~\ref{prop:symbols}, and the converse fails. In Lean, $A$ and
+  $B$ need not be disjoint. Lean also proves
+  Proposition~\ref{prop:symbols}, under its conditions and for any two sets
+  of symbols (below, \emph{Declarations cited outside the items}).}
+  {\lean{Staging.sameResolvents\_confluence},
+  \lean{Staging.sameResolvents\_stages\_comm}, under
+  \lean{Staging.OnlyRenames} and \lean{Staging.EveryClauseInClass}; they
+  give the condition of Proposition~\ref{prop:symbols},
+  \lean{Staging.keepsPartnersInResolvents\_of\_onlyRenames}; the
+  converse fails, \lean{Examples.OnlyRenames.not\_onlyRenames},
+  \lean{Examples.OnlyRenames.sameResolvents\_twoStages\_example}}
+\leanitem{F29}{Remark~\ref{maximality:second-programme}, a second
+  programme next to the first stage: when no literal of $Q$ has its symbol
+  in $A$, under semantic separation and normalisation for the execution of
+  $P$ on $A$,
+  \[
+    \Res\bigl(r((Q + r(P_A))_{A \cup B})\bigr)
+    = \Res\bigl(r((Q + P)_{A \cup B})\bigr),
+  \]
+  under structural maximality, and also with the second stage on $B$
+  alone. This has the shape of ES2022's Lemma~3.17, with the first stage
+  on $A$, and holds on sets. Lean derives it from forms of
+  \cond{separated}, \cond{keeps partners} and \cond{finds partners} for a
+  second stage on more symbols. By hand are the remark's consequence
+  $\Res(\St) = \Res(\Dir)$, when every literal of $P$ with a partner in $P$
+  has its symbol in a set that no literal of $Q$ has, and
+  Proposition~\ref{prop:redundancy}, which recovers the result from
+  Proposition~\ref{prop:H}.}
+  {\lean{Staging.sameResolvents\_preExecution},
+  \lean{Staging.sameResolvents\_preExecution\_second}}
+\leanitem{F30}{Remark~\ref{rem:located-linear}, and linearity in
+  Section~\ref{sec:sources}: for three plain programmes whose sum is
+  located linear on $A$, associativity on sets and, when the sum has
+  finitely many classes, on counts, and the trefoil property and the
+  adjunction for $\perp^{\mathrm{fin}}$ and $\perp^1$, on sets and on
+  counts, derived from Corollary~\ref{cor:surjection}. A triple with a
+  variable meets every hypothesis. The located forms of \leanref{F28} and
+  \leanref{F29} are not stated.}
+  {\lean{LocatedLinear}, \lean{LocatedLinear.conditionsHold},
+  \lean{LocatedLinear.bracketing},
+  \lean{Staging.sameResolvents\_bracketings\_of\_locatedLinear},
+  \lean{Staging.sameCounts\_bracketings\_of\_locatedLinear}; the trefoil
+  property and the adjunction,
+  \lean{Orthogonal.trefoil\_finiteResolvents\_of\_locatedLinear},
+  \lean{Orthogonal.trefoil\_oneResolvent\_of\_locatedLinear},
+  \lean{Orthogonal.trefoil\_finiteClasses\_of\_locatedLinear},
+  \lean{Orthogonal.trefoil\_oneClass\_of\_locatedLinear},
+  \lean{Orthogonal.adjunction\_finiteResolvents\_of\_locatedLinear},
+  \lean{Orthogonal.adjunction\_oneResolvent\_of\_locatedLinear},
+  \lean{Orthogonal.adjunction\_finiteClasses\_of\_locatedLinear},
+  \lean{Orthogonal.adjunction\_oneClass\_of\_locatedLinear}; the triple,
+  \lean{Examples.LocatedLinear.triple}}
+\leanitem{F31}{Fact~\ref{fact:descent}: complementarity descends from
+  instances, so a value is complementary to no more literals than the
+  literal it comes from. Corollary~\ref{cor:exposed}, the lifts of
+  Appendix~\ref{sec:lifts} and the proofs on the limits of plain
+  representations (Section~\ref{sec:limits}) use it.}
+  {\lean{Literal.Complementary.of\_subst}; in ES2022's words,
+  \lean{ES2022.Dual.of\_subst}}
+\leanitem{F32}{Fact~\ref{fact:maximality}: for a plain programme $P$, a
+  connected interaction admissible on $A$ is complete on $A$ relative to
+  $\ob(P)$ exactly when no connected interaction admissible on $A$ extends
+  it strictly. The fact needs connectedness
+  (Appendix~\ref{maximality:fact}); the library's admissibility includes
+  it, with nonemptiness. So structural maximality is ES2022's saturation
+  (Appendix~\ref{app:es2022}, \emph{Saturation and execution}).}
+  {\lean{Interaction.complete\_maximal\_iff}; in ES2022's words,
+  \lean{ES2022.Diagram.saturated\_iff\_not\_linkable},
+  \lean{ES2022.Diagram.saturated\_iff\_complete},
+  \lean{ES2022.Diagram.saturated\_iff\_not\_strictlyExtends}}
+\leanitem{F33}{Fact~\ref{fact:staged-unification}, staged unification,
+  both items. Section~\ref{sec:plain} and Appendix~\ref{app:maximality}
+  use it to solve an interaction one block at a time and to cut a unifier
+  into blocks. In Lean, sets of equations are lists, and union is
+  concatenation.}
+  {\lean{FiniteUnification.Principal.factor\_append} (item~1),
+  \lean{FiniteUnification.Principal.compose\_append},
+  \lean{FiniteUnification.Principal.solvable\_append\_iff} (item~2)}
+\leanitem{F34}{Fact~\ref{fact:covers}: an accepted interaction with a link
+  on a cycle has accepted covers of every degree, pairwise not isomorphic,
+  so the execution has infinitely many classes; when the execution is
+  finite, every class is a tree, with no loop and no parallel links. Lean
+  proves it for plain programmes, every completion and every set of
+  symbols, reading a link on a cycle as a link that is not a bridge.}
+  {\lean{Execution.not\_finiteClasses\_of\_not\_isBridge},
+  \lean{Execution.isTree\_of\_finiteClasses},
+  \lean{Execution.isTree\_rep\_of\_finiteClasses},
+  \lean{Interaction.cover\_not\_isomorphic},
+  \lean{Interaction.Accepted.cover}, \lean{Interaction.not\_isBridge\_iff};
+  no loop and no parallel links, \lean{Interaction.IsTree.not\_loop},
+  \lean{Interaction.IsTree.not\_parallel}}
+\leanitem{F35}{Lemma~\ref{lem:stuck}, a stuck clause, behind drop-out:
+  under either completion, when $K = [\sy c^-, \sy c^+, \sy c^+, \sy e^+]$
+  is the only clause with a literal whose symbol is $\sy c$, no accepted
+  interaction has an instance of $K$. Lean proves it for any arguments of
+  the literals of $K$, and in general: a clause whose literals with a
+  symbol $f$ are not equally many with each sign, when it is the only
+  clause with such literals, lies in no admissible complete interaction
+  whose completion requires them.}
+  {\lean{Interaction.stuckClause\_not\_mem\_instances\_maximal},
+  \lean{Interaction.stuckClause\_not\_mem\_instances\_closed}; in general,
+  \lean{Interaction.not\_mem\_instances\_of\_countLiterals\_ne}}
+\leanitem{F36}{Lemmas~\ref{lem:expansion} and~\ref{lem:plain-collapse},
+  plain expansion and plain collapse, and Corollary~\ref{cor:inclusions},
+  the direction of failure, which follows from them. Lean proves the
+  lemmas as stated, and more generally: with a first stage given by any
+  interactions admissible on $A$ in place of the representatives
+  $\delta_\kappa$ (below, \emph{any representatives}); items~1 and~2 of
+  Lemma~\ref{lem:expansion} and items~2 and~3 of
+  Lemma~\ref{lem:plain-collapse} for every completion; and, under
+  completeness, that expansions are complete, with no condition, and that
+  blocks are, when the symbols executed first are private
+  (\cond{private}), as staging under completeness uses
+  (Theorem~\ref{thm:closure}).}
+  {Lemma~\ref{lem:expansion}: \lean{Staging.admissible\_expand},
+  \lean{Staging.solvable\_expand\_iff},
+  \lean{Staging.variant\_resolvent\_expand}, \lean{Staging.expand\_spec},
+  \lean{Staging.Isomorphic.expand}, \lean{Staging.complete\_expand\_maximal},
+  \lean{Staging.complete\_expand\_closed}, combined in
+  \lean{Staging.accepted\_expand\_maximal},
+  \lean{Staging.accepted\_expand\_closed}. Lemma~\ref{lem:plain-collapse},
+  item~1: \lean{Staging.admissible\_blockOf},
+  \lean{Staging.solvable\_blockOf}, \lean{Staging.complete\_blockOf\_maximal},
+  \lean{Staging.complete\_blockOf\_closed}; items~2 and~3:
+  \lean{Staging.Contraction.admissible},
+  \lean{Staging.Contraction.solvable},
+  \lean{Staging.Contraction.resolvent\_variant},
+  \lean{Staging.Contraction.iso}, \lean{Staging.Contraction.complete};
+  collapses exist, \lean{Staging.Contraction.nonempty},
+  \lean{Staging.exists\_class\_of\_blocks}.
+  Corollary~\ref{cor:inclusions}:
+  \lean{Staging.not\_separated\_of\_direct\_only},
+  \lean{Staging.not\_keepsPartners\_or\_not\_findsPartners\_of\_staged\_only},
+  from \lean{Staging.exists\_staged\_of\_separated},
+  \lean{Staging.exists\_direct\_of\_keepsPartners}}
+\leanitem{F37}{Theorem~\ref{thm:surjection}: under \cond{separated},
+  \cond{keeps partners} and \cond{finds partners}, expansion is a
+  surjection from the staged classes onto the direct classes that keeps
+  plain residuals up to variants, and under \cond{rigid} a bijection;
+  injectivity needs no \cond{separated}. Lean also proves it under
+  completeness, with \cond{private} in place of the three conditions, as
+  Theorem~\ref{thm:closure} and Appendix~\ref{app:failing},
+  \emph{Maestracci's staging laws}, use, and for any representatives
+  (\leanref{F36}).}
+  {Structural maximality: \lean{Staging.expandMaximal},
+  \lean{Staging.resolvent\_expandMaximal},
+  \lean{Staging.expandMaximal\_surjective}. Completeness:
+  \lean{Staging.expandClosed}, \lean{Staging.resolvent\_expandClosed},
+  \lean{Staging.expandClosed\_surjective}. Any representatives:
+  \lean{Staging.expandClass}, \lean{Staging.resolvent\_expandClass},
+  \lean{Staging.expandClass\_surjective}. Under \cond{rigid}:
+  \lean{Staging.expandMaximal\_bijective},
+  \lean{Staging.expandClosed\_bijective},
+  \lean{Staging.expandClass\_injective}; injectivity without
+  \cond{separated},
+  \lean{Staging.expandMaximal\_injective},
+  \lean{Staging.expandClosed\_injective}}
+\leanitem{F38}{Corollary~\ref{cor:surjection}: under \cond{separated},
+  \cond{keeps partners} and \cond{finds partners}, $\Res(\St) = \Res(\Dir)$,
+  and $|\St(C)| \ge |\Dir(C)|$ for every configuration $C$, through a
+  surjection $\St(C) \to \Dir(C)$ and an injection back; with \cond{rigid},
+  $\#(\St) = \#(\Dir)$. Lean also proves their forms under completeness,
+  with \cond{private}; Theorem~\ref{thm:closure} uses them for staging by
+  parts, on sets and, with \cond{rigid}, on counts.}
+  {Items~1 and~2: \lean{Staging.sameResolvents\_maximal},
+  \lean{Staging.exists\_surjective\_with\_maximal},
+  \lean{Staging.exists\_injective\_with\_maximal},
+  \lean{Staging.exactlyWith\_le\_maximal}, and their \texttt{\_closed}
+  forms. Item~3: \lean{Staging.sameCounts\_maximal},
+  \lean{Staging.exists\_bijective\_with\_maximal},
+  \lean{Staging.sameCounts\_closed}}
+\leanitem{F39}{Proposition~\ref{prop:split}: under \cond{separated}, an
+  injection $\Dir(C) \to \St(C)$ by collapse; under \cond{keeps partners}
+  and \cond{finds partners}, the fibres of expansion, finitely many
+  classes of reattachments, so that expansion is injective at a staged
+  class exactly when $\rigex$ holds there; and the direction in which the
+  counts fail. Lean states item~3 with the absence of an injection, which
+  a strict inequality implies, and proves item~2 under completeness too,
+  as Appendix~\ref{app:failing}, \emph{Maestracci's staging laws}, uses.}
+  {Item~1: \lean{Staging.contractMaximal}, \lean{Staging.contractRep},
+  \lean{Staging.contractMaximal\_injective},
+  \lean{Staging.exists\_injective\_contract\_maximal},
+  \lean{Staging.exactlyWith\_le\_separated}. Item~2:
+  \lean{Staging.expandMaximal\_eq\_iff},
+  \lean{Staging.exists\_list\_of\_expandMaximal\_eq},
+  \lean{Staging.expandMaximal\_injectiveAt\_iff},
+  \lean{Staging.exists\_injective\_expand\_maximal},
+  \lean{Staging.exactlyWith\_le\_expand\_maximal},
+  \lean{Staging.RigidAt.of\_rigid}, \lean{Staging.expandMaximal\_injective},
+  and their \texttt{\_closed} forms; for any representatives,
+  \lean{Staging.expandClass\_eq\_iff},
+  \lean{Staging.exists\_list\_of\_expandClass\_eq},
+  \lean{Staging.expandClass\_injectiveAt\_iff},
+  \lean{Staging.expandClass\_injective\_of\_rigidAt},
+  \lean{Staging.accepted\_reattach},
+  \lean{Staging.isomorphic\_expand\_reattach}. Item~3:
+  \lean{Staging.not\_separated\_of\_count},
+  \lean{Staging.count\_failure\_maximal}}
+\leanitem{F40}{Lemma~\ref{lem:rigidity}: every automorphism of an
+  admissible interaction that is a tree fixes every instance, with neither
+  solvability nor a completion assumed. Proposition~\ref{prop:rig-finite}
+  rests on it, and the proof of Theorem~\ref{thm:forgetting}(3) reads its
+  argument on labels.}
+  {\lean{Interaction.Iso.toFun\_eq\_self\_of\_isTree},
+  \lean{Interaction.Iso.exists\_fixed\_of\_isTree}}
+\leanitem{F41}{Proposition~\ref{prop:rig-finite}, rigidity from
+  finiteness, in both cases: the first for any completion of either stage,
+  the second under \cond{keeps partners} and \cond{finds partners} for
+  structural maximality, and with no condition under completeness.}
+  {\lean{Staging.Rigid.of\_finiteClasses},
+  \lean{Staging.Rigid.of\_finiteClasses\_direct\_maximal},
+  \lean{Staging.Rigid.of\_finiteClasses\_direct\_closed}; for any
+  representatives, \lean{Staging.Rigid.of\_finiteClasses\_direct},
+  \lean{Staging.Rigid.of\_isTree}, \lean{Staging.isTree\_of\_isTree\_expand}}
+\leanitem{F42}{Corollary~\ref{cor:finite}, the finite case, as a bijection
+  $\St(C) \to \Dir(C)$ for every configuration $C$, and under completeness
+  with \cond{private}. Under \cond{separated}, \cond{keeps partners} and
+  \cond{finds partners}, the staged execution is finite exactly when the
+  direct one is, and expansion is then a bijection; the text after the
+  corollary uses both.}
+  {\lean{Staging.sameCounts\_maximal\_of\_finiteClasses},
+  \lean{Staging.exists\_bijective\_with\_maximal\_of\_finiteClasses}, and
+  their \texttt{\_closed} forms; finite together,
+  \lean{Staging.finiteClasses\_iff\_maximal}; expansion a bijection,
+  \lean{Staging.bijective\_of\_finiteClasses\_maximal},
+  \lean{Staging.bijective\_of\_finiteClasses\_closed}}
+\leanitem{F43}{Proposition~\ref{prop:instantiation}: \cond{separated},
+  \cond{in pieces} and \cond{keeps each partner} imply \cond{keeps
+  partners} and \cond{finds partners}; \cond{keeps each partner} alone
+  gives \cond{keeps partners}.}
+  {\lean{Staging.keepsPartners\_findsPartners\_of\_keepsEachPartner},
+  \lean{Staging.KeepsEachPartner.keepsPartners},
+  \lean{Staging.KeepsEachPartner.findsPartners}}
+\leanitem{F44}{Proposition~\ref{prop:hbr} and Corollary~\ref{cor:ground},
+  the ground case: \cond{variables separated} implies \cond{keeps each
+  partner}, which holds trivially when $P$ has no variables; for such $P$,
+  under \cond{separated} and \cond{in pieces}, $\Res(\St) = \Res(\Dir)$, and
+  $\#(\St) = \#(\Dir)$ when the first stage or the direct execution is
+  finite, which gives associativity up to presentation, read as the same
+  counts of the two staged executions. On sets, \cond{separated}, \cond{in
+  pieces} and \cond{variables separated} suffice, without groundness. The
+  example after the corollary, with $\sy e^+(y)$, is computed by hand.}
+  {\lean{Staging.VariablesSeparated.keepsEachPartner},
+  \lean{Staging.Ground.variablesSeparated},
+  \lean{Staging.Ground.keepsEachPartner},
+  \lean{Staging.Ground.keepsPartners\_findsPartners},
+  \lean{FiniteUnification.Principal.undo\_unused}.
+  Corollary~\ref{cor:ground}: \lean{Staging.Ground.sameResolvents},
+  \lean{Staging.Ground.sameCounts},
+  \lean{Staging.Ground.sameCounts\_bracketings}; on sets without
+  groundness, \lean{Staging.VariablesSeparated.sameResolvents}}
+\leanitem{F45}{Proposition~\ref{prop:embedding}, plain programmes as
+  programmes, and its agreement with the library. The library defines the
+  execution of plain programmes separately, \lean{Execution}, with the
+  completion as a parameter, and proves that it agrees with the execution
+  of a plain programme $P$ read as a programme by
+  \lean{EnrichedObject.embed}: an interaction is accepted on $B$ in the
+  second exactly when it is accepted on $B$ for structural maximality in
+  the first; the classes correspond through the same representatives, with
+  plain residuals that are variants; the labels of the residuals are the
+  expressions of $P$ and their values the plain residual; and the same
+  holds for sums. Lean states it as an equivalence of acceptance and a
+  correspondence of classes. Proposition~\ref{prop:private-execution} uses
+  it to identify the labelled lists of $P_H$.}
+  {\lean{EnrichedObject.embedding}, \lean{EnrichedObject.embedding\_union},
+  \lean{EnrichedObject.accepted\_embed},
+  \lean{EnrichedObject.complete\_embed},
+  \lean{EnrichedObject.embedClass}, \lean{EnrichedObject.embedClassInv},
+  \lean{EnrichedObject.embedClassInv\_embedClass},
+  \lean{EnrichedObject.embedClass\_embedClassInv},
+  \lean{EnrichedObject.resolvent\_embedClass},
+  \lean{EnrichedObject.residual\_embed\_values},
+  \lean{EnrichedObject.residual\_embed\_labels},
+  \lean{EnrichedObject.embed\_union}}
+\leanitem{F46}{Theorem~\ref{thm:forgetting}, forgetting the groups, in
+  part, for programmes whose groups are trivial and for $A \subseteq B$,
+  so that $A \cup B = B$. The programme $Y^\flat$ is \texttt{X.hide A},
+  and the comparison $q$ is \lean{EnrichedObject.expansionClass}. Lean
+  proves (1): $q$ is onto, keeps residuals up to variants, and maps the
+  staged classes over each plain residual onto the direct ones; it states
+  the equality of the sets of residuals on plain residuals, and the
+  equality on residuals follows from the first two facts; this is
+  Corollary~\ref{cor:sets}(1) for $A \subseteq B$, which \leanref{F49}
+  gives on residuals for every $A$ and $B$. Of (2), read over plain
+  residuals in place of labelled configurations, it proves the fibres, as
+  the classes of the reattachments, and their finiteness; that $q$ is
+  injective at a class exactly when $\rigex$ holds there; that, when the
+  counts agree, $q$ is injective over each plain residual with finitely
+  many direct classes; and that the counts agree when $q$ is injective
+  over every plain residual. Of (3), it proves the sufficiency of
+  $\rigpub{A}{B}$, and the tree and finite cases. By hand are the theorem
+  for programmes with groups and for every $A$ and $B$; in (2), that
+  injectivity over the labelled configurations $K$ with $\Dir(K)$ finite
+  suffices, by cardinal arithmetic, and that $\St(K)$ has more elements
+  than $\Dir(K)$ where it fails; and in (3), the necessity of
+  $\rigpub{A}{B}$. So is Remark~\ref{rem:rig-not-necessary}, which shows
+  that $\rigpub{A}{B}$ is not necessary for the same counts.
+  Corollaries~\ref{cor:sets}(2) and~(3) and~\ref{cor:modules-counts} are
+  instances of the theorem, with $X = P$, $A = H$, $B = \Sym$ and $W = T$,
+  read through Proposition~\ref{prop:embedding} (\leanref{F45}). For plain
+  contexts, Lean states Corollary~\ref{cor:sets}(2) on plain residuals, and
+  Corollary~\ref{cor:modules-counts}(1) on the counts of plain residuals
+  under $\rigpub{H}{\Sym}$, as the declarations of \leanref{F50} with
+  $\Sym$ as their $A$ and $H$ as their $B$; otherwise the combination is
+  by hand, and the statements on counts are in Lean or by hand as the
+  parts of (2) and (3) that they use are.}
+  {(1): \lean{EnrichedObject.expansionClass},
+  \lean{EnrichedObject.expansionClass\_surjective},
+  \lean{EnrichedObject.expansionClass\_surjective\_withResolvent},
+  \lean{EnrichedObject.residual\_expansionClass},
+  \lean{EnrichedObject.hiding\_resolventsAgree},
+  \lean{EnrichedObject.hiding\_sameClauses}. (2), in part:
+  \lean{EnrichedObject.expansionClass\_eq\_iff},
+  \lean{EnrichedObject.exists\_list\_of\_expansionClass\_eq},
+  \lean{EnrichedObject.expansionClass\_injectiveAt\_iff},
+  \lean{EnrichedObject.injectiveOn\_of\_countsAgree},
+  \lean{EnrichedObject.countsAgree\_of\_injectiveOn}. (3), in part:
+  \lean{EnrichedObject.RigidPub}, \lean{EnrichedObject.rigidAt\_of\_rigidPub},
+  \lean{EnrichedObject.expansionClass\_injective\_of\_rigidPub},
+  \lean{EnrichedObject.hiding\_sameCounts\_of\_rigidPub},
+  \lean{EnrichedObject.rigidPub\_of\_isTree},
+  \lean{EnrichedObject.rigidPub\_of\_finiteClasses},
+  \lean{EnrichedObject.expansionClass\_injective\_of\_isTree},
+  \lean{EnrichedObject.expansionClass\_injective\_of\_finiteClasses}}
+\leanitem{F47}{Theorem~\ref{thm:algebra}(ii), congruence, and its form
+  with the groups forgotten, Corollary~\ref{cor:forgetting-laws}(ii), for
+  programmes whose groups are trivial and the contextual equivalences of
+  the library, which compare plain residuals: if $X$ and $Z$ are
+  equivalent for $H$, then so are $X + V$ and $Z + V$, for $V$ free of
+  $H$, and $(X_A)^\flat$ and $(Z_A)^\flat$ are equivalent for $H \cup A$,
+  for every $A$; on counts, the latter under $\rigpub{A}{\Sym}$ for $X$
+  and for $Z$. Lean states the congruence for execution on any set of
+  symbols, and on one symbol. The text after Theorem~\ref{thm:algebra}
+  uses it on sets. The contexts of the library are programmes whose
+  groups are trivial, indexed by any type of the universe of the
+  programmes' index types.}
+  {For execution: \lean{EnrichedObject.ContextEquivE.hide},
+  \lean{EnrichedObject.ContextEquivE.hide\_symbol}; on counts, under
+  $\rigpub{A}{\Sym}$, \lean{EnrichedObject.ContextEquivN.hide},
+  \lean{EnrichedObject.ContextEquivN.hide\_symbol}. For sums:
+  \lean{EnrichedObject.ContextEquivE.union},
+  \lean{EnrichedObject.ContextEquivN.union}}
+\leanitem{F48}{Example~\ref{ex:labels-at-work}(1), labels at work: against
+  $T$, the only class is that of $[\sy d]$; with the label forgotten, as in
+  plain staging, the clause $[\sy e^+(\sy a)]$ alone is accepted; and
+  $r((P + T)_{\Sym}) = [\sy d]$, for the plain programmes of
+  \leanref{F12}. Lean takes $(P_{\sy c})^\flat$ with its obligations
+  pruned to $\{\sy e^+(x)\}$, the form of \lean{EnrichedObject.ofModule}:
+  the labelled list $[(\sy e^+(\sy a) \mid \sy e^+(x))]$, with the public
+  literal $\sy e^+(x)$ of $P$ as its support. The obligations of
+  $P_{\sy c}$ also include the literals of $P$ on $\sy c$, which are inert
+  for $\sy c$ (Proposition~\ref{prop:private-execution}) and may be pruned
+  (Lemma~\ref{lem:pruning}). Lean gives this programme,
+  \lean{EnrichedLabels.hidden}, as the example computes it by hand, and
+  does not compute it from $P$; that computation, the pruning, and items~2
+  and~3 of the example are by hand.}
+  {\lean{EnrichedLabels.class\_eq\_dClass},
+  \lean{EnrichedLabels.residual\_dClass}, \lean{EnrichedLabels.accepted\_iff};
+  with the label forgotten, \lean{EnrichedLabels.plain\_value\_accepted}.
+  The plain execution: \lean{Examples.Eligibility.direct\_maximal},
+  \lean{Examples.Eligibility.resolvent\_direct\_d}}
+\leanitem{F49}{Executing twice, with the groups forgotten, for programmes
+  whose groups are trivial. Against every context $W$ free of $A \cup B$,
+  \[
+    \Res\bigl(r((W + (((X_A)^\flat)_B)^\flat)_{\Sym})\bigr)
+    = \Res\bigl(r((W + (X_{A \cup B})^\flat)_{\Sym})\bigr),
+  \]
+  so $(((X_A)^\flat)_B)^\flat$ and $(X_{A \cup B})^\flat$ are related by
+  $\cxs{A \cup B}$ read on plain residuals, as the text after
+  Theorem~\ref{thm:algebra} states. The programmes themselves are compared
+  in Corollary~\ref{cor:forgetting-laws}(i) and, with the groups
+  forgotten, Theorem~\ref{thm:algebra}(iii): $(((X_A)^\flat)_B)^\flat$,
+  $(X_{A \cup B})^\flat$ and $(((X_B)^\flat)_A)^\flat$ are related by
+  $\aps$, and the first two by $\apc$ under $\rigpub{A}{B}$ for $X$. Next
+  to a context $W$ free of $A$,
+  $(((X_A)^\flat + W)_B)^\flat \aps ((X + W)_{A \cup B})^\flat$, which
+  gives Corollary~\ref{cor:sets}(1) for every $A$ and $B$. Lean proves
+  these relations in a finer reading, which keeps labels and asks for
+  equal obligations, with no expression removed.
+  Theorem~\ref{thm:algebra}(vi), with the groups forgotten, is their
+  instance with $X = P$, $A = H$ and $B = \{f\}$, on counts under
+  $\rigpub{H}{\{f\}}$ for $P$; only its description of the obligations
+  after pruning (Lemma~\ref{lem:support-after-execution}) is by hand. In
+  Lean, as in the text, $A$ and $B$ need not be disjoint.}
+  {Against contexts: \lean{EnrichedObject.hide\_hide\_resolventsAgree},
+  \lean{EnrichedObject.hide\_hide\_contextEquivE}. The programmes
+  compared: \lean{EnrichedObject.hide\_hide\_sameClauses}, in the other
+  order \lean{EnrichedObject.hide\_or\_sameClauses\_hide\_hide}, under
+  $\rigpub{A}{B}$ \lean{EnrichedObject.hide\_hide\_sameCounts}; next to a
+  context, \lean{EnrichedObject.hide\_union\_hide\_sameClauses}}
+\leanitem{F50}{Proposition~\ref{prop:H}, executing part of a plain
+  programme, with the groups forgotten: when no literal of $Q$ has its
+  symbol in $B$,
+  \[
+    \Res\bigl(r(((P_B)^\flat + Q)_{A \cup B})\bigr)
+    = \Res\bigl(r((P + Q)_{A \cup B})\bigr),
+  \]
+  and under $\rigpub{B}{A \cup B}$ for $P$ the counts of plain residuals
+  agree, with a bijection of classes over each plain residual; they agree
+  too when the comparison $q$ is injective. The direct side is the
+  library's execution of the plain programme $Q + P$, read through
+  Proposition~\ref{prop:embedding}
+  (\lean{EnrichedObject.embed\_union\_sameCounts}). The proposition states
+  the equality of residuals and of counts on residuals, which its proof
+  derives from Theorem~\ref{thm:forgetting}(1) and~(3); Lean states them on
+  plain residuals. The equivalence with the groups kept is by hand. In
+  Lean, as in the proposition, $A$ and $B$ need not be disjoint.}
+  {\lean{EnrichedObject.hide\_embed\_sameClauses},
+  \lean{EnrichedObject.embed\_union\_sameCounts}; on counts,
+  \lean{EnrichedObject.hide\_embed\_sameCounts\_of\_injective},
+  \lean{EnrichedObject.hide\_embed\_sameCounts\_of\_rigidPub},
+  \lean{EnrichedObject.hide\_embed\_bijective\_withResolvent}}
+\leanitem{C1}{Where information is lost, under each completion
+  (Section~\ref{sec:plain}, Table~\ref{tab:mechanisms}). The two
+  completions of Definition~\ref{def:completion}, with
+  Fact~\ref{fact:maximality} (\leanref{F32}). Under completeness staging
+  adds no plain residual, with no premise
+  (Proposition~\ref{prop:inclusion}). Competition remains under
+  completeness, on counts and on sets, since for the programmes of
+  Example~\ref{ex:competition} the two completions accept the same
+  interactions. Lost eligibility belongs to structural maximality: under
+  it the instantiation, consumption and drop-out examples add plain
+  residuals (Example~\ref{ex:eligibility}), while under completeness the
+  instantiation example has the one class with plain residual $[\sy d]$ on
+  both sides, the consumption example keeps only competition, with the
+  same plain residuals and not the same counts, and the drop-out example
+  gives $G$ on both sides, on sets and on counts, while on all symbols
+  neither side has a class. Stranding is completeness's own loss
+  (Example~\ref{ex:stranding}): with $[\sy c^+]$ executed first and
+  $[\sy c^-]$ the rest, the staged execution has no class under
+  completeness and the direct one has one, while under structural
+  maximality both have the one class $[\sy c^-] \lk{\sy c} [\sy c^+]$.}
+  {The completions: \lean{Completion}, \lean{Completion.Requires},
+  \lean{Interaction.Complete}, \lean{Interaction.complete\_maximal\_iff}.
+  No plain residual added under completeness:
+  \lean{Staging.exists\_variant\_direct\_closed}. Competition under
+  completeness: \lean{Examples.maximal\_iff\_closed},
+  \lean{Examples.Competition.OnSets.closed\_not\_sameResolvents},
+  \lean{Examples.Competition.OnCounts.closed\_not\_sameCounts}.
+  Instantiation: \lean{Examples.Eligibility.direct\_maximal} and
+  \lean{Examples.Eligibility.staged\_maximal} differ,
+  \lean{Examples.Eligibility.direct\_closed} and
+  \lean{Examples.Eligibility.staged\_closed} agree. Consumption:
+  \lean{Examples.Consumed.not\_sameResolvents}; under completeness,
+  \lean{Examples.Consumed.closed\_sameResolvents},
+  \lean{Examples.Consumed.closed\_not\_sameCounts}. Drop-out:
+  \lean{Examples.DropOut.not\_sameResolvents}; under completeness,
+  \lean{Examples.DropOut.closed\_sameResolvents},
+  \lean{Examples.DropOut.closed\_sameCounts}, and on all symbols
+  \lean{Examples.DropOut.allClosed\_sameCounts}. Stranding:
+  \lean{Examples.Stranding.closed\_not\_sameResolvents}, against
+  \lean{Examples.Stranding.maximal\_sameResolvents} and
+  \lean{Examples.Stranding.maximal\_sameCounts}}
+\leanitem{C2}{Theorem~\ref{thm:closure}, staging under completeness: by
+  symbols, the same plain residuals with no premise, for any two sets of
+  symbols, and the same counts under rigidity; by parts, the same plain
+  residuals when the symbols executed first are private to their part
+  (\cond{private}), and with \cond{rigid} the same counts
+  (\leanref{F38}). On sets these are Maestracci's two staging laws, the
+  second under a premise stronger than his (Appendix~\ref{app:failing},
+  \emph{Maestracci's staging laws}); Proposition~\ref{prop:H} is their
+  counterpart under structural maximality.}
+  {\lean{Staging.sameResolvents\_twoStages\_closed}, and on counts under
+  rigidity \lean{Staging.sameCounts\_twoStages\_closed}, with
+  \lean{Staging.RigidSecondStage};
+  \lean{Staging.sameResolvents\_closed}, under \lean{Staging.Private}}
+\leanitem{C3}{Theorem~\ref{thm:closure-counting} and
+  Corollary~\ref{cor:closure-tests}, counting under completeness, under
+  \cond{private}: expansion maps the staged classes onto the direct ones,
+  with finitely many over each; the two executions are finite together,
+  and have exactly one class together; if either is finite, every accepted
+  direct interaction is a tree and expansion is a bijection, and the
+  counts also agree when the first stage is finite; so
+  $\perp^{\mathrm{fin}}$ and $\perp^1$ are invariant under staging, on
+  counts and on sets. That finitely many staged classes lie over each
+  direct class follows from the fibres and the surjection; no single
+  theorem states it.}
+  {\lean{Staging.expandClosed\_surjective},
+  \lean{Staging.exists\_list\_of\_expandClosed\_eq},
+  \lean{Staging.isTree\_of\_finiteClasses\_closed},
+  \lean{Staging.bijective\_of\_finiteClasses\_closed},
+  \lean{Staging.sameCounts\_closed\_of\_finiteClasses},
+  \lean{Staging.finiteClasses\_iff\_closed},
+  \lean{Staging.oneClass\_iff\_closed}; the tests,
+  \lean{Orthogonal.finiteClasses\_staged\_iff\_closed},
+  \lean{Orthogonal.oneClass\_staged\_iff\_closed},
+  \lean{Orthogonal.finiteResolvents\_staged\_iff\_closed},
+  \lean{Orthogonal.oneResolvent\_staged\_iff\_closed}}
+\leanitem{C4}{Example~\ref{ex:roots-staging}: under completeness,
+  $\perp^{\mathrm{roots}}$ is not invariant under staging, on sets and on
+  counts, even when the symbols executed first are private to their part
+  (\cond{private}); under structural maximality both sides fail. The terms
+  are ground, so the roots as printed, with their variables as written,
+  give the same verdicts.}
+  {\lean{Examples.RootsStaging.direct\_roots},
+  \lean{Examples.RootsStaging.staged\_oneClass},
+  \lean{Examples.RootsStaging.staged\_not\_roots},
+  \lean{Examples.RootsStaging.staged\_not\_rootsSets}; under structural
+  maximality, \lean{Examples.RootsStaging.Maximal.direct\_not\_roots},
+  \lean{Examples.RootsStaging.Maximal.staged\_not\_roots}; with the roots
+  as printed, \lean{Examples.RootsStaging.direct\_printedRoots},
+  \lean{Examples.RootsStaging.staged\_not\_printedRoots}}
+\leanitem{C5}{Witness symmetry under completeness: one direct class and
+  two staged ones with the same plain residual, in staging by parts with
+  the first stage on $\{\sy b\}$ and the second on $\{\sy b, \sy e\}$
+  (Example~\ref{ex:symmetry}), and in staging by symbols on the witness of
+  \leanref{F17}, whose second stage repeats the symbol of the first. So
+  \cond{rigid} cannot be dropped from Theorem~\ref{thm:closure}.
+  Appendix~\ref{app:failing}, \emph{Maestracci's staging laws}, reads
+  those laws on counts: for his second law Lean proves the counts of the
+  text, and for his first the same failure on the witness of \leanref{F17}
+  rather than on the text's plain programme. The order $\sy e$ then
+  $\sy b$, and the identification of classes with his multisets, are by
+  hand.}
+  {\lean{Examples.WitnessSymmetry.direct\_closed},
+  \lean{Examples.WitnessSymmetry.staged\_closed},
+  \lean{Examples.WitnessSymmetryBySymbols.direct\_closed},
+  \lean{Examples.WitnessSymmetryBySymbols.staged\_closed}}
+\leanitem{C6}{Remark~\ref{rem:mll}: when every literal on $A$ of a plain
+  programme has a partner in it, completeness and structural maximality on
+  $A$ require the same literals and accept the same interactions, so
+  $\perp^{\mathrm{fin}}$ and $\perp^1$ give the same verdicts under both.
+  ES2022's proof structures of multiplicative linear logic, as plain
+  programmes under test and as tests, are of this kind. ES2022's
+  Theorem~4.31 itself is not rebuilt in Lean. Without the hypothesis,
+  every interaction accepted under completeness is accepted under
+  structural maximality.}
+  {\lean{EveryLiteralHasPartner.accepted\_iff},
+  \lean{EveryLiteralHasPartner.complete\_iff},
+  \lean{EveryLiteralHasPartner.finiteClasses\_iff},
+  \lean{EveryLiteralHasPartner.oneClass\_iff}; the proof structures,
+  \lean{ES2022.MLL.ProofStructure.everyLiteralHasPartner},
+  \lean{ES2022.MLL.ProofStructure.accepted\_iff},
+  \lean{ES2022.MLL.ProofStructure.oneClass\_iff},
+  \lean{ES2022.MLL.ProofStructure.finiteClasses\_iff}; without the
+  hypothesis, \lean{Interaction.accepted\_maximal\_of\_closed}}
+\end{leanindex}
+
+\paragraph{The package \textmd{\texttt{Contraction}}.} The package proves,
+for programmes whose groups are trivial, the staging theorem for one
+execution with the groups of its classes kept, and the weights of
+Theorem~\ref{thm:weights}. Throughout, $X$ and $W$ are programmes whose
+groups are trivial, $Y$ is the skeletal presentation of $X_A$ with its
+groups $\Aut(\delta_\kappa)$, whose isomorphisms of interactions are
+\lean{Contraction.SymmetricIso}, and $Y^\flat$ is \texttt{X.hide A}. The
+interactions over $Y + W$ are those over $Y^\flat + W$, accepted under the
+same conditions (Corollary~\ref{cor:one-execution}(3)); Lean states
+acceptance over $Y^\flat + W$. Each paragraph names the hypotheses of its
+declarations: $A \subseteq B$, or $W$ free of $A$, or both.
+
+\paragraph{Survivors never link.} Corollary~\ref{cor:survivors}(4): when
+$W$ is free of $A$, an interaction over $Y + W$ is accepted on $A \cup B$
+exactly when it is accepted on $B$. The core library gives items~(2)
+and~(3) in the form that $Y^\flat + W$ is well formed for $A$, and the
+change of the set of symbols for every programme well formed for $A$. The
+general statement, for programmes with groups, is by hand.
+\par\nopagebreak
+{\small\raggedright \lean{Contraction.accepted\_union\_hide\_or\_iff}; in
+the core library, \lean{EnrichedObject.labelsUnlinkable\_hide},
+\lean{EnrichedObject.LabelsUnlinkable.union},
+\lean{EnrichedObject.accepted\_or\_iff}\par}
+
+\paragraph{Decomposition.} Lemma~\ref{lem:decomposition}: for an
+interaction $\Gamma$ over $Y + W$ admissible on $B$, two instances of
+$\Expand(\Gamma)$ are joined by a path of links on $A$ between instances of
+$X$ exactly when they come from the same instance of $\Gamma$, so that
+the copy of each $\delta_v$ is one such set and each instance of $W$ is
+joined to no other; and, for $A \subseteq B$ and $W$ free of $A$, a link
+of $\Expand(\Gamma)$ joins two instances of $X$ on a symbol of $A$ exactly
+when its symbol is in $A$. Together these give the $A$-components of the
+lemma, for $A \subseteq B$. The general statement is by hand.
+\par\nopagebreak
+{\small\raggedright \lean{Contraction.same\_expand\_hide\_iff},
+\lean{Contraction.inner\_expand\_iff}\par}
+
+\paragraph{Expansion, collapse and staging.}
+Propositions~\ref{prop:expand} and~\ref{prop:collapse} and
+Theorem~\ref{thm:staging}, on interactions and their isomorphisms. For
+$A \subseteq B$, the expansion of an interaction over $Y + W$ accepted on
+$B$ is an interaction over $X + W$ accepted on $B$, with a residual that is
+a variant of its own, by the core library; for every $A$ and $B$, when $W$
+is free of $A$, the expansion is accepted on $A \cup B$. Expansion sends
+each isomorphism between two interactions over $Y + W$ accepted on $B$ to
+an isomorphism between their expansions, and keeps identities and
+composites, so it is a functor. For $A \subseteq B$, and for every $A$ and
+$B$ when $W$ is free of $A$, it is a bijection on each set of isomorphisms
+between two accepted interactions, so it is full and faithful. For
+$A \subseteq B$, isomorphic interactions over $Y + W$ have residuals that
+are variants, and, when $W$ is also free of $A$, every interaction over
+$X + W$ accepted on $B$ is isomorphic to an expansion, as collapse gives in
+Proposition~\ref{prop:collapse}(3). For every $A$ and $B$, with $W$ free of
+$A$, expansion induces a bijection of classes onto
+$\pz\Int_{A \cup B}(X + W)$ that keeps residuals up to variants
+(\emph{One execution}, below), so every interaction over $X + W$ accepted
+on $A \cup B$ is isomorphic to an expansion. So, whenever $W$ is free of
+$A$, these declarations make expansion an equivalence of groupoids from
+$\Int_B(Y + W)$ to $\Int_{A \cup B}(X + W)$ that keeps residuals up to
+variants, on classes, and on interactions for $A \subseteq B$:
+Theorem~\ref{thm:staging} for programmes whose groups are trivial, read on
+the skeletal presentation $Y$, without the weights and degrees. Collapse
+as a functor, the natural isomorphisms of
+Proposition~\ref{prop:collapse}(3), the weights and degrees, and
+programmes with groups are by hand.
+\par\nopagebreak
+{\small\raggedright \lean{Contraction.SymmetricIso.acceptedExpansion},
+\lean{Contraction.SymmetricIso.acceptedExpansion\_refl},
+\lean{Contraction.SymmetricIso.acceptedExpansion\_trans},
+\lean{Contraction.SymmetricIso.acceptedExpansion\_bijective},
+\lean{Contraction.SymmetricIso.acceptedExpansion\_bijective\_of\_avoids},
+\lean{Contraction.SymmetricIso.residual\_variant},
+\lean{Contraction.exists\_accepted\_iso\_expand},
+\lean{Contraction.accepted\_expand\_or}; in the core library,
+\lean{EnrichedObject.accepted\_expand},
+\lean{EnrichedObject.residual\_expand\_variant}\par}
+
+\paragraph{One execution.} Corollary~\ref{cor:one-execution}. (1)~Expansion
+induces a bijection from $\pz\Int_B(Y + W)$ onto $\pz\Int_B(X + W)$ for
+$A \subseteq B$, and onto $\pz\Int_{A \cup B}(X + W)$ for every $A$ and
+$B$, both when $W$ is free of $A$, and both keep residuals up to variants.
+(2)~For $A \subseteq B$, it maps $\Aut(\Gamma)$ isomorphically onto
+$\Aut(\Expand(\Gamma))$; for every $A$ and $B$, with $W$ free of $A$, it is
+a bijection between them (\emph{Expansion, collapse and staging}, above).
+(3)~For $A \subseteq B$, two classes of $\Int_B(Y^\flat + W)$ have the same
+image under the comparison $q$ exactly when they lie in one class of
+$\Int_B(Y + W)$; \lean{Contraction.toSymmetricClass} sends a class to the
+class that contains it.
+\par\nopagebreak
+{\small\raggedright (1): \lean{Contraction.SymmetricClass.expansionEquiv},
+\lean{Contraction.SymmetricClass.expansionEquivOr},
+\lean{Contraction.SymmetricClass.residual\_expansionClass},
+\lean{Contraction.SymmetricClass.residual\_expansionEquivOr}. (2):
+\lean{Contraction.autMulEquiv}. (3):
+\lean{Contraction.expansionClass\_eq\_iff\_toSymmetricClass\_eq}\par}
+
+\paragraph{Weights.} Lemma~\ref{lem:orbit-stabiliser} and
+Theorem~\ref{thm:weights}(3), for $A \subseteq B$, so that
+$A \cup B = B$, with weights on the indices, each a nonnegative real
+number or infinity, and no degrees. The first identity of the lemma, for
+$Z = Y + W$ with $J'$ the indices of $Y$, is the first identity of (3);
+Lean states it over the classes contained in a class of $\Int_B(Y + W)$,
+and over a fibre of $q$, with $|\Aut(\Expand(\Gamma))|$ in place of
+$|\Aut(\Gamma)|$. Its second identity is stated over a fibre of $q$: the
+groupoid weights over $Y' + W$ of the classes in the fibre add up to the
+groupoid weight of the direct class. When $W$ is also free of $A$, the second display of (3) holds at
+every labelled configuration: the weights of $(Y' + W)_B$ and of
+$(X + W)_B$ there agree, summed over the degrees; the obligations, which
+agree by Proposition~\ref{prop:execution-programme}, are not compared. By
+hand are the lemma for other programmes and sets of indices, items~(1)
+and~(2) of the theorem, its item~(3) for every $A$ and $B$, and the
+degrees.
+\par\nopagebreak
+{\small\raggedright The weights: \lean{Contraction.groupoidWeight},
+\lean{Contraction.hiddenWeight}, \lean{Contraction.weightedExecution}. The
+identities: \lean{Contraction.finsum\_inv\_autCard\_symmetricClass},
+\lean{Contraction.tsum\_inv\_autCard\_fibre},
+\lean{Contraction.tsum\_groupoidWeight\_fibre}. The executions:
+\lean{Contraction.weightedExecution\_union\_hide}\par}
+
+\paragraph{Declarations cited outside the items.}%
+\label{mechanisation:outside} The text rests also on the following
+declarations, listed by the result they support.
+\begin{itemize}\raggedright\small
+\item ES2022's terms (Appendix~\ref{app:es2022}, \emph{Terms}): the
+  encoding is one-to-one, \lean{RankedTerm.encode\_injective}; it
+  preserves and reflects solutions, \lean{RankedTerm.solvable\_iff}, and
+  principal solutions, \lean{RankedTerm.principal\_encodeSubst\_iff}; and
+  every solvable system has a principal solution,
+  \lean{RankedTerm.exists\_principal}.
+\item The failing statements (Appendix~\ref{app:failing}): each is refuted
+  for the selections closed under $\op$, % sources' notation
+  which the printed statement implies, \lean{ES2022.Lemma317.opClosed} and
+  its companions; the readings of the premises,
+  \lean{ES2022.NoSharedVariables} and \lean{ES2022.NoSharedRays}; the
+  clause $J$ of the drop-out triples, \lean{ES2022.DropOutCycles.J}.
+\item The tests (Appendix~\ref{app:failing}): with the roots renamed
+  apart, $\perp^{\mathrm{roots}}$ is unchanged under every bijection of
+  the indices that carries each clause to a variant, on counts and on
+  sets, \lean{Orthogonal.roots\_of\_reindex},
+  \lean{Orthogonal.rootsSets\_of\_reindex}; so it is symmetric,
+  \lean{Orthogonal.roots\_comm}, and unchanged when each clause is
+  replaced by a variant, \lean{Orthogonal.roots\_of\_variant}, as
+  $\perp^{\mathrm{fin}}$ and $\perp^1$ are, for instance
+  \lean{Orthogonal.finiteClasses\_comm} and
+  \lean{Orthogonal.finiteClasses\_of\_variant}. With the roots as printed,
+  $\perp^{\mathrm{roots}}$ tells apart two plain programmes whose clauses
+  are variants of each other, index by index,
+  \lean{Examples.Presentations.printed\_distinguishes}; the two readings
+  agree when every term is ground, \lean{Orthogonal.printedRoots\_iff\_roots},
+  \lean{Orthogonal.printedRootsSets\_iff\_rootsSets}; and each declaration
+  of \leanref{F12}, \leanref{F19}, \leanref{F20}, \leanref{F23},
+  \leanref{F24} and \leanref{F25} whose name contains \texttt{roots} has a
+  twin with \texttt{printedRoots} in its place, which proves the same
+  failure with the roots as printed.
+\item Labels and values: Lean reads links on values, and for solvable
+  interactions this agrees with links read on labels,
+  \lean{EnrichedLabels.accepted\_iff},
+  \lean{EnrichedObject.admissible\_labels\_iff}.
+\item Example~\ref{ex:readings}: \lean{Examples.Three.listing} and
+  \lean{Examples.Pair.oneClass}, for structural maximality; completeness
+  accepts the same interactions there, since every literal has a partner,
+  \lean{EveryLiteralHasPartner.accepted\_iff}.
+\item Definition~\ref{def:blocks}: the block of an instance,
+  \lean{Staging.blockOf}. Definition~\ref{def:conditions}:
+  \lean{Staging.Separated}, \lean{Staging.KeepsPartners},
+  \lean{Staging.FindsPartners} and \lean{Staging.Rigid}, with the
+  completion as a parameter, and \lean{Staging.Private}.
+\item Proposition~\ref{prop:classification}:
+  \lean{Staging.not\_conditions\_of\_not\_sameResolvents} (the first
+  claim), \lean{Staging.exists\_competition\_of\_not\_separated} (1),
+  \lean{Staging.findsPartners\_failure\_cases} (the cases of~(2)),
+  \lean{Staging.exists\_instantiation\_of\_not\_keepsPartners} (3),
+  \lean{Staging.exists\_symmetry\_of\_not\_sameCounts} (the last claim).
+\item Proposition~\ref{prop:symbols}: \lean{Staging.sameResolvents\_twoStages}
+  on sets and \lean{Staging.sameCounts\_twoStages} on counts, with
+  \lean{Staging.KeepsPartnersInResolvents} and
+  \lean{Staging.RigidSecondStage} for its two conditions.
+\item Corollary~\ref{cor:sets}: besides \leanref{F45}, \leanref{F46} and
+  \leanref{F49}, \lean{EnrichedObject.ofModule\_union}, for the pruned
+  programmes of Proposition~\ref{prop:private-execution}.
+\item Theorem~\ref{thm:algebra}, with the groups forgotten: (i)~sums,
+  \lean{EnrichedObject.union\_comm} and its companions; (ii)~\leanref{F47};
+  (iii)~\leanref{F49}; (iv)~associativity,
+  \lean{EnrichedObject.compose\_assoc\_sameClauses},
+  \lean{EnrichedObject.compose\_assoc\_contextEquivE},
+  \lean{EnrichedObject.compose\_assoc\_sameCounts}; (v)~idempotence,
+  \lean{EnrichedObject.hide\_hide\_self}. Corollary~\ref{cor:forgetting-laws}:
+  (i)~\leanref{F49}; (ii)~\leanref{F47};
+  (iii)~\lean{EnrichedObject.compose\_assoc\_sameClauses},
+  \lean{EnrichedObject.compose\_assoc\_sameCounts};
+  (iv)~\lean{EnrichedObject.hide\_hide\_self}.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\subsection{The computed check of the staging theorem}\label{app:check}
+% ---------------------------------------------------------------------------
+
+Theorem~\ref{thm:staging} is proved by hand for programmes with groups. As
+a check on the proof, and on our reading of the definitions, we computed
+both sides of the theorem, and of some of its consequences, on small
+ground programmes, by enumeration. The scripts use Python~3 and its
+standard library only. They are in the folder \texttt{checks} next to the
+source of this paper, with the output of the five runs of
+Table~\ref{tab:check}, and its file \texttt{README.md} says how to run
+them. Each run is the command \texttt{python3 -I -B}, run in that folder,
+followed by the script and its arguments: $N$, the number of programmes
+and the seed of the table. The script is \texttt{staging\_check.py} for
+the random runs and \texttt{staging\_targeted.py} for the targeted ones;
+\texttt{staging\_mutations.py} takes $N$ and the number of programmes
+only, and always uses the seed~$7$.
+
+\paragraph{What is computed.}
+The programmes are ground and given by skeletal presentations. An
+expression is a literal on one of the symbols $\sy b$, $\sy c$ and
+$\sy e$, with the argument $\nil$, or one of the constants $\sy a$ and
+$\sy d$, a plain term. Each expression is its own label and its own value,
+so links and requirement read the expressions, every admissible
+interaction is solvable, and the residual of an interaction is the list of
+the expressions at its unlinked occurrences. A clause carries a finite
+group, given by its order and by the permutations of positions through
+which it acts. Each permutation keeps the expressions, so it is an
+automorphism of the labelled list of the clause, and the order may exceed
+the number of permutations, which gives a kernel
+(Definition~\ref{def:presentation}). Every weight and degree is $1$. The
+obligations are the labels, with, in some programmes, one more literal.
+
+For each vector $t$ of numbers of instances, $t_j$ of the clause $j$, the
+scripts list the sets of links between the occurrences that make an
+interaction accepted: admissible, complete and connected. The group
+\[
+  H_t := \prod_j G_j \wr \mathfrak{S}_{t_j}
+\]
+acts on these interactions; the classes are its orbits, and the
+automorphism group of an interaction is its stabiliser, so
+$|\Aut(\Gamma)| = |H_t| / |H_t \Gamma|$. The residual programme $X_A$ is
+computed as Definition~\ref{def:execution} gives it: one clause for each
+class, with the expressions at the unlinked occurrences of a
+representative and the automorphism group of the representative, kernel
+included, acting on them. Each clause of $X_A$ records the clauses of $X$
+at the instances of its representative, its \emph{leaves}; the leaves of
+an interaction over $X_A + W$ are those of its residual instances and the
+clauses of $W$ at its other instances, so expansion keeps them. Every
+enumeration stops at $N$ leaves in total, and each comparison is exact for
+the classes with at most $N$ leaves.
+
+Two sides are compared class by class: for each residual, a multiset of
+expressions, and each multiset of leaves, the sorted lists of the orders
+$|\Aut(\Gamma)|$ of the classes over them must be equal. This compares the
+classes, their residuals and the orders of their automorphism groups. The
+comparisons are:
+\begin{enumerate}
+\item \emph{staging}: $(X_A + W)_B$ against $(X + W)_{A \cup B}$, for $W$
+  free of $A$ (Theorem~\ref{thm:staging});
+\item \emph{inert survivors}: $(X_A + W)_B$ against $(X_A + W)_{A \cup B}$
+  (Corollary~\ref{cor:survivors}(4));
+\item \emph{three stages}: $((X_C)_A)_B$ against $X_{C \cup A \cup B}$
+  (Corollary~\ref{cor:laws}, (L1) twice);
+\item \emph{weights}: for a programme $Z$, the sums of $1/|\Aut(\Gamma)|$
+  over the classes of $\Int_B(Z)$ against the sums of
+  $\prod_j |G_j|^{-t_j} / |\Aut(\Delta)|$ over the classes of the same
+  interactions with the groups of $Z$ made trivial, for each residual and
+  multiset of leaves, where $t_j$ is the number of instances of the clause
+  $j$ of $Z$ (Lemma~\ref{lem:orbit-stabiliser} and
+  Theorem~\ref{thm:weights}(1));
+\item \emph{(P1) alone}: $(X_A + Y)_{A \cup B}$ against
+  $(X + Y)_{A \cup B}$, with $X_A$ executed relative to $\ob(X)$, and $Y$
+  with no label on $A$ but with obligations on $A$
+  (Proposition~\ref{prop:privacy}(2)).
+\end{enumerate}
+
+\paragraph{The programmes.}
+Eight cases are chosen by hand. The first two split the programme of
+Example~\ref{ex:executing-twice} into $X := [\sy b^+, \sy b^-, \sy e^+]$ and
+the context $W := [\sy e^-, \sy a] + [\sy e^-, \sy d]$, with
+$A := \{\sy b\}$ and $B := \{\sy b, \sy e\}$ or $B := \{\sy e\}$. The third
+adds the clause $[\sy b^+, \sy b^-]$ to $X$, so that the cycles on $\sy b$
+mix two clauses, with $A := \{\sy b\}$ and $B := \{\sy e\}$. The fourth
+executes $[\sy b^+, \sy b^-, \sy e^+, \sy c^+] + [\sy e^-, \sy c^-] +
+[\sy c^-, \sy a]$ in three stages, on $\sy b$, on $\sy e$ and on $\sy c$.
+The fifth and sixth take
+$X := [\sy c^+, \sy c^+, \sy e^+] + [\sy c^-] + [\sy e^-, \sy a]$, whose
+first clause has a group of order $4$ that acts through the exchange of its
+two literals $\sy c^+$, so with a kernel of order $2$: they execute it on
+$\sy c$ and then on $\sy e$, and compare its weights on
+$\{\sy c, \sy e\}$, with $Z := X$. The last two check (P1) alone, with
+$X := [\sy c^+, \sy e^+] + [\sy e^+, \sy e^+]$, the second clause with the
+exchange of its positions as its group, $Y := [\sy e^-, \sy a]$, with the
+obligation $\sy c^-$ besides its labels, and $A := \{\sy c\}$. For
+$B := \{\sy c, \sy e\}$ the two sides agree. For $B := \{\sy e\}$, where
+$A \not\subseteq B$, the comparison of $(X_A + Y)_B$ with
+$(X + Y)_{A \cup B}$ fails, as Proposition~\ref{prop:privacy}(3) says: the
+staged side has one class with the plain residual $[\sy c^+, \sy a]$, whose
+leaves are $[\sy c^+, \sy e^+]$ and $[\sy e^-, \sy a]$, with a trivial
+automorphism group, and the direct side has none.
+
+In the random runs, $A$ is one or two of the symbols $\sy b$, $\sy c$ and
+$\sy e$, and $B$ one to three of them. The programme $X$ has one to three
+clauses, on all three symbols, and $W$ none to two, on the symbols not in
+$A$; each clause has one to three expressions, literals and constants. The
+obligations of $X$ are its labels and none or one random literal. Each
+clause has the cyclic group generated by a random permutation of its
+positions that keeps its expressions, with its order multiplied by $1$,
+$2$ or $3$, with probabilities $3/5$, $1/5$ and $1/5$; the factor is the
+order of the kernel. Each programme is checked by comparisons~1 and~2;
+by~3, with $C$ one random symbol, and by~4, with $Z := X_A$ on $B$, both
+for $X$ with its labels as its only obligations; and by~5 on $A \cup B$,
+with $Y$ of one or two random clauses on the symbols not in $A$, and each
+literal on $A$ among its obligations with probability~$1/2$.
+
+In the targeted runs, the one to three clauses of $X$ are drawn from a list
+of thirteen clauses on $\sy b$, $\sy c$, $\sy e$ and $\sy a$, such as
+$[\sy b^+, \sy b^-, \sy e^+]$, $[\sy b^+, \sy b^+, \sy e^+]$ and
+$[\sy c^+, \sy c^+, \sy e^+]$, and the none to two clauses of $W$ from a
+list of six clauses on $\sy e$, $\sy a$ and $\sy d$; $A$ is $\{\sy b\}$,
+$\{\sy b, \sy c\}$ or $\{\sy c\}$, and $B$ is $\{\sy e\}$,
+$\{\sy b, \sy e\}$, $\{\sy c, \sy e\}$ or $\{\sy b, \sy c, \sy e\}$. So the
+classes formed in the first stage keep their literals on $\sy e$, which the
+second stage links again, and their automorphism groups can act on these
+literals. The obligations are the labels, the order of each kernel is $1$
+or $2$, and each programme is checked by comparisons~1 and~2, by~3 with the
+stages $\sy b$, $\sy c$ and $\sy e$, in this order, and by~4 with
+$Z := X_A + W$ on $B$.
+
+To see that comparison~1 notices a missing datum or a missing hypothesis, a
+fifth run breaks it in three ways, on $400$ random programmes as above,
+without the extra literal: it forgets the groups of $X_A$; it keeps their
+actions on positions but drops their kernels; and, when
+$A \not\subseteq B$, it executes the direct side on $B$ instead of
+$A \cup B$.
+
+\paragraph{The runs.}
+Table~\ref{tab:check} gives the five runs. Every comparison holds in every
+run, except where a hypothesis is broken: in the case of
+Proposition~\ref{prop:privacy}(3) among the cases chosen by hand, and in the
+mutations, where the unbroken comparison holds for all $400$ programmes and
+each broken one fails for some. In the targeted run with $N = 7$, $12$
+programmes were skipped, for which computing the action of an automorphism
+group on positions would enumerate more than $400{,}000$ elements.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Run & Programmes & Classes and programmes counted & s \\
+\midrule
+random, $N = 5$ & $8$ by hand; $400$ random, seed $3$ &
+  by hand: $5$, $5$, $20$, $4$, $1$, $1$ and $2$ classes on the staged sides
+  of the cases other than the weights; random: $1{,}413$ classes compared
+  by~1 and~2, $909$ by~3 and $1{,}411$ by~5; $A \not\subseteq B$ in $185$
+  programmes, a nontrivial group in $X + W$ in $314$, a kernel in $292$,
+  obligations on $A$ for~5 in $351$ & $5$ \\
+random, $N = 6$ & $8$ by hand; $400$ random, seed $5$ &
+  by hand: $9$, $9$, $34$, $11$, $1$, $1$ and $2$; random: $1{,}764$,
+  $1{,}077$ and $2{,}162$ classes; $182$, $312$, $294$ and $341$
+  programmes & $19$ \\
+targeted, $N = 6$ & $200$, seed $11$ &
+  $3{,}322$ classes compared by~1 and~2, $2{,}005$ by~3; $1{,}447$ classes
+  with two or more instances, one of them of a clause of $X_A$ with two or
+  more leaves, of which $959$ have a nontrivial automorphism group and
+  $1{,}071$ such an instance whose clause has a nontrivial group;
+  $A \not\subseteq B$ in $114$ programmes & $41$ \\
+targeted, $N = 7$ & $150$, seed $23$; $138$ run &
+  $4{,}853$ and $3{,}430$ classes; $1{,}560$, of which $468$ and $1{,}162$;
+  $A \not\subseteq B$ in $91$ programmes & $202$ \\
+mutations, $N = 5$ & $400$, seed $7$ &
+  $1{,}504$ classes compared by~1, $961$ with a nontrivial automorphism
+  group, $27$ with two or more instances, one of them of a clause of $X_A$
+  with two or more leaves; comparison~1 fails with the groups of $X_A$
+  forgotten for $252$ programmes, with the kernels dropped for $229$ of the
+  $234$ whose $X_A$ has a kernel, and with the direct side on $B$ for $35$ of
+  the $179$ with $A \not\subseteq B$ & $2$ \\
+\bottomrule
+\end{tabularx}
+\caption{The five runs of the computed check, with Python~3.14.0. The cases
+by hand are the eight described above, in their order; the random and
+targeted runs count the classes of $(X_A + W)_B$, those on three stages,
+those of comparison~5, and the classes that link again a class of two or
+more leaves of the first stage. The last column gives the time in
+seconds.}
+\label{tab:check}
+\end{table}
+
+\paragraph{What is not compared.}
+The programmes are ground, so unification is never exercised: every
+admissible interaction is solvable, and the residuals are the expressions
+at unlinked occurrences. The parts of the proofs that solve equations, such
+as Lemma~\ref{lem:stages}(3), are not tested. The programmes are small:
+three symbols and two constants, at most three clauses in $X$ and two in
+the context, of at most four expressions, and at most $N = 7$ leaves in a
+class. Every weight and degree is $1$, so the weights compared are those
+that the groups induce. The comparisons concern classes, residuals and the
+orders of automorphism groups, not the groups themselves, nor the
+equivalences between the two sides: coherence
+(Proposition~\ref{prop:coherence}) is not tested. The checks are evidence
+on examples, not proofs.
+
+% ---------------------------------------------------------------------------
+\subsection{The computed check of staging with multiplicities}%
+\label{app:check-multiplicities}
+% ---------------------------------------------------------------------------
+
+Theorem~\ref{thm:multiplicities} and its corollaries are proved by hand. As
+a check on the proofs, and on our reading of the definitions, we computed
+both sides of Corollaries~\ref{cor:two-stages}(1)
+and~\ref{cor:counting-stages}, and of the commutation
+$\Pol_B \circ \Pol_A \simeq \Pol_A \circ \Pol_B$, on small programmes with
+variables, by enumeration. The three scripts use Python~3 and its standard
+library only. They are in the same folder \texttt{checks} as those of
+Section~\ref{app:check}, with the output of the four runs of
+Table~\ref{tab:check-multiplicities}. Each run is the command
+\texttt{python3 -I -B} followed by the script and its arguments: the seed,
+the number of programmes and $N$, as in the table. The script is
+\texttt{multiplicity\_check.py} for the first two runs, the second with
+the further argument \texttt{bias}, and \texttt{multiplicity\_mutations.py}
+and \texttt{multiplicity\_forced.py} for the last two.
+
+\paragraph{What is computed.}
+The programmes have trivial groups and every weight and degree $1$, and
+their expressions are labelled. A literal has one of three symbols, among
+them $\sy c$, and an argument built from the variables $x$ and $y$, two
+constants and one unary symbol; its label is a literal with the same
+symbol and sign, and its value an instance of its label. A programme has
+one to three clauses, each of one to three expressions. The obligations
+are a fixed set $O$ of literals, used in every stage, as in
+Section~\ref{sec:polynomial}. Unification is syntactic, with the occurs
+check; two labels are complementary as in
+Definition~\ref{def:complementary}, and a label is required on $D$ when it
+lies in $\Req_D(O)$.
+
+For each vector $t$, with $t_j$ instances of the clause $j$, the scripts
+list the sets of links between the occurrences that make an interaction
+accepted on a set of symbols relative to $O$: admissible, connected,
+complete and solvable. Each such interaction is counted with the weight
+$1 / \prod_j t_j!$, so that, by the orbit-stabiliser theorem as in the
+proof of Lemma~\ref{lem:orbit-stabiliser}, each class $\Delta$ contributes
+$1 / |\Aut(\Delta)|$. This gives the weights $\mu$ of
+Definition~\ref{def:readings}, a formal sum over the degrees and the
+residuals up to variants. The second stage executes the formal sum of the
+first, read as a programme with trivial groups: one clause for each degree
+and residual, whose weight is its coefficient. By
+Lemma~\ref{lem:orbit-stabiliser} and the proof of
+Theorem~\ref{thm:weights}(2), which read the obligations only through
+acceptance and so hold for a fixed set $O$, this gives the formal sum of
+the two-stage execution. Every enumeration stops at the degree $N$, the
+number of instances, and degrees add up along the stages, so each
+comparison is exact up to the degree $N$.
+
+The comparisons are:
+\begin{enumerate}
+\item \emph{the series of the wire}: for the clause
+  $[\sy c^+(x), \sy c^-(x)]$, labelled by itself, with $O := \emptyset$
+  and $A := \{\sy c\}$, executed $n = 1, 2, 3$ times, the coefficients of
+  the part at $\emptyconf$ up to the degree $5$ against those of
+  $-\log(1 - nz)$. As in the proof of Theorem~\ref{thm:idempotence}(4), the
+  classes over $\emptyconf$ are the cycles of $k$ instances, with $k$
+  links, all free, and $k$ automorphisms; their equations only identify
+  variables, so they are solvable. So
+  Corollary~\ref{cor:counting-stages}(1) gives this series;
+\item \emph{fibres}: for each interaction $\Delta$ accepted on $A \cup B$,
+  with named instances, the pairs of a first stage on $A$, a set of links
+  whose components are accepted on $A$, and a second stage on $B$ over
+  their residuals, accepted on $B$, whose links together are those of
+  $\Delta$, number exactly $2^{k(\Delta)}$; and the links of every such
+  pair make an interaction accepted on $A \cup B$
+  (Corollary~\ref{cor:two-stages} and
+  Lemma~\ref{lem:expand-multiplicities});
+\item \emph{series}: the formal sum of the execution on $A$ and then on
+  $B$ against the formal sum of the execution on $A \cup B$ with each
+  interaction counted $N_m(\Delta)$ times, for $m := 1_A + 1_B$; and the
+  same for three stages, on $A$, on $B$ and on a random third set
+  (Corollary~\ref{cor:counting-stages}(1));
+\item \emph{commutation}: the formal sums of the execution on $A$ and then
+  on $B$ and of the execution on $B$ and then on $A$
+  (Theorem~\ref{thm:multiplicities});
+\item \emph{mutants}: two wrong predictions, which the check must tell from
+  the staged side: (M1) each link on a symbol $s$ with $m_s = 2$ counted
+  twice, forced or free; and (M2) every link counted once, that is, the
+  execution on $A \cup B$.
+\end{enumerate}
+Comparisons~1 to~3 are made by \texttt{multiplicity\_check.py}, and~4
+and~5 by the other two scripts.
+
+\paragraph{The programmes.}
+In the first run, $O$ has none to three literals, each with a random
+symbol, a random sign and the argument $x$ or a constant, and $A$ and $B$
+are random nonempty sets of the three symbols. The second and third runs
+favour free links on $A \cap B$: $O$ has none or one literal, with a
+constant as its argument, and $A$ and $B$ each contain $\sy c$ and none or
+one other symbol. In the last run, $A$ and $B$ are drawn in the same way and
+$O$ is one literal on $\sy c$, with the argument $x$ or a constant, so that
+forced links on $A \cap B$ are common and (M1) is put to the test. Every run
+takes $N = 3$, and computes the wire up to the degree $5$.
+
+\paragraph{The runs.}
+Table~\ref{tab:check-multiplicities} gives the four runs. Comparisons~1
+to~4 hold in every run that makes them, and each mutant fails for some
+programmes: (M2) fails exactly for the programmes whose execution on $A$
+and then on $B$ differs from the execution on $A \cup B$. Mutant (M1) is
+caught once in the third run, where forced links on $A \cap B$ are rare,
+and $22$ times in the last.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Run & Programmes & Results & s \\
+\midrule
+first & $30$ random, seed $1$ &
+  wire: the coefficients agree for $n = 1, 2, 3$; fibres: comparison~2
+  holds for all $197$ interactions accepted on $A \cup B$; series: $60$
+  comparisons, two and three stages, all hold; the two-stage execution
+  differs from the execution on $A \cup B$ for $4$ programmes & $1$ \\
+favoured & $120$, seed $2$ &
+  wire as above; fibres: $628$ interactions, all hold; series: $240$
+  comparisons, all hold; the two-stage execution differs from the
+  execution on $A \cup B$ for $21$ programmes & $101$ \\
+mutants & $120$, seed $5$, as in the second run &
+  commutation and series hold for all $120$; (M1) fails for $1$
+  programme, (M2) for $26$, the programmes whose two-stage execution
+  differs from the execution on $A \cup B$ & $3$ \\
+forced & $120$, seed $7$, $O$ on $\sy c$ &
+  commutation and series hold for all $120$; (M1) fails for $22$
+  programmes, (M2) for $11$, again those whose two-stage execution differs
+  from the execution on $A \cup B$ & $2$ \\
+\bottomrule
+\end{tabularx}
+\caption{The four runs of the computed check of staging with
+multiplicities, with Python~3.14.0 and $N = 3$. The last column gives the
+time in seconds.}
+\label{tab:check-multiplicities}
+\end{table}
+
+\paragraph{What is not compared.}
+The comparisons of series concern formal sums, that is, sums of
+$w / |\Aut|$ over classes, not the classes or their automorphism groups one
+by one. The comparison of fibres counts the splittings of interactions with
+named instances, not the morphisms of the groupoids, and the equivalences
+of Theorem~\ref{thm:multiplicities} and their coherence are not tested. The
+programmes are small: three symbols, at most three clauses of at most three
+expressions, and at most three instances in a class. Their groups are
+trivial and every weight is $1$, so the groups of the first stage enter
+the second only through its weights. The checks are evidence on examples,
+not proofs.

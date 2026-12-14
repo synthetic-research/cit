@@ -1,2 +1,315 @@
 % Part E writes this file.
 % A subsection of Appendix C (proofs), for this part's sections, if needed.
+% ---------------------------------------------------------------------------
+\subsection{Explicit forms}\label{app:explicit-forms}
+% ---------------------------------------------------------------------------
+
+We prove here the claims of Section~\ref{sec:explicit-forms} about
+Girard's explicit forms transplanted to our calculus, and compare his
+invisible stars with residual programmes. In this subsection every
+programme is plain, and we write the completion of every execution. Fix a
+fresh constant $\sy k$, which occurs in none of the programmes below and is
+used only as a term. The \emph{catch-alls} on a set of symbols $A$ are the
+plain programme
+\[
+  \mathrm{CA}_A := \bigl( [f^s(x), \sy k] \bigr)_{f \in A \setminus
+  \{\sy k\},\ s \in \{+, -\}}.
+\]
+Since $f^s(x)$ is complementary to every literal $f^{\bar s}(t)$, every
+literal whose symbol lies in $A$ and is not $\sy k$ has a partner in
+$\mathrm{CA}_A$. The
+\emph{projection} $\mathrm{pr}$ keeps, of the plain residuals $r(Z_A)$ of an
+execution, the clauses that do not contain $\sy k$, one for each class whose
+plain residual does not contain $\sy k$. The \emph{explicit form} on $A$ of
+a plain programme $X$ in which $\sy k$ does not occur is the plain programme
+\[
+  \mathrm{ef}_A(X) := \mathrm{pr}\, r\bigl((X + \mathrm{CA}_A)^{\sm}_A\bigr),
+\]
+indexed by the classes that it keeps.
+
+Let $X$ be a plain programme in which $\sy k$ does not occur, and $Z$ a
+plain programme of clauses $[e, \sy k]$, each with a literal $e$ in which
+$\sy k$ does not occur, such as $\mathrm{CA}_A$. A solvable interaction over
+$X + Z$ has an instance of a clause of $Z$ exactly when its plain residual
+contains $\sy k$. If it has one, the term $\sy k$ of that instance is
+unlinked, and its value is $\sy k$. If it has none, its equations do not
+contain $\sy k$, and neither do the values of their principal unifier
+$\theta$: otherwise, replacing $\sy k$ by a fresh variable in the values of
+$\theta$ would give another unifier, since the equations do not contain
+$\sy k$, and it would not factor through $\theta$, since a substitution
+leaves $\sy k$ in place. Its plain residual then does not contain $\sy k$,
+since the expressions of $X$ do not. In particular, $\sy k$ occurs in no
+execution of a plain programme in which it does not occur.
+
+\begin{proposition}[Explicit forms]\label{prop:explicit-forms}
+Let $P$, $Q$ and $X$ be plain programmes in which $\sy k$ does not occur,
+and $A$ and $B$ sets of symbols.
+\begin{enumerate}
+\item \emph{Complete part.} The explicit form of $X$ on $A$ is indexed by
+  the classes of $X^{\cp}_A$, with their plain residuals:
+  $\#(\mathrm{ef}_A(X)) = \#(r(X^{\cp}_A))$. On all symbols, an admissible
+  solvable interaction is complete exactly when its plain residual has no
+  literal, so the classes of $X^{\cp}_{\Sym}$ are the classes of
+  $X^{\sm}_{\Sym}$ whose plain residual has no literal.
+\item \emph{Staging by symbols.} With explicit forms at each stage,
+  \[
+    \Res\bigl(\mathrm{ef}_B(\mathrm{ef}_A(P))\bigr)
+    = \Res\bigl(\mathrm{ef}_{A \cup B}(P)\bigr),
+  \]
+  and the counts agree under the condition of Theorem~\ref{thm:closure}(3)
+  for staging by symbols.
+\item \emph{Staging by parts.} If no literal of $P$ has partners both in
+  $P$ and in $Q$, that is, under \cond{separated} on all symbols, then
+  \[
+    \Res\bigl(\mathrm{ef}_{\Sym}(Q + r(P^{\sm}_{\Sym}))\bigr)
+    = \Res\bigl(\mathrm{ef}_{\Sym}(Q + P)\bigr).
+  \]
+\item \emph{Stubs.} Let $\Lambda$ be a set of literals and $g \in B$, let
+  neither $\sy k$ nor $g$ occur in $X$ or in $\Lambda$, and let
+  $\mathrm{CA}_\Lambda := ([e, \sy k])_{e \in \Lambda}$. The classes of
+  $(X + \mathrm{CA}_\Lambda)^{\sm}_B$ that $\mathrm{pr}$ keeps and the
+  classes of $(X + \Stub(\Lambda))^{\sm}_B$ are the same, with the same
+  plain residuals: the classes of the interactions over $X$, connected,
+  admissible on $B$ and solvable, that link every occurrence of a literal
+  whose symbol lies in $B$ and that has a partner in $X$ or in $\Lambda$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper; item (2) rests on Theorem
+% thm:closure and item (3) on Lemmas lem:expansion and lem:plain-collapse,
+% which Lean proves (C2, F36)
+
+\begin{proof}
+We prove this by hand.
+
+(1) Every literal of $X + \mathrm{CA}_A$ whose symbol lies in $A$ has a
+partner there, so on $A$ structural maximality requires exactly the
+literals that completeness requires. By the remark above, the classes whose plain
+residual does not contain $\sy k$ are those with no instance of a
+catch-all: the classes of the interactions over $X$ that are connected,
+admissible on $A$ and solvable, and that link every occurrence of a literal
+whose symbol lies in $A$. An isomorphism of interactions over a plain
+programme keeps the index of each instance, so these are the classes of
+$X^{\cp}_A$, with the same plain residuals. On all symbols, completeness
+requires every literal, and a substitution keeps the sign and the symbol of
+a literal and never turns a term into one; so an admissible solvable
+interaction links every literal exactly when its plain residual has no
+literal. Every interaction accepted under completeness is accepted under
+structural maximality, since $\ob(X^{\cp})$ contains $\ob(X)$
+(Definition~\ref{def:completion}), and the last claim follows.
+
+(2) By~(1), $\mathrm{ef}_A(P)$ has, up to reindexing and variants, the
+clauses of $r(P^{\cp}_A)$, in which $\sy k$ does not occur, and two plain
+programmes related so have the same executions, up to variants of the plain
+residuals (Lemma~\ref{lem:A2} and the text after
+Definition~\ref{def:equivalence}). Applying~(1) to $X := r(P^{\cp}_A)$ on
+$B$, and to $X := P$ on $A \cup B$, the two sides have the counts of
+$r((r(P^{\cp}_A))^{\cp}_B)$ and of $r(P^{\cp}_{A \cup B})$, which
+Theorem~\ref{thm:closure}(1) compares on sets, and
+Theorem~\ref{thm:closure}(3) on counts under its condition.
+
+(3) The constant $\sy k$ does not occur in $r(P^{\sm}_{\Sym})$, so by~(1)
+the two sides have the counts of $r((Q + r(P^{\sm}_{\Sym}))^{\cp}_{\Sym})$
+and of $r((Q + P)^{\cp}_{\Sym})$. Let $\varepsilon$ be an interaction over
+$Q + r(P^{\sm}_{\Sym})$ accepted on $\Sym$ under completeness. By
+Lemma~\ref{lem:expansion}(1), with all symbols in both stages,
+$\Expand(\varepsilon)$ is an admissible solvable interaction over $Q + P$
+whose plain residual is a variant of that of $\varepsilon$, and so has no
+literal; it is connected, since $\varepsilon$ and the copies that it
+inserts are; by the second claim of~(1), it is accepted under completeness.
+Conversely, let $\delta$ be an interaction over $Q + P$ accepted on $\Sym$
+under completeness, hence under structural maximality. By
+Lemma~\ref{lem:plain-collapse}(2), which uses \cond{separated},
+$\Collapse(\delta)$ is an interaction over $Q + r(P^{\sm}_{\Sym})$ accepted
+on $\Sym$ under structural maximality, with a plain residual that is a
+variant of that of $\delta$, and so has no literal; by the second claim
+of~(1), it is accepted under completeness. So the two executions under
+completeness have the same plain residuals, up to variants.
+
+(4) The literals of $\mathrm{CA}_\Lambda$ are the elements of $\Lambda$, and
+$\sy k$ occurs only in its clauses. As in~(1), the classes that
+$\mathrm{pr}$ keeps are those of the interactions over $X$, connected,
+admissible on $B$ and solvable, that link every occurrence of a literal
+whose symbol lies in $B$ and that has a partner in
+$X + \mathrm{CA}_\Lambda$, that is, in $X$ or in $\Lambda$. On the other
+side, let $Y$ be the programme $X$ with the obligations
+$\labels(X) \cup \Lambda$, the expressions of $X$ together with $\Lambda$.
+Theorem~\ref{thm:stubs}, applied to $Y$ with $S := \Lambda$, $W := \zs$ and
+the same $B$, says that the plain programme $X + \Stub(\Lambda)$, which is
+$Y$ with its obligations cut down to its labels and the stubs of $\Lambda$
+added, has on $B$ the same accepted interactions, isomorphisms and residuals
+as $Y$: the interactions over $X$, accepted on $B$ relative to $\ob(Y)$. A
+term is complementary to nothing, so completeness relative to $\ob(Y)$ is
+the condition above. So these are the classes of
+$(X + \Stub(\Lambda))^{\sm}_B$, with their plain residuals.
+\end{proof}
+
+So stubs are catch-alls restricted to the literals of $\Lambda$, with the
+projection replaced by structural maximality, which keeps every stub out of
+every class. On counts, staging by parts can still differ:
+Example~\ref{ex:symmetry} satisfies \cond{separated}, and none of its plain
+residuals has a literal, so by~(1) the two sides of~(3) have the classes and
+plain residuals of its staged and direct executions, which differ on counts.
+
+\paragraph{The triples.}
+On the triples $\mathcal{A}$ and $\mathcal{B}$ of Table~\ref{tab:audit},
+explicit forms with the first stage under structural maximality keep the
+complete parts of the executions (Proposition~\ref{prop:explicit-forms}(1)).
+In the triple $\mathcal{B}$, the right staging gives $[\sy e^-] + G$ and
+the direct execution $G$ (Example~\ref{ex:eligibility}(2)), and the left staging gives
+$G$ too, since $r(([\sy e^-] + K)_{\Sym}) = \zs$: $K$ lies in no class
+(Lemma~\ref{lem:stuck}), and $\sy e^-$ is required and has its only partner
+in $K$. Every plain residual there has a literal, so the three complete
+parts are empty: explicit forms agree there but lose $G$. In the triple
+$\mathcal{A}$, whose right staging fails \cond{separated}, the right
+staging, $[\sy c^-] + \emptyconf + G$, has one class whose plain residual
+has no literal, and the left staging and the direct execution,
+$\emptyconf + \emptyconf + G$, have two (Example~\ref{ex:tripleA}):
+explicit forms agree there on sets but not on counts.
+% status: by hand, proof in the paper
+
+\paragraph{Invisible stars.}
+Invisible stars and residual programmes repair different defects
+(Table~\ref{tab:invisible}). By Girard's account, his three ways of
+eliminating two pairs of colours, at once or either pair first, agree on
+normal forms but not on strong normalisation \cite[pp.~6--7]{Girard2024Wo}.
+The star $\lb x, x, x\rb$, coloured blue, yellow and green, normalises to % sources' notation
+$\emptyset$ if green and magenta go first, but diverges if blue and yellow % sources' notation
+go first \cite[p.~7]{Girard2024Wo} or if all colours go at once
+\cite[p.~9]{Girard2017TS1}, since its copies chain through blue and yellow.
+With invisible stars, green first leaves $\cdot\lb x, x\rb$ % sources' notation
+\cite[p.~7]{Girard2024Wo}, whose copies chain in turn, so all three ways
+diverge. Our execution needs no finiteness: read as the clause
+$[\sy p^+(x), \sy p^-(x), \sy q^+(x)]$, with blue, yellow and green as
+$\sy p^+$, $\sy p^-$ and $\sy q^+$, the clause has as classes, in every
+order, its cycles of $k \ge 1$ instances under structural maximality, and
+none under completeness, which requires $\sy q^+(x)$.
+% Quoted: the three ways and their agreement on normal forms only (Wo
+% pp. 6-7, TS I p. 9); the star under green first and blue first (Wo p. 7)
+% and at once (TS I p. 9); the invisible star left by green first (Wo
+% p. 7). The colours of the star are read from the page image of Wo p. 7.
+% By hand: that the copies chain, that all three ways diverge with
+% invisible stars, the classes (as in the first stage of the proof after
+% Example ex:symmetry, the equations x_v = x_{v+1} of a cycle being
+% solvable), and that completeness has no class in every order (+q(X) has
+% no partner, and completeness requires it).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X%
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+& Invisible stars & Residual programmes \\
+\midrule
+Kept & for each correct diagram whose residual has eliminated rays, the rest
+  of that residual, as an invisible star if at least two rays remain & for
+  each class, its residual with values and labels, and its group; the
+  obligations keep the expressions of clauses that drop out \\
+\addlinespace
+Role & partners: invisible stars enter diagrams and make their residuals
+  invisible & obligations: labels and obligations decide links and
+  completeness, values decide equations \\
+\addlinespace
+Selection & the residuals of all correct diagrams, then those maximal for
+  inclusion & the accepted interactions \\
+\addlinespace
+Domain & finite sets; pairwise disjoint rays, relaxed for invisible stars;
+  one set of variables per star; trees, finitely many correct and none
+  closed & programmes indexed by any set; loops, parallel links and cycles;
+  no finiteness \\
+\addlinespace
+Law & the three ways agree (Church--Rosser), with the compositionality of
+  cut to follow \cite[p.~13]{Girard2017TS1} & contextual staging, against
+  contexts free of the symbols executed first, and the algebra of
+  execution \\
+\addlinespace
+Counts & none: constellations and normal forms are sets & counts and
+  weights, with the groups kept; with them forgotten, sets of residuals,
+  and counts under rigidity \\
+\bottomrule
+\end{tabularx}
+\caption{Invisible stars \cite[pp.~5--7]{Girard2024Wo} and the residual
+programme $X_A$ of Section~\ref{sec:remember}. In the left column, in
+Girard's words, a star is our clause, a ray our expression, and a
+constellation our plain programme.}
+\label{tab:invisible}
+\end{table}
+% Girard's column is quoted or paraphrased from Wo pp. 5-7 and TS I
+% pp. 7-8 and 13; ours is from the definitions of plain programmes,
+% interactions, programmes and execution, and from Theorems thm:staging,
+% thm:forgetting and thm:algebra. "Indexed by any set" follows Definition
+% def:presentation. The obligations of a residual programme are those of
+% the programme executed, so they keep the expressions of clauses that take
+% part in no class.
+
+\paragraph{Girard's restrictions.}
+Of our plain programmes that witness that staging changes an execution, or
+the verdict of a test, under structural maximality, three meet his
+restrictions \cite[pp.~5--6]{Girard2024Wo}: the instantiation example
+(Example~\ref{ex:eligibility}(3)), the witness of instantiation for staging
+by symbols (Appendix~\ref{app:failing}), which is
+$P_{\mathrm{I}} + [\sy c^-(\sy 1)]$ of Proposition~\ref{prop:variables},
+and the witness $[\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ against $\zs$ for
+$\perp^{\mathrm{roots}}$ (Table~\ref{tab:audit}). In each, no two
+expressions have a common instance once renamed apart, the expressions of
+each clause have the same variables, and the admissible solvable
+interactions are trees, finitely many up to isomorphism, each with an
+unlinked occurrence. Each of the other witnesses has, in his terms, two
+rays that are not disjoint, a closed correct diagram, or infinitely many
+correct diagrams \cite[pp.~5--6]{Girard2024Wo}: for instance, the two
+clauses $[\sy c^-]$ of $\mathcal{A}$, the two literals $\sy c^+$ of $K$,
+the literals $\sy e^+(x)$ and $\sy e^+(\sy b)$ in the row of
+Table~\ref{tab:irredundance} where only \cond{keeps partners} fails, the
+interaction $[\sy e^-(\sy a)] \lk{\sy e} [\sy c^-(x), \sy e^+(x)]
+\lk{\sy c} [\sy c^+(\sy a)]$, with no unlinked occurrence, in the row where
+only \cond{finds partners} fails, and the chains of copies of
+$[\sy b^+, \sy b^-, \sy e^+]$ in Example~\ref{ex:symmetry}, solvable at
+every length.
+
+Under structural maximality, drop-out survives the restrictions: executing
+$\{\sy c, \sy d\}$ first, and feeding back the plain residuals, in
+\[
+  [\sy c^+(x), \sy d^+(x), \sy e^+(x)] + [\sy c^-(\sy a)] + [\sy d^-(\sy b)]
+  + [\sy e^-(y), \sy n(y)],
+\]
+where $\sy n(y)$ is a term, leaves $[\sy e^-(y), \sy n(y)]$, while executing
+everything gives no class. In the first stage, $\sy c^+(x)$ and
+$\sy d^+(x)$ are required, and linking both needs $x \mapsto \sy a$ and
+$x \mapsto \sy b$, while $[\sy c^-(\sy a)]$ and $[\sy d^-(\sy b)]$ have
+their only partners in the first clause; at once, $\sy e^-(y)$ is required
+too, and its only partner is in the first clause. This programme meets the
+restrictions as well. In it and in the two instantiation witnesses, staging
+changes only plain residuals with a literal, which his normal forms discard
+\cite[p.~8]{Girard2017TS1}, and his three ways, read with sets of symbols
+in place of his two pairs of colours, agree, with or without invisible
+stars: with the sets $\{\sy c, \sy d\}$ and $\{\sy e\}$, $\{\sy c\}$ and
+$\{\sy e\}$, and $\{\sy b, \sy c\}$ and $\{\sy a\}$, they give $\emptyset$, % sources' notation
+$\{[\sy d]\}$ and $\emptyset$. Every invisible star that they would leave % sources' notation
+has at most one expression, so he discards it \cite[p.~7]{Girard2024Wo},
+except in the drop-out programme with $\sy e$ first, where the first clause
+alone leaves the invisible star of $[\sy c^+(x), \sy d^+(x)]$; it lies
+inside the visible star $[\sy c^+(x), \sy d^+(x), \sy n(x)]$, so it is not
+retained. Execution keeps such a literal instead, as a label: executing
+$\sy c$ in Example~\ref{ex:eligibility}(3) keeps $\sy e^+(x)$ as the label
+of the value $\sy e^+(\sy a)$ (Example~\ref{ex:labels-at-work}(1)). In the
+witness for $\perp^{\mathrm{roots}}$, staging changes no plain residual,
+only the roots. Competition cannot occur in staging by symbols, since each
+literal has one symbol (Appendix~\ref{sec:symbols}); staging by symbols is
+how Girard means to obtain the compositionality of cut
+\cite[pp.~12--13]{Girard2017TS1}, and our execution, too, proceeds by sets
+of symbols. As his normal forms are sets, and strong normalisation excludes
+our solvable cycles, since a solvable cycle unrolls into chains of every
+length, each solved by copies of the unifier of the cycle, while trees are
+rigid (Lemma~\ref{lem:rigidity}), witness symmetry cannot arise for him. We
+compare definitions and prove none of his claims.
+% Quoted: the restrictions (Wo pp. 5-6: stars of pairwise disjoint rays
+% with the same variables, constellations of pairwise disjoint rays,
+% diagrams that are trees, finitely many correct diagrams, non-empty
+% residuals), invisible stars and the retention of maximal stars (Wo p. 7),
+% the normal form as the uncoloured residual stars (TS I p. 8), the
+% compositionality of cut from the three options (TS I pp. 12-13). By hand,
+% in the text: the census of the witnesses, with disjointness read over the
+% whole programme; the drop-out example; the normal forms of the three ways
+% on the three programmes, with and without invisible stars, with sets of
+% symbols in place of pairs of colours; and that strong normalisation
+% excludes solvable cycles.
