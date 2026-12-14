@@ -133,6 +133,37 @@ theorem centreLeafEquiv_linked (p : CentrePosition P Q A δ c) :
   Classical.choose_spec (centrePosition_has_leaf P Q A k c h hc hcross hpos p)
 
 
+
+/-- Every stored link is one of the pairs specified by the
+centre-leaf equivalence. Both orientations are allowed. -/
+theorem centreLeafEquiv_links (e : Link) (he : e ∈ δ.links) :
+    ∃ p : CentrePosition P Q A δ c,
+      e = (⟨c, p.1⟩, ⟨(centreLeafEquiv P Q A k c h hc hstar hcross hpos p).1, k⟩) ∨
+      e = (⟨(centreLeafEquiv P Q A k c h hc hstar hcross hpos p).1, k⟩, ⟨c, p.1⟩) := by
+  have aux (o o' : Occurrence) (ho : IsCentre δ o.inst)
+      (ho' : ¬ IsCentre δ o'.inst) (hl : δ.Linked o o') :
+      ∃ p : CentrePosition P Q A δ c, o = ⟨c, p.1⟩ ∧
+        o' = ⟨(centreLeafEquiv P Q A k c h hc hstar hcross hpos p).1, k⟩ := by
+    have hlt := h.admissible.inst_lt_of_mem_endpoints hl.symm.right_mem_endpoints
+    have hcentre : o.inst = c := by
+      rcases hstar o.inst hlt with he | he
+      · exact he
+      · exact False.elim (he.1 ho)
+    obtain ⟨a, b, ha, hb, hs, _⟩ :=
+      (linksMatch_of_admissible h.admissible).literals_of_linked hl
+    have hocc : o = ⟨c, o.pos⟩ := by
+      cases o
+      exact congrArg (fun n => Occurrence.mk n _) hcentre
+    let p : CentrePosition P Q A δ c := ⟨o.pos, a, hocc ▸ ha, hs⟩
+    have hl' : δ.Linked ⟨c, p.1⟩ o' := hocc ▸ hl
+    have hm := centreLeafEquiv_linked P Q A k c h hc hstar hcross hpos p
+    exact ⟨p, hocc, (linksMatch_of_admissible h.admissible).linked_unique hl' hm⟩
+  rcases hcross e he with ⟨h₁,h₂⟩ | ⟨h₂,h₁⟩
+  · obtain ⟨p, hp, hq⟩ := aux e.1 e.2 h₁ h₂ (Or.inl he)
+    exact ⟨p, Or.inl (Prod.ext hp hq)⟩
+  · obtain ⟨p, hp, hq⟩ := aux e.2 e.1 h₂ h₁ (Or.inr he)
+    exact ⟨p, Or.inr (Prod.ext hq hp)⟩
+
 include h hc hstar hpos in
 /-- Every automorphism of an accepted leaf-cut star is trivial:
 it fixes the sole centre and then each leaf by its attached
