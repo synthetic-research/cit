@@ -200,9 +200,9 @@ emptiness with a linear goal or a linear fact
 \cite[Thm~7.2]{DevienneLebegueParrainRoutierWurtz1996}; the undecidable
 case for clauses linear on both sides
 \cite[Thm~7.4]{DevienneLebegueParrainRoutierWurtz1996} is proved with a
-clause that is not balanced. None of these works counts variables, treats
-balanced rules, uses weights, asks for closed cycles of instances without
-a goal and a fact, or gives complexity bounds.
+clause that is not balanced. As we read them, none of these works counts
+variables, treats balanced rules, uses weights, asks for closed cycles of
+instances without a goal and a fact, or gives complexity bounds.
 
 \paragraph{Balanced rewriting and space.} In a resolution algebra, Aubert,
 Bagnol, Pistone and Seiller characterise logarithmic space by the
@@ -322,7 +322,11 @@ denominators is in logspace
 \cite[Cor.~6.3 and \S2]{HesseAllenderBarrington2002}. From two
 variables on, the matrix has exponential or doubly exponential dimension,
 and the signs of its determinants are computed in space polylogarithmic in
-the dimension, with Berkowitz's algorithm \cite{Berkowitz1984}.
+the dimension with Berkowitz's method \cite{Berkowitz1984}, which, as
+Mahajan and Vinay report \cite[\P1-4]{MahajanVinay1997}, uses no division
+and lies in $\cc{NC}^2$; Cook reports that its algebraic circuits give
+Boolean $\cc{NC}^2$ circuits for the determinants of integer matrices
+\cite[p.~13]{Cook1985}.
 
 \paragraph{Decidability.} The limits of Section~\ref{sec:fragments} reduce
 from Post's correspondence problem \cite{Post1946}, for tuples of nonempty

@@ -91,8 +91,8 @@ Declaration and file & Statement, and scope\\
 \leandecl{sharp\_\allowbreak principal}\newline
   \leanfile{TranscendentalSyntax/\allowbreak Terms/\allowbreak
   ResourcePathClosure:197}
-  & For all $k$ and $l$, two linear terms with no common variable, with
-  $k$ and $l$ variables, have a principal unifier that leaves
+  & For all $k$ and $l$, there are two linear terms with no common
+  variable, with $k$ and $l$ variables, whose principal unifier leaves
   $\max(k, l, k + l - 2)$ variables, or none if $k$ or $l$ is~$0$; so the
   bound is attained by two flows that repeat one term. \emph{Scope:}
   attainment only, with one symbol; the upper bound is proved in the
@@ -110,8 +110,10 @@ Declaration and file & Statement, and scope\\
   & The scanner of parameter $D$ has $4D + 3$ balanced flows of rank at
   most~$3$, each side of at most $3D^2 + 20D + 20$ nodes, and its
   execution has a class whose residual is a flow with two linear
-  arguments of $2^D$ variables each. \emph{Scope:} the size of the
-  source in bits is not stated.\\
+  arguments of $2^D$ variables each. \emph{Scope:} the bound of
+  $3D^2 + 20D + 20$ nodes per side is weaker than the bound
+  $3D^2 + 7D + 9$ per argument of Theorem~\ref{thm:scanner}; the size of
+  the source in bits is not stated.\\
 \leandecl{public\_\allowbreak relation}\newline
   \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
   ResourceScannerSplit:166}
