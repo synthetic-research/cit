@@ -222,6 +222,37 @@ theorem survivor_cover (i : I) (hi : δ.instances[c]? = some (.inl i))
         ⟨.inl i, hi, List.getElem?_eq_getElem hp⟩⟩, hs⟩
 
 
+
+/-- A two-ended leaf has exactly its nonselected end in the
+unlinked list. This uses native closure and admissibility, rather
+than an assertion about the residual after substitution. -/
+theorem leaf_unlinked_iff (n : LeafInstance δ c)
+    (h : δ.Accepted (Sum.elim P Q) A .closed)
+    (a b : Literal Symbol)
+    (ha : δ.literal (Sum.elim P Q) ⟨n.1.val, k⟩ = some a)
+    (hb : δ.literal (Sum.elim P Q) ⟨n.1.val, r⟩ = some b)
+    (hsa : A a.symbol) (hsb : ¬ A b.symbol)
+    (hends : ∀ p, (∃ x : Item Symbol,
+      δ.item (Sum.elim P Q) ⟨n.1.val, p⟩ = some x) → p = k ∨ p = r)
+    (p : ℕ) :
+    (⟨n.1.val, p⟩ : Occurrence) ∈ δ.unlinked (Sum.elim P Q) ↔ p = r := by
+  constructor
+  · intro hp
+    obtain ⟨ho, hn⟩ := Interaction.mem_unlinked.1 hp
+    rcases hends p (Interaction.mem_occurrences_iff.1 ho) with he | he
+    · subst p
+      exact False.elim (hn (h.complete _ _ ha hsa))
+    · exact he
+  · intro he
+    subst p
+    refine Interaction.mem_unlinked.2
+      ⟨Interaction.mem_occurrences_of_item_eq_some (Interaction.literal_eq_some.1 hb), ?_⟩
+    intro hp
+    obtain ⟨b', hb', hs, _⟩ := h.admissible.hasPartner_of_mem_endpoints hp
+    have he : b' = b := Option.some.inj (hb'.symm.trans hb)
+    exact hsb (he ▸ hs)
+
+
 end Survivors
 
 end SeriesAtOne
