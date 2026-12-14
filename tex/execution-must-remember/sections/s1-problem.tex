@@ -8,6 +8,12 @@ the result is executed again with the rest. No context should be able to
 tell the two apart. This paper asks what the first stage must keep for
 that.
 
+The paper is the first of three under the common title \emph{A Theory of
+Compositional Interaction}, and treats structure: staging, symmetry, and
+what execution must remember. Paper~II \compII{} treats quantity, the
+weighted algebra of execution, and Paper~III \compIII{} meaning, the types
+and proofs that are read through execution.
+
 A programme here is a sum of configurations, such as
 $[\sy c^+, \sy d] + [\sy c^-]$ (Section~\ref{sec:calculus} gives the
 definitions). A configuration is a list of expressions: literals, such as
@@ -460,20 +466,15 @@ Gambino and Kock \cite{GambinoKock2013} and, over groupoids, of Kock
 \cite{Kock2012}, and the weights are those of groupoid cardinality
 \cite{BaezDolan2001}. On sets of plain residuals under completeness,
 staging by parts with private symbols (Theorem~\ref{thm:closure}(2)) is a
-case of the partial pre-execution corollary of Maestracci's thesis, read on
-sets, where privacy implies its premise, and staging by symbols
-(Theorem~\ref{thm:closure}(1)) extends the Church--Rosser theorem of the
-same thesis from disjoint sets of symbols to any two
-\cite[p.~143]{Maestracci2025}. The rest is new as a statement, in the
+case of the partial pre-execution corollary of Maestracci's thesis
+\cite[p.~143]{Maestracci2025}, read on sets, where its proof holds: privacy
+implies its premise. Staging by symbols (Theorem~\ref{thm:closure}(1))
+extends the Church--Rosser theorem of the same thesis
+\cite[p.~143]{Maestracci2025}, read on sets, from disjoint sets of symbols
+to any two. The rest is new as a statement, in the
 sources we read; the results on counts correct the claim of that thesis
 that its reduction and expansion are mutually inverse
 \cite[p.~143]{Maestracci2025}, which fails on counts
 (Section~\ref{sec:sources}). Each result says how it is proved: in Lean, by
 hand, or partly each; Appendix~\ref{app:mechanisation} lists the Lean
 declarations and the computed checks.
-
-This paper is the first of three under the common title \emph{A Theory of
-Compositional Interaction}. It treats structure: staging, symmetry, and
-what execution must remember. Paper~II \compII{} treats quantity, the
-weighted algebra of execution, and Paper~III \compIII{} meaning, the types
-and proofs that are read through execution.
