@@ -106,11 +106,11 @@ pass the same tests: what the focus forgets, such a type forgets too.
 \subsection{How much a type specifies}\label{question:kinds}
 % ---------------------------------------------------------------------------
 
-A type on an interface $R$ is a predicate on its points and a predicate on
-its tests such that every point satisfying the first passes every test
-satisfying the second. How much more should it ask? Three answers give
-three kinds (Definition~\ref{def:types}). A \emph{\compat} type asks
-nothing more; Hyland and Schalk call it slack
+A type should specify at least an interface $R$, a predicate on its
+points and a predicate on its tests, such that every point satisfying the
+first passes every test satisfying the second. How much more should it
+ask? Three answers give three kinds (Definition~\ref{def:types}). A
+\emph{\compat} type asks nothing more; Hyland and Schalk call it slack
 \cite[Def.~8]{HylandSchalk2003}. An \emph{\intv} type asks that both
 predicates be closed. It is then determined by two closed predicates $U
 \le U'$ on the points: the points it guarantees, $U$, and the points it
