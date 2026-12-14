@@ -372,7 +372,7 @@ theorem spectrum_diagonal_eq_range {X : Type*} [Fintype X] [DecidableEq X]
   classical
   ext z
   rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_diagonal]
-  simp [Polynomial.IsRoot, Polynomial.eval_prod, sub_eq_zero, eq_comm]
+  simp [Polynomial.IsRoot, Polynomial.eval_prod, Finset.prod_eq_zero_iff, sub_eq_zero, eq_comm]
 
 /-- Jordan–Chevalley reduction followed by extraction of a basis
 from the semisimple eigenspaces. The same finite indexed family
@@ -391,7 +391,7 @@ theorem exists_powerTrace_spectrum_family {V : Type*} [AddCommGroup V] [Module �
     rw [he, add_sub_cancel_right]
     exact hN
   obtain ⟨s, b, lam, hlam⟩ := exists_semisimple_eigenbasis S hS
-  letI : Fintype s := b.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 ℂ V)
+  let : Fintype s := b.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 ℂ V)
   let e := Fintype.equivFin s
   let b' := b.reindex e
   let lam' : Fin (Fintype.card s) → ℂ := fun j => lam (e.symm j)
@@ -410,11 +410,12 @@ theorem exists_powerTrace_spectrum_family {V : Type*} [AddCommGroup V] [Module �
       by_contra hn
       exact (pow_ne_zero k hn) hk
     rw [htrace, LinearMap.trace_eq_matrix_trace ℂ b', ← LinearMap.toMatrix_pow, hdiag]
-    apply upperTriangular_trace_pow
-    intro i j hij
-    exact Matrix.diagonal_apply_ne _ (ne_of_gt hij)
+    have htri : (Matrix.diagonal lam').IsUpperTriangular := by
+      intro i j hij
+      exact Matrix.diagonal_apply_ne _ (ne_of_gt hij)
+    simpa using upperTriangular_trace_pow (Matrix.diagonal lam') htri n
   · rw [spectrum_eq_of_commute_nilpotent_sub f S hc hnil]
-    have hsp := (LinearMap.toMatrixAlgEquiv b').spectrum_eq S
+    have hsp := AlgEquiv.spectrum_eq (LinearMap.toMatrixAlgEquiv b') S
     change spectrum ℂ (LinearMap.toMatrix b' b' S) = spectrum ℂ S at hsp
     rw [← hsp, hdiag, spectrum_diagonal_eq_range]
 
