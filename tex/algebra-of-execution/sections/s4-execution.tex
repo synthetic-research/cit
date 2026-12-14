@@ -372,8 +372,9 @@ commutes: the series of the execution is the execution of the series.
 
 The theorem needs no condition relating the labels to $O$: requirement is
 read on labels, and contraction keeps them. Its proof, in
-Appendix~\ref{execution:app-proofs}, combines the two counts of the opening example.
-First, $e^{\mu(X)}$ is a sum over the families $m = (m_j)_j$ of numbers of
+Appendix~\ref{execution:app-proofs}, combines the two counts of the
+opening example. First, $e^{\mu(X)}$ is a sum over the families $m =
+(m_j)_j$ of numbers of
 copies, and the numbered copies carry the factor $1 / \lvert H_m \rvert$,
 where $H_m := \prod_j G_j \wr \mathfrak{S}_{m_j}$ is the group that
 renumbers the copies of each clause and turns each copy by its group
@@ -394,9 +395,9 @@ automorphism group has the order
 $\prod_\kappa m_\kappa! \, \lvert\Aut\kappa\rvert^{m_\kappa}$
 (Lemma~\ref{lem:components}). This is the exponential formula: the sum
 over all classes is the exponential of the sum over the connected ones,
-and the logarithm gives the theorem. Its first consequence is that an
-execution depends on a programme only through its series and its
-obligations.
+and the logarithm gives the theorem. Its first consequence is that the
+series of an execution depends on a programme only through its series and
+its obligations.
 
 \begin{corollary}[Presentation invariance]\label{cor:presentation}
 Let $X$ and $Y$ be programmes finite in each degree with
@@ -729,8 +730,10 @@ combinatorial species \cite{Joyal1981,BergeronLabelleLeroux1998},
 \cite[Ch.~5]{StanleyEC2}. A programme with groups is read in the same way:
 its clauses and their symmetries form a groupoid over $\Rcat$, as a stuff
 type is a groupoid over finite sets \cite{BaezDolan2001}, and $\mu$ is its
-cardinality. Corollary~\ref{cor:presentation} then says that execution
-commutes with taking cardinality. In this reading the groupoid weights are
+cardinality. Theorem~\ref{thm:correspondence} then says that execution
+commutes with taking cardinality, and Corollary~\ref{cor:presentation}
+that the cardinality of an execution depends only on the cardinality and
+the obligations of the programme. In this reading the groupoid weights are
 not a choice: they are what counting up to isomorphism means.
 
 So the formula computes, coefficient by coefficient, the classes of
