@@ -373,7 +373,11 @@ theorem spectrum_diagonal_eq_range {X : Type*} [Fintype X] [DecidableEq X]
   classical
   ext z
   rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_diagonal]
-  simp [Polynomial.IsRoot, Polynomial.eval_prod, Finset.prod_eq_zero_iff, sub_eq_zero, eq_comm]
+  change Polynomial.eval z (∏ i : X, (Polynomial.X - Polynomial.C (lam i))) = 0 ↔
+    z ∈ Set.range lam
+  simp only [Polynomial.eval_prod, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C,
+    Finset.prod_eq_zero_iff, Finset.mem_univ, true_and, sub_eq_zero, Set.mem_range]
+  exact ⟨fun ⟨j, hj⟩ => ⟨j, hj.symm⟩, fun ⟨j, hj⟩ => ⟨j, hj.symm⟩⟩
 
 /-- Jordan–Chevalley reduction followed by extraction of a basis
 from the semisimple eigenspaces. The same finite indexed family
@@ -457,7 +461,8 @@ theorem spectralRadius_lt_one_iff_of_range {R X : Type*} [Ring R] [Algebra ℂ R
   · intro h j
     have hb : (‖lam j‖₊ : ℝ≥0∞) ≤
         ⨆ z ∈ Set.range lam, (‖z‖₊ : ℝ≥0∞) :=
-      le_iSup₂ (lam j) (Set.mem_range_self j)
+      le_iSup₂ (f := fun (z : ℂ) (_ : z ∈ Set.range lam) => (‖z‖₊ : ℝ≥0∞))
+        (lam j) (Set.mem_range_self j)
     have hh := lt_of_le_of_lt hb h
     exact_mod_cast hh
   · intro h
