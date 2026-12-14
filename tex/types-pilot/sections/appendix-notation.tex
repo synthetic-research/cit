@@ -1,68 +1,79 @@
 % ===========================================================================
-\section{Notation trial}\label{app:notation}
+\section{Notation}\label{app:notation}
 % ===========================================================================
 
-The main text writes the value of a substitution $\theta$ on a term $t$ as
-$\theta(t)$. This appendix gives one passage twice, the worked example of
-orthogonality on one symbol (Example~\ref{ex:one-symbol}) with every
-substitution written out: first with $\theta(t)$, then with $t[\theta]$.
-Only the notation for substitution changes.
+Table~\ref{tab:notation} lists the symbols of Sections~\ref{sec:observation}
+to~\ref{sec:proofs}. Each symbol has one meaning: the circle $\circ$ is
+composition only, $\perp$ is orthogonality only, and square brackets are
+configurations only. So duality is marked by $*$, a substitution follows
+its term, as in $t[\theta]$, intervals take angle brackets, and the
+predicates $\true$ and $\false$ are words, as $\top$ and $\bot$ would
+recall $\perp$. The letter tells a point from a test: $u$, $v$ name
+points, $x$, $y$, $z$ tests, $U$, $V$, $W$ predicates on points and $X$,
+$Y$, $Z$ predicates on tests; $p$ and $t$ name partitions and terms, and in
+terms $y$ is a variable. The sign of $\tp$ and $\tm$ says which side is
+generated, the points for $\tp$ and the tests for $\tm$; the mark
+$\mathrm{c}$ sets apart the \compat\ tensor and par, which on types differ
+from $\tp$ and $\tm$.
 
-\subsection{With \texorpdfstring{$\theta(t)$}{theta(t)}}
-
-Let $R := \{\sy a\}$ with the sign $+$, and let $c_0 := \nil$ and $c_1 :=
-(\nil, \nil)$, two closed terms, which do not unify. Take the point $u :=
-[\sy a^+(y)]$ and its instance $u_0 := \theta(u) = [\sy a^+(c_0)]$, where
-$\theta(y) := c_0$; and the tests $x := [\sy a^-(y')]$ and $x_1 := [\sy
-a^-(c_1)]$, whose variable is named apart from that of $u$. An accepted
-interaction of a point with a test has one instance of each and one link,
-whose equation must have a unifier $\vartheta$; its residual is the
-configuration of the unlinked items with $\vartheta$ applied, here
-$\vartheta(\emptyconf) = \emptyconf$.
-\begin{leftdisplay}
-&x_1 \circ u = \emptyconf &&y \eqd c_1 \text{ has the unifier }
-  \theta_1, \text{ with } \theta_1(y) = c_1,\\
-&x_1 \circ u_0 = 0 &&c_0 \eqd c_1 \text{ has no unifier},\\
-&x \circ u = \emptyconf &&y \eqd y' \text{ has the unifier } \theta_2,
-  \text{ with } \theta_2(y') = y,\\
-&x \circ u_0 = \emptyconf &&c_0 \eqd y' \text{ has the unifier }
-  \theta_0, \text{ with } \theta_0(y') = c_0.
-\end{leftdisplay}
-At every focus that contains $\emptyconf$ and not $0$, the point $u$
-passes both tests, and its instance $\theta(u)$ fails $x_1$: the unifier
-$\theta_1$ makes the argument of $u$ equal to $c_1$, giving $\theta_1(u)
-= [\sy a^+(c_1)]$, and no unifier does so for $\theta(u)$.
-
-\subsection{With \texorpdfstring{$t[\theta]$}{t[theta]}}
-
-Let $R := \{\sy a\}$ with the sign $+$, and let $c_0 := \nil$ and $c_1 :=
-(\nil, \nil)$, two closed terms, which do not unify. Take the point $u :=
-[\sy a^+(y)]$ and its instance $u_0 := u[\theta] = [\sy a^+(c_0)]$, where
-$y[\theta] := c_0$; and the tests $x := [\sy a^-(y')]$ and $x_1 := [\sy
-a^-(c_1)]$, whose variable is named apart from that of $u$. An accepted
-interaction of a point with a test has one instance of each and one link,
-whose equation must have a unifier $\vartheta$; its residual is the
-configuration of the unlinked items with $\vartheta$ applied, here
-$\emptyconf[\vartheta] = \emptyconf$.
-\begin{leftdisplay}
-&x_1 \circ u = \emptyconf &&y \eqd c_1 \text{ has the unifier }
-  \theta_1, \text{ with } y[\theta_1] = c_1,\\
-&x_1 \circ u_0 = 0 &&c_0 \eqd c_1 \text{ has no unifier},\\
-&x \circ u = \emptyconf &&y \eqd y' \text{ has the unifier } \theta_2,
-  \text{ with } y'[\theta_2] = y,\\
-&x \circ u_0 = \emptyconf &&c_0 \eqd y' \text{ has the unifier }
-  \theta_0, \text{ with } y'[\theta_0] = c_0.
-\end{leftdisplay}
-At every focus that contains $\emptyconf$ and not $0$, the point $u$
-passes both tests, and its instance $u[\theta]$ fails $x_1$: the unifier
-$\theta_1$ makes the argument of $u$ equal to $c_1$, giving $u[\theta_1]
-= [\sy a^+(c_1)]$, and no unifier does so for $u[\theta]$.
-
-\subsection{Comparison}
-
-With $t[\theta]$, a substitution applied to a configuration puts two pairs
-of square brackets with different meanings side by side, as in $[\sy
-a^+(y)][\theta]$ and $\emptyconf[\vartheta]$; with $\theta(t)$, square
-brackets always mean configurations. The prefix form also matches the
-other operations of the paper, which are written as functions, such as
-$\mu(P)$ and $\aug(\sigma)$. The main text therefore uses $\theta(t)$.
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+symbol & meaning\\
+\midrule
+$R, S, Q$; $I$; $R^*$ & interfaces; the empty one; the dual interface\\
+$\sigma, \tau$; $s$ & series; scalars, the series on $I$\\
+$\zs$; $\emptyconf$ & the empty series, $\mathrm{id}_I$; the empty
+  configuration\\
+$t[\theta]$ & the substitution $\theta$ applied to $t$\\
+$\aug(s)$; $s(\emptyconf)$ & augmentation, the total weight; the
+  coefficient of $\emptyconf$\\
+$\meas{R}{\sigma}{\tau}$ & measurement, $\aug\bigl((\sigma +
+  \tau)_R\bigr)$\\
+\midrule
+$u, v$; $x, y, z$ & points $I \to R$; tests $R \to I$\\
+$\Point(R)$; $\Test(R)$ & $\Prog(I, R)$; $\Prog(R, I)$\\
+$f, g, h$; $x \circ u$, $g \circ f$ & morphisms of $\Prog$; composition,
+  and $x \circ u$ is the outcome\\
+$\foc$; $\Ffin$, $\Fone$, $\FGoI$, $\Fset$, $\Fe$ & a focus, a predicate
+  on scalars; the five foci\\
+$u \perp x$ & orthogonality, $\foc(x \circ u)$\\
+\midrule
+$U, V, W$; $X, Y, Z$ & predicates on points; on tests\\
+$U(u)$; $U \le V$; $U = V$ & $u$ satisfies $U$; every point that
+  satisfies $U$ satisfies $V$; $U \le V$ and $V \le U$\\
+$\true$, $\false$; $\eqto{v}$ & every point, none; the point $v$ alone\\
+$U \orp V$; $U \wedge V$ & pointwise ``or''; pointwise ``and''\\
+$(a : A) \to B$; $(a : A) \times B$ & for every $a$ in $A$, $B$; some $a$
+  in $A$ with $B$\\
+$\pol(U)$; $\cl(U)$ & polar; closure, $\pol(\pol(U))$; $U$ is closed when
+  $\cl(U) \le U$\\
+$f \circ U \le V$; $Y \circ f \le X$ & $f$ sends $U$ into $V$; $y \circ f$
+  satisfies $X$ whenever $y$ satisfies $Y$\\
+$C(R)$; $\bigvee$; $\bigwedge$ & the closed predicates on the points of
+  $R$; join, the closure of ``some''; meet\\
+$L_\lambda$, $\Gg$, $\Mm$ & closed predicates on scalars\\
+\midrule
+$A, B, C$; $A^*$ & types of the three kinds; the dual type\\
+$(R, U, X)$ & a \compat\ type: $U \le \pol(X)$\\
+$\ival{U}{U'}$ & the \intv\ type $(R, U, \pol(U'))$, with the guaranteed
+  points $U$ and the allowed points $U'$\\
+$\CatC$, $\CatI$, $\CatT$ & the categories of the three kinds\\
+$\CatCp$, $\CatCt$; $\clp$, $\clt$ & \compat\ types with closed points,
+  with closed tests; closing the points, the tests\\
+$\CatE$; $\lowf$, $\upf$; $\iota$ & the identity arrows of $\CatT$; the
+  ends of an interval; the inclusion $\CatT \to \CatI$\\
+$\tp$, $\tm$; $\unitp$, $\unitm$ & tensor and par of closed predicates
+  and of \intv\ types; their units\\
+$\ctp$, $\ctm$; $\cunitp$, $\cunitm$ & the \compat\ tensor and par; their
+  units\\
+$\alpha, \beta$; $\alpha^*$; $w$ & atoms; a dual atom; the wire of
+  $\alpha^* \tm \alpha$\\
+\bottomrule
+\end{tabularx}
+\caption{Notation of Sections~\ref{sec:observation} to~\ref{sec:proofs}.}
+\label{tab:notation}
+\end{table}
