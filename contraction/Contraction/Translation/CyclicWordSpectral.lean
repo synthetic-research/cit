@@ -1,4 +1,6 @@
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
@@ -230,6 +232,38 @@ theorem harmonic_powerSum_finite_iff [Fintype J] (lam : J → ℂ) :
       fun h => harmonic_powerSum_finite lam ‖lam j₀‖ (norm_nonneg _) (h j₀) hm⟩
   · letI : IsEmpty J := not_nonempty_iff.mp hJ
     simp
+
+/-- On an upper-triangular matrix, the diagonal of every power is
+the corresponding power of the diagonal. No diagonalizability is used. -/
+theorem upperTriangular_pow_diag {X : Type*} [Fintype X] [LinearOrder X]
+    (T : Matrix X X ℂ) (hT : T.IsUpperTriangular) (n : ℕ) (i : X) :
+    (T ^ n) i i = (T i i) ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, Matrix.mul_apply]
+    calc
+      (∑ k, (T ^ n) i k * T k i) = (T ^ n) i i * T i i := by
+        refine Finset.sum_eq_single i ?_ ?_
+        · intro k _ hk
+          rcases lt_or_gt_of_ne hk with hki | hik
+          · have hz : (T ^ n) i k = 0 := (hT.pow n) hki
+            rw [hz, zero_mul]
+          · have hz : T k i = 0 := hT hik
+            rw [hz, mul_zero]
+        · intro hi
+          exact (hi (Finset.mem_univ i)).elim
+      _ = _ := by rw [ih, ← pow_succ]
+
+/-- The trace-of-powers identity in a triangular basis, with one
+index for each diagonal position, hence with multiplicities. -/
+theorem upperTriangular_trace_pow {X : Type*} [Fintype X] [LinearOrder X]
+    (T : Matrix X X ℂ) (hT : T.IsUpperTriangular) (n : ℕ) :
+    Matrix.trace (T ^ n) = ∑ i, T i i ^ n := by
+  unfold Matrix.trace
+  apply Finset.sum_congr rfl
+  intro i _
+  exact upperTriangular_pow_diag T hT n i
 
 end Spectral
 end CyclicWord
