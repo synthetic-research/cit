@@ -63,3 +63,4 @@ import Contraction.SeriesAtOneRigid
 import Contraction.SeriesAtOneSurvival
 import Contraction.SeriesAtOneCentre
 import Contraction.SeriesAtOneConstantProbes
+import Contraction.SeriesAtOneProbeExecution
