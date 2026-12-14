@@ -218,8 +218,10 @@ theorem collapse_resolvent [DecidableEq Symbol] (f : ι → κ)
     (Q : κ → Clause Symbol) (δ : TranscendentalSyntax.Interaction ι) :
     (collapseIndices f δ).resolvent Q = δ.resolvent (Q ∘ f) := by
   have hu : (collapseIndices f δ).unifier Q = δ.unifier (Q ∘ f) := by
-    unfold TranscendentalSyntax.Interaction.unifier
-    rw [collapse_equations]
+    exact congrArg (fun E =>
+      match TotalExecutableUnifier.solve E with
+      | .solved μ _ => some μ
+      | .impossible _ => none) (collapse_equations f Q δ)
   simp only [TranscendentalSyntax.Interaction.resolvent,
     TranscendentalSyntax.Interaction.resolventWith, hu, collapse_unlinked, collapse_item]
 
