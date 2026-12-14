@@ -397,6 +397,102 @@ theorem triangle_arrow (X Y : SignedInterface B) :
     ← T.tensorPortIso_arrow, ← T.tensorPortIso_arrow, PortIso.arrow_trans, T.trianglePorts]
 
 
+
+/-- Pentagon at the level of finite signed port maps. Each path
+sends each of the four original port families to the same nested
+inclusion, with the same sign. -/
+theorem pentagonPorts (A C D E : SignedInterface B) :
+    ((T.tensorPortIso (T.associatorPorts A C D) (PortIso.refl E)).trans
+      (T.associatorPorts A (T.tensorObj C D) E)).trans
+      (T.tensorPortIso (PortIso.refl A) (T.associatorPorts C D E)) =
+    (T.associatorPorts (T.tensorObj A C) D E).trans
+      (T.associatorPorts A C (T.tensorObj D E)) := by
+  apply PortIso.ext_equiv
+  intro b
+  obtain ⟨c, rfl⟩ :=
+    (T.tensorPortEquiv (T.tensorObj (T.tensorObj A C) D) E).surjective b
+  cases c with
+  | inl c =>
+    obtain ⟨d, rfl⟩ := (T.tensorPortEquiv (T.tensorObj A C) D).surjective c
+    cases d with
+    | inl d =>
+      obtain ⟨e, rfl⟩ := (T.tensorPortEquiv A C).surjective d
+      cases e with
+      | inl e =>
+        simp only [PortIso.trans, Equiv.trans_apply, T.tensorPortIso_inl,
+          T.associatorPorts_inll, T.associatorPorts_inlr, PortIso.refl, Equiv.refl_apply]
+      | inr e =>
+        simp only [PortIso.trans, Equiv.trans_apply, T.tensorPortIso_inl,
+          T.tensorPortIso_inr, T.associatorPorts_inll, T.associatorPorts_inlr,
+          PortIso.refl, Equiv.refl_apply]
+    | inr d =>
+      simp only [PortIso.trans, Equiv.trans_apply, T.tensorPortIso_inl,
+        T.tensorPortIso_inr, T.associatorPorts_inr, T.associatorPorts_inlr,
+        PortIso.refl, Equiv.refl_apply]
+  | inr c =>
+    simp only [PortIso.trans, Equiv.trans_apply, T.tensorPortIso_inr,
+      T.associatorPorts_inr, PortIso.refl, Equiv.refl_apply]
+
+/-- The weighted programme pentagon follows from the port-map
+pentagon by structural composition and tensor compatibility. -/
+theorem pentagon_arrow (A C D E : SignedInterface B) :
+    Tagged.compose
+      (Tagged.compose
+        (T.tensorArrow (T.associatorPorts A C D).arrow (Tagged.identity E))
+        (T.associatorPorts A (T.tensorObj C D) E).arrow)
+      (T.tensorArrow (Tagged.identity A) (T.associatorPorts C D E).arrow) =
+    Tagged.compose (T.associatorPorts (T.tensorObj A C) D E).arrow
+      (T.associatorPorts A C (T.tensorObj D E)).arrow := by
+  rw [← PortIso.refl_arrow E, ← PortIso.refl_arrow A,
+    ← T.tensorPortIso_arrow, ← T.tensorPortIso_arrow,
+    PortIso.arrow_trans, PortIso.arrow_trans, PortIso.arrow_trans,
+    T.pentagonPorts]
+
+/-- Forward hexagon, expressed with only forward associators.
+Both paths from (A⊗C)⊗D to C⊗(D⊗A) permute the leaves in
+the order C,D,A. -/
+theorem hexagonPorts (A C D : SignedInterface B) :
+    ((T.associatorPorts A C D).trans
+      (T.symmetryPorts A (T.tensorObj C D))).trans
+      (T.associatorPorts C D A) =
+    ((T.tensorPortIso (T.symmetryPorts A C) (PortIso.refl D)).trans
+      (T.associatorPorts C A D)).trans
+      (T.tensorPortIso (PortIso.refl C) (T.symmetryPorts A D)) := by
+  apply PortIso.ext_equiv
+  intro b
+  obtain ⟨c, rfl⟩ := (T.tensorPortEquiv (T.tensorObj A C) D).surjective b
+  cases c with
+  | inl c =>
+    obtain ⟨d, rfl⟩ := (T.tensorPortEquiv A C).surjective c
+    cases d with
+    | inl d =>
+      simp only [PortIso.trans, Equiv.trans_apply, T.associatorPorts_inll,
+        T.symmetryPorts_inl, T.associatorPorts_inr, T.tensorPortIso_inl,
+        T.associatorPorts_inlr, T.tensorPortIso_inr]
+    | inr d =>
+      simp only [PortIso.trans, Equiv.trans_apply, T.associatorPorts_inlr,
+        T.symmetryPorts_inr, T.associatorPorts_inll, T.tensorPortIso_inl,
+        PortIso.refl, Equiv.refl_apply]
+  | inr c =>
+    simp only [PortIso.trans, Equiv.trans_apply, T.associatorPorts_inr,
+      T.symmetryPorts_inr, T.associatorPorts_inlr, T.tensorPortIso_inr,
+      PortIso.refl, Equiv.refl_apply]
+
+theorem hexagon_arrow (A C D : SignedInterface B) :
+    Tagged.compose
+      (Tagged.compose (T.associatorPorts A C D).arrow
+        (T.symmetryPorts A (T.tensorObj C D)).arrow)
+      (T.associatorPorts C D A).arrow =
+    Tagged.compose
+      (Tagged.compose (T.tensorArrow (T.symmetryPorts A C).arrow (Tagged.identity D))
+        (T.associatorPorts C A D).arrow)
+      (T.tensorArrow (Tagged.identity C) (T.symmetryPorts A D).arrow) := by
+  rw [← PortIso.refl_arrow D, ← PortIso.refl_arrow C,
+    ← T.tensorPortIso_arrow, ← T.tensorPortIso_arrow,
+    PortIso.arrow_trans, PortIso.arrow_trans, PortIso.arrow_trans, PortIso.arrow_trans,
+    T.hexagonPorts]
+
+
 open CategoryTheory
 
 noncomputable def associatorIso (X Y Z : Prog B) :
