@@ -34,3 +34,4 @@ import Contraction.SymmetricHiding.Selection
 import Contraction.SeriesAtOne
 import Contraction.SeriesAtOneIdentity
 import Contraction.SeriesAtOneStaging
+import Contraction.SeriesAtOneSupport
