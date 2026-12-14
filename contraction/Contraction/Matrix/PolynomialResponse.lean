@@ -48,7 +48,7 @@ theorem natDegree_adjugate_le (A : Matrix n n (Polynomial R)) (ell : Nat)
     by_cases hy : y = j
     · subst y
       rw [Matrix.updateCol_self]
-      by_cases hx : x = i <;> simp [bound, Pi.single_apply, hx]
+      by_cases hx : x = i <;> simp [bound, hx]
     · rw [Matrix.updateCol_ne hy]
       simpa [bound, hy] using h y x
   apply le_trans (natDegree_det_le_sum _ bound hb)
@@ -56,6 +56,7 @@ theorem natDegree_adjugate_le (A : Matrix n n (Polynomial R)) (ell : Nat)
   have hj : bound j = 0 := by simp [bound]
   rw [hj, add_zero] at hs
   rw [← hs]
+  apply le_of_eq
   calc
     (∑ k ∈ (Finset.univ : Finset n).erase j, bound k) =
         ∑ _k ∈ (Finset.univ : Finset n).erase j, ell := by
