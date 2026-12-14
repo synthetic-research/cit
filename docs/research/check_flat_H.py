@@ -86,6 +86,15 @@ def main():
         total += 1
         bad += a
     print(f"{total} random cases; {bad} violations; no discrepancy (two copies per clause)")
+    alphabet = list(product([0], range(2), "xycd"))
+    total = bad = 0
+    for lits in product(alphabet, repeat=4):
+        clauses = [list(lits[:2]), list(lits[2:])]
+        a, b = graph_bad(clauses), brute_bad(clauses)
+        assert a == b, (clauses, a, b)
+        total += 1
+        bad += a
+    print(f"{total} exhaustive one-head two-clause two-position cases; {bad} violations; no discrepancy")
     for m in range(1,7):
         clauses = [[(0,1,"c")]] + [[(i,0,"x"),(i+1,1,"x")] for i in range(m)] + [[(m,0,"d")]]
         assert graph_bad(clauses)
