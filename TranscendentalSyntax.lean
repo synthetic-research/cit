@@ -7,6 +7,7 @@ import TranscendentalSyntax.Interactions.Literals
 import TranscendentalSyntax.Interactions.Variants
 import TranscendentalSyntax.Interactions.Interaction
 import TranscendentalSyntax.Interactions.Solvability
+import TranscendentalSyntax.Interactions.ResidualSupport
 import TranscendentalSyntax.Interactions.Isomorphism
 import TranscendentalSyntax.Interactions.Occurrences
 import TranscendentalSyntax.Interactions.Connectivity
