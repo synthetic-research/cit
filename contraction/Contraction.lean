@@ -68,3 +68,4 @@ import Contraction.SeriesAtOneCopyComonoid
 import Contraction.SeriesAtOneFanExecution
 import Contraction.SeriesAtOneCopyLaws
 import Contraction.SeriesAtOnePoint
+import Contraction.SeriesAtOneRawLafont
