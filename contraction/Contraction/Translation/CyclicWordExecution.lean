@@ -178,7 +178,7 @@ private theorem finite_lengthWords [Finite ι] (P : ι → Clause Symbol)
   change ∃ f : Fin n → ι, List.ofFn f = w.val
   have hlen : w.val.length = n := hw
   rw [← hlen]
-  exact ⟨w.val.get, List.ofFn_get⟩
+  exact ⟨w.val.get, List.ofFn_get w.val⟩
 
 /-- The finite set of accepted rooted words of length n. -/
 noncomputable def wordsOfLength [Finite ι] (P : ι → Clause Symbol)
@@ -252,14 +252,15 @@ theorem degreewise_weight [Finite ι] [Field k] [CharZero k]
   have hweight : (∑ w ∈ s, (w.val.map P.weight).prod) =
       ∑ w ∈ s, P.classWeight A (f w) :=
     Finset.sum_congr rfl fun w _ => (classWeight_word P A w).symm
-  rw [hweight, hcomp, Finset.sum_div]
+  rw [hweight, hcomp]
+  simp only [div_eq_mul_inv, Finset.sum_mul]
   refine Finset.sum_congr rfl fun κ hκ => ?_
   obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hκ
   have hwlen : w.val.length = n := (mem_wordsOfLength P.clause (· ∈ A) n w).mp hw
   have hcard := card_filter_class P.clause (· ∈ A) n w hwlen
   change ((s.filter fun z => f z = f w).card) = _ at hcard
   rw [hcard, classWeight_word]
-  simpa only [f, hwlen] using classWeight_div_autCard P A w
+  simpa only [f, hwlen, div_eq_mul_inv] using classWeight_div_autCard P A w
 
 /-- The degree-n coefficient of the original weighted execution is
 the harmonic rooted-word sum supported on the empty configuration.
@@ -279,8 +280,10 @@ theorem coeff_weightedExecution_wordSum [Finite ι] [DecidableEq ι]
   have hr : ∀ κ : Execution P.clause (· ∈ A) .closed,
       Execution.resolvent P.clause (· ∈ A) .closed κ = [] := by
     intro κ
-    have ha := Execution.rep_accepted P.clause (· ∈ A) .closed κ
-    change (Execution.rep P.clause (· ∈ A) .closed κ).resolvent P.clause = []
+    let δ := Execution.rep P.clause (· ∈ A) .closed κ
+    have ha : δ.Accepted P.clause (· ∈ A) .closed :=
+      Execution.rep_accepted P.clause (· ∈ A) .closed κ
+    change δ.resolvent P.clause = []
     rw [hP] at ha ⊢
     exact resolvent_eq_nil p R (· ∈ A) hp ha
   rw [P.coeff_weightedExecution_eq_sum A n]
