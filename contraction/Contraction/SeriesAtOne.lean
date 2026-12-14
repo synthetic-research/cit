@@ -224,6 +224,76 @@ theorem tsum_weighted_fibres {X : Type u} {Y : Type v}
     _ = _ := by ac_rfl
 
 
+
+/-- The core's mutual-instance equivalence is exactly the configuration
+quotient, not a coarser observational relation. Extend the injective
+renaming of the finite occurring variables to a permutation of Nat. -/
+theorem configuration_eq_of_clauseVariant {Symbol : Type v}
+    {L K : Clause Symbol} (h : Clause.Variant L K) :
+    Configuration.mk L = Configuration.mk K := by
+  classical
+  obtain ⟨⟨ρ, hρ⟩, ⟨σ, hσ⟩⟩ := h
+  let θ : Nat → Term Symbol := fun x => (ρ x).subst σ
+  have hθ : (L.subst θ).Perm L := by
+    have he : L.subst θ = (L.subst ρ).subst σ := (Clause.subst_subst ρ σ L).symm
+    rw [he]
+    exact (hρ.map (Item.subst σ)).trans hσ
+  obtain ⟨hvar, hinj⟩ := Clause.renamed_of_perm hθ
+  have hρvar : ∀ x ∈ L.vars, ∃ y, ρ x = .var y := by
+    intro x hx
+    obtain ⟨y, hy⟩ := hvar x hx
+    cases hρx : ρ x with
+    | var z => exact ⟨z, rfl⟩
+    | symbol s => simp [θ, hρx] at hy
+    | pair a b => simp [θ, hρx] at hy
+  let g : ℕ → ℕ := fun x => match ρ x with
+    | .var y => y
+    | _ => 0
+  have hg : ∀ x ∈ L.vars, ρ x = .var (g x) := by
+    intro x hx
+    obtain ⟨y, hy⟩ := hρvar x hx
+    simp [g, hy]
+  let S := varSet L
+  let V := S ∪ S.image g
+  have hS : S ⊆ V := Finset.subset_union_left
+  have hV : ∀ x ∈ S, g x ∈ V := fun x hx =>
+    Finset.mem_union_right _ (Finset.mem_image_of_mem g hx)
+  have hi : Set.InjOn g S := by
+    intro x hx y hy he
+    have hx' : x ∈ L.vars := Clause.mem_vars.2 (mem_varSet.1 hx)
+    have hy' : y ∈ L.vars := Clause.mem_vars.2 (mem_varSet.1 hy)
+    apply hinj x hx' y hy'
+    simp only [θ, hg x hx', hg y hy', he]
+  obtain ⟨p, hp, _⟩ := exists_perm_extend hS hV hi
+  apply Configuration.mk_eq_mk.2
+  refine ⟨p, ?_⟩
+  have hm : L.map (Item.rename p) = L.subst ρ := by
+    unfold Clause.subst
+    apply List.map_congr_left
+    intro e he
+    apply Item.subst_congr
+    intro x hx
+    have hx' := Clause.mem_vars.2 ⟨e, he, hx⟩
+    have hSx : x ∈ S := mem_varSet.2 ⟨e, he, hx⟩
+    rw [hg x hx', hp x hSx]
+  rw [hm]
+  exact hρ
+
+theorem configuration_eq_iff_clauseVariant {Symbol : Type v}
+    {L K : Clause Symbol} :
+    Configuration.mk L = Configuration.mk K ↔ Clause.Variant L K :=
+  ⟨fun h => (Configuration.mk_eq_mk.1 h).clauseVariant,
+    configuration_eq_of_clauseVariant⟩
+
+/-- The residual configuration of a native accepted execution class
+is independent of its chosen numbered representative. -/
+theorem residualConfiguration_mk {ι : Type u} {Symbol : Type v}
+    [DecidableEq Symbol] (P : ι → Clause Symbol) (A : Symbol → Prop)
+    (δ : TranscendentalSyntax.Interaction ι) (h : δ.Accepted P A .closed) :
+    Configuration.mk (Execution.resolvent P A .closed (Execution.mk P A .closed δ h)) =
+      Configuration.mk (δ.resolvent P) :=
+  configuration_eq_of_clauseVariant (Execution.resolvent_mk_variant h)
+
 namespace SourceRefinement
 
 variable {ι : Type u} {κ : Type v} {Symbol : Type*}
