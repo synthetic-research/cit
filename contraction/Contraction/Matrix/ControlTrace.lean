@@ -50,24 +50,24 @@ theorem trace_control [Fintype X] [DecidableEq X] [Fintype I] [CommSemiring K]
     obtain ⟨j, hj⟩ := not_forall.mp hn
     unfold f
     apply Finset.prod_eq_zero (Finset.mem_univ j)
-    exact if_neg (fun h => hj h.1)
+    exact ite_eq_right (fun h => hj h.1)
   calc
     (∑ q, f q) = f q₀ :=
       Finset.sum_eq_single q₀ (fun q _ hq => hz q hq)
         (fun h => (h (Finset.mem_univ q₀)).elim)
     _ = _ := by
       by_cases hc : controlCloses src dst w
-      · rw [if_pos hc]
+      · rw [ite_eq_left hc]
         unfold f
         apply Finset.prod_congr rfl
         intro j _
-        exact if_pos ⟨rfl, (hc j).symm⟩
-      · rw [if_neg hc]
+        exact ite_eq_left ⟨rfl, (hc j).symm⟩
+      · rw [ite_eq_right hc]
         have hn : ¬ ∀ j, dst (w j) = src (w (next j)) := hc
         obtain ⟨j, hj⟩ := not_forall.mp hn
         unfold f
         apply Finset.prod_eq_zero (Finset.mem_univ j)
-        exact if_neg (fun h => hj h.2.symm)
+        exact ite_eq_right (fun h => hj h.2.symm)
 
 /-- Each edge contributes a monomial in the additive monoid algebra.
 For L = Fin d → Int this is the Laurent algebra in d variables.
@@ -90,11 +90,11 @@ theorem trace_charge_coeff [Fintype X] [DecidableEq X] [Fintype I]
   classical
   unfold chargeAdjacency
   rw [trace_control]
-  simp only [AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
+  simp only [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
   apply Finset.sum_congr rfl
   intro w _
   by_cases hc : controlCloses src dst w
-  · simp only [if_pos hc, hc, true_and, AddMonoidAlgebra.prod_single]
+  · simp only [hc, true_and, AddMonoidAlgebra.prod_single]
     change (Finsupp.single (∑ j, charge (w j)) (∏ j, weight (w j))) b = _
     simp only [Finsupp.single_apply]
   · simp [hc]
