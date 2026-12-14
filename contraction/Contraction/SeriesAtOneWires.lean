@@ -242,5 +242,85 @@ theorem leafCut_star (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
 
 end StarShape
 
+
+namespace Tagged
+
+variable {Base : Type v}
+
+/-- Two allowed signs at the same interface port agree. -/
+theorem allows_sign_unique (X : SignedInterface Base) {s : Base} {p q : Sign}
+    (hp : X.Allows s p) (hq : X.Allows s q) : p = q := by
+  obtain ⟨_, hp⟩ := hp
+  obtain ⟨_, hq⟩ := hq
+  exact hp.symm.trans hq
+
+/-- Within one well-typed family, literals at a fixed endpoint
+copy cannot be complementary. Selection need only constrain the tag. -/
+theorem tagged_bound_not_complementary (X Y : SignedInterface Base)
+    {i j : ℕ} (hij : i ≠ j) (a b : Literal (ℕ × Base))
+    (ha : SignedInterface.HomBound (X.tagged i) (Y.tagged j) a.symbol a.sign)
+    (hb : SignedInterface.HomBound (X.tagged i) (Y.tagged j) b.symbol b.sign) :
+    ¬ a.Complementary b := by
+  intro hab
+  have ha' := (SignedInterface.tagged_homBound_iff X Y i j a.symbol a.sign).1 ha
+  have hb' := (SignedInterface.tagged_homBound_iff X Y i j b.symbol b.sign).1 hb
+  rw [← hab.2.1] at hb'
+  rcases ha' with ⟨hi, hp⟩ | ⟨hj, hp⟩ <;>
+    rcases hb' with ⟨hi', hq⟩ | ⟨hj', hq⟩
+  · exact hab.1 (allows_sign_unique X.dual hp hq)
+  · exact hij (hi.symm.trans hj')
+  · exact hij (hi'.symm.trans hj)
+  · exact hab.1 (allows_sign_unique Y hp hq)
+
+/-- Right identity cut: the ordinary family uses tags i,j, and
+the wire family uses j,k. Every accepted interaction is a star. -/
+theorem wire_input_star {ι : Type u} (X Y : SignedInterface Base)
+    {i j k : ℕ} (hij : i ≠ j) (hjk : j ≠ k)
+    (P : ι → Clause (ℕ × Base))
+    (hP : ∀ x a, Item.literal a ∈ P x →
+      SignedInterface.HomBound (X.tagged i) (Y.tagged j) a.symbol a.sign)
+    {δ : TranscendentalSyntax.Interaction (ι ⊕ {b // b ∈ Y.ports})}
+    (h : δ.Accepted (Sum.elim P (wireClause Y j k))
+      (fun s => s ∈ (Y.tagged j).ports) .closed) :
+    ∃ c, c < δ.instances.length ∧ IsCentre δ c ∧
+      ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n) := by
+  apply leafCut_star P (wireClause Y j k) _ 0 h
+  · intro x y a b ha hb _
+    exact tagged_bound_not_complementary X Y hij a b (hP x a ha) (hP y b hb)
+  · intro x y a b ha hb _
+    exact tagged_bound_not_complementary Y Y hjk a b
+      (wireClause_bound Y j k x a ha) (wireClause_bound Y j k y b hb)
+  · intro x p a hp hs
+    exact wire_selected_input_position Y hjk x hp hs
+  · intro x
+    refine ⟨0, ⟨(Y.sign x).flip, (j, x.1), .var 0⟩, rfl, ?_⟩
+    exact (SignedInterface.mem_tagged_ports Y j (j, x.1)).2 ⟨rfl, x.2⟩
+
+/-- Left identity cut: the ordinary family uses j,k, and
+the wire family uses i,j. The same classification applies. -/
+theorem wire_output_star {ι : Type u} (X Y : SignedInterface Base)
+    {i j k : ℕ} (hij : i ≠ j) (hjk : j ≠ k)
+    (P : ι → Clause (ℕ × Base))
+    (hP : ∀ x a, Item.literal a ∈ P x →
+      SignedInterface.HomBound (X.tagged j) (Y.tagged k) a.symbol a.sign)
+    {δ : TranscendentalSyntax.Interaction (ι ⊕ {b // b ∈ X.ports})}
+    (h : δ.Accepted (Sum.elim P (wireClause X i j))
+      (fun s => s ∈ (X.tagged j).ports) .closed) :
+    ∃ c, c < δ.instances.length ∧ IsCentre δ c ∧
+      ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n) := by
+  apply leafCut_star P (wireClause X i j) _ 1 h
+  · intro x y a b ha hb _
+    exact tagged_bound_not_complementary X Y hjk a b (hP x a ha) (hP y b hb)
+  · intro x y a b ha hb _
+    exact tagged_bound_not_complementary X X hij a b
+      (wireClause_bound X i j x a ha) (wireClause_bound X i j y b hb)
+  · intro x p a hp hs
+    exact wire_selected_output_position X hij x hp hs
+  · intro x
+    refine ⟨1, ⟨X.sign x, (j, x.1), .var 0⟩, rfl, ?_⟩
+    exact (SignedInterface.mem_tagged_ports X j (j, x.1)).2 ⟨rfl, x.2⟩
+
+end Tagged
+
 end SeriesAtOne
 end Contraction
