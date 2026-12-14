@@ -1,5 +1,7 @@
 import Contraction.SeriesAtOneConstantProbes
 import Contraction.SeriesAtOneWireClass
+import Contraction.SeriesAtOneSnakeFamilies
+import Contraction.SeriesAtOneSnakeLayout
 
 /-!
 # Exact execution of deterministic finite stars
@@ -579,6 +581,88 @@ theorem execute_copy_constants [DecidableEq B] (T : TensorPorts B) (y : B) :
     · rfl
   · exact hδ
   · exact hr
+
+
+
+/-- The two-leaf indexed presentation is exactly the sum of
+the two unit-weight clauses. -/
+theorem present_constantLeaves (T : TensorPorts B) (y : B) (j k : ℕ) :
+    present (constantLeaves T y j k) (fun _ => 1) =
+      oneClause (constantLeaves T y j k false) +
+      oneClause (constantLeaves T y j k true) := by
+  let e : Bool ≃ (PUnit.{v+1} ⊕ PUnit.{v+1}) :=
+    { toFun := fun b => if b then .inr PUnit.unit else .inl PUnit.unit
+      invFun := fun b => match b with | .inl _ => false | .inr _ => true
+      left_inv := fun b => by cases b <;> rfl
+      right_inv := fun b => by cases b with
+        | inl b => cases b; rfl
+        | inr b => cases b; rfl }
+  let P : PUnit.{v+1} → Clause (ℕ × B) := fun _ => constantLeaves T y j k false
+  let Q : PUnit.{v+1} → Clause (ℕ × B) := fun _ => constantLeaves T y j k true
+  have h : Sum.elim P Q ∘ e = constantLeaves T y j k := by
+    funext b
+    cases b <;> rfl
+  calc
+    _ = present (Sum.elim P Q ∘ e) ((fun _ => (1 : ENNReal)) ∘ e) := by rw [h]
+    _ = present (Sum.elim P Q) (fun _ => 1) := present_equiv e _ _
+    _ = _ := present_sum P Q (fun _ => 1) (fun _ => 1)
+
+/-- The shifted tensor of two constant wires has precisely the
+two leaf indices, not a single clause containing their union. -/
+theorem shifted_tensor_constants [DecidableEq B] (T : TensorPorts B) (y : B) :
+    (Tagged.shiftRight (T.tensorArrow (k y) (k y))).1 =
+      present (constantLeaves T y 1 2) (fun _ => 1) := by
+  change portSeries (Tagged.tagPerm Tagged.stepPerm)
+    (embeddedSeries (liftPortEmbedding T.left) (oneClause (constantClause y 0 1)) +
+      embeddedSeries (liftPortEmbedding T.right) (oneClause (constantClause y 0 1))) = _
+  have he (e : B ↪ B) : embeddedSeries (liftPortEmbedding e)
+      (oneClause (constantClause y 0 1)) =
+      oneClause (portClause (liftPortEmbedding e) (constantClause y 0 1)) :=
+    embedded_typed_family _ _ (Y y) (Y y) 0 1
+      (fun (_ : PUnit.{v+1}) => constant_bound y 0 1)
+  rw [he,he,portSeries_add,oneClause_transport,oneClause_transport,present_constantLeaves]
+  rfl
+
+theorem copy_cut_iff [DecidableEq B] (T : TensorPorts B) (y : B) (s : ℕ × B) :
+    s ∈ ((T.tensorObj (Y y) (Y y)).tagged 1).ports ↔
+      s = (1,T.left y) ∨ s = (1,T.right y) := by
+  constructor
+  · intro h
+    obtain ⟨ht,hs⟩ := (SignedInterface.mem_tagged_ports _ _ _).1 h
+    rcases (T.tensor_ports_mem (Y y) (Y y) s.2).1 hs with ⟨b,hb⟩ | ⟨b,hb⟩
+    · have hy : b.1 = y := Finset.mem_singleton.1 b.2
+      exact Or.inl (Prod.ext ht (hb.symm.trans (congrArg T.left hy)))
+    · have hy : b.1 = y := Finset.mem_singleton.1 b.2
+      exact Or.inr (Prod.ext ht (hb.symm.trans (congrArg T.right hy)))
+  · intro h
+    let b : (Y y).Port := ⟨y,Finset.mem_singleton_self y⟩
+    rcases h with rfl | rfl
+    · exact (SignedInterface.mem_tagged_ports _ _ _).2
+        ⟨rfl,(T.tensor_ports_mem (Y y) (Y y) _).2 (Or.inl ⟨b,rfl⟩)⟩
+    · exact (SignedInterface.mem_tagged_ports _ _ _).2
+        ⟨rfl,(T.tensor_ports_mem (Y y) (Y y) _).2 (Or.inr ⟨b,rfl⟩)⟩
+
+theorem delta_then_k_tensor_k [DecidableEq B] (T : TensorPorts B) (y : B) :
+    (Tagged.compose (delta T y) (T.tensorArrow (k y) (k y))).1 =
+      oneClause (constantCopyClause T y 0 1) := by
+  change portSeries (Tagged.tagPerm Tagged.returnPerm)
+    (execute (oneClause (copyClause T y 0 1) +
+      (Tagged.shiftRight (T.tensorArrow (k y) (k y))).1)
+      (fun s => s ∈ ((T.tensorObj (Y y) (Y y)).tagged 1).ports)) = _
+  rw [shifted_tensor_constants]
+  have hcut : (fun s => s ∈ ((T.tensorObj (Y y) (Y y)).tagged 1).ports) =
+      (fun s : ℕ × B => s = (1,T.left y) ∨ s = (1,T.right y)) :=
+    funext fun s => propext (copy_cut_iff T y s)
+  rw [hcut,execute_copy_constants,oneClause_transport]
+  rfl
+
+/-- The constant endomorphism preserves ordinary copying, as
+an equality of exact extended weighted series. -/
+theorem constant_copy_equation [DecidableEq B] (T : TensorPorts B) (y : B) :
+    Tagged.compose (k y) (delta T y) =
+      Tagged.compose (delta T y) (T.tensorArrow (k y) (k y)) := by
+  apply Subtype.ext
+  rw [k_then_delta,delta_then_k_tensor_k]
 
 
 end ConstantProbes
