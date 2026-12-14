@@ -19,6 +19,12 @@ import Contraction.Staging
 import Contraction.StagedFamily
 import Contraction.StagingOnSets
 import Contraction.Translation.Automorphisms
+import Contraction.Translation.CyclicWord
+import Contraction.Translation.CyclicWordExecution
+import Contraction.Translation.CyclicWordMultiplicity
+import Contraction.Matrix.IndexedTrace
+import Contraction.Translation.CyclicWordTrace
+import Contraction.Matrix.HarmonicTrace
 import Contraction.Translation.Occurrences
 import Contraction.Translation.Interactions
 import Contraction.Translation.Execution
