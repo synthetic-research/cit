@@ -1,4 +1,5 @@
 import Contraction.SeriesAtOneStaging
+import Contraction.SeriesAtOneSurvival
 
 /-!
 # Centre reflection for native weighted execution
@@ -84,6 +85,47 @@ theorem execute_add_centre [DecidableEq Symbol] {I : Type v}
   cases i with
   | inl i => exact hi.elim
   | inr i => exact ⟨i,hw,havoid⟩
+
+
+/-- Local constant-wire reflection: the counit equation bounds
+every private-free centre coefficient by the generic drop. If a
+forced-leaf execution has nonzero private-free output, the centre
+must already contain that drop.
+
+All three series live in one fixed layout. No naturality,
+comonoid axioms or finite-support condition is assumed here. -/
+theorem execute_add_centre_reflect_drop [DecidableEq Symbol] {I : Type v}
+    (P : I → Clause Symbol) (w : I → ℝ≥0∞)
+    (S T D : SeriesAtOne Symbol) (A W : Symbol → Prop) (R : Clause Symbol)
+    (d : Configuration Symbol) (s : Sign)
+    (hselected : ∀ i, ∃ a : Literal Symbol, Item.literal a ∈ P i ∧ A a.symbol)
+    (hsign : ∀ i a, Item.literal a ∈ P i → A a.symbol → a.sign = s)
+    (hprivate : ∀ b, W b → ¬ A b)
+    (hR : ∀ b : Literal Symbol, Item.literal b ∈ R → ¬ W b.symbol)
+    (h : execute (present P w + S) A (Configuration.mk R) ≠ 0)
+    (hcounit : execute (S + T) W = D)
+    (hdrop : ∀ C, D C ≠ 0 → C = d) :
+    S d ≠ 0 := by
+  obtain ⟨C,hC,havoid⟩ := execute_add_centre P w S A W R s
+    hselected hsign hprivate hR h
+  have hle := coefficient_le_execute_add S T W C havoid
+  rw [hcounit] at hle
+  have hd : D C ≠ 0 := by
+    intro hz
+    exact hC (le_antisymm (hz ▸ hle) bot_le)
+  rwa [hdrop C hd] at hC
+
+/-- The reflected drop survives composition with every subsequent
+programme on the private interface, provided it avoids the cut. -/
+theorem reflected_drop_survives [DecidableEq Symbol]
+    (S T : SeriesAtOne Symbol) (W : Symbol → Prop) (d : Configuration Symbol)
+    (h : S d ≠ 0)
+    (hd : ∀ a : Literal Symbol, Item.literal a ∈ representative d → ¬ W a.symbol) :
+    execute (S + T) W d ≠ 0 := by
+  have hle := coefficient_le_execute_add S T W d hd
+  intro hz
+  exact h (le_antisymm (hz ▸ hle) bot_le)
+
 
 end SeriesAtOne
 end Contraction
