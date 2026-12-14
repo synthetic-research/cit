@@ -300,10 +300,11 @@ every $T$ with no occurrence on $B$, and for every $T$ in the image of
 $\cp_{B,R}$ exactly when $L$ is in the \emph{full regime}, where every label
 in $L$ with an edge on $B$ lies in $R$ (Theorem~\ref{thm:classification}
 and Corollary~\ref{cor:series-laws}). Under
-completeness execution is a conditional expectation
-(Corollary~\ref{thm:tower}), and on the pairs $(S, O)$ whose obligations
-contain the labels of $S$ it is a strict action of the semilattice of sets
-of symbols under union (Proposition~\ref{prop:action}). For programmes $X$
+completeness the expectation $\E_A$ is a conditional expectation onto the
+series with no occurrence on $A$, with the tower property
+(Corollary~\ref{thm:tower}). On the pairs $(S, O)$ whose obligations
+contain the labels of $S$, execution is a strict action of the semilattice
+of sets of symbols under union (Proposition~\ref{prop:action}). For programmes $X$
 and $Y$ finite in each degree, where $Y$ satisfies the privacy conditions
 (P1) and (P2) relative to $X$ and $A$,
 \begin{leftdisplay}
@@ -370,7 +371,8 @@ up to a constant factor, the only one that merging parallel edges does not
 change (Proposition~\ref{prop:goi-forced}). For programmes finite in each
 degree, a parameter $\hbar$ grades each interaction by its cycle rank (Proposition~\ref{prop:loop-expansion}), and
 the grading stages (Corollary~\ref{cor:loop-staging}); under completeness,
-for configurations of two literals, the execution formula is the part
+for series of edges, the execution formula of the geometry of interaction
+is the part
 without $\hbar$, the tree level, and the determinant the part with
 $\hbar$, the one-loop part (Corollary~\ref{cor:goi-loops}).
 
@@ -381,9 +383,8 @@ $\hbar$, the one-loop part (Corollary~\ref{cor:goi-loops}).
 Much is classical. The exponential formula for connected structures turns
 the symmetry factors into the logarithm. Under completeness and without
 variables the correspondence is Wick's theorem \cite{Wick1950}
-(Section~\ref{sec:goi-wick}), and on
-configurations of two literals the determinant
-comes from the expansion $-\log\det(1 - M) = \sum_{k \ge 1}
+(Section~\ref{sec:goi-wick}), and on edges, configurations of two ground
+literals of opposite signs, the determinant comes from the expansion $-\log\det(1 - M) = \sum_{k \ge 1}
 \operatorname{tr}(M^k)/k$ (Section~\ref{sec:goi-det}). Fusion is binary
 resolution (Proposition~\ref{prop:fusion}), and the flow equation is the
 Hopf--Cole transform \cite{Hopf1950,Cole1951} of the heat equation of the

@@ -3,8 +3,9 @@
 \section{Classical cases}\label{sec:goi}
 % ===========================================================================
 
-What does the execution formula compute when unification does nothing, or
-when every configuration has two literals? Unification does nothing when no
+What does the execution formula compute when unification does nothing, and
+in particular when every configuration has two literals, one of each sign?
+Unification does nothing when no
 expression has a variable: two literals without variables can be linked
 exactly when they differ only in sign, and linking them substitutes nothing.
 A configuration of two such literals, one of each sign, is an edge, from the
@@ -25,7 +26,8 @@ S_A = \sum_{[\Gamma]} \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \,
 \end{leftdisplay}
 summed over the classes of the accepted interactions of this programme on
 $A$: the connected and solvable interactions that are complete on $A$, in
-which every occurrence of a literal on $A$ is linked.
+which every occurrence of a literal on $A$ is linked. Here $r(\Gamma)$ is
+the plain residual, the residual with its labels forgotten.
 
 \paragraph{A loop.}\label{classical:loop}
 The smallest example is the opening example of
@@ -66,11 +68,11 @@ determinant is the measurement of Seiller's interaction graphs
 How does one integrate a polynomial against a Gaussian measure? Let $\phi$
 be a standard complex Gaussian variable, with law $\mathcal{N}_1$: its real
 and imaginary parts are independent, of mean $0$ and variance $1/2$. Then
-$\lvert\phi\rvert^2$ has the density $e^{-r}$ on $[0, \infty[$, and
+$\lvert\phi\rvert^2$ has the standard exponential law, of mean $1$, and
 $\phi / \lvert\phi\rvert$ is uniform on the unit circle and independent of
 $\lvert\phi\rvert$. So a moment $\int \phi^a \bar\phi^{\bar a} \,
-d\mathcal{N}_1$ vanishes unless $a = \bar a$, and then it is $\int_0^\infty
-r^a e^{-r} \, dr = a!$:
+d\mathcal{N}_1$ vanishes unless $a = \bar a$, and then it is the moment of
+order $a$ of the standard exponential law, which is $a!$:
 \begin{leftdisplay}
 \int_{\mathbb{C}} \phi^a \bar\phi^{\bar a} \, d\mathcal{N}_1(\phi)
   = \delta_{a \bar a} \, a!.
@@ -251,13 +253,13 @@ substitution by unification & --\\
 \end{table}
 
 % ---------------------------------------------------------------------------
-\subsection{Configurations with two literals: determinants}%
+\subsection{Edges: determinants}%
 \label{sec:goi-det}
 % ---------------------------------------------------------------------------
 
-What does execution compute on configurations of two ground literals? For
-the loop at the start of this section the answer was the logarithm of a
-determinant.
+What does execution compute on edges, configurations of two ground
+literals of opposite signs? For the loop at the start of this section, a
+single edge, the answer was minus the logarithm of a determinant.
 Why should a determinant appear? For a square matrix $M$ with entries in
 $z\field[\![z]\!]$, the trace of $M^k$ is the sum, over the closed walks of
 length $k$ through the indices, of the products of the entries along the
@@ -339,7 +341,7 @@ clauses $c_1, \dots, c_k$, so that its links, all at locations on $A$, are
 where for a path $\lambda \in U_\partial$ is the location of the tail of
 $u_1$, and $\lambda' \in U_\partial$ that of the head of $u_k$. A path has
 no automorphism but the identity. The automorphisms of a cycle are the
-rotations $u_j \mapsto u_{j + r}$ with $c_{j + r} = c_j$ for all $j$; if
+rotations $u_j \mapsto u_{j + q}$ with $c_{j + q} = c_j$ for all $j$; if
 $(c_1, \dots, c_k) = \nu^d$ with $\nu$ primitive, there are exactly $d$ of
 them. Two such interactions are isomorphic exactly when they are of the same
 kind and their sequences of clauses are equal, for paths, or equal up to
@@ -1083,7 +1085,7 @@ adds is solvability, which is not a product over the links
 it.
 % status: by hand, the count in the paper
 
-For configurations of two literals, the grading separates the two parts of
+For series of edges, the grading separates the two parts of
 Theorem~\ref{thm:goi-det}.
 
 \begin{corollary}[Tree level and one loop]\label{cor:goi-loops}
@@ -1093,8 +1095,9 @@ S^\hbar_A = \sum_{\lambda, \lambda' \in U_\partial}
   \Omega^\partial_{\lambda\lambda'} \, [\lambda^-, \lambda'^+]
   + \hbar \, \bigl(-\log\det(1 - \Omega_{AA})\bigr) \, \emptyconf.
 \end{leftdisplay}
-In the terms of perturbation theory, the execution formula is the tree level
-of the execution and the determinant its one-loop part, and there is no
+In the terms of perturbation theory, the execution formula of the geometry
+of interaction is the tree level of the execution and the determinant its
+one-loop part, and there is no
 higher loop: the paths of Lemma~\ref{lem:goi-cycles-paths} have cycle rank
 $0$, and the cycles have cycle rank $1$.
 \end{corollary}
