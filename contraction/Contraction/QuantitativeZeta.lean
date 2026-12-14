@@ -5066,6 +5066,7 @@ theorem scanner_operands_canonical {K : Type} (D : Nat)
   have he := scanner_operands_scalar_exact D wF wG
     (Sum.elim (fun _ : Unit => scannerBroadClause D) C) (Sum.elim (fun _ => α) c) A
   have hs := scanner_source_canonical D (scannerOperandWeights D wF wG) α C c A hA hW
+  unfold scannerObject at hs
   rw [← EnrichedObject.embed_union,← EnrichedObject.embed_union] at hs
   exact he.trans hs
 
@@ -5075,7 +5076,7 @@ theorem scanner_operandWeights_positive_finite (D : Nat)
     (hpG : ∀ i, wG i ≠ 0) (hfG : ∀ i, wG i < ∞) :
     (∀ i, scannerOperandWeights D wF wG i ≠ 0) ∧
     (∀ i, scannerOperandWeights D wF wG i < ∞) := by
-  constructor <;> intro i <;> unfold scannerOperandWeights Function.comp_def
+  constructor <;> intro i <;> simp only [scannerOperandWeights, Function.comp_apply]
   · cases (scannerOperandEquiv D).symm i with
     | inl f => exact hpF f
     | inr g => exact hpG g
