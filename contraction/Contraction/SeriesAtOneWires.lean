@@ -81,6 +81,49 @@ theorem wireSeries_transport (X : SignedInterface Base) (i j : ℕ)
       wireClause X (p i) (p j) := funext (portClause_wire X i j p)
   rw [he]
 
+
+/-- A wire selected at its input copy has exactly one eligible
+position. The output copy is disjoint, irrespective of base names. -/
+theorem wire_selected_input_position (X : SignedInterface Base) {i j : ℕ}
+    (hij : i ≠ j) (b : {b // b ∈ X.ports}) {k : ℕ}
+    {a : Literal (ℕ × Base)}
+    (ha : (wireClause X i j b)[k]? = some (Item.literal a))
+    (hs : a.symbol ∈ (X.tagged i).ports) : k = 0 := by
+  cases k with
+  | zero => rfl
+  | succ k =>
+    cases k with
+    | zero =>
+      change some (Item.literal ⟨X.sign b, (j, b.1), .var 0⟩) =
+        some (Item.literal a) at ha
+      have he := Item.literal.inj (Option.some.inj ha)
+      rw [← he] at hs
+      exact False.elim (hij (((SignedInterface.mem_tagged_ports X i (j, b.1)).1 hs).1.symm))
+    | succ k =>
+      change none = some (Item.literal a) at ha
+      cases ha
+
+/-- Symmetrically a wire selected at its output copy has only
+position 1 eligible. -/
+theorem wire_selected_output_position (X : SignedInterface Base) {i j : ℕ}
+    (hij : i ≠ j) (b : {b // b ∈ X.ports}) {k : ℕ}
+    {a : Literal (ℕ × Base)}
+    (ha : (wireClause X i j b)[k]? = some (Item.literal a))
+    (hs : a.symbol ∈ (X.tagged j).ports) : k = 1 := by
+  cases k with
+  | zero =>
+    change some (Item.literal ⟨(X.sign b).flip, (i, b.1), .var 0⟩) =
+      some (Item.literal a) at ha
+    have he := Item.literal.inj (Option.some.inj ha)
+    rw [← he] at hs
+    exact False.elim (hij ((SignedInterface.mem_tagged_ports X j (i, b.1)).1 hs).1)
+  | succ k =>
+    cases k with
+    | zero => rfl
+    | succ k =>
+      change none = some (Item.literal a) at ha
+      cases ha
+
 end Tagged
 
 section StarShape
