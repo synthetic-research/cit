@@ -7,7 +7,7 @@ All items are checked by hand. This addendum uses the pilot's notation, not that
 - `X`, `Y`, `Z` are sets of tests;
 - `F` is the focus.
 
-Section and result numbers are those of the pilot at 9ad83ad3.
+Section and result numbers are those of the pilot at 9ad83ad3. The addendum writes `Tight` and "tight types" for the pilot's `Type` and "types", the names proposed for the revised pilot.
 
 ## 1. Corrections
 
@@ -95,7 +95,7 @@ Let `E` be its full subcategory on the arrows whose series is the identity of an
 3. So `up ⊣ ι ⊣ low` (Thm 4.13) is the restriction to `E` of the adjunctions `cod ⊣ id ⊣ dom`, which hold in every arrow category.
 
 *Proof.*
-- **Objects.** `id_R` is a map `⟨U,U⟩ → ⟨U′,U′⟩` exactly when `U ⊆ U′` (Prop 4.3(2)). So the objects of `E` on `R` are the intervals on `R` (Prop 4.9(1)).
+- **Objects.** `id_R` is a map `⟨U,U⟩ → ⟨U′,U′⟩` exactly when `U ⊆ U′`: between tight types the point condition suffices (Prop 4.3(2)), and `id_R ∘ U = U`. So the objects of `E` on `R` are the intervals on `R` (Prop 4.9(1)).
 - **Morphisms.** A morphism from `id_R` to `id_S` in `Tight^→` is a pair `(f₀, f₁)` with `f₁ ∘ id_R = id_S ∘ f₀`, that is, `f₀ = f₁ =: f` as series. Such an `f` is a map at both ends. By Prop 4.9(2), these are exactly the maps of the intervals. Composition and identities agree.
 - **Adjunctions.** In any category `C`, take `g : a → b`.
   - A morphism `g → id_c` is a pair `(f₀, f₁)` with `f₁ ∘ g = f₀`. It is determined by `f₁ ∈ C(b, c)`, so `cod ⊣ id`.
@@ -126,4 +126,4 @@ In other words, it is Day convolution over the poset `0 < 1`, for the promonoida
 ## 6. Paper III errata added by this addendum
 
 - constructions.tex:264: `Σ_d 1/d` is a lower bound (C2).
-- The currying slip C1 is in the note and the pilot, not in Paper III, which cites Hyland and Schalk for currying (Fact 4.7).
+- The currying slip C1 is in the note and the pilot, not in Paper III. Paper III gets currying from its fact on slack types (constructions.tex:301), which cites Hyland and Schalk, Props 4.17 and 5.3.
