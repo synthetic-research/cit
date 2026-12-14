@@ -33,23 +33,17 @@ noncomputable def monoidalStruct (T : TensorPorts B) :
 /-- Every explicit disjoint encoding yields a monoidal structure. -/
 noncomputable def monoidal (T : TensorPorts B) : MonoidalCategory (Prog B) := by
   letI := T.monoidalStruct
-  apply MonoidalCategory.ofTensorHom
-  · exact T.tensor_identity
-  · intros
-    rfl
-  · intros
-    rfl
-  · intro X₁ Y₁ Z₁ X₂ Y₂ Z₂ F H G K
-    exact T.tensor_compose F G H K
-  · intro X₁ X₂ X₃ Y₁ Y₂ Y₃ F G H
-    exact T.associator_naturality F G H
-  · intro X Y F
-    exact T.leftUnitor_naturality F
-  · intro X Y F
-    exact T.rightUnitor_naturality F
-  · intro A C D E
-    exact (Tagged.compose_assoc _ _ _).symm.trans (T.pentagon_arrow A C D E)
-  · exact T.triangle_arrow
+  exact MonoidalCategory.ofTensorHom
+    (id_tensorHom_id := T.tensor_identity)
+    (id_tensorHom := fun _ _ _ _ => rfl)
+    (tensorHom_id := fun _ _ _ _ => rfl)
+    (tensorHom_comp_tensorHom := fun _ _ _ _ _ _ F H G K => T.tensor_compose F G H K)
+    (associator_naturality := fun _ _ _ _ _ _ F G H => T.associator_naturality F G H)
+    (leftUnitor_naturality := fun _ _ F => T.leftUnitor_naturality F)
+    (rightUnitor_naturality := fun _ _ F => T.rightUnitor_naturality F)
+    (pentagon := fun A C D E =>
+      (Tagged.compose_assoc _ _ _).symm.trans (T.pentagon_arrow A C D E))
+    (triangle := T.triangle_arrow)
 
 /-- Symmetry for the very same monoidal structure. Both hexagons
 and naturality are inherited from the exact structural wire laws. -/
