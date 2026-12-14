@@ -93,23 +93,23 @@ here, nothing of it.
 Each observation reads a programme only in part.
 
 \begin{definition}[Observations]\label{def:readings}
-Let $Y$ be a programme, with classes of objects $\pz Y$.
+Let $X$ be a programme, with classes of objects $\pz X$.
 \begin{enumerate}
-\item Its \emph{residuals} $\Res(Y)$ are the set of the labelled
-  configurations of its objects: the labelled lists $p(y)$, up to variants.
-\item Its \emph{counts} $\#(Y)$ give each labelled configuration $K$ the
-  number of classes of objects $y$ with $p(y) \var K$, a cardinal.
+\item Its \emph{residuals} $\Res(X)$ are the set of the labelled
+  configurations of its objects: the labelled lists $p(x)$, up to variants.
+\item Its \emph{counts} $\#(X)$ give each labelled configuration $K$ the
+  number of classes of objects $x$ with $p(x) \var K$, a cardinal.
   \emph{Refined by degree}, they give the number of these classes of each
   degree.
 \item Its \emph{weights} are given by the series it presents,
   \begin{leftdisplay}
-    \mu(Y) := \sum_{\kappa \in \pz Y} \frac{w(y_\kappa)}{|\Aut(y_\kappa)|}\,
-      z^{n(y_\kappa)}\, p(y_\kappa),
+    \mu(X) := \sum_{\kappa \in \pz X} \frac{w(x_\kappa)}{|\Aut(x_\kappa)|}\,
+      z^{n(x_\kappa)}\, p(x_\kappa),
   \end{leftdisplay}
-  with $y_\kappa$ an object of the class $\kappa$. Its coefficient at
+  with $x_\kappa$ an object of the class $\kappa$. Its coefficient at
   $z^n K$ is the sum, a nonnegative real number or $\infty$, of the
-  \emph{groupoid weights} $w(y)/|\Aut(y)|$ of the classes of objects $y$ of
-  degree $n$ with $p(y) \var K$.
+  \emph{groupoid weights} $w(x)/|\Aut(x)|$ of the classes of objects $x$ of
+  degree $n$ with $p(x) \var K$.
 \end{enumerate}
 \end{definition}
 
@@ -180,10 +180,10 @@ infinitely many classes, with the single plain residual $\emptyconf$.
 % is a cycle, proof in the paper
 
 The programme $X_A$ determines the three observations. The counts determine
-the residuals, since $\Res(Y)$ is the set of the labelled configurations
-with a nonzero count. So do the weights when every weight is positive, since
-a class of positive weight has a positive groupoid weight. Neither the
-counts nor the weights determine the other.
+the residuals, since the residuals of a programme are the labelled
+configurations with a nonzero count. So do the weights when every weight is
+positive, since a class of positive weight has a positive groupoid weight.
+Neither the counts nor the weights determine the other.
 
 \begin{proposition}[Counts and weights are independent]\label{prop:hierarchy}
 \leavevmode
