@@ -189,9 +189,9 @@ A \emph{programme} $X$ consists of
 \item a functor $p \colon X \to \Rc$, which gives each object $x$ a labelled
   list $p(x)$ and each morphism $g \colon x \to x'$ a bijection
   $p(g) \colon p(x) \to p(x')$ of positions;
-\item a \emph{weight} $w(x) \in [0, \infty]$ and a \emph{degree}
-  $n(x) \in \{1, 2, \dots\}$ for each object $x$, equal on isomorphic
-  objects;
+\item a \emph{weight} $w(x)$, a nonnegative real number or $\infty$, and a
+  \emph{degree} $n(x) \in \{1, 2, \dots\}$ for each object $x$, equal on
+  isomorphic objects;
 \item a set $\ob(X)$ of expressions, taken up to renaming, its
   \emph{obligations}, which contains every label of every $p(x)$.
 \end{enumerate}
@@ -225,7 +225,8 @@ below, and the kernels are kept (Example~\ref{ex:abstract-group}).
 \begin{definition}[Plain programmes as programmes, sums]\label{def:clauses}
 A plain programme $P$ (Definition~\ref{calculus:plain}) is read as the
 programme whose objects are its indices, with identity morphisms only,
-where $P_i$ is labelled by itself, every weight and degree is $1$, and the
+where the clause $P(i)$ at the index $i$ is labelled by itself, every weight
+and degree is $1$, and the
 obligations are the expressions of $P$, up to renaming. The \emph{sum}
 $X + Y$ of two programmes is their disjoint union, with $p$, weights and
 degrees taken from each, and $\ob(X + Y) := \ob(X) \cup \ob(Y)$. The empty
@@ -419,7 +420,7 @@ Let $X$ be a programme, $A$ a set of symbols and $O$ a set of expressions.
   occurrence map.
 \item An interaction has the \emph{weight} and the \emph{degree}
   \[
-    w(\Gamma) := \prod_v w(x_v) \in [0, \infty], \qquad
+    w(\Gamma) := \prod_v w(x_v), \qquad
     n(\Gamma) := \sum_v n(x_v),
   \]
   with $0 \cdot \infty = 0$. Both are constant on classes, and isomorphic
@@ -743,7 +744,7 @@ lost-eligibility examples of Section~\ref{sec:problem}.
 % (Examples.Eligibility.direct_maximal), at main 8438f77d; by hand: the
 % computation of P_c and its pruning, and item 2, proof in the paper
 
-Lean checks item~(1) for the pruned form of $P_{\sy c}$, given as computed
+Lean checks case~(1) for the pruned form of $P_{\sy c}$, given as computed
 here: $[\sy d]$ is the only class against $T$, on both sides.
 
 \begin{figure}[tbp]

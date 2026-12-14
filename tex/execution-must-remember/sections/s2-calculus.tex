@@ -162,7 +162,7 @@ unifier of $E$.
 % FiniteUnification.Principal.compose_append,
 % FiniteUnification.Principal.solvable_append_iff, at main 8438f77d
 
-Lean proves both items. They are what solving an interaction one part at a
+Lean proves both statements. They are what solving an interaction one part at a
 time needs: (2) solves the parts in turn, and (1) cuts a unifier into
 parts.
 
@@ -225,14 +225,14 @@ this fact.
 \subsection{Plain programmes and interactions}\label{sec:interactions}
 
 \begin{definition}[Plain programmes]\label{calculus:plain}
-A \emph{plain programme} $P = (P_i)_{i \in I}$ is a family of
+A \emph{plain programme} $P = (P(i))_{i \in I}$ is a family of
 configurations indexed by any set $I$, each given by one of its lists; a
 configuration may occur at several indices. The entry at an index $i$ is the
-\emph{clause} $P_i$, and its positions are those of its list. The
+\emph{clause} $P(i)$, and its positions are those of its list. The
 \emph{sum} of two plain programmes is indexed by the pairs $(1, i)$ and
 $(2, j)$:
 \begin{leftdisplay}
-(P + T)_{(1, i)} &:= P_i, \qquad (P + T)_{(2, j)} := T_j.
+(P + T)(1, i) &:= P(i), \qquad (P + T)(2, j) := T(j).
 \end{leftdisplay}
 The empty programme, with no clause, is $\zs$. A configuration $C$ also
 denotes the plain programme whose only clause is $C$, so
@@ -261,13 +261,13 @@ its clauses, renamed apart.
 An \emph{interaction} $\Gamma$ over a plain programme $P$ consists of a
 finite nonempty set of \emph{instances}, an index $i_v$ at each instance
 $v$, and a set of \emph{links}. An \emph{occurrence} $o = (v, r)$ is a
-position $r$ of $P_{i_v}$, and its expression $e_o$ is the expression of
-$P_{i_v}$ at $r$ with its variables renamed apart, $y \mapsto y_v$. A link
+position $r$ of $P(i_v)$, and its expression $e_o$ is the expression of
+$P(i_v)$ at $r$ with its variables renamed apart, $y \mapsto y_v$. A link
 $\{o, o'\}$ is a set of two distinct occurrences, written $o \lk{} o'$, and
 distinct links are disjoint. The occurrences, and the linked ones, are
 \begin{leftdisplay}
 \occ(\Gamma) &:= \{ (v, r) : v \text{ an instance},\ r \text{ a position
-  of } P_{i_v} \},\\
+  of } P(i_v) \},\\
 \linked(\Gamma) &:= \text{the union of the links}.
 \end{leftdisplay}
 A link between literals $f^s(t)$ and $f^{\bar s}(u)$ gives the equation
