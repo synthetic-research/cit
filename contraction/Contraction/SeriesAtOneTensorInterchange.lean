@@ -56,8 +56,7 @@ theorem embeddedSeries_wire (e : B ↪ B)
     have hs : (X.mapPorts e).sign (d b) = X.sign b :=
       X.mapPorts_sign e b.1 b.2 (d b).2
     simp only [Tagged.wireClause, portClause, List.map_cons, List.map_nil,
-      portItem, portLiteral, hpi, hpj, hs]
-    rfl
+      portItem, portLiteral, hpi, hpj, hs] <;> rfl
   unfold Tagged.wireSeries
   rw [← present_port]
   funext C
@@ -75,7 +74,7 @@ theorem embeddedSeries_wire (e : B ↪ B)
         change Configuration.mk (portClause p (Tagged.wireClause X i j a)) = C
         rw [hcl, ha]
         exact b.2)
-  exact (E.tsum_eq (fun _ => (1 : ENNReal))).symm
+  exact E.tsum_eq (fun _ => (1 : ENNReal))
 
 theorem embedArrow_identity (e : B ↪ B) (X : SignedInterface B) :
     embedArrow e (Tagged.identity X) = Tagged.identity (X.mapPorts e) := by
@@ -161,8 +160,7 @@ theorem tensor_compose [DecidableEq B] (T : TensorPorts B)
     (execute ((L.1 + R.1) + (L'.1 + R'.1)) (fun s => A s ∨ D s)) = _
   rw [add_add_add_comm L.1 R.1 L'.1 R'.1,
     execute_independent _ _ A D hL hR, portSeries_add,
-    embedArrow_compose, embedArrow_compose]
-  rfl
+    embedArrow_compose, embedArrow_compose] <;> rfl
 
 
 /-- The ports of the tensor object are the disjoint sum of the
@@ -223,8 +221,7 @@ theorem tensor_wireSeries [DecidableEq B] (T : TensorPorts B)
       change (T.tensorObj X Y).sign (d (.inl b)) = X.sign b at hs
       change Tagged.wireClause (T.tensorObj X Y) i j (d (.inl b)) =
         Tagged.wireClause (X.mapPorts T.left) i j (mappedPortEquiv T.left X b)
-      simp only [Tagged.wireClause, hs, hm]
-      rfl
+      simp only [Tagged.wireClause, hs, hm] <;> rfl
     | inr b =>
       have hs : (T.tensorObj X Y).Allows (T.right b.1)
           (Y.sign b) :=
@@ -234,8 +231,7 @@ theorem tensor_wireSeries [DecidableEq B] (T : TensorPorts B)
       change (T.tensorObj X Y).sign (d (.inr b)) = Y.sign b at hs
       change Tagged.wireClause (T.tensorObj X Y) i j (d (.inr b)) =
         Tagged.wireClause (Y.mapPorts T.right) i j (mappedPortEquiv T.right Y b)
-      simp only [Tagged.wireClause, hs, hm]
-      rfl
+      simp only [Tagged.wireClause, hs, hm] <;> rfl
   have hp : Tagged.wireSeries (T.tensorObj X Y) i j = present P (fun _ => 1) := by
     funext C
     let E : {b : {b // b ∈ X.ports} ⊕ {b // b ∈ Y.ports} //
@@ -249,9 +245,9 @@ theorem tensor_wireSeries [DecidableEq B] (T : TensorPorts B)
         · intro b
           obtain ⟨a, ha⟩ := d.surjective b.1
           refine ⟨⟨a, ?_⟩, Subtype.ext ha⟩
-          rw [← hcl, ha]
+          rw [← hcl a, ha]
           exact b.2)
-    exact E.tsum_eq (fun _ => (1 : ENNReal))
+    exact (E.tsum_eq (fun _ => (1 : ENNReal))).symm
   have reindex_wire (e : B ↪ B) (Z : SignedInterface B) :
       present (Tagged.wireClause (Z.mapPorts e) i j ∘ mappedPortEquiv e Z)
         (fun _ => 1) = Tagged.wireSeries (Z.mapPorts e) i j := by
@@ -260,7 +256,7 @@ theorem tensor_wireSeries [DecidableEq B] (T : TensorPorts B)
       (fun (_ : {b // b ∈ Z.ports}) => Iff.rfl :
         ∀ b, Configuration.mk ((Tagged.wireClause (Z.mapPorts e) i j ∘ mappedPortEquiv e Z) b) = C ↔
           Configuration.mk (Tagged.wireClause (Z.mapPorts e) i j (mappedPortEquiv e Z b)) = C)
-    exact (E.tsum_eq (fun _ => (1 : ENNReal))).symm
+    exact E.tsum_eq (fun _ => (1 : ENNReal))
   rw [hp]
   change present (Sum.elim _ _) (Sum.elim (fun _ => 1) (fun _ => 1)) = _
   rw [present_sum, reindex_wire, reindex_wire]
@@ -273,8 +269,7 @@ theorem tensor_identity [DecidableEq B] (T : TensorPorts B)
   change (embedArrow T.left (Tagged.identity X)).1 +
     (embedArrow T.right (Tagged.identity Y)).1 =
       Tagged.wireSeries (T.tensorObj X Y) 0 1
-  rw [embedArrow_identity, embedArrow_identity, tensor_wireSeries]
-  rfl
+  rw [embedArrow_identity, embedArrow_identity, tensor_wireSeries] <;> rfl
 
 
 end TensorPorts
