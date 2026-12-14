@@ -90,13 +90,13 @@ theorem tsum_fin_product {ι : Type u} (n : ℕ) (w : Fin n → ι → ℝ≥0�
   classical
   induction n with
   | zero =>
-    let e : (Fin 0 → ι) ≃ PUnit :=
-      { toFun := fun _ => PUnit.unit
+    let e : (Fin 0 → ι) ≃ Unit :=
+      { toFun := fun _ => ()
         invFun := fun _ j => Fin.elim0 j
         left_inv := fun f => funext fun j => Fin.elim0 j
         right_inv := fun p => by cases p; rfl }
     calc
-      _ = ∑' p : PUnit, ∏ j : Fin 0, w j (e.symm p j) :=
+      _ = ∑' p : Unit, ∏ j : Fin 0, w j (e.symm p j) :=
         (e.symm.tsum_eq (fun f : Fin 0 → ι => ∏ j, w j (f j))).symm
       _ = _ := by simp
   | succ n ih =>
@@ -221,11 +221,8 @@ theorem collapse_resolvent [DecidableEq Symbol] (f : ι → κ)
     (Q : κ → Clause Symbol) (δ : TranscendentalSyntax.Interaction ι) :
     (collapseIndices f δ).resolvent Q = δ.resolvent (Q ∘ f) := by
   have hu : (collapseIndices f δ).unifier Q = δ.unifier (Q ∘ f) := by
-    unfold TranscendentalSyntax.Interaction.unifier
-    exact congrArg (fun E =>
-      match TotalExecutableUnifier.solve E with
-      | .solved μ _ => some μ
-      | .impossible _ => none) (collapse_equations f Q δ)
+    exact congrArg TranscendentalSyntax.Interaction.unifierOfEquations
+      (collapse_equations f Q δ)
   simp only [TranscendentalSyntax.Interaction.resolvent,
     TranscendentalSyntax.Interaction.resolventWith, hu, collapse_unlinked, collapse_item]
 
@@ -292,7 +289,9 @@ theorem collapse_get (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
     (n : Fin (collapseIndices f δ).instances.length) :
     (collapseIndices f δ).instances.get n =
       f (δ.instances.get ((collapsePositions f δ).symm n)) := by
-  change (δ.instances.map f)[n.val] = f δ.instances[n.val]
+  have hn : n.val < δ.instances.length := by
+    simpa only [collapseIndices, List.length_map] using n.isLt
+  change (δ.instances.map f)[n.val] = f (δ.instances[n.val]'hn)
   rw [List.getElem_map]
 
 /-- Every refined isomorphism induces a collapsed isomorphism. -/
@@ -314,7 +313,7 @@ def collapseIso (f : ι → κ) {δ ε : TranscendentalSyntax.Interaction ι}
 /-- The original index assignment, viewed on the collapsed positions. -/
 def originalIndex (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
     (n : Fin (collapseIndices f δ).instances.length) : ι :=
-  δ.instances[(collapsePositions f δ).symm n]
+  δ.instances.get ((collapsePositions f δ).symm n)
 
 /-- A collapsed isomorphism lifts exactly when it preserves the original
 source indices. The occurrence graph condition is already supplied
@@ -451,7 +450,7 @@ def realizePositions (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
 
 theorem realize_index (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
     (x : Assignments f γ) (n : Fin γ.instances.length) :
-    (realize f γ x).instances[realizePositions f γ x n] = (x n).1 := by
+    (realize f γ x).instances.get (realizePositions f γ x n) = (x n).1 := by
   change (List.ofFn (fun k => (x k).1))[n.val] = (x n).1
   simp
 
@@ -532,7 +531,7 @@ def realizeIso (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
       (realize f γ x).instances.get n
     have he := realize_index f γ x ((realizePositions f γ x).symm n)
     have he' : (realize f γ x).instances.get n = (x ((realizePositions f γ x).symm n)).1 := by
-      simpa only [← Fin.getElem_fin, Equiv.apply_symm_apply] using he
+      simpa only [Equiv.apply_symm_apply] using he
     exact (realize_index f γ y _).trans ((h _).trans he'.symm)
   linked_iff n m p q :=
     e.linked_iff ((realizePositions f γ x).symm n)
