@@ -413,5 +413,35 @@ theorem exists_portPerm_extend [DecidableEq Symbol]
     rfl
   · exact Equiv.Perm.ofSubtype_apply_of_not_mem _ hx
 
+
+/-- Relabelling by the identity permutation has no effect. -/
+theorem portSeries_refl (S : SeriesAtOne Symbol) :
+    portSeries (Equiv.refl Symbol) S = S := by
+  funext C
+  obtain ⟨L, rfl⟩ := Configuration.mk_surjective C
+  change S (Configuration.mk (portClause (Equiv.refl Symbol).symm L)) =
+    S (Configuration.mk L)
+  have he : portItem (Equiv.refl Symbol).symm = id := by
+    funext x
+    cases x <;> rfl
+  unfold portClause
+  rw [he, List.map_id]
+
+/-- Changing the names of internal ports is unobservable when every
+possibly surviving signed source port is fixed. This is the
+fresh-cut invariance law in a common ambient alphabet. -/
+theorem execute_port_fixed_external [DecidableEq Symbol]
+    (p : Equiv.Perm Symbol) (S : SeriesAtOne Symbol) (A : Symbol → Prop)
+    (D : Symbol → Sign → Prop) (hS : SignedSupport S D)
+    (hfix : ∀ s t, D s t → ¬ A s → p s = s) :
+    execute (portSeries p S) (fun s => A (p.symm s)) = execute S A := by
+  rw [execute_port]
+  calc
+    _ = portSeries (Equiv.refl Symbol) (execute S A) :=
+      portSeries_congr_of_signedSupport p (Equiv.refl Symbol) (execute S A)
+        (fun s t => D s t ∧ ¬ A s) (execute_signedSupport S A D hS)
+        (fun s t h => hfix s t h.1 h.2)
+    _ = _ := portSeries_refl _
+
 end SeriesAtOne
 end Contraction
