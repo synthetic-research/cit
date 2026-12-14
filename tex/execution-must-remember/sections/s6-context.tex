@@ -94,16 +94,18 @@ Let $Y$ be a programme, with classes of objects $\pz Y$.
 \item Its \emph{residuals} $\Res(Y)$ are the set of the labelled
   configurations of its objects: the labelled lists $p(y)$, up to variants.
 \item Its \emph{counts} $\#(Y)$ give each labelled configuration $K$ the
-  number of classes $[y] \in \pz Y$ with $p(y) \var K$, a cardinal.
+  number of classes of objects $y$ with $p(y) \var K$, a cardinal.
   \emph{Refined by degree}, they give the number of these classes of each
   degree.
 \item Its \emph{weights} are given by the series it presents,
   \begin{leftdisplay}
-    \mu(Y) := \sum_{[y] \in \pz Y} \frac{w(y)}{|\Aut(y)|}\, z^{n(y)}\, p(y),
+    \mu(Y) := \sum_{\kappa \in \pz Y} \frac{w(y_\kappa)}{|\Aut(y_\kappa)|}\,
+      z^{n(y_\kappa)}\, p(y_\kappa),
   \end{leftdisplay}
-  whose coefficient at $z^n K$ is the sum, in $[0, \infty]$, of the
-  \emph{groupoid weights} $w(y)/|\Aut(y)|$ of the classes $[y]$ of degree
-  $n$ with $p(y) \var K$.
+  with $y_\kappa$ an object of the class $\kappa$. Its coefficient at
+  $z^n K$ is the sum, a nonnegative real number or $\infty$, of the
+  \emph{groupoid weights} $w(y)/|\Aut(y)|$ of the classes of objects $y$ of
+  degree $n$ with $p(y) \var K$.
 \end{enumerate}
 \end{definition}
 
@@ -120,13 +122,12 @@ they compare the plain residuals of two executions, as sets and class by
 class. In examples, $r(X_A) = C_1 + \dots + C_n$ means
 $\#(r(X_A)) = \#(C_1 + \dots + C_n)$: one class for each configuration
 listed, with that configuration as its plain residual;
-$r(X_A) = C_1 + C_2 + \cdots$ lists infinitely many, and $r(X_A) = 0$ says
+$r(X_A) = C_1 + C_2 + \cdots$ lists infinitely many, and $r(X_A) = \zs$ says
 that $X_A$ has no class.
 
 \begin{example}[Two readings]\label{ex:readings}
 On all symbols, under either completion, the programme
-$[\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ of Section~\ref{sec:calculus}
-has one class, and beside $[\sy c^-(\sy b)]$ it has two, in which the clause
+$[\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ has one class, and beside $[\sy c^-(\sy b)]$ it has two, in which the clause
 $[\sy c^+(x), \sy d(x)]$ is linked to $[\sy c^-(\sy a)]$ and to
 $[\sy c^-(\sy b)]$. Each instance has one literal, which is required, so an
 accepted interaction is two instances and one link. In the same way
@@ -160,17 +161,12 @@ covers.
 An execution is \emph{finite} when it has finitely many classes. A finite
 set of residuals is not enough: the execution of
 Example~\ref{ex:abstract-group} has one residual and infinitely many
-classes, and, under either completion, so has
-\begin{leftdisplay}
-  r\bigl([\sy b^+(x), \sy b^-(x)]_{\sy b}\bigr) = \emptyconf + \emptyconf
-    + \cdots.
-\end{leftdisplay}
-Every class of it is a cycle: each instance has both of its literals
-required, hence linked, and a connected multigraph in which every instance
-has degree two is a cycle. Each cycle is solvable, its equations
-identifying the variables of its instances, and cycles of different lengths
-are not isomorphic. The library proves that there are infinitely many
-classes, with the single plain residual $\emptyconf$.
+classes, and so has that of $[\sy b^+(x), \sy b^-(x)]$ on $\sy b$, under
+either completion, whose classes are, as in that example, the cycles of
+links, one of each length, each solvable, its equations identifying the
+variables of its instances: $r([\sy b^+(x), \sy b^-(x)]_{\sy b}) =
+\emptyconf + \emptyconf + \cdots$. The library proves that there are
+infinitely many classes, with the single plain residual $\emptyconf$.
 \end{remark}
 % status: partly Lean: the infinitely many classes and the single plain
 % residual, Examples.Loop.not_finiteClasses,
@@ -206,44 +202,51 @@ counts nor the weights determine the other.
 \end{proposition}
 % status: by hand, proof in the paper
 
-\begin{proof}
-(1) Both literals on $\sy b$ of $[\sy b^+, \sy b^-, \sy e^+]$ have a partner
-among its expressions, so they are required on $\sy b$ under either
-completion, and its $\sy e^+$ is not on $\sy b$. As in
-Example~\ref{ex:abstract-group}, an accepted interaction is a cycle $c_k$ of
-$k \ge 1$ instances, with the $k$ rotations as automorphisms, weight $1$,
-and the residual $E_k$ of its unlinked occurrences of $\sy e^+$, labelled by
-itself; any two cycles of $k$ instances are isomorphic. The clauses $E_k$
-have nothing on $\sy b$, so each class of $(\sum_k E_k)_{\sy b}$ is one
-instance with no link, with the residual $E_k$, the weight $1$ and the
-trivial group. Part~(2) is a calculation, made in
+Part~(1) is the computation of Example~\ref{ex:abstract-group}, with the
+clause $[\sy b^+, \sy b^-, \sy e^+]$ in place of $[\sy c^+, \sy c^-]$, and
+(2) is a calculation; both are made in
 Appendix~\ref{context:app-hierarchy}.
-\end{proof}
 
 In (2), the weights over $[\sy a, \sy d]$ agree, at $1$, and the counts do
-not. The programme $Y'$ has the weights of $X_{\sy b}$,
-$\mu(Y') = \mu(X_{\sy b})$, but not its groups, and the weights of
-$Y'_{\sy e}$ and $X_{\{\sy b, \sy e\}}$ agree over every residual
-(Theorem~\ref{thm:weights}(3) below). With the groups kept,
-$(X_{\sy b})_{\sy e}$ has one class over $[\sy a, \sy d]$, as
-$X_{\{\sy b, \sy e\}}$ does (Example~\ref{ex:executing-twice}). So counts
-need more of the groups than weights do. How much more is the question of
-the rest of this section.
+not. The weights of $Y'_{\sy e}$ and $X_{\{\sy b, \sy e\}}$ agree over
+every residual (Theorem~\ref{thm:weights}(3) below), and with the groups
+kept, $(X_{\sy b})_{\sy e}$ has one class over
+$[\sy a, \sy d]$, as $X_{\{\sy b, \sy e\}}$ does
+(Example~\ref{ex:executing-twice}). So counts need more of the groups than
+weights do. How much more is the question of the rest of this section.
 
 % ---------------------------------------------------------------------------
 \subsection{Forgetting the groups}\label{sec:forgetting}
 % ---------------------------------------------------------------------------
 
 When does a context count the classes rightly although the first stage has
-forgotten its groups? Take
+forgotten its groups? Not always, as the programme of
+Example~\ref{ex:executing-twice} shows.
+
+\begin{example}[Executing twice with the groups forgotten]%
+\label{ex:forgetting-twice}
+Take
 $X := [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-, \sy d]$ of
-Example~\ref{ex:executing-twice}. The class $c_2$ of $X_{\sy b}$ has the
-residual $[\sy e^+, \sy e^+]$ and the group of order $2$ that exchanges its
-two positions. Executed on $\sy e$, the two ways of linking these positions
-to $[\sy e^-, \sy a]$ and to $[\sy e^-, \sy d]$ are exchanged by that group,
-so they form one class, as in $X_{\{\sy b, \sy e\}}$. With the group
-forgotten, nothing exchanges them, and they are two classes
-(Figure~\ref{context:fig-caps}).
+Example~\ref{ex:executing-twice}, and $Y$ a skeletal presentation of
+$X_{\sy b}$. The class of the cycle $\delta_2$ of
+Example~\ref{ex:symmetry} gives $Y$ the clause $[\sy e^+, \sy e^+]$, whose
+group exchanges its two positions (Figure~\ref{remember:fig-cycle}).
+Executed on
+$\sy e$, the two ways of linking these positions to $[\sy e^-, \sy a]$ and
+to $[\sy e^-, \sy d]$ are exchanged by that group, so they form one class
+of $Y_{\sy e}$, as they do in $X_{\{\sy b, \sy e\}}$. With the group
+forgotten, nothing exchanges them: $(Y^\flat)_{\sy e}$ has two classes over
+$[\sy a, \sy d]$ (Figure~\ref{context:fig-caps}(a)), as the plain residual
+programme has in Example~\ref{ex:symmetry}. Likewise
+$(Y^\flat)_{\sy e}$ has three classes over $[\sy a, \sy a, \sy d]$, one for
+each position of the clause $[\sy e^+, \sy e^+, \sy e^+]$ of $\delta_3$
+capped by $[\sy e^-, \sy d]$, where $X_{\{\sy b, \sy e\}}$ has one. So
+forgetting the groups does not commute with execution, even with the labels
+and the obligations kept. In the other order nothing is lost:
+the classes of $\Int_{\sy e}(X)$ are trees, and executing $\sy e$ first
+agrees on counts with executing both, with the groups forgotten or not
+(Theorem~\ref{thm:forgetting}(3) below).
+\end{example}
 
 \begin{figure}[tbp]
 \centering
@@ -276,8 +279,9 @@ forgotten, nothing exchanges them, and they are two classes
 \end{tikzpicture}
 \caption{Executing $X = [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] +
 [\sy e^-, \sy d]$ over the plain residual $[\sy a, \sy d]$. (a) On $\sy b$,
-then on $\sy e$: the clause $[\sy e^+, \sy e^+]$ of the class $c_2$ is
-capped in two ways. With the group of $c_2$ forgotten they are two classes,
+then on $\sy e$: the clause $[\sy e^+, \sy e^+]$ of the class of $\delta_2$
+is capped in two ways. With the group of $\delta_2$ forgotten they are two
+classes,
 since an isomorphism keeps the positions of that clause; with the group
 kept, the exchange of its two positions makes them one. (b) On both symbols
 at once: exchanging the two instances of the cycle carries one way of
@@ -291,15 +295,15 @@ presentation of $X_A$, with representatives $\delta_\kappa$ of the classes
 $\kappa$ of $\Int_A(X)$ (Definition~\ref{def:execution}). The programmes
 $Y + W$ and $Y^\flat + W$ have the same objects and labelled lists, so an
 interaction over one is an interaction over the other, accepted under the
-same conditions, with the same residual; only their isomorphisms differ. We
-write $[\Gamma]^\flat$ and $[\Gamma]$ for its classes in
-$\Int_B(Y^\flat + W)$ and in $\Int_B(Y + W)$. The \emph{comparison}
+same conditions, with the same residual; only their isomorphisms differ.
+The \emph{comparison}
 \begin{leftdisplay}
-  q \colon \pz \Int_B(Y^\flat + W) \to \pz \Int_{A \cup B}(X + W), \qquad
-  [\Gamma]^\flat \mapsto [\Expand(\Gamma)],
+  q \colon \pz \Int_B(Y^\flat + W) \to \pz \Int_{A \cup B}(X + W)
 \end{leftdisplay}
-is well defined, since an isomorphism over $Y^\flat + W$ is one over
-$Y + W$, and expansion is a functor (Proposition~\ref{prop:expand}). For a
+sends the class of $\Gamma$ over $Y^\flat + W$ to the class of
+$\Expand(\Gamma)$. It is well defined, since an isomorphism over
+$Y^\flat + W$ is one over $Y + W$, and expansion is a functor
+(Proposition~\ref{prop:expand}). For a
 labelled configuration $K$, $\St(K)$ and $\Dir(K)$ are the classes of the
 two sides whose residual is a variant of $K$: the \emph{staged} and the
 \emph{direct} classes over $K$.
@@ -322,55 +326,12 @@ $v$ moves to the position $\res(\alpha_v)(r)$.
 \end{definition}
 
 Neither condition depends on the representatives, since two
-representatives of one class are isomorphic. The rotations of the cycles
-$c_m$ of Example~\ref{ex:abstract-group} fix no instance; such
-automorphisms need a cycle.
-
-\begin{lemma}[Rigidity]\label{lem:rigidity}
-Let $\Gamma$ be an interaction over a programme whose groups are trivial,
-such as a plain programme. If $\Gamma$ is admissible on a set of symbols and
-its multigraph is a tree, then its only automorphism is the identity.
-\end{lemma}
-% status: partly Lean: for plain programmes,
-% Interaction.Iso.toFun_eq_self_of_isTree,
-% Interaction.Iso.exists_fixed_of_isTree, at main 8438f77d; by hand:
-% programmes whose groups are trivial, proof in the paper
-
-\begin{proof}
-\emph{In a connected interaction, an automorphism $\alpha = (\phi, g)$ that
-fixes an instance $v$ is the identity.} The morphism $g_v$ is an
-automorphism of $x_v$, hence the identity, so the occurrence map fixes each
-occurrence $(v, p)$. Links are disjoint, so at most one link meets
-$(v, p)$, and the occurrence map carries it onto the link that meets the
-image $(v, p)$: onto itself. So it fixes the other end $(w, p')$ of that
-link, $\phi(w) = w$, and $g_w$ is the identity in turn. By connectedness
-$\phi$ fixes every instance, and every $g_u$ is an identity.
-
-\emph{In a tree, every automorphism $\alpha = (\phi, g)$ fixes an
-instance.} The centre of a finite tree, an instance or a link, is fixed by
-every automorphism of the tree, and $\alpha$ induces one of the multigraph
-of $\Gamma$. If the centre is an instance, we are done. Let it be a link
-$\lambda$ between the occurrences $(v, p)$ and $(w, p')$, and suppose that
-$\phi$ does not fix $v$. Then $\phi$ exchanges $v$ and $w$, and the image of
-$\lambda$ is a link between $v$ and $w$, hence $\lambda$ itself, as a tree
-has no parallel links. So the occurrence map sends $(v, p)$ to $(w, p')$:
-the bijection $p(g_v)$ sends the position $p$ of $x_v$ to the position $p'$
-of $x_w$. As $p(g_v)$ is a morphism of $\Rc$, the label at $(w, p')$ is a
-renaming of the label $\ell$ at $(v, p)$. So $\lambda$ joins $\ell$ to a
-renaming of itself, and admissibility would need $\ell$ to be complementary
-to a renaming of itself, which is impossible, as complementary literals
-have opposite signs (Definition~\ref{def:complementary}).
-\end{proof}
-
-For plain programmes the library proves the lemma with neither solvability
-nor a completion assumed. The hypothesis on the groups is needed: an
-interaction with one instance of an object $x$ and no link is a tree, and
-its automorphisms are those of $x$. The argument for the central link is
-close to one of Girard's: in a tree, an automorphism that exchanges two
-unlinked occurrences reverses the path between them, so that either the
-middle link of the path would join two equal literals, which
-complementarity forbids, or its middle clause would have two equal
-expressions \cite[p.~8]{Girard2017TS1}.
+representatives of one class are isomorphic. Over a programme whose groups
+are trivial, an automorphism other than the identity needs a cycle: an
+admissible interaction whose multigraph is a tree has no automorphism but
+the identity (Lemma~\ref{lem:rigidity}, in
+Appendix~\ref{context:app-rigidity}), while the rotations of the cycles
+$c_m$ of Example~\ref{ex:abstract-group} fix no instance.
 
 \begin{theorem}[Forgetting the groups]\label{thm:forgetting}
 In the setting above:
@@ -380,10 +341,10 @@ In the setting above:
   \begin{leftdisplay}
     \Res\bigl((Y^\flat + W)_B\bigr) = \Res\bigl((X + W)_{A \cup B}\bigr).
   \end{leftdisplay}
-\item \emph{Counts.} The fibre of $q$ through $[\Gamma]^\flat$ is the
-  finite set $\{[\Gamma^\alpha]^\flat : \alpha\}$ of the classes of the
-  reattachments of $\Gamma$. So $q$ is injective at $[\Gamma]^\flat$ exactly
-  when $\rigex$ holds at $\Gamma$. Moreover
+\item \emph{Counts.} The fibre of $q$ through the class of $\Gamma$ is
+  the finite set of the classes of the reattachments $\Gamma^\alpha$ of
+  $\Gamma$, over $Y^\flat + W$. So $q$ is injective at the class of
+  $\Gamma$ exactly when $\rigex$ holds at $\Gamma$. Moreover
   $\#((Y^\flat + W)_B) = \#((X + W)_{A \cup B})$ exactly when $q$ is
   injective over every $K$ for which $\Dir(K)$ is finite; at such a $K$
   where $q$ is not injective, $\St(K)$ has more elements than $\Dir(K)$.
@@ -423,174 +384,44 @@ $A \subseteq B$ and programmes whose groups are trivial, the library proves
 (1), (2) with the counts from injectivity over every residual, and the
 sufficiency of $\rigpub{A}{B}$ with its tree and finite cases.
 
-Rigidity is sufficient for counts, not necessary.
-
-\begin{remark}[Rigidity is not necessary for counts]%
-\label{rem:rig-not-necessary}
-Let $X$ be the plain programme
-$[\sy b^+, \sy b^-, \sy e^+] + [\sy b^+, \sy b^-]$, with $A = \{\sy b\}$
-and $B = \Sym$. The cycle of two instances of $[\sy b^+, \sy b^-, \sy e^+]$
-is a class of $\Int_{\sy b}(X)$, and its rotation exchanges its two
-unlinked occurrences of $\sy e^+$, so $\rigpub{A}{B}$ fails. Yet the counts
-agree against every $W$ free of $A$. Let $K$ be a labelled configuration
-with $\Dir(K)$ finite. Every literal on $\sy b$ is required, and is linked
-only to a clause of $X$, since $W$ is free of $\sy b$; so a class in
-$\Dir(K)$ that met a clause of $X$ would contain a cycle of links on
-$\sy b$. Putting a new instance of $[\sy b^+, \sy b^-]$ in the middle of
-one of its links keeps it connected, solvable, since the clauses of $X$
-are ground, and complete, and keeps its residual; doing so any number of
-times would give infinitely many classes in $\Dir(K)$. So no class in
-$\Dir(K)$ meets a clause of $X$, and no class in $\St(K)$ has a residual
-instance, since its expansion would meet one. On interactions over $W$
-alone, $q$ is injective, and Theorem~\ref{thm:forgetting}(2) applies.
-\end{remark}
-
-For a plain module, Theorem~\ref{thm:forgetting} reads as follows.
-
-\begin{corollary}[Modules on counts]\label{cor:modules-counts}
-Let $P$ be a plain module with private symbols $H$, $Y$ a skeletal
-presentation of $P_H$, and $T$ a plain context.
-\begin{enumerate}
-\item The comparison $q$ is injective for every plain context exactly when
-  $\rigpub{H}{\Sym}$ holds for $P$: every automorphism of every class of
-  $\Int_H(P)$ fixes its unlinked occurrences whose labels are public
-  literals. Then $\#((Y^\flat + T)_{\Sym}) = \#((P + T)_{\Sym})$ for every
-  $T$, in particular when $\Int_H(P)$ has finitely many classes.
-\item At a given $T$, the counts agree exactly when $q$ is injective over
-  every residual with finitely many classes in $(P + T)_{\Sym}$; otherwise
-  the side with the groups forgotten has more classes over some such
-  residual.
-\item \emph{Recovery.} $\#((Y^\flat)_{\Sym}) = \#(P_{\Sym})$ when $\rigex$
-  holds at every interaction over $Y^\flat$ accepted on $\Sym$.
-\end{enumerate}
-\end{corollary}
-% status: partly Lean: for plain contexts on counts under rigid_pub(H, S),
-% EnrichedObject.hiding_sameCounts_of_rigidPub,
-% EnrichedObject.injectiveOn_of_countsAgree, with
-% EnrichedObject.embedding_union, at main 8438f77d; by hand: the rest, proof
-% in the paper
-
-\begin{proof}
-This is Theorem~\ref{thm:forgetting} with $X = P$, $A = H$, $B = \Sym$ and
-$W = T$, which is free of $H$. The public symbols are those of
-$\Sym \setminus H$, and the probe of its proof is a plain context. For (3),
-take $T = 0$; by (2) of the theorem, $q$ is then a bijection that keeps
-residuals.
-\end{proof}
-
-With the groups forgotten, the laws of Section~\ref{sec:staging} hold on
-sets, and on counts under rigidity. For programmes whose groups are
-trivial, $\aps$ and $\apc$ compare their skeletal presentations
-(Definition~\ref{def:ctx-equiv}).
-
-\begin{corollary}[The laws with the groups forgotten]%
-\label{cor:forgetting-laws}
-Let $X$, $Z$ and $V$ be programmes and $A$, $B$, $H$ sets of symbols.
-\begin{enumerate}
-\item[\textup{(i)}] \emph{Staging.}
-  $(((X_A)^\flat)_B)^\flat \aps (X_{A \cup B})^\flat$, and both have the
-  obligations $\ob(X)$. They are related by $\apc$ exactly when $q$, with
-  $W = 0$, is injective over every labelled configuration with finitely
-  many classes in $X_{A \cup B}$; in particular when $\rigpub{A}{B}$ holds
-  for $X$.
-\item[\textup{(ii)}] \emph{Congruence.} If $X \cxs{H} Z$, then
-  $(X_A)^\flat \cxs{H \cup A} (Z_A)^\flat$. If $X \cxc{H} Z$ and
-  $\rigpub{A}{\Sym}$ holds for $X$ and for $Z$, then
-  $(X_A)^\flat \cxc{H \cup A} (Z_A)^\flat$.
-\item[\textup{(iii)}] \emph{Associativity.} If $V$ is free of $A$ and $X$
-  is free of $B$, the programmes $((((X + Z)_A)^\flat + V)_B)^\flat$ and
-  $((X + ((Z + V)_B)^\flat)_A)^\flat$ are related by $\aps$, and by $\apc$
-  when $\rigpub{A}{B}$ holds for $X + Z$ and $\rigpub{B}{A}$ for $Z + V$.
-\item[\textup{(iv)}] \emph{Idempotence.}
-  $(((X_A)^\flat)_A)^\flat \apc (X_A)^\flat$.
-\end{enumerate}
-\end{corollary}
-% status: partly Lean: for programmes whose clauses carry no groups,
-% EnrichedObject.hide_hide_sameClauses,
-% EnrichedObject.hide_or_sameClauses_hide_hide,
-% EnrichedObject.hide_hide_sameCounts,
-% EnrichedObject.ContextEquivE.hide_symbol,
-% EnrichedObject.ContextEquivN.hide_symbol,
-% EnrichedObject.compose_assoc_sameClauses,
-% EnrichedObject.compose_assoc_sameCounts, EnrichedObject.hide_hide_self, at
-% main 8438f77d; by hand: the general case and the criterion in (i), proof
-% in the paper
-
-Each item is Theorem~\ref{thm:forgetting} applied to a law of
-Corollary~\ref{cor:laws} (Appendix~\ref{context:app-forgetting-laws}). For
-programmes whose groups are trivial, the library proves (i) to (iv) in a
-finer reading, which keeps labels and asks for equal obligations.
-
-\begin{example}[Executing twice with the groups forgotten]%
-\label{ex:forgetting-twice}
-Take $X$ of Example~\ref{ex:executing-twice}, and $Y$ a skeletal
-presentation of $X_{\sy b}$. The class $c_2$ gives $Y$ the clause
-$[\sy e^+, \sy e^+]$, whose group exchanges its two positions. In
-$(Y^\flat)_{\sy e}$, capping position~$1$ with $[\sy e^-, \sy a]$ and
-position~$2$ with $[\sy e^-, \sy d]$, or the converse, gives two classes
-over $[\sy a, \sy d]$ (Figure~\ref{context:fig-caps}(a)). In
-$(Y_{\sy e})^\flat$, which is $(X_{\{\sy b, \sy e\}})^\flat$ up to
-$\simeq$, there is one. Likewise $(Y^\flat)_{\sy e}$ has three classes over
-$[\sy a, \sy a, \sy d]$, one for each position of
-$[\sy e^+, \sy e^+, \sy e^+]$ capped by $[\sy e^-, \sy d]$, and
-$X_{\{\sy b, \sy e\}}$ has one. So forgetting the groups does not commute
-with execution, and $\rigpub{\{\sy b\}}{\{\sy e\}}$ fails for $X$: the
-rotation of $c_2$ exchanges its two unlinked occurrences of $\sy e^+$. The
-classes of $\Int_{\sy e}(X)$ are trees, and executing $\sy e$ first agrees
-with executing both, with the groups forgotten or not.
-
-Add the clause $[\sy b^+, \sy b^-]$ to $X$. Among the classes over
-$[\sy a, \sy d]$ with $k$ instances of it, a direct class is a cycle of the
-two instances of $[\sy b^+, \sy b^-, \sy e^+]$ and the $k$ others, capped;
-it is fixed by the number $i$ of instances of $[\sy b^+, \sy b^-]$ that
-follow the instance capped by $\sy a$ before the other: $k + 1$ classes. A
-class of $\Int_{\sy b}(X)$ with two unlinked occurrences of $\sy e^+$ and
-$k$ instances of $[\sy b^+, \sy b^-]$ is fixed by the unordered pair
-$\{i, k - i\}$, and its group is trivial, unless $i = k - i$, when it has
-order~$2$ and exchanges the two positions. So $(Y^\flat)_{\sy e}$ has
-$2(\lfloor k/2 \rfloor + 1)$ classes over $[\sy a, \sy d]$ with $k$ such
-instances, one more than the $k + 1$ direct classes when $k$ is even.
-Summed over $k$, both sides have infinitely many classes over every
-residual that occurs, and countably many, so the counts agree, and the two
-programmes of Corollary~\ref{cor:forgetting-laws}(i) are related by $\apc$;
-yet $q$ is not injective. This is why the criterion of
-Theorem~\ref{thm:forgetting}(2) reads only the residuals with finitely many
-direct classes.
-\end{example}
-
-\begin{remark}[The counting obstruction]\label{rem:counting-obstruction}
-The two classes of $(Y^\flat)_{\sy e}$ over $[\sy a, \sy d]$ in
-Example~\ref{ex:forgetting-twice} differ only in which position of
-$[\sy e^+, \sy e^+]$ each cap is linked to. The labels and the obligations
-are the same at both positions, so no change to labels or obligations
-identifies the two classes. The group of the class does: with it, the two
-are one (Corollary~\ref{cor:one-execution}). By
-Theorem~\ref{thm:forgetting}(2), forgetting the groups adds classes only
-through automorphisms of classes of $\Int_A(X)$ that move occurrences
-linked in the second stage, and it changes the count over a residual
-exactly when the residual has finitely many direct classes and one of its
-staged interactions has a reattachment that is not isomorphic to it. So
-witness symmetry is necessary for forgetting the groups to change counts,
-but not sufficient (Remark~\ref{rem:rig-not-necessary}). For plain staging
-it is one of the mechanisms that a failure on counts can exhibit,
-competition being another (Proposition~\ref{prop:classification}).
-\end{remark}
+In Example~\ref{ex:forgetting-twice}, $\rigpub{\{\sy b\}}{\{\sy e\}}$
+fails for $X$, since the rotation of $\delta_2$ exchanges its two unlinked
+occurrences of $\sy e^+$, and the counts differ; only the group identifies
+the two classes over $[\sy a, \sy d]$. Rigidity is sufficient for counts,
+not necessary, and witness symmetry is necessary for forgetting the groups
+to change counts, but not sufficient (Remarks~\ref{rem:rig-not-necessary}
+and~\ref{rem:counting-obstruction}, in
+Appendix~\ref{context:app-rig-not-necessary}). For plain modules and
+contexts, and for the laws of Section~\ref{sec:staging}, the theorem gives
+Corollaries~\ref{cor:modules-counts} and~\ref{cor:forgetting-laws}, in
+Appendix~\ref{context:app-forgetting-laws}: with the groups forgotten, the
+laws hold on sets, and on counts under rigidity.
 
 % ---------------------------------------------------------------------------
 \subsection{Weights}\label{sec:weights}
 % ---------------------------------------------------------------------------
 
-Forgetting the groups loses counts. Does it lose weights? In
-Figure~\ref{context:fig-caps}(a), give the clause $[\sy e^+, \sy e^+]$ the
-weight $1/2$, the inverse of the order of the group it forgot: the two
-cappings weigh $1/2$ each, together $1$, the weight of the one direct
-class. This is no accident. Weighing a class by the inverse of the order of
-its group counts a groupoid as Baez and Dolan do \cite{BaezDolan2001}, and
-that count does not see how a class splits when part of its group is
-forgotten. If a finite group $G$ acts on a finite set $S$, the classes of
-the groupoid with the objects $S$ and the morphisms $g \colon s \to gs$ are
-the orbits, with the stabilisers as automorphism groups, and by the
-orbit--stabiliser theorem
+Forgetting the groups loses counts. Does it lose weights?
+
+\begin{example}[Executing twice, in weight]\label{ex:weights-twice}
+In Example~\ref{ex:forgetting-twice}, forget the group of the class of each
+cycle $\delta_k$ in $X_{\sy b}$, but divide the weight of its clause by
+$k$, the order of that group. Over $[\sy a, \sy d]$, the two classes of the second stage, on
+$\sy e$, have trivial groups and weigh $1/2$ each, in total $1$, the weight
+of the one class of $X_{\{\sy b, \sy e\}}$, whose group is trivial. Over
+$[\sy a, \sy a, \sy d]$, the three classes of the second stage weigh $1/3$
+each, in total $1$ again, the weight of the one direct class, whose group
+is trivial. So the weights agree over these residuals, although the counts
+differ.
+\end{example}
+
+This is no accident. Weighing a class by the inverse of the order of its
+group counts a groupoid as Baez and Dolan do \cite{BaezDolan2001}, and that
+count does not see how a class splits when part of its group is forgotten.
+If a finite group $G$ acts on a finite set $S$, the classes of the groupoid
+with the objects $S$ and the morphisms $g \colon s \to gs$ are the orbits,
+with the stabilisers as automorphism groups, and by the orbit--stabiliser
+theorem
 \begin{leftdisplay}
   \sum_{\text{orbits } \mathcal{O}} \frac{1}{|\mathrm{Stab}(\mathcal{O})|}
   = \sum_{\text{orbits } \mathcal{O}} \frac{|\mathcal{O}|}{|G|}
@@ -601,7 +432,23 @@ $\mathcal{O}$. Restricting to a subgroup $G' \le G$ splits each orbit of $G$
 into orbits of $G'$, and multiplies the total by $|G|/|G'|$, however the
 orbits split.
 
-For a programme $Z$ with a skeletal presentation $(L, O, w, G)$, let
+The classes of interactions are such orbits. For a programme $Z$ with a
+skeletal presentation $(L, O, w, G)$ and a set $J'$ of its indices, let
+$Z^{J'}$ be $Z$ with the groups $G_j$, $j \in J'$, made trivial and their
+weights divided by $|G_j|$. Over $Z$ and over $Z^{J'}$ the interactions are
+the same, accepted under the same conditions. An isomorphism keeps the
+index of each instance, since distinct indices of a skeletal presentation
+are not isomorphic, so the \emph{index counts} of an interaction, its
+numbers $t_j$ of instances of each index $j$, are the same on each class.
+With the index counts fixed, the classes over $Z$ are the orbits of the
+group $\prod_j (G_j \wr \mathfrak{S}_{t_j})$ on a finite set of
+interactions, and those over $Z^{J'}$ the orbits of its subgroup whose
+components at the indices in $J'$ are trivial. So the groupoid weights of
+the classes over $Z^{J'}$ inside a class over $Z$ add up to the groupoid
+weight of that class, and $\mu(Z^{J'}_B) = \mu(Z_B)$ for every set of
+symbols $B$ (Lemma~\ref{lem:orbit-stabiliser}, in
+Appendix~\ref{context:app-orbit-stabiliser}). When $J'$ is the set of all
+indices, $Z^{J'}$ is
 \begin{leftdisplay}
   Z' := \bigl(L, O, (w_j / |G_j|)_j, 1\bigr),
 \end{leftdisplay}
@@ -613,101 +460,29 @@ a labelled list of $K$, the weight $c$, the degree $n$ and the trivial
 group. Its series is $\mu(Z)$ again, and its obligations contain its
 labels, since these are labels of $Z$.
 
-\begin{lemma}[Orbits and stabilisers]\label{lem:orbit-stabiliser}
-Let $Z$ be a programme with a skeletal presentation $(L, O, w, G)$, and $J'$
-a set of its indices. Let $Z^{J'}$ be $Z$ with the groups $G_j$, $j \in J'$,
-made trivial and their weights divided by $|G_j|$. For every set of symbols
-$B$, the interactions over $Z$ and over $Z^{J'}$ are the same, accepted
-under the same conditions, with the same residuals, and every class of
-$\Int_B(Z^{J'})$ lies in one class of $\Int_B(Z)$. For each
-$\Gamma \in \Int_B(Z)$, with $t_j$ instances of each index $j$,
-\begin{leftdisplay}
-  \sum_{[\Delta]} \frac{1}{|\Aut_{Z^{J'}}(\Delta)|}
-  = \frac{\prod_{j \in J'} |G_j|^{t_j}}{|\Aut_Z(\Gamma)|},
-  \qquad
-  \sum_{[\Delta]} \frac{w_{Z^{J'}}(\Delta)}{|\Aut_{Z^{J'}}(\Delta)|}
-  = \frac{w_Z(\Gamma)}{|\Aut_Z(\Gamma)|},
-\end{leftdisplay}
-the sums running over the classes of $\Int_B(Z^{J'})$ contained in the
-class of $\Gamma$. Hence $\mu(Z^{J'}_B) = \mu(Z_B)$.
-\end{lemma}
-% status: partly Lean: for Z the sum of a residual programme and a programme
-% whose clauses carry no groups, with J' the indices of the residual
-% programme and A in B, Contraction.finsum_inv_autCard_symmetricClass,
-% Contraction.tsum_inv_autCard_fibre, Contraction.tsum_groupoidWeight_fibre,
-% at main 8438f77d; by hand: the general statement, proof in the paper
-
-\begin{proof}
-An interaction assigns an index to each instance, and its acceptance and
-residual read only the labelled lists and the obligations, which $Z$ and
-$Z^{J'}$ share. An isomorphism $(\phi, g)$ between interactions over $Z$
-keeps the index of each instance, since distinct indices of a skeletal
-presentation are not isomorphic, and has $g_v \in G_{j(v)}$; over $Z^{J'}$
-it has, in addition, $g_v = 1$ whenever $j(v) \in J'$. So each class of
-$\Int_B(Z^{J'})$ lies in one class of $\Int_B(Z)$, and \emph{the index
-counts} $t = (t_j)_j$ are constant on classes.
-
-Fix the index counts $t$ of $\Gamma$, a set $I$ of $\sum_j t_j$ instances
-with $t_j$ of them assigned the index $j$, and the set $T$ of the
-interactions in $\Int_B(Z)$ with these instances. It is finite, since an
-interaction in $T$ is fixed by its links, a set of pairs of the finitely
-many occurrences. The group
-\begin{leftdisplay}
-  H := \prod_j \bigl(G_j \wr \mathfrak{S}_{t_j}\bigr)
-\end{leftdisplay}
-of the pairs $(\phi, g)$ of a permutation $\phi$ of $I$ that keeps indices
-and elements $g_v \in G_{j(v)}$, composed as isomorphisms are, acts on $T$:
-$(\phi, g)$ sends $\Delta$ to its image under the isomorphism $(\phi, g)$,
-which is accepted (Lemma~\ref{lem:transport}). Every interaction with the
-index counts $t$ is isomorphic to one in $T$, by renaming its instances, and
-the isomorphisms between interactions in $T$ are exactly the elements of
-$H$. So the classes of $\Int_B(Z)$ with the index counts $t$ are the orbits
-of $H$ on $T$, and $\Aut_Z(\Delta)$ is the stabiliser of $\Delta$. In the
-same way, the classes of $\Int_B(Z^{J'})$ with the index counts $t$ are the
-orbits on $T$ of the subgroup $H'$ of the $(\phi, g)$ with $g_v = 1$
-whenever $j(v) \in J'$, with the stabilisers in $H'$ as automorphism
-groups. By the orbit--stabiliser theorem, for the orbit $\mathcal{O}$ of
-$\Gamma$ under $H$,
-\begin{leftdisplay}
-  \sum_{\mathcal{O}' \subseteq \mathcal{O}}
-    \frac{1}{|\mathrm{Stab}_{H'}(\mathcal{O}')|}
-  = \sum_{\mathcal{O}' \subseteq \mathcal{O}} \frac{|\mathcal{O}'|}{|H'|}
-  = \frac{|\mathcal{O}|}{|H'|}
-  = \frac{|H|}{|H'|} \cdot \frac{1}{|\mathrm{Stab}_H(\Gamma)|},
-\end{leftdisplay}
-the sums running over the orbits $\mathcal{O}'$ of $H'$ contained in
-$\mathcal{O}$, and $|H| / |H'| = \prod_{j \in J'} |G_j|^{t_j}$. This is the
-first identity. Every interaction with the index counts $t$ has the weight
-$w_Z = \prod_j w_j^{t_j}$ over $Z$, and
-$w_Z / \prod_{j \in J'} |G_j|^{t_j}$ over $Z^{J'}$; in $[0, \infty]$, with
-$0 \cdot \infty = 0$, dividing by a positive integer commutes with these
-products. Multiplying the first identity by the weight over $Z^{J'}$ gives
-the second. The classes of $\Int_B(Z^{J'})$ are partitioned by the classes
-of $\Int_B(Z)$ that contain them, with the same residuals and degrees, and
-sums in $[0, \infty]$ may be regrouped; so $\mu(Z^{J'}_B) = \mu(Z_B)$.
-\end{proof}
-
 \begin{theorem}[Weights]\label{thm:weights}
 Let $Z$ be a programme with a skeletal presentation, and $B$ a set of
 symbols.
 \begin{enumerate}
 \item \emph{The groups as weights.} $\mu(Z_B) = \mu(Z'_B)$.
-\item \emph{Presentations.} Let $H$ be a set of symbols, and $Z_1$ and
-  $Z_2$ programmes with skeletal presentations such that
-  $\mu(Z_1) = \mu(Z_2)$ and their obligations agree once the expressions
-  inert for $H$ are removed. Then $(Z_1 + W)_B$ and $(Z_2 + W)_B$ have the
-  same weights for every $W$ free of $H$. In particular
+\item \emph{Presentations.} Let $H$ be a set of symbols, and $Z^{(1)}$
+  and $Z^{(2)}$ programmes with skeletal presentations such that
+  $\mu(Z^{(1)}) = \mu(Z^{(2)})$ and their obligations agree once the
+  expressions inert for $H$ are removed. Then $(Z^{(1)} + W)_B$ and
+  $(Z^{(2)} + W)_B$ have the same weights for every $W$ free of $H$. In particular
   $\mu((\mu(Z) + W)_B) = \mu((Z + W)_B)$ for every programme $W$, with
   $\mu(Z)$ read as a programme.
 \item \emph{Contextual staging in weight.} In the setting of
   Section~\ref{sec:forgetting}, with no hypothesis on $A$ and $B$, for
-  every class $[\Gamma]$ of $\Int_B(Y + W)$,
+  every interaction $\Gamma$ accepted over $Y + W$ on $B$,
   \begin{leftdisplay}
-    \sum_{[\Delta]^\flat \subseteq [\Gamma]}
-      \frac{1}{|\Aut_{Y^\flat + W}(\Delta)|}
+    \sum_{\Delta} \frac{1}{|\Aut_{Y^\flat + W}(\Delta)|}
     = \frac{\prod_v |\Aut(\delta_{\kappa(v)})|}{|\Aut(\Gamma)|},
   \end{leftdisplay}
-  the product running over the residual instances, and
+  the sum running over one interaction $\Delta$ in each class of
+  $\Int_B(Y^\flat + W)$ contained in the class of $\Gamma$ in
+  $\Int_B(Y + W)$, and the product over the residual instances $v$ of
+  $\Gamma$, at the indices $\kappa(v)$ of $Y$; and
   \begin{leftdisplay}
     \mu\bigl((Y' + W)_B\bigr) = \mu\bigl((X + W)_{A \cup B}\bigr).
   \end{leftdisplay}
@@ -727,14 +502,13 @@ since $Y^{J'} + W$ has the classes of $Y^\flat + W$. By the same lemma,
 $\mu((Y' + W)_B) = \mu((Y + W)_B)$, and by Theorem~\ref{thm:staging} and
 Corollary~\ref{cor:one-execution}, $(Y + W)_B \simeq (X + W)_{A \cup B}$;
 an equivalence over $\Rc$ keeps weights, automorphism groups up to
-isomorphism, degrees, and residuals up to variants. For (2)
-(Appendix~\ref{context:app-weights}), Lemma~\ref{lem:pruning} removes the
-inert expressions and Lemma~\ref{lem:orbit-stabiliser} makes the groups
-trivial. Then each index of $Z_1$ is sent to the index of $\mu(Z_1)$ with
-the same degree and a variant labelled list, and the classes above a class
-$[\bar\Gamma]$ over $\mu(Z_1) + W$ are the orbits of $\Aut(\bar\Gamma)$ on
-the choices of an index above each of its instances, which the
-orbit--stabiliser theorem sums to the groupoid weight of $\bar\Gamma$.
+isomorphism, degrees, and residuals up to variants. Part~(2) is proved in
+Appendix~\ref{context:app-weights}: once Lemma~\ref{lem:pruning} has
+removed the inert expressions and the groups are made trivial, the classes
+over $Z^{(1)} + W$ above the class of an interaction $\bar\Gamma$ over
+$\mu(Z^{(1)}) + W$ are the orbits of $\Aut(\bar\Gamma)$ on the choices of
+an index above each of its instances, and their groupoid weights add up to
+that of $\bar\Gamma$.
 \end{proof}
 
 For $A \subseteq B$ and programmes whose groups are trivial, the library
@@ -743,59 +517,14 @@ proves (3). So execution keeps one structure at three levels: the residuals
 equivalence, when each residual clause carries the automorphism group of
 its class (Theorem~\ref{thm:staging}); and the cardinality of that
 groupoid, in the sense of Baez and Dolan, which the groupoid weights compute
-from the orders of the groups alone. With all weights~$1$, the coefficient
-of $z^n K$ in $\mu((X + W)_{A \cup B})$ is the cardinality of the part of
-the groupoid whose classes have degree $n$ and residuals variants of $K$,
-and by the first identity of (3) it is computed by $(Y' + W)_B$, where each
-class of $\Int_B(Y + W)$ contributes $1/|\Aut(\Gamma)|$. The laws of
-composition follow in weight, with $X \simeq^H_\mu Z$ the equality of
-weights against every context free of $H$
-(Definition~\ref{def:ctx-equiv}).
-
-\begin{corollary}[The weighted laws]\label{cor:weighted-laws}
-Let $X$, $Z$ and $V$ be programmes, and $A$, $B$ and $H$ sets of symbols.
-\begin{enumerate}
-\item[\textup{(i)}] \emph{Congruence.} If $X \simeq^H_\mu Z$, then
-  $X + V \simeq^H_\mu Z + V$ for $V$ free of $H$, and
-  $(X_A)' \simeq^{H \cup A}_\mu (Z_A)'$, the primes taken on skeletal
-  presentations.
-\item[\textup{(ii)}] \emph{Staging.}
-  $\mu(((X_A)')_B) = \mu(X_{A \cup B}) = \mu(((X_B)')_A)$.
-\item[\textup{(iii)}] \emph{Associativity.} If $V$ is free of $A$ and $X$
-  is free of $B$,
-  $\mu(((((X + Z)_A)' + V)_B) = \mu((X + ((Z + V)_B)')_A)$.
-\item[\textup{(iv)}] \emph{Idempotence.} $\mu(((X_A)')_A) = \mu(X_A)$.
-\end{enumerate}
-\end{corollary}
-% status: by hand, proof in the paper
-
-Each item is Theorem~\ref{thm:weights}(3) with a suitable context, followed
-by a law of Corollary~\ref{cor:laws}
-(Appendix~\ref{context:app-weighted-laws}). So the laws of composition hold
-in weight with no rigidity hypothesis, for the representation that keeps
-only the orders of the groups.
-
-\begin{example}[Executing twice, in weight]\label{ex:weights-twice}
-Take $X$ of Example~\ref{ex:executing-twice}, with all weights~$1$, and
-$Y$ a skeletal presentation of $X_{\sy b}$. The class $c_2$ has two
-automorphisms, so the clause $[\sy e^+, \sy e^+]$ of $Y'$ has the weight
-$1/2$. Over $[\sy a, \sy d]$, the two classes of $(Y')_{\sy e}$ of
-Example~\ref{ex:forgetting-twice} have trivial groups and weigh $1/2$ each,
-in total $1$, and $X_{\{\sy b, \sy e\}}$ has one class, with a trivial
-group, of weight $1$. Over $[\sy a, \sy a, \sy d]$, the three classes of
-$(Y')_{\sy e}$ weigh $1/3$ each, and the one class of
-$X_{\{\sy b, \sy e\}}$ weighs $1$. So
-$\mu((Y')_{\sy e}) = \mu((X_{\sy b})_{\sy e}) = \mu(X_{\{\sy b, \sy e\}})$
-over these residuals, as Theorems~\ref{thm:weights}(3)
-and~\ref{thm:staging} say for all of them, although the counts differ. With
-the clause $[\sy b^+, \sy b^-]$ added, the weight over $[\sy a, \sy d]$ with
-$k$ instances of it is $k + 1$ on both sides: in $(Y')_{\sy e}$, the two
-cappings of a class with $i \ne k - i$ weigh $1$ each, and those of the
-class with $i = k - i$ weigh $1/2$ each. With the groups kept, $Y_{\sy e}$
-has $k + 1$ classes over $[\sy a, \sy d]$ with $k$ such instances, as the
-direct side does: the two cappings of the class with $i = k - i$ are
-isomorphic over $Y$, through the half rotation.
-\end{example}
+from the orders of the groups alone. In Example~\ref{ex:weights-twice}, the
+first stage with the divided weights is $Y'$, and (3) says that its second
+stage has the weights of $X_{\{\sy b, \sy e\}}$ over every residual. The
+laws of composition therefore hold in weight with no rigidity hypothesis,
+for the representation that keeps only the orders of the groups, with
+$X \simeq^H_\mu Z$ the equality of weights against every context free of
+$H$ (Definition~\ref{def:ctx-equiv}); Corollary~\ref{cor:weighted-laws},
+in Appendix~\ref{context:app-weighted-laws}, states them.
 
 Is $1/|\Aut|$ the only weight that makes staging exact? On the cycles of
 Proposition~\ref{prop:hierarchy}(1), it is.
@@ -805,43 +534,30 @@ Suppose that each class $\delta$ has a weight $\varpi(\delta)$, equal to
 $w(\delta)$ when $\Aut(\delta)$ is trivial, that the representation of
 $X_A$ gives the clause of each class its weight, with trivial groups, and
 that the second identity of Theorem~\ref{thm:weights}(3) holds for these
-weights. For $m \ge 1$, let $c_m$ be the cycle of $m$ instances of the
-clause $[\sy b^+, \sy b^-, \sy e^+]$ with weight $1$, a class of its
-execution on $\sy b$. Then $\varpi(c_m) = 1/m = w(c_m)/|\Aut(c_m)|$. In
+weights. For $m \ge 1$, let $\delta_m$ be the cycle of $m$ instances of the
+clause $[\sy b^+, \sy b^-, \sy e^+]$ with weight $1$, as in
+Example~\ref{ex:symmetry}, an accepted interaction of its execution on
+$\sy b$. Then $\varpi(\delta_m) = 1/m = w(\delta_m)/|\Aut(\delta_m)|$. In
 particular, if $\varpi(\delta) = w(\delta)\, f(|\Aut(\delta)|)$ for a
 function $f$ on the positive integers with $f(1) = 1$, then $f(m) = 1/m$
 for every $m \ge 1$.
 \end{proposition}
 % status: by hand, proof in the paper
 
-\begin{proof}
-Let $X := [\sy b^+, \sy b^-, \sy e^+]$ with weight $1$,
-$A := \{\sy b\}$, $B := \{\sy b, \sy e\}$, and let $W$ consist of the
-clauses $[\sy e^-, \sy a_i]$ for $1 \le i \le m$, with distinct constants
-$\sy a_i$ and weight $1$. The classes of $\Int_{\sy b}(X)$ are the cycles
-$c_k$, with $|\Aut(c_k)| = k$ (Proposition~\ref{prop:hierarchy}). Every
-literal on $B$ is required. So, over the plain residual
-$[\sy a_1, \dots, \sy a_m]$, the classes of $(X + W)_B$ are the cycles
-$c_m$ with each occurrence of $\sy e^+$ capped by a distinct
-$[\sy e^-, \sy a_i]$, up to rotation. The rotations act freely on the $m!$
-cappings, so there are $m!/m = (m - 1)!$ classes, each with a trivial group
-and weight $1$, and each weighs $1$. In the second stage, on $B$, an
-interaction is connected, so it has one instance of a class of the first
-stage, and the residual $[\sy a_1, \dots, \sy a_m]$ makes it an instance of
-$c_m$ with its $m$ positions capped. Its classes over that residual are
-therefore the $m!$ cappings of the clause $[\sy e^+, \dots, \sy e^+]$ of
-$c_m$, with trivial groups, each weighing $\varpi(c_m)$, the weight of that
-clause. So $m!\, \varpi(c_m) = (m - 1)!$, that is, $\varpi(c_m) = 1/m$,
-while $w(c_m) = 1$ and $|\Aut(c_m)| = m$. When
-$\varpi(\delta) = w(\delta)\, f(|\Aut(\delta)|)$, this is $f(m) = 1/m$.
-\end{proof}
+The proof (Appendix~\ref{context:app-weights-forced}) caps the $m$
+occurrences of $\sy e^+$ of $\delta_m$ with $m$ clauses
+$[\sy e^-, \sy a_i]$, the constants $\sy a_i$ being distinct. Executed at
+once, the $m!$ cappings fall into $(m - 1)!$ classes, as the rotations of
+$\delta_m$ act freely on them, and each class weighs $1$. Executed in two
+stages, they are $m!$ classes, each weighing $\varpi(\delta_m)$. So
+$m!\, \varpi(\delta_m) = (m - 1)!$.
 
-So the weights are forced on the cycles $c_m$, and on every class only
+So the weights are forced on the cycles $\delta_m$, and on every class only
 among weights of the form $w(\delta)\, f(|\Aut(\delta)|)$; this is the sense
 in which the paper proves that the orders of the groups must be kept. The
 weights forget the number of classes over each residual:
 Theorem~\ref{thm:weights} says nothing about counts, and in
-Example~\ref{ex:weights-twice}, $(Y')_{\sy e}$ has two classes over
+Example~\ref{ex:weights-twice} the second stage has two classes over
 $[\sy a, \sy d]$ where $X_{\{\sy b, \sy e\}}$ has one. Counts need more of
 the groups than their orders. Section~\ref{sec:characters} shows that they
 need less than all of them.
@@ -902,18 +618,16 @@ by Lemma~\ref{lem:rigidity}, has no automorphism but the identity. And an
 interaction with $n$ instances has at most $n$ automorphisms, by the first
 step of the proof of that lemma.
 
-With $W$ as the test, the corollary reads as follows, for either
-completion. Let $P$ and $T$ be plain programmes, with no literal of $T$ on
-$A$, and $Y$ a skeletal presentation of $P^\gamma_A$; take $X := P^\gamma$
-and $W := T$, so that $X + W = (T + P)^\gamma$. Then
+With $W$ as the test, the corollary reads as follows, under either
+completion. For plain programmes $P$ and $T$, with no literal of $T$ on
+$A$, take $X := P^\gamma$ and $W := T$, so that $X + W = (T + P)^\gamma$,
+and $Y$ a skeletal presentation of $P^\gamma_A$. Then
 $T \perp^{\mathrm{fin}} P$ on $A \cup B$ exactly when $(Y^\flat + T)_B$
-has finitely many classes, and $T \perp^1 P$ exactly when it has one: the
-two tests on counts do not change when $A$ is executed first and the
-groups are forgotten, and they ask whether one number of the groupoid
-weights is finite, or equal to $1$. On sets the two tests do not change
-either (Corollary~\ref{cor:sets}). Corollary~\ref{cor:closure-tests} is
-the corresponding result for plain staging under completeness, where the
-first stage is fed back as a plain programme.
+has finitely many classes, and $T \perp^1 P$ exactly when it has one, and
+both ask whether one number of the groupoid weights is finite, or equal to
+$1$. On sets the two tests do not change either (Corollary~\ref{cor:sets});
+Corollary~\ref{cor:closure-tests} is the corresponding result for plain
+staging under completeness.
 
 % ---------------------------------------------------------------------------
 \subsection{Counts compose through characters}\label{sec:characters}
@@ -923,16 +637,16 @@ Counts need the groups, since forgetting them adds classes
 (Section~\ref{sec:forgetting}). But they do not need all of each group: in
 Example~\ref{ex:abstract-group} a context counts one class $c_m$ in each
 degree, whatever its group. Which part of the groups do counts see? Three
-classical notions answer it. A finite group $U$ acting on a finite set has
+classical notions answer it. A finite group $G$ acting on a finite set has
 the \emph{permutation character}, the number of points that each element
 fixes, and Burnside's lemma counts the orbits as the average number of
-fixed points. Two subgroups $H$ and $H'$ of $U$ are \emph{Gassmann
-equivalent} in $U$ when $|H \cap \mathcal{C}| = |H' \cap \mathcal{C}|$ for
-every conjugacy class $\mathcal{C}$ of $U$; summing over the classes gives
+fixed points. Two subgroups $H$ and $H'$ of $G$ are \emph{Gassmann
+equivalent} in $G$ when $|H \cap \mathcal{C}| = |H' \cap \mathcal{C}|$ for
+every conjugacy class $\mathcal{C}$ of $G$; summing over the classes gives
 $|H| = |H'|$. The notion is named after Gassmann, and is also called
 rational equivalence \cite[Def.~2.8]{Sutherland2021}. Equivalently, every
-cyclic subgroup of $U$ fixes as many cosets of $H$ as of $H'$, and the
-permutation representations of $U$ on the cosets of $H$ and of $H'$ are
+cyclic subgroup of $G$ fixes as many cosets of $H$ as of $H'$, and the
+permutation representations of $G$ on the cosets of $H$ and of $H'$ are
 isomorphic over $\mathbb{Q}$ \cite[Prop.~2.6]{Sutherland2021}. We use only
 the definition.
 
@@ -947,16 +661,16 @@ each degree.
 Let $X$ be a groupoid over $\Rc$ with degrees, finite in each degree, $K$ a
 labelled list and $n \ge 1$. A \emph{frame} of an object $x$ by $K$ is a
 morphism $\psi \colon K \to p(x)$ of $\Rc$. The \emph{framed fibre}
-$F_X[n, K]$ is the set of the classes of the pairs $(x, \psi)$ of an object
+$F_X(n, K)$ is the set of the classes of the pairs $(x, \psi)$ of an object
 $x$ of degree $n$ and a frame $\psi$ of $x$ by $K$, where $(x, \psi)$ and
 $(x', \psi')$ lie in one class when $\psi' = p(h)\, \psi$ for a morphism
-$h \colon x \to x'$ of $X$. The group $\Aut_{\Rc}(K)$ acts on it by
-$y \cdot [x, \psi] := [x, \psi\, y^{-1}]$. The \emph{character} of $X$ at
-$n$ and $K$ is the permutation character of this action: $\chi_X[n, K](y)$
-is the number of elements of $F_X[n, K]$ that $y \in \Aut_{\Rc}(K)$ fixes.
-We write
+$h \colon x \to x'$ of $X$. The group $\Aut_{\Rc}(K)$ acts on it: $y$
+sends the class of $(x, \psi)$ to the class of $(x, \psi\, y^{-1})$. The
+\emph{character} of $X$ at $n$ and $K$ is the permutation character of this
+action: $\chi_X(n, K; y)$ is the number of elements of $F_X(n, K)$ that
+$y \in \Aut_{\Rc}(K)$ fixes. We write
 \begin{leftdisplay}
-  \chi_X[K](y) := \sum_{n \ge 1} \chi_X[n, K](y)\, z^n,
+  \chi_X(K; y) := \sum_{n \ge 1} \chi_X(n, K; y)\, z^n,
 \end{leftdisplay}
 and call the family $\chi_X$ of these functions the \emph{character} of
 $X$.
@@ -964,12 +678,12 @@ $X$.
 
 The framed fibre is finite, since an object has finitely many frames by $K$
 and there are finitely many classes of degree $n$. A morphism
-$k \colon K \to K'$ of $\Rc$ gives the bijection
-$[x, \psi] \mapsto [x, \psi k^{-1}]$ from $F_X[n, K]$ onto $F_X[n, K']$,
-which carries the action of $y$ to that of $k y k^{-1}$; so
-$\chi_X[n, K'](k y k^{-1}) = \chi_X[n, K](y)$. In particular
-$\chi_X[n, K]$ is constant on conjugacy classes, and $K$ matters only up to
-variants.
+$k \colon K \to K'$ of $\Rc$ gives the bijection from $F_X(n, K)$ onto
+$F_X(n, K')$ that sends the class of $(x, \psi)$ to that of
+$(x, \psi k^{-1})$, and it carries the action of $y$ to that of
+$k y k^{-1}$; so $\chi_X(n, K'; k y k^{-1}) = \chi_X(n, K; y)$. In
+particular $\chi_X(n, K; y)$ depends only on the conjugacy class of $y$,
+and $K$ matters only up to variants.
 
 \begin{lemma}[Cosets]\label{lem:cosets}
 Let $X$ be as in Definition~\ref{def:character}. Choose an object
@@ -979,12 +693,12 @@ variant of $K$, and a frame $\psi_\kappa$ of $x_\kappa$ by $K$, and put
   H_\kappa := \psi_\kappa^{-1}\, p(\Aut(x_\kappa))\, \psi_\kappa
   \le \Aut_{\Rc}(K),
 \end{leftdisplay}
-the \emph{framed image} of the group of $\kappa$. Then $F_X[n, K]$ is
+the \emph{framed image} of the group of $\kappa$. Then $F_X(n, K)$ is
 isomorphic to the disjoint union of the sets of cosets
 $\Aut_{\Rc}(K)/H_\kappa$, on which $\Aut_{\Rc}(K)$ acts by multiplication
 on the left, and
 \begin{leftdisplay}
-  \chi_X[n, K](y) = \sum_\kappa
+  \chi_X(n, K; y) = \sum_\kappa
     \frac{|C(y)|\, |H_\kappa \cap y^{\Aut_{\Rc}(K)}|}{|H_\kappa|},
 \end{leftdisplay}
 where $C(y)$ is the centraliser of $y$ in $\Aut_{\Rc}(K)$ and
@@ -992,23 +706,11 @@ $y^{\Aut_{\Rc}(K)}$ its conjugacy class.
 \end{lemma}
 % status: by hand, proof in the paper
 
-\begin{proof}
-Write $P := \Aut_{\Rc}(K)$. A pair $(x, \psi)$ with $x$ in the class
-$\kappa$ lies in the class of the pair $(x_\kappa, p(h)\psi)$, for an
-isomorphism $h \colon x \to x_\kappa$, and pairs whose objects lie in
-distinct classes lie in distinct classes. The frames of $x_\kappa$ by $K$
-are the $\psi_\kappa a$ for $a \in P$, and $(x_\kappa, \psi_\kappa a)$ and
-$(x_\kappa, \psi_\kappa a')$ lie in one class exactly when
-$\psi_\kappa a' = p(h)\, \psi_\kappa a$ for some $h \in \Aut(x_\kappa)$,
-that is, when $a' a^{-1} \in H_\kappa$. So the classes over $\kappa$ are the
-cosets $H_\kappa a$, on which $y$ acts by
-$H_\kappa a \mapsto H_\kappa a y^{-1}$, and
-$H_\kappa a \mapsto a^{-1} H_\kappa$ carries this action to multiplication
-on the left. A coset $a H$ of a subgroup $H$ is fixed by $y$ exactly when
-$a^{-1} y a \in H$. Each element of $H \cap y^P$ is $a^{-1} y a$ for
-exactly $|C(y)|$ elements $a$, and these elements $a$ form cosets $aH$; so
-$y$ fixes $|C(y)|\, |H \cap y^P| / |H|$ cosets of $H$.
-\end{proof}
+The frames of $x_\kappa$ by $K$ are the $\psi_\kappa a$, for
+$a \in \Aut_{\Rc}(K)$, and two of them give one element of the framed fibre
+exactly when they differ by an element of $H_\kappa$; a coset $aH$ is fixed
+by $y$ exactly when $a^{-1} y a \in H$, and counting these elements $a$
+gives the formula (Appendix~\ref{context:app-cosets}).
 
 So the character of a programme with one class over $K$, of framed image
 $H$, records how many elements of $H$ fall in each conjugacy class of
@@ -1029,64 +731,14 @@ degree $1$, and the groups $\mathbb{Z}/4$ and $\mathbb{Z}/2$ acting
 trivially, have the same character, $1$ at the identity over $\emptyconf$
 in degree $1$ and $0$ elsewhere, but the weights
 $\frac14 z\, \emptyconf$ and $\frac12 z\, \emptyconf$, and they are not
-equivalent over $\Rc$, as their automorphism groups are not isomorphic. Two
-programmes with one object, the clause $[\sy a]$, a trivial group and
-degree $1$, of weights $1$ and $2$, have the same character and the weights
-$z\, [\sy a]$ and $2z\, [\sy a]$. So the character determines neither the
-weights nor the groupoid up to equivalence.
-
-The character is itself the cardinality of a groupoid. For a groupoid
-$\mathcal{G}$ with degrees, finite in each degree, its \emph{cardinality}
-$|\mathcal{G}| := \sum_{[a]} z^{n(a)}/|\Aut(a)|$, the sum running over its
-classes, counts it as Baez and Dolan count groupoids \cite{BaezDolan2001};
-an equivalence that keeps degrees keeps it. For $y \in \Aut_{\Rc}(K)$, the
-\emph{twisted inertia groupoid} $\Lambda_{K,y}(X)$ has as objects the
-triples $(x, \psi, g)$ of an object $x$, a frame $\psi$ of $x$ by $K$ and an
-automorphism $g$ of $x$ with $p(g)\, \psi = \psi y$, and as morphisms
-$h \colon (x, \psi, g) \to (x', \psi', g')$ the morphisms
-$h \colon x \to x'$ with $p(h)\, \psi = \psi'$ and $h g = g' h$, with the
-degree of $x$.
-
-\begin{lemma}[Twisted inertia]\label{lem:inertia}
-Let $X$ be as in Definition~\ref{def:character}, and
-$y \in \Aut_{\Rc}(K)$. For an object $x$, let $\Theta_y(x)$ be the set of
-the pairs $(\psi, g)$ of a frame $\psi$ of $x$ by $K$ and an automorphism
-$g$ of $x$ with $p(g)\, \psi = \psi y$. Then
-\begin{leftdisplay}
-  \chi_X[n, K](y) = \sum_{[x]} \frac{|\Theta_y(x)|}{|\Aut(x)|},
-  \qquad
-  |\Lambda_{K,y}(X)| = \chi_X[K](y),
-\end{leftdisplay}
-the sum running over the classes of degree $n$.
-\end{lemma}
-% status: by hand, proof in the paper
-
-In the first identity, an orbit of $\Aut(x)$ on the frames of $x$ that $y$
-fixes contributes exactly $|\Aut(x)|$ pairs to $\Theta_y(x)$, and the
-others none. The second follows, since over the class of $x$,
-$\Lambda_{K,y}(X)$ is equivalent to the groupoid of the action
-$h \cdot (\psi, g) := (p(h)\, \psi, h g h^{-1})$ of $\Aut(x)$ on
-$\Theta_y(x)$ (Appendix~\ref{context:app-inertia}). As the weights of a
-programme with weights $1$ are the cardinalities of its parts over the
-labelled configurations, the character is the cardinality of an inertia
-groupoid of the programme, twisted by $y$.
-
-\begin{lemma}[Invariance and sums]\label{lem:character-invariance}
-Let $X$ and $W$ be groupoids over $\Rc$ with degrees, finite in each
-degree.
-\begin{enumerate}
-\item If $(G, a) \colon X \to X'$ is an equivalence over $\Rc$ that keeps
-  degrees, then $\chi_X = \chi_{X'}$. In particular, programmes equivalent
-  over $\Rc$ have the same character.
-\item $\chi_{X + W} = \chi_X + \chi_W$.
-\end{enumerate}
-\end{lemma}
-% status: by hand, proof in the paper
-
-Part~(1) holds since $[x, \psi] \mapsto [G x, a_x \psi]$ is a bijection of
-framed fibres that commutes with the actions, and (2) since the framed
+equivalent over $\Rc$, as their automorphism groups are not isomorphic. So
+the character determines neither the weights nor the groupoid up to
+equivalence. It is invariant and additive:
+an equivalence over $\Rc$ that keeps degrees keeps it, since it induces a
+bijection of framed fibres that commutes with the actions, and the framed
 fibre of a sum is the disjoint union of the framed fibres
-(Appendix~\ref{context:app-invariance}).
+(Lemma~\ref{lem:character-invariance}, in
+Appendix~\ref{context:app-invariance}).
 
 How does the character of an execution depend on that of the programme?
 Execution is a polynomial functor (Section~\ref{sec:polynomial}), and the
@@ -1124,92 +776,78 @@ groupoid over $\Rc$ with degrees, finite in each degree. Then $\Ext_F(X)$
 is finite in each degree, and for every labelled list $K$ and every
 $y \in \Aut_{\Rc}(K)$, coefficientwise in $z$,
 \begin{leftdisplay}
-  \chi_{\Ext_F(X)}[K](y) = |C(y)| \sum_{[b]} \frac{1}{|\Aut(b)|}
+  \chi_{\Ext_F(X)}(K; y) = |C(y)| \sum_{b} \frac{1}{|\Aut(b)|}
   \sum_{\beta} \prod_{c}
-  \chi_X[s(e_c)]\bigl(\mathrm{hol}_c(\beta)\bigr)(z^{|c|}),
+  \chi_X\bigl(s(e_c); \mathrm{hol}_c(\beta)\bigr)(z^{|c|}),
 \end{leftdisplay}
-where $[b]$ runs over the classes of shapes with $t(b) \var K$, $\beta$
+where $b$ runs over one shape in each class of shapes with $t(b) \var K$,
+$\beta$
 over the automorphisms of $b$ that lie over the class of $y$, $c$ over the
 cycles of $\beta$, and $e_c$ is a leaf of $c$.
 \end{theorem}
 % status: by hand, proof in the paper
 
-The proof (Appendix~\ref{context:app-counts-compose}) computes the
-cardinality of the twisted inertia groupoid of $\Ext_F(X)$, which is its
-character by Lemma~\ref{lem:inertia}, in four steps. Forgetting the objects
-of $X$ is a functor onto the twisted inertia groupoid of the shapes, which
-lifts every morphism. For such a functor the cardinality is the sum, over
-the classes $[c]$ of the base, of the cardinalities of the fibres divided
-by $|\Aut(c)|$. The fibre over a shape $b$ with an automorphism $\beta$ is a
-product over the cycles of $\beta$, and the factor of a cycle of length $l$
-is equivalent to a twisted inertia groupoid of $X$, at the holonomy, with
-its degrees multiplied by $l$. Last, the number of frames of $t(b)$ by $K$
-that turn $t(\beta)$ into $y$ is $|C(y)|$ when $\beta$ lies over the class
-of $y$.
+The proof (Appendix~\ref{context:app-counts-compose}) reads the character
+as the cardinality of a groupoid. For $y \in \Aut_{\Rc}(K)$, the
+\emph{twisted inertia groupoid} $\Lambda_{K,y}(X)$ has as objects the
+triples $(x, \psi, g)$ of an object $x$, a frame $\psi$ of $x$ by $K$ and an
+automorphism $g$ of $x$ with $p(g)\, \psi = \psi y$; counted as Baez and
+Dolan count groupoids \cite{BaezDolan2001}, each class of degree $n$
+contributing $z^n/|\Aut|$, it has the cardinality $\chi_X(K; y)$
+(Lemma~\ref{lem:inertia}). Forgetting the objects of $X$ maps the twisted
+inertia groupoid of $\Ext_F(X)$ onto that of the shapes. Over a shape $b$
+with an automorphism $\beta$, the fibre is a product over the cycles of
+$\beta$, and the factor of a cycle of length $l$ is equivalent to a twisted
+inertia groupoid of $X$ at the holonomy, with its degrees multiplied by
+$l$. The factor $|C(y)|$ counts the frames of $t(b)$ by $K$ that turn
+$t(\beta)$ into $y$.
 
-\begin{corollary}[Characters of executions]%
-\label{cor:characters-executions}
-Let $X$ be a groupoid over $\Rc$ with degrees, finite in each degree, $A$
-a set of symbols and $O$ a set of expressions, and give an interaction over
-$X$ the degree $\sum_v n(x_v)$. Then $\Int_{A,O}(X)$ is finite in each
-degree, and
-\begin{leftdisplay}
-  \chi_{\Int_{A,O}(X)}[K](y) = |C(y)| \sum_{[\Gamma]}
-  \frac{1}{|\Aut(\Gamma)|} \sum_{(\phi, g)}
-  \prod_{(v_1 \cdots v_l)} \chi_X[K_{v_1}](g_{v_l} \cdots g_{v_1})(z^l),
-\end{leftdisplay}
-where $[\Gamma]$ runs over the classes of $\Sh_{A,O}$ with
-$\res(\Gamma) \var K$, $(\phi, g)$ over the automorphisms of $\Gamma$ that
-lie over the class of $y$, $(v_1 \cdots v_l)$ over the cycles of $\phi$,
-with $\phi(v_i) = v_{i+1}$, and $K_{v_1}$ is the labelled list of the
-instance $v_1$. For a programme $X$ finite in each degree, the character of
-$X_A$ is the case $O = \ob(X)$, and that of $X^{\cp}_A$ the case
-$O = O_{\cp}$.
-\end{corollary}
-% status: by hand, proof in the paper
-
-The polynomial $\Pol_{A,O}$ of execution is locally finite, its leaves are
-the instances of a shape, and the holonomy of $(\phi, g)$ around a cycle of
-$\phi$ is the product of its components around the cycle; then
-Theorem~\ref{thm:representation} carries the formula of
-Theorem~\ref{thm:counts-compose} to $\Int_{A,O}(X)$
-(Appendix~\ref{context:app-characters-executions}). For the elements of the
-groups $\prod_j G_j \wr \mathfrak{S}_{t_j}$ of the proof of
-Lemma~\ref{lem:orbit-stabiliser}, this holonomy is the classical cycle
-product of an element of a wreath product.
+Execution is an instance of the theorem. The polynomial $\Pol_{A,O}$ of
+execution is locally finite, its shapes are the interactions and its leaves
+their instances, and
+the holonomy of an automorphism $(\phi, g)$ around a cycle
+$(v_1 \cdots v_l)$ of $\phi$ is the product $g_{v_l} \cdots g_{v_1}$ of
+its components around the cycle. So, for $X$ with degrees and finite in
+each degree, $\Int_{A,O}(X)$ is finite in each degree, and its character is
+given by the formula of Theorem~\ref{thm:counts-compose}, the sum running
+over the classes of interactions with a residual over $K$ and over their
+automorphisms (Corollary~\ref{cor:characters-executions}, in
+Appendix~\ref{context:app-characters-executions}). The character of $X_A$ is
+the case $O = \ob(X)$, and that of $X^{\cp}_A$ the case $O = O_{\cp}$. For
+the elements of the groups $\prod_j G_j \wr \mathfrak{S}_{t_j}$ of the
+index counts, this holonomy is the classical cycle product of an element of
+a wreath product.
 
 The mechanism is P\'olya's: a cycle of length $l$ of an automorphism of a
 shape contributes the inner series at $z^l$, evaluated at the holonomy. For
 species with an action of a fixed finite group, equation~(14) of
 Gainer-Dewar \cite[p.~9]{GainerDewar2015}, which that paper attributes to
-Henderson, evaluates the inner cycle index, on an $i$-cycle, at the $i$-th
-power of the group element: this is the case in which every holonomy is a
-power of one element. For the groups
-$\prod_i \mathfrak{S}_i \wr \mathfrak{S}_{\nu_i}$ of Kannan and Song
-\cite[(1.1), p.~3]{KannanSong2026}, the action that their Lemma~2
-characterises \cite[p.~8]{KannanSong2026}, with
-\mbox{$p_n(\mu) \mathbin{\tilde\circ} f = \psi_n(p_\mu^\perp f)$}, is the
-case of full symmetric groups. Here each labelled list $K$ has its own group
-$\Aut_{\Rc}(K)$, made by the variables that its positions share, and
-Proposition~\ref{prop:cycle-types} shows that the class of the holonomy in
-that group, and not its cycle type, is needed. We found no count-level
-substitution theorem for polynomials over groupoids whose groups are
-arbitrary, in the sources we read.
+Henderson, is the case in which every holonomy is a power of one element;
+for the groups $\prod_i \mathfrak{S}_i \wr \mathfrak{S}_{\nu_i}$ of Kannan
+and Song \cite[(1.1), p.~3]{KannanSong2026}, the action that their Lemma~2
+characterises \cite[p.~8]{KannanSong2026} is the case of full symmetric
+groups. Here each labelled list $K$ has its own group $\Aut_{\Rc}(K)$, made
+by the variables that its positions share, and the class of the holonomy
+in that group, not its cycle type, is needed
+(Proposition~\ref{prop:cycle-types}). We found no count-level substitution
+theorem for polynomials over groupoids whose groups are arbitrary, in the
+sources we read.
 
 \begin{corollary}[Factoring]\label{cor:factoring}
 Let $\gamma$ be a completion.
 \begin{enumerate}
-\item Let $X$ and $W_1, W_2, \ldots$ be programmes finite in each degree,
-  $A_1, A_2, \ldots$ sets of symbols, $Y_0 := X$ and
-  $Y_k := (Y_{k-1} + W_k)^\gamma_{A_k}$. Then each $Y_k$ is finite in each
-  degree, and its character and its obligations are determined by
-  $\chi_X$, $\ob(X)$, the $W_i$ and the $A_i$; under completeness its
+\item Let $X$ and $W^{(1)}, W^{(2)}, \ldots$ be programmes finite in each
+  degree, $A_1, A_2, \ldots$ sets of symbols, $Y^{(0)} := X$ and
+  $Y^{(k)} := (Y^{(k-1)} + W^{(k)})^\gamma_{A_k}$. Then each $Y^{(k)}$ is
+  finite in each degree, and its character and its obligations are
+  determined by $\chi_X$, $\ob(X)$, the $W^{(i)}$ and the $A_i$; under
+  completeness its
   character does not depend on $\ob(X)$. So are its residuals and its
   counts, refined by degree: the number of its classes of degree $n$ over
   $K$ is
   \begin{leftdisplay}
     \frac{1}{|\Aut_{\Rc}(K)|} \sum_{y \in \Aut_{\Rc}(K)}
-    \chi_{Y_k}[n, K](y).
+    \chi_{Y^{(k)}}(n, K; y).
   \end{leftdisplay}
 \item Let $X$ and $X'$ be programmes finite in each degree with
   $\chi_X = \chi_{X'}$, and, under structural maximality,
@@ -1220,23 +858,17 @@ Let $\gamma$ be a completion.
 \end{corollary}
 % status: by hand, proof in the paper
 
-\begin{proof}
-(1) By Definition~\ref{def:completion} and
-Proposition~\ref{prop:execution-programme},
-$Y_k = \Int_{A_k, O_k}(Y_{k-1} + W_k)$ and $\ob(Y_k) = O_k$, with
-$O_k := \ob(Y_{k-1}) \cup \ob(W_k)$ under structural maximality and
-$O_k := \ob(Y_{k-1}) \cup \ob(W_k) \cup O_{\cp}$ under completeness; under
-completeness $Y_k$ is also $\Int_{A_k, O_{\cp}}(Y_{k-1} + W_k)$, as in the
-proof of Corollary~\ref{cor:executions}(2). Induction on $k$, with
-Lemma~\ref{lem:character-invariance}(2) and
-Corollary~\ref{cor:characters-executions}, gives the first statement. By
-Lemma~\ref{lem:cosets}, each class of degree $n$ over $K$ gives one orbit
-of $\Aut_{\Rc}(K)$ on $F_{Y_k}[n, K]$, and distinct classes give distinct
-orbits; Burnside's lemma gives their number. The residuals are the labelled
-configurations with a nonzero count. Part~(2) follows from (1) by inclusion
-and exclusion over the finite sets of classes of $W$ that an interaction
-meets (Appendix~\ref{context:app-factoring}).
-\end{proof}
+In (1), each $Y^{(k)}$ is the execution
+$\Int_{A_k, O_k}(Y^{(k-1)} + W^{(k)})$ relative to obligations $O_k$ that
+$\ob(X)$, the $W^{(i)}$ and the completion
+determine, and characters are additive and compose
+(Lemma~\ref{lem:character-invariance},
+Corollary~\ref{cor:characters-executions}); the classes of degree $n$ over
+$K$ are the orbits of $\Aut_{\Rc}(K)$ on the framed fibre
+(Lemma~\ref{lem:cosets}), and Burnside's lemma counts them. Part~(2)
+follows from (1) by inclusion and exclusion over the finite sets of classes
+of $W$ that an interaction meets. Both are proved in
+Appendix~\ref{context:app-factoring}.
 
 So counts compose through the character: two programmes with the same
 character, and under structural maximality the same obligations, have the
@@ -1252,23 +884,26 @@ Let $K$ be the labelled list
 \end{leftdisplay}
 labelled by itself. $\Aut_{\Rc}(K)$ is the dihedral group of order $8$ of
 the permutations of positions that keep the blocks $\{1, 2\}$ and
-$\{3, 4\}$ or exchange them. For $i = 1, 2$, let $Z_i$ be the programme
+$\{3, 4\}$ or exchange them. For $i = 1, 2$, let $Z^{(i)}$ be the programme
 with one index, the labelled list $K$, weight and degree $1$, the
 obligations $\{\sy c^+(x)\}$, and the group $H_i$ acting by inclusion,
 where $H_1 := \{1, (1\,2)(3\,4)\}$ and $H_2 := \{1, (1\,3)(2\,4)\}$.
 \begin{enumerate}
 \item On every set of symbols and under either completion, the executions
-  of $Z_1$ and of $Z_2$ have the same residuals, counts and weights.
+  of $Z^{(1)}$ and of $Z^{(2)}$ have the same residuals, counts and
+  weights.
 \item $H_1$ and $H_2$ are conjugate in the group of all permutations of
   the positions, so their elements have the same cycle types. They are not
   conjugate in $\Aut_{\Rc}(K)$, in which $H_1$ is central.
-\item Over $K$ and in degree $1$, $\chi_{Z_1}$ is $4$ at $1$ and at
-  $(1\,2)(3\,4)$, and $\chi_{Z_2}$ is $4$ at $1$ and $2$ at $(1\,3)(2\,4)$
+\item Over $K$ and in degree $1$, $\chi_{Z^{(1)}}$ is $4$ at $1$ and at
+  $(1\,2)(3\,4)$, and $\chi_{Z^{(2)}}$ is $4$ at $1$ and $2$ at
+  $(1\,3)(2\,4)$
   and at $(1\,4)(2\,3)$; both are $0$ elsewhere.
 \item Let $T := [\sy c^-(u), \sy c^-(u), \sy m(u)]$. In degree $3$,
-  $(Z_1 + T)^{\cp}_{\{\sy c\}}$ has $6$ classes over
+  $(Z^{(1)} + T)^{\cp}_{\{\sy c\}}$ has $6$ classes over
   $[\sy m(x), \sy m(x)]$ and $2$ over $[\sy m(x), \sy m(y)]$, and
-  $(Z_2 + T)^{\cp}_{\{\sy c\}}$ has $5$ and $3$, these configurations being
+  $(Z^{(2)} + T)^{\cp}_{\{\sy c\}}$ has $5$ and $3$, these configurations
+  being
   labelled by themselves.
 \item Both groups arise from plain programmes. Executed on $\{\sy b\}$
   under completeness, the interaction of two instances of
@@ -1283,17 +918,17 @@ where $H_1 := \{1, (1\,2)(3\,4)\}$ and $H_2 := \{1, (1\,3)(2\,4)\}$.
 
 The proof is in Appendix~\ref{context:app-cycle-types}. In (4), an
 accepted interaction of degree $3$ links the four positions of one instance
-of $K$ bijectively to the four occurrences of $\sy c^-(u)$ in two instances
-of $T$. The two occurrences of $\sy c^-(u)$ in $T$ share $u$, so the
-residual records whether each instance of $T$ takes one position of each
-block of $K$, when $x$ and $y$ are unified, or a whole block. The classes
-are the orbits of a group of order $4$, the pairs of an element of $H_i$
-and a permutation of the two instances of $T$, on the $24$ such linkings,
-and Burnside's lemma counts them. So the plain context $T$ separates by
-counts $Z_1$ and $Z_2$, whose groups have the same cycle types:
-$(1\,2)(3\,4)$ keeps the blocks, and $(1\,3)(2\,4)$ exchanges them. What
-contexts cannot separate, by Corollary~\ref{cor:factoring}, is a group
-replaced by one whose framed image is Gassmann equivalent.
+of $K$ to the four occurrences of $\sy c^-(u)$ in two instances of $T$, and
+its residual records whether each instance of $T$ takes one position of
+each block of $K$, or a whole block; Burnside's lemma counts the orbits, on
+the $24$ such linkings, of the group of order $4$ of the pairs of an
+element of $H_i$ and a permutation of the two instances of $T$. So the
+plain context $T$ separates by counts $Z^{(1)}$ and $Z^{(2)}$, whose groups
+have
+the same cycle types: $(1\,2)(3\,4)$ keeps the blocks, and $(1\,3)(2\,4)$
+exchanges them. What contexts cannot separate, by
+Corollary~\ref{cor:factoring}, is a group replaced by one whose framed
+image is Gassmann equivalent.
 
 \begin{corollary}[The Gassmann obstruction]\label{thm:gassmann}
 Let $X$ and $X'$ be programmes with skeletal presentations that differ only
@@ -1317,34 +952,15 @@ $X \simeq^H_\mu X'$ under that of (3).
 \end{corollary}
 % status: by hand, proof in the paper
 
-\begin{proof}
-A programme is equivalent over $\Rc$ to its skeletal presentations, sums
-respect $\simeq$, and so do executions (Lemma~\ref{lem:A2}); an
-equivalence over $\Rc$ induces a bijection of classes that carries each
-residual to a variant and keeps weights, degrees and automorphism groups up
-to isomorphism. So we may take $W$ to be a skeletal presentation, and then
-$X + W$ and $X' + W$ are skeletal presentations with the same indices.
-(1) By Lemma~\ref{lem:orbit-stabiliser}, the interactions over $X + W$ and
-$X' + W$ are those over these presentations with all groups made trivial,
-which have the same indices, labelled lists and obligations; so they are
-the same, accepted on $B$ under the same conditions, with the same
-residuals. (2) Let $X_0$ and $X'_0$ be the presentations of the index $j_0$
-alone, and $X_1$ that of the other indices, all with the obligations of
-$X$, so that $X = X_0 + X_1$ and $X' = X'_0 + X_1$. By
-Lemma~\ref{lem:cosets}, with the frame $\mathrm{id}_L$, the framed images
-of their groups are $\rho(G)$ and $\rho'(G')$, which are Gassmann
-equivalent; so $X_0$ and $X'_0$ have the same character over $L$ and, by
-the remarks after Definition~\ref{def:character}, over its variants, and
-both characters are $0$ elsewhere. They are finite in each degree, with the
-same obligations, and Corollary~\ref{cor:factoring}(2), with the context
-$X_1 + W$, gives (2). (3) The series
-$\sum_j (w_j / |G_j|)\, z^{n_j} L_j$ of $X$ and $X'$ are equal, and
-Theorem~\ref{thm:weights}(2) gives (3); with faithful actions,
-$|G| = |\rho(G)| = |\rho'(G')| = |G'|$, as Gassmann equivalent subgroups
-have the same order. Under completeness, $(X + W)^{\cp} = X^{\cp} + W$,
-and $X^{\cp}$ and $X'^{\cp}$ again differ only at $j_0$. The contextual
-equivalences are the case $B = \Sym$, with $W$ free of $H$.
-\end{proof}
+The proof (Appendix~\ref{context:app-gassmann}) first takes $W$ to be a
+skeletal presentation, which changes no observation (Lemma~\ref{lem:A2}).
+Then (1) holds since the interactions over $X + W$ and $X' + W$ are the
+same, accepted under the same conditions
+(Lemma~\ref{lem:orbit-stabiliser}); (2) since, by Lemma~\ref{lem:cosets}
+with the frame $\mathrm{id}_L$, the index $j_0$ alone has the same
+character in $X$ and in $X'$, so that Corollary~\ref{cor:factoring}(2)
+applies with the other indices, beside $W$, as the context; and (3) since
+$X$ and $X'$ present the same series (Theorem~\ref{thm:weights}(2)).
 
 % ---------------------------------------------------------------------------
 \subsection{Full abstraction for counts}\label{sec:full-abstraction}
@@ -1369,12 +985,12 @@ identification this forces, under structural maximality.
 For $d \ge 1$, let $L_d := [\sy e^+(\sy a), \ldots, \sy e^+(\sy a)]$ have
 $d$ positions; every permutation of them is an automorphism in $\Rc$, so
 $\Aut_{\Rc}(L_d) = \mathfrak{S}_d$. For a finite group $G$ and a
-homomorphism $\rho \colon G \to \mathfrak{S}_d$, let $X_\rho$ be the
+homomorphism $\rho \colon G \to \mathfrak{S}_d$, let $X^\rho$ be the
 programme with one index, the labelled list $L_d$, the group $G$ acting
 through $\rho$, weight and degree $1$, and the obligations
 $\{\sy e^+(\sy a)\}$. No two of its labels are complementary and none is
 required, so on every set of symbols $H$ its accepted interactions are its
-instances alone, $(X_\rho)_H = (X_\rho)_\emptyset \simeq X_\rho$
+instances alone, $(X^\rho)_H = (X^\rho)_\emptyset \simeq X^\rho$
 (Theorem~\ref{thm:staging}), and in the empty context it has one class,
 with the group $G$, so that its series is $(1/|G|)\, z\, L_d$.
 
@@ -1388,9 +1004,9 @@ of length $o$, and the conjugacy classes of $\mathfrak{S}_{16}$ are the
 cycle types; so $\rho(G)$ and $\rho'(G')$ meet the classes of the cycle
 types $1^{16}$, $2^8$ and $4^4$ in $1$, $3$ and $12$ elements and no other
 class, and they are Gassmann equivalent. The actions are faithful, so by
-Corollary~\ref{thm:gassmann}, $X_\rho \cxs{H} X_{\rho'}$,
-$X_\rho \cxc{H} X_{\rho'}$ and $X_\rho \simeq^H_\mu X_{\rho'}$ for every
-$H$. Yet $X_\rho \not\simeq X_{\rho'}$: an equivalence over $\Rc$ would
+Corollary~\ref{thm:gassmann}, $X^\rho \cxs{H} X^{\rho'}$,
+$X^\rho \cxc{H} X^{\rho'}$ and $X^\rho \simeq^H_\mu X^{\rho'}$ for every
+$H$. Yet $X^\rho \not\simeq X^{\rho'}$: an equivalence over $\Rc$ would
 give an isomorphism between the automorphism groups of the two objects, $G$
 and $G'$, and $G$ is commutative while $G'$ is not. As each is equivalent
 to its own residual programme on $H$, a fully abstract equivalence must
@@ -1400,18 +1016,18 @@ condition of Corollary~\ref{thm:gassmann}(3) cannot be dropped.
 \end{example}
 
 The counts of plain contexts already see the Gassmann class. For a
-partition $\lambda$ of $d$, with $a_l$ parts equal to $l$, let
-$\Lambda := \{l : a_l > 0\}$, and choose distinct symbols $\sy b_l$ and
-$\sy c_l$, for $l \in \Lambda$, outside $H \cup \{\sy e\}$. The
-\emph{wheel} $W_\lambda$ is the plain programme with one clause
+partition $\lambda$ of $d$, with $a_l$ parts equal to $l$, choose distinct
+symbols $\sy b_l$ and $\sy c_l$, for each $l$ with $a_l > 0$, outside
+$H \cup \{\sy e\}$. The
+\emph{wheel} $W^\lambda$ is the plain programme with one clause
 \begin{leftdisplay}
-  q_l := [\sy e^-(\sy a), \ldots, \sy e^-(\sy a), \sy b_l^+(x),
+  M_l := [\sy e^-(\sy a), \ldots, \sy e^-(\sy a), \sy b_l^+(x),
   \sy b_l^-(x), \sy c_l^+(x)],
 \end{leftdisplay}
-with $a_l$ literals $\sy e^-(\sy a)$, for each $l \in \Lambda$, and
-$R_\lambda$ is the labelled list with, for each $l \in \Lambda$, $l$
+with $a_l$ literals $\sy e^-(\sy a)$, for each $l$ with $a_l > 0$, and
+$R_\lambda$ is the labelled list with, for each such $l$, $l$
 positions carrying $(\sy c_l^+(y_l) \mid \sy c_l^+(x))$, the variables
-$y_l$ being distinct. If $\sy e \notin H$, $W_\lambda$ is a plain context
+$y_l$ being distinct. If $\sy e \notin H$, $W^\lambda$ is a plain context
 for $H$.
 
 \begin{theorem}[Wheels]\label{thm:wheels}
@@ -1422,24 +1038,25 @@ $\rho' \colon G' \to \mathfrak{S}_d$. The following are equivalent:
 \begin{enumerate}
 \item $\rho(G)$ and $\rho'(G')$ are Gassmann equivalent in
   $\mathfrak{S}_d$;
-\item $X_\rho \cxc{H} X_{\rho'}$;
-\item $(X_\rho + T)_{\Sym}$ and $(X_{\rho'} + T)_{\Sym}$ have the same
+\item $X^\rho \cxc{H} X^{\rho'}$;
+\item $(X^\rho + T)_{\Sym}$ and $(X^{\rho'} + T)_{\Sym}$ have the same
   counts for every plain context $T$ for $H$;
-\item for every partition $\lambda$ of $d$, $(X_\rho + W_\lambda)_{\Sym}$
-  and $(X_{\rho'} + W_\lambda)_{\Sym}$ have the same number of classes over
+\item for every partition $\lambda$ of $d$, $(X^\rho + W^\lambda)_{\Sym}$
+  and $(X^{\rho'} + W^\lambda)_{\Sym}$ have the same number of classes over
   $R_\lambda$.
 \end{enumerate}
-Moreover $X_\rho \cxs{H} X_{\rho'}$ always, and
-$X_\rho \simeq^H_\mu X_{\rho'}$ exactly when $|G| = |G'|$.
+Moreover $X^\rho \cxs{H} X^{\rho'}$ always, and
+$X^\rho \simeq^H_\mu X^{\rho'}$ exactly when $|G| = |G'|$.
 \end{theorem}
 % status: by hand, proof in the paper
 
 The proof (Appendix~\ref{context:app-wheels}) shows that an accepted
-interaction over $X_\rho + W_\lambda$ with a residual over $R_\lambda$ has
-one instance of $L_d$ and, for each $l \in \Lambda$, $l$ instances of $q_l$
+interaction over $X^\rho + W^\lambda$ with a residual over $R_\lambda$ has
+one instance of $L_d$ and, for each $l$ with $a_l > 0$, $l$ instances of
+$M_l$
 whose links on $\sy b_l$ form one cycle. Its classes are the double cosets
 $\mathrm{Rot}_\lambda\, \sigma\, \rho(G)$, $\sigma \in \mathfrak{S}_d$,
-where $\mathrm{Rot}_\lambda \cong \prod_{l \in \Lambda} \mathbb{Z}/l$
+where $\mathrm{Rot}_\lambda \cong \prod_{a_l > 0} \mathbb{Z}/l$
 rotates the cycles. By Burnside's lemma their number is an average, over
 $\mathrm{Rot}_\lambda$, of the permutation character of $\mathfrak{S}_d$ on
 the cosets of $\rho(G)$. The elements of $\mathrm{Rot}_\lambda$ have the
@@ -1486,7 +1103,7 @@ nothing once the values are literals: $Z$ and $Z^{\mathrm{v}}$ accept the
 same interactions beside every programme, by the descent of
 complementarity from instances (Fact~\ref{fact:descent}). Equal characters
 then give equal counts, by Corollary~\ref{cor:factoring}(2). Conversely,
-the classes beside a \emph{probe} read the character. The probe $T_{K,C}$
+the classes beside a \emph{probe} read the character. The probe $T^{K,C}$
 has one clause, made of the literals of $K$ with their signs changed and a
 term $\sy m(t)$ beside each, with a cyclic group $C$ of automorphisms of
 $K$. Beside an object of degree $n$ over $K$, its classes over the terms
@@ -1496,103 +1113,34 @@ lists; so it reads the sum $\sum_{c \in C} \chi(c)$, and these sums, for
 all cyclic subgroups $C$, determine $\chi$ by induction on $|C|$. For (2),
 the wheels of Theorem~\ref{thm:wheels} play the part of the probes.
 
-The values must be literals. Let
-$K_{\mathrm{t}} := [\sy d(x), \sy d(x), \sy d(y), \sy d(y)]$, labelled by
-itself, a list of plain terms, whose automorphism group in $\Rc$ is the
-dihedral group of Proposition~\ref{prop:cycle-types}; and let $Z''_1$ and
-$Z''_2$ be the programmes $Z_1$ and $Z_2$ of that proposition with
-$K_{\mathrm{t}}$ in place of $K$ and the obligations $\{\sy d(x)\}$. An
-instance of $K_{\mathrm{t}}$ has no literal, so it takes part in no link
-and has no required occurrence. Beside any programme $W$, on any set of
-symbols and under either completion, an interaction that contains an
-instance of $K_{\mathrm{t}}$ is therefore that instance alone, which is
-accepted, with the residual $K_{\mathrm{t}}$ and the group $H_i$. The other
-classes are those of the execution of $W$ alone, accepted under the same
-conditions, since the obligation $\sy d(x)$ is complementary to nothing. So
-$Z''_1$ and $Z''_2$, as modules with any private symbols, have the same
-counts and weights in every context, while their characters, which are
-those of their executions, differ as in
-Proposition~\ref{prop:cycle-types}(3), with labels forgotten or not. In
-general, then, the character is finer than what contexts see.
+The values must be literals. In the programmes $Z^{(1)}$ and $Z^{(2)}$ of
+Proposition~\ref{prop:cycle-types}, replace $K$ by the list of the plain
+terms $\sy d(x)$, $\sy d(x)$, $\sy d(y)$ and $\sy d(y)$, labelled by
+itself. The two programmes then have the same counts and weights in every
+context, since their instances take part in no link, while their
+characters differ as in (3) of that proposition (Remark~\ref{rem:terms}).
+In general, then, the character is finer than what contexts see.
 
 Without groups, three more identifications are forced, all shown under
-structural maximality. Example~\ref{ex:invisible-label} shows two, on
-residual programmes whose values have both signs of one symbol: a label
-that every context requires, and obligations that are equivalent once the
-expressions inert for $H$ are pruned. Example~\ref{ex:redistributed-weights}
-shows the third, weights redistributed among indices with the same labelled
-list. Under completeness, on one-sided literal families,
-Theorem~\ref{thm:full-counts} makes every label invisible to counts.
-
-\begin{example}[An invisible label]\label{ex:invisible-label}
-Let $H := \{\sy h, \sy g\}$, let $\sy f$ be a symbol outside $H$, $\sy s$ a
-symbol used in terms and $\sy a$ a constant, and
-\begin{leftdisplay}
-  X &:= [\sy h^+(\sy a)] + [\sy h^-(x), \sy f^+(x)] + [\sy f^-(y)],\\
-  X' &:= [\sy h^+(\sy a), \sy f^+(\sy a)] + [\sy h^-(\sy a)] +
-    [\sy f^-(y)]\\
-  &\phantom{:=}\quad + [\sy g^+(y), \sy f^+(x)] +
-    [\sy g^-(x), \sy g^+(\sy s(x))].
-\end{leftdisplay}
-Each of $X_H$ and $X'_H$ has two classes, with trivial groups:
-$[\sy h^+(\sy a)] \lk{\sy h} [\sy h^-(x), \sy f^+(x)]$, with the residual
-$[(\sy f^+(\sy a) \mid \sy f^+(x))]$, and $[\sy f^-(y)]$ alone, for $X$;
-$[\sy h^+(\sy a), \sy f^+(\sy a)] \lk{\sy h} [\sy h^-(\sy a)]$, with the
-residual $[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$, and $[\sy f^-(y)]$
-alone, for $X'$. In $X'$ the last two clauses take part in no class: every
-literal on $\sy g$ is required, there are more literals $\sy g^+$ than
-$\sy g^-$ in an interaction that uses $[\sy g^+(y), \sy f^+(x)]$, and a
-cycle of links on $\sy g$ between instances of
-$[\sy g^-(x), \sy g^+(\sy s(x))]$ is not solvable. The residual programmes
-differ in one label, $\sy f^+(x)$ against $\sy f^+(\sy a)$, and in their
-obligations. Once the expressions inert for $H$ are pruned
-(Lemma~\ref{lem:pruning}), these are $\{\sy f^+(x), \sy f^-(y)\}$ and
-$\{\sy f^+(\sy a), \sy f^-(y), \sy f^+(x)\}$, which are equivalent, since
-$\sy f^+(\sy a)$ is an instance of $\sy f^+(x)$
-(Proposition~\ref{prop:obligations-equivalent}). The labels $\sy f^+(x)$
-and $\sy f^+(\sy a)$ have the partner $\sy f^-(y)$, an obligation of both,
-so every context requires the positions that carry them. So $X$ and $X'$
-have the same residuals, counts and weights in every context
-(Appendix~\ref{context:app-invisible-label}), while $X_H \not\simeq X'_H$,
-whatever their obligations, since the labelled lists
-$[(\sy f^+(\sy a) \mid \sy f^+(x))]$ and
-$[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$ are not variants.
-\end{example}
-
-\begin{example}[Redistributed weights]\label{ex:redistributed-weights}
-Let $Y_1$ have two indices with the labelled list $[\sy a]$, of weights $1$
-and $3$, and $Y_2$ two with weights $2$ and $2$, with trivial groups,
-degrees $1$ and the obligations $\{\sy a\}$. Their series are
-$4z\, [\sy a]$ on both sides, so Theorem~\ref{thm:weights}(2) gives
-$(Y_1 + W)_B$ and $(Y_2 + W)_B$ the same weights, for every programme $W$
-and set of symbols $B$. Their characters are $2$ at the identity over
-$[\sy a]$ in degree $1$, and $0$ elsewhere, and both programmes are finite
-in each degree with equal obligations, so Corollary~\ref{cor:factoring}(2)
-gives them the same counts, refined by degree, and so the same residuals.
-Yet $Y_1 \not\simeq Y_2$, since an equivalence over $\Rc$ keeps the weights
-of the classes. Each is equivalent to its own residual programme, as in
-Example~\ref{ex:sixteen}.
-\end{example}
-
-So full abstraction can hold only up to identifications that equivalence
-over $\Rc$ does not make: the label of a position that every context
-requires, its value kept; obligations that are equivalent once the
-expressions inert for $H$ are pruned, that is, whose pruned obligations
-have the same bases up to variants (Corollary~\ref{cor:basis}); weights
-redistributed among indices with the same labelled list, degree and group;
-and, with groups, a group replaced by one whose image is Gassmann
-equivalent, with $w/|G|$ kept. The problem is to find an equivalence
-$\approx$ of programmes, read on the programmes themselves and making these
-identifications, such that for all modules $X$ and $Y$ with private symbols
-$H$, the relations $X \cxc{H} Y$ and $X \simeq^H_\mu Y$ hold together
-exactly when $X_H \approx Y_H$. On one clause with interchangeable
-positions, the counts see exactly the Gassmann class of the image of the
-group, and the weights only its order (Theorem~\ref{thm:wheels}). Under
-completeness, on one-sided literal families, the counts, refined by degree,
-see exactly the character with labels forgotten
-(Theorem~\ref{thm:full-counts}). On ground plain programmes in which every
-private literal has exactly one partner, the weights in one plain context
-determine the residual programme up to its obligations
+structural maximality in Appendix~\ref{context:app-identifications}: the
+label of a position that every context requires, its value kept, and
+obligations that are equivalent once the expressions inert for the private
+symbols are pruned, that is, whose pruned obligations have the same bases
+up to variants (Corollary~\ref{cor:basis}), both in
+Example~\ref{ex:invisible-label}; and weights redistributed among indices
+with the same labelled list, degree and group
+(Example~\ref{ex:redistributed-weights}). Equivalence over $\Rc$ makes none
+of these identifications, nor the replacement of a group by one whose image
+is Gassmann equivalent, with $w/|G|$ kept. The problem is to find an
+equivalence $\approx$ of programmes, read on the programmes themselves and
+making these identifications, such that for all modules $X$ and $Y$ with
+private symbols $H$, the relations $X \cxc{H} Y$ and $X \simeq^H_\mu Y$
+hold together exactly when $X_H \approx Y_H$. On one clause with
+interchangeable positions, and under completeness on one-sided literal
+families, Theorems~\ref{thm:wheels} and~\ref{thm:full-counts} say exactly
+what the counts see. On ground plain programmes in which every private
+literal has exactly one partner, the weights in one plain context determine
+the residual programme up to its obligations
 (Theorem~\ref{thm:one-partner}). Beyond these cases the problem is open,
 for counts and for weights (Section~\ref{sec:conclusion}).
 
@@ -1645,14 +1193,13 @@ The library proves the rows of the residuals, of the counts with the
 groups, and of the groupoid for programmes whose groups are trivial, the
 row of the weights for these programmes when $A \subseteq B$, and the row
 of the groups forgotten in part. Programmes with groups are closed under
-execution, so the comparison of one stage with direct execution iterates:
-Theorem~\ref{thm:staging} applies again to $X_A$, and the comparisons
-compose coherently (Proposition~\ref{prop:coherence}). With the groups
-forgotten, it iterates only under rigidity
-(Corollary~\ref{cor:forgetting-laws}), and the order of two stages changes
-counts (Example~\ref{ex:forgetting-twice}). For counts less than the groups
-suffices: the character of $X_A$, which forgets the kernels of the actions
-on positions, and characters compose over any number of stages
+execution, so the comparison of one stage with direct execution iterates,
+and the comparisons compose coherently (Theorem~\ref{thm:staging},
+Proposition~\ref{prop:coherence}); with the groups forgotten, it iterates
+only under rigidity (Corollary~\ref{cor:forgetting-laws}), and the order of
+two stages changes counts (Example~\ref{ex:forgetting-twice}). For counts
+less than the groups suffices: the character, which forgets the kernels of
+the actions on positions, and characters compose over any number of stages
 (Corollary~\ref{cor:factoring}).
 
 How little suffices is known only in part, and every claim of minimality in
@@ -1660,9 +1207,8 @@ this paper carries its scope. That the character is exactly what contexts
 see through counts is proved only under completeness, on one-sided literal
 families (Theorem~\ref{thm:full-counts}), and on one clause with
 interchangeable positions (Theorem~\ref{thm:wheels}); with plain terms as
-values, contexts see less, as the programmes $Z''_1$ and $Z''_2$ of
-Section~\ref{sec:full-abstraction} show. The weights are forced on the
-cycles $c_m$, and on every class only among weights of the form
+values, contexts see less (Remark~\ref{rem:terms}). The weights are forced
+on the cycles $\delta_m$, and on every class only among weights of the form
 $w(\delta)\, f(|\Aut(\delta)|)$ (Proposition~\ref{prop:weights-forced}).
 Whether the data of each row is the least that suffices is open
 (Section~\ref{sec:conclusion}).
