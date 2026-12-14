@@ -1,5 +1,4 @@
-import Contraction.SeriesAtOneWires
-import Contraction.SeriesAtOnePorts
+import Contraction.SeriesAtOneWireClass
 
 /-!
 # Structural wire programmes
@@ -149,6 +148,88 @@ theorem series_eq_transport (e : PortIso X Y) (i j : ℕ) (hij : i ≠ j) :
     simp only [Function.comp_apply, Tagged.wireClause, clause, portClause,
       List.map_cons, List.map_nil, portItem, portLiteral, hin, hout]
   rw [hcl]
+
+
+/-- Postcomposition with a structural wire is ordinary identity
+execution followed by a relabelling on the surviving output tag.
+This holds for arbitrary typed series, not just wire programmes. -/
+theorem execute_right [DecidableEq B] (e : PortIso Y Z)
+    {i j k : ℕ} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (F : SignedInterface.Program (X.tagged i) (Y.tagged j)) :
+    ∃ p : Equiv.Perm (ℕ × B),
+      (∀ b : {b // b ∈ Y.ports}, p (k,b.1) = (k,(e.equiv b).1)) ∧
+      (∀ (n : ℕ) (b : B), n ≠ k → p (n,b) = (n,b)) ∧
+      execute (F.1 + e.series j k) (fun s => s ∈ (Y.tagged j).ports) =
+        portSeries p (portSeries (Tagged.tagPerm (Equiv.swap j k)) F.1) := by
+  obtain ⟨p,hout,hfix,he⟩ := e.series_eq_transport j k hjk
+  have hF : portSeries p F.1 = F.1 := by
+    calc
+      _ = portSeries (Equiv.refl _) F.1 := by
+        apply portSeries_congr_of_signedSupport p (Equiv.refl _) F.1 _ F.2
+        intro s t hs
+        rcases (SignedInterface.tagged_homBound_iff X Y i j s t).1 hs with
+          ⟨ht,_⟩ | ⟨ht,_⟩
+        · exact hfix s.1 s.2 (ht ▸ hik)
+        · exact hfix s.1 s.2 (ht ▸ hjk)
+      _ = _ := portSeries_refl _
+  have hcut : (fun s => p.symm s ∈ (Y.tagged j).ports) =
+      (fun s => s ∈ (Y.tagged j).ports) := by
+    funext s
+    apply propext
+    constructor
+    · intro hs
+      have ht := ((SignedInterface.mem_tagged_ports Y j _).1 hs).1
+      have hf := hfix (p.symm s).1 (p.symm s).2 (ht ▸ hjk)
+      rw [p.apply_symm_apply] at hf
+      rwa [← hf]
+    · intro hs
+      have ht := ((SignedInterface.mem_tagged_ports Y j _).1 hs).1
+      have hf : p s = s := hfix s.1 s.2 (ht ▸ hjk)
+      have heq : p.symm s = s := by
+        calc
+          p.symm s = p.symm (p s) := congrArg p.symm hf.symm
+          _ = s := p.symm_apply_apply s
+      rwa [heq]
+  refine ⟨p,hout,hfix,?_⟩
+  calc
+    _ = execute (portSeries p (F.1 + Tagged.wireSeries Y j k))
+        (fun s => p.symm s ∈ (Y.tagged j).ports) := by
+      rw [portSeries_add, hF, hcut, ← he]
+    _ = _ := by
+      rw [execute_port, Tagged.execute_wire_input X Y hij hjk hik F]
+
+/-- Structural wires compose by composing their port bijections.
+The proof reduces the cut to the already certified ordinary
+wire identity, preserving exact extended coefficients. -/
+theorem execute_trans [DecidableEq B] (e : PortIso X Y) (f : PortIso Y Z)
+    {i j k : ℕ} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
+    execute (e.series i j + f.series j k) (fun s => s ∈ (Y.tagged j).ports) =
+      (e.trans f).series i k := by
+  obtain ⟨p,hout,hfix,h⟩ := f.execute_right hij hjk hik (e.program i j)
+  change execute (e.series i j + f.series j k) _ =
+    portSeries p (portSeries (Tagged.tagPerm (Equiv.swap j k)) (e.series i j)) at h
+  rw [h, e.series_tag, Equiv.swap_apply_of_ne_of_ne hij hik, Equiv.swap_apply_left]
+  unfold series
+  rw [← present_port]
+  have he : portClause p ∘ e.clause i k = (e.trans f).clause i k := by
+    funext b
+    have hi := hfix i b.1 hik
+    have hk := hout (e.equiv b)
+    simp only [Function.comp_apply, clause, portClause, List.map_cons, List.map_nil,
+      portItem, portLiteral, hi, hk]
+    rfl
+  rw [he]
+
+theorem arrow_trans [DecidableEq B] (e : PortIso X Y) (f : PortIso Y Z) :
+    Tagged.compose e.arrow f.arrow = (e.trans f).arrow := by
+  apply Subtype.ext
+  change portSeries (Tagged.tagPerm Tagged.returnPerm)
+    (execute (e.series 0 1 + portSeries (Tagged.tagPerm Tagged.stepPerm) (f.series 0 1))
+      (fun s => s ∈ (Y.tagged 1).ports)) = (e.trans f).series 0 1
+  rw [f.series_tag, Tagged.stepPerm_zero, Tagged.stepPerm_one,
+    e.execute_trans f (by decide) (by decide) (by decide),
+    (e.trans f).series_tag, Tagged.returnPerm_zero, Tagged.returnPerm_two]
+
 
 end PortIso
 end SeriesAtOne
