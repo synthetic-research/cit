@@ -66,3 +66,4 @@ import Contraction.SeriesAtOneConstantProbes
 import Contraction.SeriesAtOneProbeExecution
 import Contraction.SeriesAtOneCopyComonoid
 import Contraction.SeriesAtOneFanExecution
+import Contraction.SeriesAtOneCopyLaws
