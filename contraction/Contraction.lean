@@ -21,6 +21,7 @@ import Contraction.StagingOnSets
 import Contraction.Translation.Automorphisms
 import Contraction.Translation.CyclicWord
 import Contraction.Translation.CyclicWordExecution
+import Contraction.Translation.CyclicWordGrading
 import Contraction.Translation.CyclicWordMultiplicity
 import Contraction.Matrix.IndexedTrace
 import Contraction.Matrix.ControlTrace
