@@ -4538,5 +4538,129 @@ theorem scalar_weightedExecution_erase (w : H → ℝ≥0∞) :
 
 end ScalarErasure
 
+
+/-! ## CR3.X: two indexed public residuals of actual weighted hiding -/
+
+section ScannerPublic
+open ResourceInteraction ResourceScanner ResourceScanner.Split
+universe u
+variable {K : Type u}
+
+def scannerObject (D : Nat) : EnrichedObject (SplitSource D) ResourceScanner.Sym :=
+  EnrichedObject.embed (ResourceInteraction.programme Subtype.val)
+
+abbrev ScannerClass (D : Nat) :=
+  EnrichedExecution (scannerObject D) ResourceScanner.Split.selected
+
+noncomputable def scannerClass (D : Nat) : ScannerClass D :=
+  Classical.choose (split_scanner_weighted_unique D)
+
+theorem scannerClass_eq (D : Nat) (c : ScannerClass D) : c = scannerClass D :=
+  Classical.choose_spec (split_scanner_weighted_unique D) c
+
+noncomputable def scannerWeight (D : Nat) (w : SplitSource D → ℝ≥0∞) : ℝ≥0∞ :=
+  hiddenWeight (scannerObject D) w ResourceScanner.Split.selected (scannerClass D)
+
+private theorem scanner_list_weight_finite {I : Type u} (w : I → ℝ≥0∞)
+    (hf : ∀ i, w i < ∞) (L : List I) : (L.map w).prod < ∞ := by
+  induction L with
+  | nil => simp
+  | cons i L ih =>
+    simp only [List.map_cons,List.prod_cons]
+    exact ENNReal.mul_lt_top (hf i).ne ih.ne
+
+theorem scannerWeight_positive_finite (D : Nat) (w : SplitSource D → ℝ≥0∞)
+    (hp : ∀ i, w i ≠ 0) (hf : ∀ i, w i < ∞) :
+    scannerWeight D w ≠ 0 ∧ scannerWeight D w < ∞ := by
+  unfold scannerWeight
+  rw [split_scanner_hiddenWeight_product]
+  unfold interactionWeight
+  exact ⟨(list_weight_ne_zero _ _).mpr (fun i _ => hp i),
+    scanner_list_weight_finite w hf _⟩
+
+def scannerBroadClause (D : Nat) : Clause ResourceScanner.Sym :=
+  GroundProbe.flowClause .a .b (scannerBroadPair D).1 (scannerBroadPair D).2
+
+noncomputable def scannerPublicValues (D : Nat) : Bool → Clause ResourceScanner.Sym
+  | false => scannerBroadClause D
+  | true => ((scannerObject D).hide ResourceScanner.Split.selected).values (scannerClass D)
+
+noncomputable def scannerPublicWeights (D : Nat) (w : SplitSource D → ℝ≥0∞)
+    (α : ℝ≥0∞) : Bool → ℝ≥0∞
+  | false => α
+  | true => scannerWeight D w
+
+theorem scannerPublicValues_variant (D : Nat) (i : Bool) :
+    Clause.Variant (scannerPublicValues D i)
+      (GroundProbe.flowClause .a .b (scannerResidualPairs D i).1
+        (scannerResidualPairs D i).2) := by
+  cases i with
+  | false => exact Clause.Variant.refl _
+  | true => exact split_scanner_enriched_principal_values D (scannerClass D)
+
+theorem scannerPublicWeights_positive_finite (D : Nat) (w : SplitSource D → ℝ≥0∞)
+    (α : ℝ≥0∞) (ha : α ≠ 0) (hb : α < ∞)
+    (hp : ∀ i, w i ≠ 0) (hf : ∀ i, w i < ∞) :
+    (∀ i, scannerPublicWeights D w α i ≠ 0) ∧
+    (∀ i, scannerPublicWeights D w α i < ∞) := by
+  obtain ⟨hpos,hfin⟩ := scannerWeight_positive_finite D w hp hf
+  exact ⟨fun i => Bool.rec ha hpos i,fun i => Bool.rec hb hfin i⟩
+
+/-- Actual weighted hiding with a direct broad public flow, tested
+against any indexed clause context and any selection, is exactly
+a two-entry ordinary presentation. Here the fine entry retains the
+actual representative's item order; the variant transport to the
+canonical pair is a separate step. -/
+theorem scanner_public_scalar_exact (D : Nat) (w : SplitSource D → ℝ≥0∞)
+    (α : ℝ≥0∞) (C : K → Clause ResourceScanner.Sym) (c : K → ℝ≥0∞)
+    (A : ResourceScanner.Sym → Prop) :
+    weightedExecution
+      (((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+        ((scannerObject D).hide ResourceScanner.Split.selected)).union
+        (EnrichedObject.embed C))
+      (Sum.elim (Sum.elim (fun _ => α)
+        (hiddenWeight (scannerObject D) w ResourceScanner.Split.selected)) c) A [] =
+    weightedExecution (EnrichedObject.embed (Sum.elim (scannerPublicValues D) C))
+      (Sum.elim (scannerPublicWeights D w α) c) A [] := by
+  let X := ((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+    ((scannerObject D).hide ResourceScanner.Split.selected)).union
+    (EnrichedObject.embed C)
+  let V : (Unit ⊕ ScannerClass D) ⊕ K → ℝ≥0∞ :=
+    Sum.elim (Sum.elim (fun _ => α)
+      (hiddenWeight (scannerObject D) w ResourceScanner.Split.selected)) c
+  let e : Bool ⊕ K → (Unit ⊕ ScannerClass D) ⊕ K :=
+    Sum.elim (fun i => if i then Sum.inl (Sum.inr (scannerClass D))
+      else Sum.inl (Sum.inl ())) Sum.inr
+  have hi : Function.Injective e := by
+    intro i j h
+    rcases i with i | i <;> rcases j with j | j
+    · cases i <;> cases j <;> simp [e] at h ⊢
+    · cases i <;> simp [e] at h
+    · cases j <;> simp [e] at h
+    · exact congrArg Sum.inr (Sum.inr.inj h)
+  have hs : Function.Surjective e := by
+    rintro ((i | j) | k)
+    · cases i
+      exact ⟨Sum.inl false,rfl⟩
+    · exact ⟨Sum.inl true,congrArg (fun z => Sum.inl (Sum.inr z)) (scannerClass_eq D j).symm⟩
+    · exact ⟨Sum.inr k,rfl⟩
+  have he : ∀ i, X.values (e i) = Sum.elim (scannerPublicValues D) C i := by
+    intro i
+    rcases i with i | k
+    · cases i <;> simp [X,e,EnrichedObject.union_values,EnrichedObject.embed_values,scannerPublicValues]
+    · simp [X,e,EnrichedObject.union_values,EnrichedObject.embed_values]
+  have hw : V ∘ e = Sum.elim (scannerPublicWeights D w α) c := by
+    funext i
+    rcases i with i | k
+    · cases i <;> rfl
+    · rfl
+  have h := scalar_weightedExecution_zero_extension e
+    (Sum.elim (scannerPublicValues D) C) X.values A he hi V
+    (fun j hj => False.elim (hj (hs j)))
+  rw [hw] at h
+  exact (scalar_weightedExecution_erase X A V).trans h.symm
+
+end ScannerPublic
+
 end QuantitativeZeta
 end Contraction
