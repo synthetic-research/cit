@@ -7,14 +7,14 @@ private literal has exactly one partner: there the residual programme is
 a sum of covers of a graph, and one plain context, which caps every public
 literal, reads it back up to its obligations
 (Theorem~\ref{thm:one-partner}). Throughout,
-$X = (X_i)_{i \in I}$ is a plain programme with finitely many clauses,
+$X = (X(i))_{i \in I}$ is a plain programme with finitely many clauses,
 whose expressions are ground, and $H$ is a set of symbols.
 
 \begin{definition}[One partner]\label{def:one-partner}
 \leavevmode
 \begin{enumerate}
 \item A \emph{private position} of $X$ is a pair $(i, r)$ of an index and a
-  position of $X_i$ whose expression is a literal on $H$; the other
+  position of $X(i)$ whose expression is a literal on $H$; the other
   positions are \emph{public}. Two positions are \emph{partners} when their
   expressions are complementary, which for ground literals means the same
   symbol, opposite signs and equal arguments. $X$ is \emph{one-partner} on
@@ -123,7 +123,7 @@ tree by construction, and on the $e_k$ since $f \pi_k = \pi'_k f$.
 
 \emph{Residuals.} The unlinked occurrences of $\Gamma$ are its public ones,
 $(v, r)$ with $v \in V_i$ and $(i, r)$ public, and the value at each is the
-ground expression $X_i(r)$, which is also its label. The bijection
+ground expression of $X(i)$ at $r$, which is also its label. The bijection
 $(v, r) \mapsto (b(v), (i, r))$ carries $\res(\Gamma)$ onto
 $N(C)^{V_{i_C}}$, and the residual of an isomorphism,
 $(v, r) \mapsto (\phi_i(v), r)$, onto $f \times \mathrm{id}$, since

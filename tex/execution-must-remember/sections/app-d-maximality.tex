@@ -12,7 +12,7 @@ partners} and \cond{finds partners} make the expansion of a complete
 interaction complete (Lemma~\ref{lem:expansion}). With more symbols in the
 second stage they need not: a literal of $P$ whose symbol only the second
 stage selects may have a partner in $P$ itself, which the first stage leaves
-unlinked. For instance, with $Q = 0$, $A = \{\sy c\}$,
+unlinked. For instance, with $Q = \zs$, $A = \{\sy c\}$,
 $B = \{\sy a, \sy c\}$ and
 \[
   P = [\sy a^+(x), \sy c^+(x)] + [\sy c^-(\sy 0)] + [\sy a^-(\sy 1)],
@@ -20,10 +20,10 @@ $B = \{\sy a, \sy c\}$ and
 where $\sy 0$ and $\sy 1$ are constants, the first stage gives
 $r(P_{\{\sy c\}}) = [\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]$, whose two literals
 are not complementary, so $\St = [\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]$;
-while $\Dir = 0$, since linking both literals of the first clause needs
+while $\Dir = \zs$, since linking both literals of the first clause needs
 $x \mapsto \sy 0$ and $x \mapsto \sy 1$. Yet \cond{separated},
 \cond{keeps partners} and \cond{finds partners} hold, the last two because
-$Q = 0$. We check this by hand.
+$Q = \zs$. We check this by hand.
 % status: by hand, proof in the paper
 
 % ---------------------------------------------------------------------------
@@ -168,7 +168,8 @@ By Corollary~\ref{cor:exposed}, no link of an interaction over
 $Q + r(P_A)$, admissible on $A$, joins two instances of clauses of
 $r(P_A)$, or two positions of one. Expansion (Definition~\ref{def:expansion}),
 and collapse below, are the plain forms of those of
-Section~\ref{sec:expand-collapse}: they glue along values only, as in
+Section~\ref{sec:staging} (Definitions~\ref{def:expand}
+and~\ref{def:collapse}): they glue along values only, as in
 Definition~\ref{def:gluing} with each $s_v$ the identity of the positions
 of $r_\kappa$, which is a morphism of $\Rc$ only when every value of
 $r_\kappa$ is a renaming of its expression of $P$, since $r(P_A)$ is
@@ -408,7 +409,7 @@ $\Collapse(\delta)$ is determined by $\delta$ up to isomorphism: it depends
 on the choice of the $\phi_b$, and two choices that differ by an
 automorphism of a block moving its unlinked occurrences can give
 non-isomorphic staged classes. This is where rigidity enters. The collapse
-of Section~\ref{sec:expand-collapse} makes no such choice, since there each
+of Definition~\ref{def:collapse} makes no such choice, since there each
 block is itself an object of the residual programme, which keeps its group.
 Lean proves the lemma, items~(2) and~(3) for every completion, and that
 collapses exist (\leanref{F36}).
@@ -960,14 +961,14 @@ Injectivity under the rigidity hypothesis is proved as in
 Theorem~\ref{thm:surjection}.
 
 In the instantiation example for staging by symbols
-(Section~\ref{sec:mechanisms}, given in Appendix~\ref{app:failing}), with
+(Appendix~\ref{app:failing}, \emph{The witnesses of staging by symbols}), with
 $\{\sy b, \sy c\}$ executed first, the literal $\sy a^+(x)$ is
 complementary to $\sy a^-(y)$, while its value $\sy a^+(\sy 0)$ is
 complementary to no literal of the first stage's plain residuals
 $[\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]$: \cond{keeps partners in plain
 residuals} fails by instantiation. The example of witness symmetry fails
 the rigidity hypothesis. Under completeness, staging by symbols needs no
-condition on sets (Section~\ref{sec:closure}, \leanref{C2}), and on counts
+condition on sets (Theorem~\ref{thm:closure}(1), \leanref{C2}), and on counts
 only the rigidity hypothesis, which Lean proves too.
 % status: Lean Staging.sameCounts_twoStages_closed, at main 8438f77d
 

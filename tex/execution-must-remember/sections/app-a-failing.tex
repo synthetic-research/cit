@@ -18,7 +18,7 @@ symbols. Where we restate a statement instead of quoting it, we keep its
 notation: $\Phi$, $\Phi'$, $\Phi_1$, \dots{} are constellations, $\uplus$ % sources' notation
 is their union, $\emptyset$ the empty constellation, and $\Cap$ gives % sources' notation
 what they share. The witnesses, their executions and our verdicts are in
-our notation: $P + Q$ combines plain programmes, $0$ is the empty
+our notation: $P + Q$ combines plain programmes, $\zs$ is the empty
 programme, $\sy c^s$ is the literal $\sy c^s(\nil)$, and $\sy d$ in
 $[\sy d]$ is a plain term.
 
@@ -71,7 +71,7 @@ failure for $\perp^{\mathrm{roots}}$ but one, whose roots have a single
 expression, so that the two readings agree for it too. Lean proves these
 invariances, and each failure for $\perp^{\mathrm{roots}}$ that it proves,
 it also proves with the roots as printed
-(Appendix~\ref{app:mechanisation}).
+(Appendix~\ref{mechanisation:outside}).
 % status: Lean Orthogonal.roots_of_reindex, Orthogonal.rootsSets_of_reindex,
 % Orthogonal.roots_comm, Orthogonal.roots_of_variant,
 % Orthogonal.finiteClasses_comm, Orthogonal.finiteClasses_of_variant,
@@ -102,7 +102,7 @@ tests of ES2022's Definition~5.1 (for the thesis, those of its \S69.4, on
 $\mathrm{AEx}$), with the roots renamed apart, read on sets of plain
 residuals or on counts, and ``both readings'' means both. A dagger marks a
 premise that we read by hand and that Lean proves in that reading. Premises
-are in the sources' notation, witnesses in ours, with $0$ the empty
+are in the sources' notation, witnesses in ours, with $\zs$ the empty
 programme. In $[\sy d]$, $\sy d$ is a term; in $\sy d^+$ and $\sy d^-$, it
 is a symbol. The Lean items are those of
 Appendix~\ref{app:mechanisation}.}
@@ -135,7 +135,7 @@ ES2022 Lemma~5.2 (p.~45) & Def.~3.15$^\dagger$ &
   $K + [\sy d]$ against $[\sy e^-]$: drop-out, for $\perp^1$ and
   $\perp^{\mathrm{roots}}$ in both readings; $G + K$ against
   $[\sy b^-, \sy b'^-, \sy e^-]$: drop-out, for $\perp^{\mathrm{fin}}$ in
-  both readings; $[\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ against $0$:
+  both readings; $[\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ against $\zs$:
   the first stage changes the roots, for $\perp^{\mathrm{roots}}$ in both
   readings, by hand &
   \leanref{F19} \\
@@ -147,7 +147,7 @@ ES2022 Thm.~5.20 (p.~50) & Def.~3.15$^\dagger$ &
   $([\sy c^+], [\sy c^-], [\sy c^-])$ and
   $\mathcal{A} = ([\sy c^-], [\sy c^+] + [\sy c^-], G)$: consumption, in
   both readings; $\mathcal{A}' = ([\sy c^-] + [\sy c^+],\allowbreak
-  [\sy c^+] + [\sy c^-],\allowbreak 0)$: competition, on counts;
+  [\sy c^+] + [\sy c^-],\allowbreak \zs)$: competition, on counts;
   $\mathcal{B} = ([\sy e^-], K, G)$: drop-out, in both readings &
   \leanref{F21};
   \leanref{F10} \\
@@ -155,7 +155,7 @@ ES2022 Thm.~5.21 (p.~50) & Def.~3.15$^\dagger$ &
   $([\sy c^+], [\sy c^-], [\sy c^-])$: consumption, for $\perp^1$ on sets,
   and, by hand, for $\perp^{\mathrm{roots}}$ on sets; $([\sy e^-], K, G)$
   for $\perp^1$, $([\sy e^-], K, [\sy d])$ for $\perp^{\mathrm{roots}}$ and
-  $(J, K, 0)$ for $\perp^{\mathrm{fin}}$, with
+  $(J, K, \zs)$ for $\perp^{\mathrm{fin}}$, with
   $J = [\sy a^+, \sy a^-, \sy e^-]$: drop-out, in both readings, with an
   inert third party &
   \leanref{F22};
@@ -176,7 +176,7 @@ Thesis \S69.43 (p.~330) & \S64.7$^\dagger$ &
   \leanref{F10} \\
 Thesis \S69.44 (p.~331) & \S64.7$^\dagger$ &
   $([\sy e^-], K, G)$ for $\perp^1$, $([\sy e^-], K, [\sy d])$ for
-  $\perp^{\mathrm{roots}}$ and $(J, K, 0)$ for $\perp^{\mathrm{fin}}$:
+  $\perp^{\mathrm{roots}}$ and $(J, K, \zs)$ for $\perp^{\mathrm{fin}}$:
   drop-out, in both readings, with an inert third party &
   \leanref{F23} \\
 Thesis \S69.46 (p.~331) & \S64.7$^\dagger$, read over
@@ -208,9 +208,9 @@ first fails by instantiation, in both readings:
   = [\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]\\
 &\rowlabel{staged} && S := r\bigl(\bigl(r(P_{\{\sy b, \sy c\}})\bigr)_{\{\sy a,
   \sy b, \sy c\}}\bigr) = [\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]\\
-&\rowlabel{direct} && U := r(P_{\{\sy a, \sy b, \sy c\}}) = 0\\
+&\rowlabel{direct} && U := r(P_{\{\sy a, \sy b, \sy c\}}) = \zs\\
 &\rowlabel{verdict} && \Res(S) \ne \Res(U) \qquad \text{(under
-  completeness, $S = U = 0$)}
+  completeness, $S = U = \zs$)}
 \end{leftdisplay}
 Executing $\{\sy b, \sy c\}$ first leaves two literals that are not
 complementary, so the staged execution has two classes. On all three
@@ -276,19 +276,19 @@ no partner. In the triple $\mathcal{B} = ([\sy e^-], K, G)$, the left side
 of Theorem~5.20 executes $K + G$ first: $K$ drops out, so
 $r((K + G)_{\Sym}) = G$. The right side executes $[\sy e^-] + K$ first: the
 only partner of $\sy e^-$ is the $\sy e^+$ of $K$, which is stuck, so
-$r(([\sy e^-] + K)_{\Sym}) = 0$, and the right side is also the execution of
+$r(([\sy e^-] + K)_{\Sym}) = \zs$, and the right side is also the execution of
 the union:
 \begin{leftdisplay}
 &\rowlabel{left side} && r\bigl(([\sy e^-] + r((K + G)_{\Sym}))_{\Sym}\bigr)
   = r(([\sy e^-] + G)_{\Sym}) = [\sy e^-] + G\\
 &\rowlabel{right side} && r\bigl((r(([\sy e^-] + K)_{\Sym}) + G)_{\Sym}\bigr)
-  = r((0 + G)_{\Sym}) = G\\
+  = r((\zs + G)_{\Sym}) = G\\
 &\rowlabel{direct} && r(([\sy e^-] + K + G)_{\Sym}) = G\\
 &\rowlabel{verdict} && \text{the two sides differ: only the left one has }
   [\sy e^-]
 \end{leftdisplay}
-In the triple $(J, K, 0)$, with $J := [\sy a^+, \sy a^-, \sy e^-]$,
-$r(K_{\Sym}) = 0$, so the left side of Theorem~5.21 asks whether
+In the triple $(J, K, \zs)$, with $J := [\sy a^+, \sy a^-, \sy e^-]$,
+$r(K_{\Sym}) = \zs$, so the left side of Theorem~5.21 asks whether
 $r(J_{\Sym})$ is finite. The $\sy a^+$ of an instance of $J$ linked to its
 own $\sy a^-$ is an accepted loop, and its covers, the cycles of $k \ge 1$
 instances of $J$ linked on $\sy a$, are pairwise distinct classes. Their $k$
@@ -301,7 +301,7 @@ is stuck. So the two sides of Theorem~5.21 differ:
 & && r\bigl((J + r(K_{\Sym}))_{\Sym}\bigr) = r(J_{\Sym}) \text{ is infinite
   in both readings}\\
 &\rowlabel{right side} && r((J + K)_{\Sym}) \perp^{\mathrm{fin}} 0
-  \text{ holds:} \quad r((J + K)_{\Sym}) = 0
+  \text{ holds:} \quad r((J + K)_{\Sym}) = \zs
 \end{leftdisplay}
 The definition reads
 ``$\Phi_1 \perp^{\mathrm{fin}}_A \Phi_2$ when $|\Ex_A(\Phi_1 \uplus \Phi_2)| % sources' notation
@@ -382,8 +382,8 @@ The plain programme $P = [\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ has one
 class on all symbols, $[\sy c^+(x), \sy d(x)] \lk{\sy c} [\sy c^-(\sy a)]$,
 solved by $x \mapsto \sy a$, with the plain residual $[\sy d(\sy a)]$; each
 clause alone has a required literal. The roots of $P$ are $[\sy d(x)]$, of
-which $[\sy d(\sy a)]$ is not a variant, so $0 \perp^{\mathrm{roots}} P$
-fails, while $0 \perp^{\mathrm{roots}} r(P_{\Sym})$ holds, since
+which $[\sy d(\sy a)]$ is not a variant, so $\zs \perp^{\mathrm{roots}} P$
+fails, while $\zs \perp^{\mathrm{roots}} r(P_{\Sym})$ holds, since
 $r(P_{\Sym}) = [\sy d(\sy a)]$ is its own roots. The first stage keeps the
 plain residual and changes the roots, as in
 Example~\ref{ex:roots-staging}. The roots of $P$ have one expression, so the
@@ -430,8 +430,8 @@ starts outside stays outside, so no ray or variable is reachable both from
 it and from another of the three. Lean proves this with reachability read
 with walks (\leanref{F26}). Paths and single links are walks, so the
 conclusion holds when reachability is read with them; this step is by hand.
-The third parties $G$ of $\mathcal{A}$ and $\mathcal{B}$, $0$ of
-$\mathcal{A}'$, and $G$, $[\sy d]$ and $0$ of the drop-out triples are
+The third parties $G$ of $\mathcal{A}$ and $\mathcal{B}$, $\zs$ of
+$\mathcal{A}'$, and $G$, $[\sy d]$ and $\zs$ of the drop-out triples are
 separated (\leanref{F10}, \leanref{F26}).
 
 \begin{lemma}[No link across]\label{lem:no-link-across}
@@ -533,8 +533,8 @@ as in Appendix~\ref{app:es2022}.
   the premise. At $\Phi' = \emptyset$, which shares nothing, the plain % sources' notation
   programme $P = [\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ of the
   paragraph \emph{Premises read by hand} gives
-  $0 \perp^{\mathrm{roots}} r(P_{\Sym})$ but not
-  $0 \perp^{\mathrm{roots}} P$, on sets and on counts: the execution keeps
+  $\zs \perp^{\mathrm{roots}} r(P_{\Sym})$ but not
+  $\zs \perp^{\mathrm{roots}} P$, on sets and on counts: the execution keeps
   the plain residual and changes the roots, which the test also reads.
 \item In the \emph{narrow} reading of \S64.7, a ray is shared when it is
   dual for $C$ to a ray of each constellation. This reading gives the sets
@@ -627,7 +627,7 @@ premise such as our \cond{keeps partners in plain residuals}
 (Proposition~\ref{prop:symbols}). In Lean, the first law holds on sets of
 plain residuals for any two sets of symbols, disjoint or not, and the
 second when no literal of $Q$ has a symbol in $A$ (\cond{private}), a
-premise stronger than his (Section~\ref{sec:closure}, \leanref{C2}).
+premise stronger than his (Theorem~\ref{thm:closure}, \leanref{C2}).
 
 Its Figure~4.8, whose first example has the stars of ES2022's Figure~32,
 shows why the premise of the second law is needed: ``stars from two
@@ -664,8 +664,8 @@ ask when the laws hold, on sets and on counts. We found in its Chapter~4 no
 counterpart of the residual programme, of the staging theorem
 (Theorem~\ref{thm:staging}), or of Lemma~\ref{lem:rigidity},
 Proposition~\ref{prop:rig-finite}, Corollary~\ref{cor:finite} and the
-results of Section~\ref{sec:limits}, nor the observations listed as not
-found in the paragraph \emph{What the sources diagnose}; its Chapter~5
+results on the limits of plain representations (Section~\ref{sec:plain}),
+nor the observations listed as not found in the paragraph \emph{What the sources diagnose}; its Chapter~5
 concerns interaction graphs, like the work of Maestracci and Seiller in
 Section~\ref{sec:related-ig}. Its Section~4.4.1 shows that an execution
 that builds correct diagrams from the ground up is not confluent, because it
