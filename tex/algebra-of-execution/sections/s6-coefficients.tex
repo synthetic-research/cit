@@ -61,9 +61,9 @@ all its occurrences, and a link joins a positive literal to a negative one;
 the proof, in Appendix~\ref{execution:app-proofs}, reads the permutation
 off the links of an instance of $L^+$ and one of $L^-$. By
 Proposition~\ref{prop:matching} on $\Alg$, $N(L^+, L^-)$ is also the
-coefficient of $\emptyconf$ in $e^{\D_B}(L^+ L^-)$, a single term of the
-exponential of the contraction operator: only the matchings with $d$ pairs
-leave no expression, and they are the solvable permutations. The size of
+coefficient of $\emptyconf$ in $e^{\D_B}(L^+ L^-)$, the contraction of a
+single configuration: only the matchings with $d$ pairs leave no
+expression, and they are the solvable permutations. The size of
 the input is that of the lists written out, the number of occurrences of
 symbols and variables in $L^+$ and $L^-$. We take the class \#P from
 Valiant \cite[Sec.~2]{Valiant1979}: a function is in \#P when it counts the
@@ -93,8 +93,9 @@ edge $(\mathsf{p}, \mathsf{q})$:
 \item in $L^-_{\mathsf{G}}$, the expression $\sy c^-(\sy
   g_{\mathsf{pq}}(x_{\mathsf{p}}, x_{\mathsf{q}}))$, whose variables are
   shared with the edges at $\mathsf{p}$ and at $\mathsf{q}$, and five
-  expressions $\sy c^-(\sy g_{\mathsf{pq}}(y_k, y'_k))$, $1 \leq k \leq 5$,
-  whose variables occur nowhere else.
+  expressions $\sy c^-(\sy g_{\mathsf{pq}}(y_{\mathsf{pq},k},
+  y'_{\mathsf{pq},k}))$, $1 \leq k \leq 5$, whose variables occur nowhere
+  else.
 \end{itemize}
 They have size polynomial in $\lvert \mathsf{V} \rvert + \lvert \mathsf{E}
 \rvert$, $L^+_{\mathsf{G}}$ has no variable, and
@@ -242,8 +243,9 @@ the list $L$ with $\sigma$ applied to its values and its labels kept, is a
 
 The set $\Herb$ is infinite: it contains $\nil$, $(\nil, \nil)$,
 $(\nil, (\nil, \nil))$, and so on. The grounding is a programme: a value
-$e[\sigma]$ is an instance of $e$, hence of its label, so (W1) holds, and
-the labels are those of $X$, which lie in $\ob(X)$. It keeps the labels,
+$e[\sigma]$ is an instance of $e$, hence of its label, so with the labels
+of $L_j$ it satisfies (W1), and $L_j[\sigma]$ is a labelled list; and the
+labels are those of $X$, which lie in $\ob(X)$. It keeps the labels,
 so requirement and admissibility are read on the clauses as they were
 written in $X$. Each configuration has a finite coefficient in $K^\gr$,
 since a ground substitution $\nu$ of $L$ is determined by the list
@@ -268,9 +270,9 @@ and a literal complementary to an instance of a label is complementary to
 the label (Lemma~\ref{lem:descent}). Relative to obligations under which
 every literal has a partner, the two groundings have the same accepted
 interactions on every set of symbols $B$, the same isomorphisms, and
-residuals with the same values. Indeed both satisfy (W1) and have the same
-values, so they have the same solvable matchings on $B$
-(Lemma~\ref{lem:labels-values}); an occurrence on $B$ is then required in
+residuals with the same values. Indeed, having the same values, they have
+the same solvable matchings on $B$ (Lemma~\ref{lem:labels-values}); an
+occurrence on $B$ is then required in
 both exactly when its value is a literal on $B$; and isomorphisms read only
 indices and links. Relative to fixed obligations the two groundings differ
 (Example~\ref{ex:ground-labels}).
@@ -409,9 +411,8 @@ $\lvert\Herb\rvert^k = \infty$ for $k \geq 1$.
 The proof, in Appendix~\ref{execution:app-proofs}, is orbit--stabiliser
 again, on the infinite set $\Sol(\Gamma)$: the orbits of the finite group
 $\Aut\Gamma$ on the ground solutions with a given residual have the total
-groupoid weight $w(\Gamma)$ times their number divided by
-$\lvert\Aut\Gamma\rvert$, and Proposition~\ref{prop:hidden}(2) counts
-them. The comparison in~(2) is made class by class, because a total can
+groupoid weight $w(\Gamma) / \lvert\Aut\Gamma\rvert$ times the number of
+these solutions, and Proposition~\ref{prop:hidden}(2) counts them. The comparison in~(2) is made class by class, because a total can
 agree where a class does not. When $X$ has infinitely many indices of one
 degree, a coefficient of $\mu(X_B)^\gr$ can be infinite
 (Remark~\ref{rem:infinite}), and it then equals the corresponding
@@ -497,8 +498,8 @@ term, each with one link on $\sy a$.}
 % ---------------------------------------------------------------------------
 
 What does a coefficient keep of the symmetries? Only the orders of the
-groups: a class with two automorphisms, and two classes with four each,
-give the same coefficient $\frac12$. The counts, the numbers of classes of
+groups: a class of weight $1$ with two automorphisms, and two such classes
+with four each, give the same coefficient $\frac12$. The counts, the numbers of classes of
 each degree over each residual, are lost. \PaperI\ shows that the counts
 of an execution are not determined by its weights (Proposition ``Counts
 and weights are independent''), and that they are determined by less than
@@ -541,8 +542,13 @@ over $\mathbb{Q}$ with basis the twisted configurations, with the product
 for representatives whose values share no variable, where $h_1 \times h_2$
 acts as $h_1$ on the positions of $L_1$ and as $h_2$ on those of $L_2$, and
 with the unit $[\emptyconf; 1]$. The \emph{Adams operation} $\psi_k$, for
-$k \geq 1$, is linear, with $\psi_k(z) := z^k$ and $\psi_k [L; h] := [L^k;
-\operatorname{rot}_k(h)]$, where $L^k$ is the concatenation of $k$ copies of
+$k \geq 1$, is the $\mathbb{Q}$-linear map of $\series{\Zring}$, applied
+coefficientwise, with
+\begin{leftdisplay}
+\psi_k \bigl(z^n [L; h]\bigr) := z^{kn} \, [L^k;
+  \operatorname{rot}_k(h)],
+\end{leftdisplay}
+where $L^k$ is the concatenation of $k$ copies of
 $L$ whose values share no variable, with the positions $(i, r)$, and the
 \emph{rotation} $\operatorname{rot}_k(h)$ moves $(i, r)$ to $(i + 1, r)$
 for $i < k$ and $(k, r)$ to $(1, h(r))$. For $F \in z\series{\Zring}$ and
@@ -596,10 +602,13 @@ $\chi_X(n, K; h)$ is the number of the elements that $h$ fixes; $\chi_X(K;
 h) := \sum_n \chi_X(n, K; h) \, z^n$.
 \end{definition}
 
-The cycle index does not depend on the presentation, nor $Z(\mathcal{C})$
-on the representatives, since isomorphisms act on residuals by symmetries
-(\PaperI, Proposition ``The residual functor''); and $Z(X_B) =
-Z(\Igr_B(X))$, the cycle index of the set of the classes of $\Igr_B(X)$.
+The cycle index does not depend on the presentation, by transport along
+the isomorphisms of $X$, nor $Z(\mathcal{C})$ on the representatives: the
+residual is a functor to $\Rcat$ (\PaperI, Proposition ``The residual
+functor''), so an isomorphism $\phi \colon \Gamma \to \Gamma'$ gives a
+morphism $\res\Gamma \to \res\Gamma'$ that transports the symmetry of $h$
+to that of $\phi h \phi^{-1}$. And $Z(X_B) = Z(\Igr_B(X))$, the cycle index
+of the set of the classes of $\Igr_B(X)$.
 \PaperI\ computes the characters of an execution by a sum over its
 interactions and their automorphisms, as a case of its Theorem ``Counts
 compose''. The cycle index keeps exactly the characters and the counts,
@@ -739,8 +748,8 @@ of $L$, and $\eta[L; h] := 0$ for $h \neq 1$.
 So the cycle index carries the counts, and the series the weights. With
 weights $1$ and faithful groups, the series is the identity part of the
 cycle index, by~(2), and execution keeps this exactly when no class has a
-kernel, by~(3). By~(1), the two part because $\Exp$ has terms $\psi_k$, $k
-\geq 2$, that the identity part does not see, and which the twisted
+kernel, by~(3). By~(1), the two differ because $\Exp$ has terms $\psi_k$,
+$k \geq 2$, that the identity part does not see, and which the twisted
 expectation can send to identity classes, creating kernels
 (Example~\ref{ex:cycle-index}). The proofs are in
 Appendix~\ref{execution:app-proofs}. On ground lists the ring is a
@@ -826,8 +835,10 @@ counts the class and does not see its group; the series sees the order of
 the group and does not count the class.
 \end{example}
 
-So a coefficient is computable, but computing it is \#P-hard in general,
-and whether some coefficient is nonzero is undecidable. A coefficient
+So a coefficient of the execution of a programme with finitely many
+clauses is a finite sum, computable from the clauses and their weights,
+but computing it is \#P-hard in general, and whether some coefficient is
+nonzero is undecidable. A coefficient
 forgets the ground solutions that its residual does not show, and the
 number of classes behind it. The cycle index, which averages over each
 group instead of dividing by its order, recovers the counts through the

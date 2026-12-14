@@ -150,8 +150,7 @@ When the labels are forgotten, completeness is what remains.
 
 \begin{corollary}[Completeness forgets labels]\label{cor:closure-forgets}
 Let $L$ be a set of labels in which every literal on $B$ lies in $R$, and
-let $F \in \series{\Lam_L}$ and $S \in z\series{\Lam_L}$ be series of
-configurations that satisfy \textup{(W1)}. Then
+let $F \in \series{\Lam_L}$ and $S \in z\series{\Lam_L}$. Then
 \begin{leftdisplay}
 \Forget\bigl(\E_{B,R}[F]\bigr) &= \E_B[\Forget F], &
 \Forget\bigl(\log \E_{B,R}[e^S]\bigr) &= (\Forget S)_B .
@@ -164,8 +163,8 @@ $\iota S$, which is $S$ labelled by itself.
 
 \begin{proof}
 The configurations of $F$ and of $e^S$, and those that $\D_B$ reaches from
-them, satisfy (W1) and have their labels in $L$, since products and
-contraction keep both. On them $\Forget \circ \D_B = \D_B \circ \Forget$,
+them, have their labels in $L$, since products and contraction keep
+labels. On them $\Forget \circ \D_B = \D_B \circ \Forget$,
 by Proposition~\ref{prop:forget}, and $\Forget \circ \cp_{B,R} = \cp_B
 \circ \Forget$, by Proposition~\ref{prop:closure}(3). The map $\Forget$ is
 an algebra homomorphism (Proposition~\ref{prop:polynomial}), so it commutes
@@ -202,8 +201,7 @@ A \emph{programme} $X$ is a programme of~\PaperI\ (Definition
 \begin{enumerate}
 \item a groupoid, also written $X$, whose hom-sets are finite;
 \item a functor $p \colon X \to \Rcat$, which gives each object $x$ a
-  labelled list $p(x)$, satisfying \textup{(W1)}, and each morphism a
-  bijection of positions;
+  labelled list $p(x)$ and each morphism a bijection of positions;
 \item a \emph{weight} $w(x) \in \field$ and a \emph{degree}
   $n(x) \geq 1$ for each object $x$, equal on isomorphic objects;
 \item a set $\ob(X)$ of expressions, its \emph{obligations}, which
@@ -235,10 +233,10 @@ have variant lists and isomorphic automorphism groups, and $\mu(X + Y) =
 of $G_j$ may move no position, and it still counts in $\lvert G_j \rvert$
 (Remark~\ref{rem:kernels}).
 
-Every series $S \in z\series{\Lam}$ of configurations that satisfy (W1)
-is the series of a programme with trivial groups: take one index for each
-clause $(n, K)$ of $S$, with a representative of $K$, the degree $n$ and
-the weight $s_{n, K}$, and the labels of $S$ as obligations. A
+Every series $S \in z\series{\Lam}$ is the series of a programme with
+trivial groups: take one index for each clause $(n, K)$ of $S$, with a
+representative of $K$, the degree $n$ and the weight $s_{n, K}$, and the
+labels of $S$ as obligations. A
 \emph{weighted plain programme} has trivial groups, lists labelled by
 themselves, any weights in $\field$ and any degrees, and its expressions as
 obligations; with weights and degrees $1$ it is a plain programme
@@ -249,9 +247,9 @@ $X$ with the obligations $f^+(x)$ and $f^-(x)$ added for every symbol $f$
 the executed symbols is required. The series of a weighted plain programme
 under completeness is $\iota$ of a series of $\Alg$, the configurations of
 its lists with their weights and degrees, and by
-Corollary~\ref{cor:closure-forgets} executing it is executing that series
-under completeness in $\Alg$. Sums of programmes under completeness are
-under completeness.
+Corollary~\ref{cor:closure-forgets}, forgetting the labels of its execution
+gives the execution of that series under completeness in $\Alg$. Sums of
+programmes under completeness are under completeness.
 
 \begin{definition}[Interactions and execution, after~\PaperI]%
 \label{def:interaction}\label{def:residual-programme}
@@ -322,10 +320,11 @@ with no instance, and interactions that are not connected, with the same
 definitions.
 
 If $X$ is finite in each degree, so is $X_B$. An interaction of degree $n$
-has at most $n$ instances, and composing with isomorphisms
-$g_v \colon x_v \to x'_v$ makes it isomorphic to one whose objects lie in
-a fixed finite set of representatives of the classes of degree at most
-$n$; such an interaction has finitely many possible sets of links. The
+has at most $n$ instances, and renaming its instances and composing with
+isomorphisms $g_v \colon x_v \to x'_v$ makes it isomorphic to one whose
+instances lie in $\{1, \dots, n\}$ and whose objects lie in a fixed finite
+set of representatives of the classes of degree at most $n$; such an
+interaction has finitely many possible sets of links. The
 series of $X_B$ sums the groupoid weights, where $\res(\Gamma)$ also
 denotes the labelled configuration of the residual:
 \begin{leftdisplay}
@@ -705,15 +704,15 @@ $\sum_{[x]} 1 / \lvert\Aut x\rvert$, when the sum converges
 a finite group $H$ acting on a finite set has the points as objects, and a
 morphism from each point to its image under each element of $H$; its
 cardinality is the number of points divided by $\lvert H \rvert$, by the
-orbit--stabiliser theorem: the orbit of a point has $\lvert H \rvert$
-divided by the order of its stabiliser elements, and that stabiliser is
-the automorphism group of the point. And the groupoid of the finite families of
+orbit--stabiliser theorem: the orbit of a point has as many elements as
+$H$ has cosets of its stabiliser, and that stabiliser is the automorphism
+group of the point. And the groupoid of the finite families of
 objects of a groupoid, the free symmetric monoidal groupoid on it, has the
 exponential of its cardinality as cardinality, since a family with
 $m_\kappa$ members in each class $\kappa$ has $\prod_\kappa m_\kappa! \,
 \lvert\Aut\kappa\rvert^{m_\kappa}$ automorphisms.
 
-Theorem~\ref{thm:correspondence} says that $\mu(X_B)$ is the cardinality
+Theorem~\ref{thm:correspondence} says that $\mu(X)_B$ is the cardinality
 of the interaction groupoid $\Igr_B(X)$, with values in $\Lam$ through
 degrees, weights and residuals: the coefficient of each residual is the
 weighted cardinality of the part of the groupoid over it. In the terms of

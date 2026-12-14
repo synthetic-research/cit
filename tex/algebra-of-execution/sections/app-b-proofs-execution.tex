@@ -378,12 +378,12 @@ there is a class.
 so an interaction is accepted when it is admissible on $B$, connected,
 solvable and links every occurrence on $B$. This depends only on $B$ and on
 the lists of $X$, which are labelled by themselves, and they form the
-input. An interaction of degree $n$ has at most $n$ instances, since
-degrees are at least $1$, so up to the naming of its instances there are
-finitely many of degree $n$, and whether one is accepted is decided by
-unification \cite{Robinson1965}. Listing, for $n = 1, 2, \dots$, the
-interactions of degree $n$ over each of the first $n$ inputs, and keeping
-the inputs for which one is accepted, lists exactly the inputs with an
+input. Up to the naming of their instances, there are finitely many
+interactions with at most $n$ instances, as $X$ has finitely many clauses,
+and whether one is accepted is decided by unification
+\cite{Robinson1965}. Listing, for $n = 1, 2, \dots$, the interactions with
+at most $n$ instances over each of the first $n$ inputs, and keeping the
+inputs for which one is accepted, lists exactly the inputs with an
 object. \emph{Hardness.} \PaperIII\ proves it, in its proposition
 ``Undecidable tests'', in the subsection ``Undecidability without (H)''. In
 the programmes for which the statement asserts hardness, every expression
@@ -495,13 +495,16 @@ $\mathcal{Y}_{\res}(\Gamma)$ by their images under $\rho$. An isomorphism
 $\phi \colon \Gamma \to \Gamma'$ carries $E(\Gamma)$ onto $E(\Gamma')$ by
 the renaming $\rho_\phi$, which carries the variables of $E(\Gamma)$ onto
 those of $E(\Gamma')$. Let $\theta'$ send each $y' \in \Var_{\Gamma'}$ to
-$y'[\rho_\phi^{-1} \theta \rho_\phi]$, whose variables lie in
-$\Var_{\Gamma'}$ as $\theta$ is tidy, and fix every other variable. It is a
-tidy principal unifier of $E(\Gamma')$, transported from $\theta$: a
-substitution $\tau'$ unifies $E(\Gamma')$ exactly when $\rho_\phi \tau'$
-unifies $E(\Gamma)$, and then $\rho_\phi \tau' = \theta\nu$ for a
-substitution $\nu$, so that $\tau'$ agrees with $\theta' (\rho_\phi^{-1}
-\nu)$ on $\Var_{\Gamma'}$. With $\theta'$, the value of
+$y'[\rho_\phi^{-1} \theta \rho_\phi]$, and fix every other variable. As
+$\theta$ is tidy, $\theta'$ fixes the variables outside $E(\Gamma')$, its
+values at the variables of $E(\Gamma')$ contain only variables of
+$E(\Gamma')$, and $\rho_\phi \theta' = \theta \rho_\phi$ on
+$\Var_\Gamma$; so $\theta'$ unifies $E(\Gamma')$. It is a tidy principal
+unifier, transported from $\theta$: a substitution $\tau'$ unifies
+$E(\Gamma')$ exactly when $\rho_\phi \tau'$ unifies $E(\Gamma)$, and then
+$\rho_\phi \tau' = \theta\nu$ for a substitution $\nu$, so that $\tau' =
+\theta'\nu'$ for the substitution $\nu'$ that is $\rho_\phi^{-1} \nu$ on
+$\Var_{\Gamma'}$ and $\tau'$ elsewhere. With $\theta'$, the value of
 $\res(\Gamma')$ at $(\phi(v), r)$ is that of $\res(\Gamma)$ at $(v, r)$
 renamed by $\rho_\phi$, so $\mathcal{Y}(\Gamma')$ and
 $\mathcal{Y}_{\res}(\Gamma')$ are the images of $\mathcal{Y}(\Gamma)$ and
@@ -544,9 +547,10 @@ K$ in the term of the class is $\infty$ in $\mu((X^\gr)_B)$, and finite in
 $\mu(X_B)^\gr$.
 (3) By Theorem~\ref{thm:grounding}(1), every accepted interaction over
 $X^\gr$ on $B$ is isomorphic to some $\Gamma^\sigma$, so it has the degree
-of $\Gamma$ and a variant of the residual of $\Gamma^\sigma$; by
-Theorem~\ref{thm:grounding}(3), these residuals are the ground instances of
-$\res(\Gamma)$.
+of $\Gamma$ and a variant of the residual of $\Gamma^\sigma$; and every
+$\Gamma^\sigma$ is accepted, with the degree of $\Gamma$. By
+Theorem~\ref{thm:grounding}(3), the residuals of the $\Gamma^\sigma$ are
+exactly the ground instances of $\res(\Gamma)$.
 \end{proof}
 
 \paragraph{The cycle-index form.}
@@ -711,10 +715,13 @@ $\Stab M$ is their automorphism group, acting on the residual by $h \mapsto
 h_M$ (Lemma~\ref{lem:orbits}(1)). These interactions form a union of
 classes, since isomorphisms keep the three properties (\PaperI, Lemma
 ``Transport''), and on them the function $\Gamma \mapsto \sum_{h \in
-\Aut\Gamma} [\res\Gamma; h]$ is constant on classes, since isomorphisms act
-on residuals by symmetries. So Lemma~\ref{lem:orbits}(3), applied to this
+\Aut\Gamma} [\res\Gamma; h]$ is constant on classes, since the residual is
+a functor to $\Rcat$: an isomorphism $\phi \colon \Gamma \to \Gamma'$
+transports the term of $h$ to that of $\phi h \phi^{-1}$. So
+Lemma~\ref{lem:orbits}(3), applied to this
 function extended by $0$, gives the first equality. For the second, let $Y$
-be the programme of the classes $\kappa$ of $\Igr_{B,O}(X)$, with the lists
+be the programme of the classes $\kappa$ of $\Igr_{B,O}(X)$, with
+representatives $\delta_\kappa$, the lists
 $\res\delta_\kappa$, the degrees $n(\delta_\kappa)$, the groups
 $\Aut\delta_\kappa$ acting on them, the weights $w(\delta_\kappa)$ and the
 obligations of $X$, so that $Z(Y) = Z(\Igr_{B,O}(X))$. By
