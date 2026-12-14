@@ -50,7 +50,8 @@ class of accepted interactions, with the residual $[\sy d(\sy a)]$.
 What, then, is the result of an execution? \PaperI\ shows that
 executions compose once each class of accepted interactions keeps its
 residual with its labels, its weight and its group of automorphisms, and
-that the plain residuals alone fail to compose on counts. The result is the
+that the plain residuals alone, the residuals with their labels
+forgotten, fail to compose on counts. The result is the
 residual programme $X_B$ of a programme $X$, and its classes $[\Gamma]$
 make a series,
 \begin{leftdisplay}
@@ -228,10 +229,13 @@ connected ones: this is the exponential formula for connected structures
 \cite{Joyal1981,BergeronLabelleLeroux1998}, \cite[Ch.~5]{StanleyEC2}.
 Counting classes instead breaks
 it already in the example: the two capped loops form one class, where the
-exponential needs $\frac12 = 1^2 / 2!$. For weighted plain programmes under
-completeness, the groupoid weights are the only weights that depend only on
-the shape of an interaction, are $1$ on interactions without symmetries,
-and make listing a clause twice, with weights $w_1$ and $w_2$, the same as
+exponential needs $\frac12 = 1^2 / 2!$. A weighted plain programme is a
+plain programme with any weights and degrees, and the shape of an
+interaction keeps which instances are copies of one clause and which
+positions are linked, and forgets the terms. For weighted plain programmes
+under completeness, the groupoid weights are the only weights that depend
+only on the shape of an interaction, are $1$ on interactions without
+symmetries, and make listing a clause twice, with weights $w_1$ and $w_2$, the same as
 listing it once with weight $w_1 + w_2$ (Proposition~\ref{prop:forced}).
 
 Staging needs them too. Executing $X$ on $\sy b$ first gives the cycles on
@@ -303,10 +307,12 @@ and Corollary~\ref{cor:series-laws}). Under
 completeness the expectation $\E_A$ is a conditional expectation onto the
 series with no occurrence on $A$, with the tower property
 (Corollary~\ref{thm:tower}). On the pairs $(S, O)$ whose obligations
-contain the labels of $S$, execution is a strict action of the semilattice
+contain the labels of $S$, the \emph{invariant} pairs, execution is a
+strict action of the semilattice
 of sets of symbols under union (Proposition~\ref{prop:action}). For programmes $X$
 and $Y$ finite in each degree, where $Y$ satisfies the privacy conditions
-(P1) and (P2) relative to $X$ and $A$,
+relative to $X$ and $A$, that (P1) $Y$ has no occurrence on $A$ and (P2)
+its obligations add no requirement on $A$ to the labels of $X$,
 \begin{leftdisplay}
 \mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((X + Y)_{A \cup B}\bigr),
 \end{leftdisplay}
@@ -319,9 +325,11 @@ interactions without symmetries, they are the only ones invariant under the
 presentation (Proposition~\ref{prop:forced}). The
 identity holds at $z = 1$, for any index sets and nonnegative real or
 infinite weights (Corollary~\ref{cor:at-one}), and on sets of residuals
-(Corollary~\ref{cor:staging-sets}). For programmes finite in each degree,
-structural maximality is completeness after freezing
-(Corollary~\ref{cor:structural-closure}).
+(Corollary~\ref{cor:staging-sets}). Structural maximality takes as
+obligations those that a programme brings itself, and freezing turns the
+occurrences whose labels have no partner among the obligations into plain
+terms; for programmes finite in each degree, structural maximality is
+completeness after freezing (Corollary~\ref{cor:structural-closure}).
 
 \paragraph{What a coefficient costs and what it keeps
 (Section~\ref{sec:coefficients}).}
@@ -349,7 +357,8 @@ symmetries, the formula becomes
 Z(X_B) = \Log \Et_{B,\ob(X)}\bigl[\Exp Z(X)\bigr]
 \end{leftdisplay}
 for every programme finite in each degree (Theorem~\ref{thm:cycle-index}).
-It computes the characters $\chi_X$ of the executions and their counts by
+It computes the characters $\chi_X$ of the executions, in the sense
+of~\PaperI, and their counts by
 degree, the numbers of classes, but not their groups.
 
 \paragraph{Classical cases (Section~\ref{sec:goi}).}
@@ -366,10 +375,13 @@ Seiller's interaction graphs, their measurement and their execution
 (Theorem~\ref{thm:goi-execution}), and his associativity, up to merging
 parallel edges, his trefoil property and his adjunction follow from staging
 (Theorem~\ref{thm:goi-trefoil} and Corollary~\ref{cor:goi-adjunction}). Among measurements that add a power
-series without constant term over the primitive cycles, $-\log(1 - x)$ is,
+series without constant term over the primitive cycles, which are not
+a shorter cycle repeated, $-\log(1 - x)$ is,
 up to a constant factor, the only one that merging parallel edges does not
 change (Proposition~\ref{prop:goi-forced}). For programmes finite in each
-degree, a parameter $\hbar$ grades each interaction by its cycle rank (Proposition~\ref{prop:loop-expansion}), and
+degree, a parameter $\hbar$ grades each interaction by its cycle rank, its
+number of links minus its number of instances, plus one
+(Proposition~\ref{prop:loop-expansion}), and
 the grading stages (Corollary~\ref{cor:loop-staging}); under completeness,
 for series of edges, the execution formula of the geometry of interaction
 is the part

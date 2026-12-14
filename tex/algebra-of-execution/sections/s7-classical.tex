@@ -137,7 +137,7 @@ principal unifier. So if $K$ has $a_\lambda$ occurrences of $\lambda^+$ and
 $\bar a_\lambda$ of $\lambda^-$, it has $a_\lambda \bar a_\lambda$ solvable
 pairs at each location $\lambda$ on $A$, and contracting each removes one
 $\lambda^+$ and one $\lambda^-$ and changes nothing else: this is $\partial^2
-K / \partial\phi_\lambda \partial\bar\phi_\lambda$. And $K$ is free of $A$
+K / \partial\phi_\lambda \partial\bar\phi_\lambda$. And $K$ is $A$-free
 exactly when no $\phi_\lambda$ or $\bar\phi_\lambda$ with $\lambda$ on $A$
 divides it.
 \end{proof}
@@ -150,8 +150,8 @@ On $\series{\Alg_\gr}$, the expectation is the formal Gaussian expectation
   \Bigr) S\Bigr)
   \Big|_{\phi_\lambda = \bar\phi_\lambda = 0 \ (\lambda \text{ on } A)}.
 \end{leftdisplay}
-For a finite set $U$ of locations on $A$ and a ground configuration $K$ free
-of $A$,
+For a finite set $U$ of locations on $A$ and an $A$-free ground
+configuration $K$,
 \begin{leftdisplay}
 \E_A\Bigl[K \prod_{\lambda \in U} \phi_\lambda^{a_\lambda}
   \bar\phi_\lambda^{\bar a_\lambda}\Bigr]
@@ -233,7 +233,8 @@ residual & external legs\\
 $1 / \lvert\Aut\Gamma\rvert$ & symmetry factor\\
 logarithm & sum over connected diagrams\\
 $\E_A$ & Gaussian integral\\
-cycle rank, the power of $\hbar$ in $S^\hbar_A$ & number of loops\\
+cycle rank, the power of $\hbar$ in $S^\hbar_A$
+  (Section~\ref{sec:goi-loops}) & number of loops\\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Readings of the physics literature, not proved
   here}}\\
