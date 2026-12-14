@@ -458,10 +458,10 @@ Following Seiller:
 \begin{enumerate}
 \item A \emph{graph} $G$ has a finite set of vertices $V(G)$, a finite or
   countable set of edges $E(G)$, each with a source and a target in $V(G)$,
-  and weights $\omega_G \colon E(G) \to {]0, 1]}$ (Def.~1); loops and
+  and weights $\omega_G \colon E(G) \to (0, 1]$ (Def.~1); loops and
   parallel edges are allowed. The \emph{merged} graph $\widehat G$ has one
   edge from $v$ to $v'$, of weight $\sum_{e \in E(v, v')} \omega_G(e) \in
-  {]0, \infty]}$, when the set $E(v, v')$ of the edges of $G$ from $v$ to
+  (0, \infty]$, when the set $E(v, v')$ of the edges of $G$ from $v$ to
   $v'$ is not empty (Def.~3).
 \item A \emph{path} $(e_0, \dots, e_n)$, $n \ge 0$, has each edge ending
   where the next starts; it is a \emph{cycle} when $e_n$ ends where $e_0$
@@ -482,7 +482,7 @@ Following Seiller:
   $v'$, with their weights (Def.~11).
 \item The \emph{measurement} is $\sm FG := \sum_{\xi \in \Circ(F, G)}
   -\log(1 - \omega(\xi)) \in [0, \infty]$, ``taking $\log(0) = -\infty$''
-  (Def.~14); for $m \colon {]0, 1]} \to [0, \infty]$, $\sm FG_m :=
+  (Def.~14); for $m \colon (0, 1] \to [0, \infty]$, $\sm FG_m :=
   \sum_{\xi} m(\omega(\xi))$ (remark after Def.~14). For weights above $1$,
   as in merged graphs, $\sm FG := \sum_{\xi} \sum_{k \ge 1} \omega(\xi)^k /
   k$ (before Prop.~16).
@@ -814,7 +814,7 @@ For finite graphs $F$ and $G$,
   = \sum_{k \ge 1} \frac{z^{2k}}{k} \trace\bigl((\omega_{\widehat F}
   \omega_{\widehat G})^k\bigr).
 \end{leftdisplay}
-If the weights lie in $]0, 1]$, or are positive with the measurement
+If the weights lie in $(0, 1]$, or are positive with the measurement
 extended as before Prop.~16, and the spectral radius of $\omega_{\widehat F}
 \omega_{\widehat G}$ is less than $1$, then $\sm FG = -\log\det(1 -
 \omega_{\widehat F} \omega_{\widehat G})$.
