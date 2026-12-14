@@ -31,7 +31,7 @@ theorem wirePath_add_avoids (S T : SeriesAtOne (ℕ × B)) (A : (ℕ × B) → P
     (hS : AvoidsSelection S A) (hT : AvoidsSelection T A) :
     AvoidsSelection (S + T) A :=
   fun C hC a ha =>
-    (signedSupport_add S T _ _ hS hT C hC a ha).elim id id
+    (signedSupport_add S T (fun s _ => ¬ A s) (fun s _ => ¬ A s) hS hT C hC a ha).elim id id
 
 /-- A two-edge open path collapses to one wire, with its exact
 coefficient. This is the existing wire identity theorem applied
@@ -105,7 +105,8 @@ theorem execute_wire_path_four_transport [DecidableEq B]
       (fun s => (p.symm s ∈ (X.tagged 1).ports ∨ p.symm s ∈ (X.tagged 2).ports) ∨
         p.symm s ∈ (X.tagged 3).ports) = portSeries p (wireSeries X 0 4) := by
   rw [← portSeries_add, ← portSeries_add, ← portSeries_add,
-    execute_port, execute_wire_path_four]
+    execute_port p _ (fun s => (s ∈ (X.tagged 1).ports ∨ s ∈ (X.tagged 2).ports) ∨ s ∈ (X.tagged 3).ports),
+    execute_wire_path_four]
 
 
 /-- A finite injective layout of n copies extends to an ambient
@@ -124,7 +125,7 @@ theorem exists_layout_perm (X : SignedInterface B) {n : ℕ}
     have hs' : s.1 < n := Finset.mem_range.1 (Finset.mem_product.1 hs).1
     have ht' : t.1 < n := Finset.mem_range.1 (Finset.mem_product.1 ht).1
     have he' : g (⟨s.1,hs'⟩,s.2) = g (⟨t.1,ht'⟩,t.2) := by
-      simpa only [f,dif_pos hs',dif_pos ht'] using he
+      simpa only [f,dite_eq_left hs',dite_eq_left ht'] using he
     have hh := g.injective he'
     exact Prod.ext (congrArg (fun x : Fin n × B => x.1.1) hh)
       (congrArg (fun x : Fin n × B => x.2) hh)
@@ -137,7 +138,7 @@ theorem exists_layout_perm (X : SignedInterface B) {n : ℕ}
     Finset.mem_product.2 ⟨Finset.mem_range.2 k.2,b.2⟩
   rw [hp _ hk]
   change (if h : k.1 < n then g (⟨k.1,h⟩,b.1) else (k.1,b.1)) = _
-  rw [dif_pos k.2]
+  rw [dite_eq_left k.2]
 
 /-- The wire at two arbitrary positions in an injective layout. -/
 def layoutClause (X : SignedInterface B) {n : ℕ}
