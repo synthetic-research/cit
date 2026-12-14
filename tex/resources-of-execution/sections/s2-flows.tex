@@ -1,4 +1,611 @@
-% Owner: Part A. Stub of the skeleton.
+% Owner: Part A.
+% Macro used here and not in the preamble: the subcategory of Theorem
+% thm:caps.
+\providecommand{\ProgK}[1]{\Prog_{#1}}
+% ===========================================================================
 \section{Flows}\label{sec:flows}
+% ===========================================================================
 
-Part A writes this section.
+The points of Section~\ref{sec:cost} are sums of \emph{flows},
+configurations of one negative and one positive literal, such as $[\sy
+a^-(y), \sy b^+(y)]$, which take a term in on one symbol and pass it on, on
+another. Flows compose by execution, as the morphisms of $\Prog$ do. What
+is the composite of two flows, and how many variables does it need?
+
+\begin{example}[Three variables become four]\label{flows:ex-four}
+Let $\sy a$, $\sy b$ and $\sy c$ be symbols, each with the sign $+$, and
+take the two flows
+\begin{leftdisplay}
+&f := [\sy a^-((y_1, (y_2, y_3))),\ \sy b^+((y_1, (y_2, y_3)))],\\
+&g := [\sy b^-(((y_1, y_2), y_3)),\ \sy c^+(((y_1, y_2), y_3))],
+\end{leftdisplay}
+each with the weight $1$: morphisms $f \colon \{\sy a\} \to \{\sy b\}$
+and $g \colon \{\sy b\} \to \{\sy c\}$ of $\Prog$. Each passes a term on
+unchanged, provided it has a given shape: $f$ the terms $(t_1, (t_2,
+t_3))$, and $g$ the terms $((t_1, t_2), t_3)$. Each has three variables.
+The composite $g \circ f$ executes $f + g$ on $\sy b$. In an accepted
+interaction every literal on $\sy b$ is linked, and each instance has one
+such literal, so a connected one links one instance of $f$ to one instance
+of $g$. With the variables of $g$ renamed $y_4$, $y_5$ and $y_6$, the link
+asks
+\begin{leftdisplay}
+&(y_1, (y_2, y_3)) \eqd ((y_4, y_5), y_6), &&\text{solved by }
+  y_1 \mapsto (y_4, y_5),\ y_6 \mapsto (y_2, y_3),
+\end{leftdisplay}
+a principal unifier, and the residual is
+\begin{leftdisplay}
+&g \circ f = [\sy a^-(((y_4, y_5), (y_2, y_3))),\
+  \sy c^+(((y_4, y_5), (y_2, y_3)))],
+\end{leftdisplay}
+with the weight $1$, since the interaction has one instance of each clause
+and so no automorphism but the identity (\PaperIII, Lemma ``Free
+action''). The composite passes on the terms that have both shapes, and it
+has four variables, one for each subterm that the two shapes leave free
+(Figure~\ref{flows:fig-overlay}).
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[level distance=8mm,
+    level 1/.style={sibling distance=14mm},
+    level 2/.style={sibling distance=8mm}]
+  \node[ts node] (l) at (0, 0) {}
+    child {node {$y_1$}}
+    child {node[ts node] {}
+      child {node {$y_2$}}
+      child {node {$y_3$}}};
+  \node[ts node] (m) at (4.2, 0) {}
+    child {node[ts node] {}
+      child {node {$y_4$}}
+      child {node {$y_5$}}}
+    child {node {$y_6$}};
+  \node[ts node] (r) at (8.6, 0) {}
+    child {node[ts node] {}
+      child {node {$y_4$}}
+      child {node {$y_5$}}}
+    child {node[ts node] {}
+      child {node {$y_2$}}
+      child {node {$y_3$}}};
+  \node[ts label] at (0, 0.5) {$(y_1, (y_2, y_3))$};
+  \node[ts label] at (4.2, 0.5) {$((y_4, y_5), y_6)$};
+  \node[ts label] at (8.6, 0.5) {$((y_4, y_5), (y_2, y_3))$};
+  \node at (2.1, -0.9) {$\eqd$};
+  \node at (6.4, -0.9) {$\to$};
+\end{tikzpicture}
+\caption{The link of Example~\ref{flows:ex-four}, drawn as trees: a circle
+is a pair, and a leaf a variable. Where one tree has a variable, the
+unifier sends it to the subtree of the other tree at the same place, and
+the two trees become the tree on the right, their overlay
+(Lemma~\ref{flows:overlay}). Its four variables are the variables of the
+composite.}
+\label{flows:fig-overlay}
+\end{figure}
+
+So composing two flows of three variables each can give a flow of four.
+This section shows how a composite of flows is computed, as a principal
+product along a path of instances, and, with a bound proved in
+Section~\ref{sec:composition}, that composites stay at two variables or
+fewer when each flow has at most two variables, each occurring once on
+each side at the same depth.
+
+% ---------------------------------------------------------------------------
+\subsection{Terms}\label{flows:terms}
+% ---------------------------------------------------------------------------
+
+How large is a term, and how deep does a variable sit in it? We work in the
+calculus of \PaperIII: terms are variables, symbols and pairs $(t, t')$,
+with $\sy a(t) := (\sy a, t)$, and the set of symbols is infinite. A
+substitution $\theta$ gives each variable $y$ a term $y[\theta]$, and
+$t[\theta]$ is its value on $t$.
+
+\begin{definition}[Terms]\label{def:terms}
+Let $y$ be a variable, $\sy c$ a symbol, and $t$ and $t'$ terms.
+\begin{enumerate}
+\item The \emph{size} $\size{t}$ of a term is its number of nodes,
+  variables, symbols and pairs, and its \emph{height} $\hgt(t)$ counts
+  pairs:
+  \begin{leftdisplay}
+  &\size{y} := 1, && \size{\sy c} := 1, && \size{(t, t')} := 1 +
+    \size{t} + \size{t'},\\
+  &\hgt(y) := 0, && \hgt(\sy c) := 0, && \hgt((t, t')) := 1 +
+    \max(\hgt(t), \hgt(t')).
+  \end{leftdisplay}
+\item The \emph{depth} of an occurrence of a term in $t$ is the number of
+  pairs above it: the occurrence of $t$ in itself has the depth $0$, and an
+  occurrence of depth $d$ in $t$ or in $t'$ has the depth $d + 1$ in $(t,
+  t')$. A term is \emph{linear} when no variable occurs in it twice.
+\item The term $t'$ is an \emph{instance} of $t$ when $t' = t[\theta]$ for
+  some substitution $\theta$, and a \emph{proper instance} of $t$ when,
+  moreover, $t$ is not an instance of $t'$. A configuration $E'$ is an
+  instance of a configuration $E$ when some list of $E'$ is obtained from a
+  list of $E$ by a substitution, and a proper instance of $E$ when,
+  moreover, $E$ is not an instance of $E'$.
+\end{enumerate}
+\end{definition}
+
+So $\hgt(t)$ is the largest depth of an occurrence in $t$. For instance,
+$(y_1, (y_2, y_3))$ has the size $5$ and the height $2$, with $y_1$ at the
+depth $1$ and $y_2$ and $y_3$ at the depth $2$; the term $((y_4, y_5), (y_2,
+y_3))$ is a proper instance of it, and $(y_2, (y_1, y_3))$ is an instance
+that is not proper.
+
+A substitution adds depths. If a variable $y$ occurs in $t$ at the depth
+$d$, the substitution $\theta$ puts a copy of $y[\theta]$ there, and an
+occurrence of depth $d'$ in $y[\theta]$ becomes an occurrence of depth $d +
+d'$ in $t[\theta]$. Every occurrence in $t[\theta]$ is either an occurrence
+of a symbol or a pair of $t$, at its depth in $t$, or arises in this way
+from exactly one occurrence of a variable in $t$; this follows by induction
+on $t$.
+
+% ---------------------------------------------------------------------------
+\subsection{Flows and their rank}\label{flows:rank}
+% ---------------------------------------------------------------------------
+
+Which configurations pass a term on, and how many variables does one of
+them use?
+
+\begin{definition}[Flows and rank]\label{def:flows}
+\begin{enumerate}
+\item A \emph{flow} is a configuration of two literals of opposite signs and
+  no plain term. We write it with its negative literal first,
+  \begin{leftdisplay}
+  &E = [\sy c^-(t),\ \sy d^+(t')],
+  \end{leftdisplay}
+  where the symbols $\sy c$ and $\sy d$ may be equal, and call $t$ its
+  \emph{left argument} and $t'$ its \emph{right argument}. Its
+  \emph{height} is $\hgt(E) := \max(\hgt(t), \hgt(t'))$.
+\item The flow $E$ is \emph{balanced} when each of its variables occurs
+  exactly once in $t$ and exactly once in $t'$, at the same depth in both.
+\item The \emph{rank} $\rk(E)$ of a flow $E$, balanced or not, is its
+  number of distinct variables.
+\item The \emph{rank} of a series $\sigma$ whose clauses are flows or the
+  empty configuration is
+  \begin{leftdisplay}
+  &\rk(\sigma) := \sup\, \{\rk(E) : E \text{ a flow with } \sigma(E) >
+    0\} \in \{0, 1, 2, \dots\} \cup \{\infty\},
+  \end{leftdisplay}
+  and $\rk(\sigma) := 0$ when $\sigma$ has no flow of nonzero weight. When
+  $\sigma$ has finitely many clauses and some of them are flows,
+  $\rk(\sigma)$ is the largest rank of these flows.
+\end{enumerate}
+\end{definition}
+
+A flow is balanced exactly when its two arguments are linear, have the same
+variables, and give each variable the same depth. The wire $[\sy a^-(y),
+\sy a'^+(y)]$ of an identity of $\Prog$ is a balanced flow of rank $1$, a
+flow without variables is a balanced flow of rank $0$, and the flows $f$
+and $g$ of Example~\ref{flows:ex-four} are balanced of rank $3$. The flow
+$[\sy a^-((y, \sy c)), \sy b^+(y)]$ is not balanced, since $y$ has the
+depth $1$ on the left and $0$ on the right; nor is $[\sy a^-(y), \sy
+b^+((y, y))]$, whose right argument is not linear.
+
+Let $R$ be the interface whose symbol $\sy a$ is negative and whose symbol
+$\sy b$ is positive. A point of $R$ lies on $R$, so the flows among its
+clauses are the flows $[\sy a^-(t), \sy b^+(t')]$. Sections~\ref{sec:cost}
+and~\ref{sec:focus} study the points of $R$ whose clauses are such flows,
+balanced or not, and the empty configuration.
+
+\begin{remark}[Left holes]\label{flows:left-holes}
+The \emph{left holes} of a flow are the occurrences of variables in its
+left argument, counted with multiplicity. On a balanced flow every variable
+occurs exactly once in the left argument, so the number of left holes is
+the rank; counts of left holes, such as the scanner's in
+Section~\ref{sec:composition}, are ranks when the flows are balanced. On
+other flows the two numbers can differ: $[\sy a^-(\sy c), \sy b^+(y)]$ has
+the rank $1$ and no left hole. The rank is defined for every flow, and the
+ranks of Section~\ref{sec:focus}, whose flows need not be balanced, count
+distinct variables.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\subsection{Composing flows}\label{flows:composing}
+% ---------------------------------------------------------------------------
+
+When the positive literal of one flow is linked to the negative literal of
+the next, what is left? The outer literals, under a principal unifier of
+the equations of the links.
+
+\begin{definition}[Principal product]\label{flows:product}
+Let $E_1, \dots, E_n$ be flows, $n \ge 1$, renamed so that no two of them
+share a variable, with
+\begin{leftdisplay}
+&E_j = [\sy a_j^-(t_j),\ \sy a_{j+1}^+(t'_j)] && (1 \le j \le n)
+\end{leftdisplay}
+for symbols $\sy a_1, \dots, \sy a_{n+1}$. Their \emph{principal product}
+is defined when the equations $t'_j \eqd t_{j+1}$, for $1 \le j < n$, have
+a unifier, and it is then the flow
+\begin{leftdisplay}
+&[\sy a_1^-(t_1[\theta]),\ \sy a_{n+1}^+(t'_n[\theta])]
+  && \text{for a principal unifier } \theta \text{ of these equations.}
+\end{leftdisplay}
+\end{definition}
+
+For $n = 1$ there is no equation, and the product of $E_1$ is $E_1$. As
+for residuals (\PaperIII, after Definition ``Programmes and
+interactions''), another principal unifier, or another renaming apart,
+changes the product into a variant; so the product is a well-defined
+configuration, and it may be computed with a tidy principal unifier
+(\PaperIII, Fact ``Tidy unifiers''). For two flows, the unifier solves one
+equation between two terms, and when both are linear it is built piece by
+piece.
+
+\begin{lemma}[Overlay]\label{flows:overlay}
+Let $t$ and $t'$ be linear terms with no variable in common, such that the
+equation $t \eqd t'$ has a unifier. Then for every tidy principal unifier
+$\theta$ of $t \eqd t'$, the term $t[\theta] = t'[\theta]$ is linear, and
+\begin{leftdisplay}
+&\hgt(t[\theta]) \le \max(\hgt(t), \hgt(t')).
+\end{leftdisplay}
+\end{lemma}
+% status: partly Lean: ResourceOverlay.overlay_exists and
+% ResourceClosure.principal_middle_linear (linearity, for every principal
+% unifier), at main 603d9447; by hand: the height, proof in the paper
+% (appendix)
+
+We call $t[\theta]$ the \emph{overlay} of $t$ and $t'$; by Fact ``Tidy
+unifiers'' it is determined up to a renaming of its variables. The proof
+(Appendix~\ref{app:proofs-flows}) builds one tidy principal unifier by
+recursion on the two terms. Where one of them is a variable, it sends that
+variable to the subterm of the other at the same place; where both are
+pairs, it puts together the unifiers of their components, which act on
+disjoint sets of variables because $t$ and $t'$ are linear and share no
+variable. The recursion keeps every node of the overlay at a place where
+$t$ or $t'$ has a node, which bounds the height. In
+Example~\ref{flows:ex-four}, the overlay of $(y_1, (y_2, y_3))$ and $((y_4,
+y_5), y_6)$ is $((y_4, y_5), (y_2, y_3))$.
+
+Longer products are computed two flows at a time.
+
+\begin{lemma}[Products in stages]\label{flows:stages}
+Let $E_1, \dots, E_n$ be flows as in Definition~\ref{flows:product}, with
+$n \ge 2$. Their principal product is defined exactly when the principal
+product $F$ of $E_1, \dots, E_{n-1}$ is defined and the principal product
+of $F$ and $E_n$ is defined, and then the two products are equal.
+\end{lemma}
+% status: by hand, proof in the paper, from [II] Staged unification
+
+\begin{proof}
+Let $\Phi$ be the set of the equations $t'_j \eqd t_{j+1}$ for $j < n -
+1$, and $\Phi'$ the equation $t'_{n-1} \eqd t_n$. If the product of $E_1,
+\dots, E_n$ is defined, $\Phi \cup \Phi'$ has a unifier, which also unifies
+$\Phi$; so under either side of the claim, $\Phi$ has a unifier. Let
+$\theta_1$ be a tidy principal unifier of $\Phi$, and $F := [\sy
+a_1^-(t_1[\theta_1]), \sy a_n^+(t'_{n-1}[\theta_1])]$. The variables of
+$E_n$ do not occur in $\Phi$, so $\theta_1$ fixes them; and the variables
+of $F$ are variables of $E_1, \dots, E_{n-1}$, so $F$ and $E_n$ share no
+variable. Hence $\Phi'[\theta_1]$ is the equation $t'_{n-1}[\theta_1] \eqd
+t_n$ of the product of $F$ and $E_n$. By \PaperII, Fact ``Staged
+unification'', $\Phi \cup \Phi'$ has a unifier exactly when
+$\Phi'[\theta_1]$ has one; and then, for a principal unifier $\theta_2$ of
+$\Phi'[\theta_1]$, the substitution $\theta_1\theta_2$ is a principal
+unifier of $\Phi \cup \Phi'$. With it, the product of $E_1, \dots, E_n$ is
+\begin{leftdisplay}
+&[\sy a_1^-(t_1[\theta_1\theta_2]),\ \sy a_{n+1}^+(t'_n[\theta_1
+  \theta_2])] = [\sy a_1^-((t_1[\theta_1])[\theta_2]),\ \sy
+  a_{n+1}^+(t'_n[\theta_2])],
+\end{leftdisplay}
+since $\theta_1$ fixes the variables of $t'_n$; and this is the product of
+$F$ and $E_n$.
+\end{proof}
+
+How does a product of balanced flows look? Each variable of a balanced flow
+carries a subterm from one side to the other, at the same depth; so the
+unifier changes both sides of each factor in the same way, and the
+variables that survive are those of the overlays.
+
+\begin{lemma}[Balanced products]\label{flows:balanced}
+Let $E_1, \dots, E_n$ be balanced flows as in
+Definition~\ref{flows:product}, whose principal product $E$ is defined.
+Then $E$ is balanced, and
+\begin{leftdisplay}
+&\hgt(E) \le \max_{1 \le j \le n} \hgt(E_j).
+\end{leftdisplay}
+For $n = 2$, the rank $\rk(E)$ is the number of variables of the overlay of
+$t'_1$ and $t_2$.
+\end{lemma}
+% status: partly Lean: ResourceClosure.principal_flow_profile (two flows),
+% ResourceClosure.path_profile (depths of the variables along a path, for
+% every unifier), ResourcePath.Path.principal_height (the height), and
+% ResourceClosure.principal_path_cap (balance, for flows of rank at most
+% 2), at main 603d9447; by hand: balance at every rank and the rank for
+% n = 2, proof in the paper
+
+\begin{proof}
+\emph{Two flows.} Let $n = 2$. The arguments $t'_1$ and $t_2$ are linear,
+since the flows are balanced, and they share no variable. By
+Lemma~\ref{flows:overlay}, a tidy principal unifier $\theta$ of $t'_1
+\eqd t_2$ gives the linear overlay $o := t'_1[\theta] = t_2[\theta]$, and
+$E = [\sy a_1^-(t_1[\theta]), \sy a_3^+(t'_2[\theta])]$.
+
+Since $E_1$ is balanced, $t_1$ and $t'_1$ have the same variables, each
+occurring once in each, at the same depth. So the occurrences of a variable
+$z$ in $t_1[\theta]$ and in $t'_1[\theta] = o$ arise in the same way, from
+an occurrence of $z$ in some $y[\theta]$ placed at the occurrence of $y$,
+and have the same depths. As $o$ is linear, $z$ occurs exactly once in
+$t_1[\theta]$, at its depth in $o$, if it occurs in $o$, and not at all
+otherwise. The same holds for $t'_2[\theta]$ and $t_2[\theta] = o$, since
+$E_2$ is balanced. So $E$ is balanced, and its variables are those of $o$;
+this is the claim on $\rk(E)$.
+
+For the height, an occurrence in $t_1[\theta]$ is either an occurrence of
+a symbol or a pair of $t_1$, of depth at most $\hgt(t_1)$, or an occurrence
+in the copy of $y[\theta]$ placed at the occurrence of a variable $y$ of
+$t_1$, of depth $d + d'$, where $d$ is the depth of $y$ in $t_1$ and $d'$
+the depth of the occurrence in $y[\theta]$. The variable $y$ also has the
+depth $d$ in $t'_1$, so $o = t'_1[\theta]$ has an occurrence of the depth
+$d + d'$, and $d + d' \le \hgt(o)$. Hence, by Lemma~\ref{flows:overlay},
+\begin{leftdisplay}
+\hgt(t_1[\theta]) &\le \max(\hgt(t_1), \hgt(o))\\
+  &\le \max(\hgt(t_1), \hgt(t'_1), \hgt(t_2)) \le \max(\hgt(E_1),
+  \hgt(E_2)),
+\end{leftdisplay}
+and in the same way $\hgt(t'_2[\theta]) \le \max(\hgt(t'_2), \hgt(o))
+\le \max(\hgt(E_1), \hgt(E_2))$.
+
+\emph{Any number of flows.} By induction on $n$; for $n = 1$, $E = E_1$.
+For $n \ge 3$, by Lemma~\ref{flows:stages}, $E$ is the product of the
+product $F$ of $E_1, \dots, E_{n-1}$ and $E_n$; by induction $F$ is
+balanced, with $\hgt(F) \le \max_{j < n} \hgt(E_j)$, and the case of two
+flows applies to $F$ and $E_n$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsection{Paths and cycles}\label{flows:paths}
+% ---------------------------------------------------------------------------
+
+What does executing a programme of flows link? We use the interactions of
+\PaperIII, Definition ``Programmes and interactions''. An interaction
+$\Gamma$ has instances $\gamma$ of clauses, whose variables are renamed
+apart, and links, each joining an occurrence of a positive literal to an
+occurrence of a negative literal with the same symbol; it is accepted on a
+set $R$ of symbols when the symbols of its links lie in $R$, it is
+connected, its equations have a unifier, and every occurrence of a literal
+on $R$ is linked. Its residual $\res(\Gamma)$ is the configuration of its
+unlinked occurrences, under a principal unifier of its equations. Loops,
+links between the two literals of one instance, and parallel links are
+allowed. An instance of a flow has one literal of each sign, and each
+occurrence lies in at most one link; so at most one link leaves an
+instance by its positive literal, and at most one enters it by its
+negative literal.
+
+\begin{proposition}[Paths and cycles]\label{prop:paths-cycles}
+Let $P$ be a programme whose configurations are flows, $R$ a set of
+symbols, and $\Gamma$ an interaction of $P$ that is accepted on $R$. Then
+exactly one of the following holds.
+\begin{enumerate}
+\item \proofsitemlabel{flows:item-path} $\Gamma$ is a \emph{path}: its
+  instances can be numbered $\gamma_1, \dots, \gamma_n$, with $n \ge 1$, so
+  that its links are the links from the positive literal of $\gamma_j$ to
+  the negative literal of $\gamma_{j+1}$, for $1 \le j < n$. The symbols of
+  the negative literal of $\gamma_1$ and of the positive literal of
+  $\gamma_n$ are not in $R$, and $\res(\Gamma)$ is the principal product of
+  the flows of $\gamma_1, \dots, \gamma_n$.
+\item \proofsitemlabel{flows:item-cycle} $\Gamma$ is a \emph{cycle}: its
+  instances can be numbered $\gamma_1, \dots, \gamma_n$, with $n \ge 1$, so
+  that its links are those of~(1) and one link from the positive literal of
+  $\gamma_n$ to the negative literal of $\gamma_1$. All its literals are on
+  $R$, and $\res(\Gamma) = \emptyconf$.
+\end{enumerate}
+If the flows of the instances of a path are balanced, its residual is a
+balanced flow, whose height is at most the largest height of these flows.
+\end{proposition}
+% status: partly Lean: ResourceInteraction.order_exists (paths and
+% cycles), ResourceInteraction.cycle_resolventWith and
+% ResourceInteraction.open_resolventWith_perm (the residuals),
+% ResourceClosure.principal_path_cap, ResourceClosure.path_profile and
+% ResourceClosure.principal_flow_profile (balance, for rank at most 2), at
+% main 603d9447; by hand: balance and height at every rank, from
+% Lemma flows:balanced, proof in the paper
+
+\begin{proof}
+Call $\gamma'$ the \emph{successor} of $\gamma$ when a link joins the
+positive literal of $\gamma$ to the negative literal of $\gamma'$. Each
+instance has at most one successor, and is the successor of at most one
+instance.
+
+\emph{Some instance is the successor of none.} Call it $\gamma_1$, and
+follow successors: $\gamma_1, \gamma_2, \dots$. No instance comes twice.
+Indeed, if $\gamma_j$ is the first to come again, as $\gamma_i$ with $i <
+j$, then $i \ne 1$, since $\gamma_1$ is the successor of none; and for $i
+> 1$, $\gamma_i$ is the successor of $\gamma_{i-1}$ and of $\gamma_{j-1}$,
+two different instances. As $V_\Gamma$ is finite, the sequence stops, at an
+instance $\gamma_n$ without a successor. Every link at one of $\gamma_1,
+\dots, \gamma_n$ joins two consecutive ones, so, $\Gamma$ being connected,
+these are all its instances, and $\Gamma$ is a path. Its only unlinked
+occurrences are the negative literal of $\gamma_1$ and the positive literal
+of $\gamma_n$, so completeness on $R$ puts their symbols outside $R$. The
+equations of its links are the equations $t'_j \eqd t_{j+1}$ for the flows
+$[\sy a_j^-(t_j), \sy a_{j+1}^+(t'_j)]$ of the instances $\gamma_j$, with
+their variables renamed apart; they have a unifier, as $\Gamma$ is
+accepted, and the residual is the principal product of
+Definition~\ref{flows:product}.
+
+\emph{Every instance is a successor.} Then there are as many links as
+instances, so every instance has a successor too, and taking the successor
+is a permutation of $V_\Gamma$. A link joins an instance to its successor,
+so, $\Gamma$ being connected, the permutation is one cycle $\gamma_1,
+\dots, \gamma_n$, and $\Gamma$ is a cycle. Every occurrence is linked, and
+the symbols of the links lie in $R$, so all its literals are on $R$, and
+$\res(\Gamma) = \emptyconf$.
+
+The two cases exclude each other: in a path the instance $\gamma_1$ is the
+successor of none, and in a cycle every instance is a successor. The last
+claim is Lemma~\ref{flows:balanced}.
+\end{proof}
+
+The last claim has a precursor in the resolution semiring of Aubert,
+Bagnol, Pistone and Seiller, where flows are written $t' \leftarrow t$ and
+compose by unification \cite[Def.~5]{AubertBagnolPistoneSeiller2014}:
+when it is defined, the product of two balanced flows is balanced, and its
+height is at most the larger of their heights
+\cite[Lemma~14]{AubertBagnolPistoneSeiller2014}. Their balance asks only
+that all the occurrences of a variable lie at one depth
+\cite[Def.~12]{AubertBagnolPistoneSeiller2014}, and not that each variable
+occur once on each side. So the flows that are balanced here are balanced
+in their sense, and for these flows Lemma~\ref{flows:balanced} adds that a
+product again has each of its variables once on each side, and, for two
+flows, counts its variables.
+
+A cycle with $n = 1$ is a loop, and one with $n = 2$ has two parallel
+links (Figure~\ref{flows:fig-paths}). Conversely, instances numbered as
+in~(1) or~(2), with matching symbols along the links, form an interaction,
+and it is accepted on $R$ when its equations have a unifier, the symbols of
+its links lie in $R$, and, for a path, the two outer symbols do not. So the
+classes of accepted interactions of a programme of flows on $R$ are the
+classes of its paths from a symbol outside $R$, through symbols of $R$, to
+a symbol outside $R$, and of its cycles on $R$, whose equations have a
+unifier.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % a path of three instances
+  \node[ts clause=2] (p1) at (0, 0) {$\sy a_1^-(t_1)$ \nodepart{two}
+    $\sy a_2^+(t'_1)$};
+  \node[ts clause=2, right=7mm of p1] (p2) {$\sy a_2^-(t_2)$
+    \nodepart{two} $\sy a_3^+(t'_2)$};
+  \node[ts clause=2, right=7mm of p2] (p3) {$\sy a_3^-(t_3)$
+    \nodepart{two} $\sy a_4^+(t'_3)$};
+  \draw[ts link] (p1.east) -- node[above, ts symbol] {$\sy a_2$}
+    (p2.west);
+  \draw[ts link] (p2.east) -- node[above, ts symbol] {$\sy a_3$}
+    (p3.west);
+  \node[ts label, below=3mm of p2] {a path; its residual is $[\sy
+    a_1^-(t_1[\theta]),\ \sy a_4^+(t'_3[\theta])]$};
+  % a loop
+  \node[ts clause=2] (l) at (0.2, -2.2) {$\sy b^-(t)$ \nodepart{two}
+    $\sy b^+(t')$};
+  \draw[ts link] (l.two south) to[out=-90, in=-90, looseness=1.4]
+    node[below, ts symbol] {$\sy b$} (l.one south);
+  \node[ts label, above=2mm of l] {a loop};
+  % two parallel links
+  \node[ts clause=2] (c1) at (4.4, -2.2) {$\sy b^-(t_1)$ \nodepart{two}
+    $\sy e^+(t'_1)$};
+  \node[ts clause=2, right=7mm of c1] (c2) {$\sy e^-(t_2)$
+    \nodepart{two} $\sy b^+(t'_2)$};
+  \draw[ts link] (c1.east) -- node[above, ts symbol] {$\sy e$}
+    (c2.west);
+  \draw[ts link] (c2.two south) to[out=-90, in=-90, looseness=0.6]
+    node[below, ts symbol] {$\sy b$} (c1.one south);
+  \node[ts label, above=2mm of c1.north east] {two parallel links};
+\end{tikzpicture}
+\caption{The accepted interactions of a programme of flows
+(Proposition~\ref{prop:paths-cycles}), when their equations have a
+unifier. Above, a path of three instances, accepted on $\{\sy a_2, \sy
+a_3\}$ when $\sy a_1$ and $\sy a_4$ are other symbols; its residual is the
+principal product of its flows, for a principal unifier $\theta$ of $t'_1
+\eqd t_2$ and $t'_2 \eqd t_3$. Below, two cycles, each with the residual
+$\emptyconf$: a loop, accepted on $\{\sy b\}$, and two instances joined
+by two parallel links, accepted on $\{\sy b, \sy e\}$.}
+\label{flows:fig-paths}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{Two compact closed subcategories}\label{flows:caps}
+% ---------------------------------------------------------------------------
+
+Which flows can the morphisms of $\Prog$ be restricted to, so that the
+restriction is still a compact closed category? It must contain the wires,
+which are balanced flows of rank $1$, and it must be closed under
+composition. We use one result of Section~\ref{sec:composition}, which is
+proved there without the present theorem: a principal product of two
+balanced flows of ranks $k$ and $l$ has a rank at most $\max(k, l, k + l -
+2)$, and $0$ if $k$ or $l$ is $0$ (Theorem~\ref{thm:composition-bound}).
+
+\begin{theorem}[Two compact closed subcategories]\label{thm:caps}
+Let $k$ be $1$ or $2$. Let $\ProgK{k}$ have the interfaces as objects, and
+as morphisms $R \to S$ the morphisms $f \colon R \to S$ of $\Prog$ whose
+clauses are each the empty configuration or a balanced flow of rank at
+most $k$. Then $\ProgK{k}$ is a compact closed subcategory of $\Prog$, with
+the composition, the identities, the tensor product, the unit, the duals,
+and the units and counits of the duality of $\Prog$. Its scalars are the
+series $\lambda \emptyconf$, for $\lambda \in [0, \infty]$.
+\end{theorem}
+% status: partly Lean: ResourceInteraction.accepted_capped and
+% ResourceInteraction.execution_capped (every class of an execution of
+% balanced flows of rank at most k, for k at most 2, has the residual [ ]
+% or such a flow), at main 603d9447; by hand: the clauses [ ], and the
+% compact closed structure from [III] A compact closed category, proof in
+% the paper
+
+The theorem is stated in the calculus of \PaperIII, with its infinite set
+of symbols and its weights in $[0, \infty]$; a morphism of $\ProgK{k}$ may
+have infinitely many clauses, and infinite weights.
+
+\begin{proof}
+By \PaperIII, Theorem ``A compact closed category'', $\Prog$ is compact
+closed, with the tensor product $f \otimes g := f + g$, the unit $I$ and
+the dual $R^*$; its identities, the units $\mathrm{cup}_R$ and counits
+$\mathrm{cap}_R$ of the duality, and its associativity, unit and symmetry
+isomorphisms are sums of wires between relabelled copies. It suffices to
+show that $\ProgK{k}$ contains these morphisms and is closed under
+composition and tensor products: the equations of a compact closed
+category then hold in $\ProgK{k}$, since they hold in $\Prog$.
+
+\emph{The structure.} A wire $[\sy a^{\mp}(y), \sy a'^{\pm}(y)]$ is a
+balanced flow of rank $1 \le k$, and $\mathrm{id}_I$ is the empty series
+$\zs$. So $\ProgK{k}$ contains the structure morphisms.
+
+\emph{Tensor products.} The clauses of $f + g$ are clauses of $f$ or of
+$g$.
+
+\emph{Composition.} Let $f \colon R \to S$ and $g \colon S \to Q$ be
+morphisms of $\ProgK{k}$. By \PaperIII, Definition ``Series at $1$'', $g
+\circ f = (f + g)_S$ is the sum, over the classes of the interactions
+accepted on $S$ of the programme of the clauses of $f + g$, of their
+weights times their residuals, and it is a morphism $R \to Q$ of $\Prog$.
+Let $\Gamma$ be such an interaction. If $\Gamma$ has an instance of $\emptyconf$, that
+instance has no literal and no link, so, $\Gamma$ being connected, it is
+the only instance, and $\res(\Gamma) = \emptyconf$. Otherwise $\Gamma$ is
+an interaction of the programme of the flows among these clauses, which are
+balanced of rank at most $k$, and by Proposition~\ref{prop:paths-cycles},
+$\res(\Gamma)$ is $\emptyconf$ or the principal product $E$ of the flows
+$E_1, \dots, E_n$ of the instances of a path, which is balanced. Its rank
+is at most $k$, by induction on $n$: for $n = 1$, $E = E_1$; for $n \ge
+2$, by Lemma~\ref{flows:stages}, $E$ is the product of the product $F$ of
+$E_1, \dots, E_{n-1}$, which is balanced (Lemma~\ref{flows:balanced}) and
+of some rank $l \le k$ by induction, and of $E_n$, of some rank $l' \le k$;
+by Theorem~\ref{thm:composition-bound},
+\begin{leftdisplay}
+\rk(E) &\le \max(l, l', l + l' - 2) \le \max(k, 2k - 2) = k
+  &&\text{as } k \le 2,
+\end{leftdisplay}
+and $\rk(E) = 0$ if $l$ or $l'$ is $0$. So every clause of $g \circ f$ is
+$\emptyconf$ or a balanced flow of rank at most $k$.
+
+\emph{Scalars.} A morphism $I \to I$ of $\ProgK{k}$ lies on $I$, so it has
+no literal. Its clauses are $\emptyconf$ or flows, and a flow has
+literals, so its only possible clause is $\emptyconf$, and it is $\lambda
+\emptyconf$ for some $\lambda \in [0, \infty]$; each such series is a
+morphism of $\ProgK{k}$.
+\end{proof}
+
+Neither $0$ nor $3$ can replace $k$. With rank $0$, the identity of a
+nonempty interface is missing, since its wires have rank $1$. With rank
+$3$, composition leaves the class: in Example~\ref{flows:ex-four}, the
+morphisms $f$ and $g$ have one clause each, a balanced flow of rank $3$,
+and $g \circ f$ has one clause, a balanced flow of rank $4$. No larger
+bound on the rank helps. Theorem~\ref{thm:scanner} gives, for each $D \ge
+1$, $4D + 3$ balanced flows of rank at most $3$ that, executed on one
+symbol, have exactly one path from a symbol outside it to a symbol outside
+it, and its residual has rank $2^D$. Give the flows positive weights. An
+automorphism of the path fixes its first instance, the only one that is
+the successor of none, so it is the identity, by \PaperIII, Lemma ``Free
+action''. So the class of the path has the weight of the path, the product
+of the weights of the flows of its instances, which is positive. The other
+classes are cycles, with the residual $\emptyconf$
+(Proposition~\ref{prop:paths-cycles}), so the execution has a clause of
+rank $2^D$ with a positive weight. By \PaperIII,
+Proposition ``Execution is a trace'', executing a symbol is taking a
+trace, and a trace is a composite of three morphisms of $\Prog$: the
+series, with its positive literals relabelled and with wires added,
+between two sums of wires. So for every $k \ge 3$, the morphisms whose
+clauses are $\emptyconf$ or balanced flows of rank at most $k$ are not
+closed under composition: for $2^D > k$, they contain the three factors
+and not the composite.
+
+Composing flows is thus computing principal products along paths. Balance
+survives every composite, the height never exceeds that of the factors,
+and the rank stays at most $2$ when each flow has at most two variables.
+With three it grows, and
+Section~\ref{sec:composition} asks by how much, and what the growth costs.
