@@ -1,2 +1,1442 @@
-% Part C writes this file.
+% Part C: Section 5, The algebra of composition (old Section 7).
+% New macro (reported): the residuals of a programme, as in Paper I.
+\providecommand{\Res}{\operatorname{Res}}
+
+% ===========================================================================
 \section{The algebra of composition}\label{sec:composition}
+% ===========================================================================
+
+How do executions compose? Execution is defined for every set of
+obligations, and the correspondence of Section~\ref{sec:correspondence}
+holds for all of them. For a fixed requirement set $R$ write
+$S_A := \log \E_{A,R}[e^S]$, as Definition~\ref{def:execution} does for
+$R = \Req(O)$. Two laws
+would make execution compose as sets of symbols do under union:
+\begin{leftdisplay}
+&\text{staging} && (S_A)_B = S_{A \cup B},\\
+&\text{the module law} && (S + T)_A = S_A + T.
+\end{leftdisplay}
+The smallest example already breaks the first.
+
+\begin{example}[One free pair]\label{composition:twice}
+Let $O := \emptyset$, so that $R = \Req(\emptyset)$ is empty and no
+occurrence is required, and let $S := z K$ with
+$K := [\lab{\sy c^+}{\sy c^+}, \lab{\sy c^-}{\sy c^-}]$. The one pair of
+$K$ is solvable and contracts to $\emptyconf$. In degree $1$, executing on
+$\sy c$ adds this contraction to $K$, and executing again adds it a second
+time:
+\begin{leftdisplay}
+&S_{\sy c} = z K + z \, \emptyconf + \cdots, \qquad
+  (S_{\sy c})_{\sy c} = z K + 2 z \, \emptyconf + \cdots,
+\end{leftdisplay}
+where the dots stand for terms of degree at least $2$. Under completeness
+both are $z \, \emptyconf + \cdots$, and they are equal: the two
+occurrences of $K$ are required, the first stage links them, and the second
+finds nothing on $\sy c$ to link.
+\end{example}
+
+So executing twice on $\sy c$ is not executing once, because the pair of
+$K$, which nothing requires, is contracted at each stage. When does each
+law hold, and what does staging compute when it fails? The pair broke
+staging because neither of its labels is required, and the labels decide
+both which pairs may be contracted and which occurrences must be.
+
+% ---------------------------------------------------------------------------
+\subsection{Regimes}\label{composition:regimes}
+% ---------------------------------------------------------------------------
+
+Recall that an occurrence is \emph{on} $B$ when its label is a literal on
+$B$, and \emph{required} on $B$ relative to a requirement set $R$ when
+moreover its label lies in $R$; and that a pair of occurrences is
+admissible on $B$ when their labels are complementary literals on $B$
+(Sections~\ref{sec:configurations} and~\ref{sec:contraction}). Which pairs
+can the labels present form, and which of their ends are required? A graph
+on the labels records both.
+
+\begin{definition}[Contraction graph and regimes]\label{def:graph}
+For a set of symbols $B$, the \emph{contraction graph} $\Graph_B$ has the
+labels, each up to renaming, as vertices, and an edge $\{\ell, \ell'\}$
+whenever $\ell$ and $\ell'$ are complementary literals on $B$; the
+\emph{symbol} of the edge is the symbol of $\ell$ and $\ell'$. For a set of
+labels $L$, $\Graph_B[L]$ is the subgraph induced on $L$. Relative to a
+requirement set $R$, an edge is \emph{forced} when at least one of its
+ends lies in $R$, and \emph{free} when neither does. The set $L$ is in
+\begin{itemize}
+\item the \emph{covering regime} for $B$ and $R$ when every edge of
+  $\Graph_B[L]$ is forced: $R \cap L$ is a vertex cover of
+  $\Graph_B[L]$;
+\item the \emph{full regime} for $B$ and $R$ when every vertex of
+  $\Graph_B[L]$ with an edge lies in $R$.
+\end{itemize}
+For obligations $O$ we take $R = \Req(O)$, and an algebraic programme
+$(S, O)$ is in a regime on $B$ when the labels of $S$ are.
+\end{definition}
+
+The edges of $\Graph_B[L]$ are the admissible pairs on $B$ that labels in
+$L$ can form; Figure~\ref{composition:fig-regimes} shows one graph with
+three requirement sets. The full regime implies the covering regime. Both
+pass to subsets of $B$, since $\Graph_{B'}[L]$ is a subgraph of
+$\Graph_B[L]$ for $B' \subseteq B$, and to subsets of $L$. Under
+completeness every set of labels is in the full regime, since every vertex
+with an edge is a literal on $B$, and every literal is required. The
+regimes are not closed under unions: the sets $\{\sy c^+\}$ and
+$\{\sy c^-\}$ are each in the full regime for $\{\sy c\}$ and
+$\Req(\emptyset) = \emptyset$, having no edge, while their union, the labels
+of Example~\ref{composition:twice}, has one free edge and is in neither.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[req/.style={ts star, fill=black!12}]
+  \begin{scope}
+    \node[req] (p1) at (0, 1.3) {$\sy c^+(x)$};
+    \node[ts star] (p2) at (1.9, 1.3) {$\sy c^+(\sy b)$};
+    \node[ts star] (n1) at (0, 0) {$\sy c^-(\sy a)$};
+    \node[ts star] (n2) at (1.9, 0) {$\sy c^-(\sy b)$};
+    \draw[ts link] (p1) -- (n1);
+    \draw[ts link] (p1) -- (n2);
+    \draw[ts link, densely dashed] (p2) -- (n2);
+    \node[ts note] at (0.95, -0.75) {(a)};
+  \end{scope}
+  \begin{scope}[xshift=4.2cm]
+    \node[req] (p1) at (0, 1.3) {$\sy c^+(x)$};
+    \node[req] (p2) at (1.9, 1.3) {$\sy c^+(\sy b)$};
+    \node[ts star] (n1) at (0, 0) {$\sy c^-(\sy a)$};
+    \node[ts star] (n2) at (1.9, 0) {$\sy c^-(\sy b)$};
+    \draw[ts link] (p1) -- (n1);
+    \draw[ts link] (p1) -- (n2);
+    \draw[ts link] (p2) -- (n2);
+    \node[ts note] at (0.95, -0.75) {(b)};
+  \end{scope}
+  \begin{scope}[xshift=8.4cm]
+    \node[req] (p1) at (0, 1.3) {$\sy c^+(x)$};
+    \node[req] (p2) at (1.9, 1.3) {$\sy c^+(\sy b)$};
+    \node[req] (n1) at (0, 0) {$\sy c^-(\sy a)$};
+    \node[req] (n2) at (1.9, 0) {$\sy c^-(\sy b)$};
+    \draw[ts link] (p1) -- (n1);
+    \draw[ts link] (p1) -- (n2);
+    \draw[ts link] (p2) -- (n2);
+    \node[ts note] at (0.95, -0.75) {(c)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The contraction graph $\Graph_{\sy c}[L]$ of
+$L = \{\sy c^+(x), \sy c^+(\sy b), \sy c^-(\sy a), \sy c^-(\sy b)\}$, where
+$\sy a$ and $\sy b$ are distinct constants, for three requirement sets $R$.
+Shaded labels lie in $R$; the dashed edge is free, and the others are
+forced. (a) $R = \Req(\{\sy c^-(\sy a)\})$: one free edge, so $L$ is in
+neither regime. (b) $R = \Req(\{\sy c^-(\sy a), \sy c^-(\sy b)\})$: the
+covering regime, but not the full one. (c) $R = \Req(L)$: the full regime
+(Lemma~\ref{lem:regimes-source}(1)).}
+\label{composition:fig-regimes}
+\end{figure}
+
+Where does the full regime come from? Programmes carry their labels among
+their obligations, and that is enough.
+
+\begin{lemma}[Where the full regime comes from]\label{lem:regimes-source}
+Let $L$ be a set of labels and $O$ a set of obligations.
+\begin{enumerate}
+\item If every label in $L$ is an instance of an element of $O$, in
+  particular if $L \subseteq O$, then $L$ is in the full regime for every
+  $B$ and $\Req(O)$.
+\item $L$ is in the full regime for $B$ and $\Req(O)$ exactly when adding
+  $L$ to the obligations changes no requirement on $B$ of a label in $L$:
+  \begin{leftdisplay}
+  &\Req_B(O \cup L) \cap L = \Req_B(O) \cap L.
+  \end{leftdisplay}
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper; computed, (2) in the exact-conditions
+% check of Appendix A
+
+Part~(1) is Lemma~\ref{lem:descent}: a label complementary to an instance
+of an obligation is complementary to the obligation itself, so both ends of
+every edge are required. Part~(2) holds because a partner in $L$ of a label
+in $L$ is an edge of $\Graph_B[L]$ (Appendix~\ref{composition:app-regimes}).
+
+\paragraph{A local normal form.}\label{rem:local-normal-form}
+A requirement projection reads only the requirement of the labels present.
+So, by Lemma~\ref{lem:regimes-source}(2), in the full regime the
+obligations $O$ and $O \cup L$ give the same projections, expectations and
+executions on $\Lam_L$: for the laws on $\Lam_L$, obligations that contain
+the labels are a normal form. The normal form is local, because a context
+brings new labels, and $O$ and $O \cup L$ can treat them differently. Take
+$L = \{\sy a^+\}$ and $O = \emptyset$, in the full regime since
+$\Graph_{\sy a}[L]$ has no edge, and add a context with the label
+$\sy a^-$. The obligations become $\{\sy a^-\}$ or
+$\{\sy a^+, \sy a^-\}$, and the new occurrence $\sy a^-$ is unrequired
+relative to the first and required relative to the second. So executing
+the context $z [\lab{\sy a^-}{\sy a^-}]$ on $\sy a$ gives
+$z [\lab{\sy a^-}{\sy a^-}]$ relative to the first, and $\zs$ relative to
+the second, since nothing can link its occurrence. This is why a
+programme carries obligations, and not a set of required labels: a set of
+required labels is relative to the labels present, while obligations decide
+the requirement in every extension. Programmes carry their labels among
+their obligations, and sums and executions keep this.
+
+% ---------------------------------------------------------------------------
+\subsection{Staging adds multiplicities}\label{sec:multiplicities}
+% ---------------------------------------------------------------------------
+
+What does staging compute when it is not union? It does not fail at
+random: in Example~\ref{composition:twice} the pair of $K$, whose edge is
+free, is contracted once at each stage. Counting, for each symbol, the
+stages that contain it gives an exact law of staging, in every regime.
+Throughout this subsection $R$ is a fixed requirement set, free and forced
+are relative to it, and $S_B := \log \E_{B,R}[e^S]$.
+
+\begin{definition}[Free pairs and multiplicities]\label{def:multiplicity}
+\leavevmode
+\begin{enumerate}
+\item An admissible pair, or a link, is \emph{free} or \emph{forced} as the
+  edge that its two labels form is, and its \emph{symbol} is the symbol of
+  that edge.
+\item For a set $\Phi$ of edges of $\Graph_{\Sym}$, the operator $\D_\Phi$
+  sends a labelled configuration $K$ to the sum of $\ctr{K}{P}$ over the
+  solvable pairs $P$ of $K$ whose labels form an edge in $\Phi$; as for
+  $\D_B$, the sum does not depend on the representative, and $\D_\Phi$
+  extends linearly and coefficientwise. For a set of symbols $B$,
+  $\Dforced_B$ and $\Dfree_B$ are $\D_\Phi$ for the forced and for the
+  free edges of $\Graph_B$, so that $\D_B = \Dforced_B + \Dfree_B$. For a
+  parameter vector $\tau$, $\Dfree_\tau := \sum_{f \in \Sym} \tau_f \,
+  \Dfree_{\{f\}}$.
+\item A \emph{multiplicity function}, or \emph{multiplicity}, is a function
+  $m \colon \Sym \to \mathbb{N}$, with \emph{support}
+  $|m| := \{f : m_f \ne 0\}$. Multiplicities add pointwise, and a set of
+  symbols $B$ is the multiplicity $1_B$, which is $1$ on $B$ and $0$
+  elsewhere. For a multiplicity $m$,
+  \begin{leftdisplay}
+  &\D_{m,R} := \Dforced_{|m|} + \Dfree_m, \qquad
+    \E_{m,R}[F] := \cp_{|m|,R} \, e^{\D_{m,R}} F,
+  \end{leftdisplay}
+  and $S_m := \log \E_{m,R}[e^S]$ for $S \in z\series{\Lam}$. For an
+  algebraic programme, $(S, O)_m := (\log \E_{m,\Req(O)}[e^S], O)$.
+\end{enumerate}
+\end{definition}
+
+These operators are defined for every multiplicity, whatever its support.
+Only finitely many symbols occur in a configuration, so $\D_{m,R} K$ is a
+finite sum; each contraction removes two occurrences, so $\D_{m,R}$ is
+locally nilpotent; it keeps labels; and $\cp_{|m|,R}$ is defined
+for every set of symbols. So, as for $\E_{B,R}$
+(Proposition~\ref{prop:expectation}), the operator $\E_{m,R}$ is linear
+over $\field[\![z]\!]$, keeps the degree in $z$ and sends $e^S$ into
+$1 + z\series{\Lam}$; and it maps $\series{\Lam_L}$ into itself for every
+set of labels $L$, since $\D_{m,R}$ keeps labels and $\cp_{|m|,R}$ maps
+$\Lam_L$ into itself (Proposition~\ref{prop:closure}(1)). Since
+$\D_B = \Dforced_B + \Dfree_B$,
+\begin{leftdisplay}
+&\D_{1_B,R} = \D_B, \qquad \E_{1_B,R} = \E_{B,R}, \qquad S_{1_B} = S_B,
+\end{leftdisplay}
+so every statement about sets of symbols is the case of the multiplicities
+$1_B$. The operator $\D_{m,R}$ contracts a forced pair on $f \in |m|$ with
+the factor $1$, and a free pair on $f$ with the factor $m_f$: on the free
+pairs it agrees with the operator $\D_\tau$ of the contraction flow at
+$\tau = m$ (Theorem~\ref{thm:flow}), and on the forced pairs with
+$\D_{|m|}$. Under completeness no edge is free, and $\D_{m,R} = \D_{|m|}$.
+The multiplicities of finite support form the free commutative monoid on
+$\Sym$, and all of them form the monoid $\mathbb{N}^{\Sym}$.
+
+The operators of the definition are all of the form $\D_\Phi$, or sums of
+such operators with coefficients, and two facts about them carry the proofs
+of this section.
+
+\begin{lemma}[Contractions selected by labels]\label{lem:selected}
+Let $\Phi$ and $\Psi$ be sets of edges of $\Graph_{\Sym}$, and $B$ a set
+of symbols.
+\begin{enumerate}
+\item $\D_\Phi \D_\Psi = \D_\Psi \D_\Phi$.
+\item $\cp_{B,R} \, \D_\Phi = \D_\Phi \, \cp_{B,R}$ if every edge of
+  $\Phi$ is free or has its symbol outside $B$.
+\end{enumerate}
+In particular $\D_B$, $\Dforced_B$ and $\Dfree_\tau$ commute with each
+other, for all sets $B$ and parameter vectors $\tau$; and $\cp_{B,R}$
+commutes with $\Dfree_\tau$, also on the symbols of $B$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Both parts are read pair by pair (Appendix~\ref{composition:app-selected}).
+By Lemma~\ref{lem:stages}, contracting a pair keeps the labels of the other
+occurrences, so it does not change which later pairs $\Phi$ or $\Psi$
+selects, and~(1) is the proof of Proposition~\ref{prop:laws}(1). A pair
+selected as in~(2) contains no occurrence required on $B$, so contracting it
+neither creates nor removes one.
+
+\begin{theorem}[Staging adds multiplicities]\label{thm:multiplicities}
+For every requirement set $R$ and all multiplicities $m$ and $m'$,
+\begin{leftdisplay}
+&\E_{m',R} \, \E_{m,R} = \E_{m + m',R} \qquad \text{on } \series{\Lam},
+\end{leftdisplay}
+and $\E_{0,R}$ is the identity.
+\end{theorem}
+% status: by hand, proof in the paper; computed indirectly, on the series of
+% programmes through Theorem thm:correspondence, checks M1, M3 and M4 of
+% Appendix A
+
+No regime is assumed: the identity holds on all of $\series{\Lam}$, for
+every requirement set. Where do the multiplicities come from? A forced pair
+on $f$ has a required end, which must be linked at the first stage whose
+selection contains $f$; after that stage no required occurrence on $f$ is
+left, and no forced pair on $f$ can be formed. A free pair requires
+nothing, and it can be contracted at every stage that contains its symbol.
+So on the free pairs the stages add their parameters, as the contraction
+flow does (Theorem~\ref{thm:flow}(1)), while on the forced pairs only the
+first stage acts. The proof turns this into the identity with
+Lemma~\ref{lem:selected}: after the first stage, the second stage acts as
+$\Dforced_{|m'| \setminus |m|} + \Dfree_{m'}$, which commutes with the
+first projection and with the first contraction operator, and the
+exponentials of commuting locally nilpotent operators multiply
+(Appendix~\ref{composition:app-thm-multiplicities}).
+
+\begin{corollary}[Execution is an action of multiplicities]%
+\label{cor:multiplicities}
+Let $S \in z\series{\Lam}$, let $m$ and $m'$ be multiplicities, and let
+$A$, $B$ and $A_1, \dots, A_n$ be sets of symbols.
+\begin{enumerate}
+\item $S_0 = S$ and $(S_m)_{m'} = S_{m + m'}$; for every algebraic
+  programme, $((S, O)_m)_{m'} = (S, O)_{m + m'}$.
+\item Executing in stages is executing with the number of stages on each
+  symbol:
+  \begin{leftdisplay}
+  &\bigl(\cdots(S_{A_1})_{A_2} \cdots\bigr)_{A_n} = S_m, \qquad
+    m = 1_{A_1} + \dots + 1_{A_n}.
+  \end{leftdisplay}
+  In particular staging commutes, in every regime: $(S_A)_B = (S_B)_A$.
+\item $(S_A)_B = \log \cp_{A \cup B,R} \,
+  e^{\D_{A \cup B} + \Dfree_{A \cap B}} e^S$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper; computed, (2) for two and three
+% stages on the series of programmes, checks M3 and M4 of Appendix A
+
+Taking logarithms turns the theorem into~(1), induction on the number of
+stages gives~(2), and~(3) reads off the multiplicity $1_A + 1_B$, which is
+$2$ on $A \cap B$ and $1$ on the rest of its support
+(Appendix~\ref{composition:app-multiplicities}). So staging commutes even
+where it is not union, and~(3) is its exact form:
+executing on $A$ and then on $B$ contracts the free pairs on $A \cap B$
+once more (Figure~\ref{composition:fig-stages}). On $\series{\Lam_L}$ the
+extra operator $\Dfree_{A \cap B}$ vanishes exactly when no edge of
+$\Graph_{A \cap B}[L]$ is free, that is, in the covering regime for
+$A \cap B$. The next corollary gives all the laws of staging that hold on
+the series over a set of labels.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[ts note] at (0, 0.95) {first stage on $\sy c$};
+  \node[ts note] at (3.6, 0.95) {second stage on $\sy c$};
+  \node[ts note] at (6.6, 0.95) {residual};
+  % the link formed at the first stage
+  \node[ts star=2] (a1) at (0, 0) {$\sy c^+$\nodepart{two}$\sy c^-$};
+  \draw[ts link] (a1.one north) to[bend left=70]
+    node[ts colour, above] {$1$} (a1.two north);
+  \node[ts star=2] (b1) at (3.6, 0) {$\sy c^+$\nodepart{two}$\sy c^-$};
+  \draw[ts link] (b1.one north) to[bend left=70]
+    node[ts colour, above] {$1$} (b1.two north);
+  \node (r1) at (6.6, 0) {$\emptyconf$};
+  \draw[ts arrow] (a1.east) -- (b1.west);
+  \draw[ts arrow] (b1.east) -- (r1.west);
+  % the link formed at the second stage
+  \node[ts star=2] (a2) at (0, -1.3) {$\sy c^+$\nodepart{two}$\sy c^-$};
+  \node[ts star=2] (b2) at (3.6, -1.3) {$\sy c^+$\nodepart{two}$\sy c^-$};
+  \draw[ts link] (b2.one north) to[bend left=70]
+    node[ts colour, above] {$2$} (b2.two north);
+  \node (r2) at (6.6, -1.3) {$\emptyconf$};
+  \draw[ts arrow] (a2.east) -- (b2.west);
+  \draw[ts arrow] (b2.east) -- (r2.west);
+  % no link
+  \node[ts star=2] (a3) at (0, -2.6) {$\sy c^+$\nodepart{two}$\sy c^-$};
+  \node[ts star=2] (b3) at (3.6, -2.6) {$\sy c^+$\nodepart{two}$\sy c^-$};
+  \node (r3) at (6.6, -2.6) {$K$};
+  \draw[ts arrow] (a3.east) -- (b3.west);
+  \draw[ts arrow] (b3.east) -- (r3.west);
+\end{tikzpicture}
+\caption{Executing $S = z K$ of Example~\ref{composition:twice} twice on
+$\sy c$, relative to $O = \emptyset$, in degree $1$. The pair of $K$ is
+free, and either stage may link it; the mark on a link records the stage
+that formed it. The three outcomes give
+$(S_{\sy c})_{\sy c} = S_{2 \cdot 1_{\sy c}} = z K + 2 z \, \emptyconf$ in
+degree $1$, against $S_{\sy c} = z K + z \, \emptyconf$: the link has
+$m_{\sy c} = 2$ stages to choose from.}
+\label{composition:fig-stages}
+\end{figure}
+
+\begin{corollary}[The laws of staging]\label{cor:staging-monoid}
+Let $L$ be a set of labels. Let $\Sym_{\mathrm{free}}$ be the set of the
+symbols $f$ such that $\Graph_{\{f\}}[L]$ has a free edge, and
+$\Sym_{\mathrm{cov}}$ the set of the other symbols on which some label in
+$L$ lies in $R$. Consider the operators $\E_{m,R}$ on $\series{\Lam_L}$,
+and write $\E_f := \E_{\{f\},R}$.
+\begin{enumerate}
+\item $\E_{m,R} = \E_{m',R}$ on $\series{\Lam_L}$ if and only if
+  $m_f = m'_f$ for every $f \in \Sym_{\mathrm{free}}$ and
+  $|m| \cap \Sym_{\mathrm{cov}} = |m'| \cap \Sym_{\mathrm{cov}}$. So these
+  operators form a commutative monoid under composition, isomorphic to
+  $\mathbb{N}^{\Sym_{\mathrm{free}}} \times
+  \{0, 1\}^{\Sym_{\mathrm{cov}}}$, with addition on $\mathbb{N}$ and the
+  maximum on $\{0, 1\}$, by
+  \begin{leftdisplay}
+  &\E_{m,R} \longmapsto \bigl((m_f)_{f \in \Sym_{\mathrm{free}}},
+    (\min(m_f, 1))_{f \in \Sym_{\mathrm{cov}}}\bigr).
+  \end{leftdisplay}
+\item The composites of the $\E_f$ are the $\E_{m,R}$ with $m$ of finite
+  support. An identity between two such composites holds on
+  $\series{\Lam_L}$ if and only if it follows from the laws
+  \begin{leftdisplay}
+  &\E_f \E_g = \E_g \E_f, \qquad
+    \E_f \E_f = \E_f \ \ (f \in \Sym_{\mathrm{cov}}),\\
+  &\E_f = \mathrm{id} \ \ (f \notin \Sym_{\mathrm{free}} \cup
+    \Sym_{\mathrm{cov}}).
+  \end{leftdisplay}
+\item \emph{The tower.} $\E_{B',R} \E_{B,R} = \E_{B \cup B',R}$ on
+  $\series{\Lam_L}$ if and only if $L$ is in the covering regime for
+  $B \cap B'$ and $R$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper; computed, (3) in check L3 and in the
+% exact-conditions check of Appendix A
+
+The three kinds of symbols behave differently on $\Lam_L$. On a symbol
+outside $\Sym_{\mathrm{free}}$ every edge is forced, so $\Dfree$ vanishes
+there; on a symbol outside both sets no label is required and no edge
+exists, so execution does nothing there. Two witnesses then tell
+multiplicities apart, and both recur below. A free edge $\{\ell, \ell'\}$
+of $\Graph_{\{f\}}[L]$ gives the configuration
+$K := [\lab{\ell}{\ell}, \lab{\ell'[\rho]}{\ell'}]$, with $\rho$ renaming
+the variables of $\ell'$ apart from those of $\ell$, whose one pair is
+free and solvable, so that $\E_{m,R}[z K] = z K + m_f \, z \, \emptyconf$;
+and a label $\ell \in L$ on $f$ that lies in $R$ gives $[\lab{\ell}{\ell}]$,
+which $\E_{m,R}$ kills exactly when $f \in |m|$. The proof is in
+Appendix~\ref{composition:app-staging-monoid}.
+
+The corollary is about the operators on all the series over $L$, and its
+two witnesses are what tells multiplicities apart. It does not describe the
+action on one series, which may identify more multiplicities, since the
+values can block the pairs that the labels allow. With distinct constants
+$\sy a$ and $\sy b$ and $R = \emptyset$, the labels of
+$S = z \, [\lab{\sy c^+(\sy a)}{\sy c^+(x)},
+\lab{\sy c^-(\sy b)}{\sy c^-(x)}]$ form a free edge on $\sy c$, while no
+pair in the copies of its clause is solvable, so $S_m = S$ for every $m$.
+
+On programmes, the multiplicities put a factor on each interaction. The
+matching identity (Proposition~\ref{prop:matching}) holds with a factor on
+each pair.
+
+\begin{proposition}[Matching identity with multiplicities]%
+\label{prop:matching-multiplicities}
+Let $m$ be a multiplicity, and for a matching $M$ on $|m|$ let $c_m(M)$ be
+the product of $m_f$ over the free pairs of $M$, with $f$ the symbol of the
+pair. For a labelled configuration $K$,
+\begin{leftdisplay}
+&e^{\D_{m,R}} K = \sum_M c_m(M) \, \ctr{K}{M}, \qquad
+  \E_{m,R}[K] = \sum_{M'} c_m(M') \, \ctr{K}{M'},
+\end{leftdisplay}
+over the solvable matchings $M$ on $|m|$, and over those $M'$ among them
+that contain every occurrence of $K$ required on $|m|$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof is that of Proposition~\ref{prop:matching}, with the factor of
+each pair read on its labels, which contraction keeps
+(Appendix~\ref{composition:app-matching}).
+
+\begin{corollary}[Staging counts free links]\label{cor:free-links}
+Let $X$ be a programme finite in each degree, $O$ a set of obligations and
+$R := \Req(O)$, and let $m$ be a multiplicity. For an interaction
+$\Gamma$, let $c_m(\Gamma)$ be the product of $m_f$ over the free links of
+$\Gamma$, with $f$ the symbol of the link. Then
+\begin{leftdisplay}
+&\log \E_{m,R}\bigl[e^{\mu(X)}\bigr] = \sum_{[\Gamma]} c_m(\Gamma) \,
+  \frac{w(\Gamma)}{|\Aut \Gamma|} \, z^{n(\Gamma)} \, \res(\Gamma),
+\end{leftdisplay}
+summed over the classes of $\Igr_{|m|,O}(X)$. In particular, executing
+$\mu(X)$ relative to $O$ in stages on $A_1, \dots, A_n$ is the case
+$m = 1_{A_1} + \dots + 1_{A_n}$, where $m_f$ counts the stages whose
+selection contains $f$. With two stages, on $A$ and then on $B$, the factor
+$c_m(\Gamma)$ is $2^{k(\Gamma)}$, where $k(\Gamma)$ is the number of free
+links of $\Gamma$ on $A \cap B$.
+\end{corollary}
+% status: by hand, proof in the paper; computed, checks M1 to M4 of
+% Appendix A, for programmes with trivial groups
+
+The proof runs the proof of Theorem~\ref{thm:correspondence} with
+Proposition~\ref{prop:matching-multiplicities} in place of
+Proposition~\ref{prop:expectation}
+(Appendix~\ref{composition:app-free-links}). The factor $c_m$ is constant
+on isomorphism classes, since isomorphisms carry links onto links and
+rename labels, and it is the product of the factors of the components,
+since every link lies in one component; so the exponential formula applies
+to it as to the weight.
+
+Read on interactions, the factor counts stagings. A link on
+$A \setminus B$ can be formed only in the first stage, and a link on
+$B \setminus A$ only in the second. A forced link on $A \cap B$ has a
+required end, which the first stage must link, so it is formed in the
+first; a free link on $A \cap B$ can be formed in either. So an interaction
+with $k$ free links on $A \cap B$ arises from $2^k$ stagings.
+\PaperI\ proves this as an equivalence of groupoids, in its corollary ``Two
+stages'': with the obligations fixed, the interactions of the two stages
+correspond to the
+pairs of an interaction $\Gamma$ on $A \cup B$ and a set of its free links
+on $A \cap B$, those formed in the second stage, and over the class of
+$\Gamma$ their groupoid cardinality is $2^{k(\Gamma)} / |\Aut \Gamma|$,
+the coefficient of the corollary. Appendix~\ref{app:checks} counts these
+stagings by computer (check~M2).
+
+\begin{example}[The wire]\label{ex:wire}
+Let $K := [\lab{\sy c^+(x)}{\sy c^+(x)}, \lab{\sy c^-(x)}{\sy c^-(x)}]$,
+$S := z K$ and $O := \emptyset$, so that every pair is free, and let
+$n \ge 1$. Let $X$ be the programme with the one clause $K$, of degree and
+weight $1$ and with the trivial group, so that $\mu(X) = S$. Its accepted
+interactions on $\sy c$ relative to $\emptyset$ are
+\begin{itemize}
+\item the chains of $k \ge 1$ copies, with $k - 1$ links, the residual $K$
+  and no automorphism other than the identity;
+\item the cycles of $k \ge 1$ copies, with $k$ links, the residual
+  $\emptyconf$ and the rotation group of order $k$.
+\end{itemize}
+By Corollaries~\ref{cor:free-links} and~\ref{cor:multiplicities}(2),
+executing $S$ in $n$ stages on $\sy c$ gives
+\begin{leftdisplay}
+S_{n 1_{\sy c}} &= \sum_{k \ge 1} n^{k - 1} z^k K
+    + \sum_{k \ge 1} \frac{(n z)^k}{k} \, \emptyconf
+  = \frac{z K}{1 - n z} - \log(1 - n z) \, \emptyconf:
+\end{leftdisplay}
+each link can be formed at any of the $n$ stages. Relative to the
+obligations $\{\sy c^+(x), \sy c^-(x)\}$ every pair is forced, and every
+number of stages gives $-\log(1 - z) \, \emptyconf$, the execution in one
+stage.
+\end{example}
+
+% ---------------------------------------------------------------------------
+\subsection{The laws and their exact conditions}\label{composition:exact}
+% ---------------------------------------------------------------------------
+
+Two questions decide how one expectation composes. When does it fix what
+it has already executed, so that executing twice on $B$ is executing once?
+And which factors can be moved out of it? On the series over a set of
+labels, each has an exact answer in one of the two regimes.
+
+\begin{theorem}[Exact conditions]\label{thm:classification}
+Let $L$ be a set of labels, $B$ a set of symbols, and $R$ a requirement
+set; write $\E_B := \E_{B,R}$ and $\Img := \Img_{B,R}$, and work in
+$\series{\Lam_L}$.
+\begin{enumerate}
+\item \emph{Image.} $\E_B[F] \in \series{\Img}$ for every $F$. Moreover
+  $\E_B[G] = G$ for every $G \in \series{\Img \cap \Lam_L}$ if and only if
+  $L$ is in the covering regime for $B$ and $R$.
+\item \emph{Module law.} $\E_B[F G] = \E_B[F] \, G$ for every $F$ and every
+  $G$ with no occurrence on $B$, whatever $L$. It holds for every $F$ and
+  every $G \in \series{\Img \cap \Lam_L}$ if and only if $L$ is in the
+  full regime for $B$ and $R$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper; computed, check L2 and the
+% exact-conditions check of Appendix A
+
+Sufficiency is read on configurations. In the covering regime a
+configuration with no required occurrence on $B$ has no admissible pair on
+$B$, since one end of such a pair would be required, so $\E_B$ fixes it.
+In the full regime an admissible pair on $B$ of a product $K K'$ with an
+end in a factor $K' \in \Img$ would have a required end in $K'$; so every
+such pair lies in $K$, and Lemma~\ref{lem:separate} splits the contraction.
+Necessity uses the witness $K = [\lab{\ell}{\ell}, \lab{\ell'[\rho]}{\ell'}]$
+of Corollary~\ref{cor:staging-monoid}: for a free edge,
+$\E_B[z K] = z K + z \, \emptyconf$; for an edge with $\ell' \notin R$, the
+factors $z [\lab{\ell}{\ell}]$ and $z [\lab{\ell'}{\ell'}] \in
+\series{\Img}$ have no admissible pair apart, while their product contracts
+to $z^2 \, \emptyconf$. The proof is in
+Appendix~\ref{composition:app-classification}.
+
+So in the full regime $\E_{B,R}$ is a projection of $\series{\Lam_L}$ onto
+its subalgebra $\series{\Img \cap \Lam_L}$ that is linear over that
+subalgebra: a \emph{conditional expectation} onto it. In the covering
+regime it is an idempotent with the tower property
+(Corollary~\ref{cor:staging-monoid}(3)), linear only against factors with
+no occurrence on $B$. The witnesses need two literals of the same symbol,
+so products create the pairs that break the laws: in the second witness,
+the two factors alone have no admissible pair. The exact conditions read as
+follows.
+
+\begin{center}
+\begin{tabular}{@{}L{0.5\linewidth}L{0.4\linewidth}@{}}
+\toprule
+law & condition on $R$ and $\Graph[L]$\\
+\midrule
+correspondence (Theorem~\ref{thm:correspondence}) & none\\
+tower on disjoint selections & none\\
+module law, factor with no occurrence on the selection & none\\
+idempotence on $B$; tower on $B$ and $B'$ & $R$ covers $\Graph_B[L]$;
+  $R$ covers $\Graph_{B \cap B'}[L]$\\
+full module law: a conditional expectation & $R$ contains every vertex of
+  $\Graph_B[L]$ with an edge\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent We call these the \emph{unconditional}, \emph{covering} and
+\emph{full} regimes of composition. Execution is the same in all of them;
+they decide which laws of composition hold. Where the tower fails, it fails
+in one way: $\E_{B'} \E_B$ is an execution in which the pairs on
+$B \cap B'$ with no required end count twice
+(Section~\ref{sec:multiplicities}). Under completeness every set of labels
+is in the full regime, and the theorem, with
+Corollary~\ref{cor:staging-monoid}(3), gives back the algebra of
+completeness.
+
+\begin{corollary}[Completeness is a conditional expectation]%
+\label{thm:tower}
+Under completeness, for sets of symbols $A$ and $B$ and
+$F \in \series{\Lam}$,
+\begin{leftdisplay}
+&\textup{(1)} && \E_A[G] = G \text{ for } G \text{ with no occurrence on }
+  A, \qquad \E_A[F] \in \series{\Img_A},\\
+&\textup{(2)} && \E_A[F G] = \E_A[F] \, G \text{ for } G \text{ with no
+  occurrence on } A,\\
+&\textup{(3)} && \E_B\bigl[\E_A[F]\bigr] = \E_{A \cup B}[F].
+\end{leftdisplay}
+The same holds on $\series{\Alg}$, with $G \in \series{\Free{A}}$ and
+$\E_A[F] \in \series{\Free{A}}$.
+\end{corollary}
+% status: partly Lean: on the unlabelled algebra,
+% Contraction.expectation_of_isFreeSeries and
+% Contraction.isFreeSeries_expectation (1),
+% Contraction.expectation_mul_of_isFreeSeries (2) and
+% Contraction.expectation_expectation (3), at main 5614c167; by hand: the
+% labelled form, proof in the paper; computed, checks L2 and L3 of Appendix A
+
+\begin{proof}
+Under completeness $\Img_A$ is spanned by the configurations with no
+occurrence on $A$, and every set of labels is in the full regime for every
+selection, hence in the covering regime. So, with $L$ the set of all
+labels, Theorem~\ref{thm:classification} gives~(1) and~(2), and
+Corollary~\ref{cor:staging-monoid}(3) gives~(3). On $\Alg$, apply them to
+the series labelled by themselves, and map back by $\Forget$, which carries
+$\E_A$ to $\E_A$ by Corollary~\ref{cor:closure-forgets}.
+\end{proof}
+
+The name is earned twice over: in the ground case $\E_A$ is a formal
+Gaussian expectation (Section~\ref{sec:goi}), and in general it has the
+algebraic properties that define conditional expectations onto
+subalgebras. Item~(3) is the \emph{tower property} of iterated conditional
+expectations.
+
+% ---------------------------------------------------------------------------
+\subsection{The module law}\label{composition:module}
+% ---------------------------------------------------------------------------
+
+What do the conditions on one expectation give for executions? Taking
+exponentials turns each law of composition into a law of expectations. For a
+fixed requirement set $R$ write $S_B := \log \E_{B,R}[e^S]$, as before.
+
+\begin{corollary}[Staging and the module law]\label{cor:series-laws}
+Let $S, T \in z\series{\Lam_L}$ and fix $R$.
+\begin{enumerate}
+\item If $T$ has no occurrence on $B$, then $(S + T)_B = S_B + T$. If
+  moreover $L$ is in the covering regime for $B \cap B'$ and $R$, which
+  holds whenever $B \cap B' = \emptyset$, then
+  \begin{leftdisplay}
+  &(S_B + T)_{B'} = (S + T)_{B \cup B'}.
+  \end{leftdisplay}
+\item If $L$ is in the full regime for $B$ and $R$, the same two
+  identities hold for every $T \in z\series{\Img_{B,R} \cap \Lam_L}$.
+\item The conditions are exact: $(S_B)_{B'} = S_{B \cup B'}$ holds for
+  every $S \in z\series{\Lam_L}$ if and only if $L$ is in the covering
+  regime for $B \cap B'$ and $R$; and $(S + T)_B = S_B + T$ holds for all
+  $S \in z\series{\Lam_L}$ and $T \in z\series{\Img_{B,R} \cap \Lam_L}$ if
+  and only if $L$ is in the full regime for $B$ and $R$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper; computed, the exact-conditions check
+% of Appendix A
+
+For~(1) and~(2), $e^{(S + T)_B} = \E_B[e^S e^T]$; the module law of
+Theorem~\ref{thm:classification}(2) moves $e^T$ out of the expectation,
+and the tower of Corollary~\ref{cor:staging-monoid}(3) composes the two
+expectations. For~(3), the witnesses of Theorem~\ref{thm:classification}
+separate the two sides in degree $1$ and in degree $2$, where the logarithm
+is computed by hand (Appendix~\ref{composition:app-series-laws}).
+
+Two consequences hold with no condition at all. A selection on which nothing
+is linked changes nothing, and executions on parts with no symbol in common
+can be done apart.
+
+\begin{corollary}[Independent parts]\label{cor:independent}
+Fix $R$, and let $S, T \in z\series{\Lam}$.
+\begin{enumerate}
+\item $S_\emptyset = S$, and $(S + T)_A = S_A + T$ when $T$ has no
+  occurrence on $A$.
+\item If $S$ has no occurrence on $B$ and $T$ none on $A$, then
+  \begin{leftdisplay}
+  &(S + T)_{A \cup B} = S_A + T_B.
+  \end{leftdisplay}
+\item Under completeness, (1) and~(2) hold for $S, T \in z\series{\Alg}$,
+  with ``no literal on'' in place of ``no occurrence on''.
+\end{enumerate}
+\end{corollary}
+% status: partly Lean: (3), Contraction.hide_empty,
+% Contraction.hide_add_of_isFreeSeries and Contraction.hide_union_add, at main
+% 5614c167; by hand: (1) and (2), proof in the paper
+
+In~(2) the sets $A$ and $B$ need not be disjoint: no label of $S$ or of $T$
+is a literal on $A \cap B$, so the graph on $A \cap B$ has no edge, and the
+covering regime holds there by default
+(Appendix~\ref{composition:app-independent}). Under completeness on $\Alg$
+these are the familiar laws.
+
+\begin{corollary}[Staging under completeness]\label{cor:staging}
+Under completeness, for $S, T \in z\series{\Alg}$ with no literal of $T$
+on $A$,
+\begin{leftdisplay}
+&(S_A + T)_B = (S + T)_{A \cup B},
+  \qquad\text{in particular}\qquad
+  (S_A)_B = S_{A \cup B}.
+\end{leftdisplay}
+\end{corollary}
+% status: Lean Contraction.hide_hide_add and Contraction.hide_hide, at main
+% 5614c167; computed, check C4 of Appendix A
+
+\begin{proof}
+Under completeness the series $S$ and $T$ labelled by themselves are in the
+full regime for every selection, and the second has no occurrence on $A$;
+apply Corollary~\ref{cor:series-laws}(1) and map back by $\Forget$, using
+Corollary~\ref{cor:closure-forgets} at each execution.
+\end{proof}
+
+So under completeness the executions form an action of the monoid of sets
+of symbols under union: $S_\emptyset = S$, and executing in two stages is
+executing at once, with no hypothesis on symmetries.
+
+% ---------------------------------------------------------------------------
+\subsection{The semilattice action}\label{composition:semilattice}
+% ---------------------------------------------------------------------------
+
+Which algebraic programmes compose as sets of symbols do, whatever is
+added to them? The regimes are not closed under sums, so the answer must be
+a condition that sums keep. An algebraic programme $(S, O)$ is
+\emph{invariant} when every label of $S$ lies in $O$, each up to
+renaming.\label{def:invariant} The pair $(\mu(X), \ob(X))$ of a programme
+is invariant, since its obligations contain its labels.
+
+\begin{proposition}[The semilattice action]\label{prop:action}
+Invariant pairs are closed under sums and under execution, and on them
+execution is a strict action of the semilattice
+$(\mathcal{P}(\Sym), \cup, \emptyset)$:
+\begin{leftdisplay}
+&(S, O)_\emptyset = (S, O), \qquad
+  \bigl((S, O)_A\bigr)_B = (S, O)_{A \cup B}.
+\end{leftdisplay}
+In particular execution is idempotent, $((S, O)_A)_A = (S, O)_A$, and
+commutative, $((S, O)_A)_B = ((S, O)_B)_A$. The module law
+$(S + T, O)_A = (S_A + T, O)$ holds for every $T$ with no occurrence on $A$
+whose labels lie in $O$.
+\end{proposition}
+% status: partly Lean: under completeness on the unlabelled algebra,
+% Contraction.hide_empty and Contraction.hide_hide, at main 5614c167; by hand:
+% the rest, proof in the paper
+
+\begin{proof}
+The labels of $S + T$ are labels of $S$ or of $T$, and those of $S_A$ are
+labels of $S$, since contraction keeps labels and the projection only
+removes configurations; execution keeps $O$, and sums take the union of the
+obligations. The first identity is Corollary~\ref{cor:independent}(1). The
+labels of $S$ lie in $O$, so by Lemma~\ref{lem:regimes-source}(1) they are
+in the full regime for every selection, hence in the covering regime for
+$A \cap B$, and Corollary~\ref{cor:series-laws}(1) with $T = \zs$ gives the
+second. The module law is Corollary~\ref{cor:series-laws}(1).
+\end{proof}
+
+Off the invariant, execution is an action of multiplicities
+(Corollary~\ref{cor:multiplicities}): the pair $(S, \emptyset)$ of
+Example~\ref{composition:twice} is not invariant, and staging contracts its
+free pair at each stage. On invariant pairs no edge is free, since two
+complementary labels in $O$ are partners of each other, so both lie in
+$\Req(O)$; by Corollary~\ref{cor:staging-monoid}(1), the action of
+multiplicities then reduces to the semilattice action. Multiplicities
+therefore show
+only where the obligations are a fixed parameter and the inputs are
+arbitrary: for the algebraic programmes that are not invariant, for the
+operators $\E_{B,R}$ with an arbitrary requirement set, and for the
+interactions of a programme relative to a fixed set of obligations, as in
+Theorem~\ref{thm:correspondence}.\label{rem:multiplicities-scope}
+
+% ---------------------------------------------------------------------------
+\subsection{Freezing}\label{composition:freezing}
+% ---------------------------------------------------------------------------
+
+Completeness forgets labels (Corollary~\ref{cor:closure-forgets}). For other
+obligations, forgetting the labels loses the requirement, which is read on
+labels. Can the requirement be written into the values first, so that
+completeness does the rest? An occurrence that is never required can be
+taken out of the reach of execution by turning its value into a plain term.
+
+\begin{definition}[Freezing]\label{def:uncolouring}
+Fix a set of obligations $O$, and for each symbol $f$ and sign $s$ a new
+symbol $f^s_\flat$, outside $\Sym$. \emph{Freezing} $\Fr_O$ is the linear
+map from $\Lam$ to the configuration algebra over the enlarged set of
+symbols that, in each labelled configuration, replaces every value
+$f^s(t)$ whose label is a literal with no partner in $O$ by the plain term
+$(f^s_\flat, t)$, and then forgets the labels.
+\end{definition}
+
+Freezing keeps the argument $t$ and records the symbol and the sign in
+$f^s_\flat$, so it can be undone on values: replacing each
+$(f^s_\flat, t)$ by $f^s(t)$ gives back the values, and only the labels
+are lost. Whether it commutes with execution is a separate question; in
+the full regime it does.
+
+\begin{proposition}[When freezing commutes with execution]%
+\label{prop:uncolouring}
+Let $L$ be in the full regime for $B$ and $\Req(O)$. On $\Lam_L$, and
+coefficientwise on its series,
+\begin{leftdisplay}
+&\Fr_O \circ \D_B = \D_B \circ \Fr_O, \qquad
+  \Fr_O \circ \cp_{B,\Req(O)} = \cp_B \circ \Fr_O,\\
+&\Fr_O \circ \E_{B,O} = \E_B \circ \Fr_O, \qquad
+  \Fr_O\bigl(\log \E_{B,O}[e^S]\bigr) = (\Fr_O S)_B,
+\end{leftdisplay}
+with the operators of completeness on the right; the last for
+$S \in z\series{\Lam_L}$.
+\end{proposition}
+% status: by hand, proof in the paper; computed, check L6 of Appendix A
+
+Freezing acts position by position, so it is an algebra homomorphism, and it
+commutes with substitution. In the full regime the two ends of an
+admissible pair on $B$ have required labels, so their values are not
+frozen; and by (W1) and Lemma~\ref{lem:descent}, two literals on $B$ that
+survive freezing and unify have complementary labels. So the solvable pairs
+on $B$ of $K$ and of $\Fr_O K$ are the same, with the same unifiers; and an
+occurrence is required exactly when its value is a literal that freezing
+keeps (Appendix~\ref{composition:app-freezing}).
+
+Condition (W1), which is part of the definition of a labelled expression,
+is what makes freezing commute with contraction. Take $B = \{\sy c\}$,
+$O = \{\sy c^+, \sy c^-\}$ and the list
+$[\lab{\sy c^+}{\sy c^+}, \lab{\sy c^-}{\sy c^+}]$, which (W1) excludes. Its
+one label forms no edge, so the full regime holds. Read on its labels, its
+two positions form no admissible pair, and contraction gives $\zs$; frozen,
+it is $[\sy c^+, \sy c^-]$, which contracts to $\emptyconf$.
+
+\begin{corollary}[Structural maximality is completeness after freezing]%
+\label{cor:structural-closure}
+For a programme $X$ finite in each degree and every set of symbols $B$, the
+series of $X_B$, frozen relative to $\ob(X)$, is the
+execution on $B$ under completeness of the series of $X$, frozen:
+\begin{leftdisplay}
+&\Fr_{\ob(X)}\bigl(\mu(X_B)\bigr) = \bigl(\Fr_{\ob(X)} \mu(X)\bigr)_B.
+\end{leftdisplay}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The labels of $X$ lie in $\ob(X)$, so they are in the full regime for $B$
+(Lemma~\ref{lem:regimes-source}(1)). By
+Theorem~\ref{thm:correspondence},
+$\mu(X_B) = \log \E_{B,\ob(X)}[e^{\mu(X)}]$; apply
+Proposition~\ref{prop:uncolouring}.
+\end{proof}
+
+So structural maximality relative to $O$ is completeness after the
+occurrences with no partner in $O$ have been turned into plain terms.
+Completeness is the case where every literal on the executed symbols is
+required; there freezing changes no value, and forgetting the labels is all
+that is needed.
+
+% ---------------------------------------------------------------------------
+\subsection{Weighted staging of programmes}\label{composition:weighted}
+% ---------------------------------------------------------------------------
+
+Do the laws pass to programmes? Recall that a programme $X$ finite in each
+degree presents the series
+$\mu(X) = \sum_j (w_j / |G_j|) \, z^{n_j} K_j$
+(Definition~\ref{def:programme}), and that by the correspondence
+$\mu(X_B) = \log \E_{B,\ob(X)}[e^{\mu(X)}]$
+(Theorem~\ref{thm:correspondence}): the series of an execution is the
+execution of the series. A part $Y$ added to the residual programme $X_A$
+before the second stage must not interfere with the first stage, which
+was computed without it, and there are two ways in which it can.
+
+\begin{definition}[Privacy]\label{def:privacy}
+Let $X$ and $Y$ be programmes and $A$ a set of symbols. Then $Y$ is
+\emph{free of $A$} when no obligation of $Y$ is a literal on $A$. The
+\emph{privacy conditions} on $Y$ relative to $X$ and $A$ are:
+\begin{itemize}
+\item[(P1)] $Y$ has no occurrence on $A$;
+\item[(P2)] the obligations of $Y$ add no requirement on $A$ to the labels
+  of $X$:
+  \begin{leftdisplay}
+  &\Req_A\bigl(\ob(X) \cup \ob(Y)\bigr) \cap \labels(X)
+    = \Req_A\bigl(\ob(X)\bigr) \cap \labels(X).
+  \end{leftdisplay}
+\end{itemize}
+\end{definition}
+
+Being free of $A$ implies both: the labels of $Y$ are among its
+obligations, and a partner of a literal on $A$ is a literal on $A$. When
+every literal on $A$ already has a partner in $\ob(X)$, as under
+completeness, (P2) holds whatever the obligations of $Y$.
+
+\begin{theorem}[Weighted staging]\label{thm:weighted-staging}
+Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$ sets of
+symbols, and let $Y$ satisfy (P1) and (P2) relative to
+$X$ and $A$. Then
+\begin{leftdisplay}
+&\mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((X + Y)_{A \cup B}\bigr),
+\end{leftdisplay}
+and both sides have the obligations $\ob(X) \cup \ob(Y)$.
+\end{theorem}
+% status: partly Lean: for weighted plain programmes under completeness with
+% the labels forgotten and no literal of Y on A,
+% Contraction.Family.weightedExecution_staged_sum and
+% Contraction.Family.weightedExecution_staged, at main 5614c167; by hand: the
+% rest, proof in the paper; computed, checks C2 and L5 of Appendix A
+
+\begin{proof}
+Let $O := \ob(X) \cup \ob(Y)$, which is the set of obligations of $X + Y$
+and of $X_A + Y$, since execution keeps obligations. Let $L_X$ be the set
+of labels of $X$, and $L \subseteq O$ that of $X + Y$.
+\begin{enumerate}
+\item By Theorem~\ref{thm:correspondence} relative to $\ob(X)$, the series
+  of $X_A$ is $\mu(X_A) = \log \E_{A,\ob(X)}[e^{\mu(X)}]$.
+\item By (P2), the projections $\cp_{A,\Req(\ob(X))}$ and
+  $\cp_{A,\Req(O)}$ agree on $\Lam_{L_X}$, since a projection reads only
+  the requirement of the labels present; and $e^{\D_A}$ maps
+  $\series{\Lam_{L_X}}$ into itself. So $\mu(X_A)$ is also
+  $\log \E_{A,O}[e^{\mu(X)}]$, the execution of $\mu(X)$ on $A$ relative
+  to $O$.
+\item By (P1), $\mu(Y)$ has no occurrence on $A$.
+\item By Lemma~\ref{lem:regimes-source}(1), $L$ is in the full regime for
+  every selection, in particular in the covering regime for $A \cap B$.
+\item By Theorem~\ref{thm:correspondence} applied to $X_A + Y$ and to
+  $X + Y$, step~2, and Corollary~\ref{cor:series-laws}(1) relative to $O$,
+  \begin{leftdisplay}
+  \bigl(\mu((X_A + Y)_B), O\bigr)
+    &= \bigl(\mu(X_A) + \mu(Y), O\bigr)_B
+    = \bigl(\mu(X)_A + \mu(Y), O\bigr)_B\\
+    &= \bigl(\mu(X) + \mu(Y), O\bigr)_{A \cup B}
+    = \bigl(\mu((X + Y)_{A \cup B}), O\bigr),
+  \end{leftdisplay}
+  where $\mu(X)_A$ is executed relative to $O$. \qedhere
+\end{enumerate}
+\end{proof}
+
+The proof uses no rigidity and counts no orbits, and $A \subseteq B$ is
+not needed. It uses only the covering regime on $A \cap B$, but programmes
+are always in the full regime, since their labels are among their
+obligations. The two laws of composition are its cases $Y = \zs$ and
+$B = \emptyset$: \emph{staging}, $\mu((X_A)_B) = \mu(X_{A \cup B})$, with
+$\mu(X_\emptyset) = \mu(X)$ by Corollary~\ref{cor:independent}(1); and
+\emph{the module law}, $\mu((X + Y)_A) = \mu(X_A + Y)$ when $Y$ satisfies
+(P1) and (P2), in particular when $Y$ is free of
+$A$.\label{cor:laws-programmes}
+% status: partly Lean: staging for weighted plain programmes under
+% completeness with the labels forgotten,
+% Contraction.Family.weightedExecution_staged, at main 5614c167; by hand: the
+% rest, from Theorem thm:weighted-staging
+
+What if $Y$ satisfies (P1) only? Then the obligations of $Y$ may require
+occurrences of $X$ on $A$ that the first stage, relative to $\ob(X)$ alone,
+was allowed to leave unlinked. No later stage can link them: they have no
+partner among the labels of $X$, which lie in $\ob(X)$, and (P1) leaves
+them none in $Y$. But the classes of $X_A$ that keep them can be dropped
+afterwards. With this filter (P2) is no longer needed.
+
+\begin{corollary}[A filter replaces (P2)]\label{cor:filter}
+Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$ sets of
+symbols, and let $Y$ satisfy (P1) relative to $A$. Let
+$O := \ob(X) \cup \ob(Y)$, and let $\widetilde{X_A}$ be the part of $X_A$
+formed by the interactions whose residual has no occurrence required on
+$A$ relative to $O$, with their isomorphisms and the obligations $\ob(X)$
+of $X_A$. Then
+\begin{leftdisplay}
+&\mu\bigl((\widetilde{X_A} + Y)_B\bigr)
+  = \mu\bigl((X + Y)_{A \cup B}\bigr),
+\end{leftdisplay}
+and both sides have the obligations $O$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The filter is the projection $\cp_{A,\Req(O)}$, applied to the series of
+$X_A$. The projections nest, $\cp_{A,\Req(O)} \, \cp_{A,\Req(\ob(X))} =
+\cp_{A,\Req(O)}$, and a projection is an algebra homomorphism
+(Proposition~\ref{prop:closure}(1)), so it commutes with the logarithm. So
+the filter computes the first stage relative to $O$ from the first stage
+relative to $\ob(X)$, and no unification is redone. Obligations are data:
+the programme $X$ may carry the obligations $O$, which contain its labels,
+and then (P2) holds trivially, and Theorem~\ref{thm:weighted-staging}
+applies (Appendix~\ref{composition:app-filter}).
+
+Under (P2) the filter removes nothing, so the corollary contains
+Theorem~\ref{thm:weighted-staging}. Indeed, a residual of an accepted
+interaction has no occurrence required on $A$ relative to $\ob(X)$, since
+the interaction is complete, and its labels are labels of $X$; under (P2)
+such an occurrence is not required relative to $O$ either. So
+$\widetilde{X_A} = X_A$, and under (P1) the filter does all the work of
+(P2). When $A \subseteq B$ even the filter is not needed: the clauses it
+removes have an occurrence required on $B$ that nothing can link, and the
+second stage removes them by itself.
+
+\begin{proposition}[Privacy with (P1) alone]\label{prop:p1-alone}
+Let $X$ and $Y$ be programmes finite in each degree, let $A \subseteq B$,
+and let $Y$ satisfy (P1) relative to $A$, with any obligations. Then
+\begin{leftdisplay}
+&\mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((X + Y)_B\bigr),
+\end{leftdisplay}
+where $X_A$ is executed relative to $\ob(X)$, as always.
+\end{proposition}
+% status: by hand, proof in the paper
+
+By Corollary~\ref{cor:filter} with $A \cup B = B$, it suffices to compare
+$X_A + Y$ with $\widetilde{X_A} + Y$. A clause that the filter removes has
+an occurrence whose label is a literal on $A$, required relative to $O$
+but not relative to $\ob(X)$. Such a label has no partner among the labels
+of $X$, which lie in $\ob(X)$, nor among those of $Y$, which (P1) keeps off
+$A$; so the occurrence lies in no admissible pair, and it is required on
+$B \supseteq A$. The configurations with such an occurrence form an ideal
+that $\E_{B,O}$ kills (Appendix~\ref{composition:app-p1-alone}).
+
+The hypotheses cannot be weakened further. The examples below use plain
+programmes, to some of which a \emph{support} is added: obligations that
+are not labels.
+
+\begin{example}[Privacy is needed]\label{ex:privacy}
+\leavevmode
+\begin{enumerate}
+\item \emph{Without (P1).} Take $A = B = \{\sy c\}$, $X = [\sy c^+]$ with
+  the support $\{\sy c^-\}$, and $Y = [\sy c^-]$. Then $\sy c^+$ is
+  required relative to $\ob(X)$ and cannot be linked in $X$, so
+  $X_A = \zs$ and $\mu((X_A + Y)_B) = \zs$, since $\sy c^-$ is required
+  and cannot be linked either; while
+  $\mu((X + Y)_{\sy c}) = z^2 \, \emptyconf$.
+\item \emph{Without (P2), the module law fails.} Take $A = \{\sy c\}$,
+  $X = [\sy c^+]$, and $Y = [\sy d]$ with the support $\{\sy c^-\}$, where
+  $\sy d$ is a plain term. Then (P1) holds. Relative to $\ob(X)$ the
+  literal $\sy c^+$ has no partner, so $X_A = X$, and $X_A + Y$ has two
+  clauses; relative to $\ob(X + Y)$ it is required, so $(X + Y)_A$ has the
+  one clause $[\sy d]$.
+\item \emph{With (P1) alone and $A \not\subseteq B$, staging fails.} Take
+  $X = [\sy c^+, \sy e^+]$, $Y = [\sy e^-, \sy a]$ with the support
+  $\{\sy c^-\}$, $A = \{\sy c\}$ and $B = \{\sy e\}$. Then $X_A = X$, and
+  $(X_A + Y)_B$ has the class with residual $[\sy c^+, \sy a]$, since
+  $\sy c^+$ is not on $B$; while in $(X + Y)_{A \cup B}$ the literal
+  $\sy c^+$ is required and cannot be linked, so there is no class.
+\end{enumerate}
+\end{example}
+
+The filter repairs parts~(2) and~(3), and cannot repair part~(1), which
+breaks (P1). In~(2), $O = \{\sy c^+, \sy d, \sy c^-\}$ requires the
+occurrence $\sy c^+$ of the one clause of $X_A$, so $\widetilde{X_A} = \zs$
+and, with $B = \emptyset$,
+$\mu(\widetilde{X_A} + Y) = z [\sy d] = \mu((X + Y)_A)$. In~(3), $O$
+contains $\sy c^-$ and so requires $\sy c^+$, and the filter removes the one
+clause $[\sy c^+, \sy e^+]$ of $X_A$. Then $(\widetilde{X_A} + Y)_{\sy e}$
+has no class, since $\sy e^-$ is required, its partner $\sy e^+$ being an
+obligation, and nothing links it: both sides are $\zs$. In~(1) the filter
+finds $X_A = \zs$ already, and $(\widetilde{X_A} + Y)_{\sy c} = \zs$ still
+differs from $z^2 \, \emptyconf$: the partner of $\sy c^+$ sits in $Y$,
+and no filter on the first stage can supply it.
+
+A computation of the same kind shows what the support does. Take $A = \{\sy c\}$,
+$B = \{\sy c, \sy d\}$, $X = [\sy c^+]$ with the support $\{\sy d^+\}$,
+and $Y = [\sy d^-]$, which satisfies (P1) and (P2). Both sides of
+Theorem~\ref{thm:weighted-staging} are $z [\sy c^+]$: the literal
+$\sy d^-$ of $Y$ is required, since $\sy d^+$ is an obligation, and nothing
+can link it. If $X_A$ dropped the support of $X$, the left side would also
+have the term $z [\sy d^-]$.
+
+\paragraph{At one.}
+With nonnegative weights the identities also hold at $z = 1$, for
+programmes with any number of classes. Let $\field = \mathbb{R}$, and allow
+as weights the nonnegative real numbers and infinity, as in~\PaperI, with
+$0 \cdot \infty = 0$. For a programme $Z$ and a labelled configuration $K$,
+write $\mu_K(Z)$, a nonnegative real number or infinity, for the sum of
+$w_j / |G_j|$ over the indices $j$ of a skeletal presentation of $Z$ whose
+list has the configuration $K$. When $Z$ is finite in each degree and its
+weights are finite, $\mu_K(Z)$ is the sum over $n$ of the coefficients of
+$z^n K$ in $\mu(Z)$. For an execution, $\mu_K(X_B)$ is the sum of the
+groupoid weights of the classes of $\Igr_B(X)$ with residual $K$.
+
+\begin{corollary}[At one]\label{cor:at-one}
+Let $X$ and $Y$ be programmes with any number of classes and with weights
+that are nonnegative real numbers or infinity, $A$ and $B$ sets of symbols,
+and let
+$Y$ satisfy (P1) and (P2) relative to $X$ and $A$. Then for every labelled
+configuration $K$,
+\begin{leftdisplay}
+&\mu_K\bigl((X_A + Y)_B\bigr) = \mu_K\bigl((X + Y)_{A \cup B}\bigr).
+\end{leftdisplay}
+\end{corollary}
+% status: partly Lean: for X and Y with trivial groups, A a subset of B and Y
+% free of A, with the residual programme presented with trivial groups and
+% the groupoid weights, Contraction.weightedExecution_union_hide, at main
+% 5614c167; by hand: the rest, proof in the paper
+
+For programmes finite in each degree with finite weights, both sides are
+the sums over $n$ of the coefficients of Theorem~\ref{thm:weighted-staging},
+which are nonnegative. In general each side is the directed supremum of its
+values on truncations, which keep finitely many indices of skeletal
+presentations, cap their weights and keep the obligations; the truncations
+satisfy the hypotheses and agree by the finite case
+(Appendix~\ref{composition:app-at-one}). Recomputing the
+obligations of each truncation would be wrong: requirements would change
+from one truncation to the next.
+
+Recall that a weighted plain programme has trivial groups and its lists
+labelled by themselves, with any weights and degrees, and that it is under
+completeness when its obligations require every literal (after
+Definition~\ref{def:programme}). Under completeness the hypotheses reduce
+to (P1).
+
+\begin{corollary}[Weighted staging under completeness]%
+\label{cor:closure-staging}
+Let $X$ and $Y$ be weighted plain programmes under completeness, finite in
+each degree, and $A$ and $B$ sets of symbols, with no literal of $Y$ on
+$A$. Then
+\begin{leftdisplay}
+&\mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((X + Y)_{A \cup B}\bigr),
+  \qquad\text{and in particular}\\
+&\mu\bigl((X_A)_B\bigr) = \mu\bigl(X_{A \cup B}\bigr).
+\end{leftdisplay}
+\end{corollary}
+% status: partly Lean: with the labels forgotten,
+% Contraction.Family.weightedExecution_staged_sum and
+% Contraction.Family.weightedExecution_staged, at main 5614c167; by hand: the
+% labelled form, proof in the paper; computed, checks C2 and L5 of Appendix A
+
+\begin{proof}
+Under completeness (P2) holds, and (P1) is the hypothesis on $Y$, whose
+lists are labelled by themselves. Apply
+Theorem~\ref{thm:weighted-staging}.
+\end{proof}
+
+Read on interactions, the left side sums over the classes of
+$\Igr_B(X_A + Y)$, and gives a class $\gamma$ the groupoid weight
+$w(\gamma) / |\Aut\gamma|$. Here $w(\gamma)$ multiplies the weights
+$w(\delta_\kappa)$ of the instances of the clauses of $X_A$ and the weights
+of the instances of $Y$, and $\Aut\gamma$ acts through the groups
+$\Aut\delta_\kappa$ of the clauses of $X_A$. The right side gives each class
+$\delta$ of $\Igr_{A \cup B}(X + Y)$ the groupoid weight
+$w(\delta) / |\Aut\delta|$. The theorem says that these weights have the
+same sum over the classes with a given degree and residual. Nothing is
+assumed about symmetries.
+
+\paragraph{Strong normalisation.}\label{rem:strong-normalisation}
+Girard executes a constellation when it strongly normalises: when it has
+finitely many correct dendrites, which are trees of links, and no closed
+one \cite[\S2.3]{Girard2016TS2}. This condition does not stage, as Girard
+observes \cite[\S2.4]{Girard2016TS2}. In our notation his example is the
+clause $P = z \, [\sy a^+(y), \sy a^-(y), \sy b^+(y)]$, with his green and
+magenta as $\sy a^+$ and $\sy a^-$ and his blue as $\sy b^+$, which has no
+partner. Eliminating $\sy a$ and $\sy b$ at once, $P$ does not strongly
+normalise, since its copies form chains of every length along $\sy a$.
+Eliminating $\sy b$ first leaves nothing, since $\sy b^+(y)$ can never be
+linked, and eliminating $\sy a$ from nothing leaves nothing. Completeness
+has no such discrepancy, as Corollary~\ref{cor:staging} requires:
+\begin{leftdisplay}
+&P_{\{\sy a, \sy b\}} = (P_{\sy b})_{\sy a} = (P_{\sy a})_{\sy b} = \zs,
+  \qquad
+  P_{\sy a} = \sum_{m \ge 1} \frac{z^m}{m} \,
+  [\sy b^+(y), \dots, \sy b^+(y)],
+\end{leftdisplay}
+where the configuration of degree $m$ has $m$ expressions $\sy b^+(y)$ and
+the one variable $y$: $P_{\sy a}$ collects the cycles of $m$ copies, which
+are not dendrites. Nor does a finite execution give strong normalisation:
+the copies of $Q = z \, [\sy a^-(y), \sy a^+(\sy f(y))]$ form solvable
+chains of every length, so $Q$ does not strongly normalise, while
+$Q_{\sy a} = \zs$, since a cycle of $m$ copies asks for
+$y = \sy f^m(y)$.
+
+% ---------------------------------------------------------------------------
+\subsection{Sets and counts}\label{composition:sets}
+% ---------------------------------------------------------------------------
+
+What do the weighted laws say about the coarser observations of an
+execution? Two are read from it: the set $\Res(Z_B)$ of the residuals of
+the accepted interactions over a programme $Z$ on $B$, up to variants, and
+the number of classes of $\Igr_B(Z)$ with each residual, its counts.
+Forgetting the groups of a skeletal presentation of $Z$ gives the programme
+$Z^\flat$, with the same indices, lists, degrees, weights and obligations,
+and trivial groups. Its interactions are those of $Z$, and only the
+isomorphisms change. So sets of residuals depend neither on the groups nor
+on the weights, while forgetting the groups of $Z$ can change the counts of
+$Z_B$ (Example~\ref{ex:witness} below).
+
+\begin{corollary}[Staging on sets]\label{cor:staging-sets}
+Let $X$ and $Y$ be programmes, $A$ and $B$ sets of symbols, and let $Y$
+satisfy (P1) and (P2) relative to $X$ and $A$. Then
+\begin{leftdisplay}
+&\Res\bigl((X_A^\flat + Y)_B\bigr)
+  = \Res\bigl((X + Y)_{A \cup B}\bigr).
+\end{leftdisplay}
+If $X$ is finite in each degree and its weights are positive real numbers,
+the configurations with a nonzero coefficient in $\mu(X_B)$ are the
+residuals of the accepted interactions over $X$ on $B$.
+\end{corollary}
+% status: partly Lean: for trivial groups and Y free of A,
+% TranscendentalSyntax.EnrichedObject.hide_union_hide_sameClauses; for
+% weighted plain programmes under completeness with the labels forgotten,
+% Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff (the last
+% sentence), Contraction.Family.residuals_staged and
+% Contraction.Family.residuals_staged_sum; all at main 5614c167; by hand: the
+% rest, proof in the paper
+
+With every weight set to $1$, every accepted interaction has a positive
+groupoid weight, so a configuration is a residual on either side exactly
+when its total weight there is positive, and the two totals agree by
+Corollary~\ref{cor:at-one} (Appendix~\ref{composition:app-sets}).
+
+On counts, a class counts $1$, while its groupoid weight is its weight
+divided by the order of its automorphism group. The two agree when the
+weights are $1$ and the classes are \emph{rigid}: when their only
+automorphism is the identity. Under completeness, \PaperI\ proves staging
+on counts in its theorem ``Counting under completeness'', for a second
+stage on a set of symbols that contains $A$ and a rest with no literal on
+$A$: the staged and the direct executions have the same number of classes
+with each plain residual when either of them has finitely many classes,
+and also when the first stage has. This applies to weighted plain
+programmes $X$ and $Y$ under completeness with no literal of $Y$ on $A$,
+since classes do not depend on the weights and degrees, and to every $B$:
+neither $X_A^\flat$ nor $Y$ then has a literal on $A$, so
+$(X_A^\flat + Y)_B = (X_A^\flat + Y)_{A \cup B}$, a second stage on a set
+that contains $A$.
+
+The smallest witness of lost counts in~\PaperI\ is its example ``Witness
+symmetry'': the programme of Example~\ref{formula:cycle}, executed under
+completeness on $\{\sy b, \sy e\}$, first on $\sy b$ and then on $\sy e$.
+Section~\ref{sec:formula} found that its weights stage, through the
+$2$-cycle of Figure~\ref{fig:cycle}(a); its counts do not.
+
+\begin{example}[Executing twice]\label{ex:witness}
+Give the clauses $K = [\sy b^+, \sy b^-, \sy e^+]$,
+$C_{\sy a} = [\sy e^-, \sy a]$ and $C_{\sy d} = [\sy e^-, \sy d]$ of
+Example~\ref{formula:cycle} the weights $w$, $w_{\sy a}$ and $w_{\sy d}$,
+and follow the residual $[\sy a, \sy d]$. Read the second stage over the
+programme that presents the series of the first stage with trivial groups,
+one clause for each class of the first stage with its groupoid weight as
+weight (Corollary~\ref{cor:presentation}):
+\begin{leftdisplay}
+&\text{directly:} && \text{one class, a cycle of two copies of } K
+  \text{ capped by } C_{\sy a} \text{ and } C_{\sy d},\\
+& && \text{which is rigid, of groupoid weight }
+  w^2 w_{\sy a} w_{\sy d};\\
+&\text{in stages:} && \text{the } 2\text{-cycle on } \sy b, \text{ of
+  groupoid weight } \tfrac12 w^2,\\
+& && \text{with residual } [\sy e^+, \sy e^+], \text{ capped in two ways:}\\
+& && \text{two rigid classes, each of groupoid weight }
+  \tfrac12 w^2 w_{\sy a} w_{\sy d}.
+\end{leftdisplay}
+Counting classes gives one against two, while the groupoid weights have
+the same sum. For $[\sy a, \sy a, \sy d]$, counting gives one against
+three: the $3$-cycle has the groupoid weight $\frac13 w^3$, and the place
+of the cap $C_{\sy d}$ on its residual $[\sy e^+, \sy e^+, \sy e^+]$ gives
+three rigid classes, each of groupoid weight
+$\frac13 w^3 w_{\sy a}^2 w_{\sy d}$, against one rigid class of groupoid
+weight $w^3 w_{\sy a}^2 w_{\sy d}$ directly.
+\end{example}
+
+Weights do not determine counts, as the example shows; nor do counts
+determine weights. With weights $1$, on $\sy b$, the clause
+$[\sy b^+, \sy b^-, \sy e^+]$ has exactly one class with residual
+$[\sy e^+, \sy e^+]$, the $2$-cycle, of groupoid weight $\frac12$, while
+the clause $[\sy e^+, \sy e^+]$ has exactly one class, itself, of groupoid
+weight $1$. Adding the clause $[\sy b^+, \sy b^-]$ makes the count of
+$[\sy a, \sy d]$ infinite, and the grading keeps the counts of each degree
+finite: with $k$ copies of the new clause, $[\sy a, \sy d]$ has
+$2(\lfloor k/2 \rfloor + 1)$ classes in stages against $k + 1$ directly,
+while the groupoid weights still have the same sum
+(Appendix~\ref{composition:app-witness}).
+
+% ---------------------------------------------------------------------------
+\subsection{The weights are forced}\label{composition:forced}
+% ---------------------------------------------------------------------------
+
+Could other weights do the same? Weights that count every class once are
+not invariant under the presentation, as the smallest case shows. Execute
+the clause $w z [\sy b^+, \sy b^-]$ on $\sy b$ under completeness, and give
+each class $\Gamma$ the weight $\varpi(\Gamma)$ in place of
+$1/|\Aut\Gamma|$. The $2$-cycle, of two instances joined in a ring,
+contributes $\varpi \, w^2 z^2$. Split the clause into two indices with
+weights $w_1$ and $w_2$, where $w_1 + w_2 = w$. The $2$-cycles on two
+instances of one index contribute $\varpi \, (w_1^2 + w_2^2) z^2$, and the
+$2$-cycle through one instance of each index, which is rigid, contributes
+$w_1 w_2 z^2$. Presentation invariance asks for
+\begin{leftdisplay}
+&\varpi \, (w_1 + w_2)^2 = \varpi \, (w_1^2 + w_2^2) + w_1 w_2,
+\end{leftdisplay}
+that is, $\varpi = \frac12$. In general, the weight of a class is forced by
+the same comparison, once the residuals are made to tell the classes apart.
+
+Two interactions $\Gamma$ of $X$ and $\Gamma'$ of $X'$, with trivial
+groups, have the same \emph{shape} when a bijection $\beta$ between the
+indices they use and a bijection $\alpha$ from the instances of $\Gamma$ to
+those of $\Gamma'$, which sends each instance of an index $j$ to an
+instance of $\beta(j)$, carry the links of $\Gamma$ onto those of
+$\Gamma'$, positions included. The shape forgets the terms of the clauses,
+and keeps which instances are copies of one clause and which positions are
+linked. The automorphisms of $\Gamma$ depend only on its shape, and so does
+its groupoid weight divided by its weight.
+
+\begin{proposition}[The weights are forced]\label{prop:forced}
+Let $\varpi$ be a function on the interactions of weighted plain programmes
+under completeness, with $\varpi(\Gamma) = 1$ when $\Aut\Gamma$ is
+trivial, and write $\mu^\varpi(X_A)$ for the series with
+$\varpi(\Gamma) \, w(\Gamma)$ in place of $w(\Gamma) / |\Aut\Gamma|$.
+Suppose that $\varpi$ depends only on the shape, and that for every such
+programme, splitting an index into two, with the same list and degree and
+weights $w'$ and $w''$, leaves $\mu^\varpi(X_A)$ unchanged when the
+original weight is $w' + w''$. Then $\varpi(\Gamma) = 1/|\Aut\Gamma|$ for
+every accepted interaction $\Gamma$.
+\end{proposition}
+% status: by hand, proof in the paper; the controls of Appendix A compute
+% one instance: with each class counted once, the identity of C8 fails
+
+The proof first builds, from an accepted interaction $\Gamma$, a programme
+in which an interaction of the same shape is the only class with its
+residual: each clause gets a fresh variable at every position and a plain
+term that names its index and lists these variables, so that the residual
+records the instances and the links. It then splits each index $j$ into as
+many indices as $\Gamma$ has instances of it, $k_j$, and compares the
+coefficients of the monomial that uses each new index once: on one side
+$\varpi(\Gamma)$ times $\prod_j k_j!$, on the other the
+$\prod_j k_j! / |\Aut\Gamma|$ classes of the ways of giving the instances
+of $\Gamma$ the new indices, each rigid
+(Appendix~\ref{composition:app-forced}).
+
+The proposition needs no staging at all. Presentation invariance alone
+forces the groupoid weights, and Theorem~\ref{thm:weighted-staging} then
+shows that the forced weights stage.
+
+% ---------------------------------------------------------------------------
+\subsection{Two routes to the laws}\label{sec:two-routes}
+% ---------------------------------------------------------------------------
+
+There are two routes to the laws of composition. The \emph{structural}
+route is the staging theorem of~\PaperI: for programmes with groups and
+$Y$ free of $A$, expanding the residual instances of an interaction over
+$X_A + Y$ into the interactions they stand for is an equivalence of
+groupoids
+\begin{leftdisplay}
+&\Expand \colon \Igr_B(X_A + Y) \to \Igr_{A \cup B}(X + Y),
+\end{leftdisplay}
+which keeps residuals up to variants, weights and degrees, with inverse
+$\Collapse$. The \emph{algebraic} route is the one of this section: the
+correspondence, then the tower property and the module law. Groupoid
+cardinality links them: an equivalence that keeps residuals, weights and
+degrees keeps the weighted cardinality of the part over each residual, so
+the structural theorem gives Theorem~\ref{thm:weighted-staging} for $Y$
+free of $A$, by the correspondence, and its extension to (P1) and (P2), in
+the proposition ``Privacy'' of~\PaperI, gives it in general. The algebraic
+route gives less, the weights and not the groupoids, but it also gives the
+filter of Corollary~\ref{cor:filter}, which replaces (P2), and exact
+conditions.
+
+\emph{Necessity transfers.} Every algebraic counterexample is a structural
+one: if the series of two executions differ, no equivalence that keeps
+residuals, weights and degrees exists between their interaction groupoids.
+In particular, for a fixed set of obligations $O$ that need not contain the
+labels, structural staging fails outside the covering regime on $A \cap B$,
+by Corollary~\ref{cor:series-laws}(3). The smallest instance is
+Example~\ref{composition:twice}: a link inside one instance formed in the
+first stage and one formed in the second expand to the same interaction.
+Corollary~\ref{cor:free-links} counts what the second stage adds: each
+interaction on $A \cup B$ gets the factor $2^k$ for its $k$ free links on
+$A \cap B$, and~\PaperI\ gives the groupoid form of this count.
+
+Conversely, the structural proof of~\PaperI\ uses the obligations only
+through two facts about the occurrences on $A$ that survive the first
+stage: none is required, and no two are complementary, which~\PaperI\
+proves for all of $A$ in its corollary ``Survivors never link''. For one
+fixed set of obligations, the first holds on all of $A$ by itself, since
+the first stage links every occurrence required on $A$. The second is
+needed only on $A \cap B$, since a second stage on $B$ links nothing on
+$A \setminus B$; and on $A \cap B$ it holds in the covering regime, since
+two complementary survivors there would form an edge of
+$\Graph_{A \cap B}[L]$ with no end in $R$. \PaperI\ also proves the
+converse, in its theorem ``Exactness'': for a fixed set of obligations,
+expansion is an
+equivalence exactly when every two complementary labels on $A \cap B$
+include a required one, which is the covering regime on $A \cap B$. So for
+a fixed $O$ the structural and algebraic conditions for staging coincide,
+and the module law, with the added part free of the selection, needs no
+condition on either side.
+
+% ---------------------------------------------------------------------------
+\subsection{What the weights change}\label{composition:weights-change}
+% ---------------------------------------------------------------------------
+
+Executing a part of a programme first can lose information, and~\PaperI\
+names three losses: the symmetries of each interaction, the requirement
+that each literal carries, and the partners that a literal has in the
+rest. The weights repair the first, the labels and obligations the second,
+and privacy keeps the third out.
+
+\paragraph{Symmetries: the weights.}
+Executing in stages loses the automorphisms of the executed classes: the
+residual programme $X_A^\flat$ records the residual of a class, not how the
+class can be turned round. For the weighted counts, the repair is a single
+number per class, its groupoid weight, carried as the coefficient of its
+residual (Theorem~\ref{thm:weighted-staging}, Example~\ref{ex:witness}).
+The counts themselves give every class the weight $1$, and by
+Proposition~\ref{prop:forced} no weights on the interactions of weighted
+plain programmes under completeness other than the groupoid weights are
+invariant under the presentation; on the cycles of the witness, staging
+alone forces them, by the proposition ``The weights are forced''
+of~\PaperI. The weights do not repair the counts: in
+Example~\ref{ex:witness} the groupoid weights have the same sum while the
+counts differ. \PaperI\ shows what does: the character $\chi_X$, which
+records part of the groups of the classes. It determines the counts, and
+the character of an execution is determined by the character and the
+obligations of the programme, by the theorem ``Counts compose'' of~\PaperI\
+and its corollaries ``Characters of executions'' and ``Factoring''.
+
+\paragraph{Requirement: the labels and the obligations.}
+Under structural maximality, whether an occurrence must be linked depends
+on the partners available, which an execution can change. With the labels
+kept, and the obligations fixed, the requirement is read on labels and is a
+projection of $\Lam$ (Definition~\ref{def:closure}). Two examples show what
+the labels and the obligations each keep. \emph{Instantiation}: take
+$A = \{\sy c\}$, $X = [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ and
+$Y = [\sy e^-(\sy b)] + [\sy d]$, plain programmes. Then $X_A$ has the
+clause $[\lab{\sy e^+(\sy a)}{\sy e^+(x)}]$, which stays required through
+its label, since $\sy e^+(x)$ has the partner $\sy e^-(\sy b)$; so
+executing $X_A + Y$ on $\Sym$ gives $[\sy d]$, as $X + Y$ does. Read as a
+plain programme, $[\sy e^+(\sy a)]$ has no partner, and executing it with
+$Y$ adds the classes $[\sy e^+(\sy a)]$ and $[\sy e^-(\sy b)]$.
+\emph{Drop-out}: the support keeps an obligation that no clause records any
+more, as in the support example after Example~\ref{ex:privacy}. A third
+mechanism, \emph{consumption}, needs a context with an occurrence on the
+executed symbols, which (P1) excludes.
+
+\paragraph{Partners in the rest: privacy.}
+Executing a part first can lose the partners that an occurrence would have
+had in the rest, and no data kept on the residual programme repairs this.
+With weights, under completeness:
+\begin{leftdisplay}
+&\text{competition:} && S = w_1 z [\sy c^+] + w_2 z [\sy c^-], \quad
+  T = w_3 z [\sy c^-] + w_4 z [\sy c^+],\\
+& && (S_{\sy c} + T)_{\sy c} = (w_1 w_2 + w_3 w_4) z^2 \, \emptyconf,\\
+& && (S + T)_{\sy c} = (w_1 + w_4)(w_2 + w_3) z^2 \, \emptyconf;\\
+&\text{stranding:} && S = w_1 z [\sy c^+], \quad T = w_2 z [\sy c^-],\\
+& && (S_{\sy c} + T)_{\sy c} = \zs, \quad
+  (S + T)_{\sy c} = w_1 w_2 z^2 \, \emptyconf.
+\end{leftdisplay}
+The algebra locates the failure: the module law moves only a factor with no
+occurrence on the selection out of the expectation, and $\E_A[F G]$ need
+not equal $\E_A[F] \, G$ when $G$ has occurrences on $A$: the first links
+them, among themselves and with those of $F$, and the second leaves them as
+they are. Both examples break (P1), and the weights do not weaken it.
+
+\paragraph{Sets, counts and weights.}
+Staging on sets (Corollary~\ref{cor:staging-sets}) needs privacy, and
+staging on counts, which~\PaperI\ proves under completeness, needs rigidity
+as well. Weighted staging has the hypotheses of staging on sets, because
+the weights make counting an algebra homomorphism: the augmentation of an
+execution is the logarithm of the augmentation of an expectation, and
+expectations stage. This is a reading of
+Theorem~\ref{thm:weighted-staging}, not a further result.
+
+So the laws of composition are identities between operators, and each holds
+exactly in a regime of the contraction graph; outside them, staging adds
+multiplicities. What the laws do not say is what one coefficient costs to
+compute, or what it keeps of the interactions it counts.
+Section~\ref{sec:coefficients} takes up these two questions.
