@@ -1,2 +1,197 @@
 % Part B writes this file.
-% A subsection of Appendix C (proofs), for this part's sections, if needed.
+% ---------------------------------------------------------------------------
+\subsection{Proofs for the staging theorem}\label{staging:app}
+% ---------------------------------------------------------------------------
+
+This subsection gives the verifications that Section~\ref{sec:staging}
+only sketches. Substitutions are written after their terms, and composed in
+the order of application: $t[\theta\sigma] = (t[\theta])[\sigma]$.
+
+\subsubsection{Solving in stages}\label{staging:app:stages}
+
+\begin{proof}[Proof of Lemma~\ref{lem:stages}]
+(1) The links of one $\delta_v$ are disjoint, and those of distinct $v$ lie
+at distinct instances. An outer link joins unlinked occurrences of the
+$\delta_v$, so it meets no inner link, and two outer links come from
+disjoint links of $\Gamma$ through the bijections $s_v$. So the links of
+$\Gamma[\delta]$ are disjoint. An occurrence $((v, u), q)$ is on no inner
+link exactly when $(u, q)$ is a position of $\res(\delta_v)$, and it is then
+on an outer link exactly when $s_v(u, q)$ is linked in $\Gamma$. So the
+unlinked occurrences of $\Gamma[\delta]$ are the $((v, u), q)$ with
+$(u, q)$ a position of $\res(\delta_v)$ and $s_v(u, q)$ unlinked in
+$\Gamma$, and the map is a bijection onto the unlinked occurrences of
+$\Gamma$. The label at $((v, u), q)$ is the label of $\delta_v$ at
+$(u, q)$, which is the label of $\res(\delta_v)$ at the position $(u, q)$;
+the label of $\Gamma$ at $(v, s_v(u, q))$ is the label of $p(z_v)$ at
+$s_v(u, q)$, a renaming of it, since $s_v$ is a morphism of $\Rc$.
+
+(2) A path of links of $\Gamma$ lifts to $\Gamma[\delta]$, through paths of
+inner links inside each connected $\delta_v$; conversely, a path of links
+of $\Gamma[\delta]$ maps to one of $\Gamma$, since inner links stay at one
+$v$ and outer links come from links of $\Gamma$. The inner links are those
+of the $\delta_v$. By the argument of (1), the ends of an outer link carry
+renamings of the labels at the ends of the link of $\Gamma$ it comes from,
+and complementarity and symbols are unchanged by renaming.
+
+(3) The occurrence $(u, q)$ of $\delta_v$ has the value $e^v_{(u, q)}$, with
+the variables of $\delta_v$ renamed apart by instance. In $\Gamma[\delta]$
+the occurrence $((v, u), q)$ has the value $e^v_{(u, q)}[\kappa_v]$, where
+the renaming $\kappa_v$ sends the variables of $\delta_v$ to those of the
+instances $(v, \cdot)$; the $\kappa_v$ are injective, with disjoint images.
+Let $\theta_v$ be the principal unifier of $\delta_v$, so that the value of
+$\res(\delta_v)$ at $(u, q)$ is $e^v_{(u, q)}[\theta_v]$. Since $s_v$ is a
+morphism of $\Rc$, one renaming carries these values to the values of
+$p(z_v)$ at the positions $s_v(u, q)$, and after the renaming apart of the
+instances of $\Gamma$ we obtain a renaming $\lambda_v$ with
+\begin{leftdisplay}
+e^v_{(u, q)}[\theta_v \lambda_v] &= e^\Gamma_{(v, s_v(u, q))}
+  \quad \text{for every position } (u, q) \text{ of } \res(\delta_v),
+  \qquad \textup{($*$)}
+\end{leftdisplay}
+where $e^\Gamma_o$ is the value of $\Gamma$ at $o$. We extend $\lambda_v$
+injectively to every variable of the terms $y[\theta_v]$, for $y$ a
+variable of $\delta_v$, sending the extra variables to fresh ones, so that
+the $\lambda_v$ have disjoint images. The equations of $\Gamma[\delta]$ are
+the sets $E(\delta_v)[\kappa_v]$ and one equation for each outer link,
+between the arguments of the values at its ends; by $(*)$, the
+corresponding link of $\Gamma$ gives the equation between the arguments of
+the corresponding values of $\Gamma$.
+
+Let $\tau$ unify $E(\Gamma[\delta])$. For each $v$, $\kappa_v \tau$
+unifies $E(\delta_v)$, so $\kappa_v \tau = \theta_v \sigma_v$ for some
+$\sigma_v$, as $\theta_v$ is principal. Let $\tau'$ send each variable
+$y[\lambda_v]$ to $y[\sigma_v]$, and every other variable to itself. Then
+$e[\theta_v \lambda_v \tau'] = e[\kappa_v \tau]$ for every expression $e$
+of $\delta_v$, so by $(*)$ $\tau'$ sends the two sides of each equation of
+$E(\Gamma)$ to the images under $\tau$ of the two sides of an equation of
+$\Gamma[\delta]$, which are equal. So $\tau'$ unifies $E(\Gamma)$.
+Conversely, let $\tau'$ unify $E(\Gamma)$, and let $\tau$ send each
+variable $y[\kappa_v]$ to $y[\theta_v \lambda_v \tau']$, and every other
+variable to itself. Then $e[\kappa_v \tau] = e[\theta_v \lambda_v \tau']$
+for every expression $e$ of $\delta_v$. So $\tau$ unifies
+$E(\delta_v)[\kappa_v]$, since $\theta_v$ unifies $E(\delta_v)$, and the
+equations of the outer links, by $(*)$. So $\Gamma[\delta]$ is solvable
+exactly when $\Gamma$ is.
+
+Now let both be solvable, with the principal unifiers $\theta$ of
+$\Gamma[\delta]$ and $\theta'$ of $\Gamma$. Write $o'$ for the image of an
+occurrence $o = ((v, u), q)$ of $\Gamma[\delta]$, with $(u, q)$ a position of
+$\res(\delta_v)$, under the map of (1), extended to all such occurrences.
+The first construction, applied to $\tau := \theta$, gives a unifier
+$\alpha$ of $E(\Gamma)$ with $e^\Gamma_{o'}[\alpha] =
+e^{\Gamma[\delta]}_o[\theta]$, and $\alpha = \theta' \sigma$ for some
+$\sigma$. The second, applied to $\tau' := \theta'$, gives a unifier
+$\beta$ of $E(\Gamma[\delta])$ with $e^{\Gamma[\delta]}_o[\beta] =
+e^\Gamma_{o'}[\theta']$, and $\beta = \theta \sigma'$ for some $\sigma'$.
+So, for corresponding unlinked occurrences, the values
+$a_o := e^{\Gamma[\delta]}_o[\theta]$ of $\res(\Gamma[\delta])$ and
+$b_{o'} := e^\Gamma_{o'}[\theta']$ of $\res(\Gamma)$ satisfy
+\begin{leftdisplay}
+a_o &= b_{o'}[\sigma], \qquad b_{o'} = a_o[\sigma'].
+\end{leftdisplay}
+Then $\sigma\sigma'$ fixes every variable of the $b_{o'}$, and, as in the
+proof of Lemma~\ref{lem:principal-unique}, $\sigma$ is a renaming of these
+variables that carries each $b_{o'}$ to $a_o$. With (1) for the labels, the
+bijection of (1) is a morphism of $\Rc$.
+
+(4) By (1), the unlinked occurrences correspond, with labels that are
+renamings of each other, and $\Req_C(O)$ is closed under renaming.
+\end{proof}
+
+\subsubsection{Expansion}\label{staging:app:expand}
+
+\begin{proof}[End of the proof of Proposition~\ref{prop:expand}]
+Let $(\phi, h) \colon \Gamma \to \Gamma'$ be an isomorphism. Since $h_v$
+is an isomorphism of interactions, $\Expand(\phi, h)$ carries the links of
+$\delta_v$ onto those of $\delta'_{\phi(v)}$. The occurrence map of
+$(\phi, h)$ sends $(v, (u, q))$ to $(\phi(v), (\phi_v(u), p(g^v_u)(q)))$,
+since $p(h_v) = \res(h_v)$ is the restriction of the occurrence map of
+$h_v$; and $\Expand(\phi, h)$ sends $((v, u), q)$ to
+$((\phi(v), \phi_v(u)), p(g^v_u)(q))$. So it carries the outer links of
+$\Expand(\Gamma)$, which sit where those of $\Gamma$ do, onto those of
+$\Expand(\Gamma')$; at the instances of $W$ the same holds with $h_v$. So
+$\Expand(\phi, h)$ is an isomorphism, and expansion preserves identities
+and composites, component by component.
+
+The bijection of unlinked occurrences of Lemma~\ref{lem:stages}(1) sends
+$((v, u), q)$ to $(v, (u, q))$, and the occurrence maps of
+$\Expand(\phi, h)$ and of $(\phi, h)$ correspond under it, so these
+morphisms of $\Rc$ form a natural isomorphism
+$\res \circ \Expand \Rightarrow \res$. Finally, the weight of
+$\Expand(\Gamma)$ is the product of the weights $w(x_u)$, over the residual
+instances $v$ and the instances $u$ of $\delta_v$, and of the weights of
+the instances of $W$. Grouping the factors by $v$ gives $w(\Gamma)$, since
+the weight of $\delta_v$ in $X_A$ is $\prod_u w(x_u)$; products in
+$[0, \infty]$ with $0 \cdot \infty = 0$ are associative and commutative.
+Degrees are sums, and agree likewise.
+\end{proof}
+
+\subsubsection{Collapse}\label{staging:app:collapse}
+
+\begin{proof}[End of the proof of Proposition~\ref{prop:collapse}]
+(2) An isomorphism $(\phi, g) \colon \Delta \to \Delta'$ keeps the labels
+up to renaming, hence the symbols of links, so it carries the links on $A$
+onto the links on $A$, and $A$-components onto $A$-components. Its
+restriction to a component $D$ of instances of $X$ is an isomorphism
+$\Delta|_D \to \Delta'|_{\phi(D)}$, a morphism of $X_A$, whose image under
+$\res$ is the restriction of the occurrence map of $(\phi, g)$; so
+$\Collapse(\phi, g)$ carries the links not on $A$ onto those of
+$\Collapse(\Delta')$. Restriction preserves identities and composites.
+
+(3) The first statement is the description of $\Delta$ as a gluing in (2).
+For the second, by Lemma~\ref{lem:decomposition} the $A$-components of
+$\Expand(\Gamma)$ are the sets of instances $(v, \cdot)$ and the instances
+of $W$, and the restriction of $\Expand(\Gamma)$ to the component of $v$ is
+$\delta_v$ with its instances renamed; the links not on $A$ are those of
+$\Gamma$, at the same positions. A renaming of instances that keeps the
+objects and the links, with identity morphisms, is an isomorphism of
+interactions. Both families of renamings commute with $\Expand(\phi, h)$
+and $\Collapse(\phi, g)$, since these act on the instances through $\phi$
+and the $\phi_v$, or through $\phi$ and its restrictions.
+\end{proof}
+
+\subsubsection{Executing on no symbol}\label{staging:app:unit}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:staging}]
+Let $\lambda(x)$ be the interaction with one instance, named $1$, carrying
+the object $x$ of $X$, and no link, and let $\lambda(g) :=
+(\mathrm{id}, g)$ for a morphism $g$ of $X$. This is a functor
+$\lambda \colon X \to \Int_\emptyset(X)$. It is fully faithful: an
+isomorphism $\lambda(x) \to \lambda(x')$ is a bijection of $\{1\}$, the
+identity, with a morphism $x \to x'$ of $X$, and there are no links to
+carry. It is essentially surjective: an interaction with one instance $v$,
+carrying $x$, and no link is isomorphic to $\lambda(x)$ by
+$(v \mapsto 1, \mathrm{id}_x)$, and by the proof in the body every object
+of $\Int_\emptyset(X)$ is of this kind. So $\lambda$ is an equivalence of
+groupoids; it is not an isomorphism, as its image has only the instance
+name $1$. The residual of $\lambda(x)$ is a variant of $p(x)$ by the
+identity on positions (Definition~\ref{def:gluing}), naturally in $x$, so
+$\lambda$ lies over $\Rc$; and the weight, degree and obligations are those
+of $X$.
+\end{proof}
+
+\subsubsection{The same clauses}\label{staging:app:same-clauses}
+
+\begin{proof}[Proof of Proposition~\ref{prop:same-clauses}]
+Let $W$ be free of $H$. (1) Sums respect $\simeq$, so
+$X + W \simeq Y + W$, and $(X + W)_{\Sym} \simeq (Y + W)_{\Sym}$ by
+Lemma~\ref{lem:A2}. An equivalence over $\Rc$ induces a bijection of
+classes that carries each labelled list to a variant and keeps the weights
+and the automorphism groups, up to isomorphism; so equivalent programmes
+have the same residuals, counts and weights, and so do $(X + W)_{\Sym}$ and
+$(Y + W)_{\Sym}$.
+
+(2) By Lemma~\ref{lem:pruning}, removing expressions inert for $H$ from
+the supports changes no interaction groupoid $\Int_{\Sym}(X + W)$, so we may
+assume $\ob(X) = \ob(Y)$. If $X \apc Y$, the bijection of indices, with a
+morphism of $\Rc$ from each labelled list of $X$ to that of $Y$, is an
+equivalence of groupoids over $\Rc$ that need not keep weights, and the
+construction of Lemma~\ref{lem:A2} still gives an equivalence of the
+interaction groupoids of $X + W$ and $Y + W$ over $\Rc$; so the counts and
+the residuals agree. If $X \aps Y$, replace each instance of an interaction
+over $X + W$ at a clause of $X$ by an instance of a clause of $Y$ with a
+variant labelled list, moving its links along a morphism of $\Rc$. By
+Lemma~\ref{lem:transport}, the result is accepted exactly when the
+interaction is, with a variant residual; so every residual of
+$(X + W)_{\Sym}$ is one of $(Y + W)_{\Sym}$, and conversely.
+\end{proof}
