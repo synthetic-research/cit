@@ -293,9 +293,9 @@ $[\lab{e_1}{e_1}, \dots, \lab{e_n}{e_n}]$.
 \end{definition}
 
 Labelled expressions, labelled lists and labelled configurations are those
-of \PaperI, Section ``Execution that remembers''. A label is never renamed
-together with anything else, so labels share no variable with each other or
-with the values. By (W1) a value and its label are both plain terms, or both
+of \PaperI, Section ``Execution that remembers''. Each label is taken up
+to renaming on its own, so no variable is shared between two labels, or
+between a label and the values. By (W1) a value and its label are both plain terms, or both
 literals with the same sign and symbol. An \emph{occurrence} of $K$ is a
 position of one of its lists; it is \emph{on} $B$ when its label is a
 literal on $B$, equivalently its value. Joining is read on values, so the
@@ -423,8 +423,9 @@ $x_1 \eqd x_2$, $x_2 \eqd x_3$ and $x_3 \eqd \sy f(x_1)$. Any two of them
 are solvable together: $x_1, x_2 \mapsto x_3$ solves the first two,
 $x_2 \mapsto x_1$ and $x_3 \mapsto \sy f(x_1)$ the first and the third, and
 $x_2, x_3 \mapsto \sy f(x_1)$ the last two. All three are not, since they
-force $x_1 \eqd \sy f(x_1)$, which has no unifier (the occurs check). So whether a matching is solvable is decided neither by its
-pairs nor by its pairs of pairs.
+force $x_1 \eqd \sy f(x_1)$, which has no unifier (the occurs check). So
+whether a matching is solvable is decided neither by its pairs nor by its
+pairs of pairs.
 
 Contracting inside one factor of a product leaves the other factors alone,
 and matchings inside two factors are solved separately.
@@ -438,7 +439,8 @@ $M_1$ and $M_2$ are, and then
 \begin{leftdisplay}
 \ctr{(K_1 K_2)}{(M_1 \cup M_2)} = (\ctr{K_1}{M_1}) \, (\ctr{K_2}{M_2}).
 \end{leftdisplay}
-In particular $\ctr{(K_1 K_2)}{M_1} = (\ctr{K_1}{M_1}) \, K_2$.
+In particular $\ctr{(K_1 K_2)}{M_1} = (\ctr{K_1}{M_1}) \, K_2$ when $M_1$
+is solvable.
 \end{lemma}
 % status: partly Lean: Contraction.isMatching_sumPairs,
 % Contraction.solvable_sumPairs and Contraction.residual_sumPairs, for
