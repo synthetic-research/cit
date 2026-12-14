@@ -36,6 +36,7 @@ import Contraction.Matrix.BoundaryResponse
 import Contraction.Matrix.FormalHarmonic
 import Contraction.Matrix.FormalLogDet
 import Contraction.Matrix.PolynomialResponse
+import Contraction.Matrix.FiniteBoundary
 import Contraction.Matrix.BoundaryHarmonic
 import Contraction.Matrix.BoundaryContext
 import Contraction.Matrix.EdgeProbe
