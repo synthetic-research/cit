@@ -13,14 +13,14 @@ namespace Contraction
 namespace MatrixSeries
 
 universe u v
-variable {n : Type u} {R : Type v} [Semiring R]
+variable {n : Type u} {R : Type v} [Semiring R] [Fintype n] [DecidableEq n]
 
 /-- Read a matrix-valued series entrywise. -/
-def entries (f : PowerSeries (Matrix n n R)) : Matrix n n (PowerSeries R) :=
+noncomputable def entries (f : PowerSeries (Matrix n n R)) : Matrix n n (PowerSeries R) :=
   fun i j => PowerSeries.mk (fun m => f.coeff m i j)
 
 /-- Collect the coefficient matrices of a matrix of series. -/
-def pack (A : Matrix n n (PowerSeries R)) : PowerSeries (Matrix n n R) :=
+noncomputable def pack (A : Matrix n n (PowerSeries R)) : PowerSeries (Matrix n n R) :=
   PowerSeries.mk (fun m i j => (A i j).coeff m)
 
 @[simp] theorem coeff_entries (f : PowerSeries (Matrix n n R))
@@ -47,11 +47,10 @@ def pack (A : Matrix n n (PowerSeries R)) : PowerSeries (Matrix n n R) :=
   intro m
   rw [coeff_entries, coeff_pack]
 
-variable [Fintype n] [DecidableEq n]
 
 /-- The canonical coefficient transpose preserves convolution and
 matrix multiplication, not merely the additive structure. -/
-def coefficientEquiv : PowerSeries (Matrix n n R) ≃+* Matrix n n (PowerSeries R) where
+noncomputable def coefficientEquiv : PowerSeries (Matrix n n R) ≃+* Matrix n n (PowerSeries R) where
   toFun := entries
   invFun := pack
   left_inv := pack_entries
@@ -64,12 +63,12 @@ def coefficientEquiv : PowerSeries (Matrix n n R) ≃+* Matrix n n (PowerSeries 
     change (entries (f + g) i j).coeff m =
       (entries f i j + entries g i j).coeff m
     rw [coeff_entries, map_add, map_add, coeff_entries, coeff_entries]
-    rfl
   map_mul' f g := by
     apply Matrix.ext
     intro i j
     apply PowerSeries.ext
     intro m
+    change (entries (f * g) i j).coeff m = ((entries f * entries g) i j).coeff m
     rw [coeff_entries, Matrix.mul_apply, map_sum, PowerSeries.coeff_mul,
       Matrix.sum_apply]
     simp only [Matrix.mul_apply, PowerSeries.coeff_mul, coeff_entries]
