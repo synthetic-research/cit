@@ -218,5 +218,109 @@ theorem port_accepted_iff :
 
 end Acceptance
 
+
+section WeightedTransport
+
+variable {ι : Type u} (p : Equiv.Perm Symbol) (P : ι → Clause Symbol)
+  (A : Symbol → Prop)
+
+/-- The same numbered interactions and the same isomorphism
+relation define the relabelled execution classes. -/
+def portExecutionEquiv :
+    Execution P A .closed ≃
+      Execution (portClause p ∘ P) (fun s => A (p.symm s)) .closed :=
+  Quotient.congr (Equiv.subtypeEquivRight fun δ => (port_accepted_iff p P A δ).symm)
+    fun _ _ => Iff.rfl
+
+theorem portExecutionEquiv_mk (δ : TranscendentalSyntax.Interaction ι)
+    (h : δ.Accepted P A .closed) :
+    portExecutionEquiv p P A (Execution.mk P A .closed δ h) =
+      Execution.mk (portClause p ∘ P) (fun s => A (p.symm s)) .closed δ
+        ((port_accepted_iff p P A δ).2 h) := rfl
+
+theorem portExecutionEquiv_weight (w : ι → ℝ≥0∞) (c : Execution P A .closed) :
+    groupoidWeight w (Execution.rep (portClause p ∘ P) (fun s => A (p.symm s)) .closed
+      (portExecutionEquiv p P A c)) =
+      groupoidWeight w (Execution.rep P A .closed c) := by
+  induction c using Quotient.inductionOn with
+  | h δ =>
+    change groupoidWeight w (Execution.rep (portClause p ∘ P) (fun s => A (p.symm s)) .closed
+      (portExecutionEquiv p P A (Execution.mk P A .closed δ.1 δ.2))) =
+      groupoidWeight w (Execution.rep P A .closed (Execution.mk P A .closed δ.1 δ.2))
+    rw [portExecutionEquiv_mk, native_groupoidWeight_rep_mk, native_groupoidWeight_rep_mk]
+
+theorem portExecutionEquiv_residual [DecidableEq Symbol] (c : Execution P A .closed) :
+    Configuration.mk (Execution.resolvent (portClause p ∘ P) (fun s => A (p.symm s)) .closed
+      (portExecutionEquiv p P A c)) =
+      portConfigurationEquiv p (Configuration.mk (Execution.resolvent P A .closed c)) := by
+  induction c using Quotient.inductionOn with
+  | h δ =>
+    change Configuration.mk (Execution.resolvent (portClause p ∘ P) (fun s => A (p.symm s)) .closed
+      (portExecutionEquiv p P A (Execution.mk P A .closed δ.1 δ.2))) =
+      portConfigurationEquiv p (Configuration.mk (Execution.resolvent P A .closed
+        (Execution.mk P A .closed δ.1 δ.2)))
+    rw [portExecutionEquiv_mk, residualConfiguration_mk, residualConfiguration_mk,
+      port_interaction_resolvent]
+    rfl
+
+/-- Restrict the class bijection to corresponding residual fibres. -/
+def portResidualEquiv [DecidableEq Symbol] (C : Configuration Symbol) :
+    {c : Execution P A .closed // Configuration.mk (Execution.resolvent P A .closed c) = C} ≃
+    {c : Execution (portClause p ∘ P) (fun s => A (p.symm s)) .closed //
+      Configuration.mk (Execution.resolvent (portClause p ∘ P) (fun s => A (p.symm s)) .closed c) =
+        portConfigurationEquiv p C} :=
+  (portExecutionEquiv p P A).subtypeEquiv (fun c => by
+    rw [portExecutionEquiv_residual]
+    exact ⟨congrArg (portConfigurationEquiv p), (portConfigurationEquiv p).injective⟩)
+
+/-- Indexed weighted execution commutes with literal-head permutations. -/
+theorem executeIndexed_port [DecidableEq Symbol] (w : ι → ℝ≥0∞) :
+    executeIndexed (portClause p ∘ P) w (fun s => A (p.symm s)) =
+      portSeries p (executeIndexed P w A) := by
+  funext D
+  obtain ⟨C, rfl⟩ := (portConfigurationEquiv p).surjective D
+  rw [portSeries_apply]
+  unfold executeIndexed
+  let e := portResidualEquiv p P A C
+  calc
+    _ = ∑' c : {c : Execution P A .closed //
+          Configuration.mk (Execution.resolvent P A .closed c) = C},
+        groupoidWeight w (Execution.rep (portClause p ∘ P) (fun s => A (p.symm s)) .closed
+          (e c).1) :=
+      (e.tsum_eq (fun c : {c : Execution (portClause p ∘ P) (fun s => A (p.symm s)) .closed //
+        Configuration.mk (Execution.resolvent (portClause p ∘ P)
+          (fun s => A (p.symm s)) .closed c) = portConfigurationEquiv p C} =>
+          groupoidWeight w (Execution.rep (portClause p ∘ P)
+            (fun s => A (p.symm s)) .closed c.1))).symm
+    _ = _ := tsum_congr fun c => portExecutionEquiv_weight p P A w c.1
+
+end WeightedTransport
+
+/-- Port transport commutes with aggregation of an indexed presentation. -/
+theorem present_port {ι : Type u} (p : Equiv.Perm Symbol)
+    (P : ι → Clause Symbol) (w : ι → ℝ≥0∞) :
+    present (portClause p ∘ P) w = portSeries p (present P w) := by
+  funext D
+  obtain ⟨C, rfl⟩ := (portConfigurationEquiv p).surjective D
+  rw [portSeries_apply]
+  unfold present
+  let e : {i : ι // Configuration.mk (P i) = C} ≃
+      {i : ι // Configuration.mk ((portClause p ∘ P) i) = portConfigurationEquiv p C} :=
+    Equiv.subtypeEquivRight fun i =>
+      ⟨congrArg (portConfigurationEquiv p), (portConfigurationEquiv p).injective⟩
+  exact (e.tsum_eq (fun i : {i : ι //
+    Configuration.mk ((portClause p ∘ P) i) = portConfigurationEquiv p C} => w i.1)).symm
+
+/-- **Weighted execution equivariance at one.** In particular
+literal-head transport does not change any interaction weight,
+even with infinite coefficients. -/
+theorem execute_port [DecidableEq Symbol] (p : Equiv.Perm Symbol)
+    (S : SeriesAtOne Symbol) (A : Symbol → Prop) :
+    execute (portSeries p S) (fun s => A (p.symm s)) = portSeries p (execute S A) := by
+  have h := executeIndexed_port p representative A S
+  rw [executeIndexed_present, present_port, present_representative] at h
+  exact h
+
+
 end SeriesAtOne
 end Contraction
