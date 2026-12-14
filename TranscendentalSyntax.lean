@@ -17,6 +17,7 @@ import TranscendentalSyntax.Interactions.VariableArguments
 import TranscendentalSyntax.Execution.Completion
 import TranscendentalSyntax.Execution.CyclicWord
 import TranscendentalSyntax.Execution.CyclicWordTruncation
+import TranscendentalSyntax.Execution.CyclicWordStates
 import TranscendentalSyntax.Execution.Execution
 import TranscendentalSyntax.Execution.Invariance
 import TranscendentalSyntax.Interactions.Renaming
