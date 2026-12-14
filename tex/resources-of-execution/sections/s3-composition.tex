@@ -31,12 +31,7 @@ $(y_1, y_2)$, so the principal product of $E_1$ and $E_2$ is
 \end{leftdisplay}
 of rank $4$. Each flow passes on two of its variables and gives up the
 place of the third to a subtree of the other
-(Figure~\ref{comp:fig-overlay}). This section shows that one product can
-do no worse: the rank of a principal product of ranks $k$ and $l$ is at
-most $k + l - 2$ when both are at least $2$. Along a path the excess over
-$2$ adds up, so ranks $1$ and $2$ never grow. At rank $3$ a path that
-reuses its flows reaches rank $2^D$ with $4D + 3$ flows. At rank $2$ the
-residuals also keep a polynomial size.
+(Figure~\ref{comp:fig-overlay}).
 
 \begin{figure}[ht]
 \centering
@@ -419,9 +414,10 @@ The composite $g_D \circ f_D$ is a morphism from $\{\sy a\}$ to $\{\sy
 b\}$ whose series has the literals $\sy a^-$ and $\sy b^+$, as a point of
 the interface of Section~\ref{sec:focus} does. Its operands have the ranks
 $3$ and $1$, and its one flow has the rank $2^D$.
-Section~\ref{sec:focus} shows that what the foci see of it needs that rank
-(Proposition~\ref{focus:amplification} and
-Theorem~\ref{thm:scanner-closures}).
+Section~\ref{sec:focus} shows that its ground relation already needs that
+rank (Proposition~\ref{focus:amplification}), and that the weighted foci
+can need it where the ground relation does not
+(Theorem~\ref{thm:scanner-closures}).
 
 % ---------------------------------------------------------------------------
 \subsection{Pruning and polynomial residuals}\label{comp:pruning}
