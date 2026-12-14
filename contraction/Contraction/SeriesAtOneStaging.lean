@@ -183,5 +183,147 @@ theorem weightedValueExecution_union_hide (hAB : ∀ s, A s → B s)
 
 end ValueStaging
 
+
+section CanonicalStaging
+
+variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u}
+
+/-- Presenting two families side by side adds their series. -/
+theorem present_sum (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
+    (w : ι → ℝ≥0∞) (z : κ → ℝ≥0∞) :
+    present (Sum.elim P Q) (Sum.elim w z) = present P w + present Q z := by
+  funext C
+  let e : {i : ι // Configuration.mk (P i) = C} ⊕
+      {j : κ // Configuration.mk (Q j) = C} ≃
+      {s : ι ⊕ κ // Configuration.mk (Sum.elim P Q s) = C} :=
+    { toFun := fun s => match s with
+        | .inl i => ⟨.inl i.1, i.2⟩
+        | .inr j => ⟨.inr j.1, j.2⟩
+      invFun := fun s => match s with
+        | ⟨.inl i, h⟩ => .inl ⟨i, h⟩
+        | ⟨.inr j, h⟩ => .inr ⟨j, h⟩
+      left_inv := fun s => by cases s <;> rfl
+      right_inv := fun s => by rcases s with ⟨s, h⟩; cases s <;> rfl }
+  unfold present
+  change (∑' s : {s : ι ⊕ κ // Configuration.mk (Sum.elim P Q s) = C},
+    Sum.elim w z s.1) =
+    (∑' i : {i : ι // Configuration.mk (P i) = C}, w i.1) +
+    (∑' j : {j : κ // Configuration.mk (Q j) = C}, z j.1)
+  rw [← e.tsum_eq (fun s : {s : ι ⊕ κ // Configuration.mk (Sum.elim P Q s) = C} =>
+    Sum.elim w z s.1), ENNReal.tsum_sum]
+
+/-- Zero-weight clauses can be replaced freely in a presentation. -/
+theorem present_congr_of_ne_zero (P Q : ι → Clause Symbol)
+    (w : ι → ℝ≥0∞)
+    (h : ∀ i, w i ≠ 0 → Configuration.mk (P i) = Configuration.mk (Q i)) :
+    present P w = present Q w := by
+  classical
+  funext C
+  unfold present
+  rw [tsum_subtype, tsum_subtype]
+  refine tsum_congr fun i => ?_
+  by_cases hi : w i = 0
+  · simp [hi]
+  · by_cases hp : Configuration.mk (P i) = C
+    · have hq : Configuration.mk (Q i) = C := (h i hi).symm.trans hp
+      rw [Set.indicator_of_mem (s := {i | Configuration.mk (P i) = C}) hp,
+        Set.indicator_of_mem (s := {i | Configuration.mk (Q i) = C}) hq]
+    · have hq : Configuration.mk (Q i) ≠ C := fun hq => hp ((h i hi).trans hq)
+      rw [Set.indicator_of_notMem (s := {i | Configuration.mk (P i) = C}) hp,
+        Set.indicator_of_notMem (s := {i | Configuration.mk (Q i) = C}) hq]
+
+/-- The full-support embedding makes closure independent of whether a
+complementary source is present. The context uses the ordinary embed. -/
+def fullEmbed (P : ι → Clause Symbol) : EnrichedObject ι Symbol :=
+  { EnrichedObject.embed P with support := fun _ => True }
+
+theorem fullEmbed_values (P : ι → Clause Symbol) : (fullEmbed P).values = P :=
+  EnrichedObject.embed_values P
+
+/-- The aggregate series presented by a weighted enriched hiding is
+the native execution series when the original object has full support. -/
+theorem present_hide (X : EnrichedObject ι Symbol) (A : Symbol → Prop)
+    (hfull : ∀ a : Literal Symbol, X.support a) (w : ι → ℝ≥0∞) :
+    present (X.hide A).values (hiddenWeight X w A) = executeIndexed X.values w A := by
+  funext C
+  obtain ⟨R, rfl⟩ := Configuration.mk_surjective C
+  rw [← weightedValueExecution_fullSupport X A hfull w R]
+  unfold present weightedValueExecution hiddenWeight
+  have h (c : EnrichedExecution X A) :
+      Configuration.mk ((X.hide A).values c) = Configuration.mk R ↔
+        Clause.Variant (EnrichedExecution.resolvent X A c) R := by
+    change Configuration.mk ((EnrichedExecution.residual X A c).values) =
+      Configuration.mk R ↔ _
+    rw [EnrichedExecution.residual_values, configuration_eq_iff_clauseVariant]
+  exact (Equiv.subtypeEquivRight h).tsum_eq
+    (fun c : {c : EnrichedExecution X A //
+      Clause.Variant (EnrichedExecution.resolvent X A c) R} =>
+      groupoidWeight w (EnrichedExecution.rep X A c.1))
+
+/-- Native staging, first for a context presented without selected
+literals. The enriched context itself has no additional support. -/
+theorem execute_staging_present (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
+    (w : ι → ℝ≥0∞) (z : κ → ℝ≥0∞) (A B : Symbol → Prop)
+    (hAB : ∀ s, A s → B s)
+    (hQ : ∀ j a, Item.literal a ∈ Q j → ¬ A a.symbol) :
+    execute (present Q z + execute (present P w) A) B =
+      execute (present Q z + present P w) B := by
+  let X := fullEmbed P
+  let W := EnrichedObject.embed Q
+  have hX : ∀ a : Literal Symbol, X.support a := fun _ => trivial
+  have hW : W.Avoids A := by
+    intro a ha
+    obtain ⟨j, hj⟩ := EnrichedObject.obligation_embed.1 ha
+    exact hQ j a hj
+  have hhide : ∀ a : Literal Symbol, (W.union (X.hide A)).support a :=
+    fun a => Or.inr (Or.inr (hX a))
+  have hunion : ∀ a : Literal Symbol, (W.union X).support a :=
+    fun a => Or.inr (hX a)
+  have he : executeIndexed (W.union (X.hide A)).values
+      (Sum.elim z (hiddenWeight X w A)) B =
+      executeIndexed (W.union X).values (Sum.elim z w) B := by
+    funext C
+    obtain ⟨R, rfl⟩ := Configuration.mk_surjective C
+    rw [← weightedValueExecution_fullSupport _ B hhide,
+      ← weightedValueExecution_fullSupport _ B hunion]
+    exact weightedValueExecution_union_hide hAB hW w z R
+  have hXP : X.values = P := fullEmbed_values P
+  have hWQ : W.values = Q := EnrichedObject.embed_values Q
+  rw [executeIndexed_present, executeIndexed_present, EnrichedObject.union_values,
+    EnrichedObject.union_values, present_sum, present_sum,
+    present_hide X A hX, executeIndexed_present, hXP, hWQ] at he
+  exact he
+
+/-- A context avoids a selection on its actual support. Zero-weight
+canonical representatives are not required to avoid that selection. -/
+def AvoidsSelection (T : SeriesAtOne Symbol) (A : Symbol → Prop) : Prop :=
+  ∀ C, T C ≠ 0 → ∀ a : Literal Symbol,
+    Item.literal a ∈ representative C → ¬ A a.symbol
+
+/-- **Canonical staging at one.** No finite support or finite weight
+restriction. Zero-weight sources in the context are replaced by the
+empty clause before applying the indexed staging theorem. -/
+theorem execute_staging (S T : SeriesAtOne Symbol) (A B : Symbol → Prop)
+    (hAB : ∀ s, A s → B s) (hT : AvoidsSelection T A) :
+    execute (T + execute S A) B = execute (T + S) B := by
+  classical
+  let Q : Configuration Symbol → Clause Symbol :=
+    fun C => if T C = 0 then [] else representative C
+  have hQ : ∀ j a, Item.literal a ∈ Q j → ¬ A a.symbol := by
+    intro j a ha
+    by_cases hj : T j = 0
+    · simp [Q, hj] at ha
+    · exact hT j hj a (by simpa [Q, hj] using ha)
+  have hpresent : present Q T = T := by
+    rw [← present_representative T]
+    apply present_congr_of_ne_zero
+    intro i hi
+    simp [Q, hi]
+  have h := execute_staging_present representative Q S T A B hAB hQ
+  rw [present_representative, hpresent] at h
+  exact h
+
+end CanonicalStaging
+
 end SeriesAtOne
 end Contraction
