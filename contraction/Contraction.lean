@@ -35,4 +35,6 @@ import Contraction.QuantitativeProbeSeries
 import Contraction.QuantitativeTomography
 import Contraction.QuantitativeZeta.NormalForms
 import Contraction.QuantitativeZeta
+import Contraction.QuantitativeZeta.Focus
+import Contraction.QuantitativeZeta.ScannerTransport
 import Contraction.QuantitativeZeta.ScannerObservation
