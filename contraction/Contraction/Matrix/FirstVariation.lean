@@ -75,7 +75,8 @@ theorem derivation_det_factored (D : Derivation R S S) (A C : Matrix n n S)
   have ht : t * t = 0 := TrivSqZeroExt.inr_mul_inr S _ _
   have hj : A.map (jet D) = A.map i + t • ((A.map i) * (C.map i)) := by
     rw [← Matrix.map_mul, h]
-    ext a b
+    apply Matrix.ext
+    intro a b
     apply TrivSqZeroExt.ext
     · change A a b = A a b + 0 * D (A a b)
       simp
