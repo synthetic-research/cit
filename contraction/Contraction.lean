@@ -30,6 +30,7 @@ import Contraction.Matrix.TraceDerivative
 import Contraction.Matrix.FormalGeometric
 import Contraction.Matrix.SeriesEquiv
 import Contraction.Matrix.SeriesGeometric
+import Contraction.Matrix.BoundaryElimination
 import Contraction.Matrix.FormalHarmonic
 import Contraction.Matrix.FormalLogDet
 import Contraction.Matrix.DegreeCharge
