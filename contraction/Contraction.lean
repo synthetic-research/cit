@@ -57,3 +57,4 @@ import Contraction.SeriesAtOneMonoidal
 import Contraction.SeriesAtOneDuality
 import Contraction.SeriesAtOneWirePaths
 import Contraction.SeriesAtOneSnakeLayout
+import Contraction.SeriesAtOneSnakeFamilies
