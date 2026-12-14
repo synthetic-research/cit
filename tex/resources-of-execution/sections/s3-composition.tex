@@ -185,9 +185,9 @@ when $k = 0$ or $l = 0$.
 
 It remains to see that $E$ is balanced, with the variables of
 $t_1'[\theta]$. Since $t_1'$ and $t_1'[\theta]$ are linear, each variable
-$z$ of $t_1'[\theta]$ lies in $y[\theta]$ for exactly one variable $y$ of
-$t_1'$, and the depth of $z$ in $t_1'[\theta]$ is the depth of $y$ in
-$t_1'$ plus the depth of $z$ in $y[\theta]$. As $E_1$ is balanced, $y$
+$y_1$ of $t_1'[\theta]$ lies in $y[\theta]$ for exactly one variable $y$
+of $t_1'$, and the depth of $y_1$ in $t_1'[\theta]$ is the depth of $y$ in
+$t_1'$ plus the depth of $y_1$ in $y[\theta]$. As $E_1$ is balanced, $y$
 occurs once in $t_1$, at the same depth as in $t_1'$, and $t_1$ has no
 other variable. So each variable of $t_1'[\theta]$ occurs once in
 $t_1[\theta]$, at the same depth, and $t_1[\theta]$ has no other variable.
@@ -320,8 +320,9 @@ For every $D \ge 0$, the scanner $\sigma_D$ has the following properties.
   \proofsitemlabel{comp:scanner-2}
 \item The scanner has $\Theta(D^3)$ nodes. Written with identifiers of a
   fixed width for its $3D + 10$ symbols, it has $\Theta(D^3 \log D)$ bits.
-  So the rank $2^D$ of the residual is exponential in $D$, and in the bit
-  size $N$ of the scanner it is $2^{\Theta((N / \log N)^{1/3})}$.
+  So the rank $2^D$ of the residual is exponential in $D$, and in the
+  number $n_D$ of bits of the scanner it is $2^{\Theta((n_D / \log
+  n_D)^{1/3})}$.
   \proofsitemlabel{comp:scanner-3}
 \end{enumerate}
 \end{theorem}
@@ -354,9 +355,9 @@ So rank $3$ carries no bound at all, while ranks $1$ and $2$ are closed
 path of the scanner passes $2^D$ times through the leaf flow, once for each
 leaf of the tree, and the residual keeps one variable for each leaf. The
 rank $2^D$ is exponential in the parameter $D$, but the scanner has about
-$D^3 \log D$ bits, so as a function of its size the growth is $2^{\Theta((N
-/ \log N)^{1/3})}$: faster than every polynomial, slower than every
-exponential.
+$D^3 \log D$ bits, so as a function of its size the growth is
+$2^{\Theta((n_D / \log n_D)^{1/3})}$: faster than every polynomial,
+slower than every exponential.
 
 \paragraph{The scanner as a composite.}
 Executing the scanner on its hidden symbol takes a trace, not a composite
@@ -483,7 +484,7 @@ Whether $\pi_y \pi$ is a fork depends only on $y[\theta]$ and $\pi$.
 Whether it is protected depends only on $\theta$, $y$ and $\pi$: a witness
 cannot be explicit, as it would then be a protected explicit fork, so it
 is a fork $\pi_y \pi''$ with $\pi''$ not comparable with $\pi$, or any fork
-inside $z[\theta]$ for the other variable $z$, whose address is not
+inside $y'[\theta]$ for the other variable $y'$, whose address is not
 comparable with $\pi_y$ because both are variable addresses. The flow has
 the same variables on both sides, each once, so $\pi_y \pi$ is a protected
 fork of $t[\theta]$ exactly when $\pi'_y \pi$ is one of $t'[\theta]$. Let
@@ -556,9 +557,10 @@ t'_n[\theta]$.
 
 \emph{Height.} Let $\Phi := \trunc_h$. In a balanced flow with arguments
 of height at most $h$, the pairs of the arguments lie at depth less than
-$h$, and a variable $y$ lies at one depth $d_y \le h$ on both sides. So
-truncating $t_j[\theta_0]$ and $t'_j[\theta_0]$ at height $h$ truncates
-each $y[\theta_0]$ at height $h - d_y$, the same on both sides.
+$h$, and a variable $y$ lies at the same depth, at most $h$, on both
+sides. So truncating $t_j[\theta_0]$ and $t'_j[\theta_0]$ at height $h$
+truncates each $y[\theta_0]$ at the same height on both sides: $h$ minus
+the depth of $y$.
 Lemma~\ref{comp:transfer} gives $\theta'$ with $t[\theta'] =
 \trunc_h(t[\nil])$, a term of height at most $h$. A substitution never
 lowers the height, so $\hgt(t) \le h$.

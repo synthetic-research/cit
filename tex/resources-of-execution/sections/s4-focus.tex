@@ -170,29 +170,30 @@ cycles (Figure~\ref{focus:fig-cycle}).
   \node[ts label, anchor=west] at (6.85, -1.7) {flow $i_2$};
   \node[ts label, anchor=east] at (-1.7, -1.7) {probe};
 \end{tikzpicture}
-\caption{An accepted interaction of $u + r\, [\sy a^+(t), \sy b^-(t')]$ on
-$R$, with two instances of flows of $u$ and two of the probe; the items of
-an instance may be drawn in any order. It is solvable exactly when $(t,
-t')$ is an instance of both flows, and then its residual is $\emptyconf$.
+\caption{An accepted interaction of $u + \lambda\, [\sy a^+(t), \sy
+b^-(t')]$ on $R$, with two instances of flows of $u$ and two of the
+probe; the items of an instance may be drawn in any order. It is
+solvable exactly when $(t, t')$ is an instance of both flows, and then
+its residual is $\emptyconf$.
 With plain terms in the probe, each instance of the probe leaves a copy of
 them in the residual.}
 \label{focus:fig-cycle}
 \end{figure}
 
 \begin{proposition}[Reverse probes]\label{focus:reverse-probe}
-Let $u$ be a finite flat point, $(t, t')$ a ground pair, $r \in (0,
+Let $u$ be a finite flat point, $(t, t')$ a ground pair, $\lambda \in (0,
 \infty)$, and $L$ a finite list of ground plain terms, possibly empty. The
-test $x := r\, [\sy a^+(t), \sy b^-(t'), L]$ has the outcome
+test $x := \lambda\, [\sy a^+(t), \sy b^-(t'), L]$ has the outcome
 \begin{leftdisplay}
-x \circ u = u(\emptyconf)\, \emptyconf + \sum_{n \ge 1} \frac{(r\,
+x \circ u = u(\emptyconf)\, \emptyconf + \sum_{n \ge 1} \frac{(\lambda\,
   \gw{u}(t, t'))^n}{n}\, [L^n],
 \end{leftdisplay}
 where $[L^n]$ is the configuration whose items are $n$ copies of those of
 $L$. In particular, for $L$ empty,
 \begin{leftdisplay}
 x \circ u = \begin{cases}
-\bigl(u(\emptyconf) - \log(1 - r\, \gw{u}(t, t'))\bigr)\, \emptyconf &
-  \text{if } r\, \gw{u}(t, t') < 1,\\
+\bigl(u(\emptyconf) - \log(1 - \lambda\, \gw{u}(t, t'))\bigr)\, \emptyconf &
+  \text{if } \lambda\, \gw{u}(t, t') < 1,\\
 \infty\, \emptyconf & \text{otherwise.}
 \end{cases}
 \end{leftdisplay}
@@ -233,18 +234,21 @@ $w(\Gamma)/n$ over the words. With $J$ the set of the indices $i$ of the
 flows of which $(t, t')$ is an instance,
 \begin{leftdisplay}
 \sum_{[\Gamma]} \frac{w(\Gamma)}{|\Aut\Gamma|} = \frac{1}{n}
-  \sum_{i_1, \dots, i_n \in J} \prod_{j=1}^{n} r\, w_{i_j} = \frac{1}{n}
-  \Bigl(r \sum_{i \in J} w_i\Bigr)^{n} = \frac{(r\, \gw{u}(t, t'))^n}{n}.
+  \sum_{i_1, \dots, i_n \in J} \prod_{j=1}^{n} \lambda\, w_{i_j} =
+  \frac{1}{n} \Bigl(\lambda \sum_{i \in J} w_i\Bigr)^{n} =
+  \frac{(\lambda\, \gw{u}(t, t'))^n}{n}.
 \end{leftdisplay}
 All terms lie in $[0, \infty]$, so this holds with infinite weights too.
-For $L$ empty all residuals are $\emptyconf$, and $\sum_{n \ge 1} z^n/n$ is
-$-\log(1 - z)$ for $z < 1$ and $\infty$ for $z \ge 1$.
+For $L$ empty all residuals are $\emptyconf$, and the sum of these terms
+over $n \ge 1$ is $-\log(1 - \lambda\, \gw{u}(t, t'))$ when $\lambda\,
+\gw{u}(t, t') < 1$, and $\infty$ otherwise.
 \end{proof}
 
 So a reverse probe reads the ground weight through a threshold: if
-$u(\emptyconf)$ is finite, the outcome of $r\, [\sy a^+(t), \sy b^-(t')]$
-is finite exactly when $r\, \gw{u}(t, t') < 1$. With a plain term in it, a
-probe also reads whether the pair is related at all. The \emph{marked
+$u(\emptyconf)$ is finite, the outcome of $\lambda\, [\sy a^+(t), \sy
+b^-(t')]$ is finite exactly when $\lambda\, \gw{u}(t, t') < 1$. With a
+plain term in it, a probe also reads whether the pair is related at all.
+The \emph{marked
 test} of a ground pair is
 \begin{leftdisplay}
 \mathrm{mk}_{t, t'} := [\sy a^+(t), \sy b^-(t'), \sy c],
@@ -404,10 +408,11 @@ ground relation has $E_{\mathrm{fine}}$ among its flows.
 
 The ground relation is what a marked test sees. A reverse probe without a
 marker reads more: if $u(\emptyconf)$ is finite, its outcome tells whether
-$r\, \gw{u}(t, t') < 1$, for every $r \in (0, \infty)$, and so it reads the
-ground weight $\gw{u}(t, t')$ itself. When do two finite flat points have
-the same ground weights? A flow of weight $\infty$ hides every flow below
-it, as in the opening, and nothing else is lost.
+$\lambda\, \gw{u}(t, t') < 1$, for every $\lambda \in (0, \infty)$,
+and so it reads the ground weight $\gw{u}(t, t')$ itself. When do two
+finite flat points have the same ground weights? A flow of weight
+$\infty$ hides every flow below it, as in the opening, and nothing else
+is lost.
 
 \begin{definition}[Normal form]\label{def:normal-form}
 The \emph{normal form} $N(u)$ of a finite flat point $u$ is its flow part
@@ -534,10 +539,10 @@ read.
 
 The tests of \PaperIII\ may have plain terms, which no link touches and
 which survive into the outcome. Which foci look at them? For a
-configuration $E$, let $E^{\circ}$ be $E$ with its plain terms deleted. For a
-series $\sigma$ let
+configuration $E$, let $\er\, E$ be $E$ with its plain terms deleted. For
+a series $\sigma$ let
 \begin{leftdisplay}
-\er\, \sigma &:= \sum_E \sigma(E)\, E^{\circ}, &
+\er\, \sigma &:= \sum_E \sigma(E)\, \er\, E, &
 \pf\, \sigma &:= \sum_{E \text{ without plain terms}} \sigma(E)\, E.
 \end{leftdisplay}
 The \emph{erasure} $\er$ deletes the plain terms of each clause and adds up
@@ -594,8 +599,8 @@ x)_Q$.
 
 (4) $\er(\infty\, \emptyconf + [\sy c]) = (\infty + 1)\, \emptyconf =
 \infty\, \emptyconf$ and $\pf(\infty\, \emptyconf + [\sy c]) = \infty\,
-\emptyconf$, while $\Fset$ asks that the outcome be a multiple $\lambda\,
-\emptyconf$ of $\emptyconf$.
+\emptyconf$ (the images of $\infty\, \emptyconf$ itself), while $\Fset$
+accepts the nonzero multiples of $\emptyconf$ and no other outcome.
 \end{proof}
 
 A finite flat point $u$ has no plain term, so $\er\, u = \pf\, u = u$, and
@@ -742,49 +747,55 @@ $\Fset$, that $u(\emptyconf)$ or a coefficient be positive, and that no
 other clause appear. These depend only on $\gr(u)$ and on whether
 $u(\emptyconf) = 0$.
 
-\emph{(2) implies (3).} The separating tests are scalars $d\,
-\emptyconf$, reverse probes and marked tests. For $d \in [0, \infty)$, the
-test $d\, \emptyconf$ gives $(u(\emptyconf) + d)\, \emptyconf$, also for
-$d = 0$, the empty test $\zs$. With
+\emph{(2) implies (3).} The separating tests are scalars $s$ that are
+finite multiples of $\emptyconf$, reverse probes and marked tests. Such a
+scalar $s$ gives $s \circ u = (u(\emptyconf) + s(\emptyconf))\,
+\emptyconf$, also for $s = \zs$, the empty test. With
 Proposition~\ref{focus:reverse-probe} and the rule (X3) again,
 \begin{leftdisplay}
-\bigl(r\, [\sy a^+(t), \sy b^-(t')] + d\, \emptyconf\bigr) \circ u &=
-  \Bigl(u(\emptyconf) + d + \sum_{n \ge 1} \frac{(r\, \gw{u}(t,
-  t'))^n}{n}\Bigr)\, \emptyconf,\\
-\bigl(\mathrm{mk}_{t, t'} + \emptyconf\bigr) \circ u &= \bigl(u(\emptyconf) +
-  1\bigr)\, \emptyconf + \sum_{n \ge 1} \frac{\gw{u}(t, t')^n}{n}\,
-  [\sy c^n].
+\bigl(\lambda\, [\sy a^+(t), \sy b^-(t')] + s\bigr) \circ u &=
+  \Bigl(u(\emptyconf) + s(\emptyconf) + \sum_{n \ge 1} \frac{(\lambda\,
+  \gw{u}(t, t'))^n}{n}\Bigr)\, \emptyconf,\\
+\bigl(\mathrm{mk}_{t, t'} + \emptyconf\bigr) \circ u &=
+  \bigl(u(\emptyconf) + 1\bigr)\, \emptyconf + \sum_{n \ge 1}
+  \frac{\gw{u}(t, t')^n}{n}\, [\sy c^n].
 \end{leftdisplay}
 Suppose that $u$ and $v$ pass the same tests at $\foc$.
 
 $\Ffin$: the test $\zs$ passes exactly when $u(\emptyconf) < \infty$. If
-$u(\emptyconf)$ and $v(\emptyconf)$ are finite, the probe with $d = 0$
-passes exactly when $r\, \gw{u}(t, t') < 1$. As $r$ ranges over $(0,
-\infty)$, this determines $\gw{u}(t, t')$; so $\gw{u} = \gw{v}$, and $N(u)
-= N(v)$ by Theorem~\ref{thm:normal-form}(2).
+$u(\emptyconf)$ and $v(\emptyconf)$ are finite, the probe with $s = \zs$
+passes exactly when $\lambda\, \gw{u}(t, t') < 1$. As $\lambda$ ranges
+over $(0, \infty)$, this determines $\gw{u}(t, t')$; so $\gw{u} =
+\gw{v}$, and $N(u) = N(v)$ by Theorem~\ref{thm:normal-form}(2).
 
 $\FGoI$: the test $\emptyconf$ passes exactly when $u(\emptyconf) <
 \infty$, and then $\zs$ passes exactly when $u(\emptyconf) > 0$. If both
-are finite, the probe with $d = 1$ passes exactly when $r\, \gw{u}(t, t')
-< 1$, and $N(u) = N(v)$ follows as before.
+are finite, the probe with $s = \emptyconf$ passes exactly when
+$\lambda\, \gw{u}(t, t') < 1$, and $N(u) = N(v)$ follows as before.
 
 $\Fone$: if $u(\emptyconf) \le 1$, the test $(1 - u(\emptyconf))\,
 \emptyconf$ passes against $u$, so against $v$, and $v(\emptyconf) =
 u(\emptyconf)$; likewise with $u$ and $v$ exchanged. So either both
 $u(\emptyconf)$ and $v(\emptyconf)$ exceed $1$, or they are equal. Let
 $u(\emptyconf) = v(\emptyconf) < 1$, and suppose that $\gw{u}(t, t') <
-\gw{v}(t, t')$ for a ground pair. Choose $r$ so small that $-\log(1 - r\,
-\gw{u}(t, t')) \le 1 - u(\emptyconf)$, and let
+\gw{v}(t, t')$ for a ground pair. Choose $\lambda$ so small that
+$-\log(1 - \lambda\, \gw{u}(t, t')) \le 1 - u(\emptyconf)$, and let $s$
+be the multiple of $\emptyconf$ with
 \begin{leftdisplay}
-d := 1 - u(\emptyconf) + \log\bigl(1 - r\, \gw{u}(t, t')\bigr) \ge 0.
+s(\emptyconf) := 1 - u(\emptyconf) + \log\bigl(1 - \lambda\, \gw{u}(t,
+  t')\bigr) \ge 0.
 \end{leftdisplay}
-The probe with this $d$ has the outcome $\emptyconf$ against $u$, so it
-passes, and it fails against $v$, since $\sum_{n \ge 1} z^n/n$ grows
-strictly with $z$. With $u$ and $v$ exchanged, $\gw{u} = \gw{v}$, and $N(u)
-= N(v)$. The weight $d$ is a real number, in general irrational, which
-\PaperIII\ allows. If $u(\emptyconf) = v(\emptyconf) = 1$, the probe with
-$r = 1$ and $d = 0$ passes exactly when $\gw{u}(t, t') = 0$, so $\gr(u) =
-\gr(v)$.
+The probe with this $s$ has the outcome $\emptyconf$ against $u$, so it
+passes, and it fails against $v$, since
+\begin{leftdisplay}
+\sum_{n \ge 1} \frac{(\lambda\, \gw{v}(t, t'))^n}{n} > \sum_{n \ge 1}
+  \frac{(\lambda\, \gw{u}(t, t'))^n}{n}.
+\end{leftdisplay}
+With $u$ and $v$ exchanged, $\gw{u} = \gw{v}$, and $N(u) = N(v)$. The
+coefficient $s(\emptyconf)$ is a real number, in general irrational,
+which \PaperIII\ allows. If $u(\emptyconf) = v(\emptyconf) = 1$, the
+probe with $\lambda = 1$ and $s = \zs$ passes exactly when $\gw{u}(t, t')
+= 0$, so $\gr(u) = \gr(v)$.
 
 $\Fe$: the tests used for $\Fone$ have no plain term. Against a finite
 flat point, such a test has a scalar multiple of $\emptyconf$ as its
@@ -979,7 +990,7 @@ flows. The exponential rank of Section~\ref{sec:composition} is therefore
 not an artefact of one presentation: at four of the five foci, every
 finite flat point that passes the same tests as $u_D$ has it.
 
-What a reverse probe measures is a sum over cycles, $\sum_{n \ge 1} (r\,
+What a reverse probe measures is a sum over cycles, $\sum_{n \ge 1} (\lambda\,
 \gw{u}(t, t'))^n/n$, in which each flow instance is followed at once by an
 instance of the probe. In a programme whose flows link to one another, the
 cycles run through the programme itself, through any number of its flows,

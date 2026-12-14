@@ -240,9 +240,10 @@ least $\frac{9}{4} D^2$ when $i \le D/2$. So the $4D + 3$ flows have
 $\Theta(D^3)$ nodes in all. At least half the nodes of a term are leaves,
 and an argument has at most three variables, so $\Theta(D^3)$ of the nodes
 are occurrences of the $3D + 10$ symbols. Identifiers of a fixed width
-need $\Theta(\log D)$ bits each, so the scanner has $N = \Theta(D^3 \log
-D)$ bits. Then $\log N = \Theta(\log D)$, so $D^3 = \Theta(N / \log N)$, and
-the rank $2^D$ is $2^{\Theta((N / \log N)^{1/3})}$.
+need $\Theta(\log D)$ bits each, so the scanner has $n_D = \Theta(D^3
+\log D)$ bits. Then $\log n_D = \Theta(\log D)$, so $D^3 = \Theta(n_D /
+\log n_D)$, and the rank $2^D$ is $2^{\Theta((n_D / \log
+n_D)^{1/3})}$.
 
 \paragraph{Grounding commutes with execution.}
 We prove Proposition~\ref{focus:ground}(1). Let $P$ be the programme of the
@@ -281,22 +282,22 @@ clauses of $\sigma$, with one index for each clause $E$, the list of $E$
 and the weight $\sigma(E)$.
 
 For $\er$, let $P^{\mathrm e}$ have the same indices and weights, with the
-list of $E^{\circ}$, obtained from that of $E$ by deleting its plain terms, in
-place of that of $E$. It presents $\er\, \sigma$: the weights of its
-indices with a configuration $E'$ add up to $\sum_{E^{\circ} = E'} \sigma(E) =
-(\er\, \sigma)(E')$. So $(\er\, \sigma)_S$ may be computed with
+list of $\er\, E$, obtained from that of $E$ by deleting its plain terms,
+in place of that of $E$. It presents $\er\, \sigma$: the weights of its
+indices with a configuration $E'$ add up to $\sum_{\er E = E'} \sigma(E)
+= (\er\, \sigma)(E')$. So $(\er\, \sigma)_S$ may be computed with
 $P^{\mathrm e}$ (\PaperIII, Lemma ``Three rules'', (X1)). The positions of
-the literals of $E^{\circ}$ are those of $E$ with the plain positions removed,
+the literals of $\er\, E$ are those of $E$ with the plain positions removed,
 and links join literals only. So the interactions of $P^{\mathrm e}$
 correspond one to one to those of $P$, with the same instances, links,
 equations, unifiers and isomorphisms. One is connected, solvable, complete
 or accepted exactly when the other is, and their weights and groups agree.
 The unlinked occurrences of an interaction of $P^{\mathrm e}$ are the
 unlinked literal occurrences of the corresponding interaction $\Gamma$ of
-$P$, so its residual is $\res(\Gamma)^{\circ}$. Hence
+$P$, so its residual is $\er\, \res(\Gamma)$. Hence
 \begin{leftdisplay}
 (\er\, \sigma)_S = \sum_{[\Gamma]} \frac{w(\Gamma)}{|\Aut\Gamma|}\,
-  \res(\Gamma)^{\circ} = \er(\sigma_S),
+  \er\, \res(\Gamma) = \er(\sigma_S),
 \end{leftdisplay}
 as $\er$ adds up weights, and sums in $[0, \infty]$ may be regrouped at
 will.
