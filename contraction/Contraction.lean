@@ -61,3 +61,4 @@ import Contraction.SeriesAtOneSnakeFamilies
 import Contraction.SeriesAtOneSnakeReverse
 import Contraction.SeriesAtOneRigid
 import Contraction.SeriesAtOneSurvival
+import Contraction.SeriesAtOneCentre
