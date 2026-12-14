@@ -695,10 +695,10 @@ residuals, $\emptyconf$, from two classes against one.
   at (0,-26mm) {};
 \node[ts star=2, anchor=west] (t4) at ($(u4.west |- t1.west)$)
   {$\sy c^-$\nodepart{two}$\sy m$};
-\node[ts star=4, anchor=west] (st) at ($(t4.east)+(8mm,0)$)
+\node[ts star=4, anchor=west] (st) at ($(t1.east)+(5mm,0)$)
   {$\sy c^+$\nodepart{two}$g^+$\nodepart{three}$g^+$\nodepart{four}$g^-$};
-\draw[ts link, densely dotted] (t4.one north) to[bend left=35]
-  (st.one north);
+\draw[ts link, densely dotted] (st.one north) to[bend left=35]
+  (t4.one north);
 \node[ts note, anchor=north west] at ($(t4.south west)+(0,-1.5mm)$)
   {$\sy c^-$ required, never linked};
 \node[ts note, anchor=west] at (7.2,-26mm) {$\emptyconf$};
@@ -708,8 +708,9 @@ residuals, $\emptyconf$, from two classes against one.
 residuals of each side on the right. The union has two classes. Sealed, the
 link uses the fresh private symbol $h$, the module no longer offers $\sy
 c^+$ to $T$, and $T$ is a class of its own. With stubs, the module becomes
-the empty list and two stubs; the $\sy c^-$ of $T$ is complementary to the
-$\sy c^+$ of a stub (dotted), so it is required, and no accepted
+the empty list and two stubs, of which the stub of $\sy c^+$ is drawn; the
+$\sy c^-$ of $T$ is complementary to its $\sy c^+$ (dotted), so it is
+required, and no accepted
 interaction contains a stub.}
 \label{plain:fig-sealing}
 \end{figure}
