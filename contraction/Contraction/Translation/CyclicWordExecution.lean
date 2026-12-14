@@ -290,5 +290,50 @@ theorem coeff_weightedExecution_wordSum [Finite ι] [DecidableEq ι]
   simp only [hr]
   rw [← Finset.sum_smul, degreewise_weight P A hd hs n]
 
+/-! ## Extended nonnegative scalar evaluation -/
+
+/-- Augmenting the existing weighted execution gives exactly the
+harmonic rooted-word coefficient. -/
+theorem coeff_augmented_wordSum [Finite ι] [DecidableEq ι]
+    [DecidableEq Symbol] [Field k] [CharZero k]
+    (P : Family k Symbol ι) (A : Set Symbol) (p : Symbol)
+    (R : ι → Term Symbol × Term Symbol) (hp : p ∈ A)
+    (hP : P.clause = programme p R) (hd : ∀ i, P.degree i = 1) (n : Nat) :
+    PowerSeries.coeff n (seriesAugmentation (P.weightedExecution A)) =
+      (∑ w ∈ wordsOfLength P.clause (· ∈ A) n, (w.val.map P.weight).prod) / (n : k) := by
+  rw [seriesAugmentation, PowerSeries.coeff_map,
+    coeff_weightedExecution_wordSum P A p R hp hP hd n]
+  change augmentation k Symbol (_ • MonoidAlgebra.single (Configuration.mk
+    ([] : Clause Symbol)) (1 : k)) = _
+  rw [map_smul, augmentation_single, smul_eq_mul, mul_one]
+
+/-- Nonnegative source weights give nonnegative rooted-word coefficients,
+including the zero coefficient at length zero. -/
+theorem wordSum_nonneg [Finite ι] (P : Family ℝ Symbol ι) (A : Set Symbol)
+    (hw : ∀ i, 0 ≤ P.weight i) (n : Nat) :
+    0 ≤ (∑ w ∈ wordsOfLength P.clause (· ∈ A) n, (w.val.map P.weight).prod) / (n : ℝ) := by
+  have hprod : ∀ l : List ι, 0 ≤ (l.map P.weight).prod := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons i l ih =>
+      simp only [List.map_cons, List.prod_cons]
+      exact mul_nonneg (hw i) ih
+  exact div_nonneg (Finset.sum_nonneg fun w _ => hprod w.val) (Nat.cast_nonneg _)
+
+/-- The existing extended scalar evaluation of hiding is the harmonic
+series of accepted indexed words. The value may be infinite. This uses
+valueAtOne, not evaluation of a formal power series at an element. -/
+theorem valueAtOne_hide_wordSum [Finite ι] [DecidableEq ι] [DecidableEq Symbol]
+    (P : Family ℝ Symbol ι) (A : Set Symbol) (p : Symbol)
+    (R : ι → Term Symbol × Term Symbol) (hp : p ∈ A)
+    (hP : P.clause = programme p R) (hd : ∀ i, P.degree i = 1) :
+    valueAtOne (seriesAugmentation (hide ℝ A P.programme)) =
+      ∑' n : Nat, ENNReal.ofReal
+        ((∑ w ∈ wordsOfLength P.clause (· ∈ A) n, (w.val.map P.weight).prod) / (n : ℝ)) := by
+  rw [P.hide_programme A, valueAtOne]
+  exact tsum_congr fun n => congrArg ENNReal.ofReal
+    (coeff_augmented_wordSum P A p R hp hP hd n)
+
 end CyclicWord
 end Contraction
