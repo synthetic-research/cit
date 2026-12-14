@@ -585,12 +585,11 @@ theorem execute_copy_constants [DecidableEq B] (T : TensorPorts B) (y : B) :
 
 
 
-/-- The two-leaf indexed presentation is exactly the sum of
-the two unit-weight clauses. -/
-theorem present_constantLeaves (T : TensorPorts B) (y : B) (j k : ℕ) :
-    present (constantLeaves T y j k) (fun _ => 1) =
-      oneClause (constantLeaves T y j k false) +
-      oneClause (constantLeaves T y j k true) := by
+/-- A Bool-indexed unit-weight family is the sum of its two
+individual clauses, even when the clause alphabet has a larger
+universe than Bool. -/
+theorem present_bool_unit (F : Bool → Clause (ℕ × B)) :
+    present F (fun _ => 1) = oneClause (F false) + oneClause (F true) := by
   let e : Bool ≃ (PUnit.{v+1} ⊕ PUnit.{v+1}) :=
     { toFun := fun b => if b then .inr PUnit.unit else .inl PUnit.unit
       invFun := fun b => match b with | .inl _ => false | .inr _ => true
@@ -598,15 +597,25 @@ theorem present_constantLeaves (T : TensorPorts B) (y : B) (j k : ℕ) :
       right_inv := fun b => by cases b with
         | inl b => cases b; rfl
         | inr b => cases b; rfl }
-  let P : PUnit.{v+1} → Clause (ℕ × B) := fun _ => constantLeaves T y j k false
-  let Q : PUnit.{v+1} → Clause (ℕ × B) := fun _ => constantLeaves T y j k true
-  have h : Sum.elim P Q ∘ e = constantLeaves T y j k := by
+  let P : PUnit.{v+1} → Clause (ℕ × B) := fun _ => F false
+  let Q : PUnit.{v+1} → Clause (ℕ × B) := fun _ => F true
+  let w : PUnit.{v+1} → ENNReal := fun _ => 1
+  have h : Sum.elim P Q ∘ e = F := by
+    funext b
+    cases b <;> rfl
+  have hw : Sum.elim w w ∘ e = (fun _ : Bool => (1 : ENNReal)) := by
     funext b
     cases b <;> rfl
   calc
-    _ = present (Sum.elim P Q ∘ e) ((fun _ => (1 : ENNReal)) ∘ e) := by rw [h]
-    _ = present (Sum.elim P Q) (fun _ => 1) := present_equiv e _ _
-    _ = _ := present_sum P Q (fun _ => 1) (fun _ => 1)
+    _ = present (Sum.elim P Q ∘ e) (Sum.elim w w ∘ e) := by rw [h,hw]
+    _ = present (Sum.elim P Q) (Sum.elim w w) := present_equiv e _ _
+    _ = _ := present_sum P Q w w
+
+theorem present_constantLeaves (T : TensorPorts B) (y : B) (j k : ℕ) :
+    present (constantLeaves T y j k) (fun _ => 1) =
+      oneClause (constantLeaves T y j k false) +
+      oneClause (constantLeaves T y j k true) :=
+  present_bool_unit _
 
 /-- The shifted tensor of two constant wires has precisely the
 two leaf indices, not a single clause containing their union. -/
