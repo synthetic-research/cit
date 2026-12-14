@@ -1,6 +1,5 @@
 import Contraction.Translation.IndexedTrace
 import Contraction.Translation.CyclicWordExecution
-import Mathlib.Data.Real.Basic
 import Contraction.Translation.CyclicWordMultiplicity
 
 /-!
@@ -46,8 +45,8 @@ def traceWitnessEquiv (R : ι → Term Symbol × Term Symbol)
     intro j
     let a : Fin (List.ofFn w).length := Fin.cast List.length_ofFn.symm j
     have hi : (List.ofFn w)[a.val]? = some (w j) := by
+      change (List.ofFn w)[j.val]? = some (w j)
       rw [List.getElem?_ofFn, dite_eq_left j.isLt]
-      rfl
     have hs := q.property a (w j) hi
     have hk : (⟨(a.val + 1) % (List.ofFn w).length,
         Nat.mod_lt _ (Nat.zero_lt_of_lt a.isLt)⟩ : Fin (List.ofFn w).length) =
@@ -60,12 +59,12 @@ def traceWitnessEquiv (R : ι → Term Symbol × Term Symbol)
     apply Subtype.ext
     funext j
     change q.val (Fin.cast List.length_ofFn (Fin.cast List.length_ofFn.symm j)) = q.val j
-    congr 1
+    exact congrArg q.val (Fin.ext rfl)
   right_inv q := by
     apply Subtype.ext
     funext j
     change q.val (Fin.cast List.length_ofFn.symm (Fin.cast List.length_ofFn j)) = q.val j
-    congr 1
+    exact congrArg q.val (Fin.ext rfl)
 
 theorem card_traceWitness (R : ι → Term Symbol × Term Symbol)
     (S : Symbol → Prop) (H n : Nat) (w : Fin (n + 1) → ι) :
@@ -123,9 +122,9 @@ theorem tupleMass_trace_bounds [Fintype ι]
       (by simp) f c hc hf b hfit hr
     dsimp only at h ⊢
     by_cases hs : ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
-    · simp only [ite_eq_left hs, Nat.mul_one, mul_one] at h ⊢
+    · simp only [ite_eq_left hs, mul_one] at h ⊢
       exact ⟨by exact_mod_cast h.1, by exact_mod_cast h.2⟩
-    · simp only [ite_eq_right hs, Nat.mul_zero, mul_zero] at h ⊢
+    · simp only [ite_eq_right hs, mul_zero] at h ⊢
       exact ⟨by exact_mod_cast h.1, by exact_mod_cast h.2⟩
   constructor
   · refine Finset.sum_le_sum fun w _ => ?_
@@ -167,15 +166,13 @@ theorem tupleMass_eq_wordSum [Fintype ι]
     have he : List.ofFn w = List.ofFn z := congrArg Subtype.val h
     funext j
     have hj := congrArg (fun l : List ι => l[j.val]?) he
-    simpa [List.getElem?_ofFn, j.isLt] using hj
+    simp only [List.getElem?_ofFn, dite_eq_left j.isLt] at hj
+    exact Option.some.inj hj
   · intro z hz
     have hlen : z.val.length = n + 1 := (mem_wordsOfLength P A _ z).mp hz
-    let w : Fin (n + 1) → ι := fun j => z.val.get (Fin.cast hlen.symm j)
-    have he : List.ofFn w = z.val := by
-      apply List.ext_getElem
-      · simp [hlen]
-      · intro i h1 h2
-        simp [w, List.getElem_ofFn]
+    obtain ⟨w, he⟩ : ∃ w : Fin (n + 1) → ι, List.ofFn w = z.val := by
+      rw [← hlen]
+      exact ⟨z.val.get, List.ofFn_get z.val⟩
     have hw : w ∈ s := Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
       change ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
       rw [he]
@@ -184,7 +181,7 @@ theorem tupleMass_eq_wordSum [Fintype ι]
   · intro w hw
     change (∏ j, weight (w j)) = ((List.ofFn w).map weight).prod
     rw [List.map_ofFn]
-    exact (List.prod_ofFn _).symm
+    exact List.prod_ofFn.symm
 
 /-- Uniform finite multiplicity preserves harmonic-series finiteness.
 The degree-zero terms are zero because real division is totalized.
