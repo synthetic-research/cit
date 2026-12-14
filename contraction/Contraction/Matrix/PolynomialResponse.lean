@@ -43,7 +43,7 @@ theorem natDegree_adjugate_le (A : Matrix n n (Polynomial R)) (ell : Nat)
   classical
   rw [Matrix.adjugate_apply, ← Matrix.det_transpose, ← Matrix.updateCol_transpose]
   let bound : n → Nat := fun k => if k = j then 0 else ell
-  have hb : ∀ x y, ((Aᵀ.updateCol j (Pi.single i 1)) x y).natDegree ≤ bound y := by
+  have hb : ∀ x y, ((A.transpose.updateCol j (Pi.single i 1)) x y).natDegree ≤ bound y := by
     intro x y
     by_cases hy : y = j
     · subst y
