@@ -1,6 +1,7 @@
 import TranscendentalSyntax.Execution.GroundPairBasis
 import TranscendentalSyntax.Execution.ResourceSplitScalar
 import Contraction.QuantitativeProbeSeries
+import Contraction.WeightedHiding.Adequacy
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Quot
 
@@ -4659,6 +4660,65 @@ theorem scanner_public_scalar_exact (D : Nat) (w : SplitSource D → ℝ≥0∞)
     (fun j hj => False.elim (hj (hs j)))
   rw [hw] at h
   exact (scalar_weightedExecution_erase X A V).trans h.symm
+
+
+/-- Staging of the actual scanner source in a public context.
+The context must avoid the hidden interface, and the final selection
+must include it, as required by weighted hiding adequacy. The
+context index universe here is Type, the scanner source universe. -/
+theorem scanner_source_scalar_exact {L : Type} (D : Nat)
+    (w : SplitSource D → ℝ≥0∞) (α : ℝ≥0∞)
+    (C : L → Clause ResourceScanner.Sym) (c : L → ℝ≥0∞)
+    (A : ResourceScanner.Sym → Prop)
+    (hA : ∀ s, ResourceScanner.Split.selected s → A s)
+    (hW : ((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+      (EnrichedObject.embed C)).Avoids ResourceScanner.Split.selected) :
+    weightedExecution
+      (((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+        (EnrichedObject.embed C)).union (scannerObject D))
+      (Sum.elim (Sum.elim (fun _ => α) c) w) A [] =
+    weightedExecution (EnrichedObject.embed (Sum.elim (scannerPublicValues D) C))
+      (Sum.elim (scannerPublicWeights D w α) c) A [] := by
+  let W := (EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+    (EnrichedObject.embed C)
+  let X := W.union ((scannerObject D).hide ResourceScanner.Split.selected)
+  let V : (Unit ⊕ L) ⊕ ScannerClass D → ℝ≥0∞ :=
+    Sum.elim (Sum.elim (fun _ => α) c)
+      (hiddenWeight (scannerObject D) w ResourceScanner.Split.selected)
+  have hstage := weightedExecution_union_hide (X := scannerObject D) (W := W)
+    hA hW w (Sum.elim (fun _ => α) c) []
+  let e : Bool ⊕ L → (Unit ⊕ L) ⊕ ScannerClass D :=
+    Sum.elim (fun i => if i then Sum.inr (scannerClass D)
+      else Sum.inl (Sum.inl ())) (fun k => Sum.inl (Sum.inr k))
+  have hi : Function.Injective e := by
+    intro i j h
+    rcases i with i | i <;> rcases j with j | j
+    · cases i <;> cases j <;> simp [e] at h ⊢
+    · cases i <;> simp [e] at h
+    · cases j <;> simp [e] at h
+    · exact congrArg Sum.inr (Sum.inr.inj (Sum.inl.inj h))
+  have hs : Function.Surjective e := by
+    rintro ((i | k) | j)
+    · cases i
+      exact ⟨Sum.inl false,rfl⟩
+    · exact ⟨Sum.inr k,rfl⟩
+    · exact ⟨Sum.inl true,congrArg Sum.inr (scannerClass_eq D j).symm⟩
+  have he : ∀ i, X.values (e i) = Sum.elim (scannerPublicValues D) C i := by
+    intro i
+    rcases i with i | k
+    · cases i <;> simp [X,W,e,EnrichedObject.union_values,EnrichedObject.embed_values,
+        scannerPublicValues]
+    · simp [X,W,e,EnrichedObject.union_values,EnrichedObject.embed_values]
+  have hw : V ∘ e = Sum.elim (scannerPublicWeights D w α) c := by
+    funext i
+    rcases i with i | k
+    · cases i <;> rfl
+    · rfl
+  have h := scalar_weightedExecution_zero_extension e
+    (Sum.elim (scannerPublicValues D) C) X.values A he hi V
+    (fun j hj => False.elim (hj (hs j)))
+  rw [hw] at h
+  exact hstage.symm.trans ((scalar_weightedExecution_erase X A V).trans h.symm)
 
 end ScannerPublic
 
