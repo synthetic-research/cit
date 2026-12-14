@@ -268,6 +268,76 @@ theorem collapse_accepted_iff (f : ι → κ) (Q : κ → Clause Symbol)
     · simpa only [TranscendentalSyntax.Interaction.Complete, Completion.Requires,
         collapse_literal, TranscendentalSyntax.Interaction.endpoints, collapse_links] using h.complete
 
+
+/-- The instance positions before and after collapsing indices are
+canonically the same finite set. -/
+def collapsePositions (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι) :
+    Fin δ.instances.length ≃ Fin (collapseIndices f δ).instances.length :=
+  finCongr (by simp [collapseIndices])
+
+/-- Every refined isomorphism induces a collapsed isomorphism. -/
+def collapseIso (f : ι → κ) {δ ε : TranscendentalSyntax.Interaction ι}
+    (e : InstanceIso δ ε) : InstanceIso (collapseIndices f δ) (collapseIndices f ε) where
+  toEquiv := (collapsePositions f δ).symm.trans
+    (e.toEquiv.trans (collapsePositions f ε))
+  index_eq n := by
+    have h := e.index_eq ((collapsePositions f δ).symm n)
+    exact congrArg f h
+  linked_iff n m p q := by
+    exact e.linked_iff ((collapsePositions f δ).symm n)
+      ((collapsePositions f δ).symm m) p q
+
+/-- The original index assignment, viewed on the collapsed positions. -/
+def originalIndex (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
+    (n : Fin (collapseIndices f δ).instances.length) : ι :=
+  δ.instances[(collapsePositions f δ).symm n]
+
+/-- A collapsed isomorphism lifts exactly when it preserves the original
+source indices. The occurrence graph condition is already supplied
+by the collapsed isomorphism. -/
+def liftIso (f : ι → κ) {δ ε : TranscendentalSyntax.Interaction ι}
+    (e : InstanceIso (collapseIndices f δ) (collapseIndices f ε))
+    (h : ∀ n, originalIndex f ε (e.toEquiv n) = originalIndex f δ n) :
+    InstanceIso δ ε where
+  toEquiv := (collapsePositions f δ).trans
+    (e.toEquiv.trans (collapsePositions f ε).symm)
+  index_eq n := by
+    have hn := h (collapsePositions f δ n)
+    simpa only [originalIndex, Equiv.symm_apply_apply] using hn
+  linked_iff n m p q := by
+    exact e.linked_iff (collapsePositions f δ n) (collapsePositions f δ m) p q
+
+/-- Refined isomorphisms are precisely collapsed isomorphisms preserving
+the original index assignment. This is the stabilizer identification
+for automorphisms, before passing to orbit classes. -/
+def refinementIsoEquiv (f : ι → κ) (δ ε : TranscendentalSyntax.Interaction ι) :
+    InstanceIso δ ε ≃
+      {e : InstanceIso (collapseIndices f δ) (collapseIndices f ε) //
+        ∀ n, originalIndex f ε (e.toEquiv n) = originalIndex f δ n} where
+  toFun e := ⟨collapseIso f e, fun n => by
+    simpa only [originalIndex, collapseIso, Equiv.trans_apply, Equiv.symm_apply_apply]
+      using e.index_eq ((collapsePositions f δ).symm n)⟩
+  invFun e := liftIso f e.1 e.2
+  left_inv e := by
+    apply InstanceIso.ext
+    apply Equiv.ext
+    intro n
+    simp [collapseIso, liftIso]
+  right_inv e := by
+    apply Subtype.ext
+    apply InstanceIso.ext
+    apply Equiv.ext
+    intro n
+    simp [collapseIso, liftIso]
+
+/-- The automorphism order of a refinement is the cardinality of the
+assignment-preserving automorphisms of its collapse. -/
+theorem refined_autCard (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι) :
+    InstanceIso.autCard δ =
+      Nat.card {e : InstanceIso (collapseIndices f δ) (collapseIndices f δ) //
+        ∀ n, originalIndex f δ (e.toEquiv n) = originalIndex f δ n} :=
+  Nat.card_congr (refinementIsoEquiv f δ δ)
+
 end SourceRefinement
 
 end SeriesAtOne
