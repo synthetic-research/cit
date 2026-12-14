@@ -15,8 +15,8 @@ open scoped ENNReal
 
 namespace SeriesAtOne
 
-universe u v
-variable {ι κ : Type u} {Symbol : Type v}
+universe u v w
+variable {ι : Type u} {κ : Type w} {Symbol : Type v}
   {δ : TranscendentalSyntax.Interaction (ι ⊕ κ)}
 
 /-- A selected literal occurrence at the distinguished centre. -/
