@@ -178,4 +178,77 @@ theorem source_weight_le_weightedValueExecution {ι : Type u} {Symbol : Type v}
   rw [groupoidWeight, interactionWeight, haut] at hl
   simpa [EnrichedObject.single] using hl
 
+
+/-- An accepted interaction cannot consist entirely of one-sided
+sources whose selected labels have a common sign, if every such
+source has a linkable label. This is the source-class part of the
+constant-wire argument; linkability is essential (mere selection
+does not imply completeness for enriched execution). -/
+theorem accepted_has_centre {ι : Type u} {Symbol : Type v}
+    (X : EnrichedObject ι Symbol) (A : Symbol → Prop)
+    (centre : ι → Prop) (s : Sign)
+    {δ : TranscendentalSyntax.Interaction ι} (hδ : X.Accepted A δ)
+    (hforced : ∀ i, ¬ centre i →
+      ∃ a : Literal Symbol, Item.literal a ∈ X.labels i ∧ X.Linkable A a)
+    (hsign : ∀ i, ¬ centre i → ∀ a : Literal Symbol,
+      Item.literal a ∈ X.labels i → A a.symbol → a.sign = s) :
+    ∃ i ∈ δ.instances, centre i := by
+  classical
+  by_contra hn
+  have hnot : ∀ i ∈ δ.instances, ¬ centre i := by
+    intro i hi hc
+    exact hn ⟨i, hi, hc⟩
+  have hex : ∃ i, i ∈ δ.instances := by
+    cases he : δ.instances with
+    | nil => exact False.elim (hδ.admissible.nonempty he)
+    | cons i is => exact ⟨i, by simp [he]⟩
+  obtain ⟨i, hi⟩ := hex
+  obtain ⟨a, ha, hlink⟩ := hforced i (hnot i hi)
+  obtain ⟨n, hn', he⟩ := List.mem_iff_getElem.mp hi
+  obtain ⟨j, hj, he'⟩ := List.mem_iff_getElem.mp ha
+  have hocc : δ.literal X.labels ⟨n, j⟩ = some a :=
+    Interaction.literal_eq_some.mpr (Interaction.item_eq_some.mpr
+      ⟨i, List.getElem?_eq_some_iff.mpr ⟨hn', he⟩,
+        List.getElem?_eq_some_iff.mpr ⟨hj, he'⟩⟩)
+  obtain ⟨l, hl, _⟩ := Interaction.mem_endpoints.mp
+    (hδ.complete _ _ hocc hlink)
+  have had := EnrichedObject.admissible_labels hδ.admissible
+  obtain ⟨b, c, hb, hc, hA, hbc⟩ := had.complementary l hl
+  obtain ⟨i₁, hi₁, hb'⟩ := Interaction.item_eq_some.mp
+    (Interaction.literal_eq_some.mp hb)
+  obtain ⟨i₂, hi₂, hc'⟩ := Interaction.item_eq_some.mp
+    (Interaction.literal_eq_some.mp hc)
+  have hcA : A c.symbol := hbc.2.1 ▸ hA
+  have hs₁ := hsign i₁ (hnot i₁ (List.mem_of_getElem? hi₁)) b
+    (List.mem_of_getElem? hb') hA
+  have hs₂ := hsign i₂ (hnot i₂ (List.mem_of_getElem? hi₂)) c
+    (List.mem_of_getElem? hc') hcA
+  exact hbc.1 (hs₁.trans hs₂.symm)
+
+/-- A positive residual that avoids an unselected output interface
+must have a positive centre source avoiding that interface, provided
+the other sources are one-sided forced leaves. This combines actual
+weighted support reflection with completeness, not an assumption that
+every interaction has a centre. -/
+theorem weightedValueExecution_centre {ι : Type u} {Symbol : Type v}
+    [DecidableEq Symbol] (X : EnrichedObject ι Symbol) (w : ι → ℝ≥0∞)
+    (A W : Symbol → Prop) (R : Clause Symbol) (centre : ι → Prop)
+    (s : Sign)
+    (hforced : ∀ i, ¬ centre i →
+      ∃ a : Literal Symbol, Item.literal a ∈ X.labels i ∧ X.Linkable A a)
+    (hsign : ∀ i, ¬ centre i → ∀ a : Literal Symbol,
+      Item.literal a ∈ X.labels i → A a.symbol → a.sign = s)
+    (hprivate : ∀ b, W b → ¬ A b)
+    (hR : ∀ b : Literal Symbol, Item.literal b ∈ R → ¬ W b.symbol)
+    (h : weightedValueExecution X w A R ≠ 0) :
+    ∃ i, centre i ∧ w i ≠ 0 ∧
+      ∀ a : Literal Symbol, Item.literal a ∈ X.values i → ¬ W a.symbol := by
+  obtain ⟨κ, _, _, hsupport⟩ := weightedValueExecution_support X w A R h
+  obtain ⟨i, hi, hcentre⟩ := accepted_has_centre X A centre s
+    (EnrichedExecution.rep_accepted X A κ) hforced hsign
+  refine ⟨i, hcentre, (hsupport i hi).1, ?_⟩
+  intro a ha hw
+  obtain ⟨b, hb, hba⟩ := (hsupport i hi).2 a ha (hprivate _ hw)
+  exact hR b hb (hba.symm ▸ hw)
+
 end Contraction
