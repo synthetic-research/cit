@@ -106,11 +106,12 @@
 \newcommand{\Alg}{\mathcal{A}}               % unlabelled configurations
 \newcommand{\Lam}{\Lambda}                   % labelled configurations
 \newcommand{\Free}[1]{\mathcal{A}_{\setminus #1}}
-\newcommand{\Ideal}[1]{\mathcal{I}_{#1}}
+\newcommand{\Ideal}[1]{\ker\cp_{#1}}  % the configurations with an occurrence on #1 span ker pi_#1
 \newcommand{\Img}{\mathfrak{F}}              % image of a requirement projection
 \newcommand{\series}[1]{#1[\![z]\!]}
 \newcommand{\Forget}{\mathsf{F}}             % forgetting labels
-\newcommand{\Unc}{\operatorname{Unc}}        % uncolouring
+\newcommand{\Fr}{\operatorname{Fr}}          % freezing (the old uncolouring)
+\newcommand{\Unc}{\Fr}                       % old name, kept so that copied text renders the new symbol
 % The operators.
 \newcommand{\D}{\mathsf{D}}                  % contraction operator D_A
 \newcommand{\Dfree}{\D^{\mathrm{free}}}      % contraction of the free pairs
@@ -122,7 +123,8 @@
 \newcommand{\Flow}{\Psi}                     % the contraction flow
 \newcommand{\res}{\operatorname{res}}        % residual of an interaction
 % Interactions and programmes.
-\newcommand{\Igr}{\mathbfcal{I}}             % the interaction groupoid
+\newcommand{\Igr}{\symcal{I}}               % the interaction groupoid (calligraphic, as in Paper I)
+\providecommand{\Int}{\Igr}                  % Paper Is name for the same macro
 \newcommand{\Rcat}{\mathcal{R}}              % the groupoid of labelled clauses
 \newcommand{\Graph}{\mathcal{G}}             % the contraction graph
 \newcommand{\Expand}{\operatorname{Expand}}
