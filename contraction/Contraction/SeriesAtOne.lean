@@ -837,6 +837,7 @@ theorem assignmentClass_eq_iff_orbit (Q : κ → Clause Symbol) (A : Symbol → 
     assignmentClass f Q A γ hγ y = assignmentClass f Q A γ hγ x ↔
       y ∈ MulAction.orbit (InstanceIso γ γ) x := by
   rw [eq_comm, assignmentClass_eq_iff_transport, MulAction.mem_orbit_iff]
+  rfl
 
 theorem realize_autCard_stabilizer (x : Assignments f γ) :
     InstanceIso.autCard (realize f γ x) =
