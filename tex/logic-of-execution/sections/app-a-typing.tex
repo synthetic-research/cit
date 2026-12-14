@@ -1,3 +1,763 @@
+% ===========================================================================
 \section{The sources' typing statements}\label{app:typing}
+% ===========================================================================
 
-Part E writes this appendix.
+Do Eng and Seiller's typing statements hold as printed? They interpret
+multiplicative linear logic in stellar resolution, and they give its
+formulas behaviours: sets of constellations, which are our plain
+programmes, equal to their biorthogonal for the test $\perp^{\mathrm{fin}}$
+\cite[\S6]{EngSeiller2022}. This appendix reads their definitions in our
+calculus and shows that several of their statements fail. A divergent
+clause refutes their Lemmas~6.5 and~6.6 (Lemma~\ref{lem:divergent-star}).
+Their Theorem~6.11, a completeness theorem for multiplicative linear logic
+with the mix rule, fails, and so does their Lemma~6.8, on which its proof
+rests (Propositions~\ref{prop:empty-basis}, \ref{prop:axiom-basis}
+and~\ref{prop:two-ray-basis}). For one basis of interpretation their
+soundness theorem, Theorem~6.7, fails too
+(Proposition~\ref{prop:two-ray-basis}). Their definitions and results are
+cited with their numbers, as theirs. For their own notions we keep their
+words and their notation, with ours beside them.
+
+% ---------------------------------------------------------------------------
+\subsection{Reading the definitions}\label{app:reading}
+% ---------------------------------------------------------------------------
+
+\paragraph{Words, scope and saturation.}
+We read Eng and Seiller's definitions \cite{EngSeiller2022} through the
+appendix \emph{ES2022's definitions} of \PaperI, which calls their paper
+ES2022: its dictionary of their words, its encoding of their terms, and its
+three statements of scope, under which colours occur only at the head of a
+ray, a selection of colours is a set of symbols, and the links of a diagram
+are disjoint. In that dictionary a star is a clause, a ray an expression, a
+coloured ray a literal and an uncoloured ray a term, which as an expression
+is a plain term; a colour is a signed symbol, a constellation a plain
+programme, a diagram an interaction and an actualisation a plain
+residual. We write an encoded term as Eng and Seiller
+write the term. Their execution keeps the diagrams that are saturated,
+which means maximal, and correct, which means solvable. By the fact \emph{Structural maximality is maximality} of
+\PaperI, a connected interaction over a plain programme $P$, admissible on
+a set of symbols $A$, is maximal exactly when it is complete on $A$
+relative to the obligations $\ob(P)$; these require on $A$ the literals
+that have a partner in $P$ (\PaperI, Definition \emph{The two
+completions}). So we read the execution of a constellation on all colours
+through the classes of the interactions over its plain programme that are
+accepted on all symbols under structural maximality, each with its plain
+residual.
+
+\paragraph{Orthogonality and behaviours.}
+Eng and Seiller's Section~6.1 uses $\perp^{\mathrm{fin}}$ ``exclusively''
+\cite[p.~53]{EngSeiller2022}, on all colours, since they omit the selection
+``when considering all colours'' \cite[p.~45]{EngSeiller2022}. In this
+appendix a constellation is a plain programme with countably many indices,
+and $\mathcal{U}$ is the set of all of them. The \emph{classes} of a plain
+programme $P$ are those of its interactions accepted on all symbols under
+structural maximality: a literal of an instance is \emph{required in $P$},
+and must be linked, exactly when it has a partner in $P$. A plain programme
+is \emph{strongly normalising} on counts when it has finitely many classes,
+and on sets when its classes have finitely many plain residuals. For plain
+programmes $T$ and $P$, we read Eng and Seiller's $\perp^{\mathrm{fin}}$ as
+\[
+  T \perp P \iff T + P \text{ is strongly normalising},
+\]
+on counts or on sets; in this appendix $\perp$ is this relation, not the
+orthogonality of Section~\ref{sec:observation}. So $P$ is strongly
+normalising exactly when $P \perp \zs$, for the empty programme $\zs$. The
+relation $\perp$ is symmetric. It does not change when the indices are
+renamed, when a clause is given by another list of its configuration, or
+under a \emph{relabelling}, a bijection of the symbols applied to every
+clause, which carries partners, accepted interactions and their plain
+residuals along.
+
+For a set $\mathbf{A}$ of constellations, $\mathbf{A}^\perp$ is the set of
+the constellations orthogonal to every member of $\mathbf{A}$
+\cite[p.~45]{EngSeiller2022}, and a \emph{behaviour} is a set
+$\mathbf{B}^\perp$ \cite[Def.~5.11]{EngSeiller2022}; in this paper closed
+predicates play their part (Section~\ref{sec:polars}). As $\perp$ is
+symmetric, $\mathbf{A} \subseteq \mathbf{A}^{\perp\perp}$, the orthogonal
+reverses inclusions, and $\mathbf{A}^{\perp\perp\perp} = \mathbf{A}^\perp$,
+as in Lemma~\ref{lem:polars}; so the behaviours are the sets with
+$\mathbf{A} = \mathbf{A}^{\perp\perp}$ \cite[Prop.~5.13]{EngSeiller2022}.
+Renaming the indices of a member of a behaviour, or changing the lists
+that give its clauses, gives a member of the behaviour; and
+$\rho(\mathbf{A}^\perp) = \rho(\mathbf{A})^\perp$ for a relabelling
+$\rho$.
+
+\paragraph{Disjointness, tensor and par.}
+Two behaviours $\mathbf{A}$ and $\mathbf{B}$ are \emph{disjoint} for a set
+$C'$ of colours when $\Phi_A \Cap_{C'} \Phi_B$ is empty for all $\Phi_A
+\in \mathbf{A}$ and $\Phi_B \in \mathbf{B}$
+\cite[Def.~5.14]{EngSeiller2022}; they leave $C'$ open, and we read it as a
+set of symbols. Their Definition~3.15 calls a variable accessible from a
+constellation when a path of the dependency graph leads from a star of that
+constellation to a ray that contains the variable, and $\Phi \Cap_{C'}
+\Phi'$ is the set of the variables accessible from both $\Phi$ and $\Phi'$
+\cite[Def.~3.15, p.~28]{EngSeiller2022}. We read the paths as walks with at
+least one edge, in the dependency graph of $\Phi \uplus \Phi'$ for $C'$,
+whose edges come from pairs of rays that are dual for $C'$; duality for
+$C'$ asks both rays to have a colour in $C'$
+\cite[Def.~2.11]{EngSeiller2022}. We use one consequence: if no ray of
+$\Phi$ is dual for $C'$ to a ray of $\Phi \uplus \Phi'$, then no edge has
+an end in $\Phi$, no walk with an edge starts there, and $\Phi \Cap_{C'}
+\Phi'$ is empty.
+
+For disjoint behaviours, their Definitions~5.15, 5.16 and~5.18 set
+\begin{leftdisplay}
+&\mathbf{A} \odot \mathbf{B} := \{P + Q : P \in \mathbf{A},\ Q \in
+  \mathbf{B}\},\\
+&\mathbf{A} \otimes \mathbf{B} := (\mathbf{A} \odot
+  \mathbf{B})^{\perp\perp}, \qquad
+  \mathbf{A} \parr \mathbf{B} := (\mathbf{A}^\perp \otimes
+  \mathbf{B}^\perp)^\perp;
+\end{leftdisplay}
+we take the par to be defined when, in addition, $\mathbf{A}^\perp$ and
+$\mathbf{B}^\perp$ are disjoint, as its right side requires. These are
+their tensor and par, not those of Section~\ref{sec:tensor}. To the end of
+this appendix, $\emptyset$ is the empty set of constellations, not the
+empty programme $\zs$.
+
+\paragraph{Bases.}
+Their Definition~6.1 reads: ``A basis of interpretation is a function
+$\Omega$ producing a behaviour $\Omega(A, i, t)$ when given a formula $A \in
+\mathcal{F}_{\mathrm{MLL}}$, a natural number $i$ (index of occurrence) and
+a term $t \in \mathrm{Addr}_x(\mathcal{S})$ (cf.\ Definition~4.9). A basis
+of interpretation has to satisfy the condition that $\Omega(A, i, t) +
+[+t.p_A(t), +t.p_B(u)] = \Omega(B, j, u)$ when $i = j$ and otherwise
+$\Omega(A, i, t)$ and $\Omega(B, j, u)$ are disjoint, such that $\mathbf{A}
++ \phi = \{\Phi + \phi \mid \Phi \in \mathbf{A}\}$ for a behaviour
+$\mathbf{A}$ and a star $\phi$'' \cite[p.~53]{EngSeiller2022}. Here $\sy t$
+is their colour of tests, $\sy p_A$ is the symbol of a conclusion $A$, and
+a path is a variable or a term $\mathtt{l} \cdot u$ or $\mathtt{r} \cdot u$
+for a path $u$, with their binary symbol $\cdot$ (their Definition~4.9); so
+the ray $+t.p_A(\mathtt{l} \cdot X)$ is the literal $\sy t^+(\sy
+p_A(\mathtt{l} \cdot x))$. As their Definition~6.2 uses bases, $A$ is the
+conclusion in which an atom $X_i$ or $X_i^\perp$ lies, and $t$ is the path
+to it. We call $(A, i, t)$ a \emph{location}, the word of their passage
+quoted below; a location marks a leaf of the sequent, in the sense of
+Section~\ref{sec:proofs}. For locations $\alpha = (A, i, t)$ and $\beta =
+(B, j, u)$, the star of the definition is the clause
+\[
+  w_{\alpha\beta} := [\sy t^+(\sy p_A(t)), \sy t^+(\sy p_B(u))].
+\]
+We read its condition, for all locations $\alpha$ and $\beta$ with the same
+index, in three ways:
+\begin{leftdisplay}
+&\rowlabel{equality} && \Omega(\alpha) + w_{\alpha\beta} = \Omega(\beta),
+  \text{ as printed;}\\
+&\rowlabel{inclusion} && \Omega(\alpha) + w_{\alpha\beta} \subseteq
+  \Omega(\beta);\\
+&\rowlabel{relabelling} && \Omega(\beta) = \rho(\Omega(\alpha))
+  \text{ for a relabelling } \rho,
+\end{leftdisplay}
+each with $\Omega(\alpha)$ and $\Omega(\beta)$ disjoint when their indices
+differ. \cond{Equality} implies \cond{inclusion}, and \cond{inclusion} is
+how the proof of their Theorem~6.7 uses the definition, at the locations
+$(X_i, i, X)$ and $(X_i^\perp, i, X)$ of an axiom: for $\Phi_2 \in
+\Omega(X_i^\perp, i, X)$, ``we have $\Phi^{\mathrm{ax}}_{\mathcal{S}} \uplus
+\Phi_2 \in \Omega(X_i, i, X)$'' \cite[p.~54]{EngSeiller2022}.
+\cond{Relabelling} follows the text before the definition: ``Two behaviours
+$X_i(t)$ and $X_i(u)$ with $t \neq u$ represent the same atom at different
+locations and should correspond to the same behaviour modulo conjugation''
+\cite[p.~53]{EngSeiller2022}. A relabelling is a conjugation, ``a function
+replacing the rays of a constellation such that it preserves its
+structure'' \cite[Def.~5.5, p.~46]{EngSeiller2022}, so a basis that
+satisfies \cond{relabelling} also satisfies the condition read with
+conjugations.
+
+\paragraph{Interpretations.}
+For a conclusion $C$, their Definition~6.2 sets $\lb C, X_i, t\rb :=
+\Omega(C, i, t)$ and $\lb C, X_i^\perp, t\rb := \Omega(C, i, t)^\perp$,
+interprets $A \otimes B$ and $A \parr B$ at $t$ by the tensor and the par of
+the interpretations of $A$ at $\mathtt{l} \cdot t$ and of $B$ at
+$\mathtt{r} \cdot t$, and sets $\lb C\rb := \lb C, C, X\rb$ and $\lb \vdash
+C_1, \ldots, C_n\rb := \lb C_1\rb \parr \cdots \parr \lb C_n\rb$
+\cite[p.~53]{EngSeiller2022}. For an axiom this gives $\lb \vdash X_i,
+X_i^\perp\rb = \Omega(X_i, i, X) \parr \Omega(X_i^\perp, i, X)^\perp$ (their
+Remark~6.3). These brackets are not those of the measurement
+(Section~\ref{sec:measurement}), which this appendix does not use.
+
+\paragraph{Addresses and interfaces.}
+Read in this way, Eng and Seiller place all the atoms of a sequent on one
+symbol, $\sy t$, and tell them apart by their arguments $\sy p_A(t)$, which
+carry the conclusion $A$ and the address $t$ of the atom in it;
+Section~\ref{sec:proofs} gives each leaf a symbol of its own. With variables, unification computes maps between \tgt\ types that
+relate the two.
+
+\begin{example}[Constructors and addresses]\label{ex:constructors}
+Take the interfaces $\{\sy a\}$, $\{\sy b\}$ and $\{\sy c\}$ with the sign
+$+$, recall that $\sy f(t) := (\sy f, t)$, and let
+\begin{leftdisplay}
+&M := [\, \sy a^-(y),\ \sy b^+(\sy f(y)) \,] \colon \{\sy a\} \to
+  \{\sy b\},\\
+&N := [\, \sy b^-(\sy f(y)),\ \sy c^+(y) \,] \colon \{\sy b\} \to
+  \{\sy c\}.
+\end{leftdisplay}
+For a ground term $t$, $M \circ [\sy a^+(t)] = [\sy b^+(\sy f(t))]$ and
+$[\sy b^-(\sy f(t))] \circ M = [\sy a^-(t)]$. At the focus $\Fone$, let
+$B_t := \ival{\pol\eqto{x_t}}{\pol\eqto{x_t}}$ be the \tgt\ type on $\{\sy
+a\}$ whose points meet the test $x_t := [\sy a^-(t)]$ in an outcome of
+augmentation $1$, and define $B_{\sy f(t)}$ on $\{\sy b\}$ in the same way,
+with the test $[\sy b^-(\sy f(t))]$. By transfer
+(Lemma~\ref{lem:transfer}), $[\sy b^-(\sy f(t))] \circ (M \circ u) = x_t
+\circ u$ for every point $u$ of $\{\sy a\}$, so $M$ sends the points of
+$B_t$ to points of $B_{\sy f(t)}$, and it is a map $B_t \to B_{\sy f(t)}$
+(Theorem~\ref{thm:intervals}(4)). In the same way $N$ is a map from
+$B_{\sy f(t)}$ to the \tgt\ type $B_t$ defined on $\{\sy c\}$, with the
+test $[\sy c^-(t)]$. Moreover $N \circ M = [\sy a^-(y), \sy c^+(y)]$ is
+the wire from $\sy a$ to $\sy c$, the identity of $\{\sy a\}$ once $\sy c$
+is relabelled $\sy a$, while $M \circ N$, with $M$ relabelled to go from
+$\{\sy c\}$ to a copy $\{\sy b'\}$ of $\{\sy b\}$, is $[\sy b^-(\sy f(y)),
+\sy b'^+(\sy f(y))]$, which is not the wire $[\sy b^-(y), \sy b'^+(y)]$:
+$B_t$ is a retract of $B_{\sy f(t)}$.
+
+In the same way, let
+\begin{leftdisplay}
+&M' := [\, \sy a^-(y),\ \sy c^+(\sy l(y)) \,] + [\, \sy b^-(y),\ \sy c^+(\sy
+  r(y)) \,] \colon \{\sy a, \sy b\} \to \{\sy c\},\\
+&N' := [\, \sy c^-(\sy l(y)),\ \sy a'^+(y) \,] + [\, \sy c^-(\sy r(y)),\
+  \sy b'^+(y) \,] \colon \{\sy c\} \to \{\sy a', \sy b'\}.
+\end{leftdisplay}
+Then $N' \circ M' = [\sy a^-(y), \sy a'^+(y)] + [\sy b^-(y), \sy b'^+(y)]$,
+the identity of $\{\sy a, \sy b\}$ once $\sy a'$ and $\sy b'$ are
+relabelled $\sy a$ and $\sy b$, while, with $M'$ relabelled to go from
+$\{\sy a', \sy b'\}$ to a copy $\{\sy c'\}$ of $\{\sy c\}$,
+\[
+  M' \circ N' = [\sy c^-(\sy l(y)), \sy c'^+(\sy l(y))] + [\sy c^-(\sy
+  r(y)), \sy c'^+(\sy r(y))]
+\]
+is not the wire $[\sy c^-(y), \sy c'^+(y)]$: the interface $\{\sy a, \sy
+b\}$ is a retract of $\{\sy c\}$. These are Girard's partial isometries
+$p(x) \mapsto p(xg)$ and $p(x) \mapsto p(xd)$ \cite[\S5.9]{Girard1995GoI3},
+and $M' \circ N'$ is the projection that, for their binary forms, Girard
+observes is not $1$, ``because there are terms that unify neither with
+$xg$ nor with $xd$'' \cite[\S5.8]{Girard1995GoI3}.
+\end{example}
+% status: computed, check C10 of Appendix B
+
+To pull a \tgt\ type back along a morphism $r \colon S \to R$, read tests
+through $r$. For a predicate $X$ on the tests of $R$, let $X \circ r$ be
+the predicate on the tests of $S$ satisfied by the tests $x \circ r$ with
+$X(x)$:
+\[
+  (X \circ r)(y) := (x : \Test(R)) \times X(x) \times (y = x \circ r).
+\]
+Then $X \circ r \le Y$ says that $x \circ r$ satisfies $Y$ whenever $x$
+satisfies $X$, the meaning that Section~\ref{sec:polars} gives it.
+
+\begin{lemma}[Inverse images]\label{lem:inverse-image}
+Fix a focus. Let $r \colon S \to R$ be a morphism and $A = \ival{U}{U}$ a
+\tgt\ type on $R$, and let $V(v) := U(r \circ v)$ for the points $v$ of
+$S$. Then $V = \pol(X \circ r)$ for every predicate $X$ on the tests of $R$
+with $U = \pol(X)$, such as $X = \pol(U)$. So $r^* A := \ival{V}{V}$ is a
+\tgt\ type, and $r$ is a map $r^* A \to A$. If $r \circ i = \mathrm{id}_R$
+for a morphism $i \colon R \to S$, then $i$ is a map $A \to r^* A$, and $A$
+is a retract of $r^* A$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $U = \pol(X)$. By transfer (Lemma~\ref{lem:transfer}), $(x \circ r)
+\circ v = x \circ (r \circ v)$ for every test $x$ of $R$ and point $v$ of
+$S$. So $v$ passes every test $x \circ r$ with $X(x)$ exactly when $r \circ
+v$ passes every test $x$ with $X(x)$: $\pol(X \circ r)(v)$ exactly when
+$U(r \circ v)$. As $U$ is closed, $U = \pol(\pol(U))$, so $X = \pol(U)$ is
+one such predicate. Then $V$ is a polar, hence closed
+(Lemma~\ref{lem:polars}(3)), and $\ival{V}{V}$ is \tgt\
+(Theorem~\ref{thm:intervals}(4)). Between \tgt\ types the point condition
+makes a morphism a map (Theorem~\ref{thm:intervals}(4)), and $r \circ V \le
+U$ holds by the definition of $V$. If $r \circ i = \mathrm{id}_R$, then
+$r \circ (i \circ u) = u$ for every point $u$ of $R$ (Theorem~\ref{thm:prog}),
+so $i \circ U \le V$, and $i$ is a map $A \to r^* A$ with $r \circ i =
+\mathrm{id}_R$: $A$ is a retract of $r^* A$.
+\end{proof}
+
+If $U = \pol(X)$ for a predicate $X$ that finitely many tests satisfy, then
+finitely many tests satisfy $X \circ r$. With $r = N'$ and $i = M'$, and
+$\{\sy a', \sy b'\}$ relabelled $\{\sy a, \sy b\}$, every \tgt\ type on
+$\{\sy a, \sy b\}$ is therefore a retract of a \tgt\ type on the single
+symbol $\sy c$, and if its points are the polar of finitely many tests, so
+are those of its inverse image. Eng and Seiller interpret the subformulas
+of a formula at the addresses $\mathtt{l} \cdot t$ and $\mathtt{r} \cdot t$
+of one symbol \cite[Def.~6.2]{EngSeiller2022}; the lemma relates such
+addresses to interfaces of several symbols.
+
+\paragraph{The statements.}
+A constellation is \emph{proof-like} for a sequent $\vdash \Gamma$ ``if it
+is made of binary stars only'' and its rays are the addresses of the atoms
+of $\Gamma$, ``i.e.\ it is a binary linking of atoms in $\Gamma$'' (their
+Definition~6.9); it plays the part of the series of a linking. The
+\emph{vehicle} $\Phi^{\mathrm{ax}}_{\mathcal{S}}$ of a proof net
+$\mathcal{S}$ has one star for each axiom of $\mathcal{S}$, which joins the
+addresses of the axiom's two atoms (their Definition~4.17); it plays the
+part of the series of a proof net. Their Definition~4.17 leaves the vehicle
+uncoloured, their Example~6.10 colours a proof-like constellation with $c$,
+and the proof of their Theorem~6.7 colours the vehicle with $t$; we colour
+both with $\sy t$, as their Definition~6.1 does, and compare them up to
+colour. The statements are \cite[pp.~54--56]{EngSeiller2022}:
+\begin{itemize}
+\item Lemma~6.5: ``If $\mathbf{A}$ is a pre-behaviour then
+  $\mathbf{A}^\perp \neq \emptyset$.''
+\item Lemma~6.6: ``If $\mathbf{A}$ is a behaviour and $\Phi \in
+  \mathbf{A}$ then $|\mathrm{Ex}(\Phi)| < \infty$.''
+\item Theorem~6.7: ``Let $\vdash \mathcal{S} : \Gamma$ be an MLL+MIX
+  proof-net and $\Omega$ a basis of interpretation. We have
+  $\mathrm{Ex}(\Phi^{\mathrm{ax}}_{\mathcal{S}} \uplus
+  \Phi^{\mathrm{cut}}_{\mathcal{S}}) \in \lb \vdash \Gamma\rb_\Omega$.''
+\item Lemma~6.8: ``Let $\Omega$ be a basis of interpretation and $\vdash
+  \Gamma$ an MLL sequent. Then, we have $\mathrm{Tests}(\vdash \Gamma)
+  \subseteq \lb \vdash \Gamma\rb^{\perp^{\mathrm{fin}}}_\Omega$.'' Here
+  $\mathrm{Tests}(\vdash \Gamma)$ has one test for each switching of
+  $\vdash \Gamma$ (their Definition~5.4).
+\item Theorem~6.11: ``If a constellation $\Phi \in \lb \vdash
+  \Gamma\rb_\Omega$ is proof-like w.r.t.\ $\vdash \Gamma$, then there
+  exists an MLL+MIX proof-net $\vdash \mathcal{S} : \Gamma$ such that $\Phi
+  = \Phi^{\mathrm{ax}}_{\mathcal{S}}$.''
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\subsection{Counterexamples}\label{app:counterexamples}
+% ---------------------------------------------------------------------------
+
+\begin{lemma}[A divergent clause]\label{lem:divergent-star}
+Let $\sigma := [\sy a^-(x), \sy a^+(x), \sy q(x)]$, whose last expression
+is a plain term. On counts and on sets, $\sigma \perp P$ holds for no plain
+programme $P$. Hence $\mathcal{U}^\perp = \emptyset$, so that $\emptyset =
+\mathcal{U}^\perp$ and $\mathcal{U} = \emptyset^\perp$ are behaviours, and
+Lemmas~6.5 and~6.6 of Eng and Seiller fail: $\{\sigma\}^\perp =
+\mathcal{U}^\perp = \emptyset$, and the behaviour $\mathcal{U}$ contains
+$\sigma$, which is not strongly normalising.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+In $\sigma + P$ the two literals of $\sigma$ are complementary, once
+renamed apart, so both are required. For $n \ge 1$, take $n$ instances of
+$\sigma$ in a cycle, the $\sy a^+(x)$ of each linked to the $\sy a^-(x)$
+of the next; for $n = 1$ this is a link inside one instance. The
+interaction links all its literals, and it is solved by identifying all
+its variables, so it is accepted; its plain residual is $[\sy q(x), \ldots,
+\sy q(x)]$, with $n$ expressions. These plain residuals are different
+configurations, so $\sigma + P$ has infinitely many classes, with
+infinitely many plain residuals. For $P = \zs$, $\sigma$ is not strongly
+normalising. As $\sigma \in \mathcal{U}$, $\mathcal{U}^\perp \subseteq
+\{\sigma\}^\perp = \emptyset$; and $\emptyset^\perp = \mathcal{U}$.
+\end{proof}
+
+The proof of their Lemma~6.5 takes a constellation whose rays are all
+uncoloured, our plain terms, to be orthogonal to every constellation; no
+constellation is orthogonal to $\sigma$.
+
+\begin{proposition}[The empty basis]\label{prop:empty-basis}
+Let $\Omega_\emptyset$ give $\emptyset$ at every location, and let
+$\Gamma := X_1, X_1^\perp, X_1 \otimes X_1^\perp$, with $\sy p_1$, $\sy
+p_2$ and $\sy p_3$ the symbols of its three conclusions. On counts and on
+sets, and for every set $C'$:
+\begin{enumerate}
+\item $\Omega_\emptyset$ is a basis of interpretation in each of the
+  readings \cond{equality}, \cond{inclusion} and \cond{relabelling};
+\item $\lb \vdash \Gamma\rb = \mathcal{U}$, with each tensor and par
+  defined, whichever way the pars are bracketed;
+\item the constellation
+  \[
+    w_\Gamma := [\sy t^+(\sy p_1(x)), \sy t^+(\sy p_2(x))]
+      + [\sy t^+(\sy p_3(\mathtt{l} \cdot x)),
+      \sy t^+(\sy p_3(\mathtt{r} \cdot x))]
+  \]
+  is proof-like for $\vdash \Gamma$ and lies in $\lb \vdash \Gamma\rb$,
+  but it is the vehicle of no MLL+MIX proof net, so Theorem~6.11 of Eng
+  and Seiller fails;
+\item $\lb \vdash \Gamma\rb^\perp = \lb \vdash X_1^\perp\rb^\perp =
+  \emptyset$, while $\mathrm{Tests}(\vdash \Gamma)$ and $\mathrm{Tests}(\vdash
+  X_1^\perp)$ each have one member, so their Lemma~6.8 fails.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The empty set is a behaviour (Lemma~\ref{lem:divergent-star}). Each
+reading holds, since $\emptyset + w_{\alpha\beta} = \emptyset$ and
+$\rho(\emptyset) = \emptyset$; and two behaviours, one of which is empty,
+are disjoint for every $C'$.
+
+(2) We have $\lb X_1\rb = \Omega_\emptyset(X_1, 1, X) = \emptyset$, $\lb
+X_1^\perp\rb = \Omega_\emptyset(X_1^\perp, 1, X)^\perp = \mathcal{U}$ and
+$\lb X_1 \otimes X_1^\perp\rb = \emptyset \otimes \mathcal{U}$. Since
+$\emptyset \odot \mathcal{U} = \mathcal{U} \odot \emptyset = \emptyset$ and
+$\emptyset^{\perp\perp} = \mathcal{U}^\perp = \emptyset$,
+\begin{leftdisplay}
+\emptyset \otimes \mathcal{U} &= \mathcal{U} \otimes \emptyset =
+  \emptyset,\\
+\emptyset \parr \mathcal{U}
+  &= (\mathcal{U} \otimes \emptyset)^\perp = \mathcal{U},
+  \qquad
+  \mathcal{U} \parr \emptyset
+  = (\emptyset \otimes \mathcal{U})^\perp = \mathcal{U}.
+\end{leftdisplay}
+So both bracketings of $\lb \vdash \Gamma\rb = \emptyset \parr \mathcal{U}
+\parr \emptyset$ give $\mathcal{U}$. Each tensor and par here combines
+$\emptyset$ with $\mathcal{U}$, whose orthogonals are $\mathcal{U}$ and
+$\emptyset$, so each is defined, by~(1).
+
+(3) The rays of $w_\Gamma$ are the addresses of the four atoms of $\Gamma$,
+two to a star, so $w_\Gamma$ is proof-like, and it lies in $\mathcal{U}$.
+Its second star joins the two atoms of $X_1 \otimes X_1^\perp$. A proof net
+is the translation of a sequent calculus proof (their Definition~4.6), and
+each star of its vehicle joins the two atoms of an axiom of the proof. In a
+sequent calculus proof, the atoms of $A$ and those of $B$ in a tensor $A
+\otimes B$ come from the two premises of the rule that introduces it, and
+no axiom lies above both. So no vehicle has the second star of $w_\Gamma$.
+
+(4) By~(2), $\lb \vdash \Gamma\rb = \mathcal{U}$, and $\lb \vdash
+X_1^\perp\rb = \Omega_\emptyset(X_1^\perp, 1, X)^\perp = \mathcal{U}$; so
+both orthogonals are $\mathcal{U}^\perp = \emptyset$
+(Lemma~\ref{lem:divergent-star}). Neither sequent has a par, so each has
+one switching and so one test (their Definition~5.4). The sequent $\vdash
+X_1^\perp$, with a single atom, meets the proviso of their
+Definition~5.4 that all variables be distinct, however it is read.
+\end{proof}
+
+\begin{lemma}[Theorem~6.7 at an axiom]\label{lem:axiom-case}
+For a basis $\Omega$ and an index $i$, let $\alpha = (X_i, i, X)$ and
+$\beta = (X_i^\perp, i, X)$ be the locations of the axiom $\vdash X_i,
+X_i^\perp$, and $w := w_{\alpha\beta}$ its vehicle. If $\lb \vdash X_i,
+X_i^\perp\rb$ is defined then, on counts and on sets, Theorem~6.7 of Eng
+and Seiller holds for this axiom if and only if $\Omega(\beta) + w
+\subseteq \Omega(\alpha)$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The axiom has no cut, and the two literals of $w$ are positive, so neither
+is required in $w$: the accepted interactions over $w$ are its single
+instances, and it has one class, whose plain residual is the configuration
+of $w$. As renaming indices and changing the lists that give clauses keep
+the members of a behaviour, Theorem~6.7 says here that $w \in \lb \vdash X_i,
+X_i^\perp\rb$. With $\mathbf{A} := \Omega(\alpha)$ and $\mathbf{B} :=
+\Omega(\beta) = \mathbf{B}^{\perp\perp}$, their Remark~6.3 and the
+definitions give
+\[
+  \lb \vdash X_i, X_i^\perp\rb
+  = \mathbf{A} \parr \mathbf{B}^\perp
+  = (\mathbf{A}^\perp \otimes \mathbf{B})^\perp
+  = (\mathbf{A}^\perp \odot \mathbf{B})^{\perp\perp\perp}
+  = (\mathbf{A}^\perp \odot \mathbf{B})^\perp.
+\]
+So $w$ lies in it if and only if $w \perp P + Q$ for all $P \in
+\mathbf{A}^\perp$ and $Q \in \mathbf{B}$, that is, $P \perp Q + w$; that
+is, if and only if $Q + w \in \mathbf{A}^{\perp\perp} = \mathbf{A}$ for
+every $Q \in \mathbf{B}$.
+\end{proof}
+
+Nonempty bases need two tools. The first is a counter, which links any
+number of clauses into a chain.
+
+\begin{lemma}[A counter]\label{lem:counter}
+Let $\ell$ be a literal in which the variable $y$ does not occur, $Q$ a
+plain programme, and $\sy a \ne \sy b$ two symbols that are neither the
+symbol of $\ell$ nor that of a literal of $Q$. With $\opp{\ell}$ for
+$\ell$ with its sign changed, let
+\begin{leftdisplay}
+\mathrm{Count}_\ell &:= Z + N + H + S + M, \quad\text{where}\\
+Z &:= [\sy a^+(\sy 0)], \quad N := [\sy a^-(y), \sy a^+(\sy s(y)),
+  \sy q(y)], \quad H := [\sy a^-(y), \opp{\ell}],\\
+S &:= [\ell, \sy b^+(\sy 0)], \quad M := [\sy b^-(y), \sy b^+(\sy s(y))].
+\end{leftdisplay}
+If no literal of $Q$ is complementary to $\opp{\ell}$, every accepted
+interaction over $\mathrm{Count}_\ell + Q$ consists of instances of clauses
+of $Q$ and is accepted over $Q$; so $\mathrm{Count}_\ell + Q$ is strongly
+normalising when $Q$ is, on counts and on sets. For every $k \ge 0$, the
+\emph{chain} of $Z$, $k$ instances of $N$ and $H$, each $\sy a^+$ linked to
+the $\sy a^-$ of the next, is solvable and links all its literals but
+$\opp{\ell}$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Every literal of $\mathrm{Count}_\ell$ has a partner in it, so it is
+required in $\mathrm{Count}_\ell + Q$. Let $\delta$ be an accepted
+interaction over $\mathrm{Count}_\ell + Q$. Its literals on $\sy b$ are
+then all linked, each link joining a $\sy b^+$ to a $\sy b^-$; an instance
+of $S$ has one $\sy b^+$ and no $\sy b^-$, and one of $M$ one of each, so
+$\delta$ has no instance of $S$. The literal $\opp{\ell}$ of an instance of
+$H$ could then be linked to nothing: other instances of $H$ have the same
+literal, $Q$ has no partner of it, and the other literals of $Z$, $N$, $H$
+and $M$ are on $\sy a$ and $\sy b$. So $\delta$ has no instance of $H$,
+and, counting links on $\sy a$ in the same way, none of $Z$. Instances of
+$N$ can then be linked only to each other, and so can those of $M$. As
+$\delta$ is connected and their literals are linked, an instance of $N$ in
+$\delta$ would make $\delta$ a cycle of instances of $N$, whose equations
+$y_{j+1} \eqd \sy s(y_j)$ around the cycle have no solution; and likewise
+for $M$. So $\delta$ consists of instances of clauses of $Q$. A literal
+with a partner in $Q$ has one in $\mathrm{Count}_\ell + Q$, so $\delta$ is
+accepted over $Q$. Isomorphisms of such interactions are the same for both
+programmes, so the classes of $\mathrm{Count}_\ell + Q$ are among those of
+$Q$, with the same plain residuals. The chain is solved by sending the
+variable $y$ of its $j$-th instance of $N$ to $\sy s^{j-1}(\sy 0)$ and that
+of $H$ to $\sy s^k(\sy 0)$.
+\end{proof}
+
+The second tool makes such bases disjoint from every behaviour.
+
+\begin{lemma}[Positive generators]\label{lem:positive-generators}
+Suppose that the set $\Sym$ of symbols is infinite, and let $\mathcal{H}$
+be a set of finite plain programmes whose literals are all positive, with
+the symbol $\sy t$. On counts, every member of $\mathcal{H}^{\perp\perp}$
+is strongly normalising, and its literals all have the symbol $\sy t$.
+Hence, if $C'$ does not contain $\sy t$, $\mathcal{H}^{\perp\perp}$ is
+disjoint for $C'$ from every behaviour.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+No two literals of a member $G$ of $\mathcal{H}$ are complementary, so
+every accepted interaction over $G$ is one instance, and $G$ is strongly
+normalising: $\zs \in \mathcal{H}^\perp$. So every member of
+$\mathcal{H}^{\perp\perp}$ is orthogonal to $\zs$, that is, strongly
+normalising. Likewise, if each clause of a finite plain programme $K$ is a
+single literal, a connected interaction over $K + G$ is an instance of a
+clause of $G$ with instances of clauses of $K$ linked to some of its
+literals, or one or two instances of clauses of $K$: an instance of a
+clause of $K$ has one literal, so it lies in at most one link, and two
+instances of clauses of $G$ cannot be linked. So $K + G$ is strongly
+normalising.
+
+Let $P \in \mathcal{H}^{\perp\perp}$ have a clause $\sigma$ with a literal
+$\eta = c^s(v)$, where $c \ne \sy t$. We find $\Psi \in \mathcal{H}^\perp$
+such that $P + \Psi$ is not strongly normalising, a contradiction. Let
+$\theta$ send the variables of $\sigma$ to distinct constants that do not
+occur in $\sigma$; then $u[\theta] = u'[\theta]$ implies $u = u'$ for terms
+$u$ and $u'$ of $\sigma$. Call $[f^{\bar s'}(u[\theta])]$, where $\bar s'$
+is the sign opposite to $s'$, the \emph{cap} of a literal $f^{s'}(u)$ of
+$\sigma$; it is complementary to that literal.
+
+\emph{Case A: $\sigma$ has no literal $c^{\bar s}(v)$.} Let $\ell :=
+c^s(v[\theta])$, let $K$ consist of the caps of the literals of $\sigma$
+other than $\eta$, one for each position, and let $\Psi :=
+\mathrm{Count}_\ell + K$, with $\sy a \ne \sy b$ different from $\sy t$
+and from the symbols of the literals of $\sigma$. A cap complementary to
+$\opp{\ell} = c^{\bar s}(v[\theta])$ would be that of a literal $c^{\bar
+s}(u)$ of $\sigma$ with $u[\theta] = v[\theta]$, that is, $u = v$, which
+this case excludes; and the literals of $G \in \mathcal{H}$ are on $\sy t$.
+So, by Lemma~\ref{lem:counter} with $Q = K + G$, $\Psi + G$ is strongly
+normalising, and $\Psi \in \mathcal{H}^\perp$. But for every $k$, the chain
+with $\opp{\ell}$ linked to $\eta$, and each other literal of $\sigma$
+linked to its cap, is an accepted interaction over $P + \Psi$: it links all
+its literals, and it is solved by the solution of the chain together with
+$\theta$ on $\sigma$. These interactions have different numbers of
+instances, so $P + \Psi$ has infinitely many classes.
+
+\emph{Case B: $\sigma$ has a literal $\eta' = c^{\bar s}(v)$.} Let $\Psi$
+consist of the caps of the literals of $\sigma$ other than $\eta$ and
+$\eta'$, one for each position. Then $\Psi + G$ is strongly normalising for
+every $G \in \mathcal{H}$, so $\Psi \in \mathcal{H}^\perp$. For $n \ge 1$,
+$n$ instances of $\sigma$ in a cycle, $\eta$ of each linked to $\eta'$ of
+the next, with every other literal linked to its cap, form an accepted
+interaction over $P + \Psi$, solved by $\theta$ on every instance. So $P +
+\Psi$ has infinitely many classes.
+
+So the literals of a member of $\mathcal{H}^{\perp\perp}$ are all on $\sy
+t$. If $C'$ does not contain $\sy t$, no ray of such a member $\Phi$ has a
+colour in $C'$, so none is dual for $C'$ to a ray, and $\Phi \Cap_{C'}
+\Phi'$ is empty for every constellation $\Phi'$
+(Section~\ref{app:reading}).
+\end{proof}
+
+\begin{proposition}[The basis of axiom links]\label{prop:axiom-basis}
+Let $\mathcal{L}$ be the set of the finite plain programmes whose clauses
+all have the form $w_{\alpha\beta}$, for locations $\alpha$ and $\beta$, and
+let $\Omega_{\mathrm{ax}}$ give $\mathcal{L}^{\perp\perp}$ at every
+location.
+\begin{enumerate}
+\item On counts and on sets, $\Omega_{\mathrm{ax}}$ satisfies the
+  conditions of \cond{inclusion} and \cond{relabelling} at locations with
+  the same index, but not that of \cond{equality}.
+\item Suppose that $\Sym$ is infinite and that $C'$ does not contain $\sy
+  t$, and read on counts. Then $\Omega_{\mathrm{ax}}$ is a basis of
+  interpretation in the readings \cond{inclusion} and \cond{relabelling},
+  and Theorem~6.7 of Eng and Seiller holds at every axiom. For $C := X_1
+  \otimes X_1^\perp$, the proof-like constellation
+  \[
+    w_C := [\sy t^+(\sy p_C(\mathtt{l} \cdot x)),
+      \sy t^+(\sy p_C(\mathtt{r} \cdot x))]
+  \]
+  lies in $\lb \vdash C\rb$, so their Theorem~6.11 fails.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let $P \in \mathcal{L}^{\perp\perp}$, $T \in \mathcal{L}^\perp$ and $w
+= w_{\alpha\beta}$. For every $\lambda \in \mathcal{L}$, also $\lambda + w
+\in \mathcal{L}$, so $T \perp \lambda + w$, that is, $T + w \perp
+\lambda$. So $T + w \in \mathcal{L}^\perp$, hence $P \perp T + w$, that
+is, $P + w \perp T$; so $P + w \in \mathcal{L}^{\perp\perp}$, which is
+\cond{inclusion}. \cond{Relabelling} holds with $\rho$ the identity.
+\cond{Equality} fails: $\zs \in \mathcal{L} \subseteq
+\mathcal{L}^{\perp\perp}$, while every member of $\mathcal{L}^{\perp\perp}
++ w_{\alpha\beta}$ has a clause.
+
+(2) By Lemma~\ref{lem:positive-generators}, $\mathcal{L}^{\perp\perp}$ is
+disjoint from every behaviour. So $\Omega_{\mathrm{ax}}$ is a basis, and
+the interpretations of an axiom and of $\vdash C$ are defined, since each
+of their tensors and pars has a value of $\Omega_{\mathrm{ax}}$ on one
+side, and so has the tensor in each par. By~(1) and
+Lemma~\ref{lem:axiom-case}, Theorem~6.7 holds at every axiom, since
+$w_{\beta\alpha}$ is $w_{\alpha\beta}$ with its expressions permuted.
+Next, $\lb \vdash C\rb = \mathbf{A}_{\mathtt{l}} \otimes
+\mathbf{A}_{\mathtt{r}}^\perp$, where $\mathbf{A}_{\mathtt{l}}$ and
+$\mathbf{A}_{\mathtt{r}}$, the values at $(C, 1, \mathtt{l} \cdot X)$ and
+$(C, 1, \mathtt{r} \cdot X)$, are both $\mathcal{L}^{\perp\perp}$. Here
+$\zs \in \mathcal{L} \subseteq \mathbf{A}_{\mathtt{l}}$, and $w_C \in
+\mathcal{L}^\perp = \mathbf{A}_{\mathtt{r}}^\perp$, since $w_C + \lambda$,
+whose literals are all positive, has no link and so finitely many classes,
+for $\lambda \in \mathcal{L}$. So $\zs + w_C \in \mathbf{A}_{\mathtt{l}}
+\odot \mathbf{A}_{\mathtt{r}}^\perp \subseteq \lb \vdash C\rb$, and so is
+$w_C$, which is $\zs + w_C$ with its indices renamed. Its one clause joins
+the two atoms of $C$, so it is the vehicle of no proof net (proof of
+Proposition~\ref{prop:empty-basis}).
+\end{proof}
+
+\begin{proposition}[A basis of two-literal clauses]\label{prop:two-ray-basis}
+For a location $\alpha = (A, i, t)$, let $d_\alpha := d$ if the path $t$ is
+$d \cdot u$, and $d_\alpha := \mathtt{l}$ if $t$ is a variable, and let
+\[
+  g_\alpha := [\sy t^+(\sy p_A(d_\alpha \cdot x)),
+    \sy t^+(\sy p_A(d_\alpha \cdot x'))],
+  \qquad
+  \Omega_2(\alpha) := \{g_\alpha\}^{\perp\perp}.
+\]
+Suppose that $\Sym$ is infinite and that $C'$ does not contain $\sy t$,
+and read on counts.
+\begin{enumerate}
+\item $\Omega_2$ is a basis of interpretation in the reading
+  \cond{relabelling}, and the interpretations below are defined.
+\item At every axiom, \cond{inclusion} fails, and so does Theorem~6.7 of
+  Eng and Seiller.
+\item For $C := X_1 \otimes X_1^\perp$ and the constellation $w_C$ of
+  Proposition~\ref{prop:axiom-basis}, $w_C \in \lb \vdash C\rb$, so their
+  Theorem~6.11 fails.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+At each atom of $C$, both rays of $g_\alpha$, which are literals, lie at
+the address of that atom.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \foreach \j in {1, 2, 3, 4} {
+    \node[ts box, minimum width=12mm] (Q\j) at (3.2*\j - 3.2, 0) {$Q_{\j}$};
+  }
+  % odd j: every attachment but o_2, glued to Q_{j+1}
+  \draw[ts link] (Q1.north east) to[bend left=30]
+    node[above, ts symbol] {$o_1, o_3, \ldots$} (Q2.north west);
+  \draw[ts link] (Q3.north east) to[bend left=30]
+    node[above, ts symbol] {$o_1, o_3, \ldots$} (Q4.north west);
+  % even j: o_2 glued to Q_{j+1}
+  \draw[ts link] (Q2.east) -- node[above, ts symbol] {$o_2$} (Q3.west);
+  \draw[ts link] (Q4.south) to[out=-90, in=-90, looseness=0.35]
+    node[below, ts symbol] {$o_2$} (Q1.south);
+\end{tikzpicture}
+\caption{The ring of the proof of Proposition~\ref{prop:two-ray-basis}(3),
+for $k = 4$. Each arc stands for instances of $g_{\mathtt{l}}$ or
+$g_{\mathtt{r}}$, one for each attachment it names, each joining that
+attachment in one copy to the same attachment in the next.}
+\label{typing:fig:ring}
+\end{figure}
+
+\begin{proof}
+(1) For locations $\alpha = (A, i, t)$ and $\beta = (B, i, u)$, let $\rho$
+exchange $\sy p_A$ with $\sy p_B$ if $A \ne B$, and $\mathtt{l}$ with
+$\mathtt{r}$ if $d_\alpha \ne d_\beta$, and fix the other symbols. Then
+$\rho(g_\alpha) = g_\beta$, so $\Omega_2(\beta) =
+\{\rho(g_\alpha)\}^{\perp\perp} = \rho(\Omega_2(\alpha))$. By
+Lemma~\ref{lem:positive-generators}, each $\Omega_2(\alpha)$ is disjoint
+from every behaviour. So the values of $\Omega_2$ are disjoint, and the
+interpretations below are defined, as in the proof of
+Proposition~\ref{prop:axiom-basis}.
+
+(2) At the axiom $\vdash X_i, X_i^\perp$, write $\sy p_1$ and $\sy p_2$ for
+the symbols of $X_i$ and $X_i^\perp$, so that, at its locations $\alpha$
+and $\beta$,
+\begin{leftdisplay}
+g_\alpha &= [\sy t^+(\sy p_1(\mathtt{l} \cdot x)),
+  \sy t^+(\sy p_1(\mathtt{l} \cdot x'))],\\
+g_\beta &= [\sy t^+(\sy p_2(\mathtt{l} \cdot x)),
+  \sy t^+(\sy p_2(\mathtt{l} \cdot x'))],\\
+w &= [\sy t^+(\sy p_1(x)), \sy t^+(\sy p_2(x))].
+\end{leftdisplay}
+Let $\ell := \sy t^+(\sy p_2(z))$, with $\sy a \ne \sy b$ different from
+$\sy t$. No literal of $g_\alpha$ is complementary to $\opp{\ell} = \sy
+t^-(\sy p_2(z))$, and $g_\alpha$ is strongly normalising, so
+$\mathrm{Count}_\ell + g_\alpha$ is strongly normalising by
+Lemma~\ref{lem:counter}, and $\mathrm{Count}_\ell \in
+\Omega_2(\alpha)^\perp$. But for every $k$, the chain with $\opp{\ell}$
+linked to the literal $\sy t^+(\sy p_2(x))$ of $w$ is an accepted
+interaction over $\mathrm{Count}_\ell + g_\beta + w$, solved with $z
+\mapsto x$: the other literal of $w$ has no partner there, as $\opp{\ell}$
+is the only negative literal on $\sy t$ and its argument does not unify
+with $\sy p_1(x)$, and the chain links all the others. These interactions
+have different numbers of instances, so $\mathrm{Count}_\ell \perp g_\beta
++ w$ fails and $g_\beta + w \notin \Omega_2(\alpha)$, although $g_\beta \in
+\Omega_2(\beta)$: \cond{inclusion} fails, as $w_{\beta\alpha}$ is $w$ with
+its expressions permuted. By~(1) and Lemma~\ref{lem:axiom-case}, so does
+Theorem~6.7 at this axiom.
+
+(3) Write $\sy p$ for $\sy p_C$. At the locations $(C, 1, \mathtt{l} \cdot
+X)$ and $(C, 1, \mathtt{r} \cdot X)$ the generators are $g_d := [\sy
+t^+(\sy p(d \cdot x)), \sy t^+(\sy p(d \cdot x'))]$ for $d = \mathtt{l},
+\mathtt{r}$, so $\lb \vdash C\rb = \{g_{\mathtt{l}}\}^{\perp\perp} \otimes
+\{g_{\mathtt{r}}\}^\perp$. As $g_{\mathtt{r}} + g_{\mathtt{r}}$ has no
+link, $g_{\mathtt{r}} \in \{g_{\mathtt{r}}\}^\perp$, so $g_{\mathtt{l}} +
+g_{\mathtt{r}}$ lies in $\{g_{\mathtt{l}}\}^{\perp\perp} \odot
+\{g_{\mathtt{r}}\}^\perp$, and $\{g_{\mathtt{l}} +
+g_{\mathtt{r}}\}^{\perp\perp} \subseteq \lb \vdash C\rb$. It remains to
+show, for every plain programme $T$, that $T + g_{\mathtt{l}} +
+g_{\mathtt{r}}$ has infinitely many classes if $T + w_C$ has.
+
+The literal $\sy t^+(\sy p(d \cdot x))$ of $w_C$ and the two literals of
+$g_d$ are variants of each other, so they have the same partners; hence a
+literal of $T$ is required in $T + w_C$ exactly when it is required in $T
++ g_{\mathtt{l}} + g_{\mathtt{r}}$. Let $\delta$ be an accepted
+interaction over $T + w_C$. Its instances of $w_C$, whose literals are
+positive, are linked only to instances of clauses of $T$. Removing them
+leaves connected parts, the \emph{pieces} of $\delta$. An occurrence of a
+literal in a piece that is linked to an instance of $w_C$ is an
+\emph{attachment}, on the side $d$ of the literal of $w_C$ it is linked
+to. A piece is solvable, and each
+occurrence of a literal that it leaves unlinked is an attachment or is not
+required.
+
+Copies of a piece $Q$, renamed apart, can be \emph{glued} at an attachment
+$o$ on the side $d$: an instance of $g_d$ is linked to $o$ in one copy by
+its first literal, and to $o$ in another copy by its second. If every
+attachment of every copy is glued once and the result is connected, the
+result is an accepted interaction over $T + g_{\mathtt{l}} +
+g_{\mathtt{r}}$. Its links join complementary literals, by the remark
+above. Each occurrence of a literal of a copy is linked in $Q$, or an
+attachment, now linked, or else unlinked in $\delta$ and so not required.
+And it is solved by a principal unifier $\theta$ of $\delta$, renamed apart
+on each copy, with the variables $x$ and $x'$ of an instance of $g_d$ that
+joins two copies at $o$ sent to $z[\theta]$ as renamed in the first copy
+and in the second, where $\sy t^+(\sy p(d \cdot z))$ is the literal of
+$w_C$ linked to $o$ in $\delta$.
+
+If some $\delta$ has a piece $Q$ with $q$ instances and attachments $o_1,
+\ldots, o_m$, $m \ge 2$, glue $k$ copies $Q_1, \ldots, Q_k$, for each even
+$k \ge 2$: every attachment but $o_2$ of $Q_j$ to the same attachment of
+$Q_{j+1}$ for odd $j$, and $o_2$ of $Q_j$ to that of $Q_{j+1}$ for even
+$j$, with $Q_{k+1} := Q_1$ (Figure~\ref{typing:fig:ring}). The result is a
+ring with $k(q + m/2)$ instances, so $T + g_{\mathtt{l}} + g_{\mathtt{r}}$
+has infinitely many classes. Otherwise every piece has at most one
+attachment, and every $\delta$ is a piece without attachment, an instance
+of $w_C$ alone, or an instance of $w_C$ with one or two pieces attached. Up
+to isomorphism, $\delta$ is determined by its pieces with their attachments
+and sides, so infinitely many pieces occur that are pairwise not isomorphic
+with their attachments and sides. A piece without attachment is an
+accepted interaction over $T + g_{\mathtt{l}} + g_{\mathtt{r}}$ as it is.
+Two copies of a piece with one attachment, glued at it, form an accepted
+interaction from which the piece, its attachment and its side are recovered
+by removing the instance of $g_d$. So $T + g_{\mathtt{l}} +
+g_{\mathtt{r}}$ has infinitely many classes again.
+\end{proof}
+

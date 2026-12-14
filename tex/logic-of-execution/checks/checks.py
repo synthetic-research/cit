@@ -1216,7 +1216,7 @@ def at_one(S):
 
 
 def check_C10():
-    print('C10. Partitions, constructors and addresses (Section 5)')
+    print('C10. Partitions, constructors and addresses (Section 4 and Appendix A)')
     N = 6
     start, bad, cases, cyclic = time.perf_counter(), [], 0, 0
     for n in (1, 2, 3):

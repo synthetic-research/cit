@@ -1,3 +1,91 @@
+% ===========================================================================
 \section{Computed checks}\label{app:checks}
+% ===========================================================================
 
-Part E writes this appendix.
+The results of this paper are proved by hand. As a check on the proofs of
+Theorem~\ref{thm:prog}, Proposition~\ref{prop:trace},
+Proposition~\ref{prop:partitions} and Example~\ref{ex:constructors}, and on
+our reading of the definitions, a reference implementation computes both
+sides of their identities on examples and on random series, exactly, with
+rational coefficients, up to a fixed degree in $z$. It uses Python~3 and
+its standard library only, and accompanies the source of this paper; the
+command \texttt{python3 -I -B checks.py C9 C10} runs the two checks
+described here.
+
+\paragraph{Two sides.}
+The \emph{algebra side} computes with the operators of
+Definition~\ref{def:execution}: the product of configurations, with
+renaming apart; the contraction operator $\D_A$, which applies the
+principal unifier of each pair to the whole configuration; the
+completeness projection $\cp_A$; exponentials and logarithms of series,
+truncated at a degree $N$; the expectation $\E_A$ and the execution $S_A$.
+The \emph{enumeration side} computes $\mu(P_A)$ from
+Definition~\ref{def:interaction}, for the programme $P$ of the clauses of
+$S$. For every multiset of clauses of total degree at most $N$, it lists
+the instances, renamed apart, and the matchings on $A$ of their literals
+that pair every literal on $A$, and keeps the connected ones. It sorts
+them into isomorphism classes, as orbits of the bijections between
+instances of the same clause, counts $\lvert\Aut\Gamma\rvert$ as the
+stabiliser, and computes the plain residual with the principal unifier of
+all the pairs at once. It never multiplies configurations, applies $\D_A$,
+or takes an exponential or a logarithm.
+
+The two sides share only the code for terms: Robinson's unification
+algorithm with the occurs check, whose unifiers bind only variables of the
+equations, to terms in those variables, and so are tidy
+(Fact~\ref{fact:tidy}); and a canonical form of configurations. The
+canonical form puts each connected factor in the least of its
+serialisations over all orders of its expressions, with the variables
+numbered in order of first appearance, and sorts the factors; two lists
+represent the same configuration exactly when their canonical forms are
+equal.
+
+\paragraph{The checks.}
+Table~\ref{tab:checks} lists them; all pass. Both compute with the grading,
+so they compare each identity with the degree of each clause raised by the
+number of wires it meets (Remark~\ref{rem:why-one}), or take values at $1$.
+The random morphisms have one to three clauses of one to three
+expressions, with terms built from two variables, two constants, $\nil$
+and a unary symbol, some plain terms, and weights among $1$, $\frac12$, $2$ and
+$\frac13$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l X r@{}}
+\toprule
+Check & Claim and cases & Degree\\
+\midrule
+C9 & Theorem~\ref{thm:prog} and Proposition~\ref{prop:trace}: the identity
+  laws, with $(F + \mathrm{id}_Y)_Y$ equal on both sides to the morphism
+  relabelled (60 random morphisms with variables, function symbols and
+  plain terms); execution of one symbol as the composite of a cap with the
+  series split on that symbol (40 series with both signs on one symbol);
+  the zigzag identities; the dimension $\sum_m z^{2m}/m$
+  (Remark~\ref{rem:dimension}); associativity (150 random triples, and 60
+  with mostly unifiable arguments); and the tensor product (25 quadruples).
+  & 4--10\\
+C10 & Proposition~\ref{prop:partitions} on all 30 pairs of partitions of
+  up to three elements, 11 of them with a cycle; the maps of
+  Example~\ref{ex:constructors}, at $z = 1$. & 6\\
+\bottomrule
+\end{tabularx}
+\caption{The computed checks. The degree is the largest power of $z$
+compared.}
+\label{tab:checks}
+\end{table}
+
+\paragraph{What the checks can and cannot see.}
+They see whether two computations agree, coefficient by coefficient, up to
+the degree compared. An error on one side would have to be matched by an
+equal error on the other. An error in the shared code can make both sides
+agree on a wrong answer, and the checks cannot rule out a misreading of a
+definition that both sides share. The series are small, the weights
+rational and the degrees at most $10$. As the checks compare truncated
+series, they cannot see a value at $z = 1$ that is an infinite sum, nor
+the weight $\infty$: of the dimension they see the terms up to $z^{10}$,
+and of two partitions whose graph has a cycle only that a double cover
+occurs. Of the results of Sections~\ref{sec:observation}
+to~\ref{sec:copying} and Appendix~\ref{app:typing}, they test only
+Proposition~\ref{prop:partitions} and Example~\ref{ex:constructors}. The
+checks are evidence on examples, not proofs.

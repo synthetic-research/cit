@@ -124,7 +124,7 @@ MUTATIONS = [
     ('algebra', 'products not renamed apart', [((alg, 'times'), times_shared)]),
     ('algebra', 'D_A renames p and q apart', [((alg, 'contract_once'), contract_once_apart)]),
     ('algebra', 'D_A counts each pair twice', [((alg, 'contract_once'), contract_once_twice)]),
-    ('algebra', 'no closure projection', [((alg, 'pi'), lambda A, F: dict(F))]),
+    ('algebra', 'no completeness projection', [((alg, 'pi'), lambda A, F: dict(F))]),
     ('algebra', 'X instead of log(1 + X)', [((alg, 'log_one_plus'), lambda X, N: dict(X))]),
     ('enumeration', 'instances not renamed apart',
      [((inter, 'renamed_apart'), lambda items, j: list(items))]),
