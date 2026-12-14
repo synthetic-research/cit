@@ -241,7 +241,9 @@ theorem present_sum (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
       right_inv := fun s => by cases s <;> rfl }
   rw [← d.tsum_eq (fun s => Sum.elim w z (e s).1),
     ENNReal.tsum_sigma', tsum_fintype]
-  simp [Finset.sum_bool, d, e, I, add_comm]
+  have hbool : (Finset.univ : Finset Bool) = {false, true} := by decide
+  rw [hbool, Finset.sum_pair (by decide : false ≠ true)]
+  rfl
 
 /-- Zero-weight clauses can be replaced freely in a presentation. -/
 theorem present_congr_of_ne_zero (P Q : ι → Clause Symbol)
