@@ -87,14 +87,22 @@ theorem counterSeriesAdjacency_inl {B H : Type*} [Fintype κ] [CommSemiring K]
   classical
   apply Matrix.ext
   intro i j
-  cases i <;> cases j <;>
-    simp [counterSeriesAdjacency_apply, Trace.controlEdge, Function.comp_def]
+  cases i <;> cases j
   case inl.inl x y =>
+    change counterSeriesAdjacency ((Sum.inl : B → B ⊕ H) ∘ src)
+      (Sum.inl ∘ dst) weight degree d r (Sum.inl x) (Sum.inl y) =
+      counterSeriesAdjacency src dst weight degree d r x y
+    rw [counterSeriesAdjacency_apply, counterSeriesAdjacency_apply]
     apply Finset.sum_congr rfl
     intro e _
-    by_cases he : x = src e ∧ y = dst e
-    · rw [if_pos he, if_pos he]
-    · rw [if_neg he, if_neg he]
+    have heq : Trace.controlEdge ((Sum.inl : B → B ⊕ H) ∘ src)
+        (Sum.inl ∘ dst) e (Sum.inl x) (Sum.inl y) ↔
+        Trace.controlEdge src dst e x y := by
+      simp [Trace.controlEdge, Function.comp_def]
+    by_cases he : Trace.controlEdge src dst e x y
+    · rw [ite_eq_left (heq.mpr he), ite_eq_left he]
+    · rw [ite_eq_right (fun h => he (heq.mp h)), ite_eq_right he]
+  all_goals simp [counterSeriesAdjacency_apply, Trace.controlEdge, Function.comp_def]
 
 /-- Actual weighted execution after gluing a boundary-only indexed
 context decomposes into the hidden scalar and the effective boundary
