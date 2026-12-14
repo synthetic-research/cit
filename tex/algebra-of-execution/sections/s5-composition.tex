@@ -219,9 +219,11 @@ finite sum; each contraction removes two occurrences, so $\D_{m,R}$ is
 locally nilpotent; it keeps labels; and $\cp_{|m|,R}$ is defined
 for every set of symbols. So, as for $\E_{B,R}$
 (Proposition~\ref{prop:expectation}), the operator $\E_{m,R}$ is linear
-over $\field[\![z]\!]$, keeps the degree in $z$, maps $\series{\Lam_L}$
-into itself for every set of labels $L$, and sends $e^S$ into
-$1 + z\series{\Lam}$. Since $\D_B = \Dforced_B + \Dfree_B$,
+over $\field[\![z]\!]$, keeps the degree in $z$ and sends $e^S$ into
+$1 + z\series{\Lam}$; and it maps $\series{\Lam_L}$ into itself for every
+set of labels $L$, since $\D_{m,R}$ keeps labels and $\cp_{|m|,R}$ maps
+$\Lam_L$ into itself (Proposition~\ref{prop:closure}(1)). Since
+$\D_B = \Dforced_B + \Dfree_B$,
 \begin{leftdisplay}
 &\D_{1_B,R} = \D_B, \qquad \E_{1_B,R} = \E_{B,R}, \qquad S_{1_B} = S_B,
 \end{leftdisplay}
@@ -753,8 +755,8 @@ $\Req(O)$; by Corollary~\ref{cor:staging-monoid}(1), the action of
 multiplicities then reduces to the semilattice action. Multiplicities
 therefore show
 only where the obligations are a fixed parameter and the inputs are
-arbitrary: for the algebraic programmes that are not invariant, that is,
-for the operators $\E_{B,R}$ with any requirement set, and for the
+arbitrary: for the algebraic programmes that are not invariant, for the
+operators $\E_{B,R}$ with an arbitrary requirement set, and for the
 interactions of a programme relative to a fixed set of obligations, as in
 Theorem~\ref{thm:correspondence}.\label{rem:multiplicities-scope}
 
@@ -780,8 +782,8 @@ $(f^s_\flat, t)$, and then forgets the labels.
 Freezing keeps the argument $t$ and records the symbol and the sign in
 $f^s_\flat$, so it can be undone on values: replacing each
 $(f^s_\flat, t)$ by $f^s(t)$ gives back the values, and only the labels
-are lost. Whether it commutes with execution is a separate question, and
-the answer is the full regime.
+are lost. Whether it commutes with execution is a separate question; in
+the full regime it does.
 
 \begin{proposition}[When freezing commutes with execution]%
 \label{prop:uncolouring}
@@ -802,8 +804,8 @@ Freezing acts position by position, so it is an algebra homomorphism, and it
 commutes with substitution. In the full regime the two ends of an
 admissible pair on $B$ have required labels, so their values are not
 frozen; and by (W1) and Lemma~\ref{lem:descent}, two literals on $B$ that
-survive freezing and unify have complementary labels. So the pairs on $B$
-of $K$ and of $\Fr_O K$ are the same, with the same unifiers; and an
+survive freezing and unify have complementary labels. So the solvable pairs
+on $B$ of $K$ and of $\Fr_O K$ are the same, with the same unifiers; and an
 occurrence is required exactly when its value is a literal that freezing
 keeps (Appendix~\ref{composition:app-freezing}).
 
@@ -934,16 +936,18 @@ $A$.\label{cor:laws-programmes}
 
 What if $Y$ satisfies (P1) only? Then the obligations of $Y$ may require
 occurrences of $X$ on $A$ that the first stage, relative to $\ob(X)$ alone,
-was allowed to leave unlinked. No later stage can link them, since (P1)
-leaves them no partner in $Y$, but the classes of $X_A$ that keep them can
-be dropped afterwards. With this filter (P2) is no longer needed.
+was allowed to leave unlinked. No later stage can link them: they have no
+partner among the labels of $X$, which lie in $\ob(X)$, and (P1) leaves
+them none in $Y$. But the classes of $X_A$ that keep them can be dropped
+afterwards. With this filter (P2) is no longer needed.
 
 \begin{corollary}[A filter replaces (P2)]\label{cor:filter}
 Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$ sets of
 symbols, and let $Y$ satisfy (P1) relative to $A$. Let
-$O := \ob(X) \cup \ob(Y)$, and let $\widetilde{X_A}$ be the programme of
-the indices of $X_A$ whose list has no occurrence required on $A$ relative
-to $O$, with the obligations $\ob(X)$ of $X_A$. Then
+$O := \ob(X) \cup \ob(Y)$, and let $\widetilde{X_A}$ be the part of $X_A$
+formed by the interactions whose residual has no occurrence required on
+$A$ relative to $O$, with their isomorphisms and the obligations $\ob(X)$
+of $X_A$. Then
 \begin{leftdisplay}
 &\mu\bigl((\widetilde{X_A} + Y)_B\bigr)
   = \mu\bigl((X + Y)_{A \cup B}\bigr),
@@ -1032,7 +1036,7 @@ finds $X_A = \zs$ already, and $(\widetilde{X_A} + Y)_{\sy c} = \zs$ still
 differs from $z^2 \, \emptyconf$: the partner of $\sy c^+$ sits in $Y$,
 and no filter on the first stage can supply it.
 
-The same computation shows what the support does. Take $A = \{\sy c\}$,
+A computation of the same kind shows what the support does. Take $A = \{\sy c\}$,
 $B = \{\sy c, \sy d\}$, $X = [\sy c^+]$ with the support $\{\sy d^+\}$,
 and $Y = [\sy d^-]$, which satisfies (P1) and (P2). Both sides of
 Theorem~\ref{thm:weighted-staging} are $z [\sy c^+]$: the literal
@@ -1079,8 +1083,8 @@ from one truncation to the next.
 
 Recall that a weighted plain programme has trivial groups and its lists
 labelled by themselves, with any weights and degrees, and that it is under
-completeness when its obligations require every literal
-(Definition~\ref{def:programme}). Under completeness the hypotheses reduce
+completeness when its obligations require every literal (after
+Definition~\ref{def:programme}). Under completeness the hypotheses reduce
 to (P1).
 
 \begin{corollary}[Weighted staging under completeness]%
@@ -1434,5 +1438,5 @@ Theorem~\ref{thm:weighted-staging}, not a further result.
 So the laws of composition are identities between operators, and each holds
 exactly in a regime of the contraction graph; outside them, staging adds
 multiplicities. What the laws do not say is what one coefficient costs to
-compute, or what it keeps of the groups of the classes it counts.
+compute, or what it keeps of the interactions it counts.
 Section~\ref{sec:coefficients} takes up these two questions.
