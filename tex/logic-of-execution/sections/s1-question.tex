@@ -62,9 +62,10 @@ series is the wire
 \[
   w := [\sy a_1^-(y), \sy a_2^+(y)].
 \]
-In every interpretation, the two leaves stand for copies of a type $A$, on
-the symbols $\sy a_1$ and $\sy a_2$, and the points of the type of
-$\alpha^* \tm \alpha$ are the maps between these copies
+In every interpretation, the leaf $\alpha$ stands for a type $A$, with its
+symbol relabelled $\sy a_2$, and the leaf $\alpha^*$ for the dual of a copy
+of $A$ on $\sy a_1$; the points of the type of $\alpha^* \tm \alpha$ are
+the maps from the copy on $\sy a_1$ to the copy on $\sy a_2$
 (Proposition~\ref{prop:compatible-maps} and
 Theorem~\ref{thm:interval-formulas}). Up to this relabelling, $w$ is an
 identity of $\Prog$, so it is such a map, and $w$ is a uniform point
@@ -91,8 +92,8 @@ one proof net.
 Two things see the difference: the third kind, and another focus. A
 \compat\ type may choose its points one by one, and with \compat\ types
 the uniform points of every formula at $\Ffin$ are exactly the series of
-its proof nets (Theorem~\ref{thm:later}(3)). And the focus $\Fe$, which accepts
-exactly the scalar $\emptyconf$, sees the empty configuration: an outcome
+its proof nets (Theorem~\ref{thm:later}(3)). And the focus $\Fe$, which
+accepts exactly the scalar $\emptyconf$, sees the empty configuration: an outcome
 $x \circ w$ that passes is $\emptyconf$, and then $x \circ (w +
 \emptyconf) = 2 \cdot \emptyconf$ fails. At $\Fe$, \intv\ types
 characterise the proofs (Theorem~\ref{thm:later}(4)).
