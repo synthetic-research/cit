@@ -322,5 +322,87 @@ theorem execute_port [DecidableEq Symbol] (p : Equiv.Perm Symbol)
   exact h
 
 
+
+/-- Only the literal heads occurring in a clause constrain a
+relabelling. Symbols inside plain terms and arguments are untouched. -/
+theorem portClause_congr (f g : Symbol → Symbol) (L : Clause Symbol)
+    (h : ∀ a : Literal Symbol, Item.literal a ∈ L → f a.symbol = g a.symbol) :
+    portClause f L = portClause g L := by
+  unfold portClause
+  apply List.map_congr_left
+  intro x hx
+  cases x with
+  | term t => rfl
+  | literal a =>
+    change Item.literal (portLiteral f a) = Item.literal (portLiteral g a)
+    simp only [portLiteral, h a hx]
+
+/-- Permutations agreeing on every actual nonzero source literal
+give identical transported series. Zero coefficients do not constrain
+the choice of extension. -/
+theorem portSeries_congr (p q : Equiv.Perm Symbol) (S : SeriesAtOne Symbol)
+    (h : ∀ C, S C ≠ 0 → ∀ a : Literal Symbol,
+      Item.literal a ∈ representative C → p a.symbol = q a.symbol) :
+    portSeries p S = portSeries q S := by
+  have he := present_congr_of_ne_zero (portClause p ∘ representative)
+    (portClause q ∘ representative) S (fun C hC =>
+      congrArg Configuration.mk (portClause_congr p q (representative C) (h C hC)))
+  rw [present_port, present_port, present_representative] at he
+  exact he
+
+theorem portSeries_congr_of_signedSupport (p q : Equiv.Perm Symbol)
+    (S : SeriesAtOne Symbol) (D : Symbol → Sign → Prop)
+    (hS : SignedSupport S D) (h : ∀ s t, D s t → p s = q s) :
+    portSeries p S = portSeries q S :=
+  portSeries_congr p q S (fun C hC a ha => h a.symbol a.sign (hS C hC a ha))
+
+theorem portItem_comp (f g : Symbol → Symbol) (x : Item Symbol) :
+    portItem g (portItem f x) = portItem (g ∘ f) x := by
+  cases x <;> rfl
+
+theorem portClause_comp (f g : Symbol → Symbol) (L : Clause Symbol) :
+    portClause g (portClause f L) = portClause (g ∘ f) L := by
+  unfold portClause
+  rw [List.map_map]
+  exact congrArg (fun k => L.map k) (funext (portItem_comp f g))
+
+theorem portConfiguration_comp (f g : Symbol → Symbol) (C : Configuration Symbol) :
+    portConfiguration g (portConfiguration f C) = portConfiguration (g ∘ f) C := by
+  obtain ⟨L, rfl⟩ := Configuration.mk_surjective C
+  exact congrArg Configuration.mk (portClause_comp f g L)
+
+theorem portSeries_comp (p q : Equiv.Perm Symbol) (S : SeriesAtOne Symbol) :
+    portSeries q (portSeries p S) = portSeries (p.trans q) S := by
+  funext C
+  obtain ⟨D, rfl⟩ := (portConfigurationEquiv (p.trans q)).surjective C
+  have he : portConfigurationEquiv (p.trans q) D =
+      portConfigurationEquiv q (portConfigurationEquiv p D) :=
+    (portConfiguration_comp p q D).symm
+  rw [portSeries_apply, he, portSeries_apply, portSeries_apply]
+
+/-- A finite injective prescription extends to a permutation of the
+ambient alphabet. The extension fixes every symbol outside the finite
+union of the domain and image. This is the finite extension argument
+of Configuration.exists_perm_extend, with no restriction to Nat. -/
+theorem exists_portPerm_extend [DecidableEq Symbol]
+    {S V : Finset Symbol} {f : Symbol → Symbol}
+    (hSV : S ⊆ V) (hfV : ∀ x ∈ S, f x ∈ V) (hf : Set.InjOn f S) :
+    ∃ p : Equiv.Perm Symbol, (∀ x ∈ S, p x = f x) ∧ ∀ x ∉ V, p x = x := by
+  classical
+  let e : {a : V // (a : Symbol) ∈ S} ≃ {a : V // (a : Symbol) ∈ S.image f} :=
+    Equiv.ofBijective (fun a => ⟨⟨f a.1, hfV _ a.2⟩, Finset.mem_image_of_mem f a.2⟩)
+      ⟨fun a b h => by
+        have h' : f a.1.1 = f b.1.1 :=
+          congrArg (fun c : {a : V // (a : Symbol) ∈ S.image f} => c.1.1) h
+        exact Subtype.ext (Subtype.ext (hf a.2 b.2 h')),
+       fun b => by
+        obtain ⟨x, hx, hfx⟩ := Finset.mem_image.1 b.2
+        exact ⟨⟨⟨x, hSV hx⟩, hx⟩, Subtype.ext (Subtype.ext hfx)⟩⟩
+  refine ⟨Equiv.Perm.ofSubtype e.extendSubtype, fun x hx => ?_, fun x hx => ?_⟩
+  · rw [Equiv.Perm.ofSubtype_apply_of_mem _ (hSV hx),
+      Equiv.extendSubtype_apply_of_mem e ⟨x, hSV hx⟩ hx]
+    rfl
+  · exact Equiv.Perm.ofSubtype_apply_of_not_mem _ hx
+
 end SeriesAtOne
 end Contraction
