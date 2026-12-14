@@ -98,7 +98,7 @@ theorem counterSeriesAdjacency_inl {B H : Type*} [Fintype κ] [CommSemiring K]
     have heq : Trace.controlEdge ((Sum.inl : B → B ⊕ H) ∘ src)
         (Sum.inl ∘ dst) e (Sum.inl x) (Sum.inl y) ↔
         Trace.controlEdge src dst e x y := by
-      simp [Trace.controlEdge, Function.comp_def]
+      simp [Trace.controlEdge]
     by_cases he : Trace.controlEdge src dst e x y
     · rw [ite_eq_left (heq.mpr he), ite_eq_left he]
     · rw [ite_eq_right (fun h => he (heq.mp h)), ite_eq_right he]
