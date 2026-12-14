@@ -79,8 +79,9 @@ noncomputable def chargeProjection (b : L) :
 
 @[simp] theorem coeff_chargeProjection (b : L)
     (f : PowerSeries (AddMonoidAlgebra K L)) (m : Nat) :
-    (chargeProjection b f).coeff m = (f.coeff m).coeff b :=
-  PowerSeries.coeff_mk _ _
+    (chargeProjection b f).coeff m = (f.coeff m).coeff b := by
+  change (PowerSeries.mk (fun k => (f.coeff k).coeff b)).coeff m = _
+  exact PowerSeries.coeff_mk m _
 
 variable {n : Type w} [Fintype n] [DecidableEq n]
 
