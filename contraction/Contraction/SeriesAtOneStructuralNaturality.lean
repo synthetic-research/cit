@@ -41,7 +41,9 @@ theorem compose_right_transport [DecidableEq B]
     rw [Tagged.returnPerm_two]
   · intro b
     change Tagged.tagPerm Tagged.returnPerm (p (q (0,b))) = _
-    have hq : q (0,b) = (0,b) := by decide
+    have hq : q (0,b) = (0,b) := by
+      change (Equiv.swap 1 2 0,b) = _
+      rw [Equiv.swap_apply_of_ne_of_ne (by decide) (by decide)]
     rw [hq, hfix 0 b (by decide)]
     change (Tagged.returnPerm 0,b) = _
     rw [Tagged.returnPerm_zero]
@@ -109,6 +111,83 @@ theorem transport_embedded_compare (e f : B ↪ B) (p q : Equiv.Perm B)
   change p (a s) = q (b s)
   rw [ha s hs, hb s hs]
   exact h s hs
+
+
+namespace TensorPorts
+
+variable [DecidableEq B] (T : TensorPorts B)
+
+/-- Symmetry is natural for arbitrary weighted programmes. On each
+original component, the two paths agree on every permitted head.
+This compares exact series, not only their wire or scalar parts. -/
+theorem symmetry_naturality {X Y U V : SignedInterface B}
+    (F : Tagged.Arrow X Y) (G : Tagged.Arrow U V) :
+    Tagged.compose (T.tensorArrow F G) (T.symmetryPorts Y V).arrow =
+      Tagged.compose (T.symmetryPorts X U).arrow (T.tensorArrow G F) := by
+  obtain ⟨p,hpout,hpin,hp⟩ :=
+    PortIso.compose_right_transport (T.tensorArrow F G) (T.symmetryPorts Y V)
+  obtain ⟨q,hqin,hqout,hq⟩ :=
+    PortIso.compose_left_transport (T.symmetryPorts X U) (T.tensorArrow G F)
+  apply Subtype.ext
+  rw [hp,hq]
+  change portSeries p (embeddedSeries (liftPortEmbedding T.left) F.1 +
+      embeddedSeries (liftPortEmbedding T.right) G.1) =
+    portSeries q (embeddedSeries (liftPortEmbedding T.left) G.1 +
+      embeddedSeries (liftPortEmbedding T.right) F.1)
+  rw [portSeries_add, portSeries_add]
+  have hF : portSeries p (embeddedSeries (liftPortEmbedding T.left) F.1) =
+      portSeries q (embeddedSeries (liftPortEmbedding T.right) F.1) := by
+    apply transport_embedded_compare _ _ p q F.1
+      ((X.tagged 0).ports ∪ (Y.tagged 1).ports)
+      (arrow_finite_heads F _ Finset.subset_union_left Finset.subset_union_right)
+    intro s hs
+    rcases Finset.mem_union.1 hs with hs | hs
+    · obtain ⟨ht,hb⟩ := (SignedInterface.mem_tagged_ports X 0 s).1 hs
+      let b : X.Port := ⟨s.2,hb⟩
+      let c := T.tensorPortEquiv X U (.inl b)
+      have h := hqin ((T.symmetryPorts X U).equiv c)
+      dsimp only [c] at h
+      rw [Equiv.symm_apply_apply, T.symmetryPorts_inl] at h
+      change q (0,T.right b.1) = (0,T.left b.1) at h
+      change p (s.1,T.left s.2) = q (s.1,T.right s.2)
+      rw [ht,hpin]
+      exact h.symm
+    · obtain ⟨ht,hb⟩ := (SignedInterface.mem_tagged_ports Y 1 s).1 hs
+      let b : Y.Port := ⟨s.2,hb⟩
+      have h := hpout (T.tensorPortEquiv Y V (.inl b))
+      rw [T.symmetryPorts_inl] at h
+      change p (1,T.left b.1) = (1,T.right b.1) at h
+      change p (s.1,T.left s.2) = q (s.1,T.right s.2)
+      rw [ht,hqout]
+      exact h
+  have hG : portSeries p (embeddedSeries (liftPortEmbedding T.right) G.1) =
+      portSeries q (embeddedSeries (liftPortEmbedding T.left) G.1) := by
+    apply transport_embedded_compare _ _ p q G.1
+      ((U.tagged 0).ports ∪ (V.tagged 1).ports)
+      (arrow_finite_heads G _ Finset.subset_union_left Finset.subset_union_right)
+    intro s hs
+    rcases Finset.mem_union.1 hs with hs | hs
+    · obtain ⟨ht,hb⟩ := (SignedInterface.mem_tagged_ports U 0 s).1 hs
+      let b : U.Port := ⟨s.2,hb⟩
+      let c := T.tensorPortEquiv X U (.inr b)
+      have h := hqin ((T.symmetryPorts X U).equiv c)
+      dsimp only [c] at h
+      rw [Equiv.symm_apply_apply, T.symmetryPorts_inr] at h
+      change q (0,T.left b.1) = (0,T.right b.1) at h
+      change p (s.1,T.right s.2) = q (s.1,T.left s.2)
+      rw [ht,hpin]
+      exact h.symm
+    · obtain ⟨ht,hb⟩ := (SignedInterface.mem_tagged_ports V 1 s).1 hs
+      let b : V.Port := ⟨s.2,hb⟩
+      have h := hpout (T.tensorPortEquiv Y V (.inr b))
+      rw [T.symmetryPorts_inr] at h
+      change p (1,T.right b.1) = (1,T.left b.1) at h
+      change p (s.1,T.right s.2) = q (s.1,T.left s.2)
+      rw [ht,hqout]
+      exact h
+  rw [hF,hG,add_comm]
+
+end TensorPorts
 
 end SeriesAtOne
 end Contraction
