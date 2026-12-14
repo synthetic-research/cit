@@ -264,5 +264,124 @@ theorem symmetry_naturality {X Y U V : SignedInterface B}
 
 end TensorPorts
 
+
+/-- Additivity on arbitrary pairs of typed arrows follows from the
+finite union of their four interface bounds. -/
+theorem embeddedSeries_add_arrows (e : (ℕ × B) ↪ (ℕ × B))
+    {X Y Z W : SignedInterface B} (F : Tagged.Arrow X Y) (G : Tagged.Arrow Z W) :
+    embeddedSeries e (F.1 + G.1) = embeddedSeries e F.1 + embeddedSeries e G.1 := by
+  classical
+  let U := ((X.tagged 0).ports ∪ (Y.tagged 1).ports) ∪
+    ((Z.tagged 0).ports ∪ (W.tagged 1).ports)
+  exact embeddedSeries_add e F.1 G.1 U
+    (arrow_finite_heads F U
+      (Finset.Subset.trans Finset.subset_union_left Finset.subset_union_left)
+      (Finset.Subset.trans Finset.subset_union_right Finset.subset_union_left))
+    (arrow_finite_heads G U
+      (Finset.Subset.trans Finset.subset_union_left Finset.subset_union_right)
+      (Finset.Subset.trans Finset.subset_union_right Finset.subset_union_right))
+
+theorem embeddedSeries_comp_arrow (e f : (ℕ × B) ↪ (ℕ × B))
+    {X Y : SignedInterface B} (F : Tagged.Arrow X Y) :
+    embeddedSeries f (embeddedSeries e F.1) = embeddedSeries (e.trans f) F.1 := by
+  classical
+  exact embeddedSeries_comp e f F.1 ((X.tagged 0).ports ∪ (Y.tagged 1).ports)
+    (arrow_finite_heads F _ Finset.subset_union_left Finset.subset_union_right)
+
+namespace TensorPorts
+
+variable [DecidableEq B] (T : TensorPorts B)
+
+theorem leftTriple_series {X Y U V R S : SignedInterface B}
+    (F : Tagged.Arrow X Y) (G : Tagged.Arrow U V) (H : Tagged.Arrow R S) :
+    (T.tensorArrow (T.tensorArrow F G) H).1 =
+      (embeddedSeries (liftPortEmbedding (T.left.trans T.left)) F.1 +
+       embeddedSeries (liftPortEmbedding (T.right.trans T.left)) G.1) +
+       embeddedSeries (liftPortEmbedding T.right) H.1 := by
+  change embeddedSeries (liftPortEmbedding T.left)
+    ((embedArrow T.left F).1 + (embedArrow T.right G).1) +
+    embeddedSeries (liftPortEmbedding T.right) H.1 = _
+  rw [embeddedSeries_add_arrows _ (embedArrow T.left F) (embedArrow T.right G)]
+  change embeddedSeries (liftPortEmbedding T.left)
+    (embeddedSeries (liftPortEmbedding T.left) F.1) +
+    embeddedSeries (liftPortEmbedding T.left)
+    (embeddedSeries (liftPortEmbedding T.right) G.1) + _ = _
+  rw [embeddedSeries_comp_arrow _ _ F, embeddedSeries_comp_arrow _ _ G] <;> rfl
+
+theorem rightTriple_series {X Y U V R S : SignedInterface B}
+    (F : Tagged.Arrow X Y) (G : Tagged.Arrow U V) (H : Tagged.Arrow R S) :
+    (T.tensorArrow F (T.tensorArrow G H)).1 =
+      embeddedSeries (liftPortEmbedding T.left) F.1 +
+      (embeddedSeries (liftPortEmbedding (T.left.trans T.right)) G.1 +
+       embeddedSeries (liftPortEmbedding (T.right.trans T.right)) H.1) := by
+  change embeddedSeries (liftPortEmbedding T.left) F.1 +
+    embeddedSeries (liftPortEmbedding T.right)
+      ((embedArrow T.left G).1 + (embedArrow T.right H).1) = _
+  rw [embeddedSeries_add_arrows _ (embedArrow T.left G) (embedArrow T.right H)]
+  change _ + (embeddedSeries (liftPortEmbedding T.right)
+    (embeddedSeries (liftPortEmbedding T.left) G.1) +
+    embeddedSeries (liftPortEmbedding T.right)
+    (embeddedSeries (liftPortEmbedding T.right) H.1)) = _
+  rw [embeddedSeries_comp_arrow _ _ G, embeddedSeries_comp_arrow _ _ H] <;> rfl
+
+/-- Naturality of reassociation for all weighted programmes:
+each of the three original families follows its own inclusion. -/
+theorem associator_naturality {X Y U V R S : SignedInterface B}
+    (F : Tagged.Arrow X Y) (G : Tagged.Arrow U V) (H : Tagged.Arrow R S) :
+    Tagged.compose (T.tensorArrow (T.tensorArrow F G) H) (T.associatorPorts Y V S).arrow =
+      Tagged.compose (T.associatorPorts X U R).arrow (T.tensorArrow F (T.tensorArrow G H)) := by
+  obtain ⟨p,hpout,hpin,hp⟩ :=
+    PortIso.compose_right_transport (T.tensorArrow (T.tensorArrow F G) H) (T.associatorPorts Y V S)
+  obtain ⟨q,hqin,hqout,hq⟩ :=
+    PortIso.compose_left_transport (T.associatorPorts X U R) (T.tensorArrow F (T.tensorArrow G H))
+  apply Subtype.ext
+  rw [hp,hq,T.leftTriple_series,T.rightTriple_series]
+  simp only [portSeries_add]
+  have hF : portSeries p (embeddedSeries (liftPortEmbedding (T.left.trans T.left)) F.1) =
+      portSeries q (embeddedSeries (liftPortEmbedding (T.left)) F.1) := by
+    apply transport_component_square F (T.associatorPorts X U R) (T.associatorPorts Y V S)
+      (T.left.trans T.left) (T.left) p q hpin hqout hpout hqin
+      (fun b => T.tensorPortEquiv (T.tensorObj X U) R (.inl (T.tensorPortEquiv X U (.inl b))))
+      (fun b => T.tensorPortEquiv (T.tensorObj Y V) S (.inl (T.tensorPortEquiv Y V (.inl b))))
+    · intro b
+      rfl
+    · intro b
+      exact congrArg Subtype.val (T.associatorPorts_inll X U R b)
+    · intro b
+      rfl
+    · intro b
+      exact congrArg Subtype.val (T.associatorPorts_inll Y V S b)
+  have hG : portSeries p (embeddedSeries (liftPortEmbedding (T.right.trans T.left)) G.1) =
+      portSeries q (embeddedSeries (liftPortEmbedding (T.left.trans T.right)) G.1) := by
+    apply transport_component_square G (T.associatorPorts X U R) (T.associatorPorts Y V S)
+      (T.right.trans T.left) (T.left.trans T.right) p q hpin hqout hpout hqin
+      (fun b => T.tensorPortEquiv (T.tensorObj X U) R (.inl (T.tensorPortEquiv X U (.inr b))))
+      (fun b => T.tensorPortEquiv (T.tensorObj Y V) S (.inl (T.tensorPortEquiv Y V (.inr b))))
+    · intro b
+      rfl
+    · intro b
+      exact congrArg Subtype.val (T.associatorPorts_inlr X U R b)
+    · intro b
+      rfl
+    · intro b
+      exact congrArg Subtype.val (T.associatorPorts_inlr Y V S b)
+  have hH : portSeries p (embeddedSeries (liftPortEmbedding (T.right)) H.1) =
+      portSeries q (embeddedSeries (liftPortEmbedding (T.right.trans T.right)) H.1) := by
+    apply transport_component_square H (T.associatorPorts X U R) (T.associatorPorts Y V S)
+      (T.right) (T.right.trans T.right) p q hpin hqout hpout hqin
+      (fun b => T.tensorPortEquiv (T.tensorObj X U) R (.inr b))
+      (fun b => T.tensorPortEquiv (T.tensorObj Y V) S (.inr b))
+    · intro b
+      rfl
+    · intro b
+      exact congrArg Subtype.val (T.associatorPorts_inr X U R b)
+    · intro b
+      rfl
+    · intro b
+      exact congrArg Subtype.val (T.associatorPorts_inr Y V S b)
+  rw [hF,hG,hH,add_assoc]
+
+end TensorPorts
+
 end SeriesAtOne
 end Contraction
