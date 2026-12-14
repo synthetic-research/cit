@@ -1055,6 +1055,76 @@ theorem executeIndexed_aggregate [DecidableEq Symbol] (f : ι → κ)
 
 end SourceRefinement
 
+
+section RepresentativeTransport
+
+variable {ι : Type u} {Symbol : Type v} {P Q : ι → Clause Symbol}
+
+/-- Moving occurrence positions transports finite instance automorphisms
+without changing their underlying permutations. -/
+def moveAut (π : ι → Nat → Nat) (δ : TranscendentalSyntax.Interaction ι)
+    (h : ∀ o ∈ δ.endpoints, o.inst < δ.instances.length)
+    (hδ : LinksAtInstances δ) (e : InstanceIso δ δ) :
+    InstanceIso (δ.movePositions π) (δ.movePositions π) :=
+  InstanceIso.ofIso ((e.toIso hδ hδ).movePositions π h h)
+
+theorem moveAut_apply (π : ι → Nat → Nat) (δ : TranscendentalSyntax.Interaction ι)
+    (h : ∀ o ∈ δ.endpoints, o.inst < δ.instances.length)
+    (hδ : LinksAtInstances δ) (e : InstanceIso δ δ)
+    (n : Fin δ.instances.length) :
+    ((moveAut π δ h hδ e).toEquiv n : ℕ) = (e.toEquiv n : ℕ) := by
+  change (e.toIso hδ hδ).toFun n = _
+  exact e.toIso_toFun_of_lt hδ hδ n.2
+
+theorem moveAut_injective (π : ι → Nat → Nat) (δ : TranscendentalSyntax.Interaction ι)
+    (h : ∀ o ∈ δ.endpoints, o.inst < δ.instances.length)
+    (hδ : LinksAtInstances δ) :
+    Function.Injective (moveAut π δ h hδ) := by
+  intro e d he
+  apply InstanceIso.ext
+  apply Equiv.ext
+  intro n
+  apply Fin.ext
+  exact (moveAut_apply π δ h hδ e n).symm.trans
+    ((congrArg (fun g : InstanceIso (δ.movePositions π) (δ.movePositions π) =>
+      (g.toEquiv n : ℕ)) he).trans (moveAut_apply π δ h hδ d n))
+
+/-- Position renaming preserves automorphism orders of admissible
+interactions. Use injections in both directions, avoiding any choice
+of values of a core isomorphism outside the finite instance set. -/
+theorem autCard_movePositions (R : ∀ i, Clause.Renaming (P i) (Q i))
+    {A : Symbol → Prop} {δ : TranscendentalSyntax.Interaction ι}
+    (h : δ.Admissible P A) :
+    InstanceIso.autCard (δ.movePositions (TranscendentalSyntax.Interaction.Renamings.pos R)) =
+      InstanceIso.autCard δ := by
+  let π := TranscendentalSyntax.Interaction.Renamings.pos R
+  let π' := TranscendentalSyntax.Interaction.Renamings.pos fun i => (R i).symm
+  have h' := TranscendentalSyntax.Interaction.admissible_movePositions R h
+  have hf : InstanceIso.autCard δ ≤ InstanceIso.autCard (δ.movePositions π) :=
+    Nat.card_le_card_of_injective _ (moveAut_injective π δ
+      (fun _ => h.inst_lt_of_mem_endpoints) (linksAtInstances_of_admissible h))
+  have hb : InstanceIso.autCard (δ.movePositions π) ≤
+      InstanceIso.autCard ((δ.movePositions π).movePositions π') :=
+    Nat.card_le_card_of_injective _ (moveAut_injective π' (δ.movePositions π)
+      (fun _ => h'.inst_lt_of_mem_endpoints) (linksAtInstances_of_admissible h'))
+  have he : (δ.movePositions π).movePositions π' = δ :=
+    TranscendentalSyntax.Interaction.movePositions_symm_movePositions R δ
+  rw [he] at hb
+  exact le_antisymm hb hf
+
+/-- The numerator is unchanged literally, and the denominator by
+finite automorphism transport. -/
+theorem groupoidWeight_movePositions (R : ∀ i, Clause.Renaming (P i) (Q i))
+    {A : Symbol → Prop} {δ : TranscendentalSyntax.Interaction ι}
+    (h : δ.Admissible P A) (w : ι → ℝ≥0∞) :
+    groupoidWeight w (δ.movePositions (TranscendentalSyntax.Interaction.Renamings.pos R)) =
+      groupoidWeight w δ := by
+  unfold groupoidWeight
+  rw [autCard_movePositions R h]
+  rfl
+
+end RepresentativeTransport
+
 end SeriesAtOne
 
 end Contraction
