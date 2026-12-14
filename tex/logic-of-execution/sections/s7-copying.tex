@@ -219,17 +219,20 @@ corresponding coproducts do not exist.
 \end{proposition}
 % status: by hand, proof in the paper
 
-Adding a scalar to a morphism commutes with composition. In $\Prog$, a
-product of $R$ and $S$ would have a point $u$ whose projections are the
-greatest points of $R$ and $S$, with the weight $\infty$ at every
-configuration that lies on them, and which has no clause without
-literals, by Lemma~\ref{lem:surviving}(1); then $u + \emptyconf$ has the
-same projections. In $\Kar(\Prog)$ an idempotent with the weight $\infty$
-at $\emptyconf$ absorbs the added $\emptyconf$, and other morphisms
-serve. For~(2), every point is a map from the type $\ival{\false}{\false}$
-on $I$, which has no points; so the points of a product of types
-correspond to the pairs of points of its factors, which the argument
-of~(1) excludes. For~(3), under its hypothesis, every morphism of
+Adding a scalar to a morphism commutes with composition. In $\Prog$, let
+$\bar u$ and $\bar v$ be the greatest points of $R$ and $S$, with the
+weight $\infty$ at every configuration that lies on them. A product of
+$R$ and $S$ would have points with the projections $(\bar u, \zs)$ and
+$(\zs, \bar v)$, and by Lemma~\ref{lem:surviving}(1) they have no clause
+without literals. Their sum $u$ has the projections $\bar u$ and $\bar
+v$, and so has $u + \emptyconf$, as $\bar u$ and $\bar v$ already have
+the weight $\infty$ at $\emptyconf$. In $\Kar(\Prog)$ an idempotent with
+the weight $\infty$ at $\emptyconf$ absorbs the added $\emptyconf$, and
+other morphisms serve. For~(2), every point is a map from the type
+$\ival{\false}{\false}$ on $I$, which has no points; so the points of a
+product of types correspond to the pairs of points of its factors, which
+the argument of~(1) excludes, and every interface has the two points
+$\zs$ and $\emptyconf$. For~(3), under its hypothesis, every morphism of
 $\Kar(\Prog)$ is a map from such a type on its source
 (Appendix~\ref{copying:app-no-products}).
 
@@ -772,21 +775,22 @@ morphism of comonoids $\lift(h)$ into $(\Phi, \omega, \delta)$ with $f
 := \lift(v)$ and $g' := \lift(v \circ [\sy a^-(\nil)])$. As $[\sy
 a^-(\nil)] \circ \rst = \drp$,
 \[
-  g' \circ \rst = \lift(v \circ \drp) = u \circ \drp,
+  g' \circ \rst = \lift(v \circ [\sy a^-(\nil)] \circ \rst) = \lift(v
+  \circ \drp) = u \circ \drp,
 \]
 and the rest of the proof applies to $g'$. So no such choice of lifts
 exists, and the universal property does not fail through uniqueness
-alone. As $\Kar(\Prog)$ has a linear exponential comonad and no cofree
-commutative comonoid, this does not decide whether $\Prog$ has one.
+alone.
 \end{remark}
 
 \paragraph{What was learned.} A series with one output is copied by the
 sum of two wires and discarded by $\zs$; a clause without output survives
 discarding, and the outputs of a clause with several are distributed
 among the copies. The series with one output form a cartesian category,
-but $\Prog$ has no finite products, nor has a quotient of it that keeps
-two foci, as a composition never removes a clause without literals on
-the interface that it executes. Packing gives every series one output,
+but $\Prog$ has no finite products, nor has any quotient of it that
+keeps the verdicts of $\Fe$ and $\FGoI$ on scalars, as a composition
+never removes a clause without literals on the interface that it
+executes. Packing gives every series one output,
 and the symmetriser that averages over the orders of the outputs is an
 idempotent. Once it splits, packing is a right adjoint, and the comonad
 it induces is a linear exponential comonad, on $\Kar(\Prog)$ and on its

@@ -106,13 +106,13 @@ independent parts and staging give
 this holds for every scalar $s$.
 
 (1) \emph{In $\Prog$.} The points $\zs$ and $\emptyconf$ of an interface
-$Z$ differ, so $Z$ is not terminal. Suppose that $Z$, with the
-projections $f \colon Z \to R$ and $g \colon Z \to S$, is a product of
+$Q$ differ, so $Q$ is not terminal. Suppose that $Q$, with the
+projections $f \colon Q \to R$ and $g \colon Q \to S$, is a product of
 interfaces $R$ and $S$. Let $\bar u$ be the point of $R$ with the weight
 $\infty$ at every configuration that lies on $R$, and $\bar v$ the point
 of $S$ with the weight $\infty$ at every configuration that lies on $S$.
 So $u \le \bar u$ for every point $u$ of $R$, and $\bar u(\emptyconf) =
-\infty$; likewise for $\bar v$. Take points $u_1$ and $u_2$ of $Z$ with
+\infty$; likewise for $\bar v$. Take points $u_1$ and $u_2$ of $Q$ with
 \[
   f \circ u_1 = \bar u, \qquad g \circ u_1 = \zs, \qquad f \circ u_2 =
   \zs, \qquad g \circ u_2 = \bar v.
@@ -127,7 +127,7 @@ the identity above,
   (u + \emptyconf) = \bar v + \emptyconf = \bar v.
 \]
 But $u(\emptyconf) = 0$ and $(u + \emptyconf)(\emptyconf) = 1$: the
-points $u$ and $u + \emptyconf$ of $Z$ differ and have the same
+points $u$ and $u + \emptyconf$ of $Q$ differ and have the same
 projections, a contradiction.
 
 \emph{In $\Kar(\Prog)$.} Let $(R, \varphi)$ be an object, and $\sy a
@@ -158,12 +158,12 @@ of $I$, so $B := \ival{\false}{\false} = (I, \false, \true)$ is a \tgt\
 type, and hence also an \intv\ and a \compat\ type. Every point $u$ of an
 interface $R$ is a map from $B$ to every type $(R, U, X)$: the point
 condition is vacuous, and $X \circ u \le \true$. Suppose that a type on
-$Z$, with the projections $f$ and $g$, is a product of types on $R$ and
+$Q$, with the projections $f$ and $g$, is a product of types on $R$ and
 on $S$ in $\CatC$, $\CatI$ or $\CatT$. The product property for the maps
 from $B$ makes $u \mapsto (f \circ u, g \circ u)$ a bijection from the
-points of $Z$ onto the pairs of points of $R$ and of $S$. The argument
+points of $Q$ onto the pairs of points of $R$ and of $S$. The argument
 of~(1) in $\Prog$ uses nothing else, so it applies. Likewise, a terminal
-type on $Z$ would make $\zs$ the only point of $Z$, but $\emptyconf$ is
+type on $Q$ would make $\zs$ the only point of $Q$, but $\emptyconf$ is
 another.
 
 (3) Let $(R, \varphi)$ be an object of $\Kar(\Prog)$. The scalar $\infty
@@ -220,9 +220,9 @@ the hypothesis on the two foci gives: $u$ has no clause without literals
 exactly when $u'$ has none, and $u(\emptyconf) = \infty$ exactly when
 $u'(\emptyconf) = \infty$.
 
-\emph{Products.} Suppose that $Z$, with $[f]$ and $[g]$, is a product of
+\emph{Products.} Suppose that $Q$, with $[f]$ and $[g]$, is a product of
 interfaces $R$ and $S$ in $\Prog/{\sim}$, and take points $u_1$ and $u_2$
-of $Z$ with
+of $Q$ with
 \[
   f \circ u_1 \sim \bar u, \qquad g \circ u_1 \sim \zs, \qquad f \circ
   u_2 \sim \zs, \qquad g \circ u_2 \sim \bar v.
@@ -237,14 +237,14 @@ monotonicity, $(f \circ u)(\emptyconf) = (g \circ u)(\emptyconf) =
   f \circ (u + \emptyconf) = f \circ u + \emptyconf = f \circ u, \qquad g
   \circ (u + \emptyconf) = g \circ u + \emptyconf = g \circ u.
 \]
-But the empty test of $Z$ meets $u$ in $\zs$, as $u$ has no clause
+But the empty test of $Q$ meets $u$ in $\zs$, as $u$ has no clause
 without literals, and $u + \emptyconf$ in $\emptyconf$; $\Fe$ tells these
 scalars apart, so $u \not\sim u + \emptyconf$. The classes $[u] \ne [u +
 \emptyconf]$ have the same projections, a contradiction.
 
-\emph{Terminal objects.} The empty test of an interface $Z$ meets its
+\emph{Terminal objects.} The empty test of an interface $Q$ meets its
 points $\zs$ and $\emptyconf$ in $\zs$ and $\emptyconf$, which $\Fe$
-tells apart; so $[\zs] \ne [\emptyconf]$, and $Z$ is not terminal.
+tells apart; so $[\zs] \ne [\emptyconf]$, and $Q$ is not terminal.
 
 \emph{Duals.} Exchange points and tests: use the tests of $R$ and $S$
 with the weight $\infty$ at every configuration that lies on $R^*$ and on
@@ -813,7 +813,8 @@ are all the tests of $\{\sy a\}$. So $\drp$ and $[\sy a^-(\nil)]$, from
 $B$ to the unit, $\cpy$, from $B$ to the tensor of $B$ with itself, and
 $\rst \colon B \to B$ are maps. The structure maps of the categories of
 types are those of $\Prog$ and of $\Kar(\Prog)$
-(Theorem~\ref{thm:interval-formulas}(3), Lemma~\ref{lem:karoubi}(2)),
+(Proposition~\ref{prop:compatible-maps},
+Theorem~\ref{thm:interval-formulas}(3) and Lemma~\ref{lem:karoubi}(2)),
 and the forgetful functors are faithful. So $\mathbb{A}$, on $B$, is a
 commutative comonoid in each category of types, $\drp$ and $\rst$ are
 morphisms of comonoids, and the unit comonoid is the unit with $\zs$ and
