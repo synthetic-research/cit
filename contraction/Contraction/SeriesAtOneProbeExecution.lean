@@ -31,7 +31,7 @@ theorem execute_oneClause_star [DecidableEq Symbol]
     (hQ : ∀ i j a b, Item.literal a ∈ Q i → Item.literal b ∈ Q j →
       A a.symbol → ¬ a.Complementary b)
     (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k)
-    (hrequired : ∀ j, ∃ p a, (Q j)[p]? = some (Item.literal a) ∧ A a.symbol)
+    (hrequired : ∀ j, ∃ (p : ℕ) (a : Literal Symbol), (Q j)[p]? = some (Item.literal a) ∧ A a.symbol)
     (hdet : ∀ j j' a b, (Q j)[k]? = some (Item.literal a) →
       (Q j')[k]? = some (Item.literal b) → a.symbol = b.symbol → j = j')
     (δ : Interaction (PUnit.{v+1} ⊕ J))
