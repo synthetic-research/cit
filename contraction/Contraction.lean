@@ -39,3 +39,4 @@ import Contraction.SeriesAtOnePorts
 import Contraction.SeriesAtOneInterfaces
 import Contraction.SeriesAtOneTagged
 import Contraction.SeriesAtOneWires
+import Contraction.SeriesAtOneWireMatching
