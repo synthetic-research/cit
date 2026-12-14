@@ -121,10 +121,10 @@ theorem tsum_fin_product {ι : Type u} (n : ℕ) (w : Fin n → ι → ℝ≥0�
           _ = ∑' i : ι, w 0 i * (∏ j : Fin n, ∑' k, w j.succ k) := by
             refine tsum_congr fun i => ?_
             have h : ∀ f : Fin n → ι,
-                (∏ j : Fin (n + 1), w j (Fin.cons i f j)) =
+                (∏ j : Fin (n + 1), w j (Fin.cons (α := fun _ => ι) i f j)) =
                   w 0 i * (∏ j : Fin n, w j.succ (f j)) := by
               intro f
-              exact Fin.prod_univ_succ (fun j => w j (Fin.cons i f j))
+              exact Fin.prod_univ_succ (fun j => w j (Fin.cons (α := fun _ => ι) i f j))
             rw [tsum_congr h, ENNReal.tsum_mul_left,
               ih (fun j k => w j.succ k)]
           _ = _ := by rw [ENNReal.tsum_mul_right, Fin.prod_univ_succ]
@@ -282,7 +282,7 @@ def collapseIso (f : ι → κ) {δ ε : TranscendentalSyntax.Interaction ι}
     (e.toEquiv.trans (collapsePositions f ε))
   index_eq n := by
     have h := e.index_eq ((collapsePositions f δ).symm n)
-    exact congrArg f h
+    simpa only [collapseIndices, List.getElem_map] using congrArg f h
   linked_iff n m p q := by
     exact e.linked_iff ((collapsePositions f δ).symm n)
       ((collapsePositions f δ).symm m) p q
