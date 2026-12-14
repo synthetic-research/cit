@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Normed.Algebra.Spectrum
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 import Mathlib.LinearAlgebra.JordanChevalley
@@ -418,6 +419,73 @@ theorem exists_powerTrace_spectrum_family {V : Type*} [AddCommGroup V] [Module �
     have hsp := AlgEquiv.spectrum_eq (LinearMap.toMatrixAlgEquiv b') S
     change spectrum ℂ (LinearMap.toMatrix b' b' S) = spectrum ℂ S at hsp
     rw [← hsp, hdiag, spectrum_diagonal_eq_range]
+
+/-- Transfer the indexed trace-spectrum family from endomorphisms
+to arbitrary finite complex matrices through the coordinate basis. -/
+theorem exists_matrix_powerTrace_spectrum_family {X : Type*}
+    [Fintype X] [DecidableEq X] (M : Matrix X X ℂ) :
+    ∃ (d : ℕ) (lam : Fin d → ℂ),
+      (∀ n : ℕ, Matrix.trace (M ^ n) = ∑ j, lam j ^ n) ∧
+      spectrum ℂ M = Set.range lam := by
+  classical
+  let b := Pi.basisFun ℂ X
+  let f := Matrix.toLinAlgEquiv b M
+  obtain ⟨d, lam, htr, hsp⟩ := exists_powerTrace_spectrum_family f
+  refine ⟨d, lam, ?_, ?_⟩
+  · intro n
+    have hmat : LinearMap.toMatrix b b (f ^ n) = M ^ n := by
+      change LinearMap.toMatrixAlgEquiv b (f ^ n) = M ^ n
+      rw [map_pow]
+      simp [f]
+    rw [← hmat, ← LinearMap.trace_eq_matrix_trace ℂ b]
+    exact htr n
+  · calc
+      spectrum ℂ M = spectrum ℂ f :=
+        (AlgEquiv.spectrum_eq (Matrix.toLinAlgEquiv b) M).symm
+      _ = _ := hsp
+
+/-- The spectral radius is below one exactly when every member of
+a finite family enumerating the spectrum has norm below one.
+This proof uses the finite maximum, not a matrix norm or a
+nonempty-spectrum assumption. -/
+theorem spectralRadius_lt_one_iff_of_range {R X : Type*} [Ring R] [Algebra ℂ R]
+    [Fintype X] (A : R) (lam : X → ℂ) (hs : spectrum ℂ A = Set.range lam) :
+    spectralRadius ℂ A < 1 ↔ ∀ j, ‖lam j‖ < 1 := by
+  classical
+  rw [spectralRadius_eq_of_unital, hs]
+  constructor
+  · intro h j
+    have hb : (‖lam j‖₊ : ℝ≥0∞) ≤
+        ⨆ z ∈ Set.range lam, (‖z‖₊ : ℝ≥0∞) :=
+      le_iSup₂ (lam j) (Set.mem_range_self j)
+    have hh := lt_of_le_of_lt hb h
+    exact_mod_cast hh
+  · intro h
+    by_cases hX : Nonempty X
+    · let : Nonempty X := hX
+      obtain ⟨j₀, _, hmax⟩ := Finset.exists_max_image (Finset.univ : Finset X)
+        (fun j => ‖lam j‖₊) Finset.univ_nonempty
+      have hb : (⨆ z ∈ Set.range lam, (‖z‖₊ : ℝ≥0∞)) ≤
+          (‖lam j₀‖₊ : ℝ≥0∞) := by
+        refine iSup₂_le fun z hz => ?_
+        obtain ⟨j, rfl⟩ := hz
+        exact_mod_cast hmax j (Finset.mem_univ j)
+      have hh : (‖lam j₀‖₊ : ℝ≥0∞) < 1 := by
+        exact_mod_cast h j₀
+      exact lt_of_le_of_lt hb hh
+    · let : IsEmpty X := not_nonempty_iff.mp hX
+      simp
+
+/-- Absolute harmonic trace convergence for arbitrary complex
+matrices is equivalent to strict spectral radius less than one. -/
+theorem harmonic_trace_finite_iff_spectralRadius {X : Type*}
+    [Fintype X] [DecidableEq X] (M : Matrix X X ℂ) :
+    (∑' n : ℕ, ENNReal.ofReal (‖Matrix.trace (M ^ n)‖ / (n : ℝ))) < ⊤ ↔
+      spectralRadius ℂ M < 1 := by
+  obtain ⟨d, lam, ht, hs⟩ := exists_matrix_powerTrace_spectrum_family M
+  simp_rw [ht]
+  exact (harmonic_powerSum_finite_iff lam).trans
+    (spectralRadius_lt_one_iff_of_range M lam hs).symm
 
 end Spectral
 end CyclicWord
