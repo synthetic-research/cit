@@ -4820,9 +4820,9 @@ theorem scalarRename_inverse (c : ScalarClass P A) :
   rw [← EnrichedExecution.mk_rep (EnrichedObject.embed P) A c.val]
   exact (EnrichedExecution.mk_eq_mk _ A).mpr he
 
+include R in
 /-- A clause variant, including literal permutations, preserves
 the complete scalar sum, not only the existence of scalar classes. -/
-include R in
 theorem scalar_weightedExecution_renamings (w : H → ℝ≥0∞) :
     weightedExecution (EnrichedObject.embed P) w A [] =
       weightedExecution (EnrichedObject.embed Q) w A [] := by
@@ -4947,14 +4947,16 @@ theorem scannerOperandIndex_injective (D : Nat) :
     Function.Injective (scannerOperandIndex D) := by
   intro i j h
   rcases i with f | g <;> rcases j with f' | g'
-  · exact congrArg Sum.inl (Subtype.ext (congrArg Subtype.val h))
-  · exact False.elim (scanner_F_G_disjoint D f.val f.property
-      (by have he : f.val = g'.val := congrArg Subtype.val h
-           rw [he]; exact g'.property))
-  · exact False.elim (scanner_F_G_disjoint D g.val
-      (by have he : g.val = f'.val := congrArg Subtype.val h
-           rw [he]; exact f'.property) g.property)
-  · exact congrArg Sum.inr (Subtype.ext (congrArg Subtype.val h))
+  · have he : f.val = f'.val := congrArg (fun x : SplitSource D => x.val) h
+    have hh : f = f' := Subtype.ext he
+    exact congrArg Sum.inl hh
+  · have he : f.val = g'.val := congrArg (fun x : SplitSource D => x.val) h
+    exact False.elim (scanner_F_G_disjoint D f.val f.property (by rw [he]; exact g'.property))
+  · have he : g.val = f'.val := congrArg (fun x : SplitSource D => x.val) h
+    exact False.elim (scanner_F_G_disjoint D g.val (by rw [he]; exact f'.property) g.property)
+  · have he : g.val = g'.val := congrArg (fun x : SplitSource D => x.val) h
+    have hh : g = g' := Subtype.ext he
+    exact congrArg Sum.inr hh
 
 theorem scannerOperandIndex_surjective (D : Nat) :
     Function.Surjective (scannerOperandIndex D) := by
