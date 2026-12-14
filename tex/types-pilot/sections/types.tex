@@ -2,761 +2,620 @@
 \section{Types}\label{sec:types}
 % ===========================================================================
 
-How much should a type specify? A type is to be an interface with a set of
-points and a set of tests that pass each other, so that the connectives of
-linear logic act on these sets and the proofs of a formula become points of
-its type. There are three natural answers.
-\begin{itemize}
-\item A \emph{slack type} chooses its points and its tests; they need only
-  pass each other.
-\item A slack type with \emph{closed sides} chooses them closed under the
-  closure of Subsection~\ref{sec:polars}.
-\item A \emph{type} has all the tests that its points pass, and all the
-  points that pass its tests.
-\end{itemize}
-The smallest example already separates them. At the focus $\Fone$, on the
-empty interface, the point $\frac12 \emptyconf$ and the test $\frac12
-\emptyconf$ pass each other, since the augmentation of their sum is $1$. So
-$(I, \{\frac12 \emptyconf\}, \{\frac12 \emptyconf\})$ is a slack type. Its
-sides are not closed: the closure of $\{\frac12 \emptyconf\}$ is the set
-$L_{1/2}$ of the scalars of augmentation $\frac12$
+How much should a type specify? At least an interface, a predicate on its
+points and a predicate on its tests, such that the chosen points pass the
+chosen tests; the connectives of linear logic should act on these
+predicates, and the proofs of a formula should become points. There are
+three natural answers: allow any such predicates; require both to be
+closed; or require each to be the polar of the other. At $\Fone$, on $I$,
+the point $\frac12 \emptyconf$ and the test $\frac12 \emptyconf$ pass each
+other, as the augmentation of their sum is $1$, but $\eqto{\frac12
+\emptyconf}$ is not closed: its closure is $L_{1/2}$
 (Proposition~\ref{prop:closed-scalars}). Closing both sides gives $(I,
-L_{1/2}, L_{1/2})$, which is a type.
-
-This section compares the three answers. Closing the points of a slack
-type is a reflection and closing its tests is a coreflection, but at the
-foci $\Fe$ and $\Fone$ there is no best way to close both
-(Theorem~\ref{thm:no-closing}). A slack type with closed sides is an
-interval of types, from a type of guaranteed points to a type of allowed
-points (Proposition~\ref{prop:intervals}), and the two ends are the
-adjoints of the inclusion of the types (Theorem~\ref{thm:ends}). The three
-kinds form $*$-autonomous categories, with different tensors and, at three
-of the five foci, different units (Subsections~\ref{sec:tensor}
-and~\ref{sec:units}). Subsection~\ref{sec:uniform} draws the consequences
-for the proofs of multiplicative linear logic, which Section~5 studies.
-This section uses Section~\ref{sec:observation}, and two background
-passages, on adjunctions and on $*$-autonomous categories.
+L_{1/2}, L_{1/2})$, whose sides are each other's polars. The middle answer
+links the other two: closing both sides of an answer of the first kind
+gives one of the second, and one of the second is a pair of answers of the
+third kind, one below the other (Theorem~\ref{thm:intervals}).
 
 % ---------------------------------------------------------------------------
-\subsection{Three kinds of types}\label{sec:kinds}
+\subsection{Compatible types and their maps}\label{sec:compatible}
 % ---------------------------------------------------------------------------
 
 Hyland and Schalk build models of linear logic from a symmetric monoidal
 closed category with an orthogonality, a relation between the points $I
 \to R$ and the tests $R \to I$ of each object $R$ \cite{HylandSchalk2003}.
 We cite their results with the numbering of their preprint of 8~February
-2001, which differs from that of the published version. From an
-orthogonality they build a \emph{slack} and a \emph{tight} orthogonality
-category \cite[Def.~8]{HylandSchalk2003}: the first and the last kind
-below. In their words, an orthogonality given by a focus is
-\emph{focussed} \cite[Ex.~5.1(2)]{HylandSchalk2003}.
+2001, which differs from that of the published version.
 
-\begin{definition}[Slack types, closed sides, types]\label{def:slack}
+\begin{definition}[Compatible, interval and tight types]\label{def:types}
 Fix a focus.
 \begin{enumerate}
-\item A \emph{slack type} $A = (R, U, X)$ is an interface $R$ with a set
-  $U$ of points and a set $X$ of tests of $R$ such that $u \perp x$ for
-  all $u \in U$ and $x \in X$, that is, $U \subseteq X^\perp$.
-\item It has \emph{closed sides} when $U$ and $X$ are closed.
-\item It is a \emph{type} when $U = X^\perp$ and $X = U^\perp$.
+\item A \emph{\compat\ type} $A = (R, U, X)$ is an interface $R$ with a
+  predicate $U$ on its points and a predicate $X$ on its tests such that
+  every point satisfying $U$ passes every test satisfying $X$: $U \le
+  \pol(X)$, or equivalently $X \le \pol(U)$.
+\item It is an \emph{\intv\ type} when $U$ and $X$ are closed, and a
+  \emph{\tgt\ type} when $U = \pol(X)$ and $X = \pol(U)$.
 \item A \emph{map} $A \to B = (S, V, Y)$ is a morphism $f \colon R \to S$
-  with $f \circ U \subseteq V$ and $Y \circ f \subseteq X$.
+  with $f \circ U \le V$ and $Y \circ f \le X$.
 \item The \emph{dual} of $A$ is $A^* := (R^*, X, U)$.
 \end{enumerate}
-We write $\Slack$, $\Closed$ and $\Type$ for the categories of slack types,
-of slack types with closed sides and of types, with these maps, and
-$\Slack(A, B)$, $\Closed(A, B)$ and $\Type(A, B)$ for their sets of maps,
-which are sets of series.
+We write $\CatC$, $\CatI$ and $\CatT$ for the categories of \compat,
+\intv\ and \tgt\ types with these maps, and $\CatC(A, B)$ for the
+predicate on the morphisms $R \to S$ that says that $f$ is a map.
 \end{definition}
 
-The \emph{point condition} $f \circ U \subseteq V$ says that $f$ sends the
-chosen points of $A$ to chosen points of $B$; the \emph{test condition} $Y
-\circ f \subseteq X$ says that a test of $B$, pulled back along $f$, is a
-test of $A$. Maps compose and identities are maps, and each of the three
-categories is a full subcategory of $\Slack$. A morphism $f \colon R \to S$
-is also a morphism $S^* \to R^*$, the same series, and it is a map $A \to
-B$ exactly when it is a map $B^* \to A^*$: the two conditions are
-exchanged. So $A \mapsto A^*$ is a contravariant functor, with $A^{**} = A$.
+Hyland and Schalk call \compat\ types \emph{slack}; $\CatC$ and $\CatT$
+are the two orthogonality categories that they build from an orthogonality
+\cite[Def.~8]{HylandSchalk2003}. The \emph{point condition} $f \circ U \le
+V$ says that $f$ sends the chosen points of $A$ to chosen points of $B$;
+the \emph{test condition} $Y \circ f \le X$ says that a chosen test of
+$B$, composed with $f$, is a chosen test of $A$. Maps compose, identities are
+maps, and a \tgt\ type has closed sides, as polars are closed
+(Lemma~\ref{lem:polars}(3)); so $\CatT \subseteq \CatI \subseteq \CatC$
+are full subcategories. A morphism $f \colon R \to S$ is also a morphism
+$S^* \to R^*$, the same series, and it is a map $A \to B$ exactly when it
+is a map $B^* \to A^*$, the two conditions being exchanged; so $A \mapsto
+A^*$ is a contravariant functor with $A^{**} = A$. The two conditions are
+independent: at $\Fe$, on $I$, the morphism $\mathrm{id}_I = \zs$ meets
+the point condition and not the test condition for $(I, \eqto{\zs},
+\false) \to (I, \eqto{\zs}, \eqto{\emptyconf})$, and the test condition
+and not the point condition for $(I, \eqto{\zs}, \eqto{\emptyconf}) \to
+(I, \false, \eqto{\emptyconf})$.
 
-\begin{example}[The two conditions are independent]\label{ex:conditions}
-At the focus $\Fe$, on $I$, let
-\[
-  A := (I, \{0\}, \{\emptyconf\}), \qquad B := (I, \{0\}, \emptyset),
-  \qquad A' := (I, \emptyset, \{\emptyconf\}),
-\]
-three slack types, as $0 + \emptyconf = \emptyconf$. The morphism
-$\mathrm{id}_I = 0$ meets the point condition for $B \to A$, since $0
-\circ 0 = 0$, and not the test condition, since $\{\emptyconf\} \circ 0 =
-\{\emptyconf\} \not\subseteq \emptyset$. It meets the test condition for $A
-\to A'$, and not the point condition, since $\{0\} \not\subseteq
-\emptyset$.
+% ---------------------------------------------------------------------------
+\subsection{Interval types}\label{sec:intervals}
+% ---------------------------------------------------------------------------
+
+Which points does a \compat\ type $(R, U, X)$ admit? It
+\emph{guarantees} the points satisfying $U$, and it \emph{allows} the
+points satisfying $\pol(X)$, which pass all its tests; $U \le \pol(X)$,
+and $\pol(X)$ is closed. When $X$ is closed, it is $\pol(\pol(X))$, so $U$
+and $\pol(X)$ determine the type.
+
+\begin{theorem}[Interval representation]\label{thm:intervals}
+Fix a focus and an interface $R$.
+\begin{enumerate}
+\item The map $(R, U, X) \mapsto (U, \pol(X))$ is a bijection from the
+  \intv\ types on $R$ to the pairs $U \le U'$ of closed predicates on the
+  points of $R$. Its inverse is
+  \[
+    \ival{U}{U'} := \bigl(R, U, \pol(U')\bigr),
+  \]
+  the \intv\ type with the guaranteed points $U$ and the allowed points
+  $U'$.
+\item A morphism $f \colon R \to S$ is a map $\ival{U}{U'} \to
+  \ival{V}{V'}$ exactly when $f \circ U \le V$ and $f \circ U' \le V'$.
+\item $\ival{U}{U'}^* = \ival{\pol(U')}{\pol(U)}$.
+\item The \tgt\ types are the intervals $\ival{U}{U}$. Between \tgt\
+  types, a morphism meets the point condition exactly when it meets the
+  test condition.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) If $U$ and $X$ are closed and $U \le \pol(X)$, then $U' := \pol(X)$
+is closed, $U \le U'$, and $\pol(U') = \cl(X) = X$. Conversely, for
+closed $U \le U'$, the predicate $\pol(U')$ is closed, and $\pol(\pol(U'))
+= U'$, so $U \le \pol(\pol(U'))$. (2) The point conditions agree. By
+transfer (T), the test condition $\pol(V') \circ f \le \pol(U')$ says $f
+\circ U' \le \pol(\pol(V')) = V'$. (3) The dual $(R^*, \pol(U'), U)$ has
+the guaranteed points $\pol(U')$, and the polar of its tests $U$ is
+$\pol(U)$. (4) A \tgt\ type $(R, U, X)$ has $\pol(X) = U$, so it is
+$\ival{U}{U}$; and $\ival{U}{U} = (R, U, \pol(U))$ is \tgt, as $U$ is
+closed. Between $\ival{U}{U}$ and $\ival{V}{V}$, the test condition is $f
+\circ U \le V$, by the proof of~(2).
+\end{proof}
+
+So an \intv\ type $\ival{U}{U'}$ is a pair of \tgt\ types $\ival{U}{U}$
+and $\ival{U'}{U'}$ with $U \le U'$, and its maps are the morphisms that
+are maps of \tgt\ types at both ends.
+
+\begin{example}[An interval on one symbol]\label{ex:interval}
+At $\Fe$, the point $u = [\sy a^+(y)]$ and the test $x = [\sy a^-(y)]$ of
+Example~\ref{ex:one-symbol} pass each other. Let $U := \cl\eqto{u}$ and
+$U' := \pol\eqto{x}$; as $U'$ is closed and $U'(u)$, $U \le U'$
+(Figure~\ref{fig:interval}). The instance $u_0$ is allowed, as $x \circ
+u_0 = \emptyconf$, and not guaranteed, as the test $x_1$ passes $u$ and
+fails $u_0$. The same holds at $\Fone$. At each of the five foci, $(I,
+\false, \false) = \ival{\false}{\true}$ is an \intv\ type that is not
+\tgt\ (Proposition~\ref{prop:closed-scalars}(1)).
 \end{example}
 
-\begin{proposition}[Types among slack types]\label{prop:types}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[rounded corners] (-3.6, -1.75) rectangle (3.6, 1.75);
+  \node[ts label, anchor=north west] at (-3.5, 1.7) {the points of
+    $\{\sy a\}$};
+  \draw (0.35, -0.2) ellipse (2.85 and 1.3);
+  \node[ts label, anchor=west] at (0.6, 0.65) {$U' = \pol\eqto{x}$};
+  \node[ts label, anchor=west] at (0.6, 0.3) {allowed};
+  \draw[fill=gray!15] (-1.05, -0.35) ellipse (1.35 and 0.8);
+  \node[ts label] at (-1.05, 0.05) {$U = \cl\eqto{u}$};
+  \node[ts label] at (-1.05, -0.35) {guaranteed};
+  \fill (-1.05, -0.8) circle (1.3pt) node[right, ts label] {$u$};
+  \fill (1.55, -0.65) circle (1.3pt) node[right, ts label] {$u_0$};
+\end{tikzpicture}
+\caption{The interval $\ival{U}{U'}$ of Example~\ref{ex:interval} at
+$\Fe$. The test $x_1$ passes $u$ and fails $u_0$, which is allowed and
+not guaranteed. The ends are the \tgt\ types $\ival{U}{U}$ and
+$\ival{U'}{U'}$.}
+\label{fig:interval}
+\end{figure}
+
+A pair of \tgt\ types with $U \le U'$ is also an arrow between them. Let
+$\CatT^{\to}$ be the arrow category of $\CatT$: its objects are the maps
+$g \colon A_0 \to A_1$ of \tgt\ types, and a morphism from $g$ to $h
+\colon B_0 \to B_1$ is a pair $(f_0, f_1)$ of maps with $f_1 \circ g = h
+\circ f_0$. Let $\CatE$ be its full subcategory on the arrows whose series
+is the identity of an interface.
+
+\begin{proposition}[The arrow picture]\label{prop:arrows}
+Sending an \intv\ type $\ival{U}{U'}$ on $R$ to the arrow $\mathrm{id}_R
+\colon \ival{U}{U} \to \ival{U'}{U'}$, and a map $f$ to $(f, f)$, is an
+isomorphism of categories $\CatI \cong \CatE$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Theorem~\ref{thm:intervals}(4), $\mathrm{id}_R$ is a map $\ival{U}{U}
+\to \ival{U'}{U'}$ exactly when $U \le U'$; so the objects of $\CatE$ on
+$R$ are the intervals on $R$ (Theorem~\ref{thm:intervals}(1)). A morphism
+$(f_0, f_1) \colon \mathrm{id}_R \to \mathrm{id}_S$ has $f_1 \circ
+\mathrm{id}_R = \mathrm{id}_S \circ f_0$, so $f_0 = f_1 =: f$, a map at
+both ends; by Theorem~\ref{thm:intervals}(2) these are the maps of the
+intervals. Composition and identities agree.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsection{Universal approximations}\label{sec:closing}
+% ---------------------------------------------------------------------------
+
+A \compat\ type can be given closed sides by closing its points, its
+tests, or both. Which of these is a best approximation? Best
+approximations are adjoints. Functors $L \colon \mathcal{C} \to
+\mathcal{D}$ and $G \colon \mathcal{D} \to \mathcal{C}$ are
+\emph{adjoint}, $L \dashv G$, when there are bijections $\mathcal{D}(LA,
+B) \cong \mathcal{C}(A, GB)$, natural in $A$ and $B$. When $G$ is the
+inclusion of a full subcategory, $L$ is a \emph{reflection}: every map
+from $A$ into the subcategory factors uniquely through the \emph{unit} $A
+\to LA$, the map that corresponds to $\mathrm{id}_{LA}$. Dually, a right
+adjoint of an inclusion is a \emph{coreflection}. Closure is a reflection
+of the predicates on points onto the closed ones: $U \le K$ exactly when
+$\cl(U) \le K$, for closed $K$ (Lemma~\ref{lem:polars}(3)).
+
+Let $\CatCp$ and $\CatCt$ be the full subcategories of $\CatC$ on the
+\compat\ types with closed points and with closed tests. Put
+\[
+  \clp(R, U, X) := (R, \cl(U), X), \qquad \clt(R, U, X) := (R, U,
+  \cl(X)),
+\]
+on objects, and let both act on maps as the identity on series.
+
+\begin{proposition}[Closing one side]\label{prop:closing}
 \leavevmode
 \begin{enumerate}
-\item A slack type $(R, U, X)$ is a type exactly when $U$ is closed and $X
-  = U^\perp$. So types have closed sides, and $\Type \subseteq \Closed
-  \subseteq \Slack$ are full subcategories.
-\item Between types $A$ and $B$, a morphism $f$ meets the point condition
-  exactly when it meets the test condition.
+\item $\clp$ is a functor $\CatC \to \CatCp$, left adjoint to the
+  inclusion: $\CatC(\clp A, B) = \CatC(A, B)$ for every $B$ with closed
+  points, and the unit is $\mathrm{id}_R \colon A \to \clp A$.
+\item $\clt$ is a functor $\CatC \to \CatCt$, right adjoint to the
+  inclusion: $\CatC(A, \clt B) = \CatC(A, B)$ for every $A$ with closed
+  tests, and the counit is $\mathrm{id}_S \colon \clt B \to B$.
+\item $\clp$ restricts to a reflection of $\CatCt$ onto $\CatI$, and
+  $\clt$ to a coreflection of $\CatCp$ onto $\CatI$. The identity is a map
+  $A \to \clp \clt A$ exactly when the tests of $A$ are closed, and a map
+  $\clp \clt A \to A$ exactly when its points are.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
 
 \begin{proof}
-(1) A type has $U = X^\perp$, which is closed, and $X = U^\perp$.
-Conversely, if $U$ is closed and $X = U^\perp$, then $X^\perp =
-U^{\perp\perp} = U$. (2) By transfer (T), $f \circ U \subseteq V = Y^\perp$
-exactly when $Y \circ f \subseteq U^\perp = X$.
+(1) As $U \le \pol(X)$ and $\pol(X)$ is closed, $\cl(U) \le \pol(X)$, so
+$\clp A$ is \compat. If $V$ is closed, then $f \circ U \le V$ exactly when
+$f \circ \cl(U) \le V$, by transfer (Lemma~\ref{lem:transfer}) and $U \le
+\cl(U)$, and the test conditions are the same; so $\CatC(\clp A, B) =
+\CatC(A, B)$, an identity on series, hence natural. A map $A \to B$ sends
+$U$ into $\cl(V)$, hence $\cl(U)$ into $\cl(V)$: $\clp$ is a functor.
+(2) is dual, as $(\clp A)^* = \clt(A^*)$. (3) The restrictions have the
+same proofs. The identity is a map $A \to (R, \cl(U), \cl(X))$ exactly
+when $\cl(X) \le X$, as $U \le \cl(U)$, and a map back exactly when
+$\cl(U) \le U$.
 \end{proof}
 
-\begin{example}[Sides that are not closed, and closed sides that are not
-types]\label{ex:kinds}
-On $I$, the closed sets are those of Table~\ref{tab:closed-scalars}.
-\begin{enumerate}
-\item At $\Fone$, $(I, \{\frac12 \emptyconf\}, \{\frac12 \emptyconf\})$ is
-  a slack type whose two sides have the closure $L_{1/2}$. At $\Ffin$,
-  $\FGoI$ and $\Fset$, $(I, \{\emptyconf\}, \{\emptyconf\})$ is a slack
-  type whose two sides have the closure $\Ffin$, $\FGoI$ and $\Fset$
-  respectively.
-\item At each of the five foci, $(I, \emptyset, \emptyset)$ has closed
-  sides (Lemma~\ref{lem:empty-closed}) and is not a type, since
-  $\emptyset^\perp = \Sc$. With both sides nonempty: at $\FGoI$, $(I,
-  \FGoI, \FGoI)$ is a slack type, as $\FGoI \subseteq \FGoI^\perp = \Gg$;
-  it has closed sides, and it is not a type. Likewise $(I, \Fset, \Fset)$
-  at $\Fset$, where $\Fset^\perp = \Mm$.
-\end{enumerate}
-\end{example}
-
-% ---------------------------------------------------------------------------
-\subsection{Closing one side, and both}\label{sec:closing}
-% ---------------------------------------------------------------------------
-
-A slack type can be given closed sides by closing its points, its tests,
-or both. Which of these is a best approximation?
-
-\background{adjunctions}
-An adjunction says that a functor gives the best approximation of an
-object by objects of another category. Functors $L \colon \mathcal{C} \to
-\mathcal{D}$ and $G \colon \mathcal{D} \to \mathcal{C}$ are
-\emph{adjoint}, $L \dashv G$, when there are bijections $\mathcal{D}(LA, B)
-\cong \mathcal{C}(A, GB)$, natural in $A$ and $B$. The bijection applied to
-the identity of $LA$ gives the \emph{unit} $A \to GLA$, and its inverse
-applied to the identity of $GB$ gives the \emph{counit} $LGB \to B$. When
-$G$ is the inclusion of a full subcategory, $L$ is a \emph{reflection}, and
-the subcategory is \emph{reflective}: every map from $A$ into the
-subcategory factors uniquely through the unit $A \to LA$. Dually, a right
-adjoint of an inclusion is a \emph{coreflection}, and every map from the
-subcategory into $B$ factors uniquely through the counit. For example, on
-the sets of points of an interface, ordered by inclusion, the closure $U
-\mapsto U^{\perp\perp}$ is a reflection onto the closed sets: $U \subseteq
-K$ exactly when $U^{\perp\perp} \subseteq K$, for $K$ closed
-(Lemma~\ref{lem:polars}(3)). A largest closed subset, which would be a
-coreflection, need not exist: at $\Fe$, on $I$, the closed sets $\{0\}$
-and $\{\emptyconf\}$ lie in $\{0, \emptyconf\}$, and no closed subset of
-$\{0, \emptyconf\}$ contains both (Table~\ref{tab:closed-scalars}). We need
-adjunctions because closing a slack type, and taking an end of an
-interval, are best approximations of this kind. Kelly's doctrinal
-adjunction \cite{Kelly1974} relates adjunctions and monoidal structure; we
-use it in Subsection~\ref{sec:tensor}.
-
-\medskip
-Let $\SlackP$ and $\SlackT$ be the full subcategories of the slack types
-with closed points, and with closed tests. Put
-\[
-  \clp(R, U, X) := (R, U^{\perp\perp}, X), \quad
-  \clt(R, U, X) := (R, U, X^{\perp\perp}), \quad
-  \clb := \clp \circ \clt
-\]
-on objects, and let all three act on maps as the identity on series.
-
-\begin{proposition}[Closing one side]\label{prop:closing}
-\leavevmode
-\begin{enumerate}
-\item $\clp$ is a functor $\Slack \to \SlackP$, left adjoint to the
-  inclusion: $\Slack(A, B) = \Slack(\clp A, B)$ for every $B$ with closed
-  points. The unit is $\mathrm{id}_R \colon A \to \clp A$, and it is an
-  isomorphism exactly when $U$ is closed.
-\item $\clt$ is a functor $\Slack \to \SlackT$, right adjoint to the
-  inclusion: for every $A$ with closed tests, $\Slack(A, B) = \Slack(A,
-  \clt B)$. The counit is $\mathrm{id}_S \colon \clt B \to B$, and it is an
-  isomorphism exactly when the tests of $B$ are closed.
-\item $\clb A = \clp \clt A = \clt \clp A = (R, U^{\perp\perp},
-  X^{\perp\perp})$ has closed sides. The identity is a map $A \to \clb A$
-  exactly when $X$ is closed, and a map $\clb A \to A$ exactly when $U$ is
-  closed. $\clp$ restricts to a reflection of $\SlackT$ onto $\Closed$, and
-  $\clt$ to a coreflection of $\SlackP$ onto $\Closed$.
-\end{enumerate}
-\end{proposition}
-% status: by hand, proof in the paper
-
-The proof (Appendix~\ref{app:closing}) moves closures along maps with
-Corollary~\ref{cor:closure-maps}: a morphism that sends a set of points into
-a closed set sends its closure there too, and dually for tests.
-
-So closing the points and closing the tests are each universal, and the
-identities form a commutative square of maps
-\[
-\begin{tikzcd}[column sep=large, row sep=small]
-  & \clt A \arrow[dl] \arrow[dr] & \\
-  A \arrow[dr] & & \clb A \arrow[dl] \\
-  & \clp A &
-\end{tikzcd}
-\]
-in which $\clt A \to \clb A$ is the unit of $\clp$ on $\SlackT$, and $\clb
-A \to \clp A$ the counit of $\clt$ on $\SlackP$. The identity is a map $A
-\to \clb A$ only when the tests are already closed, and a map $\clb A \to
-A$ only when the points are.
-
-\begin{example}[Closing the smallest example]\label{ex:closing}
-At $\Fone$, let $A := (I, \{\frac12 \emptyconf\}, \{\frac12
-\emptyconf\})$. Then
-\[
-  \clp A = (I, L_{1/2}, \{\tfrac12 \emptyconf\}), \qquad
-  \clt A = (I, \{\tfrac12 \emptyconf\}, L_{1/2}), \qquad
-  \clb A = (I, L_{1/2}, L_{1/2}),
-\]
-and $\clb A$ is a type, as $L_{1/2}^\perp = L_{1/2}$. The identity is a map
-$A \to \clp A$ and $\clt A \to A$, but not $A \to \clt A$, whose test
-condition $L_{1/2} \circ 0 \subseteq \{\frac12 \emptyconf\}$ fails, nor
-$\clp A \to A$, whose point condition fails.
-\end{example}
-
-Closing both sides is not a reflection, nor a coreflection, in general.
-More is true: at two of the foci, no functor at all is a best way of
-closing both sides.
+Each side alone thus has a best closing. Both sides together have none,
+at two of the five foci, and in a strong sense: no functor at all is a
+best way of closing both sides.
 
 \begin{theorem}[No best closing]\label{thm:no-closing}
-Fix a focus at which the empty set is a closed set of points and of tests
-of every interface, as at the five foci (Lemma~\ref{lem:empty-closed}).
+Fix a focus at which $\false$ is closed on the points and on the tests of
+every interface, as at the five foci
+(Proposition~\ref{prop:closed-scalars}(1)).
 \begin{enumerate}
-\item If a slack type $(R, \emptyset, Y)$ has a reflection into $\Closed$,
-  then $Y$ has a largest closed subset.
-\item If the inclusion $\Closed \to \Slack$ has a left adjoint, or a right
-  adjoint, then on every interface every union of closed sets of tests is
-  closed, and so is every union of closed sets of points.
-\item At $\Fe$ and at $\Fone$, the slack type $(I, \emptyset, \{0\} \cup
-  \Ff)$ has no reflection into $\Closed$, and $(I, \{0\} \cup \Ff,
-  \emptyset)$ has no coreflection. So the inclusion $\Closed \to \Slack$
+\item If a \compat\ type $(R, \false, Y)$ has a reflection into $\CatI$,
+  then there is a largest closed predicate below $Y$.
+\item If the inclusion $\CatI \to \CatC$ has a left or a right adjoint,
+  then, on every interface, ``$Y_i$ for some $i$'' is closed for every
+  family of closed predicates $Y_i$ on the tests, and likewise on the
+  points.
+\item At $\Fe$ and at $\Fone$, the \compat\ type $(I, \false, \eqto{\zs}
+  \orp \foc)$ has no reflection into $\CatI$, and $(I, \eqto{\zs} \orp
+  \foc, \false)$ has no coreflection. So the inclusion $\CatI \to \CatC$
   has neither a left nor a right adjoint.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
 
-The idea of the proof (Appendix~\ref{app:no-closing}) is that a reflection
-$\eta \colon (R, \emptyset, Y) \to (R', U', X')$ is forced to be small.
-Every morphism is a map from $(R, \emptyset, Y)$ to $(S, \emptyset,
-\emptyset)$, so the reflection has maps to $(S, \emptyset, \emptyset)$
-too, and $U' = \emptyset$; then every morphism $R' \to S$ is a map, and
-the universal property makes $\eta$ an isomorphism $R \cong R'$ of
-$\Prog$. Pulled back
-along it, $X'$ becomes a closed subset of $Y$ that contains every closed
-subset of $Y$. Part~(3) then follows from
-Proposition~\ref{prop:closed-scalars}(1): $\{0\}$ and $\Ff$ are closed, and
-their union is not.
+\begin{proof}
+(1) Let $A := (R, \false, Y)$, and let $\eta \colon A \to LA = (R', U',
+X')$ be a reflection: for every \intv\ type $B$, $g \mapsto g \circ \eta$
+is a bijection from the maps $LA \to B$ onto the maps $A \to B$.
+\begin{enumerate}
+\item[(a)] \emph{$U' = \false$.} For an interface $S$, $B_S := (S, \false,
+  \false)$ is an \intv\ type, and every morphism $R \to S$, such as $\zs$,
+  is a map $A \to B_S$. So there is a map $g \colon LA \to B_S$, and $g
+  \circ U' \le \false$ forces $U' = \false$.
+\item[(b)] \emph{$\eta$ is an isomorphism of $\Prog$.} Now every morphism
+  $R' \to S$ is a map $LA \to B_S$, so $g \mapsto g \circ \eta$ is a
+  bijection from $\Prog(R', S)$ onto $\Prog(R, S)$ for every $S$. For $S =
+  R$, some $g$ has $g \circ \eta = \mathrm{id}_R$; then $\eta \circ g
+  \circ \eta = \mathrm{id}_{R'} \circ \eta$, and injectivity for $S = R'$
+  gives $\eta \circ g = \mathrm{id}_{R'}$.
+\item[(c)] \emph{Let $X'_\eta(x) := X'(x \circ \eta^{-1})$. Then $W \le
+  X'_\eta$ for every closed $W \le Y$.} The type $B := (R, \false, W)$ is
+  an \intv\ type, and $\mathrm{id}_R$ is a map $A \to B$. So
+  $\mathrm{id}_R = g \circ \eta$ for a map $g \colon LA \to B$; by~(b), $g
+  = \eta^{-1}$, and its test condition says $W \le X'_\eta$.
+\item[(d)] \emph{$X'_\eta$ is closed.} The maps $u \mapsto \eta \circ u$
+  and $x \mapsto x \circ \eta^{-1}$ are bijections on points and on tests,
+  and $(x \circ \eta^{-1}) \circ (\eta \circ u) = x \circ u$; so polars
+  correspond, and $X'_\eta$ is closed as $X'$ is.
+\item[(e)] \emph{$X'_\eta \le Y$}, by the test condition of the map
+  $\eta$.
+\end{enumerate}
+So $X'_\eta$ is the largest closed predicate below $Y$. (2) A left adjoint
+gives every $(R, \false, Y)$ a reflection. If $Y$ is ``$Y_i$ for some
+$i$'', with each $Y_i$ closed, the largest closed predicate below $Y$ lies
+above every $Y_i$, so it is $Y$, and $Y$ is closed. For points, apply this
+to $R^*$. A right adjoint $G$ gives the left adjoint $A \mapsto
+G(A^*)^*$, as a morphism is a map $C \to C'$ exactly when it is a map
+$C'^* \to C^*$. (3) Let $Y$ be ``$\eqto{\zs} \orp \foc$'' on the tests
+of $I$. A largest closed predicate below $Y$ would lie above the closed
+predicates $\eqto{\zs}$ and $\foc$, which are below $Y$, hence above their
+join, which is $\true$ (Proposition~\ref{prop:closed-scalars}(3)); but
+$Y$ is not $\true$. So there is none, and by~(1), $(I, \false, Y)$ has no
+reflection. A coreflection of $(I, Y, \false)$ would give, by
+duality, a reflection of $(I, \false, Y)$.
+\end{proof}
 
-\begin{question}[Adjoints at the other foci]\label{q:adjoint}
-At $\Ffin$, $\FGoI$ and $\Fset$, does the inclusion $\Closed \to \Slack$
-have a left or a right adjoint?
-\end{question}
+At $\Ffin$, $\FGoI$ and $\Fset$, we do not know whether the inclusion
+$\CatI \to \CatC$ has a left or a right adjoint. On $I$ these foci give no
+obstruction, since there ``$Y_i$ for some $i$'' is closed
+(Proposition~\ref{prop:closed-scalars}(4)); on larger interfaces we know
+neither a proof nor a counterexample.
 % status: open
 
-On $I$ these foci give no obstruction, since there every union of closed
-sets is closed (Proposition~\ref{prop:closed-scalars}(2)); on larger
-interfaces we know neither a proof nor a counterexample. Even where every
-set of tests has a largest closed subset, we do not know whether closing
-the points and taking that subset of the tests gives a left adjoint.
+Every \compat\ type $A = (R, U, X)$ lies in an interval, $\ival{\cl(U)}
+{\pol(X)}$, that of $\clp \clt A$; we call it the \emph{interval of $A$}.
+The \compat\ types with the interval $\ival{K}{K'}$ are the $(R, U, X)$
+with $\cl(U) = K$ and $\cl(X) = \pol(K')$, and they need not be
+isomorphic. At $\Fe$, on $I$, $(I, \false, \eqto{2 \emptyconf})$ and $(I,
+\false, \eqto{3 \emptyconf})$ both have the interval
+$\ival{\false}{\false}$, as no scalar $u$ has $u + 2 \emptyconf =
+\emptyconf$ or $u + 3 \emptyconf = \emptyconf$; and there is no map from
+the first to the second, which would need a scalar $f$ with $f + 3
+\emptyconf = 2 \emptyconf$.
 
-% ---------------------------------------------------------------------------
-\subsection{Intervals}\label{sec:intervals}
-% ---------------------------------------------------------------------------
-
-A slack type with closed sides has two closed sets of points: the points
-$U$ it chooses, and the points $X^\perp$ that pass all its tests. The
-first are guaranteed, the second allowed, and $U \subseteq X^\perp$. For a
-type the two coincide.
-
-\begin{proposition}[Closed sides are intervals]\label{prop:intervals}
-Fix a focus and an interface $R$.
-\begin{enumerate}
-\item The map $(R, U, X) \mapsto (U, X^\perp)$ is a bijection from the
-  slack types with closed sides on $R$ to the pairs $U \subseteq U'$ of
-  closed sets of points of $R$. Its inverse is
-  \[
-    \ival{U}{U'} := (R, U, U'^\perp),
-  \]
-  the \emph{interval} from $U$ to $U'$.
-\item A morphism $f \colon R \to S$ is a map $\ival{U}{U'} \to
-  \ival{V}{V'}$ exactly when $f \circ U \subseteq V$ and $f \circ U'
-  \subseteq V'$.
-\item $\ival{U}{U'}^* = \ival{U'^\perp}{U^\perp}$.
-\end{enumerate}
-\end{proposition}
-% status: by hand, proof in the paper
-
-\begin{proof}
-(1) If $U$ and $X$ are closed and $U \subseteq X^\perp$, then $U' :=
-X^\perp$ is closed, contains $U$, and $U'^\perp = X^{\perp\perp} = X$.
-Conversely, for closed $U \subseteq U'$, the set $U'^\perp$ is closed, $U
-\subseteq U' = (U'^\perp)^\perp$, and $(U'^\perp)^\perp = U'$. (2) By
-transfer (T), the test condition $V'^\perp \circ f \subseteq U'^\perp$
-says $f \circ U' \subseteq V'^{\perp\perp} = V'$. (3) The dual $(R^*,
-U'^\perp, U)$ has the points $U'^\perp$, and its tests $U$ have the polar
-$U^\perp$.
-\end{proof}
-
-\begin{corollary}[Types are the thin intervals]\label{cor:intervals}
-The types are the intervals $\ival{U}{U}$, and the maps between types are
-their maps as slack types with closed sides. So a slack type with closed
-sides $\ival{U}{U'}$ is a pair of types $\ival{U}{U}$ and $\ival{U'}{U'}$
-with $U \subseteq U'$, and a map of slack types with closed sides is a
-morphism that is a map of types at both ends.
-\end{corollary}
-% status: by hand, proof in the paper
-
-\begin{proof}
-$\ival{U}{U} = (R, U, U^\perp)$ is a type by
-Proposition~\ref{prop:types}(1), and a type $(R, U, X)$ has $X^\perp = U$.
-The rest is Proposition~\ref{prop:intervals}(2), with
-Proposition~\ref{prop:types}(2) for the maps of types.
-\end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-  \draw[rounded corners] (-3.6, -1.75) rectangle (3.6, 1.75);
-  \node[ts label, anchor=north west] at (-3.5, 1.7) {the points of
-    $\{\sy a\}$};
-  \draw (0.35, -0.2) ellipse (2.85 and 1.3);
-  \node[ts label, anchor=west] at (0.6, 0.65) {$U' = \{x\}^\perp$};
-  \node[ts label, anchor=west] at (0.6, 0.3) {allowed};
-  \draw[fill=gray!15] (-1.05, -0.35) ellipse (1.35 and 0.8);
-  \node[ts label] at (-1.05, 0.05) {$U = \{u\}^{\perp\perp}$};
-  \node[ts label] at (-1.05, -0.35) {guaranteed};
-  \fill (-1.05, -0.8) circle (1.3pt) node[right, ts label] {$u$};
-  \fill (1.55, -0.65) circle (1.3pt) node[right, ts label] {$u_0$};
-\end{tikzpicture}
-\caption{The interval $\ival{U}{U'}$ at the focus $\Fe$, for the point $u
-= [\sy a^+(y)]$ and the test $x = [\sy a^-(y)]$ of
-Example~\ref{ex:one-symbol}, which pass each other. The guaranteed points
-are the closure of $\{u\}$, and the allowed points are those that pass
-$x$. The instance $u_0 = [\sy a^+(c_0)]$ is allowed, since $x \circ u_0 =
-\emptyconf$, and not guaranteed, since the test $x_1 = [\sy a^-(c_1)]$
-passes $u$ and not $u_0$. The two ends are the types $\ival{U}{U}$ and
-$\ival{U'}{U'}$. The same holds at $\Fone$.}
-\label{fig:interval}
-\end{figure}
-
-Every slack type has an interval, that of its closing $\clb A$; but a
-slack type is not determined by its interval.
-
-\begin{proposition}[The interval of a slack type]\label{prop:slack-interval}
-For a slack type $A = (R, U, X)$, let $\Int A := \ival{U^{\perp\perp}}
-{X^\perp}$, the interval of $\clb A$.
-\begin{enumerate}
-\item The slack types with the interval $\ival{K}{K'}$ are the $(R, U, X)$
-  with $U \subseteq K$, $U^{\perp\perp} = K$, $X \subseteq K'^\perp$ and
-  $X^{\perp\perp} = K'^\perp$. So a slack type is determined by its
-  interval exactly when neither $K$ nor $K'^\perp$ has a proper subset with
-  the same closure.
-\item At the five foci, $(I, \emptyset, \emptyset)$ is the only slack type
-  with the interval $\ival{\emptyset}{\Sc}$.
-\end{enumerate}
-\end{proposition}
-% status: by hand, proof in the paper
-
-\begin{proof}
-(1) The first end of $\Int A$ is $K$ exactly when $U^{\perp\perp} = K$.
-The second is $K'$ exactly when $X^{\perp\perp} = K'^\perp$: apply the
-polar, and conversely $X^\perp = X^{\perp\perp\perp} = K'^{\perp\perp} =
-K'$. Then $U \subseteq K$ and $X \subseteq K'^\perp$ hold, and $U
-\subseteq K \subseteq K' = X^\perp$, so $(R, U, X)$ is a slack type. (2)
-The set $\emptyset$ has no proper subset, and $\Sc^\perp =
-\emptyset^{\perp\perp} = \emptyset$ by Lemma~\ref{lem:empty-closed}.
-\end{proof}
-
-\begin{example}[Slack types with the same interval]\label{ex:same-interval}
-\leavevmode
-\begin{enumerate}
-\item At $\Fe$, on $I$, the slack types $(I, \emptyset, \{2
-  \emptyconf\})$ and $(I, \emptyset, \{3 \emptyconf\})$ both have the
-  interval $\ival{\emptyset}{\emptyset}$, as $\{2 \emptyconf\}^\perp = \{3
-  \emptyconf\}^\perp = \emptyset$. They are not isomorphic: a map from the
-  first to the second would need $3 \emptyconf + f = 2 \emptyconf$, which
-  no scalar $f$ has. The other way, $f = \emptyconf$ is a map.
-\item At $\Fone$, on $I$, the slack types $(I, \{0\}, \{\emptyconf\})$
-  and $(I, \{0\}, \Fone)$ both have the interval $\ival{\{0\}}{\{0\}}$.
-  There is no map from the first to the second: the point condition forces
-  $f = 0$, and then the test condition $\Fone \subseteq \{\emptyconf\}$
-  fails.
-\end{enumerate}
-\end{example}
-
-% ---------------------------------------------------------------------------
-\subsection{The ends of an interval}\label{sec:ends}
-% ---------------------------------------------------------------------------
-
-An interval lies between two types, its ends. Taking an end is a best
-approximation by types, from below and from above. Let $\iota \colon \Type
-\to \Closed$ be the inclusion, and put
+The ends of an interval are best approximations by \tgt\ types, from below
+and from above. Let $\iota \colon \CatT \to \CatI$ be the inclusion, and
+put
 \[
-  \lowf \ival{U}{U'} := \ival{U}{U}, \qquad
-  \upf \ival{U}{U'} := \ival{U'}{U'};
+  \lowf \ival{U}{U'} := \ival{U}{U}, \qquad \upf \ival{U}{U'} :=
+  \ival{U'}{U'},
 \]
-in terms of the sides, $\lowf(R, U, X) = (R, U, U^\perp)$ and $\upf(R, U,
-X) = (R, X^\perp, X)$. Both act on maps as the identity on series.
+both acting on maps as the identity on series.
 
 \begin{theorem}[The ends are adjoints]\label{thm:ends}
-The maps $\lowf$ and $\upf$ are functors $\Closed \to \Type$, and
-\[
-  \upf \dashv \iota \dashv \lowf,
-\]
-with identities of $\Prog$ as units and counits. The inclusion $\iota$ is
-fully faithful, so $\Type$ is a reflective and coreflective full
-subcategory of $\Closed$. Moreover $\lowf(A^*) = (\upf A)^*$ and $\upf(A^*)
-= (\lowf A)^*$.
+$\lowf$ and $\upf$ are functors $\CatI \to \CatT$, and $\upf \dashv \iota
+\dashv \lowf$, with identities of $\Prog$ as units and counits. Moreover
+$\lowf(A^*) = (\upf A)^*$ and $\upf(A^*) = (\lowf A)^*$.
 \end{theorem}
 % status: by hand, proof in the paper
 
 \begin{proof}
-A map $\ival{U}{U'} \to \ival{V}{V'}$ has $f \circ U \subseteq V$ and $f
-\circ U' \subseteq V'$ (Proposition~\ref{prop:intervals}(2)), so it is a
-map of types $\ival{U}{U} \to \ival{V}{V}$ and $\ival{U'}{U'} \to
-\ival{V'}{V'}$; so $\lowf$ and $\upf$ are functors. As $U \subseteq U'$,
-\begin{align*}
-  \Closed(\ival{U}{U'}, \ival{V}{V})
-  &= \{f : f \circ U \subseteq V,\ f \circ U' \subseteq V\}\\
-  &= \{f : f \circ U' \subseteq V\} = \Type(\ival{U'}{U'}, \ival{V}{V}),\\
-  \Closed(\ival{V}{V}, \ival{U}{U'})
-  &= \{f : f \circ V \subseteq U,\ f \circ V \subseteq U'\}\\
-  &= \{f : f \circ V \subseteq U\} = \Type(\ival{V}{V}, \ival{U}{U}).
-\end{align*}
-These bijections are identities on series, hence natural, and they give
-$\upf \dashv \iota$ and $\iota \dashv \lowf$, with identities as units and
-counits. The functor $\iota$ is fully faithful by
-Corollary~\ref{cor:intervals}. For the duals,
-Proposition~\ref{prop:intervals}(3) gives $\lowf(A^*) =
-\ival{U'^\perp}{U'^\perp} = \ival{U'}{U'}^* = (\upf A)^*$, and likewise
-for $\upf$.
+Under the isomorphism $\CatI \cong \CatE$ of
+Proposition~\ref{prop:arrows}, $\lowf$ and $\upf$ are the domain and the
+codomain, and $\iota$ is $A \mapsto \mathrm{id}_A$. In every arrow
+category $\mathcal{C}^{\to}$, for an arrow $g \colon a \to b$ and an
+object $c$, a morphism $g \to \mathrm{id}_c$ is a pair $(f_0, f_1)$ with
+$f_1 \circ g = f_0$, so it is determined by $f_1 \in \mathcal{C}(b, c)$;
+and a morphism $\mathrm{id}_c \to g$ is a pair with $f_1 = g \circ f_0$,
+determined by $f_0 \in \mathcal{C}(c, a)$. These bijections are natural,
+so $\mathrm{cod} \dashv \mathrm{id} \dashv \mathrm{dom}$, with the units
+and counits $(g, \mathrm{id}_b)$ and $(\mathrm{id}_a, g)$. As $\CatE$
+contains $\mathrm{id}_A$ for every \tgt\ type $A$, and the domain and
+codomain of an object of $\CatE$ are \tgt, both adjunctions restrict to
+$\CatE$; on $g = \mathrm{id}_R$ the units and counits are $\mathrm{id}_R$.
+Duality reverses arrows, so it exchanges domain and codomain: $\lowf(A^*)
+= \ival{\pol(U')}{\pol(U')} = (\upf A)^*$ by
+Theorem~\ref{thm:intervals}(3).
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzcd}[column sep=5em]
-  \Closed
-    \arrow[r, bend left=50, "\upf"{name=U}]
-    \arrow[r, bend right=50, "\lowf"'{name=L}]
-  & \Type
-    \arrow[l, hook', "\iota"{description, name=I}]
-  \arrow[from=U, to=I, phantom, "\dashv"{rotate=-90}]
-  \arrow[from=I, to=L, phantom, "\dashv"{rotate=-90}]
-\end{tikzcd}
-\qquad
+So every map from a \tgt\ type into $A$ factors through $\lowf A$, and
+every map from $A$ into a \tgt\ type factors through $\upf A$:
+\[
 \begin{tikzcd}[column sep=small]
-  \lowf A \arrow[r, "\mathrm{id}"] & A \arrow[r, "\mathrm{id}"] & \upf A
+  \lowf A \arrow[r, "\mathrm{id}"] & A \arrow[r, "\mathrm{id}"] & \upf A.
 \end{tikzcd}
-\caption{Left: the ends of an interval are the two adjoints of the
-inclusion $\iota$ of the types, $\upf \dashv \iota \dashv \lowf$. Right:
-for $A = \ival{U}{U'}$, the counit of $\iota \dashv \lowf$ and the unit of
-$\upf \dashv \iota$ are identities: a map from the type of guaranteed
-points, and a map to the type of allowed points.}
-\label{fig:ends}
-\end{figure}
-
-So $\lowf A$ is the best type below $A$, and $\upf A$ the best type above
-it: every map from a type into $A$ factors through $\lowf A$, and every
-map from $A$ to a type factors through $\upf A$. Duality exchanges the two
-ends.
+\]
 
 % ---------------------------------------------------------------------------
 \subsection{Tensor and par}\label{sec:tensor}
 % ---------------------------------------------------------------------------
 
-\background{$*$-autonomous categories}
-A $*$-autonomous category models the multiplicative fragment of linear
-logic: formulas are objects, proofs are maps, the tensor $\tp$ is a
-symmetric monoidal product with a unit $\unitp$, and every object $A$ has
-a dual $A^*$, with $A^{**} \cong A$, such that the maps $A \tp B \to C^*$
-correspond to the maps $A \to (B \tp C)^*$, naturally in $A$, $B$ and $C$.
-The par is then $A \tm B := (A^* \tp B^*)^*$, with the unit $\unitm :=
-(\unitp)^*$, and the maps $A \to B$ correspond to the maps $\unitp \to A^*
-\tm B$. For example, finite-dimensional vector spaces with the dual space
-and the tensor product form a $*$-autonomous category in which the par is
-the tensor; such a category is \emph{compact closed}, and $\Prog$ is one
-(Section~2). We need this because the three kinds of types form
-$*$-autonomous categories, and so interpret the multiplicative connectives,
-each in its own way. Hyland and Schalk obtain such categories from a
-$*$-autonomous category with an orthogonality \cite{HylandSchalk2003}.
+How do the connectives act on the three kinds? A \emph{$*$-autonomous}
+category models multiplicative linear logic: it has a symmetric monoidal
+product $\tp$ with a unit $\unitp$, and an involution $A \mapsto A^*$ with
+natural bijections between the maps $A \tp B \to C^*$ and the maps $A \to
+(B \tp C)^*$; the par is $A \tm B := (A^* \tp B^*)^*$, with the unit
+$\unitm := (\unitp)^*$, and the maps $A \to B$ correspond to the maps
+$\unitp \to A^* \tm B$. The category $\Prog$ is one, with $\tm = \tp$.
 
-\begin{definition}[Slack connectives]\label{def:slack-connectives}
-For slack types $A = (R, U, X)$ and $B = (S, V, Y)$, let
+\begin{definition}[Tensors]\label{def:tensors}
+For \compat\ types $A = (R, U, X)$ and $B = (S, V, Y)$, read a test $z$ of
+$R \otimes S$ as a morphism $R \to S^*$, and a point $v$ of $S$ as a test
+of $S^*$; let
 \begin{leftdisplay}
-&A \stp B := (R \otimes S,\ U + V,\ Z), &&A \stm B := (A^* \stp B^*)^*,\\
-&\sunitp := (I, \{0\}, \Ff), &&\sunitm := (\sunitp)^* = (I, \Ff, \{0\}),
+&A \ctp B := \bigl(R \otimes S,\ U + V,\ \CatC(A, B^*)\bigr),\\
+&\CatC(A, B^*)(z) := \bigl((u : \Point(R)) \to U(u) \to Y(z \circ
+  u)\bigr)\\
+&\hphantom{\CatC(A, B^*)(z) := {}} \text{and } \bigl((v : \Point(S)) \to
+  V(v) \to X(v \circ z)\bigr),\\
+&A \ctm B := (A^* \ctp B^*)^*, \qquad \cunitp := (I, \eqto{\zs}, \foc),
+  \qquad \cunitm := (\cunitp)^*.
 \end{leftdisplay}
-where $Z$ is the set of the tests $z$ of $R \otimes S$ with $(u + z)_R \in
-Y$ for all $u \in U$ and $(v + z)_S \in X$ for all $v \in V$.
+For \intv\ types $A$ and $B$, let
+\begin{leftdisplay}
+&A \tp B := \clp(A \ctp B), \qquad A \tm B := (A^* \tp B^*)^*,\\
+&\unitp := (I, \pol(\foc), \foc), \qquad \unitm := (\unitp)^*.
+\end{leftdisplay}
+Here $A \tp B$ is an \intv\ type, as the tests of $A \ctp B$ are closed
+(Theorem~\ref{thm:interval-formulas}(1)).
 \end{definition}
 
-So the points of $A \stp B$ are only the sums $u + v$. Dually, the tests
-of $A \stm B$ are the sums $x + y$ with $x \in X$ and $y \in Y$, and its
-points are the series $p$ with $(x + p)_R \in V$ for all $x \in X$ and $(y
-+ p)_S \in U$ for all $y \in Y$. A test of $R \otimes S$ is a series on
-$R^* \otimes S^*$, that is, a morphism $R \to S^*$; read in this way, the
-tests of a tensor are maps.
+So the points of $A \ctp B$ are the sums $u + v$ alone, and its tests are
+the maps $A \to B^*$, as $B^* = (S^*, Y, V)$.
 
-\begin{proposition}[Slack maps are points]\label{prop:slack-maps}
-Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ be slack types.
+\begin{proposition}[Compatible types]\label{prop:compatible-maps}
+Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ be \compat\
+types.
 \begin{enumerate}
-\item The tests of $A \stp B$ are the maps $A \to B^*$: they are
-  $\Slack(A, B^*)$.
-\item $A^* \stm B = (R^* \otimes S,\ \Slack(A, B),\ U + Y)$: its points are
-  the maps $A \to B$.
-\item \emph{Currying.} $\Slack(A \stp B, C) = \Slack(A, B^* \stm C)$, as
-  sets of series on $R^* \otimes S^* \otimes Q$.
-\item \emph{Unit.} $A \stp \sunitp = A$.
+\item $A \ctp B$ is a \compat\ type, and $A^* \ctm B = (R^* \otimes S,\
+  \CatC(A, B),\ U + Y)$: its points are the maps $A \to B$.
+\item \emph{Currying.} $\CatC(A \ctp B, C) = \CatC(A, B^* \ctm C)$, as
+  predicates on the series on $R^* \otimes S^* \otimes Q$: a series $f$
+  satisfies them exactly when
+  \begin{leftdisplay}
+  &\text{(i)} && W\bigl((u + v + f)_{R \cup S}\bigr) \text{ whenever }
+    U(u) \text{ and } V(v),\\
+  &\text{(ii)} && Y\bigl((u + f + z)_{R \cup Q}\bigr) \text{ whenever }
+    U(u) \text{ and } Z(z),\\
+  &\text{(iii)} && X\bigl((v + f + z)_{S \cup Q}\bigr) \text{ whenever }
+    V(v) \text{ and } Z(z),
+  \end{leftdisplay}
+  for points $u$ of $R$ and $v$ of $S$ and tests $z$ of $Q$, each
+  condition with its own quantifiers.
+\item \emph{Unit.} $A \ctp \cunitp = A$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
 
 \begin{proof}
-(1) For a test $z$ of $R \otimes S$, read as a morphism $R \to S^*$, $(u +
-z)_R = z \circ u$, and $(v + z)_S = v \circ z$, where $v$ is a point of
-$S$, that is, a test of $S^*$. So the two conditions on $z$ say $z \circ U
-\subseteq Y$, the points of $B^* = (S^*, Y, V)$, and $V \circ z \subseteq
-X$. Each such $z$ is orthogonal to every $u + v$, since $z \circ (u + v) =
-v \circ (z \circ u)$ by staging, with $z \circ u \in Y$ and $v \in V
-\subseteq Y^\perp$. (2) By definition $A^* \stm B = (A \stp B^*)^*$, and
-by~(1) the tests of $A \stp B^*$ are $\Slack(A, B^{**}) = \Slack(A, B)$.
-(3) Both sides say that $(u + v + f)_{R \cup S} \in W$, $(u + f + z)_{R
-\cup Q} \in Y$ and $(v + f + z)_{S \cup Q} \in X$ for all $u \in U$, $v \in
-V$ and $z \in Z$ (Appendix~\ref{app:currying}). (4) The points are $U +
-\{0\} = U$. The tests are $\Slack(A, \sunitm) = \{h : h \circ U \subseteq
-\Ff,\ 0 \circ h \in X\} = U^\perp \cap X = X$, since $0 \circ h = h$.
+(1) By staging, $z \circ (u + v) = (z \circ u + v)_S$, the outcome of $v$
+against the test $z \circ u$ of $S$; so a test satisfying $\CatC(A,
+B^*)$ passes every sum $u + v$ with $U(u)$ and $V(v)$, as $V \le
+\pol(Y)$. By definition, $A^* \ctm B = (A \ctp B^*)^*$, whose tests
+$\CatC(A, B^{**})$ become its points. (2) Both sides unfold, by staging,
+to (i), (ii) and (iii) (Appendix~\ref{app:currying}). (3) The points are
+$U + \eqto{\zs} = U$. A test $z$ satisfies $\CatC(A, (\cunitp)^*)$ when
+$z \circ U \le \foc$, that is, $\pol(U)(z)$, and $X(\zs \circ z)$, that
+is, $X(z)$; as $X \le \pol(U)$, the tests are $X$.
 \end{proof}
 
-\begin{fact}[The slack category]\label{fact:slack}
-Slack types and their maps form Hyland and Schalk's slack orthogonality
-category \cite[Def.~8]{HylandSchalk2003}. It is $*$-autonomous, with the
-tensor $\stp$, the dual $A^*$ and the unit $\sunitp$, and its forgetful
-functor to $\Prog$ preserves the structure \cite[Props~4.17
-and~5.3]{HylandSchalk2003}.
-\end{fact}
-% status: cited, Hyland and Schalk Def. 8 and Props 4.17 and 5.3
+With the dual, these make $\CatC$ $*$-autonomous, as Hyland and Schalk
+show \cite[Props~4.17 and~5.3]{HylandSchalk2003}; below we use only
+currying and the unit law, proved above.
+% status: cited, Hyland and Schalk Props 4.17 and 5.3
+The \compat\ tensor does not suit \intv\ types, as the sums $u + v$ need
+not form a closed predicate. For \intv\ types $A$ and $B$, the types $A
+\ctp B$ and $A \tp B$ have the same tests, by definition, but not the same
+points: at $\Fe$, $A := (I, \eqto{\frac35 \emptyconf}, \eqto{\frac25
+\emptyconf})$ is \tgt, and $A \ctp A = (I, \eqto{\frac65 \emptyconf},
+\false)$ is not, while $A \tp A = (I, \true, \false)$.
 
-The parts of this fact used below, the currying and the unit law, are
-Proposition~\ref{prop:slack-maps}(3) and~(4), proved without their paper.
-
-\begin{theorem}[Types]\label{thm:types}
-For every focus, Hyland and Schalk's tight orthogonality category over
-$\Prog$ is $*$-autonomous, and its forgetful functor to $\Prog$ preserves
-the structure. Its objects are the types, and its maps those of
-Definition~\ref{def:slack}. For types $A = (R, U, X)$ and $B = (S, V, Y)$,
-\begin{leftdisplay}
-&A \tp B = \bigl(R \otimes S,\ (U + V)^{\perp\perp},\ (U +
-  V)^\perp\bigr), &&A^* = (R^*, X, U),\\
-&A \tm B = (A^* \tp B^*)^*, &&\unitp = (I, \Ff^\perp, \Ff),\\
-& &&\unitm = (I, \Ff, \Ff^\perp),
-\end{leftdisplay}
-and the points of $A^* \tm B$ are the maps $A \to B$.
-\end{theorem}
-% status: by hand, proof in the paper
-
-The proof (Appendix~\ref{app:types}) checks that Hyland and Schalk's
-Proposition~5.11 applies: an orthogonality given by a focus is symmetric
-and precise, and it is stable by Corollary~\ref{cor:stability}.
-
-Corollary~\ref{cor:stability} implies what Hyland and Schalk call
-stability \cite[Def.~11]{HylandSchalk2003}, so every focussed
-orthogonality meets the conditions of theirs that this proof uses. Tsukada
-and Asada make a similar remark for weighted relations: there a focussed
-orthogonality ``automatically satisfies'' the conditions of Hyland and
-Schalk's result on exponentials \cite{TsukadaAsada2022}.
-
-In Eng and Seiller's terms \cite{EngSeiller2022}, a type is a behaviour, a
-set of series equal to its biorthogonal (their Def.~5.11 and Prop.~5.13).
-The interface does the work of their disjointness of behaviours
-(Def.~5.14); the tensor places points side by side and closes them, as
-theirs does (Def.~5.16); and the points of $A^* \tm B$ correspond to their
-description of linear implication (Prop.~5.23), whose proof rests on their
-adjunction (Cor.~5.22). Here that adjunction is associativity, $x \circ (f
-\circ u) = (x \circ f) \circ u$, that is, transfer.
-
-Slack types with closed sides take the points of a tensor closed, as types
-do, and keep the tests of the slack tensor.
-
-\begin{theorem}[Closed sides]\label{thm:closed-sides}
-For every focus, slack types with closed sides and their maps form a
-$*$-autonomous category, and its forgetful functor to $\Prog$ preserves
-the structure. For $A = (R, U, X)$ and $B = (S, V, Y)$ with closed sides,
-the dual is $A^* = (R^*, X, U)$, the unit is $\unitp := (I, \Ff^\perp,
-\Ff)$, and
-\begin{leftdisplay}
-&A \tp B := \bigl(R \otimes S,\ (U + V)^{\perp\perp},\ (U +
-  Y^\perp)^\perp \cap (X^\perp + V)^\perp\bigr),\\
-&A \tm B := (A^* \tp B^*)^*,
-\end{leftdisplay}
-where the tests of $A \tp B$ are those of the slack tensor $A \stp B$.
-\end{theorem}
-% status: by hand, proof in the paper
-
-The proof is in Appendix~\ref{app:closed-sides}; it reduces the closed
-structure to that of slack types by the following proposition. On types,
-the tests of Theorem~\ref{thm:closed-sides} are $(U + V)^\perp$, so the
-two tensors agree; Proposition~\ref{prop:interval-connectives} below shows
-that all the structure agrees.
-
-\begin{proposition}[Closing the slack connectives]\label{prop:closing-connectives}
-Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ have closed sides.
+\begin{theorem}[Interval formulas]\label{thm:interval-formulas}
+Let $A = \ival{U}{U'}$ on $R$ and $B = \ival{V}{V'}$ on $S$ be \intv\
+types.
 \begin{enumerate}
-\item The tests $\Slack(A, B^*)$ of $A \stp B$ are $(U + Y^\perp)^\perp
-  \cap (X^\perp + V)^\perp$, a closed set; so $A \tp B = \clp(A \stp B)$.
-\item $\Slack(B, C) = (V + W^\perp)^\perp \cap (Y^\perp + Z)^\perp$, a
-  closed set, and $B^* \tm C = \clt(B^* \stm C)$.
-\item There are natural bijections, all identities on series,
-  \begin{align*}
-    \Closed(A \tp B, C) &= \Slack(A \stp B, C) = \Slack(A, B^* \stm C)\\
-    &= \Slack(A, B^* \tm C) = \Closed(A, B^* \tm C).
-  \end{align*}
+\item The tests of $A \ctp B$ are $\pol(U + V') \wedge \pol(U' + V)$, a
+  closed predicate, and
+  \begin{leftdisplay}
+  &A \tp B = \bigl\langle U \tp V,\ (U \tp V') \vee (U' \tp V)
+    \bigr\rangle,\\
+  &A \tm B = \bigl\langle (U \tm V') \wedge (U' \tm V),\ U' \tm V'
+    \bigr\rangle,\\
+  &\unitp = \ival{\pol(\foc)}{\pol(\foc)}, \qquad \unitm =
+    \ival{\foc}{\foc}.
+  \end{leftdisplay}
+\item For closed $K$ and $W$ on the points of $R$ and $S$, the points of
+  $\pol(K) \tm W$ are the morphisms $f$ with $f \circ K \le W$, the maps
+  $\ival{K}{K} \to \ival{W}{W}$. So a map $A \to B$ is a morphism that
+  is a map at both ends, $\lowf A \to \lowf B$ and $\upf A \to \upf B$,
+  and the maps $A \to B$ are the guaranteed points of $A^* \tm B$:
+  \[
+    \CatI(A, B) = \bigl(\pol(U) \tm V\bigr) \wedge \bigl(\pol(U') \tm
+    V'\bigr).
+  \]
+\item $\CatI$ and $\CatT$ are $*$-autonomous, with these tensors, duals
+  and units, and $\iota$ and the forgetful functors to $\Prog$ preserve the
+  structure. The maps $\unitp \to A$ are the points satisfying $U$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Read $z$ as a morphism $R \to S^*$. The points of $B^*$ are the tests
+$\pol(V')$ of $B$, and by staging $(z \circ u) \circ v' = z \circ (u +
+v')$; so $z \circ U \le \pol(V')$ says $\pol(U + V')(z)$. Likewise $V
+\circ z \le \pol(U')$ says $\pol(U' + V)(z)$. By
+Lemma~\ref{lem:polars}(4), the meet of the two is the polar of
+``$(U + V') \orp (U' + V)$'', so it is closed, and its polar is $\cl(U +
+V') \vee \cl(U' + V) = (U \tp V') \vee (U' \tp V)$; and $\clp$ closes the
+points $U + V$ to $U \tp V$. The dual of $A^* \tp B^* = \ival{\pol(U')
+\tp \pol(V')}{(\pol(U') \tp \pol(V)) \vee (\pol(U) \tp \pol(V'))}$ is the
+stated par, by Theorem~\ref{thm:intervals}(3), as $\pol$ exchanges $\vee$
+and $\wedge$ and $\tp$ and $\tm$ (Lemma~\ref{lem:polars}(4),
+Proposition~\ref{prop:lattice}(4)). Finally $\unitp = (I, \pol(\foc),
+\foc)$, where $\foc = \pol\eqto{\zs}$ is closed, and $\unitm$ is its dual.
+(2) By staging, $f$, read as a point of $R^* \otimes S$, meets the test
+$u + y$ in $y \circ (f \circ u)$. So it satisfies $\pol(K) \tm W = \pol(K
++ \pol(W))$ exactly when $W(f \circ u)$ whenever $K(u)$. The rest is
+Theorem~\ref{thm:intervals}(2) and~(4), and the par formula for $A^* =
+\ival{\pol(U')}{\pol(U)}$. (3) For \intv\ types $A$, $B$ and $C$,
+Proposition~\ref{prop:closing} and currying give
+\begin{leftdisplay}
+&\CatI(A \tp B, C) = \CatC(A \ctp B, C)\\
+&\qquad = \CatC(A, B^* \ctm C) = \CatC\bigl(A, \clt(B^* \ctm C)\bigr)\\
+&\qquad = \CatI(A, B^* \tm C):
+\end{leftdisplay}
+the first equality holds as $\clp$ is a reflection and $C$ has closed
+points, the third as $\clt$ is a coreflection and $A$ has closed tests,
+and the last as $B^* \tm C = (B \tp C^*)^* = \clt(B^* \ctm C)$. With $C^*$
+in place of $C$, these identities on series identify the maps $A \tp B \to
+C^*$ with the maps $A \to (B \tp C)^*$, naturally. The tensor is
+symmetric, by~(1), and has the unit $\unitp$, as $U \tp \pol(\foc) = U$
+(Proposition~\ref{prop:lattice}(2)). It is associative on objects: as
+$\tp$ is associative and preserves joins
+(Proposition~\ref{prop:lattice}(2) and~(3)), $(A \tp B) \tp C$ and $A \tp
+(B \tp C)$, for $C = \ival{W}{W'}$, both have the lower end $U \tp V \tp
+W$ and the upper end $(U' \tp V \tp W) \vee (U \tp V' \tp W) \vee (U \tp V
+\tp W')$. The structure maps are those of $\Prog$, which relabel, and the
+remaining checks are routine (Appendix~\ref{app:interval-formulas}). By~(1)
+with $U = U'$ and $V = V'$, \tgt\ types are closed under $\tp$, duals and
+units, so $\CatT$ is $*$-autonomous too. Lastly, a map $\unitp \to A$ is
+a point $f$ with $f \circ \pol(\foc) \le U$, as $U \le U'$; since
+$\pol(\foc)(\zs)$ and $f \circ \zs = f$, it satisfies $U$, and conversely
+$U + \pol(\foc) \le U \tp \pol(\foc) = U$.
+\end{proof}
+
+The ends treat the connectives as Kelly's doctrinal adjunction predicts
+\cite{Kelly1974}: $\iota$ is strict monoidal, so its left adjoint $\upf$
+is oplax and its right adjoint $\lowf$ is lax.
+
+\begin{proposition}[The ends of a tensor]\label{prop:ends-tensor}
+Let $A = \ival{U}{U'}$, $B = \ival{V}{V'}$ and $A_k = \ival{U_k}{U'_k}$,
+for $1 \le k \le n$, be \intv\ types.
+\begin{enumerate}
+\item $\lowf(A \tp B) = \lowf A \tp \lowf B$ and $\upf(A \tm B) = \upf A
+  \tm \upf B$, and $\lowf$ and $\upf$ fix the units. The identity is a map
+  $\upf(A \tp B) \to \upf A \tp \upf B$ and a map $\lowf A \tm \lowf B \to
+  \lowf(A \tm B)$. So $\lowf$ is strict for $\tp$ and lax for $\tm$, and
+  $\upf$ is strict for $\tm$ and oplax for $\tp$.
+\item For every $n \ge 0$ and every bracketing, $A_1 \tp \dots \tp A_n$
+  has the lower end $U_1 \tp \dots \tp U_n$ and the upper end
+  \[
+    \bigvee_{i_1 + \dots + i_n \le 1} F_{i_1}(A_1) \tp \dots \tp
+    F_{i_n}(A_n), \qquad F_0(A_k) := U_k, \quad F_1(A_k) := U'_k,
+  \]
+  where the empty tensor, for $n = 0$, is $\unitp$ and $\pol(\foc)$. For
+  $n \ge 1$, the term with every $i_k = 0$ lies below the others, and the
+  upper end is the join of the $n$ tensors with one factor at its upper
+  end. For $n = 0$ that join would be empty, and the upper end is
+  $\pol(\foc)$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
 
-The proof (Appendix~\ref{app:closing-connectives}) unfolds the
-conditions by staging, as in Proposition~\ref{prop:slack-maps}(1). In~(3),
-the first equality is the reflection $\clp$, as $C$ has closed points; the
-second is currying; the third is the coreflection $\clt$, as $A$ has closed
-tests.
+\begin{proof}
+(1) By Theorem~\ref{thm:interval-formulas}(1), both sides of each equation
+are $\ival{U \tp V}{U \tp V}$ and $\ival{U' \tm V'}{U' \tm V'}$. As $\tp$
+and $\tm$ are monotone (Proposition~\ref{prop:lattice}(3)), $(U \tp V')
+\vee (U' \tp V) \le U' \tp V'$ and $U \tm V \le (U \tm V') \wedge (U' \tm
+V)$; between \tgt\ types the identity is a map when the points of its
+source satisfy those of its target (Theorem~\ref{thm:intervals}(4)). The
+units are \tgt, and $\lowf$ and $\upf$ fix \tgt\ types. (2) By induction
+on the bracketing. For $n = 0$ the formula reads $\pol(\foc)$, and for $n
+= 1$ it reads $U_1 \vee U'_1 = U'_1$. A bracketing with $n \ge 2$ factors
+is $B \tp C$, where $B$ brackets $A_1, \dots, A_k$ and $C$ brackets
+$A_{k+1}, \dots, A_n$, with $1 \le k < n$. By
+Theorem~\ref{thm:interval-formulas}(1), its upper end is $(\lowf B \tp
+\upf C) \vee (\upf B \tp \lowf C)$, the ends of $B$ and $C$ read as closed
+predicates. Insert their formulas. As $\tp$ preserves joins in each
+argument (Proposition~\ref{prop:lattice}(3), which follows from
+stability) and is associative, the first term is the join over the tuples
+with $i_1 = \dots = i_k = 0$, and the second over those with $i_{k+1} =
+\dots = i_n = 0$; together they are the tuples with $i_1 + \dots + i_n \le
+1$. The lower end is $U_1 \tp \dots \tp U_n$ by~(1). Neither end depends
+on the bracketing.
+\end{proof}
 
-In terms of intervals, the connectives of closed sides mix the ends of
-their arguments.
-
-\begin{proposition}[Connectives on intervals]\label{prop:interval-connectives}
-Let $A = \ival{U}{U'}$ on $R$ and $B = \ival{V}{V'}$ on $S$. Then
-$A^* = \ival{U'^\perp}{U^\perp}$, and
-\begin{leftdisplay}
-&A \tp B &&= \bigl\langle (U + V)^{\perp\perp},\ ((U + V') \cup (U' +
-  V))^{\perp\perp} \bigr\rangle,\\
-&A \tm B &&= \bigl\langle (U'^\perp + V^\perp)^\perp \cap (U^\perp +
-  V'^\perp)^\perp,\ (U'^\perp + V'^\perp)^\perp \bigr\rangle,\\
-&A^* \tm B &&= \bigl\langle \Closed(A, B),\ \{f : f \circ U \subseteq V'\}
-  \bigr\rangle,\\
-&\unitp &&= \ival{\Ff^\perp}{\Ff^\perp}, \qquad \unitm = \ival{\Ff}{\Ff}.
-\end{leftdisplay}
-In particular, the points of $A \tm B$ are $\Closed(A^*, B)$, and at every
-focus the maps $\unitp \to A$ are the points of $A$. On types, these are
-the connectives of Theorem~\ref{thm:types}; so $\iota$ preserves the
-tensor, the par, the duals and the units.
-\end{proposition}
-% status: by hand, proof in the paper
-
-The proof (Appendix~\ref{app:interval-connectives}) puts the ends into
-the formulas of Theorem~\ref{thm:closed-sides}, using $(E^{\perp\perp})^\perp
-= E^\perp$. For the maps from the unit: a map $\unitp \to A$ is a point $f$
-with $f \circ \Ff^\perp \subseteq U$, and $0 \in \Ff^\perp$, so $f \in U$;
-conversely, adding a scalar of $\Ff^\perp$ keeps a point of $U$ in $U$.
-
-The ends of an interval treat the connectives as Kelly's doctrinal
-adjunction predicts. In an adjunction between monoidal categories whose
-right adjoint is strong monoidal, the left adjoint is oplax monoidal; and
-a right adjoint of a strong monoidal functor is lax monoidal
-\cite{Kelly1974}. Here $\iota$ is strict, $\upf$ is its left adjoint and
-$\lowf$ its right adjoint.
-
-\begin{proposition}[The ends and the connectives]\label{prop:ends-connectives}
-All the comparison maps below are identities of $\Prog$.
-\begin{enumerate}
-\item $\lowf(A \tp B) = \lowf A \tp \lowf B$, and $\lowf$ preserves both
-  units; for the par, the identity is a map $\lowf A \tm \lowf B \to
-  \lowf(A \tm B)$. So $\lowf$ is strict for $\tp$ and lax for $\tm$.
-\item $\upf(A \tm B) = \upf A \tm \upf B$, and $\upf$ preserves both units;
-  for the tensor, the identity is a map $\upf(A \tp B) \to \upf A \tp \upf
-  B$. So $\upf$ is strict for $\tm$ and oplax for $\tp$.
-\end{enumerate}
-\end{proposition}
-% status: by hand, proof in the paper
-
-The proof (Appendix~\ref{app:ends-connectives}) compares the ends given
-by Proposition~\ref{prop:interval-connectives}; between types, the point
-condition suffices.
+So the \intv\ tensor is not the tensor of arrows taken end by end, which
+would give $\ival{U \tp V}{U' \tp V'}$; Example~\ref{ex:comparisons} shows
+the difference. Read $\ival{U}{U'}$ as a filtration with two steps, $F_0
+:= U \le F_1 := U'$. Filtrations have the tensor $(F \otimes G)_n :=
+\bigvee_{i + j \le n} F_i \tp G_j$; the \intv\ tensor keeps its steps $0$
+and $1$, and so drops the term $F_1 \tp G_1$, which enters at step $2$. In
+other words, it is a Day convolution over the ordered set $0 < 1$, for the
+relation $i + j \le n$.
 
 \begin{example}[The comparisons need not be invertible]\label{ex:comparisons}
 \leavevmode
 \begin{enumerate}
-\item At every focus at which $\emptyset$ is closed on $I$, so at the five
-  foci, let $A := (I, \emptyset, \emptyset) = \ival{\emptyset}{\Sc}$. Then
-  $A \tp A = \ival{\emptyset}{\emptyset} = (I, \emptyset, \Sc)$, as
-  $\emptyset + K = \emptyset$, so $\upf(A \tp A) = (I, \emptyset, \Sc)$;
-  but $\upf A \tp \upf A = \ival{\Sc}{\Sc} = (I, \Sc, \emptyset)$. There is
-  no map $(I, \Sc, \emptyset) \to (I, \emptyset, \Sc)$, so the two are not
-  isomorphic at all. Dually, $\lowf(A \tm A) = (I, \Sc, \emptyset)$ and
-  $\lowf A \tm \lowf A = (I, \emptyset, \Sc)$.
-\item At $\Fe$, on $\{\sy a\}$ with the sign $+$, let $p := [\sy
-  a^+(c_0)]$, $q := [\sy a^+(c_1)]$ and $A := \ival{\{p\}^{\perp\perp}}
-  {\{p, q\}^{\perp\perp}}$, with a copy on $\{\sy b\}$, whose points we
-  mark by the index $\sy b$. By stability
-  (Corollary~\ref{cor:stability}), the points of $\upf A \tp \upf A$ are
-  the closure of $\{p_{\sy a} + p_{\sy b},\ p_{\sy a} + q_{\sy b},\
-  q_{\sy a} + p_{\sy b},\ q_{\sy a} + q_{\sy b}\}$, and those of $\upf(A
-  \tp A)$ the closure of the first three. The test
+\item At each of the five foci, let $A := (I, \false, \false) =
+  \ival{\false}{\true}$. As $\false \tp K = \false$, the empty join, $A
+  \tp A = \ival{\false}{\false} = (I, \false, \true)$, which is $\upf(A
+  \tp A)$; but $\upf A \tp \upf A = \ival{\true}{\true} = (I, \true,
+  \false)$, and there is no map back, as it would send the point $\zs$,
+  which satisfies $\true$, to a point satisfying $\false$. Dually,
+  $\lowf(A \tm A) = (I, \true, \false)$ and $\lowf A \tm \lowf A = (I,
+  \false, \true)$.
+\item At $\Fe$, on $\{\sy a\}$, let $u_0 := [\sy a^+(c_0)]$, $u_1 := [\sy
+  a^+(c_1)]$ and $A := \ival{\cl\eqto{u_0}}{\cl\eqto{u_0} \vee
+  \cl\eqto{u_1}}$, and let $B$ be its copy on $\{\sy b\}$, with the
+  points $v_0$ and $v_1$. By stability, the points of $\upf A \tp \upf B$
+  are the closure of the four sums $u_i + v_j$, and those of $\upf(A \tp
+  B)$ the closure of the three with $i = 0$ or $j = 0$. The test
   \[
     x_{\mathrm{sep}} := [\sy a^-(c_0), \sy b^-(y)] + [\sy a^-(c_1), \sy
     b^-(c_0)]
   \]
-  meets each of the first three in $\emptyconf$ and $q_{\sy a} + q_{\sy
-  b}$ in $0$: each literal of $x_{\mathrm{sep}}$ has at most one possible
-  partner, and $c_0$ and $c_1$ do not unify. So $q_{\sy a} + q_{\sy b}$ is
-  not a point of $\upf(A \tp A)$, and the comparison map is not invertible.
+  meets each of the three in $\emptyconf$ and $u_1 + v_1$ in $\zs$: as
+  $c_0$ and $c_1$ do not unify, its first clause finds partners for both
+  its literals in $u_i + v_j$ exactly when $i = 0$, and its second exactly
+  when $i = 1$ and $j = 0$. So the identity $\upf(A \tp B) \to \upf A \tp
+  \upf B$ is not invertible.
 \end{enumerate}
 \end{example}
 
-On types, the three kinds have the same objects, maps and duals
-(Proposition~\ref{prop:types}). Types and closed sides also have the same
-connectives (Proposition~\ref{prop:interval-connectives}); slack types do
-not.
+The \compat\ tensor does not act on intervals: \compat\ types with the
+same intervals can have tensors with different intervals.
 
-\begin{proposition}[Slack connectives on types]\label{prop:slack-on-types}
-\leavevmode
-\begin{enumerate}
-\item For types $A$ and $B$, $A \stp B = (R \otimes S, U + V, (U +
-  V)^\perp)$: it has the tests of $A \tp B$, and the points $U + V$,
-  which need not be closed.
-\item At $\Fe$, $A := (I, \{\frac35 \emptyconf\}, \{\frac25 \emptyconf\})$
-  is a type, and $A \stp A = (I, \{\frac65 \emptyconf\}, \emptyset)$ is not
-  a type, while $A \tp A = (I, \Sc, \emptyset)$. At $\Fone$, $A := (I,
-  L_{3/5}, L_{2/5})$ is a type, and $A \stp A = (I, L_{6/5}, \emptyset)$ is
-  not a type.
-\item At $\Ffin$, $\FGoI$ and $\Fset$, the unit $\sunitp = (I, \{0\},
-  \Ff)$ is not a type, so it is not the unit $\unitp$ of types.
-\end{enumerate}
-So, on types, the slack connectives differ from those of types in the
-tensor, and, at $\Ffin$, $\FGoI$ and $\Fset$, in the unit.
-\end{proposition}
-% status: by hand, proof in the paper
-
-Part~(1) is Proposition~\ref{prop:closing-connectives}(1) with $Y^\perp =
-V$ and $X^\perp = U$; parts (2) and~(3) compute polars on $I$
-(Appendix~\ref{app:slack-on-types}).
-
-The slack tensor does not even act on intervals: slack types with the same
-intervals can have tensors with different intervals.
-
-\begin{example}[The slack tensor and intervals]\label{ex:slack-intervals}
-At $\Fone$, on $I$, let $A := (I, \{\frac12 \emptyconf\}, \{\frac12
-\emptyconf\})$ and $B := (I, \emptyset, \{\frac12 [\nil]\})$. No scalar
-$z$ has $z + \frac12 \emptyconf = \frac12 [\nil]$, so $A \stp B = (I,
-\emptyset, \emptyset)$, with the interval $\ival{\emptyset}{\Sc}$. Now
-$\clb A = (I, L_{1/2}, L_{1/2})$ and $\clb B = (I, \emptyset, L_{1/2})$
-have the same intervals as $A$ and $B$, and by
-Theorem~\ref{thm:closed-sides}, with $L_{1/2} + L_{1/2} = \Fone$,
+\begin{example}[The compatible tensor does not descend]\label{ex:no-descent}
+At $\Fone$, on $I$, let $A := (I, \eqto{\frac12 \emptyconf},
+\eqto{\frac12 \emptyconf})$ and $B := (I, \false, \eqto{\frac12
+[\nil]})$. No scalar $z$ has $z + \frac12 \emptyconf = \frac12 [\nil]$, so
+$A \ctp B = (I, \false, \false)$, with the interval
+$\ival{\false}{\true}$. Now $\clp \clt A = (I, L_{1/2}, L_{1/2})$ and
+$\clp \clt B = (I, \false, L_{1/2})$ have the intervals of $A$ and $B$,
+and, as $L_{1/2} \tp L_{1/2} = \Fone$,
 \[
-  \clb A \tp \clb B = (I, \emptyset, \Fone^\perp \cap \emptyset^\perp) =
-  (I, \emptyset, \{0\}) = \ival{\emptyset}{\Fone},
+  \clp \clt A \tp \clp \clt B = \ival{\false}{\Fone} = (I, \false,
+  \eqto{\zs}),
 \]
-which is also the interval of $\clb A \stp \clb B$. There is no map $(I,
-\emptyset, \emptyset) \to (I, \emptyset, \{0\})$, since $\{0\} \circ f =
-\{f\} \not\subseteq \emptyset$.
+which is also the interval of $\clp \clt A \ctp \clp \clt B$ by
+Theorem~\ref{thm:interval-formulas}(1). The two intervals differ, as $\zs$
+satisfies $\true$ and not $\Fone$.
 \end{example}
 
 % ---------------------------------------------------------------------------
@@ -765,70 +624,59 @@ which is also the interval of $\clb A \stp \clb B$. There is no map $(I,
 
 The measurement explains how the units depend on the focus. If $\sigma_1$
 and $\tau_1$ have their literals on $R_1$, and $\sigma_2$ and $\tau_2$ on
-$R_2$, with $R_1 \cap R_2 = \emptyset$, then by independent parts
+$R_2$, and no symbol lies in both $R_1$ and $R_2$, then by independent
+parts
 \[
   \meas{R_1 \cup R_2}{\sigma_1 + \sigma_2}{\tau_1 + \tau_2} =
   \meas{R_1}{\sigma_1}{\tau_1} + \meas{R_2}{\sigma_2}{\tau_2}.
 \]
 Finiteness survives placing two independent tests side by side, and
 uniqueness does not: $1 + 1 = 2$. In linear logic, placing two proofs side
-by side is the mix rule. So $\Ffin$ should be compatible with mix and
-$\Fone$ should not; the next proposition makes this precise.
+by side is the mix rule. So $\Ffin$ should allow mix and $\Fone$ should
+not.
 
 \begin{proposition}[Units]\label{prop:units}
-The units $\unitp = (I, \Ff^\perp, \Ff)$ of types and of closed sides, and
-$\sunitp = (I, \{0\}, \Ff)$ of slack types, are, at the five foci:
-\begin{center}
-\normalfont\small
-\begin{tabular}{@{}l l l l@{}}
-\toprule
-focus & $\Ff^\perp$ & $\unitp$ & $\sunitp = \unitp$?\\
-\midrule
-$\Ffin$ & $\Ffin$ & $(I, \Ffin, \Ffin) = \unitm$ & no\\
-$\Fone$ & $\{0\}$ & $(I, \{0\}, \Fone)$ & yes\\
-$\FGoI$ & $\Gg$ & $(I, \Gg, \FGoI)$ & no\\
-$\Fset$ & $\Mm$ & $(I, \Mm, \Fset)$ & no\\
-$\Fe$ & $\{0\}$ & $(I, \{0\}, \{\emptyconf\})$ & yes\\
-\bottomrule
-\end{tabular}
-\end{center}
-In general $\sunitp = \unitp$ exactly when $\Ff^\perp = \{0\}$. Moreover:
+The unit $\unitp = \ival{\pol(\foc)}{\pol(\foc)}$ of \intv\ and \tgt\
+types has $\pol(\foc) = \Ffin$, $\eqto{\zs}$, $\Gg$, $\Mm$ and
+$\eqto{\zs}$ at $\Ffin$, $\Fone$, $\FGoI$, $\Fset$ and $\Fe$. So it is the
+\compat\ unit $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and
+$\Fe$. Moreover:
 \begin{enumerate}
-\item at $\Ffin$, $\unitp = \unitm$, and the mix rule holds;
+\item at $\Ffin$, $\unitp = \unitm$, so the identity is a map $\unitm \to
+  \unitp$, as the mix rule asks;
 \item at $\Fone$ and at $\Fe$, there is no map $\unitm \to \unitp$;
 \item at $\FGoI$ and at $\Fset$, $\unitp \ne \unitm$, and $\mathrm{id}_I =
-  0$ is a map $\unitm \to \unitp$.
+  \zs$ is a map $\unitm \to \unitp$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
 
-The proof (Appendix~\ref{app:units}) computes the polars on $I$ from
-the additivity of the augmentation, as in
-Proposition~\ref{prop:closed-scalars}.
-
-So, at $\Ffin$, $\FGoI$ and $\Fset$, the unit of types and of closed sides
-is not the slack unit, and the slack unit is not a type. Finiteness and
-uniqueness differ as the measurement suggested: at $\Ffin$ the units
-coincide and the mix rule holds, and at $\Fone$ there is no map from
-$\unitm$ to $\unitp$. Neither focus makes the types compact closed,
-although $\Prog$ is.
+The proof (Appendix~\ref{app:units}) computes polars on $I$, as in
+Proposition~\ref{prop:closed-scalars}. So finiteness and uniqueness differ
+as the measurement suggested. Neither makes the \tgt\ types compact
+closed, although $\Prog$ is.
 
 \begin{proposition}[No compact closure]\label{prop:not-compact}
-Suppose that $\Ff$ is not empty and that every scalar of $\Ff$ has a finite
-coefficient of $\emptyconf$, as at $\Ffin$, $\Fone$, $\FGoI$ and $\Fe$. For
-every type $A$ on a nonempty interface $R$, the wires $\mathrm{cup}_R$ are
-a point of $A^* \tm A$ but not of $A^* \tp A$; and the category of types
-is not compact closed.
+Suppose that some scalar satisfies $\foc$, and that every scalar
+satisfying $\foc$ has a finite coefficient of $\emptyconf$, as at $\Ffin$,
+$\Fone$, $\FGoI$ and $\Fe$. For every \tgt\ type $A$ on a nonempty
+interface $R$, the wires $\mathrm{cup}_R$ are a point of $A^* \tm A$ but
+not of $A^* \tp A$; and $\CatT$ is not compact closed.
 \end{proposition}
 % status: by hand, proof in the paper
 
 The wires $\mathrm{cup}_R$ are $\mathrm{id}_R$ read as a point of $R^*
-\otimes R$, so they are a point of $A^* \tm A$. Read as a test of $R^*
-\otimes R$, $\mathrm{id}_R$ passes every $x + u$, and it meets
-$\mathrm{cup}_R$ in the dimension $\dim R = \infty \cdot \emptyconf$, which
-is not in $\Ff$ (Appendix~\ref{app:not-compact}). The trace of $\Prog$ is
-total, but the focus tells whether it is finite, and the dimension of
-every nonempty interface is infinite.
+\otimes R$; as $\mathrm{id}_R$ is a map $A \to A$, they are a point of
+$A^* \tm A$ (Theorem~\ref{thm:interval-formulas}(2)). Read as a test of
+$R^* \otimes R$, $\mathrm{id}_R$ passes every sum of a point of $A^*$ and
+a point of $A$, and it meets $\mathrm{cup}_R$ in the dimension $\dim R =
+\infty \cdot \emptyconf$, which $\foc$ rejects. If $\CatT$ were compact
+closed, the dimension of $A$ would be a map $\unitp \to \unitp$ with the
+series $\infty \cdot \emptyconf$; but adding $\infty \cdot \emptyconf$ to
+a scalar that $\foc$ accepts gives one that $\foc$ rejects
+(Appendix~\ref{app:not-compact}). The trace of $\Prog$ is total, but the
+focus asks whether it is finite, and the dimension of every nonempty
+interface is infinite.
 
 On series without variables, the measurement recovers a classical
 correctness condition. Write $\sy a^\pm$ for $\sy a^\pm(\nil)$.
@@ -840,354 +688,25 @@ $p$ of $\{1, \dots, n\}$, let
   u_p := \sum_{b \in p} [\, \sy a_i^+ : i \in b \,], \qquad
   x_p := \sum_{b \in p} [\, \sy a_i^- : i \in b \,],
 \]
-a point and a test of $R$. Let $G(p, q)$ be the multigraph whose vertices
-are the blocks of $p$ and of $q$, with an edge, for each $i$, between the
-two blocks that contain $i$. Then $x_q \circ u_p = c \emptyconf$, where $c$
-is the number of components of $G(p, q)$ if $G(p, q)$ is a forest, and $c
-= \infty$ otherwise. So $u_p \perp x_q$ at $\Fone$ exactly when $G(p, q)$
-is a tree, and at $\Ffin$ exactly when it is a forest.
+a point and a test of $R$. For partitions $p$ and $p'$, let $G(p, p')$ be
+the multigraph whose vertices are the blocks of $p$ and of $p'$, with an
+edge, for each $i$, between the two blocks that contain $i$. Then $x_{p'}
+\circ u_p = c \emptyconf$, where $c$ is the number of components of $G(p,
+p')$ if $G(p, p')$ is a forest, and $c = \infty$ otherwise. So $u_p \perp
+x_{p'}$ at $\Fone$ exactly when $G(p, p')$ is a tree, a forest with one
+component, and at $\Ffin$ exactly when it is a forest.
 \end{proposition}
 % status: by hand, proof in the paper
 
 The proof (Appendix~\ref{app:partitions}) is that of
-Proposition~\ref{prop:tests}: a complete interaction covers a union of
-components of $G(p, q)$, a tree component has one connected covering,
-itself, and a component with a cycle has connected coverings of every
-degree. The tree condition is Danos and Regnier's orthogonality of
+Proposition~\ref{prop:tests}: an accepted interaction is a connected
+covering of one component of $G(p, p')$; a tree component has one connected covering,
+itself, and contributes $1$; and a component with a cycle has connected
+coverings of every degree $d$, and contributes at least $\sum_{d \ge 1}
+1/d = \infty$. The tree condition is Danos and Regnier's orthogonality of
 partitions \cite{DanosRegnier1989}, \cite[Def.~2]{AcclavioMaieli2020},
 from which the correctness criterion of multiplicative proof nets is
 built; the forest condition is acyclicity, as in the criterion with the
 mix rule \cite{FleuryRetore1994}. Here both are conditions on one scalar,
 as the tests $\perp^1$ and $\perp^{\mathrm{fin}}$ are
 (Proposition~\ref{prop:tests}).
-
-% ---------------------------------------------------------------------------
-\subsection{What the constructions say about proofs}\label{sec:uniform}
-% ---------------------------------------------------------------------------
-
-A proof of a formula should give a point of its type in every
-interpretation of its atoms. Section~5 asks the converse: is every series
-that is a point in every interpretation the series of a proof? Much of the
-answer follows from the structure above.
-
-A \emph{formula} is built from atoms $\alpha, \beta, \dots$ and their duals
-$\alpha^*, \beta^*, \dots$ with $\tp$ and $\tm$, without units; duals of
-formulas are given by the De Morgan laws, and a sequent is the par of its
-formulas. The \emph{leaves} of a formula are the occurrences of atoms and
-duals in it, and its interface has a symbol $\sy a_i$ for each leaf $i$,
-with the sign $+$ if the leaf is an atom and $-$ if it is a dual.
-
-\begin{definition}[Uniform points]\label{def:uniform}
-Fix a focus and one of the three kinds of types. An
-\emph{interpretation} assigns to each atom an object of this kind on the
-interface $\{\sy a\}$ with the sign $+$. A leaf $\alpha$ then stands for
-the object of $\alpha$, and a leaf $\alpha^*$ for its dual, with $\sy a$
-relabelled to the symbol of the leaf; a formula stands for the object that
-the connectives build from its leaves. A \emph{uniform point} of a formula
-is a series that is a point of it in every interpretation.
-\end{definition}
-
-A \emph{linking} of a formula pairs each leaf $\alpha$ with a leaf
-$\alpha^*$ of the same atom, and its series is the sum of the wires $[\sy
-a_i^+(y), \sy a_j^-(y)]$ of its pairs. A \emph{switching graph} of the
-linking is the syntax tree of the formula, with the edge to one of the two
-premises of each par removed, and an edge for each pair. The linking is a
-\emph{proof net} when every switching graph is a tree, and a \emph{mix
-net} when every switching graph is a forest; Section~5 returns to
-switchings. By Danos and
-Regnier's theorem the proof nets are the linkings given by proofs
-\cite{DanosRegnier1989}, and by Fleury and Retor\'e's theorem the mix nets
-are those given by proofs with the mix rule \cite{FleuryRetore1994}. We
-write $w$ for the wire $[\sy a_1^-(y), \sy a_2^+(y)]$ of $\alpha^* \tm
-\alpha$, the series of its only linking, and
-\[
-  D := (\alpha \tp \alpha^*) \tp (\beta \tp \beta^*).
-\]
-
-Uniform points of types and of closed sides form closed sets, and closed
-sets are closed under every operation that keeps orthogonality.
-
-\begin{lemma}[Operations that keep orthogonality]\label{lem:s}
-If $\{u\}^\perp \subseteq \{u'\}^\perp$, then $u'$ lies in every closed
-set that contains $u$.
-\end{lemma}
-% status: by hand, proof in the paper
-
-\begin{proof}
-If $K$ is closed and $u \in K$, then $K^\perp \subseteq \{u\}^\perp
-\subseteq \{u'\}^\perp$, so $u' \in K^{\perp\perp} = K$.
-\end{proof}
-
-\begin{proposition}[Uniform points form a closed set]\label{prop:uniform-closed}
-With types and with closed sides, at every focus, the uniform points of a
-formula form a closed set of points of its interface. So if $u$ is a
-uniform point and $\{u\}^\perp \subseteq \{u'\}^\perp$, then $u'$ is a
-uniform point.
-\end{proposition}
-% status: by hand, proof in the paper
-
-\begin{proof}
-In every interpretation, the points of every subformula form a closed set:
-the leaves have closed sides, the points of a tensor are a closure, and
-the points of a par are an intersection of polars
-(Proposition~\ref{prop:interval-connectives}). The uniform points are an
-intersection of such sets, which is closed (Lemma~\ref{lem:polars}(4)).
-Lemma~\ref{lem:s} concludes.
-\end{proof}
-
-The argument needs closed sets of points, so it does not apply to slack
-types, whose points need not be closed. This agrees with what Section~5
-proves about slack types (Theorem~\ref{thm:section5}(3) below), and is not
-offered as its explanation.
-
-\begin{lemma}[Plain terms are invisible]\label{lem:plain-terms}
-Let the focus be determined by the augmentation, and let $u'$ be obtained
-from a point $u$ of $R$ by adding a plain term to the configuration of one
-index of a programme that presents it. Then $\aug(x \circ u') = \aug(x
-\circ u)$ for every test $x$ of $R$, so $\{u\}^\perp = \{u'\}^\perp$.
-\end{lemma}
-% status: by hand, proof in the paper
-
-\begin{proof}
-Compute $x \circ u$ with this programme for $u$, as rule (X1) allows. The
-instances of the changed index keep their literals, so the interactions
-before and after the change correspond, with the same links, equations,
-weights and automorphisms; only residuals change, and the augmentation of
-execution does not. At a focus $\{s : \aug(s) \in J\}$, orthogonality
-depends only on $\aug(x \circ u)$.
-\end{proof}
-
-Every interpretation by types is one by closed sides, so closed-sides
-uniform points are uniform points for types. For two small formulas the
-converse holds, since a map of closed sides is a pair of maps of types.
-
-\begin{proposition}[Closed sides and types]\label{prop:closed-vs-types}
-At every focus:
-\begin{enumerate}
-\item every uniform point for closed sides is a uniform point for types;
-\item for $\alpha^* \tm \beta$, with $\alpha \ne \beta$, and for $\alpha^*
-  \tm \alpha$, the uniform points for closed sides and for types are the
-  same.
-\end{enumerate}
-\end{proposition}
-% status: by hand, proof in the paper
-
-\begin{proof}
-(1) Every interpretation by types is one by closed sides, and the formula
-then stands for the same object, as $\iota$ preserves the connectives
-(Proposition~\ref{prop:interval-connectives}). (2) Let $f$ be a uniform
-point for types, and let $A = \ival{U}{U'}$ and $B = \ival{V}{V'}$
-interpret $\alpha$ and $\beta$, with $B = A$ for $\alpha^* \tm \alpha$.
-The points of $A^* \tm B$ are the $f$ with $f \circ U \subseteq V$ and $f
-\circ U' \subseteq V'$ (Propositions~\ref{prop:interval-connectives}
-and~\ref{prop:intervals}). The first holds because $f$ is a point of
-$(\lowf A)^* \tm \lowf B$, in an interpretation by types, and the second
-because it is a point of $(\upf A)^* \tm \upf B$.
-\end{proof}
-
-\begin{lemma}[Proof nets are uniform]\label{lem:nets-uniform}
-At every focus, the series of a proof net of a formula is a uniform point
-for closed sides, hence for types. If $\Ff + \Ff \subseteq \Ff$, as at
-$\Ffin$, $\FGoI$ and $\Fset$, so is the series of a mix net.
-\end{lemma}
-% status: by hand, proof in the paper
-
-The proof (Appendix~\ref{app:nets-uniform}) follows a proof of the
-formula: an axiom gives a wire, which is an identity, hence a point of
-$A^* \tm A$; a tensor rule adds two points, and the tensor of maps is a
-map (Theorem~\ref{thm:closed-sides}); the mix rule adds two points, and
-$\Ff + \Ff \subseteq \Ff$ is what makes their sum pass the tests of the
-par.
-
-\begin{theorem}[Plain terms defeat every focus determined by the
-augmentation]\label{thm:plain-terms}
-Let the focus be determined by the augmentation: $\Ffin$, $\Fone$, $\{0\}$,
-$\emptyset$, or any $\{s : \aug(s) \in J\}$ with $J \subseteq [0, \infty]$,
-such as the scalars whose augmentation is a power of $2$. With types and
-with closed sides, for every formula that has a proof net, the series of a
-proof net with a plain term, such as $\nil$, added to one of its wires is a
-uniform point, and it is not the series of a linking. So neither types nor
-closed sides characterise the proofs at such a focus.
-\end{theorem}
-% status: by hand, proof in the paper
-
-\begin{proof}
-The series of the proof net is a uniform point
-(Lemma~\ref{lem:nets-uniform}). Adding the plain term keeps its polar
-(Lemma~\ref{lem:plain-terms}), so the result is a uniform point
-(Proposition~\ref{prop:uniform-closed}). A wire has no plain term.
-\end{proof}
-
-At $\Ffin$, $\FGoI$ and $\Fset$, other operations keep orthogonality.
-
-\begin{proposition}[Uniform points that are not linkings]\label{prop:beyond-linkings}
-With types and with closed sides:
-\begin{enumerate}
-\item if some scalar $c \ne 0$ has $c + \Ff \subseteq \Ff$, as $c =
-  \emptyconf$ at $\Ffin$, $\FGoI$ and $\Fset$, then $u + c$ is a uniform
-  point whenever $u$ is one; for instance $w + \emptyconf$;
-\item at $\Ffin$, $0$ and $\lambda w$, for $0 < \lambda < 1$, are uniform
-  points of $\alpha^* \tm \alpha$;
-\item at $\Fset$, $w$ plus an instance of it, and $2w$, are uniform points
-  of $\alpha^* \tm \alpha$.
-\end{enumerate}
-None of these series is the series of a linking.
-\end{proposition}
-% status: by hand, proof in the paper
-
-\begin{proof}
-By Proposition~\ref{prop:uniform-closed}, it suffices that $\{u\}^\perp
-\subseteq \{u'\}^\perp$, and $w$ is a uniform point
-(Lemma~\ref{lem:nets-uniform}). (1) By independent parts, $x \circ (u + c)
-= x \circ u + c$, which lies in $c + \Ff \subseteq \Ff$ when $x \circ u$
-lies in $\Ff$. (2) If each coefficient of $u'$ is at most that of $u$,
-then each coefficient of $x \circ u'$ is at most that of $x \circ u$, by
-rule (X1), and $\Ffin$ is closed under lowering coefficients. (3) At
-$\Fset$, changing nonzero weights to nonzero weights, or adding instances
-of clauses, keeps orthogonality, as Section~5 shows. None of the series
-is the series of a linking: $\alpha^* \tm \alpha$ has the single linking
-$w$, and in~(1) the series $u + c$ has the clauses of $c$, which are not
-wires.
-\end{proof}
-
-The results of Sections~5 and~6 complete the picture. We state those
-that compare the constructions; their proofs need the switchings and the
-tests of those sections.
-
-\begin{theorem}[Proved in Sections~5 and~6]\label{thm:section5}
-\leavevmode
-\begin{enumerate}
-\item At $\Ffin$, $\FGoI$ and $\Fset$, with types, the series of a linking
-  is a uniform point exactly when the linking is a mix net.
-\item At every focus contained in $\Fone$, such as $\Fone$ and $\Fe$, with
-  types, every series on the interface of $D^* \tm D$ is a uniform point.
-\item At every focus that contains $\emptyconf$, with slack types, the
-  uniform points of a formula are exactly the series of its proof nets.
-\item At $\Fe$, with closed sides, the uniform points of a formula are
-  exactly the series of its proof nets.
-\item At $\Fone$, with types, let $\Gamma := \alpha_1^*, \dots,
-  \alpha_n^*, \beta_1 \tp \dots \tp \beta_m$, with $n, m \ge 1$, atoms
-  $\alpha_i$ and $\beta_j$, and any brackets. A series without plain terms
-  is a uniform point of $\Gamma$ exactly when it is the series of a proof
-  net of $\Gamma$.
-\item At $\Fe$, with types, the same holds for every series, plain terms
-  allowed.
-\end{enumerate}
-\end{theorem}
-% status: by hand, proof in the paper
-
-\begin{corollary}[Comparing the constructions]\label{cor:compare}
-\leavevmode
-\begin{enumerate}
-\item At $\Ffin$, $\FGoI$ and $\Fset$, with closed sides, the series of a
-  linking is a uniform point exactly when the linking is a mix net.
-\item At $\Fe$, the inclusion of
-  Proposition~\ref{prop:closed-vs-types}(1) is strict: $0$ is a uniform
-  point of $D^* \tm D$ for types, and not for closed sides.
-\item At $\Fe$, with types, the uniform points of $\alpha^* \tm \alpha$ are
-  exactly $w$, and $\alpha^* \tm \beta$ has none. So at $\Fe$ types
-  characterise the proofs of $\alpha^* \tm \alpha$, though not those of
-  $D^* \tm D$.
-\item At $\Fe$, every family of interpretations by closed sides whose
-  common points of $D^* \tm D$ are exactly the series of its proof nets
-  interprets some atom by a slack type with closed sides that is not a
-  type.
-\end{enumerate}
-\end{corollary}
-% status: by hand, proof in the paper
-
-\begin{proof}
-(1) A linking that is not a mix net is not a uniform point for types, by
-Theorem~\ref{thm:section5}(1), hence not for closed sides
-(Proposition~\ref{prop:closed-vs-types}(1)). A mix net is one, by
-Lemma~\ref{lem:nets-uniform}. (2) By Theorem~\ref{thm:section5}(2) and~(4),
-as $0$ is not the series of a proof net. (3) By
-Theorem~\ref{thm:section5}(4), the closed-sides uniform points of $\alpha^*
-\tm \alpha$ are $w$ alone, and $\alpha^* \tm \beta$ has none, having no
-linking; Proposition~\ref{prop:closed-vs-types}(2) transfers this to
-types. The rest is Theorem~\ref{thm:section5}(2). (4) In an interpretation
-by types, $D^* \tm D$ stands for the same object as with closed sides, as
-$\iota$ preserves the connectives
-(Proposition~\ref{prop:interval-connectives}), and every series on its
-interface is a point of it (Theorem~\ref{thm:section5}(2)), including $0$,
-which is not the series of a proof net.
-\end{proof}
-
-So closed sides single out the proofs at $\Fe$ only by interpreting some
-atoms by intervals that are not types, such as that of
-Figure~\ref{fig:interval}; the interpretations of Section~5 have such
-atoms. This says that such atoms are needed, not why they suffice.
-
-Table~\ref{tab:recovers} collects what each construction recovers of the
-proofs at the five foci. Among them, the contrast ``types fail where
-closed sides succeed'' holds only at $\Fe$: at $\Ffin$, $\FGoI$ and $\Fset$
-closed sides behave as types do on linkings, and at $\Fone$ both fail.
-
-\begin{table}[ht]
-\centering
-\small
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}
-  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X
-  >{\raggedright\arraybackslash}X@{}}
-\toprule
- & $\Ffin$, $\FGoI$, $\Fset$ & $\Fone$ & $\Fe$\\
-\midrule
-types & among linkings, the mix nets (\ref{thm:section5}(1)); also
-  series that are not linkings (\ref{prop:beyond-linkings}) & fails
-  (\ref{thm:section5}(2), \ref{thm:plain-terms}); the proof nets of the
-  sequents of \ref{thm:section5}(5), among series without plain terms &
-  fails on $D^* \tm D$ (\ref{thm:section5}(2)); the proof nets of
-  $\alpha^* \tm \alpha$ (\ref{cor:compare}(3)) and of the sequents of
-  \ref{thm:section5}(6)\\
-\addlinespace
-slack types & proof nets (\ref{thm:section5}(3)) & proof nets
-  (\ref{thm:section5}(3)) & proof nets (\ref{thm:section5}(3))\\
-\addlinespace
-closed sides & among linkings, the mix nets (\ref{cor:compare}(1)); also
-  series that are not linkings (\ref{prop:beyond-linkings}) & fails
-  (\ref{thm:plain-terms}) & proof nets (\ref{thm:section5}(4))\\
-\bottomrule
-\end{tabularx}
-\caption{What each construction recovers of the proofs of multiplicative
-linear logic, at the five foci; the numbers refer to the results of this
-section.}
-\label{tab:recovers}
-\end{table}
-
-Several questions remain open.
-
-\begin{question}[Proofs and foci]\label{q:proofs}
-\leavevmode
-\begin{enumerate}
-\item Is there a focus at which types characterise the proofs? A
-  necessary condition: the series of the proof nets of every formula form
-  a closed set, since the uniform points do
-  (Proposition~\ref{prop:uniform-closed}) and contain them
-  (Lemma~\ref{lem:nets-uniform}).
-\item At which foci other than $\Fe$ do closed sides characterise the
-  proofs? Not at $\Ffin$, $\FGoI$, $\Fset$, nor at any focus determined by
-  the augmentation.
-\item At $\Fone$, among series without plain terms, do closed sides
-  characterise the proofs? For instance, is $0$ a uniform point of $D^*
-  \tm D$ for closed sides?
-\item Which series other than those of linkings are uniform points at
-  $\Ffin$, $\FGoI$ and $\Fset$?
-\item For which formulas are the uniform points for closed sides and for
-  types the same?
-\item Can Theorem~\ref{thm:section5}(4) be derived from the description
-  of closed sides by intervals?
-\end{enumerate}
-\end{question}
-% status: open
-
-What this section has shown is how much each answer to its opening
-question specifies, and what that costs. Types make each side the polar
-of the other, and closed sides only close each side; in both, the uniform
-points of a formula
-form a closed set, so every operation that keeps orthogonality keeps them,
-and at every focus determined by the augmentation they include series that
-are not proofs. Slack types close nothing, and their tensor does not act
-on intervals. Closed sides are intervals of types: their maps are pairs of
-maps of types, and their connectives mix the ends. Sections~5 and~6
-prove the characterisations stated above, with tests built from the
-switchings of formulas.

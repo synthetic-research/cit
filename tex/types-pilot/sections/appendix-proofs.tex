@@ -76,9 +76,8 @@ $\pol(U)$. If $K$ is closed and $U \le K$, then $\cl(U) \le \cl(K) = K$,
 by~(2) applied twice. (4) A test passes every point that satisfies some
 $U_i$ exactly when, for each $i$, it passes every point that satisfies
 $U_i$. So a meet $\bigwedge_i \pol(X_i)$ of closed predicates is the polar
-of ``$X_i$ for some $i$'', and it is closed by~(3). (5) By~(4), the meet
-of closed predicates is closed, so it is their greatest lower bound in
-$C(R)$. By~(3), $\cl(U_i \text{ for some } i)$ is the least closed
+of ``$X_i$ for some $i$''; it is closed by~(3), so it is their greatest
+lower bound in $C(R)$. By~(3), $\cl(U_i \text{ for some } i)$ is the least closed
 predicate above every $U_i$, so it is their join. The top $\true =
 \pol(\false)$ is closed, and $\cl(\false)$ is below every closed
 predicate. For predicates $E_i$, a closed predicate is above every
@@ -136,7 +135,7 @@ parts, as $s$ has no literal; $\foc(x \circ u)$ holds, so $\foc(x \circ u
 \pol(V)$.
 
 (3) Let $E$ be the predicate ``$U_i$ for some $i$''. By~(1) and
-Lemma~\ref{lem:polars}(5),
+Lemma~\ref{lem:polars}(4),
 \begin{leftdisplay}
 &\Bigl(\bigvee_i U_i\Bigr) \tp V = \cl(\cl(E) + V) = \cl(E + V)\\
 &\hphantom{\Bigl(\bigvee_i U_i\Bigr) \tp V} = \cl(U_i + V \text{ for some
@@ -146,7 +145,7 @@ With no $i$, $E$ is $\false$, and this reads $\cl(\false) \tp V =
 \cl(\false)$. The second argument follows by commutativity. For the par,
 $U \tm V = \pol(\pol(U) \tp \pol(V))$ by~(4), as $U \tm V$ is a polar,
 hence closed; and $\pol$ exchanges joins and meets
-(Lemma~\ref{lem:polars}(5)), so the preservation of joins by $\tp$ gives
+(Lemma~\ref{lem:polars}(4)), so the preservation of joins by $\tp$ gives
 that of meets by $\tm$. A map that preserves binary joins, or binary
 meets, is monotone. \qed
 
@@ -203,355 +202,147 @@ satisfies; and $\frac12 \emptyconf$ satisfies neither predicate, so their
 chain, ``$U_i$ for some $i$'' is the largest $U_i$; for the empty family it
 is $\false$, which is closed by~(1). \qed
 
-\subsection{Proof of Proposition~\ref{prop:closing}}\label{app:closing}
+\subsection{Proof of Proposition~\ref{prop:compatible-maps}(2)}\label{app:currying}
 
-(1) Since $U \subseteq X^\perp$ and $X^\perp$ is closed, $U^{\perp\perp}
-\subseteq X^\perp$ (Lemma~\ref{lem:polars}(3)), so $\clp A$ is a slack
-type. If $f \circ U \subseteq V$, then $f \circ U^{\perp\perp} \subseteq
-V^{\perp\perp}$ by Corollary~\ref{cor:closure-maps}, as $V^{\perp\perp}$ is
-closed; so $\clp$ is a functor. For $B$ with closed points, $f \circ U
-\subseteq V$ exactly when $f \circ U^{\perp\perp} \subseteq V$, by the same
-corollary and $U \subseteq U^{\perp\perp}$, and the test conditions are the
-same; this bijection is the identity on series, hence natural. The unit is
-a map since $U \subseteq U^{\perp\perp}$, and its inverse, the identity, is
-a map exactly when $U^{\perp\perp} \subseteq U$. (2) is dual, with
-Corollary~\ref{cor:closure-maps}(2). (3) The first claim is clear. The
-identity is a map $A \to \clb A$ exactly when $X^{\perp\perp} \subseteq X$,
-and a map $\clb A \to A$ exactly when $U^{\perp\perp} \subseteq U$; the
-other conditions hold as $U \subseteq U^{\perp\perp}$ and $X \subseteq
-X^{\perp\perp}$. The restrictions have the same proofs. \qed
+Let $f$ be a series on $R^* \otimes S^* \otimes Q$. By staging, each
+scalar and series below is the execution of the sum of the series named,
+on the symbols that they share.
 
-\subsection{Proof of Theorem~\ref{thm:no-closing}}\label{app:no-closing}
+Read as a morphism $R \otimes S \to Q$, $f$ satisfies $\CatC(A \ctp B,
+C)$ when it meets two conditions. The point condition asks $W(f \circ (u +
+v))$ whenever $U(u)$ and $V(v)$, which is~(i), as $f \circ (u + v) = (u +
+v + f)_{R \cup S}$. The test condition asks that $z \circ f$ satisfy
+$\CatC(A, B^*)$ whenever $Z(z)$: that is, $Y((z \circ f) \circ u)$
+whenever $U(u)$, and $X(v \circ (z \circ f))$ whenever $V(v)$. As $(z
+\circ f) \circ u = (u + f + z)_{R \cup Q}$ and $v \circ (z \circ f) = (v
++ f + z)_{S \cup Q}$, these are~(ii) and~(iii).
 
-(1) Let $A := (R, \emptyset, Y)$, and let $\eta \colon A \to LA = (R', U',
-X')$ be a reflection of $A$ into $\Closed$: for every $B$ with closed
-sides, $g \mapsto g \circ \eta$ is a bijection from $\Closed(LA, B)$ onto
-$\Slack(A, B)$.
-\begin{enumerate}
-\item[(a)] \emph{$U' = \emptyset$.} For an interface $S$, the slack type
-  $B_S := (S, \emptyset, \emptyset)$ has closed sides, by hypothesis.
-  Every morphism $R \to S$ is a map $A \to B_S$, so $\Slack(A, B_S)$
-  contains $0$, and $\Closed(LA, B_S)$ is not empty. A map $g \colon LA
-  \to B_S$ has $g \circ U' \subseteq \emptyset$, so $U' = \emptyset$.
-\item[(b)] \emph{$\eta$ is an isomorphism of $\Prog$.} As $U' =
-  \emptyset$, $\Closed(LA, B_S) = \Prog(R', S)$, and $\Slack(A, B_S) =
-  \Prog(R, S)$; so $g \mapsto g \circ \eta$ is a bijection from $\Prog(R',
-  S)$ onto $\Prog(R, S)$ for every $S$. For $S = R$, some $g$ has $g \circ
-  \eta = \mathrm{id}_R$. Then $\eta \circ g \circ \eta = \eta =
-  \mathrm{id}_{R'} \circ \eta$, and injectivity for $S = R'$ gives $\eta
-  \circ g = \mathrm{id}_{R'}$.
-\item[(c)] \emph{$X' \circ \eta$ contains every closed $W \subseteq Y$.}
-  The slack type $B := (R, \emptyset, W)$ has closed sides, and
-  $\mathrm{id}_R$ is a map $A \to B$, as $W \subseteq Y$. So
-  $\mathrm{id}_R = g \circ \eta$ for a map $g \colon LA \to B$; by~(b), $g
-  = \eta^{-1}$, and the test condition of $g$ says $W \circ \eta^{-1}
-  \subseteq X'$, that is, $W \subseteq X' \circ \eta$.
-\item[(d)] \emph{$X' \circ \eta$ is closed.} The map $u \mapsto \eta \circ
-  u$ is a bijection from the points of $R$ onto those of $R'$, and $(x
-  \circ \eta) \circ u = x \circ (\eta \circ u)$. So $(X' \circ \eta)^\perp$
-  is the set of the $u$ with $\eta \circ u \in X'^\perp$, and $(X' \circ
-  \eta)^{\perp\perp} = X'^{\perp\perp} \circ \eta = X' \circ \eta$.
-\item[(e)] \emph{$X' \circ \eta \subseteq Y$}, since $\eta$ is a map $A \to
-  LA$.
-\end{enumerate}
-So $X' \circ \eta$ is the largest closed subset of $Y$.
+Read as a morphism $g \colon R \to S^* \otimes Q$, $f$ satisfies $\CatC(A,
+B^* \ctm C)$, where $B^* \ctm C = (S^* \otimes Q, \CatC(B, C), V + Z)$ by
+Proposition~\ref{prop:compatible-maps}(1), when two conditions hold. The
+point $g \circ u = (u + f)_R$ satisfies $\CatC(B, C)$ whenever $U(u)$:
+by the point and test conditions of $\CatC(B, C)$, this is~(i) and~(ii).
+And $X((v + z) \circ g)$ whenever $V(v)$ and $Z(z)$, which is~(iii), as
+$(v + z) \circ g = (v + f + z)_{S \cup Q}$.
 
-(2) Suppose that the inclusion has a left adjoint. Then every slack type
-has a reflection into $\Closed$. If $Y$ is a union of closed sets $Y_i$ of
-tests of $R$, then by~(1) $Y$ has a largest closed subset, which contains
-every $Y_i$, hence is $Y$; so $Y$ is closed. The points of $R$ are the
-tests of $R^*$, so the same holds for points. If the inclusion has a right
-adjoint $G$, then $A \mapsto G(A^*)^*$ is a left adjoint, by the natural
-bijections
-\[
-  \Closed(G(A^*)^*, B) = \Closed(B^*, G(A^*)) \cong \Slack(B^*, A^*) =
-  \Slack(A, B),
-\]
-where the equalities hold because a morphism is a map $C \to C'$ exactly
-when it is a map $C'^* \to C^*$.
+In both readings each of (i), (ii) and (iii) comes with its own two
+quantifiers. They cannot be merged into one condition quantified over $u$,
+$v$ and $z$ together, which would hold for every $f$ when no point
+satisfies $V$. So the two predicates are the same. In $\Prog$ this identification is the currying of
+the compact closed structure, since composing with wires relabels; so it
+is natural. \qed
 
-(3) At $\Fe$ and at $\Fone$, the closed sets $\{0\}$ and $\Ff$ of tests of
-$I$ have a union that is not closed
-(Proposition~\ref{prop:closed-scalars}(1)). A largest closed subset of
-$\{0\} \cup \Ff$ would contain both, hence be $\{0\} \cup \Ff$; so, by~(1),
-$(I, \emptyset, \{0\} \cup \Ff)$ has no reflection into $\Closed$. A
-coreflection of its dual $(I, \{0\} \cup \Ff, \emptyset)$ would give, by
-duality, a reflection of it. \qed
+\subsection{Proof of Theorem~\ref{thm:interval-formulas}(3): the
+structure}\label{app:interval-formulas}
 
-\subsection{Proof of Proposition~\ref{prop:slack-maps}(3)}\label{app:currying}
+Let $A$, $B$ and $C$ be \intv\ types, with $A = \ival{U}{U'}$ and $B =
+\ival{V}{V'}$.
 
-Let $f$ be a series on $R^* \otimes S^* \otimes Q$, and let $u \in U$, $v
-\in V$ and $z \in Z$. By staging, every scalar and series below is the
-execution of the sum of the series named, on the union of the symbols
-executed.
+\emph{Maps.} Let $f \colon A \to A_1 = \ival{U_1}{U'_1}$ and $g \colon B
+\to B_1 = \ival{V_1}{V'_1}$ be maps. By independent parts, $(f + g) \circ
+(u + v) = f \circ u + g \circ v$; so, by Theorem~\ref{thm:intervals}(2),
+$f \otimes g = f + g$ sends $U + V$ into $U_1 + V_1$, and ``$(U + V')
+\orp (U' + V)$'' into ``$(U_1 + V'_1) \orp (U'_1 + V_1)$''. A morphism
+that sends $E$ into $F$ sends $\cl(E)$ into $\cl(F)$, by transfer
+(Lemma~\ref{lem:transfer}), as $\cl(F)$ is closed. By
+Lemma~\ref{lem:polars}(4), the closures of these predicates are the ends
+given by Theorem~\ref{thm:interval-formulas}(1); so, by
+Theorem~\ref{thm:intervals}(2), $f + g$ is a map $A \tp B \to A_1 \tp
+B_1$. A morphism is a map $A \to B$ exactly when it is a map $B^* \to
+A^*$, so $A \mapsto A^*$ is a contravariant functor with $A^{**} = A$, and
+$\tm$ is a functor too.
 
-Read as a morphism $R \otimes S \to Q$, $f$ is a map $A \stp B \to C$
-exactly when $f \circ (u + v) \in W$, and $z \circ f \in \Slack(A, B^*)$,
-the tests of $A \stp B$ (Proposition~\ref{prop:slack-maps}(1)). That is,
-for all $u$, $v$ and $z$:
-\begin{leftdisplay}
-&\text{(i)} && (u + v + f)_{R \cup S} \in W,\\
-&\text{(ii)} && (u + f + z)_{R \cup Q} \in Y,\\
-&\text{(iii)} && (v + f + z)_{S \cup Q} \in X,
-\end{leftdisplay}
-where (ii) and (iii) say that $z \circ f$ sends $U$ into $Y$ and that $V
-\circ (z \circ f) \subseteq X$.
+\emph{Structure maps.} The associativity, unit and symmetry isomorphisms
+of $\Prog$ relabel symbols. By the proof of
+Theorem~\ref{thm:interval-formulas}(3), $(A \tp B) \tp C$ and $A \tp (B
+\tp C)$ have the same ends up to this relabelling, and so have $A \tp
+\unitp$ and $A$, and $A \tp B$ and $B \tp A$; so these isomorphisms and
+their inverses are maps, by Theorem~\ref{thm:intervals}(2). The equations
+of a symmetric monoidal category, and the naturality of these
+isomorphisms, hold because they hold in $\Prog$, and maps are equal when
+their series are. So $\CatI$ is symmetric monoidal, and the forgetful
+functor to $\Prog$ preserves the structure.
 
-Read as a morphism $g \colon R \to S^* \otimes Q$, $f$ is a map $A \to B^*
-\stm C = (S^* \otimes Q, \Slack(B, C), V + Z)$
-(Proposition~\ref{prop:slack-maps}(2)) exactly when $g \circ u = (u +
-f)_R$ lies in $\Slack(B, C)$ for every $u$, which is (i) and (ii), and $(v
-+ z) \circ g = (f + v + z)_{S \cup Q}$ lies in $X$, which is (iii). So the
-two sets of maps are the same set of series. In $\Prog$ this
-identification is the currying of the compact closed structure, since
-composing with wires relabels; so it is natural. \qed
-
-\subsection{Proof of Theorem~\ref{thm:types}}\label{app:types}
-
-By Section~2, $\Prog$ is compact closed, hence $*$-autonomous with the
-dualising object $I$. An orthogonality given by a focus is symmetric,
-because the focus is a set of morphisms $I \to I$ and $I$ is dualising
-\cite[Ex.~5.1(2)]{HylandSchalk2003}; it is precise \cite[after
-Def.~10]{HylandSchalk2003}; and it is stable by
-Corollary~\ref{cor:stability}, hence self-stable \cite[Lemma~5.9 and
-Def.~12]{HylandSchalk2003}. So Hyland and Schalk's Proposition~5.11
-applies \cite{HylandSchalk2003}. The maps are those of their
-Definition~10, and their unit is $(I, \{\mathrm{id}_I\}^{\perp\perp},
-\{\mathrm{id}_I\}^\perp)$, where $\{\mathrm{id}_I\}^\perp = \{0\}^\perp =
-\Ff$, since $x \circ 0 = x$. Their set of the $u \otimes v$ is $U + V$,
-since $u \otimes v = u + v$, and a point of $R^*$ is a test of $R$.
-Finally, the points of $A^* \tm B = (A \tp B^*)^*$ are the tests $(U +
-Y)^\perp$ of $A \tp B^*$, and, by staging, a morphism $f \colon R \to S$
-lies in $(U + Y)^\perp$ exactly when $f \circ U \subseteq Y^\perp = V$. \qed
-
-\subsection{Proof of Theorem~\ref{thm:closed-sides}}\label{app:closed-sides}
-
-Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ have closed sides.
-
-\emph{Objects.} By Proposition~\ref{prop:closing-connectives}(1), the
-tests of $A \tp B$ are those of $A \stp B$, and they form the closed set
-$(U + Y^\perp)^\perp \cap (X^\perp + V)^\perp$, which is contained in $(U
-+ V)^\perp$, as $V \subseteq Y^\perp$. So $A \tp B$ is a slack type with
-closed sides, and so are $A^*$ and $\unitp$, since $\Ff = \{0\}^\perp$, as
-$x \circ 0 = x$, and $\Ff^\perp$ are polars.
-
-\emph{Three factors.} By stability (Corollary~\ref{cor:stability}), a
-summand $E^{\perp\perp}$ inside a polar can be replaced by $E$. So both
-$(A \tp B) \tp C$ and $A \tp (B \tp C)$ have the points $(U + V +
-W)^{\perp\perp}$ and the tests
-\[
-  (U + V + Z^\perp)^\perp \cap (U + Y^\perp + W)^\perp \cap (X^\perp + V +
-  W)^\perp.
-\]
-For instance, the tests of the first are $((U + V)^{\perp\perp} +
-Z^\perp)^\perp \cap (E^{\perp\perp} + W)^\perp$, where $E := (U + Y^\perp)
-\cup (X^\perp + V)$, so that the tests of $A \tp B$ are $E^\perp$; and $(E
-+ W)^\perp$ is the intersection of the last two polars.
-
-\emph{Unit and symmetry.} As $\Ff^\perp = \{0\}^{\perp\perp}$, stability
-gives $(U + \Ff^\perp)^\perp = U^\perp$ and $(X^\perp + \Ff^\perp)^\perp =
-X^{\perp\perp} = X$. So $A \tp \unitp$ has the points $U^{\perp\perp} = U$
-and the tests $U^\perp \cap X = X$: it is $A$. The objects $A \tp B$ and $B
-\tp A$ are the same triple, up to relabelling.
-
-\emph{Maps.} A map $f \colon A \to A' = (R', U', X')$ sends $X^\perp$ into
-$X'^\perp$: for $p \in X^\perp$ and $x' \in X'$, $x' \circ (f \circ p) =
-(x' \circ f) \circ p \in \Ff$, as $x' \circ f \in X$. Let $g \colon B \to
-B' = (S', V', Y')$ be another map. By independent parts, $(f + g) \circ (u
-+ v) = f \circ u + g \circ v$. So $f + g$ sends $U + V$ into $U' + V'$,
-hence $(U + V)^{\perp\perp}$ into $(U' + V')^{\perp\perp}$
-(Corollary~\ref{cor:closure-maps}); and it sends $U + Y^\perp$ and
-$X^\perp + V$ into $U' + Y'^\perp$ and $X'^\perp + V'$, so, by transfer
-(T), it pulls the tests of $A' \tp B'$ back into those of $A \tp B$. So $f
-\otimes g = f + g$ is a map $A \tp B \to A' \tp B'$. A morphism is a map
-$A \to B$ exactly when it is a map $B^* \to A^*$. The identities and the
-associativity, unit and symmetry isomorphisms of $\Prog$ relabel, so they
-are maps, as the triples above agree up to relabelling, and so are their
-inverses. Equations between maps hold because they hold in $\Prog$. So
-slack types with closed sides form a symmetric monoidal category, $A
-\mapsto A^*$ is a contravariant functor with $A^{**} = A$, and the
-forgetful functor preserves this structure.
-
-\emph{Duality.} Proposition~\ref{prop:closing-connectives}(3) gives the
-natural bijections $\Closed(A \tp B, C) = \Closed(A, B^* \tm C)$, which are
-identities on series; with $C^*$ in place of $C$, they identify the maps $A
-\tp B \to C^*$ and $A \to (B \tp C)^*$. So the category is closed, with
-the internal hom $B^* \tm C$ from $B$ to $C$, and $\unitm := (\unitp)^*$ is
-dualising: the internal hom from $A$ to $\unitm$ is $A^* \tm \unitm = (A
-\tp \unitp)^* = A^*$, and the canonical map from $A$ to $A^{**} = A$ is
-made of wires, as in $\Prog$, so it is an isomorphism. \qed
-
-\subsection{Proof of Proposition~\ref{prop:closing-connectives}}\label{app:closing-connectives}
-
-(1) Let $z$ be a test of $R \otimes S$, read as a morphism $R \to S^*$.
-For a point $u$ of $R$ and a point $p$ of $S$, staging gives $(z \circ u)
-\circ p = (u + p + z)_{R \cup S} = z \circ (u + p)$. So $z \circ U
-\subseteq Y = (Y^\perp)^\perp$ exactly when $z \in (U + Y^\perp)^\perp$,
-and likewise $V \circ z \subseteq X = (X^\perp)^\perp$ exactly when $z \in
-(X^\perp + V)^\perp$. An intersection of polars is closed, and $\clp$
-closes the points. (2) The same computation, for a morphism $f \colon S
-\to Q$ read as a test of $S \otimes Q^*$, shows that $f \circ V \subseteq
-W$ exactly when $f \in (V + W^\perp)^\perp$, and $Z \circ f \subseteq Y$
-exactly when $f \in (Y^\perp + Z)^\perp$. By~(1) for $B$ and $C^*$, $B \tp
-C^* = (S \otimes Q^*, (V + Z)^{\perp\perp}, \Slack(B, C))$, so $B^* \tm C =
-(S^* \otimes Q, \Slack(B, C), (V + Z)^{\perp\perp})$, which is $\clt$ of
-$B^* \stm C = (S^* \otimes Q, \Slack(B, C), V + Z)$
-(Proposition~\ref{prop:slack-maps}(2)). (3) The first equality is the
-reflection $\clp$, as $C$ has closed points
-(Proposition~\ref{prop:closing}(1)); the second is currying
-(Proposition~\ref{prop:slack-maps}(3)); the third is the coreflection
-$\clt$, as $A$ has closed tests (Proposition~\ref{prop:closing}(2)); the
-last holds as both objects have closed sides. \qed
-
-\subsection{Proof of Proposition~\ref{prop:interval-connectives}}\label{app:interval-connectives}
-
-The dual is Proposition~\ref{prop:intervals}(3). For $\tp$, the tests are
-$(U + Y^\perp)^\perp \cap (X^\perp + V)^\perp$ with $X = U'^\perp$ and $Y =
-V'^\perp$, so $X^\perp = U'$ and $Y^\perp = V'$: they are $((U + V') \cup
-(U' + V))^\perp$, whose polar is the second end. For $\tm$, dualise $A^*
-\tp B^*$ with $\ival{K}{K'}^* = \ival{K'^\perp}{K^\perp}$, using
-$(E^{\perp\perp})^\perp = E^\perp$. For $A^* \tm B$, put $A^* =
-\ival{U'^\perp}{U^\perp}$ in the formula for $\tm$: since $(U'^\perp)^\perp
-= U'$ and $(U^\perp)^\perp = U$, it is $\ival{(U + V^\perp)^\perp \cap (U'
-+ V'^\perp)^\perp}{(U + V'^\perp)^\perp}$. By staging, a morphism $f
-\colon R \to S$, read as a test of $R \otimes S^*$, lies in $(U +
-Y)^\perp$ exactly when $f \circ U \subseteq Y^\perp$; this gives $\{f : f
-\circ U \subseteq V,\ f \circ U' \subseteq V'\} = \Closed(A, B)$
-(Proposition~\ref{prop:intervals}(2)) and $\{f : f \circ U \subseteq
-V'\}$. The units: $\Ff = \{0\}^\perp$, since $x \circ 0 = x$, and
-$\Ff^\perp$ are closed, so $\unitp = (I, \Ff^\perp, \Ff) =
-\ival{\Ff^\perp}{\Ff^\perp}$, and $\unitm$ is its dual.
-
-The points of $A \tm B$ are those of $(A^*)^* \tm B$. A morphism $f \colon
-I \to R$ is a map $\unitp \to A$ exactly when $f \circ \Ff^\perp
-\subseteq U$, and $f \circ c = c + f$ for a scalar $c$. As $0 \in
-\Ff^\perp$, this forces $f \in U$. Conversely, let $f \in U$, $c \in
-\Ff^\perp$ and $x \in U^\perp$: then $x \circ (f + c) = x \circ f + c$, by
-independent parts, and it lies in $\Ff$, since $x \circ f \in \Ff$ and $c
-\perp x \circ f$; so $f + c \in U^{\perp\perp} = U$. Finally, for $U = U'$
-and $V = V'$ the formulas are those of Theorem~\ref{thm:types}. \qed
-
-\subsection{Proof of Proposition~\ref{prop:ends-connectives}}\label{app:ends-connectives}
-
-We use Proposition~\ref{prop:interval-connectives}. (1) Both sides of the
-first equation are $\ival{(U + V)^{\perp\perp}}{(U + V)^{\perp\perp}}$. The
-par of the lower ends has the points $(U^\perp + V^\perp)^\perp$, which lie
-in $(U'^\perp + V^\perp)^\perp \cap (U^\perp + V'^\perp)^\perp$, since
-$U'^\perp \subseteq U^\perp$ and $V'^\perp \subseteq V^\perp$; between
-types the point condition suffices. (2) Both sides of the first equation
-are $\ival{(U'^\perp + V'^\perp)^\perp}{(U'^\perp + V'^\perp)^\perp}$, and
-$((U + V') \cup (U' + V))^{\perp\perp} \subseteq (U' + V')^{\perp\perp}$.
-The units are types, which $\lowf$ and $\upf$ fix. \qed
-
-\subsection{Proof of Proposition~\ref{prop:slack-on-types}}\label{app:slack-on-types}
-
-(1) By Proposition~\ref{prop:closing-connectives}(1), with $Y^\perp = V$
-and $X^\perp = U$, the tests are $(U + V)^\perp$. (2) At $\Fe$, $\{\frac35
-\emptyconf\}^\perp = \{\frac25 \emptyconf\}$, and $\frac65 \emptyconf$
-meets no scalar in $\emptyconf$, so the tests of $A \stp A$ are empty,
-whose polar is $\Sc$. At $\Fone$, $L_{3/5}^\perp = L_{2/5}$; every scalar
-$s$ of augmentation $\frac65$ is $\frac12 s + \frac12 s$, so $L_{3/5} +
-L_{3/5} = L_{6/5}$, and no scalar meets it in $\Fone$. (3) Its points
-$\{0\}$ are not $\Ff^\perp$, which is $\Ffin$, $\Gg$ or $\Mm$
-(Proposition~\ref{prop:units}). \qed
+\emph{Duality.} The identities of the proof of
+Theorem~\ref{thm:interval-formulas}(3) give natural bijections between the
+maps $A \tp B \to C$ and the maps $A \to B^* \tm C$, which are identities
+on series. So $\CatI$ is closed, with the internal hom $B^* \tm C$ from
+$B$ to $C$, and $\unitm$ is dualising: the internal hom from $A$ to
+$\unitm$ is $A^* \tm \unitm = (A \tp \unitp)^* = A^*$, and the canonical
+map from $A$ to $A^{**} = A$ is made of wires, as in $\Prog$, so it is an
+isomorphism. So $\CatI$ is $*$-autonomous, and so is its full subcategory
+$\CatT$, which contains the units and is closed under $\tp$ and duals.
+\qed
 
 \subsection{Proof of Proposition~\ref{prop:units}}\label{app:units}
 
-Weights are nonnegative, so $\aug(s + s') = \aug(s) + \aug(s')$, and
-$\aug(s) = 0$ only for $s = 0$. On $I$, $x \circ u = u + x$. As $0 \in
-\Ffin$, a scalar $u$ with $u + \Ffin \subseteq \Ffin$ has $\aug(u) <
-\infty$, and conversely; so $\Ffin^\perp = \Ffin$, and $\unitp = \unitm$,
-whose identity is the map $\unitm \to \unitp$ that the mix rule asks
-for. A scalar $u$ with $u +
-\Fone \subseteq \Fone$ has $\aug(u) = 0$, so $\Fone^\perp = \{0\}$; and a
-map $\unitm \to \unitp$ would be a scalar $f$ with $f + s = 0$ for $s \in
-\Fone$, while $\aug(f + s) \ge 1$; at $\Fe$ it would have $f +
-\emptyconf = 0$. Adding a scalar of $\Gg$ to one of
-$\FGoI$ keeps the coefficient of $\emptyconf$ in $]0, \infty[$, and adding
-one outside $\Gg$ makes it $\infty$; so $\FGoI^\perp = \Gg$, and the scalar
-$0$ sends the points $\FGoI$ of $\unitm$ into $\Gg$. The rows of $\Fset$
-and $\Fe$ are read off Proposition~\ref{prop:closed-scalars}; at $\Fset$,
-likewise, $0$ sends the points $\Fset$ of $\unitm$ into $\Mm$. The slack
-unit has the points $\{0\}$, and $\{0\}^\perp = \Ff$ at every focus. \qed
+On $I$, points and tests are scalars, and $x \circ u = u + x$; weights are
+nonnegative, so $\aug$ is additive, and $\aug(s) = 0$ only for $s = \zs$.
+At $\Ffin$, a scalar $u$ with $\aug(u + x) < \infty$ for every $x$ of
+finite augmentation has $\aug(u) < \infty$, taking $x := \zs$, and
+conversely; so $\pol(\foc) = \Ffin$. At $\Fone$, $\aug(u + \emptyconf) =
+1$ forces $\aug(u) = 0$; so $\pol(\foc) = \eqto{\zs}$. At $\FGoI$, adding
+a scalar of finite coefficient of $\emptyconf$ to one satisfying $\FGoI$
+keeps this coefficient in $]0, \infty[$, and adding one of infinite
+coefficient makes it $\infty$; so $\pol(\foc) = \Gg$. At $\Fset$, $u +
+\lambda \emptyconf$ is a nonzero multiple of $\emptyconf$ for every
+$\lambda$ in $]0, \infty]$ exactly when $u$ is a multiple of
+$\emptyconf$; so $\pol(\foc) = \Mm$. At $\Fe$, $u + \emptyconf =
+\emptyconf$ exactly when $u = \zs$. As $\unitp = (I, \pol(\foc), \foc)$,
+it is $\cunitp$ exactly when $\pol(\foc) = \eqto{\zs}$.
+
+(1) At $\Ffin$, $\pol(\foc) = \foc$, so $\unitm = \ival{\foc}{\foc} =
+\unitp$. (2) A map $\unitm = \ival{\foc}{\foc} \to \unitp =
+\ival{\eqto{\zs}}{\eqto{\zs}}$ would be a scalar $f$ with $f + s = \zs$
+whenever $\foc(s)$ (Theorem~\ref{thm:intervals}(4)); but $\foc$ accepts
+$\emptyconf$ at $\Fone$ and at $\Fe$, and $f + \emptyconf \ne \zs$.
+(3) At $\FGoI$ and at $\Fset$, the scalar $\zs$ satisfies $\pol(\foc)$
+and not $\foc$, so $\unitp \ne \unitm$; and $\foc \le \pol(\foc)$, as
+$\FGoI \le \Gg$ and $\Fset \le \Mm$, so $\zs$ is a map $\unitm \to \unitp$,
+by Theorem~\ref{thm:intervals}(4). \qed
 
 \subsection{Proof of Proposition~\ref{prop:not-compact}}\label{app:not-compact}
 
-Let $A = (R, U, X)$ be a type, with $R$ nonempty. The wires
-$\mathrm{cup}_R$ are $\mathrm{id}_R$ read as a point of $R^* \otimes R$.
-As $\mathrm{id}_R$ is a map $A \to A$, they are a point of $A^* \tm A$
-(Theorem~\ref{thm:types}). The tests of $A^* \tp A$ are $(X + U)^\perp$, as
-the points of $A^*$ are $X$. Read as a test of $R^* \otimes R$,
-$\mathrm{id}_R$ is one of them: against $x + u$ it relabels $x$, and gives
-$x \circ u \in \Ff$. Against $\mathrm{cup}_R$ it gives the dimension $\dim
-R = \infty \cdot \emptyconf$, which is not in $\Ff$; so $\mathrm{cup}_R$ is
-not in $(X + U)^{\perp\perp}$, the points of $A^* \tp A$.
+Let $A = \ival{U}{U}$ be a \tgt\ type on a nonempty interface $R$. The
+wires $\mathrm{cup}_R$ are $\mathrm{id}_R$ read as a point of $R^* \otimes
+R$. As $\mathrm{id}_R$ is a map $A \to A$, they are a point of $A^* \tm A$
+(Theorem~\ref{thm:interval-formulas}(2)). The tests of $A^* \tp A$ are
+$\pol(\pol(U) + U)$, as the points of $A^*$ satisfy $\pol(U)$
+(Theorem~\ref{thm:interval-formulas}(1)). Read as a test of $R^* \otimes
+R$, $\mathrm{id}_R$ satisfies it: against $x + u$ it relabels $x$, and
+gives $x \circ u$, which $\foc$ accepts when $\pol(U)(x)$ and $U(u)$.
+Against $\mathrm{cup}_R$ it gives the dimension $\dim R = \infty \cdot
+\emptyconf$, which $\foc$ rejects; so $\mathrm{cup}_R$ does not satisfy
+$\cl(\pol(U) + U)$, the points of $A^* \tp A$.
 
-Suppose that the category of types were compact closed. Then $A$ would
-have a dual in it, whose unit and counit the forgetful functor, which
-preserves the structure (Theorem~\ref{thm:types}), would send to a duality
-between $R$ and an interface in $\Prog$; and the dimension of $A$, a map
-$\unitp \to \unitp$, would be sent to $\dim R = \infty \cdot \emptyconf$,
-since dimensions do not depend on the choice of a dual. But a map $\unitp
-\to \unitp$ is a scalar $f$ with $\Ff + f \subseteq \Ff$, and $\Ff + \infty
-\cdot \emptyconf$ is disjoint from $\Ff$, which is not empty. \qed
+Suppose that $\CatT$ were compact closed. Then $A$ would have a dual in
+it, whose unit and counit the forgetful functor, which preserves the
+structure (Theorem~\ref{thm:interval-formulas}(3)), would send to a
+duality between $R$ and an interface in $\Prog$; and the dimension of $A$,
+a map $\unitp \to \unitp$, would be sent to $\dim R = \infty \cdot
+\emptyconf$, since dimensions do not depend on the choice of a dual. But a
+map $\unitp \to \unitp$ is a scalar $f$ with $\foc(s + f)$ whenever
+$\foc(s)$, by its test condition; for $f = \infty \cdot \emptyconf$, the
+scalar $s + f$ has an infinite coefficient of $\emptyconf$, so $\foc$
+rejects it, and some scalar $s$ satisfies $\foc$. Such types $A$ exist,
+for instance $\ival{\true}{\true}$ on $R$, as $\true = \pol(\false)$ is
+closed. \qed
 
 \subsection{Proof of Proposition~\ref{prop:partitions}}\label{app:partitions}
 
 The literal $\sy a_i^+$ occurs in one clause of $u_p$, and $\sy a_i^-$ in
-one clause of $x_q$. So in a complete interaction each instance of a block
-is linked once along each of its elements, to an instance of the other
-block that contains it: with instances as vertices and links as edges, the
-interaction is a covering of a union of components of $G(p, q)$, and its
-automorphisms are those of the covering. The configurations have no
-variables, so every interaction is solvable, with the residual
-$\emptyconf$. A tree has one connected covering, itself, with no
-automorphism other than the identity, so each tree component contributes
-$1$. A component with a cycle has connected coverings of every degree $d$,
-with at most $d$ automorphisms, since automorphisms act freely on the $d$
-instances of one block; so it contributes $\sum_d 1/d = \infty$, as in the
-proof of Proposition~\ref{prop:tests}. \qed
-
-\subsection{Proof of Lemma~\ref{lem:nets-uniform}}\label{app:nets-uniform}
-
-By Danos and Regnier's theorem, a proof net of a formula is the linking
-given by the axioms of a cut-free proof of it, and by Fleury and
-Retor\'e's theorem a mix net is given by a proof with the mix rule
-\cite{DanosRegnier1989,FleuryRetore1994}. Fix an interpretation by slack
-types with closed sides. For a sequent $\Gamma = G_1, \dots, G_k$, write
-also $\Gamma$ for the object $G_1 \tm \dots \tm G_k$, with any brackets,
-which change it only by relabelling. We show, by induction on the proof,
-that for every sequent $\Gamma$ of the proof, the sum of the wires of the
-axioms above $\Gamma$ is a point of $\Gamma$.
-\begin{itemize}
-\item \emph{Axiom} $\alpha^*, \alpha$, with $\alpha$ interpreted by $A$.
-  The wire is $\mathrm{id}_{\{\sy a\}}$, relabelled, a map $A \to A$, hence
-  a point of $A^* \tm A$ (Proposition~\ref{prop:interval-connectives}).
-\item \emph{Par}, from $\Gamma, G, H$ to $\Gamma, G \tm H$: the object
-  does not change.
-\item \emph{Tensor}, from $\Gamma, G$ and $\Delta, H$ to $\Gamma, \Delta, G
-  \tp H$, with the series $p$ and $q$. If $\Gamma$ and $\Delta$ are not
-  empty, $p$ is a point of $\Gamma \tm G$, that is, a map $\Gamma^* \to G$,
-  and $q$ is a map $\Delta^* \to H$
-  (Proposition~\ref{prop:interval-connectives}). By
-  Theorem~\ref{thm:closed-sides}, $p + q = p \otimes q$ is a map $\Gamma^*
-  \tp \Delta^* \to G \tp H$, that is, a point of $\Gamma \tm \Delta \tm (G
-  \tp H)$, up to relabelling. If $\Gamma$ is empty, $p$ is a point of $G$,
-  that is, a map $\unitp \to G$, and $\unitp \tp \Delta^* = \Delta^*$, so
-  $p + q$ is a map $\Delta^* \to G \tp H$; likewise if $\Delta$ is empty.
-  If both are empty, $p + q$ lies in $U_G + U_H$, where $U_G$ and $U_H$
-  are the points of $G$ and $H$, hence in the points $(U_G +
-  U_H)^{\perp\perp}$ of $G \tp H$.
-\item \emph{Mix}, from $\Gamma$ and $\Delta$ to $\Gamma, \Delta$, with
-  $\Gamma = \ival{U}{U'}$, $\Delta = \ival{V}{V'}$ and points $p \in U$
-  and $q \in V$. The points of $\Gamma \tm \Delta$ are the series
-  orthogonal to $U'^\perp + V^\perp$ and to $U^\perp + V'^\perp$
-  (Proposition~\ref{prop:interval-connectives}). For $x \in U'^\perp
-  \subseteq U^\perp$ and $y \in V^\perp$, independent parts give $(x + y)
-  \circ (p + q) = x \circ p + y \circ q \in \Ff + \Ff \subseteq \Ff$, and
-  likewise for $x \in U^\perp$ and $y \in V'^\perp \subseteq V^\perp$.
-\end{itemize}
-The focus enters only in the mix rule. So the series of a proof net, and
-of a mix net if $\Ff + \Ff \subseteq \Ff$, is a point of the formula in
-every interpretation by closed sides, and hence, by
-Proposition~\ref{prop:closed-vs-types}(1), a uniform point for types too.
-\qed
+one clause of $x_{p'}$. So in an accepted interaction each instance of a
+block is linked once along each of its elements, to an instance of the
+other block that contains it: with instances as vertices and links as
+edges, the interaction is a connected covering of one component of $G(p,
+p')$, its automorphisms are those of the covering, and every connected
+covering arises. The clauses have no variables, so every interaction is
+solvable, with the residual $\emptyconf$. A tree has one connected
+covering, itself, with no automorphism other than the identity, so each
+tree component contributes $1$. A component with a cycle has, for each $d
+\ge 1$, a connected covering of degree $d$: the $d$-fold cover of the
+proof of Proposition~\ref{prop:tests}, along an edge of the cycle, which
+is not a bridge. Its automorphisms act freely on the $d$ instances of one
+block, so it has at most $d$ of them, and its class contributes at least
+$1/d$. So the component contributes at least $\sum_{d \ge 1} 1/d =
+\infty$. \qed
