@@ -1,4 +1,5 @@
 import Contraction.SeriesAtOneInterfaces
+import Contraction.SeriesAtOnePorts
 
 /-!
 # Fixed fresh copies for programme composition
