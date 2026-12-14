@@ -1,2 +1,1074 @@
 % Part E writes this file.
 \section{Composition under structural maximality}\label{app:maximality}
+
+This appendix proves the results of Sections~\ref{sources:saturation}
+to~\ref{sec:maximality}, and states those that Section~\ref{sec:maximality}
+only summarises. Its conventions are those of Section~\ref{sec:maximality}:
+structural maximality, with one set of symbols $A$ for both stages, the set
+of all symbols unless stated otherwise. The second stage must select every
+symbol of the first, since expansion (Definition~\ref{def:expansion}) keeps
+the links of the first stage; with one set for both stages, \cond{keeps
+partners} and \cond{finds partners} make the expansion of a complete
+interaction complete (Lemma~\ref{lem:expansion}). With more symbols in the
+second stage they need not: a literal of $P$ whose symbol only the second
+stage selects may have a partner in $P$ itself, which the first stage leaves
+unlinked. For instance, with $Q = 0$, $A = \{\sy c\}$,
+$B = \{\sy a, \sy c\}$ and
+\[
+  P = [\sy a^+(x), \sy c^+(x)] + [\sy c^-(\sy 0)] + [\sy a^-(\sy 1)],
+\]
+where $\sy 0$ and $\sy 1$ are constants, the first stage gives
+$r(P_{\{\sy c\}}) = [\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]$, whose two literals
+are not complementary, so $\St = [\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]$;
+while $\Dir = 0$, since linking both literals of the first clause needs
+$x \mapsto \sy 0$ and $x \mapsto \sy 1$. Yet \cond{separated},
+\cond{keeps partners} and \cond{finds partners} hold, the last two because
+$Q = 0$. We check this by hand.
+% status: by hand, proof in the paper
+
+% ---------------------------------------------------------------------------
+\subsection{Structural maximality is maximality}\label{maximality:fact}
+% ---------------------------------------------------------------------------
+
+\paragraph{Proof of Fact~\ref{fact:maximality}.}
+An interaction $\delta'$ over $P$ \emph{extends} $\delta$ when removing some
+of its instances, with the links that meet them, and some of its other
+links gives an interaction isomorphic to $\delta$; the extension is strict
+when something is removed. Identify $\delta$ with that part of $\delta'$.
+
+Suppose that $\delta'$ is connected, admissible on $A$, and extends
+$\delta$ strictly. If some link of $\delta'$ that is not a link of
+$\delta$ joins two occurrences of instances of $\delta$, call it $L$.
+Otherwise $\delta'$ has an instance $v$ that is not an instance of
+$\delta$; a path of links of $\delta'$ joins an instance of $\delta$ to
+$v$, and the links of $\delta$ join instances of $\delta$, so the first
+link on that path that is not a link of $\delta$ meets an instance of
+$\delta$; call it $L$. In both cases $L$ meets an occurrence $o$ of an
+instance of $\delta$, and $o$ is unlinked in $\delta$, since a link of
+$\delta$ at $o$ would be a second link of $\delta'$ at $o$, and distinct
+links are disjoint. As $\delta'$ is admissible on $A$, the label at $o$ has
+its symbol in $A$ and is complementary to the label at the other end of
+$L$, an expression of $P$. So it is required on $A$ relative to $\ob(P)$
+(Section~\ref{sec:calculus}), and $\delta$ is not complete.
+
+Conversely, suppose that $\delta$ is not complete: an unlinked occurrence
+$o$ of $\delta$ holds a literal with its symbol in $A$ that is
+complementary to a literal of $P$, at a position $q$ of a clause $C$ of
+$P$. Add to $\delta$ a new instance $w$ of $C$ and the link between $o$ and
+the occurrence $(w, q)$. The result is an interaction over $P$, since $o$
+was unlinked and $(w, q)$ is new, admissible on $A$, since its new link
+joins complementary literals with a symbol in $A$, and connected, since
+$\delta$ is and $w$ is linked to it; and it extends $\delta$ strictly.
+
+Both directions need connectedness. Without it on the extensions, adding
+an instance with no link would extend every interaction strictly: in
+$P = [\sy c^+] + [\sy c^-]$ on $\{\sy c\}$, the complete interaction
+$[\sy c^+] \lk{\sy c} [\sy c^-]$ is extended strictly by adding an instance
+of $[\sy c^+]$ with no link. Without it on $\delta$, the converse fails: in
+$P = [\sy a^+] + [\sy c^+] + [\sy c^-]$ on $\{\sy a, \sy c\}$, the
+interaction made of one instance of $[\sy a^+]$ and one of $[\sy c^+]$, with
+no link, is not complete, since $\sy c^+$ has a partner, and no connected
+interaction extends it, since $\sy a^+$ has none. Lean proves the fact, with
+connectedness and nonemptiness in its definition of an admissible
+interaction, and its form in ES2022's words (\leanref{F32}).
+% status: Lean Interaction.complete_maximal_iff (Interaction.Admissible
+% includes nonempty and connected), ES2022.Diagram.saturated_iff_complete,
+% ES2022.Diagram.saturated_iff_not_strictlyExtends, at main 8438f77d; by
+% hand: the two examples, proof in the paper
+
+% ---------------------------------------------------------------------------
+\subsection{Inclusions and partial maps}\label{maximality:inclusions}
+% ---------------------------------------------------------------------------
+
+The following two propositions are those of Section~\ref{sec:not-functor};
+$\Progsub$ is the category of programmes and inclusions defined there.
+
+\begin{proposition}[The obligations act contravariantly]%
+\label{prop:contravariant}
+Let $A$ be a set of symbols and $O \subseteq O'$ sets of expressions.
+\begin{enumerate}
+\item For every groupoid $X$ over $\Rc$, $\Int_{A,O'}(X)$ is a full
+  subgroupoid of $\Int_{A,O}(X)$ with no morphism to the rest. The
+  inclusions $\Sh_{A,O'} \subseteq \Sh_{A,O}$ and
+  $\Lf_{A,O'} \subseteq \Lf_{A,O}$, with identity natural isomorphisms,
+  form a cartesian morphism $\Pol_{A,O'} \to \Pol_{A,O}$, whose induced
+  maps are these inclusions under the representations.
+\item In general no map over $\Rc$ goes the other way: for
+  $A = \{\sy c\}$, $O = \emptyset$, $O' = \{\sy c^-\}$ and
+  $X = [\sy c^+]$, $\Int_{A,O}(X)$ has an object over $[\sy c^+]$ and
+  $\Int_{A,O'}(X)$ is empty.
+\item For a morphism $X \to Y$ of $\Progsub$,
+  \[
+    X_A \subseteq \Int_{A, \ob(X)}(Y) \supseteq Y_A,
+  \]
+  both inclusions of full subgroupoids with no morphism to the rest.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. (1) Admissibility, connectedness and solvability do
+not involve the
+obligations, and $\Req_A(O) \subseteq \Req_A(O')$, so an interaction
+complete relative to $O'$ is complete relative to $O$. An isomorphism
+carries interactions accepted relative to $O'$ to such interactions
+(Proposition~\ref{prop:groupoid}(1)). On shapes, the inclusion of leaves
+keeps the instances, so it is bijective on fibres; and $\Phi$ is given by
+the same formula on both sides. (2) Relative to $\emptyset$ nothing is
+required, and the lone instance of $[\sy c^+]$ is accepted. Relative to
+$\{\sy c^-\}$, $\sy c^+$ is required, and no link is possible, as $X$ has
+the one label $\sy c^+$. (3) An interaction over $X$ is an interaction over
+$Y$, accepted relative to $\ob(X)$ on both readings, and an isomorphism of
+interactions over $Y$ moves the objects of $X$ only within $X$; so
+$X_A = \Int_{A,\ob(X)}(X)$ is a full subgroupoid of $\Int_{A,\ob(X)}(Y)$
+with no morphism to the rest. The second inclusion is~(1), for
+$\ob(X) \subseteq \ob(Y)$.
+\end{proof}
+
+So $O \mapsto \Pol_{A,O}$ is contravariant, by cartesian inclusions of
+summands, while structural maximality evaluates it at $\ob(X)$, which grows
+along $\Progsub$. The two directions meet in the cospan of~(3), not in a
+map; this is the mechanism of Theorem~\ref{thm:not-functor}.
+
+\begin{proposition}[Structural maximality into partial maps]%
+\label{prop:partial}
+For a morphism $X \to Y$ of $\Progsub$, let
+$D(X, Y) := \Int_{A, \ob(Y)}(X)$. Then $D(X, Y)$ is a full subgroupoid with
+no morphism to the rest of $X_A$, and of $Y_A$; $D(X, X) = X_A$; and for
+morphisms $X \to Y \to Z$, $D(X, Y) \cap D(Y, Z) = D(X, Z)$ in $Y_A$. So
+the partial maps $X_A \rightharpoonup Y_A$ that are the identity on
+$D(X, Y)$ and undefined elsewhere compose, and make $Y \mapsto Y_A$ a
+functor from $\Progsub$ to groupoids over $\Rc$ with partial maps defined
+on unions of components. In Theorem~\ref{thm:not-functor}, $D(X, X + W)$ is
+empty.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We prove this by hand. $D(X, Y) \subseteq \Int_{A,\ob(X)}(X) = X_A$ by
+Proposition~\ref{prop:contravariant}(1), and $D(X, Y)$ consists of the
+objects of $Y_A$ that use only objects of $X$, a full subgroupoid with no
+morphism to the rest, as in Proposition~\ref{prop:contravariant}(3).
+$D(X, X) = X_A$ by definition. In $Y_A$, $D(X, Y)$ consists of the
+interactions over $X$ accepted relative to $\ob(Y)$, and $D(Y, Z)$ of those
+over $Y$ accepted relative to $\ob(Z)$; since $\ob(Y) \subseteq \ob(Z)$,
+an interaction accepted relative to $\ob(Z)$ is accepted relative to
+$\ob(Y)$, so the intersection is $D(X, Z)$. The composite of the partial
+maps for $X \to Y$ and $Y \to Z$ is the identity on
+$D(X, Y) \cap D(Y, Z) = D(X, Z)$, which is the partial map for $X \to Z$.
+In Theorem~\ref{thm:not-functor}, no interaction over $[\sy c^+]$ is
+accepted relative to $\{\sy c^+, \sy c^-\}$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsection{Expansion and collapse}\label{sec:lifts}
+% ---------------------------------------------------------------------------
+
+By Corollary~\ref{cor:exposed}, no link of an interaction over
+$Q + r(P_A)$, admissible on $A$, joins two instances of clauses of
+$r(P_A)$, or two positions of one. Expansion (Definition~\ref{def:expansion}),
+and collapse below, are the plain forms of those of
+Section~\ref{sec:expand-collapse}: they glue along values only, as in
+Definition~\ref{def:gluing} with each $s_v$ the identity of the positions
+of $r_\kappa$, which is a morphism of $\Rc$ only when every value of
+$r_\kappa$ is a renaming of its expression of $P$, since $r(P_A)$ is
+labelled by its values. So the parts of Lemma~\ref{lem:stages} that read
+only values hold with the same proofs: in~(1), the bijection of unlinked
+occurrences; in~(2), connectedness; and~(3), with the plain residuals in
+place of the residuals. The labels at corresponding occurrences, and with
+them admissibility and completeness, need not correspond;
+Lemma~\ref{lem:expansion} gives what remains of them, and this is where
+eligibility is lost. In Example~\ref{ex:blocks}, the staged class expands
+to the direct class (Figure~\ref{fig:expansion}):
+\[
+  [\sy e^-, \sy d] \lk{\sy e} [\sy e^+]
+  \quad\overset{\Expand}{\longmapsto}\quad
+  [\sy e^-, \sy d] \lk{\sy e} [\sy b^+, \sy e^+] \lk{\sy b} [\sy b^-].
+\]
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[node distance=9mm]
+\node[ts star=2, anchor=west] (p) at (0,0) {$\sy e^-$\nodepart{two}$\sy d$};
+\node[ts star, right=of p] (x) {$\sy e^+$};
+\draw[ts link] (p.one north) to[bend left=45]
+  node[ts colour, above] {$\sy e$} (x.north);
+\node[ts note, anchor=north] at ($(p.south)!0.5!(x.south)+(0,-3mm)$)
+  {$\varepsilon$, staged};
+\coordinate (mid) at ($(x.east)+(15mm,0)$);
+\node[ts star=2, anchor=west] (q) at ($(mid)+(15mm,0)$)
+  {$\sy e^-$\nodepart{two}$\sy d$};
+\node[ts star=2, right=of q] (k1) {$\sy b^+$\nodepart{two}$\sy e^+$};
+\node[ts star, right=of k1] (k2) {$\sy b^-$};
+\draw[ts link] (q.one north) to[bend left=35]
+  node[ts colour, above] {$\sy e$} (k1.two north);
+\draw[ts link] (k1.one south) to[bend right=45]
+  node[ts colour, below] {$\sy b$} (k2.south);
+\node[ts block, fit=(k1)(k2)] (blk) {};
+\node[ts note, anchor=north] at ($(q.south)+(0,-3mm)$)
+  {$\Expand(\varepsilon)$, direct};
+\node[ts note, anchor=south west] at (blk.north east) {block};
+\draw[ts arrow] ($(mid)+(-9mm,1.4mm)$) --
+  node[ts colour, above] {$\Expand$} ($(mid)+(9mm,1.4mm)$);
+\draw[ts arrow] ($(mid)+(9mm,-1.4mm)$) --
+  node[ts colour, below] {$\Collapse$} ($(mid)+(-9mm,-1.4mm)$);
+\end{tikzpicture}
+\caption{Expansion and collapse (Example~\ref{ex:blocks}), for
+$P = [\sy b^+, \sy e^+] + [\sy b^-]$ and $Q = [\sy e^-, \sy d]$. Expansion
+replaces the instance of $[\sy e^+] = r_\kappa$ by a copy of
+$\delta_\kappa = [\sy b^+, \sy e^+] \lk{\sy b} [\sy b^-]$ and attaches the
+$\sy e$-link at the unlinked occurrence $\sy e^+$ of the copy; collapse
+replaces the block by the plain residual of its class. Both interactions
+have the plain residual $[\sy d]$.}
+\label{fig:expansion}
+\end{figure}
+
+\begin{lemma}[Plain expansion]\label{lem:expansion}
+Let $\varepsilon$ be a solvable interaction over $Q + r(P_A)$, admissible
+on $A$.
+\begin{enumerate}
+\item $\Expand(\varepsilon)$ is a solvable interaction over $Q + P$,
+  admissible on $A$, and its plain residual is a variant of that of
+  $\varepsilon$: $r(\Expand(\varepsilon)) \var r(\varepsilon)$.
+\item Isomorphic interactions have isomorphic expansions.
+\item If $\varepsilon$ is complete, and \cond{keeps partners} and
+  \cond{finds partners} hold, then $\Expand(\varepsilon)$ is complete.
+\end{enumerate}
+Hence, under \cond{keeps partners} and \cond{finds partners}, expansion
+induces a map of classes that keeps plain residuals up to variants:
+\[
+\begin{gathered}
+  \pz \Expand \colon \pz \Int_A\bigl(Q + r(P_A)\bigr) \to
+  \pz \Int_A(Q + P),\\
+  \pz \Expand[\varepsilon] := [\Expand(\varepsilon)].
+\end{gathered}
+\]
+\end{lemma}
+% status: Lean Staging.admissible_expand, Staging.solvable_expand_iff,
+% Staging.variant_resolvent_expand, Staging.expand_spec,
+% Staging.Isomorphic.expand, Staging.complete_expand_maximal,
+% Staging.accepted_expand_maximal, at main 8438f77d
+
+\begin{proof}
+\emph{Outline.} The expansion is solved in two stages: first inside each
+copy, which is what $r(P_A)$ keeps, then along the links of
+$\varepsilon$, which is what the solvability of $\varepsilon$ provides;
+Fact~\ref{fact:staged-unification}(2) glues the stages. An unlinked literal
+of the expansion is either one of a copy, which \cond{keeps partners} keeps
+without a partner in $Q$, or one of a $Q$-instance, which
+\cond{finds partners} keeps without a partner in $P$.
+
+(1) The links of $\varepsilon$ between $Q$-instances are kept, and the
+links inside the copies are links of the $\delta_\kappa$; no link of
+$\varepsilon$ joins two positions of $r(P_A)$
+(Corollary~\ref{cor:exposed}). A link of $\varepsilon$ between position $p$
+of $r_\kappa$, whose expression is $\ell[\theta_\kappa]$ for the literal
+$\ell$ at the corresponding occurrence of $\delta_\kappa$, and a literal $m$
+of a $Q$-instance has $\ell[\theta_\kappa] \dual m$, so $\ell \dual m$ by
+Fact~\ref{fact:descent}, and it becomes a cross link between complementary
+literals, on the same symbol. The expansion is connected when
+$\varepsilon$ is, because the $\delta_\kappa$ are, and its links are
+disjoint because theirs are and each unlinked occurrence of a copy receives
+at most the one link at its position in $\varepsilon$. Its equations are
+$E(\Expand(\varepsilon)) = E_{\mathrm{in}} \cup F$, where $E_{\mathrm{in}}$
+is the union of the equations of the copies and $F$ consists of the
+equations of the links of $\varepsilon$, read on the literals of $Q + P$.
+The copies have disjoint variables, and the copy at an instance $v$ of
+$r_\kappa$ has the principal unifier $\theta_v$, which is $\theta_\kappa$
+renamed for that copy. So $E_{\mathrm{in}}$ has the principal unifier
+$\theta$ that acts as $\theta_v$ on the variables of the copy at $v$, for
+each $v$: two instances of the same clause get two renamings of
+$\theta_\kappa$. Up to renaming, $F[\theta]$ is $E(\varepsilon)$, which has
+a principal unifier $\theta_\varepsilon$ since $\varepsilon$ is solvable.
+By Fact~\ref{fact:staged-unification}(2), $\theta\theta_\varepsilon$, which
+applies $\theta$ and then $\theta_\varepsilon$, is a principal unifier of
+the equations of the expansion. Its unlinked occurrences are those of
+$\varepsilon$, and $\theta\theta_\varepsilon$ gives each of them, up to
+renaming, the expression it has in the plain residual of $\varepsilon$.
+
+(2) An isomorphism $\varepsilon \to \varepsilon'$ keeps the index of each
+instance and the positions (Definition~\ref{def:iso}): it maps each
+instance of $r_\kappa$ to an instance of $r_\kappa$. Extend it by the
+identity of $\delta_\kappa$ on each copy.
+
+(3) Let $\ell$ be an unlinked literal of $\Expand(\varepsilon)$ whose
+symbol lies in $A$. \emph{If $\ell$ lies in a copy of $\delta_\kappa$},
+unlinked at its position $p$ in $\varepsilon$, then $\ell$ is complementary
+to no literal of $P$, since $\delta_\kappa$ is complete relative to the
+expressions of $P$. If $\ell$ were complementary to a literal of $Q$, then
+by \cond{keeps partners} so would be $\ell[\theta_\kappa]$, and the
+unlinked position $p$ of $\varepsilon$ would hold a required literal,
+against the completeness of $\varepsilon$. \emph{If $\ell$ lies in a
+$Q$-instance}, unlinked in $\varepsilon$, then $\ell$ is complementary to no
+literal of $Q$ and to none of $r(P_A)$, since $\varepsilon$ is complete; by
+\cond{finds partners} it is then complementary to no literal of $P$ either.
+So no occurrence of $\Expand(\varepsilon)$ required relative to the
+expressions of $Q + P$ is unlinked, and $\Expand(\varepsilon)$ is complete.
+\end{proof}
+
+The complementarity of the cross links and the solvability of the
+expansion need no condition; its completeness uses \cond{keeps partners} at
+the unlinked occurrences of the copies and \cond{finds partners} at those
+of the $Q$-instances. Lean proves the lemma, items~(1) and~(2) for every
+completion and item~(3) for one set of symbols for both stages
+(\leanref{F36}).
+
+\begin{lemma}[Plain collapse]\label{lem:plain-collapse}
+Assume \cond{separated}, and let $\delta \in \Int_A(Q + P)$.
+\begin{enumerate}
+\item Each block $b$ of $\delta$, as an interaction over $P$, lies in
+  $\Int_A(P)$; let $\kappa(b) \in \pz \Int_A(P)$ be its class.
+\item Choose isomorphisms $\phi_b \colon b \to \delta_{\kappa(b)}$.
+  Replacing each block $b$ by one instance of $r_{\kappa(b)}$, and
+  attaching each cross link at the position $\phi_b(o)$ of $r_{\kappa(b)}$,
+  for the occurrence $o$ of $b$ that it meets, gives an interaction
+  $\Collapse(\delta) \in \Int_A(Q + r(P_A))$, the \emph{collapse} of
+  $\delta$, whose plain residual is a variant of that of $\delta$:
+  $r(\Collapse(\delta)) \var r(\delta)$.
+\item $\Expand(\Collapse(\delta)) \cong \delta$.
+\end{enumerate}
+\end{lemma}
+% status: Lean Staging.admissible_blockOf, Staging.solvable_blockOf,
+% Staging.complete_blockOf_maximal, Staging.Contraction.admissible,
+% Staging.Contraction.solvable, Staging.Contraction.resolvent_variant,
+% Staging.Contraction.complete, Staging.Contraction.iso,
+% Staging.Contraction.nonempty, Staging.exists_class_of_blocks,
+% at main 8438f77d
+
+\begin{proof}
+\emph{Outline.} Cut the direct interaction along its cross links. Each
+block is a class of $P$, because a literal of the block on a cross link has
+a partner in $Q$, hence, by \cond{separated}, none in $P$. Replace each
+block by the plain residual of its class. The cross links survive, because
+a unifier of the whole interaction factors through the principal unifier of
+each block (Fact~\ref{fact:staged-unification}(1)), and the result is
+complete, because values have no more partners than the literals they come
+from (Fact~\ref{fact:descent}) and never link to each other
+(Corollary~\ref{cor:exposed}).
+
+(1) The block $b$ is connected by definition, admissible on $A$, and its
+links are disjoint as links of $\delta$. Its equations are among those of
+$\delta$, so a unifier of $\delta$ unifies them, and $b$ is solvable. Let
+$o$ be an unlinked occurrence of $b$ with a literal $\ell$ whose symbol
+lies in $A$. Every link of $\delta$ is on $A$, so every link of $\delta$
+between two $P$-instances at an instance of $b$ belongs to $b$. So either
+$o$ is unlinked in $\delta$, and $\ell$ is not required relative to the
+expressions of $Q + P$, because $\delta$ is complete, or $o$ lies on a
+cross link, and then $\ell$ is complementary to a literal of $Q$, hence by
+\cond{separated} to no literal of $P$. In both cases $\ell$ is
+complementary to no literal of $P$, so $b$ is complete relative to the
+expressions of $P$.
+
+(2) Let $\theta_b$ be the principal unifier of $b$; through $\phi_b$ it is
+$\theta_{\kappa(b)}$ up to renaming. A cross link of $\delta$ between an
+occurrence $o$ of $b$ with literal $\ell$ and an occurrence of a
+$Q$-instance with literal $m$ becomes a link between the position
+$\phi_b(o)$ of $r_{\kappa(b)}$, whose expression is $\ell[\theta_b]$ up to
+renaming, and the same occurrence of the $Q$-instance. A unifier $\sigma$
+of the equations of $\delta$ unifies those of each block $b$, so on the
+variables of $b$ it is $\theta_b$ followed by some substitution
+(Fact~\ref{fact:staged-unification}(1)); the blocks have disjoint
+variables, so one substitution $\theta'$ serves for all of them, and we let
+it send the variables of the $Q$-instances, which no $\theta_b$ moves,
+where $\sigma$ does. Then $\ell[\theta_b\theta'] = \ell[\sigma]$ and
+$m[\theta'] = m[\sigma]$ have equal arguments, so the arguments of
+$\ell[\theta_b]$ and $m$ have a common instance, and
+$\ell[\theta_b] \dual m$. Thus $\Collapse(\delta)$ is an interaction, and
+its links join complementary literals, on $A$. It is connected because
+$\delta$ and the blocks are, and its links are disjoint because each
+position of $r_{\kappa(b)}$ is one unlinked occurrence of $b$. Write the
+equations of $\delta$ as $E(\delta) = E_{\mathrm{in}} \cup F$, with
+$E_{\mathrm{in}}$ the equations of the blocks and $F$ the equations of the
+links outside the blocks, and let $\theta$ act as $\theta_b$ on the
+variables of each block $b$. Then the equations of $\Collapse(\delta)$ are
+$F[\theta]$ up to renaming, and $\theta'$ unifies them, so
+$\Collapse(\delta)$ is solvable; by Fact~\ref{fact:staged-unification}(2)
+its plain residual is a variant of that of $\delta$, as in
+Lemma~\ref{lem:expansion}(1). It remains to see that $\Collapse(\delta)$ is
+complete relative to the expressions of $Q + r(P_A)$. Let $m$ be one of its
+unlinked literals, with its symbol in $A$. \emph{If $m$ lies in a
+$Q$-instance}, then $m$ is complementary to no literal of $Q + P$, since
+$\delta$ is complete; if $m$ were complementary to a literal
+$\ell[\theta_\kappa]$ of $r(P_A)$, then $m \dual \ell$ by
+Fact~\ref{fact:descent}, which is impossible. \emph{If $m$ is at a position
+of $r_{\kappa(b)}$}, it is $\ell[\theta_b]$ for the literal $\ell$ of an
+occurrence of $b$ that is unlinked in $\delta$, and $\ell$ is complementary
+to no literal of $Q + P$; so $\ell[\theta_b]$ is complementary to no
+literal of $Q$, by Fact~\ref{fact:descent} again, and to no literal of
+$r(P_A)$, by Corollary~\ref{cor:exposed}.
+
+(3) Expanding $\Collapse(\delta)$ puts a copy of $\delta_{\kappa(b)}$ in
+place of each block, and $\phi_b^{-1}$ maps it onto $b$, compatibly with
+the cross links by construction.
+\end{proof}
+
+Only the proof of part~(1) uses \cond{separated}; parts~(2) and~(3) use it
+through the classes $\kappa(b)$ of~(1). The lemma does not claim that
+$\Collapse(\delta)$ is determined by $\delta$ up to isomorphism: it depends
+on the choice of the $\phi_b$, and two choices that differ by an
+automorphism of a block moving its unlinked occurrences can give
+non-isomorphic staged classes. This is where rigidity enters. The collapse
+of Section~\ref{sec:expand-collapse} makes no such choice, since there each
+block is itself an object of the residual programme, which keeps its group.
+Lean proves the lemma, items~(2) and~(3) for every completion, and that
+collapses exist (\leanref{F36}).
+
+% ---------------------------------------------------------------------------
+\subsection{The surjection}\label{sec:principal}
+% ---------------------------------------------------------------------------
+
+\paragraph{Proof of Theorem~\ref{thm:surjection}.}
+\emph{Outline.} Onto is the collapse read backwards. For one-to-one, an
+isomorphism between two expansions must map the inserted copies onto each
+other, since they are the blocks; on each copy it is an automorphism of a
+class of $P$, and \cond{rigid} says that such an automorphism does not move
+the occurrences where the rest of the interaction is attached, so it
+descends to an isomorphism of the staged interactions.
+
+By Lemma~\ref{lem:expansion}, $\pz \Expand$ is well defined and keeps plain
+residuals up to variants. By Lemma~\ref{lem:plain-collapse}, every direct
+class is the class of $\Expand(\Collapse(\delta))$ for some $\delta$, so
+$\pz \Expand$ is onto.
+
+Assume \cond{rigid}, and let
+$\phi \colon \Expand(\varepsilon_1) \to \Expand(\varepsilon_2)$ be an
+isomorphism. In $\Expand(\varepsilon_i)$ no link joins two different
+copies, since no link of $\varepsilon_i$ joins two instances of clauses of
+$r(P_A)$, and each copy is connected: the blocks of $\Expand(\varepsilon_i)$
+are exactly the copies. As $\phi$ preserves the index of each instance and
+the symbols of links, it maps blocks onto blocks: the copy of
+$\delta_\kappa$ at an instance $v$ of $\varepsilon_1$ onto the copy of some
+$\delta_{\kappa'}$ at an instance $v'$ of $\varepsilon_2$. Then
+$\kappa = \kappa'$, since representatives of distinct classes are not
+isomorphic, and through the two copies $\phi$ restricts to an automorphism
+$\alpha_v$ of $\delta_\kappa$. Since $r_\kappa$ is the clause of the
+instance $v$ of the accepted interaction $\varepsilon_1$, \cond{rigid} says
+that $\alpha_v$ fixes every unlinked occurrence of $\delta_\kappa$. Define
+$\bar\phi \colon \varepsilon_1 \to \varepsilon_2$ as $\phi$ on
+$Q$-instances and on links, and by $v \mapsto v'$ on the other instances. A
+cross link at position $p$ of $v$ is, in $\Expand(\varepsilon_1)$, the link
+at the unlinked occurrence $p$ of the copy at $v$, which $\phi$ maps to the
+link at the occurrence $\alpha_v(p) = p$ of the copy at $v'$, that is, to
+the cross link at position $p$ of $v'$. So $\bar\phi$ is an isomorphism,
+and $\pz \Expand$ is one-to-one.
+
+\paragraph{Proof of Corollary~\ref{cor:surjection}.}
+The surjection $\pz \Expand$ restricts to surjections
+$\St(C) \to \Dir(C)$, since it keeps plain residuals up to variants. So
+$\St(C)$ is nonempty exactly when $\Dir(C)$ is, which gives~(1). A
+surjection $\St(C) \to \Dir(C)$ has a section, chosen with the axiom of
+choice since programmes may be indexed by any set, and this gives~(2);
+Proposition~\ref{prop:split}(1) below gives it from \cond{separated} alone.
+And~(3) is the bijective case.
+
+% ---------------------------------------------------------------------------
+\subsection{Fibres and the direction of failure}\label{sec:fibres}
+% ---------------------------------------------------------------------------
+
+The proof of Theorem~\ref{thm:surjection} splits by hypothesis
+(Table~\ref{tab:hypotheses}), and on counts the split needs rigidity
+stated exactly. Let $\varepsilon$ be an interaction over $Q + r(P_A)$, and
+choose, for each instance $v$ of a clause $r_{\kappa(v)}$, an automorphism
+$\alpha_v$ of $\delta_{\kappa(v)}$. The \emph{reattachment}
+$\varepsilon^\alpha$ moves each link at position $p$ of $v$ to the position
+$\alpha_v(p)$, that of the unlinked occurrence to which $\alpha_v$ maps the
+occurrence at $p$. The condition $\rigex$ holds at $\varepsilon$ when every
+reattachment of $\varepsilon$ is isomorphic to $\varepsilon$:
+\begin{description}
+\item[$\rigex$ at $\varepsilon$] $\varepsilon^\alpha \cong \varepsilon$,
+  for every choice $\alpha = (\alpha_v)_v$ of automorphisms.
+\end{description}
+These are the reattachment and the condition $\rigex$ of
+Definition~\ref{def:rigidity}, read on the plain programme $Q + r(P_A)$,
+whose clauses carry no group: the automorphisms $\alpha_v$ still act on the
+positions of $r_{\kappa(v)}$, although $r(P_A)$ has forgotten them.
+\cond{rigid} implies $\rigex$ at every accepted $\varepsilon$, since it
+makes every $\alpha_v$ fix the positions of $v$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}%
+  {@{}L{0.3\textwidth}>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Hypotheses & Result & Where \\
+\midrule
+\cond{keeps partners} and \cond{finds partners} & expansion from the staged
+  to the direct classes, keeping plain residuals up to variants &
+  Lemma~\ref{lem:expansion} \\
+\cond{separated} & collapse, keeping plain residuals up to variants: every
+  direct class is the expansion of a staged class &
+  Lemma~\ref{lem:plain-collapse} \\
+\cond{separated} & an injection $\Dir(C) \to \St(C)$, so
+  $|\Dir(C)| \le |\St(C)|$ & Proposition~\ref{prop:split} \\
+\cond{keeps partners} and \cond{finds partners} & expansion injective at
+  $\varepsilon$ exactly when $\rigex$ holds at $\varepsilon$ &
+  Proposition~\ref{prop:split} \\
+\cond{keeps partners}, \cond{finds partners} and \cond{rigid} & injective
+  expansion, so $|\St(C)| \le |\Dir(C)|$ & Proposition~\ref{prop:split} \\
+\cond{separated}, \cond{keeps partners} and \cond{finds partners} &
+  surjective expansion & Theorem~\ref{thm:surjection} \\
+\cond{separated}, \cond{keeps partners}, \cond{finds partners} and
+  \cond{rigid} & bijective expansion & Theorem~\ref{thm:surjection} \\
+\bottomrule
+\end{tabularx}
+\caption{What each hypothesis gives, for staging by parts under structural
+maximality, with direct classes $\Dir(C)$ and staged classes $\St(C)$ over
+a configuration $C$. The condition $\rigex$ is defined before
+Proposition~\ref{prop:split}.}
+\label{tab:hypotheses}
+\end{table}
+
+\begin{proposition}[Counts, hypothesis by hypothesis]\label{prop:split}
+Let $\St(C)$ and $\Dir(C)$ be as in Definition~\ref{def:staging}.
+\begin{enumerate}
+\item Assume \cond{separated}. Choosing one collapse of each direct class
+  gives an injection $\Dir(C) \to \St(C)$ that keeps plain residuals up to
+  variants, so that $|\Dir(C)| \le |\St(C)|$ for every configuration $C$.
+\item Assume \cond{keeps partners} and \cond{finds partners}. The fibre of
+  $\pz \Expand$ over the class of $\Expand(\varepsilon)$ consists of the
+  classes of the reattachments of $\varepsilon$, and is finite:
+  \[
+    (\pz \Expand)^{-1}\bigl(\pz \Expand[\varepsilon]\bigr) =
+    \{ [\varepsilon^\alpha] : \alpha \}.
+  \]
+  So $\pz \Expand$ is injective at $[\varepsilon]$ if and only if $\rigex$
+  holds at $\varepsilon$. Under \cond{rigid}, $\pz \Expand$ is injective,
+  so that $|\St(C)| \le |\Dir(C)|$ for every configuration $C$;
+  \cond{separated} is not needed.
+\item Hence, for every configuration $C$: if $|\Dir(C)| > |\St(C)|$, then
+  \cond{separated} fails; and if $|\St(C)| > |\Dir(C)|$, then \cond{keeps
+  partners} or \cond{finds partners} fails, or $\rigex$ fails at a staged
+  class whose plain residual is a variant of $C$.
+\end{enumerate}
+\end{proposition}
+% status: Lean Staging.contractMaximal, Staging.contractMaximal_injective,
+% Staging.exists_injective_contract_maximal,
+% Staging.exactlyWith_le_separated, Staging.expandMaximal_eq_iff,
+% Staging.exists_list_of_expandMaximal_eq,
+% Staging.expandMaximal_injectiveAt_iff,
+% Staging.exists_injective_expand_maximal,
+% Staging.exactlyWith_le_expand_maximal, Staging.RigidAt.of_rigid,
+% Staging.expandMaximal_injective, Staging.not_separated_of_count,
+% Staging.count_failure_maximal, at main 8438f77d
+
+\begin{proof}
+(1) By Lemma~\ref{lem:plain-collapse}, each direct class $\delta$ has a
+collapse $\Collapse(\delta)$, a staged class with a variant plain residual,
+and $\Expand(\Collapse(\delta)) \cong \delta$. If
+$\Collapse(\delta_1) \cong \Collapse(\delta_2)$, then
+$\delta_1 \cong \delta_2$, since isomorphic interactions have isomorphic
+expansions (Lemma~\ref{lem:expansion}(2), which uses no condition).
+(2) A reattachment $\varepsilon^\alpha$ of an accepted $\varepsilon$ is
+accepted, with a variant plain residual. Since $\res(\alpha_v)$ is an
+automorphism of $\res(\delta_\kappa)$ in $\Rc$
+(Proposition~\ref{prop:groupoid}(2)), one renaming $\tau_v$ carries the
+expression of $r_\kappa$ at each position $p$ to the expression at
+$\alpha_v(p)$ (Definition~\ref{def:R}). The renaming that applies $\tau_v$
+to the variables of each instance $v$ of a clause of $r(P_A)$ carries the
+equations of $\varepsilon$ onto those of $\varepsilon^\alpha$, and the
+literals at the ends of each link and at each unlinked position onto those
+at the corresponding ends and positions. Complementarity, requirement and
+solvability are unchanged by renaming, and the value at $\alpha_v(p)$ after
+unification is the value at $p$. The expansion of $\varepsilon^\alpha$ is
+isomorphic to $\Expand(\varepsilon)$, through $\alpha_v$ on each copy.
+Conversely, as in the proof of Theorem~\ref{thm:surjection}, an isomorphism
+$\Expand(\varepsilon_1) \to \Expand(\varepsilon_2)$ maps the copies, which
+are the blocks, onto copies of the same $\delta_\kappa$; on each copy it is
+an automorphism $\alpha_v$, and it induces an isomorphism from
+$\varepsilon_1^\alpha$ to $\varepsilon_2$. An interaction has finitely many
+instances, hence finitely many automorphisms, so there are finitely many
+choices $\alpha$. (3) follows from (1) and~(2).
+\end{proof}
+
+Lean proves the proposition, item~(3) from the absence of an injection,
+which a strict inequality implies; the injection of item~(1) is a section
+of $\pz \Expand$ chosen through collapses, and can depend on the choice
+when \cond{rigid} fails (\leanref{F39}).
+
+\begin{corollary}[Direction of failure]\label{cor:inclusions}
+Let $\Res(\Dir)$ and $\Res(\St)$ be the sets of plain residuals of $\Dir$
+and of $\St$, up to variants. If $\Res(\Dir) \nsubseteq \Res(\St)$, then
+\cond{separated} fails; and if $\Res(\St) \nsubseteq \Res(\Dir)$, then
+\cond{keeps partners} or \cond{finds partners} fails.
+\end{corollary}
+% status: Lean Staging.not_separated_of_direct_only,
+% Staging.not_keepsPartners_or_not_findsPartners_of_staged_only,
+% Staging.exists_staged_of_separated, Staging.exists_direct_of_keepsPartners,
+% at main 8438f77d
+
+\begin{proof}
+By Lemma~\ref{lem:expansion}, \cond{keeps partners} and
+\cond{finds partners} give $\Res(\St) \subseteq \Res(\Dir)$; by
+Lemma~\ref{lem:plain-collapse}, \cond{separated} gives
+$\Res(\Dir) \subseteq \Res(\St)$.
+\end{proof}
+
+Lean proves the corollary (\leanref{F36}). It is a diagnostic of the
+direction in which staging fails, not a characterisation. A plain residual
+that only the direct execution has points to competition; one that only the
+staged execution has points to lost eligibility. The converses fail: in
+Example~\ref{ex:competition}(1) \cond{separated} fails and
+$\Res(\Dir) = \Res(\St)$, and Remark~\ref{rem:coincidence} gives a failure
+of \cond{finds partners} with $\Res(\Dir) = \Res(\St)$. The examples of
+Section~\ref{sec:mechanisms} fit: in Example~\ref{ex:competition}(2), only
+\cond{separated} fails, and $\Res(\St) \subsetneq \Res(\Dir)$; in the
+drop-out and instantiation examples, \cond{separated} holds and
+$\Res(\Dir) \subsetneq \Res(\St)$. In the consumption example
+\cond{separated} and \cond{finds partners} both fail, and the staged side
+gains the plain residual $[\sy c^-]$.
+
+So the conditions act in opposite directions. When \cond{separated} holds,
+the direct execution never has more classes with a given plain residual
+than the staged one; when \cond{keeps partners}, \cond{finds partners} and
+$\rigex$ hold, the staged execution never has more. The same reattachments
+decide the counts when the groups of the residual programme are forgotten
+(Theorem~\ref{thm:forgetting}(2)).
+
+% ---------------------------------------------------------------------------
+\subsection{Rigidity and the finite case}\label{sec:rigidity}
+% ---------------------------------------------------------------------------
+
+\begin{proposition}[Rigidity from finiteness]\label{prop:rig-finite}
+\cond{rigid} holds in each of the following cases:
+\begin{enumerate}
+\item $P_A$ has finitely many classes;
+\item $(Q + P)_A$ has finitely many classes, and \cond{keeps partners} and
+  \cond{finds partners} hold.
+\end{enumerate}
+\end{proposition}
+% status: Lean Staging.Rigid.of_finiteClasses,
+% Staging.Rigid.of_finiteClasses_direct_maximal, Staging.Rigid.of_isTree,
+% Staging.isTree_of_isTree_expand, at main 8438f77d
+
+\begin{proof}
+(1) By Fact~\ref{fact:covers}, every interaction in $\Int_A(P)$ is a tree,
+and Lemma~\ref{lem:rigidity} applies to each $\delta_\kappa$. (2) If
+$r_\kappa$ is the clause of an instance of an accepted interaction
+$\varepsilon$, then $\Expand(\varepsilon)$ lies in $\Int_A(Q + P)$ by
+Lemma~\ref{lem:expansion}, hence is a tree by Fact~\ref{fact:covers}; the
+copy of $\delta_\kappa$ in it is a connected part of a tree, hence a tree,
+and Lemma~\ref{lem:rigidity} applies.
+\end{proof}
+
+Lean proves both cases, the first for any completion of either stage
+(\leanref{F41}).
+
+\begin{corollary}[The finite case]\label{cor:finite}
+Assume \cond{separated}, \cond{keeps partners} and \cond{finds partners}.
+If $P_A$ or $(Q + P)_A$ has finitely many classes, then
+$\#(\Dir) = \#(\St)$.
+\end{corollary}
+% status: Lean Staging.sameCounts_maximal_of_finiteClasses,
+% Staging.exists_bijective_with_maximal_of_finiteClasses, at main 8438f77d
+
+\begin{proof}
+Proposition~\ref{prop:rig-finite} gives \cond{rigid}, and
+Corollary~\ref{cor:surjection}(3) applies.
+\end{proof}
+
+Finite means finitely many classes (Remark~\ref{rem:finite}), and the
+finiteness may be that of $P_A$, of the direct execution or of the staged
+one: under \cond{separated}, \cond{keeps partners} and \cond{finds
+partners} the staged execution is finite exactly when the direct one is,
+and when either is, expansion is a bijection. Lean proves the corollary as a
+bijection $\St(C) \to \Dir(C)$ for every configuration $C$, and these two
+facts (\leanref{F42}).
+% status: Lean Staging.finiteClasses_iff_maximal,
+% Staging.bijective_of_finiteClasses_maximal, at main 8438f77d
+The tree property is specific to accepted interactions: the plain programme
+$[\sy a^+, \sy b^+, \sy c^-, \sy c^+, \sy c^+] + [\sy a^-, \sy b^-]$ has no
+class, since its first clause is stuck as in Lemma~\ref{lem:stuck}, and its
+second clause has required literals whose only partners lie in the first;
+yet its two clauses form a solvable admissible interaction with a $2$-cycle
+of $\sy a$- and $\sy b$-links.
+
+% ---------------------------------------------------------------------------
+\subsection{Instantiation and the ground case}\label{sec:ground}
+% ---------------------------------------------------------------------------
+
+\begin{definition}[Conditions on instances]\label{def:inst}
+\leavevmode
+\begin{description}
+\item[\cond{in pieces}] every clause of $P$ with a literal complementary to
+  a literal of $Q$ is the clause of an instance of an accepted interaction
+  over $P$.
+\item[\cond{keeps each partner}] for every $\kappa \in \pz \Int_A(P)$, every
+  unlinked occurrence $o$ of $\delta_\kappa$ that holds a literal, and every
+  literal $m$ of $Q$: if $e_o \dual m$, then $e_o[\theta_\kappa] \dual m$.
+\item[\cond{variables separated}] in no clause of $P$ does a variable occur
+  both in a literal complementary to a literal of $Q$ and in a literal
+  complementary to a literal of $P$.
+\end{description}
+\end{definition}
+
+\begin{proposition}\label{prop:instantiation}
+\cond{separated}, \cond{in pieces} and \cond{keeps each partner} imply
+\cond{keeps partners} and \cond{finds partners}.
+\end{proposition}
+% status: Lean Staging.keepsPartners_findsPartners_of_keepsEachPartner,
+% Staging.KeepsEachPartner.keepsPartners,
+% Staging.KeepsEachPartner.findsPartners, at main 8438f77d
+
+\begin{proof}
+\cond{keeps partners} is a special case of \cond{keeps each partner}. For
+\cond{finds partners}, let $m$ be a literal of $Q$ on $A$ with no partner
+in $Q$ and a partner $\ell$ in $P$, at a position of a clause $C$ of $P$.
+Then $\ell$ is on $A$, and by \cond{separated} it has no partner in $P$, so
+its occurrence is unlinked in every admissible interaction over $P$. By
+\cond{in pieces}, $C$ is the clause of an instance of some $\delta_\kappa$,
+and by \cond{keeps each partner}, $\ell[\theta_\kappa] \dual m$, where
+$\ell[\theta_\kappa]$ is a literal of $r(P_A)$.
+\end{proof}
+
+Lean proves the proposition, and that \cond{keeps each partner} alone gives
+\cond{keeps partners} (\leanref{F43}). \cond{in pieces} is not necessary for
+the conclusion: with
+\[
+  P = [\sy g^-, \sy g^+, \sy g^+, \sy c^+] + [\sy c^+], \qquad
+  Q = [\sy c^-],
+\]
+the first clause drops out, by Lemma~\ref{lem:stuck} read on $\sy g$, and
+\cond{in pieces} fails, but the second clause is a class of $P$ by itself,
+with the plain residual $[\sy c^+]$, and $\Dir$ and $\St$ have the same set
+of plain residuals, $\{\emptyconf\}$. In the drop-out row of
+Table~\ref{tab:irredundance}, \cond{separated} holds and
+\cond{finds partners} fails, so by Proposition~\ref{prop:instantiation}
+\cond{in pieces} or \cond{keeps each partner} fails; it is \cond{in pieces},
+since $K$ lies in no accepted interaction over $P$ while its $\sy e^+$ is
+complementary to the $\sy e^-$ of $Q$.
+% status: partly Lean: the failure of in pieces in the drop-out row,
+% Examples.Irredundance.FindsPartnersFailsByDropOut.row, at main 8438f77d;
+% by hand: the first example, proof in the paper
+
+\begin{proposition}\label{prop:hbr}
+\cond{variables separated} implies \cond{keeps each partner}.
+\end{proposition}
+% status: Lean Staging.VariablesSeparated.keepsEachPartner,
+% FiniteUnification.Principal.undo_unused, at main 8438f77d
+
+\begin{proof}
+Let $\ell$ be the literal at an unlinked occurrence of $\delta_\kappa$,
+complementary to a literal of $Q$. The equations of $\delta_\kappa$ come
+from links between literals complementary to literals of $P$, and by
+\cond{variables separated} none of them contains a variable of $\ell$,
+renamed for its instance. So some principal unifier of them fixes these
+variables, and, as principal unifiers are unique up to renaming
+(Lemma~\ref{lem:principal-unique}), $\ell[\theta_\kappa]$ is a renaming of
+$\ell$, complementary to the same literals.
+\end{proof}
+
+For $P$ without variables, \cond{keeps each partner} holds trivially, since
+$\ell[\theta_\kappa] = \ell$. Lean proves Proposition~\ref{prop:hbr} and
+this remark (\leanref{F44}).
+
+\begin{corollary}[The ground case]\label{cor:ground}
+Let $P$ have no variables, and assume \cond{separated} and \cond{in pieces}.
+Then $\Res(\Dir) = \Res(\St)$, and $\#(\Dir) = \#(\St)$ if moreover $P_A$
+or $(Q + P)_A$ has finitely many classes. In particular, let $P$, $Q$ and
+$R$ be plain programmes without variables, and stage $P + Q + R$ in the two
+ways, with $Q + R$ or with $P + Q$ executed first. If both stagings satisfy
+\cond{separated} and \cond{in pieces}, and $(P + Q + R)_A$ has finitely many
+classes, the two staged executions have the same counts: associativity
+holds up to presentation,
+\[
+  \#\bigl(r((P + r((Q + R)_A))_A)\bigr) =
+  \#\bigl(r((r((P + Q)_A) + R)_A)\bigr).
+\]
+\end{corollary}
+% status: Lean Staging.Ground.sameResolvents, Staging.Ground.sameCounts,
+% Staging.Ground.sameCounts_bracketings, at main 8438f77d
+
+\begin{proof}
+For $P$ without variables \cond{keeps each partner} holds, so
+Proposition~\ref{prop:instantiation} gives \cond{keeps partners} and
+\cond{finds partners}; Corollary~\ref{cor:surjection}(1) gives the sets,
+and Corollary~\ref{cor:finite} the counts. For the triple, both stagings
+have the direct execution $(P + Q + R)_A$, so both staged executions have
+its counts.
+\end{proof}
+
+Lean proves the corollary, reading ``up to presentation'' as the same counts
+of the two staged executions; on sets it needs no groundness, as
+\cond{separated}, \cond{in pieces} and \cond{variables separated} give
+$\Res(\Dir) = \Res(\St)$ (\leanref{F44}).
+% status: Lean Staging.VariablesSeparated.sameResolvents, at main 8438f77d
+The corollary assumes no locatedness, in the sense of
+Remark~\ref{rem:located-linear}, and on sets no finiteness. With variables,
+\cond{separated} and \cond{in pieces} do not suffice: the instantiation
+example of Example~\ref{ex:eligibility} satisfies both, but not
+\cond{keeps each partner}. Replacing its $\sy e^+(x)$ by $\sy e^+(y)$
+restores \cond{variables separated}, hence \cond{keeps each partner}, and
+the two sides agree, with one class for each plain residual:
+\[
+  r\bigl((Q + P)_{\Sym}\bigr) = r\bigl((Q + r(P_{\Sym}))_{\Sym}\bigr) =
+  \emptyconf + [\sy d].
+\]
+We check these executions by hand.
+% status: partly Lean: the sets, an instance of
+% Staging.VariablesSeparated.sameResolvents, at main 8438f77d; by hand: the
+% classes, proof in the paper
+
+% ---------------------------------------------------------------------------
+\subsection{Classification}\label{sec:classification}
+% ---------------------------------------------------------------------------
+
+\begin{proposition}[Every failure exhibits a mechanism]%
+\label{prop:classification}
+Suppose that $\Res(\Dir) \neq \Res(\St)$. Then \cond{separated},
+\cond{keeps partners} or \cond{finds partners} fails, and every such
+failure exhibits one of the mechanisms of Section~\ref{sec:mechanisms}:
+\begin{enumerate}
+\item if \cond{separated} fails at a literal of $P$, that literal has
+  partners in $P$ and in $Q$: competition;
+\item if \cond{finds partners} fails at a literal $m$ of $Q$, let $\ell$ be
+  a partner of $m$ in $P$, at a position of a clause $C$. Then the first of
+  the following that applies holds:
+  \begin{enumerate}
+  \item[\textup{(a)}] $\ell$ has a partner in $P$, so its occurrence is
+    linked at every instance of $C$ in every accepted interaction over $P$,
+    and \cond{separated} fails: consumption;
+  \item[\textup{(b)}] $C$ is the clause of no instance of an accepted
+    interaction over $P$: drop-out;
+  \item[\textup{(c)}] $C$ is the clause of an instance of some
+    $\delta_\kappa$, where the occurrence of $\ell$ is unlinked, and
+    $\ell[\theta_\kappa] \ndual m$: instantiation;
+  \end{enumerate}
+\item if \cond{keeps partners} fails, the value $\ell[\theta_\kappa]$ of an
+  unlinked occurrence of some $\delta_\kappa$ is complementary to no
+  literal of $Q$, while the literal $\ell$ at that occurrence is:
+  instantiation.
+\end{enumerate}
+Suppose instead that \cond{separated}, \cond{keeps partners} and
+\cond{finds partners} hold and $\#(\Dir) \neq \#(\St)$. Then \cond{rigid}
+fails: for some class $\kappa$ of $P_A$ whose plain residual $r_\kappa$ is
+the clause of an instance of an accepted interaction over $Q + r(P_A)$, an
+automorphism of $\delta_\kappa$ moves an unlinked occurrence (witness
+symmetry). Then $\delta_\kappa$ is not a tree, and $P_A$ and $(Q + P)_A$
+both have infinitely many classes.
+\end{proposition}
+% status: Lean Staging.not_conditions_of_not_sameResolvents,
+% Staging.exists_competition_of_not_separated,
+% Staging.findsPartners_failure_cases,
+% Staging.exists_instantiation_of_not_keepsPartners,
+% Staging.exists_symmetry_of_not_sameCounts, at main 8438f77d
+
+\begin{proof}
+The first claim is Corollary~\ref{cor:surjection}(1). In case~2, $m$ and
+$\ell$ have a symbol in $A$; if $\ell$ has no partner in $P$, its
+occurrence is unlinked in every admissible interaction over $P$, so the
+three cases are exhaustive, and in case~(c) $\ell[\theta_\kappa] \ndual m$
+because \cond{finds partners} fails at $m$. For the last claim,
+\cond{rigid} fails by Corollary~\ref{cor:surjection}(3). The class $\kappa$
+at fault is not a tree, by Lemma~\ref{lem:rigidity}, so $P_A$ has
+infinitely many classes by Fact~\ref{fact:covers}; and $\delta_\kappa$ is a
+block of the expansion of a staged class, which is an accepted interaction
+over $Q + P$ by Lemma~\ref{lem:expansion} and is not a tree either, so
+$(Q + P)_A$ has infinitely many classes too.
+\end{proof}
+
+Lean proves the first claim, the cases of~(1) to~(3), with case~(c) at every
+instance of $C$ in every representative, and the automorphism of the last
+claim. The proposition classifies failures; it does not explain them. It
+shows which condition fails, not that the corresponding mechanism causes
+the difference, and Remark~\ref{rem:coincidence} shows the mechanisms at
+work where the two sides agree. On counts, witness symmetry acts as
+follows: if a block $b$ has the automorphism group $\Aut(b)$, the staged
+execution counts the attachments to its unlinked occurrences as words,
+while the direct execution counts their $\Aut(b)$-orbits
+(Proposition~\ref{prop:split}(2)), whose number Burnside's lemma gives; the
+two agree when $\Aut(b)$ acts trivially on the attachments that occur. By
+Corollary~\ref{cor:finite}, witness symmetry cannot occur when $P_A$ or the
+direct execution has finitely many classes, nor when the staged execution
+has, since under \cond{separated}, \cond{keeps partners} and \cond{finds
+partners} it is finite exactly when the direct one is
+(Section~\ref{sec:rigidity}). Under staging by symbols
+(Proposition~\ref{prop:symbols}), competition cannot occur, since each
+literal has one symbol, and a failure on sets is a failure of
+\cond{keeps partners in plain residuals}: a literal $\ell$ on $B$ at an
+unlinked occurrence of some $\delta_\kappa$ has a partner $m$ in $P$, while
+its value has none in $r(P_A)$. The literal $m$ is on $B$, disjoint from
+$A$, so it is linked in no interaction over $P$ admissible on $A$; so
+either its clause lies in no accepted interaction, a drop-out, or it lies
+in some $\delta_{\kappa'}$ where $m[\theta_{\kappa'}]$ is not complementary
+to $\ell[\theta_\kappa]$, an instantiation.
+% status: by hand, proof in the paper
+
+% ---------------------------------------------------------------------------
+\subsection{Staging by symbols and special cases}%
+\label{sec:symbols}\label{sec:library-relation}
+% ---------------------------------------------------------------------------
+
+Staging by symbols executes a plain programme $P$ on a set of symbols $A$,
+then the plain programme $r(P_A)$ on a set $B$, and compares
+$r(r(P_A)_B)$ with $r(P_{A \cup B})$ (Definition~\ref{def:staging}). For
+$\kappa \in \pz \Int_A(P)$, let $\delta_\kappa$, $\theta_\kappa$ and
+$r_\kappa$ be as above, for the execution of $P$ on $A$.
+
+\begin{proposition}[Staging by symbols]\label{prop:symbols}
+Let $A$ and $B$ be disjoint sets of symbols, and $P$ a plain programme.
+Consider the condition
+\begin{description}
+\item[\cond{keeps partners in plain residuals}] for every
+  $\kappa \in \pz \Int_A(P)$ and every unlinked occurrence $o$ of
+  $\delta_\kappa$ that holds a literal on $B$: if that literal is
+  complementary to a literal of $P$, then its value $e_o[\theta_\kappa]$
+  is complementary to a literal of $r(P_A)$.
+\end{description}
+If \cond{keeps partners in plain residuals} holds, then
+\[
+  \Res\bigl(r(r(P_A)_B)\bigr) = \Res\bigl(r(P_{A \cup B})\bigr).
+\]
+If moreover, for every $\kappa \in \pz \Int_A(P)$ whose plain residual
+$r_\kappa$ is the clause of an instance of an interaction in
+$\Int_B(r(P_A))$, every automorphism of $\delta_\kappa$ fixes its unlinked
+occurrences, then
+\[
+  \#\bigl(r(r(P_A)_B)\bigr) = \#\bigl(r(P_{A \cup B})\bigr).
+\]
+\end{proposition}
+% status: Lean Staging.sameResolvents_twoStages, Staging.sameCounts_twoStages,
+% Staging.KeepsPartnersInResolvents, Staging.RigidSecondStage,
+% at main 8438f77d
+
+Lean proves the proposition for any two sets of symbols, disjoint or not;
+compare \leanref{F28}. For staging by symbols, the same expansion and
+collapse apply, with the components of the links on $A$ as blocks.
+
+\paragraph{Proof sketch for Proposition~\ref{prop:symbols}.}
+Each literal has one symbol, so a literal with its symbol in $B$ has no
+partner on $A$, and conversely: the analogue of \cond{separated} holds
+automatically. In an interaction in $\Int_{A \cup B}(P)$, the components of
+the links on $A$, an instance with no such link being a component by
+itself, are therefore interactions in $\Int_A(P)$, exactly as in
+Lemma~\ref{lem:plain-collapse}(1), and collapsing them gives an interaction
+in $\Int_B(r(P_A))$, with a variant plain residual: its unlinked values on
+$B$ come from literals with no partner in $P$, so they have none in
+$r(P_A)$, by Fact~\ref{fact:descent}. Conversely, the expansion of an
+interaction in $\Int_B(r(P_A))$ is a solvable interaction over $P$,
+admissible on $A \cup B$, with a variant plain residual, as in
+Lemma~\ref{lem:expansion}(1); links between two expanded instances are now
+allowed, and their literals are complementary by Fact~\ref{fact:descent}.
+Every unlinked occurrence of the expansion is an unlinked occurrence of a
+copy of some $\delta_\kappa$, not required on $A$ since $\delta_\kappa$ is
+complete on $A$, and not required on $B$ by \cond{keeps partners in plain
+residuals} and the completeness of the interaction on $B$. No analogue of
+\cond{finds partners} is needed, because every clause of $P$ goes through
+the first stage; a clause that drops out shows up as a failure of
+\cond{keeps partners in plain residuals} at its would-be partners.
+Injectivity under the rigidity hypothesis is proved as in
+Theorem~\ref{thm:surjection}.
+
+In the instantiation example for staging by symbols
+(Section~\ref{sec:mechanisms}, given in Appendix~\ref{app:failing}), with
+$\{\sy b, \sy c\}$ executed first, the literal $\sy a^+(x)$ is
+complementary to $\sy a^-(y)$, while its value $\sy a^+(\sy 0)$ is
+complementary to no literal of the first stage's plain residuals
+$[\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]$: \cond{keeps partners in plain
+residuals} fails by instantiation. The example of witness symmetry fails
+the rigidity hypothesis. Under completeness, staging by symbols needs no
+condition on sets (Section~\ref{sec:closure}, \leanref{C2}), and on counts
+only the rigidity hypothesis, which Lean proves too.
+% status: Lean Staging.sameCounts_twoStages_closed, at main 8438f77d
+
+\begin{remark}[The library's hypotheses]\label{rem:library-confluence}
+The library proves that staging by symbols, in either order of the stages,
+gives the same plain residuals as the execution on $A \cup B$
+(\leanref{F28}), under two hypotheses for each order: \emph{semantic
+separation}, that executing $A$ only renames the unlinked literals with a
+symbol in $B$, by a one-to-one map of variables, and
+\emph{normalisation}, that every clause of $P$ is the clause of an instance
+of an interaction accepted on $A$. These imply \cond{keeps partners in
+plain residuals}: if the literal $\ell$ of that condition is complementary
+to a literal $m$ of $P$, the clause of $m$ is the clause of an instance of
+some $\delta_{\kappa'}$, where the occurrence of $m$ is unlinked because
+$m$ has no partner on $A$, and $\ell[\theta_\kappa]$ and
+$m[\theta_{\kappa'}]$ are renamings of $\ell$ and $m$, hence
+complementary. The converse fails: with $A = \{\sy b\}$ executed first and
+$B = \{\sy a\}$, the plain programme
+\[
+  P = [\sy b^+(x), \sy a^+(x)] + [\sy b^-(\sy 0)] + [\sy a^-(\sy 0)]
+\]
+satisfies \cond{keeps partners in plain residuals}, since the class of
+$[\sy b^+(x), \sy a^+(x)] \lk{\sy b} [\sy b^-(\sy 0)]$ has the plain
+residual $[\sy a^+(\sy 0)]$ and the clause $[\sy a^-(\sy 0)]$ alone has the
+plain residual $[\sy a^-(\sy 0)]$; but executing $A$ instantiates the
+unlinked $\sy a^+(x)$ to $\sy a^+(\sy 0)$, so semantic separation fails.
+\end{remark}
+% status: Lean Staging.sameResolvents_confluence,
+% Staging.sameResolvents_stages_comm, Staging.OnlyRenames,
+% Staging.EveryClauseInClass,
+% Staging.keepsPartnersInResolvents_of_onlyRenames,
+% Examples.OnlyRenames.not_onlyRenames,
+% Examples.OnlyRenames.keepsPartnersInResolvents,
+% Examples.OnlyRenames.sameResolvents_twoStages_example, at main 8438f77d
+
+\begin{remark}[Located linear programmes]\label{rem:located-linear}
+A plain programme is \emph{located linear} on $A$ when
+\begin{itemize}
+\item it has finitely many clauses;
+\item each of its literals with a symbol in $A$ has at most one partner in
+  it;
+\item it is \emph{located}: the argument of each such literal is, up to a
+  one-to-one renaming of variables, a pattern fixed for its symbol, with at
+  most one variable.
+\end{itemize}
+For three plain programmes whose sum is located linear on $A$, the library
+proves associativity, on sets and, when the sum has finitely many classes,
+on counts, and the trefoil property and the adjunction for ES2022's
+orthogonalities $\perp^{\mathrm{fin}}$ and $\perp^1$
+\cite[Def.~5.1, p.~44]{EngSeiller2022}, on sets and on counts
+(\leanref{F30}). It derives them from items~(1) and~(3) of
+Corollary~\ref{cor:surjection}. At most one partner gives
+\cond{separated}, since a literal with partners in both parts would have
+two; locatedness gives \cond{keeps each partner}, hence
+\cond{keeps partners}; the three properties give normalisation, hence
+\cond{in pieces}, and so \cond{finds partners} by
+Proposition~\ref{prop:instantiation}; and finitely many classes of the
+sum give \cond{rigid} (Proposition~\ref{prop:rig-finite}). The
+instantiation example has at most one partner for each literal and still
+fails, because it is not located.
+\end{remark}
+% status: Lean LocatedLinear.conditionsHold, LocatedLinear.bracketing,
+% Staging.sameResolvents_bracketings_of_locatedLinear,
+% Staging.sameCounts_bracketings_of_locatedLinear,
+% Orthogonal.trefoil_finiteResolvents_of_locatedLinear,
+% Orthogonal.trefoil_oneResolvent_of_locatedLinear,
+% Orthogonal.trefoil_finiteClasses_of_locatedLinear,
+% Orthogonal.trefoil_oneClass_of_locatedLinear,
+% Orthogonal.adjunction_finiteResolvents_of_locatedLinear,
+% Orthogonal.adjunction_oneResolvent_of_locatedLinear,
+% Orthogonal.adjunction_finiteClasses_of_locatedLinear,
+% Orthogonal.adjunction_oneClass_of_locatedLinear,
+% Staging.AtMostOnePartner.separated, Located.keepsEachPartner,
+% Located.everyClauseInClass, at main 8438f77d
+
+\begin{remark}[A second programme next to the first stage]%
+\label{maximality:second-programme}
+The library also stages by parts with two sets of symbols (\leanref{F29}).
+Let no literal of a plain programme $Q$ have its symbol in $A$, and assume
+semantic separation and normalisation for the execution of $P$ on $A$, as
+in Remark~\ref{rem:library-confluence}. Then
+\[
+  \Res\bigl(r((Q + r(P_A))_{A \cup B})\bigr) =
+  \Res\bigl(r((Q + P)_{A \cup B})\bigr),
+\]
+also with the second stage on $B$ alone. The library derives this from the
+conditions of Section~\ref{sec:plain}, for a second stage on more symbols:
+\cond{private} gives \cond{separated} on $A$, and the other two hypotheses
+give \cond{finds partners}, and \cond{keeps partners} with partners taken
+in $Q + P$ for the literal and in $Q + r(P_A)$ for its value. When every
+literal of $P$ with a partner in $P$ has its symbol in a set $A'$ that no
+literal of $Q$ has, this result, with $A'$ executed first, gives
+$\Res(\Dir) = \Res(\St)$ under its hypotheses: then $\Int_{A'}(P)$ is
+$\Int_{\Sym}(P)$, and $r(P_{A'})$ is $r(P_{\Sym})$, since a literal of $P$
+with a symbol outside $A'$ has no partner in $P$. We check this derivation
+by hand. Theorem~\ref{thm:surjection} adds the case where one symbol links
+both inside $P$ and across, and replaces the hypotheses by conditions that
+are irredundant (Proposition~\ref{prop:irredundance}).
+\end{remark}
+% status: partly Lean: Staging.sameResolvents_preExecution,
+% Staging.sameResolvents_preExecution_second, with Staging.Private,
+% Staging.OnlyRenames, Staging.EveryClauseInClass, at main 8438f77d; by
+% hand: the case where the symbols that link inside P are private, proof in
+% the paper
