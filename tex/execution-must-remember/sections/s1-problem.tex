@@ -8,11 +8,13 @@ the result is executed again with the rest. No context should be able to
 tell the two apart. This paper asks what the first stage must keep for
 that.
 
-The paper is the first of three under the common title \emph{A Theory of
-Compositional Interaction}, and treats structure: staging, symmetry, and
-what execution must remember. Paper~II \compII{} treats quantity, the
-weighted algebra of execution, and Paper~III \compIII{} meaning, the types
-and proofs that are read through execution.
+The paper is the first in the series \emph{A Theory of Compositional
+Interaction}, and treats structure: staging, symmetry, and what execution
+must remember. Paper~II \compII{} treats quantity, the weighted algebra of
+execution, and Paper~III \compIII{} meaning, the types and proofs that are
+read through execution. A fourth paper, in preparation, treats resources:
+what it costs to compute the results of execution and to represent what an
+observation keeps.
 
 A programme here is a sum of configurations, such as
 $[\sy c^+, \sy d] + [\sy c^-]$ (Section~\ref{sec:calculus} gives the
@@ -377,7 +379,13 @@ each symbol is executed, executions compose by addition,
 with no condition (Theorem~\ref{thm:multiplicities}). Over a shape on
 $A \cup B$ with $k$ free links on $A \cap B$ lie $2^k$ factorisations into a
 first and a second stage, one for each set of the links formed second
-(Corollaries~\ref{cor:two-stages} and~\ref{cor:forgetting-colours}). Under
+(Corollary~\ref{cor:forgetting-colours}(4)). This count holds the shape
+fixed. When a symmetry of the shape moves a free link, some of these
+factorisations are isomorphic as marked interactions, and their classes
+are fewer than $2^k$; weighted by the inverses of the orders of their
+automorphism groups, the classes add up to $2^k$ divided by the order of
+the automorphism group of the shape, when that order is finite
+(Corollary~\ref{cor:two-stages}(2)). Under
 completeness, and for a programme executed relative to its own obligations,
 no link is free, and multiplicities reduce to sets
 (Remark~\ref{rem:multiplicity-scope}).
