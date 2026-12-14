@@ -46,9 +46,10 @@ be linked or required again.
 \subsection{Contexts and privacy}\label{sec:modules}
 % ---------------------------------------------------------------------------
 
-A programme is \emph{free of} a set of symbols $A$ when none of its
-obligations is a literal on $A$; by the representation invariant, none of
-its labels or values is then a literal on $A$ either
+Recall that a programme is free of a set of symbols $A$ when none of its
+obligations is a literal on $A$ (Definition~\ref{def:clauses}); by the
+representation invariant, none of its labels or values is then a literal on
+$A$ either
 (Section~\ref{sec:remember}). The programme $Y$ of
 Example~\ref{staging:ex:context} is not free of $\{\sy c\}$.
 
@@ -194,7 +195,9 @@ $\delta_v$. An instance $v$ is \emph{left as it is} when $\delta_v$ has one
 instance, carrying $y_v$, and no link; its residual is then a variant of
 $p(y_v)$ by the identity on positions, since a principal unifier of no
 equation is a renaming (Lemma~\ref{lem:principal-unique}, compared with the
-identity), and $s_v$ is that identity.
+identity), and $s_v$ is that identity. The instance $(v, u)$ of
+$\Gamma[\delta]$, for the one instance $u$ of $\delta_v$, is then named
+$v$.
 \end{definition}
 
 \begin{lemma}[Solving in stages]\label{lem:stages}
@@ -223,7 +226,7 @@ In Definition~\ref{def:gluing}:
 Items (1), (2) and (4) are bookkeeping: an outer link sits at unlinked
 occurrences of the $\delta_v$, and $s_v$ carries each label to a renaming of
 it. The content is (3), and it rests on one property of principal unifiers:
-every unifier factors through them (Lemma~\ref{lem:principal-unique}). A
+every unifier factors through them (Definition~\ref{def:unifiers}). A
 unifier $\tau$ of the equations of $\Gamma[\delta]$ unifies, at each $v$, the
 equations of $\delta_v$, so it factors as $\theta_v \sigma_v$ through the
 principal unifier $\theta_v$ of $\delta_v$; read through the renaming that
@@ -319,9 +322,9 @@ no link on $A$.
 \end{proof}
 
 \begin{definition}[Collapse]\label{def:collapse}
-Let $W$ be free of $A$, and $\Delta$ an interaction over $X + W$ admissible
-on a set of symbols. An instance of $W$ has no label on $A$, so each
-$A$-component $D$ of $\Delta$ is a set of instances of $X$ or a single
+Let $W$ be free of $A$, and $\Delta$ a solvable interaction over $X + W$
+admissible on a set of symbols. An instance of $W$ has no label on $A$, so
+each $A$-component $D$ of $\Delta$ is a set of instances of $X$ or a single
 instance of $W$. For $D$ of the first kind, $\Delta|_D$ is the interaction
 with the instances of $D$ and the links of $\Delta$ on $A$ between them,
 which are all the links of $\Delta$ on $A$ at instances of $D$. The
@@ -348,10 +351,12 @@ $\Delta \in \Int_{A \cup B}(X + W)$.
   object of $X_A$: it is accepted on $A$ relative to $\ob(X)$.
 \item $\Collapse(\Delta) \in \Int_B(X_A + W)$, and collapse is a functor
   $\Collapse \colon \Int_{A \cup B}(X + W) \to \Int_B(X_A + W)$.
-\item $\Expand(\Collapse(\Delta))$ is $\Delta$ with each instance $u$
-  renamed $(D, u)$, for its component $D$; and for
+\item $\Expand(\Collapse(\Delta))$ is $\Delta$ with its instances renamed:
+  an instance $u$ of $X$ becomes $(D, u)$, for its component $D$, and an
+  instance $u$ of $W$ becomes its component $\{u\}$. For
   $\Gamma \in \Int_B(X_A + W)$, $\Collapse(\Expand(\Gamma))$ is $\Gamma$
-  with each object $\delta_v$ replaced by its copy with each instance $u$
+  with each instance $v$ renamed by its $A$-component in $\Expand(\Gamma)$,
+  and each object $\delta_v$ replaced by its copy with each instance $u$
   renamed $(v, u)$. These renamings, with identity morphisms, are
   isomorphisms, natural in $\Delta$ and in $\Gamma$.
 \end{enumerate}
@@ -370,8 +375,9 @@ $\ob(X) \cup \ob(W)$, so $\Delta$ links it, by a link whose symbol is that
 of its label, in $A$; the other end lies in $D$, and the link is a link of
 $\Delta|_D$.
 
-(2) Up to the renaming of each instance $u$ to $(D, u)$, $\Delta$ is the
-gluing $\Collapse(\Delta)[\delta]$ with $\delta_D := \Delta|_D$, the
+(2) Up to the renaming of each instance $u$ to $(D, u)$, or to $\{u\}$
+for an instance of $W$, $\Delta$ is the gluing $\Collapse(\Delta)[\delta]$
+with $\delta_D := \Delta|_D$, the
 identities $s_D$, and the instances of $W$ left as they are: its inner
 links are the links of $\Delta$ on $A$, and its outer links are the others.
 By Lemma~\ref{lem:stages}, $\Collapse(\Delta)$ is therefore connected,
@@ -439,8 +445,9 @@ skeletal presentation of $X_A$, in the form of a functor with a bijection on
 isomorphisms and on classes (Appendix~\ref{app:mechanisation}). The
 equivalence keeps whole automorphism groups, kernels included: the
 restriction of an automorphism of $\Expand(\Gamma)$ to the instances
-$(v, \cdot)$ is an automorphism of $\delta_v$, whether or not it moves
-positions. It induces a bijection of classes,
+$(v, \cdot)$ is an isomorphism of $\delta_v$ onto some $\delta_{v'}$, a
+morphism of $X_A$, whether or not it moves positions. It induces a
+bijection of classes,
 \begin{leftdisplay}
 \pz \Expand &\colon \pz \Int_B(X_A + W) \to \pz \Int_{A \cup B}(X + W),
 \end{leftdisplay}
@@ -512,11 +519,12 @@ $\sy c^-$ of $Y$ and to no obligation of $X$.
 fails.
 \end{proof}
 
-The representation invariant enters the proof only through
-Corollary~\ref{cor:survivors}: survivors are complementary neither to each
-other nor to an obligation. Executions relative to a fixed set of
+The representation invariant enters the proof in two places: a context
+free of $A$ has no label on $A$, which is (P1), and survivors are
+complementary neither to each other nor to an obligation
+(Corollary~\ref{cor:survivors}). Executions relative to a fixed set of
 obligations, $\Int_{A,O}$ with $O$ not containing the labels, need not
-compose. Section~\ref{sec:polynomial} opens with the smallest example
+compose. Section~\ref{sec:polynomial} opens with an example of one clause
 (Example~\ref{ex:fixed-obligations}) and says exactly how they fail.
 
 % ---------------------------------------------------------------------------
@@ -600,9 +608,10 @@ An object of $((X_A)_B)_{B'}$ is an interaction $\Gamma$ whose instances $\bar v
 carry interactions $\Gamma_{\bar v}$ over $X_A$, whose instances $v$ carry
 interactions $\delta_{\bar v,v}$ over $X$, whose instances $u$ carry objects
 $x_{\bar v,v,u}$ of $X$. Since the natural isomorphism of
-Proposition~\ref{prop:expand} is the identity on the names of occurrences,
-$(\Expand_{A,B})_*$ replaces each $\Gamma_{\bar v}$ by $\Expand(\Gamma_{\bar v})$ and
-keeps the links of $\Gamma$; then $\Expand_{A \cup B, B'}$ gives the
+Proposition~\ref{prop:expand} sends each unlinked occurrence $(v, (u, q))$
+to $((v, u), q)$, $(\Expand_{A,B})_*$ replaces each $\Gamma_{\bar v}$ by
+$\Expand(\Gamma_{\bar v})$ and attaches each link of $\Gamma$ at the
+corresponding occurrence; then $\Expand_{A \cup B, B'}$ gives the
 interaction with the instances $(\bar v, (v, u))$. The other route gives the
 instances $((\bar v, v), u)$. In both, the instance for $(\bar v, v, u)$ carries
 $x_{\bar v,v,u}$, and the links are the links of the $\delta_{\bar v,v}$, of the
@@ -621,15 +630,12 @@ Iterated execution is therefore defined up to these specified
 equivalences. On skeletal presentations the comparisons must be carried
 along: we do not claim that chosen representatives agree.
 
-A skeletal presentation of $X_A$ chooses a representative $\delta_\kappa$
-of each class $\kappa$ of $\Int_A(X)$. It is the programme $Y$ whose index
-$\kappa$ carries the labelled list $\res(\delta_\kappa)$, the weight
-$w(\delta_\kappa)$, the degree $n(\delta_\kappa)$ and the group
-$\Aut(\delta_\kappa)$, acting on the positions of $\res(\delta_\kappa)$
-through $\res$, with the obligations $\ob(X)$: the full subgroupoid of
-$X_A$ on the representatives. Forgetting its groups gives $Y^\flat$. An
-instance of an interaction over $Y + W$ that carries an index of $Y$ is a
-\emph{residual instance}.
+A skeletal presentation $Y$ of $X_A$, the residual programme of
+Definition~\ref{def:execution}, chooses a representative $\delta_\kappa$ of
+each class $\kappa$ of $\Int_A(X)$; it is the full subgroupoid of $X_A$ on
+the representatives. Forgetting its groups gives $Y^\flat$
+(Definition~\ref{def:forget}). An instance of an interaction over $Y + W$
+that carries an index of $Y$ is a \emph{residual instance}.
 
 \begin{corollary}[One execution, with the groups of its classes]%
 \label{cor:one-execution}
@@ -684,8 +690,9 @@ isomorphic over $Y + W$.
 For programmes whose groups are trivial, Lean checks the corollary
 (Appendix~\ref{app:mechanisation}). So one execution keeps the number of
 classes over each residual when each residual list carries the automorphism
-group of its class, acting on its positions. The smallest programme where
-this matters executes one clause with a symmetric cycle.
+group of its class, acting on its positions. This matters as soon as an
+automorphism of a class moves the positions of its residual, as in the next
+example.
 
 \begin{example}[Executing twice]\label{ex:executing-twice}
 Let
@@ -698,16 +705,16 @@ residual $[\sy a, \sy d]$.
 \item \emph{On $\sy b$, then on $\sy e$.} Relative to $\ob(X)$, both
   literals on $\sy b$ are required, so an accepted interaction on $\sy b$
   that contains $[\sy b^+, \sy b^-, \sy e^+]$ links both at every instance
-  and, being connected, is a cycle $\Gamma_k$ of $k \ge 1$ instances, the
+  and, being connected, is a cycle $\delta_k$ of $k \ge 1$ instances, the
   $\sy b^+$ of each linked to the $\sy b^-$ of the next. Its residual is
   $E_k := [\sy e^+, \dots, \sy e^+]$, with $k$ positions, and its
   automorphisms are the $k$ rotations, which rotate the positions of $E_k$.
   The other classes of $X_{\sy b}$ are the single instances of
   $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$. Every literal on $\sy e$ is
   required. An interaction over $X_{\sy b}$ on $\sy e$ with the plain
-  residual $[\sy a, \sy d]$ links the two positions of one instance of $\Gamma_2$
+  residual $[\sy a, \sy d]$ links the two positions of one instance of $\delta_2$
   to $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$, in one of two ways; two
-  instances of $\Gamma_1$ would leave it disconnected. The rotation of $\Gamma_2$, at
+  instances of $\delta_1$ would leave it disconnected. The rotation of $\delta_2$, at
   that instance, is an isomorphism between the two ways. So
   $(X_{\sy b})_{\sy e}$ has one class over $[\sy a, \sy d]$; its only
   automorphism is the identity, which fixes the instances of the two other
@@ -727,7 +734,7 @@ residual $[\sy a, \sy d]$.
 The three agree, as Corollary~\ref{cor:laws} says, and
 Figure~\ref{fig:twice} shows the first and the third. The same count gives
 one class over $[\sy a, \sy a, \sy d]$ on each route: the three ways of
-attaching $[\sy e^-, \sy d]$ to $\Gamma_3$ are related by its rotations.
+attaching $[\sy e^-, \sy d]$ to $\delta_3$ are related by its rotations.
 Forgetting the groups breaks this: $((X_{\sy b})^\flat)_{\sy e}$ has two
 classes over $[\sy a, \sy d]$ and three over $[\sy a, \sy a, \sy d]$
 (Section~\ref{sec:context}).
@@ -740,7 +747,7 @@ classes over $[\sy a, \sy d]$ and three over $[\sy a, \sy a, \sy d]$
 \node[ts star=2] (r) at (0,0) {$\sy e^+$\nodepart{two}$\sy e^+$};
 \node[ts block, fit=(r)] (rb) {};
 \node[ts note, anchor=south] at ($(rb.north)+(0,0.05)$)
-  {residual instance, $\Gamma_2$};
+  {residual instance, $\delta_2$};
 \node[ts star=2, anchor=one north] (ra) at ($(r.one south)+(-0.9,-1.1)$)
   {$\sy e^-$\nodepart{two}$\sy a$};
 \node[ts star=2, anchor=one north] (rd) at ($(r.two south)+(0.9,-1.1)$)
@@ -779,10 +786,10 @@ classes over $[\sy a, \sy d]$ and three over $[\sy a, \sy a, \sy d]$
 \caption{Expansion and collapse on the programme
 $X = [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-, \sy d]$ of
 Example~\ref{ex:executing-twice}. Left: an interaction over $X_{\sy b}$,
-accepted on $\sy e$. Its upper instance carries the cycle $\Gamma_2$, drawn as
+accepted on $\sy e$. Its upper instance carries the cycle $\delta_2$, drawn as
 its residual $[\sy e^+, \sy e^+]$. Right: its expansion, accepted on
 $\{\sy b, \sy e\}$; the dashed box holds the two instances of the copy of
-$\Gamma_2$, which are linked to each other on $\sy b$. Collapse cuts the right
+$\delta_2$, which are linked to each other on $\sy b$. Collapse cuts the right
 interaction along its links on $\sy b$ and gives back the left one. Both
 have the plain residual $[\sy a, \sy d]$.}
 \label{fig:twice}
@@ -816,7 +823,7 @@ theorem gives the set forms for the executions with the groups forgotten.
 Let $X$ and $W$ be programmes, $W$ free of $A$, and $P$ and $Q$ plain
 programmes.
 \begin{enumerate}
-\item $\Res((X_A^\flat + W)_B) = \Res((X + W)_{A \cup B})$; for
+\item $\Res(((X_A)^\flat + W)_B) = \Res((X + W)_{A \cup B})$; for
   $A \subseteq B$ this is $\Res((X + W)_B)$.
 \item \emph{Contextual staging of a module.} For private symbols $H$ and a
   plain context $T$,
@@ -867,9 +874,9 @@ Let $H$ be a set of symbols, and $X$ and $Y$ programmes.
   $X \apc Y$ when, after some expressions of their supports that are inert
   for $H$ are removed, $X$ and $Y$ have the same obligations and a
   bijection of their indices carries each labelled list of $X$ to a variant
-  of the labelled list of $Y$. $X \aps Y$ when, after such a removal, they
-  have the same obligations and every labelled list of each is a variant of
-  a labelled list of the other.
+  of the labelled list of $Y$ at the image index. $X \aps Y$ when, after
+  such a removal, they have the same obligations and every labelled list
+  of each is a variant of a labelled list of the other.
 \end{enumerate}
 \end{definition}
 
@@ -960,8 +967,9 @@ reordering,
 \end{leftdisplay}
 (vi) The equivalence is (L1). The obligations of both are the expressions
 of $P$ (Proposition~\ref{prop:private-execution}), and $P_H$ is well formed
-for $H$, so by Lemma~\ref{lem:support-after-execution} every expression of
-$P$ that is a term, or a literal on $H \cup \{f\}$, is a label of
+for $H$: no label of $P_H$ on $H$ is complementary to an obligation of
+$P_H$ (Appendix~\ref{proofs-calculus:after}). So by
+Lemma~\ref{lem:support-after-execution} every expression of $P$ that is a term, or a literal on $H \cup \{f\}$, is a label of
 $(P_H)_f$ or inert in it for $H \cup \{f\}$; Lemma~\ref{lem:pruning}
 removes the inert ones. The same holds for $P_{H \cup \{f\}}$, by
 Proposition~\ref{prop:private-execution} with $H \cup \{f\}$.
@@ -990,8 +998,8 @@ $X$: expansion substitutes the recorded interactions for the residual
 instances, and collapse cuts along the links on $A$, in the same way for
 every programme. The next section makes this uniformity exact. Execution on
 $A$ relative to a fixed set of obligations is a polynomial functor, and
-staging is substitution of polynomials. With fixed obligations a survivor
-is still never required, but two survivors can be partners, and a second
-stage can link them; staging is then no longer exact. The next section
-says exactly when it is, and what must replace the sets of symbols when it
-is not.
+staging is substitution of polynomials up to a surplus. With fixed
+obligations a survivor is still never required, but two survivors can be
+partners, and a second stage can link them: that is the surplus. The next
+section says exactly when it is empty, and what must replace the sets of
+symbols when it is not.

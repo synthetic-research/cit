@@ -141,9 +141,10 @@ $\Collapse(\Delta')$. Restriction preserves identities and composites.
 
 (3) The first statement is the description of $\Delta$ as a gluing in (2).
 For the second, by Lemma~\ref{lem:decomposition} the $A$-components of
-$\Expand(\Gamma)$ are the sets of instances $(v, \cdot)$ and the instances
-of $W$, and the restriction of $\Expand(\Gamma)$ to the component of $v$ is
-$\delta_v$ with its instances renamed; the links not on $A$ are those of
+$\Expand(\Gamma)$ are the sets of instances $(v, \cdot)$ and the sets
+$\{v\}$ for the instances $v$ of $W$, and the restriction of
+$\Expand(\Gamma)$ to the component of $v$ is $\delta_v$ with its instances
+renamed; the links not on $A$ are those of
 $\Gamma$, at the same positions. A renaming of instances that keeps the
 objects and the links, with identity morphisms, is an isomorphism of
 interactions. Both families of renamings commute with $\Expand(\phi, h)$
@@ -465,13 +466,13 @@ occurrence $(v, (u, q))$ of $\Gamma$ to $((v, u), a_{x_u}(q))$.
 For collapse, let $\Delta \in \Int_{A \cup B,O}(X)$. For each
 $A$-component $D$, $\Delta|_D$ is admissible on $A$, connected and
 solvable, as in the proof of Proposition~\ref{prop:collapse}(1), and
-complete on $A$ relative to $O$, as shown with the statement of the lemma;
+complete on $A$ relative to $O$, as shown in the proof of acceptance;
 so it lies in $\Int_{A,O}(X)$. By Lemma~\ref{lem:stages},
-$\Collapse(\Delta)$ is connected and solvable, and it is complete on $B$
-relative to $O$, as shown there too; its links are the links of $\Delta$
-not on $A$, so it is admissible on $B$ and has no link on $A$. The first statement of
-Proposition~\ref{prop:collapse}(3) holds as before, and collapse is a
-functor as there. The second statement uses
+$\Collapse(\Delta)$ is connected and solvable, and complete on
+$A \cup B$, hence on $B$, relative to $O$; its links are the links of
+$\Delta$ not on $A$, so it is admissible on $B$ and has no link on $A$.
+The first statement of Proposition~\ref{prop:collapse}(3) holds as before,
+and collapse is a functor as there. The second statement uses
 Lemma~\ref{lem:decomposition}, whose proof needs only that the outer
 links, the links of $\Gamma$, are not on $A$; so it holds on
 $\Int^\circ_{B,O}(\Int_{A,O}(X))$. An isomorphism keeps labels up to
@@ -678,14 +679,15 @@ Lemma~\ref{lem:A2}, the two values of $\Pol_{A,O}$ are equivalent over
 $\Rc$ to these groupoids of interactions.
 
 For $K = [\sy c^+, \sy c^-]$, $O = \emptyset$ and $A = \{\sy c\}$, nothing
-is required. The objects of $\Int_{A,O}(K)$ are the cycles above, written
-$\Gamma_k$, with the residual $[\,]$ and $k$ automorphisms, and the paths
+is required. The classes of $\Int_{A,O}(K)$ are the cycles above, written
+$\delta_k$, so that $\delta_1$ is the loop, with the residual $[\,]$ and
+$k$ automorphisms, and the paths
 $\Delta_j$, for $j \ge 1$: $j$ instances, the $\sy c^+$ of each linked to
 the $\sy c^-$ of the next, with the residual of the first $\sy c^-$ and
 the last $\sy c^+$ and the trivial group. So the part at $[\,]$ of the
 weights of $\Pol_{A,O}(K)$ is $\sum_{k \ge 1} z^k / k = -\log(1 - z)$.
 Over $[\,]$, an object of $\Int_{A,O}(\Int_{A,O}(K))$ has one instance,
-carrying some $\Gamma_k$, and no link, or is a cycle of $k' \ge 1$
+carrying some $\delta_k$, and no link, or is a cycle of $k' \ge 1$
 instances carrying paths $\Delta_{j_1}, \dots, \Delta_{j_{k'}}$, the
 $\sy c^+$ of each linked to the $\sy c^-$ of the next. The classes of the
 latter correspond to the sequences $(j_1, \dots, j_{k'})$ up to rotation,
@@ -1070,8 +1072,8 @@ $\sum_{k \ge 1} n^k z^k / k = -\log(1 - nz)$.
 
 \subsubsection{Each property is needed}\label{polynomial:app:witnesses}
 
-\paragraph{Where each property is used.} We name three steps of the proof of Lemma~\ref{lem:expand-fixed}. In
-step~(E), $\Expand(\Gamma)$ lies in $\Int_{A \cup B,O}(X)$, and $\Expand$
+\paragraph{Where each property is used.} We name three steps of the proof
+of Lemma~\ref{lem:expand-fixed}. In step~(E), $\Expand(\Gamma)$ lies in $\Int_{A \cup B,O}(X)$, and $\Expand$
 is a functor over $\Rc$; in step~(C), $\Collapse(\Delta)$ lies in
 $\Int^\circ_{B,O}(\Int_{A,O}(X))$, and $\Collapse$ is a functor; in
 step~(R), the two composites are isomorphic to the identities. The
@@ -1317,7 +1319,7 @@ Theorem~\ref{thm:exactness}, both classes expand to $\Delta_0$.
 
 (8)(a) Every literal of $X$ is in $\Req(O)$. By
 Example~\ref{ex:executing-twice}, the first stage has the classes
-$\Gamma_k$, for $k \ge 1$, cycles of $k$ instances of
+$\delta_k$, for $k \ge 1$, cycles of $k$ instances of
 $[\sy b^+, \sy b^-, \sy e^+]$ with the residual
 $E_k := [\sy e^+, \dots, \sy e^+]$ with $k$ positions and the cyclic group
 of order $k$ rotating its positions, and the lone instances of
@@ -1327,25 +1329,25 @@ interaction over $[\sy a, \sy d]$ links every $\sy e^+$, and the only
 partners are the $\sy e^-$ of the lone instances, of which it has one of
 each kind, as its residual has one $\sy a$ and one $\sy d$. So its
 instances carrying cycles have two positions in all; being connected, it
-has one such instance, carrying $\Gamma_2$, with its two positions linked
+has one such instance, carrying $\delta_2$, with its two positions linked
 to the instances of $[\sy e^-, \sy a]$ and of $[\sy e^-, \sy d]$ in one of
 two ways. With every group trivial, an isomorphism fixes the instance
-carrying $\Gamma_2$ and its positions, so the two ways give two classes
-(Example~\ref{ex:forgetting-twice}); with the group of $\Gamma_2$, its
+carrying $\delta_2$ and its positions, so the two ways give two classes
+(Example~\ref{ex:forgetting-twice}); with the group of $\delta_2$, its
 rotation makes them isomorphic. Their links are on $\sy e$.
 
 (b) By Example~\ref{ex:abstract-group}, the first stage has one class
-$\Gamma_k$ for each $k \ge 1$, the cycle of $k$ instances, with the
+$\delta_k$ for each $k \ge 1$, the cycle of $k$ instances, with the
 residual $[\,]$ and the cyclic group of order $k$, which acts trivially on
 the residual, as it has no position. These are also the classes of the
 direct execution. Under the change every group is trivial. An execution on
 $\emptyset$ has the lone instances as its classes, with the groups of
 their objects (Theorem~\ref{thm:staging}, $X_\emptyset \simeq X$), so the
-two-stage execution has the classes $\Gamma_k$, each with a trivial group.
+two-stage execution has the classes $\delta_k$, each with a trivial group.
 An equivalence over $\Rc$ would induce a bijection between the classes
 over $[\,]$ that keeps their groups; but the two-stage execution has
 infinitely many classes over $[\,]$ with a trivial group, and the direct
-execution one, $\Gamma_1$. Their weights over $[\,]$ are
+execution one, $\delta_1$. Their weights over $[\,]$ are
 $\sum_{k \ge 1} z^k$ and $\sum_{k \ge 1} z^k / k$
 (Example~\ref{ex:abstract-group}).
 \end{proof}

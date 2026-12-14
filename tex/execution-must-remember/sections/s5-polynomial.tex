@@ -15,7 +15,7 @@ cuts along the links on the executed symbols, and both act in the same way
 on every programme. Is execution one construction, applied to every
 programme alike? And what does staging give when the obligations are fixed
 in advance, instead of being those of the programme executed? One list
-already shows that fixed obligations break staging.
+already shows that fixed obligations can break staging.
 
 \begin{example}[Fixed obligations]\label{ex:fixed-obligations}
 Let $K := [\sy c^+, \sy c^-]$, labelled by itself, and take the
@@ -1455,13 +1455,13 @@ $L$ is covering on $A \cap B$ relative to $O$
 \subsection{What staging uses}\label{sec:staging-uses}
 % ---------------------------------------------------------------------------
 
-Which properties of the calculus does staging rest on?
+Which properties of the calculus does staging rest on? The proofs of
 Lemma~\ref{lem:expand-fixed} and Theorems~\ref{thm:substitution}
-and~\ref{thm:exactness} use eight. This subsection states each on its own,
-says which steps use it, and gives a witness that drops that property alone
-and breaks staging. Two witnesses keep our calculus and change only the
-data; the others change the calculus, and each change is stated with its
-witness and applies to it alone.
+and~\ref{thm:exactness} use eight, and each is needed: dropping any one
+alone, by a change of the calculus or of the data, breaks staging. Two
+witnesses keep our calculus and change only the data; the others change
+the calculus, and each change is stated with its witness and applies to it
+alone.
 
 Fix a set of expressions $O$ and sets of symbols $A$ and $B$. We call
 $\Int_{B,O}(\Int_{A,O}(X))$ the \emph{two-stage execution} and
@@ -1524,7 +1524,8 @@ that use each.
 
 In our calculus the eight hold, (S7) under its hypothesis: (S1) by the
 choice of $O$; (S2), (S4) and (S5) by Definitions~\ref{def:requirement}
-and~\ref{def:interaction}; (S3) by Lemma~\ref{lem:principal-unique} and
+and~\ref{def:interaction}; (S3) by the existence of principal unifiers
+(Section~\ref{sec:calculus}), Lemma~\ref{lem:principal-unique} and
 Proposition~\ref{prop:groupoid}; (S6) by Definitions~\ref{def:R},
 \ref{def:interaction} and~\ref{def:solvable}; and (S8) by
 Definition~\ref{def:groupoid}. In Theorem~\ref{thm:staging} the first stage
@@ -1536,9 +1537,9 @@ literals on $A$, and the proofs go through
 \begin{proposition}[Each property is needed]\label{prop:staging-witnesses}
 In each item below, the data, with the change of the calculus stated there,
 satisfy the seven properties other than the one named, and staging fails.
-Every list is labelled by itself and every programme is plain; $\sy a$ and
-$\sy b$ are distinct constants and $\sy d$ is a constant, all used as
-terms; $\sy g$ is a symbol other than $\sy a$, $\sy b$ and $\nil$; and
+Every list is labelled by itself and every programme is plain; $\sy a$,
+$\sy b$ and $\sy d$ are distinct symbols; $\sy g$ is a symbol other than
+$\sy a$, $\sy b$ and $\nil$; and
 under \emph{completeness} $O$ is $O_{\cp}$, so that every literal is
 required.
 \begin{enumerate}
@@ -1610,7 +1611,7 @@ required.
     in which each group is replaced by its image in the automorphism
     group, in $\Rc$, of its residual. Let $X := [\sy b^+, \sy b^-]$,
     $O := \ob(X)$, $A := \{\sy b\}$ and $B := \emptyset$. Both executions
-    have countably many classes over $[\,]$; in the two-stage execution
+    have infinitely many classes over $[\,]$; in the two-stage execution
     every class has a trivial group, and in the direct execution only one
     does.
   \end{enumerate}
@@ -1623,7 +1624,8 @@ one labelled list; the checks are in
 Appendix~\ref{polynomial:app:witnesses}. Items~(1) and~(7) keep our
 calculus: (1) is Proposition~\ref{prop:privacy}(3) with the clause of $Y$
 put into the programme, and (7) is the mechanism of
-Example~\ref{ex:fixed-obligations}, a loop formed in either stage. Item~(8)
+Example~\ref{ex:fixed-obligations}, a link on $\sy c$ formed in either
+stage. Item~(8)
 is Example~\ref{ex:executing-twice} with the groups forgotten, and
 Example~\ref{ex:abstract-group} with the groups replaced by their actions.
 
