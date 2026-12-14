@@ -118,6 +118,35 @@ theorem centreLeafEquiv_linked (p : CentrePosition P Q A δ c) :
       ⟨(centreLeafEquiv P Q A k c h hc hstar hcross hpos p).1, k⟩ :=
   Classical.choose_spec (centrePosition_has_leaf P Q A k c h hc hcross hpos p)
 
+
+/-- Every automorphism of an accepted leaf-cut star is trivial:
+it fixes the sole centre and then each leaf by its attached
+centre occurrence. -/
+theorem leafCut_autCard_one (hc' : c < δ.instances.length) :
+    InstanceIso.autCard δ = 1 := by
+  apply InstanceIso.autCard_eq_one_iff.2
+  intro e n
+  let c' : Fin δ.instances.length := ⟨c, hc'⟩
+  have hcentre : IsCentre δ (e.toEquiv c').val := by
+    obtain ⟨i, hi⟩ := hc
+    refine ⟨i, List.getElem?_eq_some_iff.2 ⟨(e.toEquiv c').isLt, ?_⟩⟩
+    exact (e.index_eq c').trans (List.getElem?_eq_some_iff.1 hi).2
+  have hfix : e.toEquiv c' = c' := by
+    apply Fin.ext
+    rcases hstar (e.toEquiv c').val (e.toEquiv c').isLt with he | he
+    · exact he
+    · exact False.elim (he.1 hcentre)
+  by_cases hn : n.val = c
+  · have he : n = c' := Fin.ext hn
+    rw [he, hfix]
+  · let leaf : LeafInstance δ c := ⟨n, hn⟩
+    obtain ⟨p, hp⟩ := leaf_has_centrePosition P Q A k c h hstar hpos leaf
+    have hp' : δ.Linked ⟨c', p.1⟩ ⟨n, k⟩ := hp
+    have himage := (e.linked_iff c' n p.1 k).1 hp'
+    rw [hfix] at himage
+    have he := (linksMatch_of_admissible h.admissible).linked_unique himage hp'
+    exact Fin.ext (congrArg Occurrence.inst he)
+
 end Matching
 end SeriesAtOne
 end Contraction
