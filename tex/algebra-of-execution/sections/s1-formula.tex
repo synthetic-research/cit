@@ -106,8 +106,8 @@ Read from the inside, it has four steps:
 That the logarithm keeps the connected outcomes is a theorem about
 interactions, not about configurations: the residual of a connected
 interaction need not be a connected configuration
-(Remark~\ref{rem:flattening}). When $S$ is the series of a programme and $R$
-the requirement of its obligations, each coefficient of $S_B$ is the sum of
+(Remark~\ref{rem:flattening}). When $S$ is the series of a programme finite
+in each degree and $R$ the requirement of its obligations, each coefficient of $S_B$ is the sum of
 the groupoid weights of the classes that produce it
 (Theorem~\ref{thm:correspondence}). The smallest example in which the
 symmetries matter shows the four steps at work.
@@ -257,8 +257,8 @@ cycles, in its proposition ``The weights are forced''.
 % ---------------------------------------------------------------------------
 
 \paragraph{The execution formula (Section~\ref{sec:execution}).}
-For every programme $X$ finite in each degree, with finitely many clauses
-of each degree up to isomorphism, every set of symbols $B$ and every set of
+For every programme $X$ finite in each degree, that is, with finitely many
+clauses of each degree up to isomorphism, every set of symbols $B$ and every set of
 obligations $O$, each coefficient of $\log \E_{B,\Req(O)}[e^{\mu(X)}]$ is
 the sum of the groupoid weights of the classes of accepted interactions
 relative to $O$ with that degree and residual; with $O = \ob(X)$,
@@ -328,7 +328,7 @@ variable is shared between the expressions of a clause, the count is a
 permanent, and whether it is nonzero is decided in polynomial time; with
 shared variables that question is NP-complete
 (Theorem~\ref{thm:complexity}). For weighted plain programmes under
-completeness, whether an execution has a class is NP-hard already for the
+completeness with finitely many clauses, whether an execution has a class is NP-hard already for the
 programmes of two clauses built from graphs, on which it is decidable
 (Corollary~\ref{cor:has-class}), and undecidable over all degrees, by an
 encoding of Turing machines in \PaperIII\
@@ -348,10 +348,11 @@ It computes the characters $\chi_X$ of the executions and their counts by
 degree, the numbers of classes, but not their groups.
 
 \paragraph{Classical cases (Section~\ref{sec:goi}).}
-Without variables the expectation is a formal Gaussian expectation, and the
-correspondence is Wick's theorem (Theorem~\ref{thm:goi-wick}); staging is
-then integrating out in stages. For configurations of two literals, which
-are the edges of a graph, the coefficient of the empty configuration is
+Under completeness and without variables, the expectation is a formal
+Gaussian expectation, and the correspondence is Wick's theorem
+(Theorem~\ref{thm:goi-wick}); staging is then integrating out in stages.
+For ground configurations of two literals of opposite signs, which are the
+edges of a graph, the coefficient of the empty configuration is
 $-\log\det(1 - \Omega_{AA})$, the measurement of Girard's geometry of
 interaction \cite{Girard2011GoI5} and of Seiller's interaction graphs
 \cite{Seiller2012IGM}, and the rest is their execution formula
@@ -362,8 +363,8 @@ follow from staging (Theorem~\ref{thm:goi-trefoil} and
 Corollary~\ref{cor:goi-adjunction}). Among measurements that add a power
 series without constant term over the primitive cycles, $-\log(1 - x)$ is,
 up to a constant factor, the only one that merging parallel edges does not
-change (Proposition~\ref{prop:goi-forced}). A parameter $\hbar$ grades each
-interaction by its cycle rank (Proposition~\ref{prop:loop-expansion}), and
+change (Proposition~\ref{prop:goi-forced}). For programmes finite in each
+degree, a parameter $\hbar$ grades each interaction by its cycle rank (Proposition~\ref{prop:loop-expansion}), and
 the grading stages (Corollary~\ref{cor:loop-staging}); under completeness,
 for configurations of two literals, the execution formula is the part
 without $\hbar$, the tree level, and the determinant the part with
@@ -374,8 +375,9 @@ $\hbar$, the one-loop part (Corollary~\ref{cor:goi-loops}).
 % ---------------------------------------------------------------------------
 
 Much is classical. The exponential formula for connected structures turns
-the symmetry factors into the logarithm. Without variables the correspondence is Wick's theorem
-\cite{Wick1950}, and on configurations of two literals the determinant
+the symmetry factors into the logarithm. Under completeness and without
+variables the correspondence is Wick's theorem \cite{Wick1950}, and on
+configurations of two literals the determinant
 comes from the expansion $-\log\det(1 - M) = \sum_{k \ge 1}
 \operatorname{tr}(M^k)/k$. Fusion is binary resolution, the case of
 Robinson's resolution principle with one literal from each clause
@@ -387,26 +389,18 @@ and $1$ \cite[Abstract and Thm~1]{Valiant1979} and from the
 
 Other results apply known mathematics to unification. The formula has the
 shape of Getzler and Kapranov's formula for the characteristic of a free
-modular operad: there the exponential of an analogue of the Laplacian, an
-operator of order two, joins pairs of legs in all ways, between a
+modular operad, in which the exponential of an analogue of the Laplacian,
+an operator of order two, joins pairs of legs in all ways, between a
 plethystic exponential and a plethystic logarithm that discards the
 disconnected graphs \cite[(8.11), Prop.~8.12 and
 Thm~8.13]{GetzlerKapranov1998}. There is neither unification nor a
-projection there. At the level of counts our formula has their shape
-exactly, with the plethystic exponential and logarithm
-(Theorem~\ref{thm:cycle-index}). Their sums run over stable graphs, and
-stability makes each sum finite \cite[(2.8) and
-Lemma~2.16]{GetzlerKapranov1998}; here the degree in $z$ does that work.
-Their parameter $\hbar$ weighs a connected graph by a power given by its
-genus, its first Betti number plus the genera of its vertices \cite[(2.9)
-and the proof of Thm~8.13]{GetzlerKapranov1998}; in Costello's expansion
-the power of $\hbar$ of a graph is the sum of the powers carried by its
-vertices and of its first Betti number \cite[\S15.4]{Costello2007}.
-Restored here, $\hbar$ grades each interaction by its cycle rank. The
-correspondence combines the orbit-stabiliser theorem with the exponential
-principle, which Menni states for presheaves on the symmetric monoidal
-completion of any groupoid \cite[Prop.~1.4]{Menni2003}, and the groupoid
-weights are those of groupoid cardinality \cite{BaezDolan2001}.
+projection there; at the level of counts our formula has their shape
+exactly (Theorem~\ref{thm:cycle-index}). The correspondence combines the
+orbit-stabiliser theorem with the exponential principle, which Menni states
+for presheaves on the symmetric monoidal completion of any groupoid
+\cite[Prop.~1.4]{Menni2003}, and the groupoid weights are those of
+groupoid cardinality \cite{BaezDolan2001}. Section~\ref{sec:related}
+compares the sources in detail.
 
 What is new is unification, and its hinge is staged unification
 (Fact~\ref{fact:staged}): solving some equations first and the rest
@@ -435,18 +429,22 @@ observed, and \PaperI\ proves it kind by kind. Its principal result, the
 staging theorem, states staging as an equivalence of groupoids
 over the labelled lists that keeps weights, for every context free of the
 symbols executed first. For a fixed set of obligations, execution is a
-polynomial functor on groupoids of programmes, in its section ``Execution
-is a polynomial functor''; staging is substitution of these polynomials
-exactly when every two complementary labels on the shared symbols include a
-required one (its theorems ``Staging is substitution'' and ``Exactness''),
+polynomial functor on groupoids over the labelled lists (its theorem
+``Execution is a polynomial functor''); staging is substitution of these
+polynomials exactly when every two complementary labels on the shared
+symbols include a required one (its theorems ``Staging is substitution of
+polynomials'' and ``Exactness''),
 and with multiplicities executions compose by addition, with no condition
 (its theorem ``Staging adds multiplicities''). Of the groups, the weights
 need only the orders (its theorem ``Weights''), and the counts only the
 characters, which compose (its theorem ``Counts compose''). Under
 completeness no labels are needed for the sets of plain residuals, which
 plain staging keeps (its theorem ``Plain staging under completeness''), and
-every set of obligations that requires every literal gives the same
-execution (its corollary ``The obligations of completeness'').
+two sets of obligations that require the same literals on the executed
+symbols accept the same interactions (its proposition ``Equivalent
+obligations''), so that every set of obligations that requires every
+literal gives the execution under completeness (its corollary ``The
+obligations of completeness'').
 
 We take from \PaperI\ the calculus, recalled in
 Section~\ref{sec:configurations}, and its programmes, interactions and

@@ -30,7 +30,7 @@ this paper needs.
 
 \begin{definition}[Syntax]\label{def:syntax}
 Fix a set $\Sym$ of \emph{symbols}, with a designated symbol $\nil$, and a
-countable set $\Var$ of \emph{variables}.
+countably infinite set $\Var$ of \emph{variables}.
 \begin{leftdisplay}
 &\text{terms}       && t, u    && ::= \; x \mid f \mid (t, u)
   && (x \in \Var,\ f \in \Sym)\\
@@ -191,8 +191,8 @@ $\theta\sigma$ of $E \cup F$, since $\theta$ unifies $E$.
 
 Staged unification is the hinge of the paper. Solving some equations first,
 and the rest afterwards in the solved form, is solving all of them at once.
-Contraction in stages (Lemma~\ref{lem:stages}), and through it every law of
-composition in Section~\ref{sec:composition}, rests on it.
+Contraction in stages (Lemma~\ref{lem:stages}) rests on it, and through it
+the laws of composition of Section~\ref{sec:composition}.
 
 % ---------------------------------------------------------------------------
 \subsection{Labels}\label{configurations:labels}
@@ -631,11 +631,14 @@ $\Lam$.
 
 The occurrences of a product $K K'$ are those of $K$ and of $K'$, with
 their labels, so $K K'$ has an occurrence required on $B$ exactly when $K$
-or $K'$ has one; this is the whole of~(1) and~(2), and~(3) is (W1). The
-proof is in Appendix~\ref{configurations:proofs-projections}.
+or $K'$ has one; with the fact that an occurrence is required on
+$B \cup B'$ exactly when it is required on $B$ or on $B'$, this gives~(1)
+and~(2), and~(3) follows from (W1). The proof is in
+Appendix~\ref{configurations:proofs-projections}.
 
-The completeness projection sets the literals on $B$ to zero; in the ground
-case it evaluates the corresponding indeterminates at $0$
+The completeness projection sets to zero the connected configurations with
+a literal on $B$; in the ground case, where these are single literals, it
+evaluates the corresponding indeterminates at $0$
 (Section~\ref{sec:goi}). A residual of a matching on $B$ keeps the
 occurrences outside the matching with their labels, so it is kept by
 $\cp_{B,R}$ exactly when the matching contains every occurrence required on
@@ -647,9 +650,10 @@ include its own labels; a literal is then required when it has a partner in
 the programme or in its other obligations, and \PaperI\ shows that this is
 the saturation of Eng and Seiller \cite{EngSeiller2022}. Its requirement
 depends on the programme, so it is no projection of $\Alg$; on $\Lam$ it is
-one, once the obligations are fixed. The augmentation of an execution, by
-Theorem~\ref{thm:correspondence}, is the total groupoid weight of its classes
-in each degree, whatever their residuals.
+one, once the obligations are fixed. Applied to the execution of a
+programme finite in each degree, the augmentation gives in each degree the
+total groupoid weight of its classes, whatever their residuals
+(Theorem~\ref{thm:correspondence}).
 
 So a requirement set and the labels of a series decide which occurrences
 must be linked, and the projections read them. What is missing is the
