@@ -1,0 +1,8 @@
+overlay: 147 patterns; 21609 ordered pairs; 5771 successful; all bounds pass
+max for (2,2), (2,3), (3,3): 2 3 4
+DFS D= 1 rules= 7 path steps= 8 residual variables= 2 PASS
+DFS D= 2 rules= 11 path steps= 18 residual variables= 4 PASS
+DFS D= 3 rules= 15 path steps= 38 residual variables= 8 PASS
+DFS D= 4 rules= 19 path steps= 78 residual variables= 16 PASS
+DFS D= 5 rules= 23 path steps= 158 residual variables= 32 PASS
+DFS D= 6 rules= 27 path steps= 318 residual variables= 64 PASS

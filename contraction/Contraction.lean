@@ -35,3 +35,12 @@ import Contraction.SymmetricHiding.Decomposition
 import Contraction.SymmetricHiding.Isomorphisms
 import Contraction.SymmetricHiding.Adequacy
 import Contraction.SymmetricHiding.Selection
+import Contraction.QuantitativeCycle
+import Contraction.QuantitativeFibreSum
+import Contraction.QuantitativeProbeSeries
+import Contraction.QuantitativeTomography
+import Contraction.QuantitativeZeta.NormalForms
+import Contraction.QuantitativeZeta
+import Contraction.QuantitativeZeta.Focus
+import Contraction.QuantitativeZeta.ScannerTransport
+import Contraction.QuantitativeZeta.ScannerObservation
