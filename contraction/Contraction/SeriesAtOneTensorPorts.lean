@@ -87,7 +87,7 @@ theorem disjoint (T : TensorPorts B) (X Y : SignedInterface B) :
 /-- Tensor object on the same base. Its two source copies are
 disjoint even when X = Y. -/
 noncomputable def tensorObj [DecidableEq B] (T : TensorPorts B)
-    (X Y : SignedInterface B) : SignedInterface B :=
+    (X Y : Prog B) : Prog B :=
   (X.mapPorts T.left).disjointUnion (Y.mapPorts T.right)
 
 theorem tensorObj_allows [DecidableEq B] (T : TensorPorts B)
@@ -124,5 +124,92 @@ def evenOdd : TensorPorts (ℕ × B) where
     omega
 
 end TensorPorts
+
+/-- For a finite supported family, literal-only transport along an
+embedding agrees with transport along some ambient permutation.
+No extension of the embedding on the whole alphabet is required. -/
+noncomputable def embeddedSeries (e : B ↪ B) (S : SeriesAtOne B) : SeriesAtOne B :=
+  present (portClause e ∘ representative) S
+
+theorem embeddedSeries_eq_portSeries (e : B ↪ B) (S : SeriesAtOne B)
+    (U : Finset B)
+    (hS : SignedSupport S (fun s _ => s ∈ U)) :
+    ∃ p : Equiv.Perm B, (∀ s ∈ U, p s = e s) ∧ embeddedSeries e S = portSeries p S := by
+  classical
+  let V := U ∪ U.image e
+  obtain ⟨p, hp, _⟩ := exists_portPerm_extend
+    (S := U) (V := V) (f := e) Finset.subset_union_left
+    (fun s hs => Finset.mem_union_right _ (Finset.mem_image_of_mem _ hs))
+    (fun _ _ _ _ he => e.injective he)
+  refine ⟨p, hp, ?_⟩
+  unfold embeddedSeries
+  calc
+    _ = present (portClause p ∘ representative) S := by
+      apply present_congr_of_ne_zero
+      intro C hC
+      exact congrArg Configuration.mk (portClause_congr e p _
+        (fun a ha => (hp a.symbol (hS C hC a ha)).symm))
+    _ = _ := by rw [present_port, present_representative]
+
+/-- Transport signed support along an embedding on a finite port
+set. The resulting predicate retains the original literal signs. -/
+theorem embeddedSeries_signedSupport (e : B ↪ B) (S : SeriesAtOne B)
+    (U : Finset B) (D : B → Sign → Prop)
+    (hD : ∀ s t, D s t → s ∈ U)
+    (hS : SignedSupport S D) :
+    SignedSupport (embeddedSeries e S) (fun s t => ∃ b, e b = s ∧ D b t) := by
+  obtain ⟨p, hp, he⟩ := embeddedSeries_eq_portSeries e S U
+    (fun C hC a ha => hD a.symbol a.sign (hS C hC a ha))
+  rw [he]
+  intro C hC a ha
+  have h := portSeries_signedSupport p S D hS C hC a ha
+  exact ⟨p.symm a.symbol,
+    (hp _ (hD _ _ h)).symm.trans (p.apply_symm_apply _), h⟩
+
+/-- Act on the object-coordinate of a tagged head, leaving the
+source/target tag and all symbols inside terms unchanged. -/
+def liftPortEmbedding (e : B ↪ B) : (ℕ × B) ↪ (ℕ × B) :=
+  ⟨fun s => (s.1, e s.2), fun a b h =>
+    Prod.ext (congrArg Prod.fst h) (e.injective (congrArg Prod.snd h))⟩
+
+theorem SignedInterface.mapPorts_dual_allows (e : B ↪ B)
+    (X : SignedInterface B) (s : B) (t : Sign) :
+    (X.mapPorts e).dual.Allows s t ↔ ∃ b, e b = s ∧ X.dual.Allows b t := by
+  constructor
+  · rintro ⟨hs, ht⟩
+    obtain ⟨b, hb, rfl⟩ := Finset.mem_map.1 hs
+    exact ⟨b, rfl, hb, by
+      change (X.sign ⟨b, hb⟩).flip = t
+      exact (congrArg Sign.flip (X.mapPorts_sign e b hb hs)).symm.trans ht⟩
+  · rintro ⟨b, rfl, hb, ht⟩
+    have hs : e b ∈ (X.mapPorts e).ports := Finset.mem_map.2 ⟨b, hb, rfl⟩
+    exact ⟨hs, (congrArg Sign.flip (X.mapPorts_sign e b hb hs)).trans ht⟩
+
+/-- Transport an arrow into the corresponding embedded interfaces. -/
+noncomputable def embedArrow (e : B ↪ B) {X Y : SignedInterface B}
+    (F : Tagged.Arrow X Y) : Tagged.Arrow (X.mapPorts e) (Y.mapPorts e) := by
+  refine ⟨embeddedSeries (liftPortEmbedding e) F.1, ?_⟩
+  classical
+  let U := (X.tagged 0).ports ∪ (Y.tagged 1).ports
+  have hD : ∀ s t, SignedInterface.HomBound (X.tagged 0) (Y.tagged 1) s t → s ∈ U := by
+    intro s t h
+    rcases h with hx | hy
+    · exact Finset.mem_union.2 (Or.inl (SignedInterface.dual_allows_mem hx))
+    · exact Finset.mem_union.2 (Or.inr (SignedInterface.allows_mem hy))
+  have hS := embeddedSeries_signedSupport (liftPortEmbedding e) F.1 U _ hD F.2
+  intro C hC a ha
+  obtain ⟨b, hb, hs⟩ := hS C hC a ha
+  have htag : b.1 = a.symbol.1 := congrArg Prod.fst hb
+  have hbase : e b.2 = a.symbol.2 := congrArg Prod.snd hb
+  apply (SignedInterface.tagged_homBound_iff (X.mapPorts e) (Y.mapPorts e)
+    0 1 a.symbol a.sign).2
+  rcases (SignedInterface.tagged_homBound_iff X Y 0 1 b a.sign).1 hs with
+    ⟨ht, hx⟩ | ⟨ht, hy⟩
+  · exact Or.inl ⟨htag.symm.trans ht,
+      (X.mapPorts_dual_allows e _ _).2 ⟨b.2, hbase, hx⟩⟩
+  · exact Or.inr ⟨htag.symm.trans ht,
+      (Y.mapPorts_allows e _ _).2 ⟨b.2, hbase, hy⟩⟩
+
+
 end SeriesAtOne
 end Contraction
