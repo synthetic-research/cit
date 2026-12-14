@@ -43,10 +43,10 @@ P)$, with blocks $b_1, \ldots, b_k$; by the outline, each $b_i$, with the
 links on $A$ between its instances, lies in $\Int^{\cp}_A(P)$. Choose
 isomorphisms $\varphi_i \colon b_i \to \delta_{\kappa_i}$ onto the
 representatives. Every link of $\delta$ on $A$ between $P$-instances lies
-inside a block. Each other link of $\delta$ joins two $Q$-instances, a
-$Q$-instance and a $P$-instance, or two $P$-instances, on a symbol of $B
-\setminus A$; an end of it at a $P$-instance is an unlinked occurrence of
-its block, and $\varphi_i$ sends it to an unlinked occurrence of
+inside a block. Each other link of $\delta$ joins two $Q$-instances, or a
+$Q$-instance and a $P$-instance, or two $P$-instances, and in the last two
+cases its symbol is in $B \setminus A$; an end of it at a $P$-instance is
+an unlinked occurrence of its block, and $\varphi_i$ sends it to an unlinked occurrence of
 $\delta_{\kappa_i}$, that is, to a position of $r_{\kappa_i}$. The
 \emph{collapse} $\varepsilon$ has the $Q$-instances of $\delta$, one
 instance $v_i$ of $r_{\kappa_i}$ for each block, its values renamed apart,
@@ -76,7 +76,11 @@ $b_i$, so the expansion of $\varepsilon$ is isomorphic to $\delta$. A
 staged interaction whose expansion is isomorphic to $\delta$ is the
 collapse for the isomorphisms that this isomorphism induces on the blocks,
 which gives the description of the fibres in
-Theorem~\ref{thm:closure-counting}(1).
+Theorem~\ref{thm:closure-counting}(1). On sets, the outline and the
+collapse use \cond{private} only to make each link on $A$ at a $P$-instance
+join two $P$-instances; so they apply, and $\Res(\St) = \Res(\Dir)$ holds,
+whenever no literal of $P$ on $A$ has a partner in $Q$, since the two
+literals of a link are complementary.
 
 \paragraph{The roots.}
 The test $\perp^{\mathrm{roots}}$ asks for exactly one class, whose plain
@@ -105,9 +109,9 @@ no partner. In the first stage, $[\sy p, \sy a^+, \sy b^+]$ is linked to
 $[\sy a^-]$ or to $[\sy a^-, \sy d^+]$, which gives two classes, and both
 carry the term $\sy p$. Against $T$, the staged programme has one class,
 $[\sy b^-]$ linked to $[\sy p, \sy b^+]$, but the roots of $T +
-r(P^{\cp}_{\sy a})$ have two items.
-Under structural maximality $\sy d^+$ has no partner and is not required,
-the classes with $[\sy a^-, \sy d^+]$ are kept, and
+r(P^{\cp}_{\sy a})$ hold the term $\sy p$ twice. Under structural
+maximality $\sy d^+$ has no partner and is not required, the classes with
+$[\sy a^-, \sy d^+]$ are kept, and
 $\perp^{\mathrm{roots}}$ fails on both sides.
 \end{example}
 % status: Lean Examples.RootsStaging.direct_roots,
@@ -277,9 +281,8 @@ clause with a literal of symbol $\sy q$ is $[\sy e^-, \sy q^+, \sy q^+,
 \sy q^-]$, and the count in the proof of Lemma~\ref{lem:stuck} applies to
 its two literals $\sy q^+$ and its one $\sy q^-$: no accepted interaction
 contains it. By the lemma, none contains $K$ either. So both sides have no
-class. The literal $\sy
-e^-$ has the partner $\sy e^+$ in $P$, none in $Q$, and none in
-$r(P_{\Sym}) = \zs$.
+class. The literal $\sy e^-$ has the partner $\sy e^+$ in $P$, none in $Q$,
+and none in $r(P_{\Sym}) = \zs$.
 \end{proof}
 
 \paragraph{Competition with labels.}
@@ -290,10 +293,10 @@ Then
 &r\bigl((P + Q)_{\sy b}\bigr) = \emptyconf + [\sy d], \qquad
   r\bigl((P_{\sy b} + Q)_{\sy b}\bigr) = \emptyconf.
 \end{leftdisplay}
-At once, the $\sy b^+$ of $P$ is linked to either $\sy b^-$, and the
-term $\sy d$ is never required. The first stage links the two
-lists of $P$, so $P_{\sy b}$ has one empty labelled list, with the
-obligations $\sy b^+$ and $\sy b^-$. Against it, the literal $\sy b^-$ of
+At once, the $\sy b^+$ of $P$ is linked to either $\sy b^-$, and the term
+$\sy d$ is never required. The first stage links the two lists of $P$, so
+$P_{\sy b}$ has one empty labelled list, with the obligations $\sy b^+$ and
+$\sy b^-$. Against it, the literal $\sy b^-$ of
 $Q$ is complementary to the obligation $\sy b^+$, hence required, and has
 no partner among the labels, so no accepted interaction contains $Q$.
 
@@ -314,15 +317,17 @@ execution with no context. We ask of it:
   unlinked public occurrence, on the private residuals, and on data indexed
   by unlinked public occurrences or by public literals;
 \item[(R4) compositionality] executing $I(P)$ against any context $T$
-  agrees with $(P + T)_{\Sym}$ in the reading stated, and representations
-  of modules with disjoint private symbols compose by sums.
+  agrees with $(P + T)_{\Sym}$ in the reading stated, and the
+  representations of two modules, neither with a literal on the other's
+  private symbols, compose by sums.
 \end{description}
 Criterion~(R3) is informal: a theorem about economy would need a definition
 of it first. The residual programme meets (R2), since $(P_H)_{\Sym} \simeq
 P_{\Sym}$ (Theorem~\ref{thm:staging} with $W = \zs$), and (R4), since
-$(P_H + T)_{\Sym} \simeq (P + T)_{\Sym}$ for every context $T$ and $(P +
-P')_{H \cup H'} \simeq P_H + P'_{H'}$ for modules with disjoint private
-symbols (Corollaries~\ref{cor:laws} and~\ref{cor:sets}); with the groups
+$(P_H + T)_{\Sym} \simeq (P + T)_{\Sym}$ for every context $T$, and $(P +
+P')_{H \cup H'} \simeq P_H + P'_{H'}$ when neither $P$ nor $P'$ has a
+literal on the other's private symbols (Corollaries~\ref{cor:laws}
+and~\ref{cor:sets}); with the groups
 forgotten, it meets both on sets, and on counts under rigidity
 (Corollary~\ref{cor:modules-counts}). It meets (R3) as far as that criterion
 goes: the private classes with no unlinked public occurrence are classes of
@@ -349,9 +354,13 @@ labels. In the two stub encodings, against a context free of $g$, no
 accepted interaction contains a stub (Theorem~\ref{thm:stubs}), so no link
 is on $g$, and the other labelled lists are those of $(P_H)^\flat$, with
 their labels or, for a ground module, with their values, which are their
-labels; the same argument applies. A class that uses a gadget contains its
-link on the private symbol $h_C$ (Proposition~\ref{prop:gadget}), so the
-gadget fails (R1-obs) as soon as some class uses one.
+labels; the same argument applies. So it does for the plain programme
+$P^{\mathrm{stub}}$ of Proposition~\ref{prop:plain-residuals}, whose labels
+are its values: by Fact~\ref{fact:descent}, two of its private values that
+were complementary would have complementary labels in $(P_H)^\flat$. A
+class that uses a gadget contains its link on the private symbol $h_C$
+(Proposition~\ref{prop:gadget}), so the gadget fails (R1-obs) as soon as
+some class uses one.
 
 \paragraph{Proof of Theorem~\ref{thm:stubs}.}
 Let $Z := X^\circ + \Stub(S) + W$. The expressions of a stub are its
@@ -496,8 +505,9 @@ renaming, as condition (W1) and variants of residuals do; so labels taken
 independently up to renaming suffice for every operation, repeated
 execution and sums included. The sharing between the expressions of a list
 lives in its values, which every principal unifier updates. Conditions that
-inspect the variables shared inside a list do not survive this, and must be
-read on values (Appendix~\ref{app:maximality}). We checked this by hand,
+inspect the variables shared inside a list, such as \cond{variables
+separated} (Appendix~\ref{app:maximality}), do not survive this, and must
+be read on values. We checked this by hand,
 against each definition.
 
 \paragraph{The gadget.}
@@ -555,7 +565,9 @@ $e'_p$, so after merging it joins complementary labels; so does a link at an
 instance of $V_C$, whose labels are its values, renamings of the labels of
 $C$. Conversely, splitting each instance of $C$ into an instance of $N_C$
 linked to a new instance of $M_C$, and replacing the others by instances of
-$V_C$, inverts merging, up to the names of the new instances. Two pairings
+$V_C$, inverts merging, up to the names of the new instances. Both keep
+connectedness, since an instance of $M_C$ is linked only to its partner.
+Two pairings
 of the same instances differ by a permutation of the instances of $M_C$,
 which are leaves with one literal, and such a permutation is an isomorphism.
 Isomorphisms keep the index of each instance of $X$ and of $Y$, whose groups
@@ -1034,7 +1046,7 @@ The universal quantifier over contexts matters. If contexts are restricted
 to plain contexts in which $h$ does not occur, whose literals are negative,
 and in which $\sy c$ occurs only in the literal $\sy c^-$, sealing $[\sy
 c^+] + [\sy c^-]$ without stubs keeps the number of classes against every
-such context $T$, though not the plain residuals:
+such context $T$, though not, in general, the plain residuals:
 \begin{leftdisplay}
 &\bigl\lvert \pz ([\sy c^+] + [\sy c^-] + T)_{\Sym} \bigr\rvert =
   \bigl\lvert \pz ([h^+] + [h^-] + T)_{\Sym} \bigr\rvert.
@@ -1064,8 +1076,8 @@ classes are
 \end{leftdisplay}
 The numbers of classes agree, and the plain residuals differ as soon as a
 clause of $T$ has a literal $\sy c^-$. For $[\sy c^+] + [\sy c^+] + [\sy
-c^-]$, the set $\Lambda$ contains all three literals, and the sealed module
-is $[h^+] + [h^+] + [h^-]$. Against $[\sy c^-]$, each of the four pairs of a
+c^-]$, the set $\Lambda$ contains both literals $\sy c^+$ and $\sy c^-$, and
+the sealed module is $[h^+] + [h^+] + [h^-]$. Against $[\sy c^-]$, each of the four pairs of a
 $\sy c^+$ with a $\sy c^-$ is a class of the union, while the sealed module
 has its two pairs and $[\sy c^-]$ alone.
 \end{proof}
@@ -1076,7 +1088,8 @@ every class with a link between occurrences of $\ell$ and $m$ has no
 unlinked occurrence, and every such link lies on a cycle. Such a link
 forces $P_{\Sym}$ to have infinitely many classes, by
 Fact~\ref{fact:covers}, and Theorem~\ref{thm:C1star} separates it on
-counts. On plain residuals both outcomes occur.
+counts. On plain residuals, a plain context separates some such links,
+while others are executed invisibly against restricted contexts.
 
 \emph{The identity wire is executed invisibly.} Let $P := [\sy c^+, \sy
 c^-]$, with $\sy c$ public, and $\lambda$ the pair of its two literals. The
@@ -1156,7 +1169,7 @@ cycle.
 \label{prop:symmetric}
 Let
 \begin{leftdisplay}
-&P_{\mathrm{sym}} := [\sy b^+, \sy b^-, \sy e^+], \qquad T := [\sy e^-, \sy
+&P^{\mathrm{sym}} := [\sy b^+, \sy b^-, \sy e^+], \qquad T := [\sy e^-, \sy
   a] + [\sy e^-, \sy d],
 \end{leftdisplay}
 with $\sy b$ private, $\sy e$ public, and $\sy a$ and $\sy d$ constants.
@@ -1165,9 +1178,9 @@ e$ and fresh private symbols, in which $\sy b$ and $\sy e$ occur only in
 the literals $\sy b^+$, $\sy b^-$, $\sy e^+$ and $\sy e^-$, and in which
 $\sy a$ and $\sy d$ do not occur. If
 \begin{leftdisplay}
-&\#\bigl(r(R_{\Sym})\bigr) = \#\bigl(r((P_{\mathrm{sym}})_{\Sym})\bigr)
+&\#\bigl(r(R_{\Sym})\bigr) = \#\bigl(r((P^{\mathrm{sym}})_{\Sym})\bigr)
   \quad\text{and}\quad \#\bigl(r((R + T)_{\Sym})\bigr) =
-  \#\bigl(r((P_{\mathrm{sym}} + T)_{\Sym})\bigr),
+  \#\bigl(r((P^{\mathrm{sym}} + T)_{\Sym})\bigr),
 \end{leftdisplay}
 then some class of $(R + T)_{\Sym}$ contains a cycle of links on private
 symbols between instances of clauses of $R$.
@@ -1177,19 +1190,19 @@ symbols between instances of clauses of $R$.
 % by hand: the rest, proof in the paper
 
 \begin{proof}
-\emph{$R$ has no literal $\sy e^-$.} $r((P_{\mathrm{sym}})_{\Sym})$ has the
+\emph{$R$ has no literal $\sy e^-$.} $r((P^{\mathrm{sym}})_{\Sym})$ has the
 list $[\sy e^+]$, from the class of the loop, one instance with its $\sy
 b^+$ linked to its own $\sy b^-$. So $R_{\Sym}$ has a class with one
 unlinked occurrence, whose value is $\sy e^+$; since $\sy e$ occurs in $R$
 only as $\sy e^+$ and $\sy e^-$, its expression is $\sy e^+$, and it is not
 required in $R$, so no literal of $R$ is $\sy e^-$.
 
-\emph{The target count is one.} A class of $(P_{\mathrm{sym}} + T)_{\Sym}$
+\emph{The target count is one.} A class of $(P^{\mathrm{sym}} + T)_{\Sym}$
 with plain residual $[\sy a, \sy d]$ contains one instance of $[\sy e^-,
 \sy a]$ and one of $[\sy e^-, \sy d]$, so its cycle has two instances of
-$P_{\mathrm{sym}}$, and the two ways of attaching them are exchanged by the
+$P^{\mathrm{sym}}$, and the two ways of attaching them are exchanged by the
 rotation. So $[\sy a, \sy d]$ is the plain residual of one class of
-$(P_{\mathrm{sym}} + T)_{\Sym}$, which Lean proves, and therefore of exactly
+$(P^{\mathrm{sym}} + T)_{\Sym}$, which Lean proves, and therefore of exactly
 one class $[\delta]$ of $(R + T)_{\Sym}$.
 
 \emph{The shape of $\delta$.} Since $\sy a$ and $\sy d$ do not occur in
@@ -1222,21 +1235,21 @@ on private links.
 
 The argument only needs the number of classes with plain residual $[\sy a,
 \sy d]$ to be odd. For counting classes, then, no plain programme of this
-kind represents $P_{\mathrm{sym}}$ and satisfies (R1-obs). The ground stubs
-of Theorem~\ref{thm:B2} give $P_{\mathrm{sym}}^{\mathrm{stub}} =
-r((P_{\mathrm{sym}})_{\sy b}) + \Stub(P_{\mathrm{sym}})$, where
+kind represents $P^{\mathrm{sym}}$ and satisfies (R1-obs). The ground stubs
+of Theorem~\ref{thm:B2} give $(P^{\mathrm{sym}})^{\mathrm{stub}} =
+r((P^{\mathrm{sym}})_{\sy b}) + \Stub(P^{\mathrm{sym}})$, where
 \begin{leftdisplay}
-&r\bigl((P_{\mathrm{sym}})_{\sy b}\bigr) = [\sy e^+] + [\sy e^+, \sy e^+] +
+&r\bigl((P^{\mathrm{sym}})_{\sy b}\bigr) = [\sy e^+] + [\sy e^+, \sy e^+] +
   [\sy e^+, \sy e^+, \sy e^+] + \cdots.
 \end{leftdisplay}
-It agrees with $P_{\mathrm{sym}}$ on plain residuals, but gives $[\sy a, \sy
+It agrees with $P^{\mathrm{sym}}$ on plain residuals, but gives $[\sy a, \sy
 d]$ twice against $T$, as in Example~\ref{ex:symmetry}, and so does the
 residual programme with its groups forgotten,
-$((P_{\mathrm{sym}})_{\sy b})^\flat$, whose class of two instances has a
+$((P^{\mathrm{sym}})_{\sy b})^\flat$, whose class of two instances has a
 rotation that moves its public occurrences
 (Example~\ref{ex:forgetting-twice}). With the groups kept, the residual
-programme gives $[\sy a, \sy d]$ once: $((P_{\mathrm{sym}})_{\sy b} +
-T)_{\Sym} \simeq (P_{\mathrm{sym}} + T)_{\Sym}$, by contextual staging
+programme gives $[\sy a, \sy d]$ once: $((P^{\mathrm{sym}})_{\sy b} +
+T)_{\Sym} \simeq (P^{\mathrm{sym}} + T)_{\Sym}$, by contextual staging
 (Corollary~\ref{cor:laws}), and that execution has one class over $[\sy a,
 \sy d]$ (Example~\ref{ex:executing-twice}). So the group of each private
 class, with its action on the unlinked occurrences, keeps the symmetry
@@ -1244,21 +1257,21 @@ without the cycle. Weights avoid the cycle for a different count: the list
 of $k$ literals $\sy e^+$ has the groupoid weight $1/k$, the inverse of the
 number of automorphisms of its class, and the two classes with plain
 residual $[\sy a, \sy d]$ against $T$ weigh $1/2$ each, as much in total as
-the one class of $(P_{\mathrm{sym}} + T)_{\Sym}$
+the one class of $(P^{\mathrm{sym}} + T)_{\Sym}$
 (Example~\ref{ex:weights-twice}); the number of classes is still lost.
 
 \paragraph{Internal links.}
 \begin{proposition}\label{prop:variables}
 Let
 \begin{leftdisplay}
-&P_{\mathrm{I}} := [\sy a^+(x), \sy b^+(x)] + [\sy b^-(\sy 0)] + [\sy
+&P^{\mathrm{int}} := [\sy a^+(x), \sy b^+(x)] + [\sy b^-(\sy 0)] + [\sy
   a^-(y), \sy c^+(y)],
 \end{leftdisplay}
 with $\sy a$ and $\sy b$ private and $\sy c$ public, where $\sy 0$ and $\sy
-1$ are constants. Then $(P_{\mathrm{I}})_{\Sym}$ has one class, with plain
-residual $[\sy c^+(\sy 0)]$, and $(P_{\mathrm{I}} + [\sy c^-(\sy
+1$ are constants. Then $(P^{\mathrm{int}})_{\Sym}$ has one class, with plain
+residual $[\sy c^+(\sy 0)]$, and $(P^{\mathrm{int}} + [\sy c^-(\sy
 1)])_{\Sym}$ has no class. Let $R$ be a plain programme over the symbols of
-$P_{\mathrm{I}}$ and fresh private symbols such that $R_{\Sym}$ has one
+$P^{\mathrm{int}}$ and fresh private symbols such that $R_{\Sym}$ has one
 class, with plain residual $[\sy c^+(\sy 0)]$, and $(R + [\sy c^-(\sy
 1)])_{\Sym}$ has no class. Then the class of $R_{\Sym}$ has a link: it is
 not a clause of $R$ alone.
@@ -1266,8 +1279,8 @@ not a clause of $R$ alone.
 % status: by hand, proof in the paper
 
 \begin{proof}
-Every literal of $P_{\mathrm{I}}$ with symbol $\sy a$ or $\sy b$ is
-required. In $P_{\mathrm{I}}$, the only accepted interaction links the
+Every literal of $P^{\mathrm{int}}$ with symbol $\sy a$ or $\sy b$ is
+required. In $P^{\mathrm{int}}$, the only accepted interaction links the
 three lists, with $x = \sy 0$ and $y = x$, and its plain residual is $[\sy
 c^+(\sy 0)]$; its literal $\sy c^+(y)$ is not required, having no partner.
 Against $[\sy c^-(\sy 1)]$ that literal is complementary to $\sy c^-(\sy

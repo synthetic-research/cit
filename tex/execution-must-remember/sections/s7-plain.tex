@@ -221,9 +221,9 @@ the expansion is complete on $B$. Lean proves the proposition, without
 \cond{private}. Under structural maximality the last step fails, as the
 requirement of the expansion is recomputed from the expressions of $Q + P$
 (Example~\ref{ex:eligibility}). Under completeness, competition, stranding
-and witness symmetry remain. A direct class that the staged execution
-misses is found by cutting a direct interaction into the parts that the
-first stage could have executed.
+and witness symmetry remain. To see which direct classes the staged
+execution reaches, cut a direct interaction into the parts that the first
+stage could have executed.
 
 \begin{definition}[Blocks]\label{def:blocks}
 In an interaction over $Q + P$, a \emph{$P$-instance} is an instance of a
@@ -288,7 +288,7 @@ $\delta$ attached at the corresponding positions, gives the
 \emph{collapse} of $\delta$, a staged interaction whose expansion is
 isomorphic to $\delta$ (Appendix~\ref{plain:app}). This gives~(2).
 
-Item~(1) is the case $Q = \zs$ of~(2), first on $A$ and then on $A \cup B$:
+Part~(1) is the case $Q = \zs$ of~(2), first on $A$ and then on $A \cup B$:
 no plain residual of $P^{\cp}_A$ has a literal on $A$, so executing
 $r(P^{\cp}_A)$ on $B$ or on $A \cup B$ accepts the same interactions. For
 the counts in~(3), the blocks of an expansion are its copies, as neither $Q$
@@ -296,7 +296,7 @@ nor $r(P^{\cp}_A)$ has a literal on $A$. So an isomorphism between two
 expansions acts on each copy by an automorphism of $\delta_\kappa$; when
 these fix the unlinked occurrences, it comes from an isomorphism between
 the staged interactions, and expansion is injective on classes. Lean proves
-the three items.
+all three parts.
 \end{proof}
 
 No hypothesis can be dropped. Without \cond{private}, competition and
@@ -346,8 +346,8 @@ many such isomorphisms; this gives~(1). For~(3), if an accepted direct
 interaction has a link on a cycle, its covers give infinitely many classes
 (Fact~\ref{fact:covers}); and an admissible tree over a plain programme has
 no automorphism but the identity (Lemma~\ref{lem:rigidity}), so
-\cond{rigid} holds and Theorem~\ref{thm:closure}(3) applies. The same lemma
-gives \cond{rigid} when $P^{\cp}_A$ has finitely many classes. Item~(2)
+\cond{rigid} holds and Theorem~\ref{thm:closure}(3) applies. Covers and the
+same lemma give \cond{rigid} when $P^{\cp}_A$ has finitely many classes. Part~(2)
 follows from~(1), and, for one class, from~(3). Lean proves the theorem.
 
 \paragraph{Tests.}
@@ -478,7 +478,7 @@ other hypothesis on $P$ is needed.
 $Q$ is a plain programme with no literal on $A$, so it is free of $A$. The
 first statement is the staging theorem (Theorem~\ref{thm:staging}) with
 $X := P$, executed first on $A$, $W := Q$, and the second stage on $B = A
-\cup B$; the others are Theorem~\ref{thm:forgetting}(1) and~(3). Lean
+\cup B$; the others are Theorem~\ref{thm:forgetting}(1) to~(3). Lean
 proves the statements with the groups forgotten.
 \end{proof}
 
@@ -491,12 +491,13 @@ $Q$ cannot be dropped, since labels and obligations do not undo
 competition: for $P := [\sy b^+] + [\sy b^-]$ and $Q := [\sy b^-, \sy d]$,
 both stages on $\{\sy b\}$, the plain residual $[\sy d]$ of the direct
 execution is lost (Appendix~\ref{plain:app-maximality}). When $Q$ uses the
-symbols
-executed first, the residual programme agrees with the direct execution on
-sets under \cond{separated} alone, and on counts with \cond{rigid}
+symbols executed first, with both stages on all symbols, the residual
+programme with its groups forgotten agrees with the direct execution on
+sets under \cond{separated} alone, and on counts with \cond{rigid} as well
 (Remark~\ref{rem:B2prime}). Under the library's semantic separation and
 normalisation, labels and obligations are redundant, and plain staging
-agrees with the direct execution (Proposition~\ref{prop:redundancy}).
+agrees with the direct execution on sets
+(Proposition~\ref{prop:redundancy}).
 % status: by hand, proof in the paper
 
 So under structural maximality the requirement must be remembered:
@@ -520,7 +521,8 @@ and checks them for $P_H$. We use one form of the first,
 \emph{(R1-obs)}: no accepted interaction over the representation and a
 context has a link on a private symbol. It holds for $P_H$
 (Corollary~\ref{cor:survivors}) and for the stub encodings below, and fails
-for the module itself, whose private links are executed again.
+for the module itself as soon as one of its classes has a private link,
+which is then executed again.
 
 \paragraph{Stubs.}
 Can a plain list make a literal required without ever being linked
@@ -553,9 +555,8 @@ The proof (Appendix~\ref{app:representations}) uses only these two facts:
 no accepted interaction contains a stub, and, outside the symbol $g$, the
 stubs make required exactly what the expressions of $S$ make required.
 
-With $g$ not executed, the stub of an expression that nothing links to
-would be a class of its own: stubs encode the obligations for a final
-execution. With them, a module is represented by a plain programme when its
+With $g$ not executed, the stub of a literal with no partner would be a
+class of its own: stubs encode the obligations for a final execution. With them, a module is represented by a plain programme when its
 values are its labels, and by its labelled residuals otherwise.
 
 \begin{theorem}[Labelled and ground stubs]\label{thm:B2}\label{thm:B1}
@@ -584,7 +585,7 @@ free of $H$ (Proposition~\ref{prop:private-execution} and
 Lemma~\ref{lem:pruning}). Theorem~\ref{thm:stubs} then replaces the public
 literals by stubs, and forgetting the groups keeps the residuals, and the
 counts when the private classes are trees
-(Theorem~\ref{thm:forgetting}(1) and~(3)). For a ground module each value is
+(Theorem~\ref{thm:forgetting}(1) to~(3)). For a ground module each value is
 its label. Appendix~\ref{app:representations} gives the details.
 
 The obligations are needed even when each value is its own label, because
@@ -599,7 +600,8 @@ on a fresh private symbol, and a one-literal list whose argument carries
 the substitution from the labels to the values. Merging the two, which every
 accepted interaction links, gives the labelled list back
 (Proposition~\ref{prop:gadget}); every class that uses a gadget contains
-its private link, so the gadget fails (R1-obs). With gadgets, plain
+its private link, so the gadget fails (R1-obs) as soon as a class uses
+it. With gadgets, plain
 contexts decide contextual equivalence on sets
 (Corollary~\ref{cor:plain-contexts}).
 
@@ -706,9 +708,10 @@ residuals, $\emptyconf$, from two classes against one.
 (Example~\ref{ex:sealing}) against $T = [\sy c^-, \sy m]$, with the plain
 residuals of each side on the right. The union has two classes. Sealed, the
 link uses the fresh private symbol $h$, the module no longer offers $\sy
-c^+$ to $T$, and $T$ is a class of its own. With stubs, the module is the
-empty list; the $\sy c^-$ of $T$ is complementary to the $\sy c^+$ of a stub
-(dotted), so it is required, and no accepted interaction contains a stub.}
+c^+$ to $T$, and $T$ is a class of its own. With stubs, the module becomes
+the empty list and two stubs; the $\sy c^-$ of $T$ is complementary to the
+$\sy c^+$ of a stub (dotted), so it is required, and no accepted
+interaction contains a stub.}
 \label{plain:fig-sealing}
 \end{figure}
 
@@ -747,8 +750,12 @@ eligibility does not repair competition: in the triple $\mathcal{A}^* :=
 ([\sy c^-, \sy d], [\sy c^+] + [\sy c^-], G)$, sealing the middle part with
 stubs loses the plain residual $[\sy d]$ (Appendix~\ref{app:limits}). When
 every class that links the two literals of a live public link has no
-unlinked occurrence, and every such link lies on a cycle, both outcomes
-occur on sets, and which one holds is open (Question~\ref{q:cycle}). So
+unlinked occurrence, and every such link lies on a cycle, a plain context
+separates some such links, while the identity wire $[\sy c^+, \sy c^-]$
+is executed invisibly against every plain context in which $\sy c$ occurs
+only in the literals $\sy c^+$ and $\sy c^-$
+(Appendix~\ref{app:limits}); in general, which outcome holds is open
+(Question~\ref{q:cycle}). So
 ``no internal link left'' can only mean ``no private link left'', which is
 why a module is represented by its execution on its private symbols,
 $P_H$.
@@ -756,13 +763,13 @@ $P_H$.
 \paragraph{With variables, a plain programme needs an internal
 link.}\label{sec:variables}
 Can a plain programme stand for a module whose plain residual was
-instantiated by a private link? Let $P_{\mathrm{I}} := [\sy a^+(x), \sy
+instantiated by a private link? Let $P^{\mathrm{int}} := [\sy a^+(x), \sy
 b^+(x)] + [\sy b^-(\sy 0)] + [\sy a^-(y), \sy c^+(y)]$, with $\sy a$ and $\sy
 b$ private, $\sy c$ public, and constants $\sy 0$ and $\sy 1$. Its one class
 links the three lists and has the plain residual $[\sy c^+(\sy 0)]$; against
 $[\sy c^-(\sy 1)]$ the expression $\sy c^+(y)$ is required and cannot be
 linked, and no class remains. The plain list $[\sy c^+(\sy 0)]$ would stay a
-class there, so a plain programme that stands for $P_{\mathrm{I}}$ needs a
+class there, so a plain programme that stands for $P^{\mathrm{int}}$ needs a
 link (Proposition~\ref{prop:variables}). In general, a plain residual $C$ of
 $P_{\Sym}$ is \emph{instantiation-witnessed} by a plain context $T'$ when no
 literal of $T'$ is complementary to a literal of $C$, and $C$ is not a plain
@@ -843,15 +850,16 @@ must be remembered?
   conditions \cond{keeps partners} and \cond{finds partners} are
   irredundant (Proposition~\ref{prop:irredundance}), sealing a public link
   loses eligibility (Theorem~\ref{thm:C0}), and a plain programme needs a
-  link for each instantiation-witnessed plain residual and a partner for
-  each literal that a context makes required (Proposition~\ref{prop:LB}).
+  link in every class whose plain residual is instantiation-witnessed, and
+  a partner for every literal $\ell$ that the module makes required in the
+  context $[\ell]$ (Proposition~\ref{prop:LB}).
 \item[The symmetries.] They are needed for counts and weights under both
   completions: \cond{rigid} cannot be dropped from
   Theorem~\ref{thm:closure}(3), and the weights are forced
-  (Proposition~\ref{prop:weights-forced}). A plain programme that keeps the
-  counts across a symmetric boundary needs a cycle of private links, where
-  the residual programme with its groups needs none
-  (Proposition~\ref{prop:symmetric}). For counts, the
+  (Proposition~\ref{prop:weights-forced}). Across one symmetric boundary,
+  every plain programme of the kind stated that keeps the counts needs a
+  cycle of private links, where the residual programme with its groups
+  needs none (Proposition~\ref{prop:symmetric}). For counts, the
   characters of Section~\ref{sec:context} can replace the groups, and they
   compose; that they are exactly what contexts see is proved only under
   completeness, on one-sided literal families.
