@@ -235,8 +235,9 @@ the list $L$ with $\sigma$ applied to its values and its labels kept, is a
   representative $L$ is the formal sum $K^\gr := \sum_\nu K_\nu$, where
   $K_\nu$ is the labelled configuration of $L[\nu]$, over the ground
   substitutions $\nu$ of $L$. The grounding $F^\gr$ of a formal sum $F$ of
-  terms $f z^n K$, with $f$ a nonnegative real number or $\infty$, replaces
-  each $K$ by $K^\gr$, coefficientwise, with $0 \cdot \infty = 0$.
+  terms $z^n K$, with coefficients that are nonnegative real numbers or
+  $\infty$, replaces each $K$ by $K^\gr$, coefficientwise, with
+  $0 \cdot \infty = 0$.
 \end{enumerate}
 \end{definition}
 
@@ -431,13 +432,13 @@ required on $B$, since $x$ and $\nil$ have a common instance, and no link
 is admissible, since all the labels have the same sign. So no interaction
 is complete: $X_B$ and its grounding are empty, and so is $(X^\gr)_B$, as
 Theorem~\ref{thm:grounding} says. In the grounding with ground labels, the
-clause $[\sy a^-(g)]$, for $g \in \Herb$, has the label $\sy a^-(g)$. Its
+clause $[\sy a^-(t)]$, for $t \in \Herb$, has the label $\sy a^-(t)$. Its
 only possible partner among the obligations is $\sy a^+(\nil)$, and it is
-complementary to it only when $g = \nil$, since ground terms have a common
-instance only when they are equal. For $g \neq \nil$ the interaction with
+complementary to it only when $t = \nil$, since ground terms have a common
+instance only when they are equal. For $t \neq \nil$ the interaction with
 one instance of this clause is connected, solvable and complete, with
 nothing to link. So the grounding with ground labels has an execution with
-infinitely many classes, with the residuals $[\sy a^-(g)]$, while the
+infinitely many classes, with the residuals $[\sy a^-(t)]$, while the
 grounding of $X_B$ is empty. Requirement is closed under generalisation
 (Lemma~\ref{lem:descent}), not under instantiation, and ground labels
 instantiate the labels.
@@ -457,8 +458,8 @@ have isomorphic residual programmes, and $\mu(X_B) = \mu(X'_B) = z^2
 That of $X'$, on the instances $v$ and $v'$, has the equation $y_v \eqd
 y'_{v'}$, a tidy principal unifier sends $y_v$ to $y'_{v'}$, and $y'_{v'}$
 is a hidden parameter, since the residual is empty. Accordingly,
-$(X^\gr)_B$ has one class, while $(X'^\gr)_B$ has one class for each $g
-\in \Herb$, which links $[\sy a^+(g)]$ to $[\sy a^-(g)]$: the coefficient
+$(X^\gr)_B$ has one class, while $(X'^\gr)_B$ has one class for each $t
+\in \Herb$, which links $[\sy a^+(t)]$ to $[\sy a^-(t)]$: the coefficient
 of $z^2 \emptyconf$ is $1$ in $\mu((X^\gr)_B)$ and $\infty$ in
 $\mu((X'^\gr)_B)$. The residual programme forgets the number of hidden
 parameters of each class; with these numbers,

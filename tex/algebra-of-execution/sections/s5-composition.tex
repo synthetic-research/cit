@@ -233,10 +233,10 @@ such operators with coefficients, and two facts about them carry the proofs
 of this section.
 
 \begin{lemma}[Contractions selected by labels]\label{lem:selected}
-Let $\Phi$ and $\Psi$ be sets of edges of $\Graph_{\Sym}$, and $B$ a set
+Let $\Phi$ and $\Phi'$ be sets of edges of $\Graph_{\Sym}$, and $B$ a set
 of symbols.
 \begin{enumerate}
-\item $\D_\Phi \D_\Psi = \D_\Psi \D_\Phi$.
+\item $\D_\Phi \D_{\Phi'} = \D_{\Phi'} \D_\Phi$.
 \item $\cp_{B,R} \, \D_\Phi = \D_\Phi \, \cp_{B,R}$ if every edge of
   $\Phi$ is free or has its symbol outside $B$.
 \end{enumerate}
@@ -248,7 +248,7 @@ commutes with $\Dfree_\tau$, also on the symbols of $B$.
 
 Both parts are read pair by pair (Appendix~\ref{composition:app-selected}).
 By Lemma~\ref{lem:stages}, contracting a pair keeps the labels of the other
-occurrences, so it does not change which later pairs $\Phi$ or $\Psi$
+occurrences, so it does not change which later pairs $\Phi$ or $\Phi'$
 selects, and~(1) is the proof of Proposition~\ref{prop:laws}(1). A pair
 selected as in~(2) contains no occurrence required on $B$, so contracting it
 neither creates nor removes one.
