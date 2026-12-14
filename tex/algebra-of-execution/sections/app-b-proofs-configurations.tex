@@ -1,2 +1,127 @@
 % Part A writes this file.
-% A subsection of Appendix B (proofs), for this part's sections, if needed.
+% ---------------------------------------------------------------------------
+\subsection{Proofs for Sections 2 and 3}\label{configurations:proofs}
+% ---------------------------------------------------------------------------
+
+\subsubsection{Tidy unifiers}\label{configurations:proofs-tidy}
+
+\begin{proof}[Proof of Fact~\ref{fact:tidy}]
+(1) The unification algorithm computes an idempotent principal unifier
+\cite{Robinson1965}, \cite{BaaderSnyder2001} whose domain and values involve
+only variables of $E$, since no rule of the algorithm introduces a variable.
+
+(2) Since both are principal, $\theta' = \theta\sigma$ and
+$\theta = \theta'\sigma'$ for some substitutions $\sigma$ and $\sigma'$. For
+$x \in V$ the substitution $\sigma\sigma'$ fixes the term $x[\theta]$, since
+$x[\theta][\sigma\sigma'] = x[\theta'][\sigma'] = x[\theta]$, hence each of
+its variables. Let $W$ be the set of the variables of the terms $x[\theta]$,
+$x \in V$; it lies in $V$, since $\theta$ is tidy. For $y \in W$ the term
+$y[\sigma]$ is a variable, since a substitution sends a symbol to itself and
+a pair to a pair, and $(y[\sigma])[\sigma'] = y$; and $y_1[\sigma] =
+y_2[\sigma]$ gives $y_1 = y_2$. So $\sigma$ maps $W$ injectively to
+variables, and these lie in $V$, since they occur in the values
+$x[\theta'] = x[\theta][\sigma]$ and $\theta'$ is tidy. As $V$ is finite,
+$\sigma$ restricted to $W$ extends to a renaming $\rho$ that permutes $V$ and
+fixes every other variable. Then $\theta'$ and $\theta\rho$ agree on $V$,
+where $x[\theta]$ has its variables in $W$, and outside $V$, where $\theta$,
+$\theta'$ and $\rho$ are the identity.
+\end{proof}
+
+\subsubsection{Contraction along a matching is well defined}%
+\label{configurations:proofs-matching}
+
+Let $L$ represent $K$, let $M$ be a solvable matching on $B$ of $L$, and let
+$L'$ be a variant of $L$, by a bijection $s$ of positions, a renaming of
+the values and a renaming of each label. Extend the renaming of the values
+to a permutation $\rho$ of the variables. Complementarity is unchanged when
+a label is renamed, so $s$ carries the pairs of $L$ admissible on $B$ to
+those of $L'$, and $M$ to a matching $sM$ of $L'$; the equation of the image
+of a pair is the equation of the pair with $\rho$ applied, so $E(sM) =
+E(M)[\rho]$. The substitution $\rho^{-1}\theta_M\rho$ is a tidy principal
+unifier of $E(M)[\rho]$:
+\begin{itemize}
+\item it unifies, since $t[\rho][\rho^{-1}\theta_M\rho] = t[\theta_M][\rho]$
+  for every term $t$;
+\item it is principal: if $\sigma$ unifies $E(M)[\rho]$, then $\rho\sigma$
+  unifies $E(M)$, so $\rho\sigma = \theta_M\sigma'$ for some $\sigma'$, and
+  $\sigma = (\rho^{-1}\theta_M\rho)(\rho^{-1}\sigma')$;
+\item it is tidy: the variables of $E(M)[\rho]$ are those of $E(M)$ renamed
+  by $\rho$; a variable outside them is sent by $\rho^{-1}$ outside those of
+  $E(M)$, fixed by $\theta_M$, and sent back by $\rho$; a variable among
+  them is sent by $\rho^{-1}\theta_M$ to a term in the variables of $E(M)$,
+  and by $\rho$ to one in theirs.
+\end{itemize}
+With it, the value of $\ctr{L'}{sM}$ at $s(r)$ is $e_r[\rho][\rho^{-1}
+\theta_M\rho] = e_r[\theta_M][\rho]$, and its label is the label of $L$ at
+$r$, renamed; so $\ctr{L'}{sM}$ is a variant of $\ctr{L}{M}$. Another tidy
+principal unifier of $E(M)$ is $\theta_M\rho'$ for a renaming $\rho'$
+(Fact~\ref{fact:tidy}(2)), which renames all the values of $\ctr{L}{M}$ by
+$\rho'$. So the labelled configuration $\ctr{K}{M}$ depends neither on the
+list nor on the unifier.
+
+\subsubsection{Separate factors}\label{configurations:proofs-separate}
+
+\begin{proof}[Proof of Lemma~\ref{lem:separate}]
+The pairs of $M_1$ and of $M_2$ are disjoint and keep their labels, so
+$M_1 \cup M_2$ is a matching on $B$ of the concatenation, and the
+concatenation represents $K_1 K_2$, since the values of $L_1$ and $L_2$
+share no variable. A unifier of $E(M_1) \cup E(M_2)$ unifies each part.
+Conversely, suppose that both parts are solvable, and let $\theta_j$ be a
+tidy principal unifier of $E(M_j)$ (Fact~\ref{fact:tidy}(1)); for
+$M_j = \emptyset$ it is the identity. The unifier $\theta_1$ fixes every
+variable outside $E(M_1)$, in particular those of the values of $L_2$, so
+$E(M_2)[\theta_1] = E(M_2)$. By Fact~\ref{fact:staged}(2), the composite
+$\theta_1\theta_2$ is a principal unifier of $E(M_1) \cup E(M_2)$; it is
+tidy, as in the proof of Lemma~\ref{lem:stages}. On a value of $L_1$ it
+acts as $\theta_1$, whose values have their variables in $L_1$, which
+$\theta_2$ fixes; on a value of $L_2$ it acts as $\theta_2$. The labels are
+kept. So the contraction of the concatenation along $M_1 \cup M_2$ is the
+concatenation of $\ctr{L_1}{M_1}$ and $\ctr{L_2}{M_2}$, whose values have
+their variables in $L_1$ and in $L_2$ respectively: it represents the
+product $(\ctr{K_1}{M_1}) \, (\ctr{K_2}{M_2})$. The last statement is the
+case $M_2 = \emptyset$.
+\end{proof}
+
+\subsubsection{Labels and values}\label{configurations:proofs-labels}
+
+\begin{proof}[Proof of Lemma~\ref{lem:labels-values}]
+Let $\{p, q\}$ be admissible on $B$ and solvable. Its labels are
+complementary literals $f^s(t')$ and $f^{\bar s}(u')$ with $f \in B$, so by
+(W1) its values are $f^s(t)$ and $f^{\bar s}(u)$ with $t$ and $u$ instances
+of $t'$ and $u'$, and $t \eqd u$ has a unifier: the values form a solvable
+pair on $B$. Conversely, let the values be $f^s(t)$ and $f^{\bar s}(u)$, with
+$f \in B$ and a unifier $\sigma$ of $t \eqd u$. By (W1) the labels are
+literals $f^s(t')$ and $f^{\bar s}(u')$ with $t = t'[\theta]$ and
+$u = u'[\theta']$, so $t'[\theta\sigma] = u'[\theta'\sigma]$ and the labels
+are complementary: the pair is admissible, and solvable. Now let $M$ be a set
+of disjoint pairs of positions. If $M$ is a solvable matching on $B$ of $K$,
+the values at each of its pairs are literals on $B$ with opposite signs, by
+(W1), so $M$ is a matching on $B$ of $\Forget(K)$, with the same equations.
+If $M$ is a solvable matching on $B$ of $\Forget(K)$, a unifier of $E(M)$
+solves each of its pairs, so each pair is admissible in $K$, by the first
+part, and the equations are again the same. The two contractions apply the
+same tidy principal unifier to the same values, and the labelled one also
+keeps the labels, which $\Forget$ forgets.
+\end{proof}
+
+\subsubsection{Projections}\label{configurations:proofs-projections}
+
+\begin{proof}[Proof of Proposition~\ref{prop:closure}]
+(1) The occurrences of a product $K K'$ are those of $K$ and of $K'$, with
+their labels, so $K K'$ has an occurrence required on $B$ exactly when $K$
+or $K'$ has one, and the unit has none: $\cp_{B,R}$ is multiplicative and
+keeps the unit, so it is an algebra homomorphism, and its image is a
+subalgebra. It keeps or kills each configuration, so it is idempotent. A
+configuration survives $\cp_{B,R}$ and $\cp_{B',R}$ exactly when it has no
+required occurrence on $B$ and none on $B'$, that is, none on $B \cup B'$.
+The projection does not change labels, so it maps $\Lam_L$ into itself.
+(2) A product $K K'$ is $B$-free exactly when both $K$ and $K'$ are; so
+$\cp_B$ is an idempotent homomorphism onto $\Free{B}$, and a product with a
+factor that is not $B$-free is not $B$-free, so $\Ideal{B}$ is an ideal. The
+composite is as in~(1).
+(3) By (W1), a value is a literal on $B$ exactly when its label is. Under the
+hypothesis on $R$, the occurrences of $K$ required on $B$ are therefore those
+whose values are literals on $B$, so $\cp_{B,R}$ keeps $K$ exactly when
+$\Forget(K)$ is $B$-free, and both sides are $\Forget(K)$ or both are $\zs$.
+Completeness satisfies the hypothesis for every $K$.
+\end{proof}
