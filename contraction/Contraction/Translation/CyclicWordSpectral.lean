@@ -359,9 +359,8 @@ theorem toMatrix_eq_diagonal_of_eigenbasis {V X : Type*}
   rw [LinearMap.toMatrix_apply, h j, map_smul]
   by_cases hij : i = j
   · subst j
-    simp [Module.Basis.repr_self_apply, Matrix.diagonal_apply]
-  · have hji : j ≠ i := Ne.symm hij
-    simp [Module.Basis.repr_self_apply, Matrix.diagonal_apply, hij, hji]
+    simp
+  · simp [hij]
 
 end Spectral
 end CyclicWord
