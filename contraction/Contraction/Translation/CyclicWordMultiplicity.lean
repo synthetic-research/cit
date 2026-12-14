@@ -1,5 +1,6 @@
 import TranscendentalSyntax.Execution.CyclicWordStates
-import Contraction.Translation.CyclicWord
+import Mathlib.Data.Finite.Card
+import Mathlib.Data.Finset.Basic
 
 /-!
 # Bounded multiplicity of rooted ground paths
