@@ -147,11 +147,11 @@ theorem normalized_powerSum_average [Fintype J] (lam : J → ℂ) (j₀ : J)
         (∑ n ∈ Finset.range N, (lam j / lam j₀) ^ n) / (N : ℂ))
         atTop (𝓝 (if lam j = lam j₀ then (1 : ℂ) else 0)) := by
     by_cases hj : lam j = lam j₀
-    · rw [if_pos hj, hj, div_self hne]
+    · rw [ite_eq_left hj, hj, div_self hne]
       refine tendsto_const_nhds.congr' ?_
       filter_upwards [eventually_gt_atTop (0 : ℕ)] with N hN
       simp [Nat.ne_of_gt hN, nsmul_eq_mul]
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
       apply geometric_average_tendsto_zero
       · rw [norm_div]
         exact (div_le_iff₀ (norm_pos_iff.mpr hne)).2 (by simpa using hmax j)
@@ -186,7 +186,9 @@ theorem maximal_norm_lt_one_of_harmonic_finite [Fintype J] (lam : J → ℂ) (j�
   have hnorm (n : ℕ) : ‖∑ j, (lam j / lam j₀) ^ n‖ ≤ a n := by
     have he : (∑ j, (lam j / lam j₀) ^ n) =
         (∑ j, lam j ^ n) / lam j₀ ^ n := by
-      simp only [div_pow, div_eq_mul_inv, Finset.sum_mul]
+      simp_rw [div_pow]
+      rw [div_eq_mul_inv, Finset.sum_mul]
+      simp only [div_eq_mul_inv]
     rw [he, norm_div, norm_pow]
     exact div_le_self (ha n) (one_le_pow₀ hbig)
   have hzero : Tendsto B atTop (𝓝 0) := by
