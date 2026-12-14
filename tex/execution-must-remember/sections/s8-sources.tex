@@ -338,16 +338,17 @@ while ES2022's execution keeps saturated diagrams, which may expose
 coloured rays with no partner. Transplanted to our calculus, with
 catch-all clauses for every symbol, explicit forms make every literal
 required, so that their projection keeps exactly the classes with no
-unlinked literal, the \emph{closed part} of execution, which is
-completeness on all symbols. It is closed for literals only: Girard's
-closed diagrams have no free ray at all, and his strong normalisation
-excludes correct ones \cite[p.~8]{Girard2017TS1}. Staging by symbols and
-staging by parts agree on the closed part, on sets, the latter under
+unlinked literal, the \emph{complete part} of execution, which is
+completeness on all symbols. Only literals must be linked there, while
+Girard's closed diagrams have no free ray at all, and his strong
+normalisation excludes correct ones \cite[p.~8]{Girard2017TS1}. Staging by
+symbols and staging by parts agree on the complete part, on sets, the
+latter under
 \cond{separated} alone when the first stage is executed under structural
 maximality and the catch-alls are added to its output; and the stubs of
 Theorem~\ref{thm:stubs} are catch-all clauses restricted to a module's own
 literals (Proposition~\ref{prop:explicit-forms}). So explicit forms
-reconstruct compositionally the closed normal form of TS~I, not ES2022's
+reconstruct compositionally the normal form of TS~I, not ES2022's
 execution. On counts, staging by parts can still differ by witness
 symmetry: Example~\ref{ex:symmetry} satisfies \cond{separated}, and none of
 its plain residuals has a literal.

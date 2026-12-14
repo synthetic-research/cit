@@ -22,9 +22,11 @@ our notation: $P + Q$ combines plain programmes, $0$ is the empty
 programme, $\sy c^s$ is the literal $\sy c^s(\nil)$, and $\sy d$ in
 $[\sy d]$ is a plain term.
 
-The completion is structural maximality throughout. It is ES2022's
-saturation (Fact~\ref{fact:maximality}), and ES2022's execution on a
-selection closed under $\op$ is structural maximality on its symbols % sources' notation
+The completion is structural maximality throughout, except in the last
+paragraph, on Maestracci's thesis, whose saturation is our completeness.
+Structural maximality is ES2022's saturation
+(Fact~\ref{fact:maximality}), and ES2022's execution on a selection closed
+under $\op$ is structural maximality on its symbols % sources' notation
 (Appendix~\ref{app:es2022}). For a plain programme $P$ and a set of symbols
 $A$, $r(P_A)$ is the plain programme of the plain residuals of the classes
 of $P$ on $A$, one clause for each class (Definition~\ref{def:forget}), and
@@ -590,3 +592,107 @@ the thesis's Theorem~64.10, since its one link is dual for $A \cup B$ but
 for neither $A$ nor $B$ (\leanref{F3}). ES2022's further statements on
 tests, and its statements on types and on completeness, are examined in the
 companion paper~\compIII.
+
+\paragraph{Maestracci's staging laws.}
+Maestracci's thesis studies ``the star model, defined in Eng's thesis''
+\cite[Abstract]{Maestracci2025}. Its Chapter~4, which it describes as based
+on a joint article with Eng and Seiller, keeps colours as static locations,
+apart from the terms \cite[pp.~114--115]{Maestracci2025}. Its diagrams
+record which ray each link uses, as our interactions do (``the need for
+injections $\delta_v$ for all vertices $v$ of a diagram''
+\cite[p.~139]{Maestracci2025}), and its execution is a multiset
+\cite[p.~130]{Maestracci2025}. Its saturation is our completeness
+(Definition~\ref{def:completion}), not ES2022's: a diagram is saturated for
+a set $C$ of colours when none of its free rays has a colour in $C$, % sources' notation
+whether or not that ray has a partner \cite[p.~126 and Def.~431,
+p.~128]{Maestracci2025}. So $[\sy c^+(\sy a)] + [\sy c^-(\sy b)]$, whose
+two literals are not complementary, executes to no clause there, as under
+completeness, and to both clauses under structural maximality; with all
+symbols selected, the interactions kept there are those whose plain
+residuals have no literal, as in Girard's normal forms
+(Section~\ref{sec:explicit-forms}). For this execution the thesis states
+staging by symbols and staging by parts \cite[Def.~469, p.~141, and
+pp.~142--143]{Maestracci2025}; as its executions are multisets, the two laws
+say, in our notation,
+\begin{leftdisplay}
+&\#\bigl(r((r(P^{\cp}_A))^{\cp}_B)\bigr) = \#\bigl(r(P^{\cp}_{A \cup B})\bigr)
+  && \text{for disjoint } A \text{ and } B,\\
+&\#\bigl(r((r(P^{\cp}_A) + Q)^{\cp}_B)\bigr) =
+  \#\bigl(r((P + Q)^{\cp}_B)\bigr)
+  && \text{for } A \subseteq B,
+\end{leftdisplay}
+the second when no edge of colour in $A$ of the dependency graph joins $P$
+and $Q$. Its proofs establish both laws for sets of plain residuals, with no
+premise such as our \cond{keeps partners in plain residuals}
+(Proposition~\ref{prop:symbols}). In Lean, the first law holds on sets of
+plain residuals for any two sets of symbols, disjoint or not, and the
+second when no literal of $Q$ has a symbol in $A$ (\cond{private}), a
+premise stronger than his (Section~\ref{sec:closure}, \leanref{C2}).
+
+Its Figure~4.8, whose first example has the stars of ES2022's Figure~32,
+shows why the premise of the second law is needed: ``stars from two
+distinct constellations want to access the same ray''
+\cite[p.~140]{Maestracci2025}, which is the competition and consumption of
+Section~\ref{sec:mechanisms}. Counting classes, as its multisets do, both
+laws fail, by witness symmetry, which completeness does not remove. The
+clauses of Example~\ref{ex:symmetry}, taken as one programme, give the plain
+residual $[\sy a, \sy d]$ twice when executed on $\{\sy b\}$ and then on
+$\{\sy e\}$, with the plain residuals of the first stage fed back, and once
+when executed on $\{\sy e\}$ and then on $\{\sy b\}$, or on both symbols at
+once. With the programmes $P$ and $Q$ of that example, $A = \{\sy b\}$ and
+$B = \{\sy b, \sy e\}$, they meet the premise of the second law, whose two
+sides give $[\sy a, \sy d]$ twice and once. These counts are the same under
+completeness and under structural maximality. Lean proves those of the
+second law under both completions (\leanref{F15}, \leanref{C5}), and, for
+the first law, the same failure on another programme, whose second stage
+repeats the symbol of the first (\leanref{C5}); the order $\sy e$ then
+$\sy b$, and the identification of our classes with the thesis's multisets,
+are by hand. The step that fails is the claim that reduction, our collapse,
+and expansion are mutually inverse: ``these two processes, reduction and
+expansion, are dual to one another'' \cite[p.~143]{Maestracci2025}.
+Expansion is onto, under \cond{separated}, \cond{keeps partners} and
+\cond{finds partners} for structural maximality
+(Theorem~\ref{thm:surjection}) and, under completeness, when the symbols
+executed first are private (\cond{private}), as they are in staging by
+symbols (\leanref{F37}). But its fibre over a class consists of the classes
+of the reattachments, so it is one-to-one exactly at the staged classes
+where $\rigex$ holds, for instance everywhere under \cond{rigid}
+(Proposition~\ref{prop:split}); the fibres are proved in Lean for both
+completions (\leanref{F39}). So the thesis proves the laws on sets under
+completeness; we also study ES2022's saturation, structural maximality, and
+ask when the laws hold, on sets and on counts. We found in its Chapter~4 no
+counterpart of the residual programme, of the staging theorem
+(Theorem~\ref{thm:staging}), or of Lemma~\ref{lem:rigidity},
+Proposition~\ref{prop:rig-finite}, Corollary~\ref{cor:finite} and the
+results of Section~\ref{sec:limits}, nor the observations listed as not
+found in the paragraph \emph{What the sources diagnose}; its Chapter~5
+concerns interaction graphs, like the work of Maestracci and Seiller in
+Section~\ref{sec:related-ig}. Its Section~4.4.1 shows that an execution
+that builds correct diagrams from the ground up is not confluent, because it
+may not terminate, and cites Girard's invisible stars
+(Section~\ref{sec:explicit-forms}) among the attempts to repair this, of
+which ``none are considered to be completely satisfactory''
+\cite[p.~176]{Maestracci2025}.
+% status: Lean: the laws on sets under completeness (C2), the counts of the
+% second law (F15, C5), the first law's failure on the witness of F17 (C5),
+% expansion onto (F37), the fibres (F39), at main 8438f77d; by hand: the
+% order e then b, and the identification of classes with the thesis's
+% multisets
+% Maestracci's thesis, pp. 114-144 and 175-176. The free rays of colour in
+% C are defined on p. 126, after Def. 424; staging is the Theorem
+% "Church-Rosser / Confluence" and the union law the Corollary "Partial
+% pre-execution", both on p. 143, written with the thesis's own symbols for
+% execution and union, the second "up to reordering of indices"; here its
+% sets of colours C and D are A and B, its constellations Phi and Phi' are
+% P and Q, and its equality of multisets is read as the same counts. Both
+% proofs hold for the thesis's saturation, on sets of entries. On counts: a
+% diagram chooses a ray index for each edge end (Def. 405, p. 122),
+% diagrams are taken up to the equivalence of Def. 419 (p. 125), which
+% keeps these indices, and execution is the multiset of the correct
+% diagrams (p. 130). For Example ex:symmetry, b then e gives [a, d] from
+% the two cappings of [+e, +e]; e then b gives it from the one 2-cycle of
+% [+b, -b, a] and [+b, -b, d]; both at once give it from the one capped
+% 2-cycle. Figure 4.8 prints values computed with ES2022's saturation: it
+% keeps [-c(r.X)], whose c-ray is unlinked. Under Def. 431, (a) gives
+% [l.X] staged against [l.X] + [r.X] at once, and (b) [X, a] against
+% [X, a] + [X, b], so both remain counterexamples.
