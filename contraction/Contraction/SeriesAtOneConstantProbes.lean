@@ -149,8 +149,101 @@ theorem constant_selected_sign (y : B) (a : Literal (ℕ × B))
   simp only [constantClause,List.mem_cons,List.not_mem_nil,or_false,Item.literal.injEq] at ha
   rcases ha with rfl | rfl
   · have hh := ((SignedInterface.mem_tagged_ports _ _ _).1 hs).1
-    exact (by decide : (0 : ℕ) ≠ 1) hh |>.elim
+    exact False.elim ((by decide : (0 : ℕ) ≠ 1) hh)
   · rfl
+
+
+/-- The generic drop configuration in a specified input copy. -/
+def dropConfig (y : B) (i : ℕ) : Configuration (ℕ × B) :=
+  Configuration.mk (dropClause y i (.var 0))
+
+theorem dropConfig_transport (y : B) (i : ℕ) (p : Equiv.Perm ℕ) :
+    portConfigurationEquiv (Tagged.tagPerm p) (dropConfig y i) =
+      dropConfig y (p i) := rfl
+
+theorem dropConfig_avoids (y : B) (Q : SignedInterface B) {i j : ℕ}
+    (hij : i ≠ j) :
+    ∀ a : Literal (ℕ × B), Item.literal a ∈ representative (dropConfig y i) →
+      a.symbol ∉ (Q.tagged j).ports := by
+  intro a ha hs
+  have hv := configuration_eq_iff_clauseVariant.1 (mk_representative (dropConfig y i))
+  obtain ⟨b,hb,he,_⟩ := instanceOf_signed_symbol hv.1 ha
+  change Item.literal b ∈ dropClause y i (.var 0) at hb
+  simp only [dropClause,List.mem_singleton,Item.literal.injEq] at hb
+  subst b
+  have ht := ((SignedInterface.mem_tagged_ports Q j _).1 hs).1
+  exact hij ((congrArg Prod.fst he).trans ht)
+
+/-- A positive generic-drop coefficient after composing with the
+constant probe reflects a positive coefficient in the original
+arrow, whenever its counit is the generic drop. This is now stated
+in the fixed-copy categorical hom types, not a common-layout model. -/
+theorem constant_reflect_drop [DecidableEq B] (y : B) {Q : SignedInterface B}
+    (h : Tagged.Arrow (Y y) Q) (omega : Tagged.Arrow Q SignedInterface.empty)
+    (hc : Tagged.compose h omega = d y)
+    (hk : (Tagged.compose (k y) h).1 (dropConfig y 0) ≠ 0) :
+    h.1 (dropConfig y 0) ≠ 0 := by
+  let S := (Tagged.shiftRight h).1
+  let W := fun s : ℕ × B => s ∈ (Q.tagged 2).ports
+  let A := fun s : ℕ × B => s ∈ ((Y y).tagged 1).ports
+  let T := portSeries (Tagged.tagPerm (Tagged.stepPerm.trans Tagged.stepPerm)) omega.1
+  let D := oneClause (dropClause y 1 (.var 0))
+  have he : execute (oneClause (constantClause y 0 1) + S) A (dropConfig y 0) ≠ 0 := by
+    change portSeries (Tagged.tagPerm Tagged.returnPerm)
+      (execute (oneClause (constantClause y 0 1) + S) A) (dropConfig y 0) ≠ 0 at hk
+    have hf : portConfigurationEquiv (Tagged.tagPerm (Base := B) Tagged.returnPerm)
+        (dropConfig y 0) = dropConfig y 0 := by
+      rw [dropConfig_transport,Tagged.returnPerm_zero]
+    rwa [← hf, portSeries_apply] at hk
+  have hw : execute (S + T) W = D := by
+    have hh := Tagged.compose_transport h omega Tagged.stepPerm (Equiv.swap 0 1)
+      (by decide) (by decide)
+    rw [hc] at hh
+    change portSeries (Tagged.tagPerm (Equiv.swap 0 1))
+      (oneClause (dropClause y 0 (.var 0))) =
+        execute (S + T) (fun s => s ∈ (Q.tagged (Tagged.stepPerm 1)).ports) at hh
+    rw [oneClause_transport,Tagged.stepPerm_one] at hh
+    exact hh.symm
+  have hn : S (dropConfig y 1) ≠ 0 := by
+    apply execute_add_centre_reflect_drop
+      (fun _ : PUnit.{v+1} => constantClause y 0 1) (fun _ => 1)
+      S T D A W (dropClause y 0 (.var 0)) (dropConfig y 1) .pos
+      (fun _ => constant_selected y)
+      (fun _ => constant_selected_sign y)
+    · intro b hb ha
+      exact (by decide : (2 : ℕ) ≠ 1)
+        (((SignedInterface.mem_tagged_ports Q 2 b).1 hb).1.symm.trans
+          ((SignedInterface.mem_tagged_ports (Y y) 1 b).1 ha).1)
+    · intro b hb hW
+      simp only [dropClause,List.mem_singleton,Item.literal.injEq] at hb
+      subst b
+      exact (by decide : (0 : ℕ) ≠ 2)
+        ((SignedInterface.mem_tagged_ports Q 2 _).1 hW).1
+    · exact he
+    · exact hw
+    · exact fun C hC => oneClause_support _ C hC
+  change portSeries (Tagged.tagPerm Tagged.stepPerm) h.1 (dropConfig y 1) ≠ 0 at hn
+  have ht : portConfigurationEquiv (Tagged.tagPerm (Base := B) Tagged.stepPerm)
+      (dropConfig y 0) = dropConfig y 1 := by
+    rw [dropConfig_transport,Tagged.stepPerm_zero]
+  rwa [← ht,portSeries_apply] at hn
+
+/-- The generic drop survives any subsequent categorical arrow. -/
+theorem drop_survives_compose [DecidableEq B] (y : B) {Q Z : SignedInterface B}
+    (h : Tagged.Arrow (Y y) Q) (c : Tagged.Arrow Q Z)
+    (hh : h.1 (dropConfig y 0) ≠ 0) :
+    (Tagged.compose h c).1 (dropConfig y 0) ≠ 0 := by
+  have hs := reflected_drop_survives h.1 (Tagged.shiftRight c).1
+    (fun s => s ∈ (Q.tagged 1).ports) (dropConfig y 0) hh
+    (dropConfig_avoids y Q (by decide))
+  change portSeries (Tagged.tagPerm Tagged.returnPerm)
+    (execute (h.1 + (Tagged.shiftRight c).1) (fun s => s ∈ (Q.tagged 1).ports))
+      (dropConfig y 0) ≠ 0
+  have hf : portConfigurationEquiv (Tagged.tagPerm (Base := B) Tagged.returnPerm)
+      (dropConfig y 0) = dropConfig y 0 := by
+    rw [dropConfig_transport,Tagged.returnPerm_zero]
+  rwa [← hf,portSeries_apply]
+
 
 end ConstantProbes
 end SeriesAtOne
