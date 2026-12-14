@@ -195,8 +195,8 @@ components at $h - d' - 1$.
 Let $g_0, \dots, g_n$ be a closed walk of a word $\omega$, and $\theta_k$
 a substitution with $g_{k - 1} = t_{i_k}[\theta_k]$ and $g_k =
 t'_{i_k}[\theta_k]$. As $E_{i_k}$ is balanced, each of its variables has
-the same depth in both arguments, so
-the same substitution $\theta'_k$ serves for both, and the pair
+the same depth in both arguments, so the same substitution $\theta'_k$
+serves for both, and the pair
 \begin{leftdisplay}
 (\trunc{h}{g_{k - 1}}, \trunc{h}{g_k}) = (t_{i_k}[\theta'_k],
   t'_{i_k}[\theta'_k])
@@ -525,16 +525,18 @@ $\omega'$ starting at $k_0$ has the closed walk $g_{k_0}, \dots, g_n, g_1,
 $\omega'$, its stacks are the symbols of the pushes not yet matched, the
 latest on top, over $\bar g_{k_0}$; so a pop never comes when no push is
 waiting, and it finds on top the symbol of the push that it matches, which
-must be its own symbol. So $\omega'$ is well matched, with equal ends. Conversely, if $\omega'$ is
-well matched with equal ends, then, by the same induction, it has a walk
+must be its own symbol. So $\omega'$ is well matched, with equal ends.
+Conversely, if $\omega'$ is well matched with equal ends, then, by the same
+induction, it has a walk
 from $(\kappa, \nil)$, where $\kappa$ is its first end, and the walk ends
 at $(\kappa, \nil)$; so $\omega'$ is solvable, and so is its rotation
 $\omega$ (Proposition~\ref{auto:prop:words}(2)).
 
 \emph{Arches.} A well-matched word cuts uniquely, at the places $k$ with
 $\ell_k = 0$, into \emph{arches}: well-matched words whose excess is
-positive at every place strictly inside. An arch is a level, or a push of a symbol $\sy c$,
-followed by a well-matched word, followed by a pop of $\sy c$, which
+positive at every place strictly inside. An arch is a level, or a push of a
+symbol $\sy c$, followed by a well-matched word, followed by a pop of
+$\sy c$, which
 matches the push. So the matrix $\Xi$, whose entry at $(\kappa, \kappa')$
 is the series $\sum w(\omega) z^{|\omega|}$ over the arches $\omega$ with
 the ends $\kappa$ and $\kappa'$, satisfies
@@ -550,14 +552,16 @@ $n$, so the equation determines $\Xi$, given $\Xi(0) = 0$.
 
 \emph{Rooted words.} Let $\omega$ be a solvable word of length $n$, and
 $k_*$ the largest place in $\{1, \dots, n\}$ at which its excess is least
-among the places $0, \dots, n$; as $\ell_n = \ell_0$, it exists. Its rotation $\omega' := i_{k_* + 1} \cdots i_n i_1
-\cdots i_{k_*}$ is well matched with equal ends, so it is a product of
+among the places $0, \dots, n$; as $\ell_n = \ell_0$, it exists. Its
+rotation $\omega' := i_{k_* + 1} \cdots i_n i_1 \cdots i_{k_*}$ is well
+matched with equal ends, so it is a product of
 arches $\omega_1 \cdots \omega_l$, whose ends chain around the cycle: the
 second end of each is the first of the next, and that of $\omega_l$ is the
 first of $\omega_1$. The places where $\omega'$ cuts are those where the
 excess of $\omega$ is least, shifted; as $k_*$ is the last of them, the
-offset $o := n - k_*$ satisfies $0 \le o < |\omega_1|$. Conversely, from such arches
-and an offset $0 \le o < |\omega_1|$, the word that $\omega_1 \cdots
+offset $o := n - k_*$ satisfies $0 \le o < |\omega_1|$. Conversely, from
+such arches and an offset $0 \le o < |\omega_1|$, the word that $\omega_1
+\cdots
 \omega_l$ becomes when its first $o$ letters are moved to its end has
 these arches and this offset. This bijection keeps the weight, so
 \begin{leftdisplay}
@@ -800,8 +804,9 @@ $L = \infty$. Cut each interval $[d_{k - 1}, d_k)$, with $d_0 := 0$, into
 finitely many disjoint intervals $[n' 2^{-l}, (n' + 1) 2^{-l})$, and let
 $\Lang$ be the set of the words of length $l$ on the letters $\sy 0$ and
 $\sy 1$ that write these numbers $n'$ in base $2$. The intervals are
-disjoint, so no word of $\Lang$ is a prefix of another, and $\sum_{\eta \in \Lang} 2^{-|\eta|}$ is their total length,
-$1 - e^{-L}$. The set $\Lang$ is listed by an algorithm, so it is
+disjoint, so no word of $\Lang$ is a prefix of another, and $\sum_{\eta \in
+\Lang} 2^{-|\eta|}$ is their total length, $1 - e^{-L}$. The set $\Lang$ is
+listed by an algorithm, so it is
 $\mathrm{Halt}(M)$ for a machine $M$ computed from the sequence, and $P_M$
 has the scalar $-\log e^{-L} = L$.
 

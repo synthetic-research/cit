@@ -155,7 +155,7 @@ closing the cycle asks only for $t_\omega \eqd t'_\omega$.
 \begin{theorem}[The symbolic automaton]\label{thm:automaton}
 Let $P$ be a programme of balanced rules, over the symbols of \PaperIII,
 with weights in $[0, \infty)$, and $h$ the largest height of an argument
-of its rules.
+of its rules, or $0$ if it has none.
 \begin{enumerate}
 \item Every product $E_\omega$ is a balanced flow on $\sy a$ whose
   arguments have height at most $h$ and whose symbols occur in the rules of
@@ -200,8 +200,9 @@ words $1 \cdots 1$, and $n \, a_n = w_1^n$.
 
 Balance is what keeps the states finite. In \PaperIII, Example ``A
 counter'', the middle clause $[\sy a^-(y), \sy a^+(\sy s(y))]$ is a rule
-that is not balanced, and the products of its words $1 \cdots 1$ are the
-flows $[\sy a^-(y), \sy a^+(\sy s^n(y))]$, all distinct.
+that is not balanced. Taken alone, as the rule $1$, its words $1 \cdots 1$
+of length $n$ have the products $[\sy a^-(y), \sy a^+(\sy s^n(y))]$, all
+distinct.
 
 % ---------------------------------------------------------------------------
 \subsection{A finite set of ground terms}\label{auto:sec:support}
@@ -216,8 +217,9 @@ programme, a term can be cut off without breaking a step.
 \begin{lemma}[A finite set of ground terms]\label{lem:truncation}
 Let $P$ be a programme of balanced rules, over the symbols of \PaperIII,
 with any weights, $h$ the largest height of an
-argument of its rules, $\Sym_P$ the set of the symbols that occur in these
-arguments, and $K$ the set of the ground terms of height at most $h$ whose
+argument of its rules, or $0$ if it has none, $\Sym_P$ the set of the
+symbols that occur in these arguments, and $K$ the set of the ground terms
+of height at most $h$ whose
 symbols lie in $\Sym_P \cup \{\nil\}$.
 \begin{enumerate}
 \item Each rule acts on ground terms as a partial function: from each
@@ -314,8 +316,8 @@ In the example, $h = 0$ and $K = \{\nil, \sy c, \sy d\}$. The first rule
 steps from each element of $K$ to itself, and the second from $\sy c$ to
 $\sy d$; so $\Omega = w_1 T_1 + w_2 T_2$, with $T_1$ the identity matrix
 and $T_2$ the matrix of the step $(\sy c, \sy d)$, and $\trace(\Omega^n) =
-3 w_1^n = |K| \, n \, a_n$. The walks see the word $1 \cdots 1$ three times, once at each
-ground term (Figure~\ref{auto:fig:example}).
+3 w_1^n = |K| \, n \, a_n$. The walks see the word $1 \cdots 1$ three times,
+once at each ground term (Figure~\ref{auto:fig:example}).
 
 \begin{figure}[t]
 \centering
@@ -359,7 +361,7 @@ the steps of its rules on $K = \{\nil, \sy c, \sy d\}$; the word $1 \cdots
 
 A factor $|K|$ is invisible to a test of finiteness. Recall that the
 spectral radius $\specrad(\Omega)$ is the largest modulus of an
-eigenvalue of $\Omega$.
+eigenvalue of $\Omega$, or $0$ if $K$ is empty.
 
 \begin{theorem}[Finiteness]\label{thm:spectral}
 Let $P$, $K$ and $\Omega$ be as in Theorem~\ref{thm:bridge}. Then $\mval <
@@ -441,8 +443,8 @@ every directed weighted graph $G$ and small $|z|$, with $\zeta_G$ the
 product of $(1 - w(\nu) z^{|\nu|})^{-1}$ over the prime closed paths $\nu$
 and $\Omega_G$ the matrix that sums the weights of parallel edges
 \cite[Proposition~1.13]{Seiller2024Zeta}. For ground rules, $\Omega_G =
-\Omega$ and $\zeta = \zeta_G$: a prime closed path is a solvable cyclic word that
-is not a power, and $\mval(z)$ sums $w(\nu)^d z^{d|\nu|}/d$ over these
+\Omega$ and $\zeta = \zeta_G$: a prime closed path is a solvable cyclic word
+that is not a power, and $\mval(z)$ sums $w(\nu)^d z^{d|\nu|}/d$ over these
 words $\nu$ and the numbers $d \ge 1$ (Proposition~\ref{auto:prop:words}).
 
 What changes for symbolic rules? Finiteness survives, through the bridge
@@ -652,7 +654,8 @@ A solvable word, rotated to a point where its stack is lowest, cuts there
 into \emph{arches}, which never go below their start: a level, or a push,
 arches one level up, and the matching pop. The entry $\Xi(\kappa,
 \kappa')$ is the weighted series of the arches from $\kappa$ to $\kappa'$,
-and counting rooted words with the position of their first letter gives $\mval(z) = \sum_{k \ge 1} \trace(\Xi^k)/k$
+and counting rooted words with the position of their first letter gives
+$\mval(z) = \sum_{k \ge 1} \trace(\Xi^k)/k$
 (Appendix~\ref{app:proofs-automaton}). No balanced programme behaves so:
 there a finite scalar forces the radius of convergence to be at least
 $1/\specrad(\Omega) > 1$ (Theorem~\ref{thm:spectral}).
