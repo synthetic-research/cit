@@ -260,13 +260,13 @@ theorem degreewise_weight [Finite ι] [Field k] [CharZero k]
   have hcard := card_filter_class P.clause (· ∈ A) n w hwlen
   change ((s.filter fun z => f z = f w).card) = _ at hcard
   rw [hcard, classWeight_word]
-  simpa only [f, hwlen, div_eq_mul_inv] using classWeight_div_autCard P A w
+  simpa only [f, hwlen, div_eq_mul_inv, classWeight_word] using classWeight_div_autCard P A w
 
 /-- The degree-n coefficient of the original weighted execution is
 the harmonic rooted-word sum supported on the empty configuration.
 No new scalar evaluation or analytic summation is assumed. -/
 theorem coeff_weightedExecution_wordSum [Finite ι] [DecidableEq ι]
-    [DecidableEq Symbol] [Field k] [CharZero k]
+    [Field k] [CharZero k]
     (P : Family k Symbol ι) (A : Set Symbol) (p : Symbol)
     (R : ι → Term Symbol × Term Symbol) (hp : p ∈ A)
     (hP : P.clause = programme p R) (hd : ∀ i, P.degree i = 1) (n : Nat) :
@@ -295,7 +295,7 @@ theorem coeff_weightedExecution_wordSum [Finite ι] [DecidableEq ι]
 /-- Augmenting the existing weighted execution gives exactly the
 harmonic rooted-word coefficient. -/
 theorem coeff_augmented_wordSum [Finite ι] [DecidableEq ι]
-    [DecidableEq Symbol] [Field k] [CharZero k]
+    [Field k] [CharZero k]
     (P : Family k Symbol ι) (A : Set Symbol) (p : Symbol)
     (R : ι → Term Symbol × Term Symbol) (hp : p ∈ A)
     (hP : P.clause = programme p R) (hd : ∀ i, P.degree i = 1) (n : Nat) :
@@ -324,13 +324,14 @@ theorem wordSum_nonneg [Finite ι] (P : Family ℝ Symbol ι) (A : Set Symbol)
 /-- The existing extended scalar evaluation of hiding is the harmonic
 series of accepted indexed words. The value may be infinite. This uses
 valueAtOne, not evaluation of a formal power series at an element. -/
-theorem valueAtOne_hide_wordSum [Finite ι] [DecidableEq ι] [DecidableEq Symbol]
+theorem valueAtOne_hide_wordSum [Finite ι]
     (P : Family ℝ Symbol ι) (A : Set Symbol) (p : Symbol)
     (R : ι → Term Symbol × Term Symbol) (hp : p ∈ A)
     (hP : P.clause = programme p R) (hd : ∀ i, P.degree i = 1) :
     valueAtOne (seriesAugmentation (hide ℝ A P.programme)) =
       ∑' n : Nat, ENNReal.ofReal
         ((∑ w ∈ wordsOfLength P.clause (· ∈ A) n, (w.val.map P.weight).prod) / (n : ℝ)) := by
+  classical
   rw [P.hide_programme A, valueAtOne]
   exact tsum_congr fun n => congrArg ENNReal.ofReal
     (coeff_augmented_wordSum P A p R hp hP hd n)
