@@ -32,3 +32,4 @@ import Contraction.SymmetricHiding.Isomorphisms
 import Contraction.SymmetricHiding.Adequacy
 import Contraction.SymmetricHiding.Selection
 import Contraction.SeriesAtOne
+import Contraction.SeriesAtOneIdentity
