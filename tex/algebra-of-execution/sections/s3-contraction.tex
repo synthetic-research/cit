@@ -1,2 +1,327 @@
 % Part A writes this file.
+% ===========================================================================
 \section{Contraction}\label{sec:contraction}
+% ===========================================================================
+
+Which single operation performs the links of an execution? The
+configuration $K := [\sy b^+, \sy b^-, \sy e^+]$ has one pair on $\sy b$,
+and linking it leaves $[\sy e^+]$. Two copies, $K^2 = [\sy b^+, \sy b^-,
+\sy e^+, \sy b^+, \sy b^-, \sy e^+]$, have four pairs on $\sy b$: one inside
+each copy, and two that join the copies. Each leaves
+$[\sy b^+, \sy b^-, \sy e^+, \sy e^+]$
+(Figure~\ref{contraction:fig-pair}). Removing one pair, applying its
+principal unifier, and summing over all the pairs is a linear operator, and
+its exponential makes every set of links at once
+(Proposition~\ref{prop:matching}). We call it contraction, as in tensor
+calculus and in Wick's theorem, where two indices or two fields are paired
+and removed; it is not the structural rule of linear logic that bears the
+same name.
+
+\begin{definition}[Contraction operator]\label{def:contraction}
+For a set of symbols $B$ and a labelled configuration $K$, the
+\emph{contraction operator} sums the contractions of $K$ along its pairs that
+are admissible on $B$ and solvable, in a list of $K$:
+\begin{leftdisplay}
+\D_B K := \sum_{\substack{P \text{ admissible on } B\\ \text{and
+  solvable}}} \ctr{K}{P}.
+\end{leftdisplay}
+It extends linearly to $\Lam$ and coefficientwise to $\series{\Lam}$. On
+$\Alg$, $\D_B K$ sums $\ctr{K}{P}$ over the solvable pairs $P$ on $B$ of the
+configuration $K$.
+\end{definition}
+
+A variant of the list carries the admissible solvable pairs to those of the
+variant, and their contractions to the same labelled configurations
+(Section~\ref{configurations:matchings}), so $\D_B$ is well defined, and
+\begin{leftdisplay}
+&\D_B \emptyconf = \zs, \quad \D_B K = \zs \text{ when } K \text{ has no
+  occurrence on } B, \qquad \D_\emptyset = 0,\\
+&\D_{B \cup B'} = \D_B + \D_{B'} \qquad (B \cap B' = \emptyset).
+\end{leftdisplay}
+Each contraction removes two occurrences on $B$ and keeps the others with
+their labels, so $\D_B^k K = \zs$ once $2k$ exceeds the number of
+occurrences on $B$ in $K$: the operator is locally nilpotent, and $e^{\D_B}
+:= \sum_k \D_B^k / k!$ is defined on $\series{\Lam}$. It keeps every label
+it does not remove, so it maps $\Lam_L$ into itself for every set of labels
+$L$.
+
+\begin{example}[Contractions]\label{ex:contractions}
+Below, $\sy d(x, y)$ and $\sy f(x)$ are terms, and configurations without
+labels are contracted in $\Alg$.
+\begin{leftdisplay}
+\D_{\sy b} [\sy b^+, \sy b^-, \sy e^+] &= [\sy e^+],\\
+\D_{\sy b} [\sy b^+(x), \sy b^-(y), \sy d(x, y)] &= [\sy d(x, x)]
+  \qquad \text{by } y \mapsto x,\\
+\D_{\sy c} [\sy c^+(x), \sy c^-(\sy f(x))] &= \zs
+  \qquad \text{since } x \eqd \sy f(x) \text{ has no unifier},\\
+\D_{\sy c} \bigl([\sy c^+(x)] \, [\sy c^-(\sy f(x))]\bigr) &= \emptyconf
+  \qquad \text{by } x \mapsto \sy f(y),\\
+\D_{\sy b} \bigl([\sy b^+, \sy b^-, \sy e^+]^2\bigr) &=
+  4 \, [\sy b^+, \sy b^-, \sy e^+, \sy e^+].
+\end{leftdisplay}
+In the last line the four pairs are the two inside the factors and the two
+that join them. In $\Lam$ the labels stay as they were written while the
+values are instantiated, as in Figure~\ref{configurations:fig-labelled}:
+\begin{leftdisplay}
+\D_{\sy c} \, [\lab{\sy c^-(x)}{\sy c^-(x)}, \lab{\sy e^+(x)}{\sy e^+(x)},
+  \lab{\sy c^+(\sy a)}{\sy c^+(\sy a)}]
+  = [\lab{\sy e^+(\sy a)}{\sy e^+(x)}].
+\end{leftdisplay}
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+% (a) the four pairs of K^2 on b
+\node[ts note, anchor=east] at (-3mm, 0) {(a)};
+\node[ts star=3, anchor=west] (k1) at (0, 0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\node[ts star=3, anchor=west] (k2) at (24mm, 0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\draw[ts link] (k1.one north) to[bend left=70]
+  node[ts colour, above] {$\sy b$} (k1.two north);
+\draw[ts link] (k2.one north) to[bend left=70]
+  node[ts colour, above] {$\sy b$} (k2.two north);
+\draw[ts link] (k1.one south) to[bend right=40]
+  node[ts colour, below] {$\sy b$} (k2.two south);
+\draw[ts link] (k2.one south) to[bend left=40] (k1.two south);
+\draw[ts arrow] ($(k2.east) + (4mm, 0)$) --
+  node[ts colour, above] {$\D_{\sy b}$} ++(10mm, 0) coordinate (o1);
+\node[ts note, anchor=west] at ($(o1) + (2mm, 0)$)
+  {$2 \, [\sy e^+] \, K + 2 \, [\sy b^+, \sy b^-, \sy e^+, \sy e^+]$\\[2pt]
+   $= 4 \, [\sy b^+, \sy b^-, \sy e^+, \sy e^+]$};
+% (b) a fusion is a resolution step
+\begin{scope}[yshift=-25mm]
+\node[ts note, anchor=east] at (-3mm, 0) {(b)};
+\node[ts star=2, anchor=west] (f) at (0, 0)
+  {$\sy c^+(x)$\nodepart{two}$\sy d(x)$};
+\node[ts star=1, anchor=west] (g) at (30mm, 0) {$\sy c^-(\sy a)$};
+\node[ts block, fit=(f)] {};
+\node[ts block, fit=(g)] {};
+\draw[ts link] (f.one north) to[bend left=30]
+  node[ts colour, above] {$\sy c$} (g.north);
+\draw[ts arrow] ($(g.east) + (5mm, 0)$) --
+  node[ts colour, above=1pt] {fusion on $\sy c$} ++(22mm, 0)
+  coordinate (o2);
+\node[ts star=1, anchor=west] at ($(o2) + (3mm, 0)$) {$\sy d(\sy a)$};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Contracting a pair: the four pairs on $\sy b$ of $K^2$, where
+$K = [\sy b^+, \sy b^-, \sy e^+]$. Each arc is one term of
+$\D_{\sy b}(K^2)$. The two arcs above lie inside a copy and give
+$2 \, \D_{\sy b}(K) \, K$; the two below join the copies and give the
+fusion bracket $\fus{K}{K}_{\sy b} = 2 \, [\sy b^+, \sy b^-, \sy e^+,
+\sy e^+]$. (b) The fusion bracket of $[\sy c^+(x), \sy d(x)]$ and
+$[\sy c^-(\sy a)]$ (dashed) has the one term that links them, $[\sy
+d(\sy a)]$: the resolvent of the two clauses on $\sy c$.}
+\label{contraction:fig-pair}
+\end{figure}
+
+A pair inside a connected configuration contracts it; a pair whose ends
+lie in two factors of a product joins them. The second kind is measured by
+the failure of $\D_B$ to be a derivation.
+
+\begin{definition}[Fusion bracket]\label{def:fusion}
+The \emph{fusion bracket} of $F, G \in \series{\Lam}$ is
+\begin{leftdisplay}
+\fus{F}{G}_B := \D_B(F G) - \D_B(F) \, G - F \, \D_B(G),
+\end{leftdisplay}
+and the same formula defines it on $\series{\Alg}$.
+\end{definition}
+
+\begin{proposition}[Fusion is binary resolution]\label{prop:fusion}
+For labelled configurations $K_1$ and $K_2$, $\fus{K_1}{K_2}_B$ is the sum of
+$\ctr{(K_1 K_2)}{P}$ over the pairs $P$ of $K_1 K_2$ that are admissible on
+$B$ and solvable, with one end in $K_1$ and the other in $K_2$. For
+configurations without labels, each term is obtained from $K_1$ and $K_2$ by
+binary resolution without factoring, the case of Robinson's resolution
+principle with one literal from each clause \cite{Robinson1965}.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The admissible pairs of $K_1 K_2$ lie in $K_1$, in $K_2$, or across. A pair
+$P$ in $K_1$ is admissible and solvable in $K_1 K_2$ exactly when it is in
+$K_1$, and its contraction is $(\ctr{K_1}{P}) K_2$, by
+Lemma~\ref{lem:separate}; these terms make $\D_B(K_1) K_2$, and those in
+$K_2$ make $K_1 \D_B(K_2)$. Resolution on the literals $f^+(t)$ of $K_1$ and
+$f^-(u)$ of $K_2$, renamed apart, removes them and applies a principal
+unifier of $t \eqd u$ to the rest \cite{Robinson1965}.
+\end{proof}
+
+How far is $\D_B$ from a derivation? Its bracket measures the failure, and
+the bracket is itself a derivation in each argument. A linear operator $\D$
+with $\D(1) = 0$ whose bracket is a derivation in each argument is what
+Grothendieck calls a differential operator of order at most two
+\cite[\S16.8]{EGAIV4}, like the Laplacian; a derivation is one of order at
+most one.
+
+\begin{proposition}[Contraction is of order two]\label{prop:order-two}
+\leavevmode
+\begin{enumerate}
+\item For labelled configurations $K_1$, $K_2$ and $K_3$, the admissible
+  pairs of $K_1 K_2 K_3$ lie inside one factor or join two, and
+  \begin{leftdisplay}
+  \D_B(K_1 K_2 K_3) &= \D_B(K_1) K_2 K_3 + K_1 \D_B(K_2) K_3
+    + K_1 K_2 \D_B(K_3)\\
+  &\quad + \fus{K_1}{K_2}_B K_3 + \fus{K_1}{K_3}_B K_2
+    + \fus{K_2}{K_3}_B K_1.
+  \end{leftdisplay}
+\item The fusion bracket is symmetric and a derivation in each argument:
+  for $F, G, H \in \series{\Lam}$,
+  \begin{leftdisplay}
+  \fus{F}{G}_B = \fus{G}{F}_B, \qquad
+  \fus{F}{G H}_B = \fus{F}{G}_B H + G \fus{F}{H}_B.
+  \end{leftdisplay}
+\end{enumerate}
+So $\D_B$ is a differential operator of order at most two in
+Grothendieck's sense, with $\D_B(1) = \zs$. The same holds on
+$\series{\Alg}$.
+\end{proposition}
+% status: by hand, proof in the paper; computed, check C5 of Appendix A for
+% unlabelled configurations
+
+\begin{proof}
+(1) The values of $K_1$, $K_2$ and $K_3$ are apart. By
+Lemma~\ref{lem:separate}, a pair $P$ inside $K_1$ contracts $K_1 K_2 K_3$ to
+$(\ctr{K_1}{P}) K_2 K_3$, and a pair with one end in $K_1$ and the other in
+$K_2$ contracts it to $(\ctr{(K_1 K_2)}{P}) K_3$; by
+Proposition~\ref{prop:fusion} the latter terms sum to $\fus{K_1}{K_2}_B
+K_3$. The other cases are the same.
+(2) Symmetry holds since the product is commutative. By~(1) and the
+definition of the bracket,
+\begin{leftdisplay}
+\fus{K_1}{K_2 K_3}_B &= \D_B(K_1 K_2 K_3) - \D_B(K_1) K_2 K_3
+  - K_1 \D_B(K_2 K_3)\\
+&= \fus{K_1}{K_2}_B K_3 + \fus{K_1}{K_3}_B K_2 + \fus{K_2}{K_3}_B K_1
+  - K_1 \fus{K_2}{K_3}_B\\
+&= \fus{K_1}{K_2}_B K_3 + K_2 \fus{K_1}{K_3}_B,
+\end{leftdisplay}
+since $\D_B(K_2 K_3) = \D_B(K_2) K_3 + K_2 \D_B(K_3) + \fus{K_2}{K_3}_B$ by
+definition, and the terms with $\D_B(K_j)$ cancel. Both sides are bilinear
+and continuous in each degree, which gives~(2). For a linear operator $\D$
+with $\D(1) = 0$ and bracket $\{\cdot, \cdot\}$, the second commutator of
+$\D$ with the multiplications by $a$ and $b$ is the operator
+\begin{leftdisplay}
+c \mapsto \D(a b c) - a \D(b c) - b \D(a c) + a b \D(c)
+  = \{a, b c\} - b \{a, c\},
+\end{leftdisplay}
+which sends $1$ to $\{a, b\}$. Order at most two asks that it be linear
+over the algebra, that is, the multiplication by $\{a, b\}$; this holds
+exactly when the bracket is a derivation in its second argument. The proof
+on $\Alg$ is the same, with solvable pairs on $B$ in place of admissible
+solvable ones.
+\end{proof}
+
+Contraction keeps labels, commutes with itself, and leaves alone what has
+nothing on the contracted symbols.
+
+\begin{proposition}[Laws of contraction]\label{prop:laws}
+For sets of symbols $B$ and $B'$, a requirement set $R$, and
+$F, G \in \series{\Lam}$:
+\begin{leftdisplay}
+&\textup{(1)} && \D_B \D_{B'} = \D_{B'} \D_B,\\
+&\textup{(2)} && \cp_{B,R} \, \D_{B'} = \D_{B'} \, \cp_{B,R} && \text{if }
+  B \cap B' = \emptyset,\\
+&\textup{(3)} && \D_B(F G) = \D_B(F) \, G, \quad \fus{F}{G}_B = \zs
+  && \text{if } G \text{ has no occurrence on } B.
+\end{leftdisplay}
+The same laws hold on $\series{\Alg}$, with the completeness projection
+in~(2) and $G \in \series{\Free{B}}$ in~(3).
+\end{proposition}
+% status: partly Lean: on the unlabelled algebra, Contraction.contraction_comm
+% (1), Contraction.closure_comp_contraction (2, completeness) and
+% Contraction.contraction_mul_of_mem_free (3, the first identity), at main
+% 5614c167; by hand: the labelled forms and the fusion identity, proof in the
+% paper; computed, check C5 of Appendix A for unlabelled configurations
+
+\begin{proof}
+(1) Let $K$ be a labelled configuration. By Lemma~\ref{lem:stages}, a pair
+$Q$ of $\ctr{K}{P}$ is a pair of $K$ disjoint from $P$, with the same labels,
+solvable in $\ctr{K}{P}$ exactly when $\{P, Q\}$ is solvable in $K$, and then
+$\ctr{(\ctr{K}{P})}{Q} = \ctr{K}{\{P, Q\}}$. So
+\begin{leftdisplay}
+\D_{B'} \D_B K = \sum_{(P, Q)} \ctr{K}{\{P, Q\}},
+\end{leftdisplay}
+over the ordered pairs with $P$ admissible on $B$, $Q$ admissible on $B'$,
+$P \cap Q = \emptyset$ and $\{P, Q\}$ solvable. The same set of terms gives
+$\D_B \D_{B'} K$. (2) A contraction on $B'$ removes two occurrences on
+$B'$, hence none on $B$, and keeps the labels of the others. So the
+occurrences required on $B$ relative to $R$ are the same before and after,
+and $\D_{B'}$ maps the configurations kept by $\cp_{B,R}$ to combinations of
+such configurations, and the others to combinations of others. (3) For
+labelled configurations $K$ and $K'$, with no occurrence on $B$ in $K'$,
+every admissible pair on $B$ of $K K'$ lies in $K$, and contracts $K K'$ to
+$(\ctr{K}{P}) K'$, by Lemma~\ref{lem:separate}. On $\Alg$ the same arguments
+apply to literals in place of occurrences.
+\end{proof}
+
+The factorials of the exponential count orders of contraction, and nothing
+else.
+
+\begin{proposition}[Matching identity]\label{prop:matching}
+For a labelled configuration $K$ and $k \ge 0$, and hence in total,
+\begin{leftdisplay}
+\frac{\D_B^k}{k!} K &= \sum_{\substack{M \text{ solvable matching on } B\\
+  |M| = k}} \ctr{K}{M},\\
+e^{\D_B} K &= \sum_{M \text{ solvable matching on } B} \ctr{K}{M}.
+\end{leftdisplay}
+The same holds on $\Alg$.
+\end{proposition}
+% status: partly Lean: on the unlabelled algebra,
+% Contraction.contraction_pow_ofFamily and
+% Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: the
+% labelled form, proof in the paper; computed indirectly, through checks C1 to
+% C3 and L1 of Appendix A
+
+\begin{proof}
+By induction on $k$, with Lemma~\ref{lem:stages} at each step, $\D_B^k K$ is
+the sum of $\ctr{K}{\{P_1, \dots, P_k\}}$ over the sequences of pairwise
+disjoint pairs of $K$, admissible on $B$, whose set is solvable: $P_j$ is an
+admissible, solvable pair of the configuration reached after
+$P_1, \dots, P_{j-1}$ exactly when it is an admissible pair of $K$ disjoint
+from them and $\{P_1, \dots, P_j\}$ is solvable. A solvable matching with $k$
+pairs arises from each of its $k!$ orderings, since every subset of a
+solvable matching is solvable.
+\end{proof}
+
+For $K^2$ above, the matching identity gives $\D_{\sy b}^2(K^2)/2 = 2 \,
+[\sy e^+, \sy e^+]$: the two matchings that link every literal on $\sy b$,
+two loops or one cycle. A matching does not factor into its pairs: whether
+it is solvable is decided neither by its pairs nor by its pairs of pairs
+(Section~\ref{configurations:matchings}). This is where execution with
+variables departs from the ground case of Section~\ref{sec:goi}, where each
+pair contributes on its own.
+
+The labelled and unlabelled operators agree once the labels are forgotten,
+because each value is an instance of its label.
+
+\begin{proposition}[Forgetting the labels]\label{prop:forget}
+For every set of symbols $B$, and with no condition on any obligations,
+\begin{leftdisplay}
+\Forget \circ \D_B = \D_B \circ \Forget, \qquad
+\Forget \fus{G}{H}_B = \fus{\Forget G}{\Forget H}_B
+  \qquad (G, H \in \series{\Lam}).
+\end{leftdisplay}
+\end{proposition}
+% status: by hand, proof in the paper; computed, check L6 of Appendix A
+% (with freezing)
+
+\begin{proof}
+By Lemma~\ref{lem:labels-values}, the pairs of a labelled configuration $K$
+that are admissible on $B$ and solvable are the solvable pairs on $B$ of
+$\Forget(K)$, with $\Forget(\ctr{K}{P}) = \ctr{\Forget(K)}{P}$. The bracket
+follows, since $\Forget$ is an algebra homomorphism
+(Proposition~\ref{prop:polynomial}).
+\end{proof}
+
+This is where (W1) is used. On the list $[\lab{\sy c^+}{\sy c^+},
+\lab{\sy c^-}{\sy c^+}]$, which (W1) excludes, $\D_{\sy c}$ would give
+$\zs$, since its labels are not complementary, while $\D_{\sy c}$ of its
+values $[\sy c^+, \sy c^-]$ gives $\emptyconf$.
+
+So $e^{\D_B}$ links a configuration in every solvable way, each set of pairs
+once, and keeps the labels of what it leaves. A requirement projection then
+keeps the outcomes in which every required occurrence is linked. What
+remains is to take the copies first and the connected outcomes last; this
+is the execution formula of Section~\ref{sec:execution}.
