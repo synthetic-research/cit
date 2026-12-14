@@ -214,5 +214,81 @@ theorem expandStar_accepted (P : I → Clause Symbol) (Q : J → Clause Symbol)
   exact ⟨_, hp.1⟩
 
 
+
+/-- Finite selected positions of a single source, including
+repeated literal values at distinct indices. -/
+def SelectedSourcePosition (C : Clause Symbol) (A : Symbol → Prop) :=
+  {p : ℕ // ∃ a : Literal Symbol, C[p]? = some (Item.literal a) ∧ A a.symbol}
+
+theorem selectedSourcePosition_lt (C : Clause Symbol) (A : Symbol → Prop)
+    (p : SelectedSourcePosition C A) : p.1 < C.length := by
+  obtain ⟨a, ha, _⟩ := p.2
+  exact (List.getElem?_eq_some_iff.1 ha).1
+
+noncomputable def selectedSourcePositionFintype (C : Clause Symbol) (A : Symbol → Prop) :
+    Fintype (SelectedSourcePosition C A) := by
+  classical
+  exact Fintype.ofInjective
+    (fun p : SelectedSourcePosition C A => (⟨p.1, selectedSourcePosition_lt C A p⟩ : Fin C.length))
+    (fun _ _ h => Subtype.ext (congrArg Fin.val h))
+
+/-- A typed source need not supply an enumeration of its selected
+positions. Enumerate the finite subtype, pick one complementary
+leaf for each position, and apply the explicit star construction.
+No choice of numbering is claimed to be canonical yet. -/
+theorem exists_accepted_star (P : I → Clause Symbol) (Q : J → Clause Symbol)
+    (A : Symbol → Prop) (i : I) (k : ℕ)
+    (hpartner : ∀ a : Literal Symbol, Item.literal a ∈ P i → A a.symbol →
+      ∃ j b, (Q j)[k]? = some (Item.literal b) ∧ a.Complementary b ∧ b.arg = Term.var 0)
+    (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k) :
+    ∃ L : List (ℕ × J), (expandStar i L k).Accepted (Sum.elim P Q) A .closed := by
+  classical
+  let S := SelectedSourcePosition (P i) A
+  letI : Fintype S := selectedSourcePositionFintype (P i) A
+  let a : S → Literal Symbol := fun p => Classical.choose p.2
+  have ha (p : S) : (P i)[p.1]? = some (Item.literal (a p)) :=
+    (Classical.choose_spec p.2).1
+  have hs (p : S) : A (a p).symbol := (Classical.choose_spec p.2).2
+  have hchoice (p : S) := hpartner (a p) (List.mem_of_getElem? (ha p)) (hs p)
+  let j : S → J := fun p => Classical.choose (hchoice p)
+  let b : S → Literal Symbol := fun p => Classical.choose (Classical.choose_spec (hchoice p))
+  have hb (p : S) : (Q (j p))[k]? = some (Item.literal (b p)) :=
+    (Classical.choose_spec (Classical.choose_spec (hchoice p))).1
+  have hc (p : S) : (a p).Complementary (b p) :=
+    (Classical.choose_spec (Classical.choose_spec (hchoice p))).2.1
+  have harg (p : S) : (b p).arg = Term.var 0 :=
+    (Classical.choose_spec (Classical.choose_spec (hchoice p))).2.2
+  let e := (Fintype.equivFin S).symm
+  let L := List.ofFn (fun n : Fin (Fintype.card S) => ((e n).1, j (e n)))
+  have hlen : L.length = Fintype.card S := List.length_ofFn
+  let g : Fin L.length → S := fun n => e (Fin.cast hlen n)
+  have hg (n : Fin L.length) : L[n.val] = ((g n).1, j (g n)) := by
+    simp only [L, List.getElem_ofFn, g, Fin.cast]
+  have hginj : Function.Injective g := by
+    intro n m he
+    exact Fin.ext (congrArg Fin.val (e.injective he))
+  have hgsurj : Function.Surjective g := by
+    intro p
+    obtain ⟨n, hn⟩ := e.surjective p
+    exact ⟨Fin.cast hlen.symm n, by simpa [g] using hn⟩
+  refine ⟨L, expandStar_accepted P Q A i L k (a ∘ g) (b ∘ g)
+    ?_ ?_ ?_ (fun n => hs (g n)) (fun n => hc (g n))
+    (fun n => harg (g n)) ?_ hpos⟩
+  · intro n m he
+    apply hginj
+    apply Subtype.ext
+    simpa only [hg] using he
+  · intro n
+    rw [hg]
+    exact ha (g n)
+  · intro n
+    rw [hg]
+    exact hb (g n)
+  · intro p a' hp hsel
+    let q : S := ⟨p, a', hp, hsel⟩
+    obtain ⟨n, hn⟩ := hgsurj q
+    exact ⟨n, by rw [hg, hn]⟩
+
+
 end SeriesAtOne
 end Contraction
