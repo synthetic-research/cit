@@ -209,16 +209,12 @@ are relative to it, and $S_B := \log \E_{B,R}[e^S]$.
 \end{enumerate}
 \end{definition}
 
-These operators are defined for every multiplicity, whatever its support.
-Only finitely many symbols occur in a configuration, so $\D_{m,R} K$ is a
-finite sum; each contraction removes two occurrences, so $\D_{m,R}$ is
-locally nilpotent; it keeps labels; and $\cp_{|m|,R}$ is defined
-for every set of symbols. So, as for $\E_{B,R}$
-(Proposition~\ref{prop:expectation}), the operator $\E_{m,R}$ is linear
-over $\field[\![z]\!]$, keeps the degree in $z$ and sends $e^S$ into
-$1 + z\series{\Lam}$; and it maps $\series{\Lam_L}$ into itself for every
-set of labels $L$, since $\D_{m,R}$ keeps labels and $\cp_{|m|,R}$ maps
-$\Lam_L$ into itself (Proposition~\ref{prop:closure}(1)). Since
+These operators are defined for every multiplicity, whatever its support,
+and $\E_{m,R}$ has the properties of $\E_{B,R}$
+(Proposition~\ref{prop:expectation}): it is linear over
+$\field[\![z]\!]$, keeps the degree in $z$, sends $e^S$ into
+$1 + z\series{\Lam}$, and maps $\series{\Lam_L}$ into itself for every
+set of labels $L$ (Appendix~\ref{composition:app-operators}). Since
 $\D_B = \Dforced_B + \Dfree_B$,
 \begin{leftdisplay}
 &\D_{1_B,R} = \D_B, \qquad \E_{1_B,R} = \E_{B,R}, \qquad S_{1_B} = S_B,
@@ -974,20 +970,19 @@ interaction has no occurrence required on $A$ relative to $\ob(X)$, since
 the interaction is complete, and its labels are labels of $X$; under (P2)
 such an occurrence is not required relative to $O$ either. So
 $\widetilde{X_A} = X_A$, and under (P1) the filter does all the work of
-(P2). When $A \subseteq B$ even the filter is not needed: the clauses it
-removes have an occurrence required on $B$ that nothing can link, and the
-second stage removes them by itself.
+(P2).
 
-\begin{proposition}[Privacy with (P1) alone]\label{prop:p1-alone}
-Let $X$ and $Y$ be programmes finite in each degree, let $A \subseteq B$,
-and let $Y$ satisfy (P1) relative to $A$, with any obligations. Then
+\paragraph{Privacy with (P1) alone.}\label{prop:p1-alone}
+When $A \subseteq B$ even the filter is not needed: the clauses it removes
+have an occurrence required on $B$ that nothing can link, and the second
+stage removes them by itself. So if $X$ and $Y$ are programmes finite in
+each degree, $A \subseteq B$, and $Y$ satisfies (P1) relative to $A$, with
+any obligations, then
 \begin{leftdisplay}
 &\mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((X + Y)_B\bigr),
 \end{leftdisplay}
 where $X_A$ is executed relative to $\ob(X)$, as always.
-\end{proposition}
 % status: by hand, proof in the paper
-
 By Corollary~\ref{cor:filter} with $A \cup B = B$, it suffices to compare
 $X_A + Y$ with $\widetilde{X_A} + Y$. A clause that the filter removes has
 an occurrence whose label is a literal on $A$, required relative to $O$
@@ -1026,19 +1021,10 @@ are not labels.
 \end{example}
 
 The filter repairs parts~(2) and~(3), and cannot repair part~(1), which
-breaks (P1). In~(2), $O = \{\sy c^+, \sy d, \sy c^-\}$ requires the
-occurrence $\sy c^+$ of the one clause of $X_A$, so $\widetilde{X_A} = \zs$
-and, with $B = \emptyset$,
-$\mu(\widetilde{X_A} + Y) = z [\sy d] = \mu((X + Y)_A)$. In~(3), $O$
-contains $\sy c^-$ and so requires $\sy c^+$, and the filter removes the one
-clause $[\sy c^+, \sy e^+]$ of $X_A$. Then $(\widetilde{X_A} + Y)_{\sy e}$
-has no class, since $\sy e^-$ is required, its partner $\sy e^+$ being an
-obligation, and nothing links it: both sides are $\zs$. In~(1) the filter
-finds $X_A = \zs$ already, and $(\widetilde{X_A} + Y)_{\sy c} = \zs$ still
-differs from $z^2 \, \emptyconf$: the partner of $\sy c^+$ sits in $Y$,
-and no filter on the first stage can supply it.
+breaks (P1): there the partner of $\sy c^+$ sits in $Y$, and no filter on
+the first stage can supply it (Appendix~\ref{composition:app-filter-repairs}).
 
-A computation of the same kind shows what the support does. Take $A = \{\sy c\}$,
+A small computation shows what the support does. Take $A = \{\sy c\}$,
 $B = \{\sy c, \sy d\}$, $X = [\sy c^+]$ with the support $\{\sy d^+\}$,
 and $Y = [\sy d^-]$, which satisfies (P1) and (P2). Both sides of
 Theorem~\ref{thm:weighted-staging} are $z [\sy c^+]$: the literal
