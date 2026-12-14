@@ -182,7 +182,7 @@ theorem execute_right [DecidableEq B] (e : PortIso Y Z)
       have hf := hfix (p.symm s).1 (p.symm s).2 (fun hh => hjk (ht.symm.trans hh))
       change p (p.symm s) = p.symm s at hf
       rw [p.apply_symm_apply] at hf
-      rwa [← hf]
+      simpa only [← hf] using hs
     · intro hs
       have ht := ((SignedInterface.mem_tagged_ports Y j _).1 hs).1
       have hf : p s = s := hfix s.1 s.2 (fun hh => hjk (ht.symm.trans hh))
