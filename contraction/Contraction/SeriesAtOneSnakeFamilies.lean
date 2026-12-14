@@ -1,4 +1,5 @@
 import Contraction.SeriesAtOneSnakeLayout
+import Contraction.SeriesAtOneDuality
 import Contraction.SeriesAtOneStructuralNaturality
 
 /-!
