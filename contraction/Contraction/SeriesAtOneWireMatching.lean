@@ -11,7 +11,7 @@ distinct leaves. No choices of principal unifier are involved here.
 
 namespace Contraction
 open TranscendentalSyntax
-open scoped ENNReal
+open scoped ENNReal BigOperators
 
 namespace SeriesAtOne
 
@@ -146,6 +146,46 @@ theorem leafCut_autCard_one (hc' : c < δ.instances.length) :
     rw [hfix] at himage
     have he := (linksMatch_of_admissible h.admissible).linked_unique himage hp'
     exact Fin.ext (congrArg Occurrence.inst he)
+
+
+/-- The product of the weights is exactly the weight of the unique
+ordinary source. This includes zero and infinite centre weights. -/
+theorem leafCut_interactionWeight (w : ι → ℝ≥0∞) (hc' : c < δ.instances.length)
+    (i : ι) (hi : δ.instances[c]? = some (.inl i)) :
+    interactionWeight (Sum.elim w (fun _ => 1)) δ = w i := by
+  classical
+  let c' : Fin δ.instances.length := ⟨c, hc'⟩
+  unfold interactionWeight
+  rw [← Fin.prod_univ_fun_getElem]
+  rw [Finset.prod_eq_single c']
+  · change Sum.elim w (fun _ : κ => 1) δ.instances[c] = w i
+    rw [(List.getElem?_eq_some_iff.1 hi).2]
+    rfl
+  · intro n _ hn
+    have hnc : n.val ≠ c := fun he => hn (Fin.ext he)
+    have hnot : ¬ IsCentre δ n.val :=
+      (hstar n.val n.isLt).resolve_left hnc |>.1
+    have he : ∃ j : κ, δ.instances[n.val]? = some (.inr j) := by
+      have hn' : δ.instances[n.val]? = some δ.instances[n.val] :=
+        List.getElem?_eq_some_iff.2 ⟨n.isLt, rfl⟩
+      cases hj : δ.instances[n.val] with
+      | inl j => exact False.elim (hnot ⟨j, hn'.trans (congrArg some hj)⟩)
+      | inr j => exact ⟨j, hn'.trans (congrArg some hj)⟩
+    obtain ⟨j, hj⟩ := he
+    change Sum.elim w (fun _ : κ => 1) δ.instances[n.val] = 1
+    rw [(List.getElem?_eq_some_iff.1 hj).2]
+    rfl
+  · simp
+
+/-- With unit leaf weights, division by the automorphism order
+does not change the ordinary source weight. -/
+theorem leafCut_groupoidWeight (w : ι → ℝ≥0∞) (hc' : c < δ.instances.length)
+    (i : ι) (hi : δ.instances[c]? = some (.inl i)) :
+    groupoidWeight (Sum.elim w (fun _ => 1)) δ = w i := by
+  unfold groupoidWeight
+  rw [leafCut_interactionWeight c hstar w hc' i hi,
+    leafCut_autCard_one P Q A k c h hc hstar hpos hc']
+  simp
 
 end Matching
 end SeriesAtOne
