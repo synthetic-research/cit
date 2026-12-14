@@ -125,5 +125,141 @@ theorem classWeight_div_autCard [Field k] [CharZero k] (P : Family k Symbol ι)
   rw [← hc]
   ac_rfl
 
+/-! ## Fixed length and scalar residuals -/
+
+/-- A closed interaction in the selected-port two-literal fragment has
+no unlinked items, so its original resolvent is the empty clause. -/
+theorem resolvent_eq_nil [DecidableEq Symbol] (p : Symbol)
+    (R : ι → Term Symbol × Term Symbol) (A : Symbol → Prop) (hp : A p)
+    {δ : TranscendentalSyntax.Interaction ι}
+    (h : δ.Accepted (programme p R) A .closed) :
+    δ.resolvent (programme p R) = [] := by
+  have hu : δ.unlinked (programme p R) = [] := by
+    refine List.eq_nil_iff_forall_not_mem.2 fun o ho => ?_
+    obtain ⟨hm, hne⟩ := TranscendentalSyntax.Interaction.mem_unlinked.mp ho
+    obtain ⟨i, hi, hpos⟩ := TranscendentalSyntax.Interaction.mem_occurrences.mp hm
+    have hk : o.pos < 2 := by simpa [programme] using hpos
+    rcases o with ⟨j, b⟩
+    change b < 2 at hk
+    rcases (show b = 0 ∨ b = 1 by omega) with rfl | rfl
+    · apply hne
+      exact h.complete _ ⟨.neg, p, (R i).1⟩
+        (by simp [TranscendentalSyntax.Interaction.literal,
+          TranscendentalSyntax.Interaction.item, programme, hi]) hp
+    · apply hne
+      exact h.complete _ ⟨.pos, p, (R i).2⟩
+        (by simp [TranscendentalSyntax.Interaction.literal,
+          TranscendentalSyntax.Interaction.item, programme, hi]) hp
+  simp [TranscendentalSyntax.Interaction.resolvent,
+    TranscendentalSyntax.Interaction.resolventWith, hu]
+
+/-- For unit source degrees the existing class degree is word length. -/
+theorem classDegree_eq_length (P : Family k Symbol ι) (A : Set Symbol)
+    (hd : ∀ i, P.degree i = 1) (w : AcceptedWord P.clause (· ∈ A)) :
+    P.classDegree A (wordClass P.clause (· ∈ A) w) = w.val.length := by
+  rw [classDegree_word]
+  have hh : ∀ l : List ι, (l.map P.degree).sum = l.length := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons i l ih => simp [hd, ih, Nat.add_comm]
+  exact hh w.val
+
+/-- Finitely many accepted words have a fixed length over a finite
+index type. The proof counts indexed lists rather than substitutions. -/
+private theorem finite_lengthWords [Finite ι] (P : ι → Clause Symbol)
+    (A : Symbol → Prop) (n : Nat) :
+    {w : AcceptedWord P A | w.val.length = n}.Finite := by
+  classical
+  have hf : (Set.range (List.ofFn : (Fin n → ι) → List ι)).Finite := Set.finite_range _
+  refine (hf.preimage (f := fun w : AcceptedWord P A => w.val)
+    (fun _ _ _ _ h => Subtype.ext h)).subset ?_
+  intro w hw
+  change ∃ f : Fin n → ι, List.ofFn f = w.val
+  have hlen : w.val.length = n := hw
+  rw [← hlen]
+  exact ⟨w.val.get, List.ofFn_get⟩
+
+/-- The finite set of accepted rooted words of length n. -/
+noncomputable def wordsOfLength [Finite ι] (P : ι → Clause Symbol)
+    (A : Symbol → Prop) (n : Nat) : Finset (AcceptedWord P A) :=
+  (finite_lengthWords P A n).toFinset
+
+theorem mem_wordsOfLength [Finite ι] (P : ι → Clause Symbol)
+    (A : Symbol → Prop) (n : Nat) (w : AcceptedWord P A) :
+    w ∈ wordsOfLength P A n ↔ w.val.length = n :=
+  Set.Finite.mem_toFinset _
+
+open scoped Classical in
+/-- Filtering the fixed-length set by an existing execution class
+retains its entire rooted fibre. -/
+theorem card_filter_class [Finite ι] (P : ι → Clause Symbol) (A : Symbol → Prop)
+    (n : Nat) (w : AcceptedWord P A) (hw : w.val.length = n) :
+    ((wordsOfLength P A n).filter fun z => wordClass P A z = wordClass P A w).card =
+      Nat.card (ClassFibre P A w) := by
+  classical
+  let s := (wordsOfLength P A n).filter fun z => wordClass P A z = wordClass P A w
+  let e : ↥s ≃ ClassFibre P A w :=
+    { toFun := fun z => ⟨z.val, (Finset.mem_filter.mp z.property).2⟩
+      invFun := fun z => ⟨z.val, Finset.mem_filter.mpr ⟨
+        (mem_wordsOfLength P A n z.val).mpr (by
+          obtain ⟨f⟩ := (wordClass_eq_iff P A z.val w).mp z.property
+          exact f.instances_length_eq.trans hw), z.property⟩⟩
+      left_inv := fun _ => Subtype.ext rfl
+      right_inv := fun _ => Subtype.ext rfl }
+  change s.card = _
+  rw [← Nat.card_congr e, Nat.card_eq_fintype_card]
+  exact (Fintype.card_coe s).symm
+
+open scoped Classical in
+/-- Under unit source degrees and surjectivity of the word map,
+the existing degree-n classes are exactly the image of the rooted words. -/
+theorem image_wordsOfLength [Finite ι] (P : Family k Symbol ι) (A : Set Symbol)
+    (hd : ∀ i, P.degree i = 1)
+    (hs : Function.Surjective (wordClass P.clause (· ∈ A))) (n : Nat) :
+    (wordsOfLength P.clause (· ∈ A) n).image (wordClass P.clause (· ∈ A)) =
+      (P.finite_classesOfDegree A n).toFinset := by
+  classical
+  ext κ
+  rw [Finset.mem_image, Set.Finite.mem_toFinset]
+  constructor
+  · rintro ⟨w, hw, rfl⟩
+    exact (classDegree_eq_length P A hd w).trans
+      ((mem_wordsOfLength P.clause (· ∈ A) n w).mp hw)
+  · intro h
+    obtain ⟨w, rfl⟩ := hs κ
+    exact ⟨w, (mem_wordsOfLength P.clause (· ∈ A) n w).mpr
+      ((classDegree_eq_length P A hd w).symm.trans h), rfl⟩
+
+/-- The harmonic word sum is the sum of the existing symmetry-weighted
+class contributions of degree n. This is a finite algebraic identity. -/
+theorem degreewise_weight [Finite ι] [Field k] [CharZero k]
+    (P : Family k Symbol ι) (A : Set Symbol) (hd : ∀ i, P.degree i = 1)
+    (hs : Function.Surjective (wordClass P.clause (· ∈ A))) (n : Nat) :
+    (∑ κ ∈ (P.finite_classesOfDegree A n).toFinset,
+      P.classWeight A κ / (P.classAutCard A κ : k)) =
+      (∑ w ∈ wordsOfLength P.clause (· ∈ A) n, (w.val.map P.weight).prod) / (n : k) := by
+  classical
+  let s := wordsOfLength P.clause (· ∈ A) n
+  let f := wordClass P.clause (· ∈ A)
+  have hcomp : (∑ w ∈ s, P.classWeight A (f w)) =
+      ∑ κ ∈ s.image f, ((s.filter fun z => f z = κ).card : k) * P.classWeight A κ := by
+    simpa only [nsmul_eq_mul] using
+      (Finset.sum_comp (fun κ => P.classWeight A κ) f (s := s))
+  rw [← image_wordsOfLength P A hd hs n]
+  change (∑ κ ∈ s.image f, P.classWeight A κ / (P.classAutCard A κ : k)) =
+    (∑ w ∈ s, (w.val.map P.weight).prod) / (n : k)
+  have hweight : (∑ w ∈ s, (w.val.map P.weight).prod) =
+      ∑ w ∈ s, P.classWeight A (f w) :=
+    Finset.sum_congr rfl fun w _ => (classWeight_word P A w).symm
+  rw [hweight, hcomp, Finset.sum_div]
+  refine Finset.sum_congr rfl fun κ hκ => ?_
+  obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hκ
+  have hwlen : w.val.length = n := (mem_wordsOfLength P.clause (· ∈ A) n w).mp hw
+  have hcard := card_filter_class P.clause (· ∈ A) n w hwlen
+  change ((s.filter fun z => f z = f w).card) = _ at hcard
+  rw [hcard, classWeight_word]
+  simpa only [f, hwlen] using classWeight_div_autCard P A w
+
 end CyclicWord
 end Contraction
