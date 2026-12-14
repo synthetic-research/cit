@@ -114,7 +114,8 @@ theorem average_tendsto_zero_of_harmonic_summable (a : ℕ → ℝ)
     (summable_nat_add_iff K).2 hs
   have hrest : (∑ i ∈ Finset.range (N - K), a (K + i)) / (N : ℝ) ≤
       ∑' i : ℕ, g (i + K) := by
-    rw [Finset.sum_div]
+    rw [div_eq_mul_inv, Finset.sum_mul]
+    simp only [← div_eq_mul_inv]
     calc
       _ ≤ ∑ i ∈ Finset.range (N - K), g (i + K) := by
         apply Finset.sum_le_sum
