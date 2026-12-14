@@ -33,4 +33,6 @@ import Contraction.QuantitativeCycle
 import Contraction.QuantitativeFibreSum
 import Contraction.QuantitativeProbeSeries
 import Contraction.QuantitativeTomography
+import Contraction.QuantitativeZeta.NormalForms
 import Contraction.QuantitativeZeta
+import Contraction.QuantitativeZeta.ScannerObservation
