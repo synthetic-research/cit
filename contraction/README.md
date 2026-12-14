@@ -87,6 +87,37 @@ free of `A`, with `U` on `A ∪ B`. They use the frames of
 isomorphism to the isomorphisms of expansions is stated there for two interactions. Example 6.34,
 Remark 6.35 and Corollary 6.36 are not formalised.
 
+## Balanced cyclic-word measurement
+
+The following modules extend the contraction formalisation to the single-selected-port,
+degree-one cyclic fragment of the existing execution calculus. They implement the
+spectral finiteness result developed in [research issue #660](https://github.com/synthetic-research/transcendental-syntax/issues/660);
+they are not claims that the full complexity hierarchy or exact zeta rationality has
+been formalised.
+
+| Module | Formalised result |
+| --- | --- |
+| `Contraction/Translation/CyclicWord.lean` | Automorphisms of an indexed cyclic word are its index-preserving rotations; orbit size times automorphism cardinality equals word length. |
+| `Contraction/Translation/CyclicWordExecution.lean` | The existing execution quotient and symmetry-weighted coefficients agree with rooted accepted indexed words; the degree-one harmonic word sum is the existing measurement at one. |
+| `Contraction/Translation/CyclicWordMultiplicity.lean` | A range-restricted indexed rule has at most one ground successor for a given ground input; a nonempty closed path is determined by its root state, so its witness count is bounded by the finite state cardinality. |
+| `Contraction/Matrix/IndexedTrace.lean` | Calculus-independent expansion of matrix power traces into indexed weighted closed state paths, retaining source-index multiplicity. |
+| `Contraction/Matrix/HarmonicTrace.lean` | Calculus-independent absolute harmonic trace convergence iff complex spectral radius is below one, including the nonnegative real matrix specialisation via complexification. |
+| `Contraction/Translation/CyclicWordTrace.lean` | Transport from bounded ground paths to the matrix trace, comparison by the finite state cardinality, and `valueAtOne_hide_finite_iff_spectralRadius` for the existing hiding scalar. |
+
+The last theorem assumes finite indexed rules, a selected port, the prescribed
+two-literal programme, degree one, nonnegative real weights, a finite alphabet
+with fallback symbol and compatible depth truncation (`Fits`), range restriction,
+and a finite type of bounded ground states. Its radius is taken over the complexified
+weighted adjacency matrix. The conclusion is an equivalence of finiteness, not
+equality of the two scalar values. The core supplies the cyclic-word, bounded-state,
+and truncation results in `TranscendentalSyntax/Execution/CyclicWord*.lean`.
+
+The mathematical proof was checked at commit
+[`a92169f`](https://github.com/synthetic-research/transcendental-syntax/commit/a92169fe8e958fe22146df3cb85e9dc1de55a42d)
+([strict CI](https://github.com/synthetic-research/transcendental-syntax/actions/runs/49254048365)).
+The independent matrix modules are kept outside the first-paper translation directory;
+their declaration names are unchanged.
+
 ## Quantitative contextual observation
 
 The quantitative research formalisation extends the existing weighted execution,
