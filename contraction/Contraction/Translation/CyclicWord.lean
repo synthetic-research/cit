@@ -119,7 +119,11 @@ private theorem shiftToRootedIso_injective (w : List ι) (hn : 0 < w.length) :
   have hh := congrArg (fun a : RootedIso w =>
     (a.2.toEquiv ⟨0, hn⟩ : Nat)) h
   apply Fin.ext
-  simpa [shiftToRootedIso, rotatedIso, Nat.mod_eq_of_lt k.isLt,
+  change (liftRotation (rotatedWord_length w hn k).symm k.val
+    (rotatedWord_preserves w hn k)).toFun 0 =
+    (liftRotation (rotatedWord_length w hn l).symm l.val
+    (rotatedWord_preserves w hn l)).toFun 0 at hh
+  simpa only [liftRotation_toFun, Nat.zero_add, Nat.mod_eq_of_lt k.isLt,
     Nat.mod_eq_of_lt l.isLt] using hh
 
 private theorem shiftToRootedIso_surjective (w : List ι) (hn : 0 < w.length) :
@@ -170,8 +174,10 @@ private theorem shiftToRootedIso_surjective (w : List ι) (hn : 0 < w.length) :
   change (f.toIso (linksAtInstances w) (linksAtInstances z)).toFun j =
     (j.val + k.val) % w.length at hh
   rw [InstanceIso.toIso_toFun_of_lt f _ _ j.isLt] at hh
-  simpa only [shiftToRootedIso, rotatedIso, InstanceIso.ofIso_toEquiv_apply,
-    liftRotation_toFun] using hh.symm
+  change (liftRotation (rotatedWord_length w hn k).symm k.val
+    (rotatedWord_preserves w hn k)).toFun j = (f.toEquiv j : Nat)
+  rw [liftRotation_toFun]
+  exact hh.symm
 
 /-- There are exactly n pairs of a rooted word and an isomorphism
 from the original word of length n. -/
@@ -197,16 +203,20 @@ private noncomputable def rootedIsoProduct (w : List ι) :
       apply InstanceIso.ext
       apply Equiv.ext
       intro j
-      simp [InstanceIso.trans, InstanceIso.symm]
-    rw [hf]
+      change (chosenIso w z).toEquiv ((chosenIso w z).toEquiv.symm (f.toEquiv j)) = _
+      exact Equiv.apply_symm_apply _ _
+    exact congrArg (fun g : InstanceIso (interaction w) (interaction z.val) =>
+      (⟨z, g⟩ : RootedIso w)) hf
   right_inv a := by
     rcases a with ⟨z, f⟩
     have hf : (f.trans (chosenIso w z)).trans (chosenIso w z).symm = f := by
       apply InstanceIso.ext
       apply Equiv.ext
       intro j
-      simp [InstanceIso.trans, InstanceIso.symm]
-    rw [hf]
+      change (chosenIso w z).toEquiv.symm ((chosenIso w z).toEquiv (f.toEquiv j)) = _
+      exact Equiv.symm_apply_apply _ _
+    exact congrArg (fun g : InstanceIso (interaction w) (interaction w) =>
+      (z, g)) hf
 
 /-- The cyclic orbit-stabilizer counting identity: every class of a
 nonempty word meets the rooted words in n / |Aut| elements. -/
