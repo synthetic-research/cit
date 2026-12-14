@@ -1,6 +1,7 @@
 import Contraction.SeriesAtOneIdentity
 import Contraction.WeightedHiding.Support
 import Contraction.WeightedHiding.Adequacy
+import Contraction.SymmetricHiding.Selection
 
 /-!
 # Staging at one
@@ -198,6 +199,63 @@ theorem weightedValueExecution_union_hide (hAB : ∀ s, A s → B s)
 end ValueStaging
 
 
+
+/-- Changing the selection without changing accepted numbered
+interactions preserves the weighted value observation. The quotient
+isomorphism relation is the same on both sides. -/
+theorem weightedValueExecution_selection_congr {ι : Type u} {Symbol : Type v}
+    [DecidableEq Symbol] (Y : EnrichedObject ι Symbol)
+    (A B : Symbol → Prop) (w : ι → ℝ≥0∞) (R : Clause Symbol)
+    (h : ∀ δ, Y.Accepted A δ ↔ Y.Accepted B δ) :
+    weightedValueExecution Y w A R = weightedValueExecution Y w B R := by
+  let e : EnrichedExecution Y A ≃ EnrichedExecution Y B :=
+    Quotient.congr (Equiv.subtypeEquivRight fun δ => h δ) (fun _ _ => Iff.rfl)
+  have hm (δ : TranscendentalSyntax.Interaction ι) (ha : Y.Accepted A δ) :
+      e (EnrichedExecution.mk Y A δ ha) =
+        EnrichedExecution.mk Y B δ ((h δ).1 ha) := rfl
+  have hr (c : EnrichedExecution Y A) :
+      Clause.Variant (EnrichedExecution.resolvent Y A c)
+        (EnrichedExecution.resolvent Y B (e c)) := by
+    obtain ⟨δ, ha, rfl⟩ := EnrichedExecution.exists_mk Y A c
+    rw [hm]
+    exact (EnrichedExecution.resolvent_mk Y A δ ha).symm.trans
+      (EnrichedExecution.resolvent_mk Y B δ ((h δ).1 ha))
+  have hw (c : EnrichedExecution Y A) :
+      groupoidWeight w (EnrichedExecution.rep Y A c) =
+        groupoidWeight w (EnrichedExecution.rep Y B (e c)) := by
+    obtain ⟨δ, ha, rfl⟩ := EnrichedExecution.exists_mk Y A c
+    rw [hm, groupoidWeight_rep_mk, groupoidWeight_rep_mk]
+  let eR := e.subtypeEquiv (fun c => show
+      Clause.Variant (EnrichedExecution.resolvent Y A c) R ↔
+        Clause.Variant (EnrichedExecution.resolvent Y B (e c)) R from
+      ⟨fun hc => (hr c).symm.trans hc, fun hc => (hr c).trans hc⟩)
+  unfold weightedValueExecution
+  calc
+    _ = ∑' c : {c : EnrichedExecution Y A //
+          Clause.Variant (EnrichedExecution.resolvent Y A c) R},
+        groupoidWeight w (EnrichedExecution.rep Y B (eR c).1) :=
+      tsum_congr fun c => hw c.1
+    _ = _ := eR.tsum_eq (fun c : {c : EnrichedExecution Y B //
+        Clause.Variant (EnrichedExecution.resolvent Y B c) R} =>
+        groupoidWeight w (EnrichedExecution.rep Y B c.1))
+
+/-- Weighted staging for arbitrary selections: only the direct
+execution must use the union. The already hidden object and the
+avoiding context cannot link a label on the first selection. -/
+theorem weightedValueExecution_union_hide_or {Symbol : Type v} [DecidableEq Symbol]
+    {ι κ : Type u} {X : EnrichedObject ι Symbol} {W : EnrichedObject κ Symbol}
+    {A B : Symbol → Prop} (hW : W.Avoids A)
+    (wX : ι → ℝ≥0∞) (wW : κ → ℝ≥0∞) (R : Clause Symbol) :
+    weightedValueExecution (W.union (X.hide A)) (Sum.elim wW (hiddenWeight X wX A)) B R =
+      weightedValueExecution (W.union X) (Sum.elim wW wX) (fun s => A s ∨ B s) R := by
+  calc
+    _ = weightedValueExecution (W.union (X.hide A))
+        (Sum.elim wW (hiddenWeight X wX A)) (fun s => A s ∨ B s) R :=
+      weightedValueExecution_selection_congr _ _ _ _ _
+        (fun _ => (accepted_union_hide_or_iff hW).symm)
+    _ = _ := weightedValueExecution_union_hide (fun _ => Or.inl) hW wX wW R
+
+
 section CanonicalStaging
 
 variable {Symbol : Type v} {ι κ : Type u}
@@ -297,12 +355,11 @@ theorem present_hide [DecidableEq Symbol] (X : EnrichedObject ι Symbol) (A : Sy
 
 /-- Native staging, first for a context presented without selected
 literals. The enriched context itself has no additional support. -/
-theorem execute_staging_present [DecidableEq Symbol] (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
+theorem execute_staging_present_union [DecidableEq Symbol] (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
     (w : ι → ℝ≥0∞) (z : κ → ℝ≥0∞) (A B : Symbol → Prop)
-    (hAB : ∀ s, A s → B s)
     (hQ : ∀ j a, Item.literal a ∈ Q j → ¬ A a.symbol) :
     execute (present Q z + execute (present P w) A) B =
-      execute (present Q z + present P w) B := by
+      execute (present Q z + present P w) (fun s => A s ∨ B s) := by
   let X := fullEmbed P
   let W := EnrichedObject.embed Q
   have hX : ∀ a : Literal Symbol, X.support a := fun _ => trivial
@@ -316,12 +373,12 @@ theorem execute_staging_present [DecidableEq Symbol] (P : ι → Clause Symbol) 
     fun a => Or.inr (hX a)
   have he : executeIndexed (W.union (X.hide A)).values
       (Sum.elim z (hiddenWeight X w A)) B =
-      executeIndexed (W.union X).values (Sum.elim z w) B := by
+      executeIndexed (W.union X).values (Sum.elim z w) (fun s => A s ∨ B s) := by
     funext C
     obtain ⟨R, rfl⟩ := Configuration.mk_surjective C
     rw [← weightedValueExecution_fullSupport _ B hhide,
-      ← weightedValueExecution_fullSupport _ B hunion]
-    exact weightedValueExecution_union_hide hAB hW w z R
+      ← weightedValueExecution_fullSupport _ (fun s => A s ∨ B s) hunion]
+    exact weightedValueExecution_union_hide_or hW w z R
   have hXP : X.values = P := fullEmbed_values P
   have hWQ : W.values = Q := EnrichedObject.embed_values Q
   rw [executeIndexed_present, executeIndexed_present, EnrichedObject.union_values,
@@ -338,9 +395,9 @@ def AvoidsSelection (T : SeriesAtOne Symbol) (A : Symbol → Prop) : Prop :=
 /-- **Canonical staging at one.** No finite support or finite weight
 restriction. Zero-weight sources in the context are replaced by the
 empty clause before applying the indexed staging theorem. -/
-theorem execute_staging [DecidableEq Symbol] (S T : SeriesAtOne Symbol) (A B : Symbol → Prop)
-    (hAB : ∀ s, A s → B s) (hT : AvoidsSelection T A) :
-    execute (T + execute S A) B = execute (T + S) B := by
+theorem execute_staging_union [DecidableEq Symbol] (S T : SeriesAtOne Symbol) (A B : Symbol → Prop)
+    (hT : AvoidsSelection T A) :
+    execute (T + execute S A) B = execute (T + S) (fun s => A s ∨ B s) := by
   classical
   let Q : Configuration Symbol → Clause Symbol :=
     fun C => if T C = 0 then [] else representative C
@@ -354,8 +411,32 @@ theorem execute_staging [DecidableEq Symbol] (S T : SeriesAtOne Symbol) (A B : S
       present Q T = present representative T :=
         present_congr_of_ne_zero Q representative T (fun i hi => by simp [Q, hi])
       _ = T := present_representative T
-  have h := execute_staging_present representative Q S T A B hAB hQ
+  have h := execute_staging_present_union representative Q S T A B hQ
   rw [present_representative, hpresent] at h
+  exact h
+
+
+/-- The nested-selection form is the special case A ⊆ B. -/
+theorem execute_staging_present [DecidableEq Symbol]
+    (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
+    (w : ι → ℝ≥0∞) (z : κ → ℝ≥0∞) (A B : Symbol → Prop)
+    (hAB : ∀ s, A s → B s)
+    (hQ : ∀ j a, Item.literal a ∈ Q j → ¬ A a.symbol) :
+    execute (present Q z + execute (present P w) A) B =
+      execute (present Q z + present P w) B := by
+  have h := execute_staging_present_union P Q w z A B hQ
+  have he : (fun s => A s ∨ B s) = B :=
+    funext fun s => propext ⟨fun hs => hs.elim (hAB s) id, Or.inr⟩
+  rw [he] at h
+  exact h
+
+theorem execute_staging [DecidableEq Symbol] (S T : SeriesAtOne Symbol) (A B : Symbol → Prop)
+    (hAB : ∀ s, A s → B s) (hT : AvoidsSelection T A) :
+    execute (T + execute S A) B = execute (T + S) B := by
+  have h := execute_staging_union S T A B hT
+  have he : (fun s => A s ∨ B s) = B :=
+    funext fun s => propext ⟨fun hs => hs.elim (hAB s) id, Or.inr⟩
+  rw [he] at h
   exact h
 
 end CanonicalStaging
