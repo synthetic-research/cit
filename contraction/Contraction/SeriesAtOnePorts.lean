@@ -278,7 +278,8 @@ def portResidualEquiv [DecidableEq Symbol] (C : Configuration Symbol) :
         portConfigurationEquiv p C} :=
   (portExecutionEquiv p P A).subtypeEquiv (fun c => by
     rw [portExecutionEquiv_residual]
-    exact ⟨congrArg (portConfigurationEquiv p), (portConfigurationEquiv p).injective⟩)
+    exact ⟨fun h => congrArg (portConfigurationEquiv p) h,
+        fun h => (portConfigurationEquiv p).injective h⟩)
 
 /-- Indexed weighted execution commutes with literal-head permutations. -/
 theorem executeIndexed_port [DecidableEq Symbol] (w : ι → ℝ≥0∞) :
@@ -314,7 +315,8 @@ theorem present_port {ι : Type u} (p : Equiv.Perm Symbol)
   let e : {i : ι // Configuration.mk (P i) = C} ≃
       {i : ι // Configuration.mk ((portClause p ∘ P) i) = portConfigurationEquiv p C} :=
     Equiv.subtypeEquivRight fun i =>
-      ⟨congrArg (portConfigurationEquiv p), (portConfigurationEquiv p).injective⟩
+      ⟨fun h => congrArg (portConfigurationEquiv p) h,
+        fun h => (portConfigurationEquiv p).injective h⟩
   exact (e.tsum_eq (fun i : {i : ι //
     Configuration.mk ((portClause p ∘ P) i) = portConfigurationEquiv p C} => w i.1)).symm
 
