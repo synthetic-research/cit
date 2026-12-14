@@ -150,7 +150,7 @@ noncomputable def symmetryPorts (X Y : SignedInterface B) :
     rw [Equiv.symm_apply_apply, T.tensorPort_sign, T.tensorPort_sign]
     cases c <;> rfl
 
-private def emptyPortElim (b : (SignedInterface.empty : SignedInterface B).Port) : False :=
+private theorem emptyPortElim (b : (SignedInterface.empty : SignedInterface B).Port) : False :=
   Finset.notMem_empty _ b.2
 
 private def leftEmptyEquiv (X : SignedInterface B) :
@@ -398,6 +398,11 @@ theorem triangle_arrow (X Y : SignedInterface B) :
 
 
 
+section Coherence
+attribute [local simp] tensorPortIso_inl tensorPortIso_inr
+  associatorPorts_inll associatorPorts_inlr associatorPorts_inr
+  symmetryPorts_inl symmetryPorts_inr
+
 /-- Pentagon at the level of finite signed port maps. Each path
 sends each of the four original port families to the same nested
 inclusion, with the same sign. -/
@@ -419,19 +424,13 @@ theorem pentagonPorts (A C D E : SignedInterface B) :
       obtain ⟨e, rfl⟩ := (T.tensorPortEquiv A C).surjective d
       cases e with
       | inl e =>
-        simp only [PortIso.trans, Equiv.trans_apply, T.tensorPortIso_inl,
-          T.associatorPorts_inll, T.associatorPorts_inlr, PortIso.refl, Equiv.refl_apply]
+        simp [PortIso.trans, PortIso.refl]
       | inr e =>
-        simp only [PortIso.trans, Equiv.trans_apply, T.tensorPortIso_inl,
-          T.tensorPortIso_inr, T.associatorPorts_inll, T.associatorPorts_inlr,
-          PortIso.refl, Equiv.refl_apply]
+        simp [PortIso.trans, PortIso.refl]
     | inr d =>
-      simp only [PortIso.trans, Equiv.trans_apply, T.tensorPortIso_inl,
-        T.tensorPortIso_inr, T.associatorPorts_inr, T.associatorPorts_inlr,
-        PortIso.refl, Equiv.refl_apply]
+      simp [PortIso.trans, PortIso.refl]
   | inr c =>
-    simp only [PortIso.trans, Equiv.trans_apply, T.tensorPortIso_inr,
-      T.associatorPorts_inr, PortIso.refl, Equiv.refl_apply]
+    simp [PortIso.trans, PortIso.refl]
 
 /-- The weighted programme pentagon follows from the port-map
 pentagon by structural composition and tensor compatibility. -/
@@ -466,17 +465,11 @@ theorem hexagonPorts (A C D : SignedInterface B) :
     obtain ⟨d, rfl⟩ := (T.tensorPortEquiv A C).surjective c
     cases d with
     | inl d =>
-      simp only [PortIso.trans, Equiv.trans_apply, T.associatorPorts_inll,
-        T.symmetryPorts_inl, T.associatorPorts_inr, T.tensorPortIso_inl,
-        T.associatorPorts_inlr, T.tensorPortIso_inr]
+      simp [PortIso.trans, PortIso.refl]
     | inr d =>
-      simp only [PortIso.trans, Equiv.trans_apply, T.associatorPorts_inlr,
-        T.symmetryPorts_inr, T.associatorPorts_inll, T.tensorPortIso_inl,
-        PortIso.refl, Equiv.refl_apply]
+      simp [PortIso.trans, PortIso.refl]
   | inr c =>
-    simp only [PortIso.trans, Equiv.trans_apply, T.associatorPorts_inr,
-      T.symmetryPorts_inr, T.associatorPorts_inlr, T.tensorPortIso_inr,
-      PortIso.refl, Equiv.refl_apply]
+    simp [PortIso.trans, PortIso.refl]
 
 theorem hexagon_arrow (A C D : SignedInterface B) :
     Tagged.compose
@@ -492,6 +485,8 @@ theorem hexagon_arrow (A C D : SignedInterface B) :
     PortIso.arrow_trans, PortIso.arrow_trans, PortIso.arrow_trans, PortIso.arrow_trans,
     T.hexagonPorts]
 
+
+end Coherence
 
 open CategoryTheory
 
