@@ -399,6 +399,156 @@ theorem k_then_delta [DecidableEq B] (T : TensorPorts B) (y : B) :
   rfl
 
 
+
+/-- Two separate constant leaves for the copy-then-constants
+direction. The ground term is unchanged by embedding. -/
+def constantLeaves (T : TensorPorts B) (y : B) (j k : ℕ) (b : Bool) :
+    Clause (ℕ × B) :=
+  let z := if b then T.right y else T.left y
+  [.literal ⟨.neg,(j,z),.var 0⟩, .literal ⟨.pos,(k,z),ground y⟩]
+
+/-- The right side, in a local layout with the two selected
+heads made explicit. Both leaf variables acquire the centre
+variable; both surviving leaf outputs are independent of it. -/
+theorem execute_copy_constants [DecidableEq B] (T : TensorPorts B) (y : B) :
+    execute (oneClause (copyClause T y 0 1) +
+      present (constantLeaves T y 1 2) (fun _ => 1))
+      (fun s => s = (1,T.left y) ∨ s = (1,T.right y)) =
+      oneClause (constantCopyClause T y 0 2) := by
+  let P : PUnit.{v+1} → Clause (ℕ × B) := fun _ => copyClause T y 0 1
+  let Q := constantLeaves T y 1 2
+  let A : (ℕ × B) → Prop := fun s => s = (1,T.left y) ∨ s = (1,T.right y)
+  let L : List (ℕ × Bool) := [(1,false),(2,true)]
+  let δ := expandStar PUnit.unit L 0
+  have hpos (j : Bool) (p : ℕ) (a : Literal (ℕ × B))
+      (ha : (Q j)[p]? = some (Item.literal a)) (hs : A a.symbol) : p = 0 := by
+    have hlt := (List.getElem?_eq_some_iff.1 ha).1
+    change p < 2 at hlt
+    have hp : p = 0 ∨ p = 1 := by omega
+    rcases hp with rfl | rfl
+    · rfl
+    · change some (Item.literal ⟨.pos,(2,if j then T.right y else T.left y),ground y⟩) =
+        some (Item.literal a) at ha
+      cases ha
+      rcases hs with hh | hh <;> exact False.elim
+        ((by decide : (2 : ℕ) ≠ 1) (congrArg Prod.fst hh))
+  have hcover (p : ℕ) (a : Literal (ℕ × B))
+      (ha : (P PUnit.unit)[p]? = some (Item.literal a)) (hs : A a.symbol) :
+      ∃ n : Fin L.length, (L[n.val]).1 = p := by
+    have hlt := (List.getElem?_eq_some_iff.1 ha).1
+    change p < 3 at hlt
+    have hp : p = 0 ∨ p = 1 ∨ p = 2 := by omega
+    rcases hp with rfl | rfl | rfl
+    · change some (Item.literal ⟨.neg,(0,y),.var 0⟩) = some (Item.literal a) at ha
+      cases ha
+      rcases hs with hh | hh <;> exact False.elim
+        ((by decide : (0 : ℕ) ≠ 1) (congrArg Prod.fst hh))
+    · exact ⟨⟨0,by decide⟩,rfl⟩
+    · exact ⟨⟨1,by decide⟩,rfl⟩
+  let a : Fin L.length → Literal (ℕ × B) :=
+    fun n => ⟨.pos,(1,if n.val = 0 then T.left y else T.right y),.var 0⟩
+  let b : Fin L.length → Literal (ℕ × B) :=
+    fun n => ⟨.neg,(1,if n.val = 0 then T.left y else T.right y),.var 0⟩
+  have hidx (n : Fin L.length) : n = ⟨0,by decide⟩ ∨ n = ⟨1,by decide⟩ := by
+    have hn := n.isLt
+    change n.val < 2 at hn
+    have h : n.val = 0 ∨ n.val = 1 := by omega
+    exact h.elim (fun h => Or.inl (Fin.ext h)) (fun h => Or.inr (Fin.ext h))
+  have hδ : δ.Accepted (Sum.elim P Q) A .closed := by
+    apply expandStar_accepted P Q A PUnit.unit L 0 a b
+    · intro n m h
+      rcases hidx n with rfl | rfl <;> rcases hidx m with rfl | rfl <;> first | rfl | cases h
+    · intro n
+      rcases hidx n with rfl | rfl <;> rfl
+    · intro n
+      rcases hidx n with rfl | rfl <;> rfl
+    · intro n
+      rcases hidx n with rfl | rfl
+      · exact Or.inl rfl
+      · exact Or.inr rfl
+    · intro n
+      exact ⟨(by change Sign.pos ≠ Sign.neg; decide),rfl,Term.var,Term.var,rfl⟩
+    · intro n
+      rfl
+    · exact hcover
+    · exact hpos
+  let number : Bool → ℕ := fun b => if b then 2 else 1
+  let t : Bool → Term (ℕ × B) := fun _ => .var 0
+  have hinj : Function.Injective number := by
+    intro a b h
+    cases a <;> cases b <;> first | rfl | cases h
+  have haway : ∀ b, number b ≠ 0 := by
+    intro b
+    cases b <;> decide
+  let μ := leafSubst (slotLeafRhs number 0 t)
+  have heq : δ.equations (Sum.elim P Q) =
+    [(Term.var (slot 0 0),Term.var (slot 1 0)),
+     (Term.var (slot 0 0),Term.var (slot 2 0))] := rfl
+  have hμ : FiniteUnification.Principal (δ.equations (Sum.elim P Q)) μ := by
+    apply slotLeafSubst_principal number 0 t hinj haway
+    · intro e he
+      rw [heq] at he
+      simp only [List.mem_cons,List.mem_singleton] at he
+      rcases he with rfl | rfl
+      · exact ⟨false,Or.inr rfl⟩
+      · exact ⟨true,Or.inr rfl⟩
+    · intro b
+      rw [heq]
+      cases b
+      · exact Or.inr (List.mem_cons_self)
+      · exact Or.inr (List.mem_cons_of_mem _ (List.mem_singleton_self _))
+  have hr : Configuration.mk (δ.resolvent (Sum.elim P Q)) =
+      Configuration.mk (constantCopyClause T y 0 2) := by
+    rw [residual_configuration_principal _ δ μ hμ]
+    have hres : δ.resolventWith (Sum.elim P Q) μ =
+        (constantCopyClause T y 0 2).map (Item.rename (slot 0)) := by
+      change [Item.literal ⟨.neg,(0,y),μ (slot 0 0)⟩,
+        Item.literal ⟨.pos,(2,T.left y),ground y⟩,
+        Item.literal ⟨.pos,(2,T.right y),ground y⟩] = _
+      rw [show μ (slot 0 0) = .var (slot 0 0) from by
+        simp [μ,leafSubst,slotLeafRhs_none_centre number 0 t haway]]
+      rfl
+    rw [hres,slot_configuration]
+  apply execute_oneClause_star (copyClause T y 0 1) Q A 0
+  · intro a b ha hb _
+    exact Tagged.tagged_bound_not_complementary (Y y) (T.tensorObj (Y y) (Y y))
+      (by decide : (0 : ℕ) ≠ 1) a b
+      (copy_bound T y 0 1 a ha) (copy_bound T y 0 1 b hb)
+  · intro i j a b ha hb hs hc
+    have hsign (i : Bool) (a : Literal (ℕ × B)) (ha : Item.literal a ∈ Q i)
+        (hs : A a.symbol) : a.sign = .neg := by
+      change Item.literal a ∈ constantLeaves T y 1 2 i at ha
+      simp only [constantLeaves,List.mem_cons,List.not_mem_nil,or_false,Item.literal.injEq] at ha
+      rcases ha with rfl | rfl
+      · rfl
+      · rcases hs with hh | hh <;> exact False.elim
+          ((by decide : (2 : ℕ) ≠ 1) (congrArg Prod.fst hh))
+    have hb' : A b.symbol := hc.2.1 ▸ hs
+    exact hc.1 ((hsign i a ha hs).trans (hsign j b hb hb').symm)
+  · exact hpos
+  · intro j
+    cases j
+    · exact ⟨0,⟨.neg,(1,T.left y),.var 0⟩,rfl,Or.inl rfl⟩
+    · exact ⟨0,⟨.neg,(1,T.right y),.var 0⟩,rfl,Or.inr rfl⟩
+  · intro j j' a b ha hb he
+    cases j <;> cases j'
+    · rfl
+    · change some (Item.literal ⟨.neg,(1,T.left y),.var 0⟩) = some (Item.literal a) at ha
+      change some (Item.literal ⟨.neg,(1,T.right y),.var 0⟩) = some (Item.literal b) at hb
+      cases ha
+      cases hb
+      exact False.elim (T.separate y y (congrArg Prod.snd he))
+    · change some (Item.literal ⟨.neg,(1,T.right y),.var 0⟩) = some (Item.literal a) at ha
+      change some (Item.literal ⟨.neg,(1,T.left y),.var 0⟩) = some (Item.literal b) at hb
+      cases ha
+      cases hb
+      exact False.elim (T.separate y y (congrArg Prod.snd he).symm)
+    · rfl
+  · exact δ
+  · exact hδ
+  · exact hr
+
+
 end ConstantProbes
 end SeriesAtOne
 end Contraction
