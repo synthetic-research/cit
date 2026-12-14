@@ -127,5 +127,102 @@ theorem executeIndexed_of_class_bijection [DecidableEq Symbol]
           (Execution.rep (Sum.elim P Q) A .closed z.1))).symm
     _ = _ := tsum_congr fun i => hw i.1
 
+
+/-- A chosen expansion has the forward residual and centre weight.
+Combining existence, uniqueness and these laws gives weighted
+execution on the transported source presentation. -/
+theorem executeIndexed_leafCut [DecidableEq Symbol]
+    (P : I → Clause Symbol) (Q : J → Clause Symbol) (A : Symbol → Prop)
+    (k : ℕ) (w : I → ℝ≥0∞) (D : I → Clause Symbol)
+    (hex : ∀ i : I, ∃ L : List (ℕ × J),
+      (expandStar i L k).Accepted (Sum.elim P Q) A .closed)
+    (hstar : ∀ δ : TranscendentalSyntax.Interaction (I ⊕ J),
+      δ.Accepted (Sum.elim P Q) A .closed →
+      ∃ c, c < δ.instances.length ∧ IsCentre δ c ∧
+        ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n))
+    (hiso : ∀ δ δ' : TranscendentalSyntax.Interaction (I ⊕ J),
+      δ.Accepted (Sum.elim P Q) A .closed →
+      δ'.Accepted (Sum.elim P Q) A .closed →
+      ∀ (c c' : ℕ) (i : I), δ.instances[c]? = some (.inl i) →
+        δ'.instances[c']? = some (.inl i) →
+        TranscendentalSyntax.Interaction.Isomorphic δ δ')
+    (hres : ∀ δ : TranscendentalSyntax.Interaction (I ⊕ J),
+      δ.Accepted (Sum.elim P Q) A .closed →
+      ∃ (c : ℕ) (i : I), δ.instances[c]? = some (.inl i) ∧
+        Configuration.mk (δ.resolvent (Sum.elim P Q)) = Configuration.mk (D i))
+    (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k) :
+    executeIndexed (Sum.elim P Q) (Sum.elim w (fun _ => 1)) A = present D w := by
+  apply executeIndexed_of_class_bijection P Q A w D (wireClass P Q A k hex)
+  · apply wireClass_bijective P Q A k hex _ hiso
+    intro δ h
+    obtain ⟨c, _, ⟨i, hi⟩, _⟩ := hstar δ h
+    exact ⟨c, i, hi⟩
+  · intro i
+    let δ := chosenStar P Q A k hex i
+    have h := chosenStar_accepted P Q A k hex i
+    obtain ⟨c, j, hj, hr⟩ := hres δ h
+    have he := chosenStar_source P Q A k hex i j c hj
+    exact (residualConfiguration_mk (Sum.elim P Q) A δ h).trans
+      (hr.trans (congrArg (fun x => Configuration.mk (D x)) he.symm))
+  · intro i
+    let δ := chosenStar P Q A k hex i
+    have h := chosenStar_accepted P Q A k hex i
+    have hi := chosenStar_centre P Q A k hex i
+    have ht := (List.getElem?_eq_some_iff.1 hi).1
+    have hc : IsCentre δ 0 := ⟨i, hi⟩
+    have hs := star_at_centre 0 ht hc (hstar δ h)
+    exact (native_groupoidWeight_rep_mk (Sum.elim P Q) A
+      (Sum.elim w (fun _ => 1)) δ h).trans
+      (leafCut_groupoidWeight P Q A k 0 h hc hs hpos w ht i hi)
+
+namespace Tagged
+
+variable {Base : Type v}
+
+/-- Right wire execution is exactly literal-head transport of the
+indexed ordinary presentation, with its original coefficients. -/
+theorem executeIndexed_wire_input [DecidableEq Base] (X Y : SignedInterface Base)
+    {i j k : ℕ} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (P : I → Clause (ℕ × Base)) (w : I → ℝ≥0∞)
+    (hP : ∀ x a, Item.literal a ∈ P x →
+      SignedInterface.HomBound (X.tagged i) (Y.tagged j) a.symbol a.sign) :
+    executeIndexed (Sum.elim P (wireClause Y j k)) (Sum.elim w (fun _ => 1))
+      (fun s => s ∈ (Y.tagged j).ports) =
+    present (fun x => portClause (tagPerm (Equiv.swap j k)) (P x)) w := by
+  apply executeIndexed_leafCut P (wireClause Y j k) _ 0 w
+  · intro x
+    exact exists_wire_input_star X Y hij hjk P x (hP x)
+  · intro δ h
+    exact wire_input_star X Y hij hjk P hP h
+  · intro δ δ' h h'
+    exact wire_input_isomorphic X Y hij hjk P hP h h'
+  · intro δ h
+    exact wire_input_residual X Y hij hjk hik P hP h
+  · intro b p a hp hs
+    exact wire_selected_input_position Y hjk b hp hs
+
+/-- Left wire execution has the symmetric transported presentation. -/
+theorem executeIndexed_wire_output [DecidableEq Base] (X Y : SignedInterface Base)
+    {i j k : ℕ} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (P : I → Clause (ℕ × Base)) (w : I → ℝ≥0∞)
+    (hP : ∀ x a, Item.literal a ∈ P x →
+      SignedInterface.HomBound (X.tagged j) (Y.tagged k) a.symbol a.sign) :
+    executeIndexed (Sum.elim P (wireClause X i j)) (Sum.elim w (fun _ => 1))
+      (fun s => s ∈ (X.tagged j).ports) =
+    present (fun x => portClause (tagPerm (Equiv.swap i j)) (P x)) w := by
+  apply executeIndexed_leafCut P (wireClause X i j) _ 1 w
+  · intro x
+    exact exists_wire_output_star X Y hij hjk P x (hP x)
+  · intro δ h
+    exact wire_output_star X Y hij hjk P hP h
+  · intro δ δ' h h'
+    exact wire_output_isomorphic X Y hij hjk P hP h h'
+  · intro δ h
+    exact wire_output_residual X Y hij hjk hik P hP h
+  · intro b p a hp hs
+    exact wire_selected_output_position X hij b hp hs
+
+end Tagged
+
 end SeriesAtOne
 end Contraction
