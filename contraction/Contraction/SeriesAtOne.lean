@@ -416,6 +416,153 @@ def assignmentClass (f : ι → κ) (Q : κ → Clause Symbol)
       rw [collapse_realize]
       exact TranscendentalSyntax.Interaction.Isomorphic.refl γ⟩
 
+
+/-- The numbered vertices of a realization are the numbered vertices
+of its prescribed collapsed skeleton. -/
+def realizePositions (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (x : Assignments f γ) :
+    Fin γ.instances.length ≃ Fin (realize f γ x).instances.length :=
+  finCongr (by simp [realize])
+
+theorem realize_index (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (x : Assignments f γ) (n : Fin γ.instances.length) :
+    (realize f γ x).instances[realizePositions f γ x n] = (x n).1 := by
+  simp [realize, realizePositions]
+
+theorem collapsed_index (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
+    (n : Fin (collapseIndices f δ).instances.length) :
+    f (originalIndex f δ n) = (collapseIndices f δ).instances[n] := by
+  simp [originalIndex, collapseIndices, collapsePositions]
+
+/-- Transport the index assignment of an arbitrary refinement to a
+chosen numbered representative of its collapsed class. -/
+def assignmentAlong (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
+    (γ : TranscendentalSyntax.Interaction κ)
+    (e : InstanceIso (collapseIndices f δ) γ) : Assignments f γ :=
+  fun n => ⟨originalIndex f δ (e.toEquiv.symm n), by
+    rw [collapsed_index]
+    have h := e.index_eq (e.toEquiv.symm n)
+    simpa only [Equiv.apply_symm_apply] using h.symm⟩
+
+/-- The transported assignment realizes an interaction isomorphic to
+the original refinement. -/
+def isoRealizeAlong (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
+    (γ : TranscendentalSyntax.Interaction κ)
+    (e : InstanceIso (collapseIndices f δ) γ) :
+    InstanceIso δ (realize f γ (assignmentAlong f δ γ e)) where
+  toEquiv := (collapsePositions f δ).trans
+    (e.toEquiv.trans (realizePositions f γ (assignmentAlong f δ γ e)))
+  index_eq n := by
+    rw [Equiv.trans_apply, Equiv.trans_apply, realize_index]
+    simp only [assignmentAlong, originalIndex, Equiv.symm_apply_apply]
+  linked_iff n m p q :=
+    e.linked_iff (collapsePositions f δ n) (collapsePositions f δ m) p q
+
+/-- Every class in the fibre of source collapse is realized by an
+assignment on the chosen collapsed representative. -/
+theorem assignmentClass_surjective (f : ι → κ) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (γ : TranscendentalSyntax.Interaction κ)
+    (hγ : γ.Accepted Q A .closed) :
+    Function.Surjective (assignmentClass f Q A γ hγ) := by
+  intro c
+  let δ := Execution.rep (Q ∘ f) A .closed c.1
+  have hδ : δ.Accepted (Q ∘ f) A .closed :=
+    Execution.rep_accepted (Q ∘ f) A .closed c.1
+  have hc : Execution.mk (Q ∘ f) A .closed δ hδ = c.1 :=
+    Execution.mk_out (Q ∘ f) A .closed c.1
+  have he : Execution.mk Q A .closed (collapseIndices f δ)
+      ((collapse_accepted_iff f Q A δ).2 hδ) =
+        Execution.mk Q A .closed γ hγ := by
+    rw [← collapseClass_mk f Q A δ hδ, hc]
+    exact c.2
+  have hiso : TranscendentalSyntax.Interaction.Isomorphic (collapseIndices f δ) γ :=
+    Quotient.exact he
+  obtain ⟨e⟩ := (isomorphic_iff_nonempty_instanceIso
+    (linksAtInstances_of_admissible ((collapse_accepted_iff f Q A δ).2 hδ).admissible)
+    (linksAtInstances_of_admissible hγ.admissible)).1 hiso
+  refine ⟨assignmentAlong f δ γ e, Subtype.ext ?_⟩
+  change Execution.mk (Q ∘ f) A .closed (realize f γ (assignmentAlong f δ γ e))
+    (realize_accepted f Q A γ hγ _) = c.1
+  rw [← hc]
+  apply Quotient.sound
+  exact ⟨(isoRealizeAlong f δ γ e).symm.toIso
+    (linksAtInstances_of_admissible (realize_accepted f Q A γ hγ _).admissible)
+    (linksAtInstances_of_admissible hδ.admissible)⟩
+
+/-- If an automorphism of the collapsed skeleton transports one
+assignment to another, their realizations are isomorphic. -/
+def realizeIso (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (x y : Assignments f γ) (e : InstanceIso γ γ)
+    (h : ∀ n, (y (e.toEquiv n)).1 = (x n).1) :
+    InstanceIso (realize f γ x) (realize f γ y) where
+  toEquiv := (realizePositions f γ x).symm.trans
+    (e.toEquiv.trans (realizePositions f γ y))
+  index_eq n := by
+    rw [Equiv.trans_apply, Equiv.trans_apply, realize_index,
+      h]
+    have he := realize_index f γ x ((realizePositions f γ x).symm n)
+    simpa only [Equiv.apply_symm_apply] using he.symm
+  linked_iff n m p q :=
+    e.linked_iff ((realizePositions f γ x).symm n)
+      ((realizePositions f γ x).symm m) p q
+
+/-- Conversely, a refined isomorphism determines a skeleton
+automorphism and transports the two assignments. -/
+def skeletonIso (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (x y : Assignments f γ) (e : InstanceIso (realize f γ x) (realize f γ y)) :
+    InstanceIso γ γ where
+  toEquiv := (realizePositions f γ x).trans
+    (e.toEquiv.trans (realizePositions f γ y).symm)
+  index_eq n := by
+    have he := e.index_eq (realizePositions f γ x n)
+    rw [realize_index] at he
+    have hy := realize_index f γ y
+      ((realizePositions f γ y).symm (e.toEquiv (realizePositions f γ x n)))
+    rw [Equiv.apply_symm_apply] at hy
+    have hxy := congrArg f (hy.symm.trans he)
+    rw [(y _).2, (x n).2] at hxy
+    exact hxy
+  linked_iff n m p q :=
+    e.linked_iff (realizePositions f γ x n) (realizePositions f γ x m) p q
+
+theorem skeletonIso_preserves (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (x y : Assignments f γ) (e : InstanceIso (realize f γ x) (realize f γ y))
+    (n : Fin γ.instances.length) :
+    (y ((skeletonIso f γ x y e).toEquiv n)).1 = (x n).1 := by
+  have he := e.index_eq (realizePositions f γ x n)
+  rw [realize_index] at he
+  have hy := realize_index f γ y
+    ((realizePositions f γ y).symm (e.toEquiv (realizePositions f γ x n)))
+  rw [Equiv.apply_symm_apply] at hy
+  exact hy.symm.trans he
+
+/-- The equality relation in the fibre is exactly the orbit relation
+of the automorphisms of the collapsed skeleton acting on assignments. -/
+theorem assignmentClass_eq_iff (f : ι → κ) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (γ : TranscendentalSyntax.Interaction κ)
+    (hγ : γ.Accepted Q A .closed) (x y : Assignments f γ) :
+    assignmentClass f Q A γ hγ x = assignmentClass f Q A γ hγ y ↔
+      ∃ e : InstanceIso γ γ, ∀ n, (y (e.toEquiv n)).1 = (x n).1 := by
+  let hx := realize_accepted f Q A γ hγ x
+  let hy := realize_accepted f Q A γ hγ y
+  constructor
+  · intro h
+    have he : Execution.mk (Q ∘ f) A .closed (realize f γ x) hx =
+        Execution.mk (Q ∘ f) A .closed (realize f γ y) hy :=
+      congrArg Subtype.val h
+    obtain ⟨e⟩ := (isomorphic_iff_nonempty_instanceIso
+      (linksAtInstances_of_admissible hx.admissible)
+      (linksAtInstances_of_admissible hy.admissible)).1 (Quotient.exact he)
+    exact ⟨skeletonIso f γ x y e, skeletonIso_preserves f γ x y e⟩
+  · rintro ⟨e, he⟩
+    apply Subtype.ext
+    change Execution.mk (Q ∘ f) A .closed (realize f γ x) hx =
+      Execution.mk (Q ∘ f) A .closed (realize f γ y) hy
+    apply Quotient.sound
+    exact ⟨(realizeIso f γ x y e he).toIso
+      (linksAtInstances_of_admissible hx.admissible)
+      (linksAtInstances_of_admissible hy.admissible)⟩
+
 end SourceRefinement
 
 end SeriesAtOne
