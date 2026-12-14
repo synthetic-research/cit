@@ -169,8 +169,8 @@ theorem execute_right [DecidableEq B] (e : PortIso Y Z)
         intro s t hs
         rcases (SignedInterface.tagged_homBound_iff X Y i j s t).1 hs with
           ⟨ht,_⟩ | ⟨ht,_⟩
-        · exact hfix s.1 s.2 (ht ▸ hik)
-        · exact hfix s.1 s.2 (ht ▸ hjk)
+        · exact hfix s.1 s.2 (fun hh => hik (ht.symm.trans hh))
+        · exact hfix s.1 s.2 (fun hh => hjk (ht.symm.trans hh))
       _ = _ := portSeries_refl _
   have hcut : (fun s => p.symm s ∈ (Y.tagged j).ports) =
       (fun s => s ∈ (Y.tagged j).ports) := by
@@ -179,12 +179,13 @@ theorem execute_right [DecidableEq B] (e : PortIso Y Z)
     constructor
     · intro hs
       have ht := ((SignedInterface.mem_tagged_ports Y j _).1 hs).1
-      have hf := hfix (p.symm s).1 (p.symm s).2 (ht ▸ hjk)
+      have hf := hfix (p.symm s).1 (p.symm s).2 (fun hh => hjk (ht.symm.trans hh))
+      change p (p.symm s) = p.symm s at hf
       rw [p.apply_symm_apply] at hf
       rwa [← hf]
     · intro hs
       have ht := ((SignedInterface.mem_tagged_ports Y j _).1 hs).1
-      have hf : p s = s := hfix s.1 s.2 (ht ▸ hjk)
+      have hf : p s = s := hfix s.1 s.2 (fun hh => hjk (ht.symm.trans hh))
       have heq : p.symm s = s := by
         calc
           p.symm s = p.symm (p s) := congrArg p.symm hf.symm
