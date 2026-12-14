@@ -393,7 +393,7 @@ theorem portSeries_comp (p q : Equiv.Perm Symbol) (S : SeriesAtOne Symbol) :
 ambient alphabet. The extension fixes every symbol outside the finite
 union of the domain and image. This is the finite extension argument
 of Configuration.exists_perm_extend, with no restriction to Nat. -/
-theorem exists_portPerm_extend [DecidableEq Symbol]
+theorem exists_portPerm_extend
     {S V : Finset Symbol} {f : Symbol → Symbol}
     (hSV : S ⊆ V) (hfV : ∀ x ∈ S, f x ∈ V) (hf : Set.InjOn f S) :
     ∃ p : Equiv.Perm Symbol, (∀ x ∈ S, p x = f x) ∧ ∀ x ∉ V, p x = x := by
