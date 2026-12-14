@@ -22,9 +22,9 @@ import Contraction.Translation.Automorphisms
 import Contraction.Translation.CyclicWord
 import Contraction.Translation.CyclicWordExecution
 import Contraction.Translation.CyclicWordMultiplicity
-import Contraction.Translation.IndexedTrace
+import Contraction.Matrix.IndexedTrace
 import Contraction.Translation.CyclicWordTrace
-import Contraction.Translation.CyclicWordSpectral
+import Contraction.Matrix.HarmonicTrace
 import Contraction.Translation.Occurrences
 import Contraction.Translation.Interactions
 import Contraction.Translation.Execution
