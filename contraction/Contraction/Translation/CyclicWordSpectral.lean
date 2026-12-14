@@ -492,6 +492,39 @@ theorem harmonic_trace_finite_iff_spectralRadius {X : Type*}
   exact (harmonic_powerSum_finite_iff lam).trans
     (spectralRadius_lt_one_iff_of_range M lam hs).symm
 
+/-- Nonnegative real matrices have nonnegative powers entrywise. -/
+theorem real_pow_nonneg {X : Type*} [Fintype X] [DecidableEq X]
+    (M : Matrix X X ℝ) (hM : ∀ i j, 0 ≤ M i j) (n : ℕ) (i j : X) :
+    0 ≤ (M ^ n) i j := by
+  induction n generalizing i j with
+  | zero =>
+    rw [pow_zero, Matrix.one_apply]
+    split <;> norm_num
+  | succ n ih =>
+    rw [pow_succ, Matrix.mul_apply]
+    exact Finset.sum_nonneg fun k _ => mul_nonneg (ih i k) (hM k j)
+
+/-- Complexification preserves the trace of powers, and the norm
+of the resulting trace equals the original trace by nonnegativity. -/
+theorem norm_complex_trace_pow_eq_real {X : Type*} [Fintype X] [DecidableEq X]
+    (M : Matrix X X ℝ) (hM : ∀ i j, 0 ≤ M i j) (n : ℕ) :
+    ‖Matrix.trace ((M.map Complex.ofRealRingHom) ^ n)‖ = Matrix.trace (M ^ n) := by
+  rw [← M.map_pow Complex.ofRealRingHom n, ← AddMonoidHom.map_trace Complex.ofRealRingHom]
+  change ‖(↑(Matrix.trace (M ^ n)) : ℂ)‖ = Matrix.trace (M ^ n)
+  apply Complex.norm_of_nonneg
+  unfold Matrix.trace
+  exact Finset.sum_nonneg fun i _ => real_pow_nonneg M hM n i i
+
+/-- Harmonic trace convergence of nonnegative real matrices. The
+radius is taken after complexification, not over real roots only. -/
+theorem real_harmonic_trace_finite_iff_spectralRadius {X : Type*}
+    [Fintype X] [DecidableEq X] (M : Matrix X X ℝ) (hM : ∀ i j, 0 ≤ M i j) :
+    (∑' n : ℕ, ENNReal.ofReal (Matrix.trace (M ^ n) / (n : ℝ))) < ⊤ ↔
+      spectralRadius ℂ (M.map Complex.ofRealRingHom) < 1 := by
+  have h := harmonic_trace_finite_iff_spectralRadius (M.map Complex.ofRealRingHom)
+  simp_rw [norm_complex_trace_pow_eq_real M hM] at h
+  exact h
+
 end Spectral
 end CyclicWord
 end Contraction
