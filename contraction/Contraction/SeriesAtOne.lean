@@ -1,4 +1,5 @@
 import Contraction.Configuration
+import TranscendentalSyntax.Execution.Reindexing
 import Contraction.WeightedHiding.Weights
 
 /-!
@@ -221,7 +222,7 @@ theorem collapse_resolvent [DecidableEq Symbol] (f : ι → κ)
     (Q : κ → Clause Symbol) (δ : TranscendentalSyntax.Interaction ι) :
     (collapseIndices f δ).resolvent Q = δ.resolvent (Q ∘ f) := by
   have hu : (collapseIndices f δ).unifier Q = δ.unifier (Q ∘ f) := by
-    exact congrArg TranscendentalSyntax.Interaction.unifierOfEquations
+    exact TranscendentalSyntax.Interaction.unifier_congr
       (collapse_equations f Q δ)
   simp only [TranscendentalSyntax.Interaction.resolvent,
     TranscendentalSyntax.Interaction.resolventWith, hu, collapse_unlinked, collapse_item]
