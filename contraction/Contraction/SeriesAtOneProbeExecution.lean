@@ -524,7 +524,7 @@ theorem execute_copy_constants [DecidableEq B] (T : TensorPorts B) (y : B) :
     apply slotLeafSubst_principal number 0 t hinj haway
     · intro e he
       rw [heq] at he
-      simp only [List.mem_cons,List.mem_singleton] at he
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at he
       rcases he with rfl | rfl
       · exact ⟨false,Or.inr rfl⟩
       · exact ⟨true,Or.inr rfl⟩
