@@ -1058,7 +1058,7 @@ end SourceRefinement
 
 section RepresentativeTransport
 
-variable {ι : Type u} {Symbol : Type v} {P Q : ι → Clause Symbol}
+variable {ι : Type u} {Symbol : Type v} {P Q : ι → Clause Symbol} {A : Symbol → Prop}
 
 /-- Moving occurrence positions transports finite instance automorphisms
 without changing their underlying permutations. -/
@@ -1123,7 +1123,111 @@ theorem groupoidWeight_movePositions (R : ∀ i, Clause.Renaming (P i) (Q i))
   rw [autCard_movePositions R h]
   rfl
 
+
+/-- Native execution reads the groupoid weight of any accepted
+representative, independently of the quotient representative choice. -/
+theorem native_groupoidWeight_rep_mk (P : ι → Clause Symbol)
+    (A : Symbol → Prop) (w : ι → ℝ≥0∞)
+    (δ : TranscendentalSyntax.Interaction ι) (h : δ.Accepted P A .closed) :
+    groupoidWeight w (Execution.rep P A .closed (Execution.mk P A .closed δ h)) =
+      groupoidWeight w δ :=
+  groupoidWeight_eq_of_isomorphic (linksAtInstances_of_admissible h.admissible)
+    (linksAtInstances_of_admissible (Execution.rep_accepted P A .closed _).admissible)
+    (Execution.isomorphic_rep P A .closed δ h)
+
+/-- The native correspondence induced by renaming preserves the
+groupoid weight of every accepted execution class. -/
+theorem renaming_execution_weight [DecidableEq Symbol]
+    (R : ∀ i, Clause.Renaming (P i) (Q i)) (A : Symbol → Prop)
+    (w : ι → ℝ≥0∞) (c : Execution P A .closed) :
+    groupoidWeight w (Execution.rep Q A .closed
+      ((Execution.Correspondence.ofRenaming R A .closed).execution c)) =
+      groupoidWeight w (Execution.rep P A .closed c) := by
+  induction c using Quotient.inductionOn with
+  | h δ =>
+    change groupoidWeight w (Execution.rep Q A .closed
+      ((Execution.Correspondence.ofRenaming R A .closed).execution
+        (Execution.mk P A .closed δ.1 δ.2))) =
+      groupoidWeight w (Execution.rep P A .closed (Execution.mk P A .closed δ.1 δ.2))
+    rw [Execution.Correspondence.execution_mk, native_groupoidWeight_rep_mk,
+      native_groupoidWeight_rep_mk]
+    exact groupoidWeight_movePositions R δ.2.admissible w
+
+/-- An execution correspondence is an equivalence of its native
+execution classes. -/
+def correspondenceEquiv [DecidableEq Symbol]
+    (D : Execution.Correspondence P Q A .closed) :
+    Execution P A .closed ≃ Execution Q A .closed where
+  toFun := D.execution
+  invFun := D.executionInv
+  left_inv := D.executionInv_execution
+  right_inv := D.execution_executionInv
+
+/-- Restrict a native correspondence to a fixed exact residual
+configuration, using the certified bridge for core variants. -/
+def correspondenceResidualEquiv [DecidableEq Symbol]
+    (D : Execution.Correspondence P Q A .closed) (C : Configuration Symbol) :
+    {c : Execution P A .closed // Configuration.mk (Execution.resolvent P A .closed c) = C} ≃
+    {c : Execution Q A .closed // Configuration.mk (Execution.resolvent Q A .closed c) = C} where
+  toFun c := ⟨D.execution c.1,
+    (configuration_eq_of_clauseVariant (D.resolvent_execution c.1)).trans c.2⟩
+  invFun c := ⟨D.executionInv c.1,
+    (configuration_eq_of_clauseVariant (D.resolvent_executionInv c.1)).trans c.2⟩
+  left_inv c := Subtype.ext (D.executionInv_execution c.1)
+  right_inv c := Subtype.ext (D.execution_executionInv c.1)
+
+/-- Renaming the variables and positions in each source independently
+does not change any coefficient of indexed execution. -/
+theorem executeIndexed_renaming [DecidableEq Symbol]
+    (R : ∀ i, Clause.Renaming (P i) (Q i)) (w : ι → ℝ≥0∞) (A : Symbol → Prop) :
+    executeIndexed P w A = executeIndexed Q w A := by
+  funext C
+  unfold executeIndexed
+  let D := Execution.Correspondence.ofRenaming R A .closed
+  let e := correspondenceResidualEquiv D C
+  calc
+    _ = ∑' c : {c : Execution P A .closed //
+        Configuration.mk (Execution.resolvent P A .closed c) = C},
+        groupoidWeight w (Execution.rep Q A .closed (e c).1) := by
+      apply tsum_congr
+      intro c
+      exact (renaming_execution_weight R A w c.1).symm
+    _ = _ := e.tsum_eq _
+
+theorem executeIndexed_variant [DecidableEq Symbol]
+    (h : ∀ i, Clause.Variant (P i) (Q i)) (w : ι → ℝ≥0∞) (A : Symbol → Prop) :
+    executeIndexed P w A = executeIndexed Q w A :=
+  executeIndexed_renaming (fun i => Classical.choice (h i).renaming) w A
+
 end RepresentativeTransport
+
+/-- **Presentation independence at one.** Every indexed presentation
+executes exactly as its aggregated series of configurations. This
+uses native full closure; neither finite support nor finite weights
+are required. -/
+theorem executeIndexed_present {ι : Type u} {Symbol : Type v}
+    [DecidableEq Symbol] (P : ι → Clause Symbol) (w : ι → ℝ≥0∞)
+    (A : Symbol → Prop) :
+    executeIndexed P w A = execute (present P w) A := by
+  let f : ι → Configuration Symbol := fun i => Configuration.mk (P i)
+  have h : ∀ i, Clause.Variant (P i) ((representative ∘ f) i) := by
+    intro i
+    apply configuration_eq_iff_clauseVariant.1
+    exact (mk_representative (f i)).symm
+  calc
+    _ = executeIndexed (representative ∘ f) w A := executeIndexed_variant h w A
+    _ = executeIndexed representative (SourceRefinement.aggregateWeights f w) A :=
+      SourceRefinement.executeIndexed_aggregate f representative A w
+    _ = _ := rfl
+
+/-- Any two indexed presentations of the same series yield the same
+executed series, even with different source-index types. -/
+theorem executeIndexed_eq_of_present_eq {ι : Type u} {κ : Type*} {Symbol : Type v}
+    [DecidableEq Symbol] (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
+    (w : ι → ℝ≥0∞) (z : κ → ℝ≥0∞) (A : Symbol → Prop)
+    (h : present P w = present Q z) :
+    executeIndexed P w A = executeIndexed Q z A := by
+  rw [executeIndexed_present, executeIndexed_present, h]
 
 end SeriesAtOne
 
