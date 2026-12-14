@@ -1,5 +1,5 @@
 import TranscendentalSyntax.Execution.CyclicWordStates
-import Mathlib.Data.Finite.Card
+import Mathlib.SetTheory.Cardinal.NatCard
 import Mathlib.Data.Finset.Basic
 
 /-!
