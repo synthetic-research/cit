@@ -1,4 +1,8 @@
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.LinearAlgebra.Eigenspace.Semisimple
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.Algebra.Algebra.Spectrum.Basic
@@ -322,6 +326,42 @@ theorem spectrum_eq_of_commute_nilpotent_sub {K R : Type*}
       convert hh using 1
       abel
   exact not_congr hu
+
+/-- A semisimple endomorphism over the complex numbers admits an
+eigenbasis: the union of its eigenspaces spans, so extract a basis
+from this set of vectors. No general triangularization is needed. -/
+theorem exists_semisimple_eigenbasis {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (f : Module.End ℂ V) (hf : f.IsSemisimple) :
+    ∃ (s : Set V) (b : Module.Basis s ℂ V) (lam : s → ℂ),
+      ∀ j, f (b j) = lam j • b j := by
+  classical
+  let t : Set V := {v | ∃ μ : ℂ, f v = μ • v}
+  have ht : ⊤ ≤ Submodule.span ℂ t := by
+    rw [← hf.iSup_eigenspace_eq_top]
+    refine iSup_le fun μ => ?_
+    intro v hv
+    exact Submodule.subset_span (show v ∈ t from
+      ⟨μ, Module.End.mem_eigenspace_iff.mp hv⟩)
+  let b := Module.Basis.ofSpan ht
+  have he (j : _) : ∃ μ : ℂ, f (b j) = μ • b j :=
+    Module.Basis.ofSpan_subset ht (Set.mem_range_self j)
+  choose lam hlam using he
+  exact ⟨_, b, lam, hlam⟩
+
+/-- In an eigenbasis, the representing matrix is diagonal with one
+entry per basis vector, not one per distinct eigenvalue. -/
+theorem toMatrix_eq_diagonal_of_eigenbasis {V X : Type*}
+    [AddCommGroup V] [Module ℂ V] [Fintype X] [DecidableEq X]
+    (f : Module.End ℂ V) (b : Module.Basis X ℂ V) (lam : X → ℂ)
+    (h : ∀ j, f (b j) = lam j • b j) :
+    LinearMap.toMatrix b b f = Matrix.diagonal lam := by
+  ext i j
+  rw [LinearMap.toMatrix_apply, h j, map_smul]
+  by_cases hij : i = j
+  · subst j
+    simp [Module.Basis.repr_self_apply, Matrix.diagonal_apply]
+  · have hji : j ≠ i := Ne.symm hij
+    simp [Module.Basis.repr_self_apply, Matrix.diagonal_apply, hij, hji]
 
 end Spectral
 end CyclicWord
