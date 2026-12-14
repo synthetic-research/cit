@@ -493,8 +493,9 @@ execution is lost (Appendix~\ref{plain:app-maximality}). When $Q$ uses the
 symbols executed first, with both stages on all symbols, the residual
 programme with its groups forgotten agrees with the direct execution on
 sets under \cond{separated} alone, and on counts with \cond{rigid} as well
-(Remark~\ref{rem:B2prime}). Under the library's semantic separation and
-normalisation, labels and obligations are redundant, and plain staging
+(Remark~\ref{rem:B2prime}). Under the library's semantic separation, which
+rules out instantiation, and its normalisation, which rules out drop-out,
+labels and obligations are redundant, and plain staging
 agrees with the direct execution on sets
 (Proposition~\ref{prop:redundancy}).
 % status: by hand, proof in the paper
@@ -751,9 +752,10 @@ eligibility does not repair competition: in the triple $\mathcal{A}^* :=
 stubs loses the plain residual $[\sy d]$ (Appendix~\ref{app:limits}). When
 every class that links the two literals of a live public link has no
 unlinked occurrence, and every such link lies on a cycle, a plain context
-separates some such links, while the identity wire $[\sy c^+, \sy c^-]$
-is executed invisibly against every plain context in which $\sy c$ occurs
-only in the literals $\sy c^+$ and $\sy c^-$
+separates some such links, while executing the identity wire $[\sy c^+,
+\sy c^-]$ with labels and support keeps the plain residuals against every
+plain context in which $\sy c$ occurs only in the literals $\sy c^+$ and
+$\sy c^-$
 (Appendix~\ref{app:limits}); in general, which outcome holds is open
 (Question~\ref{q:cycle}). So
 ``no internal link left'' can only mean ``no private link left'', which is
