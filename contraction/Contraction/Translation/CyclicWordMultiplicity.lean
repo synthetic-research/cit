@@ -27,7 +27,7 @@ instance finiteState (alphabet : List Symbol) (H : Nat) :
   let s := (enumerate alphabet H).toFinset
   let f : State (· ∈ alphabet) H → ↥s := fun t =>
     ⟨t.val, List.mem_toFinset.mpr ((mem_enumerate alphabet H t.val).mpr t.property)⟩
-  exact Finite.of_injective f fun x y he => Subtype.ext (congrArg Subtype.val he)
+  exact Finite.of_injective f fun x y he => Subtype.ext (congrArg (fun z : ↥s => z.val) he)
 
 /-- The finite witness type of a fixed indexed word. -/
 def PathWitness (R : ι → Term Symbol × Term Symbol) (S : Symbol → Prop)
@@ -75,7 +75,7 @@ theorem card_pathWitness_pos_iff (R : ι → Term Symbol × Term Symbol)
   · intro h
     obtain ⟨q, hq⟩ :=
       (localSolves_iff_finitePath R w H f c (· ∈ alphabet) hc hf b hfit).mp h
-    letI : Nonempty (PathWitness R (· ∈ alphabet) H w) := ⟨⟨q, hq⟩⟩
+    let : Nonempty (PathWitness R (· ∈ alphabet) H w) := ⟨⟨q, hq⟩⟩
     exact Nat.card_pos
 
 open scoped Classical in
@@ -93,10 +93,10 @@ theorem bounded_multiplicity (R : ι → Term Symbol × Term Symbol)
   classical
   dsimp only
   by_cases hs : ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R w σ
-  · rw [if_pos hs, Nat.mul_one]
+  · rw [ite_eq_left hs, Nat.mul_one]
     exact ⟨(card_pathWitness_pos_iff R alphabet H w f c hc hf b hfit).mpr hs,
       card_pathWitness_le R alphabet H w hn hr⟩
-  · rw [if_neg hs, Nat.mul_zero]
+  · rw [ite_eq_right hs, Nat.mul_zero]
     have hz : Nat.card (PathWitness R (· ∈ alphabet) H w) = 0 := by
       have h := mt (card_pathWitness_pos_iff R alphabet H w f c hc hf b hfit).mp hs
       omega
