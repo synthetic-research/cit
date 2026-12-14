@@ -410,9 +410,11 @@ def assignmentClass (f : ι → κ) (Q : κ → Clause Symbol)
   ⟨Execution.mk (Q ∘ f) A .closed (realize f γ x)
     (realize_accepted f Q A γ hγ x), by
       rw [collapseClass_mk]
-      generalize_proofs h
-      congr 1
-      exact collapse_realize f γ x⟩
+      apply Quotient.sound
+      change TranscendentalSyntax.Interaction.Isomorphic
+        (collapseIndices f (realize f γ x)) γ
+      rw [collapse_realize]
+      exact TranscendentalSyntax.Interaction.Isomorphic.refl γ⟩
 
 end SourceRefinement
 
