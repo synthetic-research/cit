@@ -1,2 +1,288 @@
-% Part A writes this file.
-% A subsection of Appendix C (proofs), for this part's sections, if needed.
+% Part A writes this file: the proofs moved from Sections 1 to 3.
+\subsection{Witness symmetry, transport and equivalence}%
+\label{app:proofs-calculus}
+
+This subsection proves the claims of Example~\ref{ex:symmetry}, the
+results of Section~\ref{sec:execution} whose proofs are calculations, and
+those of Section~\ref{remember:after} on the support, and shows that what
+later executions add to the support of a programme is inert.
+
+\subsubsection{The claims of Example~\ref{ex:symmetry}}%
+\label{proofs-calculus:symmetry}
+
+\begin{proof}[Proof of the claims of Example~\ref{ex:symmetry}]
+Here $P = [\sy b^+, \sy b^-, \sy e^+]$ and
+$T = [\sy e^-, \sy a] + [\sy e^-, \sy d]$. Write $E_m$ for the list of $m$
+expressions $\sy e^+$. The literals $\sy b^\pm$ and $\sy e^\pm$ stand for
+$\sy b^\pm(\nil)$ and $\sy e^\pm(\nil)$, so every equation below is
+$\nil \eqd \nil$ and every interaction is solvable. Every programme here is
+plain, so an isomorphism of interactions keeps the index of each instance
+and the positions of its expressions (Definition~\ref{calculus:iso}).
+
+\emph{First stage.} In $P$, only $\sy b^+$ and $\sy b^-$ have partners, so
+structural maximality on all symbols and completeness on $\{\sy b\}$ both
+require exactly these two literals and allow links only between them; they
+accept the same interactions over $P$. Let $\delta$ be one. In each
+instance, the $\sy b^+$ and the $\sy b^-$ are required, so linked, each to
+one occurrence, since links are disjoint, and a link joins a $\sy b^+$ to a
+$\sy b^-$. For an instance $v$, let $v^+$ be the instance whose $\sy b^-$
+is linked to the $\sy b^+$ of $v$. As each $\sy b^-$ lies on one link, the
+map $v \mapsto v^+$ is injective, hence a permutation of the instances, and
+the links of $\delta$ are those from position~$1$ of $v$ to position~$2$ of
+$v^+$. The instances that links connect to $v$ are those obtained from $v$
+by repeating this map, so, as $\delta$ is connected, it is a single cycle
+through all $k$ instances; numbering them along it, so that $v^+ = v + 1$
+modulo $k$, gives an isomorphism $\delta \cong \delta_k$. The plain residual
+of $\delta_k$ is $E_k$. An automorphism $\phi$ of $\delta_k$ carries the
+link at position~$1$ of $v$ to the link at position~$1$ of $\phi(v)$, so
+$\phi(v^+) = \phi(v)^+$, and $\phi$ is the rotation by $\phi(1) - 1$. So
+$r(P_{\Sym}) = r(P^{\cp}_{\sy b}) = E_1 + E_2 + \cdots$, with one class
+$[\delta_k]$ for each $k \ge 1$, and the automorphism group of $\delta_k$ is
+$\mathbb{Z}/k$.
+
+\emph{Staged.} In $T + r(P_{\Sym})$, every literal has its symbol in
+$\{\sy b, \sy e\}$ and a partner, so structural maximality on all symbols
+and completeness on $\{\sy b, \sy e\}$ both require every literal and allow
+the same links. Let $\varepsilon$ be accepted over $T + r(P_{\Sym})$. A
+link joins an $\sy e^-$ to an $\sy e^+$, and every literal is linked, to
+one occurrence. An instance of a clause of $T$ has one literal, so it lies
+on exactly one link, to an instance of some $E_m$. Links join instances of
+the $E_m$ to instances of clauses of $T$ only, so a path of links between
+two instances of the $E_m$ would enter and leave an instance of a clause of
+$T$ by two links. There is at least one instance of some $E_m$, since
+$\varepsilon$ is not empty and an instance of a clause of $T$ is linked to
+one. As $\varepsilon$ is connected, it therefore has exactly one instance
+$u$ of some $E_m$, and its $m$ positions are linked to $m$ distinct
+instances of clauses of $T$, which are all the other instances. Let
+$w_p \in \{\sy a, \sy d\}$ be the constant of the instance linked to
+position $p$, and call $w_1 \cdots w_m$ the \emph{word} of $\varepsilon$;
+the plain residual of $\varepsilon$ is a variant of $[w_1, \dots, w_m]$. An
+isomorphism keeps indices, so it maps $u$ to the instance of $E_m$ of the
+other interaction, and the instance linked to each position to the instance
+linked to the same position: isomorphic interactions have the same word.
+Conversely, interactions with the same word are isomorphic, and every
+nonempty word arises. So the staged classes are the nonempty words in
+$\sy a$ and $\sy d$: $\St([\sy a, \sy d])$ consists of the words
+$\sy a \sy d$ and $\sy d \sy a$, and $\St([\sy a, \sy a, \sy d])$ of
+$\sy a \sy a \sy d$, $\sy a \sy d \sy a$ and $\sy d \sy a \sy a$.
+
+\emph{Direct.} In $T + P$, again every literal has its symbol in
+$\{\sy b, \sy e\}$ and a partner, and the two completions accept the same
+interactions. Let $\varepsilon$ be accepted over $T + P$. Links join a
+$\sy b^+$ to a $\sy b^-$ or an $\sy e^+$ to an $\sy e^-$, and, as above,
+each instance of a clause of $T$ lies on exactly one link, to the
+$\sy e^+$ of an instance of $P$, so no path of links passes through it.
+Hence the instances of $P$ are connected by the links on $\sy b$ alone;
+there is at least one, and, as in the first stage, they form a cycle
+$\delta_k$. The $\sy e^+$ of each of them is linked to an instance of a
+clause of $T$ of its own, and these are all the other instances. Reading
+their constants along the cycle gives a word up to rotation, a
+\emph{necklace}, and the plain residual of $\varepsilon$ is a variant of the
+list of its letters. An isomorphism maps the cycle onto the cycle and
+commutes with $v \mapsto v^+$, as in the first stage, so after numbering it
+is a rotation, and it carries the instance of a clause of $T$ at each
+instance of $P$ along. So two such interactions are isomorphic exactly when
+their words are rotations of each other, and the direct classes are the
+nonempty necklaces in $\sy a$ and $\sy d$. The words $\sy a \sy d$ and
+$\sy d \sy a$ are rotations of each other, and so are
+$\sy a \sy a \sy d$, $\sy a \sy d \sy a$ and $\sy d \sy a \sy a$, so
+$|\Dir([\sy a, \sy d])| = |\Dir([\sy a, \sy a, \sy d])| = 1$.
+
+\emph{Verdict.} On both sides the plain residuals are, up to variants,
+exactly the nonempty lists of the constants $\sy a$ and $\sy d$, so the two
+sides have the same plain residuals. A bijection between the classes of the
+two sides that carries each plain residual to a variant would map
+$\St([\sy a, \sy d])$, with two classes, onto $\Dir([\sy a, \sy d])$, with
+one; so the counts differ.
+\end{proof}
+
+\subsubsection{Transport}\label{proofs-calculus:transport}
+
+\begin{proof}[Proof of Lemma~\ref{lem:transport}]
+For an occurrence $o$ write $o' := \hat s(o)$. Since $s_v$ is a morphism of
+$\Rc$, the label $\ell_{o'}$ is a renaming of $\ell_o$, and a renaming of
+the variables of the values of $p(x_v)$ carries the value at $r$ to the
+value of $p'(x'_{\phi(v)})$ at $s_v(r)$. The instances are renamed apart,
+so these renamings combine into one bijection $\rho$ from the variables of
+the values of $\Gamma$ to those of $\Gamma'$, with $e_o[\rho] = e_{o'}$ for
+every occurrence $o$. We read $\rho$, and its inverse $\rho^{-1}$, as
+substitutions that are the identity on other variables.
+
+(1) Complementarity and symbols are unchanged by renaming each literal, so a
+link of $\Gamma$ is admissible on $A$ exactly when its image is. The links
+correspond, and so do the instances they join, so $\Gamma$ is connected
+exactly when $\Gamma'$ is. $\Req_A(O)$ is closed under renaming, so $o$ is
+required on $A$ relative to $O$ exactly when $o'$ is, and $o$ is linked
+exactly when $o'$ is; so completeness transfers. Finally $\rho$ carries the
+equation of each link of $\Gamma$ to the equation of its image, so
+$E(\Gamma)[\rho] = E(\Gamma')$. If $\tau'$ unifies $E(\Gamma')$, then
+$\rho\tau'$ unifies $E(\Gamma)$; if $\tau$ unifies $E(\Gamma)$, then
+$\rho^{-1}\tau$ unifies $E(\Gamma')$.
+
+(2) By (1), $\Gamma'$ is solvable. Since $\rho\theta_{\Gamma'}$ unifies
+$E(\Gamma)$ and $\theta_\Gamma$ is principal,
+$\rho\theta_{\Gamma'} = \theta_\Gamma\sigma$ for some $\sigma$; likewise
+$\rho^{-1}\theta_\Gamma = \theta_{\Gamma'}\sigma'$ for some $\sigma'$. For a
+variable $x$ of $\Gamma$,
+\begin{leftdisplay}
+x[\theta_\Gamma] &= (x[\rho])[\rho^{-1}\theta_\Gamma]
+  && \text{as } (x[\rho])[\rho^{-1}] = x,\\
+&= (x[\rho])[\theta_{\Gamma'}\sigma']
+  && \text{as } \rho^{-1}\theta_\Gamma = \theta_{\Gamma'}\sigma',\\
+&= (x[\rho\theta_{\Gamma'}])[\sigma'] = (x[\theta_\Gamma])[\sigma\sigma']
+  && \text{as } \rho\theta_{\Gamma'} = \theta_\Gamma\sigma.
+\end{leftdisplay}
+As in the proof of Lemma~\ref{lem:principal-unique}, $\sigma$ is therefore
+a renaming of the variables that occur in the terms $x[\theta_\Gamma]$, for
+$x$ a variable of $\Gamma$; these include the variables of the values of
+$\res(\Gamma)$. For an unlinked occurrence $o$,
+\[
+  e_{o'}[\theta_{\Gamma'}] = (e_o[\rho])[\theta_{\Gamma'}]
+  = (e_o[\theta_\Gamma])[\sigma].
+\]
+So one renaming, $\sigma$, carries each value of $\res(\Gamma)$ to the value
+of $\res(\Gamma')$ at the image position, and each label of $\res(\Gamma')$
+is a renaming of the label at the corresponding position of $\res(\Gamma)$.
+\end{proof}
+
+\subsubsection{The residual functor}\label{proofs-calculus:groupoid}
+
+\begin{proof}[Proof of Proposition~\ref{prop:groupoid}]
+(1) The identity of $\Gamma$ is $(\mathrm{id}, (\mathrm{id}_{x_v})_v)$. In
+a composite, $g'_{\phi(v)} g_v$ is a morphism $x_v \to x''_{\phi'\phi(v)}$,
+and the occurrence map of the composite is the composite of the occurrence
+maps, since $p$ is a functor; so it carries links onto links. Composition
+is associative because it is so in each component. The inverse of
+$(\phi, g)$ is $(\phi^{-1}, (g^{-1}_{\phi^{-1}(v')})_{v'})$, whose
+occurrence map is the inverse bijection. There are finitely many bijections
+between two finite sets of instances, and each hom-set of $X$ is finite, so
+each hom-set of $\Int_{A,O}(X)$ is finite. Lemma~\ref{lem:transport}, with
+$s_v := p(g_v)$, shows that an isomorphism carries accepted interactions to
+accepted ones.
+
+(2) By Lemma~\ref{lem:transport}(2), again with $s_v := p(g_v)$, the
+restriction of the occurrence map of $(\phi, g)$ is a morphism of $\Rc$.
+The identity goes to the identity, and since occurrence maps compose, so do
+their restrictions.
+
+(3) An isomorphism $(\phi, g)$ gives isomorphisms
+$g_v \colon x_v \to x'_{\phi(v)}$, and weights and degrees are constant on
+isomorphism classes of $X$; so the products and sums agree. By (2) the
+residuals are variants, and the plain residuals are their lists of values.
+\end{proof}
+
+\subsubsection{Execution respects equivalence}\label{proofs-calculus:A2}
+
+\begin{proof}[Proof of Lemma~\ref{lem:A2}]
+Let $\alpha_x \colon p_X(x) \to p_Y(F x)$ be the components of the natural
+isomorphism.
+
+\emph{The functor.} For an interaction $\Gamma$ over $X$, let $F_*\Gamma$
+have the same instances, the objects $F(x_v)$, and as links the images of
+the links of $\Gamma$ under $(v, r) \mapsto (v, \alpha_{x_v}(r))$. By
+Lemma~\ref{lem:transport}, $F_*\Gamma$ is accepted on $A$ relative to $O$
+exactly when $\Gamma$ is, and the same map gives a morphism
+$a_\Gamma \colon \res(\Gamma) \to \res(F_*\Gamma)$ of $\Rc$. For an
+isomorphism $(\phi, g)$ let $F_*(\phi, g) := (\phi, (F g_v)_v)$. By
+naturality, $p_Y(F g_v) \circ \alpha_{x_v} = \alpha_{x'_{\phi(v)}} \circ
+p_X(g_v)$. So the occurrence map of $F_*(\phi, g)$ carries the links of
+$F_*\Gamma$ onto those of $F_*\Gamma'$, and
+$\res(F_*(\phi, g)) \circ a_\Gamma = a_{\Gamma'} \circ \res(\phi, g)$. So
+$F_*$ is a functor, $a$ is a natural isomorphism
+$\res \Rightarrow \res \circ F_*$, and $F_*$ keeps weights and degrees
+because $F$ does.
+
+\emph{Fully faithful.} Let $(\psi, h) \colon F_*\Gamma \to F_*\Gamma'$, with
+$h_v \colon F(x_v) \to F(x'_{\psi(v)})$. Since $F$ is fully faithful,
+$h_v = F(g_v)$ for exactly one $g_v \colon x_v \to x'_{\psi(v)}$. By the
+naturality square above, read backwards, the occurrence map of
+$(\psi, g)$ carries the links of $\Gamma$ onto those of $\Gamma'$. So $F_*$
+is bijective on hom-sets.
+
+\emph{Essentially surjective.} Let $\Delta$ be accepted over $Y$, with
+objects $y_v$. Since $F$ is essentially surjective, choose objects $x_v$ of
+$X$ and isomorphisms $k_v \colon F(x_v) \to y_v$. Let $\Gamma$ have the
+objects $x_v$, and as links the preimages of the links of $\Delta$ under the
+bijection $(v, r) \mapsto (v, p_Y(k_v)(\alpha_{x_v}(r)))$. By
+Lemma~\ref{lem:transport}, $\Gamma$ is accepted, and
+$(\mathrm{id}, k) \colon F_*\Gamma \to \Delta$ is an isomorphism: its
+occurrence map $(v, r) \mapsto (v, p_Y(k_v)(r))$ carries the links of
+$F_*\Gamma$, the images of those of $\Gamma$ under $\alpha$, onto those of
+$\Delta$.
+
+With $O = \ob(X) = \ob(Y)$, this gives $X_A \simeq Y_A$.
+\end{proof}
+
+\subsubsection{The support after execution}\label{proofs-calculus:after}
+
+\begin{proof}[Proof of Lemma~\ref{lem:pruning}]
+Obligations act only through complementarity with the label of an
+occurrence. Labels never change: an execution keeps them, and a sum adds
+only labels of programmes free of $H'$. A plain term is complementary to
+nothing. A literal whose symbol is in $H'$ can only be complementary to a
+label with that symbol, hence to a label of $X$, and an inert expression is
+complementary to none of them.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:private-execution}]
+The labelled lists are those of Proposition~\ref{prop:embedding}, and the
+obligations are those of $P$ by
+Proposition~\ref{prop:execution-programme}. A plain term is inert. Let $o$
+be an expression of $P$ that is a literal on $H$. A label of $P_H$ with its
+symbol in $H$ is the expression at an unlinked occurrence of an interaction
+complete relative to the expressions of $P$, so it is complementary to no
+expression of $P$, and to $o$ in particular. A label with its symbol
+outside $H$ has another symbol than $o$. So no label is complementary to
+$o$, and $o$ is inert unless it is a label.
+\end{proof}
+
+For a set of symbols $H$, a programme $X$ is \emph{well formed} for $H$ when
+no label of $X$ whose symbol is in $H$ is complementary to an obligation of
+$X$. By Proposition~\ref{prop:private-execution}, $P_H$ and $(P_H)^\flat$
+are well formed for $H$: their labels on $H$ are expressions at unlinked
+occurrences of interactions complete relative to the expressions of $P$,
+which are their obligations.
+
+\begin{lemma}[The support after execution]\label{lem:support-after-execution}
+Let $X$ be well formed for $H$, and let $f$ be a symbol not in $H$. Then
+$X_f$ is well formed for $H \cup \{f\}$, and every obligation of $X$ that is
+not a label of $X_f$ and is a plain term, or a literal with its symbol in
+$H \cup \{f\}$, is inert in $X_f$ for $H \cup \{f\}$. The same holds for
+$(X_f)^\flat$, which has the labels and the obligations of $X_f$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Execution keeps the obligations, and every label of $X_f$ is a label of $X$
+(Proposition~\ref{prop:execution-programme}). A label of $X_f$ with its
+symbol in $H$ is a label of $X$ on $H$, so it is complementary to no
+obligation, since $X$ is well formed. A label with symbol $f$ is the label
+at an unlinked occurrence of an interaction on $f$ that is complete
+relative to $\ob(X)$, so it is complementary to no obligation either. So
+$X_f$ is well formed for $H \cup \{f\}$. Now let $e$ be an obligation of
+$X$ that is not a label of $X_f$. If $e$ is a plain term, it is inert. If
+$e$ is a literal with its symbol in $H \cup \{f\}$, a label complementary
+to $e$ would have the same symbol, hence lie on $H \cup \{f\}$, and we have
+just shown that no such label is complementary to an obligation. So $e$ is
+inert.
+\end{proof}
+
+So the support grows with every sum and execution, but what an execution
+adds is inert and may be pruned (Lemma~\ref{lem:pruning}). The literals
+with symbol $f$ act during the execution on $f$, where they oblige the
+literals with symbol $f$, and never afterwards. For example, let
+\[
+  P = [\sy a^-, \sy a^+, \sy a^+, \sy c^+] + [\sy c^-, \sy n],
+\]
+with $\sy n$ a constant. On $\sy a$ the first clause drops out, as in
+Lemma~\ref{lem:stuck}, so $P_{\sy a}$ has the one labelled list
+$[\sy c^-, \sy n]$, and its obligations, the expressions of $P$, contain
+$\sy c^+$; of its support, $\sy a^-$ and $\sy a^+$ are inert for $\sy a$.
+Executing on $\sy c$ then gives no class: the label $\sy c^-$ is
+complementary to the obligation $\sy c^+$, and no clause has a literal
+$\sy c^+$. This agrees with $P_{\{\sy a, \sy c\}}$, which has no class
+because an interaction with $[\sy c^-, \sy n]$ must contain the stuck
+clause. Both keep the expressions of $P$ as obligations, all inert for
+$\{\sy a, \sy c\}$ once no label remains. Without the obligation $\sy c^+$,
+executing on $\sy c$ would keep $[\sy c^-, \sy n]$.
+% status: by hand, proof in the paper

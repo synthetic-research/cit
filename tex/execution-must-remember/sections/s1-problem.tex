@@ -1,2 +1,475 @@
-% Part A writes this file.
+% ===========================================================================
 \section{The problem}\label{sec:problem}
+% ===========================================================================
+
+When does executing a programme in stages give what executing it at once
+gives? Part of a programme, or some of its symbols, is executed first, and
+the result is executed again with the rest. No context should be able to
+tell the two apart. This paper asks what the first stage must keep for
+that.
+
+A programme here is a sum of configurations, such as
+$[\sy c^+, \sy d] + [\sy c^-]$ (Section~\ref{sec:calculus} gives the
+definitions). A configuration is a list of expressions: literals, such as
+$\sy c^+$ or $\sy c^-(x)$, which carry a sign and a symbol, and plain terms,
+such as the constants $\sy a$ and $\sy d$, which never interact; $\sy c^+$
+stands for $\sy c^+(\nil)$. Executing a programme on a set of symbols $A$
+links complementary literals on $A$, a $\sy c^+$ with a $\sy c^-$ whose
+arguments unify, in copies of its configurations, its \emph{instances}. An
+interaction is accepted when it is connected, its equations are solvable,
+and every literal that must be linked is linked; what it leaves unlinked,
+under the solution of its equations, is its \emph{plain residual}. The
+execution keeps one plain residual for each class of accepted
+interactions, a class being an interaction up to renaming its instances.
+The \emph{completion} decides which literals must be linked: under
+\emph{completeness}, every literal on $A$; under \emph{structural
+maximality}, the completion of the sources, only those with a partner in
+the programme. We write $P^{\cp}_A$ and $P_A$ for the two executions,
+$r(P^{\cp}_A)$ and $r(P_A)$ for the sums of their plain residuals, one for
+each class, and $\zs$ for the empty sum, an execution with no class.
+
+Staging by parts executes a programme $P$ on $A$, and then the rest $T$
+beside the plain residuals of $P$, on a set $B$ containing $A$. Under
+structural maximality it compares the \emph{staged} and the \emph{direct}
+executions (Definition~\ref{def:staging}),
+\[
+  \St := r\bigl((T + r(P_A))_B\bigr), \qquad
+  \Dir := r\bigl((T + P)_B\bigr),
+\]
+and likewise under completeness. $\St(C)$ and $\Dir(C)$ are the classes
+over a configuration $C$, those with the plain residual $C$. The two sides
+agree \emph{on sets} when they have the same plain residuals, and \emph{on
+counts} when they have as many classes over each configuration.
+
+\subsection{Three losses}\label{sec:mechanisms}
+
+Plain staging feeds back only plain residuals, and loses three kinds of
+information: the partners that a literal has in the rest, the requirement
+that each literal carries, and the symmetries of each interaction.
+
+\paragraph{Partners in the rest.}
+A literal executed first may have partners in the rest, and the first
+stage decides its links without them.
+
+\begin{example}[Competition]\label{ex:competition}
+Every literal of these programmes has the symbol $\sy c$ and a partner, so
+completeness on $\{\sy c\}$ and structural maximality on all symbols accept
+the same interactions, and both items hold under either.
+\begin{enumerate}
+\item \emph{On counts.} For $P = [\sy c^+] + [\sy c^-]$ and
+  $T = [\sy c^-] + [\sy c^+]$, the first stage leaves $\emptyconf$. The
+  staged execution has two classes, $\emptyconf$ and the pair inside $T$,
+  and the direct execution four, one for each pairing of a $\sy c^+$ with a
+  $\sy c^-$: the same plain residual, $\emptyconf$, with different counts.
+\item \emph{On sets.}
+  \begin{leftdisplay}
+  &\rowlabel{parts} && P = [\sy c^+, \sy d] + [\sy c^-], \qquad
+    T = [\sy c^-, \sy a] + [\sy c^+]\\
+  &\rowlabel{first stage} && r(P_{\Sym}) = [\sy d]\\
+  &\rowlabel{staged} && \St = [\sy d] + [\sy a]\\
+  &\rowlabel{direct} && \Dir = \emptyconf + [\sy d] + [\sy a] +
+    [\sy d, \sy a]\\
+  & && \text{(one class for each pairing)}\\
+  &\rowlabel{verdict} && \text{different plain residuals}
+  \end{leftdisplay}
+\end{enumerate}
+In each item the direct execution links a $\sy c^+$ to a $\sy c^-$ in every
+possible way, while the first stage has already linked the $\sy c^+$ of $P$
+to the $\sy c^-$ of $P$.
+\end{example}
+% status: Lean Examples.Competition.OnCounts.sameResolvents,
+% Examples.Competition.OnCounts.not_sameCounts,
+% Examples.Competition.OnSets.not_sameResolvents,
+% Examples.Competition.OnSets.Union.resolventsAre,
+% Examples.Competition.OnSets.Staged.resolventsAre,
+% Examples.maximal_iff_closed,
+% Examples.Competition.OnSets.closed_not_sameResolvents,
+% Examples.Competition.OnCounts.closed_not_sameCounts, at main 8438f77d
+
+Lean proves both items under both completions, and that the two
+completions accept the same interactions of these programmes.
+
+\begin{example}[Stranding]\label{ex:stranding}
+Let $P = [\sy c^+]$ and $T = [\sy c^-]$. Under completeness on all symbols,
+the first stage has no class, since $\sy c^+$ must be linked and has no
+partner in $P$. So $\St = r([\sy c^-]^{\cp}_{\Sym}) = \zs$, while
+$\Dir = \emptyconf$, from the class $[\sy c^-] \lk{\sy c} [\sy c^+]$: the
+plain residuals differ. Under structural maximality,
+$r(P_{\Sym}) = [\sy c^+]$, and both sides have that one class:
+\[
+  r\bigl((T + r(P_{\Sym}))_{\Sym}\bigr) = r\bigl((T + P)_{\Sym}\bigr) =
+  \emptyconf.
+\]
+\end{example}
+% status: Lean Examples.Stranding.closed_not_sameResolvents,
+% Examples.Stranding.maximal_sameResolvents,
+% Examples.Stranding.maximal_sameCounts, at main 8438f77d
+
+Lean proves both halves. Competition and stranding both need a link,
+between the two parts, on a symbol executed first. Neither can occur when
+no literal of the rest has a symbol executed first: when those symbols are
+\emph{private} to $P$. This remedy is a condition on the composition, not
+information to keep, since the first stage has already decided the links
+of its literals (Section~\ref{remember:symmetries}). For programmes,
+privacy asks that the rest be free of the symbols executed first
+(Section~\ref{sec:staging}).
+
+\paragraph{Requirements.}
+Under structural maximality, a literal on the executed symbols must be
+linked when it has a partner in the programme. The second stage recomputes
+this on $T + r(P_A)$, whose expressions are those of $T$ and the values of
+$r(P_A)$: the expressions of $P$ are forgotten. A literal of $T$ can lose
+its partners through the first stage, and a value can lack a partner that
+the expression it instantiates had. This \emph{lost eligibility} happens in
+three ways. Let
+\[
+  K := [\sy c^-, \sy c^+, \sy c^+, \sy e^+], \qquad
+  G := [\sy b^+, \sy b'^+],
+\]
+where the literals of $G$ have no partner in any programme below. When $K$
+is the only clause with a literal on $\sy c$, no accepted interaction on a
+set containing $\sy c$ has an instance of $K$ (Lemma~\ref{lem:stuck}): the
+literals on $\sy c$ of its instances must be linked, to each other, and
+there are twice as many $\sy c^+$ as $\sy c^-$.
+
+\begin{example}[Lost eligibility]\label{ex:eligibility}
+Structural maximality on all symbols.
+\begin{enumerate}
+\item \emph{Consumption.} For $P = [\sy c^+] + [\sy c^-]$ and
+  $T = [\sy c^-]$, the first stage leaves $\emptyconf$. Then
+  $\St = [\sy c^-] + \emptyconf$, since $\sy c^-$ has no partner in
+  $T + \emptyconf$, while $\Dir = \emptyconf + \emptyconf$, with $\sy c^+$
+  linked to either $\sy c^-$: staging adds $[\sy c^-]$, whose partner
+  $\sy c^+$ the first stage consumed.
+\item \emph{Drop-out.} For $P = K + G$ and $T = [\sy e^-]$, the first stage
+  leaves $G$, since $K$ lies in no class. Then $\St = [\sy e^-] + G$, while
+  $\Dir = G$: in the direct execution the only partner of $\sy e^-$ is the
+  $\sy e^+$ of $K$, and Lemma~\ref{lem:stuck} forbids every instance of
+  $K$.
+\item \emph{Instantiation}, where $\sy a$, $\sy b$ and $\sy d$ are
+  constants (Figure~\ref{fig:instantiation}).
+  \begin{leftdisplay}
+  &\rowlabel{parts} && P = [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)],
+    \qquad T = [\sy e^-(\sy b)] + [\sy d]\\
+  &\rowlabel{first stage} && r(P_{\Sym}) = [\sy e^+(\sy a)]
+    \qquad \text{(by $x \mapsto \sy a$)}\\
+  &\rowlabel{staged} && \St = [\sy e^+(\sy a)] + [\sy e^-(\sy b)]
+    + [\sy d]\\
+  &\rowlabel{direct} && \Dir = [\sy d]\\
+  &\rowlabel{verdict} && \text{staging adds } [\sy e^+(\sy a)] \text{ and }
+    [\sy e^-(\sy b)]
+  \end{leftdisplay}
+  The value $\sy e^+(\sy a)$ is not complementary to $\sy e^-(\sy b)$, so
+  each clause of the staged programme is a class by itself. In the direct
+  execution, the expression $\sy e^+(x)$ is complementary to
+  $\sy e^-(\sy b)$, so an accepted interaction with an instance of the
+  first clause of $P$ links both of its literals, which needs
+  $x \mapsto \sy a$ and $x \mapsto \sy b$. Hence no class has an instance
+  of that clause, nor of $[\sy c^+(\sy a)]$ or $[\sy e^-(\sy b)]$, whose
+  only partners lie in it.
+\end{enumerate}
+\end{example}
+% status: partly Lean: Examples.Consumed.not_sameResolvents,
+% Examples.Consumed.listing, Examples.Three.listing (item 1);
+% Examples.DropOut.not_sameResolvents (item 2);
+% Examples.Eligibility.direct_maximal,
+% Examples.Eligibility.staged_maximal (item 3), at main 8438f77d; by hand:
+% the staged executions of items 1 and 2 as listed, proof in the paper
+
+Lean proves that the two sides differ in each item, and lists the classes
+of item~(1); the staged executions of items~(1) and~(2), as listed, are
+computed by hand.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[node distance=9mm]
+\node[ts row] at (-0.5,0) {direct};
+\node[ts star, anchor=west] (eb) at (0,0) {$\sy e^-(\sy b)$};
+\node[ts star=2, right=of eb] (ce)
+  {$\sy c^-(x)$\nodepart{two}$\sy e^+(x)$};
+\node[ts star, right=of ce] (ca) {$\sy c^+(\sy a)$};
+\node[ts star, right=7mm of ca] (d) {$\sy d$};
+\draw[ts link] (eb.north) to[bend left=40]
+  node[ts colour, above] {$\sy e$} (ce.two north);
+\draw[ts link] (ce.one south) to[bend right=35]
+  node[ts colour, below] {$\sy c$} (ca.south);
+\node[ts note, anchor=west] at ($(d.east)+(6mm,0)$) {$\Dir = [\sy d]$};
+\node[ts note, anchor=north west] at ($(eb.south west)+(0,-10mm)$)
+  {the interaction linking the first three clauses is not solvable:
+  $x \eqd \sy b$ and $x \eqd \sy a$};
+\node[ts row] at (-0.5,-24mm) {staged};
+\node[ts star, anchor=west] (eb2) at (0,-24mm) {$\sy e^-(\sy b)$};
+\node[ts star, right=of eb2] (ea) {$\sy e^+(\sy a)$};
+\node[ts star, right=7mm of ea] (d2) {$\sy d$};
+\node[ts note, anchor=west] at ($(d2.east)+(6mm,0)$)
+  {$\St = [\sy e^+(\sy a)] + [\sy e^-(\sy b)] + [\sy d]$};
+\node[ts note, anchor=north west] at ($(eb2.south west)+(0,-2.5mm)$)
+  {$\sy e^+(\sy a)$ and $\sy e^-(\sy b)$ are not complementary: each
+  clause is a class by itself};
+\end{tikzpicture}
+\caption{Instantiation (Example~\ref{ex:eligibility}(3)), with
+$P = [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ and
+$T = [\sy e^-(\sy b)] + [\sy d]$. In the direct execution, the expression
+$\sy e^+(x)$ is complementary to $\sy e^-(\sy b)$, so no accepted
+interaction leaves it unlinked. Executing $P$ first gives the value
+$\sy e^+(\sy a)$, which, fed back as a plain programme, is complementary to
+no literal of $T$.}
+\label{fig:instantiation}
+\end{figure}
+
+None of the three occurs under completeness, whose requirement depends only
+on symbols. With the first stage on $\{\sy c\}$ and the second on
+$\{\sy c, \sy e\}$, drop-out and instantiation give the same classes on
+both sides, $G$ and $[\sy d]$, and consumption differs only on counts, by
+competition, since $\sy c$ is not private to $P$: one staged class over
+$\emptyconf$ against two direct ones. Lean checks these cases.
+% status: Lean Examples.Consumed.closed_sameResolvents,
+% Examples.Consumed.closed_not_sameCounts,
+% Examples.DropOut.closed_sameResolvents, Examples.DropOut.closed_sameCounts,
+% Examples.Eligibility.direct_closed, Examples.Eligibility.staged_closed, at
+% main 8438f77d
+
+Privacy does not prevent lost eligibility. With the same two stages, the
+symbol $\sy c$ is private to $P$ in the instantiation example, every
+literal has its symbol in $\{\sy c, \sy e\}$, and under structural
+maximality the first stage still gives $[\sy e^+(\sy a)]$; so the two
+sides are those of the example.
+% status: by hand, proof in the paper
+Lost eligibility comes from reading the requirement on values, and on the
+expressions present, when it was decided on the expressions of $P$. The
+remedy is to keep what decided it: at each value, the expression of $P$
+that it comes from, as a \emph{label}, and the expressions of $P$ as
+\emph{obligations}, which require partners even when no residual carries
+them (Section~\ref{remember:obligations} and
+Example~\ref{ex:labels-at-work}).
+
+\paragraph{Symmetries.}
+The last loss concerns counts only. When a class of $P$ has symmetries that
+move its unlinked occurrences, the direct execution counts the ways of
+attaching the rest to it up to these symmetries, while the staged
+execution, whose clause for the class has fixed positions, counts them all.
+
+\begin{example}[Witness symmetry]\label{ex:symmetry}
+Structural maximality on all symbols in both stages; or completeness, first
+on $\{\sy b\}$, since on all symbols it would strand $\sy e^+$, and then on
+$\{\sy b, \sy e\}$. The classes are the same in the two settings. Here
+$E_k$ is the list of $k$ expressions $\sy e^+$.
+\begin{leftdisplay}
+&\rowlabel{parts} && P = [\sy b^+, \sy b^-, \sy e^+], \qquad
+  T = [\sy e^-, \sy a] + [\sy e^-, \sy d]\\
+&\rowlabel{first stage} && r(P_{\Sym}) = r(P^{\cp}_{\sy b}) = E_1 + E_2
+  + E_3 + \cdots\\
+&\rowlabel{staged} && \text{one class for each nonempty word in $\sy a$ and
+  $\sy d$}\\
+& && |\St([\sy a, \sy d])| = 2, \qquad |\St([\sy a, \sy a, \sy d])| = 3\\
+&\rowlabel{direct} && \text{one class for each nonempty necklace in
+  $\sy a$ and $\sy d$}\\
+& && |\Dir([\sy a, \sy d])| = 1, \qquad |\Dir([\sy a, \sy a, \sy d])| = 1\\
+&\rowlabel{verdict} && \text{the same plain residuals, different counts}
+\end{leftdisplay}
+The classes of $P$ are the directed cycles $\delta_k$ of $k \ge 1$
+instances, each $\sy b^+$ linked to the next instance's $\sy b^-$, with the
+plain residual $E_k$. A direct class attaches a clause of $T$ to each
+$\sy e^+$ of a cycle, up to rotation of the cycle; a staged class attaches
+them to the positions of $E_k$, which a plain clause cannot rotate. Over
+$[\sy a, \sy d]$, exchanging the two instances of the $2$-cycle exchanges
+its two attachments, which give one direct class; the two attachments to
+$[\sy e^+, \sy e^+]$ give two staged classes.
+\end{example}
+% status: partly Lean: one direct class and two staged classes with the
+% plain residual [a, d], under both completions,
+% Examples.WitnessSymmetry.direct_maximal,
+% Examples.WitnessSymmetry.staged_maximal,
+% Examples.WitnessSymmetry.direct_closed,
+% Examples.WitnessSymmetry.staged_closed, at main 8438f77d; by hand: the
+% description of the classes, the sets of plain residuals and the counts of
+% [a, a, d], proof in the paper
+
+Lean proves, under both completions, that $[\sy a, \sy d]$ has one direct
+class and two staged ones; the rest of the example is proved in
+Appendix~\ref{proofs-calculus:symmetry}. The remedy is to keep, for each
+class, its automorphisms, acting on the positions of its residual: the
+second stage then counts attachments up to them, and finds one class over
+$[\sy a, \sy d]$ (Example~\ref{ex:executing-twice}). The weights need only
+the orders of the groups (Theorem~\ref{thm:weights}).
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{@{}L{0.15\textwidth}L{0.24\textwidth}L{0.32\textwidth}%
+  L{0.19\textwidth}@{}}
+\toprule
+What is lost & Mechanism & Smallest witness ($P$;~$T$) & Remedy \\
+\midrule
+partners in the rest & competition, under both completions &
+  $[\sy c^+] + [\sy c^-]$; $[\sy c^-] + [\sy c^+]$ &
+  a condition: privacy \\
+ & stranding, under completeness & $[\sy c^+]$; $[\sy c^-]$ & \\
+requirements & lost eligibility, under structural maximality:
+  consumption, drop-out, instantiation &
+  $[\sy c^+] + [\sy c^-]$; $[\sy c^-]$ \newline $K + G$; $[\sy e^-]$
+  \newline $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$;
+  $[\sy e^-(\sy b)] + [\sy d]$ & kept: labels and obligations \\
+symmetries & witness symmetry, under both completions; counts only &
+  $[\sy b^+, \sy b^-, \sy e^+]$; $[\sy e^-, \sy a] + [\sy e^-, \sy d]$ &
+  kept: groups, or their orders for the weights \\
+\bottomrule
+\end{tabular}
+\caption{What plain staging loses, the mechanism that loses it and under
+which completion, its smallest witness (Section~\ref{sec:mechanisms}), and
+the remedy: a condition on the composition, or information that the
+execution keeps (Section~\ref{sec:remember}).}
+\label{tab:intro}\label{tab:three-kinds}
+\end{table}
+
+\subsection{What must be kept}\label{problem:results}
+
+Whether executions compose depends on the distinctions that their
+representation keeps, and plain residuals keep too few
+(Table~\ref{tab:intro}). The programmes of Section~\ref{sec:remember} keep,
+beside the values, the label of each value, the obligations, and the
+symmetries of each interaction; Section~\ref{sec:polynomial} adds how often
+each symbol has been executed. On this representation staging is exact
+whenever the rest is free of the symbols executed first. Smaller
+representations suffice for particular completions and observations, and
+we say which.
+
+\paragraph{The staging theorem.}
+A programme $X$ is a groupoid whose objects carry labelled lists, with
+weights and obligations, and its execution on a set of symbols $A$ is again
+a programme, $X_A$, whose objects are the accepted interactions and whose
+morphisms are their isomorphisms (Section~\ref{sec:remember}). Our
+principal result is the staging theorem (Theorem~\ref{thm:staging}): for a
+programme $W$ free of $A$, expanding each residual into the interaction it
+records is an equivalence of groupoids over the labelled lists, which keeps
+weights, so that
+\[
+  (X_A + W)_B \simeq (X + W)_{A \cup B}, \qquad
+  (X_A)_B \simeq X_{A \cup B}, \qquad X_{\emptyset} \simeq X.
+\]
+So the residual programme may replace the programme beside every context
+free of $A$, for every observation that equivalence keeps: sets, counts and
+weights.
+
+\paragraph{Staging is substitution, with multiplicities.}
+For a fixed set of obligations, execution is a polynomial functor on
+groupoids over the labelled lists: its shapes are the accepted
+interactions, its leaves their instances, and its output the residual
+(Theorem~\ref{thm:representation}). Staging is substitution of these
+polynomials exactly when every two complementary labels on $A \cap B$
+include a required one (Theorems~\ref{thm:substitution}
+and~\ref{thm:exactness}). Otherwise a link on $A \cap B$ whose labels are
+not required, a \emph{free} link, can be formed in either stage, and a set
+of symbols does not record which. Multiplicities do: indexed by how often
+each symbol is executed, executions compose by addition,
+\[
+  \Pol_{m'} \circ \Pol_m \simeq \Pol_{m+m'},
+\]
+with no condition (Theorem~\ref{thm:multiplicities}). Over a shape on
+$A \cup B$ with $k$ free links on $A \cap B$ lie $2^k$ factorisations into a
+first and a second stage, one for each set of the links formed second
+(Corollaries~\ref{cor:two-stages} and~\ref{cor:forgetting-colours}). Under
+completeness, and for a programme executed relative to its own obligations,
+no link is free, and multiplicities reduce to sets
+(Remark~\ref{rem:multiplicity-scope}).
+
+\paragraph{What depends on the completion and the observation.}
+Under completeness the labels need not be kept: plain staging keeps the
+sets of plain residuals, by symbols for every plain programme and by parts
+under privacy (Theorem~\ref{thm:closure}), and, in the weighted setting of
+\compII, execution under completeness commutes with forgetting the labels.
+Under structural maximality the labels and the obligations are needed
+already on sets (Examples~\ref{ex:eligibility}
+and~\ref{ex:labels-at-work}). The sets of plain residuals need no groups
+(Corollary~\ref{cor:sets}); under both completions, weights need the orders
+of the groups (Theorem~\ref{thm:weights}), and counts their characters,
+which compose from stage to stage (Theorem~\ref{thm:counts-compose}). That
+counts in every context determine the character is proved only under
+completeness, for residual programmes finite in each degree whose values
+are literals with one sign for each symbol (Theorem~\ref{thm:full-counts}).
+
+\paragraph{The title's ``must''.}
+It is proved kind by kind. If the stages read different requirements, if a
+residual labels its values by themselves, or if the second stage forgets
+the groups, staging fails on a small programme
+(Proposition~\ref{prop:staging-witnesses}). The conditions under which
+plain staging composes under structural maximality are irredundant
+(Proposition~\ref{prop:irredundance}). If the residual programme, with its
+groups forgotten, gives each class its weight times $f(m)$, for a function
+$f$ of the order $m$ of its group with $f(1) = 1$, then staging keeps
+weights only if $f(m) = 1/m$ (Proposition~\ref{prop:weights-forced}). And
+a plain programme with the same sets of plain residuals as a plain
+programme $P$, alone and beside small contexts, needs classes with links,
+and literals complementary to those that $P$ requires
+(Proposition~\ref{prop:LB}). That the whole representation is minimal is
+not proved: Section~\ref{sec:conclusion} leaves it open.
+
+\paragraph{Plain staging.}
+Plain staging still composes under conditions (Section~\ref{sec:plain}):
+under completeness, privacy, with rigidity for counts
+(Theorem~\ref{thm:closure}); under structural maximality, three conditions
+on partners, with rigidity for counts (Theorem~\ref{thm:surjection}). The
+compositional statements of the sources fail as printed
+(Section~\ref{sec:sources} and Appendix~\ref{app:failing}).
+
+\subsection{The sources}\label{problem:sources}
+
+We ask the question of stellar resolution, the calculus that Eng and
+Seiller extracted from Girard's transcendental syntax, in two papers,
+ES2020 and ES2022 \cite{EngSeiller2020,EngSeiller2022}, and in Eng's thesis
+\cite{Eng2023}. Transcendental syntax proposes that logic should emerge
+from the interaction of computational objects rather than be supplied in
+advance \cite{Girard2017TS1,Girard2016TS2}, and there the question carries
+the logic. Girard puts it as a requirement: ``the associativity of
+composition requires a Church-Rosser property, which belongs in the
+performative block'' \cite[p.~4]{Girard2017TS1}. ES2022 says what rests on
+it: ``The associativity of execution (Theorem 5.20) is essential for the
+associativity of the composition and the property of adjunction (Corollary
+5.22) ensures a monoidal closure'' \cite[p.~58]{EngSeiller2022}. The
+sources state a partial pre-execution lemma, a confluence theorem,
+associativity, the trefoil property and an adjunction, under premises that
+restrict the variables or the expressions that the parts of a programme
+share; Eng's thesis states confluence without a premise. They know that
+some restriction is needed: ES2022 shows ``that associativity fails when
+execution is treated as a binary operator on constellations''
+\cite[p.~50]{EngSeiller2022}. The printed premises do not suffice
+(Section~\ref{sec:sources}).
+
+In the sources' words, our plain programmes, clauses and expressions are
+their constellations, stars and rays; our signed symbols are their colours,
+our sets of symbols their selections of colours, our interactions their
+diagrams, our solvable interactions their correct diagrams, and our plain
+residuals their actualisations. ES2022's saturation is our structural
+maximality, and the saturation of Maestracci's thesis is our completeness
+\cite[p.~126 and Def.~431, p.~128]{Maestracci2025}. Our calculus settles
+three points where the sources leave room, each a restriction of scope
+(Appendix~\ref{app:es2022}): signs occur only at the head of a literal, so
+every ray is objective in the sense of Eng's thesis; a set of symbols
+selects both signs of each symbol, so every selection of colours is closed
+under reversing polarity; and links are disjoint, so every diagram is
+ray-injective, as the thesis and ES2020 require.
+
+The language is classical, and so is the decidability of the equivalence of
+obligations over a finite set of symbols
+\cite[Thm.~5, p.~74]{ComonKirchner2001}. Polynomial functors are those of
+Gambino and Kock \cite{GambinoKock2013} and, over groupoids, of Kock
+\cite{Kock2012}, and the weights are those of groupoid cardinality
+\cite{BaezDolan2001}. On sets of plain residuals under completeness,
+staging by parts with private symbols (Theorem~\ref{thm:closure}(2)) is a
+case of the partial pre-execution corollary of Maestracci's thesis, read on
+sets, where privacy implies its premise, and staging by symbols
+(Theorem~\ref{thm:closure}(1)) extends the Church--Rosser theorem of the
+same thesis from disjoint sets of symbols to any two
+\cite[p.~143]{Maestracci2025}. The rest is new as a statement, in the
+sources we read; the results on counts correct the claim of that thesis
+that its reduction and expansion are mutually inverse
+\cite[p.~143]{Maestracci2025}, which fails on counts
+(Section~\ref{sec:sources}). Each result says how it is proved: in Lean, by
+hand, or partly each; Appendix~\ref{app:mechanisation} lists the Lean
+declarations and the computed checks.
+
+This paper is the first of three under the common title \emph{A Theory of
+Compositional Interaction}. It treats structure: staging, symmetry, and
+what execution must remember. Paper~II \compII{} treats quantity, the
+weighted algebra of execution, and Paper~III \compIII{} meaning, the types
+and proofs that are read through execution.
