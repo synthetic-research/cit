@@ -208,30 +208,18 @@ $\St(C)$ is not empty, neither is $\Dir(C)$.
 \end{proposition}
 % status: Lean Staging.exists_variant_direct_closed, at main 8438f77d
 
-\begin{proof}
-Let $\varepsilon \in \Int^{\cp}_B(Q + r(P^{\cp}_A))$. Its \emph{expansion}
-replaces each instance of a clause $r_\kappa$ by a copy of $\delta_\kappa$,
-with its variables renamed apart, and attaches each link of $\varepsilon$
-at a position of $r_\kappa$ to the unlinked occurrence of the copy that the
-position comes from. Its links are on $B$, since those of the copies are on
-$A \subseteq B$. A link of $\varepsilon$ joins complementary values, so in
-the expansion it joins complementary expressions, since complementarity
-descends from instances (Fact~\ref{fact:descent}). The expansion is
-connected, and solved in two stages, inside each copy by a renaming of
-$\theta_\kappa$ and then by a principal unifier of the equations of
-$\varepsilon$; so it is solvable, and its plain residual is that of
-$\varepsilon$, up to renaming (Fact~\ref{fact:staged-unification}). Its
-unlinked occurrences are those of $\varepsilon$, each holding an expression
-with the symbol of the value there, which is not in $B$ since $\varepsilon$
-is complete on $B$. So the expansion lies in $\Int^{\cp}_B(Q + P)$. An
-isomorphism of staged interactions keeps the clause of each instance and
-its positions, so it extends to the expansions, and expansion maps staged
-classes to direct classes. Lean proves the proposition, without
-\cond{private}.
-\end{proof}
-
-Under structural maximality the last step fails, as the requirement of the
-expansion is recomputed from the expressions of $Q + P$
+The proof (Appendix~\ref{plain:app-completeness}) \emph{expands} a staged
+interaction $\varepsilon$: each instance of a clause $r_\kappa$ becomes a
+copy of $\delta_\kappa$, with its variables renamed apart, and each link of
+$\varepsilon$ at a position of $r_\kappa$ is attached to the unlinked
+occurrence of the copy that the position comes from. Complementarity
+descends from instances (Fact~\ref{fact:descent}), so the links still join
+complementary expressions; the copies are solved first
+(Fact~\ref{fact:staged-unification}), so the expansion is solvable, with the
+plain residual of $\varepsilon$; and completeness reads only symbols, so
+the expansion is complete on $B$. Lean proves the proposition, without
+\cond{private}. Under structural maximality the last step fails, as the
+requirement of the expansion is recomputed from the expressions of $Q + P$
 (Example~\ref{ex:eligibility}). Under completeness, competition, stranding
 and witness symmetry remain. A direct class that the staged execution
 misses is found by cutting a direct interaction into the parts that the
@@ -394,56 +382,14 @@ Theorem~\ref{thm:closure-counting}(2), and on sets it follows from
 Theorem~\ref{thm:closure}(2). Lean proves it.
 \end{proof}
 
-\begin{example}[$\perp^{\mathrm{roots}}$ under staging]%
-\label{ex:roots-staging}
-Under completeness, with the first stage on $\{\sy a\}$, which is private
-to $P$, the tests on all symbols, and a constant $\sy p$,
-\begin{leftdisplay}
-&\rowlabel{parts} && P = [\sy p, \sy a^+, \sy b^+] + [\sy a^-] +
-  [\sy a^-, \sy d^+], \qquad T = [\sy b^-],\\
-&\rowlabel{first stage} && r(P^{\cp}_{\sy a}) = [\sy p, \sy b^+] +
-  [\sy p, \sy b^+, \sy d^+],\\
-&\rowlabel{staged} && r\bigl((T + r(P^{\cp}_{\sy a}))^{\cp}_{\Sym}\bigr)
-  = [\sy p], \qquad \operatorname{roots}\bigl(T + r(P^{\cp}_{\sy a})\bigr)
-  = [\sy p, \sy p],\\
-&\rowlabel{direct} && r\bigl((T + P)^{\cp}_{\Sym}\bigr) = [\sy p],
-  \qquad \operatorname{roots}(T + P) = [\sy p].
-\end{leftdisplay}
-So $T \perp^{\mathrm{roots}} P$, and not $T \perp^{\mathrm{roots}}
-r(P^{\cp}_{\sy a})$, on sets and on counts. At once, no class contains
-$[\sy a^-, \sy d^+]$, whose literal $\sy d^+$ is required and has no
-partner; in the first stage both of its classes carry the term $\sy p$ into
-the roots. Under structural maximality $\sy d^+$ is not required, and
-$\perp^{\mathrm{roots}}$ fails on both sides.
-\end{example}
-% status: Lean Examples.RootsStaging.direct_roots,
-% Examples.RootsStaging.staged_oneClass,
-% Examples.RootsStaging.staged_not_roots,
-% Examples.RootsStaging.staged_not_rootsSets,
-% Examples.RootsStaging.Maximal.direct_not_roots,
-% Examples.RootsStaging.Maximal.staged_not_roots,
-% Examples.RootsStaging.direct_printedRoots,
-% Examples.RootsStaging.staged_not_printedRoots, at main 8438f77d
-
-\begin{remark}[Where every literal has a partner]\label{rem:mll}
-Every interaction accepted under completeness is accepted under structural
-maximality. If every literal on $A$ of a plain programme $P$ has a partner
-in $P$, the two completions on $A$ require the same literals, so
-$\Int^{\cp}_A(P)$ and $\Int_A(P)$ have the same objects and $\#(r(P^{\cp}_A))
-= \#(r(P_A))$; for $T + P$, the tests $\perp^{\mathrm{fin}}$ and $\perp^1$
-then give the same verdicts under both. ES2022's proof structures of
-multiplicative linear logic, with their tests, are of this kind. Lean proves
-this, but does not rebuild ES2022's Theorem~4.31.
-\end{remark}
-% status: Lean EveryLiteralHasPartner.complete_iff,
-% EveryLiteralHasPartner.accepted_iff,
-% EveryLiteralHasPartner.finiteClasses_iff,
-% EveryLiteralHasPartner.oneClass_iff,
-% ES2022.MLL.ProofStructure.everyLiteralHasPartner,
-% ES2022.MLL.ProofStructure.accepted_iff,
-% ES2022.MLL.ProofStructure.oneClass_iff,
-% ES2022.MLL.ProofStructure.finiteClasses_iff,
-% Interaction.accepted_maximal_of_closed, at main 8438f77d
+The third test does not survive staging, even with \cond{private}: a first
+stage can copy a plain term into several of its classes, and the roots,
+which collect the plain terms of the two programmes, then differ on the two
+sides (Example~\ref{ex:roots-staging}, in
+Appendix~\ref{plain:app-completeness}). Where every literal on $A$ has a
+partner, as in ES2022's proof structures of multiplicative linear logic and
+their tests, the two completions accept the same interactions, and the
+tests give the same verdicts under both (Remark~\ref{rem:mll}).
 
 Under completeness, then, the requirement is never lost, and plain
 residuals need no labels: staging by symbols gives the right plain
@@ -477,7 +423,7 @@ Under structural maximality on all symbols, each of the four conditions
 \cond{separated}, \cond{keeps partners}, \cond{finds partners} and
 \cond{rigid} can fail while the other three hold, with $\Res(\St) \neq
 \Res(\Dir)$ for the first three and $\#(\St) \neq \#(\Dir)$ for
-\cond{rigid}. Table~\ref{tab:irredundance} gives such stagings.
+\cond{rigid}.
 \end{proposition}
 % status: partly Lean: every row, the conditions hold and fail as the row
 % says and the two executions differ at the plain residual or count that the
@@ -492,74 +438,21 @@ Under structural maximality on all symbols, each of the four conditions
 % the full sets of the rows where only keeps partners or only finds partners
 % fails, and the counts of [a, a, d] in the last row, proof in the paper
 
-\begin{table}[ht]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}L{0.2\textwidth}L{0.22\textwidth}L{0.17\textwidth}%
-  L{0.13\textwidth}L{0.17\textwidth}@{}}
-\toprule
-Fails & $P$ & $Q$ & $\Dir$ & $\St$ \\
-\midrule
-\cond{separated}, counts & $[\sy c^+] + [\sy c^-]$ &
-  $[\sy c^-] + [\sy c^+]$ & $\emptyconf$, 4 classes &
-  $\emptyconf$, 2 classes \\
-\cond{separated}, sets & $[\sy c^+, \sy d] + [\sy c^-]$ &
-  $[\sy c^-, \sy a] + [\sy c^+]$ &
-  $\{\emptyconf, [\sy d],\allowbreak [\sy a], [\sy d, \sy a]\}$ &
-  $\{[\sy d], [\sy a]\}$ \\
-\cond{finds partners}, by drop-out & $K + G$ & $[\sy e^-]$ & $\{G\}$ &
-  $\{[\sy e^-], G\}$ \\
-\cond{keeps partners} and \cond{finds partners}, by instantiation &
-  $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ &
-  $[\sy e^-(\sy b)] + [\sy d]$ & $\{[\sy d]\}$ &
-  $\{[\sy e^+(\sy a)],\allowbreak [\sy e^-(\sy b)],\allowbreak
-  [\sy d]\}$ \\
-\cond{keeps partners} only &
-  $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)] + [\sy e^+(\sy b)]$ &
-  $[\sy e^-(\sy b)] + [\sy d]$ & $\{\emptyconf, [\sy d]\}$ &
-  $\{\emptyconf, [\sy e^+(\sy a)],\allowbreak [\sy d]\}$ \\
-\cond{finds partners} only, by instantiation &
-  $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ &
-  $[\sy e^-(\sy b)] + [\sy e^-(\sy a)] + [\sy d]$ &
-  $\{\emptyconf, [\sy d]\}$ &
-  $\{\emptyconf, [\sy e^-(\sy b)],\allowbreak [\sy d]\}$ \\
-\cond{rigid}, counts & $[\sy b^+, \sy b^-, \sy e^+]$ &
-  $[\sy e^-, \sy a] + [\sy e^-, \sy d]$ &
-  $[\sy a, \sy d]$ once, $[\sy a, \sy a, \sy d]$ once &
-  $[\sy a, \sy d]$ twice, $[\sy a, \sy a, \sy d]$ three times \\
-\bottomrule
-\end{tabular}
-\caption{An irredundant family of witnesses, under structural maximality on
-all symbols, with $K$ the stuck list of Lemma~\ref{lem:stuck} and $G$ that
-of Example~\ref{ex:tripleA}. The sets are the plain residuals,
-$\Res(\Dir)$ and $\Res(\St)$. In each row the conditions not named hold;
-in the last row \cond{finds partners} holds through the class of the loop,
-one instance whose $\sy b^+$ is linked to its own $\sy b^-$.}
-\label{tab:irredundance}
-\end{table}
-
-The first two rows are competition (Example~\ref{ex:competition}), the
-third is drop-out, the next three are instantiation, and the last is
-witness symmetry (Example~\ref{ex:symmetry}). Lean proves every row; the
-full sets of the rows where only one of \cond{keeps partners} and
-\cond{finds partners} fails, and the counts of $[\sy a, \sy a, \sy d]$, are
-derived by hand in Appendix~\ref{plain:app}.
+The witnesses are the mechanisms themselves (Table~\ref{tab:irredundance},
+in Appendix~\ref{plain:app-maximality}): competition for \cond{separated}
+(Example~\ref{ex:competition}), drop-out for \cond{finds partners},
+instantiation for \cond{keeps partners} and \cond{finds partners}, alone or
+together as in the staging above, and witness symmetry for \cond{rigid}
+(Example~\ref{ex:symmetry}). Lean proves every row; the full sets of the
+rows where only one of \cond{keeps partners} and \cond{finds partners}
+fails, and the counts of $[\sy a, \sy a, \sy d]$, are derived by hand
+there.
 
 This is irredundance, not necessity. The conditions quantify over all
 classes and literals of $P$, including those that occur in no staged
-class, and the two sides can agree when a condition fails.
-
-\begin{remark}[Mechanisms without disagreement]\label{rem:coincidence}
-A mechanism can be present while the two sides agree. In the first row of
-Table~\ref{tab:irredundance}, competition changes counts but not plain
-residuals. Under structural maximality, take $P = K$ and $Q = [\sy e^-,
-\sy q^+, \sy q^+, \sy q^-]$. The literal $\sy e^-$ loses its only partner,
-the $\sy e^+$ of $K$, by drop-out, yet $r(P_{\Sym}) = \zs$ and $\St = \Dir
-= \zs$: the list of $Q$ is stuck too, as in Lemma~\ref{lem:stuck} with
-$\sy q$ in place of $\sy c$.
-\end{remark}
-% status: by hand, proof in the paper
+class, and the two sides can agree when a condition fails, even with its
+mechanism present (Remark~\ref{rem:coincidence}, in
+Appendix~\ref{plain:app-maximality}).
 
 Labels and obligations make every condition on $P$ unnecessary. Read with
 the rest as a second programme, staging with the residual programme is a
@@ -595,15 +488,10 @@ ES2022's Lemma~3.17, which fails as printed for plain execution
 (Appendix~\ref{app:failing}): the law is recovered by changing what
 execution keeps, not by strengthening its hypotheses. The hypothesis on
 $Q$ cannot be dropped, since labels and obligations do not undo
-competition:
-\begin{leftdisplay}
-&P := [\sy b^+] + [\sy b^-], \qquad Q := [\sy b^-, \sy d], \qquad
-  A = B := \{\sy b\},\\
-&r\bigl((P + Q)_{\sy b}\bigr) = \emptyconf + [\sy d], \qquad
-  r\bigl((P_{\sy b} + Q)_{\sy b}\bigr) = \emptyconf,
-\end{leftdisplay}
-because $[\sy b^-, \sy d]$ stays required through the obligations of
-$P_{\sy b}$, while its only partner was used up. When $Q$ uses the symbols
+competition: for $P := [\sy b^+] + [\sy b^-]$ and $Q := [\sy b^-, \sy d]$,
+both stages on $\{\sy b\}$, the plain residual $[\sy d]$ of the direct
+execution is lost (Appendix~\ref{plain:app-maximality}). When $Q$ uses the
+symbols
 executed first, the residual programme agrees with the direct execution on
 sets under \cond{separated} alone, and on counts with \cond{rigid}
 (Remark~\ref{rem:B2prime}). Under the library's semantic separation and
@@ -661,19 +549,9 @@ with the same objects, isomorphisms and residuals.
 \end{theorem}
 % status: by hand, proof in the paper
 
-\begin{proof}
-Let $Z := X^\circ + \Stub(S) + W$. The expressions of a stub are its
-labels, so up to renaming $\ob(Z) = \ob(X + W) \cup \{g^+, g^-\}$. Let
-$\Gamma$ be an interaction over $Z$ accepted on $B$, with $n$ instances of
-stubs. Each occurrence of $g$ is complementary to the obligation $g^+$ or
-$g^-$, so it is linked, and only to an occurrence of $g$ with the opposite
-sign, since $W$ is free of $g$. The $2n$ occurrences of $g^+$ and the $n$
-of $g^-$ are thus paired one to one, so $n = 0$. An interaction over
-$X^\circ + W$ is one over $X + W$, with the same links and equations, and
-an unlinked occurrence, whose symbol is not $g$, is required relative to
-$\ob(Z)$ exactly when it is required relative to $\ob(X + W)$. So the two
-groupoids have the same objects and isomorphisms, and the same residuals.
-\end{proof}
+The proof (Appendix~\ref{app:representations}) uses only these two facts:
+no accepted interaction contains a stub, and, outside the symbol $g$, the
+stubs make required exactly what the expressions of $S$ make required.
 
 With $g$ not executed, the stub of an expression that nothing links to
 would be a class of its own: stubs encode the obligations for a final
@@ -783,7 +661,7 @@ link between its two literals. Then $\Lambda = \{\sy c^+, \sy c^-\}$,
 \end{leftdisplay}
 and $P_{\Sym}$ and $(P^\lambda)_{\Sym}$ both have one class, with plain
 residual $\emptyconf$. Against $T := [\sy c^-, \sy m]$, with a constant
-$\sy m$, the three differ (Figure~\ref{fig:sealing}). Against the unmarked
+$\sy m$, the three differ (Figure~\ref{plain:fig-sealing}). Against the unmarked
 context $[\sy c^-]$, the union and the side with stubs have the same plain
 residuals, $\emptyconf$, from two classes against one.
 \end{example}
@@ -831,7 +709,7 @@ link uses the fresh private symbol $h$, the module no longer offers $\sy
 c^+$ to $T$, and $T$ is a class of its own. With stubs, the module is the
 empty list; the $\sy c^-$ of $T$ is complementary to the $\sy c^+$ of a stub
 (dotted), so it is required, and no accepted interaction contains a stub.}
-\label{fig:sealing}
+\label{plain:fig-sealing}
 \end{figure}
 
 \begin{theorem}[Sealing without stubs loses eligibility]\label{thm:C0}
@@ -848,23 +726,13 @@ public link.
 \end{theorem}
 % status: by hand, proof in the paper
 
-\begin{proof}
-The probe $m'$ has partners in $P$ only among the sealed literals: a
-literal of $P$ complementary to $m'$ is complementary to $m$
-(Fact~\ref{fact:descent}), so it lies in $\Lambda$, and has the symbol $h$
-in $P^\lambda$. No literal is complementary to itself, so $m'$ has no
-partner in $P^\lambda + [m']$, and $[m']$ alone is a class there, with
-plain residual $[m']$. In $P + [m']$, the probe is complementary to $\ell$,
-hence required, so it is linked in every accepted interaction that contains
-it. An unlinked occurrence of such an interaction whose value is a renaming
-of $m'$ would hold a literal $\ell_1$ of $P$ with an instance complementary
-to $\ell$; then $\ell_1 \dual \ell$ (Fact~\ref{fact:descent}), and the
-occurrence would be required. So no plain residual of $(P + [m'])_{\Sym}$
-contains a renaming of $m'$, and $[m']$ is not one.
-\end{proof}
-
-This is lost eligibility, not competition: the sealed module no longer
-offers the partner that the probe needs. Stubs keep that eligibility, but
+The proof (Appendix~\ref{app:limits}) shows lost eligibility, not
+competition. A literal of $P$ complementary to the probe $m'$ is
+complementary to $m$ (Fact~\ref{fact:descent}), so it is sealed, and
+$[m']$ alone is a class of $P^\lambda + [m']$: the sealed module no longer
+offers the partner that the probe needs. In $P + [m']$ the probe is
+complementary to $\ell$, hence required and always linked, and no plain
+residual contains a renaming of it. Stubs keep that eligibility, but
 executing $\lambda$ in advance still commits $\ell$ and $m$ to each other,
 while a context can offer them other partners. Two \emph{probes}, fresh
 copies of the opposites of the values at the ends of $\lambda$ in a class
@@ -981,12 +849,9 @@ must be remembered?
   completions: \cond{rigid} cannot be dropped from
   Theorem~\ref{thm:closure}(3), and the weights are forced
   (Proposition~\ref{prop:weights-forced}). A plain programme that keeps the
-  counts across a symmetric boundary needs a cycle of private links
-  (Proposition~\ref{prop:symmetric}): against $[\sy e^-, \sy a] + [\sy e^-,
-  \sy d]$, the module $[\sy b^+, \sy b^-, \sy e^+]$, with $\sy b$ private,
-  has one class over $[\sy a, \sy d]$, its ground stubs and its residual
-  programme with the groups forgotten have two, and with the groups kept it
-  has one again (Example~\ref{ex:executing-twice}). For counts, the
+  counts across a symmetric boundary needs a cycle of private links, where
+  the residual programme with its groups needs none
+  (Proposition~\ref{prop:symmetric}). For counts, the
   characters of Section~\ref{sec:context} can replace the groups, and they
   compose; that they are exactly what contexts see is proved only under
   completeness, on one-sided literal families.

@@ -3,12 +3,38 @@
 \subsection{Plain residuals and their limits}\label{plain:app}
 
 This subsection proves by hand what Section~\ref{sec:plain} states with
-only the idea of a proof, and states and proves the further limit results.
-Its first two paragraphs follow Section~\ref{plain:completeness} and
-Section~\ref{plain:maximality}. From Appendix~\ref{app:representations} on,
-every execution is relative to the obligations, under structural
-maximality, and a final execution is on all symbols, as in $X_{\Sym}$. For
-an execution $Y$, $\pz Y$ is its set of classes.
+only the idea of a proof, gives the examples and remarks that it cites from
+here, and states and proves the further limit results. Its four parts
+follow Sections~\ref{plain:completeness} to~\ref{plain:limits}. From
+Appendix~\ref{app:representations} on, every execution is relative to the
+obligations, under structural maximality, and a final execution is on all
+symbols, as in $X_{\Sym}$. For an execution $Y$, $\pz Y$ is its set of
+classes.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Under completeness}\label{plain:app-completeness}
+% ---------------------------------------------------------------------------
+
+\paragraph{Proof of Proposition~\ref{prop:inclusion}.}
+Let $\varepsilon \in \Int^{\cp}_B(Q + r(P^{\cp}_A))$, and consider its
+expansion, as described after the proposition. Its links are on $B$, since
+those of the copies are on $A \subseteq B$. A link of $\varepsilon$ joins
+complementary values, so in the expansion it joins complementary
+expressions, since complementarity descends from instances
+(Fact~\ref{fact:descent}). The expansion is connected, since $\varepsilon$
+and each copy are. It is solved in two stages, inside each copy by a
+renaming of $\theta_\kappa$, which sends the expressions at its unlinked
+occurrences to the values of $r_\kappa$, and then by a principal unifier of
+the equations of $\varepsilon$; so it is solvable, and its plain residual is
+that of $\varepsilon$, up to renaming (Fact~\ref{fact:staged-unification}).
+An unlinked occurrence of the expansion is one of $\varepsilon$, or one of a
+copy at a position of $r_\kappa$ that $\varepsilon$ leaves unlinked; it
+holds an expression with the symbol of the value there, which is not on $B$
+since $\varepsilon$ is complete on $B$. So the expansion lies in
+$\Int^{\cp}_B(Q + P)$. An isomorphism of staged interactions keeps the
+clause of each instance and its positions, so it extends to the expansions,
+and expansion maps staged classes to direct classes, keeping plain
+residuals.
 
 \paragraph{The collapse.}
 We complete the proof of Theorem~\ref{thm:closure}(2), under completeness,
@@ -51,6 +77,137 @@ staged interaction whose expansion is isomorphic to $\delta$ is the
 collapse for the isomorphisms that this isomorphism induces on the blocks,
 which gives the description of the fibres in
 Theorem~\ref{thm:closure-counting}(1).
+
+\paragraph{The roots.}
+The test $\perp^{\mathrm{roots}}$ asks for exactly one class, whose plain
+residual is the roots (Definition~\ref{def:tests}).
+
+\begin{example}[$\perp^{\mathrm{roots}}$ under staging]%
+\label{ex:roots-staging}
+Under completeness, with the first stage on $\{\sy a\}$, which is private
+to $P$, the tests on all symbols, and a constant $\sy p$,
+\begin{leftdisplay}
+&\rowlabel{parts} && P = [\sy p, \sy a^+, \sy b^+] + [\sy a^-] +
+  [\sy a^-, \sy d^+], \qquad T = [\sy b^-],\\
+&\rowlabel{first stage} && r(P^{\cp}_{\sy a}) = [\sy p, \sy b^+] +
+  [\sy p, \sy b^+, \sy d^+],\\
+&\rowlabel{staged} && r\bigl((T + r(P^{\cp}_{\sy a}))^{\cp}_{\Sym}\bigr)
+  = [\sy p], \qquad \operatorname{roots}\bigl(T + r(P^{\cp}_{\sy a})\bigr)
+  = [\sy p, \sy p],\\
+&\rowlabel{direct} && r\bigl((T + P)^{\cp}_{\Sym}\bigr) = [\sy p],
+  \qquad \operatorname{roots}(T + P) = [\sy p].
+\end{leftdisplay}
+So $T \perp^{\mathrm{roots}} P$, and not $T \perp^{\mathrm{roots}}
+r(P^{\cp}_{\sy a})$, on sets and on counts. At once, the one class links
+$[\sy p, \sy a^+, \sy b^+]$ to $[\sy a^-]$ and to $[\sy b^-]$; no class
+contains $[\sy a^-, \sy d^+]$, whose literal $\sy d^+$ is required and has
+no partner. In the first stage, $[\sy p, \sy a^+, \sy b^+]$ is linked to
+$[\sy a^-]$ or to $[\sy a^-, \sy d^+]$, which gives two classes, and both
+carry the term $\sy p$. Against $T$, the staged programme has one class,
+$[\sy b^-]$ linked to $[\sy p, \sy b^+]$, but the roots of $T +
+r(P^{\cp}_{\sy a})$ have two items.
+Under structural maximality $\sy d^+$ has no partner and is not required,
+the classes with $[\sy a^-, \sy d^+]$ are kept, and
+$\perp^{\mathrm{roots}}$ fails on both sides.
+\end{example}
+% status: Lean Examples.RootsStaging.direct_roots,
+% Examples.RootsStaging.staged_oneClass,
+% Examples.RootsStaging.staged_not_roots,
+% Examples.RootsStaging.staged_not_rootsSets,
+% Examples.RootsStaging.Maximal.direct_not_roots,
+% Examples.RootsStaging.Maximal.staged_not_roots,
+% Examples.RootsStaging.direct_printedRoots,
+% Examples.RootsStaging.staged_not_printedRoots, at main 8438f77d
+
+\begin{remark}[Where every literal has a partner]\label{rem:mll}
+Every interaction accepted on $A$ under completeness is accepted on $A$
+under structural maximality. If every literal on $A$ of a plain programme
+$P$ has a partner in $P$, the two completions on $A$ require the same
+literals, so $\Int^{\cp}_A(P)$ and $\Int_A(P)$ have the same objects and
+isomorphisms, and $\#(r(P^{\cp}_A)) = \#(r(P_A))$. If moreover every
+literal on $A$ of a test $T$ has a partner in $T$, the same holds for $T +
+P$, and $\perp^{\mathrm{fin}}$ and $\perp^1$ give the same verdicts under
+both completions. ES2022's proof structures of multiplicative linear logic
+and their tests are of this kind. Lean proves this, but does not rebuild
+ES2022's Theorem~4.31.
+\end{remark}
+% status: Lean EveryLiteralHasPartner.complete_iff,
+% EveryLiteralHasPartner.accepted_iff,
+% EveryLiteralHasPartner.finiteClasses_iff,
+% EveryLiteralHasPartner.oneClass_iff,
+% ES2022.MLL.ProofStructure.everyLiteralHasPartner,
+% ES2022.MLL.ProofStructure.accepted_iff,
+% ES2022.MLL.ProofStructure.oneClass_iff,
+% ES2022.MLL.ProofStructure.finiteClasses_iff,
+% Interaction.accepted_maximal_of_closed, at main 8438f77d
+
+\begin{proof}
+An unlinked occurrence is required under completeness on $A$ when it holds
+a literal on $A$, and under structural maximality when it holds a literal on
+$A$ complementary to an obligation, here an expression of $P$. So every
+occurrence required under structural maximality is required under
+completeness, which gives the first statement. Under the hypothesis, every
+literal on $A$ of $P$ is complementary to an expression of $P$, and the two
+requirements agree; isomorphisms do not depend on the completion. A literal
+on $A$ of $T + P$ has a partner in $T$ or in $P$, so the second part
+follows.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Under structural maximality}\label{plain:app-maximality}
+% ---------------------------------------------------------------------------
+
+Table~\ref{tab:irredundance} gives the witnesses of
+Proposition~\ref{prop:irredundance}. The first two rows are competition,
+the third is drop-out, the next three are instantiation, and the last is
+witness symmetry.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{0.2\textwidth}L{0.22\textwidth}L{0.17\textwidth}%
+  L{0.13\textwidth}L{0.17\textwidth}@{}}
+\toprule
+Fails & $P$ & $Q$ & $\Dir$ & $\St$ \\
+\midrule
+\cond{separated}, counts & $[\sy c^+] + [\sy c^-]$ &
+  $[\sy c^-] + [\sy c^+]$ & $\emptyconf$, 4 classes &
+  $\emptyconf$, 2 classes \\
+\cond{separated}, sets & $[\sy c^+, \sy d] + [\sy c^-]$ &
+  $[\sy c^-, \sy a] + [\sy c^+]$ &
+  $\{\emptyconf, [\sy d],\allowbreak [\sy a], [\sy d, \sy a]\}$ &
+  $\{[\sy d], [\sy a]\}$ \\
+\cond{finds partners}, by drop-out & $K + G$ & $[\sy e^-]$ & $\{G\}$ &
+  $\{[\sy e^-], G\}$ \\
+\cond{keeps partners} and \cond{finds partners}, by instantiation &
+  $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ &
+  $[\sy e^-(\sy b)] + [\sy d]$ & $\{[\sy d]\}$ &
+  $\{[\sy e^+(\sy a)],\allowbreak [\sy e^-(\sy b)],\allowbreak
+  [\sy d]\}$ \\
+\cond{keeps partners} only &
+  $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)] + [\sy e^+(\sy b)]$ &
+  $[\sy e^-(\sy b)] + [\sy d]$ & $\{\emptyconf, [\sy d]\}$ &
+  $\{\emptyconf, [\sy e^+(\sy a)],\allowbreak [\sy d]\}$ \\
+\cond{finds partners} only, by instantiation &
+  $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ &
+  $[\sy e^-(\sy b)] + [\sy e^-(\sy a)] + [\sy d]$ &
+  $\{\emptyconf, [\sy d]\}$ &
+  $\{\emptyconf, [\sy e^-(\sy b)],\allowbreak [\sy d]\}$ \\
+\cond{rigid}, counts & $[\sy b^+, \sy b^-, \sy e^+]$ &
+  $[\sy e^-, \sy a] + [\sy e^-, \sy d]$ &
+  $[\sy a, \sy d]$ once, $[\sy a, \sy a, \sy d]$ once &
+  $[\sy a, \sy d]$ twice, $[\sy a, \sy a, \sy d]$ three times \\
+\bottomrule
+\end{tabular}
+\caption{An irredundant family of witnesses, under structural maximality on
+all symbols, with $K$ the stuck list of Lemma~\ref{lem:stuck} and $G$ that
+of Example~\ref{ex:tripleA}. The sets are the plain residuals,
+$\Res(\Dir)$ and $\Res(\St)$. In each row the conditions not named hold;
+in the last row \cond{finds partners} holds through the class of the loop,
+one instance whose $\sy b^+$ is linked to its own $\sy b^-$.}
+\label{tab:irredundance}
+\end{table}
 
 \paragraph{The rows of Table~\ref{tab:irredundance}.}
 We derive by hand the rows where only \cond{keeps partners} or only
@@ -101,6 +258,44 @@ $\sy d \sy a \sy a$, which gives the counts of the table. The rotation of
 the cycle of two instances moves its unlinked occurrences, so \cond{rigid}
 fails; the other three conditions hold, since $\sy b$ occurs only in $P$,
 and every value $\sy e^+$ is a partner of $\sy e^-$.
+
+\begin{remark}[Mechanisms without disagreement]\label{rem:coincidence}
+A mechanism can be present while the two sides agree. In the first row of
+Table~\ref{tab:irredundance}, competition changes counts but not plain
+residuals. Under structural maximality on all symbols, take $P = K$ and $Q
+= [\sy e^-, \sy q^+, \sy q^+, \sy q^-]$. The literal $\sy e^-$ loses its
+only partner, the $\sy e^+$ of $K$, by drop-out, and \cond{finds partners}
+fails, yet $r(P_{\Sym}) = \zs$ and $\St = \Dir = \zs$: the list of $Q$ is
+stuck too, as in Lemma~\ref{lem:stuck} with $\sy q$ in place of $\sy c$.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{lem:stuck}, $P_{\Sym}$ has no class, so $r(P_{\Sym}) = \zs$
+and the staged programme is $Q$ alone. In $Q$, and in $Q + K$, the only
+clause with a literal of symbol $\sy q$ is $[\sy e^-, \sy q^+, \sy q^+,
+\sy q^-]$, and the count in the proof of Lemma~\ref{lem:stuck} applies to
+its two literals $\sy q^+$ and its one $\sy q^-$: no accepted interaction
+contains it. By the lemma, none contains $K$ either. So both sides have no
+class. The literal $\sy
+e^-$ has the partner $\sy e^+$ in $P$, none in $Q$, and none in
+$r(P_{\Sym}) = \zs$.
+\end{proof}
+
+\paragraph{Competition with labels.}
+For Proposition~\ref{prop:H} without \cond{private}, let $P := [\sy b^+] +
+[\sy b^-]$ and $Q := [\sy b^-, \sy d]$, with both stages on $\{\sy b\}$.
+Then
+\begin{leftdisplay}
+&r\bigl((P + Q)_{\sy b}\bigr) = \emptyconf + [\sy d], \qquad
+  r\bigl((P_{\sy b} + Q)_{\sy b}\bigr) = \emptyconf.
+\end{leftdisplay}
+At once, the $\sy b^+$ of $P$ is linked to either $\sy b^-$, and the
+term $\sy d$ is never required. The first stage links the two
+lists of $P$, so $P_{\sy b}$ has one empty labelled list, with the
+obligations $\sy b^+$ and $\sy b^-$. Against it, the literal $\sy b^-$ of
+$Q$ is complementary to the obligation $\sy b^+$, hence required, and has
+no partner among the labels, so no accepted interaction contains $Q$.
 
 % ---------------------------------------------------------------------------
 \subsubsection{The representation results}\label{app:representations}
@@ -157,6 +352,19 @@ their labels or, for a ground module, with their values, which are their
 labels; the same argument applies. A class that uses a gadget contains its
 link on the private symbol $h_C$ (Proposition~\ref{prop:gadget}), so the
 gadget fails (R1-obs) as soon as some class uses one.
+
+\paragraph{Proof of Theorem~\ref{thm:stubs}.}
+Let $Z := X^\circ + \Stub(S) + W$. The expressions of a stub are its
+labels, so up to renaming $\ob(Z) = \ob(X + W) \cup \{g^+, g^-\}$. Let
+$\Gamma$ be an interaction over $Z$ accepted on $B$, with $n$ instances of
+stubs. Each occurrence of $g$ is complementary to the obligation $g^+$ or
+$g^-$, so it is linked, and only to an occurrence of $g$ with the opposite
+sign, since $W$ is free of $g$. The $2n$ occurrences of $g^+$ and the $n$
+of $g^-$ are thus paired one to one, so $n = 0$. An interaction over
+$X^\circ + W$ is one over $X + W$, with the same links and equations, and
+an unlinked occurrence, whose symbol is not $g$, is required relative to
+$\ob(Z)$ exactly when it is required relative to $\ob(X + W)$. So the two
+groupoids have the same objects and isomorphisms, and the same residuals.
 
 \paragraph{Proof of Theorem~\ref{thm:B2}.}
 Let $\Lambda := \lit_{\Sym \setminus H}(P)$, so that $\Stub(P) =
@@ -563,6 +771,20 @@ no partner among the labels, while $\Res((Q + P)_{\Sym}) = \Res([\sy d] +
 As in Section~\ref{plain:limits}, $\Lambda$, $P^\lambda$,
 $P^{\lambda,\mathrm{stub}}$ and $P^{\lambda,\mathrm{lab}}$ are those of
 Definition~\ref{def:executed-links}.
+
+\paragraph{Proof of Theorem~\ref{thm:C0}.}
+The probe $m'$ has partners in $P$ only among the sealed literals: a
+literal of $P$ complementary to $m'$ is complementary to $m$
+(Fact~\ref{fact:descent}), so it lies in $\Lambda$, and has the symbol $h$
+in $P^\lambda$. No literal is complementary to itself, so $m'$ has no
+partner in $P^\lambda + [m']$, and $[m']$ alone is a class there, with
+plain residual $[m']$. In $P + [m']$, the probe is complementary to $\ell$,
+hence required, so it is linked in every accepted interaction that contains
+it. An unlinked occurrence of such an interaction whose value is a renaming
+of $m'$ would hold a literal $\ell_1$ of $P$ with an instance complementary
+to $\ell$; then $\ell_1 \dual \ell$ (Fact~\ref{fact:descent}), and the
+occurrence would be required. So no plain residual of $(P + [m'])_{\Sym}$
+contains a renaming of $m'$, and $[m']$ is not one.
 
 \begin{lemma}[Probes]\label{lem:probes}
 Let $\lambda = (\ell, m)$ be a public link, $\kappa$ a class of $P_{\Sym}$
