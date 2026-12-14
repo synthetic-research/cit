@@ -119,8 +119,8 @@ $X := K + C_{\sy a} + C_{\sy d}$, with weights and degrees $1$, on
 $B := \{\sy b, \sy e\}$ under completeness. Its series is $S := z(K +
 C_{\sy a} + C_{\sy d})$, and under completeness we may compute in $\Alg$,
 without labels (Corollary~\ref{cor:closure-forgets}). An accepted interaction links
-every $\sy b^+$ to a $\sy b^-$ and every $\sy e^+$ to an $\sy e^-$, and it
-is connected: its instances of $K$ form one cycle on $\sy b$, each capped
+every literal on $B$, each $\sy b^+$ to a $\sy b^-$ and each $\sy e^+$ to an
+$\sy e^-$, and it is connected: its instances of $K$ form one cycle on $\sy b$, each capped
 on $\sy e$ by an instance of $C_{\sy a}$ or of $C_{\sy d}$
 (Figure~\ref{fig:cycle}). Follow the residual $[\sy a, \sy a]$, of degree
 $4$.
@@ -383,8 +383,8 @@ comes from the expansion $-\log\det(1 - M) = \sum_{k \ge 1}
 Robinson's resolution principle with one literal from each clause
 \cite{Robinson1965}, and the flow equation is the Hopf--Cole transform
 \cite{Hopf1950,Cole1951} of the heat equation of the contraction operator.
-The hardness of a coefficient comes from the permanent of a matrix of $0$
-and $1$ \cite[Abstract and Thm~1]{Valiant1979} and from the
+The hardness of a coefficient comes from the permanent of a matrix of
+zeros and ones \cite[Abstract and Thm~1]{Valiant1979} and from the
 3-colourability of graphs.
 
 Other results apply known mathematics to unification. The formula has the
@@ -439,12 +439,12 @@ and with multiplicities executions compose by addition, with no condition
 need only the orders (its theorem ``Weights''), and the counts only the
 characters, which compose (its theorem ``Counts compose''). Under
 completeness no labels are needed for the sets of plain residuals, which
-plain staging keeps (its theorem ``Plain staging under completeness''), and
-two sets of obligations that require the same literals on the executed
+plain staging keeps (its theorem ``Plain staging under completeness'').
+Two sets of obligations that require the same literals on the executed
 symbols accept the same interactions (its proposition ``Equivalent
-obligations''), so that every set of obligations that requires every
-literal gives the execution under completeness (its corollary ``The
-obligations of completeness'').
+obligations''); so every set of obligations that requires every literal
+gives the execution under completeness (its corollary ``The obligations of
+completeness'').
 
 We take from \PaperI\ the calculus, recalled in
 Section~\ref{sec:configurations}, and its programmes, interactions and
