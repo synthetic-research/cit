@@ -403,6 +403,50 @@ is fully faithful and essentially surjective; and $\alpha_I$ is the case
 $X = I$.
 \end{proof}
 
+\subsubsection{The polynomial of execution}%
+\label{polynomial:app:representation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:representation}]
+\emph{The functor.} By Lemma~\ref{lem:transport}, with the morphisms
+$\omega_v$, the interaction $\omega_*\Gamma$ is accepted on $A$ relative to
+$O$, as $\Gamma$ is, and the map of occurrences restricts to a morphism of
+$\Rc$ from $\res(\Gamma)$ to $\res(\omega_*\Gamma)$. Let
+$((\phi, g), \xi) \colon (\Gamma, x) \to (\Gamma', x')$, so that
+$\xi_v \colon x_v \to x'_{\phi(v)}$ and, by $(\dagger)$,
+$p(\xi_v)\, \omega_v = \omega'_{\phi(v)}\, g_v$. The occurrence map of
+$(\phi, \xi)$ sends $(v, \omega_v(r))$ to
+$(\phi(v), \omega'_{\phi(v)}(g_v(r)))$: it is the occurrence map of
+$(\phi, g)$, read through the frames. So it carries the links of
+$\omega_*\Gamma$ onto those of $\omega'_*\Gamma'$, $(\phi, \xi)$ is an
+isomorphism, and the same identity makes the morphisms of residuals
+natural. $\Phi_X$ preserves composites and identities, componentwise.
+
+\emph{Fully faithful.} An isomorphism $(\phi, h) \colon \omega_*\Gamma \to
+\omega'_*\Gamma'$ of interactions over $X$ determines
+$g_v := \omega'^{-1}_{\phi(v)}\, p(h_v)\, \omega_v$, the only choice that
+satisfies $(\dagger)$. The occurrence map of $(\phi, g)$ is that of
+$(\phi, h)$ read through the frames, so $(\phi, g)$ is an isomorphism of
+shapes, and $((\phi, g), h)$ is the one morphism with the image
+$(\phi, h)$.
+
+\emph{Surjective on objects.} An interaction $\Delta$ over $X$ accepted on
+$A$ relative to $O$, with the objects $x_v$, is
+$\Phi_X(\Gamma, (x_v, \mathrm{id})_v)$, where $\Gamma$ has the instances
+and the links of $\Delta$ and the labelled lists $K_v := p(x_v)$; it is
+accepted by Lemma~\ref{lem:transport}, with identities.
+
+\emph{The rest.} $\Phi_Y(\Pol_{A,O}(G, a)(\Gamma, x))$ and
+$G_*(\omega_*\Gamma)$ both have the instances of $\Gamma$, the objects
+$G(x_v)$, and the links of $\Gamma$ moved by
+$(v, r) \mapsto (v, a_{x_v}(\omega_v(r)))$; both functors send a morphism
+$((\phi, g), \xi)$ to $(\phi, (G \xi_v)_v)$; and both natural isomorphisms
+are restrictions of this map of occurrences. $\Phi_X$ keeps the instances
+and their objects, so it keeps weights and degrees. Finally
+$\Phi_{\Rc}(\eta(\Gamma)) = \Phi_{\Rc}(\Gamma, (K_v, \mathrm{id})_v) =
+\Gamma$, and $\Phi_{\Rc}(\eta(\phi, g)) = \Phi_{\Rc}((\phi, g), (g_v)_v) =
+(\phi, g)$.
+\end{proof}
+
 \subsubsection{Expansion and collapse for fixed obligations}%
 \label{polynomial:app:expand-fixed}
 
@@ -476,6 +520,32 @@ and both natural isomorphisms send an unlinked occurrence $(v, r)$ of
 $\Gamma$ to $((v, u), \omega_{(v,u)}(q))$, with $(u, q) := \psi_v(r)$.
 Naturality and the homotopy pullbacks are Lemma~\ref{lem:cartesian}(1)
 and~(2), with Lemma~\ref{lem:substitution}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:substitution}]
+(1) Covering holds for every $L$, in particular for the set of all
+expressions, over $\Rc$ itself; apply Theorem~\ref{thm:exactness}.
+(2) Since $W$ is free of $A$ and a literal on $A$ is complementary only to
+literals on $A$, $\Req_A(\ob(W))$ is empty, so
+$X_A = \Int_{A,\ob(X)}(X) = \Int_{A,O}(X)$ as groupoids over $\Rc$. No
+label of $W$ is a literal on $A$, by the representation invariant, so
+Proposition~\ref{prop:sums} gives $\Int_{A,O}(X + W) \simeq X_A + W$ over
+$\Rc$, keeping weights and degrees, and Theorem~\ref{thm:representation}
+gives $X_A + W \simeq \Pol_A(X + W)$. Since $\ob(X_A + W) = O$, we have
+$(X_A + W)_B = \Int_{B,O}(X_A + W)$; the induced equivalence of
+Section~\ref{sec:polynomial-execution} carries the last equivalence to
+$\Int_{B,O}(X_A + W) \simeq \Int_{B,O}(\Pol_A(X + W))$, and
+Theorem~\ref{thm:representation} gives
+$\Int_{B,O}(\Pol_A(X + W)) \simeq \Pol_B(\Pol_A(X + W))$. Let $L$ be the
+set of the renamings of the labels of $X + W$. By the representation
+invariant every literal of $L$ is a renaming of an element of $O$, so a
+literal of $L$ with a partner in $L$ is in $\Req(O)$: $L$ is covering on
+every set of symbols relative to $O$, and $\Theta_{X + W}$ is an
+equivalence by
+Theorem~\ref{thm:exactness}. By Theorem~\ref{thm:substitution}(1) the
+composite is expansion, the instances of $W$ being expanded as lone
+instances, which is how Definition~\ref{def:expand} leaves them. Each step
+keeps weights and degrees.
 \end{proof}
 
 \subsubsection{Unit and coherence}\label{polynomial:app:coherence}
@@ -770,7 +840,30 @@ of groupoids with the inverse collapse, and by (1) an equivalence over
 $\Rc$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:multiplicities}(3) and~(4)]
+\begin{proof}[Proof of Theorem~\ref{thm:multiplicities}]
+(1) By Lemma~\ref{lem:colours} at the groupoid $\Sh_{m,O}$ over $\Rc$,
+$\Phi^{m'}_{\Sh_{m,O}}$ is an equivalence over $\Rc$, and by
+Lemma~\ref{lem:expand-multiplicities} at $X = \Rc$ so is expansion. So
+$\varepsilon$ is an equivalence of groupoids, and a map over $\Rc$ with the
+natural isomorphism $a^{\mathrm{out}}$. The proof of
+Theorem~\ref{thm:substitution}(1) applies word for word, with $\Phi^m$,
+$\Phi^{m'}$, $\Phi^{m+m'}$ and the expansion of
+Lemma~\ref{lem:expand-multiplicities} in place of $\Phi^A$, $\Phi^B$,
+$\Phi^{A \cup B}$ and the expansion of Lemma~\ref{lem:expand-fixed}: it
+reads the shapes through their instances, labelled lists and links, which
+the marks do not change, and both sides of the formula give each link that
+comes from a $\delta_v$ its mark there, and each link that comes from a
+free link $\lambda$ of the outer shape on $f$ the mark $m_f + c'(\lambda)$.
+So $\varepsilon_{m,m'}$ is a cartesian morphism, and the formula holds. By
+Lemma~\ref{lem:cartesian}(3) every $\Theta^{m,m'}_X$ is an equivalence,
+and by Lemma~\ref{lem:cartesian}(1) and~(2), with
+Lemma~\ref{lem:substitution}, it is natural, with homotopy pullbacks as
+naturality squares. It keeps the objects of $X$ at the leaves, so it keeps
+weights and degrees.
+
+(2) is Proposition~\ref{prop:poly-coherence}(1), since
+$\Pol_0 = \Pol_{\emptyset,O}$.
+
 (3) Let
 \begin{leftdisplay}
 \Phi^{m,m',m''}_X &:= \Phi^{m''} \circ \Pol_{m''}\bigl(\Phi^{m'} \circ
@@ -823,6 +916,41 @@ other only by how the names of the leaves are bracketed; any two
 composites of renamings between the same two bracketings are the same
 renaming, and so are their lifts, as $\Phi^{m+m'+m''}_X$ is fully
 faithful.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:two-stages}]
+(1) Let $m := 1_A + 1_B$, so that $|m| = A \cup B$, and $m$ is $2$ on
+$A \cap B$ and $1$ on the rest of $A \cup B$. Stage marks on
+$\Delta \in \Int_{A \cup B,O}(X)$ for $m$ give each free link on $A \cap B$
+the mark $1$ or $2$ and every other free link the mark $1$, so they are
+determined by the set $\Lambda$ of the links marked $2$, which may be any
+subset of $\mathrm{fr}(\Delta)$; and an isomorphism keeps the marks exactly
+when its occurrence map carries $\Lambda$ onto $\Lambda'$. So
+$\mathcal{T}(X)$ is $\Int_{m,O}(X)$, up to this bijection, and by
+Lemma~\ref{lem:colours} and Theorem~\ref{thm:multiplicities}(1),
+\begin{leftdisplay}
+\Pol_B(\Pol_A(X)) = \Pol_{1_B}(\Pol_{1_A}(X)) &\simeq \Pol_m(X) \simeq
+  \Int_{m,O}(X),
+\end{leftdisplay}
+naturally in $X$, keeping weights and degrees. In the expansion of
+Lemma~\ref{lem:expand-multiplicities}, with $1_A$ and $1_B$, every free
+inner link has the mark $1$, and a free outer link on $f$ the mark
+$(1_A)_f + 1$, which is $2$ exactly when $f \in A$; and the outer links on
+$A$ are free (Theorem~\ref{thm:substitution}(3)). So $\Lambda$ is the set
+of the links that come from the links on $A$ of the outer shape, which is
+empty exactly for the shapes of $M^\circ$.
+
+(2) Every pair $(\Delta', \Lambda')$ with an isomorphism
+$\xi \colon \Delta' \to \Delta$ is isomorphic, by $\xi$, to
+$(\Delta, \xi(\Lambda'))$, and $(\Delta, \Lambda_1) \cong (\Delta,
+\Lambda_2)$ exactly when an automorphism of $\Delta$ carries $\Lambda_1$
+onto $\Lambda_2$. Isomorphisms keep free links and their symbols, so
+$\Aut(\Delta)$ permutes the $2^{|\mathrm{fr}(\Delta)|}$ subsets of
+$\mathrm{fr}(\Delta)$; the classes in question are its orbits, and
+$\Aut(\Delta, \Lambda)$ is the stabiliser of $\Lambda$. By the
+orbit-stabiliser theorem, the sum is the sum over the orbits of the size of
+the orbit divided by $|\Aut(\Delta)|$, which is
+$2^{|\mathrm{fr}(\Delta)|} / |\Aut(\Delta)|$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:forgetting-colours}]
@@ -941,6 +1069,74 @@ $\sum_{k \ge 1} n^k z^k / k = -\log(1 - nz)$.
 \end{proof}
 
 \subsubsection{Each property is needed}\label{polynomial:app:witnesses}
+
+\paragraph{Where each property is used.} We name three steps of the proof of Lemma~\ref{lem:expand-fixed}. In
+step~(E), $\Expand(\Gamma)$ lies in $\Int_{A \cup B,O}(X)$, and $\Expand$
+is a functor over $\Rc$; in step~(C), $\Collapse(\Delta)$ lies in
+$\Int^\circ_{B,O}(\Int_{A,O}(X))$, and $\Collapse$ is a functor; in
+step~(R), the two composites are isomorphic to the identities. The
+properties of Section~\ref{sec:staging-uses} are used as follows.
+\begin{enumerate}
+\item[\textup{(S1)}] Definition~\ref{def:polynomial-execution}, whose shapes,
+  the interactions over $\Rc$ accepted relative to $O$, serve every
+  groupoid $X$ (Theorem~\ref{thm:representation}); step~(E), where
+  Lemma~\ref{lem:inert}, applied to each $\delta_v$ at $O$, shows that no
+  survivor on $A$ of $\delta_v$ is required on $A \cup B$ relative to $O$;
+  step~(C), where $\Delta|_D$ is complete relative to the set relative to
+  which $\Delta$ is (Proposition~\ref{prop:collapse}(1));
+  Theorem~\ref{thm:substitution}(3); and Theorem~\ref{thm:exactness}, whose
+  condition~(a) reads the requirement of that set.
+\item[\textup{(S2)}] Lemma~\ref{lem:stages}(3), where the renamings $\nu_v$
+  have disjoint images, and so do the $\nu'_v$, so that a substitution can
+  be defined piece by piece (Appendix~\ref{staging:app:stages}); hence
+  steps~(E) and~(C), where gluings and collapses are solvable, and the
+  morphisms of residuals of step~(E) and of
+  Theorem~\ref{thm:substitution}(1). Lemma~\ref{lem:transport} uses it to
+  combine the renamings of the instances into one; hence
+  Theorem~\ref{thm:representation}, through which
+  Theorem~\ref{thm:substitution} reads shapes as interactions.
+\item[\textup{(S3)}] The residual functor (Proposition~\ref{prop:groupoid}),
+  the map to $\Rc$ of the polynomial of execution
+  (Definition~\ref{def:polynomial-execution}); and
+  Lemma~\ref{lem:stages}(3), where the substitutions $\sigma_v$, $\sigma$
+  and $\sigma'$ exist because the unifiers $\theta_v$, $\theta'$ and
+  $\theta$ there are principal; hence step~(C), where collapses are
+  solvable, and the morphisms of residuals of step~(E) and of
+  Theorem~\ref{thm:substitution}(1).
+\item[\textup{(S4)}] Lemma~\ref{lem:stages}(2), hence step~(E), where
+  expansions are connected; Definition~\ref{def:collapse} and
+  Proposition~\ref{prop:collapse}(1), where the instances of a collapse are
+  the $A$-components and each $\Delta|_D$ is connected, hence step~(C);
+  Lemma~\ref{lem:decomposition}, where the instances of each $\delta_v$
+  form one $A$-component, hence step~(R); and the unit,
+  Proposition~\ref{prop:poly-coherence}(1), where an interaction accepted
+  on $\emptyset$, having no link, has one instance.
+\item[\textup{(S5)}] Lemma~\ref{lem:inert}, where a survivor on $A$ would be
+  required on $A$ if its label were in $\Req(O)$;
+  Lemma~\ref{lem:stages}(4); hence step~(E), where every occurrence of
+  $\Gamma$ required on $A \cup B$ has its symbol in $B$;
+  Proposition~\ref{prop:collapse}(1) and~(2), where an occurrence required
+  on $A$, or on $B$, is required on $A \cup B$, so that $\Delta$ links it;
+  hence step~(C); and Theorem~\ref{thm:substitution}(3).
+\item[\textup{(S6)}] Lemma~\ref{lem:stages}(1), (2) and~(4), which compare the
+  labels of corresponding occurrences; Lemma~\ref{lem:inert}, carried to
+  the second stage: a position of $\res(\delta_v)$ has the label of its
+  survivor, so it is not required there either; hence steps~(E) and~(C);
+  Theorem~\ref{thm:substitution}(2), where isomorphisms keep the symbols of
+  links, so that $M^\circ$ and $M^{\mathrm{sur}}$ are unions of components;
+  and Theorem~\ref{thm:substitution}(3).
+\item[\textup{(S7)}] Theorem~\ref{thm:exactness} only, where it gives~(b): no
+  shape lies in $M^{\mathrm{sur}}$. Lemma~\ref{lem:expand-fixed} and
+  Theorem~\ref{thm:substitution} do not use it, and the implication
+  from~(d) to~(a) shows that it is needed.
+\item[\textup{(S8)}] Step~(E), where $\Expand(\phi, h)$ is built from the
+  morphisms $h_v$ of $\Int_{A,O}(X)$; step~(C), where $\Collapse$ restricts
+  an isomorphism of $\Delta$ to each $A$-component, and the restriction
+  must be a morphism of $\Int_{A,O}(X)$; step~(R); and
+  Theorem~\ref{thm:substitution}(2), where $M = \Pol_B(\Sh_A)$ reads
+  $\Sh_A$ with all its isomorphisms and $\varepsilon$ is fully faithful on
+  $M^\circ$.
+\end{enumerate}
 
 \begin{proof}[Proof of Proposition~\ref{prop:staging-witnesses}]
 \emph{The other properties.} One set of expressions serves the three
