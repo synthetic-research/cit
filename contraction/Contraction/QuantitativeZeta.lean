@@ -4118,7 +4118,7 @@ theorem split_scanner_closed_subsingleton (D : Nat) :
 structurally maximal completion may be identified. This is a
 source-side obligation, independent of solvability of whole paths. -/
 theorem maximal_closed_of_partners {F : H → Clause Symbol} {A : Symbol → Prop}
-    (hp : ∀ i k a, (F i)[k]? = some (Item.literal a) →
+    (hp : ∀ i (k : Nat) a, (F i)[k]? = some (Item.literal a) →
       A a.symbol → HasPartner F a)
     (δ : Interaction H) :
     δ.Accepted F A .maximal ↔ δ.Accepted F A .closed := by
@@ -4134,7 +4134,7 @@ theorem maximal_closed_of_partners {F : H → Clause Symbol} {A : Symbol → Pro
 /-- Conditional weighted-hiding quotient uniqueness. The explicit
 partner hypothesis is not discharged by a closed execution theorem. -/
 theorem split_scanner_enriched_subsingleton (D : Nat)
-    (hp : ∀ (i : ResourceScanner.Split.SplitSource D) k a,
+    (hp : ∀ (i : ResourceScanner.Split.SplitSource D) (k : Nat) a,
       (ResourceInteraction.programme Subtype.val i)[k]? = some (Item.literal a) →
       ResourceScanner.Split.selected a.symbol →
         HasPartner (ResourceInteraction.programme Subtype.val :
@@ -4214,7 +4214,7 @@ private theorem split_exit_partner (D : Nat) :
       exact List.mem_flatMap.mpr ⟨0,List.mem_range.mpr (by omega),by simp⟩
     apply split_partner_of_output (D+1) (splitFlow (upR (D+1) 0))
       (split_mem (D+1) _ hm)
-    refine ⟨by decide,rfl,
+    refine ⟨by change Sign.neg ≠ Sign.pos; decide,rfl,
       fun _ => .pair (.var 0) (.var 1),
       fun n => if n = 2 then .symbol .stop else .var n,?_⟩
     change (record (D+1) 0 .done (.var 0) (.symbol .stop)).subst _ =
@@ -4224,7 +4224,7 @@ private theorem split_exit_partner (D : Nat) :
 
 open ResourceScanner.Split in
 private theorem split_negative_partner (D : Nat) (f : Flow ResourceScanner.Sym)
-    (hf : f ∈ combined D) (hs : selected f.input) :
+    (hf : f ∈ combined D) (hs : ResourceScanner.Split.selected f.input) :
     HasPartner (ResourceInteraction.programme
       (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))
       ⟨.neg,f.input,f.left⟩ := by
@@ -4236,8 +4236,8 @@ private theorem split_negative_partner (D : Nat) (f : Flow ResourceScanner.Sym)
     rcases source_input_cases D g hg' with ha | hp
     · have he := source_input_a D g hg' ha
       subst g
-      change selected .a at hs
-      exact False.elim (by simpa [selected,q] using hs)
+      change ResourceScanner.Split.selected .a at hs
+      exact False.elim (by simpa [ResourceScanner.Split.selected,q] using hs)
     · have hin := (split_hidden g hp ho).1
       apply split_partner_of_output D wire (wire_mem D)
       rw [hin]
@@ -4251,7 +4251,7 @@ private theorem split_negative_partner (D : Nat) (f : Flow ResourceScanner.Sym)
 
 open ResourceScanner.Split in
 private theorem split_positive_partner (D : Nat) (f : Flow ResourceScanner.Sym)
-    (hf : f ∈ combined D) (hs : selected f.output) :
+    (hf : f ∈ combined D) (hs : ResourceScanner.Split.selected f.output) :
     HasPartner (ResourceInteraction.programme
       (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))
       ⟨.pos,f.output,f.right⟩ := by
@@ -4274,16 +4274,16 @@ private theorem split_positive_partner (D : Nat) (f : Flow ResourceScanner.Sym)
     · have hm : leaf D ∈ source D := by simp [source]
       apply split_partner_of_input D (splitFlow (leaf D)) (split_mem D _ hm)
       exact (split_partner_var q _ .neg .pos (by decide)).symm
-    · exact False.elim (by simpa [exit,selected,q] using hs)
+    · exact False.elim (by simpa [exit,ResourceScanner.Split.selected,q] using hs)
 
 open ResourceScanner.Split in
-/-- Every selected source literal of the split scanner has an
+/-- Every ResourceScanner.Split.selected source literal of the split scanner has an
 actual complementary source partner. The boundary exit uses the
 leaf at depth zero and the final return rule at positive depth. -/
 theorem split_scanner_partners (D : Nat) (i : SplitSource D) (k : Nat)
     (a : Literal ResourceScanner.Sym)
     (hi : (ResourceInteraction.programme Subtype.val i)[k]? = some (Item.literal a))
-    (hs : selected a.symbol) :
+    (hs : ResourceScanner.Split.selected a.symbol) :
     HasPartner (ResourceInteraction.programme
       (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)) a := by
   rcases k with _ | _ | k
@@ -4299,15 +4299,15 @@ theorem split_scanner_partners (D : Nat) (i : SplitSource D) (k : Nat)
 
 open ResourceScanner.Split in
 theorem split_scanner_maximal_iff_closed (D : Nat) (δ : Interaction (SplitSource D)) :
-    δ.Accepted (ResourceInteraction.programme Subtype.val) selected .maximal ↔
-      δ.Accepted (ResourceInteraction.programme Subtype.val) selected .closed :=
+    δ.Accepted (ResourceInteraction.programme Subtype.val) ResourceScanner.Split.selected .maximal ↔
+      δ.Accepted (ResourceInteraction.programme Subtype.val) ResourceScanner.Split.selected .closed :=
   maximal_closed_of_partners (split_scanner_partners D) δ
 
 open ResourceScanner.Split in
 theorem split_scanner_weighted_subsingleton (D : Nat) :
     Subsingleton (EnrichedExecution
       (EnrichedObject.embed (ResourceInteraction.programme
-        (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) selected) :=
+        (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) ResourceScanner.Split.selected) :=
   split_scanner_enriched_subsingleton D (split_scanner_partners D)
 
 
@@ -4317,16 +4317,16 @@ Combined with uniqueness, this gives exactly one enriched class. -/
 theorem split_scanner_weighted_unique (D : Nat) :
     ∃ c : EnrichedExecution
       (EnrichedObject.embed (ResourceInteraction.programme
-        (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) selected,
+        (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) ResourceScanner.Split.selected,
       ∀ c', c' = c := by
   obtain ⟨δ,d,x,ρ,ho,ha,hc,hs,hl,hr⟩ :=
     split_word_witness D _ _ (public_symbolic D)
   let P := ResourceInteraction.programme
     (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)
   let X := EnrichedObject.embed P
-  have hm : X.Accepted selected δ :=
+  have hm : X.Accepted ResourceScanner.Split.selected δ :=
     EnrichedObject.accepted_embed.mpr ((split_scanner_maximal_iff_closed D δ).mpr ha)
-  exact ⟨EnrichedExecution.mk X selected δ hm,
+  exact ⟨EnrichedExecution.mk X ResourceScanner.Split.selected δ hm,
     fun c' => (split_scanner_weighted_subsingleton D).allEq c' _⟩
 
 open ResourceScanner.Split in
@@ -4336,16 +4336,16 @@ theorem split_scanner_hiddenWeight_product (D : Nat)
     (w : SplitSource D → ℝ≥0∞)
     (c : EnrichedExecution
       (EnrichedObject.embed (ResourceInteraction.programme
-        (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) selected) :
-    hiddenWeight _ w selected c =
-      interactionWeight w (EnrichedExecution.rep _ selected c) := by
+        (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) ResourceScanner.Split.selected) :
+    hiddenWeight _ w ResourceScanner.Split.selected c =
+      interactionWeight w (EnrichedExecution.rep _ ResourceScanner.Split.selected c) := by
   let P := ResourceInteraction.programme
     (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)
   let X := EnrichedObject.embed P
-  let δ := EnrichedExecution.rep X selected c
-  have ha : δ.Accepted P selected .closed :=
+  let δ := EnrichedExecution.rep X ResourceScanner.Split.selected c
+  have ha : δ.Accepted P ResourceScanner.Split.selected .closed :=
     (split_scanner_maximal_iff_closed D δ).mp
-      (EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted X selected c))
+      (EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted X ResourceScanner.Split.selected c))
   exact split_scanner_groupoidWeight D δ ha w
 
 end ScannerAutomorphisms
