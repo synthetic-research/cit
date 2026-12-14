@@ -26,13 +26,7 @@ theorem single_avoiding_accepted (P : ι → Clause Symbol)
     (Interaction.single i).Accepted P A .closed := by
   apply Interaction.single_accepted
   intro o a ha hs
-  obtain ⟨j,hj,hitem⟩ := Interaction.item_eq_some.mp
-    (Interaction.literal_eq_some.mp ha)
-  have hji : j = i := by
-    have hm := List.mem_of_getElem? hj
-    simpa [Interaction.single] using hm
-  subst j
-  exact hi a (List.mem_of_getElem? hitem) hs
+  exact hi a (List.mem_of_getElem? ha) hs
 
 /-- Native singleton survival, including infinite source weights. -/
 theorem source_weight_le_executeIndexed [DecidableEq Symbol]
