@@ -1,0 +1,3 @@
+Folding vs exhaustive partitions: [((False, False), 518), ((False, True), 982), ((True, False), 1073), ((True, True), 427)]
+Failed-growth-loop and 10 relay-neighborhood controls passed.
+Projection-width controls: 2044 subsets of exposed constraints; only full sets fail.

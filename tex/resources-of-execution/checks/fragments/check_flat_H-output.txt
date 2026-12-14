@@ -1,0 +1,3 @@
+3000 random cases; 2 violations; no discrepancy (two copies per clause)
+4096 exhaustive one-head two-clause two-position cases; 48 violations; no discrepancy
+chain family: 6 lengths; deleting any clause destroys all violations

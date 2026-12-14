@@ -1,4 +1,393 @@
-% Owner: Part D. Stub of the skeleton.
+% Owner: Part D.
+% ===========================================================================
 \section{Mechanisation}\label{app:lean}
+% ===========================================================================
 
-Part D writes this appendix.
+\providecommand{\leandecl}[1]{\texttt{#1}}
+\providecommand{\leanfile}[1]{{\scriptsize\texttt{#1}}}
+
+Many results of Sections~\ref{sec:cost} to~\ref{sec:automaton} are proved
+in Lean, in the Lean library of this series, at commit \texttt{603d9447}
+of its main branch. Table~\ref{lean:tab} lists, section by section, the
+declarations that prove these results or parts of them; the pruning step
+of Section~\ref{sec:composition} also serves Section~\ref{sec:deciding}.
+For each declaration it gives the file, without the extension
+\texttt{.lean}, and the line; what the declaration states, in the terms of
+this paper; and where its scope differs from the statement of the paper.
+
+\paragraph{How the library reads the paper.} Its terms are the terms of
+\PaperIII: binary trees over symbols and variables. A flow $[\sy
+c^-(t), \sy d^+(t')]$ is a clause of two literals. A term is \emph{linear}
+when each variable occurs in it at most once; the rank of a balanced flow
+is the number of variable occurrences on either side. Execution on a set
+$A$ of symbols, any set, is the set of the isomorphism classes of the
+accepted interactions, complete on~$A$. Weights lie in $[0, \infty]$,
+except in the declarations for Section~\ref{sec:automaton}, where they are
+real numbers. The
+library knows three foci, $\Ffin$, $\FGoI$ and $\Fone$, which see whether
+the coefficient of $\emptyconf$ of a weighted execution is finite, finite
+and positive, or equal to~$1$. Its observations put a point together with
+a context of arbitrary weighted clauses and execute on an arbitrary set of
+symbols. The transport of these observations to all the tests of
+\PaperIII, the foci $\Fe$ and $\Fset$, the erasure maps and the compact
+closure are proved by hand.
+
+{\footnotesize\setlength{\tabcolsep}{4pt}\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}
+  >{\raggedright\arraybackslash}p{0.61\textwidth}@{}}
+\caption{The Lean declarations, at commit \texttt{603d9447}. Each entry
+  gives the statement in the terms of this paper, then, after
+  \emph{Scope}, how its scope differs from the paper's.}
+\label{lean:tab}\\
+\toprule
+Declaration and file & Statement, and scope\\
+\midrule
+\endfirsthead
+\toprule
+Declaration and file & Statement, and scope\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:cost}, \nameref{sec:cost}}}\\*[2pt]
+\leandecl{contextualScalar\_\allowbreak reverse\_\allowbreak probe}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak Focus:67}
+  & The value that a test of one clause $[\sy b^-(s'), \sy a^+(s)]$ gives
+  against weighted flows $[\sy a^-(t_i), \sy b^+(t'_i)]$, executed on
+  $\{\sy a, \sy b\}$, is the scalar of the programme of those flows and
+  the reverse flow. \emph{Scope:} any terms and weights; it does not
+  compute the two values of the opening example.\\[2pt]
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:flows}, \nameref{sec:flows}}}\\*[2pt]
+\leandecl{principal\_\allowbreak path\_\allowbreak cap}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Terms/\allowbreak
+  ResourcePathClosure:139}
+  & For $k \le 2$, along a path of balanced flows of rank at most $k$,
+  renamed apart, a principal unifier of the links makes the two ends a
+  balanced flow of rank at most~$k$. \emph{Scope:} paths only; that the
+  connected accepted interactions are paths and cycles is not among these
+  declarations.\\
+\leandecl{path\_\allowbreak profile}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Terms/\allowbreak
+  ResourceClosure:272}
+  & Every solution of the links of a path of flows that keep the depths
+  of their variables gives two ends that keep them. \emph{Scope:} neither
+  linearity nor a principal unifier is needed.\\
+\leandecl{accepted\_\allowbreak capped}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  ResourceExecution:154}
+  & For $k \le 2$, the residual of an accepted interaction of balanced
+  flows of rank at most $k$, complete on $A$, is empty or a balanced flow
+  of rank at most~$k$.\\
+\leandecl{execution\_\allowbreak capped}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  ResourceExecution:168}
+  & The same for the residual of every class of the execution.
+  \emph{Scope:} closure under execution only; the identities and the
+  compact structure of Theorem~\ref{thm:caps} are by hand,
+  from~\PaperIII.\\[2pt]
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:composition},
+  \nameref{sec:composition}}}\\*[2pt]
+\leandecl{sharp\_\allowbreak principal}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Terms/\allowbreak
+  ResourcePathClosure:197}
+  & For all $k$ and $l$, there are two linear terms with no common
+  variable, with $k$ and $l$ variables, whose principal unifier leaves
+  $\max(k, l, k + l - 2)$ variables, or none if $k$ or $l$ is~$0$; so the
+  bound is attained by two flows that repeat one term. \emph{Scope:}
+  attainment only, with one symbol; the upper bound is proved in the
+  same library, by declarations that the list of this paper does not
+  name (\leandecl{holes\_\allowbreak le\_\allowbreak bound},
+  \leandecl{principal\_\allowbreak middle\_\allowbreak holes}).\\
+\leandecl{sharp\_\allowbreak overlay}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Terms/\allowbreak
+  ResourceSharpness:86}
+  & The same bound is attained by the overlay of two linear trees with no
+  common variable. \emph{Scope:} with one symbol.\\
+\leandecl{cap\_\allowbreak three\_\allowbreak exponential}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  ResourceScannerExecution:70}
+  & The scanner of parameter $D$ has $4D + 3$ balanced flows of rank at
+  most~$3$, each side of at most $3D^2 + 20D + 20$ nodes, and its
+  execution has a class whose residual is a flow with two linear
+  arguments of $2^D$ variables each. \emph{Scope:} the bound of
+  $3D^2 + 20D + 20$ nodes per side is weaker than the bound
+  $3D^2 + 7D + 9$ per argument of Theorem~\ref{thm:scanner}; the size of
+  the source in bits is not stated.\\
+\leandecl{public\_\allowbreak relation}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  ResourceScannerSplit:166}
+  & The ground pairs that the runs through the flows of the split
+  scanner relate, from its input port to its output port, are those of
+  one fixed word of its flows. \emph{Scope:} ground runs, over the
+  symbols of the scanner.\\
+\leandecl{execution\_\allowbreak size}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  ResourceSize:129}
+  & If each flow has sides of at most $m$ nodes, at most two variable
+  occurrences on each side, the same occurrences on both, and one depth
+  for each variable within height $h$, then every residual of the
+  execution is empty or has arguments of at most $(1 + 2m)(h + 1)^2 + m$
+  nodes. \emph{Scope:} no linearity is assumed; one symbol serves as the
+  fallback constant; the count by hand, $(1 + m)(h + 1)^2 + m$, is not in
+  Lean.\\
+\leandecl{endpoint\_\allowbreak bound}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Terms/\allowbreak
+  ProtectedSize:269}
+  & A term of height at most $h$ whose pruned ground instance, with all
+  its variables sent to one constant, is an instance of it, has at most
+  $(1 + 2m)(h + 1)^2 + m$ nodes.\\
+\leandecl{nodes\_\allowbreak le\_\allowbreak polynomial}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Terms/\allowbreak
+  ProtectedSize:225}
+  & A term of height at most $h$ with no two disjoint forks, nodes whose
+  two children both have more than $m$ nodes, has at most
+  $(1 + 2m)(h + 1)^2 + m$ nodes.\\
+\leandecl{prune\_\allowbreak step}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Terms/\allowbreak
+  ProtectedPruning:220}
+  & Pruning commutes with a step (Lemma~\ref{lem:pruning}): for a rule
+  whose sides have at most $m$ nodes, at most two variable occurrences
+  and the same occurrences, the pruned instances of its two sides are
+  instances of them by one substitution. \emph{Scope:} no balance of
+  depths is needed.\\[2pt]
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:focus},
+  \nameref{sec:focus}}}\\*[2pt]
+\leandecl{support\_\allowbreak commutes}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  GroundSupport:76}
+  & The ground instances of the residuals of the execution of a programme
+  are the residuals of the execution of its ground instances.
+  \emph{Scope:} any programme; ground relations, without weights.\\
+\leandecl{execution\_\allowbreak ground\_\allowbreak congruence}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  GroundCongruence:115}
+  & Programmes with the same ground relation have executions with the
+  same ground relation. \emph{Scope:} any programmes; one symbol is
+  assumed to exist.\\
+\leandecl{contextual\_\allowbreak ground\_\allowbreak congruence}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  GroundCongruence:146}
+  & The same after adding any context to both.\\
+\leandecl{staged\_\allowbreak ground\_\allowbreak congruence}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  GroundRelabel:75}
+  & The same after a second stage: a relabelling of the symbols, a new
+  context and a new execution.\\
+\leandecl{contextual\_\allowbreak probe\_\allowbreak full\_\allowbreak
+  abstraction}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  GroundProbeContexts:43}
+  & For $\sy a \ne \sy b$, two families of flows from $\sy a$ to $\sy b$,
+  with or without $\emptyconf$, have the same ground relation
+  exactly when they agree on $\emptyconf$ and on every ground probe.
+  \emph{Scope:} the probe answers with a plain constant; ground
+  relations, without weights.\\
+\leandecl{flat\_\allowbreak canonical}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  GroundFlatRank:63}
+  & Two finite flat points have the same ground relation exactly when
+  they agree on $\emptyconf$ and have the same maximal flows, up to
+  renaming. \emph{Scope:} infinitely many symbols; without weights.\\
+\leandecl{flat\_\allowbreak rank\_\allowbreak attained}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  GroundFlatRank:73}
+  & The maximal flows present the same ground relation, keep every
+  restriction that all the flows satisfy, and have the least rank among
+  the finite flat points with that relation. \emph{Scope:} the rank
+  counts the variable occurrences on the left; without weights.\\
+\leandecl{finite\_\allowbreak capped\_\allowbreak support}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  ResourceFiniteSupport:108}
+  & Over a finite alphabet, for $k \le 2$ and flows of bounded size and
+  height, the execution has the ground relation of finitely many of its
+  own residuals, each empty or a balanced flow of rank at most~$k$.\\
+\leandecl{composition\_\allowbreak amplification}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  ResourceSplitComposition:46}
+  & Two finite flat points of ranks at most $3$ and at most $1$ compose to
+  the ground relation of one flow of rank $2^D$, and every finite flat
+  point with that relation has rank at least~$2^D$. \emph{Scope:} a fixed
+  finite alphabet suffices; without weights.\\
+\leandecl{output\_\allowbreak rank\_\allowbreak minimal}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  ResourceSplitRank:72}
+  & Every finite flat point with the ground relation of the split scanner
+  has rank at least~$2^D$.\\
+\leandecl{indexed\_\allowbreak normal\_\allowbreak iff}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak NormalForms:653}
+  & Two finite weighted families of patterns have the same ground weights
+  exactly when they have the same normal form
+  (Theorem~\ref{thm:normal-form}). \emph{Scope:} patterns are any terms;
+  infinitely many symbols.\\
+\leandecl{contextual\_\allowbreak normal\_\allowbreak adequacy}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta:1711}
+  & Finite flat points with the same normal form have the same scalar
+  after every weighted context and on every set of symbols.\\
+\leandecl{groupoidWeight\_\allowbreak cycle}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeCycle:62}
+  & The groupoid weight of a cycle of $n$ instances is the product of
+  their weights divided by the number of the rotations that fix it.
+  \emph{Scope:} one cycle; the sum over cycles is by hand.\\
+\leandecl{finite\_\allowbreak focus\_\allowbreak all\_\allowbreak iff}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak Focus:245}
+  & Two finite flat points $u$ and $v$ are equivalent at $\Ffin$ exactly
+  when $u(\emptyconf) = v(\emptyconf) = \infty$, or both are finite and
+  $N(u) = N(v)$. \emph{Scope:} the observations of the library; their
+  transport to the tests of \PaperIII{} is by hand.\\
+\leandecl{goi\_\allowbreak focus\_\allowbreak iff}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak Focus:279}
+  & The same at $\FGoI$, with, in the finite case, $u(\emptyconf) = 0$
+  exactly when $v(\emptyconf) = 0$. \emph{Scope:} as above.\\
+\leandecl{unit\_\allowbreak focus\_\allowbreak all\_\allowbreak iff}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak Focus:662}
+  & At $\Fone$: $u(\emptyconf)$ and $v(\emptyconf)$ both exceed $1$; or
+  they are equal and below $1$, and $N(u) = N(v)$; or both are $1$, and
+  $\gw{u}$ and $\gw{v}$ vanish on the same ground flows. \emph{Scope:}
+  as above.\\
+\leandecl{normalRank\_\allowbreak minimal}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak Focus:743}
+  & For every measure of terms invariant under renaming, no finite flat
+  point with the normal form of $u$ has a smaller largest measure of its
+  flows than the support of $N(u)$.\\
+\leandecl{normalRank\_\allowbreak attained}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak Focus:826}
+  & The flows of $u$ that represent the support of $N(u)$, with the
+  weights of $N(u)$, form a finite flat point with that normal form that
+  attains this least largest measure.\\
+\leandecl{supportRank\_\allowbreak minimal}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak Focus:854}
+  & Likewise, no finite flat point whose ground weights vanish exactly
+  where those of $u$ do has a smaller largest measure than the support of
+  $N(u')$, for $u'$ the point $u$ with every nonzero weight made
+  infinite.\\
+\leandecl{supportRank\_\allowbreak attained}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak Focus:873}
+  & Some of the flows of $u$, with weights in $[0, \infty]$, attain it.\\
+\leandecl{focusRank\_\allowbreak minimal}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak Focus:995}
+  & No finite flat point equivalent to $u$ at $\foc$ has a smaller rank
+  than $\rk_\foc(u)$ (Definition~\ref{def:rank-focus}), for $\foc$ one of
+  $\Ffin$, $\FGoI$ and $\Fone$.\\
+\leandecl{focusRank\_\allowbreak attained}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak Focus:1025}
+  & Some finite flat point made of flows of $u$, equivalent to $u$ at
+  $\foc$, has rank $\rk_\foc(u)$. \emph{Scope of the six declarations
+  above:} any measure invariant under renaming, of which the number of
+  variables is one; the foci $\Fe$ and $\Fset$ are by hand.\\
+\leandecl{scanner\_\allowbreak hidden\_\allowbreak presentation\_\allowbreak
+  rank\_\allowbreak lower\_\allowbreak bound}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak ScannerObservation:85}
+  & Every finite flat point equivalent, at $\Ffin$, $\FGoI$ or $\Fone$,
+  to the executed scanner with finite positive weights, together with
+  its broad flow, has rank at least~$2^D$. \emph{Scope:} the rank counts
+  the variable occurrences on the left; the other point may carry a
+  scalar.\\
+\leandecl{scanner\_\allowbreak hidden\_\allowbreak rank\_\allowbreak gap}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak ScannerObservation:69}
+  & The residual flows of the scanner have rank $2^D$ at $\Ffin$, $\FGoI$
+  and $\Fone$ with no scalar, and rank $1$ at $\Fone$ with the scalar~$1$.\\
+\leandecl{split\_\allowbreak scanner\_\allowbreak weighted\_\allowbreak
+  unique}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak ScannerTransport:550}
+  & The execution of the split scanner has exactly one class.\\
+\leandecl{split\_\allowbreak scanner\_\allowbreak enriched\_\allowbreak
+  principal\_\allowbreak values}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  QuantitativeZeta/\allowbreak ScannerTransport:644}
+  & Its residual is, up to renaming, the flow between the two templates
+  of the scanner.\\
+\leandecl{template\_\allowbreak linear}, \leandecl{template\_\allowbreak
+  holes}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  ResourceScannerPrincipal:60, 55}
+  & Each template is linear and has $2^D$ variables. \emph{Scope of the
+  six declarations above:} the foci $\Fe$ and $\Fset$ are by hand.\\[2pt]
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:automaton},
+  \nameref{sec:automaton}}}\\*[2pt]
+\leandecl{solvable\_\allowbreak iff\_\allowbreak local}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  CyclicWord:115}
+  & The interaction of a cyclic word of rules $[\sy p^-(t), \sy p^+(t')]$
+  is solvable exactly when its local equations, with the variables of
+  each letter renamed apart, have a solution.\\
+\leandecl{accepted\_\allowbreak iff\_\allowbreak local}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  CyclicWord:227}
+  & On a set that contains $\sy p$, it is accepted exactly when the word
+  is not empty and its local equations have a solution.\\
+\leandecl{localSolves\_\allowbreak iff\_\allowbreak bounded}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  CyclicWordTruncation:87}
+  & A word whose local equations have a solution has one that sends the
+  arguments of its letters to ground terms of height at most $h$ over any
+  alphabet that contains the symbols of the rules and a fallback constant
+  (Lemma~\ref{lem:truncation}). \emph{Scope:} weaker hypotheses than
+  balance: each variable of a rule stands at one depth on both sides, and
+  may occur several times.\\
+\leandecl{localSolves\_\allowbreak iff\_\allowbreak closedPath}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Execution/\allowbreak
+  CyclicWordStates:133}
+  & It has one exactly when the word has a closed path through the ground
+  states~$K$. \emph{Scope:} as above; that each rule is a partial
+  function on $K$, when its right side has no new variable, is proved in
+  the same file (\leandecl{step\_\allowbreak functional}), outside the
+  list of this paper.\\
+\leandecl{card\_\allowbreak rootedOrbit\_\allowbreak mul\_\allowbreak
+  autCard}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  Translation/\allowbreak CyclicWord:223}
+  & A class of cyclic words of length $n$ contains $n / \lvert\Aut
+  \Gamma\rvert$ rooted words.\\
+\leandecl{bounded\_\allowbreak multiplicity}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  Translation/\allowbreak CyclicWordMultiplicity:85}
+  & A word that is not empty has no closed path through $K$ if its local
+  equations have no solution, and between $1$ and $\lvert K\rvert$ closed
+  paths if they have one.\\
+\leandecl{tupleMass\_\allowbreak trace\_\allowbreak bounds}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  Translation/\allowbreak CyclicWordTrace:102}
+  & The weight of the solvable rooted words of length $n$, which is $n
+  a_n$, lies between $\trace(\Omega^n)$ divided by $\lvert K\rvert$ and
+  $\trace(\Omega^n)$ (Theorem~\ref{thm:bridge}). \emph{Scope:}
+  nonnegative real weights; rules whose right sides have no new
+  variable.\\
+\leandecl{valueAtOne\_\allowbreak hide\_\allowbreak wordSum}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  Translation/\allowbreak CyclicWordExecution:327}
+  & For rules on one symbol $\sy p$ with degrees~$1$, executed on a set
+  that contains $\sy p$, $\mval$ is the sum over $n$ of the weight of the
+  accepted rooted words of length $n$, divided by~$n$. \emph{Scope:}
+  stated for real weights; the paper's are nonnegative.\\
+\leandecl{valueAtOne\_\allowbreak hide\_\allowbreak finite\_\allowbreak
+  iff\_\allowbreak trace}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  Translation/\allowbreak CyclicWordTrace:223}
+  & Under the hypotheses of the bridge, $\mval < \infty$ exactly when
+  $\sum_{n \ge 1} \trace(\Omega^n)/n < \infty$.\\
+\leandecl{valueAtOne\_\allowbreak hide\_\allowbreak finite\_\allowbreak
+  iff\_\allowbreak spectralRadius}\newline
+  \leanfile{contraction/\allowbreak Contraction/\allowbreak
+  Translation/\allowbreak CyclicWordTrace:263}
+  & Under the same hypotheses, $\mval < \infty$ exactly when
+  $\specrad(\Omega) < 1$ (Theorem~\ref{thm:spectral}). \emph{Scope:}
+  finiteness, not values; the symbolic automaton, the rationality of the
+  zeta function and the comparison with $1$ are by hand.\\
+\end{longtable}
+}

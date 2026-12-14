@@ -1,0 +1,2 @@
+39 compilers, 3985 phase tags, 210 recurrent scan SCCs, 3558 pairwise guard checks
+119589 starts across all phase tags (including canonical), 363385 visited states, 6 accepting cycles; PASS

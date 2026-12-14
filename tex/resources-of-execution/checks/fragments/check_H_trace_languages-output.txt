@@ -1,0 +1,2 @@
+folding counts [(('random three-pass', False, False), 750), (('random three-pass', False, True), 250), (('three-pass', False, False), 336), (('three-pass', False, True), 7), (('two-pass', False, False), 3906), (('two-pass', False, True), 63), (('two-pass', True, False), 3906), (('two-pass', True, True), 63)]
+total 9281 independent exhaustive partitions 345

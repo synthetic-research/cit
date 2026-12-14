@@ -1,0 +1,44 @@
+D=1 case=0 cap=3 accept tm_steps=3 rules=95 nodes=3090 states=40 rank=2 path=41 weight=1/190
+D=1 case=0 cap=2 accept tm_steps=3 rules=47 nodes=1010 states=14 rank=2 path=15 weight=1/94
+D=1 case=1 cap=3 stop tm_steps=1 rules=95 nodes=3090 states=10 rank=1 path=10 weight=1/190
+D=1 case=1 cap=2 stop tm_steps=1 rules=47 nodes=1010 states=3 rank=1 path=3 weight=1/94
+D=1 case=3 cap=3 stop tm_steps=1 rules=44 nodes=1428 states=9 rank=1 path=9 weight=1/88
+D=1 case=3 cap=2 stop tm_steps=1 rules=28 nodes=592 states=2 rank=1 path=2 weight=1/56
+D=1 case=4 cap=3 accept tm_steps=1 rules=39 nodes=1274 states=25 rank=2 path=26 weight=1/78
+D=1 case=4 cap=2 accept tm_steps=1 rules=26 nodes=548 states=11 rank=2 path=12 weight=1/52
+D=2 case=0 cap=3 accept tm_steps=3 rules=162 nodes=9472 states=76 rank=4 path=77 weight=1/324
+D=2 case=0 cap=2 accept tm_steps=3 rules=103 nodes=3074 states=18 rank=2 path=19 weight=1/206
+D=2 case=1 cap=3 stop tm_steps=1 rules=162 nodes=9472 states=22 rank=1 path=22 weight=1/324
+D=2 case=1 cap=2 stop tm_steps=1 rules=103 nodes=3074 states=3 rank=1 path=3 weight=1/206
+D=2 case=2 cap=3 accept tm_steps=5 rules=149 nodes=8738 states=121 rank=4 path=122 weight=1/298
+D=2 case=2 cap=2 accept tm_steps=5 rules=66 nodes=1964 states=22 rank=2 path=23 weight=1/132
+D=2 case=3 cap=3 stop tm_steps=1 rules=73 nodes=4282 states=21 rank=1 path=21 weight=1/146
+D=2 case=3 cap=2 stop tm_steps=1 rules=56 nodes=1664 states=2 rank=1 path=2 weight=1/112
+D=2 case=4 cap=3 accept tm_steps=1 rules=64 nodes=3780 states=57 rank=4 path=58 weight=1/128
+D=2 case=4 cap=2 accept tm_steps=1 rules=48 nodes=1424 states=15 rank=2 path=16 weight=1/96
+D=3 case=0 cap=3 accept tm_steps=3 rules=239 nodes=21930 states=142 rank=8 path=143 weight=1/478
+D=3 case=0 cap=2 accept tm_steps=3 rules=215 nodes=9890 states=26 rank=2 path=27 weight=1/430
+D=3 case=1 cap=3 stop tm_steps=1 rules=239 nodes=21930 states=44 rank=1 path=44 weight=1/478
+D=3 case=1 cap=2 stop tm_steps=1 rules=215 nodes=9890 states=3 rank=1 path=3 weight=1/430
+D=3 case=2 cap=3 accept tm_steps=5 rules=226 nodes=20784 states=191 rank=8 path=192 weight=1/452
+D=3 case=2 cap=2 accept tm_steps=5 rules=134 nodes=6164 states=30 rank=2 path=31 weight=1/268
+D=3 case=3 cap=3 stop tm_steps=1 rules=107 nodes=9862 states=43 rank=1 path=43 weight=1/214
+D=3 case=3 cap=2 stop tm_steps=1 rules=112 nodes=5152 states=2 rank=1 path=2 weight=1/224
+D=3 case=4 cap=3 accept tm_steps=1 rules=93 nodes=8630 states=119 rank=8 path=120 weight=1/186
+D=3 case=4 cap=2 accept tm_steps=1 rules=92 nodes=4232 states=23 rank=2 path=24 weight=1/184
+D=4 case=0 cap=3 accept tm_steps=3 rules=326 nodes=43112 states=268 rank=16 path=269 weight=1/652
+D=4 case=0 cap=2 accept tm_steps=3 rules=439 nodes=34274 states=42 rank=2 path=43 weight=1/878
+D=4 case=1 cap=3 stop tm_steps=1 rules=326 nodes=43112 states=86 rank=1 path=86 weight=1/652
+D=4 case=1 cap=2 stop tm_steps=1 rules=439 nodes=34274 states=3 rank=1 path=3 weight=1/878
+D=4 case=2 cap=3 accept tm_steps=5 rules=315 nodes=41678 states=321 rank=16 path=322 weight=1/630
+D=4 case=2 cap=2 accept tm_steps=5 rules=270 nodes=21092 states=46 rank=2 path=47 weight=1/540
+D=4 case=3 cap=3 stop tm_steps=1 rules=146 nodes=19384 states=85 rank=1 path=85 weight=1/292
+D=4 case=3 cap=2 stop tm_steps=1 rules=224 nodes=17504 states=2 rank=1 path=2 weight=1/448
+D=4 case=4 cap=3 accept tm_steps=1 rules=126 nodes=16840 states=241 rank=16 path=242 weight=1/252
+D=4 case=4 cap=2 accept tm_steps=1 rules=180 nodes=14072 states=39 rank=2 path=40 weight=1/360
+PASS 38 compiler fixtures; 57 malformed ground cases; 3900 disjoint-guard comparisons; every accepted residual checked by direct joint unification
+compile only D=4 tape_capacity=16 rules=326 explicit_nodes=43112
+compile only D=8 tape_capacity=256 rules=774 explicit_nodes=280640
+compile only D=16 tape_capacity=65536 rules=2150 explicit_nodes=2433040
+compile only D=24 tape_capacity=16777216 rules=4166 explicit_nodes=9564512
+compile only D=32 tape_capacity=4294967296 rules=6822 explicit_nodes=26256432

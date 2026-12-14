@@ -1,4 +1,444 @@
-% Owner: Part D. Stub of the skeleton.
+% Owner: Part D.
+% ===========================================================================
 \section{The resources of a type}\label{sec:types}
+% ===========================================================================
 
-Part D writes this section.
+How many tests does it take to say what a type is? At a focus $\foc$, a
+closed predicate $U$ on the points of an interface is the polar of its
+own polar: a point satisfies $U$ exactly when it passes every test that
+all the points satisfying $U$ pass. So the tests of the \tgt\ type
+$\ival{U}{U}$ determine its points. Sometimes a few of them do. At $\Fe$,
+for a sequent with $n \ge 1$ leaves that are atoms, $n$ that are duals and
+$p$ pars, \PaperIII\ chooses at most $3n + 9 + 2^p$ tests whose polar is
+satisfied exactly by the series of the proof nets of the sequent
+(Corollary ``Finite tests at $\Fe$'' of \PaperIII). Can finitely many
+tests always take the place of all of them?
+
+\paragraph{One test for each ground term.} Give the interface $R := \{\sy
+a\}$ the sign $+$, and let $c_0 := \nil$ and $c_{k+1} := (\nil, c_k)$ for
+$k \ge 0$, so that $c_1 = (\nil, \nil)$ as in \PaperIII. These ground terms
+are pairwise distinct, so two of them unify only when they are equal. For
+each $k$, let
+\begin{leftdisplay}
+u_k &:= [\sy a^+(c_k)], & x_k &:= [\sy a^-(c_k)],
+\end{leftdisplay}
+a point and a test of $R$, and for a sequence $w = (w_k)_{k \in
+\mathbb{N}}$ in $[0, \infty]^{\mathbb{N}}$, let $u^w := \sum_k w_k \, u_k$.
+Each clause of $u^w$ and of $x_k$ has one literal, and the capping of the
+clause $u_{k'}$ by the clause $x_k$ is solvable exactly when $c_{k'} =
+c_k$, with the residual $\emptyconf$. So, by Lemma ``Cappings'' of
+\PaperIII,
+\begin{leftdisplay}
+x_k \circ u^w &= w_k \, \emptyconf.
+\end{leftdisplay}
+At $\Ffin$, then, $u^w$ passes $x_k$ exactly when $w_k$ is finite, and it
+satisfies the closed predicate $\pol(\text{$x_k$ for some $k$})$ exactly
+when every coordinate $w_k$ is finite. Can one test do the work of many?
+A sum of the $x_k$ reads infinitely many coordinates at once, and that is
+too much: for weights $\lambda_k > 0$,
+\begin{leftdisplay}
+\Bigl(\sum_k \lambda_k \, x_k\Bigr) \circ u^w &= \Bigl(\sum_k \lambda_k
+  w_k\Bigr) \emptyconf,
+\end{leftdisplay}
+again by Lemma ``Cappings'', and this is $\infty \cdot \emptyconf$ for the
+point with $w_k := 1/\lambda_k$, all of whose coordinates are finite. So
+the sum fails a point of the predicate, and it is not one of its tests.
+Does every test of the predicate, whatever its clauses, read only finitely
+many coordinates? And is that why no finitely many tests define the
+predicate?
+
+% ---------------------------------------------------------------------------
+\subsection{Test bases}\label{types:sec-bases}
+% ---------------------------------------------------------------------------
+
+The rank at a focus (Definition~\ref{def:rank-focus}) measures a closed
+predicate $U$ by the least rank of a finite flat point $v$ with
+$\cl_\foc\eqto{v} = U$. The third measure of this paper counts the tests
+that define a closed predicate.
+
+\begin{definition}[Test bases]\label{def:test-number}
+Fix a focus $\foc$ and an interface $R$, and let $U$ be a closed predicate
+on the points of $R$. A \emph{test basis} of $U$ is a set $X$ of tests of
+$R$ with
+\begin{leftdisplay}
+\pol_\foc(X) &= U,
+\end{leftdisplay}
+where $X$ is read as the predicate ``is in $X$''. The \emph{test number}
+$\tn_\foc(U)$ is the least cardinality of a test basis of $U$. We call $U$
+\emph{finitely based} when $\tn_\foc(U)$ is finite.
+\end{definition}
+
+The test number is always defined. As $U$ is closed, $\pol(\pol(U)) =
+\cl(U) = U$, so $\pol(U)$ is a test basis, and $\tn_\foc(U)$ is at most the
+cardinality of the set of tests that satisfy $\pol(U)$. A test basis $X$ of
+$U$ consists of tests of the \tgt\ type $\ival{U}{U} = (R, U, \pol(U))$:
+from $U \le \pol(X)$, Lemma ``Polars''(1) of \PaperIII\ gives $X \le
+\pol(U)$. So $\tn_\foc(U)$ asks how few of the tests of a \tgt\ type
+already determine its points. The paper claims no relation between this
+number and the rank at a focus, or the cost of deciding.
+
+% ---------------------------------------------------------------------------
+\subsection{Infinite test bases}\label{types:sec-infinite}
+% ---------------------------------------------------------------------------
+
+At $\Ffin$ and $\FGoI$, the opening example becomes a theorem once every
+test, and not only sums of the $x_k$, is shown to read finitely many
+coordinates. The outcome of a test against $u^w$ is a sum of monomials in
+the coordinates, one for each class of accepted interactions, and a sum of
+monomials that is finite at every finite point involves finitely many
+coordinates. Write $\mathbf{1}$ for the sequence whose coordinates are all
+$1$.
+
+\begin{lemma}\label{types:lem-coordinates}
+Let $\foc$ be $\Ffin$ or $\FGoI$, and let $x$ be a test of $R$ that every
+point $u^w$ with finite coordinates passes. Then there is a finite set
+$J_x$ of natural numbers such that, for all $w$ and $w'$ in $[0,
+\infty]^{\mathbb{N}}$ that agree on $J_x$, the point $u^w$ passes $x$
+exactly when $u^{w'}$ does.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+\emph{Step 1: the outcome is a sum of monomials.} Present $u^w + x$ by the
+programme $P_w$ with an index $k$ for each natural number $k$, with the
+configuration $u_k$ and the weight $w_k$, zero included, and an index $E$
+for each clause $E$ of $x$, with the weight $x(E)$; the two kinds of
+indices are kept apart. As $x$ lies on $R^*$, none of its clauses is a
+$u_k$, so $P_w$ presents $u^w + x$, and by rule~(X1) of \PaperIII, Lemma
+``Three rules'', it computes $x \circ u^w = (u^w + x)_R$, whatever its
+weights. The interactions of $P_w$, which of them are accepted, their
+classes and their residuals do not depend on $w$; only the weights of the
+classes do. An accepted interaction $\Gamma$ is connected and has finitely
+many instances. Let $n_k(\Gamma)$ be the number of its instances of the
+index $k$, and $w_x(\Gamma)$ the product of the weights $x(E)$ of its
+other instances, divided by $|\Aut\Gamma|$, which is finite and at least
+$1$ (\PaperIII, Lemma ``Free action''). Then $w_x(\Gamma)$ lies in $(0,
+\infty]$, and the weight of the class of $\Gamma$ is
+\begin{leftdisplay}
+\frac{w(\Gamma)}{|\Aut\Gamma|} &= w_x(\Gamma) \prod_k
+  w_k^{n_k(\Gamma)},
+\end{leftdisplay}
+with $w_k^0 := 1$ for every $w_k$, $\infty$ included, and $0 \cdot \infty
+= 0$. Hence the quantity that the focus reads, the \emph{reading of $x$ at
+$w$}, is
+\begin{leftdisplay}
+\sum_{[\Gamma]} w_x(\Gamma) \prod_k w_k^{n_k(\Gamma)},
+\end{leftdisplay}
+over the classes of accepted interactions of $P_w$ on $R$ at $\Ffin$, where
+it is $\aug(x \circ u^w)$, and over those with the residual $\emptyconf$
+at $\FGoI$, where it is $(x \circ u^w)(\emptyconf)$. The point $u^w$
+passes $x$ exactly when the reading is finite, at $\Ffin$, and exactly
+when it is finite and not $0$, at $\FGoI$.
+
+\emph{Step 2: finitely many coordinates.} Let $J_x$ be the set of the $k$
+with $n_k(\Gamma) > 0$ for some class $[\Gamma]$ of the reading. For $k$
+outside $J_x$, the coordinate $w_k$ occurs in the reading only with the
+exponent $0$, so the reading, and whether $u^w$ passes $x$, depend only on
+the coordinates in $J_x$. It remains to show that $J_x$ is finite. At $w
+= \mathbf{1}$ the reading is $\sum_{[\Gamma]} w_x(\Gamma)$, which is finite
+by hypothesis, so each $w_x(\Gamma)$ is finite. Suppose that $J_x$ is
+infinite. Then there are classes $[\Gamma_1], [\Gamma_2], \dots$ of the
+reading and numbers $k_1, k_2, \dots$ such that $n_{k_j}(\Gamma_j) > 0$
+and $n_{k_j}(\Gamma_i) = 0$ for $i < j$: once $\Gamma_1, \dots,
+\Gamma_{j-1}$ are chosen, they have finitely many instances, so some
+$k_j$ in $J_x$ is the index of none of them, and some class of the
+reading has an instance of $k_j$. The $k_j$ are then distinct, and so are
+the classes $[\Gamma_j]$. Let $w_{k_j} := \max(1, 1/w_x(\Gamma_j))$ for
+each $j$, and $w_k := 1$ for every other $k$. Every coordinate is finite
+and at least $1$, so for each $j$ the term of $[\Gamma_j]$ in the reading
+is at least
+\begin{leftdisplay}
+w_x(\Gamma_j) \, w_{k_j}^{n_{k_j}(\Gamma_j)} &\ge w_x(\Gamma_j) \,
+  w_{k_j} \ge 1,
+\end{leftdisplay}
+and the reading is infinite, against the hypothesis.
+\end{proof}
+
+The lemma holds for every test: with infinitely many clauses, with plain
+terms, with any weights. \PaperIII\ reads outcomes in the same way, as
+sums of monomials in the weights of two tests, in its proof of Theorem
+``No best closing'' at $\Ffin$ and $\FGoI$.
+
+At $\Fone$, $\Fe$ and $\Fset$ the coordinates play no part. These foci ask
+for equality, or for a multiple of $\emptyconf$, rather than finiteness,
+and a test can then fail at most one of the points $u_k$, provided that
+it passes the points that mix two ground terms. As in Theorem ``No best
+closing'' of \PaperIII, let $E^k_n$ be the configuration of $n$ literals
+$\sy a^+(c_k)$, so that the product $E^k_n E^{k'}_{n'}$ has $n$ literals
+$\sy a^+(c_k)$ and $n'$ literals $\sy a^+(c_{k'})$; we read a
+configuration as the point with that one clause, of the weight $1$. A
+configuration $E$ on $\sy a$ \emph{fits} a ground term $t$ when one
+substitution maps the argument of each literal of $E$ to $t$ (\PaperIII,
+after Lemma ``Cappings'').
+
+\begin{lemma}\label{types:lem-detect}
+Let $\foc$ be $\Fone$, $\Fe$ or $\Fset$, and let $x$ be a test of $R$ that
+passes $\zs$ and the points $E^k_n E^{k'}_{n'}$ for all $k \ne k'$ and
+$n, n' \ge 1$. Then $u_k$ passes $x$ for every $k$ but at most one.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+\emph{Step 1: a failure has a witness.} The outcome $x \circ \zs$ is the
+literal-free part $\lfree(x)$ of $x$ (\PaperIII, after Lemma
+``Cappings''), and it passes $\foc$. Against $u_k$, each clause $E$ of
+$x$ has one choice of caps, which caps every literal of $E$ with the
+clause of $u_k$, and its capping is solvable exactly when $E$ fits $c_k$.
+So Lemma ``Cappings'' of \PaperIII\ gives
+\begin{leftdisplay}
+x \circ u_k &= \lfree(x) + \sum_E x(E) \, \res_k(E),
+\end{leftdisplay}
+over the clauses $E$ of $x$ with at least one literal that fit $c_k$,
+where $\res_k(E)$ is the residual of the capping of $E$: its plain terms,
+under a substitution. At $\Fone$, $\aug(\lfree(x)) = 1$, so the
+augmentation of $x \circ u_k$ is $1 + \sum_E x(E)$; at $\Fe$, $\lfree(x)
+= \emptyconf$; at $\Fset$, $\lfree(x) = \lambda \emptyconf$ with $0 <
+\lambda \le \infty$, and the sum adds a configuration other than
+$\emptyconf$ only through a clause $E$ with a plain term. So if $u_k$ fails
+$x$, then $x$ has a \emph{witness for $k$}: a clause with at least one
+literal that fits $c_k$ and, at $\Fset$, has a plain term.
+
+\emph{Step 2: two witnesses glue.} Suppose that $u_k$ and $u_{k'}$ fail
+$x$, with $k \ne k'$, and take witnesses $E$ for $k$ and $E'$ for $k'$,
+with $n$ and $n'$ literals. In the programme of the clauses of $x +
+E^k_n E^{k'}_{n'}$, let $\Gamma$ be the interaction with one instance of
+$E$, one of $E'$, two instances even if $E = E'$, and one of $E^k_n
+E^{k'}_{n'}$, whose literals $\sy a^+(c_k)$ are linked to those of $E$
+and whose literals $\sy a^+(c_{k'})$ to those of $E'$
+(Figure~\ref{types:fig-glue}). It is on $R$, connected and complete on
+$R$. It is solvable: a substitution that maps the arguments of $E$ to
+$c_k$ and one that maps those of $E'$ to $c_{k'}$ act on the variables of
+different instances, and the third instance is ground. Its only
+automorphism is the identity, as it has one instance of the index of
+$E^k_n E^{k'}_{n'}$ (\PaperIII, Lemma ``Free action''), so its class has
+the weight $x(E) \, x(E') > 0$; its residual consists of the plain terms of
+$E$ and $E'$, under a substitution. The clauses of $x$ without literals
+form classes of their own, so, coefficient by coefficient,
+\begin{leftdisplay}
+x \circ E^k_n E^{k'}_{n'} &\ge \lfree(x) + x(E) \, x(E') \,
+  \res(\Gamma).
+\end{leftdisplay}
+At $\Fone$ its augmentation exceeds $1$; at $\Fe$ it is not $\emptyconf$;
+at $\Fset$, $\res(\Gamma)$ contains the plain term of $E$, and a
+configuration other than $\emptyconf$ has a nonzero coefficient. In each
+case $E^k_n E^{k'}_{n'}$ fails $x$, against the hypothesis.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[ts clause=2] (e) at (0, 0) {$\sy a^-(c_k)$ \nodepart{two} $\nil$};
+  \node[ts clause=3] (m) at (3.8, -2.0) {$\sy a^+(c_k)$ \nodepart{two}
+    $\sy a^+(c_{k'})$ \nodepart{three} $\sy a^+(c_{k'})$};
+  \node[ts clause=3] (f) at (7.8, 0) {$\sy a^-(y)$ \nodepart{two}
+    $\sy a^-(y)$ \nodepart{three} $y$};
+  \draw[ts link] (e.one south) -- node[pos=0.5, anchor=north east,
+    ts symbol] {$c_k \eqd c_k$} (m.one north);
+  \draw[ts link] (f.one south) -- node[pos=0.6, anchor=south east,
+    ts symbol] {$y \eqd c_{k'}$} (m.two north);
+  \draw[ts link] (f.two south) -- node[pos=0.4, anchor=north west,
+    ts symbol] {$y \eqd c_{k'}$} (m.three north);
+  \node[ts label, anchor=south] at (e.north) {$E$, a witness for $k$};
+  \node[ts label, anchor=south] at (f.north) {$E'$, a witness for $k'$};
+  \node[ts label, anchor=north] at (m.south) {$E^k_1 E^{k'}_2$, a point
+    that mixes $c_k$ and $c_{k'}$};
+\end{tikzpicture}
+\caption{The gluing of Lemma~\ref{types:lem-detect}, with $n = 1$ and $n'
+= 2$. The clause $E = [\sy a^-(c_k), \nil]$ fits $c_k$, and $E' = [\sy
+a^-(y), \sy a^-(y), y]$ fits $c_{k'}$; both have a plain term, so they are
+witnesses at each of $\Fone$, $\Fe$ and $\Fset$. The equations of the
+links set $y$ to $c_{k'}$, and the residual is $[\nil, c_{k'}]$.}
+\label{types:fig-glue}
+\end{figure}
+
+At $\Fset$ a witness needs a plain term: a test that passes $\zs$ there
+already gives $\emptyconf$ a nonzero coefficient, and more weight on
+$\emptyconf$ keeps an outcome that $\Fset$ accepts. The defining tests
+below carry the plain term $\nil$ at $\Fset$ for the same reason.
+
+\begin{theorem}[Infinite test bases]\label{thm:infinite-bases}
+Work in the category $\Prog$ of \PaperIII, with its infinite set of
+symbols, its weights in $[0, \infty]$, and all its points and tests. Let
+$R := \{\sy a\}$, with the sign $+$. At each of the five foci, let
+\begin{leftdisplay}
+z_k &:= x_k &&\text{at } \Ffin,\\
+z_k &:= \emptyconf + x_k &&\text{at } \FGoI, \Fone \text{ and } \Fe,\\
+z_k &:= \emptyconf + [\sy a^-(c_k), \nil] &&\text{at } \Fset,
+\end{leftdisplay}
+for $k \in \mathbb{N}$, let $X_\foc$ be the set of the tests $z_k$, and
+$U_\foc := \pol_\foc(X_\foc)$. Then $\ival{U_\foc}{U_\foc}$ is a \tgt\
+type on $R$, and
+\begin{leftdisplay}
+\tn_\foc(U_\foc) &= \aleph_0.
+\end{leftdisplay}
+\begin{enumerate}
+\item At $\Ffin$ and $\FGoI$, the point $u^w$ satisfies $U_\foc$ exactly
+  when every coordinate $w_k$ is finite.
+\item At $\Fone$, $\Fe$ and $\Fset$, let $\Point_1(R)$ be the predicate
+  satisfied by the points of $R$ with finitely many clauses, each of the
+  weight $1$. No set $X$ of finitely many tests of $R$ has
+  \begin{leftdisplay}
+  \pol_\foc(X) \wedge \Point_1(R) &= U_\foc \wedge \Point_1(R),
+  \end{leftdisplay}
+  while $X_\foc$ has it.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+As a polar, $U_\foc$ is closed (\PaperIII, Lemma ``Polars''(3)), so
+$\ival{U_\foc}{U_\foc}$ is \tgt\ (\PaperIII, Theorem ``Interval
+representation''(4)). The set $X_\foc$ is countable, and it is a test
+basis of $U_\foc$ by definition, so $\tn_\foc(U_\foc) \le \aleph_0$. It remains to show that $U_\foc$ has no finite test basis,
+and~(1) and~(2). The outcomes used below follow from Lemma ``Cappings'' of
+\PaperIII, with independent parts for the clause $\emptyconf$ of $z_k$
+(Appendix~\ref{types:app-outcomes}).
+
+\emph{At $\Ffin$ and $\FGoI$.} The outcome $z_k \circ u^w$ is $w_k
+\emptyconf$ at $\Ffin$ and $(1 + w_k) \emptyconf$ at $\FGoI$, and each
+passes exactly when $w_k$ is finite; this is~(1). Let $X$ be a finite test
+basis of $U_\foc$. Then $X \le \pol(U_\foc)$, and by~(1) every point $u^w$
+with finite coordinates passes every test in $X$. By
+Lemma~\ref{types:lem-coordinates}, the union $J$ of the sets $J_x$, for
+the tests $x$ in $X$, is finite; choose $k$ outside $J$. Let $w'$ be
+$\mathbf{1}$ with the coordinate $k$ replaced by $\infty$. By~(1),
+$u^{\mathbf{1}}$ satisfies $U_\foc$, so it passes every test in $X$; as
+$w'$ agrees with $\mathbf{1}$ on $J$, so does $u^{w'}$, which therefore
+satisfies $\pol(X) = U_\foc$. But $w'_k = \infty$, against~(1).
+
+\emph{At $\Fone$, $\Fe$ and $\Fset$.} Every $z_{k''}$ meets $\zs$ in
+$\emptyconf$, and it meets $E^k_n E^{k'}_{n'}$, for $k \ne k'$, in
+$\emptyconf$ too, as the ground terms $c_k$ and $c_{k'}$ are not both
+$c_{k''}$. So $\zs$ and these points satisfy $U_\foc$, and they satisfy
+$\Point_1(R)$. On the other hand $z_k \circ u_k$ is $2 \emptyconf$ at
+$\Fone$ and $\Fe$, and $\emptyconf + [\nil]$ at $\Fset$, so $u_k$ does not
+satisfy $U_\foc$. Now let $X$ be a finite set of tests with $\pol(X) \wedge
+\Point_1(R) = U_\foc \wedge \Point_1(R)$. Every test in $X$ passes $\zs$
+and the points $E^k_n E^{k'}_{n'}$, so by Lemma~\ref{types:lem-detect}
+each fails at most one of the points $u_k$. Choose $k$ such that $u_k$
+fails none of them. Then $u_k$, which has one clause, of the weight $1$,
+satisfies $\pol(X) \wedge \Point_1(R) = U_\foc \wedge \Point_1(R)$, and
+$u_k$ does not satisfy $U_\foc$. This proves~(2); and a finite test basis
+$X$ of $U_\foc$ would have $\pol(X) \wedge \Point_1(R) = U_\foc \wedge
+\Point_1(R)$.
+\end{proof}
+
+\paragraph{What the proofs use.} The tests are arbitrary throughout: any
+series on $R^*$, with any number of clauses, plain terms and weights in
+$[0, \infty]$. At $\Ffin$ and $\FGoI$ the proof uses points with
+infinitely many clauses, the $u^w$, to show that a test of the type reads
+finitely many coordinates, and a point with the weight $\infty$,
+$u^{w'}$, to separate. A point outside $U_\foc$ must have infinitely many
+clauses or the weight $\infty$ somewhere. For let $u$ have finitely
+many clauses and finite weights. By Lemma ``Cappings'', the outcome $(u +
+x_k)_R$ is a sum, over some clauses $E$ of $u$, of the weight $u(E)$ times
+a residual, so it has an augmentation at most $\aug(u) < \infty$; and $z_k
+\circ u$ is this outcome at $\Ffin$, and $\emptyconf$ plus it at $\FGoI$,
+with a coefficient of $\emptyconf$ between $1$ and $1 + \aug(u)$. So $u$
+passes every $z_k$, and satisfies $U_\foc$. At $\Fone$, $\Fe$ and $\Fset$,
+every point that the proof uses has at most one clause, of the weight
+$1$, and part~(2) states the obstruction for these points, with polars
+taken relative to them. This is a statement about that restricted
+question of testing; it does not claim that these points form a
+subcategory of $\Prog$.
+
+% ---------------------------------------------------------------------------
+\subsection{Tensors}\label{types:sec-tensors}
+% ---------------------------------------------------------------------------
+
+\PaperIII\ asks its question of finite tests for the \tgt\ types that the
+connectives build from interpretations of the atoms. Does the obstruction
+survive a connective? It does, already for a tensor with the \tgt\ type
+generated by the empty series on a fresh symbol.
+
+\begin{proposition}[Tensors]\label{types:prop-tensor}
+Fix one of the five foci, and work as in Theorem~\ref{thm:infinite-bases}.
+Let $S := \{\sy b\}$, with the sign $+$, where $\sy b \ne \sy a$; let $U$
+be a closed predicate on the points of $R$, let $V := \cl\eqto{\zs}$ on
+the points of $S$, and let
+\begin{leftdisplay}
+W &:= U \tp V,
+\end{leftdisplay}
+a closed predicate on the points of $R \otimes S$. Then $\tn_\foc(U) \le
+\tn_\foc(W)$. So $W$ is not finitely based when $U$ is not, as for $U :=
+U_\foc$. For two atoms $\alpha$ and $\beta$, an interpretation by \tgt\
+types that interprets $\alpha$ by $\ival{U}{U}$ and $\beta$ by
+$\ival{V}{V}$ makes the formula $\alpha \tp \beta$, with the symbols $\sy
+a$ and $\sy b$ at its two leaves, stand for the \tgt\ type $\ival{W}{W}$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The idea is to pull a test basis back along the morphism $f :=
+\mathrm{id}_R \otimes \zs \colon R \to R \otimes S$, which sends a point
+$u$ of $R$ to $u + \zs$, that is $u$ read as a point of $R \otimes S$. The
+proof rests on one fact: $f$ sends into $W$ exactly the points of $U$. If
+$U(u)$, then $u + \zs$ is in $W$, as $\zs$ satisfies $V$. Conversely, a test $y$ of $R$ that
+fails $u$ and that every point of $U$ passes can be read as a test of $R
+\otimes S$, the tensor of $y$ with the zero test of $S$. It meets a sum
+$u' + v$, with $U(u')$ and $V(v)$, in $y \circ u' + \lfree(v)$, by
+independent parts. The scalar $\lfree(v)$ does not change the verdict:
+the test
+$\emptyconf$ of $S$ passes $\zs$, so it passes $v$, and this makes
+$\lfree(v)$ of finite augmentation at $\Ffin$, of finite coefficient of
+$\emptyconf$ at $\FGoI$, zero at $\Fone$ and $\Fe$, and a multiple of
+$\emptyconf$ at $\Fset$. Each of these can be added to an outcome that the
+focus accepts, and the sum is accepted. So $y$ passes the sums, and hence
+the points of $W$ (\PaperIII, Lemma ``Polars''(2)), but it meets $u + \zs$
+in $y \circ u$, which fails. A test basis of $W$ then gives one of $U$, of
+at most the same cardinality, by transfer (\PaperIII, Lemma ``Transfer'').
+The details are in Appendix~\ref{types:app-tensor}. The proposition bounds
+the test number of $W$ from below only; no upper bound is claimed.
+
+% ---------------------------------------------------------------------------
+\subsection{Finite tests for \tgt\ types}\label{types:sec-finite}
+% ---------------------------------------------------------------------------
+
+\paragraph{Finite values.} The finite tests of \PaperIII\ give finite test
+numbers. At $\Fe$, take a sequent with $n \ge 1$ leaves that are atoms,
+$n$ that are duals and $p$ pars. By Corollary ``Finite tests at $\Fe$'' of
+\PaperIII, the series of its proof nets are the points of the \tgt\ type
+$\ival{\pol(X)}{\pol(X)}$, for a set $X$ of at most $3n + 9 + 2^p$ tests:
+the tests of Proposition ``Finite tests for proof nets'' of \PaperIII\ and
+the switching tests of the switchings of the sequent. So
+\begin{leftdisplay}
+\tn_{\Fe}\bigl(\pol_{\Fe}(X)\bigr) &\le 3n + 9 + 2^p.
+\end{leftdisplay}
+% status: cited, [III] Corollary "Finite tests at F_[ ]"
+This does not contradict Theorem~\ref{thm:infinite-bases}: the two results
+bound the test numbers of different types. The corollary chooses finitely
+many tests for one sequent, and their polar is a \tgt\ type whose points
+are the series of the proof nets. It is not the type that the connectives
+build from interpretations of the atoms, which at $\Fe$ need not single
+out the proof nets (\PaperIII, Theorem ``Proved below''(2)). The theorem
+starts instead from infinitely many conditions, one for each ground term
+$c_k$, and shows that one test of the type imposes only finitely many of
+them: at $\Ffin$ and $\FGoI$ because its outcome reads finitely many
+coordinates (Lemma~\ref{types:lem-coordinates}), and at the other three
+foci because it fails at most one of the points $u_k$
+(Lemma~\ref{types:lem-detect}).
+
+\paragraph{The open problem.} The open problem ``Finite tests for \tgt\
+types'' of \PaperIII\ asks when the points $U$ of a \tgt\ type
+$\ival{U}{U}$ are the polar of a set of finitely many tests, that is, when
+$\tn_\foc(U)$ is finite, and calls the question open for the \tgt\ types
+that the connectives build from interpretations of the atoms.
+Theorem~\ref{thm:infinite-bases} shows that the answer is not always, at
+each of the five foci, already on one symbol.
+Proposition~\ref{types:prop-tensor} shows the same for the types that the
+connectives build, as soon as an atom is interpreted by a \tgt\ type that
+is not finitely based: the formula $\alpha \tp \beta$ then stands for a
+\tgt\ type that is not finitely based. Whether the \tgt\ types that the
+connectives build from interpretations of the atoms by finitely based
+\tgt\ types have finite test bases is open. The finite tests of Corollary ``Finite
+tests at $\Fe$'' of \PaperIII\ are unaffected.
+
+\paragraph{What was learned.} A closed predicate need not be the polar of
+finitely many tests, at any of the five foci, on one symbol, and through a
+tensor. Two mechanisms stand behind this. At $\Ffin$ and $\FGoI$ an
+outcome is a sum of monomials in the weights of the point, and a sum that
+stays finite at every finite point involves finitely many of them. At
+$\Fone$, $\Fe$ and $\Fset$ a test that failed two of the points $u_k$
+would glue its two witnesses through one mixed clause, which the type
+contains. With the rank, the cost of deciding and the test number in
+place, it remains to say under which assumptions each result holds, what
+it rests on, and what is left open.

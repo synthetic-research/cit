@@ -1,0 +1,2 @@
+2500 random concrete matchings: [(('clash', 0), 422), (('cycle', 0), 2), (('cycle', 1), 202), (('solvable', 0), 1874)] max witness vertices 7
+explicit cases: [(('clash', 0), 1), (('cycle', 1), 2)]

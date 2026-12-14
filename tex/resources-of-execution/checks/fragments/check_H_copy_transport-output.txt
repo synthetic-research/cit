@@ -1,0 +1,2 @@
+random checks: {'compressed components': 4674, 'max tables': 12, 'max rows': 40, 'components': 4695, 'insoluble': 689, 'soluble': 4006, 'matchings': 1500, 'early constant conflict': 21}
+explicit 20-instance path and cycle: {'compressed components': 2, 'max tables': 3, 'max rows': 4, 'components': 2, 'soluble': 2, 'matchings': 2}

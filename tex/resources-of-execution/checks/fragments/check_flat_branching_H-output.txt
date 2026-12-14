@@ -1,0 +1,2 @@
+tree vs bounded matching Counter({(False, False): 1477, (True, True): 23}) linear cases 1036
+repeated-variable counterexample confirmed

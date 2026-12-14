@@ -1,4 +1,130 @@
-% Owner: Part D. Stub of the skeleton.
+% Owner: Part D.
 \subsection{Proofs for Section~\ref{sec:types}}\label{app:proofs-types}
 
-Part D writes this appendix.
+This subsection computes the outcomes that the proof of
+Theorem~\ref{thm:infinite-bases} uses, and proves
+Proposition~\ref{types:prop-tensor}. As in Section~\ref{sec:types}, $R =
+\{\sy a\}$ and $S = \{\sy b\}$, both with the sign $+$.
+
+\subsubsection{The outcomes in the proof of
+Theorem~\ref{thm:infinite-bases}}\label{types:app-outcomes}
+
+Each test $z_k$ is $z'_k$ or $\emptyconf + z'_k$, where $z'_k$ is the
+single clause $x_k = [\sy a^-(c_k)]$ or $[\sy a^-(c_k), \nil]$, with one
+literal and the weight $1$. For a point $u$ of $R$, the scalar $\emptyconf$
+has no literal on $R$, and $z'_k + u$ has no literal on the empty set of
+symbols; so independent parts~(X3) and $\sigma_\emptyset = \sigma$, from
+staging~(X2), give
+\begin{leftdisplay}
+(\emptyconf + z'_k + u)_R &= \emptyconf_\emptyset + (z'_k + u)_R =
+  \emptyconf + (z'_k + u)_R
+\end{leftdisplay}
+(\PaperIII, Lemma ``Three rules''). The outcome $(z'_k + u)_R$ is given by
+Lemma ``Cappings'' of \PaperIII, with $\sigma := u$ and $\tau := z'_k$:
+each clause $E$ of $u$ has one choice of caps, which caps each literal of
+$E$ with an instance of $z'_k$, and its capping is solvable exactly when
+$E$ fits $c_k$. So $(z'_k + u)_R$ is the sum, over the clauses $E$ of $u$
+that fit $c_k$, of $u(E)$ times the residual of the capping: the plain
+terms of $E$, under a substitution, together with one plain term $\nil$
+for each literal of $E$ when $z'_k = [\sy a^-(c_k), \nil]$. The clauses of
+$u$ without literals fit every $c_k$, with the residual $E$. Hence:
+\begin{enumerate}
+\item The clause $u_{k'}$ of $u^w$ fits $c_k$ exactly when $k' = k$, so
+  $x_k \circ u^w = w_k \emptyconf$. At $\Ffin$, $z_k \circ u^w = w_k
+  \emptyconf$, whose augmentation is finite exactly when $w_k$ is. At
+  $\FGoI$, $z_k \circ u^w = (1 + w_k) \emptyconf$, whose coefficient of
+  $\emptyconf$ lies in $(0, \infty)$ exactly when $w_k$ is finite.
+\item The point $\zs$ has no clause, so $z_{k''} \circ \zs = \emptyconf$ at
+  $\FGoI$, $\Fone$, $\Fe$ and $\Fset$.
+\item For $k \ne k'$ and $n, n' \ge 1$, the clause $E^k_n E^{k'}_{n'}$
+  fits no $c_{k''}$, since a substitution leaves the ground arguments $c_k$
+  and $c_{k'}$ unchanged and they are not both $c_{k''}$. So $z_{k''} \circ
+  E^k_n E^{k'}_{n'} = \emptyconf$ at $\Fone$, $\Fe$ and $\Fset$.
+\item The clause $u_k$ fits $c_k$, with the residual $\emptyconf$ against
+  $x_k$ and $[\nil]$ against $[\sy a^-(c_k), \nil]$. So $z_k \circ u_k =
+  2 \emptyconf$ at $\Fone$ and $\Fe$, which fails both, and $z_k \circ u_k
+  = \emptyconf + [\nil]$ at $\Fset$, which is not a multiple of
+  $\emptyconf$ and fails.
+\end{enumerate}
+The outcome $\emptyconf$ of items~(2) and~(3) passes $\Fone$, $\Fe$ and
+$\Fset$.
+
+\subsubsection{Proof of Proposition~\ref{types:prop-tensor}}%
+\label{types:app-tensor}
+
+Fix the focus. Every scalar lies on every interface, so the scalar
+$\emptyconf$ is a test of $S$, and a test of $R$, which lies on $R^*$,
+lies on $(R \otimes S)^* = R^* \otimes S^*$ and is also a test of $R
+\otimes S$: its tensor $y \otimes \zs = y + \zs = y$ with the zero test of
+$S$ (\PaperIII, Theorem ``A compact closed category''). Likewise a point
+$u$ of $R$ is the point $u + \zs$ of $R \otimes S$.
+
+\emph{Step 1: the literal-free part of a point of $V$.} For a point $v$ of
+$S$, all the literals of $v$ have the sign $+$, so no link joins two of
+them, and an interaction of $v$ that is connected and complete on $S$ is
+one instance of a clause without literals; so $v_S = \lfree(v)$. In the
+same way $\emptyconf \circ v = (v + \emptyconf)_S = \lfree(v) +
+\emptyconf$, and in particular $\emptyconf \circ \zs = \emptyconf$, which
+passes each of the five foci. So the test $\emptyconf$ satisfies
+$\pol\eqto{\zs}$, and every point $v$ with $V(v)$ passes it, as $V =
+\pol(\pol\eqto{\zs})$. This gives, at each focus:
+\begin{leftdisplay}
+&\aug(\lfree(v)) < \infty &&\text{at } \Ffin, \text{ as } \aug(\lfree(v) +
+  \emptyconf) < \infty,\\
+&\lfree(v)(\emptyconf) < \infty &&\text{at } \FGoI, \text{ as }
+  \lfree(v)(\emptyconf) + 1 < \infty,\\
+&\lfree(v) = \zs &&\text{at } \Fone \text{ and } \Fe, \text{ as }
+  \aug(\lfree(v)) + 1 = 1,\\
+&\lfree(v) = \lambda' \emptyconf \text{ for some } \lambda' \in [0,
+  \infty] &&\text{at } \Fset, \text{ as } \lfree(v) + \emptyconf \text{ is
+  a multiple of } \emptyconf.
+\end{leftdisplay}
+In each case, if a scalar $s$ passes the focus, so does $s + \lfree(v)$:
+at $\Ffin$ the augmentations add; at $\FGoI$ the coefficients of
+$\emptyconf$ add, and a number in $(0, \infty)$ plus one in $[0, \infty)$
+lies in $(0, \infty)$; at $\Fone$ and $\Fe$ nothing is added; and at
+$\Fset$, $\lambda_s \emptyconf + \lambda' \emptyconf = (\lambda_s +
+\lambda') \emptyconf$ with $\lambda_s + \lambda' \in (0, \infty]$ when
+$\lambda_s \in (0, \infty]$.
+
+\emph{Step 2: the tests of $U$ are tests of $W$.} Let $y$ be a test of $R$
+with $\pol(U)(y)$, and let $U(u')$ and $V(v)$. The series $u' + y$ has no
+literal on $S$, and $v$ none on $R$, so independent parts~(X3) give
+\begin{leftdisplay}
+y \circ (u' + v) &= (u' + y + v)_{R \cup S} = (u' + y)_R + v_S = y \circ
+  u' + \lfree(v),
+\end{leftdisplay}
+with $y$ read as a test of $R \otimes S$. The outcome $y \circ u'$ passes,
+so $y \circ (u' + v)$ passes, by Step~1. So $y$ satisfies $\pol(U + V)$,
+which is $\pol(\cl(U + V)) = \pol(W)$ (\PaperIII, Lemma ``Polars''(2)).
+
+\emph{Step 3: $f$ sends exactly the points of $U$ into $W$.} Let $f :=
+\mathrm{id}_R \otimes \zs \colon R \to R \otimes S$, the series
+$\mathrm{id}_R + \zs = \mathrm{id}_R$; for a point $u$ of $R$, $f \circ u$
+is $u$, read as the point $u + \zs$ of $R \otimes S$ (\PaperIII, Theorem
+``A compact closed category''). If $U(u)$, then $u + \zs$ is a sum with
+$U(u)$ and $V(\zs)$, and it satisfies $\cl(U + V) = W$. If $U(u)$ fails,
+then, as $U = \pol(\pol(U))$, some test $y$ with $\pol(U)(y)$ fails $u$.
+By Step~2, $y$ satisfies $\pol(W)$; and $y \circ (u + \zs) = y \circ u +
+\lfree(\zs) = y \circ u$, by the computation of Step~2 with $v := \zs$,
+fails. So $u + \zs$ does not satisfy $\pol(\pol(W))$, and not $W$, as $W
+\le \cl(W)$. Hence, for every point $u$ of $R$,
+\begin{leftdisplay}
+U(u) &\iff W(f \circ u).
+\end{leftdisplay}
+
+\emph{Step 4: transfer.} Let $X$ be a test basis of $W$, and $X'$ the set
+of the tests $y \circ f$ of $R$, for $y$ in $X$; it has at most the
+cardinality of $X$. For a point $u$ of $R$ and a test $y$ of $R \otimes
+S$, $(y \circ f) \circ u = y \circ (f \circ u)$ (\PaperIII, Lemma
+``Transfer''). So $u$ satisfies $\pol(X')$ exactly when $f \circ u$
+satisfies $\pol(X) = W$, that is, by Step~3, exactly when $U(u)$. So $X'$
+is a test basis of $U$, and $\tn_\foc(U) \le \tn_\foc(W)$.
+
+\emph{Step 5: the formula.} With $\alpha$ interpreted by $\ival{U}{U}$ and
+$\beta$ by $\ival{V}{V}$, both \tgt\ as $U$ and $V$ are closed
+(\PaperIII, Theorem ``Interval representation''(4)), the leaves of $\alpha
+\tp \beta$ stand for these types at the symbols $\sy a$ and $\sy b$, and
+the formula for their tensor $\ival{U}{U} \tp \ival{V}{V} = \ival{U \tp
+V}{U \tp V} = \ival{W}{W}$ (\PaperIII, Theorem ``Interval
+formulas''(1) and~(3)). \qed
