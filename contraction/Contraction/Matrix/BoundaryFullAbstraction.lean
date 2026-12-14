@@ -30,6 +30,7 @@ theorem measurement_add_edgeProbe
   unfold measurement
   rw [harmonic_add_edgeProbe E hE j i _ (constantCoeff_probeScalar b), map_add]
 
+omit [CharZero K] in
 /-- The particular geometric response determines the adjacency,
 by uniqueness of the inverse on both sides. -/
 theorem eq_of_geometric_eq
