@@ -39,12 +39,15 @@ theorem coeff_projected_harmonicTerm
       (A.map regroup ^ k).trace := by
     rw [MatrixSeries.harmonicTerm, ite_eq_right hk, nsmul_eq_mul,
       ← mul_assoc, mul_comm (k : PowerSeries (AddMonoidAlgebra K L)), hr, one_mul]
-  have he := congrArg (fun f : PowerSeries (AddMonoidAlgebra K L) =>
-    (chargeProjection b f).coeff m) hmul
-  simp only [map_nsmul, nsmul_eq_mul] at he
-  rw [coeff_chargeProjection, coeff_trace_regroup_pow] at he
+  let projection : PowerSeries (AddMonoidAlgebra K L) →+ K :=
+    (PowerSeries.coeff m).toAddMonoidHom.comp (chargeProjection b)
+  have he := congrArg projection hmul
+  rw [map_nsmul] at he
+  change k • (chargeProjection b (MatrixSeries.harmonicTerm (A.map regroup) k)).coeff m =
+    (chargeProjection b (A.map regroup ^ k).trace).coeff m at he
+  simp only [nsmul_eq_mul, coeff_chargeProjection, coeff_trace_regroup_pow] at he
   apply (eq_div_iff (Nat.cast_ne_zero.mpr hk)).2
-  rw [mul_comm]
+  rw [mul_comm, coeff_chargeProjection]
   exact he
 
 /-- The harmonic coefficient is exactly the finite joint trace sum. -/
@@ -76,6 +79,7 @@ noncomputable def counterSeriesAdjacency [Fintype ι] [CommSemiring K]
   (Trace.chargeAdjacency src dst weight (gradedCounterCharge degree d r)).map
     DegreeCharge.regroup
 
+open scoped Classical in
 /-- Each indexed edge supplies one monomial, including parallel edges. -/
 theorem counterSeriesAdjacency_apply [Fintype ι] [CommSemiring K]
     (src dst : ι → X) (weight : ι → K) (degree : ι → Nat) (d : Nat)
