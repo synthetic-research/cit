@@ -978,6 +978,7 @@ theorem tsum_assignmentClass_aggregate (f : ι → κ) (Q : κ → Clause Symbol
   rw [h]
   unfold groupoidWeight interactionWeight aggregateWeights
   rw [← Fin.prod_univ_fun_getElem]
+  simp only [Fin.getElem_fin]
 
 
 end SourceRefinement
