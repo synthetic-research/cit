@@ -1,4 +1,5 @@
 import Contraction.Configuration
+import Mathlib.GroupTheory.GroupAction.Quotient
 import TranscendentalSyntax.Execution.Reindexing
 import Contraction.WeightedHiding.Weights
 
@@ -687,6 +688,75 @@ theorem assignmentClass_eq_iff_transport (f : ι → κ)
   rw [assignmentClass_eq_iff]
   exact ⟨fun ⟨e, h⟩ => ⟨e, (transportAssignment_eq_iff f γ e x y).2 h⟩,
     fun ⟨e, h⟩ => ⟨e, (transportAssignment_eq_iff f γ e x y).1 h⟩⟩
+
+
+section OrbitCounting
+
+variable (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+
+/-- The skeleton automorphisms act by transport of assignments.
+This is local to the counting argument, rather than a global instance
+on the dependent function type of assignments. -/
+local instance assignmentAction : MulAction (InstanceIso γ γ) (Assignments f γ) where
+  smul := transportAssignment f γ
+  one_smul x := by
+    funext n
+    apply Subtype.ext
+    rfl
+  mul_smul e d x := by
+    funext n
+    apply Subtype.ext
+    rfl
+
+theorem assignmentClass_eq_iff_orbit (Q : κ → Clause Symbol) (A : Symbol → Prop)
+    (hγ : γ.Accepted Q A .closed) (x y : Assignments f γ) :
+    assignmentClass f Q A γ hγ y = assignmentClass f Q A γ hγ x ↔
+      y ∈ MulAction.orbit (InstanceIso γ γ) x := by
+  rw [eq_comm, assignmentClass_eq_iff_transport, MulAction.mem_orbit_iff]
+  rfl
+
+theorem realize_autCard_stabilizer (x : Assignments f γ) :
+    InstanceIso.autCard (realize f γ x) =
+      Nat.card (MulAction.stabilizer (InstanceIso γ γ) x) := by
+  rw [realize_autCard]
+  exact Nat.card_congr (Equiv.subtypeEquivRight fun e =>
+    ((transportAssignment_eq_iff f γ e x x).symm).trans
+      MulAction.mem_stabilizer_iff.symm)
+
+/-- Every fibre of the assignment-to-class map is finite, although
+the assignment space itself can be infinite. -/
+theorem finite_assignment_fibre (Q : κ → Clause Symbol) (A : Symbol → Prop)
+    (hγ : γ.Accepted Q A .closed)
+    (c : {c : Execution (Q ∘ f) A .closed //
+      collapseClass f Q A c = Execution.mk Q A .closed γ hγ}) :
+    Finite {x : Assignments f γ // assignmentClass f Q A γ hγ x = c} := by
+  obtain ⟨x, rfl⟩ := assignmentClass_surjective f Q A γ hγ c
+  let e := Equiv.subtypeEquivRight
+    (fun y => assignmentClass_eq_iff_orbit f γ Q A hγ x y)
+  exact Finite.of_surjective
+    (fun g : InstanceIso γ γ => e.symm ⟨g • x, MulAction.mem_orbit_iff.2 ⟨g, rfl⟩⟩)
+    (fun y => by
+      obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.1 (e y).2
+      refine ⟨g, e.injective ?_⟩
+      apply Subtype.ext
+      exact hg)
+
+/-- Orbit–stabilizer for the actual assignment map, at a chosen
+realization. No assumption that the source-index map is surjective. -/
+theorem card_assignment_fibre_mul (Q : κ → Clause Symbol) (A : Symbol → Prop)
+    (hγ : γ.Accepted Q A .closed) (x : Assignments f γ) :
+    Nat.card {y : Assignments f γ //
+      assignmentClass f Q A γ hγ y = assignmentClass f Q A γ hγ x} *
+      InstanceIso.autCard (realize f γ x) = InstanceIso.autCard γ := by
+  rw [Nat.card_congr (Equiv.subtypeEquivRight
+    (fun y => assignmentClass_eq_iff_orbit f γ Q A hγ x y)),
+    realize_autCard_stabilizer]
+  change (MulAction.orbit (InstanceIso γ γ) x).ncard *
+      Nat.card (MulAction.stabilizer (InstanceIso γ γ) x) =
+      Nat.card (InstanceIso γ γ)
+  rw [← MulAction.index_stabilizer, mul_comm, Subgroup.card_mul_index]
+
+end OrbitCounting
 
 end SourceRefinement
 
