@@ -56,8 +56,8 @@ def portClause (f : Symbol → Symbol) (L : Clause Symbol) : Clause Symbol :=
 /-- Port relabelling respects the exact variable-renaming and
 position-permutation quotient. -/
 theorem portClause_variant (f : Symbol → Symbol) {L K : Clause Symbol}
-    (h : Configuration.Variant L K) :
-    Configuration.Variant (portClause f L) (portClause f K) := by
+    (h : Contraction.Variant L K) :
+    Contraction.Variant (portClause f L) (portClause f K) := by
   obtain ⟨σ, hσ⟩ := h
   refine ⟨σ, ?_⟩
   unfold portClause
@@ -81,7 +81,7 @@ def portConfigurationEquiv (p : Equiv.Perm Symbol) :
   invFun := portConfiguration p.symm
   left_inv C := by
     obtain ⟨L, rfl⟩ := Configuration.mk_surjective C
-    simp
+    exact congrArg Configuration.mk (portClause_inverse p L)
   right_inv C := by
     obtain ⟨L, rfl⟩ := Configuration.mk_surjective C
     change Configuration.mk (portClause p (portClause p.symm L)) = Configuration.mk L
@@ -118,7 +118,7 @@ variable {ι : Type u} (f : Symbol → Symbol) (P : ι → Clause Symbol)
 theorem port_interaction_item (o : Occurrence) :
     δ.item (portClause f ∘ P) o = (δ.item P o).map (portItem f) := by
   unfold TranscendentalSyntax.Interaction.item
-  cases h : δ.instances[o.inst]? <;> simp [portClause, Function.comp_def, h]
+  cases δ.instances[o.inst]? <;> simp [portClause]
 
 theorem port_interaction_literal (o : Occurrence) :
     δ.literal (portClause f ∘ P) o = (δ.literal P o).map (portLiteral f) := by
@@ -142,9 +142,9 @@ theorem port_interaction_equations :
 theorem port_interaction_occurrences :
     δ.occurrences (portClause f ∘ P) = δ.occurrences P := by
   unfold TranscendentalSyntax.Interaction.occurrences
-  apply List.flatMap_congr_left
-  intro n _
-  cases δ.instances[n]? <;> simp [portClause, Function.comp_def]
+  congr 1
+  funext n
+  cases δ.instances[n]? <;> simp [portClause]
 
 theorem port_interaction_unlinked :
     δ.unlinked (portClause f ∘ P) = δ.unlinked P := by
@@ -156,8 +156,10 @@ principal unifier; the residual differs only at literal heads. -/
 theorem port_interaction_resolventWith (μ : Nat → Term Symbol) :
     δ.resolventWith (portClause f ∘ P) μ =
       portClause f (δ.resolventWith P μ) := by
-  unfold TranscendentalSyntax.Interaction.resolventWith portClause
-  rw [port_interaction_unlinked, List.map_filterMap]
+  unfold TranscendentalSyntax.Interaction.resolventWith
+  rw [port_interaction_unlinked]
+  unfold portClause
+  rw [List.map_filterMap]
   congr 1
   funext o
   rw [port_interaction_item]
@@ -197,7 +199,7 @@ theorem port_accepted_iff :
       have hl : δ.literal (portClause p ∘ P) o = some (portLiteral p a) := by
         rw [port_interaction_literal, ha]
         rfl
-      exact h.complete o _ hl (by simpa [portLiteral] using hs)
+      exact h.complete o _ hl (by simpa [Completion.Requires, portLiteral] using hs)
   · intro h
     refine ⟨⟨h.admissible.nonempty, ?_, h.admissible.disjoint,
       h.admissible.connected⟩, ?_, ?_⟩
@@ -212,7 +214,7 @@ theorem port_accepted_iff :
     · intro o a ha hs
       rw [port_interaction_literal] at ha
       obtain ⟨b, hb, rfl⟩ := Option.map_eq_some_iff.1 ha
-      exact h.complete o b hb (by simpa [portLiteral] using hs)
+      exact h.complete o b hb (by simpa [Completion.Requires, portLiteral] using hs)
 
 end Acceptance
 
