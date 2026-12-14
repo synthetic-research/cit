@@ -9,7 +9,8 @@
 How do executions compose? Execution is defined for every set of
 obligations, and the correspondence of Section~\ref{sec:correspondence}
 holds for all of them. For a fixed requirement set $R$ write
-$S_A := \log \E_{A,R}[e^S]$, as in Definition~\ref{def:execution}. Two laws
+$S_A := \log \E_{A,R}[e^S]$, as Definition~\ref{def:execution} does for
+$R = \Req(O)$. Two laws
 would make execution compose as sets of symbols do under union:
 \begin{leftdisplay}
 &\text{staging} && (S_A)_B = S_{A \cup B},\\
@@ -1282,7 +1283,8 @@ weights $w'$ and $w''$, leaves $\mu^\varpi(X_A)$ unchanged when the
 original weight is $w' + w''$. Then $\varpi(\Gamma) = 1/|\Aut\Gamma|$ for
 every accepted interaction $\Gamma$.
 \end{proposition}
-% status: by hand, proof in the paper; computed, check C8 of Appendix A
+% status: by hand, proof in the paper; the controls of Appendix A compute
+% one instance: with each class counted once, the identity of C8 fails
 
 The proof first builds, from an accepted interaction $\Gamma$, a programme
 in which an interaction of the same shape is the only class with its
