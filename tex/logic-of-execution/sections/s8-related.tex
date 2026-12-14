@@ -196,10 +196,8 @@ double glueing.
 \subsection{Open problems}\label{sec:open}
 % ---------------------------------------------------------------------------
 
-Some questions are asked where they arise: those on foci and kinds of type
-at the end of the opening of Section~\ref{sec:proofs}, and that on adjoints
-of the inclusion $\CatI \to \CatC$ at $\Ffin$, $\FGoI$ and $\Fset$, after
-Theorem~\ref{thm:no-closing}. Five more remain.
+Some questions are asked where they arise: those on foci and kinds of type,
+at the end of the opening of Section~\ref{sec:proofs}. Five more remain.
 \begin{itemize}
 \item \emph{Finite tests for \tgt\ types.} When are the points $U$ of a
   \tgt\ type $\ival{U}{U}$ the polar $\pol(X)$ of a predicate $X$ that
@@ -225,16 +223,24 @@ Theorem~\ref{thm:no-closing}. Five more remain.
 \item \emph{Exponentials.} Does $\Prog$ itself have a linear exponential
   comonad? None has $!I \iso I$, and the comonad of
   Theorem~\ref{thm:exponential} does not restrict to $\Prog$
-  (Proposition~\ref{prop:unit-exponential}). Is $\Prog$ itself a Lafont
-  category? The first case is the unit; and one of the three comonoids
-  that the proof of Proposition~\ref{prop:no-cofree} uses lies on an object
-  of $\mathrm{Kar}(\Prog)$ that is not an object of $\Prog$. Is a category of
-  \compat, \intv\ or \tgt\ types over $\mathrm{Kar}(\Prog)$ a Lafont
-  category? Does some kind of type with an exponential characterise the
-  proofs of multiplicative exponential linear logic, as \compat\ types do
-  those of unit-free multiplicative linear logic? Girard's exponential by
-  addresses \cite[\S1.1]{Girard2016TS2} is another approach to the
-  exponential, which we have not studied.
+  (Proposition~\ref{prop:unit-exponential}). Such a comonad would not be
+  cofree: none of $\Prog$, $\mathrm{Kar}(\Prog)$ and the categories of
+  \compat, \intv\ and \tgt\ types over them is a Lafont category
+  (Proposition~\ref{prop:no-cofree}), and lifts chosen naturally, in
+  place of unique ones, fail in the same way
+  (Remark~\ref{rem:natural-lifts}). Does some kind of type with an
+  exponential characterise the proofs of multiplicative exponential linear
+  logic, as \compat\ types do those of unit-free multiplicative linear
+  logic? Girard's exponential by addresses \cite[\S1.1]{Girard2016TS2} is
+  another approach to the exponential, which we have not studied.
 \item \emph{The additives.} Which construction gives the additive
-  connectives over $\Prog$?
+  connectives over $\Prog$? Finite products are not at hand: $\Prog$ has
+  none, nor has a category of types over it at any of the five foci
+  (Proposition~\ref{prop:no-products}), nor a quotient of $\Prog$ by a
+  congruence that keeps the foci $\Fe$ and $\FGoI$
+  (Proposition~\ref{prop:no-quotient-products}). These proofs use the
+  weight $\infty$, which composites of series with finite weights can
+  already have (Example~\ref{rem:dimension}). A construction must add
+  objects, change the morphisms, or, in a quotient, give up one of these
+  foci.
 \end{itemize}
