@@ -119,8 +119,8 @@ theorem eq_of_derivative_and_constant {f g : PowerSeries R}
 
 variable {n : Type u} [Fintype n] [DecidableEq n]
 
-/-- The determinant of I-A has constant coefficient one. -/
 omit [Algebra ℚ R] in
+/-- The determinant of I-A has constant coefficient one. -/
 theorem constantCoeff_det_one_sub (A : Matrix n n (PowerSeries R))
     (hA : ∀ i j, (A i j).constantCoeff = 0) :
     ((1 - A).det).constantCoeff = 1 := by
