@@ -50,3 +50,4 @@ import Contraction.SeriesAtOneIndependent
 import Contraction.SeriesAtOneTensorInterchange
 import Contraction.SeriesAtOneStructuralWires
 import Contraction.SeriesAtOneTensorFunctor
+import Contraction.SeriesAtOneStructuralIso
