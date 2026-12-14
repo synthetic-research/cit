@@ -39,7 +39,7 @@ of a formula is a series that is a point of its type in every
 interpretation.
 \end{definition}
 
-A \emph{linking} of a formula pairs each leaf $\alpha$ with a leaf
+\label{def:nets}A \emph{linking} of a formula pairs each leaf $\alpha$ with a leaf
 $\alpha^*$ of the same atom, and its series is the sum of the wires $[\sy
 a_i^+(y), \sy a_j^-(y)]$ of its pairs. A \emph{switching graph} of the
 linking is the syntax tree of the formula, with the edge to one of the two
@@ -100,7 +100,7 @@ formula: an axiom gives a wire, a point of $A^* \tm A$; a tensor rule
 tensors two maps; and the sum of two points that the mix rule forms
 passes the tests of the par when $\foc$ accepts sums.
 
-\begin{theorem}[Plain terms]\label{thm:plain-terms}
+\begin{theorem}[Plain terms]\label{thm:plain-terms}\label{rem:plain-terms}
 Let the focus be determined by the augmentation
 (Section~\ref{sec:measurement}), as $\Ffin$ and $\Fone$ are. With \intv\
 types and with \tgt\ types, for every formula that
@@ -154,7 +154,9 @@ a sum of wires, and that of the only linking of $\alpha^* \tm \alpha$ is
 $w$.
 \end{proof}
 
-The following results use tests built from the switchings of formulas.
+Items (1), (3) and (4) of the following theorem, and the finite tests of
+Section~\ref{sec:finite-tests}, use tests built from the switchings of
+formulas.
 
 \begin{theorem}[Proved below]\label{thm:later}
 \leavevmode
@@ -422,19 +424,19 @@ observation: at most one $\delta^i$ straddles a subformula $G$, because
 the component of the block $b_i$ then contains the root of $G$, and the
 blocks are distinct. As $\delta^i$ straddles both premises of $n_i$, the
 nodes $n_i$ are distinct. At a node $n_i = G_1 \tp G_2$, with $\iota_i$
-in $G_1$, let $u_1$ and $u_2$ be points of $G_1$ and $G_2$. Staging and
+in $G_1$, let $u$ and $u'$ be points of $G_1$ and $G_2$. Staging and
 independent parts give
 \[
-  x^{G} \circ (u_1 + u_2) = (v_1 + v_2 + \delta^i)_{\{\sy a_{\iota_i},
+  x^{G} \circ (u + u') = (v + v' + \delta^i)_{\{\sy a_{\iota_i},
     \sy a_{o_i}\}} \; (+ \emptyconf),
 \]
-where $v_1$ executes in $u_1 + x^{G_1}$ the symbols of the leaves of
+where $v$ executes in $u + x^{G_1}$ the symbols of the leaves of
 $G_1$ other than $\iota_i$, and is a point of the leaf $\iota_i$ by (O)
-for $G_1$, and likewise $v_2$ is a point of $o_i$. The argument $t_{i-1}$
+for $G_1$, and likewise $v'$ is a point of $o_i$. The argument $t_{i-1}$
 of $\delta^i$ at $\iota_i$ is a trap term of $\iota_i$, so by (T) no
-clause of $v_1$ can be linked to $\delta^i$ in an accepted interaction
-with the residual $\emptyconf$. The outcome is therefore $\lfree(v_1) +
-\lfree(v_2)$, plus the clause $\emptyconf$ at $\FGoI$ and $\Fset$ and,
+clause of $v$ can be linked to $\delta^i$ in an accepted interaction
+with the residual $\emptyconf$. The outcome is therefore $\lfree(v) +
+\lfree(v')$, plus the clause $\emptyconf$ at $\FGoI$ and $\Fset$ and,
 at $\FGoI$, configurations other than $\emptyconf$; by (T) the focus
 accepts it.
 
@@ -866,7 +868,7 @@ closed.
 
 The smallest case is the free type of an atom. At $\Fe$, a point $r$ of
 $\{\sy a\}$ that passes every test that $[\sy a^+(y)]$ passes is $[\sy
-a^+(y)]$. The tests $x_\lambda := \lambda [\sy a^-(y)] + (1 - \lambda)
+a^+(y)]$. The tests $x^\lambda := \lambda [\sy a^-(y)] + (1 - \lambda)
 \emptyconf$, for $0 < \lambda \le 1$, meet $[\sy a^+(y)]$ in
 $\emptyconf$, and they meet $r$ in $\emptyconf$ for every such $\lambda$
 only if $r$ is a sum of single literals with the total weight $1$. The
@@ -887,11 +889,11 @@ term. Then every point satisfying $\cl(K)$ has these properties.
 
 The tests are
 \[
-  x_\lambda := \lambda \sum_{\sy a \in R} [\sy a^{\mp}(y)] + (1 - m
+  x^\lambda := \lambda \sum_{\sy a \in R} [\sy a^{\mp}(y)] + (1 - m
   \lambda^d) \emptyconf,
 \]
 for small $\lambda > 0$, where $\sy a^{\mp}$ has the sign opposite to
-that of $\sy a$ in $R$. By Lemma~\ref{lem:stars}, $x_\lambda$ meets a point $r$ of
+that of $\sy a$ in $R$. By Lemma~\ref{lem:stars}, $x^\lambda$ meets a point $r$ of
 $R$ in $(1 - m \lambda^d) \emptyconf$ plus $r(E) \lambda^k$ times the
 configuration of the plain terms of $E$, for each clause $E$ of $r$ with
 $k$ literals. For the points satisfying $K$ this is $\emptyconf$; for $r$
@@ -919,7 +921,7 @@ weight; tests with ground arguments then pin down the arguments, as for
 the free type above, and the test $[\sy a^-(y), \sy a^-(y)]$ separates
 the fourth predicate from the sums of its two points
 (Appendix~\ref{proofs:app-intervals}). The types are not \tgt, as
-$x_\lambda$ passes their points and has the clause $\emptyconf$, which
+$x^\lambda$ passes their points and has the clause $\emptyconf$, which
 none of their tests has. Sums of single literals stay closed, and the
 block tests survive the closure that the tensor of \intv\ types takes.
 
@@ -992,7 +994,7 @@ uses.
 
 So \intv\ types single out the proofs at $\Fe$ with interpretations whose
 tests are chosen, not generated. Their points pass more tests, such as
-$x_\lambda$; taking all of these as tests would give \tgt\ types, for
+$x^\lambda$; taking all of these as tests would give \tgt\ types, for
 which $\zs$ is a uniform point of $D^* \tm D$
 (Theorem~\ref{thm:later}(2)). By Corollary~\ref{cor:compare}(4), some
 atom must be interpreted by a type that is closed on both sides and not
@@ -1006,24 +1008,25 @@ Can finitely many tests single out the series of the proof nets of one
 sequent? The \tgt\ types that the connectives build from interpretations
 of the atoms do not single them out for $D^* \tm D$ at $\Fone$ and $\Fe$
 (Theorem~\ref{thm:later}(2)); but tests can be chosen for the sequent
-itself. Most of them have one literal in each clause, and against such
-clauses execution is a sum over cappings (Lemma~\ref{lem:stars}).
+itself. Most of them are, up to a scalar, sums of single literals, and
+against these execution is a sum over cappings (Lemma~\ref{lem:stars}).
 
 Take $\alpha^* \tm \alpha$ at $\Fone$, with the leaf $\alpha^*$ at $\sy
-a_1$ and the leaf $\alpha$ at $\sy a_2$, and a series $f$ on its
-interface without plain terms. The test $[\sy a_1^+(y)] + [\sy a_2^-(y)]$
-meets $f$ in a scalar whose augmentation is the total weight of $f$.
-Halving the weight of one of its two clauses and adding $\frac12
-\emptyconf$, or quartering it and adding $\frac34 \emptyconf$, gives four
-more tests, which make each clause of $f$ have exactly one literal on
-each symbol. With the arguments $c_0$, and then $c_1$, in place of $y$,
-the test makes these arguments variables. Finally, $\emptyconf + [\sy
-a_1^+(c_1)] + [\sy a_2^-(c_0)]$ meets $w$ in $\emptyconf$ and $[\sy
-a_1^-(y), \sy a_2^+(y')]$ in $2 \emptyconf$, so the two variables of a
-clause are one. These eight tests leave $w$ alone.
+a_1$ and the leaf $\alpha$ at $\sy a_2$, and a point $u$ of its interface
+without plain terms. The test $[\sy a_1^+(y)] + [\sy a_2^-(y)]$ meets $u$
+in a scalar whose augmentation is the total weight of $u$. Halving the
+weight of one of its two clauses and adding $\frac12 \emptyconf$, or
+quartering it and adding $\frac34 \emptyconf$, gives four more tests,
+which make each clause of $u$ have exactly one literal on each symbol.
+With the arguments $c_0$, and then $c_1$, in place of $y$, the test gives
+two more, which make these arguments variables, as only variables unify
+with both $c_0$ and $c_1$. Finally, $\emptyconf + [\sy a_1^+(c_1)] + [\sy
+a_2^-(c_0)]$ meets $w$ in $\emptyconf$ and $[\sy a_1^-(y), \sy
+a_2^+(y')]$ in $2 \emptyconf$, so the two variables of a clause are one.
+These eight tests leave $w$ alone.
 
 \paragraph{Cap tests.} Let $R$ be an interface. For weights $\lambda =
-(\lambda_{\sy a})_{\sy a \in R}$ in $[0, \infty[$ and arguments $t =
+(\lambda_{\sy a})_{\sy a \in R}$ in $[0, \infty)$ and arguments $t =
 (t_{\sy a})_{\sy a \in R}$, each a variable or a ground term, the
 \emph{cap test} is
 \[
@@ -1031,18 +1034,19 @@ clause are one. These eight tests leave $w$ alone.
   a^{\mp}(t_{\sy a})],
 \]
 where $\sy a^{\mp}$ has the sign opposite to that of $\sy a$ in $R$; its
-clauses are \emph{caps}. For a configuration $E$, let $\lambda^E :=
-\prod_{\sy a} \lambda_{\sy a}^{k_{\sy a}}$, where $k_{\sy a}$ is the
-number of literals of $E$ on $\sy a$ and $0^0 := 1$. The configuration
-$E$ \emph{fits} $t$ when one substitution maps the argument of each
-literal of $E$ on a symbol $\sy a$ with a ground $t_{\sy a}$ to $t_{\sy
-a}$.
+clauses are caps. For a configuration $E$, let $\lambda^E := \prod_{\sy a}
+\lambda_{\sy a}^{k_{\sy a}}$, where $k_{\sy a}$ is the number of literals
+of $E$ on $\sy a$ and $0^0 := 1$. Extending the notion of
+Section~\ref{sec:linkings}, $E$ \emph{fits} $t$ when one substitution maps
+the argument of each literal of $E$ on a symbol $\sy a$ with a ground
+$t_{\sy a}$ to $t_{\sy a}$.
 
 \begin{lemma}\label{lem:caps}
-Let $u$ be a point of $R$, and $h \ge 0$.
+Let $u$ be a point of $R$, and $s$ a scalar.
 \begin{enumerate}
-\item $\aug\bigl((h \emptyconf + \Lambda(\lambda, t)) \circ u\bigr) = h +
-  \sum_E u(E) \, \lambda^E$, over the clauses $E$ of $u$ that fit $t$.
+\item $\aug\bigl((s + \Lambda(\lambda, t)) \circ u\bigr) = \aug(s) +
+  \sum_E u(E) \, \lambda^E$, over the clauses $E$ of $u$ that fit $t$,
+  with $\infty \cdot 0 := 0$.
 \item Let the $\lambda_{\sy a}$ be positive and the $t_{\sy a}$
   variables, let $R_0 \subseteq R$, and let $\lambda'$ and $\lambda''$ be
   $\lambda$ with $\lambda_{\sy a}$ divided by $2$, and by $4$, for $\sy a
@@ -1055,11 +1059,12 @@ Let $u$ be a point of $R$, and $h \ge 0$.
 % status: by hand, proof in the paper
 
 By Lemma~\ref{lem:stars}, a clause $E$ of $u$ has one choice of caps if
-the weights of its symbols are positive, and its capping, of weight
-$u(E) \lambda^E$, is solvable exactly when $E$ fits $t$, as a cap with a
-variable argument has its own variable in each instance. This is~(1);
-(2) reads the three augmentations as moments, as in
-Lemma~\ref{lem:moments} (Appendix~\ref{proofs:app-finite}).
+the symbols of its literals have positive weights, and none otherwise;
+its capping, of weight $u(E) \lambda^E$, is solvable exactly when $E$
+fits $t$, as a cap with a variable argument has its own variable in each
+instance. With independent parts for $s$, this is~(1); (2) reads the
+three augmentations as moments, as in Lemma~\ref{lem:moments}
+(Appendix~\ref{proofs:app-finite}).
 
 \paragraph{Switching tests.} Let $\Gamma$ be a sequent, and give each
 leaf $i$ the test $[\sy a_i^{\mp}(y)]$. For a switching of $\Gamma$, the
@@ -1073,10 +1078,10 @@ theirs also encode the vertices of the switched formula.
 \begin{lemma}\label{lem:switching-tests}
 Let $u$ be the series of a linking of a sequent, and $x$ the switching
 test of one of its switchings. Then $x \circ u = c \emptyconf$, where $c$
-is the number of components of the multigraph of the blocks and the pairs
-if it is a forest, and $c = \infty$ otherwise. So, at $\Fone$, $u$ passes
-the switching tests of all switchings exactly when the linking is a proof
-net.
+is the number of components of the multigraph whose vertices are the
+blocks and whose edges are the pairs if it is a forest, and $c = \infty$
+otherwise. So, at $\Fone$, $u$ passes the switching tests of all
+switchings exactly when the linking is a proof net.
 \end{lemma}
 % status: by hand, proof in the paper
 
@@ -1099,87 +1104,86 @@ Let $L^+$ and $L^-$ be the sets of the leaves that are atoms and duals,
 and $\zeta_i$ the atom of a leaf $i$. We index the weights and arguments
 of cap tests by leaves, writing $\lambda_i$ for $\lambda_{\sy a_i}$, and
 write $y$ for arguments that are all variables, $c_0$ for arguments that
-are all $c_0$, and $1$ for weights that are all $1$. Choose a ground
-term $\bar c_\zeta$ for each atom $\zeta$, different for different atoms,
-and let $\beta_i := 1/n$ for $i \in L^+$ and $\beta_i := 1$ for $i \in
-L^-$. The set $\mathcal{T}_\Gamma$ consists of:
+are all $c_0$, and $1$ for weights that are all $1$. Choose a ground term
+$\bar c_\zeta$ for each atom $\zeta$, different for different atoms, and
+fix the weights $\lambda_i := 1/n$ for $i \in L^+$ and $\lambda_i := 1$
+for $i \in L^-$. The set $\mathcal{T}_\Gamma$ consists of:
 \begin{itemize}
-\item the \emph{base} test $\Lambda(\beta, y)$;
-\item four \emph{moment} tests: $\frac12 \emptyconf + \Lambda(\beta', y)$
-  and $\frac34 \emptyconf + \Lambda(\beta'', y)$, where $\beta'$ and
-  $\beta''$ are $\beta$ divided by $2$ and by $4$ on $L^+$, and the same
-  two with $L^-$ in place of $L^+$;
+\item the \emph{base} test $\Lambda(\lambda, y)$;
+\item four \emph{moment} tests: $\frac12 \emptyconf + \Lambda(\lambda',
+  y)$ and $\frac34 \emptyconf + \Lambda(\lambda'', y)$, where $\lambda'$
+  and $\lambda''$ are $\lambda$ divided by $2$ and by $4$ on $L^+$, and
+  the same two with $L^-$ in place of $L^+$;
 \item a \emph{marginal} test $\Lambda(\chi^k, y)$ for each leaf $k$, where
   $\chi^k$ is $1$ at $k$ and at the leaves of the one of $L^+$ and $L^-$
   that does not contain $k$, and $0$ at the other leaves;
-\item two \emph{ground} tests, $\Lambda(\beta, c_0)$ and $\Lambda(\beta,
-  c_1)$;
+\item two \emph{ground} tests, $\Lambda(\lambda, c_0)$ and
+  $\Lambda(\lambda, c_1)$;
 \item the \emph{sharing} test $\emptyconf + \Lambda(1, c_\pm)$, where
   $c_\pm$ is $c_0$ on $L^+$ and $c_1$ on $L^-$;
 \item an \emph{exclusion} test for each $i \in L^+$,
   \[
-    Q_i := \emptyconf + \sum_{\{j, k\}} \, [\sy a_i^-(y_1), \sy a_i^-(y_2),
+    z^i := \emptyconf + \sum_{\{j, k\}} \, [\sy a_i^-(y_1), \sy a_i^-(y_2),
       \sy a_j^+(y_3), \sy a_k^+(y_4)],
   \]
   over the sets $\{j, k\}$ of two leaves in $L^-$;
-\item the \emph{atom} test $\Lambda(\beta, \bar c)$, whose argument at $i$
-  is $\bar c_{\zeta_i}$.
+\item the \emph{atom} test $\Lambda(\lambda, \bar c)$, whose argument at
+  $i$ is $\bar c_{\zeta_i}$.
 \end{itemize}
 These are at most $1 + 4 + 2n + 2 + 1 + n + 1 = 3n + 9$ tests. The base
 and moment tests make each clause of a passing point join one leaf in
-$L^+$ to one in $L^-$, with the total weight $n$; the marginal tests give
-each leaf the total weight $1$; the ground and sharing tests make each
-clause a wire; an exclusion test forbids two wires at one leaf $i$; the
-atom test makes each wire join two leaves of the same atom; and the
-switching tests make the linking a proof net (Lemma~\ref{lem:switching-tests},
-and Appendix~\ref{proofs:app-finite} for the rest). A sequent with more
-atoms than duals among its leaves, or fewer, has no linking, and for it
-the two tests $\zs$ and $\emptyconf$ suffice: a point $u$ meets them in
-$\lfree(u)$ and $\lfree(u) + \emptyconf$, which do not both have the
-augmentation $1$.
+$L^+$ to one in $L^-$, and give the clauses the total weight $n$; the
+marginal tests give the clauses at each leaf the total weight $1$; the
+ground and sharing tests make each clause a wire; an exclusion test
+forbids two wires at one leaf; the atom test makes each wire join two
+leaves of the same atom; and the switching tests make the linking a proof
+net (Lemma~\ref{lem:switching-tests}, and Appendix~\ref{proofs:app-finite}
+for the rest). A sequent with more atoms than duals among its leaves, or
+fewer, has no linking, and for it the two tests $\zs$ and $\emptyconf$
+suffice: a point $u$ meets them in $\lfree(u)$ and $\lfree(u) +
+\emptyconf$, which do not both have the augmentation $1$.
 
 \paragraph{Tensors of atoms.} Uniform points are a harder matter: the
 tests of the type of a sequent are fixed by the interpretation, not
-chosen. For a predicate $G$ on the points of an interface, the \tgt\
-type \emph{generated} by $G$ is $\ival{\cl(G)}{\cl(G)} = (R, \cl(G),
-\pol(G))$. For the sequents of Theorem~\ref{thm:later}(5), $\Gamma =
+chosen. For a predicate $U$ on the points of an interface $R$, the \tgt\
+type \emph{generated} by $U$ is $\ival{\cl(U)}{\cl(U)} = (R, \cl(U),
+\pol(U))$. For the sequents of Theorem~\ref{thm:later}(5), $\Gamma =
 \alpha_1^*, \dots, \alpha_n^*, \beta_1 \tp \dots \tp \beta_m$, let the
 leaves $\alpha_i^*$ have the symbols $\sy a_i$ and the leaves $\beta_j$
-the symbols $\sy d_j$. Every linking is a proof net, as every switching has the blocks $\{\alpha_i^*\}$
-and one block of all the $\beta_j$; and $\Gamma$ stands for $A^* \tm B$,
+the symbols $\sy d_j$. Every linking is a proof net: every switching has
+the blocks $\{\alpha_i^*\}$ and one block of all the $\beta_j$, and each
+pair joins one $\alpha_i^*$ to one $\beta_j$, so that the multigraph of
+the blocks and the pairs is a tree. And $\Gamma$ stands for $A^* \tm B$,
 where $A$ and $B$ are the tensors of the $\alpha_i$ and of the $\beta_j$,
 whose points are the maps $A \to B$
 (Theorem~\ref{thm:interval-formulas}(2)). If each atom $\zeta$ is
-interpreted by the type generated by a predicate $G(\zeta)$, the points
-of $A$ are the closure of the sums of points satisfying the $G(\alpha_i)$,
+interpreted by the type generated by a predicate $U_\zeta$, the points of
+$A$ are the closure of the sums of points satisfying the $U_{\alpha_i}$,
 by stability (Proposition~\ref{prop:lattice}); so a map $f \colon A \to
-B$ must send each such sum to a point that passes every test of $B$, in
-particular every test that the sums for the $\beta_j$ pass.
+B$ must send each such sum to a point that passes every test that the
+sums for the $\beta_j$ pass, as these are the tests of $B$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:later}(5)]
-The series of a proof net is a uniform point
-(Lemma~\ref{lem:nets-uniform}). For the converse, seven interpretations
-by types generated by one or two points suffice
-(Appendix~\ref{proofs:app-finite}). With the generator $[\sy a^+(y)]$, a
-uniform point $f$ without plain terms sends the sum of the generators to a
-sum of single literals, one at each $\sy d_j$, by the cap tests of
+The proof of Theorem~\ref{thm:later}(5) (Appendix~\ref{proofs:app-finite})
+uses seven such interpretations, by types generated by one or two points;
+the series of a proof net is a uniform point by
+Lemma~\ref{lem:nets-uniform}. With the generator $[\sy a^+(y)]$, a
+uniform point $f$ without plain terms sends the sum of the generators to
+the sum of one literal at each $\sy d_j$, by the cap tests of
 Lemma~\ref{lem:caps}; with $(1 - \mu) \emptyconf + \mu [\sy a^+(y)]$, for
 two values of $\mu$, each clause of $f$ has one literal on the symbols of
 the $\alpha_i$, and $n = m$; with the generators $[\sy a^+(c_0)]$, and
 then $[\sy a^+(c_1)]$, each clause is a wire; with the two generators
-$[\sy a^+(y)]$ and $r \emptyconf + (1 - r) [\sy a^+(y)]$, a concavity
-argument makes the matrix of the weights of the wires a permutation; and
-with a ground term for each atom, each wire joins two leaves of the same
-atom.
-\end{proof}
+$[\sy a^+(y)]$ and $\rho \emptyconf + (1 - \rho) [\sy a^+(y)]$, a
+concavity argument makes the matrix of the weights of the wires a
+permutation matrix; and with a ground term for each atom, each wire joins
+two leaves of the same atom.
 
 Plain terms cannot be allowed at $\Fone$, in
 Proposition~\ref{prop:finite-tests} or in Theorem~\ref{thm:later}(5): by
 Theorem~\ref{thm:plain-terms} and its proof, the series of a proof net
 with a plain term added to one wire passes every test that the series of
-the net passes, and it is a uniform point.\label{rem:plain-terms} At
-$\Fe$, they can, as this focus sees the residuals, and not only their
-augmentation.
+the net passes, and it is a uniform point. At $\Fe$ they can, as this
+focus sees the residuals, and not only their augmentation.
 
 \begin{corollary}[Finite tests at $\Fe$]\label{cor:exact-focus}
 At $\Fe$, let $\Gamma$, $n$, $R$ and $\mathcal{T}_\Gamma$ be as in
@@ -1188,10 +1192,10 @@ Proposition~\ref{prop:finite-tests}.
 \item A point $u$ of $R$, plain terms allowed, passes the tests of
   $\mathcal{T}_\Gamma$ and the switching tests of all switchings of
   $\Gamma$ exactly when $u$ is the series of a proof net of $\Gamma$.
-\item So, if $T$ is the predicate satisfied by these tests, at most $3n +
+\item So, if $X$ is the predicate satisfied by these tests, at most $3n +
   9 + 2^p$ of them when $\Gamma$ has $p$ pars, the series of the proof
-  nets of $\Gamma$ are the points of the \tgt\ type $\ival{\pol(T)}{\pol(T)}
-  = (R, \pol(T), \cl(T))$.
+  nets of $\Gamma$ are the points of the \tgt\ type
+  $\ival{\pol(X)}{\pol(X)} = (R, \pol(X), \cl(X))$.
 \end{enumerate}
 \end{corollary}
 % status: by hand, proof in the paper
@@ -1200,9 +1204,9 @@ At $\Fe$, a test and a point of $R$ without plain terms meet in a
 multiple of $\emptyconf$, as every accepted interaction links all their
 literals; so the proof nets pass, and a passing point with a plain term
 fails the base test, which keeps the plain terms of each clause in the
-residual. The same two
-observations turn the proof of Theorem~\ref{thm:later}(5) into a proof of
-Theorem~\ref{thm:later}(6) (Appendix~\ref{proofs:app-finite}). So
-finitely many tests single out the proofs of one sequent; whether the
-\tgt\ types that the connectives build can be cut out in the same way is
-open (Section~\ref{sec:open}).
+residual. The same two observations turn the proof of
+Theorem~\ref{thm:later}(5) into a proof of Theorem~\ref{thm:later}(6)
+(Appendix~\ref{proofs:app-finite}). So finitely many tests single out the
+proofs of one sequent. Whether the points of the \tgt\ types that the
+connectives build are, in the same way, the polar of finitely many tests
+is open (Section~\ref{sec:open}).
