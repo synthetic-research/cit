@@ -766,15 +766,17 @@ theorem assignmentClass_eq_iff_orbit (Q : κ → Clause Symbol) (A : Symbol → 
     (hγ : γ.Accepted Q A .closed) (x y : Assignments f γ) :
     assignmentClass f Q A γ hγ y = assignmentClass f Q A γ hγ x ↔
       y ∈ MulAction.orbit (InstanceIso γ γ) x := by
-  rw [eq_comm, assignmentClass_eq_iff_transport, MulAction.mem_orbit_iff] <;> rfl
+  rw [eq_comm, assignmentClass_eq_iff_transport, MulAction.mem_orbit_iff]
 
 theorem realize_autCard_stabilizer (x : Assignments f γ) :
     InstanceIso.autCard (realize f γ x) =
       Nat.card (MulAction.stabilizer (InstanceIso γ γ) x) := by
   rw [realize_autCard]
-  exact Nat.card_congr (Equiv.subtypeEquivRight fun e =>
-    ((transportAssignment_eq_iff f γ e x x).symm).trans
-      MulAction.mem_stabilizer_iff.symm)
+  exact Nat.card_congr (Equiv.subtypeEquivRight fun e => by
+    have h : e ∈ MulAction.stabilizer (InstanceIso γ γ) x ↔
+        transportAssignment f γ e x = x :=
+      MulAction.mem_stabilizer_iff
+    exact ((transportAssignment_eq_iff f γ e x x).symm).trans h.symm)
 
 /-- Every fibre of the assignment-to-class map is finite, although
 the assignment space itself can be infinite. -/
@@ -859,12 +861,12 @@ theorem tsum_assignmentClass_weight (f : ι → κ) (Q : κ → Clause Symbol)
     interactionWeight w (Execution.rep (Q ∘ f) A .closed c.1)
   let a : Y → ℕ := fun c =>
     InstanceIso.autCard (Execution.rep (Q ∘ f) A .closed c.1)
-  letI (c : Y) : Finite {x : Assignments f γ // q x = c} :=
+  let (c : Y) : Finite {x : Assignments f γ // q x = c} :=
     finite_assignment_fibre f γ Q A hγ c
-  letI (c : Y) : Fintype {x : Assignments f γ // q x = c} := Fintype.ofFinite _
+  let (c : Y) : Fintype {x : Assignments f γ // q x = c} := Fintype.ofFinite _
   have hn (c : Y) : Fintype.card {x : Assignments f γ // q x = c} ≠ 0 := by
     obtain ⟨x, hx⟩ := assignmentClass_surjective f Q A γ hγ c
-    haveI : Nonempty {x : Assignments f γ // q x = c} := ⟨⟨x, hx⟩⟩
+    have : Nonempty {x : Assignments f γ // q x = c} := ⟨⟨x, hx⟩⟩
     exact Nat.ne_of_gt Fintype.card_pos
   have hc (c : Y) : Fintype.card {x : Assignments f γ // q x = c} * a c =
       InstanceIso.autCard γ := by
