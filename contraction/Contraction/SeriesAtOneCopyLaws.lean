@@ -94,6 +94,84 @@ theorem delta_right_counit (T : TensorPorts B) (y : B) :
   rw [hfix,hy]
   rfl
 
+
+/-- The canonical four-literal residual for a three-output fan. -/
+def tripleCopyClause (y a b c : B) : Clause (ℕ × B) :=
+  [.literal ⟨.neg,(0,y),.var 0⟩,
+   .literal ⟨.pos,(1,a),.var 0⟩,
+   .literal ⟨.pos,(1,b),.var 0⟩,
+   .literal ⟨.pos,(1,c),.var 0⟩]
+
+
+theorem delta_leftTriple_series (T : TensorPorts B) (y : B) :
+    (Tagged.compose (delta T y) (T.tensorArrow (delta T y) (Tagged.identity (Y y)))).1 =
+      oneClause (tripleCopyClause y (T.left (T.left y)) (T.left (T.right y)) (T.right y)) := by
+  let F := T.tensorArrow (delta T y) (Tagged.identity (Y y))
+  have hshift : (Tagged.shiftRight F).1 =
+      present (fanLeaves T y (.copy (T.left (T.left y)) (T.left (T.right y))) (.wire (T.right y))) (fun _ => 1) := by
+    change (Tagged.shiftRight (T.tensorArrow (delta T y) (Tagged.identity (Y y)))).1 = _
+    rw [shifted_tensor_oneClauses T (delta T y) (Tagged.identity (Y y))
+      (copyClause T y 0 1) [Item.literal ⟨.neg,(0,y),.var 0⟩,Item.literal ⟨.pos,(1,y),.var 0⟩]
+      rfl (singleton_identity y)
+      (copy_bound T y 0 1) (singleton_identity_bound y),
+      present_bool_unit]
+    rfl
+  exact delta_fan_series T y F (.copy (T.left (T.left y)) (T.left (T.right y))) (.wire (T.right y)) hshift
+
+theorem delta_rightTriple_series (T : TensorPorts B) (y : B) :
+    (Tagged.compose (delta T y) (T.tensorArrow (Tagged.identity (Y y)) (delta T y))).1 =
+      oneClause (tripleCopyClause y (T.left y) (T.right (T.left y)) (T.right (T.right y))) := by
+  let F := T.tensorArrow (Tagged.identity (Y y)) (delta T y)
+  have hshift : (Tagged.shiftRight F).1 =
+      present (fanLeaves T y (.wire (T.left y)) (.copy (T.right (T.left y)) (T.right (T.right y)))) (fun _ => 1) := by
+    change (Tagged.shiftRight (T.tensorArrow (Tagged.identity (Y y)) (delta T y))).1 = _
+    rw [shifted_tensor_oneClauses T (Tagged.identity (Y y)) (delta T y)
+      [Item.literal ⟨.neg,(0,y),.var 0⟩,Item.literal ⟨.pos,(1,y),.var 0⟩] (copyClause T y 0 1)
+      (singleton_identity y) rfl
+      (singleton_identity_bound y) (copy_bound T y 0 1),
+      present_bool_unit]
+    rfl
+  exact delta_fan_series T y F (.wire (T.left y)) (.copy (T.right (T.left y)) (T.right (T.right y))) hshift
+
+/-- Coassociativity with the actual associator, not a strict
+identification of the two nested tensor interfaces. -/
+theorem delta_coassoc (T : TensorPorts B) (y : B) :
+    Tagged.compose
+      (Tagged.compose (delta T y) (T.tensorArrow (delta T y) (Tagged.identity (Y y))))
+      (T.associatorPorts (Y y) (Y y) (Y y)).arrow =
+    Tagged.compose (delta T y) (T.tensorArrow (Tagged.identity (Y y)) (delta T y)) := by
+  obtain ⟨p,hout,hfix,h⟩ := PortIso.compose_right_transport
+    (Tagged.compose (delta T y) (T.tensorArrow (delta T y) (Tagged.identity (Y y))))
+    (T.associatorPorts (Y y) (Y y) (Y y))
+  let b : (Y y).Port := ⟨y,Finset.mem_singleton_self y⟩
+  have hA : p (1,T.left (T.left y)) = (1,T.left y) := by
+    have hh := hout (T.tensorPortEquiv (T.tensorObj (Y y) (Y y)) (Y y)
+      (.inl (T.tensorPortEquiv (Y y) (Y y) (.inl b))))
+    rw [T.associatorPorts_inll] at hh
+    exact hh
+  have hB : p (1,T.left (T.right y)) = (1,T.right (T.left y)) := by
+    have hh := hout (T.tensorPortEquiv (T.tensorObj (Y y) (Y y)) (Y y)
+      (.inl (T.tensorPortEquiv (Y y) (Y y) (.inr b))))
+    rw [T.associatorPorts_inlr] at hh
+    exact hh
+  have hC : p (1,T.right y) = (1,T.right (T.right y)) := by
+    have hh := hout (T.tensorPortEquiv (T.tensorObj (Y y) (Y y)) (Y y) (.inr b))
+    rw [T.associatorPorts_inr] at hh
+    exact hh
+  apply Subtype.ext
+  rw [h,delta_leftTriple_series,delta_rightTriple_series,oneClause_transport]
+  unfold oneClause
+  apply present_congr_of_ne_zero
+  intro i _
+  change Configuration.mk
+    [Item.literal ⟨.neg,p (0,y),.var 0⟩,
+     Item.literal ⟨.pos,p (1,T.left (T.left y)),.var 0⟩,
+     Item.literal ⟨.pos,p (1,T.left (T.right y)),.var 0⟩,
+     Item.literal ⟨.pos,p (1,T.right y),.var 0⟩] = _
+  rw [hfix,hA,hB,hC]
+  rfl
+
+
 end ConstantProbes
 end SeriesAtOne
 end Contraction
