@@ -1,4 +1,5 @@
 import Contraction.SeriesAtOneTagged
+import TranscendentalSyntax.Execution.Degree
 
 /-!
 # Identity wire families
@@ -35,7 +36,7 @@ theorem wireClause_bound (X : SignedInterface Base) (i j : ℕ)
     (ha : Item.literal a ∈ wireClause X i j b) :
     SignedInterface.HomBound (X.tagged i) (X.tagged j) a.symbol a.sign := by
   apply (SignedInterface.tagged_homBound_iff X X i j a.symbol a.sign).2
-  simp only [wireClause, List.mem_cons, List.mem_singleton, Item.literal.injEq] at ha
+  simp only [wireClause, List.mem_cons, List.not_mem_nil, or_false, Item.literal.injEq] at ha
   rcases ha with rfl | rfl
   · exact Or.inl ⟨rfl, b.2, rfl⟩
   · exact Or.inr ⟨rfl, b.2, rfl⟩
@@ -129,42 +130,115 @@ end Tagged
 section StarShape
 
 universe u
-variable {ι : Type u} {δ : TranscendentalSyntax.Interaction ι}
+variable {ι : Type u} {κ : Type u} {Symbol : Type v}
 
-/-- Abstract connected-star classification. If every edge goes
-between a centre and a leaf, and a leaf has at most one neighbour,
-a path out of a chosen centre never reaches another centre.
-No assumptions about unification or weights are used. -/
-theorem reaches_centre_or_leaf (centre : ℕ → Prop)
-    (hcross : ∀ n m, δ.Adjacent n m → (centre n ∧ ¬ centre m) ∨
-      (¬ centre n ∧ centre m))
-    (hdegree : ∀ n m k, ¬ centre n → δ.Adjacent n m →
-      δ.Adjacent n k → m = k)
-    {c n : ℕ} (hc : centre c) (hr : δ.Reaches c n) :
-    n = c ∨ (¬ centre n ∧ δ.Adjacent c n) := by
-  induction hr with
-  | refl => exact Or.inl rfl
-  | @tail m k _ hm ih =>
-    rcases ih with he | ⟨hn, hcn⟩
-    · rw [he] at hm
-      exact Or.inr ⟨(hcross c k hm).elim And.right
-        (fun h => False.elim (h.1 hc)), hm⟩
-    · exact Or.inl (hdegree m k c hn hm hcn.symm)
+/-- A centre instance comes from the ordinary source family. -/
+def IsCentre (δ : TranscendentalSyntax.Interaction (ι ⊕ κ)) (n : ℕ) : Prop :=
+  ∃ i : ι, δ.instances[n]? = some (.inl i)
 
-/-- A connected bipartite leaf graph has at most one centre. -/
-theorem connected_unique_centre (centre : ℕ → Prop)
-    (hcross : ∀ n m, δ.Adjacent n m → (centre n ∧ ¬ centre m) ∨
-      (¬ centre n ∧ centre m))
-    (hdegree : ∀ n m k, ¬ centre n → δ.Adjacent n m →
-      δ.Adjacent n k → m = k)
-    (hconn : ∀ n < δ.instances.length, δ.Reaches 0 n)
-    {c n : ℕ} (hc : centre c) (hn : centre n)
-    (hc' : c < δ.instances.length) (hn' : n < δ.instances.length) :
-    n = c := by
-  rcases reaches_centre_or_leaf centre hcross hdegree hc
-    ((hconn c hc').symm.trans (hconn n hn')) with he | h
-  · exact he
-  · exact False.elim (h.1 hn)
+/-- A leaf source cannot link to another leaf, and a centre cannot
+link to another centre. The assumptions refer to literal
+complementarity only; no term-level rigidity is required. -/
+theorem leafCut_crossing (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) {δ : TranscendentalSyntax.Interaction (ι ⊕ κ)}
+    (h : δ.Admissible (Sum.elim P Q) A)
+    (hP : ∀ i j a b, Item.literal a ∈ P i → Item.literal b ∈ P j →
+      A a.symbol → ¬ a.Complementary b)
+    (hQ : ∀ i j a b, Item.literal a ∈ Q i → Item.literal b ∈ Q j →
+      A a.symbol → ¬ a.Complementary b) :
+    ∀ l ∈ δ.links, (IsCentre δ l.1.inst ∧ ¬ IsCentre δ l.2.inst) ∨
+      (IsCentre δ l.2.inst ∧ ¬ IsCentre δ l.1.inst) := by
+  intro l hl
+  obtain ⟨a, b, ha, hb, hs, hab⟩ := h.complementary l hl
+  obtain ⟨i, hi, hai⟩ := Interaction.item_eq_some.1 (Interaction.literal_eq_some.1 ha)
+  obtain ⟨j, hj, hbj⟩ := Interaction.item_eq_some.1 (Interaction.literal_eq_some.1 hb)
+  cases i with
+  | inl i =>
+    cases j with
+    | inl j =>
+      exact False.elim (hP i j a b (List.mem_of_getElem? hai)
+        (List.mem_of_getElem? hbj) hs hab)
+    | inr j =>
+      exact Or.inl ⟨⟨i, hi⟩, by
+        rintro ⟨k, hk⟩
+        rw [hj] at hk
+        cases hk⟩
+  | inr i =>
+    cases j with
+    | inl j =>
+      exact Or.inr ⟨⟨j, hj⟩, by
+        rintro ⟨k, hk⟩
+        rw [hi] at hk
+        cases hk⟩
+    | inr j =>
+      exact False.elim (hQ i j a b (List.mem_of_getElem? hai)
+        (List.mem_of_getElem? hbj) hs hab)
+
+/-- All link ends of a leaf lie at its single selected position. -/
+theorem leafCut_degree (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (k : ℕ) {δ : TranscendentalSyntax.Interaction (ι ⊕ κ)}
+    (h : δ.Admissible (Sum.elim P Q) A)
+    (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k) :
+    ∀ n, ¬ IsCentre δ n → δ.degree n ≤ 1 := by
+  intro n hn
+  apply Interaction.degree_le_one_of_eq h.disjoint (o₀ := ⟨n, k⟩)
+  intro o ho hon
+  obtain ⟨a, ha, hs, _⟩ := h.hasPartner_of_mem_endpoints ho
+  obtain ⟨j, hj, hp⟩ := Interaction.item_eq_some.1 (Interaction.literal_eq_some.1 ha)
+  cases j with
+  | inl j => exact False.elim (hn ⟨j, hon ▸ hj⟩)
+  | inr j =>
+    have he := hpos j o.pos a hp hs
+    cases o
+    simp_all
+
+/-- Full closure forces every leaf instance to have an incident
+link. If all edges cross the two families, there must be a centre. -/
+theorem leafCut_has_centre (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) {δ : TranscendentalSyntax.Interaction (ι ⊕ κ)}
+    (h : δ.Accepted (Sum.elim P Q) A .closed)
+    (hcross : ∀ l ∈ δ.links, (IsCentre δ l.1.inst ∧ ¬ IsCentre δ l.2.inst) ∨
+      (IsCentre δ l.2.inst ∧ ¬ IsCentre δ l.1.inst))
+    (hrequired : ∀ j, ∃ p a, (Q j)[p]? = some (Item.literal a) ∧ A a.symbol) :
+    ∃ n, n < δ.instances.length ∧ IsCentre δ n := by
+  have hlen := List.length_pos_iff.2 h.admissible.nonempty
+  let i := δ.instances[0]'hlen
+  have hi : δ.instances[0]? = some i := List.getElem?_eq_some_iff.2 ⟨hlen, rfl⟩
+  cases he : i with
+  | inl j => exact ⟨0, hlen, j, hi.trans (congrArg some he)⟩
+  | inr j =>
+    obtain ⟨p, a, hp, hs⟩ := hrequired j
+    have ho : δ.literal (Sum.elim P Q) ⟨0, p⟩ = some a :=
+      Interaction.literal_eq_some.2 (Interaction.item_eq_some.2
+        ⟨.inr j, hi.trans (congrArg some he), hp⟩)
+    obtain ⟨l, hl, _⟩ := Interaction.mem_endpoints.1 (h.complete _ _ ho hs)
+    rcases hcross l hl with ⟨hc, _⟩ | ⟨hc, _⟩
+    · exact ⟨l.1.inst, h.admissible.inst_lt_of_mem_endpoints
+        (Interaction.mem_endpoints.2 ⟨l, hl, Or.inl rfl⟩), hc⟩
+    · exact ⟨l.2.inst, h.admissible.inst_lt_of_mem_endpoints
+        (Interaction.mem_endpoints.2 ⟨l, hl, Or.inr rfl⟩), hc⟩
+
+/-- Every accepted interaction under the leaf-cut hypotheses
+has exactly one ordinary source instance, and all other instances
+are adjacent leaves. This is the core degree theorem applied to
+actual native closed executions. -/
+theorem leafCut_star (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (k : ℕ) {δ : TranscendentalSyntax.Interaction (ι ⊕ κ)}
+    (h : δ.Accepted (Sum.elim P Q) A .closed)
+    (hP : ∀ i j a b, Item.literal a ∈ P i → Item.literal b ∈ P j →
+      A a.symbol → ¬ a.Complementary b)
+    (hQ : ∀ i j a b, Item.literal a ∈ Q i → Item.literal b ∈ Q j →
+      A a.symbol → ¬ a.Complementary b)
+    (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k)
+    (hrequired : ∀ j, ∃ p a, (Q j)[p]? = some (Item.literal a) ∧ A a.symbol) :
+    ∃ c, c < δ.instances.length ∧ IsCentre δ c ∧
+      ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n) := by
+  have hcross := leafCut_crossing P Q A h.admissible hP hQ
+  have hdeg := leafCut_degree P Q A k h.admissible hpos
+  obtain ⟨c, hc, hcentre⟩ := leafCut_has_centre P Q A h hcross hrequired
+  exact ⟨c, hc, hcentre, fun n hn =>
+    Interaction.reaches_of_centre hcross hdeg hcentre
+      ((h.admissible.connected c hc).symm.trans (h.admissible.connected n hn))⟩
 
 end StarShape
 
