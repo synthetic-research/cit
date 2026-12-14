@@ -1,5 +1,6 @@
 import TranscendentalSyntax.Interactions.Occurrences
 import TranscendentalSyntax.Interactions.Solvability
+import TranscendentalSyntax.Interactions.Variants
 
 /-!
 # Survival of unselected literals
@@ -43,5 +44,34 @@ theorem Admissible.unselected_literal_survives (h : δ.Admissible P A)
     ⟨mem_occurrences_of_item_eq_some hi, he⟩, ?_⟩
   simp only [hi, Option.map_some, Item.rename, Item.subst]
 
+
+/-- The same survival statement, expressed at the source-index level. -/
+theorem Admissible.unselected_source_literal_survives (h : δ.Admissible P A)
+    {i : ι} (hi : i ∈ δ.instances) {a : Literal Symbol}
+    (ha : Item.literal a ∈ P i) (hn : ¬ A a.symbol)
+    (μ : Nat → Term Symbol) :
+    ∃ b : Literal Symbol, Item.literal b ∈ δ.resolventWith P μ ∧
+      b.symbol = a.symbol := by
+  obtain ⟨n, hn', he⟩ := List.mem_iff_getElem.mp hi
+  obtain ⟨j, hj, hitem⟩ := List.mem_iff_getElem.mp ha
+  have hl : δ.literal P ⟨n, j⟩ = some a :=
+    literal_eq_some.mpr (item_eq_some.mpr
+      ⟨i, List.getElem?_eq_some_iff.mpr ⟨hn', he⟩,
+        List.getElem?_eq_some_iff.mpr ⟨hj, hitem⟩⟩)
+  exact h.unselected_literal_survives hl hn μ
+
 end Interaction
+
+namespace Clause
+
+/-- Substitution and permutation cannot erase the symbol of a literal. -/
+theorem InstanceOf.literal_symbol_survives {Symbol : Type v}
+    {c c' : Clause Symbol} (h : InstanceOf c c')
+    {a : Literal Symbol} (ha : Item.literal a ∈ c) :
+    ∃ b : Literal Symbol, Item.literal b ∈ c' ∧ b.symbol = a.symbol := by
+  obtain ⟨ρ, hp⟩ := h
+  refine ⟨a.subst ρ, hp.mem_iff.mp ?_, rfl⟩
+  exact List.mem_map.mpr ⟨Item.literal a, ha, rfl⟩
+
+end Clause
 end TranscendentalSyntax
