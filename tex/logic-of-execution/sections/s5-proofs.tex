@@ -1,6 +1,6 @@
-% Part B: an item of an enumerate inside a numbered statement gets a label
-% that prints as "5.4(1)", so that the old labels of results now stated as
-% items of Theorem thm:later resolve.
+% Part B: a part of an enumerate inside a numbered statement gets a label
+% that prints as the statement's number followed by "(1)", so that the old
+% labels of results now stated as parts of Theorem thm:later resolve.
 \makeatletter
 \providecommand{\proofsitemlabel}[1]{%
   \protected@edef\@currentlabel{\thetheorem(\arabic{enumi})}\label{#1}}
