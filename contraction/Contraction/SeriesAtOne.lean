@@ -112,8 +112,9 @@ theorem tsum_fin_product {ι : Type u} (n : ℕ) (w : Fin n → ι → ℝ≥0�
           rcases p with ⟨i, f⟩
           rfl }
     calc
-      _ = ∑' p : (Σ _ : ι, Fin n → ι),
-          ∏ j : Fin (n + 1), w j (Fin.cons p.1 p.2 j) :=
+      (∑' f : Fin (n + 1) → ι, ∏ j, w j (f j)) =
+          ∑' p : (Σ _ : ι, Fin n → ι),
+            ∏ j : Fin (n + 1), w j (e.symm p j) :=
         (e.symm.tsum_eq (fun f : Fin (n + 1) → ι => ∏ j, w j (f j))).symm
       _ = _ := by
         rw [ENNReal.tsum_sigma']
@@ -220,6 +221,7 @@ theorem collapse_resolvent [DecidableEq Symbol] (f : ι → κ)
     (Q : κ → Clause Symbol) (δ : TranscendentalSyntax.Interaction ι) :
     (collapseIndices f δ).resolvent Q = δ.resolvent (Q ∘ f) := by
   have hu : (collapseIndices f δ).unifier Q = δ.unifier (Q ∘ f) := by
+    unfold TranscendentalSyntax.Interaction.unifier
     exact congrArg (fun E =>
       match TotalExecutableUnifier.solve E with
       | .solved μ _ => some μ
@@ -279,6 +281,20 @@ def collapsePositions (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
     Fin δ.instances.length ≃ Fin (collapseIndices f δ).instances.length :=
   finCongr (by simp [collapseIndices])
 
+@[simp] theorem collapsePositions_val (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
+    (n : Fin δ.instances.length) : (collapsePositions f δ n).val = n.val := rfl
+
+@[simp] theorem collapsePositions_symm_val (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
+    (n : Fin (collapseIndices f δ).instances.length) :
+    ((collapsePositions f δ).symm n).val = n.val := rfl
+
+theorem collapse_get (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
+    (n : Fin (collapseIndices f δ).instances.length) :
+    (collapseIndices f δ).instances.get n =
+      f (δ.instances.get ((collapsePositions f δ).symm n)) := by
+  change (δ.instances.map f)[n.val] = f δ.instances[n.val]
+  rw [List.getElem_map]
+
 /-- Every refined isomorphism induces a collapsed isomorphism. -/
 def collapseIso (f : ι → κ) {δ ε : TranscendentalSyntax.Interaction ι}
     (e : InstanceIso δ ε) : InstanceIso (collapseIndices f δ) (collapseIndices f ε) where
@@ -286,8 +302,11 @@ def collapseIso (f : ι → κ) {δ ε : TranscendentalSyntax.Interaction ι}
     (e.toEquiv.trans (collapsePositions f ε))
   index_eq n := by
     have h := e.index_eq ((collapsePositions f δ).symm n)
-    simpa only [Equiv.trans_apply, Fin.getElem_fin, collapseIndices,
-      List.getElem_map] using congrArg f h
+    change (collapseIndices f ε).instances.get
+      (collapsePositions f ε (e.toEquiv ((collapsePositions f δ).symm n))) =
+      (collapseIndices f δ).instances.get n
+    rw [collapse_get, collapse_get, Equiv.symm_apply_apply]
+    exact congrArg f h
   linked_iff n m p q := by
     exact e.linked_iff ((collapsePositions f δ).symm n)
       ((collapsePositions f δ).symm m) p q
@@ -388,6 +407,7 @@ theorem collapse_realize (f : ι → κ) (γ : TranscendentalSyntax.Interaction 
     rw [List.map_ofFn]
     have hf : (fun n : Fin γ.instances.length => f (x n).1) = γ.instances.get :=
       funext fun n => (x n).2
+    change List.ofFn (fun n => f (x n).1) = γ.instances
     rw [hf, List.ofFn_get]
   cases γ
   simp only [realize, collapseIndices] at h ⊢
@@ -432,12 +452,13 @@ def realizePositions (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
 theorem realize_index (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
     (x : Assignments f γ) (n : Fin γ.instances.length) :
     (realize f γ x).instances[realizePositions f γ x n] = (x n).1 := by
-  simp [realize, realizePositions]
+  change (List.ofFn (fun k => (x k).1))[n.val] = (x n).1
+  simp
 
 theorem collapsed_index (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
     (n : Fin (collapseIndices f δ).instances.length) :
     f (originalIndex f δ n) = (collapseIndices f δ).instances[n] := by
-  simp [originalIndex, collapseIndices, collapsePositions]
+  exact (collapse_get f δ n).symm
 
 /-- Transport the index assignment of an arbitrary refinement to a
 chosen numbered representative of its collapsed class. -/
@@ -445,7 +466,7 @@ def assignmentAlong (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
     (γ : TranscendentalSyntax.Interaction κ)
     (e : InstanceIso (collapseIndices f δ) γ) : Assignments f γ :=
   fun n => ⟨originalIndex f δ (e.toEquiv.symm n), by
-    rw [collapsed_index]
+    rw [collapsed_index f δ]
     have h := e.index_eq (e.toEquiv.symm n)
     simpa only [Equiv.apply_symm_apply] using h.symm⟩
 
@@ -458,8 +479,12 @@ def isoRealizeAlong (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
   toEquiv := (collapsePositions f δ).trans
     (e.toEquiv.trans (realizePositions f γ (assignmentAlong f δ γ e)))
   index_eq n := by
-    rw [Equiv.trans_apply, Equiv.trans_apply, realize_index]
-    simp only [assignmentAlong, originalIndex, Equiv.symm_apply_apply]
+    change (realize f γ (assignmentAlong f δ γ e)).instances.get
+      (realizePositions f γ (assignmentAlong f δ γ e) (e.toEquiv (collapsePositions f δ n))) =
+      δ.instances.get n
+    exact (realize_index f γ _ _).trans (by
+      simp only [assignmentAlong, originalIndex, Equiv.symm_apply_apply]
+      rfl)
   linked_iff n m p q :=
     e.linked_iff (collapsePositions f δ n) (collapsePositions f δ m) p q
 
@@ -503,10 +528,13 @@ def realizeIso (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
   toEquiv := (realizePositions f γ x).symm.trans
     (e.toEquiv.trans (realizePositions f γ y))
   index_eq n := by
-    rw [Equiv.trans_apply, Equiv.trans_apply, realize_index,
-      h]
+    change (realize f γ y).instances.get
+      (realizePositions f γ y (e.toEquiv ((realizePositions f γ x).symm n))) =
+      (realize f γ x).instances.get n
     have he := realize_index f γ x ((realizePositions f γ x).symm n)
-    simpa only [Equiv.apply_symm_apply] using he.symm
+    have he' : (realize f γ x).instances.get n = (x ((realizePositions f γ x).symm n)).1 := by
+      simpa only [← Fin.getElem_fin, Equiv.apply_symm_apply] using he
+    exact (realize_index f γ y _).trans ((h _).trans he'.symm)
   linked_iff n m p q :=
     e.linked_iff ((realizePositions f γ x).symm n)
       ((realizePositions f γ x).symm m) p q
@@ -523,7 +551,13 @@ def skeletonIso (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
     rw [realize_index] at he
     have hy := realize_index f γ y
       ((realizePositions f γ y).symm (e.toEquiv (realizePositions f γ x n)))
-    rw [Equiv.apply_symm_apply] at hy
+    change (realize f γ y).instances.get
+      (realizePositions f γ y ((realizePositions f γ y).symm
+        (e.toEquiv (realizePositions f γ x n)))) = _ at hy
+    change (realize f γ y).instances.get
+    (realizePositions f γ y ((realizePositions f γ y).symm
+      (e.toEquiv (realizePositions f γ x n)))) = _ at hy
+  rw [Equiv.apply_symm_apply] at hy
     have hxy := congrArg f (hy.symm.trans he)
     rw [(y _).2, (x n).2] at hxy
     exact hxy
