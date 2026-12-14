@@ -105,5 +105,57 @@ theorem residual_configuration_of_positions [DecidableEq Symbol]
       configuration_eq_of_clauseVariant (Clause.Variant.of_perm hv)
     _ = _ := slot_configuration D c
 
+
+section Survivors
+
+universe w
+variable {J : Type w}
+  {δ : TranscendentalSyntax.Interaction (I ⊕ J)}
+  (P : I → Clause Symbol) (Q : J → Clause Symbol) (A : Symbol → Prop)
+  (c k r : ℕ)
+  (E : CentrePosition P Q A δ c ≃ LeafInstance δ c)
+
+/-- A selected source position survives at its attached leaf's other
+end; an unselected position survives at the centre itself. -/
+noncomputable def survivor (p : ℕ) : Occurrence := by
+  classical
+  exact if h : ∃ a : Literal Symbol,
+      δ.literal (Sum.elim P Q) ⟨c, p⟩ = some a ∧ A a.symbol then
+    ⟨(E ⟨p, h⟩).1.val, r⟩
+  else ⟨c, p⟩
+
+theorem survivor_selected (p : CentrePosition P Q A δ c) :
+    survivor P Q A c r E p.1 = ⟨(E p).1.val, r⟩ := by
+  classical
+  unfold survivor
+  rw [dite_eq_left p.2]
+  rfl
+
+theorem survivor_unselected (p : ℕ)
+    (hp : ¬ ∃ a : Literal Symbol,
+      δ.literal (Sum.elim P Q) ⟨c, p⟩ = some a ∧ A a.symbol) :
+    survivor P Q A c r E p = ⟨c, p⟩ := by
+  classical
+  unfold survivor
+  rw [dite_eq_right hp]
+
+/-- Surviving positions cannot merge, even if their items are equal. -/
+theorem survivor_injective :
+    Function.Injective (survivor P Q A c r E) := by
+  classical
+  intro p q he
+  unfold survivor at he
+  split at he <;> split at he
+  · rename_i hp hq
+    have hn := congrArg Occurrence.inst he
+    exact congrArg Subtype.val (E.injective (Subtype.ext (Fin.ext hn)))
+  · rename_i hp hq
+    exact False.elim ((E ⟨p, hp⟩).2 (congrArg Occurrence.inst he))
+  · rename_i hp hq
+    exact False.elim ((E ⟨q, hq⟩).2 (congrArg Occurrence.inst he).symm)
+  · exact congrArg Occurrence.pos he
+
+end Survivors
+
 end SeriesAtOne
 end Contraction
