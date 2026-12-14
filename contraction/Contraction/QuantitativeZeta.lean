@@ -4722,5 +4722,132 @@ theorem scanner_source_scalar_exact {L : Type} (D : Nat)
 
 end ScannerPublic
 
+
+/-! ## CR3.Y: weighted transport along clause variants
+
+Use the core's certified clause-renaming correspondence, which
+moves literal positions and variables together. The additional
+quantitative obligation is preservation of automorphism cardinality.
+-/
+section WeightedVariants
+universe u
+variable {H : Type u} [DecidableEq Symbol]
+variable {P Q : H → Clause Symbol} (R : ∀ i, Clause.Renaming (P i) (Q i))
+variable {A : Symbol → Prop}
+
+theorem movePositions_autCard_le {δ : Interaction H}
+    (ha : δ.Admissible P A) :
+    InstanceIso.autCard δ ≤
+      InstanceIso.autCard (δ.movePositions (Interaction.Renamings.pos R)) := by
+  let γ := δ.movePositions (Interaction.Renamings.pos R)
+  let hδ := linksAtInstances_of_admissible ha
+  let F : InstanceIso δ δ → InstanceIso γ γ := fun f =>
+    InstanceIso.ofIso ((f.toIso hδ hδ).movePositions _
+      (fun _ => ha.inst_lt_of_mem_endpoints) (fun _ => ha.inst_lt_of_mem_endpoints))
+  apply Nat.card_le_card_of_injective F
+  intro f g h
+  apply InstanceIso.ext
+  apply Equiv.ext
+  intro n
+  apply Fin.ext
+  have he := congrArg (fun z : InstanceIso γ γ =>
+    (z.toEquiv ⟨n.val,n.isLt⟩).val) h
+  change ((f.toIso hδ hδ).toFun n.val) = ((g.toIso hδ hδ).toFun n.val) at he
+  rw [InstanceIso.toIso_toFun_of_lt f hδ hδ n.isLt,
+    InstanceIso.toIso_toFun_of_lt g hδ hδ n.isLt] at he
+  exact he
+
+theorem movePositions_autCard_eq {δ : Interaction H}
+    (ha : δ.Admissible P A) :
+    InstanceIso.autCard (δ.movePositions (Interaction.Renamings.pos R)) =
+      InstanceIso.autCard δ := by
+  apply le_antisymm
+  · have h := movePositions_autCard_le (fun i => (R i).symm)
+      (Interaction.admissible_movePositions R ha)
+    rw [Interaction.movePositions_symm_movePositions R δ] at h
+    exact h
+  · exact movePositions_autCard_le R ha
+
+theorem movePositions_groupoidWeight (w : H → ℝ≥0∞) {δ : Interaction H}
+    (ha : δ.Admissible P A) :
+    groupoidWeight w (δ.movePositions (Interaction.Renamings.pos R)) =
+      groupoidWeight w δ := by
+  unfold groupoidWeight
+  rw [movePositions_autCard_eq R ha]
+  rfl
+
+/-- The scalar subfibre transports through the existing core
+correspondence, including arbitrary permutations of clause items. -/
+noncomputable def scalarRename (c : ScalarClass P A) : ScalarClass Q A := by
+  let δ := scalarRep P A c
+  let F := Execution.Correspondence.ofRenaming R A .maximal
+  have ha := EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted _ A c.val)
+  have hb := F.accepted_toFun δ ha
+  have hn : δ.resolvent P = [] := by
+    rw [← EnrichedObject.residual_embed_values,scalarRep_nil P A c]
+    rfl
+  have hv := F.resolvent_toFun δ ha
+  rw [hn] at hv
+  have hr : (F.toFun δ).resolvent Q = [] := by
+    obtain ⟨σ,hσ⟩ := hv.1
+    have hl := hσ.length_eq
+    simpa [Clause.subst] using hl
+  exact scalarMk Q A (F.toFun δ) (EnrichedObject.accepted_embed.mpr hb)
+    ((labelled_values_nil_iff _).mp (by rw [EnrichedObject.residual_embed_values,hr]))
+
+theorem scalarRename_iso (c : ScalarClass P A) :
+    ((scalarRep P A c).movePositions (Interaction.Renamings.pos R)).Isomorphic
+      (scalarRep Q A (scalarRename R c)) :=
+  EnrichedExecution.isomorphic_rep _ A _ _
+
+theorem scalarRename_inverse (c : ScalarClass P A) :
+    scalarRename (fun i => (R i).symm) (scalarRename R c) = c := by
+  let F := Execution.Correspondence.ofRenaming R A .maximal
+  let δ := scalarRep P A c
+  let γ := scalarRep Q A (scalarRename R c)
+  have ha := EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted _ A c.val)
+  have hb := EnrichedObject.accepted_embed.mp
+    (EnrichedExecution.rep_accepted _ A (scalarRename R c).val)
+  have hi : (F.toFun δ).Isomorphic γ := scalarRename_iso R c
+  have h := F.isomorphic_invFun _ _ (F.accepted_toFun δ ha) hb hi
+  have he : (F.invFun γ).Isomorphic δ := h.symm.trans (F.invFun_toFun δ ha)
+  apply Subtype.ext
+  change EnrichedExecution.mk (EnrichedObject.embed P) A (F.invFun γ) _ = c.val
+  rw [← EnrichedExecution.mk_rep (EnrichedObject.embed P) A c.val]
+  exact (EnrichedExecution.mk_eq_mk _ A).mpr he
+
+/-- A clause variant, including literal permutations, preserves
+the complete scalar sum, not only the existence of scalar classes. -/
+theorem scalar_weightedExecution_renamings (w : H → ℝ≥0∞) :
+    weightedExecution (EnrichedObject.embed P) w A [] =
+      weightedExecution (EnrichedObject.embed Q) w A [] := by
+  let E : ScalarClass P A ≃ ScalarClass Q A :=
+    { toFun := scalarRename R
+      invFun := scalarRename (fun i => (R i).symm)
+      left_inv := scalarRename_inverse R
+      right_inv := by
+        intro c
+        -- Applying the inverse correspondence twice restores the
+        -- original position map and variable renaming.
+        have h := scalarRename_inverse (fun i => (R i).symm) c
+        exact h }
+  change (∑' c : ScalarClass P A, groupoidWeight w (scalarRep P A c)) =
+    ∑' c : ScalarClass Q A, groupoidWeight w (scalarRep Q A c)
+  rw [← E.tsum_eq (fun c => groupoidWeight w (scalarRep Q A c))]
+  apply tsum_congr
+  intro c
+  obtain ⟨g⟩ := scalarRename_iso R c
+  have ha := EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted _ A c.val)
+  exact ((groupoidWeight_eq (InstanceIso.ofIso g)).trans
+    (movePositions_groupoidWeight R w ha.admissible)).symm
+
+theorem scalar_weightedExecution_variants (hv : ∀ i, Clause.Variant (P i) (Q i))
+    (w : H → ℝ≥0∞) :
+    weightedExecution (EnrichedObject.embed P) w A [] =
+      weightedExecution (EnrichedObject.embed Q) w A [] :=
+  scalar_weightedExecution_renamings (fun i => Classical.choice (hv i).renaming) w
+
+end WeightedVariants
+
 end QuantitativeZeta
 end Contraction
