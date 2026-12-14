@@ -75,16 +75,16 @@ $B = A$ if $\beta = \alpha$. Then $f$ is a point of $(\lowf A)^* \tm
 
 \begin{lemma}[Proof nets are uniform]\label{lem:nets-uniform}
 At every focus, the series of a proof net of a formula is a uniform point
-for \intv\ types, hence for \tgt\ types. If $\foc$ is closed under
-addition, as $\Ffin$, $\FGoI$ and $\Fset$ are, so is the series of a mix
-net.
+for \intv\ types, hence for \tgt\ types. If $\foc$ accepts sums,
+accepting $s + s'$ whenever it accepts $s$ and $s'$, as $\Ffin$, $\FGoI$
+and $\Fset$ do, so is the series of a mix net.
 \end{lemma}
 % status: by hand, proof in the paper
 
 The proof (Appendix~\ref{app:nets-uniform}) follows a proof of the
 formula: an axiom gives a wire, a point of $A^* \tm A$; a tensor rule
 tensors two maps; and the sum of two points that the mix rule forms
-passes the tests of the par when $\foc$ is closed under addition.
+passes the tests of the par when $\foc$ accepts sums.
 
 \begin{theorem}[Plain terms]\label{thm:plain-terms}
 Let the focus be determined by the augmentation
@@ -115,11 +115,11 @@ At $\Ffin$, $\FGoI$ and $\Fset$, other changes keep the polar.
 
 \begin{proposition}[Uniform points that are not linkings]\label{prop:beyond-linkings}
 With \intv\ types and with \tgt\ types, at $\Ffin$, $\FGoI$ and $\Fset$,
-$u + \emptyconf$ is a uniform point of a formula whenever $u$ is one. So
-$w + \emptyconf$ is a uniform point of $\alpha^* \tm \alpha$, and so are
-$\zs$ and $\lambda w$, for $0 < \lambda < 1$, at $\Ffin$, and $2w$ and
-$w$ plus an instance of it at $\Fset$. None of these series is the series
-of a linking.
+$u + \emptyconf$ is a uniform point of a formula whenever $u$ is one, for
+instance $w + \emptyconf$ of $\alpha^* \tm \alpha$. Other uniform points
+of $\alpha^* \tm \alpha$ are $\zs$ and $\lambda w$, for $0 < \lambda <
+1$, at $\Ffin$, and $2w$ and $w$ plus an instance of it at $\Fset$. None
+of these series is the series of a linking.
 \end{proposition}
 % status: by hand, proof in the paper
 
@@ -195,7 +195,8 @@ no linking; Proposition~\ref{prop:uniform}(2) transfers this to \tgt\
 types. The rest is Theorem~\ref{thm:later}(2). (4) If a family
 interprets every atom by a \tgt\ type, $D^* \tm D$ stands in each of its
 interpretations for a \tgt\ type (Theorem~\ref{thm:interval-formulas}(3)),
-so $\zs$ is a common point, by Theorem~\ref{thm:later}(2).
+so $\zs$, which is not the series of a proof net, is a common point, by
+Theorem~\ref{thm:later}(2).
 \end{proof}
 
 So \intv\ types single out the proofs at $\Fe$ only by interpreting some

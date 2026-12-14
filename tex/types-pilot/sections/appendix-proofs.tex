@@ -263,7 +263,7 @@ $(U' \tp V \tp W) \vee (U \tp V' \tp W) \vee (U \tp V \tp W')$, as in
 Proposition~\ref{prop:ends-tensor}(2).
 
 \emph{Structure maps.} The associativity, unit and symmetry isomorphisms
-of $\Prog$ relabel symbols, and the types that they relate have the same
+of $\Prog$ relabel symbols, and the \intv\ types that they relate have the same
 ends up to this relabelling; so these isomorphisms and their inverses are
 maps, by Theorem~\ref{thm:intervals}(2). The equations
 of a symmetric monoidal category, and the naturality of these
@@ -274,12 +274,13 @@ functor to $\Prog$ preserves the structure.
 \emph{Duality.} The identities of the proof of
 Theorem~\ref{thm:interval-formulas}(3) give natural bijections between the
 maps $A \tp B \to C$ and the maps $A \to B^* \tm C$, which are identities
-on series. So $\CatI$ is closed, with the internal hom $B^* \tm C$ from
-$B$ to $C$, and $\unitm$ is dualising: the internal hom from $A$ to
+on series. So $\CatI$ has the internal hom $B^* \tm C$ from $B$ to $C$,
+and $\unitm$ is dualising: the internal hom from $A$ to
 $\unitm$ is $A^* \tm \unitm = (A \tp \unitp)^* = A^*$, and the canonical
 map from $A$ to $A^{**} = A$ is made of wires, as in $\Prog$, so it is an
 isomorphism. So $\CatI$ is $*$-autonomous, and so is its full subcategory
-$\CatT$, which contains the units and is closed under $\tp$ and duals.
+$\CatT$, which contains the units and the tensors and duals of its
+objects.
 \qed
 
 \subsection{Proof of Proposition~\ref{prop:units}}\label{app:units}
@@ -332,7 +333,7 @@ a map $\unitp \to \unitp$, would be sent to $\dim R = \infty \cdot
 map $\unitp \to \unitp$ is a scalar $f$ with $\foc(s + f)$ whenever
 $\foc(s)$, by its test condition; for $f = \infty \cdot \emptyconf$, the
 scalar $s + f$ has an infinite coefficient of $\emptyconf$, so $\foc$
-rejects it, and some scalar $s$ satisfies $\foc$. Such types $A$ exist,
+rejects it, and some scalar $s$ satisfies $\foc$. Such \tgt\ types $A$ exist,
 for instance $\ival{\true}{\true}$ on $R$, as $\true = \pol(\false)$ is
 closed. \qed
 
@@ -394,9 +395,9 @@ is a point of $\Gamma$.
   $\pol(V)(y)$. For each such test, $\foc$ accepts $x \circ p$ and $y
   \circ q$, as $\pol(U') \le \pol(U)$ and $\pol(V') \le \pol(V)$; and by
   independent parts $(x + y) \circ (p + q) = x \circ p + y \circ q$, which
-  $\foc$ accepts if it is closed under addition.
+  $\foc$ accepts if it accepts sums.
 \end{itemize}
 The focus enters only in the mix rule. So the series of a proof net, and
-that of a mix net if $\foc$ is closed under addition, is a uniform point
+that of a mix net if $\foc$ accepts sums, is a uniform point
 for \intv\ types, and hence, by Proposition~\ref{prop:uniform}(2), for
 \tgt\ types. \qed

@@ -187,8 +187,8 @@ adjoint of an inclusion is a \emph{coreflection}. Closure is a reflection
 of the predicates on points onto the closed ones: $U \le K$ exactly when
 $\cl(U) \le K$, for closed $K$ (Lemma~\ref{lem:polars}(3)).
 
-Let $\CatCp$ and $\CatCt$ be the full subcategories of $\CatC$ on the
-\compat\ types with closed points and with closed tests. Put
+The full subcategories of $\CatC$ on the \compat\ types with closed
+points and with closed tests are written $\CatCp$ and $\CatCt$. Put
 \[
   \clp(R, U, X) := (R, \cl(U), X), \qquad \clt(R, U, X) := (R, U,
   \cl(X)),
@@ -264,7 +264,7 @@ is a bijection from the maps $LA \to B$ onto the maps $A \to B$.
   \circ \eta = \mathrm{id}_{R'} \circ \eta$, and injectivity for $S = R'$
   gives $\eta \circ g = \mathrm{id}_{R'}$.
 \item[(c)] \emph{Let $X'_\eta(x) := X'(x \circ \eta^{-1})$. Then $W \le
-  X'_\eta$ for every closed $W \le Y$.} The type $B := (R, \false, W)$ is
+  X'_\eta$ for every closed $W \le Y$.} Then $B := (R, \false, W)$ is
   an \intv\ type, and $\mathrm{id}_R$ is a map $A \to B$. So
   $\mathrm{id}_R = g \circ \eta$ for a map $g \colon LA \to B$; by~(b), $g
   = \eta^{-1}$, and its test condition says $W \le X'_\eta$.
@@ -385,7 +385,7 @@ Here $A \tp B$ is an \intv\ type, as the tests of $A \ctp B$ are closed
 So the points of $A \ctp B$ are the sums $u + v$ alone, and its tests are
 the maps $A \to B^*$, as $B^* = (S^*, Y, V)$.
 
-\begin{proposition}[Compatible types]\label{prop:compatible-maps}
+\begin{proposition}[The \compat\ tensor]\label{prop:compatible-maps}
 Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ be \compat\
 types.
 \begin{enumerate}
@@ -495,8 +495,8 @@ C^*$ with the maps $A \to (B \tp C)^*$, naturally. By~(1) and
 Proposition~\ref{prop:lattice}, the tensor is symmetric, has the unit
 $\unitp$ and is associative on objects; its structure maps are those of
 $\Prog$, which relabel (Appendix~\ref{app:interval-formulas}). By~(1)
-with $U = U'$ and $V = V'$, \tgt\ types are closed under $\tp$, duals and
-units, so $\CatT$ is $*$-autonomous too. Lastly, a map $\unitp \to A$ is
+with $U = U'$ and $V = V'$, the tensors, duals and units of \tgt\ types
+are \tgt, so $\CatT$ is $*$-autonomous too. Lastly, a map $\unitp \to A$ is
 a point $f$ with $f \circ \pol(\foc) \le U$, as $U \le U'$; since
 $\pol(\foc)(\zs)$ and $f \circ \zs = f$, it satisfies $U$, and conversely
 $U + \pol(\foc) \le U \tp \pol(\foc) = U$.
@@ -649,7 +649,7 @@ Proposition~\ref{prop:closed-scalars}. So finiteness and uniqueness differ
 as the measurement suggested. Neither makes the \tgt\ types compact
 closed, although $\Prog$ is.
 
-\begin{proposition}[No compact closure]\label{prop:not-compact}
+\begin{proposition}[Not compact closed]\label{prop:not-compact}
 Suppose that some scalar satisfies $\foc$, and that every scalar
 satisfying $\foc$ has a finite coefficient of $\emptyconf$, as at $\Ffin$,
 $\Fone$, $\FGoI$ and $\Fe$. For every \tgt\ type $A$ on a nonempty
