@@ -586,8 +586,16 @@ $3$, composition leaves the class: in Example~\ref{flows:ex-four}, the
 morphisms $f$ and $g$ have one clause each, a balanced flow of rank $3$,
 and $g \circ f$ has one clause, a balanced flow of rank $4$. No larger
 bound on the rank helps. Theorem~\ref{thm:scanner} gives, for each $D \ge
-1$, $4D + 3$ balanced flows of rank at most $3$ whose execution on one
-symbol leaves one class, with a residual of rank $2^D$. By \PaperIII,
+1$, $4D + 3$ balanced flows of rank at most $3$ that, executed on one
+symbol, have exactly one path from a symbol outside it to a symbol outside
+it, and its residual has rank $2^D$. Give the flows positive weights. An
+automorphism of the path fixes its first instance, the only one that is
+the successor of none, so it is the identity, by \PaperIII, Lemma ``Free
+action''. So the class of the path has the weight of the path, the product
+of the weights of the flows of its instances, which is positive. The other
+classes are cycles, with the residual $\emptyconf$
+(Proposition~\ref{prop:paths-cycles}), so the execution has a clause of
+rank $2^D$ with a positive weight. By \PaperIII,
 Proposition ``Execution is a trace'', executing a symbol is taking a
 trace, and a trace is a composite of three morphisms of $\Prog$: the
 series, with its positive literals relabelled and with wires added,

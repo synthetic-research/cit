@@ -188,7 +188,8 @@ Example ``One clause''. Logic programming knows the gap between ground
 instances and the clauses that produce them: the programs $\{\sy d(y)\}$
 and $\{\sy d(y), \sy d(\sy c)\}$ have the same least Herbrand model, and
 different computed answers, which the s-semantics of Falaschi, Levi,
-Martelli and Palamidessi records \cite{FalaschiLeviMartelliPalamidessi1989}.
+Palamidessi and Martelli records; their example adds one fact to both
+programs \cite[\S4, p.~295]{FalaschiLeviPalamidessiMartelli1989}.
 The same count applies to every test $w\, [\sy a^+(t), \sy b^-(t')]$, for
 ground terms $t$ and $t'$ and a weight $w > 0$, except that a solvable
 cycle can only pass through the flows of which $[\sy a^-(t), \sy b^+(t')]$
@@ -274,9 +275,11 @@ $X$ of tests with $\pol_\foc(X) = U$, and the \emph{test number}
 $\tn_\foc(U)$ is the least cardinality of a test basis
 (Definition~\ref{def:test-number}). It is always defined, since
 $\pol_\foc(U)$ is a test basis of a closed $U$. Section~\ref{sec:types}
-shows that it can be infinite for tight types at each of the five foci,
-which answers the open problem ``Finite tests for tight types'' of
-\PaperIII\ negatively for tight types in general.
+shows that it can be infinite for tight types at each of the five foci.
+So the open problem ``Finite tests for tight types'' of \PaperIII\ has a
+negative answer for tight types in general, and it stays open for the
+tight types that the connectives build from atoms with finite test bases
+(Section~\ref{sec:related}).
 
 % ---------------------------------------------------------------------------
 \subsection{The results}\label{cost:results}
@@ -325,9 +328,10 @@ Theorem~\ref{thm:caps}\\[3pt]
 A principal product of balanced flows of ranks $k$ and $l$ has a rank at
 most $\max(k, l, k + l - 2)$, and $0$ if $k$ or $l$ is $0$; the bound is
 sharp. & Balanced flows & Theorem~\ref{thm:composition-bound}\\[3pt]
-$4D + 3$ flows of rank at most $3$, executed on one symbol, leave one
-class, whose residual has the rank $2^D$; they are written with
-$\Theta(D^3 \log D)$ bits. & Balanced flows; $D \ge 1$ &
+$4D + 3$ balanced flows of rank at most $3$, executed on one symbol, have
+exactly one path from a symbol outside it to a symbol outside it, and its
+residual has rank $2^D$; they are written with $\Theta(D^3 \log D)$ bits.
+& Balanced flows; $D \ge 1$ &
 Theorem~\ref{thm:scanner}\\[3pt]
 At rank at most $2$, each argument of a principal residual has at most
 $(1 + 2m)(h + 1)^2 + m$ nodes, whatever the length of the path. & Balanced
@@ -340,7 +344,8 @@ Theorem~\ref{thm:normal-form}\\[3pt]
 $\cl_\foc\eqto{u} = \cl_\foc\eqto{v}$ exactly when $N_\foc(u) =
 N_\foc(v)$. & Finite flat points; the five foci; all the tests of
 \PaperIII & Theorem~\ref{thm:transport}\\[3pt]
-The rank at a focus is attained. It is the rank of $N(u)$, the largest
+The rank at a focus is attained by an explicit point. It is the rank of
+$N(u)$, the largest
 rank of a flow of $u$ that is maximal under the instance order, or $0$,
 according to the regime of $N_\foc(u)$. & Finite flat points; the five
 foci &
@@ -413,9 +418,12 @@ rank at most $k$, with nonnegative rational weights written in binary
 executed on its symbol, has an accepted interaction; $\prob{Fin}_k$
 whether its scalar $\mval$ is finite; and $\prob{GoI}_k$ whether $0 <
 \mval < \infty$. Completeness is under logarithmic-space reductions for
-$k = 0$ and for $\prob{Exist}_1$, and under polynomial-time many-one
-reductions for $\prob{Fin}_1$ and $\prob{GoI}_1$, which are therefore in
-$\cc{P}$ exactly when $\cc{PosSLP}$ is.}
+$\prob{Exist}_0$, $\prob{Fin}_0$, $\prob{GoI}_0$ and $\prob{Exist}_1$;
+under polynomial-time many-one reductions for $\prob{Fin}_1$ and
+$\prob{GoI}_1$, which are therefore in $\cc{P}$ exactly when
+$\cc{PosSLP}$ is; and under polynomial-time reductions for $k = 2$ and $k
+\ge 3$. The three problems are also $\cc{EXPSPACE}$-complete when the rank
+is unrestricted.}
 \label{cost:tab-complexity}
 \end{table}
 
@@ -423,21 +431,15 @@ $\cc{P}$ exactly when $\cc{PosSLP}$ is.}
 \subsection{Classical, adapted and new}\label{cost:classical}
 % ---------------------------------------------------------------------------
 
-Several tools are classical. Over an infinite set of symbols, the ground
-instances of a term lie among those of finitely many terms only when they
-lie among those of one of them. This independence of negative constraints
-\cite{LassezMarriott1987,Colmerauer1984} gives the canonical finite forms
-that Section~\ref{sec:focus} uses, and the gap between ground
-instances and symbolic clauses is the one that the s-semantics of logic
-programs records \cite{FalaschiLeviMartelliPalamidessi1989}.
-Section~\ref{sec:automaton} bounds the scalars by the traces of the powers
+Several tools are classical. Section~\ref{sec:automaton} bounds the
+scalars by the traces of the powers
 of a matrix $\Omega$, and the series $\sum_{n \ge 1} \trace(\Omega^n)\,
 z^n/n = -\log \det(1 - z\Omega)$ is the logarithm of the zeta function of
 a weighted graph: the zeta function of Bowen and Lanford
 \cite{BowenLanford1970}, in the weighted form that Seiller states
 \cite[Prop.~1.13]{Seiller2024}. Baker's theorem on linear forms in
-logarithms \cite{Baker1967} makes the comparison of a scalar with $1$
-decidable.
+logarithms \cite{Baker1967LF2,Baker1967} makes the comparison of a scalar
+with $1$ decidable.
 The classes of Section~\ref{sec:deciding} come with their complete
 problems,
 and one of them is the problem $\cc{PosSLP}$ of Allender, B\"urgisser,
@@ -448,6 +450,21 @@ polynomial algorithm for it is known
 Section~\ref{sec:fragments} uses Post's correspondence problem
 \cite{Post1946} and monadic second-order logic on finite trees
 \cite{ThatcherWright1968,Doner1970}.
+
+One tool is proved here. The canonical finite forms of
+Section~\ref{sec:focus} rest on a covering lemma, which that section
+proves: over an infinite set of symbols, the ground instances of a term lie
+among those of finitely many terms only when they lie among those of one
+of them. Its existential counterpart is Colmerauer's independence of
+inequations: over finite and infinite trees, equations and finitely many
+inequations have a common solution as soon as the equations have one with
+each inequation alone \cite[p.~97]{Colmerauer1984}. Lassez and Marriott
+study explicit representations of the instances of a term that are
+instances of none of finitely many others \cite{LassezMarriott1987}. The
+gap between ground instances and symbolic clauses is the one that the
+s-semantics of logic programs records
+\cite{FalaschiLeviPalamidessiMartelli1989}; see also
+\cite[Exs.~2.1 and~2.2]{FalaschiLeviMartelliPalamidessi1993}.
 
 Other results adapt earlier work, and the work lies in the translation and
 in checking hypotheses. In the resolution semiring of Aubert, Bagnol,
@@ -460,8 +477,9 @@ when the observation is deterministic
 \cite[Thm.~34]{AubertBagnolPistoneSeiller2014}. Section~\ref{sec:automaton}
 also works on a finite set of ground states, and
 Section~\ref{sec:deciding} varies the whole programme and grades the cost
-by the number of variables per rule. Aubert, Bagnol and Seiller decide
-nilpotency for flows of one variable and bounded height in polynomial time
+by the number of variables per rule. Aubert, Bagnol and Seiller decide in
+polynomial time the nilpotency of sums of unary flows, built from unary
+function symbols and one variable, of bounded height
 \cite[Thm.~IV.10]{AubertBagnolSeiller2015}, and sketch how to remove the
 bound on the height \cite[Rem.~IV.11]{AubertBagnolSeiller2015}; Bagnol
 proposed polynomial space as a class to study next \cite[p.~76]{Bagnol2014}.
@@ -471,15 +489,15 @@ with one exit, to which $\cc{PosSLP}$ reduces
 \cite[Thm.~5.3]{EtessamiYannakakis2009}.
 Section~\ref{sec:related} compares these works in more detail.
 
-As far as we know, the bound on the rank of a composite
-(Theorem~\ref{thm:composition-bound}), the scanner
-(Theorem~\ref{thm:scanner}), the argument at the ends of a path in the
-bound on principal residuals (Theorem~\ref{thm:polynomial-residuals}) and
-the classification of $\prob{Exist}_k$ in Table~\ref{cost:tab-complexity}
-are new. Our searches were targeted, not systematic, and we claim no
-priority. The other results are about notions that this series defines:
-the foci, the measurement and the hypothesis (H) of \PaperIII, and its
-types.
+We found no earlier statement of the bound on the rank of a composite
+(Theorem~\ref{thm:composition-bound}), of a family like the scanner
+(Theorem~\ref{thm:scanner}), or of the classification of
+$\prob{Exist}_k$ in Table~\ref{cost:tab-complexity}. Our searches covered
+the resolution semiring, unification and cycle unification, binary Horn
+clauses and the boundedness of Datalog programs; they were targeted rather
+than systematic, and we claim no priority. Most of the other results are
+about notions that this series defines: the foci, the measurement and the
+hypothesis (H) of \PaperIII, and its types.
 
 % ---------------------------------------------------------------------------
 \subsection{Papers I, II and III}\label{cost:companions}
