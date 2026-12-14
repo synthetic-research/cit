@@ -1,2 +1,1354 @@
 % Part B writes this file.
-% A subsection of Appendix C (proofs), for this part's sections, if needed.
+% ---------------------------------------------------------------------------
+\subsection{Proofs for the staging theorem}\label{staging:app}
+% ---------------------------------------------------------------------------
+
+This subsection gives the verifications that Section~\ref{sec:staging}
+only sketches. Substitutions are written after their terms, and composed in
+the order of application: $t[\theta\sigma] = (t[\theta])[\sigma]$.
+
+\subsubsection{Solving in stages}\label{staging:app:stages}
+
+\begin{proof}[Proof of Lemma~\ref{lem:stages}]
+(1) The links of one $\delta_v$ are disjoint, and those of distinct $v$ lie
+at distinct instances. An outer link joins unlinked occurrences of the
+$\delta_v$, so it meets no inner link, and two outer links come from
+disjoint links of $\Gamma$ through the bijections $s_v$. So the links of
+$\Gamma[\delta]$ are disjoint. An occurrence $((v, u), q)$ is on no inner
+link exactly when $(u, q)$ is a position of $\res(\delta_v)$, and it is then
+on an outer link exactly when $s_v(u, q)$ is linked in $\Gamma$. So the
+unlinked occurrences of $\Gamma[\delta]$ are the $((v, u), q)$ with
+$(u, q)$ a position of $\res(\delta_v)$ and $s_v(u, q)$ unlinked in
+$\Gamma$, and the map is a bijection onto the unlinked occurrences of
+$\Gamma$. The label at $((v, u), q)$ is the label of $\delta_v$ at
+$(u, q)$, which is the label of $\res(\delta_v)$ at the position $(u, q)$;
+the label of $\Gamma$ at $(v, s_v(u, q))$ is the label of $p(y_v)$ at
+$s_v(u, q)$, a renaming of it, since $s_v$ is a morphism of $\Rc$.
+
+(2) A path of links of $\Gamma$ lifts to $\Gamma[\delta]$, through paths of
+inner links inside each connected $\delta_v$; conversely, a path of links
+of $\Gamma[\delta]$ maps to one of $\Gamma$, since inner links stay at one
+$v$ and outer links come from links of $\Gamma$. The inner links are those
+of the $\delta_v$. By the argument of (1), the ends of an outer link carry
+renamings of the labels at the ends of the link of $\Gamma$ it comes from,
+and complementarity and symbols are unchanged by renaming.
+
+(3) The occurrence $(u, q)$ of $\delta_v$ has the value $e^v_{(u, q)}$, with
+the variables of $\delta_v$ renamed apart by instance. In $\Gamma[\delta]$
+the occurrence $((v, u), q)$ has the value $e^v_{(u, q)}[\nu_v]$, where
+the renaming $\nu_v$ sends the variables of $\delta_v$ to those of the
+instances $(v, \cdot)$; the $\nu_v$ are injective, with disjoint images.
+Let $\theta_v$ be the principal unifier of $\delta_v$, so that the value of
+$\res(\delta_v)$ at $(u, q)$ is $e^v_{(u, q)}[\theta_v]$. Since $s_v$ is a
+morphism of $\Rc$, one renaming carries these values to the values of
+$p(y_v)$ at the positions $s_v(u, q)$, and after the renaming apart of the
+instances of $\Gamma$ we obtain a renaming $\nu'_v$ with
+\begin{leftdisplay}
+e^v_{(u, q)}[\theta_v \nu'_v] &= e^\Gamma_{(v, s_v(u, q))}
+  \quad \text{for every position } (u, q) \text{ of } \res(\delta_v),
+  \qquad \textup{($*$)}
+\end{leftdisplay}
+where $e^\Gamma_o$ is the value of $\Gamma$ at $o$. We extend $\nu'_v$
+injectively to every variable of the terms $y[\theta_v]$, for $y$ a
+variable of $\delta_v$, sending the extra variables to fresh ones, so that
+the $\nu'_v$ have disjoint images. The equations of $\Gamma[\delta]$ are
+the sets $E(\delta_v)[\nu_v]$ and one equation for each outer link,
+between the arguments of the values at its ends; by $(*)$, the
+corresponding link of $\Gamma$ gives the equation between the arguments of
+the corresponding values of $\Gamma$.
+
+Let $\tau$ unify $E(\Gamma[\delta])$. For each $v$, $\nu_v \tau$
+unifies $E(\delta_v)$, so $\nu_v \tau = \theta_v \sigma_v$ for some
+$\sigma_v$, as $\theta_v$ is principal. Let $\tau'$ send each variable
+$y[\nu'_v]$ to $y[\sigma_v]$, and every other variable to itself. Then
+$e[\theta_v \nu'_v \tau'] = e[\nu_v \tau]$ for every expression $e$
+of $\delta_v$, so by $(*)$ $\tau'$ sends the two sides of each equation of
+$E(\Gamma)$ to the images under $\tau$ of the two sides of an equation of
+$\Gamma[\delta]$, which are equal. So $\tau'$ unifies $E(\Gamma)$.
+Conversely, let $\tau'$ unify $E(\Gamma)$, and let $\tau$ send each
+variable $y[\nu_v]$ to $y[\theta_v \nu'_v \tau']$, and every other
+variable to itself. Then $e[\nu_v \tau] = e[\theta_v \nu'_v \tau']$
+for every expression $e$ of $\delta_v$. So $\tau$ unifies
+$E(\delta_v)[\nu_v]$, since $\theta_v$ unifies $E(\delta_v)$, and the
+equations of the outer links, by $(*)$. So $\Gamma[\delta]$ is solvable
+exactly when $\Gamma$ is.
+
+Now let both be solvable, with the principal unifiers $\theta$ of
+$\Gamma[\delta]$ and $\theta'$ of $\Gamma$. Write $o'$ for the image of an
+occurrence $o = ((v, u), q)$ of $\Gamma[\delta]$, with $(u, q)$ a position of
+$\res(\delta_v)$, under the map of (1), extended to all such occurrences.
+The first construction, applied to $\tau := \theta$, gives a unifier
+$\theta_1$ of $E(\Gamma)$ with $e^\Gamma_{o'}[\theta_1] =
+e^{\Gamma[\delta]}_o[\theta]$, and $\theta_1 = \theta' \sigma$ for some
+$\sigma$. The second, applied to $\tau' := \theta'$, gives a unifier
+$\theta_2$ of $E(\Gamma[\delta])$ with $e^{\Gamma[\delta]}_o[\theta_2] =
+e^\Gamma_{o'}[\theta']$, and $\theta_2 = \theta \sigma'$ for some $\sigma'$.
+So, for corresponding unlinked occurrences, the values
+$e_o := e^{\Gamma[\delta]}_o[\theta]$ of $\res(\Gamma[\delta])$ and
+$e'_{o'} := e^\Gamma_{o'}[\theta']$ of $\res(\Gamma)$ satisfy
+\begin{leftdisplay}
+e_o &= e'_{o'}[\sigma], \qquad e'_{o'} = e_o[\sigma'].
+\end{leftdisplay}
+Then $\sigma\sigma'$ fixes every variable of the $e'_{o'}$, and, as in the
+proof of Lemma~\ref{lem:principal-unique}, $\sigma$ is a renaming of these
+variables that carries each $e'_{o'}$ to $e_o$. With (1) for the labels, the
+bijection of (1) is a morphism of $\Rc$.
+
+(4) By (1), the unlinked occurrences correspond, with labels that are
+renamings of each other, and $\Req_H(O)$ is closed under renaming.
+\end{proof}
+
+\subsubsection{Expansion}\label{staging:app:expand}
+
+\begin{proof}[End of the proof of Proposition~\ref{prop:expand}]
+Let $(\phi, h) \colon \Gamma \to \Gamma'$ be an isomorphism. Since $h_v$
+is an isomorphism of interactions, $\Expand(\phi, h)$ carries the links of
+$\delta_v$ onto those of $\delta'_{\phi(v)}$. The occurrence map of
+$(\phi, h)$ sends $(v, (u, q))$ to $(\phi(v), (\phi_v(u), p(g^v_u)(q)))$,
+since $p(h_v) = \res(h_v)$ is the restriction of the occurrence map of
+$h_v$; and $\Expand(\phi, h)$ sends $((v, u), q)$ to
+$((\phi(v), \phi_v(u)), p(g^v_u)(q))$. So it carries the outer links of
+$\Expand(\Gamma)$, which sit where those of $\Gamma$ do, onto those of
+$\Expand(\Gamma')$; at the instances of $W$ the same holds with $h_v$. So
+$\Expand(\phi, h)$ is an isomorphism, and expansion preserves identities
+and composites, component by component.
+
+The bijection of unlinked occurrences of Lemma~\ref{lem:stages}(1) sends
+$((v, u), q)$ to $(v, (u, q))$, and the occurrence maps of
+$\Expand(\phi, h)$ and of $(\phi, h)$ correspond under it, so these
+morphisms of $\Rc$ form a natural isomorphism
+$\res \circ \Expand \Rightarrow \res$. Finally, the weight of
+$\Expand(\Gamma)$ is the product of the weights $w(x_u)$, over the residual
+instances $v$ and the instances $u$ of $\delta_v$, and of the weights of
+the instances of $W$. Grouping the factors by $v$ gives $w(\Gamma)$, since
+the weight of $\delta_v$ in $X_A$ is $\prod_u w(x_u)$; products of
+nonnegative real numbers or infinity, with $0 \cdot \infty = 0$, are
+associative and commutative.
+Degrees are sums, and agree likewise.
+\end{proof}
+
+\subsubsection{Collapse}\label{staging:app:collapse}
+
+\begin{proof}[End of the proof of Proposition~\ref{prop:collapse}]
+(2) An isomorphism $(\phi, g) \colon \Delta \to \Delta'$ keeps the labels
+up to renaming, hence the symbols of links, so it carries the links on $A$
+onto the links on $A$, and $A$-components onto $A$-components. Its
+restriction to a component $D$ of instances of $X$ is an isomorphism
+$\Delta|_D \to \Delta'|_{\phi(D)}$, a morphism of $X_A$, whose image under
+$\res$ is the restriction of the occurrence map of $(\phi, g)$; so
+$\Collapse(\phi, g)$ carries the links not on $A$ onto those of
+$\Collapse(\Delta')$. Restriction preserves identities and composites.
+
+(3) The first statement is the description of $\Delta$ as a gluing in (2).
+For the second, by Lemma~\ref{lem:decomposition} the $A$-components of
+$\Expand(\Gamma)$ are the sets of instances $(v, \cdot)$ and the sets
+$\{v\}$ for the instances $v$ of $W$, and the restriction of
+$\Expand(\Gamma)$ to the component of $v$ is $\delta_v$ with its instances
+renamed; the links not on $A$ are those of
+$\Gamma$, at the same positions. A renaming of instances that keeps the
+objects and the links, with identity morphisms, is an isomorphism of
+interactions. Both families of renamings commute with $\Expand(\phi, h)$
+and $\Collapse(\phi, g)$, since these act on the instances through $\phi$
+and the $\phi_v$, or through $\phi$ and its restrictions.
+\end{proof}
+
+\subsubsection{Executing on no symbol}\label{staging:app:unit}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:staging}]
+Let $\iota(x)$ be the interaction with one instance, named $1$, carrying
+the object $x$ of $X$, and no link, and let $\iota(g) :=
+(\mathrm{id}, g)$ for a morphism $g$ of $X$. This is a functor
+$\iota \colon X \to \Int_\emptyset(X)$. It is fully faithful: an
+isomorphism $\iota(x) \to \iota(x')$ is a bijection of $\{1\}$, the
+identity, with a morphism $x \to x'$ of $X$, and there are no links to
+carry. It is essentially surjective: an interaction with one instance $v$,
+carrying $x$, and no link is isomorphic to $\iota(x)$ by
+$(v \mapsto 1, \mathrm{id}_x)$, and by the proof in the body every object
+of $\Int_\emptyset(X)$ is of this kind. So $\iota$ is an equivalence of
+groupoids; it is not an isomorphism, as its image has only the instance
+name $1$. The residual of $\iota(x)$ is a variant of $p(x)$ by the
+identity on positions (Definition~\ref{def:gluing}), naturally in $x$, so
+$\iota$ lies over $\Rc$; and the weight, degree and obligations are those
+of $X$.
+\end{proof}
+
+\subsubsection{The same clauses}\label{staging:app:same-clauses}
+
+\begin{proof}[Proof of Proposition~\ref{prop:same-clauses}]
+Let $W$ be free of $H$. (1) Sums respect $\simeq$, so
+$X + W \simeq Y + W$, and $(X + W)_{\Sym} \simeq (Y + W)_{\Sym}$ by
+Lemma~\ref{lem:A2}. An equivalence over $\Rc$ induces a bijection of
+classes that carries each labelled list to a variant and keeps the weights
+and the automorphism groups, up to isomorphism; so equivalent programmes
+have the same residuals, counts and weights, and so do $(X + W)_{\Sym}$ and
+$(Y + W)_{\Sym}$.
+
+(2) By Lemma~\ref{lem:pruning}, removing expressions inert for $H$ from
+the supports changes no interaction groupoid $\Int_{\Sym}(X + W)$, so we may
+assume $\ob(X) = \ob(Y)$. If $X \apc Y$, the bijection of indices, with a
+morphism of $\Rc$ from each labelled list of $X$ to that of $Y$, is an
+equivalence of groupoids over $\Rc$ that need not keep weights, and the
+construction of Lemma~\ref{lem:A2} still gives an equivalence of the
+interaction groupoids of $X + W$ and $Y + W$ over $\Rc$; so the counts and
+the residuals agree. If $X \aps Y$, replace each instance of an interaction
+over $X + W$ at a clause of $X$ by an instance of a clause of $Y$ with a
+variant labelled list, moving its links along a morphism of $\Rc$. By
+Lemma~\ref{lem:transport}, the result is accepted exactly when the
+interaction is, with a variant residual; so every residual of
+$(X + W)_{\Sym}$ is one of $(Y + W)_{\Sym}$, and conversely.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsection{Proofs for the polynomial functor}\label{polynomial:app}
+% ---------------------------------------------------------------------------
+
+This subsection gives the verifications that Section~\ref{sec:polynomial}
+only sketches, in its notation.
+
+\subsubsection{Polynomials over groupoids}\label{polynomial:app:polynomials}
+
+\begin{proof}[Proof of Lemma~\ref{lem:extension}]
+(1) Let $(\beta, \xi) \colon (b, x) \to (b', x')$ and
+$(\beta', \xi') \colon (b', x') \to (b'', x'')$ be morphisms of
+$\Ext_F(X)$. For $u \in \Lf_b$, by $(\dagger)$ twice,
+\begin{leftdisplay}
+p(\xi'_{\beta_* u})\, p(\xi_u)\, \omega_u
+  &= p(\xi'_{\beta_* u})\, \omega'_{\beta_* u}\, \polin(\beta_u)
+   = \omega''_{\beta'_*\beta_* u}\, \polin(\beta'_{\beta_* u})\,
+     \polin(\beta_u)\\
+  &= \omega''_{(\beta'\beta)_* u}\, \polin\bigl((\beta'\beta)_u\bigr),
+\end{leftdisplay}
+so the composite satisfies $(\dagger)$. Composition is associative
+componentwise, $(\mathrm{id}_b, (\mathrm{id}_{x_u})_u)$ is an identity, and
+$(\beta^{-1}, (\xi^{-1}_{(\beta^{-1})_* u})_{u \in \Lf_{b'}})$ is an
+inverse: since $(\beta^{-1})_{\beta_* u} = (\beta_u)^{-1}$, its condition
+$(\dagger)$ is that of $(\beta, \xi)$ rearranged. And $\polout$ is a
+functor. By the naturality of $a$,
+\begin{leftdisplay}
+p(G \xi_u)\, a_{x_u}\, \omega_u
+  &= a_{x'_{\beta_* u}}\, p(\xi_u)\, \omega_u
+   = a_{x'_{\beta_* u}}\, \omega'_{\beta_* u}\, \polin(\beta_u),
+\end{leftdisplay}
+which is $(\dagger)$ for $\Ext_F(G, a)(\beta, \xi)$. Composites and
+identities are preserved, since everything is computed componentwise.
+
+Let $(G, a)$ be an equivalence over $I$. A morphism $(\beta, \xi')$ from
+the image of $(b, x)$ to that of $(\tilde b, \tilde x)$ has
+$\xi'_u = G(\xi_u)$ for exactly one $\xi_u \colon x_u \to
+\tilde x_{\beta_* u}$, as $G$ is fully faithful, and $(\beta, \xi)$
+satisfies $(\dagger)$, because its image does and
+$a_{\tilde x_{\beta_* u}}$ is invertible. So $\Ext_F(G, a)$ is fully
+faithful. Given an object $(b, (y_u, \omega_u)_u)$ of $\Ext_F(Y)$, choose
+objects $x_u$ of $X$ with isomorphisms $\xi'_u \colon G x_u \to y_u$, and
+put $\omega'_u := a_{x_u}^{-1}\, p(\xi'_u)^{-1}\, \omega_u$. Then
+$(\mathrm{id}_b, \xi')$ is an isomorphism from
+$\Ext_F(G, a)(b, (x_u, \omega'_u)_u)$ to $(b, (y_u, \omega_u)_u)$, since
+$p(\xi'_u)\, a_{x_u}\, \omega'_u = \omega_u$. So $\Ext_F(G, a)$ is
+essentially surjective.
+
+(2) $\eta_F(\beta)$ satisfies $(\dagger)$, since
+$\polin(\beta_u) \circ \mathrm{id} = \mathrm{id} \circ \polin(\beta_u)$,
+and $\eta_F$ is a functor because $(\beta'\beta)_u = \beta'_{\beta_* u}\,
+\beta_u$. A morphism $(\beta, \xi) \colon \eta_F(b) \to \eta_F(b')$ has
+$\xi_u = \polin(\beta_u)$ by $(\dagger)$, so $\eta_F$ is fully faithful.
+An object $(b, (i_u, \omega_u)_u)$ of $\Ext_F(I)$ receives the isomorphism
+$(\mathrm{id}_b, (\omega_u)_u)$ from $\eta_F(b)$, so $\eta_F$ is
+essentially surjective. Both lie over $\polout(b)$.
+
+(3) A morphism $(\beta, \xi)$ of $\Ext_F(X)$ lies over the morphism $\beta$
+of $\Sh$, which stays in $\Sh_1$ or in $\Sh_2$; the extensions of maps keep
+shapes.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:substitution}]
+An object of $\Ext_{F'}(\Ext_F(X))$ is a shape $b'$ of $F'$ with, at each
+of its leaves $v$, an object $(b_v, (x_{(v,u)}, \omega_{(v,u)})_u)$ of
+$\Ext_F(X)$ and an isomorphism $\psi_v \colon \polin'(v) \to
+\polout(b_v)$, since $\polout(b_v)$ is the image of that object in $J$.
+These are the data of an object of $\Ext_{F' \circ F}(X)$: the shape
+$(b', b, \psi)$ of $M$, and at each of its leaves $(v, u)$ an object
+$x_{(v,u)}$ with a frame $\omega_{(v,u)} \colon \polin(u) \to
+p(x_{(v,u)})$. A morphism of $\Ext_{F'}(\Ext_F(X))$ is a morphism
+$\beta' \colon b' \to \tilde b'$ of $\Sh'$ with morphisms
+$(\beta_v, (\xi_{(v,u)})_u)$ of $\Ext_F(X)$ from the object at $v$ to the
+object at $\beta'_* v$. Condition $(\dagger)$ for $F'$ reads
+\begin{leftdisplay}
+\polout(\beta_v)\, \psi_v &= \tilde\psi_{\beta'_* v}\, \polin'(\beta'_v),
+\end{leftdisplay}
+which says that $\zeta := (\beta', \beta)$ is a morphism of $M$; and
+$(\dagger)$ for each $(\beta_v, (\xi_{(v,u)})_u)$ is $(\dagger)$ for
+$(\zeta, \xi)$ at the leaf $(v, u)$, since $\zeta_{(v,u)}$ has the target
+leaves $(\beta'_* v, (\beta_v)_* u)$ and $\polin''(\zeta_{(v,u)}) =
+\polin((\beta_v)_u)$. Composition is componentwise on both sides, and both
+lie over $\polout'(b')$. A map $(G, a)$ over $I$ acts on both sides by
+$x \mapsto G x$ and $\omega \mapsto a\, \omega$, and the identity natural
+isomorphism of $\Ext_F(G, a)$ leaves the $\psi_v$ unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cartesian}]
+For a morphism $\beta'$ of $\Sh'$ and a leaf $u'$ of its source,
+$\hat\alpha(\beta'_{u'})$ has the source $\hat\alpha u'$ and lies over
+$\polsh(\hat\alpha(\beta'_{u'})) = \alpha(\polsh'(\beta'_{u'})) =
+\alpha\beta'$. By the uniqueness of lifts,
+$\hat\alpha(\beta'_{u'}) = (\alpha\beta')_{\hat\alpha u'}$ and
+$\hat\alpha(\beta'_* u') = (\alpha\beta')_* \hat\alpha u'$. With the
+naturality of $a^{\mathrm{in}}$ this gives
+\begin{leftdisplay}
+\polin'(\beta'_{u'})\, (a^{\mathrm{in}}_{u'})^{-1}
+  &= (a^{\mathrm{in}}_{\beta'_* u'})^{-1}\,
+     \polin\bigl((\alpha\beta')_{\hat\alpha u'}\bigr).
+     \qquad \textup{($\ddagger$)}
+\end{leftdisplay}
+
+(1) Let $(\beta', \xi) \colon (b', x) \to (\tilde b', \tilde x)$ be a
+morphism of $\Ext_{F'}(X)$, $u'$ a leaf of $b'$ and $u := \hat\alpha u'$.
+The family of $\alpha_X(\tilde b', \tilde x)$ has at
+$(\alpha\beta')_* u = \hat\alpha(\beta'_* u')$ the object
+$\tilde x_{\beta'_* u'}$, the target of $\xi_{u'}$; and by $(\dagger)$ and
+$(\ddagger)$,
+\begin{leftdisplay}
+p(\xi_{u'})\, \omega_{u'}\, (a^{\mathrm{in}}_{u'})^{-1}
+  &= \tilde\omega_{\beta'_* u'}\, \polin'(\beta'_{u'})\,
+     (a^{\mathrm{in}}_{u'})^{-1}
+   = \tilde\omega_{\beta'_* u'}\, (a^{\mathrm{in}}_{\beta'_* u'})^{-1}\,
+     \polin\bigl((\alpha\beta')_u\bigr),
+\end{leftdisplay}
+which is $(\dagger)$ for $\alpha_X(\beta', \xi)$ at $u$. $\alpha_X$
+preserves composites and identities, componentwise, and $a^{\mathrm{out}}$
+is natural. Both composites in (1) send $(b', x)$ to
+\begin{leftdisplay}
+\bigl(\alpha b',\ (G x_{\hat\alpha^{-1} u},\
+  a_{x_{\hat\alpha^{-1} u}}\, \omega_{\hat\alpha^{-1} u}\,
+  (a^{\mathrm{in}}_{\hat\alpha^{-1} u})^{-1})_u\bigr)
+\end{leftdisplay}
+and $(\beta', \xi)$ to $(\alpha\beta', (G \xi_{\hat\alpha^{-1} u})_u)$,
+with the natural isomorphism $a^{\mathrm{out}}$.
+
+(2) Let $(G, a) \colon X \to Y$ be a map over $I$. The square of (1) is a
+homotopy pullback when the \emph{comparison functor}, from
+$\Ext_{F'}(X)$ to the groupoid
+$\Ext_{F'}(Y) \times^h_{\Ext_F(Y)} \Ext_F(X)$ of $\alpha_Y$ and
+$\Ext_F(G, a)$, which sends an object $(b', x)$ to
+$(\Ext_{F'}(G, a)(b', x),\ \alpha_X(b', x),\ \mathrm{id})$ and a morphism
+to the pair of its images, is an equivalence.
+
+\emph{The comparison functor is fully faithful.} A morphism from the image
+of $(b', x)$ to that of $(\tilde b', \tilde x)$ is a pair of morphisms
+$(\beta', \xi')$ of $\Ext_{F'}(Y)$ and $(\beta, \xi)$ of $\Ext_F(X)$ with
+$\alpha_Y(\beta', \xi') = \Ext_F(G, a)(\beta, \xi)$, that is, with
+$\beta = \alpha\beta'$ and $\xi'_{u'} = G(\xi_{\hat\alpha u'})$ for every
+leaf $u'$ of $b'$. So it is determined by $\beta'$ and $\xi$. Condition
+$(\dagger)$ for $(\alpha\beta', \xi)$ at $u = \hat\alpha u'$ reads
+\begin{leftdisplay}
+p(\xi_{\hat\alpha u'})\, \omega_{u'}\, (a^{\mathrm{in}}_{u'})^{-1}
+  &= \tilde\omega_{\beta'_* u'}\, (a^{\mathrm{in}}_{\beta'_* u'})^{-1}\,
+     \polin\bigl((\alpha\beta')_{\hat\alpha u'}\bigr);
+\end{leftdisplay}
+by $(\ddagger)$ its right-hand side is
+$\tilde\omega_{\beta'_* u'}\, \polin'(\beta'_{u'})\,
+(a^{\mathrm{in}}_{u'})^{-1}$, and cancelling $(a^{\mathrm{in}}_{u'})^{-1}$
+gives $(\dagger)$ for $(\beta', (\xi_{\hat\alpha u'})_{u'}) \colon
+(b', x) \to (\tilde b', \tilde x)$. Its image under the comparison functor
+is the given pair. So the comparison functor is bijective on hom-sets.
+
+\emph{The comparison functor is essentially surjective.} An object of the
+homotopy pullback is a triple $((b', y), (b, x), (\beta, \xi'))$ with
+$y = (y_{u'}, \omega^y_{u'})_{u'}$, $x = (x_u, \omega^x_u)_u$ and
+$(\beta, \xi') \colon \alpha_Y(b', y) \to \Ext_F(G, a)(b, x)$, so that
+$\beta \colon \alpha b' \to b$ and
+$\xi'_u \colon y_{\hat\alpha^{-1} u} \to G x_{\beta_* u}$ with
+\begin{leftdisplay}
+p(\xi'_u)\, \omega^y_{\hat\alpha^{-1} u}\,
+  (a^{\mathrm{in}}_{\hat\alpha^{-1} u})^{-1}
+  &= a_{x_{\beta_* u}}\, \omega^x_{\beta_* u}\, \polin(\beta_u).
+\end{leftdisplay}
+Put $\hat\omega_{u'} := \omega^x_{\beta_* \hat\alpha u'}\,
+\polin(\beta_{\hat\alpha u'})\, a^{\mathrm{in}}_{u'}$ and
+$\hat x := (x_{\beta_* \hat\alpha u'}, \hat\omega_{u'})_{u'}$. Then
+\begin{leftdisplay}
+\alpha_X(b', \hat x) &= \bigl(\alpha b',\ (x_{\beta_* u},\
+  \omega^x_{\beta_* u}\, \polin(\beta_u))_u\bigr).
+\end{leftdisplay}
+The morphism $(\beta, (\mathrm{id})_u) \colon \alpha_X(b', \hat x) \to
+(b, x)$ satisfies $(\dagger)$ trivially, and
+$(\mathrm{id}_{b'}, ((\xi'_{\hat\alpha u'})^{-1})_{u'}) \colon
+\Ext_{F'}(G, a)(b', \hat x) \to (b', y)$ satisfies it by the displayed
+equation. Since
+\begin{leftdisplay}
+(\beta, \xi') \circ \alpha_Y\bigl(\mathrm{id}_{b'},
+  ((\xi'_{\hat\alpha u'})^{-1})_{u'}\bigr)
+  &= (\beta, (\mathrm{id})_u)
+   = \Ext_F(G, a)\bigl(\beta, (\mathrm{id})_u\bigr),
+\end{leftdisplay}
+the pair of these two morphisms is an isomorphism from the image of
+$(b', \hat x)$ to the given triple.
+
+(3) Let $\alpha$ be fully faithful. A morphism $(\beta, \xi) \colon
+\alpha_X(b', x) \to \alpha_X(\tilde b', \tilde x)$ has
+$\beta = \alpha\beta'$ for exactly one $\beta'$, and as in (2),
+$(\beta', (\xi_{\hat\alpha u'})_{u'})$ is a morphism, the only one that
+$\alpha_X$ sends to $(\beta, \xi)$. Let $\alpha$ be essentially
+surjective, and $(b, x)$ an object of $\Ext_F(X)$, with
+$x = (x_u, \omega^x_u)_u$. Choose $b'$ and an isomorphism
+$\beta \colon \alpha b' \to b$; the object $(b', \hat x)$ defined in (2)
+has the isomorphism $(\beta, (\mathrm{id})_u) \colon \alpha_X(b', \hat x)
+\to (b, x)$. Finally,
+\begin{leftdisplay}
+\bigl(\mathrm{id}_{\alpha b'},\ ((a^{\mathrm{in}}_{\hat\alpha^{-1}
+  u})^{-1})_u\bigr) &\colon \eta_F(\alpha b') \to
+  \alpha_I(\eta_{F'}(b'))
+\end{leftdisplay}
+is an isomorphism, natural in $b'$ by $(\ddagger)$. So $\alpha_I$ is an
+equivalence exactly when $\alpha$ is; if $\alpha$ is one, every $\alpha_X$
+is fully faithful and essentially surjective; and $\alpha_I$ is the case
+$X = I$.
+\end{proof}
+
+\subsubsection{The polynomial of execution}%
+\label{polynomial:app:representation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:representation}]
+\emph{The functor.} By Lemma~\ref{lem:transport}, with the morphisms
+$\omega_v$, the interaction $\omega_*\Gamma$ is accepted on $A$ relative to
+$O$, as $\Gamma$ is, and the map of occurrences restricts to a morphism of
+$\Rc$ from $\res(\Gamma)$ to $\res(\omega_*\Gamma)$. Let
+$((\phi, g), \xi) \colon (\Gamma, x) \to (\Gamma', x')$, so that
+$\xi_v \colon x_v \to x'_{\phi(v)}$ and, by $(\dagger)$,
+$p(\xi_v)\, \omega_v = \omega'_{\phi(v)}\, g_v$. The occurrence map of
+$(\phi, \xi)$ sends $(v, \omega_v(r))$ to
+$(\phi(v), \omega'_{\phi(v)}(g_v(r)))$: it is the occurrence map of
+$(\phi, g)$, read through the frames. So it carries the links of
+$\omega_*\Gamma$ onto those of $\omega'_*\Gamma'$, $(\phi, \xi)$ is an
+isomorphism, and the same identity makes the morphisms of residuals
+natural. $\Phi_X$ preserves composites and identities, componentwise.
+
+\emph{Fully faithful.} An isomorphism $(\phi, h) \colon \omega_*\Gamma \to
+\omega'_*\Gamma'$ of interactions over $X$ determines
+$g_v := \omega'^{-1}_{\phi(v)}\, p(h_v)\, \omega_v$, the only choice that
+satisfies $(\dagger)$. The occurrence map of $(\phi, g)$ is that of
+$(\phi, h)$ read through the frames, so $(\phi, g)$ is an isomorphism of
+shapes, and $((\phi, g), h)$ is the one morphism with the image
+$(\phi, h)$.
+
+\emph{Surjective on objects.} An interaction $\Delta$ over $X$ accepted on
+$A$ relative to $O$, with the objects $x_v$, is
+$\Phi_X(\Gamma, (x_v, \mathrm{id})_v)$, where $\Gamma$ has the instances
+and the links of $\Delta$ and the labelled lists $K_v := p(x_v)$; it is
+accepted by Lemma~\ref{lem:transport}, with identities.
+
+\emph{The rest.} $\Phi_Y(\Pol_{A,O}(G, a)(\Gamma, x))$ and
+$G_*(\omega_*\Gamma)$ both have the instances of $\Gamma$, the objects
+$G(x_v)$, and the links of $\Gamma$ moved by
+$(v, r) \mapsto (v, a_{x_v}(\omega_v(r)))$; both functors send a morphism
+$((\phi, g), \xi)$ to $(\phi, (G \xi_v)_v)$; and both natural isomorphisms
+are restrictions of this map of occurrences. $\Phi_X$ keeps the instances
+and their objects, so it keeps weights and degrees. Finally
+$\Phi_{\Rc}(\eta(\Gamma)) = \Phi_{\Rc}(\Gamma, (K_v, \mathrm{id})_v) =
+\Gamma$, and $\Phi_{\Rc}(\eta(\phi, g)) = \Phi_{\Rc}((\phi, g), (g_v)_v) =
+(\phi, g)$.
+\end{proof}
+
+\subsubsection{Expansion and collapse for fixed obligations}%
+\label{polynomial:app:expand-fixed}
+
+\begin{proof}[End of the proof of Lemma~\ref{lem:expand-fixed}]
+Beyond acceptance, the proof of Proposition~\ref{prop:expand} uses no
+property of the obligations: it shows that $\Expand$ is a functor over
+$\Rc$, with the inverse of the natural isomorphism of
+Lemma~\ref{lem:stages}(3), and that it keeps weights and degrees when $X$
+is a programme. Let $(G, a)$ be a map over $\Rc$. The interactions
+$G_*(\Expand(\Gamma))$ and $\Expand((G_*)_*\Gamma)$ have the same
+instances $(v, u)$, the objects $G(x_u)$, and the links of
+$\Expand(\Gamma)$ moved by the components of $a$; on morphisms both apply
+$G$ at each instance; and both natural isomorphisms send an unlinked
+occurrence $(v, (u, q))$ of $\Gamma$ to $((v, u), a_{x_u}(q))$.
+
+For collapse, let $\Delta \in \Int_{A \cup B,O}(X)$. For each
+$A$-component $D$, $\Delta|_D$ is admissible on $A$, connected and
+solvable, as in the proof of Proposition~\ref{prop:collapse}(1), and
+complete on $A$ relative to $O$, as shown in the proof of acceptance;
+so it lies in $\Int_{A,O}(X)$. By Lemma~\ref{lem:stages},
+$\Collapse(\Delta)$ is connected and solvable, and complete on
+$A \cup B$, hence on $B$, relative to $O$; its links are the links of
+$\Delta$ not on $A$, so it is admissible on $B$ and has no link on $A$.
+The first statement of Proposition~\ref{prop:collapse}(3) holds as before,
+and collapse is a functor as there. The second statement uses
+Lemma~\ref{lem:decomposition}, whose proof needs only that the outer
+links, the links of $\Gamma$, are not on $A$; so it holds on
+$\Int^\circ_{B,O}(\Int_{A,O}(X))$. An isomorphism keeps labels up to
+renaming, hence the symbols of links, so
+$\Int^\circ_{B,O}(\Int_{A,O}(X))$ is a union of components.
+\end{proof}
+
+\subsubsection{Staging is substitution}\label{polynomial:app:substitution}
+
+\begin{proof}[Proof of Theorem~\ref{thm:substitution}(1)]
+Write a morphism of $M$ as $\zeta = ((\phi, g), h)$, with $(\phi, g)$ the
+isomorphism of the outer shapes and $h_v = (\phi_v, g^v)$ the isomorphisms
+of the shapes at the instances. The morphisms of $\Lf_{A \cup B}$ over
+$\varepsilon(\zeta)$ compose as those of $\Lf''$ over $\zeta$, so
+$\hat\varepsilon$ is a functor, and $\polsh \circ \hat\varepsilon =
+\varepsilon \circ \polsh''$. It maps the leaves of $(\Gamma, \delta,
+\psi)$, the pairs $(v, u)$, bijectively onto the instances of
+$\varepsilon(\Gamma, \delta, \psi)$, which are the same pairs. The
+labelled list at the instance $(v, u)$ of $\varepsilon(\Gamma, \delta,
+\psi)$ is the labelled list of $\delta_v$ at $u$, which is
+$\polin''((\Gamma, \delta, \psi), v, u)$; and $\varepsilon(\zeta)$ acts at
+$(v, u)$ by the morphism $g^v_u$ (Definition~\ref{def:expand}), which is
+$\polin''(\zeta_{(v,u)})$. So $\polin \circ \hat\varepsilon = \polin''$,
+with $\polin$ the input functor of $\Pol_{A \cup B}$, and the identity is a
+natural isomorphism; $a^{\mathrm{out}}$ is natural, as the natural
+isomorphism of a map over $\Rc$. So $\varepsilon_{A,B}$ is a cartesian
+morphism.
+
+Let $((\Gamma, \delta, \psi), (x_{(v,u)}, \omega_{(v,u)})_{(v,u)})$ be an
+object of $\Ext_{\Pol_B \circ \Pol_A}(X)$. Following
+Definitions~\ref{def:cartesian} and~\ref{def:expansion-morphism} and
+Theorem~\ref{thm:representation}, both sides of the formula send its image
+under the isomorphism of Lemma~\ref{lem:substitution} to the interaction
+over $X$ with the instances $(v, u)$, the objects $x_{(v,u)}$, the links
+of each $\delta_v$ moved by the $\omega_{(v,u)}$, and the links of
+$\Gamma$, a link at the position $r$ of $K_v$ being attached at
+$((v, u), \omega_{(v,u)}(q))$ for $(u, q) := \psi_v(r)$. On the left,
+$\Theta_X$ keeps the frames and $\Phi^{A \cup B}_X$ moves the links of
+$\varepsilon(\Gamma, \delta, \psi)$; on the right, $\Pol_B(\Phi^A_X)$ moves
+the links of each $\delta_v$ and composes each $\psi_v$ with the natural
+isomorphism of $\Phi^A_X$, $\Phi^B$ attaches the links of $\Gamma$
+accordingly, and $\Expand$ glues. Both sides send the image of a morphism
+$(\zeta, \xi)$, with $\zeta$ as above, to the isomorphism
+$(v, u) \mapsto (\phi(v), \phi_v(u))$ with the morphisms $\xi_{(v,u)}$;
+and both natural isomorphisms send an unlinked occurrence $(v, r)$ of
+$\Gamma$ to $((v, u), \omega_{(v,u)}(q))$, with $(u, q) := \psi_v(r)$.
+Naturality and the homotopy pullbacks are Lemma~\ref{lem:cartesian}(1)
+and~(2), with Lemma~\ref{lem:substitution}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:substitution}]
+(1) Covering holds for every $L$, in particular for the set of all
+expressions, over $\Rc$ itself; apply Theorem~\ref{thm:exactness}.
+(2) Since $W$ is free of $A$ and a literal on $A$ is complementary only to
+literals on $A$, $\Req_A(\ob(W))$ is empty, so
+$X_A = \Int_{A,\ob(X)}(X) = \Int_{A,O}(X)$ as groupoids over $\Rc$. No
+label of $W$ is a literal on $A$, by the representation invariant, so
+Proposition~\ref{prop:sums} gives $\Int_{A,O}(X + W) \simeq X_A + W$ over
+$\Rc$, keeping weights and degrees, and Theorem~\ref{thm:representation}
+gives $X_A + W \simeq \Pol_A(X + W)$. Since $\ob(X_A + W) = O$, we have
+$(X_A + W)_B = \Int_{B,O}(X_A + W)$; the induced equivalence of
+Section~\ref{sec:polynomial-execution} carries the last equivalence to
+$\Int_{B,O}(X_A + W) \simeq \Int_{B,O}(\Pol_A(X + W))$, and
+Theorem~\ref{thm:representation} gives
+$\Int_{B,O}(\Pol_A(X + W)) \simeq \Pol_B(\Pol_A(X + W))$. Let $L$ be the
+set of the renamings of the labels of $X + W$. By the representation
+invariant every literal of $L$ is a renaming of an element of $O$, so a
+literal of $L$ with a partner in $L$ is in $\Req(O)$: $L$ is covering on
+every set of symbols relative to $O$, and $\Theta_{X + W}$ is an
+equivalence by
+Theorem~\ref{thm:exactness}. By Theorem~\ref{thm:substitution}(1) the
+composite is expansion, the instances of $W$ being expanded as lone
+instances, which is how Definition~\ref{def:expand} leaves them. Each step
+keeps weights and degrees.
+\end{proof}
+
+\subsubsection{Unit and coherence}\label{polynomial:app:coherence}
+
+\begin{proof}[Proof of Proposition~\ref{prop:poly-coherence}]
+(1) No link is admissible on $\emptyset$, and a shape is connected, so
+every shape on $\emptyset$ has one instance and no link, and is isomorphic
+to a lone instance by renaming its instance. A lone instance is accepted on
+$\emptyset$: it is solvable, and complete, since nothing is required on
+$\emptyset$. So sending $K$ to its lone instance, and $g$ to
+$(\mathrm{id}, g)$, is a fully faithful and essentially surjective functor
+from $\Rc$ to $\Sh_{\emptyset, O}$, and the identity on positions is a
+natural isomorphism from $K$ to the residual of its lone instance
+(Definition~\ref{def:gluing}). Each shape of either polynomial has one
+leaf, and the labelled list of the leaf of the lone instance of $K$ is
+$K$; so the data of (1) form a cartesian morphism, and by
+Lemma~\ref{lem:cartesian}(3) its induced maps are equivalences. The
+equivalence onto the extension of the identity polynomial sends $x$ to
+$(p(x), (x, \mathrm{id}))$, the induced map sends this to the lone
+instance of $p(x)$ with its leaf filled by $(x, \mathrm{id})$, and $\Phi$
+sends that to the lone instance of $x$. Both maps are natural, by
+Lemma~\ref{lem:cartesian}(1) and directly.
+
+(2) Let
+\begin{leftdisplay}
+\Phi^{A,B,B'}_X &:= \Phi^{B'} \circ \Pol_{B'}\bigl(\Phi^B \circ
+  \Pol_B(\Phi^A_X)\bigr)\\
+  &\colon \Pol_{B'}(\Pol_B(\Pol_A(X))) \to
+  \Int_{B',O}(\Int_{B,O}(\Int_{A,O}(X))),
+\end{leftdisplay}
+the representations taken at the appropriate groupoids; it is an
+equivalence over $\Rc$. Write $\Expand_{A,B}$ for the expansion of
+Lemma~\ref{lem:expand-fixed} for $A$ and $B$, and
+$\Expand^{\Int_{A,O}(X)}_{B,B'}$ for the one for $B$ and $B'$ at the
+groupoid $\Int_{A,O}(X)$. By Theorem~\ref{thm:substitution}(1), applied
+twice, and the naturality of $\Phi$ and of $\Theta$
+(Theorem~\ref{thm:representation}, Lemma~\ref{lem:cartesian}(1)),
+\begin{leftdisplay}
+\Phi \circ \Theta_{A \cup B, B'} \circ \Pol_{B'}(\Theta_{A,B})
+  &= \Expand_{A \cup B, B'} \circ (\Expand_{A,B})_* \circ
+     \Phi^{A,B,B'}_X,\\
+\Phi \circ \Theta_{A, B \cup B'} \circ \Theta_{B, B'}
+  &= \Expand_{A, B \cup B'} \circ \Expand^{\Int_{A,O}(X)}_{B, B'} \circ
+     \Phi^{A,B,B'}_X,
+\end{leftdisplay}
+where $\Phi$ is $\Phi^{A \cup B \cup B'}_X$. These are the two composites
+of Proposition~\ref{prop:coherence}, read for the fixed set $O$ and the
+groupoid $X$; its proof uses nothing about the obligations, so they are
+isomorphic by the renaming, naturally. Since $\Phi$ is fully faithful, the
+renaming lifts to a unique natural isomorphism between the two maps. For
+the units, the same computation, with $\Phi^\emptyset_X \circ \iota_X$
+sending each object to its lone instance, gives
+$\Expand_{\emptyset, A}$ after sending each object of each interaction to
+its lone instance, and $\Expand_{A, \emptyset}$ after sending each
+interaction to its lone instance. These send $\delta$ to $\delta$ with each
+instance $u$ renamed $(u, 1)$ or $(1, u)$, and these renamings lift in the
+same way.
+
+(3) The laws are (1) and (2), and the structure maps are cartesian by
+Theorem~\ref{thm:substitution}(1). By Theorem~\ref{thm:exactness}, every
+$\Theta_{A,B}$ is an equivalence over $\Rc^L$ exactly when $L$ is covering
+on every $A \cap B$ relative to $O$, which includes every set of symbols,
+as $A \cap A = A$. Under completeness every literal is required. For a
+programme, every label with a partner among the labels is required, by the
+representation invariant.
+\end{proof}
+
+\subsubsection{Idempotence}\label{polynomial:app:idempotence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:idempotence}]
+(1) A link on $A$ joins complementary labels with their symbol in $A$, and
+no two labels of $Y$ are such, as $A$ is inert in $Y$; an accepted
+interaction is connected, so it has one instance and no link. Such an
+interaction is accepted: it is solvable, and complete, since no label with
+its symbol in $A$ is in $\Req(O)$. So sending $y$ to its lone instance,
+and $g$ to $(\mathrm{id}, g)$, is fully faithful, and essentially
+surjective up to renaming the instance; and the residual of a lone
+instance is a variant of its labelled list by the identity on positions
+(Definition~\ref{def:gluing}). A map $(G, a)$ over $\Rc$ sends the lone
+instance of $y$ to the lone instance of $G(y)$.
+
+(2) Let $L$ be covering on $A$ relative to $O$. The labels on $A$ of the
+residual of an interaction $\Gamma \in \Int_{A,O}(X)$ are labels of
+survivors on $A$, so none is in $\Req(O)$ (Lemma~\ref{lem:inert}). Two
+complementary ones, in one residual or in two, would be complementary
+literals of $L$ on $A$ neither of which is in $\Req(O)$, which the
+hypothesis excludes. Conversely, let $\ell, \ell' \in L$ be complementary
+on $A$, neither in $\Req(O)$. The labelled list $K$ of the proof of
+Theorem~\ref{thm:exactness} lies over $\Rc^L$; read as a plain programme,
+its lone instance lies in $\Int_{A,O}(K)$, with a residual that is a
+variant of $K$, whose two labels are complementary on $A$.
+
+(3) Inertness is kept by equivalences over $\Rc$, which keep labels up to
+renaming. By (2) and Theorem~\ref{thm:representation}, the values of
+$\Pol_{A,O}$ have $A$ inert, and by (1) and
+Theorem~\ref{thm:representation}, $\Pol_{A,O}(Y) \simeq Y$ for $Y$ with
+$A$ inert. By Theorem~\ref{thm:substitution}(1), $\Theta_{A,A}$ is
+expansion under the representations. By (1), every object of
+$\Int_{A,O}(\Int_{A,O}(X))$ has one instance and no link, and expansion
+sends the lone instance of $\delta$ to $\delta$ with each instance $u$
+renamed $(1, u)$. So $\Theta_{A,A}$ is a quasi-inverse of the equivalence
+of (1) at $\Int_{A,O}(X)$, up to these renamings. Under completeness every
+literal on $A$ is in $\Req(O_{\cp})$, so $A$ is inert in $Y$ exactly when
+no label of $Y$ is a literal on $A$.
+
+(4) Let $\ell, \ell' \in L$ be complementary on $A$, neither in $\Req(O)$,
+and $K = [\ell, \ell'[\nu]]$, read as a plain programme, with one object
+and only its identity. An object of $\Int_{A,O}(K)$ over $[\,]$ links all
+its occurrences. A link joins complementary labels, and two renamings of
+$\ell$, or of $\ell'$, are not complementary, as they have the same sign;
+so each link joins the first position of an instance to the second
+position of an instance. The interaction being connected, its instances
+form one cycle $v_1, \dots, v_k$, with $k \ge 1$, the first position of
+$v_i$ linked to the second of $v_{i+1}$, indices modulo $k$. Each such
+cycle is accepted: the variables of $\ell$ and of $\ell'[\nu]$ are
+disjoint in each instance, so the equations of distinct links have
+disjoint variables, and each is a renaming of the solvable equation of the
+loop $\delta_1$ of the proof of Theorem~\ref{thm:exactness}. An
+automorphism permutes the instances along the cycle,
+with identity morphisms, $K$ being plain; so it is a rotation, its group
+has order $k$, and only the loop, $k = 1$, has the trivial group. In
+$\Int_{A,O}(\Int_{A,O}(K))$, the lone instance of the loop $\delta_1$ and
+the interaction with one instance carrying the lone instance $\delta_0$ of
+$K$ and the link between the two positions of its residual are accepted,
+lie over $[\,]$, have trivial automorphism groups, as $\delta_0$ and
+$\delta_1$ do, and are not isomorphic, as one has a link and the other
+none. An equivalence over $\Rc$ induces a bijection of classes that keeps
+the residuals up to variants and the automorphism groups up to
+isomorphism; by Theorem~\ref{thm:representation} and
+Lemma~\ref{lem:A2}, the two values of $\Pol_{A,O}$ are equivalent over
+$\Rc$ to these groupoids of interactions.
+
+For $K = [\sy c^+, \sy c^-]$, $O = \emptyset$ and $A = \{\sy c\}$, nothing
+is required. The classes of $\Int_{A,O}(K)$ are the cycles above, written
+$\delta_k$, so that $\delta_1$ is the loop, with the residual $[\,]$ and
+$k$ automorphisms, and the paths
+$\Delta_j$, for $j \ge 1$: $j$ instances, the $\sy c^+$ of each linked to
+the $\sy c^-$ of the next, with the residual of the first $\sy c^-$ and
+the last $\sy c^+$ and the trivial group. So the part at $[\,]$ of the
+weights of $\Pol_{A,O}(K)$ is $\sum_{k \ge 1} z^k / k = -\log(1 - z)$.
+Over $[\,]$, an object of $\Int_{A,O}(\Int_{A,O}(K))$ has one instance,
+carrying some $\delta_k$, and no link, or is a cycle of $k' \ge 1$
+instances carrying paths $\Delta_{j_1}, \dots, \Delta_{j_{k'}}$, the
+$\sy c^+$ of each linked to the $\sy c^-$ of the next. The classes of the
+latter correspond to the sequences $(j_1, \dots, j_{k'})$ up to rotation,
+and the automorphism group of a class is the group of the rotations that
+fix its sequence, since the paths have trivial groups. By the
+orbit-stabiliser theorem, the class of an orbit of $\mathbb{Z}/k'$ on the
+sequences has $1/|\Aut| = (\text{size of the orbit})/k'$, so the cycles of
+$k'$ instances contribute $1/k'$ times the sum of $z^{j_1 + \dots +
+j_{k'}}$ over all sequences, and all these cycles contribute
+\begin{leftdisplay}
+\sum_{k' \ge 1} \frac{1}{k'} \Bigl(\sum_{j \ge 1} z^j\Bigr)^{k'}
+  &= -\log\Bigl(1 - \frac{z}{1 - z}\Bigr).
+\end{leftdisplay}
+The total is
+\begin{leftdisplay}
+-\log(1 - z) - \log\Bigl(1 - \frac{z}{1 - z}\Bigr)
+  &= -\log(1 - z) - \log\frac{1 - 2z}{1 - z}\\
+  &= -\log(1 - 2z).
+\end{leftdisplay}
+
+(5) Each instance over $X$ has one occurrence, so a connected interaction
+has one instance and no link, or two instances joined by one link. With
+one instance carrying $[\ell]$ it is not accepted, as $\ell$ is required;
+the link $[\ell] \lk{f} [\ell']$, with $f$ the symbol of $\ell$, is
+accepted, since the arguments of complementary literals, renamed apart,
+unify; with one instance carrying $[\ell']$ it may or may not be accepted.
+So the objects of $\Int_{A,O}(X)$ lie over $[\,]$ or over variants of
+$[\ell']$. A map over $\Rc$ from $X$ would send the object $[\ell]$ to an
+object over a variant of $[\ell]$, and $[\ell']$ is none, having the
+opposite sign, nor is $[\,]$. A map to $X$ would send the object over
+$[\,]$ to an object of $X$ over a labelled list with no position, and $X$
+has none. By Theorem~\ref{thm:representation}, the same holds for
+$\Pol_{A,O}(X)$.
+\end{proof}
+
+\subsubsection{Multiplicities}\label{polynomial:app:multiplicities}
+
+\begin{proof}[Proof of Lemma~\ref{lem:colours}]
+The links of $\omega_*\Gamma$ are those of $\Gamma$ moved by
+$(v, r) \mapsto (v, \omega_v(r))$, and the label of $p(x_v)$ at
+$\omega_v(r)$ is a renaming of the label of $K_v$ at $r$, since $\omega_v$
+is a morphism of $\Rc$. So a link of $\omega_*\Gamma$ is free exactly when
+the link of $\Gamma$ it is moved from is, with the same symbol, and
+$(\omega_*\Gamma, c)$ is an object of $\Int_{m,O}(X)$. In the proof of
+Theorem~\ref{thm:representation}, the occurrence map of
+$\Phi_X((\phi, g), \xi) = (\phi, \xi)$ is that of $(\phi, g)$ read through
+the frames $\omega_v$ and $\omega'_{\phi(v)}$; so $(\phi, \xi)$ keeps
+stage marks exactly when $(\phi, g)$ does. Hence $\Phi^m_X$ is a functor,
+and it is fully faithful, since $\Phi_X$ is and the one morphism of
+$\Pol_{|m|,O}(X)$ that $\Phi_X$ sends to a given morphism keeps stage marks
+when that morphism does. It is surjective on objects: $(\Delta, c)$ is the
+image of the object built from $\Delta$ in that proof, whose shape has the
+links of $\Delta$, here with the marks of $c$, and whose frames are
+identities. Naturality, the weights and degrees, and
+$\Phi^m_{\Rc} \circ \eta = \mathrm{Id}$ follow as there, since every map
+involved carries each mark with its link.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:expand-multiplicities}]
+(1) Forgetting stage marks is a map over $\Rc$ from $\Int_{m,O}(X)$ to
+$\Int_{|m|,O}(X)$, with the identity natural isomorphism, and it changes
+neither the labelled lists nor the links. So Lemma~\ref{lem:expand-fixed},
+with $|m|$ and $|m'|$ in place of $A$ and $B$, makes $\Gamma[\delta]$ an
+object of $\Int_{|m + m'|,O}(X)$, and expansion a functor and a map over
+$\Rc$ that keeps weights and degrees. The labels at the ends of an inner
+link are those that $\delta_v$ has there, and those at the ends of an
+outer link are those at the ends of the link of $\Gamma$ it comes from, as
+in the proof of Lemma~\ref{lem:stages}(1) and~(2), with the identities
+$s_v$. So the free links of $\Gamma[\delta]$ are the free links of the
+$\delta_v$ and those that come from the free links of $\Gamma$, on the
+same symbols. A free link of $\delta_v$ on $f$ has a mark at most $m_f$,
+and a free link $\lambda$ of $\Gamma$ on $f$ has
+$1 \le c'(\lambda) \le m'_f$, so that
+$m_f < m_f + c'(\lambda) \le (m + m')_f$: the marks are stage marks for
+$m + m'$.
+
+An inner link is a link of some $\delta_v$, which is admissible on $|m|$,
+so it is on $|m|$, and it is forced or has a mark at most $m_f$: it is of
+the first stage. An outer link on a symbol $f \in |m|$ joins two unlinked
+occurrences of the $\delta_v$ whose labels have the symbol $f$: survivors
+on $|m|$. By Lemma~\ref{lem:inert} no element of $O$ is complementary to
+their labels, so neither label is in $\Req(O)$; the link is free, with a
+mark greater than $m_f$, and of the second stage. An outer link on a
+symbol not in $|m|$ is of the second stage by definition. Finally, an
+isomorphism $(\phi, h)$ of $\Int_{m',O}(\Int_{m,O}(X))$ keeps $c'$, and
+each $h_v$ keeps $c_v$. $\Expand(\phi, h)$ carries the inner links through
+the $h_v$, and the outer links as $(\phi, h)$ carries the links of
+$\Gamma$ (the proof of Proposition~\ref{prop:expand}); so it keeps stage
+marks.
+
+(2) A forced link on $|m|$ is of the first stage, so a forced link of the
+second stage is on a symbol of $|m'|$ outside $|m|$. A free link $\lambda$
+of the second stage on $f$ either is on $f \notin |m|$, where $m_f = 0$
+and $1 \le c(\lambda) \le m'_f$, or has $m_f < c(\lambda) \le m_f + m'_f$.
+So every link of the second stage is on $|m'|$, and
+$1 \le c(\lambda) - m_f \le m'_f$ for each free one.
+
+$\Delta|_D$ is admissible on $|m|$, as its links are links of $\Delta$ on
+$|m|$; connected, by the definition of a first-stage component; and
+solvable, as its equations are among those of $\Delta$. It is complete on
+$|m|$ relative to $O$: an occurrence of $\Delta|_D$ required on $|m|$ is
+required on $|m + m'|$, so $\Delta$ links it, by a link on the symbol of
+its label, which lies in $|m|$; this link is forced, as one of its labels
+is required, hence of the first stage, and its other end lies in $D$. The
+free links of $\Delta|_D$ are links of the first stage, whose marks are at
+most $m_f$. So $(\Delta|_D, c|_D) \in \Int_{m,O}(X)$.
+
+The ends of a link of the second stage are unlinked in the $\Delta|_D$, as
+the links of $\Delta$ are disjoint, so they are positions of the
+residuals; so $\Gamma := \Collapse(\Delta, c)$, its stage marks forgotten,
+is an interaction over $\Int_{m,O}(X)$. Up to the renaming of each
+instance $u$ of $\Delta$ to $(D, u)$, for its component $D$, $\Delta$ is
+the gluing $\Gamma[\delta]$ with $\delta_D := \Delta|_D$ and the
+identities $s_D$: its inner links are the links of the first stage, and
+its outer links those of the second. By Lemma~\ref{lem:stages}, $\Gamma$
+is connected, solvable and complete on $|m + m'|$, hence on $|m'|$,
+relative to $O$, as $\Delta$ is. It is admissible on $|m'|$, since its
+links are the links of the second stage, with the labels that $\Delta$ has
+at their ends; for the same reason its free links are the free links of
+the second stage, and the marks $c(\lambda) - m_f$ are stage marks on it
+for $m'$. So $\Collapse(\Delta, c) \in \Int_{m',O}(\Int_{m,O}(X))$.
+
+An isomorphism $(\phi, g) \colon (\Delta, c) \to (\Delta', c')$ keeps
+labels up to renaming, hence the symbols of links and which links are
+free, and it keeps stage marks; so it carries the links of the first stage
+onto those of the first stage, and first-stage components onto first-stage
+components. Its restriction to a component $D$ is an isomorphism
+$\Delta|_D \to \Delta'|_{\phi(D)}$ that keeps stage marks, a morphism of
+$\Int_{m,O}(X)$, whose image under $\res$ is the restriction of the
+occurrence map of $(\phi, g)$; so $\Collapse(\phi, g)$ carries the links of
+the second stage of $\Delta$ onto those of $\Delta'$, with their marks.
+Restriction preserves identities and composites.
+
+(3) By the description of $\Delta$ as a gluing in (2),
+$\Expand(\Collapse(\Delta, c))$ is $\Delta$ with each instance $u$ renamed
+$(D, u)$; a free link of the first stage keeps its mark, and a free link
+$\lambda$ of the second stage on $f$ gets $m_f + (c(\lambda) - m_f) =
+c(\lambda)$. By (1), the links of the first stage of
+$\Expand(\Gamma, c')$ are its inner links. As each $\delta_v$ is
+connected, the first-stage components of $\Expand(\Gamma, c')$ are the
+sets $\{(v, u) : u \text{ an instance of } \delta_v\}$, and the
+restriction to the component of $v$ is $(\delta_v, c_v)$ with its
+instances renamed; its links of the second stage are the outer links, at
+the positions of the links of $\Gamma$, each free one with the mark
+$(m_f + c'(\lambda)) - m_f = c'(\lambda)$. So
+$\Collapse(\Expand(\Gamma, c'))$ is $(\Gamma, c')$ with each
+$(\delta_v, c_v)$ replaced by its copy with each instance $u$ renamed
+$(v, u)$. As in Proposition~\ref{prop:collapse}(3), these renamings, with
+identity morphisms, are isomorphisms, natural in $(\Delta, c)$ and in
+$(\Gamma, c')$, and they keep stage marks. So expansion is an equivalence
+of groupoids with the inverse collapse, and by (1) an equivalence over
+$\Rc$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multiplicities}]
+(1) By Lemma~\ref{lem:colours} at the groupoid $\Sh_{m,O}$ over $\Rc$,
+$\Phi^{m'}_{\Sh_{m,O}}$ is an equivalence over $\Rc$, and by
+Lemma~\ref{lem:expand-multiplicities} at $X = \Rc$ so is expansion. So
+$\varepsilon$ is an equivalence of groupoids, and a map over $\Rc$ with the
+natural isomorphism $a^{\mathrm{out}}$. The proof of
+Theorem~\ref{thm:substitution}(1) applies word for word, with $\Phi^m$,
+$\Phi^{m'}$, $\Phi^{m+m'}$ and the expansion of
+Lemma~\ref{lem:expand-multiplicities} in place of $\Phi^A$, $\Phi^B$,
+$\Phi^{A \cup B}$ and the expansion of Lemma~\ref{lem:expand-fixed}: it
+reads the shapes through their instances, labelled lists and links, which
+the marks do not change, and both sides of the formula give each link that
+comes from a $\delta_v$ its mark there, and each link that comes from a
+free link $\lambda$ of the outer shape on $f$ the mark $m_f + c'(\lambda)$.
+So $\varepsilon_{m,m'}$ is a cartesian morphism, and the formula holds. By
+Lemma~\ref{lem:cartesian}(3) every $\Theta^{m,m'}_X$ is an equivalence,
+and by Lemma~\ref{lem:cartesian}(1) and~(2), with
+Lemma~\ref{lem:substitution}, it is natural, with homotopy pullbacks as
+naturality squares. It keeps the objects of $X$ at the leaves, so it keeps
+weights and degrees.
+
+(2) is Proposition~\ref{prop:poly-coherence}(1), since
+$\Pol_0 = \Pol_{\emptyset,O}$.
+
+(3) Let
+\begin{leftdisplay}
+\Phi^{m,m',m''}_X &:= \Phi^{m''} \circ \Pol_{m''}\bigl(\Phi^{m'} \circ
+  \Pol_{m'}(\Phi^m_X)\bigr),
+\end{leftdisplay}
+the equivalence onto $\Int_{m'',O}(\Int_{m',O}(\Int_{m,O}(X)))$ built
+from the representations taken at the appropriate groupoids, and write
+$\Expand_{m,m'}$ for the expansion of
+Lemma~\ref{lem:expand-multiplicities}. As in the proof of
+Proposition~\ref{prop:poly-coherence}(2), by (1) applied twice and the
+naturality of the representations and of $\Theta$
+(Lemma~\ref{lem:colours} and (1)), the two maps followed by
+$\Phi^{m+m'+m''}_X$ are
+\begin{leftdisplay}
+&\Expand_{m+m',m''} \circ (\Expand_{m,m'})_* \circ \Phi^{m,m',m''}_X
+  \quad\text{and}\\
+&\Expand_{m,m'+m''} \circ \Expand^{\Int_{m,O}(X)}_{m',m''} \circ
+  \Phi^{m,m',m''}_X.
+\end{leftdisplay}
+With the marks forgotten, these are the two composites of
+Proposition~\ref{prop:coherence}, read for the fixed set $O$ and the
+groupoid $X$, whose proof uses nothing about the obligations: they differ
+by the renaming $(\bar v, (v, u)) \mapsto ((\bar v, v), u)$, which is an
+isomorphism, natural in the object. It keeps stage marks. Let an object of
+$\Int_{m'',O}(\Int_{m',O}(\Int_{m,O}(X)))$ be $(\Gamma, c'')$, whose
+instances $\bar v$ carry $(\Gamma_{\bar v}, c'_{\bar v})$, whose instances
+$v$ carry $(\delta_{\bar v,v}, c_{\bar v,v})$. Both composites give a free
+link that comes from a link $\lambda$ of $\delta_{\bar v,v}$ the mark
+$c_{\bar v,v}(\lambda)$, one that comes from a link $\lambda$ of
+$\Gamma_{\bar v}$ on $f$ the mark $m_f + c'_{\bar v}(\lambda)$, and one
+that comes from a link $\lambda$ of $\Gamma$ on $f$ the mark
+$m_f + m'_f + c''(\lambda)$: the first composite as
+$(m + m')_f + c''(\lambda)$, the second as
+$m_f + (m'_f + c''(\lambda))$. Since $\Phi^{m+m'+m''}_X$ is fully
+faithful, the renaming lifts to a unique natural isomorphism between the
+two maps. For the units, the same computation, with
+$\Phi^0_X \circ \iota_X$ sending each object to its lone instance, gives
+$\Expand_{0,m}$ after sending each object of each interaction to its lone
+instance, and $\Expand_{m,0}$ after sending each interaction to its lone
+instance. These send $(\delta, c)$ to $\delta$ with each instance $u$
+renamed $(u, 1)$ or $(1, u)$, with the marks $0 + c(\lambda)$ or
+$c(\lambda)$, and these renamings lift in the same way.
+
+(4) The laws are (2) and (3). The structure maps are cartesian
+transformations by (1), and equivalences by (1) and (2). As in the proof
+of Proposition~\ref{prop:coherence}, under the representations every
+composite of these maps sends an object to an interaction with the same
+leaves, objects, morphisms, links and stage marks, and differs from any
+other only by how the names of the leaves are bracketed; any two
+composites of renamings between the same two bracketings are the same
+renaming, and so are their lifts, as $\Phi^{m+m'+m''}_X$ is fully
+faithful.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:two-stages}]
+(1) Let $m := 1_A + 1_B$, so that $|m| = A \cup B$, and $m$ is $2$ on
+$A \cap B$ and $1$ on the rest of $A \cup B$. Stage marks on
+$\Delta \in \Int_{A \cup B,O}(X)$ for $m$ give each free link on $A \cap B$
+the mark $1$ or $2$ and every other free link the mark $1$, so they are
+determined by the set $\Lambda$ of the links marked $2$, which may be any
+subset of $\mathrm{fr}(\Delta)$; and an isomorphism keeps the marks exactly
+when its occurrence map carries $\Lambda$ onto $\Lambda'$. So
+$\mathcal{T}(X)$ is $\Int_{m,O}(X)$, up to this bijection, and by
+Lemma~\ref{lem:colours} and Theorem~\ref{thm:multiplicities}(1),
+\begin{leftdisplay}
+\Pol_B(\Pol_A(X)) = \Pol_{1_B}(\Pol_{1_A}(X)) &\simeq \Pol_m(X) \simeq
+  \Int_{m,O}(X),
+\end{leftdisplay}
+naturally in $X$, keeping weights and degrees. In the expansion of
+Lemma~\ref{lem:expand-multiplicities}, with $1_A$ and $1_B$, every free
+inner link has the mark $1$, and a free outer link on $f$ the mark
+$(1_A)_f + 1$, which is $2$ exactly when $f \in A$; and the outer links on
+$A$ are free (Theorem~\ref{thm:substitution}(3)). So $\Lambda$ is the set
+of the links that come from the links on $A$ of the outer shape, which is
+empty exactly for the shapes of $M^\circ$.
+
+(2) Every pair $(\Delta', \Lambda')$ with an isomorphism
+$\xi \colon \Delta' \to \Delta$ is isomorphic, by $\xi$, to
+$(\Delta, \xi(\Lambda'))$, and $(\Delta, \Lambda_1) \cong (\Delta,
+\Lambda_2)$ exactly when an automorphism of $\Delta$ carries $\Lambda_1$
+onto $\Lambda_2$. Isomorphisms keep free links and their symbols, so
+$\Aut(\Delta)$ permutes the $2^{|\mathrm{fr}(\Delta)|}$ subsets of
+$\mathrm{fr}(\Delta)$; the classes in question are its orbits, and
+$\Aut(\Delta, \Lambda)$ is the stabiliser of $\Lambda$. By the
+orbit-stabiliser theorem, the sum is the sum over the orbits of the size of
+the orbit divided by $|\Aut(\Delta)|$, which is
+$2^{|\mathrm{fr}(\Delta)|} / |\Aut(\Delta)|$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:forgetting-colours}]
+(1) The morphisms of $\Sh_{m,O}$ are morphisms of $\Sh_{|m|,O}$, and
+$\Lf_{m,O}$ has over each of them the morphisms that $\Lf_{|m|,O}$ has; so
+the two functors are well defined, they commute with $\polsh$, and the
+leaves of $(\Gamma, c)$ are mapped bijectively onto those of $\Gamma$, with
+the same labelled lists and residual. The functor on shapes is faithful,
+and surjective on objects, since the mark $1$ on every free link is a
+choice of stage marks: every free link of a shape on $|m|$ is on a symbol
+$f$ with $m_f \ge 1$. By Definition~\ref{def:cartesian},
+$\Phi^{|m|}_X \circ (U_m)_X$ and $\Phi^m_X$ followed by forgetting stage
+marks both send $((\Gamma, c), (x_v, \omega_v)_v)$ to $\omega_*\Gamma$.
+
+(2) (a) implies (b): a free link of a shape over $\Rc^L$, on a symbol $f$,
+joins two complementary labels, renamings of literals of $L$, hence in
+$L$, with the symbol $f$, neither in $\Req(O)$; by (a), $m_f \le 1$.
+(b) implies (c): every free link of a shape is on a symbol of $|m|$, where
+$m$ is then $1$, so each shape has exactly one choice of stage marks,
+which every isomorphism keeps, and $U_m$ is an isomorphism on shapes; by
+Lemma~\ref{lem:cartesian}(3) every induced map is an equivalence.
+(c) implies (d). (d) implies (a): suppose that $\ell, \ell' \in L$ are
+complementary, on a symbol $f$ with $m_f \ge 2$, and that neither is in
+$\Req(O)$. With $K := [\ell, \ell'[\nu]]$ as in the proof of
+Theorem~\ref{thm:exactness}, the interaction $\delta_1$ with one instance
+of $K$ and the link between its two positions is a shape on $|m|$ over
+$\Rc^L$, as $f \in |m|$, and its link is free. It has two choices of stage
+marks, $c_1$ and $c_2$, with the marks $1$ and $2$. The identity of
+$\delta_1$ is a morphism from $U_m(\delta_1, c_1)$ to
+$U_m(\delta_1, c_2)$, and it is the image of no morphism, since the only
+candidate is the identity, which does not keep stage marks. So the functor
+of $U_m$ on shapes is not full, and by Lemma~\ref{lem:cartesian}(3) its
+induced map at $\Rc^L$ is not an equivalence.
+
+(3) Under the identifications of $\Pol_{1_A}$ with $\Pol_A$ and of
+$\Pol_{1_B}$ with $\Pol_B$, $\Phi^{1_B}$ is $\Phi^B$, and forgetting the
+stage marks of the expansion of Lemma~\ref{lem:expand-multiplicities} gives
+the expansion of Lemma~\ref{lem:expand-fixed}. So forgetting the stage
+marks of the functor on shapes of $\varepsilon_{1_A,1_B}$ gives
+$\varepsilon$; the two morphisms have the same $\hat\varepsilon$ on leaves
+and the same $a^{\mathrm{out}}$, and $U_{1_A+1_B}$ has identity natural
+isomorphisms. By the formula of Definition~\ref{def:cartesian}, the
+induced maps compose, which gives
+$\Theta_{A,B} = (U_{1_A+1_B})_X \circ \Theta^{1_A,1_B}_X$. Both units are
+that of Proposition~\ref{prop:poly-coherence}(1), as
+$\Pol_{0,O} = \Pol_{\emptyset,O}$.
+
+(4) For a functor $V$ into $\Sh_{A \cup B}$, let $\Fact_V(\Delta)$ be the
+groupoid of the pairs $(b, \xi)$ of an object $b$ of its source and an
+isomorphism $\xi \colon V(b) \to \Delta$, whose morphisms
+$(b, \xi) \to (\tilde b, \tilde\xi)$ are the morphisms
+$\zeta \colon b \to \tilde b$ with $\tilde\xi \circ V(\zeta) = \xi$; so
+$\Fact(\Delta) = \Fact_\varepsilon(\Delta)$. Write $U := U_{1_A+1_B}$ and
+$\varepsilon'$ for the functor on shapes of $\varepsilon_{1_A,1_B}$, an
+equivalence (Theorem~\ref{thm:multiplicities}(1)); by (3),
+$\varepsilon = U \circ \varepsilon'$. Sending $(b, \xi)$ to
+$(\varepsilon'(b), \xi)$ is therefore an equivalence from
+$\Fact(\Delta)$ onto $\Fact_U(\Delta)$: it is fully faithful because
+$\varepsilon'$ is, and an object $(\tilde b, \tilde\xi)$ of
+$\Fact_U(\Delta)$, with an isomorphism
+$\zeta \colon \varepsilon'(b) \to \tilde b$, receives the isomorphism
+$\zeta$ from the image of $(b, \tilde\xi \circ U(\zeta))$. An
+object of $\Fact_U(\Delta)$, a pair $((\Delta', c), \xi)$ with
+$\xi \colon \Delta' \to \Delta$, is isomorphic by $\xi$ to
+$((\Delta, \xi_* c), \mathrm{id})$, where $\xi_* c$ moves each mark along
+$\xi$; and a morphism $((\Delta, c_1), \mathrm{id}) \to ((\Delta, c_2),
+\mathrm{id})$ is a morphism $\zeta$ with $U(\zeta) = \mathrm{id}_\Delta$,
+so it is the identity of $\Delta$, which is a morphism exactly when
+$c_1 = c_2$. So $\Fact_U(\Delta)$ is equivalent to the discrete groupoid
+on the choices of stage marks on $\Delta$ for $1_A + 1_B$, which are the
+subsets of $\mathrm{fr}(\Delta)$, by the proof of
+Corollary~\ref{cor:two-stages}(1).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:counting-stages}]
+(1) Isomorphisms keep free links and their symbols, so $\Aut(\Delta)$
+permutes the $N_m(\Delta)$ choices of stage marks on $\Delta$. A pair
+$(\Delta', c)$ with an isomorphism $\xi \colon \Delta' \to \Delta$ is
+isomorphic by $\xi$ to $(\Delta, \xi_* c)$, where $\xi_* c$ moves each mark
+along $\xi$; $(\Delta, c_1) \cong (\Delta, c_2)$ exactly when an
+automorphism of $\Delta$ carries $c_1$ to $c_2$; and $\Aut(\Delta, c)$ is
+the stabiliser of $c$. By the orbit-stabiliser theorem the sum is the sum,
+over the orbits, of the size of the orbit divided by $|\Aut(\Delta)|$,
+which is $N_m(\Delta) / |\Aut(\Delta)|$.
+
+For the weights, let first $n = 0$. Then $m = 0$, no execution is applied
+to $X$, an interaction accepted on $\emptyset$ has no link, so that
+$N_0(\Delta) = 1$, and $X \simeq \Int_{\emptyset,O}(X)$ over $\Rc$,
+keeping weights and degrees, by Proposition~\ref{prop:poly-coherence}(1)
+and Theorem~\ref{thm:representation}. Let $n \ge 1$. By
+Theorem~\ref{thm:multiplicities}(1), applied $n - 1$ times, and
+Lemma~\ref{lem:extension}(1),
+$\Pol_{A_n}(\cdots \Pol_{A_1}(X) \cdots) \simeq \Pol_m(X)$ over $\Rc$, and
+$\Pol_m(X) \simeq \Int_{m,O}(X)$ by Lemma~\ref{lem:colours}; these
+equivalences keep weights and degrees, as the extension of a map that
+keeps them does, the weights being products and the degrees sums over the
+leaves. An equivalence over $\Rc$ keeps the classes, the automorphism
+groups up to isomorphism and the residuals up to variants. The hom-sets of
+$X$ are finite, so every automorphism group is finite; the pair
+$(\Delta', c)$ has the weight, degree and residual of $\Delta'$; and
+regrouping the classes of $\Int_{m,O}(X)$ by the classes of
+$\Int_{|m|,O}(X)$ below them gives the claim, as sums of nonnegative real
+numbers or infinity may be regrouped. A free link $\lambda$ has
+$m_{\sym(\lambda)}$ marks, the number of stages that contain
+$\sym(\lambda)$; for two stages this is $2$ on $A \cap B$ and $1$
+elsewhere.
+
+(2) By the proof of Theorem~\ref{thm:idempotence}(4), the classes of
+$\Int_{A,O}(K)$ over $[\,]$ are the cycles of $k \ge 1$ instances and $k$
+links, of degree $k$ and weight $1$, whose automorphism groups have order
+$k$. Their links join $\ell$ to $\ell'[\nu]$, so they are free, on a
+symbol where $n 1_A$ is $n$: each cycle has $n^k$ choices of stage marks
+for $n 1_A$. By~(1), with $A_1 = \dots = A_n := A$ and $m = n 1_A$, the
+part at $[\,]$ of the weights of $\Pol_{A,O}$ applied $n$ times to $K$ is
+$\sum_{k \ge 1} n^k z^k / k = -\log(1 - nz)$.
+\end{proof}
+
+\subsubsection{Each property is needed}\label{polynomial:app:witnesses}
+
+\paragraph{Where each property is used.} We name three steps of the proof
+of Lemma~\ref{lem:expand-fixed}. In step~(E), $\Expand(\Gamma)$ lies in $\Int_{A \cup B,O}(X)$, and $\Expand$
+is a functor over $\Rc$; in step~(C), $\Collapse(\Delta)$ lies in
+$\Int^\circ_{B,O}(\Int_{A,O}(X))$, and $\Collapse$ is a functor; in
+step~(R), the two composites are isomorphic to the identities. The
+properties of Section~\ref{sec:staging-uses} are used as follows.
+\begin{enumerate}
+\item[\textup{(S1)}] Definition~\ref{def:polynomial-execution}, whose shapes,
+  the interactions over $\Rc$ accepted relative to $O$, serve every
+  groupoid $X$ (Theorem~\ref{thm:representation}); step~(E), where
+  Lemma~\ref{lem:inert}, applied to each $\delta_v$ at $O$, shows that no
+  survivor on $A$ of $\delta_v$ is required on $A \cup B$ relative to $O$;
+  step~(C), where $\Delta|_D$ is complete relative to the set relative to
+  which $\Delta$ is (Proposition~\ref{prop:collapse}(1));
+  Theorem~\ref{thm:substitution}(3); and Theorem~\ref{thm:exactness}, whose
+  condition~(a) reads the requirement of that set.
+\item[\textup{(S2)}] Lemma~\ref{lem:stages}(3), where the renamings $\nu_v$
+  have disjoint images, and so do the $\nu'_v$, so that a substitution can
+  be defined piece by piece (Appendix~\ref{staging:app:stages}); hence
+  steps~(E) and~(C), where gluings and collapses are solvable, and the
+  morphisms of residuals of step~(E) and of
+  Theorem~\ref{thm:substitution}(1). Lemma~\ref{lem:transport} uses it to
+  combine the renamings of the instances into one; hence
+  Theorem~\ref{thm:representation}, through which
+  Theorem~\ref{thm:substitution} reads shapes as interactions.
+\item[\textup{(S3)}] The residual functor (Proposition~\ref{prop:groupoid}),
+  the map to $\Rc$ of the polynomial of execution
+  (Definition~\ref{def:polynomial-execution}); and
+  Lemma~\ref{lem:stages}(3), where the substitutions $\sigma_v$, $\sigma$
+  and $\sigma'$ exist because the unifiers $\theta_v$, $\theta'$ and
+  $\theta$ there are principal; hence step~(C), where collapses are
+  solvable, and the morphisms of residuals of step~(E) and of
+  Theorem~\ref{thm:substitution}(1).
+\item[\textup{(S4)}] Lemma~\ref{lem:stages}(2), hence step~(E), where
+  expansions are connected; Definition~\ref{def:collapse} and
+  Proposition~\ref{prop:collapse}(1), where the instances of a collapse are
+  the $A$-components and each $\Delta|_D$ is connected, hence step~(C);
+  Lemma~\ref{lem:decomposition}, where the instances of each $\delta_v$
+  form one $A$-component, hence step~(R); and the unit,
+  Proposition~\ref{prop:poly-coherence}(1), where an interaction accepted
+  on $\emptyset$, having no link, has one instance.
+\item[\textup{(S5)}] Lemma~\ref{lem:inert}, where a survivor on $A$ would be
+  required on $A$ if its label were in $\Req(O)$;
+  Lemma~\ref{lem:stages}(4); hence step~(E), where every occurrence of
+  $\Gamma$ required on $A \cup B$ has its symbol in $B$;
+  Proposition~\ref{prop:collapse}(1) and~(2), where an occurrence required
+  on $A$, or on $B$, is required on $A \cup B$, so that $\Delta$ links it;
+  hence step~(C); and Theorem~\ref{thm:substitution}(3).
+\item[\textup{(S6)}] Lemma~\ref{lem:stages}(1), (2) and~(4), which compare the
+  labels of corresponding occurrences; Lemma~\ref{lem:inert}, carried to
+  the second stage: a position of $\res(\delta_v)$ has the label of its
+  survivor, so it is not required there either; hence steps~(E) and~(C);
+  Theorem~\ref{thm:substitution}(2), where isomorphisms keep the symbols of
+  links, so that $M^\circ$ and $M^{\mathrm{sur}}$ are unions of components;
+  and Theorem~\ref{thm:substitution}(3).
+\item[\textup{(S7)}] Theorem~\ref{thm:exactness} only, where it gives~(b): no
+  shape lies in $M^{\mathrm{sur}}$. Lemma~\ref{lem:expand-fixed} and
+  Theorem~\ref{thm:substitution} do not use it, and the implication
+  from~(d) to~(a) shows that it is needed.
+\item[\textup{(S8)}] Step~(E), where $\Expand(\phi, h)$ is built from the
+  morphisms $h_v$ of $\Int_{A,O}(X)$; step~(C), where $\Collapse$ restricts
+  an isomorphism of $\Delta$ to each $A$-component, and the restriction
+  must be a morphism of $\Int_{A,O}(X)$; step~(R); and
+  Theorem~\ref{thm:substitution}(2), where $M = \Pol_B(\Sh_A)$ reads
+  $\Sh_A$ with all its isomorphisms and $\varepsilon$ is fully faithful on
+  $M^\circ$.
+\end{enumerate}
+
+\begin{proof}[Proof of Proposition~\ref{prop:staging-witnesses}]
+\emph{The other properties.} One set of expressions serves the three
+executions in every item but~(1). Variables are renamed apart in every
+item but~(2); unification is syntactic, with principal unifiers, in every
+item but~(3); acceptance asks for connectedness in every item but~(4), and
+reads requirement as in Definition~\ref{def:interaction} in every item
+but~(5); residuals keep their labels in every item but~(6). In every item
+but~(7), $A \cap B$ is empty, so every set of expressions closed under
+renaming is covering on $A \cap B$ relative to $O$, and (S7) holds. In
+every item but~(3) and~(8), the second stage executes $\Int_{A,O}(X)$
+itself; in~(3), every class of the first stage has a trivial group, as
+shown below, so the interactions chosen carry all the isomorphisms of
+their classes. Items~(1) and~(7) keep our calculus.
+
+(1) $O_1$ has no literal with the symbol $\sy c$ and the sign $-$, so the
+label $\sy c^+$, the only literal on $\sy c$ in $X$, is not in
+$\Req(O_1)$; and no link on $\sy c$ is possible. So the first stage has
+two classes, the lone instances of $[\sy c^+, \sy e^+]$ and of
+$[\sy e^-, \sy a]$, whose residuals are these lists. In the second stage,
+$\sy e^+$ and $\sy e^-$ are in $\Req(O_2)$, so every occurrence on
+$\sy e$ must be linked. Each of the two residuals has one literal on
+$\sy e$, so an accepted interaction has one instance of each, linked on
+$\sy e$. It is admissible on $B$, connected, solvable, as its equation is
+$\nil \eqd \nil$, and complete, since $\sy c^+$ is not on $B$ and $\sy a$
+is a term. This is the one class; its residual is $[\sy c^+, \sy a]$ and
+its link is on $\sy e$. In the direct execution,
+$\sy c^+ \in \Req_{A \cup B}(O_2)$, since $\sy c^- \in O_2$, and no label
+of $X$ is a literal with the symbol $\sy c$ and the sign $-$; so no
+accepted interaction has an instance of $[\sy c^+, \sy e^+]$. Then the
+required $\sy e^-$ of an instance of $[\sy e^-, \sy a]$ has no partner,
+and the direct execution is empty.
+
+(2) Under completeness every literal is required. In the first stage, each
+instance has exactly one literal on $\sy c$, which must be linked on
+$\sy c$. So an accepted interaction is an instance of
+$[\sy c^+(x), \sy e^+]$ or of $[\sy c^+(x), \sy e^-]$ linked to an
+instance of $[\sy c^-(t)]$, for $t \in \{\sy a, \sy b\}$, with the
+equation $x \eqd t$, the principal unifier that sends $x$ to $t$, and the
+residual $[\sy e^+]$ or $[\sy e^-]$. These four classes have trivial
+groups, as their two instances carry distinct lists. In the second stage
+each residual has one literal, on $\sy e$, which must be linked; so an
+accepted interaction is an instance carrying a class with the residual
+$[\sy e^+]$ linked on $\sy e$ to one carrying a class with the residual
+$[\sy e^-]$. Each of the four such pairs is solvable and accepted, with
+the residual $[\,]$ and its link on $\sy e$, and no two are isomorphic,
+since an isomorphism carries each instance to one carrying an isomorphic
+class. In the direct execution every occurrence is linked. The links on
+$\sy e$ join the $\sy e^+$ of an instance of $[\sy c^+(x), \sy e^+]$ to
+the $\sy e^-$ of an instance of $[\sy c^+(x), \sy e^-]$, and the links on
+$\sy c$ join each of these to an instance of some $[\sy c^-(t)]$, which
+has no other literal. So the instances of the first two lists have two
+links each and the others one, and a connected accepted interaction has
+exactly four instances, of $[\sy c^-(t)]$, $[\sy c^+(x), \sy e^+]$,
+$[\sy c^+(x), \sy e^-]$ and $[\sy c^-(t')]$ in this order along its links.
+Without renaming apart, both literals $\sy c^+(x)$ carry the same variable
+$x$, so the equations $x \eqd t$ and $x \eqd t'$ are solvable together
+exactly when $t = t'$: two classes, both over $[\,]$. With renaming apart,
+the equations $x_v \eqd t$ and $x_{v'} \eqd t'$, at the instances $v$ and
+$v'$ of the first two lists, are always solvable, and the direct execution
+has four classes too.
+
+(3) Two facts about $\approx$. (i) A symbol $f$ is equivalent only to
+itself: the relation that holds between two terms when both are $f$ or
+neither is, is an equivalence relation, respected by pairing, and it holds
+between $\sy g(t, t')$ and $\sy g(t', t)$, which are pairs; so it contains
+$\approx$. (ii) Equivalent terms have the same multiset of leaves, the
+symbols and variables that occur in them, counted with multiplicity: by
+the same argument, since the leaves of a pair are those of its two terms
+together, and $\sy g(t, t')$ and $\sy g(t', t)$ have the same leaves. Now
+$\sy g(t, t') = (\sy g, (t, (t', \nil)))$. If
+$\sy g(t, t') \approx \sy g(\sy a, \sy b)$, then by~(ii) $t$ and $t'$ have
+one leaf each, and these are $\sy a$ and $\sy b$ in some order; and
+$\sy g(\sy a, \sy b) \approx \sy g(\sy b, \sy a)$. So a substitution
+$\tau$ unifies $\sy g(x_v, y_v) \eqd \sy g(\sy a, \sy b)$ exactly when
+$(x_v[\tau], y_v[\tau])$ is $(\sy a, \sy b)$ or $(\sy b, \sy a)$. This
+equation has no principal unifier, so (S3) fails: a principal unifier
+$\theta$ is a unifier, so $x_v[\theta]$ is $\sy a$ or $\sy b$, and every
+unifier $\tau$ would have $x_v[\tau] \approx x_v[\theta\sigma] =
+x_v[\theta]$ for some $\sigma$, hence $x_v[\tau] = x_v[\theta]$ by~(i);
+but there are unifiers with $x_v[\tau] = \sy a$ and with
+$x_v[\tau] = \sy b$.
+
+Under completeness every literal is required. In the first stage the
+literals on $\sy c$ must be linked, each instance has at most one, and
+$\sy c^+(\sy g(x, y))$ is complementary to $\sy c^-(\sy g(\sy a, \sy b))$;
+so the classes are
+$\delta := [\sy c^+(\sy g(x, y)), \sy e^+(x)] \lk{\sy c}
+[\sy c^-(\sy g(\sy a, \sy b))]$ and the lone instances of
+$[\sy e^-(\sy a)]$ and of $[\sy e^-(\sy b)]$, all with trivial groups.
+Whatever interaction is chosen in the class of $\delta$, and whatever
+unifier $\tau$ is chosen for it, its residual is
+$[(\sy e^+(t_0) \mid \sy e^+(x))]$ with $t_0 := x_v[\tau] \in
+\{\sy a, \sy b\}$, for its instance $v$ of the first list; the other two
+residuals are the ground lists themselves. In the second stage the
+literals on $\sy e$ must be linked, and a link from $\sy e^+(t_0)$ to
+$\sy e^-(t)$ gives the equation $t_0 \eqd t$, which is solvable exactly
+when $t = t_0$, by~(i). So the one class links the first residual to
+$[\sy e^-(t_0)]$; its residual is $[\,]$ and its link is on $\sy e$. In
+the direct execution every occurrence is linked; an accepted interaction
+is an instance $v$ of the first list linked on $\sy c$ to an instance of
+the second and on $\sy e$ to an instance of some $[\sy e^-(t)]$, as these
+have one literal each, with the equations
+$\sy g(x_v, y_v) \eqd \sy g(\sy a, \sy b)$ and $x_v \eqd t$. For each
+$t \in \{\sy a, \sy b\}$ they are solved by sending $x_v$ to $t$ and $y_v$
+to the other constant: two classes, over $[\,]$.
+
+(4) Without connectedness, an interaction over $X$ is accepted on
+$\emptyset$ exactly when it has no link: it is then solvable, and nothing
+is required on $\emptyset$. So the first stage, and the direct execution,
+have one class for each $n \ge 1$, of $n$ instances and no link, with the
+residual $[\sy d, \dots, \sy d]$ with $n$ positions; over
+$[\sy d, \sy d]$ the direct execution has the one class of two instances.
+An accepted interaction of the second stage has instances carrying classes
+of $n_1, \dots, n_k$ instances, no link, and a residual with
+$n_1 + \dots + n_k$ positions. Over $[\sy d, \sy d]$ it is one instance
+carrying the class of two instances, or two instances each carrying the
+class of one: two classes, as an isomorphism keeps the number of
+instances.
+
+(5) Under completeness and the change, an interaction accepted on $A$
+links every literal occurrence, by links on $\sy c$. An instance of
+$[\sy c^+, \sy e^+]$ or of $[\sy e^-]$ has a literal on $\sy e$, which no
+such link can link, and an instance of $[\sy c^-]$ can be linked only to
+the $\sy c^+$ of an instance of $[\sy c^+, \sy e^+]$. So the first stage
+is empty, and so is the second. On $A \cup B$, the interaction in which an
+instance of $[\sy c^+, \sy e^+]$ is linked on $\sy c$ to an instance of
+$[\sy c^-]$ and on $\sy e$ to an instance of $[\sy e^-]$ links every
+occurrence, and is connected and solvable: a class over $[\,]$, and the
+only one. Without the change, the first stage would accept
+$[\sy c^+, \sy e^+] \lk{\sy c} [\sy c^-]$, whose residual $[\sy e^+]$ the
+second stage links to $[\sy e^-]$.
+
+(6) Here $O = \{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a), \sy e^-(\sy b)\}$,
+and every label of $X$ is in $\Req(O)$: $\sy c^-(x)$ and $\sy c^+(\sy a)$
+are complementary, and so are $\sy e^+(x)$ and $\sy e^-(\sy b)$. In the
+first stage, an accepted interaction with an instance of
+$[\sy c^-(x), \sy e^+(x)]$ or of $[\sy c^+(\sy a)]$ links its literal on
+$\sy c$, and each instance has at most one. So the classes are
+$\delta := [\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]$, with the
+principal unifier that sends $x_v$ to $\sy a$, and the lone instance of
+$[\sy e^-(\sy b)]$, whose literal is not on $A$; both have trivial groups.
+Under the change, $\res(\delta) = [(\sy e^+(\sy a) \mid \sy e^+(\sy a))]$.
+In the second stage, $\sy e^+(\sy a)$ is not in $\Req(O)$, since the only
+literal of $O$ with the symbol $\sy e$ and the sign $-$ is
+$\sy e^-(\sy b)$, and $\sy a$ and $\sy b$ have no common instance;
+$\sy e^-(\sy b)$ is in $\Req(O)$; and the labels $\sy e^+(\sy a)$ and
+$\sy e^-(\sy b)$ are not complementary, so no link joins them. So the one
+class is the lone instance of $\res(\delta)$, over $[\sy e^+(\sy a)]$, with
+no link. In the direct execution, an accepted interaction with an instance
+of $[\sy c^-(x), \sy e^+(x)]$ links its two literals, which are required,
+to $\sy c^+(\sy a)$ and to $\sy e^-(\sy b)$, their only partners among the
+labels, and the equations $x_v \eqd \sy a$ and $x_v \eqd \sy b$ have no
+unifier; and the required literal of an instance of $[\sy c^+(\sy a)]$ or
+of $[\sy e^-(\sy b)]$ can be linked only to an instance of
+$[\sy c^-(x), \sy e^+(x)]$. So the direct execution is empty. With the
+labels kept, $\res(\delta)$ has the label $\sy e^+(x)$, which is required,
+and its only possible link gives the equation $\sy a \eqd \sy b$; the
+two-stage execution is then empty too. This is the mechanism of
+Example~\ref{ex:labels-at-work}(1).
+
+(7) Nothing is required relative to $\emptyset$. Each instance has one
+literal on $\sy c$, and a link on $\sy c$ joins $\sy c^+$ to $\sy c^-$,
+so the first stage has three classes, all with trivial groups: the lone
+instances of $[\sy c^+, \sy d]$ and of $[\sy c^-]$, and
+$\Delta_0 := [\sy c^+, \sy d] \lk{\sy c} [\sy c^-]$, with the residuals
+$[\sy c^+, \sy d]$, $[\sy c^-]$ and $[\sy d]$. The second stage executes
+these three lists in the same way; its classes are the three lone
+instances and the interaction that links an instance carrying the lone
+instance of $[\sy c^+, \sy d]$ to one carrying that of $[\sy c^-]$, on
+$\sy c$, with the residual $[\sy d]$. So over $[\sy d]$ it has two
+classes, the lone instance carrying $\Delta_0$ and that interaction, which
+has a link on $A$; the direct execution, on $A \cup B = A$, has one,
+$\Delta_0$. Here (S7) fails: $\sy c^+$ and $\sy c^-$ are complementary,
+their symbol is in $A \cap B$, and neither is in $\Req(\emptyset)$, which
+is empty. As in Example~\ref{ex:fixed-obligations} and the proof of
+Theorem~\ref{thm:exactness}, both classes expand to $\Delta_0$.
+
+(8)(a) Every literal of $X$ is in $\Req(O)$. By
+Example~\ref{ex:executing-twice}, the first stage has the classes
+$\delta_k$, for $k \ge 1$, cycles of $k$ instances of
+$[\sy b^+, \sy b^-, \sy e^+]$ with the residual
+$E_k := [\sy e^+, \dots, \sy e^+]$ with $k$ positions and the cyclic group
+of order $k$ rotating its positions, and the lone instances of
+$[\sy e^-, \sy a]$ and of $[\sy e^-, \sy d]$; and the direct execution has
+one class over $[\sy a, \sy d]$. In the second stage, an accepted
+interaction over $[\sy a, \sy d]$ links every $\sy e^+$, and the only
+partners are the $\sy e^-$ of the lone instances, of which it has one of
+each kind, as its residual has one $\sy a$ and one $\sy d$. So its
+instances carrying cycles have two positions in all; being connected, it
+has one such instance, carrying $\delta_2$, with its two positions linked
+to the instances of $[\sy e^-, \sy a]$ and of $[\sy e^-, \sy d]$ in one of
+two ways. With every group trivial, an isomorphism fixes the instance
+carrying $\delta_2$ and its positions, so the two ways give two classes
+(Example~\ref{ex:forgetting-twice}); with the group of $\delta_2$, its
+rotation makes them isomorphic. Their links are on $\sy e$.
+
+(b) By Example~\ref{ex:abstract-group}, the first stage has one class
+$\delta_k$ for each $k \ge 1$, the cycle of $k$ instances, with the
+residual $[\,]$ and the cyclic group of order $k$, which acts trivially on
+the residual, as it has no position. These are also the classes of the
+direct execution. Under the change every group is trivial. An execution on
+$\emptyset$ has the lone instances as its classes, with the groups of
+their objects (Theorem~\ref{thm:staging}, $X_\emptyset \simeq X$), so the
+two-stage execution has the classes $\delta_k$, each with a trivial group.
+An equivalence over $\Rc$ would induce a bijection between the classes
+over $[\,]$ that keeps their groups; but the two-stage execution has
+infinitely many classes over $[\,]$ with a trivial group, and the direct
+execution one, $\delta_1$. Their weights over $[\,]$ are
+$\sum_{k \ge 1} z^k$ and $\sum_{k \ge 1} z^k / k$
+(Example~\ref{ex:abstract-group}).
+\end{proof}

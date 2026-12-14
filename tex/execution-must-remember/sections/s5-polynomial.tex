@@ -1,2 +1,1672 @@
 % Part B writes this file.
+% The polynomial of the surplus of a substitution (old: excess), and the
+% input, shape and output functors of a polynomial (old: s, q and t).
+\providecommand{\Sur}{\operatorname{Sur}}
+\providecommand{\polin}{\operatorname{in}}
+\providecommand{\polsh}{\operatorname{sh}}
+\providecommand{\polout}{\operatorname{out}}
+% ===========================================================================
 \section{Execution is a polynomial functor}\label{sec:polynomial}
+% ===========================================================================
+
+The proof of the staging theorem never inspects the programme. Expansion
+puts the recorded interactions in place of the residual instances, collapse
+cuts along the links on the executed symbols, and both act in the same way
+on every programme. Is execution one construction, applied to every
+programme alike? And what does staging give when the obligations are fixed
+in advance, instead of being those of the programme executed? One list
+already shows that fixed obligations can break staging.
+
+\begin{example}[Fixed obligations]\label{ex:fixed-obligations}
+Let $K := [\sy c^+, \sy c^-]$, labelled by itself, and take the
+interactions over the plain programme with the one clause $K$ that are
+accepted on $\sy c$ relative to the empty set of expressions, so that
+nothing is required. Count the classes that contain one instance of $K$ in
+all (Figure~\ref{polynomial:fig:fixed}).
+\begin{itemize}
+\item \emph{Once on $\sy c$.} There are two: $K$ alone, with the residual
+  $[\sy c^+, \sy c^-]$, and the \emph{loop}, $K$ with its $\sy c^+$ linked
+  to its own $\sy c^-$, with the residual $[\,]$.
+\item \emph{Twice on $\sy c$.} There are three: the loop formed in the
+  first stage and left alone in the second; $K$ alone in both stages; and
+  $K$ alone in the first stage, with the loop formed in the second.
+\end{itemize}
+The first and the third two-stage classes expand to the same interaction,
+the loop.
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+% Top row: two stages on c.
+\node[ts row] at (-0.45,0.15) {two stages};
+\node[ts star=2] (a) at (0.9,0) {$\sy c^+$\nodepart{two}$\sy c^-$};
+\draw[ts link] (a.one north) .. controls +(0,0.6) and +(0,0.6) ..
+  node[ts colour, above] {$\sy c$} (a.two north);
+\coordinate (atop) at ($(a.north)+(0,0.72)$);
+\node[ts block, fit=(a)(atop)] (ab) {};
+\node[ts star=2] (b) at (4.0,0) {$\sy c^+$\nodepart{two}$\sy c^-$};
+\node[ts block, fit=(b)] (bb) {};
+\node[ts star=2] (c) at (7.1,0) {$\sy c^+$\nodepart{two}$\sy c^-$};
+\node[ts block, fit=(c)] (cb) {};
+\draw[ts link] (c.one north) .. controls +(0,0.75) and +(0,0.75) ..
+  node[ts colour, above] {$\sy c$} (c.two north);
+% Bottom row: once on c, with the multiplicity 2.
+\node[ts row] at (-0.45,-2.45) {multiplicity $2$};
+\node[ts star=2] (a2) at (0.9,-2.6) {$\sy c^+$\nodepart{two}$\sy c^-$};
+\draw[ts link] (a2.one north) .. controls +(0,0.6) and +(0,0.6) ..
+  node[ts colour, above] {$\sy c$, mark $1$} (a2.two north);
+\node[ts star=2] (b2) at (4.0,-2.6) {$\sy c^+$\nodepart{two}$\sy c^-$};
+\node[ts star=2] (c2) at (7.1,-2.6) {$\sy c^+$\nodepart{two}$\sy c^-$};
+\draw[ts link] (c2.one north) .. controls +(0,0.6) and +(0,0.6) ..
+  node[ts colour, above] {$\sy c$, mark $2$} (c2.two north);
+% Expansion sends each top class to the one below it.
+\draw[ts arrow] ($(ab.south)+(0,-0.08)$) -- ($(a2.north)+(0,0.95)$);
+\draw[ts arrow] ($(bb.south)+(0,-0.08)$) -- ($(b2.north)+(0,0.25)$);
+\draw[ts arrow] ($(cb.south)+(0,-0.08)$) -- ($(c2.north)+(0,0.95)$);
+\end{tikzpicture}
+\caption{The classes of Example~\ref{ex:fixed-obligations} with one
+instance of $K = [\sy c^+, \sy c^-]$ in all, relative to the empty set of
+expressions. Top: executed twice on $\sy c$. A dashed box is an instance of
+the second stage, carrying an interaction of the first; a link inside a box
+was made in the first stage, and a link that leaves its box in the second.
+The left and the right expand to the same interaction. Bottom: executed
+once on $\sy c$ with the multiplicity $2$
+(Section~\ref{sec:multiplicities}). The loop's link is free, and its stage
+mark records which execution formed it. Expansion sends each top class to
+the class below it (Theorem~\ref{thm:multiplicities}).}
+\label{polynomial:fig:fixed}
+\end{figure}
+
+The third two-stage class is the new one: its second stage links two
+literals that its first stage left unlinked, two survivors on $\sy c$
+(Section~\ref{sec:survivors}). A survivor is never required relative to the
+obligations of its own stage (Lemma~\ref{lem:inert}). Relative to the
+obligations of a programme, which contain its labels, two survivors are not
+partners either (Corollary~\ref{cor:survivors}). Relative to the empty set,
+the survivors $\sy c^+$ and $\sy c^-$ of $K$ alone are partners that
+nothing requires, and the second stage may link them. With the obligations
+$\{\sy c^+, \sy c^-\}$ instead, both literals are required, every accepted
+interaction is a cycle with the residual $[\,]$, no survivor is left, and
+on both routes the loop is the one class with one instance of $K$.
+
+What do all programmes share? Acceptance and residuals read an interaction
+over a programme $X$ only through the labelled lists of its objects.
+Replace each object $x_v$ by its labelled list $p(x_v)$: the result is an
+interaction over the groupoid $\Rc$ of labelled lists, over itself by the
+identity, and it is accepted exactly when the first one is
+(Lemma~\ref{lem:transport}). Conversely, an interaction $\Gamma$ over
+$\Rc$, with an object $x_v$ of $X$ at each instance $v$ and an isomorphism
+$\omega_v$ from the labelled list at $v$ to $p(x_v)$, gives an interaction
+over $X$, with the links moved along the $\omega_v$. So an execution of $X$
+consists of interactions over $\Rc$, which do not depend on $X$, with their
+finitely many instances filled by objects of $X$. Functors of this form are
+called polynomial functors.
+
+% ---------------------------------------------------------------------------
+\subsection{Polynomials over groupoids}\label{sec:polynomials}
+% ---------------------------------------------------------------------------
+
+We use the polynomial functors of Gambino and Kock \cite{GambinoKock2013},
+taken over groupoids as Kock takes them \cite{Kock2012}, as a language only.
+The polynomials of execution have finite coverings as their middle
+functors, and we prove directly everything we use about such polynomials.
+The proofs of this subsection are verifications, made leaf by leaf, and
+they are in Appendix~\ref{polynomial:app:polynomials}.
+
+Which maps between programmes keep the labelled lists? Those that come with
+an isomorphism from the labelled list of each object to that of its image,
+natural in the object. The question makes sense over any groupoid.
+
+\begin{definition}[Groupoids over a groupoid]\label{def:over}
+Let $I$ be a groupoid.
+\begin{enumerate}
+\item A \emph{groupoid over} $I$ is a groupoid $X$ with a functor
+  $p_X \colon X \to I$; we write $p$ when $X$ is clear.
+\item A \emph{map} $(G, a) \colon X \to Y$ over $I$ is a functor
+  $G \colon X \to Y$ with a natural isomorphism
+  $a \colon p_X \Rightarrow p_Y \circ G$. Maps compose by
+  \begin{leftdisplay}
+  (G', a') \circ (G, a) &:= \bigl(G'G,\ (a'_{G x}\, a_x)_x\bigr),
+  \end{leftdisplay}
+  and the map is an \emph{equivalence over} $I$ when $G$ is an equivalence
+  of groupoids.
+\item For functors $G \colon X \to Z$ and $G' \colon Y \to Z$, the
+  groupoid $X \times^h_Z Y$ has as objects the triples $(x, y, \omega)$
+  with $\omega \colon G(x) \to G'(y)$ a morphism of $Z$, and as morphisms
+  $(x, y, \omega) \to (\tilde x, \tilde y, \tilde\omega)$ the pairs
+  $(\xi, \xi')$ of morphisms $\xi \colon x \to \tilde x$ and
+  $\xi' \colon y \to \tilde y$ with
+  $\tilde\omega \circ G(\xi) = G'(\xi') \circ \omega$. A square of
+  functors, from a groupoid $V$ to $X$ and to $Y$, whose two composites to
+  $Z$ are equal, is a \emph{homotopy pullback} when the functor from $V$ to
+  $X \times^h_Z Y$ that sends each object to its images in $X$ and in $Y$,
+  with the identity between their images in $Z$, is an equivalence of
+  groupoids.
+\end{enumerate}
+\end{definition}
+
+A square is thus a homotopy pullback when its corner is, up to
+equivalence, the groupoid of the pairs of objects with an isomorphism
+between their images. A programme is a groupoid over $\Rc$ with weights,
+degrees and obligations, and the equivalences over $\Rc$ of
+Definition~\ref{def:equivalence} are the equivalences over $\Rc$ in the
+present sense that keep them. Groupoids over $I$ and their maps form
+Kock's homotopy slice over $I$, and $X \times^h_Z Y$ is his model of the
+homotopy pullback \cite[\S\S2.1--2.2]{Kock2012}.
+
+How should a groupoid of shapes carry finitely many leaves, so that each
+isomorphism of shapes moves the leaves along? Each morphism of shapes should
+lift, from each leaf of its source, to exactly one morphism of leaves.
+
+\begin{definition}[Polynomials]\label{def:polynomial}
+A functor $\polsh \colon \Lf \to \Sh$ of groupoids is a \emph{finite
+covering} when every fibre $\Lf_b := \{ u : \polsh(u) = b \}$ is a finite
+set of objects, and, for every object $u$ of $\Lf$ and every morphism
+$\beta \colon \polsh(u) \to b'$ of $\Sh$, exactly one morphism of $\Lf$
+with source $u$ lies over $\beta$; we write it
+$\beta_u \colon u \to \beta_* u$. A \emph{polynomial} from $I$ to $J$ is a
+diagram of groupoids and functors
+\begin{leftdisplay}
+F &= \bigl( I \xleftarrow{\;\polin\;} \Lf \xrightarrow{\;\polsh\;} \Sh
+  \xrightarrow{\;\polout\;} J \bigr)
+\end{leftdisplay}
+in which $\polsh$ is a finite covering. The objects of $\Sh$ are the
+\emph{shapes} of $F$, and those of $\Lf_b$ the \emph{leaves} of the shape
+$b$; $\polin(u)$ is the \emph{input} of the leaf $u$, and $\polout(b)$ the
+\emph{output} of the shape $b$. When several polynomials occur, we mark
+their groupoids and functors with primes.
+\end{definition}
+
+By the uniqueness of lifts, $(\beta'\beta)_u = \beta'_{\beta_* u}\,
+\beta_u$ and $(\mathrm{id}_b)_u = \mathrm{id}_u$. So $(\beta'\beta)_* =
+\beta'_*\beta_*$, each $\beta_* \colon \Lf_b \to \Lf_{b'}$ is a bijection
+with inverse $(\beta^{-1})_*$, and every morphism of $\Lf$ is the lift, at
+its source, of its image under $\polsh$. Such polynomials are combinatorial
+in Kock's sense \cite[\S3.5]{Kock2012}: the fibres of the middle functor
+are finite sets.
+
+Given a groupoid $X$ over $I$, how are the leaves of a shape filled with
+objects of $X$? At each leaf $u$, by an object of $X$ with an isomorphism
+from the input of $u$ to its image in $I$; and an isomorphism of shapes
+must move these along.
+
+\begin{definition}[Extension]\label{def:extension}
+Let $F$ be a polynomial from $I$ to $J$ and $X$ a groupoid over $I$. The
+\emph{extension} $\Ext_F(X)$ is the groupoid whose objects are the pairs
+$(b, x)$ of a shape $b$ and a family $x = (x_u, \omega_u)_{u \in \Lf_b}$ of
+objects $x_u$ of $X$ with isomorphisms
+$\omega_u \colon \polin(u) \to p(x_u)$ of $I$, the \emph{frames} of $x$. A
+morphism $(\beta, \xi) \colon (b, x) \to (b', x')$ is a morphism
+$\beta \colon b \to b'$ of $\Sh$ with morphisms
+$\xi_u \colon x_u \to x'_{\beta_* u}$ of $X$ such that
+\begin{leftdisplay}
+p(\xi_u) \circ \omega_u &= \omega'_{\beta_* u} \circ \polin(\beta_u)
+  \qquad (u \in \Lf_b), \qquad \textup{($\dagger$)}
+\end{leftdisplay}
+and morphisms compose by $(\beta', \xi') \circ (\beta, \xi) :=
+(\beta'\beta, (\xi'_{\beta_* u}\, \xi_u)_u)$. It is a groupoid over $J$ by
+$(b, x) \mapsto \polout(b)$ and $(\beta, \xi) \mapsto \polout(\beta)$. A
+map $(G, a) \colon X \to Y$ over $I$ has the extension
+\begin{leftdisplay}
+\Ext_F(G, a)(b, x) &:= \bigl(b, (G x_u,\ a_{x_u}\, \omega_u)_u\bigr),\\
+\Ext_F(G, a)(\beta, \xi) &:= \bigl(\beta, (G \xi_u)_u\bigr),
+\end{leftdisplay}
+a map over $J$ with the identity natural isomorphism.
+\end{definition}
+
+This is the extension of a polynomial in the sense of Gambino and Kock,
+which pulls back along the input functor, takes products along the middle
+functor and sums along the output functor \cite[\S1.4]{GambinoKock2013},
+taken over groupoids as Kock takes it \cite[\S2.4]{Kock2012} and written
+out with his product formula for discrete fibres \cite[\S3.3]{Kock2012}:
+over a shape $b$ it is a family indexed by the finite set $\Lf_b$. We take
+the formula as the definition.
+
+\begin{lemma}[Extensions]\label{lem:extension}
+Let $F$ be a polynomial from $I$ to $J$.
+\begin{enumerate}
+\item $\Ext_F(X)$ is a groupoid over $J$, and $\Ext_F(G, a)$ is a map over
+  $J$. $\Ext_F$ preserves composites and identities, and carries
+  equivalences over $I$ to equivalences over $J$.
+\item Read $I$ as a groupoid over itself by the identity. The functor
+  \begin{leftdisplay}
+  \eta_F &\colon \Sh \to \Ext_F(I),\\
+  b &\mapsto \bigl(b, (\polin(u), \mathrm{id})_{u \in \Lf_b}\bigr),\\
+  \beta &\mapsto \bigl(\beta, (\polin(\beta_u))_u\bigr),
+  \end{leftdisplay}
+  is an equivalence over $J$, with the identity natural isomorphism.
+\item Let $\Sh$ be the disjoint union of two full subgroupoids $\Sh_1$ and
+  $\Sh_2$ with no morphism between them, and $F_k$ the polynomial with the
+  shapes $\Sh_k$, their leaves, and the restrictions of $\polin$,
+  $\polsh$ and $\polout$. Then $\Ext_F(X)$ is the disjoint union of
+  $\Ext_{F_1}(X)$ and $\Ext_{F_2}(X)$, and the extensions of maps respect
+  it.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+Every item is checked leaf by leaf. Condition $(\dagger)$ is stable under
+composition and inversion; an equivalence over $I$ lets one choose, at each
+leaf, an object of $X$ and correct its frame; and in (2) the frames of an
+object of $\Ext_F(I)$ are themselves an isomorphism from the image of its
+shape.
+
+How do two polynomials compose? Fill each leaf of a shape of the second
+with a shape of the first, whose output is isomorphic to the input of the
+leaf; the leaves of the result are the leaves of the shapes put in.
+
+\begin{definition}[Substitution of polynomials]\label{def:substitution}
+Let
+\begin{leftdisplay}
+F &= \bigl( I \xleftarrow{\;\polin\;} \Lf \xrightarrow{\;\polsh\;} \Sh
+  \xrightarrow{\;\polout\;} J \bigr),\\
+F' &= \bigl( J \xleftarrow{\;\polin'\;} \Lf' \xrightarrow{\;\polsh'\;}
+  \Sh' \xrightarrow{\;\polout'\;} J' \bigr)
+\end{leftdisplay}
+be polynomials. Their \emph{substitution} is the polynomial
+\begin{leftdisplay}
+F' \circ F &:= \bigl( I \xleftarrow{\;\polin''\;} \Lf''
+  \xrightarrow{\;\polsh''\;} M \xrightarrow{\;\polout''\;} J' \bigr),
+\end{leftdisplay}
+where:
+\begin{itemize}
+\item $M := \Ext_{F'}(\Sh)$, with $\Sh$ over $J$ by $\polout$. Its objects
+  are the triples $(b', b, \psi)$ of a shape $b'$ of $F'$ and, at each leaf
+  $v$ of $b'$, a shape $b_v$ of $F$ and an isomorphism
+  $\psi_v \colon \polin'(v) \to \polout(b_v)$. Its morphisms are the pairs
+  $(\beta', \beta)$ of a morphism $\beta'$ of $\Sh'$ and a family $\beta$
+  of morphisms $\beta_v$ of $\Sh$ that satisfy $(\dagger)$.
+\item The objects of $\Lf''$ are the triples $((b', b, \psi), v, u)$ with
+  $v$ a leaf of $b'$ and $u$ a leaf of $b_v$. For each morphism
+  $\zeta = (\beta', \beta)$ of $M$ with source $(b', b, \psi)$ and each
+  such pair $(v, u)$, $\Lf''$ has one morphism $\zeta_{(v, u)}$ to the
+  object over the target of $\zeta$ with the leaves $\beta'_* v$ and
+  $(\beta_v)_* u$, and these compose as the morphisms of $M$ do:
+  $\zeta'_{(\beta'_* v, (\beta_v)_* u)} \circ \zeta_{(v, u)} :=
+  (\zeta'\zeta)_{(v, u)}$.
+\item $\polsh''$ forgets $(v, u)$; $\polin''((b', b, \psi), v, u) :=
+  \polin(u)$ and $\polin''(\zeta_{(v, u)}) := \polin((\beta_v)_u)$;
+  $\polout''(b', b, \psi) := \polout'(b')$ and
+  $\polout''(\beta', \beta) := \polout'(\beta')$.
+\end{itemize}
+\end{definition}
+
+The composite in $\Lf''$ has the right target, since
+$(\beta'_2, \beta_2) \circ (\beta'_1, \beta_1) = (\beta'_2\beta'_1,
+(\beta_{2, \beta'_{1*} v}\, \beta_{1, v})_v)$; $\Lf''$ is a groupoid;
+$\polsh''$ is a finite covering, whose fibre over $(b', b, \psi)$ is the
+finite set of the pairs $(v, u)$; and $\polin''$ is a functor because the
+lifts of $\Lf$ compose. This is Gambino and Kock's substitution
+\cite[\S\S1.11 and~1.13]{GambinoKock2013}, read in groupoids: the shapes of
+$F' \circ F$ over a shape $b'$ of $F'$ are the families of shapes of $F$
+indexed by the leaves of $b'$, the output $\polout(b_v)$ of each joined to
+the input $\polin'(v)$ of its leaf by an isomorphism $\psi_v$, where
+Gambino and Kock ask for equality; and the leaves of such a family are the
+pairs of a leaf of $b'$ and a leaf of the shape there.
+
+\begin{lemma}[Substitution of polynomials is composition]%
+\label{lem:substitution}
+Let $F$ be a polynomial from $I$ to $J$, $F'$ one from $J$ to $J'$, and
+$X$ a groupoid over $I$. The functor
+$\Ext_{F' \circ F}(X) \to \Ext_{F'}(\Ext_F(X))$ given on objects by
+\begin{leftdisplay}
+\bigl((b', b, \psi), (x_{(v,u)}, \omega_{(v,u)})_{(v,u)}\bigr) &\mapsto
+  \Bigl(b', \bigl(\bigl(b_v, (x_{(v,u)}, \omega_{(v,u)})_u\bigr),\
+  \psi_v\bigr)_v\Bigr),
+\end{leftdisplay}
+and on morphisms by
+\begin{leftdisplay}
+\bigl((\beta', \beta), \xi\bigr) &\mapsto
+  \bigl(\beta', ((\beta_v, (\xi_{(v, u)})_u))_v\bigr),
+\end{leftdisplay}
+is an isomorphism of groupoids over $J'$, with the identity natural
+isomorphism. It commutes with the extensions of every map over $I$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Both sides consist of the same data: a shape of $F'$ with, at each of its
+leaves, a shape of $F$ and an isomorphism from the input of the leaf to the
+output of that shape, and, at each pair of leaves, an object of $X$ with
+its frame. Condition $(\dagger)$ for $F'$ is the condition on the morphisms
+of $M$, and $(\dagger)$ for $F$ is $(\dagger)$ for $F' \circ F$ at each
+pair of leaves.
+
+When does a functor between groupoids of shapes induce maps between
+extensions? When it comes with a bijection from the leaves of each shape
+onto the leaves of its image, compatible with the inputs and the outputs
+up to isomorphism.
+
+\begin{definition}[Cartesian morphisms]\label{def:cartesian}
+Let
+\begin{leftdisplay}
+F' &= \bigl( I \xleftarrow{\;\polin'\;} \Lf' \xrightarrow{\;\polsh'\;}
+  \Sh' \xrightarrow{\;\polout'\;} J \bigr),\\
+F &= \bigl( I \xleftarrow{\;\polin\;} \Lf \xrightarrow{\;\polsh\;} \Sh
+  \xrightarrow{\;\polout\;} J \bigr)
+\end{leftdisplay}
+be polynomials. A \emph{cartesian morphism}
+$(\alpha, \hat\alpha, a^{\mathrm{in}}, a^{\mathrm{out}}) \colon F' \to F$
+consists of functors $\alpha \colon \Sh' \to \Sh$ and
+$\hat\alpha \colon \Lf' \to \Lf$ with
+$\polsh \circ \hat\alpha = \alpha \circ \polsh'$, such that $\hat\alpha$
+maps each fibre $\Lf'_{b'}$ bijectively onto $\Lf_{\alpha b'}$, and natural
+isomorphisms $a^{\mathrm{in}} \colon \polin' \Rightarrow \polin \circ
+\hat\alpha$ and $a^{\mathrm{out}} \colon \polout' \Rightarrow \polout
+\circ \alpha$. For a groupoid $X$ over $I$ it induces the map
+$\alpha_X \colon \Ext_{F'}(X) \to \Ext_F(X)$ over $J$,
+\begin{leftdisplay}
+\alpha_X(b', x) &:= \bigl(\alpha b',\ (x_{\hat\alpha^{-1} u},\
+  \omega_{\hat\alpha^{-1} u}\, (a^{\mathrm{in}}_{\hat\alpha^{-1}
+  u})^{-1})_{u \in \Lf_{\alpha b'}}\bigr),\\
+\alpha_X(\beta', \xi) &:= \bigl(\alpha\beta',\ (\xi_{\hat\alpha^{-1}
+  u})_u\bigr),
+\end{leftdisplay}
+with the natural isomorphism $a^{\mathrm{out}}$, where
+$\hat\alpha^{-1} \colon \Lf_{\alpha b'} \to \Lf'_{b'}$ is the inverse of
+$\hat\alpha$ on the fibre.
+\end{definition}
+
+These are the cartesian morphisms of polynomials of Gambino and Kock, whose
+middle square is a pullback, and the cartesian strong natural
+transformations they induce \cite[\S2.1]{GambinoKock2013}; over groupoids,
+Kock states for polynomial functors in one variable, without proof, that
+cartesian transformations correspond to such diagrams
+\cite[\S2.6]{Kock2012}. The next lemma proves what we use. We call the
+family $(\alpha_X)_X$ the \emph{cartesian transformation} induced by the
+morphism: by (2) below, its naturality squares are homotopy pullbacks, the
+condition under which Gambino and Kock call a transformation cartesian
+\cite[\S1.1]{GambinoKock2013}, read in groupoids.
+
+\begin{lemma}[Cartesian transformations]\label{lem:cartesian}
+Let $(\alpha, \hat\alpha, a^{\mathrm{in}}, a^{\mathrm{out}}) \colon F' \to
+F$ be a cartesian morphism of polynomials from $I$ to $J$.
+\begin{enumerate}
+\item $\alpha_X$ is a map over $J$, and
+  $\alpha_Y \circ \Ext_{F'}(G, a) = \Ext_F(G, a) \circ \alpha_X$ as maps
+  over $J$, for every map $(G, a) \colon X \to Y$ over $I$.
+\item Every square of (1) is a homotopy pullback.
+\item If $\alpha$ is fully faithful, so is every $\alpha_X$; if $\alpha$ is
+  essentially surjective, so is every $\alpha_X$. And
+  $\alpha_I \circ \eta_{F'} \cong \eta_F \circ \alpha$, for the
+  equivalences of Lemma~\ref{lem:extension}(2). Hence $\alpha_X$ is an
+  equivalence for every $X$ exactly when $\alpha_I$ is one, and exactly
+  when $\alpha$ is one.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The key is that $\hat\alpha$ carries lifts to lifts: for a morphism
+$\beta'$ of $\Sh'$ and a leaf $u'$ of its source,
+$\hat\alpha(\beta'_{u'}) = (\alpha\beta')_{\hat\alpha u'}$, by the
+uniqueness of lifts. With the naturality of $a^{\mathrm{in}}$, this turns
+condition $(\dagger)$ for $F'$ into $(\dagger)$ for $F$ and back. In (2),
+an object of the homotopy pullback is rebuilt, up to isomorphism, as the
+image of one object of $\Ext_{F'}(X)$, whose frames are corrected by the
+comparison isomorphism.
+
+The \emph{identity polynomial} on $I$ is $(I = I = I = I)$, with
+identities for its three functors. Its extension at $X$ has the objects
+$(i, (x, \omega))$ of an object $i$ of $I$, an object $x$ of $X$ and an
+isomorphism $\omega \colon i \to p(x)$, and $x \mapsto (p(x), (x,
+\mathrm{id}))$ is an equivalence over $I$ onto it: the isomorphism
+$(\omega, \mathrm{id}_x)$ joins $(i, (x, \omega))$ to the image of $x$, and
+a morphism between images is determined by its component in $X$.
+
+% ---------------------------------------------------------------------------
+\subsection{The polynomial of execution}\label{sec:polynomial-execution}
+% ---------------------------------------------------------------------------
+
+Interactions, their acceptance, residuals and isomorphisms
+(Definitions~\ref{def:interaction}, \ref{def:solvable}, \ref{def:iso}
+and~\ref{def:groupoid}), gluing (Definition~\ref{def:gluing}),
+Lemmas~\ref{lem:transport} and~\ref{lem:stages}, the first statement of
+Lemma~\ref{lem:inert}, and the residual functor
+(Proposition~\ref{prop:groupoid}), apart from the finiteness of hom-sets,
+use of a programme only its groupoid and its functor to $\Rc$. We use them
+for every groupoid $X$ over $\Rc$: $\Int_{A,O}(X)$ is the groupoid of the
+interactions over $X$ accepted on $A$ relative to $O$, over $\Rc$ by
+$\res$. A map $(G, a) \colon X \to Y$ over $\Rc$ induces a map
+$G_* \colon \Int_{A,O}(X) \to \Int_{A,O}(Y)$ over $\Rc$. The interaction
+$G_*\Gamma$ has the instances of $\Gamma$, the objects $G(x_v)$, and the
+links of $\Gamma$ moved by $(v, r) \mapsto (v, a_{x_v}(r))$; it is accepted
+by Lemma~\ref{lem:transport}, and the same map of occurrences gives the
+natural isomorphism. On isomorphisms, $G_*(\phi, g) := (\phi, (G
+g_v)_v)$. $G_*$ preserves composites and identities, and it is an
+equivalence when $G$ is one, by the proof of Lemma~\ref{lem:A2}, which uses
+only the natural isomorphism of an equivalence over $\Rc$ and that its
+functor is an equivalence of groupoids.
+
+The \emph{lone instance} of an object $x$ is the interaction with one
+instance, named $1$, carrying $x$, and no link. The isomorphisms between
+lone instances are the pairs $(\mathrm{id}, g)$ with $g$ a morphism of $X$,
+and an interaction with one instance and no link is isomorphic to a lone
+instance by renaming its instance. The \emph{generic programme} is $\Rc$, a
+groupoid over itself by the identity; an interaction over it carries a
+labelled list $K_v$ at each instance $v$.
+
+\begin{definition}[The polynomial of execution]%
+\label{def:polynomial-execution}
+Let $A$ be a set of symbols and $O$ a set of expressions.
+\begin{enumerate}
+\item The groupoid of \emph{shapes} is $\Sh_{A,O} := \Int_{A,O}(\Rc)$, the
+  interactions over the generic programme accepted on $A$ relative to $O$.
+\item The groupoid $\Lf_{A,O}$ of \emph{leaves} has as objects the pairs
+  $(\Gamma, v)$ of a shape and one of its instances, and one morphism
+  $(\phi, g)_v \colon (\Gamma, v) \to (\Gamma', \phi(v))$ for each
+  isomorphism $(\phi, g) \colon \Gamma \to \Gamma'$ and instance $v$,
+  composed as the isomorphisms are.
+\item The \emph{polynomial of execution} on $A$ relative to $O$ is
+  \begin{leftdisplay}
+  \Pol_{A,O} &:= \bigl( \Rc \xleftarrow{\;\polin\;} \Lf_{A,O}
+    \xrightarrow{\;\polsh\;} \Sh_{A,O} \xrightarrow{\;\res\;} \Rc \bigr),
+  \end{leftdisplay}
+  where $\polsh$ forgets the instance, $\polin(\Gamma, v) := K_v$ and
+  $\polin((\phi, g)_v) := g_v$. We write $\Pol_{A,O}(X)$ for its extension
+  $\Ext_{\Pol_{A,O}}(X)$.
+\item When $X$ is a programme, an object $(\Gamma, (x_v, \omega_v)_v)$ of
+  $\Pol_{A,O}(X)$ has the weight $\prod_v w(x_v)$ and the degree
+  $\sum_v n(x_v)$.
+\item Under completeness, $\Pol^{\cp}_A := \Pol_{A, O_{\cp}}$, where
+  $O_{\cp}$ is the set of the literals $f^+(x)$ and $f^-(x)$, for all
+  symbols $f$ and a variable $x$.
+\end{enumerate}
+\end{definition}
+
+The functor $\polsh$ is a finite covering: the leaves of a shape are its
+instances, finitely many, and $(\phi, g)_v$ is the one morphism over
+$(\phi, g)$ with source $(\Gamma, v)$; and $\polin$ is a functor, as
+isomorphisms compose by $(g'_{\phi(v)}\, g_v)_v$. So $\Pol_{A,O}$ is a
+polynomial from $\Rc$ to $\Rc$. Its shapes are the interactions accepted
+over the generic programme, its leaves are their instances, the input of a
+leaf is the labelled list of its instance, and the output of a shape is its
+residual.
+
+\begin{theorem}[Execution is a polynomial functor]\label{thm:representation}
+Let $A$ be a set of symbols and $O$ a set of expressions. For every
+groupoid $X$ over $\Rc$, the functor
+\begin{leftdisplay}
+\Phi_X &\colon \Pol_{A,O}(X) \to \Int_{A,O}(X)
+\end{leftdisplay}
+that sends $(\Gamma, (x_v, \omega_v)_v)$ to the interaction
+$\omega_*\Gamma$ with the instances of $\Gamma$, the objects $x_v$, and the
+links of $\Gamma$ moved by $(v, r) \mapsto (v, \omega_v(r))$, and a
+morphism $((\phi, g), \xi)$ to $(\phi, \xi)$, is an equivalence over $\Rc$,
+surjective on objects, whose natural isomorphism
+$\res(\Gamma) \to \res(\omega_*\Gamma)$ is the restriction of the same map
+of occurrences. It is natural: for every map $(G, a) \colon X \to Y$ over
+$\Rc$,
+\begin{leftdisplay}
+\Phi_Y \circ \Pol_{A,O}(G, a) &= G_* \circ \Phi_X
+\end{leftdisplay}
+as maps over $\Rc$. If $X$ is a programme, $\Phi_X$ keeps weights and
+degrees. At the generic programme, $\Phi_{\Rc} \circ \eta = \mathrm{Id}$
+for the equivalence $\eta \colon \Sh_{A,O} \to \Pol_{A,O}(\Rc)$ of
+Lemma~\ref{lem:extension}(2).
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof reads the frames. The links of $\omega_*\Gamma$ are those of
+$\Gamma$ moved along the frames, so Lemma~\ref{lem:transport} carries
+acceptance and residuals. An isomorphism $(\phi, h)$ between two images
+determines the isomorphism of shapes
+$g_v := \omega'^{-1}_{\phi(v)}\, p(h_v)\, \omega_v$, the only one that
+satisfies $(\dagger)$, so $\Phi_X$ is fully faithful; and every
+interaction over $X$ is the image of its own shape, with the labelled lists
+$p(x_v)$ and identity frames. The proof is in
+Appendix~\ref{polynomial:app:representation}.
+
+So execution relative to a fixed set of obligations is the polynomial
+functor $\Pol_{A,O}$, and its groupoid of shapes is, up to the equivalence
+$\eta$, its value at the generic programme. An interaction over $X$ is read
+as a shape whose leaves carry objects of $X$, each with an isomorphism from
+the labelled list of the leaf; the weight is a product and the degree a sum
+over the leaves.
+
+\begin{corollary}[Executions as values]\label{cor:executions}
+Let $X$ be a programme and $A$ a set of symbols.
+\begin{enumerate}
+\item $X_A \simeq \Pol_{A, \ob(X)}(X)$ over $\Rc$, keeping weights and
+  degrees: structural maximality evaluates, at each programme, the
+  polynomial of its own obligations.
+\item $X^{\cp}_A \simeq \Pol^{\cp}_A(X)$ over $\Rc$, keeping weights and
+  degrees: under completeness, the executions on $A$ of all programmes are
+  the values of one polynomial functor.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) As groupoids over $\Rc$, $X_A = \Int_{A, \ob(X)}(X)$
+(Definition~\ref{def:execution}); apply Theorem~\ref{thm:representation}.
+(2) Acceptance reads $O$ only through $\Req_A(O)$. Every literal $f^+(t)$
+is complementary to $f^-(x)$, and $f^-(t)$ to $f^+(x)$, so
+$\Req_A(\ob(X^{\cp})) = \Req_A(O_{\cp})$ is the set of all literals on $A$;
+and $X^{\cp}$ has the groupoid of $X$. So $X^{\cp}_A = \Int_{A, O_{\cp}}(X)$
+as groupoids over $\Rc$, and Theorem~\ref{thm:representation} applies.
+\end{proof}
+
+Let $L$ be a set of expressions closed under renaming, and $\Rc^L$ the full
+subgroupoid of $\Rc$ on the labelled lists whose labels lie in $L$. A
+residual has labels of the labelled lists of its interaction, so $\res$
+maps $\Int_{A,O}(\Rc^L)$ into $\Rc^L$, and $\Pol_{A,O}$ restricts to a
+polynomial $\Pol^L_{A,O}$ from $\Rc^L$ to $\Rc^L$, with the shapes
+$\Int_{A,O}(\Rc^L)$. For $X$ over $\Rc^L$,
+$\Pol^L_{A,O}(X) = \Pol_{A,O}(X)$, since a frame
+$\omega_v \colon K_v \to p(x_v)$ makes each label of $K_v$ a renaming of a
+label in $L$. A programme lies over $\Rc^L$ for $L$ the set of the
+renamings of its labels.
+
+\begin{proposition}[Sums for fixed obligations]\label{prop:sums}
+Let $X$ and $W$ be groupoids over $\Rc$, $A$ a set of symbols and $O$ a set
+of expressions, and suppose that no label of $W$ is a literal with its
+symbol in $A$. Then $\Int_{A,O}(X + W)$ is the disjoint union of
+$\Int_{A,O}(X)$ and of the interactions with one instance, carrying an
+object of $W$, and no link; and sending each object of $W$ to its lone
+instance is an equivalence over $\Rc$ of $W$ onto the latter. So
+$\Pol_{A,O}(X + W) \simeq \Pol_{A,O}(X) + W$ over $\Rc$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+An accepted interaction that meets an instance carrying an object of $W$
+has no link there: a link of an admissible interaction joins labels with
+its symbol in $A$, and that object has none. Being connected, the
+interaction is that instance alone, with no link. Such an interaction is
+accepted: it is solvable, and no occurrence of it is required on $A$, as
+none has its symbol in $A$. An accepted interaction that meets no such
+instance is an interaction over $X$, accepted relative to the same $O$. An
+isomorphism carries objects of $X$ to objects of $X$, so no isomorphism
+joins the two kinds. Sending an object of $W$ to its lone instance and $g$
+to $(\mathrm{id}, g)$ is therefore fully faithful and, up to renaming the
+instance, essentially surjective onto the second kind; and the residual of
+a lone instance is a variant of its labelled list by the identity on
+positions (Definition~\ref{def:gluing}), naturally in the object. The last
+statement follows by Theorem~\ref{thm:representation}.
+\end{proof}
+
+For programmes, with $O := \ob(X) \cup \ob(W)$, this is the module law (L2)
+of Corollary~\ref{cor:laws} once $O$ is replaced by $\ob(X)$ in
+$\Int_{A,O}(X)$. Condition (P1) is the hypothesis here, and (P2) is what
+makes that replacement change nothing (the proof of
+Corollary~\ref{cor:laws}). For a fixed set of obligations, (P1) suffices.
+
+% ---------------------------------------------------------------------------
+\subsection{Staging is substitution of polynomials}\label{sec:substitution}
+% ---------------------------------------------------------------------------
+
+Fix a set of expressions $O$ and sets of symbols $A$ and $B$, and write
+$\Pol_A$ for $\Pol_{A,O}$, and likewise for $B$ and $A \cup B$; $\Phi^A_X$
+is the equivalence of Theorem~\ref{thm:representation} for $\Pol_A$ at
+$X$. Executing on $A$ and then on $B$ is, up to equivalence, the
+polynomial functor $\Pol_B \circ \Pol_A$ (Lemma~\ref{lem:substitution}).
+What are its shapes? By Definition~\ref{def:substitution}, a shape of
+$\Pol_B \circ \Pol_A$ is an object $(\Gamma, \delta, \psi)$ of
+$M := \Pol_B(\Sh_A)$: a shape $\Gamma$ on $B$ whose instances $v$ carry
+shapes $\delta_v$ on $A$, with isomorphisms
+$\psi_v \colon K_v \to \res(\delta_v)$. Its leaves are the pairs $(v, u)$
+with $u$ an instance of $\delta_v$. By Theorem~\ref{thm:representation} at
+the groupoid $\Sh_A$ over $\Rc$,
+$\Phi^B_{\Sh_A} \colon M \to \Int_{B,O}(\Sh_A)$ is an equivalence: up to
+it, the shapes of the substitution are the interactions on $B$ over the
+shapes on $A$, and expansion should make them shapes on $A \cup B$.
+
+\begin{lemma}[Expansion and collapse for fixed obligations]%
+\label{lem:expand-fixed}
+Let $X$ be a groupoid over $\Rc$. Definitions~\ref{def:expand}
+and~\ref{def:collapse}, with $W$ empty, define functors
+\begin{leftdisplay}
+\Expand &\colon \Int_{B,O}(\Int_{A,O}(X)) \to \Int_{A \cup B,O}(X),\\
+\Collapse &\colon \Int_{A \cup B,O}(X) \to \Int_{B,O}(\Int_{A,O}(X)).
+\end{leftdisplay}
+$\Expand$ is a map over $\Rc$, with the inverse of the natural isomorphism
+of Lemma~\ref{lem:stages}(3); it keeps weights and degrees when $X$ is a
+programme, and $G_* \circ \Expand = \Expand \circ (G_*)_*$ for every map
+$G$ over $\Rc$. $\Collapse$ takes its values in the full subgroupoid
+$\Int^\circ_{B,O}(\Int_{A,O}(X))$ of the interactions with no link on $A$,
+which is a union of components. $\Expand \circ \Collapse \cong
+\mathrm{Id}$, and $\Collapse \circ \Expand \cong \mathrm{Id}$ on
+$\Int^\circ_{B,O}(\Int_{A,O}(X))$, by the canonical renamings of
+instances.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}[Proof of acceptance]
+Let $\Gamma \in \Int_{B,O}(\Int_{A,O}(X))$, with the objects $\delta_v$.
+By Lemma~\ref{lem:stages}, $\Expand(\Gamma)$ is an interaction, connected,
+admissible on $A \cup B$ and solvable, and it is complete on $A \cup B$
+relative to $O$ exactly when $\Gamma$ is. An occurrence of $\Gamma$ whose
+label has its symbol in $A$ is a survivor on $A$ of some $\delta_v$, so no
+element of $O$ is complementary to its label (Lemma~\ref{lem:inert}).
+Every occurrence of $\Gamma$ required on $A \cup B$ relative to $O$
+therefore has its symbol in $B$, and $\Gamma$, being complete on $B$, links
+it. So $\Expand(\Gamma) \in \Int_{A \cup B,O}(X)$. Conversely, let
+$\Delta \in \Int_{A \cup B,O}(X)$. For an $A$-component $D$, an occurrence
+of $\Delta|_D$ required on $A$ relative to $O$ is required on $A \cup B$,
+so $\Delta$ links it, on $A$, inside $D$; and $\Collapse(\Delta)$ is
+complete on $A \cup B$, hence on $B$, by Lemma~\ref{lem:stages}(4). The
+rest follows the proofs of Section~\ref{sec:expand-collapse}, with $O$ in
+place of $\ob(X) \cup \ob(W)$, and is checked in
+Appendix~\ref{polynomial:app:expand-fixed}.
+\end{proof}
+
+For a fixed set of obligations, the survivors of the first stage are still
+never required (Lemma~\ref{lem:inert}), and the proof uses nothing more
+about $O$. Two survivors can be partners, however:
+Corollary~\ref{cor:survivors}, which excludes this for programmes, rests on
+the representation invariant. That is why collapse lands in the
+interactions with no link on $A$, and expansion is an equivalence only from
+these.
+
+\begin{definition}[The expansion morphism]\label{def:expansion-morphism}
+The \emph{expansion of shapes} is the functor
+$\varepsilon := \Expand \circ \Phi^B_{\Sh_A} \colon M \to \Sh_{A \cup B}$,
+expansion at the generic programme. The \emph{expansion morphism} is
+\begin{leftdisplay}
+\varepsilon_{A,B} &:= (\varepsilon, \hat\varepsilon, \mathrm{id},
+  a^{\mathrm{out}}) \colon \Pol_B \circ \Pol_A \to \Pol_{A \cup B},
+\end{leftdisplay}
+where $\hat\varepsilon$ sends the leaf $((\Gamma, \delta, \psi), v, u)$ to
+the leaf $(\varepsilon(\Gamma, \delta, \psi), (v, u))$ and the morphism
+$\zeta_{(v,u)}$ of leaves over a morphism $\zeta$ of $M$ to
+$\varepsilon(\zeta)_{(v,u)}$, and
+$a^{\mathrm{out}}_{(\Gamma, \delta, \psi)} \colon \res(\Gamma) \to
+\res(\varepsilon(\Gamma, \delta, \psi))$ is the natural isomorphism of the
+map $\Expand \circ \Phi^B_{\Sh_A}$ over $\Rc$. For a groupoid $X$ over
+$\Rc$, $\Theta_X \colon \Pol_B(\Pol_A(X)) \to \Pol_{A \cup B}(X)$ is the
+map $(\varepsilon_{A,B})_X$ composed with the inverse of the isomorphism of
+Lemma~\ref{lem:substitution}.
+\end{definition}
+
+Explicitly, $\varepsilon(\Gamma, \delta, \psi)$ is the gluing
+$\Gamma[\delta]$ of Definition~\ref{def:gluing} with the morphisms
+$\psi_v^{-1} \colon \res(\delta_v) \to K_v$. Its instances are the leaves
+$(v, u)$; its inner links are those of the $\delta_v$; and its outer links
+are those of $\Gamma$, a link at the position $r$ of $K_v$ being attached at
+$((v, u), q)$ for $(u, q) := \psi_v(r)$.
+
+\begin{theorem}[Staging is substitution of polynomials]%
+\label{thm:substitution}
+Let $O$ be a set of expressions and $A$ and $B$ sets of symbols.
+\begin{enumerate}
+\item $\varepsilon_{A,B}$ is a cartesian morphism of polynomials. For every
+  groupoid $X$ over $\Rc$,
+  \begin{leftdisplay}
+  \Phi^{A \cup B}_X \circ \Theta_X &= \Expand \circ
+    \Phi^B_{\Int_{A,O}(X)} \circ \Pol_B(\Phi^A_X)
+  \end{leftdisplay}
+  as maps over $\Rc$: under the representations, $\Theta$ is expansion.
+  $\Theta$ is natural in every map over $\Rc$, and its naturality squares
+  are homotopy pullbacks.
+\item Let $M^\circ$ consist of the shapes $(\Gamma, \delta, \psi)$ of
+  $\Pol_B \circ \Pol_A$ such that $\Gamma$ has no link on $A$, and the
+  \emph{surplus} $M^{\mathrm{sur}}$ of the others. Both are unions of
+  components, and $\varepsilon$ restricts to an equivalence
+  $M^\circ \to \Sh_{A \cup B}$; in particular $\varepsilon$ is essentially
+  surjective. Hence, for the polynomial $\Sur_{A,B}$ with the shapes
+  $M^{\mathrm{sur}}$ and their leaves,
+  \begin{leftdisplay}
+  \Pol_B(\Pol_A(X)) &\simeq \Pol_{A \cup B}(X) + \Sur_{A,B}(X)
+  \end{leftdisplay}
+  over $\Rc$, naturally in $X$, by $\Theta_X$ on the first summand.
+\item For $(\Gamma, \delta, \psi)$ in $M^{\mathrm{sur}}$, each link of
+  $\Gamma$ on $A$ has its symbol in $A \cap B$, and the $\psi_v$ carry its
+  two ends to survivors on $A$ of the $\delta_v$. The labels at its ends
+  are complementary, and neither is in $\Req(O)$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The functor $\hat\varepsilon$ maps the leaves $(v, u)$ of a shape
+bijectively onto the instances of its expansion, which are the same pairs,
+with the same labelled lists; and both sides of the formula glue the same
+instances, objects and links. The verification is in
+Appendix~\ref{polynomial:app:substitution}.
+
+(2) An isomorphism of $M$ carries the outer shape $\Gamma$ to $\Gamma'$ by
+an isomorphism of shapes, which keeps the symbols of links, so $M^\circ$
+and $M^{\mathrm{sur}}$ are unions of components. The links of
+$\Phi^B_{\Sh_A}(\Gamma, \delta, \psi)$ are those of $\Gamma$, moved by the
+$\psi_v$ to labels that are renamings, so $\Phi^B_{\Sh_A}$ maps $M^\circ$
+onto $\Int^\circ_{B,O}(\Sh_A)$ and restricts to an equivalence between
+them. By Lemma~\ref{lem:expand-fixed} at $X = \Rc$, $\Expand$ restricted to
+$\Int^\circ_{B,O}(\Sh_A)$ is an equivalence onto $\Sh_{A \cup B}$, with the
+inverse $\Collapse$. So $\varepsilon$ restricts to an equivalence
+$M^\circ \to \Sh_{A \cup B}$. Lemma~\ref{lem:extension}(3) splits the
+extension along the decomposition of $M$ into $M^\circ$ and
+$M^{\mathrm{sur}}$. Restricted to $M^\circ$, $\varepsilon_{A,B}$ is a
+cartesian morphism whose functor on shapes is an equivalence, so its
+induced maps are equivalences (Lemma~\ref{lem:cartesian}(3)).
+
+(3) Let a link of $\Gamma$ on $A$ join the occurrences $(v, r)$ and
+$(v', r')$. It is admissible on $B$, so its symbol lies in $A \cap B$, and
+its labels are complementary. The isomorphisms $\psi_v$ and $\psi_{v'}$
+carry $r$ and $r'$ to unlinked occurrences of $\delta_v$ and $\delta_{v'}$
+whose labels are renamings of these, on $A$: survivors on $A$. By
+Lemma~\ref{lem:inert}, no element of $O$ is complementary to them, so they
+are not in $\Req(O)$; nor are the labels at $(v, r)$ and $(v', r')$, since
+$\Req(O)$ is closed under renaming.
+\end{proof}
+
+The surplus consists of the two-stage interactions whose second stage links
+two survivors of the first. Expansion of shapes is essentially surjective
+for every $O$, and two shapes with isomorphic expansions are isomorphic
+when neither lies in the surplus. Corollary~\ref{cor:two-stages} describes
+the surplus exactly: up to equivalence, its shapes are the pairs of a shape
+on $A \cup B$ and a nonempty set of its links on $A \cap B$ whose labels
+are not required, the links made in the second stage.
+
+Let $L$ be a set of expressions closed under renaming.
+Theorem~\ref{thm:substitution} and its proof hold verbatim for the
+polynomials $\Pol^L_{A,O}$ over $\Rc^L$, whose substitution has the shapes
+of $M$ over $\Rc^L$. When is the surplus empty? By
+Theorem~\ref{thm:substitution}(3), a shape in it needs two complementary
+labels on $A \cap B$, neither of them required. We say that $L$ is
+\emph{covering on $H$ relative to $O$}, for a set of symbols $H$, when
+every two complementary literals of $L$ whose symbol lies in $H$ include
+one in $\Req(O)$; this is the covering regime of \compII.
+
+\begin{theorem}[Exactness]\label{thm:exactness}
+Let $L$ be a set of expressions closed under renaming, and read $\Pol_A$,
+$\Pol_B$ and $\Pol_{A \cup B}$ over $\Rc^L$. The following are equivalent:
+\begin{enumerate}
+\item[\textup{(a)}] $L$ is covering on $A \cap B$ relative to $O$;
+\item[\textup{(b)}] no shape of $\Pol_B \circ \Pol_A$ over $\Rc^L$ lies in
+  the surplus $M^{\mathrm{sur}}$;
+\item[\textup{(c)}] $\Theta_X$ is an equivalence over $\Rc$ for every
+  groupoid $X$ over $\Rc^L$;
+\item[\textup{(d)}] $\Theta_X$ is an equivalence for the generic programme
+  $X = \Rc^L$; that is, expansion of shapes over $\Rc^L$ is an
+  equivalence.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(a) implies (b) by Theorem~\ref{thm:substitution}(3): a link on $A$ of an
+outer shape over $\Rc^L$ would join two complementary labels with their
+symbol in $A \cap B$, both renamings of literals of $L$, hence in $L$, and
+neither in $\Req(O)$. (b) implies (c) by Theorem~\ref{thm:substitution}(2),
+with Lemma~\ref{lem:cartesian}(3); (c) implies (d); and by
+Lemma~\ref{lem:cartesian}(3), $\Theta$ is an equivalence at the generic
+programme exactly when expansion of shapes is one.
+
+(d) implies (a). Suppose that $\ell, \ell' \in L$ are complementary, with
+their symbol $f$ in $A \cap B$, and that neither is in $\Req(O)$. Let $\nu$
+rename the variables of $\ell'$ apart from those of $\ell$, and let
+$K := [\ell, \ell'[\nu]]$, labelled by itself, an object of $\Rc^L$. Let
+$t$ and $t'$ be the arguments of $\ell$ and $\ell'$. The equation of a link
+between the two positions of an instance of $K$ is a renaming of
+$t \eqd t'[\nu]$, and it is solvable: complementarity gives substitutions
+$\tau_1$ and $\tau_2$ with $t[\tau_1] = t'[\tau_2]$
+(Definition~\ref{def:complementary}), and the substitution that is
+$\tau_1$ on the variables of $t$ and $\nu^{-1}\tau_2$ on those of
+$t'[\nu]$ unifies $t$ and $t'[\nu]$. Let $\delta_0$ be the lone instance of
+$K$, and $\delta_1$ the interaction with the one instance $1$, carrying
+$K$, and the link between its two positions. Both are shapes on $A$:
+$\delta_1$ is admissible, since $f \in A$, connected, solvable and
+complete; $\delta_0$ is complete because neither label of $K$ is in
+$\Req(O)$, which is closed under renaming. Consider two shapes of
+$\Pol_B \circ \Pol_A$ over $\Rc^L$:
+\begin{itemize}
+\item $(\delta_1, \delta_0, \mathrm{id})$, whose outer shape is $\delta_1$,
+  read on $B$, which contains $f$, and whose one instance carries
+  $\delta_0$, with the identity on positions
+  $\mathrm{id} \colon K \to \res(\delta_0)$ (Definition~\ref{def:gluing});
+\item $(\Gamma_0, \delta_1, \mathrm{id})$, whose outer shape $\Gamma_0$ is
+  the lone instance of the empty list $[\,] = \res(\delta_1)$, carrying
+  $\delta_1$.
+\end{itemize}
+Both have the residual $[\,]$ and one leaf. Their expansions are both the
+interaction with the one instance $(1, 1)$, carrying $K$, and the link
+between its two positions, an outer link for the first and an inner one for
+the second. But the two shapes are not isomorphic: the outer shape of the
+first has a link and that of the second none, and isomorphisms carry links
+onto links. So expansion of shapes is not injective on classes, and not an
+equivalence.
+\end{proof}
+
+With $\ell := \sy c^+$, $\ell' := \sy c^-$, $O := \emptyset$ and
+$A = B = \{\sy c\}$, the shapes $(\Gamma_0, \delta_1, \mathrm{id})$ and
+$(\delta_1, \delta_0, \mathrm{id})$ are the first and the third two-stage
+classes of Example~\ref{ex:fixed-obligations}. Conditions (c) and (d) say
+that one programme decides for all: the generic one. A single other
+programme does not decide; for instance $\Theta_X$ is an equivalence for
+the empty groupoid $X$ whatever $L$ is, since every shape has an instance
+and both extensions are empty.
+
+\begin{corollary}[Staging under completeness, and for programmes]%
+\label{cor:substitution}
+\leavevmode
+\begin{enumerate}
+\item If every literal with its symbol in $A \cap B$ is in $\Req(O)$, in
+  particular under completeness, $\Theta$ is an equivalence at every
+  groupoid over $\Rc$. So $\Pol^{\cp}_B \circ \Pol^{\cp}_A \simeq
+  \Pol^{\cp}_{A \cup B}$, by a cartesian transformation: under
+  completeness, staging is substitution of polynomials.
+\item Let $X$ and $W$ be programmes, with $W$ free of $A$, and
+  $O := \ob(X) \cup \ob(W)$. Then $X_A + W \simeq \Pol_A(X + W)$,
+  $(X_A + W)_B \simeq \Pol_B(\Pol_A(X + W))$, and $\Theta_{X + W}$ is an
+  equivalence. Composed with $\Phi^{A \cup B}_{X + W}$, these give the
+  equivalence $(X_A + W)_B \simeq (X + W)_{A \cup B}$ of
+  Theorem~\ref{thm:staging}, and it is expansion.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+Item~(1) is Theorem~\ref{thm:exactness} for the set of all expressions.
+In (2), $W$ is free of $A$, so Proposition~\ref{prop:sums} sets its clauses
+aside as lone instances, and Theorem~\ref{thm:representation} reads both
+stages as values of polynomials. The representation invariant does the
+rest: it makes every two complementary labels of a programme required by
+its obligations, so that the renamings of the labels form a set that is
+covering on every set of symbols relative to them, and
+Theorem~\ref{thm:exactness} applies. The proof is in
+Appendix~\ref{polynomial:app:substitution}. For a fixed set of obligations
+that does not contain the labels, the surplus can appear, as in
+Example~\ref{ex:fixed-obligations}.
+
+\begin{corollary}[Unique factorisation]\label{cor:factorisation}
+Let $\Delta$ be a shape on $A \cup B$. A \emph{factorisation} of $\Delta$
+is a shape $(\Gamma, \delta, \psi)$ of $\Pol_B \circ \Pol_A$ with an
+isomorphism $\xi \colon \varepsilon(\Gamma, \delta, \psi) \to \Delta$; a
+morphism of factorisations, from $((\Gamma, \delta, \psi), \xi)$ to
+$((\Gamma', \delta', \psi'), \xi')$, is a morphism $\zeta$ of $M$ between
+the two shapes with $\xi' \circ \varepsilon(\zeta) = \xi$. Let
+$\Fact(\Delta)$ be the groupoid of factorisations of $\Delta$.
+\begin{enumerate}
+\item For every $O$, the factorisations whose shape lies in $M^\circ$ form
+  a contractible groupoid: there is one, and between any two of them
+  exactly one morphism.
+\item Over $\Rc^L$, every $\Fact(\Delta)$ is contractible exactly when $L$
+  is covering on $A \cap B$ relative to $O$; under completeness, always.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By Theorem~\ref{thm:substitution}(2), $\varepsilon$ restricted to
+$M^\circ$ is an equivalence. Being essentially surjective, it gives a
+factorisation. The morphisms from $((\Gamma, \delta, \psi), \xi)$ to
+$((\Gamma', \delta', \psi'), \xi')$ are the $\zeta$ with
+$\varepsilon(\zeta) = \xi'^{-1}\xi$, and there is exactly one,
+$\varepsilon$ being fully faithful on $M^\circ$. (2) If $L$ is covering on
+$A \cap B$ relative to $O$, every shape over $\Rc^L$ lies in $M^\circ$
+(Theorem~\ref{thm:exactness}), and (1) applies.
+Otherwise the shape $(\delta_1, \delta_0, \mathrm{id})$ of the proof of
+Theorem~\ref{thm:exactness}, with the identity of its expansion, is a
+factorisation whose shape lies in $M^{\mathrm{sur}}$. By (1), the same
+interaction also has a factorisation whose shape lies in $M^\circ$, and no
+morphism joins the two, as $M^\circ$ is a union of components.
+\end{proof}
+
+So every interaction accepted on $A \cup B$ is, in exactly one way up to
+unique isomorphism, an interaction accepted on $B$ whose links avoid $A$,
+over interactions accepted on $A$; collapse computes it. Under completeness
+this is every factorisation. In general, the factorisations of a shape
+$\Delta$ on $A \cup B$, up to isomorphism of factorisations, correspond to
+the subsets of the set of its links on $A \cap B$ whose labels are not
+required, each with only the identity as automorphism
+(Corollary~\ref{cor:forgetting-colours}(4)): with $k$ such links, there are
+$2^k$ factorisations over the shape $\Delta$. The shapes of
+$\Pol_B \circ \Pol_A$ whose expansions are isomorphic to $\Delta$ can form
+fewer classes, since automorphisms of $\Delta$ may exchange these subsets
+(Corollary~\ref{cor:two-stages}(2)).
+
+\begin{proposition}[Unit and coherence]\label{prop:poly-coherence}
+Fix a set of expressions $O$.
+\begin{enumerate}
+\item \emph{Unit.} Sending a labelled list $K$ to its lone instance, and to
+  the leaf of that instance, defines a cartesian morphism from the identity
+  polynomial on $\Rc$ to $\Pol_{\emptyset, O}$, with $a^{\mathrm{in}}$ the
+  identity and $a^{\mathrm{out}}$ the identity on positions, whose functor
+  on shapes is an equivalence. Let
+  $\iota_X \colon X \to \Pol_{\emptyset, O}(X)$ be its induced map
+  composed with the equivalence from $X$ to the extension of the identity
+  polynomial (Section~\ref{sec:polynomials}). Then $\iota$ is an
+  equivalence over $\Rc$, natural in $X$, and $\Phi \circ \iota_X$ sends
+  each object to its lone instance.
+\item \emph{Associativity.} For sets of symbols $A$, $B$ and $B'$ and every
+  groupoid $X$ over $\Rc$, the two maps from
+  $\Pol_{B'}(\Pol_B(\Pol_A(X)))$ to $\Pol_{A \cup B \cup B'}(X)$
+  \begin{leftdisplay}
+  \Theta_{A \cup B, B'} \circ \Pol_{B'}(\Theta_{A,B})
+  \quad\text{and}\quad
+  \Theta_{A, B \cup B'} \circ \Theta_{B, B'},
+  \end{leftdisplay}
+  the second $\Theta_{B, B'}$ taken at $\Pol_A(X)$, are isomorphic by the
+  natural isomorphism that lifts the renaming of instances
+  $(\bar v, (v, u)) \mapsto ((\bar v, v), u)$ of
+  Proposition~\ref{prop:coherence}. Likewise
+  $\Theta_{\emptyset, A} \circ \Pol_A(\iota_X)$ and
+  $\Theta_{A, \emptyset} \circ \iota_{\Pol_A(X)}$ are isomorphic to the
+  identity of $\Pol_A(X)$ by such renamings.
+\item So $A \mapsto \Pol_{A,O}$, with the transformations $\Theta_{A,B}$
+  and the unit of (1), satisfies the unit and associativity laws of a lax
+  monoidal functor from the discrete monoidal category
+  $(\mathcal{P}(\Sym), \cup, \emptyset)$ to polynomial functors on
+  groupoids over $\Rc$ under composition, up to canonical renamings, with
+  cartesian transformations as structure maps. Over $\Rc^L$ it is strong,
+  a pseudo-action of $(\mathcal{P}(\Sym), \cup, \emptyset)$ by polynomial
+  functors, exactly when $L$ is covering on every set of symbols relative
+  to $O$: every two complementary literals of $L$ include one in
+  $\Req(O)$. This holds under completeness, and for the labels and
+  obligations of a programme.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Under the representations, the two maps of (2) are the two composites of
+expansions of Proposition~\ref{prop:coherence}, read for the fixed set $O$
+and the groupoid $X$, and its proof uses nothing about the obligations;
+since $\Phi$ is fully faithful, the renaming between them lifts to a unique
+natural isomorphism. In (3), every $\Theta_{A,B}$ is an equivalence over
+$\Rc^L$ exactly when $L$ is covering on every $A \cap B$ relative to $O$,
+which includes every set of symbols, as $A \cap A = A$. The proof is in
+Appendix~\ref{polynomial:app:coherence}.
+
+Proposition~\ref{prop:coherence} is the case of the obligations of one
+programme, transported along the representation. The present form is
+stronger in three ways. It holds for every fixed set of obligations, where
+staging need not be an equivalence and the structure is only lax. Its
+structure maps are cartesian transformations, natural in every map over
+$\Rc$, not only in equivalences, and each is an equivalence at every
+programme as soon as it is one at the generic programme
+(Lemma~\ref{lem:cartesian}(3)). And under completeness it is one family of
+polynomial functors, the same for all programmes, where
+Proposition~\ref{prop:coherence} gives a pseudo-action for each programme's
+own obligations.
+
+Is executing twice on the same symbols the same as executing once? For a
+programme, $(X_A)_A \simeq X_A$ (Corollary~\ref{cor:laws}). For a fixed set
+of obligations it depends again on the covering regime.
+
+\begin{theorem}[Idempotence]\label{thm:idempotence}
+Let $O$ be a set of expressions, $A$ a set of symbols and $L$ a set of
+expressions closed under renaming. Say that $A$ is \emph{inert} in a
+groupoid $Y$ over $\Rc$ relative to $O$ when no label of a labelled list
+$p(y)$ with its symbol in $A$ is in $\Req(O)$, and no such label is
+complementary to a label of a labelled list $p(y')$.
+\begin{enumerate}
+\item If $A$ is inert in $Y$, the interactions over $Y$ accepted on $A$
+  relative to $O$ are those with one instance and no link, and sending
+  each object to its lone instance is an equivalence $Y \to \Int_{A,O}(Y)$
+  over $\Rc$, natural in maps between such groupoids.
+\item $A$ is inert in $\Int_{A,O}(X)$ for every groupoid $X$ over $\Rc^L$
+  exactly when $L$ is covering on $A$ relative to $O$.
+\item If $L$ is covering on $A$ relative to $O$, then on groupoids over
+  $\Rc^L$,
+  $\Pol_{A,O}$ is a split idempotent: its values are groupoids in which $A$
+  is inert, and on these it is equivalent to the identity, by (1). The
+  equivalence $\Pol_{A,O} \circ \Pol_{A,O} \simeq \Pol_{A,O}$ that this
+  gives is $\Theta_{A,A}$. Under completeness, $A$ is inert in $Y$ exactly
+  when no label of $Y$ is a literal on $A$.
+\item Let $L$ not be covering on $A$ relative to $O$: some
+  $\ell, \ell' \in L$ on $A$ are complementary and neither is in
+  $\Req(O)$. For the list
+  $K := [\ell, \ell'[\nu]]$ built from them as in the proof of
+  Theorem~\ref{thm:exactness}, read as a plain programme,
+  $\Pol_{A,O}(\Pol_{A,O}(K))$ and $\Pol_{A,O}(K)$ are not equivalent over
+  $\Rc$ by any equivalence: over $[\,]$, the second has exactly one class
+  with the trivial automorphism group and the first at least two. For
+  $K = [\sy c^+, \sy c^-]$, $O = \emptyset$ and $A = \{\sy c\}$, the part
+  of the weights at $[\,]$,
+  \begin{leftdisplay}
+  \sum_\kappa \frac{z^{n(\kappa)}}{|\Aut(\kappa)|}
+    &\quad\text{over the classes } \kappa \text{ over } [\,],
+  \end{leftdisplay}
+  is $-\log(1 - z)$ for $\Pol_{A,O}(K)$ and $-\log(1 - 2z)$ for
+  $\Pol_{A,O}(\Pol_{A,O}(K))$.
+\item Let $\ell$ and $\ell'$ be complementary literals of $L$ on $A$, with
+  $\ell \in \Req(O)$, and $X := [\ell] + [\ell']$. There is no map over
+  $\Rc$ from $X$ to $\Pol_{A,O}(X)$, and none from $\Pol_{A,O}(X)$ to $X$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Items (1) to (3) rest on survivors: the labels on $A$ of a residual are
+labels of survivors, never required (Lemma~\ref{lem:inert}), and when $L$
+is covering on $A$ relative to $O$ no two of them are partners; a groupoid
+in which $A$ is inert has
+only lone instances as accepted interactions, as in the proof of
+$X_\emptyset \simeq X$ (Theorem~\ref{thm:staging}). For (4), the classes
+over $[\,]$ of one execution of $K$ are the cycles of $k$ instances of $K$,
+with $k$ automorphisms each; those of two executions are these cycles kept
+whole, and the cycles of second-stage links through first-stage paths,
+whose count gives $-\log(1 - z/(1 - z))$ by the orbit-stabiliser theorem.
+For (5), $X$ has an object over $[\ell]$ and $\Pol_{A,O}(X)$ has none, and
+$\Pol_{A,O}(X)$ has an object over $[\,]$ and $X$ has none. The proof is in
+Appendix~\ref{polynomial:app:idempotence}.
+
+So when $L$ is covering on $A$ relative to $O$ and has two complementary
+literals on $A$, one of which is then in $\Req(O)$, $\Pol_{A,O}$ is a
+retraction that is
+neither a reflection nor a coreflection onto the groupoids in which $A$ is
+inert: by (5), no component at $X$ of a unit $\mathrm{Id} \Rightarrow
+\Pol_{A,O}$ or of a counit $\Pol_{A,O} \Rightarrow \mathrm{Id}$ exists, not
+even one that is not natural. This is the case under completeness whenever
+$L$ has two complementary literals on $A$. If $L$ has none, no link on $A$
+is possible over $\Rc^L$, $\Pol_{A,O}(X)$ is equivalent to the full
+subgroupoid of $X$ on the objects with no label on $A$ in $\Req(O)$, and
+$\Pol_{A,O}$ is a coreflection onto the groupoids with no such label; it is
+equivalent to the identity when no literal of $L$ on $A$ is required.
+
+The two values of (4) are the cases $n = 1$ and $n = 2$ of
+$-\log(1 - nz)$, the part at $[\,]$ of the weights of $n$ executions on $A$
+(Corollary~\ref{cor:counting-stages}(2)): the term of a cycle of $k$ links
+is multiplied by $n^k$, a factor $n$ for each link, for the choice of the
+execution that forms it.
+
+% ---------------------------------------------------------------------------
+\subsection{Staging adds multiplicities}\label{sec:multiplicities}
+% ---------------------------------------------------------------------------
+
+What does the two-stage execution compute outside the covering regime? In
+Example~\ref{ex:fixed-obligations} the loop of $K$ is
+formed in the first stage or in the second, and the two-stage execution has
+both. A symbol of $A \cap B$ is executed twice, and a link on it whose
+labels are not required can be formed in either execution. So executing on
+$A$ and then on $B$ should be executing on $A \cup B$ with the multiplicity
+$2$ on $A \cap B$, provided that each such link records the execution that
+formed it (Figure~\ref{polynomial:fig:fixed}, bottom). Selections by sets
+do not record how often a symbol was executed; multiplicity functions do.
+Throughout, $O$ is a fixed set of expressions.
+
+\begin{definition}[Multiplicities and stage marks]\label{def:multiplicities}
+\leavevmode
+\begin{enumerate}
+\item A \emph{multiplicity function} is a function
+  $m \colon \Sym \to \mathbb{N}$, with any \emph{support}
+  $|m| := \{ f : m_f \geq 1 \}$; such functions add pointwise.
+\item A link of an admissible interaction is \emph{free} when neither of
+  the labels at its ends is in $\Req(O)$, and \emph{forced} otherwise.
+\item Let $\Gamma$ be an interaction accepted on $|m|$ relative to $O$.
+  \emph{Stage marks} on $\Gamma$ for $m$ are a function $c$ that gives each
+  free link $\lambda$ of $\Gamma$ a mark
+  $c(\lambda) \in \{1, \dots, m_{\sym(\lambda)}\}$, where $\sym(\lambda)$
+  is the symbol of $\lambda$, which lies in $|m|$.
+\item For a groupoid $X$ over $\Rc$, $\Int_{m,O}(X)$ is the groupoid whose
+  objects are the pairs $(\Gamma, c)$ of an interaction
+  $\Gamma \in \Int_{|m|,O}(X)$ and stage marks $c$ on $\Gamma$ for $m$, and
+  whose morphisms $(\Gamma, c) \to (\Gamma', c')$ are the isomorphisms
+  $\Gamma \to \Gamma'$ whose occurrence maps carry each free link $\lambda$
+  of $\Gamma$ to a free link of $\Gamma'$ with the mark $c(\lambda)$. It is
+  a groupoid over $\Rc$ by $(\Gamma, c) \mapsto \res(\Gamma)$, and when $X$
+  is a programme, $(\Gamma, c)$ has the weight and the degree of $\Gamma$.
+\item The \emph{polynomial of execution} with the multiplicity $m$ relative
+  to $O$ is
+  \begin{leftdisplay}
+  \Pol_{m,O} &:= \bigl( \Rc \xleftarrow{\;\polin\;} \Lf_{m,O}
+    \xrightarrow{\;\polsh\;} \Sh_{m,O} \xrightarrow{\;\res\;} \Rc \bigr),
+  \end{leftdisplay}
+  with the shapes $\Sh_{m,O} := \Int_{m,O}(\Rc)$, whose leaves are their
+  instances: $\Lf_{m,O}$, $\polsh$, $\polin$, the weights and the degrees
+  are as in Definition~\ref{def:polynomial-execution}.
+\end{enumerate}
+\end{definition}
+
+An isomorphism of interactions carries the links of its source onto those
+of its target, and the label at the image of an occurrence is a renaming of
+the label there, since morphisms of $\Rc$ keep labels up to renaming. As
+$\Req(O)$ is closed under renaming, an isomorphism carries free links onto
+free links, on the same symbols. So $\Int_{m,O}(X)$ is a groupoid, whose
+morphisms are the isomorphisms that keep stage marks. As in
+Section~\ref{sec:polynomial-execution}, $\polsh$ is a finite covering, so
+$\Pol_{m,O}$ is a polynomial from $\Rc$ to $\Rc$, and a map
+$G \colon X \to Y$ over $\Rc$ induces a map
+$G_* \colon \Int_{m,O}(X) \to \Int_{m,O}(Y)$ over $\Rc$, which carries each
+stage mark with its link. We write $\Pol_m$ for $\Pol_{m,O}$ and
+$\Pol_m(X)$ for its extension at $X$.
+
+A set of symbols $A$ is the multiplicity function $1_A$, which is $1$ on
+$A$ and $0$ elsewhere. For $m = 1_A$ every mark is $1$: each interaction
+accepted on $A$ has exactly one choice of stage marks, which every
+isomorphism keeps, and forgetting it is an isomorphism from
+$\Pol_{1_A,O}$ onto $\Pol_{A,O}$, by which we identify the two. So no
+earlier statement is narrowed. In particular $\Pol_{0,O} =
+\Pol_{\emptyset,O}$, and $1_A + 1_B$ is $2$ on $A \cap B$, $1$ on the rest
+of $A \cup B$, and $0$ elsewhere. Under addition the multiplicity functions
+form the commutative monoid $(\mathbb{N}^{\Sym}, +, 0)$. Those with finite
+support are the multisets of symbols, the free commutative monoid on
+$\Sym$; we allow any support, as we allow any set of symbols. Whether a
+link is free depends only on its labels and on $O$. When $O$ contains the
+labels up to renaming, as for a programme executed relative to its own
+obligations, and under completeness, no link is free
+(Remark~\ref{rem:multiplicity-scope}).
+
+\begin{lemma}[Stage marks are carried along]\label{lem:colours}
+Let $m$ be a multiplicity function and $X$ a groupoid over $\Rc$. The
+functor
+\begin{leftdisplay}
+\Phi^m_X &\colon \Pol_m(X) \to \Int_{m,O}(X), \qquad
+  \bigl((\Gamma, c), (x_v, \omega_v)_v\bigr) \mapsto (\omega_*\Gamma, c),
+\end{leftdisplay}
+where each free link of $\omega_*\Gamma$ has the mark of the link of
+$\Gamma$ it is moved from, and which acts on morphisms as $\Phi_X$ of
+Theorem~\ref{thm:representation} does, is an equivalence over $\Rc$,
+surjective on objects, natural in every map over $\Rc$, and it keeps
+weights and degrees when $X$ is a programme; and
+$\Phi^m_{\Rc} \circ \eta = \mathrm{Id}$, for the equivalence
+$\eta \colon \Sh_{m,O} \to \Pol_m(\Rc)$ of Lemma~\ref{lem:extension}(2).
+\end{lemma}
+% status: by hand, proof in the paper
+
+A frame is a morphism of $\Rc$, so it keeps labels up to renaming, hence
+which links are free and on which symbols; the marks travel with their
+links, and every step of the proof of Theorem~\ref{thm:representation}
+keeps them. The proof is in Appendix~\ref{polynomial:app:multiplicities}.
+
+\begin{lemma}[Expansion and collapse with multiplicities]%
+\label{lem:expand-multiplicities}
+Let $m$ and $m'$ be multiplicity functions and $X$ a groupoid over $\Rc$;
+note that $|m + m'| = |m| \cup |m'|$. Write an object of
+$\Int_{m',O}(\Int_{m,O}(X))$ as $(\Gamma, c')$, with the objects
+$(\delta_v, c_v)$ at the instances $v$ of $\Gamma$. For an object
+$(\Delta, c)$ of $\Int_{m+m',O}(X)$, a link $\lambda$ of $\Delta$ on a
+symbol $f$ is \emph{of the first stage} when $f \in |m|$ and $\lambda$ is
+forced or $c(\lambda) \leq m_f$, and \emph{of the second stage} otherwise;
+the \emph{first-stage components} of $\Delta$ are the classes of its
+instances under paths of links of the first stage.
+\begin{enumerate}
+\item The \emph{expansion} $\Expand(\Gamma, c')$ is the expansion
+  $\Gamma[\delta]$ of Lemma~\ref{lem:expand-fixed}, with each free inner
+  link marked as in its $\delta_v$, and each free outer link that comes
+  from a link $\lambda$ of $\Gamma$ on $f$ marked $m_f + c'(\lambda)$. It
+  lies in $\Int_{m+m',O}(X)$, and its links of the first stage are exactly
+  its inner links. Expansion, defined on isomorphisms as in
+  Definition~\ref{def:expand}, is a functor and a map over $\Rc$, with the
+  natural isomorphism of Lemma~\ref{lem:expand-fixed}, and it keeps weights
+  and degrees when $X$ is a programme.
+\item For each first-stage component $D$ of $(\Delta, c)$, let
+  $\Delta|_D$ have the instances of $D$ and the links of the first stage
+  between them. Then $(\Delta|_D, c|_D) \in \Int_{m,O}(X)$, where $c|_D$ is
+  the restriction of $c$. The \emph{collapse} $\Collapse(\Delta, c)$ has
+  one instance for each first-stage component $D$, carrying
+  $(\Delta|_D, c|_D)$, and as links the links of the second stage, an end
+  $(u, q)$ in $D$ read as the position $(u, q)$ of $\res(\Delta|_D)$, each
+  free one, $\lambda$ on $f$, with the mark $c(\lambda) - m_f$. It lies in
+  $\Int_{m',O}(\Int_{m,O}(X))$, and collapse, defined on isomorphisms by
+  restriction as in Definition~\ref{def:collapse}, is a functor.
+\item $\Expand \circ \Collapse$ and $\Collapse \circ \Expand$ are isomorphic
+  to the identities by the canonical renamings of instances. So expansion
+  is an equivalence over $\Rc$, with the inverse collapse.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The marks tell the stages apart. An inner link of an expansion is a link of
+some $\delta_v$, forced or with a mark at most $m_f$. An outer link on a
+symbol $f$ of $|m|$ joins two survivors on $|m|$, so it is free
+(Lemma~\ref{lem:inert}), and its mark $m_f + c'(\lambda)$ exceeds $m_f$. So
+collapse recovers the first stage from the marks, with no condition on the
+labels, and subtracting $m_f$ gives back the marks of the second stage. The
+proof is in Appendix~\ref{polynomial:app:multiplicities}.
+
+\begin{theorem}[Staging adds multiplicities]\label{thm:multiplicities}
+Let $O$ be a set of expressions, and $m$, $m'$ and $m''$ multiplicity
+functions.
+\begin{enumerate}
+\item Let $M_{m,m'} := \Pol_{m'}(\Sh_{m,O})$ be the groupoid of shapes of
+  $\Pol_{m'} \circ \Pol_m$, and $\varepsilon := \Expand \circ
+  \Phi^{m'}_{\Sh_{m,O}} \colon M_{m,m'} \to \Sh_{m+m',O}$, with the
+  expansion of Lemma~\ref{lem:expand-multiplicities}. With
+  $\hat\varepsilon$ on leaves and $a^{\mathrm{out}}$ given by the formulas
+  of Definition~\ref{def:expansion-morphism},
+  \begin{leftdisplay}
+  \varepsilon_{m,m'} &:= (\varepsilon, \hat\varepsilon, \mathrm{id},
+    a^{\mathrm{out}}) \colon \Pol_{m'} \circ \Pol_m \to \Pol_{m+m'}
+  \end{leftdisplay}
+  is a cartesian morphism whose functor $\varepsilon$ on shapes is an
+  equivalence. So, for every groupoid $X$ over $\Rc$, the map
+  $\Theta^{m,m'}_X \colon \Pol_{m'}(\Pol_m(X)) \to \Pol_{m+m'}(X)$, which
+  is $(\varepsilon_{m,m'})_X$ composed with the inverse of the isomorphism
+  of Lemma~\ref{lem:substitution}, is an equivalence over $\Rc$, natural in
+  every map over $\Rc$, with homotopy pullbacks as naturality squares; it
+  keeps weights and degrees when $X$ is a programme, and
+  \begin{leftdisplay}
+  \Phi^{m+m'}_X \circ \Theta^{m,m'}_X &= \Expand \circ
+    \Phi^{m'}_{\Int_{m,O}(X)} \circ \Pol_{m'}(\Phi^m_X).
+  \end{leftdisplay}
+\item The unit $\iota_X \colon X \to \Pol_0(X) = \Pol_{\emptyset,O}(X)$ of
+  Proposition~\ref{prop:poly-coherence}(1) is an equivalence over $\Rc$,
+  natural in $X$.
+\item The two maps $\Theta^{m+m',m''} \circ \Pol_{m''}(\Theta^{m,m'})$ and
+  $\Theta^{m,m'+m''} \circ \Theta^{m',m''}$ from
+  $\Pol_{m''}(\Pol_{m'}(\Pol_m(X)))$ to $\Pol_{m+m'+m''}(X)$, the second
+  $\Theta^{m',m''}$ taken at $\Pol_m(X)$, are isomorphic by the natural
+  isomorphism that lifts the renaming of instances
+  $(\bar v, (v, u)) \mapsto ((\bar v, v), u)$. Likewise
+  $\Theta^{0,m} \circ \Pol_m(\iota_X)$ and
+  $\Theta^{m,0} \circ \iota_{\Pol_m(X)}$ are isomorphic to the identity of
+  $\Pol_m(X)$ by such renamings.
+\item So $m \mapsto \Pol_{m,O}$, with the transformations $\Theta^{m,m'}$
+  and the unit $\iota$, satisfies the unit and associativity laws of a
+  strong monoidal functor from the discrete monoidal category
+  $(\mathbb{N}^{\Sym}, +, 0)$ to polynomial functors on groupoids over
+  $\Rc$ under composition, up to canonical renamings, with cartesian
+  transformations as structure maps:
+  \begin{leftdisplay}
+  \Pol_{m'} \circ \Pol_m &\simeq \Pol_{m+m'}, \qquad
+  \Pol_0 \simeq \mathrm{Id},
+  \end{leftdisplay}
+  coherently, for every set of obligations.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The functor on shapes is an equivalence: $\Phi^{m'}$ at the groupoid
+$\Sh_{m,O}$ is one by Lemma~\ref{lem:colours}, and expansion at the
+generic programme is one by Lemma~\ref{lem:expand-multiplicities}. The
+rest is the proof of Theorem~\ref{thm:substitution}(1) and of
+Proposition~\ref{prop:poly-coherence}, with the marks carried along. In
+(3), both composites mark a free link $\lambda$ on $f$ of the third stage,
+with the mark $c''(\lambda)$ there, by $m_f + m'_f + c''(\lambda)$: the
+first as $(m + m')_f + c''(\lambda)$, the second as
+$m_f + (m'_f + c''(\lambda))$. The proof is in
+Appendix~\ref{polynomial:app:multiplicities}.
+
+So staging always composes once executions are indexed by multiplicities.
+Executing on $A$ and then on $B$ is executing with the multiplicity
+$1_A + 1_B$; since $1_A + 1_B = 1_B + 1_A$, we have
+$\Pol_B \circ \Pol_A \simeq \Pol_A \circ \Pol_B$ for every set of
+obligations, whether or not staging is substitution of polynomials; and $n$
+executions on $A$ are one execution with the multiplicity $n 1_A$.
+
+\begin{corollary}[Two stages]\label{cor:two-stages}
+Let $A$ and $B$ be sets of symbols and $X$ a groupoid over $\Rc$. For
+$\Delta \in \Int_{A \cup B,O}(X)$, let $\mathrm{fr}(\Delta)$ be the set of
+its free links on $A \cap B$.
+\begin{enumerate}
+\item Let $\mathcal{T}(X)$ be the groupoid of the pairs $(\Delta, \Lambda)$
+  of an interaction $\Delta \in \Int_{A \cup B,O}(X)$ and a set
+  $\Lambda \subseteq \mathrm{fr}(\Delta)$, whose morphisms
+  $(\Delta, \Lambda) \to (\Delta', \Lambda')$ are the isomorphisms
+  $\Delta \to \Delta'$ whose occurrence maps carry $\Lambda$ onto
+  $\Lambda'$, over $\Rc$ by $\res(\Delta)$. Then
+  $\Pol_B(\Pol_A(X)) \simeq \mathcal{T}(X)$ over $\Rc$, naturally in $X$,
+  keeping weights and degrees when $X$ is a programme. Under this
+  equivalence $\Lambda$ is the set of the links made in the second stage on
+  $A$, those that come from the links on $A$ of the outer shape: an object
+  whose shape lies in $M^\circ$ (Theorem~\ref{thm:substitution}(2)) goes to
+  a pair with $\Lambda$ empty, and one whose shape lies in
+  $M^{\mathrm{sur}}$ to a pair with $\Lambda$ nonempty.
+\item If $\Aut(\Delta)$ is finite, the classes of the pairs
+  $(\Delta', \Lambda)$ with $\Delta' \cong \Delta$ satisfy
+  \begin{leftdisplay}
+  \sum_{[(\Delta', \Lambda)]} \frac{1}{|\Aut(\Delta', \Lambda)|}
+    &= \frac{2^{|\mathrm{fr}(\Delta)|}}{|\Aut(\Delta)|}.
+  \end{leftdisplay}
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+Stage marks for $1_A + 1_B$ give each free link on $A \cap B$ the mark $1$
+or $2$, and every other free link the mark $1$. So they are the subsets
+$\Lambda$ of $\mathrm{fr}(\Delta)$, the links marked $2$, and
+Theorem~\ref{thm:multiplicities} with Lemma~\ref{lem:colours} gives (1);
+the expansion marks $2$ exactly the links that come from links on $A$ of
+the outer shape. Item~(2) is the orbit-stabiliser theorem: $\Aut(\Delta)$
+permutes the $2^{|\mathrm{fr}(\Delta)|}$ subsets, and the classes in
+question are its orbits. The proof is in
+Appendix~\ref{polynomial:app:multiplicities}.
+
+\begin{corollary}[Forgetting stage marks]\label{cor:forgetting-colours}
+Let $m$ be a multiplicity function, and $L$ a set of expressions closed
+under renaming.
+\begin{enumerate}
+\item Forgetting stage marks, $(\Gamma, c) \mapsto \Gamma$ on shapes and
+  $((\Gamma, c), v) \mapsto (\Gamma, v)$ on leaves, with identity natural
+  isomorphisms, is a cartesian morphism
+  $U_m \colon \Pol_{m,O} \to \Pol_{|m|,O}$. Its functor on shapes is
+  faithful and surjective on objects, and under the representations its
+  induced maps forget stage marks.
+\item Read the polynomials over $\Rc^L$, where
+  Theorem~\ref{thm:multiplicities} and its proof hold verbatim, as
+  Theorem~\ref{thm:substitution} does. The following are equivalent:
+  \begin{enumerate}
+  \item[\textup{(a)}] $L$ is covering on the set of the symbols $f$ with
+    $m_f \geq 2$ relative to $O$;
+  \item[\textup{(b)}] no shape of $\Pol_{m,O}$ has a free link on a symbol
+    $f$ with $m_f \geq 2$;
+  \item[\textup{(c)}] the map that $U_m$ induces at every groupoid over
+    $\Rc^L$ is an equivalence over $\Rc$;
+  \item[\textup{(d)}] the map that $U_m$ induces at the generic programme
+    $\Rc^L$ is an equivalence.
+  \end{enumerate}
+\item For sets of symbols $A$ and $B$, the expansion of shapes
+  $\varepsilon$ of Definition~\ref{def:expansion-morphism} is
+  $U_{1_A+1_B}$ after the functor on shapes of $\varepsilon_{1_A,1_B}$,
+  and $\Theta_{A,B} = (U_{1_A+1_B})_X \circ \Theta^{1_A,1_B}_X$ at every
+  groupoid $X$ over $\Rc$; the units of
+  Proposition~\ref{prop:poly-coherence}(1) and
+  Theorem~\ref{thm:multiplicities}(2) are the same. So the lax structure of
+  Proposition~\ref{prop:poly-coherence} is the strong structure of
+  Theorem~\ref{thm:multiplicities} followed by forgetting stage marks.
+\item For every shape $\Delta$ on $A \cup B$, the groupoid $\Fact(\Delta)$
+  of Corollary~\ref{cor:factorisation} is equivalent to the discrete
+  groupoid on the subsets of $\mathrm{fr}(\Delta)$, the set of the free
+  links of $\Delta$ on $A \cap B$: up to isomorphism of factorisations,
+  $\Delta$ has $2^{|\mathrm{fr}(\Delta)|}$ factorisations, each with only
+  the identity as automorphism.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+Forgetting the marks loses exactly the choice of a mark on the free links
+where $m$ is at least $2$: there a link has several choices of stage marks,
+which no isomorphism over the identity of the interaction relates. So (2)
+is Theorem~\ref{thm:exactness} with marks: the loop $\delta_1$ of its proof,
+marked $1$ or $2$, is the witness that the functor on shapes is not full.
+In (3), forgetting the marks of the expansion with multiplicities gives
+the expansion for sets; in (4), a factorisation of $\Delta$ is the same as
+a choice of stage marks on it. The proof is in
+Appendix~\ref{polynomial:app:multiplicities}.
+
+So the earlier results on staging for a fixed set of obligations are the
+case $m = 1_A + 1_B$ of Theorem~\ref{thm:multiplicities}, read through
+forgetting stage marks. By (2) and~(3), $\Theta_{A,B}$ is an equivalence at
+every groupoid over $\Rc^L$, or at $\Rc^L$ alone, exactly when $L$ is
+covering on $A \cap B$ relative to $O$, $A \cap B$ being the set on which
+$1_A + 1_B$ is $2$: this is
+Theorem~\ref{thm:exactness}. The shapes of $\Pol_{1_A+1_B}$ with no link
+marked $2$ form a union of components that $U_{1_A+1_B}$ maps
+isomorphically onto $\Sh_{A \cup B}$, and they correspond to the shapes of
+$M^\circ$ (Corollary~\ref{cor:two-stages}(1)): this is
+Theorem~\ref{thm:substitution}(2), and the surplus is the part with a link
+marked $2$. Item~(4) counts all the factorisations of
+Corollary~\ref{cor:factorisation}, and by (3) the structure of
+Proposition~\ref{prop:poly-coherence} is strong over $\Rc^L$ exactly when
+every $U_{1_A+1_B}$ is an equivalence there.
+
+\begin{corollary}[Counting stages]\label{cor:counting-stages}
+Let $m$ be a multiplicity function and $X$ a groupoid over $\Rc$.
+\begin{enumerate}
+\item Let $\Delta \in \Int_{|m|,O}(X)$ have a finite automorphism group,
+  and let $N_m(\Delta)$ be the product of the numbers $m_{\sym(\lambda)}$
+  over the free links $\lambda$ of $\Delta$, the number of its choices of
+  stage marks for $m$. The classes of the pairs
+  $(\Delta', c) \in \Int_{m,O}(X)$ with $\Delta' \cong \Delta$ satisfy
+  \begin{leftdisplay}
+  \sum_{[(\Delta', c)]} \frac{1}{|\Aut(\Delta', c)|}
+    &= \frac{N_m(\Delta)}{|\Aut(\Delta)|}.
+  \end{leftdisplay}
+  Let $X$ be a programme, $n \geq 0$, $A_1, \dots, A_n$ sets of symbols,
+  and $m := 1_{A_1} + \dots + 1_{A_n}$; for $n = 0$, $m = 0$ and no
+  execution is applied to $X$. The weights of
+  Definition~\ref{def:readings}, as a formal sum over the classes, are the
+  same for $\Pol_{A_n}(\cdots \Pol_{A_1}(X) \cdots)$ as for
+  $\Int_{A_1 \cup \dots \cup A_n, O}(X)$, over $\Rc$ by the residual, with
+  the term of each class $[\Delta]$ multiplied by $N_m(\Delta)$: the
+  product, over the free links of $\Delta$, of the number of stages that
+  contain their symbols. For two stages,
+  $N_{1_A + 1_B}(\Delta) = 2^{|\mathrm{fr}(\Delta)|}$, with
+  $\mathrm{fr}(\Delta)$ as in Corollary~\ref{cor:two-stages}.
+\item Let $\ell$, $\ell'$, $\nu$ and $K := [\ell, \ell'[\nu]]$ be as in
+  Theorem~\ref{thm:idempotence}(4), with $\ell$ and $\ell'$ complementary
+  on a symbol of $A$ and neither in $\Req(O)$. For $n \geq 1$, the part at
+  $[\,]$ of the weights of $\Pol_{A,O}$ applied $n$ times to $K$, read as a
+  plain programme, is $-\log(1 - nz)$. For $K = [\sy c^+, \sy c^-]$,
+  $O = \emptyset$ and $n = 1, 2$, these are the two values computed in
+  Theorem~\ref{thm:idempotence}(4).
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+The count in (1) is the orbit-stabiliser theorem again: $\Aut(\Delta)$
+permutes the $N_m(\Delta)$ choices of stage marks, and the classes over
+$\Delta$ are its orbits. Theorem~\ref{thm:multiplicities} replaces the $n$
+stages by one execution with the multiplicity $m$, and
+Lemma~\ref{lem:colours} reads it as $\Int_{m,O}(X)$. In (2), the cycles of
+$k$ instances have $k$ free links, hence $n^k$ choices of marks, and
+$\sum_{k \geq 1} n^k z^k / k = -\log(1 - nz)$. The proof is in
+Appendix~\ref{polynomial:app:multiplicities}.
+
+\begin{remark}[Where multiplicities matter]\label{rem:multiplicity-scope}
+Stage marks sit on free links only, and a programme executed relative to
+its own obligations has none. Let $O$ contain every label of a groupoid $X$
+over $\Rc$, up to renaming, as the representation invariant ensures for
+$O := \ob(X) \cup \ob(W)$ at $X + W$, the setting of
+Theorem~\ref{thm:staging} and Corollary~\ref{cor:substitution}(2). A link
+of an admissible interaction over $X$ joins two complementary labels, each
+a renaming of an element of $O$; so each is complementary to an element of
+$O$, both are in $\Req(O)$, and the link is forced. Under completeness
+every literal is in $\Req(O_{\cp})$, and again every link is forced. In
+both cases the set $L$ of the renamings of the labels of $X$, or of all
+expressions, is covering on every set of symbols relative to $O$, so every
+$U_m$ is an
+equivalence at every groupoid over $\Rc^L$
+(Corollary~\ref{cor:forgetting-colours}(2)), and
+Theorem~\ref{thm:multiplicities} reduces to the staging of sets, which
+holds: Theorem~\ref{thm:staging} for programmes, and
+Corollary~\ref{cor:substitution}(1) under completeness. The theorem says
+something new where the obligations are a fixed parameter and the input is
+any groupoid over $\Rc$, as for the polynomial functors $\Pol_{A,O}$ of
+this section applied to groupoids whose labels need not lie among the
+obligations. There the two-stage execution is always the execution with
+the multiplicity $1_A + 1_B$ (Corollary~\ref{cor:two-stages}), and this is
+the execution on $A \cup B$, at every groupoid over $\Rc^L$, exactly when
+$L$ is covering on $A \cap B$ relative to $O$
+(Corollary~\ref{cor:forgetting-colours}(2) and~(3)).
+\end{remark}
+% status: by hand, proof in the paper
+
+% ---------------------------------------------------------------------------
+\subsection{What staging uses}\label{sec:staging-uses}
+% ---------------------------------------------------------------------------
+
+Which properties of the calculus does staging rest on? The proofs of
+Lemma~\ref{lem:expand-fixed} and Theorems~\ref{thm:substitution}
+and~\ref{thm:exactness} use eight, and each is needed: dropping any one
+alone, by a change of the calculus or of the data, breaks staging. Two
+witnesses keep our calculus and change only the data; the others change
+the calculus, and each change is stated with its witness and applies to it
+alone.
+
+Fix a set of expressions $O$ and sets of symbols $A$ and $B$. We call
+$\Int_{B,O}(\Int_{A,O}(X))$ the \emph{two-stage execution} and
+$\Int_{A \cup B,O}(X)$ the \emph{direct execution} of a groupoid $X$ over
+$\Rc$, and we say that \emph{staging holds} for $X$ when they are
+equivalent over $\Rc$. By Lemma~\ref{lem:expand-fixed}, expansion is always
+an equivalence over $\Rc$ from the full subgroupoid
+$\Int^\circ_{B,O}(\Int_{A,O}(X))$ of the interactions with no link on $A$
+onto the direct execution, with the inverse $\Collapse$. When $X$ is a
+groupoid over $\Rc^L$ and $L$ is covering on $A \cap B$ relative to $O$, no
+interaction of the two-stage execution has a link on $A$: as in the proof
+of Theorem~\ref{thm:substitution}(3), such a link would join two survivors
+on $A$ whose labels lie in $L$, are complementary, have their symbol in
+$A \cap B$, and are not in $\Req(O)$ (Lemma~\ref{lem:inert}). So staging
+then holds, by expansion.
+
+An equivalence $(G, a)$ over $\Rc$ induces a bijection on classes and keeps
+automorphism groups, and $\res(G(\Gamma))$ is a variant of $\res(\Gamma)$
+for every object $\Gamma$. So, for each labelled list $K$, it induces a
+bijection between the classes \emph{over} $K$, those whose residuals are
+variants of $K$. Hence staging fails as soon as, for some $K$, the two
+executions have different numbers of classes over $K$. Every witness below
+shows it so, except one, which compares automorphism groups.
+
+The eight properties are the following;
+Appendix~\ref{polynomial:app:witnesses} lists the steps of these proofs
+that use each.
+\begin{enumerate}
+\item[\textup{(S1)}] \emph{One requirement.} The first stage, the second
+  stage and the direct execution are accepted relative to one set of
+  expressions $O$. When the set of expressions
+  follows the programme, execution is not even a functor
+  (Theorem~\ref{thm:not-functor}).
+\item[\textup{(S2)}] \emph{Separate instances.} Distinct instances of an
+  interaction share no variable: the value at an occurrence $(v, r)$ is
+  that of $p(x_v)$ at $r$ with its variables renamed $y \mapsto y_v$
+  (Definition~\ref{def:interaction}).
+\item[\textup{(S3)}] \emph{Principal residuals.} Every solvable finite set
+  of equations has a principal unifier. So the residual of a solvable
+  interaction is fixed up to a variant (Lemma~\ref{lem:principal-unique}),
+  and isomorphic interactions have variant residuals.
+\item[\textup{(S4)}] \emph{Connectedness.} Accepted interactions are
+  connected.
+\item[\textup{(S5)}] \emph{Requirement by occurrence and symbol.}
+  Completeness on a set of symbols $H$ relative to $O$ asks exactly that
+  each occurrence whose label lies in $\Req_H(O)$ be linked. Whether an
+  occurrence must be linked thus depends only on its label and on whether
+  its symbol lies in $H$; for $H \subseteq H'$, an occurrence whose symbol
+  lies in $H$ is required on $H$ exactly when it is required on $H'$.
+\item[\textup{(S6)}] \emph{Labels kept.} Admissibility and requirement read
+  labels, which morphisms of $\Rc$ keep up to renaming, and a residual
+  keeps the label of each unlinked occurrence, changing only its value.
+\item[\textup{(S7)}] \emph{Covering on $A \cap B$.} The labels lie in a set
+  $L$, closed under renaming, that is covering on $A \cap B$ relative to
+  $O$.
+\item[\textup{(S8)}] \emph{Symmetries kept.} The second stage executes the
+  groupoid $\Int_{A,O}(X)$ itself: its morphisms are all the isomorphisms
+  of interactions, including those that act trivially on residuals.
+\end{enumerate}
+
+In our calculus the eight hold, (S7) under its hypothesis: (S1) by the
+choice of $O$; (S2), (S4) and (S5) by Definitions~\ref{def:requirement}
+and~\ref{def:interaction}; (S3) by the existence of principal unifiers
+(Section~\ref{sec:calculus}), Lemma~\ref{lem:principal-unique} and
+Proposition~\ref{prop:groupoid}; (S6) by Definitions~\ref{def:R},
+\ref{def:interaction} and~\ref{def:solvable}; and (S8) by
+Definition~\ref{def:groupoid}. In Theorem~\ref{thm:staging} the first stage
+is accepted relative to $\ob(X)$ and the others relative to
+$\ob(X) \cup \ob(W)$; as $W$ is free of $A$, the two sets require the same
+literals on $A$, and the proofs go through
+(Corollary~\ref{cor:substitution}(2)).
+
+\begin{proposition}[Each property is needed]\label{prop:staging-witnesses}
+In each item below, the data, with the change of the calculus stated there,
+satisfy the seven properties other than the one named, and staging fails.
+Every list is labelled by itself and every programme is plain; $\sy a$,
+$\sy b$ and $\sy d$ are distinct symbols; $\sy g$ is a symbol other than
+$\sy a$, $\sy b$ and $\nil$; and
+under \emph{completeness} $O$ is $O_{\cp}$, so that every literal is
+required.
+\begin{enumerate}
+\item \emph{Without \textup{(S1)}.} Let $X := [\sy c^+, \sy e^+] +
+  [\sy e^-, \sy a]$, $A := \{\sy c\}$ and $B := \{\sy e\}$. Accept the
+  first stage relative to $O_1 := \{\sy c^+, \sy e^+, \sy e^-, \sy a\}$,
+  and the second stage and the direct execution relative to
+  $O_2 := O_1 \cup \{\sy c^-\}$. The two-stage execution has one class over
+  $[\sy c^+, \sy a]$, with no link on $A$, and the direct execution is
+  empty.
+\item \emph{Without \textup{(S2)}.} Change: the value at an occurrence
+  $(v, r)$ is the value of $p(x_v)$ at $r$, not renamed apart, so that
+  distinct instances share variables. Let
+  \begin{leftdisplay}
+  X &:= [\sy c^+(x), \sy e^+] + [\sy c^+(x), \sy e^-] + [\sy c^-(\sy a)]
+    + [\sy c^-(\sy b)],
+  \end{leftdisplay}
+  under completeness, with $A := \{\sy c\}$ and $B := \{\sy e\}$. Over
+  $[\,]$, the two-stage execution has four classes, none with a link on
+  $A$, and the direct execution two.
+\item \emph{Without \textup{(S3)}.} Change: terms are read modulo the
+  commutativity of $\sy g$, that is, modulo the least equivalence relation
+  $\approx$ on terms that is respected by pairing and has
+  $\sy g(t, t') \approx \sy g(t', t)$ for all terms $t$ and $t'$; a unifier
+  of a set of equations makes the two sides of each equation equivalent;
+  the residual of a solvable interaction is taken under a unifier chosen
+  for it; and the second stage executes one interaction chosen in each
+  class of the first stage, with its chosen residual and its automorphism
+  group. Let
+  \begin{leftdisplay}
+  X &:= [\sy c^+(\sy g(x, y)), \sy e^+(x)] + [\sy c^-(\sy g(\sy a,
+    \sy b))] + [\sy e^-(\sy a)] + [\sy e^-(\sy b)],
+  \end{leftdisplay}
+  under completeness, with $A := \{\sy c\}$ and $B := \{\sy e\}$. Whatever
+  the choices, over $[\,]$ the two-stage execution has one class, with no
+  link on $A$, and the direct execution two.
+\item \emph{Without \textup{(S4)}.} Change: accepted interactions need not
+  be connected. Let $X := [\sy d]$, $A = B := \emptyset$, and $O$ be any
+  set of expressions. Over $[\sy d, \sy d]$, the two-stage execution has
+  two classes, with no link, and the direct execution one.
+\item \emph{Without \textup{(S5)}.} Change: completeness on a set of
+  symbols relative to $O$ asks that every occurrence whose label lies in
+  $\Req(O)$ be linked, whatever its symbol. Let
+  $X := [\sy c^+, \sy e^+] + [\sy c^-] + [\sy e^-]$, under completeness,
+  with $A := \{\sy c\}$ and $B := \{\sy e\}$. The two-stage execution is
+  empty, and the direct execution has one class, over $[\,]$.
+\item \emph{Without \textup{(S6)}.} Change: a residual labels each unlinked
+  occurrence by its value,
+  $\res(\Gamma) := ((e_o[\theta_\Gamma] \mid e_o[\theta_\Gamma]))_o$ in
+  place of $((e_o[\theta_\Gamma] \mid \ell_o))_o$, with $e_o$ the value and
+  $\ell_o$ the label at $o$. Let
+  $X := [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)] + [\sy e^-(\sy b)]$,
+  $O := \ob(X)$, $A := \{\sy c\}$ and $B := \{\sy e\}$. The two-stage
+  execution has one class, over $[\sy e^+(\sy a)]$, with no link, and the
+  direct execution is empty.
+\item \emph{Without \textup{(S7)}.} Let
+  $X := [\sy c^+, \sy d] + [\sy c^-]$, $O := \emptyset$ and
+  $A = B := \{\sy c\}$. Over $[\sy d]$, the two-stage execution has two
+  classes, one of them with a link on $A$, and the direct execution one.
+\item \emph{Without \textup{(S8)}.}
+  \begin{enumerate}
+  \item Change: the second stage executes $(X_A)^\flat$, a skeletal
+    presentation of the first stage with every group trivial. Let
+    $X := [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-,
+    \sy d]$, $O := \ob(X)$, $A := \{\sy b\}$ and $B := \{\sy e\}$. Over
+    $[\sy a, \sy d]$, the two-stage execution has two classes, with no
+    link on $A$, and the direct execution one.
+  \item Change: the second stage executes a skeletal presentation of $X_A$
+    in which each group is replaced by its image in the automorphism
+    group, in $\Rc$, of its residual. Let $X := [\sy b^+, \sy b^-]$,
+    $O := \ob(X)$, $A := \{\sy b\}$ and $B := \emptyset$. Both executions
+    have infinitely many classes over $[\,]$; in the two-stage execution
+    every class has a trivial group, and in the direct execution only one
+    does.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Each witness is checked by listing, in the two executions, the classes over
+one labelled list; the checks are in
+Appendix~\ref{polynomial:app:witnesses}. Items~(1) and~(7) keep our
+calculus: (1) is Proposition~\ref{prop:privacy}(3) with the clause of $Y$
+put into the programme, and (7) is the mechanism of
+Example~\ref{ex:fixed-obligations}, a link on $\sy c$ formed in either
+stage. Item~(8)
+is Example~\ref{ex:executing-twice} with the groups forgotten, and
+Example~\ref{ex:abstract-group} with the groups replaced by their actions.
+
+\paragraph{Sufficiency and independence.} Under the eight properties
+staging holds, as shown at the start of this subsection. Read step by step,
+the proofs of Lemma~\ref{lem:expand-fixed} and
+Theorems~\ref{thm:substitution} and~\ref{thm:exactness} use the calculus
+only through the eight properties, at the steps listed in
+Appendix~\ref{polynomial:app:witnesses}, and through the
+form of interactions, which no change above touches: an interaction has a
+finite set of instances, its links are disjoint sets of two occurrences,
+and a renaming of its instances, with identity morphisms, is an
+isomorphism. We do not define calculi in general, so this is a reading of
+these proofs, not a theorem about other calculi.
+Proposition~\ref{prop:staging-witnesses} gives independence in the
+following sense: for each property, a change of the calculus or of the
+data that keeps the seven others and breaks staging.
+
+Theorem~\ref{thm:multiplicities} assumes no covering regime: among the
+eight properties, the stage marks take the place of (S7). In
+Proposition~\ref{prop:staging-witnesses}(7), the class
+$\Delta_0 := [\sy c^+, \sy d] \lk{\sy c} [\sy c^-]$ of the direct
+execution over $[\sy d]$ has one link $\lambda_0$, free and on
+$\sy c \in A \cap B$, and a trivial automorphism group: the two classes of
+the two-stage execution over $[\sy d]$, in the form of
+Corollary~\ref{cor:two-stages}(1), are $(\Delta_0, \emptyset)$ and
+$(\Delta_0, \{\lambda_0\})$.
+
+\paragraph{What was learned.} Execution relative to a fixed set of
+obligations is a polynomial functor: its shapes are the interactions
+accepted over one programme, the generic one, and every execution fills
+their instances with objects. Staging is substitution of these polynomials,
+up to the surplus, the two-stage interactions whose second stage links two
+survivors of the first. The surplus is empty exactly when the labels are
+covering on the symbols executed twice, relative to the obligations, and
+the generic programme decides it for all programmes. The obligations of a
+programme contain its labels, which makes the labels covering on every set
+of symbols relative to them, and completeness requires every literal; there
+staging is exact. Elsewhere, a set of symbols forgets how often each symbol
+was executed, and a multiplicity function remembers it: staging adds
+multiplicities, coherently and with no condition, and the stage marks on
+free links are exactly what the sets forget. Exact staging keeps whole
+groupoids of interactions, with their classes and their automorphisms. The
+next section asks which of these a context can see.
