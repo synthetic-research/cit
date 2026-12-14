@@ -1,5 +1,15 @@
+% Part B: an item of an enumerate inside a numbered statement gets a label
+% that prints as "5.4(1)", so that the old labels of results now stated as
+% items of Theorem thm:later resolve.
+\makeatletter
+\providecommand{\proofsitemlabel}[1]{%
+  \protected@edef\@currentlabel{\thetheorem(\arabic{enumi})}\label{#1}}
+\makeatother
+% Part B: the literal-free part of a series.
+\providecommand{\lfree}{\operatorname{lf}}
+
 % ===========================================================================
-\section{Proofs as uniform points}\label{sec:proofs}
+\section{Proofs as uniform points}\label{sec:proofs}\label{sec:nets}
 % ===========================================================================
 
 A proof of a formula should give a point of its type in every
@@ -104,7 +114,7 @@ focus.
 \begin{proof}
 Let $u'$ be obtained from a point $u$ by adding a plain term to the
 configuration of one index of a programme that presents $u$, and compute
-$x \circ u$ with this programme, as rule (X1) allows. The instances of the
+$x \circ u$ with this programme, as Lemma~\ref{lem:at-one} allows. The instances of the
 changed index keep their literals, so the interactions before and after
 the change correspond, with the same links, equations, weights and
 automorphisms; only residuals change, and the augmentation of an
@@ -134,7 +144,7 @@ By Proposition~\ref{prop:uniform}(1), it suffices that $\pol\eqto{u} \le
 By independent parts, $x \circ (u + \emptyconf) = x \circ u +
 \emptyconf$, which these foci accept when they accept $x \circ u$.
 At $\Ffin$, lowering the coefficients of $u$ lowers those of $x \circ u$,
-by rule (X1), and so keeps the augmentation finite. At $\Fset$, orthogonality
+by Lemma~\ref{lem:at-one}, and so keeps the augmentation finite. At $\Fset$, orthogonality
 depends only on the residuals of the accepted interactions of clauses with
 nonzero weights. Changing nonzero weights keeps them; an interaction that
 uses an instance of a clause is an instance of one that uses the clause,
@@ -146,19 +156,19 @@ $w$.
 
 The following results use tests built from the switchings of formulas.
 
-\begin{theorem}[Proved below and in Section~6]\label{thm:later}
+\begin{theorem}[Proved below]\label{thm:later}
 \leavevmode
 \begin{enumerate}
-\item At $\Ffin$, $\FGoI$ and $\Fset$, with \tgt\ types, the series of a
+\item\proofsitemlabel{thm:linkings} At $\Ffin$, $\FGoI$ and $\Fset$, with \tgt\ types, the series of a
   linking is a uniform point exactly when the linking is a mix net.
 \item At every focus $\foc \le \Fone$, such as $\Fone$ and $\Fe$, with
   \tgt\ types, every series on the interface of $D^* \tm D$ is a uniform
   point.
-\item At every focus that accepts $\emptyconf$, with \compat\ types, the
+\item\proofsitemlabel{thm:slack-proofs} At every focus that accepts $\emptyconf$, with \compat\ types, the
   uniform points of a formula are exactly the series of its proof nets.
-\item At $\Fe$, with \intv\ types, the uniform points of a formula are
+\item\proofsitemlabel{thm:closed-proofs} At $\Fe$, with \intv\ types, the uniform points of a formula are
   exactly the series of its proof nets.
-\item At $\Fone$, with \tgt\ types, let $\Gamma := \alpha_1^*, \dots,
+\item\proofsitemlabel{prop:tensors-of-atoms} At $\Fone$, with \tgt\ types, let $\Gamma := \alpha_1^*, \dots,
   \alpha_n^*, \beta_1 \tp \dots \tp \beta_m$, with $n, m \ge 1$, atoms
   $\alpha_i$ and $\beta_j$, and any brackets. A series without plain terms
   is a uniform point of $\Gamma$ exactly when it is the series of a proof
@@ -249,3 +259,401 @@ and $\Fset$? For which formulas do \intv\ and \tgt\ types have the same
 uniform points? Can Theorem~\ref{thm:later}(4) be derived from the
 interval picture?
 % status: open
+
+% ===========================================================================
+\subsection{Linkings}\label{sec:linkings}
+% ===========================================================================
+
+Which linkings give uniform points? At $\Ffin$, $\FGoI$ and $\Fset$, which
+accept sums, the mix nets do (Lemma~\ref{lem:nets-uniform}). For the
+converse, the series of a linking that is not a mix net must fail some
+test in some interpretation.
+
+The smallest such linking is the only linking of $\alpha^* \tp \alpha$:
+the tensor keeps both premise edges, so the pair and the syntax tree form
+a cycle. Its series is the wire $w$, read as a point of $A^* \tp A$ when
+$A$ interprets $\alpha$, and at $\Ffin$ and $\FGoI$ it is not one, for
+any \tgt\ type $A$ (Proposition~\ref{prop:not-compact}): the wire, read as
+a test, passes every sum of a point of $A^*$ and a point of $A$, because
+it is a map $A \to A$, and it meets the wire itself in $\infty \cdot
+\emptyconf$, through the cycles of every length. Longer cycles need
+another test. In $(\alpha \tp \beta) \tm (\alpha^* \tp \beta^*)$, the
+linking that pairs $\alpha$ with $\alpha^*$ and $\beta$ with $\beta^*$ is
+not a mix net either (Figure~\ref{fig:traps}). A test that follows its
+cycle joins the leaves $\alpha$ and $\beta$ of one tensor, and a clause
+that joins them by one variable is a test of $\alpha \tp \beta$ exactly
+when it is a map from the type of $\alpha$ to the dual of the type of
+$\beta$; but the atoms are interpreted independently. Ground terms avoid
+this. A wire has variables as arguments, so it can be linked to literals
+with any ground terms; but an interpretation can see to it that no point
+of a given leaf can be linked, in a solvable interaction, to a literal
+with a chosen ground term.
+
+\paragraph{Blocks and cycles.} Removing the pairs from a switching graph
+leaves the syntax tree with one premise edge of each par removed. Each
+component of this forest contains a leaf, since a tensor keeps both
+premise edges and a par keeps one, and the \emph{blocks} of the switching
+are the sets of leaves of the components. Contracting each component, a
+tree, to a point turns the switching graph into the multigraph whose
+vertices are the blocks and whose edges are the pairs, and as the
+components are trees, one of the two graphs has a cycle exactly when the
+other has; so the linking is a mix net exactly when this multigraph is a
+forest for every switching. A pair between two leaves of one block is a
+loop, and two pairs between the same two blocks form a cycle. So if the
+linking is not a mix net, some switching has a cycle through distinct
+blocks $b_1, \dots, b_k$, with $k \ge 1$, along distinct pairs, the $i$th
+of which joins a leaf $o_i$ of $b_i$ to a leaf $\iota_{i+1}$ of $b_{i+1}$,
+with indices modulo $k$. A leaf lies in one pair, so $\iota_i \ne o_i$.
+The path between two leaves of one block uses both premise edges of their
+lowest common ancestor, so the lowest common ancestor $n_i$ of $\iota_i$
+and $o_i$ is a tensor.
+
+\paragraph{Cappings.} Which points can a leaf have? Tests whose clauses
+have one literal each answer such questions, because against them
+execution is a sum over cappings. For a series $\sigma$, its
+\emph{literal-free part} $\lfree(\sigma)$ is the sum of its clauses
+without literals, with their weights.
+
+\begin{lemma}[Cappings]\label{lem:stars}
+Let $A$ be a set of symbols, and $\sigma$ and $\tau$ series such that each
+clause of $\tau$ has exactly one literal, which is on $A$, and, for each
+symbol of $A$, the literals of $\sigma$ with this symbol have one sign
+and those of $\tau$ the other. A \emph{choice of caps} $\kappa$ for a
+clause $E$ of $\sigma$ assigns to each position $j$ of $E$ that holds a
+literal on $A$ a clause $\kappa(j)$ of $\tau$ whose literal has the same
+symbol. Its \emph{capping} is the interaction of one instance of $E$ and
+a separate instance of each $\kappa(j)$, linked at $j$. Then
+\[
+  (\sigma + \tau)_A = \sum_{(E, \kappa)} \sigma(E) \prod_j
+    \tau\bigl(\kappa(j)\bigr) \, \res(E, \kappa),
+\]
+over the clauses $E$ of $\sigma$ and their choices of caps $\kappa$ whose
+capping is solvable, where $\res(E, \kappa)$ is the residual of the
+capping. If every clause of $\tau$ is a single literal whose argument
+is a variable, every capping is solvable, and its residual is $E$
+without its literals on $A$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The programme of the clauses of $\sigma$ and of $\tau$, with their
+weights, computes $(\sigma + \tau)_A$ (Lemma~\ref{lem:at-one}). By the
+condition on signs, no link joins two instances of clauses of $\sigma$,
+or two of clauses of $\tau$. An instance of a clause of $\tau$ has one
+literal, on $A$, so it has at most one link, and alone it is not complete
+on $A$. So a connected interaction that is complete on $A$ has exactly
+one instance of a clause $E$ of $\sigma$, and an instance of a clause of
+$\tau$ linked at each position of $E$ that holds a literal on $A$: it is
+the capping of the choice of caps that these links define. Cappings of
+one choice are isomorphic, by renumbering instances, and an isomorphism
+keeps the choice, since it keeps indices and positions. A capping has one
+instance of the index of $E$, so its only automorphism is the identity
+(Lemma~\ref{lem:free-action}). This proves the formula. If the clauses of
+$\tau$ are single literals with variable arguments, the equations of a
+capping equate the variable of each cap with the argument of $E$ at its
+position. These variables are distinct and occur nowhere else, so mapping
+each of them to its argument is a principal unifier, and it changes no
+expression of $E$.
+\end{proof}
+
+In particular, with $\tau := \zs$, a test $x$ of $R$, whose literals
+have one sign on each symbol, meets a scalar $s$, read as a point of $R$,
+in $x \circ s = s + \lfree(x)$; so $x \circ \zs = \lfree(x)$. A
+configuration $E$ on one symbol \emph{fits} a ground term $t$ when one
+substitution maps the argument of each literal of $E$ to $t$.
+Against a clause $[\sy a^{\pm}(t)]$, with the sign opposite to that of the
+literals of $E$, the capping of $E$ is solvable exactly when $E$ fits
+$t$.
+
+\paragraph{Traps.} Choose distinct ground terms $t_1, \dots, t_k$, and
+call the leaf $\iota_{i+1}$ the \emph{trap} of $t_i$. The \emph{trap
+terms} of a leaf are the $t_i$ whose trap is a leaf of the same atom and
+the same sign. Interpret each atom $\alpha$ by the \tgt\ type
+$\ival{\pol(H_\alpha)}{\pol(H_\alpha)}$, whose tests are $\cl(H_\alpha)$,
+where the predicate $H_\alpha$ on the tests of $\{\sy a\}$ is satisfied
+by the tests
+\begin{leftdisplay}
+&\zs, \text{ and } \infty \cdot [\sy a^-(t)] &&\text{at } \Ffin,\\
+&\emptyconf, \text{ and } \emptyconf + \infty \cdot [\sy a^-(t)]
+  &&\text{at } \FGoI,\\
+&\emptyconf, \text{ and } \emptyconf + [\sy a^-(t), \nil] &&\text{at }
+  \Fset,
+\end{leftdisplay}
+for the trap terms $t$ of the leaves $\alpha$; at $\Fset$ the clause
+$[\sy a^-(t), \nil]$ has the plain term $\nil$. These tests keep the
+clauses of the points of $\alpha$ from fitting the trap terms of the
+leaves $\alpha$. The trap terms $t'$ of the leaves $\alpha^*$ differ from
+these, so the series $\infty \cdot [\sy a^+(t')]$, or its variant at
+$\FGoI$ and $\Fset$, is a point of $\alpha$, and it keeps the clauses of
+the tests of $\alpha$, the points of the leaves $\alpha^*$, from fitting
+$t'$. In a fixed interpretation, a \emph{point} or a \emph{test of} a
+subformula $G$ is a point or a test of the type that $G$ stands for.
+\begin{enumerate}
+\item[(T)] \emph{Let $\ell$ be a leaf and $v$ a point of $\ell$. The
+  scalar $\lfree(v)$ has a finite augmentation at $\Ffin$, a finite
+  coefficient of $\emptyconf$ at $\FGoI$, and no configuration other than
+  $\emptyconf$ at $\Fset$. No clause of $v$ with literals fits a trap term
+  of $\ell$; at $\FGoI$, no such clause without plain terms.}
+\end{enumerate}
+The proof (Appendix~\ref{proofs:app-linkings}) applies
+Lemma~\ref{lem:stars} to these tests and points: a clause with literals
+that fits $t$ meets the cap of $t$ in a capping of the weight $\infty$,
+or, at $\Fset$, with $\nil$ in its residual.
+
+\paragraph{The trap test.} Let $\delta^i$ be the clause with a literal at
+$\iota_i$ with the argument $t_{i-1}$ and a literal at $o_i$ with the
+argument $t_i$, each with the sign opposite to that of its leaf, and, at
+$\Fset$, the plain term $\nil$. The \emph{trap test} $x$ is the sum of the
+clauses $\delta^i$, and, at $\FGoI$ and $\Fset$, of a clause $\emptyconf$
+for each $i$ and one for each leaf outside the pairs of the cycle. Assign
+$\delta^i$, and its clause $\emptyconf$, to the node $n_i$, and the
+clause $\emptyconf$ of a leaf to that leaf; for a subformula $G$, let
+$x^G$ be the sum of the clauses assigned to the nodes and leaves of $G$.
+The clause $\delta^i$ \emph{straddles} $G$ when exactly one of $\iota_i$
+and $o_i$ is a leaf of $G$. By induction on $G$:
+\begin{enumerate}
+\item[(N)] \emph{if no $\delta^i$ straddles $G$, then $x^G$ is a test of
+  $G$;}
+\item[(O)] \emph{if $\delta^i$ straddles $G$, with its leaf $r$ in $G$,
+  then $x^G + y$ is a test of $G$ for every test $y$ of $r$.}
+\end{enumerate}
+The induction (Appendix~\ref{proofs:app-linkings}) rests on one
+observation: at most one $\delta^i$ straddles a subformula $G$, because
+the component of the block $b_i$ then contains the root of $G$, and the
+blocks are distinct. As $\delta^i$ straddles both premises of $n_i$, the
+nodes $n_i$ are distinct. At a node $n_i = G_1 \tp G_2$, with $\iota_i$
+in $G_1$, let $u_1$ and $u_2$ be points of $G_1$ and $G_2$. Staging and
+independent parts give
+\[
+  x^{G} \circ (u_1 + u_2) = (v_1 + v_2 + \delta^i)_{\{\sy a_{\iota_i},
+    \sy a_{o_i}\}} \; (+ \emptyconf),
+\]
+where $v_1$ executes in $u_1 + x^{G_1}$ the symbols of the leaves of
+$G_1$ other than $\iota_i$, and is a point of the leaf $\iota_i$ by (O)
+for $G_1$, and likewise $v_2$ is a point of $o_i$. The argument $t_{i-1}$
+of $\delta^i$ at $\iota_i$ is a trap term of $\iota_i$, so by (T) no
+clause of $v_1$ can be linked to $\delta^i$ in an accepted interaction
+with the residual $\emptyconf$. The outcome is therefore $\lfree(v_1) +
+\lfree(v_2)$, plus the clause $\emptyconf$ at $\FGoI$ and $\Fset$ and,
+at $\FGoI$, configurations other than $\emptyconf$; by (T) the focus
+accepts it.
+
+\begin{proof}[Proof of Theorem~\ref{thm:later}(1)]
+Mix nets give uniform points (Lemma~\ref{lem:nets-uniform}). Conversely,
+let $u$ be the series of a linking that is not a mix net, and take the
+interpretation and the trap test $x$ above. No $\delta^i$ straddles the
+formula $F$, so $x = x^F$ is a test of $F$, by (N). In $u + x$, the
+literals of $x$ lie at the leaves of the pairs of the cycle, so a complete
+interaction contains no other wire; and at $o_i$ and $\iota_{i+1}$ the
+wire of the $i$th pair can be linked only to $\delta^i$ and to
+$\delta^{i+1}$. For each $m \ge 1$, link $m$ copies of $\delta^1$, the
+first wire, $\delta^2$, \dots, $\delta^k$, the $k$th wire, in this order,
+around a cycle (Figure~\ref{fig:traps}). This is a connected, complete
+interaction, and its equations set the variable of each copy of the $i$th
+wire to $t_i$, so it is solvable. It has the weight $1$, at most $m$
+automorphisms (Lemma~\ref{lem:free-action}), and the residual
+$\emptyconf$, or, at $\Fset$, the configuration of $mk$ copies of $\nil$. So
+at $\Ffin$ and $\FGoI$ the coefficient of $\emptyconf$ in $x \circ u$ is
+at least $\sum_{m \ge 1} 1/m = \infty$, and at $\Fset$ the scalar $x
+\circ u$ has the configuration $[\nil, \dots, \nil]$. In each case the focus
+rejects $x \circ u$, and $u$ is not a point of $F$ in this
+interpretation.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  % (a) the formula, a switching and the linking
+  \node[ts node] (r) at (0, 1.9) {$\tm$};
+  \node[ts node] (n1) at (-1.5, 0.95) {$\tp$};
+  \node[ts node] (n2) at (1.5, 0.95) {$\tp$};
+  \node (l1) at (-2.1, 0) {$\alpha$};
+  \node (l2) at (-0.9, 0) {$\beta$};
+  \node (l3) at (0.9, 0) {$\alpha^*$};
+  \node (l4) at (2.1, 0) {$\beta^*$};
+  \draw (r) -- (n1);
+  \draw[densely dotted] (r) -- (n2);
+  \draw (n1) -- (l1);
+  \draw (n1) -- (l2);
+  \draw (n2) -- (l3);
+  \draw (n2) -- (l4);
+  \node[ts block, fit=(n1)(l1)(l2), inner sep=2pt] (b1) {};
+  \node[ts block, fit=(n2)(l3)(l4), inner sep=2pt] (b2) {};
+  \node[ts label, anchor=east] at (b1.west) {$b_1$};
+  \node[ts label, anchor=west] at (b2.east) {$b_2$};
+  \draw[ts wire] (l1.south) to[out=-70, in=-110] (l3.south);
+  \draw[ts wire] (l2.south) to[out=-70, in=-110] (l4.south);
+  \node[ts label] at (0, -1.55) {(a)};
+  % (b) the trap clauses and the wires around the cycle
+  \begin{scope}[xshift=6.6cm, yshift=0.15cm]
+    \node[ts clause=2] (d1) at (0, 1.6)
+      {$\sy a_2^-(t_2)$ \nodepart{two} $\sy a_1^-(t_1)$};
+    \node[ts clause=2] (w1) at (3.1, 1.6)
+      {$\sy a_1^+(y)$ \nodepart{two} $\sy a_3^-(y)$};
+    \node[ts clause=2] (d2) at (3.1, 0)
+      {$\sy a_4^+(t_2)$ \nodepart{two} $\sy a_3^+(t_1)$};
+    \node[ts clause=2] (w2) at (0, 0)
+      {$\sy a_2^+(y)$ \nodepart{two} $\sy a_4^-(y)$};
+    \draw[ts link] (d1.east) -- node[above, ts symbol] {$\sy a_1$}
+      (w1.west);
+    \draw[ts link] (w1.two south) -- node[right, ts symbol] {$\sy a_3$}
+      (d2.two north);
+    \draw[ts link] (d2.west) -- node[below, ts symbol] {$\sy a_4$}
+      (w2.east);
+    \draw[ts link] (w2.one north) -- node[left, ts symbol] {$\sy a_2$}
+      (d1.one south);
+    \node[ts label, anchor=south] at (d1.north) {$\delta^1$};
+    \node[ts label, anchor=north] at (d2.south) {$\delta^2$};
+    \node[ts label] at (1.55, -1.7) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) The formula $(\alpha \tp \beta) \tm (\alpha^* \tp \beta^*)$,
+with leaves $1$ to $4$ from the left, its blocks $b_1$ and $b_2$ for the
+switching that removes the dotted premise edge, and a linking that is not
+a mix net: its two pairs join $b_1$ and $b_2$ twice. With $o_1 = 1$,
+$\iota_2 = 3$, $o_2 = 4$ and $\iota_1 = 2$, the trap of $t_1$ is the leaf
+$\alpha^*$ and that of $t_2$ the leaf $\beta$. (b) The trap clauses
+$\delta^1$ at $\alpha \tp \beta$ and $\delta^2$ at $\alpha^* \tp \beta^*$,
+linked to the two wires around the cycle; the equations set the variable
+of the first wire to $t_1$ and that of the second to $t_2$.}
+\label{fig:traps}
+\end{figure}
+
+Each pair of the cycle gets its own ground term because the traps of two
+pairs of one atom can lie at leaves of opposite signs, as in the linking
+of $(\alpha \tp \alpha) \tm (\alpha^* \tp \alpha^*)$ that pairs the first
+$\alpha$ with the first $\alpha^*$: with one term $t$ for both, the
+test $\infty \cdot [\sy a^-(t)]$ of $H_\alpha$ would exclude the point
+$\infty \cdot [\sy a^+(t)]$ that keeps the tests of $\alpha$ from
+fitting $t$. The traps use infinite weights at $\Ffin$ and $\FGoI$, and
+a plain term at $\Fset$. At the foci below $\Fone$ the theorem fails even for linkings: by
+Proposition~\ref{prop:tight-proofs}(3) below, the series of every linking
+of $D^* \tm D$ is a uniform point, including those that pair the leaves
+$\alpha$ and $\alpha^*$ of $D$, which lie in one block of every
+switching.
+
+% ===========================================================================
+\subsection{Beyond linkings}\label{sec:beyond-linkings}\label{rem:other-uniform}
+% ===========================================================================
+
+Which series other than those of linkings are uniform points? At $\Ffin$,
+$\FGoI$ and $\Fset$, Proposition~\ref{prop:beyond-linkings} found $w +
+\emptyconf$, $\zs$, multiples of $w$ and $w$ plus an instance of it; at
+the foci determined by the augmentation, Theorem~\ref{thm:plain-terms}
+found $w$ with a plain term. Each comes from a property of the focus. The
+first two properties below act on every formula; the third makes a whole
+formula degenerate. All three rest on one fact: a clause without literals
+of a series is an accepted interaction on its own, so its coefficient in
+an execution of the series is at least its coefficient in the series.
+
+\begin{proposition}[Uniform points beyond proof nets]\label{prop:tight-proofs}
+Fix a focus $\foc$.
+\begin{enumerate}
+\item If a scalar $c \ne \zs$ has $\foc(s + c)$ whenever $\foc(s)$,
+  then, with \intv\ types and with \tgt\ types, $u + c$ is a uniform
+  point of a formula whenever $u$ is one.
+\item If $\foc$ is closed under lowering coefficients, so that
+  $\foc(s')$ whenever $\foc(s)$ and $s'(E) \le s(E)$ for every
+  configuration $E$, then, with \intv\ types and with \tgt\ types, $\zs$
+  is a uniform point of every formula that has one.
+\item If $\foc$ is $\false$, or accepts a scalar other than $\zs$ and has
+  a finite $M_E := \sup_{\foc(s)} s(E)$ for every configuration $E$
+  without literals, then, with \tgt\ types, every series on the interface
+  of $D^* \tm D$ is a uniform point.
+\end{enumerate}
+The series $u + c$ and $\zs$ are not series of proof nets, so in each
+case these kinds do not characterise the proofs at $\foc$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) and (2) are proved as Proposition~\ref{prop:beyond-linkings}: by
+Proposition~\ref{prop:uniform}(1), it suffices that $u + c$, and $\zs$,
+pass every test $x$ that $u$ passes. By independent parts, $x \circ (u +
+c) = x \circ u + c$, which $\foc$ accepts with $x \circ u$. And $x \circ
+\zs = \lfree(x)$, whose coefficients are at most those of $x \circ u$; so
+$\foc$ accepts it if it is closed under lowering coefficients.
+
+(3) If $\foc$ is $\false$, no \tgt\ type $\ival{U}{U}$ has both a point
+and a test, as $U(u)$ and $\pol(U)(x)$ would give $\foc(x \circ u)$. So
+if $A$ and $B$ interpret $\alpha$ and $\beta$, a factor of $A \tp A^*$
+has no point, the tests of $A \tp A^*$ are $\pol(\false) = \true$, and
+its points are $\pol(\true) = \false$; likewise $D$ has no point. So
+every series is a map $D \to D$, that is, a point of $D^* \tm D$
+(Theorem~\ref{thm:interval-formulas}(2)).
+
+Otherwise the proof has three steps. First, let $A$ be a \tgt\ type with
+a point $u$ and a test $x$, and $f$ a map $A \to A$. For a configuration
+$E$ without literals, the coefficient of $E$ in $x \circ f^n \circ u$ is
+at least $n f(E)$, and at most $M_E$, as $f^n \circ u$ is a point of
+$A$; so $f(E) = 0$. The tests of $A \tp A^*$ are the maps $A \to A$, the
+points of $A^* \tm A$ (Theorem~\ref{thm:interval-formulas}(2)), so such
+a test $f$ meets a scalar $s$, read as a point of $A \tp A^*$, in $s +
+\lfree(f) = s$ (Lemma~\ref{lem:stars}). So every scalar that $\foc$ accepts is a point of $A \tp
+A^*$.
+
+Second, let $A$ and $B$ interpret $\alpha$ and $\beta$, and suppose that
+both have a point and a test. As $\foc$ accepts a scalar other than
+$\zs$, some configuration $E$ without literals has $0 < M_E < \infty$,
+and some scalar $s$ that $\foc$ accepts has $s(E) > M_E/2$. By the first
+step, applied to $A$ and to $B$, $s + s$ is a point of $D = (A \tp A^*)
+\tp (B \tp B^*)$, and every test $z$ of $D$ meets it in $s + s +
+\lfree(z)$, whose coefficient of $E$ exceeds $M_E$. So $D$ has no test,
+every series is a point of $D$, and every series is a map $D \to D$.
+
+Third, otherwise $A$, say, has no point or no test, so $A \tp A^*$ has a
+factor without points, and its tests are $\pol(\false) = \true$. Among
+them is $\infty \cdot \emptyconf$, which meets every series in a scalar
+whose coefficient of $\emptyconf$ is $\infty > M_{\emptyconf}$. So $A
+\tp A^*$ has no point; then the tests of $D$ are $\true$ too, $D$ has no
+point, and again every series is a map $D \to D$.
+\end{proof}
+
+At the five foci, (1) applies with $c = \emptyconf$ at $\Ffin$, $\FGoI$
+and $\Fset$, and (2) at $\Ffin$: these are the cases of
+Proposition~\ref{prop:beyond-linkings}. A focus $\foc \le \Fone$ is
+$\false$, or accepts a scalar of augmentation $1$, and the scalars it
+accepts have coefficients at most $1$; so (3) applies to it, which proves
+Theorem~\ref{thm:later}(2). With \intv\ types, (3) fails at $\Fe$, by
+Theorem~\ref{thm:later}(4). A focus that reads only finitely many
+coefficients, as $\FGoI$ does, is another case of~(1).
+
+\begin{corollary}\label{cor:intervals}
+If whether $\foc$ accepts a scalar depends only on its coefficients at
+the configurations of a finite set, then neither \intv\ nor \tgt\ types
+characterise the proofs at $\foc$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+One of the configurations $[\nil]$, $[\nil, \nil]$, \dots, which have
+no literals, lies outside the set, and adding it to a scalar does not
+change whether $\foc$ accepts it. So Proposition~\ref{prop:tight-proofs}(1)
+applies to it and to the uniform point $w$ of $\alpha^* \tm \alpha$
+(Lemma~\ref{lem:nets-uniform}).
+\end{proof}
+
+The foci determined by the augmentation are covered by
+Theorem~\ref{thm:plain-terms}, whatever the set of the augmentations that
+they accept. Raising coefficients is another matter.
+At $\Ffin$, $w$ plus an instance of it is not a uniform point of $\alpha^*
+\tm \alpha$, although it is one at $\Fset$. Interpret $\alpha$ by the
+\tgt\ type $\ival{\cl\eqto{u}}{\cl\eqto{u}}$, where $u := [\sy a^+(y)]$,
+and let
+\[
+  x := \sum_{j \ge 1} 2^{-j} \, [\sy a^-(y_1), \dots, \sy a^-(y_j)],
+\]
+with distinct variables. By Lemma~\ref{lem:stars}, the $j$th clause of $x$
+has one capping by $u$, with the residual $\emptyconf$; so $x \circ u =
+\emptyconf$, and $x$ is a test. The wire plus its instance at $c_0$,
+$[\sy a_1^-(y), \sy a_2^+(y)] + [\sy a_1^-(c_0), \sy a_2^+(c_0)]$, sends
+$u$ to $[\sy a^+(y)] + [\sy a^+(c_0)]$, relabelled; against this, the
+$j$th clause of $x$ has $2^j$ solvable cappings, and $x$ meets it in
+$\sum_j 2^{-j} 2^j \, \emptyconf = \infty \cdot \emptyconf$. So the series
+is not a map from this type to itself, nor a point of $\alpha^* \tm
+\alpha$ (Theorem~\ref{thm:interval-formulas}(2)). Likewise, for $\lambda >
+1$, $\lambda w$ sends $u$ to $\lambda u$, and the test $\sum_j \lambda^{-j}
+\, [\sy a^-(y_1), \dots, \sy a^-(y_j)]$ meets $u$ in $(\lambda - 1)^{-1}
+\, \emptyconf$ and $\lambda u$ in $\infty \cdot \emptyconf$. So neither
+series is a uniform point for \tgt\ types, nor, by
+Proposition~\ref{prop:uniform}(2), for \intv\ types.
