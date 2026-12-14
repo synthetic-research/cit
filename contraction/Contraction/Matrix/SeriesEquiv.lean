@@ -29,7 +29,8 @@ noncomputable def pack (A : Matrix n n (PowerSeries R)) : PowerSeries (Matrix n 
 
 @[simp] theorem coeff_pack (A : Matrix n n (PowerSeries R))
     (m : Nat) (i j : n) : (pack A).coeff m i j = (A i j).coeff m := by
-  rw [pack, PowerSeries.coeff_mk]
+  exact congrArg (fun M : Matrix n n R => M i j)
+    (PowerSeries.coeff_mk m (fun k => (fun i j => (A i j).coeff k : Matrix n n R)))
 
 @[simp] theorem pack_entries (f : PowerSeries (Matrix n n R)) :
     pack (entries f) = f := by
@@ -63,6 +64,7 @@ noncomputable def coefficientEquiv : PowerSeries (Matrix n n R) ≃+* Matrix n n
     change (entries (f + g) i j).coeff m =
       (entries f i j + entries g i j).coeff m
     rw [coeff_entries, map_add, map_add, coeff_entries, coeff_entries]
+    rfl
   map_mul' f g := by
     apply Matrix.ext
     intro i j
@@ -92,7 +94,8 @@ theorem constantCoeff_pack_eq_zero_iff (A : Matrix n n (PowerSeries R)) :
 /-- Taking a trace commutes with extracting any coefficient. -/
 theorem coeff_trace_entries (f : PowerSeries (Matrix n n R)) (m : Nat) :
     (entries f).trace.coeff m = (f.coeff m).trace := by
-  simp only [Matrix.trace, map_sum, coeff_entries]
+  change (∑ i, entries f i i).coeff m = ∑ i, f.coeff m i i
+  simp only [map_sum, coeff_entries]
 
 end MatrixSeries
 end Contraction
