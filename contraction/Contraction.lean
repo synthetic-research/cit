@@ -54,3 +54,4 @@ import Contraction.SeriesAtOneStructuralIso
 import Contraction.SeriesAtOneStructuralTensor
 import Contraction.SeriesAtOneStructuralNaturality
 import Contraction.SeriesAtOneMonoidal
+import Contraction.SeriesAtOneDuality
