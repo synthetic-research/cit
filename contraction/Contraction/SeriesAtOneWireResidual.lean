@@ -485,6 +485,83 @@ theorem wire_output_other (X : SignedInterface Base) {i j : ℕ}
   rw [hs, ht]
   exact Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hi, rfl⟩)
 
+
+/-- Forward residual law for a right identity cut, on arbitrary
+typed source presentations. No restriction on repeated items or
+term variables. The third tag must be fresh from both endpoints. -/
+theorem wire_input_residual [DecidableEq Base] (X Y : SignedInterface Base)
+    {i j k : ℕ} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (P : I → Clause (ℕ × Base))
+    (hP : ∀ x a, Item.literal a ∈ P x →
+      SignedInterface.HomBound (X.tagged i) (Y.tagged j) a.symbol a.sign)
+    {δ : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ Y.ports})}
+    (h : δ.Accepted (Sum.elim P (wireClause Y j k))
+      (fun s => s ∈ (Y.tagged j).ports) .closed) :
+    ∃ c x, δ.instances[c]? = some (.inl x) ∧
+      Configuration.mk (δ.resolvent (Sum.elim P (wireClause Y j k))) =
+      Configuration.mk (portClause (tagPerm (Equiv.swap j k)) (P x)) := by
+  obtain ⟨c, hc', hc, hstar⟩ := wire_input_star X Y hij hjk P hP h
+  obtain ⟨x, hx⟩ := hc
+  have hc : IsCentre δ c := ⟨x, hx⟩
+  have hcross := leafCut_crossing P (wireClause Y j k) _ h.admissible
+    (fun x y a b ha hb _ => tagged_bound_not_complementary X Y hij a b (hP x a ha) (hP y b hb))
+    (fun x y a b ha hb _ => tagged_bound_not_complementary Y Y hjk a b
+      (wireClause_bound Y j k x a ha) (wireClause_bound Y j k y b hb))
+  have hpos := fun b p a hp hs => wire_selected_input_position Y hjk b (k := p) (a := a) hp hs
+  refine ⟨c, x, hx, leafCut_residual P (wireClause Y j k) _ 0 1 c h hc hstar hcross
+    hpos (wire_input_arg Y j k) x hx (tagPerm (Equiv.swap j k)) ?_ ?_ ?_⟩
+  · intro a ha hs
+    rcases (SignedInterface.tagged_homBound_iff X Y i j a.symbol a.sign).1 (hP x a ha) with
+      ⟨ht, _⟩ | ⟨ht, hm, _⟩
+    · apply Prod.ext
+      · change (Equiv.swap j k) a.symbol.1 = a.symbol.1
+        rw [ht, Equiv.swap_apply_of_ne_of_ne hij hik]
+      · rfl
+    · exact False.elim (hs ((SignedInterface.mem_tagged_ports Y j a.symbol).2 ⟨ht, hm⟩))
+  · exact wire_input_leaf_unlinked Y hjk P h c hstar
+  · intro p a ha
+    let E := centreLeafEquiv P (wireClause Y j k) _ 0 c h hc hstar hcross hpos
+    obtain ⟨b, hb⟩ := wire_leaf_index Y c hstar (E p)
+    exact wire_input_other Y P h.admissible b ha hb
+      (centreLeafEquiv_linked P (wireClause Y j k) _ 0 c h hc hstar hcross hpos p)
+
+/-- Forward residual law for a left identity cut. -/
+theorem wire_output_residual [DecidableEq Base] (X Y : SignedInterface Base)
+    {i j k : ℕ} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (P : I → Clause (ℕ × Base))
+    (hP : ∀ x a, Item.literal a ∈ P x →
+      SignedInterface.HomBound (X.tagged j) (Y.tagged k) a.symbol a.sign)
+    {δ : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ X.ports})}
+    (h : δ.Accepted (Sum.elim P (wireClause X i j))
+      (fun s => s ∈ (X.tagged j).ports) .closed) :
+    ∃ c x, δ.instances[c]? = some (.inl x) ∧
+      Configuration.mk (δ.resolvent (Sum.elim P (wireClause X i j))) =
+      Configuration.mk (portClause (tagPerm (Equiv.swap i j)) (P x)) := by
+  obtain ⟨c, hc', hc, hstar⟩ := wire_output_star X Y hij hjk P hP h
+  obtain ⟨x, hx⟩ := hc
+  have hc : IsCentre δ c := ⟨x, hx⟩
+  have hcross := leafCut_crossing P (wireClause X i j) _ h.admissible
+    (fun x y a b ha hb _ => tagged_bound_not_complementary X Y hjk a b (hP x a ha) (hP y b hb))
+    (fun x y a b ha hb _ => tagged_bound_not_complementary X X hij a b
+      (wireClause_bound X i j x a ha) (wireClause_bound X i j y b hb))
+  have hpos := fun b p a hp hs => wire_selected_output_position X hij b (k := p) (a := a) hp hs
+  refine ⟨c, x, hx, leafCut_residual P (wireClause X i j) _ 1 0 c h hc hstar hcross
+    hpos (wire_output_arg X i j) x hx (tagPerm (Equiv.swap i j)) ?_ ?_ ?_⟩
+  · intro a ha hs
+    rcases (SignedInterface.tagged_homBound_iff X Y j k a.symbol a.sign).1 (hP x a ha) with
+      ⟨ht, hm, _⟩ | ⟨ht, _⟩
+    · exact False.elim (hs ((SignedInterface.mem_tagged_ports X j a.symbol).2 ⟨ht, hm⟩))
+    · apply Prod.ext
+      · change (Equiv.swap i j) a.symbol.1 = a.symbol.1
+        rw [ht, Equiv.swap_apply_of_ne_of_ne hik.symm hjk.symm]
+      · rfl
+  · exact wire_output_leaf_unlinked X hij P h c hstar
+  · intro p a ha
+    let E := centreLeafEquiv P (wireClause X i j) _ 1 c h hc hstar hcross hpos
+    obtain ⟨b, hb⟩ := wire_leaf_index X c hstar (E p)
+    exact wire_output_other X P h.admissible b ha hb
+      (centreLeafEquiv_linked P (wireClause X i j) _ 1 c h hc hstar hcross hpos p)
+
 end Tagged
 
 end SeriesAtOne
