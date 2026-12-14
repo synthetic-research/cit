@@ -338,6 +338,82 @@ theorem refined_autCard (f : ι → κ) (δ : TranscendentalSyntax.Interaction �
         ∀ n, originalIndex f δ (e.toEquiv n) = originalIndex f δ n} :=
   Nat.card_congr (refinementIsoEquiv f δ δ)
 
+
+/-- Collapse of source indices descends to actual native closed execution
+classes, not just to ordered representatives. -/
+def collapseClass (f : ι → κ) (Q : κ → Clause Symbol) (A : Symbol → Prop) :
+    Execution (Q ∘ f) A .closed → Execution Q A .closed :=
+  Quotient.lift
+    (fun δ : {δ : TranscendentalSyntax.Interaction ι //
+        δ.Accepted (Q ∘ f) A .closed} =>
+      Execution.mk Q A .closed (collapseIndices f δ.1)
+        ((collapse_accepted_iff f Q A δ.1).2 δ.2))
+    (fun δ ε h => by
+      apply Quotient.sound
+      obtain ⟨e⟩ := (isomorphic_iff_nonempty_instanceIso
+        (linksAtInstances_of_admissible δ.2.admissible)
+        (linksAtInstances_of_admissible ε.2.admissible)).1 h
+      exact (isomorphic_iff_nonempty_instanceIso
+        (linksAtInstances_of_admissible ((collapse_accepted_iff f Q A δ.1).2 δ.2).admissible)
+        (linksAtInstances_of_admissible ((collapse_accepted_iff f Q A ε.1).2 ε.2).admissible)).2
+          ⟨collapseIso f e⟩)
+
+theorem collapseClass_mk (f : ι → κ) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (δ : TranscendentalSyntax.Interaction ι)
+    (h : δ.Accepted (Q ∘ f) A .closed) :
+    collapseClass f Q A (Execution.mk (Q ∘ f) A .closed δ h) =
+      Execution.mk Q A .closed (collapseIndices f δ)
+        ((collapse_accepted_iff f Q A δ).2 h) := rfl
+
+/-- Assignments of actual source indices to the numbered vertices of a
+fixed collapsed interaction. The choice types can be infinite or empty. -/
+abbrev Assignments (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ) :=
+  (n : Fin γ.instances.length) → {i : ι // f i = γ.instances[n]}
+
+/-- Realize an assignment without changing any links. -/
+def realize (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (x : Assignments f γ) : TranscendentalSyntax.Interaction ι :=
+  ⟨List.ofFn (fun n => (x n).1), γ.links⟩
+
+/-- Every assignment collapses back to exactly the prescribed numbered
+interaction, not merely an isomorphic graph. -/
+theorem collapse_realize (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
+    (x : Assignments f γ) : collapseIndices f (realize f γ x) = γ := by
+  have h : (List.ofFn (fun n => (x n).1)).map f = γ.instances := by
+    rw [List.map_ofFn]
+    have hf : (fun n : Fin γ.instances.length => f (x n).1) = γ.instances.get :=
+      funext fun n => (x n).2
+    rw [hf, List.ofFn_get]
+  cases γ
+  simp only [realize, collapseIndices] at h ⊢
+  rw [h]
+
+/-- Every assignment above an accepted collapsed interaction is
+accepted; the source refinement imposes no further solvability or
+closure constraint. -/
+theorem realize_accepted (f : ι → κ) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (γ : TranscendentalSyntax.Interaction κ)
+    (hγ : γ.Accepted Q A .closed) (x : Assignments f γ) :
+    (realize f γ x).Accepted (Q ∘ f) A .closed := by
+  apply (collapse_accepted_iff f Q A (realize f γ x)).1
+  rw [collapse_realize]
+  exact hγ
+
+/-- Assignment realization lands in the exact fibre over the collapsed
+class. Surjectivity onto that fibre still requires transporting
+assignments along a collapsed isomorphism. -/
+def assignmentClass (f : ι → κ) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (γ : TranscendentalSyntax.Interaction κ)
+    (hγ : γ.Accepted Q A .closed) (x : Assignments f γ) :
+    {c : Execution (Q ∘ f) A .closed //
+      collapseClass f Q A c = Execution.mk Q A .closed γ hγ} :=
+  ⟨Execution.mk (Q ∘ f) A .closed (realize f γ x)
+    (realize_accepted f Q A γ hγ x), by
+      rw [collapseClass_mk]
+      generalize_proofs h
+      congr 1
+      exact collapse_realize f γ x⟩
+
 end SourceRefinement
 
 end SeriesAtOne
