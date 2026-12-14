@@ -1,4 +1,4 @@
-import Contraction.SeriesAtOneProbeExecution
+import Contraction.SeriesAtOneConstantProbes
 
 /-!
 # Ordinary copying comonoid
