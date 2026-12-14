@@ -1,3 +1,68 @@
 % ===========================================================================
 \section{Notation trial}\label{app:notation}
 % ===========================================================================
+
+The main text writes the value of a substitution $\theta$ on a term $t$ as
+$\theta(t)$. This appendix gives one passage twice, the worked example of
+orthogonality on one symbol (Example~\ref{ex:one-symbol}) with every
+substitution written out: first with $\theta(t)$, then with $t[\theta]$.
+Only the notation for substitution changes.
+
+\subsection{With \texorpdfstring{$\theta(t)$}{theta(t)}}
+
+Let $R := \{\sy a\}$ with the sign $+$, and let $c_0 := \nil$ and $c_1 :=
+(\nil, \nil)$, two closed terms, which do not unify. Take the point $u :=
+[\sy a^+(y)]$ and its instance $u_0 := \theta(u) = [\sy a^+(c_0)]$, where
+$\theta(y) := c_0$; and the tests $x := [\sy a^-(y')]$ and $x_1 := [\sy
+a^-(c_1)]$, whose variable is named apart from that of $u$. An accepted
+interaction of a point with a test has one instance of each and one link,
+whose equation must have a unifier $\vartheta$; its residual is the
+configuration of the unlinked items with $\vartheta$ applied, here
+$\vartheta(\emptyconf) = \emptyconf$.
+\begin{leftdisplay}
+&x_1 \circ u = \emptyconf &&y \eqd c_1 \text{ has the unifier }
+  \theta_1, \text{ with } \theta_1(y) = c_1,\\
+&x_1 \circ u_0 = 0 &&c_0 \eqd c_1 \text{ has no unifier},\\
+&x \circ u = \emptyconf &&y \eqd y' \text{ has the unifier } \theta_2,
+  \text{ with } \theta_2(y') = y,\\
+&x \circ u_0 = \emptyconf &&c_0 \eqd y' \text{ has the unifier }
+  \theta_0, \text{ with } \theta_0(y') = c_0.
+\end{leftdisplay}
+At every focus that contains $\emptyconf$ and not $0$, the point $u$
+passes both tests, and its instance $\theta(u)$ fails $x_1$: the unifier
+$\theta_1$ makes the argument of $u$ equal to $c_1$, giving $\theta_1(u)
+= [\sy a^+(c_1)]$, and no unifier does so for $\theta(u)$.
+
+\subsection{With \texorpdfstring{$t[\theta]$}{t[theta]}}
+
+Let $R := \{\sy a\}$ with the sign $+$, and let $c_0 := \nil$ and $c_1 :=
+(\nil, \nil)$, two closed terms, which do not unify. Take the point $u :=
+[\sy a^+(y)]$ and its instance $u_0 := u[\theta] = [\sy a^+(c_0)]$, where
+$y[\theta] := c_0$; and the tests $x := [\sy a^-(y')]$ and $x_1 := [\sy
+a^-(c_1)]$, whose variable is named apart from that of $u$. An accepted
+interaction of a point with a test has one instance of each and one link,
+whose equation must have a unifier $\vartheta$; its residual is the
+configuration of the unlinked items with $\vartheta$ applied, here
+$\emptyconf[\vartheta] = \emptyconf$.
+\begin{leftdisplay}
+&x_1 \circ u = \emptyconf &&y \eqd c_1 \text{ has the unifier }
+  \theta_1, \text{ with } y[\theta_1] = c_1,\\
+&x_1 \circ u_0 = 0 &&c_0 \eqd c_1 \text{ has no unifier},\\
+&x \circ u = \emptyconf &&y \eqd y' \text{ has the unifier } \theta_2,
+  \text{ with } y'[\theta_2] = y,\\
+&x \circ u_0 = \emptyconf &&c_0 \eqd y' \text{ has the unifier }
+  \theta_0, \text{ with } y'[\theta_0] = c_0.
+\end{leftdisplay}
+At every focus that contains $\emptyconf$ and not $0$, the point $u$
+passes both tests, and its instance $u[\theta]$ fails $x_1$: the unifier
+$\theta_1$ makes the argument of $u$ equal to $c_1$, giving $u[\theta_1]
+= [\sy a^+(c_1)]$, and no unifier does so for $u[\theta]$.
+
+\subsection{Comparison}
+
+With $t[\theta]$, a substitution applied to a configuration puts two pairs
+of square brackets with different meanings side by side, as in $[\sy
+a^+(y)][\theta]$ and $\emptyconf[\vartheta]$; with $\theta(t)$, square
+brackets always mean configurations. The prefix form also matches the
+other operations of the paper, which are written as functions, such as
+$\mu(P)$ and $\aug(\sigma)$. The main text therefore uses $\theta(t)$.

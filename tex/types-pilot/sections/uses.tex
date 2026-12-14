@@ -7,10 +7,11 @@ Section~2 builds the category in which observation and types take place.
 Sections~3 and~4 use the following, all of it proved there.
 
 \begin{itemize}
-\item \emph{Configurations.} A configuration is a list of items, plain
-  terms $t$ and literals $\sy a^{+}(t)$ and $\sy a^{-}(t)$ on symbols $\sy
-  a$, taken up to renaming of variables and permutation; $\emptyconf$ is
-  the empty one. A substitution $\theta$ maps variables to terms; we write
+\item \emph{Configurations.} Terms are built from variables and symbols
+  by pairing, and $\nil$ is a designated symbol. A configuration is a list
+  of items, plain terms $t$ and literals $\sy a^{+}(t)$ and $\sy a^{-}(t)$
+  on symbols $\sy a$, taken up to renaming of variables and permutation;
+  $\emptyconf$ is the empty one. A substitution $\theta$ maps variables to terms; we write
   $\theta(t)$ for its value on a term $t$, and it acts on literals and
   configurations through their terms.
 \item \emph{Series.} A programme $P$ lists configurations $E_i$ with
