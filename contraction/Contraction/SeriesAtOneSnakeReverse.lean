@@ -161,14 +161,6 @@ theorem snakeReverse_second_series (X : SignedInterface B) :
        Item.literal ⟨(X.sign b).flip,(1,T.left (T.right b.1)),.var 0⟩]
     rw [Tagged.stepPerm_zero]
     cases X.sign b <;> rfl
-  · unfold Tagged.layoutSeries
-    apply present_congr_of_ne_zero
-    intro b _
-    change Configuration.mk
-      [Item.literal ⟨(X.dual.sign b).flip,(Tagged.stepPerm 0,T.right b.1),.var 0⟩,
-       Item.literal ⟨X.dual.sign b,(Tagged.stepPerm 1,T.right b.1),.var 0⟩] = _
-    rw [Tagged.stepPerm_zero,Tagged.stepPerm_one]
-    rfl
 
 theorem snakeReverse_middle_series (X : SignedInterface B) :
     (Tagged.compose
