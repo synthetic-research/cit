@@ -27,50 +27,15 @@ summed over the classes of the accepted interactions of this programme on
 $A$: the connected and solvable interactions that are complete on $A$, in
 which every occurrence of a literal on $A$ is linked.
 
-\begin{example}[A loop]\label{classical:loop}
-Write $\sy b^s$ for $\sy b^s(\nil)$, and execute $S := z \, [\sy b^+,
-\sy b^-]$ on $\{\sy b\}$, the series of the plain programme of
-Remark~\ref{rem:kernels}. A link joins the $\sy b^+$ of an instance to the
-$\sy b^-$ of the same instance or of another, and in an accepted interaction
-every occurrence is linked. Following the links from $\sy b^+$ to $\sy b^-$
-runs through the instances in a cycle, so up to isomorphism the accepted
-interactions are the \emph{$k$-cycles}, $k \ge 1$: $k$ instances $u_1,
-\dots, u_k$, the $\sy b^+$ of $u_j$ linked to the $\sy b^-$ of $u_{j+1}$,
-indices modulo $k$ (Figure~\ref{classical:fig-loop}). Each has the empty
-residual, and its automorphisms are its $k$ rotations. Hence
+\paragraph{A loop.}\label{classical:loop}
+The smallest example is the opening example of
+Section~\ref{sec:execution}: the series $S := z \, [\sy b^+, \sy b^-]$,
+executed on $\{\sy b\}$. Its classes of accepted interactions are the
+$k$-cycles, $k \ge 1$, each with the empty residual and with its $k$
+rotations as automorphisms (Figure~\ref{classical:fig-loop}), so
 \begin{leftdisplay}
 S_{\sy b} = \sum_{k \ge 1} \frac{z^k}{k} \, \emptyconf = -\log(1 - z) \, \emptyconf.
 \end{leftdisplay}
-\end{example}
-
-\begin{figure}[tbp]
-\centering
-\begin{tikzpicture}
-\node[ts star=2, anchor=west] (u1) at (0,0)
-  {$\sy b^+$\nodepart{two}$\sy b^-$};
-\node[ts star=2, anchor=west] (u2) at (22mm,0)
-  {$\sy b^+$\nodepart{two}$\sy b^-$};
-\node[ts star=2, anchor=west] (u3) at (44mm,0)
-  {$\sy b^+$\nodepart{two}$\sy b^-$};
-\draw[ts link] (u1.one north) to[bend left=35]
-  node[ts colour, above] {$\sy b$} (u2.two north);
-\draw[ts link] (u2.one north) to[bend left=35]
-  node[ts colour, above] {$\sy b$} (u3.two north);
-\draw[ts link] (u3.one south) to[bend left=20]
-  node[ts colour, below] {$\sy b$} (u1.two south);
-\draw[ts arrow] ($(u3.east)+(5mm,0)$) --
-  node[ts colour, above] {on $\sy b$} ++(14mm,0) coordinate (out);
-\node[anchor=west] (E) at ($(out)+(3mm,0)$) {$\emptyconf$};
-\node[ts note, anchor=west] at ($(E.east)+(4mm,0)$)
-  {rotations: $\mathbb{Z}/3$\\ weight $z^3/3$};
-\end{tikzpicture}
-\caption{The $3$-cycle of Example~\ref{classical:loop}: three
-instances of $[\sy b^+, \sy b^-]$, the $\sy b^+$ of each linked to the
-$\sy b^-$ of the next. Its residual is empty, and its automorphisms are the
-three rotations, so it contributes $z^3/3$ to $S_{\sy b}$.}
-\label{classical:fig-loop}
-\end{figure}
-
 Two other computations give the same series. Without variables,
 $[\sy b^+, \sy b^-]$ is the product of $\phi := [\sy b^+]$ and $\bar\phi :=
 [\sy b^-]$, and contraction on $\sy b$ removes one $\phi$ and one $\bar\phi$
@@ -228,7 +193,7 @@ expansion over the connected Feynman graphs, each weighted by the inverse
 order of its group of automorphisms: instances are the vertices, links the
 propagators and the expressions of the residual the external legs, and
 $1 / \lvert\Aut\Gamma\rvert$ is the contribution of $\Gamma$ to the
-cardinality of a groupoid \cite{BaezDolan2001}. Staging is Fubini's
+cardinality of a groupoid (Section~\ref{sec:groupoids}). Staging is Fubini's
 theorem: for disjoint $A$ and $B$, Corollary~\ref{thm:tower}(3) integrates
 over the locations on $A$ and then over those on $B$. With variables, a
 matching no longer contributes a product over its pairs, since two solvable
@@ -247,7 +212,7 @@ the physics literature, which we do not prove; the flow is discussed after
 Corollary~\ref{cor:recursion}. The last group has no counterpart.
 Substitution by unification has none in Wick's formalism: the
 identification of indices in matrix and tensor models may be a partial one,
-and function symbols go beyond it. We have not pursued this.
+and function symbols go beyond it.
 
 \begin{table}[tb]
 \centering
@@ -290,8 +255,9 @@ substitution by unification & --\\
 \label{sec:goi-det}
 % ---------------------------------------------------------------------------
 
-What does execution compute on configurations of two ground literals? In
-Example~\ref{classical:loop} the answer was the logarithm of a determinant.
+What does execution compute on configurations of two ground literals? For
+the loop at the start of this section the answer was the logarithm of a
+determinant.
 Why should a determinant appear? For a square matrix $M$ with entries in
 $z\field[\![z]\!]$, the trace of $M^k$ is the sum, over the closed walks of
 length $k$ through the indices, of the products of the entries along the
@@ -307,7 +273,7 @@ walk that goes $d$ times around a primitive walk has only $k/d$ distinct
 rotations, so its orbit, weighted by $1/k$ for each walk, contributes $1/d$:
 the inverse of the number of rotations that fix the walk. So the
 determinant is a sum over cycles, each weighted by the inverse order of its
-group of rotations, as in Example~\ref{classical:loop}.
+group of rotations, as for the loop.
 
 \begin{definition}[Edges]\label{def:goi-edges}
 The \emph{edge} from a location $\lambda$ to a location $\lambda'$ is

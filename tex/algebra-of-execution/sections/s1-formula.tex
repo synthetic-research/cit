@@ -311,7 +311,11 @@ and $Y$ finite in each degree, where $Y$ satisfies the privacy conditions
 \end{leftdisplay}
 with no hypothesis on symmetries (Theorem~\ref{thm:weighted-staging}); under
 (P1) alone, filtering the first stage by the requirement of the obligations
-of both programmes replaces (P2) (Corollary~\ref{cor:filter}). The
+of both programmes replaces (P2) (Corollary~\ref{cor:filter}). The groupoid
+weights are forced: for weighted plain programmes under completeness, among
+weights that depend only on the shape of an interaction and are $1$ on
+interactions without symmetries, they are the only ones invariant under the
+presentation (Proposition~\ref{prop:forced}). The
 identity holds at $z = 1$, for any index sets and nonnegative real or
 infinite weights (Corollary~\ref{cor:at-one}), and on sets of residuals
 (Corollary~\ref{cor:staging-sets}). For programmes finite in each degree,
@@ -336,7 +340,8 @@ groups and nonnegative weights, executing the ground instances of the
 clauses agrees with grounding the execution exactly on the classes whose
 residual determines the ground solutions of their equations, and on those
 of weight $0$ (Theorem~\ref{thm:grounding} and
-Corollary~\ref{cor:grounding-counts}). Read on cycle indices, with the
+Corollary~\ref{cor:grounding-counts}); read on the sets of degrees and
+residuals, the two always agree. Read on cycle indices, with the
 plethystic exponential and logarithm and an expectation twisted by the
 symmetries, the formula becomes
 \begin{leftdisplay}
@@ -357,9 +362,9 @@ interaction \cite{Girard2011GoI5} and of Seiller's interaction graphs
 \cite{Seiller2012IGM}, and the rest is their execution formula
 (Theorem~\ref{thm:goi-det}): execution represents
 Seiller's interaction graphs, their measurement and their execution
-(Theorem~\ref{thm:goi-execution}), and his trefoil property and adjunction
-follow from staging (Theorem~\ref{thm:goi-trefoil} and
-Corollary~\ref{cor:goi-adjunction}). Among measurements that add a power
+(Theorem~\ref{thm:goi-execution}), and his associativity, up to merging
+parallel edges, his trefoil property and his adjunction follow from staging
+(Theorem~\ref{thm:goi-trefoil} and Corollary~\ref{cor:goi-adjunction}). Among measurements that add a power
 series without constant term over the primitive cycles, $-\log(1 - x)$ is,
 up to a constant factor, the only one that merging parallel edges does not
 change (Proposition~\ref{prop:goi-forced}). For programmes finite in each
@@ -375,31 +380,26 @@ $\hbar$, the one-loop part (Corollary~\ref{cor:goi-loops}).
 
 Much is classical. The exponential formula for connected structures turns
 the symmetry factors into the logarithm. Under completeness and without
-variables the correspondence is Wick's theorem \cite{Wick1950}, and on
+variables the correspondence is Wick's theorem \cite{Wick1950}
+(Section~\ref{sec:goi-wick}), and on
 configurations of two literals the determinant
 comes from the expansion $-\log\det(1 - M) = \sum_{k \ge 1}
-\operatorname{tr}(M^k)/k$. Fusion is binary resolution, the case of
-Robinson's resolution principle with one literal from each clause
-\cite{Robinson1965}, and the flow equation is the Hopf--Cole transform
-\cite{Hopf1950,Cole1951} of the heat equation of the contraction operator.
+\operatorname{tr}(M^k)/k$ (Section~\ref{sec:goi-det}). Fusion is binary
+resolution (Proposition~\ref{prop:fusion}), and the flow equation is the
+Hopf--Cole transform \cite{Hopf1950,Cole1951} of the heat equation of the
+contraction operator (Section~\ref{execution:flow}).
 The hardness of a coefficient comes from the permanent of a matrix of
 zeros and ones \cite[Abstract and Thm~1]{Valiant1979} and from the
 3-colourability of graphs.
 
-Other results apply known mathematics to unification. The formula has the
-shape of Getzler and Kapranov's formula for the characteristic of a free
-modular operad, in which the exponential of an analogue of the Laplacian,
-an operator of order two, joins pairs of legs in all ways, between a
-plethystic exponential and a plethystic logarithm that discards the
-disconnected graphs \cite[(8.11), Prop.~8.12 and
-Thm~8.13]{GetzlerKapranov1998}. There is neither unification nor a
-projection there; at the level of counts our formula has their shape
-exactly (Theorem~\ref{thm:cycle-index}). The correspondence combines the
-orbit-stabiliser theorem with the exponential principle, which Menni states
-for presheaves on the symmetric monoidal completion of any groupoid
-\cite[Prop.~1.4]{Menni2003}, and the groupoid weights are those of
-groupoid cardinality \cite{BaezDolan2001}. Section~\ref{sec:related}
-compares the sources in detail.
+Other results apply known mathematics to unification. On cycle indices the
+formula takes the shape of Getzler and Kapranov's formula for the
+characteristic of a free modular operad, which has neither unification nor
+a projection (Section~\ref{sec:cycle-index}). The correspondence combines
+the orbit--stabiliser theorem with the exponential principle, and the
+groupoid weights are those of groupoid cardinality
+(Section~\ref{sec:groupoids}). Section~\ref{sec:related} discusses the
+other related work.
 
 What is new is unification, and its hinge is staged unification
 (Fact~\ref{fact:staged}): solving some equations first and the rest
@@ -479,10 +479,7 @@ fusion $\fus{F}{G}_B$ & fusion \cite[Def.~2.22]{EngSeiller2022} \\
 execution $S_B$, $X_B$ & execution \\
 \bottomrule
 \end{tabular}
-\caption[Names in this paper and in Eng and Seiller's paper]{Names in this
-paper and in Eng and Seiller's paper. Completeness is the saturation of
-Maestracci's thesis \cite{Maestracci2025}; Eng and Seiller's saturation is
-the structural maximality of~\PaperI.}
+\caption{Names in this paper and in Eng and Seiller's paper.}
 \label{tab:names}
 \end{table}
 
@@ -524,11 +521,10 @@ We use one name for each notion, in all three papers, and the words of the
 published sources appear only in Table~\ref{tab:names} and in quotations.
 The sources' words are not used because they do not keep one meaning
 across the sources: Eng and Seiller's saturation is our structural
-maximality, while the saturation of Maestracci's thesis is our
-completeness, and Eng's thesis calls the step that removes a link of a
+maximality, while the saturation of Maestracci's thesis
+\cite{Maestracci2025} is our completeness, and Eng's thesis calls the step that removes a link of a
 diagram a contraction and the operation that joins two stars a fusion
-\cite{Eng2023}. We call every removal of a pair a contraction, and its case
-that joins two configurations a fusion, which is what Eng and Seiller's
-fusion does \cite[Def.~2.22]{EngSeiller2022}. Our contraction is that of
-tensor calculus and of Wick's theorem, not the structural rule of linear
-logic.
+\cite{Eng2023}. We call every removal of a pair a contraction
+(Section~\ref{sec:contraction}), and its case that joins two configurations
+a fusion, which is what Eng and Seiller's fusion does
+\cite[Def.~2.22]{EngSeiller2022}.

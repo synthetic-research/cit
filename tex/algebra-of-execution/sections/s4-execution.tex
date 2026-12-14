@@ -27,9 +27,38 @@ S_{\sy b} &= \log \frac{1}{1 - z} \, \emptyconf
 \end{leftdisplay}
 The connected interactions are those whose permutation is a single cycle:
 one class of \emph{$k$-cycles} for each $k \geq 1$, the $1$-cycle being one
-copy whose $\sy b^+$ is linked to its own $\sy b^-$. The automorphisms of a
+copy whose $\sy b^+$ is linked to its own $\sy b^-$
+(Figure~\ref{classical:fig-loop}). The automorphisms of a
 $k$-cycle are its $k$ rotations. So the coefficient $1/k$ of $z^k$ is the
 weight $1$ of the $k$-cycle divided by the order of its automorphism group.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\node[ts star=2, anchor=west] (u1) at (0,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$};
+\node[ts star=2, anchor=west] (u2) at (22mm,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$};
+\node[ts star=2, anchor=west] (u3) at (44mm,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$};
+\draw[ts link] (u1.one north) to[bend left=35]
+  node[ts colour, above] {$\sy b$} (u2.two north);
+\draw[ts link] (u2.one north) to[bend left=35]
+  node[ts colour, above] {$\sy b$} (u3.two north);
+\draw[ts link] (u3.one south) to[bend left=20]
+  node[ts colour, below] {$\sy b$} (u1.two south);
+\draw[ts arrow] ($(u3.east)+(5mm,0)$) --
+  node[ts colour, above] {on $\sy b$} ++(14mm,0) coordinate (out);
+\node[anchor=west] (E) at ($(out)+(3mm,0)$) {$\emptyconf$};
+\node[ts note, anchor=west] at ($(E.east)+(4mm,0)$)
+  {rotations: $\mathbb{Z}/3$\\ weight $z^3/3$};
+\end{tikzpicture}
+\caption{The $3$-cycle of the opening example: three
+copies of $[\sy b^+, \sy b^-]$, the $\sy b^+$ of each linked to the
+$\sy b^-$ of the next. Its residual is empty, and its automorphisms are the
+three rotations, so it contributes $z^3/3$ to $S_{\sy b}$.}
+\label{classical:fig-loop}
+\end{figure}
 
 Why does the logarithm keep exactly the cycles, and with these weights?
 This is the exponential formula, in its oldest case. A permutation of a
@@ -52,7 +81,7 @@ each connected piece must be solvable and complete on its own. The
 correspondence theorem below says that nothing else changes.
 
 % ---------------------------------------------------------------------------
-\subsection{Expectation and execution}
+\subsection{Expectation and execution}\label{execution:expectation}
 % ---------------------------------------------------------------------------
 
 Each of the four steps of the formula is one operation of the algebra.
@@ -90,13 +119,14 @@ law; the laws of composition are the subject of
 Section~\ref{sec:composition}.
 
 Under completeness and without variables, the formula has the form of
-Costello's $\Gamma(\Phi, S) = \hbar \log(\exp(\hbar\partial_\Phi)
-\exp(S/\hbar))$ at $\hbar = 1$, followed by evaluation at zero
-\cite[Def.~6.6.1]{Costello2007}: the renormalisation group flow of
-perturbative quantum field theory, which takes an effective action at one
-scale to the effective action at another \cite[\S1.3]{Costello2007}.
-Costello assumes $S$ at least cubic modulo $\hbar$; here the grading by $z$
-does that work, by the next proposition.
+Costello's $\Gamma(\Phi, S)$ at $\hbar = 1$, followed by evaluation at
+zero (Section~\ref{sec:goi-loops}). Costello assumes $S$ at least cubic
+modulo $\hbar$, a hypothesis without which the expression would contain
+non-convergent infinite sums \cite[Def.~6.6.1]{Costello2007}; in his
+expansion the vertices that carry no power of $\hbar$ are at least
+trivalent, and each coefficient is a finite sum over graphs
+\cite[\S15.4]{Costello2007}. A clause may have two expressions or fewer,
+and here the grading by $z$ does that work, by the next proposition.
 
 \begin{proposition}[Expectation of a configuration]\label{prop:expectation}
 The expectation $\E_{B,R}$ is linear over $\field[\![z]\!]$, keeps the
@@ -454,7 +484,7 @@ are nonnegative real numbers or $\infty$ (Corollary~\ref{cor:at-one}).
 \end{remark}
 
 % ---------------------------------------------------------------------------
-\subsection{The flow that adds one link at a time}
+\subsection{The flow that adds one link at a time}\label{execution:flow}
 % ---------------------------------------------------------------------------
 
 Can execution be run one link at a time? Since $\D_B$ is of order two
@@ -568,11 +598,21 @@ built so far, a contraction, or joins two pieces, a fusion; the equation
 fixes the weights. The equation is the Hopf--Cole transform
 \cite{Hopf1950,Cole1951} of the heat equation $\partial_\tau U = \D_B U$,
 with $U = e^\Flow$, and half the fusion bracket, $\frac12 \fus{F}{G}_B$, is
-the \emph{carr\'e du champ} of $\D_B$ \cite{BakryGentilLedoux2014}. With a
-Gaussian Laplacian in place of $\D_B$, it is Polchinski's equation
-\cite{Polchinski1984}, \cite[Prop.~3.4]{BauerschmidtBodineauDagallier2024},
-whose expansion in connected graphs Brydges and Kennedy studied
-\cite{BrydgesKennedy1987}. We use only the algebraic identity.
+the \emph{carr\'e du champ} of $\D_B$ in the sense of Bakry and \'Emery
+\cite{BakryEmery1985,BakryGentilLedoux2014}, which ``measures how far $L$ is
+from a derivation'' \cite{Ledoux2000}, with $\D_B$ in the place of the
+operator $L$. With a Gaussian Laplacian in place of $\D_B$, the flow has the
+form of Polchinski's equation \cite{Polchinski1984}, $\partial_t V = \frac12
+\Delta V - \frac12 (\nabla V)^2$ for $V = -\Flow_t$
+\cite[Prop.~3.4]{BauerschmidtBodineauDagallier2024}, which Brydges and
+Kennedy relate to the Mayer expansions of statistical mechanics
+\cite{BrydgesKennedy1987}. Expanded over connected graphs, its linear term
+adds an edge inside one graph and its quadratic term joins two graphs by an
+edge, as in Corollary~\ref{cor:recursion}. We use only the algebraic
+identity. What is new is the operator, not the equation: the equation
+follows from the order two of the contraction operator, which holds for
+unification because contracting a pair inside one factor of a product
+leaves the other factors alone (Lemma~\ref{lem:separate}).
 
 \begin{example}[A cycle]\label{ex:cycle}
 Take the clause $K := [\sy b^+, \sy b^-, \sy e^+]$ of the cycle of
@@ -703,7 +743,9 @@ group of the point. And the groupoid of the finite families of
 objects of a groupoid, the free symmetric monoidal groupoid on it, has the
 exponential of its cardinality as cardinality, since a family with
 $m_\kappa$ members in each class $\kappa$ has $\prod_\kappa m_\kappa! \,
-\lvert\Aut\kappa\rvert^{m_\kappa}$ automorphisms.
+\lvert\Aut\kappa\rvert^{m_\kappa}$ automorphisms. This is the exponential
+principle, which Menni states for presheaves on the symmetric monoidal
+completion of any groupoid \cite[Prop.~1.4]{Menni2003}.
 
 Theorem~\ref{thm:correspondence} says that $\mu(X)_B$ is the cardinality
 of the interaction groupoid $\Igr_B(X)$, with values in $\Lam$ through

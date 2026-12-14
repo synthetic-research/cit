@@ -550,7 +550,9 @@ Appendix~\ref{composition:app-classification}.
 
 So in the full regime $\E_{B,R}$ is a projection of $\series{\Lam_L}$ onto
 its subalgebra $\series{\Img \cap \Lam_L}$ that is linear over that
-subalgebra: a \emph{conditional expectation} onto it. In the covering
+subalgebra: a \emph{conditional expectation} onto it, in the algebraic
+sense of operator-valued probability \cite[Def.~3.1.1]{Speicher1998}. In the
+covering
 regime it is an idempotent with the tower property
 (Corollary~\ref{cor:staging-monoid}(3)), linear only against factors with
 no occurrence on $B$. The witnesses need two literals of the same symbol,
@@ -1120,32 +1122,6 @@ $w(\delta) / |\Aut\delta|$. The theorem says that these weights have the
 same sum over the classes with a given degree and residual. Nothing is
 assumed about symmetries.
 
-\paragraph{Strong normalisation.}\label{rem:strong-normalisation}
-Girard executes a constellation when it strongly normalises: when it has
-finitely many correct dendrites, which are trees of links, and no closed
-one \cite[\S2.3]{Girard2016TS2}. This condition does not stage, as Girard
-observes \cite[\S2.4]{Girard2016TS2}. In our notation his example is the
-clause $P = z \, [\sy a^+(y), \sy a^-(y), \sy b^+(y)]$, with his green and
-magenta as $\sy a^+$ and $\sy a^-$ and his blue as $\sy b^+$, which has no
-partner. Eliminating $\sy a$ and $\sy b$ at once, $P$ does not strongly
-normalise, since its copies form chains of every length along $\sy a$.
-Eliminating $\sy b$ first leaves nothing, since $\sy b^+(y)$ can never be
-linked, and eliminating $\sy a$ from nothing leaves nothing. Completeness
-has no such discrepancy, as Corollary~\ref{cor:staging} requires:
-\begin{leftdisplay}
-&P_{\{\sy a, \sy b\}} = (P_{\sy b})_{\sy a} = (P_{\sy a})_{\sy b} = \zs,
-  \qquad
-  P_{\sy a} = \sum_{m \ge 1} \frac{z^m}{m} \,
-  [\sy b^+(y), \dots, \sy b^+(y)],
-\end{leftdisplay}
-where the configuration of degree $m$ has $m$ expressions $\sy b^+(y)$ and
-the one variable $y$: $P_{\sy a}$ collects the cycles of $m$ copies, which
-are not dendrites. Nor does a finite execution give strong normalisation:
-the copies of $Q = z \, [\sy a^-(y), \sy a^+(\sy f(y))]$ form solvable
-chains of every length, so $Q$ does not strongly normalise, while
-$Q_{\sy a} = \zs$, since a cycle of $m$ copies asks for
-$y = \sy f^m(y)$.
-
 % ---------------------------------------------------------------------------
 \subsection{Sets and counts}\label{composition:sets}
 % ---------------------------------------------------------------------------
@@ -1376,12 +1352,11 @@ residual programme $X_A^\flat$ records the residual of a class, not how the
 class can be turned round. For the weighted counts, the repair is a single
 number per class, its groupoid weight, carried as the coefficient of its
 residual (Theorem~\ref{thm:weighted-staging}, Example~\ref{ex:witness}).
-The counts themselves give every class the weight $1$, and by
-Proposition~\ref{prop:forced} no weights on the interactions of weighted
-plain programmes under completeness other than the groupoid weights are
-invariant under the presentation; on the cycles of the witness, staging
-alone forces them, by the proposition ``The weights are forced''
-of~\PaperI. The weights do not repair the counts: in
+The counts themselves give every class the weight $1$, while the groupoid
+weights are forced by presentation invariance
+(Proposition~\ref{prop:forced}) and, on the cycles of the witness, by
+staging alone (\PaperI, its proposition ``The weights are forced''). The
+weights do not repair the counts: in
 Example~\ref{ex:witness} the groupoid weights have the same sum while the
 counts differ. \PaperI\ shows what does: the character $\chi_X$, which
 records part of the groups of the classes. It determines the counts, and
