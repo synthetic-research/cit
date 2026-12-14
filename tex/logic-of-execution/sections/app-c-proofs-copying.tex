@@ -423,10 +423,32 @@ $\dec(R)$ to $f \circ g$, by~(3), (1) and associativity
 (Theorem~\ref{thm:prog}). By~(3), it is $\pk_R(f \circ g)$. \qed
 
 % ---------------------------------------------------------------------------
-\subsubsection{Proof of Theorem~\ref{thm:exponential}(2)}\label{copying:app-exponential}
+\subsubsection{Proof of Theorem~\ref{thm:exponential}}\label{copying:app-exponential}
 % ---------------------------------------------------------------------------
 
-The argument uses only that $\mathbf{L} := \Kar(\Kc)$ has finite products
+(1) Let $(S, \psi)$ be an object of $\Kar(\Prog)$. By
+Lemma~\ref{lem:packing}(4) and~(1),
+\[
+  \hat\psi \circ \hat\psi = \pk_S\bigl(\psi \circ \dec(S) \circ \pk_S(\psi
+  \circ \dec(S))\bigr) = \pk_S(\psi \circ \psi \circ \dec(S)) = \hat\psi,
+\]
+so $(\{\sy b\}, \hat\psi)$ is an object of $\Kar(\Kc)$, and likewise
+$\der_{(S, \psi)} \circ \hat\psi = \der_{(S, \psi)}$. Let $(R, \varphi)$
+be an object of $\Kar(\Kc)$ and $f \colon J(R, \varphi) \to (S, \psi)$ a
+morphism, so that $\psi \circ f = f = f \circ \varphi$. Then $h :=
+\pk_S(f)$ is a morphism $(R, \varphi) \to (\{\sy b\}, \hat\psi)$ with
+$\der_{(S, \psi)} \circ h = f$: by Lemma~\ref{lem:packing}(4) and~(1),
+$\hat\psi \circ h = \pk_S(\psi \circ f) = h$ and $h \circ \varphi =
+\pk_S(f \circ \varphi) = h$, and $\psi \circ \dec(S) \circ h = \psi \circ
+f = f$. It is the only one: if $\psi \circ \dec(S) \circ h' = f$ for a
+morphism $h' \colon (R, \varphi) \to (\{\sy b\}, \hat\psi)$ of
+$\Kar(\Kc)$, then $h' = \hat\psi \circ h' = \pk_S(\psi \circ \dec(S) \circ
+h') = \pk_S(f)$. So $\der$ is the counit of an adjunction $J \dashv N$,
+which sends $f$ to $\pk_S(f)$. Then $N(g)$ and $\eta_{(R, \varphi)}$ are
+the images under it of $g \circ \der_{(R, \varphi)} = g \circ \dec(R)$
+and of $\mathrm{id}_{J(R, \varphi)} = \varphi$.
+
+(2) The argument uses only that $\mathbf{L} := \Kar(\Kc)$ has finite products
 and that $J$ is strict symmetric monoidal (Lemma~\ref{lem:cartesian}).
 For objects $\Phi$ and $\Phi'$ of $\mathbf{L}$, write $\Phi \times \Phi'$
 for their product, $I = (I, \zs)$ for the terminal object, and
@@ -592,6 +614,17 @@ functor is faithful and preserves the $*$-autonomous structure
 exponential comonad hold for \tgt\ types because they hold in
 $\Kar(\Prog)$; and a morphism of coalgebras between free coalgebras of
 \tgt\ types is one in $\Kar(\Prog)$, hence a morphism of comonoids. \qed
+
+\emph{Hyland and Schalk's condition.} Drawn as $\kappa_I(s) = m_I \circ
+s$ for every scalar $s$, their condition that $\kappa$ be monoidal would
+give, with their condition $\weak_I \circ \kappa_I(s) = \mathrm{id}_I$,
+that every scalar is $\weak_I \circ m_I \circ s = \mathrm{id}_I$. That
+fails here, and already for relations, to which their Examples~5.15(2)
+apply their Proposition~5.13 \cite{HylandSchalk2003}. We read it as
+$\kappa_I(\mathrm{id}_I) = m_I$, which holds here (take $u =
+\mathrm{id}_I$ in Theorem~\ref{thm:exponential}(2)) and is all that the
+proof above uses; we proved the theorem directly rather than check their
+proof under this reading.
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{prop:not-cofree}(1)}\label{copying:app-not-cofree}

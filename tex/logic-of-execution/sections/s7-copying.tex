@@ -11,6 +11,7 @@
 \providecommand{\cpy}{\mathrm{copy}}
 \providecommand{\drp}{\mathrm{drop}}
 \providecommand{\rst}{\mathrm{reset}}
+\providecommand{\lift}{\operatorname{lift}}
 
 % ===========================================================================
 \section{Copying and discarding}\label{sec:copying}\label{sec:exponentials}
@@ -218,27 +219,18 @@ corresponding coproducts do not exist.
 \end{proposition}
 % status: by hand, proof in the paper
 
-Adding a scalar to a morphism commutes with composition, and this
-decides~(1). In $\Prog$, let $\bar u$ and $\bar v$ be the greatest points
-of $R$ and $S$, with the weight $\infty$ at every configuration that lies
-on them. A product of $R$ and $S$ would have a point $u$ with the
-projections $\bar u$ and $\bar v$ and, by Lemma~\ref{lem:surviving}(1),
-no clause without literals. Then $u + \emptyconf$ is another point with
-the same projections, as $\bar u$ and $\bar v$ already have the weight
-$\infty$ at $\emptyconf$; and the points $\zs$ and $\emptyconf$ show that
-no interface is terminal. In $\Kar(\Prog)$, an idempotent with the
-weight $\infty$ at $\emptyconf$ absorbs the added $\emptyconf$, and other
-morphisms serve: one more clause $[\sy a^-(y)]$ on a morphism from $\{\sy
-a\}$, and, for the unit, the scalar with the weight $\infty$ at every
-configuration without literals. For~(2), every point of an interface is a
-map from the type $\ival{\false}{\false}$ on $I$, which has no points. So
-in a product of types, every pair of points of $R$ and $S$ would be the
-pair of projections of exactly one point, which the argument of~(1)
-excludes, and a terminal type would lie on an interface with only one
-point. For~(3), the test $(\infty \cdot \emptyconf) \circ \varphi$
-rejects every point of $(R, \varphi)$, so $\ival{\false}{\false}$ is a
-\tgt\ type on every object of $\Kar(\Prog)$, and a terminal \tgt\ type,
-or a product of \tgt\ types on the unit, would give one in $\Kar(\Prog)$
+Adding a scalar to a morphism commutes with composition. In $\Prog$, a
+product of $R$ and $S$ would have a point $u$ whose projections are the
+greatest points of $R$ and $S$, with the weight $\infty$ at every
+configuration that lies on them, and which has no clause without
+literals, by Lemma~\ref{lem:surviving}(1); then $u + \emptyconf$ has the
+same projections. In $\Kar(\Prog)$ an idempotent with the weight $\infty$
+at $\emptyconf$ absorbs the added $\emptyconf$, and other morphisms
+serve. For~(2), every point is a map from the type $\ival{\false}{\false}$
+on $I$, which has no points; so the points of a product of types
+correspond to the pairs of points of its factors, which the argument
+of~(1) excludes. For~(3), under its hypothesis, every morphism of
+$\Kar(\Prog)$ is a map from such a type on its source
 (Appendix~\ref{copying:app-no-products}).
 
 Could products appear in a quotient of $\Prog$, which identifies
@@ -257,17 +249,17 @@ object, and no two interfaces have a coproduct in it.
 \end{proposition}
 % status: by hand, proof in the paper
 
-The two foci see what the argument for $\Prog$ needs. Read as a test, the
-scalar $\emptyconf$ meets a point $u$ in $\emptyconf$ plus the clauses of
-$u$ without literals. So $\Fe$ tells whether $u$ has such a clause, and
-$\FGoI$ whether $u(\emptyconf) = \infty$, and equivalent points agree on
-both. The argument then runs on representatives, and the empty test, at
-$\Fe$, tells $u$ from $u + \emptyconf$
-(Appendix~\ref{copying:app-no-quotient}). The proposition concerns the
-congruences that keep the objects of $\Prog$ and the verdicts of $\Fe$
-and $\FGoI$ on scalars, and its proof uses points with the weight
-$\infty$. It says nothing about quotients of the categories of types, or
-about constructions that add or remove objects.
+Read as a test, the scalar $\emptyconf$ meets a point $u$ in
+$\emptyconf$ plus the clauses of $u$ without literals. So $\Fe$ tells
+whether $u$ has such a clause, and $\FGoI$ whether $u(\emptyconf) =
+\infty$; equivalent points agree on both, and the argument for $\Prog$
+runs on representatives, with the empty test telling $u$ from $u +
+\emptyconf$ at $\Fe$ (Appendix~\ref{copying:app-no-quotient}). The
+proposition concerns the congruences that keep the objects of $\Prog$ and
+the verdicts of $\Fe$ and $\FGoI$ on scalars, and its proof uses points
+with the weight $\infty$; it says nothing about quotients of the
+categories of types, or about constructions that add or remove
+objects.
 
 % ---------------------------------------------------------------------------
 \subsection{Series with one output}\label{copying:one-output}\label{def:one-output}
@@ -506,42 +498,20 @@ $\weak$ are monoidal, $\der_I \circ m_I = \mathrm{id}_I$ and $\weak_I
 \end{theorem}
 % status: by hand, proof in the paper
 
-\begin{proof}
-(1) Let $(S, \psi)$ be an object of $\Kar(\Prog)$. By
-Lemma~\ref{lem:packing}(4) and~(1),
-\[
-  \hat\psi \circ \hat\psi = \pk_S\bigl(\psi \circ \dec(S) \circ \pk_S(\psi
-  \circ \dec(S))\bigr) = \pk_S(\psi \circ \psi \circ \dec(S)) = \hat\psi,
-\]
-so $(\{\sy b\}, \hat\psi)$ is an object of $\Kar(\Kc)$, and likewise
-$\der_{(S, \psi)} \circ \hat\psi = \der_{(S, \psi)}$. Let $(R, \varphi)$
-be an object of $\Kar(\Kc)$ and $f \colon J(R, \varphi) \to (S, \psi)$ a
-morphism, so that $\psi \circ f = f = f \circ \varphi$. Then $h :=
-\pk_S(f)$ is a morphism $(R, \varphi) \to (\{\sy b\}, \hat\psi)$ with
-$\der_{(S, \psi)} \circ h = f$: by Lemma~\ref{lem:packing}(4) and~(1),
-$\hat\psi \circ h = \pk_S(\psi \circ f) = h$ and $h \circ \varphi =
-\pk_S(f \circ \varphi) = h$, and $\psi \circ \dec(S) \circ h = \psi \circ
-f = f$. It is the only one: if $\psi \circ \dec(S) \circ h' = f$ for a
-morphism $h' \colon (R, \varphi) \to (\{\sy b\}, \hat\psi)$ of
-$\Kar(\Kc)$, then $h' = \hat\psi \circ h' = \pk_S(\psi \circ \dec(S) \circ
-h') = \pk_S(f)$. So $\der$ is the counit of an adjunction $J \dashv N$,
-which sends $f$ to $\pk_S(f)$. Then $N(g)$ and $\eta_{(R, \varphi)}$ are
-the images under it of $g \circ \der_{(R, \varphi)} = g \circ \dec(R)$
-and of $\mathrm{id}_{J(R, \varphi)} = \varphi$.
-
-(2) The argument needs only that $\Kar(\Kc)$ has finite products and that
-$J$ is strict symmetric monoidal (Lemma~\ref{lem:cartesian}). Kelly's
-doctrinal adjunction then makes $J \dashv N$ a symmetric monoidal
-adjunction \cite{Kelly1974}, \cite[\S2.1]{Benton1994}, so $JN$ is a
-symmetric monoidal comonad \cite[Lemma~2]{Benton1994}. Discarding and
-duplication are the images under $J$ of the morphisms to the terminal
-object and of the diagonals of $\Kar(\Kc)$, and the conditions of a
-linear exponential comonad follow from the cartesian structure, as Benton
-shows for a cartesian closed category \cite[\S2.2.1 and
-Cor.~8]{Benton1994}. The formulas are the images of identities under the
-adjunction, computed with Lemma~\ref{lem:packing}
+Part~(1) is Lemma~\ref{lem:packing}(3) after splitting. For a morphism
+$f \colon J(R, \varphi) \to (S, \psi)$, the packing $\pk_S(f)$ is a
+morphism $(R, \varphi) \to (\{\sy b\}, \hat\psi)$ of $\Kar(\Kc)$ with
+$\der_{(S, \psi)} \circ \pk_S(f) = f$, and it is the only one, as $\hat\psi
+\circ h = \pk_S(\psi \circ \dec(S) \circ h)$ for every morphism $h$ with
+one output into $\{\sy b\}$ (Lemma~\ref{lem:packing}(4) and~(1)).
+Part~(2) needs only that $\Kar(\Kc)$ has finite products and that $J$ is
+strict symmetric monoidal (Lemma~\ref{lem:cartesian}). Kelly's doctrinal
+adjunction makes $J \dashv N$ a symmetric monoidal adjunction
+\cite{Kelly1974}, \cite[\S2.1]{Benton1994}; discarding and duplication
+are the images under $J$ of the cartesian structure of $\Kar(\Kc)$; and
+the conditions of a linear exponential comonad follow, as Benton shows
+for a cartesian closed category \cite[\S2.2.1 and Cor.~8]{Benton1994}
 (Appendix~\ref{copying:app-exponential}).
-\end{proof}
 
 At an interface $R$, ${!R} = (\{\sy b\}, \symm(R))$, as
 $\widehat{\mathrm{id}_R} = \pk_R(\dec(R)) = \symm(R)$. On the codes of size
@@ -632,16 +602,8 @@ The generators $\pk_R(u) = {!u} \circ m_I$ play the part of Hyland and
 Schalk's linear distribution $\kappa_R(u)$ \cite[\S4.2]{HylandSchalk2003},
 and Theorem~\ref{thm:exponential-types} is their Proposition~5.13 for
 focussed orthogonalities, under which every map is positive (their remark
-after Definition~9), with one condition read differently. Drawn as
-$\kappa_I(s) = m_I \circ s$ for every scalar $s$, their condition that
-$\kappa$ be monoidal would give, with their condition $\weak_I \circ
-\kappa_I(s) = \mathrm{id}_I$, that every scalar is $\weak_I \circ m_I
-\circ s = \mathrm{id}_I$. That fails here, and already for relations, to
-which their Examples~5.15(2) apply the proposition. We read it as
-$\kappa_I(\mathrm{id}_I) = m_I$, which holds here (take $u =
-\mathrm{id}_I$ in Theorem~\ref{thm:exponential}(2)) and is all that our
-proof uses; we proved the theorem directly rather than check their proof
-under this reading.
+after Definition~9), with one of their conditions read differently
+(Appendix~\ref{copying:app-exponential-types}).
 
 % ---------------------------------------------------------------------------
 \subsection{Not cofree}\label{copying:cofree}
@@ -786,45 +748,36 @@ Proposition~\ref{prop:not-cofree}.
 
 Composed with $\rst$, both $\drp$ and $[\sy a^-(\nil)]$ give $\drp$, and
 $\rst$ is a morphism of comonoids from $\mathbb{A}$ to itself. Suppose
-that $(\Phi, \omega, \delta)$, with $f \colon \Phi \to \Psi$, is cofree,
+that $(\Phi, \omega, \delta)$, with $f \colon \Phi \to \Psi$, is cofree;
 let $v$ be a point of $\Psi$, such as $\psi \circ \zs$ for $\Psi = (S,
-\psi)$, and let $u$ be its lift from the unit comonoid. The lift $g'$ of
-$v + [\sy a^-(\nil)]$, composed with $\rst$, lifts $v + \drp$, so by
-uniqueness it is $u + \drp$, which has the clause $\drp$ with the weight
-$1$. Each class of $g' \circ \rst$ is one instance of a clause of $g'$
-with an instance of $\rst$ at each of its literals on $\sy a$; so $g'$
-has a clause $[\sy a^-(t)]$, which the counit law $\omega \circ g' =
-\drp$ makes $\drp$. By Lemma~\ref{lem:surviving}(1) this clause survives
-in $f \circ g'$, but $f \circ g' = v + [\sy a^-(\nil)]$ has no clause
-$\drp$. In the categories of types, every morphism from $\{\sy a\}$ is a
-map from the type $\ival{\false}{\false}$ on it, which carries
-$\mathbb{A}$, and the same computation applies
+\psi)$, and $u$ its lift from the unit comonoid. The lift $g'$ of $v +
+[\sy a^-(\nil)]$, composed with $\rst$, lifts $v + \drp$, so by
+uniqueness it is $u + \drp$. Tracing its clause $\drp$ back through
+$\rst$ gives $g'$ a clause $[\sy a^-(t)]$, which the counit law makes
+$\drp$; as in the proof of Proposition~\ref{prop:not-cofree}(2), this
+clause survives in $f \circ g' = v + [\sy a^-(\nil)]$, which has none.
+In the categories of types, every morphism from $\{\sy a\}$ is a map from
+the type $\ival{\false}{\false}$ on it, which carries $\mathbb{A}$
 (Appendix~\ref{copying:app-no-cofree}).
 
 \begin{remark}[Natural lifts]\label{rem:natural-lifts}
 The proof uses uniqueness only to identify $g' \circ \rst$ with $u \circ
-\drp$, so lifts chosen naturally lead to the same contradiction. Let
-$(\Phi, \omega, \delta)$ be a commutative comonoid with a morphism $f
-\colon \Phi \to \Psi$, and suppose that to each morphism $h$ from the
-unit comonoid or from $\mathbb{A}$ to $\Psi$ is assigned a morphism of
-comonoids $\tilde h$ into $(\Phi, \omega, \delta)$ with $f \circ \tilde h
-= h$, such that
+\drp$. Let $(\Phi, \omega, \delta)$ be a commutative comonoid with a
+morphism $f \colon \Phi \to \Psi$, and suppose that each morphism $h$
+from the unit comonoid or from $\mathbb{A}$ to $\Psi$ is assigned a
+morphism of comonoids $\lift(h)$ into $(\Phi, \omega, \delta)$ with $f
+\circ \lift(h) = h$, such that $\lift(h \circ \drp) = \lift(h) \circ
+\drp$ for $h$ from the unit comonoid and $\lift(h \circ \rst) = \lift(h)
+\circ \rst$ for $h$ from $\mathbb{A}$. For a point $v$ of $\Psi$, let $u
+:= \lift(v)$ and $g' := \lift(v \circ [\sy a^-(\nil)])$. As $[\sy
+a^-(\nil)] \circ \rst = \drp$,
 \[
-  \widetilde{h \circ \drp} = \tilde h \circ \drp, \qquad \widetilde{h
-  \circ \rst} = \tilde h \circ \rst
+  g' \circ \rst = \lift(v \circ \drp) = u \circ \drp,
 \]
-whenever these composites are defined. For a point $v$ of $\Psi$, $u :=
-\tilde v$ has $\widetilde{v \circ \drp} = u \circ \drp$, and $g' :=
-\widetilde{v \circ [\sy a^-(\nil)]}$ has
-\[
-  g' \circ \rst = \widetilde{v \circ [\sy a^-(\nil)] \circ \rst} =
-  \widetilde{v \circ \drp} = u \circ \drp;
-\]
-the rest of the proof applies to $g'$. So no choice of lifts is natural
-along $\drp$ and $\rst$, and the universal property does not fail through
-uniqueness alone. As $\Kar(\Prog)$ has a linear exponential comonad and
-no cofree commutative comonoid, this does not decide whether $\Prog$ has
-a linear exponential comonad.
+and the rest of the proof applies to $g'$. So no such choice of lifts
+exists, and the universal property does not fail through uniqueness
+alone. As $\Kar(\Prog)$ has a linear exponential comonad and no cofree
+commutative comonoid, this does not decide whether $\Prog$ has one.
 \end{remark}
 
 \paragraph{What was learned.} A series with one output is copied by the
@@ -832,17 +785,15 @@ sum of two wires and discarded by $\zs$; a clause without output survives
 discarding, and the outputs of a clause with several are distributed
 among the copies. The series with one output form a cartesian category,
 but $\Prog$ has no finite products, nor has a quotient of it that keeps
-two foci, and in $\Kar(\Prog)$ the unit has no product with itself: a
-composition never removes a clause without literals on the interface
-that it executes, and adding a scalar commutes with composition. Packing
-gives every series one output, and the symmetriser that averages over
-the orders of the outputs is an idempotent. Once it splits, packing is a
-right adjoint, and the comonad it induces is a linear exponential
-comonad, on $\Kar(\Prog)$ and on its \tgt\ types at every focus. It is
-cofree relative to the comonoids of the series with one output, but no
-commutative comonoid of $\Prog$ or of $\Kar(\Prog)$ is cofree, already
-with all weights $1$, and at the five foci no type with a map from the
-unit has a cofree commutative comonoid either. Whether $\Prog$ itself
-has a linear exponential comonad remains open;
+two foci, as a composition never removes a clause without literals on
+the interface that it executes. Packing gives every series one output,
+and the symmetriser that averages over the orders of the outputs is an
+idempotent. Once it splits, packing is a right adjoint, and the comonad
+it induces is a linear exponential comonad, on $\Kar(\Prog)$ and on its
+\tgt\ types at every focus. It is cofree relative to the comonoids of the
+series with one output, but no commutative comonoid of $\Prog$ or of
+$\Kar(\Prog)$ is cofree, already with all weights $1$, and at the five
+foci their categories of types are not Lafont categories either. Whether
+$\Prog$ itself has a linear exponential comonad remains open;
 Section~\ref{sec:limitations} places these results among related work
 and open problems.
