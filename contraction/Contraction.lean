@@ -36,6 +36,7 @@ import Contraction.Matrix.FormalLogDet
 import Contraction.Matrix.BoundaryHarmonic
 import Contraction.Matrix.BoundaryContext
 import Contraction.Matrix.EdgeProbe
+import Contraction.Matrix.LogLeadingCoefficient
 import Contraction.Matrix.DegreeCharge
 import Contraction.Translation.CyclicWordTrace
 import Contraction.Translation.CounterCyclicWordTrace
