@@ -171,11 +171,11 @@ link where that residual puts its position. The result is written like a
 substitution, since it substitutes interactions for instances.
 
 \begin{definition}[Gluing]\label{def:gluing}
-Let $\Gamma$ be an interaction over a programme $Z$, with the object $z_v$ at
+Let $\Gamma$ be an interaction over a programme $Y$, with the object $y_v$ at
 each instance $v$. For each instance $v$, let $\delta_v$ be a solvable
-interaction over a programme $Z'$, with a morphism
-$s_v \colon \res(\delta_v) \to p(z_v)$ of $\Rc$. The \emph{gluing}
-$\Gamma[\delta]$ is the interaction over $Z'$ whose instances are the pairs
+interaction over a programme $Y'$, with a morphism
+$s_v \colon \res(\delta_v) \to p(y_v)$ of $\Rc$. The \emph{gluing}
+$\Gamma[\delta]$ is the interaction over $Y'$ whose instances are the pairs
 $(v, u)$, with $u$ an instance of $\delta_v$, each carrying the object of
 $\delta_v$ at $u$, and whose links are
 \begin{itemize}
@@ -191,8 +191,8 @@ $\delta_v$ at $u$, and whose links are
 The positions of $\res(\delta_v)$ are the unlinked occurrences of
 $\delta_v$, so each outer link joins unlinked occurrences of the
 $\delta_v$. An instance $v$ is \emph{left as it is} when $\delta_v$ has one
-instance, carrying $z_v$, and no link; its residual is then a variant of
-$p(z_v)$ by the identity on positions, since a principal unifier of no
+instance, carrying $y_v$, and no link; its residual is then a variant of
+$p(y_v)$ by the identity on positions, since a principal unifier of no
 equation is a renaming (Lemma~\ref{lem:principal-unique}, compared with the
 identity), and $s_v$ is that identity.
 \end{definition}
@@ -205,13 +205,13 @@ In Definition~\ref{def:gluing}:
   occurrences onto those of $\Gamma$, and the labels at corresponding
   occurrences are renamings of each other.
 \item If every $\delta_v$ is connected, $\Gamma[\delta]$ is connected
-  exactly when $\Gamma$ is. For a set of symbols $C$, $\Gamma[\delta]$ is
-  admissible on $C$ exactly when $\Gamma$ and every $\delta_v$ are.
+  exactly when $\Gamma$ is. For a set of symbols $H$, $\Gamma[\delta]$ is
+  admissible on $H$ exactly when $\Gamma$ and every $\delta_v$ are.
 \item $\Gamma[\delta]$ is solvable exactly when $\Gamma$ is, and then the
   bijection of (1) is a morphism $\res(\Gamma[\delta]) \to \res(\Gamma)$ of
   $\Rc$.
-\item For a set of symbols $C$ and a set of expressions $O$,
-  $\Gamma[\delta]$ is complete on $C$ relative to $O$ exactly when $\Gamma$
+\item For a set of symbols $H$ and a set of expressions $O$,
+  $\Gamma[\delta]$ is complete on $H$ relative to $O$ exactly when $\Gamma$
   is.
 \end{enumerate}
 \end{lemma}
@@ -227,7 +227,7 @@ every unifier factors through them (Lemma~\ref{lem:principal-unique}). A
 unifier $\tau$ of the equations of $\Gamma[\delta]$ unifies, at each $v$, the
 equations of $\delta_v$, so it factors as $\theta_v \sigma_v$ through the
 principal unifier $\theta_v$ of $\delta_v$; read through the renaming that
-$s_v$ provides from the values of $\res(\delta_v)$ to those of $p(z_v)$, the
+$s_v$ provides from the values of $\res(\delta_v)$ to those of $p(y_v)$, the
 $\sigma_v$ together unify the equations of $\Gamma$. Conversely, a unifier
 of the equations of $\Gamma$, read back through these renamings and
 preceded by each $\theta_v$, unifies those of $\Gamma[\delta]$. Applied to
@@ -271,10 +271,10 @@ of $W$ to $\phi(v)$, with the morphism $h_v$.
 \end{definition}
 
 \begin{proposition}[Expansion]\label{prop:expand}
-Let $W$ be free of $A$, let $B$ be a set of symbols, and $C := A \cup B$.
+Let $W$ be free of $A$, and let $B$ be a set of symbols.
 Expansion is a functor
 \begin{leftdisplay}
-\Expand &\colon \Int_B(X_A + W) \to \Int_C(X + W)
+\Expand &\colon \Int_B(X_A + W) \to \Int_{A \cup B}(X + W)
 \end{leftdisplay}
 over $\Rc$, with the natural isomorphism
 $\res(\Expand(\Gamma)) \to \res(\Gamma)$ of Lemma~\ref{lem:stages}(3), and
@@ -289,11 +289,11 @@ it keeps weights and degrees.
 
 \begin{proof}[Proof of acceptance]
 Let $\Gamma \in \Int_B(X_A + W)$. By Corollary~\ref{cor:survivors}(4),
-$\Gamma$ is accepted on $C$ relative to $O := \ob(X) \cup \ob(W)$, which is
+$\Gamma$ is accepted on $A \cup B$ relative to $O := \ob(X) \cup \ob(W)$, which is
 both $\ob(X_A + W)$ and $\ob(X + W)$. Each $\delta_v$ is connected,
-admissible on $A \subseteq C$ and solvable, so by Lemma~\ref{lem:stages}
-$\Expand(\Gamma)$ is an interaction, connected, admissible on $C$, solvable
-and complete on $C$ relative to $O$: it lies in $\Int_C(X + W)$. That
+admissible on $A$, hence on $A \cup B$, and solvable, so by Lemma~\ref{lem:stages}
+$\Expand(\Gamma)$ is an interaction, connected, admissible on $A \cup B$, solvable
+and complete on $A \cup B$ relative to $O$: it lies in $\Int_{A \cup B}(X + W)$. That
 expansion carries isomorphisms to isomorphisms, naturally, and keeps
 weights and degrees, is checked component by component in
 Appendix~\ref{staging:app:expand}.
@@ -341,13 +341,13 @@ as the definition needs. Collapse makes no choice: the objects of $X_A$ are
 the accepted interactions themselves, so each component is its own object.
 
 \begin{proposition}[Collapse]\label{prop:collapse}
-Let $W$ be free of $A$, let $B$ be a set of symbols, $C := A \cup B$, and
-$\Delta \in \Int_C(X + W)$.
+Let $W$ be free of $A$, let $B$ be a set of symbols, and let
+$\Delta \in \Int_{A \cup B}(X + W)$.
 \begin{enumerate}
 \item For each $A$-component $D$ of instances of $X$, $\Delta|_D$ is an
   object of $X_A$: it is accepted on $A$ relative to $\ob(X)$.
 \item $\Collapse(\Delta) \in \Int_B(X_A + W)$, and collapse is a functor
-  $\Collapse \colon \Int_C(X + W) \to \Int_B(X_A + W)$.
+  $\Collapse \colon \Int_{A \cup B}(X + W) \to \Int_B(X_A + W)$.
 \item $\Expand(\Collapse(\Delta))$ is $\Delta$ with each instance $u$
   renamed $(D, u)$, for its component $D$; and for
   $\Gamma \in \Int_B(X_A + W)$, $\Collapse(\Expand(\Gamma))$ is $\Gamma$
@@ -365,7 +365,7 @@ $\Delta \in \Int_C(X + W)$.
 on $A$; it is connected, by the definition of an $A$-component; and it is
 solvable, since its equations are among those of $\Delta$. It is complete
 relative to $\ob(X)$: an occurrence of $\Delta|_D$ required on $A$ relative
-to $\ob(X)$ is required on $C \supseteq A$ relative to
+to $\ob(X)$ is required on $A \cup B$ relative to
 $\ob(X) \cup \ob(W)$, so $\Delta$ links it, by a link whose symbol is that
 of its label, in $A$; the other end lies in $D$, and the link is a link of
 $\Delta|_D$.
@@ -375,8 +375,8 @@ gluing $\Collapse(\Delta)[\delta]$ with $\delta_D := \Delta|_D$, the
 identities $s_D$, and the instances of $W$ left as they are: its inner
 links are the links of $\Delta$ on $A$, and its outer links are the others.
 By Lemma~\ref{lem:stages}, $\Collapse(\Delta)$ is therefore connected,
-solvable and complete on $C$ relative to $\ob(X) \cup \ob(W)$, which is
-$\ob(X_A + W)$; it is admissible on $C$, since its links are links of
+solvable and complete on $A \cup B$ relative to $\ob(X) \cup \ob(W)$, which is
+$\ob(X_A + W)$; it is admissible on $A \cup B$, since its links are links of
 $\Delta$, at labels that are the same. By
 Corollary~\ref{cor:survivors}(4) it lies in $\Int_B(X_A + W)$. The rest is
 checked in Appendix~\ref{staging:app:collapse}.
@@ -422,7 +422,7 @@ groupoids with inverse $\Collapse$; it lies over $\Rc$ and keeps weights and
 degrees, by Proposition~\ref{prop:expand}. The obligations of
 $(X_A + W)_B$ and of $(X + W)_{A \cup B}$ are both $\ob(X) \cup \ob(W)$,
 which gives the first equivalence of programmes. The second is the case
-where $W$ is the empty programme, since adding the empty programme changes
+where $W$ is the empty programme $\zs$, since adding $\zs$ changes
 a programme only by the canonical bijection of its objects, and execution
 respects equivalence over $\Rc$ (Lemma~\ref{lem:A2}). For the third, an
 interaction accepted on $\emptyset$ has no link, hence, being connected,
@@ -571,8 +571,8 @@ Theorem~\ref{thm:staging} compose coherently. For a programme $X$ and sets
 of symbols $A$ and $B$, write
 $\Expand_{A,B} \colon (X_A)_B \to X_{A \cup B}$ for the expansion of
 Theorem~\ref{thm:staging} with $W$ empty, $\Expand^{X_A}_{B,B'}$ for the
-expansion of the programme $X_A$, and $F_*$ for the equivalence that an
-equivalence $F$ over $\Rc$ induces on executions (Lemma~\ref{lem:A2}).
+expansion of the programme $X_A$, and $G_*$ for the equivalence that an
+equivalence $(G, a)$ over $\Rc$ induces on executions (Lemma~\ref{lem:A2}).
 
 \begin{proposition}[Coherence]\label{prop:coherence}
 Let $X$ be a programme and $A$, $B$ and $B'$ sets of symbols. The two
@@ -584,7 +584,7 @@ equivalences over $\Rc$
 \end{leftdisplay}
 the first through $(X_{A \cup B})_{B'}$ and the second through
 $(X_A)_{B \cup B'}$, are isomorphic by the natural isomorphism that renames
-each instance $(t, (v, u))$ of the first image to $((t, v), u)$, with
+each instance $(\bar v, (v, u))$ of the first image to $((\bar v, v), u)$, with
 identity morphisms. Likewise $\Expand_{\emptyset, B}$ and
 $\Expand_{A, \emptyset}$ agree with the units $X_\emptyset \simeq X$ and
 $(X_A)_\emptyset \simeq X_A$ up to such renamings. So the equivalences of
@@ -596,17 +596,17 @@ renamings of instances.
 % status: by hand, proof in the paper
 
 \begin{proof}
-An object of $((X_A)_B)_{B'}$ is an interaction $\Gamma$ whose instances $t$
-carry interactions $\gamma_t$ over $X_A$, whose instances $v$ carry
-interactions $\delta_{t,v}$ over $X$, whose instances $u$ carry objects
-$x_{t,v,u}$ of $X$. Since the natural isomorphism of
+An object of $((X_A)_B)_{B'}$ is an interaction $\Gamma$ whose instances $\bar v$
+carry interactions $\Gamma_{\bar v}$ over $X_A$, whose instances $v$ carry
+interactions $\delta_{\bar v,v}$ over $X$, whose instances $u$ carry objects
+$x_{\bar v,v,u}$ of $X$. Since the natural isomorphism of
 Proposition~\ref{prop:expand} is the identity on the names of occurrences,
-$(\Expand_{A,B})_*$ replaces each $\gamma_t$ by $\Expand(\gamma_t)$ and
+$(\Expand_{A,B})_*$ replaces each $\Gamma_{\bar v}$ by $\Expand(\Gamma_{\bar v})$ and
 keeps the links of $\Gamma$; then $\Expand_{A \cup B, B'}$ gives the
-interaction with the instances $(t, (v, u))$. The other route gives the
-instances $((t, v), u)$. In both, the instance for $(t, v, u)$ carries
-$x_{t,v,u}$, and the links are the links of the $\delta_{t,v}$, of the
-$\gamma_t$ and of $\Gamma$, at the same occurrences. So the renaming is an
+interaction with the instances $(\bar v, (v, u))$. The other route gives the
+instances $((\bar v, v), u)$. In both, the instance for $(\bar v, v, u)$ carries
+$x_{\bar v,v,u}$, and the links are the links of the $\delta_{\bar v,v}$, of the
+$\Gamma_{\bar v}$ and of $\Gamma$, at the same occurrences. So the renaming is an
 isomorphism; on isomorphisms both routes act by the same morphisms of $X$
 at each leaf, so it is natural. The unit cases are the same argument with
 one layer trivial. Every composite of these equivalences sends $\Gamma$ to
@@ -698,16 +698,16 @@ residual $[\sy a, \sy d]$.
 \item \emph{On $\sy b$, then on $\sy e$.} Relative to $\ob(X)$, both
   literals on $\sy b$ are required, so an accepted interaction on $\sy b$
   that contains $[\sy b^+, \sy b^-, \sy e^+]$ links both at every instance
-  and, being connected, is a cycle $c_k$ of $k \ge 1$ instances, the
+  and, being connected, is a cycle $\Gamma_k$ of $k \ge 1$ instances, the
   $\sy b^+$ of each linked to the $\sy b^-$ of the next. Its residual is
   $E_k := [\sy e^+, \dots, \sy e^+]$, with $k$ positions, and its
   automorphisms are the $k$ rotations, which rotate the positions of $E_k$.
   The other classes of $X_{\sy b}$ are the single instances of
   $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$. Every literal on $\sy e$ is
   required. An interaction over $X_{\sy b}$ on $\sy e$ with the plain
-  residual $[\sy a, \sy d]$ links the two positions of one instance of $c_2$
+  residual $[\sy a, \sy d]$ links the two positions of one instance of $\Gamma_2$
   to $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$, in one of two ways; two
-  instances of $c_1$ would leave it disconnected. The rotation of $c_2$, at
+  instances of $\Gamma_1$ would leave it disconnected. The rotation of $\Gamma_2$, at
   that instance, is an isomorphism between the two ways. So
   $(X_{\sy b})_{\sy e}$ has one class over $[\sy a, \sy d]$; its only
   automorphism is the identity, which fixes the instances of the two other
@@ -727,7 +727,7 @@ residual $[\sy a, \sy d]$.
 The three agree, as Corollary~\ref{cor:laws} says, and
 Figure~\ref{fig:twice} shows the first and the third. The same count gives
 one class over $[\sy a, \sy a, \sy d]$ on each route: the three ways of
-attaching $[\sy e^-, \sy d]$ to $c_3$ are related by its rotations.
+attaching $[\sy e^-, \sy d]$ to $\Gamma_3$ are related by its rotations.
 Forgetting the groups breaks this: $((X_{\sy b})^\flat)_{\sy e}$ has two
 classes over $[\sy a, \sy d]$ and three over $[\sy a, \sy a, \sy d]$
 (Section~\ref{sec:context}).
@@ -740,7 +740,7 @@ classes over $[\sy a, \sy d]$ and three over $[\sy a, \sy a, \sy d]$
 \node[ts star=2] (r) at (0,0) {$\sy e^+$\nodepart{two}$\sy e^+$};
 \node[ts block, fit=(r)] (rb) {};
 \node[ts note, anchor=south] at ($(rb.north)+(0,0.05)$)
-  {residual instance, $c_2$};
+  {residual instance, $\Gamma_2$};
 \node[ts star=2, anchor=one north] (ra) at ($(r.one south)+(-0.9,-1.1)$)
   {$\sy e^-$\nodepart{two}$\sy a$};
 \node[ts star=2, anchor=one north] (rd) at ($(r.two south)+(0.9,-1.1)$)
@@ -779,10 +779,10 @@ classes over $[\sy a, \sy d]$ and three over $[\sy a, \sy a, \sy d]$
 \caption{Expansion and collapse on the programme
 $X = [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-, \sy d]$ of
 Example~\ref{ex:executing-twice}. Left: an interaction over $X_{\sy b}$,
-accepted on $\sy e$. Its upper instance carries the cycle $c_2$, drawn as
+accepted on $\sy e$. Its upper instance carries the cycle $\Gamma_2$, drawn as
 its residual $[\sy e^+, \sy e^+]$. Right: its expansion, accepted on
 $\{\sy b, \sy e\}$; the dashed box holds the two instances of the copy of
-$c_2$, which are linked to each other on $\sy b$. Collapse cuts the right
+$\Gamma_2$, which are linked to each other on $\sy b$. Collapse cuts the right
 interaction along its links on $\sy b$ and gives back the left one. Both
 have the plain residual $[\sy a, \sy d]$.}
 \label{fig:twice}
@@ -897,30 +897,29 @@ bijection of indices, or the variants, can be transported through every
 interaction by Lemma~\ref{lem:transport}. The proof is in
 Appendix~\ref{staging:app:same-clauses}. Contexts must be free of $H$. For
 $H = \{\sy c\}$, let $X$ be the programme with no clause and the obligation
-$\sy c^+$, and $Y$ the empty programme. Then $X \apc Y$, since $\sy c^+$ is
+$\sy c^+$, and $Y := \zs$ the empty programme. Then $X \apc Y$, since $\sy c^+$ is
 inert in a programme with no label. Yet the plain programme $[\sy c^-]$,
 which is not free of $H$, separates them: beside $X$ its label $\sy c^-$ is
 required, and it lies in no class; beside $Y$ it is not required, and it is
 a class by itself. Contexts are programmes, not only plain ones, so that
-the equivalences are congruences for sums: if $Z$ and $W$ are free of $H$,
-so is $Z + W$.
+the equivalences are congruences for sums: if $W$ and $W'$ are free of
+$H$, so is $W + W'$.
 
 \begin{theorem}[The algebra of execution]\label{thm:algebra}
-Let $X$, $Y$ and $Z$ be programmes, $A$, $B$ and $H$ sets of symbols, and
+Let $X$, $Y$ and $W$ be programmes, $A$, $B$ and $H$ sets of symbols, and
 let $\simeq^H_\bullet$ be any of $\cxs{H}$, $\cxc{H}$ and $\simeq^H_\mu$.
 \begin{enumerate}
 \item[\textup{(i)}] \emph{Sums.} $X + Y \simeq Y + X$ and
-  $(X + Y) + Z \simeq X + (Y + Z)$, and $X$ beside the empty programme is
-  equivalent to $X$.
+  $(X + Y) + W \simeq X + (Y + W)$, and $X + \zs \simeq X$.
 \item[\textup{(ii)}] \emph{Congruence.} If $X \simeq^H_\bullet Y$, then
-  $X + Z \simeq^H_\bullet Y + Z$ for $Z$ free of $H$, and
+  $X + W \simeq^H_\bullet Y + W$ for $W$ free of $H$, and
   $X_A \simeq^{H \cup A}_\bullet Y_A$ for every $A$.
 \item[\textup{(iii)}] \emph{Coherence.} $(X_A)_B \simeq X_{A \cup B} \simeq
   (X_B)_A$.
-\item[\textup{(iv)}] \emph{Associativity.} If $Z$ is free of $A$ and $X$ is
+\item[\textup{(iv)}] \emph{Associativity.} If $W$ is free of $A$ and $X$ is
   free of $B$,
   \begin{leftdisplay}
-  \bigl((X + Y)_A + Z\bigr)_B &\simeq \bigl(X + (Y + Z)_B\bigr)_A.
+  \bigl((X + Y)_A + W\bigr)_B &\simeq \bigl(X + (Y + W)_B\bigr)_A.
   \end{leftdisplay}
 \item[\textup{(v)}] \emph{Idempotence.} $(X_A)_A \simeq X_A$.
 \item[\textup{(vi)}] \emph{Modules.} For a plain module $P$ with private
@@ -943,20 +942,21 @@ No rigidity and no finiteness is assumed.
 % paper
 
 \begin{proof}
-(i) holds by reindexing the objects. (ii) If $W$ is free of $H$ and $Z$ is
-free of $H$, then $Z + W$ is free of $H$, which gives the first statement.
-If $W$ is free of $H \cup A$, then by Theorem~\ref{thm:staging}
-$(X_A + W)_{\Sym} \simeq (X + W)_{\Sym}$, and likewise for $Y$; the
-observations of $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ agree, since $W$ is
-free of $H$, and equivalent programmes have the same observations
+(i) holds by reindexing the objects. (ii) If $W'$ is free of $H$, then so
+is $W + W'$, and $(X + W) + W' \simeq X + (W + W')$ by (i), which gives the
+first statement. If $W'$ is free of $H \cup A$, then by
+Theorem~\ref{thm:staging} $(X_A + W')_{\Sym} \simeq (X + W')_{\Sym}$, and
+likewise for $Y$; the observations of $(X + W')_{\Sym}$ and
+$(Y + W')_{\Sym}$ agree, since $W'$ is free of $H$, and equivalent
+programmes have the same observations
 (Proposition~\ref{prop:same-clauses}(1)). (iii) and (v) are
-Corollary~\ref{cor:laws}. (iv) By Theorem~\ref{thm:staging}, with $Z$ as
-the programme free of $A$, $((X + Y)_A + Z)_B \simeq (X + Y + Z)_{A \cup
+Corollary~\ref{cor:laws}. (iv) By Theorem~\ref{thm:staging}, with $W$ as
+the programme free of $A$, $((X + Y)_A + W)_B \simeq (X + Y + W)_{A \cup
 B}$; with $X$ as the programme free of $B$, and Lemma~\ref{lem:A2} for the
 reordering,
 \begin{leftdisplay}
-\bigl(X + (Y + Z)_B\bigr)_A &\simeq \bigl((Y + Z)_B + X\bigr)_A \simeq
-(Y + Z + X)_{B \cup A}.
+\bigl(X + (Y + W)_B\bigr)_A &\simeq \bigl((Y + W)_B + X\bigr)_A \simeq
+(Y + W + X)_{B \cup A}.
 \end{leftdisplay}
 (vi) The equivalence is (L1). The obligations of both are the expressions
 of $P$ (Proposition~\ref{prop:private-execution}), and $P_H$ is well formed
@@ -985,12 +985,13 @@ first stage keeps its interactions as a programme: with their labels and
 obligations, which say what is still required, and with their
 isomorphisms, which keep the classes. Privacy is the condition on the
 composition, and the representation invariant, obligations that contain
-every label, is what makes the survivors inert. The proof never inspects
+every label, is what keeps two survivors from being partners. The proof never inspects
 $X$: expansion substitutes the recorded interactions for the residual
 instances, and collapse cuts along the links on $A$, in the same way for
 every programme. The next section makes this uniformity exact. Execution on
 $A$ relative to a fixed set of obligations is a polynomial functor, and
-staging is substitution of polynomials. With fixed obligations the
-survivors are no longer inert, so staging is no longer exact; the next
-section says exactly when it is, and what must replace the sets of symbols
-when it is not.
+staging is substitution of polynomials. With fixed obligations a survivor
+is still never required, but two survivors can be partners, and a second
+stage can link them; staging is then no longer exact. The next section
+says exactly when it is, and what must replace the sets of symbols when it
+is not.
