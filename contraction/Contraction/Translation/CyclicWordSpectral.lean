@@ -212,6 +212,25 @@ theorem maximal_norm_lt_one_of_harmonic_finite [Fintype J] (lam : J → ℂ) (j�
   rw [he] at hz
   exact (Nat.ne_of_gt hcard) (by exact_mod_cast hz)
 
+/-- A finite indexed complex power sum has finite absolute harmonic
+mass exactly when every member lies in the open unit disk. The
+empty family is included and repeated values retain multiplicity. -/
+theorem harmonic_powerSum_finite_iff [Fintype J] (lam : J → ℂ) :
+    (∑' n : ℕ, ENNReal.ofReal (‖∑ j, lam j ^ n‖ / (n : ℝ))) < ⊤ ↔
+      ∀ j, ‖lam j‖ < 1 := by
+  classical
+  by_cases hJ : Nonempty J
+  · letI : Nonempty J := hJ
+    obtain ⟨j₀, _, hmax⟩ := Finset.exists_max_image (Finset.univ : Finset J)
+      (fun j => ‖lam j‖) Finset.univ_nonempty
+    have hm : ∀ j, ‖lam j‖ ≤ ‖lam j₀‖ :=
+      fun j => hmax j (Finset.mem_univ j)
+    exact ⟨fun h j => lt_of_le_of_lt (hm j)
+      (maximal_norm_lt_one_of_harmonic_finite lam j₀ hm h),
+      fun h => harmonic_powerSum_finite lam ‖lam j₀‖ (norm_nonneg _) (h j₀) hm⟩
+  · letI : IsEmpty J := not_nonempty_iff.mp hJ
+    simp
+
 end Spectral
 end CyclicWord
 end Contraction
