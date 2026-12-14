@@ -154,6 +154,110 @@ theorem tsum_weighted_fibres {X : Type u} {Y : Type v}
           rw [ENNReal.mul_inv_cancel hn' (ENNReal.natCast_ne_top _), one_mul]
     _ = _ := by ac_rfl
 
+
+namespace SourceRefinement
+
+variable {ι : Type u} {κ : Type v} {Symbol : Type*}
+
+/-- Collapse source indices while preserving the entire occurrence graph.
+Even if the map identifies two indices, instances and positions remain
+distinct. -/
+def collapseIndices (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι) :
+    TranscendentalSyntax.Interaction κ :=
+  ⟨δ.instances.map f, δ.links⟩
+
+theorem collapse_links (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι) :
+    (collapseIndices f δ).links = δ.links := rfl
+
+theorem collapse_item (f : ι → κ) (Q : κ → Clause Symbol)
+    (δ : TranscendentalSyntax.Interaction ι) (o : Occurrence) :
+    (collapseIndices f δ).item Q o = δ.item (Q ∘ f) o := by
+  simp only [TranscendentalSyntax.Interaction.item, collapseIndices, List.getElem?_map]
+  cases δ.instances[o.inst]? <;> rfl
+
+theorem collapse_literal (f : ι → κ) (Q : κ → Clause Symbol)
+    (δ : TranscendentalSyntax.Interaction ι) (o : Occurrence) :
+    (collapseIndices f δ).literal Q o = δ.literal (Q ∘ f) o := by
+  simp only [TranscendentalSyntax.Interaction.literal, collapse_item]
+
+theorem collapse_occurrences (f : ι → κ) (Q : κ → Clause Symbol)
+    (δ : TranscendentalSyntax.Interaction ι) :
+    (collapseIndices f δ).occurrences Q = δ.occurrences (Q ∘ f) := by
+  simp only [TranscendentalSyntax.Interaction.occurrences, collapseIndices,
+    List.length_map, List.getElem?_map]
+  apply congrArg (fun g => (List.range δ.instances.length).flatMap g)
+  funext n
+  cases δ.instances[n]? <;> rfl
+
+theorem collapse_unlinked (f : ι → κ) (Q : κ → Clause Symbol)
+    (δ : TranscendentalSyntax.Interaction ι) :
+    (collapseIndices f δ).unlinked Q = δ.unlinked (Q ∘ f) := by
+  simp only [TranscendentalSyntax.Interaction.unlinked, collapse_occurrences,
+    TranscendentalSyntax.Interaction.endpoints, collapse_links]
+
+theorem collapse_equations (f : ι → κ) (Q : κ → Clause Symbol)
+    (δ : TranscendentalSyntax.Interaction ι) :
+    (collapseIndices f δ).equations Q = δ.equations (Q ∘ f) := by
+  simp only [TranscendentalSyntax.Interaction.equations,
+    TranscendentalSyntax.Interaction.argument, collapse_links, collapse_literal]
+
+/-- Exact equality of list residuals, not just variants: index collapse
+does not change instance numbers, equations or the selected unifier. -/
+theorem collapse_resolvent [DecidableEq Symbol] (f : ι → κ)
+    (Q : κ → Clause Symbol) (δ : TranscendentalSyntax.Interaction ι) :
+    (collapseIndices f δ).resolvent Q = δ.resolvent (Q ∘ f) := by
+  simp only [TranscendentalSyntax.Interaction.resolvent,
+    TranscendentalSyntax.Interaction.resolventWith,
+    TranscendentalSyntax.Interaction.unifier, collapse_equations,
+    collapse_unlinked, collapse_item]
+
+theorem collapse_reaches_iff (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
+    (n m : ℕ) : (collapseIndices f δ).Reaches n m ↔ δ.Reaches n m := by
+  constructor
+  · intro h
+    induction h with
+    | refl n => exact .refl n
+    | tail _ ha ih => exact .tail ih ha
+  · intro h
+    induction h with
+    | refl n => exact .refl n
+    | tail _ ha ih => exact .tail ih ha
+
+/-- Closed acceptance is preserved and reflected for exactly shared
+clause representatives. This cannot be asserted for arbitrary
+completion policies depending on the global source family. -/
+theorem collapse_accepted_iff (f : ι → κ) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (δ : TranscendentalSyntax.Interaction ι) :
+    (collapseIndices f δ).Accepted Q A .closed ↔
+      δ.Accepted (Q ∘ f) A .closed := by
+  constructor
+  · intro h
+    refine ⟨⟨?_, ?_, h.admissible.disjoint, ?_⟩, ?_, ?_⟩
+    · intro he
+      apply h.admissible.nonempty
+      simp [collapseIndices, he]
+    · simpa only [collapse_links, collapse_literal] using h.admissible.complementary
+    · intro n hn
+      exact (collapse_reaches_iff f δ 0 n).1
+        (h.admissible.connected n (by simpa [collapseIndices] using hn))
+    · simpa only [TranscendentalSyntax.Interaction.Solvable, collapse_equations] using h.solvable
+    · simpa only [TranscendentalSyntax.Interaction.Complete, Completion.Requires,
+        collapse_literal, TranscendentalSyntax.Interaction.endpoints, collapse_links] using h.complete
+  · intro h
+    refine ⟨⟨?_, ?_, h.admissible.disjoint, ?_⟩, ?_, ?_⟩
+    · intro he
+      apply h.admissible.nonempty
+      simpa [collapseIndices] using he
+    · simpa only [collapse_links, collapse_literal] using h.admissible.complementary
+    · intro n hn
+      exact (collapse_reaches_iff f δ 0 n).2
+        (h.admissible.connected n (by simpa [collapseIndices] using hn))
+    · simpa only [TranscendentalSyntax.Interaction.Solvable, collapse_equations] using h.solvable
+    · simpa only [TranscendentalSyntax.Interaction.Complete, Completion.Requires,
+        collapse_literal, TranscendentalSyntax.Interaction.endpoints, collapse_links] using h.complete
+
+end SourceRefinement
+
 end SeriesAtOne
 
 end Contraction
