@@ -74,6 +74,12 @@
 \newtheorem{question}[theorem]{Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+% A part of an enumerate inside a numbered statement gets a label that
+% prints as the statement's number followed by the part, as in 5.6(1).
+\makeatletter
+\newcommand{\proofsitemlabel}[1]{%
+  \protected@edef\@currentlabel{\thetheorem(\arabic{enumi})}\label{#1}}
+\makeatother
 
 % ---------------------------------------------------------------------------
 % Notation shared with Papers I and II
@@ -142,6 +148,7 @@
 \newcommand{\swap}{\mathrm{swap}}        % the symmetry
 \newcommand{\parr}{\mathbin{\rotatebox[origin=c]{180}{\(\&\)}}}
 \newcommand{\Kc}{\mathcal{K}}            % one-output series
+\newcommand{\lfree}{\operatorname{lf}}   % literal-free part (Section 5)
 % Copying and discarding (Section 7).
 \newcommand{\Kar}{\mathrm{Kar}}         % the Karoubi envelope
 \newcommand{\pk}{\mathrm{pk}}           % packing

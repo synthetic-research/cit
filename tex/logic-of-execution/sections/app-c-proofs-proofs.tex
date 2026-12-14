@@ -21,30 +21,869 @@ is a point of $\Gamma$.
 \item \emph{Par}, from $\Gamma, G, H$ to $\Gamma, G \tm H$: the type does
   not change.
 \item \emph{Tensor}, from $\Gamma, G$ and $\Delta, H$ to $\Gamma, \Delta,
-  G \tp H$, with the series $p$ and $q$. If $\Gamma$ and $\Delta$ are not
-  empty, $p$ is a point of $\Gamma \tm G$, that is, a map $\Gamma^* \to
-  G$, and $q$ is a map $\Delta^* \to H$
-  (Theorem~\ref{thm:interval-formulas}(2)). So $p + q = p \otimes q$ is a
+  G \tp H$, with the series $u$ and $v$. If $\Gamma$ and $\Delta$ are not
+  empty, $u$ is a point of $\Gamma \tm G$, that is, a map $\Gamma^* \to
+  G$, and $v$ is a map $\Delta^* \to H$
+  (Theorem~\ref{thm:interval-formulas}(2)). So $u + v = u \otimes v$ is a
   map $\Gamma^* \tp \Delta^* \to G \tp H$
   (Appendix~\ref{app:interval-formulas}), that is, a point of $\Gamma \tm
-  \Delta \tm (G \tp H)$, up to relabelling. If $\Gamma$ is empty, $p$ is
+  \Delta \tm (G \tp H)$, up to relabelling. If $\Gamma$ is empty, $u$ is
   a point of $G$, that is, a map $\unitp \to G$
   (Theorem~\ref{thm:interval-formulas}(3)), and $\unitp \tp \Delta^* =
-  \Delta^*$, so $p + q$ is a map $\Delta^* \to G \tp H$; likewise if
-  $\Delta$ is empty. If both are empty, $p + q$ satisfies $U_G + U_H$,
+  \Delta^*$, so $u + v$ is a map $\Delta^* \to G \tp H$; likewise if
+  $\Delta$ is empty. If both are empty, $u + v$ satisfies $U_G + U_H$,
   where $U_G$ and $U_H$ are the points of $G$ and $H$, hence the points
   $U_G \tp U_H$ of $G \tp H$.
 \item \emph{Mix}, from $\Gamma$ and $\Delta$ to $\Gamma, \Delta$, with
-  $\Gamma = \ival{U}{U'}$, $\Delta = \ival{V}{V'}$, and points $p$ and $q$
-  with $U(p)$ and $V(q)$. By Theorem~\ref{thm:interval-formulas}(1), the
+  $\Gamma = \ival{U}{U'}$, $\Delta = \ival{V}{V'}$, and points $u$ and $v$
+  with $U(u)$ and $V(v)$. By Theorem~\ref{thm:interval-formulas}(1), the
   points of $\Gamma \tm \Delta$ are the series that pass every test $x +
   y$ with $\pol(U)(x)$ and $\pol(V')(y)$, or with $\pol(U')(x)$ and
-  $\pol(V)(y)$. For each such test, $\foc$ accepts $x \circ p$ and $y
-  \circ q$, as $\pol(U') \le \pol(U)$ and $\pol(V') \le \pol(V)$; and by
-  independent parts $(x + y) \circ (p + q) = x \circ p + y \circ q$, which
+  $\pol(V)(y)$. For each such test, $\foc$ accepts $x \circ u$ and $y
+  \circ v$, as $\pol(U') \le \pol(U)$ and $\pol(V') \le \pol(V)$; and by
+  independent parts $(x + y) \circ (u + v) = x \circ u + y \circ v$, which
   $\foc$ accepts if it accepts sums.
 \end{itemize}
 The focus enters only in the mix rule. So the series of a proof net, and
 that of a mix net if $\foc$ accepts sums, is a uniform point
 for \intv\ types, and hence, by Proposition~\ref{prop:uniform}(2), for
 \tgt\ types. \qed
+
+\subsubsection{The claims of Section~\ref{sec:linkings}}\label{proofs:app-linkings}
+
+Fix the interpretation by the predicates $H_\alpha$. The type of each leaf
+is \tgt, so its points are the series that pass all its tests, and its
+tests the series that all its points pass. For \tgt\ types $A =
+\ival{U}{U}$ and $B = \ival{V}{V}$, the tests of $A \tp B$ are $\pol(U +
+V)$, the tests that every sum of a point of $A$ and a point of $B$ passes,
+and the sum of a test of $A$ and a test of $B$ is a test of $A \tm B$
+(Theorem~\ref{thm:interval-formulas}(1)).
+
+\emph{Proof of (T).} Let $\ell$ be a leaf $\alpha$, so that the points of
+$\ell$ are those of $\pol(H_\alpha)$, relabelled. A point $v$ of $\ell$
+passes the test $\zs$ at $\Ffin$, and $\emptyconf$ at $\FGoI$ and $\Fset$,
+which it meets in $\lfree(v)$ and in $\emptyconf + \lfree(v)$; this gives
+the first sentence of~(T). Let $t$ be a trap term of $\ell$, and $E$ a
+clause of $v$ with literals that fits $t$. By Lemma~\ref{lem:stars}, with
+the caps $[\sy a^-(t)]$, or $[\sy a^-(t), \nil]$ at $\Fset$, the test of
+$H_\alpha$ for $t$ meets $v$ in a scalar to which the capping of $E$
+contributes. At $\Ffin$ and $\FGoI$ this capping has the weight $v(E)
+\cdot \infty^d = \infty$, where $d \ge 1$ is the number of literals of
+$E$, and its residual is $E$ without its literals, under a substitution,
+which is $\emptyconf$ when $E$ has no plain term; at $\Fset$ its residual
+contains $\nil$. So the scalar has an infinite augmentation at $\Ffin$, an
+infinite coefficient of $\emptyconf$ at $\FGoI$ when $E$ has no plain
+term, and a configuration other than $\emptyconf$ at $\Fset$, and the
+focus rejects it. Hence $v$ has no such clause $E$.
+
+Let $\ell$ be a leaf $\alpha^*$, so that its points are the tests of
+$\alpha$, those of $\cl(H_\alpha)$, relabelled. The following series
+satisfy $\pol(H_\alpha)$, so they are points of $\alpha$: $\zs$ at
+$\Ffin$ and $\emptyconf$ at $\FGoI$ and $\Fset$; and, for each trap term
+$t'$ of the leaves $\alpha^*$, the series $\infty \cdot [\sy a^+(t')]$,
+$\emptyconf + \infty \cdot [\sy a^+(t')]$ and $\emptyconf + [\sy a^+(t'),
+\nil]$ at $\Ffin$, $\FGoI$ and $\Fset$. Indeed, each meets the test $\zs$, or
+$\emptyconf$, of $H_\alpha$ in $\zs$ at $\Ffin$ and in $2\emptyconf$ at
+the other two foci, which the focus accepts. Each trap term $t$ of the
+leaves $\alpha$ differs from $t'$, as each $t_i$ has one trap, so no
+capping of $[\sy a^+(t')]$ by $[\sy a^-(t)]$ is solvable; by
+Lemma~\ref{lem:stars}, these series meet the other tests of $H_\alpha$ in
+the same scalars. A point of $\ell$ passes these points of $\alpha$, and
+the argument above, with the signs exchanged, proves~(T).
+
+\emph{Straddling.} Three facts serve.
+\begin{enumerate}
+\item[(i)] At most one $\delta^i$ straddles a subformula $G$. If
+  $\delta^i$ does, the path between $\iota_i$ and $o_i$ in the component
+  of $b_i$ joins a leaf of $G$ to a leaf outside $G$, so it passes through
+  the root of $G$; then $b_i$ is the block of the component that contains
+  the root of $G$, and the blocks $b_i$ are distinct.
+\item[(ii)] No $\delta^j$ straddles a node $n_i$: by~(i), it would be
+  $\delta^i$, as $n_i$ lies on the path between $\iota_i$ and $o_i$, and
+  both leaves of $\delta^i$ are leaves of $n_i$. As $\delta^i$ straddles
+  both premises of $n_i$, the nodes $n_i$ are distinct.
+\item[(iii)] If $\delta^i$ straddles a premise of a node $G \ne n_i$,
+  then it straddles $G$: otherwise $\iota_i$ and $o_i$ are leaves of $G$,
+  one in each premise, and $G$ is their lowest common ancestor $n_i$.
+\end{enumerate}
+
+\emph{Proof of (N) and (O)}, by induction on $G$.
+
+\emph{A leaf $G$.} If some $\delta^i$ straddles it, $G$ is a leaf of a
+pair of the cycle, $x^G = \zs$, and~(O) holds, as $x^G + y = y$.
+Otherwise $x^G$ is $\zs$ at $\Ffin$ and $\emptyconf$ at $\FGoI$ and
+$\Fset$, which is a test of every leaf: it satisfies $H_\alpha$, and it
+is a point of $\alpha$, as shown above.
+
+\emph{A node $G = G_1 \tm G_2$.} It is no $n_i$, so $x^G = x^{G_1} +
+x^{G_2}$, and by~(iii) a $\delta^i$ that straddles $G_1$ or $G_2$
+straddles $G$. In~(N), both premises satisfy~(N), and $x^G$ is the sum
+of a test of $G_1$ and a test of $G_2$, hence a test of $G$. In~(O), with
+$r$ in $G_1$, say, $\delta^i$ straddles $G_1$ and not $G_2$, and by~(i)
+and~(iii) no other $\delta^j$ straddles $G_1$ or $G_2$; so $x^G + y =
+(x^{G_1} + y) + x^{G_2}$ is again such a sum.
+
+\emph{A node $G = G_1 \tp G_2$ that is no $n_i$.} The premises satisfy
+(N) and~(O) as for a par, with $r$ in $G_1$ in~(O). Let $u$ and $u'$
+be points of $G_1$ and $G_2$. By independent parts, $x^G \circ (u +
+u') = x^{G_1} \circ u + x^{G_2} \circ u'$ in~(N), and $(x^G + y)
+\circ (u + u') = (x^{G_1} + y) \circ u + x^{G_2} \circ u'$ in~(O).
+The focus accepts sums, so $x^G$, or $x^G + y$, is a test of $G$.
+
+\emph{A node $G = n_i = G_1 \tp G_2$, with $\iota_i$ in $G_1$, say.} By~(ii)
+no $\delta^j$ straddles $G$, and by~(i) $\delta^i$ is the only one that
+straddles $G_1$ or $G_2$. Let $u$ and $u'$ be points of $G_1$ and
+$G_2$, and let $R_1$ and $R_2$ be the sets of the symbols of the leaves of
+$G_1$ other than $\iota_i$ and of the leaves of $G_2$ other than $o_i$.
+Neither $\delta^i$ nor the clause $\emptyconf$ has a literal on $R_1 \cup
+R_2$, so staging and independent parts give
+\begin{leftdisplay}
+&x^G \circ (u + u') = (v + v' + \delta^i)_{\{\sy a_{\iota_i}, \sy
+  a_{o_i}\}} \; (+ \emptyconf),\\
+&\text{where } v := (u + x^{G_1})_{R_1} \text{ and } v' := (u' +
+  x^{G_2})_{R_2}.
+\end{leftdisplay}
+For a test $y$ of the leaf $\iota_i$, staging gives $y \circ v =
+(x^{G_1} + y) \circ u$, which the focus accepts by~(O) for $G_1$; so
+$v$ is a point of $\iota_i$, and likewise $v'$ is a point of $o_i$.
+
+Take an accepted interaction of $v + v' + \delta^i$ on these two
+symbols that contains an instance of $\delta^i$. The literal of this
+instance at $\iota_i$ is linked to an instance of a clause $E$ of $v$, as
+$v'$ has no literal there. Every literal of $E$ is at $\iota_i$, and it is linked to
+an instance of $\delta^i$, the only clause with literals of the other sign
+there; so the interaction is solvable only if $E$ fits the argument $t_{i-1}$ of
+$\delta^i$ at $\iota_i$. The trap of $t_{i-1}$ is $\iota_i$, so by~(T)
+$v$ has no such clause at $\Ffin$ and $\Fset$, and at $\FGoI$ only
+clauses with plain terms, which lie in the residual, so that the residual is
+not $\emptyconf$. An accepted interaction without
+$\delta^i$ is an instance of a clause without literals of $v$ or of
+$v'$. So $x^G \circ (u + u')$
+\begin{itemize}
+\item is $\lfree(v) + \lfree(v')$, of finite augmentation, at $\Ffin$;
+\item has the coefficient $v(\emptyconf) + v'(\emptyconf) + 1$ of
+  $\emptyconf$, which lies in $(0, \infty)$, at $\FGoI$;
+\item is $\lfree(v) + \lfree(v') + \emptyconf$, whose only
+  configuration is $\emptyconf$, at $\Fset$;
+\end{itemize}
+by~(T) for $v$ and $v'$. The focus accepts it, so $x^G$ is a test of
+$G$, which is~(N) for $G$. \qed
+
+\subsubsection{The proofs of Section~\ref{sec:beyond-linkings}}\label{proofs:app-beyond}
+
+\paragraph{Proof of Proposition~\ref{prop:tight-proofs}(3).} If $\foc$ is
+$\false$, no \tgt\ type $\ival{U}{U}$ has both a point and a test, as $U(u)$ and $\pol(U)(x)$ would give $\foc(x \circ u)$. So
+if $A$ and $B$ interpret $\alpha$ and $\beta$, a factor of $A \tp A^*$
+has no point, the tests of $A \tp A^*$ are $\pol(\false) = \true$, and
+its points are $\pol(\true) = \false$; likewise $D$ has no point. So
+every series is a map $D \to D$, that is, a point of $D^* \tm D$
+(Theorem~\ref{thm:interval-formulas}(2)).
+
+Otherwise $\foc$ accepts a scalar other than $\zs$, and the proof has
+three steps. First, let $A$ be a \tgt\ type with
+a point $u$ and a test $x$, and $f$ a map $A \to A$. For a configuration
+$E$ without literals, the coefficient of $E$ in $x \circ f^n \circ u$ is
+at least $n f(E)$, and at most $M_E$, as $f^n \circ u$ is a point of
+$A$; so $f(E) = 0$. The tests of $A \tp A^*$ are the maps $A \to A$, the
+points of $A^* \tm A$ (Theorem~\ref{thm:interval-formulas}(2)), so such
+a test $f$ meets a scalar $s$, read as a point of $A \tp A^*$, in $s +
+\lfree(f) = s$ (Lemma~\ref{lem:stars}). So every scalar that $\foc$ accepts is a point of $A \tp
+A^*$.
+
+Second, let $A$ and $B$ interpret $\alpha$ and $\beta$, and suppose that
+both have a point and a test. As $\foc$ accepts a scalar other than
+$\zs$, some configuration $E$ without literals has $0 < M_E < \infty$,
+and some scalar $s$ that $\foc$ accepts has $s(E) > M_E/2$. By the first
+step, applied to $A$ and to $B$, $s + s$ is a point of $D = (A \tp A^*)
+\tp (B \tp B^*)$, and every test $z$ of $D$ meets it in $s + s +
+\lfree(z)$, whose coefficient of $E$ exceeds $M_E$. So $D$ has no test,
+every series is a point of $D$, and every series is a map $D \to D$.
+
+Third, otherwise $A$, say, has no point or no test, so $A \tp A^*$ has a
+factor without points, and its tests are $\pol(\false) = \true$. Among
+them is $\infty \cdot \emptyconf$, which meets every series in a scalar
+whose coefficient of $\emptyconf$ is $\infty > M_{\emptyconf}$. So $A
+\tp A^*$ has no point; then the tests of $D$ are $\true$ too, $D$ has no
+point, and again every series is a map $D \to D$. \qed
+
+\paragraph{Raising coefficients.} At $\Ffin$, $w$ plus an instance of it
+is not a uniform point of $\alpha^* \tm \alpha$, although it is one at
+$\Fset$. Interpret $\alpha$ by the
+\tgt\ type $\ival{\cl\eqto{u}}{\cl\eqto{u}}$, where $u := [\sy a^+(y)]$,
+and let
+\[
+  x := \sum_{j \ge 1} 2^{-j} \, [\sy a^-(y_1), \dots, \sy a^-(y_j)],
+\]
+with distinct variables. By Lemma~\ref{lem:stars}, the $j$th clause of $x$
+has one capping by $u$, with the residual $\emptyconf$; so $x \circ u =
+\emptyconf$, and $x$ is a test. The wire plus its instance at $c_0$,
+$[\sy a_1^-(y), \sy a_2^+(y)] + [\sy a_1^-(c_0), \sy a_2^+(c_0)]$, sends
+$u$ to $[\sy a^+(y)] + [\sy a^+(c_0)]$, relabelled; against this, the
+$j$th clause of $x$ has $2^j$ solvable cappings, and $x$ meets it in
+$\sum_j 2^{-j} 2^j \, \emptyconf = \infty \cdot \emptyconf$. So the series
+is not a map from this type to itself, nor a point of $\alpha^* \tm
+\alpha$ (Theorem~\ref{thm:interval-formulas}(2)). Likewise, for $\lambda >
+1$, $\lambda w$ sends $u$ to $\lambda u$, and the test $\sum_j \lambda^{-j}
+\, [\sy a^-(y_1), \dots, \sy a^-(y_j)]$ meets $u$ in $(\lambda - 1)^{-1}
+\, \emptyconf$ and $\lambda u$ in $\infty \cdot \emptyconf$. So neither
+series is a uniform point for \tgt\ types, nor, by
+Proposition~\ref{prop:uniform}(2), for \intv\ types. \qed
+
+\subsubsection{The proofs of Section~\ref{sec:slack-proofs}}\label{proofs:app-compatible}
+
+\paragraph{Functoriality.} Let $f \colon A \to A'$ and $g \colon B \to
+B'$ be maps of \compat\ types, with $A = (R, U, X)$, $A' = (R', U', X')$,
+$B = (S, V, Y)$ and $B' = (S', V', Y')$. Then the morphism $f + g$ is a
+map $A \ctp B \to A' \ctp B'$ and a map $A \ctm B \to A' \ctm B'$.
+
+Indeed, for points $u$ of $A$ and $v$ of $B$, independent parts give
+$(f + g) \circ (u + v) = f \circ u + g \circ v$, a point of $A' \ctp B'$.
+Let $z$ be a test of $A' \ctp B'$, a map $A' \to B'^*$, and read $t := z
+\circ (f + g)$ as a morphism $R \to S^*$. For a point $u$ of $A$, staging
+gives
+\[
+  t \circ u = (u + f + g + z)_{R \cup R' \cup S'} = \bigl((f \circ u +
+  z)_{R'} + g\bigr)_{S'} = \bigl(z \circ (f \circ u)\bigr) \circ g,
+\]
+where $f \circ u$ is a point of $A'$, so $z \circ (f \circ u)$ is a test
+of $B'$, and its composite with $g$ is a test of $B$, as $g$ is a map.
+Likewise, for a point $v$ of $B$, $v \circ t = ((g \circ v) \circ z)
+\circ f$ is a test of $A$. So $t$ is a test of $A \ctp B$. For the par,
+$f$ and $g$ are also maps $A'^* \to A^*$ and $B'^* \to B^*$
+(Section~\ref{sec:compatible}), so $f + g$ is a map $A'^* \ctp B'^* \to
+A^* \ctp B^*$, hence a map between the duals, $A \ctm B \to A' \ctm B'$.
+
+\paragraph{Proof nets are uniform.} Follow the induction of
+Appendix~\ref{app:nets-uniform} in an interpretation by \compat\ types,
+without the mix rule. Brackets and the order of the formulas of a sequent
+change its type only by relabelling: $(A \ctp B) \ctp C$ and $A \ctp (B
+\ctp C)$ have the same points, the sums, and the same tests, by currying
+(Proposition~\ref{prop:compatible-maps}(2)), as $B^* \ctm C^* = (B \ctp
+C)^*$; and $A \ctp B$ is $B \ctp A$, relabelled, as
+Definition~\ref{def:tensors} is symmetric. An axiom gives the identity, a
+map $A \to A$, hence a point of $A^* \ctm A$
+(Proposition~\ref{prop:compatible-maps}(1)). At a tensor rule, the points
+$p$ and $q$ are maps $\Gamma^* \to G$ and $\Delta^* \to H$, so $p + q$ is
+a map $\Gamma^* \ctp \Delta^* \to G \ctp H$, by functoriality, that is, a
+point of $\Gamma \ctm \Delta \ctm (G \ctp H)$. If $\Gamma$ is empty, $p$
+is a point of $G$, which is a map $\cunitp \to G$, as staging gives $p
+\circ \zs = p$; and $\cunitp \ctp \Delta^* = \Delta^*$
+(Proposition~\ref{prop:compatible-maps}(3)); likewise if $\Delta$ is
+empty. If both are empty, $p + q$ is a sum of points, a point of $G \ctp
+H$. So the series of a proof net is a point in every interpretation, at
+every focus.
+
+\paragraph{Proof of Lemma~\ref{lem:block-tests}.} Let $v^i$ be a point of
+each leaf $i$ of a set $b$ of leaves, and $E$ a configuration without
+literals at these leaves. Executing these leaves in $\sum_{i \in b} v^i +
+\tau^b E$ gives $E$, by Lemma~\ref{lem:stars}: the clause $\tau^b E$ has
+one choice of caps, which caps its literal at each leaf $i$ by $v^i$; the
+equations at different leaves share no variable, and each is solvable, as
+a unary interpretation asks; and a principal unifier binds no variable of
+$E$. We call this~$(*)$. With $E = \emptyconf$, executing the leaves of a
+block $b$ last, it gives~(3) from~(2), by staging.
+
+We prove (1) and~(2) by induction on $F$. For a leaf they are clear. Let
+$F = G \tm H$. In a switching, its blocks are those of $G$ and those of
+$H$, so by~(1) for $G$ and $H$ the sum of its block tests is the sum of a
+test of $G$ and a test of $H$, a test of $G \ctm H$
+(Definition~\ref{def:tensors}). For~(2), let $b$ be a block of $G$, say.
+As $u$ is a point of $G \ctm H$, executing the leaves of $H$ in $u$ and
+the block tests of $H$, a test of $H$ by~(1), gives a point of $G$; then
+(2) for $G$ applies, by staging.
+
+Let $F = G \tp H$, and let the \emph{root blocks} $b_G$ and $b_H$ be the sets of
+leaves of the components of the roots of $G$ and $H$ in the switched
+syntax tree; the root block of $F$ is $b_G \cup b_H$, with the test
+$\tau^{b_G} \tau^{b_H}$, and its other blocks are those of $G$ and $H$.
+Let $u^G$ be a point of $G$, and execute the leaves of $G$ in the sum of
+$u^G$, of the block tests of $G$ other than $\tau^{b_G}$, and of
+$\tau^{b_G} \tau^{b_H}$. By staging and~(2) for $G$, executing the leaves
+outside $b_G$ first leaves $\sum_{i \in b_G} v^i + \tau^{b_G}
+\tau^{b_H}$, and by~$(*)$ executing those of $b_G$ then leaves
+$\tau^{b_H}$. So executing the leaves of $G$ in $u^G + \sum_b \tau^b$
+leaves the sum of the block tests of $H$, a test of $H$ by~(1). The same
+holds with $G$ and $H$ exchanged, so the sum is a map $G \to H^*$, a test
+of $G \ctp H$, which is~(1) for $F$. For~(2), $u = u^G + u^H$ with points
+$u^G$ of $G$ and $u^H$ of $H$. If $b$ is the root block of $F$, (2) for
+$G$ and for $H$ give the two parts of the sum, by independent parts.
+Otherwise $b$ is a block of $G$, say. Executing the leaves of $H$ first
+turns $u^H$, the block tests of $H$ other than $\tau^{b_H}$, and
+$\tau^{b_G} \tau^{b_H}$ into $\tau^{b_G}$, as above; then (2) for $G$
+applies. \qed
+
+\paragraph{Steps (a) to (e).} Let $u$ be a uniform point of $F$, and fix
+a unary interpretation, a switching and tests $\tau^i$ of the leaves. The
+links of an interaction of $u + \sum_b \tau^b$ join instances of clauses
+of $u$ to instances of block tests, as the signs of the two at a leaf are
+opposite. By Lemma~\ref{lem:block-tests}(3) and rule (X1), there is an
+accepted interaction on the symbols of all the leaves, and each has the
+residual $\emptyconf$, as all weights are positive.
+
+(a) \emph{An accepted interaction $\Gamma$ is a tree, with one instance
+of each block test.} Remove the instances of $\tau^b$, for a block $b$.
+Each connected piece that remains is solvable and complete on the symbols
+of the leaves outside $b$, so it is an accepted interaction of the
+execution of Lemma~\ref{lem:block-tests}(2), and its residual is one
+literal, at a leaf of $b$: it had one link to the instances of $\tau^b$.
+With no such instance, $\Gamma$ itself would remain, with the residual
+$\emptyconf$; as $\Gamma$ is connected, there is exactly one, and it lies
+on no cycle. Every cycle would pass through an instance of some block
+test, so $\Gamma$ is a tree. It has one link at each leaf.
+
+(b) \emph{The sets of leaves of the clauses of $u$ form a partition of the
+leaves of $F$, and a clause has one literal at each of its leaves and no
+plain term.} Take the free interpretation, and an accepted $\Gamma$. For a
+leaf $i$, cut the link of $\Gamma$ at $i$, and let $\Gamma_i$ be the part
+with the block test. Let $E$ be a clause of $u$. It has a literal, by
+Lemma~\ref{lem:block-tests}(2), as a clause without literals is an
+accepted interaction on its own. Link a copy of $\Gamma_i$ to each literal
+of $E$, where $i$ is its leaf. The result is accepted, as each new
+equation binds a variable of a block test that occurs nowhere else; its
+residual, $\emptyconf$, keeps the plain terms of $E$, so $E$ has none.
+By~(a) the parts $\Gamma_i$, for the literals
+of $E$, contain each block test once in all; hence these literals are at
+different leaves. Let $\gamma$ be the instance at the other end of the
+link at one of these leaves, $i$. It lies in none of the parts: a part
+$\Gamma_j$ with $j \ne i$ that contained $\gamma$ would contain the block
+test linked to $\gamma$ at $i$, which is in $\Gamma_i$. So the links at
+$\gamma$, which lead to block tests in these parts, are links at leaves
+of $E$. And the link at each leaf $j$ of $E$ ends at $\gamma$: otherwise
+the path from $\gamma$ to its end outside $\Gamma_j$, which is in none of
+the parts either, would start by entering some part by its only link, and
+could not leave it. So $E$ has the leaves of $\gamma$, and the leaves of
+the instances of clauses of $u$ in $\Gamma$ form a partition, by~(a).
+
+(c) \emph{Let $\omega_J$ be the total weight of the clauses of $u$ whose set of
+leaves is $J$, for each $J$ in the partition. Then $\omega_J = 1$, and in every
+unary interpretation, any choice of one clause for each $J$, with the
+block tests, is an accepted interaction.} By (a) and~(b) an accepted
+interaction is such a choice, with its links determined, and its only
+automorphism is the identity (Lemma~\ref{lem:free-action}). In the free
+interpretation all choices are accepted: a choice links every literal,
+and each of its equations binds a variable of a block test that occurs
+once, so it is complete and solvable; and it is connected, as its graph,
+with a vertex for each $J$ and each block and an edge for each leaf, is
+the same for every choice, and is the graph of an accepted interaction,
+which exists and is a choice. Consider the side of $u$ of the link at a
+leaf $i$ of a block $b$, and a \emph{side choice}: one clause for each $J$
+on this side, with the block tests on it. The side choices are the
+accepted interactions of the execution of
+Lemma~\ref{lem:block-tests}(2) whose residual lies at $i$. Indeed, a side
+choice is part of a choice, which is accepted, and only the link at $i$
+leaves it, so it is connected, solvable and complete on the leaves outside
+$b$. Conversely, such an interaction, completed by an instance of $\tau^b$
+and side choices at the other leaves of $b$, is accepted, as each new
+equation binds a variable of $\tau^b$ that occurs once; so it is a choice,
+by (a) and~(b), and the interaction is its side. A side choice has one
+instance for each $J$ and each block on its side, so side choices have no
+automorphism but the identity and are pairwise not isomorphic, and their
+total weight is the product of the $\omega_J$ on the side. By
+Lemma~\ref{lem:block-tests}(2), where $v^i$ is one literal of weight $1$,
+this product is $1$. The side consists of the $J$ that contains $i$, of
+block tests, and of the sides of other links, for which the product is
+$1$ too; so $\omega_J = 1$. In any unary interpretation, the accepted choices
+then have the total weight $1$, by Lemma~\ref{lem:block-tests}(3), and all
+choices have the total weight $\prod_J \omega_J = 1$; so all choices are
+accepted.
+
+(d) \emph{Every clause of $u$ is a product of wires, each between a leaf
+$\alpha$ and a leaf $\alpha^*$ of the same atom.} Recall that $c_0 = \nil$
+and $c_1 = (\nil, \nil)$, and that only variables unify with both. We
+apply~(c) to unary interpretations.
+\begin{itemize}
+\item Let the point be $[\sy a^+(c_0)]$ and the test $[\sy a^-(c_0)]$, for
+  every atom, and then $[\sy a^+(c_1)]$ and $[\sy a^-(c_1)]$: all arguments
+  of $u$ are variables.
+\item With $c_0$ for one atom and $c_1$ for the others: in a clause, a
+  variable occurs only at leaves of one atom.
+\item Let the point be $[\sy a^+(y)]$ and the tests $[\sy a^-(c_0)]$ and
+  $[\sy a^-(c_1)]$, for every atom. As two leaves $\alpha$ may get
+  different tests, a variable occurs at one leaf $\alpha$ of a clause at
+  most. Exchanging the two signs, it occurs at one leaf $\alpha^*$ at
+  most.
+\item Let the point be $[\sy a^+(c_0)]$ and the test $[\sy a^-(y)]$, for
+  every atom. By Lemma~\ref{lem:block-tests}(2), the literal left at a
+  leaf $\alpha$ has the argument $c_0$, whichever clauses are chosen; so
+  the variable at this leaf occurs at another leaf of its clause, where an
+  equation binds it. Exchanging the two signs, the same holds for a leaf
+  $\alpha^*$.
+\end{itemize}
+
+(e) \emph{Every clause of $u$ is one wire.} Let $F'$ be $F$ with each atom
+$\alpha$ replaced by $\alpha_0 \tp \alpha_1$, and so $\alpha^*$ by
+$\alpha_0^* \tm \alpha_1^*$; let $B$ interpret $\alpha_0 \tp \alpha_1$ in
+the free interpretation, on the symbols $\sy d_0$ and $\sy d_1$. Its only
+point is $[\sy d_0^+(y)] + [\sy d_1^+(y)]$. By Lemma~\ref{lem:stars}, its
+tests are the series of total weight $1$ whose clauses are among $[\sy
+d_0^-(y), \sy d_1^-(y)]$ and $[\sy d_0^-(y), \sy d_1^-(y')]$, as
+executing $\sy d_0$ against $[\sy d_0^+(y)]$ must leave $[\sy
+d_1^-(y)]$, and conversely. Let
+\begin{leftdisplay}
+&A := \bigl(\{\sy a\},\ \eqto{[\sy a^+(c_0)] + [\sy a^+(c_1)]},\
+  \eqto{[\sy a^-(c_0), \sy a^-(c_1)]}\bigr),\\
+&f := [\sy a^-(c_0), \sy d_0^+(y)] + [\sy a^-(c_1), \sy d_1^+(y)],\\
+&g := [\sy d_0^-(y), \sy a^+(c_0)] + [\sy d_1^-(y), \sy a^+(c_1)].
+\end{leftdisplay}
+Then $A$ is a \compat\ type, and $f \colon A \to B$ and $g \colon B \to A$
+are maps: by Lemma~\ref{lem:stars}, $f$ and $g$ exchange the points of
+$A$ and $B$; and in a test of $B$ composed with $f$, or the test of $A$
+composed with $g$, each clause is linked to one instance of each clause
+of the other series, which gives $[\sy a^-(c_0), \sy a^-(c_1)]$, or
+$[\sy d_0^-(y), \sy d_1^-(y')]$, with the weight $1$. Interpret every
+atom of $F$ by $A$. Composing the point $u$ with
+a copy of $f$ at each leaf $\alpha$ and a copy of the dual map $g \colon
+A^* \to B^*$ at each leaf $\alpha^*$ gives a point $u'$ of $F'$ in the
+free interpretation, by functoriality. Each wire of a clause of $u$ can be
+linked to the clauses with $c_0$ at both of its ends, or to those with
+$c_1$. These choices are independent for different wires, whose variables
+are distinct. Each choice gives a connected, solvable interaction,
+complete on the symbols of the old leaves, with one new literal at each of
+the chosen leaves $\alpha_0, \alpha_0^*$ or $\alpha_1, \alpha_1^*$; it has
+a positive weight, and no other contribution can cancel it. If a clause of
+$u$ had two wires or more, two choices that differ for one of them only
+would give two clauses of $u'$ whose sets of leaves meet without being
+equal, against~(b) for $u'$ and $F'$, which uses only the free
+interpretation.
+
+By (b) to~(e), $u$ is the series of a linking of $F$; by~(c), each of its
+wires has the weight $1$. By~(a), its pairs and the blocks of any switching
+form a tree, so the linking is a proof net. \qed
+
+\subsubsection{The proofs of Section~\ref{sec:closed-proofs}}\label{proofs:app-intervals}
+
+\paragraph{Proof of Lemma~\ref{lem:moments}.} Let $r$ be a point of $R$,
+and for a configuration $E$ let $k_E$ be its number of literals and
+$\mathrm{pt}(E)$ the configuration of its plain terms. For $\lambda > 0$
+with $m \lambda^d \le 1$, the test $x^\lambda$ meets $r$ in
+\[
+  x^\lambda \circ r = (1 - m \lambda^d) \, \emptyconf + \sum_E r(E) \,
+  \lambda^{k_E} \, \mathrm{pt}(E),
+\]
+over the clauses $E$ of $r$: by independent parts the clause
+$\emptyconf$ of $x^\lambda$ adds its weight, and by
+Lemma~\ref{lem:stars}, whose caps here have variable arguments, each
+clause $E$ has one choice of caps, whose capping is solvable, with the
+weight $r(E) \lambda^{k_E}$ and the residual $\mathrm{pt}(E)$, as all
+the literals of $r$ are on $R$. For the points satisfying $K$ this is
+$\emptyconf$, so $x^\lambda$ satisfies $\pol(K)$. Now let $r$ satisfy
+$\cl(K)$. Then $x^\lambda \circ r = \emptyconf$, so no clause of $r$ has
+a plain term, and $\Phi(\lambda) := \sum_E r(E) \, \lambda^{k_E}$ is $m
+\lambda^d$. Take $\lambda_0 \in (0, 1)$ with $m \lambda_0^d \le 1$. The
+sums $\Phi(\lambda_0^i) = m \lambda_0^{i d}$, for $i = 1, 2, 3$, are
+finite, so every $r(E)$ is finite, and
+\[
+  \sum_E r(E) \, \lambda_0^{k_E} \bigl(\lambda_0^{k_E} -
+  \lambda_0^d\bigr)^2 = \Phi(\lambda_0^3) - 2 \lambda_0^d
+  \Phi(\lambda_0^2) + \lambda_0^{2d} \Phi(\lambda_0) = 0.
+\]
+Its terms are nonnegative, so every clause $E$ of $r$ has $k_E = d$; and
+then $\Phi(\lambda_0) = \lambda_0^d \aug(r)$ gives $\aug(r) = m$. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:palette}.} The interpretations
+in the proof of Theorem~\ref{thm:later}(3) give each atom a \compat\ type
+$(\{\sy a\}, U, X)$, where $(U, X)$ is one of
+\begin{leftdisplay}
+&\bigl(\eqto{[\sy a^+(y)]}, \eqto{[\sy a^-(y)]}\bigr), \quad
+  \bigl(\eqto{[\sy a^+(c_i)]}, \eqto{[\sy a^-(c_i)]}\bigr) \ (i = 0,
+  1),\\
+&\bigl(\eqto{[\sy a^+(y)]}, \eqto{[\sy a^-(c_0)]} \orp \eqto{[\sy
+  a^-(c_1)]}\bigr),\\
+&\bigl(\eqto{[\sy a^+(c_0)]} \orp \eqto{[\sy a^+(c_1)]}, \eqto{[\sy
+  a^-(y)]}\bigr),\\
+&\bigl(\eqto{[\sy a^+(c_0)]}, \eqto{[\sy a^-(y)]}\bigr), \quad
+  \bigl(\eqto{[\sy a^+(y)]}, \eqto{[\sy a^-(c_0)]}\bigr),\\
+&\bigl(\eqto{[\sy a^+(c_0)] + [\sy a^+(c_1)]}, \eqto{[\sy a^-(c_0), \sy
+  a^-(c_1)]}\bigr):
+\end{leftdisplay}
+the free one of~(b), the ground ones of~(d), those of its third and
+fourth parts with the signs exchanged or not, and $A$ of~(e). Their sides
+are among the six predicates and their versions with $\sy a^-$.
+
+Let $r$ be a point satisfying the closure of one of the six predicates;
+the predicates on tests are the same with the signs exchanged. By
+Lemma~\ref{lem:moments}, with $d = 1$ and $m = 1$, except $m = 2$ for the
+fifth predicate and $d = 2$ for the sixth, $r$ has no plain term, its
+clauses have $d$ literals each, and $\aug(r) = m$; in particular its
+weights are finite. Each test below meets the points satisfying the
+predicate in $\emptyconf$, so it meets $r$ in $\emptyconf$ too. We use two
+facts about terms: only variables unify with both $c_0$ and $c_1$; and a
+term, or a configuration, with a variable has infinitely many ground
+instances, as substituting a ground term $t$ for all its variables gives
+an instance with $t$ in the place of a variable.
+
+\emph{The first predicate.} For $i = 0, 1$, the test $[\sy a^-(c_i)]$
+meets $[\sy a^+(y)]$ in $\emptyconf$. By Lemma~\ref{lem:stars}, it meets
+$r$ in $\omega \emptyconf$, where $\omega$ is the total weight of the
+clauses $[\sy a^+(t)]$ of $r$ whose argument $t$ unifies with $c_i$. As $\aug(r) = 1$,
+every argument of $r$ unifies with $c_0$ and with $c_1$, so it is a
+variable, and $r = [\sy a^+(y)]$.
+
+\emph{The next four predicates.} Let $T_0$ be the set of the arguments of
+their points: $\{c_0\}$, $\{c_1\}$ or $\{c_0, c_1\}$. For a ground term $t
+\notin T_0$, the test $[\sy a^-(t)] + \emptyconf$ meets these points in
+$\emptyconf$, as $t$ unifies with no term of $T_0$. It meets $r$ in
+$\emptyconf$ plus $r(E) \emptyconf$ for each clause $E = [\sy a^+(t')]$
+of $r$ of which $[\sy a^+(t)]$ is an instance. So the argument $t'$ of a
+clause of $r$ has no ground instance outside $T_0$: it has no variable,
+and it lies in $T_0$. Thus $r = \sum_{t \in T_0} \omega_t \, [\sy a^+(t)]$,
+with $\sum_t \omega_t = m$, and $r = [\sy a^+(c_i)]$ when $T_0 = \{c_i\}$. For
+the fifth predicate, the test $[\sy a^-(c_i)]$ meets $[\sy a^+(c_0)] +
+[\sy a^+(c_1)]$ in $\emptyconf$, and $r$ in $\omega_{c_i} \emptyconf$; so
+$\omega_{c_0} = \omega_{c_1} = 1$. For the fourth, the test $[\sy a^-(y), \sy
+a^-(y)]$ meets each $[\sy a^+(c_i)]$ in $\emptyconf$: in the only class,
+one instance of the test is linked to two instances of $[\sy a^+(c_i)]$,
+with the equations $y \eqd c_i$, and its only automorphism is the
+identity (Lemma~\ref{lem:free-action}). It meets $r$ in $(\omega_{c_0}^2 +
+\omega_{c_1}^2) \emptyconf$, as an instance of the test linked to $[\sy
+a^+(c_0)]$ and to $[\sy a^+(c_1)]$ is not solvable. So $\omega_{c_0}^2 +
+\omega_{c_1}^2 = 1 = (\omega_{c_0} + \omega_{c_1})^2$, one of the two weights is $0$,
+and $r$ is one of the two points.
+
+\emph{The sixth predicate}, of $p := [\sy a^+(c_0), \sy a^+(c_1)]$. The
+clauses of $r$ have two literals, and $\aug(r) = 1$. For a finite set
+$T_0$ of ground terms that does not contain both $c_0$ and $c_1$, the
+test $\sum_{t \in T_0} [\sy a^-(t)] + \emptyconf$ meets $p$ in
+$\emptyconf$: an instance of $p$ is in a complete, solvable interaction
+only when its literals are linked to $[\sy a^-(c_0)]$ and to $[\sy
+a^-(c_1)]$. Suppose that a clause $E$ of $r$ has a ground instance $[\sy
+a^+(t), \sy a^+(t')]$ other than $p$, and let $T_0 := \{t, t'\}$. An
+instance of $E$ whose two literals are linked to instances of $[\sy
+a^-(t)]$ and $[\sy a^-(t')]$ is a connected, complete and solvable
+interaction, with the residual $\emptyconf$, the weight $r(E)$ and no
+automorphism but the identity (Lemma~\ref{lem:free-action}). So the test
+meets $r$ in a scalar whose coefficient of $\emptyconf$ is at least $1 +
+r(E) > 1$, which is impossible. Hence $p$ is the only ground instance of
+a clause of $r$, which therefore has no variable and is $p$; and $r = p$.
+
+\emph{The tests.} The points of each of these types satisfy the
+hypotheses of Lemma~\ref{lem:moments} with $d = 1$. So, for small
+$\lambda > 0$, the test $x^\lambda$ passes them. It has the clause
+$\emptyconf$, which no test of these types has. \qed
+
+\paragraph{Proof of Lemma~\ref{lem:sums}.} Let $r$ satisfy $\cl(U_1 +
+\dots + U_n)$. By Lemma~\ref{lem:moments}, with $d = 1$ and $m = n$, the
+clauses of $r$ are single literals, so $r = \sum_j r^j$, where $r^j$ is
+a point of $\{\sy a_j\}$. Let $x$ be a test of $\{\sy a_j\}$,
+hence of $R$. Executing $R \setminus \{\sy a_j\}$ in a series whose
+clauses are single literals on it, with the signs of $R$, gives $\zs$, as
+no literal has a partner. So, by independent parts, $x \circ r = x \circ
+r^j$, and $x \circ \sum_k u^k = x \circ u^j$ for points $u^k$ satisfying
+$U_k$. If $x$ satisfies $\pol(U_j)$, the second identity shows
+that it satisfies $\pol(U_1 + \dots + U_n)$, and then the first that it
+passes $r^j$. So $r^j$ satisfies $\cl(U_j) = U_j$ for every $j$, and $r$
+satisfies $U_1 + \dots + U_n$. \qed
+
+\paragraph{Proof of Lemma~\ref{lem:closed-block-tests}.} For a block $b$,
+let $R_b$ be the interface of its leaves, and $\Sigma_b$ the predicate
+on the points of $R_b$ satisfied by the sums $\sum_{i \in b} v^i$ of a
+point of each of its leaves. The points of a leaf $\alpha$ are those of
+the type of $\alpha$, and the points of a leaf $\alpha^*$ are its tests,
+relabelled: closed predicates satisfied only by single literals. So
+$\Sigma_b$ is closed, by Lemma~\ref{lem:sums}.
+
+The proof of Lemma~\ref{lem:block-tests} uses four facts about the
+connectives: the tests of $G \ctp H$ are the maps $G \to H^*$; the points
+of $G \ctm H$ are the maps $G^* \to H$; the sum of a test of $G$ and a
+test of $H$ is a test of $G \ctm H$; and the points of $G \ctp H$ are the
+sums of points of $G$ and of $H$. The first three hold for the tensor and
+par of \intv\ types, as the tests of $G \tp H$ are those of $G \ctp H$,
+the points of $G \tm H$ are the tests of $G^* \tp H^*$, and its tests are
+the closure of the sums of tests (Definition~\ref{def:tensors}). The
+fourth is used only in~(2), for $F = G \tp H$, whose points satisfy
+$\cl(U + V)$, where $U$ and $V$ are the points of $G$ and of $H$. Fix a
+block $b$ of $F$, and let $\tau$ be the sum of the other block tests. By
+staging and the identity law (Theorem~\ref{thm:prog}), executing the
+leaves outside $b$ in $u + \tau$ is, up to relabelling, the composite $h
+\circ u$ with the morphism $h := \tau + \mathrm{id}_{R_b}$ from the
+interface of $F$ to $R_b$. The proof of Lemma~\ref{lem:block-tests} shows
+that $h$ sends $U + V$ into $\Sigma_b$, using~(2) for all points of $G$
+and of $H$, which the induction provides. By transfer
+(Lemma~\ref{lem:transfer}), $h$ then sends $\cl(U + V)$ into
+$\Sigma_b$, which is~(2) for $F$. \qed
+
+
+\subsubsection{The proofs of Section~\ref{sec:finite-tests}}\label{proofs:app-finite}
+
+\paragraph{Proof of Lemma~\ref{lem:caps}.} (1) The cap test is a test of
+$R$ and $u$ is a point, so Lemma~\ref{lem:stars} applies to $\sigma := u$
+and $\tau := \Lambda(\lambda, t)$, on $R$. A clause $E$ of $u$ has a
+choice of caps only if $\lambda_{\sy a} > 0$ for the symbols $\sy a$ of
+its literals, and then exactly one, whose capping has the weight $u(E)
+\lambda^E$. The capping is solvable exactly when $E$ fits $t$: a cap
+whose argument is a variable has its own variable in each instance, which
+occurs in one equation. By independent parts, $(s + \Lambda(\lambda, t))
+\circ u = s + \Lambda(\lambda, t) \circ u$.
+
+(2) Let $d(E)$ be the number of literals of $E$ on $R_0$. All clauses fit
+$t$, so, by~(1), the three tests give the augmentations $\sum_E u(E)
+\lambda^E$, $\frac12 + \sum_E u(E) \lambda^E \, 2^{-d(E)}$ and $\frac34 +
+\sum_E u(E) \lambda^E \, 4^{-d(E)}$. If all three are $1$, every $u(E)
+\lambda^E$ is finite, and
+\[
+  \sum_E u(E) \lambda^E \bigl(2^{-d(E)} - \tfrac12\bigr)^2 = \tfrac14 -
+  \tfrac12 + \tfrac14 = 0,
+\]
+so $d(E) = 1$ for every clause, as $u(E) \lambda^E > 0$. Conversely, if
+$d(E) = 1$ for every clause and $\sum_E u(E) \lambda^E = 1$, the three
+augmentations are $1$. \qed
+
+\paragraph{Proof of Lemma~\ref{lem:switching-tests}.} Each leaf has one
+literal in $u$, in the wire of its pair, and one in $x$, in the block
+test of its block, with the opposite sign. So the proof of
+Proposition~\ref{prop:partitions} applies, for the partition of the
+leaves into pairs and their partition into blocks, with one change: the
+configurations have variables. But the equations of an interaction
+equate variables, so it is solvable, and its residual is $\emptyconf$ if
+it is complete, as then every expression is a linked literal. So $x
+\circ u = c' \emptyconf$, where $c'$ is the number of components of the
+multigraph whose vertices are the pairs and the blocks, with an edge for
+each leaf between its pair and its block, if it is a forest, and $c' =
+\infty$ otherwise. A pair has two leaves, so this multigraph is that of
+the blocks and the pairs with each edge cut in two by a vertex; it is a
+forest exactly when that one is, with the same number of components. At
+$\Fone$, $u$ passes $x$ exactly when $c = 1$, that is, when the
+multigraph of the blocks and the pairs is a tree. As in
+Section~\ref{sec:linkings}, contracting the components of the switched
+syntax tree, which are trees, keeps the number of components and whether
+there is a cycle; so this holds for every switching exactly when the
+linking is a proof net. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:finite-tests}.} \emph{Proof nets
+pass.} A linking pairs each $i \in L^+$ with a leaf $\varphi(i) \in L^-$
+of the same atom, for a bijection $\varphi$, and its series is $u =
+\sum_{i \in L^+} w^{i \varphi(i)}$, where $w^{ij} := [\sy a_i^+(y), \sy
+a_j^-(y)]$. Each clause $E$ of $u$ has one literal at a leaf in $L^+$ and
+one in $L^-$, so $\lambda^E = 1/n$; and it fits the arguments $y$, $c_0$,
+$c_1$ and $\bar c$, but not $c_\pm$, as $c_0$ and $c_1$ do not unify. So,
+by Lemma~\ref{lem:caps}, $u$ passes all the tests of $\mathcal{T}_\Gamma$
+but the exclusion tests; for the marginal test of $k$, only the wire at
+$k$ contributes, with the weight $1$. Against $z^i$, a clause of $z^i$
+with literals at $j$ and $k$ has one of them, say $k$, different from
+$\varphi(i)$. Its literal at $k$ can only be linked to an instance of
+$w^{\varphi^{-1}(k) k}$, whose literal at $\varphi^{-1}(k) \ne i$ no
+literal of $z^i$ can be linked to. Wires alone are not complete either,
+so the only accepted interaction is the clause $\emptyconf$ alone, and
+$z^i \circ u = \emptyconf$. By Lemma~\ref{lem:switching-tests}, $u$
+passes the switching tests, as the linking is a proof net.
+
+\emph{Only proof nets pass.} Let $u$ pass all these tests.
+
+(a) By Lemma~\ref{lem:caps}(2), with $R_0$ the symbols of the leaves in
+$L^+$, and then in $L^-$, every clause of $u$ has exactly one literal at a
+leaf in $L^+$ and one at a leaf in $L^-$, and $\sum_E u(E) \lambda^E =
+1$. So $\lambda^E = 1/n$ for every clause, the clauses have the total
+weight $n$, and, as $u$ has no plain terms, every clause is $[\sy
+a_i^+(t), \sy a_j^-(t')]$ with $i \in L^+$ and $j \in L^-$.
+
+(b) By Lemma~\ref{lem:caps}(1), the marginal test of $k$ gives $\sum
+u(E) = 1$, over the clauses $E$ with a literal at $k$.
+
+(c) The ground test $\Lambda(\lambda, c_0)$ gives $\frac1n \sum u(E) =
+1$, over the clauses that fit $c_0$; as the clauses have the total weight
+$n$, every clause fits $c_0$, and likewise $c_1$. So $t$ and $t'$ unify
+with $c_0$ and with $c_1$: they are variables. The sharing test gives $1
++ \sum u(E) = 1$, over the clauses that fit $c_\pm$, which are those with
+$t \ne t'$. So every clause is a wire $w^{ij}$, and $u = \sum_{i, j}
+\omega_{ij} \, w^{ij}$ with $\omega_{ij} := u(w^{ij})$ finite; by~(b),
+every row and every column of the matrix $\omega$ adds up to $1$.
+
+(d) If $\omega_{ij} > 0$ and $\omega_{ik} > 0$ for $j \ne k$, one
+instance of the clause of $z^i$ for $\{j, k\}$, linked at $i$ and $j$ to
+an instance of $w^{ij}$, and at $i$ and $k$ to an instance of $w^{ik}$,
+is an accepted interaction, whose only automorphism is the identity
+(Lemma~\ref{lem:free-action}). With the clause $\emptyconf$, this gives
+$\aug(z^i \circ u) \ge 1 + \omega_{ij} \omega_{ik} > 1$. So each row of
+$\omega$ has one nonzero entry, which is $1$, and, as the columns add up
+to $1$, $u = \sum_{i \in L^+} w^{i \varphi(i)}$ for a bijection $\varphi
+\colon L^+ \to L^-$.
+
+(e) The atom test gives $\frac1n \bigl|\{i \in L^+ : \bar c_{\zeta_i} =
+\bar c_{\zeta_{\varphi(i)}}\}\bigr| = 1$. So $\zeta_{\varphi(i)} =
+\zeta_i$ for every $i$, and $u$ is the series of a linking. By
+Lemma~\ref{lem:switching-tests}, the linking is a proof net. \qed
+
+\paragraph{Proof of Theorem~\ref{thm:later}(5).} The series of a proof net
+is a uniform point (Lemma~\ref{lem:nets-uniform}). For the converse, let
+$R := \{\sy a_1, \dots, \sy a_n\}$ and $R' := \{\sy d_1, \dots, \sy
+d_m\}$, with the sign $+$, and let $A$ and $B$ be the tensors of the types
+of the $\alpha_i$ and of the $\beta_j$, on $R$ and $R'$. In every
+interpretation, $\Gamma$ stands for $A^* \tm B$, whose points are the maps
+$A \to B$ (Theorem~\ref{thm:interval-formulas}(2)).
+
+\emph{Generated types.} Let each atom $\zeta$ be interpreted by the type
+generated by a predicate $U_\zeta$ on the points of $\{\sy a\}$. Let $V$
+be the predicate satisfied by the sums of a point satisfying
+$U_{\alpha_i}$, relabelled to $\sy a_i$, for each $i$, and $W$ the
+predicate satisfied by the sums of a point satisfying $U_{\beta_j}$,
+relabelled to $\sy d_j$, for each $j$. By
+Proposition~\ref{prop:lattice}(2) and stability, the points of $A$ are
+$\cl(V)$, whatever the brackets, and the tests of $B$ are $\pol(W)$. So,
+if $f$ is a map $A \to B$,
+\[
+  \foc\bigl(x \circ (f \circ v)\bigr) \quad \text{whenever } V(v)
+  \text{ and } \pol(W)(x). \tag{$*$}
+\]
+
+\emph{Uniform points are proof nets.} Let $f$ be a uniform point without
+plain terms. Its literals on $R$ are negative and those on $R'$
+positive. For a clause $E$ of $f$, let $\mathrm{out}(E)$ be $E$ without
+its literals on $R$, and $d(E)$ the number of these literals. In each
+interpretation below, the points satisfying $V$ are sums of scalars and
+of clauses with one literal each. We compute $f \circ v = (v + f)_R$ by
+Lemma~\ref{lem:stars}, with $\sigma := f$ and $\tau$ the clauses of $v$
+that have literals; by independent parts, the scalars of $v$ pass through
+execution unchanged, and so do those of the points of $R'$ that tests meet
+below. We write $\Lambda(1/m, t)$ for the cap test on $R'$ with all
+weights $1/m$.
+
+(1) \emph{One output, with a variable.} Let every $U_\zeta$ be
+$\eqto{[\sy a^+(y)]}$. By Lemma~\ref{lem:stars}, the only point $\sum_i
+[\sy a_i^+(y)]$ satisfying $V$ has the image $\sum_E f(E) \,
+\mathrm{out}(E)$, a point of $R'$ without plain terms. The only point
+$\sum_j [\sy d_j^+(y)]$ satisfying $W$ passes the three tests of
+Lemma~\ref{lem:caps}(2) for the weights $1/m$ and $R_0 := R'$, the tests
+$[\sy d_j^-(y)]$, and $\Lambda(1/m, c_0)$ and $\Lambda(1/m, c_1)$.
+By~$(*)$, so does the image. By Lemma~\ref{lem:caps}, every clause of the
+image has one literal, the clauses at $\sy d_j$ have the total weight
+$1$, and their arguments unify with $c_0$ and with $c_1$, so they are
+variables. Hence the image is $\sum_j [\sy d_j^+(y)]$: every clause $E$ of
+$f$ has $\mathrm{out}(E) = [\sy d_j^+(y)]$ for some $j$, with a variable
+$y$, and for each $j$ these clauses have the total weight $1$.
+
+(2) \emph{One input, and $n = m$.} Fix $\mu_0 \in (0, 1)$ with $\mu_0^2 >
+1 - 1/\max(n, m)$, and let $\mu$ be $\mu_0$ or $\mu_0^2$; then $n(1 - \mu)
+< 1$ and $m(1 - \mu) < 1$. Let every $U_\zeta$ be $\eqto{(1 - \mu)
+\emptyconf + \mu [\sy a^+(y)]}$. By Lemma~\ref{lem:stars} and~(1), the
+only point satisfying $V$ has the image $n(1 - \mu) \emptyconf + \sum_j
+F_j(\mu) \, [\sy d_j^+(y)]$, where $F_j(\mu) := \sum f(E) \, \mu^{d(E)}$
+over the clauses $E$ with $\mathrm{out}(E) = [\sy d_j^+(y)]$; by~(1),
+$F_j(\mu) \le 1$. Fix $j$. For $k = 1, 2$, the test $\eta_k \, [\sy
+d_j^-(y_1), \dots, \sy d_j^-(y_k)]$, with distinct variables and $\eta_k
+:= (1 - m(1 - \mu))/\mu^k > 0$, meets the only point $m(1 - \mu)
+\emptyconf + \mu \sum_j [\sy d_j^+(y)]$ satisfying $W$ in a scalar of
+augmentation $m(1 - \mu) + \eta_k \mu^k = 1$, and the image in one of
+augmentation $n(1 - \mu) + \eta_k F_j(\mu)^k$, by Lemma~\ref{lem:stars}.
+By~$(*)$, this is $1$ for $k = 1$ and $k = 2$. So $F_j(\mu)/\mu$ and its
+square both equal $(1 - n(1 - \mu))/(1 - m(1 - \mu))$, a positive number;
+hence $F_j(\mu) = \mu$, and $n = m$. The clauses with their output at
+$\sy d_j$ have the total weight $1$, by~(1), and $F_j(\mu_0) = \mu_0$ and
+$F_j(\mu_0^2) = \mu_0^2$ give
+\[
+  \sum f(E) \bigl(\mu_0^{d(E)} - \mu_0\bigr)^2 = \mu_0^2 - 2\mu_0^2 +
+  \mu_0^2 = 0
+\]
+over these clauses. So $d(E) = 1$ for every clause.
+
+(3) \emph{Wires.} By~(1) and~(2), every clause of $f$ is $[\sy a_i^-(t),
+\sy d_j^+(y)]$, with a term $t$ and a variable $y$. Let every $U_\zeta$
+be $\eqto{[\sy a^+(c)]}$, for a ground term $c$. By
+Lemma~\ref{lem:stars}, the only point $\sum_i [\sy a_i^+(c)]$ satisfying
+$V$ has the image $\sum f(E) \, [\sy d_j^+(y[\theta_E])]$, over the
+clauses $E$ whose $t$ unifies with $c$, where $\theta_E$ is a tidy
+principal unifier of $t \eqd c$ (Fact~\ref{fact:tidy}): $y[\theta_E]$ is
+ground if $y$ occurs in $t$, and $y[\theta_E] = y$ otherwise. By
+Lemma~\ref{lem:caps}(1), the cap test $\Lambda(1/m, y)$ passes the only
+point $\sum_j [\sy d_j^+(c)]$ satisfying $W$, and meets the image in a
+scalar of augmentation $\frac1m \sum f(E)$ over these clauses. By~(1),
+$\sum_E f(E) = m$, so, by~$(*)$, every $t$ unifies with $c$. For $c =
+c_0$ and $c = c_1$, this makes every $t$ a variable. For $c = c_0$, the
+test $\emptyconf + \Lambda(1, c_1)$, with all weights $1$, passes $\sum_j
+[\sy d_j^+(c_0)]$, as $c_0$ and $c_1$ do not unify, and it meets the
+image in a scalar of augmentation $1 + \sum f(E)$, over the clauses with
+$y \ne t$. By~$(*)$, $y = t$ in every clause. So $f = \sum_{i, j}
+\omega_{ij} \, [\sy a_i^-(y), \sy d_j^+(y)]$ with finite $\omega_{ij} \ge
+0$, and, by~(1), every column of the matrix $\omega$ adds up to $1$.
+
+(4) \emph{A bijection.} Let $N := n = m$. Choose $\rho \in (0, 1/N)$ and
+an integer $k \ge 2$ with $\eta := \rho/(1 - (1 - \rho)^k) \le 1/N$; there
+is one, as $\eta$ tends to $\rho$ as $k$ grows. Let every $U_\zeta$ be
+$\eqto{[\sy a^+(y)]} \orp \eqto{\rho \emptyconf + (1 - \rho) [\sy
+a^+(y)]}$. The points satisfying $V$ are $\sum_i (1 - \nu_i) \emptyconf +
+\sum_i \nu_i \, [\sy a_i^+(y)]$, with $\nu_i \in \{1, 1 - \rho\}$, and
+those satisfying $W$ are alike, with $\sy d_j$ in place of $\sy a_i$. By
+Lemma~\ref{lem:stars}, the test
+\[
+  z := (1 - N\eta) \emptyconf + \eta \sum_j [\sy d_j^-(y_1), \dots, \sy
+  d_j^-(y_k)],
+\]
+with distinct variables in each clause, meets them in scalars of
+augmentation $1 - N\eta + \sum_j \bigl((1 - \nu_j) + \eta \nu_j^k\bigr) =
+1$, as $\rho + \eta (1 - \rho)^k = \eta$. The point satisfying $V$ with
+$\nu_{i_0} = 1 - \rho$ and $\nu_i = 1$ for $i \ne i_0$ has the image
+$\rho \emptyconf + \sum_j \nu'_j \, [\sy d_j^+(y)]$, where $\nu'_j :=
+\sum_i \omega_{ij} \nu_i = 1 - \rho \, \omega_{i_0 j}$, and $z$ meets it
+in a scalar of augmentation $1 - N\eta + \rho + \eta \sum_j (1 - \rho \,
+\omega_{i_0 j})^k$. By~$(*)$, this is $1$; that is,
+\[
+  \sum_j \psi(\omega_{i_0 j}) = \psi(1), \qquad \psi(\xi) := 1 - (1 - \rho
+  \xi)^k.
+\]
+On $[0, 1]$ the function $\psi$ is strictly concave, as $k \ge 2$, and
+$\psi(0) = 0$; so $\psi(\xi) \ge \xi \, \psi(1)$, with equality only for
+$\xi = 0$ and $\xi = 1$. The entries of $\omega$ lie in $[0, 1]$, as the
+columns add up to $1$. So $\psi(1) = \sum_j \psi(\omega_{i_0 j}) \ge
+\psi(1) \sum_j \omega_{i_0 j}$, and every row of $\omega$ adds up to at
+most $1$. The $N$ columns add up to $N$ in all, so every row adds up to
+$1$, every inequality $\psi(\omega_{i_0 j}) \ge \omega_{i_0 j} \,
+\psi(1)$ is an equality, and $\omega$ is the matrix of a bijection: $f =
+\sum_j [\sy a_{\varphi(j)}^-(y), \sy d_j^+(y)]$ for a bijection
+$\varphi$.
+
+(5) \emph{Atoms.} Choose ground terms $\bar c_\zeta$, different for
+different atoms, and let $U_\zeta := \eqto{[\sy a^+(\bar c_\zeta)]}$ for
+each atom $\zeta$. By Lemma~\ref{lem:stars}, the only point $\sum_i [\sy
+a_i^+(\bar c_{\alpha_i})]$ satisfying $V$ has the image $\sum_j [\sy
+d_j^+(\bar c_{\alpha_{\varphi(j)}})]$. By Lemma~\ref{lem:caps}(1), the cap
+test $\Lambda(1/N, t)$ with $t_j := \bar c_{\beta_j}$ passes the only
+point $\sum_j [\sy d_j^+(\bar c_{\beta_j})]$ satisfying $W$, and it meets
+the image in a scalar of augmentation $\frac1N \bigl|\{j :
+\alpha_{\varphi(j)} = \beta_j\}\bigr|$. By~$(*)$, $\alpha_{\varphi(j)} =
+\beta_j$ for every $j$, and $f$ is the series of a linking, which is a
+proof net. These are seven interpretations, by types generated by one
+point, or by two in~(4). \qed
+
+\paragraph{Proof of Corollary~\ref{cor:exact-focus}.} (1) A scalar that
+$\Fe$ accepts has the augmentation $1$. Let $u$ be the series of a proof
+net. No clause of $u$, of a test of $\mathcal{T}_\Gamma$ or of a
+switching test has a plain term, and all their literals are on $R$, so an
+accepted interaction of $u$ and such a test links all its expressions and
+has the residual $\emptyconf$. Hence such a test $x$ meets $u$ in $\aug(x
+\circ u) \, \emptyconf$, which is $\emptyconf$ by
+Proposition~\ref{prop:finite-tests}. Conversely, let $u$ pass these
+tests. Then it passes them at $\Fone$, and by
+Proposition~\ref{prop:finite-tests} it suffices to show that $u$ has no
+plain term. Let $E$ be a clause of $u$ with a plain term. The base test
+$\Lambda(\lambda, y)$ has positive weights and variable arguments, so, by
+Lemma~\ref{lem:stars}, $E$ has one choice of caps, whose capping is
+solvable, with the weight $u(E) \lambda^E > 0$ and the residual $E$
+without its literals: the configuration of the plain terms of $E$, which
+is not $\emptyconf$. All coefficients are nonnegative, so
+$\Lambda(\lambda, y) \circ u$ has a nonzero coefficient at this
+configuration, and it is not $\emptyconf$.
+
+(2) By~(1), the points satisfying $\pol(X)$ are the series of the proof
+nets. The set $\mathcal{T}_\Gamma$ has at most $3n + 9$ tests, and a
+switching chooses a premise of each of the $p$ pars, so there are at most
+$2^p$ switching tests. As $\pol(X)$ is closed, $\ival{\pol(X)}{\pol(X)}$
+is a \tgt\ type, with the tests $\pol(\pol(X)) = \cl(X)$. \qed
+
+\paragraph{Proof of Theorem~\ref{thm:later}(6).} The series of a proof
+net is a uniform point (Lemma~\ref{lem:nets-uniform}). Conversely, let
+$f$ be a uniform point. In the seven interpretations of the proof of
+Theorem~\ref{thm:later}(5), the points satisfying $W$ and the tests that
+the proof meets them with have no plain terms, and each such test meets
+each such point in a scalar of augmentation $1$. As in the proof of
+Corollary~\ref{cor:exact-focus}(1), this scalar is $\emptyconf$, so these
+tests satisfy $\pol(W)$ at $\Fe$ too, and~$(*)$, at $\Fe$, makes each of
+them meet the image in $\emptyconf$, of augmentation $1$. So that proof
+applies to $f$ as soon as $f$ has no plain term. Let $E$ be a clause of
+$f$ with a plain term, and take the interpretation of its step~(1). By
+Lemma~\ref{lem:stars}, the only point $v$ satisfying $V$ has the image $f
+\circ v = \sum_{E'} f(E') \, \mathrm{out}(E')$, and the plain terms of
+$E$ stay in $\mathrm{out}(E)$, whose literals are on $R'$. By
+Lemma~\ref{lem:stars} again, the cap test $\Lambda(1/m, y)$ of that step
+meets $f \circ v$ in a series whose coefficient at the configuration of
+the plain terms of $E$ is at least $f(E) \, m^{-k} > 0$, where $k$ is the
+number of literals of $\mathrm{out}(E)$. As this configuration is not
+$\emptyconf$, this contradicts~$(*)$. \qed
