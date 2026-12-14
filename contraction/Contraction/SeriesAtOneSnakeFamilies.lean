@@ -127,23 +127,15 @@ theorem snake_second_series (X : SignedInterface B) :
       (T.evaluation_clause_bound X 0 1)
   rw [hw,hc,portSeries_add,← present_port,← present_port]
   congr 1
-  · unfold Tagged.layoutSeries
-    apply present_congr_of_ne_zero
-    intro b _
-    change Configuration.mk
-      [Item.literal ⟨(X.sign b).flip,(Tagged.stepPerm 0,T.left b.1),.var 0⟩,
-       Item.literal ⟨X.sign b,(Tagged.stepPerm 1,T.left b.1),.var 0⟩] = _
-    rw [Tagged.stepPerm_zero,Tagged.stepPerm_one]
-    rfl
-  · unfold Tagged.layoutSeries
-    apply present_congr_of_ne_zero
-    intro b _
-    change Configuration.mk
-      [Item.literal ⟨X.sign b,(Tagged.stepPerm 0,T.right (T.left b.1)),.var 0⟩,
-       Item.literal ⟨(X.sign b).flip,(Tagged.stepPerm 0,T.right (T.right b.1)),.var 0⟩] = _
-    rw [Tagged.stepPerm_zero]
-    apply Configuration.mk_perm
-    exact List.Perm.swap _ _ []
+  unfold Tagged.layoutSeries
+  apply present_congr_of_ne_zero
+  intro b _
+  change Configuration.mk
+    [Item.literal ⟨X.sign b,(Tagged.stepPerm 0,T.right (T.left b.1)),.var 0⟩,
+     Item.literal ⟨(X.sign b).flip,(Tagged.stepPerm 0,T.right (T.right b.1)),.var 0⟩] = _
+  rw [Tagged.stepPerm_zero]
+  apply Configuration.mk_perm
+  exact List.Perm.swap _ _ []
 
 /-- Exact execution of the central three arrows of the first snake.
 The outer unitors have not yet been cancelled. -/
