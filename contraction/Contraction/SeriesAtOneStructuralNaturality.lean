@@ -53,7 +53,7 @@ theorem compose_right_transport [DecidableEq B]
         (fun s => s ∈ (Y.tagged 1).ports)) = _
     rw [e.series_tag, Tagged.stepPerm_zero, Tagged.stepPerm_one]
     change execute (F.1 + e.series 1 2) _ = portSeries p (portSeries q F.1) at h
-    rw [h, portSeries_comp, portSeries_comp] <;> rfl
+    rw [h, portSeries_comp, portSeries_comp]; rfl
 
 /-- Precomposition in the fixed-copy category acts on input heads
 by the inverse structural port map, fixing all output heads. -/
@@ -91,7 +91,7 @@ theorem compose_left_transport [DecidableEq B]
         (fun s => s ∈ (Y.tagged 1).ports)) = _
     change execute (e.series 0 1 + (Tagged.shiftRight F).1) _ =
       portSeries p (portSeries q (portSeries (Tagged.tagPerm Tagged.stepPerm) F.1)) at h
-    rw [h, portSeries_comp, portSeries_comp, portSeries_comp] <;> rfl
+    rw [h, portSeries_comp, portSeries_comp, portSeries_comp]; rfl
 
 end PortIso
 
