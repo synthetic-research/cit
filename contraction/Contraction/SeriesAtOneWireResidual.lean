@@ -128,6 +128,7 @@ theorem survivor_selected (p : CentrePosition P Q A δ c) :
   classical
   unfold survivor
   rw [dite_eq_left p.2]
+  rfl
 
 theorem survivor_unselected (p : ℕ)
     (hp : ¬ ∃ a : Literal Symbol,
