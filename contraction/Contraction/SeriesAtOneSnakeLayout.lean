@@ -1,4 +1,4 @@
-import Contraction.SeriesAtOneDuality
+import Contraction.SeriesAtOneTensorPorts
 import Contraction.SeriesAtOneWirePaths
 import Mathlib.Tactic.FinCases
 
