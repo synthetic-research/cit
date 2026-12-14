@@ -23,6 +23,8 @@ import Contraction.Translation.Occurrences
 import Contraction.Translation.Interactions
 import Contraction.Translation.Execution
 import Contraction.WeightedHiding.Weights
+import Contraction.WeightedHiding.Support
+import Contraction.LiftingObstruction
 import Contraction.WeightedHiding.Frames
 import Contraction.WeightedHiding.Adequacy
 import Contraction.SymmetricHiding.Decomposition
