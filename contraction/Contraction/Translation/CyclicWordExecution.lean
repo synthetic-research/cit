@@ -71,8 +71,8 @@ def orbitFibreEquiv (P : ι → Clause Symbol) (A : Symbol → Prop)
   toFun z := ⟨⟨z.val, orbit_accepted P A w z⟩,
     (wordClass_eq_iff P A _ _).mpr z.property.symm⟩
   invFun z := ⟨z.val.val, ((wordClass_eq_iff P A z.val w).mp z.property).symm⟩
-  left_inv z := Subtype.ext rfl
-  right_inv z := Subtype.ext (Subtype.ext rfl)
+  left_inv _z := Subtype.ext rfl
+  right_inv _z := Subtype.ext (Subtype.ext rfl)
 
 variable {k : Type*}
 
