@@ -1,4 +1,4 @@
-import Contraction.SeriesAtOneWireResidual
+import Contraction.SeriesAtOneWireMatching
 import TranscendentalSyntax.Execution.Trees
 
 /-!
@@ -140,6 +140,79 @@ theorem expandStar_admissible (P : I → Clause Symbol) (Q : J → Clause Symbol
     rw [expansionPos_at L m]
     exact expandStar_centre_literal P Q i L k _ _ (ha m)
   · exact expandStar_leaf_literal P Q i L k m _ (hb m)
+
+
+/-- If the leaf list covers exactly the selected centre positions,
+and each leaf's only selected position is k, the star is closed. -/
+theorem expandStar_complete (P : I → Clause Symbol) (Q : J → Clause Symbol)
+    (A : Symbol → Prop) (i : I) (L : List (ℕ × J)) (k : ℕ)
+    (hcover : ∀ p a, (P i)[p]? = some (Item.literal a) → A a.symbol →
+      ∃ n : Fin L.length, (L[n.val]).1 = p)
+    (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k) :
+    (expandStar i L k).Complete (Sum.elim P Q) A .closed := by
+  intro o a ha hs
+  change A a.symbol at hs
+  obtain ⟨x, hx, hitem⟩ := Interaction.item_eq_some.1 (Interaction.literal_eq_some.1 ha)
+  cases o with
+  | mk inst pos =>
+    cases inst with
+    | zero =>
+      change (expandStar i L k).instances[0]? = some x at hx
+      rw [expandStar_centre] at hx
+      cases hx
+      obtain ⟨n, hn⟩ := hcover pos a hitem hs
+      rw [← hn]
+      exact (expandStar_linked i L k n).left_mem_endpoints
+    | succ n =>
+      have hlt := (List.getElem?_eq_some_iff.1 hx).1
+      change n + 1 < (expandStar i L k).instances.length at hlt
+      rw [expandStar_length] at hlt
+      let m : Fin L.length := ⟨n, by omega⟩
+      change (expandStar i L k).instances[m.val + 1]? = some x at hx
+      rw [expandStar_leaf i L k m] at hx
+      cases hx
+      have he := hpos (L[m.val]).2 pos a hitem hs
+      rw [he]
+      exact (expandStar_linked i L k m).right_mem_endpoints
+
+/-- The inverse construction is accepted if the selected leaf
+arguments are fresh variables and the list covers the centre.
+The proof invokes the native link principal-unifier theorem; it
+does not assume solvability of the constructed star. -/
+theorem expandStar_accepted (P : I → Clause Symbol) (Q : J → Clause Symbol)
+    (A : Symbol → Prop) (i : I) (L : List (ℕ × J)) (k : ℕ)
+    (a b : Fin L.length → Literal Symbol)
+    (hinj : Function.Injective (fun n : Fin L.length => (L[n.val]).1))
+    (ha : ∀ n, (P i)[(L[n.val]).1]? = some (Item.literal (a n)))
+    (hb : ∀ n, (Q (L[n.val]).2)[k]? = some (Item.literal (b n)))
+    (hs : ∀ n, A (a n).symbol) (hc : ∀ n, (a n).Complementary (b n))
+    (harg : ∀ n, (b n).arg = Term.var 0)
+    (hcover : ∀ p a, (P i)[p]? = some (Item.literal a) → A a.symbol →
+      ∃ n : Fin L.length, (L[n.val]).1 = p)
+    (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k) :
+    (expandStar i L k).Accepted (Sum.elim P Q) A .closed := by
+  refine ⟨expandStar_admissible P Q A i L k a b hinj ha hb hs hc, ?_,
+    expandStar_complete P Q A i L k hcover hpos⟩
+  let number := fun n : Fin L.length => n.val + 1
+  have hnumber : Function.Injective number := by
+    intro n m he
+    apply Fin.ext
+    change n.val + 1 = m.val + 1 at he
+    omega
+  have hp := slotLeafSubst_principal_of_links (Sum.elim P Q) (expandStar i L k) 0 k
+    number (fun n => (L[n.val]).1) a b hnumber (fun n => Nat.succ_ne_zero n.val)
+    (fun n => expandStar_centre_literal P Q i L k _ _ (ha n))
+    (fun n => expandStar_leaf_literal P Q i L k n _ (hb n)) harg
+    (fun e he => by
+      obtain ⟨n, hn, rfl⟩ := List.mem_map.1 he
+      let m : Fin L.length := ⟨n, List.mem_range.1 hn⟩
+      refine ⟨m, Or.inl ?_⟩
+      change expansionLink L k m.val = _
+      unfold expansionLink
+      rw [expansionPos_at L m])
+    (expandStar_linked i L k)
+  exact ⟨_, hp.1⟩
+
 
 end SeriesAtOne
 end Contraction
