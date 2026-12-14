@@ -48,3 +48,4 @@ import Contraction.SeriesAtOneCategory
 import Contraction.SeriesAtOneTensorPorts
 import Contraction.SeriesAtOneIndependent
 import Contraction.SeriesAtOneTensorInterchange
+import Contraction.SeriesAtOneStructuralWires
