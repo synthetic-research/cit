@@ -1,2 +1,741 @@
 % Part B writes this file.
-\section{The execution formula}\label{sec:execution}
+% Macros of Paper I used by this part, provided here (reported to the
+% coordinator): complementarity, the occurrences and linked occurrences of an
+% interaction, and a link.
+\providecommand{\dual}{\mathrel{\bowtie}}
+\providecommand{\occ}{\operatorname{occ}}
+\providecommand{\linked}{\operatorname{linked}}
+\providecommand{\lk}[1]{\mathrel{\overset{#1}{\text{---}}}}
+
+% ===========================================================================
+\section{The execution formula}\label{sec:execution}\label{sec:correspondence}
+% ===========================================================================
+
+What does the formula compute? Section~\ref{sec:contraction} showed what
+one of its factors does: $e^{\D_B}$ sums the contractions of a
+configuration along all its solvable matchings on $B$
+(Proposition~\ref{prop:matching}). Execution in~\PaperI\ is defined in
+other terms, by interactions: copies of clauses joined by links, kept when
+they are connected, solvable and link every required occurrence, and
+counted up to isomorphism. The smallest example already shows how the two
+descriptions meet.
+
+Execute the clause $[\sy b^+, \sy b^-]$ on $\sy b$ under completeness, so
+that both of its literals must be linked. In $n$ copies of the clause, a
+complete matching links the $\sy b^+$ of each copy to the $\sy b^-$ of one
+copy, the same or another, and each $\sy b^-$ once: it is a permutation of
+the $n$ copies, and each of the $n!$ permutations leaves the empty
+residual. With $S := z \, [\sy b^+, \sy b^-]$ and the factor $1/n!$ of the
+exponential,
+\begin{leftdisplay}
+\E_{\sy b}\bigl[e^S\bigr] &= \sum_{n \geq 0} \frac{z^n}{n!} \, n! \,
+  \emptyconf = \frac{1}{1 - z} \, \emptyconf, &
+S_{\sy b} &= \log \frac{1}{1 - z} \, \emptyconf
+  = \sum_{k \geq 1} \frac{z^k}{k} \, \emptyconf .
+\end{leftdisplay}
+The connected interactions are those whose permutation is a single cycle:
+one class of \emph{$k$-cycles} for each $k \geq 1$, the $1$-cycle being one
+copy whose $\sy b^+$ is linked to its own $\sy b^-$. The automorphisms of a
+$k$-cycle are its $k$ rotations. So the coefficient $1/k$ of $z^k$ is the
+weight $1$ of the $k$-cycle divided by the order of its automorphism group.
+
+Why does the logarithm keep exactly the cycles, and with these weights?
+This is the exponential formula, in its oldest case. A permutation of a
+finite set splits in one way into cyclic permutations of the blocks of a
+partition of the set, and a set of $k$ elements has $(k - 1)!$ cyclic
+permutations; with the factor $x^n / n!$ for a set of $n$ elements,
+\begin{leftdisplay}
+\sum_{n \geq 0} n! \, \frac{x^n}{n!}
+  = \exp\Bigl(\sum_{k \geq 1} (k - 1)! \, \frac{x^k}{k!}\Bigr).
+\end{leftdisplay}
+In general, when every structure on a finite set splits in one way into
+connected structures on the blocks of a partition, the exponential
+generating series of all structures is the exponential of the series of
+the connected ones \cite[Ch.~5]{StanleyEC2}. The factor $1/n!$ divides by
+the $n!$ numberings of the points; a structure with $a$ automorphisms has
+$n!/a$ distinct numberings, so each structure, up to isomorphism, counts
+with the weight $1/a$. Execution adds unification to this picture: the
+points are copies of clauses, the structures are solvable matchings, and
+each connected piece must be solvable and complete on its own. The
+correspondence theorem below says that nothing else changes.
+
+% ---------------------------------------------------------------------------
+\subsection{Expectation and execution}
+% ---------------------------------------------------------------------------
+
+Each of the four steps of the formula is one operation of the algebra.
+
+\begin{definition}[Expectation and execution]\label{def:execution}
+For a set of symbols $B$ and a requirement set $R$, the \emph{expectation}
+on $\series{\Lam}$ is
+\begin{leftdisplay}
+\E_{B,R}[F] &:= \cp_{B,R} \, e^{\D_B} F, &
+\E_{B,O} &:= \E_{B,\Req(O)},
+\end{leftdisplay}
+for a set of obligations $O$, and $\E_B := \cp_B \, e^{\D_B}$ under
+completeness, on $\series{\Lam}$ and on $\series{\Alg}$. An
+\emph{algebraic programme} is a pair $(S, O)$ of a series
+$S \in z\series{\Lam}$ and a set of obligations $O$. Its \emph{execution}
+on $B$ is the algebraic programme
+\begin{leftdisplay}
+(S, O)_B := \bigl(\log \E_{B,O}\bigl[e^S\bigr], \; O\bigr).
+\end{leftdisplay}
+When $O$ is fixed we write $S_B := \log \E_{B,O}[e^S]$, and under
+completeness $S_B := \log \E_B[e^S]$, also for $S \in z\series{\Alg}$.
+Algebraic programmes add by $(S, O) + (T, O') := (S + T, O \cup O')$.
+\end{definition}
+
+Read from the inside: $e^S$ takes any number of copies of each clause, $k$
+copies of a clause of weight $w$ with the factor $w^k / k!$; $e^{\D_B}$
+contracts every solvable matching on $B$ once
+(Proposition~\ref{prop:matching}); $\cp_{B,R}$ keeps the matchings that
+link every required occurrence; and the logarithm keeps the connected ones
+(Theorem~\ref{thm:correspondence}). The last step is about the interactions
+behind the configurations: on configurations themselves, the logarithm does
+not select connected ones (Remark~\ref{rem:flattening}). Execution keeps
+the obligations, and $S_B = \log \E_{B,O}[e^S]$ is a definition, not a
+law; the laws of composition are the subject of
+Section~\ref{sec:composition}.
+
+Under completeness and without variables, the formula has the form of
+Costello's $\Gamma(\Phi, S) = \hbar \log(\exp(\hbar\partial_\Phi)
+\exp(S/\hbar))$ at $\hbar = 1$, followed by evaluation at zero
+\cite[Def.~6.6.1]{Costello2007}: the renormalisation group flow of
+perturbative quantum field theory, which takes an effective action at one
+scale to the effective action at another \cite[\S1.3]{Costello2007}.
+Costello assumes $S$ at least cubic modulo $\hbar$; here the grading by $z$
+does that work, by the next proposition.
+
+\begin{proposition}[Expectation of a configuration]\label{prop:expectation}
+The expectation $\E_{B,R}$ is linear over $\field[\![z]\!]$, keeps the
+degree in $z$, satisfies $\E_{B,R}[1] = 1$, and for a labelled
+configuration $K$
+\begin{leftdisplay}
+\E_{B,R}[K] = \sum_M \ctr{K}{M},
+\end{leftdisplay}
+over the solvable matchings $M$ on $B$ that contain every occurrence of $K$
+required on $B$ relative to $R$. So $\E_{B,R}[e^S] \in 1 + z\series{\Lam}$
+for $S \in z\series{\Lam}$, and $S_B$ is a well-defined element of
+$z\series{\Img_{B,R}}$. Under completeness on $\Alg$, the sum runs over the
+\emph{complete} solvable matchings on $B$, those that contain every literal
+on $B$, and $S_B \in z\series{\Free{B}}$.
+\end{proposition}
+% status: partly Lean: under completeness on the unlabelled algebra,
+% Contraction.expectationMap_ofFamily, Contraction.coeff_expectation,
+% Contraction.expectation_map_mul, Contraction.expectation_one and
+% Contraction.isFreeSeries_hide, at main 5614c167; by hand: the labelled form
+% for every requirement set, proof in the paper; computed, check L1 of
+% Appendix A
+
+\begin{proof}
+The operator $\D_B$ is locally nilpotent and $\D_B 1 = 0$, so $e^{\D_B}$
+is defined on each configuration and fixes $1$; it acts coefficientwise,
+and so does $\cp_{B,R}$. This gives the linearity, the degree and
+$\E_{B,R}[1] = 1$. By Proposition~\ref{prop:matching}, $e^{\D_B} K$ is the
+sum of $\ctr{K}{M}$ over the solvable matchings $M$ on $B$. The positions
+of $\ctr{K}{M}$ are those of $K$ outside the pairs of $M$, with their
+labels, so it has no required occurrence on $B$ exactly when $M$ contains
+every required occurrence of $K$. So $\E_{B,R}[e^S]$ is $1$ plus a series
+of positive degree with coefficients in the subalgebra $\Img_{B,R}$
+(Proposition~\ref{prop:closure}(1)), and its logarithm is a series of
+positive degree with coefficients in $\Img_{B,R}$. Under completeness on
+$\Alg$ the required occurrences are the literals on $B$, and a substitution
+keeps literals and their symbols, so $\ctr{K}{M}$ is free of $B$ exactly
+when $M$ contains every literal on $B$.
+\end{proof}
+
+Requirement is read on labels, and contraction keeps them, so the
+proposition needs no hypothesis relating the labels to the obligations.
+When the labels are forgotten, completeness is what remains.
+
+\begin{corollary}[Completeness forgets labels]\label{cor:closure-forgets}
+Let $L$ be a set of labels in which every literal on $B$ lies in $R$, and
+let $F \in \series{\Lam_L}$ and $S \in z\series{\Lam_L}$ be series of
+configurations that satisfy \textup{(W1)}. Then
+\begin{leftdisplay}
+\Forget\bigl(\E_{B,R}[F]\bigr) &= \E_B[\Forget F], &
+\Forget\bigl(\log \E_{B,R}[e^S]\bigr) &= (\Forget S)_B .
+\end{leftdisplay}
+In particular, for every $S \in z\series{\Alg}$, the execution of $S$ on
+$B$ under completeness is $\Forget$ of the execution under completeness of
+$\iota S$, which is $S$ labelled by itself.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The configurations of $F$ and of $e^S$, and those that $\D_B$ reaches from
+them, satisfy (W1) and have their labels in $L$, since products and
+contraction keep both. On them $\Forget \circ \D_B = \D_B \circ \Forget$,
+by Proposition~\ref{prop:forget}, and $\Forget \circ \cp_{B,R} = \cp_B
+\circ \Forget$, by Proposition~\ref{prop:closure}(3). The map $\Forget$ is
+an algebra homomorphism (Proposition~\ref{prop:polynomial}), so it commutes
+with the exponential and the logarithm. Under completeness every literal
+lies in $R$, and $\iota$ is a homomorphism with $\Forget \circ \iota$ the
+identity.
+\end{proof}
+
+So the unlabelled algebra $\Alg$ with its execution under completeness is
+the image of $\Lam$ under completeness. The statements below are made on
+$\Lam$, and their forms under completeness on $\Alg$ follow by this
+corollary; where a statement is proved in Lean, it is the form under
+completeness on $\Alg$.
+
+% ---------------------------------------------------------------------------
+\subsection{Programmes and interactions}
+% ---------------------------------------------------------------------------
+
+Which objects of~\PaperI\ do the coefficients count? A programme there is a
+collection of labelled clauses, each with a weight, a degree and a group of
+symmetries, together with a set of obligations. The groups record how a
+clause may be turned round: they arise when the output of one execution is
+kept for the next, as the automorphisms of its interactions. We recall the
+definitions in the names and notation of~\PaperI, with one change: here a
+weight lies in the field $\field$, so that a programme has a series. We
+write $\Rcat$ for the groupoid of labelled lists of~\PaperI: its morphisms
+are the bijections of positions that carry a labelled list to a variant of
+another, and the automorphisms $\Aut_{\Rcat}(L)$ of a labelled list $L$
+are its \emph{symmetries}.
+
+\begin{definition}[Programmes]\label{def:programme}
+A \emph{programme} $X$ is a programme of~\PaperI\ (Definition
+``Programmes'') with its weights in $\field$:
+\begin{enumerate}
+\item a groupoid, also written $X$, whose hom-sets are finite;
+\item a functor $p \colon X \to \Rcat$, which gives each object $x$ a
+  labelled list $p(x)$, satisfying \textup{(W1)}, and each morphism a
+  bijection of positions;
+\item a \emph{weight} $w(x) \in \field$ and a \emph{degree}
+  $n(x) \geq 1$ for each object $x$, equal on isomorphic objects;
+\item a set $\ob(X)$ of expressions, its \emph{obligations}, which
+  contains every label of every $p(x)$.
+\end{enumerate}
+A \emph{skeletal presentation} $(L, O, w, G)$ (\PaperI, Definition
+``Presentations'') consists of labelled lists $L_j$, indexed by any set
+$J$, with weights $w_j$ and degrees $n_j$, finite groups $G_j$ with
+homomorphisms $p_j \colon G_j \to \Aut_{\Rcat}(L_j)$, and a set $O$ of
+obligations that contains every label; it is the programme with the
+objects $j$, the automorphisms $G_j$ of $j$, and no morphism between
+distinct indices. Every programme has one, with one index in each class
+of objects. The programme $X$ is \emph{finite in each degree} when it has
+finitely many classes of objects of each degree, and its \emph{series} is
+then
+\begin{leftdisplay}
+\mu(X) := \sum_{j \in J} \frac{w_j}{\lvert G_j \rvert} \, z^{n_j} \, K_j
+  \;\in\; z\series{\Lam},
+\end{leftdisplay}
+for a skeletal presentation of $X$ with one index in each class, where
+$K_j$ is the labelled configuration of $L_j$. The \emph{sum} $X + Y$ is
+the disjoint union, with $\ob(X + Y) := \ob(X) \cup \ob(Y)$, and $\zs$ is
+the empty programme.
+\end{definition}
+
+The series does not depend on the presentation, since isomorphic objects
+have variant lists and isomorphic automorphism groups, and $\mu(X + Y) =
+\mu(X) + \mu(Y)$. The homomorphism $p_j$ need not be injective: an element
+of $G_j$ may move no position, and it still counts in $\lvert G_j \rvert$
+(Remark~\ref{rem:kernels}).
+
+Every series $S \in z\series{\Lam}$ of configurations that satisfy (W1)
+is the series of a programme with trivial groups: take one index for each
+clause $(n, K)$ of $S$, with a representative of $K$, the degree $n$ and
+the weight $s_{n, K}$, and the labels of $S$ as obligations. A
+\emph{weighted plain programme} has trivial groups, lists labelled by
+themselves, any weights in $\field$ and any degrees, and its expressions as
+obligations; with weights and degrees $1$ it is a plain programme
+of~\PaperI. A programme is \emph{under completeness} when every literal has
+a partner among its obligations, as $X^{\mathrm{cp}}$ has, the programme
+$X$ with the obligations $f^+(x)$ and $f^-(x)$ added for every symbol $f$
+(\PaperI, Definition ``The two completions''); then every occurrence on
+the executed symbols is required. The series of a weighted plain programme
+under completeness is $\iota$ of a series of $\Alg$, the configurations of
+its lists with their weights and degrees, and by
+Corollary~\ref{cor:closure-forgets} executing it is executing that series
+under completeness in $\Alg$. Sums of programmes under completeness are
+under completeness.
+
+\begin{definition}[Interactions and execution, after~\PaperI]%
+\label{def:interaction}\label{def:residual-programme}
+Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.
+\begin{enumerate}
+\item An \emph{interaction} $\Gamma$ over $X$ has a finite nonempty set
+  $V_\Gamma$ of \emph{instances}, an object $x_v$ of $X$ at each instance
+  $v$, and a set $M_\Gamma$ of \emph{links}. An \emph{occurrence}
+  $o = (v, r)$ is a position $r$ of $p(x_v)$; its \emph{value} $e_o$ is the
+  value of $p(x_v)$ at $r$ with each variable $y$ renamed $y_v$, and its
+  \emph{label} $\ell_o$ is the label there. A link $o \lk{} o'$ is a set of
+  two occurrences, distinct links are disjoint, and $\occ(\Gamma)$ and
+  $\linked(\Gamma)$ are the sets of the occurrences and of the linked ones.
+  A link between the values $f^s(t)$ and $f^{\bar s}(u)$ gives the equation
+  $t \eqd u$, and $E(\Gamma)$ is the set of these equations.
+\item $\Gamma$ is \emph{admissible on $B$} when $\ell_o \dual \ell_{o'}$
+  and $\sym(\ell_o) \in B$ for every link $o \lk{} o'$; \emph{connected}
+  when every two instances are joined by a path of links; \emph{solvable}
+  when $E(\Gamma)$ has a unifier; \emph{complete on $B$ relative to $O$}
+  when every occurrence $o$ \emph{required} on $B$ relative to $O$, that
+  is, with $\ell_o \in \Req_B(O)$, is linked; and \emph{accepted on $B$
+  relative to $O$} when it is all four.
+\item A solvable $\Gamma$ has the \emph{residual}, the labelled list of its
+  unlinked occurrences,
+  \begin{leftdisplay}
+  \res(\Gamma) := \bigl(\, (e_o[\theta_\Gamma] \mid \ell_o) \,\bigr)_{o
+    \in \occ(\Gamma) \setminus \linked(\Gamma)},
+  \end{leftdisplay}
+  for a principal unifier $\theta_\Gamma$ of $E(\Gamma)$, and every
+  $\Gamma$ has the \emph{weight} and the \emph{degree}
+  \begin{leftdisplay}
+  w(\Gamma) &:= \prod_{v \in V_\Gamma} w(x_v), &
+  n(\Gamma) &:= \sum_{v \in V_\Gamma} n(x_v).
+  \end{leftdisplay}
+\item An \emph{isomorphism} $(\phi, g) \colon \Gamma \to \Gamma'$ is a
+  bijection $\phi \colon V_\Gamma \to V_{\Gamma'}$ with a morphism
+  $g_v \colon x_v \to x'_{\phi(v)}$ of $X$ at each instance, whose
+  \emph{occurrence map} $(v, r) \mapsto (\phi(v), p(g_v)(r))$ carries the
+  links of $\Gamma$ onto those of $\Gamma'$. A \emph{class} is an
+  isomorphism class, and $\Aut\Gamma$ is the group of the isomorphisms of
+  $\Gamma$ onto itself.
+\item The \emph{interaction groupoid} $\Igr_{B,O}(X)$ has the interactions
+  accepted on $B$ relative to $O$ as objects and their isomorphisms as
+  morphisms, and $\Igr_B(X) := \Igr_{B, \ob(X)}(X)$.
+\item The \emph{execution} of $X$ on $B$ is the programme $X_B :=
+  \Igr_B(X)$, with the functor $\res$, the weights $w(\Gamma)$, the degrees
+  $n(\Gamma)$ and the obligations $\ob(X)$. A skeletal presentation of
+  $X_B$, with one interaction $\delta_\kappa$ in each class $\kappa$, is a
+  \emph{residual programme}. The \emph{groupoid weight} of an accepted
+  interaction $\Gamma$ is $w(\Gamma) / \lvert\Aut\Gamma\rvert$.
+\end{enumerate}
+\end{definition}
+
+The links $M_\Gamma$ form a matching of the occurrences, in the sense of
+graphs; loops, links between two occurrences of one instance, and parallel
+links are allowed. By~\PaperI\ (Lemma ``Transport'' and Proposition ``The
+residual functor''), $\Igr_{B,O}(X)$ is a groupoid with finite hom-sets;
+an interaction isomorphic to an accepted one is accepted; the residual is
+a functor to $\Rcat$, which sends an isomorphism to the restriction of its
+occurrence map; another choice of $\theta_\Gamma$ changes $\res(\Gamma)$
+into a variant; and weights and degrees are constant on classes. In
+particular $\Aut\Gamma$ acts on the positions of $\res(\Gamma)$ by
+symmetries, and $X_B$ is a programme with $\ob(X_B) = \ob(X)$, whose labels
+are labels of $X$. When the groups are trivial, an isomorphism is a
+bijection of instances that keeps their objects and carries links onto
+links, positions included. In the proofs we also use the empty interaction,
+with no instance, and interactions that are not connected, with the same
+definitions.
+
+If $X$ is finite in each degree, so is $X_B$. An interaction of degree $n$
+has at most $n$ instances, and composing with isomorphisms
+$g_v \colon x_v \to x'_v$ makes it isomorphic to one whose objects lie in
+a fixed finite set of representatives of the classes of degree at most
+$n$; such an interaction has finitely many possible sets of links. The
+series of $X_B$ sums the groupoid weights, where $\res(\Gamma)$ also
+denotes the labelled configuration of the residual:
+\begin{leftdisplay}
+\mu(X_B) = \sum_{[\Gamma]} \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \,
+  z^{n(\Gamma)} \, \res(\Gamma),
+\end{leftdisplay}
+over the classes of $\Igr_B(X)$. The coefficient of a labelled
+configuration $K$ is the sum of the groupoid weights of the classes with
+residual $K$: the cardinality of the part of the interaction groupoid over
+$K$, weighted.
+
+% ---------------------------------------------------------------------------
+\subsection{Each coefficient counts interactions}
+% ---------------------------------------------------------------------------
+
+The series of the execution, computed from the interactions, and the
+execution of the series, computed in the algebra, agree.
+
+\begin{theorem}[Correspondence]\label{thm:correspondence}
+Let $X$ be a programme finite in each degree, $B$ a set of symbols and $O$
+a set of expressions. Then
+\begin{leftdisplay}
+\log \E_{B,O}\bigl[e^{\mu(X)}\bigr] = \sum_{[\Gamma]}
+  \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
+  \res(\Gamma),
+\end{leftdisplay}
+summed over the classes of $\Igr_{B,O}(X)$. In particular, with
+$O = \ob(X)$, the square
+\[
+\begin{tikzcd}[column sep=7em, row sep=2.6em]
+X \arrow[r, mapsto, "\text{execute on } B"] \arrow[d, mapsto, "\mu"']
+  & X_B \arrow[d, mapsto, "\mu"] \\
+\mu(X) \arrow[r, mapsto, "{\log \E_{B,\ob(X)}[e^{(\cdot)}]}"']
+  & \mu(X_B) = \mu(X)_B
+\end{tikzcd}
+\]
+commutes: the series of the execution is the execution of the series.
+\end{theorem}
+% status: partly Lean: under completeness, for unlabelled programmes with
+% trivial groups and their own clauses as labels,
+% Contraction.Family.hide_programme, at main 5614c167, by the labelled
+% exponential formula in place of Lemma lem:components(2) and (3); by hand:
+% labelled programmes with groups and every set of obligations, proof in
+% Appendix B.2; computed, checks C1 to C3, C7, C8 and L4 of Appendix A
+
+The theorem needs no condition relating the labels to $O$: requirement is
+read on labels, and contraction keeps them. Its proof, in
+Appendix~\ref{app:proofs-execution}, combines the two counts of the opening example.
+First, $e^{\mu(X)}$ is a sum over the families $m = (m_j)_j$ of numbers of
+copies, and the numbered copies carry the factor $1 / \lvert H_m \rvert$,
+where $H_m := \prod_j G_j \wr \mathfrak{S}_{m_j}$ is the group that
+renumbers the copies of each clause and turns each copy by its group
+(Lemma~\ref{lem:copies}). By Proposition~\ref{prop:expectation},
+$\E_{B,O}[e^{\mu(X)}]$ then sums over the solvable interactions on these
+copies that are admissible and complete on $B$. The key lemma is
+orbit--stabiliser: $H_m$ acts on these interactions, its orbits are the
+classes, and the stabiliser of $\Gamma$ is $\Aut\Gamma$
+(Lemma~\ref{lem:orbits}), so that for every function $\psi$ constant on
+classes
+\begin{leftdisplay}
+\frac{1}{\lvert H_m \rvert} \sum_{V_\Gamma = V_m} \psi(\Gamma)
+  = \sum_{[\Gamma]} \frac{\psi(\Gamma)}{\lvert\Aut\Gamma\rvert}.
+\end{leftdisplay}
+Second, an interaction is solvable and complete exactly when its connected
+components are, and with $c_\kappa$ components in each class $\kappa$ its
+automorphism group has the order
+$\prod_\kappa c_\kappa! \, \lvert\Aut\kappa\rvert^{c_\kappa}$
+(Lemma~\ref{lem:components}). This is the exponential formula: the sum
+over all classes is the exponential of the sum over the connected ones,
+and the logarithm gives the theorem. Its first consequence is that an
+execution depends on a programme only through its series and its
+obligations.
+
+\begin{corollary}[Presentation invariance]\label{cor:presentation}
+Let $X$ and $Y$ be programmes finite in each degree with
+$\mu(X) = \mu(Y)$ and $\ob(X) = \ob(Y)$. Then $\mu(X_B) = \mu(Y_B)$ for
+every set of symbols $B$. In particular, listing a clause twice, with
+weights $w_1$ and $w_2$, is the same as listing it once with weight
+$w_1 + w_2$; a clause can be replaced by a variant; and a clause with
+group $G$ and weight $w$ executes as one with the trivial group and weight
+$w / \lvert G \rvert$.
+\end{corollary}
+% status: partly Lean: under completeness, for unlabelled programmes with
+% trivial groups, Contraction.Family.weightedExecution_eq_of_programme_eq,
+% at main 5614c167; by hand: the rest, from Theorem thm:correspondence
+
+\begin{proof}
+By Theorem~\ref{thm:correspondence}, $\mu(X_B) = \log
+\E_{B,\ob(X)}[e^{\mu(X)}]$, which depends only on $\mu(X)$ and $\ob(X)$.
+The three changes keep both.
+\end{proof}
+
+Presentation invariance is not visible in the definition of execution:
+listing a clause twice creates new interactions, which use both copies,
+and new classes, since an isomorphism carries each instance to one whose
+object is isomorphic. Section~\ref{sec:composition} shows that
+presentation invariance determines the groupoid weights. Three remarks
+mark the limits of the theorem.
+
+\begin{remark}[Kernels count]\label{rem:kernels}
+The group of a clause of $X_B$ is kept as a group, with its action, and
+not only as the permutations of positions it induces. In the opening
+example, the plain programme $X = [\sy b^+, \sy b^-]$ requires both of its
+literals on $\sy b$, since each has a partner among its obligations, and
+the classes of $\Igr_{\sy b}(X)$ are the $k$-cycles: each has the empty
+residual and the rotation group of order $k$, which acts trivially on the
+positions of $\emptyconf$. The theorem gives $\mu(X_{\sy b}) = -\log(1 -
+z) \, \emptyconf$, with the coefficient $1/k$ in degree $k$: it needs all
+$k$ elements of each group.
+\end{remark}
+
+\begin{remark}[Flattening]\label{rem:flattening}
+The residual of a connected interaction need not be a connected
+configuration. On $\{\sy c\}$, under completeness, the clauses $[\sy a^+,
+\sy b^+, \sy c^+]$ and $[\sy c^-]$ form one connected interaction, with
+residual $[\sy a^+, \sy b^+] = [\sy a^+] \, [\sy b^+]$. So $S_B$ is not
+supported on connected configurations, and the logarithm does not select
+connected configurations: the proof splits interactions into components,
+not configurations into factors, and maps interactions into $\Lam$ only at
+the end. When $S_B$ is used again as a programme, each of its terms is one
+clause: here the clause $[\sy a^+, \sy b^+]$, of degree $2$.
+\end{remark}
+
+\begin{remark}[Infinitely many clauses of one degree]\label{rem:infinite}
+Programmes may have infinitely many classes of objects of one degree, and
+then a coefficient of an execution can be infinite: the clauses
+$[\sy a^+(t), \sy a^-(t), \sy d]$, one for each closed term $t$, each give
+an interaction on $\{\sy a\}$ with residual $[\sy d]$. Such programmes have
+no series in $z\series{\Lam}$. Giving each clause its own grading variable
+instead of $z$ restores finiteness, and the proofs go through unchanged.
+With weights that are nonnegative real numbers,
+Section~\ref{sec:composition} also evaluates at $z = 1$, with values that
+are nonnegative real numbers or $\infty$ (Corollary~\ref{cor:at-one}).
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\subsection{The flow that adds one link at a time}
+% ---------------------------------------------------------------------------
+
+Can execution be run one link at a time? Since $\D_B$ is of order two
+(Proposition~\ref{prop:order-two}), the logarithm of the heat flow
+$e^{\tau\D_B} e^S$ obeys a closed equation whose two terms are the two
+kinds of link: one inside a connected piece built so far, and one that
+joins two pieces. The first step is the derivative of an exponential: for
+$F \in z\series{\Lam}$,
+\begin{equation}\label{lem:exp-derivative}
+  \D_B\bigl(e^F\bigr) = e^F \bigl(\D_B F + \tfrac12 \fus{F}{F}_B\bigr).
+\end{equation}
+Indeed, the fusion bracket is a derivation in each argument
+(Proposition~\ref{prop:order-two}(2)), so
+$\fus{F}{F^{n-1}}_B = (n - 1) F^{n-2} \fus{F}{F}_B$, and by induction on
+$n$, from the definition of the bracket,
+\begin{leftdisplay}
+\D_B(F^n) &= \D_B(F) \, F^{n-1} + F \, \D_B(F^{n-1})
+  + \fus{F}{F^{n-1}}_B\\
+&= n F^{n-1} \, \D_B F + \tbinom{n}{2} F^{n-2} \, \fus{F}{F}_B ;
+\end{leftdisplay}
+dividing by $n!$ and summing over $n$ gives~\eqref{lem:exp-derivative}.
+
+A \emph{parameter vector} is a family $\tau = (\tau_f)_{f \in \Sym}$ of
+elements of $\field$, or of formal parameters. It defines the operator
+\begin{leftdisplay}
+\D_\tau := \sum_{f \in \Sym} \tau_f \, \D_{\{f\}},
+\end{leftdisplay}
+a finite sum on each configuration, since only finitely many symbols occur
+in it. The vector $1_B$ has $\tau_f = 1$ for $f \in B$ and $\tau_f = 0$
+otherwise, so that $\D_{1_B} = \D_B$; a scalar $\tau$ stands for the
+vector $\tau \, 1_B$ when $B$ is fixed.
+
+\begin{theorem}[Contraction flow]\label{thm:flow}
+For $S \in z\series{\Lam}$ and a parameter vector $\tau$, let
+\begin{leftdisplay}
+\Flow_\tau(S) := \log\bigl(e^{\D_\tau} e^S\bigr).
+\end{leftdisplay}
+\begin{enumerate}
+\item $\Flow_0(S) = S$, and $\Flow_\tau(\Flow_{\tau'}(S)) =
+  \Flow_{\tau + \tau'}(S)$ for all parameter vectors $\tau$ and $\tau'$
+  with values in $\field$.
+\item For a formal parameter $\tau$ and a fixed $B$, the series
+  $\Flow_\tau(S)$, with coefficients in $\Lam[\tau]$, satisfies
+  \begin{leftdisplay}
+  \frac{\partial \Flow_\tau(S)}{\partial \tau}
+    = \underbrace{\D_B \Flow_\tau(S)}_{\text{contraction}}
+    + \underbrace{\tfrac12 \fus{\Flow_\tau(S)}{\Flow_\tau(S)}_B}_{%
+      \text{fusion}}.
+  \end{leftdisplay}
+\item For every requirement set $R$, $\log \E_{B,R}[e^S] =
+  \cp_{B,R} \, \Flow_{1_B}(S)$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper; computed, check C6 of Appendix A
+% under completeness on the unlabelled algebra
+
+\begin{proof}
+Each $\D_{\{f\}}$ removes two occurrences on $f$, so $\D_\tau$ is locally
+nilpotent, and $e^{\D_\tau}$ maps each coefficient to a finite sum; it
+keeps the degree in $z$ and fixes $1$, since $\D_\tau 1 = 0$. So
+$e^{\D_\tau} e^S$ is $1$ plus a series of positive degree, and
+$\Flow_\tau(S)$ is defined.
+(1) $\Flow_0(S) = \log e^S = S$. The operators $\D_{\{f\}}$ commute with
+each other, by Proposition~\ref{prop:laws}(1), so $e^{\D_\tau}
+e^{\D_{\tau'}} = e^{\D_{\tau + \tau'}}$, and
+\begin{leftdisplay}
+\Flow_\tau\bigl(\Flow_{\tau'}(S)\bigr) = \log\bigl(e^{\D_\tau}
+  e^{\D_{\tau'}} e^S\bigr) = \Flow_{\tau + \tau'}(S).
+\end{leftdisplay}
+(2) Write $\Flow := \Flow_\tau(S)$, which is a polynomial in $\tau$ in each
+degree. Then $\partial_\tau e^\Flow = \partial_\tau (e^{\tau \D_B} e^S) =
+\D_B e^\Flow$, while $\partial_\tau e^\Flow = e^\Flow \partial_\tau \Flow$,
+since the algebra is commutative; the identity~\eqref{lem:exp-derivative},
+over $\field[\tau]$, gives the equation after division by the invertible
+$e^\Flow$.
+(3) $\cp_{B,R}$ is an algebra homomorphism
+(Proposition~\ref{prop:closure}(1)), applied coefficientwise, so it
+commutes with the logarithm: $\cp_{B,R} \Flow_{1_B}(S) = \log \cp_{B,R}
+e^{\D_B} e^S$.
+\end{proof}
+
+The contraction flow composes by adding parameters, one for each symbol.
+Execution with a requirement composes by uniting the executed symbols, and
+only under a condition on the requirement, which
+Section~\ref{sec:composition} determines: the projection does not compose
+with the flow as the flow composes with itself.
+
+\begin{corollary}[One pair at a time]\label{cor:recursion}
+For a fixed $B$, write $\Flow_\tau(S) = \sum_{k \geq 0} \tau^k
+\Flow^{(k)}$. Then $\Flow^{(0)} = S$,
+\begin{leftdisplay}
+(k + 1) \, \Flow^{(k + 1)} &= \D_B \Flow^{(k)}
+  + \tfrac12 \sum_{i + j = k} \fus{\Flow^{(i)}}{\Flow^{(j)}}_B,\\
+\log \E_{B,R}\bigl[e^S\bigr] &= \cp_{B,R} \sum_{k \geq 0} \Flow^{(k)},
+\end{leftdisplay}
+where in each degree in $z$ only finitely many $\Flow^{(k)}$ are nonzero.
+\end{corollary}
+% status: by hand, proof in the paper; computed, check C6 of Appendix A
+% under completeness on the unlabelled algebra
+
+\begin{proof}
+Compare the coefficients of $\tau^k$ in Theorem~\ref{thm:flow}(2). In
+degree $n$, the coefficient of $e^{\tau \D_B} e^S$ is a combination of
+finitely many configurations, on which $\D_B$ is nilpotent, so it is a
+polynomial in $\tau$, and so is the coefficient of its logarithm; at
+$\tau = 1$, Theorem~\ref{thm:flow}(3) applies.
+\end{proof}
+
+Each step adds one pair, which either lies inside one connected piece
+built so far, a contraction, or joins two pieces, a fusion; the equation
+fixes the weights. The equation is the Hopf--Cole transform
+\cite{Hopf1950,Cole1951} of the heat equation $\partial_\tau U = \D_B U$,
+with $U = e^\Flow$, and half the fusion bracket, $\frac12 \fus{F}{G}_B$, is
+the \emph{carr\'e du champ} of $\D_B$ \cite{BakryGentilLedoux2014}. With a
+Gaussian Laplacian in place of $\D_B$, it is Polchinski's equation
+\cite{Polchinski1984}, \cite[Prop.~3.4]{BauerschmidtBodineauDagallier2024},
+whose expansion in connected graphs Brydges and Kennedy studied
+\cite{BrydgesKennedy1987}. We use only the algebraic identity.
+
+\begin{example}[A cycle]\label{ex:cycle}
+Take the clause $K := [\sy b^+, \sy b^-, \sy e^+]$ of the cycle of
+Section~\ref{sec:formula} (Figure~\ref{fig:cycle}), with a weight $w$:
+$S := w z \, K$, under completeness on $\Alg$. The flow on $\{\sy b\}$
+starts with
+\begin{leftdisplay}
+\Flow^{(0)} &= w z \, K,\\
+\Flow^{(1)} &= w z \, [\sy e^+] + w^2 z^2 \, [\sy b^+, \sy b^-, \sy e^+,
+  \sy e^+],\\
+\Flow^{(2)} &= \tfrac12 w^2 z^2 \, [\sy e^+, \sy e^+]
+  + w^3 z^3 \, [\sy b^+, \sy b^-, \sy e^+, \sy e^+, \sy e^+].
+\end{leftdisplay}
+In $\Flow^{(1)}$, the first term contracts $K$ and the second fuses two
+copies, as $\fus{K}{K}_{\sy b} = 2 \, [\sy b^+, \sy b^-, \sy e^+,
+\sy e^+]$; in $\Flow^{(2)}$, the first term contracts the pair that the
+fusion left, and the second fuses a third copy. The terms free of $\sy b$
+are cycles, and the whole series is
+\begin{leftdisplay}
+S_{\sy b} = \sum_{m \geq 1} \frac{(w z)^m}{m} \, [\sy e^+]^m
+  = -\log\bigl(1 - w z \, [\sy e^+]\bigr).
+\end{leftdisplay}
+Directly, as in the opening example: the $\sy b$-literals of $K^n$ have
+$n!$ complete matchings, one for each permutation of the $n$ copies, each
+with residual $[\sy e^+]^n$, so $\E_{\sy b}[e^S] = (1 - w z
+[\sy e^+])^{-1}$, and the logarithm keeps the $(m - 1)!$ cyclic
+permutations of $m$ copies, with the factor $1/m!$, which gives $1/m$.
+\end{example}
+
+The weight $1/m$ of the $m$-cycle is the inverse of the order of its
+rotation group, as Theorem~\ref{thm:correspondence} says in general. The
+same counting identifies every term of the flow.
+
+\begin{proposition}[What the flow counts]\label{prop:flow-interactions}
+Let $X$ be a programme finite in each degree, $B$ a set of symbols and
+$\tau$ a formal parameter. The flow on $B$ is
+\begin{leftdisplay}
+\Flow_\tau(\mu(X)) = \sum_{[\Gamma]} \tau^{\lvert M_\Gamma \rvert} \,
+  \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
+  \res(\Gamma),
+\end{leftdisplay}
+summed over the classes of the connected, solvable interactions over $X$
+admissible on $B$, complete or not, which are the classes of
+$\Igr_{B,\emptyset}(X)$. So $\Flow^{(k)}$ sums those with $k$ links,
+whatever the obligations, and $\cp_{B,\Req(O)} \Flow_{1_B}(\mu(X))$ keeps
+those complete on $B$ relative to $O$.
+\end{proposition}
+% status: by hand, proof in the paper; computed under completeness, for the
+% value at 1 only, checks C3 and C6 of Appendix A
+
+The proof, in Appendix~\ref{app:proofs-execution}, is that of
+Theorem~\ref{thm:correspondence} without the projection:
+$e^{\tau \D_B} K = \sum_M \tau^{\lvert M \rvert} \ctr{K}{M}$ over the
+solvable matchings $M$ on $B$, by Proposition~\ref{prop:matching}, and the
+number of links is kept by isomorphisms and adds up over components. A
+residual has an occurrence required on $B$ relative to $O$ exactly when its
+interaction is not complete on $B$ relative to $O$, since the unlinked
+occurrences keep their labels.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\node[ts star=3, anchor=west] (u) at (0,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\node[ts star=3, anchor=west] (w) at (26mm,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\draw[ts link] (u.one north) to[bend left=35]
+  node[ts colour, above] {$\sy b$} (w.two north);
+\draw[ts link, densely dashed] (w.one south) to[bend left=35]
+  node[ts colour, below] {$\sy b$} (u.two south);
+\node[ts note, align=center, anchor=north] at
+  ($(u.south)!0.5!(w.south)+(0,-9mm)$)
+  {on a cycle: one piece remains;\\ restoring the link contracts};
+\node[ts star=3, anchor=west] (u2) at (66mm,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\node[ts star=3, anchor=west] (w2) at (92mm,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\draw[ts link, densely dashed] (u2.one north) to[bend left=35]
+  node[ts colour, above] {$\sy b$} (w2.two north);
+\node[ts note, align=center, anchor=north] at
+  ($(u2.south)!0.5!(w2.south)+(0,-9mm)$)
+  {a bridge: two pieces remain;\\ restoring the link fuses};
+\end{tikzpicture}
+\caption{One step of the flow, read on interactions: remove the dashed
+link. On the left it lies on a cycle: the $2$-cycle becomes a chain, whose
+residual $[\sy b^+, \sy b^-, \sy e^+, \sy e^+]$ has the pair that the link
+restores, the term $\D_{\sy b} \Flow^{(1)}$ of $2 \, \Flow^{(2)}$ in
+Example~\ref{ex:cycle}. On the right it is a bridge: two instances remain,
+and restoring the link fuses their residuals, the term
+$\frac12 \fus{\Flow^{(0)}}{\Flow^{(0)}}_{\sy b}$ of $\Flow^{(1)}$.}
+\label{execution:fig-flow-step}
+\end{figure}
+
+Proposition~\ref{prop:flow-interactions} reads the recursion of
+Corollary~\ref{cor:recursion} on interactions
+(Figure~\ref{execution:fig-flow-step}). Mark one link of a connected
+interaction with $k + 1$ links, in one of $k + 1$ ways, and remove it. If
+the link lies on a cycle or is a loop, one connected interaction with $k$
+links remains, and restoring the link contracts a pair of its residual:
+the term $\D_B \Flow^{(k)}$. If the link is a bridge, two connected
+interactions remain, with $i$ and $j$ links, and restoring the link fuses
+their residuals: the term $\frac12 \fus{\Flow^{(i)}}{\Flow^{(j)}}_B$, with
+$\frac12$ for the unordered pair. The identity is proved by the flow; this
+is its reading. Without weights the statement is known: evaluating a
+correct diagram one link at a time, in any order, reaches its
+actualisation \cite[Thm~2.25]{EngSeiller2022}. The flow adds the weights.
+The $k!$ orders in which $k$ links can be added cancel the $1/k!$ of the
+exponential (Proposition~\ref{prop:matching}), and what remains is the
+groupoid weight.
+
+% ---------------------------------------------------------------------------
+\subsection{The reading in groupoids}\label{sec:groupoids}
+% ---------------------------------------------------------------------------
+
+How should one count objects that have symmetries? Counting the classes
+forgets the symmetries, and counting the objects counts each class once
+for each of its presentations. Baez and Dolan count each class with the
+weight $1 / \lvert\Aut x\rvert$: the \emph{cardinality} of a groupoid
+whose objects have finite automorphism groups is
+$\sum_{[x]} 1 / \lvert\Aut x\rvert$, when the sum converges
+\cite{BaezDolan2001}. Two rules make it computable. The action groupoid of
+a finite group $H$ on a finite set $Y$, with a morphism $h \colon y \to h
+y$ for each $h \in H$, has the cardinality $\lvert Y \rvert / \lvert H
+\rvert$, by the orbit--stabiliser theorem: the orbit of $y$ has $\lvert H
+\rvert / \lvert \Stab(y) \rvert$ elements, and $\Stab(y)$ is the
+automorphism group of $y$. And the groupoid of the finite families of
+objects of a groupoid, the free symmetric monoidal groupoid on it, has the
+exponential of its cardinality as cardinality, since a family with
+$c_\kappa$ members in each class $\kappa$ has $\prod_\kappa c_\kappa! \,
+\lvert\Aut\kappa\rvert^{c_\kappa}$ automorphisms.
+
+Theorem~\ref{thm:correspondence} says that $\mu(X_B)$ is the cardinality
+of the interaction groupoid $\Igr_B(X)$, with values in $\Lam$ through
+degrees, weights and residuals: the coefficient of each residual is the
+weighted cardinality of the part of the groupoid over it. In the terms of
+Baez, Hoffnung and Walker, it is the degroupoidification of the residual
+functor \cite{BaezHoffnungWalker2010}. The two lemmas of its proof are the
+two rules. Lemma~\ref{lem:orbits} is the first, for the group $H_m$ acting
+on the interactions on the copies $V_m$. Lemma~\ref{lem:components} is the
+second: the groupoid of the solvable interactions admissible and complete
+on $B$ relative to $O$, the empty one included, is equivalent to the free
+symmetric monoidal groupoid on $\Igr_{B,O}(X)$, by the functor that places
+a family of connected interactions side by side, and its cardinality is
+the exponential of theirs. This is the exponential formula of
+combinatorial species \cite{Joyal1981,BergeronLabelleLeroux1998},
+\cite[Ch.~5]{StanleyEC2}. A programme with groups is read in the same way:
+its clauses and their symmetries form a groupoid over $\Rcat$, as a stuff
+type is a groupoid over finite sets \cite{BaezDolan2001}, and $\mu$ is its
+cardinality. Corollary~\ref{cor:presentation} then says that execution
+commutes with taking cardinality. In this reading the groupoid weights are
+not a choice: they are what counting up to isomorphism means.
+
+So the formula computes, coefficient by coefficient, the classes of
+accepted interactions counted with their symmetries, and the flow builds
+the same series one link at a time. What it does not yet say is how
+executions compose: whether executing on $A$ and then on $B$ is executing
+on $A \cup B$, and what a context sees of an execution. That is the
+algebra of composition.

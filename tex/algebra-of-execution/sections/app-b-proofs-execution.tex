@@ -1,2 +1,214 @@
 % Part B writes this file.
-% A subsection of Appendix B (proofs), for this part's sections, if needed.
+% ---------------------------------------------------------------------------
+\subsection{Proofs for Sections 4 and 6}\label{app:proofs-execution}
+% ---------------------------------------------------------------------------
+
+\paragraph{The correspondence.}
+We prove Theorem~\ref{thm:correspondence} and
+Proposition~\ref{prop:flow-interactions}. Fix a programme $X$ finite in
+each degree, a set of symbols $B$ and a set of expressions $O$. By~\PaperI\
+(Lemma ``Execution respects equivalence''), an equivalence over $\Rcat$
+between programmes induces, for every $B$ and $O$, an equivalence over
+$\Rcat$ between their interaction groupoids that keeps weights and degrees;
+so it keeps the sums over classes in the two statements, and it keeps the
+series. We may therefore take for $X$ the programme of a skeletal
+presentation $(L, \ob(X), w, G)$, indexed by a set $J$. Its objects are the
+indices; a morphism $j \to j'$ exists only when $j = j'$, and is then an
+element of $G_j$. An isomorphism of interactions over $X$ therefore keeps
+the index of each instance, and its morphisms $g_v$ lie in the groups.
+
+For a finitely supported family $m = (m_j)_{j \in J}$ of natural numbers,
+let $V_m$ be the set of the instances $(j, i)$, for $j \in J$ and
+$1 \leq i \leq m_j$, the instance $(j, i)$ with the object $j$; let $L_m$
+be the concatenation of their lists, with the variables renamed apart, and
+$K_m = \prod_j K_j^{m_j}$ its labelled configuration; and put
+\begin{leftdisplay}
+w^m &:= \prod_j w_j^{m_j}, &
+n \cdot m &:= \sum_j n_j m_j, &
+\lvert H_m \rvert &:= \prod_j m_j! \, \lvert G_j \rvert^{m_j}.
+\end{leftdisplay}
+The interactions with the set of instances $V_m$ are the matchings of the
+positions of $L_m$, since a position of $L_m$ is an occurrence $(v, r)$.
+Such an interaction is admissible on $B$ exactly when its links are
+admissible on $B$ as pairs of $L_m$ (Definition~\ref{def:matching}), and
+then solvable exactly when the matching is, since by (W1) the values at
+admissible pairs are literals; its residual is then the contraction
+$\ctr{K_m}{M_\Gamma}$, as both apply a principal unifier of the same
+equations to the unlinked values and keep the labels, and two principal
+unifiers differ by a renaming. Its degree is $n \cdot m$ and its weight
+$w^m$. In the proofs, interactions may be empty or not connected.
+
+\begin{lemma}[Copies]\label{lem:copies}
+The exponential of the series of $X$ sums over the numbers of copies:
+\begin{leftdisplay}
+e^{\mu(X)} = \sum_m \frac{w^m \, z^{n \cdot m}}{\lvert H_m \rvert} \,
+  K_m,
+\end{leftdisplay}
+over the finitely supported families $m$, finitely many in each degree.
+\end{lemma}
+% status: partly Lean: for unlabelled programmes with trivial groups,
+% Contraction.Family.coeff_seriesExp_programme, in a form indexed by
+% sequences of indices, at main 5614c167; by hand: the rest, proof in the
+% paper
+
+\begin{proof}
+Every $n_j$ is at least $1$, and finitely many indices have a degree at
+most $N$, so finitely many $m$ have $n \cdot m = N$, and in each degree
+only finitely many factors of $e^{\mu(X)} = \prod_j \exp\bigl((w_j /
+\lvert G_j \rvert) z^{n_j} K_j\bigr)$ differ from $1$. The term with the
+powers $K_j^{m_j}$ has the coefficient $\prod_j (w_j / \lvert G_j
+\rvert)^{m_j} / m_j!$, and the product of these powers is $K_m$, since the
+instances share no variable.
+\end{proof}
+
+\begin{lemma}[Orbits]\label{lem:orbits}
+The group $H_m := \prod_j (G_j \wr \mathfrak{S}_{m_j})$, whose elements
+are the pairs $h = (\beta, g)$ of a permutation $\beta$ of $V_m$ that keeps
+indices and a family $(g_v)_{v \in V_m}$ with $g_v \in G_{j(v)}$,
+multiplied as isomorphisms compose, acts on the interactions with the set
+of instances $V_m$: $h \Gamma$ has the links of $\Gamma$ carried by the
+occurrence map $(v, r) \mapsto (\beta(v), p_{j(v)}(g_v)(r))$.
+\begin{enumerate}
+\item Two interactions with the set of instances $V_m$ are isomorphic
+  exactly when they lie in one orbit, the stabiliser of $\Gamma$ is
+  $\Aut\Gamma$, and the order of $H_m$ is $\lvert H_m \rvert$.
+\item Every interaction is isomorphic to one with the set of instances
+  $V_m$, for exactly one $m$: $m_j$ is its number of instances of index
+  $j$.
+\item For every function $\psi$ on interactions that is constant on
+  classes,
+  \begin{leftdisplay}
+  \frac{1}{\lvert H_m \rvert} \sum_{V_\Gamma = V_m} \psi(\Gamma)
+    = \sum_{[\Gamma]} \frac{\psi(\Gamma)}{\lvert\Aut\Gamma\rvert},
+  \end{leftdisplay}
+  where the right sum runs over the classes with $m_j$ instances of each
+  index $j$.
+\end{enumerate}
+\end{lemma}
+% status: partly Lean: for unlabelled programmes with trivial groups,
+% Contraction.Labelled.card_stabilizer, Contraction.Labelled.classOf_eq_iff
+% (1), Contraction.Labelled.exists_labelled (2) and
+% Contraction.Labelled.card_fibre_mul_autCard (3), for interactions indexed
+% by sequences, with the symmetric group on their positions, at main
+% 5614c167; by hand: the rest, proof in the paper
+
+\begin{proof}
+The occurrence map of $h$ is a bijection, so $h \Gamma$ is an interaction,
+and $h$ is an isomorphism $\Gamma \to h \Gamma$. The action is an action
+because the product of $H_m$ is the composition of isomorphisms, whose
+occurrence maps compose, $p$ being a functor.
+(1) An isomorphism between interactions with the set of instances $V_m$ is
+a bijection of $V_m$ that keeps indices, with a family of group elements,
+that is, an element $h$ of $H_m$, and it is an isomorphism $\Gamma \to
+\Gamma'$ exactly when $h \Gamma = \Gamma'$. The order of $H_m$ is
+$\prod_j m_j! \, \lvert G_j \rvert^{m_j}$.
+(2) Renumber the instances of each index; isomorphisms keep the indices of
+instances, so $m$ is determined. (3) By~(1) and~(2), the classes on the
+right correspond to the orbits on the left, and the orbit of $\Gamma$ has
+$\lvert H_m \rvert / \lvert\Aut\Gamma\rvert$ elements.
+\end{proof}
+
+\begin{lemma}[Components]\label{lem:components}
+The \emph{components} of an interaction $\Gamma$ are the interactions on
+the classes of its instances under the equivalence relation generated by
+its links, each with the links among its instances.
+\begin{enumerate}
+\item $\Gamma$ is admissible on $B$, solvable, or complete on $B$ relative
+  to $O$ exactly when each of its components is; then $\res(\Gamma)$ is the
+  product of the residuals of its components. Degrees add up and weights
+  multiply.
+\item If $\Gamma$ has $c_\kappa$ components in each class $\kappa$ of
+  connected interactions, then
+  \begin{leftdisplay}
+  \lvert\Aut\Gamma\rvert = \prod_\kappa c_\kappa! \,
+    \lvert\Aut\kappa\rvert^{c_\kappa}.
+  \end{leftdisplay}
+\item The map $[\Gamma] \mapsto (c_\kappa)_\kappa$ is a bijection from the
+  classes of interactions, the empty one included, to the finitely
+  supported families of natural numbers indexed by the classes of connected
+  interactions.
+\end{enumerate}
+\end{lemma}
+% status: partly Lean: (1) under completeness, for unlabelled programmes
+% with trivial groups, Contraction.Family.closedSum_eq_sum_component and
+% Contraction.Family.degreeOf_smul_closedSum, at main 5614c167; by hand: the
+% rest, proof in the paper
+
+\begin{proof}
+(1) Different components have no instance, hence no variable, in common;
+apply Lemma~\ref{lem:separate} once for each component. Admissibility is a
+condition on each link and completeness on each occurrence, and a link
+lies inside one component.
+(2) An automorphism maps each component onto a component of the same
+class, by its restriction, which is an isomorphism. It is determined by a
+permutation of the components of each class and an isomorphism from each
+component onto its image, and all such data give automorphisms. For a
+class $\kappa$ there are $c_\kappa!$ permutations, and $\lvert\Aut\kappa
+\rvert$ isomorphisms between any two components in $\kappa$, since the
+isomorphisms from one to the other are the composites of one of them with
+the automorphisms of the first.
+(3) An isomorphism maps components onto components, so the family is an
+invariant. Interactions with the same family are isomorphic, component by
+component, and every family is realised by representatives placed side by
+side, with their instances renamed apart.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:correspondence}]
+By Lemma~\ref{lem:copies} and Proposition~\ref{prop:expectation},
+\begin{leftdisplay}
+\E_{B,O}\bigl[e^{\mu(X)}\bigr]
+  = \sum_m \frac{w^m z^{n \cdot m}}{\lvert H_m \rvert}
+    \sum_M \ctr{K_m}{M},
+\end{leftdisplay}
+over the solvable matchings $M$ on $B$ of $L_m$ that contain every
+occurrence required on $B$ relative to $O$. These matchings are the
+interactions with the set of instances $V_m$ that are admissible on $B$,
+solvable and complete on $B$ relative to $O$, with the residual
+$\ctr{K_m}{M}$, the degree $n \cdot m$ and the weight $w^m$. These
+properties are kept by isomorphisms (\PaperI, Lemma ``Transport''), so
+Lemma~\ref{lem:orbits}(3) applies, and
+\begin{leftdisplay}
+\E_{B,O}\bigl[e^{\mu(X)}\bigr] = \sum_{[\Gamma]}
+  \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
+  \res(\Gamma),
+\end{leftdisplay}
+over all classes of interactions admissible on $B$, solvable and complete
+on $B$ relative to $O$, the empty one included, whose term is $1$. For
+each class $\kappa$ of $\Igr_{B,O}(X)$, let $x_\kappa := w(\kappa) \,
+z^{n(\kappa)} \res(\kappa) / \lvert\Aut\kappa\rvert$. By
+Lemma~\ref{lem:components}(1) and~(3), the classes in the sum correspond to
+the families $(c_\kappa)_\kappa$ indexed by the classes of
+$\Igr_{B,O}(X)$, and by Lemma~\ref{lem:components}(1) and~(2) the term of
+the class with $c_\kappa$ components in each class $\kappa$ is
+$\prod_\kappa x_\kappa^{c_\kappa} / c_\kappa!$. So
+\begin{leftdisplay}
+\E_{B,O}\bigl[e^{\mu(X)}\bigr]
+  = \sum_{(c_\kappa)_\kappa} \prod_\kappa
+    \frac{x_\kappa^{c_\kappa}}{c_\kappa!}
+  = \exp\Bigl(\sum_\kappa x_\kappa\Bigr).
+\end{leftdisplay}
+Every $x_\kappa$ has degree at least $1$, and only finitely many have a
+given degree, as for $X_B$ in Section~\ref{sec:execution}, so each sum is
+finite in each degree. Take logarithms. With $O = \ob(X)$ the right side is
+the series of $X_B$, whose obligations are those of $X$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:flow-interactions}]
+The scalar $\tau$ stands for $\tau 1_B$, so $\D_\tau = \tau \D_B$. By
+Lemma~\ref{lem:copies} and Proposition~\ref{prop:matching},
+\begin{leftdisplay}
+e^{\tau \D_B} e^{\mu(X)} = \sum_m \frac{w^m z^{n \cdot m}}{\lvert H_m
+  \rvert} \sum_M \tau^{\lvert M \rvert} \ctr{K_m}{M},
+\end{leftdisplay}
+over all solvable matchings $M$ on $B$ of $L_m$. The number of links is
+kept by isomorphisms and adds up over components, so the proof of
+Theorem~\ref{thm:correspondence}, with the factor $\tau^{\lvert M_\Gamma
+\rvert}$ and without completeness, gives $e^{\tau \D_B} e^{\mu(X)} =
+\exp(\sum_\kappa \tau^{\lvert M_\kappa \rvert} x_\kappa)$, over the classes
+$\kappa$ of the connected, solvable interactions admissible on $B$, which
+are the classes of $\Igr_{B,\emptyset}(X)$, as $\Req(\emptyset)$ is empty.
+Take logarithms. The class of an interaction $\Gamma$ that is not complete
+on $B$ relative to $O$ has a residual with an occurrence required on $B$
+relative to $O$, since the unlinked occurrences keep their labels, so
+$\cp_{B,\Req(O)}$ removes its term, and it keeps the others.
+\end{proof}
