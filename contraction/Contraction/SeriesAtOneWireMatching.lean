@@ -188,5 +188,61 @@ theorem leafCut_groupoidWeight (w : ι → ℝ≥0∞) (hc' : c < δ.instances.l
   simp
 
 end Matching
+
+section FreshLeafUnifier
+
+variable {Symbol : Type v}
+
+/-- A partial assignment of fresh leaf variables to centre terms,
+extended by the identity on all other variables. -/
+def leafSubst (rhs : Nat → Option (Term Symbol)) (x : Nat) : Term Symbol :=
+  (rhs x).getD (.var x)
+
+theorem leafSubst_fixes_term (rhs : Nat → Option (Term Symbol))
+    (t : Term Symbol) (h : ∀ x ∈ t.vars, rhs x = none) :
+    t.subst (leafSubst rhs) = t := by
+  calc
+    _ = t.subst Term.var :=
+      Term.subst_congr (fun x hx => by simp [leafSubst, h x hx])
+    _ = t := Term.subst_id t
+
+/-- A system of fresh leaf assignments has the indicated principal
+unifier. Both orientations of an equation and repetitions in the
+equation list are permitted. In particular, no equation constrains
+a centre variable. The converse coverage hypothesis rules out
+assigning a variable not actually constrained by the system. -/
+theorem leafSubst_principal
+    (E : List (FiniteUnification.Equation Symbol))
+    (rhs : Nat → Option (Term Symbol))
+    (heq : ∀ e ∈ E, ∃ x t, rhs x = some t ∧
+      (e = (.var x, t) ∨ e = (t, .var x)))
+    (hcover : ∀ x t, rhs x = some t →
+      (Term.var x, t) ∈ E ∨ (t, Term.var x) ∈ E)
+    (hfresh : ∀ x t, rhs x = some t → ∀ y ∈ t.vars, rhs y = none) :
+    FiniteUnification.Principal E (leafSubst rhs) := by
+  constructor
+  · intro e he
+    obtain ⟨x, t, ht, he | he⟩ := heq e he
+    · subst e
+      change leafSubst rhs x = t.subst (leafSubst rhs)
+      rw [leafSubst_fixes_term rhs t (hfresh x t ht)]
+      simp [leafSubst, ht]
+    · subst e
+      change t.subst (leafSubst rhs) = leafSubst rhs x
+      rw [leafSubst_fixes_term rhs t (hfresh x t ht)]
+      simp [leafSubst, ht]
+  · intro ρ hρ
+    refine ⟨ρ, fun x => ?_⟩
+    cases hx : rhs x with
+    | none => simp [leafSubst, hx]
+    | some t =>
+      have hs : ρ x = t.subst ρ := by
+        rcases hcover x t hx with he | he
+        · exact hρ _ he
+        · exact (hρ _ he).symm
+      simpa [leafSubst, hx] using hs
+
+end FreshLeafUnifier
+
 end SeriesAtOne
 end Contraction
