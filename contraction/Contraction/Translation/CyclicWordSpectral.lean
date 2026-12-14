@@ -508,8 +508,8 @@ theorem real_pow_nonneg {X : Type*} [Fintype X] [DecidableEq X]
 of the resulting trace equals the original trace by nonnegativity. -/
 theorem norm_complex_trace_pow_eq_real {X : Type*} [Fintype X] [DecidableEq X]
     (M : Matrix X X ℝ) (hM : ∀ i j, 0 ≤ M i j) (n : ℕ) :
-    ‖Matrix.trace ((M.map Complex.ofRealRingHom) ^ n)‖ = Matrix.trace (M ^ n) := by
-  rw [← M.map_pow Complex.ofRealRingHom n, ← AddMonoidHom.map_trace Complex.ofRealRingHom]
+    ‖Matrix.trace ((M.map Complex.ofRealHom) ^ n)‖ = Matrix.trace (M ^ n) := by
+  rw [← M.map_pow Complex.ofRealHom n, ← AddMonoidHom.map_trace Complex.ofRealHom]
   change ‖(↑(Matrix.trace (M ^ n)) : ℂ)‖ = Matrix.trace (M ^ n)
   apply Complex.norm_of_nonneg
   unfold Matrix.trace
@@ -520,8 +520,8 @@ radius is taken after complexification, not over real roots only. -/
 theorem real_harmonic_trace_finite_iff_spectralRadius {X : Type*}
     [Fintype X] [DecidableEq X] (M : Matrix X X ℝ) (hM : ∀ i j, 0 ≤ M i j) :
     (∑' n : ℕ, ENNReal.ofReal (Matrix.trace (M ^ n) / (n : ℝ))) < ⊤ ↔
-      spectralRadius ℂ (M.map Complex.ofRealRingHom) < 1 := by
-  have h := harmonic_trace_finite_iff_spectralRadius (M.map Complex.ofRealRingHom)
+      spectralRadius ℂ (M.map Complex.ofRealHom) < 1 := by
+  have h := harmonic_trace_finite_iff_spectralRadius (M.map Complex.ofRealHom)
   simp_rw [norm_complex_trace_pow_eq_real M hM] at h
   exact h
 
