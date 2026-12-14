@@ -52,8 +52,7 @@ theorem compose_right_transport [DecidableEq B]
         (fun s => s ∈ (Y.tagged 1).ports)) = _
     rw [e.series_tag, Tagged.stepPerm_zero, Tagged.stepPerm_one]
     change execute (F.1 + e.series 1 2) _ = portSeries p (portSeries q F.1) at h
-    rw [h, portSeries_comp, portSeries_comp]
-    <;> rfl
+    rw [h, portSeries_comp, portSeries_comp] <;> rfl
 
 /-- Precomposition in the fixed-copy category acts on input heads
 by the inverse structural port map, fixing all output heads. -/
@@ -91,8 +90,7 @@ theorem compose_left_transport [DecidableEq B]
         (fun s => s ∈ (Y.tagged 1).ports)) = _
     change execute (e.series 0 1 + (Tagged.shiftRight F).1) _ =
       portSeries p (portSeries q (portSeries (Tagged.tagPerm Tagged.stepPerm) F.1)) at h
-    rw [h, portSeries_comp, portSeries_comp, portSeries_comp]
-    rfl
+    rw [h, portSeries_comp, portSeries_comp, portSeries_comp] <;> rfl
 
 end PortIso
 
@@ -111,6 +109,83 @@ theorem transport_embedded_compare (e f : B ↪ B) (p q : Equiv.Perm B)
   change p (a s) = q (b s)
   rw [ha s hs, hb s hs]
   exact h s hs
+
+
+
+/-- Consecutive embeddings of finitely bounded heads are exactly
+transport along their composite, regardless of the choice of
+finite permutation extensions. -/
+theorem embeddedSeries_comp (e f : B ↪ B) (S : SeriesAtOne B)
+    (U : Finset B) (hS : SignedSupport S (fun s _ => s ∈ U)) :
+    embeddedSeries f (embeddedSeries e S) = embeddedSeries (e.trans f) S := by
+  obtain ⟨p,hp,he⟩ := embeddedSeries_eq_portSeries e S U hS
+  have hout : SignedSupport (embeddedSeries e S) (fun s _ => s ∈ U.map e) := by
+    intro C hC a ha
+    obtain ⟨b,hb,hm⟩ := embeddedSeries_signedSupport e S U
+      (fun s _ => s ∈ U) (fun _ _ h => h) hS C hC a ha
+    exact Finset.mem_map.2 ⟨b,hm,hb⟩
+  obtain ⟨q,hq,hf⟩ := embeddedSeries_eq_portSeries f (embeddedSeries e S) (U.map e) hout
+  rw [hf,he,portSeries_comp]
+  symm
+  apply embeddedSeries_of_agreement (e.trans f) (p.trans q) S U hS
+  intro s hs
+  change q (p s) = f (e s)
+  rw [hp s hs, hq _ (Finset.mem_map.2 ⟨s,hs,rfl⟩)]
+
+/-- Compare transported component series using just their two
+original port types. This form is independent of tensor arity. -/
+theorem transport_arrow_component {X Y : SignedInterface B}
+    (F : Tagged.Arrow X Y) (e f : (ℕ × B) ↪ (ℕ × B))
+    (p q : Equiv.Perm (ℕ × B))
+    (hin : ∀ b : X.Port, p (e (0,b.1)) = q (f (0,b.1)))
+    (hout : ∀ b : Y.Port, p (e (1,b.1)) = q (f (1,b.1))) :
+    portSeries p (embeddedSeries e F.1) = portSeries q (embeddedSeries f F.1) := by
+  classical
+  apply transport_embedded_compare e f p q F.1
+    ((X.tagged 0).ports ∪ (Y.tagged 1).ports)
+    (arrow_finite_heads F _ Finset.subset_union_left Finset.subset_union_right)
+  intro s hs
+  rcases Finset.mem_union.1 hs with hs | hs
+  · obtain ⟨ht,hb⟩ := (SignedInterface.mem_tagged_ports X 0 s).1 hs
+    have he : s = (0,s.2) := Prod.ext ht rfl
+    rw [he]
+    exact hin ⟨s.2,hb⟩
+  · obtain ⟨ht,hb⟩ := (SignedInterface.mem_tagged_ports Y 1 s).1 hs
+    have he : s = (1,s.2) := Prod.ext ht rfl
+    rw [he]
+    exact hout ⟨s.2,hb⟩
+
+/-- A structural map between two tensor layouts induces equality
+of the corresponding component transports in the naturality
+square, provided the component inclusions commute on ports. -/
+theorem transport_component_square
+    {X Y A A' C C' : SignedInterface B}
+    (F : Tagged.Arrow X Y) (a : PortIso A A') (c : PortIso C C')
+    (e f : B ↪ B) (p q : Equiv.Perm (ℕ × B))
+    (hin : ∀ b : B, p (0,b) = (0,b))
+    (hout : ∀ b : B, q (1,b) = (1,b))
+    (hp : ∀ b : C.Port, p (1,b.1) = (1,(c.equiv b).1))
+    (hq : ∀ b : A'.Port, q (0,b.1) = (0,(a.equiv.symm b).1))
+    (i : X.Port → A.Port) (o : Y.Port → C.Port)
+    (hi : ∀ b, (i b).1 = e b.1)
+    (hj : ∀ b, (a.equiv (i b)).1 = f b.1)
+    (ho : ∀ b, (o b).1 = e b.1)
+    (hk : ∀ b, (c.equiv (o b)).1 = f b.1) :
+    portSeries p (embeddedSeries (liftPortEmbedding e) F.1) =
+      portSeries q (embeddedSeries (liftPortEmbedding f) F.1) := by
+  apply transport_arrow_component F _ _ p q
+  · intro b
+    have h := hq (a.equiv (i b))
+    rw [Equiv.symm_apply_apply, hi, hj] at h
+    change p (0,e b.1) = q (0,f b.1)
+    rw [hin]
+    exact h.symm
+  · intro b
+    have h := hp (o b)
+    rw [ho, hk] at h
+    change p (1,e b.1) = q (1,f b.1)
+    rw [hout]
+    exact h
 
 
 namespace TensorPorts
