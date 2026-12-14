@@ -186,5 +186,74 @@ theorem tupleMass_eq_wordSum [Fintype ι]
     rw [List.map_ofFn]
     exact (List.prod_ofFn _).symm
 
+/-- Uniform finite multiplicity preserves harmonic-series finiteness.
+The degree-zero terms are zero because real division is totalized.
+Only positive degrees require the two-sided bounds. -/
+theorem harmonic_finite_iff_of_bounds (a b : Nat → ℝ) (C : ℝ)
+    (hC : 0 ≤ C) (hlo : ∀ n, 0 < n → a n ≤ b n)
+    (hhi : ∀ n, 0 < n → b n ≤ C * a n) :
+    (∑' n : Nat, ENNReal.ofReal (a n / (n : ℝ))) < ⊤ ↔
+      (∑' n : Nat, ENNReal.ofReal (b n / (n : ℝ))) < ⊤ := by
+  have hl : (∑' n : Nat, ENNReal.ofReal (a n / (n : ℝ))) ≤
+      ∑' n : Nat, ENNReal.ofReal (b n / (n : ℝ)) := by
+    apply ENNReal.tsum_le_tsum
+    intro n
+    cases n with
+    | zero => simp
+    | succ n =>
+      exact ENNReal.ofReal_le_ofReal
+        (div_le_div_of_nonneg_right (hlo _ (Nat.succ_pos n)) (Nat.cast_nonneg _))
+  have hh : (∑' n : Nat, ENNReal.ofReal (b n / (n : ℝ))) ≤
+      ENNReal.ofReal C * (∑' n : Nat, ENNReal.ofReal (a n / (n : ℝ))) := by
+    rw [← ENNReal.tsum_mul_left]
+    apply ENNReal.tsum_le_tsum
+    intro n
+    cases n with
+    | zero => simp
+    | succ n =>
+      rw [← ENNReal.ofReal_mul hC, ← mul_div_assoc]
+      exact ENNReal.ofReal_le_ofReal
+        (div_le_div_of_nonneg_right (hhi _ (Nat.succ_pos n)) (Nat.cast_nonneg _))
+  exact ⟨fun h => lt_of_le_of_lt hh (ENNReal.mul_lt_top ENNReal.ofReal_lt_top h),
+    fun h => lt_of_le_of_lt hl h⟩
+
+/-- Finiteness of the existing execution scalar is equivalent to
+finiteness of the harmonic ground-state trace sum. Not equality of
+their values; spectral analysis is deliberately separate. -/
+theorem valueAtOne_hide_finite_iff_trace [Fintype ι]
+    (P : Family ℝ Symbol ι) (A : Set Symbol) (p : Symbol)
+    (R : ι → Term Symbol × Term Symbol) (hp : p ∈ A)
+    (hP : P.clause = TranscendentalSyntax.CyclicWord.programme p R)
+    (hd : ∀ i, P.degree i = 1) (hw : ∀ i, 0 ≤ P.weight i)
+    (alphabet : List Symbol) (H : Nat)
+    (f : Symbol → Symbol) (c : Symbol) (hc : c ∈ alphabet)
+    (hf : ∀ a, f a ∈ alphabet) (b : ι → Nat → Nat)
+    (hfit : ∀ i, Fits f (b i) H (R i).1 ∧ Fits f (b i) H (R i).2)
+    (hr : ∀ i, ∀ x ∈ (R i).2.vars, x ∈ (R i).1.vars)
+    [Fintype (State (· ∈ alphabet) H)] [DecidableEq (State (· ∈ alphabet) H)] :
+    valueAtOne (seriesAugmentation (hide ℝ A P.programme)) < ⊤ ↔
+      (∑' n : Nat, ENNReal.ofReal
+        (Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) P.weight ^ n) /
+          (n : ℝ))) < ⊤ := by
+  classical
+  rw [valueAtOne_hide_wordSum P A p R hp hP hd]
+  let C : ℝ := Nat.card (State (· ∈ alphabet) H)
+  have hbounds (n : Nat) :
+      (∑ w ∈ wordsOfLength P.clause (· ∈ A) (n + 1), (w.val.map P.weight).prod) ≤
+        Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) P.weight ^ (n + 1)) ∧
+      Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) P.weight ^ (n + 1)) ≤
+        C * (∑ w ∈ wordsOfLength P.clause (· ∈ A) (n + 1), (w.val.map P.weight).prod) := by
+    rw [hP, ← tupleMass_eq_wordSum p R (· ∈ A) hp P.weight n]
+    exact tupleMass_trace_bounds R alphabet H P.weight hw n f c hc hf b hfit hr
+  apply harmonic_finite_iff_of_bounds _ _ C (Nat.cast_nonneg _)
+  · intro n hn
+    cases n with
+    | zero => omega
+    | succ n => exact (hbounds n).1
+  · intro n hn
+    cases n with
+    | zero => omega
+    | succ n => exact (hbounds n).2
+
 end CyclicWord
 end Contraction
