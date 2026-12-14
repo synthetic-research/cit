@@ -67,9 +67,16 @@ theorem centrePosition_has_leaf (p : CentrePosition P Q A δ c) :
       · exact hh.2
   have hp := leaf_endpoint_position P Q A k h hpos ho.right_mem_endpoints hn
   have hlt := h.admissible.inst_lt_of_mem_endpoints ho.right_mem_endpoints
-  let n : LeafInstance δ c := ⟨⟨o.inst, hlt⟩, fun he => hn (he.symm ▸ hc)⟩
+  let n : LeafInstance δ c := ⟨⟨o.inst, hlt⟩, fun he => by
+    change o.inst = c at he
+    apply hn
+    rw [he]
+    exact hc⟩
   refine ⟨n, ?_⟩
-  have he : o = ⟨n.1, k⟩ := by cases o; simp_all [n]
+  have he : o = ⟨n.1, k⟩ := by
+    change o = ⟨o.inst, k⟩
+    cases o
+    exact congrArg (Occurrence.mk _) hp
   exact he ▸ ho
 
 include h hstar hpos in
@@ -84,8 +91,12 @@ theorem leaf_has_centrePosition (n : LeafInstance δ c) :
     obtain ⟨a, b, ha, hb, hs, _⟩ := (linksMatch_of_admissible h.admissible).literals_of_linked hlink
     have hp := leaf_endpoint_position P Q A k h hpos hlink.right_mem_endpoints
       (fun h' => hn (ho' ▸ h'))
-    have e : o = ⟨c, o.pos⟩ := by cases o; simp_all
-    have e' : o' = ⟨n.1, k⟩ := by cases o'; simp_all
+    have e : o = ⟨c, o.pos⟩ := by
+      cases o
+      exact congrArg (fun z => Occurrence.mk z _) ho
+    have e' : o' = ⟨n.1, k⟩ := by
+      cases o'
+      exact congrArg₂ Occurrence.mk ho' hp
     refine ⟨⟨o.pos, a, ?_, hs⟩, ?_⟩
     · exact e ▸ ha
     · exact e' ▸ (e ▸ hlink)
@@ -324,17 +335,17 @@ theorem slotLeafRhs_at (number : L → ℕ) (c : ℕ) (t : L → Term Symbol)
     slotLeafRhs number c t (slot (number l) 0) = some ((t l).rename (slot c)) := by
   classical
   unfold slotLeafRhs
-  rw [dif_pos (show ∃ l', slot (number l') 0 = slot (number l) 0 from ⟨l, rfl⟩)]
+  have hex : ∃ l', slot (number l') 0 = slot (number l) 0 := ⟨l, rfl⟩
+  rw [dite_eq_left hex]
   congr 2
-  exact hinj (slot_injective (Classical.choose_spec (show ∃ l',
-    slot (number l') 0 = slot (number l) 0 from ⟨l, rfl⟩))).1
+  exact congrArg t (hinj (slot_injective (Classical.choose_spec hex)).1)
 
 theorem slotLeafRhs_none_centre (number : L → ℕ) (c : ℕ) (t : L → Term Symbol)
     (haway : ∀ l, number l ≠ c) (x : ℕ) :
     slotLeafRhs number c t (slot c x) = none := by
   classical
   unfold slotLeafRhs
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨l, hl⟩
   exact haway l (slot_injective hl).1
 
@@ -390,7 +401,7 @@ theorem slotLeafSubst_fixes_centre (number : L → ℕ) (c : ℕ) (t : L → Ter
     simp [leafSubst, slotLeafRhs_none_centre number c t haway z]
   calc
     _ = (x.rename (slot c)).subst Term.var := Item.subst_congr h
-    _ = x.rename (slot c) := by cases x <;> simp [Item.rename, Item.subst, Literal.subst]
+    _ = x.rename (slot c) := by cases x <;> simp [Item.rename, Item.subst, Literal.subst, Term.subst_id]
 
 end SlotAssignments
 
