@@ -217,21 +217,22 @@ does not change instance numbers, equations or the selected unifier. -/
 theorem collapse_resolvent [DecidableEq Symbol] (f : ι → κ)
     (Q : κ → Clause Symbol) (δ : TranscendentalSyntax.Interaction ι) :
     (collapseIndices f δ).resolvent Q = δ.resolvent (Q ∘ f) := by
+  have hu : (collapseIndices f δ).unifier Q = δ.unifier (Q ∘ f) := by
+    unfold TranscendentalSyntax.Interaction.unifier
+    rw [collapse_equations]
   simp only [TranscendentalSyntax.Interaction.resolvent,
-    TranscendentalSyntax.Interaction.resolventWith,
-    TranscendentalSyntax.Interaction.unifier, collapse_equations,
-    collapse_unlinked, collapse_item]
+    TranscendentalSyntax.Interaction.resolventWith, hu, collapse_unlinked, collapse_item]
 
 theorem collapse_reaches_iff (f : ι → κ) (δ : TranscendentalSyntax.Interaction ι)
     (n m : ℕ) : (collapseIndices f δ).Reaches n m ↔ δ.Reaches n m := by
   constructor
   · intro h
     induction h with
-    | refl n => exact .refl n
+    | refl => exact .refl _
     | tail _ ha ih => exact .tail ih ha
   · intro h
     induction h with
-    | refl n => exact .refl n
+    | refl => exact .refl _
     | tail _ ha ih => exact .tail ih ha
 
 /-- Closed acceptance is preserved and reflected for exactly shared
