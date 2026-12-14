@@ -117,9 +117,17 @@ theorem tsum_fin_product {ι : Type u} (n : ℕ) (w : Fin n → ι → ℝ≥0�
         (e.symm.tsum_eq (fun f : Fin (n + 1) → ι => ∏ j, w j (f j))).symm
       _ = _ := by
         rw [ENNReal.tsum_sigma']
-        simp only [Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ]
-        simp_rw [ENNReal.tsum_mul_left, ih]
-        rw [ENNReal.tsum_mul_right]
+        calc
+          _ = ∑' i : ι, w 0 i * (∏ j : Fin n, ∑' k, w j.succ k) := by
+            refine tsum_congr fun i => ?_
+            have h : ∀ f : Fin n → ι,
+                (∏ j : Fin (n + 1), w j (Fin.cons i f j)) =
+                  w 0 i * (∏ j : Fin n, w j.succ (f j)) := by
+              intro f
+              exact Fin.prod_univ_succ (fun j => w j (Fin.cons i f j))
+            rw [tsum_congr h, ENNReal.tsum_mul_left,
+              ih (fun j k => w j.succ k)]
+          _ = _ := by rw [ENNReal.tsum_mul_right, Fin.prod_univ_succ]
 
 
 /-- The arithmetic part of weighted orbit-stabilizer, expressed for a
@@ -139,7 +147,10 @@ theorem tsum_weighted_fibres {X : Type u} {Y : Type v}
       ENNReal.tsum_sigma']
     refine tsum_congr fun y => ?_
     rw [tsum_fintype]
-    simp [Finset.sum_const, nsmul_eq_mul]
+    calc
+      _ = ∑ _x : {x : X // q x = y}, w y :=
+        Finset.sum_congr rfl fun x _ => congrArg w x.property
+      _ = _ := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   rw [hsum, div_eq_mul_inv, ← ENNReal.tsum_mul_right]
   refine tsum_congr fun y => ?_
   let n := Fintype.card {x : X // q x = y}
