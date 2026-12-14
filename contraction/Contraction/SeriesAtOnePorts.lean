@@ -162,8 +162,15 @@ theorem port_interaction_resolventWith (μ : Nat → Term Symbol) :
   rw [List.map_filterMap]
   congr 1
   funext o
-  rw [port_interaction_item]
-  cases δ.item P o <;> simp [portItem_subst, portItem_rename]
+  change (δ.item (portClause f ∘ P) o).map (fun x => (x.rename (slot o.inst)).subst μ) =
+    ((δ.item P o).map (fun x => (x.rename (slot o.inst)).subst μ)).map (portItem f)
+  rw [port_interaction_item f P δ o]
+  cases δ.item P o with
+  | none => rfl
+  | some x =>
+    change some (((portItem f x).rename (slot o.inst)).subst μ) =
+      some (portItem f ((x.rename (slot o.inst)).subst μ))
+    rw [portItem_subst, portItem_rename]
 
 theorem port_interaction_resolvent [DecidableEq Symbol] :
     δ.resolvent (portClause f ∘ P) = portClause f (δ.resolvent P) := by
