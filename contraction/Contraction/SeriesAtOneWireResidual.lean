@@ -497,7 +497,7 @@ theorem wire_input_residual [DecidableEq Base] (X Y : SignedInterface Base)
     {δ : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ Y.ports})}
     (h : δ.Accepted (Sum.elim P (wireClause Y j k))
       (fun s => s ∈ (Y.tagged j).ports) .closed) :
-    ∃ c x, δ.instances[c]? = some (.inl x) ∧
+    ∃ (c : ℕ) (x : I), δ.instances[c]? = some (.inl x) ∧
       Configuration.mk (δ.resolvent (Sum.elim P (wireClause Y j k))) =
       Configuration.mk (portClause (tagPerm (Equiv.swap j k)) (P x)) := by
   obtain ⟨c, hc', hc, hstar⟩ := wire_input_star X Y hij hjk P hP h
@@ -534,7 +534,7 @@ theorem wire_output_residual [DecidableEq Base] (X Y : SignedInterface Base)
     {δ : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ X.ports})}
     (h : δ.Accepted (Sum.elim P (wireClause X i j))
       (fun s => s ∈ (X.tagged j).ports) .closed) :
-    ∃ c x, δ.instances[c]? = some (.inl x) ∧
+    ∃ (c : ℕ) (x : I), δ.instances[c]? = some (.inl x) ∧
       Configuration.mk (δ.resolvent (Sum.elim P (wireClause X i j))) =
       Configuration.mk (portClause (tagPerm (Equiv.swap i j)) (P x)) := by
   obtain ⟨c, hc', hc, hstar⟩ := wire_output_star X Y hij hjk P hP h
