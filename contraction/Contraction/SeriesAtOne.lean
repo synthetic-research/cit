@@ -327,7 +327,9 @@ def liftIso (f : ι → κ) {δ ε : TranscendentalSyntax.Interaction ι}
     (e.toEquiv.trans (collapsePositions f ε).symm)
   index_eq n := by
     have hn := h (collapsePositions f δ n)
-    simpa only [originalIndex, Equiv.trans_apply, Equiv.symm_apply_apply] using hn
+    change ε.instances.get ((collapsePositions f ε).symm
+      (e.toEquiv (collapsePositions f δ n))) = δ.instances.get n
+    simpa only [originalIndex, Equiv.symm_apply_apply] using hn
   linked_iff n m p q := by
     exact e.linked_iff (collapsePositions f δ n) (collapsePositions f δ m) p q
 
@@ -339,8 +341,11 @@ def refinementIsoEquiv (f : ι → κ) (δ ε : TranscendentalSyntax.Interaction
       {e : InstanceIso (collapseIndices f δ) (collapseIndices f ε) //
         ∀ n, originalIndex f ε (e.toEquiv n) = originalIndex f δ n} where
   toFun e := ⟨collapseIso f e, fun n => by
+    have h : ε.instances.get (e.toEquiv ((collapsePositions f δ).symm n)) =
+        δ.instances.get ((collapsePositions f δ).symm n) :=
+      e.index_eq ((collapsePositions f δ).symm n)
     simpa only [originalIndex, collapseIso, Equiv.trans_apply, Equiv.symm_apply_apply]
-      using e.index_eq ((collapsePositions f δ).symm n)⟩
+      using h⟩
   invFun e := liftIso f e.1 e.2
   left_inv e := by
     apply InstanceIso.ext
