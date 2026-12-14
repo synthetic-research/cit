@@ -164,7 +164,8 @@ theorem closedPath_iff_finite (R : ι → Term Symbol × Term Symbol)
     refine ⟨Q, ?_⟩
     intro j hj i hi
     have hk : (j + 1) % w.length < w.length := Nat.mod_lt _ (Nat.zero_lt_of_lt hj)
-    simpa only [Q, dif_pos hj, dif_pos hk] using hq ⟨j, hj⟩ i hi
+    change Step R S H i (Q j) (Q ((j + 1) % w.length))
+    simpa only [Q, dite_eq_left hj, dite_eq_left hk] using hq ⟨j, hj⟩ i hi
 
 /-- Substitutions agreeing on an instantiated pattern agree on every
 variable of that pattern, by injectivity of the term constructors. -/
