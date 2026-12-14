@@ -1,2 +1,151 @@
 % Part E writes this file.
-\section{ES2022's definitions}\label{app:es2022}
+\section{ES2022's definitions}\label{app:es2022}\label{app:correspondence}
+
+The library states ES2022's definitions in ES2022's own words and proves
+that they agree with those of Section~\ref{sec:calculus} \cite{TSRepo}. This
+appendix gives the correspondence, and the three places where the sources
+leave room, each with the passage it settles. These three are statements of
+scope: our results are about the calculus they delimit. On ES2022's side of
+the correspondence we keep its words and its notation.
+
+\paragraph{Words.} ES2022's words translate as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\hspace{1em}}ll@{}}
+\toprule
+ES2022 & our calculus & ES2022 & our calculus \\
+\midrule
+ray & expression & duality & complementarity \\
+uncoloured ray & term & diagram & interaction \\
+coloured ray & literal & correctness & solvability \\
+colour & signed symbol & actualisation & plain residual \\
+star & clause & saturation & structural maximality \\
+constellation & plain programme & selection of colours & set of symbols \\
+\bottomrule
+\end{tabular}
+\end{center}
+A colour $\pm f$ is ``constructed by juxtaposing a polarity in $\{-, +\}$ % sources' notation
+and a function symbol'' \cite[Def.~2.1, p.~8]{EngSeiller2022}, and $f$ is
+its underlying symbol; ES2022 compares coloured rays to ``atomic
+first-order formulas $P(t)$, $\neg P(t)$'' % sources' notation
+\cite[Section~2.2, p.~9]{EngSeiller2022}.
+
+\paragraph{Terms.} ES2022's terms are first-order terms over function
+symbols with arities. A term and a coloured ray of ES2022, on the left, are
+encoded as a term and a literal, with variables kept and the arguments
+$t_i$ encoded in turn:
+\begin{leftdisplay}
+f(t_1, \dots, t_n) &\;\longmapsto\; % sources' notation
+  (f, (t_1, (t_2, \dots (t_n, \nil)))),\\
++f(t_1, \dots, t_n) &\;\longmapsto\; % sources' notation
+  f^+((t_1, (t_2, \dots (t_n, \nil)))),\\
+-f(t_1, \dots, t_n) &\;\longmapsto\; % sources' notation
+  f^-((t_1, (t_2, \dots (t_n, \nil)))),
+\end{leftdisplay}
+where the list $(t_1, (t_2, \dots (t_n, \nil)))$ is $\nil$ when $n = 0$. The
+encoding is one-to-one, and it preserves and reflects solutions and
+principal solutions; every solvable system has a principal solution, which
+is the existence of ES2022's $\mathrm{solution}(P)$ % sources' notation
+\cite[Theorem~A.6]{EngSeiller2022}. Lean proves these four facts.
+% status: Lean RankedTerm.encode_injective, RankedTerm.solvable_iff,
+% RankedTerm.principal_encodeSubst_iff, RankedTerm.exists_principal, at
+% main 8438f77d
+
+\paragraph{Scope 1: the objective fragment.}
+ES2022 defines rays with colours anywhere inside terms, but announces that
+``only rays with colours as prefix will be used, hence rays
+$c(t_1, \ldots, t_n)$ such that $c \in C$ and the terms $t_i$ are % sources' notation
+uncoloured'' \cite[p.~9]{EngSeiller2022}. Eng's thesis calls a ray
+\emph{objective} ``if it is either uncoloured or it is a coloured ray
+$r = c(r_1, \ldots, r_n)$ such that $c$ is coloured and % sources' notation
+$r_1, \ldots, r_n$ are uncoloured'' \cite[\S48.7, p.~229]{Eng2023}. In our % sources' notation
+calculus signs occur only at the head of a literal, so every clause is
+objective by construction, and every plain programme is the translation of
+an objective constellation (\leanref{F1}). Inside the calculus the word
+marks nothing. Against the sources it is a real restriction: rays with
+colours inside their arguments are outside our scope.
+
+\paragraph{Scope 2: selections are sets of symbols.}
+ES2022's Definition~2.11 reads: ``Two rays $r$ and $r'$ are dual w.r.t.\ a % sources' notation
+set of colours $A \subseteq C$, written $r \bowtie_A r'$, when both have at % sources' notation
+least one colour $c \in A$ and $\{r \stackrel{?}{=} \op(r')\}$ has a % sources' notation
+solution'' \cite[p.~11]{EngSeiller2022}.
+% The text layer of the PDF prints the "?" of "=?" on a line of its own;
+% the quotation follows the printed page.
+If the elements of $A$ are signed colours, a selection may contain
+$+a$ without $-a$. % sources' notation
+A set of symbols contains both signs of each, so it is a set of signed
+colours closed under $\op$, % sources' notation
+which is how ES2022's Example~2.13 uses selections:
+``We have $+c(X) \bowtie_{\{c\}} -c(0)$'' % sources' notation
+\cite[p.~11]{EngSeiller2022} (\leanref{F2}). Signed selections that are
+not closed under $\op$ allow a further failure of confluence % sources' notation
+(Appendix~\ref{app:failing}); they are outside our scope.
+
+\paragraph{Scope 3: interactions have disjoint links.}
+The thesis builds ray-injectivity into its definition of diagrams, with the
+condition ``ensuring that all selected rays are distinct (in particular, it
+implies that a same ray cannot be connected to other rays since it appears
+only once)'' \cite[\S49.16, p.~236]{Eng2023}, and so does ES2020
+\cite[Def.~18]{EngSeiller2020}. ES2022's Definition~2.16 requires instead
+``that a diagram has a ray linking graph which is a simple graph (A graph
+without loop on vertices and without multiple edges between two
+vertices)'' \cite[p.~13]{EngSeiller2022}, whose vertices are the rays of
+the diagram tagged with their stars. Read with occurrences of rays as
+vertices, this leaves no saturated diagram with an edge (\leanref{F5}). The
+other literal readings fare no better. ES2022 tags each ray of a diagram
+with the index of its star, $(\delta(x), j)$ \cite[p.~13]{EngSeiller2022}, % sources' notation
+so the occurrences of a star share their vertices. If the edges form a set,
+a diagram with a link between occurrences $x$ and $y$ extends strictly: add % sources' notation
+a new occurrence of the star of $y$, linked to $x$ with the same label. The % sources' notation
+graph does not change, so again no saturated diagram has an edge, and the
+saturated diagrams, which make up the execution, are the single stars none
+of whose rays is dual to a ray of the constellation: a single star with
+such a ray extends by a link to a new occurrence, which is not a loop of
+the graph since no ray is dual to itself (\leanref{F4}). If instead each
+link gives an edge, a diagram has at most one link for each pair of dual
+rays of the constellation, and, being connected, at most one more
+occurrence than links. So under each of these readings a finite
+constellation has a finite execution, while ES2022 computes
+$\Ex(\Phi^{\mathrm{comp}}_S) = \sum_{i=1}^{\infty} [\,]$ for a % sources' notation
+constellation of three stars \cite[Ex.~4.21, p.~38]{EngSeiller2022}. Our
+interactions over plain programmes are diagrams whose links are disjoint
+(Definition~\ref{def:interaction}).
+% status: partly Lean: the reading with occurrences of rays as vertices,
+% ES2022.SimpleDiagram.not_saturated_of_edge,
+% ES2022.SimpleDiagram.edgeCount_eq_zero_of_saturated (F5), and that no
+% ray is dual to itself, Literal.not_complementary_self,
+% ES2022.not_dual_self (F4), at main 8438f77d; by hand: the other two
+% readings, the argument above
+
+\paragraph{Correctness.} ES2022's Definitions~2.21 and~2.23 state the
+unification problem of a diagram after erasing colours
+\cite[pp.~14--15]{EngSeiller2022}. For links between complementary literals
+this comes to our equations between arguments, so a diagram is correct
+exactly when the interaction is solvable (\leanref{F6}). A correct diagram
+with no free ray is kept: its actualisation is the empty star, our plain
+residual $\emptyconf$. ES2020's notion of correctness also asks for a free
+ray \cite[Def.~25]{EngSeiller2020}.
+
+\paragraph{Saturation and execution.} ES2022's diagrams are nonempty,
+finite and connected \cite[Def.~2.16]{EngSeiller2022}, like our accepted
+interactions, and its order of extension compares diagrams. So its
+saturated diagrams are the connected interactions, admissible on the
+selection, that no such interaction extends strictly, which are those
+complete relative to the expressions of the programme
+(Fact~\ref{fact:maximality}, \leanref{F32}).
+ES2022's execution $\Ex_A(\Phi)$ of a constellation $\Phi$ % sources' notation
+on a selection $A$ closed under $\op$, % sources' notation
+the actualisations of the correct saturated diagrams \cite[Def.~2.27,
+p.~17]{EngSeiller2022}, corresponds to the execution under structural
+maximality of the plain programme $P$ of $\Phi$, % sources' notation
+each ray read as an expression, on the set $A'$ of the symbols of $A$, read
+through its plain residuals:
+\[
+  \Ex_A(\Phi) \;\longleftrightarrow\; r(P_{A'}). % sources' notation
+\]
+It is in bijection with the classes of $P_{A'}$, the set
+$\pz \Int_{A'}(P)$, with each actualisation a variant of the plain residual
+of the corresponding class (\leanref{F7}); read as a set of entries it is
+the set of plain residuals, up to variants, $\Res(r(P_{A'}))$
+(\leanref{F8}).
