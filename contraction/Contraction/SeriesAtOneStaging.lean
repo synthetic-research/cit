@@ -159,9 +159,21 @@ theorem weightedValueExecution_union_hide (hAB : ∀ s, A s → B s)
     have h := (EnrichedObject.residual_expansionClass hAB c).symm.values
     rw [EnrichedExecution.residual_values, EnrichedExecution.residual_values] at h
     exact h
-  unfold weightedValueExecution
-  rw [tsum_subtype, tsum_subtype,
-    ← (Equiv.sigmaFiberEquiv q).tsum_eq,
+  have hv (Y : EnrichedObject (κ ⊕ EnrichedExecution X A) Symbol)
+      (w : (κ ⊕ EnrichedExecution X A) → ℝ≥0∞) :
+      weightedValueExecution Y w B R =
+        ∑' c, {c | Clause.Variant (EnrichedExecution.resolvent Y B c) R}.indicator
+          (fun c => groupoidWeight w (EnrichedExecution.rep Y B c)) c :=
+    tsum_subtype _ _
+  have hu : weightedValueExecution (W.union X) (Sum.elim wW wX) B R =
+      ∑' d, {d | Clause.Variant (EnrichedExecution.resolvent (W.union X) B d) R}.indicator
+        (fun d => groupoidWeight (Sum.elim wW wX) (EnrichedExecution.rep (W.union X) B d)) d :=
+    tsum_subtype _ _
+  rw [hv, hu,
+    ← (Equiv.sigmaFiberEquiv q).tsum_eq
+      (fun c : S => {c | Clause.Variant (EnrichedExecution.resolvent (W.union (X.hide A)) B c) R}.indicator
+        (fun c => groupoidWeight (Sum.elim wW (hiddenWeight X wX A))
+          (EnrichedExecution.rep (W.union (X.hide A)) B c)) c),
     ENNReal.tsum_sigma']
   refine tsum_congr fun d => ?_
   simp only [Equiv.sigmaFiberEquiv_apply]
@@ -219,8 +231,10 @@ theorem present_congr_of_ne_zero (P Q : ι → Clause Symbol)
     present P w = present Q w := by
   classical
   funext C
-  unfold present
-  rw [tsum_subtype, tsum_subtype]
+  have hpresent (L : ι → Clause Symbol) :
+      present L w C = ∑' i, {i | Configuration.mk (L i) = C}.indicator w i :=
+    tsum_subtype _ _
+  rw [hpresent, hpresent]
   refine tsum_congr fun i => ?_
   by_cases hi : w i = 0
   · simp [hi]
@@ -315,10 +329,10 @@ theorem execute_staging (S T : SeriesAtOne Symbol) (A B : Symbol → Prop)
     · simp [Q, hj] at ha
     · exact hT j hj a (by simpa [Q, hj] using ha)
   have hpresent : present Q T = T := by
-    rw [← present_representative T]
-    apply present_congr_of_ne_zero
-    intro i hi
-    simp [Q, hi]
+    calc
+      present Q T = present representative T :=
+        present_congr_of_ne_zero Q representative T (fun i hi => by simp [Q, hi])
+      _ = T := present_representative T
   have h := execute_staging_present representative Q S T A B hAB hQ
   rw [present_representative, hpresent] at h
   exact h
