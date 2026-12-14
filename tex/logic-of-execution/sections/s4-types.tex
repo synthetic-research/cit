@@ -226,7 +226,7 @@ $\cl(U) \le U$.
 \end{proof}
 
 Each side alone thus has a best closing. Both sides together have none,
-at two of the five foci, and in a strong sense: no functor at all is a
+at any of the five foci, and in a strong sense: no functor at all is a
 best way of closing both sides.
 
 \begin{theorem}[No best closing]\label{thm:no-closing}
@@ -240,10 +240,23 @@ every interface, as at the five foci
   then, on every interface, ``$Y_i$ for some $i$'' is closed for every
   family of closed predicates $Y_i$ on the tests, and likewise on the
   points.
-\item At $\Fe$ and at $\Fone$, the \compat\ type $(I, \false, \eqto{\zs}
-  \orp \foc)$ has no reflection into $\CatI$, and $(I, \eqto{\zs} \orp
-  \foc, \false)$ has no coreflection. So the inclusion $\CatI \to \CatC$
-  has neither a left nor a right adjoint.
+\item At each of the five foci, some interface $R$ has closed predicates
+  $Y_0$ and $Y_1$ on its tests such that $Y :=$ ``$Y_0 \orp Y_1$'' is not
+  closed. So the \compat\ type $(R, \false, Y)$ has no reflection into
+  $\CatI$, $(R^*, Y, \false)$ has no coreflection, and the inclusion
+  $\CatI \to \CatC$ has neither a left nor a right adjoint. With $E^k_n$
+  the configuration of $n$ literals $\sy a^+(c_k)$, for $c_0 = \nil$ and
+  $c_1 = (\nil, \nil)$, one can take:
+  \begin{enumerate}
+  \item[(a)] at $\Fe$ and at $\Fone$, $R = I$, $Y_0 = \eqto{\zs}$ and
+    $Y_1 = \foc$;
+  \item[(b)] at $\Ffin$ and at $\FGoI$, $R = \{\sy a\}$, with the sign
+    $+$, and $Y_k = \pol(\eqto{u_k})$ for $k = 0, 1$, where $u_k :=
+    \sum_{n \ge 1} 2^{-n} \, E^k_n$;
+  \item[(c)] at $\Fset$, $R = \{\sy a\}$, $Y_0 = \pol(\eqto{u})$ and $Y_1
+    = \pol(\eqto{\zs})$, where $u := [\sy a^+(c_0)] + [\sy a^+(c_1),
+    \nil]$, whose second clause has the plain term $\nil$.
+  \end{enumerate}
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -281,21 +294,83 @@ $i$'', with each $Y_i$ closed, the largest closed predicate below $Y$ lies
 above every $Y_i$, so it is $Y$, and $Y$ is closed. For points, apply this
 to $R^*$. A right adjoint $G$ gives the left adjoint $A \mapsto
 G(A^*)^*$, as a morphism is a map $C \to C'$ exactly when it is a map
-$C'^* \to C^*$. (3) Let $Y$ be ``$\eqto{\zs} \orp \foc$'' on the tests
-of $I$. A largest closed predicate below $Y$ would lie above the closed
-predicates $\eqto{\zs}$ and $\foc$, which are below $Y$, hence above their
-join, which is $\true$ (Proposition~\ref{prop:closed-scalars}(3)); but
-$Y$ is not $\true$. So there is none, and by~(1), $(I, \false, Y)$ has no
-reflection. A coreflection of $(I, Y, \false)$ would give, by
-duality, a reflection of $(I, \false, Y)$.
+$C'^* \to C^*$. (3) A largest closed predicate below $Y$ would lie above
+$Y_0$ and $Y_1$, hence above $\cl(Y)$ (Lemma~\ref{lem:polars}(3)), and
+below $Y$; then $Y$ would be closed. So there is none, and by~(1), $(R,
+\false, Y)$ has no reflection. A coreflection of $(R^*, Y, \false)$ would
+give, by duality, a reflection of $(R, \false, Y)$, and by~(2) neither
+adjoint exists. It remains to show that $Y$ is not closed.
+
+(a) This is Proposition~\ref{prop:closed-scalars}(3).
+
+(b) For $\lambda_0, \lambda_1 > 0$, let $x_{\lambda_0, \lambda_1} :=
+\lambda_0 [\sy a^-(c_0)] + \lambda_1 [\sy a^-(c_1)]$, a test of $R$, and
+let $v$ be a point of $R$. Each clause of $x_{\lambda_0, \lambda_1}$ has
+one literal, and all the literals of $v$ have the sign $+$, so an accepted
+interaction of $v + x_{\lambda_0, \lambda_1}$ on $R$, being connected and
+complete on $R$, is one instance of a clause $E$ of $v$ with one instance
+of a clause of $x_{\lambda_0, \lambda_1}$ at each literal of $E$. Whether
+it is accepted does not depend on $\lambda_0$ and $\lambda_1$. It has one
+instance of the index of $E$, so its only automorphism is the identity
+(Lemma~\ref{lem:free-action}), and its class has the weight $v(E) \,
+\lambda_0^i \lambda_1^j$, where $i$ and $j$ count the literals of $E$
+linked to $[\sy a^-(c_0)]$ and to $[\sy a^-(c_1)]$; its residual is
+$\emptyconf$ exactly when $E$ has no plain term. So the augmentation of
+$x_{\lambda_0, \lambda_1} \circ v$, and likewise its coefficient of
+$\emptyconf$, is a sum $\sum_m d_m \lambda_0^{i_m} \lambda_1^{j_m}$ whose
+terms $d_m$ in $[0, \infty]$ do not depend on $\lambda_0$ and
+$\lambda_1$. As $d_m 2^{i_m + j_m} = \sqrt{d_m 4^{j_m}} \, \sqrt{d_m
+4^{i_m}}$, the Cauchy--Schwarz inequality bounds its value at $(2, 2)$ by
+those at $(1, 4)$ and $(4, 1)$:
+\[
+  \sum_m d_m 2^{i_m + j_m} \le \Bigl(\sum_m d_m 4^{j_m}\Bigr)^{1/2}
+  \Bigl(\sum_m d_m 4^{i_m}\Bigr)^{1/2}.
+\]
+Hence a point that passes $x_{1,4}$ and $x_{4,1}$ passes $x_{2,2}$: at
+$\Ffin$ the augmentation is finite at $(2, 2)$; at $\FGoI$ the
+coefficient of $\emptyconf$ is finite there, and it is not $0$, as some
+$d_m$ is not. As $c_0$ and $c_1$ do not unify, the literals of $E^0_n$ are
+linked only to instances of $[\sy a^-(c_0)]$, and those of $E^1_n$ only to
+instances of $[\sy a^-(c_1)]$, so
+\[
+  x_{\lambda_0, \lambda_1} \circ u_0 = \sum_{n \ge 1} (\lambda_0/2)^n \,
+  \emptyconf, \qquad x_{\lambda_0, \lambda_1} \circ u_1 = \sum_{n \ge 1}
+  (\lambda_1/2)^n \, \emptyconf,
+\]
+which is $\emptyconf$ for the parameter $1$ and $\infty \cdot \emptyconf$
+for $2$ and $4$. So at $\Ffin$ and at $\FGoI$, $Y_0$ holds of $x_{1,4}$,
+$Y_1$ of $x_{4,1}$, and neither of $x_{2,2}$. Every point that passes all
+the tests satisfying $Y$ passes $x_{1,4}$ and $x_{4,1}$, hence $x_{2,2}$:
+$\cl(Y)$ holds of $x_{2,2}$, and $Y$ does not.
+
+(c) Let $x := [\sy a^-(c_0)]$, $z := [\sy a^-(y)]$ and $z' := z +
+\emptyconf$, and let $v$ be a point of $R$. As in~(b), an accepted
+interaction of $v + z$ on $R$ is one instance of a clause $E$ of $v$ with
+one instance of $z$ at each literal of $E$. Its equations have a unifier,
+as the variables of the instances of $z$ are distinct, so each clause $E$
+gives one class, of the weight $v(E)$, whose residual $\bar E$ is the
+configuration of the plain terms of $E$. Thus $z \circ v = \sum_E v(E) \,
+\bar E$, and $z' \circ v = z \circ v + \emptyconf$, as the clause
+$\emptyconf$ of $z'$ is linked to nothing. If $v$ passes $z'$, then $\bar
+E = \emptyconf$ for every clause $E$ of $v$. If $v$ also passes $x$, some
+class of $v + x$ has a nonzero weight; its clause $E$ of $v$ gives $z
+\circ v$ a coefficient at least $v(E) > 0$ at $\emptyconf$, and $v$
+passes $z$. Now $x \circ u = \emptyconf$, as $c_1$ does not unify with
+$c_0$, while $z' \circ u = 2 \emptyconf + [\nil]$ and $z \circ u =
+\emptyconf + [\nil]$; and $x \circ \zs = z \circ \zs = \zs$, while $z'
+\circ \zs = \emptyconf$. So $Y_0$ holds of $x$, $Y_1$ of $z'$, and neither
+of $z$, and as in~(b), $\cl(Y)$ holds of $z$ and $Y$ does not.
 \end{proof}
 
-At $\Ffin$, $\FGoI$ and $\Fset$, we do not know whether the inclusion
-$\CatI \to \CatC$ has a left or a right adjoint. On $I$ these foci give no
-obstruction, since there ``$Y_i$ for some $i$'' is closed
-(Proposition~\ref{prop:closed-scalars}(4)); on larger interfaces we know
-neither a proof nor a counterexample.
-% status: open
+On $I$ the foci $\Ffin$, $\FGoI$ and $\Fset$ give no such obstruction,
+since there ``$Y_i$ for some $i$'' is closed
+(Proposition~\ref{prop:closed-scalars}(4)): it needs a literal. At
+$\Ffin$ and $\FGoI$ it is a convexity: the outcomes against
+$x_{\lambda_0, \lambda_1}$ are sums of monomials in $\lambda_0$ and
+$\lambda_1$, so passing $x_{1,4}$ and $x_{4,1}$ forces passing $x_{2,2}$,
+which neither $u_0$ nor $u_1$ does. These two points have infinitely many
+clauses, as series at $1$ may; at $\Fset$ the points and tests of~(c) are
+presented by finite programmes with the weights $1$.
 
 Every \compat\ type $A = (R, U, X)$ lies in an interval, $\ival{\cl(U)}
 {\pol(X)}$, that of $\clp \clt A$; we call it the \emph{interval of $A$}.
