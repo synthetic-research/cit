@@ -143,9 +143,9 @@ even for finite sets over a finite set of symbols
 (Example~\ref{ex:fresh-needed}). For all sets of expressions and every set
 of symbols, the classes are described by ground instances. For a set of
 expressions $O$, a symbol $f$ and a sign $s$, let
-\[
-  O_{f^s} := \{ t : f^s(t) \in O \}
-\]
+\begin{leftdisplay}
+O_{f^s} := \{ t : f^s(t) \in O \}
+\end{leftdisplay}
 be the set of the arguments of the literals of $O$ with the symbol $f$ and
 the sign $s$.
 
@@ -176,10 +176,10 @@ $\Hull(S) := \{ t : \Gr(t) \subseteq \Gr(S) \}$ of the terms whose ground
 instances are all instances of terms of $S$. The \emph{hull} of a set of
 expressions $O$ on a set of symbols $A$ is the set of the literals on $A$
 whose partners all lie in $\Req(O)$,
-\[
-  \Hull_A(O) := \{ \ell : \sym(\ell) \in A \text{ and }
-    \Req(\{\ell\}) \subseteq \Req(O) \},
-\]
+\begin{leftdisplay}
+\Hull_A(O) := \{ \ell : \sym(\ell) \in A \text{ and }
+  \Req(\{\ell\}) \subseteq \Req(O) \},
+\end{leftdisplay}
 and the \emph{basis} of $O$ on $A$ is $\Basis_A(O) := \Max(\Hull_A(O))$.
 \end{definition}
 
@@ -282,10 +282,10 @@ whether a term lies in the hull of a finite set of terms. The hull of the
 empty set is empty, since every term has a ground instance.
 
 The terms of \emph{height} $h$, for a number $h$, are
-\[
-  \mathrm{Tm}_0 := \{ z \}, \qquad
-  \mathrm{Tm}_{h+1} := \Sym \cup \{ (u, v) : u, v \in \mathrm{Tm}_h \},
-\]
+\begin{leftdisplay}
+\mathrm{Tm}_0 := \{ z \}, \qquad
+\mathrm{Tm}_{h+1} := \Sym \cup \{ (u, v) : u, v \in \mathrm{Tm}_h \},
+\end{leftdisplay}
 where $z$ is a variable, and the variables of $u$ and $v$ are renamed
 apart. They are finitely many, and the variables of a term of height $h$ lie
 at nodes of depth $h$. For a variable $x$ of a term $t$, let
@@ -324,9 +324,9 @@ checks.
 
 That this is decidable is classical. A term $t$ lies in $\Hull(S)$ exactly
 when the algebra of ground terms satisfies the sentence
-\[
-  \forall \vec x \; \bigvee_{u \in S} \exists \vec y_u \; (t = u),
-\]
+\begin{leftdisplay}
+\forall \vec x \; \bigvee_{u \in S} \exists \vec y_u \; (t = u),
+\end{leftdisplay}
 where $\vec x$ lists the variables of $t$, and $\vec y_u$ those of $u$,
 renamed apart from $\vec x$. The ground terms are the finite trees over a
 finite set of function symbols: the symbols, as constants, and the pairing.
@@ -357,19 +357,19 @@ basis of a finite set can be infinite.
 \begin{example}[An infinite basis]\label{ex:infinite-basis}
 Let $\Sym = \{\nil, \sy a\}$ and $A = \{\sy a\}$, let $S$ consist of the
 five terms
-\begin{gather*}
-  ((w, w), v), \quad (w, ((v_1, v_2), v_3)), \quad
+\begin{leftdisplay}
+&((w, w), v), \quad (w, ((v_1, v_2), v_3)), \quad
   (w, (v_3, (v_1, v_2))),\\
-  (w, (\nil, \sy a)), \quad (w, (\sy a, \nil)),
-\end{gather*}
+&(w, (\nil, \sy a)), \quad (w, (\sy a, \nil)),
+\end{leftdisplay}
 whose greatest depth is $3$, and let $O := \{ \sy a^+(u) : u \in S \}$. For
 a word $\pi$ over $\{1, 2\}$ and a term $t$, let $\mathrm{at}_\pi(t)$ be
 the term that holds $t$ at the node $\pi$, a pair at each proper prefix of
 $\pi$, and distinct variables, not in $t$, at the other children of these
 pairs. For distinct variables $x$ and $y$, let
-\[
-  m_\pi := ((\mathrm{at}_\pi(x), \mathrm{at}_\pi(y)), (x, y)),
-\]
+\begin{leftdisplay}
+m_\pi := ((\mathrm{at}_\pi(x), \mathrm{at}_\pi(y)), (x, y)),
+\end{leftdisplay}
 where $\mathrm{at}_\pi(x)$ and $\mathrm{at}_\pi(y)$ have the same variables
 at the nodes off $\pi$, and these differ from $x$ and $y$. Then every
 $m_\pi$ is most general in $\Hull(S)$, and its depth is $|\pi| + 2$. So the
@@ -491,9 +491,9 @@ $u = \beta(v[\theta]) = v[\theta']$, and $o = o'[\theta']$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:most-general}]
 (1) Since $\Max_A(O) \subseteq \lit_A(O)$,
-\[
-  \Req_A(\Max_A(O)) \subseteq \Req_A(\lit_A(O)) = \Req_A(O).
-\]
+\begin{leftdisplay}
+\Req_A(\Max_A(O)) \subseteq \Req_A(\lit_A(O)) = \Req_A(O).
+\end{leftdisplay}
 Every literal of $\lit_A(O)$ is an instance of a literal of $\Max_A(O)$
 (Lemma~\ref{lem:generalisations}(3)), so Theorem~\ref{thm:inclusion}(1)
 gives the converse inclusion. If a literal $m$ of $\Max_A(O)$ is an

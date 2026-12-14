@@ -8,10 +8,10 @@ $\sy c^-(x)$ looks for a partner on the symbol $\sy c$ with the opposite
 sign, and $\sy c^+(\sy a)$ is one, once $x$ is given the value $\sy a$.
 Linking the two literals solves the equation $x \eqd \sy a$, and what is
 left unlinked, under that solution, is the result:
-\[
-  [\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]
-  \qquad\text{leaves}\qquad [\sy e^+(\sy a)].
-\]
+\begin{leftdisplay}
+[\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]
+\qquad\text{leaves}\qquad [\sy e^+(\sy a)].
+\end{leftdisplay}
 This is the first stage of the instantiation example of
 Section~\ref{sec:problem}. The rest of this section makes each step
 precise, for plain programmes.
@@ -153,9 +153,9 @@ unifier of $E$.
   $\sigma = \theta\theta'$ for some substitution $\theta'$.
 \item If $\rho$ is a principal unifier of $F[\theta]$, then $\theta\rho$ is
   a principal unifier of $E \cup F$; and
-  \[
-    E \cup F \text{ is solvable} \iff F[\theta] \text{ is solvable}.
-  \]
+  \begin{leftdisplay}
+  E \cup F \text{ is solvable} \iff F[\theta] \text{ is solvable}.
+  \end{leftdisplay}
 \end{enumerate}
 \end{fact}
 % status: Lean FiniteUnification.Principal.factor_append,
@@ -175,10 +175,10 @@ first.
 Two literals are \emph{complementary} when they have the same symbol,
 opposite signs, and arguments with a common instance once their variables
 are renamed apart:
-\[
-  \infrule{t[\rho] = u[\theta] \quad \text{for some substitutions } \rho,
-  \theta}{f^s(t) \dual f^{\bar s}(u)}
-\]
+\begin{leftdisplay}
+\infrule{t[\rho] = u[\theta] \quad \text{for some substitutions } \rho,
+\theta}{f^s(t) \dual f^{\bar s}(u)}
+\end{leftdisplay}
 A \emph{partner} of a literal is a literal complementary to it.
 \end{definition}
 
@@ -212,9 +212,9 @@ happen:
 
 \begin{fact}[Complementarity descends from instances]\label{fact:descent}
 For literals $\ell$, $m$ and substitutions $\theta$, $\theta'$,
-\[
-  \infrule{\ell[\theta] \dual m[\theta']}{\ell \dual m}
-\]
+\begin{leftdisplay}
+\infrule{\ell[\theta] \dual m[\theta']}{\ell \dual m}
+\end{leftdisplay}
 \end{fact}
 % status: Lean Literal.Complementary.of_subst, at main 8438f77d
 
@@ -244,10 +244,10 @@ has a partner in $\lit(P)$.
 
 Up to reindexing, written $\cong$, the sum is associative and commutative,
 with unit $\zs$:
-\[
-  P + \zs \cong P, \qquad P + T \cong T + P, \qquad
-  (P + T) + T' \cong P + (T + T').
-\]
+\begin{leftdisplay}
+P + \zs \cong P, \qquad P + T \cong T + P, \qquad
+(P + T) + T' \cong P + (T + T').
+\end{leftdisplay}
 Plain programmes may be indexed by any set, because an execution can have
 infinitely many classes, and staging feeds them back as a programme. A
 clause with no literal, such as $[\sy d]$ for a constant $\sy d$ or the
@@ -292,10 +292,10 @@ symbol $f$, between an instance of $C$ and one of $D$.
 Let $\Gamma$ be solvable, and fix a principal unifier $\theta_\Gamma$ of
 $E(\Gamma)$. The \emph{plain residual} of $\Gamma$ is the list of its
 unlinked occurrences, each with its expression under $\theta_\Gamma$:
-\[
-  r(\Gamma) := \bigl(\, e_o[\theta_\Gamma] \,\bigr)_{o \in \occ(\Gamma)
-  \setminus \linked(\Gamma)}.
-\]
+\begin{leftdisplay}
+r(\Gamma) := \bigl(\, e_o[\theta_\Gamma] \,\bigr)_{o \in \occ(\Gamma)
+\setminus \linked(\Gamma)}.
+\end{leftdisplay}
 \end{definition}
 
 Another choice of $\theta_\Gamma$ changes $r(\Gamma)$ into a variant
@@ -358,10 +358,10 @@ interaction links to a literal on $\sy c$ of another instance; links are
 disjoint and the interaction is connected, so it is the interaction of the
 opening, up to isomorphism. On all symbols, the literal $\sy e^+(x)$ must
 be linked too, and it has no partner in $P$:
-\[
-  r(P^{\cp}_{\sy c}) = [\sy e^+(\sy a)], \qquad
-  r(P^{\cp}_{\Sym}) = \zs .
-\]
+\begin{leftdisplay}
+r(P^{\cp}_{\sy c}) = [\sy e^+(\sy a)], \qquad
+r(P^{\cp}_{\Sym}) = \zs .
+\end{leftdisplay}
 On all symbols, completeness discards the clause $[\sy c^-(x),
 \sy e^+(x)]$, because nothing in $P$ could link its literal $\sy e^+(x)$.
 The completion of the sources, structural maximality

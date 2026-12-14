@@ -143,9 +143,9 @@ literals are
 
 Three properties are used throughout. The requirement of a union is the
 union of the requirements,
-\[
-  \Req(O \cup O') = \Req(O) \cup \Req(O'),
-\]
+\begin{leftdisplay}
+\Req(O \cup O') = \Req(O) \cup \Req(O'),
+\end{leftdisplay}
 which is what composition needs: beside a context, a residual programme
 requires what its own obligations require and what the context's require,
 and nothing else. A renaming of a required literal is required. And a
@@ -237,10 +237,10 @@ with its symbol in $A$.
 
 For plain programmes this is the sum of Definition~\ref{calculus:plain},
 and for all programmes the canonical bijections of objects give
-\[
-  X + \zs \cong X, \qquad X + Y \cong Y + X, \qquad
-  (X + Y) + W \cong X + (Y + W),
-\]
+\begin{leftdisplay}
+X + \zs \cong X, \qquad X + Y \cong Y + X, \qquad
+(X + Y) + W \cong X + (Y + W),
+\end{leftdisplay}
 isomorphisms of groupoids that commute with $p$ and keep weights, degrees
 and obligations. If $X$ is free of $A$, then by the representation
 invariant and \textup{(W1)} no label and no value of $X$ is a literal on
@@ -292,10 +292,10 @@ $r(\Gamma)$ is the plain residual of Definition~\ref{calculus:residual}.
 Executing a programme $X$ on $A$ under \emph{structural maximality} accepts
 interactions relative to $\ob(X)$. Under \emph{completeness} it accepts them
 relative to the obligations of
-\[
-  X^{\cp} := X \text{ with the obligations }
-  \ob(X) \cup \{ f^s(x) : f \in \Sym,\ s \in \{+, -\} \}.
-\]
+\begin{leftdisplay}
+X^{\cp} := X \text{ with the obligations }
+\ob(X) \cup \{ f^s(x) : f \in \Sym,\ s \in \{+, -\} \}.
+\end{leftdisplay}
 We call the two \emph{completions}, write $X^{\sm} := X$, and for a
 completion $\gamma$ we say that an interaction is accepted on $A$ for
 $\gamma$ when it is accepted on $A$ relative to $\ob(X^\gamma)$.
@@ -346,9 +346,9 @@ An \emph{isomorphism} $(\phi, g) \colon \Gamma \to \Gamma'$ of interactions
 over $X$ is a bijection $\phi$ from the instances of $\Gamma$ to those of
 $\Gamma'$ with a morphism $g_v \colon x_v \to x'_{\phi(v)}$ of $X$ at each
 instance $v$, such that the \emph{occurrence map}
-\[
-  (v, r) \longmapsto (\phi(v), p(g_v)(r))
-\]
+\begin{leftdisplay}
+(v, r) \longmapsto (\phi(v), p(g_v)(r))
+\end{leftdisplay}
 carries the links of $\Gamma$ onto those of $\Gamma'$. Isomorphisms compose
 by $(\phi', g') \circ (\phi, g) := (\phi' \phi, (g'_{\phi(v)} g_v)_v)$. A
 \emph{class} is an isomorphism class of interactions.
@@ -370,10 +370,10 @@ Let $X$ be a programme, $A$ a set of symbols and $O$ a set of expressions.
 The \emph{interaction groupoid} $\Int_{A,O}(X)$ has as objects the
 interactions over $X$ accepted on $A$ relative to $O$, and as morphisms
 their isomorphisms. We write
-\[
-  \Int_A(X) := \Int_{A, \ob(X)}(X), \qquad
-  \Int^\gamma_A(X) := \Int_A(X^\gamma)
-\]
+\begin{leftdisplay}
+\Int_A(X) := \Int_{A, \ob(X)}(X), \qquad
+\Int^\gamma_A(X) := \Int_A(X^\gamma)
+\end{leftdisplay}
 for a completion $\gamma$, and $\pz \Int_A(X)$ for the set of its classes.
 $\Aut(\Gamma)$ is the group of isomorphisms of $\Gamma$ onto itself. We
 leave out $A$ when it is $\Sym$, and a single symbol $f$ stands for the set
@@ -419,10 +419,10 @@ Let $X$ be a programme, $A$ a set of symbols and $O$ a set of expressions.
   occurrences of $\Gamma$, and an isomorphism to the restriction of its
   occurrence map.
 \item An interaction has the \emph{weight} and the \emph{degree}
-  \[
-    w(\Gamma) := \prod_v w(x_v), \qquad
-    n(\Gamma) := \sum_v n(x_v),
-  \]
+  \begin{leftdisplay}
+  w(\Gamma) := \prod_v w(x_v), \qquad
+  n(\Gamma) := \sum_v n(x_v),
+  \end{leftdisplay}
   with $0 \cdot \infty = 0$. Both are constant on classes, and isomorphic
   interactions have residuals and plain residuals that are variants.
 \end{enumerate}
@@ -442,9 +442,9 @@ are variants.
 \begin{definition}[Execution]\label{def:execution}
 The \emph{execution} of a programme $X$ on a set of symbols $A$ is the
 programme
-\[
-  X_A := \Int_A(X),
-\]
+\begin{leftdisplay}
+X_A := \Int_A(X),
+\end{leftdisplay}
 with the functor $\res$, the weights and degrees of
 Proposition~\ref{prop:groupoid}(3), and the obligations $\ob(X)$. For a
 completion $\gamma$, $X^\gamma_A := (X^\gamma)_A$. A skeletal presentation
@@ -504,10 +504,10 @@ Let $X$ be a programme, $O$ a set of expressions containing $\ob(X)$, and
 $\Gamma$, $\Gamma'$ interactions over $X$ accepted on $A$ relative to $O$,
 with an unlinked occurrence $o$ of $\Gamma$ and an unlinked occurrence $o'$
 of $\Gamma'$ whose values are literals. Then
-\[
-  \infrule{e_o[\theta_\Gamma] \dual e_{o'}[\theta_{\Gamma'}]}{\sym(e_o)
-  \notin A}
-\]
+\begin{leftdisplay}
+\infrule{e_o[\theta_\Gamma] \dual e_{o'}[\theta_{\Gamma'}]}{\sym(e_o)
+\notin A}
+\end{leftdisplay}
 \end{corollary}
 % status: by hand, proof in the paper
 
@@ -698,17 +698,17 @@ lost-eligibility examples of Section~\ref{sec:problem}.
 \begin{enumerate}
 \item \emph{Labels.} Take the instantiation example,
   Example~\ref{ex:eligibility}(3):
-  \[
-    P = [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)], \qquad
-    T = [\sy e^-(\sy b)] + [\sy d].
-  \]
+  \begin{leftdisplay}
+  P = [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)], \qquad
+  T = [\sy e^-(\sy b)] + [\sy d].
+  \end{leftdisplay}
   The execution on $\sy c$ has the class
   $[\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]$, so $P_{\sy c}$
   has the one labelled list $[(\sy e^+(\sy a) \mid \sy e^+(x))]$, and its
   obligations are the expressions of $P$,
-  \[
-    \{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a)\},
-  \]
+  \begin{leftdisplay}
+  \{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a)\},
+  \end{leftdisplay}
   whose literals $\sy c^-(x)$ and $\sy c^+(\sy a)$ form the support and are
   inert for $\sy c$, since no label is complementary to them; pruned, the
   obligations are $\{\sy e^+(x)\}$. Against $T$, the label $\sy e^+(x)$ is
@@ -717,10 +717,10 @@ lost-eligibility examples of Section~\ref{sec:problem}.
   not solvable, since the values $\sy e^+(\sy a)$ and $\sy e^-(\sy b)$ have
   the arguments $\sy a$ and $\sy b$, which do not unify. Only $[\sy d]$
   remains (Figure~\ref{fig:labels}):
-  \[
-    r\bigl((P_{\sy c} + T)_{\Sym}\bigr) = [\sy d] = r\bigl((P +
-    T)_{\Sym}\bigr),
-  \]
+  \begin{leftdisplay}
+  r\bigl((P_{\sy c} + T)_{\Sym}\bigr) = [\sy d] = r\bigl((P +
+  T)_{\Sym}\bigr),
+  \end{leftdisplay}
   whereas feeding back the plain residual $[\sy e^+(\sy a)]$, as a plain
   programme, gives $[\sy e^+(\sy a)] + [\sy e^-(\sy b)] + [\sy d]$.
 \item \emph{Support.} Take the drop-out example,
@@ -731,9 +731,9 @@ lost-eligibility examples of Section~\ref{sec:problem}.
   are $\{\sy e^+, \sy b^+, \sy b'^+\}$. Against $T$, the literal $\sy e^-$
   is complementary to the obligation $\sy e^+$ but to no literal of $G$, so
   $[\sy e^-]$ is never complete, while $G$ is:
-  \[
-    r\bigl((P_{\sy c} + T)_{\Sym}\bigr) = G = r\bigl((P + T)_{\Sym}\bigr),
-  \]
+  \begin{leftdisplay}
+  r\bigl((P_{\sy c} + T)_{\Sym}\bigr) = G = r\bigl((P + T)_{\Sym}\bigr),
+  \end{leftdisplay}
   whereas feeding back $G$ as a plain programme gives $[\sy e^-] + G$.
 \end{enumerate}
 \end{example}

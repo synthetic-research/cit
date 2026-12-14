@@ -137,10 +137,10 @@ As in the proof of Lemma~\ref{lem:principal-unique}, $\sigma$ is therefore
 a renaming of the variables that occur in the terms $x[\theta_\Gamma]$, for
 $x$ a variable of $\Gamma$; these include the variables of the values of
 $\res(\Gamma)$. For an unlinked occurrence $o$,
-\[
-  e_{o'}[\theta_{\Gamma'}] = (e_o[\rho])[\theta_{\Gamma'}]
-  = (e_o[\theta_\Gamma])[\sigma].
-\]
+\begin{leftdisplay}
+e_{o'}[\theta_{\Gamma'}] = (e_o[\rho])[\theta_{\Gamma'}]
+= (e_o[\theta_\Gamma])[\sigma].
+\end{leftdisplay}
 So one renaming, $\sigma$, carries each value of $\res(\Gamma)$ to the value
 of $\res(\Gamma')$ at the image position, and each label of $\res(\Gamma')$
 is a renaming of the label at the corresponding position of $\res(\Gamma)$.
@@ -272,9 +272,9 @@ So the support grows with every sum and execution, but what an execution
 adds is inert and may be pruned (Lemma~\ref{lem:pruning}). The literals
 with symbol $f$ act during the execution on $f$, where they oblige the
 literals with symbol $f$, and never afterwards. For example, let
-\[
-  P = [\sy a^-, \sy a^+, \sy a^+, \sy c^+] + [\sy c^-, \sy n],
-\]
+\begin{leftdisplay}
+P = [\sy a^-, \sy a^+, \sy a^+, \sy c^+] + [\sy c^-, \sy n],
+\end{leftdisplay}
 with $\sy n$ a constant. On $\sy a$ the first clause drops out, as in
 Lemma~\ref{lem:stuck}, so $P_{\sy a}$ has the one labelled list
 $[\sy c^-, \sy n]$, and its obligations, the expressions of $P$, contain

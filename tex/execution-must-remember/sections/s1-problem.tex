@@ -39,10 +39,10 @@ Staging by parts executes a programme $P$ on $A$, and then the rest $T$
 beside the plain residuals of $P$, on a set $B$ containing $A$. Under
 structural maximality it compares the \emph{staged} and the \emph{direct}
 executions (Definition~\ref{def:staging}),
-\[
-  \St := r\bigl((T + r(P_A))_B\bigr), \qquad
-  \Dir := r\bigl((T + P)_B\bigr),
-\]
+\begin{leftdisplay}
+\St := r\bigl((T + r(P_A))_B\bigr), \qquad
+\Dir := r\bigl((T + P)_B\bigr),
+\end{leftdisplay}
 and likewise under completeness. $\St(C)$ and $\Dir(C)$ are the classes
 over a configuration $C$, those with the plain residual $C$. The two sides
 agree \emph{on sets} when they have the same plain residuals, and \emph{on
@@ -103,10 +103,10 @@ partner in $P$. So $\St = r([\sy c^-]^{\cp}_{\Sym}) = \zs$, while
 $\Dir = \emptyconf$, from the class $[\sy c^-] \lk{\sy c} [\sy c^+]$: the
 plain residuals differ. Under structural maximality,
 $r(P_{\Sym}) = [\sy c^+]$, and both sides have that one class:
-\[
-  r\bigl((T + r(P_{\Sym}))_{\Sym}\bigr) = r\bigl((T + P)_{\Sym}\bigr) =
-  \emptyconf.
-\]
+\begin{leftdisplay}
+r\bigl((T + r(P_{\Sym}))_{\Sym}\bigr) = r\bigl((T + P)_{\Sym}\bigr) =
+\emptyconf.
+\end{leftdisplay}
 \end{example}
 % status: Lean Examples.Stranding.closed_not_sameResolvents,
 % Examples.Stranding.maximal_sameResolvents,
@@ -129,10 +129,10 @@ $r(P_A)$: the expressions of $P$ are forgotten. A literal of $T$ can lose
 its partners through the first stage, and a value can lack a partner that
 the expression it instantiates had. This \emph{lost eligibility} happens in
 three ways. Let
-\[
-  K := [\sy c^-, \sy c^+, \sy c^+, \sy e^+], \qquad
-  G := [\sy b^+, \sy b'^+],
-\]
+\begin{leftdisplay}
+K := [\sy c^-, \sy c^+, \sy c^+, \sy e^+], \qquad
+G := [\sy b^+, \sy b'^+],
+\end{leftdisplay}
 where the literals of $G$ have no partner in any programme below. When $K$
 is the only clause with a literal on $\sy c$, no accepted interaction on a
 set containing $\sy c$ has an instance of $K$ (Lemma~\ref{lem:stuck}): the
@@ -351,10 +351,10 @@ principal result is the staging theorem (Theorem~\ref{thm:staging}): for a
 programme $W$ free of $A$, expanding each residual into the interaction it
 records is an equivalence of groupoids over the labelled lists, which keeps
 weights, so that
-\[
-  (X_A + W)_B \simeq (X + W)_{A \cup B}, \qquad
-  (X_A)_B \simeq X_{A \cup B}, \qquad X_{\emptyset} \simeq X.
-\]
+\begin{leftdisplay}
+(X_A + W)_B \simeq (X + W)_{A \cup B}, \qquad
+(X_A)_B \simeq X_{A \cup B}, \qquad X_{\emptyset} \simeq X.
+\end{leftdisplay}
 So the residual programme may replace the programme beside every context
 free of $A$, for every observation that equivalence keeps: sets, counts and
 weights.
@@ -370,9 +370,9 @@ and~\ref{thm:exactness}). Otherwise a link on $A \cap B$ whose labels are
 not required, a \emph{free} link, can be formed in either stage, and a set
 of symbols does not record which. Multiplicities do: indexed by how often
 each symbol is executed, executions compose by addition,
-\[
-  \Pol_{m'} \circ \Pol_m \simeq \Pol_{m+m'},
-\]
+\begin{leftdisplay}
+\Pol_{m'} \circ \Pol_m \simeq \Pol_{m+m'},
+\end{leftdisplay}
 with no condition (Theorem~\ref{thm:multiplicities}). Over a shape on
 $A \cup B$ with $k$ free links on $A \cap B$ lie $2^k$ factorisations into a
 first and a second stage, one for each set of the links formed second
