@@ -210,15 +210,10 @@ are relative to it, and $S_B := \log \E_{B,R}[e^S]$.
 \end{definition}
 
 These operators are defined for every multiplicity, whatever its support.
-Only finitely many symbols occur in a configuration, so $\D_{m,R} K$ is a
-finite sum; each contraction removes two occurrences, so $\D_{m,R}$ is
-locally nilpotent; it keeps labels; and $\cp_{|m|,R}$ is defined
-for every set of symbols. So, as for $\E_{B,R}$
-(Proposition~\ref{prop:expectation}), the operator $\E_{m,R}$ is linear
-over $\field[\![z]\!]$, keeps the degree in $z$ and sends $e^S$ into
-$1 + z\series{\Lam}$; and it maps $\series{\Lam_L}$ into itself for every
-set of labels $L$, since $\D_{m,R}$ keeps labels and $\cp_{|m|,R}$ maps
-$\Lam_L$ into itself (Proposition~\ref{prop:closure}(1)). Since
+As $\E_{B,R}$ does (Proposition~\ref{prop:expectation}), $\E_{m,R}$ is
+linear over $\field[\![z]\!]$, keeps the degree in $z$ and sends $e^S$
+into $1 + z\series{\Lam}$; and it maps $\series{\Lam_L}$ into itself for
+every set of labels $L$ (Appendix~\ref{composition:app-operators}). Since
 $\D_B = \Dforced_B + \Dfree_B$,
 \begin{leftdisplay}
 &\D_{1_B,R} = \D_B, \qquad \E_{1_B,R} = \E_{B,R}, \qquad S_{1_B} = S_B,
@@ -237,10 +232,10 @@ such operators with coefficients, and two facts about them carry the proofs
 of this section.
 
 \begin{lemma}[Contractions selected by labels]\label{lem:selected}
-Let $\Phi$ and $\Psi$ be sets of edges of $\Graph_{\Sym}$, and $B$ a set
+Let $\Phi$ and $\Phi'$ be sets of edges of $\Graph_{\Sym}$, and $B$ a set
 of symbols.
 \begin{enumerate}
-\item $\D_\Phi \D_\Psi = \D_\Psi \D_\Phi$.
+\item $\D_\Phi \D_{\Phi'} = \D_{\Phi'} \D_\Phi$.
 \item $\cp_{B,R} \, \D_\Phi = \D_\Phi \, \cp_{B,R}$ if every edge of
   $\Phi$ is free or has its symbol outside $B$.
 \end{enumerate}
@@ -252,7 +247,7 @@ commutes with $\Dfree_\tau$, also on the symbols of $B$.
 
 Both parts are read pair by pair (Appendix~\ref{composition:app-selected}).
 By Lemma~\ref{lem:stages}, contracting a pair keeps the labels of the other
-occurrences, so it does not change which later pairs $\Phi$ or $\Psi$
+occurrences, so it does not change which later pairs $\Phi$ or $\Phi'$
 selects, and~(1) is the proof of Proposition~\ref{prop:laws}(1). A pair
 selected as in~(2) contains no occurrence required on $B$, so contracting it
 neither creates nor removes one.
@@ -271,8 +266,9 @@ and $\E_{0,R}$ is the identity.
 No regime is assumed: the identity holds on all of $\series{\Lam}$, for
 every requirement set. Where do the multiplicities come from? A forced pair
 on $f$ has a required end, which must be linked at the first stage whose
-selection contains $f$; after that stage no required occurrence on $f$ is
-left, and no forced pair on $f$ can be formed. A free pair requires
+selection, the set of symbols it executes, contains $f$; after that stage
+no required occurrence on $f$ is left, and no forced pair on $f$ can be
+formed. A free pair requires
 nothing, and it can be contracted at every stage that contains its symbol.
 So on the free pairs the stages add their parameters, as the contraction
 flow does (Theorem~\ref{thm:flow}(1)), while on the forced pairs only the
@@ -550,7 +546,9 @@ Appendix~\ref{composition:app-classification}.
 
 So in the full regime $\E_{B,R}$ is a projection of $\series{\Lam_L}$ onto
 its subalgebra $\series{\Img \cap \Lam_L}$ that is linear over that
-subalgebra: a \emph{conditional expectation} onto it. In the covering
+subalgebra: a \emph{conditional expectation} onto it, in the algebraic
+sense of operator-valued probability \cite[Def.~3.1.1]{Speicher1998}. In the
+covering
 regime it is an idempotent with the tower property
 (Corollary~\ref{cor:staging-monoid}(3)), linear only against factors with
 no occurrence on $B$. The witnesses need two literals of the same symbol,
@@ -561,22 +559,22 @@ follows.
 \begin{center}
 \begin{tabular}{@{}L{0.5\linewidth}L{0.4\linewidth}@{}}
 \toprule
-law & condition on $R$ and $\Graph[L]$\\
+law & condition on $L$ and $R$\\
 \midrule
 correspondence (Theorem~\ref{thm:correspondence}) & none\\
 tower on disjoint selections & none\\
 module law, factor with no occurrence on the selection & none\\
-idempotence on $B$; tower on $B$ and $B'$ & $R$ covers $\Graph_B[L]$;
-  $R$ covers $\Graph_{B \cap B'}[L]$\\
-full module law: a conditional expectation & $R$ contains every vertex of
-  $\Graph_B[L]$ with an edge\\
+idempotence on $B$; tower on $B$ and $B'$ & the covering regime for $B$;
+  for $B \cap B'$\\
+full module law: a conditional expectation & the full regime for $B$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\noindent We call these the \emph{unconditional}, \emph{covering} and
-\emph{full} regimes of composition. Execution is the same in all of them;
-they decide which laws of composition hold. Where the tower fails, it fails
+\noindent The laws of the first three rows hold in every case, the
+\emph{unconditional} regime of composition; the covering and full regimes
+are those of Definition~\ref{def:graph}. Execution is the same in all
+three; they decide which laws of composition hold. Where the tower fails, it fails
 in one way: $\E_{B'} \E_B$ is an execution in which the pairs on
 $B \cap B'$ with no required end count twice
 (Section~\ref{sec:multiplicities}). Under completeness every set of labels
@@ -920,8 +918,9 @@ of labels of $X$, and $L \subseteq O$ that of $X + Y$.
 \end{enumerate}
 \end{proof}
 
-The proof uses no rigidity and counts no orbits, and $A \subseteq B$ is
-not needed. It uses only the covering regime on $A \cap B$, but programmes
+The proof uses no rigidity, which would ask that the only automorphism of
+a class be the identity, and counts no orbits; and $A \subseteq B$ is not
+needed. It uses only the covering regime on $A \cap B$, but programmes
 are always in the full regime, since their labels are among their
 obligations. The two laws of composition are its cases $Y = \zs$ and
 $B = \emptyset$: \emph{staging}, $\mu((X_A)_B) = \mu(X_{A \cup B})$, with
@@ -972,20 +971,19 @@ interaction has no occurrence required on $A$ relative to $\ob(X)$, since
 the interaction is complete, and its labels are labels of $X$; under (P2)
 such an occurrence is not required relative to $O$ either. So
 $\widetilde{X_A} = X_A$, and under (P1) the filter does all the work of
-(P2). When $A \subseteq B$ even the filter is not needed: the clauses it
-removes have an occurrence required on $B$ that nothing can link, and the
-second stage removes them by itself.
+(P2).
 
-\begin{proposition}[Privacy with (P1) alone]\label{prop:p1-alone}
-Let $X$ and $Y$ be programmes finite in each degree, let $A \subseteq B$,
-and let $Y$ satisfy (P1) relative to $A$, with any obligations. Then
+\paragraph{Privacy with (P1) alone.}\label{prop:p1-alone}
+When $A \subseteq B$ even the filter is not needed: the clauses it removes
+have an occurrence required on $B$ that nothing can link, and the second
+stage removes them by itself. So if $X$ and $Y$ are programmes finite in
+each degree, $A \subseteq B$, and $Y$ satisfies (P1) relative to $A$, with
+any obligations, then
 \begin{leftdisplay}
 &\mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((X + Y)_B\bigr),
 \end{leftdisplay}
 where $X_A$ is executed relative to $\ob(X)$, as always.
-\end{proposition}
 % status: by hand, proof in the paper
-
 By Corollary~\ref{cor:filter} with $A \cup B = B$, it suffices to compare
 $X_A + Y$ with $\widetilde{X_A} + Y$. A clause that the filter removes has
 an occurrence whose label is a literal on $A$, required relative to $O$
@@ -1024,19 +1022,10 @@ are not labels.
 \end{example}
 
 The filter repairs parts~(2) and~(3), and cannot repair part~(1), which
-breaks (P1). In~(2), $O = \{\sy c^+, \sy d, \sy c^-\}$ requires the
-occurrence $\sy c^+$ of the one clause of $X_A$, so $\widetilde{X_A} = \zs$
-and, with $B = \emptyset$,
-$\mu(\widetilde{X_A} + Y) = z [\sy d] = \mu((X + Y)_A)$. In~(3), $O$
-contains $\sy c^-$ and so requires $\sy c^+$, and the filter removes the one
-clause $[\sy c^+, \sy e^+]$ of $X_A$. Then $(\widetilde{X_A} + Y)_{\sy e}$
-has no class, since $\sy e^-$ is required, its partner $\sy e^+$ being an
-obligation, and nothing links it: both sides are $\zs$. In~(1) the filter
-finds $X_A = \zs$ already, and $(\widetilde{X_A} + Y)_{\sy c} = \zs$ still
-differs from $z^2 \, \emptyconf$: the partner of $\sy c^+$ sits in $Y$,
-and no filter on the first stage can supply it.
+breaks (P1): there the partner of $\sy c^+$ sits in $Y$, and no filter on
+the first stage can supply it (Appendix~\ref{composition:app-filter-repairs}).
 
-A computation of the same kind shows what the support does. Take $A = \{\sy c\}$,
+A small computation shows what the support does. Take $A = \{\sy c\}$,
 $B = \{\sy c, \sy d\}$, $X = [\sy c^+]$ with the support $\{\sy d^+\}$,
 and $Y = [\sy d^-]$, which satisfies (P1) and (P2). Both sides of
 Theorem~\ref{thm:weighted-staging} are $z [\sy c^+]$: the literal
@@ -1119,32 +1108,6 @@ $\delta$ of $\Igr_{A \cup B}(X + Y)$ the groupoid weight
 $w(\delta) / |\Aut\delta|$. The theorem says that these weights have the
 same sum over the classes with a given degree and residual. Nothing is
 assumed about symmetries.
-
-\paragraph{Strong normalisation.}\label{rem:strong-normalisation}
-Girard executes a constellation when it strongly normalises: when it has
-finitely many correct dendrites, which are trees of links, and no closed
-one \cite[\S2.3]{Girard2016TS2}. This condition does not stage, as Girard
-observes \cite[\S2.4]{Girard2016TS2}. In our notation his example is the
-clause $P = z \, [\sy a^+(y), \sy a^-(y), \sy b^+(y)]$, with his green and
-magenta as $\sy a^+$ and $\sy a^-$ and his blue as $\sy b^+$, which has no
-partner. Eliminating $\sy a$ and $\sy b$ at once, $P$ does not strongly
-normalise, since its copies form chains of every length along $\sy a$.
-Eliminating $\sy b$ first leaves nothing, since $\sy b^+(y)$ can never be
-linked, and eliminating $\sy a$ from nothing leaves nothing. Completeness
-has no such discrepancy, as Corollary~\ref{cor:staging} requires:
-\begin{leftdisplay}
-&P_{\{\sy a, \sy b\}} = (P_{\sy b})_{\sy a} = (P_{\sy a})_{\sy b} = \zs,
-  \qquad
-  P_{\sy a} = \sum_{m \ge 1} \frac{z^m}{m} \,
-  [\sy b^+(y), \dots, \sy b^+(y)],
-\end{leftdisplay}
-where the configuration of degree $m$ has $m$ expressions $\sy b^+(y)$ and
-the one variable $y$: $P_{\sy a}$ collects the cycles of $m$ copies, which
-are not dendrites. Nor does a finite execution give strong normalisation:
-the copies of $Q = z \, [\sy a^-(y), \sy a^+(\sy f(y))]$ form solvable
-chains of every length, so $Q$ does not strongly normalise, while
-$Q_{\sy a} = \zs$, since a cycle of $m$ copies asks for
-$y = \sy f^m(y)$.
 
 % ---------------------------------------------------------------------------
 \subsection{Sets and counts}\label{composition:sets}
@@ -1357,8 +1320,8 @@ expansion is an
 equivalence exactly when every two complementary labels on $A \cap B$
 include a required one, which is the covering regime on $A \cap B$. So for
 a fixed $O$ the structural and algebraic conditions for staging coincide,
-and the module law, with the added part free of the selection, needs no
-condition on either side.
+and the module law, for an added part with no occurrence on the executed
+symbols, needs no condition on either side.
 
 % ---------------------------------------------------------------------------
 \subsection{What the weights change}\label{composition:weights-change}
@@ -1376,14 +1339,14 @@ residual programme $X_A^\flat$ records the residual of a class, not how the
 class can be turned round. For the weighted counts, the repair is a single
 number per class, its groupoid weight, carried as the coefficient of its
 residual (Theorem~\ref{thm:weighted-staging}, Example~\ref{ex:witness}).
-The counts themselves give every class the weight $1$, and by
-Proposition~\ref{prop:forced} no weights on the interactions of weighted
-plain programmes under completeness other than the groupoid weights are
-invariant under the presentation; on the cycles of the witness, staging
-alone forces them, by the proposition ``The weights are forced''
-of~\PaperI. The weights do not repair the counts: in
+The counts themselves give every class the weight $1$, while the groupoid
+weights are forced by presentation invariance
+(Proposition~\ref{prop:forced}) and, on the cycles of the witness, by
+staging alone (\PaperI, its proposition ``The weights are forced''). The
+weights do not repair the counts: in
 Example~\ref{ex:witness} the groupoid weights have the same sum while the
-counts differ. \PaperI\ shows what does: the character $\chi_X$, which
+counts differ. \PaperI\ shows what does: the character $\chi_X$
+(recalled in Definition~\ref{def:cycle-index}), which
 records part of the groups of the classes. It determines the counts, and
 the character of an execution is determined by the character and the
 obligations of the programme, by the theorem ``Counts compose'' of~\PaperI\

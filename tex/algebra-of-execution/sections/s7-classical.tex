@@ -3,8 +3,9 @@
 \section{Classical cases}\label{sec:goi}
 % ===========================================================================
 
-What does the execution formula compute when unification does nothing, or
-when every configuration has two literals? Unification does nothing when no
+What does the execution formula compute when unification does nothing, and
+in particular when every configuration has two literals, one of each sign?
+Unification does nothing when no
 expression has a variable: two literals without variables can be linked
 exactly when they differ only in sign, and linking them substitutes nothing.
 A configuration of two such literals, one of each sign, is an edge, from the
@@ -25,52 +26,18 @@ S_A = \sum_{[\Gamma]} \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \,
 \end{leftdisplay}
 summed over the classes of the accepted interactions of this programme on
 $A$: the connected and solvable interactions that are complete on $A$, in
-which every occurrence of a literal on $A$ is linked.
+which every occurrence of a literal on $A$ is linked. Here $r(\Gamma)$ is
+the plain residual, the residual with its labels forgotten.
 
-\begin{example}[A loop]\label{classical:loop}
-Write $\sy b^s$ for $\sy b^s(\nil)$, and execute $S := z \, [\sy b^+,
-\sy b^-]$ on $\{\sy b\}$, the series of the plain programme of
-Remark~\ref{rem:kernels}. A link joins the $\sy b^+$ of an instance to the
-$\sy b^-$ of the same instance or of another, and in an accepted interaction
-every occurrence is linked. Following the links from $\sy b^+$ to $\sy b^-$
-runs through the instances in a cycle, so up to isomorphism the accepted
-interactions are the \emph{$k$-cycles}, $k \ge 1$: $k$ instances $u_1,
-\dots, u_k$, the $\sy b^+$ of $u_j$ linked to the $\sy b^-$ of $u_{j+1}$,
-indices modulo $k$ (Figure~\ref{classical:fig-loop}). Each has the empty
-residual, and its automorphisms are its $k$ rotations. Hence
+\paragraph{A loop.}\label{classical:loop}
+The smallest example is the opening example of
+Section~\ref{sec:execution}: the series $S := z \, [\sy b^+, \sy b^-]$,
+executed on $\{\sy b\}$. Its classes of accepted interactions are the
+$k$-cycles, $k \ge 1$, each with the empty residual and with its $k$
+rotations as automorphisms (Figure~\ref{classical:fig-loop}), so
 \begin{leftdisplay}
 S_{\sy b} = \sum_{k \ge 1} \frac{z^k}{k} \, \emptyconf = -\log(1 - z) \, \emptyconf.
 \end{leftdisplay}
-\end{example}
-
-\begin{figure}[tbp]
-\centering
-\begin{tikzpicture}
-\node[ts star=2, anchor=west] (u1) at (0,0)
-  {$\sy b^+$\nodepart{two}$\sy b^-$};
-\node[ts star=2, anchor=west] (u2) at (22mm,0)
-  {$\sy b^+$\nodepart{two}$\sy b^-$};
-\node[ts star=2, anchor=west] (u3) at (44mm,0)
-  {$\sy b^+$\nodepart{two}$\sy b^-$};
-\draw[ts link] (u1.one north) to[bend left=35]
-  node[ts colour, above] {$\sy b$} (u2.two north);
-\draw[ts link] (u2.one north) to[bend left=35]
-  node[ts colour, above] {$\sy b$} (u3.two north);
-\draw[ts link] (u3.one south) to[bend left=20]
-  node[ts colour, below] {$\sy b$} (u1.two south);
-\draw[ts arrow] ($(u3.east)+(5mm,0)$) --
-  node[ts colour, above] {on $\sy b$} ++(14mm,0) coordinate (out);
-\node[anchor=west] (E) at ($(out)+(3mm,0)$) {$\emptyconf$};
-\node[ts note, anchor=west] at ($(E.east)+(4mm,0)$)
-  {rotations: $\mathbb{Z}/3$\\ weight $z^3/3$};
-\end{tikzpicture}
-\caption{The $3$-cycle of Example~\ref{classical:loop}: three
-instances of $[\sy b^+, \sy b^-]$, the $\sy b^+$ of each linked to the
-$\sy b^-$ of the next. Its residual is empty, and its automorphisms are the
-three rotations, so it contributes $z^3/3$ to $S_{\sy b}$.}
-\label{classical:fig-loop}
-\end{figure}
-
 Two other computations give the same series. Without variables,
 $[\sy b^+, \sy b^-]$ is the product of $\phi := [\sy b^+]$ and $\bar\phi :=
 [\sy b^-]$, and contraction on $\sy b$ removes one $\phi$ and one $\bar\phi$
@@ -101,11 +68,11 @@ determinant is the measurement of Seiller's interaction graphs
 How does one integrate a polynomial against a Gaussian measure? Let $\phi$
 be a standard complex Gaussian variable, with law $\mathcal{N}_1$: its real
 and imaginary parts are independent, of mean $0$ and variance $1/2$. Then
-$\lvert\phi\rvert^2$ has the density $e^{-r}$ on $[0, \infty[$, and
+$\lvert\phi\rvert^2$ has the standard exponential law, of mean $1$, and
 $\phi / \lvert\phi\rvert$ is uniform on the unit circle and independent of
 $\lvert\phi\rvert$. So a moment $\int \phi^a \bar\phi^{\bar a} \,
-d\mathcal{N}_1$ vanishes unless $a = \bar a$, and then it is $\int_0^\infty
-r^a e^{-r} \, dr = a!$:
+d\mathcal{N}_1$ vanishes unless $a = \bar a$, and then it is the moment of
+order $a$ of the standard exponential law, which is $a!$:
 \begin{leftdisplay}
 \int_{\mathbb{C}} \phi^a \bar\phi^{\bar a} \, d\mathcal{N}_1(\phi)
   = \delta_{a \bar a} \, a!.
@@ -170,7 +137,7 @@ principal unifier. So if $K$ has $a_\lambda$ occurrences of $\lambda^+$ and
 $\bar a_\lambda$ of $\lambda^-$, it has $a_\lambda \bar a_\lambda$ solvable
 pairs at each location $\lambda$ on $A$, and contracting each removes one
 $\lambda^+$ and one $\lambda^-$ and changes nothing else: this is $\partial^2
-K / \partial\phi_\lambda \partial\bar\phi_\lambda$. And $K$ is free of $A$
+K / \partial\phi_\lambda \partial\bar\phi_\lambda$. And $K$ is $A$-free
 exactly when no $\phi_\lambda$ or $\bar\phi_\lambda$ with $\lambda$ on $A$
 divides it.
 \end{proof}
@@ -183,8 +150,8 @@ On $\series{\Alg_\gr}$, the expectation is the formal Gaussian expectation
   \Bigr) S\Bigr)
   \Big|_{\phi_\lambda = \bar\phi_\lambda = 0 \ (\lambda \text{ on } A)}.
 \end{leftdisplay}
-For a finite set $U$ of locations on $A$ and a ground configuration $K$ free
-of $A$,
+For a finite set $U$ of locations on $A$ and an $A$-free ground
+configuration $K$,
 \begin{leftdisplay}
 \E_A\Bigl[K \prod_{\lambda \in U} \phi_\lambda^{a_\lambda}
   \bar\phi_\lambda^{\bar a_\lambda}\Bigr]
@@ -228,7 +195,7 @@ expansion over the connected Feynman graphs, each weighted by the inverse
 order of its group of automorphisms: instances are the vertices, links the
 propagators and the expressions of the residual the external legs, and
 $1 / \lvert\Aut\Gamma\rvert$ is the contribution of $\Gamma$ to the
-cardinality of a groupoid \cite{BaezDolan2001}. Staging is Fubini's
+cardinality of a groupoid (Section~\ref{sec:groupoids}). Staging is Fubini's
 theorem: for disjoint $A$ and $B$, Corollary~\ref{thm:tower}(3) integrates
 over the locations on $A$ and then over those on $B$. With variables, a
 matching no longer contributes a product over its pairs, since two solvable
@@ -247,7 +214,7 @@ the physics literature, which we do not prove; the flow is discussed after
 Corollary~\ref{cor:recursion}. The last group has no counterpart.
 Substitution by unification has none in Wick's formalism: the
 identification of indices in matrix and tensor models may be a partial one,
-and function symbols go beyond it. We have not pursued this.
+and function symbols go beyond it.
 
 \begin{table}[tb]
 \centering
@@ -266,7 +233,8 @@ residual & external legs\\
 $1 / \lvert\Aut\Gamma\rvert$ & symmetry factor\\
 logarithm & sum over connected diagrams\\
 $\E_A$ & Gaussian integral\\
-cycle rank, the power of $\hbar$ in $S^\hbar_A$ & number of loops\\
+cycle rank, the power of $\hbar$ in $S^\hbar_A$
+  (Section~\ref{sec:goi-loops}) & number of loops\\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Readings of the physics literature, not proved
   here}}\\
@@ -286,12 +254,13 @@ substitution by unification & --\\
 \end{table}
 
 % ---------------------------------------------------------------------------
-\subsection{Configurations with two literals: determinants}%
+\subsection{Edges: determinants}%
 \label{sec:goi-det}
 % ---------------------------------------------------------------------------
 
-What does execution compute on configurations of two ground literals? In
-Example~\ref{classical:loop} the answer was the logarithm of a determinant.
+What does execution compute on edges, configurations of two ground
+literals of opposite signs? For the loop at the start of this section, a
+single edge, the answer was minus the logarithm of a determinant.
 Why should a determinant appear? For a square matrix $M$ with entries in
 $z\field[\![z]\!]$, the trace of $M^k$ is the sum, over the closed walks of
 length $k$ through the indices, of the products of the entries along the
@@ -307,7 +276,7 @@ walk that goes $d$ times around a primitive walk has only $k/d$ distinct
 rotations, so its orbit, weighted by $1/k$ for each walk, contributes $1/d$:
 the inverse of the number of rotations that fix the walk. So the
 determinant is a sum over cycles, each weighted by the inverse order of its
-group of rotations, as in Example~\ref{classical:loop}.
+group of rotations, as for the loop.
 
 \begin{definition}[Edges]\label{def:goi-edges}
 The \emph{edge} from a location $\lambda$ to a location $\lambda'$ is
@@ -361,19 +330,19 @@ the concatenation of $d \ge 2$ copies of a sequence $\nu$.
 
 \begin{lemma}\label{lem:goi-cycles-paths}
 An accepted interaction $\Gamma$ on $A$ of a series of edges is of one of the
-following two kinds: its instances can be numbered $u_1, \dots, u_k$, with
+following two kinds: its instances can be numbered $v_1, \dots, v_k$, with
 clauses $c_1, \dots, c_k$, so that its links, all at locations on $A$, are
 \begin{leftdisplay}
-&\text{a cycle:} && \{\text{head of } u_j,\ \text{tail of }
-  u_{j+1}\} \quad (j \in \mathbb{Z}/k), && r(\Gamma) = \emptyconf,\\
-&\text{a path:} && \{\text{head of } u_j,\ \text{tail of }
-  u_{j+1}\} \quad (1 \le j < k), && r(\Gamma) = [\lambda^-,
+&\text{a cycle:} && \{\text{head of } v_j,\ \text{tail of }
+  v_{j+1}\} \quad (j \in \mathbb{Z}/k), && r(\Gamma) = \emptyconf,\\
+&\text{a path:} && \{\text{head of } v_j,\ \text{tail of }
+  v_{j+1}\} \quad (1 \le j < k), && r(\Gamma) = [\lambda^-,
   \lambda'^+],
 \end{leftdisplay}
 where for a path $\lambda \in U_\partial$ is the location of the tail of
-$u_1$, and $\lambda' \in U_\partial$ that of the head of $u_k$. A path has
+$v_1$, and $\lambda' \in U_\partial$ that of the head of $v_k$. A path has
 no automorphism but the identity. The automorphisms of a cycle are the
-rotations $u_j \mapsto u_{j + r}$ with $c_{j + r} = c_j$ for all $j$; if
+rotations $v_j \mapsto v_{j + q}$ with $c_{j + q} = c_j$ for all $j$; if
 $(c_1, \dots, c_k) = \nu^d$ with $\nu$ primitive, there are exactly $d$ of
 them. Two such interactions are isomorphic exactly when they are of the same
 kind and their sequences of clauses are equal, for paths, or equal up to
@@ -974,33 +943,14 @@ are the classes whose link graph is a tree.
 \end{proposition}
 % status: by hand, proof in the paper
 
-\begin{proof}
-Let $X/\hbar$ be $X$ with each weight divided by $\hbar$, so that
-$\mu(X/\hbar) = \mu(X)/\hbar$, and an interaction $\Gamma$ over $X/\hbar$
-has the weight $w(\Gamma) \, \hbar^{-\lvert V_\Gamma\rvert}$. The projection
-$\cp_{B,\Req(O)}$ is an algebra homomorphism
-(Proposition~\ref{prop:closure}(1)), applied coefficientwise, so it
-commutes with the logarithm, as in the proof of Theorem~\ref{thm:flow}(3),
-and
-\begin{leftdisplay}
-\mu(X)^\hbar_{B,O} = \hbar \, \cp_{B,\Req(O)} \log\bigl(e^{\hbar\D_B}
-  e^{\mu(X/\hbar)}\bigr).
-\end{leftdisplay}
-By Proposition~\ref{prop:flow-interactions} for $X/\hbar$ and a formal
-parameter $\tau$, $\log(e^{\tau\D_B} e^{\mu(X/\hbar)})$ is the sum of
-$\tau^{\lvert M_\Gamma\rvert} \, w(\Gamma) \, \hbar^{-\lvert V_\Gamma\rvert}
-\, z^{n(\Gamma)} \res(\Gamma) / \lvert\Aut\Gamma\rvert$ over the classes of
-the connected, solvable interactions over $X$ on $B$, and $\cp_{B,\Req(O)}$
-keeps those complete relative to $O$. In each degree in $z$ both sides are
-polynomials in $\tau$, and substituting $\hbar$ for $\tau$, a homomorphism
-applied in each degree, gives $\log(e^{\hbar\D_B} e^{\mu(X/\hbar)})$.
-Multiplying by $\hbar$ gives each accepted class the factor
+The proof, in Appendix~\ref{classical:proofs}, reads the flow of
+Proposition~\ref{prop:flow-interactions} at $\tau := \hbar$. Dividing the
+weights by $\hbar$ gives an interaction $\Gamma$ the factor
+$\hbar^{-\lvert V_\Gamma\rvert}$, the flow gives it
+$\hbar^{\lvert M_\Gamma\rvert}$, one for each link, and the factor $\hbar$
+in front of the logarithm completes the cycle rank:
 $\hbar^{\lvert M_\Gamma\rvert - \lvert V_\Gamma\rvert + 1} =
-\hbar^{b(\Gamma)}$. With $O = \ob(X)$ this is the series of $X^\hbar_B$, by
-the computation after Definition~\ref{def:residual-programme}. The rest
-follows from $b(\Gamma) \ge 0$ and from the finiteness of each degree: in
-degree $n$ there are finitely many classes.
-\end{proof}
+\hbar^{b(\Gamma)}$.
 
 In Figure~\ref{classical:fig-two-cycle}, the path has three instances and
 two links, so cycle rank $0$, and the cycle has two instances and two links,
@@ -1117,7 +1067,7 @@ adds is solvability, which is not a product over the links
 it.
 % status: by hand, the count in the paper
 
-For configurations of two literals, the grading separates the two parts of
+For series of edges, the grading separates the two parts of
 Theorem~\ref{thm:goi-det}.
 
 \begin{corollary}[Tree level and one loop]\label{cor:goi-loops}
@@ -1127,8 +1077,9 @@ S^\hbar_A = \sum_{\lambda, \lambda' \in U_\partial}
   \Omega^\partial_{\lambda\lambda'} \, [\lambda^-, \lambda'^+]
   + \hbar \, \bigl(-\log\det(1 - \Omega_{AA})\bigr) \, \emptyconf.
 \end{leftdisplay}
-In the terms of perturbation theory, the execution formula is the tree level
-of the execution and the determinant its one-loop part, and there is no
+In the terms of perturbation theory, the execution formula of the geometry
+of interaction is the tree level of the execution and the determinant its
+one-loop part, and there is no
 higher loop: the paths of Lemma~\ref{lem:goi-cycles-paths} have cycle rank
 $0$, and the cycles have cycle rank $1$.
 \end{corollary}

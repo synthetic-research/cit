@@ -50,7 +50,8 @@ class of accepted interactions, with the residual $[\sy d(\sy a)]$.
 What, then, is the result of an execution? \PaperI\ shows that
 executions compose once each class of accepted interactions keeps its
 residual with its labels, its weight and its group of automorphisms, and
-that the plain residuals alone fail to compose on counts. The result is the
+that the plain residuals alone, the residuals with their labels
+forgotten, fail to compose on counts. The result is the
 residual programme $X_B$ of a programme $X$, and its classes $[\Gamma]$
 make a series,
 \begin{leftdisplay}
@@ -228,10 +229,13 @@ connected ones: this is the exponential formula for connected structures
 \cite{Joyal1981,BergeronLabelleLeroux1998}, \cite[Ch.~5]{StanleyEC2}.
 Counting classes instead breaks
 it already in the example: the two capped loops form one class, where the
-exponential needs $\frac12 = 1^2 / 2!$. For weighted plain programmes under
-completeness, the groupoid weights are the only weights that depend only on
-the shape of an interaction, are $1$ on interactions without symmetries,
-and make listing a clause twice, with weights $w_1$ and $w_2$, the same as
+exponential needs $\frac12 = 1^2 / 2!$. A weighted plain programme is a
+plain programme with any weights and degrees, and the shape of an
+interaction keeps which instances are copies of one clause and which
+positions are linked, and forgets the terms. For weighted plain programmes
+under completeness, the groupoid weights are the only weights that depend
+only on the shape of an interaction, are $1$ on interactions without
+symmetries, and make listing a clause twice, with weights $w_1$ and $w_2$, the same as
 listing it once with weight $w_1 + w_2$ (Proposition~\ref{prop:forced}).
 
 Staging needs them too. Executing $X$ on $\sy b$ first gives the cycles on
@@ -300,12 +304,15 @@ every $T$ with no occurrence on $B$, and for every $T$ in the image of
 $\cp_{B,R}$ exactly when $L$ is in the \emph{full regime}, where every label
 in $L$ with an edge on $B$ lies in $R$ (Theorem~\ref{thm:classification}
 and Corollary~\ref{cor:series-laws}). Under
-completeness execution is a conditional expectation
-(Corollary~\ref{thm:tower}), and on the pairs $(S, O)$ whose obligations
-contain the labels of $S$ it is a strict action of the semilattice of sets
-of symbols under union (Proposition~\ref{prop:action}). For programmes $X$
+completeness the expectation $\E_A$ is a conditional expectation onto the
+series with no occurrence on $A$, with the tower property
+(Corollary~\ref{thm:tower}). On the pairs $(S, O)$ whose obligations
+contain the labels of $S$, the \emph{invariant} pairs, execution is a
+strict action of the semilattice
+of sets of symbols under union (Proposition~\ref{prop:action}). For programmes $X$
 and $Y$ finite in each degree, where $Y$ satisfies the privacy conditions
-(P1) and (P2) relative to $X$ and $A$,
+relative to $X$ and $A$, that (P1) $Y$ has no occurrence on $A$ and (P2)
+its obligations add no requirement on $A$ to the labels of $X$,
 \begin{leftdisplay}
 \mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((X + Y)_{A \cup B}\bigr),
 \end{leftdisplay}
@@ -314,9 +321,11 @@ with no hypothesis on symmetries (Theorem~\ref{thm:weighted-staging}); under
 of both programmes replaces (P2) (Corollary~\ref{cor:filter}). The
 identity holds at $z = 1$, for any index sets and nonnegative real or
 infinite weights (Corollary~\ref{cor:at-one}), and on sets of residuals
-(Corollary~\ref{cor:staging-sets}). For programmes finite in each degree,
-structural maximality is completeness after freezing
-(Corollary~\ref{cor:structural-closure}).
+(Corollary~\ref{cor:staging-sets}). Structural maximality takes as
+obligations those that a programme brings itself, and freezing turns the
+occurrences whose labels have no partner among the obligations into plain
+terms; for programmes finite in each degree, structural maximality is
+completeness after freezing (Corollary~\ref{cor:structural-closure}).
 
 \paragraph{What a coefficient costs and what it keeps
 (Section~\ref{sec:coefficients}).}
@@ -336,14 +345,16 @@ groups and nonnegative weights, executing the ground instances of the
 clauses agrees with grounding the execution exactly on the classes whose
 residual determines the ground solutions of their equations, and on those
 of weight $0$ (Theorem~\ref{thm:grounding} and
-Corollary~\ref{cor:grounding-counts}). Read on cycle indices, with the
+Corollary~\ref{cor:grounding-counts}); read on the sets of degrees and
+residuals, the two always agree. Read on cycle indices, with the
 plethystic exponential and logarithm and an expectation twisted by the
 symmetries, the formula becomes
 \begin{leftdisplay}
 Z(X_B) = \Log \Et_{B,\ob(X)}\bigl[\Exp Z(X)\bigr]
 \end{leftdisplay}
 for every programme finite in each degree (Theorem~\ref{thm:cycle-index}).
-It computes the characters $\chi_X$ of the executions and their counts by
+It computes the characters $\chi_X$ of the executions, in the sense
+of~\PaperI, and their counts by
 degree, the numbers of classes, but not their groups.
 
 \paragraph{Classical cases (Section~\ref{sec:goi}).}
@@ -357,15 +368,19 @@ interaction \cite{Girard2011GoI5} and of Seiller's interaction graphs
 \cite{Seiller2012IGM}, and the rest is their execution formula
 (Theorem~\ref{thm:goi-det}): execution represents
 Seiller's interaction graphs, their measurement and their execution
-(Theorem~\ref{thm:goi-execution}), and his trefoil property and adjunction
-follow from staging (Theorem~\ref{thm:goi-trefoil} and
-Corollary~\ref{cor:goi-adjunction}). Among measurements that add a power
-series without constant term over the primitive cycles, $-\log(1 - x)$ is,
+(Theorem~\ref{thm:goi-execution}), and his associativity, up to merging
+parallel edges, his trefoil property and his adjunction follow from staging
+(Theorem~\ref{thm:goi-trefoil} and Corollary~\ref{cor:goi-adjunction}). Among measurements that add a power
+series without constant term over the primitive cycles, which are not
+a shorter cycle repeated, $-\log(1 - x)$ is,
 up to a constant factor, the only one that merging parallel edges does not
 change (Proposition~\ref{prop:goi-forced}). For programmes finite in each
-degree, a parameter $\hbar$ grades each interaction by its cycle rank (Proposition~\ref{prop:loop-expansion}), and
+degree, a parameter $\hbar$ grades each interaction by its cycle rank, its
+number of links minus its number of instances, plus one
+(Proposition~\ref{prop:loop-expansion}), and
 the grading stages (Corollary~\ref{cor:loop-staging}); under completeness,
-for configurations of two literals, the execution formula is the part
+for series of edges, the execution formula of the geometry of interaction
+is the part
 without $\hbar$, the tree level, and the determinant the part with
 $\hbar$, the one-loop part (Corollary~\ref{cor:goi-loops}).
 
@@ -375,31 +390,25 @@ $\hbar$, the one-loop part (Corollary~\ref{cor:goi-loops}).
 
 Much is classical. The exponential formula for connected structures turns
 the symmetry factors into the logarithm. Under completeness and without
-variables the correspondence is Wick's theorem \cite{Wick1950}, and on
-configurations of two literals the determinant
-comes from the expansion $-\log\det(1 - M) = \sum_{k \ge 1}
-\operatorname{tr}(M^k)/k$. Fusion is binary resolution, the case of
-Robinson's resolution principle with one literal from each clause
-\cite{Robinson1965}, and the flow equation is the Hopf--Cole transform
-\cite{Hopf1950,Cole1951} of the heat equation of the contraction operator.
+variables the correspondence is Wick's theorem \cite{Wick1950}
+(Section~\ref{sec:goi-wick}), and on edges, configurations of two ground
+literals of opposite signs, the determinant comes from the expansion $-\log\det(1 - M) = \sum_{k \ge 1}
+\operatorname{tr}(M^k)/k$ (Section~\ref{sec:goi-det}). Fusion is binary
+resolution (Proposition~\ref{prop:fusion}), and the flow equation is the
+Hopf--Cole transform \cite{Hopf1950,Cole1951} of the heat equation of the
+contraction operator (Section~\ref{execution:flow}).
 The hardness of a coefficient comes from the permanent of a matrix of
 zeros and ones \cite[Abstract and Thm~1]{Valiant1979} and from the
 3-colourability of graphs.
 
-Other results apply known mathematics to unification. The formula has the
-shape of Getzler and Kapranov's formula for the characteristic of a free
-modular operad, in which the exponential of an analogue of the Laplacian,
-an operator of order two, joins pairs of legs in all ways, between a
-plethystic exponential and a plethystic logarithm that discards the
-disconnected graphs \cite[(8.11), Prop.~8.12 and
-Thm~8.13]{GetzlerKapranov1998}. There is neither unification nor a
-projection there; at the level of counts our formula has their shape
-exactly (Theorem~\ref{thm:cycle-index}). The correspondence combines the
-orbit-stabiliser theorem with the exponential principle, which Menni states
-for presheaves on the symmetric monoidal completion of any groupoid
-\cite[Prop.~1.4]{Menni2003}, and the groupoid weights are those of
-groupoid cardinality \cite{BaezDolan2001}. Section~\ref{sec:related}
-compares the sources in detail.
+Other results apply known mathematics to unification. On cycle indices the
+formula takes the shape of Getzler and Kapranov's formula for the
+characteristic of a free modular operad, which has neither unification nor
+a projection (Section~\ref{sec:cycle-index}). The correspondence combines
+the orbit--stabiliser theorem with the exponential principle, and the
+groupoid weights are those of groupoid cardinality
+(Section~\ref{sec:groupoids}). Section~\ref{sec:related} discusses the
+other related work.
 
 What is new is unification, and its hinge is staged unification
 (Fact~\ref{fact:staged}): solving some equations first and the rest
@@ -479,10 +488,7 @@ fusion $\fus{F}{G}_B$ & fusion \cite[Def.~2.22]{EngSeiller2022} \\
 execution $S_B$, $X_B$ & execution \\
 \bottomrule
 \end{tabular}
-\caption[Names in this paper and in Eng and Seiller's paper]{Names in this
-paper and in Eng and Seiller's paper. Completeness is the saturation of
-Maestracci's thesis \cite{Maestracci2025}; Eng and Seiller's saturation is
-the structural maximality of~\PaperI.}
+\caption{Names in this paper and in Eng and Seiller's paper.}
 \label{tab:names}
 \end{table}
 
@@ -521,14 +527,13 @@ examples and on random programmes (Appendix~\ref{app:checks}).
 % ---------------------------------------------------------------------------
 
 We use one name for each notion, in all three papers, and the words of the
-published sources appear only in Table~\ref{tab:names} and in quotations.
-The sources' words are not used because they do not keep one meaning
-across the sources: Eng and Seiller's saturation is our structural
-maximality, while the saturation of Maestracci's thesis is our
-completeness, and Eng's thesis calls the step that removes a link of a
+published sources appear only in Table~\ref{tab:names}, in quotations and
+in reports of what they state. We do not adopt them because they do not
+keep one meaning across the sources: Eng and Seiller's saturation is our structural
+maximality, while the saturation of Maestracci's thesis
+\cite{Maestracci2025} is our completeness, and Eng's thesis calls the step that removes a link of a
 diagram a contraction and the operation that joins two stars a fusion
-\cite{Eng2023}. We call every removal of a pair a contraction, and its case
-that joins two configurations a fusion, which is what Eng and Seiller's
-fusion does \cite[Def.~2.22]{EngSeiller2022}. Our contraction is that of
-tensor calculus and of Wick's theorem, not the structural rule of linear
-logic.
+\cite{Eng2023}. We call every removal of a pair a contraction
+(Section~\ref{sec:contraction}), and its case that joins two configurations
+a fusion, which is what Eng and Seiller's fusion does
+\cite[Def.~2.22]{EngSeiller2022}.

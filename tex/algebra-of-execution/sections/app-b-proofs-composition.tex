@@ -28,14 +28,14 @@ pair. Let $K$ be a labelled configuration. By Lemma~\ref{lem:stages}, a
 pair $Q$ of $\ctr{K}{P}$ is a pair of $K$ disjoint from $P$, with the same
 labels, solvable in $\ctr{K}{P}$ exactly when $\{P, Q\}$ is solvable in
 $K$, and then $\ctr{(\ctr{K}{P})}{Q} = \ctr{K}{\{P, Q\}}$. Whether a pair
-is selected by $\Phi$ or by $\Psi$ is read on its labels, which contraction
+is selected by $\Phi$ or by $\Phi'$ is read on its labels, which contraction
 keeps. So
 \begin{leftdisplay}
-\D_\Psi \D_\Phi K = \sum_{(P, Q)} \ctr{K}{\{P, Q\}},
+\D_{\Phi'} \D_\Phi K = \sum_{(P, Q)} \ctr{K}{\{P, Q\}},
 \end{leftdisplay}
 over the ordered pairs of disjoint pairs $P$ and $Q$ of $K$ whose labels
-form an edge in $\Phi$ and an edge in $\Psi$ respectively, with
-$\{P, Q\}$ solvable; and $\D_\Phi \D_\Psi K$ is the same sum, with $Q$
+form an edge in $\Phi$ and an edge in $\Phi'$ respectively, with
+$\{P, Q\}$ solvable; and $\D_\Phi \D_{\Phi'} K$ is the same sum, with $Q$
 contracted first.
 
 (2) Let $P$ be a pair that $\D_\Phi$ contracts. Contracting it removes its
@@ -53,6 +53,20 @@ $\Dfree_{\{f\}}$ are operators $\D_\Phi$, the edges of $\Dfree_{\{f\}}$ are
 all free, and on a configuration the sum that defines $\Dfree_\tau$ is
 finite.
 \end{proof}
+
+\subsubsection{The operators of multiplicities}%
+\label{composition:app-operators}
+
+Let $m$ be a multiplicity (Definition~\ref{def:multiplicity}).
+Only finitely many symbols occur in a configuration, so $\D_{m,R} K$ is a
+finite sum; each contraction removes two occurrences, so $\D_{m,R}$ is
+locally nilpotent; it keeps labels; and $\cp_{|m|,R}$ is defined
+for every set of symbols. So, as for $\E_{B,R}$
+(Proposition~\ref{prop:expectation}), the operator $\E_{m,R}$ is linear
+over $\field[\![z]\!]$, keeps the degree in $z$ and sends $e^S$ into
+$1 + z\series{\Lam}$; and it maps $\series{\Lam_L}$ into itself for every
+set of labels $L$, since $\D_{m,R}$ keeps labels and $\cp_{|m|,R}$ maps
+$\Lam_L$ into itself (Proposition~\ref{prop:closure}(1)).
 
 \subsubsection{Staging adds multiplicities}%
 \label{composition:app-thm-multiplicities}
@@ -433,7 +447,8 @@ since $\ob(X) \subseteq O$.
 
 \subsubsection{Privacy with (P1) alone}\label{composition:app-p1-alone}
 
-\begin{proof}[Proof of Proposition~\ref{prop:p1-alone}]
+\begin{proof}[Proof of privacy with (P1) alone,
+  Section~\ref{composition:weighted}]
 Let $O := \ob(X) \cup \ob(Y)$, $R := \Req(O)$ and
 $R_X := \Req(\ob(X)) \subseteq R$; let $L_X$ be the set of the labels of
 $X$, and $L \subseteq O$ that of $X + Y$. Let $N$ be the set of the labels
@@ -474,6 +489,23 @@ series. By Corollary~\ref{cor:filter}, with $A \cup B = B$,
   = \mu\bigl((X + Y)_B\bigr).
 \end{leftdisplay}
 \end{proof}
+
+\subsubsection{What the filter repairs}%
+\label{composition:app-filter-repairs}
+
+The filter of Corollary~\ref{cor:filter} repairs parts~(2) and~(3) of
+Example~\ref{ex:privacy}, and cannot repair part~(1), which breaks (P1).
+In~(2), $O = \{\sy c^+, \sy d, \sy c^-\}$ requires the
+occurrence $\sy c^+$ of the one clause of $X_A$, so $\widetilde{X_A} = \zs$
+and, with $B = \emptyset$,
+$\mu(\widetilde{X_A} + Y) = z [\sy d] = \mu((X + Y)_A)$. In~(3), $O$
+contains $\sy c^-$ and so requires $\sy c^+$, and the filter removes the one
+clause $[\sy c^+, \sy e^+]$ of $X_A$. Then $(\widetilde{X_A} + Y)_{\sy e}$
+has no class, since $\sy e^-$ is required, its partner $\sy e^+$ being an
+obligation, and nothing links it: both sides are $\zs$. In~(1) the filter
+finds $X_A = \zs$ already, and $(\widetilde{X_A} + Y)_{\sy c} = \zs$ still
+differs from $z^2 \, \emptyconf$: the partner of $\sy c^+$ sits in $Y$,
+and no filter on the first stage can supply it.
 
 \subsubsection{At one}\label{composition:app-at-one}
 

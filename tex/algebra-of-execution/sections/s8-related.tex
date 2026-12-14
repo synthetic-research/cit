@@ -39,9 +39,34 @@ in this literature. Here, with the groupoid weights, staging by parts with
 private symbols is an identity of series, hence of counts, through
 unification (Theorem~\ref{thm:weighted-staging}).
 
+\paragraph{Strong normalisation.}\label{rem:strong-normalisation}
+Girard executes a constellation when it strongly normalises: when it has
+finitely many correct dendrites, which are trees of links, and no closed
+one \cite[\S2.3]{Girard2016TS2}. This condition does not stage, as Girard
+observes \cite[\S2.4]{Girard2016TS2}. In our notation his example is the
+clause $P = z \, [\sy a^+(y), \sy a^-(y), \sy b^+(y)]$, with his green and
+magenta as $\sy a^+$ and $\sy a^-$ and his blue as $\sy b^+$, which has no
+partner. Eliminating $\sy a$ and $\sy b$ at once, $P$ does not strongly
+normalise, since its copies form chains of every length along $\sy a$.
+Eliminating $\sy b$ first leaves nothing, since $\sy b^+(y)$ can never be
+linked, and eliminating $\sy a$ from nothing leaves nothing. Completeness
+has no such discrepancy, as Corollary~\ref{cor:staging} requires:
+\begin{leftdisplay}
+&P_{\{\sy a, \sy b\}} = (P_{\sy b})_{\sy a} = (P_{\sy a})_{\sy b} = \zs,
+  \qquad
+  P_{\sy a} = \sum_{m \ge 1} \frac{z^m}{m} \,
+  [\sy b^+(y), \dots, \sy b^+(y)],
+\end{leftdisplay}
+where the configuration of degree $m$ has $m$ expressions $\sy b^+(y)$ and
+the one variable $y$: $P_{\sy a}$ collects the cycles of $m$ copies, which
+are not dendrites. Nor does a finite execution give strong normalisation:
+the copies of $Q = z \, [\sy a^-(y), \sy a^+(\sy f(y))]$ form solvable
+chains of every length, so $Q$ does not strongly normalise, while
+$Q_{\sy a} = \zs$, since a cycle of $m$ copies asks for
+$y = \sy f^m(y)$.
+
 \paragraph{Resolution and unification.}
-Fusion is binary resolution, the case of Robinson's resolution principle
-with one literal from each clause \cite{Robinson1965}. The matchings that
+Fusion is binary resolution (Proposition~\ref{prop:fusion}). The matchings that
 the exponential of the contraction operator sums over are close to the
 matings of Andrews \cite{Andrews1981} and the connections of Bibel
 \cite{Bibel1981}: sets of pairs of complementary literals, in copies of
@@ -76,79 +101,42 @@ Symmetries also correct the rates of rules in the Kappa language
 rather than unification.
 
 \paragraph{Gaussian integrals and renormalisation.}
-Without variables, the formula of this paper is classical. A Gaussian
-expectation is the exponential of a Laplacian, applied and evaluated at
-zero, which is Wick's theorem \cite{Wick1950}, in the form given by
-Bauerschmidt, Brydges and Slade
-\cite[Prop.~2.1.6]{BauerschmidtBrydgesSlade2019}; its logarithm keeps the
-connected graphs, with the weights $1/\lvert\Aut\Gamma\rvert$
-\cite[Prop.~2.20]{Polyak2005}. Costello's $\Gamma(\Phi, S)$ of
-Section~\ref{sec:goi-loops} asks that $S$ be at least cubic modulo $\hbar$,
-a hypothesis without which the expression would contain non-convergent
-infinite sums \cite[Def.~6.6.1]{Costello2007}. With the propagator between
-two scales in place of $\Phi$, it takes an effective action at one scale to
-the effective action at the other, and it satisfies a semigroup law, a form
-of the exact renormalisation group equation \cite[\S1.3]{Costello2007}.
-Bauerschmidt, Brydges and Slade prove the same law for Gaussian convolutions
-\cite[Cor.~2.1.11]{BauerschmidtBrydgesSlade2019}. Execution has the form of
-$\Gamma(\Phi, S)$ at $\hbar = 1$, with the contraction operator in place of
-$\partial_\Phi$, followed by a projection. The grading by $z$ takes the
-place of the cubic hypothesis: every clause has degree at least $1$, so each
-degree of an execution is a finite sum (Definition~\ref{def:series} and
-Proposition~\ref{prop:expectation}). We read the tower property
+Without variables, the formula is Wick's theorem
+(Section~\ref{sec:goi-wick}), and it has the form of Costello's
+$\Gamma(\Phi, S)$ at $\hbar = 1$ (Section~\ref{sec:goi-loops}). With the
+propagator between two scales in place of $\Phi$, $\Gamma(\Phi, S)$ takes
+an effective action at one scale to the effective action at the other, and
+it satisfies a semigroup law, a form of the exact renormalisation group
+equation \cite[\S1.3]{Costello2007}. Bauerschmidt, Brydges and Slade prove
+the same law for Gaussian convolutions
+\cite[Cor.~2.1.11]{BauerschmidtBrydgesSlade2019}. We read the tower property
 (Corollary~\ref{thm:tower}) as the semigroup law, with sets of symbols in
-place of scales. With a Gaussian Laplacian in place of the contraction
-operator, the flow has the form of Polchinski's equation
-\cite{Polchinski1984}, $\partial_t V = \frac12 \Delta V - \frac12 (\nabla
-V)^2$ for $V = -\Flow_t$ \cite[Prop.~3.4]{BauerschmidtBodineauDagallier2024},
-which Brydges and Kennedy relate to the Mayer expansions of statistical
-mechanics \cite{BrydgesKennedy1987}. Expanded over connected graphs, its
-linear term adds an edge inside one graph and its quadratic term joins two
-graphs by an edge, as in Corollary~\ref{cor:recursion}. That the flow comes
-from the heat equation is the Hopf--Cole transform \cite{Hopf1950,Cole1951},
-and its quadratic term is the carr\'e du champ of Bakry and \'Emery
-\cite{BakryEmery1985,BakryGentilLedoux2014}, which ``measures how far $L$ is
-from a derivation'' \cite{Ledoux2000}. Blute and Panangaden interpret proof
+place of scales; Section~\ref{execution:flow} compares the flow with
+Polchinski's equation. Blute and Panangaden interpret proof
 nets as operators in a calculus inspired by Feynman diagrams, whose only
 binder is a formal integral, and show that the equations of the
 multiplicative-exponential fragment of linear logic hold there
-\cite{BlutePanangaden2010}. What is new here is the operator, not the
-equations: the flow equation follows from the order two of the contraction
-operator, which holds for unification because contracting a pair inside one
-factor of a product leaves the other factors alone
-(Lemma~\ref{lem:separate}). The partial requirement, read on labels, has no
+\cite{BlutePanangaden2010}. The partial requirement, read on labels, has no
 counterpart in this literature.
 
 \paragraph{Modular operads.}
-The execution formula has the shape of Getzler and Kapranov's formula for
-the characteristic of a free modular operad: the logarithm of $\exp(\Delta)$
-applied to the exponential of the characteristic of its generators
-\cite[(8.11), Prop.~8.12 and Thm~8.13]{GetzlerKapranov1998}. In their proof
-the exponential of $\Delta$, an analogue of the Laplacian and an operator of
-order two, joins pairs of legs in all ways, and the logarithm discards the
-disconnected graphs. Their exponential and logarithm are plethystic
-\cite[(8.4) and Prop.~8.6]{GetzlerKapranov1998}, their operator joins legs
-of one kind, and there is neither unification nor a projection. At the
-level of counts the execution formula has their shape exactly, with their
-plethystic exponential and logarithm and an expectation twisted by the
-symmetries (Theorem~\ref{thm:cycle-index}). Their sums run over stable
-graphs, in which a vertex of genus zero has at least three legs, and
-stability makes each sum finite \cite[(2.8) and
-Lemma~2.16]{GetzlerKapranov1998}; in Costello's expansion the vertices of
-degree zero are at least trivalent, and each coefficient is a finite sum
-over graphs \cite[\S15.4]{Costello2007}. A clause may have two expressions
-or fewer, and here the degree in $z$ does that work. Their parameter
-$\hbar$ counts the genus of a graph; restored here, it counts the cycle rank
-of an interaction, and the grading stages (Section~\ref{sec:goi-loops}).
+On cycle indices the execution formula has the shape of Getzler and
+Kapranov's formula for the characteristic of a free modular operad, without
+unification and without a projection (Section~\ref{sec:cycle-index}); their
+parameter $\hbar$ counts the genus of a graph, and restored here it counts
+the cycle rank of an interaction (Section~\ref{sec:goi-loops}). Their sums
+run over stable graphs, in which a vertex of genus zero has at least three
+legs, and stability makes each sum finite \cite[(2.8) and
+Lemma~2.16]{GetzlerKapranov1998}. Here the degree in $z$ does that work, as
+it does the work of Costello's cubic hypothesis
+(Section~\ref{execution:expectation}).
 
 \paragraph{Groupoids, species and symmetry factors.}
-Groupoid cardinality explains the weights $1/\lvert\Aut\Gamma\rvert$
-\cite{BaezDolan2001}, and Baez, Hoffnung and Walker obtain the symmetry
-factors of Feynman diagrams as ``a natural consequence of groupoid
-cardinality'' \cite[\S4.1]{BaezHoffnungWalker2010}. The exponential formula
-is that of combinatorial species
-\cite{Joyal1981,BergeronLabelleLeroux1998}, \cite[Ch.~5]{StanleyEC2}, and
-Menni studies its form for symmetric monoidal completions \cite{Menni2003}.
+Section~\ref{sec:groupoids} reads the weights $1/\lvert\Aut\Gamma\rvert$
+through groupoid cardinality and the exponential formula of species. Baez,
+Hoffnung and Walker obtain the symmetry factors of Feynman diagrams as ``a
+natural consequence of groupoid cardinality''
+\cite[\S4.1]{BaezHoffnungWalker2010}.
 The same weights occur in the Taylor expansion of $\lambda$-terms. Ehrhard
 and Regnier showed that the coefficient of a resource term is $1/m(t)$,
 where $m(t)$ is the order of its isotropy group \cite{EhrhardRegnier2008},
@@ -159,41 +147,26 @@ Ong extend the rigid Taylor expansion to weights \cite{TsukadaAsadaOng2018}.
 The groupoid weights of this paper are of the same nature, for resolution.
 
 \paragraph{Geometry of interaction.}
-Girard's geometry of interaction measures the interaction of two operators
-of the hyperfinite factor by a Fuglede--Kadison determinant
-\cite{Girard2011GoI5}. Seiller's interaction graphs measure the interaction
-of two graphs $F$ and $G$, with weights in $]0, 1]$, by the sum of $-\log(1
-- \omega(\xi))$ over their alternating 1-circuits $\xi$
-\cite[Def.~14]{Seiller2012IGM}, a number in $[0, \infty]$, which, for
-operator graphs, is $-\log\det(1 - M_F M_G)$ for their matrices of weights
-$M_F$ and $M_G$ \cite[Cor.~61.1]{Seiller2012IGM}; Seiller relates it to the
-zeta function of a graph \cite{Seiller2024Zeta}. He shows that the
-measurement is unchanged when parallel edges are merged, and remarks that
-the choice of $-\log(1 - x)$ is essential to this \cite[Prop.~16 and the
-remark after Def.~14]{Seiller2012IGM}; the constant measurement $\infty$ is
-unchanged too \cite[Lemma~115]{Seiller2016IGA}. For a single vertex, the
-property is the cyclotomic identity of Metropolis and Rota
+Section~\ref{sec:goi-ig} derives the measurement, the graph execution, the
+trefoil property and the adjunction of Seiller's interaction graphs from
+execution and staging, for the measurement $-\log(1 - x)$. Seiller relates
+this measurement to the zeta function of a graph \cite{Seiller2024Zeta}. He
+remarks that the choice of $-\log(1 - x)$ is essential to its invariance
+under merging parallel edges \cite[Prop.~16 and the remark after
+Def.~14]{Seiller2012IGM}, which Proposition~\ref{prop:goi-forced} proves,
+up to a constant factor, among the power series without constant term; the
+constant measurement $\infty$
+is unchanged too \cite[Lemma~115]{Seiller2016IGA}. For a single vertex, the
+invariance is the cyclotomic identity of Metropolis and Rota
 \cite{MetropolisRota1983}. On graphs, the adjunction and the trefoil
 property, equalities of measurements, hold for every measurement
 \cite[Thm~15 and the remark after Def.~14]{Seiller2012IGM},
 \cite[Prop.~12 and Cor.~13]{Seiller2016IGA}; on graphings, the trefoil
 property holds for measurements that satisfy conditions, which whole
 families of measurements do \cite[Thms~40 and~58]{Seiller2017IGG}, numbered
-as in arXiv:1405.6331v3. Section~\ref{sec:goi-ig} derives the adjunction and
-the trefoil property for $-\log(1 - x)$ from staging, as identities of
-formal series graded by $z$ and, at $z = 1$, in $[0, \infty]$; Seiller's
-associativity, an equality of graphs, becomes an equality up to merging
-parallel edges. The same logarithm of a determinant, with the weight $1/k$
-for each oriented loop of $k$ vertices, appears in Abdesselam's perturbative
-approach to the Jacobian conjecture \cite{Abdesselam2003}.
-
-\paragraph{Conditional expectations.}
-A linear map onto a subalgebra that fixes the subalgebra and is linear over
-it is a conditional expectation in the algebraic sense of operator-valued
-probability \cite[Def.~3.1.1]{Speicher1998}. The tower property of iterated
-conditional expectations is the basic rule of conditioning in probability.
-Here it is staging, and Corollary~\ref{cor:staging-monoid}(3) says exactly
-when the expectation of execution has it.
+as in arXiv:1405.6331v3. The same logarithm of a determinant, with the weight
+$1/k$ for each oriented loop of $k$ vertices, appears in Abdesselam's
+perturbative approach to the Jacobian conjecture \cite{Abdesselam2003}.
 
 % ---------------------------------------------------------------------------
 \subsection{Conclusion}\label{sec:conclusion}
@@ -223,52 +196,8 @@ is an operation of the algebra:
   (Corollary~\ref{cor:closure-forgets}), and freezing turns structural
   maximality into completeness (Corollary~\ref{cor:structural-closure}).
 \end{itemize}
-Three results carry this reading. The correspondence
-(Theorem~\ref{thm:correspondence}) says that executing the series of a
-programme finite in each degree gives the series of its execution, for
-every set of obligations and every group of symmetries of the clauses.
-The exact conditions (Theorem~\ref{thm:classification} and
-Corollary~\ref{cor:staging-monoid}(3))
-say when the laws of composition hold: staging exactly in the covering
-regime on the intersection of the two sets of symbols, and the module law
-with a factor in the image exactly in the full regime. On invariant pairs,
-which include the series of all programmes with their obligations, execution
-is a strict action of the semilattice of sets of symbols
-(Proposition~\ref{prop:action}). On all pairs it is an action of
-multiplicities: executing in stages is executing with the number of stages
-on each symbol, staging always commutes, and two stages give each
-interaction the factor $2^k$ for its $k$ free links on the shared symbols
-(Theorem~\ref{thm:multiplicities} and Corollary~\ref{cor:free-links}). A
-context that brings new obligations needs no new operator: under (P1), the
-projection of the first stage on the requirement of all the obligations
-replaces (P2) (Corollary~\ref{cor:filter}).
-
-The weights are not a convention: for weighted plain programmes under
-completeness, among weights that depend only on the shape of an
-interaction and are $1$ on interactions without symmetries, the groupoid
-weights are the only ones invariant under the presentation
-(Proposition~\ref{prop:forced}), and staging alone forces them on the
-cycles of the witness, by the proposition ``The weights are forced''
-of~\PaperI. With them, staging needs no hypothesis on symmetries. Each
-coefficient of an execution is a finite sum, but computing one is \#P-hard
-in general, already for two clauses of degree $1$ on one symbol
-(Theorem~\ref{thm:complexity}). Whether an execution has a class at all is
-undecidable (Corollary~\ref{cor:has-class-undecidable}), and NP-hard already
-on programmes for which it is decidable (Corollary~\ref{cor:has-class}). On
-a class of interactions of positive weight, execution commutes with
-grounding exactly when the class has no hidden parameter, and on the sets of
-degrees and residuals it always commutes (Section~\ref{sec:grounding}). The
-cycle index of an execution is computed by the same three steps, with the
-plethystic exponential and logarithm and the twisted expectation
-(Theorem~\ref{thm:cycle-index}); it gives the characters of the execution,
-not the groups of its classes. Without variables, execution is a
-Gaussian integral; on edges it is the determinant and the execution formula of
-the geometry of
-interaction, whose associativity, trefoil
-property and adjunction are instances of staging; and restoring Costello's
-parameter $\hbar$ grades execution by the cycle ranks of interactions,
-compatibly with staging, and separates the execution formula from the
-determinant (Section~\ref{sec:goi}).
+Section~\ref{formula:results} states the results that carry this reading,
+and Section~\ref{formula:classical} says which of them are classical.
 
 Several questions remain open.
 \begin{itemize}
@@ -305,5 +234,5 @@ Several questions remain open.
   Feynman categories, which unify operads and their relatives
   \cite{KaufmannWard2017}, nor with the identification
   of indices in matrix and tensor models, which may be a partial
-  counterpart of substitution.
+  counterpart of substitution (Section~\ref{sec:goi-wick}).
 \end{itemize}

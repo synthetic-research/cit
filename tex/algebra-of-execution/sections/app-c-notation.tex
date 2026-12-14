@@ -1,0 +1,258 @@
+% ===========================================================================
+\section{Notation}\label{app:notation}
+% ===========================================================================
+
+Table~\ref{tab:notation} lists, by topic, the symbols and letters that keep
+a fixed role in more than one subsection, with the place where each is
+defined. Concrete symbols are upright, as in $\sy c^+(\sy a)$, and italic
+letters stand for any symbol; a substitution follows its term, as in
+$t[\theta]$; and square brackets enclose configurations, also in a twisted
+configuration $[L; h]$ and in an edge $[\lambda^-, \lambda'^+]$. The
+executed symbols are a subscript, as in $S_B$, $X_B$ and $(S, O)_B$,
+followed by the requirement when there is one, as in $\E_{B,R}$ and
+$\E_{B,O}$; without it, completeness is meant. A few letters have a second
+role, which the context tells apart. The letters $e$, $F$, $G$, $H$ and $v$
+also denote an edge, graphs and a vertex in Section~\ref{sec:goi-ig}, which
+says so. The letter $m$ is a literal in Section~\ref{sec:algebra}, and a
+multiplicity from Section~\ref{sec:multiplicities} on. The positions $r$
+and $r'$ are not the plain residual $r(\Gamma)$, and the bijection $\phi$
+of an isomorphism is not the indeterminate $\phi_\lambda$, which carries a
+location. The programme $Z$ of Section~\ref{sec:composition} is not the
+cycle index $Z(X)$, and the matrix $A$ of Theorem~\ref{thm:complexity} is
+not a set of symbols. The letter $\nu$ is a substitution in
+Section~\ref{sec:coefficients} and a sequence in Section~\ref{sec:goi}.
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{0.28\linewidth}L{0.49\linewidth}L{0.14\linewidth}@{}}
+\caption{Notation, by topic.}\label{tab:notation}\\
+\toprule
+symbol & meaning & where\\
+\midrule
+\endfirsthead
+\toprule
+symbol & meaning & where\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{Syntax and configurations}}\\
+$\Sym$; $\nil$ & the symbols; the designated symbol &
+  Def.~\ref{def:syntax}\\
+$f$ & a symbol & Def.~\ref{def:syntax}\\
+$\Var$; $x$, $y$ & the variables; variables in terms &
+  Def.~\ref{def:syntax}\\
+$t$, $u$ & terms & Def.~\ref{def:syntax}\\
+$s$, $\bar s$ & a sign, $+$ or $-$; the opposite sign &
+  Def.~\ref{def:syntax}\\
+$\ell$, $m$; $e$ & literals; an expression & Def.~\ref{def:syntax}\\
+$f^s(t)$; $\sym(\ell)$ & the literal with sign $s$, symbol $f$ and
+  argument $t$; the symbol of $\ell$ & Def.~\ref{def:syntax}\\
+$f(t)$; $f^s$ & the term $(f, t)$; the literal $f^s(\nil)$ &
+  Def.~\ref{def:syntax}\\
+$\theta$, $\sigma$, $\nu$ & substitutions & Def.~\ref{def:syntax}\\
+$\rho$ & a renaming & Sec.~\ref{configurations:configurations}\\
+$e[\theta]$; $\theta\sigma$ & $\theta$ applied to $e$; $\theta$, then
+  $\sigma$ & Def.~\ref{def:syntax}\\
+$[e_1, \dots, e_n]$; $L$, $L'$ & a list; lists & Def.~\ref{def:syntax}\\
+$r$, $r'$ & positions of a list & Def.~\ref{def:syntax}\\
+$L \var L'$ & $L$ and $L'$ are variants &
+  Sec.~\ref{configurations:configurations}\\
+$K$, $K'$; $\emptyconf$ & configurations; the empty configuration &
+  Sec.~\ref{configurations:configurations}\\
+$K K'$ & the product of configurations & Def.~\ref{def:configuration}\\
+$t \eqd u$ & an equation & Sec.~\ref{configurations:unification}\\
+$\theta_M$, $\theta_\Gamma$ & tidy principal unifiers of $E(M)$ and of
+  $E(\Gamma)$ & Fact~\ref{fact:tidy}, Def.~\ref{def:matching},
+  Def.~\ref{def:interaction}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Labels and matchings}}\\
+$\ell \dual m$ & $\ell$ and $m$ are complementary: $m$ is a partner of
+  $\ell$ & Def.~\ref{def:complementary}\\
+$\lab{e}{e'}$; (W1) & a labelled expression, with the value $e$ and the
+  label $e'$; $e$ is an instance of $e'$ & Def.~\ref{def:labelled}\\
+$\labels(K)$; $\Forget(K)$ & the labels of $K$; $K$ with its labels
+  forgotten & Def.~\ref{def:labelled}\\
+$A$, $B$, $B'$ & sets of symbols, the symbols executed &
+  Def.~\ref{def:matching}\\
+$P$; $M$; $E(M)$ & a pair; a matching; the equations of its pairs &
+  Def.~\ref{def:matching}\\
+$\ctr{K}{M}$; $\ctr{K}{P}$ & the contraction of $K$ along $M$, its
+  residual; along one pair & Def.~\ref{def:matching}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Algebras, series and projections}}\\
+$\field$ & the field of the weights, of characteristic $0$ &
+  Sec.~\ref{configurations:algebras}\\
+$\Alg$; $\Lam$; $\Lam_L$ & the configuration algebra; the labelled one;
+  the span of the labelled configurations with labels in $L$ &
+  Def.~\ref{def:algebra}\\
+$\iota$ & labelling by itself, from $\Alg$ to $\Lam$ &
+  Def.~\ref{def:algebra}\\
+$\zs$ & zero: the empty series, and the empty programme &
+  Sec.~\ref{configurations:algebras}, Def.~\ref{def:programme}\\
+$z$; $\series{\Lam}$; $z\series{\Lam}$ & the variable of the degree; the
+  formal series; those of positive degree & Def.~\ref{def:series}\\
+$S$, $T$; $F$, $G$ & series of positive degree; series &
+  Def.~\ref{def:series}\\
+$(n, K)$; $s_{n, K}$ & a clause of a series, with the degree $n$; its
+  weight, the coefficient of $z^n K$ & Def.~\ref{def:series}\\
+$e^F$; $\log(1 + G)$ & the exponential; the logarithm &
+  Def.~\ref{def:series}\\
+$\aug$ & the augmentation, $\aug(K) = 1$ & Def.~\ref{def:augmentation}\\
+$O$; $\Req(O)$, $\Req_B(O)$ & a set of obligations; the literals with a
+  partner in $O$, and those on $B$ &
+  Sec.~\ref{configurations:requirement}\\
+$R$ & a requirement set & Def.~\ref{def:requirement}\\
+$\cp_{B,R}$; $\Img_{B,R}$ & the requirement projection; its image &
+  Def.~\ref{def:requirement}\\
+$\cp_B$; $\Free{B}$; $\Ideal{B}$ & the completeness projection of $\Alg$;
+  its image, the span of the $B$-free configurations; its kernel &
+  Def.~\ref{def:requirement}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Contraction and execution}}\\
+$\D_B$ & the contraction operator & Def.~\ref{def:contraction}\\
+$\fus{F}{G}_B$ & the fusion bracket & Def.~\ref{def:fusion}\\
+$\E_{B,R}$; $\E_{B,O}$; $\E_B$ & the expectation; relative to
+  $\Req(O)$; under completeness & Def.~\ref{def:execution}\\
+$(S, O)$; $(S, O)_B$ & an algebraic programme; its execution on $B$ &
+  Def.~\ref{def:execution}\\
+$S_B$ & $\log \E_{B,O}[e^S]$, for fixed obligations or requirement &
+  Def.~\ref{def:execution}\\
+$\tau$; $1_B$; $\D_\tau$ & a parameter vector; the vector $1$ on $B$;
+  $\sum_f \tau_f \D_{\{f\}}$ & Sec.~\ref{execution:flow}\\
+$\Flow_\tau$; $\Flow^{(k)}$ & the contraction flow
+  $\log(e^{\D_\tau} e^S)$; its coefficient of $\tau^k$ &
+  Thm.~\ref{thm:flow}, Cor.~\ref{cor:recursion}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Programmes and interactions}}\\
+$\Rcat$; $\Aut_{\Rcat}(L)$ & the groupoid of labelled lists; the
+  symmetries of $L$ & Sec.~\ref{execution:programmes}\\
+$X$, $Y$, $Z$ & programmes & Def.~\ref{def:programme}\\
+$p$; $w(x)$, $n(x)$ & the functor to $\Rcat$; the weight and the degree
+  of an object $x$ & Def.~\ref{def:programme}\\
+$\ob(X)$; $\mu(X)$ & the obligations of $X$; its series &
+  Def.~\ref{def:programme}\\
+$J$; $L_j$, $K_j$, $w_j$, $n_j$; $G_j$, $p_j$ & the indices of a skeletal
+  presentation; the list, its configuration, the weight and the degree of
+  $j$; its group and its action & Def.~\ref{def:programme}\\
+$X + Y$; $X^{\mathrm{cp}}$ & the sum; $X$ with the obligations of
+  completeness & Def.~\ref{def:programme},
+  Sec.~\ref{execution:programmes}\\
+$\Gamma$; $V_\Gamma$; $v$, $v'$; $x_v$ & an interaction; its instances;
+  instances; the object at $v$ & Def.~\ref{def:interaction}\\
+$M_\Gamma$; $o \lk{} o'$ & the links; a link & Def.~\ref{def:interaction}\\
+$o = (v, r)$; $e_o$, $\ell_o$; $y_v$ & an occurrence; its value and its
+  label; the variable $y$ renamed at $v$ & Def.~\ref{def:interaction}\\
+$\occ(\Gamma)$; $\linked(\Gamma)$; $E(\Gamma)$ & the occurrences; the
+  linked ones; the equations of the links & Def.~\ref{def:interaction}\\
+$\res(\Gamma)$; $r(\Gamma)$ & the residual; the plain residual,
+  $\Forget(\res(\Gamma))$ & Def.~\ref{def:interaction},
+  Sec.~\ref{execution:programmes}\\
+$w(\Gamma)$, $n(\Gamma)$ & the weight and the degree of $\Gamma$ &
+  Def.~\ref{def:interaction}\\
+$(\phi, g)$; $\phi$; $g_v$ & an isomorphism of interactions; its
+  bijection of instances; its morphism at $v$ &
+  Def.~\ref{def:interaction}\\
+$\Aut\Gamma$ & the automorphisms of $\Gamma$ & Def.~\ref{def:interaction}\\
+$\Igr_{B,O}(X)$; $\Igr_B(X)$ & the interaction groupoid; with
+  $O = \ob(X)$ & Def.~\ref{def:interaction}\\
+$X_B$; $\kappa$; $\delta_\kappa$ & the execution of $X$; a class; its
+  interaction in a residual programme &
+  Def.~\ref{def:residual-programme}\\
+$m = (m_j)_j$; $V_m$; $H_m$ & numbers of copies; the copies; the group
+  $\prod_j G_j \wr \mathfrak{S}_{m_j}$ & Sec.~\ref{execution:counts},
+  Lem.~\ref{lem:copies}\\
+$\Expand$, $\Collapse$ & the expansion of \PaperI\ and its inverse &
+  Sec.~\ref{sec:two-routes}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Composition}}\\
+$\Graph_B$; $\Graph_B[L]$ & the contraction graph; its edges between
+  labels in $L$ & Def.~\ref{def:graph}\\
+$\D_\Phi$; $\Dforced_B$, $\Dfree_B$; $\Dfree_\tau$ & the contraction of
+  the pairs whose labels form an edge in $\Phi$; of the forced and of the
+  free pairs on $B$; with parameters & Def.~\ref{def:multiplicity}\\
+$m$; $|m|$ & a multiplicity; its support & Def.~\ref{def:multiplicity}\\
+$\D_{m,R}$; $\E_{m,R}$; $S_m$ & the operators of a multiplicity; the
+  execution with it & Def.~\ref{def:multiplicity}\\
+$\Sym_{\mathrm{free}}$; $\Sym_{\mathrm{cov}}$ & the symbols with a free
+  edge; the others on which a label is required &
+  Cor.~\ref{cor:staging-monoid}\\
+$\Fr_O$; $f^s_\flat$ & freezing; the new symbol that records $f$ and $s$
+  & Def.~\ref{def:uncolouring}\\
+(P1), (P2) & the privacy conditions & Def.~\ref{def:privacy}\\
+$\widetilde{X_A}$ & the part of $X_A$ that the filter keeps &
+  Cor.~\ref{cor:filter}\\
+$\mu_K(Z)$ & the sum of $w_j / \lvert G_j \rvert$ over the indices of $Z$
+  with the configuration $K$ & Sec.~\ref{composition:weighted}\\
+$Z^\flat$; $\Res(Z_B)$ & $Z$ with trivial groups; the residuals of
+  $Z_B$, up to variants & Sec.~\ref{composition:sets}\\
+$\varpi$ & a weight of interactions in place of $1/\lvert\Aut\Gamma\rvert$
+  & Sec.~\ref{composition:forced}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Coefficients}}\\
+$N(L^+, L^-)$ & the coefficient of $z^2 \emptyconf$ for two clauses $L^+$
+  and $L^-$, the number of solvable permutations &
+  Sec.~\ref{sec:complexity}, Lem.~\ref{lem:two-clauses}\\
+$\Herb$; $X^\gr$; $K^\gr$ & the ground terms; groundings &
+  Def.~\ref{def:grounding}\\
+$\Var_\Gamma$; $\Sol(\Gamma)$; $\int \Sol$ & the variables of the values
+  of $\Gamma$; its ground solutions; the groupoid of elements &
+  Sec.~\ref{sec:grounding}\\
+$\Stab(\sigma)$; $\Gamma^\sigma$ & a stabiliser in $\Aut\Gamma$; the
+  ground interaction of $\sigma$ & Sec.~\ref{sec:grounding}\\
+$\operatorname{hid}(\Gamma)$ & the number of hidden parameters &
+  Sec.~\ref{sec:grounding}\\
+$\Zring$; $[L; h]$; $h$ & the cycle-index ring; a twisted configuration;
+  a symmetry & Def.~\ref{def:twisted}\\
+$\psi_k$; $\operatorname{rot}_k(h)$ & the Adams operation; the rotation &
+  Def.~\ref{def:twisted}\\
+$\Exp$, $\Log$; $\mob$ & the plethystic exponential and logarithm; the
+  M\"obius function & Def.~\ref{def:twisted}\\
+$Z(X)$; $\chi_X$ & the cycle index; the character &
+  Def.~\ref{def:cycle-index}\\
+$C(h)$ & the centraliser of $h$ & Prop.~\ref{coefficients:keeps}\\
+$\Et_{B,R}$; $\iota_1$ & the twisted expectation; $K \mapsto [K; 1]$ &
+  Def.~\ref{def:twisted-expectation}, Sec.~\ref{sec:cycle-index}\\
+$\hol_c$; $\eta$ & the holonomy of a cycle; the identity classes &
+  Sec.~\ref{sec:cycle-index}\\
+$\zeta_{e,l}$ & the indeterminate of a cycle of length $l$ on the ground
+  expression $e$ & Prop.~\ref{prop:ground-cycle-index},
+  App.~\ref{app:checks}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Classical cases}}\\
+$\lambda$, $\lambda'$; $\lambda^s$ & locations $(f, t)$; the literal
+  $f^s(t)$ & Sec.~\ref{sec:goi-wick}\\
+$\phi_\lambda$, $\bar\phi_\lambda$ & the indeterminates $[\lambda^+]$ and
+  $[\lambda^-]$ & Sec.~\ref{sec:goi-wick}\\
+$\Alg_\gr$ & the span of the ground configurations &
+  Sec.~\ref{sec:goi-wick}\\
+$[\lambda^-, \lambda'^+]$ & the edge from $\lambda$ to $\lambda'$ &
+  Def.~\ref{def:goi-edges}\\
+$U$; $U_A$, $U_\partial$ & a finite set of locations; those on $A$, the
+  others & Def.~\ref{def:goi-edges}\\
+$\Omega$; $\Omega_{AA}$; $\Omega^\partial$ & the matrix of the weights of
+  the edges; a block; the matrix of the execution &
+  Def.~\ref{def:goi-edges}, Thm.~\ref{thm:goi-det}\\
+$\nu$, $\nu^d$ & a sequence; $d$ copies of it & Sec.~\ref{sec:goi-det}\\
+$F$, $G$, $H$; $V(G)$, $E(G)$, $\omega_G$ & graphs; the vertices, edges
+  and weights of $G$ & Def.~\ref{def:goi-seiller}\\
+$e$; $\xi$; $\widehat G$ & an edge; a path; the merged graph &
+  Def.~\ref{def:goi-seiller}\\
+$\Circ(F, G)$; $F \exe G$ & the alternating 1-circuits up to rotation;
+  the graph execution & Def.~\ref{def:goi-seiller}\\
+$\sm FG$; $\sm FG_z$ & the measurement; the graded measurement &
+  Def.~\ref{def:goi-seiller}, Def.~\ref{def:goi-graded}\\
+$\proj f = (a, F)$ & a project, with the wager $a$ &
+  Def.~\ref{def:goi-seiller}\\
+$\mathfrak{D}$; $v_{GH}$; $\outside$ & a set of graphs; the symbol at $v$
+  from $G$ to $H$; the outside & Def.~\ref{def:goi-encoding}\\
+$\langle e \rangle$; $\enc G$; $A_{GH}$ & the encoding of an edge; of a
+  graph; the cut & Def.~\ref{def:goi-encoding}\\
+$\hbar$; $\E^\hbar_{B,R}$; $S^\hbar_{B,R}$ & the loop parameter; the
+  loop-graded expectation and execution & Def.~\ref{def:loop-graded}\\
+$b(\Gamma)$; $X^\hbar_B$ & the cycle rank; $X_B$ graded by it &
+  Def.~\ref{def:loop-graded}\\
+$\Theta$; $\npos{K}$ & the rescaling; the number of positive labels of
+  $K$ & Lem.~\ref{lem:rescaling}\\
+\end{longtable}
+\endgroup
