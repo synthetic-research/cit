@@ -115,12 +115,20 @@ theorem returnPerm_two : returnPerm 2 = 1 := by decide
 def shiftRight {X Y : SignedInterface Base} (F : Arrow X Y) :
     SignedInterface.Program (X.tagged 1) (Y.tagged 2) :=
   ⟨portSeries (tagPerm stepPerm) F.1, by
-    simpa only [stepPerm_zero, stepPerm_one] using (moveProgram stepPerm F).2⟩
+    have h := (moveProgram stepPerm F).2
+    change SignedSupport (portSeries (tagPerm stepPerm) F.1)
+      (SignedInterface.HomBound (X.tagged (stepPerm 0)) (Y.tagged (stepPerm 1))) at h
+    rw [stepPerm_zero, stepPerm_one] at h
+    exact h⟩
 
 def returnOutput {X Y : SignedInterface Base}
     (F : SignedInterface.Program (X.tagged 0) (Y.tagged 2)) : Arrow X Y :=
   ⟨portSeries (tagPerm returnPerm) F.1, by
-    simpa only [returnPerm_zero, returnPerm_two] using (moveProgram returnPerm F).2⟩
+    have h := (moveProgram returnPerm F).2
+    change SignedSupport (portSeries (tagPerm returnPerm) F.1)
+      (SignedInterface.HomBound (X.tagged (returnPerm 0)) (Y.tagged (returnPerm 2))) at h
+    rw [returnPerm_zero, returnPerm_two] at h
+    exact h⟩
 
 /-- Global composition on the fixed-copy hom types. First transport
 the second arrow to tags 1,2, cut the common tag-1 interface, then
@@ -139,8 +147,14 @@ theorem transport_congr {X Y : SignedInterface Base} {i j : ℕ}
   intro s t hs
   rcases (SignedInterface.tagged_homBound_iff X Y i j s t).1 hs with
     ⟨h, _⟩ | ⟨h, _⟩
-  · exact Prod.ext (by simpa only [h] using hi) rfl
-  · exact Prod.ext (by simpa only [h] using hj) rfl
+  · apply Prod.ext
+    · change p s.1 = q s.1
+      rw [h, hi]
+    · rfl
+  · apply Prod.ext
+    · change p s.1 = q s.1
+      rw [h, hj]
+    · rfl
 
 theorem tagPerm_trans (p q : Equiv.Perm ℕ) :
     (tagPerm (Base := Base) p).trans (tagPerm q) = tagPerm (p.trans q) := by
@@ -169,6 +183,8 @@ theorem tagSelection (Y : SignedInterface Base) (i : ℕ) (p : Equiv.Perm ℕ) :
       (fun s : ℕ × Base => s ∈ (Y.tagged (p i)).ports) := by
   funext s
   apply propext
+  change (tagPerm p).symm s ∈ Y.ports.map (SignedInterface.tagEmbedding i) ↔
+    s ∈ Y.ports.map (SignedInterface.tagEmbedding (p i))
   rw [SignedInterface.mem_tagged_ports, SignedInterface.mem_tagged_ports]
   change (p.symm s.1 = i ∧ s.2 ∈ Y.ports) ↔ (s.1 = p i ∧ s.2 ∈ Y.ports)
   constructor
