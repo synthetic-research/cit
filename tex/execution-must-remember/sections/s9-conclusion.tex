@@ -28,8 +28,9 @@ programme keeps. Indexed by multiplicities, which record how often each
 symbol has been executed, executions compose by addition, with no
 condition (Theorem~\ref{thm:multiplicities}). Less suffices for particular
 completions and observations (Table~\ref{tab:needs}). Under completeness,
-plain staging keeps the sets of plain residuals with no labels
-(Theorem~\ref{thm:closure}), so labels and obligations matter only under
+plain staging keeps the sets of plain residuals with no labels, by symbols
+always and by parts under \cond{private} (Theorem~\ref{thm:closure}), so
+labels and obligations matter only under
 structural maximality, ES2022's saturation, and under obligations other
 than those of completeness. The counts need only the characters, which
 compose from stage to stage (Theorem~\ref{thm:counts-compose}), and the
@@ -107,12 +108,13 @@ $(C_2, C_2, C_2)$ have the same sums of the inverse orders,
 \begin{leftdisplay}
 \tfrac{1}{4} + \tfrac{1}{4} + 1 = \tfrac{3}{2} = 3 \cdot \tfrac{1}{2},
 \end{leftdisplay}
-and the same sums of the characters $\chi_A$ of the proof of
+and the same sums of their permutation characters, which count the left
+cosets in $\mathfrak{S}_4$ that a permutation fixes, as in the proof of
 Theorem~\ref{thm:wheels}: $6 + 6 + 24 = 3 \cdot 12$ at the identity,
 $6 + 6 + 0 = 3 \cdot 4$ at the products of two disjoint transpositions,
-and $0$ elsewhere. By the formula for $\chi_A$, two subgroups of
-$\mathfrak{S}_d$ have the same character exactly when they are Gassmann
-equivalent. Beyond Theorems~\ref{thm:wheels} and~\ref{thm:full-counts},
+and $0$ elsewhere. By the formula for these characters given there, two
+subgroups of $\mathfrak{S}_d$ have the same permutation character exactly
+when they are Gassmann equivalent. Beyond Theorems~\ref{thm:wheels} and~\ref{thm:full-counts},
 full abstraction for counts is open.
 
 \begin{question}\label{q:four-ports}
@@ -145,9 +147,9 @@ one-partner on $H$, given enough symbols outside $H$.
 
 A class of $X_H$ over the empty list $\emptyconf$ has no position. Beside a
 programme $W$ free of $H$, an instance of it is therefore linked to
-nothing, and, as interactions are connected, it is a whole interaction,
-which is accepted, with the group, weight, degree and residual of the
-class. By Corollary~\ref{cor:laws}(3), contexts see the classes of $X_H$
+nothing; as accepted interactions are connected, the only accepted
+interaction that contains it is that instance alone, which is accepted,
+with the group, weight, degree and residual of the class. By Corollary~\ref{cor:laws}(3), contexts see the classes of $X_H$
 over $\emptyconf$ only through their number and their weights.
 
 \begin{question}\label{q:closed}

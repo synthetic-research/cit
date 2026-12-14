@@ -1,20 +1,20 @@
 # Computed checks
 
 These scripts check results of *A Theory of Compositional Interaction I:
-Staging, Symmetry and Information Loss* by enumeration. They need Python 3
+What Execution Must Remember* by enumeration. They need Python 3
 and its standard library only. There are two sets:
 
 - `staging_check.py`, `staging_targeted.py` and `staging_mutations.py`
   compute both sides of the staging theorem,
   (X_A + W)_B ~ (X + W)_{A u B} for W free of A, and of some of its
   consequences, on small ground programmes with groups. The subsection
-  "The computed check of the staging theorem" of Appendix C of the paper
+  "The computed check of the staging theorem" of Appendix F of the paper
   describes them.
 - `multiplicity_check.py`, `multiplicity_mutations.py` and
   `multiplicity_forced.py` check that staging adds multiplicities, for a
   fixed set of obligations, on small plain programmes with variables. The
   subsection "The computed check of staging with multiplicities" of
-  Appendix C describes them, and the section
+  Appendix F describes them, and the section
   [Staging with multiplicities](#staging-with-multiplicities) below says
   how to run them.
 
@@ -60,14 +60,14 @@ The comparisons:
 
 ### Reading of the definitions
 
-- Every item is ground: a literal is one of the symbols b, c, e with a sign
+- Every expression is ground: a literal is one of the symbols b, c, e with a sign
   (its argument is nil), and a term is one of the constants a, d. Every
-  item is its own label and its own value, so links and requirement read
-  the items, every admissible interaction is solvable, and the residual of
-  an interaction is the multiset of the items at its unlinked occurrences.
+  expression is its own label and its own value, so links and requirement read
+  the expressions, every admissible interaction is solvable, and the residual of
+  an interaction is the list of the expressions at its unlinked occurrences, up to order.
 - A clause carries a finite group: its order, kernel included, and the
   permutations of positions through which it acts, each of which keeps the
-  items. Every weight and degree is 1.
+  expressions. Every weight and degree is 1.
 - An interaction is a list of instances with a set of disjoint links between
   their occurrences, each joining two complementary literals (the same
   symbol, opposite signs) on a selected symbol. It is accepted when it is
@@ -78,7 +78,7 @@ The comparisons:
   instances of each clause j, the group H_t = prod_j (G_j wr S_{t_j}) acts
   on the accepted interactions; the classes are its orbits, and
   |Aut| = |H_t| / |orbit|.
-- The residual programme X_A has one clause for each class: the items at
+- The residual programme X_A has one clause for each class: the expressions at
   the unlinked occurrences of a representative, with the automorphism group
   of the representative, kernel included, acting on those positions. Each
   clause records its leaves, the clauses of X at the instances of the
@@ -145,7 +145,7 @@ their own folder to the import path before importing
 
 | file | contents |
 | --- | --- |
-| `multiplicity_check.py` | the enumeration: accepted interactions of a plain programme with labelled items relative to a fixed set of obligations O, the formal sum of weights, the two-stage execution; comparisons 1 to 3 below |
+| `multiplicity_check.py` | the enumeration: accepted interactions of a plain programme with labelled expressions relative to a fixed set of obligations O, the formal sum of weights, the two-stage execution; comparisons 1 to 3 below |
 | `multiplicity_mutations.py` | comparisons 4 and 5 on programmes that favour free links on A n B |
 | `multiplicity_forced.py` | comparisons 4 and 5 with O one literal on c, so that forced links on A n B are common |
 | `run-multiplicities-seed1.log`, `run-multiplicities-seed2.log`, `run-multiplicities-mutations.log`, `run-multiplicities-forced.log` | the output of the four recorded runs |
@@ -177,9 +177,9 @@ The comparisons:
 - A term is a variable (a string), a constant or a compound with the unary
   symbol g. A literal is a symbol among a, b and c, a sign and a term; these
   three are symbols of literals, and the constants are a0 and b0. A
-  labelled item is a pair of a value and a label, two literals with the
+  labelled expression is a pair of a value and a label, two literals with the
   same symbol and sign, the value an instance of the label.
-- A plain programme is a list of clauses, each a tuple of labelled items,
+- A plain programme is a list of clauses, each a tuple of labelled expressions,
   with weight 1 and degree 1. The obligations O are a list of literals,
   the same in every stage. A label is required on a set of symbols D when
   its symbol is in D and it is complementary to an element of O: same
@@ -190,7 +190,7 @@ The comparisons:
   symbol. It is accepted when it is connected, complete (every occurrence
   required on the selection is linked) and solvable (the equations between
   the values at the ends of its links, renamed apart by instance, unify).
-  Its residual is the list of the labelled items at its unlinked
+  Its residual is the list of the labelled expressions at its unlinked
   occurrences, values under the unifier and labels kept, up to variants.
 - For t_j instances of each clause j, each accepted interaction is counted
   with the weight 1 / prod_j t_j!; summed over a class, this gives
