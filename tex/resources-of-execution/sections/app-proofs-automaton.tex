@@ -798,17 +798,16 @@ Let $(L_k)_{k \ge 1}$ be a computable nondecreasing sequence of
 nonnegative rational numbers with the limit $L \in [0, \infty]$. Compute,
 for each $k$, a dyadic number $d'_k$ with $1 - e^{-L_k} - 2^{-k} \le d'_k
 \le 1 - e^{-L_k}$, and let $d_k := \max(0, d'_1, \dots, d'_k)$. The $d_k$
-do not
-decrease, are less than $1$, and tend to $1 - e^{-L}$, which is $1$ when
-$L = \infty$. Cut each interval $[d_{k - 1}, d_k)$, with $d_0 := 0$, into
+are dyadic, do not decrease, are less than $1$, and tend to $1 - e^{-L}$,
+which is $1$ when $L = \infty$. Cut each interval $[d_{k - 1}, d_k)$, with $d_0 := 0$, into
 finitely many disjoint intervals $[n' 2^{-l}, (n' + 1) 2^{-l})$, and let
 $\Lang$ be the set of the words of length $l$ on the letters $\sy 0$ and
 $\sy 1$ that write these numbers $n'$ in base $2$. The intervals are
 disjoint, so no word of $\Lang$ is a prefix of another, and $\sum_{\eta \in
 \Lang} 2^{-|\eta|}$ is their total length, $1 - e^{-L}$. The set $\Lang$ is
-listed by an algorithm, so it is
-$\mathrm{Halt}(M)$ for a machine $M$ computed from the sequence, and $P_M$
-has the scalar $-\log e^{-L} = L$.
+listed by an algorithm, so it is the set of the words on the letters $\sy
+0$ and $\sy 1$ in $\mathrm{Halt}(M)$, for a machine $M$ computed from the
+sequence, and $P_M$ has the scalar $-\log e^{-L} = L$.
 
 Finally, let $\Lang_0$ be a set of words $\sy 1^n$ that is r.e.\ but not
 decidable; there is one, as r.e.\ sets of words need not be decidable
