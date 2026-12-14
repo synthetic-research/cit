@@ -1,4 +1,6 @@
 import Contraction.QuantitativeZeta
+import Contraction.QuantitativeZeta.Focus
+import Contraction.QuantitativeZeta.ScannerTransport
 
 /-!
 # Actual weighted scanner observation and operand correspondence
