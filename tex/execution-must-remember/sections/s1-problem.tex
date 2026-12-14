@@ -26,7 +26,8 @@ The \emph{completion} decides which literals must be linked: under
 maximality}, the completion of the sources, only those with a partner in
 the programme. We write $P^{\cp}_A$ and $P_A$ for the two executions,
 $r(P^{\cp}_A)$ and $r(P_A)$ for the sums of their plain residuals, one for
-each class, and $\zs$ for the empty sum, an execution with no class.
+each class, and $\zs$ for the empty sum, which an execution with no class
+gives.
 
 Staging by parts executes a programme $P$ on $A$, and then the rest $T$
 beside the plain residuals of $P$, on a set $B$ containing $A$. Under
@@ -169,16 +170,17 @@ Structural maximality on all symbols.
   only partners lie in it.
 \end{enumerate}
 \end{example}
-% status: partly Lean: Examples.Consumed.not_sameResolvents,
-% Examples.Consumed.listing, Examples.Three.listing (item 1);
-% Examples.DropOut.not_sameResolvents (item 2);
-% Examples.Eligibility.direct_maximal,
-% Examples.Eligibility.staged_maximal (item 3), at main 8438f77d; by hand:
-% the staged executions of items 1 and 2 as listed, proof in the paper
+% status: Lean: item 1, Examples.Pair.listing, Examples.Consumed.staged,
+% Examples.Consumed.listing, Examples.Consumed.direct, Examples.Three.listing,
+% Examples.Consumed.not_sameResolvents; item 2,
+% Examples.DropOut.First.listing, Examples.DropOut.Staged.staged,
+% Examples.DropOut.Staged.listing, Examples.DropOut.direct,
+% Examples.DropOut.Union.listing, Examples.DropOut.not_sameResolvents; item
+% 3, Examples.Eligibility.first_maximal, Examples.Eligibility.direct_maximal,
+% Examples.Eligibility.staged_maximal, at main 8438f77d
 
-Lean proves that the two sides differ in each item, and lists the classes
-of item~(1); the staged executions of items~(1) and~(2), as listed, are
-computed by hand.
+Lean lists the classes of the first stage and of both sides in each item,
+as given here, and proves that the two sides differ.
 
 \begin{figure}[tbp]
 \centering
@@ -374,16 +376,17 @@ no link is free, and multiplicities reduce to sets
 (Remark~\ref{rem:multiplicity-scope}).
 
 \paragraph{What depends on the completion and the observation.}
-Under completeness the labels need not be kept: plain staging keeps the
-sets of plain residuals, by symbols for every plain programme and by parts
-under privacy (Theorem~\ref{thm:closure}), and, in the weighted setting of
+Under completeness the sets of plain residuals need no labels: plain
+staging keeps them, by symbols for every plain programme and by parts under
+privacy (Theorem~\ref{thm:closure}); and, in the weighted setting of
 \compII, execution under completeness commutes with forgetting the labels.
 Under structural maximality the labels and the obligations are needed
 already on sets (Examples~\ref{ex:eligibility}
-and~\ref{ex:labels-at-work}). The sets of plain residuals need no groups
-(Corollary~\ref{cor:sets}); under both completions, weights need the orders
-of the groups (Theorem~\ref{thm:weights}), and counts their characters,
-which compose from stage to stage (Theorem~\ref{thm:counts-compose}). That
+and~\ref{ex:labels-at-work}). Of the groups, under both completions, the
+sets of plain residuals need nothing (Corollary~\ref{cor:sets}), the
+weights only the orders (Theorem~\ref{thm:weights}), and the counts only
+the characters, which compose from stage to stage
+(Theorem~\ref{thm:counts-compose}). That
 counts in every context determine the character is proved only under
 completeness, for residual programmes finite in each degree whose values
 are literals with one sign for each symbol (Theorem~\ref{thm:full-counts}).
@@ -407,8 +410,9 @@ not proved: Section~\ref{sec:conclusion} leaves it open.
 \paragraph{Plain staging.}
 Plain staging still composes under conditions (Section~\ref{sec:plain}):
 under completeness, privacy, with rigidity for counts
-(Theorem~\ref{thm:closure}); under structural maximality, three conditions
-on partners, with rigidity for counts (Theorem~\ref{thm:surjection}). The
+(Theorem~\ref{thm:closure}); under structural maximality, with one set of
+symbols for both stages, three conditions on partners, with rigidity for
+counts (Theorem~\ref{thm:surjection}). The
 compositional statements of the sources fail as printed
 (Section~\ref{sec:sources} and Appendix~\ref{app:failing}).
 

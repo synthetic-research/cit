@@ -16,18 +16,19 @@ Under completeness, whether an occurrence must be linked depends only on
 the symbol of its expression, and a substitution never changes the symbol
 of a literal. So the second stage of plain staging requires exactly what
 executing at once requires of the same literals, and no requirement is
-lost: plain staging keeps the sets of plain residuals, by symbols for every
-plain programme, and by parts when no literal of the rest has a symbol
-executed first (Theorem~\ref{thm:closure}(1) and~(2)). Without that
+lost. Plain staging then keeps the sets of plain residuals, by symbols for
+every plain programme, and by parts when no literal of the rest has a
+symbol executed first (Theorem~\ref{thm:closure}(1) and~(2)). Without that
 condition, competition and stranding remain, and keeping more of the first
 stage does not remove them: in Example~\ref{ex:competition}(2), under
 completeness on $\{\sy c\}$, the residual programme of
 Section~\ref{sec:execution} is $[(\sy d \mid \sy d)]$, and beside $T$ it
-gives $[\sy d]$ and $[\sy a]$, against four plain residuals at once. Privacy is a condition on the
-composition; for programmes, it asks that the rest be free of the symbols
-executed first (Section~\ref{sec:staging}).
+gives $[\sy d]$ and $[\sy a]$, against four plain residuals at once.
+Privacy is a condition on the composition; for programmes, it asks that the
+rest be free of the symbols executed first (Section~\ref{sec:staging}).
 
-What plain staging loses under completeness is counts. In
+With privacy, what plain staging still loses under completeness is counts.
+In
 Example~\ref{ex:symmetry}, the classes of $P = [\sy b^+, \sy b^-, \sy e^+]$
 on $\sy b$ are the directed cycles $\delta_k$ of $k \ge 1$ instances, with
 the plain residuals $E_k$. Rotating the instances of $\delta_k$ is an
@@ -77,19 +78,19 @@ of the loop $\delta_1$, an instance whose $\sy b^+$ is linked to its own
 $\sy b^-$, and over a plain programme an accepted interaction with a cycle
 always gives infinitely many accepted classes (Fact~\ref{fact:covers}).
 
-Under completeness, then, the symmetries must be kept, and the labels need
-not be: plain staging keeps the sets of plain residuals, and, in the
-weighted setting of \compII, execution under completeness commutes with
+Under completeness, then, the symmetries must be kept for counts, while the
+sets of plain residuals need no labels: plain staging keeps them, and, in
+the weighted setting of \compII, execution under completeness commutes with
 forgetting the labels, by a corollary there. How much of the groups an
 observation needs is the subject of Section~\ref{sec:context}: the weights
-need only their orders, and the counts their characters.
+need only their orders, and the counts only their characters.
 
 \subsection{Under structural maximality, labels and obligations}%
 \label{remember:obligations}
 
 The completion of the sources requires fewer literals. Under
 \emph{structural maximality}, a literal of a plain programme $P$ on a set
-of symbols $A$ must be linked only when it has a partner in $P$; it is
+of symbols $A$ must be linked exactly when it has a partner in $P$; it is
 ES2022's saturation (Fact~\ref{fact:maximality}). On all symbols it keeps
 the class of $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ that
 completeness discards (Section~\ref{calculus:completeness-section}). But
@@ -784,8 +785,9 @@ execution of Figure~\ref{fig:instantiation}, $[\sy d]$ is the only class.}
 
 Execution that remembers keeps, beside the values, the labels, the
 obligations and the symmetries, and it is again a programme, so it can be
-executed again beside a context. Under completeness the labels need not be
-kept; under structural maximality all three are needed. Whether they
+executed again beside a context. Under completeness the sets of plain
+residuals need no labels; under structural maximality all three are needed.
+Whether they
 suffice is the question of Section~\ref{sec:staging}: when the context is
 free of the symbols executed first, is the staged execution equivalent to
 the direct one?
