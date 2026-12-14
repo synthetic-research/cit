@@ -1,11 +1,15 @@
 % Bibliography entries added by Part D. Merged into references.bib
 % when the parts are integrated.
 %
-% Every entry below was written from memory or from the notes, without
-% access to the source. Each carries "% to verify" with what most needs
-% checking. Fields that were not certain were left out.
+% Each entry carries "% to verify" with its status. "Checked" means that
+% the details and the pinpoint were compared with the copy named there;
+% "not read" means that only an index (Crossref, zbMATH, arXiv) or a
+% secondary source was seen; the remaining entries were written from
+% memory, and fields that were not certain were left out.
 
-% to verify: all fields; the canonical-basis result Section 9 cites it for
+% to verify: written from memory; all fields, and the result on finitely
+% many patterns covering the ground instances of one (independence of
+% negative constraints)
 @article{LassezMarriott1987,
   author  = {Lassez, Jean-Louis and Marriott, Kim},
   title   = {Explicit representation of terms defined by counter examples},
@@ -16,7 +20,7 @@
   year    = {1987}
 }
 
-% to verify: the booktitle and the pages (85--99?)
+% to verify: written from memory; the booktitle and the pages
 @inproceedings{Colmerauer1984,
   author    = {Colmerauer, Alain},
   title     = {Equations and inequations on finite and infinite trees},
@@ -25,8 +29,9 @@
   year      = {1984}
 }
 
-% to verify: all fields; the example of the same least Herbrand model
-% with different computed answers
+% to verify: written from memory; all fields, and the example of two
+% programmes with the same least Herbrand model and different computed
+% answers
 @article{FalaschiLeviMartelliPalamidessi1989,
   author  = {Falaschi, Moreno and Levi, Giorgio and Martelli, Maurizio and
              Palamidessi, Catuscia},
@@ -39,68 +44,90 @@
   year    = {1989}
 }
 
-% to verify: the pinpoints Definitions 15--19, Lemma 20 and Theorem 34
-% refer to the arXiv version; a conference version (APLAS 2014?) exists
-@misc{AubertBagnolPistoneSeiller2014,
-  author        = {Aubert, Cl\'ement and Bagnol, Marc and Pistone, Paolo
-                   and Seiller, Thomas},
+% to verify: checked against arXiv:1406.2110v1 and the authors' post-print
+% of the LNCS version. The paper cites the numbering of arXiv v1 (Lemma 20,
+% Theorem 34; Definition 16, Lemma 17, Proposition 18); in the LNCS
+% post-print the logspace theorem is Theorem 35.
+@inproceedings{AubertBagnolPistoneSeiller2014,
+  author        = {Aubert, Cl\'ement and Bagnol, Marc and Pistone, Paolo and
+                   Seiller, Thomas},
   title         = {Logic Programming and Logarithmic Space},
+  booktitle     = {Programming Languages and Systems, 12th Asian Symposium,
+                   {APLAS} 2014},
+  editor        = {Garrigue, Jacques},
+  series        = {Lecture Notes in Computer Science},
+  volume        = {8858},
+  publisher     = {Springer},
+  pages         = {39--57},
   year          = {2014},
+  doi           = {10.1007/978-3-319-12736-1_3},
   eprint        = {1406.2110},
   archiveprefix = {arXiv}
 }
 
-% to verify: the pinpoints Theorem IV.10 and Remark IV.11, and which
-% version they refer to; a conference version (FoSSaCS 2016?) exists
+% to verify: checked against arXiv:1501.05104v1 and v2, which both have
+% Theorem IV.10 and Remark IV.11 (a sketch). The published version, "Unary
+% Resolution: Characterizing Ptime" (FoSSaCS 2016), has neither.
 @misc{AubertBagnolSeiller2015,
   author        = {Aubert, Cl\'ement and Bagnol, Marc and Seiller, Thomas},
-  title         = {Unary Resolution: Characterizing {Ptime}},
+  title         = {Memoization for Unary Logic Programming: Characterizing
+                   {PTIME}},
   year          = {2015},
   eprint        = {1501.05104},
   archiveprefix = {arXiv}
 }
 
-% to verify: the pages; the statement on marked derivations (not read at
-% proof level)
+% to verify: checked against the publisher's open-access version;
+% Theorem 5.3, Corollaries 5.4 and 5.7 (decidability; no complexity bound)
 @inproceedings{DurandSenizerguesSylvestre2010,
   author    = {Durand, Ir\`ene and S\'enizergues, G\'eraud and Sylvestre,
                Marc},
-  title     = {Termination of Linear Bounded Term Rewriting Systems},
-  booktitle = {21st International Conference on Rewriting Techniques and
-               Applications (RTA 2010)},
-  series    = {Leibniz International Proceedings in Informatics},
+  title     = {Termination of linear bounded term rewriting systems},
+  booktitle = {Proceedings of the 21st International Conference on Rewriting
+               Techniques and Applications ({RTA} 2010)},
+  editor    = {Lynch, Christopher},
+  series    = {LIPIcs},
   volume    = {6},
+  publisher = {Schloss Dagstuhl--Leibniz-Zentrum f\"ur Informatik},
   pages     = {341--356},
   year      = {2010},
   doi       = {10.4230/LIPIcs.RTA.2010.341}
 }
 
-% to verify: the title, the authors' first names, the venue, and Theorem
-% 7.1 (not read at proof level); the details are those of the notes
-@misc{BargunoGodoyHuntingfordTiwari2010,
-  author        = {Bargu\~n\'o, L. and Godoy, G. and Huntingford, E. and
-                   Tiwari, A.},
-  title         = {Termination of Rewriting with Right-Flat Rules Modulo
-                   Permutative Theories},
+% to verify: checked against arXiv:1006.0706v3 (the LMCS text); Theorem 7.1
+@article{BargunoGodoyHuntingfordTiwari2010,
+  author        = {Bargu\~n\'o, Luis and Godoy, Guillem and Huntingford,
+                   Eduard and Tiwari, Ashish},
+  title         = {Termination of rewriting with right-flat rules modulo
+                   permutative theories},
+  journal       = {Logical Methods in Computer Science},
+  volume        = {6},
+  number        = {3},
+  pages         = {Paper 8, 1--20},
   year          = {2010},
+  doi           = {10.2168/LMCS-6(3:8)2010},
   eprint        = {1006.0706},
   archiveprefix = {arXiv}
 }
 
-% to verify: all fields
+% to verify: not read; details from zbMATH (Berstel and Reutenauer give
+% pp. 43--50). The formula 1/det(1 - zA) is known here only from the
+% restatements of Berstel and Reutenauer and of Seiller.
 @incollection{BowenLanford1970,
-  author    = {Bowen, Rufus and Lanford, III, Oscar E.},
+  author    = {Bowen, R. and Lanford, III, O. E.},
   title     = {Zeta functions of restrictions of the shift transformation},
   booktitle = {Global Analysis},
   series    = {Proceedings of Symposia in Pure Mathematics},
   volume    = {14},
   publisher = {American Mathematical Society},
+  address   = {Providence, RI},
   pages     = {43--49},
   year      = {1970}
 }
 
-% to verify: the pinpoint Theorem 2 (rationality for cyclic languages
-% recognised by finite automata)
+% to verify: checked against the journal version; Theorem 1 (rationality
+% of the zeta function of a cyclic language recognised by a finite
+% automaton), deduced there from Theorem 2 and Proposition 2
 @article{BerstelReutenauer1990,
   author  = {Berstel, Jean and Reutenauer, Christophe},
   title   = {Zeta functions of formal languages},
@@ -108,57 +135,68 @@
   volume  = {321},
   number  = {2},
   pages   = {533--546},
-  year    = {1990}
+  year    = {1990},
+  doi     = {10.1090/S0002-9947-1990-0998123-X}
 }
 
-% to verify: the issue number; the transcendence argument by a
-% logarithmic singularity
+% to verify: checked against the journal version; Criterion C (p. 292),
+% and the series of the squares of the central binomial coefficients
+% (pp. 294 and 296)
 @article{Flajolet1987,
   author  = {Flajolet, Philippe},
   title   = {Analytic models and ambiguity of context-free languages},
   journal = {Theoretical Computer Science},
   volume  = {49},
+  number  = {2--3},
   pages   = {283--309},
-  year    = {1987}
+  year    = {1987},
+  doi     = {10.1016/0304-3975(87)90011-9}
 }
 
-% to verify: all fields; PosSLP in the counting hierarchy
+% to verify: checked against the journal text; Theorem 1.4 (PosSLP in the
+% counting hierarchy) and Proposition 1.1 (BP(P^0_R) = P^PosSLP)
 @article{AllenderBurgisserKjeldgaardPedersenMiltersen2009,
-  author  = {Allender, Eric and B\"urgisser, Peter and
-             Kjeldgaard-Pedersen, Johan and Miltersen, Peter Bro},
+  author  = {Allender, Eric and B\"urgisser, Peter and Kjeldgaard-Pedersen,
+             Johan and Miltersen, Peter Bro},
   title   = {On the complexity of numerical analysis},
   journal = {SIAM Journal on Computing},
   volume  = {38},
   number  = {5},
   pages   = {1987--2006},
-  year    = {2009}
+  year    = {2009},
+  doi     = {10.1137/070697926}
 }
 
-% to verify: all fields; the theorems on PosSLP-hardness and membership in
-% P^PosSLP for hierarchical recursive Markov chains
+% to verify: checked against the authors' final version, not the ACM
+% layout; Theorem 5.3 and Corollary 8.12 as numbered there
 @article{EtessamiYannakakis2009,
   author  = {Etessami, Kousha and Yannakakis, Mihalis},
-  title   = {Recursive {Markov} chains, stochastic grammars, and monotone
+  title   = {Recursive {M}arkov chains, stochastic grammars, and monotone
              systems of nonlinear equations},
   journal = {Journal of the ACM},
   volume  = {56},
   number  = {1},
-  year    = {2009}
+  pages   = {Article 1, 1--66},
+  year    = {2009},
+  doi     = {10.1145/1462153.1462154}
 }
 
-% to verify: all fields; PosDet in PL and the closure of PL under logspace
-% conjunctive truth-table reductions
+% to verify: checked against the journal version; Corollary 4 and
+% Theorem 6 (positive determinants of integer matrices in PL), and
+% Corollary 10 (closure under logspace conjunctive truth-table reductions)
 @article{AllenderOgihara1996,
   author  = {Allender, Eric and Ogihara, Mitsunori},
   title   = {Relationships among {PL}, {\#L}, and the determinant},
-  journal = {RAIRO Theoretical Informatics and Applications},
+  journal = {RAIRO -- Theoretical Informatics and Applications},
   volume  = {30},
   number  = {1},
   pages   = {1--21},
-  year    = {1996}
+  year    = {1996},
+  doi     = {10.1051/ita/1996300100011}
 }
 
-% to verify: all fields
+% to verify: checked against the 1995 technical report only, not the SIAM
+% version; cited for the stronger closure of PL
 @article{Ogihara1998,
   author  = {Ogihara, Mitsunori},
   title   = {The {PL} hierarchy collapses},
@@ -166,10 +204,13 @@
   volume  = {27},
   number  = {5},
   pages   = {1430--1437},
-  year    = {1998}
+  year    = {1998},
+  doi     = {10.1137/S0097539795295924}
 }
 
-% to verify: all fields
+% to verify: checked against the authors' copy; Corollary 6.3 (division
+% and iterated multiplication in uniform TC^0) and Section 2 (TC^0 inside
+% logspace). A 2014 corrigendum retracts parts of Corollary 6.6 only.
 @article{HesseAllenderBarrington2002,
   author  = {Hesse, William and Allender, Eric and Barrington, David A.
              Mix},
@@ -179,10 +220,12 @@
   volume  = {65},
   number  = {4},
   pages   = {695--716},
-  year    = {2002}
+  year    = {2002},
+  doi     = {10.1016/S0022-0000(02)00025-9}
 }
 
-% to verify: all fields
+% to verify: not read; details from Crossref. Its depth O(log^2 n) is
+% unverified here.
 @article{Berkowitz1984,
   author  = {Berkowitz, Stuart J.},
   title   = {On computing the determinant in small parallel time using a
@@ -191,48 +234,78 @@
   volume  = {18},
   number  = {3},
   pages   = {147--150},
-  year    = {1984}
+  year    = {1984},
+  doi     = {10.1016/0020-0190(84)90018-8}
 }
 
-% to verify: all fields (first issued as a Cambridge report in 1971?)
+% to verify: not read; details from Crossref
 @article{Roberts1980,
   author  = {Roberts, J. D.},
-  title   = {Linear model reduction and solution of the algebraic {Riccati}
+  title   = {Linear model reduction and solution of the algebraic {R}iccati
              equation by use of the sign function},
   journal = {International Journal of Control},
   volume  = {32},
   number  = {4},
   pages   = {677--687},
-  year    = {1980}
+  year    = {1980},
+  doi     = {10.1080/00207178008922881}
 }
 
-% to verify: that this is the Kenney--Laub paper the records mean (the
-% scaling of Newton's sign iteration), and all fields
-@article{KenneyLaub1992,
-  author  = {Kenney, Charles and Laub, Alan J.},
-  title   = {On scaling {Newton's} method for polar decomposition and the
-             matrix sign function},
-  journal = {SIAM Journal on Matrix Analysis and Applications},
-  volume  = {13},
+% to verify: not read; details from Crossref; cited as a survey
+@article{KenneyLaub1995,
+  author  = {Kenney, C. S. and Laub, A. J.},
+  title   = {The matrix sign function},
+  journal = {IEEE Transactions on Automatic Control},
+  volume  = {40},
+  number  = {8},
+  pages   = {1330--1348},
+  year    = {1995},
+  doi     = {10.1109/9.402226}
+}
+
+% to verify: checked against the author's sample of Chapter 5 only;
+% Section 5.3 (Newton's iteration for the sign, due to Roberts) and
+% Section 5.5 (the scaled iteration keeps the sign)
+@book{Higham2008,
+  author    = {Higham, Nicholas J.},
+  title     = {Functions of Matrices: Theory and Computation},
+  publisher = {Society for Industrial and Applied Mathematics},
+  address   = {Philadelphia, PA},
+  year      = {2008},
+  doi       = {10.1137/1.9780898717778}
+}
+
+% to verify: checked against the journal scan, pp. 385--388 only; (4,3)
+% Theorem, conditions 7 to 9; the statement on pivots is a one-line
+% consequence of conditions 8 and 9, not printed there
+@article{FiedlerPtak1962,
+  author  = {Fiedler, Miroslav and Pt\'ak, Vlastimil},
+  title   = {On matrices with non-positive off-diagonal elements and
+             positive principal minors},
+  journal = {Czechoslovak Mathematical Journal},
+  volume  = {12},
   number  = {3},
-  pages   = {688--706},
-  year    = {1992}
+  pages   = {382--400},
+  year    = {1962},
+  doi     = {10.21136/CMJ.1962.100526}
 }
 
-% to verify: all fields
+% to verify: checked against the preprint on an author's page (LNCS layout,
+% no publisher pagination); Theorem 2.1 and the complexity remark after it
 @inproceedings{BouajjaniEsparzaMaler1997,
   author    = {Bouajjani, Ahmed and Esparza, Javier and Maler, Oded},
-  title     = {Reachability analysis of pushdown automata: application to
+  title     = {Reachability analysis of pushdown automata: Application to
                model-checking},
-  booktitle = {CONCUR '97: Concurrency Theory},
+  booktitle = {{CONCUR} '97: Concurrency Theory},
   series    = {Lecture Notes in Computer Science},
   volume    = {1243},
   publisher = {Springer},
   pages     = {135--150},
-  year      = {1997}
+  year      = {1997},
+  doi       = {10.1007/3-540-63141-0_10}
 }
 
-% to verify: all fields
+% to verify: written from memory; all fields
 @article{Post1946,
   author  = {Post, Emil L.},
   title   = {A variant of a recursively unsolvable problem},
@@ -243,8 +316,8 @@
   year    = {1946}
 }
 
-% to verify: all fields; the undecidability of the emptiness of the
-% intersection of two context-free languages
+% to verify: written from memory; all fields, and the undecidability of
+% the emptiness of the intersection of two context-free languages
 @article{BarHillelPerlesShamir1961,
   author  = {Bar-Hillel, Yehoshua and Perles, Micha and Shamir, Eli},
   title   = {On formal properties of simple phrase structure grammars},
@@ -255,7 +328,7 @@
   year    = {1961}
 }
 
-% to verify: all fields
+% to verify: written from memory; all fields
 @article{ThatcherWright1968,
   author  = {Thatcher, James W. and Wright, Jesse B.},
   title   = {Generalized finite automata theory with an application to a
@@ -267,7 +340,7 @@
   year    = {1968}
 }
 
-% to verify: all fields
+% to verify: written from memory; all fields
 @article{Doner1970,
   author  = {Doner, John},
   title   = {Tree acceptors and some of their applications},
@@ -278,8 +351,8 @@
   year    = {1970}
 }
 
-% to verify: the pages (135--181?) and where the freeness of the monoid of
-% one-variable terms under substitution is stated
+% to verify: written from memory; the pages, and where the freeness of the
+% monoid of the terms with one variable under substitution is stated
 @article{Seidl1992,
   author  = {Seidl, Helmut},
   title   = {Single-valuedness of tree transducers is decidable in
@@ -290,8 +363,8 @@
   year    = {1992}
 }
 
-% to verify: all fields; the theorem that finitely generated torsion
-% subgroups of Thompson's group V are finite
+% to verify: written from memory; all fields, and the theorem that the
+% finitely generated torsion subgroups of Thompson's group V are finite
 @article{Rover1999,
   author  = {R\"over, Claas E.},
   title   = {Constructing finitely presented simple groups that contain

@@ -330,7 +330,7 @@ $[0, \infty]$. At $\Ffin$ and $\FGoI$ the proof uses points with
 infinitely many clauses, the $u^w$, to show that a test of the type reads
 finitely many coordinates, and a point with the weight $\infty$,
 $u^{w'}$, to separate. A point outside $U_\foc$ must have infinitely many
-clauses or the weight $\infty$ somewhere. Indeed, let $u$ have finitely
+clauses or the weight $\infty$ somewhere. For let $u$ have finitely
 many clauses and finite weights. By Lemma ``Cappings'', the outcome $(u +
 x_k)_R$ is a sum, over some clauses $E$ of $u$, of the weight $u(E)$ times
 a residual, so it has an augmentation at most $\aug(u) < \infty$; and $z_k
@@ -372,12 +372,13 @@ a$ and $\sy b$ at its two leaves, stand for the \tgt\ type $\ival{W}{W}$.
 The idea is to pull a test basis back along the morphism $f :=
 \mathrm{id}_R \otimes \zs \colon R \to R \otimes S$, which sends a point
 $u$ of $R$ to $u + \zs$, that is $u$ read as a point of $R \otimes S$. The
-key fact is that $f$ sends exactly the points of $U$ into $W$. One way is
-clear, as $\zs$ satisfies $V$. For the other, a test $y$ of $R$ that
+proof rests on one fact: $f$ sends into $W$ exactly the points of $U$. If
+$U(u)$, then $u + \zs$ is in $W$, as $\zs$ satisfies $V$. Conversely, a test $y$ of $R$ that
 fails $u$ and that every point of $U$ passes can be read as a test of $R
 \otimes S$, the tensor of $y$ with the zero test of $S$. It meets a sum
 $u' + v$, with $U(u')$ and $V(v)$, in $y \circ u' + \lfree(v)$, by
-independent parts. The scalar $\lfree(v)$ is harmless: the test
+independent parts. The scalar $\lfree(v)$ does not change the verdict:
+the test
 $\emptyconf$ of $S$ passes $\zs$, so it passes $v$, and this makes
 $\lfree(v)$ of finite augmentation at $\Ffin$, of finite coefficient of
 $\emptyconf$ at $\FGoI$, zero at $\Fone$ and $\Fe$, and a multiple of

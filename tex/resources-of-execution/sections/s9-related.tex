@@ -70,9 +70,9 @@ section as follows.
   of an input counts the explicit syntax of its terms and the bits of its
   identifiers (Definition~\ref{def:problems}). Each class in
   Theorem~\ref{thm:table} is meant under the reductions stated there. The
-  rank problems give each of the $m$ clauses of a programme the weight
-  $1/(2m)$, so that its execution is a finite flat point $u$ with
-  $u(\emptyconf) \le \log 2$ (Theorem~\ref{thm:rank-complexity}). The
+  rank problems give every clause of a programme the same weight, one over
+  twice the number of clauses, so that its execution is a finite flat point
+  $u$ with $u(\emptyconf) \le \log 2$ (Theorem~\ref{thm:rank-complexity}). The
   exact complexity of $\cc{PosSLP}$ is unknown, so
   Theorem~\ref{thm:posslp} says that weighted finiteness with one variable
   per rule is in $\cc{P}$ exactly when $\cc{PosSLP}$ is.
@@ -139,46 +139,59 @@ a(\nil)$ have the same least Herbrand model and different computed answers
 measures the gap with weights: two finite flat points with the same ground
 relation can have different ground weights, and the normal form records
 the difference (Theorem~\ref{thm:normal-form}).
-Section~\ref{sec:fragments} decides (H) on fragments by closing the
-equalities between the subterms that a matching links. Unification on
-term graphs works with the same objects; we have not compared the two, and
-claim nothing relative to that literature.
+The decomposition rounds of Section~\ref{sec:fragments} close a partition
+of the subterms of a matching under the equalities that unification
+imposes. Unification on term graphs may treat the same objects; we have not
+compared the two, and claim nothing relative to that literature.
 
 \paragraph{Balanced rewriting and space.} In a resolution algebra, Aubert,
 Bagnol, Pistone and Seiller characterise logarithmic space by the
-nilpotency of balanced wirings, with fixed observations, and with the
-height and the largest arity fixed as the input varies
-\cite[Thm~34]{AubertBagnolPistoneSeiller2014}. Their finite separating
-space \cite[Defs~15--19 and Lemma~20]{AubertBagnolPistoneSeiller2014} is
-the argument behind the truncation of Section~\ref{sec:automaton}: ground
-terms of bounded height over finitely many symbols carry every word
-(Lemma~\ref{lem:truncation}). Aubert, Bagnol and Seiller decide the
-nilpotency of unary wirings in polynomial time, even without a fixed height
-\cite[Thm~IV.10 and Rem.~IV.11]{AubertBagnolSeiller2015}, and Bagnol
-proposes polynomial space as a next target, as the space of a computation
-grows with the arity \cite[p.~76]{Bagnol2014}. Section~\ref{sec:deciding}
+nilpotency of balanced wirings against fixed observations
+\cite[Thms~33 and~34]{AubertBagnolPistoneSeiller2014}; in the proof of the
+second, the height and the largest arity of the wiring stay fixed as the
+input varies. Their bound on the space of computation of a wiring
+\cite[Def.~16, Lemma~17 and Prop.~18]{AubertBagnolPistoneSeiller2014}, with
+which nilpotency becomes the absence of cycles in a finite graph
+\cite[Lemma~20]{AubertBagnolPistoneSeiller2014}, is the argument behind the
+truncation of Section~\ref{sec:automaton}: ground terms of bounded height
+over finitely many symbols carry every word (Lemma~\ref{lem:truncation}).
+Aubert, Bagnol and Seiller decide the nilpotency of unary wirings of
+bounded height in polynomial time
+\cite[Thm~IV.10]{AubertBagnolSeiller2015}, and sketch how to bring any
+height down to two \cite[Rem.~IV.11]{AubertBagnolSeiller2015}. Bagnol
+proposes polynomial space as a next target, as the size of the
+computation space grows exponentially with the largest arity
+\cite[p.~76]{Bagnol2014}. Section~\ref{sec:deciding}
 fixes the arity at two, lets the whole programme vary, and grades the cost
 by the number of variables per flow (Theorem~\ref{thm:table}). The rules
 with one variable lead to pushdown systems, whose reachability is decided
 in polynomial time by the saturation of Bouajjani, Esparza and Maler
-\cite{BouajjaniEsparzaMaler1997}. Durand, S\'enizergues and Sylvestre
-bound the marked derivations of linear bounded rewriting systems
-\cite{DurandSenizerguesSylvestre2010}, not the variables per flow.
-Bargu\~n\'o, Godoy, Huntingford and Tiwari reduce the intersection of
-automata to the contextual nontermination of flat right-linear rewriting
-systems \cite[Thm~7.1]{BargunoGodoyHuntingfordTiwari2010}, with a function of
-growing arity and a left-nonlinear equality rule whose variable is erased,
-which balanced flows exclude. As we read their statements, this
+\cite[Thm~2.1 and the remark after it]{BouajjaniEsparzaMaler1997}. Durand,
+S\'enizergues and Sylvestre decide termination for classes of linear
+rewriting systems defined by bounds on marked derivations
+\cite[Thm~5.3, Cors~5.4 and~5.7]{DurandSenizerguesSylvestre2010}; they
+state no bound on the cost, and their classes are not defined by the number
+of variables of a rule.
+Bargu\~n\'o, Godoy, Huntingford and Tiwari reduce the emptiness of the
+intersection of finite automata to the termination of flat right-linear
+rewriting systems, which is therefore $\cc{PSPACE}$-hard
+\cite[Thm~7.1]{BargunoGodoyHuntingfordTiwari2010}. Their systems use a
+function whose arity grows with the instance, which the arity two of
+Section~\ref{sec:deciding} excludes, and a rule $h(x, \ldots, x) \to c$
+that erases its variable, which balance excludes. As we read their statements, this
 distinguishes the reductions; it does not settle priority.
 
 \paragraph{Weighted automata and zeta functions.} For a finite matrix
-$\Omega$ with nonnegative entries, $\sum_{n \ge 1} \trace(\Omega^n)/n =
--\log\det(1 - \Omega)$, which is finite exactly when $\specrad(\Omega) < 1$
-(\PaperIII, Lemma ``Nonnegative matrices''); at $z = 1$ this is the
-logarithm of the zeta function $1/\det(1 - z\Omega)$ of Bowen and Lanford
-\cite{BowenLanford1970}. Seiller shows that the logarithm of the zeta
-function of every directed weighted graph is $-\log\det(1 - z\Omega)$, for
-its matrix of weights $\Omega$ \cite{Seiller2024Zeta}, and the Theorem
+$\Omega$ with nonnegative entries, the sum $\sum_{n \ge 1}
+\trace(\Omega^n)/n$ is finite exactly when $\specrad(\Omega) < 1$, and it
+is then $-\log\det(1 - \Omega)$ (\PaperIII, Lemma ``Nonnegative
+matrices''): the logarithm, at $z = 1$, of $1/\det(1 - z\Omega)$, which for
+a matrix of zeros and ones is the zeta function of Bowen and Lanford
+\cite{BowenLanford1970}. Seiller shows
+that, for $\lvert z\rvert$ small enough, the logarithm of the zeta function
+of every directed weighted graph is $-\log\det(1 - z\Omega)$, for its
+matrix of weights $\Omega$ \cite[Prop.~1.13]{Seiller2024Zeta}, and the
+Theorem
 ``Determinant and execution formula'' of \PaperII\ computes the execution
 of a series of edges with the same determinant. There the edges are
 ground, and the walks are the interactions. We do not improve on these
@@ -193,38 +206,50 @@ n a_n &\le \trace(\Omega^n) \le \lvert K\rvert \, n a_n
 of the zeta function (Theorem~\ref{thm:rational}) rests on Berstel and
 Reutenauer's theorem that the zeta function of a cyclic language that a
 finite automaton recognises is rational
-\cite[Thm~2]{BerstelReutenauer1990}. Outside the fragment, a programme
-with two stacks has the counts $\binom{2n}{n}^2$, whose generating function
-has a logarithmic singularity at $1/16$, so its zeta function is not
-algebraic (Section~\ref{sec:automaton}); Flajolet uses the same argument
-for context-free languages \cite{Flajolet1987}. The decisions of Section~\ref{sec:deciding} use the
-classical theory of M-matrices: for a nonnegative matrix $\Omega$, the
-matrix $1 - \Omega$ has positive pivots, in any fixed order of elimination,
-exactly when it is a nonsingular M-matrix, and exactly when
-$\specrad(\Omega) < 1$.
+\cite[Thm~1]{BerstelReutenauer1990}. Outside the fragment, the zeta
+function of a programme with two stacks is transcendental: its counts are
+$\binom{2n}{n}^2$, and $\sum_n \binom{2n}{n}^2 x^n$ has a logarithmic
+singularity at $x = 1/16$ (Section~\ref{sec:automaton}). Flajolet uses this
+criterion, and this series, for context-free languages
+\cite[pp.~292--296]{Flajolet1987}. The decisions of
+Section~\ref{sec:deciding} use the classical theory of M-matrices
+\cite[Thm~(4,3)]{FiedlerPtak1962}: for a nonnegative matrix $\Omega$, the
+pivots of $1 - \Omega$ in one fixed order of elimination are all positive
+exactly when all its principal minors are positive, and exactly when
+$\specrad(\Omega) < 1$; the pivots are quotients of nested principal
+minors.
 
 \paragraph{Arithmetic complexity.} $\cc{PosSLP}$ asks whether the integer
 that a straight-line program computes from $0$ and $1$ with additions,
 subtractions and multiplications is positive. Allender, B\"urgisser,
 Kjeldgaard-Pedersen and Miltersen place it in the counting hierarchy
-\cite{AllenderBurgisserKjeldgaardPedersenMiltersen2009}, and no polynomial
-algorithm for it is known. Etessami and Yannakakis prove that the
-quantitative termination problems of recursive Markov chains are
-$\cc{PosSLP}$-hard, already for hierarchical ones, and lie in
-$\cc{P}^{\cc{PosSLP}}$ for those \cite{EtessamiYannakakis2009}. Balanced
-rules with one variable are close to their hierarchical case.
+\cite[Thm~1.4]{AllenderBurgisserKjeldgaardPedersenMiltersen2009}, and no
+polynomial algorithm for it is known. Etessami and Yannakakis reduce
+$\cc{PosSLP}$ to deciding the termination probabilities of hierarchical
+1-exit recursive Markov chains \cite[Thm~5.3]{EtessamiYannakakis2009}, and
+show that for hierarchical chains these problems are complete, under
+polynomial-time Turing reductions, for a class
+\cite[Cor.~8.12]{EtessamiYannakakis2009} that is
+$\cc{P}^{\cc{PosSLP}}$
+\cite[Prop.~1.1]{AllenderBurgisserKjeldgaardPedersenMiltersen2009}.
+Balanced rules with one variable are close to their hierarchical case.
 Theorem~\ref{thm:posslp} asks instead whether a sum over cycles is finite,
 and its upper bound is a many-one reduction: a scaled Newton iteration for
-the sign \cite{Roberts1980,KenneyLaub1992} turns the conjunction of sign
+the sign, due to Roberts \cite{Roberts1980} (see
+\cite[\S\S5.3 and~5.5]{Higham2008}, and the survey \cite{KenneyLaub1995}),
+turns the conjunction of sign
 tests that it needs into one query (Section~\ref{sec:deciding}). Whether
 the closure of $\cc{PosSLP}$ under conjunctive truth-table reductions is
 already known is a literature question that we leave open; the proof does
 not need it, and we cite nothing for it. With no variable, the rules form a
 finite graph, and finiteness is a question of signs of determinants: the
-positivity of a determinant is in $\cc{PL}$, $\cc{PL}$ is closed under
+positivity of the determinant of an integer matrix is in $\cc{PL}$
+\cite[Cor.~4 and Thm~6]{AllenderOgihara1996}, $\cc{PL}$ is closed under
 logspace conjunctive truth-table reductions
-\cite{AllenderOgihara1996,Ogihara1998}, and the integer arithmetic on the
-entries is in logspace \cite{HesseAllenderBarrington2002}. From two
+\cite[Cor.~10]{AllenderOgihara1996}, and indeed under more
+\cite{Ogihara1998}, and the integer arithmetic that clears the
+denominators is in logspace \cite[Cor.~6.3 and
+\S2]{HesseAllenderBarrington2002}. From two
 variables on, the matrix has exponential or doubly exponential dimension,
 and the signs of its determinants are computed in space polylogarithmic in
 the dimension, with Berkowitz's algorithm \cite{Berkowitz1984}.
