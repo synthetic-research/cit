@@ -48,9 +48,10 @@ def portClause (f : Symbol → Symbol) (L : Clause Symbol) : Clause Symbol :=
 
 @[simp] theorem portClause_inverse (p : Equiv.Perm Symbol) (L : Clause Symbol) :
     portClause p.symm (portClause p L) = L := by
-  induction L with
-  | nil => rfl
-  | cons x L ih => simp [portClause, portItem_inverse, ← portClause, ih]
+  unfold portClause
+  rw [List.map_map]
+  have he : portItem p.symm ∘ portItem p = id := funext (portItem_inverse p)
+  rw [he, List.map_id]
 
 /-- Port relabelling respects the exact variable-renaming and
 position-permutation quotient. -/
@@ -59,8 +60,12 @@ theorem portClause_variant (f : Symbol → Symbol) {L K : Clause Symbol}
     Configuration.Variant (portClause f L) (portClause f K) := by
   obtain ⟨σ, hσ⟩ := h
   refine ⟨σ, ?_⟩
-  simpa only [portClause, List.map_map, Function.comp_apply, portItem_rename]
-    using hσ.map (portItem f)
+  unfold portClause
+  rw [List.map_map]
+  have he : Item.rename σ ∘ portItem f = portItem f ∘ Item.rename σ :=
+    funext fun x => (portItem_rename f σ x).symm
+  rw [he, ← List.map_map]
+  exact hσ.map (portItem f)
 
 def portConfiguration (f : Symbol → Symbol) :
     Configuration Symbol → Configuration Symbol :=
@@ -79,8 +84,8 @@ def portConfigurationEquiv (p : Equiv.Perm Symbol) :
     simp
   right_inv C := by
     obtain ⟨L, rfl⟩ := Configuration.mk_surjective C
-    simp only [portConfiguration_mk, ← Equiv.symm_symm p]
-    exact congrArg Configuration.mk (portClause_inverse p.symm L)
+    change Configuration.mk (portClause p (portClause p.symm L)) = Configuration.mk L
+    simpa only [Equiv.symm_symm] using congrArg Configuration.mk (portClause_inverse p.symm L)
 
 /-- Push a series along the permutation of configurations. -/
 def portSeries (p : Equiv.Perm Symbol) (S : SeriesAtOne Symbol) :
