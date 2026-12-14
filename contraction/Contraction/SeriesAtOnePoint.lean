@@ -57,6 +57,26 @@ theorem generic_before_point_nonzero [DecidableEq B] (y : B) {Q : SignedInterfac
     (Tagged.compose (d y) u).1 (dropConfig y 0) ≠ 0 :=
   drop_survives_compose y (d y) u (by rw [generic_coefficient_one]; exact one_ne_zero)
 
+
+/-- The exact local contradiction needs only a compatible pair
+of lifts, not uniqueness, a category of comonoids, or a choice
+of lifts on any additional source. -/
+theorem incompatible_lift_pair [DecidableEq B] (y : B) {Q Z : SignedInterface B}
+    (u : Tagged.Arrow SignedInterface.empty Q) (h : Tagged.Arrow (Y y) Q)
+    (omega : Tagged.Arrow Q SignedInterface.empty) (c : Tagged.Arrow Q Z)
+    (hc : Tagged.compose h omega = d y)
+    (hk : Tagged.compose (k y) h = Tagged.compose (d y) u) :
+    Tagged.compose h c ≠ Tagged.compose (db y) (zeroPoint Z) := by
+  have hp : (Tagged.compose (k y) h).1 (dropConfig y 0) ≠ 0 := by
+    rw [hk]
+    exact generic_before_point_nonzero y u
+  have hd := constant_reflect_drop y h omega hc hp
+  have hs := drop_survives_compose y h c hd
+  intro he
+  rw [he,specialized_point_zero] at hs
+  exact hs rfl
+
+
 end ConstantProbes
 end SeriesAtOne
 end Contraction
