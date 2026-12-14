@@ -56,7 +56,7 @@ theorem det_one_sub_fromBlocks
     (hD : ∀ i j, (D i j).constantCoeff = 0) :
     (1 - Matrix.fromBlocks A U V D).det =
       (1 - D).det * (1 - effectiveBoundary A U V D).det := by
-  letI : Invertible (1 - D) :=
+  let : Invertible (1 - D) :=
     ⟨geometric D, geometric_mul_one_sub D hD, one_sub_mul_geometric D hD⟩
   have hb : 1 - Matrix.fromBlocks A U V D =
       Matrix.fromBlocks (1 - A) (-U) (-V) (1 - D) := by
