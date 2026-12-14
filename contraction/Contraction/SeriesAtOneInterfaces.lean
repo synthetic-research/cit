@@ -1,4 +1,4 @@
-import Contraction.SeriesAtOnePorts
+import Contraction.SeriesAtOneSupport
 
 /-!
 # Finite signed interfaces and local programme composition
