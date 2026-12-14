@@ -211,5 +211,60 @@ noncomputable def embedArrow (e : B ↪ B) {X Y : SignedInterface B}
       (Y.mapPorts_allows e _ _).2 ⟨b.2, hbase, hy⟩⟩
 
 
+
+namespace TensorPorts
+
+/-- Dual signs also distribute over the disjoint union. -/
+theorem tensorObj_dual_allows [DecidableEq B] (T : TensorPorts B)
+    (X Y : SignedInterface B) (s : B) (t : Sign) :
+    (T.tensorObj X Y).dual.Allows s t ↔
+      (∃ b, T.left b = s ∧ X.dual.Allows b t) ∨
+      (∃ b, T.right b = s ∧ Y.dual.Allows b t) := by
+  have hd (Z : SignedInterface B) (s : B) (t : Sign) :
+      Z.dual.Allows s t ↔ Z.Allows s t.flip := by
+    constructor
+    · rintro ⟨h, ht⟩
+      exact ⟨h, by
+        have hh := congrArg Sign.flip ht
+        simpa only [Sign.flip_flip] using hh⟩
+    · rintro ⟨h, ht⟩
+      exact ⟨h, by
+        have hh := congrArg Sign.flip ht
+        simpa only [Sign.flip_flip] using hh⟩
+  rw [hd, tensorObj_allows]
+  simp only [hd]
+
+/-- Tensor arrows are the sum of the two independently embedded
+series, on disjoint sets of literal heads. No multiplication of
+clauses or additional interactions is introduced here. -/
+noncomputable def tensorArrow [DecidableEq B] (T : TensorPorts B)
+    {X Y Z W : SignedInterface B}
+    (F : Tagged.Arrow X Y) (G : Tagged.Arrow Z W) :
+    Tagged.Arrow (T.tensorObj X Z) (T.tensorObj Y W) := by
+  let L := embedArrow T.left F
+  let R := embedArrow T.right G
+  refine ⟨L.1 + R.1, ?_⟩
+  intro C hC a ha
+  have hh := signedSupport_add L.1 R.1 _ _ L.2 R.2 C hC a ha
+  rcases hh with hl | hr
+  · rcases (SignedInterface.tagged_homBound_iff _ _ 0 1 a.symbol a.sign).1 hl with
+      ⟨ht, hx⟩ | ⟨ht, hy⟩
+    · exact (SignedInterface.tagged_homBound_iff _ _ 0 1 a.symbol a.sign).2
+        (Or.inl ⟨ht, (T.tensorObj_dual_allows X Z _ _).2
+          (Or.inl ((X.mapPorts_dual_allows T.left _ _).1 hx))⟩)
+    · exact (SignedInterface.tagged_homBound_iff _ _ 0 1 a.symbol a.sign).2
+        (Or.inr ⟨ht, (T.tensorObj_allows Y W _ _).2
+          (Or.inl ((Y.mapPorts_allows T.left _ _).1 hy))⟩)
+  · rcases (SignedInterface.tagged_homBound_iff _ _ 0 1 a.symbol a.sign).1 hr with
+      ⟨ht, hx⟩ | ⟨ht, hy⟩
+    · exact (SignedInterface.tagged_homBound_iff _ _ 0 1 a.symbol a.sign).2
+        (Or.inl ⟨ht, (T.tensorObj_dual_allows X Z _ _).2
+          (Or.inr ((Z.mapPorts_dual_allows T.right _ _).1 hx))⟩)
+    · exact (SignedInterface.tagged_homBound_iff _ _ 0 1 a.symbol a.sign).2
+        (Or.inr ⟨ht, (T.tensorObj_allows Y W _ _).2
+          (Or.inr ((W.mapPorts_allows T.right _ _).1 hy))⟩)
+
+end TensorPorts
+
 end SeriesAtOne
 end Contraction
