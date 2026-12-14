@@ -261,5 +261,31 @@ theorem degreewise_weight [Finite ι] [Field k] [CharZero k]
   rw [hcard, classWeight_word]
   simpa only [f, hwlen] using classWeight_div_autCard P A w
 
+/-- The degree-n coefficient of the original weighted execution is
+the harmonic rooted-word sum supported on the empty configuration.
+No new scalar evaluation or analytic summation is assumed. -/
+theorem coeff_weightedExecution_wordSum [Finite ι] [DecidableEq ι]
+    [DecidableEq Symbol] [Field k] [CharZero k]
+    (P : Family k Symbol ι) (A : Set Symbol) (p : Symbol)
+    (R : ι → Term Symbol × Term Symbol) (hp : p ∈ A)
+    (hP : P.clause = programme p R) (hd : ∀ i, P.degree i = 1) (n : Nat) :
+    PowerSeries.coeff n (P.weightedExecution A) =
+      ((∑ w ∈ wordsOfLength P.clause (· ∈ A) n, (w.val.map P.weight).prod) / (n : k)) •
+        MonoidAlgebra.single (Configuration.mk ([] : Clause Symbol)) (1 : k) := by
+  classical
+  have hs : Function.Surjective (wordClass P.clause (· ∈ A)) := by
+    rw [hP]
+    exact wordClass_surjective p R (· ∈ A) hp
+  have hr : ∀ κ : Execution P.clause (· ∈ A) .closed,
+      Execution.resolvent P.clause (· ∈ A) .closed κ = [] := by
+    intro κ
+    have ha := Execution.rep_accepted P.clause (· ∈ A) .closed κ
+    change (Execution.rep P.clause (· ∈ A) .closed κ).resolvent P.clause = []
+    rw [hP] at ha ⊢
+    exact resolvent_eq_nil p R (· ∈ A) hp ha
+  rw [P.coeff_weightedExecution_eq_sum A n]
+  simp only [hr]
+  rw [← Finset.sum_smul, degreewise_weight P A hd hs n]
+
 end CyclicWord
 end Contraction
