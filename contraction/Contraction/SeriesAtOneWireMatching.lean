@@ -422,6 +422,41 @@ theorem linked_equation_mem {I : Type u} {Symbol : Type v}
   · exact Or.inr (List.mem_filterMap.2 ⟨(o', o), hl, by
       simp [Interaction.argument, ha, hb]⟩)
 
+
+/-- A numbered star whose links are exactly the specified centre/leaf
+pairs has the slot-assignment principal unifier. Unlike the
+equation-list lemma, this statement takes the native interaction
+and literal lookups as its inputs. -/
+theorem slotLeafSubst_principal_of_links {I : Type u} {L : Type w}
+    {Symbol : Type v} (P : I → Clause Symbol)
+    (δ : TranscendentalSyntax.Interaction I) (c k : ℕ)
+    (number pos : L → ℕ) (a b : L → Literal Symbol)
+    (hinj : Function.Injective number) (haway : ∀ l, number l ≠ c)
+    (ha : ∀ l, δ.literal P ⟨c, pos l⟩ = some (a l))
+    (hb : ∀ l, δ.literal P ⟨number l, k⟩ = some (b l))
+    (hbarg : ∀ l, (b l).arg = Term.var 0)
+    (hlinks : ∀ e ∈ δ.links, ∃ l,
+      e = (⟨c, pos l⟩, ⟨number l, k⟩) ∨
+      e = (⟨number l, k⟩, ⟨c, pos l⟩))
+    (hcover : ∀ l, δ.Linked ⟨c, pos l⟩ ⟨number l, k⟩) :
+    FiniteUnification.Principal (δ.equations P)
+      (leafSubst (slotLeafRhs number c (fun l => (a l).arg))) := by
+  apply slotLeafSubst_principal number c (fun l => (a l).arg) hinj haway
+  · intro e he
+    unfold Interaction.equations at he
+    obtain ⟨edge, hedge, he⟩ := List.mem_filterMap.1 he
+    obtain ⟨l, hl | hl⟩ := hlinks edge hedge
+    · subst edge
+      refine ⟨l, Or.inr ?_⟩
+      simpa [Interaction.argument, ha l, hb l, hbarg l, Term.rename] using he.symm
+    · subst edge
+      refine ⟨l, Or.inl ?_⟩
+      simpa [Interaction.argument, ha l, hb l, hbarg l, Term.rename] using he.symm
+  · intro l
+    have h := linked_equation_mem P (ha l) (hb l) (hcover l)
+    simpa [hbarg l, Term.rename] using h.symm
+
+
 namespace Tagged
 
 variable {Base : Type v} {I : Type u}
