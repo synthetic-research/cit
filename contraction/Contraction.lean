@@ -28,6 +28,7 @@ import Contraction.Matrix.ControlTrace
 import Contraction.Matrix.FirstVariation
 import Contraction.Matrix.TraceDerivative
 import Contraction.Matrix.FormalGeometric
+import Contraction.Matrix.RationalPrefix
 import Contraction.Matrix.SeriesEquiv
 import Contraction.Matrix.SeriesGeometric
 import Contraction.Matrix.BoundaryElimination
