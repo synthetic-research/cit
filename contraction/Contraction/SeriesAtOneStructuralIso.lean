@@ -19,7 +19,7 @@ variable {B : Type v} {X Y : SignedInterface B}
 open CategoryTheory
 
 noncomputable def toIso [DecidableEq B] (e : PortIso X Y) :
-    (X : Prog B) ≅ (Y : Prog B) where
+    CategoryTheory.Iso (C := Prog B) X Y where
   hom := e.arrow
   inv := e.symm.arrow
   hom_inv_id := e.arrow_trans_symm
