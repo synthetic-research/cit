@@ -263,6 +263,87 @@ theorem arrow_symm_trans [DecidableEq B] (e : PortIso X Y) :
   rw [arrow_trans, symm_trans, refl_arrow]
 
 
+
+/-- The same structural family is obtained by relabelling the
+input of the identity on its target. Reindex by the port bijection;
+no symmetry or monoidal axioms are used. -/
+theorem series_eq_input_transport (e : PortIso X Y) (i j : ℕ) (hij : i ≠ j) :
+    ∃ p : Equiv.Perm (ℕ × B),
+      (∀ b : {b // b ∈ Y.ports}, p (i,b.1) = (i,(e.equiv.symm b).1)) ∧
+      (∀ (n : ℕ) (b : B), n ≠ i → p (n,b) = (n,b)) ∧
+      e.series i j = portSeries p (Tagged.wireSeries Y i j) := by
+  obtain ⟨p,hin,hfix,_⟩ := e.symm.series_eq_transport j i hij.symm
+  refine ⟨p,hin,hfix,?_⟩
+  have hcl (b : {b // b ∈ X.ports}) :
+      portClause p (Tagged.wireClause Y i j (e.equiv b)) = e.clause i j b := by
+    have hi := hin (e.equiv b)
+    change p (i,(e.equiv b).1) = (i,(e.equiv.symm (e.equiv b)).1) at hi
+    rw [Equiv.symm_apply_apply] at hi
+    have hj := hfix j (e.equiv b).1 hij.symm
+    simp only [Tagged.wireClause, clause, portClause, List.map_cons, List.map_nil,
+      portItem, portLiteral, hi, hj, e.sign_eq]
+  unfold series Tagged.wireSeries
+  rw [← present_port]
+  funext C
+  let E : {b : {b // b ∈ X.ports} // Configuration.mk (e.clause i j b) = C} ≃
+      {b : {b // b ∈ Y.ports} //
+        Configuration.mk ((portClause p ∘ Tagged.wireClause Y i j) b) = C} :=
+    e.equiv.subtypeEquiv (fun b => by
+      change Configuration.mk (e.clause i j b) = C ↔
+        Configuration.mk (portClause p (Tagged.wireClause Y i j (e.equiv b))) = C
+      rw [hcl])
+  exact E.tsum_eq (fun _ => (1 : ENNReal))
+
+/-- Precomposition with a structural wire is ordinary left identity
+execution followed by inverse relabelling of the surviving input. -/
+theorem execute_left [DecidableEq B] (e : PortIso X Y)
+    {i j k : ℕ} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (F : SignedInterface.Program (Y.tagged j) (Z.tagged k)) :
+    ∃ p : Equiv.Perm (ℕ × B),
+      (∀ b : {b // b ∈ Y.ports}, p (i,b.1) = (i,(e.equiv.symm b).1)) ∧
+      (∀ (n : ℕ) (b : B), n ≠ i → p (n,b) = (n,b)) ∧
+      execute (e.series i j + F.1) (fun s => s ∈ (Y.tagged j).ports) =
+        portSeries p (portSeries (Tagged.tagPerm (Equiv.swap i j)) F.1) := by
+  obtain ⟨p,hin,hfix,he⟩ := e.series_eq_input_transport i j hij
+  have hF : portSeries p F.1 = F.1 := by
+    calc
+      _ = portSeries (Equiv.refl _) F.1 := by
+        apply portSeries_congr_of_signedSupport p (Equiv.refl _) F.1 _ F.2
+        intro s t hs
+        rcases (SignedInterface.tagged_homBound_iff Y Z j k s t).1 hs with
+          ⟨ht,_⟩ | ⟨ht,_⟩
+        · exact hfix s.1 s.2 (fun hh => hij (hh.symm.trans ht))
+        · exact hfix s.1 s.2 (fun hh => hik (hh.symm.trans ht))
+      _ = _ := portSeries_refl _
+  have hcut : (fun s => p.symm s ∈ (Y.tagged j).ports) =
+      (fun s => s ∈ (Y.tagged j).ports) := by
+    funext s
+    apply propext
+    constructor
+    · intro hs
+      have ht := ((SignedInterface.mem_tagged_ports Y j _).1 hs).1
+      have hf := hfix (p.symm s).1 (p.symm s).2 (fun hh => hij (hh.symm.trans ht))
+      change p (p.symm s) = p.symm s at hf
+      rw [p.apply_symm_apply] at hf
+      simpa only [← hf] using hs
+    · intro hs
+      have ht := ((SignedInterface.mem_tagged_ports Y j _).1 hs).1
+      have hf : p s = s := hfix s.1 s.2 (fun hh => hij (hh.symm.trans ht))
+      have heq : p.symm s = s := by
+        calc
+          p.symm s = p.symm (p s) := congrArg p.symm hf.symm
+          _ = s := p.symm_apply_apply s
+      rwa [heq]
+  refine ⟨p,hin,hfix,?_⟩
+  calc
+    _ = execute (portSeries p (Tagged.wireSeries Y i j + F.1))
+        (fun s => p.symm s ∈ (Y.tagged j).ports) := by
+      rw [portSeries_add, hF, hcut, ← he]
+    _ = _ := by
+      rw [execute_port, add_comm (Tagged.wireSeries Y i j) F.1,
+        Tagged.execute_wire_output Y Z hij hjk hik F]
+
+
 end PortIso
 end SeriesAtOne
 end Contraction
