@@ -244,5 +244,59 @@ theorem leafSubst_principal
 
 end FreshLeafUnifier
 
+
+namespace Tagged
+
+variable {Base : Type v} {ι : Type u}
+
+/-- The selected end of a wire determines its base port. In the
+input-cut orientation, linking a centre occurrence to a wire fixes
+the wire's index, not merely its sign or its residual support. -/
+theorem linked_wire_input_index (X : SignedInterface Base) (j k : ℕ)
+    (P : ι → Clause (ℕ × Base))
+    {δ : TranscendentalSyntax.Interaction (ι ⊕ {b // b ∈ X.ports})}
+    (h : δ.Admissible (Sum.elim P (wireClause X j k))
+      (fun s => s ∈ (X.tagged j).ports))
+    {o : Occurrence} {n : ℕ} {a : Literal (ℕ × Base)}
+    (b : {b // b ∈ X.ports})
+    (ha : δ.literal (Sum.elim P (wireClause X j k)) o = some a)
+    (hi : δ.instances[n]? = some (.inr b))
+    (hl : δ.Linked o ⟨n, 0⟩) : a.symbol = (j, b.1) := by
+  have hb : δ.literal (Sum.elim P (wireClause X j k)) ⟨n, 0⟩ =
+      some ⟨(X.sign b).flip, (j, b.1), .var 0⟩ :=
+    Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hi, rfl⟩)
+  obtain ⟨a', b', ha', hb', _, _, he⟩ :=
+    (linksMatch_of_admissible h).literals_of_linked hl
+  rw [ha] at ha'
+  rw [hb] at hb'
+  cases ha'
+  cases hb'
+  exact he
+
+/-- The output-cut orientation has the same determinacy of the
+base port. -/
+theorem linked_wire_output_index (X : SignedInterface Base) (i j : ℕ)
+    (P : ι → Clause (ℕ × Base))
+    {δ : TranscendentalSyntax.Interaction (ι ⊕ {b // b ∈ X.ports})}
+    (h : δ.Admissible (Sum.elim P (wireClause X i j))
+      (fun s => s ∈ (X.tagged j).ports))
+    {o : Occurrence} {n : ℕ} {a : Literal (ℕ × Base)}
+    (b : {b // b ∈ X.ports})
+    (ha : δ.literal (Sum.elim P (wireClause X i j)) o = some a)
+    (hi : δ.instances[n]? = some (.inr b))
+    (hl : δ.Linked o ⟨n, 1⟩) : a.symbol = (j, b.1) := by
+  have hb : δ.literal (Sum.elim P (wireClause X i j)) ⟨n, 1⟩ =
+      some ⟨X.sign b, (j, b.1), .var 0⟩ :=
+    Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hi, rfl⟩)
+  obtain ⟨a', b', ha', hb', _, _, he⟩ :=
+    (linksMatch_of_admissible h).literals_of_linked hl
+  rw [ha] at ha'
+  rw [hb] at hb'
+  cases ha'
+  cases hb'
+  exact he
+
+end Tagged
+
 end SeriesAtOne
 end Contraction
