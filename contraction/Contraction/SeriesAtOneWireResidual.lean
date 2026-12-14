@@ -332,5 +332,95 @@ theorem leafCut_residual [DecidableEq Symbol] {J : Type w}
       exact congrArg some (hcentre (P i)[p])
 
 
+
+namespace Tagged
+
+variable {Base : Type v} {I : Type u}
+
+/-- Every noncentre instance in a classified wire star has a wire
+source index. -/
+theorem wire_leaf_index (X : SignedInterface Base)
+    {δ : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ X.ports})}
+    (c : ℕ)
+    (hstar : ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n))
+    (n : LeafInstance δ c) :
+    ∃ b : {b // b ∈ X.ports}, δ.instances[n.1.val]? = some (.inr b) := by
+  have hn := ((hstar n.1.val n.1.isLt).resolve_left n.2).1
+  have hget : δ.instances[n.1.val]? = some δ.instances[n.1.val] :=
+    List.getElem?_eq_some_iff.2 ⟨n.1.isLt, rfl⟩
+  cases he : δ.instances[n.1.val] with
+  | inl i => exact False.elim (hn ⟨i, hget.trans (congrArg some he)⟩)
+  | inr b => exact ⟨b, hget.trans (congrArg some he)⟩
+
+theorem wire_position_exhaustion (X : SignedInterface Base) (i j : ℕ)
+    (b : {b // b ∈ X.ports}) (p : ℕ) (x : Item (ℕ × Base))
+    (h : (wireClause X i j b)[p]? = some x) : p = 0 ∨ p = 1 := by
+  have hlt := (List.getElem?_eq_some_iff.1 h).1
+  change p < 2 at hlt
+  omega
+
+theorem wire_input_leaf_unlinked (X : SignedInterface Base) {j k : ℕ}
+    (hjk : j ≠ k) (P : I → Clause (ℕ × Base))
+    {δ : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ X.ports})}
+    (h : δ.Accepted (Sum.elim P (wireClause X j k))
+      (fun s => s ∈ (X.tagged j).ports) .closed)
+    (c : ℕ)
+    (hstar : ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n))
+    (n : LeafInstance δ c) (p : ℕ) :
+    (⟨n.1.val, p⟩ : Occurrence) ∈ δ.unlinked (Sum.elim P (wireClause X j k)) ↔ p = 1 := by
+  obtain ⟨b, hb⟩ := wire_leaf_index X c hstar n
+  apply leaf_unlinked_iff P (wireClause X j k) _ c 0 1 n h
+    ⟨(X.sign b).flip, (j, b.1), .var 0⟩ ⟨X.sign b, (k, b.1), .var 0⟩
+  · exact Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hb, rfl⟩)
+  · exact Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hb, rfl⟩)
+  · exact (SignedInterface.mem_tagged_ports X j (j, b.1)).2 ⟨rfl, b.2⟩
+  · intro hs
+    exact hjk (((SignedInterface.mem_tagged_ports X j (k, b.1)).1 hs).1.symm)
+  · intro q hq
+    obtain ⟨x, hx⟩ := hq
+    obtain ⟨z, hz, hitem⟩ := Interaction.item_eq_some.1 hx
+    rw [hb] at hz
+    cases hz
+    exact wire_position_exhaustion X j k b q x hitem
+
+theorem wire_output_leaf_unlinked (X : SignedInterface Base) {i j : ℕ}
+    (hij : i ≠ j) (P : I → Clause (ℕ × Base))
+    {δ : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ X.ports})}
+    (h : δ.Accepted (Sum.elim P (wireClause X i j))
+      (fun s => s ∈ (X.tagged j).ports) .closed)
+    (c : ℕ)
+    (hstar : ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n))
+    (n : LeafInstance δ c) (p : ℕ) :
+    (⟨n.1.val, p⟩ : Occurrence) ∈ δ.unlinked (Sum.elim P (wireClause X i j)) ↔ p = 0 := by
+  obtain ⟨b, hb⟩ := wire_leaf_index X c hstar n
+  apply leaf_unlinked_iff P (wireClause X i j) _ c 1 0 n h
+    ⟨X.sign b, (j, b.1), .var 0⟩ ⟨(X.sign b).flip, (i, b.1), .var 0⟩
+  · exact Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hb, rfl⟩)
+  · exact Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hb, rfl⟩)
+  · exact (SignedInterface.mem_tagged_ports X j (j, b.1)).2 ⟨rfl, b.2⟩
+  · intro hs
+    exact hij ((SignedInterface.mem_tagged_ports X j (i, b.1)).1 hs).1
+  · intro q hq
+    obtain ⟨x, hx⟩ := hq
+    obtain ⟨z, hz, hitem⟩ := Interaction.item_eq_some.1 hx
+    rw [hb] at hz
+    cases hz
+    exact (wire_position_exhaustion X i j b q x hitem).symm
+
+/-- At either wire end the argument is the same variable. -/
+theorem wire_input_arg (X : SignedInterface Base) (i j : ℕ)
+    (b : {b // b ∈ X.ports}) (a : Literal (ℕ × Base))
+    (h : (wireClause X i j b)[0]? = some (Item.literal a)) :
+    a.arg = Term.var 0 := by
+  exact congrArg Literal.arg (Item.literal.inj (Option.some.inj h)).symm
+
+theorem wire_output_arg (X : SignedInterface Base) (i j : ℕ)
+    (b : {b // b ∈ X.ports}) (a : Literal (ℕ × Base))
+    (h : (wireClause X i j b)[1]? = some (Item.literal a)) :
+    a.arg = Term.var 0 := by
+  exact congrArg Literal.arg (Item.literal.inj (Option.some.inj h)).symm
+
+end Tagged
+
 end SeriesAtOne
 end Contraction
