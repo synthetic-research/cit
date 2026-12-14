@@ -113,12 +113,14 @@ theorem returnPerm_zero : returnPerm 0 = 0 := by decide
 theorem returnPerm_two : returnPerm 2 = 1 := by decide
 
 def shiftRight {X Y : SignedInterface Base} (F : Arrow X Y) :
-    SignedInterface.Program (X.tagged 1) (Y.tagged 2) := by
-  simpa only [stepPerm_zero, stepPerm_one] using moveProgram stepPerm F
+    SignedInterface.Program (X.tagged 1) (Y.tagged 2) :=
+  ⟨portSeries (tagPerm stepPerm) F.1, by
+    simpa only [stepPerm_zero, stepPerm_one] using (moveProgram stepPerm F).2⟩
 
 def returnOutput {X Y : SignedInterface Base}
-    (F : SignedInterface.Program (X.tagged 0) (Y.tagged 2)) : Arrow X Y := by
-  simpa only [returnPerm_zero, returnPerm_two] using moveProgram returnPerm F
+    (F : SignedInterface.Program (X.tagged 0) (Y.tagged 2)) : Arrow X Y :=
+  ⟨portSeries (tagPerm returnPerm) F.1, by
+    simpa only [returnPerm_zero, returnPerm_two] using (moveProgram returnPerm F).2⟩
 
 /-- Global composition on the fixed-copy hom types. First transport
 the second arrow to tags 1,2, cut the common tag-1 interface, then
@@ -126,6 +128,84 @@ return the surviving output to tag 1. No condition X ≠ Y is needed. -/
 noncomputable def compose [DecidableEq Base] {X Y Z : SignedInterface Base}
     (F : Arrow X Y) (G : Arrow Y Z) : Arrow X Z :=
   returnOutput (SignedInterface.comp F (shiftRight G))
+
+
+/-- Agreement at the two occupied tags suffices for an arrow. -/
+theorem transport_congr {X Y : SignedInterface Base} {i j : ℕ}
+    (F : SignedInterface.Program (X.tagged i) (Y.tagged j))
+    (p q : Equiv.Perm ℕ) (hi : p i = q i) (hj : p j = q j) :
+    portSeries (tagPerm p) F.1 = portSeries (tagPerm q) F.1 := by
+  apply portSeries_congr_of_signedSupport _ _ _ _ F.2
+  intro s t hs
+  rcases (SignedInterface.tagged_homBound_iff X Y i j s t).1 hs with
+    ⟨h, _⟩ | ⟨h, _⟩
+  · exact Prod.ext (by simpa only [h] using hi) rfl
+  · exact Prod.ext (by simpa only [h] using hj) rfl
+
+theorem tagPerm_trans (p q : Equiv.Perm ℕ) :
+    (tagPerm (Base := Base) p).trans (tagPerm q) = tagPerm (p.trans q) := by
+  apply Equiv.ext
+  intro s
+  rfl
+
+theorem tagPerm_refl :
+    tagPerm (Base := Base) (Equiv.refl ℕ) = Equiv.refl (ℕ × Base) := by
+  apply Equiv.ext
+  intro s
+  rfl
+
+theorem tagSeries_comp (p q : Equiv.Perm ℕ) (S : SeriesAtOne (ℕ × Base)) :
+    portSeries (tagPerm q) (portSeries (tagPerm p) S) =
+      portSeries (tagPerm (p.trans q)) S := by
+  rw [portSeries_comp, tagPerm_trans]
+
+theorem tagSeries_refl (S : SeriesAtOne (ℕ × Base)) :
+    portSeries (tagPerm (Equiv.refl ℕ)) S = S := by
+  rw [tagPerm_refl, portSeries_refl]
+
+/-- Image of a selected tagged interface under the ambient permutation. -/
+theorem tagSelection (Y : SignedInterface Base) (i : ℕ) (p : Equiv.Perm ℕ) :
+    (fun s : ℕ × Base => (tagPerm p).symm s ∈ (Y.tagged i).ports) =
+      (fun s : ℕ × Base => s ∈ (Y.tagged (p i)).ports) := by
+  funext s
+  apply propext
+  rw [SignedInterface.mem_tagged_ports, SignedInterface.mem_tagged_ports]
+  change (p.symm s.1 = i ∧ s.2 ∈ Y.ports) ↔ (s.1 = p i ∧ s.2 ∈ Y.ports)
+  constructor
+  · rintro ⟨h, hs⟩
+    exact ⟨by simpa only [Equiv.apply_symm_apply] using congrArg p h, hs⟩
+  · rintro ⟨h, hs⟩
+    exact ⟨by rw [h, Equiv.symm_apply_apply], hs⟩
+
+theorem tagExecute [DecidableEq Base] (Y : SignedInterface Base) (i : ℕ)
+    (p : Equiv.Perm ℕ) (S : SeriesAtOne (ℕ × Base)) :
+    portSeries (tagPerm p) (execute S (fun s => s ∈ (Y.tagged i).ports)) =
+      execute (portSeries (tagPerm p) S) (fun s => s ∈ (Y.tagged (p i)).ports) := by
+  rw [← execute_port, tagSelection]
+
+/-- Transport a composite into a fresh three-tag layout. The output
+permutation r need agree only on the two surviving endpoint tags.
+The auxiliary permutation p chooses the intermediate cut as p 1. -/
+theorem compose_transport [DecidableEq Base] {X Y Z : SignedInterface Base}
+    (F : Arrow X Y) (G : Arrow Y Z) (p r : Equiv.Perm ℕ)
+    (h0 : r 0 = p 0) (h1 : r 1 = p 2) :
+    portSeries (tagPerm r) (compose F G).1 =
+      execute (portSeries (tagPerm p) F.1 +
+        portSeries (tagPerm (stepPerm.trans p)) G.1)
+        (fun s => s ∈ (Y.tagged (p 1)).ports) := by
+  let H := SignedInterface.comp F (shiftRight G)
+  change portSeries (tagPerm r) (portSeries (tagPerm returnPerm) H.1) = _
+  rw [tagSeries_comp]
+  calc
+    _ = portSeries (tagPerm p) H.1 :=
+      transport_congr H (returnPerm.trans r) p
+        (by change r (returnPerm 0) = p 0; rw [returnPerm_zero, h0])
+        (by change r (returnPerm 2) = p 2; rw [returnPerm_two, h1])
+    _ = _ := by
+      change portSeries (tagPerm p)
+        (execute (F.1 + portSeries (tagPerm stepPerm) G.1)
+          (fun s => s ∈ (Y.tagged 1).ports)) = _
+      rw [tagExecute, portSeries_add, tagSeries_comp]
 
 end Tagged
 end SeriesAtOne
