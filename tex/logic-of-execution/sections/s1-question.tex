@@ -224,26 +224,32 @@ differences of recursively enumerable sets
 
 \paragraph{Copying and discarding.}
 When can a series be copied and discarded coherently, as the exponentials
-of linear logic copy and discard proofs? $\Prog$ has no finite products,
-and neither have its \tgt\ types at $\Ffin$, $\Fone$, $\Fe$ and $\FGoI$,
-even after idempotents are split (Proposition~\ref{prop:no-products}). The
-series with one output literal in each clause form a cartesian
-subcategory, whose inclusion has no right adjoint
-(Theorem~\ref{thm:no-adjoint}). Once idempotents are split, in the
-category $\mathrm{Kar}(\Prog)$, the inclusion has one, which packs the
-output literals of each clause into one literal, and its comonad is a
-linear exponential comonad (Theorem~\ref{thm:exponential}). The comonad
-lifts to the \tgt\ types at every focus
-(Theorem~\ref{thm:exponential-types}), and it does not restrict to $\Prog$
-(Proposition~\ref{prop:unit-exponential}). Its comonoids are cofree
-relative to the comonoids of the cartesian subcategory, so that
-$\mathrm{Kar}(\Prog)$ is a new-Lafont category in Melli\`es's sense
-\cite[pp.~144--145]{Mellies2009} (Proposition~\ref{prop:relative-cofree}).
-They are not cofree: no commutative comonoid of $\mathrm{Kar}(\Prog)$
-whose counit is the empty series is cofree
-(Proposition~\ref{prop:not-cofree}), and no object of
-$\mathrm{Kar}(\Prog)$ has a cofree commutative comonoid
-(Proposition~\ref{prop:no-cofree}).
+of linear logic copy and discard proofs? The obstacle is that a
+composition never removes a clause without literals on the interface that
+it executes. $\Prog$ has no finite products, nor have its categories of
+\compat, \intv\ and \tgt\ types at the five foci, nor has any quotient of
+$\Prog$ that keeps the verdicts of $\Fe$ and $\FGoI$ on scalars
+(Propositions~\ref{prop:no-products}
+and~\ref{prop:no-quotient-products}). Splitting idempotents, in the
+category $\mathrm{Kar}(\Prog)$, does not create them, nor do its \tgt\
+types at $\Ffin$, $\Fone$, $\Fe$ and $\FGoI$. The series with one output
+literal in each clause form a cartesian subcategory, whose inclusion has
+no right adjoint (Theorem~\ref{thm:no-adjoint}). In
+$\mathrm{Kar}(\Prog)$ the inclusion has one, which packs the output
+literals of each clause into one literal, and its comonad is a linear
+exponential comonad (Theorem~\ref{thm:exponential}). The comonad lifts to
+the \tgt\ types at every focus (Theorem~\ref{thm:exponential-types}), and
+it does not restrict to $\Prog$ (Proposition~\ref{prop:unit-exponential}).
+Its comonoids are cofree relative to the comonoids of the cartesian
+subcategory, so that $\mathrm{Kar}(\Prog)$ is a new-Lafont category in
+Melli\`es's sense \cite[pp.~144--145]{Mellies2009}
+(Proposition~\ref{prop:relative-cofree}). They are not cofree
+(Proposition~\ref{prop:not-cofree}), and no commutative comonoid is: no
+object of $\Prog$ or of $\mathrm{Kar}(\Prog)$ has a cofree commutative
+comonoid, so neither category is a Lafont category, nor is any of their
+categories of \compat, \intv\ and \tgt\ types at the five foci
+(Proposition~\ref{prop:no-cofree}). Lifts chosen naturally, in place of
+unique ones, do not exist either (Remark~\ref{rem:natural-lifts}).
 
 % ---------------------------------------------------------------------------
 \subsection{Classical, adapted and new}\label{question:classical}
