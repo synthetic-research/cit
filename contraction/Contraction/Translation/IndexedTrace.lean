@@ -27,18 +27,18 @@ def next {n : Nat} (j : Fin (n + 1)) : Fin (n + 1) :=
 /-- Product along a walk with fixed endpoints and n interior states. -/
 def walkProduct [CommSemiring k] (A : Matrix X X k) {n : Nat}
     (s t : X) (q : Fin n → X) : k :=
-  ∏ j : Fin (n + 1), A (Fin.cons s q j) (Fin.snoc (α := fun _ => X) q t j)
+  ∏ j : Fin (n + 1), A (Fin.cons (α := fun _ => X) s q j) (Fin.snoc (α := fun _ => X) q t j)
 
 private theorem walkProduct_cons [CommSemiring k] (A : Matrix X X k)
     {n : Nat} (s t u : X) (q : Fin n → X) :
-    walkProduct A s t (Fin.cons u q) = A s u * walkProduct A u t q := by
+    walkProduct A s t (Fin.cons (α := fun _ => X) u q) = A s u * walkProduct A u t q := by
   unfold walkProduct
   rw [Fin.prod_univ_succ]
   simp only [Fin.cons_zero, Fin.cons_succ, Fin.snoc_apply_zero]
   congr 1
   apply Finset.prod_congr rfl
   intro j _
-  have he : Fin.snoc (α := fun _ => X) (Fin.cons u q) t j.succ = Fin.snoc (α := fun _ => X) q t j := by
+  have he : Fin.snoc (α := fun _ => X) (Fin.cons (α := fun _ => X) u q) t j.succ = Fin.snoc (α := fun _ => X) q t j := by
     refine Fin.lastCases ?_ (fun a => ?_) j
     · rw [show (Fin.last n).succ = Fin.last (n + 1) from rfl,
         Fin.snoc_last, Fin.snoc_last]
@@ -83,9 +83,9 @@ theorem trace_pow_succ [Fintype X] [DecidableEq X] [CommSemiring k]
   unfold walkProduct
   apply Finset.prod_congr rfl
   intro j _
-  change A (Fin.cons x.1 x.2 j) (Fin.snoc (α := fun _ => X) x.2 x.1 j) =
-    A (Fin.cons x.1 x.2 j) (Fin.cons x.1 x.2 (next j))
-  have he : Fin.snoc (α := fun _ => X) x.2 x.1 j = Fin.cons x.1 x.2 (next j) := by
+  change A (Fin.cons (α := fun _ => X) x.1 x.2 j) (Fin.snoc (α := fun _ => X) x.2 x.1 j) =
+    A (Fin.cons (α := fun _ => X) x.1 x.2 j) (Fin.cons (α := fun _ => X) x.1 x.2 (next j))
+  have he : Fin.snoc (α := fun _ => X) x.2 x.1 j = Fin.cons (α := fun _ => X) x.1 x.2 (next j) := by
     refine Fin.lastCases ?_ (fun a => ?_) j
     · have hj : next (Fin.last n) = 0 := by
         apply Fin.ext
