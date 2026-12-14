@@ -1,5 +1,6 @@
 import Contraction.SeriesAtOneConstantProbes
 import Contraction.SeriesAtOneStructuralNaturality
+import Contraction.SeriesAtOneStructuralNaturality
 
 /-!
 # Ordinary copying comonoid
