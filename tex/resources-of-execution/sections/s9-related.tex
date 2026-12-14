@@ -238,9 +238,11 @@ intersection of finite automata to the termination of flat right-linear
 rewriting systems, which is therefore $\cc{PSPACE}$-hard
 \cite[Thm~7.1]{BargunoGodoyHuntingfordTiwari2010}. Their systems use a
 function whose arity grows with the instance, which the arity two of
-Section~\ref{sec:deciding} excludes, and an equality rule, nonlinear on
-its left, that erases its variable, which balance excludes. As we read their statements, this
-distinguishes the reductions; it does not settle priority. Dauchet shows
+Section~\ref{sec:deciding} excludes, and a rule that rewrites that
+function, with one variable in every argument, to a constant: it tests its
+arguments for equality and erases them, which balance excludes. As we read
+their statements, this distinguishes the reductions; it does not settle
+priority. Dauchet shows
 that one left-linear, nonoverlapping and variable-preserving rewrite rule
 can simulate any Turing machine, so that the termination of such a rule is
 undecidable \cite{Dauchet1989,Dauchet1992}. A rewrite rule acts at every
