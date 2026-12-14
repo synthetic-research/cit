@@ -1,4 +1,307 @@
-% Owner: Part D. Stub of the skeleton.
+% Owner: Part D.
+% ===========================================================================
 \section{Scope, related work, open problems}\label{sec:related}
+% ===========================================================================
 
-Part D writes this section.
+Each result of this paper holds under hypotheses of its own. Which are
+they, how is each result proved, what does it rest on, and what is left?
+
+% ---------------------------------------------------------------------------
+\subsection{Scope}\label{rel:scope}
+% ---------------------------------------------------------------------------
+
+\paragraph{The setting.} The paper works in the calculus of \PaperIII\
+throughout: terms over an infinite set of symbols, with $\sy a(t) := (\sy
+a, t)$; programmes and series with weights in $[0, \infty]$; execution
+under completeness, with the groupoid weights, evaluated at $z = 1$;
+interfaces whose symbols carry one sign each; the category $\Prog$; and the
+five foci $\Ffin$, $\FGoI$, $\Fone$, $\Fe$ and $\Fset$. It adds no kind of
+execution. It studies flows, the configurations $[\sy c^-(t), \sy
+d^+(t')]$ of Definition~\ref{def:flows}, and measures three costs of the
+closed predicates of \PaperIII: the rank at a focus, the cost of deciding
+an observation, and the test number. It claims no theorem that relates the
+three.
+
+\paragraph{The hypotheses, section by section.} Each theorem states its
+own hypotheses: whether the flows are balanced, how many symbols there are,
+which weights, foci and tests it allows. They differ from section to
+section as follows.
+\begin{itemize}
+\item \emph{Flows, composition and rank} (Sections~\ref{sec:flows}
+  and~\ref{sec:composition}). The flows are balanced: each variable occurs
+  once on each side, at the same depth. The balanced flows of rank at most
+  $1$, and those of rank at most $2$, are closed under composition
+  (Theorem~\ref{thm:caps}); a principal product obeys the bound of
+  Theorem~\ref{thm:composition-bound} for any two ranks; the residuals at
+  rank at most $2$ have polynomial size
+  (Theorem~\ref{thm:polynomial-residuals}); and at rank $3$ no bound holds
+  (Theorem~\ref{thm:scanner}). These statements concern terms and
+  residuals, so the weights play no part in them.
+\item \emph{What a focus sees} (Section~\ref{sec:focus}). The points are
+  the finite flat points of Definition~\ref{def:flat-point}: finitely many
+  flows $[\sy a^-(t), \sy b^+(t')]$ with weights in $(0, \infty]$, and the
+  empty configuration with a weight $u(\emptyconf)$ in $[0, \infty]$, with
+  no plain terms and no balance or range restriction. The tests are all
+  the tests of \PaperIII: infinite ones, ones with plain terms, and ones
+  with any weights. The normal form and the ranks use the infinitely many
+  symbols; the classification by the ground relation needs only the
+  constant $\nil$. The rank at
+  a focus is defined only for a closed predicate that has a finite flat
+  point (Definition~\ref{def:rank-focus}), and the paper claims nothing
+  about other presentations. The transport theorem holds at each of the
+  five foci (Theorem~\ref{thm:transport}).
+\item \emph{Execution as an automaton} (Section~\ref{sec:automaton}).
+  Finite programmes of rules, the flows $[\sy a^-(t), \sy a^+(t')]$ on one
+  symbol, executed on $\{\sy a\}$, with finite nonnegative weights. The
+  automaton is finite because its states are ground terms of bounded height
+  over a finite alphabet, the symbols of the rules and a fallback constant
+  (Lemma~\ref{lem:truncation}), while the normal forms of
+  Section~\ref{sec:focus} need infinitely many symbols; the paper never
+  uses the two at once without saying so. The bridge and the spectral
+  criterion decide finiteness, not values
+  (Theorems~\ref{thm:bridge} and~\ref{thm:spectral}). Balance makes the
+  zeta function rational (Theorem~\ref{thm:rational}), and comparison with
+  $1$ is decidable, with no complexity bound claimed
+  (Theorem~\ref{thm:compare-one}). Outside the fragment the zeta function
+  need not be rational, and finiteness need not be decidable.
+\item \emph{The cost of deciding} (Section~\ref{sec:deciding}). Finite
+  programmes of balanced rules of rank at most $k$, over pairs and
+  constants, with nonnegative rational weights written in binary; the size
+  of an input counts the explicit syntax of its terms and the bits of its
+  identifiers (Definition~\ref{def:problems}). Each class in
+  Theorem~\ref{thm:table} is meant under the reductions stated there. The
+  rank problems give each of the $m$ clauses of a programme the weight
+  $1/(2m)$, so that its execution is a finite flat point $u$ with
+  $u(\emptyconf) \le \log 2$ (Theorem~\ref{thm:rank-complexity}). The
+  exact complexity of $\cc{PosSLP}$ is unknown, so
+  Theorem~\ref{thm:posslp} says that weighted finiteness with one variable
+  per rule is in $\cc{P}$ exactly when $\cc{PosSLP}$ is.
+\item \emph{Recognising decidable fragments} (Section~\ref{sec:fragments}).
+  Condition (H) of \PaperIII, with its terms and partners: matchings are
+  partial, pairs inside one instance are allowed, and the height that $H_d$
+  bounds counts pairs (Definition~\ref{def:height-bound}). Each fragment of
+  Theorem~\ref{thm:fragments} comes with a bound $d$, such that (H) holds
+  exactly when $H_d$ does, and with the cost of deciding it. The
+  undecidable problems of Section~\ref{sec:fragments} are variants of (H),
+  not (H) itself: (H) for the matchings that are trees, (H) over rational
+  trees, folding under a context-free constraint, and stabilisation after a
+  uniform number of rounds. Every programme built for the first two and
+  for the last violates (H).
+\item \emph{The resources of a type} (Section~\ref{sec:types}). Closed
+  predicates and \tgt\ types in $\Prog$, with all points and all tests;
+  Theorem~\ref{thm:infinite-bases}(2) restricts the points, at $\Fone$,
+  $\Fe$ and $\Fset$, to those with finitely many clauses, each of the
+  weight $1$.
+\end{itemize}
+
+\paragraph{How the results are proved.} The status of each result is
+stated where it appears. Many results of Sections~\ref{sec:cost}
+to~\ref{sec:automaton} are proved in Lean, at commit 603d9447 of the main
+branch of the Lean library of this series. Appendix~\ref{app:lean} lists
+the declarations, with what each states and where its scope differs from
+the paper's statement. The chief differences are these. The Lean
+statements about foci read the coefficient of $\emptyconf$ after execution
+with an arbitrary context on an arbitrary set of symbols, at $\Ffin$,
+$\FGoI$ and $\Fone$; the erasure maps, the transport to all the tests of
+\PaperIII, and the foci $\Fe$ and $\Fset$ are proved by hand. The compact
+closure in Theorem~\ref{thm:caps}, the symbolic automaton, the rationality
+of the zeta function and the comparison with $1$ are proved by hand.
+Sections~\ref{sec:deciding} to~\ref{sec:types} are proved by hand;
+Section~\ref{sec:deciding} uses the pruning step of
+Lemma~\ref{lem:pruning}, which is in Lean. The
+computed checks of Appendix~\ref{app:checks} run the constructions of
+Sections~\ref{sec:composition}, \ref{sec:deciding}
+and~\ref{sec:fragments} on finitely many cases. They support the proofs
+and replace none of them.
+
+% ---------------------------------------------------------------------------
+\subsection{Related work}\label{rel:related}
+% ---------------------------------------------------------------------------
+
+The comparisons below are not the result of a systematic search, and the
+paper claims priority for none of the constructions they mention.
+
+\paragraph{Unification and constraints.} Composition in $\Prog$ unifies:
+the residual of a path of flows is the principal product of its flows
+(Proposition~\ref{prop:paths-cycles}), computed with the principal
+unifiers of Robinson \cite{Robinson1965}. The canonical finite bases of
+Section~\ref{sec:focus} are classical. Over an infinite set of symbols, a
+pattern whose ground instances are all instances of finitely many patterns
+is an instance of one of them; this is the independence of negative
+constraints \cite{LassezMarriott1987,Colmerauer1984}, and it gives a ground
+relation presented by finitely many flows a least presentation, by its
+flows that are maximal under the instance order. The opening example of
+Section~\ref{sec:cost} meets the gap between ground and symbolic
+observation that the s-semantics of logic programs records: the programme
+with the one fact $\sy a(y)$ and the programme that adds the fact $\sy
+a(\nil)$ have the same least Herbrand model and different computed answers
+\cite{FalaschiLeviMartelliPalamidessi1989}. Section~\ref{sec:focus}
+measures the gap with weights: two finite flat points with the same ground
+relation can have different ground weights, and the normal form records
+the difference (Theorem~\ref{thm:normal-form}).
+Section~\ref{sec:fragments} decides (H) on fragments by closing the
+equalities between the subterms that a matching links. Unification on
+term graphs works with the same objects; we have not compared the two, and
+claim nothing relative to that literature.
+
+\paragraph{Balanced rewriting and space.} In a resolution algebra, Aubert,
+Bagnol, Pistone and Seiller characterise logarithmic space by the
+nilpotency of balanced wirings, with fixed observations, and with the
+height and the largest arity fixed as the input varies
+\cite[Thm~34]{AubertBagnolPistoneSeiller2014}. Their finite separating
+space \cite[Defs~15--19 and Lemma~20]{AubertBagnolPistoneSeiller2014} is
+the argument behind the truncation of Section~\ref{sec:automaton}: ground
+terms of bounded height over finitely many symbols carry every word
+(Lemma~\ref{lem:truncation}). Aubert, Bagnol and Seiller decide the
+nilpotency of unary wirings in polynomial time, even without a fixed height
+\cite[Thm~IV.10 and Rem.~IV.11]{AubertBagnolSeiller2015}, and Bagnol
+proposes polynomial space as a next target, as the space of a computation
+grows with the arity \cite[p.~76]{Bagnol2014}. Section~\ref{sec:deciding}
+fixes the arity at two, lets the whole programme vary, and grades the cost
+by the number of variables per flow (Theorem~\ref{thm:table}). The rules
+with one variable lead to pushdown systems, whose reachability is decided
+in polynomial time by the saturation of Bouajjani, Esparza and Maler
+\cite{BouajjaniEsparzaMaler1997}. Durand, S\'enizergues and Sylvestre
+bound the marked derivations of linear bounded rewriting systems
+\cite{DurandSenizerguesSylvestre2010}, not the variables per flow.
+Bargu\~n\'o, Godoy, Huntingford and Tiwari reduce the intersection of
+automata to the contextual nontermination of flat right-linear rewriting
+systems \cite[Thm~7.1]{BargunoGodoyHuntingfordTiwari2010}, with a function of
+growing arity and a left-nonlinear equality rule whose variable is erased,
+which balanced flows exclude. As we read their statements, this
+distinguishes the reductions; it does not settle priority.
+
+\paragraph{Weighted automata and zeta functions.} For a finite matrix
+$\Omega$ with nonnegative entries, $\sum_{n \ge 1} \trace(\Omega^n)/n =
+-\log\det(1 - \Omega)$, which is finite exactly when $\specrad(\Omega) < 1$
+(\PaperIII, Lemma ``Nonnegative matrices''); at $z = 1$ this is the
+logarithm of the zeta function $1/\det(1 - z\Omega)$ of Bowen and Lanford
+\cite{BowenLanford1970}. Seiller shows that the logarithm of the zeta
+function of every directed weighted graph is $-\log\det(1 - z\Omega)$, for
+its matrix of weights $\Omega$ \cite{Seiller2024Zeta}, and the Theorem
+``Determinant and execution formula'' of \PaperII\ computes the execution
+of a series of edges with the same determinant. There the edges are
+ground, and the walks are the interactions. We do not improve on these
+identities. The contribution of Section~\ref{sec:automaton} is the
+symbolic case: its rules have variables, an indexed word is counted once
+however many ground walks realise it, and the bridge
+\begin{leftdisplay}
+n a_n &\le \trace(\Omega^n) \le \lvert K\rvert \, n a_n
+\end{leftdisplay}
+(Theorem~\ref{thm:bridge}) decides finiteness by the spectral criterion
+(Theorem~\ref{thm:spectral}), but does not give the value. The rationality
+of the zeta function (Theorem~\ref{thm:rational}) rests on Berstel and
+Reutenauer's theorem that the zeta function of a cyclic language that a
+finite automaton recognises is rational
+\cite[Thm~2]{BerstelReutenauer1990}. Outside the fragment, a programme
+with two stacks has the counts $\binom{2n}{n}^2$, whose generating function
+has a logarithmic singularity at $1/16$, so its zeta function is not
+algebraic (Section~\ref{sec:automaton}); Flajolet uses the same argument
+for context-free languages \cite{Flajolet1987}. The decisions of Section~\ref{sec:deciding} use the
+classical theory of M-matrices: for a nonnegative matrix $\Omega$, the
+matrix $1 - \Omega$ has positive pivots, in any fixed order of elimination,
+exactly when it is a nonsingular M-matrix, and exactly when
+$\specrad(\Omega) < 1$.
+
+\paragraph{Arithmetic complexity.} $\cc{PosSLP}$ asks whether the integer
+that a straight-line program computes from $0$ and $1$ with additions,
+subtractions and multiplications is positive. Allender, B\"urgisser,
+Kjeldgaard-Pedersen and Miltersen place it in the counting hierarchy
+\cite{AllenderBurgisserKjeldgaardPedersenMiltersen2009}, and no polynomial
+algorithm for it is known. Etessami and Yannakakis prove that the
+quantitative termination problems of recursive Markov chains are
+$\cc{PosSLP}$-hard, already for hierarchical ones, and lie in
+$\cc{P}^{\cc{PosSLP}}$ for those \cite{EtessamiYannakakis2009}. Balanced
+rules with one variable are close to their hierarchical case.
+Theorem~\ref{thm:posslp} asks instead whether a sum over cycles is finite,
+and its upper bound is a many-one reduction: a scaled Newton iteration for
+the sign \cite{Roberts1980,KenneyLaub1992} turns the conjunction of sign
+tests that it needs into one query (Section~\ref{sec:deciding}). Whether
+the closure of $\cc{PosSLP}$ under conjunctive truth-table reductions is
+already known is a literature question that we leave open; the proof does
+not need it, and we cite nothing for it. With no variable, the rules form a
+finite graph, and finiteness is a question of signs of determinants: the
+positivity of a determinant is in $\cc{PL}$, $\cc{PL}$ is closed under
+logspace conjunctive truth-table reductions
+\cite{AllenderOgihara1996,Ogihara1998}, and the integer arithmetic on the
+entries is in logspace \cite{HesseAllenderBarrington2002}. From two
+variables on, the matrix has exponential or doubly exponential dimension,
+and the signs of its determinants are computed in space polylogarithmic in
+the dimension, with Berkowitz's algorithm \cite{Berkowitz1984}.
+
+\paragraph{Decidability.} The limits of Section~\ref{sec:fragments} reduce
+from Post's correspondence problem \cite{Post1946}, and the one on
+stabilisation from its infinite version, whose undecidability is classical.
+We have not settled the primary source for that undecidability: this is a
+second literature question that we leave open. Folding under a
+context-free constraint is undecidable because the emptiness of the
+intersection of two context-free languages is
+\cite{BarHillelPerlesShamir1961}; folding under a regular constraint, and
+stabilisation after a given number of rounds, are decided through monadic
+second-order logic on finite trees \cite{ThatcherWright1968,Doner1970}. The
+fragment whose arguments have all their leaves on one variable uses the
+freeness of the monoid of the terms with one variable under substitution
+\cite{Seidl1992}. In the case where every argument on $R$ of a clause has
+the same leaves, matching the leaves of two arguments gives an element of
+Thompson's group $V$; that its finitely generated torsion subgroups are
+finite \cite{Rover1999} explains the bound of that case, whose proof does
+not need it. A uniform bound $d$ with $H_d$ resembles the boundedness of
+recursive programs; we have not compared the two, and claim nothing
+relative to that literature.
+
+\paragraph{The sources of the series.} Girard proposes to rebuild logic
+from the interaction of first-order clauses
+\cite{Girard2017TS1,Girard2016TS2}, with a formula seen as a finite set of
+tests \cite[\S1.6]{Girard2017TS1}, \cite[annex~A]{Girard2022TS4}.
+Section~\ref{sec:types} measures how far this goes in the setting of
+\PaperIII: the proof-net types of \PaperIII\ are the polars of finitely
+many tests at $\Fe$, while some \tgt\ types are not, at each of the five
+foci (Theorem~\ref{thm:infinite-bases}). Eng and Seiller make the calculus
+precise as stellar resolution \cite{EngSeiller2020,EngSeiller2022}, and
+Eng's thesis is its exegesis \cite{Eng2023}. The companion papers study
+what execution in stages keeps \PaperI, the algebra of execution
+\PaperII, and the logic that execution supports \PaperIII; this paper
+measures the cost of keeping what an observation of \PaperIII\ sees.
+
+% ---------------------------------------------------------------------------
+\subsection{Open problems}\label{rel:open}
+% ---------------------------------------------------------------------------
+
+The first problem below is the question ``Deciding (H)'' of \PaperIII,
+which Section~\ref{sec:fragments} narrows; the next three come from that
+section, and the last two from Sections~\ref{sec:types}
+and~\ref{sec:deciding}.
+\begin{itemize}
+\item \emph{Deciding (H).} Is (H) decidable? Theorem~\ref{thm:fragments}
+  decides it on fragments, each with a bound $d$ such that (H) holds
+  exactly when $H_d$ does, and Section~\ref{sec:fragments} shows that
+  variants of (H) are undecidable. Condition (H) itself is open.
+\item \emph{(H) and a uniform height.} Does (H) imply that $H_d$ holds for
+  some $d$? Each $H_d$ is decidable, and a failure of (H) is a finite
+  matching that is not solvable, so a search for a failure of (H), run
+  while $H_0, H_1, \dots$ are tested, decides (H) on every programme
+  exactly when the implication holds. Under (H), a bound $d$ exists exactly
+  when the programme stabilises after some number of decomposition rounds.
+  No computable function bounds that number, but the programmes that show
+  this violate (H), so a proof of the implication must use the
+  solvability of cyclic matchings (Section~\ref{sec:fragments}).
+\item \emph{Bindings to terms with several variables.} One fragment of
+  Theorem~\ref{thm:fragments} asks that the unifiers of partners bind each
+  variable to a ground term or to a term with one variable. Its next case
+  lets a unifier bind a variable to a term with several variables. Is there
+  then still a computable $d$ such that (H) holds exactly when $H_d$ does?
+\item \emph{Arguments with different sets of variables.} Another fragment
+  asks that the arguments on $R$ of each clause have the same set of
+  variables, and leaves their shapes, multiplicities and constants free.
+  Its next case lets the arguments of a clause have different sets of
+  variables. Is there then still such a computable $d$?
+\item \emph{Test numbers of the types that the connectives build.} What is
+  $\tn_\foc$ of the \tgt\ types that the connectives build from
+  interpretations of the atoms by finitely based \tgt\ types
+  (Section~\ref{types:sec-finite})? In particular, is the tensor of two
+  finitely based \tgt\ types finitely based?
+\item \emph{The complexity of $\cc{PosSLP}$.} $\cc{PosSLP}$ lies in the
+  counting hierarchy; is it in $\cc{P}$? By Theorem~\ref{thm:posslp}, a
+  polynomial algorithm for weighted finiteness with one variable per rule
+  would give one for $\cc{PosSLP}$, and conversely.
+\end{itemize}
