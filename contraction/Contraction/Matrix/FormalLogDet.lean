@@ -34,8 +34,9 @@ private def scalarMatrixHom : PowerSeries R →+* Matrix (Fin 1) (Fin 1) (PowerS
   map_mul' a b := by
     apply Matrix.ext
     intro i j
-    simp [scalarMatrix, Matrix.mul_apply, Fin.sum_univ_one]
+    simp [scalarMatrix, Matrix.mul_apply]
 
+omit [Algebra ℚ R] in
 private theorem scalarMatrix_pow (a : PowerSeries R) (k : Nat) :
     scalarMatrix a ^ k = scalarMatrix (a ^ k) :=
   (map_pow (scalarMatrixHom (R := R)) a k).symm
@@ -64,6 +65,7 @@ theorem constantCoeff_negLogOneSub (a : PowerSeries R) :
     (negLogOneSub a).constantCoeff = 0 :=
   constantCoeff_harmonic (scalarMatrix a)
 
+omit [Algebra ℚ R] in
 private theorem scalar_geometric_entry (a : PowerSeries R)
     (ha : a.constantCoeff = 0) :
     geometric (scalarMatrix a) 0 0 = FormalSeries.geometric a := by
@@ -97,7 +99,7 @@ theorem eq_of_derivative_and_constant {f g : PowerSeries R}
   apply PowerSeries.ext
   intro m
   cases m with
-  | zero => exact hc
+  | zero => simpa only [PowerSeries.coeff_zero_eq_constantCoeff_apply] using hc
   | succ m =>
     have he := congrArg (PowerSeries.coeff m) hd
     rw [PowerSeries.coeff_derivative, PowerSeries.coeff_derivative] at he
@@ -111,7 +113,8 @@ theorem eq_of_derivative_and_constant {f g : PowerSeries R}
       f.coeff (m + 1) = f.coeff (m + 1) * (((m + 1 : Nat) : R) * r) := by
         rw [hr, mul_one]
       _ = g.coeff (m + 1) * (((m + 1 : Nat) : R) * r) := by
-        rw [← mul_assoc, ← mul_assoc, he]
+        rw [← mul_assoc, ← mul_assoc]
+        simpa only [Nat.cast_add, Nat.cast_one] using congrArg (fun x : R => x * r) he
       _ = g.coeff (m + 1) := by rw [hr, mul_one]
 
 variable {n : Type u} [Fintype n] [DecidableEq n]
@@ -120,11 +123,18 @@ variable {n : Type u} [Fintype n] [DecidableEq n]
 theorem constantCoeff_det_one_sub (A : Matrix n n (PowerSeries R))
     (hA : ∀ i j, (A i j).constantCoeff = 0) :
     ((1 - A).det).constantCoeff = 1 := by
-  rw [PowerSeries.constantCoeff.map_det]
+  have hm := (PowerSeries.constantCoeff (R := R)).map_det (1 - A)
+  change ((1 - A).det).constantCoeff = _ at hm
+  rw [hm]
   have h : (PowerSeries.constantCoeff (R := R)).mapMatrix (1 - A) = 1 := by
     apply Matrix.ext
     intro i j
-    simp [Matrix.one_apply, hA]
+    change PowerSeries.constantCoeff ((1 : Matrix n n (PowerSeries R)) i j - A i j) =
+      (1 : Matrix n n R) i j
+    rw [map_sub, hA, sub_zero]
+    by_cases hij : i = j
+    · simp [Matrix.one_apply, hij]
+    · simp [Matrix.one_apply, hij]
   rw [h, Matrix.det_one]
 
 /-- Factorized Jacobi gives the differential equation for the
@@ -143,8 +153,8 @@ theorem derivative_det_one_sub (A : Matrix n n (PowerSeries R))
     rw [map_sub]
     have hz : PowerSeries.derivative ((1 : Matrix n n (PowerSeries R)) i j) = 0 := by
       by_cases hij : i = j
-      · simp [Matrix.one_apply, hij, PowerSeries.derivative_one]
       · simp [Matrix.one_apply, hij]
+      · simp [hij]
     rw [hz, zero_sub]
   rw [MatrixVariation.derivation_det_factored PowerSeries.derivative (1 - A)
     (-(geometric A * A.map PowerSeries.derivative)) h,
