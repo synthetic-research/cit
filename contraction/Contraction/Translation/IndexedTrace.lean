@@ -93,7 +93,8 @@ theorem trace_pow_succ [Fintype X] [DecidableEq X] [CommSemiring k]
       rw [hj, Fin.snoc_last, Fin.cons_zero]
     · have hj : next a.castSucc = a.succ := by
         apply Fin.ext
-        exact Nat.mod_eq_of_lt (by have := a.isLt; omega)
+        change (a.val + 1) % (n + 1) = a.val + 1
+        exact Nat.mod_eq_of_lt (Nat.succ_lt_succ a.isLt)
       rw [hj, Fin.snoc_castSucc, Fin.cons_succ]
   rw [he]
 
