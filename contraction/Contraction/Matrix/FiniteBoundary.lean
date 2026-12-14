@@ -54,7 +54,8 @@ theorem natDegree_one_sub_entry {n : Type*} [DecidableEq n]
     (hM : ∀ i j, (M i j).natDegree ≤ ell) (i j : n) :
     ((1 - M) i j).natDegree ≤ ell := by
   change ((1 : Matrix n n (Polynomial R)) i j - M i j).natDegree ≤ ell
-  apply Polynomial.natDegree_sub_le_of_le
+  apply le_trans (Polynomial.natDegree_sub_le _ _)
+  apply max_le
   · by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
   · exact hM i j
 
@@ -83,7 +84,8 @@ theorem polynomial_response_entry_eq_iff_prefix
       (polynomial_det_one_sub_constant N hN)
       (polynomial_geometric_numerator M hM i j)
       (polynomial_geometric_numerator N hN a b) _ h
-    apply Polynomial.natDegree_sub_le_of_le
+    apply le_trans (Polynomial.natDegree_sub_le _ _)
+    apply max_le
     · apply le_trans Polynomial.natDegree_mul_le
       calc
         _ ≤ Fintype.card n₂ * ell + (Fintype.card n₁ - 1) * ell :=
@@ -132,7 +134,7 @@ theorem polynomial_effective_eq_iff_prefix
           rw [geometric_mul_one_sub _ hEN, mul_one]
         _ = 1 - polynomialEffective N := by
           rw [← he, ← mul_assoc, one_sub_mul_geometric _ hEM, one_mul]
-    exact sub_left_inj.mp hs
+    exact sub_right_inj.mp hs
 
 end MatrixSeries
 end Contraction
