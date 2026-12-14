@@ -1,6 +1,9 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
+import Mathlib.LinearAlgebra.JordanChevalley
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Matrix.Block
@@ -361,6 +364,59 @@ theorem toMatrix_eq_diagonal_of_eigenbasis {V X : Type*}
   · subst j
     simp
   · simp [hij]
+
+/-- The spectrum of a diagonal complex matrix is the range of its
+diagonal, including the empty matrix case. -/
+theorem spectrum_diagonal_eq_range {X : Type*} [Fintype X] [DecidableEq X]
+    (lam : X → ℂ) : spectrum ℂ (Matrix.diagonal lam) = Set.range lam := by
+  classical
+  ext z
+  rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_diagonal]
+  simp [Polynomial.IsRoot, Polynomial.eval_prod, sub_eq_zero, eq_comm]
+
+/-- Jordan–Chevalley reduction followed by extraction of a basis
+from the semisimple eigenspaces. The same finite indexed family
+gives every power trace and the spectrum of the original operator. -/
+theorem exists_powerTrace_spectrum_family {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (f : Module.End ℂ V) :
+    ∃ (d : ℕ) (lam : Fin d → ℂ),
+      (∀ n : ℕ, LinearMap.trace ℂ V (f ^ n) = ∑ j, lam j ^ n) ∧
+      spectrum ℂ f = Set.range lam := by
+  classical
+  obtain ⟨N, hNmem, S, hSmem, hN, hS, he⟩ :=
+    Module.End.exists_isNilpotent_isSemisimple (f := f)
+  have hc : Commute f S :=
+    Algebra.commute_of_mem_adjoin_singleton_of_commute hSmem (Commute.refl f)
+  have hnil : IsNilpotent (f - S) := by
+    rw [he, add_sub_cancel_right]
+    exact hN
+  obtain ⟨s, b, lam, hlam⟩ := exists_semisimple_eigenbasis S hS
+  letI : Fintype s := b.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 ℂ V)
+  let e := Fintype.equivFin s
+  let b' := b.reindex e
+  let lam' : Fin (Fintype.card s) → ℂ := fun j => lam (e.symm j)
+  have hb' (j : Fin (Fintype.card s)) : S (b' j) = lam' j • b' j := by
+    simp only [b', lam', Module.Basis.reindex_apply]
+    exact hlam _
+  have hdiag := toMatrix_eq_diagonal_of_eigenbasis S b' lam' hb'
+  refine ⟨Fintype.card s, lam', ?_, ?_⟩
+  · intro n
+    have htr := LinearMap.isNilpotent_trace_of_isNilpotent
+      (nilpotent_pow_sub_of_commute f S hc hnil n)
+    rw [map_sub] at htr
+    have htrace : LinearMap.trace ℂ V (f ^ n) = LinearMap.trace ℂ V (S ^ n) := by
+      apply sub_eq_zero.mp
+      obtain ⟨k, hk⟩ := htr
+      by_contra hn
+      exact (pow_ne_zero k hn) hk
+    rw [htrace, LinearMap.trace_eq_matrix_trace ℂ b', ← LinearMap.toMatrix_pow, hdiag]
+    apply upperTriangular_trace_pow
+    intro i j hij
+    exact Matrix.diagonal_apply_ne _ (ne_of_gt hij)
+  · rw [spectrum_eq_of_commute_nilpotent_sub f S hc hnil]
+    have hsp := (LinearMap.toMatrixAlgEquiv b').spectrum_eq S
+    change spectrum ℂ (LinearMap.toMatrix b' b' S) = spectrum ℂ S at hsp
+    rw [← hsp, hdiag, spectrum_diagonal_eq_range]
 
 end Spectral
 end CyclicWord
