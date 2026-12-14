@@ -121,6 +121,39 @@ theorem tsum_fin_product {ι : Type u} (n : ℕ) (w : Fin n → ι → ℝ≥0�
         simp_rw [ENNReal.tsum_mul_left, ih]
         rw [ENNReal.tsum_mul_right]
 
+
+/-- The arithmetic part of weighted orbit-stabilizer, expressed for a
+map whose fibres are finite. The domain and quotient may be infinite.
+The geometric application must separately identify each fibre with an
+orbit, and its stabilizer with the refined automorphism group. -/
+theorem tsum_weighted_fibres {X : Type u} {Y : Type v}
+    (q : X → Y) [∀ y : Y, Fintype {x : X // q x = y}]
+    (w : Y → ℝ≥0∞) (a : Y → ℕ) (g : ℕ)
+    (hn : ∀ y, Fintype.card {x : X // q x = y} ≠ 0)
+    (hcard : ∀ y, Fintype.card {x : X // q x = y} * a y = g) :
+    (∑' y, w y / (a y : ℝ≥0∞)) =
+      (∑' x, w (q x)) / (g : ℝ≥0∞) := by
+  have hsum : (∑' x, w (q x)) =
+      ∑' y, (Fintype.card {x : X // q x = y} : ℝ≥0∞) * w y := by
+    rw [← (Equiv.sigmaFiberEquiv q).tsum_eq (fun x => w (q x)),
+      ENNReal.tsum_sigma']
+    refine tsum_congr fun y => ?_
+    rw [tsum_fintype]
+    simp [Finset.sum_const, nsmul_eq_mul]
+  rw [hsum, div_eq_mul_inv, ← ENNReal.tsum_mul_right]
+  refine tsum_congr fun y => ?_
+  let n := Fintype.card {x : X // q x = y}
+  have hn' : (n : ℝ≥0∞) ≠ 0 := Nat.cast_ne_zero.2 (hn y)
+  have he : n * a y = g := hcard y
+  change w y / (a y : ℝ≥0∞) = ((n : ℝ≥0∞) * w y) * (g : ℝ≥0∞)⁻¹
+  rw [← he, Nat.cast_mul, ENNReal.mul_inv (Or.inl hn')
+    (Or.inl (ENNReal.natCast_ne_top _)), div_eq_mul_inv]
+  calc
+    w y * (a y : ℝ≥0∞)⁻¹ =
+        ((n : ℝ≥0∞) * (n : ℝ≥0∞)⁻¹) * (w y * (a y : ℝ≥0∞)⁻¹) := by
+          rw [ENNReal.mul_inv_cancel hn' (ENNReal.natCast_ne_top _), one_mul]
+    _ = _ := by ac_rfl
+
 end SeriesAtOne
 
 end Contraction
