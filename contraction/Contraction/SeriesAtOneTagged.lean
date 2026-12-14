@@ -1,0 +1,131 @@
+import Contraction.SeriesAtOneInterfaces
+
+/-!
+# Fixed fresh copies for programme composition
+
+Use an explicitly tagged ambient alphabet Nat × Base. A programme
+from X to Y has source ports in tag 0 and target ports in tag 1,
+even when X = Y. Term symbols belong to the ambient alphabet and
+are never changed by tag transport. This constructs a global
+composition operation for this alphabet, not yet a Category instance.
+-/
+
+namespace Contraction
+open TranscendentalSyntax
+open scoped ENNReal
+
+namespace SeriesAtOne
+namespace SignedInterface
+
+universe v
+variable {Base : Type v}
+
+def tagEmbedding (n : ℕ) : Base ↪ ℕ × Base :=
+  ⟨fun b => (n, b), fun _ _ h => congrArg Prod.snd h⟩
+
+theorem mem_tagged_ports (X : SignedInterface Base) (n : ℕ) (s : ℕ × Base) :
+    s ∈ X.ports.map (tagEmbedding n) ↔ s.1 = n ∧ s.2 ∈ X.ports := by
+  constructor
+  · intro h
+    obtain ⟨b, hb, rfl⟩ := Finset.mem_map.1 h
+    exact ⟨rfl, hb⟩
+  · rintro ⟨hn, hb⟩
+    exact Finset.mem_map.2 ⟨s.2, hb, Prod.ext hn.symm rfl⟩
+
+/-- Each copy has precisely the original ports and signs, with a
+distinct explicit tag. -/
+def tagged (X : SignedInterface Base) (n : ℕ) : SignedInterface (ℕ × Base) where
+  ports := X.ports.map (tagEmbedding n)
+  sign := fun s => X.sign ⟨s.1.2, ((mem_tagged_ports X n s.1).1 s.2).2⟩
+
+theorem tagged_allows_iff (X : SignedInterface Base) (n : ℕ)
+    (s : ℕ × Base) (t : Sign) :
+    (X.tagged n).Allows s t ↔ s.1 = n ∧ X.Allows s.2 t := by
+  constructor
+  · rintro ⟨h, hs⟩
+    have hm := (mem_tagged_ports X n s).1 h
+    exact ⟨hm.1, hm.2, hs⟩
+  · rintro ⟨hn, hb, hs⟩
+    exact ⟨(mem_tagged_ports X n s).2 ⟨hn, hb⟩, hs⟩
+
+theorem tagged_dual (X : SignedInterface Base) (n : ℕ) :
+    (X.dual).tagged n = (X.tagged n).dual := rfl
+
+theorem tagged_disjoint (X Y : SignedInterface Base) {i j : ℕ}
+    (hij : i ≠ j) : Disjoint (X.tagged i).ports (Y.tagged j).ports := by
+  apply Finset.disjoint_left.2
+  intro s hx hy
+  exact hij (((mem_tagged_ports X i s).1 hx).1.symm.trans
+    ((mem_tagged_ports Y j s).1 hy).1)
+
+theorem tagged_homBound_iff (X Y : SignedInterface Base) (i j : ℕ)
+    (s : ℕ × Base) (t : Sign) :
+    HomBound (X.tagged i) (Y.tagged j) s t ↔
+      (s.1 = i ∧ X.dual.Allows s.2 t) ∨ (s.1 = j ∧ Y.Allows s.2 t) := by
+  rw [HomBound, ← tagged_dual, tagged_allows_iff, tagged_allows_iff]
+
+end SignedInterface
+
+namespace Tagged
+
+universe v
+variable {Base : Type v}
+
+/-- A tag permutation acts on literal heads through this ambient
+permutation; the underlying base symbol is preserved. -/
+def tagPerm (p : Equiv.Perm ℕ) : Equiv.Perm (ℕ × Base) where
+  toFun := fun s => (p s.1, s.2)
+  invFun := fun s => (p.symm s.1, s.2)
+  left_inv s := Prod.ext (p.symm_apply_apply s.1) rfl
+  right_inv s := Prod.ext (p.apply_symm_apply s.1) rfl
+
+/-- Transport an already typed programme between the corresponding
+copies. This uses signed support, not a restriction on term symbols. -/
+def moveProgram (p : Equiv.Perm ℕ) {X Y : SignedInterface Base} {i j : ℕ}
+    (F : SignedInterface.Program (X.tagged i) (Y.tagged j)) :
+    SignedInterface.Program (X.tagged (p i)) (Y.tagged (p j)) := by
+  refine ⟨portSeries (tagPerm p) F.1, ?_⟩
+  intro C h a ha
+  have hh := portSeries_signedSupport (tagPerm p) F.1 _ F.2 C h a ha
+  have hh' := (SignedInterface.tagged_homBound_iff X Y i j
+    ((tagPerm p).symm a.symbol) a.sign).1 hh
+  apply (SignedInterface.tagged_homBound_iff X Y (p i) (p j) a.symbol a.sign).2
+  rcases hh' with ⟨hi, hX⟩ | ⟨hj, hY⟩
+  · change p.symm a.symbol.1 = i at hi
+    exact Or.inl ⟨by simpa only [Equiv.apply_symm_apply] using congrArg p hi, hX⟩
+  · change p.symm a.symbol.1 = j at hj
+    exact Or.inr ⟨by simpa only [Equiv.apply_symm_apply] using congrArg p hj, hY⟩
+
+/-- Source and target are distinct copies, including for endomorphisms. -/
+def Arrow (X Y : SignedInterface Base) :=
+  SignedInterface.Program (X.tagged 0) (Y.tagged 1)
+
+/-- Move (0,1) to (1,2), then return the surviving output 2 to 1. -/
+def stepPerm : Equiv.Perm ℕ :=
+  (Equiv.swap 0 1).trans (Equiv.swap 0 2)
+
+def returnPerm : Equiv.Perm ℕ := Equiv.swap 1 2
+
+theorem stepPerm_zero : stepPerm 0 = 1 := by decide
+theorem stepPerm_one : stepPerm 1 = 2 := by decide
+theorem returnPerm_zero : returnPerm 0 = 0 := by decide
+theorem returnPerm_two : returnPerm 2 = 1 := by decide
+
+def shiftRight {X Y : SignedInterface Base} (F : Arrow X Y) :
+    SignedInterface.Program (X.tagged 1) (Y.tagged 2) := by
+  simpa only [stepPerm_zero, stepPerm_one] using moveProgram stepPerm F
+
+def returnOutput {X Y : SignedInterface Base}
+    (F : SignedInterface.Program (X.tagged 0) (Y.tagged 2)) : Arrow X Y := by
+  simpa only [returnPerm_zero, returnPerm_two] using moveProgram returnPerm F
+
+/-- Global composition on the fixed-copy hom types. First transport
+the second arrow to tags 1,2, cut the common tag-1 interface, then
+return the surviving output to tag 1. No condition X ≠ Y is needed. -/
+noncomputable def compose [DecidableEq Base] {X Y Z : SignedInterface Base}
+    (F : Arrow X Y) (G : Arrow Y Z) : Arrow X Z :=
+  returnOutput (SignedInterface.comp F (shiftRight G))
+
+end Tagged
+end SeriesAtOne
+end Contraction
