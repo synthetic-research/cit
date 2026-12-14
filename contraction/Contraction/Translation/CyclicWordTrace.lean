@@ -1,4 +1,5 @@
 import Contraction.Translation.IndexedTrace
+import Mathlib.Data.Real.Basic
 import Contraction.Translation.CyclicWordMultiplicity
 
 /-!
@@ -83,6 +84,56 @@ theorem trace_groundPaths [Fintype ι] {k : Type*} [CommSemiring k]
           ∏ j, weight (w j) := by
   rw [Trace.trace_indexed_card]
   simp only [card_traceWitness]
+
+/-- Weighted mass of the solvable indexed tuples, counted once per
+word, not once per bounded ground-state realization. -/
+noncomputable def tupleMass [Fintype ι] (R : ι → Term Symbol × Term Symbol)
+    (weight : ι → ℝ) (n : Nat) : ℝ := by
+  classical
+  exact ∑ w : Fin (n + 1) → ι,
+    (if ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
+      then 1 else 0 : ℝ) * ∏ j, weight (w j)
+
+/-- The uniform bounded-multiplicity estimate transfers to the
+weighted trace at each positive length. No spectral assertion is used. -/
+theorem tupleMass_trace_bounds [Fintype ι]
+    (R : ι → Term Symbol × Term Symbol) (alphabet : List Symbol)
+    (H : Nat) (weight : ι → ℝ) (hw : ∀ i, 0 ≤ weight i) (n : Nat)
+    (f : Symbol → Symbol) (c : Symbol) (hc : c ∈ alphabet)
+    (hf : ∀ a, f a ∈ alphabet) (b : ι → Nat → Nat)
+    (hfit : ∀ i, Fits f (b i) H (R i).1 ∧ Fits f (b i) H (R i).2)
+    (hr : ∀ i, ∀ x ∈ (R i).2.vars, x ∈ (R i).1.vars)
+    [Fintype (State (· ∈ alphabet) H)] [DecidableEq (State (· ∈ alphabet) H)] :
+    tupleMass R weight n ≤
+      Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) weight ^ (n + 1)) ∧
+    Matrix.trace (Trace.adjacency (Step R (· ∈ alphabet) H) weight ^ (n + 1)) ≤
+      (Nat.card (State (· ∈ alphabet) H) : ℝ) * tupleMass R weight n := by
+  classical
+  rw [trace_groundPaths]
+  unfold tupleMass
+  rw [Finset.mul_sum]
+  have hbounds (w : Fin (n + 1) → ι) :
+      let a : ℝ := if ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
+        then 1 else 0
+      a ≤ (Nat.card (PathWitness R (· ∈ alphabet) H (List.ofFn w)) : ℝ) ∧
+        (Nat.card (PathWitness R (· ∈ alphabet) H (List.ofFn w)) : ℝ) ≤
+          (Nat.card (State (· ∈ alphabet) H) : ℝ) * a := by
+    have h := bounded_multiplicity R alphabet H (List.ofFn w)
+      (by simp) f c hc hf b hfit hr
+    dsimp only at h ⊢
+    by_cases hs : ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
+    · simp only [ite_eq_left hs, Nat.mul_one, mul_one] at h ⊢
+      exact ⟨by exact_mod_cast h.1, by exact_mod_cast h.2⟩
+    · simp only [ite_eq_right hs, Nat.mul_zero, mul_zero] at h ⊢
+      exact ⟨by exact_mod_cast h.1, by exact_mod_cast h.2⟩
+  constructor
+  · refine Finset.sum_le_sum fun w _ => ?_
+    exact mul_le_mul_of_nonneg_right (hbounds w).1
+      (Finset.prod_nonneg fun j _ => hw (w j))
+  · refine Finset.sum_le_sum fun w _ => ?_
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (hbounds w).2
+      (Finset.prod_nonneg fun j _ => hw (w j))
 
 end CyclicWord
 end Contraction
