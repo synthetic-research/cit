@@ -38,9 +38,15 @@ theorem executeIndexed_centre [DecidableEq Symbol]
   have hfull : ∀ a : Literal Symbol, X.support a := fun _ => trivial
   have hw : weightedValueExecution X w A R ≠ 0 := by
     rw [weightedValueExecution_fullSupport X A hfull w R]
+    rw [show X.values = P from fullEmbed_values P]
     exact h
-  exact weightedValueExecution_centre_full_support X w A W R centre s
-    hfull hselected hsign hprivate hR hw
+  have hl : X.labels = P := by
+    rfl
+  have hv : X.values = P := fullEmbed_values P
+  obtain ⟨i,hi,hwi,ha⟩ := weightedValueExecution_centre_full_support X w A W R centre s
+    hfull (by rw [hl]; exact hselected) (by rw [hl]; exact hsign) hprivate hR hw
+  rw [hv] at ha
+  exact ⟨i,hi,hwi,ha⟩
 
 /-- A sum of a one-sided forced-leaf family and an arbitrary
 centre programme: nonzero private-free output reflects a
