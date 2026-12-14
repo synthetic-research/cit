@@ -106,7 +106,7 @@ interfaces, so it also fixes the entire input tag. -/
 theorem series_eq_transport (e : PortIso X Y) (i j : ℕ) (hij : i ≠ j) :
     ∃ p : Equiv.Perm (ℕ × B),
       (∀ b : {b // b ∈ X.ports}, p (j,b.1) = (j,(e.equiv b).1)) ∧
-      (∀ b : B, p (i,b) = (i,b)) ∧
+      (∀ (n : ℕ) (b : B), n ≠ j → p (n,b) = (n,b)) ∧
       e.series i j = portSeries p (Tagged.wireSeries X i j) := by
   classical
   let S := (X.tagged j).ports
@@ -134,13 +134,14 @@ theorem series_eq_transport (e : PortIso X Y) (i j : ℕ) (hij : i ≠ j) :
   have hout (b : {b // b ∈ X.ports}) : p (j,b.1) = (j,(e.equiv b).1) := by
     rw [hp _ ((SignedInterface.mem_tagged_ports X j _).2 ⟨rfl,b.2⟩)]
     simp [f,b.2]
-  have hin (b : B) : p (i,b) = (i,b) := by
+  have hother (n : ℕ) (b : B) (hn : n ≠ j) : p (n,b) = (n,b) := by
     apply hfix
     intro h
     rcases Finset.mem_union.1 h with hx | hy
-    · exact hij ((SignedInterface.mem_tagged_ports X j _).1 hx).1
-    · exact hij ((SignedInterface.mem_tagged_ports Y j _).1 hy).1
-  refine ⟨p,hout,hin,?_⟩
+    · exact hn ((SignedInterface.mem_tagged_ports X j _).1 hx).1
+    · exact hn ((SignedInterface.mem_tagged_ports Y j _).1 hy).1
+  have hin (b : B) : p (i,b) = (i,b) := hother i b hij
+  refine ⟨p,hout,hother,?_⟩
   unfold series Tagged.wireSeries
   rw [← present_port]
   have hcl : portClause p ∘ Tagged.wireClause X i j = e.clause i j := by
