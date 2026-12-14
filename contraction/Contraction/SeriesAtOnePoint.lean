@@ -37,8 +37,7 @@ theorem drop_then_zeroPoint [DecidableEq B] (y : B) (Z : SignedInterface B)
       (fun _ => False) := by
     funext s
     apply propext
-    rw [SignedInterface.mem_tagged_ports]
-    change s.1 = 1 ∧ s.2 ∈ (∅ : Finset B) ↔ False
+    change s ∈ (∅ : Finset B).map (SignedInterface.tagEmbedding 1) ↔ False
     simp
   rw [hz,add_zero,hcut,execute_empty,oneClause_transport]
   rfl
