@@ -43,7 +43,7 @@ theorem coeff_pow_succ_succ_eq (a b : PowerSeries R) (m k : Nat)
     coeff_pow_eq_zero_of_lt a ha (k + 1) 0 (by omega)
   have hpb : (b ^ (k + 1)).coeff 0 = 0 :=
     coeff_pow_eq_zero_of_lt b hb (k + 1) 0 (by omega)
-  rw [show k + 2 = (k + 1) + 1 by omega, pow_succ, pow_succ,
+  rw [show k + 2 = (k + 1) + 1 by omega, pow_succ a (k + 1), pow_succ b (k + 1),
     PowerSeries.coeff_mul, PowerSeries.coeff_mul]
   apply Finset.sum_congr rfl
   intro p hp
@@ -75,7 +75,7 @@ theorem coeff_negLogOneSub_sub_eq (a b : PowerSeries R) (m : Nat)
       cases k with
       | zero => exact (hk rfl).elim
       | succ k =>
-        simp only [Nat.succ_ne_zero, if_false]
+        simp only [Nat.succ_ne_zero, ite_false]
         rw [coeff_pow_succ_succ_eq a b m k ha hb h, sub_self]
   · intro hn
     exact (hn (Finset.mem_range.mpr (by omega))).elim
