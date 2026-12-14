@@ -154,7 +154,7 @@ a sum of wires, and that of the only linking of $\alpha^* \tm \alpha$ is
 $w$.
 \end{proof}
 
-Items (1), (3) and (4) of the following theorem, and the finite tests of
+Theorem~\ref{thm:later}(1), (3) and~(4) below, and the finite tests of
 Section~\ref{sec:finite-tests}, use tests built from the switchings of
 formulas.
 
@@ -554,7 +554,7 @@ Fix a focus $\foc$.
 \item If a scalar $c \ne \zs$ has $\foc(s + c)$ whenever $\foc(s)$,
   then, with \intv\ types and with \tgt\ types, $u + c$ is a uniform
   point of a formula whenever $u$ is one.
-\item If $\foc$ is closed under lowering coefficients, so that
+\item If lowering coefficients keeps $\foc$, so that
   $\foc(s')$ whenever $\foc(s)$ and $s'(E) \le s(E)$ for every
   configuration $E$, then, with \intv\ types and with \tgt\ types, $\zs$
   is a uniform point of every formula that has one.
@@ -568,49 +568,24 @@ case these kinds do not characterise the proofs at $\foc$.
 \end{proposition}
 % status: by hand, proof in the paper
 
-\begin{proof}
-(1) and (2) are proved as Proposition~\ref{prop:beyond-linkings}: by
+\begin{proof}[Proof of (1) and (2)]
+They are proved as Proposition~\ref{prop:beyond-linkings}: by
 Proposition~\ref{prop:uniform}(1), it suffices that $u + c$, and $\zs$,
 pass every test $x$ that $u$ passes. By independent parts, $x \circ (u +
 c) = x \circ u + c$, which $\foc$ accepts with $x \circ u$. And $x \circ
 \zs = \lfree(x)$, whose coefficients are at most those of $x \circ u$; so
-$\foc$ accepts it if it is closed under lowering coefficients.
-
-(3) If $\foc$ is $\false$, no \tgt\ type $\ival{U}{U}$ has both a point
-and a test, as $U(u)$ and $\pol(U)(x)$ would give $\foc(x \circ u)$. So
-if $A$ and $B$ interpret $\alpha$ and $\beta$, a factor of $A \tp A^*$
-has no point, the tests of $A \tp A^*$ are $\pol(\false) = \true$, and
-its points are $\pol(\true) = \false$; likewise $D$ has no point. So
-every series is a map $D \to D$, that is, a point of $D^* \tm D$
-(Theorem~\ref{thm:interval-formulas}(2)).
-
-Otherwise $\foc$ accepts a scalar other than $\zs$, and the proof has
-three steps. First, let $A$ be a \tgt\ type with
-a point $u$ and a test $x$, and $f$ a map $A \to A$. For a configuration
-$E$ without literals, the coefficient of $E$ in $x \circ f^n \circ u$ is
-at least $n f(E)$, and at most $M_E$, as $f^n \circ u$ is a point of
-$A$; so $f(E) = 0$. The tests of $A \tp A^*$ are the maps $A \to A$, the
-points of $A^* \tm A$ (Theorem~\ref{thm:interval-formulas}(2)), so such
-a test $f$ meets a scalar $s$, read as a point of $A \tp A^*$, in $s +
-\lfree(f) = s$ (Lemma~\ref{lem:stars}). So every scalar that $\foc$ accepts is a point of $A \tp
-A^*$.
-
-Second, let $A$ and $B$ interpret $\alpha$ and $\beta$, and suppose that
-both have a point and a test. As $\foc$ accepts a scalar other than
-$\zs$, some configuration $E$ without literals has $0 < M_E < \infty$,
-and some scalar $s$ that $\foc$ accepts has $s(E) > M_E/2$. By the first
-step, applied to $A$ and to $B$, $s + s$ is a point of $D = (A \tp A^*)
-\tp (B \tp B^*)$, and every test $z$ of $D$ meets it in $s + s +
-\lfree(z)$, whose coefficient of $E$ exceeds $M_E$. So $D$ has no test,
-every series is a point of $D$, and every series is a map $D \to D$.
-
-Third, otherwise $A$, say, has no point or no test, so $A \tp A^*$ has a
-factor without points, and its tests are $\pol(\false) = \true$. Among
-them is $\infty \cdot \emptyconf$, which meets every series in a scalar
-whose coefficient of $\emptyconf$ is $\infty > M_{\emptyconf}$. So $A
-\tp A^*$ has no point; then the tests of $D$ are $\true$ too, $D$ has no
-point, and again every series is a map $D \to D$.
+$\foc$ accepts it if lowering coefficients keeps $\foc$.
 \end{proof}
+
+The proof of~(3) (Appendix~\ref{proofs:app-beyond}) shows that $D$ has no
+point or no test, so that every series is a map $D \to D$, that is, a
+point of $D^* \tm D$ (Theorem~\ref{thm:interval-formulas}(2)). Its key
+step: a map $f$ from a \tgt\ type $A$ with a point $u$ and a test $x$ to
+itself has no clause $E$ without literals, as the coefficient of $E$ in $x
+\circ f^n \circ u$ is at least $n f(E)$, and at most $M_E$. So every
+scalar that $\foc$ accepts is a point of $A \tp A^*$, and when both atoms
+have such types, a sum of two well-chosen scalars is a point of $D$ that
+no test of $D$ passes.
 
 At the five foci, (1) applies with $c = \emptyconf$ at $\Ffin$, $\FGoI$
 and $\Fset$, and (2) at $\Ffin$: these are the cases of
@@ -638,28 +613,12 @@ applies to it and to the uniform point $w$ of $\alpha^* \tm \alpha$
 
 The foci determined by the augmentation are covered by
 Theorem~\ref{thm:plain-terms}, whatever the set of the augmentations that
-they accept. Raising coefficients is another matter.
-At $\Ffin$, $w$ plus an instance of it is not a uniform point of $\alpha^*
-\tm \alpha$, although it is one at $\Fset$. Interpret $\alpha$ by the
-\tgt\ type $\ival{\cl\eqto{u}}{\cl\eqto{u}}$, where $u := [\sy a^+(y)]$,
-and let
-\[
-  x := \sum_{j \ge 1} 2^{-j} \, [\sy a^-(y_1), \dots, \sy a^-(y_j)],
-\]
-with distinct variables. By Lemma~\ref{lem:stars}, the $j$th clause of $x$
-has one capping by $u$, with the residual $\emptyconf$; so $x \circ u =
-\emptyconf$, and $x$ is a test. The wire plus its instance at $c_0$,
-$[\sy a_1^-(y), \sy a_2^+(y)] + [\sy a_1^-(c_0), \sy a_2^+(c_0)]$, sends
-$u$ to $[\sy a^+(y)] + [\sy a^+(c_0)]$, relabelled; against this, the
-$j$th clause of $x$ has $2^j$ solvable cappings, and $x$ meets it in
-$\sum_j 2^{-j} 2^j \, \emptyconf = \infty \cdot \emptyconf$. So the series
-is not a map from this type to itself, nor a point of $\alpha^* \tm
-\alpha$ (Theorem~\ref{thm:interval-formulas}(2)). Likewise, for $\lambda >
-1$, $\lambda w$ sends $u$ to $\lambda u$, and the test $\sum_j \lambda^{-j}
-\, [\sy a^-(y_1), \dots, \sy a^-(y_j)]$ meets $u$ in $(\lambda - 1)^{-1}
-\, \emptyconf$ and $\lambda u$ in $\infty \cdot \emptyconf$. So neither
-series is a uniform point for \tgt\ types, nor, by
-Proposition~\ref{prop:uniform}(2), for \intv\ types.
+they accept. Raising coefficients is another matter. At $\Ffin$, $w$ plus
+an instance of it is not a uniform point of $\alpha^* \tm \alpha$,
+although it is one at $\Fset$, and neither is $\lambda w$ for $\lambda >
+1$: interpret $\alpha$ by the \tgt\ type $\ival{\cl\eqto{u}}{\cl\eqto{u}}$,
+where $u := [\sy a^+(y)]$, and test with clauses of every length $j$, of weight $2^{-j}$ or
+$\lambda^{-j}$, which count the cappings (Appendix~\ref{proofs:app-beyond}).
 
 % ===========================================================================
 \subsection{Compatible types}\label{sec:slack-proofs}
@@ -804,8 +763,8 @@ predicates. The focus hardly matters: it may accept every scalar, which
 gives the double glueing of Hyland and Tan \cite{Tan1997}. For \tgt\
 types, Proposition~\ref{prop:tight-proofs},
 Corollary~\ref{cor:intervals} and Theorem~\ref{thm:plain-terms} rule out
-every focus that a scalar $c \ne \zs$ keeps, every focus closed under
-lowering coefficients, every focus other than $\eqto{\zs}$ whose
+every focus that a scalar $c \ne \zs$ keeps, every focus that lowering
+coefficients keeps, every focus other than $\eqto{\zs}$ whose
 coefficients are bounded, every focus that reads finitely many
 coefficients, and every focus determined by the augmentation; for
 \intv\ types, all but the third. Whether some other focus lets them
@@ -821,7 +780,7 @@ proves it over relations \cite[Thm.~2.2.14]{Tan1997}. Schalk and Steele
 prove it, without the mix rule, over compact closed categories with
 finite biproducts that satisfy a weak completeness hypothesis, feeble full
 completeness \cite[Def.~2.7 and Thm.~4.24]{SchalkSteele2015}; their
-theorem does not cover $\Prog$, which has no finite products
+theorem does not apply to $\Prog$, which has no finite products
 (Proposition~\ref{prop:no-products}). With the mix rule, Haghverdi proves
 it over categories obtained by $\mathrm{Int}$ from partially additive
 ones \cite[abstract, p.~iv, and Thm.~10.6.11,
@@ -866,7 +825,7 @@ succeed? They do, with the interpretations of the previous subsection,
 because at $\Fe$ the chosen sides of these interpretations are already
 closed.
 
-The smallest case is the free type of an atom. At $\Fe$, a point $r$ of
+The smallest case is the free \intv\ type of an atom. At $\Fe$, a point $r$ of
 $\{\sy a\}$ that passes every test that $[\sy a^+(y)]$ passes is $[\sy
 a^+(y)]$. The tests $x^\lambda := \lambda [\sy a^-(y)] + (1 - \lambda)
 \emptyconf$, for $0 < \lambda \le 1$, meet $[\sy a^+(y)]$ in
@@ -984,11 +943,11 @@ suffice.
 
 \begin{proof}
 The proof of Theorem~\ref{thm:later}(3) uses the free interpretation
-in~(b), $k$ interpretations in the second item of~(d), two in each other
-item of~(d), and one in~(e). For the binary codes, number the atoms from
+in~(b), $k$ interpretations in the second part of~(d), two in each other
+part of~(d), and one in~(e). For the binary codes, number the atoms from
 $0$ to $k - 1$, and for each binary digit give $c_1$ to the atoms whose
 number has the digit $1$ there, and $c_0$ to the others. Two different
-atoms differ at some digit, which is all that the second item of~(d)
+atoms differ at some digit, which is all that the second part of~(d)
 uses.
 \end{proof}
 
@@ -997,8 +956,7 @@ tests are chosen, not generated. Their points pass more tests, such as
 $x^\lambda$; taking all of these as tests would give \tgt\ types, for
 which $\zs$ is a uniform point of $D^* \tm D$
 (Theorem~\ref{thm:later}(2)). By Corollary~\ref{cor:compare}(4), some
-atom must be interpreted by a type that is closed on both sides and not
-\tgt.
+atom must be interpreted by an \intv\ type that is not \tgt.
 
 % ===========================================================================
 \subsection{Finitely many tests}\label{sec:finite-tests}
@@ -1144,7 +1102,7 @@ suffice: a point $u$ meets them in $\lfree(u)$ and $\lfree(u) +
 \emptyconf$, which do not both have the augmentation $1$.
 
 \paragraph{Tensors of atoms.} Uniform points are a harder matter: the
-tests of the type of a sequent are fixed by the interpretation, not
+tests of the \tgt\ type of a sequent are fixed by the interpretation, not
 chosen. For a predicate $U$ on the points of an interface $R$, the \tgt\
 type \emph{generated} by $U$ is $\ival{\cl(U)}{\cl(U)} = (R, \cl(U),
 \pol(U))$. For the sequents of Theorem~\ref{thm:later}(5), $\Gamma =
@@ -1157,7 +1115,7 @@ the blocks and the pairs is a tree. And $\Gamma$ stands for $A^* \tm B$,
 where $A$ and $B$ are the tensors of the $\alpha_i$ and of the $\beta_j$,
 whose points are the maps $A \to B$
 (Theorem~\ref{thm:interval-formulas}(2)). If each atom $\zeta$ is
-interpreted by the type generated by a predicate $U_\zeta$, the points of
+interpreted by the \tgt\ type generated by a predicate $U_\zeta$, the points of
 $A$ are the closure of the sums of points satisfying the $U_{\alpha_i}$,
 by stability (Proposition~\ref{prop:lattice}); so a map $f \colon A \to
 B$ must send each such sum to a point that passes every test that the

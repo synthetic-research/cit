@@ -169,6 +169,65 @@ $v'$. So $x^G \circ (u + u')$
 by~(T) for $v$ and $v'$. The focus accepts it, so $x^G$ is a test of
 $G$, which is~(N) for $G$. \qed
 
+\subsubsection{The proofs of Section~\ref{sec:beyond-linkings}}\label{proofs:app-beyond}
+
+\paragraph{Proof of Proposition~\ref{prop:tight-proofs}(3).} If $\foc$ is
+$\false$, no \tgt\ type $\ival{U}{U}$ has both a point and a test, as $U(u)$ and $\pol(U)(x)$ would give $\foc(x \circ u)$. So
+if $A$ and $B$ interpret $\alpha$ and $\beta$, a factor of $A \tp A^*$
+has no point, the tests of $A \tp A^*$ are $\pol(\false) = \true$, and
+its points are $\pol(\true) = \false$; likewise $D$ has no point. So
+every series is a map $D \to D$, that is, a point of $D^* \tm D$
+(Theorem~\ref{thm:interval-formulas}(2)).
+
+Otherwise $\foc$ accepts a scalar other than $\zs$, and the proof has
+three steps. First, let $A$ be a \tgt\ type with
+a point $u$ and a test $x$, and $f$ a map $A \to A$. For a configuration
+$E$ without literals, the coefficient of $E$ in $x \circ f^n \circ u$ is
+at least $n f(E)$, and at most $M_E$, as $f^n \circ u$ is a point of
+$A$; so $f(E) = 0$. The tests of $A \tp A^*$ are the maps $A \to A$, the
+points of $A^* \tm A$ (Theorem~\ref{thm:interval-formulas}(2)), so such
+a test $f$ meets a scalar $s$, read as a point of $A \tp A^*$, in $s +
+\lfree(f) = s$ (Lemma~\ref{lem:stars}). So every scalar that $\foc$ accepts is a point of $A \tp
+A^*$.
+
+Second, let $A$ and $B$ interpret $\alpha$ and $\beta$, and suppose that
+both have a point and a test. As $\foc$ accepts a scalar other than
+$\zs$, some configuration $E$ without literals has $0 < M_E < \infty$,
+and some scalar $s$ that $\foc$ accepts has $s(E) > M_E/2$. By the first
+step, applied to $A$ and to $B$, $s + s$ is a point of $D = (A \tp A^*)
+\tp (B \tp B^*)$, and every test $z$ of $D$ meets it in $s + s +
+\lfree(z)$, whose coefficient of $E$ exceeds $M_E$. So $D$ has no test,
+every series is a point of $D$, and every series is a map $D \to D$.
+
+Third, otherwise $A$, say, has no point or no test, so $A \tp A^*$ has a
+factor without points, and its tests are $\pol(\false) = \true$. Among
+them is $\infty \cdot \emptyconf$, which meets every series in a scalar
+whose coefficient of $\emptyconf$ is $\infty > M_{\emptyconf}$. So $A
+\tp A^*$ has no point; then the tests of $D$ are $\true$ too, $D$ has no
+point, and again every series is a map $D \to D$. \qed
+
+\paragraph{Raising coefficients.} At $\Ffin$, $w$ plus an instance of it is not a uniform point of $\alpha^*
+\tm \alpha$, although it is one at $\Fset$. Interpret $\alpha$ by the
+\tgt\ type $\ival{\cl\eqto{u}}{\cl\eqto{u}}$, where $u := [\sy a^+(y)]$,
+and let
+\[
+  x := \sum_{j \ge 1} 2^{-j} \, [\sy a^-(y_1), \dots, \sy a^-(y_j)],
+\]
+with distinct variables. By Lemma~\ref{lem:stars}, the $j$th clause of $x$
+has one capping by $u$, with the residual $\emptyconf$; so $x \circ u =
+\emptyconf$, and $x$ is a test. The wire plus its instance at $c_0$,
+$[\sy a_1^-(y), \sy a_2^+(y)] + [\sy a_1^-(c_0), \sy a_2^+(c_0)]$, sends
+$u$ to $[\sy a^+(y)] + [\sy a^+(c_0)]$, relabelled; against this, the
+$j$th clause of $x$ has $2^j$ solvable cappings, and $x$ meets it in
+$\sum_j 2^{-j} 2^j \, \emptyconf = \infty \cdot \emptyconf$. So the series
+is not a map from this type to itself, nor a point of $\alpha^* \tm
+\alpha$ (Theorem~\ref{thm:interval-formulas}(2)). Likewise, for $\lambda >
+1$, $\lambda w$ sends $u$ to $\lambda u$, and the test $\sum_j \lambda^{-j}
+\, [\sy a^-(y_1), \dots, \sy a^-(y_j)]$ meets $u$ in $(\lambda - 1)^{-1}
+\, \emptyconf$ and $\lambda u$ in $\infty \cdot \emptyconf$. So neither
+series is a uniform point for \tgt\ types, nor, by
+Proposition~\ref{prop:uniform}(2), for \intv\ types.
+
 \subsubsection{The proofs of Section~\ref{sec:slack-proofs}}\label{proofs:app-compatible}
 
 \paragraph{Functoriality.} Let $f \colon A \to A'$ and $g \colon B \to
@@ -232,7 +291,7 @@ As $u$ is a point of $G \ctm H$, executing the leaves of $H$ in $u$ and
 the block tests of $H$, a test of $H$ by~(1), gives a point of $G$; then
 (2) for $G$ applies, by staging.
 
-Let $F = G \tp H$, and let the \emph{root blocks} $b_G$ and $b_H$ be the
+Let $F = G \tp H$, and let the \emph{root blocks} $b_G$ and $b_H$ be the sets of
 leaves of the components of the roots of $G$ and $H$ in the switched
 syntax tree; the root block of $F$ is $b_G \cup b_H$, with the test
 $\tau^{b_G} \tau^{b_H}$, and its other blocks are those of $G$ and $H$.
@@ -294,8 +353,8 @@ the parts either, would start by entering some part by its only link, and
 could not leave it. So $E$ has the leaves of $\gamma$, and the leaves of
 the instances of clauses of $u$ in $\Gamma$ form a partition, by~(a).
 
-(c) \emph{Let $W_J$ be the total weight of the clauses of $u$ whose set of
-leaves is $J$, for each $J$ in the partition. Then $W_J = 1$, and in every
+(c) \emph{Let $\omega_J$ be the total weight of the clauses of $u$ whose set of
+leaves is $J$, for each $J$ in the partition. Then $\omega_J = 1$, and in every
 unary interpretation, any choice of one clause for each $J$, with the
 block tests, is an accepted interaction.} By (a) and~(b) an accepted
 interaction is such a choice, with its links determined, and its only
@@ -318,13 +377,13 @@ equation binds a variable of $\tau^b$ that occurs once; so it is a choice,
 by (a) and~(b), and the interaction is its side. A side choice has one
 instance for each $J$ and each block on its side, so side choices have no
 automorphism but the identity and are pairwise not isomorphic, and their
-total weight is the product of the $W_J$ on the side. By
+total weight is the product of the $\omega_J$ on the side. By
 Lemma~\ref{lem:block-tests}(2), where $v^i$ is one literal of weight $1$,
 this product is $1$. The side consists of the $J$ that contains $i$, of
 block tests, and of the sides of other links, for which the product is
-$1$ too; so $W_J = 1$. In any unary interpretation, the accepted choices
+$1$ too; so $\omega_J = 1$. In any unary interpretation, the accepted choices
 then have the total weight $1$, by Lemma~\ref{lem:block-tests}(3), and all
-choices have the total weight $\prod_J W_J = 1$; so all choices are
+choices have the total weight $\prod_J \omega_J = 1$; so all choices are
 accepted.
 
 (d) \emph{Every clause of $u$ is a product of wires, each between a leaf
@@ -437,7 +496,7 @@ $(\{\sy a\}, U, X)$, where $(U, X)$ is one of
   a^-(c_1)]}\bigr):
 \end{leftdisplay}
 the free one of~(b), the ground ones of~(d), those of its third and
-fourth items with the signs exchanged or not, and $A$ of~(e). Their sides
+fourth parts with the signs exchanged or not, and $A$ of~(e). Their sides
 are among the six predicates and their versions with $\sy a^-$.
 
 Let $r$ be a point satisfying the closure of one of the six predicates;
@@ -454,8 +513,8 @@ an instance with $t$ in the place of a variable.
 
 \emph{The first predicate.} For $i = 0, 1$, the test $[\sy a^-(c_i)]$
 meets $[\sy a^+(y)]$ in $\emptyconf$. By Lemma~\ref{lem:stars}, it meets
-$r$ in $w \emptyconf$, where $w$ is the total weight of the clauses $[\sy
-a^+(t)]$ of $r$ whose argument $t$ unifies with $c_i$. As $\aug(r) = 1$,
+$r$ in $\omega \emptyconf$, where $\omega$ is the total weight of the
+clauses $[\sy a^+(t)]$ of $r$ whose argument $t$ unifies with $c_i$. As $\aug(r) = 1$,
 every argument of $r$ unifies with $c_0$ and with $c_1$, so it is a
 variable, and $r = [\sy a^+(y)]$.
 
@@ -466,18 +525,18 @@ $\emptyconf$, as $t$ unifies with no term of $T_0$. It meets $r$ in
 $\emptyconf$ plus $r(E) \emptyconf$ for each clause $E = [\sy a^+(t')]$
 of $r$ of which $[\sy a^+(t)]$ is an instance. So the argument $t'$ of a
 clause of $r$ has no ground instance outside $T_0$: it has no variable,
-and it lies in $T_0$. Thus $r = \sum_{t \in T_0} w_t \, [\sy a^+(t)]$,
-with $\sum_t w_t = m$, and $r = [\sy a^+(c_i)]$ when $T_0 = \{c_i\}$. For
+and it lies in $T_0$. Thus $r = \sum_{t \in T_0} \omega_t \, [\sy a^+(t)]$,
+with $\sum_t \omega_t = m$, and $r = [\sy a^+(c_i)]$ when $T_0 = \{c_i\}$. For
 the fifth predicate, the test $[\sy a^-(c_i)]$ meets $[\sy a^+(c_0)] +
-[\sy a^+(c_1)]$ in $\emptyconf$, and $r$ in $w_{c_i} \emptyconf$; so
-$w_{c_0} = w_{c_1} = 1$. For the fourth, the test $[\sy a^-(y), \sy
+[\sy a^+(c_1)]$ in $\emptyconf$, and $r$ in $\omega_{c_i} \emptyconf$; so
+$\omega_{c_0} = \omega_{c_1} = 1$. For the fourth, the test $[\sy a^-(y), \sy
 a^-(y)]$ meets each $[\sy a^+(c_i)]$ in $\emptyconf$: in the only class,
 one instance of the test is linked to two instances of $[\sy a^+(c_i)]$,
 with the equations $y \eqd c_i$, and its only automorphism is the
-identity (Lemma~\ref{lem:free-action}). It meets $r$ in $(w_{c_0}^2 +
-w_{c_1}^2) \emptyconf$, as an instance of the test linked to $[\sy
-a^+(c_0)]$ and to $[\sy a^+(c_1)]$ is not solvable. So $w_{c_0}^2 +
-w_{c_1}^2 = 1 = (w_{c_0} + w_{c_1})^2$, one of the two weights is $0$,
+identity (Lemma~\ref{lem:free-action}). It meets $r$ in $(\omega_{c_0}^2 +
+\omega_{c_1}^2) \emptyconf$, as an instance of the test linked to $[\sy
+a^+(c_0)]$ and to $[\sy a^+(c_1)]$ is not solvable. So $\omega_{c_0}^2 +
+\omega_{c_1}^2 = 1 = (\omega_{c_0} + \omega_{c_1})^2$, one of the two weights is $0$,
 and $r$ is one of the two points.
 
 \emph{The sixth predicate}, of $p := [\sy a^+(c_0), \sy a^+(c_1)]$. The
