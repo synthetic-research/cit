@@ -488,6 +488,68 @@ theorem hexagon_arrow (A C D : SignedInterface B) :
     T.hexagonPorts]
 
 
+
+/-- Inverse reassociation on each of the three constituent ports. -/
+theorem associatorPorts_symm_inl (X Y Z : SignedInterface B) (b : X.Port) :
+    (T.associatorPorts X Y Z).symm.equiv
+      (T.tensorPortEquiv X (T.tensorObj Y Z) (.inl b)) =
+    T.tensorPortEquiv (T.tensorObj X Y) Z (.inl (T.tensorPortEquiv X Y (.inl b))) := by
+  apply (T.associatorPorts X Y Z).equiv.injective
+  exact ((T.associatorPorts X Y Z).equiv.apply_symm_apply _).trans
+    (T.associatorPorts_inll X Y Z b).symm
+
+theorem associatorPorts_symm_inrl (X Y Z : SignedInterface B) (b : Y.Port) :
+    (T.associatorPorts X Y Z).symm.equiv
+      (T.tensorPortEquiv X (T.tensorObj Y Z) (.inr (T.tensorPortEquiv Y Z (.inl b)))) =
+    T.tensorPortEquiv (T.tensorObj X Y) Z (.inl (T.tensorPortEquiv X Y (.inr b))) := by
+  apply (T.associatorPorts X Y Z).equiv.injective
+  exact ((T.associatorPorts X Y Z).equiv.apply_symm_apply _).trans
+    (T.associatorPorts_inlr X Y Z b).symm
+
+theorem associatorPorts_symm_inrr (X Y Z : SignedInterface B) (b : Z.Port) :
+    (T.associatorPorts X Y Z).symm.equiv
+      (T.tensorPortEquiv X (T.tensorObj Y Z) (.inr (T.tensorPortEquiv Y Z (.inr b)))) =
+    T.tensorPortEquiv (T.tensorObj X Y) Z (.inr b) := by
+  apply (T.associatorPorts X Y Z).equiv.injective
+  exact ((T.associatorPorts X Y Z).equiv.apply_symm_apply _).trans
+    (T.associatorPorts_inr X Y Z b).symm
+
+attribute [local simp] associatorPorts_symm_inl associatorPorts_symm_inrl
+  associatorPorts_symm_inrr
+
+/-- The opposite hexagon transports A,B,C to C,A,B, from
+A⊗(B⊗C) to (C⊗A)⊗B, using inverse associators. -/
+theorem hexagonReversePorts (A C D : SignedInterface B) :
+    (((T.associatorPorts A C D).symm).trans
+      (T.symmetryPorts (T.tensorObj A C) D)).trans
+      (T.associatorPorts D A C).symm =
+    ((T.tensorPortIso (PortIso.refl A) (T.symmetryPorts C D)).trans
+      (T.associatorPorts A D C).symm).trans
+      (T.tensorPortIso (T.symmetryPorts A D) (PortIso.refl C)) := by
+  apply PortIso.ext_equiv
+  intro b
+  obtain ⟨c,rfl⟩ := (T.tensorPortEquiv A (T.tensorObj C D)).surjective b
+  cases c with
+  | inl c => simp [PortIso.trans, PortIso.refl]
+  | inr c =>
+    obtain ⟨d,rfl⟩ := (T.tensorPortEquiv C D).surjective c
+    cases d <;> simp [PortIso.trans, PortIso.refl]
+
+theorem hexagonReverse_arrow (A C D : SignedInterface B) :
+    Tagged.compose
+      (Tagged.compose (T.associatorPorts A C D).symm.arrow
+        (T.symmetryPorts (T.tensorObj A C) D).arrow)
+      (T.associatorPorts D A C).symm.arrow =
+    Tagged.compose
+      (Tagged.compose (T.tensorArrow (Tagged.identity A) (T.symmetryPorts C D).arrow)
+        (T.associatorPorts A D C).symm.arrow)
+      (T.tensorArrow (T.symmetryPorts A D).arrow (Tagged.identity C)) := by
+  rw [← PortIso.refl_arrow A, ← PortIso.refl_arrow C,
+    ← T.tensorPortIso_arrow, ← T.tensorPortIso_arrow,
+    PortIso.arrow_trans, PortIso.arrow_trans, PortIso.arrow_trans, PortIso.arrow_trans,
+    T.hexagonReversePorts]
+
+
 end Coherence
 
 open CategoryTheory
