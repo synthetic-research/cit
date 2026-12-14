@@ -1,0 +1,68 @@
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.RingTheory.Derivation.Basic
+
+/-!
+# Trace of a differentiated matrix power
+
+Entrywise derivation is not scalar differentiation of a commuting
+matrix variable. Cyclic invariance of trace is what permits collecting
+all terms. The strengthened identity with an extra power avoids an
+explicit expansion into a sum of noncommuting matrix products.
+-/
+
+namespace Contraction
+namespace MatrixVariation
+
+universe u v w
+variable {n : Type u} {R : Type v} {S : Type w}
+variable [Fintype n] [DecidableEq n] [CommRing R] [CommRing S] [Algebra R S]
+
+/-- The entrywise Leibniz rule for matrix multiplication. -/
+theorem map_derivation_mul (D : Derivation R S S) (A B : Matrix n n S) :
+    (A * B).map D = A * B.map D + A.map D * B := by
+  apply Matrix.ext
+  intro i j
+  change D (∑ k, A i k * B k j) =
+    (∑ k, A i k * D (B k j)) + (∑ k, D (A i k) * B k j)
+  rw [map_sum, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [D.leibniz]
+  simp only [smul_eq_mul, mul_comm (B k j) (D (A i k))]
+
+/-- A scalar derivation commutes with taking the trace of a matrix. -/
+theorem derivation_trace (D : Derivation R S S) (A : Matrix n n S) :
+    D A.trace = (A.map D).trace := by
+  simp [Matrix.trace, map_sum]
+
+/-- Strengthened trace identity with an additional power of the
+undifferentiated matrix. The proof uses cyclic invariance, not
+commutation of a matrix with its entrywise derivative. -/
+theorem trace_mul_map_derivation_pow (D : Derivation R S S) (M : Matrix n n S)
+    (a b : Nat) :
+    (M ^ a * (M ^ (b + 1)).map D).trace =
+      (b + 1) • (M ^ (a + b) * M.map D).trace := by
+  induction b generalizing a with
+  | zero => simp
+  | succ b ih =>
+    rw [pow_succ M (b + 1), map_derivation_mul, mul_add, Matrix.trace_add]
+    have h₁ : (M ^ a * (M ^ (b + 1) * M.map D)).trace =
+        (M ^ (a + (b + 1)) * M.map D).trace := by
+      rw [← mul_assoc, ← pow_add]
+    have h₂ : (M ^ a * ((M ^ (b + 1)).map D * M)).trace =
+        (b + 1) • (M ^ (a + (b + 1)) * M.map D).trace := by
+      rw [Matrix.trace_mul_cycle', ← pow_succ', ih (a + 1)]
+      rw [show a + 1 + b = a + (b + 1) by omega]
+    rw [h₁, h₂, succ_nsmul, add_comm]
+
+/-- Derivative of the trace of a positive matrix power over any
+commutative algebra. No division by its exponent is used here. -/
+theorem derivation_trace_pow_succ (D : Derivation R S S) (M : Matrix n n S)
+    (b : Nat) :
+    D (M ^ (b + 1)).trace = (b + 1) • (M ^ b * M.map D).trace := by
+  rw [derivation_trace]
+  simpa only [pow_zero, one_mul, Nat.zero_add] using
+    trace_mul_map_derivation_pow D M 0 b
+
+end MatrixVariation
+end Contraction
