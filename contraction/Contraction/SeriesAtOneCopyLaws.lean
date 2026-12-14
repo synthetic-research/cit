@@ -15,7 +15,7 @@ namespace SeriesAtOne
 namespace ConstantProbes
 
 universe v
-variable {B : Type v} [DecidableEq B]
+variable {B : Type v}
 
 /-- A singleton identity clause, with exactly the expected type. -/
 theorem singleton_identity_bound (y : B) :
@@ -25,6 +25,8 @@ theorem singleton_identity_bound (y : B) :
       SignedInterface.HomBound ((Y y).tagged 0) ((Y y).tagged 1) a.symbol a.sign := by
   exact Tagged.wireClause_bound (Y y) 0 1 ⟨y,Finset.mem_singleton_self y⟩
 
+
+variable [DecidableEq B]
 
 /-- The left counit, with its actual outer unitor. -/
 theorem delta_left_counit (T : TensorPorts B) (y : B) :
@@ -58,7 +60,6 @@ theorem delta_left_counit (T : TensorPorts B) (y : B) :
     [Item.literal ⟨.neg,p (0,y),.var 0⟩,
      Item.literal ⟨.pos,p (1,T.right y),.var 0⟩] = _
   rw [hfix,hy]
-  rfl
 
 /-- The right counit, with its actual outer unitor. -/
 theorem delta_right_counit (T : TensorPorts B) (y : B) :
@@ -92,7 +93,6 @@ theorem delta_right_counit (T : TensorPorts B) (y : B) :
     [Item.literal ⟨.neg,p (0,y),.var 0⟩,
      Item.literal ⟨.pos,p (1,T.left y),.var 0⟩] = _
   rw [hfix,hy]
-  rfl
 
 
 /-- The canonical four-literal residual for a three-output fan. -/
