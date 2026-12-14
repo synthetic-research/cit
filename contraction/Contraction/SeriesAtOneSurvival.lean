@@ -49,8 +49,9 @@ theorem source_weight_le_executeIndexed [DecidableEq Symbol]
   unfold executeIndexed
   rw [← hw]
   exact ENNReal.le_tsum
-    (a := (⟨c,hr⟩ : {k : Execution P A .closed //
-      Configuration.mk (Execution.resolvent P A .closed k) = Configuration.mk (P i)}))
+    (f := fun k : {k : Execution P A .closed //
+      Configuration.mk (Execution.resolvent P A .closed k) = Configuration.mk (P i)} =>
+      groupoidWeight w (Execution.rep P A .closed k.1)) ⟨c,hr⟩
 
 /-- Coefficientwise survival in the canonical extended series. -/
 theorem coefficient_le_execute [DecidableEq Symbol]
