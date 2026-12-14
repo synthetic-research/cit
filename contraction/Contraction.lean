@@ -45,3 +45,4 @@ import Contraction.SeriesAtOneWireExpansion
 import Contraction.SeriesAtOneWireIso
 import Contraction.SeriesAtOneWireClass
 import Contraction.SeriesAtOneCategory
+import Contraction.SeriesAtOneTensorPorts
