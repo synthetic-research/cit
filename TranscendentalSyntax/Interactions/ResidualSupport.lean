@@ -44,7 +44,6 @@ theorem Admissible.unselected_literal_survives (h : δ.Admissible P A)
     ⟨mem_occurrences_of_item_eq_some hi, he⟩, ?_⟩
   simp only [hi, Option.map_some, Item.rename, Item.subst]
 
-
 /-- The same survival statement, expressed at the source-index level. -/
 theorem Admissible.unselected_source_literal_survives (h : δ.Admissible P A)
     {i : ι} (hi : i ∈ δ.instances) {a : Literal Symbol}
@@ -63,6 +62,8 @@ theorem Admissible.unselected_source_literal_survives (h : δ.Admissible P A)
 end Interaction
 
 namespace Clause
+
+universe v
 
 /-- Substitution and permutation cannot erase the symbol of a literal. -/
 theorem InstanceOf.literal_symbol_survives {Symbol : Type v}
