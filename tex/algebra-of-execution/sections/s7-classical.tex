@@ -26,8 +26,8 @@ itself, the degree $n$, and as weight the coefficient of $z^n K$ in $S$
 (Section~\ref{sec:execution}). By Theorem~\ref{thm:correspondence} and
 Corollary~\ref{cor:closure-forgets},
 \begin{leftdisplay}
-S_A = \sum_{[\Gamma]} \frac{w(\Gamma) \, z^{\deg\Gamma}}{\lvert\Aut
-  \Gamma\rvert} \, r(\Gamma),
+S_A = \sum_{[\Gamma]} \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \,
+  z^{n(\Gamma)} \, r(\Gamma),
 \end{leftdisplay}
 summed over the classes of the accepted interactions of this programme on
 $A$: the connected and solvable interactions that are complete on $A$, in
@@ -225,8 +225,9 @@ theorem it suffices that $\int \phi^a \bar\phi^{\bar a} \,
 d\mathcal{N}_1 = \delta_{a \bar a} \, a!$, the moment computed above.
 \end{proof}
 
-Theorem~\ref{thm:goi-wick} is Wick's theorem for complex pairs. So
-execution under completeness is the logarithm of a Gaussian integral, which
+Theorem~\ref{thm:goi-wick} is Wick's theorem for complex pairs. So, on
+ground configurations, execution under completeness is the logarithm of a
+Gaussian integral, which
 physicists call the free energy, and Theorem~\ref{thm:correspondence} is its
 expansion over the connected Feynman graphs, each weighted by the inverse
 order of its group of automorphisms: instances are the vertices, links the
@@ -237,7 +238,8 @@ theorem: for disjoint $A$ and $B$, Corollary~\ref{thm:tower}(3) integrates
 over the locations on $A$ and then over those on $B$. With variables, a
 matching no longer contributes a product over its pairs, since two solvable
 pairs can form an unsolvable matching (Example~\ref{ex:each-not-both}), and
-the expectation is a Gaussian integral only in the ground case.
+the proof of Theorem~\ref{thm:goi-wick}, which multiplies the counts at the
+locations, does not extend.
 
 Table~\ref{classical:tab-physics} lists what corresponds to what. In its
 first group of rows the correspondence is a theorem of this paper, for
@@ -339,7 +341,8 @@ so $(1 - \Omega_{AA})^{-1} = \sum_{m \ge 0} \Omega_{AA}^m$ and
 $\log\det(1 - \Omega_{AA})$ are well defined.
 
 \begin{theorem}[Determinant and execution formula]\label{thm:goi-det}
-For a series of edges $S$ and a set of symbols $A$,
+For a series of edges $S$ (Definition~\ref{def:goi-edges}) and a set of
+symbols $A$,
 \begin{leftdisplay}
 S_A &= -\log\det(1 - \Omega_{AA}) \, [\,]
   + \sum_{\lambda, \lambda' \in U_\partial} \Omega^\partial_{\lambda
@@ -387,31 +390,15 @@ Linking the head of one instance to the tail of another is a partial
 injection on the instances, so a connected interaction runs along one cycle
 or one chain; an automorphism preserves this order, so it is a rotation of a
 cycle that keeps its sequence of clauses, and the rotations that do form a
-cyclic group of order $d$, as for the walks above. The details are in
+cyclic group of order $d$, as for the walks above. So the classes of cycles
+with $k$ instances are the orbits of the rotations on the closed sequences
+of $k$ clauses through $U_A$, the groupoid weight of a class is $1/k$ times
+the sum of the weights of its sequences, and the cycles contribute
+$\trace(\Omega_{AA}^k)/k$ times $[\,]$. The paths from $\lambda$ to
+$\lambda'$ with $k \ge 2$ instances contribute the entry of $\Omega_{\partial
+A} \Omega_{AA}^{k-2} \Omega_{A\partial}$ at $(\lambda, \lambda')$, times
+$[\lambda^-, \lambda'^+]$. The proofs are in
 Appendix~\ref{classical:proofs}.
-
-\begin{proof}[Proof of Theorem~\ref{thm:goi-det}]
-The clauses of $S$ are the pairs $(n, [\lambda^-, \lambda'^+])$ such that
-$z^n$ has a nonzero coefficient in $\Omega_{\lambda\lambda'}$. By the
-correspondence, as at the start of this section, $S_A$ is the sum of
-$w(\Gamma) z^{\deg \Gamma} r(\Gamma) / \lvert\Aut\Gamma\rvert$ over the
-classes of the interactions of Lemma~\ref{lem:goi-cycles-paths}.
-\emph{Cycles.} The cycles with $k$ instances have the sequences of clauses
-$(n_j, [\lambda_j^-, \lambda_{j+1}^+])_{j \in \mathbb{Z}/k}$ with all
-$\lambda_j \in U_A$. By the lemma their classes are the orbits of the
-rotations, and $\lvert\Aut\Gamma\rvert$ is the order of a stabiliser, $k$
-divided by the size of the orbit. So they contribute $1/k$ times the sum
-over all such sequences, which is $\trace(\Omega_{AA}^k)/k$ times $[\,]$.
-\emph{Paths.} The classes of paths with $k$ instances from $\lambda$ to
-$\lambda'$ are the sequences $(n_j, [\lambda_j^-, \lambda_{j+1}^+])_{1 \le j
-\le k}$ with $\lambda_1 = \lambda$, $\lambda_{k+1} = \lambda'$ and
-$\lambda_2, \dots, \lambda_k \in U_A$. They contribute
-$(\Omega_{\partial\partial})_{\lambda\lambda'} [\lambda^-, \lambda'^+]$ for
-$k = 1$ and $(\Omega_{\partial A} \Omega_{AA}^{k-2}
-\Omega_{A\partial})_{\lambda\lambda'} [\lambda^-, \lambda'^+]$ for $k \ge
-2$. Summing over $k$, with $\sum_{k \ge 1} \trace(\Omega_{AA}^k)/k = -\log
-\det(1 - \Omega_{AA})$, gives the theorem.
-\end{proof}
 
 \begin{example}[A two-cycle]\label{ex:goi-loop}
 For $A = \{\sy a, \sy b\}$ and
@@ -584,7 +571,8 @@ one graph to the other. So each shared vertex needs one symbol for each
 direction of passage.
 
 \begin{definition}[Encoding]\label{def:goi-encoding}
-A finite set $\mathfrak{D}$ of graded graphs with disjoint sets of edges is
+A finite set $\mathfrak{D}$ of graded graphs
+(Definition~\ref{def:goi-graded}) with disjoint sets of edges is
 \emph{without triple vertices} when no vertex lies in three of its graphs.
 The \emph{sides} of a vertex $v$ are the graphs of $\mathfrak{D}$ that
 contain it, and the \emph{outside} $\outside$ when there is only one: every
@@ -839,7 +827,7 @@ is, $m(x) = -c_1 \log(1 - x)$.
 
 The proof, in Appendix~\ref{classical:proofs}, tests the hypothesis on $k$
 parallel edges from $v$ to $v'$, of small weights $w_1, \dots, w_k$,
-against one edge back of weight $1$. The alternating circuits are then the
+against one edge back of weight $1$. The alternating 1-circuits are then the
 primitive words over $k$ letters up to rotation, and after merging there is
 one circuit, of weight $w_1 + \dots + w_k$. Both sides are power series in
 the $w_i$, and the coefficients of $w_1 \cdots w_k$ are $(k - 1)! \, c_1$,
@@ -912,8 +900,8 @@ $-\log\det(1 - \omega_{\widehat F} \omega_{\widehat G})$, for operator
 \bottomrule
 \end{tabular}
 \caption{Seiller's interaction graphs and execution. Each row is proved in
-this section, for graded graphs, and at $z = 1$ for graphs in Seiller's
-sense.}
+this section: for graded graphs, and at $z = 1$ for graphs in Seiller's
+sense, except the last two rows, which are proved for finite graphs.}
 \label{classical:tab-goi}
 \end{table}
 
@@ -949,7 +937,7 @@ write $S_{B,R} := \log \E_{B,R}[e^S]$, and
 \E^\hbar_{B,R} := \cp_{B,R} \, e^{\hbar \D_B}, \qquad
   S^\hbar_{B,R} := \hbar \log \E^\hbar_{B,R}\bigl[e^{S/\hbar}\bigr],
 \end{leftdisplay}
-with $S^\hbar_{B,O} := S^\hbar_{B,\Req(O)}$ for a set of obligations $O$;
+with $S^\hbar_{B,O} := S^\hbar_{B,\Req(O)}$ for a set of expressions $O$;
 under completeness on $\Alg$, $S^\hbar_B := \hbar \log \cp_B e^{\hbar \D_B}
 e^{S/\hbar}$. The \emph{cycle rank} of an interaction $\Gamma$ is its number
 of links minus its number of instances, plus one:
@@ -957,8 +945,8 @@ of links minus its number of instances, plus one:
 b(\Gamma) := \lvert M_\Gamma \rvert - \lvert V_\Gamma \rvert + 1.
 \end{leftdisplay}
 For a programme $X$ and a set of symbols $B$, the programme $X^\hbar_B$ is
-the residual programme $X_B$ with the weight of each class $\kappa$
-multiplied by $\hbar^{b(\delta_\kappa)}$.
+the execution $X_B$ with the weight of each interaction $\Gamma$ multiplied
+by $\hbar^{b(\Gamma)}$.
 \end{definition}
 
 The operator $e^{\hbar\D_B}$ keeps the degree in $z$, since $\D_B$ does, and
@@ -967,17 +955,18 @@ z\series{\Lam}$, and $S^\hbar_{B,R}$ is defined. When $\Gamma$ is
 connected, $b(\Gamma)$ is the first Betti number of its link graph, which
 has the instances as vertices and one edge for each link; so $b(\Gamma) \ge
 0$, since a connected graph with $m$ vertices has at least $m - 1$ edges.
-Isomorphisms keep instances and links, hence the cycle rank, so $X^\hbar_B$
-is defined as $X_B$ is. Dividing $S$ by $\hbar$ gives each instance the
+Isomorphisms keep instances and links, hence the cycle rank, so the new
+weights are equal on isomorphic interactions, and $X^\hbar_B$ is a programme
+as $X_B$ is. Dividing $S$ by $\hbar$ gives each instance the
 factor $\hbar^{-1}$, whatever its degree; replacing $z$ by $z/\hbar$ would
 do the same only when every degree is $1$.
 
 \begin{proposition}[Loop expansion]\label{prop:loop-expansion}
-Let $X$ be a programme with finitely many indices of each degree, $B$ a set
-of symbols and $O$ a set of obligations. Then
+Let $X$ be a programme finite in each degree, $B$ a set of symbols and $O$
+a set of expressions. Then
 \begin{leftdisplay}
 \mu(X)^\hbar_{B,O} = \sum_{[\Gamma]} \hbar^{b(\Gamma)} \,
-  \frac{w(\Gamma) \, z^{\deg \Gamma}}{\lvert\Aut\Gamma\rvert} \,
+  \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
   \res(\Gamma),
 \end{leftdisplay}
 summed over the classes of $\Igr_{B,O}(X)$. So $\mu(X)^\hbar_{B,\ob(X)} =
@@ -1004,7 +993,7 @@ and
 By Proposition~\ref{prop:flow-interactions} for $X/\hbar$ and a formal
 parameter $\tau$, $\log(e^{\tau\D_B} e^{\mu(X/\hbar)})$ is the sum of
 $\tau^{\lvert M_\Gamma\rvert} \, w(\Gamma) \, \hbar^{-\lvert V_\Gamma\rvert}
-\, z^{\deg\Gamma} \res(\Gamma) / \lvert\Aut\Gamma\rvert$ over the classes of
+\, z^{n(\Gamma)} \res(\Gamma) / \lvert\Aut\Gamma\rvert$ over the classes of
 the connected, solvable interactions over $X$ on $B$, and $\cp_{B,\Req(O)}$
 keeps those complete relative to $O$. In each degree in $z$ both sides are
 polynomials in $\tau$, and substituting $\hbar$ for $\tau$, a homomorphism
@@ -1077,10 +1066,10 @@ the lemma follows by taking logarithms (Appendix~\ref{classical:proofs}).
 \leavevmode
 \begin{enumerate}
 \item Corollaries~\ref{cor:series-laws}(1) and~(2), \ref{cor:independent}
-  and~\ref{cor:staging} hold for the loop-graded execution, under the same
-  hypotheses.
-\item Let $X$ and $Y$ be programmes with finitely many indices of each
-  degree, $A$ and $B$ sets of symbols, and let $Y$ satisfy (P1) and (P2)
+  and~\ref{cor:staging} hold for the loop-graded execution
+  (Definition~\ref{def:loop-graded}), under the same hypotheses.
+\item Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$
+  sets of symbols, and let $Y$ satisfy (P1) and (P2)
   relative to $X$ and $A$. Then
   \begin{leftdisplay}
   \mu\bigl((X^\hbar_A + Y)^\hbar_B\bigr)
@@ -1094,10 +1083,11 @@ The map $\Theta$ multiplies each configuration by a nonzero scalar, so it
 keeps the configurations, labels and occurrences of a series, and with them
 the hypotheses of each law; by Lemma~\ref{lem:rescaling} each law for the
 loop-graded execution is $\Theta^{-1}$ applied to the same law for the
-rescaled series. In part~(2), by (P2) the obligations of $Y$ change no
-requirement of the labels of $X$, so the first stage is the same relative
-to $\ob(X)$ and to all the obligations, as in the proof of
-Theorem~\ref{thm:weighted-staging} (Appendix~\ref{classical:proofs}).
+rescaled series. In part~(2), by (P2) the obligations of $Y$ add no
+requirement on $A$ to the labels of $X$, so the first stage is the same
+relative to $\ob(X)$ and to all the obligations, as in the proof of
+Theorem~\ref{thm:weighted-staging}; the details are in
+Appendix~\ref{classical:proofs}.
 
 \paragraph{Genus.}\label{rem:genus}
 Getzler and Kapranov keep the same parameter. In the proof of their
@@ -1117,15 +1107,15 @@ of genus $g$; with weights in $\field$ every vertex has genus $0$, and the
 power is the cycle rank. Corollary~\ref{cor:loop-staging}(2) has the
 bookkeeping of their morphisms of labelled graphs, which give each vertex
 the genus of its inverse image \cite[(2.13)]{GetzlerKapranov1998}: the
-programme $X^\hbar_A$ gives the clause of each class $\delta$ the factor
+programme $X^\hbar_A$ gives each interaction $\delta$ the factor
 $\hbar^{b(\delta)}$, and cycle ranks add up as genera do. The expansion
 of~\PaperI\ (its definition ``Expansion'') replaces each instance $v$ of an
-interaction $\Delta$ over $X_A + Y$ of an index $\kappa(v)$ of $X_A$ by a
-copy of $\delta_{\kappa(v)}$, so the link graph of $\Delta$ is that of the
-expansion $E(\Delta)$ with each of these copies contracted to one vertex,
-and $b(E(\Delta)) = b(\Delta) + \sum_v b(\delta_{\kappa(v)})$, over these
-instances $v$, since links and instances add up. What unification adds is
-solvability, which is not a product over the links
+interaction $\Delta$ over $X_A + Y$ whose object is an interaction
+$\delta_v$ of $X_A$ by a copy of $\delta_v$, so the link graph of $\Delta$
+is that of the expansion $E(\Delta)$ with each of these copies contracted
+to one vertex, and $b(E(\Delta)) = b(\Delta) + \sum_v b(\delta_v)$, over
+these instances $v$, since links and instances add up. What unification
+adds is solvability, which is not a product over the links
 (Example~\ref{ex:each-not-both}), and the staging of the grading through
 it.
 % status: by hand, the count in the paper
@@ -1162,10 +1152,11 @@ level and the cycles around $\sy a$ and $\sy b$ one loop
 
 Without variables, then, execution is Gaussian integration: contraction is a
 Laplacian, the completeness projection evaluates at zero, and the
-correspondence is the expansion over Feynman graphs. On configurations of
-two literals it computes the determinant and the execution formula of the
-geometry of interaction, and Seiller's associativity, trefoil property and
-adjunction are instances of staging; the loop grading separates the two
+correspondence is the expansion over Feynman graphs. On edges, ground
+configurations of two literals of opposite signs, it computes the
+determinant and the execution formula of the geometry of interaction, and
+Seiller's associativity, trefoil property and adjunction are instances of
+staging; the loop grading separates the two
 parts, at tree level and at one loop. What unification adds to these
 classical identities is solvability, and staging through it. The next
 section places these results among the sources.

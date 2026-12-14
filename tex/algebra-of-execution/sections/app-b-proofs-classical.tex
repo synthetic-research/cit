@@ -34,6 +34,30 @@ Proposition~7 \cite{Seiller2012IGM}. Isomorphisms respect $\to$ and the
 clauses, which gives the last statement.
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:goi-det}]
+The clauses of $S$ are the pairs $(n, [\lambda^-, \lambda'^+])$ such that
+$z^n$ has a nonzero coefficient in $\Omega_{\lambda\lambda'}$. By the
+correspondence, as at the start of Section~\ref{sec:goi}, $S_A$ is the sum
+of
+$w(\Gamma) z^{n(\Gamma)} r(\Gamma) / \lvert\Aut\Gamma\rvert$ over the
+classes of the interactions of Lemma~\ref{lem:goi-cycles-paths}.
+\emph{Cycles.} The cycles with $k$ instances have the sequences of clauses
+$(n_j, [\lambda_j^-, \lambda_{j+1}^+])_{j \in \mathbb{Z}/k}$ with all
+$\lambda_j \in U_A$. By the lemma their classes are the orbits of the
+rotations, and $\lvert\Aut\Gamma\rvert$ is the order of a stabiliser, $k$
+divided by the size of the orbit. So they contribute $1/k$ times the sum
+over all such sequences, which is $\trace(\Omega_{AA}^k)/k$ times $[\,]$.
+\emph{Paths.} The classes of paths with $k$ instances from $\lambda$ to
+$\lambda'$ are the sequences $(n_j, [\lambda_j^-, \lambda_{j+1}^+])_{1 \le j
+\le k}$ with $\lambda_1 = \lambda$, $\lambda_{k+1} = \lambda'$ and
+$\lambda_2, \dots, \lambda_k \in U_A$. They contribute
+$(\Omega_{\partial\partial})_{\lambda\lambda'} [\lambda^-, \lambda'^+]$ for
+$k = 1$ and $(\Omega_{\partial A} \Omega_{AA}^{k-2}
+\Omega_{A\partial})_{\lambda\lambda'} [\lambda^-, \lambda'^+]$ for $k \ge
+2$. Summing over $k$, with $\sum_{k \ge 1} \trace(\Omega_{AA}^k)/k = -\log
+\det(1 - \Omega_{AA})$, gives the theorem.
+\end{proof}
+
 \begin{lemma}\label{lem:goi-graded}
 For graded graphs $F$ and $G$, only finitely many alternating paths and
 1-circuits have a weight of order at most $n$, for each $n$; so $F \exe G$
@@ -117,7 +141,7 @@ $F, G, H \in \mathfrak{D}$, and the inherited encoding of
 $\mathfrak{D}_{FG}$, we have $A_{(F \exe G) H} = A_{FH} \cup A_{GH}$, and
 $\enc H$ is the same in both encodings.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper (Appendix B)
 
 \begin{proof}
 No vertex lies in $F$, $G$ and $H$, so $V(F \exe G) \cap V(H) = (V(F) \cap
@@ -230,7 +254,8 @@ on $\Lam_{L_X}$, since a projection reads only the requirement of the labels
 present, and $e^{\hbar\D_A}$ maps $\series{\Lam_{L_X}}$ into itself; so
 $\mu(X)^\hbar_{A,\ob(X)} = \mu(X)^\hbar_{A,O}$. By (P1), $\mu(Y)$ has no
 occurrence on $A$, and the labels of $X + Y$ lie in $O$, so they are in the
-full regime for every selection (Lemma~\ref{lem:regimes-source}(1)).
+full regime, hence in the covering regime, for every set of symbols and
+$\Req(O)$ (Lemma~\ref{lem:regimes-source}(1)).
 Corollary~\ref{cor:series-laws}(1) relative to $O$, which holds for the
 loop-graded execution by~(1), gives $(\mu(X)^\hbar_{A,O} +
 \mu(Y))^\hbar_{B,O} = (\mu(X) + \mu(Y))^\hbar_{A \cup B,O}$.

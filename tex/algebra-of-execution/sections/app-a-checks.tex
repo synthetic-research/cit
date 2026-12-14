@@ -30,8 +30,7 @@ truncated at a degree $N$; the expectation and the execution $\log
 \E_{B,O}[e^S]$; and, under completeness, the fusion bracket and the
 recursion of Corollary~\ref{cor:recursion}. The \emph{enumeration side}
 computes the right side of Theorem~\ref{thm:correspondence} for a programme
-with trivial groups, from Definitions~\ref{def:interaction}
-and~\ref{def:residual-programme}. For every multiset of indices of total
+with trivial groups, from Definition~\ref{def:interaction}. For every multiset of indices of total
 degree at most $N$, it lists the instances, renamed apart, and the matchings
 on $B$ that link every required occurrence, and keeps the connected ones.
 It sorts them into isomorphism classes, as orbits of the bijections between
@@ -119,9 +118,9 @@ C5 & Propositions~\ref{prop:order-two} and~\ref{prop:laws} on $\Alg$:
   $\D_A \D_B = \D_B \D_A$; $\cp_A \D_B = \D_B \cp_A$ for disjoint $A$ and
   $B$; $\D_A(F G) = \D_A(F) \, G$ for $G$ free of $A$; the identity of
   order two; the derivation rule of the fusion bracket, each on 150 random
-  elements; and $\D_A [\,] = 0$. & 3\\
+  elements; and $\D_A \emptyconf = \zs$. & 3\\
 C6 & Theorem~\ref{thm:flow}(3) and Corollary~\ref{cor:recursion} under
-  completeness: $\cp_A \sum_k \Flow^{(k)} = S_A$, with $\Flow^{(k)} = 0$
+  completeness: $\cp_A \sum_k \Flow^{(k)} = S_A$, with $\Flow^{(k)} = \zs$
   beyond the bound on $k$, on 162 series, 130 of them with a nonzero fusion
   bracket $\fus{S}{S}_A$. & 5\\
 C7 & Section~\ref{sec:goi}. Two graphs: the coefficient of $[\,]$ is the
@@ -187,9 +186,10 @@ L4 & Theorem~\ref{thm:correspondence} for labelled programmes: 9 programmes
   labels possibly outside it; 161, 161 and 169 of them have a class with a
   nontrivial automorphism group. & 5\\
 L5 & Theorem~\ref{thm:weighted-staging} for $A \subseteq B$ and $Y$ free of
-  $A$, with $O = \ob(X + Y)$: $\mu((X_A + Y)_B) = \mu((X + Y)_B) =
-  (\mu(X)_{A,O} + \mu(Y))_{B,O}$, and the series of $X_A$ is the execution
-  of $\mu(X)$ on $A$ relative to $\ob(X)$ and to $O$, as its proof uses.
+  $A$, with $O = \ob(X + Y)$ fixed when series are executed:
+  $\mu((X_A + Y)_B) = \mu((X + Y)_B) = (\mu(X)_A + \mu(Y))_B$; and
+  $\mu(X_A)$ is the execution of $\mu(X)$ on $A$ relative to $\ob(X)$, and
+  also relative to $O$, as its proof uses.
   600 random pairs, half of them built to interact on $B \setminus A$, and
   150 more to degree $6$; 102 and 29 of them have an accepted interaction
   that joins $Y$ to a clause of $X_A$ of degree at least $2$. & 6\\

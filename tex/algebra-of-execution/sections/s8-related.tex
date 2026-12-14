@@ -4,8 +4,9 @@
 % ===========================================================================
 
 Which parts of this algebra were known, and in what form? Without
-variables the formula is classical, and on configurations of two literals
-it is the geometry of interaction (Section~\ref{sec:goi}). The sources of
+variables the formula is classical, and on edges, configurations of two
+ground literals of opposite signs, it is the geometry of interaction
+(Section~\ref{sec:goi}). The sources of
 transcendental syntax state laws of composition, but without weights.
 
 % ---------------------------------------------------------------------------
@@ -140,8 +141,6 @@ over graphs \cite[\S15.4]{Costello2007}. A clause may have two expressions
 or fewer, and here the degree in $z$ does that work. Their parameter
 $\hbar$ counts the genus of a graph; restored here, it counts the cycle rank
 of an interaction, and the grading stages (Section~\ref{sec:goi-loops}).
-Kaufmann and Ward's Feynman categories unify operads and their relatives
-\cite{KaufmannWard2017}; we have not compared the algebra with them.
 
 \paragraph{Groupoids, species and symmetry factors.}
 Groupoid cardinality explains the weights $1/\lvert\Aut\Gamma\rvert$
@@ -227,8 +226,7 @@ is an operation of the algebra:
 \end{itemize}
 Three results carry this reading. The correspondence
 (Theorem~\ref{thm:correspondence}) says that executing the series of a
-programme with finitely many clauses of each degree gives the series of its
-residual programme, for every set of obligations and every group of
+programme finite in each degree gives the series of its execution, for every set of obligations and every group of
 symmetries of the clauses. The exact conditions
 (Theorem~\ref{thm:classification} and Corollary~\ref{cor:staging-monoid}(3))
 say when the laws of composition hold: staging exactly in the covering
@@ -260,13 +258,12 @@ on programmes for which it is decidable (Corollary~\ref{cor:has-class}). On
 a class of interactions of positive weight, execution commutes with
 grounding exactly when the class has no hidden parameter, and on the sets of
 degrees and residuals it always commutes (Section~\ref{sec:grounding}). The
-counts of an execution, by degree and by the characters of the groups, are
-computed by the same three steps read on the cycle index, with the
+cycle index of an execution is computed by the same three steps, with the
 plethystic exponential and logarithm and the twisted expectation
-(Theorem~\ref{thm:cycle-index}); the cycle index gives the characters, not
-the groups. Without variables, execution is a Gaussian integral; on
-configurations of two literals it is the determinant and the execution
-formula of the geometry of interaction, whose associativity, trefoil
+(Theorem~\ref{thm:cycle-index}); it gives the characters of the execution,
+not the groups of its classes. Without variables, execution is a Gaussian integral; on
+edges it is the determinant and the execution formula of the geometry of
+interaction, whose associativity, trefoil
 property and adjunction are instances of staging; and restoring Costello's
 parameter $\hbar$ grades execution by the cycle ranks of interactions,
 compatibly with staging, and separates the execution formula from the
@@ -304,7 +301,8 @@ Several questions remain open.
   theory (Table~\ref{classical:tab-physics}) is a theorem in its first rows
   and a reading in the others. We have not compared the algebra with
   categorical frameworks for operations, such as Kaufmann and Ward's
-  Feynman categories \cite{KaufmannWard2017}, nor with the identification
+  Feynman categories, which unify operads and their relatives
+  \cite{KaufmannWard2017}, nor with the identification
   of indices in matrix and tensor models, which may be a partial
   counterpart of substitution.
 \end{itemize}
