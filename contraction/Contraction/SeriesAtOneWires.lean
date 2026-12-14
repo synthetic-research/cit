@@ -198,7 +198,7 @@ theorem leafCut_has_centre (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
     (h : δ.Accepted (Sum.elim P Q) A .closed)
     (hcross : ∀ l ∈ δ.links, (IsCentre δ l.1.inst ∧ ¬ IsCentre δ l.2.inst) ∨
       (IsCentre δ l.2.inst ∧ ¬ IsCentre δ l.1.inst))
-    (hrequired : ∀ j, ∃ p a, (Q j)[p]? = some (Item.literal a) ∧ A a.symbol) :
+    (hrequired : ∀ j, ∃ (p : ℕ) (a : Literal Symbol), (Q j)[p]? = some (Item.literal a) ∧ A a.symbol) :
     ∃ n, n < δ.instances.length ∧ IsCentre δ n := by
   have hlen := List.length_pos_iff.2 h.admissible.nonempty
   let i := δ.instances[0]'hlen
@@ -229,7 +229,7 @@ theorem leafCut_star (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
     (hQ : ∀ i j a b, Item.literal a ∈ Q i → Item.literal b ∈ Q j →
       A a.symbol → ¬ a.Complementary b)
     (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k)
-    (hrequired : ∀ j, ∃ p a, (Q j)[p]? = some (Item.literal a) ∧ A a.symbol) :
+    (hrequired : ∀ j, ∃ (p : ℕ) (a : Literal Symbol), (Q j)[p]? = some (Item.literal a) ∧ A a.symbol) :
     ∃ c, c < δ.instances.length ∧ IsCentre δ c ∧
       ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n) := by
   have hcross := leafCut_crossing P Q A h.admissible hP hQ
