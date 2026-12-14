@@ -315,10 +315,12 @@ theorem spectrum_eq_of_commute_nilpotent_sub {K R : Type*}
     constructor
     · intro ha
       have hh := hnil.isUnit_add_left_of_commute ha hA
-      convert hh using 1 <;> abel
+      convert hh using 1
+      abel
     · intro hb
       have hh := hnil.neg.isUnit_add_left_of_commute hb hB.neg_left
-      convert hh using 1 <;> abel
+      convert hh using 1
+      abel
   exact not_congr hu
 
 end Spectral
