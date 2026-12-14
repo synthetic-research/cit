@@ -341,5 +341,77 @@ theorem embeddedSeries_add (e : B ↪ B) (S T : SeriesAtOne B)
     embeddedSeries_of_agreement e p T U hT hp, portSeries_add]
 
 
+
+/-- An embedding and a commuting permutation act in either order
+on a finite-supported series. The permutation extending the
+embedding on the transported bound is a conjugate of the original
+finite extension. -/
+theorem embeddedSeries_commute [DecidableEq B] (e : B ↪ B) (p : Equiv.Perm B)
+    (S : SeriesAtOne B) (U : Finset B)
+    (hS : SignedSupport S (fun s _ => s ∈ U))
+    (hcomm : ∀ s, e (p s) = p (e s)) :
+    embeddedSeries e (portSeries p S) = portSeries p (embeddedSeries e S) := by
+  obtain ⟨q, hq, he⟩ := embeddedSeries_eq_portSeries e S U hS
+  let q' := (p.symm.trans q).trans p
+  have hS' : SignedSupport (portSeries p S) (fun s _ => s ∈ U.map p.toEmbedding) := by
+    intro C hC a ha
+    have hh := portSeries_signedSupport p S _ hS C hC a ha
+    exact Finset.mem_map.2 ⟨p.symm a.symbol, hh, p.apply_symm_apply _⟩
+  have hq' : ∀ s ∈ U.map p.toEmbedding, q' s = e s := by
+    intro s hs
+    obtain ⟨b, hb, rfl⟩ := Finset.mem_map.1 hs
+    change p (q (p.symm (p b))) = e (p b)
+    rw [p.symm_apply_apply, hq b hb, hcomm]
+  rw [embeddedSeries_of_agreement e q' _ _ hS' hq', he,
+    portSeries_comp, portSeries_comp]
+  have hperm : p.trans q' = q.trans p := by
+    ext s
+    change p (q (p.symm (p s))) = p (q s)
+    rw [p.symm_apply_apply]
+  rw [hperm]
+
+/-- Tensor embeddings affect only the base coordinate; composition's
+fresh-copy transport affects only the outer source/target tag. -/
+theorem embeddedSeries_tag [DecidableEq B] (e : B ↪ B) (p : Equiv.Perm ℕ)
+    (S : SeriesAtOne (ℕ × B)) (U : Finset (ℕ × B))
+    (hS : SignedSupport S (fun s _ => s ∈ U)) :
+    embeddedSeries (liftPortEmbedding e) (portSeries (Tagged.tagPerm p) S) =
+      portSeries (Tagged.tagPerm p) (embeddedSeries (liftPortEmbedding e) S) :=
+  embeddedSeries_commute (liftPortEmbedding e) (Tagged.tagPerm p) S U hS (fun _ => rfl)
+
+/-- Mapping an interface and tagging it commute at the level of
+its cut set. -/
+theorem mapped_tagged_ports (e : B ↪ B) (X : SignedInterface B) (i : ℕ) :
+    (X.tagged i).ports.map (liftPortEmbedding e) = ((X.mapPorts e).tagged i).ports := by
+  ext s
+  constructor
+  · intro hs
+    obtain ⟨b, hb, he⟩ := Finset.mem_map.1 hs
+    have hm := (SignedInterface.mem_tagged_ports X i b).1 hb
+    have ht := congrArg (fun x : ℕ × B => x.1) he
+    have hbase := congrArg (fun x : ℕ × B => x.2) he
+    change b.1 = s.1 at ht
+    change e b.2 = s.2 at hbase
+    exact (SignedInterface.mem_tagged_ports (X.mapPorts e) i s).2
+      ⟨ht.symm.trans hm.1, Finset.mem_map.2 ⟨b.2, hm.2, hbase⟩⟩
+  · intro hs
+    obtain ⟨ht, hb⟩ := (SignedInterface.mem_tagged_ports (X.mapPorts e) i s).1 hs
+    obtain ⟨b, hb, he⟩ := Finset.mem_map.1 hb
+    exact Finset.mem_map.2 ⟨(i, b),
+      (SignedInterface.mem_tagged_ports X i (i,b)).2 ⟨rfl, hb⟩,
+      Prod.ext ht.symm he⟩
+
+/-- All heads of an arrow are in its two finite interface copies. -/
+theorem arrow_finite_heads {X Y : SignedInterface B} {i j : ℕ}
+    (F : SignedInterface.Program (X.tagged i) (Y.tagged j))
+    (U : Finset (ℕ × B))
+    (hX : (X.tagged i).ports ⊆ U) (hY : (Y.tagged j).ports ⊆ U) :
+    SignedSupport F.1 (fun s _ => s ∈ U) := by
+  intro C hC a ha
+  rcases F.2 C hC a ha with hx | hy
+  · exact hX (SignedInterface.dual_allows_mem hx)
+  · exact hY (SignedInterface.allows_mem hy)
+
+
 end SeriesAtOne
 end Contraction
