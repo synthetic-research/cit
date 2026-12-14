@@ -201,7 +201,7 @@ theorem accepted_has_centre {ι : Type u} {Symbol : Type v}
   have hex : ∃ i, i ∈ δ.instances := by
     cases he : δ.instances with
     | nil => exact False.elim (hδ.admissible.nonempty he)
-    | cons i is => exact ⟨i, by simp [he]⟩
+    | cons i is => exact ⟨i, List.mem_cons_self ..⟩
   obtain ⟨i, hi⟩ := hex
   obtain ⟨a, ha, hlink⟩ := hforced i (hnot i hi)
   obtain ⟨n, hn', he⟩ := List.mem_iff_getElem.mp hi
