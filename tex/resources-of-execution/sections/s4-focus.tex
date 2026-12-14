@@ -220,9 +220,10 @@ $t'_{i_j} \eqd t'$, in its own variables, so the cycle is solvable exactly
 when $(t, t')$ is an instance of every flow that it uses. Its residual is
 then $[L^n]$, the plain terms of its probe instances.
 
-An isomorphism of cycles that sends the $j$-th flow instance to the $k$-th
-sends, following the links at the positions of $\sy b^+$ and of $\sy a^+$,
-each next instance to the next instance; so it is a rotation by $k - j$,
+An isomorphism of cycles that sends the $j$-th flow instance to the
+$j'$-th sends, following the links at the positions of $\sy b^+$ and of
+$\sy a^+$, each next instance to the next instance; so it is a rotation by
+$j' - j$,
 and it keeps the indices exactly when the two words $i_1 \cdots i_n$ agree
 after that rotation. Hence the classes of cycles with $n$ flow instances
 correspond to the words up to rotation, and the automorphisms of a cycle
@@ -246,15 +247,15 @@ is finite exactly when $r\, \gw{u}(t, t') < 1$. With a plain term in it, a
 probe also reads whether the pair is related at all. The \emph{marked
 test} of a ground pair is
 \begin{leftdisplay}
-m_{t, t'} := [\sy a^+(t), \sy b^-(t'), \sy c],
+\mathrm{mk}_{t, t'} := [\sy a^+(t), \sy b^-(t'), \sy c],
 \end{leftdisplay}
 with a symbol $\sy c$ as its plain term. By the proposition,
 \begin{leftdisplay}
-m_{t, t'} \circ u = u(\emptyconf)\, \emptyconf + \sum_{n \ge 1}
+\mathrm{mk}_{t, t'} \circ u = u(\emptyconf)\, \emptyconf + \sum_{n \ge 1}
   \frac{\gw{u}(t, t')^n}{n}\, [\sy c^n],
 \end{leftdisplay}
 where $[\sy c^n]$ has $n$ items $\sy c$. The coefficient of $[\sy c]$ is
-$\gw{u}(t, t')$, so $m_{t, t'} \circ u$ has a clause other than
+$\gw{u}(t, t')$, so $\mathrm{mk}_{t, t'} \circ u$ has a clause other than
 $\emptyconf$ exactly when $(t, t') \in \gr(u)$, whatever the weights.
 
 % ---------------------------------------------------------------------------
@@ -281,10 +282,10 @@ Let the weights lie in $[0, \infty]$.
 \item \emph{Marked tests are fully abstract.} Two finite flat points $u$
   and $v$ have the same ground support exactly when $\zs \circ u$ and $\zs
   \circ v$ are both $\zs$ or both not, and, for every ground pair $(t, t')$,
-  the configuration $[\sy c]$ is a clause of both $m_{t, t'} \circ u$ and
-  $m_{t, t'} \circ v$ or of neither. By~(1), points with the same ground
-  support then give outcomes with the same ground support against every
-  test, and in every context of $\Prog$.
+  the configuration $[\sy c]$ is a clause of both $\mathrm{mk}_{t, t'}
+  \circ u$ and $\mathrm{mk}_{t, t'} \circ v$ or of neither. By~(1), points
+  with the same ground support then give outcomes with the same ground
+  support against every test, and in every context of $\Prog$.
   \proofsitemlabel{focus:ground-2}
 \item \emph{Canonical bases.} Let $u$ and $v$ be finite flat points. Then
   $\gr(u) \subseteq \gr(v)$ exactly when every flow of $u$ is an instance
@@ -318,9 +319,9 @@ with substitutions, and in $\Prog$ a composite is a sum followed by an
 execution and a tensor is a sum.
 
 (2) By Proposition~\ref{focus:reverse-probe}, as computed above, $[\sy c]$
-is a clause of $m_{t, t'} \circ u$ exactly when $(t, t') \in \gr(u)$; and
-$\zs \circ u = u(\emptyconf)\, \emptyconf$. These facts determine $\gs(u)$,
-and $\gs(u)$ determines them.
+is a clause of $\mathrm{mk}_{t, t'} \circ u$ exactly when $(t, t') \in
+\gr(u)$; and $\zs \circ u = u(\emptyconf)\, \emptyconf$. These facts
+determine $\gs(u)$, and $\gs(u)$ determines them.
 
 (3) If every flow of $u$ is an instance of a flow of $v$, every ground pair
 of a flow of $u$ is one of a flow of $v$. Conversely, let $E$ be a flow of
@@ -440,34 +441,41 @@ $(t, t')$ is an instance of $E'$, so $\gw{u}(t, t') = \infty =
 \gw{N(u)}(t, t')$. Otherwise the flows of which $(t, t')$ is an instance
 are the same in $u$ and in $N(u)$, with the same weights.
 
-(2) Let $T$ be the finite set of the flows of $u$ and of $v$, with $u(E) =
-0$ for a flow $E$ of $T$ that is not a flow of $u$, and likewise for $v$.
-For $E \in T$ let $(t_E, t'_E)$ be the ground pair of $E^\sharp$, with
-symbols that occur in no flow of $T$. By Lemma~\ref{focus:fresh}(1), the
-flows of $T$ of which $(t_E, t'_E)$ is an instance are those above $E$, so
+(2) Let $\mathcal{E}$ be the finite set of the flows of $u$ and of $v$,
+with $u(E) = 0$ for a flow $E$ of $\mathcal{E}$ that is not a flow of $u$,
+and likewise for $v$. For $E \in \mathcal{E}$ let $(t_E, t'_E)$ be the
+ground pair of $E^\sharp$, with symbols that occur in no flow of
+$\mathcal{E}$. By Lemma~\ref{focus:fresh}(1), the flows of $\mathcal{E}$ of
+which $(t_E, t'_E)$ is an instance are those above $E$, so
 \begin{leftdisplay}
-\gw{u}(t_E, t'_E) = \sum_{E' \in T,\ E \preceq E'} u(E') =: u^{\uparrow}(E),
+\gw{u}(t_E, t'_E) = \sum_{E' \in \mathcal{E},\ E \preceq E'} u(E') =:
+  u^{\uparrow}(E),
 \end{leftdisplay}
 and likewise for $v$; the hypothesis gives $u^{\uparrow} = v^{\uparrow}$ on
-$T$. Let $K$ be the set of the $E \in T$ with $u^{\uparrow}(E) = \infty$.
-If $E \preceq E'$, then $u^{\uparrow}(E) \ge u^{\uparrow}(E')$, so $T
-\setminus K$ is closed upwards. On $T \setminus K$ all the weights $u(E')$
-are finite, and
+$\mathcal{E}$. Let $\mathcal{E}_\infty$ be the set of the $E \in
+\mathcal{E}$ with $u^{\uparrow}(E) = \infty$, and $\mathcal{E}_{<\infty} :=
+\mathcal{E} \setminus \mathcal{E}_\infty$. If $E \preceq E'$, then
+$u^{\uparrow}(E) \ge u^{\uparrow}(E')$, so $\mathcal{E}_{<\infty}$ is
+closed upwards. On $\mathcal{E}_{<\infty}$ all the weights $u(E')$ are
+finite, and
 \begin{leftdisplay}
-u(E) = u^{\uparrow}(E) - \sum_{E' \in T,\ E \prec E'} u(E')
+u(E) = u^{\uparrow}(E) - \sum_{E' \in \mathcal{E},\ E \prec E'} u(E')
 \end{leftdisplay}
-determines $u$ on $T \setminus K$ from $u^{\uparrow}$, by induction from
-the maximal elements down; so $u = v$ on $T \setminus K$. Each $E \in T$ is
-a flow of $u$ or of $v$, so it is a flow of both when $E \notin K$. A
-maximal element $E$ of $K$ has $u^{\uparrow}(E) = \infty$, while every $E'
-\succ E$ lies outside $K$ and has a finite weight; so $u(E) = \infty$, and
-likewise $v(E) = \infty$. Every other element of $K$ lies strictly below a
-maximal one, so it is masked in $u$ and in $v$ if it is a flow of them.
-Conversely, a flow of weight $\infty$ lies in $K$, so a masked flow lies
-strictly below an element of $K$, and is not a maximal element of $K$ or
-an element of $T \setminus K$. Hence $N(u)$ and $N(v)$ both consist of the
-maximal elements of $K$, with the weight $\infty$, and of the elements of
-$T \setminus K$, with their common finite weights.
+determines $u$ on $\mathcal{E}_{<\infty}$ from $u^{\uparrow}$, by induction
+from the maximal elements down; so $u = v$ on $\mathcal{E}_{<\infty}$. Each
+$E \in \mathcal{E}$ is a flow of $u$ or of $v$, so each $E \in
+\mathcal{E}_{<\infty}$ is a flow of both. A maximal element $E$ of
+$\mathcal{E}_\infty$ has $u^{\uparrow}(E) = \infty$, while every $E' \succ
+E$ lies in $\mathcal{E}_{<\infty}$ and has a finite weight; so $u(E) =
+\infty$, and likewise $v(E) = \infty$. Every other element of
+$\mathcal{E}_\infty$ lies strictly below a maximal one, so it is masked in
+$u$ and in $v$ if it is a flow of them. Conversely, a flow of weight
+$\infty$ lies in $\mathcal{E}_\infty$, so a masked flow lies strictly below
+an element of $\mathcal{E}_\infty$, and is neither a maximal element of
+$\mathcal{E}_\infty$ nor an element of $\mathcal{E}_{<\infty}$. Hence
+$N(u)$ and $N(v)$ both consist of the maximal elements of
+$\mathcal{E}_\infty$, with the weight $\infty$, and of the elements of
+$\mathcal{E}_{<\infty}$, with their common finite weights.
 \end{proof}
 
 The theorem needs infinitely many symbols. If the arguments could use the
@@ -526,10 +534,10 @@ read.
 
 The tests of \PaperIII\ may have plain terms, which no link touches and
 which survive into the outcome. Which foci look at them? For a
-configuration $E$, let $e(E)$ be $E$ with its plain terms deleted. For a
+configuration $E$, let $E^{\circ}$ be $E$ with its plain terms deleted. For a
 series $\sigma$ let
 \begin{leftdisplay}
-\er\, \sigma &:= \sum_E \sigma(E)\, e(E), &
+\er\, \sigma &:= \sum_E \sigma(E)\, E^{\circ}, &
 \pf\, \sigma &:= \sum_{E \text{ without plain terms}} \sigma(E)\, E.
 \end{leftdisplay}
 The \emph{erasure} $\er$ deletes the plain terms of each clause and adds up
@@ -627,7 +635,7 @@ whether other clauses appear, depends only on the ground relation:
 
 \begin{lemma}[Marked support]\label{focus:marked-support}
 Let $u$ and $v$ be finite flat points with $\gr(u) = \gr(v)$, $x$ any test
-of $R$, and $k \ge 0$. Then $x \circ u_{\fl}$ has a clause with $k$ items
+of $R$, and $n \ge 0$. Then $x \circ u_{\fl}$ has a clause with $n$ items
 exactly when $x \circ v_{\fl}$ has one. In particular $(x \circ
 u_{\fl})(\emptyconf) > 0$ exactly when $(x \circ v_{\fl})(\emptyconf) > 0$,
 and $x \circ u_{\fl}$ has a clause other than $\emptyconf$ exactly when $x
@@ -650,7 +658,7 @@ links. Every link joins a flow instance to a test instance, so the
 equations stay solvable, with the same values on the test instances and
 the matching substitution on each new instance. The new interaction is
 connected and accepted, its residual again consists of the plain terms of
-the test instances, so it has $k$ items, and its weight is nonzero.
+the test instances, so it has $n$ items, and its weight is nonzero.
 Exchange $u$ and $v$ for the converse.
 \end{proof}
 
@@ -743,7 +751,7 @@ Proposition~\ref{focus:reverse-probe} and the rule (X3) again,
 \bigl(r\, [\sy a^+(t), \sy b^-(t')] + d\, \emptyconf\bigr) \circ u &=
   \Bigl(u(\emptyconf) + d + \sum_{n \ge 1} \frac{(r\, \gw{u}(t,
   t'))^n}{n}\Bigr)\, \emptyconf,\\
-\bigl(m_{t, t'} + \emptyconf\bigr) \circ u &= \bigl(u(\emptyconf) +
+\bigl(\mathrm{mk}_{t, t'} + \emptyconf\bigr) \circ u &= \bigl(u(\emptyconf) +
   1\bigr)\, \emptyconf + \sum_{n \ge 1} \frac{\gw{u}(t, t')^n}{n}\,
   [\sy c^n].
 \end{leftdisplay}
@@ -784,8 +792,8 @@ outcome, as every literal is linked and no item is left; so it passes $\Fe$
 exactly when it passes $\Fone$, and the argument for $\Fone$ applies.
 
 $\Fset$: the test $\zs$ passes exactly when $u(\emptyconf) > 0$, and the
-test $m_{t, t'} + \emptyconf$ exactly when $\gw{u}(t, t') = 0$; so $\gr(u)
-= \gr(v)$.
+test $\mathrm{mk}_{t, t'} + \emptyconf$ exactly when $\gw{u}(t, t') = 0$;
+so $\gr(u) = \gr(v)$.
 
 \emph{The two foci.} The table gives $\Fone$ and $\Fe$ the same normal
 form, so the same equivalence. Against $u$ with $u(\emptyconf) = 0$, the

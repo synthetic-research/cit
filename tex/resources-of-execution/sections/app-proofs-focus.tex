@@ -78,15 +78,16 @@ likewise in $t'$.
 We prove Theorem~\ref{thm:scanner}, with the notation of
 Section~\ref{comp:scanner}. In each of the records $\rec{enter}_i(t, t')$,
 $\rec{turn}_i(t, t')$ and $\rec{done}_i(t, t')$, the focus $t$ lies at the
-depth $2D + i + 3$ and the context $t'$ at the depth $2D - 2i + 3$. Let
-$B_i := (D - i)(3D + 3i - 1)/2$, a whole number, since $D - i$ and $3D +
-3i - 1$ do not have the same parity. A term $\sy{pad}^n(t)$ has $2n +
-\size{t}$ nodes. So a record has, besides its focus and its context, three
-pairs, its phase symbol, the $2B_i + 1$ nodes of $\rec{bl}_i$, and $2(2D +
-i) + 2(2D - 2i)$ nodes of padding:
+depth $2D + i + 3$ and the context $t'$ at the depth $2D - 2i + 3$. The
+exponent $(D - i)(3D + 3i - 1)/2$ in $\rec{bl}_i$ is a whole number, since
+$D - i$ and $3D + 3i - 1$ do not have the same parity. A term
+$\sy{pad}^n(t)$ has $2n + \size{t}$ nodes. So a record has, besides its
+focus and its context, three pairs, its phase symbol, the $(D - i)(3D + 3i
+- 1) + 1$ nodes of $\rec{bl}_i$, and $2(2D + i) + 2(2D - 2i)$ nodes of
+padding:
 \begin{leftdisplay}
-\size{\rec{enter}_i(t, t')} &= c_i + \size{t} + \size{t'}, &
-c_i &:= 3D^2 - 3i^2 + 7D - i + 5,
+\size{\rec{enter}_i(t, t')} &= \xi_i + \size{t} + \size{t'}, &
+\xi_i &:= 3D^2 - 3i^2 + 7D - i + 5,
 \end{leftdisplay}
 and the same for the other two phases. In a frame $\rec{lf}_i(t, t')$, the
 outer context $t'$ lies at the depth $2$ and the subtree $t$ at the depth
@@ -99,15 +100,16 @@ $\rec{enter}_i((y_0, y_1), y_2)$ and $\rec{enter}_{i+1}(y_0,
 4$ and $y_2$ at the depth $2D - 2i + 3$. Indeed, on the right the context
 $\rec{lf}_i(y_1, y_2)$ lies at the depth $2D - 2(i + 1) + 3 = 2D - 2i + 1$,
 so $y_2$ lies at $2D - 2i + 3$ and $y_1$ at $2D - 2i + 1 + 3i + 3$. The two
-arguments have $c_i + 4$ and $c_{i+1} + 1 + (6i + 7)$ nodes, which are
-equal, since $c_{i+1} = c_i - 6i - 4$. The flows up left, down right and up
-right have arguments of the same shapes: other phase symbols, the frame
+arguments have $\xi_i + 4$ and $\xi_{i+1} + 1 + (6i + 7)$ nodes, which
+are equal, since $\xi_{i+1} = \xi_i - 6i - 4$. The flows up left, down
+right and up right have arguments of the same shapes: other phase symbols,
+the frame
 $\rec{rf}_i$ in place of $\rec{lf}_i$, or $y_0$ and $y_1$ exchanged. The
 leaf, the entry and the exit have the same record shape on both sides. So
 all the flows are balanced and size-preserving, with the ranks stated. The
-arguments of the flows down and up at the level $0$ have $c_0 + 4 = 3D^2 +
-7D + 9$ nodes, the most; those of the leaf have $c_D + 2 = 6D + 7$, and
-those of the entry and of the exit $c_0 + 2$.
+arguments of the flows down and up at the level $0$ have $\xi_0 + 4 =
+3D^2 + 7D + 9$ nodes, the most; those of the leaf have $\xi_D + 2 = 6D +
+7$, and those of the entry and of the exit $\xi_0 + 2$.
 
 \emph{Ground runs.} A \emph{step} is a pair of ground terms that is a
 ground instance of the pair of arguments of one of the $4D + 1$ flows down,
@@ -121,14 +123,14 @@ or $\sy{right}$ at the head of the context. Each flow is balanced, so its
 left argument fixes the values of all its variables. The left argument of
 the exit, $\rec{done}_0(y_0, \sy{stop})$, has the phase symbol
 $\sy{done}_0$, which no left argument of a flow down, up or leaf has. Let
-$\ell_k := 5 \cdot 2^k - 4$, so that $\ell_0 = 1$ and $\ell_{k+1} = 2\ell_k
-+ 4$. A ground term is \emph{full to depth} $k$ when it has a pair at each
-of its addresses of length less than $k$.
+$\kappa_n := 5 \cdot 2^n - 4$, so that $\kappa_0 = 1$ and $\kappa_{n+1} =
+2\kappa_n + 4$. A ground term is \emph{full to depth} $n$ when it has a
+pair at each of its addresses of length less than $n$.
 
 \emph{Claim.} Let $i \le D$, and let $T$ and $C$ be ground terms.
 \begin{enumerate}
 \item[(a)] If $T$ is full to depth $D - i$, the run from $\rec{enter}_i(T,
-  C)$ reaches $\rec{done}_i(T, C)$ after exactly $\ell_{D-i}$ steps, and
+  C)$ reaches $\rec{done}_i(T, C)$ after exactly $\kappa_{D-i}$ steps, and
   each term strictly between is a record at a level above $i$ or the
   record $\rec{turn}_i(T, C)$.
 \item[(b)] If not, each term of the run from $\rec{enter}_i(T, C)$ after
@@ -136,26 +138,26 @@ of its addresses of length less than $k$.
 \end{enumerate}
 
 \emph{Proof of the claim,} by induction on $D - i$. At $i = D$, the leaf
-gives the step to $\rec{done}_D(T, C)$, and $\ell_0 = 1$; and every term is
+gives the step to $\rec{done}_D(T, C)$, and $\kappa_0 = 1$; and every term is
 full to depth $0$. Let $i < D$. If $T$ is not a pair, no flow applies to
 $\rec{enter}_i(T, C)$. Let $T = (T_0, T_1)$. The flow down left gives the
 step to $\rec{enter}_{i+1}(T_0, \rec{lf}_i(T_1, C))$. If $T_0$ is not full
 to depth $D - i - 1$, the induction ends the argument. Otherwise, after
-$\ell_{D-i-1}$ steps through records at levels above $i$, the run reaches
+$\kappa_{D-i-1}$ steps through records at levels above $i$, the run reaches
 $\rec{done}_{i+1}(T_0, \rec{lf}_i(T_1, C))$. The flow up left gives the
 step to $\rec{turn}_i(T, C)$, and the flow down right the step to
 $\rec{enter}_{i+1}(T_1, \rec{rf}_i(T_0, C))$. If $T_1$ is not full to depth
 $D - i - 1$, the induction ends the argument. Otherwise, after
-$\ell_{D-i-1}$ more steps, the run reaches $\rec{done}_{i+1}(T_1,
+$\kappa_{D-i-1}$ more steps, the run reaches $\rec{done}_{i+1}(T_1,
 \rec{rf}_i(T_0, C))$, and the flow up right gives the step to
-$\rec{done}_i(T, C)$: in all, $2\ell_{D-i-1} + 4 = \ell_{D-i}$ steps.
+$\rec{done}_i(T, C)$: in all, $2\kappa_{D-i-1} + 4 = \kappa_{D-i}$ steps.
 
 \emph{No run returns to its first term.} For a level $i$ and a ground
 term $C$, let the \emph{pending work} $\operatorname{pend}_i(C)$ be $0$ if
 $i = 0$, and for $i \ge 1$
 \begin{leftdisplay}
 \operatorname{pend}_i(C) := \begin{cases}
-\ell_{D-i} + 3 + \operatorname{pend}_{i-1}(C') & \text{if } C =
+\kappa_{D-i} + 3 + \operatorname{pend}_{i-1}(C') & \text{if } C =
   \rec{lf}_{i-1}(T, C'),\\
 1 + \operatorname{pend}_{i-1}(C') & \text{if } C = \rec{rf}_{i-1}(T,
   C'),\\
@@ -166,18 +168,19 @@ where the ground terms $T$ and $C'$ are determined by $C$. The
 \emph{potential} of a record adds its own work to the pending work of its
 context:
 \begin{leftdisplay}
-\operatorname{pot}(\rec{enter}_i(T, C)) &:= \ell_{D-i} +
+\operatorname{pot}(\rec{enter}_i(T, C)) &:= \kappa_{D-i} +
   \operatorname{pend}_i(C), \\
-\operatorname{pot}(\rec{turn}_i(T, C)) &:= \ell_{D-i-1} + 2 +
+\operatorname{pot}(\rec{turn}_i(T, C)) &:= \kappa_{D-i-1} + 2 +
   \operatorname{pend}_i(C) \qquad (i < D), \\
 \operatorname{pot}(\rec{done}_i(T, C)) &:= \operatorname{pend}_i(C).
 \end{leftdisplay}
 Every step lowers the potential by exactly $1$, whatever the terms in it:
-down left from $\ell_{D-i} + \operatorname{pend}_i(C)$ to $2\ell_{D-i-1} +
-3 + \operatorname{pend}_i(C)$; up left from $\ell_{D-i-1} + 3 +
-\operatorname{pend}_i(C)$ to $\ell_{D-i-1} + 2 + \operatorname{pend}_i(C)$;
-down right from there to $\ell_{D-i-1} + 1 + \operatorname{pend}_i(C)$; up
-right from $1 + \operatorname{pend}_i(C)$ to $\operatorname{pend}_i(C)$;
+down left from $\kappa_{D-i} + \operatorname{pend}_i(C)$ to
+$2\kappa_{D-i-1} + 3 + \operatorname{pend}_i(C)$; up left from
+$\kappa_{D-i-1} + 3 + \operatorname{pend}_i(C)$ to $\kappa_{D-i-1} + 2 +
+\operatorname{pend}_i(C)$; down right from there to $\kappa_{D-i-1} + 1 +
+\operatorname{pend}_i(C)$; up right from $1 + \operatorname{pend}_i(C)$ to
+$\operatorname{pend}_i(C)$;
 and the leaf from $1 + \operatorname{pend}_D(C)$ to
 $\operatorname{pend}_D(C)$. Potentials are natural numbers, so every run
 is finite, and no run of one step or more returns to its first term.
@@ -195,9 +198,9 @@ in the same way. The entry gives a term $\rec{enter}_0(T, \sy{stop})$, the
 instances between give a run from it, and the last term of the run is the
 left argument of the exit, a record $\rec{done}_0(T', \sy{stop})$, which is
 not the first term. By the claim, $T$ is full to depth $D$, the run reaches
-$\rec{done}_0(T, \sy{stop})$ after $\ell_D$ steps, no term before is a
+$\rec{done}_0(T, \sy{stop})$ after $\kappa_D$ steps, no term before is a
 record with the phase symbol $\sy{done}_0$, and no step leaves it. So the
-path has $\ell_D + 2 = 5 \cdot 2^D - 2$ instances, and the sequence of its
+path has $\kappa_D + 2 = 5 \cdot 2^D - 2$ instances, and the sequence of its
 flows is the one that the claim gives, which is the same for every $T$
 full to depth $D$. So all accepted paths are isomorphic. Conversely, for a
 ground term $T$ full to depth $D$, such as the complete binary tree of
@@ -232,7 +235,7 @@ $E_{\mathrm{fine}}$, a balanced flow of rank $2^D$. For $D = 0$ the path
 is the entry, the leaf and the exit.
 
 \emph{Part (3).} The flows down and up at the level $i$ have arguments of
-$c_i + 4 = 3D^2 - 3i^2 + 7D - i + 9$ nodes, at most $3D^2 + 7D + 9$, and at
+$\xi_i + 4 = 3D^2 - 3i^2 + 7D - i + 9$ nodes, at most $3D^2 + 7D + 9$, and at
 least $\frac{9}{4} D^2$ when $i \le D/2$. So the $4D + 3$ flows have
 $\Theta(D^3)$ nodes in all. At least half the nodes of a term are leaves,
 and an argument has at most three variables, so $\Theta(D^3)$ of the nodes
@@ -278,22 +281,22 @@ clauses of $\sigma$, with one index for each clause $E$, the list of $E$
 and the weight $\sigma(E)$.
 
 For $\er$, let $P^{\mathrm e}$ have the same indices and weights, with the
-list of $e(E)$, obtained from that of $E$ by deleting its plain terms, in
+list of $E^{\circ}$, obtained from that of $E$ by deleting its plain terms, in
 place of that of $E$. It presents $\er\, \sigma$: the weights of its
-indices with a configuration $E'$ add up to $\sum_{e(E) = E'} \sigma(E) =
+indices with a configuration $E'$ add up to $\sum_{E^{\circ} = E'} \sigma(E) =
 (\er\, \sigma)(E')$. So $(\er\, \sigma)_S$ may be computed with
 $P^{\mathrm e}$ (\PaperIII, Lemma ``Three rules'', (X1)). The positions of
-the literals of $e(E)$ are those of $E$ with the plain positions removed,
+the literals of $E^{\circ}$ are those of $E$ with the plain positions removed,
 and links join literals only. So the interactions of $P^{\mathrm e}$
 correspond one to one to those of $P$, with the same instances, links,
 equations, unifiers and isomorphisms. One is connected, solvable, complete
 or accepted exactly when the other is, and their weights and groups agree.
 The unlinked occurrences of an interaction of $P^{\mathrm e}$ are the
 unlinked literal occurrences of the corresponding interaction $\Gamma$ of
-$P$, so its residual is $e(\res(\Gamma))$. Hence
+$P$, so its residual is $\res(\Gamma)^{\circ}$. Hence
 \begin{leftdisplay}
 (\er\, \sigma)_S = \sum_{[\Gamma]} \frac{w(\Gamma)}{|\Aut\Gamma|}\,
-  e(\res(\Gamma)) = \er(\sigma_S),
+  \res(\Gamma)^{\circ} = \er(\sigma_S),
 \end{leftdisplay}
 as $\er$ adds up weights, and sums in $[0, \infty]$ may be regrouped at
 will.
