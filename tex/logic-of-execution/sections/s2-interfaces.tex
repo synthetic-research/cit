@@ -1,3 +1,795 @@
+% ===========================================================================
 \section{The category of interfaces}\label{sec:interfaces}
+% ===========================================================================
 
-Part A writes this section.
+How do series compose? A proof of a sequent $A \vdash B$ is a map from $A$
+to $B$, and proofs compose by cut; if proofs are to be series, series must
+compose too, and composition must have identities. Execution suggests how:
+place two series side by side and execute the symbols they share, so that
+what one of them offers on a symbol the other takes. The smallest example
+shows what an identity must be. Let $\sy a'$ be a copy of a symbol $\sy a$.
+Place the configuration $[\sy a^+(\sy c(y)), \sy d(y)]$, whose plain term
+$\sy d(y)$ takes part in no link, beside the \emph{wire} $[\sy a^-(y), \sy
+a'^+(y)]$, and execute the set $\{\sy a\}$
+(Figure~\ref{interfaces:fig-wire}). An accepted interaction must link the
+two literals with the symbol $\sy a$. Once the variables of the two
+clauses are renamed apart, the variable of the wire becoming $y'$, the
+equation of the link sets $y'$ to $\sy c(y)$, and what is left is
+\[
+  [\sy a'^+(\sy c(y)), \sy d(y)],
+\]
+the first configuration, with its symbol $\sy a$ renamed $\sy a'$. A wire
+passes a literal on, and a sum of wires, one for each symbol, should be an
+identity.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[ts clause=2] (f) at (0, 0) {$\sy a^+(\sy c(y))$
+    \nodepart{two} $\sy d(y)$};
+  \node[ts clause=2] (w) at (4.4, 0) {$\sy a^-(y')$
+    \nodepart{two} $\sy a'^+(y')$};
+  \draw[ts link] (f.one north) to[bend left=28]
+    node[above, ts symbol] {$\sy a$:\ $y' \eqd \sy c(y)$} (w.one north);
+  \node[ts label] at (2.2, -0.85) {executes on $\{\sy a\}$ to $[\sy
+    a'^+(\sy c(y)), \sy d(y)]$};
+\end{tikzpicture}
+\caption{A configuration beside a wire. The one accepted interaction links
+the two literals with the symbol $\sy a$; its equation sets the variable of
+the wire, renamed $y'$, to $\sy c(y)$, and the residual is the
+configuration with its symbol $\sy a$ renamed $\sy a'$.}
+\label{interfaces:fig-wire}
+\end{figure}
+
+Three things threaten this, and each shapes the category built below. With
+the grading of \PaperII, each wire that an interaction uses adds one to its
+degree, so wires can be identities only at $z = 1$. Composing wires with
+wires in a loop forms cycles of every length, whose total weight is
+infinite, so weights must be allowed to be $\infty$. And a wire passes
+every literal on only because execution links every literal on the
+executed symbols: under the structural maximality of the sources,
+inserting a wire changes what execution counts. The outcome is a compact
+closed category, whose objects, the interfaces, are finite sets of symbols
+with one sign each, whose morphisms are series at $z = 1$, and whose
+composition executes the interface that two morphisms share
+(Theorem~\ref{thm:prog}).
+
+% ---------------------------------------------------------------------------
+\subsection{Configurations, series and execution}\label{sec:calculus}
+% ---------------------------------------------------------------------------
+
+We use the calculus of \PaperI\ and the algebra of \PaperII, and recall
+what this paper needs, in their names. Two choices of letters differ from
+theirs: sets of symbols are $R$, $S$ and $Q$, and variables are $y$, $y'$,
+$y_1, \dots$, as the letter $x$ will name tests.
+
+\paragraph{Expressions and configurations.}\label{def:syntax}%
+\label{def:configuration}
+Fix a set $\Sym$ of \emph{symbols}, containing a designated symbol $\nil$,
+and a countably infinite set $\Var$ of \emph{variables}. \emph{Terms} are
+variables, symbols and pairs $(t, t')$ of terms, and for a symbol $\sy a$
+we write $\sy a(t) := (\sy a, t)$; symbols are set upright, as $\sy a$,
+$\sy c$ and $\nil$. A \emph{literal} $\sy a^{+}(t)$ or $\sy a^{-}(t)$ is a
+symbol with a \emph{sign}, $+$ or $-$, applied to a term, its
+\emph{argument}; its symbol is $\sym(\sy a^{\pm}(t)) := \sy a$, and $\sy
+a^{\pm} := \sy a^{\pm}(\nil)$. An \emph{expression} is a literal or a term,
+which is then a \emph{plain term}; a literal is \emph{on} a set of symbols
+$R$ when its symbol lies in $R$, and an expression without variables is
+\emph{ground}. A \emph{substitution} $\theta$ gives each variable $y$ a
+term $y[\theta]$; we write $t[\theta]$ for its value on a term $t$, it
+acts on literals and lists through their terms, and $\theta\theta'$
+applies $\theta$ and then $\theta'$. Signs occur only at the head of a
+literal, so a substitution changes neither the sign nor the symbol of a
+literal, and never turns a plain term into a literal. Two lists of
+expressions are \emph{variants} when one is obtained from the other by
+renaming its variables and permuting its positions. A \emph{configuration}
+is a list up to variants, written $[e_1, \dots, e_n]$ as any of its lists;
+$\emptyconf$ is the empty one, and the \emph{product} $E E'$ of two
+configurations is that of the concatenation of their lists, renamed so as
+to share no variable. Two literals are \emph{complementary}, $\ell \dual
+\ell'$, when they have the same symbol and opposite signs and their
+arguments unify once their variables are renamed apart; each is then a
+\emph{partner} of the other.
+
+A \emph{unifier} of a set of equations $t_k \eqd t'_k$ is a substitution
+$\theta$ with $t_k[\theta] = t'_k[\theta]$ for every $k$, and it is
+\emph{principal} when every unifier is $\theta\theta'$ for some
+substitution $\theta'$. Every finite set of equations that has a unifier
+has a principal one, computed by Robinson's algorithm
+\cite{Robinson1965}, and it can be chosen to touch nothing else.
+
+\begin{fact}[Tidy unifiers]\label{fact:tidy}
+Let a finite set of equations have a unifier, and let $V$ be the set of its
+variables.
+\begin{enumerate}
+\item It has a principal unifier $\theta$ that fixes every variable outside
+  $V$ and whose values $y[\theta]$, for $y \in V$, contain only variables in
+  $V$. Such a principal unifier is \emph{tidy}.
+\item If $\theta$ and $\theta'$ are tidy principal unifiers of it, then
+  $\theta' = \theta\rho$ for a renaming $\rho$ that permutes $V$ and fixes
+  every other variable.
+\end{enumerate}
+\end{fact}
+% status: cited, [II] Tidy unifiers
+
+This is the fact \emph{Tidy unifiers} of \PaperII, which proves it.
+
+\paragraph{Programmes and interactions.}
+How is a family of configurations executed? Copies of its clauses are
+linked, a positive literal to a negative literal with the same symbol, and
+the equations of the links are solved; what is left unlinked, under the
+solution, is the residual.
+
+\begin{definition}[Programmes and interactions]\label{def:interaction}
+A \emph{programme} $P$ gives each of its \emph{indices} $i$ a configuration
+$E_i$, with a fixed list of it, a \emph{degree} $n_i \ge 1$ and a
+\emph{weight} $w_i \in [0, \infty]$; its set of indices may be any set. Let
+$R$ be a set of symbols.
+\begin{enumerate}
+\item An \emph{interaction} $\Gamma$ of $P$ has a finite nonempty set
+  $V_\Gamma$ of \emph{instances} $\gamma$, each with an index $i_\gamma$,
+  and a set $M_\Gamma$ of \emph{links}. An \emph{occurrence} $(\gamma, j)$
+  is a position $j$ of the list of $E_{i_\gamma}$; it holds the expression
+  at $j$ with each variable $y$ renamed $y_\gamma$, so that different
+  instances share no variable. A link is a set of two occurrences of
+  literals with one symbol and opposite signs, and distinct links are
+  disjoint. A link between $\sy a^+(t)$ and $\sy a^-(t')$ gives the
+  \emph{equation} $t \eqd t'$.
+\item $\Gamma$ is \emph{on} $R$ when the symbols of its links lie in $R$;
+  \emph{connected} when any two of its instances are joined by a path of
+  links; \emph{solvable} when its equations have a unifier; \emph{complete
+  on $R$} when every occurrence of a literal on $R$ is linked; and
+  \emph{accepted on $R$} when it is all four.
+\item A solvable $\Gamma$ has the \emph{residual} $\res(\Gamma)$, the
+  configuration of its unlinked occurrences with a principal unifier
+  $\theta_\Gamma$ of its equations applied. Every $\Gamma$ has a
+  \emph{weight} and a \emph{degree},
+  \begin{leftdisplay}
+  w(\Gamma) &:= \prod_{\gamma \in V_\Gamma} w_{i_\gamma}, &
+  \deg\Gamma &:= \sum_{\gamma \in V_\Gamma} n_{i_\gamma},
+  \end{leftdisplay}
+  with $0 \cdot \infty = 0$.
+\item An \emph{isomorphism} $\Gamma \to \Gamma'$ is a bijection from
+  $V_\Gamma$ to $V_{\Gamma'}$ that keeps the index of each instance and
+  carries the links of $\Gamma$ onto those of $\Gamma'$, positions
+  included. A \emph{class} is an isomorphism class $[\Gamma]$, and
+  $\Aut\Gamma$ is the group of the automorphisms of $\Gamma$.
+\item The \emph{execution} of $P$ on $R$ is the programme $P_R$ with one
+  index for each class $[\Gamma]$ of accepted interactions on $R$, with the
+  configuration $\res(\Gamma)$, the degree $\deg\Gamma$ and the weight
+  $w(\Gamma)/|\Aut\Gamma|$, the \emph{weight of the class}.
+\end{enumerate}
+The \emph{sum} $P + T$ of two programmes has the indices of $P$ and those
+of $T$, kept apart.
+\end{definition}
+
+These are the definitions of \PaperI, with its weights, for the programmes
+that \PaperII\ calls weighted plain programmes under completeness: the
+clauses have trivial groups, each list is labelled by itself, and every
+literal on the executed symbols is required, so that an accepted
+interaction links every literal on them. Under completeness the labels play
+no part (\PaperII, Corollary ``Completeness forgets labels''), and we omit
+them; so $\res(\Gamma)$ is what \PaperI\ calls the plain residual. Loops,
+links between two positions of one instance, and parallel links are
+allowed. Another principal unifier changes the residual into a variant
+(Fact~\ref{fact:tidy}), isomorphic interactions have the same residual,
+weight and degree, and an interaction isomorphic to an accepted one is
+accepted (\PaperI, Proposition ``The residual functor''); so $P_R$ is well
+defined. \PaperI\ gives the index of a class the weight $w(\Gamma)$ and
+the group $\Aut\Gamma$ instead; such an index executes as one with the
+trivial group and the weight $w(\Gamma)/|\Aut\Gamma|$ (\PaperII, Corollary
+``Presentation invariance'').
+
+\begin{lemma}[Free action]\label{lem:free-action}
+The automorphism group of a connected interaction acts freely on its
+instances. So $|\Aut\Gamma|$ is at most the number of instances that
+$\Gamma$ has of any index that occurs in it.
+\end{lemma}
+% status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq,
+% Contraction.Interaction.autCard_le, at main 5614c167
+
+\begin{proof}
+An automorphism that fixes an instance fixes its occurrences, hence the
+links at that instance, as each occurrence lies in at most one link, hence
+the instances at their other ends. By connectedness it fixes every
+instance. So an automorphism is determined by the image of one instance,
+which is an instance of the same index.
+\end{proof}
+
+\paragraph{Series.}\label{def:series}\label{def:matching}
+Executing a programme sums over its classes, and \PaperII\ computes the sum
+in an algebra. The \emph{configuration algebra} $\Alg$ is the real vector
+space with the configurations as a basis and the product of configurations
+extended bilinearly, with the unit $\emptyconf$. A \emph{graded series} is
+an element $\sigma = \sum_{n \ge 1} a_n z^n$ of $z\series{\Alg}$, with
+$a_n \in \Alg$; its \emph{clauses} are the pairs $(n, E)$ such that $E$
+has a nonzero coefficient in $a_n$. A programme $P$ with finitely
+many indices of each degree, and finite weights, \emph{presents} the
+graded series
+\[
+  \mu(P) := \sum_i w_i \, z^{n_i} E_i,
+\]
+a finite sum in each degree; and $\mu(P + T) = \mu(P) + \mu(T)$.
+
+\begin{definition}[Execution of graded series]\label{def:execution}
+Let $R$ be a set of symbols. The \emph{completeness projection} $\cp_R$ is
+the linear map on $\Alg$ that keeps a configuration with no literal on $R$
+and sends the others to $0$. The \emph{contraction operator} $\D_R$ sends a
+configuration to the sum of its contractions along its pairs on $R$: a pair
+is two positions of one of its lists that hold a positive and a negative
+literal with one symbol in $R$, whose arguments unify, and the contraction
+removes them and applies a principal unifier of their equation to the
+rest. The \emph{augmentation} $\aug$ sends every configuration to $1$. The
+three maps act on graded series coefficient by coefficient, and the
+\emph{expectation} and the \emph{execution} on $R$ are
+\begin{leftdisplay}
+\E_R[F] &:= \cp_R \, e^{\D_R} F, &
+\sigma_R &:= \log \E_R\bigl[e^{\sigma}\bigr],
+\end{leftdisplay}
+for $F \in \series{\Alg}$ and a graded series $\sigma$.
+\end{definition}
+
+Read from the inside: $e^{\sigma}$ takes copies of clauses, $e^{\D_R}$
+links pairs of literals on $R$ in every possible way, $\cp_R$ keeps the
+outcomes in which every literal on $R$ is linked, and the logarithm keeps
+the connected ones. \PaperII\ makes this reading exact. For a programme $P$
+with finitely many indices of each degree and finite weights, its Theorem
+``Correspondence'' gives
+\[
+  \mu(P)_R = \mu(P_R) = \sum_{[\Gamma]} \frac{w(\Gamma)}{|\Aut\Gamma|} \,
+    z^{\deg\Gamma} \, \res(\Gamma),
+\]
+over the classes of accepted interactions of $P$ on $R$. So the
+coefficient of $z^n E$ in an execution is the total weight of the classes
+of degree $n$ with the residual $E$, and the augmentation of an execution
+gives, in each degree, the total weight of the classes, whatever their
+residuals.
+
+% ---------------------------------------------------------------------------
+\subsection{Series at one}\label{sec:at-one}
+% ---------------------------------------------------------------------------
+
+The identities of the category will be made of wires, and with the grading
+each wire that an interaction uses adds one to its degree
+(Remark~\ref{rem:why-one}). So we evaluate at $z = 1$, and count each class
+by its weight alone. A coefficient may then become infinite, and so may a
+weight.
+
+\begin{definition}[Series at $1$]\label{def:at-one}
+A \emph{series at $1$} $\sigma$ gives each configuration $E$ a weight
+$\sigma(E) \in [0, \infty]$, and we write $\sigma = \sum_E \sigma(E) \, E$.
+Its \emph{clauses} are the configurations of nonzero weight. Series at $1$
+add, and are multiplied by numbers in $[0, \infty]$, configuration by
+configuration, with $0 \cdot \infty = 0$; the \emph{empty series} $\zs$
+has no clause. The \emph{augmentation} of $\sigma$ is $\aug(\sigma) :=
+\sum_E \sigma(E)$, and a \emph{scalar} is a series at $1$ without
+literals. A programme \emph{presents} $\sigma$ when its weights add up to
+those of $\sigma$: $\sum_{i : E_i = E} w_i = \sigma(E)$ for every $E$. A
+graded series $\sigma = \sum_n a_n z^n$ with nonnegative coefficients has
+the \emph{value} $\sigma(1) := \sum_n a_n$ at $z = 1$, a series at $1$. The
+\emph{execution} of a series $\sigma$ at $1$ on a set of symbols $R$ is
+\[
+  \sigma_R := \sum_{[\Gamma]} \frac{w(\Gamma)}{|\Aut\Gamma|} \,
+    \res(\Gamma),
+\]
+over the classes of accepted interactions on $R$ of the programme of the
+clauses of $\sigma$, which has one index for each clause $E$, with the
+weight $\sigma(E)$ and the degree $1$.
+\end{definition}
+
+A sum of terms in $[0, \infty]$ always has a value, so the execution at
+$1$ needs no condition on the number of classes. From now on a series is
+a series at $1$, unless it is called graded. Three rules govern execution,
+and the rest of the paper computes with them.
+
+\begin{lemma}[Three rules]\label{interfaces:rules}\label{lem:at-one}
+Let $\sigma$ and $\tau$ be graded series, or series at $1$, and $R$ and $S$
+sets of symbols.
+\begin{enumerate}
+\item[\textup{(X1)}] $\sigma_R$ may be computed with any programme $P$
+  that presents $\sigma$:
+  \begin{leftdisplay}
+  &\sigma_R = \sum_{[\Gamma]} \frac{w(\Gamma)}{|\Aut\Gamma|} \,
+    z^{\deg\Gamma} \, \res(\Gamma) &&\text{graded},\\
+  &\sigma_R = \sum_{[\Gamma]} \frac{w(\Gamma)}{|\Aut\Gamma|} \,
+    \res(\Gamma) &&\text{at } 1,
+  \end{leftdisplay}
+  over the classes of accepted interactions of $P$ on $R$; at $1$, $P$ may
+  have any set of indices, and weights in $[0, \infty]$. For instance $P$
+  may have one index for each clause. Execution commutes with taking values
+  at $1$: $\sigma_R(1) = (\sigma(1))_R$ for a graded series $\sigma$ with
+  nonnegative coefficients.
+\item[\textup{(X2)}] \emph{Staging}: $\sigma_\emptyset = \sigma$, and
+  $(\sigma_R + \tau)_S = (\sigma + \tau)_{R \cup S}$ when $\tau$ has no
+  literal on $R$.
+\item[\textup{(X3)}] \emph{Independent parts}: $(\sigma + \tau)_{R \cup S}
+  = \sigma_R + \tau_S$ when $R \cap S = \emptyset$, $\sigma$ has no literal
+  on $S$ and $\tau$ none on $R$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper (Appendix C.1), from the graded
+% rules, which are cited: [II] Correspondence, Presentation invariance,
+% Staging under completeness and Independent parts
+
+For graded series the rules are theorems of \PaperII: (X1) is its Theorem
+``Correspondence'' with its Corollary ``Presentation invariance'', (X2) is
+its Corollary ``Staging under completeness'', with $\sigma_\emptyset =
+\sigma$ from its Corollary ``Independent parts'', and (X3) is the latter. At $1$ they follow by one argument
+(Appendix~\ref{interfaces:app-rules}). Each coefficient of $\sigma_R$ is a
+sum, over a set of classes that does not depend on $\sigma$, of products of
+weights divided by the orders of the groups; such sums grow with the
+weights and commute with suprema of directed families. Every series at $1$
+is the supremum of its \emph{truncations}, which keep finitely many of its
+clauses, with their weights capped at a number $N$; and for series with
+finitely many clauses and finite weights, each rule at $1$ is the graded
+rule for the series $\sum_E \sigma(E) \, z E$, evaluated at $z = 1$.
+\PaperII\ proves staging at $1$ in the same way, for programmes with groups
+and obligations (its Corollary ``At one'').
+
+A bijection $\rho$ of the set of symbols \emph{relabels} a series by
+replacing the symbol $\sy a$ of each literal $\sy a^{\pm}(t)$ with
+$\rho(\sy a)$; terms, and the symbols inside them, are left alone.
+Relabelling keeps links, equations, unifiers and isomorphisms of
+interactions, so $(\rho\sigma)_{\rho(R)} = \rho(\sigma_R)$.
+
+% ---------------------------------------------------------------------------
+\subsection{Interfaces and composition}\label{sec:prog}
+% ---------------------------------------------------------------------------
+
+Which series compose, and along what? The wire of the opening takes a
+positive literal with the symbol $\sy a$ and passes it on with the symbol
+$\sy a'$. For it to be an identity, the series before it must offer only
+positive literals with the symbol $\sy a$, and the series after it must
+take only negative literals with the symbol $\sy a'$
+(Remark~\ref{rem:why-one}). So each symbol along which series compose
+carries one sign.
+
+\begin{definition}[Interfaces and the category $\Prog$]\label{def:prog}
+An \emph{interface} $R$ is a finite set of symbols, each with a sign. Its
+\emph{dual} $R^*$ has the opposite signs, $R \otimes S$ is the union of
+two interfaces with no common symbol, and $I := \emptyset$. A series
+\emph{lies on} $R$ when each of its literals has a symbol of $R$ and the
+sign that $R$ gives it. The category $\Prog$ has the interfaces as
+objects, and
+\begin{leftdisplay}
+&\Prog(R, S) &&\text{the series at } 1 \text{ that lie on } R^* \otimes
+  S,\\
+&g \circ f &&:= (f + g)_S \qquad (f \colon R \to S,\ g \colon S \to Q),\\
+&\mathrm{id}_R &&:= \textstyle\sum_{\sy a \in R} \, [\sy a^{\mp}(y),\
+  \sy a'^{\pm}(y)],
+\end{leftdisplay}
+where $\pm$ is the sign that $R$ gives the symbol $\sy a$, and $\sy a'$
+is the copy of $\sy a$ in a relabelled copy $R'$ of $R$. When the interfaces in a
+statement share symbols, all but one of them are replaced by relabelled
+copies, as $R'$ in $\mathrm{id}_R$, and a series is identified with its
+relabellings along these copies. We assume that $\Sym$ is infinite, so
+that every interface has relabelled copies, and symbols outside it.
+\end{definition}
+
+We write $\Prog$ because every series at $1$ is presented by a programme,
+the programme of its clauses. The clauses $[\sy a^{\mp}(y), \sy
+a'^{\pm}(y)]$ of $\mathrm{id}_R$ are the \emph{wires} of $R$, of weight
+$1$. A morphism $f \colon R \to S$ may contain plain terms; its literals on
+$R$ have the signs opposite to those of $R$, and its literals on $S$ the
+signs of $S$. So in $f + g$, the literals of $f$ on $S$ have the signs of
+$S$ and those of $g$ the opposite signs, and every link on $S$ joins a
+literal of $f$ to a literal of $g$.
+
+\begin{theorem}[A compact closed category]\label{thm:prog}
+$\Prog$ is a compact closed category, with the tensor product $R \otimes
+S$ on objects and $f \otimes g := f + g$ on morphisms, the unit $I$ and the
+dual $R^*$. The unit $\mathrm{cup}_R \colon I \to R^* \otimes R$ and the
+counit $\mathrm{cap}_R \colon R \otimes R^* \to I$ of the duality are the
+wires of $\mathrm{id}_R$, which lie on $R^* \otimes R$, the interface of
+both. The scalars $\Sc$ are the scalars of Definition~\ref{def:at-one};
+they compose by addition, and $\mathrm{id}_I = \zs$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+\emph{Composition.} The execution $(f + g)_S$ has no literal on $S$, and
+its other literals are literals of $f$ or of $g$, with their symbols and
+signs, under a substitution; so it lies on $R^* \otimes Q$.
+
+\emph{Associativity.} For $f \colon R \to S$, $g \colon S \to Q$ and $h
+\colon Q \to Q'$, the series $f$ has no literal on $Q$, and $h$ none on
+$S$. By staging~(X2), both $(h \circ g) \circ f = ((g + h)_Q + f)_S$ and
+$h \circ (g \circ f) = ((f + g)_S + h)_Q$ are $(f + g + h)_{S \cup Q}$.
+
+\emph{Identities.} Let $f \colon R \to S$ and $\mathrm{id}_S \colon S \to
+S'$. The literals of $f$ on $S$ have the signs of $S$, those of the wires
+the opposite signs, and each wire has one literal on $S$. So in an
+interaction of $f + \mathrm{id}_S$ on $S$ that is complete on $S$, every
+instance of a wire is linked once, to an instance of a clause of $f$; and
+a connected one consists of one instance of a clause $E$ of $f$ and, for
+each literal of $E$ on $S$, one instance of the wire of its symbol, linked
+to it. Each equation sets the variable of its own wire, so the interaction
+is solvable, and its residual is $E$ with its literals on $S$ relabelled
+to $S'$. It is the only class with this residual, and its only
+automorphism is the identity, by Lemma~\ref{lem:free-action}, since it has
+one instance of the index of $E$. So $\mathrm{id}_S \circ f$ is $f$
+relabelled, with the same weights, infinite ones included; in the same way
+$f \circ \mathrm{id}_R = f$.
+
+\emph{Tensor.} For $f \colon R \to S$, $g \colon S \to Q$, $f' \colon R'
+\to S'$ and $g' \colon S' \to Q'$, independent parts~(X3) gives $(g \otimes
+g') \circ (f \otimes f') = (f + g + f' + g')_{S \cup S'} = (g \circ f)
+\otimes (g' \circ f')$; and $\mathrm{id}_R \otimes \mathrm{id}_S =
+\mathrm{id}_{R \otimes S}$. The associativity, unit and symmetry
+isomorphisms are wires between relabelled copies. By the identity law,
+composing with wires relabels, so these isomorphisms are natural and
+satisfy the coherence conditions, which hold for relabellings.
+
+\emph{Duality.} The two composites of the zigzag identities execute sums of
+wires in which the relabelled copies form paths. By~(X2) and~(X3), the
+copies can be executed one at a time, and each stage composes a wire with a
+wire, which by the identity law is a wire: the composites are identities.
+
+\emph{Scalars.} A series that lies on $I = \emptyset$ has no literal;
+$s' \circ s = (s + s')_\emptyset = s + s'$ by~(X2), and $\mathrm{id}_I$ is
+the empty sum $\zs$.
+\end{proof}
+
+A computation checks the identity laws, the zigzag identities,
+associativity and the tensor product on random morphisms, with the grading
+of Remark~\ref{rem:why-one} (check C9 of Appendix~\ref{app:checks}).
+Composing evaluation with coevaluation shows why the weights must reach
+$\infty$; the example returns in Sections~\ref{sec:observation}
+and~\ref{sec:types}.
+
+\begin{example}[Evaluation after coevaluation]\label{rem:dimension}
+The \emph{dimension} of an interface $R$ is the scalar $\dim R :=
+\mathrm{cap}_R \circ \swap \circ \mathrm{cup}_R$, where $\swap \colon R^*
+\otimes R \to R \otimes R^*$ is the symmetry. Take $R = \{\sy a\}$, with
+the sign $+$. Composing with wires relabels, so $\dim R$ executes on $\{\sy
+a, \sy a'\}$ the two wires
+\[
+  [\sy a^+(y), \sy a'^-(y)] + [\sy a^-(y), \sy a'^+(y)],
+\]
+joined at both ends. In an accepted interaction every instance has both
+its literals linked, each to an instance of the other wire, so the
+interaction is a cycle that alternates the two wires and the two symbols
+(Figure~\ref{interfaces:fig-dimension}). Its equations only identify
+variables, so it is solvable, with the residual $\emptyconf$. For each $d
+\ge 1$ there is one class, the \emph{$d$-fold cover} of the cycle of the
+two wires, with $d$ instances of each. Its automorphisms are its $d$
+rotations: they act transitively on the instances of one wire, and an
+automorphism that fixes an instance is the identity
+(Lemma~\ref{lem:free-action}). So each class weighs $1/d$. The wires of
+different symbols are never linked, so the symbols of a larger interface
+contribute separately, and
+\[
+  \dim R = \sum_{\sy a \in R} \sum_{d \ge 1} \frac{1}{d} \, \emptyconf =
+    \infty \cdot \emptyconf \quad \text{for } R \ne \emptyset,
+  \qquad \dim I = \zs.
+\]
+The three series composed are sums of wires, of weight $1$, and their
+composite has an infinite coefficient. So once the wires are the
+identities, and the unit and counit of the duality, composing series of
+finite weights can produce an infinite weight, and the weights of the
+category must reach $\infty$. With the grading, the $d$-fold cover has
+the degree $2d$, and $\dim R$ becomes $\sum_{\sy a \in R} \sum_{d \ge 1}
+z^{2d}/d \; \emptyconf = -|R| \log(1 - z^2) \, \emptyconf$, finite in
+each degree: the grading keeps every coefficient finite, and loses the
+identities.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % d = 1
+  \node[ts node] (p) at (0, 0.6) {$1$};
+  \node[ts node] (q) at (0, -0.6) {$2$};
+  \draw[ts link] (p) to[bend right=45] node[left, ts symbol] {$\sy a$} (q);
+  \draw[ts link] (p) to[bend left=45] node[right, ts symbol] {$\sy a'$}
+    (q);
+  \node[ts label] at (0, -1.7) {$d = 1$, weight $1$};
+  % d = 2
+  \begin{scope}[xshift=3.6cm]
+    \node[ts node] (a0) at (90:0.85) {$1$};
+    \node[ts node] (a1) at (0:0.85) {$2$};
+    \node[ts node] (a2) at (270:0.85) {$1$};
+    \node[ts node] (a3) at (180:0.85) {$2$};
+    \draw[ts link] (a0) -- node[ts symbol, auto=left] {$\sy a$} (a1);
+    \draw[ts link] (a1) -- node[ts symbol, auto=left] {$\sy a'$} (a2);
+    \draw[ts link] (a2) -- node[ts symbol, auto=left] {$\sy a$} (a3);
+    \draw[ts link] (a3) -- node[ts symbol, auto=left] {$\sy a'$} (a0);
+    \node[ts label] at (0, -1.7) {$d = 2$, weight $\frac12$};
+  \end{scope}
+  % d = 3
+  \begin{scope}[xshift=7.4cm]
+    \foreach \k/\w in {0/1, 1/2, 2/1, 3/2, 4/1, 5/2} {
+      \node[ts node] (b\k) at (90 - 60*\k:0.95) {$\w$};
+    }
+    \foreach \k/\l/\s in {0/1/a, 1/2/a', 2/3/a, 3/4/a', 4/5/a, 5/0/a'} {
+      \draw[ts link] (b\k) -- node[ts symbol, auto=left] {$\sy \s$}
+        (b\l);
+    }
+    \node[ts label] at (0, -1.7) {$d = 3$, weight $\frac13$};
+  \end{scope}
+  \node[ts label] at (10.3, 0) {$\cdots$};
+\end{tikzpicture}
+\caption{The accepted interactions of $\dim\{\sy a\}$, up to isomorphism.
+A node marked $1$ is an instance of the first wire $[\sy a^+(y), \sy
+a'^-(y)]$, one marked $2$ an instance of the second, $[\sy a^-(y), \sy
+a'^+(y)]$, and an edge is a link, marked with its symbol. The $d$-fold cover has $d$ rotations, and $\sum_{d \ge 1} 1/d =
+\infty$.}
+\label{interfaces:fig-dimension}
+\end{figure}
+
+\begin{remark}[Why at one, and why signs]\label{rem:why-one}
+With the grading, each wire used adds $1$ to the degree: in
+$z\series{\Alg}$, $(f + \mathrm{id}_S)_S$ is $f$ relabelled, with the
+degree of each clause raised by its number of literals on $S$. So the
+identity law holds only at $z = 1$. The signs of interfaces are needed too.
+If a series had literals of both signs on a symbol of $S$, its clauses
+could be linked on it, and composing with $\mathrm{id}_S$ would keep these
+interactions: for $f = [\sy a^+(\sy c)] + [\sy a^-(\sy c)]$ and the
+interface $\{\sy a\}$ with the sign $+$, $(f + \mathrm{id}_{\{\sy
+a\}})_{\{\sy a\}} = [\sy a'^+(\sy c)] + \emptyconf$, and the clause
+$\emptyconf$ comes from the link inside $f$.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\subsection{Execution is a trace}\label{sec:trace}
+% ---------------------------------------------------------------------------
+
+A series of transcendental syntax may use a symbol with both signs, and a
+morphism of $\Prog$ may not, on its interfaces. What is execution, then, in
+terms of the category? Read signs as directions: a negative literal
+receives, and a positive literal emits. Executing a symbol plugs what is
+emitted on it into what receives on it, as a trace does.
+
+\begin{proposition}[Execution is a trace]\label{prop:trace}
+Let $\Progp$ be the full subcategory of $\Prog$ on the interfaces whose
+signs are all $+$. In a morphism $R \to S$ of $\Progp$, the literals on $R$
+are negative and those on $S$ positive.
+\begin{enumerate}
+\item $\Progp$ is a traced symmetric monoidal category. The trace of $f
+  \colon R \otimes Q \to S \otimes Q'$, where $Q'$ is a relabelled copy of
+  $Q$, is $\mathrm{Tr}^Q(f) := (\rho f)_Q$, where $\rho$ relabels $Q'$ to
+  $Q$.
+\item Let $\sigma$ be a series at $1$ whose literals have their symbols in
+  a finite set $R$, and $\tilde\sigma$ the series $\sigma$ with its
+  positive literals relabelled to a copy $R'$ of $R$: a morphism
+  $\tilde\sigma \colon R \to R'$ of $\Progp$. For $Q \subseteq R$,
+  $\sigma_Q$ is $\mathrm{Tr}^Q(\tilde\sigma)$, with its positive literals
+  relabelled back.
+\item $\Prog$ is isomorphic to $\mathrm{Int}(\Progp)$, the compact closed
+  category of Joyal, Street and Verity \cite{JoyalStreetVerity1996}: an
+  interface $R$ corresponds to the pair $(R^+, R^-)$ of its sets of
+  positive and of negative symbols, all made positive, and a morphism to
+  itself.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) In a compact closed category, $(\mathrm{id}_S \otimes
+\mathrm{cap}_Q) \circ (f \otimes \mathrm{id}_{Q^*}) \circ (\mathrm{id}_R
+\otimes (\swap \circ \mathrm{cup}_Q))$ is a trace of $f$, the canonical one
+\cite{JoyalStreetVerity1996}. In $\Prog$ its wires join the outputs of $f$
+on $Q'$ to its inputs on $Q$, through a path of three wires. By
+staging~(X2) and the identity law (Theorem~\ref{thm:prog}), which make
+composing with wires relabel, it is $(\rho f)_Q$. Its literals are those
+of $f$ on $R$ and on $S$, so it is a morphism of $\Progp$ when $f$ is one,
+and the trace restricts to $\Progp$, which contains the unit, the tensor
+products and the symmetries. (2) is~(1) with $R \setminus Q$ in place of
+$R$, its copy $(R \setminus Q)'$ in place of $S$, and $Q$. (3) A morphism
+$f \colon R \to S$ of $\Prog$ lies on $R^* \otimes S$: its negative
+literals are on $R^+$ and $S^-$, and its positive ones on $R^-$ and $S^+$.
+So it is a morphism $R^+ \otimes S^- \to S^+ \otimes R^-$ of $\Progp$, that
+is, a morphism $(R^+, R^-) \to (S^+, S^-)$ of $\mathrm{Int}(\Progp)$.
+Composition in $\mathrm{Int}(\Progp)$ composes along $S^+$ and takes the
+trace over $S^-$; by~(1) and~(X2), with its symmetries relabelling, it
+executes $S^+$ and $S^-$ in $f + g$, as composition in $\Prog$ does.
+Identities, tensor products and duals agree in the same way.
+\end{proof}
+
+So executing a series plugs outputs into inputs of the same symbol in every
+way and keeps the accepted results, with the weights of their classes: it
+is the trace of the series. A computation checks~(2) for $Q = R$, on series
+with both signs on one symbol (check C9 of Appendix~\ref{app:checks}). The
+sign condition of Definition~\ref{def:prog} restricts only the symbols of
+an interface, and in $\mathrm{Int}(\Progp)$ it says that a symbol is used
+as an input or as an output. Girard reads the clauses of the geometry of
+interaction in the same way: ``we systematically duplicate all predicate
+symbols $p, q, r, \dots$ into pairs $(p^-, p^+)$ ($p^-$ for inputs, $p^+$
+for outputs)'' \cite[Rem.~6]{Girard1995GoI3}. The trace of $\Progp$ is
+total, because weights lie in $[0, \infty]$ and infinite ones are allowed.
+
+% ---------------------------------------------------------------------------
+\subsection{Wires under other requirements}\label{sec:wires}
+% ---------------------------------------------------------------------------
+
+Why are the wires identities? In the proof of Theorem~\ref{thm:prog}, every
+literal of a morphism on the interface meets a wire, because execution
+requires every literal on the executed symbols to be linked. The sources
+require less. Eng and Seiller's saturation \cite[Def.~2.19]{EngSeiller2022},
+which \PaperI\ calls \emph{structural maximality}, requires a literal on the
+executed symbols only when it has a partner among the literals of the
+clauses of the programme; completeness and structural maximality are the
+two completions of \PaperI\ (its Definition ``The two completions''). An
+interaction is then accepted on $R$ when it is connected and solvable and
+links every occurrence of a required literal. The links of a solvable
+interaction join complementary literals, since their arguments, renamed
+apart, unify; so a literal without a partner is never linked. Does a wire
+still pass a literal on?
+
+\begin{example}[Wires under structural maximality]\label{prop:wires}
+Let $t_0$ and $t_1$ be different ground terms, $\sy a$ and $\sy b$
+different symbols, and
+\[
+  P := [\sy a^+(t_0)] + [\sy a^-(t_1)], \qquad
+  P' := [\sy a^+(t_0)] + [\sy a^-(y), \sy b^+(y)] + [\sy b^-(t_1)],
+\]
+each clause with the weight $1$, executed on all symbols under structural
+maximality. Ground terms unify only when they are equal, so neither
+literal of $P$ has a partner in $P$: nothing is required, a solvable
+interaction of $P$ has no link, and $P$ has two classes, the single
+instances, with the residuals $[\sy a^+(t_0)]$ and $[\sy a^-(t_1)]$. In
+$P'$ every literal has a partner, so every literal is required. An
+accepted interaction then contains an instance $\gamma$ of the middle
+clause with both literals linked, as the middle clause is the only one
+with literals of the opposite signs; its equations $y_\gamma \eqd t_0$ and
+$y_\gamma \eqd t_1$ have no common solution
+(Figure~\ref{interfaces:fig-sm}), and $P'$ has no class.
+
+Now read the clauses as morphisms. Let $S$ be the interface $\{\sy a\}$
+with the sign $+$, and $S'$ its relabelled copy $\{\sy b\}$. Then $P$
+presents $f + g$ and $P'$ presents $f + \mathrm{id}_S + g'$, for $f := [\sy
+a^+(t_0)] \in \Prog(I, S)$, $g := [\sy a^-(t_1)] \in \Prog(S, I)$ and its
+relabelling $g' := [\sy b^-(t_1)]$. In every category that has these series
+as morphisms between these interfaces, with $\mathrm{id}_S$ the identity of
+$S$ and $g'$ identified with $g$, as in $\Prog$, the composites $g' \circ
+\mathrm{id}_S \circ f$ and $g \circ f$ are equal, yet the two programmes
+have two classes and none. So no function of the composite gives the
+number of classes under structural maximality.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[ts clause=1] (f) at (0, 0) {$\sy a^+(t_0)$};
+  \node[ts clause=2] (w) at (3.3, 0) {$\sy a^-(y_\gamma)$
+    \nodepart{two} $\sy b^+(y_\gamma)$};
+  \node[ts clause=1] (g) at (6.6, 0) {$\sy b^-(t_1)$};
+  \draw[ts link] (f.north) to[bend left=30]
+    node[above, ts symbol] {$y_\gamma \eqd t_0$} (w.one north);
+  \draw[ts link] (w.two north) to[bend left=30]
+    node[above, ts symbol] {$y_\gamma \eqd t_1$} (g.north);
+\end{tikzpicture}
+\caption{The only candidate for an accepted interaction of $P'$ under
+structural maximality: its two equations have no common solution, so $P'$
+has no class, while $P$, without the middle clause, has two.}
+\label{interfaces:fig-sm}
+\end{figure}
+
+Under completeness neither programme has a class, and both composites are
+$\zs$, as Theorem~\ref{thm:prog} requires. Under structural maximality the
+requirement of a literal depends on the whole programme, through its
+partners, and inserting a wire adds partners. Which requirements keep the
+wires as identities?\label{def:choice} A \emph{requirement rule}
+$\mathcal{O}$ selects, for each programme $P$ and each set of symbols $R$,
+a set $\mathcal{O}(P, R)$ of literals on $R$ of the clauses of $P$, closed
+under renaming: the literals that $\mathcal{O}$ \emph{requires}. An
+interaction of $P$ on $R$ is \emph{accepted under} $\mathcal{O}$ when it is
+connected and solvable and links every occurrence of a required literal.
+For a series $\sigma$, the execution $\sigma^{\mathcal{O}}_R$ is the sum of
+Definition~\ref{def:at-one} over the classes of the interactions on $R$ of
+the programme of the clauses of $\sigma$ that are accepted under
+$\mathcal{O}$, and
+\[
+  g \circ_{\mathcal{O}} f := (f + g)^{\mathcal{O}}_S \qquad (f \in \Prog(R,
+  S),\ g \in \Prog(S, Q)).
+\]
+The wires are \emph{identities under} $\mathcal{O}$ when $\mathrm{id}_S
+\circ_{\mathcal{O}} f = f = f \circ_{\mathcal{O}} \mathrm{id}_R$ for all
+interfaces $R$ and $S$ and every $f \in \Prog(R, S)$. Completeness requires
+every literal on $R$, and gives $\sigma_R$ and $\circ$; structural
+maximality requires the literals on $R$ with a partner among the literals
+of the clauses of $P$, and we write $\circ_{\mathrm{sm}}$ for its
+composition.
+
+The weights of series are nonnegative, so no class cancels another, and
+the comparison with completeness reduces to whether the literals on the
+executed symbols are linked (Lemma~\ref{lem:choices}, in
+Appendix~\ref{interfaces:app-requirement}). Every interaction accepted
+under completeness is accepted under $\mathcal{O}$, with the same class,
+residual and weight, so $\sigma_R \le \sigma^{\mathcal{O}}_R$
+coefficientwise; and an interaction accepted under $\mathcal{O}$ that
+leaves an occurrence on $R$ unlinked gives $\sigma^{\mathcal{O}}_R$ a
+clause with a literal on $R$. Hence $\sigma^{\mathcal{O}}_R = \sigma_R$
+exactly when $\sigma^{\mathcal{O}}_R$ has no literal on $R$. Two
+consequences follow (Lemma~\ref{prop:choice-identities}). First,
+$\mathrm{id}_S \circ_{\mathcal{O}} f = f$ exactly when $\mathcal{O}$
+requires every literal on $S$ of the clauses of $f + \mathrm{id}_S$, and
+likewise on the right. Second, no other series is a one-sided identity: a
+series $e \in \Prog(S, S)$ with $e \circ_{\mathcal{O}} \mathrm{id}_S =
+\mathrm{id}_S$ or $\mathrm{id}_S \circ_{\mathcal{O}} e = \mathrm{id}_S$ is
+$\mathrm{id}_S$. Under structural maximality the wires alone require
+nothing, as each wire has one literal on the interface, on its own symbol,
+and so no literal there has a partner:
+\[
+  \mathrm{id}_S \circ_{\mathrm{sm}} \zs = \mathrm{id}_S \quad (\zs \in
+  \Prog(R, S)), \qquad
+  \zs \circ_{\mathrm{sm}} \mathrm{id}_S = \mathrm{id}_S \quad (\zs \in
+  \Prog(S, Q)).
+\]
+\label{prop:one-wire}%
+If $S$ is nonempty, $\mathrm{id}_S \ne \zs$, and no series is a left
+identity for the morphisms into $S$, nor a right identity for the
+morphisms out of $S$. For one symbol, structural maximality keeps the one
+wire that completeness removes, and no ground term is needed to see it.
+
+Can another rule do better, if not on the wires, then on the hom-sets? It
+cannot.\label{cor:choice-category} If $\circ_{\mathcal{O}}$ maps $\Prog(R,
+S) \times \Prog(S, Q)$ into $\Prog(R, Q)$ for all interfaces $R$, $S$ and
+$Q$, then $\circ_{\mathcal{O}} = \circ$: the literals of $g
+\circ_{\mathcal{O}} f$ are literals of $f$ or of $g$, with their symbols
+and signs, so it lies on $R^* \otimes Q$ exactly when it has no literal on
+$S$, and then it is $g \circ f$ (Lemma~\ref{prop:typed-choices}). In
+particular, if the interfaces and the sets $\Prog(R, S)$ form a category
+with the composition $\circ_{\mathcal{O}}$, this category is $\Prog$, and
+its identities are the wires, since a category has only one identity on
+each object. The rule itself may still differ from completeness, at
+literals that no accepted interaction can leave unlinked: completeness
+without the literals that have a partner but occur only in clauses with a
+literal on $R$ that has none executes every series as completeness does,
+since a literal without a partner is never linked, and on the other
+clauses both rules require every literal on $R$.
+
+Among the rules that count partners, completeness is the only one that
+keeps the wires as identities.\label{prop:partner-counts} Count the
+partners of a literal $\ell$ in a programme $P$ in one of two ways: as the
+literals of the clauses of $P$ complementary to $\ell$, up to renaming, or
+as the occurrences of such literals in the lists of $P$. For a set $\Xi$ of
+cardinals, let $\mathcal{O}_\Xi(P, R)$ be the set of the literals on $R$ of
+the clauses of $P$ whose number of partners lies in $\Xi$. With either
+count, the wires are identities under $\mathcal{O}_\Xi$ if and only if
+$\Xi$ contains every cardinal $\kappa \le |\Sym|$, and then
+$\mathcal{O}_\Xi$ executes every series as completeness does
+(Appendix~\ref{interfaces:app-requirement}). The proof uses one series for
+each cardinal $\kappa \le |\Sym|$: for $\kappa$ different ground terms $t$,
+the point $f := \sum_t [\sy a^+(t)]$ of $\{\sy a\}$, beside which the
+literal $\sy a^-(y)$ of the wire has exactly $\kappa$ partners, and which a
+rule that keeps the wires as identities must require. On series,
+completeness is $\mathcal{O}_\Xi$ for the set $\Xi$ of the cardinals $\kappa
+\le |\Sym|$, and structural maximality is $\mathcal{O}_\Xi$ for its nonzero
+elements; for structural maximality, the case $\kappa = 0$ is the
+computation $\mathrm{id}_S \circ_{\mathrm{sm}} \zs = \mathrm{id}_S$.
+
+Rules that do not count partners can keep the wires as identities and still
+fail to compose.\label{prop:partner-or-variable} Let
+$\mathcal{O}_{\mathrm{pv}}(P, R)$ be the set of the literals on $R$ of the
+clauses of $P$ that have a partner among these literals or a variable as
+argument, and $\circ_{\mathrm{pv}}$ its composition. The wires are
+identities under $\mathcal{O}_{\mathrm{pv}}$, since every literal of a
+morphism on the interface has a partner in a wire, and every literal of a
+wire there has a variable as argument. On $\{\sy a\}$ it executes $[\sy
+a^+(\nil)]$ as $[\sy a^+(\nil)]$ and $[\sy a^+(y)]$ as $\zs$, so it is
+neither completeness nor a rule $\mathcal{O}_\Xi$. And its composition is
+not associative. Let $S := \{\sy a\}$ and $Q := \{\sy b\}$, with the sign
+$+$, and
+\[
+  f := [\sy a^+((\nil, \nil))], \qquad
+  g := [\sy a^-(y), \sy b^+(y)], \qquad
+  h := [\sy b^-(\nil)],
+\]
+in $\Prog(I, S)$, $\Prog(S, Q)$ and $\Prog(Q, I)$. Then
+\begin{leftdisplay}
+&h \circ_{\mathrm{pv}} (g \circ_{\mathrm{pv}} f)
+  = [\sy b^+((\nil, \nil))] + [\sy b^-(\nil)],\\
+&(h \circ_{\mathrm{pv}} g) \circ_{\mathrm{pv}} f
+  = [\sy a^+((\nil, \nil))] + [\sy a^-(\nil)],
+\end{leftdisplay}
+and neither is a scalar, while under completeness both composites are
+$\zs$ (Appendix~\ref{interfaces:app-requirement}). In both bracketings the
+first composition instantiates $y$, and the second computes the
+requirement of the instantiated literal, which has neither a variable as
+argument nor a partner.
+
+So the category exists because execution links every literal on an
+interface, at $z = 1$, with weights in $[0, \infty]$. In it a point $I \to
+R$ meets a test $R \to I$ in a scalar, and scalars compose by addition.
+The next section asks what a scalar can reveal.
