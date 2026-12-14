@@ -305,15 +305,16 @@ theorem principal_ground_assignment (y : B) (n : ℕ) :
     simp only [List.mem_singleton] at he
     subst e
     change ground y = (if n = n then ground y else .var n)
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
   · intro ρ hρ
     refine ⟨ρ,?_⟩
     intro m
+    change ρ m = (if m = n then ground y else .var m).subst ρ
     by_cases hm : m = n
     · subst m
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       exact (hρ _ (List.mem_singleton_self _)).symm
-    · rw [if_neg hm]
+    · rw [ite_eq_right hm]
       rfl
 
 /-- The residual expected on both sides of the constant-copy
@@ -401,8 +402,8 @@ theorem execute_constant_copy [DecidableEq B] (T : TensorPorts B) (y : B) :
       change [Item.literal ⟨.neg,(0,y),μ (slot 0 0)⟩,
         Item.literal ⟨.pos,(2,T.left y),μ (slot 1 0)⟩,
         Item.literal ⟨.pos,(2,T.right y),μ (slot 1 0)⟩] = _
-      rw [show μ (slot 0 0) = .var (slot 0 0) from if_neg hn,
-        show μ (slot 1 0) = ground y from if_pos rfl]
+      rw [show μ (slot 0 0) = .var (slot 0 0) from ite_eq_right hn,
+        show μ (slot 1 0) = ground y from ite_eq_left rfl]
       rfl
     rw [hres,slot_configuration]
   apply execute_oneClause_star (constantClause y 0 1) Q A 0 (δ := δ)
