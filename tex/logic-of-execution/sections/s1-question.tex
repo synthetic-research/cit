@@ -1,3 +1,365 @@
+% ===========================================================================
 \section{Which series are proofs?}\label{sec:question}\label{sec:intro}
+% ===========================================================================
 
-Part A writes this section.
+In the geometry of interaction and in Girard's transcendental syntax
+\cite{Girard2017TS1,Girard2016TS2}, logic is built from execution.
+Programmes interact by execution, a test passes or fails according to what
+an execution leaves, and a type gathers programmes and tests that pass
+together; the connectives of linear logic act on types, and a proof of a
+formula should be a programme of its type. Which series are proofs? With
+types built from execution and testing, does the type of a formula contain
+exactly the series of its proofs? This paper answers the question for
+multiplicative linear logic without units, and builds an exponential.
+
+We ask it of stellar resolution, the form that Eng and Seiller give to
+transcendental syntax \cite{EngSeiller2020,EngSeiller2022,Eng2023}, with
+the execution of the companion papers \PaperI\ and \PaperII. A
+configuration is a list of literals and terms, up to renaming its
+variables and reordering it, and a series gives configurations weights. A
+series is executed on a set of symbols by linking literals with the same
+symbol and opposite signs, solving the equations between their arguments
+by unification, and keeping what is left. For instance,
+\[
+  [\sy c^+(y), \sy d(y)] + [\sy c^-(\sy a)] \quad\text{executes on }
+  \sy c \text{ to}\quad [\sy d(\sy a)]:
+\]
+the two literals with the symbol $\sy c$ are linked, the equation $y \eqd
+\sy a$ is solved, and the plain term $\sy d(y)$ remains, instantiated. We
+execute under \emph{completeness}: an interaction is accepted when it is
+connected and solvable and links every literal on the executed symbols.
+Each class of accepted interactions counts with its weight divided by the
+order of its automorphism group, as in \PaperII.
+
+Execution composes. At $z = 1$, with weights in $[0, \infty]$, interfaces,
+finite sets of symbols with one sign each, and the series between them
+form a compact closed category $\Prog$, composed by executing the
+interface that two series share; its identities are wires, such as $[\sy
+a^-(y), \sy a'^+(y)]$, which pass a literal on to a copy of its symbol
+(Theorem~\ref{thm:prog}). A \emph{point} of an interface $R$ is a series
+$u \colon I \to R$ from the empty interface, a \emph{test} is a series $x
+\colon R \to I$, and the \emph{outcome} $x \circ u$ is a series without
+literals, a \emph{scalar}. A \emph{focus} says which outcomes pass
+(Definition~\ref{def:focus}). Testing respects composition: a composite $f
+\circ u$ passes a test $y$ exactly when $u$ passes $y \circ f$, since both
+outcomes are the execution of $u + f + y$ on both interfaces
+(Lemma~\ref{lem:transfer}). A type on $R$ chooses points and tests of $R$
+that pass each other, and the connectives of multiplicative linear logic
+act on types (Section~\ref{sec:types}). A series is a \emph{uniform point}
+of a formula when it is a point of its type in every interpretation of its
+atoms (Definition~\ref{def:uniform}). The question becomes: are the
+uniform points of a formula exactly the series of its proof nets?
+
+% ---------------------------------------------------------------------------
+\subsection{The smallest example}\label{question:example}
+% ---------------------------------------------------------------------------
+
+Take the formula $\alpha^* \tm \alpha$, the par of an atom and its dual.
+Its interface has a symbol for each leaf, $\sy a_1$ with the sign $-$ for
+$\alpha^*$ and $\sy a_2$ with the sign $+$ for $\alpha$. Its only linking
+pairs the two leaves; it is a proof net, the net of the axiom, and its
+series is the wire
+\[
+  w := [\sy a_1^-(y), \sy a_2^+(y)].
+\]
+In every interpretation, the two leaves stand for copies of a type $A$, on
+the symbols $\sy a_1$ and $\sy a_2$, and the points of the type of
+$\alpha^* \tm \alpha$ are the maps between these copies
+(Proposition~\ref{prop:compatible-maps} and
+Theorem~\ref{thm:interval-formulas}). Up to this relabelling, $w$ is an
+identity of $\Prog$, so it is such a map, and $w$ is a uniform point
+(Lemma~\ref{lem:nets-uniform}).
+
+Now add the empty configuration $\emptyconf$ as a second clause. It has no
+literal, so it takes part in no link, and by independent parts it is
+added to every outcome:
+\[
+  x \circ (w + \emptyconf) = x \circ w + \emptyconf
+\]
+for every test $x$. The focus $\Ffin$ accepts the scalars of finite total
+weight, and adding $\emptyconf$ keeps a total weight finite; so at $\Ffin$
+the series $w + \emptyconf$ passes every test that $w$ passes. For two of
+the three kinds of type studied here, the \intv\ and the \tgt\ types, this
+is enough: the points of such a type form a \emph{closed} predicate, which
+holds of every point that passes each test passed by all its points. So,
+in every interpretation, $w + \emptyconf$ is a point of the type of
+$\alpha^* \tm \alpha$, and $w + \emptyconf$ is a uniform point
+(Proposition~\ref{prop:beyond-linkings}). It is not the series of a proof:
+the series of a proof net is a sum of wires, and $\alpha^* \tm \alpha$ has
+one proof net.
+
+Two things see the difference: the third kind, and another focus. A
+\compat\ type may choose its points one by one, and with \compat\ types
+the uniform points of every formula at $\Ffin$ are exactly the series of
+its proof nets (Theorem~\ref{thm:later}(3)). And the focus $\Fe$, which accepts
+exactly the scalar $\emptyconf$, sees the empty configuration: an outcome
+$x \circ w$ that passes is $\emptyconf$, and then $x \circ (w +
+\emptyconf) = 2 \cdot \emptyconf$ fails. At $\Fe$, \intv\ types
+characterise the proofs (Theorem~\ref{thm:later}(4)).
+
+So the answer is that it depends on how much a type specifies. A type
+whose points form a closed predicate cannot tell apart two series that
+pass the same tests: what the focus forgets, such a type forgets too.
+
+% ---------------------------------------------------------------------------
+\subsection{How much a type specifies}\label{question:kinds}
+% ---------------------------------------------------------------------------
+
+A type on an interface $R$ is a predicate on its points and a predicate on
+its tests such that every point satisfying the first passes every test
+satisfying the second. How much more should it ask? Three answers give
+three kinds (Definition~\ref{def:types}). A \emph{\compat} type asks
+nothing more; Hyland and Schalk call it slack
+\cite[Def.~8]{HylandSchalk2003}. An \emph{\intv} type asks that both
+predicates be closed. It is then determined by two closed predicates $U
+\le U'$ on the points: the points it guarantees, $U$, and the points it
+allows, $U'$, those that pass all its tests
+(Theorem~\ref{thm:intervals}). A \emph{\tgt} type asks that its points be
+exactly those that pass all its tests, and its tests exactly those that
+all its points pass; it is an \intv\ type with $U = U'$. We use five foci
+(Definition~\ref{def:focus}). $\Ffin$ and $\Fone$ accept the scalars of
+finite total weight and those of total weight $1$; $\Fe$ accepts exactly
+$\emptyconf$; $\FGoI$ asks that the weight of $\emptyconf$ be neither $0$
+nor $\infty$, as the orthogonality of the geometry of interaction does;
+and $\Fset$ asks that $\emptyconf$ be the only configuration of nonzero
+weight. All five accept $\emptyconf$. Table~\ref{question:tab-coarse}
+shows where each kind characterises the proofs.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}l@{\qquad}c@{\qquad}c@{\qquad}c@{}}
+\toprule
+ & $\Ffin$, $\FGoI$, $\Fset$ & $\Fone$ & $\Fe$\\
+\midrule
+\compat & yes & yes & yes\\
+\intv & no & no & yes\\
+\tgt & no & no & no\\
+\bottomrule
+\end{tabular}
+\caption{Whether, for each kind of type and each focus, the uniform points
+of every formula are exactly the series of its proof nets.
+Table~\ref{tab:recovers} says what each kind recovers.}
+\label{question:tab-coarse}
+\end{table}
+
+The entries \emph{yes} are Theorem~\ref{thm:later}(3) and~(4). Each
+\emph{no} comes from uniform points that are not proofs, and the reasons
+differ.
+\begin{itemize}
+\item At $\Ffin$, $\FGoI$ and $\Fset$, \intv\ types behave as \tgt\ types
+  do on linkings: the series of a linking is a uniform point exactly when
+  the linking is a mix net, the linking of a proof with the mix rule
+  (Theorem~\ref{thm:later}(1) and Corollary~\ref{cor:compare}(1)). Beyond
+  linkings, $w + \emptyconf$ is a uniform point for both kinds.
+\item At $\Fone$, and at every focus that depends only on the total
+  weight of an outcome, a test does not see plain terms. So the series of
+  a proof net with a plain term added to one of its wires is a uniform
+  point for both kinds (Theorem~\ref{thm:plain-terms}).
+\item At $\Fone$ and at $\Fe$, every series on the interface of $D^* \tm
+  D$, where $D := (\alpha \tp \alpha^*) \tp (\beta \tp \beta^*)$, is a
+  uniform point for \tgt\ types (Theorem~\ref{thm:later}(2)).
+\end{itemize}
+Still, at $\Fe$ \tgt\ types characterise the proofs of some sequents, such
+as $\alpha^* \tm \alpha$ and $\alpha_1^*, \dots, \alpha_n^*, \beta_1 \tp
+\dots \tp \beta_m$ with $n, m \ge 1$ (Corollary~\ref{cor:compare}(3) and
+Theorem~\ref{thm:later}(6)). And testing alone singles out the proofs of
+one sequent at a time. At $\Fe$, for a sequent with as many atoms as duals
+among its leaves, finitely many tests define a \tgt\ type whose points are
+exactly the series of its proof nets: at most $3n + 9 + 2^p$ tests, if the
+sequent has $n$ leaves of each kind and $p$ pars
+(Corollary~\ref{cor:exact-focus}). At $\Fone$ the same tests single out
+these series among the series without plain terms
+(Proposition~\ref{prop:finite-tests}).
+
+\paragraph{The interval picture.}
+Why do \intv\ types succeed at $\Fe$ where \tgt\ types fail? An \intv\ type
+$\ival{U}{U'}$ is a pair of \tgt\ types, its ends $\ival{U}{U}$ and
+$\ival{U'}{U'}$, and its maps are the morphisms that are maps of \tgt\
+types at both ends (Theorem~\ref{thm:intervals}). Taking either end is
+adjoint to the inclusion of \tgt\ types, one on each side
+(Theorem~\ref{thm:ends}), and the tensor and par of \intv\ types are given
+by formulas in the predicates of their ends
+(Theorem~\ref{thm:interval-formulas}). To single out the proofs of $D^*
+\tm D$ at $\Fe$, \intv\ types must interpret some atom by an interval
+whose ends differ (Corollary~\ref{cor:compare}(4)). The interval picture
+explains the categories, the ends and the formulas, but it does not derive
+Theorem~\ref{thm:later}(4): it is the structure in which an explanation is
+sought, not the explanation. The \intv\ types form a full subcategory of
+the \compat\ types, with another tensor, which keeps both predicates
+closed, and, at $\Ffin$, $\FGoI$ and $\Fset$, another unit
+(Proposition~\ref{prop:units}). At $\Fe$ and at $\Fone$ there is no best
+way to make a \compat\ type an \intv\ one: the inclusion has neither a
+left nor a right adjoint (Theorem~\ref{thm:no-closing}).
+
+% ---------------------------------------------------------------------------
+\subsection{Deciding a test, copying and discarding}\label{question:further}
+% ---------------------------------------------------------------------------
+
+\paragraph{What a test can decide.}
+At $\Ffin$ and at $\Fone$, whether a point passes a test depends on one
+number, the \emph{measurement}: the total weight of the classes of accepted
+interactions of the point and the test together. For finite programmes
+with degrees and weights $1$, Eng and Seiller's tests of finiteness and of
+uniqueness \cite[Def.~5.1]{EngSeiller2022}, read on counts as in
+\PaperI, ask that it be finite and that it be $1$
+(Proposition~\ref{prop:tests}). What can this number be, and can a test be
+decided? Take finite programmes with degrees $1$ and positive rational
+weights. Under a hypothesis (H) on unification, that a matching is
+solvable as soon as each of its pairs joins two partners, the measurement
+is rational, infinite or transcendental (Proposition~\ref{prop:values} and
+Theorem~\ref{thm:growth}), and whether it is finite and whether it is $1$
+are decidable (Corollary~\ref{cor:decide}). (H) holds for programmes
+without variables, and whenever no two literals on the executed symbols in
+one clause share a variable. Without assuming (H), the measurement, graded
+by the number of instances, has a positive radius of convergence exactly
+when no class has two independent cycles, and otherwise grows factorially
+(Theorem~\ref{thm:growth}). And without (H) the tests are undecidable,
+already for clauses of at most two literals, all on one symbol, with
+weights $1$:
+finiteness is $\Sigma^0_2$-complete, and uniqueness is complete for the
+differences of recursively enumerable sets
+(Proposition~\ref{prop:undecidable}).
+
+\paragraph{Copying and discarding.}
+When can a series be copied and discarded coherently, as the exponentials
+of linear logic copy and discard proofs? $\Prog$ has no finite products,
+and neither have its \tgt\ types at $\Ffin$, $\Fone$, $\Fe$ and $\FGoI$,
+even after idempotents are split (Proposition~\ref{prop:no-products}). The
+series with one output literal in each clause form a cartesian
+subcategory, whose inclusion has no right adjoint
+(Theorem~\ref{thm:no-adjoint}). Once idempotents are split, in the
+category $\mathrm{Kar}(\Prog)$, the inclusion has one, which packs the
+output literals of each clause into one literal, and its comonad is a
+linear exponential comonad (Theorem~\ref{thm:exponential}). The comonad
+lifts to the \tgt\ types at every focus
+(Theorem~\ref{thm:exponential-types}), and it does not restrict to $\Prog$
+(Proposition~\ref{prop:unit-exponential}). Its comonoids are cofree
+relative to the comonoids of the cartesian subcategory, so that
+$\mathrm{Kar}(\Prog)$ is a new-Lafont category in Melli\`es's sense
+\cite[pp.~144--145]{Mellies2009} (Proposition~\ref{prop:relative-cofree}).
+They are not cofree: no commutative comonoid of $\mathrm{Kar}(\Prog)$
+whose counit is the empty series is cofree
+(Proposition~\ref{prop:not-cofree}), and no object of
+$\mathrm{Kar}(\Prog)$ has a cofree commutative comonoid
+(Proposition~\ref{prop:no-cofree}).
+
+% ---------------------------------------------------------------------------
+\subsection{Classical, adapted and new}\label{question:classical}
+% ---------------------------------------------------------------------------
+
+The frameworks are classical: Hyland and Schalk's orthogonality categories
+\cite{HylandSchalk2003}; Joyal, Street and Verity's traced monoidal
+categories and their construction $\mathrm{Int}$
+\cite{JoyalStreetVerity1996}; and the switchings of Danos and Regnier's
+correctness criterion \cite{DanosRegnier1989},
+\cite[Thm.~22]{AcclavioMaieli2020}, with Fleury and Retor\'e's for the mix
+rule \cite{FleuryRetore1994}, \cite[Def.~3.9, Prop.~3.10 and
+Thm.~4.2]{Retore1993}.
+
+Several results adapt these frameworks to execution; the work lies in the
+translation and in checking hypotheses. The \compat\ and the \tgt\ types
+are Hyland and Schalk's slack and tight orthogonality categories
+\cite[Def.~8]{HylandSchalk2003} for the orthogonality that a focus gives,
+and the $*$-autonomy of \compat\ types is theirs
+\cite[Props~4.17 and~5.3]{HylandSchalk2003}. The \intv\ types are the
+\compat\ types whose two predicates are closed, with a tensor that keeps
+both closed. The exponential of \tgt\ types is Hyland and Schalk's
+Proposition~5.13 \cite{HylandSchalk2003} for such an orthogonality, with
+one of its conditions read as Section~\ref{sec:copying} explains. That
+$\Prog$ is $\mathrm{Int}$ of its traced positive part applies Joyal,
+Street and Verity's construction. Reading orthogonality as a condition on
+one measurement of an interaction is the approach of Seiller's interaction
+graphs, where orthogonality asks the measurement to be neither $0$ nor
+$\infty$ \cite{Seiller2012IGM}; here the measurement is the total weight
+of one execution, and finiteness and uniqueness ask it to be finite and to
+be $1$. We prove the compact closed structure of $\Prog$ directly; whether
+it follows from Fong's theory of decorated corelations
+\cite{Fong2018DecoratedCorelations} is not settled.
+
+New, to our knowledge, are the characterisations of proofs and the
+obstructions. The characterisations are those by uniform points, of the
+proof nets with \compat\ and with \intv\ types and of the mix nets among
+linkings, and those by finitely many tests; their nearest relatives are
+the full completeness theorems that Section~\ref{sec:proofs} compares. The
+obstructions are the wires under structural maximality
+(Example~\ref{prop:wires}), the uniform points that are not proofs, the
+absence of finite products and of cofree commutative comonoids, and the
+counterexamples to typing statements of Eng and Seiller's second paper
+(Appendix~\ref{app:typing}): their completeness theorem for
+multiplicative linear logic with the mix rule, the lemma on which its proof
+rests, two lemmas on behaviours, and, for one basis of interpretation,
+their soundness theorem fail as printed \cite[\S6]{EngSeiller2022}.
+
+% ---------------------------------------------------------------------------
+\subsection{Papers I and II}\label{question:companions}
+% ---------------------------------------------------------------------------
+
+\PaperI\ asks what execution must keep so that executing in stages gives
+what executing at once gives. It fixes the calculus: terms, literals,
+expressions, configurations, labelled expressions, programmes and their
+obligations, the requirement that obligations impose, the two completions,
+completeness and structural maximality, interactions, residuals and
+execution. Its principal result, the staging theorem, states staging as
+an equivalence of groupoids over the labelled lists that keeps weights,
+for every context free of the symbols executed first. For a fixed set of
+obligations, execution is a polynomial functor (its theorem ``Execution is
+a polynomial functor''), and staging is substitution of these polynomials
+exactly when every two complementary labels on the shared symbols include
+a required one (its theorems ``Staging is substitution of polynomials'' and
+``Exactness''). If the groups are forgotten and each class keeps its weight
+times $f(m)$, for a function $f$ of the order $m$ of its group with $f(1)
+= 1$, then staging keeps weights only for $f(m) = 1/m$ (its proposition
+``The weights are forced''). Under completeness, the sets of plain
+residuals need no labels (its theorem ``Plain staging under
+completeness'').
+
+\PaperII\ asks what execution computes, and answers with one formula: for
+a graded series $\sigma$ and a set of symbols $R$, under completeness,
+\[
+  \sigma_R = \log \cp_R \, e^{\D_R} e^{\sigma},
+\]
+where $\D_R$ contracts pairs of complementary literals on $R$ and $\cp_R$
+keeps the configurations without literals on $R$. The series of the
+execution of a programme is the execution of its series (its theorem
+``Correspondence''), so that execution under completeness depends only on
+the series (its corollary ``Presentation invariance''). The laws of
+execution are identities between operators: staging adds multiplicities
+(its theorem ``Staging adds multiplicities''); under completeness,
+executing in stages is executing at once (its corollary ``Staging under
+completeness''); parts without a common symbol execute independently (its
+corollary ``Independent parts''); and staging holds at $z = 1$, with
+weights in $[0, \infty]$ (its corollary ``At one'').
+
+We take from \PaperI\ its calculus under completeness, and from \PaperII\
+the formula, its fact ``Tidy unifiers'', and its four results
+``Correspondence'', ``Presentation invariance'', ``Staging under
+completeness'' and ``Independent parts''. Section~\ref{sec:interfaces}
+restates them, the four results as three rules of execution
+(Lemma~\ref{interfaces:rules}), and the proofs use execution only through
+what that section restates. Appendix~\ref{app:typing}, which reads Eng
+and Seiller's typing statements, also uses the reading of their
+definitions in \PaperI.
+
+\paragraph{The series.}
+This paper is the third of three under the common title \emph{A Theory of
+Compositional Interaction}, and treats meaning: the types and proofs that
+are read through execution. Paper~I \PaperI\ treats structure, staging,
+symmetry and what execution must remember, and Paper~II \PaperII\
+quantity, the weighted algebra of execution and the exact conditions under
+which it composes.
+
+\paragraph{Status.}
+Every theorem, proposition, lemma and corollary is proved in the paper,
+from what Section~\ref{sec:interfaces} restates and from classical
+results: Robinson's unification algorithm \cite{Robinson1965}, Danos and
+Regnier's and Fleury and Retor\'e's theorems, Kelly's doctrinal
+adjunction \cite{Kelly1974}, a lemma of Benton \cite{Benton1994}, Tarski's
+decision method \cite{Tarski1948}, the Hermite--Lindemann theorem
+\cite{Lindemann1882} and Turing's undecidability theorem
+\cite{Turing1937}. Three kinds of check back the results. The proofs are
+by hand; Lemma~\ref{lem:free-action} is also proved in Lean \cite{TSRepo};
+and a reference implementation computes both sides of the identities of
+Theorem~\ref{thm:prog}, Propositions~\ref{prop:trace}
+and~\ref{prop:partitions} and Example~\ref{ex:constructors}, on examples
+and on random series (Appendix~\ref{app:checks}).
