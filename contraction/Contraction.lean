@@ -41,3 +41,4 @@ import Contraction.SeriesAtOneTagged
 import Contraction.SeriesAtOneWires
 import Contraction.SeriesAtOneWireMatching
 import Contraction.SeriesAtOneWireResidual
+import Contraction.SeriesAtOneWireExpansion
