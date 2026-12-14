@@ -125,6 +125,8 @@ theorem tsum_fin_product {ι : Type u} (n : ℕ) (w : Fin n → ι → ℝ≥0�
                   w 0 i * (∏ j : Fin n, w j.succ (f j)) := by
               intro f
               exact Fin.prod_univ_succ (fun j => w j (Fin.cons (α := fun _ => ι) i f j))
+            change (∑' b : Fin n → ι, ∏ j : Fin (n + 1),
+              w j (Fin.cons (α := fun _ => ι) i b j)) = _
             rw [tsum_congr h, ENNReal.tsum_mul_left,
               ih (fun j k => w j.succ k)]
           _ = _ := by rw [ENNReal.tsum_mul_right, Fin.prod_univ_succ]
@@ -284,7 +286,8 @@ def collapseIso (f : ι → κ) {δ ε : TranscendentalSyntax.Interaction ι}
     (e.toEquiv.trans (collapsePositions f ε))
   index_eq n := by
     have h := e.index_eq ((collapsePositions f δ).symm n)
-    simpa only [collapseIndices, List.getElem_map] using congrArg f h
+    simpa only [Equiv.trans_apply, Fin.getElem_fin, collapseIndices,
+      List.getElem_map] using congrArg f h
   linked_iff n m p q := by
     exact e.linked_iff ((collapsePositions f δ).symm n)
       ((collapsePositions f δ).symm m) p q
@@ -305,7 +308,7 @@ def liftIso (f : ι → κ) {δ ε : TranscendentalSyntax.Interaction ι}
     (e.toEquiv.trans (collapsePositions f ε).symm)
   index_eq n := by
     have hn := h (collapsePositions f δ n)
-    simpa only [originalIndex, Equiv.symm_apply_apply] using hn
+    simpa only [originalIndex, Equiv.trans_apply, Equiv.symm_apply_apply] using hn
   linked_iff n m p q := by
     exact e.linked_iff (collapsePositions f δ n) (collapsePositions f δ m) p q
 
