@@ -38,3 +38,4 @@ import Contraction.SeriesAtOneSupport
 import Contraction.SeriesAtOnePorts
 import Contraction.SeriesAtOneInterfaces
 import Contraction.SeriesAtOneTagged
+import Contraction.SeriesAtOneWires
