@@ -15,7 +15,7 @@ namespace MatrixVariation
 
 universe u v w
 variable {n : Type u} {R : Type v} {S : Type w}
-variable [Fintype n] [DecidableEq n] [CommRing R] [CommRing S] [Algebra R S]
+variable [Fintype n] [CommRing R] [CommRing S] [Algebra R S]
 
 /-- The entrywise Leibniz rule for matrix multiplication. -/
 theorem map_derivation_mul (D : Derivation R S S) (A B : Matrix n n S) :
@@ -35,6 +35,8 @@ theorem derivation_trace (D : Derivation R S S) (A : Matrix n n S) :
     D A.trace = (A.map D).trace := by
   simp [Matrix.trace, map_sum]
 
+variable [DecidableEq n]
+
 /-- Strengthened trace identity with an additional power of the
 undifferentiated matrix. The proof uses cyclic invariance, not
 commutation of a matrix with its entrywise derivative. -/
@@ -51,9 +53,11 @@ theorem trace_mul_map_derivation_pow (D : Derivation R S S) (M : Matrix n n S)
       rw [← mul_assoc, ← pow_add]
     have h₂ : (M ^ a * ((M ^ (b + 1)).map D * M)).trace =
         (b + 1) • (M ^ (a + (b + 1)) * M.map D).trace := by
-      rw [Matrix.trace_mul_cycle', ← pow_succ', ih (a + 1)]
+      rw [Matrix.trace_mul_cycle', ← mul_assoc, ← pow_succ', ih (a + 1)]
       rw [show a + 1 + b = a + (b + 1) by omega]
-    rw [h₁, h₂, succ_nsmul, add_comm]
+    rw [h₁, h₂]
+    simp only [succ_nsmul]
+    abel
 
 /-- Derivative of the trace of a positive matrix power over any
 commutative algebra. No division by its exponent is used here. -/
