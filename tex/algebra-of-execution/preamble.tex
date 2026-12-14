@@ -141,10 +141,11 @@
 \newcommand{\hol}{\operatorname{hol}}        % holonomy of a cycle
 % Contraction of a configuration along a matching: K/M.
 \newcommand{\ctr}[2]{#1/#2}
-% Left-aligned displays, for grammars, declarations and derivations.
+% The house display: centred, with its rows aligned at the & marks. The
+% name is historical; displays used to be set flush left.
 \newenvironment{leftdisplay}
-  {\par\vspace{0.6\abovedisplayskip}\noindent\hspace*{1em}%
-   \begin{minipage}{\dimexpr\linewidth-1em\relax}\(\displaystyle
+  {\par\vspace{0.6\abovedisplayskip}\noindent
+   \begin{minipage}{\linewidth}\centering\(\displaystyle
    \begin{aligned}[t]}
   {\end{aligned}\)\end{minipage}\par\vspace{0.6\belowdisplayskip}%
    \noindent\ignorespacesafterend}
