@@ -111,7 +111,7 @@ def is_free(A, C):
 
 
 def pi(A, F):
-    """The closure projection: pi_A C = C if C is A-free, 0 otherwise."""
+    """The completeness projection: pi_A C = C if C is A-free, 0 otherwise."""
     return {(n, C): c for (n, C), c in F.items() if is_free(A, C)}
 
 

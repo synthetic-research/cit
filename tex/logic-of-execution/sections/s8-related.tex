@@ -99,7 +99,7 @@ is not the series of a proof net, which is the wire $w = [\sy a_1^-(y), \sy
 a_2^+(y)]$.
 
 \paragraph{Proofs by hand.}
-Lemma~\ref{lem:free-action} is also proved in Lean. The other
+Lemma~\ref{lem:free-action} is also proved in Lean \cite{TSRepo}. The other
 results are proved by hand only, and the computed checks of
 Appendix~\ref{app:checks} test some of them on examples.
 % status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq,
@@ -120,12 +120,14 @@ calls saturation \cite[p.~126 and Def.~431, p.~128]{Maestracci2025}. The
 companion paper \PaperI\ studies what execution in stages keeps, under
 completeness and under structural maximality, and \PaperII\ the algebra of
 execution; this paper asks which logic execution supports. Eng and Seiller
-encode Turing machines and show that whether an execution is nonempty in
-their semantics is undecidable \cite[Cor.~3.5]{EngSeiller2022}; their
-encoding needs no clock, since a solvable cycle yields the empty star, our
-empty configuration, which their semantics erases, while here it would be
-a class. Devienne, Leb\`egue and Routier show that whether resolution stops
-is undecidable already for one right-linear binary Horn clause and a goal
+encode Turing machines and show that it is undecidable whether an
+execution has a nonempty star without coloured rays, in our words a
+nonempty clause of plain terms \cite[Defs~2.28 and~2.29, Cor.~3.5]{EngSeiller2022}.
+Their encoding needs no clock: a solvable cycle yields the empty star, our
+empty configuration, which their execution keeps but their question
+ignores, while here it would be a class. Devienne, Leb\`egue and Routier
+show that whether resolution stops is undecidable already for one
+right-linear binary Horn clause and a goal
 \cite[Thm~8]{DevienneLebegueRoutier1993}.
 
 \paragraph{Generating functions.}
