@@ -62,9 +62,8 @@ Next to each script, `NAME-output.txt` holds its standard output.
 The SHA-256 of each standard output is listed below. The SHA-256 of the
 source `deciding/ts660_s25.py` itself is
 `8e01808061d2a6c94d675ccf2700d8a1be01482fffec526fb3b2eb26e400b556`; that of
-its output is `9c23a288...`, as listed. The script names are kept as they
-were written; `ts660_s23` to `ts660_s27` are the names of five studies of
-the constructions of Section 6, not references.
+its output is `9c23a288...`, as listed. The scripts keep the names under
+which they were written.
 
 ## The scripts of `deciding/` (Sections 3 and 6)
 
@@ -195,9 +194,10 @@ programmes.
   Supports the undecidability of the tree and rational-tree variants of
   (H) (Section 7). 2.9 s. `7ba65bc931cedb7d`.
 - `check_linear_address_H.py`. Linear arguments: reachability of addresses
-  against unification in the quotient. 500 random programmes (451 satisfy
-  (H), 46 fail by pumping, 3 by a clash; the largest height of a positive
-  case is 4), and two controls. Supports `thm:fragments`. 0.1 s.
+  against unification in the quotient. 500 random programmes: 451 satisfy
+  (H), and every matching tried on them has a solution of height at most
+  4, within the bound; 46 fail by pumping and 3 by a clash. Also two
+  controls. Supports `thm:fragments`. 0.1 s.
   `2742678304c9048e`.
 - `check_H_gadgets.py`. Contraction of bounded internal components: 3,000
   matchings keep their answer, and explicit controls. Supports the
