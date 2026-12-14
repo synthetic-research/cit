@@ -89,6 +89,12 @@ theorem counterSeriesAdjacency_inl {B H : Type*} [Fintype κ] [CommSemiring K]
   intro i j
   cases i <;> cases j <;>
     simp [counterSeriesAdjacency_apply, Trace.controlEdge, Function.comp_def]
+  case inl.inl x y =>
+    apply Finset.sum_congr rfl
+    intro e _
+    by_cases he : x = src e ∧ y = dst e
+    · rw [if_pos he, if_pos he]
+    · rw [if_neg he, if_neg he]
 
 /-- Actual weighted execution after gluing a boundary-only indexed
 context decomposes into the hidden scalar and the effective boundary
