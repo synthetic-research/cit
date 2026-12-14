@@ -106,20 +106,20 @@ def evenOdd : TensorPorts (ℕ × B) where
   left := ⟨fun s => (2 * s.1, s.2), by
     intro a b h
     apply Prod.ext
-    · have he := congrArg Prod.fst h
+    · have he := congrArg (fun x : ℕ × B => x.1) h
       change 2 * a.1 = 2 * b.1 at he
       omega
-    · exact congrArg Prod.snd h⟩
+    · exact congrArg (fun x : ℕ × B => x.2) h⟩
   right := ⟨fun s => (2 * s.1 + 1, s.2), by
     intro a b h
     apply Prod.ext
-    · have he := congrArg Prod.fst h
+    · have he := congrArg (fun x : ℕ × B => x.1) h
       change 2 * a.1 + 1 = 2 * b.1 + 1 at he
       omega
-    · exact congrArg Prod.snd h⟩
+    · exact congrArg (fun x : ℕ × B => x.2) h⟩
   separate := by
     intro a b h
-    have he := congrArg Prod.fst h
+    have he := congrArg (fun x : ℕ × B => x.1) h
     change 2 * a.1 = 2 * b.1 + 1 at he
     omega
 
@@ -170,7 +170,7 @@ theorem embeddedSeries_signedSupport (e : B ↪ B) (S : SeriesAtOne B)
 source/target tag and all symbols inside terms unchanged. -/
 def liftPortEmbedding (e : B ↪ B) : (ℕ × B) ↪ (ℕ × B) :=
   ⟨fun s => (s.1, e s.2), fun a b h =>
-    Prod.ext (congrArg Prod.fst h) (e.injective (congrArg Prod.snd h))⟩
+    Prod.ext (congrArg (fun x : ℕ × B => x.1) h) (e.injective (congrArg (fun x : ℕ × B => x.2) h))⟩
 
 theorem SignedInterface.mapPorts_dual_allows (e : B ↪ B)
     (X : SignedInterface B) (s : B) (t : Sign) :
@@ -199,8 +199,8 @@ noncomputable def embedArrow (e : B ↪ B) {X Y : SignedInterface B}
   have hS := embeddedSeries_signedSupport (liftPortEmbedding e) F.1 U _ hD F.2
   intro C hC a ha
   obtain ⟨b, hb, hs⟩ := hS C hC a ha
-  have htag : b.1 = a.symbol.1 := congrArg Prod.fst hb
-  have hbase : e b.2 = a.symbol.2 := congrArg Prod.snd hb
+  have htag : b.1 = a.symbol.1 := congrArg (fun x : ℕ × B => x.1) hb
+  have hbase : e b.2 = a.symbol.2 := congrArg (fun x : ℕ × B => x.2) hb
   apply (SignedInterface.tagged_homBound_iff (X.mapPorts e) (Y.mapPorts e)
     0 1 a.symbol a.sign).2
   rcases (SignedInterface.tagged_homBound_iff X Y 0 1 b a.sign).1 hs with
@@ -225,14 +225,25 @@ theorem tensorObj_dual_allows [DecidableEq B] (T : TensorPorts B)
     constructor
     · rintro ⟨h, ht⟩
       exact ⟨h, by
+        change (Z.sign ⟨s, h⟩).flip = t at ht
         have hh := congrArg Sign.flip ht
         simpa only [Sign.flip_flip] using hh⟩
     · rintro ⟨h, ht⟩
       exact ⟨h, by
+        change (Z.sign ⟨s, h⟩).flip = t
         have hh := congrArg Sign.flip ht
         simpa only [Sign.flip_flip] using hh⟩
-  rw [hd, tensorObj_allows]
-  simp only [hd]
+  calc
+    _ ↔ (T.tensorObj X Y).Allows s t.flip := hd (T.tensorObj X Y) s t
+    _ ↔ _ := by
+      rw [tensorObj_allows]
+      constructor
+      · rintro (⟨b, hb, ht⟩ | ⟨b, hb, ht⟩)
+        · exact Or.inl ⟨b, hb, (hd X b t).2 ht⟩
+        · exact Or.inr ⟨b, hb, (hd Y b t).2 ht⟩
+      · rintro (⟨b, hb, ht⟩ | ⟨b, hb, ht⟩)
+        · exact Or.inl ⟨b, hb, (hd X b t).1 ht⟩
+        · exact Or.inr ⟨b, hb, (hd Y b t).1 ht⟩
 
 /-- Tensor arrows are the sum of the two independently embedded
 series, on disjoint sets of literal heads. No multiplication of
