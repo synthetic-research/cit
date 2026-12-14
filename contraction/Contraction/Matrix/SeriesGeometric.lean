@@ -29,7 +29,7 @@ theorem one_sub_mul_geometric (A : Matrix n n (PowerSeries R))
   have h' := congrArg (coefficientEquiv (n := n) (R := R)) h
   change coefficientEquiv ((1 - pack A) * FormalSeries.geometric (pack A)) =
     coefficientEquiv 1 at h'
-  rw [map_mul, map_sub, map_one, map_one] at h'
+  simp only [map_mul, map_sub, map_one] at h'
   change (1 - entries (pack A)) * geometric A = 1 at h'
   simpa only [entries_pack] using h'
 
@@ -42,7 +42,7 @@ theorem geometric_mul_one_sub (A : Matrix n n (PowerSeries R))
   have h' := congrArg (coefficientEquiv (n := n) (R := R)) h
   change coefficientEquiv (FormalSeries.geometric (pack A) * (1 - pack A)) =
     coefficientEquiv 1 at h'
-  rw [map_mul, map_sub, map_one, map_one] at h'
+  simp only [map_mul, map_sub, map_one] at h'
   change geometric A * (1 - entries (pack A)) = 1 at h'
   simpa only [entries_pack] using h'
 
@@ -91,7 +91,9 @@ theorem coeff_trace_geometric_mul_eq_partial
     (m N : Nat) (hN : m ≤ N) :
     ((geometric A * B).trace).coeff m =
       (((∑ k ∈ Finset.range (N + 1), A ^ k) * B).trace).coeff m := by
-  simp only [Matrix.trace, map_sum, Matrix.mul_apply]
+  change (∑ i, (geometric A * B) i i).coeff m =
+    (∑ i, ((∑ k ∈ Finset.range (N + 1), A ^ k) * B) i i).coeff m
+  simp only [map_sum, Matrix.mul_apply]
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
