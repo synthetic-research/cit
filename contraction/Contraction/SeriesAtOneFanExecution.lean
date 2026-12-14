@@ -1,4 +1,4 @@
-import Contraction.SeriesAtOneCopyComonoid
+import Contraction.SeriesAtOneProbeExecution
 
 /-!
 # Finite ordinary fan execution
@@ -18,7 +18,7 @@ namespace SeriesAtOne
 namespace ConstantProbes
 
 universe v
-variable {B : Type v} [DecidableEq B]
+variable {B : Type v}
 
 inductive FanTail (B : Type v) where
   | drop
@@ -55,7 +55,7 @@ def fanResidual (y : B) (l r : FanTail B) : Clause (ℕ × B) :=
 
 /-- Both selected leaves acquire the centre variable and only
 their unselected tails survive. The entire coefficient is one. -/
-theorem execute_copy_fans (T : TensorPorts B) (y : B) (l r : FanTail B) :
+theorem execute_copy_fans [DecidableEq B] (T : TensorPorts B) (y : B) (l r : FanTail B) :
     execute (oneClause (copyClause T y 0 1) +
       present (fanLeaves T y l r) (fun _ => 1))
       (fun s => s = (1,T.left y) ∨ s = (1,T.right y)) =
