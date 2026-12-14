@@ -1,4 +1,64 @@
-% Owner: Part A. Stub of the skeleton.
+% Owner: Part A.
 \subsection{Proofs for Section~\ref{sec:flows}}\label{app:proofs-flows}
 
-Part A writes this appendix, if Section~\ref{sec:flows} needs one.
+\paragraph{Lemma~\ref{flows:overlay} (Overlay).}
+We first build one tidy principal unifier $\theta$ of $t \eqd t'$ with
+$t[\theta]$ linear and $\hgt(t[\theta]) \le \max(\hgt(t), \hgt(t'))$, by
+induction on $\size{t} + \size{t'}$. Let $V$ be the set of the variables of
+$t$ and $t'$.
+
+\emph{Case 1: $t$ is a variable $y$.} As $t$ and $t'$ share no variable,
+$y$ does not occur in $t'$. Let $\theta$ send $y$ to $t'$ and fix every
+other variable. Then $t[\theta] = t' = t'[\theta]$, so $\theta$ is a
+unifier. If $\theta'$ is a unifier, then $y[\theta'] = t'[\theta'] =
+y[\theta\theta']$, and $\theta\theta'$ agrees with $\theta'$ on every other
+variable; so $\theta' = \theta\theta'$, and $\theta$ is principal. It is
+tidy: it fixes the variables outside $V$, and its value $t'$ has its
+variables in $V$. The term $t[\theta] = t'$ is linear, of height
+$\hgt(t')$.
+
+\emph{Case 2: $t'$ is a variable and $t$ is not.} This is Case~1 with $t$
+and $t'$ exchanged, and $t[\theta] = t$.
+
+\emph{Case 3: $t$ and $t'$ are symbols.} They have a unifier only if they
+are equal, and then the identity is a tidy principal unifier, with
+$t[\theta] = t$.
+
+\emph{Case 4: one of them is a symbol and the other a pair.} A substitution
+keeps a symbol a symbol and a pair a pair, so there is no unifier, and the
+case does not arise.
+
+\emph{Case 5: $t = (t_1, t_2)$ and $t' = (t'_1, t'_2)$.} A substitution
+unifies $t \eqd t'$ exactly when it unifies $t_1 \eqd t'_1$ and $t_2 \eqd
+t'_2$. Let $V_i$ be the set of the variables of $t_i$ and $t'_i$. Since $t$
+and $t'$ are linear and share no variable, no two of $t_1$, $t_2$, $t'_1$
+and $t'_2$ share a variable; so $V_1$ and $V_2$ are disjoint, and each pair
+$t_i$, $t'_i$ satisfies the hypotheses of the lemma, with $\size{t_i} +
+\size{t'_i} < \size{t} + \size{t'}$. By induction, $t_i \eqd t'_i$ has a
+tidy principal unifier $\theta_i$ with $t_i[\theta_i]$ linear and
+$\hgt(t_i[\theta_i]) \le \max(\hgt(t_i), \hgt(t'_i))$. Let $\theta$ agree
+with $\theta_i$ on $V_i$, for $i = 1, 2$, and fix every other variable.
+Then $t_i[\theta] = t_i[\theta_i] = t'_i[\theta_i] = t'_i[\theta]$, so
+$\theta$ is a unifier of $t \eqd t'$. If $\theta'$ is one, it unifies $t_i
+\eqd t'_i$, so $\theta' = \theta_i\theta'$; hence $y[\theta\theta'] =
+y[\theta_i\theta'] = y[\theta']$ for $y \in V_i$, and $y[\theta\theta'] =
+y[\theta']$ for $y \notin V_1 \cup V_2$, so $\theta' = \theta\theta'$, and
+$\theta$ is principal. It is tidy, since $\theta_1$ and $\theta_2$ are. The
+term
+\begin{leftdisplay}
+&t[\theta] = (t_1[\theta_1],\ t_2[\theta_2])
+\end{leftdisplay}
+is linear: each component is linear, and the variables of the components
+lie in $V_1$ and in $V_2$, by tidiness, which are disjoint. And
+\begin{leftdisplay}
+\hgt(t[\theta]) &= 1 + \max_{i = 1, 2} \hgt(t_i[\theta_i])\\
+  &\le 1 + \max_{i = 1, 2} \max(\hgt(t_i), \hgt(t'_i)) = \max(\hgt(t),
+  \hgt(t')).
+\end{leftdisplay}
+
+\emph{Every tidy principal unifier.} By \PaperIII, Fact ``Tidy unifiers''
+(2), any other tidy principal unifier of $t \eqd t'$ is $\theta$ followed
+by a renaming that permutes $V$ and fixes every other variable. It
+changes $t[\theta]$ into a term with its variables renamed injectively,
+which is again linear and has the same height.
+\qed
