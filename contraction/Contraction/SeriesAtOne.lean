@@ -135,6 +135,59 @@ theorem tsum_fin_product {ι : Type u} (n : ℕ) (w : Fin n → ι → ℝ≥0�
           _ = _ := by rw [ENNReal.tsum_mul_right, Fin.prod_univ_succ]
 
 
+
+/-- Finite independent choices with a potentially different, arbitrary
+choice type at every position. In particular, an empty fibre is allowed. -/
+theorem tsum_fin_dependent_product (n : ℕ) (I : Fin n → Type u)
+    (w : (j : Fin n) → I j → ℝ≥0∞) :
+    (∑' x : (j : Fin n) → I j, ∏ j, w j (x j)) =
+      ∏ j, ∑' i : I j, w j i := by
+  classical
+  induction n with
+  | zero =>
+    let e : ((j : Fin 0) → I j) ≃ Unit :=
+      { toFun := fun _ => ()
+        invFun := fun _ j => Fin.elim0 j
+        left_inv := fun x => funext fun j => Fin.elim0 j
+        right_inv := fun p => by cases p; rfl }
+    calc
+      _ = ∑' p : Unit, ∏ j : Fin 0, w j (e.symm p j) :=
+        (e.symm.tsum_eq (fun x : (j : Fin 0) → I j => ∏ j, w j (x j))).symm
+      _ = _ := by simp
+  | succ n ih =>
+    let e : ((j : Fin (n + 1)) → I j) ≃
+        (Σ _ : I 0, (j : Fin n) → I j.succ) :=
+      { toFun := fun x => ⟨x 0, fun j => x j.succ⟩
+        invFun := fun p => Fin.cons p.1 p.2
+        left_inv := fun x => by
+          funext j
+          refine Fin.cases ?_ (fun k => ?_) j
+          · rfl
+          · rfl
+        right_inv := fun p => by
+          rcases p with ⟨i, x⟩
+          rfl }
+    calc
+      (∑' x : (j : Fin (n + 1)) → I j, ∏ j, w j (x j)) =
+          ∑' p : (Σ _ : I 0, (j : Fin n) → I j.succ),
+            ∏ j : Fin (n + 1), w j (e.symm p j) :=
+        (e.symm.tsum_eq (fun x : (j : Fin (n + 1)) → I j => ∏ j, w j (x j))).symm
+      _ = _ := by
+        rw [ENNReal.tsum_sigma']
+        calc
+          _ = ∑' i : I 0, w 0 i * (∏ j : Fin n, ∑' k : I j.succ, w j.succ k) := by
+            refine tsum_congr fun i => ?_
+            have h : ∀ x : (j : Fin n) → I j.succ,
+                (∏ j : Fin (n + 1), w j (Fin.cons (α := I) i x j)) =
+                  w 0 i * (∏ j : Fin n, w j.succ (x j)) := by
+              intro x
+              exact Fin.prod_univ_succ (fun j => w j (Fin.cons (α := I) i x j))
+            change (∑' x : (j : Fin n) → I j.succ, ∏ j : Fin (n + 1),
+              w j (Fin.cons (α := I) i x j)) = _
+            rw [tsum_congr h, ENNReal.tsum_mul_left,
+              ih (fun j => I j.succ) (fun j k => w j.succ k)]
+          _ = _ := by rw [ENNReal.tsum_mul_right, Fin.prod_univ_succ]
+
 /-- The arithmetic part of weighted orbit-stabilizer, expressed for a
 map whose fibres are finite. The domain and quotient may be infinite.
 The geometric application must separately identify each fibre with an
@@ -828,6 +881,31 @@ theorem tsum_assignmentClass_weight (f : ι → κ) (Q : κ → Clause Symbol)
       have he : ∀ x : Assignments f γ, p (q x) = ∏ n, w (x n).1 :=
         assignmentClass_weight f Q A γ hγ w
       rw [tsum_congr he]
+
+
+/-- Aggregate weights by an arbitrary map of source indices. -/
+noncomputable def aggregateWeights (f : ι → κ) (w : ι → ℝ≥0∞) : κ → ℝ≥0∞ :=
+  fun j => ∑' i : {i : ι // f i = j}, w i.1
+
+/-- **Weighted source refinement, one collapsed class.**
+The total mass of the entire refined execution fibre is the weight
+of the collapsed interaction with aggregated source weights. -/
+theorem tsum_assignmentClass_aggregate (f : ι → κ) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (γ : TranscendentalSyntax.Interaction κ)
+    (hγ : γ.Accepted Q A .closed) (w : ι → ℝ≥0∞) :
+    (∑' c : {c : Execution (Q ∘ f) A .closed //
+      collapseClass f Q A c = Execution.mk Q A .closed γ hγ},
+      groupoidWeight w (Execution.rep (Q ∘ f) A .closed c.1)) =
+    groupoidWeight (aggregateWeights f w) γ := by
+  rw [tsum_assignmentClass_weight f Q A γ hγ w]
+  have h := tsum_fin_dependent_product γ.instances.length
+    (fun n => {i : ι // f i = γ.instances[n]}) (fun _ i => w i.1)
+  change (∑' x : Assignments f γ, ∏ n, w (x n).1) /
+    (InstanceIso.autCard γ : ℝ≥0∞) = _
+  rw [h]
+  unfold groupoidWeight interactionWeight aggregateWeights
+  rw [← Fin.prod_univ_fun_getElem]
+
 
 end SourceRefinement
 
