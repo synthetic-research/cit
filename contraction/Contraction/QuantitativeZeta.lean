@@ -4348,6 +4348,90 @@ theorem split_scanner_hiddenWeight_product (D : Nat)
       (EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted X ResourceScanner.Split.selected c))
   exact split_scanner_groupoidWeight D δ ha w
 
+
+/-! ## CR3.V: principal ordinary residual of the unique hidden class -/
+
+open ResourceScanner.Split in
+/-- The public symbolic witness and principal factorization identify
+the actual ordinary resolvent up to mutual substitution. Labels
+of the enriched residual are not identified with its values. -/
+theorem split_scanner_principal_values (D : Nat)
+    (δ : Interaction (SplitSource D))
+    (ha : δ.Accepted (ResourceInteraction.programme Subtype.val)
+      ResourceScanner.Split.selected .closed) :
+    Clause.Variant (δ.resolvent (ResourceInteraction.programme Subtype.val))
+      (GroundProbe.flowClause .a .b (template D .enter) (template D .done)) := by
+  let P := ResourceInteraction.programme
+    (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)
+  obtain ⟨d,x,ho⟩ := order_exists ha.admissible
+  have hc := no_closed_cycle ho ha
+  obtain ⟨μ,hμ⟩ := Interaction.solvable_iff_unifier.mp ha.solvable
+  have hm := Interaction.unifier_principal hμ
+  have hr := split_open_run ho ha hc μ hm.1
+  obtain ⟨F,hF,hx,hy⟩ := (public_exact D _ _).mp hr
+  obtain ⟨σ,hσ⟩ := fullTree_instance D 0 F hF
+  have hp := split_resolventWith_pair ho ha hc μ
+  have hforward : Clause.InstanceOf
+      (GroundProbe.flowClause .a .b (template D .enter) (template D .done))
+      (δ.resolvent P) := by
+    refine ⟨σ,?_⟩
+    change ((GroundProbe.flowClause .a .b (template D .enter) (template D .done)).subst σ).Perm
+      (δ.resolvent P)
+    change δ.unifier P = some μ at hμ
+    rw [Interaction.resolvent,hμ,Option.getD_some]
+    have hleft : (template D .enter).subst σ =
+        (leftArg Subtype.val δ (x 0)).subst μ := by
+      rw [template,scanner_record_subst,hσ,Term.subst_symbol]
+      exact hx.symm
+    have hright : (template D .done).subst σ =
+        (rightArg Subtype.val δ (x d)).subst μ := by
+      rw [template,scanner_record_subst,hσ,Term.subst_symbol]
+      exact hy.symm
+    simpa only [GroundProbe.flowClause,Clause.subst,List.map_cons,List.map_nil,
+      Item.subst,Literal.subst,hleft,hright] using hp.symm
+  obtain ⟨γ,e,y,ν,hg,hb,hd,hn,hleft,hright⟩ :=
+    split_word_witness D _ _ (public_symbolic D)
+  obtain ⟨τ,hτ⟩ := Interaction.solvable_iff_unifier.mp hb.solvable
+  have ht := Interaction.unifier_principal hτ
+  have hfactor := Interaction.resolventWith_instanceOf ht hn
+  have hpair := split_resolventWith_pair hg hb hd ν
+  rw [hleft,hright] at hpair
+  have hγ : Clause.InstanceOf (γ.resolvent P)
+      (GroundProbe.flowClause .a .b (template D .enter) (template D .done)) := by
+    change γ.unifier P = some τ at hτ
+    rw [Interaction.resolvent,hτ,Option.getD_some]
+    exact hfactor.trans (Clause.InstanceOf.of_perm hpair)
+  obtain ⟨iso⟩ := (isomorphic_iff_nonempty_instanceIso
+    (linksAtInstances_of_admissible ha.admissible)
+    (linksAtInstances_of_admissible hb.admissible)).mpr
+      (split_scanner_unique_iso D δ γ ha hb)
+  exact ⟨(iso.resolvent_variant P).1.trans hγ,hforward⟩
+
+open ResourceScanner.Split in
+/-- The values of the enriched residual are the specialized scanner
+pattern, up to clause variants. This is a value projection only. -/
+theorem split_scanner_enriched_principal_values (D : Nat)
+    (c : EnrichedExecution
+      (EnrichedObject.embed (ResourceInteraction.programme
+        (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)))
+      ResourceScanner.Split.selected) :
+    Clause.Variant (EnrichedExecution.residual
+      (EnrichedObject.embed (ResourceInteraction.programme
+        (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)))
+      ResourceScanner.Split.selected c).values
+      (GroundProbe.flowClause .a .b (template D .enter) (template D .done)) := by
+  let P := ResourceInteraction.programme
+    (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)
+  let X := EnrichedObject.embed P
+  let A := ResourceScanner.Split.selected
+  let δ := EnrichedExecution.rep X A c
+  have ha : δ.Accepted P A .closed :=
+    (split_scanner_maximal_iff_closed D δ).mp
+      (EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted X A c))
+  change Clause.Variant ((X.residual δ).values) _
+  rw [EnrichedObject.residual_embed_values]
+  exact split_scanner_principal_values D δ ha
+
 end ScannerAutomorphisms
 
 end QuantitativeZeta
