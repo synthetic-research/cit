@@ -41,7 +41,8 @@ theorem executeIndexed_centre [DecidableEq Symbol]
     rw [show X.values = P from fullEmbed_values P]
     exact h
   have hl : X.labels = P := by
-    rfl
+    change (EnrichedObject.embed P).labels = P
+    exact EnrichedObject.embed_labels P
   have hv : X.values = P := fullEmbed_values P
   obtain ⟨i,hi,hwi,ha⟩ := weightedValueExecution_centre_full_support X w A W R centre s
     hfull (by rw [hl]; exact hselected) (by rw [hl]; exact hsign) hprivate hR hw
