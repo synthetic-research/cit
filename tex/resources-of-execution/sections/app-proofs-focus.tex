@@ -1,4 +1,312 @@
-% Owner: Part B. Stub of the skeleton.
+% Owner: Part B.
 \subsection{Proofs for Sections~\ref{sec:composition} and~\ref{sec:focus}}\label{app:proofs-focus}
 
-Part B writes this appendix.
+\paragraph{The overlay of two linear terms.}
+Section~\ref{comp:bound} reads the rank of a principal product off the
+shapes of the two terms that a link equates. Write $t|_\pi$ for the subterm
+of a term $t$ at the address $\pi$.
+
+\begin{lemma}[Overlay]\label{comp:overlay}
+Let $t$ and $t'$ be linear terms with no common variable such that $t
+\eqd t'$ has a unifier, let $\theta$ be a principal unifier of it, and let
+$\bar t := t[\theta] = t'[\theta]$ be the \emph{unified term}.
+\begin{enumerate}
+\item The addresses of $\bar t$ are those of $t$ and those of $t'$, and
+  $\bar t$ has a pair or a symbol at each address where $t$ or $t'$ has
+  one.
+  \proofsitemlabel{comp:overlay-1}
+\item The variable addresses of $\bar t$ are the longer members of the
+  comparable pairs $(\pi, \pi')$ with $\pi \in \va(t)$ and $\pi' \in
+  \va(t')$, either member when the two are equal. Distinct comparable pairs
+  give distinct addresses, and $\bar t$ is linear.
+  \proofsitemlabel{comp:overlay-2}
+\item For every variable $y$ of $t$ or of $t'$, $y[\theta] = \bar t|_\pi$,
+  where $\pi$ is the address of $y$.
+  \proofsitemlabel{comp:overlay-3}
+\end{enumerate}
+\end{lemma}
+% status: partly Lean: overlay_exists, Overlay.realize and Overlay.agrees
+% (a structural overlay exists, is a common instance of two linear terms
+% with no common variable, and every common instance is an instance of
+% it), at main 603d9447; by hand: the addresses, and proof in the paper
+
+\begin{proof}
+Define the \emph{overlay} $\mathrm{ov}(t, t')$ by recursion: it is $t'$ if
+$t$ is a variable; $t$ if $t'$ is a variable and $t$ is not; $t$ if both
+are the same symbol; and $(\mathrm{ov}(t_1, t_1'), \mathrm{ov}(t_2,
+t_2'))$ if $t = (t_1, t_2)$ and $t' = (t_1', t_2')$. In every other case
+the two terms have a symbol against a pair, or two different symbols, at
+one address, and no substitution makes them equal. So $\mathrm{ov}(t, t')$
+is defined, as $t \eqd t'$ has a unifier.
+
+Induction on $t$ and $t'$ shows that $\mathrm{ov}(t, t')$ satisfies~(1)
+and~(2) in place of $\bar t$. If $t$ is a variable, the overlay is $t'$,
+the address of $t$ is the root, and the comparable pairs are the pairs of
+the root with a variable address of $t'$, whose longer members are the
+variable addresses of $t'$. The case where only $t'$ is a variable is the
+same, and two equal symbols have no variable. For two pairs, the
+addresses, the variable addresses and the comparable pairs of the whole
+are those of the two components with the first letter $1$ or $2$ added in
+front, and an address starting with $1$ is not comparable with one
+starting with $2$. The components of the overlay are linear by induction,
+and they share no variable, as their variables are among those of $t_1$
+and $t_1'$ and among those of $t_2$ and $t_2'$.
+
+Let $\theta_0$ send each variable $y$ of $t$ or of $t'$, at the address
+$\pi$, to $\mathrm{ov}(t, t')|_\pi$, and fix every other variable. It is
+well defined, since $t$ and $t'$ are linear and share no variable, and the
+same induction gives $t[\theta_0] = t'[\theta_0] = \mathrm{ov}(t, t')$:
+if $t$ is a variable, $\theta_0$ sends it to $t'$ and fixes every variable
+of $t'$. Let $\theta'$ be any unifier. By induction, $\mathrm{ov}(t,
+t')[\theta'] = t[\theta']$. So, for a variable $y$ at the address $\pi$ in
+$t$, $y[\theta_0][\theta'] = t[\theta']|_\pi = y[\theta']$, and likewise
+for the variables of $t'$. Hence $\theta' = \theta_0\theta'$, and the
+unifier $\theta_0$ is principal.
+
+Now $\theta$ and $\theta_0$ are both principal, so $\theta = \theta_0
+\theta'$ and $\theta_0 = \theta\theta''$ for some substitutions $\theta'$
+and $\theta''$. Then $\bar t = \mathrm{ov}(t, t')[\theta']$ and
+$\mathrm{ov}(t, t') = \bar t[\theta'']$, so $\theta'$ sends the variables
+of $\mathrm{ov}(t, t')$ to distinct variables, and $\bar t$ has the
+addresses, the kinds of node and the variable addresses of $\mathrm{ov}(t,
+t')$. This gives~(1) and~(2). Part~(3) holds for every unifier: if $y$ lies
+at $\pi$ in $t$, then $y[\theta] = t[\theta]|_\pi = \bar t|_\pi$, and
+likewise in $t'$.
+\end{proof}
+
+\paragraph{The scanner.}
+We prove Theorem~\ref{thm:scanner}, with the notation of
+Section~\ref{comp:scanner}. In each of the records $\rec{enter}_i(t, t')$,
+$\rec{turn}_i(t, t')$ and $\rec{done}_i(t, t')$, the focus $t$ lies at the
+depth $2D + i + 3$ and the context $t'$ at the depth $2D - 2i + 3$. The
+exponent $(D - i)(3D + 3i - 1)/2$ in $\rec{bl}_i$ is a whole number, since
+$D - i$ and $3D + 3i - 1$ do not have the same parity. A term
+$\sy{pad}^n(t)$ has $2n + \size{t}$ nodes. So a record has, besides its
+focus and its context, three pairs, its phase symbol, the $(D - i)(3D + 3i
+- 1) + 1$ nodes of $\rec{bl}_i$, and $2(2D + i) + 2(2D - 2i)$ nodes of
+padding:
+\begin{leftdisplay}
+\size{\rec{enter}_i(t, t')} &= \xi_i + \size{t} + \size{t'}, &
+\xi_i &:= 3D^2 - 3i^2 + 7D - i + 5,
+\end{leftdisplay}
+and the same for the other two phases. In a frame $\rec{lf}_i(t, t')$, the
+outer context $t'$ lies at the depth $2$ and the subtree $t$ at the depth
+$3i + 3$, and the frame has $6i + 5 + \size{t} + \size{t'}$ nodes; the same
+holds for $\rec{rf}_i$.
+
+\emph{Part (1).} The flow down left at the level $i < D$ has the arguments
+$\rec{enter}_i((y_0, y_1), y_2)$ and $\rec{enter}_{i+1}(y_0,
+\rec{lf}_i(y_1, y_2))$. In both, $y_0$ and $y_1$ lie at the depth $2D + i +
+4$ and $y_2$ at the depth $2D - 2i + 3$. Indeed, on the right the context
+$\rec{lf}_i(y_1, y_2)$ lies at the depth $2D - 2(i + 1) + 3 = 2D - 2i + 1$,
+so $y_2$ lies at $2D - 2i + 3$ and $y_1$ at $2D - 2i + 1 + 3i + 3$. The two
+arguments have $\xi_i + 4$ and $\xi_{i+1} + 1 + (6i + 7)$ nodes, which
+are equal, since $\xi_{i+1} = \xi_i - 6i - 4$. The flows up left, down
+right and up right have arguments of the same shapes: other phase symbols,
+the frame
+$\rec{rf}_i$ in place of $\rec{lf}_i$, or $y_0$ and $y_1$ exchanged. The
+leaf, the entry and the exit have the same record shape on both sides. So
+all the flows are balanced and size-preserving, with the ranks stated. The
+arguments of the flows down and up at the level $0$ have $\xi_0 + 4 =
+3D^2 + 7D + 9$ nodes, the most; those of the leaf have $\xi_D + 2 = 6D +
+7$, and those of the entry and of the exit $\xi_0 + 2$.
+
+\emph{Ground runs.} A \emph{step} is a pair of ground terms that is a
+ground instance of the pair of arguments of one of the $4D + 1$ flows down,
+up and leaf. A \emph{run} is a sequence of ground terms in which each two
+consecutive terms form a step. Every ground term is the first term of at
+most one step. Indeed, its phase symbol, with its level, selects the flow:
+$\sy{enter}_i$ selects the flow down left if $i < D$ and the leaf if $i =
+D$; $\sy{turn}_i$ selects the flow down right; and $\sy{done}_{i+1}$
+selects the flow up left or up right, according to the symbol $\sy{left}$
+or $\sy{right}$ at the head of the context. Each flow is balanced, so its
+left argument fixes the values of all its variables. The left argument of
+the exit, $\rec{done}_0(y_0, \sy{stop})$, has the phase symbol
+$\sy{done}_0$, which no left argument of a flow down, up or leaf has. Let
+$\kappa_n := 5 \cdot 2^n - 4$, so that $\kappa_0 = 1$ and $\kappa_{n+1} =
+2\kappa_n + 4$. A ground term is \emph{full to depth} $n$ when it has a
+pair at each of its addresses of length less than $n$.
+
+\emph{Claim.} Let $i \le D$, and let $T$ and $C$ be ground terms.
+\begin{enumerate}
+\item[(a)] If $T$ is full to depth $D - i$, the run from $\rec{enter}_i(T,
+  C)$ reaches $\rec{done}_i(T, C)$ after exactly $\kappa_{D-i}$ steps, and
+  each term strictly between is a record at a level above $i$ or the
+  record $\rec{turn}_i(T, C)$.
+\item[(b)] If not, each term of the run from $\rec{enter}_i(T, C)$ after
+  the first is a record at a level above $i$ or $\rec{turn}_i(T, C)$.
+\end{enumerate}
+
+\emph{Proof of the claim,} by induction on $D - i$. At $i = D$, the leaf
+gives the step to $\rec{done}_D(T, C)$, and $\kappa_0 = 1$; and every term is
+full to depth $0$. Let $i < D$. If $T$ is not a pair, no flow applies to
+$\rec{enter}_i(T, C)$. Let $T = (T_0, T_1)$. The flow down left gives the
+step to $\rec{enter}_{i+1}(T_0, \rec{lf}_i(T_1, C))$. If $T_0$ is not full
+to depth $D - i - 1$, the induction ends the argument. Otherwise, after
+$\kappa_{D-i-1}$ steps through records at levels above $i$, the run reaches
+$\rec{done}_{i+1}(T_0, \rec{lf}_i(T_1, C))$. The flow up left gives the
+step to $\rec{turn}_i(T, C)$, and the flow down right the step to
+$\rec{enter}_{i+1}(T_1, \rec{rf}_i(T_0, C))$. If $T_1$ is not full to depth
+$D - i - 1$, the induction ends the argument. Otherwise, after
+$\kappa_{D-i-1}$ more steps, the run reaches $\rec{done}_{i+1}(T_1,
+\rec{rf}_i(T_0, C))$, and the flow up right gives the step to
+$\rec{done}_i(T, C)$: in all, $2\kappa_{D-i-1} + 4 = \kappa_{D-i}$ steps.
+
+\emph{No run returns to its first term.} For a level $i$ and a ground
+term $C$, let the \emph{pending work} $\operatorname{pend}_i(C)$ be $0$ if
+$i = 0$, and for $i \ge 1$
+\begin{leftdisplay}
+\operatorname{pend}_i(C) := \begin{cases}
+\kappa_{D-i} + 3 + \operatorname{pend}_{i-1}(C') & \text{if } C =
+  \rec{lf}_{i-1}(T, C'),\\
+1 + \operatorname{pend}_{i-1}(C') & \text{if } C = \rec{rf}_{i-1}(T,
+  C'),\\
+0 & \text{otherwise,}
+\end{cases}
+\end{leftdisplay}
+where the ground terms $T$ and $C'$ are determined by $C$. The
+\emph{potential} of a record adds its own work to the pending work of its
+context:
+\begin{leftdisplay}
+\operatorname{pot}(\rec{enter}_i(T, C)) &:= \kappa_{D-i} +
+  \operatorname{pend}_i(C), \\
+\operatorname{pot}(\rec{turn}_i(T, C)) &:= \kappa_{D-i-1} + 2 +
+  \operatorname{pend}_i(C) \qquad (i < D), \\
+\operatorname{pot}(\rec{done}_i(T, C)) &:= \operatorname{pend}_i(C).
+\end{leftdisplay}
+Every step lowers the potential by exactly $1$, whatever the terms in it:
+down left from $\kappa_{D-i} + \operatorname{pend}_i(C)$ to
+$2\kappa_{D-i-1} + 3 + \operatorname{pend}_i(C)$; up left from
+$\kappa_{D-i-1} + 3 + \operatorname{pend}_i(C)$ to $\kappa_{D-i-1} + 2 +
+\operatorname{pend}_i(C)$; down right from there to $\kappa_{D-i-1} + 1 +
+\operatorname{pend}_i(C)$; up right from $1 + \operatorname{pend}_i(C)$ to
+$\operatorname{pend}_i(C)$;
+and the leaf from $1 + \operatorname{pend}_D(C)$ to
+$\operatorname{pend}_D(C)$. Potentials are natural numbers, so every run
+is finite, and no run of one step or more returns to its first term.
+
+\emph{Part (2).} By Proposition~\ref{prop:paths-cycles}, an accepted
+interaction of $\sigma_D$ on $\{\sy h\}$ is a path or a cycle. A cycle
+links all its literals, so it uses only the flows down, up and leaf, whose
+literals are on $\sy h$. A unifier of its equations, followed by the
+substitution of $\nil$ for every variable, would turn it into a run that
+returns to its first term, and there is no such run. A path leaves one
+negative and one positive literal unlinked, and these are not on $\sy h$.
+So it starts with an instance of the entry, ends with one of the exit, and
+the instances between are of flows down, up and leaf. Ground its equations
+in the same way. The entry gives a term $\rec{enter}_0(T, \sy{stop})$, the
+instances between give a run from it, and the last term of the run is the
+left argument of the exit, a record $\rec{done}_0(T', \sy{stop})$, which is
+not the first term. By the claim, $T$ is full to depth $D$, the run reaches
+$\rec{done}_0(T, \sy{stop})$ after $\kappa_D$ steps, no term before is a
+record with the phase symbol $\sy{done}_0$, and no step leaves it. So the
+path has $\kappa_D + 2 = 5 \cdot 2^D - 2$ instances, and the sequence of its
+flows is the one that the claim gives, which is the same for every $T$
+full to depth $D$. So all accepted paths are isomorphic. Conversely, for a
+ground term $T$ full to depth $D$, such as the complete binary tree of
+depth $D$ with $\nil$ at its leaves, the run of the claim solves the
+equations of this path, so the path is accepted. There is exactly one
+class. A path has no automorphism but the identity, so its weight is $1$,
+and $(\sigma_D)_{\{\sy h\}}$ is its residual.
+
+Let $\theta$ be a principal unifier of the path, and let its residual be
+\begin{leftdisplay}
+[\sy a^-(\rec{enter}_0(t, \sy{stop})), \sy b^+(\rec{done}_0(t',
+  \sy{stop}))].
+\end{leftdisplay}
+It is balanced, as the residual of a path of balanced flows
+(Theorem~\ref{thm:composition-bound}(3)), so $t$ and $t'$ have the same
+variables. First, $t$ is full to depth $D$: otherwise $\theta$ followed by
+$\nil$ would give a ground solution whose entry term is not full. Second,
+for every ground term $T$ full to depth $D$, the run of the claim gives a
+ground solution with $T$ at the entry; it is $\theta$ followed by some
+substitution, so $T$ is an instance of $t$. Taking for $T$ a term with
+$\nil$ at one address of length $D$, and $(\nil, \nil)$ at another, shows
+that $t$ has a variable at each of its $2^D$ addresses of length $D$, and
+that these variables are distinct: $t$ is $\rec{tree}_D$, up to the names
+of its variables. Third, let $\theta'$ send the variables of $t$ to
+distinct symbols that occur in neither $t$ nor $t'$, and every other
+variable to $\nil$. The ground solution $\theta\theta'$ gives the run from
+$\rec{enter}_0(t[\theta'], \sy{stop})$, whose last term is
+$\rec{done}_0(t[\theta'], \sy{stop})$, so $t'[\theta'] = t[\theta']$.
+Putting the variables back in place of the new symbols, as in the proof of
+Lemma~\ref{focus:fresh}, gives $t' = t$. So the residual is
+$E_{\mathrm{fine}}$, a balanced flow of rank $2^D$. For $D = 0$ the path
+is the entry, the leaf and the exit.
+
+\emph{Part (3).} The flows down and up at the level $i$ have arguments of
+$\xi_i + 4 = 3D^2 - 3i^2 + 7D - i + 9$ nodes, at most $3D^2 + 7D + 9$, and at
+least $\frac{9}{4} D^2$ when $i \le D/2$. So the $4D + 3$ flows have
+$\Theta(D^3)$ nodes in all. At least half the nodes of a term are leaves,
+and an argument has at most three variables, so $\Theta(D^3)$ of the nodes
+are occurrences of the $3D + 10$ symbols. Identifiers of a fixed width
+need $\Theta(\log D)$ bits each, so the scanner has $n_D = \Theta(D^3
+\log D)$ bits. Then $\log n_D = \Theta(\log D)$, so $D^3 = \Theta(n_D /
+\log n_D)$, and the rank $2^D$ is $2^{\Theta((n_D / \log
+n_D)^{1/3})}$.
+
+\paragraph{Grounding commutes with execution.}
+We prove Proposition~\ref{focus:ground}(1). Let $P$ be the programme of the
+clauses of $\sigma$, and $P_0$ the programme with one index, of weight $1$,
+for each configuration of $\gs(\sigma)$. Every class of accepted
+interactions of $P$ has a nonzero weight, as every clause has one and
+every group is finite (\PaperIII, Lemma ``Free action''). So the clauses
+of $\sigma_S$ are the residuals of the accepted interactions of $P$ on
+$S$.
+
+Let $E$ be a ground instance $\res(\Gamma)[\theta']$ of such a residual,
+where $\res(\Gamma)$ is computed with the principal unifier
+$\theta_\Gamma$. Let $\theta_0$ be $\theta_\Gamma$ followed by $\theta'$
+and then by $\nil$ for every variable left; it is a ground unifier of the
+equations of $\Gamma$. Replace each instance of $\Gamma$ by its ground
+instance under $\theta_0$, a configuration of $\gs(\sigma)$, and keep the
+links at the same positions. The two ends of each link become equal ground
+terms, so the new interaction of $P_0$ is solvable; it is connected and
+complete on $S$, as $\Gamma$ is; and its residual is the configuration of
+the unlinked occurrences of $\Gamma$ under $\theta_0$, which is $E$.
+
+Conversely, let $\Gamma_0$ be an accepted interaction of $P_0$ on $S$.
+Each of its instances is a ground configuration $E_j[\theta_j]$, with
+$E_j$ a clause of $\sigma$. Let $\Gamma$ have an instance of $E_j$ for each
+$j$, with new variables, and the links of $\Gamma_0$, at the same
+positions. The substitution that acts as $\theta_j$ on the variables of
+the $j$-th instance solves the equations of $\Gamma$, so $\Gamma$ is
+accepted, and it is $\theta_\Gamma$ followed by some substitution, as
+$\theta_\Gamma$ is principal. So $\res(\Gamma_0)$, the unlinked
+occurrences under that solution, is a ground instance of $\res(\Gamma)$, a
+clause of $\sigma_S$.
+
+\paragraph{Erasure commutes with execution.}
+We prove Lemma~\ref{lem:erasure}(1). Let $P$ be the programme of the
+clauses of $\sigma$, with one index for each clause $E$, the list of $E$
+and the weight $\sigma(E)$.
+
+For $\er$, let $P^{\mathrm e}$ have the same indices and weights, with the
+list of $\er\, E$, obtained from that of $E$ by deleting its plain terms,
+in place of that of $E$. It presents $\er\, \sigma$: the weights of its
+indices with a configuration $E'$ add up to $\sum_{\er E = E'} \sigma(E)
+= (\er\, \sigma)(E')$. So $(\er\, \sigma)_S$ may be computed with
+$P^{\mathrm e}$ (\PaperIII, Lemma ``Three rules'', (X1)). The positions of
+the literals of $\er\, E$ are those of $E$ with the plain positions removed,
+and links join literals only. So the interactions of $P^{\mathrm e}$
+correspond one to one to those of $P$, with the same instances, links,
+equations, unifiers and isomorphisms. One is connected, solvable, complete
+or accepted exactly when the other is, and their weights and groups agree.
+The unlinked occurrences of an interaction of $P^{\mathrm e}$ are the
+unlinked literal occurrences of the corresponding interaction $\Gamma$ of
+$P$, so its residual is $\er\, \res(\Gamma)$. Hence
+\begin{leftdisplay}
+(\er\, \sigma)_S = \sum_{[\Gamma]} \frac{w(\Gamma)}{|\Aut\Gamma|}\,
+  \er\, \res(\Gamma) = \er(\sigma_S),
+\end{leftdisplay}
+as $\er$ adds up weights, and sums in $[0, \infty]$ may be regrouped at
+will.
+
+For $\pf$, the programme of the clauses of $\pf\, \sigma$ is the part of
+$P$ on the indices whose configurations have no plain term. Its
+interactions are those of $P$ that use only such indices, with the same
+isomorphisms and groups. Plain terms are never linked, and a substitution
+never turns a plain term into a literal, so the residual of an interaction
+of $P$ has a plain term exactly when one of its instances has one. So the
+classes of $P$ whose residual has no plain term are the classes of that
+part, and $\pf(\sigma_S) = (\pf\, \sigma)_S$.

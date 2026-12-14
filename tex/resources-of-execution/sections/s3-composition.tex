@@ -1,4 +1,610 @@
-% Owner: Part B. Stub of the skeleton.
+% Owner: Part B.
+% Macros introduced by Part B (reported to the coordinator).
+\providecommand{\va}{\operatorname{va}}      % the variable addresses of a term
+\providecommand{\prune}{\operatorname{pr}}   % pruning
+\providecommand{\skel}{\operatorname{sk}}    % the skeleton of a term
+\providecommand{\trunc}{\operatorname{trunc}} % truncation at a height
+\providecommand{\rec}[1]{\mathrm{#1}}        % records and frames of the scanner
+% ===========================================================================
 \section{Composition and rank}\label{sec:composition}
+% ===========================================================================
 
-Part B writes this section.
+Executing a path of flows leaves a flow, the residual of the path: the
+principal product of its flows (Proposition~\ref{prop:paths-cycles}). The
+rank of a flow, its number of variables (Definition~\ref{def:flows}),
+counts the parts of an argument that the flow carries across without
+looking at them. How does rank behave under execution? Is the rank of a
+residual bounded by the ranks of the flows that produce it, and how large
+can its arguments become?
+
+Two flows of rank $3$ already give rank $4$. Take the balanced flows
+\begin{leftdisplay}
+E_1 &:= [\sy a^-(t), \sy b^+(t)], & t &:= (y_0, (y_1, y_2)),\\
+E_2 &:= [\sy b^-(t'), \sy c^+(t')], & t' &:= ((y_3, y_4), y_5).
+\end{leftdisplay}
+A link between $\sy b^+(t)$ and $\sy b^-(t')$ gives the equation $t \eqd
+t'$. Its principal unifier $\theta$ sends $y_0$ to $(y_3, y_4)$ and $y_5$ to
+$(y_1, y_2)$, so the principal product of $E_1$ and $E_2$ is
+\begin{leftdisplay}
+[\sy a^-(t[\theta]), \sy c^+(t[\theta])], \qquad t[\theta] = ((y_3, y_4),
+(y_1, y_2)),
+\end{leftdisplay}
+of rank $4$. Each flow passes on two of its variables and gives up the
+place of the third to a subtree of the other
+(Figure~\ref{comp:fig-overlay}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    level distance=7mm,
+    level 1/.style={sibling distance=12mm},
+    level 2/.style={sibling distance=7mm},
+    pair/.style={circle, fill, inner sep=0pt, minimum size=3pt},
+    every node/.style={font=\footnotesize, inner sep=1.5pt}]
+  % the tree of t
+  \begin{scope}[xshift=0cm]
+    \node[pair] {}
+      child {node {$y_0$}}
+      child {node[pair] {}
+        child {node {$y_1$}}
+        child {node {$y_2$}}};
+    \node[ts label] at (0, -2.1) {$t$};
+  \end{scope}
+  % the tree of t'
+  \begin{scope}[xshift=2.9cm]
+    \node[pair] {}
+      child {node[pair] {}
+        child {node {$y_3$}}
+        child {node {$y_4$}}}
+      child {node {$y_5$}};
+    \node[ts label] at (0, -2.1) {$t'$};
+  \end{scope}
+  % the overlay
+  \begin{scope}[xshift=5.8cm]
+    \node[pair] {}
+      child {node[pair] {}
+        child {node {$y_3$}}
+        child {node {$y_4$}}}
+      child {node[pair] {}
+        child {node {$y_1$}}
+        child {node {$y_2$}}};
+    \node[ts label] at (0, -2.1) {$t[\theta] = t'[\theta]$};
+  \end{scope}
+  % the comparability graph
+  \begin{scope}[xshift=8.6cm, yshift=-0.3cm]
+    \node[ts node] (a0) at (0, 0) {$y_0$};
+    \node[ts node] (a3) at (-0.55, -1.1) {$y_3$};
+    \node[ts node] (a4) at (0.55, -1.1) {$y_4$};
+    \draw[ts link] (a0) -- (a3);
+    \draw[ts link] (a0) -- (a4);
+    \node[ts node] (b5) at (1.9, 0) {$y_5$};
+    \node[ts node] (b1) at (1.35, -1.1) {$y_1$};
+    \node[ts node] (b2) at (2.45, -1.1) {$y_2$};
+    \draw[ts link] (b5) -- (b1);
+    \draw[ts link] (b5) -- (b2);
+    \node[ts label] at (0.95, -1.8) {comparable pairs};
+  \end{scope}
+\end{tikzpicture}
+\caption{The principal product of two flows of rank $3$. The unified term
+lays the trees of $t$ and $t'$ over each other. Its variables are the
+comparable pairs of a variable address of $t$ and one of $t'$, drawn on
+the right: $y_0$ lies above $y_3$ and $y_4$, and $y_5$ above $y_1$ and
+$y_2$. The pairs form two stars, with $3 + 3 - 2 = 4$ edges.}
+\label{comp:fig-overlay}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{The composition bound}\label{comp:bound}
+% ---------------------------------------------------------------------------
+
+The \emph{address} of a subterm is the word over $\{1, 2\}$ that reads its
+path from the root: if $\pi$ is the address of a pair, $\pi 1$ and $\pi 2$
+are those of its components. So the depth of an occurrence
+(Definition~\ref{def:terms}) is the length of its address. Two addresses
+are \emph{comparable} when one is a prefix of the other. Write $\va(t)$ for
+the set of the addresses of the variables of a term $t$. Variables sit at
+leaves, so no two addresses of $\va(t)$ are comparable: $\va(t)$ is an
+\emph{antichain}. A balanced flow $[\sy a^-(t), \sy b^+(t')]$ of rank $k$
+has $|\va(t)| = |\va(t')| = k$, since each of its variables occurs once on
+each side.
+
+When two linear terms with no common variable unify, their principal
+unifier lays one tree over the other. The unified term has a pair or a
+symbol at each address where one of the two terms has one. It has a
+variable exactly at the longer address of each comparable pair $(\pi,
+\pi')$, with $\pi$ a variable address of the first term and $\pi'$ one of
+the second. Distinct comparable pairs give distinct addresses, so the
+unified term is linear. And the value of each variable is the subterm of
+the unified term at the address of that variable.
+Lemma~\ref{comp:overlay} in Appendix~\ref{app:proofs-focus} proves these
+facts. So the rank of a principal product is a number of comparable pairs,
+and the shape of the two antichains decides it.
+
+\begin{theorem}[Composition bound]\label{thm:composition-bound}
+Let $E_1 = [\sy a^-(t_1), \sy b^+(t_1')]$ and $E_2 = [\sy b^-(t_2), \sy
+c^+(t_2')]$ be balanced flows of ranks $k$ and $l$ with no common variable,
+such that $t_1'$ and $t_2$ unify, and let $\theta$ be a principal unifier
+of $t_1' \eqd t_2$. Their principal product is $E := [\sy a^-(t_1[\theta]),
+\sy c^+(t_2'[\theta])]$.
+\begin{enumerate}
+\item $E$ is balanced, and
+  \begin{leftdisplay}
+  \rk E \le
+  \begin{cases}
+  0 & \text{if } k = 0 \text{ or } l = 0,\\
+  \max(k, l, k + l - 2) & \text{otherwise.}
+  \end{cases}
+  \end{leftdisplay}
+  \proofsitemlabel{comp:bound-1}
+\item The bound is attained: for all $k, l \ge 0$ there are such flows
+  $E_1$ and $E_2$ whose principal product has exactly that rank.
+  \proofsitemlabel{comp:bound-2}
+\item The excess over $2$ is subadditive: $\max(0, \rk E - 2) \le \max(0, k
+  - 2) + \max(0, l - 2)$. Hence the residual of a path of balanced flows
+  $E_1, \dots, E_n$, with $n \ge 1$, is balanced, and its rank is at most
+  \begin{leftdisplay}
+  2 + \sum_{j=1}^{n} \max(0, \rk E_j - 2).
+  \end{leftdisplay}
+  The balanced flows of rank at most $1$, and those of rank at most $2$,
+  are closed under paths: the residual of a path of such flows is again
+  one. Two flows of rank $3$ can give rank $4$.
+  \proofsitemlabel{comp:bound-3}
+\end{enumerate}
+\end{theorem}
+% status: partly Lean: principal_flow_holes, principal_middle_holes and
+% holes_le_bound (the bound, with occurrences of variables counted),
+% sharp_principal and sharp_overlay (sharpness), overlay_count_le,
+% excess_subadditive, principal_path_cap (ranks 1 and 2 along paths),
+% path_profile (balance along paths), cap_three_counterexample (3 and 3
+% give 4), at main 603d9447; by hand: proof in the paper
+
+\begin{proof}
+(1) By the overlay, the variables of $t_1'[\theta] = t_2[\theta]$
+correspond to the edges of the \emph{comparability graph}, whose vertices
+are the $k + l$ addresses of $\va(t_1')$ and of $\va(t_2)$, and whose
+edges join the comparable pairs. Each connected component of this graph is
+a single vertex or a \emph{star}: one vertex joined to one or more others.
+Indeed, let $\pi \in \va(t_1')$ have two neighbours $\pi_1', \pi_2' \in
+\va(t_2)$. They are not comparable, so at most one of them is a prefix of
+$\pi$, since any two prefixes of $\pi$ are comparable. If $\pi_1'$ were a
+prefix of $\pi$, then $\pi_2'$, comparable with $\pi$ but not a prefix of
+it, would extend $\pi$ and hence $\pi_1'$, which is impossible. So every
+neighbour of $\pi$ extends $\pi$. Such a neighbour $\pi'$ has no other
+neighbour $\pi_2 \in \va(t_1')$: $\pi_2$ cannot be a prefix of $\pi'$, as
+$\pi$ and $\pi_2$ would then be comparable, and cannot extend $\pi'$, as it
+would then extend $\pi$. The same holds with the two terms exchanged. A
+star has one vertex more than it has edges, so
+\begin{leftdisplay}
+\rk(t_1'[\theta]) = \#\text{edges} = \#\text{vertices in stars} -
+\#\text{stars}.
+\end{leftdisplay}
+With two stars or more this is at most $k + l - 2$. With one star it is
+the number of the vertices other than its centre, which lie in one
+antichain, so at most $\max(k, l)$. With none it is $0$, and there is none
+when $k = 0$ or $l = 0$.
+
+It remains to see that $E$ is balanced, with the variables of
+$t_1'[\theta]$. Since $t_1'$ and $t_1'[\theta]$ are linear, each variable
+$y_1$ of $t_1'[\theta]$ lies in $y[\theta]$ for exactly one variable $y$
+of $t_1'$, and the depth of $y_1$ in $t_1'[\theta]$ is the depth of $y$ in
+$t_1'$ plus the depth of $y_1$ in $y[\theta]$. As $E_1$ is balanced, $y$
+occurs once in $t_1$, at the same depth as in $t_1'$, and $t_1$ has no
+other variable. So each variable of $t_1'[\theta]$ occurs once in
+$t_1[\theta]$, at the same depth, and $t_1[\theta]$ has no other variable.
+The balance of $E_2$ gives the same for $t_2'[\theta]$. So $E$ is balanced
+and $\rk E = \rk(t_1'[\theta])$.
+
+(2) If $k = 0$, let $t$ be any linear term with $l$ variables, $t_0$ the
+ground term obtained from $t$ by putting $\nil$ at each of its variables,
+and take $E_1 := [\sy a^-(t_0), \sy b^+(t_0)]$ and $E_2 := [\sy b^-(t),
+\sy c^+(t)]$; the product is $[\sy a^-(t_0), \sy c^+(t_0)]$, of rank $0$.
+Symmetrically if $l = 0$. If $k = 1$, take $E_1 := [\sy a^-(y), \sy
+b^+(y)]$; with $E_2$ as before the product is $[\sy a^-(t), \sy c^+(t)]$,
+of rank $l = \max(1, l, l - 1)$. Symmetrically if $l = 1$. If $k, l \ge
+2$, let $t$ be a linear term with $k - 1$ variables and $t'$ one with $l -
+1$ other variables, and take
+\begin{leftdisplay}
+E_1 &:= [\sy a^-((y, t)), \sy b^+((y, t))], &
+E_2 &:= [\sy b^-((t', y')), \sy c^+((t', y'))],
+\end{leftdisplay}
+with new variables $y$ and $y'$. The principal unifier sends $y$ to $t'$
+and $y'$ to $t$, and the product is $[\sy a^-((t', t)), \sy c^+((t',
+t))]$, of rank $k + l - 2 = \max(k, l, k + l - 2)$. The example above is
+the case $k = l = 3$.
+
+(3) If $\rk E \le 2$ there is nothing to show; otherwise, by~(1),
+\begin{leftdisplay}
+\rk E - 2 \le \max(k - 2, l - 2, k + l - 4) \le \max(0, k - 2) + \max(0,
+l - 2).
+\end{leftdisplay}
+For a path, a principal unifier of all its equations can be found one
+equation at a time. Let $\theta_1$ be a principal unifier of the equations
+of $E_1, \dots, E_{n-1}$, and $\theta_2$ one of the last equation with
+$\theta_1$ applied. Every unifier of all the equations is $\theta_1\theta'$
+for some $\theta'$, and $\theta'$ unifies the last equation with $\theta_1$
+applied, so it is $\theta_2\theta''$ for some $\theta''$; hence
+$\theta_1\theta_2$ is a principal unifier of all of them. With tidy
+unifiers (\PaperIII, Fact ``Tidy unifiers''), $\theta_1$ does not move the
+variables of $E_n$. So the residual of $E_1, \dots, E_n$ is the principal
+product of the residual of $E_1, \dots, E_{n-1}$ with $E_n$, and induction
+on $n$ gives the balance and the bound. If $k, l \le 1$ then $\max(k, l, k
++ l - 2) \le 1$, and if $k, l \le 2$ it is at most $2$; this gives the
+closure.
+\end{proof}
+
+The theorem bounds a single product. A path may pass through the same flow
+many times, and then the bound of part~(3) grows with the length of the
+path. The next construction shows that this growth is real at rank $3$.
+
+% ---------------------------------------------------------------------------
+\subsection{The scanner}\label{comp:scanner}
+% ---------------------------------------------------------------------------
+
+Can a fixed set of flows of rank $3$ produce residuals of unbounded rank?
+A flow of rank $3$ can split a pair $(y_0, y_1)$ in its focus, follow one
+part and keep the other in a frame, with a third variable for the rest of
+the context. A depth-first walk over a binary tree does exactly this. Its
+residual relates every full tree to itself, and so has one variable for
+each leaf.
+
+Fix $D \ge 0$. The \emph{scanner} uses the public symbols $\sy a$ and $\sy
+b$, one hidden symbol $\sy h$, and in its arguments the symbols $\sy{pad}$,
+$\sy{left}$, $\sy{right}$, $\sy{stop}$ and, for each \emph{level} $i = 0,
+\dots, D$, the three \emph{phase} symbols $\sy{enter}_i$, $\sy{turn}_i$ and
+$\sy{done}_i$: $3D + 10$ symbols in all. As in \PaperIII, $\sy a(t) =
+(\sy a, t)$; we write $\sy{pad}^n(t)$ for $t$ inside $n$ pads, so that
+$\sy{pad}^0(t) = t$ and $\sy{pad}^{n+1}(t) = (\sy{pad},
+\sy{pad}^n(t))$. A \emph{state} at level $i$ is a \emph{record}
+\begin{leftdisplay}
+\rec{enter}_i(t, t') &:= \bigl(\sy{enter}_i, (\rec{bl}_i,
+  (\sy{pad}^{2D+i}(t), \sy{pad}^{2D-2i}(t')))\bigr),\\
+\rec{bl}_i &:= \sy{pad}^{(D - i)(3D + 3i - 1)/2}(\sy{pad}),
+\end{leftdisplay}
+with a \emph{focus} $t$ and a \emph{context} $t'$; $\rec{turn}_i(t, t')$
+and $\rec{done}_i(t, t')$ are the same with $\sy{turn}_i$ and
+$\sy{done}_i$ in place of $\sy{enter}_i$. The paddings, and the
+\emph{ballast} $\rec{bl}_i$, make the flows below balanced and
+size-preserving. The contexts are built from $\sy{stop}$ with the
+\emph{frames}
+\begin{leftdisplay}
+\rec{lf}_i(t, t') &:= (\sy{left}, (t', \sy{pad}^{3i+1}(t))), &
+\rec{rf}_i(t, t') &:= (\sy{right}, (t', \sy{pad}^{3i+1}(t))),
+\end{leftdisplay}
+which hold a subtree $t$, not yet visited or already visited, and the
+outer context $t'$. The scanner $\sigma_D$ is the sum of the following
+flows, each with the weight $1$: for each level $i < D$, the four flows
+\begin{leftdisplay}
+&[\sy h^-(\rec{enter}_i((y_0, y_1), y_2)), \sy
+  h^+(\rec{enter}_{i+1}(y_0, \rec{lf}_i(y_1, y_2)))]
+  &&\text{down left,}\\
+&[\sy h^-(\rec{done}_{i+1}(y_0, \rec{lf}_i(y_1, y_2))), \sy
+  h^+(\rec{turn}_i((y_0, y_1), y_2))] &&\text{up left,}\\
+&[\sy h^-(\rec{turn}_i((y_0, y_1), y_2)), \sy
+  h^+(\rec{enter}_{i+1}(y_1, \rec{rf}_i(y_0, y_2)))]
+  &&\text{down right,}\\
+&[\sy h^-(\rec{done}_{i+1}(y_1, \rec{rf}_i(y_0, y_2))), \sy
+  h^+(\rec{done}_i((y_0, y_1), y_2))] &&\text{up right,}
+\end{leftdisplay}
+and the three flows
+\begin{leftdisplay}
+&[\sy h^-(\rec{enter}_D(y_0, y_1)), \sy h^+(\rec{done}_D(y_0,
+  y_1))] &&\text{leaf,}\\
+&[\sy a^-(\rec{enter}_0(y_0, \sy{stop})), \sy
+  h^+(\rec{enter}_0(y_0, \sy{stop}))] &&\text{entry,}\\
+&[\sy h^-(\rec{done}_0(y_0, \sy{stop})), \sy
+  b^+(\rec{done}_0(y_0, \sy{stop}))] &&\text{exit:}
+\end{leftdisplay}
+$4D + 3$ flows. Write $\rec{tree}_D$ for a term whose addresses of length
+less than $D$ hold pairs and whose $2^D$ addresses of length $D$ hold
+distinct variables, and
+\begin{leftdisplay}
+E_{\mathrm{fine}} &:= [\sy a^-(\rec{enter}_0(\rec{tree}_D, \sy{stop})),
+  \sy b^+(\rec{done}_0(\rec{tree}_D, \sy{stop}))].
+\end{leftdisplay}
+
+\begin{theorem}[The scanner]\label{thm:scanner}
+For every $D \ge 0$, the scanner $\sigma_D$ has the following properties.
+\begin{enumerate}
+\item Its $4D + 3$ flows are balanced and size-preserving, and their ranks
+  are at most $3$: the flows down and up have rank $3$, the leaf rank $2$,
+  and the entry and the exit rank $1$. Each argument has at most $3D^2 + 7D
+  + 9$ nodes.
+  \proofsitemlabel{comp:scanner-1}
+\item Executed on $\{\sy h\}$, it has exactly one class of accepted
+  interactions. That class is a path through $5 \cdot 2^D - 2$ instances,
+  from the entry to the exit, and
+  \begin{leftdisplay}
+  (\sigma_D)_{\{\sy h\}} = E_{\mathrm{fine}},
+  \end{leftdisplay}
+  a balanced flow of rank $2^D$, with the weight $1$.
+  \proofsitemlabel{comp:scanner-2}
+\item The scanner has $\Theta(D^3)$ nodes. Written with identifiers of a
+  fixed width for its $3D + 10$ symbols, it has $\Theta(D^3 \log D)$ bits.
+  So the rank $2^D$ of the residual is exponential in $D$, and in the
+  number $n_D$ of bits of the scanner it is $2^{\Theta((n_D / \log
+  n_D)^{1/3})}$.
+  \proofsitemlabel{comp:scanner-3}
+\end{enumerate}
+\end{theorem}
+% status: partly Lean: cap_three_exponential (the flows, and a class
+% whose residual has 2^D occurrences of variables), public_word_unique and
+% public_length (one public word, its length), template_holes and
+% template_linear, source_conserves_nodes, source_size (a size bound
+% 3D^2 + 20D + 20), at main 603d9447; by hand: proof in the paper,
+% including the absence of hidden cycles, the bound 3D^2 + 7D + 9 and the
+% bit count
+
+The proof (Appendix~\ref{app:proofs-focus}) follows a ground run. Every
+ground state matches the left argument of at most one flow: the phase
+symbol, which carries the level, selects the flow, and on the way up the
+frame at the head of the context selects left or right. Starting from
+$\rec{enter}_i(t, t')$, the run walks the tree $t$ depth first. It reaches
+$\rec{done}_i(t, t')$, with the same focus and context, exactly when $t$
+has pairs at all its addresses of length less than $D - i$, and the walk
+then takes $5 \cdot 2^{D - i} - 4$ steps. The entry and the exit add the
+walk at level $0$ with the context $\sy{stop}$. So the only path from the
+entry to the exit has $5 \cdot 2^D - 2$ instances, and its ground instances
+relate $\rec{enter}_0(t, \sy{stop})$ to $\rec{done}_0(t, \sy{stop})$ for
+the ground trees $t$ with pairs at all addresses of length less than $D$:
+the ground instances of $E_{\mathrm{fine}}$. No cycle closes, because a
+count of the steps left before the walk at level $0$ ends drops by one at
+every step of a ground run, whatever the frames in its context.
+
+So rank $3$ carries no bound at all, while ranks $1$ and $2$ are closed
+(Theorem~\ref{thm:composition-bound}(3)). The difference is reuse: the
+path of the scanner passes $2^D$ times through the leaf flow, once for each
+leaf of the tree, and the residual keeps one variable for each leaf. The
+rank $2^D$ is exponential in the parameter $D$, but the scanner has about
+$D^3 \log D$ bits, so as a function of its size the growth is
+$2^{\Theta((n_D / \log n_D)^{1/3})}$: faster than every polynomial,
+slower than every exponential.
+
+\paragraph{The scanner as a composite.}
+Executing the scanner on its hidden symbol takes a trace, not a composite
+(\PaperIII, Proposition ``Execution is a trace''). Splitting the hidden
+symbol in two makes it a composite. Let $\sy h'$ be a relabelled copy of
+$\sy h$. Let $f_D$ consist of the entry and of the $4D + 1$ flows down, up
+and leaf, with their negative literal on $\sy h$ moved to $\sy h'$, and
+let $g_D$ consist of the wire $[\sy h^-(y), \sy h'^+(y)]$ and the exit,
+all with the weight $1$. With $S := \{\sy h, \sy h'\}$, where $\sy h$ has
+the sign $+$ and $\sy h'$ the sign $-$, $f_D$ is a morphism of $\Prog$ from
+$\{\sy a\}$, with the sign $+$, to $S$, and $g_D$ one from $S$ to $\{\sy
+b\}$, with the sign $+$.
+
+\begin{proposition}[The scanner as a composite]\label{comp:split}
+For every $D \ge 1$, $\rk f_D = 3$ and $\rk g_D = 1$, and
+\begin{leftdisplay}
+g_D \circ f_D = (f_D + g_D)_S = E_{\mathrm{fine}},
+\end{leftdisplay}
+with exactly one class of accepted interactions on $S$: a path through $5
+\cdot 2^D - 2$ instances of flows other than the wire and $5 \cdot 2^D - 4$
+instances of the wire. If the flows of $f_D$ and $g_D$ carry weights in
+$(0, \infty)$ instead, the coefficient of $E_{\mathrm{fine}}$ is the
+product of the weights of the instances of that path, again in $(0,
+\infty)$.
+\end{proposition}
+% status: partly Lean: split_scanner_weighted_unique (one class),
+% split_scanner_enriched_principal_values (its residual),
+% split_scanner_hiddenWeight_product (its weight), public_relation (the
+% public relation), F_rank_bound and G_rank_bound (the ranks, as upper
+% bounds), at main 603d9447, where the second hidden symbol is a phase
+% symbol, not a new one; by hand: proof in the paper
+
+\begin{proof}
+The flows of $f_D$ have the ranks of Theorem~\ref{thm:scanner}(1), and
+those down and up have rank $3$ as $D \ge 1$; the wire and the exit have
+rank $1$. On $S$, a literal $\sy h^+$ of $f_D$ can only be linked to a
+literal $\sy h^-$ of $g_D$, and a literal $\sy h'^-$ of $f_D$ only to the
+wire. So a path from the entry to the exit puts a wire before each flow of
+$f_D$ other than the entry, and ends with the exit. Deleting its wires
+gives a path of $\sigma_D$ with the same ground runs, as a wire only
+copies its argument. Conversely, inserting a wire before each flow other
+than the entry and the exit turns a path of $\sigma_D$ into one of $f_D +
+g_D$. A cycle of $f_D + g_D$ contains a flow of $f_D$, as a wire has no
+literal that a wire can link to, and deleting its wires would give a cycle
+of $\sigma_D$, which does not exist (Theorem~\ref{thm:scanner}(2)). So
+there is one class: the path of $\sigma_D$ with a wire before each of its
+$5 \cdot 2^D - 4$ flows down, up and leaf. Its residual is that of the path
+of $\sigma_D$. A path has no automorphism but the identity, since an
+automorphism fixes the entry, the only instance with an unlinked literal
+$\sy a^-$, and then each next instance. So the weight of the class is the
+product of the weights of its instances.
+\end{proof}
+
+The composite $g_D \circ f_D$ is a morphism from $\{\sy a\}$ to $\{\sy
+b\}$ whose series has the literals $\sy a^-$ and $\sy b^+$, as a point of
+the interface of Section~\ref{sec:focus} does. Its operands have the ranks
+$3$ and $1$, and its one flow has the rank $2^D$.
+Section~\ref{sec:focus} shows that its ground relation already needs that
+rank (Proposition~\ref{focus:amplification}), and that the weighted foci
+can need it where the ground relation does not
+(Theorem~\ref{thm:scanner-closures}).
+
+% ---------------------------------------------------------------------------
+\subsection{Pruning and polynomial residuals}\label{comp:pruning}
+% ---------------------------------------------------------------------------
+
+At rank at most $2$ the rank of a residual stays at most $2$, but how large
+can its arguments get? A path of flows of rank $2$ can copy a subtree to a
+deeper place and fill in the rest, and nothing in the bound on ranks stops
+a residual from growing with the length of the path. Height does not grow:
+for balanced flows a principal residual is no higher than the arguments of
+the flows, as shown below. For one product of two flows this is Lemma~14 of
+\cite{AubertBagnolPistoneSeiller2014}, whose balanced flows include ours.
+Size is the issue, since a term of height $h$
+can have $2^{h+1} - 1$ nodes. The answer is that at rank $2$ a principal
+residual cannot branch out in two directions at once, and a term of height
+$h$ that branches along one chain only is small.
+
+Fix a number $m \ge 1$. A subterm is \emph{large} when it has more than
+$m$ nodes. A \emph{fork} of a term is the address of a pair whose two
+components are large. A fork is \emph{protected} when some fork of the same
+term is not comparable with it. \emph{Pruning}, written $\prune_m$, puts
+the symbol $\nil$ in place of the subterm at each protected fork that has
+no protected fork as a proper prefix.
+
+\begin{lemma}[Pruning]\label{lem:pruning}
+Let $[\sy a^-(t), \sy b^+(t')]$ be a balanced flow of rank at most $2$
+whose arguments have at most $m$ nodes. (Balance is used only through
+linearity and the equal sets of variables on the two sides.)
+\begin{enumerate}
+\item Pruning commutes with the step of the flow, with one common
+  substitution: for every substitution $\theta$ there is a substitution
+  $\theta'$ with
+  \begin{leftdisplay}
+  \prune_m(t[\theta]) &= t[\theta'], &
+  \prune_m(t'[\theta]) &= t'[\theta'].
+  \end{leftdisplay}
+  \proofsitemlabel{comp:pruning-1}
+\item For every term $t$, any two forks of $\prune_m(t)$ are comparable:
+  they lie on one chain from the root.
+  \proofsitemlabel{comp:pruning-2}
+\end{enumerate}
+\end{lemma}
+% status: partly Lean: prune_step (pruning defined with a flag that
+% records a fork outside the current subtree; the flow may be nonlinear,
+% with at most two occurrences of variables on each side and the same
+% occurrences on both), prune_no_fork, prune_no_incomparable, at main
+% 603d9447; by hand: proof in the paper
+
+\begin{proof}
+(1) A fork of $t[\theta]$ at the address of a pair of $t$ is
+\emph{explicit}. Each of its two components is large, while $t$ has at
+most $m$ nodes, so each component contains a variable of $t$. If such a
+fork were protected, a fork not comparable with it would be explicit or
+lie inside some $y[\theta]$. In the first case a variable address below
+that fork, and in the second the address of $y$, would be a third
+variable address of $t$, not comparable with the protected fork. But $t$
+has at most two variable addresses. So every protected fork of $t[\theta]$
+lies at an address $\pi_y \pi$, with $\pi_y$ the address of a variable $y$
+in $t$ and $\pi$ an address of $y[\theta]$; the same holds in $t'[\theta]$,
+with the address $\pi'_y$ of $y$ in $t'$.
+
+Whether $\pi_y \pi$ is a fork depends only on $y[\theta]$ and $\pi$.
+Whether it is protected depends only on $\theta$, $y$ and $\pi$: a witness
+cannot be explicit, as it would then be a protected explicit fork, so it
+is a fork $\pi_y \pi''$ with $\pi''$ not comparable with $\pi$, or any fork
+inside $y'[\theta]$ for the other variable $y'$, whose address is not
+comparable with $\pi_y$ because both are variable addresses. The flow has
+the same variables on both sides, each once, so $\pi_y \pi$ is a protected
+fork of $t[\theta]$ exactly when $\pi'_y \pi$ is one of $t'[\theta]$. Let
+$\theta'$ send $y$ to $y[\theta]$ with $\nil$ in place of the subterm at
+each such $\pi$ that has no such proper prefix. Both prunings make the
+same cuts inside each $y[\theta]$ and none elsewhere, which gives~(1).
+
+(2) Pruning puts a single node in place of a subterm, so each subterm of
+$\prune_m(t)$ at an address that was not cut has at most as many nodes as
+the subterm of $t$ at the same address. A fork of $\prune_m(t)$ is
+therefore a fork of $t$ that was neither cut nor below a cut. Two forks of
+$\prune_m(t)$ that were not comparable would be protected forks of $t$,
+and each would have been cut or lie below a cut.
+\end{proof}
+
+Pruning thus maps each term to one whose forks lie on one chain, and
+commutes with every step at rank at most $2$. Truncation does the same for
+height: \emph{truncation} at height $h$, written $\trunc_h$, puts $\nil$
+in place of each pair at depth $h$. Write $t[\nil]$ for the term $t$ with
+$\nil$ in place of each variable. For maps that commute with the steps,
+the principal residual of a path inherits what the map does to the
+grounded states.
+
+\begin{lemma}[Maps that commute with the steps]\label{comp:transfer}
+Let $E_1, \dots, E_n$ be a path of flows $E_j = [\sy a_{j-1}^-(t_j), \sy
+a_j^+(t'_j)]$, no two of which share a variable, and $\theta$ a principal
+unifier of its equations $t'_j \eqd t_{j+1}$, $j < n$. Let $\Phi$ be a map
+on terms such that for each $j$ and each substitution $\theta_0$ there is a
+substitution $\theta_j$ with $\Phi(t_j[\theta_0]) = t_j[\theta_j]$ and
+$\Phi(t'_j[\theta_0]) = t'_j[\theta_j]$. Then for some substitution
+$\theta'$,
+\begin{leftdisplay}
+\Phi(t_1[\theta][\nil]) &= t_1[\theta][\theta'], &
+\Phi(t'_n[\theta][\nil]) &= t'_n[\theta][\theta'].
+\end{leftdisplay}
+\end{lemma}
+% status: Lean principal_map, at main 603d9447
+
+\begin{proof}
+Let $\theta_0$ be $\theta$ followed by the substitution of $\nil$ for
+every variable. It solves the equations, and its values are ground. For
+each $j$ take $\theta_j$ as in the hypothesis, and let $\theta''$ act as
+$\theta_j$ on the variables of $E_j$. Then $t'_j[\theta''] =
+\Phi(t'_j[\theta_0]) = \Phi(t_{j+1}[\theta_0]) = t_{j+1}[\theta'']$, so
+$\theta''$ solves the equations, and $\theta'' = \theta\theta'$ for some
+$\theta'$, as $\theta$ is principal. Then $\Phi(t_1[\theta][\nil]) =
+\Phi(t_1[\theta_0]) = t_1[\theta''] = t_1[\theta][\theta']$, and likewise
+at the other end.
+\end{proof}
+
+\begin{theorem}[Polynomial residuals]\label{thm:polynomial-residuals}
+Let $E_1, \dots, E_n$ be a path of balanced flows of rank at most $2$
+whose arguments have at most $m$ nodes and height at most $h$. Its
+residual $[\sy a_0^-(t), \sy a_n^+(t')]$ is a balanced flow of rank at
+most $2$, and
+\begin{leftdisplay}
+\hgt(t), \hgt(t') &\le h, &
+\size{t}, \size{t'} &\le (1 + 2m)(h + 1)^2 + m.
+\end{leftdisplay}
+\end{theorem}
+% status: partly Lean: principal_height (the height), execution_size,
+% principal_size, endpoint_bound and nodes_le_polynomial (the size), at
+% main 603d9447; by hand: proof in the paper, with the sharper count
+% (1 + m)(h + 1)^2 + m
+
+\begin{proof}
+Balance and rank come from Theorem~\ref{thm:composition-bound}(3). In the
+notation of Lemma~\ref{comp:transfer}, $t = t_1[\theta]$ and $t' =
+t'_n[\theta]$.
+
+\emph{Height.} Let $\Phi := \trunc_h$. In a balanced flow with arguments
+of height at most $h$, the pairs of the arguments lie at depth less than
+$h$, and a variable $y$ lies at the same depth, at most $h$, on both
+sides. So truncating $t_j[\theta_0]$ and $t'_j[\theta_0]$ at height $h$
+truncates each $y[\theta_0]$ at the same height on both sides: $h$ minus
+the depth of $y$.
+Lemma~\ref{comp:transfer} gives $\theta'$ with $t[\theta'] =
+\trunc_h(t[\nil])$, a term of height at most $h$. A substitution never
+lowers the height, so $\hgt(t) \le h$.
+
+\emph{Size.} Let $\Phi := \prune_m$, which commutes with the steps by
+Lemma~\ref{lem:pruning}(1). Lemma~\ref{comp:transfer} gives
+$\prune_m(t[\nil]) = t[\theta']$. The term $t[\nil]$ has the shape of $t$,
+with $\nil$ at the variables. If pruning cut an address of $t[\nil]$, that
+address would hold a pair of $t$, and $t[\theta']$ would hold an instance
+of that pair there, not $\nil$. So pruning cuts nothing, and by
+Lemma~\ref{lem:pruning}(2) the forks of $t[\nil]$ lie on one chain. Its
+height is at most $h$, and it has as many nodes as $t$.
+
+Now let $t''$ be any term of height at most $h$ whose forks lie on one
+chain, and let its \emph{skeleton} $\skel(t'')$ be the set of the
+addresses of its large subterms. If $\skel(t'')$ is empty, $\size{t''} \le
+m$. Otherwise $\skel(t'')$ contains the root and every prefix of its
+addresses, its addresses hold pairs, as $m \ge 1$, and its addresses with
+both components in $\skel(t'')$ are the forks. The addresses of
+$\skel(t'')$ from the root to the deepest fork, continued down through
+large components as long as there is one, form a chain of at most $h + 1$
+addresses. The rest of $\skel(t'')$ hangs from the forks, at most $h$ of
+them, one chain of at most $h$ addresses from each. So $|\skel(t'')| \le
+(h + 1) + h^2 \le (h + 1)^2$. Every other address lies in a subterm of at
+most $m$ nodes attached to an address of $\skel(t'')$. There are
+$|\skel(t'')| + 1$ of these subterms, as the addresses of $\skel(t'')$
+have $2|\skel(t'')|$ components, of which $|\skel(t'')| - 1$ lie in
+$\skel(t'')$. So
+\begin{leftdisplay}
+\size{t''} \le |\skel(t'')| + (|\skel(t'')| + 1)\, m \le (1 + m)(h + 1)^2
++ m,
+\end{leftdisplay}
+which is at most $(1 + 2m)(h + 1)^2 + m$. Taking $t'' := t[\nil]$ bounds
+$\size{t}$, and the same argument at the other end bounds $\size{t'}$.
+\end{proof}
+
+The count in the proof gives the sharper bound $(1 + m)(h + 1)^2 + m$; the
+theorem states the bound that is also checked mechanically
+(Appendix~\ref{app:lean}).
+
+At rank at most $2$, then, execution keeps both rank and size under
+control: residuals of balanced flows have rank at most $2$, height at most
+that of the arguments, and polynomially many nodes. At rank $3$ the rank
+of a residual is unbounded. But the rank of a residual is a property of
+one presentation. Does an observation of the result need those variables,
+or can another presentation of what it sees do with fewer? That depends on
+the focus, and it is the subject of the next section.
