@@ -111,13 +111,12 @@ theorem indexed_local_iff_charge_zero (c base : Symbol) (r : ι → Rule)
       | none =>
         refine ⟨Term.var, ?_⟩
         intro i hi
-        rw [hj] at hi
         cases hi
       | some i =>
         obtain ⟨τ, ha, hb⟩ := hs j i hj
         refine ⟨τ, ?_⟩
         intro k hk
-        have he : k = i := Option.some.inj (hk.symm.trans hj)
+        have he : k = i := Option.some.inj hk.symm
         subst k
         exact ⟨ha, hb⟩
     let σ := fun j => Classical.choose (hex j)
