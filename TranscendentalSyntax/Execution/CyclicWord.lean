@@ -1,5 +1,6 @@
 import TranscendentalSyntax.Execution.Completion
 import TranscendentalSyntax.Examples.Cycles
+import TranscendentalSyntax.Examples.Loop
 import TranscendentalSyntax.Interactions.Invariance
 import TranscendentalSyntax.Interactions.Occurrences
 import TranscendentalSyntax.Interactions.Slots
@@ -14,7 +15,8 @@ satisfying the cyclic equations. Source indices are not quotiented by
 equality of their clauses.
 
 This file concerns solvability, acceptance and classification of closed
-interactions. Automorphism weights are a separate statement.
+interactions, and their isomorphisms on valid instances. Automorphism
+cardinalities and weights are a separate statement.
 -/
 namespace TranscendentalSyntax
 namespace CyclicWord
@@ -450,6 +452,132 @@ theorem classified_local (p : Symbol) (P : ι → Term Symbol × Term Symbol)
     rw [← hw, he]
     rfl
   exact ⟨w, hw, hne, local_of_solvable p P w (e.symm.solvable _ h.solvable), ⟨e⟩⟩
+
+/-! ## Label-preserving rotations -/
+
+/-- A shift preserves the original indexed labels, not just clause contents. -/
+def Preserves (w z : List ι) (k : Nat) : Prop :=
+  ∀ j < w.length, z[(j + k) % w.length]? = w[j]?
+
+@[simp] theorem instance_length (w : List ι) :
+    (interaction w).instances.length = w.length := rfl
+
+/-- Forgetting labels in a canonical word gives the existing cycle,
+with its positions swapped by the private shape adapter. -/
+private theorem shape_interaction (w : List ι) :
+    shape (interaction w) = Examples.Loop.cycle w.length := by
+  simp [shape, interaction, Examples.Loop.cycle, List.map_map,
+    Function.comp_def, flipLink, flipOccurrence, flipPos]
+
+/-- Restrict an indexed isomorphism to the unlabelled cycle shape,
+without changing either instance map. -/
+private def forgetIso {w z : List ι} (h : w.length = z.length)
+    (e : Interaction.Iso (interaction w) (interaction z)) :
+    Interaction.Iso (Examples.Loop.cycle w.length) (Examples.Loop.cycle w.length) where
+  toFun := e.toFun
+  invFun := e.invFun
+  toFun_lt j hj := by
+    rw [Examples.Loop.cycle_length] at hj ⊢
+    exact h.symm ▸ e.toFun_lt j hj
+  invFun_lt j hj := by
+    rw [Examples.Loop.cycle_length] at hj ⊢
+    exact e.invFun_lt j (h ▸ hj)
+  left_inv j hj := e.left_inv j (by simpa using hj)
+  right_inv j hj := e.right_inv j (by simpa [← h] using hj)
+  label j hj := by
+    have hj' : j < w.length := by simpa using hj
+    have he : e.toFun j < w.length := h.symm ▸ e.toFun_lt j hj'
+    simp [Examples.Loop.cycle, hj', he]
+  links_fwd l hl := by
+    rw [← shape_interaction w] at hl
+    obtain ⟨l₀, hl₀, rfl⟩ := List.mem_map.mp hl
+    have hh := (shape_linked (interaction z)
+      (l₀.1.relabel e.toFun) (l₀.2.relabel e.toFun)).mpr (e.links_fwd l₀ hl₀)
+    rw [shape_interaction z, ← h] at hh
+    simpa only [flipLink, flip_relabel] using hh
+  links_bwd l hl := by
+    rw [h, ← shape_interaction z] at hl
+    obtain ⟨l₀, hl₀, rfl⟩ := List.mem_map.mp hl
+    have hh := (shape_linked (interaction w)
+      (l₀.1.relabel e.invFun) (l₀.2.relabel e.invFun)).mpr (e.links_bwd l₀ hl₀)
+    rw [shape_interaction w] at hh
+    simpa only [flipLink, flip_relabel] using hh
+
+/-- Every indexed isomorphism acts on valid instances as a cyclic shift. -/
+theorem iso_rotation {w z : List ι} (h : w.length = z.length)
+    (e : Interaction.Iso (interaction w) (interaction z)) :
+    ∀ j < w.length, e.toFun j = (j + e.toFun 0) % w.length := by
+  intro j hj
+  exact Examples.Loop.eq_rotation (forgetIso h e) j hj
+
+/-- A label-preserving shift lifts the existing unlabelled rotation. -/
+def liftRotation {w z : List ι} (h : w.length = z.length) (k : Nat)
+    (hk : Preserves w z k) : Interaction.Iso (interaction w) (interaction z) := by
+  let e := Examples.Loop.rotation w.length k
+  refine {
+    toFun := e.toFun
+    invFun := e.invFun
+    toFun_lt := fun j hj => by simpa [← h] using e.toFun_lt j (by simpa using hj)
+    invFun_lt := fun j hj => by simpa using e.invFun_lt j (by simpa [h] using hj)
+    left_inv := fun j hj => e.left_inv j (by simpa using hj)
+    right_inv := fun j hj => e.right_inv j (by simpa [h] using hj)
+    label := fun j hj => hk j hj
+    links_fwd := ?_
+    links_bwd := ?_ }
+  · intro l hl
+    have hs : flipLink l ∈ (Examples.Loop.cycle w.length).links := by
+      rw [← shape_interaction w]
+      exact List.mem_map.mpr ⟨l, hl, rfl⟩
+    have hh := e.links_fwd _ hs
+    rw [h, ← shape_interaction z] at hh
+    apply (shape_linked (interaction z) _ _).mp
+    simpa only [flipLink, flip_relabel] using hh
+  · intro l hl
+    have hs : flipLink l ∈ (Examples.Loop.cycle w.length).links := by
+      rw [h, ← shape_interaction z]
+      exact List.mem_map.mpr ⟨l, hl, rfl⟩
+    have hh := e.links_bwd _ hs
+    rw [← shape_interaction w] at hh
+    apply (shape_linked (interaction w) _ _).mp
+    simpa only [flipLink, flip_relabel] using hh
+
+@[simp] theorem liftRotation_toFun {w z : List ι} (h : w.length = z.length)
+    (k : Nat) (hk : Preserves w z k) (j : Nat) :
+    (liftRotation h k hk).toFun j = (j + k) % w.length := rfl
+
+/-- Nonempty canonical words represent the same interaction class
+exactly when their indexed labels differ by a cyclic shift. -/
+theorem isomorphic_iff_rotation (w z : List ι) (hn : 0 < w.length) :
+    Interaction.Isomorphic (interaction w) (interaction z) ↔
+      w.length = z.length ∧ ∃ k < w.length, Preserves w z k := by
+  constructor
+  · rintro ⟨e⟩
+    have h : w.length = z.length := e.instances_length_eq
+    have hk : e.toFun 0 < w.length := h.symm ▸ e.toFun_lt 0 hn
+    refine ⟨h, e.toFun 0, hk, ?_⟩
+    intro j hj
+    have he := e.label j hj
+    rw [iso_rotation h e j hj] at he
+    exact he
+  · rintro ⟨h, k, _, hk⟩
+    exact ⟨liftRotation h k hk⟩
+
+/-- For a nonempty word the shift of an automorphism is unique on
+valid instances. No equality of the total Nat maps is asserted. -/
+theorem automorphism_rotation (w : List ι) (hn : 0 < w.length)
+    (e : Interaction.Iso (interaction w) (interaction w)) :
+    ∃ k < w.length, Preserves w w k ∧
+      (∀ j < w.length, e.toFun j = (j + k) % w.length) ∧
+      (∀ k' < w.length, (∀ j < w.length, e.toFun j = (j + k') % w.length) → k' = k) := by
+  have hk : e.toFun 0 < w.length := e.toFun_lt 0 hn
+  refine ⟨e.toFun 0, hk, ?_, iso_rotation rfl e, ?_⟩
+  · intro j hj
+    have he := e.label j hj
+    rw [iso_rotation rfl e j hj] at he
+    exact he
+  · intro k' hk' he
+    have h := he 0 hn
+    simpa only [Nat.zero_add, Nat.mod_eq_of_lt hk'] using h.symm
 
 end CyclicWord
 end TranscendentalSyntax
