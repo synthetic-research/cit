@@ -278,6 +278,38 @@ theorem execute_wire_output [DecidableEq Base] (X Y : SignedInterface Base)
   exact h
 
 
+
+/-- Right categorical unit in the fixed-copy hom types. -/
+theorem compose_identity [DecidableEq Base] {X Y : SignedInterface Base}
+    (F : Arrow X Y) : compose F (identity Y) = F := by
+  apply Subtype.ext
+  change portSeries (tagPerm returnPerm)
+    (execute (F.1 + (shiftRight (identity Y)).1)
+      (fun s => s ∈ (Y.tagged 1).ports)) = F.1
+  have hW : (shiftRight (identity Y)).1 = wireSeries Y 1 2 := by
+    change portSeries (tagPerm stepPerm) (wireSeries Y 0 1) = _
+    rw [wireSeries_transport, stepPerm_zero, stepPerm_one]
+  rw [hW, execute_wire_input X Y (i := 0) (j := 1) (k := 2)
+    (by decide) (by decide) (by decide) F, tagSeries_comp]
+  exact (transport_congr F ((Equiv.swap 1 2).trans returnPerm) (Equiv.refl ℕ)
+    (by decide) (by decide)).trans (tagSeries_refl F.1)
+
+/-- Left categorical unit in the fixed-copy hom types. -/
+theorem identity_compose [DecidableEq Base] {X Y : SignedInterface Base}
+    (F : Arrow X Y) : compose (identity X) F = F := by
+  apply Subtype.ext
+  change portSeries (tagPerm returnPerm)
+    (execute (wireSeries X 0 1 + (shiftRight F).1)
+      (fun s => s ∈ (X.tagged 1).ports)) = F.1
+  rw [add_comm, execute_wire_output X Y (i := 0) (j := 1) (k := 2)
+    (by decide) (by decide) (by decide) (shiftRight F)]
+  change portSeries (tagPerm returnPerm)
+    (portSeries (tagPerm (Equiv.swap 0 1)) (portSeries (tagPerm stepPerm) F.1)) = F.1
+  rw [tagSeries_comp (Equiv.swap 0 1) returnPerm, tagSeries_comp]
+  exact (transport_congr F (stepPerm.trans ((Equiv.swap 0 1).trans returnPerm))
+    (Equiv.refl ℕ) (by decide) (by decide)).trans (tagSeries_refl F.1)
+
+
 end Tagged
 
 end SeriesAtOne
