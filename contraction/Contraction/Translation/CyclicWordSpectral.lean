@@ -222,7 +222,7 @@ theorem harmonic_powerSum_finite_iff [Fintype J] (lam : J → ℂ) :
       ∀ j, ‖lam j‖ < 1 := by
   classical
   by_cases hJ : Nonempty J
-  · letI : Nonempty J := hJ
+  · let : Nonempty J := hJ
     obtain ⟨j₀, _, hmax⟩ := Finset.exists_max_image (Finset.univ : Finset J)
       (fun j => ‖lam j‖) Finset.univ_nonempty
     have hm : ∀ j, ‖lam j‖ ≤ ‖lam j₀‖ :=
@@ -230,7 +230,7 @@ theorem harmonic_powerSum_finite_iff [Fintype J] (lam : J → ℂ) :
     exact ⟨fun h j => lt_of_le_of_lt (hm j)
       (maximal_norm_lt_one_of_harmonic_finite lam j₀ hm h),
       fun h => harmonic_powerSum_finite lam ‖lam j₀‖ (norm_nonneg _) (h j₀) hm⟩
-  · letI : IsEmpty J := not_nonempty_iff.mp hJ
+  · let : IsEmpty J := not_nonempty_iff.mp hJ
     simp
 
 /-- On an upper-triangular matrix, the diagonal of every power is
