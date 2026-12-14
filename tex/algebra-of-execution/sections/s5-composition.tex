@@ -1,7 +1,3 @@
-% Part C: Section 5, The algebra of composition (old Section 7).
-% New macro (reported): the residuals of a programme, as in Paper I.
-\providecommand{\Res}{\operatorname{Res}}
-
 % ===========================================================================
 \section{The algebra of composition}\label{sec:composition}
 % ===========================================================================
@@ -285,7 +281,11 @@ Lemma~\ref{lem:selected}: after the first stage, the second stage acts as
 $\Dforced_{|m'| \setminus |m|} + \Dfree_{m'}$, which commutes with the
 first projection and with the first contraction operator, and the
 exponentials of commuting locally nilpotent operators multiply
-(Appendix~\ref{composition:app-thm-multiplicities}).
+(Appendix~\ref{composition:app-thm-multiplicities}). \PaperI\ proves the
+groupoid form of this law, for a fixed set of obligations, in its theorem
+of the same name: two stages with the multiplicities $m$ and $m'$ are
+equivalent, as groupoids over the labelled lists, to one stage with
+$m + m'$, with weights and degrees kept.
 
 \begin{corollary}[Execution is an action of multiplicities]%
 \label{cor:multiplicities}
@@ -1247,7 +1247,7 @@ while the groupoid weights still have the same sum
 (Appendix~\ref{composition:app-witness}).
 
 % ---------------------------------------------------------------------------
-\subsection{The weights are forced}\label{composition:forced}
+\subsection{Forced weights}\label{composition:forced}
 % ---------------------------------------------------------------------------
 
 Could other weights do the same? Weights that count every class once are
@@ -1276,7 +1276,7 @@ and keeps which instances are copies of one clause and which positions are
 linked. The automorphisms of $\Gamma$ depend only on its shape, and so does
 its groupoid weight divided by its weight.
 
-\begin{proposition}[The weights are forced]\label{prop:forced}
+\begin{proposition}[Presentation invariance forces the weights]\label{prop:forced}
 Let $\varpi$ be a function on the interactions of weighted plain programmes
 under completeness, with $\varpi(\Gamma) = 1$ when $\Aut\Gamma$ is
 trivial, and write $\mu^\varpi(X_A)$ for the series with
