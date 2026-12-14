@@ -248,5 +248,108 @@ theorem leafCut_isomorphic
   · exact starNumbering_linked P Q A k c' ht' h' hc' hstar' hcross' hpos d'
 
 
+
+/-- A classified star can be recentered at any known ordinary
+source occurrence, because there is only one such occurrence. -/
+theorem star_at_centre (c : ℕ) (hc' : c < δ.instances.length)
+    (hc : IsCentre δ c)
+    (hs : ∃ d, d < δ.instances.length ∧ IsCentre δ d ∧
+      ∀ n < δ.instances.length, n = d ∨ (¬ IsCentre δ n ∧ δ.Adjacent d n)) :
+    ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n) := by
+  obtain ⟨d, _, _, hd⟩ := hs
+  have he : c = d := (hd c hc').resolve_right (fun hh => hh.1 hc)
+  rw [he]
+  exact hd
+
+namespace Tagged
+
+variable {Base : Type v}
+
+/-- A wire's selected head determines its source index. -/
+theorem wire_input_label_unique (X : SignedInterface Base) (j k : ℕ)
+    (b b' : {b // b ∈ X.ports}) (a a' : Literal (ℕ × Base))
+    (ha : (wireClause X j k b)[0]? = some (Item.literal a))
+    (ha' : (wireClause X j k b')[0]? = some (Item.literal a'))
+    (he : a.symbol = a'.symbol) : b = b' := by
+  have h₁ := Item.literal.inj (Option.some.inj ha)
+  have h₂ := Item.literal.inj (Option.some.inj ha')
+  rw [← h₁, ← h₂] at he
+  exact Subtype.ext (congrArg Prod.snd he)
+
+theorem wire_output_label_unique (X : SignedInterface Base) (i j : ℕ)
+    (b b' : {b // b ∈ X.ports}) (a a' : Literal (ℕ × Base))
+    (ha : (wireClause X i j b)[1]? = some (Item.literal a))
+    (ha' : (wireClause X i j b')[1]? = some (Item.literal a'))
+    (he : a.symbol = a'.symbol) : b = b' := by
+  have h₁ := Item.literal.inj (Option.some.inj ha)
+  have h₂ := Item.literal.inj (Option.some.inj ha')
+  rw [← h₁, ← h₂] at he
+  exact Subtype.ext (congrArg Prod.snd he)
+
+/-- Any two accepted right-wire cuts with the same ordinary source
+are isomorphic, regardless of their instance numbering. -/
+theorem wire_input_isomorphic (X Y : SignedInterface Base) {i j k : ℕ}
+    (hij : i ≠ j) (hjk : j ≠ k) (P : I → Clause (ℕ × Base))
+    (hP : ∀ x a, Item.literal a ∈ P x →
+      SignedInterface.HomBound (X.tagged i) (Y.tagged j) a.symbol a.sign)
+    {δ δ' : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ Y.ports})}
+    (h : δ.Accepted (Sum.elim P (wireClause Y j k))
+      (fun s => s ∈ (Y.tagged j).ports) .closed)
+    (h' : δ'.Accepted (Sum.elim P (wireClause Y j k))
+      (fun s => s ∈ (Y.tagged j).ports) .closed)
+    (c c' : ℕ) (x : I)
+    (hx : δ.instances[c]? = some (.inl x))
+    (hx' : δ'.instances[c']? = some (.inl x)) :
+    TranscendentalSyntax.Interaction.Isomorphic δ δ' := by
+  apply leafCut_isomorphic P (wireClause Y j k) _ 0 c c' x hx hx' h h'
+  · exact star_at_centre c (List.getElem?_eq_some_iff.1 hx).1 ⟨x, hx⟩
+      (wire_input_star X Y hij hjk P hP h)
+  · exact star_at_centre c' (List.getElem?_eq_some_iff.1 hx').1 ⟨x, hx'⟩
+      (wire_input_star X Y hij hjk P hP h')
+  · exact leafCut_crossing P (wireClause Y j k) _ h.admissible
+      (fun x y a b ha hb _ => tagged_bound_not_complementary X Y hij a b (hP x a ha) (hP y b hb))
+      (fun x y a b ha hb _ => tagged_bound_not_complementary Y Y hjk a b
+        (wireClause_bound Y j k x a ha) (wireClause_bound Y j k y b hb))
+  · exact leafCut_crossing P (wireClause Y j k) _ h'.admissible
+      (fun x y a b ha hb _ => tagged_bound_not_complementary X Y hij a b (hP x a ha) (hP y b hb))
+      (fun x y a b ha hb _ => tagged_bound_not_complementary Y Y hjk a b
+        (wireClause_bound Y j k x a ha) (wireClause_bound Y j k y b hb))
+  · intro b p a hp hs
+    exact wire_selected_input_position Y hjk b hp hs
+  · exact wire_input_label_unique Y j k
+
+/-- The same uniqueness theorem for left-wire cuts. -/
+theorem wire_output_isomorphic (X Y : SignedInterface Base) {i j k : ℕ}
+    (hij : i ≠ j) (hjk : j ≠ k) (P : I → Clause (ℕ × Base))
+    (hP : ∀ x a, Item.literal a ∈ P x →
+      SignedInterface.HomBound (X.tagged j) (Y.tagged k) a.symbol a.sign)
+    {δ δ' : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ X.ports})}
+    (h : δ.Accepted (Sum.elim P (wireClause X i j))
+      (fun s => s ∈ (X.tagged j).ports) .closed)
+    (h' : δ'.Accepted (Sum.elim P (wireClause X i j))
+      (fun s => s ∈ (X.tagged j).ports) .closed)
+    (c c' : ℕ) (x : I)
+    (hx : δ.instances[c]? = some (.inl x))
+    (hx' : δ'.instances[c']? = some (.inl x)) :
+    TranscendentalSyntax.Interaction.Isomorphic δ δ' := by
+  apply leafCut_isomorphic P (wireClause X i j) _ 1 c c' x hx hx' h h'
+  · exact star_at_centre c (List.getElem?_eq_some_iff.1 hx).1 ⟨x, hx⟩
+      (wire_output_star X Y hij hjk P hP h)
+  · exact star_at_centre c' (List.getElem?_eq_some_iff.1 hx').1 ⟨x, hx'⟩
+      (wire_output_star X Y hij hjk P hP h')
+  · exact leafCut_crossing P (wireClause X i j) _ h.admissible
+      (fun x y a b ha hb _ => tagged_bound_not_complementary X Y hjk a b (hP x a ha) (hP y b hb))
+      (fun x y a b ha hb _ => tagged_bound_not_complementary X X hij a b
+        (wireClause_bound X i j x a ha) (wireClause_bound X i j y b hb))
+  · exact leafCut_crossing P (wireClause X i j) _ h'.admissible
+      (fun x y a b ha hb _ => tagged_bound_not_complementary X Y hjk a b (hP x a ha) (hP y b hb))
+      (fun x y a b ha hb _ => tagged_bound_not_complementary X X hij a b
+        (wireClause_bound X i j x a ha) (wireClause_bound X i j y b hb))
+  · intro b p a hp hs
+    exact wire_selected_output_position X hij b hp hs
+  · exact wire_output_label_unique X i j
+
+end Tagged
+
 end SeriesAtOne
 end Contraction
