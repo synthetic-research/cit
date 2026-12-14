@@ -2,344 +2,36 @@
 \section{Observation}\label{sec:observation}
 % ===========================================================================
 
-How does one series observe another? In transcendental syntax a programme
-is tested by executing it against another, and types are sets of
-programmes that pass the same tests \cite{Girard2017TS1,EngSeiller2022}.
-This section makes the outcome of a test a single object. Two of the
-sources' tests read one number, the \emph{measurement}, and the third reads
-the execution itself (Proposition~\ref{prop:tests}). In $\Prog$, testing is
-composition: a point $u \colon I \to R$ and a test $x \colon R \to I$
-compose to a scalar, and a set of scalars, a \emph{focus}, says which
-scalars count as passing (Definition~\ref{def:focus}). The resulting
-orthogonality has polars and a closure, and one rule moves sets of points
-and tests along morphisms, \emph{transfer} (Lemma~\ref{lem:transfer}). On
-the empty interface all closed sets can be listed
-(Proposition~\ref{prop:closed-scalars}), and they supply the smallest
-examples of Section~\ref{sec:types}. This section uses Section~2, through
-the summary above, and a background passage on polarities.
+What can an interaction reveal about a series? Take the interface $R :=
+\{\sy a\}$, with the sign $+$, and the closed terms $c_0 := \nil$ and $c_1
+:= (\nil, \nil)$, which do not unify.
 
-\paragraph{Notation.}
-Table~\ref{tab:notation} lists the symbols of Sections~\ref{sec:observation}
-and~\ref{sec:types}, each with the reason for the choice. Each symbol has
-one meaning: the circle $\circ$ is composition only, $\perp$ is
-orthogonality only, and square brackets are configurations only.
-
-\begin{table}[ht]
-\centering
-\footnotesize
-\begin{tabularx}{\linewidth}{@{}l l X@{}}
-\toprule
-symbol & meaning & why this choice\\
-\midrule
-$R, S, Q$; $I$ & interfaces; the empty one & these capitals name only
-  interfaces\\
-$R^*$, $A^*$ & dual interface, dual object & $*$ marks every duality, so
-  $\perp$ is free\\
-$u, v$; $U, V, W$ & points; sets of points & one letter family for each
-  kind of thing\\
-$x, x_1$; $X, Y, Z$ & tests; sets of tests & the letter tells a point
-  from a test\\
-$f, g, h$; $s$; $\sigma, \tau$ & morphisms; scalars; series & \\
-$x \circ u$, $g \circ f$ & composition in $\Prog$ & the circle is never a
-  polar\\
-$u \perp x$; $U^\perp$, $U^{\perp\perp}$ & orthogonality; polar, closure
-  & a polar is what is orthogonal\\
-$A, B, C$ & slack types of the three kinds & \\
-$\tp$, $\tm$ & tensor, par & the sign says which side is generated:
-  points for $\tp$, tests for $\tm$\\
-$\stp$, $\stm$ & slack tensor, slack par & on types they differ from
-  $\tp$, $\tm$\\
-$\unitp$, $\unitm$; $\sunitp$, $\sunitm$ & units & $\perp$ is not a
-  unit\\
-$\ival{U}{U'}$ & the interval from $U$ to $U'$ & square brackets are
-  configurations\\
-$\theta(t)$ & a substitution applied to $t$ & the same reason;
-  Appendix~\ref{app:notation}\\
-$\alpha, \beta$; $\alpha^*$ & atoms; a dual atom & $X$ and $Y$ are sets of
-  tests\\
-\bottomrule
-\end{tabularx}
-\caption{Notation of Sections~\ref{sec:observation}
-and~\ref{sec:types}.}
-\label{tab:notation}
-\end{table}
-
-% ---------------------------------------------------------------------------
-\subsection{Measuring an interaction}\label{sec:measurement}
-% ---------------------------------------------------------------------------
-
-Eng and Seiller define three tests, which they call orthogonalities
-\cite[Def.~5.1]{EngSeiller2022}, and the companion paper \compI\ reads them
-on counts. For a programme $P$ and a test $T$, executed together on a set
-$R$ of symbols,
+\begin{example}[One symbol]\label{ex:one-symbol}
+The series $u := [\sy a^+(y)]$ and its instance $u_0 := u[\theta] = [\sy
+a^+(c_0)]$, where $y[\theta] := c_0$, lie on $R$; the series $x := [\sy
+a^-(y)]$ and $x_1 := [\sy a^-(c_1)]$ lie on $R^*$. Execute each of $u$
+and $u_0$ with each of $x$ and $x_1$ on $R$. Each has one literal, so an accepted
+interaction, being connected and complete on $R$, has one instance of each
+and one link. It is accepted when the equation of the link has a unifier,
+and its residual is then $\emptyconf$. Hence
 \begin{leftdisplay}
-&T \perp^{\mathrm{fin}} P &&\iff (P + T)_R \text{ has finitely many
-  indices},\\
-&T \perp^{1} P &&\iff \text{it has exactly one index},\\
-&T \perp^{\rts} P &&\iff \text{it has exactly one index, whose
-  configuration}\\
-& && \phantom{\iff{}} \text{is the roots of } P + T.
+&(u + x_1)_R = \emptyconf &&\text{the equation } y \eqd c_1 \text{ has
+  a unifier},\\
+&(u_0 + x_1)_R = \zs &&\text{the equation } c_0 \eqd c_1 \text{ has
+  none},\\
+&(u + x)_R = (u_0 + x)_R = \emptyconf &&\text{the variable of } x
+  \text{ takes any argument}.
 \end{leftdisplay}
-Here $P + T$ has the indices of $P$ and those of $T$, so $\mu(P + T) =
-\mu(P) + \mu(T)$, and the indices of $(P + T)_R$ are the classes of its
-accepted interactions. The \emph{roots} of a programme are the
-configuration of the plain terms of all its clauses, different clauses
-renamed apart. All three tests read the execution $(P + T)_R$. The first
-two read only how many classes it has, and with weights this becomes a
-number.
-
-\begin{definition}[Measurement]\label{def:measurement}
-The \emph{measurement} of graded series $\sigma$ and $\tau$ on a set $R$
-of symbols is the power series
-\[
-  \meas{R}{\sigma}{\tau} := \aug\bigl((\sigma + \tau)_R\bigr),
-\]
-where the augmentation acts on each coefficient.
-\end{definition}
-
-Since $\aug$ is an algebra homomorphism, it commutes with the logarithm,
-so also $\meas{R}{\sigma}{\tau} = \log \aug\bigl(\E_R[e^{\sigma + \tau}]
-\bigr)$. For programmes $P$ and $T$,
-\[
-  \meas{R}{\mu(P)}{\mu(T)} = \sum_{[\Gamma]} \frac{w(\Gamma) \,
-    z^{\deg\Gamma}}{|\Aut\Gamma|},
-\]
-over the classes of accepted interactions of $P + T$ on $R$: the total
-weight of the classes, whatever their residuals. With nonnegative real
-weights, its value at $z = 1$ lies in $[0, \infty]$, and it is
-$\aug\bigl((\mu(P)(1) + \mu(T)(1))_R\bigr)$, since execution commutes with
-taking values at $1$. So the tests below are conditions on execution at
-$1$.
-
-\begin{proposition}[Tests as conditions on the measurement]\label{prop:tests}
-Let $P$ and $T$ be finite programmes with degrees and weights $1$,
-executed together on $R$, and let $\mval :=
-\meas{R}{\mu(P)}{\mu(T)}(1)$. Then
-\begin{leftdisplay}
-&T \perp^{\mathrm{fin}} P &&\iff \mval < \infty,\\
-&T \perp^{1} P &&\iff \mval = 1,\\
-&T \perp^{\rts} P &&\iff (\mu(P) + \mu(T))_R(1) \text{ is the roots of }
-  P + T.
-\end{leftdisplay}
-\end{proposition}
-% status: by hand, proof in the paper
-
-The proof (Appendix~\ref{app:tests}) reads an interaction as a graph: the
-vertices are its instances, and each link is an edge between the instances
-of its two literals. A link is a \emph{bridge} when removing it
-disconnects the graph, and the interaction is a \emph{tree} when it is
-connected and every link is a bridge. A tree has no automorphism but the
-identity, so its class has the weight $1$. If a link $\ell$ is not a
-bridge, cut it, take $d$ copies of the interaction, and join each copy to
-the next by a copy of $\ell$: this gives an accepted interaction, the
-\emph{$d$-fold cover}, for each $d \ge 1$ (Figure~\ref{fig:cover}). Covers
-of different sizes lie in different classes, and the $d$-fold cover of an
-interaction with $k$ instances has at most $dk$ automorphisms. As $\sum_d
-1/(dk) = \infty$, the measurement is the number of classes when these are
-finitely many trees, and it is infinite otherwise.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-  % the interaction
-  \node[ts node] (v) at (0, 0.7) {$v$};
-  \node[ts node] (w) at (0, -0.7) {$w$};
-  \draw[ts link] (v) to[bend right=35] (w);
-  \draw[ts link, densely dashed] (v) to[bend left=35]
-    node[right, ts symbol] {$\ell$} (w);
-  \node[ts label] at (0, -1.75) {$\Gamma$};
-  % the 3-fold cover
-  \begin{scope}[xshift=5cm]
-    \foreach \k in {0, 1, 2} {
-      \node[ts node] (v\k) at (90-120*\k:1.25) {$v_{\k}$};
-      \node[ts node] (w\k) at (150-120*\k:1.25) {$w_{\k}$};
-    }
-    \foreach \k in {0, 1, 2} {
-      \draw[ts link] (v\k) -- (w\k);
-    }
-    \draw[ts link, densely dashed] (v0) -- node[ts symbol, auto=left]
-      {$\ell_0$} (w1);
-    \draw[ts link, densely dashed] (v1) -- node[ts symbol, auto=left]
-      {$\ell_1$} (w2);
-    \draw[ts link, densely dashed] (v2) -- node[ts symbol, auto=left]
-      {$\ell_2$} (w0);
-    \node[ts label] at (0, -1.75) {the $3$-fold cover of $\Gamma$};
-  \end{scope}
-\end{tikzpicture}
-\caption{Left: an accepted interaction $\Gamma$ of two instances $v$ and
-$w$, joined by two links; the link $\ell$ is not a bridge. Two wires
-joined at both ends, as in the dimension of a one-symbol interface, are
-such an interaction. Right: its $3$-fold cover, with three copies of each
-instance; the copies of $\ell$ join each copy to the next. Its
-automorphisms are its three rotations, so its class has the weight $1/3$.
-For the two wires, the $d$-fold covers, for $d \ge 1$, are all the
-accepted interactions,
-and their weights add up to $\sum_{d \ge 1} 1/d = \infty$; this is why
-the dimension of a nonempty interface is $\infty \cdot \emptyconf$.}
-\label{fig:cover}
-\end{figure}
-
-The first two tests thus ask whether one number is finite, or equal to
-$1$. The third asks for the residual too: it is a condition on the
-execution $(\mu(P) + \mu(T))_R$, not only on its augmentation. With
-weights smaller than $1$, the covers of an interaction with one cycle can
-have a finite total weight. For rational weights, Section~7 computes the
-values of $\mval$, and shows that the first two tests are decidable under
-a condition on unification, which ground programmes meet, and undecidable
-without it.
-
-Since the measurement is an augmentation of execution, it inherits the
-rules of execution. Staging gives the tests against a staged series, with
-no condition on automorphisms.
-
-\begin{corollary}[Tests after staging]\label{cor:tests-staging}
-Let $\sigma$ and $\tau$ be graded series and $Q$ and $R$ sets of symbols,
-and suppose that no literal of $\tau$ has its symbol in $Q$. Then
-\[
-  \meas{R}{\sigma_Q}{\tau} = \meas{Q \cup R}{\sigma}{\tau}.
-\]
-In particular, with the notation of Proposition~\ref{prop:tests} for $P$
-and $T$ executed on $Q \cup R$, $T \perp^{\mathrm{fin}} P$ exactly when
-$\meas{R}{\mu(P)_Q}{\mu(T)}(1)$ is finite, and $T \perp^{1} P$ exactly
-when it is $1$.
-\end{corollary}
-% status: by hand, proof in the paper
-
-\begin{proof}
-Apply the augmentation to staging, $(\sigma_Q + \tau)_R = (\sigma +
-\tau)_{Q \cup R}$, and use Proposition~\ref{prop:tests} on $Q \cup R$.
-\end{proof}
-
-Here the staged series keeps the weights of its classes, and the identity
-holds before any test is applied; the companion paper \compI\ gives the
-corresponding statement on counts.
-
-% ---------------------------------------------------------------------------
-\subsection{Points, tests and foci}\label{sec:foci}
-% ---------------------------------------------------------------------------
-
-In $\Prog$, a series at $1$ that lies on $R$ is a morphism $I \to R$, and
-one that lies on $R^*$ is a morphism $R \to I$. Composing the two executes
-$R$ and leaves a scalar, which plays the part of the execution $(P + T)_R$
-above.
-
-\begin{definition}[Points, tests and foci]\label{def:focus}
-A \emph{point} of an interface $R$ is a morphism $u \colon I \to R$, and a
-\emph{test} of $R$ is a morphism $x \colon R \to I$; their composite is the
-scalar
-\[
-  x \circ u = (u + x)_R \in \Sc.
-\]
-A \emph{focus} is a set $\Ff$ of scalars. A point $u$ and a test $x$ are
-\emph{orthogonal}, $u \perp_{\Ff} x$ or $u \perp x$, when $x \circ u \in
-\Ff$. We use five foci:
-\begin{leftdisplay}
-&\Ffin := \{s : \aug(s) < \infty\}, \qquad \Fone := \{s : \aug(s) = 1\},\\
-&\FGoI := \{s : 0 < s(\emptyconf) < \infty\}, \qquad
-  \Fset := \{\lambda \emptyconf : 0 < \lambda \le \infty\}, \qquad \Fe,
-\end{leftdisplay}
-where $s(\emptyconf)$ is the coefficient of $\emptyconf$ in $s$.
-\end{definition}
-
-A test of $R$ is a point of $R^*$. The scalar $x \circ u$ adds up the
-classes of accepted interactions of $u + x$ on $R$, each with its weight
-and its residual. So, in words, $u \perp x$ holds
-\begin{itemize}
-\item for $\Ffin$, when the total weight of the classes is finite;
-\item for $\Fone$, when it is $1$;
-\item for $\FGoI$, when the total weight of the classes with the residual
-  $\emptyconf$ is neither $0$ nor $\infty$;
-\item for $\Fset$, when some class has a nonzero weight and every class of
-  nonzero weight has the residual $\emptyconf$;
-\item for $\Fe$, when moreover the total weight is $1$.
-\end{itemize}
-The focus $\FGoI$ is the orthogonality of Girard's geometry of interaction
-and of Seiller's interaction graphs, which asks that a measurement be
-neither $0$ nor $\infty$ \cite{Girard2011GoI5,Seiller2012IGM}. On ground
-configurations of two literals, which encode the edges of graphs, their
-measurement is the coefficient of $\emptyconf$ in ours \compII.
-
-A focus is \emph{determined by the augmentation} when it is $\{s :
-\aug(s) \in J\}$ for a set $J \subseteq [0, \infty]$, any set, not only an
-interval. $\Ffin$ and $\Fone$ are, with $J = [0, \infty[$ and $J = \{1\}$.
-
-\begin{proposition}[The tests as foci]\label{prop:foci}
-\leavevmode
-\begin{enumerate}
-\item Let $\Ff = \{s : \aug(s) \in J\}$. Then $u \perp x$ exactly when
-  $\aug(x \circ u) \in J$. For finite programmes $P$ and $T$ with degrees
-  and weights $1$, whose series lie on $R$ and on $R^*$,
-  \begin{leftdisplay}
-  &T \perp^{\mathrm{fin}} P &&\iff \mu(P)(1) \perp_{\Ffin} \mu(T)(1),\\
-  &T \perp^{1} P &&\iff \mu(P)(1) \perp_{\Fone} \mu(T)(1).
-  \end{leftdisplay}
-\item $\FGoI$, $\Fset$ and $\Fe$ are not determined by the augmentation:
-  some point $u$ and tests $x$ and $x'$ of $I$ have $\aug(x \circ u) =
-  \aug(x' \circ u)$, $u \perp x$ and not $u \perp x'$, at each of the
-  three.
-\item The test $\perp^{\rts}$ is given by no focus: some test $x$ and
-  points $u$ and $u'$, read as programmes with one index each, have $x
-  \circ u = x \circ u'$, $x \perp^{\rts} u'$ and not $x \perp^{\rts} u$.
-\end{enumerate}
-\end{proposition}
-% status: by hand, proof in the paper
-
-\begin{proof}
-(1) The first sentence restates the definitions. With $u := \mu(P)(1)$ and
-$x := \mu(T)(1)$, the number $\aug(x \circ u) = \aug((u + x)_R)$ is the
-value at $1$ of the measurement $\meas{R}{\mu(P)}{\mu(T)}$, and
-Proposition~\ref{prop:tests} concludes.
-
-(2) On $I$, take $u := 0$, $x := \emptyconf$ and $x' := [\nil]$. Scalars
-compose by addition, so $x \circ u = \emptyconf$ and $x' \circ u = [\nil]$,
-both of augmentation $1$. The scalar $\emptyconf$ lies in the three foci.
-The scalar $[\nil]$ lies in none: its coefficient of $\emptyconf$ is $0$,
-and its only clause is not $\emptyconf$.
-
-(3) Let $c_0 := \nil$, let $R := \{\sy a\}$ with the sign $+$, and let
-\[
-  x := [\sy a^-(c_0)], \qquad u := [\sy a^+(y), \sy r(y)], \qquad
-  u' := [\sy a^+(c_0), \sy r(c_0)],
-\]
-where $\sy r(y)$ and $\sy r(c_0)$ are plain terms. Each point meets $x$ in
-one link, whose equation sets $y$ to $c_0$, so $x \circ u = x \circ u' =
-[\sy r(c_0)]$. The roots of $u' + x$ are $[\sy r(c_0)]$, and those of $u +
-x$ are $[\sy r(y)]$, of which $[\sy r(c_0)]$ is not a variant. So $x
-\perp^{\rts} u'$ holds and $x \perp^{\rts} u$ fails.
-\end{proof}
-
-So the focus $\Fe$, like the test $\perp^{\rts}$, sees the residual of
-execution and not only its total weight; it sees it through $x \circ u$
-alone. The next example is the smallest in which a test sees the
-arguments of literals; Subsection~\ref{sec:intervals} and
-Appendix~\ref{app:notation} return to it.
-
-\begin{example}[Orthogonality on one symbol]\label{ex:one-symbol}
-Let $R := \{\sy a\}$ with the sign $+$, and let $c_0 := \nil$ and $c_1 :=
-(\nil, \nil)$, two closed terms, which do not unify. Take the point $u :=
-[\sy a^+(y)]$, its instance $u_0 := \theta(u) = [\sy a^+(c_0)]$ for
-$\theta(y) := c_0$, and the tests
-\[
-  x := [\sy a^-(y)], \qquad x_1 := [\sy a^-(c_1)].
-\]
-Each point and each test have one literal, so a connected, complete
-interaction of a point with a test has one instance of each and one link.
-It is accepted when the equation of the link has a unifier, and its
-residual is then $\emptyconf$. Hence
-\begin{leftdisplay}
-&x_1 \circ u = \emptyconf &&\text{the equation } y \eqd c_1 \text{ has the
-  unifier } \theta_1,\ \theta_1(y) := c_1,\\
-&x_1 \circ u_0 = 0 &&\text{the equation } c_0 \eqd c_1 \text{ has no
-  unifier},\\
-&x \circ u = x \circ u_0 = \emptyconf &&\text{the variable of } x \text{
-  takes the argument of the point}.
-\end{leftdisplay}
-At every focus that contains $\emptyconf$ and not $0$, such as $\Fone$,
-$\FGoI$, $\Fset$ and $\Fe$, the point $u$ passes both tests and its
-instance $u_0$ fails $x_1$. So a test can tell a series from its
-instances: tests see the arguments of literals, not only their symbols
-(Figure~\ref{fig:point-test}).
+So $x_1$ tells $u$ from its instance $u_0$, and $x$ does not
+(Figure~\ref{fig:point-test}): a test sees the arguments of literals, not
+only their symbols.
 \end{example}
+
+Whether $x_1$ separates them also depends on how the outcome is read: a
+reading that accepts $\emptyconf$ and rejects the empty series $\zs$ does,
+and one that asks only whether the total weight is finite does not. This
+section makes the outcome of a test a single object, and asks what each
+reading of it keeps.
 
 \begin{figure}[ht]
 \centering
@@ -356,221 +48,348 @@ instances: tests see the arguments of literals, not only their symbols
     \node[ts clause=1] (t) at (2.6, 0) {$\sy a^-(c_1)$};
     \draw[ts link] (p.north) to[bend left=35]
       node[above, ts symbol] {$y \eqd c_1$} (t.north);
-    \node[ts label, anchor=west] at (3.4, 0) {$x_1 \circ u = \emptyconf$};
+    \node[ts label, anchor=west] at (3.4, 0) {$(u + x_1)_R =
+      \emptyconf$};
     \node[ts clause=1] (p0) at (0, -1.3) {$\sy a^+(c_0)$};
     \node[ts clause=1] (t0) at (2.6, -1.3) {$\sy a^-(c_1)$};
     \draw[ts link, densely dotted] (p0.north) to[bend left=35]
       node[above, ts symbol] {$c_0 \eqd c_1$} (t0.north);
-    \node[ts label, anchor=west] at (3.4, -1.3) {$x_1 \circ u_0 = 0$};
+    \node[ts label, anchor=west] at (3.4, -1.3) {$(u_0 + x_1)_R = \zs$};
     \node[ts label] at (1.3, -1.95) {(b)};
   \end{scope}
 \end{tikzpicture}
-\caption{(a) A point $u$ of $R$ and a test $x$ of $R$ compose to a
-scalar; the empty interface $I$ is not drawn. (b) The two composites of
-Example~\ref{ex:one-symbol} with the test $x_1$: the link of $u$ with
-$x_1$ is accepted; that of its instance $u_0$ is not solvable (dotted),
-and no interaction remains.}
+\caption{(a) A point and a test of $R$ compose to a scalar, their outcome.
+(b) The executions of Example~\ref{ex:one-symbol} with $x_1$; the dotted
+link is not solvable.}
 \label{fig:point-test}
 \end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{Outcomes and foci}\label{sec:foci}
+% ---------------------------------------------------------------------------
+
+In $\Prog$, testing is composition.
+
+\begin{definition}[Outcomes and foci]\label{def:focus}
+A \emph{point} of an interface $R$ is a morphism $u \colon I \to R$, and a
+\emph{test} of $R$ is a morphism $x \colon R \to I$:
+\[
+  \Point(R) := \Prog(I, R), \qquad \Test(R) := \Prog(R, I).
+\]
+The \emph{outcome} of $u$ against $x$ is the scalar $x \circ u = (u +
+x)_R$. A \emph{focus} is a predicate $\foc$ on the scalars; $\foc(s)$ says
+that the outcome $s$ passes. A point $u$ and a test $x$ are
+\emph{orthogonal}, $u \perp x$, when $\foc(x \circ u)$. We use five foci:
+\begin{leftdisplay}
+&\Ffin(s) := \bigl(\aug(s) < \infty\bigr), \qquad \Fone(s) :=
+  \bigl(\aug(s) = 1\bigr), \qquad \Fe(s) := (s = \emptyconf),\\
+&\FGoI(s) := \bigl(0 < s(\emptyconf) < \infty\bigr), \qquad \Fset(s) :=
+  (\lambda : {]0, \infty]}) \times (s = \lambda \emptyconf),
+\end{leftdisplay}
+where $s(\emptyconf)$ is the coefficient of $\emptyconf$ in $s$, and $(a :
+A) \times B$ reads ``some $a$ in $A$ with $B$''.
+\end{definition}
+
+In words, $u \perp x$ asks of the classes of accepted interactions of $u
++ x$ on $R$ that their total weight be finite ($\Ffin$) or $1$ ($\Fone$); that the
+total weight of the classes with the residual $\emptyconf$ be neither $0$
+nor $\infty$ ($\FGoI$); that some class have a nonzero weight, and every
+such class the residual $\emptyconf$ ($\Fset$); and, for $\Fe$, the focus
+that accepts exactly the scalar $\emptyconf$, that moreover the total
+weight be $1$. The focus $\FGoI$ is the orthogonality of Girard's geometry
+of interaction and of Seiller's interaction graphs, which asks that a
+measurement be neither $0$ nor $\infty$
+\cite{Girard2011GoI5,Seiller2012IGM}; on the ground configurations of
+two literals that encode graphs, their measurement is the coefficient of
+$\emptyconf$ in ours \compII. In Hyland and Schalk's words,
+an orthogonality given by a focus is \emph{focussed}
+\cite[Ex.~5.1(2)]{HylandSchalk2003}; the word has nothing to do with
+focusing in proof search. In Example~\ref{ex:one-symbol}, $x_1$ separates
+$u$ from $u_0$ at $\Fone$, $\FGoI$, $\Fset$ and $\Fe$, which accept
+$\emptyconf$ and reject $\zs$, and not at $\Ffin$, which accepts both.
+
+\paragraph{Predicates.} A predicate $U$ on the points of $R$ says of each
+point $u$ whether it satisfies $U$, written $U(u)$, as a focus does of
+scalars. We write $U \le V$ when every point that satisfies $U$
+satisfies $V$, and $U = V$ when $U \le V$ and $V \le U$. A reader used to
+sets may read a predicate as the set of the points that satisfy it, and
+$\le$ as inclusion. The predicates $\true$ and $\false$ are satisfied by
+every point and by none, $U \wedge V$ by the points that satisfy both, and
+$\eqto{v}$ by the point $v$ alone; we write ``$U \orp V$'' for the points
+that satisfy one of them. Predicates on points are named $U$, $V$, $W$,
+and predicates on tests $X$, $Y$, $Z$. A test of $R$ is a point of $R^*$,
+and $x \circ u = (u + x)_R$ is symmetric in $u$ and $x$; so every
+statement below about points holds for tests, and we state the version for
+points.
+
+% ---------------------------------------------------------------------------
+\subsection{Measurement}\label{sec:measurement}
+% ---------------------------------------------------------------------------
+
+The augmentation $\aug(x \circ u)$ is one reading of the outcome: the
+total weight of the classes, whatever their residuals. A focus is
+\emph{determined by the augmentation} when $\foc(s)$ is $\aug(s) \in J$
+for a set $J \subseteq [0, \infty]$, any set, not only an interval;
+$\Ffin$ and $\Fone$ are, with $J = [0, \infty[$ and $J = \{1\}$.
+
+This reading underlies two of the tests of the sources. Eng and Seiller
+define three tests, which they call orthogonalities
+\cite[Def.~5.1]{EngSeiller2022}, and the companion paper \compI\ reads
+them on counts. For programmes $P$ and $T$ executed together on a set $R$
+of symbols, $T \perp^{\mathrm{fin}} P$ when $(P + T)_R$ has finitely many
+indices, $T \perp^1 P$ when it has exactly one, and $T \perp^{\rts} P$
+when it has exactly one, whose configuration is the \emph{roots} of $P +
+T$: the plain terms of all its clauses, different clauses renamed apart.
+Here $P + T$ has the indices of $P$ and those of $T$, and the indices of
+$(P + T)_R$ are the classes of its accepted interactions. The first two
+tests read only how many classes there are, and with weights a count
+becomes a number: the \emph{measurement} of graded series $\sigma$ and
+$\tau$ on $R$ is
+\[
+  \meas{R}{\sigma}{\tau} := \aug\bigl((\sigma + \tau)_R\bigr),
+\]
+with $\aug$ acting on each coefficient. For programmes, it adds up the
+weights of the classes of accepted interactions of $P + T$ on $R$, each
+with the factor $z^{\deg\Gamma}$, and its value at $z = 1$ is
+$\aug\bigl((\mu(P)(1) + \mu(T)(1))_R\bigr)$.
+
+\begin{proposition}[Counts and the measurement]\label{prop:tests}
+Let $P$ and $T$ be finite programmes with degrees and weights $1$,
+executed together on $R$, and let $\mval :=
+\meas{R}{\mu(P)}{\mu(T)}(1)$. Then
+\begin{leftdisplay}
+&T \perp^{\mathrm{fin}} P &&\iff \mval < \infty,\\
+&T \perp^{1} P &&\iff \mval = 1,\\
+&T \perp^{\rts} P &&\iff (\mu(P) + \mu(T))_R(1) \text{ is the roots of }
+  P + T.
+\end{leftdisplay}
+If $\mu(P)$ lies on $R$ and $\mu(T)$ on $R^*$, then $\mval = \aug(x \circ
+u)$ for the point $u := \mu(P)(1)$ and the test $x := \mu(T)(1)$; so $T
+\perp^{\mathrm{fin}} P$ exactly when $u \perp x$ at $\Ffin$, and $T
+\perp^1 P$ exactly when $u \perp x$ at $\Fone$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{app:tests}) reads an interaction as a graph: the
+vertices are its instances, and each link is an edge between the instances
+of its two literals. A link is a \emph{bridge} when removing it
+disconnects the graph, and the interaction is a \emph{tree} when it is
+connected and every link is a bridge. A tree has no automorphism but the
+identity, so its class has the weight $1$. If a link $\ell$ is not a
+bridge, cut it, take $d$ copies of the interaction, and join each copy to
+the next by a copy of $\ell$: this gives an accepted interaction, the
+\emph{$d$-fold cover}, for each $d \ge 1$ (Figure~\ref{fig:cover}). Covers
+of different sizes lie in different classes, and the $d$-fold cover of an
+interaction with $k$ instances has at most $dk$ automorphisms. So the
+covers alone contribute at least $\sum_{d \ge 1} 1/(dk) = \infty$: the
+measurement is the number of classes when these are finitely many trees,
+and it is infinite otherwise.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.75]
+  % the interaction
+  \node[ts node] (v) at (0, 0.7) {$\gamma$};
+  \node[ts node] (w) at (0, -0.7) {$\gamma'$};
+  \draw[ts link] (v) to[bend right=35] (w);
+  \draw[ts link, densely dashed] (v) to[bend left=35]
+    node[right, ts symbol] {$\ell$} (w);
+  \node[ts label] at (0, -1.65) {$\Gamma$};
+  % the 3-fold cover
+  \begin{scope}[xshift=4.5cm]
+    \foreach \k in {0, 1, 2} {
+      \node[ts node] (v\k) at (90-120*\k:1.2) {$\gamma_{\k}$};
+      \node[ts node] (w\k) at (150-120*\k:1.2) {$\gamma'_{\k}$};
+    }
+    \foreach \k in {0, 1, 2} {
+      \draw[ts link] (v\k) -- (w\k);
+    }
+    \draw[ts link, densely dashed] (v0) -- node[ts symbol, auto=left]
+      {$\ell_0$} (w1);
+    \draw[ts link, densely dashed] (v1) -- node[ts symbol, auto=left]
+      {$\ell_1$} (w2);
+    \draw[ts link, densely dashed] (v2) -- node[ts symbol, auto=left]
+      {$\ell_2$} (w0);
+    \node[ts label] at (0, -1.65) {the $3$-fold cover of $\Gamma$};
+  \end{scope}
+\end{tikzpicture}
+\caption{An accepted interaction $\Gamma$ of two instances of different
+clauses, whose link $\ell$ is not a bridge, and its $3$-fold cover, whose
+class has the weight $1/3$ when the clauses have the weight $1$. For the two wires of the dimension of $\{\sy
+a\}$, the $d$-fold covers are all the accepted interactions, and $\sum_{d
+\ge 1} 1/d = \infty$.}
+\label{fig:cover}
+\end{figure}
+
+The correspondence has limits. It needs the weights $1$: with smaller
+weights, the covers of an interaction with one cycle can have a finite
+total weight; for rational weights, Section~7 computes $\mval$, and
+decides the first two tests under a condition on unification, which
+ground programmes meet. And no focus gives the third test, which compares
+the outcome with the roots: on $R = \{\sy a\}$, with plain terms $\sy r(y)$ and $\sy r(c_0)$,
+the test $x := [\sy a^-(c_0)]$ meets the points $u := [\sy a^+(y), \sy
+r(y)]$ and $u' := [\sy a^+(c_0), \sy r(c_0)]$, read as programmes with one
+index each, in the same outcome $[\sy r(c_0)]$; but $x \perp^{\rts} u'$
+holds, and $x \perp^{\rts} u$ fails, as the roots $[\sy r(y)]$ of $u + x$
+are not the outcome. Some foci, on the other hand, read more than the
+augmentation: on $I$, the tests $\emptyconf$ and $[\nil]$ meet the point
+$\zs$ in outcomes of augmentation $1$, and $\emptyconf$ passes $\FGoI$,
+$\Fset$ and $\Fe$, while $[\nil]$ passes none. Finally, staging gives
+$\meas{R}{\sigma_Q}{\tau} = \meas{Q \cup R}{\sigma}{\tau}$ when no literal
+of $\tau$ has its symbol in $Q$, so the tests against a staged series need
+no condition on automorphisms; the companion paper \compI\ gives the
+corresponding statement on counts.
 
 % ---------------------------------------------------------------------------
 \subsection{Polars and closure}\label{sec:polars}
 % ---------------------------------------------------------------------------
 
-\background{polarities and closure}
-A relation between two sets describes each subset of one side by what it
-relates to on the other; describing twice gives a closure. Let $\perp$ be
-a relation between two sets. For a subset $U$ of the first, $U^\perp$ is
-the set of the elements of the second that are related to every element of
-$U$, and dually for subsets $X$ of the second. Then $U \subseteq X^\perp$
-exactly when $X \subseteq U^\perp$: the
-two maps reverse inclusions and form a Galois connection, and $U \mapsto
-U^{\perp\perp}$ is a closure operator, which is extensive, monotone and
-idempotent. For example, in $\mathbb{R}^n$ with $u \perp q$ when the scalar
-product of $u$ and $q$ is $0$, $U^\perp$ is the orthogonal complement of
-$U$, and $U^{\perp\perp}$ is the linear span of $U$. We need this because
-types are made of sets closed under this operator, as Eng and Seiller's
-behaviours are \cite[Def.~5.11]{EngSeiller2022}. The facts we use are
-short, and Lemma~\ref{lem:polars} proves them.
-
-\begin{definition}[Polars]\label{def:polars}
-Fix a focus. For a set $U$ of points of $R$, $U^\perp$ is the set of the
-tests of $R$ orthogonal to every element of $U$; for a set $X$ of tests of
-$R$, $X^\perp$ is the set of the points of $R$ orthogonal to every element
-of $X$. A set $U$ is \emph{closed} when $U = U^{\perp\perp}$.
-\end{definition}
-
-A test of $R$ is a point of $R^*$, and $x \circ u = (u + x)_R$ is
-symmetric in $u$ and $x$. So every statement below about points holds for
-tests, and we state the version for points.
+Which tests do all the points of a collection pass, and which points pass
+all these tests? Fix a focus $\foc$ and an interface $R$. For a predicate
+$U$ on the points and a predicate $X$ on the tests of $R$, let
+\begin{leftdisplay}
+&\pol(U)(x) := (u : \Point(R)) \to U(u) \to \foc(x \circ u),\\
+&\pol(X)(u) := (x : \Test(R)) \to X(x) \to \foc(x \circ u), \quad
+  \cl(U) := \pol(\pol(U)),
+\end{leftdisplay}
+where $(a : A) \to B$ reads ``for every $a$ in $A$, $B$''. The
+\emph{polar} $\pol(U)$ is satisfied by the tests that every point
+satisfying $U$ passes, and the \emph{closure} $\cl(U)$ by the points that
+pass all these tests. The predicate $U$ is \emph{closed} when $\cl(U) =
+U$; as $U \le \cl(U)$ always holds, this means $\cl(U) \le U$. Closure and
+closed mean only this. Closed predicates play the part of Eng and
+Seiller's behaviours, sets of series equal to their biorthogonal
+\cite[Def.~5.11]{EngSeiller2022}.
 
 \begin{lemma}[Polars]\label{lem:polars}
-Let $U$ and $U'$ be sets of points of $R$, and $X$ a set of tests of $R$.
+Let $U$ and $U'$ be predicates on the points of $R$, and $X$ one on its
+tests.
 \begin{enumerate}
-\item $U \subseteq X^\perp$ exactly when $X \subseteq U^\perp$.
-\item If $U \subseteq U'$, then $U'^\perp \subseteq U^\perp$. Moreover $U
-  \subseteq U^{\perp\perp}$ and $U^\perp = U^{\perp\perp\perp}$.
-\item The closed sets are the polars $X^\perp$, and $U^{\perp\perp}$ is
-  the smallest closed set that contains $U$.
-\item The polar of a union is the intersection of the polars, and an
-  intersection of closed sets is closed.
-\item The closed sets of points of $R$ form a complete lattice under
-  inclusion: the meet is the intersection, the join is the closure of the
-  union, the top is the set $\emptyset^\perp$ of all points, and the
-  bottom is $\emptyset^{\perp\perp}$. Taking polars is an order-reversing
-  bijection from the closed sets of tests onto the closed sets of points,
-  with the inverse $U \mapsto U^\perp$.
+\item $U \le \pol(X)$ exactly when $X \le \pol(U)$.
+\item If $U \le U'$, then $\pol(U') \le \pol(U)$. Moreover $U \le \cl(U)$
+  and $\pol(\cl(U)) = \pol(U)$.
+\item The closed predicates are the polars $\pol(X)$, and $\cl(U)$ is the
+  least closed predicate above $U$.
+\item The closed predicates on the points of $R$ form a complete lattice
+  $C(R)$. Its meet $\bigwedge$ is the pointwise ``and''; its join is
+  $\bigvee_i U_i := \cl(U_i \text{ for some } i)$, and $\bigvee_i
+  \cl(E_i) = \cl(E_i \text{ for some } i)$ for all predicates $E_i$; its
+  top is $\true$ and its bottom $\cl(\false)$. The polar of ``$U_i$ for
+  some $i$'' is $\bigwedge_i \pol(U_i)$, and $\pol$ is an order-reversing
+  bijection from $C(R)$ onto the closed predicates on the tests, with the
+  inverse $\pol$; it exchanges $\bigvee$ and $\bigwedge$.
 \end{enumerate}
 \end{lemma}
 % status: by hand, proof in the paper
 
-The proof (Appendix~\ref{app:polars}) is the usual one for a Galois
-connection: (1) holds because both sides say that every element of $U$ is
-orthogonal to every element of $X$, and the rest follows from~(1).
+These are the facts of any Galois connection (Appendix~\ref{app:polars}):
+(1) holds because both sides say that every point satisfying $U$ passes
+every test satisfying $X$, and the rest follows from~(1). A join can be
+larger than the ``or'' of its arguments
+(Proposition~\ref{prop:closed-scalars}(3)).
 
-Polars move along morphisms by one rule.
+Polars move along morphisms by one rule. A morphism $f \colon R \to S$
+acts on points by $u \mapsto f \circ u$ and on tests by $y \mapsto y \circ
+f$. We say that $f$ \emph{sends} $U$ into $V$, and write $f \circ U \le
+V$, when $(u : \Point(R)) \to U(u) \to V(f \circ u)$; likewise $Y \circ f
+\le X$ means $(y : \Test(S)) \to Y(y) \to X(y \circ f)$.
 
 \begin{lemma}[Transfer]\label{lem:transfer}
 Let $f \colon R \to S$ be a morphism, $u$ a point of $R$ and $y$ a test of
-$S$. Then
-\[
-  y \circ (f \circ u) = (y \circ f) \circ u,
-\]
-so $f \circ u \perp y$ exactly when $u \perp y \circ f$. For a set $U$ of
-points of $R$ and a set $Y$ of tests of $S$:
+$S$. Then $y \circ (f \circ u) = (y \circ f) \circ u$, so $f \circ u \perp
+y$ exactly when $u \perp y \circ f$. For a predicate $U$ on the points of
+$R$ and a predicate $Y$ on the tests of $S$:
 \begin{leftdisplay}
-&\text{(T)} && f \circ U \subseteq Y^\perp \iff Y \circ f \subseteq
-  U^\perp,\\
-&\text{(T$'$)} && f \circ U \subseteq Y^\perp \iff f \circ U^{\perp\perp}
-  \subseteq Y^\perp \iff Y^{\perp\perp} \circ f \subseteq U^\perp.
+&\text{(T)} && f \circ U \le \pol(Y) \iff Y \circ f \le \pol(U),\\
+&\text{(T$'$)} && f \circ U \le \pol(Y) \iff f \circ \cl(U) \le \pol(Y)
+  \iff \cl(Y) \circ f \le \pol(U).
 \end{leftdisplay}
+So if $V$ is closed and $f \circ U \le V$, then $f \circ \cl(U) \le V$;
+and if $X$ is closed and $Y \circ f \le X$, then $\cl(Y) \circ f \le X$.
 \end{lemma}
 % status: by hand, proof in the paper
 
-\begin{proof}
-The identity is associativity in $\Prog$. Both sides of (T) say that $u
-\perp y \circ f$ for all $u \in U$ and $y \in Y$. In (T$'$), the second
-condition implies the first, since $U \subseteq U^{\perp\perp}$.
-Conversely, the first gives
-\begin{align*}
-  Y \circ f &\subseteq U^\perp = (U^{\perp\perp})^\perp
-    &&\text{by (T) and Lemma~\ref{lem:polars}(2)},\\
-  f \circ U^{\perp\perp} &\subseteq Y^\perp
-    &&\text{by (T) for } U^{\perp\perp}.
-\end{align*}
-The same argument with the roles of points and tests exchanged shows that
-$Y \circ f \subseteq U^\perp$ exactly when $Y^{\perp\perp} \circ f
-\subseteq U^\perp$, and (T) joins it to the first condition.
-\end{proof}
+The identity is associativity in $\Prog$, and both sides of (T) say that
+$u \perp y \circ f$ whenever $U(u)$ and $Y(y)$; (T$'$) follows from (T)
+and Lemma~\ref{lem:polars}(2) (Appendix~\ref{app:transfer}). By staging,
+both sides of the identity are the scalar $(u + f + y)_{R \cup S}$:
+transfer is staging seen through a focus.
 
-By staging, both sides of the identity are the scalar $(u + f + y)_{R \cup
-S}$: transfer is staging seen through a focus, as
-Corollary~\ref{cor:tests-staging} is staging seen through the
-augmentation.
+Which closed predicate do sums of points generate? For predicates $U$ on
+the points of $R$ and $V$ on those of $S$, the predicate $U + V$ on the
+points of $R \otimes S$ is satisfied by the sums $u + v$ with $U(u)$ and
+$V(v)$; likewise $X + Y$ for predicates on tests. For closed $U$ and $V$,
+let
+\begin{leftdisplay}
+&U \tp V := \pol(Z), \qquad U \tm V := \pol\bigl(\pol(U) +
+  \pol(V)\bigr),\\
+&\text{where } Z(z) := (u : \Point(R)) \to (v : \Point(S)) \to{}\\
+&\hphantom{\text{where } Z(z) := {}} U(u) \to V(v) \to \foc\bigl(z \circ
+  (u + v)\bigr).
+\end{leftdisplay}
+Since $Z = \pol(U + V)$, the \emph{tensor} $U \tp V$ is $\cl(U + V)$, the
+least closed predicate that all the sums satisfy; the \emph{par} $U \tm V$
+is satisfied by the points that pass every sum $x + y$ of tests with
+$\pol(U)(x)$ and $\pol(V)(y)$. They are the points of the tensor and of
+the par of tight types (Section~\ref{sec:tensor}).
 
-\begin{corollary}[Stability]\label{cor:stability}
-Let $U$ be a set of points of $R$.
+\begin{proposition}[Tensor and par of closed predicates]\label{prop:lattice}
+Let $U$, $U_i$, $V$ and $W$ be closed predicates on the points of $R$,
+$R$, $S$ and $Q$.
 \begin{enumerate}
-\item For a set $V$ of points of $S$, let $U + V := \{u + v : u \in U, v
-  \in V\}$, a set of points of $R \otimes S$. Then
-  \[
-    (U + V)^\perp = (U^{\perp\perp} + V)^\perp = (U + V^{\perp\perp})^\perp.
-  \]
-\item For a set $Y$ of tests of $S$, the set of the morphisms $f \colon R
-  \to S$ with $y \circ f \circ u \in \Ff$ for all $u \in U$ and $y \in Y$
-  does not change when $U$ is replaced by $U^{\perp\perp}$, or $Y$ by
-  $Y^{\perp\perp}$.
-\end{enumerate}
-\end{corollary}
-% status: by hand, proof in the paper
-
-In the proof (Appendix~\ref{app:stability}), (2) is (T$'$), and (1)
-applies (2) to the morphisms $u \otimes \mathrm{id}_S \colon S \to R \otimes
-S$, which send a point $v$ to $u + v$.
-
-\begin{corollary}[Closure and maps]\label{cor:closure-maps}
-Let $f \colon R \to S$ be a morphism.
-\begin{enumerate}
-\item If $V$ is a closed set of points of $S$ and $f \circ U \subseteq V$,
-  then $f \circ U^{\perp\perp} \subseteq V$.
-\item If $X$ is a closed set of tests of $R$ and $Y \circ f \subseteq X$,
-  then $Y^{\perp\perp} \circ f \subseteq X$.
-\end{enumerate}
-\end{corollary}
-% status: by hand, proof in the paper
-
-\begin{proof}
-(1) As $V = (V^\perp)^\perp$, (T$'$) with $Y := V^\perp$ gives $f \circ
-U^{\perp\perp} \subseteq V^{\perp\perp} = V$. (2) As $X = (X^\perp)^\perp$,
-the inclusion $Y \circ f \subseteq X$ says $f \circ X^\perp \subseteq
-Y^\perp$, by (T) with $U := X^\perp$; and (T$'$) turns this into
-$Y^{\perp\perp} \circ f \subseteq X$.
-\end{proof}
-
-\begin{lemma}[The empty set is closed]\label{lem:empty-closed}
-At each of the five foci, the empty set is a closed set of points, and of
-tests, of every interface.
-\end{lemma}
-% status: by hand, proof in the paper
-
-The proof (Appendix~\ref{app:empty-closed}) tests with scalars. A
-scalar $s$ is a test of every interface, $s \circ u$ is $s$ plus the
-clauses of $u$ without literals, and at each focus some $s$ puts $s \circ
-u$ outside $\Ff$ for every $u$: $[\nil]$ at $\Fe$ and $\Fset$, $2
-\emptyconf$ at $\Fone$, and $\infty \cdot \emptyconf$ at $\Ffin$ and
-$\FGoI$.
-
-On the empty interface, points and tests are scalars, and every closed set
-can be listed.
-
-\begin{proposition}[Closed sets of scalars]\label{prop:closed-scalars}
-The points and the tests of $I$ are the scalars, and $x \circ u = u + x$.
-So the closed sets of points and of tests of $I$ are the same; at each
-focus they are those of Table~\ref{tab:closed-scalars}, where
-\[
-  L_\lambda := \{s : \aug(s) = \lambda\}, \qquad
-  \Gg := \{s : s(\emptyconf) < \infty\}, \qquad
-  \Mm := \{\lambda \emptyconf : 0 \le \lambda \le \infty\}.
-\]
-In particular:
-\begin{enumerate}
-\item at $\Fe$ and at $\Fone$, the closed sets $\{0\}$ and $\Ff$ have a
-  union that is not closed: its polar is empty;
-\item at $\Ffin$, $\FGoI$ and $\Fset$, the closed sets of scalars form a
-  chain, so every union of closed sets of scalars is closed.
+\item \emph{Stability.} For all predicates $E$ on the points of $R$ and
+  $F$ on those of $S$, $\pol(E + F) = \pol(\cl(E) + F) = \pol(E +
+  \cl(F))$.
+\item $(U \tp V) \tp W = U \tp (V \tp W) = \cl(U + V + W)$ and $U \tp V =
+  V \tp U$. On the points of $I$, the closed predicate $\pol(\foc) =
+  \cl\eqto{\zs}$ is a unit: $U \tp \pol(\foc) = U$.
+\item $\tp$ preserves all joins in each argument, the empty join included:
+  $(\bigvee_i U_i) \tp V = \bigvee_i (U_i \tp V)$. Likewise $\tm$
+  preserves all meets in each argument. Both are monotone.
+\item $\pol(U \tp V) = \pol(U) \tm \pol(V)$ and $\pol(U \tm V) = \pol(U)
+  \tp \pol(V)$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
 
-\begin{table}[ht]
-\centering
-\small
-\begin{tabular}{@{}l l@{}}
-\toprule
-focus & closed sets of scalars\\
-\midrule
-$\Fe$ & $\emptyset$, $\Sc$, and $\{\lambda \emptyconf\}$ for $0 \le
-  \lambda \le 1$\\
-$\Fone$ & $\emptyset$, $\Sc$, and $L_\lambda$ for $0 \le \lambda \le 1$
-  (so $L_0 = \{0\}$ and $L_1 = \Fone$)\\
-$\Ffin$ & $\emptyset \subset \Ffin \subset \Sc$\\
-$\FGoI$ & $\emptyset \subset \FGoI \subset \Gg \subset \Sc$\\
-$\Fset$ & $\emptyset \subset \Fset \subset \Mm \subset \Sc$\\
-\bottomrule
-\end{tabular}
-\caption{The closed sets of points, and of tests, of the empty interface
-$I$ (Proposition~\ref{prop:closed-scalars}).}
-\label{tab:closed-scalars}
-\end{table}
+Stability is transfer (T$'$) along the morphisms $u \otimes
+\mathrm{id}_S \colon S \to R \otimes S$, which send a point $v$ to $u +
+v$; the rest follows from it and Lemma~\ref{lem:polars}
+(Appendix~\ref{app:lattice}).
 
-The proof (Appendix~\ref{app:closed-scalars}) computes polars. Weights are
-nonnegative and $\aug$ is additive, so $u + x \in \Ff$ constrains $u$ and
-$x$ separately. At $\Fe$, for instance, $u + x = \emptyconf$ exactly when
-$u = \lambda \emptyconf$ and $x = (1 - \lambda) \emptyconf$ with $0 \le
-\lambda \le 1$: the polar of $\{\lambda \emptyconf\}$ is $\{(1 - \lambda)
-\emptyconf\}$, and every other nonempty set has the empty polar.
+On the empty interface, every closed predicate can be listed.
 
-Orthogonality is now a relation between the points and the tests of each
-interface, with polars, closed sets, and transfer along morphisms. A type
-will be an interface with a set of points and a set of tests that pass each
-other; Section~\ref{sec:types} asks how much more it should require.
+\begin{proposition}[Closed predicates at the five foci]\label{prop:closed-scalars}
+\leavevmode
+\begin{enumerate}
+\item At each of the five foci, $\false$ is a closed predicate on the
+  points, and on the tests, of every interface. So $\false$ is the bottom
+  of $C(R)$, and $\pol(\true) = \false$.
+\item The points and the tests of $I$ are the scalars, and $x \circ u = u
+  + x$. So the closed predicates on the points of $I$ and on its tests are
+  the same. With
+  \begin{leftdisplay}
+  &L_\lambda(s) := \bigl(\aug(s) = \lambda\bigr), \qquad \Gg(s) :=
+    \bigl(s(\emptyconf) < \infty\bigr),\\
+  &\Mm(s) := (\lambda : [0, \infty]) \times (s = \lambda \emptyconf),
+  \end{leftdisplay}
+  they are: at $\Fe$, $\false$, $\true$ and $\eqto{\lambda \emptyconf}$
+  for $0 \le \lambda \le 1$; at $\Fone$, $\false$, $\true$ and
+  $L_\lambda$ for $0 \le \lambda \le 1$, so that $L_0 = \eqto{\zs}$ and
+  $L_1 = \Fone$; at $\Ffin$, $\false < \Ffin < \true$; at $\FGoI$, $\false
+  < \FGoI < \Gg < \true$; and at $\Fset$, $\false < \Fset < \Mm <
+  \true$.
+\item At $\Fe$ and at $\Fone$, the closed predicates $\eqto{\zs}$ and
+  $\foc$ on $I$ have the join $\true$, and ``$\eqto{\zs} \orp \foc$'' is
+  not closed.
+\item At $\Ffin$, $\FGoI$ and $\Fset$, the closed predicates on $I$ form a
+  chain, so ``$U_i$ for some $i$'' is closed for every family of closed
+  predicates $U_i$ on $I$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{app:closed-scalars}) lists polars; for~(1),
+every point fails the scalar test $[\nil]$ at $\Fe$ and $\Fset$, $2
+\emptyconf$ at $\Fone$, and $\infty \cdot \emptyconf$ at $\Ffin$ and
+$\FGoI$.

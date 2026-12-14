@@ -1,13 +1,15 @@
 % A Theory of Compositional Interaction III: Types, Proofs and Exponentials.
-% Pilot of Sections 3 and 4, rewritten from an outline.
+% Pilot of Sections 3 and 4 and of the opening of Section 5, rewritten from
+% an outline.
 %
 % Conventions.
 % - It compiles with LuaLaTeX and BibTeX, with the preamble and the
 %   bibliography of the paper (../logical-semantics). The files are plain
 %   ASCII.
 % - Sections and results are numbered as in the paper: the pilot is its
-%   Sections 3 and 4. Section 2 is summarised at the start, and the later
-%   sections are referred to by number.
+%   Sections 3 and 4 and the opening of its Section 5. Section 2 is
+%   summarised at the start, and the later sections are referred to by
+%   number.
 % - After each theorem, proposition, lemma, corollary and fact, a comment
 %   gives its status, in one of the paper's forms:
 %     % status: by hand, proof in the paper
@@ -15,48 +17,79 @@
 %   and each open question is followed by
 %     % status: open
 %   "The paper" is the whole of Paper III: a result stated here and proved
-%   in its Section 5 or 6 has the first form.
+%   later in its Section 5 or in its Section 6 has the first form.
+% - The names of the three kinds of type, of their categories and of the
+%   operations are provisional, and each is a macro below.
 
 \input{../logical-semantics/preamble}
 
 % ---------------------------------------------------------------------------
-% Notation of the pilot (see the table at the start of Section 3)
+% Notation of the pilot (Appendix B lists it)
 % ---------------------------------------------------------------------------
-\newcommand{\emptyconf}{[\,]}                         % the empty configuration
-\newcommand{\Ff}{\mathcal{F}}                          % a focus
+\newcommand{\emptyconf}{[\,]}                     % the empty configuration
+\newcommand{\zs}{\mathbf{0}}                      % the empty series
+% Points, tests, predicates.
+\newcommand{\Point}{\mathrm{Point}}
+\newcommand{\Test}{\mathrm{Test}}
+\newcommand{\true}{\mathrm{true}}
+\newcommand{\false}{\mathrm{false}}
+\newcommand{\orp}{\mathbin{\text{or}}}            % pointwise "or", in words
+\newcommand{\eqto}[1]{(\mathord{=}\,#1)}          % the predicate "is #1"
+\newcommand{\pol}{\mathrm{pol}}                   % polar
+\newcommand{\cl}{\mathrm{cl}}                     % closure
+% Foci: a focus is a predicate on scalars; the five foci.
+\newcommand{\foc}{q}
 \newcommand{\Ffin}{\mathcal{F}_{\mathrm{fin}}}
 \newcommand{\Fone}{\mathcal{F}_{1}}
 \newcommand{\FGoI}{\mathcal{F}_{\mathrm{GoI}}}
 \newcommand{\Fset}{\mathcal{F}_{\mathrm{set}}}
-\newcommand{\Fe}{\{[\,]\}}                             % the focus {[ ]}
-\newcommand{\Gg}{\mathcal{G}}                          % finite coefficient of [ ]
-\newcommand{\Mm}{\mathcal{M}}                          % multiples of [ ]
-\newcommand{\Sc}{\Prog(I, I)}                          % all scalars
+\newcommand{\Fe}{\mathcal{F}_{[\,]}}              % accepts exactly [ ]
+\newcommand{\Gg}{\mathcal{G}}                     % finite coefficient of [ ]
+\newcommand{\Mm}{\mathcal{M}}                     % multiples of [ ]
+\newcommand{\Sc}{\Prog(I, I)}                     % the scalars
 \newcommand{\rts}{\mathrm{roots}}
-% Tensor and par; the slack ones carry the mark s.
+% The three kinds of type: words and categories.
+\newcommand{\compat}{compatible}
+\newcommand{\Compat}{Compatible}
+\newcommand{\intv}{interval}
+\newcommand{\Intv}{Interval}
+\newcommand{\tgt}{tight}
+\newcommand{\Tgt}{Tight}
+\newcommand{\CatC}{\mathbf{Compatible}}
+\newcommand{\CatCp}{\mathbf{Compatible}^{\mathrm{p}}}
+\newcommand{\CatCt}{\mathbf{Compatible}^{\mathrm{t}}}
+\newcommand{\CatI}{\mathbf{Interval}}
+\newcommand{\CatT}{\mathbf{Tight}}
+\newcommand{\CatE}{\mathbf{E}}                    % identity arrows of Tight
+% Closing, intervals and their ends.
+\newcommand{\clp}{\mathrm{cl}_{\mathrm{p}}}
+\newcommand{\clt}{\mathrm{cl}_{\mathrm{t}}}
+\newcommand{\ival}[2]{\langle #1, #2 \rangle}
+\newcommand{\lowf}{\mathrm{low}}
+\newcommand{\upf}{\mathrm{up}}
+% Tensor and par; the compatible ones carry the mark c.
 \newcommand{\tp}{\mathbin{\otimes^{+}}}
 \newcommand{\tm}{\mathbin{\otimes^{-}}}
-\newcommand{\stp}{\mathbin{\otimes^{+}_{\mathrm{s}}}}
-\newcommand{\stm}{\mathbin{\otimes^{-}_{\mathrm{s}}}}
+\newcommand{\ctp}{\mathbin{\otimes^{+}_{\mathrm{c}}}}
+\newcommand{\ctm}{\mathbin{\otimes^{-}_{\mathrm{c}}}}
 \newcommand{\unitp}{1^{+}}
 \newcommand{\unitm}{1^{-}}
+\newcommand{\cunitp}{1^{+}_{\mathrm{c}}}
+\newcommand{\cunitm}{1^{-}_{\mathrm{c}}}
+
+% Temporary: the old names, until Section 4 is rewritten.
+\newcommand{\Ff}{\mathcal{F}}
+\newcommand{\stp}{\mathbin{\otimes^{+}_{\mathrm{s}}}}
+\newcommand{\stm}{\mathbin{\otimes^{-}_{\mathrm{s}}}}
 \newcommand{\sunitp}{1^{+}_{\mathrm{s}}}
 \newcommand{\sunitm}{1^{-}_{\mathrm{s}}}
-% Categories of the three constructions, and functors between them.
 \newcommand{\Slack}{\mathbf{Slack}}
 \newcommand{\SlackP}{\mathbf{Slack}^{\mathrm{p}}}
 \newcommand{\SlackT}{\mathbf{Slack}^{\mathrm{t}}}
 \newcommand{\Closed}{\mathbf{Closed}}
 \newcommand{\Type}{\mathbf{Type}}
-\newcommand{\clp}{\mathrm{cl}_{\mathrm{p}}}
-\newcommand{\clt}{\mathrm{cl}_{\mathrm{t}}}
 \newcommand{\clb}{\mathrm{cl}}
-\newcommand{\upf}{\mathrm{up}}
-\newcommand{\lowf}{\mathrm{low}}
 \newcommand{\Int}{\mathrm{Int}}
-% Intervals of closed sets: <U, U'>.
-\newcommand{\ival}[2]{\langle #1, #2 \rangle}
-% Background passages.
 \newcommand{\background}[1]{\par\medskip\noindent\textit{Background: #1.}\ }
 
 % ---------------------------------------------------------------------------
@@ -80,7 +113,7 @@
   Types, Proofs and Exponentials. Pilot of Sections 3 and 4}
 \title{A Theory of Compositional Interaction III:\\
   Types, Proofs and Exponentials\\[0.5ex]
-  \large Pilot of Sections 3 and 4}
+  \large Pilot of Sections 3 and 4, and the opening of Section 5}
 \hypersetup{pdftitle={\papertitle}}
 
 \begin{document}

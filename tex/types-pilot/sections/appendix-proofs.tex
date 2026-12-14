@@ -3,42 +3,45 @@
 % ===========================================================================
 
 This appendix proves the results of Sections~\ref{sec:observation}
-and~\ref{sec:types} whose proofs are only sketched there.
+to~\ref{sec:proofs} whose proofs are only sketched there.
 
 \subsection{Proof of Proposition~\ref{prop:tests}}\label{app:tests}
 
 Let $\Gamma$ be an accepted interaction of $P + T$ on $R$. Its graph has
 the instances of $\Gamma$ as vertices and an edge for each link, between
 the instances of its two literals, a loop when they coincide. A link
-$\{(v, p), (v', p')\}$ joins the literal at the position $p$ of the
-instance $v$ to the literal at the position $p'$ of the instance $v'$.
+$\{(\gamma, j), (\gamma', j')\}$ joins the literal at the position $j$ of
+the instance $\gamma$ to the literal at the position $j'$ of the instance
+$\gamma'$.
 
 \emph{Trees are rigid.} Let $\alpha$ be an automorphism of a tree
 interaction. It is an automorphism of the graph, which is a finite tree,
 so it fixes a vertex or exchanges the two ends of an edge. Suppose that
-it exchanges the ends $v$ and $v'$ of a link $\{(v, p), (v', p')\}$. As
-automorphisms preserve indices, $v$ and $v'$ are instances of one index,
-and $\alpha$ carries the link to $\{(v', p), (v, p')\}$. If $p \ne p'$,
-this is another link between $v$ and $v'$, against the tree; if $p = p'$,
-both literals of the link are copies of the literal at the position $p$ of
-one clause, with one sign, and cannot be linked. So $\alpha$ fixes an
+it exchanges the ends $\gamma$ and $\gamma'$ of a link $\{(\gamma, j),
+(\gamma', j')\}$. As automorphisms preserve indices, $\gamma$ and
+$\gamma'$ are instances of one index, and $\alpha$ carries the link to
+$\{(\gamma', j), (\gamma, j')\}$. If $j \ne j'$, this is another link
+between $\gamma$ and $\gamma'$, against the tree; if $j = j'$, both
+literals of the link are copies of the literal at the position $j$ of one
+clause, with one sign, and cannot be linked. So $\alpha$ fixes an
 instance, and it is the identity, since automorphisms act freely on
 instances.
 
-\emph{Covers.} Let $\ell = \{(v_0, p_0), (v'_0, p'_0)\}$ be a link of
-$\Gamma$ that is not a bridge, and let $d \ge 1$. The $d$-fold cover of
-$\Gamma$ has the instances $(v, k)$, for $v$ an instance of $\Gamma$ and $k
-\in \mathbb{Z}/d$, each an instance of the index of $v$; a link $\{((v, k),
-p), ((v', k), p')\}$ for each link $\{(v, p), (v', p')\} \ne \ell$ of
-$\Gamma$ and each $k$; and a link $\{((v_0, k), p_0), ((v'_0, k + 1),
-p'_0)\}$ for each $k$. These links are disjoint, and they link every
-literal on $R$, since those of $\Gamma$ do. The cover is connected, since
-$\Gamma$ without $\ell$ is, and the copies of $\ell$ join the copies of
-$\Gamma$. It is solvable: if $\theta$ unifies the equations of $\Gamma$,
-the substitution that maps each variable $y_{(v, k)}$ of the instance $(v,
-k)$ to $\theta(y_v)$ unifies those of the cover, which are copies of those
-of $\Gamma$. Covers of different $d$ have different numbers of instances,
-so they lie in different classes.
+\emph{Covers.} Let $\ell = \{(\gamma_0, j_0), (\gamma'_0, j'_0)\}$ be a
+link of $\Gamma$ that is not a bridge, and let $d \ge 1$. The $d$-fold
+cover of $\Gamma$ has the instances $(\gamma, k)$, for $\gamma$ an
+instance of $\Gamma$ and $k \in \mathbb{Z}/d$, each an instance of the
+index of $\gamma$; a link $\{((\gamma, k), j), ((\gamma', k), j')\}$ for
+each link $\{(\gamma, j), (\gamma', j')\} \ne \ell$ of $\Gamma$ and each
+$k$; and a link $\{((\gamma_0, k), j_0), ((\gamma'_0, k + 1), j'_0)\}$ for
+each $k$. These links are disjoint, and they link every literal on $R$,
+since those of $\Gamma$ do. The cover is connected, since $\Gamma$ without
+$\ell$ is, and the copies of $\ell$ join the copies of $\Gamma$ in a
+cycle. It is solvable: if $\theta$ unifies the equations of $\Gamma$, the
+substitution that maps each variable $y_{(\gamma, k)}$ of the instance
+$(\gamma, k)$ to $y_\gamma[\theta]$ unifies those of the cover, which are
+copies of those of $\Gamma$. Covers of different $d$ have different
+numbers of instances, so they lie in different classes.
 
 \emph{The tests.} If the execution $(P + T)_R$ has finitely many classes,
 then no class has a link that is not a bridge, since its covers would give
@@ -48,92 +51,157 @@ classes, then either every class is a tree, and each of infinitely many
 classes contributes $1$; or a class $\Gamma$ has a link that is not a
 bridge. Then its $d$-fold cover has $d$ times as many instances as
 $\Gamma$, say $dk$, so at most $dk$ automorphisms, and its class has a
-weight of at least $1/(dk)$; and $\sum_d 1/(dk) = \infty$. Either way
-$\mval = \infty$. This proves the first equivalence. For the second: if
-there is one class, it is a rigid tree, so $\mval = 1$; conversely, $\mval
-= 1$ is finite, so the classes are finitely many rigid trees, and there is
-one. For the third: if $(\mu(P) + \mu(T))_R(1)$ is the roots, with the
-coefficient $1$, then $\mval = 1$, so there is one class, and its residual
-is the roots; the converse is clear. \qed
+weight of at least $1/(dk)$; and $\sum_{d \ge 1} 1/(dk) = \infty$. Either
+way $\mval = \infty$. This proves the first equivalence. For the second:
+if there is one class, it is a rigid tree, so $\mval = 1$; conversely,
+$\mval = 1$ is finite, so the classes are finitely many rigid trees, and
+there is one. For the third: if $(\mu(P) + \mu(T))_R(1)$ is the roots,
+with the coefficient $1$, then $\mval = 1$, so there is one class, and its
+residual is the roots; the converse is clear. Finally, if $\mu(P)$ lies on
+$R$ and $\mu(T)$ on $R^*$, then $u := \mu(P)(1)$ is a point and $x :=
+\mu(T)(1)$ a test of $R$, and $\mval = \aug\bigl((u + x)_R\bigr) =
+\aug(x \circ u)$, since execution commutes with taking values at $1$; the
+first two equivalences then read $u \perp x$ at $\Ffin$ and at $\Fone$.
+\qed
 
 \subsection{Proof of Lemma~\ref{lem:polars}}\label{app:polars}
 
-(1) Both say that every element of $U$ is orthogonal to every element of
-$X$. (2) The first claim is clear. Then (1) with $X := U^\perp$ gives $U
-\subseteq U^{\perp\perp}$; the same for the set of tests $U^\perp$ gives
-$U^\perp \subseteq U^{\perp\perp\perp}$, and the first claim applied to $U
-\subseteq U^{\perp\perp}$ gives the converse. (3) By~(2) for tests,
-$X^{\perp\perp\perp} = X^\perp$, so a polar is closed; and a closed set
-$U$ is the polar of $U^\perp$. If $K$ is closed and contains $U$, then
-$U^{\perp\perp} \subseteq K^{\perp\perp} = K$ by~(2). (4) The first claim
-holds by definition; so an intersection $\bigcap_i X_i^\perp$ of closed
-sets is the polar $(\bigcup_i X_i)^\perp$. (5) follows from (3), (4) and
-(2): a closed set $U$ has $U = (U^\perp)^\perp$, and a closed set of tests
-$X$ has $X = (X^\perp)^\perp$. \qed
+(1) Both say that every point satisfying $U$ passes every test satisfying
+$X$. (2) The first claim is clear. Then (1) with $X := \pol(U)$ gives $U
+\le \cl(U)$; the same for the predicate $\pol(U)$ on tests gives $\pol(U)
+\le \pol(\cl(U))$, and the first claim applied to $U \le \cl(U)$ gives the
+converse. (3) By~(2) for tests, $\pol(\cl(X)) = \pol(X)$, that is,
+$\cl(\pol(X)) = \pol(X)$: a polar is closed. A closed $U$ is the polar of
+$\pol(U)$. If $K$ is closed and $U \le K$, then $\cl(U) \le \cl(K) = K$,
+by~(2) applied twice. (4) A test passes every point that satisfies some
+$U_i$ exactly when, for each $i$, it passes every point that satisfies
+$U_i$. So a meet $\bigwedge_i \pol(X_i)$ of closed predicates is the polar
+of ``$X_i$ for some $i$'', and it is closed by~(3). (5) By~(4), the meet
+of closed predicates is closed, so it is their greatest lower bound in
+$C(R)$. By~(3), $\cl(U_i \text{ for some } i)$ is the least closed
+predicate above every $U_i$, so it is their join. The top $\true =
+\pol(\false)$ is closed, and $\cl(\false)$ is below every closed
+predicate. For predicates $E_i$, a closed predicate is above every
+$\cl(E_i)$ exactly when it is above every $E_i$, by~(3); so the join of
+the $\cl(E_i)$ and $\cl(E_i \text{ for some } i)$ are the least closed
+predicate above every $E_i$. Finally, $\pol$ sends closed predicates on
+the points to closed predicates on the tests, by~(3), and back; it
+reverses the order, by~(2); and $\pol(\pol(U)) = U$ for closed $U$, and
+likewise for tests. So it is a bijection with the inverse $\pol$, and an
+order-reversing bijection between complete lattices exchanges joins and
+meets. \qed
 
-\subsection{Proof of Corollary~\ref{cor:stability}}\label{app:stability}
+\subsection{Proof of Lemma~\ref{lem:transfer}}\label{app:transfer}
 
-(2) The condition on $f$ says $f \circ U \subseteq Y^\perp$, and (T$'$)
-says that it is equivalent to $f \circ U^{\perp\perp} \subseteq Y^\perp$,
-the condition for $U^{\perp\perp}$, and to $Y^{\perp\perp} \circ f
-\subseteq U^\perp$, the condition for $Y^{\perp\perp}$. (1) For $u \in U$,
-the morphism $u \otimes \mathrm{id}_S \colon S \to R \otimes S$ sends a
-point $v$ of $S$ to $u + v$, by independent parts and the identity law. So
-a test $h$ of $R \otimes S$ lies in $(U + V)^\perp$ exactly when $(u
-\otimes \mathrm{id}_S) \circ V \subseteq \{h\}^\perp$ for every $u \in U$.
-By~(2), this holds exactly when $(u \otimes \mathrm{id}_S) \circ
-V^{\perp\perp} \subseteq \{h\}^\perp$ for every $u \in U$, that is, when
-$h \in (U + V^{\perp\perp})^\perp$. The other equality is symmetric. \qed
+The identity is associativity in $\Prog$. Both sides of (T) say that $u
+\perp y \circ f$ for every point $u$ satisfying $U$ and every test $y$
+satisfying $Y$. In (T$'$), the second condition implies the first, as $U
+\le \cl(U)$. Conversely, the first gives $Y \circ f \le \pol(U) =
+\pol(\cl(U))$, by (T) and Lemma~\ref{lem:polars}(2), and then $f \circ
+\cl(U) \le \pol(Y)$, by (T) for $\cl(U)$. The third condition is
+equivalent to the first by (T) for $\cl(Y)$, as $\pol(\cl(Y)) =
+\pol(Y)$. For the last sentence, a closed $V$ is $\pol(\pol(V))$, and
+(T$'$) with $Y := \pol(V)$ applies; a closed $X$ is $\pol(U)$ for $U :=
+\pol(X)$, and then $Y \circ f \le X$ says $f \circ U \le \pol(Y)$, by (T),
+which (T$'$) turns into $\cl(Y) \circ f \le X$. \qed
 
-\subsection{Proof of Lemma~\ref{lem:empty-closed}}\label{app:empty-closed}
+\subsection{Proof of Proposition~\ref{prop:lattice}}\label{app:lattice}
 
-The empty set is closed when $\emptyset^{\perp\perp} = \emptyset$, that is,
-when no point is orthogonal to every test. A scalar $s$ lies on every
-interface, so it is a test of every $R$. A point $u$ of $R$ has one sign
-on each symbol, so no two of its literals can be linked; an accepted
-interaction of $u + s$ on $R$ is then a single clause, of $s$ or of $u$
-without literals, and $s \circ u$ is $s$ plus the clauses of $u$ without
-literals. Take $s := [\nil]$ at $\Fe$ and $\Fset$, so that $s \circ u$ has
-the clause $[\nil]$; $s := 2 \emptyconf$ at $\Fone$, so that its
-augmentation is at least $2$; and $s := \infty \cdot \emptyconf$ at $\Ffin$
-and $\FGoI$, so that its coefficient of $\emptyconf$ is $\infty$. In each
-case $s \circ u \notin \Ff$. The same scalars, read as points, give the
-claim for tests. \qed
+(1) For a point $u$ of $R$, the morphism $u \otimes \mathrm{id}_S \colon S
+\to R \otimes S$ sends a point $v$ of $S$ to $u + v$, by independent parts
+and the identity law. So a test $z$ of $R \otimes S$ satisfies $\pol(E +
+F)$ exactly when $(u \otimes \mathrm{id}_S) \circ F \le \pol\eqto{z}$ for
+every point $u$ satisfying $E$. By (T$'$), this holds exactly when $(u
+\otimes \mathrm{id}_S) \circ \cl(F) \le \pol\eqto{z}$ for every such $u$,
+that is, when $z$ satisfies $\pol(E + \cl(F))$. The other equality is
+symmetric.
+
+(2) Taking polars twice in~(1) gives $\cl(\cl(E) + F) = \cl(E + F) =
+\cl(E + \cl(F))$. So $(U \tp V) \tp W = \cl(\cl(U + V) + W) = \cl(U + V +
+W)$, and likewise $U \tp (V \tp W) = \cl(U + V + W)$, since the sum of
+series is associative. The sum is also commutative, and $R \otimes S = S
+\otimes R$, so $U \tp V = V \tp U$. On $I$, $x \circ \zs = x$, so
+$\pol\eqto{\zs} = \foc$ and $\cl\eqto{\zs} = \pol(\foc)$, which is closed.
+As $\pol(\foc)$ is satisfied by $\zs$ and $u + \zs = u$, every point
+satisfying $U$ satisfies $U + \pol(\foc)$, so $U = \cl(U) \le U \tp
+\pol(\foc)$. Conversely, let $U(u)$, $\pol(\foc)(s)$ and $\pol(U)(x)$.
+Then $x \circ (u + s) = (u + s + x)_R = x \circ u + s$, by independent
+parts, as $s$ has no literal; $\foc(x \circ u)$ holds, so $\foc(x \circ u
++ s)$ does, by the definition of $\pol(\foc)$. So $U + \pol(\foc) \le
+\pol(\pol(U)) = U$, and $U \tp \pol(\foc) \le U$.
+
+(4) As $U$ and $V$ are closed, $\pol(U \tp V) = \pol(\cl(U + V)) = \pol(U
++ V) = \pol\bigl(\pol(\pol(U)) + \pol(\pol(V))\bigr) = \pol(U) \tm
+\pol(V)$; and $\pol(U \tm V) = \cl(\pol(U) + \pol(V)) = \pol(U) \tp
+\pol(V)$.
+
+(3) Let $E$ be the predicate ``$U_i$ for some $i$''. By~(1) and
+Lemma~\ref{lem:polars}(5),
+\begin{leftdisplay}
+&\Bigl(\bigvee_i U_i\Bigr) \tp V = \cl(\cl(E) + V) = \cl(E + V)\\
+&\hphantom{\Bigl(\bigvee_i U_i\Bigr) \tp V} = \cl(U_i + V \text{ for some
+  } i) = \bigvee_i \cl(U_i + V) = \bigvee_i (U_i \tp V).
+\end{leftdisplay}
+With no $i$, $E$ is $\false$, and this reads $\cl(\false) \tp V =
+\cl(\false)$. The second argument follows by commutativity. For the par,
+$U \tm V = \pol(\pol(U) \tp \pol(V))$ by~(4), as $U \tm V$ is a polar,
+hence closed; and $\pol$ exchanges joins and meets
+(Lemma~\ref{lem:polars}(5)), so the preservation of joins by $\tp$ gives
+that of meets by $\tm$. A map that preserves binary joins, or binary
+meets, is monotone. \qed
 
 \subsection{Proof of Proposition~\ref{prop:closed-scalars}}\label{app:closed-scalars}
 
-On $I$, points and tests are scalars, and $x \circ u = u + x$; the
-relation is symmetric, so the closed sets of points and of tests are the
-same. The closed sets are the polars (Lemma~\ref{lem:polars}(3)), and
-$\emptyset^\perp = \Sc$. Weights are nonnegative, $\aug$ is additive, and a
-sum of scalars has a clause exactly when a summand has it. For a nonempty
-set $U$ of scalars:
+(1) As $\pol(\false) = \true$, the predicate $\false$ is closed when no
+point satisfies $\pol(\true)$, that is, when no point passes every test. A
+scalar $s$ lies on every interface, so it is a test of every $R$. A point
+$u$ of $R$ has one sign on each symbol, so no two of its literals can be
+linked; an accepted interaction of $u + s$ on $R$ is then a single clause,
+of $s$ or of $u$ without literals, and $s \circ u$ is $s$ plus the clauses
+of $u$ without literals. Take $s := [\nil]$ at $\Fe$ and $\Fset$, so that
+$s \circ u$ has the clause $[\nil]$; $s := 2 \emptyconf$ at $\Fone$, so
+that its augmentation is at least $2$; and $s := \infty \cdot \emptyconf$
+at $\Ffin$ and $\FGoI$, so that its coefficient of $\emptyconf$ is
+$\infty$. In each case the focus rejects $s \circ u$. The same scalars,
+read as points, give the claim for tests. So $\pol(\true) = \false$, and
+$\false$, being closed, is the bottom of $C(R)$.
+
+(2) On $I$, points and tests are scalars, and $x \circ u = u + x$; the
+relation is symmetric, so the closed predicates on the points and on the
+tests are the same. They are the polars (Lemma~\ref{lem:polars}(3)), and
+$\pol(\false) = \true$. Weights are nonnegative, $\aug$ is additive, and a
+sum of scalars has a clause exactly when a summand has it. For a predicate
+$U$ on $I$ that some scalar satisfies:
 \begin{itemize}
 \item At $\Fe$, $u + x = \emptyconf$ exactly when $u = \lambda
   \emptyconf$ and $x = (1 - \lambda) \emptyconf$ with $0 \le \lambda \le
-  1$. So $\{\lambda \emptyconf\}^\perp = \{(1 - \lambda) \emptyconf\}$,
-  and $U^\perp = \emptyset$ when $U$ has two elements, or one that is not
-  of this form.
+  1$. So $\pol\eqto{\lambda \emptyconf} = \eqto{(1 - \lambda)
+  \emptyconf}$, and $\pol(U) = \false$ when two different scalars satisfy
+  $U$, or one that is not of this form.
 \item At $\Fone$, $u \perp x$ exactly when $\aug(u) + \aug(x) = 1$. So
-  $U^\perp = L_{1 - \lambda}$ if $U \subseteq L_\lambda$ with $\lambda \le
-  1$, and $U^\perp = \emptyset$ if $U$ meets two of the sets $L_\lambda$, or
-  one with $\lambda > 1$.
-\item At $\Ffin$, $U^\perp = \Ffin$ if $U \subseteq \Ffin$, and $U^\perp =
-  \emptyset$ if $U$ has an element of infinite augmentation.
-\item At $\FGoI$, let $\Lambda := \{u(\emptyconf) : u \in U\}$. Then
-  $U^\perp = \emptyset$ if $\infty \in \Lambda$; $U^\perp = \FGoI$ if $0
-  \in \Lambda \subseteq [0, \infty[$; and $U^\perp = \Gg$ if $\Lambda
-  \subseteq {]0, \infty[}$.
-\item At $\Fset$, $U^\perp = \emptyset$ if some $u \in U$ has a clause
-  other than $\emptyconf$; $U^\perp = \Fset$ if $0 \in U \subseteq \Mm$;
-  and $U^\perp = \Mm$ if $U \subseteq \Fset$.
+  $\pol(U) = L_{1 - \lambda}$ if $U \le L_\lambda$ with $\lambda \le 1$,
+  and $\pol(U) = \false$ if $U$ is satisfied by scalars of two different
+  augmentations, or by one of augmentation greater than $1$.
+\item At $\Ffin$, $\pol(U) = \Ffin$ if $U \le \Ffin$, and $\pol(U) =
+  \false$ if a scalar of infinite augmentation satisfies $U$.
+\item At $\FGoI$, $\pol(U) = \false$ if a scalar $u$ with $u(\emptyconf) =
+  \infty$ satisfies $U$. Otherwise $\pol(U) = \FGoI$ if a scalar $u$ with
+  $u(\emptyconf) = 0$ satisfies $U$, and $\pol(U) = \Gg$ if every scalar
+  $u$ satisfying $U$ has $0 < u(\emptyconf) < \infty$.
+\item At $\Fset$, $\pol(U) = \false$ if a scalar with a clause other than
+  $\emptyconf$ satisfies $U$. Otherwise $U \le \Mm$, and $\pol(U) = \Fset$
+  if $U(\zs)$, while $\pol(U) = \Mm$ if $U \le \Fset$.
 \end{itemize}
-The polars are thus those of Table~\ref{tab:closed-scalars}. (1) At $\Fe$,
-the polar of $\{0\} \cup \{\emptyconf\}$ is empty, since $0 + x$ and
-$\emptyconf + x$ cannot both be $\emptyconf$; at $\Fone$, that of $\{0\}
-\cup \Fone$ is empty, since $\aug(x)$ cannot be both $1$ and $0$. So the
-closure of the union is $\Sc$, and the union is not closed. (2) A union of
-members of a chain of closed sets is the largest of them, or empty. \qed
+Each predicate listed in~(2) occurs as a polar, so the closed predicates
+are those listed. (3) At $\Fe$, no scalar
+satisfies $\pol(\eqto{\zs} \orp \eqto{\emptyconf})$, since $\zs + x$ and
+$\emptyconf + x$ cannot both be $\emptyconf$; at $\Fone$, none satisfies
+$\pol(\eqto{\zs} \orp \Fone)$, since $\aug(x)$ cannot be both $1$ and $0$.
+So the join is $\pol(\false) = \true$, which $\frac12 \emptyconf$
+satisfies; and $\frac12 \emptyconf$ satisfies neither predicate, so their
+``or'' is not closed. (4) For a nonempty family of members of a finite
+chain, ``$U_i$ for some $i$'' is the largest $U_i$; for the empty family it
+is $\false$, which is closed by~(1). \qed
 
 \subsection{Proof of Proposition~\ref{prop:closing}}\label{app:closing}
 
