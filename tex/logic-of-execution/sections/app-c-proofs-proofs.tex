@@ -389,3 +389,155 @@ interpretation.
 By (b) to~(e), $u$ is the series of a linking of $F$; by~(c), each of its
 wires has the weight $1$. By~(a), its pairs and the blocks of any switching
 form a tree, so the linking is a proof net. \qed
+
+\subsubsection{The proofs of Section~\ref{sec:closed-proofs}}\label{proofs:app-intervals}
+
+\paragraph{Proof of Lemma~\ref{lem:moments}.} Let $r$ be a point of $R$,
+and for a configuration $E$ let $k_E$ be its number of literals and
+$\mathrm{pt}(E)$ the configuration of its plain terms. For $\lambda > 0$
+with $m \lambda^d \le 1$, the test $x_\lambda$ meets $r$ in
+\[
+  x_\lambda \circ r = (1 - m \lambda^d) \, \emptyconf + \sum_E r(E) \,
+  \lambda^{k_E} \, \mathrm{pt}(E),
+\]
+over the clauses $E$ of $r$: by independent parts the clause
+$\emptyconf$ of $x_\lambda$ adds its weight, and by
+Lemma~\ref{lem:stars}, whose caps here have variable arguments, each
+clause $E$ has one choice of caps, whose capping is solvable, with the
+weight $r(E) \lambda^{k_E}$ and the residual $\mathrm{pt}(E)$, as all
+the literals of $r$ are on $R$. For the points satisfying $K$ this is
+$\emptyconf$, so $x_\lambda$ satisfies $\pol(K)$. Now let $r$ satisfy
+$\cl(K)$. Then $x_\lambda \circ r = \emptyconf$, so no clause of $r$ has
+a plain term, and $\Phi(\lambda) := \sum_E r(E) \, \lambda^{k_E}$ is $m
+\lambda^d$. Take $\lambda_0 \in \,]0, 1[$ with $m \lambda_0^d \le 1$. The
+sums $\Phi(\lambda_0^i) = m \lambda_0^{i d}$, for $i = 1, 2, 3$, are
+finite, so every $r(E)$ is finite, and
+\[
+  \sum_E r(E) \, \lambda_0^{k_E} \bigl(\lambda_0^{k_E} -
+  \lambda_0^d\bigr)^2 = \Phi(\lambda_0^3) - 2 \lambda_0^d
+  \Phi(\lambda_0^2) + \lambda_0^{2d} \Phi(\lambda_0) = 0.
+\]
+Its terms are nonnegative, so every clause $E$ of $r$ has $k_E = d$; and
+then $\Phi(\lambda_0) = \lambda_0^d \aug(r)$ gives $\aug(r) = m$. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:palette}.} The interpretations
+in the proof of Theorem~\ref{thm:later}(3) give each atom a \compat\ type
+$(\{\sy a\}, U, X)$, where $(U, X)$ is one of
+\begin{leftdisplay}
+&\bigl(\eqto{[\sy a^+(y)]}, \eqto{[\sy a^-(y)]}\bigr), \quad
+  \bigl(\eqto{[\sy a^+(c_i)]}, \eqto{[\sy a^-(c_i)]}\bigr) \ (i = 0,
+  1),\\
+&\bigl(\eqto{[\sy a^+(y)]}, \eqto{[\sy a^-(c_0)]} \orp \eqto{[\sy
+  a^-(c_1)]}\bigr),\\
+&\bigl(\eqto{[\sy a^+(c_0)]} \orp \eqto{[\sy a^+(c_1)]}, \eqto{[\sy
+  a^-(y)]}\bigr),\\
+&\bigl(\eqto{[\sy a^+(c_0)]}, \eqto{[\sy a^-(y)]}\bigr), \quad
+  \bigl(\eqto{[\sy a^+(y)]}, \eqto{[\sy a^-(c_0)]}\bigr),\\
+&\bigl(\eqto{[\sy a^+(c_0)] + [\sy a^+(c_1)]}, \eqto{[\sy a^-(c_0), \sy
+  a^-(c_1)]}\bigr):
+\end{leftdisplay}
+the free one of~(b), the ground ones of~(d), those of its third and
+fourth items with the signs exchanged or not, and $A$ of~(e). Their sides
+are among the six predicates and their versions with $\sy a^-$.
+
+Let $r$ be a point satisfying the closure of one of the six predicates;
+the predicates on tests are the same with the signs exchanged. By
+Lemma~\ref{lem:moments}, with $d = 1$ and $m = 1$, except $m = 2$ for the
+fifth predicate and $d = 2$ for the sixth, $r$ has no plain term, its
+clauses have $d$ literals each, and $\aug(r) = m$; in particular its
+weights are finite. Each test below meets the points satisfying the
+predicate in $\emptyconf$, so it meets $r$ in $\emptyconf$ too. We use two
+facts about terms: only variables unify with both $c_0$ and $c_1$; and a
+term, or a configuration, with a variable has infinitely many ground
+instances, as substituting a ground term $t$ for all its variables gives
+an instance with $t$ in the place of a variable.
+
+\emph{The first predicate.} For $i = 0, 1$, the test $[\sy a^-(c_i)]$
+meets $[\sy a^+(y)]$ in $\emptyconf$. By Lemma~\ref{lem:stars}, it meets
+$r$ in $w \emptyconf$, where $w$ is the total weight of the clauses $[\sy
+a^+(t)]$ of $r$ whose argument $t$ unifies with $c_i$. As $\aug(r) = 1$,
+every argument of $r$ unifies with $c_0$ and with $c_1$, so it is a
+variable, and $r = [\sy a^+(y)]$.
+
+\emph{The next four predicates.} Let $T_0$ be the set of the arguments of
+their points: $\{c_0\}$, $\{c_1\}$ or $\{c_0, c_1\}$. For a ground term $t
+\notin T_0$, the test $[\sy a^-(t)] + \emptyconf$ meets these points in
+$\emptyconf$, as $t$ unifies with no term of $T_0$. It meets $r$ in
+$\emptyconf$ plus $r(E) \emptyconf$ for each clause $E = [\sy a^+(t')]$
+of $r$ of which $[\sy a^+(t)]$ is an instance. So the argument $t'$ of a
+clause of $r$ has no ground instance outside $T_0$: it has no variable,
+and it lies in $T_0$. Thus $r = \sum_{t \in T_0} w_t \, [\sy a^+(t)]$,
+with $\sum_t w_t = m$, and $r = [\sy a^+(c_i)]$ when $T_0 = \{c_i\}$. For
+the fifth predicate, the test $[\sy a^-(c_i)]$ meets $[\sy a^+(c_0)] +
+[\sy a^+(c_1)]$ in $\emptyconf$, and $r$ in $w_{c_i} \emptyconf$; so
+$w_{c_0} = w_{c_1} = 1$. For the fourth, the test $[\sy a^-(y), \sy
+a^-(y)]$ meets each $[\sy a^+(c_i)]$ in $\emptyconf$: in the only class,
+one instance of the test is linked to two instances of $[\sy a^+(c_i)]$,
+with the equations $y \eqd c_i$, and its only automorphism is the
+identity (Lemma~\ref{lem:free-action}). It meets $r$ in $(w_{c_0}^2 +
+w_{c_1}^2) \emptyconf$, as an instance of the test linked to $[\sy
+a^+(c_0)]$ and to $[\sy a^+(c_1)]$ is not solvable. So $w_{c_0}^2 +
+w_{c_1}^2 = 1 = (w_{c_0} + w_{c_1})^2$, one of the two weights is $0$,
+and $r$ is one of the two points.
+
+\emph{The sixth predicate}, of $p := [\sy a^+(c_0), \sy a^+(c_1)]$. The
+clauses of $r$ have two literals, and $\aug(r) = 1$. For a finite set
+$T_0$ of ground terms that does not contain both $c_0$ and $c_1$, the
+test $\sum_{t \in T_0} [\sy a^-(t)] + \emptyconf$ meets $p$ in
+$\emptyconf$: an instance of $p$ is in a complete, solvable interaction
+only when its literals are linked to $[\sy a^-(c_0)]$ and to $[\sy
+a^-(c_1)]$. Suppose that a clause $E$ of $r$ has a ground instance $[\sy
+a^+(t), \sy a^+(t')]$ other than $p$, and let $T_0 := \{t, t'\}$. An
+instance of $E$ whose two literals are linked to instances of $[\sy
+a^-(t)]$ and $[\sy a^-(t')]$ is a connected, complete and solvable
+interaction, with the residual $\emptyconf$, the weight $r(E)$ and no
+automorphism but the identity (Lemma~\ref{lem:free-action}). So the test
+meets $r$ in a scalar whose coefficient of $\emptyconf$ is at least $1 +
+r(E) > 1$, which is impossible. Hence $p$ is the only ground instance of
+a clause of $r$, which therefore has no variable and is $p$; and $r = p$.
+
+\emph{The tests.} The points of each of these types satisfy the
+hypotheses of Lemma~\ref{lem:moments} with $d = 1$. So, for small
+$\lambda > 0$, the test $x_\lambda$ passes them. It has the clause
+$\emptyconf$, which no test of these types has. \qed
+
+\paragraph{Proof of Lemma~\ref{lem:sums}.} Let $r$ satisfy $\cl(U_1 +
+\dots + U_n)$. By Lemma~\ref{lem:moments}, with $d = 1$ and $m = n$, the
+clauses of $r$ are single literals, so $r = r_1 + \dots + r_n$, where
+$r_j$ is a point of $\{\sy a_j\}$. Let $x$ be a test of $\{\sy a_j\}$,
+hence of $R$. Executing $R \setminus \{\sy a_j\}$ in a series whose
+clauses are single literals on it, with the signs of $R$, gives $\zs$, as
+no literal has a partner. So, by independent parts, $x \circ r = x \circ
+r_j$, and $x \circ (u_1 + \dots + u_n) = x \circ u_j$ for points $u_k$
+satisfying $U_k$. If $x$ satisfies $\pol(U_j)$, the second identity shows
+that it satisfies $\pol(U_1 + \dots + U_n)$, and then the first that it
+passes $r_j$. So $r_j$ satisfies $\cl(U_j) = U_j$ for every $j$, and $r$
+satisfies $U_1 + \dots + U_n$. \qed
+
+\paragraph{Proof of Lemma~\ref{lem:closed-block-tests}.} For a block $b$,
+let $R_b$ be the interface of its leaves, and $\Sigma_b$ the predicate
+on the points of $R_b$ satisfied by the sums $\sum_{i \in b} v^i$ of a
+point of each of its leaves. The points of a leaf $\alpha$ are those of
+the type of $\alpha$, and the points of a leaf $\alpha^*$ are its tests,
+relabelled: closed predicates satisfied only by single literals. So
+$\Sigma_b$ is closed, by Lemma~\ref{lem:sums}.
+
+The proof of Lemma~\ref{lem:block-tests} uses four facts about the
+connectives: the tests of $G \ctp H$ are the maps $G \to H^*$; the points
+of $G \ctm H$ are the maps $G^* \to H$; the sum of a test of $G$ and a
+test of $H$ is a test of $G \ctm H$; and the points of $G \ctp H$ are the
+sums of points of $G$ and of $H$. The first three hold for the tensor and
+par of \intv\ types, as the tests of $G \tp H$ are those of $G \ctp H$,
+the points of $G \tm H$ are the tests of $G^* \tp H^*$, and its tests are
+the closure of the sums of tests (Definition~\ref{def:tensors}). The
+fourth is used only in~(2), for $F = G \tp H$, whose points satisfy
+$\cl(U + V)$, where $U$ and $V$ are the points of $G$ and of $H$. Fix a
+block $b$ of $F$, and let $\tau$ be the sum of the other block tests. By
+staging and the identity law (Theorem~\ref{thm:prog}), executing the
+leaves outside $b$ in $u + \tau$ is, up to relabelling, the composite $h
+\circ u$ with the morphism $h := \tau + \mathrm{id}_{R_b}$ from the
+interface of $F$ to $R_b$. The proof of Lemma~\ref{lem:block-tests} shows
+that $h$ sends $U + V$ into $\Sigma_b$, using~(2) for all points of $G$
+and of $H$, which the induction provides. By transfer
+(Lemma~\ref{lem:transfer}), $h$ then sends $\cl(U + V)$ into
+$\Sigma_b$, which is~(2) for $F$. \qed

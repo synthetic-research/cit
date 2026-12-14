@@ -852,3 +852,148 @@ their sense, and in it no net realises a sequent; so the
 bases have to be restricted.
 \end{remark}
 % status: cited, Tan Thm 2.2.14; Schalk and Steele Thms 4.24 and 5.11; Haghverdi Thm 10.6.11; Loader Thm 10; Ragot, Seiller and Tortora de Falco Thm 88
+
+% ===========================================================================
+\subsection{Interval types}\label{sec:closed-proofs}
+% ===========================================================================
+
+\Tgt\ types fail at $\Fe$: every series on the interface of $D^* \tm D$
+is a uniform point (Theorem~\ref{thm:later}(2)). Do \intv\ types, which
+close each side but do not make each side the polar of the other,
+succeed? They do, with the interpretations of the previous subsection,
+because at $\Fe$ the chosen sides of these interpretations are already
+closed.
+
+The smallest case is the free type of an atom. At $\Fe$, a point $r$ of
+$\{\sy a\}$ that passes every test that $[\sy a^+(y)]$ passes is $[\sy
+a^+(y)]$. The tests $x_\lambda := \lambda [\sy a^-(y)] + (1 - \lambda)
+\emptyconf$, for $0 < \lambda \le 1$, meet $[\sy a^+(y)]$ in
+$\emptyconf$, and they meet $r$ in $\emptyconf$ for every such $\lambda$
+only if $r$ is a sum of single literals with the total weight $1$. The
+tests $[\sy a^-(c_0)]$ and $[\sy a^-(c_1)]$ then meet $r$ in $\emptyconf$
+only if each argument of $r$ unifies with $c_0$ and with $c_1$, that is,
+is a variable. At $\Fone$ the same predicate is not closed: as in the
+proof of Theorem~\ref{thm:plain-terms}, $[\sy a^+(y), \nil]$ passes every
+test that $[\sy a^+(y)]$ passes. The two kinds of test generalise as
+follows.
+
+\begin{lemma}\label{lem:moments}
+At $\Fe$, let $d \ge 1$ and $0 < m < \infty$, and let $K$ be a predicate
+on the points of an interface $R$ such that every point satisfying $K$
+has the augmentation $m$, and clauses with $d$ literals each and no plain
+term. Then every point satisfying $\cl(K)$ has these properties.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The tests are
+\[
+  x_\lambda := \lambda \sum_{\sy a \in R} [\sy a^{\mp}(y)] + (1 - m
+  \lambda^d) \emptyconf,
+\]
+for small $\lambda > 0$, where $\sy a^{\mp}$ has the sign opposite to
+that of $\sy a$ in $R$. By Lemma~\ref{lem:stars}, $x_\lambda$ meets a point $r$ of
+$R$ in $(1 - m \lambda^d) \emptyconf$ plus $r(E) \lambda^k$ times the
+configuration of the plain terms of $E$, for each clause $E$ of $r$ with
+$k$ literals. For the points satisfying $K$ this is $\emptyconf$; for $r$
+it must then be $\emptyconf$ for every small $\lambda$, which forces the
+three properties (Appendix~\ref{proofs:app-intervals}).
+
+\begin{proposition}\label{prop:palette}
+At $\Fe$, give $\{\sy a\}$ the sign $+$. The six predicates
+\begin{leftdisplay}
+&\eqto{[\sy a^+(y)]}, \quad \eqto{[\sy a^+(c_0)]}, \quad \eqto{[\sy
+  a^+(c_1)]}, \quad \eqto{[\sy a^+(c_0)]} \orp \eqto{[\sy a^+(c_1)]},\\
+&\eqto{[\sy a^+(c_0)] + [\sy a^+(c_1)]}, \quad \eqto{[\sy a^+(c_0), \sy
+  a^+(c_1)]}
+\end{leftdisplay}
+on the points of $\{\sy a\}$ are closed, and so are the same predicates
+with $\sy a^-$ in place of $\sy a^+$, on its tests. So the
+interpretations in the proof of Theorem~\ref{thm:later}(3) are by \intv\
+types, and none of these \intv\ types is \tgt.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Lemma~\ref{lem:moments} makes a point $r$ in the closure of one of these
+predicates a sum of clauses of the right length with the right total
+weight; tests with ground arguments then pin down the arguments, as for
+the free type above, and the test $[\sy a^-(y), \sy a^-(y)]$ separates
+the fourth predicate from the sums of its two points
+(Appendix~\ref{proofs:app-intervals}). The types are not \tgt, as
+$x_\lambda$ passes their points and has the clause $\emptyconf$, which
+none of their tests has. Sums of single literals stay closed, and the
+block tests survive the closure that the tensor of \intv\ types takes.
+
+\begin{lemma}\label{lem:sums}
+At $\Fe$, let $R = \{\sy a_1, \dots, \sy a_n\}$, with $n \ge 1$, and for
+each $j$ let $U_j$ be a closed predicate on the points of $\{\sy a_j\}$,
+with the sign of $\sy a_j$ in $R$, satisfied only by single literals.
+Then $U_1 + \dots + U_n$ is closed.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{lemma}\label{lem:closed-block-tests}
+At $\Fe$, Lemma~\ref{lem:block-tests} holds for a unary interpretation by
+\intv\ types, with their tensor and par.
+\end{lemma}
+% status: by hand, proof in the paper
+
+In Lemma~\ref{lem:sums}, a point in the closure of the sums is a sum of
+single literals, by Lemma~\ref{lem:moments}; a test of one symbol meets
+it as it meets its part on that symbol, since the other literals have no
+partner, so each part is a point of its $U_j$. In Lemma~\ref{lem:closed-block-tests}, only the points of a tensor
+change, from the sums to their closure. Executing the leaves outside a
+block $b$ against the other block tests is a morphism, which sends the
+sums into the sums of points of the leaves of $b$; these form a closed
+predicate, by Lemma~\ref{lem:sums}, so by transfer
+(Lemma~\ref{lem:transfer}) the morphism sends the closure there too
+(Appendix~\ref{proofs:app-intervals}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:later}(4)]
+The series of a proof net is a uniform point
+(Lemma~\ref{lem:nets-uniform}). Conversely, let $u$ be a uniform point of
+a formula $F$. The interpretations in the proof of
+Theorem~\ref{thm:later}(3) are by \intv\ types
+(Proposition~\ref{prop:palette}), and in them
+Lemma~\ref{lem:block-tests} holds for the connectives of \intv\ types
+(Lemma~\ref{lem:closed-block-tests}). Steps (a) to~(d) use nothing else.
+Step~(e) also uses the types $A$ and $B$, the maps $f$ and $g$, and the
+functoriality of the connectives. Here $B$ is the tensor of the free
+\intv\ types on $\{\sy d_0\}$ and $\{\sy d_1\}$: its points are the
+closure of the sums of their points, which is the one sum $[\sy
+d_0^+(y)] + [\sy d_1^+(y)]$ (Lemma~\ref{lem:sums}), and its tests are
+those of the \compat\ tensor (Definition~\ref{def:tensors}). So $A$ and
+$B$ are the types of step~(e), $f$ and $g$ are maps between them, and the
+connectives of \intv\ types are functors
+(Theorem~\ref{thm:interval-formulas}(3)). Hence $u$ is the series of a
+proof net.
+\end{proof}
+
+The two proofs use few interpretations.
+
+\begin{corollary}\label{rem:slack-closed}
+Let $F$ be a formula with $k$ different atoms. At a focus that accepts
+$\emptyconf$, with \compat\ types, and at $\Fe$, with \intv\ types, a
+series is a point of $F$ in the $8 + k$ interpretations of the proof of
+Theorem~\ref{thm:later}(3) exactly when it is the series of a proof net
+of $F$. With binary codes, $8 + \lceil \log_2 k \rceil$ interpretations
+suffice.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The proof of Theorem~\ref{thm:later}(3) uses the free interpretation
+in~(b), $k$ interpretations in the second item of~(d), two in each other
+item of~(d), and one in~(e). For the binary codes, number the atoms from
+$0$ to $k - 1$, and for each binary digit give $c_1$ to the atoms whose
+number has the digit $1$ there, and $c_0$ to the others. Two different
+atoms differ at some digit, which is all that the second item of~(d)
+uses.
+\end{proof}
+
+So \intv\ types single out the proofs at $\Fe$ with interpretations whose
+tests are chosen, not generated. Their points pass more tests, such as
+$x_\lambda$; taking all of these as tests would give \tgt\ types, for
+which $\zs$ is a uniform point of $D^* \tm D$
+(Theorem~\ref{thm:later}(2)). By Corollary~\ref{cor:compare}(4), some
+atom must be interpreted by a type that is closed on both sides and not
+\tgt.
