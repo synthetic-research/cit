@@ -83,9 +83,10 @@ composite.}
 
 So composing two flows of three variables each can give a flow of four.
 This section shows how a composite of flows is computed, as a principal
-product along a path of instances, and that the count of variables cannot
-grow in this way when each flow has at most two variables, each occurring
-once on each side at the same depth.
+product along a path of instances, and, with a bound proved in
+Section~\ref{sec:composition}, that the count of variables cannot grow in
+this way when each flow has at most two variables, each occurring once on
+each side at the same depth.
 
 % ---------------------------------------------------------------------------
 \subsection{Terms}\label{flows:terms}
@@ -427,8 +428,9 @@ so, $\Gamma$ being connected, the permutation is one cycle $\gamma_1,
 the symbols of the links lie in $R$, so all its literals are on $R$, and
 $\res(\Gamma) = \emptyconf$.
 
-Exactly one of the two cases holds. The last claim is
-Lemma~\ref{flows:balanced}.
+The two cases exclude each other: in a path the instance $\gamma_1$ is the
+successor of none, and in a cycle every instance is a successor. The last
+claim is Lemma~\ref{flows:balanced}.
 \end{proof}
 
 The last claim has a precursor in the resolution semiring of Aubert,
@@ -488,12 +490,13 @@ unifier.
   \node[ts label, above=2mm of c1.north east] {two parallel links};
 \end{tikzpicture}
 \caption{The accepted interactions of a programme of flows
-(Proposition~\ref{prop:paths-cycles}). Above, a path of three instances,
-accepted on $\{\sy a_2, \sy a_3\}$; its residual is the principal product
-of its flows, for a principal unifier $\theta$ of $t'_1 \eqd t_2$ and
-$t'_2 \eqd t_3$. Below, two cycles, each with the residual $\emptyconf$: a
-loop, on $\{\sy b\}$, and two instances joined by two parallel links, on
-$\{\sy b, \sy e\}$.}
+(Proposition~\ref{prop:paths-cycles}), when their equations have a
+unifier. Above, a path of three instances, accepted on $\{\sy a_2, \sy
+a_3\}$ when $\sy a_1$ and $\sy a_4$ are other symbols; its residual is the
+principal product of its flows, for a principal unifier $\theta$ of $t'_1
+\eqd t_2$ and $t'_2 \eqd t_3$. Below, two cycles, each with the residual
+$\emptyconf$: a loop, accepted on $\{\sy b\}$, and two instances joined
+by two parallel links, accepted on $\{\sy b, \sy e\}$.}
 \label{flows:fig-paths}
 \end{figure}
 

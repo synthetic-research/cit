@@ -40,11 +40,14 @@ $\hgt(t_i[\theta_i]) \le \max(\hgt(t_i), \hgt(t'_i))$. Let $\theta$ agree
 with $\theta_i$ on $V_i$, for $i = 1, 2$, and fix every other variable.
 Then $t_i[\theta] = t_i[\theta_i] = t'_i[\theta_i] = t'_i[\theta]$, so
 $\theta$ is a unifier of $t \eqd t'$. If $\theta'$ is one, it unifies $t_i
-\eqd t'_i$, so $\theta' = \theta_i\theta'$; hence $y[\theta\theta'] =
-y[\theta_i\theta'] = y[\theta']$ for $y \in V_i$, and $y[\theta\theta'] =
-y[\theta']$ for $y \notin V_1 \cup V_2$, so $\theta' = \theta\theta'$, and
-$\theta$ is principal. It is tidy, since $\theta_1$ and $\theta_2$ are. The
-term
+\eqd t'_i$, so $\theta' = \theta_i\sigma_i$ for some substitution
+$\sigma_i$, as $\theta_i$ is principal. Let $\sigma$ agree with $\sigma_i$
+on $V_i$, for $i = 1, 2$, and with $\theta'$ on every other variable. For
+$y \in V_i$, the term $y[\theta] = y[\theta_i]$ has its variables in $V_i$,
+since $\theta_i$ is tidy, so $y[\theta\sigma] = y[\theta_i\sigma_i] =
+y[\theta']$; and for $y \notin V_1 \cup V_2$, $y[\theta\sigma] = y[\sigma]
+= y[\theta']$. So $\theta' = \theta\sigma$, and $\theta$ is principal. It
+is tidy, since $\theta_1$ and $\theta_2$ are. The term
 \begin{leftdisplay}
 &t[\theta] = (t_1[\theta_1],\ t_2[\theta_2])
 \end{leftdisplay}
