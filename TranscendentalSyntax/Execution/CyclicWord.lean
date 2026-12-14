@@ -1,4 +1,6 @@
 import TranscendentalSyntax.Execution.Completion
+import TranscendentalSyntax.Examples.Cycles
+import TranscendentalSyntax.Interactions.Invariance
 import TranscendentalSyntax.Interactions.Occurrences
 import TranscendentalSyntax.Interactions.Slots
 
@@ -11,9 +13,8 @@ identify joint solvability with the existence of local substitutions
 satisfying the cyclic equations. Source indices are not quotiented by
 equality of their clauses.
 
-This file concerns solvability and acceptance of the canonical interaction.
-Classification of arbitrary accepted interactions and automorphism
-weights are separate statements.
+This file concerns solvability, acceptance and classification of closed
+interactions. Automorphism weights are a separate statement.
 -/
 namespace TranscendentalSyntax
 namespace CyclicWord
@@ -231,6 +232,223 @@ theorem accepted_iff_local (p : Symbol) (P : ι → Term Symbol × Term Symbol)
   · rintro ⟨hw, σ, h⟩
     exact ⟨admissible_of_local p P w A hp hw σ h,
       solvable_of_local p P w σ h, complete p P w A .closed⟩
+
+/-! ## Classification of all accepted closed interactions -/
+
+/-- The literal positions of a root-rule clause determine its signs. -/
+private theorem literal_shape (p : Symbol) (P : ι → Term Symbol × Term Symbol)
+    {δ : Interaction ι} {o : Occurrence} {a : Literal Symbol}
+    (h : δ.literal (programme p P) o = some a) :
+    (o.pos = 0 ∧ a.sign = .neg) ∨ (o.pos = 1 ∧ a.sign = .pos) := by
+  obtain ⟨i, _, hk⟩ := Interaction.item_eq_some.mp (Interaction.literal_eq_some.mp h)
+  rcases o with ⟨n, k⟩
+  rcases k with _ | _ | k
+  · simp [programme] at hk
+    exact Or.inl ⟨rfl, by rw [← hk]⟩
+  · simp [programme] at hk
+    exact Or.inr ⟨rfl, by rw [← hk]⟩
+  · simp [programme] at hk
+
+private theorem link_shape (p : Symbol) (P : ι → Term Symbol × Term Symbol)
+    {δ : Interaction ι} {A : Symbol → Prop}
+    (h : δ.Admissible (programme p P) A) {l : Link} (hl : l ∈ δ.links) :
+    (l.1.pos = 0 ∧ l.2.pos = 1) ∨ (l.1.pos = 1 ∧ l.2.pos = 0) := by
+  obtain ⟨a, b, ha, hb, _, hc⟩ := h.complementary l hl
+  rcases literal_shape p P ha with ⟨ha₁, ha₂⟩ | ⟨ha₁, ha₂⟩ <;>
+    rcases literal_shape p P hb with ⟨hb₁, hb₂⟩ | ⟨hb₁, hb₂⟩
+  · exact False.elim (hc.1 (ha₂.trans hb₂.symm))
+  · exact Or.inl ⟨ha₁, hb₁⟩
+  · exact Or.inr ⟨ha₁, hb₁⟩
+  · exact False.elim (hc.1 (ha₂.trans hb₂.symm))
+
+private theorem covered_positions (p : Symbol) (P : ι → Term Symbol × Term Symbol)
+    {δ : Interaction ι} {A : Symbol → Prop} (hp : A p)
+    (h : δ.Accepted (programme p P) A .closed) {j : Nat} (hj : j < δ.instances.length) :
+    (⟨j, 0⟩ : Occurrence) ∈ δ.endpoints ∧ (⟨j, 1⟩ : Occurrence) ∈ δ.endpoints := by
+  let i := δ.instances[j]
+  have hi : δ.instances[j]? = some i := List.getElem?_eq_getElem hj
+  have h₀ : δ.literal (programme p P) ⟨j, 0⟩ = some ⟨.neg, p, (P i).1⟩ := by
+    simp [Interaction.literal, Interaction.item, programme, hi]
+  have h₁ : δ.literal (programme p P) ⟨j, 1⟩ = some ⟨.pos, p, (P i).2⟩ := by
+    simp [Interaction.literal, Interaction.item, programme, hi]
+  exact ⟨h.complete _ _ h₀ hp, h.complete _ _ h₁ hp⟩
+
+/-- Swap positions 0 and 1, leaving all other positions unchanged.
+This is only a proof adapter for the existing unlabelled cycle lemma. -/
+private def flipPos : Nat → Nat
+  | 0 => 1
+  | 1 => 0
+  | k + 2 => k + 2
+
+private def flipOccurrence (o : Occurrence) : Occurrence := ⟨o.inst, flipPos o.pos⟩
+
+@[simp] private theorem flipOccurrence_flip (o : Occurrence) :
+    flipOccurrence (flipOccurrence o) = o := by
+  rcases o with ⟨j, k⟩
+  rcases k with _ | _ | k <;> rfl
+
+@[simp] private theorem flipOccurrence_inst (o : Occurrence) :
+    (flipOccurrence o).inst = o.inst := rfl
+
+private theorem flip_relabel (o : Occurrence) (f : Nat → Nat) :
+    flipOccurrence (o.relabel f) = (flipOccurrence o).relabel f := rfl
+
+private def flipLink (l : Link) : Link := (flipOccurrence l.1, flipOccurrence l.2)
+
+/-- Forget labels and swap the two positions to use the existing
+position-0-to-position-1 cycle classification. -/
+private def shape (δ : Interaction ι) : Interaction Unit :=
+  ⟨List.replicate δ.instances.length (), δ.links.map flipLink⟩
+
+@[simp] private theorem shape_length (δ : Interaction ι) :
+    (shape δ).instances.length = δ.instances.length := List.length_replicate
+
+private theorem shape_endpoints (δ : Interaction ι) :
+    (shape δ).endpoints = δ.endpoints.map flipOccurrence := by
+  simp only [shape, Interaction.endpoints, List.flatMap_map, List.map_flatMap]
+  congr 1
+  funext l
+  rfl
+
+private theorem shape_linked (δ : Interaction ι) (o o' : Occurrence) :
+    (shape δ).Linked (flipOccurrence o) (flipOccurrence o') ↔ δ.Linked o o' := by
+  have hf : ∀ a b : Occurrence,
+      (flipOccurrence a, flipOccurrence b) ∈ (shape δ).links ↔ (a, b) ∈ δ.links := by
+    intro a b
+    change (flipOccurrence a, flipOccurrence b) ∈ δ.links.map flipLink ↔ _
+    constructor
+    · intro h
+      obtain ⟨l, hl, he⟩ := List.mem_map.mp h
+      have h₁ : l.1 = a := by
+        have := congrArg (fun q : Link => flipOccurrence q.1) he
+        simpa [flipLink] using this
+      have h₂ : l.2 = b := by
+        have := congrArg (fun q : Link => flipOccurrence q.2) he
+        simpa [flipLink] using this
+      have h' : l = (a, b) := Prod.ext h₁ h₂
+      rwa [h'] at hl
+    · intro h
+      exact List.mem_map.mpr ⟨(a, b), h, rfl⟩
+  unfold Interaction.Linked
+  rw [hf o o', hf o' o]
+
+private theorem shape_classification (p : Symbol) (P : ι → Term Symbol × Term Symbol)
+    {δ : Interaction ι} {A : Symbol → Prop} (hp : A p)
+    (h : δ.Accepted (programme p P) A .closed) :
+    Interaction.Isomorphic (Examples.Cycles.cycleAt () δ.instances.length) (shape δ) := by
+  rw [← shape_length δ]
+  apply Examples.Cycles.isomorphic_cycleAt
+  · intro j hj
+    have hj' : j < δ.instances.length := by simpa using hj
+    simp [shape, hj']
+  · intro l hl
+    obtain ⟨l₀, hl₀, rfl⟩ := List.mem_map.mp hl
+    rcases link_shape p P h.admissible hl₀ with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
+    · right
+      simp [flipLink, flipOccurrence, flipPos, h₁, h₂]
+    · left
+      simp [flipLink, flipOccurrence, flipPos, h₁, h₂]
+  · intro l hl
+    obtain ⟨l₀, hl₀, rfl⟩ := List.mem_map.mp hl
+    have h₁ := h.admissible.inst_lt_of_mem_endpoints
+      (Interaction.mem_endpoints.mpr ⟨l₀, hl₀, Or.inl rfl⟩)
+    have h₂ := h.admissible.inst_lt_of_mem_endpoints
+      (Interaction.mem_endpoints.mpr ⟨l₀, hl₀, Or.inr rfl⟩)
+    simpa [flipLink] using And.intro h₁ h₂
+  · intro j hj
+    have hc := covered_positions p P hp h (by simpa using hj)
+    rw [shape_endpoints]
+    exact ⟨List.mem_map.mpr ⟨⟨j, 1⟩, hc.2, rfl⟩,
+      List.mem_map.mpr ⟨⟨j, 0⟩, hc.1, rfl⟩⟩
+  · rw [shape_endpoints, List.Nodup, List.pairwise_map]
+    exact h.admissible.disjoint.imp fun hne he =>
+      hne (by simpa using congrArg flipOccurrence he)
+  · intro j hj
+    have hr := h.admissible.connected j (by simpa using hj)
+    induction hr with
+    | refl => exact .refl _
+    | tail _ ha ih =>
+      obtain ⟨l, hl, he⟩ := ha
+      exact .tail ih ⟨flipLink l, List.mem_map.mpr ⟨l, hl, rfl⟩, he⟩
+  · intro he
+    apply h.admissible.nonempty
+    apply List.length_eq_zero_iff.mp
+    have hh := congrArg List.length he
+    simpa using hh
+
+/-- Every accepted closed two-literal interaction has a canonical
+indexed cyclic-word representative with the same number of instances.
+The word records the original indices, not the clauses' contents. -/
+theorem classified (p : Symbol) (P : ι → Term Symbol × Term Symbol)
+    {δ : Interaction ι} {A : Symbol → Prop} (hp : A p)
+    (h : δ.Accepted (programme p P) A .closed) :
+    ∃ w : List ι, w.length = δ.instances.length ∧
+      Interaction.Isomorphic (interaction w) δ := by
+  obtain ⟨e⟩ := shape_classification p P hp h
+  have hn : 0 < δ.instances.length := List.length_pos_iff.mpr h.admissible.nonempty
+  let i₀ := δ.instances[0]
+  let w := (List.range δ.instances.length).map fun j => (δ.instances[e.toFun j]?).getD i₀
+  have hw : w.length = δ.instances.length := by simp [w]
+  have hf : ∀ j < δ.instances.length, e.toFun j < δ.instances.length := by
+    intro j hj
+    simpa using e.toFun_lt j (by simpa using hj)
+  have hb : ∀ j < δ.instances.length, e.invFun j < δ.instances.length := by
+    intro j hj
+    simpa using e.invFun_lt j (by simpa using hj)
+  have hlabel : ∀ j < δ.instances.length, w[j]? = δ.instances[e.toFun j]? := by
+    intro j hj
+    have he := hf j hj
+    rw [show w = (List.range δ.instances.length).map
+        (fun j => (δ.instances[e.toFun j]?).getD i₀) from rfl,
+      List.getElem?_map, List.getElem?_range hj, List.getElem?_eq_getElem he]
+    simp
+  refine ⟨w, hw, ⟨{
+    toFun := e.toFun
+    invFun := e.invFun
+    toFun_lt := fun j hj => hf j (by simpa [interaction, hw] using hj)
+    invFun_lt := fun j hj => by simpa [interaction, hw] using hb j hj
+    left_inv := fun j hj => e.left_inv j (by simpa [interaction, hw] using hj)
+    right_inv := fun j hj => e.right_inv j (by simpa using hj)
+    label := fun j hj => (hlabel j (by simpa [interaction, hw] using hj)).symm
+    links_fwd := ?_
+    links_bwd := ?_ }⟩⟩
+  · intro l hl
+    obtain ⟨j, hj, rfl⟩ := List.mem_map.mp hl
+    have hj' : j < δ.instances.length := by simpa [hw] using List.mem_range.mp hj
+    have hlink : (⟨j, 0⟩, ⟨(j + 1) % δ.instances.length, 1⟩) ∈
+        (Examples.Cycles.cycleAt () δ.instances.length).links :=
+      List.mem_map.mpr ⟨j, List.mem_range.mpr hj', rfl⟩
+    have hh := e.links_fwd _ hlink
+    apply (shape_linked δ _ _).mp
+    simpa [hw, Occurrence.relabel, flipOccurrence, flipPos] using hh
+  · intro l hl
+    have hh := e.links_bwd (flipLink l) (List.mem_map.mpr ⟨l, hl, rfl⟩)
+    rcases hh with hh | hh
+    · obtain ⟨j, hj, he⟩ := List.mem_map.mp hh
+      apply Or.inl
+      refine List.mem_map.mpr ⟨j, by simpa [hw] using hj, ?_⟩
+      have he' := congrArg flipLink he
+      simpa [flipLink, flip_relabel, hw, flipOccurrence, flipPos, Occurrence.relabel] using he'
+    · obtain ⟨j, hj, he⟩ := List.mem_map.mp hh
+      apply Or.inr
+      refine List.mem_map.mpr ⟨j, by simpa [hw] using hj, ?_⟩
+      have he' := congrArg flipLink he
+      simpa [flipLink, flip_relabel, hw, flipOccurrence, flipPos, Occurrence.relabel] using he'
+
+/-- The representative can be chosen to have solvable local equations. -/
+theorem classified_local (p : Symbol) (P : ι → Term Symbol × Term Symbol)
+    {δ : Interaction ι} {A : Symbol → Prop} (hp : A p)
+    (h : δ.Accepted (programme p P) A .closed) :
+    ∃ w : List ι, w.length = δ.instances.length ∧ w ≠ [] ∧
+      (∃ σ, LocalSolves P w σ) ∧ Interaction.Isomorphic (interaction w) δ := by
+  obtain ⟨w, hw, ⟨e⟩⟩ := classified p P hp h
+  have hne : w ≠ [] := by
+    intro he
+    apply h.admissible.nonempty
+    apply List.length_eq_zero_iff.mp
+    rw [← hw, he]
+    rfl
+  exact ⟨w, hw, hne, local_of_solvable p P w (e.symm.solvable _ h.solvable), ⟨e⟩⟩
 
 end CyclicWord
 end TranscendentalSyntax
