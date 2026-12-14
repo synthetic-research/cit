@@ -225,9 +225,11 @@ theorem weightedValueExecution_selection_congr {ι : Type u} {Symbol : Type v}
         groupoidWeight w (EnrichedExecution.rep Y B (e c)) := by
     obtain ⟨δ, ha, rfl⟩ := EnrichedExecution.exists_mk Y A c
     rw [hm, groupoidWeight_rep_mk, groupoidWeight_rep_mk]
-  let eR := e.subtypeEquiv (fun c => show
-      Clause.Variant (EnrichedExecution.resolvent Y A c) R ↔
-        Clause.Variant (EnrichedExecution.resolvent Y B (e c)) R from
+  let eR : {c : EnrichedExecution Y A //
+      Clause.Variant (EnrichedExecution.resolvent Y A c) R} ≃
+      {c : EnrichedExecution Y B //
+        Clause.Variant (EnrichedExecution.resolvent Y B c) R} :=
+    e.subtypeEquiv (fun c =>
       ⟨fun hc => (hr c).symm.trans hc, fun hc => (hr c).trans hc⟩)
   unfold weightedValueExecution
   calc
