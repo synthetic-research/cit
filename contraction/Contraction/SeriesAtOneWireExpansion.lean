@@ -290,5 +290,86 @@ theorem exists_accepted_star (P : I → Clause Symbol) (Q : J → Clause Symbol)
     exact ⟨n, by rw [hg, hn]⟩
 
 
+
+namespace Tagged
+
+variable {Base : Type v}
+
+/-- A selected centre literal always has a complementary wire at
+its base port, in either polarity. The variable argument of the
+wire has a common instance with every centre argument. -/
+theorem complementary_variable_wire (a : Literal (ℕ × Base)) :
+    a.Complementary ⟨a.sign.flip, a.symbol, Term.var 0⟩ := by
+  exact ⟨fun h => Sign.flip_ne a.sign h.symm, rfl,
+    Term.var, (fun _ => a.arg), by simp [Term.subst_id]⟩
+
+theorem wire_input_partner (X Y : SignedInterface Base) {i j k : ℕ}
+    (hij : i ≠ j) (P : I → Clause (ℕ × Base)) (x : I)
+    (hP : ∀ a, Item.literal a ∈ P x →
+      SignedInterface.HomBound (X.tagged i) (Y.tagged j) a.symbol a.sign)
+    (a : Literal (ℕ × Base)) (ha : Item.literal a ∈ P x)
+    (hs : a.symbol ∈ (Y.tagged j).ports) :
+    ∃ b d, (wireClause Y j k b)[0]? = some (Item.literal d) ∧
+      a.Complementary d ∧ d.arg = Term.var 0 := by
+  have hm := (SignedInterface.mem_tagged_ports Y j a.symbol).1 hs
+  let b : {b // b ∈ Y.ports} := ⟨a.symbol.2, hm.2⟩
+  have hsign : a.sign = Y.sign b := by
+    rcases (SignedInterface.tagged_homBound_iff X Y i j a.symbol a.sign).1 (hP a ha) with
+      ⟨ht, _⟩ | ⟨_, h⟩
+    · exact False.elim (hij (ht.symm.trans hm.1))
+    · obtain ⟨_, h⟩ := h
+      exact h.symm
+  have hhead : a.symbol = (j, b.1) := Prod.ext hm.1 rfl
+  refine ⟨b, ⟨a.sign.flip, a.symbol, .var 0⟩, ?_, complementary_variable_wire a, rfl⟩
+  rw [hsign, hhead]
+  rfl
+
+theorem wire_output_partner (X Y : SignedInterface Base) {i j k : ℕ}
+    (hjk : j ≠ k) (P : I → Clause (ℕ × Base)) (x : I)
+    (hP : ∀ a, Item.literal a ∈ P x →
+      SignedInterface.HomBound (X.tagged j) (Y.tagged k) a.symbol a.sign)
+    (a : Literal (ℕ × Base)) (ha : Item.literal a ∈ P x)
+    (hs : a.symbol ∈ (X.tagged j).ports) :
+    ∃ b d, (wireClause X i j b)[1]? = some (Item.literal d) ∧
+      a.Complementary d ∧ d.arg = Term.var 0 := by
+  have hm := (SignedInterface.mem_tagged_ports X j a.symbol).1 hs
+  let b : {b // b ∈ X.ports} := ⟨a.symbol.2, hm.2⟩
+  have hsign : a.sign = (X.sign b).flip := by
+    rcases (SignedInterface.tagged_homBound_iff X Y j k a.symbol a.sign).1 (hP a ha) with
+      ⟨_, h⟩ | ⟨ht, _⟩
+    · obtain ⟨_, h⟩ := h
+      exact h.symm
+    · exact False.elim (hjk (hm.1.symm.trans ht))
+  have hhead : a.symbol = (j, b.1) := Prod.ext hm.1 rfl
+  refine ⟨b, ⟨a.sign.flip, a.symbol, .var 0⟩, ?_, complementary_variable_wire a, rfl⟩
+  rw [hsign, Sign.flip_flip, hhead]
+  rfl
+
+/-- Every ordinary typed source has an accepted expansion against
+the input ends of its target wires. -/
+theorem exists_wire_input_star (X Y : SignedInterface Base) {i j k : ℕ}
+    (hij : i ≠ j) (hjk : j ≠ k) (P : I → Clause (ℕ × Base)) (x : I)
+    (hP : ∀ a, Item.literal a ∈ P x →
+      SignedInterface.HomBound (X.tagged i) (Y.tagged j) a.symbol a.sign) :
+    ∃ L, (expandStar x L 0).Accepted (Sum.elim P (wireClause Y j k))
+      (fun s => s ∈ (Y.tagged j).ports) .closed :=
+  exists_accepted_star P (wireClause Y j k) _ x 0
+    (wire_input_partner X Y hij P x hP)
+    (fun b p a hp hs => wire_selected_input_position Y hjk b (k := p) (a := a) hp hs)
+
+/-- Every ordinary typed source has an accepted expansion against
+the output ends of its source wires. -/
+theorem exists_wire_output_star (X Y : SignedInterface Base) {i j k : ℕ}
+    (hij : i ≠ j) (hjk : j ≠ k) (P : I → Clause (ℕ × Base)) (x : I)
+    (hP : ∀ a, Item.literal a ∈ P x →
+      SignedInterface.HomBound (X.tagged j) (Y.tagged k) a.symbol a.sign) :
+    ∃ L, (expandStar x L 1).Accepted (Sum.elim P (wireClause X i j))
+      (fun s => s ∈ (X.tagged j).ports) .closed :=
+  exists_accepted_star P (wireClause X i j) _ x 1
+    (wire_output_partner X Y hjk P x hP)
+    (fun b p a hp hs => wire_selected_output_position X hij b (k := p) (a := a) hp hs)
+
+end Tagged
+
 end SeriesAtOne
 end Contraction
