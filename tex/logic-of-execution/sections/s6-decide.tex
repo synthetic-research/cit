@@ -446,11 +446,19 @@ a_n = \sum_{|m| = n} \frac{w^m \, |\mathrm{Acc}(V_m)|}{m!}.
 % status: by hand, proof in the paper
 
 \begin{proof}
-Apply Lemma ``Orbits'' of \PaperII, part~(3), with trivial groups, so that
-its group $H_m$ has the order $m!$, to the function on interactions that
-is $w(\Gamma)$ on the accepted ones and $0$ on the others. It is constant
-on classes, as isomorphisms keep acceptance and weights, and $w(\Gamma) =
-w^m$ when $V_\Gamma = V_m$.
+The bijections of $V_m$ that keep indices form a group of order $m!$, which
+acts on the interactions with the set of instances $V_m$: a bijection $g$
+carries each link $\{(\gamma, r), (\gamma', r')\}$ to $\{(g \gamma, r),
+(g \gamma', r')\}$. It is an isomorphism onto the image, whose equations
+are those of the interaction with the variables of each instance $\gamma$
+renamed as those of $g \gamma$; so the action keeps acceptance.
+Renumbering the instances of each index, every class with $m_j$ instances
+of each index $j$ has representatives with the set of instances $V_m$; two
+of them are isomorphic exactly when they lie in one orbit; and the
+stabiliser of $\Gamma$ is $\Aut\Gamma$. So the class of $\Gamma$ has
+$m!/|\Aut\Gamma|$ representatives in $\mathrm{Acc}(V_m)$, and the sum of
+$1/|\Aut\Gamma|$ over these classes is $|\mathrm{Acc}(V_m)|/m!$. Each of
+them has the weight $w^m$.
 \end{proof}
 
 \begin{lemma}[Upper bound]\label{lem:upper-bound}
@@ -771,8 +779,9 @@ has two, $\mval$ is infinite, or transcendental of the form $a - \frac12
 cycles, with or without (H), its lifts make the coefficients grow like a
 positive power of the factorial, and $\mval(\xi) = \infty$ for every $\xi
 > 0$. Without (H),
-unification carries a computation along a path, and the first two tests
-are undecidable, at the levels of Proposition~\ref{prop:undecidable}.
+unification carries a computation along a path, and the tests of
+finiteness and of uniqueness are undecidable, at the levels of
+Proposition~\ref{prop:undecidable}.
 Throughout, a clause has as many instances in a class as the class needs:
 execution copies clauses, and the measurement counts the copies. Whether a
 series itself can be copied and discarded coherently is the question of
