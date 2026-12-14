@@ -150,6 +150,7 @@ noncomputable def symmetryPorts (X Y : SignedInterface B) :
     rw [Equiv.symm_apply_apply, T.tensorPort_sign, T.tensorPort_sign]
     cases c <;> rfl
 
+omit [DecidableEq B] in
 private theorem emptyPortElim (b : (SignedInterface.empty : SignedInterface B).Port) : False :=
   Finset.notMem_empty _ b.2
 
@@ -264,10 +265,10 @@ theorem symmetry_arrow_involutive (X Y : SignedInterface B) :
 
 
 
+omit [DecidableEq B] in
 /-- The embedded structural family is the original indexed family
 with just its literal heads embedded. The source indices and unit
 weights are unchanged. -/
-omit [DecidableEq B] in
 theorem _root_.Contraction.SeriesAtOne.PortIso.embedded_series
     {X Y : SignedInterface B} (e : PortIso X Y) (g : B ↪ B) (i j : ℕ) :
     embeddedSeries (liftPortEmbedding g) (e.series i j) =
