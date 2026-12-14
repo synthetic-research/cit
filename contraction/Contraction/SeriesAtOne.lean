@@ -712,8 +712,7 @@ theorem assignmentClass_eq_iff_orbit (Q : κ → Clause Symbol) (A : Symbol → 
     (hγ : γ.Accepted Q A .closed) (x y : Assignments f γ) :
     assignmentClass f Q A γ hγ y = assignmentClass f Q A γ hγ x ↔
       y ∈ MulAction.orbit (InstanceIso γ γ) x := by
-  rw [eq_comm, assignmentClass_eq_iff_transport, MulAction.mem_orbit_iff]
-  rfl
+  rw [eq_comm, assignmentClass_eq_iff_transport, MulAction.mem_orbit_iff] <;> rfl
 
 theorem realize_autCard_stabilizer (x : Assignments f γ) :
     InstanceIso.autCard (realize f γ x) =
@@ -757,6 +756,78 @@ theorem card_assignment_fibre_mul (Q : κ → Clause Symbol) (A : Symbol → Pro
   rw [← MulAction.index_stabilizer, mul_comm, Subgroup.card_mul_index]
 
 end OrbitCounting
+
+/-- Reading the representative of a native execution class preserves
+the weight of a chosen accepted realization. -/
+theorem assignmentClass_weight (f : ι → κ) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (γ : TranscendentalSyntax.Interaction κ)
+    (hγ : γ.Accepted Q A .closed) (w : ι → ℝ≥0∞)
+    (x : Assignments f γ) :
+    interactionWeight w (Execution.rep (Q ∘ f) A .closed
+      (assignmentClass f Q A γ hγ x).1) = ∏ n, w (x n).1 := by
+  let hx := realize_accepted f Q A γ hγ x
+  have he := Execution.isomorphic_rep (Q ∘ f) A .closed (realize f γ x) hx
+  obtain ⟨e⟩ := (isomorphic_iff_nonempty_instanceIso
+    (linksAtInstances_of_admissible hx.admissible)
+    (linksAtInstances_of_admissible (Execution.rep_accepted (Q ∘ f) A .closed _).admissible)).1 he
+  exact (interactionWeight_eq e).trans (realize_weight f γ w x)
+
+theorem assignmentClass_autCard (f : ι → κ) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (γ : TranscendentalSyntax.Interaction κ)
+    (hγ : γ.Accepted Q A .closed) (x : Assignments f γ) :
+    InstanceIso.autCard (Execution.rep (Q ∘ f) A .closed
+      (assignmentClass f Q A γ hγ x).1) =
+      InstanceIso.autCard (realize f γ x) :=
+  InstanceIso.autCard_eq_of_isomorphic
+    (linksAtInstances_of_admissible (realize_accepted f Q A γ hγ x).admissible)
+    (linksAtInstances_of_admissible (Execution.rep_accepted (Q ∘ f) A .closed _).admissible)
+    (Execution.isomorphic_rep (Q ∘ f) A .closed _ (realize_accepted f Q A γ hγ x))
+
+/-- The weighted sum over all refined classes above a fixed collapsed
+class equals the unrestricted sum over vertex assignments divided by
+the order of the skeleton automorphism group.
+
+This is the weighted orbit identity itself. The source-index map
+need not be surjective, and empty assignment spaces are allowed. -/
+theorem tsum_assignmentClass_weight (f : ι → κ) (Q : κ → Clause Symbol)
+    (A : Symbol → Prop) (γ : TranscendentalSyntax.Interaction κ)
+    (hγ : γ.Accepted Q A .closed) (w : ι → ℝ≥0∞) :
+    (∑' c : {c : Execution (Q ∘ f) A .closed //
+      collapseClass f Q A c = Execution.mk Q A .closed γ hγ},
+      groupoidWeight w (Execution.rep (Q ∘ f) A .closed c.1)) =
+    (∑' x : Assignments f γ, ∏ n, w (x n).1) /
+      (InstanceIso.autCard γ : ℝ≥0∞) := by
+  classical
+  let Y := {c : Execution (Q ∘ f) A .closed //
+    collapseClass f Q A c = Execution.mk Q A .closed γ hγ}
+  let q : Assignments f γ → Y := assignmentClass f Q A γ hγ
+  let p : Y → ℝ≥0∞ := fun c =>
+    interactionWeight w (Execution.rep (Q ∘ f) A .closed c.1)
+  let a : Y → ℕ := fun c =>
+    InstanceIso.autCard (Execution.rep (Q ∘ f) A .closed c.1)
+  letI (c : Y) : Finite {x : Assignments f γ // q x = c} :=
+    finite_assignment_fibre f γ Q A hγ c
+  letI (c : Y) : Fintype {x : Assignments f γ // q x = c} := Fintype.ofFinite _
+  have hn (c : Y) : Fintype.card {x : Assignments f γ // q x = c} ≠ 0 := by
+    obtain ⟨x, hx⟩ := assignmentClass_surjective f Q A γ hγ c
+    haveI : Nonempty {x : Assignments f γ // q x = c} := ⟨⟨x, hx⟩⟩
+    exact Nat.ne_of_gt Fintype.card_pos
+  have hc (c : Y) : Fintype.card {x : Assignments f γ // q x = c} * a c =
+      InstanceIso.autCard γ := by
+    obtain ⟨x, hx⟩ := assignmentClass_surjective f Q A γ hγ c
+    subst c
+    change Fintype.card {y : Assignments f γ // q y = q x} *
+      InstanceIso.autCard (Execution.rep (Q ∘ f) A .closed (q x).1) = _
+    rw [← Nat.card_eq_fintype_card, assignmentClass_autCard f Q A γ hγ x]
+    exact card_assignment_fibre_mul f γ Q A hγ x
+  calc
+    _ = ∑' c : Y, p c / (a c : ℝ≥0∞) := rfl
+    _ = (∑' x : Assignments f γ, p (q x)) / (InstanceIso.autCard γ : ℝ≥0∞) :=
+      tsum_weighted_fibres q p a (InstanceIso.autCard γ) hn hc
+    _ = _ := by
+      have he : ∀ x : Assignments f γ, p (q x) = ∏ n, w (x n).1 :=
+        assignmentClass_weight f Q A γ hγ w
+      rw [tsum_congr he]
 
 end SourceRefinement
 
