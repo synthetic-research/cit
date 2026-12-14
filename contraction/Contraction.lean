@@ -62,3 +62,4 @@ import Contraction.SeriesAtOneSnakeReverse
 import Contraction.SeriesAtOneRigid
 import Contraction.SeriesAtOneSurvival
 import Contraction.SeriesAtOneCentre
+import Contraction.SeriesAtOneConstantProbes
