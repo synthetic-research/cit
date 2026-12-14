@@ -253,6 +253,144 @@ theorem k_then_db [DecidableEq B] (y : B) :
   constant_then_drop y (ground y) (Or.inr rfl)
 
 
+
+/-- A single-link constant assignment is principal: only the
+selected variable is constrained. This can be reused with any
+number of surviving occurrences of that variable. -/
+theorem principal_ground_assignment (y : B) (n : ℕ) :
+    FiniteUnification.Principal [(ground y,Term.var n)]
+      (fun m => if m = n then ground y else .var m) := by
+  constructor
+  · intro e he
+    simp only [List.mem_singleton] at he
+    subst e
+    change ground y = (if n = n then ground y else .var n)
+    rw [if_pos rfl]
+  · intro ρ hρ
+    refine ⟨ρ,?_⟩
+    intro m
+    by_cases hm : m = n
+    · subst m
+      rw [if_pos rfl]
+      exact (hρ _ (List.mem_singleton_self _)).symm
+    · rw [if_neg hm]
+      rfl
+
+/-- The residual expected on both sides of the constant-copy
+equation. The input variable is independent of both outputs. -/
+def constantCopyClause (T : TensorPorts B) (y : B) (i j : ℕ) :
+    Clause (ℕ × B) :=
+  [.literal ⟨.neg,(i,y),.var 0⟩,
+   .literal ⟨.pos,(j,T.left y),ground y⟩,
+   .literal ⟨.pos,(j,T.right y),ground y⟩]
+
+/-- The left side of the comonoid morphism equation: one
+constant wire followed by an ordinary copy. -/
+theorem execute_constant_copy [DecidableEq B] (T : TensorPorts B) (y : B) :
+    execute (oneClause (constantClause y 0 1) + oneClause (copyClause T y 1 2))
+      (fun s => s ∈ ((Y y).tagged 1).ports) =
+      oneClause (constantCopyClause T y 0 2) := by
+  let P : PUnit.{v+1} → Clause (ℕ × B) := fun _ => constantClause y 0 1
+  let Q : PUnit.{v+1} → Clause (ℕ × B) := fun _ => copyClause T y 1 2
+  let A : (ℕ × B) → Prop := fun s => s ∈ ((Y y).tagged 1).ports
+  let L : List (ℕ × PUnit.{v+1}) := [(1,PUnit.unit)]
+  let δ := expandStar PUnit.unit L 0
+  have hpos (j : PUnit.{v+1}) (p : ℕ) (a : Literal (ℕ × B))
+      (ha : (Q j)[p]? = some (Item.literal a)) (hs : A a.symbol) : p = 0 := by
+    have hlt := (List.getElem?_eq_some_iff.1 ha).1
+    change p < 3 at hlt
+    have hp : p = 0 ∨ p = 1 ∨ p = 2 := by omega
+    rcases hp with rfl | rfl | rfl
+    · rfl
+    · change some (Item.literal ⟨.pos,(2,T.left y),.var 0⟩) = some (Item.literal a) at ha
+      cases ha
+      exact False.elim ((by decide : (2 : ℕ) ≠ 1) (congrArg Prod.fst ((probe_cut_iff y 1 _).1 hs)))
+    · change some (Item.literal ⟨.pos,(2,T.right y),.var 0⟩) = some (Item.literal a) at ha
+      cases ha
+      exact False.elim ((by decide : (2 : ℕ) ≠ 1) (congrArg Prod.fst ((probe_cut_iff y 1 _).1 hs)))
+  have hcover (p : ℕ) (a : Literal (ℕ × B))
+      (ha : (P PUnit.unit)[p]? = some (Item.literal a)) (hs : A a.symbol) :
+      ∃ n : Fin L.length, (L[n.val]).1 = p := by
+    have hlt := (List.getElem?_eq_some_iff.1 ha).1
+    change p < 2 at hlt
+    have hp : p = 0 ∨ p = 1 := by omega
+    rcases hp with rfl | rfl
+    · change some (Item.literal ⟨.neg,(0,y),.var 0⟩) = some (Item.literal a) at ha
+      cases ha
+      exact False.elim ((by decide : (0 : ℕ) ≠ 1) (congrArg Prod.fst ((probe_cut_iff y 1 _).1 hs)))
+    · exact ⟨⟨0,by decide⟩,rfl⟩
+  let a : Fin L.length → Literal (ℕ × B) := fun _ => ⟨.pos,(1,y),ground y⟩
+  let b : Fin L.length → Literal (ℕ × B) := fun _ => ⟨.neg,(1,y),.var 0⟩
+  have hδ : δ.Accepted (Sum.elim P Q) A .closed := by
+    apply expandStar_accepted P Q A PUnit.unit L 0 a b
+    · intro n m _
+      apply Fin.ext
+      have hn := n.isLt
+      have hm := m.isLt
+      change n.val < 1 at hn
+      change m.val < 1 at hm
+      omega
+    · intro n
+      have hn : n = ⟨0,by decide⟩ := Fin.ext (by have h := n.isLt; change n.val < 1 at h; omega)
+      subst n
+      rfl
+    · intro n
+      rfl
+    · intro n
+      exact (probe_cut_iff y 1 _).2 rfl
+    · intro n
+      exact ⟨by decide,rfl,Term.var,fun _ => ground y,rfl⟩
+    · intro n
+      rfl
+    · exact hcover
+    · exact hpos
+  let μ : Nat → Term (ℕ × B) := fun n =>
+    if n = slot 1 0 then ground y else .var n
+  have hμ : FiniteUnification.Principal (δ.equations (Sum.elim P Q)) μ :=
+    principal_ground_assignment y (slot 1 0)
+  have hr : Configuration.mk (δ.resolvent (Sum.elim P Q)) =
+      Configuration.mk (constantCopyClause T y 0 2) := by
+    rw [residual_configuration_principal _ δ μ hμ]
+    have hn : slot 0 0 ≠ slot 1 0 := fun h => (by decide : (0 : ℕ) ≠ 1) (slot_injective h).1
+    have hres : δ.resolventWith (Sum.elim P Q) μ =
+        (constantCopyClause T y 0 2).map (Item.rename (slot 0)) := by
+      change [Item.literal ⟨.neg,(0,y),μ (slot 0 0)⟩,
+        Item.literal ⟨.pos,(2,T.left y),μ (slot 1 0)⟩,
+        Item.literal ⟨.pos,(2,T.right y),μ (slot 1 0)⟩] = _
+      rw [show μ (slot 0 0) = .var (slot 0 0) from if_neg hn,
+        show μ (slot 1 0) = ground y from if_pos rfl]
+      rfl
+    rw [hres,slot_configuration]
+  apply execute_oneClause_star (constantClause y 0 1) Q A 0
+  · intro a b ha hb _
+    exact Tagged.tagged_bound_not_complementary (Y y) (Y y) (by decide : (0 : ℕ) ≠ 1)
+      a b (constant_bound y 0 1 a ha) (constant_bound y 0 1 b hb)
+  · intro i j a b ha hb _
+    exact Tagged.tagged_bound_not_complementary (Y y) (T.tensorObj (Y y) (Y y))
+      (by decide : (1 : ℕ) ≠ 2) a b (copy_bound T y 1 2 a ha) (copy_bound T y 1 2 b hb)
+  · exact hpos
+  · intro j
+    exact ⟨0,⟨.neg,(1,y),.var 0⟩,rfl,(probe_cut_iff y 1 _).2 rfl⟩
+  · intro j j' a b _ _ _
+    exact Subsingleton.elim j j'
+  · exact δ
+  · exact hδ
+  · exact hr
+
+theorem k_then_delta [DecidableEq B] (T : TensorPorts B) (y : B) :
+    (Tagged.compose (k y) (delta T y)).1 = oneClause (constantCopyClause T y 0 1) := by
+  change portSeries (Tagged.tagPerm Tagged.returnPerm)
+    (execute (oneClause (constantClause y 0 1) +
+      portSeries (Tagged.tagPerm Tagged.stepPerm) (oneClause (copyClause T y 0 1)))
+      (fun s => s ∈ ((Y y).tagged 1).ports)) = _
+  rw [oneClause_transport]
+  change portSeries (Tagged.tagPerm Tagged.returnPerm)
+    (execute (oneClause (constantClause y 0 1) + oneClause (copyClause T y 1 2))
+      (fun s => s ∈ ((Y y).tagged 1).ports)) = _
+  rw [execute_constant_copy,oneClause_transport]
+  rfl
+
+
 end ConstantProbes
 end SeriesAtOne
 end Contraction
