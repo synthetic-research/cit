@@ -488,6 +488,75 @@ theorem slotLeafSubst_principal_of_links {I : Type u} {L : Type w}
     simpa [hbarg l, Term.rename] using h.symm
 
 
+
+/-- For a classified accepted star, each ordinary selected position
+provides its literal, and the leaf provides a literal with argument
+var 0. This yields an explicit principal substitution for the
+entire native equation list, including the case of no selected
+positions. -/
+theorem leafCut_principal {I : Type u} {J : Type w} {Symbol : Type v}
+    (P : I → Clause Symbol) (Q : J → Clause Symbol) (A : Symbol → Prop)
+    (k c : ℕ) {δ : TranscendentalSyntax.Interaction (I ⊕ J)}
+    (h : δ.Accepted (Sum.elim P Q) A .closed)
+    (hc : IsCentre δ c)
+    (hstar : ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n))
+    (hcross : ∀ l ∈ δ.links, (IsCentre δ l.1.inst ∧ ¬ IsCentre δ l.2.inst) ∨
+      (IsCentre δ l.2.inst ∧ ¬ IsCentre δ l.1.inst))
+    (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k)
+    (harg : ∀ j a, (Q j)[k]? = some (Item.literal a) → a.arg = Term.var 0) :
+    ∃ μ : Nat → Term Symbol,
+      FiniteUnification.Principal (δ.equations (Sum.elim P Q)) μ ∧
+      (∀ x : Item Symbol, (x.rename (slot c)).subst μ = x.rename (slot c)) ∧
+      ∀ p : CentrePosition P Q A δ c, ∀ a : Literal Symbol,
+        δ.literal (Sum.elim P Q) ⟨c, p.1⟩ = some a →
+        μ (slot (centreLeafEquiv P Q A k c h hc hstar hcross hpos p).1 0) =
+          a.arg.rename (slot c) := by
+  classical
+  let E := centreLeafEquiv P Q A k c h hc hstar hcross hpos
+  let number := fun p : CentrePosition P Q A δ c => (E p).1.val
+  let a := fun p : CentrePosition P Q A δ c => Classical.choose p.2
+  have ha (p : CentrePosition P Q A δ c) :
+      δ.literal (Sum.elim P Q) ⟨c, p.1⟩ = some (a p) :=
+    (Classical.choose_spec p.2).1
+  have hl (p : CentrePosition P Q A δ c) : δ.Linked ⟨c, p.1⟩ ⟨number p, k⟩ :=
+    centreLeafEquiv_linked P Q A k c h hc hstar hcross hpos p
+  have hleaf (p : CentrePosition P Q A δ c) :
+      ∃ b : Literal Symbol, δ.literal (Sum.elim P Q) ⟨number p, k⟩ = some b ∧
+        b.arg = Term.var 0 := by
+    obtain ⟨a', b, ha', hb, hs, _⟩ :=
+      (linksMatch_of_admissible h.admissible).literals_of_linked (hl p)
+    obtain ⟨j, hj, hitem⟩ :=
+      Interaction.item_eq_some.1 (Interaction.literal_eq_some.1 hb)
+    cases j with
+    | inl j =>
+      have hn : ¬ IsCentre δ (number p) :=
+        ((hstar (number p) (E p).1.isLt).resolve_left (E p).2).1
+      exact False.elim (hn ⟨j, hj⟩)
+    | inr j => exact ⟨b, hb, harg j b hitem⟩
+  let b := fun p => Classical.choose (hleaf p)
+  have hb (p : CentrePosition P Q A δ c) :=
+    (Classical.choose_spec (hleaf p)).1
+  have hbarg (p : CentrePosition P Q A δ c) :=
+    (Classical.choose_spec (hleaf p)).2
+  have hinj : Function.Injective number := by
+    intro p q he
+    apply E.injective
+    exact Subtype.ext (Fin.ext he)
+  have haway (p : CentrePosition P Q A δ c) : number p ≠ c := (E p).2
+  let μ := leafSubst (slotLeafRhs number c (fun p => (a p).arg))
+  refine ⟨μ, ?_, ?_, ?_⟩
+  · exact slotLeafSubst_principal_of_links (Sum.elim P Q) δ c k number
+      (fun p => p.1) a b hinj haway ha hb hbarg
+      (centreLeafEquiv_links P Q A k c h hc hstar hcross hpos) hl
+  · exact slotLeafSubst_fixes_centre number c (fun p => (a p).arg) haway
+  · intro p a' ha'
+    have he : a p = a' := Option.some.inj ((ha p).symm.trans ha')
+    change μ (slot (number p) 0) = a'.arg.rename (slot c)
+    unfold μ leafSubst
+    rw [slotLeafRhs_at number c (fun p => (a p).arg) hinj p, he]
+    rfl
+
+
 namespace Tagged
 
 variable {Base : Type v} {I : Type u}
