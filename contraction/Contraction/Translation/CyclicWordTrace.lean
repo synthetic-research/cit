@@ -273,7 +273,7 @@ theorem valueAtOne_hide_finite_iff_spectralRadius [Fintype ι]
     [Fintype (State (· ∈ alphabet) H)] [DecidableEq (State (· ∈ alphabet) H)] :
     valueAtOne (seriesAugmentation (hide ℝ A P.programme)) < ⊤ ↔
       spectralRadius ℂ
-        ((Trace.adjacency (Step R (· ∈ alphabet) H) P.weight).map Complex.ofRealRingHom) < 1 := by
+        ((Trace.adjacency (Step R (· ∈ alphabet) H) P.weight).map Complex.ofRealHom) < 1 := by
   classical
   refine (valueAtOne_hide_finite_iff_trace P A p R hp hP hd hw alphabet H
     f c hc hf b hfit hr).trans ?_
