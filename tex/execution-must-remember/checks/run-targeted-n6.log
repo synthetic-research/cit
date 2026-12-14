@@ -1,0 +1,3 @@
+{'run': 200, 'A not in B': 114, 'staged classes': 3322, 'three-stage classes': 2005, 'genuinely staged classes': 1447, 'genuinely staged, |Aut| > 1': 959, 'genuinely staged, instance of X_A with a group': 1071}
+failures 0
+exit 0 seconds 41
