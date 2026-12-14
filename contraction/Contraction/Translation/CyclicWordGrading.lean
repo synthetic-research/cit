@@ -158,11 +158,12 @@ theorem degreewise_weight_by_length [Finite ι] [Field k] [CharZero k]
     ext w
     change w ∈ (wordsOfDegree P A m).filter (fun w => w.val.length = n) ↔ _
     simp only [Finset.mem_filter, mem_wordsOfDegree P A hd, mem_wordsOfLength, and_comm]
-  rw [hf, Finset.sum_div]
+  rw [hf]
+  simp only [div_eq_mul_inv, Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro w hw
   have hl := (mem_wordsOfLength P.clause (· ∈ A) n w).mp (Finset.mem_filter.mp hw).1
-  simp only [mass, hl]
+  simp only [mass, hl, div_eq_mul_inv]
 
 
 /-- The original weighted execution, augmented at the empty
