@@ -101,7 +101,12 @@ theorem no_copying_lifts (y : ℕ × B) (Q : Comon P) (A : P)
   apply LiftingObstruction.no_universal_lifts U c (dropHom y) (constantHom y) a f
   · change Tagged.compose (k y) (Tagged.compose (db y) (zeroPoint A)) =
       Tagged.compose (d y) (zeroPoint A)
-    rw [← Tagged.compose_assoc,k_then_db]
+    calc
+      Tagged.compose (k y) (Tagged.compose (db y) (zeroPoint A)) =
+          Tagged.compose (Tagged.compose (k y) (db y)) (zeroPoint A) :=
+        (Tagged.compose_assoc (k y) (db y) (zeroPoint A)).symm
+      _ = Tagged.compose (d y) (zeroPoint A) :=
+        congrArg (fun v => Tagged.compose v (zeroPoint A)) (k_then_db y)
   · intro u h heq he
     have hh : Tagged.compose (k y) h.hom = Tagged.compose (d y) u.hom :=
       congrArg Comon.Hom.hom heq
