@@ -74,8 +74,24 @@ in $\Kar(\Prog)$.
   idempotents, which fix points and tests; so they act on points and
   tests as relabellings, as those of $\Prog$ do.
 \end{itemize}
-By~(1), the tight types on interfaces, with their tensor products, duals
-and units, are those of $\CatT$. \qed
+So the definitions of Section~\ref{sec:types} give the categories
+$\CatC(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and $\CatT(\Kar(\Prog))$, and
+Theorem~\ref{thm:interval-formulas}(3) makes the last two
+$*$-autonomous, with the structure maps of $\Kar(\Prog)$. For \compat\
+types, over $\Prog$ or over $\Kar(\Prog)$, the points of both bracketings
+of $A \ctp B \ctp C$ are the sums $u + v + w$, and their tests agree by
+currying (Proposition~\ref{prop:compatible-maps}(2), with $C^*$ for $C$),
+as $B^* \ctm C^* = (B \ctp C)^*$; the tests $\CatC(A, B^*)$ of $A \ctp B$
+are symmetric in $A$ and $B$; and the unit law is
+Proposition~\ref{prop:compatible-maps}(3). For maps $f \colon A \to A'$
+and $g \colon B \to B'$, $f + g$ is a map $A \ctp B \to A' \ctp B'$:
+$(f + g) \circ (u + v) = f \circ u + g \circ v$, and, by staging, a test
+$z$ of $A' \ctp B'$ meets $f + g$ and a point $u$ of $A$ in the test $(z
+\circ (f \circ u)) \circ g$ of $B$, and likewise for a point of $B$. So
+the structure maps of $\Prog$ and of $\Kar(\Prog)$ make the \compat\ types
+symmetric monoidal, and currying makes them closed. By~(1), the types of
+each kind on interfaces, with their tensor products, duals and units, are
+those of $\CatC$, $\CatI$ and $\CatT$. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{prop:no-products}}\label{copying:app-no-products}
@@ -87,13 +103,38 @@ independent parts and staging give
 \[
   g \circ (f + s) = (g + s) \circ f = g \circ f + s;
 \]
-this holds for every scalar $s$. Let $(R, \varphi)$ be an object of
-$\mathbf{C}$, with $\varphi = \mathrm{id}_R$ if $\mathbf{C} = \Prog$.
+this holds for every scalar $s$.
 
-(1) Let $\sy a \notin R$ be a symbol with the sign $+$. By the identity
-above, $\varphi \circ \zs$ and $\varphi \circ \zs + [\sy a^-(y)]$ are
-morphisms $\{\sy a\} \to (R, \varphi)$, and they differ, as $\varphi
-\circ \zs$ has no literal on $\sy a$. So $(R, \varphi)$ is not terminal.
+(1) \emph{In $\Prog$.} The points $\zs$ and $\emptyconf$ of an interface
+$Z$ differ, so $Z$ is not terminal. Suppose that $Z$, with the
+projections $f \colon Z \to R$ and $g \colon Z \to S$, is a product of
+interfaces $R$ and $S$. Let $\bar u$ be the point of $R$ with the weight
+$\infty$ at every configuration that lies on $R$, and $\bar v$ the point
+of $S$ with the weight $\infty$ at every configuration that lies on $S$.
+So $u \le \bar u$ for every point $u$ of $R$, and $\bar u(\emptyconf) =
+\infty$; likewise for $\bar v$. Take points $u_1$ and $u_2$ of $Z$ with
+\[
+  f \circ u_1 = \bar u, \qquad g \circ u_1 = \zs, \qquad f \circ u_2 =
+  \zs, \qquad g \circ u_2 = \bar v.
+\]
+By Lemma~\ref{lem:surviving}(1), a clause of $u_1$ without literals would
+keep its weight in $g \circ u_1 = \zs$; so $u_1$ has none, and likewise
+$u_2$. Let $u := u_1 + u_2$. By monotonicity, $f \circ u \ge f \circ u_1
+= \bar u$, so $f \circ u = \bar u$, and likewise $g \circ u = \bar v$. By
+the identity above,
+\[
+  f \circ (u + \emptyconf) = \bar u + \emptyconf = \bar u, \qquad g \circ
+  (u + \emptyconf) = \bar v + \emptyconf = \bar v.
+\]
+But $u(\emptyconf) = 0$ and $(u + \emptyconf)(\emptyconf) = 1$: the
+points $u$ and $u + \emptyconf$ of $Z$ differ and have the same
+projections, a contradiction.
+
+\emph{In $\Kar(\Prog)$.} Let $(R, \varphi)$ be an object, and $\sy a
+\notin R$ a symbol with the sign $+$. By the identity above, $\varphi
+\circ \zs$ and $\varphi \circ \zs + [\sy a^-(y)]$ are morphisms $\{\sy
+a\} \to (R, \varphi)$, and they differ, as $\varphi \circ \zs$ has no
+literal on $\sy a$. So $(R, \varphi)$ is not terminal.
 
 Suppose that $(R, \varphi)$, with the tests $x$ and $x'$, is a product of
 the unit with itself. Then $u \mapsto (x \circ u, x' \circ u)$ is a
@@ -112,33 +153,106 @@ s = \zs$, and as weights are nonnegative, $x \circ r = x' \circ r =
 \zs$. So every point $r + s$ is sent to $(s, s)$, and $(\zs,
 \emptyconf)$ is not reached, a contradiction.
 
-(2) The scalar $\infty \cdot \emptyconf$ is a test of $R$, so $x :=
-(\infty \cdot \emptyconf) \circ \varphi$ is a test of $(R, \varphi)$. For
-every point $u$ of $(R, \varphi)$, $x \circ u = (\infty \cdot \emptyconf)
-\circ u$ is $\infty \cdot \emptyconf$ plus the clauses of $u$ without
-literals, with their weights, by the identity above and
-Lemma~\ref{lem:surviving}(2). Its
-coefficient of $\emptyconf$ is $\infty$, so $\foc$ rejects it. Hence
-$\pol(\true) = \false$, and $\ival{\false}{\false} = ((R, \varphi),
-\false, \true)$ is a tight type. Every morphism $(R, \varphi) \to (S,
-\psi)$ of $\mathbf{C}$ is a map from it to every tight type on $(S,
-\psi)$, as the point condition holds trivially
-(Theorem~\ref{thm:intervals}(4)). If a tight type on $(S, \psi)$ were
-terminal, there would therefore be exactly one morphism $(R, \varphi) \to
-(S, \psi)$ for every $(R, \varphi)$, and $(S, \psi)$ would be terminal in
-$\mathbf{C}$. If tight types $A$ and $A'$ on the unit had a product on
-$(S, \psi)$, with the projections $x$ and $x'$, then for every $(R,
-\varphi)$ and all morphisms $f$, $f'$ from $(R, \varphi)$ to the unit,
-which are maps from $\ival{\false}{\false}$ to $A$ and to $A'$, exactly
-one morphism $h \colon (R, \varphi) \to (S, \psi)$ would have $x \circ h
-= f$ and $x' \circ h = f'$; so $(S, \psi)$ would be a product of the unit
-with itself in $\mathbf{C}$. Both contradict~(1).
+(2) At such a focus, $\pol(\true) = \cl(\false) = \false$ on the points
+of $I$, so $B := \ival{\false}{\false} = (I, \false, \true)$ is a \tgt\
+type, and hence also an \intv\ and a \compat\ type. Every point $u$ of an
+interface $R$ is a map from $B$ to every type $(R, U, X)$: the point
+condition is vacuous, and $X \circ u \le \true$. Suppose that a type on
+$Z$, with the projections $f$ and $g$, is a product of types on $R$ and
+on $S$ in $\CatC$, $\CatI$ or $\CatT$. The product property for the maps
+from $B$ makes $u \mapsto (f \circ u, g \circ u)$ a bijection from the
+points of $Z$ onto the pairs of points of $R$ and of $S$. The argument
+of~(1) in $\Prog$ uses nothing else, so it applies. Likewise, a terminal
+type on $Z$ would make $\zs$ the only point of $Z$, but $\emptyconf$ is
+another.
 
-Finally, $(R, \varphi) \mapsto (R, \varphi)^*$ and $A \mapsto A^*$, the
-identity on series, are isomorphisms from these categories to their
-opposites, which fix the unit and map the tight types on the unit to
-tight types on the unit; so initial objects and coproducts would give
-terminal objects and products. \qed
+(3) Let $(R, \varphi)$ be an object of $\Kar(\Prog)$. The scalar $\infty
+\cdot \emptyconf$ is a test of $R$, so $(\infty \cdot \emptyconf) \circ
+\varphi$ is a test of $(R, \varphi)$. It meets every point $u$ of $(R,
+\varphi)$ in $(\infty \cdot \emptyconf) \circ u$, which is $\infty \cdot
+\emptyconf$ plus the clauses of $u$ without literals, with their weights,
+by the identity above and Lemma~\ref{lem:surviving}(2). Its coefficient
+of $\emptyconf$ is $\infty$, so $\foc$ rejects it. Hence $\pol(\true) =
+\false$, and $\ival{\false}{\false} = ((R, \varphi), \false, \true)$ is
+a \tgt\ type. Every morphism $(R, \varphi) \to (S, \psi)$ is a map from
+it to every \tgt\ type on $(S, \psi)$, as the point condition holds
+trivially (Theorem~\ref{thm:intervals}(4)). If a \tgt\ type on $(S,
+\psi)$ were terminal, there would therefore be exactly one morphism $(R,
+\varphi) \to (S, \psi)$ for every $(R, \varphi)$, and $(S, \psi)$ would
+be terminal in $\Kar(\Prog)$. If \tgt\ types $A$ and $A'$ on the unit had
+a product on $(S, \psi)$, with the projections $x$ and $x'$, then for
+every $(R, \varphi)$ and all morphisms $f$, $f'$ from $(R, \varphi)$ to
+the unit, which are maps from $\ival{\false}{\false}$ to $A$ and to
+$A'$, exactly one morphism $h \colon (R, \varphi) \to (S, \psi)$ would
+have $x \circ h = f$ and $x' \circ h = f'$; so $(S, \psi)$ would be a
+product of the unit with itself in $\Kar(\Prog)$. Both contradict~(1).
+
+Finally, $R \mapsto R^*$, $(R, \varphi) \mapsto (R, \varphi)^*$ and $A
+\mapsto A^*$, the identity on series, are isomorphisms from these
+categories to their opposites (Definition~\ref{def:types},
+Theorem~\ref{thm:intervals}(3), Lemma~\ref{lem:karoubi}). They map
+interfaces to interfaces, fix the unit, and map the types on the unit to
+types on the unit; so initial objects and coproducts would give terminal
+objects and products. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{prop:no-quotient-products}}\label{copying:app-no-quotient}
+% ---------------------------------------------------------------------------
+
+If $f \sim f'$ and $g \sim g'$, then $g \circ f \sim g \circ f' \sim g'
+\circ f'$; so the classes compose, and $\Prog/{\sim}$ is a category. We
+use the identity, the monotonicity and the points $\bar u$ and $\bar v$
+of the proof of Proposition~\ref{prop:no-products}.
+
+\emph{What the two foci see.} Let $u$ be a point of an interface $S$,
+and read the scalar $\emptyconf$ as a test of $S$. By the identity, with
+the empty test $\zs$ of $S$,
+\[
+  \emptyconf \circ u = \zs \circ u + \emptyconf,
+\]
+where $\zs \circ u$ is the sum of the clauses of $u$ without literals,
+with their weights (Lemma~\ref{lem:surviving}(2)). So $\Fe(\emptyconf
+\circ u)$ holds exactly when $u$ has no clause without literals; and, as
+$(\emptyconf \circ u)(\emptyconf) = u(\emptyconf) + 1 > 0$,
+$\FGoI(\emptyconf \circ u)$ fails exactly when $u(\emptyconf) = \infty$.
+If $u \sim u'$, then $\emptyconf \circ u \sim \emptyconf \circ u'$, and
+the hypothesis on the two foci gives: $u$ has no clause without literals
+exactly when $u'$ has none, and $u(\emptyconf) = \infty$ exactly when
+$u'(\emptyconf) = \infty$.
+
+\emph{Products.} Suppose that $Z$, with $[f]$ and $[g]$, is a product of
+interfaces $R$ and $S$ in $\Prog/{\sim}$, and take points $u_1$ and $u_2$
+of $Z$ with
+\[
+  f \circ u_1 \sim \bar u, \qquad g \circ u_1 \sim \zs, \qquad f \circ
+  u_2 \sim \zs, \qquad g \circ u_2 \sim \bar v.
+\]
+As $\zs$ has no clause without literals, neither has $g \circ u_1$, and
+by Lemma~\ref{lem:surviving}(1) neither has $u_1$; likewise $u_2$. As
+$\bar u(\emptyconf) = \infty$, $(f \circ u_1)(\emptyconf) = \infty$, and
+likewise $(g \circ u_2)(\emptyconf) = \infty$. Let $u := u_1 + u_2$. By
+monotonicity, $(f \circ u)(\emptyconf) = (g \circ u)(\emptyconf) =
+\infty$, so by the identity
+\[
+  f \circ (u + \emptyconf) = f \circ u + \emptyconf = f \circ u, \qquad g
+  \circ (u + \emptyconf) = g \circ u + \emptyconf = g \circ u.
+\]
+But the empty test of $Z$ meets $u$ in $\zs$, as $u$ has no clause
+without literals, and $u + \emptyconf$ in $\emptyconf$; $\Fe$ tells these
+scalars apart, so $u \not\sim u + \emptyconf$. The classes $[u] \ne [u +
+\emptyconf]$ have the same projections, a contradiction.
+
+\emph{Terminal objects.} The empty test of an interface $Z$ meets its
+points $\zs$ and $\emptyconf$ in $\zs$ and $\emptyconf$, which $\Fe$
+tells apart; so $[\zs] \ne [\emptyconf]$, and $Z$ is not terminal.
+
+\emph{Duals.} Exchange points and tests: use the tests of $R$ and $S$
+with the weight $\infty$ at every configuration that lies on $R^*$ and on
+$S^*$ in place of $\bar u$ and $\bar v$, the point $\emptyconf$ in place
+of the test $\emptyconf$, and the empty point in place of the empty test.
+Lemma~\ref{lem:surviving} and the identity hold on both sides of a
+composite, so the same steps show that $\Prog/{\sim}$ has no initial
+object, and that no two interfaces have a coproduct in it. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{lem:cartesian}}\label{copying:app-cartesian}
@@ -434,12 +548,12 @@ b\}, \symm(\emptyset))$. \qed
 
 By Lemma~\ref{lem:packing}(4) and~(1), $\hat\varphi \circ \pk_R(u) =
 \pk_R(u)$ for every point $u$ of $(R, \varphi)$, so $\pk_R(u)$ is a point
-of ${!(R, \varphi)}$, and ${!A}$ is a tight type. By transfer
+of ${!(R, \varphi)}$, and ${!A}$ is a \tgt\ type. By transfer
 (Lemma~\ref{lem:transfer}) and Theorem~\ref{thm:intervals}(4), a morphism
-$f$ is a map from a tight type $\ival{\cl(W)}{\cl(W)}$ to a tight type
+$f$ is a map from a \tgt\ type $\ival{\cl(W)}{\cl(W)}$ to a \tgt\ type
 $\ival{V}{V}$ as soon as $f \circ W \le V$; so it suffices to apply the
 structure maps to generators of the points of their sources. The points
-of $A \tp A_2$, for a tight type $A_2 = \ival{V}{V}$ on $(S, \psi)$, are
+of $A \tp A_2$, for a \tgt\ type $A_2 = \ival{V}{V}$ on $(S, \psi)$, are
 $\cl(U + V)$, and by stability (Proposition~\ref{prop:lattice}(1)) those
 of ${!A} \tp {!A_2}$ are $\cl(\pk_R(U) + \pk_S(V))$; the points
 $\pol(\foc) = \cl\eqto{\zs}$ of $\unitp$ are generated by $\zs$
@@ -472,12 +586,12 @@ of ${!A} \tp {!A}$, as $\pk_R(u)$ is a point of ${!A}$; $\pk_{R'}(g
 \circ u)$ of ${!A'}$, as $g \circ u$ is a point of $A'$; $\pk_{R \otimes
 S}(u + v)$ of ${!(A \tp A_2)}$, as $u + v$ is a point of $A \tp A_2$; and
 $\zs = \pk_\emptyset(\zs)$ of ${!\unitp}$. So the structure maps are maps
-of tight types. The forgetful
+of \tgt\ types. The forgetful
 functor is faithful and preserves the $*$-autonomous structure
 (Lemma~\ref{lem:karoubi}), so the equations that define a linear
-exponential comonad hold for tight types because they hold in
+exponential comonad hold for \tgt\ types because they hold in
 $\Kar(\Prog)$; and a morphism of coalgebras between free coalgebras of
-tight types is one in $\Kar(\Prog)$, hence a morphism of comonoids. \qed
+\tgt\ types is one in $\Kar(\Prog)$, hence a morphism of comonoids. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{prop:not-cofree}(1)}\label{copying:app-not-cofree}
@@ -590,83 +704,89 @@ monoidal closed, as it is compact closed (Lemma~\ref{lem:karoubi}). \qed
 \subsubsection{Proof of Proposition~\ref{prop:no-cofree}}\label{copying:app-no-cofree}
 % ---------------------------------------------------------------------------
 
-(1) The accepted interactions of an execution and their automorphisms do
-not depend on the weights of the clauses, which enter the weight of each
-class through a product. With the weight $1$ in place of $\infty$, each
-composite below is a composite with wires, which relabel
-(Theorem~\ref{thm:prog}), or one of the composites of the proof of
-Proposition~\ref{prop:not-cofree}(1), and has one class, of weight $1$.
-With the weights $\infty$, that class has an instance of
-$\varphi_\infty$, of $\infty \cdot \drp$ or of $\infty \cdot \cpy$, and
-$1 \cdot \infty = \infty \cdot \infty = \infty$; so the composite is the
-one with the weight $1$, multiplied by $\infty$. This gives
+(1) \emph{Composites with $\rst$.} We show
 \begin{leftdisplay}
-&\varphi_\infty \circ \varphi_\infty = \varphi_\infty, \qquad \drp \circ
-  \varphi_\infty = (\infty \cdot \drp) \circ \varphi_\infty = \infty
-  \cdot \drp,\\
-&\cpy \circ \varphi_\infty = (\infty \cdot \cpy) \circ \varphi_\infty =
-  (\varphi_\infty \otimes \varphi_\infty) \circ (\infty \cdot \cpy) =
-  \infty \cdot \cpy.
+&\drp \circ \rst = [\sy a^-(\nil)] \circ \rst = \drp,\\
+&\cpy \circ \rst = (\rst \otimes \rst) \circ \cpy = [\sy a^-(y),\ \sy
+  a'^{\,+}(\nil),\ \sy a''^{\,+}(\nil)].
 \end{leftdisplay}
-The counit laws of $\mathbb{A}_\infty$, in which the identity of $(\{\sy
-a\}, \varphi_\infty)$ is $\varphi_\infty$, give $\infty \cdot
-\mathrm{id}_{\{\sy a\}} = \varphi_\infty$; both sides of its
-coassociativity give $\infty \cdot [\sy a^-(y), \sy a_1^+(y), \sy
-a_2^+(y), \sy a_3^+(y)]$; and its symmetry, a relabelling composed with
-$\varphi_\infty \otimes \varphi_\infty$, keeps $\infty \cdot \cpy$. So
-$(\{\sy a\}, \varphi_\infty)$ is an object, $\infty \cdot \drp$, $\infty
-\cdot \cpy$ and $\varphi_\infty \colon (\{\sy a\}, \varphi_\infty) \to
-\{\sy a\}$ are morphisms of $\Kar(\Prog)$, $\mathbb{A}_\infty$ is a
-commutative comonoid, and the display makes $\varphi_\infty$ a morphism of
-comonoids.
+In each composite, every instance has exactly one literal on the executed
+interface, except an instance of $\cpy$ in $(\rst \otimes \rst) \circ
+\cpy$, which has one on each of the two executed copies of $\sy a$; and
+links join literals of $\rst$ to literals of the other series. So the
+only class is one instance of each clause composed, two of $\rst$ in
+$(\rst \otimes \rst) \circ \cpy$, linked at the executed literals. Its
+equations equate a variable with $\nil$ or with a variable, or $\nil$
+with $\nil$, so it is solvable; its weight is $1$, its only automorphism
+is the identity (Lemma~\ref{lem:free-action}), and its residual is the
+one displayed. So $\rst$ is a morphism of comonoids from $\mathbb{A}$ to
+itself.
 
-(2) Let $\Psi = (S, \psi)$ be an object, and suppose that a commutative
-comonoid $(\Phi, \omega, \delta)$, with $\Phi = (Q, \varphi)$, and a
-morphism $f \colon \Phi \to \Psi$ have the universal property for these
-three comonoids.
-
-\emph{Two morphisms with the same composite with $\varphi_\infty$.} The
-object $\Psi$ has the point $v := \psi \circ \zs$, as $\psi \circ \psi =
-\psi$. Composites over $I$ are sums (staging), so
+\emph{Two lifts.} Let $\Psi = (S, \psi)$, with $\psi = \mathrm{id}_S$ in
+$\Prog$, and suppose that a commutative comonoid $(\Phi, \omega,
+\delta)$, with $\Phi = (Q, \varphi)$, and a morphism $f \colon \Phi \to
+\Psi$ have the universal property for the unit comonoid and
+$\mathbb{A}$. The series $v := \psi \circ \zs$ is a point of $\Psi$, as
+$\psi \circ \psi = \psi$, and it lies on $S$. Let $u$ be the morphism of
+comonoids from the unit comonoid with $f \circ u = v$. The counit $\drp$
+of $\mathbb{A}$ is a morphism of comonoids to the unit comonoid, as the
+counit of every commutative comonoid is, and composites over $I$ are
+sums; so $g := u \circ \drp = u + \drp$ is a morphism of comonoids from
+$\mathbb{A}$ with $f \circ g = v + \drp$. The series $v \circ [\sy
+a^-(\nil)] = v + [\sy a^-(\nil)]$ is a morphism from $\{\sy a\}$ to
+$\Psi$; let $g'$ be the morphism of comonoids from $\mathbb{A}$ with $f
+\circ g' = v + [\sy a^-(\nil)]$. Then $g' \circ \rst$ is a morphism of
+comonoids from $\mathbb{A}$, with
 \[
-  h := v \circ \drp = \drp + v, \qquad h' := v \circ (\infty \cdot \drp)
-  = \infty \cdot \drp + v
+  f \circ g' \circ \rst = v \circ [\sy a^-(\nil)] \circ \rst = v \circ
+  \drp = f \circ g.
 \]
-are morphisms $\{\sy a\} \to \Psi$. They differ at $[\sy a^-(y)]$, where
-$v$, a series on $S$, vanishes: $h$ has the weight $1$ there and $h'$ the
-weight $\infty$. By~(1), $h \circ \varphi_\infty = v \circ (\drp \circ
-\varphi_\infty) = h'$ and $h' \circ \varphi_\infty = v \circ ((\infty
-\cdot \drp) \circ \varphi_\infty) = h'$.
+By uniqueness for $\mathbb{A}$, $g' \circ \rst = g = u + \drp$. As $u$
+lies on $Q$, $(g' \circ \rst)(\drp) = 1$.
 
-\emph{Their lifts.} Let $u$ be the morphism of comonoids from $((I, \zs),
-\zs, \zs)$ with $f \circ u = v$. The counit $\drp$ is a morphism of
-comonoids from $\mathbb{A}$ to $((I, \zs), \zs, \zs)$, as the counit of
-every commutative comonoid is, so $g := u \circ \drp = \drp + u$ is a
-morphism of comonoids from $\mathbb{A}$ with $f \circ g = h$. Let $g'$ be
-the morphism of comonoids from $\mathbb{A}$ with $f \circ g' = h'$.
-By~(1), $g \circ \varphi_\infty$ and $g' \circ \varphi_\infty$ are
-morphisms of comonoids from $\mathbb{A}_\infty$, and $f \circ g \circ
-\varphi_\infty = h \circ \varphi_\infty = h' = h' \circ \varphi_\infty =
-f \circ g' \circ \varphi_\infty$. By uniqueness for $\mathbb{A}_\infty$,
-$g \circ \varphi_\infty = g' \circ \varphi_\infty$.
+\emph{The classes of $g' \circ \rst$.} The literal of $\rst$ on the
+executed copy of $\sy a$ is positive, and the literals of $g'$ there are
+negative. In a connected accepted interaction, each instance of $\rst$ is
+therefore linked to exactly one literal of an instance of a clause of
+$g'$, and no two instances of $\rst$ are linked to each other. So it
+consists of one instance of a clause $E$ of $g'$ and one instance of
+$\rst$ at each of the literals $\sy a^-(t_1), \dots, \sy a^-(t_d)$ of $E$
+on $\sy a$. Its equations are the $t_i \eqd \nil$, and its residual is
+$E$ without these literals, under the unifier, together with the literals
+$\sy a^-(y_1), \dots, \sy a^-(y_d)$ of the instances of $\rst$. So the
+residual is $\drp$ only if $d = 1$ and $E = [\sy a^-(t)]$, with $t$
+unifiable with $\nil$; and the weight of the class is positive exactly
+when $g'(E) > 0$. As $(g' \circ \rst)(\drp) = 1$, some such clause $E$
+has $g'(E) > 0$.
 
-\emph{Composing with $\varphi_\infty$.} For a morphism from $\{\sy a\}$ to
-$Q$, the accepted interactions of its composite with $\varphi_\infty$ and
-their automorphisms are those of its composite with $\mathrm{id}_{\{\sy
-a\}}$: one class for each of its clauses $E$, with the residual $E$, made
-of one instance of $E$ and one wire linked to each of the $d(E)$ literals
-of $E$ on $\sy a$ (Lemma~\ref{lem:free-action}). With the weight $\infty$
-on the wires, the composite has at $E$ the weight of $E$ multiplied by
-$\infty^{d(E)}$, where $\infty^0 = 1$. As $u$ has no literal on $\sy a$,
-$g \circ \varphi_\infty = \infty \cdot \drp + u$. Then $g' \circ
-\varphi_\infty = g \circ \varphi_\infty$ forces the clauses of $g'$
-without literals on $\sy a$ to be those of $u$, with their weights, and
-its only clause with a literal on $\sy a$ to be $[\sy a^-(y)]$: $g' =
-\lambda \, [\sy a^-(y)] + u$ for some $\lambda \in {]0, \infty]}$.
+\emph{The counit.} As $g'$ is a morphism of comonoids, $\omega \circ g'
+= \drp$. The clause $E$ has no literal on $Q$, so by
+Lemma~\ref{lem:surviving}(1), $(\omega \circ g')(E) \ge g'(E) > 0$. So
+$E$ is the clause of $\drp$: $t$ is a variable, $E = \drp$, and $g'(\drp)
+> 0$.
 
-\emph{The counit.} As $g'$ is a morphism of comonoids, $\omega \circ g' =
-\drp$. The series $\lambda \, [\sy a^-(y)]$ has no literal on $Q$, so by
-independent parts $\omega \circ g' = \lambda \, [\sy a^-(y)] + \omega
-\circ u = \lambda \, [\sy a^-(y)]$, as $\omega \circ u = \zs$. So
-$\lambda = 1$, $g' = g$, and $h' = f \circ g' = f \circ g = h$, a
-contradiction. \qed
+\emph{The contradiction.} By Lemma~\ref{lem:surviving}(1) again, $(f
+\circ g')(\drp) \ge g'(\drp) > 0$. But $f \circ g' = v + [\sy
+a^-(\nil)]$, where $v$ lies on $S$ and $[\sy a^-(\nil)]$ is not a
+renaming of $\drp$; so $(f \circ g')(\drp) = 0$. Hence no object of
+$\Prog$ or of $\Kar(\Prog)$ has a cofree commutative comonoid.
+
+(2) At such a focus, $\cl(\false) = \false$ on the points of $\{\sy a\}$,
+so $B := \ival{\false}{\false} = (\{\sy a\}, \false, \true)$ is a \tgt\
+type, and hence also an \intv\ and a \compat\ type, over $\Prog$ and over
+$\Kar(\Prog)$. Every morphism from $\{\sy a\}$ is a map from $B$ to every
+type on its target: the point condition is vacuous, and the tests of $B$
+are all the tests of $\{\sy a\}$. So $\drp$ and $[\sy a^-(\nil)]$, from
+$B$ to the unit, $\cpy$, from $B$ to the tensor of $B$ with itself, and
+$\rst \colon B \to B$ are maps. The structure maps of the categories of
+types are those of $\Prog$ and of $\Kar(\Prog)$
+(Theorem~\ref{thm:interval-formulas}(3), Lemma~\ref{lem:karoubi}(2)),
+and the forgetful functors are faithful. So $\mathbb{A}$, on $B$, is a
+commutative comonoid in each category of types, $\drp$ and $\rst$ are
+morphisms of comonoids, and the unit comonoid is the unit with $\zs$ and
+$\zs$. Let $v$ be a map from the unit to $\Psi$. Then $v \circ \drp$ and
+$v \circ [\sy a^-(\nil)]$ are maps from $B$, and the proof of~(1), with
+this $v$ in place of $\psi \circ \zs$, applies to the underlying
+morphisms. The unit has the map $\mathrm{id}_I = \zs$ from the unit, so
+it has no cofree commutative comonoid, and none of these categories is a
+Lafont category. \qed

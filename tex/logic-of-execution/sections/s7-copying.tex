@@ -10,6 +10,7 @@
 \providecommand{\lst}{\operatorname{list}}  % the term of a list of terms
 \providecommand{\cpy}{\mathrm{copy}}
 \providecommand{\drp}{\mathrm{drop}}
+\providecommand{\rst}{\mathrm{reset}}
 
 % ===========================================================================
 \section{Copying and discarding}\label{sec:copying}\label{sec:exponentials}
@@ -179,10 +180,12 @@ with $x \circ \varphi = x$; we write $\Point(R, \varphi)$ and $\Test(R,
   points and tests, and Lemmas~\ref{lem:polars} and~\ref{lem:transfer},
   Propositions~\ref{prop:lattice}, \ref{prop:closing}
   and~\ref{prop:compatible-maps}, and Theorems~\ref{thm:intervals}
-  and~\ref{thm:interval-formulas} hold for them. So the tight types on the
-  objects of $\Kar(\Prog)$ form a $*$-autonomous category
-  $\CatT(\Kar(\Prog))$; the tight types on interfaces form a full
-  subcategory, on which its structure is that of $\CatT$.
+  and~\ref{thm:interval-formulas} hold for them. So the \compat, \intv\
+  and \tgt\ types on the objects of $\Kar(\Prog)$ form symmetric monoidal
+  closed categories $\CatC(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and
+  $\CatT(\Kar(\Prog))$, the last two $*$-autonomous; the types on
+  interfaces form full subcategories, on which their structure is that of
+  $\CatC$, $\CatI$ and $\CatT$.
 \end{enumerate}
 \end{lemma}
 % status: by hand, proof in the paper
@@ -193,38 +196,78 @@ of an idempotent is one. The proofs of Sections~\ref{sec:observation}
 and~\ref{sec:types} compose points, tests and morphisms and use the
 compact closed structure; stability holds with the morphism $u \otimes
 \psi$ in place of $u \otimes \mathrm{id}_S$, as it sends a point $v$ of
-$(S, \psi)$ to $u + v$ (Appendix~\ref{copying:app-karoubi}). We write
-$\CatT(\Prog) := \CatT$.
+$(S, \psi)$ to $u + v$ (Appendix~\ref{copying:app-karoubi}).
 
 \begin{proposition}[No finite products]\label{prop:no-products}
-Let $\mathbf{C}$ be $\Prog$ or $\Kar(\Prog)$, with the unit $I$ or $(I,
-\zs)$.
+\leavevmode
 \begin{enumerate}
-\item $\mathbf{C}$ has no terminal object, and the unit has no product
-  with itself.
-\item Let $\foc$ be a focus such that $s(\emptyconf) < \infty$ whenever
+\item $\Prog$ has no terminal object, and no two interfaces have a
+  product. $\Kar(\Prog)$ has no terminal object, and its unit $(I, \zs)$
+  has no product with itself.
+\item Fix a focus at which $\false$ is closed on the points of $I$, as at
+  the five foci (Proposition~\ref{prop:closed-scalars}(1)). Then $\CatC$,
+  $\CatI$ and $\CatT$ have no terminal object, and no two types have a
+  product.
+\item Fix a focus $\foc$ such that $s(\emptyconf) < \infty$ whenever
   $\foc(s)$, as at $\Ffin$, $\Fone$, $\FGoI$ and $\Fe$. Then
-  $\CatT(\mathbf{C})$ has no terminal object, and no two tight types on
+  $\CatT(\Kar(\Prog))$ has no terminal object, and no two \tgt\ types on
   the unit have a product.
 \end{enumerate}
-Dually, these categories have no initial object, and no coproduct of the
-unit with itself, or of two tight types on the unit.
+Dually, none of these categories has an initial object, and the
+corresponding coproducts do not exist.
 \end{proposition}
 % status: by hand, proof in the paper
 
-A morphism $\{\sy a\} \to (R, \varphi)$ can always be given one more
-clause without literals on its target, such as $[\sy a^-(y)]$, so no
-object is terminal. In a product of the unit with itself, with the
-projections $x$ and $x'$, the points would correspond to the pairs of
-scalars. Adding to a point the scalar $s_\infty$, with the weight
-$\infty$ at each configuration without literals, absorbs both outcomes;
-so the points would be the $r + s$, for one point $r$ and all scalars
-$s$, and their pairs of outcomes $(x \circ r + s, x' \circ r + s)$ cannot
-be all pairs. Under the hypothesis on the focus, the test $(\infty \cdot \emptyconf) \circ
-\varphi$ rejects every point of $(R, \varphi)$, so every object carries
-the tight type $\ival{\false}{\false}$, from which every morphism is a
-map; a terminal tight type, or a product of tight types on the unit,
-would give one in $\mathbf{C}$ (Appendix~\ref{copying:app-no-products}).
+Adding a scalar to a morphism commutes with composition, and this
+decides~(1). In $\Prog$, let $\bar u$ and $\bar v$ be the greatest points
+of $R$ and $S$, with the weight $\infty$ at every configuration that lies
+on them. A product of $R$ and $S$ would have a point $u$ with the
+projections $\bar u$ and $\bar v$ and, by Lemma~\ref{lem:surviving}(1),
+no clause without literals. Then $u + \emptyconf$ is another point with
+the same projections, as $\bar u$ and $\bar v$ already have the weight
+$\infty$ at $\emptyconf$; and the points $\zs$ and $\emptyconf$ show that
+no interface is terminal. In $\Kar(\Prog)$, an idempotent with the
+weight $\infty$ at $\emptyconf$ absorbs the added $\emptyconf$, and other
+morphisms serve: one more clause $[\sy a^-(y)]$ on a morphism from $\{\sy
+a\}$, and, for the unit, the scalar with the weight $\infty$ at every
+configuration without literals. For~(2), every point of an interface is a
+map from the type $\ival{\false}{\false}$ on $I$, which has no points. So
+in a product of types, every pair of points of $R$ and $S$ would be the
+pair of projections of exactly one point, which the argument of~(1)
+excludes, and a terminal type would lie on an interface with only one
+point. For~(3), the test $(\infty \cdot \emptyconf) \circ \varphi$
+rejects every point of $(R, \varphi)$, so $\ival{\false}{\false}$ is a
+\tgt\ type on every object of $\Kar(\Prog)$, and a terminal \tgt\ type,
+or a product of \tgt\ types on the unit, would give one in $\Kar(\Prog)$
+(Appendix~\ref{copying:app-no-products}).
+
+Could products appear in a quotient of $\Prog$, which identifies
+morphisms and keeps the objects? A \emph{congruence} on $\Prog$ is an
+equivalence relation $\sim$ on each $\Prog(R, S)$ such that $g \circ f
+\circ h \sim g \circ f' \circ h$ whenever $f \sim f'$; the quotient
+$\Prog/{\sim}$ has the interfaces as objects and the classes $[f]$ as
+morphisms.
+
+\begin{proposition}[No products in a quotient]\label{prop:no-quotient-products}
+Let $\sim$ be a congruence on $\Prog$ such that, for all scalars $s \sim
+s'$, $\Fe(s)$ holds exactly when $\Fe(s')$ does, and $\FGoI(s)$ exactly
+when $\FGoI(s')$ does. Then $\Prog/{\sim}$ has no terminal object, and
+no two interfaces have a product in it. Dually, it has no initial
+object, and no two interfaces have a coproduct in it.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The two foci see what the argument for $\Prog$ needs. Read as a test, the
+scalar $\emptyconf$ meets a point $u$ in $\emptyconf$ plus the clauses of
+$u$ without literals. So $\Fe$ tells whether $u$ has such a clause, and
+$\FGoI$ whether $u(\emptyconf) = \infty$, and equivalent points agree on
+both. The argument then runs on representatives, and the empty test, at
+$\Fe$, tells $u$ from $u + \emptyconf$
+(Appendix~\ref{copying:app-no-quotient}). The proposition concerns the
+congruences that keep the objects of $\Prog$ and the verdicts of $\Fe$
+and $\FGoI$ on scalars, and its proof uses points with the weight
+$\infty$. It says nothing about quotients of the categories of types, or
+about constructions that add or remove objects.
 
 % ---------------------------------------------------------------------------
 \subsection{Series with one output}\label{copying:one-output}\label{def:one-output}
@@ -547,15 +590,15 @@ Proposition~\ref{prop:unit-exponential}(1) excludes only those with ${!I}
 \iso I$, and the one of Theorem~\ref{thm:exponential} lives on
 $\Kar(\Prog)$.
 
-The exponential lifts to tight types, whose points are generated by the
+The exponential lifts to \tgt\ types, whose points are generated by the
 packings of points. For a predicate $U$ on the points of $(R, \varphi)$,
 write $\pk_R(U)$ for the predicate on the points of ${!(R, \varphi)}$
 that is satisfied by the packings $\pk_R(u)$ of the points $u$ with
 $U(u)$.
 
 \begin{theorem}[Exponential types]\label{thm:exponential-types}
-Fix a focus. For a tight type $A = \ival{U}{U}$ on an object $(R,
-\varphi)$ of $\Kar(\Prog)$, let ${!A}$ be the tight type
+Fix a focus. For a \tgt\ type $A = \ival{U}{U}$ on an object $(R,
+\varphi)$ of $\Kar(\Prog)$, let ${!A}$ be the \tgt\ type
 \[
   {!A} := \bigl\langle \cl(\pk_R(U)), \cl(\pk_R(U)) \bigr\rangle \quad
   \text{on } {!(R, \varphi)}.
@@ -569,11 +612,11 @@ $*$-autonomous category with a linear exponential comonad.
 
 Packings of points are points of ${!(R, \varphi)}$, as $\hat\varphi \circ
 \pk_R(u) = \pk_R(\varphi \circ u) = \pk_R(u)$ by
-Lemma~\ref{lem:packing}(4) and~(1). Between tight types, a morphism is a
+Lemma~\ref{lem:packing}(4) and~(1). Between \tgt\ types, a morphism is a
 map as soon as it sends generators of the points of its source to points
 of its target, and the structure maps send generators to generators: for
-points $u$ of $A$ and $v$ of a tight type on $(S, \psi)$, and a map $g
-\colon A \to A'$ to a tight type on $(R', \varphi')$,
+points $u$ of $A$ and $v$ of a \tgt\ type on $(S, \psi)$, and a map $g
+\colon A \to A'$ to a \tgt\ type on $(R', \varphi')$,
 \begin{leftdisplay}
 &\der \circ \pk_R(u) = u, &&\weak \circ \pk_R(u) = \zs,\\
 &\dig \circ \pk_R(u) = \pk_{\{\sy b\}}(\pk_R(u)), &&\dup \circ \pk_R(u)
@@ -582,7 +625,7 @@ points $u$ of $A$ and $v$ of a tight type on $(S, \psi)$, and a map $g
   \pk_S(v)) = \pk_{R \otimes S}(u + v),
 \end{leftdisplay}
 and $m_I \circ \zs = \zs = \pk_\emptyset(\zs)$. The equations of a linear
-exponential comonad then hold for tight types because they hold in
+exponential comonad then hold for \tgt\ types because they hold in
 $\Kar(\Prog)$ (Appendix~\ref{copying:app-exponential-types}).
 
 The generators $\pk_R(u) = {!u} \circ m_I$ play the part of Hyland and
@@ -713,76 +756,93 @@ Theorem~\ref{thm:exponential}(1), read on comonoids by~(1)
 
 The comonoids of $\mathbf{M}$ have the counit $\zs$, and by
 Proposition~\ref{prop:not-cofree} no comonoid with this counit is cofree.
-In fact no commutative comonoid of $\Kar(\Prog)$ is cofree. For a series
-$\sigma$, let $\infty \cdot \sigma$ be $\sigma$ with every weight
-multiplied by $\infty$: it has the clauses of $\sigma$, each with the
-weight $\infty$.
+In fact no commutative comonoid of $\Prog$ or of $\Kar(\Prog)$ is cofree,
+and weights $1$ show it. Besides $\drp$ and $\cpy$, the proof uses the
+test $[\sy a^-(\nil)]$ of $\{\sy a\}$, which discards only the argument
+$\nil$, and the morphism that replaces every argument by $\nil$,
+\[
+  \rst := [\sy a^-(y), \sy a'^{\,+}(\nil)] \colon \{\sy a\} \to \{\sy
+  a\},
+\]
+with its target relabelled to $\sy a'$.
 
 \begin{proposition}[No cofree comonoids]\label{prop:no-cofree}
 Let $\sy a$, $\drp$, $\cpy$ and $\mathbb{A}$ be as in
-Proposition~\ref{prop:not-cofree}, and $\varphi_\infty := \infty \cdot
-\mathrm{id}_{\{\sy a\}}$.
+Proposition~\ref{prop:not-cofree}.
 \begin{enumerate}
-\item $\varphi_\infty \circ \varphi_\infty = \varphi_\infty$, and
-  $\mathbb{A}_\infty := ((\{\sy a\}, \varphi_\infty), \infty \cdot \drp,
-  \infty \cdot \cpy)$ is a commutative comonoid of $\Kar(\Prog)$, with a
-  morphism of comonoids $\varphi_\infty \colon \mathbb{A}_\infty \to
-  \mathbb{A}$.
-\item For every object $\Psi$ of $\Kar(\Prog)$, no commutative comonoid
-  with a morphism to $\Psi$ is cofree on $\Psi$: the universal property
-  already fails for the three comonoids $((I, \zs), \zs, \zs)$,
-  $\mathbb{A}$ and $\mathbb{A}_\infty$. So $\Kar(\Prog)$ is not a Lafont
-  category.
+\item For every object $\Psi$ of $\Prog$ or of $\Kar(\Prog)$, no
+  commutative comonoid with a morphism to $\Psi$ is cofree on $\Psi$: the
+  universal property already fails for the unit comonoid $((I, \zs), \zs,
+  \zs)$ and for $\mathbb{A}$. So neither $\Prog$ nor $\Kar(\Prog)$ is a
+  Lafont category.
+\item Fix a focus at which $\false$ is closed on the points of every
+  interface, as at the five foci. Then the same holds in $\CatC$, $\CatI$
+  and $\CatT$, and in $\CatC(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and
+  $\CatT(\Kar(\Prog))$, for every type $\Psi$ with a map from the unit.
+  So none of these categories is a Lafont category.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
 
-Composing with $\varphi_\infty$ multiplies by $\infty$ the weight of
-every clause with a literal on $\sy a$. For the point $v := \psi \circ
-\zs$ of $\Psi = (S, \psi)$, the morphisms $\drp + v$ and $\infty \cdot
-\drp + v$ from $\{\sy a\}$ to $\Psi$ differ, and agree after composing
-with $\varphi_\infty$. Their lifts to a cofree comonoid, from
-$\mathbb{A}$, would therefore agree after composing with
-$\varphi_\infty$, by uniqueness for $\mathbb{A}_\infty$; this leaves them
-free to differ only in the weight of $[\sy a^-(y)]$, which the counit
-then fixes, and the two lifts, hence the two morphisms, would be equal
+Composed with $\rst$, both $\drp$ and $[\sy a^-(\nil)]$ give $\drp$, and
+$\rst$ is a morphism of comonoids from $\mathbb{A}$ to itself. Suppose
+that $(\Phi, \omega, \delta)$, with $f \colon \Phi \to \Psi$, is cofree,
+let $v$ be a point of $\Psi$, such as $\psi \circ \zs$ for $\Psi = (S,
+\psi)$, and let $u$ be its lift from the unit comonoid. The lift $g'$ of
+$v + [\sy a^-(\nil)]$, composed with $\rst$, lifts $v + \drp$, so by
+uniqueness it is $u + \drp$, which has the clause $\drp$ with the weight
+$1$. Each class of $g' \circ \rst$ is one instance of a clause of $g'$
+with an instance of $\rst$ at each of its literals on $\sy a$; so $g'$
+has a clause $[\sy a^-(t)]$, which the counit law $\omega \circ g' =
+\drp$ makes $\drp$. By Lemma~\ref{lem:surviving}(1) this clause survives
+in $f \circ g'$, but $f \circ g' = v + [\sy a^-(\nil)]$ has no clause
+$\drp$. In the categories of types, every morphism from $\{\sy a\}$ is a
+map from the type $\ival{\false}{\false}$ on it, which carries
+$\mathbb{A}$, and the same computation applies
 (Appendix~\ref{copying:app-no-cofree}).
 
-The proof uses the weight $\infty$, and $\mathbb{A}_\infty$ lies on an
-object of $\Kar(\Prog)$ that is not an object of $\Prog$. So
-Proposition~\ref{prop:no-cofree} says nothing about $\Prog$ itself, in
-which not every idempotent splits
-(Proposition~\ref{prop:unit-exponential}(2)), nor about categories with
-finite weights, nor about the categories of tight types over
-$\Kar(\Prog)$.
-
-At the unit and at the interfaces, the obstruction is already a scalar.
-The dimension $\infty \cdot \emptyconf$ of a nonempty interface
-(Remark~\ref{rem:dimension}) is idempotent, and $\mathbb{I}_\infty :=
-((I, \infty \cdot \emptyconf), \infty \cdot \emptyconf, \infty \cdot
-\emptyconf)$ is a commutative comonoid. Adding $\infty \cdot \emptyconf$
-identifies the distinct points $\zs$ and $\emptyconf$ of the unit and of
-each interface $S$, but not the morphisms of comonoids $u_0$ and $u_1$
-from the unit comonoid over them, into a comonoid $(\Phi, \omega,
-\delta)$ with a morphism to $S$: as $\omega \circ u_i = \zs$, the counit
-of the unit comonoid, Lemma~\ref{lem:surviving}(1) leaves them no clause
-without literals. So their composites $u_0 + \infty \cdot \emptyconf$ and
-$u_1 + \infty \cdot \emptyconf$ with the counit of $\mathbb{I}_\infty$
-are distinct morphisms of comonoids from $\mathbb{I}_\infty$ over one
-morphism, and uniqueness fails.
+\begin{remark}[Natural lifts]\label{rem:natural-lifts}
+The proof uses uniqueness only to identify $g' \circ \rst$ with $u \circ
+\drp$, so lifts chosen naturally lead to the same contradiction. Let
+$(\Phi, \omega, \delta)$ be a commutative comonoid with a morphism $f
+\colon \Phi \to \Psi$, and suppose that to each morphism $h$ from the
+unit comonoid or from $\mathbb{A}$ to $\Psi$ is assigned a morphism of
+comonoids $\tilde h$ into $(\Phi, \omega, \delta)$ with $f \circ \tilde h
+= h$, such that
+\[
+  \widetilde{h \circ \drp} = \tilde h \circ \drp, \qquad \widetilde{h
+  \circ \rst} = \tilde h \circ \rst
+\]
+whenever these composites are defined. For a point $v$ of $\Psi$, $u :=
+\tilde v$ has $\widetilde{v \circ \drp} = u \circ \drp$, and $g' :=
+\widetilde{v \circ [\sy a^-(\nil)]}$ has
+\[
+  g' \circ \rst = \widetilde{v \circ [\sy a^-(\nil)] \circ \rst} =
+  \widetilde{v \circ \drp} = u \circ \drp;
+\]
+the rest of the proof applies to $g'$. So no choice of lifts is natural
+along $\drp$ and $\rst$, and the universal property does not fail through
+uniqueness alone. As $\Kar(\Prog)$ has a linear exponential comonad and
+no cofree commutative comonoid, this does not decide whether $\Prog$ has
+a linear exponential comonad.
+\end{remark}
 
 \paragraph{What was learned.} A series with one output is copied by the
 sum of two wires and discarded by $\zs$; a clause without output survives
 discarding, and the outputs of a clause with several are distributed
 among the copies. The series with one output form a cartesian category,
-and $\Prog$ has no finite products, not even after splitting idempotents,
-as a composition never removes a clause without literals on the interface
-that it executes. Packing gives every series one output, and the
-symmetriser that averages over the orders of the outputs is an
-idempotent. Once it splits, packing is a right adjoint, and the comonad it
-induces is a linear exponential comonad, on $\Kar(\Prog)$ and on its
-tight types at every focus. It is cofree relative to the comonoids of the
-series with one output, and with the weight $\infty$ no commutative
-comonoid of $\Kar(\Prog)$ is cofree. Section~\ref{sec:limitations} places
-these results among related work and open problems, among them whether
-$\Prog$ itself has a linear exponential comonad.
+but $\Prog$ has no finite products, nor has a quotient of it that keeps
+two foci, and in $\Kar(\Prog)$ the unit has no product with itself: a
+composition never removes a clause without literals on the interface
+that it executes, and adding a scalar commutes with composition. Packing
+gives every series one output, and the symmetriser that averages over
+the orders of the outputs is an idempotent. Once it splits, packing is a
+right adjoint, and the comonad it induces is a linear exponential
+comonad, on $\Kar(\Prog)$ and on its \tgt\ types at every focus. It is
+cofree relative to the comonoids of the series with one output, but no
+commutative comonoid of $\Prog$ or of $\Kar(\Prog)$ is cofree, already
+with all weights $1$, and at the five foci no type with a map from the
+unit has a cofree commutative comonoid either. Whether $\Prog$ itself
+has a linear exponential comonad remains open;
+Section~\ref{sec:limitations} places these results among related work
+and open problems.
