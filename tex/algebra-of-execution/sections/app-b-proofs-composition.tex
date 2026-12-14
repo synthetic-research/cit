@@ -1,2 +1,619 @@
-% Part C writes this file.
-% A subsection of Appendix B (proofs), for this part's sections, if needed.
+% Part C: Appendix B.3, the proofs moved out of Section 5.
+% ---------------------------------------------------------------------------
+\subsection{Proofs for Section~\ref{sec:composition}}\label{composition:proofs}
+% ---------------------------------------------------------------------------
+
+Throughout, $R$ is a fixed requirement set, and free and forced pairs,
+links and edges are relative to it.
+
+\subsubsection{Where the full regime comes from}\label{composition:app-regimes}
+
+\begin{proof}[Proof of Lemma~\ref{lem:regimes-source}]
+(1) Let $\{\ell, \ell'\}$ be an edge of $\Graph_B[L]$, and
+$\ell' = o[\theta]$ with $o \in O$. Then $\ell$ is complementary to
+$o[\theta]$, hence to $o$ by Lemma~\ref{lem:descent}, and
+$\ell \in \Req(O)$. The same holds for $\ell'$, with the roles exchanged.
+(2) Relative to $O \cup L$, a label of $L$ on $B$ is required when it has a
+partner in $O$ or in $L$. A partner in $L$ is an edge of $\Graph_B[L]$; so
+in the full regime it adds nothing, and the two requirements agree.
+Conversely, if they agree, let $\{\ell, \ell'\}$ be an edge of
+$\Graph_B[L]$. Each end has a partner in $L$, the other end, so it is
+required relative to $O \cup L$, hence relative to $O$.
+\end{proof}
+
+\subsubsection{Contractions selected by labels}\label{composition:app-selected}
+
+\begin{proof}[Proof of Lemma~\ref{lem:selected}]
+(1) This is the proof of Proposition~\ref{prop:laws}(1), read pair by
+pair. Let $K$ be a labelled configuration. By Lemma~\ref{lem:stages}, a
+pair $Q$ of $\ctr{K}{P}$ is a pair of $K$ disjoint from $P$, with the same
+labels, solvable in $\ctr{K}{P}$ exactly when $\{P, Q\}$ is solvable in
+$K$, and then $\ctr{(\ctr{K}{P})}{Q} = \ctr{K}{\{P, Q\}}$. Whether a pair
+is selected by $\Phi$ or by $\Psi$ is read on its labels, which contraction
+keeps. So
+\begin{leftdisplay}
+\D_\Psi \D_\Phi K = \sum_{(P, Q)} \ctr{K}{\{P, Q\}},
+\end{leftdisplay}
+over the ordered pairs of disjoint pairs $P$ and $Q$ of $K$ whose labels
+form an edge in $\Phi$ and an edge in $\Psi$ respectively, with
+$\{P, Q\}$ solvable; and $\D_\Phi \D_\Psi K$ is the same sum, with $Q$
+contracted first.
+
+(2) Let $P$ be a pair that $\D_\Phi$ contracts. Contracting it removes its
+two occurrences and keeps the labels of the others. Neither removed
+occurrence is required on $B$: if the edge of $P$ is free, neither label
+lies in $R$, and otherwise its symbol lies outside $B$, so neither
+occurrence is on $B$. So the occurrences required on $B$ are the same in
+$\ctr{K}{P}$ as in $K$, and, as in the proof of
+Proposition~\ref{prop:laws}(2), $\D_\Phi$ maps the configurations that
+$\cp_{B,R}$ keeps to combinations of such configurations, and the others to
+combinations of others.
+
+The last sentence follows by linearity: $\D_B$, $\Dforced_B$ and each
+$\Dfree_{\{f\}}$ are operators $\D_\Phi$, the edges of $\Dfree_{\{f\}}$ are
+all free, and on a configuration the sum that defines $\Dfree_\tau$ is
+finite.
+\end{proof}
+
+\subsubsection{Staging adds multiplicities}%
+\label{composition:app-thm-multiplicities}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multiplicities}]
+Write $\cp_B := \cp_{B,R}$ and $\E_m := \E_{m,R}$, and let
+$V := \Img_{|m|,R}$, the span of the labelled configurations with no
+occurrence required on $|m|$. The operators act coefficientwise, so it is
+enough to compare them on $\Lam$.
+\begin{enumerate}
+\item \emph{Forced pairs vanish on $V$.} A forced pair on a symbol
+  $f \in |m|$ has an end whose label lies in $R$ and is on $f$, and that
+  end is required on $|m|$. A configuration in $V$ has no such end, so
+  $\Dforced_{\{f\}}$ vanishes on $V$ for every $f \in |m|$.
+\item \emph{What keeps $V$.} By Lemma~\ref{lem:selected}(2), $\cp_{|m|}$
+  commutes with $\Dfree_{\{f\}}$ for every $f$, and with
+  $\Dforced_{\{f\}}$ for every $f \notin |m|$. So these operators map $V$,
+  the image of $\cp_{|m|}$, into itself.
+\item \emph{The second stage on $V$.} Let
+  $\D' := \Dforced_{|m'| \setminus |m|} + \Dfree_{m'}$. By step~1,
+  $\D_{m',R} = \Dforced_{|m'|} + \Dfree_{m'}$ agrees with $\D'$ on $V$,
+  and by step~2, $\D'$ maps $V$ into itself. So $\D_{m',R}^k = \D'^k$ on
+  $V$ for every $k$, and $e^{\D_{m',R}} = e^{\D'}$ on $V$.
+\item \emph{Moving the projection.} By Lemma~\ref{lem:selected},
+  $\cp_{|m|}$ commutes with $\D'$, and $\D'$ commutes with $\D_{m,R}$.
+  Both are locally nilpotent, and so is their sum, so
+  $e^{\D'} e^{\D_{m,R}} = e^{\D' + \D_{m,R}}$, as in the proof of
+  Theorem~\ref{thm:flow}(1). The operator $\cp_{|m|} e^{\D_{m,R}}$ takes
+  its values in $V$, and $\cp_{|m'|} \cp_{|m|} = \cp_{|m| \cup |m'|}$
+  (Proposition~\ref{prop:closure}(1)), with $|m| \cup |m'| = |m + m'|$. So
+  \begin{leftdisplay}
+  \E_{m'} \E_m &= \cp_{|m'|} \, e^{\D'} \cp_{|m|} \, e^{\D_{m,R}}
+    = \cp_{|m'|} \cp_{|m|} \, e^{\D'} e^{\D_{m,R}}
+    = \cp_{|m + m'|} \, e^{\D' + \D_{m,R}}.
+  \end{leftdisplay}
+\item \emph{Adding the operators.} The sets $|m'| \setminus |m|$ and $|m|$
+  are disjoint with union $|m + m'|$, and $\Dfree_\tau$ is linear in
+  $\tau$, so
+  \begin{leftdisplay}
+  \D' + \D_{m,R} &= \Dforced_{|m'| \setminus |m|} + \Dforced_{|m|}
+      + \Dfree_{m'} + \Dfree_m\\
+    &= \Dforced_{|m + m'|} + \Dfree_{m + m'} = \D_{m + m',R}.
+  \end{leftdisplay}
+  Hence $\E_{m'} \E_m = \E_{m + m'}$.
+\end{enumerate}
+Finally $|0| = \emptyset$ and $\D_{0,R} = 0$, and $\cp_{\emptyset,R}$ is
+the identity, since no occurrence is on $\emptyset$; so $\E_0$ is the
+identity.
+\end{proof}
+
+\subsubsection{Execution is an action of multiplicities}%
+\label{composition:app-multiplicities}
+
+\begin{proof}[Proof of Corollary~\ref{cor:multiplicities}]
+(1) $e^{S_m} = \E_{m,R}[e^S]$, so by Theorem~\ref{thm:multiplicities}
+\begin{leftdisplay}
+e^{(S_m)_{m'}} = \E_{m',R}\bigl[\E_{m,R}[e^S]\bigr] = \E_{m + m',R}[e^S]
+  = e^{S_{m + m'}};
+\end{leftdisplay}
+take logarithms. Since $\E_{0,R}$ is the identity, $S_0 = S$. For an
+algebraic programme take $R = \Req(O)$; execution keeps $O$.
+(2) By induction on $n$, with~(1) and $S_A = S_{1_A}$; addition of
+multiplicities is commutative.
+(3) The multiplicity $1_A + 1_B$ has the support $A \cup B$, the value $2$
+on $A \cap B$ and $1$ on the rest of its support, so
+\begin{leftdisplay}
+\D_{1_A + 1_B,R} = \Dforced_{A \cup B} + \Dfree_{A \cup B}
+  + \Dfree_{A \cap B} = \D_{A \cup B} + \Dfree_{A \cap B}.
+\end{leftdisplay}
+Apply~(2).
+\end{proof}
+
+\subsubsection{The laws of staging}\label{composition:app-staging-monoid}
+
+\begin{proof}[Proof of Corollary~\ref{cor:staging-monoid}]
+Contraction and the projections keep labels, so every series in the proof
+lies in $\series{\Lam_L}$, and only pairs whose labels form an edge of
+$\Graph_{\Sym}[L]$ occur. If $f \notin \Sym_{\mathrm{free}}$, every edge of
+$\Graph_{\{f\}}[L]$ is forced, so $\Dfree_{\{f\}}$ vanishes on $\Lam_L$. If
+$f \notin \Sym_{\mathrm{free}} \cup \Sym_{\mathrm{cov}}$, no label in $L$
+on $f$ lies in $R$, so no occurrence on $f$ is required, and
+$\Graph_{\{f\}}[L]$ has no free edge and no forced edge, hence no edge; so
+$\D_{\{f\}}$ vanishes on $\Lam_L$.
+
+(1) \emph{Sufficiency.} By what precedes, on $\Lam_L$ the operator
+$\Dfree_m$ depends only on the values of $m$ on $\Sym_{\mathrm{free}}$; the
+operator $\Dforced_{|m|}$ depends only on
+$|m| \cap (\Sym_{\mathrm{free}} \cup \Sym_{\mathrm{cov}})$, which these
+values and $|m| \cap \Sym_{\mathrm{cov}}$ determine; and so does
+$\cp_{|m|,R}$, which reads only the occurrences on $|m|$ whose labels lie
+in $R$, and those lie on symbols of
+$\Sym_{\mathrm{free}} \cup \Sym_{\mathrm{cov}}$.
+
+\emph{Necessity.} Suppose that $m_f \ne m'_f$ for some
+$f \in \Sym_{\mathrm{free}}$. Take a free edge $\{\ell, \ell'\}$ of
+$\Graph_{\{f\}}[L]$, let $\rho$ rename the variables of $\ell'$ apart from
+those of $\ell$, and let
+\begin{leftdisplay}
+K := [\lab{\ell}{\ell}, \lab{\ell'[\rho]}{\ell'}].
+\end{leftdisplay}
+Each value is an instance of its label, so $K$ is a labelled configuration,
+and it lies in $\Lam_L$. Its only pair is free, on $f$, and solvable: if
+$\ell = f^s(t)$ and $\ell' = f^{\bar s}(u)$, a common instance
+$t[\sigma] = u[\sigma']$ gives a unifier of $t \eqd u[\rho]$, equal to
+$\sigma$ on the variables of $t$ and to $\rho^{-1}\sigma'$, which applies
+$\rho^{-1}$ and then $\sigma'$, on those of $u[\rho]$. It contracts to
+$\emptyconf$, and neither occurrence is required. So
+$\D_{m,R} K = m_f \, \emptyconf$, and
+\begin{leftdisplay}
+\E_{m,R}[z K] = z K + m_f \, z \, \emptyconf,
+\end{leftdisplay}
+which differs for $m$ and $m'$. Suppose instead that some
+$f \in \Sym_{\mathrm{cov}}$ lies in $|m|$ and not in $|m'|$. Take a label
+$\ell \in L$ on $f$ that lies in $R$, and $K := [\lab{\ell}{\ell}]$. It has
+no pair, and its occurrence is required on $|m|$ and not on $|m'|$, so
+$\E_{m,R}[z K] = \zs$ while $\E_{m',R}[z K] = z K$.
+
+Finally, the map
+\begin{leftdisplay}
+m \longmapsto \bigl((m_f)_{f \in \Sym_{\mathrm{free}}},
+  (\min(m_f, 1))_{f \in \Sym_{\mathrm{cov}}}\bigr)
+\end{leftdisplay}
+is a homomorphism of monoids from the multiplicities onto the product, and
+by Theorem~\ref{thm:multiplicities} so is $m \mapsto \E_{m,R}$, onto the
+operators on $\series{\Lam_L}$ under composition. The two maps have the
+same fibres, so the operators form a monoid isomorphic to the product,
+which is commutative.
+
+(2) By Theorem~\ref{thm:multiplicities}, a composite of the $\E_f$ is
+$\E_{m,R}$ with $m_f$ the number of its factors $\E_f$, and $\E_{m,R}$, for
+$m$ of finite support, is the composite of the $\E_f$, each taken $m_f$
+times. The three laws hold, by Theorem~\ref{thm:multiplicities} and~(1).
+They rewrite every composite into a normal form, which takes the $\E_f$ in
+a fixed order of the symbols, $m_f$ times for $f \in \Sym_{\mathrm{free}}$
+and once for $f \in \Sym_{\mathrm{cov}} \cap |m|$. By~(1), two composites
+that agree on $\series{\Lam_L}$ have the same normal form, so their
+identity follows from the laws; conversely, every identity that follows
+from the laws holds.
+
+(3) By Theorem~\ref{thm:multiplicities},
+$\E_{B',R} \E_{B,R} = \E_{1_B + 1_{B'},R}$. The multiplicities
+$1_B + 1_{B'}$ and $1_{B \cup B'}$ have the same support, and differ
+exactly on $B \cap B'$, where the first is $2$. By~(1) the two operators
+agree on $\series{\Lam_L}$ exactly when no symbol of $B \cap B'$ lies in
+$\Sym_{\mathrm{free}}$, that is, when no edge of $\Graph_{B \cap B'}[L]$
+is free: the covering regime for $B \cap B'$.
+\end{proof}
+
+\subsubsection{The matching identity with multiplicities}%
+\label{composition:app-matching}
+
+\begin{proof}[Proof of Proposition~\ref{prop:matching-multiplicities}]
+For a pair $P$ admissible on $|m|$, let $c_m(P)$ be $m_f$ if $P$ is free
+and on $f$, and $1$ if it is forced, so that $\D_{m,R} K$ is the sum of
+$c_m(P) \, \ctr{K}{P}$ over the pairs $P$ of $K$ that are admissible on
+$|m|$ and solvable. As in the proof of Proposition~\ref{prop:matching}, by
+induction on $k$ with Lemma~\ref{lem:stages} at each step,
+$\D_{m,R}^k K$ is the sum of
+$c_m(P_1) \cdots c_m(P_k) \, \ctr{K}{\{P_1, \dots, P_k\}}$ over the
+sequences of pairwise disjoint pairs of $K$, admissible on $|m|$, whose set
+is solvable: the factor of a pair is read on its labels, which contraction
+keeps, so it is the same at every step. A solvable matching $M$ with $k$
+pairs arises from each of its $k!$ orderings, each with the factor
+$c_m(M)$; this gives the first identity. The second follows as in
+Proposition~\ref{prop:expectation}: the residual $\ctr{K}{M}$ keeps the
+occurrences outside $M$ with their labels, so $\cp_{|m|,R}$ keeps it
+exactly when $M$ contains every occurrence of $K$ required on $|m|$.
+\end{proof}
+
+\subsubsection{Staging counts free links}\label{composition:app-free-links}
+
+\begin{proof}[Proof of Corollary~\ref{cor:free-links}]
+Run the proof of Theorem~\ref{thm:correspondence} with
+Proposition~\ref{prop:matching-multiplicities} in place of
+Proposition~\ref{prop:expectation}. The copies of
+Lemma~\ref{lem:copies} are unchanged, and the matchings that
+Proposition~\ref{prop:matching-multiplicities} sums over are the
+interactions on these copies that are admissible on $|m|$, solvable and
+complete on $|m|$ relative to $O$; each now carries the factor $c_m$ of its
+matching, which is $c_m(\Gamma)$. This factor is constant on isomorphism
+classes: an isomorphism carries links onto links, its occurrence map
+carries each label to a variant of it, since the morphisms of a programme
+act by symmetries (Definition~\ref{def:programme}), and $R$ is closed under
+renaming, so free links go to free links with the same symbol. So
+Lemma~\ref{lem:orbits}(3) applies to it as to the weight and the residual.
+It is the product of the factors of the components, since every link lies
+in one component (Lemma~\ref{lem:components}). So the term of the class
+with $c_\kappa$ components in each class $\kappa$ of $\Igr_{|m|,O}(X)$ is
+$\prod_\kappa x_\kappa^{c_\kappa} / c_\kappa!$, with
+\begin{leftdisplay}
+x_\kappa := c_m(\kappa) \, \frac{w(\kappa)}{|\Aut\kappa|} \,
+  z^{n(\kappa)} \, \res(\kappa),
+\end{leftdisplay}
+and the exponential formula gives the claim, as in the proof of
+Theorem~\ref{thm:correspondence}. The stages give $\mu(X)_m$ by
+Corollary~\ref{cor:multiplicities}(2), and with two stages
+$m = 1_A + 1_B$ is $2$ exactly on $A \cap B$, so that $c_m(\Gamma) =
+2^{k(\Gamma)}$.
+\end{proof}
+
+\subsubsection{Exact conditions}\label{composition:app-classification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+\emph{Sufficiency.} (1) $\cp_{B,R}$ projects onto $\Img$, so
+$\E_B[F] \in \series{\Img}$. Let $K \in \Img \cap \Lam_L$ be a
+configuration. An admissible pair of $K$ on $B$ has labels that form an
+edge of $\Graph_B[L]$; in the covering regime one end lies in $R$, and it
+is on $B$, so $K$ would have a required occurrence. So $\D_B K = \zs$, and
+$\E_B[K] = \cp_{B,R} K = K$.
+
+(2) If $G$ has no occurrence on $B$, then $\D_B^k(F G) = \D_B^k(F) \, G$
+for every $k$, by Proposition~\ref{prop:laws}(3), and
+$\cp_{B,R}(H G) = \cp_{B,R}(H) \, G$ for every $H$, since $\cp_{B,R}$ is a
+homomorphism that fixes $G$ (Proposition~\ref{prop:closure}(1)). Now let
+$L$ be in the full regime, and let $K, K' \in \Lam_L$ be configurations,
+with $K' \in \Img$. An admissible pair on $B$ of $K K'$ with an end $p$ in
+$K'$ has labels that form an edge of $\Graph_B[L]$, so the label of $p$
+lies in $R$ and $p$ is required on $B$, which is impossible. So every
+admissible pair on $B$ of $K K'$ lies in $K$, and
+$\D_B(K K') = \D_B(K) \, K'$ by Lemma~\ref{lem:separate}. Since
+$\D_B K$ is a combination of configurations of $\Lam_L$, induction gives
+$\D_B^k(K K') = \D_B^k(K) \, K'$, and the projection is handled as
+before.
+
+\emph{Necessity.} Let $\{\ell, \ell'\}$ be an edge of $\Graph_B[L]$, and
+build from it the labelled configuration
+$K := [\lab{\ell}{\ell}, \lab{\ell'[\rho]}{\ell'}]$ as in the proof of
+Corollary~\ref{cor:staging-monoid}(1). It lies in $\Lam_L$; its only pair
+is admissible on $B$ and solvable, and it contracts to $\emptyconf$.
+(1) If $L$ is not in the covering regime, take an edge with neither end in
+$R$. Then $K \in \Img$, and $\E_B[z K] = z K + z \, \emptyconf \ne z K$.
+(2) If $L$ is not in the full regime, take an edge with an end not in $R$,
+and call that end $\ell'$. Let $F := z [\lab{\ell}{\ell}]$ and
+$G := z [\lab{\ell'}{\ell'}]$, which lies in $\series{\Img}$. Then
+$F G = z^2 K$, and $\E_B[F G] = z^2 \bigl(\cp_{B,R}(K) + \emptyconf\bigr)$
+contains the term $z^2 \, \emptyconf$, while
+$\E_B[F] \, G = \cp_{B,R}(F) \, G$ is $\zs$ or $z^2 K$.
+\end{proof}
+
+\subsubsection{Staging and the module law}\label{composition:app-series-laws}
+
+\begin{proof}[Proof of Corollary~\ref{cor:series-laws}]
+Every series here lies in $\series{\Lam_L}$, since contraction and the
+projections keep labels.
+(1) The configurations of $e^T$ are products of those of $T$, so they have
+no occurrence on $B$. By Theorem~\ref{thm:classification}(2),
+\begin{leftdisplay}
+e^{(S + T)_B} = \E_B\bigl[e^S e^T\bigr] = \E_B\bigl[e^S\bigr] \, e^T
+  = e^{S_B + T}.
+\end{leftdisplay}
+By Corollary~\ref{cor:staging-monoid}(3) and
+Theorem~\ref{thm:classification}(2),
+\begin{leftdisplay}
+e^{(S + T)_{B \cup B'}} &= \E_{B \cup B'}\bigl[e^S e^T\bigr]
+  = \E_{B'}\bigl[\E_B[e^S e^T]\bigr]\\
+  &= \E_{B'}\bigl[\E_B[e^S] \, e^T\bigr]
+  = \E_{B'}\bigl[e^{S_B + T}\bigr] = e^{(S_B + T)_{B'}}.
+\end{leftdisplay}
+Take logarithms. The covering regime holds for $B \cap B' = \emptyset$,
+since $\Graph_\emptyset[L]$ has no edge.
+
+(2) The same computation, with the full module law of
+Theorem~\ref{thm:classification}(2); here $e^T \in
+\series{\Img_{B,R} \cap \Lam_L}$, since $\Img_{B,R}$ and $\Lam_L$ are
+subalgebras, and the full regime for $B$ implies the covering regime for
+$B \cap B'$.
+
+(3) Sufficiency is~(1) and~(2), with $T = \zs$ for staging. For necessity,
+write $S = \sum_n s_n z^n$; in degree $1$,
+$S_B = z \, \E_B[s_1]$ plus terms of degree at least $2$. If $L$ is not in
+the covering regime for $B \cap B'$, take the witness $K$ of
+Corollary~\ref{cor:staging-monoid}(1) for a free edge on a symbol of
+$B \cap B'$, and $S = z K$. The degree-$1$ terms are
+$z (K + 2 \, \emptyconf)$ for $(S_B)_{B'}$ and $z (K + \emptyconf)$ for
+$S_{B \cup B'}$. If $L$ is not in the full regime for $B$, take $\ell$ and
+$\ell'$ as in the proof of Theorem~\ref{thm:classification}(2), with
+$\ell' \notin R$, and $S = z [\lab{\ell}{\ell}]$ and
+$T = z [\lab{\ell'}{\ell'}]$. No configuration of $e^S$ or of $e^T$ has an
+admissible pair, since the labels of each are all equal and no literal is
+complementary to itself; so $S_B = \cp_{B,R}(S)$, and $S_B + T$ has no term
+of degree $2$. In degree $2$, $\E_B[e^{S + T}]$ has the terms
+\begin{leftdisplay}
+\cp_{B,R}\bigl(\tfrac12 S^2 + S T + \tfrac12 T^2\bigr) + z^2 \, \emptyconf
+  = \tfrac12 \bigl(\cp_{B,R}(S) + T\bigr)^2 + z^2 \, \emptyconf,
+\end{leftdisplay}
+since $\cp_{B,R}$ is a homomorphism that fixes $T$, and the pair of
+$S T = z^2 K$ contracts to $\emptyconf$. Its degree-$1$ part is
+$\cp_{B,R}(S) + T$, so the logarithm subtracts
+$\frac12 (\cp_{B,R}(S) + T)^2$, and $(S + T)_B$ has the term
+$z^2 \, \emptyconf$ in degree $2$.
+\end{proof}
+
+\subsubsection{Independent parts}\label{composition:app-independent}
+
+\begin{proof}[Proof of Corollary~\ref{cor:independent}]
+(1) $\D_\emptyset = 0$, and $\cp_{\emptyset,R}$ is the identity, since no
+occurrence is on $\emptyset$; so $\E_\emptyset$ is the identity, and
+$S_\emptyset = \log e^S = S$. The rest is
+Corollary~\ref{cor:series-laws}(1).
+(2) Let $L$ be the set of the labels of $S$ and $T$. No label of $S$ is a
+literal on $B$, and no label of $T$ is a literal on $A$, so no label in $L$
+is a literal on $A \cap B$, $\Graph_{A \cap B}[L]$ has no edge, and $L$ is
+in the covering regime for $A \cap B$. By
+Corollary~\ref{cor:series-laws}(1), since $T$ has no occurrence on $A$,
+$(S + T)_{A \cup B} = (S_A + T)_B$. The labels of $S_A$ are labels of $S$,
+so $S_A$ has no occurrence on $B$, and the module law gives
+$(T + S_A)_B = T_B + S_A$. The sets $A$ and $B$ need not be disjoint.
+(3) Apply~(1) and~(2) to the series labelled by themselves, which have no
+occurrence where $S$ and $T$ have no literal, and map back by $\Forget$, by
+Corollary~\ref{cor:closure-forgets}.
+\end{proof}
+
+\subsubsection{Freezing}\label{composition:app-freezing}
+
+\begin{proof}[Proof of Proposition~\ref{prop:uncolouring}]
+Freezing acts position by position and keeps values apart, so it is an
+algebra homomorphism; it commutes with substitution, since
+$(f^s_\flat, t)[\theta] = (f^s_\flat, t[\theta])$; and contraction keeps
+labels, hence which positions are frozen. Let $K \in \Lam_L$ be a labelled
+configuration. An admissible pair of $K$ on $B$ has labels that form an
+edge of $\Graph_B[L]$; in the full regime both lie in $\Req(O)$, so both
+values stay literals, and the pair is solvable in $K$ exactly when it is a
+solvable pair on $B$ of $\Fr_O K$, with the same equation. Conversely, a
+solvable pair on $B$ of $\Fr_O K$ holds two literals, which were not
+frozen; by (W1) their labels are literals $f^s(t')$ and $f^{\bar s}(u')$
+with $f \in B$, and they are complementary by Lemma~\ref{lem:descent},
+since the values unify. So the pairs that $\D_B$ contracts in $K$ and in
+$\Fr_O K$ are the same, both contractions apply the same unifier, and
+$\Fr_O(\ctr{K}{P}) = \ctr{(\Fr_O K)}{P}$. For the projection, which needs
+no regime: an occurrence of $K$ is required on $B$ exactly when its label
+is a literal on $B$ with a partner in $O$, that is, by (W1), exactly when
+its value is a literal on $B$ that freezing keeps; so $\cp_{B,\Req(O)}$
+keeps $K$ exactly when $\Fr_O K$ has no literal on $B$. Since $\D_B$ maps
+$\Lam_L$ into itself, the first two identities give the third, and the
+last follows, since $\Fr_O$ commutes with the exponential and the
+logarithm.
+\end{proof}
+
+\subsubsection{A filter replaces (P2)}\label{composition:app-filter}
+
+\begin{proof}[Proof of Corollary~\ref{cor:filter}]
+Let $R := \Req(O)$ and $R_X := \Req(\ob(X))$; then $R_X \subseteq R$,
+since $\ob(X) \subseteq O$.
+\begin{enumerate}
+\item \emph{Projections nest.} $\cp_{A,R} \, \cp_{A,R_X} = \cp_{A,R}$: a
+  configuration that $\cp_{A,R}$ keeps has no occurrence on $A$ with its
+  label in $R$, hence none with its label in $R_X$, and a configuration
+  that $\cp_{A,R_X}$ kills is killed by $\cp_{A,R}$. So
+  $\cp_{A,R} \, \E_{A,\ob(X)} = \E_{A,O}$.
+\item \emph{The filter is a projection.} The series of $\widetilde{X_A}$
+  keeps the terms of $\mu(X_A)$ whose configuration has no occurrence
+  required on $A$ relative to $O$, so it is $\cp_{A,R}\,\mu(X_A)$. The
+  projection $\cp_{A,R}$ is an algebra homomorphism
+  (Proposition~\ref{prop:closure}(1)), so it commutes with the logarithm,
+  and by Theorem~\ref{thm:correspondence} and step~1,
+  \begin{leftdisplay}
+  \mu(\widetilde{X_A}) &= \cp_{A,R} \log \E_{A,\ob(X)}\bigl[e^{\mu(X)}\bigr]
+    = \log \E_{A,O}\bigl[e^{\mu(X)}\bigr].
+  \end{leftdisplay}
+\item \emph{Obligations are data.} Let $X'$ be the programme $X$ with the
+  obligations $O$, which contain its labels. Then $X' + Y$ and $X + Y$ are
+  the same programme. Relative to $X'$, condition (P2) holds trivially,
+  since $\ob(X') \cup \ob(Y) = \ob(X')$, and (P1) is unchanged. By
+  Theorem~\ref{thm:correspondence}, $\mu(X'_A) = \log \E_{A,O}[e^{\mu(X)}]
+  = \mu(\widetilde{X_A})$. So $X'_A + Y$ and $\widetilde{X_A} + Y$ have the
+  same series and the same obligations $O$, and by
+  Corollary~\ref{cor:presentation} their executions on $B$ have the same
+  series. Theorem~\ref{thm:weighted-staging}, applied to $X'$ and $Y$,
+  gives
+  \begin{leftdisplay}
+  \mu\bigl((\widetilde{X_A} + Y)_B\bigr) &= \mu\bigl((X'_A + Y)_B\bigr)
+    = \mu\bigl((X' + Y)_{A \cup B}\bigr)\\
+  &= \mu\bigl((X + Y)_{A \cup B}\bigr).
+  \end{leftdisplay}
+\end{enumerate}
+\end{proof}
+
+\subsubsection{Privacy with (P1) alone}\label{composition:app-p1-alone}
+
+\begin{proof}[Proof of Proposition~\ref{prop:p1-alone}]
+Let $O := \ob(X) \cup \ob(Y)$, $R := \Req(O)$ and
+$R_X := \Req(\ob(X)) \subseteq R$; let $L_X$ be the set of the labels of
+$X$, and $L \subseteq O$ that of $X + Y$. Let $N$ be the set of the labels
+in $L_X$ that are literals on $A$ and lie in $R \setminus R_X$. No label in
+$N$ has a partner in $L$: a partner in $L_X \subseteq \ob(X)$ would put it
+in $R_X$, and a partner among the labels of $Y$ would be a literal on $A$,
+the label of an occurrence of $Y$ on $A$, which (P1) excludes.
+
+Let $\mathcal{N}$ be the span of the configurations of $\Lam_L$ with an
+occurrence whose label lies in $N$. It is an ideal of $\Lam_L$, since
+products keep occurrences and their labels. An occurrence with its label
+in $N$ lies in no admissible pair, so $\D_B$ maps $\mathcal{N}$ into
+itself; and it is required on $B \supseteq A$ relative to $R$, so
+$\cp_{B,R}$ kills $\mathcal{N}$. Hence $\E_{B,O}$ kills
+$\series{\mathcal{N}}$.
+
+By Theorem~\ref{thm:correspondence} and
+Proposition~\ref{prop:expectation}, the configurations of $\mu(X_A)$ lie in
+$\Lam_{L_X}$ and have no occurrence required on $A$ relative to $R_X$. As
+in the proof of Corollary~\ref{cor:filter}, the series of
+$\widetilde{X_A}$ is $\cp_{A,R} \, \mu(X_A)$. A configuration of
+$\mu(X_A)$ that $\cp_{A,R}$ does not keep has an occurrence on $A$ with its
+label in $R$, hence in $R \setminus R_X$, hence in $N$. So
+$u := \mu(X_A) - \mu(\widetilde{X_A})$ lies in $z\series{\mathcal{N}}$,
+and so does $e^u - 1 = \sum_{k \ge 1} u^k / k!$, since
+$\series{\mathcal{N}}$ is an ideal of $\series{\Lam_L}$. Hence
+\begin{leftdisplay}
+e^{\mu(X_A) + \mu(Y)} - e^{\mu(\widetilde{X_A}) + \mu(Y)}
+  = e^{\mu(\widetilde{X_A}) + \mu(Y)} \bigl(e^u - 1\bigr)
+  \in \series{\mathcal{N}},
+\end{leftdisplay}
+and $\E_{B,O}$ takes the same value on the two exponentials. Both
+$X_A + Y$ and $\widetilde{X_A} + Y$ have the obligations $O$, so by
+Theorem~\ref{thm:correspondence} their executions on $B$ have the same
+series. By Corollary~\ref{cor:filter}, with $A \cup B = B$,
+\begin{leftdisplay}
+\mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((\widetilde{X_A} + Y)_B\bigr)
+  = \mu\bigl((X + Y)_B\bigr).
+\end{leftdisplay}
+\end{proof}
+
+\subsubsection{At one}\label{composition:app-at-one}
+
+\begin{proof}[Proof of Corollary~\ref{cor:at-one}]
+For programmes finite in each degree with finite weights, compare the
+coefficients of $z^n K$ in Theorem~\ref{thm:weighted-staging}, over
+$\field = \mathbb{R}$, and sum over $n$: both sides are sums of
+nonnegative terms. In general, truncate. Fix skeletal presentations of $X$
+and $Y$. For finite sets of indices $J'$ of $X$ and $J''$ of $Y$, and a
+bound $N$, let $X'$ keep the indices in $J'$ with the weights
+$\min(w_j, N)$, but keep the obligations $\ob(X)$; and define $Y'$ from
+$J''$ in the same way, with the obligations $\ob(Y)$. Then $Y'$ satisfies
+(P1) and (P2) relative to $X'$ and $A$, since its occurrences are
+occurrences of $Y$, the obligations are unchanged, and the labels of $X'$
+are labels of $X$. The acceptance of an interaction depends only on its
+instances and on the obligations, which are the same, so $\Igr_A(X')$ is
+the full subgroupoid of $\Igr_A(X)$ on the interactions with indices in
+$J'$, with the capped weights. In the same way the groupoids of both sides
+for $X'$ and $Y'$ are full subgroupoids of those for $X$ and $Y$, with the
+capped weights. Every class uses finitely many indices, and its capped
+groupoid weight increases to its groupoid weight as $J'$, $J''$ and $N$
+grow. So each side is the directed supremum of its values on the
+truncations, and these agree by the finite case.
+\end{proof}
+
+\subsubsection{Staging on sets}\label{composition:app-sets}
+
+\begin{proof}[Proof of Corollary~\ref{cor:staging-sets}]
+Neither side changes when the groups are forgotten or the weights are
+changed, and (P1) and (P2) do not read them. So we may replace
+$X_A^\flat$ by $X_A$ and give every index of $X$ and of $Y$ the weight
+$1$. Then every clause of $X_A$ has the weight $1$, and every accepted
+interaction on either side has the weight $1$ and a positive groupoid
+weight. So $\mu_K((X_A + Y)_B) > 0$ exactly when $K$ is a residual of the
+left side, and $\mu_K((X + Y)_{A \cup B}) > 0$ exactly when it is one of
+the right side. These two numbers are equal, by
+Corollary~\ref{cor:at-one}. For the last sentence, the coefficient of
+$z^n K$ in $\mu(X_B)$ is a finite sum of positive groupoid weights, one for
+each class of degree $n$ with residual $K$.
+\end{proof}
+
+\subsubsection{The witness}\label{composition:app-witness}
+
+We verify the series of Example~\ref{ex:witness} and the claims made after
+it. Let $S := w z \, K + w_{\sy a} z \, C_{\sy a} + w_{\sy d} z \, C_{\sy d}$,
+executed under completeness.
+
+\emph{The series.} The $n$-cycle on $\sy b$ has the residual
+$[\sy e^+]^n$ and the groupoid weight $w^n / n$, and the caps have no
+literal on $\sy b$; so, by Corollary~\ref{cor:independent}(3),
+\begin{leftdisplay}
+S_{\sy b} = -\log\bigl(1 - w z \, [\sy e^+]\bigr) + w_{\sy a} z \, C_{\sy a}
+  + w_{\sy d} z \, C_{\sy d}.
+\end{leftdisplay}
+In $e^{S_{\sy b}}$, the factor $(1 - w z [\sy e^+])^{-1}$ is
+$\sum_n (w z)^n [\sy e^+]^n$, and the $n$ literals $\sy e^+$ meet $p$
+copies of $C_{\sy a}$ and $q$ of $C_{\sy d}$, with $p + q = n$, in $n!$
+matchings that link every literal on $\sy e$. So, with
+Corollary~\ref{cor:staging} for the second line,
+\begin{leftdisplay}
+\E_{\sy e}\bigl[e^{S_{\sy b}}\bigr]
+  &= \sum_n (w z)^n \bigl(w_{\sy a} z \, [\sy a]
+    + w_{\sy d} z \, [\sy d]\bigr)^n,\\
+S_{\{\sy b, \sy e\}} = (S_{\sy b})_{\sy e}
+  &= -\log\bigl(1 - w z^2 (w_{\sy a} [\sy a] + w_{\sy d} [\sy d])\bigr),
+\end{leftdisplay}
+and the residual $[\sy a, \sy d] = [\sy a] \, [\sy d]$ has the coefficient
+$w^2 w_{\sy a} w_{\sy d} z^4$, the total of either reading in the example.
+
+\emph{A loop clause.} Add $w' z \, [\sy b^+, \sy b^-]$, and follow
+$[\sy a, \sy d]$ with $k$ copies of the new clause. The cycles on $\sy b$
+through two copies of $K$ and $k$ new copies are determined by the numbers
+$g$ and $k - g$ of new copies on their two arcs, read from one copy of $K$
+to the other. In stages, exchanging the two copies of $K$ exchanges $g$ and
+$k - g$, so the first stage has $\lfloor k/2 \rfloor + 1$ such classes,
+each of the groupoid weight $w^2 w'^k$, except the one with $g = k/2$,
+whose rotation halves it. These weights add up to
+$\frac12 (k + 1) w^2 w'^k$, and each residual $[\sy e^+, \sy e^+]$ is
+capped in two ways, which gives $2(\lfloor k/2 \rfloor + 1)$ rigid classes
+of total groupoid weight $(k + 1) w^2 w'^k w_{\sy a} w_{\sy d}$. Directly,
+the caps tell the two copies of $K$ apart, and the $k + 1$ values of $g$
+give $k + 1$ rigid classes, of the groupoid weight
+$w^2 w'^k w_{\sy a} w_{\sy d}$ each. Both totals are the coefficient of
+$z^{k + 4} [\sy a, \sy d]$ in
+\begin{leftdisplay}
+\bigl(S + w' z \, [\sy b^+, \sy b^-]\bigr)_{\{\sy b, \sy e\}}
+  = -\log\bigl(1 - w' z - w z^2 (w_{\sy a} [\sy a]
+  + w_{\sy d} [\sy d])\bigr),
+\end{leftdisplay}
+whose connected accepted interactions are the cycles on $\sy b$ of new
+copies and of capped copies of $K$, each counted with the inverse order of
+its rotations; in degree $k + 4$ the term $x^{k + 2} / (k + 2)$ of
+$-\log(1 - x)$ gives the coefficient $(k + 1) \, w'^k w^2 w_{\sy a}
+w_{\sy d}$.
+
+\subsubsection{The weights are forced}\label{composition:app-forced}
+
+\begin{proof}[Proof of Proposition~\ref{prop:forced}]
+Let $\Gamma$ be an accepted interaction on $A$ over a weighted plain
+programme $X$ under completeness, using the indices $j \in J'$, with $k_j$
+instances of index $j$.
+
+\emph{A programme in which the residual names the class.} For each
+$j \in J'$, with list $L_j = [e_1, \dots, e_l]$, let $L^\sharp_j$ replace
+the argument of each literal $e_p = f^s(t)$, and each plain term $e_p$, by
+a variable $y_p$, and append the plain term
+$(\sy h_j, (y_1, (y_2, \dots (y_l, \nil))))$, where the $y_p$ are distinct
+variables and the $\sy h_j$ distinct new constants. Let $X^\sharp$ be the
+weighted plain programme under completeness of the $L^\sharp_j$,
+$j \in J'$, with the degrees $1$ and the weights $w_j$. In an interaction
+over $X^\sharp$, the equations identify the variables $y_p$ of the two ends
+of each link and nothing else, so every interaction is solvable; and its
+residual determines its class, since the appended terms name the index of
+each instance and share a variable exactly at the two ends of each link.
+Taking the links of $\Gamma$ gives an accepted interaction $\Gamma^\sharp$
+over $X^\sharp$ with the shape of $\Gamma$, the only class with its
+residual $K$.
+
+\emph{Splitting.} Now split each index $j \in J'$ into $k_j$ indices
+$(j, 1), \dots, (j, k_j)$ with weights $w_{j, 1}, \dots, w_{j, k_j}$, by
+repeated splitting. In each degree, both sides of the hypothesis are
+polynomials in the weights, equal for all values of the weights; these
+values form a product of infinite sets, so the two sides are equal as
+polynomials. Compare the coefficients of $K$ and of the monomial
+$\prod_{j, i} w_{j, i}$. Before splitting, only the class of
+$\Gamma^\sharp$ has the residual $K$, with the term
+$\varpi(\Gamma^\sharp) \prod_j w_j^{k_j}$, and the monomial has the
+coefficient $\prod_j k_j!$ in
+$\prod_j (w_{j, 1} + \dots + w_{j, k_j})^{k_j}$. After splitting, the
+classes with residual $K$ that use each new index once are the copies of
+$\Gamma^\sharp$ with their instances of index $j$ labelled bijectively by
+$(j, 1), \dots, (j, k_j)$, up to the action of $\Aut\Gamma^\sharp$ on these
+labellings. This action is free, since an automorphism that fixes a
+labelling fixes every instance, and with trivial groups it is then the
+identity; so there are $\prod_j k_j! / |\Aut\Gamma^\sharp|$ such classes.
+Each is rigid, since every new index has one instance, so $\varpi$ is $1$
+on it, and its weight is the monomial. Hence
+\begin{leftdisplay}
+\varpi(\Gamma^\sharp) \prod_j k_j! = \frac{\prod_j k_j!}{|\Aut\Gamma^\sharp|},
+\end{leftdisplay}
+and $\varpi(\Gamma) = \varpi(\Gamma^\sharp) = 1/|\Aut\Gamma^\sharp| =
+1/|\Aut\Gamma|$, since $\Gamma$ and $\Gamma^\sharp$ have the same shape.
+\end{proof}
