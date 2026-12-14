@@ -136,8 +136,7 @@ private theorem next_injective {n i j : Nat} (hi : i < n) (hj : j < n)
 
 /-- No literal occurrence appears twice among the endpoints. -/
 theorem endpoints_nodup (w : List ι) : (interaction w).endpoints.Nodup := by
-  change ((List.range w.length).flatMap
-    (fun j => [⟨j, 1⟩, ⟨(j + 1) % w.length, 0⟩] : Nat → List Occurrence)).Nodup
+  simp only [Interaction.endpoints, interaction, List.flatMap_map, Function.comp_def]
   rw [List.Nodup, List.pairwise_flatMap]
   constructor
   · intro j _
