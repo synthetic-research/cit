@@ -1,4 +1,5 @@
 import Contraction.SeriesAtOneTensorInterchange
+import Contraction.SeriesAtOneCategory
 import Mathlib.CategoryTheory.Products.Basic
 
 /-!
