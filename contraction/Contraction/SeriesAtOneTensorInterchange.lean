@@ -1,4 +1,5 @@
 import Contraction.SeriesAtOneTensorPorts
+import Contraction.SeriesAtOneWires
 import Contraction.SeriesAtOneIndependent
 
 /-!
