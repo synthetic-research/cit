@@ -339,6 +339,64 @@ theorem tensorPortIso_arrow {X Y Z W : SignedInterface B}
   exact T.tensorPortIso_series e f 0 1
 
 
+
+/-- Explicit three leaf-inclusion equations for reassociation. -/
+theorem associatorPorts_inll (X Y Z : SignedInterface B) (b : X.Port) :
+    (T.associatorPorts X Y Z).equiv
+      (T.tensorPortEquiv (T.tensorObj X Y) Z (.inl (T.tensorPortEquiv X Y (.inl b)))) =
+    T.tensorPortEquiv X (T.tensorObj Y Z) (.inl b) :=
+  T.associatorPorts_leftTriple X Y Z (.inl (.inl b))
+
+theorem associatorPorts_inlr (X Y Z : SignedInterface B) (b : Y.Port) :
+    (T.associatorPorts X Y Z).equiv
+      (T.tensorPortEquiv (T.tensorObj X Y) Z (.inl (T.tensorPortEquiv X Y (.inr b)))) =
+    T.tensorPortEquiv X (T.tensorObj Y Z) (.inr (T.tensorPortEquiv Y Z (.inl b))) :=
+  T.associatorPorts_leftTriple X Y Z (.inl (.inr b))
+
+theorem associatorPorts_inr (X Y Z : SignedInterface B) (b : Z.Port) :
+    (T.associatorPorts X Y Z).equiv
+      (T.tensorPortEquiv (T.tensorObj X Y) Z (.inr b)) =
+    T.tensorPortEquiv X (T.tensorObj Y Z) (.inr (T.tensorPortEquiv Y Z (.inr b))) :=
+  T.associatorPorts_leftTriple X Y Z (.inr b)
+
+/-- The triangle holds as an equality of actual finite signed port
+maps, prior to interpreting those maps as programmes. -/
+theorem trianglePorts (X Y : SignedInterface B) :
+    (T.associatorPorts X SignedInterface.empty Y).trans
+      (T.tensorPortIso (PortIso.refl X) (T.leftUnitorPorts Y)) =
+    T.tensorPortIso (T.rightUnitorPorts X) (PortIso.refl Y) := by
+  apply PortIso.ext_equiv
+  intro b
+  obtain ⟨c,rfl⟩ := (T.tensorPortEquiv (T.tensorObj X SignedInterface.empty) Y).surjective b
+  cases c with
+  | inl c =>
+    obtain ⟨d,rfl⟩ := (T.tensorPortEquiv X SignedInterface.empty).surjective c
+    cases d with
+    | inl d =>
+      change (T.tensorPortIso (PortIso.refl X) (T.leftUnitorPorts Y)).equiv
+        ((T.associatorPorts X SignedInterface.empty Y).equiv
+          (T.tensorPortEquiv (T.tensorObj X SignedInterface.empty) Y
+            (.inl (T.tensorPortEquiv X SignedInterface.empty (.inl d))))) = _
+      rw [T.associatorPorts_inll, T.tensorPortIso_inl, T.tensorPortIso_inl,
+        T.rightUnitorPorts_inl]
+      rfl
+    | inr d => exact (emptyPortElim d).elim
+  | inr c =>
+    change (T.tensorPortIso (PortIso.refl X) (T.leftUnitorPorts Y)).equiv
+      ((T.associatorPorts X SignedInterface.empty Y).equiv
+        (T.tensorPortEquiv (T.tensorObj X SignedInterface.empty) Y (.inr c))) = _
+    rw [T.associatorPorts_inr, T.tensorPortIso_inr, T.tensorPortIso_inr,
+      T.leftUnitorPorts_inr]
+    rfl
+
+theorem triangle_arrow (X Y : SignedInterface B) :
+    Tagged.compose (T.associatorPorts X SignedInterface.empty Y).arrow
+      (T.tensorArrow (Tagged.identity X) (T.leftUnitorPorts Y).arrow) =
+    T.tensorArrow (T.rightUnitorPorts X).arrow (Tagged.identity Y) := by
+  rw [← PortIso.refl_arrow X, ← PortIso.refl_arrow Y,
+    ← T.tensorPortIso_arrow, ← T.tensorPortIso_arrow, PortIso.arrow_trans, T.trianglePorts]
+
+
 open CategoryTheory
 
 noncomputable def associatorIso (X Y Z : Prog B) :
