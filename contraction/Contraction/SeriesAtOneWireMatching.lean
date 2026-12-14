@@ -388,5 +388,65 @@ theorem slotLeafSubst_fixes_centre (number : L → ℕ) (c : ℕ) (t : L → Ter
 
 end SlotAssignments
 
+
+/-- A linked pair of actual occurrences contributes the corresponding
+equation, irrespective of the stored orientation of the link. -/
+theorem linked_equation_mem {I : Type u} {Symbol : Type v}
+    (P : I → Clause Symbol) {δ : TranscendentalSyntax.Interaction I}
+    {o o' : Occurrence} {a b : Literal Symbol}
+    (ha : δ.literal P o = some a) (hb : δ.literal P o' = some b)
+    (hl : δ.Linked o o') :
+    (a.arg.rename (slot o.inst), b.arg.rename (slot o'.inst)) ∈ δ.equations P ∨
+      (b.arg.rename (slot o'.inst), a.arg.rename (slot o.inst)) ∈ δ.equations P := by
+  unfold Interaction.equations
+  rcases hl with hl | hl
+  · exact Or.inl (List.mem_filterMap.2 ⟨(o, o'), hl, by
+      simp [Interaction.argument, ha, hb]⟩)
+  · exact Or.inr (List.mem_filterMap.2 ⟨(o', o), hl, by
+      simp [Interaction.argument, ha, hb]⟩)
+
+namespace Tagged
+
+variable {Base : Type v} {I : Type u}
+
+/-- The actual equation at the input end of an attached wire has
+the centre argument on one side and its leaf variable on the other. -/
+theorem linked_wire_input_equation (X : SignedInterface Base) (j k : ℕ)
+    (P : I → Clause (ℕ × Base))
+    {δ : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ X.ports})}
+    {o : Occurrence} {n : ℕ} {a : Literal (ℕ × Base)}
+    (b : {b // b ∈ X.ports})
+    (ha : δ.literal (Sum.elim P (wireClause X j k)) o = some a)
+    (hi : δ.instances[n]? = some (.inr b))
+    (hl : δ.Linked o ⟨n, 0⟩) :
+    (Term.var (slot n 0), a.arg.rename (slot o.inst)) ∈
+        δ.equations (Sum.elim P (wireClause X j k)) ∨
+      (a.arg.rename (slot o.inst), Term.var (slot n 0)) ∈
+        δ.equations (Sum.elim P (wireClause X j k)) := by
+  have hb : δ.literal (Sum.elim P (wireClause X j k)) ⟨n, 0⟩ =
+      some ⟨(X.sign b).flip, (j, b.1), .var 0⟩ :=
+    Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hi, rfl⟩)
+  exact (linked_equation_mem _ ha hb hl).symm
+
+/-- Likewise for the output end of the wire. -/
+theorem linked_wire_output_equation (X : SignedInterface Base) (i j : ℕ)
+    (P : I → Clause (ℕ × Base))
+    {δ : TranscendentalSyntax.Interaction (I ⊕ {b // b ∈ X.ports})}
+    {o : Occurrence} {n : ℕ} {a : Literal (ℕ × Base)}
+    (b : {b // b ∈ X.ports})
+    (ha : δ.literal (Sum.elim P (wireClause X i j)) o = some a)
+    (hi : δ.instances[n]? = some (.inr b))
+    (hl : δ.Linked o ⟨n, 1⟩) :
+    (Term.var (slot n 0), a.arg.rename (slot o.inst)) ∈
+        δ.equations (Sum.elim P (wireClause X i j)) ∨
+      (a.arg.rename (slot o.inst), Term.var (slot n 0)) ∈
+        δ.equations (Sum.elim P (wireClause X i j)) := by
+  have hb : δ.literal (Sum.elim P (wireClause X i j)) ⟨n, 1⟩ =
+      some ⟨X.sign b, (j, b.1), .var 0⟩ :=
+    Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inr b, hi, rfl⟩)
+  exact (linked_equation_mem _ ha hb hl).symm
+
+end Tagged
+
 end SeriesAtOne
 end Contraction
