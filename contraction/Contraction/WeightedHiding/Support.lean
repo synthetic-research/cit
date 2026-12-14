@@ -127,7 +127,8 @@ theorem groupoidWeight_le_weightedValueExecution {ι : Type u} {Symbol : Type v}
   have hk : groupoidWeight w (EnrichedExecution.rep X A κ.1) =
       groupoidWeight w δ := groupoidWeight_rep_mk X w A hδ
   rw [← hk]
-  exact ENNReal.le_tsum κ
+  unfold weightedValueExecution
+  exact ENNReal.le_tsum (f := fun j => groupoidWeight w (EnrichedExecution.rep X A j.1)) κ
 
 /-- A single instance of a clause with no selected literal label
 is an accepted interaction, regardless of the other source clauses. -/
