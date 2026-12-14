@@ -1,0 +1,43 @@
+% A Theory of Compositional Interaction II: The Algebra of Execution.
+% Rewrite of 14 December 2026, from the outline; the verified source is the
+% old paper in tex/algebraic-execution at feea235f.
+%
+% Conventions.
+% - It compiles with LuaLaTeX and BibTeX (fontspec, unicode-math, TeX Gyre
+%   Pagella and Pagella Math). The files are plain ASCII.
+% - After each theorem, proposition, lemma, corollary and fact, a comment
+%   gives its status, as in the old paper.
+% - The companion papers are cited as [I] and [III], by the names of their
+%   results.
+
+\input{preamble}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+
+\tableofcontents
+
+% Sections. The part letter says which writer owns each file.
+\input{sections/s1-formula}          % Part A
+\input{sections/s2-configurations}   % Part A
+\input{sections/s3-contraction}      % Part A
+\input{sections/s4-execution}        % Part B
+\input{sections/s5-composition}      % Part C
+\input{sections/s6-coefficients}     % Part B
+\input{sections/s7-classical}        % Part D
+\input{sections/s8-related}          % Part D
+
+\nocite{PaperI,PaperIII}
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\input{sections/app-a-checks}        % Part D
+\section{Proofs}\label{app:proofs}
+\input{sections/app-b-proofs-configurations}  % Part A
+\input{sections/app-b-proofs-execution}       % Part B
+\input{sections/app-b-proofs-composition}     % Part C
+\input{sections/app-b-proofs-classical}       % Part D
+\end{document}
