@@ -201,6 +201,67 @@ noncomputable def rightUnitorPorts (X : SignedInterface B) :
     | inl c => rfl
     | inr c => exact (emptyPortElim c).elim
 
+
+/-- Reassociation acts by the three ordinary coproduct injections.
+State the equations in terms of the actual encoded port subtypes. -/
+theorem associatorPorts_leftTriple (X Y Z : SignedInterface B)
+    (b : (X.Port ⊕ Y.Port) ⊕ Z.Port) :
+    (T.associatorPorts X Y Z).equiv (T.leftTriple X Y Z b) =
+      T.rightTriple X Y Z (Equiv.sumAssoc X.Port Y.Port Z.Port b) := by
+  change T.rightTriple X Y Z (Equiv.sumAssoc X.Port Y.Port Z.Port
+    ((T.leftTriple X Y Z).symm (T.leftTriple X Y Z b))) = _
+  rw [Equiv.symm_apply_apply]
+
+theorem symmetryPorts_inl (X Y : SignedInterface B) (b : X.Port) :
+    (T.symmetryPorts X Y).equiv (T.tensorPortEquiv X Y (.inl b)) =
+      T.tensorPortEquiv Y X (.inr b) := by
+  change T.tensorPortEquiv Y X (Equiv.sumComm X.Port Y.Port
+    ((T.tensorPortEquiv X Y).symm (T.tensorPortEquiv X Y (.inl b)))) = _
+  rw [Equiv.symm_apply_apply]
+  rfl
+
+theorem symmetryPorts_inr (X Y : SignedInterface B) (b : Y.Port) :
+    (T.symmetryPorts X Y).equiv (T.tensorPortEquiv X Y (.inr b)) =
+      T.tensorPortEquiv Y X (.inl b) := by
+  change T.tensorPortEquiv Y X (Equiv.sumComm X.Port Y.Port
+    ((T.tensorPortEquiv X Y).symm (T.tensorPortEquiv X Y (.inr b)))) = _
+  rw [Equiv.symm_apply_apply]
+  rfl
+
+theorem leftUnitorPorts_inr (X : SignedInterface B) (b : X.Port) :
+    (T.leftUnitorPorts X).equiv (T.tensorPortEquiv SignedInterface.empty X (.inr b)) = b := by
+  change leftEmptyEquiv X ((T.tensorPortEquiv SignedInterface.empty X).symm
+    (T.tensorPortEquiv SignedInterface.empty X (.inr b))) = _
+  rw [Equiv.symm_apply_apply]
+  rfl
+
+theorem rightUnitorPorts_inl (X : SignedInterface B) (b : X.Port) :
+    (T.rightUnitorPorts X).equiv (T.tensorPortEquiv X SignedInterface.empty (.inl b)) = b := by
+  change rightEmptyEquiv X ((T.tensorPortEquiv X SignedInterface.empty).symm
+    (T.tensorPortEquiv X SignedInterface.empty (.inl b))) = _
+  rw [Equiv.symm_apply_apply]
+  rfl
+
+/-- At the port-map level, the symmetry is involutive. The
+structural composition law lifts it to weighted programmes. -/
+theorem symmetryPorts_involutive (X Y : SignedInterface B) :
+    (T.symmetryPorts X Y).trans (T.symmetryPorts Y X) =
+      PortIso.refl (T.tensorObj X Y) := by
+  apply PortIso.ext_equiv
+  intro b
+  obtain ⟨c, rfl⟩ := (T.tensorPortEquiv X Y).surjective b
+  change (T.symmetryPorts Y X).equiv
+    ((T.symmetryPorts X Y).equiv (T.tensorPortEquiv X Y c)) = _
+  cases c with
+  | inl c => rw [T.symmetryPorts_inl, T.symmetryPorts_inr]; rfl
+  | inr c => rw [T.symmetryPorts_inr, T.symmetryPorts_inl]; rfl
+
+theorem symmetry_arrow_involutive (X Y : SignedInterface B) :
+    Tagged.compose (T.symmetryPorts X Y).arrow (T.symmetryPorts Y X).arrow =
+      Tagged.identity (T.tensorObj X Y) := by
+  rw [PortIso.arrow_trans, T.symmetryPorts_involutive, PortIso.refl_arrow]
+
+
 open CategoryTheory
 
 noncomputable def associatorIso (X Y Z : Prog B) :
