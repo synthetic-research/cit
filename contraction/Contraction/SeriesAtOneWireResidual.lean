@@ -1,0 +1,109 @@
+import Contraction.SeriesAtOneWireMatching
+
+/-!
+# Residual transport through wire stars
+
+Separate the bijection of surviving numbered occurrences from the
+choice of principal unifier. The residual is a list modulo
+permutation, not a set of distinct items.
+-/
+
+namespace Contraction
+open TranscendentalSyntax
+
+namespace SeriesAtOne
+
+universe u v
+variable {I : Type u} {Symbol : Type v}
+
+/-- Standardizing a clause apart at any instance slot preserves its
+configuration. The extension is needed only on its finite variables. -/
+theorem slot_configuration (L : Clause Symbol) (c : ℕ) :
+    Configuration.mk (L.map (Item.rename (slot c))) = Configuration.mk L := by
+  classical
+  let S := varSet L
+  let V := S ∪ S.image (slot c)
+  obtain ⟨p, hp, _⟩ := exists_perm_extend
+    (S := S) (V := V) (f := slot c) Finset.subset_union_left
+    (fun x hx => Finset.mem_union_right _ (Finset.mem_image_of_mem _ hx))
+    (fun _ _ _ _ h => (slot_injective h).2)
+  have he : L.map (Item.rename (slot c)) = L.map (Item.rename p) := by
+    apply List.map_congr_left
+    intro e he
+    exact Item.subst_congr fun x hx => by rw [hp x (mem_varSet.2 ⟨e, he, hx⟩)]
+  rw [he, Configuration.mk_map_rename]
+
+/-- The executable choice of principal unifier has the same residual
+configuration as any explicit principal substitution. -/
+theorem residual_configuration_principal [DecidableEq Symbol]
+    (P : I → Clause Symbol) (δ : TranscendentalSyntax.Interaction I)
+    (μ : Nat → Term Symbol) (hμ : FiniteUnification.Principal (δ.equations P) μ) :
+    Configuration.mk (δ.resolvent P) = Configuration.mk (δ.resolventWith P μ) := by
+  obtain ⟨ν, hν⟩ := Interaction.solvable_iff_unifier.1 ⟨μ, hμ.1⟩
+  unfold Interaction.resolvent
+  rw [hν]
+  exact configuration_eq_of_clauseVariant
+    (Interaction.resolventWith_variant (Interaction.unifier_principal hν) hμ)
+
+private theorem filterMap_range_items {α β : Type _} (g : α → β) :
+    ∀ l : List α, (List.range l.length).filterMap (fun k => l[k]?.map g) = l.map g
+  | [] => rfl
+  | a :: l => by
+    rw [List.length_cons, List.range_succ_eq_map, List.filterMap_cons, List.filterMap_map]
+    simp only [List.getElem?_cons_zero, Option.map_some, List.map_cons]
+    congr 1
+    refine Eq.trans ?_ (filterMap_range_items g l)
+    congr 1
+
+private theorem filterMap_congr_on {α β : Type _} {f g : α → Option β} :
+    ∀ {l : List α}, (∀ a ∈ l, f a = g a) → l.filterMap f = l.filterMap g
+  | [], _ => rfl
+  | a :: l, h => by
+    rw [List.filterMap_cons, List.filterMap_cons, h a List.mem_cons_self,
+      filterMap_congr_on fun b hb => h b (List.mem_cons_of_mem a hb)]
+
+/-- To establish the exact residual, it suffices to associate each
+position of the desired clause with a distinct unlinked occurrence,
+exhaust all unlinked occurrences, and preserve the substituted item
+at that position. This proves equality of configurations even for
+repeated equal items. -/
+theorem residual_configuration_of_positions [DecidableEq Symbol]
+    (P : I → Clause Symbol) (δ : TranscendentalSyntax.Interaction I)
+    (μ : Nat → Term Symbol) (hμ : FiniteUnification.Principal (δ.equations P) μ)
+    (D : Clause Symbol) (c : ℕ) (f : ℕ → Occurrence)
+    (hinj : ∀ p < D.length, ∀ q < D.length, f p = f q → p = q)
+    (hcover : ∀ o, o ∈ δ.unlinked P ↔ ∃ p < D.length, f p = o)
+    (hitem : ∀ p < D.length,
+      (δ.item P (f p)).map (fun x => (x.rename (slot (f p).inst)).subst μ) =
+        D[p]?.map (Item.rename (slot c))) :
+    Configuration.mk (δ.resolvent P) = Configuration.mk D := by
+  have hnd : ((List.range D.length).map f).Nodup := by
+    rw [List.Nodup, List.pairwise_map]
+    exact List.nodup_range.imp_of_mem fun hp hq hpq he =>
+      hpq (hinj _ (List.mem_range.1 hp) _ (List.mem_range.1 hq) he)
+  have hp : ((List.range D.length).map f).Perm (δ.unlinked P) := by
+    rw [List.perm_ext_iff_of_nodup hnd Interaction.unlinked_nodup]
+    intro o
+    rw [List.mem_map, hcover]
+    simp only [List.mem_range]
+  let g := fun o : Occurrence =>
+    (δ.item P o).map fun x => (x.rename (slot o.inst)).subst μ
+  have hv : (δ.resolventWith P μ).Perm (D.map (Item.rename (slot c))) := by
+    unfold Interaction.resolventWith
+    change ((δ.unlinked P).filterMap g).Perm _
+    have hperm := hp.symm.filterMap g
+    rw [List.filterMap_map] at hperm
+    refine hperm.trans (List.Perm.of_eq ?_)
+    calc
+      _ = (List.range D.length).filterMap (fun p => D[p]?.map (Item.rename (slot c))) :=
+        filterMap_congr_on (fun p hp => hitem p (List.mem_range.1 hp))
+      _ = _ := filterMap_range_items _ D
+  calc
+    _ = Configuration.mk (δ.resolventWith P μ) :=
+      residual_configuration_principal P δ μ hμ
+    _ = Configuration.mk (D.map (Item.rename (slot c))) :=
+      configuration_eq_of_clauseVariant (Clause.Variant.of_perm hv)
+    _ = _ := slot_configuration D c
+
+end SeriesAtOne
+end Contraction
