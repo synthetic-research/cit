@@ -1,0 +1,75 @@
+% ===========================================================================
+\section*{What we use from Section~2}
+\addcontentsline{toc}{section}{What we use from Section~2}
+% ===========================================================================
+
+Section~2 builds the category in which observation and types take place.
+Sections~3 and~4 use the following, all of it proved there.
+
+\begin{itemize}
+\item \emph{Configurations.} A configuration is a list of items, plain
+  terms $t$ and literals $\sy a^{+}(t)$ and $\sy a^{-}(t)$ on symbols $\sy
+  a$, taken up to renaming of variables and permutation; $\emptyconf$ is
+  the empty one. A substitution $\theta$ maps variables to terms; we write
+  $\theta(t)$ for its value on a term $t$, and it acts on literals and
+  configurations through their terms.
+\item \emph{Series.} A programme $P$ lists configurations $E_i$ with
+  degrees $n_i \ge 1$ and weights $w_i$; it presents the graded series
+  $\mu(P) = \sum_i w_i \, z^{n_i} E_i$. A \emph{series at $1$} $\sigma$
+  gives each configuration $E$ a weight $\sigma(E) \in [0, \infty]$; its
+  \emph{clauses} are the configurations of nonzero weight, its
+  \emph{augmentation} is $\aug(\sigma) := \sum_E \sigma(E)$, and a
+  \emph{scalar} is a series at $1$ without literals. A graded series with
+  nonnegative real coefficients has a value $\sigma(1)$ at $z = 1$.
+\item \emph{Execution.} Executing a series $\sigma$ on a set $R$ of symbols
+  links literals $\sy a^{+}(t)$ and $\sy a^{-}(t')$ with $\sy a \in R$ in
+  every way, and keeps the \emph{accepted} interactions: those that are
+  connected, solvable (the equations $t \eqd t'$ of their links have a
+  unifier) and complete (every literal on $R$ is linked). At $1$,
+  \[
+    \sigma_R = \sum_{[\Gamma]} \frac{w(\Gamma)}{|\Aut\Gamma|} \,
+      \res(\Gamma),
+  \]
+  over the isomorphism classes of accepted interactions. Here $w(\Gamma)$
+  is the product of the weights of the instances of clauses in $\Gamma$,
+  and the residual $\res(\Gamma)$ is the configuration of the unlinked
+  items, with the unifier applied. We call $w(\Gamma)/|\Aut\Gamma|$ the
+  \emph{weight} of the class. The automorphisms of a connected interaction
+  act freely on its instances, so $|\Aut\Gamma|$ is at most the number of
+  its instances of any one clause. A graded series $\sigma = \mu(P)$ is
+  executed by $\sigma_R := \log \E_R[e^{\sigma}]$, which is the same sum
+  over the accepted interactions of $P$, each class with the factor
+  $z^{\deg\Gamma}$, where $\deg\Gamma$ adds the degrees of the instances.
+  Execution commutes with taking values at $1$.
+\item \emph{Three rules.} For series at $1$:
+  \begin{itemize}
+  \item[(X1)] $\sigma_R$ may be computed with any programme whose weights
+    add up to those of $\sigma$, for instance with one index for each
+    clause;
+  \item[(X2)] \emph{staging}: $\sigma_\emptyset = \sigma$, and $(\sigma_R +
+    \tau)_S = (\sigma + \tau)_{R \cup S}$ when $\tau$ has no literal on
+    $R$;
+  \item[(X3)] \emph{independent parts}: $(\sigma + \tau)_{R \cup S} =
+    \sigma_R + \tau_S$ when $R \cap S = \emptyset$, $\sigma$ has no
+    literal on $S$ and $\tau$ none on $R$.
+  \end{itemize}
+\item \emph{The category $\Prog$.} An \emph{interface} $R$ is a finite set
+  of symbols, each with a sign; $R^*$ has the opposite signs, $R \otimes S$
+  is the union of two interfaces without common symbols, and $I :=
+  \emptyset$. A series \emph{lies on} $R$ when each of its literals has a
+  symbol of $R$ and its sign. A morphism $f \colon R \to S$ is a series at
+  $1$ that lies on $R^* \otimes S$, and composition executes the shared
+  interface:
+  \[
+    g \circ f := (f + g)_S \qquad (f \colon R \to S,\ g \colon S \to Q).
+  \]
+  The identity of $R$ is the sum of the \emph{wires} $[\sy a^{\mp}(y),
+  \sy a'^{\pm}(y)]$, one for each symbol $\sy a$ of $R$ with the sign
+  $\pm$, where $\sy a'$ is its copy in a relabelled copy of $R$. Composing
+  with wires relabels, and a series is identified with its relabellings.
+  $\Prog$ is compact closed, with $f \otimes g := f + g$, the unit $I$
+  and the dual $R^*$; its unit and counit of duality are wires. Its
+  scalars $\Prog(I, I)$ are the scalars above, and they compose by
+  addition, with $\mathrm{id}_I = 0$. The dimension of a nonempty
+  interface is $\infty \cdot \emptyconf$.
+\end{itemize}

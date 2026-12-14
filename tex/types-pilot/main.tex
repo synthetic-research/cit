@@ -1,0 +1,102 @@
+% A Theory of Compositional Interaction III: Types, Proofs and Exponentials.
+% Pilot of Sections 3 and 4, rewritten from an outline.
+%
+% Conventions.
+% - It compiles with LuaLaTeX and BibTeX, with the preamble and the
+%   bibliography of the paper (../logical-semantics). The files are plain
+%   ASCII.
+% - Sections and results are numbered as in the paper: the pilot is its
+%   Sections 3 and 4. Section 2 is summarised at the start, and Sections 5
+%   and 6 are referred to by number.
+% - After each theorem, proposition, lemma, corollary and fact, a comment
+%   gives its status, in one of these forms:
+%     % status: by hand, proof in the paper
+%     % status: by hand, proof in Section 5
+%     % status: cited, <the source and its result>
+%     % status: open
+
+\input{../logical-semantics/preamble}
+
+% ---------------------------------------------------------------------------
+% Notation of the pilot (see the table at the start of Section 3)
+% ---------------------------------------------------------------------------
+\newcommand{\emptyconf}{[\,]}                         % the empty configuration
+\newcommand{\Ff}{\mathcal{F}}                          % a focus
+\newcommand{\Ffin}{\mathcal{F}_{\mathrm{fin}}}
+\newcommand{\Fone}{\mathcal{F}_{1}}
+\newcommand{\FGoI}{\mathcal{F}_{\mathrm{GoI}}}
+\newcommand{\Fset}{\mathcal{F}_{\mathrm{set}}}
+\newcommand{\Fe}{\{[\,]\}}                             % the focus {[ ]}
+\newcommand{\Gg}{\mathcal{G}}                          % finite coefficient of [ ]
+\newcommand{\Mm}{\mathcal{M}}                          % multiples of [ ]
+\newcommand{\Sc}{\Prog(I, I)}                          % all scalars
+\newcommand{\rts}{\mathrm{roots}}
+% Tensor and par; the slack ones carry the mark s.
+\newcommand{\tp}{\mathbin{\otimes^{+}}}
+\newcommand{\tm}{\mathbin{\otimes^{-}}}
+\newcommand{\stp}{\mathbin{\otimes^{+}_{\mathrm{s}}}}
+\newcommand{\stm}{\mathbin{\otimes^{-}_{\mathrm{s}}}}
+\newcommand{\unitp}{1^{+}}
+\newcommand{\unitm}{1^{-}}
+\newcommand{\sunitp}{1^{+}_{\mathrm{s}}}
+\newcommand{\sunitm}{1^{-}_{\mathrm{s}}}
+% Categories of the three constructions, and functors between them.
+\newcommand{\Slack}{\mathbf{Slack}}
+\newcommand{\SlackP}{\mathbf{Slack}^{\mathrm{p}}}
+\newcommand{\SlackT}{\mathbf{Slack}^{\mathrm{t}}}
+\newcommand{\Closed}{\mathbf{Closed}}
+\newcommand{\Type}{\mathbf{Type}}
+\newcommand{\clp}{\mathrm{cl}_{\mathrm{p}}}
+\newcommand{\clt}{\mathrm{cl}_{\mathrm{t}}}
+\newcommand{\clb}{\mathrm{cl}}
+\newcommand{\upf}{\mathrm{up}}
+\newcommand{\lowf}{\mathrm{low}}
+\newcommand{\Int}{\mathrm{Int}}
+% Intervals of closed sets: <U, U'>.
+\newcommand{\ival}[2]{\langle #1, #2 \rangle}
+% Background passages.
+\newcommand{\background}[1]{\par\medskip\noindent\textit{Background: #1.}\ }
+
+% ---------------------------------------------------------------------------
+% Diagram styles (monochrome)
+% ---------------------------------------------------------------------------
+\tikzset{
+  ts clause/.style={rectangle split, rectangle split horizontal,
+    rectangle split parts=#1, draw, rounded corners=1.5pt, font=\small,
+    inner sep=2.5pt},
+  ts link/.style={semithick},
+  ts symbol/.style={font=\footnotesize},
+  ts block/.style={draw, densely dashed, rounded corners},
+  ts arrow/.style={-Stealth},
+  ts note/.style={font=\footnotesize},
+  ts box/.style={draw, minimum width=7mm, minimum height=6mm},
+  ts wire/.style={semithick},
+  ts node/.style={circle, draw, inner sep=1.2pt, font=\footnotesize},
+}
+
+\renewcommand{\papertitle}{A Theory of Compositional Interaction III:
+  Types, Proofs and Exponentials. Pilot of Sections 3 and 4}
+\title{A Theory of Compositional Interaction III:\\
+  Types, Proofs and Exponentials\\[0.5ex]
+  \large Pilot of Sections 3 and 4}
+\hypersetup{pdftitle={\papertitle}}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+
+\input{sections/uses}
+
+\setcounter{section}{2}
+\input{sections/observation}
+\input{sections/types}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\input{sections/appendix-proofs}
+\input{sections/appendix-notation}
+
+\end{document}

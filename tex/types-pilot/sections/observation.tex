@@ -1,0 +1,609 @@
+% ===========================================================================
+\section{Observation}\label{sec:observation}
+% ===========================================================================
+
+How does one series observe another? In transcendental syntax a programme
+is tested by executing it against another, and types are sets of
+programmes that pass the same tests \cite{Girard2017TS1,EngSeiller2022}.
+This section makes the outcome of a test a single object. Two of the
+sources' tests read one number, the \emph{measurement}, and the third reads
+the execution itself (Proposition~\ref{prop:tests}). In $\Prog$, testing is
+composition: a point $u \colon I \to R$ and a test $x \colon R \to I$
+compose to a scalar, and a set of scalars, a \emph{focus}, says which
+scalars count as passing (Definition~\ref{def:focus}). The resulting
+orthogonality has polars and a closure, and one rule moves sets of points
+and tests along morphisms, \emph{transfer} (Lemma~\ref{lem:transfer}). On
+the empty interface all closed sets can be listed
+(Proposition~\ref{prop:closed-scalars}), and they supply the smallest
+examples of Section~\ref{sec:types}. This section uses Section~2, through
+the summary above, and a background passage on polarities.
+
+\paragraph{Notation.}
+Table~\ref{tab:notation} lists the symbols of Sections~\ref{sec:observation}
+and~\ref{sec:types}, each with the reason for the choice. Each symbol has
+one meaning: the circle $\circ$ is composition only, $\perp$ is
+orthogonality only, and square brackets are configurations only.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}
+  >{\raggedright\arraybackslash}p{0.32\textwidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+symbol & meaning & why this choice\\
+\midrule
+$R, S, Q$; $I$ & interfaces, sets of symbols; $I = \emptyset$ &
+  these capitals name interfaces only\\
+$R^*$, $A^*$ & dual interface, dual object &
+  $*$ marks every duality, so $\perp$ is free for orthogonality\\
+$u, v$; $U, V, W$ & points; sets of points &
+  one letter family for each kind of thing\\
+$x, x', x_1$; $X, Y, Z$ & tests; sets of tests &
+  a letter tells a point from a test\\
+$f, g, h$ & morphisms of $\Prog$ & \\
+$s, s'$; $\lambda$; $\sigma, \tau$ & scalars; real numbers; series &
+  \\
+$x \circ u$, $g \circ f$ & composition in $\Prog$ &
+  the circle is never a polar\\
+$u \perp x$; $U^\perp$, $U^{\perp\perp}$ & orthogonality; polar, closure &
+  a polar is the set of what is orthogonal\\
+$A, B, C$ & slack types, of any of the three kinds & \\
+$\tp$, $\tm$ & tensor, par &
+  the sign of the unit and of the dual connective\\
+$\stp$, $\stm$ & slack tensor, slack par &
+  they differ from $\tp$ and $\tm$ on types\\
+$\unitp$, $\unitm$; $\sunitp$, $\sunitm$ & units of $\tp$, $\tm$; of
+  $\stp$, $\stm$ & $\perp$ is not a unit\\
+$\ival{U}{U'}$ & the interval from $U$ to $U'$ &
+  square brackets are configurations\\
+$\theta(t)$ & a substitution applied to a term &
+  the same reason; Appendix~\ref{app:notation} tries $t[\theta]$\\
+$\alpha, \beta$; $\alpha^*$ & atoms; a dual atom &
+  $X$ and $Y$ are sets of tests\\
+$\meas{R}{\sigma}{\tau}$ & the measurement & \\
+\bottomrule
+\end{tabularx}
+\caption{Notation of Sections~\ref{sec:observation}
+and~\ref{sec:types}.}
+\label{tab:notation}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\subsection{Measuring an interaction}\label{sec:measurement}
+% ---------------------------------------------------------------------------
+
+Eng and Seiller define three tests, which they call orthogonalities
+\cite[Def.~5.1]{EngSeiller2022}, and the companion paper \compI\ reads them
+on counts. For a programme $P$ and a test $T$, executed together on a set
+$R$ of symbols,
+\begin{leftdisplay}
+&T \perp^{\mathrm{fin}} P &&\iff (P + T)_R \text{ has finitely many
+  indices},\\
+&T \perp^{1} P &&\iff \text{it has exactly one index},\\
+&T \perp^{\rts} P &&\iff \text{it has exactly one index, whose
+  configuration}\\
+& && \phantom{\iff{}} \text{is the roots of } P + T.
+\end{leftdisplay}
+Here $P + T$ has the indices of $P$ and those of $T$, so $\mu(P + T) =
+\mu(P) + \mu(T)$, and the indices of $(P + T)_R$ are the classes of its
+accepted interactions. The \emph{roots} of a programme are the
+configuration of the plain terms of all its clauses, different clauses
+renamed apart. All three tests read the execution $(P + T)_R$. The first
+two read only how many classes it has, and with weights this becomes a
+number.
+
+\begin{definition}[Measurement]\label{def:measurement}
+The \emph{measurement} of graded series $\sigma$ and $\tau$ on a set $R$
+of symbols is the power series
+\[
+  \meas{R}{\sigma}{\tau} := \aug\bigl((\sigma + \tau)_R\bigr),
+\]
+where the augmentation acts on each coefficient.
+\end{definition}
+
+Since $\aug$ is an algebra homomorphism, it commutes with the logarithm,
+so also $\meas{R}{\sigma}{\tau} = \log \aug\bigl(\E_R[e^{\sigma + \tau}]
+\bigr)$. For programmes $P$ and $T$,
+\[
+  \meas{R}{\mu(P)}{\mu(T)} = \sum_{[\Gamma]} \frac{w(\Gamma) \,
+    z^{\deg\Gamma}}{|\Aut\Gamma|},
+\]
+over the classes of accepted interactions of $P + T$ on $R$: the total
+weight of the classes, whatever their residuals. With nonnegative real
+weights, its value at $z = 1$ lies in $[0, \infty]$, and it is
+$\aug\bigl((\mu(P)(1) + \mu(T)(1))_R\bigr)$, since execution commutes with
+taking values at $1$. So the tests below are conditions on execution at
+$1$.
+
+\begin{proposition}[Tests as conditions on the measurement]\label{prop:tests}
+Let $P$ and $T$ be finite programmes with degrees and weights $1$,
+executed together on $R$, and let $\mval :=
+\meas{R}{\mu(P)}{\mu(T)}(1)$. Then
+\begin{leftdisplay}
+&T \perp^{\mathrm{fin}} P &&\iff \mval < \infty,\\
+&T \perp^{1} P &&\iff \mval = 1,\\
+&T \perp^{\rts} P &&\iff (\mu(P) + \mu(T))_R(1) \text{ is the roots of }
+  P + T.
+\end{leftdisplay}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{app:tests}) reads an interaction as a graph: the
+vertices are its instances, and each link is an edge between the instances
+of its two literals. A link is a \emph{bridge} when removing it
+disconnects the graph, and the interaction is a \emph{tree} when it is
+connected and every link is a bridge. A tree has no automorphism but the
+identity, so its class has the weight $1$. If a link $\ell$ is not a
+bridge, cut it, take $d$ copies of the interaction, and join each copy to
+the next by a copy of $\ell$: this gives an accepted interaction, the
+\emph{$d$-fold cover}, for each $d \ge 1$ (Figure~\ref{fig:cover}). Covers
+of different sizes lie in different classes, and the $d$-fold cover of an
+interaction with $k$ instances has at most $dk$ automorphisms. As $\sum_d
+1/(dk) = \infty$, the measurement is the number of classes when these are
+finitely many trees, and it is infinite otherwise.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % the interaction
+  \node[ts node] (v) at (0, 0.7) {$v$};
+  \node[ts node] (w) at (0, -0.7) {$w$};
+  \draw[ts link] (v) to[bend right=35] (w);
+  \draw[ts link, densely dashed] (v) to[bend left=35]
+    node[right, ts symbol] {$\ell$} (w);
+  \node[ts note] at (0, -1.75) {$\Gamma$};
+  % the 3-fold cover
+  \begin{scope}[xshift=5cm]
+    \foreach \k in {0, 1, 2} {
+      \node[ts node] (v\k) at (90-120*\k:1.25) {$v_{\k}$};
+      \node[ts node] (w\k) at (150-120*\k:1.25) {$w_{\k}$};
+    }
+    \foreach \k in {0, 1, 2} {
+      \draw[ts link] (v\k) -- (w\k);
+    }
+    \draw[ts link, densely dashed] (v0) -- node[ts symbol, auto=left]
+      {$\ell_0$} (w1);
+    \draw[ts link, densely dashed] (v1) -- node[ts symbol, auto=left]
+      {$\ell_1$} (w2);
+    \draw[ts link, densely dashed] (v2) -- node[ts symbol, auto=left]
+      {$\ell_2$} (w0);
+    \node[ts note] at (0, -1.75) {the $3$-fold cover of $\Gamma$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: an accepted interaction $\Gamma$ of two instances $v$ and
+$w$, joined by two links; the link $\ell$ is not a bridge. Two wires
+joined at both ends, as in the dimension of a one-symbol interface, are
+such an interaction. Right: its $3$-fold cover, with three copies of each
+instance; the copies of $\ell$ join each copy to the next. Its
+automorphisms are its three rotations, so its class has the weight $1/3$.
+For the two wires, the $d$-fold covers, for $d \ge 1$, are all the
+accepted interactions,
+and their weights add up to $\sum_{d \ge 1} 1/d = \infty$; this is why
+the dimension of a nonempty interface is $\infty \cdot \emptyconf$.}
+\label{fig:cover}
+\end{figure}
+
+The first two tests thus ask whether one number is finite, or equal to
+$1$. The third asks for the residual too: it is a condition on the
+execution $(\mu(P) + \mu(T))_R$, not only on its augmentation. With
+weights smaller than $1$, the covers of an interaction with one cycle can
+have a finite total weight. Section~6 computes the values of $\mval$, and
+shows that the first two tests are decidable under a condition on
+unification, and undecidable without it.
+
+Since the measurement is an augmentation of execution, it inherits the
+rules of execution. Staging gives the tests against a staged series, with
+no condition on automorphisms.
+
+\begin{corollary}[Tests after staging]\label{cor:tests-staging}
+Let $\sigma$ and $\tau$ be graded series and $Q$ and $R$ sets of symbols,
+and suppose that no literal of $\tau$ has its symbol in $Q$. Then
+\[
+  \meas{R}{\sigma_Q}{\tau} = \meas{Q \cup R}{\sigma}{\tau}.
+\]
+In particular, with the notation of Proposition~\ref{prop:tests} for $P$
+and $T$ executed on $Q \cup R$, $T \perp^{\mathrm{fin}} P$ exactly when
+$\meas{R}{\mu(P)_Q}{\mu(T)}(1)$ is finite, and $T \perp^{1} P$ exactly
+when it is $1$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Apply the augmentation to staging, $(\sigma_Q + \tau)_R = (\sigma +
+\tau)_{Q \cup R}$, and use Proposition~\ref{prop:tests} on $Q \cup R$.
+\end{proof}
+
+Here the staged series keeps the weights of its classes, and the identity
+holds before any test is applied; the companion paper \compI\ gives the
+corresponding statement on counts.
+
+% ---------------------------------------------------------------------------
+\subsection{Points, tests and foci}\label{sec:foci}
+% ---------------------------------------------------------------------------
+
+In $\Prog$, a series at $1$ that lies on $R$ is a morphism $I \to R$, and
+one that lies on $R^*$ is a morphism $R \to I$. Composing the two executes
+$R$ and leaves a scalar, which plays the part of the execution $(P + T)_R$
+above.
+
+\begin{definition}[Points, tests and foci]\label{def:focus}
+A \emph{point} of an interface $R$ is a morphism $u \colon I \to R$, and a
+\emph{test} of $R$ is a morphism $x \colon R \to I$; their composite is the
+scalar
+\[
+  x \circ u = (u + x)_R \in \Sc.
+\]
+A \emph{focus} is a set $\Ff$ of scalars. A point $u$ and a test $x$ are
+\emph{orthogonal}, $u \perp_{\Ff} x$ or $u \perp x$, when $x \circ u \in
+\Ff$. We use five foci:
+\begin{leftdisplay}
+&\Ffin := \{s : \aug(s) < \infty\}, \qquad \Fone := \{s : \aug(s) = 1\},\\
+&\FGoI := \{s : 0 < s(\emptyconf) < \infty\}, \qquad
+  \Fset := \{\lambda \emptyconf : 0 < \lambda \le \infty\}, \qquad \Fe,
+\end{leftdisplay}
+where $s(\emptyconf)$ is the coefficient of $\emptyconf$ in $s$.
+\end{definition}
+
+A test of $R$ is a point of $R^*$. The scalar $x \circ u$ adds up the
+classes of accepted interactions of $u + x$ on $R$, each with its weight
+and its residual. So, in words, $u \perp x$ holds
+\begin{itemize}
+\item for $\Ffin$, when the total weight of the classes is finite;
+\item for $\Fone$, when it is $1$;
+\item for $\FGoI$, when the total weight of the classes with the residual
+  $\emptyconf$ is neither $0$ nor $\infty$;
+\item for $\Fset$, when some class has a nonzero weight and every class of
+  nonzero weight has the residual $\emptyconf$;
+\item for $\Fe$, when moreover the total weight is $1$.
+\end{itemize}
+The focus $\FGoI$ is the orthogonality of Girard's geometry of interaction
+and of Seiller's interaction graphs, which asks that a measurement be
+neither $0$ nor $\infty$ \cite{Girard2011GoI5,Seiller2012IGM}. On ground
+configurations of two literals, which encode the edges of graphs, their
+measurement is the coefficient of $\emptyconf$ in ours \compII.
+
+A focus is \emph{determined by the augmentation} when it is $\{s :
+\aug(s) \in J\}$ for a set $J \subseteq [0, \infty]$, any set, not only an
+interval. $\Ffin$ and $\Fone$ are, with $J = [0, \infty[$ and $J = \{1\}$.
+
+\begin{proposition}[The tests as foci]\label{prop:foci}
+\leavevmode
+\begin{enumerate}
+\item Let $\Ff = \{s : \aug(s) \in J\}$. Then $u \perp x$ exactly when
+  $\aug(x \circ u) \in J$. For finite programmes $P$ and $T$ with degrees
+  and weights $1$, whose series lie on $R$ and on $R^*$,
+  \begin{leftdisplay}
+  &T \perp^{\mathrm{fin}} P &&\iff \mu(P)(1) \perp_{\Ffin} \mu(T)(1),\\
+  &T \perp^{1} P &&\iff \mu(P)(1) \perp_{\Fone} \mu(T)(1).
+  \end{leftdisplay}
+\item $\FGoI$, $\Fset$ and $\Fe$ are not determined by the augmentation:
+  some point $u$ and tests $x$ and $x'$ of $I$ have $\aug(x \circ u) =
+  \aug(x' \circ u)$, $u \perp x$ and not $u \perp x'$, at each of the
+  three.
+\item The test $\perp^{\rts}$ is given by no focus: some test $x$ and
+  points $u$ and $u'$, read as programmes with one index each, have $x
+  \circ u = x \circ u'$, $x \perp^{\rts} u'$ and not $x \perp^{\rts} u$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The first sentence restates the definitions. With $u := \mu(P)(1)$ and
+$x := \mu(T)(1)$, the number $\aug(x \circ u) = \aug((u + x)_R)$ is the
+value at $1$ of the measurement $\meas{R}{\mu(P)}{\mu(T)}$, and
+Proposition~\ref{prop:tests} concludes.
+
+(2) On $I$, take $u := 0$, $x := \emptyconf$ and $x' := [\nil]$. Scalars
+compose by addition, so $x \circ u = \emptyconf$ and $x' \circ u = [\nil]$,
+both of augmentation $1$. The scalar $\emptyconf$ lies in the three foci.
+The scalar $[\nil]$ lies in none: its coefficient of $\emptyconf$ is $0$,
+and its only clause is not $\emptyconf$.
+
+(3) Let $c_0 := \nil$, let $R := \{\sy a\}$ with the sign $+$, and let
+\[
+  x := [\sy a^-(c_0)], \qquad u := [\sy a^+(y), \sy r(y)], \qquad
+  u' := [\sy a^+(c_0), \sy r(c_0)],
+\]
+where $\sy r(y)$ and $\sy r(c_0)$ are plain terms. Each point meets $x$ in
+one link, whose equation sets $y$ to $c_0$, so $x \circ u = x \circ u' =
+[\sy r(c_0)]$. The roots of $u' + x$ are $[\sy r(c_0)]$, and those of $u +
+x$ are $[\sy r(y)]$, of which $[\sy r(c_0)]$ is not a variant. So $x
+\perp^{\rts} u'$ holds and $x \perp^{\rts} u$ fails.
+\end{proof}
+
+So the focus $\Fe$, like the test $\perp^{\rts}$, sees the residual of
+execution and not only its total weight; it sees it through $x \circ u$
+alone. The next example is the smallest in which a test sees the
+arguments of literals; Subsection~\ref{sec:intervals} and
+Appendix~\ref{app:notation} return to it.
+
+\begin{example}[Orthogonality on one symbol]\label{ex:one-symbol}
+Let $R := \{\sy a\}$ with the sign $+$, and let $c_0 := \nil$ and $c_1 :=
+(\nil, \nil)$, two closed terms, which do not unify. Take the point $u :=
+[\sy a^+(y)]$, its instance $u_0 := \theta(u) = [\sy a^+(c_0)]$ for
+$\theta(y) := c_0$, and the tests
+\[
+  x := [\sy a^-(y)], \qquad x_1 := [\sy a^-(c_1)].
+\]
+Each point and each test have one literal, so a connected, complete
+interaction of a point with a test has one instance of each and one link.
+It is accepted when the equation of the link has a unifier, and its
+residual is then $\emptyconf$. Hence
+\begin{leftdisplay}
+&x_1 \circ u = \emptyconf &&\text{the equation } y \eqd c_1 \text{ has the
+  unifier } \theta_1,\ \theta_1(y) := c_1,\\
+&x_1 \circ u_0 = 0 &&\text{the equation } c_0 \eqd c_1 \text{ has no
+  unifier},\\
+&x \circ u = x \circ u_0 = \emptyconf &&\text{the variable of } x \text{
+  takes the argument of the point}.
+\end{leftdisplay}
+At every focus that contains $\emptyconf$ and not $0$, such as $\Fone$,
+$\FGoI$, $\Fset$ and $\Fe$, the point $u$ passes both tests and its
+instance $u_0$ fails $x_1$. So a test can tell a series from its
+instances: tests see the arguments of literals, not only their symbols
+(Figure~\ref{fig:point-test}).
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % (a) a point and a test closing to a scalar
+  \node[ts box] (u) at (0, 0) {$u$};
+  \node[ts box] (x) at (2.2, 0) {$x$};
+  \draw[ts wire] (u.east) -- node[above, ts note] {$R$} (x.west);
+  \node[ts note] at (1.1, -0.9) {$x \circ u = (u + x)_R \in \Sc$};
+  \node[ts note] at (1.1, -1.6) {(a)};
+  % (b) the two interactions of the example
+  \begin{scope}[xshift=4.6cm, yshift=0.35cm]
+    \node[ts clause=1] (p) at (0, 0) {$\sy a^+(y)$};
+    \node[ts clause=1] (t) at (2.6, 0) {$\sy a^-(c_1)$};
+    \draw[ts link] (p.north) to[bend left=35]
+      node[above, ts symbol] {$y \eqd c_1$} (t.north);
+    \node[ts note, anchor=west] at (3.4, 0) {$x_1 \circ u = \emptyconf$};
+    \node[ts clause=1] (p0) at (0, -1.3) {$\sy a^+(c_0)$};
+    \node[ts clause=1] (t0) at (2.6, -1.3) {$\sy a^-(c_1)$};
+    \draw[ts link, densely dotted] (p0.north) to[bend left=35]
+      node[above, ts symbol] {$c_0 \eqd c_1$} (t0.north);
+    \node[ts note, anchor=west] at (3.4, -1.3) {$x_1 \circ u_0 = 0$};
+    \node[ts note] at (1.3, -1.95) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) A point $u$ of $R$ and a test $x$ of $R$ compose to a
+scalar; the empty interface $I$ is not drawn. (b) The two composites of
+Example~\ref{ex:one-symbol} with the test $x_1$: the link of $u$ with
+$x_1$ is accepted; that of its instance $u_0$ is not solvable (dotted),
+and no interaction remains.}
+\label{fig:point-test}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{Polars and closure}\label{sec:polars}
+% ---------------------------------------------------------------------------
+
+\background{polarities and closure}
+A relation between two sets describes each subset of one side by what it
+relates to on the other; describing twice gives a closure. Let $\perp$ be
+a relation between two sets. For a subset $U$ of the first, $U^\perp$ is
+the set of the elements of the second that are related to every element of
+$U$, and dually for subsets $X$ of the second. Then $U \subseteq X^\perp$
+exactly when $X \subseteq U^\perp$: the
+two maps reverse inclusions and form a Galois connection, and $U \mapsto
+U^{\perp\perp}$ is a closure operator, which is extensive, monotone and
+idempotent. For example, in $\mathbb{R}^n$ with $u \perp q$ when the scalar
+product of $u$ and $q$ is $0$, $U^\perp$ is the orthogonal complement of
+$U$, and $U^{\perp\perp}$ is the linear span of $U$. We need this because
+types are made of sets closed under this operator, as Eng and Seiller's
+behaviours are \cite[Def.~5.11]{EngSeiller2022}. The facts we use are
+short, and Lemma~\ref{lem:polars} proves them.
+
+\begin{definition}[Polars]\label{def:polars}
+Fix a focus. For a set $U$ of points of $R$, $U^\perp$ is the set of the
+tests of $R$ orthogonal to every element of $U$; for a set $X$ of tests of
+$R$, $X^\perp$ is the set of the points of $R$ orthogonal to every element
+of $X$. A set $U$ is \emph{closed} when $U = U^{\perp\perp}$.
+\end{definition}
+
+A test of $R$ is a point of $R^*$, and $x \circ u = (u + x)_R$ is
+symmetric in $u$ and $x$. So every statement below about points holds for
+tests, and we state the version for points.
+
+\begin{lemma}[Polars]\label{lem:polars}
+Let $U$ and $U'$ be sets of points of $R$, and $X$ a set of tests of $R$.
+\begin{enumerate}
+\item $U \subseteq X^\perp$ exactly when $X \subseteq U^\perp$.
+\item If $U \subseteq U'$, then $U'^\perp \subseteq U^\perp$. Moreover $U
+  \subseteq U^{\perp\perp}$ and $U^\perp = U^{\perp\perp\perp}$.
+\item The closed sets are the polars $X^\perp$, and $U^{\perp\perp}$ is
+  the smallest closed set that contains $U$.
+\item The polar of a union is the intersection of the polars, and an
+  intersection of closed sets is closed.
+\item The closed sets of points of $R$ form a complete lattice under
+  inclusion: the meet is the intersection, the join is the closure of the
+  union, the top is the set $\emptyset^\perp$ of all points, and the
+  bottom is $\emptyset^{\perp\perp}$. Taking polars is an order-reversing
+  bijection from the closed sets of tests onto the closed sets of points,
+  with the inverse $U \mapsto U^\perp$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Both say that every element of $U$ is orthogonal to every element of
+$X$. (2) The first claim is clear. Then (1) with $X := U^\perp$ gives $U
+\subseteq U^{\perp\perp}$; the same for the set of tests $U^\perp$ gives
+$U^\perp \subseteq U^{\perp\perp\perp}$, and the first claim applied to $U
+\subseteq U^{\perp\perp}$ gives the converse. (3) By~(2) for tests,
+$X^{\perp\perp\perp} = X^\perp$, so a polar is closed; and a closed set
+$U$ is the polar of $U^\perp$. If $K$ is closed and contains $U$, then
+$U^{\perp\perp} \subseteq K^{\perp\perp} = K$ by~(2). (4) The first claim
+holds by definition; so an intersection $\bigcap_i X_i^\perp$ of closed
+sets is the polar $(\bigcup_i X_i)^\perp$. (5) follows from (3), (4) and
+(2): a closed set $U$ has $U = (U^\perp)^\perp$, and a closed set of tests
+$X$ has $X = (X^\perp)^\perp$.
+\end{proof}
+
+Polars move along morphisms by one rule.
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+Let $f \colon R \to S$ be a morphism, $u$ a point of $R$ and $y$ a test of
+$S$. Then
+\[
+  y \circ (f \circ u) = (y \circ f) \circ u,
+\]
+so $f \circ u \perp y$ exactly when $u \perp y \circ f$. For a set $U$ of
+points of $R$ and a set $Y$ of tests of $S$:
+\begin{leftdisplay}
+&\text{(T)} && f \circ U \subseteq Y^\perp \iff Y \circ f \subseteq
+  U^\perp,\\
+&\text{(T$'$)} && f \circ U \subseteq Y^\perp \iff f \circ U^{\perp\perp}
+  \subseteq Y^\perp \iff Y^{\perp\perp} \circ f \subseteq U^\perp.
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The identity is associativity in $\Prog$. Both sides of (T) say that $u
+\perp y \circ f$ for all $u \in U$ and $y \in Y$. In (T$'$), the second
+condition implies the first, since $U \subseteq U^{\perp\perp}$.
+Conversely, the first gives
+\begin{align*}
+  Y \circ f &\subseteq U^\perp = (U^{\perp\perp})^\perp
+    &&\text{by (T) and Lemma~\ref{lem:polars}(2)},\\
+  f \circ U^{\perp\perp} &\subseteq Y^\perp
+    &&\text{by (T) for } U^{\perp\perp}.
+\end{align*}
+The same argument with the roles of points and tests exchanged shows that
+$Y \circ f \subseteq U^\perp$ exactly when $Y^{\perp\perp} \circ f
+\subseteq U^\perp$, and (T) joins it to the first condition.
+\end{proof}
+
+By staging, both sides of the identity are the scalar $(u + f + y)_{R \cup
+S}$: transfer is staging seen through a focus, as
+Corollary~\ref{cor:tests-staging} is staging seen through the
+augmentation.
+
+\begin{corollary}[Stability]\label{cor:stability}
+Let $U$ be a set of points of $R$.
+\begin{enumerate}
+\item For a set $V$ of points of $S$, let $U + V := \{u + v : u \in U, v
+  \in V\}$, a set of points of $R \otimes S$. Then
+  \[
+    (U + V)^\perp = (U^{\perp\perp} + V)^\perp = (U + V^{\perp\perp})^\perp.
+  \]
+\item For a set $Y$ of tests of $S$, the set of the morphisms $f \colon R
+  \to S$ with $y \circ f \circ u \in \Ff$ for all $u \in U$ and $y \in Y$
+  does not change when $U$ is replaced by $U^{\perp\perp}$, or $Y$ by
+  $Y^{\perp\perp}$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(2) The condition on $f$ says $f \circ U \subseteq Y^\perp$, and (T$'$)
+says that it is equivalent to $f \circ U^{\perp\perp} \subseteq Y^\perp$,
+the condition for $U^{\perp\perp}$, and to $Y^{\perp\perp} \circ f
+\subseteq U^\perp$, the condition for $Y^{\perp\perp}$. (1) For $u \in U$,
+the morphism $u \otimes \mathrm{id}_S \colon S \to R \otimes S$ sends a
+point $v$ of $S$ to $u + v$, by independent parts and the identity law. So
+a test $h$ of $R \otimes S$ lies in $(U + V)^\perp$ exactly when $(u
+\otimes \mathrm{id}_S) \circ V \subseteq \{h\}^\perp$ for every $u \in U$.
+By~(2), this holds exactly when $(u \otimes \mathrm{id}_S) \circ
+V^{\perp\perp} \subseteq \{h\}^\perp$ for every $u \in U$, that is, when
+$h \in (U + V^{\perp\perp})^\perp$. The other equality is symmetric.
+\end{proof}
+
+\begin{corollary}[Closure and maps]\label{cor:closure-maps}
+Let $f \colon R \to S$ be a morphism.
+\begin{enumerate}
+\item If $V$ is a closed set of points of $S$ and $f \circ U \subseteq V$,
+  then $f \circ U^{\perp\perp} \subseteq V$.
+\item If $X$ is a closed set of tests of $R$ and $Y \circ f \subseteq X$,
+  then $Y^{\perp\perp} \circ f \subseteq X$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) As $V = (V^\perp)^\perp$, (T$'$) with $Y := V^\perp$ gives $f \circ
+U^{\perp\perp} \subseteq V^{\perp\perp} = V$. (2) As $X = (X^\perp)^\perp$,
+the inclusion $Y \circ f \subseteq X$ says $f \circ X^\perp \subseteq
+Y^\perp$, by (T) with $U := X^\perp$; and (T$'$) turns this into
+$Y^{\perp\perp} \circ f \subseteq X$.
+\end{proof}
+
+\begin{lemma}[The empty set is closed]\label{lem:empty-closed}
+At each of the five foci, the empty set is a closed set of points, and of
+tests, of every interface.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The empty set is closed when $\emptyset^{\perp\perp} = \emptyset$, that is,
+when no point is orthogonal to every test. A scalar $s$ lies on every
+interface, so it is a test of every $R$. A point $u$ of $R$ has one sign
+on each symbol, so no two of its literals can be linked; an accepted
+interaction of $u + s$ on $R$ is then a single clause, of $s$ or of $u$
+without literals, and $s \circ u$ is $s$ plus the clauses of $u$ without
+literals. Take $s := [\nil]$ at $\Fe$ and $\Fset$, so that $s \circ u$ has
+the clause $[\nil]$; $s := 2 \emptyconf$ at $\Fone$, so that its
+augmentation is at least $2$; and $s := \infty \cdot \emptyconf$ at $\Ffin$
+and $\FGoI$, so that its coefficient of $\emptyconf$ is $\infty$. In each
+case $s \circ u \notin \Ff$. The same scalars, read as points, give the
+claim for tests.
+\end{proof}
+
+On the empty interface, points and tests are scalars, and every closed set
+can be listed.
+
+\begin{proposition}[Closed sets of scalars]\label{prop:closed-scalars}
+The points and the tests of $I$ are the scalars, and $x \circ u = u + x$.
+So the closed sets of points and of tests of $I$ are the same; at each
+focus they are those of Table~\ref{tab:closed-scalars}, where
+\[
+  L_\lambda := \{s : \aug(s) = \lambda\}, \qquad
+  \Gg := \{s : s(\emptyconf) < \infty\}, \qquad
+  \Mm := \{\lambda \emptyconf : 0 \le \lambda \le \infty\}.
+\]
+In particular:
+\begin{enumerate}
+\item at $\Fe$ and at $\Fone$, the closed sets $\{0\}$ and $\Ff$ have a
+  union that is not closed: its polar is empty;
+\item at $\Ffin$, $\FGoI$ and $\Fset$, the closed sets of scalars form a
+  chain, so every union of closed sets of scalars is closed.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+focus & closed sets of scalars\\
+\midrule
+$\Fe$ & $\emptyset$, $\Sc$, and $\{\lambda \emptyconf\}$ for $0 \le
+  \lambda \le 1$\\
+$\Fone$ & $\emptyset$, $\Sc$, and $L_\lambda$ for $0 \le \lambda \le 1$
+  (so $L_0 = \{0\}$ and $L_1 = \Fone$)\\
+$\Ffin$ & $\emptyset \subset \Ffin \subset \Sc$\\
+$\FGoI$ & $\emptyset \subset \FGoI \subset \Gg \subset \Sc$\\
+$\Fset$ & $\emptyset \subset \Fset \subset \Mm \subset \Sc$\\
+\bottomrule
+\end{tabular}
+\caption{The closed sets of points, and of tests, of the empty interface
+$I$ (Proposition~\ref{prop:closed-scalars}).}
+\label{tab:closed-scalars}
+\end{table}
+
+The proof (Appendix~\ref{app:closed-scalars}) computes polars. Weights are
+nonnegative and $\aug$ is additive, so $u + x \in \Ff$ constrains $u$ and
+$x$ separately. At $\Fe$, for instance, $u + x = \emptyconf$ exactly when
+$u = \lambda \emptyconf$ and $x = (1 - \lambda) \emptyconf$ with $0 \le
+\lambda \le 1$: the polar of $\{\lambda \emptyconf\}$ is $\{(1 - \lambda)
+\emptyconf\}$, and every other nonempty set has the empty polar.
+
+Orthogonality is now a relation between the points and the tests of each
+interface, with polars, closed sets, and transfer along morphisms. A type
+will be an interface with a set of points and a set of tests that pass each
+other; Section~\ref{sec:types} asks how much more it should require.
