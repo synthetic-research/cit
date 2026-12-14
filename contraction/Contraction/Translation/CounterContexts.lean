@@ -23,7 +23,7 @@ def ruleOfCharge (s : Int) : UnaryCounter.Rule :=
 
 @[simp] theorem displacement_ruleOfCharge (s : Int) :
     (ruleOfCharge s).displacement = s := by
-  unfold ruleOfCharge UnaryCounter.Rule.displacement
+  change (s.toNat : Int) - ((-s).toNat : Int) = s
   omega
 
 /-- A single rule realizes any prescribed vector of displacements.
