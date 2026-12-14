@@ -6,14 +6,17 @@ What can a test decide? Two of the sources' tests read one number. For
 finite programmes $P$ and $T$ with degrees and weights $1$, executed
 together on $R$, $T \perp^{\mathrm{fin}} P$ exactly when the measurement
 $\mval = \meas{R}{\mu(P)}{\mu(T)}(1)$ is finite, and $T \perp^1 P$ exactly
-when it is $1$; and the foci $\Ffin$ and $\Fone$ read the same number on
-the outcome of a point against a test (Proposition~\ref{prop:tests}). With
-other positive weights, $\mval$ is still one number in $[0, \infty]$: the
-total weight of the classes of accepted interactions of $P + T$ on $R$.
+when it is $1$; and when $\mu(P)$ lies on $R$ and $\mu(T)$ on $R^*$, the
+foci $\Ffin$ and $\Fone$ read the same number on the outcome of the point
+$\mu(P)(1)$ against the test $\mu(T)(1)$
+(Proposition~\ref{prop:tests}). With other positive weights, $\mval$ is
+still one number in $[0, \infty]$: the total weight of the classes of
+accepted interactions of $P + T$ on $R$.
 
 \begin{example}[One clause]\label{decide:ex-one-clause}
-Let $P$ have one clause, $[\sy a^-, \sy a^+]$ with the weight $w > 0$,
-where $\sy a^\pm$ stands for $\sy a^\pm(\nil)$; let $T$ be empty, and
+Let $P$ have one clause, $[\sy a^-, \sy a^+]$ with the degree $1$ and the
+weight $w > 0$, where $\sy a^\pm$ stands for $\sy a^\pm(\nil)$; let $T$
+be empty, and
 execute them on $R := \{\sy a\}$. An accepted interaction links the literal
 $\sy a^+$ of each instance to the literal $\sy a^-$ of an instance, and it
 is connected, so its instances form a ring: the classes are the cycles of
@@ -79,8 +82,8 @@ measurement can grow, and when an algorithm can decide whether $\mval <
 \subsection{Values of the measurement}\label{sec:values}
 % ---------------------------------------------------------------------------
 
-In this subsection and the next, $P$ and $T$ are finite programmes with
-degrees $1$ and positive real weights, executed together on $R$. The set
+In this subsection and the next two, $P$ and $T$ are finite programmes
+with degrees $1$ and positive real weights, executed together on $R$. The set
 of indices of $P + T$ is $J$, and the index $j$ has the list $L_j$ and the
 weight $w_j$. An interaction $\Gamma$ has the set of instances $V_\Gamma$,
 the set of links $M_\Gamma$ and the weight $w(\Gamma)$, the product of the
@@ -217,10 +220,10 @@ Assume that $P + T$ satisfies \textup{(H)} on $R$.
 \end{proposition}
 % status: by hand, proof in the paper
 
-In Example~\ref{decide:ex-one-clause}, every class has cycle rank $1$, and
-$a = 0$ and $d = (1 - w)^2$. If a class has cycle rank at least $2$, that
-is, two independent cycles, then $\mval = \infty$, with or without (H)
-(Theorem~\ref{thm:growth}(1)).
+In Example~\ref{decide:ex-one-clause}, every class has cycle rank $1$; for
+a rational weight $w < 1$, $a = 0$ and $d = (1 - w)^2$. If a class has
+cycle rank at least $2$, that is, two independent cycles, then $\mval =
+\infty$, with or without (H) (Theorem~\ref{thm:growth}(1)).
 
 The proof uses two classical theorems from outside combinatorics. Which
 real numbers can polynomial conditions single out? By Tarski's decision
@@ -228,19 +231,19 @@ method \cite{Tarski1948}, every first-order formula about the ordered field
 of real numbers, with rational constants, is equivalent to one without
 quantifiers; in particular, the truth of such sentences can be decided. So
 a real number that is the only one to satisfy such a formula in one free
-variable is algebraic. Indeed, the formula is then a Boolean combination
-of conditions $f > 0$ and $f = 0$ on the variable, with polynomials $f$
-with rational coefficients; near a point that is a root of none of the
-nonzero $f$, each condition keeps its truth value, so an isolated solution
-is such a root. And by the Hermite--Lindemann theorem
-\cite{Lindemann1882}, $e^\alpha$ is transcendental for every nonzero
-algebraic number $\alpha$.
+variable is algebraic. Indeed, the formula is then equivalent to a Boolean
+combination of conditions $f > 0$ and $f = 0$ on the variable, with
+polynomials $f$ with rational coefficients; near a point that is a root of
+none of the nonzero $f$, each condition keeps its truth value, so an
+isolated solution is a root of one of them. And by the Hermite--Lindemann
+theorem \cite{Lindemann1882}, $e^\alpha$ is transcendental for every
+nonzero algebraic number $\alpha$.
 
 The construction counts instances and links. An accepted interaction links
 every occurrence on $R$, so its numbers of instances of each index, and of
 links between the occurrences of each pair of partners, satisfy linear
 equations; under (H), every solution of these equations in natural numbers
-comes from interactions.
+comes from a complete, solvable interaction.
 
 \begin{lemma}[Balance]\label{lem:balance}
 Assume \textup{(H)}. For real vectors $m = (m_j)_{j \in J}$ and $k =
@@ -323,21 +326,26 @@ these values, when every eigenvalue of that matrix has modulus less than
 $1$, and $\infty$ otherwise. And the values of the series $\varphi(r)$ at
 $\xi$ form the least solution in $[0, \infty]$ of the system at $z = \xi$.
 Being the least solution is not a polynomial condition, but it is a
-first-order one about the real numbers, once the system is restricted to
-the positions at which planted trees occur in classes; there the values
-are finite when $\mval < \infty$.
+first-order one about the real numbers, once the system is restricted to a
+set of positions, computed from the partner relation, at which planted
+trees occur in classes; there the values are finite when $\mval <
+\infty$.
 
 Appendix~\ref{decide:app-values} proves these facts, as
 Lemmas~\ref{lem:trees-cycles}, \ref{lem:nonnegative-matrices}
-and~\ref{lem:below-one}, and then Proposition~\ref{prop:values}.
-Part~(1) follows from Lemma~\ref{lem:balance}. In part~(2), with rational
-weights, $a := \mval^{(0)}(1)$ and $d := e^{-2 \mval^{(1)}(1)}$ are the
-limits, as $\xi$ increases to $1$, of the numbers that these formulas give
-at $\xi$. So each of them is the only number that some first-order formula
-with rational constants singles out, and it is algebraic. A class of cycle
-rank $1$ has a positive weight, so $0 < d < 1$; and if $\mval$ were
-algebraic, then $\log d = 2(a - \mval)$ would be a nonzero algebraic
-number, and $d = e^{\log d}$ would be transcendental, which it is not.
+and~\ref{lem:below-one}, and Appendix~\ref{decide:app-values-proof}
+derives Proposition~\ref{prop:values} from them. Part~(1) follows from
+Lemma~\ref{lem:balance}. In part~(2), with rational weights and $\mval <
+\infty$, the numbers $\mval^{(0)}(\xi)$ and $e^{-2 \mval^{(1)}(\xi)} =
+\det(1 - \Omega)$ are given at each $0 < \xi < 1$ by first-order formulas
+with rational constants, and $a := \mval^{(0)}(1)$ and $d := e^{-2
+\mval^{(1)}(1)}$ are their limits as $\xi$ increases to $1$. So each of $a$
+and $d$ is the only number that some first-order formula with rational
+constants singles out, and it is algebraic. A class of cycle rank $1$ has
+a positive weight, and $\mval^{(1)}(1) \le \mval < \infty$, so $0 < d <
+1$; and if $\mval$ were algebraic, then $\log d = 2(a - \mval)$ would be a
+nonzero algebraic number, and $d = e^{\log d}$ would be transcendental,
+which it is not.
 
 % ---------------------------------------------------------------------------
 \subsection{Growth of the measurement}\label{sec:growth}
@@ -350,7 +358,8 @@ factorial growth.
 
 \begin{example}[Two loops]\label{decide:ex-two-loops}
 Let $P$ have one clause, $[\sy a^-, \sy a^+, \sy b^-, \sy b^+]$ with the
-weight $w > 0$, let $T$ be empty, and execute them on $\{\sy a, \sy b\}$.
+degree $1$ and the weight $w > 0$, let $T$ be empty, and execute them on
+$\{\sy a, \sy b\}$.
 One instance with a loop on $\sy a$ and a loop on $\sy b$ is accepted, and
 has cycle rank $2$. Number $h$ instances $1, \dots, h$. An interaction of
 them that links every literal joins the literal $\sy a^+$ of each instance
@@ -411,10 +420,11 @@ so that $a_n$ is the total weight of the classes with $n$ instances. The
 \end{leftdisplay}
 so that $\rho(\Gamma) > 0$ exactly when $b(\Gamma) \ge 2$; and $\rho^*$ is
 the supremum of the excesses of the classes, or $-\infty$ if there is none.
-It is finite, since each instance has at most $|\pos|$ occurrences on $R$,
-so that $|M_\Gamma| \le |\pos| \, |V_\Gamma|$. Let $\bar w := \max(1,
-\max_j w_j)$. The series has the radius of convergence $1/\limsup_n
-a_n^{1/n} \in [0, \infty]$ and the \emph{growth order}
+It is at most $|\pos|$, since each instance has at most $|\pos|$
+occurrences on $R$, so that $|M_\Gamma| \le |\pos| \, |V_\Gamma|$. Let
+$\bar w$ be the largest of $1$ and the weights $w_j$. The series has the
+radius of convergence $1/\limsup_n a_n^{1/n} \in [0, \infty]$ and the
+\emph{growth order}
 \begin{leftdisplay}
 \nu := \limsup_{n \to \infty} \frac{\log \max(1, a_n)}{n \log n};
 \end{leftdisplay}
@@ -463,8 +473,8 @@ The lower bound comes from lifts, as in Example~\ref{decide:ex-two-loops}.
 
 \begin{lemma}[Covers]\label{lem:covers}
 Let $\Gamma$ be a class with cycle rank $b \ge 2$ and $n_0$ instances,
-$m_j$ of each index $j$, and let $c_\Gamma := \prod_j m_j^{m_j}$. For every
-$h \ge 1$,
+$m_j$ of each index $j$, and let $c_\Gamma := \prod_j m_j^{m_j}$, with $0^0
+:= 1$. For every $h \ge 1$,
 \begin{leftdisplay}
 a_{h n_0} \ge w(\Gamma)^h \, \frac{(h!)^{b - 2} \, (h - 1)!}{c_\Gamma^h}.
 \end{leftdisplay}
@@ -491,7 +501,8 @@ number by $(hm)!$, which is at most $(h!)^{n_0} c_\Gamma^h$.
 \item If $\nu = 0$, then $a_n \le C^n$ for some $C$ and all $n$. If $\nu >
   0$, then $a_n \le C^n (n!)^\nu$ for some $C$ and all $n$, and for each
   class $\Gamma$ with $b(\Gamma) \ge 2$ there is a $C'$ with $a_N \ge
-  C'^{-N} (N!)^{\rho(\Gamma)}/N$ for every multiple $N$ of $|V_\Gamma|$. So
+  C'^{-N} (N!)^{\rho(\Gamma)}/N$ for every positive multiple $N$ of
+  $|V_\Gamma|$. So
   the series is Gevrey of order $\nu$ and of no smaller order, and no
   growth order lies strictly between the exponential and the factorial of a
   positive order.
@@ -513,8 +524,8 @@ w)^n$ for every $n$; so the radius of convergence is at least $1/(|J| \,
 \bar w)$. If a class $\Gamma$ has cycle rank $b \ge 2$ and $n_0$
 instances, Lemma~\ref{lem:covers} gives $a_{h n_0} \ge (h - 1)! \,
 (w(\Gamma)/c_\Gamma)^h$, whose root of order $h n_0$ tends to infinity with
-$h$. So the radius is $0$, and $\mval(\xi) \ge a_{h n_0} \xi^{h n_0}$ is
-infinite for every $\xi > 0$.
+$h$. So the radius is $0$; and for $\xi > 0$, $\mval(\xi) \ge a_{h n_0}
+\xi^{h n_0}$ for every $h$, so $\mval(\xi) = \infty$.
 
 The proofs of (2) to (5) are in Appendix~\ref{decide:app-growth}. Parts
 (2) and (3) compare the bounds of Lemmas~\ref{lem:upper-bound}
@@ -529,11 +540,11 @@ cycle.
 So, for finite programmes with degrees $1$ and positive weights, the radius
 of convergence is positive exactly when every class has cycle rank at most
 $1$; otherwise the coefficients grow factorially, with the exact Gevrey
-order $\nu = \rho^* > 0$. Only part~(4) assumes (H). The programmes of \PaperII\ may carry groups of
-symmetries on their clauses. By Corollary ``Presentation invariance'' of
-\PaperII, a clause with the group $G$ and the weight $w$ executes as the
-clause with the trivial group and the weight $w/|G|$, so the theorem
-applies to them too.
+order $\nu = \rho^* > 0$. Only part~(4) assumes (H). The programmes of
+\PaperII\ may carry groups of symmetries on their clauses. By Corollary
+``Presentation invariance'' of \PaperII, a clause with the group $G$ and
+the weight $w$ executes as the clause with the trivial group and the weight
+$w/|G|$, so the theorem applies to them too.
 
 % ---------------------------------------------------------------------------
 \subsection{Deciding the tests}\label{decide:deciding}
@@ -559,13 +570,14 @@ which Lemma~\ref{lem:balance} computes once the unification algorithm
 $\mval = 0$. If $\chi_* > 0$, the classes are trees with at most
 $1/\chi_*$ instances, and listing them computes the rational number
 $\mval$. If $\chi_* < 0$, a class has cycle rank at least $2$, and $\mval =
-\infty$. If $\chi_* = 0$, then $\mval \ne 1$ by
-Proposition~\ref{prop:values}(2), and $\mval < \infty$ exactly when a
-sentence about the real numbers holds: that the least solutions at the
-points $0 < \xi < 1$ give bounded values to the two parts of $\mval(\xi)$.
-Tarski's method decides this sentence; in the same way, it decides for each
-rational number $c$ whether $a \le c$ and whether $d \le c$, and halving
-intervals gives $a$ and $d$ to any precision. So under (H), with rational
+\infty$. If $\chi_* = 0$, then $\mval$ is infinite or transcendental by
+Proposition~\ref{prop:values}(2), so $\mval \ne 1$; and $\mval < \infty$
+exactly when a sentence about the real numbers holds: that the least
+solutions at the points $0 < \xi < 1$ give bounded values to the two parts
+of $\mval(\xi)$. Tarski's method decides this sentence. When $\mval <
+\infty$, it decides in the same way, for each rational number $c$, whether
+$a \le c$ and whether $d \le c$, and halving intervals gives $a$ and $d$ to
+any precision. So under (H), with rational
 weights, $\mval$ is computed: it is a rational number, or $\infty$, or $a -
 \frac12 \log d$ with $a$ and $d$ computed to any precision.
 
@@ -612,18 +624,20 @@ decidable.
 
 How does a programme run a machine? Take the states and the letters of $M$
 to be symbols, and write $(t_1, t_2, \dots, t_n)$ for $(t_1, (t_2, \dots,
-t_n))$. A \emph{snapshot} of $M$ is a ground term $(q, t_1, t_2)$: the
-state, the letters left of the head, nearest first, and the letters from
-the head rightwards, each list ending with $\nil$. The snapshot of a word
-$\omega = c_1 \cdots c_n$ is $g_\omega := (q_0, \nil, (c_1, \dots, c_n,
-\nil))$. A step of $M$ becomes a \emph{transition clause}
+t_n))$, and $(t_1)$ for $t_1$. A \emph{snapshot} of $M$ is a ground term
+$(q, t_1, t_2)$: the state $q$, and the \emph{half-tapes} $t_1$ and $t_2$,
+the lists of the letters left of the head, nearest first, and of the
+letters from the head rightwards, each ending with $\nil$. The snapshot of
+a word $\omega = c_1 \cdots c_n$ is $g_\omega := (q_0, \nil, (c_1, \dots,
+c_n, \nil))$. A step of $M$ becomes a \emph{transition clause}
 \begin{leftdisplay}
 [\sy a^-((q, t_1, t_2), y), \ \sy a^+((q', t'_1, t'_2), \sy s(y))]
 \end{leftdisplay}
-on one symbol $\sy a$, where $\sy a^\pm(t, t') := \sy a^\pm((t, t'))$. The
-snapshots to which the step applies are instances of its input, and its
-output then gives the next snapshot; the variable $y$ is a \emph{clock},
-which counts the steps, as in the counter. Definition~\ref{def:clocked},
+on one symbol $\sy a$, where $\sy a^\pm(t, t') := \sy a^\pm((t, t'))$. A
+snapshot to which the step applies is an instance of $(q, t_1, t_2)$, and
+the corresponding instance of $(q', t'_1, t'_2)$ is the next snapshot; the
+variable $y$ is a \emph{clock}, which counts the steps, as in the
+counter. Definition~\ref{def:clocked},
 in Appendix~\ref{decide:app-encoding}, lists these clauses, by the state,
 the letter read, the move, and whether the half-tapes are empty where the
 step acts; they form the programme $\Delta(M)$. Exactly one of them applies
@@ -637,10 +651,11 @@ machine has halted. Every clause has degree and weight $1$.
 More generally, call a programme on the one symbol $\sy a$, with degrees
 and weights $1$, \emph{clocked} when each of its clauses is a \emph{start}
 $[\sy a^+(g, \nil)]$ with $g$ ground, a \emph{stop} $[\sy a^-(t, y)]$, or a
-\emph{transition} $[\sy a^-(t, y), \sy a^+(t', \sy s(y))]$, where the
-variable $y$ occurs neither in $t$ nor in $t'$, and every variable of $t'$
-occurs in $t$. A \emph{derivation} is a sequence of a start, $k \ge 0$
-transitions and a stop, with ground terms $g_0, \dots, g_k$: $g_0$ is the
+\emph{transition} $[\sy a^-(t, y), \sy a^+(t', \sy s(y))]$; in a stop
+and in a transition, $y$ is a variable that occurs neither in $t$ nor in
+$t'$, and every variable of $t'$ occurs in $t$. A \emph{derivation} is a
+sequence of a start, $k \ge 0$ transitions and a stop, with ground terms
+$g_0, \dots, g_k$: $g_0$ is the
 term $g$ of the start; $g_{i - 1} = t[\theta_i]$ and $g_i = t'[\theta_i]$
 for the terms $t$ and $t'$ of the $i$-th transition and a substitution
 $\theta_i$; and $g_k = t[\theta]$ for the term $t$ of the stop and a
@@ -674,27 +689,16 @@ together on $\{\sy a\}$.
 \end{proposition}
 % status: by hand, proof in the paper
 
-\begin{proof}
-(1) Each instance has at most two occurrences, all on $\sy a$, so each
-vertex of the graph of an interaction is an end of at most two links, a
-loop counting twice; so a connected interaction is a path or a cycle. In a
-cycle, every instance has two linked occurrences, so it is an instance of a
-transition, and each link joins the output of an instance to the input of
-an instance. So the cycle runs through instances $\gamma_1, \dots,
-\gamma_l$, the output of $\gamma_i$ linked to the input of $\gamma_{i +
-1}$, with $\gamma_{l + 1} := \gamma_1$. With $y_\gamma$ the clock of the
-instance $\gamma$, the equation of this link asks for $\sy
-s(y_{\gamma_i}) \eqd y_{\gamma_{i + 1}}$. A unifier $\theta$ would make
-each $y_{\gamma_i}[\theta]$ a proper subterm of $y_{\gamma_{i +
-1}}[\theta]$, and so $y_{\gamma_1}[\theta]$ a proper subterm of itself.
-
-The proof of (2) and (3) is in Appendix~\ref{decide:app-runs}. Along a
-path, the clock of the $i$-th instance after the start is forced to be $\sy
-s^{i - 1}(\nil)$, so the equations of the links say exactly that the terms
-of the transitions follow one another as in a derivation; and by
+The proof (Appendix~\ref{decide:app-runs}) follows the clocks. Each
+instance has at most two occurrences, so a connected interaction is a path
+or a cycle. Around a cycle, every instance is an instance of a transition,
+and the links ask the clock of each instance to be $\sy s$ of the clock of
+the previous one, as in the counter, which no unifier allows. Along a path,
+the clock of the $i$-th instance after the start is forced to be $\sy s^{i
+- 1}(\nil)$, so the equations of the links say exactly that the terms of
+the transitions follow one another as in a derivation; and by
 Lemma~\ref{lem:determinism}, the only derivations of the programmes in (3)
 follow the run of $M$ on $\omega$.
-\end{proof}
 
 \begin{proposition}[Undecidable tests]\label{prop:undecidable}
 Consider finite programmes $P$ and $T$ with degrees and weights $1$,
@@ -720,9 +724,10 @@ smallest class, when there is a class.
 % status: by hand, proof in the paper
 
 \begin{proof}
-\emph{Membership.} The finite interactions of $P + T$ can be listed, and
-whether one of them is accepted, and whether two of them are isomorphic,
-are decidable by the unification algorithm \cite{Robinson1965}. With
+\emph{Membership.} The finite interactions of $P + T$ can be listed;
+whether one of them is accepted is decidable by the unification algorithm
+\cite{Robinson1965}, and whether two of them are isomorphic by trying the
+finitely many bijections between their instances. With
 Proposition~\ref{prop:tests} and Theorem~\ref{thm:growth}(1), this puts
 each of the four sets in its class (Appendix~\ref{decide:app-undecidable}).
 
@@ -761,10 +766,11 @@ So a test can decide what the cycles of the classes and unification allow.
 Under (H) and with rational weights, the partner relation and the weights
 determine the measurement: when every class is a tree, the classes are
 finitely many and $\mval$ is rational; when a class has one cycle and none
-has two, $\mval$ is $a - \frac12 \log d$, transcendental when it is
-finite; and when a class has two independent cycles, with or without (H),
-its lifts make the coefficients grow like a positive power of the
-factorial, and $\mval(\xi) = \infty$ for every $\xi > 0$. Without (H),
+has two, $\mval$ is infinite, or transcendental of the form $a - \frac12
+\log d$ with algebraic $a$ and $d$; and when a class has two independent
+cycles, with or without (H), its lifts make the coefficients grow like a
+positive power of the factorial, and $\mval(\xi) = \infty$ for every $\xi
+> 0$. Without (H),
 unification carries a computation along a path, and the first two tests
 are undecidable, at the levels of Proposition~\ref{prop:undecidable}.
 Throughout, a clause has as many instances in a class as the class needs:

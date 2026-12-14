@@ -212,13 +212,13 @@ productive too, and (a) puts the partners in $\mathcal{Q}$; similarly for
 the second sum. And (b) and (c) cover $\Omega^\circ$ and the series
 $\Phi(z, \varphi)(r)$.
 
-For $0 < \xi < 1$ and $\eta \in [0, \infty[^{\mathcal{Q}}$, let $\Phi(\xi,
+For $0 < \xi < 1$ and $\eta \in [0, \infty)^{\mathcal{Q}}$, let $\Phi(\xi,
 \eta)(r)$ for $r \in \mathcal{Q}$, $\Theta(\xi, \eta)$ and
 $\Omega^\circ(\xi, \eta)$ be the polynomials evaluated at $z = \xi$, with
 $\eta(r) := 0$ for $r \notin \mathcal{Q}$. Write $\mathrm{LS}(\xi, \eta)$,
 for ``least solution'', when $\eta(r) = \Phi(\xi, \eta)(r)$ for every $r
 \in \mathcal{Q}$, and $\eta \le \eta'$ for every $\eta' \in [0,
-\infty[^{\mathcal{Q}}$ with $\eta'(r) = \Phi(\xi, \eta')(r)$ for every $r
+\infty)^{\mathcal{Q}}$ with $\eta'(r) = \Phi(\xi, \eta')(r)$ for every $r
 \in \mathcal{Q}$. It is a first-order formula about the real numbers, with
 rational constants when the weights are rational.
 
@@ -255,7 +255,7 @@ every $\eta' \in [0, \infty]^{\mathcal{Q}}$ with $\eta'(r) = \Phi(\xi,
 \eta')(r)$ for every $r \in \mathcal{Q}$, since $\Phi(\xi, \cdot)$ is
 monotone. So $\varphi(\cdot, \xi)$ is the least such $\eta'$. If
 $\mathrm{LS}(\xi, \eta)$, then $\varphi(\cdot, \xi) \le \eta$ is finite,
-hence a solution in $[0, \infty[^{\mathcal{Q}}$, and $\eta \le
+hence a solution in $[0, \infty)^{\mathcal{Q}}$, and $\eta \le
 \varphi(\cdot, \xi)$; so $\eta = \varphi(\cdot, \xi)$.
 
 The two sums of $\Theta(\xi, \eta)$ are then the values at $\xi$ of the two
@@ -465,7 +465,7 @@ cycle rank at most $1$ and one has cycle rank $1$. So $\mval \ne 1$ by
 Proposition~\ref{prop:values}(2), and $\mval < \infty$ exactly when the
 sentence
 \begin{leftdisplay}
-&\exists c_1 \ \exists c_2 > 0 \ \forall \xi \in {]0, 1[} \ \exists \eta \
+&\exists c_1 \ \exists c_2 > 0 \ \forall \xi \in (0, 1) \ \exists \eta \
   \exists \psi > 0:\\
 &\quad \mathrm{LS}(\xi, \eta) \wedge \Omega^\circ(\xi, \eta) \psi < \psi
   \wedge \Theta(\xi, \eta) \le c_1 \wedge \det(1 - \Omega^\circ(\xi,
@@ -581,8 +581,20 @@ of $g$. The output has no other variables, so $t'[\theta]$ is ground, and
 it is the next snapshot by the description of the rows.
 \end{proof}
 
-\subsubsection{Proof of Proposition~\ref{prop:runs}(2) and~(3)}%
-\label{decide:app-runs}
+\subsubsection{Proof of Proposition~\ref{prop:runs}}\label{decide:app-runs}
+
+(1) Each instance has at most two occurrences, all on $\sy a$, so each
+vertex of the graph of an interaction is an end of at most two links, a
+loop counting twice; so a connected interaction is a path or a cycle. In a
+cycle, every instance has two linked occurrences, so it is an instance of a
+transition, and each link joins the output of an instance to the input of
+an instance. So the cycle runs through instances $\gamma_1, \dots,
+\gamma_l$, the output of $\gamma_i$ linked to the input of $\gamma_{i +
+1}$, with $\gamma_{l + 1} := \gamma_1$. With $y_\gamma$ the clock of the
+instance $\gamma$, the equation of this link asks for $\sy
+s(y_{\gamma_i}) \eqd y_{\gamma_{i + 1}}$. A unifier $\theta$ would make
+each $y_{\gamma_i}[\theta]$ a proper subterm of $y_{\gamma_{i +
+1}}[\theta]$, and so $y_{\gamma_1}[\theta]$ a proper subterm of itself.
 
 (2) An accepted interaction $\Gamma$ is connected and solvable, so it is a
 path by~(1). Every clause has a literal, so a complete interaction has a
