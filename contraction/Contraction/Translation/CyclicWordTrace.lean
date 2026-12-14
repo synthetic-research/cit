@@ -58,12 +58,14 @@ def traceWitnessEquiv (R : ι → Term Symbol × Term Symbol)
   left_inv q := by
     apply Subtype.ext
     funext j
-    change q.val (Fin.cast List.length_ofFn (Fin.cast List.length_ofFn.symm j)) = q.val j
+    have hlen : (List.ofFn w).length = n + 1 := List.length_ofFn
+    change q.val (Fin.cast hlen (Fin.cast hlen.symm j)) = q.val j
     exact congrArg q.val (Fin.ext rfl)
   right_inv q := by
     apply Subtype.ext
     funext j
-    change q.val (Fin.cast List.length_ofFn.symm (Fin.cast List.length_ofFn j)) = q.val j
+    have hlen : (List.ofFn w).length = n + 1 := List.length_ofFn
+    change q.val (Fin.cast hlen.symm (Fin.cast hlen j)) = q.val j
     exact congrArg q.val (Fin.ext rfl)
 
 theorem card_traceWitness (R : ι → Term Symbol × Term Symbol)
