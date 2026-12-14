@@ -10,6 +10,7 @@ in the fixed source/target tags rather than in a local three-tag cut.
 
 namespace Contraction
 open TranscendentalSyntax
+open scoped ENNReal
 
 namespace SeriesAtOne
 
@@ -380,6 +381,97 @@ theorem associator_naturality {X Y U V R S : SignedInterface B}
     · intro b
       exact congrArg Subtype.val (T.associatorPorts_inr Y V S b)
   rw [hF,hG,hH,add_assoc]
+
+end TensorPorts
+
+
+/-- The empty-interface identity has no source wires. -/
+theorem empty_identity_series : (Tagged.identity (SignedInterface.empty : SignedInterface B)).1 = 0 := by
+  funext C
+  change present (Tagged.wireClause (SignedInterface.empty : SignedInterface B) 0 1)
+    (fun _ => 1) C = 0
+  unfold present
+  exact ENNReal.tsum_eq_zero.2 (fun b => False.elim (Finset.notMem_empty _ b.1.2))
+
+theorem embeddedSeries_zero (e : B ↪ B) : embeddedSeries e 0 = 0 := by
+  funext C
+  unfold embeddedSeries present
+  exact ENNReal.tsum_eq_zero.2 (fun _ => rfl)
+
+theorem embeddedSeries_identity_arrow {X Y : SignedInterface B} (F : Tagged.Arrow X Y) :
+    embeddedSeries (liftPortEmbedding (Function.Embedding.refl B)) F.1 = F.1 := by
+  classical
+  rw [embeddedSeries_of_agreement _ (Equiv.refl _) F.1
+    ((X.tagged 0).ports ∪ (Y.tagged 1).ports)
+    (arrow_finite_heads F _ Finset.subset_union_left Finset.subset_union_right)
+    (fun s _ => by cases s; rfl), portSeries_refl]
+
+namespace TensorPorts
+
+variable [DecidableEq B] (T : TensorPorts B)
+
+theorem leftUnitor_series {X Y : SignedInterface B} (F : Tagged.Arrow X Y) :
+    (T.tensorArrow (Tagged.identity (SignedInterface.empty : SignedInterface B)) F).1 =
+      embeddedSeries (liftPortEmbedding T.right) F.1 := by
+  change embeddedSeries (liftPortEmbedding T.left)
+    (Tagged.identity (SignedInterface.empty : SignedInterface B)).1 +
+      embeddedSeries (liftPortEmbedding T.right) F.1 = _
+  rw [empty_identity_series, embeddedSeries_zero, zero_add]
+
+theorem rightUnitor_series {X Y : SignedInterface B} (F : Tagged.Arrow X Y) :
+    (T.tensorArrow F (Tagged.identity (SignedInterface.empty : SignedInterface B))).1 =
+      embeddedSeries (liftPortEmbedding T.left) F.1 := by
+  change embeddedSeries (liftPortEmbedding T.left) F.1 +
+    embeddedSeries (liftPortEmbedding T.right)
+      (Tagged.identity (SignedInterface.empty : SignedInterface B)).1 = _
+  rw [empty_identity_series, embeddedSeries_zero, add_zero]
+
+
+/-- Unitor naturality uses the one surviving original component. -/
+theorem leftUnitor_naturality {X Y : SignedInterface B} (F : Tagged.Arrow X Y) :
+    Tagged.compose (T.tensorArrow (Tagged.identity (SignedInterface.empty : SignedInterface B)) F) (T.leftUnitorPorts Y).arrow =
+      Tagged.compose (T.leftUnitorPorts X).arrow F := by
+  obtain ⟨p,hpout,hpin,hp⟩ := PortIso.compose_right_transport
+    (T.tensorArrow (Tagged.identity (SignedInterface.empty : SignedInterface B)) F) (T.leftUnitorPorts Y)
+  obtain ⟨q,hqin,hqout,hq⟩ := PortIso.compose_left_transport (T.leftUnitorPorts X) F
+  apply Subtype.ext
+  rw [hp,hq,T.leftUnitor_series]
+  refine Eq.trans ?_ (congrArg (portSeries q) (embeddedSeries_identity_arrow F))
+  apply transport_component_square F (T.leftUnitorPorts X) (T.leftUnitorPorts Y)
+    T.right (Function.Embedding.refl B) p q hpin hqout hpout hqin
+    (fun b => T.tensorPortEquiv SignedInterface.empty X (.inr b))
+    (fun b => T.tensorPortEquiv SignedInterface.empty Y (.inr b))
+  · intro b
+    rfl
+  · intro b
+    exact congrArg Subtype.val (T.leftUnitorPorts_inr X b)
+  · intro b
+    rfl
+  · intro b
+    exact congrArg Subtype.val (T.leftUnitorPorts_inr Y b)
+
+/-- Unitor naturality uses the one surviving original component. -/
+theorem rightUnitor_naturality {X Y : SignedInterface B} (F : Tagged.Arrow X Y) :
+    Tagged.compose (T.tensorArrow F (Tagged.identity (SignedInterface.empty : SignedInterface B))) (T.rightUnitorPorts Y).arrow =
+      Tagged.compose (T.rightUnitorPorts X).arrow F := by
+  obtain ⟨p,hpout,hpin,hp⟩ := PortIso.compose_right_transport
+    (T.tensorArrow F (Tagged.identity (SignedInterface.empty : SignedInterface B))) (T.rightUnitorPorts Y)
+  obtain ⟨q,hqin,hqout,hq⟩ := PortIso.compose_left_transport (T.rightUnitorPorts X) F
+  apply Subtype.ext
+  rw [hp,hq,T.rightUnitor_series]
+  refine Eq.trans ?_ (congrArg (portSeries q) (embeddedSeries_identity_arrow F))
+  apply transport_component_square F (T.rightUnitorPorts X) (T.rightUnitorPorts Y)
+    T.left (Function.Embedding.refl B) p q hpin hqout hpout hqin
+    (fun b => T.tensorPortEquiv X SignedInterface.empty (.inl b))
+    (fun b => T.tensorPortEquiv Y SignedInterface.empty (.inl b))
+  · intro b
+    rfl
+  · intro b
+    exact congrArg Subtype.val (T.rightUnitorPorts_inl X b)
+  · intro b
+    rfl
+  · intro b
+    exact congrArg Subtype.val (T.rightUnitorPorts_inl Y b)
 
 end TensorPorts
 
