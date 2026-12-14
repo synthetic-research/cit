@@ -37,7 +37,7 @@ def snakeLayout : (Fin 5 × B) ↪ (ℕ × B) where
     rintro ⟨i,a⟩ ⟨j,b⟩ h
     fin_cases i <;> fin_cases j
     · change (0,T.right a) = (0,T.right b) at h
-      apply Prod.ext rfl
+      refine Prod.ext rfl ?_
       have he := congrArg (fun x : ℕ × B => x.2) h
       exact T.right.injective he
     · change (0,T.right a) = (1,T.right (T.right b)) at h
@@ -61,7 +61,7 @@ def snakeLayout : (Fin 5 × B) ↪ (ℕ × B) where
       change (1 : ℕ) = 0 at he
       omega
     · change (1,T.right (T.right a)) = (1,T.right (T.right b)) at h
-      apply Prod.ext rfl
+      refine Prod.ext rfl ?_
       have he := congrArg (fun x : ℕ × B => x.2) h
       exact T.right.injective (T.right.injective he)
     · change (1,T.right (T.right a)) = (1,T.right (T.left b)) at h
@@ -82,7 +82,7 @@ def snakeLayout : (Fin 5 × B) ↪ (ℕ × B) where
       have he := congrArg (fun x : ℕ × B => x.2) h
       exact False.elim (T.separate a b (T.right.injective he))
     · change (1,T.right (T.left a)) = (1,T.right (T.left b)) at h
-      apply Prod.ext rfl
+      refine Prod.ext rfl ?_
       have he := congrArg (fun x : ℕ × B => x.2) h
       exact T.left.injective (T.right.injective he)
     · change (1,T.right (T.left a)) = (1,T.left b) at h
@@ -103,7 +103,7 @@ def snakeLayout : (Fin 5 × B) ↪ (ℕ × B) where
       have he := congrArg (fun x : ℕ × B => x.2) h
       exact False.elim (T.separate a (T.left b) he)
     · change (1,T.left a) = (1,T.left b) at h
-      apply Prod.ext rfl
+      refine Prod.ext rfl ?_
       have he := congrArg (fun x : ℕ × B => x.2) h
       exact T.left.injective he
     · change (1,T.left a) = (2,T.left b) at h
@@ -127,7 +127,7 @@ def snakeLayout : (Fin 5 × B) ↪ (ℕ × B) where
       change (2 : ℕ) = 1 at he
       omega
     · change (2,T.left a) = (2,T.left b) at h
-      apply Prod.ext rfl
+      refine Prod.ext rfl ?_
       have he := congrArg (fun x : ℕ × B => x.2) h
       exact T.left.injective he
 
@@ -176,12 +176,12 @@ theorem snakeLayout_cut (X : SignedInterface B) :
     rcases h with (⟨b,h⟩ | ⟨b,h⟩) | ⟨b,h⟩
     · rw [← h]
       apply (SignedInterface.mem_tagged_ports _ 1 _).2
-      refine ⟨rfl,(T.tensor_ports_mem X (T.tensorObj X.dual X) _).2 (Or.inr ⟨?_,rfl⟩)⟩
-      exact ⟨T.right b.1,(T.tensor_ports_mem X.dual X _).2 (Or.inr ⟨b,rfl⟩)⟩
+      refine ⟨rfl,(T.tensor_ports_mem X (T.tensorObj X.dual X) _).2 (Or.inr ⟨
+        ⟨T.right b.1,(T.tensor_ports_mem X.dual X _).2 (Or.inr ⟨b,rfl⟩)⟩,rfl⟩)⟩
     · rw [← h]
       apply (SignedInterface.mem_tagged_ports _ 1 _).2
-      refine ⟨rfl,(T.tensor_ports_mem X (T.tensorObj X.dual X) _).2 (Or.inr ⟨?_,rfl⟩)⟩
-      exact ⟨T.left b.1,(T.tensor_ports_mem X.dual X _).2 (Or.inl ⟨⟨b.1,b.2⟩,rfl⟩)⟩
+      refine ⟨rfl,(T.tensor_ports_mem X (T.tensorObj X.dual X) _).2 (Or.inr ⟨
+        ⟨T.left b.1,(T.tensor_ports_mem X.dual X _).2 (Or.inl ⟨⟨b.1,b.2⟩,rfl⟩)⟩,rfl⟩)⟩
     · rw [← h]
       exact (SignedInterface.mem_tagged_ports _ 1 _).2
         ⟨rfl,(T.tensor_ports_mem X (T.tensorObj X.dual X) _).2 (Or.inl ⟨b,rfl⟩)⟩
