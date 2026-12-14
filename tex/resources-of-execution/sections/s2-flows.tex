@@ -84,8 +84,8 @@ composite.}
 So composing two flows of three variables each can give a flow of four.
 This section shows how a composite of flows is computed, as a principal
 product along a path of instances, and, with a bound proved in
-Section~\ref{sec:composition}, that the count of variables cannot grow in
-this way when each flow has at most two variables, each occurring once on
+Section~\ref{sec:composition}, that composites stay at two variables or
+fewer when each flow has at most two variables, each occurring once on
 each side at the same depth.
 
 % ---------------------------------------------------------------------------
@@ -443,8 +443,8 @@ that all the occurrences of a variable lie at one depth
 \cite[Def.~12]{AubertBagnolPistoneSeiller2014}, and not that each variable
 occur once on each side. So the flows that are balanced here are balanced
 in their sense, and for these flows Lemma~\ref{flows:balanced} adds that a
-product again has each of its variables once on each side, and counts its
-variables.
+product again has each of its variables once on each side, and, for two
+flows, counts its variables.
 
 A cycle with $n = 1$ is a loop, and one with $n = 2$ has two parallel
 links (Figure~\ref{flows:fig-paths}). Conversely, instances numbered as
@@ -597,6 +597,7 @@ closed under composition: for $2^D > k$, they contain the three factors
 and not the composite.
 
 Composing flows is thus computing principal products along paths. Balance
-and height survive every composite, and the number of variables survives
-it when each flow has at most two. With three it grows, and
+survives every composite, the height never exceeds that of the factors,
+and the rank stays at most $2$ when each flow has at most two variables.
+With three it grows, and
 Section~\ref{sec:composition} asks by how much, and what the growth costs.
