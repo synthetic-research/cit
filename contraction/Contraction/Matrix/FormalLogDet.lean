@@ -120,6 +120,7 @@ theorem eq_of_derivative_and_constant {f g : PowerSeries R}
 variable {n : Type u} [Fintype n] [DecidableEq n]
 
 /-- The determinant of I-A has constant coefficient one. -/
+omit [Algebra ℚ R] in
 theorem constantCoeff_det_one_sub (A : Matrix n n (PowerSeries R))
     (hA : ∀ i j, (A i j).constantCoeff = 0) :
     ((1 - A).det).constantCoeff = 1 := by
@@ -134,7 +135,7 @@ theorem constantCoeff_det_one_sub (A : Matrix n n (PowerSeries R))
     rw [map_sub, hA, sub_zero]
     by_cases hij : i = j
     · simp [Matrix.one_apply, hij]
-    · simp [Matrix.one_apply, hij]
+    · simp [hij]
   rw [h, Matrix.det_one]
 
 /-- Factorized Jacobi gives the differential equation for the
