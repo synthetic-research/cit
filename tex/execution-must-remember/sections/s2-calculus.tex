@@ -1,2 +1,375 @@
-% Part A writes this file.
+% ===========================================================================
 \section{The calculus}\label{sec:calculus}
+% ===========================================================================
+
+What does a programme compute? Take the two configurations
+$[\sy c^-(x), \sy e^+(x)]$ and $[\sy c^+(\sy a)]$. The literal
+$\sy c^-(x)$ looks for a partner on the symbol $\sy c$ with the opposite
+sign, and $\sy c^+(\sy a)$ is one, once $x$ is given the value $\sy a$.
+Linking the two literals solves the equation $x \eqd \sy a$, and what is
+left unlinked, under that solution, is the result:
+\[
+  [\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]
+  \qquad\text{leaves}\qquad [\sy e^+(\sy a)].
+\]
+This is the first stage of the instantiation example of
+Section~\ref{sec:problem}. The rest of this section makes each step
+precise, for plain programmes.
+
+\subsection{Terms, literals and configurations}\label{sec:terms}
+
+\begin{definition}[Syntax]\label{def:terms}
+Fix a set $\Sym$ of \emph{symbols}, with a designated symbol $\nil$, and a
+countable set $\Var$ of \emph{variables}.
+\begin{leftdisplay}
+&\text{terms}       && t, u    && ::= \; x \mid f \mid (t, u)
+  && (x \in \Var,\ f \in \Sym)\\
+&\text{signs}       && s       && ::= \; + \mid -\\
+&\text{literals}    && \ell, m && ::= \; f^s(t)\\
+&\text{expressions} && e       && ::= \; t \mid \ell
+\end{leftdisplay}
+A literal $f^s(t)$ has the \emph{sign} $s$, the \emph{symbol}
+$\sym(f^s(t)) := f$ and the \emph{argument} $t$; an expression that is a
+term is a \emph{plain term}. The opposite of a sign $s$ is $\bar s$, with
+$\bar{+} = -$ and $\bar{-} = +$. Applications and literals without an
+argument are notation:
+\begin{leftdisplay}
+f(t) &:= (f, t), \qquad
+  f(t_1, \dots, t_n) := (f, (t_1, (t_2, \dots (t_n, \nil) \dots)))
+  \quad (n \ge 2),\\
+f^s &:= f^s(\nil).
+\end{leftdisplay}
+A \emph{substitution} $\theta$ gives each variable $x$ a term $x[\theta]$,
+and acts on the rest of an expression by
+\begin{leftdisplay}
+f[\theta] &:= f, & (t, u)[\theta] &:= (t[\theta], u[\theta]), &
+  f^s(t)[\theta] &:= f^s(t[\theta]).
+\end{leftdisplay}
+Applying $\theta$ and then $\sigma$ is the substitution $\theta\sigma$, with
+$x[\theta\sigma] := (x[\theta])[\sigma]$, so that
+$e[\theta\sigma] = (e[\theta])[\sigma]$ for every expression $e$. A
+\emph{list} is a family of expressions indexed by a finite set, its
+\emph{positions}; the list $[e_1, \dots, e_n]$ has the positions
+$1, \dots, n$, and a substitution acts on a list position by position.
+\end{definition}
+
+Concrete symbols are set upright, as in $\sy c^+(\sy a)$, $\sy d(x)$ and
+$\nil$; letters that stand for any symbol are italic, as in $f^s(t)$. A
+symbol used as a term, such as $\sy a$ or $\sy d$, is a \emph{constant}.
+Signs occur only at the head of a literal, so a substitution never turns a
+plain term into a literal, nor changes the sign or the symbol of a literal.
+A substitution given by its values, such as $y[\theta] := \sy a$, leaves
+every other variable unchanged. An expression $e'$ is an \emph{instance} of
+$e$, and $e$ a \emph{generalisation} of $e'$, when $e' = e[\theta]$ for some
+substitution $\theta$; an expression with no variable is \emph{ground}.
+
+A \emph{renaming} of a set of variables is a substitution that maps it
+injectively to variables. Two families of expressions indexed by one set are
+\emph{variants} when one renaming of the variables of the first carries it
+onto the second. Two lists are \emph{variants}, $K \var K'$, when they are
+equal up to a renaming and a permutation of positions: for some bijection
+$s$ from the positions of $K$ to those of $K'$, the families
+$(K'_{s(r)})_r$ and $(K_r)_r$ are variants. A \emph{configuration} is a
+list up to variants, written as any of its lists. The variables of a list
+are local to it: each use of it renames them apart. The empty configuration
+is $\emptyconf$.
+
+Some constructions use \emph{fresh} symbols, which occur in none of the
+programmes at hand. Each such use presupposes that enough of them exist: one
+for each use, and, for the gadget of Proposition~\ref{prop:gadget}, one for
+each labelled list. They exist when $\Sym$ is infinite and the programmes at
+hand use only finitely many symbols. In general they can be supplied by
+adding new symbols, which changes no execution of the programmes at hand:
+their interactions, the principal unifiers of their equations and the
+literals they require involve none of the new symbols.
+
+\subsection{Solving equations}\label{calculus:unification}
+
+When can two literals be linked? The literals $\sy c^-(x)$ and
+$\sy c^+(\sy a)$ can, because the equation $x \eqd \sy a$ between their
+arguments has a solution. An equation may have many solutions, and one of
+them is the best, in the sense of the next definition.
+
+\begin{definition}[Unifiers]\label{def:unifiers}
+An \emph{equation} $t \eqd u$ is a pair of terms. A \emph{unifier} of a set
+$E$ of equations is a substitution $\theta$ with $t[\theta] = u[\theta]$ for
+every equation $t \eqd u$ in $E$, and $E$ is \emph{solvable} when it has
+one. A unifier $\theta$ of $E$ is \emph{principal} when every unifier $\tau$
+of $E$ factors through it: $\tau = \theta\sigma$ for some substitution
+$\sigma$.
+\end{definition}
+
+A principal unifier is a universal solution: every solution is an instance
+of it. For the equation $x \eqd \sy f(y)$ and the further equation
+$y \eqd \sy a$,
+\begin{leftdisplay}
+&E = \{ x \eqd \sy f(y) \}, \quad x[\theta] := \sy f(y)
+  && \text{a principal unifier of } E\text{; } y \text{ stays free},\\
+&x[\tau] := \sy f(\sy a), \quad y[\tau] := \sy a
+  && \text{another unifier of } E,\\
+&\tau = \theta\rho, \quad y[\rho] := \sy a
+  && x[\theta\rho] = \sy f(y)[\rho] = \sy f(\sy a), \quad
+  y[\theta\rho] = \sy a.
+\end{leftdisplay}
+Here $\rho$ is a principal unifier of $\{ y \eqd \sy a \}$, so $\tau$, which
+solves $E$ and $y \eqd \sy a$ together, is obtained by solving $E$ first and
+the rest afterwards. Fact~\ref{fact:staged-unification} says that this
+always works.
+
+Every solvable finite set of equations has a principal unifier, computed by
+Robinson's algorithm \cite{Robinson1965}; the library uses a unifier that
+Lean proves total and principal \cite{TSRepo}. A principal unifier is
+unique up to a renaming of what it produces.
+
+\begin{lemma}[Principal unifiers]\label{lem:principal-unique}
+Let $\theta$ and $\theta'$ be principal unifiers of a set $E$ of equations.
+Then $\theta' = \theta\sigma$ for a substitution $\sigma$ that is a renaming
+of the variables occurring in the terms $x[\theta]$, $x \in \Var$. In
+particular, for every family of expressions $(e_i)_i$, the family
+$(e_i[\theta'])_i$ is a variant of $(e_i[\theta])_i$, by one renaming for
+the whole family.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Since $\theta'$ is a unifier and $\theta$ is principal,
+$\theta' = \theta\sigma$ for some $\sigma$; symmetrically,
+$\theta = \theta'\sigma'$ for some $\sigma'$. Then
+$\theta\sigma\sigma' = \theta$, so $\sigma\sigma'$ fixes every term
+$x[\theta]$, hence every variable $y$ that occurs in one. For such a $y$,
+the term $y[\sigma]$ is a variable: a substitution sends a symbol to itself
+and a pair to a pair, and $(y[\sigma])[\sigma'] = y$. And
+$y_1[\sigma] = y_2[\sigma]$ gives
+$y_1 = y_1[\sigma\sigma'] = y_2[\sigma\sigma'] = y_2$. So $\sigma$ is a
+renaming of these variables. Every variable of an expression $e_i[\theta]$
+is of this kind, and $e_i[\theta'] = (e_i[\theta])[\sigma]$.
+\end{proof}
+
+\begin{fact}[Staged unification]\label{fact:staged-unification}
+Let $E$ and $F$ be finite sets of equations, and $\theta$ a principal
+unifier of $E$.
+\begin{enumerate}
+\item Every unifier $\sigma$ of $E \cup F$ factors as
+  $\sigma = \theta\theta'$ for some substitution $\theta'$.
+\item If $\rho$ is a principal unifier of $F[\theta]$, then $\theta\rho$ is
+  a principal unifier of $E \cup F$; and
+  \[
+    E \cup F \text{ is solvable} \iff F[\theta] \text{ is solvable}.
+  \]
+\end{enumerate}
+\end{fact}
+% status: Lean FiniteUnification.Principal.factor_append,
+% FiniteUnification.Principal.compose_append,
+% FiniteUnification.Principal.solvable_append_iff, at main 8438f77d
+
+Lean proves both items. They are what solving an interaction one part at a
+time needs: (2) solves the parts in turn, and (1) cuts a unifier into
+parts.
+
+Two literals can be linked when they carry the same symbol, opposite signs,
+and arguments that some substitutions make equal. The variables of the two
+literals belong to different configurations, so they are renamed apart
+first.
+
+\begin{definition}[Complementary literals]\label{def:complementary}
+Two literals are \emph{complementary} when they have the same symbol,
+opposite signs, and arguments with a common instance once their variables
+are renamed apart:
+\[
+  \infrule{t[\rho] = u[\theta] \quad \text{for some substitutions } \rho,
+  \theta}{f^s(t) \dual f^{\bar s}(u)}
+\]
+A \emph{partner} of a literal is a literal complementary to it.
+\end{definition}
+
+Complementarity is symmetric, and no literal is complementary to itself,
+since $\bar s \ne s$. It is unchanged when either literal is renamed. Some
+cases, where $\sy c$ and $\sy e$ are symbols used in literals, $\sy f$ a
+symbol used in terms, and $\sy a$ and $\sy b$ constants:
+\begin{center}
+\small
+\begin{tabular}{@{}lllL{0.5\textwidth}@{}}
+\toprule
+$\ell$ & $m$ & $\ell \dual m$ & because \\
+\midrule
+$\sy c^+(x)$ & $\sy c^-(\sy a)$ & yes & $x \mapsto \sy a$ \\
+$\sy c^+(\sy a)$ & $\sy c^-(\sy b)$ & no & $\sy a$ and $\sy b$ do not
+  unify \\
+$\sy c^+(x)$ & $\sy c^+(\sy a)$ & no & the signs are equal \\
+$\sy c^-(\sy f(x))$ & $\sy c^+(x)$ & yes & renamed apart, the equation is
+  $\sy f(x) \eqd x'$, solved by $x' \mapsto \sy f(x)$ \\
+$\sy e^+(\sy a)$ & $\sy e^-(\sy b)$ & no & although
+  $\sy e^+(x) \dual \sy e^-(\sy b)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the fourth row, without renaming apart, the equation would be
+$x \eqd \sy f(x)$, which has no solution. The last row shows that an
+instance of a literal can lose a partner of the literal: the instance
+$\sy e^+(\sy a)$ of $\sy e^+(x)$ loses $\sy e^-(\sy b)$. Instantiation
+exploits this (Example~\ref{ex:eligibility}(3)). The converse cannot
+happen:
+
+\begin{fact}[Complementarity descends from instances]\label{fact:descent}
+For literals $\ell$, $m$ and substitutions $\theta$, $\theta'$,
+\[
+  \infrule{\ell[\theta] \dual m[\theta']}{\ell \dual m}
+\]
+\end{fact}
+% status: Lean Literal.Complementary.of_subst, at main 8438f77d
+
+Indeed a common instance of the arguments of $\ell[\theta]$ and
+$m[\theta']$ is a common instance of those of $\ell$ and $m$. Lean proves
+this fact.
+
+\subsection{Plain programmes and interactions}\label{sec:interactions}
+
+\begin{definition}[Plain programmes]\label{calculus:plain}
+A \emph{plain programme} $P = (P_i)_{i \in I}$ is a family of
+configurations indexed by any set $I$, each given by one of its lists; a
+configuration may occur at several indices. The entry at an index $i$ is the
+\emph{clause} $P_i$, and its positions are those of its list. The
+\emph{sum} of two plain programmes is indexed by the pairs $(1, i)$ and
+$(2, j)$:
+\begin{leftdisplay}
+(P + T)_{(1, i)} &:= P_i, \qquad (P + T)_{(2, j)} := T_j.
+\end{leftdisplay}
+The empty programme, with no clause, is $\zs$. A configuration $C$ also
+denotes the plain programme whose only clause is $C$, so
+$[\sy c^+] + [\sy c^-]$ is a plain programme with two clauses. We write
+$\lit(P)$ for the literals of the clauses of $P$, $\lit_A(P)$ for those
+whose symbol lies in a set of symbols $A$, and $\ell \dual P$ when $\ell$
+has a partner in $\lit(P)$.
+\end{definition}
+
+Up to reindexing, written $\cong$, the sum is associative and commutative,
+with unit $\zs$:
+\[
+  P + \zs \cong P, \qquad P + T \cong T + P, \qquad
+  (P + T) + T' \cong P + (T + T').
+\]
+Plain programmes may be indexed by any set, because an execution can have
+infinitely many classes, and staging feeds them back as a programme. A
+clause with no literal, such as $[\sy d]$ for a constant $\sy d$ or the
+empty clause $\emptyconf$, takes part in no link.
+
+Executing a plain programme links occurrences of its literals in copies of
+its clauses, renamed apart.
+
+\begin{definition}[Interactions over a plain programme]%
+\label{calculus:interaction}
+An \emph{interaction} $\Gamma$ over a plain programme $P$ consists of a
+finite nonempty set of \emph{instances}, an index $i_v$ at each instance
+$v$, and a set of \emph{links}. An \emph{occurrence} $o = (v, r)$ is a
+position $r$ of $P_{i_v}$, and its expression $e_o$ is the expression of
+$P_{i_v}$ at $r$ with its variables renamed apart, $y \mapsto y_v$. A link
+$\{o, o'\}$ is a set of two distinct occurrences, written $o \lk{} o'$, and
+distinct links are disjoint. The occurrences, and the linked ones, are
+\begin{leftdisplay}
+\occ(\Gamma) &:= \{ (v, r) : v \text{ an instance},\ r \text{ a position
+  of } P_{i_v} \},\\
+\linked(\Gamma) &:= \text{the union of the links}.
+\end{leftdisplay}
+A link between literals $f^s(t)$ and $f^{\bar s}(u)$ gives the equation
+$t \eqd u$, and $E(\Gamma)$ is the set of these equations. For a set of
+symbols $A$, the interaction $\Gamma$ is
+\begin{leftdisplay}
+&\cond{admissible} \text{ on } A
+  && e_o \dual e_{o'} \text{ and } \sym(e_o) \in A
+  \text{ for every link } o \lk{} o',\\
+&\cond{connected} && \text{every two instances are joined by a path of
+  links},\\
+&\cond{solvable} && E(\Gamma) \text{ has a unifier}.
+\end{leftdisplay}
+Loops, links between two positions of one instance, and parallel links,
+two links between the same two instances, are allowed.
+\end{definition}
+
+In running text, $C \lk{f} D$ is an interaction with one link, on the
+symbol $f$, between an instance of $C$ and one of $D$.
+
+\begin{definition}[Plain residuals]\label{calculus:residual}
+Let $\Gamma$ be solvable, and fix a principal unifier $\theta_\Gamma$ of
+$E(\Gamma)$. The \emph{plain residual} of $\Gamma$ is the list of its
+unlinked occurrences, each with its expression under $\theta_\Gamma$:
+\[
+  r(\Gamma) := \bigl(\, e_o[\theta_\Gamma] \,\bigr)_{o \in \occ(\Gamma)
+  \setminus \linked(\Gamma)}.
+\]
+\end{definition}
+
+Another choice of $\theta_\Gamma$ changes $r(\Gamma)$ into a variant
+(Lemma~\ref{lem:principal-unique}), so the configuration of $r(\Gamma)$
+does not depend on it. A solvable interaction with no unlinked occurrence
+has the plain residual $\emptyconf$.
+
+When are two interactions the same? Renaming the instances changes nothing
+that an execution reads, and neither does exchanging two instances of one
+clause, with their links.
+
+\begin{definition}[Isomorphisms]\label{calculus:iso}
+An \emph{isomorphism} $\phi \colon \Gamma \to \Gamma'$ of interactions over
+a plain programme $P$ is a bijection from the instances of $\Gamma$ to those
+of $\Gamma'$ that keeps the index of each instance, $i'_{\phi(v)} = i_v$,
+and whose \emph{occurrence map} $(v, r) \mapsto (\phi(v), r)$ carries the
+links of $\Gamma$ onto those of $\Gamma'$. A \emph{class} is an isomorphism
+class of interactions.
+\end{definition}
+
+An isomorphism may exchange two instances of one clause, but never two
+positions of a clause, and equal configurations at two indices of $P$ stay
+distinct. The classes of plain programmes are counted in this sense, and
+witness symmetry depends on it (Example~\ref{ex:symmetry}).
+Section~\ref{sec:remember} adds isomorphisms that move positions, through
+the symmetries that a programme records.
+
+\subsection{Completeness}\label{calculus:completeness-section}
+
+Which interactions does an execution keep? Over
+$P := [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$, one instance of the
+first clause, with no link, is admissible, connected and solvable; but its
+literal $\sy c^-(x)$ is still waiting for a partner. An execution on a set
+of symbols keeps the interactions in which every literal that must be
+linked is linked. Which literals must be linked is decided by a
+\emph{completion}. The first one requires them all.
+
+\begin{definition}[Completeness]\label{calculus:completeness}
+Let $P$ be a plain programme and $A$ a set of symbols. An interaction over
+$P$ is \emph{complete on} $A$ when every occurrence whose expression is a
+literal with its symbol in $A$ is linked, and it is \emph{accepted on $A$
+under completeness} when it is admissible on $A$, connected, solvable and
+complete on $A$. Executing $P$ on $A$ under completeness gives the plain
+programme $r(P^{\cp}_A)$, indexed by the classes of the accepted
+interactions, whose clause at a class is the plain residual of its
+interactions.
+\end{definition}
+
+An interaction isomorphic to an accepted one is accepted, and the plain
+residuals of isomorphic interactions are variants
+(Proposition~\ref{prop:groupoid}), so the clause at a class is well
+defined, as a configuration. The notation anticipates
+Section~\ref{sec:remember}, where the execution $P^{\cp}_A$ is itself a
+programme and $r$ keeps the values of its clauses
+(Definitions~\ref{def:execution} and~\ref{def:forget}).
+
+For $P = [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ and the symbol
+$\sy c$, each instance has one literal on $\sy c$, which an accepted
+interaction links to a literal on $\sy c$ of another instance; links are
+disjoint and the interaction is connected, so it is the interaction of the
+opening, up to isomorphism. On all symbols, the literal $\sy e^+(x)$ must
+be linked too, and it has no partner in $P$:
+\[
+  r(P^{\cp}_{\sy c}) = [\sy e^+(\sy a)], \qquad
+  r(P^{\cp}_{\Sym}) = \zs .
+\]
+On all symbols, completeness discards the clause $[\sy c^-(x),
+\sy e^+(x)]$, because nothing in $P$ could link its literal $\sy e^+(x)$.
+The completion of the sources, structural maximality
+(Section~\ref{sec:remember}), requires only the literals that have a
+partner, and keeps the class on all symbols.
+
+An execution, read through its plain residuals, is again a plain programme,
+and it can be executed again beside the rest of a programme. This is plain
+staging, the sources' way of composing executions, and
+Section~\ref{sec:problem} showed what it loses. Section~\ref{sec:remember}
+asks what the first stage must keep instead.
