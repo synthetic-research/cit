@@ -97,5 +97,70 @@ noncomputable def starInstanceIso {S : Type z}
     rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply] at h
     exact h
 
+
+/-- Read the link pattern of an accepted star in the common optional
+source-position indexing. -/
+theorem starNumbering_linked {S : Type z}
+    (P : I → Clause Symbol) (Q : J → Clause Symbol) (A : Symbol → Prop)
+    (k c : ℕ) (hc' : c < δ.instances.length)
+    (h : δ.Accepted (Sum.elim P Q) A .closed)
+    (hc : IsCentre δ c)
+    (hstar : ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n))
+    (hcross : ∀ l ∈ δ.links, (IsCentre δ l.1.inst ∧ ¬ IsCentre δ l.2.inst) ∨
+      (IsCentre δ l.2.inst ∧ ¬ IsCentre δ l.1.inst))
+    (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k)
+    (d : S ≃ CentrePosition P Q A δ c)
+    (x y : Option S) (p q : ℕ) :
+    let E := centreLeafEquiv P Q A k c h hc hstar hcross hpos
+    let e := starNumbering c hc' (d.trans E)
+    δ.Linked ⟨e x, p⟩ ⟨e y, q⟩ ↔
+      (∃ s, x = none ∧ y = some s ∧ p = (d s).1 ∧ q = k) ∨
+      (∃ s, y = none ∧ x = some s ∧ q = (d s).1 ∧ p = k) := by
+  let E := centreLeafEquiv P Q A k c h hc hstar hcross hpos
+  let e := starNumbering c hc' (d.trans E)
+  change δ.Linked ⟨e x, p⟩ ⟨e y, q⟩ ↔ _
+  have hpair (s : S) : δ.Linked ⟨e none, (d s).1⟩ ⟨e (some s), k⟩ :=
+    centreLeafEquiv_linked P Q A k c h hc hstar hcross hpos (d s)
+  have aux (x y : Option S) (p q : ℕ)
+      (he : (⟨e x, p⟩, ⟨e y, q⟩) ∈ δ.links) :
+      (∃ s, x = none ∧ y = some s ∧ p = (d s).1 ∧ q = k) ∨
+      (∃ s, y = none ∧ x = some s ∧ q = (d s).1 ∧ p = k) := by
+    obtain ⟨t, ht | ht⟩ := centreLeafEquiv_links P Q A k c h hc hstar hcross hpos _ he
+    · let s := d.symm t
+      have hs : d s = t := d.apply_symm_apply t
+      have hx := congrArg Prod.fst ht
+      have hy := congrArg Prod.snd ht
+      have hxn : x = none := e.injective (Fin.ext (congrArg Occurrence.inst hx))
+      have hyn : y = some s := by
+        apply e.injective
+        apply Fin.ext
+        change (e y).val = (E (d s)).1.val
+        rw [hs]
+        exact congrArg Occurrence.inst hy
+      exact Or.inl ⟨s, hxn, hyn, by rw [hs]; exact congrArg Occurrence.pos hx,
+        congrArg Occurrence.pos hy⟩
+    · let s := d.symm t
+      have hs : d s = t := d.apply_symm_apply t
+      have hx := congrArg Prod.fst ht
+      have hy := congrArg Prod.snd ht
+      have hyn : y = none := e.injective (Fin.ext (congrArg Occurrence.inst hy))
+      have hxn : x = some s := by
+        apply e.injective
+        apply Fin.ext
+        change (e x).val = (E (d s)).1.val
+        rw [hs]
+        exact congrArg Occurrence.inst hx
+      exact Or.inr ⟨s, hyn, hxn, by rw [hs]; exact congrArg Occurrence.pos hy,
+        congrArg Occurrence.pos hx⟩
+  constructor
+  · intro hl
+    rcases hl with hl | hl
+    · exact aux x y p q hl
+    · exact (aux y x q p hl).symm
+  · rintro (⟨s, rfl, rfl, rfl, rfl⟩ | ⟨s, rfl, rfl, rfl, rfl⟩)
+    · exact hpair s
+    · exact (hpair s).symm
+
+
 end SeriesAtOne
 end Contraction
