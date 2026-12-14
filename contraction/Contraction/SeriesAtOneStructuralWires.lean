@@ -232,6 +232,37 @@ theorem arrow_trans [DecidableEq B] (e : PortIso X Y) (f : PortIso Y Z) :
     (e.trans f).series_tag, Tagged.returnPerm_zero, Tagged.returnPerm_two]
 
 
+
+/-- Proof fields are irrelevant: a structural map is determined
+by the underlying map on source ports. -/
+theorem ext_equiv (e f : PortIso X Y) (h : ∀ b, e.equiv b = f.equiv b) : e = f := by
+  cases e with
+  | mk e he =>
+    cases f with
+    | mk f hf =>
+      have hh : e = f := Equiv.ext h
+      cases hh
+      rfl
+
+theorem trans_symm (e : PortIso X Y) : e.trans e.symm = refl X := by
+  apply ext_equiv
+  intro b
+  exact e.equiv.symm_apply_apply b
+
+theorem symm_trans (e : PortIso X Y) : e.symm.trans e = refl Y := by
+  apply ext_equiv
+  intro b
+  exact e.equiv.apply_symm_apply b
+
+theorem arrow_trans_symm [DecidableEq B] (e : PortIso X Y) :
+    Tagged.compose e.arrow e.symm.arrow = Tagged.identity X := by
+  rw [arrow_trans, trans_symm, refl_arrow]
+
+theorem arrow_symm_trans [DecidableEq B] (e : PortIso X Y) :
+    Tagged.compose e.symm.arrow e.arrow = Tagged.identity Y := by
+  rw [arrow_trans, symm_trans, refl_arrow]
+
+
 end PortIso
 end SeriesAtOne
 end Contraction
