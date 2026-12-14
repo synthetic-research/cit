@@ -4237,7 +4237,7 @@ private theorem split_negative_partner (D : Nat) (f : Flow ResourceScanner.Sym)
     · have he := source_input_a D g hg' ha
       subst g
       change ResourceScanner.Split.selected .a at hs
-      exact False.elim (by simpa [ResourceScanner.Split.selected,q] using hs)
+      simp [ResourceScanner.Split.selected,q] at hs
     · have hin := (split_hidden g hp ho).1
       apply split_partner_of_output D wire (wire_mem D)
       rw [hin]
@@ -4274,7 +4274,7 @@ private theorem split_positive_partner (D : Nat) (f : Flow ResourceScanner.Sym)
     · have hm : leaf D ∈ source D := by simp [source]
       apply split_partner_of_input D (splitFlow (leaf D)) (split_mem D _ hm)
       exact (split_partner_var q _ .neg .pos (by decide)).symm
-    · exact False.elim (by simpa [exit,ResourceScanner.Split.selected,q] using hs)
+    · simp [exit,ResourceScanner.Split.selected,q] at hs
 
 open ResourceScanner.Split in
 /-- Every ResourceScanner.Split.selected source literal of the split scanner has an
@@ -4375,8 +4375,6 @@ theorem split_scanner_principal_values (D : Nat)
       (GroundProbe.flowClause .a .b (template D .enter) (template D .done))
       (δ.resolvent P) := by
     refine ⟨σ,?_⟩
-    change ((GroundProbe.flowClause .a .b (template D .enter) (template D .done)).subst σ).Perm
-      (δ.resolvent P)
     change δ.unifier P = some μ at hμ
     rw [Interaction.resolvent,hμ,Option.getD_some]
     have hleft : (template D .enter).subst σ =
