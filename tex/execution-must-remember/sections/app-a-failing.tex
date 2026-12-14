@@ -1,2 +1,592 @@
 % Part E writes this file.
+% ===========================================================================
 \section{The sources' statements that fail as printed}\label{app:failing}
+\label{app:sources}
+% ===========================================================================
+% Notation: quotations, and the sources' statements restated rather than
+% quoted, keep the sources' notation (each such line ends with the comment
+% "sources' notation"); the witnesses, their executions and the verdicts
+% use the paper's notation.
+
+Table~\ref{tab:audit} lists the compositional statements of ES2022
+\cite{EngSeiller2022} and of Eng's thesis \cite{Eng2023} that fail as
+printed, each with a witness that meets its premises. This appendix reads
+the sources, so their statements keep their words, with ours beside them
+(Appendix~\ref{app:es2022}): a constellation is a plain programme, a star a
+clause of one, a ray an expression, and a selection of colours a set of
+symbols. Where we restate a statement instead of quoting it, we keep its
+notation: $\Phi$, $\Phi'$, $\Phi_1$, \dots{} are constellations, $\uplus$ % sources' notation
+is their union, $\emptyset$ the empty constellation, and $\Cap$ gives % sources' notation
+what they share. The witnesses, their executions and our verdicts are in
+our notation: $P + Q$ combines plain programmes, $0$ is the empty
+programme, $\sy c^s$ is the literal $\sy c^s(\nil)$, and $\sy d$ in
+$[\sy d]$ is a plain term.
+
+The completion is structural maximality throughout. It is ES2022's
+saturation (Fact~\ref{fact:maximality}), and ES2022's execution on a
+selection closed under $\op$ is structural maximality on its symbols % sources' notation
+(Appendix~\ref{app:es2022}). For a plain programme $P$ and a set of symbols
+$A$, $r(P_A)$ is the plain programme of the plain residuals of the classes
+of $P$ on $A$, one clause for each class (Definition~\ref{def:forget}), and
+$r(P_{\Sym})$ executes all symbols. Plain programmes are compared through
+their residuals $\Res$ and their counts $\#$
+(Definition~\ref{def:readings}).
+
+Each failure in the table is proved in Lean, except one, marked by hand.
+The library refutes each statement for the selections closed under $\op$, % sources' notation
+which the printed statement implies. That a failure also refutes the
+published statement rests on the scope set out in
+Appendix~\ref{app:es2022} and, for a premise marked with a dagger, on our
+reading of that premise, which Lean states and proves for the witness. The
+paragraph \emph{Premises read by hand} below gives the readings and says
+which failures survive the others. Under ES2022's stronger gloss of its
+Definition~3.15, for instance, Lemma~3.17, Corollary~5.22 and Lemma~5.12,
+which has no premise, still fail, and Lemma~5.2 fails for
+$\perp^{\mathrm{roots}}$ alone, with a witness checked by hand. Statements
+whose verdict depends on the test or on the reading of a premise are
+treated in the paragraph \emph{Further statements}, not in the table.
+
+The tests $\perp^{\mathrm{fin}}$, $\perp^1$ and $\perp^{\mathrm{roots}}$ of
+ES2022's Definition~5.1, which writes the last $\perp^R$, ask, in its
+notation, that the execution of $\Phi_1 \uplus \Phi_2$ be finite, have % sources' notation
+exactly one element, or consist of the roots
+$\mathrm{Roots}(\Phi_1 \uplus \Phi_2)$ alone, where $\mathrm{Roots}(\Phi)$ % sources' notation
+is ``the star of uncoloured rays in $\Phi$'' \cite[Def.~5.1, % sources' notation
+p.~44]{EngSeiller2022}: the configuration of the plain terms of the clauses
+of a programme. Definition~\ref{def:tests} reads each test on counts and on
+sets of plain residuals. ES2022 does not say whether the roots keep the
+variables of different stars apart. We rename them apart, as each use of a
+clause does, and so does Definition~\ref{def:tests}. Then
+$\perp^{\mathrm{roots}}$ does not depend on how the union is presented: it
+is unchanged under every bijection of the indices that carries each clause
+to a variant, on counts and on sets. So it is symmetric, and unchanged when
+each clause is replaced by a variant, as $\perp^{\mathrm{fin}}$ and $\perp^1$
+are in both readings. With the roots as printed, their variables as
+written, $\perp^{\mathrm{roots}}$ tells apart two plain programmes whose
+clauses are variants of each other, index by index. The two readings of the
+roots agree when every term is ground, as in every witness below of a
+failure for $\perp^{\mathrm{roots}}$ but one, whose roots have a single
+expression, so that the two readings agree for it too. Lean proves these
+invariances, and each failure for $\perp^{\mathrm{roots}}$ that it proves,
+it also proves with the roots as printed
+(Appendix~\ref{app:mechanisation}).
+% status: Lean Orthogonal.roots_of_reindex, Orthogonal.rootsSets_of_reindex,
+% Orthogonal.roots_comm, Orthogonal.roots_of_variant,
+% Orthogonal.finiteClasses_comm, Orthogonal.finiteClasses_of_variant,
+% Examples.Presentations.printed_distinguishes,
+% Orthogonal.printedRoots_iff_roots,
+% Orthogonal.printedRootsSets_iff_rootsSets, at main 8438f77d
+
+\begingroup
+\small
+\begin{longtable}{@{}L{0.17\textwidth}L{0.16\textwidth}L{0.42\textwidth}L{0.12\textwidth}@{}}
+\toprule
+Statement & Premise & Witness and mechanism & Lean \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\emph{Table~\ref{tab:audit}, continued}} \\
+\toprule
+Statement & Premise & Witness and mechanism & Lean \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{Compositional statements that fail as printed. Every witness is
+ground except the two of instantiation, the one of witness symmetry and the
+last one of Lemma~5.2. Mechanisms as in Section~\ref{sec:mechanisms};
+$\perp^1$, $\perp^{\mathrm{roots}}$ and $\perp^{\mathrm{fin}}$ are the
+tests of ES2022's Definition~5.1 (for the thesis, those of its \S69.4, on
+$\mathrm{AEx}$), with the roots renamed apart, read on sets of plain
+residuals or on counts, and ``both readings'' means both. A dagger marks a
+premise that we read by hand and that Lean proves in that reading. Premises
+are in the sources' notation, witnesses in ours, with $0$ the empty
+programme. In $[\sy d]$, $\sy d$ is a term; in $\sy d^+$ and $\sy d^-$, it
+is a symbol. The Lean items are those of
+Appendix~\ref{app:mechanisation}.}
+\label{tab:audit}
+\endlastfoot
+ES2022 Lemma~3.17 (p.~28) & Def.~3.15$^\dagger$; at
+  $\Phi' = \emptyset$ for the witnesses of staging by symbols & % sources' notation
+  $[\sy c^+] + [\sy c^-]$ against $[\sy c^-]$: consumption, in both
+  readings; the two witnesses of staging by symbols: instantiation, in both
+  readings, and witness symmetry, on counts &
+  \leanref{F11};
+  \leanref{F18} \\
+ES2022 Thm.~3.18 (p.~29) & unbound $\Phi'$; the proof sets % sources' notation
+  $\Phi' := \emptyset$ & % sources' notation
+  the two witnesses of staging by symbols: instantiation, in both readings,
+  and witness symmetry, on counts &
+  \leanref{F16};
+  \leanref{F17} \\
+Thesis Lemma~64.9 (p.~302), Thm.~64.10 (p.~304) & \S64.7$^\dagger$ at
+  $\Phi' = \emptyset$; none & % sources' notation
+  as for Lemma~3.17 at $\Phi' = \emptyset$ and for Thm.~3.18 & % sources' notation
+  \leanref{F18};
+  \leanref{F16};
+  \leanref{F17} \\
+ES2022 Lemma~5.2 (p.~45) & Def.~3.15$^\dagger$ &
+  $[\sy c^+] + [\sy c^-]$ against $[\sy c^-]$: consumption, for $\perp^1$
+  and $\perp^{\mathrm{roots}}$ on sets; $[\sy c^+, \sy d^+] + [\sy c^-]$
+  against $[\sy c^-, \sy d^-]$: consumption, for $\perp^{\mathrm{roots}}$
+  alone on sets, and for $\perp^1$ and $\perp^{\mathrm{fin}}$ on counts;
+  $K + [\sy d]$ against $[\sy e^-]$: drop-out, for $\perp^1$ and
+  $\perp^{\mathrm{roots}}$ in both readings; $G + K$ against
+  $[\sy b^-, \sy b'^-, \sy e^-]$: drop-out, for $\perp^{\mathrm{fin}}$ in
+  both readings; $[\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ against $0$:
+  the first stage changes the roots, for $\perp^{\mathrm{roots}}$ in both
+  readings, by hand &
+  \leanref{F19} \\
+ES2022 Lemma~5.12 (p.~48) & none &
+  the pairs $(\Phi, \Phi')$ of Lemma~5.2 that Lean proves, with the % sources' notation
+  behaviour $\{\Phi'\}^{\perp}$ & % sources' notation
+  \leanref{F20} \\
+ES2022 Thm.~5.20 (p.~50) & Def.~3.15$^\dagger$ &
+  $([\sy c^+], [\sy c^-], [\sy c^-])$ and
+  $\mathcal{A} = ([\sy c^-], [\sy c^+] + [\sy c^-], G)$: consumption, in
+  both readings; $\mathcal{A}' = ([\sy c^-] + [\sy c^+],\allowbreak
+  [\sy c^+] + [\sy c^-],\allowbreak 0)$: competition, on counts;
+  $\mathcal{B} = ([\sy e^-], K, G)$: drop-out, in both readings &
+  \leanref{F21};
+  \leanref{F10} \\
+ES2022 Thm.~5.21 (p.~50) & Def.~3.15$^\dagger$ &
+  $([\sy c^+], [\sy c^-], [\sy c^-])$: consumption, for $\perp^1$ on sets,
+  and, by hand, for $\perp^{\mathrm{roots}}$ on sets; $([\sy e^-], K, G)$
+  for $\perp^1$, $([\sy e^-], K, [\sy d])$ for $\perp^{\mathrm{roots}}$ and
+  $(J, K, 0)$ for $\perp^{\mathrm{fin}}$, with
+  $J = [\sy a^+, \sy a^-, \sy e^-]$: drop-out, in both readings, with an
+  inert third party &
+  \leanref{F22};
+  \leanref{F23} \\
+ES2022 Cor.~5.22 (p.~51) & Def.~3.15$^\dagger$ &
+  $([\sy c^+], [\sy c^-], [\sy c^-])$: consumption, for $\perp^1$ and
+  $\perp^{\mathrm{roots}}$ on sets; $([\sy c^+, \sy d^+],\allowbreak
+  [\sy c^-],\allowbreak [\sy c^-, \sy d^-])$: consumption, for
+  $\perp^{\mathrm{roots}}$ on sets, and for $\perp^1$ and
+  $\perp^{\mathrm{fin}}$ on counts; the instantiation triple
+  $([\sy c^-(x), \sy e^+(x)],\allowbreak [\sy c^+(\sy a)],\allowbreak
+  [\sy e^-(\sy b)] + [\sy d])$: instantiation, for $\perp^1$ and
+  $\perp^{\mathrm{roots}}$ in both readings &
+  \leanref{F24};
+  \leanref{F12} \\
+Thesis \S69.43 (p.~330) & \S64.7$^\dagger$ &
+  $\mathcal{A}$, $\mathcal{A}'$, $\mathcal{B}$, as for Thm.~5.20 &
+  \leanref{F10} \\
+Thesis \S69.44 (p.~331) & \S64.7$^\dagger$ &
+  $([\sy e^-], K, G)$ for $\perp^1$, $([\sy e^-], K, [\sy d])$ for
+  $\perp^{\mathrm{roots}}$ and $(J, K, 0)$ for $\perp^{\mathrm{fin}}$:
+  drop-out, in both readings, with an inert third party &
+  \leanref{F23} \\
+Thesis \S69.46 (p.~331) & \S64.7$^\dagger$, read over
+  $\Phi_a \uplus \Phi_b$ & as for Cor.~5.22, except that % sources' notation
+  $([\sy c^+], [\sy c^-], [\sy c^-])$ separates the two sides only on sets,
+  while the thesis counts classes (\S\S69.3--69.4) &
+  \leanref{F25};
+  \leanref{F12} \\
+\end{longtable}
+\endgroup
+% Scope of the Lean refutations, from the docstrings of Sources/Audit:
+% structural maximality, each statement refuted for the selections closed
+% under op, which its printed form implies (ES2022.Lemma317.opClosed and its
+% companions in Sources/Audit/Statements), with ES2022's execution on such a
+% selection matched with the library's (ES2022.Execution.matching). Each
+% premise is part of the Lean statement, so each refutation proves it for
+% its witness, in the reading of the paragraph "Premises read by hand". J is
+% ES2022.DropOutCycles.J = [+a, -a, -e].
+
+\paragraph{The witnesses of staging by symbols.}
+Lemma~3.17 at $\Phi' = \emptyset$ and Theorem~3.18 compare an execution in % sources' notation
+two stages, on one selection and then on another or on their union, with
+the execution on the union at once. Two plain programmes refute both. The
+first fails by instantiation, in both readings:
+\begin{leftdisplay}
+&\rowlabel{programme} && P = [\sy a^+(x), \sy b^+(x)] + [\sy b^-(\sy 0)]
+  + [\sy a^-(y), \sy c^+(y)] + [\sy c^-(\sy 1)]\\
+&\rowlabel{first stage} && r(P_{\{\sy b, \sy c\}})
+  = [\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]\\
+&\rowlabel{staged} && S := r\bigl(\bigl(r(P_{\{\sy b, \sy c\}})\bigr)_{\{\sy a,
+  \sy b, \sy c\}}\bigr) = [\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]\\
+&\rowlabel{direct} && U := r(P_{\{\sy a, \sy b, \sy c\}}) = 0\\
+&\rowlabel{verdict} && \Res(S) \ne \Res(U) \qquad \text{(under
+  completeness, $S = U = 0$)}
+\end{leftdisplay}
+Executing $\{\sy b, \sy c\}$ first leaves two literals that are not
+complementary, so the staged execution has two classes. On all three
+symbols at once there is no class: the one candidate links every literal
+and needs a unifier of $x \eqd \sy 0$, $x \eqd y$ and $y \eqd \sy 1$
+(\leanref{F16}). The second fails by witness symmetry, on counts only:
+\begin{leftdisplay}
+&\rowlabel{programme} && P = [\sy b^+(x), \sy b^-(x), \sy a^+(y)]
+  + [\sy a^-(z), \sy d(z)] + [\sy a^-(z), \sy e(z)]\\
+&\rowlabel{first stage} && \text{the $2$-cycle has the plain residual }
+  [\sy a^+(y), \sy a^+(y')]\\
+&\rowlabel{staged} && S := r\bigl(\bigl(r(P_{\sy b})\bigr)_{\{\sy a,
+  \sy b\}}\bigr)\\
+&\rowlabel{direct} && U := r(P_{\{\sy a, \sy b\}})\\
+&\rowlabel{counts} && \text{variants of } C := [\sy d(z), \sy e(z')]
+  \text{: one clause of $U$, two of $S$}\\
+&\rowlabel{verdict} && \#(S) \ne \#(U); \quad \Res(S) = \Res(U),
+  \text{ by hand}
+\end{leftdisplay}
+Here $\sy d(z)$ and $\sy e(z)$ are plain terms. Executing $\{\sy a, \sy b\}$
+at once gives exactly one class whose plain residual is a term $\sy d(z)$
+and a term $\sy e(z')$, in either order, and executing $\{\sy b\}$ first
+gives exactly two (\leanref{F17}). The direct class is a $2$-cycle: two
+instances of the first clause, each $\sy b^+(x)$ linked to the other's
+$\sy b^-(x)$, with one $\sy a^+(y)$ linked to $[\sy a^-(z), \sy d(z)]$ and
+the other to $[\sy a^-(z), \sy e(z)]$. Exchanging the two instances is an
+automorphism of the $2$-cycle, so the two ways of attaching these clauses
+give one class. The first stage turns the $2$-cycle into the clause
+$[\sy a^+(y), \sy a^+(y')]$ of $r(P_{\sy b})$, whose two positions are
+distinct, so the staged execution has one class for each way. The residual
+programme $P_{\sy b}$ keeps the exchange of the two instances as the group
+of that clause, and with it the counts agree (Theorem~\ref{thm:staging}).
+Under completeness the counts are again one and two. On sets the two sides
+agree, by hand: up to variants, both consist of the configurations of $i$
+terms headed by $\sy d$ and $j$ terms headed by $\sy e$, for all
+$i + j \ge 1$. Lean proves that Lemma~3.17 and the thesis's Lemma~64.9 fail
+at $\Phi' = \emptyset$ for both programmes (\leanref{F18}), as do % sources' notation
+Theorem~3.18 and the thesis's Theorem~64.10 (\leanref{F16},
+\leanref{F17}).
+% Selections in Lean: for the first programme, A = {b, c} and B = {a} for
+% Theorem 3.18, and A = {a}, B = {b, c} for Lemma 3.17, which names the
+% selection of its inner execution B; for the second, A = {a} and B = {b}.
+% Lean names: ES2022.ColourBracketing.not_lemma317 and
+% ES2022.WitnessSymmetry.not_lemma317_counts (F18). The completeness forms:
+% Examples.StagingBySymbols.direct_closed and staged_closed (no class on
+% either side); Examples.WitnessSymmetryBySymbols.direct_closed and
+% staged_closed (one class and two). That the counts differ under
+% completeness is not stated as a theorem; the agreement on sets is by hand.
+% The displays run the second stage on the union of the two selections, as
+% Lemma 3.17 does ({a, b, c} and {a, b}). The library's examples compute
+% the first programme on all symbols, which for it is the same as on
+% {a, b, c}, and the second on {a, b}; the audit modules carry the classes
+% over to the selections (Interaction.accepted_iff_of_symbols). Theorem 3.18
+% runs the second stage on {a} alone; for these programmes that gives the
+% same classes, since no literal of a plain residual of the first stage has
+% its symbol in the first selection.
+
+\paragraph{Two witnesses in words.}
+Recall $K = [\sy c^-, \sy c^+, \sy c^+, \sy e^+]$, which no accepted
+interaction contains when it is the only clause with the symbol $\sy c$
+(Lemma~\ref{lem:stuck}), and $G = [\sy b^+, \sy b'^+]$, whose literals have
+no partner. In the triple $\mathcal{B} = ([\sy e^-], K, G)$, the left side
+of Theorem~5.20 executes $K + G$ first: $K$ drops out, so
+$r((K + G)_{\Sym}) = G$. The right side executes $[\sy e^-] + K$ first: the
+only partner of $\sy e^-$ is the $\sy e^+$ of $K$, which is stuck, so
+$r(([\sy e^-] + K)_{\Sym}) = 0$, and the right side is also the execution of
+the union:
+\begin{leftdisplay}
+&\rowlabel{left side} && r\bigl(([\sy e^-] + r((K + G)_{\Sym}))_{\Sym}\bigr)
+  = r(([\sy e^-] + G)_{\Sym}) = [\sy e^-] + G\\
+&\rowlabel{right side} && r\bigl((r(([\sy e^-] + K)_{\Sym}) + G)_{\Sym}\bigr)
+  = r((0 + G)_{\Sym}) = G\\
+&\rowlabel{direct} && r(([\sy e^-] + K + G)_{\Sym}) = G\\
+&\rowlabel{verdict} && \text{the two sides differ: only the left one has }
+  [\sy e^-]
+\end{leftdisplay}
+In the triple $(J, K, 0)$, with $J := [\sy a^+, \sy a^-, \sy e^-]$,
+$r(K_{\Sym}) = 0$, so the left side of Theorem~5.21 asks whether
+$r(J_{\Sym})$ is finite. The $\sy a^+$ of an instance of $J$ linked to its
+own $\sy a^-$ is an accepted loop, and its covers, the cycles of $k \ge 1$
+instances of $J$ linked on $\sy a$, are pairwise distinct classes. Their $k$
+literals $\sy e^-$ stay unlinked, since $J$ has no $\sy e^+$, so their plain
+residuals $[\sy e^-, \dots, \sy e^-]$ are pairwise distinct as well. In
+$J + K$, the only partner of each $\sy e^-$ is the $\sy e^+$ of $K$, which
+is stuck. So the two sides of Theorem~5.21 differ:
+\begin{leftdisplay}
+&\rowlabel{left side} && J \perp^{\mathrm{fin}} r(K_{\Sym}) \text{ fails:}\\
+& && r\bigl((J + r(K_{\Sym}))_{\Sym}\bigr) = r(J_{\Sym}) \text{ is infinite
+  in both readings}\\
+&\rowlabel{right side} && r((J + K)_{\Sym}) \perp^{\mathrm{fin}} 0
+  \text{ holds:} \quad r((J + K)_{\Sym}) = 0
+\end{leftdisplay}
+The definition reads
+``$\Phi_1 \perp^{\mathrm{fin}}_A \Phi_2$ when $|\Ex_A(\Phi_1 \uplus \Phi_2)| % sources' notation
+< \infty$'' \cite[Def.~5.1, p.~44]{EngSeiller2022}.
+% The text layer of the PDF drops the superscript "fin" and the subscripts,
+% and breaks the line after "fin"; the quotation follows the printed page.
+Lean proves both failures, and that of $([\sy e^-], K, [\sy d])$ for
+$\perp^{\mathrm{roots}}$, in both readings (\leanref{F10}, \leanref{F23}).
+
+\paragraph{Two claims of the table by hand.}
+First, the two-symbol witness of Lemma~5.2 and Corollary~5.22:
+\begin{leftdisplay}
+&\rowlabel{parts} && P = [\sy c^+, \sy d^+] + [\sy c^-], \qquad
+  T = [\sy c^-, \sy d^-]\\
+&\rowlabel{first stage} && r(P_{\Sym}) = [\sy d^+]\\
+&\rowlabel{staged} && \Res\bigl(r((r(P_{\Sym}) + T)_{\Sym})\bigr)
+  = \Res([\sy c^-])\\
+&\rowlabel{direct} && \Res\bigl(r((P + T)_{\Sym})\bigr) = \Res(\emptyconf)\\
+& && \text{(every accepted interaction has the plain residual
+  $\emptyconf$)}\\
+&\rowlabel{verdict} && \text{on sets, only $\perp^{\mathrm{roots}}$
+  separates the two sides}
+\end{leftdisplay}
+On sets each side has exactly one plain residual, so $\perp^1$ and
+$\perp^{\mathrm{fin}}$ hold on both sides and separate nothing;
+$\perp^{\mathrm{roots}}$ holds on the direct side only, since the roots are
+$\emptyconf$. Second, Theorem~5.21 with the triple
+$([\sy c^+], [\sy c^-], [\sy c^-])$. Since two literals $\sy c^-$ are not
+complementary, $r(([\sy c^-] + [\sy c^-])_{\Sym}) = [\sy c^-] + [\sy c^-]$,
+so this instance of the theorem compares
+\[
+  [\sy c^+] \perp [\sy c^-] + [\sy c^-]
+  \qquad\text{with}\qquad
+  r(([\sy c^+] + [\sy c^-])_{\Sym}) \perp [\sy c^-].
+\]
+That is the instance
+$(\Phi_f, \Phi_a, \Phi_b) = ([\sy c^+], [\sy c^-], [\sy c^-])$ of % sources' notation
+Corollary~5.22, which fails for $\perp^{\mathrm{roots}}$ on sets
+(\leanref{F24}). So Theorem~5.21 fails for $\perp^{\mathrm{roots}}$ on sets
+too, besides $\perp^1$ (\leanref{F22}); only the identification of the two
+instances is by hand. On counts both sides fail for both tests.
+
+\paragraph{Premises read by hand.}
+ES2022's premises restrict shared variables. Its Definition~3.15 calls a
+variable accessible from a constellation when an edge path of the
+dependency graph leads from a star of that constellation to a ray
+containing the variable; $\Phi_1 \Cap_A \Phi_2$ is the set of variables % sources' notation
+accessible from both, and the set for $n$ constellations is the
+intersection of the sets for all pairs \cite[Def.~3.15,
+p.~28]{EngSeiller2022}. The thesis's premises restrict shared rays:
+$\Cap_C(\Phi_1, \ldots, \Phi_n)$ is the set of rays ``reachable from % sources' notation
+some $\Phi_i[k][l]$ for all $1 \le i \le n$ in $\mathrm{IM}_C(\Phi)$ with a % sources' notation
+non-empty path'' \cite[\S64.7, p.~301]{Eng2023}, where $\mathrm{IM}_C$ is
+the interaction map of \S64.4 and $\Phi$ is left unbound. We read the % sources' notation
+paths of both definitions as walks with at least one edge, $\Phi$ as the % sources' notation
+union of the $\Phi_i$, and the set for each pair inside the union of all % sources' notation
+the constellations. Lean states the premises in this reading, and each
+refutation proves its premise for its witness; the reading is ours, which
+is what the daggers of Table~\ref{tab:audit} mark.
+% Lean: ES2022.NoSharedVariables, ES2022.NoSharedRays.
+
+\emph{ES2022's Definition~3.15.} Constellations without variables share
+none, so every ground witness meets the premises
+\[
+  \Phi \Cap_{A \cup B} \Phi' = \emptyset % sources' notation
+  \qquad\text{and}\qquad
+  \Phi_1 \Cap_A \Phi_2 \Cap_A \Phi_3 = \emptyset; % sources' notation
+\]
+and nothing is shared with the empty constellation. ES2022 glosses the
+two-party premise more strongly: for disjoint behaviours, ``there is no
+path from one constellation to the other in % sources' notation
+$\mathfrak{D}[\Phi_A \uplus \Phi_B]$'' \cite[p.~49]{EngSeiller2022}. The % sources' notation
+two-party ground witnesses of Lemmas~3.17 and~5.2 link across the two
+parties, so they meet the premise as Definition~3.15 prints it but not that
+gloss. Under the gloss, Lemma~5.2 still fails for $\perp^{\mathrm{roots}}$,
+at $\Phi' = \emptyset$, which shares nothing, with the following witness. % sources' notation
+The plain programme $P = [\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ has one
+class on all symbols, $[\sy c^+(x), \sy d(x)] \lk{\sy c} [\sy c^-(\sy a)]$,
+solved by $x \mapsto \sy a$, with the plain residual $[\sy d(\sy a)]$; each
+clause alone has a required literal. The roots of $P$ are $[\sy d(x)]$, of
+which $[\sy d(\sy a)]$ is not a variant, so $0 \perp^{\mathrm{roots}} P$
+fails, while $0 \perp^{\mathrm{roots}} r(P_{\Sym})$ holds, since
+$r(P_{\Sym}) = [\sy d(\sy a)]$ is its own roots. The first stage keeps the
+plain residual and changes the roots, as in
+Example~\ref{ex:roots-staging}. The roots of $P$ have one expression, so the
+two readings of the roots agree, and the verdicts hold on sets and on
+counts; this witness is checked by hand, not in Lean. Lemma~3.17 still
+fails through the witnesses of staging by symbols, at $\Phi' = \emptyset$; % sources' notation
+Lemma~5.12, which has no premise, fails as before; and the witnesses of
+Corollary~5.22 meet the gloss too. In the instantiation triple
+\[
+  (\Phi_f, \Phi_a, \Phi_b) = % sources' notation
+  ([\sy c^-(x), \sy e^+(x)],\ [\sy c^+(\sy a)],\
+  [\sy e^-(\sy b)] + [\sy d]),
+\]
+$\Phi_a$ and $\Phi_b$ have no variable, and Lean proves the premise % sources' notation
+$\Phi_a \Cap_A \Phi_b = \emptyset$ (\leanref{F12}). % sources' notation
+
+\emph{The thesis's \S64.7.} In the triples $\mathcal{A}$, $\mathcal{A}'$ and
+$\mathcal{B}$, and in the drop-out triples of Theorem~5.21, the third
+constellation is empty or links nothing outside itself. Then the three
+share nothing.
+
+\begin{lemma}[A separated party]\label{lem:separated}
+For constellations $\Phi_1$, $\Phi_2$, $\Phi_3$ and a set $A$ of % sources' notation
+colours, let one of the three be \emph{separated} in
+$\Phi_1 \uplus \Phi_2 \uplus \Phi_3$: no ray of it is dual for $A$ to a ray % sources' notation
+of the other two. Then, in the reading above,
+\[
+  \Phi_1 \Cap_A \Phi_2 \Cap_A \Phi_3 = \emptyset % sources' notation
+  \qquad\text{and}\qquad
+  {\Cap_A}(\Phi_1, \Phi_2, \Phi_3) = \emptyset. % sources' notation
+\]
+A constellation is separated in particular when no ray of it has a colour
+opposite to that of a ray of the union, and so when it is empty. (This is a
+condition on ES2022's constellations, not the condition \cond{separated} of
+Definition~\ref{def:conditions}.)
+\end{lemma}
+% status: Lean ES2022.Separated, ES2022.noSharedVariables3_of_separated,
+% ES2022.noSharedRays3_of_separated, ES2022.separated_of_isolated, at
+% main 8438f77d (reachability read with walks); by hand: the same
+% conclusion with reachability read with paths or single links
+
+A walk that starts in a separated constellation stays in it, and one that
+starts outside stays outside, so no ray or variable is reachable both from
+it and from another of the three. Lean proves this with reachability read
+with walks (\leanref{F26}). Paths and single links are walks, so the
+conclusion holds when reachability is read with them; this step is by hand.
+The third parties $G$ of $\mathcal{A}$ and $\mathcal{B}$, $0$ of
+$\mathcal{A}'$, and $G$, $[\sy d]$ and $0$ of the drop-out triples are
+separated (\leanref{F10}, \leanref{F26}).
+
+\begin{lemma}[No link across]\label{lem:no-link-across}
+For constellations $\Phi_1$, $\Phi_2$ and a set $A$ of colours, if no ray % sources' notation
+of $\Phi_1$ is dual for $A$ to a ray of $\Phi_2$, then % sources' notation
+\[
+  \Phi_1 \Cap_A \Phi_2 = \emptyset % sources' notation
+  \qquad\text{and}\qquad
+  {\Cap_A}(\Phi_1, \Phi_2) = \emptyset, % sources' notation
+\]
+the latter read over $\Phi_1 \uplus \Phi_2$. This holds in particular when % sources' notation
+no ray of $\Phi_1$ has a colour opposite to that of a ray of $\Phi_2$. % sources' notation
+\end{lemma}
+% status: Lean ES2022.NoLinkAcross, ES2022.NoLinkAcross.noSharedVariables,
+% ES2022.NoLinkAcross.noSharedRays, ES2022.noLinkAcross_of_isolated, at
+% main 8438f77d (reachability read with walks)
+
+Lean proves the lemma with reachability read with walks (\leanref{F27}). The
+two-party premise of \S69.46, $\Cap_C(\Phi_a, \Phi_b) = \emptyset$, read % sources' notation
+over $\Phi_a \uplus \Phi_b$ as its notation suggests, therefore holds for % sources' notation
+the witnesses of Corollary~5.22, whether reachability is read with walks,
+paths or single links, since no ray of their $\Phi_a$ is dual for $C$ to a % sources' notation
+ray of their $\Phi_b$ (Lemma~\ref{lem:no-link-across}; paths and single % sources' notation
+links are walks). Lean proves it, read with walks, for the two consumption
+triples and for the instantiation triple (\leanref{F27}, \leanref{F12}).
+Read over $\Phi_f \uplus \Phi_a \uplus \Phi_b$ with walks, it would exclude % sources' notation
+them; this is by hand. Two-party premises are delicate in general: read
+with walks, a single link between $\Phi$ and $\Phi'$ makes both of its % sources' notation
+rays shared, so the premise forbids all interaction between the parties.
+
+\begin{remark}[An inert third party]\label{rem:inert}
+A premise that restricts only what all three constellations share holds as
+soon as one of them is empty or \emph{inert}, linking nothing outside
+itself (Lemma~\ref{lem:separated}). Write $P$, $Q$ and $R$ for the three
+constellations, in the order of Theorem~5.20. When $R$ is empty,
+associativity is exactly the two-party comparison of
+\[
+  r\bigl((P + r(Q_{\Sym}))_{\Sym}\bigr) \qquad\text{with}\qquad
+  r\bigl(\bigl(r((P + Q)_{\Sym})\bigr)_{\Sym}\bigr).
+\]
+Since the plain residuals of an execution never link
+(Corollary~\ref{cor:exposed}), $r((r(P'_{\Sym}))_{\Sym})$ and
+$r(P'_{\Sym})$ have the same counts for every plain programme $P'$, so this
+comparison is Lemma~3.17 with $A = B$, without a premise. When $R$ is
+inert, both sides gain the same clauses $r(R_{\Sym})$. The triple
+$\mathcal{A}'$ has an empty third party, and $\mathcal{A}$ and
+$\mathcal{B}$ an inert one. So no premise of the three-way kind can make
+associativity hold.
+\end{remark}
+% status: partly Lean: the premise holds when one party is separated (F26),
+% and A, A' and B refute associativity (F10), at main 8438f77d; by hand: the
+% reduction of an empty third party to Lemma 3.17, and the same clauses
+% that an inert one adds to both sides (which on sets could mask a
+% difference, so the conclusion rests on the three triples), proof in the
+% paper
+
+Lean proves that the premise holds when one party is separated
+(\leanref{F26}) and that $\mathcal{A}$, $\mathcal{A}'$ and $\mathcal{B}$
+refute associativity (\leanref{F10}); the reduction of an empty third party
+to Lemma~3.17, and the same clauses that an inert one adds to both sides,
+are by hand.
+
+\paragraph{What the sources diagnose.}
+Both sources identify competition and consumption between two parties.
+ES2022 writes that ``The problem is that stars from two disjoint
+constellations can alter a same variable and a partial execution will erase
+some potential connexions which were present''
+\cite[p.~27]{EngSeiller2022}, and the thesis that ``stars from two distinct
+constellations want to access the same ray and an execution of a
+constellation may erase some potential connections which were present and
+required by another constellation'' \cite[\S64.1, p.~300]{Eng2023}. For
+associativity, ES2022 notes: ``We need a restriction on the interaction
+between constellations as in Seiller's works [98, Proposition 12][99,
+Theorem 24] where the same problem exists'' \cite[p.~50]{EngSeiller2022},
+where [98] and [99] are Seiller's \emph{Interaction graphs: multiplicatives}
+\cite{Seiller2012IGM} and \emph{Interaction graphs: additives}
+\cite{Seiller2016IGA}. In the sources searched by our survey of the
+literature (Section~\ref{sec:sources}), we did not find drop-out or
+instantiation as separate routes, the failure of confluence at
+$\Phi' = \emptyset$, the effect on counts, or the observation that % sources' notation
+three-way premises are vacuous when one party is inert. The thesis does use
+the mechanism behind drop-out, interactions that can always be extended and
+so are never structurally maximal, to erase a constellation by design: its
+black holes \cite[\S62.5, pp.~294--295]{Eng2023}.
+
+\paragraph{Further statements.}
+The thesis states the invariance of orthogonality under execution: ``Let % sources' notation
+$\Phi$ and $\Phi'$ be constellations such that $\Cap_C(\Phi, \Phi') = % sources' notation
+\emptyset$ for a set of colours $C \subseteq F_+ \uplus F_-$. We have % sources' notation
+$\Phi \perp_C \Phi'$ if and only if $\Ex_C(\Phi) \perp_C \Phi'$ for % sources' notation
+$\perp_C \in \{\perp^1_C, \perp^{\mathrm{fin}}_C, \perp^R_C\}$'' % sources' notation
+\cite[\S69.8, p.~324]{Eng2023}. Its tests are those of its \S69.4, which
+Definition~\ref{def:tests} restates with the roots renamed apart, and its
+proof reads each test as a property of $\Ex_C(\Phi \uplus \Phi')$ alone. % sources' notation
+Let $A$ be the set of the symbols of $C$, which we take closed under $\op$, % sources' notation
+as in Appendix~\ref{app:es2022}.
+\begin{enumerate}
+\item For $\perp^{\mathrm{roots}}$ the statement fails in every reading of
+  the premise. At $\Phi' = \emptyset$, which shares nothing, the plain % sources' notation
+  programme $P = [\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ of the
+  paragraph \emph{Premises read by hand} gives
+  $0 \perp^{\mathrm{roots}} r(P_{\Sym})$ but not
+  $0 \perp^{\mathrm{roots}} P$, on sets and on counts: the execution keeps
+  the plain residual and changes the roots, which the test also reads.
+\item In the \emph{narrow} reading of \S64.7, a ray is shared when it is
+  dual for $C$ to a ray of each constellation. This reading gives the sets
+  that \S64.8 prints for the three examples of Figure~64.1, the third with
+  its internal ray replaced by a variable, as in Figure~64.2
+  \cite[pp.~300--302]{Eng2023}; walks do not. In the first example, % sources' notation
+  $\Phi = [X, +c(X)] + [-c(l \cdot X)]$ and $\Phi' = [-c(r \cdot X)]$, and % sources' notation
+  \S64.8 prints $\Cap(\Phi, \Phi') = \{+c(X)\}$, while walks also reach % sources' notation
+  $-c(r \cdot X)$ from both. In the narrow reading the statement also fails % sources' notation
+  for $\perp^1$ and $\perp^{\mathrm{fin}}$: the witnesses $K + [\sy d]$
+  against $[\sy e^-]$, for $\perp^1$ and $\perp^{\mathrm{roots}}$, and
+  $G + K$ against $[\sy b^-, \sy b'^-, \sy e^-]$, for
+  $\perp^{\mathrm{fin}}$, which refute ES2022's Lemma~5.2 in both readings
+  (\leanref{F19}), share nothing. In this reading a literal is shared only
+  if it has partners in both programmes. The literals of the tests are all
+  negative, so none has a partner in its test, and their partners
+  $\sy e^+$, $\sy b^+$ and $\sy b'^+$ have none in the tested programme;
+  the literals $\sy c^\pm$ of $K$ have partners only in $K$, and $\sy d$ is
+  a plain term.
+\item Under walks, as in Lean and in \emph{Premises read by hand}, the
+  premise forbids every link between $\Phi$ and $\Phi'$: if a ray $r$ of % sources' notation
+  $\Phi$ is dual for $C$ to a ray $r'$ of $\Phi'$, then $r$ is reached % sources' notation
+  from $r'$, and from $r$ itself by the walk $r, r', r$. For the plain
+  programmes $P$ of $\Phi$ and $T$ of $\Phi'$, this gives % sources' notation
+  \[
+    \#\bigl(r((P + T)_A)\bigr) = \#\bigl(r(P_A) + r(T_A)\bigr)
+    = \#\bigl(r((r(P_A) + T)_A)\bigr).
+  \]
+  An accepted interaction is connected, so it lies in $P$ or in $T$, and a
+  literal whose symbol lies in $A$ has the same partners in $P + T$ as in
+  its own part. A literal of $r(P_A)$ whose symbol lies in $A$ has no
+  partner in $T$, by Fact~\ref{fact:descent}, and none in $r(P_A)$, by
+  Corollary~\ref{cor:exposed}; so each clause of $r(P_A)$ is a class of
+  $(r(P_A) + T)_A$ by itself, and the other classes are those of $T$. So
+  under walks the statement holds for $\perp^{\mathrm{fin}}$ and $\perp^1$,
+  on sets and on counts, and fails for $\perp^{\mathrm{roots}}$ by~(1).
+  Paths and single links make the premise weaker, and the witnesses of~(2)
+  do not meet it there, since $\sy e^+$ is reached in one step from the
+  $\sy e^-$ of the test and, inside $K$, from $\sy c^-$; for these readings
+  we leave $\perp^{\mathrm{fin}}$ and $\perp^1$ open.
+\end{enumerate}
+The thesis's \S69.31, invariance of typing under execution, follows from
+\S69.8 through $\mathbf{A} = \mathbf{A}^{\perp\perp}$ for a behaviour % sources' notation
+$\mathbf{A}$ \cite[\S\S69.31--69.32, p.~329]{Eng2023}, so under walks it % sources' notation
+holds for $\perp^{\mathrm{fin}}$ and $\perp^1$. For $\perp^{\mathrm{roots}}$,
+and in the other readings, its premise ranges over all of
+$\mathbf{A}^\perp$, and we have not settled it. % sources' notation
+
+One more statement is outside our scope, and we write it in ES2022's
+notation, since our calculus cannot express its selections: with signed
+selections that are not closed under $\op$ (Appendix~\ref{app:es2022}, % sources' notation
+\emph{Scope~2}), the constellation $[+a(X)] \uplus [-a(Y)]$ with % sources' notation
+$A = \{+a\}$ and $B = \{-a\}$ refutes both equations of Theorem~3.18, and % sources' notation
+the thesis's Theorem~64.10, since its one link is dual for $A \cup B$ but
+for neither $A$ nor $B$ (\leanref{F3}). ES2022's further statements on
+tests, and its statements on types and on completeness, are examined in the
+companion paper~\compIII.
