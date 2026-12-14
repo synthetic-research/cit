@@ -4902,9 +4902,9 @@ theorem scanner_source_canonical (D : Nat) (w : SplitSource D → ℝ≥0∞)
   (scanner_source_scalar_exact D w α C c A hA hW).trans
     (scanner_public_canonical D w α C c A)
 
-/-- The canonical presentation of the actual weighted hidden
-programme has the certified exponential gap whenever all source
-weights, including the direct broad weight, are finite positive. -/
+/-- Rank of the canonical residual family with the weights of the hidden
+programme, for finite positive source and broad weights. The actual
+observational lower bound is transferred separately below. -/
 theorem scanner_hidden_rank_gap (D : Nat) (w : SplitSource D → ℝ≥0∞)
     (α : ℝ≥0∞) (ha : α ≠ 0) (hb : α < ∞)
     (hp : ∀ i, w i ≠ 0) (hf : ∀ i, w i < ∞) :
@@ -4914,6 +4914,42 @@ theorem scanner_hidden_rank_gap (D : Nat) (w : SplitSource D → ℝ≥0∞)
     focusRank .unit leftHoles (scannerResidualPairs D) (scannerPublicWeights D w α) 1 = 1 := by
   obtain ⟨hpos,hfin⟩ := scannerPublicWeights_positive_finite D w α ha hb hp hf
   exact scanner_residual_focus_ranks D _ hpos hfin
+
+
+/-- Any finite flat presentation observationally equivalent to the
+actual hidden weighted scanner (including its broad flow) needs at
+least 2^D left holes. The observation hypothesis quantifies over
+actual contexts, not just the two canonical residual pairs. A
+competitor may also supply a nonnegative scalar offset. -/
+theorem scanner_hidden_presentation_rank_lower_bound {J : Type} [Fintype J]
+    (fresh : FreshSupply ResourceScanner.Sym) (focus : ScalarFocus)
+    (D : Nat) (w : SplitSource D → ℝ≥0∞)
+    (α : ℝ≥0∞) (ha : α ≠ 0) (hb : α < ∞)
+    (hp : ∀ i, w i ≠ 0) (hf : ∀ i, w i < ∞)
+    (Q : J → GroundProbe.Pair ResourceScanner.Sym) (v : J → ℝ≥0∞) (q : ℝ≥0∞)
+    (h : ∀ (L : Type) (C : L → Clause ResourceScanner.Sym)
+        (c : L → ℝ≥0∞) (A : ResourceScanner.Sym → Prop),
+      focus.observes (weightedExecution
+        (((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+          ((scannerObject D).hide ResourceScanner.Split.selected)).union
+          (EnrichedObject.embed C))
+        (Sum.elim (Sum.elim (fun _ => α)
+          (hiddenWeight (scannerObject D) w ResourceScanner.Split.selected)) c) A []) ↔
+      focus.observes (contextualScalar .a .b Q v C c A + q)) :
+    2 ^ D ≤ presentationRank leftHoles (fun j => pack (Q j)) := by
+  have he : FocusEquivalent focus .a .b (scannerResidualPairs D) Q
+      (scannerPublicWeights D w α) v 0 q := by
+    intro L C c A
+    rw [add_zero, ← scanner_hidden_canonical D w α C c A]
+    exact h L C c A
+  have hr := focusRank_minimal fresh (by decide : ResourceScanner.Sym.a ≠ .b)
+    focus leftHoles leftHoles_variant (scannerResidualPairs D) Q
+    (scannerPublicWeights D w α) v 0 q he
+  obtain ⟨hfin, hgoi, hunit, _⟩ := scanner_hidden_rank_gap D w α ha hb hp hf
+  cases focus with
+  | finite => simpa only [hfin] using hr
+  | goi => simpa only [hgoi] using hr
+  | unit => simpa only [hunit] using hr
 
 end ScannerCanonical
 
