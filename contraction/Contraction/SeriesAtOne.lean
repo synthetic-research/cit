@@ -700,7 +700,7 @@ theorem realize_weight (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ
   unfold interactionWeight realize
   rw [List.map_ofFn]
   change (List.ofFn (fun n => w (x n).1)).prod = _
-  exact List.prod_ofFn _
+  exact List.prod_ofFn
 
 /-- Transport an assignment by an automorphism of the skeleton.
 The inverse permutation makes this a left action. -/
@@ -715,7 +715,7 @@ def transportAssignment (f : ι → κ) (γ : TranscendentalSyntax.Interaction �
 theorem transportAssignment_apply (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
     (e : InstanceIso γ γ) (x : Assignments f γ) (n : Fin γ.instances.length) :
     (transportAssignment f γ e x (e.toEquiv n)).1 = (x n).1 := by
-  simp only [transportAssignment, Equiv.symm_apply_apply]
+  exact congrArg (fun k => (x k).1) (e.toEquiv.symm_apply_apply n)
 
 theorem transportAssignment_eq_iff (f : ι → κ) (γ : TranscendentalSyntax.Interaction κ)
     (e : InstanceIso γ γ) (x y : Assignments f γ) :
@@ -728,7 +728,8 @@ theorem transportAssignment_eq_iff (f : ι → κ) (γ : TranscendentalSyntax.In
     funext n
     apply Subtype.ext
     have he := h (e.toEquiv.symm n)
-    simpa only [transportAssignment, Equiv.apply_symm_apply] using he.symm
+    exact he.symm.trans
+      (congrArg (fun k => (y k).1) (e.toEquiv.apply_symm_apply n))
 
 /-- Every assignment over the same execution class is the transport
 of a chosen assignment by a skeleton automorphism. -/
