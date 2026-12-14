@@ -628,10 +628,10 @@ maximality. Ground terms unify only when they are equal, so neither
 literal of $P$ has a partner in $P$: nothing is required, a solvable
 interaction of $P$ has no link, and $P$ has two classes, the single
 instances, with the residuals $[\sy a^+(t_0)]$ and $[\sy a^-(t_1)]$. In
-$P'$ every literal has a partner, so every literal is required. An
-accepted interaction then contains an instance $\gamma$ of the middle
-clause with both literals linked, as the middle clause is the only one
-with literals of the opposite signs; its equations $y_\gamma \eqd t_0$ and
+$P'$ every literal has a partner, so every literal is required. Every link
+joins a literal of the middle clause to one of an outer clause, so an
+accepted interaction contains an instance $\gamma$ of the middle clause
+with both literals linked; its equations $y_\gamma \eqd t_0$ and
 $y_\gamma \eqd t_1$ have no common solution
 (Figure~\ref{interfaces:fig-sm}), and $P'$ has no class.
 
@@ -735,9 +735,10 @@ its identities are the wires, since a category has only one identity on
 each object. The rule itself may still differ from completeness, at
 literals that no accepted interaction can leave unlinked: completeness
 without the literals that have a partner but occur only in clauses with a
-literal on $R$ that has none executes every series as completeness does,
-since a literal without a partner is never linked, and on the other
-clauses both rules require every literal on $R$.
+literal on $R$ that has none executes every series as completeness does.
+Both rules require a literal without a partner, which is never linked, so
+neither accepts an interaction with an instance of such a clause; and on
+the other clauses both rules require every literal on $R$.
 
 Among the rules that count partners, completeness is the only one that
 keeps the wires as identities.\label{prop:partner-counts} Count the
@@ -752,8 +753,8 @@ $\mathcal{O}_\Xi$ executes every series as completeness does
 (Appendix~\ref{interfaces:app-requirement}). The proof uses one series for
 each cardinal $\kappa \le |\Sym|$: for $\kappa$ different ground terms $t$,
 the point $f := \sum_t [\sy a^+(t)]$ of $\{\sy a\}$, beside which the
-literal $\sy a^-(y)$ of the wire has exactly $\kappa$ partners, and which a
-rule that keeps the wires as identities must require. On series,
+literal $\sy a^-(y)$ of the wire has exactly $\kappa$ partners; a rule
+that keeps the wires as identities must require this literal. On series,
 completeness is $\mathcal{O}_\Xi$ for the set $\Xi$ of the cardinals $\kappa
 \le |\Sym|$, and structural maximality is $\mathcal{O}_\Xi$ for its nonzero
 elements; for structural maximality, the case $\kappa = 0$ is the
