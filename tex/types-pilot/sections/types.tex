@@ -205,9 +205,9 @@ identities form a commutative square of maps
 \end{tikzcd}
 \]
 in which $\clt A \to \clb A$ is the unit of $\clp$ on $\SlackT$, and $\clb
-A \to \clp A$ the counit of $\clt$ on $\SlackP$. A map $A \to \clb A$,
-which a reflection would need, exists only when the tests are already
-closed.
+A \to \clp A$ the counit of $\clt$ on $\SlackP$. The identity is a map $A
+\to \clb A$ only when the tests are already closed, and a map $\clb A \to
+A$ only when the points are.
 
 \begin{example}[Closing the smallest example]\label{ex:closing}
 At $\Fone$, let $A := (I, \{\frac12 \emptyconf\}, \{\frac12
@@ -795,9 +795,9 @@ $\Fe$ & $\{0\}$ & $(I, \{0\}, \{\emptyconf\})$ & yes\\
 In general $\sunitp = \unitp$ exactly when $\Ff^\perp = \{0\}$. Moreover:
 \begin{enumerate}
 \item at $\Ffin$, $\unitp = \unitm$, and the mix rule holds;
-\item at $\Fone$, there is no map $\unitm \to \unitp$;
-\item at $\FGoI$, $\unitp \ne \unitm$, and $\mathrm{id}_I = 0$ is a map
-  $\unitm \to \unitp$.
+\item at $\Fone$ and at $\Fe$, there is no map $\unitm \to \unitp$;
+\item at $\FGoI$ and at $\Fset$, $\unitp \ne \unitm$, and $\mathrm{id}_I =
+  0$ is a map $\unitm \to \unitp$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
@@ -889,9 +889,12 @@ is a series that is a point of it in every interpretation.
 
 A \emph{linking} of a formula pairs each leaf $\alpha$ with a leaf
 $\alpha^*$ of the same atom, and its series is the sum of the wires $[\sy
-a_i^+(y), \sy a_j^-(y)]$ of its pairs. It is a \emph{proof net} when, for
-every switching of the pars, its pairs form a tree, and a \emph{mix net}
-when they form a forest; Section~5 recalls switchings. By Danos and
+a_i^+(y), \sy a_j^-(y)]$ of its pairs. A \emph{switching graph} of the
+linking is the syntax tree of the formula, with the edge to one of the two
+premises of each par removed, and an edge for each pair. The linking is a
+\emph{proof net} when every switching graph is a tree, and a \emph{mix
+net} when every switching graph is a forest; Section~5 returns to
+switchings. By Danos and
 Regnier's theorem the proof nets are the linkings given by proofs
 \cite{DanosRegnier1989}, and by Fleury and Retor\'e's theorem the mix nets
 are those given by proofs with the mix rule \cite{FleuryRetore1994}. We
@@ -954,8 +957,9 @@ execution does not. At a focus $\{s : \aug(s) \in J\}$, orthogonality
 depends only on $\aug(x \circ u)$.
 \end{proof}
 
-Closed-sides uniform points are uniform points for types, since a map of
-closed sides is a pair of maps of types.
+Every interpretation by types is one by closed sides, so closed-sides
+uniform points are uniform points for types. For two small formulas the
+converse holds, since a map of closed sides is a pair of maps of types.
 
 \begin{proposition}[Closed sides and types]\label{prop:closed-vs-types}
 At every focus:

@@ -8,7 +8,7 @@ Sections~3 and~4 use the following, all of it proved there.
 
 \begin{itemize}
 \item \emph{Configurations.} Terms are built from variables and symbols
-  by pairing, and $\nil$ is a designated symbol. A configuration is a list
+  by pairing, with $f(t) := (f, t)$, and $\nil$ is a designated symbol. A configuration is a list
   of items, plain terms $t$ and literals $\sy a^{+}(t)$ and $\sy a^{-}(t)$
   on symbols $\sy a$, taken up to renaming of variables and permutation;
   $\emptyconf$ is the empty one. A substitution $\theta$ maps variables to terms; we write
@@ -42,11 +42,11 @@ Sections~3 and~4 use the following, all of it proved there.
   over the accepted interactions of $P$, each class with the factor
   $z^{\deg\Gamma}$, where $\deg\Gamma$ adds the degrees of the instances.
   Execution commutes with taking values at $1$.
-\item \emph{Three rules.} For series at $1$:
+\item \emph{Three rules.} For graded series, and for series at $1$:
   \begin{itemize}
-  \item[(X1)] $\sigma_R$ may be computed with any programme whose weights
-    add up to those of $\sigma$, for instance with one index for each
-    clause;
+  \item[(X1)] $\sigma_R$ may be computed with any programme that
+    presents $\sigma$ (at $1$, any programme whose weights add up to
+    those of $\sigma$), for instance with one index for each clause;
   \item[(X2)] \emph{staging}: $\sigma_\emptyset = \sigma$, and $(\sigma_R +
     \tau)_S = (\sigma + \tau)_{R \cup S}$ when $\tau$ has no literal on
     $R$;
