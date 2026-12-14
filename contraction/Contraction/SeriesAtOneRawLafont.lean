@@ -107,14 +107,25 @@ theorem no_copying_lifts (y : ℕ × B) (Q : Comon P) (A : P)
       congrArg Comon.Hom.hom heq
     have hc : Tagged.compose h.hom Q.comon.counit = d y :=
       IsComonHom.hom_counit h.hom
-    have hp : (Tagged.compose (k y) h.hom).1 (dropConfig y 0) ≠ 0 := by
-      rw [hh]
-      exact generic_before_point_nonzero y u.hom
-    have hd := constant_reflect_drop y h.hom Q.comon.counit hc hp
-    have hs := drop_survives_compose y h.hom c hd
-    change Tagged.compose h.hom c = Tagged.compose (db y) (zeroPoint A) at he
-    rw [he,specialized_point_zero] at hs
-    exact hs rfl
+    exact incompatible_lift_pair y u.hom h.hom Q.comon.counit c hc hh he
+
+
+/-- Even a pair of nonunique lifts cannot satisfy the coherence
+equation forced by naturality along the two source maps. This
+form requires no choice on other comonoids. -/
+theorem no_coherent_copying_pair (y : ℕ × B) (Q : Comon P) (A : P)
+    (c : Q.X ⟶ A) :
+    ¬ ∃ (u : Comon.trivial P ⟶ Q) (h : copying y ⟶ Q),
+      u.hom ≫ c = zeroPoint A ∧
+      h.hom ≫ c = Tagged.compose (db y) (zeroPoint A) ∧
+      constantHom y ≫ h = dropHom y ≫ u := by
+  rintro ⟨u,h,_,he,hk⟩
+  have hh : Tagged.compose (k y) h.hom = Tagged.compose (d y) u.hom :=
+    congrArg Comon.Hom.hom hk
+  have hc : Tagged.compose h.hom Q.comon.counit = d y :=
+    IsComonHom.hom_counit h.hom
+  exact incompatible_lift_pair y u.hom h.hom Q.comon.counit c hc hh he
+
 
 end RawLafont
 end ConstantProbes
