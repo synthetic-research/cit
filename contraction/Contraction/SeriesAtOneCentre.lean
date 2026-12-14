@@ -45,8 +45,8 @@ theorem executeIndexed_centre [DecidableEq Symbol]
 centre programme: nonzero private-free output reflects a
 nonzero private-free centre coefficient. The arbitrary programme
 may have infinitely many configurations, including infinite weights. -/
-theorem execute_add_centre [DecidableEq Symbol]
-    (P : Configuration Symbol → Clause Symbol) (w : SeriesAtOne Symbol)
+theorem execute_add_centre [DecidableEq Symbol] {I : Type v}
+    (P : I → Clause Symbol) (w : I → ℝ≥0∞)
     (S : SeriesAtOne Symbol) (A W : Symbol → Prop) (R : Clause Symbol)
     (s : Sign)
     (hselected : ∀ i, ∃ a : Literal Symbol, Item.literal a ∈ P i ∧ A a.symbol)
@@ -56,10 +56,10 @@ theorem execute_add_centre [DecidableEq Symbol]
     (h : execute (present P w + S) A (Configuration.mk R) ≠ 0) :
     ∃ C : Configuration Symbol, S C ≠ 0 ∧
       ∀ a : Literal Symbol, Item.literal a ∈ representative C → ¬ W a.symbol := by
-  let Q : Configuration Symbol ⊕ Configuration Symbol → Clause Symbol :=
+  let Q : I ⊕ Configuration Symbol → Clause Symbol :=
     Sum.elim P representative
-  let z : Configuration Symbol ⊕ Configuration Symbol → ℝ≥0∞ := Sum.elim w S
-  let centre : Configuration Symbol ⊕ Configuration Symbol → Prop :=
+  let z : I ⊕ Configuration Symbol → ℝ≥0∞ := Sum.elim w S
+  let centre : I ⊕ Configuration Symbol → Prop :=
     fun i => match i with
       | .inl _ => False
       | .inr _ => True
