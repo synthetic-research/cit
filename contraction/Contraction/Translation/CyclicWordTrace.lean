@@ -1,4 +1,5 @@
 import Contraction.Translation.IndexedTrace
+import Contraction.Translation.CyclicWordSpectral
 import Contraction.Translation.CyclicWordExecution
 import Contraction.Translation.CyclicWordMultiplicity
 
@@ -253,6 +254,33 @@ theorem valueAtOne_hide_finite_iff_trace [Fintype ι]
     cases n with
     | zero => omega
     | succ n => exact (hbounds n).2
+
+/-- Spectral finiteness criterion for the existing harmonic execution
+scalar, under exactly the finite-state and range-restriction hypotheses
+of valueAtOne_hide_finite_iff_trace. The finite adjacency matrix is
+complexified before taking its spectral radius. This is finiteness
+equivalence, not equality of the execution and trace series values. -/
+theorem valueAtOne_hide_finite_iff_spectralRadius [Fintype ι]
+    (P : Family ℝ Symbol ι) (A : Set Symbol) (p : Symbol)
+    (R : ι → Term Symbol × Term Symbol) (hp : p ∈ A)
+    (hP : P.clause = TranscendentalSyntax.CyclicWord.programme p R)
+    (hd : ∀ i, P.degree i = 1) (hw : ∀ i, 0 ≤ P.weight i)
+    (alphabet : List Symbol) (H : Nat)
+    (f : Symbol → Symbol) (c : Symbol) (hc : c ∈ alphabet)
+    (hf : ∀ a, f a ∈ alphabet) (b : ι → Nat → Nat)
+    (hfit : ∀ i, Fits f (b i) H (R i).1 ∧ Fits f (b i) H (R i).2)
+    (hr : ∀ i, ∀ x ∈ (R i).2.vars, x ∈ (R i).1.vars)
+    [Fintype (State (· ∈ alphabet) H)] [DecidableEq (State (· ∈ alphabet) H)] :
+    valueAtOne (seriesAugmentation (hide ℝ A P.programme)) < ⊤ ↔
+      spectralRadius ℂ
+        ((Trace.adjacency (Step R (· ∈ alphabet) H) P.weight).map Complex.ofRealRingHom) < 1 := by
+  classical
+  refine (valueAtOne_hide_finite_iff_trace P A p R hp hP hd hw alphabet H
+    f c hc hf b hfit hr).trans ?_
+  apply Spectral.real_harmonic_trace_finite_iff_spectralRadius
+  intro s t
+  unfold Trace.adjacency
+  exact Finset.sum_nonneg fun i _ => by split <;> first | exact hw i | exact le_rfl
 
 end CyclicWord
 end Contraction
