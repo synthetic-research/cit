@@ -53,9 +53,9 @@ Fix a symbol $\sy a$.
 \begin{enumerate}
 \item A \emph{rule} is a flow $[\sy a^-(t), \sy a^+(t')]$ on $\sy a$, with
   the \emph{input} $\sy a^-(t)$ and the \emph{output} $\sy a^+(t')$. A
-  \emph{programme of rules} is a finite programme $P$ whose clauses $E_j =
-  [\sy a^-(t_j), \sy a^+(t'_j)]$, for $j \in J$, are rules, with degree
-  $1$ and weights $w_j \in [0, \infty)$. It is executed on $\{\sy a\}$,
+  \emph{programme of rules} is a finite programme $P$ whose clauses $E_i =
+  [\sy a^-(t_i), \sy a^+(t'_i)]$, for $i \in J$, are rules, with degree
+  $1$ and weights $w_i \in [0, \infty)$. It is executed on $\{\sy a\}$,
   and its \emph{scalar} is the measurement of \PaperIII\ with the empty
   test,
   \begin{leftdisplay}
@@ -65,27 +65,35 @@ Fix a symbol $\sy a$.
   \mval &:= \mval(1) \in [0, \infty],
   \end{leftdisplay}
   so that $a_n$ is the total weight of the classes with $n$ instances.
-\item A \emph{word} is a finite nonempty sequence $\omega = j_1 \cdots j_n$
+\item A \emph{word} is a finite nonempty sequence $\omega = i_1 \cdots i_n$
   of indices, of \emph{length} $|\omega| := n$ and \emph{weight}
-  $w(\omega) := w_{j_1} \cdots w_{j_n}$. Its \emph{cycle} $\Gamma_\omega$
-  has an instance $\gamma_k$ of $E_{j_k}$ for each $k$, and links the
+  $w(\omega) := w_{i_1} \cdots w_{i_n}$. Its \emph{cycle} $\Gamma_\omega$
+  has an instance $\gamma_k$ of $E_{i_k}$ for each $k$, and links the
   output of $\gamma_k$ to the input of $\gamma_{k + 1}$, with $\gamma_{n +
   1} := \gamma_1$. The word is \emph{solvable} when its cycle is.
-\item The \emph{rotations} of $\omega$ are the words $j_{k + 1} \cdots j_n
-  j_1 \cdots j_k$. A \emph{cyclic word} is a class of words under rotation;
+\item The \emph{rotations} of $\omega$ are the words $i_{k + 1} \cdots i_n
+  i_1 \cdots i_k$. A \emph{cyclic word} is a class of words under rotation;
   its members are its \emph{rooted words}, the cyclic word read from a
   chosen letter.
 \end{enumerate}
 \end{definition}
 
-A cycle is solved one instance at a time. A \emph{step} of a rule $E_j$ is
-a pair of ground terms $(t_j[\theta], t'_j[\theta])$, for a substitution
-$\theta$. A \emph{walk} of a word $\omega = j_1 \cdots j_n$ is a sequence
+The symbols are those of \PaperIII, from its infinite set $\Sym$, which
+contains $\nil$. A result on one programme holds as well over a finite set
+of symbols that contains those of the programme and $\nil$, the fallback
+symbol: its unifiers, and the set $K$ of Lemma~\ref{lem:truncation}, use
+no other symbols. Only Theorem~\ref{auto:thm:outside}(3) and~(4), on all
+programmes at once, use infinitely many symbols.
+
+A cycle is solved one instance at a time. A \emph{step} of a rule $E_i$ is
+a pair of ground terms $(t_i[\theta], t'_i[\theta])$, for a substitution
+$\theta$. A \emph{walk} of a word $\omega = i_1 \cdots i_n$ is a sequence
 of ground terms $g_0, g_1, \dots, g_n$ such that each $(g_{k - 1}, g_k)$ is
-a step of $E_{j_k}$; it is \emph{closed} when $g_n = g_0$.
+a step of $E_{i_k}$; it is \emph{closed} when $g_n = g_0$.
 
 \begin{proposition}[Cycles and words]\label{auto:prop:words}
-Let $P$ be a programme of rules.
+Let $P$ be a programme of rules, balanced or not, over the symbols of
+\PaperIII, with weights in $[0, \infty)$.
 \begin{enumerate}
 \item Every connected accepted interaction is isomorphic to the cycle of a
   solvable word. The cycles of $\omega$ and $\omega'$ are isomorphic
@@ -102,14 +110,18 @@ Let $P$ be a programme of rules.
   \end{leftdisplay}
 \end{enumerate}
 \end{proposition}
-% status: Lean TranscendentalSyntax.CyclicWord.solvable_iff_local,
+% status: partly Lean: (1), (3), and (2) with walks through terms that
+% need not be ground, for finitely many indices of degree 1 and any set of
+% symbols, TranscendentalSyntax.CyclicWord.solvable_iff_local,
 % TranscendentalSyntax.CyclicWord.accepted_iff_local,
 % TranscendentalSyntax.CyclicWord.classified_local,
 % TranscendentalSyntax.CyclicWord.isomorphic_iff_rotation,
 % TranscendentalSyntax.CyclicWord.automorphism_rotation,
 % Contraction.CyclicWord.card_rootedOrbit_mul_autCard,
 % Contraction.CyclicWord.coeff_augmented_wordSum,
-% Contraction.CyclicWord.valueAtOne_hide_wordSum, at main 603d9447
+% Contraction.CyclicWord.valueAtOne_hide_wordSum, at main 603d9447;
+% by hand: the ground walks of (2), by sending the remaining variables
+% to nil
 
 An isomorphism keeps indices and carries each link, from an output to an
 input, onto such a link; so it shifts the instances of a cycle along it,
@@ -132,35 +144,36 @@ the solvable rooted words, each divided by its length:
 How can the solvable words be counted without listing them? Read a word
 one letter at a time, and keep what the next letter can see. Leaving out
 the link from $\gamma_n$ back to $\gamma_1$ turns the cycle of $\omega =
-j_1 \cdots j_n$ into its \emph{path}. When the path is solvable, its
+i_1 \cdots i_n$ into its \emph{path}. When the path is solvable, its
 residual is a flow $E_\omega = [\sy a^-(t_\omega), \sy a^+(t'_\omega)]$,
 the input of $\gamma_1$ and the output of $\gamma_n$ under a principal
-unifier: the principal product of $E_{j_1}, \dots, E_{j_n}$
+unifier: the principal product of $E_{i_1}, \dots, E_{i_n}$
 (Definition~\ref{flows:product}), unique up to variants. Call it the
 \emph{product} of $\omega$. The next letter sees only $t'_\omega$, and
 closing the cycle asks only for $t_\omega \eqd t'_\omega$.
 
 \begin{theorem}[The symbolic automaton]\label{thm:automaton}
-Let $P$ be a programme of balanced rules, and $h$ the largest height of an
-argument of its rules.
+Let $P$ be a programme of balanced rules, over the symbols of \PaperIII,
+with weights in $[0, \infty)$, and $h$ the largest height of an argument
+of its rules.
 \begin{enumerate}
 \item Every product $E_\omega$ is a balanced flow on $\sy a$ whose
   arguments have height at most $h$ and whose symbols occur in the rules of
   $P$; up to variants there are finitely many.
-\item The path of $\omega j$ is solvable exactly when the path of $\omega$
-  is solvable and the output of $E_\omega$ and the input of $E_j$, with
-  their variables renamed apart, unify. Then $E_{\omega j}$ is a variant of
-  the principal product of $E_\omega$ and $E_j$.
+\item The path of $\omega i$ is solvable exactly when the path of $\omega$
+  is solvable and the output of $E_\omega$ and the input of $E_i$, with
+  their variables renamed apart, unify. Then $E_{\omega i}$ is a variant of
+  the principal product of $E_\omega$ and $E_i$.
 \item A word $\omega$ is solvable exactly when its path is solvable and the
   two arguments of $E_\omega$ unify, without renaming apart.
 \end{enumerate}
 So the products are the states of a deterministic finite automaton, the
 \emph{symbolic automaton} of $P$: from a new initial state $\iota$, the
-letter $j$ leads to $[E_j]$, and from $[E_\omega]$ to $[E_{\omega j}]$
-when the path of $\omega j$ is solvable; a state $[E_\omega]$ is
+letter $i$ leads to $[E_i]$, and from $[E_\omega]$ to $[E_{\omega i}]$
+when the path of $\omega i$ is solvable; a state $[E_\omega]$ is
 \emph{accepting} when the two arguments of $E_\omega$ unify. Let $\Phi$ be
 the matrix, indexed by the states, whose entry at two states is the sum of
-the weights $w_j$ of the letters $j$ that lead from the first to the
+the weights $w_i$ of the letters $i$ that lead from the first to the
 second, and let $\ini$ and $\acc$ be the indicator vectors of $\iota$ and
 of the accepting states. Then
 \begin{leftdisplay}
@@ -201,7 +214,8 @@ many ground terms. Balance cuts them down: below the largest height of the
 programme, a term can be cut off without breaking a step.
 
 \begin{lemma}[A finite set of ground terms]\label{lem:truncation}
-Let $P$ be a programme of balanced rules, $h$ the largest height of an
+Let $P$ be a programme of balanced rules, over the symbols of \PaperIII,
+with any weights, $h$ the largest height of an
 argument of its rules, $\Sym_P$ the set of the symbols that occur in these
 arguments, and $K$ the set of the ground terms of height at most $h$ whose
 symbols lie in $\Sym_P \cup \{\nil\}$.
@@ -214,7 +228,9 @@ symbols lie in $\Sym_P \cup \{\nil\}$.
 \end{lemma}
 % status: partly Lean: (2), and the partial functions of (1), for rules
 % whose variables each occur at one depth and whose outputs have no new
-% variable, over a finite alphabet with a fallback symbol,
+% variable, over any set of symbols, with K the ground terms of bounded
+% height over an allowed set of symbols that contains a fallback symbol,
+% the other symbols being folded into it,
 % TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded,
 % TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_closedPath,
 % TranscendentalSyntax.CyclicWord.Truncation.step_functional,
@@ -241,23 +257,26 @@ is their computation space
 \cite[Definition~16]{AubertBagnolPistoneSeiller2014}, their separation
 lemma shows that balanced flows map it into itself, as in~(1)
 \cite[Lemma~17]{AubertBagnolPistoneSeiller2014}, and they bound its size
-\cite[Proposition~18]{AubertBagnolPistoneSeiller2014}. The proof uses only
+\cite[Proposition~18]{AubertBagnolPistoneSeiller2014}; their Lemma~20 is
+the counterpart of~(2) for nilpotency
+\cite[Lemma~20]{AubertBagnolPistoneSeiller2014}. The proof uses only
 that each variable has one depth and that the output has no variable
 outside the input; repeated variables at one depth are allowed, as in
 their notion of balance.
 
-How far is counting walks from counting words? Let $T_j$ be the $0/1$
-matrix of the steps of $E_j$ inside $K$, indexed by $K$, with the inputs
+How far is counting walks from counting words? Let $T_i$ be the $0/1$
+matrix of the steps of $E_i$ inside $K$, indexed by $K$, with the inputs
 as rows and the outputs as columns, and let
 \begin{leftdisplay}
-T_\omega := T_{j_1} \cdots T_{j_n}, \qquad \Omega := \sum_{j \in J} w_j
-  T_j
+T_\omega := T_{i_1} \cdots T_{i_n}, \qquad \Omega := \sum_{i \in J} w_i
+  T_i
 \end{leftdisplay}
-be the matrix of a word $\omega = j_1 \cdots j_n$ and the \emph{step
+be the matrix of a word $\omega = i_1 \cdots i_n$ and the \emph{step
 matrix}.
 
 \begin{theorem}[The bridge]\label{thm:bridge}
-Let $P$ be a programme of rules, and $K$ a finite set of ground terms such
+Let $P$ be a programme of rules, over the symbols of \PaperIII, with
+weights in $[0, \infty)$, and $K$ a finite set of ground terms such
 that every rule has at most one step from each element of $K$ into $K$,
 and every solvable word has a closed walk in $K$; for balanced rules, the
 set of Lemma~\ref{lem:truncation}. Then $\trace(T_\omega)$, the number of
@@ -267,8 +286,11 @@ exactly when $\omega$ is solvable. Hence, for every $n \ge 1$,
 n \, a_n \le \trace(\Omega^n) \le |K| \, n \, a_n.
 \end{leftdisplay}
 \end{theorem}
-% status: partly Lean: for K the ground terms of bounded height over a
-% finite alphabet, Contraction.CyclicWord.trace_groundPaths,
+% status: partly Lean: for rules whose variables each occur at one depth
+% and whose outputs have no new variable, over any set of symbols, with K
+% the ground terms of bounded height over a finite list of symbols that
+% contains a fallback symbol, the other symbols being folded into it,
+% Contraction.CyclicWord.trace_groundPaths,
 % Contraction.CyclicWord.card_pathWitness_le,
 % Contraction.CyclicWord.card_pathWitness_pos_iff,
 % Contraction.CyclicWord.bounded_multiplicity,
@@ -278,7 +300,7 @@ n \, a_n \le \trace(\Omega^n) \le |K| \, n \, a_n.
 
 \begin{proof}
 The entry $T_\omega(g, g')$ is the number of walks of $\omega$ in $K$ from
-$g$ to $g'$. Each row of each $T_j$ has at most one entry $1$, so each row
+$g$ to $g'$. Each row of each $T_i$ has at most one entry $1$, so each row
 of $T_\omega$ does too, and $\trace(T_\omega)$ counts the $g \in K$ from
 which $\omega$ has a closed walk. By Proposition~\ref{auto:prop:words}(2)
 and the choice of $K$, there is one exactly when $\omega$ is solvable. And
@@ -304,17 +326,22 @@ ground term (Figure~\ref{auto:fig:example}).
   \draw[ts arrow] (i) -- node[ts label, above left] {$1$} (f1);
   \draw[ts arrow] (i) -- node[ts label, below left] {$2$} (f2);
   \draw[ts arrow] (f1) -- node[ts label, right] {$2$} (f2);
-  \path (f1) edge[ts arrow, loop right] node[ts label, right] {$1$} ();
-  \path (f2) edge[ts arrow, loop right] node[ts label, right] {$1$} ();
+  \path (f1) edge[ts arrow, out=12, in=-12, looseness=6, min distance=8mm]
+    node[ts label, right] {$1$} (f1);
+  \path (f2) edge[ts arrow, out=12, in=-12, looseness=6, min distance=8mm]
+    node[ts label, right] {$1$} (f2);
   \node[ts label] at (2.4, -1.8) {the symbolic automaton};
   \begin{scope}[xshift=8.6cm]
     \node[ts node] (n) at (0, 0.9) {$\nil$};
     \node[ts node] (c) at (-0.9, -0.9) {$\sy c$};
     \node[ts node] (d) at (0.9, -0.9) {$\sy d$};
     \draw[ts arrow] (c) -- node[ts label, below] {$2$} (d);
-    \path (n) edge[ts arrow, loop right] node[ts label, right] {$1$} ();
-    \path (c) edge[ts arrow, loop left] node[ts label, left] {$1$} ();
-    \path (d) edge[ts arrow, loop right] node[ts label, right] {$1$} ();
+    \path (n) edge[ts arrow, loop right, min distance=7mm]
+      node[ts label, right] {$1$} (n);
+    \path (c) edge[ts arrow, loop left, min distance=7mm]
+      node[ts label, left] {$1$} (c);
+    \path (d) edge[ts arrow, loop right, min distance=7mm]
+      node[ts label, right] {$1$} (d);
     \node[ts label] at (0, -1.8) {the steps on $K$};
   \end{scope}
 \end{tikzpicture}
@@ -344,8 +371,10 @@ Moreover $\specrad(\Omega) < 1$ exactly when $1 - \Omega$ is invertible and
 the vector $(1 - \Omega)^{-1} \mathbf{1}$ has positive entries; with
 rational weights, Gaussian elimination decides it.
 \end{theorem}
-% status: partly Lean: the equivalence, for balanced rules over a finite
-% alphabet with a fallback symbol, with degree 1 and finitely many indices,
+% status: partly Lean: the equivalence, for rules whose variables each
+% occur at one depth and whose outputs have no new variable, with degree 1
+% and finitely many indices, over any set of symbols, with K as in the
+% bridge,
 % Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius,
 % Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace, at main
 % 603d9447; by hand: an arbitrary finite K, the bounds and the test
@@ -373,19 +402,20 @@ principal minors are positive; an inverse with no negative entry exists
 \cite[Theorem~(4,3), $2^\circ$, $8^\circ$ and $11^\circ$]{FiedlerPtak1962}.
 The
 theorem decides finiteness, and gives the value only within a factor
-$|K|$. It also bounds the growth: as each row of each $T_j$ has at most
-one entry $1$, $\specrad(\Omega) \le \sum_j w_j$, and $n \, a_n \le
+$|K|$. It also bounds the growth: as each row of each $T_i$ has at most
+one entry $1$, $\specrad(\Omega) \le \sum_i w_i$, and $n \, a_n \le
 \trace(\Omega^n) \le |K| \specrad(\Omega)^n$, so the radius of convergence
 of $\mval(z)$ is at least $1/\specrad(\Omega)$.
 
-\paragraph{The ground case.} When every rule is ground, $E_j = [\sy
-a^-(g_j), \sy a^+(g'_j)]$, the rules are the edges of a weighted directed
-graph on the terms $g_j$ and $g'_j$, and a closed walk is the same thing as
+\paragraph{The ground case.} When every rule is ground, $E_i = [\sy
+a^-(g_i), \sy a^+(g'_i)]$, the rules are the edges of a weighted directed
+graph on the terms $g_i$ and $g'_i$, and a closed walk is the same thing as
 a solvable cycle: walks are interactions.
 
-\begin{proposition}[Ground rules]\label{auto:prop:ground}
-Let every rule of $P$ be ground, and let $K$ be the set of the arguments
-of its rules. Then $n \, a_n = \trace(\Omega^n)$ for every $n \ge 1$; so
+\begin{proposition}\label{auto:prop:ground}
+Let $P$ be a programme of ground rules, over the symbols of \PaperIII,
+with weights in $[0, \infty)$, and let $K$ be the set of the arguments of
+its rules. Then $n \, a_n = \trace(\Omega^n)$ for every $n \ge 1$; so
 $\mval = -\log\det(1 - \Omega)$ when $\specrad(\Omega) < 1$, and $\mval =
 \infty$ otherwise.
 \end{proposition}
@@ -393,7 +423,7 @@ $\mval = -\log\det(1 - \Omega)$ when $\specrad(\Omega) < 1$, and $\mval =
 % coefficient of the empty configuration); on weighted graphs, Bowen and
 % Lanford, and Seiller 2024, Proposition 1.13
 
-Each $T_j$ has the single entry $1$ at $(g_j, g'_j)$, so each $T_\omega$
+Each $T_i$ has the single entry $1$ at $(g_i, g'_i)$, so each $T_\omega$
 has at most one entry $1$ in all, and $\trace(T_\omega) \in \{0, 1\}$ is
 $1$ exactly when $\omega$ is solvable; Theorems~\ref{thm:bridge}
 and~\ref{thm:spectral} do the rest. This is the coefficient of the empty
@@ -406,12 +436,12 @@ it reads $\zeta(z) = 1/\det(1 - z\Omega)$. The identity goes back to
 Bowen and Lanford \cite{BowenLanford1970}, as restated by Berstel and
 Reutenauer \cite[Proposition~2, p.~539]{BerstelReutenauer1990} and by
 Seiller \cite[Proposition~1.11]{Seiller2024Zeta}. For weighted graphs,
-Seiller states it as $\log\zeta_G(z) = -\log\det(1 - z M(G))$ for every
-directed weighted graph $G$ and small $|z|$, with $\zeta_G$ the product of
-$(1 - w(\nu) z^{|\nu|})^{-1}$ over the prime closed paths $\nu$ and $M(G)$
-the matrix that sums the weights of parallel edges
-\cite[Proposition~1.13]{Seiller2024Zeta}. For ground rules, $M(G) = \Omega$
-and $\zeta = \zeta_G$: a prime closed path is a solvable cyclic word that
+Seiller states it as $\log\zeta_G(z) = -\log\det(1 - z\Omega_G)$ for
+every directed weighted graph $G$ and small $|z|$, with $\zeta_G$ the
+product of $(1 - w(\nu) z^{|\nu|})^{-1}$ over the prime closed paths $\nu$
+and $\Omega_G$ the matrix that sums the weights of parallel edges
+\cite[Proposition~1.13]{Seiller2024Zeta}. For ground rules, $\Omega_G =
+\Omega$ and $\zeta = \zeta_G$: a prime closed path is a solvable cyclic word that
 is not a power, and $\mval(z)$ sums $w(\nu)^d z^{d|\nu|}/d$ over these
 words $\nu$ and the numbers $d \ge 1$ (Proposition~\ref{auto:prop:words}).
 
@@ -420,16 +450,16 @@ and Theorem~\ref{thm:spectral}, because it is blind to a bounded factor.
 The value does not: $\trace(T_\omega)$ counts closed walks, which are
 ground solutions, while $\mval$ counts words. In the example,
 $-\log\det(1 - \Omega) = -3 \log(1 - w_1) = 3\mval$. Exterior powers of
-the matrices $T_j$ recover the count of words (Theorem~\ref{thm:rational}).
+the matrices $T_i$ recover the count of words (Theorem~\ref{thm:rational}).
 
 \paragraph{The hypothesis (H).} How does this compare with \PaperIII,
 Section~6? For rules, (H) says that a word is solvable as soon as the
 output of each letter is a partner of the input of the next. The solvable
 words are then the closed walks of the graph on the indices with an edge
-from $j$ to $j'$ when $\sy a^+(t'_j) \dual \sy a^-(t_{j'})$, and the proof
+from $i$ to $i'$ when $\sy a^+(t'_i) \dual \sy a^-(t_{i'})$, and the proof
 of Proposition~\ref{auto:prop:ground} gives $n \, a_n =
-\trace(\Omega_{\dual}^n)$ for the \emph{partner matrix}, $\Omega_{\dual}(j,
-j') := w_j$ if $\sy a^+(t'_j) \dual \sy a^-(t_{j'})$ and $0$ otherwise; so
+\trace(\Omega_{\dual}^n)$ for the \emph{partner matrix}, $\Omega_{\dual}(i,
+i') := w_i$ if $\sy a^+(t'_i) \dual \sy a^-(t_{i'})$ and $0$ otherwise; so
 $\mval = -\frac12 \log\det(1 - \Omega_{\dual})^2$ when
 $\specrad(\Omega_{\dual}) < 1$. This is the form $a - \frac12 \log d$ of
 \PaperIII, Proposition ``Values of the measurement''(2), with $a = 0$:
@@ -455,8 +485,9 @@ Reutenauer show that such a language has a rational zeta function if it is
 also closed under powers and their roots. It is, for every programme of
 rules.
 
-\begin{lemma}[Powers]\label{auto:lem:powers}
-Let $P$ be a programme of rules, balanced or not. For every word $\omega$
+\begin{lemma}\label{auto:lem:powers}
+Let $P$ be a programme of rules, balanced or not, over the symbols of
+\PaperIII, with any weights. For every word $\omega$
 and every $d \ge 1$, $\omega$ is solvable exactly when $\omega^d$ is.
 \end{lemma}
 % status: by hand, proof in the paper
@@ -473,12 +504,13 @@ recognised by a finite automaton, so it has a rational zeta function
 \cite[Theorem~1, p.~536]{BerstelReutenauer1990}, and its characteristic
 series is a combination with integer coefficients of traces of finite
 deterministic automata \cite[Theorem~2, p.~537]{BerstelReutenauer1990}.
-With the weights, the exterior powers $\ext{k}$ of the matrices $T_j$ give
+With the weights, the exterior powers $\ext{k}$ of the matrices $T_i$ give
 such a combination explicitly.
 
 \begin{theorem}[Rational values]\label{thm:rational}
-Let $P$ be a programme of balanced rules, $K$ as in
-Lemma~\ref{lem:truncation}, and $\Omega_k := \sum_j w_j \ext{k} T_j$ for
+Let $P$ be a programme of balanced rules, over the symbols of \PaperIII,
+with weights in $[0, \infty)$, $K$ as in
+Lemma~\ref{lem:truncation}, and $\Omega_k := \sum_i w_i \ext{k} T_i$ for
 $1 \le k \le |K|$.
 \begin{enumerate}
 \item For every word $\omega$,
@@ -496,8 +528,9 @@ $1 \le k \le |K|$.
   powers. So $\zeta(z)$ is a rational function with coefficients in
   $\mathbb{Q}(w)$.
 \item \emph{Closed values.} Let the weights be rational, and give $P$ the
-  empty configuration as one more clause, with a rational weight
-  $u(\emptyconf) \ge 0$; the scalar becomes $u(\emptyconf) + \mval$. If
+  empty configuration as one more clause, of degree $1$ and with a
+  rational weight $u(\emptyconf) \ge 0$; the scalar becomes
+  $u(\emptyconf) + \mval$. If
   $\mval < \infty$, then $\zeta(1)$ is a rational number at least $1$,
   and
   \begin{leftdisplay}
@@ -523,8 +556,8 @@ partial function of $T_\omega$ has a periodic point, that is, when some
 power of $\omega$ has a closed walk in $K$, and by
 Lemma~\ref{auto:lem:powers} when $\omega$ is solvable; without the lemma,
 the determinant would count the words with a periodic point. The exterior
-powers are multiplicative, $\ext{k}(T_{j_1} \cdots T_{j_n}) = \ext{k}
-T_{j_1} \cdots \ext{k} T_{j_n}$, which turns the sum over the words into
+powers are multiplicative, $\ext{k}(T_{i_1} \cdots T_{i_n}) = \ext{k}
+T_{i_1} \cdots \ext{k} T_{i_n}$, which turns the sum over the words into
 traces of powers of the $\Omega_k$. For the values, a power series with
 nonnegative coefficients that is a rational function, and that converges
 at $1$, takes there the value of that function
@@ -542,8 +575,10 @@ comparison with any algebraic number is decidable.
 
 \begin{theorem}[Comparing with one]\label{thm:compare-one}
 \begin{enumerate}
-\item Let $P$ be a programme of balanced rules with rational weights, and
-  $u(\emptyconf) \ge 0$ rational. For every real algebraic number $c'$,
+\item Let $P$ be a programme of balanced rules, over the symbols of
+  \PaperIII, with rational weights, and with one more clause
+  $\emptyconf$ of degree $1$ and rational weight $u(\emptyconf) \ge 0$,
+  as in Theorem~\ref{thm:rational}(2). For every real algebraic number $c'$,
   $u(\emptyconf) + \mval = c'$ exactly when $\mval = 0$ and
   $u(\emptyconf) = c'$. In particular $\mval \ne 1$, and $u(\emptyconf) +
   \mval = 1$ exactly when $u(\emptyconf) = 1$ and no solvable word has a
@@ -598,7 +633,8 @@ matrices, indexed by the control symbols, whose entry at $(\kappa,
 c$, and of the pops of $\sy c$, from $\kappa$ to $\kappa'$.
 
 \begin{proposition}[One stack]\label{auto:prop:one-stack}
-For a programme of such rules, $\zeta(z) = 1/\det(1 - \Xi(z))$, where
+For a programme of such rules, over the symbols of \PaperIII, with
+weights in $[0, \infty)$, $\zeta(z) = 1/\det(1 - \Xi(z))$, where
 $\Xi(z)$ is the only matrix of power series with $\Xi(0) = 0$ and
 \begin{leftdisplay}
 \Xi = z \, \Omega^\circ + z^2 \sum_{\sy c} \Omega^+_{\sy c} (1 - \Xi)^{-1}
@@ -622,14 +658,15 @@ there a finite scalar forces the radius of convergence to be at least
 $1/\specrad(\Omega) > 1$ (Theorem~\ref{thm:spectral}).
 
 Further out, the constructions return to a fixed ground term again and
-again. A \emph{reset} is an index $j_0$ whose rule has a ground output
-argument $t'_{j_0}$, the \emph{anchor}. An \emph{excursion} is then a word
-$\omega j_0$, with no letter $j_0$ in $\omega$, that has a walk from the
+again. A \emph{reset} is an index $i_0$ whose rule has a ground output
+argument $t'_{i_0}$, the \emph{anchor}. An \emph{excursion} is then a word
+$\omega i_0$, with no letter $i_0$ in $\omega$, that has a walk from the
 anchor.
 
-\begin{lemma}[Resets]\label{auto:lem:reset}
-Let $P$ be a programme of rules with a reset $j_0$ such that every solvable
-word contains the letter $j_0$, and let $\Xi(z) := \sum_\omega w(\omega)
+\begin{lemma}\label{auto:lem:reset}
+Let $P$ be a programme of rules, over the symbols of \PaperIII, with
+weights in $[0, \infty)$ and a reset $i_0$ such that every solvable
+word contains the letter $i_0$, and let $\Xi(z) := \sum_\omega w(\omega)
 z^{|\omega|}$ over the excursions $\omega$. Then
 \begin{leftdisplay}
 \mval(z) = -\log(1 - \Xi(z)), \qquad \zeta(z) = \frac{1}{1 - \Xi(z)},
@@ -657,8 +694,9 @@ decidable relation; a set is $\Pi^0_2$ when its complement is
 $\Sigma^0_2$.
 
 \begin{theorem}[Outside the fragment]\label{auto:thm:outside}
-The following hold for finite programmes of rules with nonnegative rational
-weights, not necessarily balanced.
+The following hold for finite programmes of rules, not necessarily
+balanced, over the symbols of \PaperIII, with nonnegative rational
+weights.
 \begin{enumerate}
 \item \emph{Two stacks.} For the four linear rules
   \begin{leftdisplay}
@@ -669,8 +707,9 @@ weights, not necessarily balanced.
   \end{leftdisplay}
   each of weight $w$, $2n \, a_{2n} = \binom{2n}{n}^2 w^{2n}$ and $a_n =
   0$ for odd $n$, so $\mval < \infty$ exactly when $w \le \frac14$. With
-  $\Psi(z) := \sum_{n \ge 0} \binom{2n}{n}^2 z^n$, the logarithmic
-  derivative $z\zeta'(z)/\zeta(z) = \Psi(w^2 z^2) - 1$ satisfies a linear
+  $\Psi(z) := \sum_{n \ge 0} \binom{2n}{n}^2 z^n$, the series
+  $z\zeta'(z)/\zeta(z) = \Psi(w^2 z^2) - 1$, $z$ times the logarithmic
+  derivative of $\zeta$, satisfies a linear
   differential equation with polynomial coefficients, while $\zeta(z)$ is
   not algebraic over $\mathbb{C}(z)$ when $w > 0$.
 \item \emph{A natural boundary.} For the nine linear rules of
@@ -699,8 +738,8 @@ weights, not necessarily balanced.
 \toprule
 & input & output & weight\\
 \midrule
-1 & $(\sy{gen}, y, \nil)$ & $(\sy{gen}, (\sy 0, y), \nil)$ & $\frac12$\\
-2 & $(\sy{gen}, y, \nil)$ & $(\sy{inc}, y, \nil)$ & $\frac14$\\
+1 & $(\sy{gen}, y, \nil)$ & $(\sy{gen}, (\sy 0, y), \nil)$ & $1/2$\\
+2 & $(\sy{gen}, y, \nil)$ & $(\sy{inc}, y, \nil)$ & $1/4$\\
 3 & $(\sy{inc}, (\sy 1, y), y')$ & $(\sy{inc}, y, (\sy 0, y'))$ & $1$\\
 4 & $(\sy{inc}, (\sy 0, y), y')$ & $(\sy{ret}, (\sy 1, y), y')$ & $1$\\
 5 & $(\sy{ret}, y, (\sy 0, y'))$ & $(\sy{ret}, (\sy 0, y), y')$ & $1$\\
@@ -741,8 +780,8 @@ machine halts, and Lemma~\ref{auto:lem:reset} gives $\mval = -\log(1 -
 chosen so that the dyadic intervals of its inputs are disjoint and fill
 $[0, 1 - e^{-\mval})$. In~(4), the realised
 numbers $|\Lang|$, $1 + |\Lang|$ and $1 - 2^{-|\Lang|}$, for the set
-$\Lang$ of the inputs on which a machine of the proof of \PaperIII,
-Proposition ``Undecidable tests'', halts, carry its
+$\Lang$ of the words $\sy 1^n$ on which a machine of the proof of
+\PaperIII, Proposition ``Undecidable tests'', halts, carry its
 $\Sigma^0_2$-hardness over.
 
 \paragraph{What was learned.} A finite programme of balanced rules is a

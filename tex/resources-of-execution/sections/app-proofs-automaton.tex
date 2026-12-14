@@ -1,10 +1,10 @@
 % Owner: Part C. Proofs for Section 5, "Execution as an automaton".
 \subsection{Proofs for Section~\ref{sec:automaton}}\label{app:proofs-automaton}
 
-In these proofs, $P$ is a programme of rules $E_j = [\sy a^-(t_j), \sy
-a^+(t'_j)]$, for $j \in J$, executed on $\{\sy a\}$, as in
-Definition~\ref{def:rules}. For a word $\omega = j_1 \cdots j_n$, the
-instance $\gamma_k$ of its cycle is a copy of $E_{j_k}$ with variables of
+In these proofs, $P$ is a programme of rules $E_i = [\sy a^-(t_i), \sy
+a^+(t'_i)]$, for $i \in J$, executed on $\{\sy a\}$, as in
+Definition~\ref{def:rules}. For a word $\omega = i_1 \cdots i_n$, the
+instance $\gamma_k$ of its cycle is a copy of $E_{i_k}$ with variables of
 its own, and $t^{(k)}$ and $t'^{(k)}$ are its arguments; so the link from
 $\gamma_k$ to $\gamma_{k + 1}$ has the equation $t'^{(k)} \eqd t^{(k + 1)}$,
 with $t^{(n + 1)} := t^{(1)}$.
@@ -19,17 +19,17 @@ path, as the outer literals of a path are not on $\{\sy a\}$, while every
 literal of a rule is on $\sy a$. So it is a cycle: its instances can be
 numbered $\gamma_1, \dots, \gamma_n$ so that its links join the output of
 each $\gamma_k$ to the input of $\gamma_{k + 1}$, with $\gamma_{n + 1} :=
-\gamma_1$. With $j_k$ the index of $\gamma_k$, $\Gamma$ is the cycle of
-$\omega := j_1 \cdots j_n$, and $\omega$ is solvable, as $\Gamma$ is.
+\gamma_1$. With $i_k$ the index of $\gamma_k$, $\Gamma$ is the cycle of
+$\omega := i_1 \cdots i_n$, and $\omega$ is solvable, as $\Gamma$ is.
 
-Let $\omega' = j'_1 \cdots j'_n$ be another word, whose cycle has the
+Let $\omega' = i'_1 \cdots i'_n$ be another word, whose cycle has the
 instances $\gamma'_1, \dots, \gamma'_n$, and read the indices of instances
 modulo $n$. An isomorphism from $\Gamma_\omega$ to $\Gamma_{\omega'}$
 carries each link onto a link, positions included, so it maps the successor
 of each instance to the successor of its image. If it maps $\gamma_1$ to
 $\gamma'_{c + 1}$, it maps each $\gamma_k$ to $\gamma'_{k + c}$, and as it
-keeps indices, $j_k = j'_{k + c}$ for every $k$: $\omega$ is the rotation
-$j'_{c + 1} \cdots j'_n j'_1 \cdots j'_c$ of $\omega'$. Conversely, if
+keeps indices, $i_k = i'_{k + c}$ for every $k$: $\omega$ is the rotation
+$i'_{c + 1} \cdots i'_n i'_1 \cdots i'_c$ of $\omega'$. Conversely, if
 $\omega$ is that rotation, then $\gamma_k \mapsto \gamma'_{k + c}$ is an
 isomorphism. For $\omega' = \omega$, the automorphisms are these shifts,
 for the numbers $0 \le c < n$ such that the rotation by $c$ leaves $\omega$
@@ -40,17 +40,17 @@ by the substitution that sends every variable to $\nil$; it is still a
 unifier, and its values on the variables of the cycle are ground. Let $g_k
 := t'^{(k)}[\theta] = t^{(k + 1)}[\theta]$ for $1 \le k \le n$, and $g_0 :=
 g_n$, which is $t^{(1)}[\theta]$. As $t^{(k)}$ and $t'^{(k)}$ are the
-arguments of $E_{j_k}$ with its variables renamed, $(g_{k - 1}, g_k) =
-(t^{(k)}[\theta], t'^{(k)}[\theta])$ is a step of $E_{j_k}$, and $g_0,
+arguments of $E_{i_k}$ with its variables renamed, $(g_{k - 1}, g_k) =
+(t^{(k)}[\theta], t'^{(k)}[\theta])$ is a step of $E_{i_k}$, and $g_0,
 \dots, g_n$ is a closed walk of $\omega$. Conversely, let $g_0, \dots, g_n$
-be a closed walk of $\omega$, with $(g_{k - 1}, g_k) = (t_{j_k}[\theta_k],
-t'_{j_k}[\theta_k])$. As instances share no variable, there is a
+be a closed walk of $\omega$, with $(g_{k - 1}, g_k) = (t_{i_k}[\theta_k],
+t'_{i_k}[\theta_k])$. As instances share no variable, there is a
 substitution $\theta$ that sends the copy in $\gamma_k$ of each variable
-$y$ of $E_{j_k}$ to $y[\theta_k]$. Then $t^{(k)}[\theta] = g_{k - 1}$ and
+$y$ of $E_{i_k}$ to $y[\theta_k]$. Then $t^{(k)}[\theta] = g_{k - 1}$ and
 $t'^{(k)}[\theta] = g_k$ for every $k$, and as $g_n = g_0$, $\theta$
 solves every equation of the cycle. Finally, if $g_0, \dots, g_n$ is a
 closed walk of $\omega$, then $g_c, \dots, g_n, g_1, \dots, g_c$ is one of
-the rotation $j_{c + 1} \cdots j_n j_1 \cdots j_c$.
+the rotation $i_{c + 1} \cdots i_n i_1 \cdots i_c$.
 
 (3) By~(1), each class with $n$ instances is the class of the cycle of a
 solvable word $\omega$ of length $n$, and its rooted words are the
@@ -80,7 +80,7 @@ $\Sigma_2[\theta_1]$, then $\theta_1\theta'$ unifies $\Sigma_1 \cup
 $\theta_1\theta'$ with $\theta'$ a unifier of $\Sigma_2[\theta_1]$, that
 is, the $\theta_1\theta_2\theta''$.
 
-\emph{Products.} The path of $\omega = j_1 \cdots j_n$ has the set
+\emph{Products.} The path of $\omega = i_1 \cdots i_n$ has the set
 $\Sigma_\omega$ of the equations $t'^{(k)} \eqd t^{(k + 1)}$ for $1 \le k <
 n$. When it has a unifier, let $\theta_\omega$ be a tidy principal unifier
 of it (\PaperIII, Fact ``Tidy unifiers''): $\theta_\omega$ fixes the
@@ -92,26 +92,26 @@ E_\omega = [\sy a^-(t^{(1)}[\theta_\omega]), \sy a^+(t'^{(n)}
 \end{leftdisplay}
 and another tidy principal unifier changes it into a variant, by the same
 fact. For $n = 1$, $\Sigma_\omega$ is empty, $\theta_\omega$ is the
-identity, and $E_\omega$ is a copy of $E_{j_1}$.
+identity, and $E_\omega$ is a copy of $E_{i_1}$.
 
-(2) The path of $\omega j$ has the equations $\Sigma_\omega$ and $t'^{(n)}
-\eqd t^{(n + 1)}$, where $\gamma_{n + 1}$ is the new instance, of $E_j$. By
+(2) The path of $\omega i$ has the equations $\Sigma_\omega$ and $t'^{(n)}
+\eqd t^{(n + 1)}$, where $\gamma_{n + 1}$ is the new instance, of $E_i$. By
 staged unification, it is solvable exactly when the path of $\omega$ is and
 $t'^{(n)}[\theta_\omega] \eqd t^{(n + 1)}[\theta_\omega]$ has a unifier.
 The variables of $\gamma_{n + 1}$ occur in no equation of $\Sigma_\omega$,
 so $\theta_\omega$ fixes them and $t^{(n + 1)}[\theta_\omega] = t^{(n +
 1)}$; and $t'^{(n)}[\theta_\omega]$ contains only variables of $\gamma_1,
 \dots, \gamma_n$. So the equation asks that the output argument of
-$E_\omega$ and the input argument of $E_j$, with their variables apart,
+$E_\omega$ and the input argument of $E_i$, with their variables apart,
 unify. Let $\theta'$ be a tidy principal unifier of it. Then
 $\theta_\omega\theta'$ is a principal unifier of the equations of the path
-of $\omega j$, and a tidy one: both factors are tidy, and the variables of
+of $\omega i$, and a tidy one: both factors are tidy, and the variables of
 the equation of $\theta'$ are variables of the path. Computed with it,
 \begin{leftdisplay}
-E_{\omega j} = [\sy a^-(t^{(1)}[\theta_\omega][\theta']), \sy a^+(t'^{(n +
+E_{\omega i} = [\sy a^-(t^{(1)}[\theta_\omega][\theta']), \sy a^+(t'^{(n +
   1)}[\theta'])],
 \end{leftdisplay}
-which is the principal product of $E_\omega$ and $E_j$: the input of the
+which is the principal product of $E_\omega$ and $E_i$: the input of the
 first and the output of the second, under a principal unifier of the
 equation of the link between them.
 
@@ -121,8 +121,8 @@ is and $t'^{(n)}[\theta_\omega] \eqd t^{(1)}[\theta_\omega]$ has a
 unifier; these are the two arguments of $E_\omega$, which are not renamed
 apart.
 
-(1) The product $E_\omega$ is the principal product of $E_{j_1}, \dots,
-E_{j_n}$ (Definition~\ref{flows:product}). By Lemma~\ref{flows:balanced},
+(1) The product $E_\omega$ is the principal product of $E_{i_1}, \dots,
+E_{i_n}$ (Definition~\ref{flows:product}). By Lemma~\ref{flows:balanced},
 a principal product of balanced flows is balanced, and its height is at
 most the largest height of its factors; so $E_\omega$ is balanced, and its
 arguments have height at most $h$. Robinson's algorithm \cite{Robinson1965}
@@ -152,19 +152,19 @@ in $\mathbb{Q}(w)$, as the entries of $\Phi$ do. \qed
 \subsubsection{Proof of Lemma~\ref{lem:truncation}}\label{auto:app-truncation}
 % ---------------------------------------------------------------------------
 
-Let $E_j$ be a rule of $P$. As it is balanced, each of its variables $y$
-occurs once in $t_j$ and once in $t'_j$, at one depth $d(y)$, and $d(y)
+Let $E_i$ be a rule of $P$. As it is balanced, each of its variables $y$
+occurs once in $t_i$ and once in $t'_i$, at one depth $d(y)$, and $d(y)
 \le h$. The height of a ground term is the largest depth of a symbol in
 it.
 
-(1) If $t_j[\theta_1] = t_j[\theta_2]$, then $\theta_1$ and $\theta_2$
-agree on the variables of $t_j$, which are those of $t'_j$, so
-$t'_j[\theta_1] = t'_j[\theta_2]$; so $E_j$ has at most one step from each
-ground term. Let $(g, g')$ be a step of $E_j$, with $g = t_j[\theta]$ in
-$K$ and $g' = t'_j[\theta]$. The value $y[\theta]$ of each variable is the
+(1) If $t_i[\theta_1] = t_i[\theta_2]$, then $\theta_1$ and $\theta_2$
+agree on the variables of $t_i$, which are those of $t'_i$, so
+$t'_i[\theta_1] = t'_i[\theta_2]$; so $E_i$ has at most one step from each
+ground term. Let $(g, g')$ be a step of $E_i$, with $g = t_i[\theta]$ in
+$K$ and $g' = t'_i[\theta]$. The value $y[\theta]$ of each variable is the
 subterm of $g$ at the place of $y$, so its symbols lie in $\Sym_P \cup
 \{\nil\}$ and its height is at most $h - d(y)$. A symbol of $g'$ lies
-either in $t'_j$, at a depth at most $\hgt(t'_j) \le h$, or in a value
+either in $t'_i$, at a depth at most $\hgt(t'_i) \le h$, or in a value
 $y[\theta]$, at a depth at most $d(y) + \hgt(y[\theta]) \le h$; so $g' \in
 K$.
 
@@ -193,14 +193,15 @@ truncation at $h - d'$ is the pair of the truncations of the values of its
 components at $h - d' - 1$.
 
 Let $g_0, \dots, g_n$ be a closed walk of a word $\omega$, and $\theta_k$
-a substitution with $g_{k - 1} = t_{j_k}[\theta_k]$ and $g_k =
-t'_{j_k}[\theta_k]$. As $E_{j_k}$ is balanced, each of its variables has the same depth in both arguments, so
+a substitution with $g_{k - 1} = t_{i_k}[\theta_k]$ and $g_k =
+t'_{i_k}[\theta_k]$. As $E_{i_k}$ is balanced, each of its variables has
+the same depth in both arguments, so
 the same substitution $\theta'_k$ serves for both, and the pair
 \begin{leftdisplay}
-(\trunc{h}{g_{k - 1}}, \trunc{h}{g_k}) = (t_{j_k}[\theta'_k],
-  t'_{j_k}[\theta'_k])
+(\trunc{h}{g_{k - 1}}, \trunc{h}{g_k}) = (t_{i_k}[\theta'_k],
+  t'_{i_k}[\theta'_k])
 \end{leftdisplay}
-is a step of $E_{j_k}$. So the truncations
+is a step of $E_{i_k}$. So the truncations
 $\trunc{h}{g_0}, \dots, \trunc{h}{g_n}$ form a closed walk of $\omega$ in
 $K$. Conversely, a closed walk in $K$ is a closed walk, and
 Proposition~\ref{auto:prop:words}(2) ends the proof. \qed
@@ -228,19 +229,20 @@ symbol $\sy c$ of $t$ gives $d$ copies of $\sy c$; and a pair $(t_1, t_2)$
 gives $d$ pairs, whose agreement is $(t_1[\theta], t_2[\theta])$ by
 induction. A variable may occur several times in $t$.
 
-Let $\omega = j_1 \cdots j_n$. A closed walk of $\omega$, repeated $d$
+Let $\omega = i_1 \cdots i_n$. A closed walk of $\omega$, repeated $d$
 times, is a closed walk of $\omega^d$. Conversely, let $g_0, \dots,
-g_{dn}$ be a closed walk of $\omega^d$, whose letter at the place $m$ is
-$j_k$ for $m \equiv k$ modulo $n$. For $0 \le k \le n$, let
+g_{dn}$ be a closed walk of $\omega^d$, whose letters at the places $k, k +
+n, \dots, k + (d - 1)n$ are $i_k$, for $1 \le k \le n$. For $0 \le k \le
+n$, let
 \begin{leftdisplay}
 \hat g_k := \agr(g_k, g_{k + n}, \dots, g_{k + (d - 1)n}).
 \end{leftdisplay}
 For $1 \le k \le n$ and $0 \le l < d$, the pair $(g_{k - 1 + ln}, g_{k +
-ln})$ is a step of $E_{j_k}$, so it is $(t_{j_k}[\theta_l],
-t'_{j_k}[\theta_l])$ for a substitution $\theta_l$ with ground values on
-the variables of $E_{j_k}$. By the identity above, applied to $t_{j_k}$ and
-to $t'_{j_k}$ with the same $\theta$, the pair $(\hat g_{k - 1}, \hat g_k)$
-is a step of $E_{j_k}$. And $\hat g_n = \agr(g_n, g_{2n}, \dots, g_{dn})$
+ln})$ is a step of $E_{i_k}$, so it is $(t_{i_k}[\theta_l],
+t'_{i_k}[\theta_l])$ for a substitution $\theta_l$ with ground values on
+the variables of $E_{i_k}$. By the identity above, applied to $t_{i_k}$ and
+to $t'_{i_k}$ with the same $\theta$, the pair $(\hat g_{k - 1}, \hat g_k)$
+is a step of $E_{i_k}$. And $\hat g_n = \agr(g_n, g_{2n}, \dots, g_{dn})$
 has the arguments of $\hat g_0$ in another order, as $g_{dn} = g_0$; so
 $\hat g_n = \hat g_0$, and $\hat g_0, \dots, \hat g_n$ is a closed walk of
 $\omega$. By Proposition~\ref{auto:prop:words}(2), $\omega$ is solvable
@@ -253,7 +255,7 @@ exactly when $\omega^d$ is. \qed
 A rational function that is a convergent sum of nonnegative terms takes the
 value of the sum.
 
-\begin{lemma}[Value at one]\label{auto:lem:value-at-one}
+\begin{lemma}\label{auto:lem:value-at-one}
 Let $\sigma(z) = \sum_{n \ge 0} \sigma_n z^n$ be a power series with real
 coefficients $\sigma_n \ge 0$ and $\sum_n \sigma_n < \infty$, and let
 $\sigma = F/G$ for coprime polynomials $F$ and $G$ with real coefficients.
@@ -286,8 +288,8 @@ such that $l$ divides $d$. With the classical expansion $-\log\det(1 - zT)
 At $z = 1$, $\det(1 - T)$ is $0$ if the partial function has a cycle, and
 $1$ otherwise.
 
-The partial function of $T_\omega$ is the composite of those of $T_{j_1},
-\dots, T_{j_n}$: it sends $g$ to the end of the walk of $\omega$ from $g$
+The partial function of $T_\omega$ is the composite of those of $T_{i_1},
+\dots, T_{i_n}$: it sends $g$ to the end of the walk of $\omega$ from $g$
 in $K$, if there is one. A point of one of its cycles, of length $l$, is
 the start of a closed walk of $\omega^l$ in $K$; conversely, the start of a
 closed walk of a power $\omega^d$ in $K$ is a point of a cycle. So
@@ -312,7 +314,7 @@ z\Omega_k)$,
 \mval(z) = \sum_{k = 1}^{|K|} (-1)^k \log\det(1 - z\Omega_k), \qquad
 \zeta(z) = \prod_{k = 1}^{|K|} \det(1 - z\Omega_k)^{(-1)^k}.
 \end{leftdisplay}
-The entries of $\ext{k} T_j$ are minors of $T_j$, hence integers, so
+The entries of $\ext{k} T_i$ are minors of $T_i$, hence integers, so
 $\det(1 - z\Omega_k)$ is a polynomial in $z$ with coefficients in
 $\mathbb{Z}[w]$ and the constant term $1$, and $\zeta(z)$ is a rational
 function with coefficients in $\mathbb{Q}(w)$. For the product over the
@@ -349,29 +351,28 @@ both sides are continuous on $[0, 1]$, the formula holds at $\xi = 1$.
 
 (3) Let $J_{\mathrm{in}}$ and $J_{\mathrm{out}}$ be the sets of the
 indices of the new clauses $[\sy b^-(t), \sy a^+(t')]$ and $[\sy a^-(t),
-\sy b'^+(t')]$, the \emph{entries} and the \emph{exits}. An instance of an
-entry has one occurrence on $\sy a$, which is positive, one of an exit has
-one, which is negative, and one of a rule has two. As in the proof of
-Proposition~\ref{auto:prop:words}(1), following the links from outputs to
-inputs, a connected accepted interaction is a cycle of instances of rules,
-or a path from an instance of an entry, through instances of rules, to an
-instance of an exit. Such a path has no automorphism but the identity, by
-\PaperIII, Lemma ``Free action'', as it has one instance of an entry; its
-residual is the principal product of its clauses, a flow from $\sy b$ to
-$\sy b'$.
+\sy b'^+(t')]$, the \emph{entries} and the \emph{exits}. All the clauses
+are flows. By Proposition~\ref{prop:paths-cycles}, a connected accepted
+interaction is a cycle, all of whose literals are on $\sy a$, so that its
+instances are instances of rules; or a path whose outer literals are not
+on $\sy a$, and whose other literals are linked on $\sy a$: a path from an
+instance of an entry, through instances of rules, to an instance of an
+exit, whose residual is the principal product of its flows. Such a path
+has no automorphism but the identity, by \PaperIII, Lemma ``Free action'',
+as it has one instance of an entry.
 
 Read the paths from their entries, as in Theorem~\ref{thm:automaton}. For
-an entry $i$ and a word $\omega$ of rules whose path with $E_i$ in front is
-solvable, let $E_{i\omega}$ be the principal product of $E_i, E_{j_1},
-\dots, E_{j_n}$. The proof of Theorem~\ref{thm:automaton}(1) and~(2)
-applies to these products: they are balanced flows from $\sy b$ to $\sy
-a$, whose arguments have height at most the largest height $h'$ of an
-argument of the clauses, with the symbols of the clauses; they are finitely
-many up to variants; and $E_{i\omega j}$ is a variant of the principal
-product of $E_{i\omega}$ and $E_j$. Let $\Phi'$ be the matrix of the
-transitions from $[E_{i\omega}]$ to $[E_{i\omega j}]$ by the rules $j$,
-weighted by $w_j$, and let $\mathbf{1}_i$ be the indicator vector of
-$[E_i]$. For a flow $E$ from $\sy b$ to $\sy b'$ and an exit $o$, let
+an entry $i$ and a word $\omega = i_1 \cdots i_n$ of rules such that the
+path of $E_i, E_{i_1}, \dots, E_{i_n}$ is solvable, let $E_{i\omega}$ be
+the principal product of these flows. The proof of
+Theorem~\ref{thm:automaton}(1) and~(2) applies to these products: they are
+balanced flows from $\sy b$ to $\sy a$, whose arguments are no higher than
+the highest argument of the clauses, with the symbols of the clauses; they
+are finitely many up to variants; and $E_{i\omega i'}$ is a variant of the
+principal product of $E_{i\omega}$ and $E_{i'}$. Let $\Phi'$ be the matrix
+of the transitions from $[E_{i\omega}]$ to $[E_{i\omega i'}]$ by the rules
+$i'$, weighted by $w_{i'}$, and let $\mathbf{1}_i$ be the indicator vector
+of $[E_i]$. For a flow $E$ from $\sy b$ to $\sy b'$ and an exit $o$, let
 $\mathbf{1}_{o, E}$ be the indicator vector of the states whose principal
 product with $E_o$ exists and is a variant of $E$. The residuals of the
 paths are these principal products, so they are finitely many up to
@@ -498,7 +499,7 @@ A ground term on which a rule acts is a pair $(\kappa, \bar g)$ of a
 control symbol $\kappa$ and a \emph{stack} $\bar g$. A level keeps the
 stack, a push of $\sy c$ replaces $\bar g$ by $(\sy c, \bar g)$, and a pop
 of $\sy c$ applies only to a stack $(\sy c, \bar g)$, which it replaces by
-$\bar g$. For a word $\omega = j_1 \cdots j_n$, let its \emph{excess}
+$\bar g$. For a word $\omega = i_1 \cdots i_n$, let its \emph{excess}
 $\ell_k$ be the number of pushes minus the number of pops among its first
 $k$ letters, so that $\ell_0 = 0$. When $\ell_k \ge 0$, a pop at the place
 $k$ \emph{matches} the push at the place $k'$, where $k' - 1$ is the last
@@ -549,8 +550,8 @@ $n$, so the equation determines $\Xi$, given $\Xi(0) = 0$.
 
 \emph{Rooted words.} Let $\omega$ be a solvable word of length $n$, and
 $k_*$ the largest place in $\{1, \dots, n\}$ at which its excess is least
-among the places $0, \dots, n$; as $\ell_n = \ell_0$, it exists. Its rotation $\omega' := j_{k_* + 1} \cdots j_n j_1
-\cdots j_{k_*}$ is well matched with equal ends, so it is a product of
+among the places $0, \dots, n$; as $\ell_n = \ell_0$, it exists. Its rotation $\omega' := i_{k_* + 1} \cdots i_n i_1
+\cdots i_{k_*}$ is well matched with equal ends, so it is a product of
 arches $\omega_1 \cdots \omega_l$, whose ends chain around the cycle: the
 second end of each is the first of the next, and that of $\omega_l$ is the
 first of $\omega_1$. The places where $\omega'$ cuts are those where the
@@ -585,10 +586,11 @@ $\mathbb{K}$ be the field generated over $\mathbb{Q}(w)(z)$ by these
 entries, inside the field of Laurent series. If $\mathbb{K}$ were not
 algebraic over $\mathbb{Q}(w)(z)$, it would have a nonzero derivation
 $\partial$ that vanishes on $\mathbb{Q}(w)(z)$, as the characteristic is
-$0$. Applying $\partial$ to the equations gives $\mathcal{J} \, \partial X =
-0$, for the vector $X$ of the entries; as $\det\mathcal{J} \ne 0$,
-$\partial X = 0$, and $\partial$ vanishes on the generators of $\mathbb{K}$,
-hence everywhere, against the choice of $\partial$. So the entries of
+$0$. Applying $\partial$ to the equations shows that $\mathcal{J}$ maps
+the vector of the values of $\partial$ on the entries to $0$; as
+$\det\mathcal{J} \ne 0$, these values are $0$, and $\partial$ vanishes on
+the generators of $\mathbb{K}$, hence everywhere, against the choice of
+$\partial$. So the entries of
 $\Xi$ are algebraic over $\mathbb{Q}(w)(z)$, and so are $\det(1 - \Xi)$ and
 $\zeta(z)$.
 
@@ -607,25 +609,25 @@ n)^{-1/2}$, and the radius of convergence of $\mval(z)$ is $1$. \qed
 \subsubsection{Proof of Lemma~\ref{auto:lem:reset}}\label{auto:app-reset}
 % ---------------------------------------------------------------------------
 
-Let $\omega$ be a solvable word that ends with the letter $j_0$, and $g_0,
+Let $\omega$ be a solvable word that ends with the letter $i_0$, and $g_0,
 \dots, g_n$ a closed walk of it. Its last step is a step of the reset, so
-$g_n$ is the anchor $t'_{j_0}$, and so is $g_0 = g_n$. Cut $\omega$ after
-each letter $j_0$: $\omega = \omega_1 \cdots \omega_l$, each $\omega_i$
-ending with its only letter $j_0$. The walk is at the anchor after each
-$\omega_i$, so each $\omega_i$ has a walk from the anchor, and is an
-excursion. Conversely, a product of excursions has a closed walk from the
-anchor, as the walk of each excursion ends at the anchor. So the solvable
-words that end with $j_0$ are the products of excursions, each cut in one
+$g_n$ is the anchor $t'_{i_0}$, and so is $g_0 = g_n$. Cut $\omega$ after
+each letter $i_0$: $\omega = \omega_1 \cdots \omega_l$, each piece ending
+with its only letter $i_0$. The walk is at the anchor after each piece, so
+each piece has a walk from the anchor, and is an excursion. Conversely, a
+product of excursions has a closed walk from the anchor, as the walk of
+each excursion ends at the anchor. So the solvable
+words that end with $i_0$ are the products of excursions, each cut in one
 way.
 
-Every solvable word contains $j_0$. Let $\omega$ be one, of length $n$, and
-$o$ the number of its letters after its last $j_0$. The rotation that
-moves these $o$ letters to the front is solvable and ends with $j_0$, so it
+Every solvable word contains $i_0$. Let $\omega$ be one, of length $n$, and
+$o$ the number of its letters after its last $i_0$. The rotation that
+moves these $o$ letters to the front is solvable and ends with $i_0$, so it
 is a product $\omega_1 \cdots \omega_l$ of excursions, and $0 \le o <
-|\omega_1|$, as the $o$ letters moved contain no $j_0$. Conversely, from
+|\omega_1|$, as the $o$ letters moved contain no $i_0$. Conversely, from
 excursions $\omega_1, \dots, \omega_l$ and $0 \le o < |\omega_1|$, the
 word that $\omega_1 \cdots \omega_l$ becomes when its first $o$ letters are
-moved to its end has exactly $o$ letters after its last $j_0$, and gives
+moved to its end has exactly $o$ letters after its last $i_0$, and gives
 back these excursions and $o$. This bijection keeps the weight, so
 \begin{leftdisplay}
 \sum_{n \ge 1} n \, a_n z^n = \sum_{l \ge 1} z\Xi'(z) \, \Xi(z)^{l - 1} =
@@ -642,18 +644,19 @@ and $\infty$ otherwise. \qed
 \subsubsection{Proof of Theorem~\ref{auto:thm:outside}}\label{auto:app-outside}
 % ---------------------------------------------------------------------------
 
-(1) \emph{Two stacks.} Call the four rules $S^+$, $S^-$, $T^+$ and $T^-$,
-in the order of the display: the pushes and the pops of $\sy c$ on the
-first and on the second component. A step of $S^-$ needs $\sy c$ on top of
-the first component, and one of $T^-$ on top of the second. Along a closed
-walk, each component comes back to its start, so a solvable word has as
-many letters $S^+$ as $S^-$, and as many $T^+$ as $T^-$. Conversely, such
-a word of length $n$ has a closed walk from $(\sy c^n, \sy c^n)$, where
-$\sy c^n$ is the stack of $n$ symbols $\sy c$ over $\nil$: no pop finds an
-empty stack, and each stack comes back to $\sy c^n$. Send $S^\pm$ to the
-pair of signs $(\pm, \pm)$, and $T^\pm$ to $(\pm, \mp)$; this is a
-bijection from the letters to the pairs of signs, and a word is solvable
-exactly when the signs of each of the two sequences it defines sum to $0$.
+(1) \emph{Two stacks.} Number the four rules $1$ to $4$ in the order of
+the display, row by row: rules $1$ and $2$ push and pop $\sy c$ on the
+first component, and rules $3$ and $4$ on the second. A step of rule~$2$
+needs $\sy c$ on top of the first component, and one of rule~$4$ on top of
+the second. Along a closed walk, each component comes back to its start,
+so a solvable word has as many letters $1$ as $2$, and as many $3$ as $4$.
+Conversely, such a word of length $n$ has a closed walk from $(\sy c^n,
+\sy c^n)$, where $\sy c^n$ is the stack of $n$ symbols $\sy c$ over
+$\nil$: no pop finds an empty stack, and each stack comes back to $\sy
+c^n$. Send the letters $1$, $2$, $3$ and $4$ to the pairs of signs $(+,
++)$, $(-, -)$, $(+, -)$ and $(-, +)$; this is a bijection from the letters
+to the pairs of signs, and a word is solvable exactly when the signs of
+each of the two sequences it defines sum to $0$.
 There are $\binom{2n}{n}$ such sequences of length $2n$ for each, and none
 of odd length; so $2n \, a_{2n} = \binom{2n}{n}^2 w^{2n}$, and $a_n = 0$
 for odd $n$. By Stirling's formula, $\binom{2n}{n}^2 = 16^n (\pi n)^{-1}
@@ -748,8 +751,8 @@ existence theorem for linear differential equations; so it cannot have the
 unit circle as a natural boundary.
 
 (3) \emph{All values.} Every scalar is left-c.e.: the partial sums
-$\mval_N := \sum_{n \le N} a_n$ are rational numbers computed by listing
-the words of length at most $N$ and deciding their solvability with
+$\mval_{\le k} := \sum_{n \le k} a_n$ are rational numbers computed by
+listing the words of length at most $k$ and deciding their solvability with
 Robinson's algorithm \cite{Robinson1965}; they do not decrease, and tend to
 $\mval$.
 
@@ -789,14 +792,15 @@ read as $\infty$ when the sum is at least $1$.
 
 Let $(L_k)_{k \ge 1}$ be a computable nondecreasing sequence of
 nonnegative rational numbers with the limit $L \in [0, \infty]$. Compute,
-for each $k$, a dyadic number $b_k$ with $1 - e^{-L_k} - 2^{-k} \le b_k \le
-1 - e^{-L_k}$, and let $d_k := \max(0, b_1, \dots, b_k)$. The $d_k$ do not
+for each $k$, a dyadic number $d'_k$ with $1 - e^{-L_k} - 2^{-k} \le d'_k
+\le 1 - e^{-L_k}$, and let $d_k := \max(0, d'_1, \dots, d'_k)$. The $d_k$
+do not
 decrease, are less than $1$, and tend to $1 - e^{-L}$, which is $1$ when
 $L = \infty$. Cut each interval $[d_{k - 1}, d_k)$, with $d_0 := 0$, into
 finitely many disjoint intervals $[n' 2^{-l}, (n' + 1) 2^{-l})$, and let
 $\Lang$ be the set of the words of length $l$ on the letters $\sy 0$ and
-$\sy 1$ that write these numbers $n'$ in base $2$. The intervals are disjoint, so no word of $\Lang$ is a prefix
-of another, and $\sum_{\eta \in \Lang} 2^{-|\eta|}$ is their total length,
+$\sy 1$ that write these numbers $n'$ in base $2$. The intervals are
+disjoint, so no word of $\Lang$ is a prefix of another, and $\sum_{\eta \in \Lang} 2^{-|\eta|}$ is their total length,
 $1 - e^{-L}$. The set $\Lang$ is listed by an algorithm, so it is
 $\mathrm{Halt}(M)$ for a machine $M$ computed from the sequence, and $P_M$
 has the scalar $-\log e^{-L} = L$.
@@ -813,10 +817,10 @@ approximations of it would compute these digits, which is impossible; so
 this finite scalar is not computable.
 
 (4) \emph{Tests.} The conditions are in their classes: $\mval < \infty$
-exactly when there is a rational number $c$ with $\mval_N \le c$ for every
-$N$; $\mval > 0$ exactly when some $\mval_N > 0$; and $\mval = 1$ exactly
-when $\mval_N \le 1$ for every $N$ and, for every $i \ge 1$, some
-$\mval_N > 1 - 1/i$. For the hardness, let $\mathcal{E}$ be a
+exactly when there is a rational number $c$ with $\mval_{\le k} \le c$ for
+every $k$; $\mval > 0$ exactly when some $\mval_{\le k} > 0$; and $\mval =
+1$ exactly when $\mval_{\le k} \le 1$ for every $k$ and, for every $l \ge
+1$, some $\mval_{\le k} > 1 - 1/l$. For the hardness, let $\mathcal{E}$ be a
 $\Sigma^0_2$ set of words. The proof of \PaperIII, Proposition
 ``Undecidable tests''(3), computes from each word $\eta$ a machine
 $M_\eta$ that halts on finitely many words $\sy 1^n$ exactly when $\eta \in
