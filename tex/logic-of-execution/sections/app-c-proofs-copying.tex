@@ -622,54 +622,51 @@ comonoids.
 
 (2) Let $\Psi = (S, \psi)$ be an object, and suppose that a commutative
 comonoid $(\Phi, \omega, \delta)$, with $\Phi = (Q, \varphi)$, and a
-morphism $e \colon \Phi \to \Psi$ have the universal property for these
+morphism $f \colon \Phi \to \Psi$ have the universal property for these
 three comonoids.
 
 \emph{Two morphisms with the same composite with $\varphi_\infty$.} The
 object $\Psi$ has the point $v := \psi \circ \zs$, as $\psi \circ \psi =
 \psi$. Composites over $I$ are sums (staging), so
 \[
-  f := v \circ \drp = \drp + v, \qquad f' := v \circ (\infty \cdot \drp)
+  h := v \circ \drp = \drp + v, \qquad h' := v \circ (\infty \cdot \drp)
   = \infty \cdot \drp + v
 \]
 are morphisms $\{\sy a\} \to \Psi$. They differ at $[\sy a^-(y)]$, where
-$v$, a series on $S$, vanishes: $f$ has the weight $1$ there and $f'$ the
-weight $\infty$. By~(1), $f \circ \varphi_\infty = v \circ (\drp \circ
-\varphi_\infty) = f'$ and $f' \circ \varphi_\infty = v \circ ((\infty
-\cdot \drp) \circ \varphi_\infty) = f'$.
+$v$, a series on $S$, vanishes: $h$ has the weight $1$ there and $h'$ the
+weight $\infty$. By~(1), $h \circ \varphi_\infty = v \circ (\drp \circ
+\varphi_\infty) = h'$ and $h' \circ \varphi_\infty = v \circ ((\infty
+\cdot \drp) \circ \varphi_\infty) = h'$.
 
 \emph{Their lifts.} Let $u$ be the morphism of comonoids from $((I, \zs),
-\zs, \zs)$ with $e \circ u = v$. The counit $\drp$ is a morphism of
+\zs, \zs)$ with $f \circ u = v$. The counit $\drp$ is a morphism of
 comonoids from $\mathbb{A}$ to $((I, \zs), \zs, \zs)$, as the counit of
 every commutative comonoid is, so $g := u \circ \drp = \drp + u$ is a
-morphism of comonoids from $\mathbb{A}$ with $e \circ g = f$. Let $g'$ be
-the morphism of comonoids from $\mathbb{A}$ with $e \circ g' = f'$.
+morphism of comonoids from $\mathbb{A}$ with $f \circ g = h$. Let $g'$ be
+the morphism of comonoids from $\mathbb{A}$ with $f \circ g' = h'$.
 By~(1), $g \circ \varphi_\infty$ and $g' \circ \varphi_\infty$ are
-morphisms of comonoids from $\mathbb{A}_\infty$, and $e \circ g \circ
-\varphi_\infty = f \circ \varphi_\infty = f' = f' \circ \varphi_\infty =
-e \circ g' \circ \varphi_\infty$. By uniqueness for $\mathbb{A}_\infty$,
+morphisms of comonoids from $\mathbb{A}_\infty$, and $f \circ g \circ
+\varphi_\infty = h \circ \varphi_\infty = h' = h' \circ \varphi_\infty =
+f \circ g' \circ \varphi_\infty$. By uniqueness for $\mathbb{A}_\infty$,
 $g \circ \varphi_\infty = g' \circ \varphi_\infty$.
 
-\emph{Composing with $\varphi_\infty$.} Let $h \colon \{\sy a\} \to Q$ be
-a morphism, and $d(E)$ the number of literals on $\sy a$ of a clause $E$
-of $h$. The accepted interactions of $h \circ \varphi_\infty$ and their
-automorphisms are those of $h \circ \mathrm{id}_{\{\sy a\}}$: one class
-for each clause $E$ of $h$, with the residual $E$, made of one instance
-of $E$ and one wire linked to each of its $d(E)$ literals on $\sy a$
-(Lemma~\ref{lem:free-action}). With the weight $\infty$ on the wires,
-\[
-  h \circ \varphi_\infty = \textstyle\sum_E \infty^{d(E)} \, h(E) \, E,
-  \qquad \infty^0 = 1.
-\]
-As $u$ has no literal on $\sy a$, $g \circ \varphi_\infty = \infty \cdot
-\drp + u$. Then $g' \circ \varphi_\infty = g \circ \varphi_\infty$ forces
-the clauses of $g'$ without literals on $\sy a$ to be those of $u$, with
-their weights, and its only clause with a literal on $\sy a$ to be $[\sy
-a^-(y)]$: $g' = \lambda \, [\sy a^-(y)] + u$ for some $\lambda \in {]0,
-\infty]}$.
+\emph{Composing with $\varphi_\infty$.} For a morphism from $\{\sy a\}$ to
+$Q$, the accepted interactions of its composite with $\varphi_\infty$ and
+their automorphisms are those of its composite with $\mathrm{id}_{\{\sy
+a\}}$: one class for each of its clauses $E$, with the residual $E$, made
+of one instance of $E$ and one wire linked to each of the $d(E)$ literals
+of $E$ on $\sy a$ (Lemma~\ref{lem:free-action}). With the weight $\infty$
+on the wires, the composite has at $E$ the weight of $E$ multiplied by
+$\infty^{d(E)}$, where $\infty^0 = 1$. As $u$ has no literal on $\sy a$,
+$g \circ \varphi_\infty = \infty \cdot \drp + u$. Then $g' \circ
+\varphi_\infty = g \circ \varphi_\infty$ forces the clauses of $g'$
+without literals on $\sy a$ to be those of $u$, with their weights, and
+its only clause with a literal on $\sy a$ to be $[\sy a^-(y)]$: $g' =
+\lambda \, [\sy a^-(y)] + u$ for some $\lambda \in {]0, \infty]}$.
 
 \emph{The counit.} As $g'$ is a morphism of comonoids, $\omega \circ g' =
 \drp$. The series $\lambda \, [\sy a^-(y)]$ has no literal on $Q$, so by
 independent parts $\omega \circ g' = \lambda \, [\sy a^-(y)] + \omega
-\circ u = \lambda \, [\sy a^-(y)]$, as $\omega \circ u = \zs$. So $\lambda = 1$, $g' = g$, and $f' = e \circ g' = e \circ g = f$,
-a contradiction. \qed
+\circ u = \lambda \, [\sy a^-(y)]$, as $\omega \circ u = \zs$. So
+$\lambda = 1$, $g' = g$, and $h' = f \circ g' = f \circ g = h$, a
+contradiction. \qed

@@ -272,7 +272,7 @@ every morphism respects.
 Is there a best way to give a series one output? A best approximation by
 series with one output would be a right adjoint of the inclusion of
 $\Kc$ in $\Prog$: for each interface $R$, an interface $Q$ with a
-morphism $e \colon Q \to R$ such that $h \mapsto e \circ h$ is a
+morphism $f \colon Q \to R$ such that $h \mapsto f \circ h$ is a
 bijection from $\Kc(S, Q)$ onto $\Prog(S, R)$ for every interface $S$.
 
 \begin{theorem}[No right adjoint without splitting]\label{thm:no-adjoint}
@@ -280,7 +280,7 @@ The inclusion of $\Kc$ in $\Prog$ has no right adjoint.
 \end{theorem}
 % status: by hand, proof in the paper
 
-At $R = I$, such an $e$ would be a test $x$ of an interface $Q$ for which
+At $R = I$, such an $f$ would be a test $x$ of an interface $Q$ for which
 $h \mapsto x \circ h$ is a bijection from $\Kc(S, Q)$ onto $\Prog(S, I)$
 for every $S$. Testing the bijection on series with infinite weights and
 infinitely many clauses shows that every clause of $x$ has exactly one
@@ -614,11 +614,11 @@ symmetric monoidal category, a \emph{morphism of comonoids} $g \colon
   \omega' \circ g = \omega, \qquad \delta' \circ g = (g \otimes g) \circ
   \delta.
 \]
-A commutative comonoid $(\Phi, \omega, \delta)$ with a morphism $e \colon
+A commutative comonoid $(\Phi, \omega, \delta)$ with a morphism $f \colon
 \Phi \to \Psi$ is \emph{cofree on $\Psi$} when, for every commutative
-comonoid $(\Phi', \omega', \delta')$ and every morphism $f \colon \Phi'
+comonoid $(\Phi', \omega', \delta')$ and every morphism $h \colon \Phi'
 \to \Psi$, exactly one morphism of comonoids $g \colon (\Phi', \omega',
-\delta') \to (\Phi, \omega, \delta)$ has $e \circ g = f$. A symmetric
+\delta') \to (\Phi, \omega, \delta)$ has $f \circ g = h$. A symmetric
 monoidal closed category is a \emph{Lafont category} when every object
 has a cofree commutative comonoid, that is, when the forgetful functor
 from its commutative comonoids has a right adjoint
@@ -640,11 +640,11 @@ with the sign $+$, $\sy a'$ and $\sy a''$ relabelled copies of it, and
 \item $\mathbb{A} := (\{\sy a\}, \drp, \cpy)$ is a commutative comonoid
   of $\mathbf{C}$.
 \item Let $(\Phi, \zs, \delta)$ be a commutative comonoid of $\mathbf{C}$
-  whose counit is $\zs$, let $e \colon \Phi \to \Psi$ be a morphism, and
-  let $f \colon \{\sy a\} \to \Psi$ be a morphism without the clause
+  whose counit is $\zs$, let $f \colon \Phi \to \Psi$ be a morphism, and
+  let $h \colon \{\sy a\} \to \Psi$ be a morphism without the clause
   $[\sy a^-(y)]$. Then no morphism of comonoids $g \colon \mathbb{A} \to
-  (\Phi, \zs, \delta)$ has $e \circ g = f$. Every object $\Psi$ has such
-  a morphism $f$, so no commutative comonoid of $\mathbf{C}$ whose counit
+  (\Phi, \zs, \delta)$ has $f \circ g = h$. Every object $\Psi$ has such
+  a morphism $h$, so no commutative comonoid of $\mathbf{C}$ whose counit
   is $\zs$ is cofree.
 \end{enumerate}
 \end{proposition}
@@ -660,10 +660,10 @@ relabelling of copies (Appendix~\ref{copying:app-not-cofree}).
 (2) Let $g$ be such a morphism of comonoids. Then $\zs \circ g = \drp$,
 so by Lemma~\ref{lem:surviving}(2) the clauses of $g$ without literals on
 the interface of $\Phi$ add up to $[\sy a^-(y)]$: it is a clause of $g$,
-of weight $1$, without literals there. By Lemma~\ref{lem:surviving}(1), $(e \circ
-g)([\sy a^-(y)]) \ge 1$, so $e \circ g \ne f$. For an object $\Psi = (S,
+of weight $1$, without literals there. By Lemma~\ref{lem:surviving}(1), $(f \circ
+g)([\sy a^-(y)]) \ge 1$, so $f \circ g \ne h$. For an object $\Psi = (S,
 \psi)$, with $\psi = \mathrm{id}_S$ if $\mathbf{C} = \Prog$, the morphism
-$f := \psi \circ \zs \colon \{\sy a\} \to \Psi$ is a morphism of
+$h := \psi \circ \zs \colon \{\sy a\} \to \Psi$ is a morphism of
 $\mathbf{C}$, as $\psi \circ \psi = \psi$, and it executes the clauses of
 $\psi$ alone, so it has no literal on $\sy a$.
 \end{proof}
