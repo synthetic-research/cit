@@ -40,6 +40,7 @@ variable (P : ι → Clause Symbol) (Q : κ → Clause Symbol) (A : Symbol → P
       (IsCentre δ l.2.inst ∧ ¬ IsCentre δ l.1.inst))
     (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k)
 
+include h hpos in
 /-- At a noncentre link end, the position is the unique selected
 leaf position. -/
 theorem leaf_endpoint_position {o : Occurrence}
@@ -50,6 +51,7 @@ theorem leaf_endpoint_position {o : Occurrence}
   | inl j => exact False.elim (hn ⟨j, hj⟩)
   | inr j => exact hpos j o.pos a hp hs
 
+include h hc hcross hpos in
 /-- Each selected centre position is linked to a leaf at position k. -/
 theorem centrePosition_has_leaf (p : CentrePosition P Q A δ c) :
     ∃ n : LeafInstance δ c, δ.Linked ⟨c, p.1⟩ ⟨n.1, k⟩ := by
@@ -70,6 +72,7 @@ theorem centrePosition_has_leaf (p : CentrePosition P Q A δ c) :
   have he : o = ⟨n.1, k⟩ := by cases o; simp_all [n]
   exact he ▸ ho
 
+include h hstar hpos in
 /-- Every leaf is linked to a selected centre position. -/
 theorem leaf_has_centrePosition (n : LeafInstance δ c) :
     ∃ p : CentrePosition P Q A δ c, δ.Linked ⟨c, p.1⟩ ⟨n.1, k⟩ := by
@@ -119,6 +122,7 @@ theorem centreLeafEquiv_linked (p : CentrePosition P Q A δ c) :
   Classical.choose_spec (centrePosition_has_leaf P Q A k c h hc hcross hpos p)
 
 
+include h hc hstar hpos in
 /-- Every automorphism of an accepted leaf-cut star is trivial:
 it fixes the sole centre and then each leaf by its attached
 centre occurrence. -/
@@ -148,6 +152,7 @@ theorem leafCut_autCard_one (hc' : c < δ.instances.length) :
     exact Fin.ext (congrArg Occurrence.inst he)
 
 
+include hstar in
 /-- The product of the weights is exactly the weight of the unique
 ordinary source. This includes zero and infinite centre weights. -/
 theorem leafCut_interactionWeight (w : ι → ℝ≥0∞) (hc' : c < δ.instances.length)
@@ -177,6 +182,7 @@ theorem leafCut_interactionWeight (w : ι → ℝ≥0∞) (hc' : c < δ.instance
     rfl
   · simp
 
+include h hc hstar hpos in
 /-- With unit leaf weights, division by the automorphism order
 does not change the ordinary source weight. -/
 theorem leafCut_groupoidWeight (w : ι → ℝ≥0∞) (hc' : c < δ.instances.length)
