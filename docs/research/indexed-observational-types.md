@@ -1,0 +1,33 @@
+# E1 — Reindexing, adjoints and the obstruction to raw comprehension
+
+Hand proof, not Lean certified. This note studies the observational predicate lattice of the actual types pilot; it is not a model of dependent type theory.
+
+Source: [observation.tex](https://github.com/synthetic-research/transcendental-syntax/blob/paper/types-pilot/tex/types-pilot/sections/observation.tex), Lemmas Polars and Transfer, Proposition Closed predicates at the five foci; [types.tex](https://github.com/synthetic-research/transcendental-syntax/blob/paper/types-pilot/tex/types-pilot/sections/types.tex), Definition Compatible, interval and tight types. We use full series at one, including arbitrary nonnegative extended weights. In this note C(R) is the poset of closed point predicates, ordered by inclusion, with closure cl and polar pol. All statements except the explicit scalar examples use only categorical composition and the stated closure facts.
+
+## 1. Closed reindexing and existential image
+
+For f:R→S write f*V={u:I→R | f∘u∈V}. If V=pol(Y), transfer yields f*V=pol({y∘f | y∈Y}). It is closed. Identity and composite reindexing laws follow from composition, so C:Prog^op→Pos is a strict contravariant functor (at the mathematical level, modulo equality of predicates). Reindexing preserves arbitrary meets by inverse image. Define ∃_f U=cl({f∘u | u∈U}). For closed U,V, ∃_f U⊆V iff U⊆f*V. It follows that ∃_f preserves joins and composes covariantly. The equivalent closure identity cl(f[cl(E)])=cl(f[E]) holds for every point predicate E: transfer into the closed set cl(f[E]) proves one inclusion; E⊆cl(E) proves the other.
+
+This is not the A1 adjunction problem (which concerns an inclusion of categories of compatible and interval types). No new closure is needed in inverse image.
+
+## 2. Right adjoints fail on the actual scalar interface
+
+At F_1 the closed predicates on I include L_0 and L_1, where L_t is augmentation t. Their join is top, and bottom is the empty predicate. For f=2[]:I→I composition is addition; f*L_0=f*L_1=bottom while f*top=top. Therefore f* does not preserve binary joins, and has no right adjoint. At the exact-empty-configuration focus F_[] use {0} and {[]}, whose join is top by the same source proposition, with the same f. Again their inverse images are empty.
+
+In fact every nonzero scalar f fails at F_1: write a=aug(f)>0 (possibly infinity). f*L_0 is empty; f*L_1 is empty if a>1 and is L_(1-a) otherwise. Neither is top, and their join is not top. Since a=0 implies f=0 by nonnegative coefficients, the only scalar endomorphism with a right adjoint at F_1 is the identity (zero series). At F_[] the same classification holds: f*{0} is empty, and f*{[]} is either empty or a singleton { (1-a)[] } for f=a[] with 0<a≤1. At the other three foci the scalar closed-predicate lattices are finite chains; inverse image preserves bottom because bottom is empty, and hence all joins on those chains. Every scalar endomorphism there has a right adjoint. This last observation makes no assertion about nonempty interfaces.
+
+General criterion: f* has a right adjoint iff it preserves all joins (complete lattices); equivalently for each family of closed V_i the inverse image of cl(union V_i) equals cl(union f*V_i). Ordinary unclosed predicates have both set-theoretic image adjoints; the obstruction is observational closure, not function inverse image itself.
+
+## 3. Stronger obstruction: all raw arrows have observationally dense point image
+
+At all five foci the source establishes bottom=false on tests of every interface, or equivalently pol(top)=empty. For any raw f:R→S, transfer gives pol(f[Point(R)])={y: S→I | y∘f∈pol(Point(R))}=empty. Thus ∃_f(top_R)=top_S. In particular no proper closed U in C(S) admits even one raw arrow p:R→S for which p*U=top_R. Otherwise its entire point image would lie in U and its closure, top_S, would lie in U. Every raw interface has at least the zero point. This is an obstruction to comprehension in the ordinary sense: a comprehension arrow for U must at minimum satisfy top_R≤p*U, before any factorization universal property. Only top can be comprehended (by identity). This also follows directly from the existence of a test in U^⊥ for proper closed U and the fact that its composite with p cannot pass every raw point.
+
+This is a generic consequence of the source's no-universal-test property, not a claim of novelty in categorical logic. It is stronger than merely noticing that raw Prog has no terminal object. No assumption that f is a scalar, finite programme, mono or projection is needed. It does not rule out comprehension on a *different* base with context-dependent allowed points.
+
+## 4. A precise next candidate, not a dependent theory
+
+Use tight objects (R,U) as a base rather than raw interfaces. For each closed K⊆U consider its identity-underlying inclusion (R,K)→(R,U). On closed subpredicates of U define reindexing along typed f by U∩f*V. This is closed and functorial on tight maps, since f[U]⊆V_context. It has a left adjoint cl_S(f[K]), which lies in the target's allowed predicate. The proposed comprehension is (R,K) with identity underlying arrow: a typed map g:(T,W)→(R,U) factors uniquely through it exactly when g[W]⊆K. This proves the comprehension universal property in this *posetal* indexed setting, not the existence of a terminal base context, display-map dependent products or higher identity types. Right adjoints along these inclusion maps still need examination; they amount to whether intersection with K preserves joins in the closed-predicate lattice. A scalar counterexample at F_1: inclusion (I,L_0)→(I,top) yields intersection with L_0. Use distinct L_(1/2), L_1 whose join is top; both intersections are bottom while the intersection of their join is L_0. Thus the candidate fails right adjoints even along a comprehension map. The same example works at F_[] with singleton 1/2[] and [].
+
+Next falsification criteria: construct a context category with terminal context and stable comprehensions, restrict or modify the fibers to obtain right adjoints along actual display maps, then test Beck–Chevalley and Frobenius. Do not infer identity elimination, univalence, decidable conversion or higher paths from this posetal construction.
+
+Classical comparison: Lawvere hyperdoctrines and comprehension categories; see https://plato.stanford.edu/archives/fall2024/entries/type-theory-intuitionistic/ and https://doi.org/10.1016/j.jpaa.2020.106445 . This is an initial comparison, not a priority claim. The base here is not assumed Cartesian and the fibers need not be Heyting algebras. No manuscript or main changes.
