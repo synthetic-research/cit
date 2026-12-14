@@ -265,19 +265,19 @@ theorem symmetry_arrow_involutive (X Y : SignedInterface B) :
 open CategoryTheory
 
 noncomputable def associatorIso (X Y Z : Prog B) :
-    (T.tensorObj (T.tensorObj X Y) Z : Prog B) ≅ T.tensorObj X (T.tensorObj Y Z) :=
+    CategoryTheory.Iso (C := Prog B) (T.tensorObj (T.tensorObj X Y) Z) (T.tensorObj X (T.tensorObj Y Z)) :=
   (T.associatorPorts X Y Z).toIso
 
 noncomputable def symmetryIso (X Y : Prog B) :
-    (T.tensorObj X Y : Prog B) ≅ T.tensorObj Y X :=
+    CategoryTheory.Iso (C := Prog B) (T.tensorObj X Y) (T.tensorObj Y X) :=
   (T.symmetryPorts X Y).toIso
 
 noncomputable def leftUnitorIso (X : Prog B) :
-    (T.tensorObj SignedInterface.empty X : Prog B) ≅ X :=
+    CategoryTheory.Iso (C := Prog B) (T.tensorObj SignedInterface.empty X) X :=
   (T.leftUnitorPorts X).toIso
 
 noncomputable def rightUnitorIso (X : Prog B) :
-    (T.tensorObj X SignedInterface.empty : Prog B) ≅ X :=
+    CategoryTheory.Iso (C := Prog B) (T.tensorObj X SignedInterface.empty) X :=
   (T.rightUnitorPorts X).toIso
 
 end TensorPorts
