@@ -13,7 +13,7 @@ open TranscendentalSyntax
 
 namespace SeriesAtOne
 
-universe u v
+universe u v w
 variable {I : Type u} {Symbol : Type v}
 
 /-- Standardizing a clause apart at any instance slot preserves its
@@ -108,7 +108,6 @@ theorem residual_configuration_of_positions [DecidableEq Symbol]
 
 section Survivors
 
-universe w
 variable {J : Type w}
   {δ : TranscendentalSyntax.Interaction (I ⊕ J)}
   (P : I → Clause Symbol) (Q : J → Clause Symbol) (A : Symbol → Prop)
@@ -254,6 +253,83 @@ theorem leaf_unlinked_iff (n : LeafInstance δ c)
 
 
 end Survivors
+
+
+/-- Assemble residual equality from a classified star. The only
+wire-specific hypotheses remaining are its surviving endpoint and
+the relation between its surviving literal and the centre head. -/
+theorem leafCut_residual [DecidableEq Symbol] {J : Type w}
+    (P : I → Clause Symbol) (Q : J → Clause Symbol) (A : Symbol → Prop)
+    (k r c : ℕ) {δ : TranscendentalSyntax.Interaction (I ⊕ J)}
+    (h : δ.Accepted (Sum.elim P Q) A .closed)
+    (hc : IsCentre δ c)
+    (hstar : ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n))
+    (hcross : ∀ l ∈ δ.links, (IsCentre δ l.1.inst ∧ ¬ IsCentre δ l.2.inst) ∨
+      (IsCentre δ l.2.inst ∧ ¬ IsCentre δ l.1.inst))
+    (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k)
+    (harg : ∀ j a, (Q j)[k]? = some (Item.literal a) → a.arg = Term.var 0)
+    (i : I) (hi : δ.instances[c]? = some (.inl i))
+    (f : Symbol → Symbol)
+    (hfix : ∀ a : Literal Symbol, Item.literal a ∈ P i →
+      ¬ A a.symbol → f a.symbol = a.symbol)
+    (hleaf : ∀ n : LeafInstance δ c, ∀ p : ℕ,
+      (⟨n.1.val, p⟩ : Occurrence) ∈ δ.unlinked (Sum.elim P Q) ↔ p = r)
+    (hother : ∀ (p : CentrePosition P Q A δ c) (a : Literal Symbol),
+      δ.literal (Sum.elim P Q) ⟨c, p.1⟩ = some a →
+      δ.literal (Sum.elim P Q)
+        ⟨(centreLeafEquiv P Q A k c h hc hstar hcross hpos p).1.val, r⟩ =
+        some ⟨a.sign, f a.symbol, .var 0⟩) :
+    Configuration.mk (δ.resolvent (Sum.elim P Q)) =
+      Configuration.mk (portClause f (P i)) := by
+  classical
+  let E := centreLeafEquiv P Q A k c h hc hstar hcross hpos
+  obtain ⟨μ, hμ, hcentre, hleafμ⟩ :=
+    leafCut_principal P Q A k c h hc hstar hcross hpos harg
+  apply residual_configuration_of_positions (Sum.elim P Q) δ μ hμ
+    (portClause f (P i)) c (survivor P Q A c r E)
+  · intro p _ q _ he
+    exact survivor_injective P Q A c r E he
+  · intro o
+    simpa only [portClause, List.length_map] using
+      survivor_cover P Q A c r E i hi h hleaf o
+  · intro p hp
+    have hp' : p < (P i).length := by
+      simpa only [portClause, List.length_map] using hp
+    have hitem : δ.item (Sum.elim P Q) ⟨c, p⟩ = some (P i)[p] :=
+      Interaction.item_eq_some.2 ⟨.inl i, hi, List.getElem?_eq_getElem hp'⟩
+    have hget : (portClause f (P i))[p]? = some (portItem f (P i)[p]) := by
+      simp only [portClause, List.getElem?_map, List.getElem?_eq_getElem hp', Option.map_some]
+    rw [hget]
+    by_cases hs : ∃ a : Literal Symbol,
+      δ.literal (Sum.elim P Q) ⟨c, p⟩ = some a ∧ A a.symbol
+    · let q : CentrePosition P Q A δ c := ⟨p, hs⟩
+      obtain ⟨a, ha, hsa⟩ := hs
+      have hx : (P i)[p] = Item.literal a :=
+        Option.some.inj (hitem.symm.trans (Interaction.literal_eq_some.1 ha))
+      change (δ.item (Sum.elim P Q) (survivor P Q A c r E q.1)).map _ = _
+      rw [survivor_selected P Q A c r E q]
+      have hb := Interaction.literal_eq_some.1 (hother q a ha)
+      change δ.item (Sum.elim P Q) ⟨(E q).1.val, r⟩ = _ at hb
+      rw [hb, hx]
+      have hm := hleafμ q a ha
+      change μ (slot (E q).1.val 0) = _ at hm
+      change some (Item.literal ⟨a.sign, f a.symbol, μ (slot (E q).1.val 0)⟩) =
+        some (Item.literal ⟨a.sign, f a.symbol, a.arg.rename (slot c)⟩)
+      rw [hm]
+    · rw [survivor_unselected P Q A c r E p hs, hitem]
+      have hf : portItem f (P i)[p] = (P i)[p] := by
+        generalize hx : (P i)[p] = x
+        cases x with
+        | term t => rfl
+        | literal a =>
+          have ha : δ.literal (Sum.elim P Q) ⟨c, p⟩ = some a :=
+            Interaction.literal_eq_some.2 (hitem.trans (congrArg some hx))
+          have hna : ¬ A a.symbol := fun hsel => hs ⟨a, ha, hsel⟩
+          have hm : Item.literal a ∈ P i := hx ▸ List.getElem_mem hp'
+          simp only [portItem, portLiteral, hfix a hm hna]
+      rw [hf]
+      exact congrArg some (hcentre (P i)[p])
+
 
 end SeriesAtOne
 end Contraction
