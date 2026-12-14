@@ -1,0 +1,6 @@
+steps=72000
+pruned=11034
+max_saved=120
+bound_terms=4000
+three_var_commutation_failures=12698
+PASS
