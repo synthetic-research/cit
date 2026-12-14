@@ -307,8 +307,6 @@ private theorem shape_endpoints (δ : Interaction ι) :
     (shape δ).endpoints = δ.endpoints.map flipOccurrence := by
   simp only [shape, Interaction.endpoints, List.flatMap_map, List.map_flatMap]
   congr 1
-  funext l
-  rfl
 
 private theorem shape_linked (δ : Interaction ι) (o o' : Occurrence) :
     (shape δ).Linked (flipOccurrence o) (flipOccurrence o') ↔ δ.Linked o o' := by
@@ -365,6 +363,7 @@ private theorem shape_classification (p : Symbol) (P : ι → Term Symbol × Ter
       hne (by simpa using congrArg flipOccurrence he)
   · intro j hj
     have hr := h.admissible.connected j (by simpa using hj)
+    clear hj
     induction hr with
     | refl => exact .refl _
     | tail _ ha ih =>
@@ -401,7 +400,7 @@ theorem classified (p : Symbol) (P : ι → Term Symbol × Term Symbol)
     rw [show w = (List.range δ.instances.length).map
         (fun j => (δ.instances[e.toFun j]?).getD i₀) from rfl,
       List.getElem?_map, List.getElem?_range hj, List.getElem?_eq_getElem he]
-    simp
+    simp only [Option.map_some, List.getElem?_eq_getElem he, Option.getD_some]
   refine ⟨w, hw, ⟨{
     toFun := e.toFun
     invFun := e.invFun
@@ -428,12 +427,14 @@ theorem classified (p : Symbol) (P : ι → Term Symbol × Term Symbol)
       apply Or.inl
       refine List.mem_map.mpr ⟨j, by simpa [hw] using hj, ?_⟩
       have he' := congrArg flipLink he
-      simpa [flipLink, flip_relabel, hw, flipOccurrence, flipPos, Occurrence.relabel] using he'
+      simp only [flipLink, flip_relabel, flipOccurrence_flip] at he'
+      simpa [hw, flipOccurrence, flipPos] using he'
     · obtain ⟨j, hj, he⟩ := List.mem_map.mp hh
       apply Or.inr
       refine List.mem_map.mpr ⟨j, by simpa [hw] using hj, ?_⟩
       have he' := congrArg flipLink he
-      simpa [flipLink, flip_relabel, hw, flipOccurrence, flipPos, Occurrence.relabel] using he'
+      simp only [flipLink, flip_relabel, flipOccurrence_flip] at he'
+      simpa [hw, flipOccurrence, flipPos] using he'
 
 /-- The representative can be chosen to have solvable local equations. -/
 theorem classified_local (p : Symbol) (P : ι → Term Symbol × Term Symbol)
