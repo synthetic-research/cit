@@ -110,6 +110,49 @@ theorem trace_indexed [Fintype X] [DecidableEq X] [Fintype I] [CommSemiring k]
   simp_rw [Fintype.prod_sum]
   exact Finset.sum_comm
 
+/-- A finite closed state assignment for a fixed indexed tuple. -/
+def Witness (E : I → X → X → Prop) {n : Nat} (w : Fin (n + 1) → I) :=
+  {q : Fin (n + 1) → X // ∀ j, E (w j) (q j) (q (next j))}
+
+open scoped Classical in
+private theorem pathProduct_eq [CommSemiring k]
+    (E : I → X → X → Prop) (weight : I → k) {n : Nat}
+    (w : Fin (n + 1) → I) (q : Fin (n + 1) → X) :
+    (∏ j : Fin (n + 1), if E (w j) (q j) (q (next j)) then weight (w j) else 0) =
+      if ∀ j, E (w j) (q j) (q (next j)) then ∏ j, weight (w j) else 0 := by
+  classical
+  by_cases h : ∀ j, E (w j) (q j) (q (next j))
+  · rw [ite_eq_left h]
+    exact Finset.prod_congr rfl fun j _ => ite_eq_left (h j)
+  · rw [ite_eq_right h]
+    obtain ⟨j, hj⟩ := not_forall.mp h
+    exact Finset.prod_eq_zero (Finset.mem_univ j) (ite_eq_right hj)
+
+/-- The trace is the sum of word weights times closed state-witness
+cardinalities. It is valid for general finite indexed graphs, without
+determinism or any assumption on the signs of weights. -/
+theorem trace_indexed_card [Fintype X] [DecidableEq X] [Fintype I] [CommSemiring k]
+    (E : I → X → X → Prop) (weight : I → k) (n : Nat) :
+    Matrix.trace (adjacency E weight ^ (n + 1)) =
+      ∑ w : Fin (n + 1) → I,
+        (Nat.card (Witness E w) : k) * ∏ j, weight (w j) := by
+  classical
+  rw [trace_indexed]
+  refine Finset.sum_congr rfl fun w _ => ?_
+  simp_rw [pathProduct_eq E weight]
+  let s := Finset.univ.filter fun q : Fin (n + 1) → X =>
+    ∀ j, E (w j) (q j) (q (next j))
+  have hcard : s.card = Nat.card (Witness E w) := by
+    let e : ↥s ≃ Witness E w :=
+      { toFun := fun q => ⟨q.val, (Finset.mem_filter.mp q.property).2⟩
+        invFun := fun q => ⟨q.val, Finset.mem_filter.mpr ⟨Finset.mem_univ _, q.property⟩⟩
+        left_inv := fun _ => Subtype.ext rfl
+        right_inv := fun _ => Subtype.ext rfl }
+    rw [← Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_coe]
+  rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
+  change (s.card : k) * (∏ j, weight (w j)) = _
+  rw [hcard]
+
 end Trace
 end CyclicWord
 end Contraction
