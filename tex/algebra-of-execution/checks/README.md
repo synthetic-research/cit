@@ -4,18 +4,26 @@ These scripts compute both sides of the main identities of *A Theory of
 Compositional Interaction II: The Algebra of Execution* on examples and
 random programmes, exactly, with rational coefficients. Appendix A of the
 paper describes them.
-They need Python 3 and its standard library only. There are three groups:
+They need Python 3 and its standard library only. There are four groups:
 
-- the checks C0 to C9 compute under closure, on the algebra of
-  configurations, for closure programmes;
+- the checks C0 to C9 compute under completeness, on the algebra of
+  configurations, for weighted plain programmes under completeness;
 - the checks L0 to L7, and the exact-conditions check, compute on labelled
   configurations, relative to a set of obligations;
 - the checks M1 to M4 compute on interactions, relative to obligations that
-  are fixed in every stage, for staging with multiplicities (Section 7.5 of
-  the paper).
+  are fixed in every stage, for staging with multiplicities (the subsection
+  "Staging adds multiplicities" of the paper);
+- the check Z1 computes cycle indices, for programmes with ground lists and
+  groups (the subsection "The cycle-index form").
 
-The check Z1 computes cycle indices, for programmes with ground lists and
-groups (Section 6.7 of the paper).
+The code, its comments and the tables it prints keep the names of an
+earlier draft of the paper: *closure* is completeness, an *item* is an
+expression, a *selection* is a set of executed symbols, `S(X)`, the
+*weighted image* of a programme `X`, is its series mu(X), a *residual
+programme* is an execution, *uncolouring* (`Unc_O`) is freezing, and
+`chi_k(G)` is the number of proper colourings of the graph `G` with `k`
+colours. The tables below are copied from the runs, so they keep these
+names.
 
 Run them from this folder:
 
@@ -44,15 +52,15 @@ The random generators have fixed seeds, so every run gives the same cases.
 
 | file | contents |
 | --- | --- |
-| `terms.py` | the code that both sides share: terms, literals and items; Robinson unification with the occurs check; the canonical form of configurations |
-| `tsalg.py` | the algebra side under closure: the graded configuration algebra, the contraction operator, the closure projection, exponential and logarithm, expectation and execution, the fusion bracket, the contraction flow, the augmentation |
-| `interactions.py` | the enumeration side under closure: the series of the weighted image of a residual programme, by listing interactions, sorting them into isomorphism classes and counting automorphisms by brute force |
+| `terms.py` | the code that both sides share: terms, literals and expressions; Robinson unification with the occurs check; the canonical form of configurations |
+| `tsalg.py` | the algebra side under completeness: the graded configuration algebra, the contraction operator, the completeness projection, exponential and logarithm, expectation and execution, the fusion bracket, the contraction flow, the augmentation |
+| `interactions.py` | the enumeration side under completeness: the series of an execution, by listing interactions, sorting them into isomorphism classes and counting automorphisms by brute force |
 | `checks.py` | runs the checks C0 to C8 and prints a table; it also holds the test-only code (a second unification algorithm, the brute-force canonical form, power series, determinants and graph walks) |
 | `complexity.py` | the check C9: for two clauses of degree 1 on one symbol, the coefficient of z^2 [ ] by both sides, against a count of the solvable permutations by backtracking, with its own unification, and against the closed forms (products of factorials, permanents, proper colourings) |
 | `mutations.py` | breaks one function at a time and records which of the checks C0 to C8 notice; a test of the checks, not part of them |
-| `labterms.py` | the code that both sides of the labelled checks share: labelled items and the canonical form of labelled configurations, complementarity and requirement |
+| `labterms.py` | the code that both sides of the labelled checks share: labelled expressions and the canonical form of labelled configurations, complementarity and requirement |
 | `labalg.py` | the algebra side relative to obligations: contraction, the requirement projection, expectation and execution, on top of the series arithmetic of `tsalg.py` |
-| `labinter.py` | the enumeration side relative to obligations: programmes with trivial groups and their obligations, the weighted image, the residual programme |
+| `labinter.py` | the enumeration side relative to obligations: programmes with trivial groups and their obligations, their series, their executions |
 | `labchecks.py` | runs the checks L0 to L7 and prints a table |
 | `reseed.py` | runs some of the checks L1 to L7 with every seed increased by a given offset |
 | `conditions.py` | the exact-conditions check: the identities T1 to T6 on random pools of labels that need not lie in the obligations |
@@ -77,25 +85,25 @@ from a list with a symmetry to its monomial.
 
 - `f^s` is `f^s(nil)`, and `f(t)` is the pair `(f, t)`.
 - A pair is unordered: one occurrence holds `f^+(t)`, the other `f^-(u)`,
-  with `f` in the selection. Inside a configuration the variables are
-  shared: the two ends of a pair are not renamed apart.
+  with `f` among the executed symbols. Inside a configuration the variables
+  are shared: the two ends of a pair are not renamed apart.
 - Isomorphisms of interactions are bijections between instances of the same
   index that keep positions and links. Links inside one instance are
   allowed.
 - The canonical form puts each connected factor in its least serialisation
-  over all orders of its items, with variables numbered in order of first
+  over all orders of its expressions, with variables numbered in order of first
   appearance, and sorts the factors.
-- A labelled item `(e | e')` has a value `e` and a label `e'`. Links are
+- A labelled expression `(e | e')` has a value `e` and a label `e'`. Links are
   formed on values, and requirement is read on labels: an occurrence is
   required on `B` relative to `O` when its label is a literal on `B`
   complementary to an element of `O`. Each label is put in its own
   canonical form and its variables are frozen into constants, so that the
   canonical form renames the values jointly and each label on its own.
 - The programmes of the enumeration side have trivial groups; their
-  obligations are their labels and a support. A residual programme, whose
-  clauses have the groups `Aut`, is listed with trivial groups and the
-  weights `w / |Aut|`, which gives the same series (the presentation
-  corollary of the paper).
+  obligations are their labels and a support. An execution, whose clauses
+  have the groups `Aut`, is listed with trivial groups and the weights
+  `w / |Aut|`, which gives the same series (the corollary "Presentation
+  invariance" of the paper).
 - In the checks M1 to M4 the obligations are fixed in every stage and need
   not contain the labels. A link is free when neither of its labels is
   required, and forced otherwise. A stage sums over all the accepted
@@ -107,8 +115,8 @@ from a list with a symmetry to its monomial.
   the product of m_f over its free links, where m_f is the number of stages
   that contain f.
 - In the check Z1 the lists are ground and labelled by themselves, so a
-  pair is admissible on the selection, and then solvable, exactly when it
-  holds f^+(t) and f^-(t) with f in the selection. A requirement set is
+  pair is admissible on the executed symbols, and then solvable, exactly
+  when it holds f^+(t) and f^-(t) with f among them. A requirement set is
   given by pairs (f, s) of a symbol and a sign, and contains f^s(t) for
   every t: it is the requirement of the obligations f^{-s}(x). A group is
   the list of the permutations of positions by which its elements act, one
@@ -158,7 +166,7 @@ Every check passes; the run took 525.7 s.
 
 Every comparison agrees; the run took 59.2 s. P2 and P3 are the paths with
 two and three vertices, K3 the triangle and K4 the complete graph on four
-vertices. With two colours the construction has one padding item per edge,
+vertices. With two colours the construction has one padding expression per edge,
 and the coefficient is the number of proper 2-colourings.
 
 | check | what | result | cases | seconds | note |
@@ -174,7 +182,7 @@ and the coefficient is the number of proper 2-colourings.
 
 ### Mutation tests
 
-Twelve changes to the code under closure, one at a time, each rerun on
+Twelve changes to the code under completeness, one at a time, each rerun on
 shortened versions of C0 to C8; every change is noticed. The run took
 320.0 s.
 
@@ -344,7 +352,7 @@ cases in which the prediction differs from execution on the union.
 
 `cycleindex.py 1 60 3` (0.1 s), `cycleindex.py 3 300 4` (1.9 s) and
 `cycleindex.py 4 100 5` (30.4 s). The first line of each run is the case
-[b+, b-] on b under closure, with the trivial group and with a kernel of
+[b+, b-] on b under completeness, with the trivial group and with a kernel of
 order 2: both sides give one class in each degree. In every random case the
 two sides agree; the last line counts the cases in which each of the two
 mutants of the algebra side fails, as it should in some.

@@ -84,7 +84,7 @@ C0 & The shared code under completeness. The canonical form against its
   solvable). & ---\\
 C1 & Theorem~\ref{thm:correspondence} and values computed by hand, on 6
   executions of small programmes, among them the loop $[\sy b^+(x),
-  \sy b^-(x)]$, whose execution on $\sy b$ is $-\log(1 - z) \, [\,]$; and
+  \sy b^-(x)]$, whose execution on $\sy b$ is $-\log(1 - z) \, \emptyconf$; and
   the augmentation of that execution. & 6\\
 C2 & Example~\ref{ex:witness} with $w = w_{\sy a} = w_{\sy d} = 1$, without
   and with the clause $\frac13 z \, [\sy b^+, \sy b^-]$: $S_{\{\sy b, \sy
@@ -124,7 +124,7 @@ C6 & Theorem~\ref{thm:flow}(3) and Corollary~\ref{cor:recursion} under
   completeness: $\cp_A \sum_k \Flow^{(k)} = S_A$, with $\Flow^{(k)} = \zs$
   beyond the bound on $k$, on 162 series, 130 of them with a nonzero fusion
   bracket $\fus{S}{S}_A$. & 5\\
-C7 & Section~\ref{sec:goi}. Two graphs: the coefficient of $[\,]$ is the
+C7 & Section~\ref{sec:goi}. Two graphs: the coefficient of $\emptyconf$ is the
   determinant of Corollary~\ref{cor:goi-det}, and the rest is $\enc(F \exe
   G)$, the alternating paths (Theorem~\ref{thm:goi-execution}), both
   computed without configurations. Three graphs, with loops at a shared
@@ -135,7 +135,7 @@ C8 & Corollary~\ref{cor:presentation}: a clause listed under two indices,
   once as a variant, with weights $w_1$ and $w_2$, gives the same series as
   the clause listed once with the weight $w_1 + w_2$ (62 cases). & 5\\
 C9 & Lemma~\ref{lem:two-clauses} and Theorem~\ref{thm:complexity}: the
-  coefficient of $z^2 \, [\,]$ for two clauses of degree $1$ on $\sy c$, by
+  coefficient of $z^2 \, \emptyconf$ for two clauses of degree $1$ on $\sy c$, by
   both sides, with no other term up to $z^2$ and no class with a nontrivial
   automorphism, against the count of solvable permutations and the closed
   forms. All four agree on 200 random ground cases (110 nonzero), on 120
@@ -264,7 +264,7 @@ Check & Claim and cases & Degree\\
 \midrule
 M1 & Example~\ref{ex:wire}: the clause $[\sy c^+(x), \sy c^-(x)]$,
   labelled by itself, relative to $O = \emptyset$, executed in $n = 1$, $2$
-  and $3$ stages on $\sy c$: the coefficients of $z^k \, [\,]$ are $n^k /
+  and $3$ stages on $\sy c$: the coefficients of $z^k \, \emptyconf$ are $n^k /
   k$, those of $-\log(1 - n z)$. & 5\\
 M2 & The stagings behind Corollary~\ref{cor:free-links}: on a fixed set of
   instances, every interaction accepted on $A \cup B$ is the union of
@@ -326,9 +326,10 @@ law of L2 fails in 172 of 2000 random cases and the tower of L3 in 6 of 111;
 the example shown for the tower is the smallest instance of
 Section~\ref{sec:two-routes}, $B = B' = \{\sy c\}$, $O = \emptyset$ and
 $z [\lab{\sy c^+}{\sy c^+}, \lab{\sy c^-}{\sy c^-}]$, where two stages give
-the term $2 z [\,]$ and one stage $z [\,]$. Without (W1) the first identity
-of L6 fails, and a systematic search finds as its smallest failure the
-example after Proposition~\ref{prop:uncolouring}. In L7 a search over small
+the term $2 z \emptyconf$ and one stage $z \emptyconf$. On lists that
+violate (W1), the first identity of L6 fails, and a systematic search finds
+as its smallest failure the list shown after
+Proposition~\ref{prop:uncolouring}. In L7 a search over small
 programmes finds the smallest failures of
 Theorem~\ref{thm:weighted-staging} in two variants: when $X_A$ drops the
 support of $X$, it finds the example after Example~\ref{ex:privacy}; when

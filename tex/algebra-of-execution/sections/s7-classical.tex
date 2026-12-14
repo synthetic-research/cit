@@ -45,7 +45,7 @@ interactions are the \emph{$k$-cycles}, $k \ge 1$: $k$ instances $u_1,
 indices modulo $k$ (Figure~\ref{classical:fig-loop}). Each has the empty
 residual, and its automorphisms are its $k$ rotations. Hence
 \begin{leftdisplay}
-S_{\sy b} = \sum_{k \ge 1} \frac{z^k}{k} \, [\,] = -\log(1 - z) \, [\,].
+S_{\sy b} = \sum_{k \ge 1} \frac{z^k}{k} \, \emptyconf = -\log(1 - z) \, \emptyconf.
 \end{leftdisplay}
 \end{example}
 
@@ -66,7 +66,7 @@ S_{\sy b} = \sum_{k \ge 1} \frac{z^k}{k} \, [\,] = -\log(1 - z) \, [\,].
   node[ts colour, below] {$\sy b$} (u1.two south);
 \draw[ts arrow] ($(u3.east)+(5mm,0)$) --
   node[ts colour, above] {on $\sy b$} ++(14mm,0) coordinate (out);
-\node[anchor=west] (E) at ($(out)+(3mm,0)$) {$[\,]$};
+\node[anchor=west] (E) at ($(out)+(3mm,0)$) {$\emptyconf$};
 \node[ts note, anchor=west] at ($(E.east)+(4mm,0)$)
   {rotations: $\mathbb{Z}/3$\\ weight $z^3/3$};
 \end{tikzpicture}
@@ -345,7 +345,7 @@ $\log\det(1 - \Omega_{AA})$ are well defined.
 For a series of edges $S$ (Definition~\ref{def:goi-edges}) and a set of
 symbols $A$,
 \begin{leftdisplay}
-S_A &= -\log\det(1 - \Omega_{AA}) \, [\,]
+S_A &= -\log\det(1 - \Omega_{AA}) \, \emptyconf
   + \sum_{\lambda, \lambda' \in U_\partial} \Omega^\partial_{\lambda
   \lambda'} \, [\lambda^-, \lambda'^+],\\
 \Omega^\partial &:= \Omega_{\partial\partial}
@@ -371,7 +371,7 @@ following two kinds: its instances can be numbered $u_1, \dots, u_k$, with
 clauses $c_1, \dots, c_k$, so that its links, all at locations on $A$, are
 \begin{leftdisplay}
 &\text{a cycle:} && \{\text{head of } u_j,\ \text{tail of }
-  u_{j+1}\} \quad (j \in \mathbb{Z}/k), && r(\Gamma) = [\,],\\
+  u_{j+1}\} \quad (j \in \mathbb{Z}/k), && r(\Gamma) = \emptyconf,\\
 &\text{a path:} && \{\text{head of } u_j,\ \text{tail of }
   u_{j+1}\} \quad (1 \le j < k), && r(\Gamma) = [\lambda^-,
   \lambda'^+],
@@ -395,7 +395,7 @@ cyclic group of order $d$, as for the walks above. So the classes of cycles
 with $k$ instances are the orbits of the rotations on the closed sequences
 of $k$ clauses through $U_A$, the groupoid weight of a class is $1/k$ times
 the sum of the weights of its sequences, and the cycles contribute
-$\trace(\Omega_{AA}^k)/k$ times $[\,]$. The paths from $\lambda$ to
+$\trace(\Omega_{AA}^k)/k$ times $\emptyconf$. The paths from $\lambda$ to
 $\lambda'$ with $k \ge 2$ instances contribute the entry of $\Omega_{\partial
 A} \Omega_{AA}^{k-2} \Omega_{A\partial}$ at $(\lambda, \lambda')$, times
 $[\lambda^-, \lambda'^+]$. The proofs are in
@@ -410,7 +410,7 @@ S = z \bigl(w_1 [\sy a^-, \sy b^+] + w_2 [\sy b^-, \sy a^+]
 the executed block is $\Omega_{AA} = z \bigl(\begin{smallmatrix} 0 & w_1\\
 w_2 & 0 \end{smallmatrix}\bigr)$, and
 \begin{leftdisplay}
-S_A = -\log\bigl(1 - z^2 w_1 w_2\bigr) \, [\,]
+S_A = -\log\bigl(1 - z^2 w_1 w_2\bigr) \, \emptyconf
   + \frac{z^3 \, w_3 w_1 w_4}{1 - z^2 w_1 w_2} \, [\sy c^-, \sy d^+].
 \end{leftdisplay}
 The cycle that goes $n$ times around $\sy a$ and $\sy b$ has $n$
@@ -452,7 +452,7 @@ before it leaves, with the weight $z^{3 + 2n} w_3 w_1 (w_2 w_1)^n w_4$
 \draw[ts arrow] ($(c2.east)+(22mm,0)$) --
   node[ts colour, above] {on $\{\sy a, \sy b\}$} ++(16mm,0)
   coordinate (out2);
-\node[anchor=west] (r2) at ($(out2)+(3mm,0)$) {$[\,]$};
+\node[anchor=west] (r2) at ($(out2)+(3mm,0)$) {$\emptyconf$};
 \node[ts note, anchor=west] at ($(r2.east)+(3mm,0)$)
   {weight $z^2 w_1 w_2$};
 \end{tikzpicture}
@@ -675,7 +675,7 @@ reads off Seiller's two operations.
 For an encoding of a set $\mathfrak{D}$ of graded graphs without triple
 vertices, and $G \ne H$ in $\mathfrak{D}$,
 \begin{leftdisplay}
-\bigl(\enc G + \enc H\bigr)_{A_{GH}} = \sm GH_z \, [\,] + \enc(G \exe H),
+\bigl(\enc G + \enc H\bigr)_{A_{GH}} = \sm GH_z \, \emptyconf + \enc(G \exe H),
 \end{leftdisplay}
 with $G \exe H$ encoded by the inherited symbols. An edge $\xi$ of $G \exe
 H$ is then $\langle \xi \rangle = [f_\xi^-, g_\xi^+]$, with $f_\xi$ the tail
@@ -697,17 +697,17 @@ contributes $\sum_d \omega(\nu)^d / d = -\log(1 - \omega(\nu))$, and the
 determinant is the measurement.
 
 \paragraph{Projects.}\label{cor:goi-projects}
-A wager is a clause $[\,]$ of degree one, which execution lets through.
-Encode a project $\proj f = (a, F)$ as $\enc \proj f := a z \, [\,] + \enc
+A wager is a clause $\emptyconf$ of degree one, which execution lets through.
+Encode a project $\proj f = (a, F)$ as $\enc \proj f := a z \, \emptyconf + \enc
 F$. For projects $\proj f = (a, F)$ and $\proj g = (b, G)$ with graded
 graphs, and an encoding of $\{F, G\}$,
 \begin{leftdisplay}
 \bigl(\enc \proj f + \enc \proj g\bigr)_{A_{FG}}
-  = \bigl((a + b) \, z + \sm FG_z\bigr) \, [\,] + \enc(F \exe G),
+  = \bigl((a + b) \, z + \sm FG_z\bigr) \, \emptyconf + \enc(F \exe G),
 \end{leftdisplay}
-by Corollary~\ref{cor:independent}(3), since the clause $(a + b) z \, [\,]$
+by Corollary~\ref{cor:independent}(3), since the clause $(a + b) z \, \emptyconf$
 has no literal, and Theorem~\ref{thm:goi-execution}. For graphs in
-Seiller's sense, graded as above, the coefficient of $[\,]$ has the value
+Seiller's sense, graded as above, the coefficient of $\emptyconf$ has the value
 $\sm{\proj f}{\proj g}$ at $1$, and the coefficient of the edge from $v$ to
 $v'$ has as value the weight of that edge in the merged graph of $F \exe G$
 (Lemma~\ref{lem:goi-graded}, Defs.~3, 19 and~24): when $\sm{\proj f}{\proj
@@ -748,11 +748,11 @@ For graded graphs $F$, $G$ and $H$ with $V(F) \cap V(G) \cap V(H) =
 and $A := A_{FG} \cup A_{GH} \cup A_{HF}$,
 \begin{leftdisplay}
 S_A
-  &= \bigl(\sm FG_z + \sm{F \exe G}{H}_z\bigr) \, [\,]
+  &= \bigl(\sm FG_z + \sm{F \exe G}{H}_z\bigr) \, \emptyconf
      + \enc\bigl((F \exe G) \exe H\bigr)\\
-  &= \bigl(\sm GH_z + \sm{G \exe H}{F}_z\bigr) \, [\,]
+  &= \bigl(\sm GH_z + \sm{G \exe H}{F}_z\bigr) \, \emptyconf
      + \enc\bigl((G \exe H) \exe F\bigr)\\
-  &= \bigl(\sm HF_z + \sm{H \exe F}{G}_z\bigr) \, [\,]
+  &= \bigl(\sm HF_z + \sm{H \exe F}{G}_z\bigr) \, \emptyconf
      + \enc\bigl((H \exe F) \exe G\bigr),
 \end{leftdisplay}
 with the inherited symbols. Hence the \emph{trefoil identity}
@@ -773,7 +773,7 @@ Corollary~\ref{cor:independent}(3) and Lemma~\ref{lem:goi-inherited},
 \begin{leftdisplay}
 S_A
   &= \bigl((\enc F + \enc G)_{A_{FG}} + \enc H\bigr)_{A_{FH} \cup A_{GH}}\\
-  &= \sm FG_z \, [\,]
+  &= \sm FG_z \, \emptyconf
      + \bigl(\enc(F \exe G) + \enc H\bigr)_{A_{(F \exe G) H}},
 \end{leftdisplay}
 and Theorem~\ref{thm:goi-execution} in $\mathfrak{D}_{FG}$ gives the first
@@ -781,7 +781,7 @@ line. Staging in the other two orders gives the others. In each iterated
 graph execution a vertex $v$ lies in exactly one graph $h(v)$ of
 $\{F, G, H\}$, and its inherited symbols are $v_{\outside\, h(v)}$ for tails
 and $v_{h(v) \outside}$ for heads, whatever the order. So the three
-encodings use the same symbols, and none contains $[\,]$; compare the
+encodings use the same symbols, and none contains $\emptyconf$; compare the
 coefficients. At $z = 1$ all coefficients are nonnegative, and
 Lemma~\ref{lem:goi-graded} applies.
 \end{proof}
@@ -884,9 +884,9 @@ alternating 1-circuit $\nu$, with its powers $\nu^d$ & classes of cycles,
   with $d$ automorphisms & Thm~\ref{thm:goi-execution}\\
 graph execution $G \exe H$ & boundary part of $(\enc G + \enc
   H)_{A_{GH}}$ & Thm~\ref{thm:goi-execution}\\
-measurement $\sm GH$ & coefficient of $[\,]$, at $z = 1$ &
+measurement $\sm GH$ & coefficient of $\emptyconf$, at $z = 1$ &
   Thm~\ref{thm:goi-execution}\\
-wager; cut of projects & the clause $[\,]$ of degree $1$; execution on
+wager; cut of projects & the clause $\emptyconf$ of degree $1$; execution on
   $A_{FG}$ & Sec.~\ref{sec:goi-ig}\\
 orthogonality & augmentation neither $0$ nor $\infty$ at $z = 1$ &
   Sec.~\ref{sec:goi-ig}\\
@@ -1040,7 +1040,7 @@ $[\sy b^+, \sy b^-, \sy b^+, \sy b^-]$: each $\sy b^+$ is linked to the
 $\sy b^-$ beside it, or to the other one. Each has one instance and two
 links, so cycle rank $2$, and the clause has a trivial group; for $S = wz \,
 [\sy b^+, \sy b^-, \sy b^+, \sy b^-]$ they contribute $2 w \hbar^2 z \,
-[\,]$ to $S^\hbar_{\sy b}$.}
+\emptyconf$ to $S^\hbar_{\sy b}$.}
 \label{classical:fig-loops}
 \end{figure}
 
@@ -1131,7 +1131,7 @@ Under completeness, for a series of edges $S$ and a set of symbols $A$,
 \begin{leftdisplay}
 S^\hbar_A = \sum_{\lambda, \lambda' \in U_\partial}
   \Omega^\partial_{\lambda\lambda'} \, [\lambda^-, \lambda'^+]
-  + \hbar \, \bigl(-\log\det(1 - \Omega_{AA})\bigr) \, [\,].
+  + \hbar \, \bigl(-\log\det(1 - \Omega_{AA})\bigr) \, \emptyconf.
 \end{leftdisplay}
 In the terms of perturbation theory, the execution formula is the tree level
 of the execution and the determinant its one-loop part, and there is no
@@ -1142,7 +1142,7 @@ $0$, and the cycles have cycle rank $1$.
 
 \begin{proof}
 An edge $[\lambda^-, \lambda'^+]$ has one positive literal, so $\Theta$
-fixes it and fixes $S$, while $\Theta^{-1}([\,]) = \hbar \, [\,]$. By
+fixes it and fixes $S$, while $\Theta^{-1}(\emptyconf) = \hbar \, \emptyconf$. By
 Lemma~\ref{lem:rescaling} on $\Alg$, $S^\hbar_A = \Theta^{-1}(S_A)$, and
 Theorem~\ref{thm:goi-det} gives the formula. A path of $k$ instances has
 $k - 1$ links, and a cycle of $k$ instances has $k$ links, so their cycle

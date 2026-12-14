@@ -14,7 +14,7 @@ is solvable exactly when each link joins two occurrences at one location
 the head of $u$ is linked to the tail of $u'$. Each occurrence lies in at
 most one link, so $\to$ is a partial injection whose arrows are the links;
 since $\Gamma$ is connected, it is one cycle or one maximal chain $u_1 \to
-\dots \to u_k$. A cycle links every occurrence, and its residual is $[\,]$.
+\dots \to u_k$. A cycle links every occurrence, and its residual is $\emptyconf$.
 A chain leaves exactly the tail of $u_1$ and the head of $u_k$, which are
 not on $A$ since $\Gamma$ is complete; the unifier is the identity, and the
 residual is $[\lambda^-, \lambda'^+]$.
@@ -46,7 +46,7 @@ $(n_j, [\lambda_j^-, \lambda_{j+1}^+])_{j \in \mathbb{Z}/k}$ with all
 $\lambda_j \in U_A$. By the lemma their classes are the orbits of the
 rotations, and $\lvert\Aut\Gamma\rvert$ is the order of a stabiliser, $k$
 divided by the size of the orbit. So they contribute $1/k$ times the sum
-over all such sequences, which is $\trace(\Omega_{AA}^k)/k$ times $[\,]$.
+over all such sequences, which is $\trace(\Omega_{AA}^k)/k$ times $\emptyconf$.
 \emph{Paths.} The classes of paths with $k$ instances from $\lambda$ to
 $\lambda'$ are the sequences $(n_j, [\lambda_j^-, \lambda_{j+1}^+])_{1 \le j
 \le k}$ with $\lambda_1 = \lambda$, $\lambda_{k+1} = \lambda'$ and
