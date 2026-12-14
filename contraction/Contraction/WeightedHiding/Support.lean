@@ -251,4 +251,52 @@ theorem weightedValueExecution_centre {ι : Type u} {Symbol : Type v}
   obtain ⟨b, hb, hba⟩ := (hsupport i hi).2 a ha (hprivate _ hw)
   exact hR b hb (hba.symm ▸ hw)
 
+
+/-- Full support makes every selected label linkable. In particular,
+an isolated selected constant wire cannot be accepted merely because
+there is no matching clause in the supplied programme. -/
+theorem linkable_of_full_support {ι : Type u} {Symbol : Type v}
+    (X : EnrichedObject ι Symbol) (A : Symbol → Prop)
+    (hfull : ∀ a : Literal Symbol, X.support a)
+    (a : Literal Symbol) (ha : A a.symbol) : X.Linkable A a := by
+  refine ⟨ha, { a with sign := a.sign.flip }, Or.inr (hfull _), ?_⟩
+  exact ⟨fun he => Sign.flip_ne a.sign he.symm, rfl, Term.var, Term.var, rfl⟩
+
+/-- With full support, enriched completeness is precisely the
+requirement that every selected label be linked. For self-labelled
+source clauses this is the closure convention of Part III. -/
+theorem complete_iff_all_selected_labels {ι : Type u} {Symbol : Type v}
+    (X : EnrichedObject ι Symbol) (A : Symbol → Prop)
+    (hfull : ∀ a : Literal Symbol, X.support a)
+    (δ : TranscendentalSyntax.Interaction ι) :
+    X.Complete A δ ↔
+      ∀ o a, δ.literal X.labels o = some a →
+        A a.symbol → o ∈ δ.endpoints := by
+  constructor
+  · intro h o a ho ha
+    exact h o a ho (linkable_of_full_support X A hfull a ha)
+  · intro h o a ho ha
+    exact h o a ho ha.1
+
+/-- Source reflection in the full-selection regime. The selected
+literal on every noncentre source need not have any partner among
+the actual clauses; full closure alone forces the link. -/
+theorem weightedValueExecution_centre_full_support {ι : Type u} {Symbol : Type v}
+    [DecidableEq Symbol] (X : EnrichedObject ι Symbol) (w : ι → ℝ≥0∞)
+    (A W : Symbol → Prop) (R : Clause Symbol) (centre : ι → Prop)
+    (s : Sign) (hfull : ∀ a : Literal Symbol, X.support a)
+    (hselected : ∀ i, ¬ centre i →
+      ∃ a : Literal Symbol, Item.literal a ∈ X.labels i ∧ A a.symbol)
+    (hsign : ∀ i, ¬ centre i → ∀ a : Literal Symbol,
+      Item.literal a ∈ X.labels i → A a.symbol → a.sign = s)
+    (hprivate : ∀ b, W b → ¬ A b)
+    (hR : ∀ b : Literal Symbol, Item.literal b ∈ R → ¬ W b.symbol)
+    (h : weightedValueExecution X w A R ≠ 0) :
+    ∃ i, centre i ∧ w i ≠ 0 ∧
+      ∀ a : Literal Symbol, Item.literal a ∈ X.values i → ¬ W a.symbol := by
+  apply weightedValueExecution_centre X w A W R centre s _ hsign hprivate hR h
+  intro i hi
+  obtain ⟨a, ha, hA⟩ := hselected i hi
+  exact ⟨a, ha, linkable_of_full_support X A hfull a hA⟩
+
 end Contraction
