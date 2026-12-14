@@ -198,7 +198,7 @@ end ValueStaging
 
 section CanonicalStaging
 
-variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u}
+variable {Symbol : Type v} {ι κ : Type u}
 
 /-- Presenting two families side by side adds their series. -/
 theorem present_sum (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
@@ -222,7 +222,24 @@ theorem present_sum (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
     (∑' i : {i : ι // Configuration.mk (P i) = C}, w i.1) +
     (∑' j : {j : κ // Configuration.mk (Q j) = C}, z j.1)
   rw [← e.tsum_eq (fun s : {s : ι ⊕ κ // Configuration.mk (Sum.elim P Q s) = C} =>
-    Sum.elim w z s.1), ENNReal.tsum_sum]
+    Sum.elim w z s.1)]
+  let I : Bool → Type u := fun b => if b then
+    {j : κ // Configuration.mk (Q j) = C} else
+    {i : ι // Configuration.mk (P i) = C}
+  let d : (Σ b, I b) ≃
+      ({i : ι // Configuration.mk (P i) = C} ⊕
+        {j : κ // Configuration.mk (Q j) = C}) :=
+    { toFun := fun s => match s with
+        | ⟨false, i⟩ => .inl i
+        | ⟨true, j⟩ => .inr j
+      invFun := fun s => match s with
+        | .inl i => ⟨false, i⟩
+        | .inr j => ⟨true, j⟩
+      left_inv := fun s => by rcases s with ⟨b, i⟩; cases b <;> rfl
+      right_inv := fun s => by cases s <;> rfl }
+  rw [← d.tsum_eq (fun s => Sum.elim w z (e s).1),
+    ENNReal.tsum_sigma', tsum_fintype]
+  simp [Finset.sum_bool, d, e, I, add_comm]
 
 /-- Zero-weight clauses can be replaced freely in a presentation. -/
 theorem present_congr_of_ne_zero (P Q : ι → Clause Symbol)
@@ -256,7 +273,7 @@ theorem fullEmbed_values (P : ι → Clause Symbol) : (fullEmbed P).values = P :
 
 /-- The aggregate series presented by a weighted enriched hiding is
 the native execution series when the original object has full support. -/
-theorem present_hide (X : EnrichedObject ι Symbol) (A : Symbol → Prop)
+theorem present_hide [DecidableEq Symbol] (X : EnrichedObject ι Symbol) (A : Symbol → Prop)
     (hfull : ∀ a : Literal Symbol, X.support a) (w : ι → ℝ≥0∞) :
     present (X.hide A).values (hiddenWeight X w A) = executeIndexed X.values w A := by
   funext C
@@ -276,7 +293,7 @@ theorem present_hide (X : EnrichedObject ι Symbol) (A : Symbol → Prop)
 
 /-- Native staging, first for a context presented without selected
 literals. The enriched context itself has no additional support. -/
-theorem execute_staging_present (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
+theorem execute_staging_present [DecidableEq Symbol] (P : ι → Clause Symbol) (Q : κ → Clause Symbol)
     (w : ι → ℝ≥0∞) (z : κ → ℝ≥0∞) (A B : Symbol → Prop)
     (hAB : ∀ s, A s → B s)
     (hQ : ∀ j a, Item.literal a ∈ Q j → ¬ A a.symbol) :
@@ -317,7 +334,7 @@ def AvoidsSelection (T : SeriesAtOne Symbol) (A : Symbol → Prop) : Prop :=
 /-- **Canonical staging at one.** No finite support or finite weight
 restriction. Zero-weight sources in the context are replaced by the
 empty clause before applying the indexed staging theorem. -/
-theorem execute_staging (S T : SeriesAtOne Symbol) (A B : Symbol → Prop)
+theorem execute_staging [DecidableEq Symbol] (S T : SeriesAtOne Symbol) (A B : Symbol → Prop)
     (hAB : ∀ s, A s → B s) (hT : AvoidsSelection T A) :
     execute (T + execute S A) B = execute (T + S) B := by
   classical
