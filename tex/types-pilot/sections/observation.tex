@@ -27,11 +27,10 @@ So $x_1$ tells $u$ from its instance $u_0$, and $x$ does not
 only their symbols.
 \end{example}
 
-Whether $x_1$ separates them also depends on how the outcome is read: a
-reading that accepts $\emptyconf$ and rejects the empty series $\zs$ does,
-and one that asks only whether the total weight is finite does not. This
-section makes the outcome of a test a single object, and asks what each
-reading of it keeps.
+Whether $x_1$ separates them depends on how the outcome is read: a
+reading that accepts $\emptyconf$ and rejects the empty series $\zs$
+does, and one that asks only whether the total weight is finite does not.
+This section asks what each reading keeps.
 
 \begin{figure}[ht]
 \centering
@@ -105,8 +104,7 @@ $\emptyconf$ in ours \compII. In Hyland and Schalk's words,
 an orthogonality given by a focus is \emph{focussed}
 \cite[Ex.~5.1(2)]{HylandSchalk2003}; the word has nothing to do with
 focusing in proof search. In Example~\ref{ex:one-symbol}, $x_1$ separates
-$u$ from $u_0$ at $\Fone$, $\FGoI$, $\Fset$ and $\Fe$, which accept
-$\emptyconf$ and reject $\zs$, and not at $\Ffin$, which accepts both.
+$u$ from $u_0$ at each of the five foci except $\Ffin$.
 
 \paragraph{Predicates.} A predicate $U$ on the points of $R$ says of each
 point $u$ whether it satisfies $U$, written $U(u)$, as a focus does of
@@ -150,8 +148,7 @@ $\tau$ on $R$ is
 \]
 with $\aug$ acting on each coefficient. For programmes, it adds up the
 weights of the classes of accepted interactions of $P + T$ on $R$, each
-with the factor $z^{\deg\Gamma}$, and its value at $z = 1$ is
-$\aug\bigl((\mu(P)(1) + \mu(T)(1))_R\bigr)$.
+with the factor $z^{\deg\Gamma}$.
 
 \begin{proposition}[Counts and the measurement]\label{prop:tests}
 Let $P$ and $T$ be finite programmes with degrees and weights $1$,
@@ -234,11 +231,7 @@ holds, and $x \perp^{\rts} u$ fails, as the roots $[\sy r(y)]$ of $u + x$
 are not the outcome. Some foci, on the other hand, read more than the
 augmentation: on $I$, the tests $\emptyconf$ and $[\nil]$ meet the point
 $\zs$ in outcomes of augmentation $1$, and $\emptyconf$ passes $\FGoI$,
-$\Fset$ and $\Fe$, while $[\nil]$ passes none. Finally, staging gives
-$\meas{R}{\sigma_Q}{\tau} = \meas{Q \cup R}{\sigma}{\tau}$ when no literal
-of $\tau$ has its symbol in $Q$, so the tests against a staged series need
-no condition on automorphisms; the companion paper \compI\ gives the
-corresponding statement on counts.
+$\Fset$ and $\Fe$, while $[\nil]$ passes none.
 
 % ---------------------------------------------------------------------------
 \subsection{Polars and closure}\label{sec:polars}
@@ -282,10 +275,8 @@ tests.
 \end{lemma}
 % status: by hand, proof in the paper
 
-These are the facts of any Galois connection (Appendix~\ref{app:polars}):
-(1) holds because both sides say that every point satisfying $U$ passes
-every test satisfying $X$, and the rest follows from~(1). A join can be
-larger than the ``or'' of its arguments
+These are the facts of any Galois connection (Appendix~\ref{app:polars}).
+A join can be larger than the ``or'' of its arguments
 (Proposition~\ref{prop:closed-scalars}(3)).
 
 Polars move along morphisms by one rule. A morphism $f \colon R \to S$
@@ -309,11 +300,10 @@ and if $X$ is closed and $Y \circ f \le X$, then $\cl(Y) \circ f \le X$.
 \end{lemma}
 % status: by hand, proof in the paper
 
-The identity is associativity in $\Prog$, and both sides of (T) say that
-$u \perp y \circ f$ whenever $U(u)$ and $Y(y)$; (T$'$) follows from (T)
-and Lemma~\ref{lem:polars}(2) (Appendix~\ref{app:transfer}). By staging,
-both sides of the identity are the scalar $(u + f + y)_{R \cup S}$:
-transfer is staging seen through a focus.
+By staging, both sides of the identity are the scalar $(u + f + y)_{R
+\cup S}$: transfer is staging seen through a focus. Both sides of (T) say
+that $u \perp y \circ f$ whenever $U(u)$ and $Y(y)$, and (T$'$) follows
+from (T) and Lemma~\ref{lem:polars}(2) (Appendix~\ref{app:transfer}).
 
 Which closed predicate do sums of points generate? For predicates $U$ on
 the points of $R$ and $V$ on those of $S$, the predicate $U + V$ on the

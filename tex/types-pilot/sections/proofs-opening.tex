@@ -1,0 +1,245 @@
+% ===========================================================================
+\section{Proofs as uniform points}\label{sec:proofs}
+% ===========================================================================
+
+A proof of a formula should give a point of its type in every
+interpretation of its atoms. Is every series that is a point in every
+interpretation the series of a proof? For \intv\ and \tgt\ types the
+answer is no at some foci, for a simple reason: what the observation
+forgets, these types cannot tell apart. At a focus determined by the
+augmentation, a test does not see plain terms, and the points of these
+types form closed predicates; so a proof with a plain term added is a
+point in every interpretation (Theorem~\ref{thm:plain-terms}).
+
+A \emph{formula} is built from atoms $\alpha, \beta, \dots$ and their duals
+$\alpha^*, \beta^*, \dots$ with $\tp$ and $\tm$, without units; duals of
+formulas are given by the De Morgan laws, and a sequent is the par of its
+formulas. The \emph{leaves} of a formula are the occurrences of atoms and
+duals in it, and its interface has a symbol $\sy a_i$ for each leaf $i$,
+with the sign $+$ if the leaf is an atom and $-$ if it is a dual.
+
+\begin{definition}[Uniform points]\label{def:uniform}
+Fix a focus and one of the three kinds: \compat, \intv\ or \tgt\ types.
+An \emph{interpretation} assigns to each atom a type of this kind on the
+interface $\{\sy a\}$ with the sign $+$. A leaf $\alpha$ then stands for
+the type of $\alpha$, and a leaf $\alpha^*$ for its dual, with $\sy a$
+relabelled to the symbol of the leaf; a formula stands for the type that
+the connectives of this kind build from its leaves. A \emph{uniform point}
+of a formula is a series that is a point of its type in every
+interpretation.
+\end{definition}
+
+A \emph{linking} of a formula pairs each leaf $\alpha$ with a leaf
+$\alpha^*$ of the same atom, and its series is the sum of the wires $[\sy
+a_i^+(y), \sy a_j^-(y)]$ of its pairs. A \emph{switching graph} of the
+linking is the syntax tree of the formula, with the edge to one of the two
+premises of each par removed, and an edge for each pair. The linking is a
+\emph{proof net} when every switching graph is a tree, and a \emph{mix
+net} when every switching graph is a forest. By Danos and
+Regnier's theorem the proof nets are the linkings given by proofs
+\cite{DanosRegnier1989}, and by Fleury and Retor\'e's theorem the mix nets
+are those given by proofs with the mix rule \cite{FleuryRetore1994}. We
+write $w$ for the wire $[\sy a_1^-(y), \sy a_2^+(y)]$ of $\alpha^* \tm
+\alpha$, the series of its only linking, and $D := (\alpha \tp \alpha^*)
+\tp (\beta \tp \beta^*)$.
+
+\begin{proposition}[Uniform points of intervals]\label{prop:uniform}
+Fix a focus.
+\begin{enumerate}
+\item For \intv\ types, and for \tgt\ types, the uniform points of a
+  formula form a closed predicate. So if $u$ is a uniform point and
+  $\pol\eqto{u} \le \pol\eqto{u'}$, then $u'$ is a uniform point.
+\item Every uniform point for \intv\ types is a uniform point for \tgt\
+  types. For $\alpha^* \tm \beta$, with $\alpha \ne \beta$, and for
+  $\alpha^* \tm \alpha$, the two kinds have the same uniform points.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) In each interpretation, the formula stands for an \intv\ type, whose
+points form a closed predicate; the uniform points are their meet over all
+interpretations, which is closed (Lemma~\ref{lem:polars}(4)). If $K$ is
+closed and $K(u)$, then $\pol(K) \le \pol\eqto{u} \le \pol\eqto{u'}$, so
+$u'$ satisfies $\cl\eqto{u'} \le \cl(K) = K$. (2) An interpretation by
+\tgt\ types is one by \intv\ types, with the same type for the formula,
+as $\iota$ preserves the connectives
+(Theorem~\ref{thm:interval-formulas}(3)). Conversely, let $f$ be a
+uniform point of $\alpha^* \tm \beta$ for \tgt\ types, and let $A =
+\ival{U}{U'}$ and $B = \ival{V}{V'}$ interpret $\alpha$ and $\beta$, with
+$B = A$ if $\beta = \alpha$. Then $f$ is a point of $(\lowf A)^* \tm
+\lowf B$ and of $(\upf A)^* \tm \upf B$, so $f \circ U \le V$ and $f
+\circ U' \le V'$, which make it a point of $A^* \tm B$
+(Theorem~\ref{thm:interval-formulas}(2)).
+\end{proof}
+
+\begin{lemma}[Proof nets are uniform]\label{lem:nets-uniform}
+At every focus, the series of a proof net of a formula is a uniform point
+for \intv\ types, hence for \tgt\ types. If $\foc$ is closed under
+addition, as $\Ffin$, $\FGoI$ and $\Fset$ are, so is the series of a mix
+net.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{app:nets-uniform}) follows a proof of the
+formula: an axiom gives a wire, a point of $A^* \tm A$; a tensor rule
+tensors two maps; and the sum of two points that the mix rule forms
+passes the tests of the par when $\foc$ is closed under addition.
+
+\begin{theorem}[Plain terms]\label{thm:plain-terms}
+Let the focus be determined by the augmentation
+(Section~\ref{sec:measurement}), as $\Ffin$ and $\Fone$ are. With \intv\
+types and with \tgt\ types, for every formula that
+has a proof net, the series of a proof net with a plain term, such as
+$\nil$, added to one of its wires is a uniform point, and it is not the
+series of a linking. So neither kind characterises the proofs at such a
+focus.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $u'$ be obtained from a point $u$ by adding a plain term to the
+configuration of one index of a programme that presents $u$, and compute
+$x \circ u$ with this programme, as rule (X1) allows. The instances of the
+changed index keep their literals, so the interactions before and after
+the change correspond, with the same links, equations, weights and
+automorphisms; only residuals change, and the augmentation of an
+execution does not depend on them. So $\aug(x \circ u') = \aug(x \circ
+u)$ for every test $x$, and $\pol\eqto{u} = \pol\eqto{u'}$. The series
+of a proof net is a uniform point (Lemma~\ref{lem:nets-uniform}), so the
+series with the plain term is one (Proposition~\ref{prop:uniform}(1)). A
+wire has no plain term.
+\end{proof}
+
+At $\Ffin$, $\FGoI$ and $\Fset$, other changes keep the polar.
+
+\begin{proposition}[Uniform points that are not linkings]\label{prop:beyond-linkings}
+With \intv\ types and with \tgt\ types, at $\Ffin$, $\FGoI$ and $\Fset$,
+$u + \emptyconf$ is a uniform point of a formula whenever $u$ is one. So
+$w + \emptyconf$ is a uniform point of $\alpha^* \tm \alpha$, and so are
+$\zs$ and $\lambda w$, for $0 < \lambda < 1$, at $\Ffin$, and $2w$ and
+$w$ plus an instance of it at $\Fset$. None of these series is the series
+of a linking.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Proposition~\ref{prop:uniform}(1), it suffices that $\pol\eqto{u} \le
+\pol\eqto{u'}$, and $w$ is a uniform point (Lemma~\ref{lem:nets-uniform}).
+By independent parts, $x \circ (u + \emptyconf) = x \circ u +
+\emptyconf$, which these foci accept when they accept $x \circ u$.
+At $\Ffin$, lowering the coefficients of $u$ lowers those of $x \circ u$,
+by rule (X1), and so keeps the augmentation finite. At $\Fset$, orthogonality
+depends only on the residuals of the accepted interactions of clauses with
+nonzero weights. Changing nonzero weights keeps them; an interaction that
+uses an instance of a clause is an instance of one that uses the clause,
+so adding instances of clauses adds only instances of residuals, and
+$\emptyconf$ is its own only instance. Finally, the series of a linking is
+a sum of wires, and that of the only linking of $\alpha^* \tm \alpha$ is
+$w$.
+\end{proof}
+
+The following results use tests built from the switchings of formulas.
+
+\begin{theorem}[Proved below and in Section~6]\label{thm:later}
+\leavevmode
+\begin{enumerate}
+\item At $\Ffin$, $\FGoI$ and $\Fset$, with \tgt\ types, the series of a
+  linking is a uniform point exactly when the linking is a mix net.
+\item At every focus $\foc \le \Fone$, such as $\Fone$ and $\Fe$, with
+  \tgt\ types, every series on the interface of $D^* \tm D$ is a uniform
+  point.
+\item At every focus that accepts $\emptyconf$, with \compat\ types, the
+  uniform points of a formula are exactly the series of its proof nets.
+\item At $\Fe$, with \intv\ types, the uniform points of a formula are
+  exactly the series of its proof nets.
+\item At $\Fone$, with \tgt\ types, let $\Gamma := \alpha_1^*, \dots,
+  \alpha_n^*, \beta_1 \tp \dots \tp \beta_m$, with $n, m \ge 1$, atoms
+  $\alpha_i$ and $\beta_j$, and any brackets. A series without plain terms
+  is a uniform point of $\Gamma$ exactly when it is the series of a proof
+  net of $\Gamma$.
+\item At $\Fe$, with \tgt\ types, the same holds for every series, plain
+  terms allowed.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{corollary}[Comparing the kinds]\label{cor:compare}
+\leavevmode
+\begin{enumerate}
+\item At $\Ffin$, $\FGoI$ and $\Fset$, with \intv\ types, the series of a
+  linking is a uniform point exactly when the linking is a mix net.
+\item At $\Fe$, the inclusion of Proposition~\ref{prop:uniform}(2) is
+  strict: $\zs$ is a uniform point of $D^* \tm D$ for \tgt\ types, and not
+  for \intv\ types.
+\item At $\Fe$, with \tgt\ types, the uniform points of $\alpha^* \tm
+  \alpha$ are exactly $w$, and $\alpha^* \tm \beta$ has none. So at $\Fe$
+  \tgt\ types characterise the proofs of $\alpha^* \tm \alpha$, though not
+  those of $D^* \tm D$.
+\item At $\Fe$, every family of interpretations by \intv\ types whose
+  common points of $D^* \tm D$ are exactly the series of its proof nets
+  interprets some atom by an \intv\ type that is not \tgt.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) A linking that is not a mix net gives no uniform point for \tgt\
+types, by Theorem~\ref{thm:later}(1), hence none for \intv\ types
+(Proposition~\ref{prop:uniform}(2)); a mix net gives one, by
+Lemma~\ref{lem:nets-uniform}. (2) By Theorem~\ref{thm:later}(2) and~(4),
+as $\zs$ is not the series of a proof net. (3) By
+Theorem~\ref{thm:later}(4), the uniform points of $\alpha^* \tm \alpha$
+for \intv\ types are $w$ alone, and $\alpha^* \tm \beta$ has none, having
+no linking; Proposition~\ref{prop:uniform}(2) transfers this to \tgt\
+types. The rest is Theorem~\ref{thm:later}(2). (4) If a family
+interprets every atom by a \tgt\ type, $D^* \tm D$ stands in each of its
+interpretations for a \tgt\ type (Theorem~\ref{thm:interval-formulas}(3)),
+so $\zs$ is a common point, by Theorem~\ref{thm:later}(2).
+\end{proof}
+
+So \intv\ types single out the proofs at $\Fe$ only by interpreting some
+atoms by intervals that are not \tgt, such as that of
+Figure~\ref{fig:interval}, as the interpretations used later in this
+section do. This says that such atoms are needed, not why they suffice:
+the interval picture of Section~\ref{sec:types} explains the categories,
+the ends and the formulas, but it does not derive
+Theorem~\ref{thm:later}(4). Table~\ref{tab:recovers} sums up.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}
+  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+ & $\Ffin$, $\FGoI$, $\Fset$ & $\Fone$ & $\Fe$\\
+\midrule
+\compat & proof nets (\ref{thm:later}(3)) & proof nets
+  (\ref{thm:later}(3)) & proof nets (\ref{thm:later}(3))\\
+\intv & among linkings, the mix nets (\ref{cor:compare}(1)); other
+  series too (\ref{prop:beyond-linkings}) & fails (\ref{thm:plain-terms})
+  & proof nets (\ref{thm:later}(4))\\
+\tgt & among linkings, the mix nets (\ref{thm:later}(1)); other series
+  too (\ref{prop:beyond-linkings}) & fails (\ref{thm:later}(2),
+  \ref{thm:plain-terms}); the sequents of \ref{thm:later}(5), without
+  plain terms & fails on $D^* \tm D$ (\ref{thm:later}(2)); $\alpha^* \tm
+  \alpha$ (\ref{cor:compare}(3)); the sequents of \ref{thm:later}(6)\\
+\bottomrule
+\end{tabularx}
+\caption{What each kind of type recovers of the proofs of multiplicative
+linear logic, at the five foci.}
+\label{tab:recovers}
+\end{table}
+
+Questions remain open. Is there a focus at which \tgt\ types characterise
+the proofs? Then the series of the proof nets of every formula would form
+a closed predicate (Proposition~\ref{prop:uniform}(1),
+Lemma~\ref{lem:nets-uniform}). At which foci other than $\Fe$ do \intv\
+types characterise the proofs, and do they at $\Fone$ among series
+without plain terms (is $\zs$ a uniform point of $D^* \tm D$)? Which
+other series are uniform points at $\Ffin$, $\FGoI$ and $\Fset$? For
+which formulas do
+\intv\ and \tgt\ types have the same uniform points? Can
+Theorem~\ref{thm:later}(4) be derived from the interval picture?
+% status: open

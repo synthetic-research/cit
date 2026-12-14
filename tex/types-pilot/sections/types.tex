@@ -47,10 +47,11 @@ predicate on the morphisms $R \to S$ that says that $f$ is a map.
 
 Hyland and Schalk call \compat\ types \emph{slack}; $\CatC$ and $\CatT$
 are the two orthogonality categories that they build from an orthogonality
-\cite[Def.~8]{HylandSchalk2003}. The \emph{point condition} $f \circ U \le
-V$ says that $f$ sends the chosen points of $A$ to chosen points of $B$;
-the \emph{test condition} $Y \circ f \le X$ says that a chosen test of
-$B$, composed with $f$, is a chosen test of $A$. Maps compose, identities are
+\cite[Def.~8]{HylandSchalk2003}. A point of $R$ that satisfies $U$ is a
+\emph{point of $A$}, and a test that satisfies $X$ a \emph{test of $A$}.
+The \emph{point condition} $f \circ U \le V$ says that $f$ sends the
+points of $A$ to points of $B$; the \emph{test condition} $Y \circ f \le
+X$ says that a test of $B$, composed with $f$, is a test of $A$. Maps compose, identities are
 maps, and a \tgt\ type has closed sides, as polars are closed
 (Lemma~\ref{lem:polars}(3)); so $\CatT \subseteq \CatI \subseteq \CatC$
 are full subcategories. A morphism $f \colon R \to S$ is also a morphism
@@ -298,14 +299,11 @@ neither a proof nor a counterexample.
 
 Every \compat\ type $A = (R, U, X)$ lies in an interval, $\ival{\cl(U)}
 {\pol(X)}$, that of $\clp \clt A$; we call it the \emph{interval of $A$}.
-The \compat\ types with the interval $\ival{K}{K'}$ are the $(R, U, X)$
-with $\cl(U) = K$ and $\cl(X) = \pol(K')$, and they need not be
-isomorphic. At $\Fe$, on $I$, $(I, \false, \eqto{2 \emptyconf})$ and $(I,
-\false, \eqto{3 \emptyconf})$ both have the interval
-$\ival{\false}{\false}$, as no scalar $u$ has $u + 2 \emptyconf =
-\emptyconf$ or $u + 3 \emptyconf = \emptyconf$; and there is no map from
-the first to the second, which would need a scalar $f$ with $f + 3
-\emptyconf = 2 \emptyconf$.
+\Compat\ types with the same interval need not be isomorphic: at $\Fe$,
+$(I, \false, \eqto{2 \emptyconf})$ and $(I, \false, \eqto{3
+\emptyconf})$ both have the interval $\ival{\false}{\false}$, as no
+scalar passes their tests, and a map from the first to the second would
+need a scalar $f$ with $f + 3 \emptyconf = 2 \emptyconf$.
 
 The ends of an interval are best approximations by \tgt\ types, from below
 and from above. Let $\iota \colon \CatT \to \CatI$ be the inclusion, and
@@ -493,15 +491,10 @@ the first equality holds as $\clp$ is a reflection and $C$ has closed
 points, the third as $\clt$ is a coreflection and $A$ has closed tests,
 and the last as $B^* \tm C = (B \tp C^*)^* = \clt(B^* \ctm C)$. With $C^*$
 in place of $C$, these identities on series identify the maps $A \tp B \to
-C^*$ with the maps $A \to (B \tp C)^*$, naturally. The tensor is
-symmetric, by~(1), and has the unit $\unitp$, as $U \tp \pol(\foc) = U$
-(Proposition~\ref{prop:lattice}(2)). It is associative on objects: as
-$\tp$ is associative and preserves joins
-(Proposition~\ref{prop:lattice}(2) and~(3)), $(A \tp B) \tp C$ and $A \tp
-(B \tp C)$, for $C = \ival{W}{W'}$, both have the lower end $U \tp V \tp
-W$ and the upper end $(U' \tp V \tp W) \vee (U \tp V' \tp W) \vee (U \tp V
-\tp W')$. The structure maps are those of $\Prog$, which relabel, and the
-remaining checks are routine (Appendix~\ref{app:interval-formulas}). By~(1)
+C^*$ with the maps $A \to (B \tp C)^*$, naturally. By~(1) and
+Proposition~\ref{prop:lattice}, the tensor is symmetric, has the unit
+$\unitp$ and is associative on objects; its structure maps are those of
+$\Prog$, which relabel (Appendix~\ref{app:interval-formulas}). By~(1)
 with $U = U'$ and $V = V'$, \tgt\ types are closed under $\tp$, duals and
 units, so $\CatT$ is $*$-autonomous too. Lastly, a map $\unitp \to A$ is
 a point $f$ with $f \circ \pol(\foc) \le U$, as $U \le U'$; since
