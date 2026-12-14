@@ -36,3 +36,4 @@ import Contraction.SeriesAtOneIdentity
 import Contraction.SeriesAtOneStaging
 import Contraction.SeriesAtOneSupport
 import Contraction.SeriesAtOnePorts
+import Contraction.SeriesAtOneInterfaces
