@@ -348,15 +348,6 @@ balanced, with $\hgt(F) \le \max_{j < n} \hgt(E_j)$, and the case of two
 flows applies to $F$ and $E_n$.
 \end{proof}
 
-In the resolution semiring of Aubert, Bagnol, Pistone and Seiller, where a
-flow $[\sy c^-(t), \sy d^+(t')]$ is written $t' \leftarrow t$, flows
-compose by unification \cite[Def.~5]{AubertBagnolPistoneSeiller2014}, and
-composition keeps their balanced flows balanced without raising the height
-\cite[Lemma~14]{AubertBagnolPistoneSeiller2014}. The first part of
-Lemma~\ref{flows:balanced} is the counterpart of their lemma for the flows
-and the balance of this paper; its last part counts the variables of a
-product, which is the subject of Section~\ref{sec:composition}.
-
 % ---------------------------------------------------------------------------
 \subsection{Paths and cycles}\label{flows:paths}
 % ---------------------------------------------------------------------------
@@ -432,12 +423,26 @@ Definition~\ref{flows:product}.
 instances, so every instance has a successor too, and taking the successor
 is a permutation of $V_\Gamma$. A link joins an instance to its successor,
 so, $\Gamma$ being connected, the permutation is one cycle $\gamma_1,
-\dots, \gamma_n$, and $\Gamma$ is a cycle. Every occurrence is linked, so
-every literal is on $R$, by completeness, and $\res(\Gamma) = \emptyconf$.
+\dots, \gamma_n$, and $\Gamma$ is a cycle. Every occurrence is linked, and
+the symbols of the links lie in $R$, so all its literals are on $R$, and
+$\res(\Gamma) = \emptyconf$.
 
 Exactly one of the two cases holds. The last claim is
 Lemma~\ref{flows:balanced}.
 \end{proof}
+
+The last claim has a precursor in the resolution semiring of Aubert,
+Bagnol, Pistone and Seiller, where flows are written $t' \leftarrow t$ and
+compose by unification \cite[Def.~5]{AubertBagnolPistoneSeiller2014}:
+when it is defined, the product of two balanced flows is balanced, and its
+height is at most the larger of their heights
+\cite[Lemma~14]{AubertBagnolPistoneSeiller2014}. Their balance asks only
+that all the occurrences of a variable lie at one depth
+\cite[Def.~12]{AubertBagnolPistoneSeiller2014}, and not that each variable
+occur once on each side. So the flows that are balanced here are balanced
+in their sense, and for these flows Lemma~\ref{flows:balanced} adds that a
+product again has each of its variables once on each side, and counts its
+variables.
 
 A cycle with $n = 1$ is a loop, and one with $n = 2$ has two parallel
 links (Figure~\ref{flows:fig-paths}). Conversely, instances numbered as
@@ -545,9 +550,8 @@ $g$.
 morphisms of $\ProgK{k}$. By \PaperIII, Definition ``Series at $1$'', $g
 \circ f = (f + g)_S$ is the sum, over the classes of the interactions
 accepted on $S$ of the programme of the clauses of $f + g$, of their
-weights times their residuals; it lies on $R^* \otimes Q$, as the proof of
-\PaperIII, Theorem ``A compact closed category'' shows. Let $\Gamma$ be
-such an interaction. If $\Gamma$ has an instance of $\emptyconf$, that
+weights times their residuals, and it is a morphism $R \to Q$ of $\Prog$.
+Let $\Gamma$ be such an interaction. If $\Gamma$ has an instance of $\emptyconf$, that
 instance has no literal and no link, so, $\Gamma$ being connected, it is
 the only instance, and $\res(\Gamma) = \emptyconf$. Otherwise $\Gamma$ is
 an interaction of the programme of the flows among these clauses, which are
@@ -566,9 +570,11 @@ by Theorem~\ref{thm:composition-bound},
 and $\rk(E) = 0$ if $l$ or $l'$ is $0$. So every clause of $g \circ f$ is
 $\emptyconf$ or a balanced flow of rank at most $k$.
 
-\emph{Scalars.} A series on $I$ has no literal, so its only possible clause
-is $\emptyconf$, and it is $\lambda \emptyconf$ for some $\lambda \in [0,
-\infty]$; each such series is a morphism of $\ProgK{k}$.
+\emph{Scalars.} A morphism $I \to I$ of $\ProgK{k}$ lies on $I$, so it has
+no literal. Its clauses are $\emptyconf$ or flows, and a flow has
+literals, so its only possible clause is $\emptyconf$, and it is $\lambda
+\emptyconf$ for some $\lambda \in [0, \infty]$; each such series is a
+morphism of $\ProgK{k}$.
 \end{proof}
 
 Neither $0$ nor $3$ can replace $k$. With rank $0$, the identity of a
@@ -578,12 +584,14 @@ morphisms $f$ and $g$ have one clause each, a balanced flow of rank $3$,
 and $g \circ f$ has one clause, a balanced flow of rank $4$. No larger
 bound on the rank helps. Theorem~\ref{thm:scanner} gives, for each $D \ge
 1$, $4D + 3$ balanced flows of rank at most $3$ whose execution on one
-symbol leaves one residual, of rank $2^D$. Executing a symbol is composing
-with wires: by \PaperIII, Proposition ``Execution is a trace'', it is a
-trace, the composite of three morphisms of $\Prog$, namely the series with
-its positive literals relabelled, plus wires, between two sums of wires.
-So for every $k \ge 3$, the morphisms whose clauses are $\emptyconf$ or
-balanced flows of rank at most $k$ are not closed under composition.
+symbol leaves one class, with a residual of rank $2^D$. By \PaperIII,
+Proposition ``Execution is a trace'', executing a symbol is taking a
+trace, and a trace is a composite of three morphisms of $\Prog$: the
+series, with its positive literals relabelled and with wires added,
+between two sums of wires. So for every $k \ge 3$, the morphisms whose
+clauses are $\emptyconf$ or balanced flows of rank at most $k$ are not
+closed under composition: for $2^D > k$, they contain the three factors
+and not the composite.
 
 Composing flows is thus computing principal products along paths. Balance
 and height survive every composite, and the number of variables survives
