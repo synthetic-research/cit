@@ -42,7 +42,7 @@ noncomputable def monoidal (T : TensorPorts B) : MonoidalCategory (Prog B) := by
     (tensorHom_comp_tensorHom := fun {_ _ _ _ _ _} F H G K => T.tensor_compose F G H K)
     (associator_naturality := fun {_ _ _ _ _ _} F G H => T.associator_naturality F G H)
     (leftUnitor_naturality := fun {_ _} F => T.leftUnitor_naturality F)
-    (rightUnitor_naturality := fun _ _ F => T.rightUnitor_naturality F)
+    (rightUnitor_naturality := fun {_ _} F => T.rightUnitor_naturality F)
     (pentagon := fun A C D E =>
       (Tagged.compose_assoc _ _ _).symm.trans (T.pentagon_arrow A C D E))
     (triangle := T.triangle_arrow)
