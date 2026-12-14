@@ -34,7 +34,7 @@ theorem FanTail.items_tag (F : FanTail B) (i : ℕ) (t : Term (ℕ × B))
     (a : Literal (ℕ × B)) (h : Item.literal a ∈ F.items i t) :
     a.symbol.1 = i := by
   cases F with
-  | drop => exact False.elim (List.not_mem_nil _ h)
+  | drop => exact False.elim (List.not_mem_nil h)
   | wire b =>
     change Item.literal a ∈ [Item.literal ⟨.pos,(i,b),t⟩] at h
     rw [List.mem_singleton] at h
@@ -207,7 +207,7 @@ theorem execute_copy_fans [DecidableEq B] (T : TensorPorts B) (y : B) (l r : Fan
 
 
 /-- The one-port wire family is a one-clause series. -/
-theorem singleton_identity [DecidableEq B] (y : B) :
+theorem singleton_identity (y : B) :
     (Tagged.identity (Y y)).1 = oneClause
       [Item.literal ⟨.neg,(0,y),.var 0⟩,Item.literal ⟨.pos,(1,y),.var 0⟩] := by
   let e : PUnit.{v+1} ≃ (Y y).Port :=
