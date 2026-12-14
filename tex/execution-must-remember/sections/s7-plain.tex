@@ -57,7 +57,8 @@ completion, and what must be remembered to exclude each?
 % ---------------------------------------------------------------------------
 
 \begin{definition}[Plain staging]\label{def:staging}
-Fix a completion $\gamma$ and plain programmes $P$ and $Q$. \emph{Staging
+Fix a completion $\gamma$ (Definition~\ref{def:completion}) and plain
+programmes $P$ and $Q$. \emph{Staging
 by parts} executes $P$ on a set of symbols $A$, and then $Q$ beside the
 plain residuals on a set $B \supseteq A$. Its \emph{staged} and
 \emph{direct executions} are the plain programmes
@@ -66,8 +67,7 @@ plain residuals on a set $B \supseteq A$. Its \emph{staged} and
   \Dir := r\bigl((Q + P)^\gamma_B\bigr),
 \end{leftdisplay}
 indexed by the classes of $(Q + r(P^\gamma_A))^\gamma_B$ and of $(Q +
-P)^\gamma_B$; $\St(C)$ and $\Dir(C)$ are the classes whose plain residual
-is the configuration $C$. \emph{Staging by symbols} executes $P$ on $A$ and
+P)^\gamma_B$. \emph{Staging by symbols} executes $P$ on $A$ and
 then $r(P^\gamma_A)$ on any set $B$, and compares $r\bigl(r(P^\gamma_A)^
 \gamma_B\bigr)$ with $r(P^\gamma_{A \cup B})$. A staging is \emph{faithful
 on sets} when its two sides have the same plain residuals, $\Res(\St) =
@@ -195,16 +195,15 @@ execution is finite.
 \subsection{Under completeness}\label{plain:completeness}\label{sec:closure}
 % ---------------------------------------------------------------------------
 
-Which mechanisms survive under completeness? Its requirement depends only
-on symbols, and execution does not change the symbol of a literal. So a
+Which mechanisms survive under completeness? Its requirement
+(Definition~\ref{calculus:completeness}) depends only on symbols, and execution does not change the symbol of a literal. So a
 value is required in the second stage exactly when the expression it comes
 from is required at once, and lost eligibility cannot occur.
 
 \begin{proposition}[Plain staging adds no plain residual]%
 \label{prop:inclusion}
 Under completeness, let $A \subseteq B$. Every staged class has a direct
-class with the same plain residual: for every configuration $C$, if
-$\St(C)$ is not empty, neither is $\Dir(C)$.
+class with the same plain residual: $\Res(\St) \subseteq \Res(\Dir)$.
 \end{proposition}
 % status: Lean Staging.exists_variant_direct_closed, at main 8438f77d
 
@@ -813,7 +812,12 @@ would be a class with plain residual $[\ell]$; so $[\ell]$ would be a plain
 residual of $(P + [\ell])_{\Sym}$, against the hypothesis.
 \end{proof}
 
-Both bounds cover plain programmes only. The residual programme $P_H$ needs
+The hypothesis of~(2) holds exactly when $\ell$ has a partner in $P$: if
+it has none, $[\ell]$ alone is a class of $(P + [\ell])_{\Sym}$; if it has
+one, an unlinked occurrence whose value were a renaming of $\ell$ would
+have an expression complementary to that partner
+(Fact~\ref{fact:descent}), and would be required. Both bounds cover plain
+programmes only. The residual programme $P_H$ needs
 no such link, because its labels carry the obligations that an
 instantiated plain list cannot carry, and~(2) is met by its obligations, by
 stubs, or by lists that lie in no class. The bound~(1) holds class by class:
@@ -851,8 +855,8 @@ must be remembered?
   irredundant (Proposition~\ref{prop:irredundance}), sealing a public link
   loses eligibility (Theorem~\ref{thm:C0}), and a plain programme needs a
   link in every class whose plain residual is instantiation-witnessed, and
-  a partner for every literal $\ell$ that the module makes required in the
-  context $[\ell]$ (Proposition~\ref{prop:LB}).
+  a partner for every literal that has a partner in the module
+  (Proposition~\ref{prop:LB}).
 \item[The symmetries.] They are needed for counts and weights under both
   completions: \cond{rigid} cannot be dropped from
   Theorem~\ref{thm:closure}(3), and the weights are forced
