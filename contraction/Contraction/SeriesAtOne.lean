@@ -1192,7 +1192,9 @@ theorem executeIndexed_renaming [DecidableEq Symbol]
       apply tsum_congr
       intro c
       exact (renaming_execution_weight R A w c.1).symm
-    _ = _ := e.tsum_eq _
+    _ = _ := e.tsum_eq (fun c : {c : Execution Q A .closed //
+      Configuration.mk (Execution.resolvent Q A .closed c) = C} =>
+      groupoidWeight w (Execution.rep Q A .closed c.1))
 
 theorem executeIndexed_variant [DecidableEq Symbol]
     (h : ∀ i, Clause.Variant (P i) (Q i)) (w : ι → ℝ≥0∞) (A : Symbol → Prop) :
