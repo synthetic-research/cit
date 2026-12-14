@@ -298,5 +298,95 @@ theorem linked_wire_output_index (X : SignedInterface Base) (i j : ℕ)
 
 end Tagged
 
+
+section SlotAssignments
+
+variable {Symbol : Type v} {L : Type u}
+
+/-- Given the distinct noncentre instance numbers and the centre
+terms to be transmitted, assign each leaf's slot(n,0) to its term
+renamed into the centre's slots. -/
+noncomputable def slotLeafRhs (number : L → ℕ) (c : ℕ)
+    (t : L → Term Symbol) (x : ℕ) : Option (Term Symbol) := by
+  classical
+  exact if h : ∃ l, slot (number l) 0 = x then
+    some ((t (Classical.choose h)).rename (slot c))
+  else none
+
+theorem slotLeafRhs_at (number : L → ℕ) (c : ℕ) (t : L → Term Symbol)
+    (hinj : Function.Injective number) (l : L) :
+    slotLeafRhs number c t (slot (number l) 0) = some ((t l).rename (slot c)) := by
+  classical
+  unfold slotLeafRhs
+  rw [dif_pos (show ∃ l', slot (number l') 0 = slot (number l) 0 from ⟨l, rfl⟩)]
+  congr 2
+  exact hinj (slot_injective (Classical.choose_spec (show ∃ l',
+    slot (number l') 0 = slot (number l) 0 from ⟨l, rfl⟩))).1
+
+theorem slotLeafRhs_none_centre (number : L → ℕ) (c : ℕ) (t : L → Term Symbol)
+    (haway : ∀ l, number l ≠ c) (x : ℕ) :
+    slotLeafRhs number c t (slot c x) = none := by
+  classical
+  unfold slotLeafRhs
+  rw [dif_neg]
+  rintro ⟨l, hl⟩
+  exact haway l (slot_injective hl).1
+
+theorem slotLeafRhs_some (number : L → ℕ) (c : ℕ) (t : L → Term Symbol)
+    {x : ℕ} {s : Term Symbol}
+    (h : slotLeafRhs number c t x = some s) :
+    ∃ l, x = slot (number l) 0 ∧ s = (t l).rename (slot c) := by
+  classical
+  unfold slotLeafRhs at h
+  split at h
+  · rename_i hex
+    exact ⟨Classical.choose hex, (Classical.choose_spec hex).symm, (Option.some.inj h).symm⟩
+  · cases h
+
+/-- Equations of a wire-star, written without reference to any
+chosen enumeration of its leaves, admit a principal substitution
+which leaves all centre slots unchanged. -/
+theorem slotLeafSubst_principal (number : L → ℕ) (c : ℕ) (t : L → Term Symbol)
+    (hinj : Function.Injective number) (haway : ∀ l, number l ≠ c)
+    (E : List (FiniteUnification.Equation Symbol))
+    (heq : ∀ e ∈ E, ∃ l, e = (.var (slot (number l) 0), (t l).rename (slot c)) ∨
+      e = ((t l).rename (slot c), .var (slot (number l) 0)))
+    (hcover : ∀ l, (Term.var (slot (number l) 0), (t l).rename (slot c)) ∈ E ∨
+      ((t l).rename (slot c), Term.var (slot (number l) 0)) ∈ E) :
+    FiniteUnification.Principal E (leafSubst (slotLeafRhs number c t)) := by
+  apply leafSubst_principal
+  · intro e he
+    obtain ⟨l, hl⟩ := heq e he
+    exact ⟨_, _, slotLeafRhs_at number c t hinj l, hl⟩
+  · intro x s hs
+    obtain ⟨l, rfl, rfl⟩ := slotLeafRhs_some number c t hs
+    exact hcover l
+  · intro x s hs y hy
+    obtain ⟨l, _, rfl⟩ := slotLeafRhs_some number c t hs
+    change y ∈ ((t l).subst fun z => Term.var (slot c z)).vars at hy
+    obtain ⟨z, _, hz⟩ := Term.mem_vars_subst.1 hy
+    simp only [Term.vars, List.mem_singleton] at hz
+    rw [hz]
+    exact slotLeafRhs_none_centre number c t haway z
+
+/-- A centre item is preserved after standardizing its variables
+apart and applying the leaf substitution. -/
+theorem slotLeafSubst_fixes_centre (number : L → ℕ) (c : ℕ) (t : L → Term Symbol)
+    (haway : ∀ l, number l ≠ c) (x : Item Symbol) :
+    (x.rename (slot c)).subst (leafSubst (slotLeafRhs number c t)) = x.rename (slot c) := by
+  have h : ∀ y ∈ (x.rename (slot c)).vars,
+      leafSubst (slotLeafRhs number c t) y = Term.var y := by
+    intro y hy
+    change y ∈ (x.subst fun z => Term.var (slot c z)).vars at hy
+    obtain ⟨z, _, hz⟩ := Item.mem_vars_subst.1 hy
+    simp only [Term.vars, List.mem_singleton] at hz
+    rw [hz]
+    simp [leafSubst, slotLeafRhs_none_centre number c t haway z]
+  calc
+    _ = (x.rename (slot c)).subst Term.var := Item.subst_congr h
+    _ = x.rename (slot c) := by cases x <;> simp [Item.rename, Item.subst, Literal.subst]
+
+end SlotAssignments
+
 end SeriesAtOne
 end Contraction
