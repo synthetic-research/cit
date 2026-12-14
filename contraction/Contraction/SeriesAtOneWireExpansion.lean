@@ -225,7 +225,7 @@ theorem selectedSourcePosition_lt (C : Clause Symbol) (A : Symbol → Prop)
   obtain ⟨a, ha, _⟩ := p.2
   exact (List.getElem?_eq_some_iff.1 ha).1
 
-noncomputable def selectedSourcePositionFintype (C : Clause Symbol) (A : Symbol → Prop) :
+@[instance_reducible] noncomputable def selectedSourcePositionFintype (C : Clause Symbol) (A : Symbol → Prop) :
     Fintype (SelectedSourcePosition C A) := by
   classical
   exact Fintype.ofInjective
@@ -244,7 +244,7 @@ theorem exists_accepted_star (P : I → Clause Symbol) (Q : J → Clause Symbol)
     ∃ L : List (ℕ × J), (expandStar i L k).Accepted (Sum.elim P Q) A .closed := by
   classical
   let S := SelectedSourcePosition (P i) A
-  letI : Fintype S := selectedSourcePositionFintype (P i) A
+  let : Fintype S := selectedSourcePositionFintype (P i) A
   let a : S → Literal Symbol := fun p => Classical.choose p.2
   have ha (p : S) : (P i)[p.1]? = some (Item.literal (a p)) :=
     (Classical.choose_spec p.2).1
@@ -266,7 +266,9 @@ theorem exists_accepted_star (P : I → Clause Symbol) (Q : J → Clause Symbol)
     simp only [L, List.getElem_ofFn, g, Fin.cast]
   have hginj : Function.Injective g := by
     intro n m he
-    exact Fin.ext (congrArg Fin.val (e.injective he))
+    apply Fin.ext
+    have hcast := e.injective he
+    exact congrArg (fun x : Fin (Fintype.card S) => x.val) hcast
   have hgsurj : Function.Surjective g := by
     intro p
     obtain ⟨n, hn⟩ := e.surjective p
