@@ -266,5 +266,62 @@ noncomputable def tensorArrow [DecidableEq B] (T : TensorPorts B)
 
 end TensorPorts
 
+
+/-- The same finite permutation can be used on any series whose
+heads lie in the domain of agreement. -/
+theorem embeddedSeries_of_agreement (e : B ↪ B) (p : Equiv.Perm B)
+    (S : SeriesAtOne B) (U : Finset B)
+    (hS : SignedSupport S (fun s _ => s ∈ U))
+    (hp : ∀ s ∈ U, p s = e s) :
+    embeddedSeries e S = portSeries p S := by
+  unfold embeddedSeries
+  calc
+    _ = present (portClause p ∘ representative) S := by
+      apply present_congr_of_ne_zero
+      intro C hC
+      exact congrArg Configuration.mk (portClause_congr e p _
+        (fun a ha => (hp a.symbol (hS C hC a ha)).symm))
+    _ = _ := by rw [present_port, present_representative]
+
+/-- The pushforward commutes with weighted execution on a finite
+set of heads containing the cut. This is an exact equivariance
+law even though the embedding is not surjective. -/
+theorem embeddedSeries_execute [DecidableEq B] (e : B ↪ B)
+    (S : SeriesAtOne B) (U K : Finset B) (hK : K ⊆ U)
+    (hS : SignedSupport S (fun s _ => s ∈ U)) :
+    embeddedSeries e (execute S (fun s => s ∈ K)) =
+      execute (embeddedSeries e S) (fun s => s ∈ K.map e) := by
+  obtain ⟨p, hp, h⟩ := embeddedSeries_eq_portSeries e S U hS
+  have hout : SignedSupport (execute S (fun s => s ∈ K)) (fun s _ => s ∈ U) :=
+    fun C hC a ha => (execute_signedSupport S (fun s => s ∈ K) _ hS C hC a ha).1
+  have hsel : (fun s => p.symm s ∈ K) = (fun s => s ∈ K.map e) := by
+    funext s
+    apply propext
+    constructor
+    · intro hs
+      exact Finset.mem_map.2 ⟨p.symm s, hs,
+        (hp _ (hK hs)).symm.trans (p.apply_symm_apply s)⟩
+    · intro hs
+      obtain ⟨b, hb, he⟩ := Finset.mem_map.1 hs
+      have hpb : p b = s := (hp b (hK hb)).trans he
+      have hh : p.symm s = b := by rw [← hpb, p.symm_apply_apply]
+      rw [hh]
+      exact hb
+  rw [embeddedSeries_of_agreement e p _ U hout hp, h, ← hsel, execute_port]
+
+/-- Additivity of finite-head embedding transport. Use one common
+permutation on the union of the two support bounds. -/
+theorem embeddedSeries_add [DecidableEq B] (e : B ↪ B) (S T : SeriesAtOne B)
+    (U : Finset B)
+    (hS : SignedSupport S (fun s _ => s ∈ U))
+    (hT : SignedSupport T (fun s _ => s ∈ U)) :
+    embeddedSeries e (S + T) = embeddedSeries e S + embeddedSeries e T := by
+  obtain ⟨p, hp, he⟩ := embeddedSeries_eq_portSeries e S U hS
+  have hsum : SignedSupport (S + T) (fun s _ => s ∈ U) :=
+    fun C hC a ha => (signedSupport_add S T _ _ hS hT C hC a ha).elim id id
+  rw [embeddedSeries_of_agreement e p _ U hsum hp, he,
+    embeddedSeries_of_agreement e p T U hT hp, portSeries_add]
+
+
 end SeriesAtOne
 end Contraction
