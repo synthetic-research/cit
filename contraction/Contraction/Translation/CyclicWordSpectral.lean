@@ -1,5 +1,8 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import Mathlib.Algebra.Algebra.Spectrum.Basic
+import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
@@ -264,6 +267,59 @@ theorem upperTriangular_trace_pow {X : Type*} [Fintype X] [LinearOrder X]
   apply Finset.sum_congr rfl
   intro i _
   exact upperTriangular_pow_diag T hT n i
+
+/-- Commuting elements differing by a nilpotent have nilpotent
+differences of powers. The geometric factor commutes with the
+nilpotent difference, even in a noncommutative ring. -/
+theorem nilpotent_pow_sub_of_commute {R : Type*} [Ring R]
+    (A B : R) (h : Commute A B) (hnil : IsNilpotent (A - B)) (n : ℕ) :
+    IsNilpotent (A ^ n - B ^ n) := by
+  rw [← h.mul_geom_sum₂ n]
+  have hc : Commute (A - B) (∑ i ∈ Finset.range n, A ^ i * B ^ (n - 1 - i)) := by
+    apply Commute.sum_right
+    intro i _
+    exact (((Commute.refl A).sub_left h.symm).pow_right i).mul_right
+      ((h.sub_left (Commute.refl B)).pow_right (n - 1 - i))
+  exact hc.isNilpotent_mul_right hnil
+
+/-- A commuting nilpotent perturbation preserves all power traces.
+This is the trace part of a Jordan–Chevalley reduction; it makes
+no diagonalizability assumption on the original matrix. -/
+theorem trace_pow_eq_of_commute_nilpotent_sub {X : Type*} [Fintype X] [DecidableEq X]
+    (A B : Matrix X X ℂ) (h : Commute A B) (hnil : IsNilpotent (A - B)) (n : ℕ) :
+    Matrix.trace (A ^ n) = Matrix.trace (B ^ n) := by
+  have ht := Matrix.isNilpotent_trace_of_isNilpotent
+    (nilpotent_pow_sub_of_commute A B h hnil n)
+  rw [Matrix.trace_sub] at ht
+  apply sub_eq_zero.mp
+  obtain ⟨k, hk⟩ := ht
+  by_contra hn
+  exact (pow_ne_zero k hn) hk
+
+/-- A commuting nilpotent difference preserves the spectrum:
+invertibility of each scalar shift survives adding the difference
+in either direction. This applies in arbitrary unital algebras. -/
+theorem spectrum_eq_of_commute_nilpotent_sub {K R : Type*}
+    [Field K] [Ring R] [Algebra K R]
+    (A B : R) (h : Commute A B) (hnil : IsNilpotent (A - B)) :
+    spectrum K A = spectrum K B := by
+  ext z
+  rw [spectrum.mem_iff, spectrum.mem_iff]
+  have hA : Commute (A - B) (algebraMap K R z - A) :=
+    (Algebra.commute_algebraMap_right z (A - B)).sub_right
+      ((Commute.refl A).sub_left h.symm)
+  have hB : Commute (A - B) (algebraMap K R z - B) :=
+    (Algebra.commute_algebraMap_right z (A - B)).sub_right
+      (h.sub_left (Commute.refl B))
+  have hu : IsUnit (algebraMap K R z - A) ↔ IsUnit (algebraMap K R z - B) := by
+    constructor
+    · intro ha
+      have hh := hnil.isUnit_add_left_of_commute ha hA
+      convert hh using 1 <;> abel
+    · intro hb
+      have hh := hnil.neg.isUnit_add_left_of_commute hb hB.neg_left
+      convert hh using 1 <;> abel
+  exact not_congr hu
 
 end Spectral
 end CyclicWord
