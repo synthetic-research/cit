@@ -20,6 +20,41 @@ namespace SeriesAtOne
 universe u v
 variable {Symbol : Type v} {J : Type u}
 
+
+/-- Reindex a presentation along any equivalence, including a
+universe lift. This leaves every configuration coefficient exact. -/
+theorem present_equiv {I : Type u} {K : Type v} {S : Type*}
+    (e : I ≃ K) (P : K → Clause S) (w : K → ENNReal) :
+    present (P ∘ e) (w ∘ e) = present P w := by
+  funext C
+  let d : {i : I // Configuration.mk ((P ∘ e) i) = C} ≃
+      {j : K // Configuration.mk (P j) = C} :=
+    e.subtypeEquiv (fun _ => Iff.rfl)
+  exact d.tsum_eq (fun j => w j.1)
+
+/-- Presentation additivity for differently sized index universes.
+Use the already certified same-universe theorem on lifted indices. -/
+theorem present_sum_mixed {I : Type u} {K : Type v} {S : Type*}
+    (P : I → Clause S) (Q : K → Clause S)
+    (w : I → ENNReal) (z : K → ENNReal) :
+    present (Sum.elim P Q) (Sum.elim w z) = present P w + present Q z := by
+  let e : ULift.{v} I ≃ I := Equiv.ulift
+  let f : ULift.{u} K ≃ K := Equiv.ulift
+  let g := Equiv.sumCongr e f
+  have hP : Sum.elim (P ∘ e) (Q ∘ f) = Sum.elim P Q ∘ g := by
+    funext x
+    cases x <;> rfl
+  have hw : Sum.elim (w ∘ e) (z ∘ f) = Sum.elim w z ∘ g := by
+    funext x
+    cases x <;> rfl
+  calc
+    _ = present (Sum.elim P Q ∘ g) (Sum.elim w z ∘ g) :=
+      (present_equiv g _ _).symm
+    _ = present (Sum.elim (P ∘ e) (Q ∘ f)) (Sum.elim (w ∘ e) (z ∘ f)) := by
+      rw [hP,hw]
+    _ = present (P ∘ e) (w ∘ e) + present (Q ∘ f) (z ∘ f) := present_sum _ _ _ _
+    _ = _ := by rw [present_equiv e,present_equiv f]
+
 /-- With one possible centre label, the deterministic star
 classification proves that the entire execution coefficient
 series is the singleton residual, with coefficient one. -/
@@ -72,7 +107,7 @@ theorem execute_oneClause_star [DecidableEq Symbol]
     exact (native_groupoidWeight_rep_mk _ A _ δ hδ).trans
       (leafCut_groupoidWeight P Q A k c hδ ⟨i,hi⟩ hs hpos w hc i hi)
   have he := executeIndexed_of_class_bijection P Q A w (fun _ => R) f hf hres hw
-  rw [executeIndexed_present,present_sum] at he
+  rw [executeIndexed_present,present_sum_mixed] at he
   exact he
 
 namespace ConstantProbes
@@ -215,7 +250,7 @@ theorem execute_constant_drop [DecidableEq B] (y : B) (t : Term (ℕ × B))
       change [Item.literal ⟨.neg,(0,y),μ (slot 0 0)⟩] = _
       simp [μ,hn,dropClause,Item.rename,Literal.subst,Item.subst]
     rw [hres,slot_configuration]
-  apply execute_oneClause_star (constantClause y 0 1) Q A 0
+  apply execute_oneClause_star (constantClause y 0 1) Q A 0 (δ := δ)
   · intro a b ha hb _
     exact Tagged.tagged_bound_not_complementary (Y y) (Y y) (by decide : (0 : ℕ) ≠ 1)
       a b (constant_bound y 0 1 a ha) (constant_bound y 0 1 b hb)
@@ -227,7 +262,6 @@ theorem execute_constant_drop [DecidableEq B] (y : B) (t : Term (ℕ × B))
     exact ⟨0,⟨.neg,(1,y),t⟩,rfl,(probe_cut_iff y 1 _).2 rfl⟩
   · intro j j' a b _ _ _
     exact Subsingleton.elim j j'
-  · exact δ
   · exact hδ
   · exact hr
 
@@ -369,7 +403,7 @@ theorem execute_constant_copy [DecidableEq B] (T : TensorPorts B) (y : B) :
         show μ (slot 1 0) = ground y from if_pos rfl]
       rfl
     rw [hres,slot_configuration]
-  apply execute_oneClause_star (constantClause y 0 1) Q A 0
+  apply execute_oneClause_star (constantClause y 0 1) Q A 0 (δ := δ)
   · intro a b ha hb _
     exact Tagged.tagged_bound_not_complementary (Y y) (Y y) (by decide : (0 : ℕ) ≠ 1)
       a b (constant_bound y 0 1 a ha) (constant_bound y 0 1 b hb)
@@ -381,7 +415,6 @@ theorem execute_constant_copy [DecidableEq B] (T : TensorPorts B) (y : B) :
     exact ⟨0,⟨.neg,(1,y),.var 0⟩,rfl,(probe_cut_iff y 1 _).2 rfl⟩
   · intro j j' a b _ _ _
     exact Subsingleton.elim j j'
-  · exact δ
   · exact hδ
   · exact hr
 
@@ -509,7 +542,7 @@ theorem execute_copy_constants [DecidableEq B] (T : TensorPorts B) (y : B) :
         simp [μ,leafSubst,slotLeafRhs_none_centre number 0 t haway]]
       rfl
     rw [hres,slot_configuration]
-  apply execute_oneClause_star (copyClause T y 0 1) Q A 0
+  apply execute_oneClause_star (copyClause T y 0 1) Q A 0 (δ := δ)
   · intro a b ha hb _
     exact Tagged.tagged_bound_not_complementary (Y y) (T.tensorObj (Y y) (Y y))
       (by decide : (0 : ℕ) ≠ 1) a b
@@ -544,7 +577,6 @@ theorem execute_copy_constants [DecidableEq B] (T : TensorPorts B) (y : B) :
       cases hb
       exact False.elim (T.separate y y (congrArg Prod.snd he).symm)
     · rfl
-  · exact δ
   · exact hδ
   · exact hr
 
