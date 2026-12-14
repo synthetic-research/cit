@@ -28,10 +28,12 @@ noncomputable def exactPairing (T : TensorPorts B) (X : Prog B) :
   exact {
     coevaluation' := T.coevaluation X
     evaluation' := T.evaluation X
-    coevaluation_evaluation' :=
-      (Tagged.compose_assoc _ _ _).symm.trans (T.snakeReverse_middle_arrow X)
-    evaluation_coevaluation' :=
-      (Tagged.compose_assoc _ _ _).symm.trans (T.snake_middle_arrow X)
+    coevaluation_evaluation' := by
+      exact (Tagged.compose_assoc _ _ _).symm.trans
+        ((T.snakeReverse_middle_arrow X).trans (PortIso.arrow_trans _ _).symm)
+    evaluation_coevaluation' := by
+      exact (Tagged.compose_assoc _ _ _).symm.trans
+        ((T.snake_middle_arrow X).trans (PortIso.arrow_trans _ _).symm)
   }
 
 @[instance_reducible]
@@ -49,7 +51,8 @@ noncomputable def leftDual (T : TensorPorts B) (X : Prog B) :
   refine { leftDual := X.dual, exact := ?_ }
   have h : ExactPairing (C := Prog B) X.dual X.dual.dual :=
     T.exactPairing X.dual
-  simpa only [SignedInterface.dual_dual] using h
+  exact (congrArg (fun Y : Prog B => ExactPairing (C := Prog B) X.dual Y)
+    (SignedInterface.dual_dual X)).mp h
 
 @[instance_reducible]
 noncomputable def rigid (T : TensorPorts B) :
