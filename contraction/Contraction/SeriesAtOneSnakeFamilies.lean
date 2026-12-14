@@ -11,6 +11,7 @@ only by a permutation of their two literal occurrences.
 
 namespace Contraction
 open TranscendentalSyntax
+open scoped ENNReal
 
 namespace SeriesAtOne
 
@@ -166,6 +167,80 @@ theorem snake_middle_series (X : SignedInterface B) :
         Tagged.layoutSeries X T.snakeLayout 2 3) + Tagged.layoutSeries X T.snakeLayout 3 4 := by
     ac_rfl
   rw [hsum,T.execute_snakeLayout]
+
+
+/-- The surviving input port of I⊗X has a unique original port
+of X. The empty component contributes no additional index. -/
+noncomputable def snakeInputEquiv (X : SignedInterface B) :
+    X.Port ≃ (T.tensorObj SignedInterface.empty X).Port :=
+  Equiv.ofBijective (fun b => T.tensorPortEquiv SignedInterface.empty X (.inr b))
+    ⟨fun a b h => Sum.inr.inj ((T.tensorPortEquiv SignedInterface.empty X).injective h),
+      fun c => by
+        obtain ⟨b,rfl⟩ := (T.tensorPortEquiv SignedInterface.empty X).surjective c
+        cases b with
+        | inl b => exact False.elim (Finset.notMem_empty _ b.2)
+        | inr b => exact ⟨b,rfl⟩⟩
+
+/-- The central residual is precisely the structural port map
+I⊗X → X⊗I induced by the two unitors. -/
+theorem snake_middle_arrow (X : SignedInterface B) :
+    Tagged.compose
+      (Tagged.compose (T.tensorArrow (T.coevaluation X) (Tagged.identity X))
+        (T.associatorPorts X X.dual X).arrow)
+      (T.tensorArrow (Tagged.identity X) (T.evaluation X)) =
+      ((T.leftUnitorPorts X).trans (T.rightUnitorPorts X).symm).arrow := by
+  apply Subtype.ext
+  rw [T.snake_middle_series]
+  let e := (T.leftUnitorPorts X).trans (T.rightUnitorPorts X).symm
+  let d := T.snakeInputEquiv X
+  change portSeries (Tagged.tagPerm Tagged.returnPerm)
+    (Tagged.layoutSeries X T.snakeLayout 0 4) = e.series 0 1
+  unfold Tagged.layoutSeries
+  rw [← present_port]
+  have he (b : X.Port) : e.equiv (d b) =
+      T.tensorPortEquiv X SignedInterface.empty (.inl b) := by
+    change (T.rightUnitorPorts X).equiv.symm
+      ((T.leftUnitorPorts X).equiv
+        (T.tensorPortEquiv SignedInterface.empty X (.inr b))) = _
+    rw [T.leftUnitorPorts_inr]
+    apply (T.rightUnitorPorts X).equiv.injective
+    rw [Equiv.apply_symm_apply,T.rightUnitorPorts_inl]
+  let P := portClause (Tagged.tagPerm Tagged.returnPerm) ∘
+    Tagged.layoutClause X T.snakeLayout 0 4
+  have hcl (b : X.Port) : P b = e.clause 0 1 (d b) := by
+    have hs : (T.tensorObj SignedInterface.empty X).sign (d b) = X.sign b :=
+      T.tensorPort_sign SignedInterface.empty X (.inr b)
+    change
+      [Item.literal ⟨(X.sign b).flip,(Tagged.returnPerm 0,T.right b.1),.var 0⟩,
+       Item.literal ⟨X.sign b,(Tagged.returnPerm 2,T.left b.1),.var 0⟩] =
+        e.clause 0 1 (d b)
+    rw [Tagged.returnPerm_zero,Tagged.returnPerm_two]
+    unfold PortIso.clause
+    rw [he,hs]
+    rfl
+  funext C
+  let E : {b : X.Port // Configuration.mk (P b) = C} ≃
+      {b : (T.tensorObj SignedInterface.empty X).Port //
+        Configuration.mk (e.clause 0 1 b) = C} :=
+    d.subtypeEquiv (fun b => by rw [hcl b])
+  exact E.tsum_eq (fun _ => (1 : ENNReal))
+
+/-- First snake, with explicit bracketing around the central
+three arrows. Only the native path contraction and structural
+wire inverses are used. -/
+theorem snake_first (X : SignedInterface B) :
+    Tagged.compose
+      (Tagged.compose (T.leftUnitorPorts X).symm.arrow
+        (Tagged.compose
+          (Tagged.compose (T.tensorArrow (T.coevaluation X) (Tagged.identity X))
+            (T.associatorPorts X X.dual X).arrow)
+          (T.tensorArrow (Tagged.identity X) (T.evaluation X))))
+      (T.rightUnitorPorts X).arrow = Tagged.identity X := by
+  rw [T.snake_middle_arrow, ← PortIso.arrow_trans]
+  rw [← Tagged.compose_assoc (T.leftUnitorPorts X).symm.arrow
+      (T.leftUnitorPorts X).arrow (T.rightUnitorPorts X).symm.arrow,
+    PortIso.arrow_symm_trans, Tagged.identity_compose, PortIso.arrow_symm_trans]
+
 
 end TensorPorts
 end SeriesAtOne
