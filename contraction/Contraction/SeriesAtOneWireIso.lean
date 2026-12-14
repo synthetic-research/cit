@@ -162,5 +162,91 @@ theorem starNumbering_linked {S : Type z}
     · exact (hpair s).symm
 
 
+
+/-- The matched leaf's source label is determined by the selected
+centre literal, whenever selected leaf heads determine leaf indices. -/
+theorem matchedLeaf_label
+    (P : I → Clause Symbol) (Q : J → Clause Symbol) (A : Symbol → Prop)
+    (k c : ℕ) (i : I) (hi : δ.instances[c]? = some (.inl i))
+    (h : δ.Accepted (Sum.elim P Q) A .closed)
+    (hc : IsCentre δ c)
+    (hstar : ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n))
+    (hcross : ∀ l ∈ δ.links, (IsCentre δ l.1.inst ∧ ¬ IsCentre δ l.2.inst) ∨
+      (IsCentre δ l.2.inst ∧ ¬ IsCentre δ l.1.inst))
+    (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k)
+    (p : SelectedSourcePosition (P i) A) (a : Literal Symbol)
+    (ha : (P i)[p.1]? = some (Item.literal a)) :
+    let E := centreLeafEquiv P Q A k c h hc hstar hcross hpos
+    let d := (centreSourceEquiv P Q A c i hi).symm
+    ∃ j b, δ.instances[(E (d p)).1.val]? = some (.inr j) ∧
+      (Q j)[k]? = some (Item.literal b) ∧ a.symbol = b.symbol := by
+  let E := centreLeafEquiv P Q A k c h hc hstar hcross hpos
+  let d := (centreSourceEquiv P Q A c i hi).symm
+  have hl := centreLeafEquiv_linked P Q A k c h hc hstar hcross hpos (d p)
+  have ha' : δ.literal (Sum.elim P Q) ⟨c, (d p).1⟩ = some a :=
+    Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨.inl i, hi, ha⟩)
+  obtain ⟨a', b, hca, hb, _, _, he⟩ :=
+    (linksMatch_of_admissible h.admissible).literals_of_linked hl
+  rw [ha'] at hca
+  cases hca
+  obtain ⟨j, hj, hitem⟩ := Interaction.item_eq_some.1 (Interaction.literal_eq_some.1 hb)
+  cases j with
+  | inl j =>
+    have hn := ((hstar (E (d p)).1.val (E (d p)).1.isLt).resolve_left (E (d p)).2).1
+    exact False.elim (hn ⟨j, hj⟩)
+  | inr j => exact ⟨j, b, hj, hitem, he⟩
+
+/-- Two classified stars with the same source index are isomorphic
+if a leaf's selected literal head uniquely determines its label.
+This does not assume a canonical enumeration of positions. -/
+theorem leafCut_isomorphic
+    (P : I → Clause Symbol) (Q : J → Clause Symbol) (A : Symbol → Prop)
+    (k c c' : ℕ) (i : I)
+    (hi : δ.instances[c]? = some (.inl i))
+    (hi' : δ'.instances[c']? = some (.inl i))
+    (h : δ.Accepted (Sum.elim P Q) A .closed)
+    (h' : δ'.Accepted (Sum.elim P Q) A .closed)
+    (hstar : ∀ n < δ.instances.length, n = c ∨ (¬ IsCentre δ n ∧ δ.Adjacent c n))
+    (hstar' : ∀ n < δ'.instances.length, n = c' ∨ (¬ IsCentre δ' n ∧ δ'.Adjacent c' n))
+    (hcross : ∀ l ∈ δ.links, (IsCentre δ l.1.inst ∧ ¬ IsCentre δ l.2.inst) ∨
+      (IsCentre δ l.2.inst ∧ ¬ IsCentre δ l.1.inst))
+    (hcross' : ∀ l ∈ δ'.links, (IsCentre δ' l.1.inst ∧ ¬ IsCentre δ' l.2.inst) ∨
+      (IsCentre δ' l.2.inst ∧ ¬ IsCentre δ' l.1.inst))
+    (hpos : ∀ j p a, (Q j)[p]? = some (Item.literal a) → A a.symbol → p = k)
+    (hdet : ∀ j j' a b, (Q j)[k]? = some (Item.literal a) →
+      (Q j')[k]? = some (Item.literal b) → a.symbol = b.symbol → j = j') :
+    TranscendentalSyntax.Interaction.Isomorphic δ δ' := by
+  let hc : IsCentre δ c := ⟨i, hi⟩
+  let hc' : IsCentre δ' c' := ⟨i, hi'⟩
+  let ht := (List.getElem?_eq_some_iff.1 hi).1
+  let ht' := (List.getElem?_eq_some_iff.1 hi').1
+  let E := centreLeafEquiv P Q A k c h hc hstar hcross hpos
+  let E' := centreLeafEquiv P Q A k c' h' hc' hstar' hcross' hpos
+  let d := (centreSourceEquiv P Q A c i hi).symm
+  let d' := (centreSourceEquiv P Q A c' i hi').symm
+  let e := starNumbering c ht (d.trans E)
+  let e' := starNumbering c' ht' (d'.trans E')
+  have hl (x : Option (SelectedSourcePosition (P i) A)) :
+      δ'.instances[e' x] = δ.instances[e x] := by
+    cases x with
+    | none =>
+      change δ'.instances[c'] = δ.instances[c]
+      exact ((List.getElem?_eq_some_iff.1 hi').2).trans
+        ((List.getElem?_eq_some_iff.1 hi).2).symm
+    | some p =>
+      obtain ⟨a, ha, _⟩ := p.2
+      obtain ⟨j, b, hj, hb, he⟩ := matchedLeaf_label P Q A k c i hi h hc hstar hcross hpos p a ha
+      obtain ⟨j', b', hj', hb', he'⟩ := matchedLeaf_label P Q A k c' i hi' h' hc' hstar' hcross' hpos p a ha
+      have hjj := hdet j j' b b' hb hb' (he.symm.trans he')
+      change δ'.instances[(E' (d' p)).1.val] = δ.instances[(E (d p)).1.val]
+      rw [(List.getElem?_eq_some_iff.1 hj').2, (List.getElem?_eq_some_iff.1 hj).2, hjj]
+  apply (isomorphic_iff_nonempty_instanceIso
+    (linksAtInstances_of_admissible h.admissible)
+    (linksAtInstances_of_admissible h'.admissible)).2
+  refine ⟨starInstanceIso e e' (fun p => p.1) k hl ?_ ?_⟩
+  · exact starNumbering_linked P Q A k c ht h hc hstar hcross hpos d
+  · exact starNumbering_linked P Q A k c' ht' h' hc' hstar' hcross' hpos d'
+
+
 end SeriesAtOne
 end Contraction
