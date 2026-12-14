@@ -1,0 +1,50 @@
+% ===========================================================================
+\subsection{Proofs for Section~\ref{sec:proofs}}\label{proofs:app-proofs}
+% ===========================================================================
+
+\subsubsection{Proof of Lemma~\ref{lem:nets-uniform}}\label{app:nets-uniform}
+
+By Danos and Regnier's theorem \cite{DanosRegnier1989},
+\cite[Thm.~22]{AcclavioMaieli2020}, a proof net of a formula is the
+linking given by the axioms of a cut-free proof of it, and by Fleury and
+Retor\'e's theorem \cite{FleuryRetore1994}, \cite[Thm.~4.2]{Retore1993}, a
+mix net is given by a proof with the mix rule. Fix an interpretation by \intv\
+types. For a sequent $\Gamma = G_1, \dots, G_k$, write also $\Gamma$ for
+the type $G_1 \tm \dots \tm G_k$, with any brackets, which change it only
+by relabelling. We show, by induction on the proof, that for every sequent
+$\Gamma$ of the proof, the sum of the wires of the axioms above $\Gamma$
+is a point of $\Gamma$.
+\begin{itemize}
+\item \emph{Axiom} $\alpha^*, \alpha$, with $\alpha$ interpreted by $A$.
+  The wire is $\mathrm{id}_{\{\sy a\}}$, relabelled, a map $A \to A$,
+  hence a point of $A^* \tm A$ (Theorem~\ref{thm:interval-formulas}(2)).
+\item \emph{Par}, from $\Gamma, G, H$ to $\Gamma, G \tm H$: the type does
+  not change.
+\item \emph{Tensor}, from $\Gamma, G$ and $\Delta, H$ to $\Gamma, \Delta,
+  G \tp H$, with the series $p$ and $q$. If $\Gamma$ and $\Delta$ are not
+  empty, $p$ is a point of $\Gamma \tm G$, that is, a map $\Gamma^* \to
+  G$, and $q$ is a map $\Delta^* \to H$
+  (Theorem~\ref{thm:interval-formulas}(2)). So $p + q = p \otimes q$ is a
+  map $\Gamma^* \tp \Delta^* \to G \tp H$
+  (Appendix~\ref{app:interval-formulas}), that is, a point of $\Gamma \tm
+  \Delta \tm (G \tp H)$, up to relabelling. If $\Gamma$ is empty, $p$ is
+  a point of $G$, that is, a map $\unitp \to G$
+  (Theorem~\ref{thm:interval-formulas}(3)), and $\unitp \tp \Delta^* =
+  \Delta^*$, so $p + q$ is a map $\Delta^* \to G \tp H$; likewise if
+  $\Delta$ is empty. If both are empty, $p + q$ satisfies $U_G + U_H$,
+  where $U_G$ and $U_H$ are the points of $G$ and $H$, hence the points
+  $U_G \tp U_H$ of $G \tp H$.
+\item \emph{Mix}, from $\Gamma$ and $\Delta$ to $\Gamma, \Delta$, with
+  $\Gamma = \ival{U}{U'}$, $\Delta = \ival{V}{V'}$, and points $p$ and $q$
+  with $U(p)$ and $V(q)$. By Theorem~\ref{thm:interval-formulas}(1), the
+  points of $\Gamma \tm \Delta$ are the series that pass every test $x +
+  y$ with $\pol(U)(x)$ and $\pol(V')(y)$, or with $\pol(U')(x)$ and
+  $\pol(V)(y)$. For each such test, $\foc$ accepts $x \circ p$ and $y
+  \circ q$, as $\pol(U') \le \pol(U)$ and $\pol(V') \le \pol(V)$; and by
+  independent parts $(x + y) \circ (p + q) = x \circ p + y \circ q$, which
+  $\foc$ accepts if it accepts sums.
+\end{itemize}
+The focus enters only in the mix rule. So the series of a proof net, and
+that of a mix net if $\foc$ accepts sums, is a uniform point
+for \intv\ types, and hence, by Proposition~\ref{prop:uniform}(2), for
+\tgt\ types. \qed
