@@ -1,4 +1,5 @@
 import Contraction.Translation.IndexedTrace
+import Contraction.Translation.CyclicWordExecution
 import Mathlib.Data.Real.Basic
 import Contraction.Translation.CyclicWordMultiplicity
 
@@ -134,6 +135,56 @@ theorem tupleMass_trace_bounds [Fintype ι]
     rw [← mul_assoc]
     exact mul_le_mul_of_nonneg_right (hbounds w).2
       (Finset.prod_nonneg fun j _ => hw (w j))
+
+open scoped Classical in
+/-- The tuple mass is exactly the existing accepted rooted-list mass.
+No ground state assignments or substitution witnesses are counted. -/
+theorem tupleMass_eq_wordSum [Fintype ι]
+    (p : Symbol) (R : ι → Term Symbol × Term Symbol)
+    (A : Symbol → Prop) (hp : A p) (weight : ι → ℝ) (n : Nat) :
+    tupleMass R weight n =
+      ∑ w ∈ wordsOfLength (TranscendentalSyntax.CyclicWord.programme p R) A (n + 1),
+        (w.val.map weight).prod := by
+  classical
+  let good : (Fin (n + 1) → ι) → Prop := fun w =>
+    ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
+  let s := Finset.univ.filter good
+  let P := TranscendentalSyntax.CyclicWord.programme p R
+  let toWord (w : Fin (n + 1) → ι) (hw : w ∈ s) : AcceptedWord P A :=
+    ⟨List.ofFn w, (TranscendentalSyntax.CyclicWord.accepted_iff_local p R _ A hp).mpr
+      ⟨by simp, (Finset.mem_filter.mp hw).2⟩⟩
+  have hmass : tupleMass R weight n = ∑ w ∈ s, ∏ j, weight (w j) := by
+    unfold tupleMass
+    simp only [ite_mul, one_mul, zero_mul]
+    exact (Finset.sum_filter _ _).symm
+  rw [hmass]
+  change (∑ w ∈ s, ∏ j, weight (w j)) =
+    ∑ w ∈ wordsOfLength P A (n + 1), (w.val.map weight).prod
+  refine Finset.sum_bij toWord ?_ ?_ ?_ ?_
+  · intro w hw
+    exact (mem_wordsOfLength P A _ _).mpr (by simp [toWord])
+  · intro w hw z hz h
+    have he : List.ofFn w = List.ofFn z := congrArg Subtype.val h
+    funext j
+    have hj := congrArg (fun l : List ι => l[j.val]?) he
+    simpa [List.getElem?_ofFn, j.isLt] using hj
+  · intro z hz
+    have hlen : z.val.length = n + 1 := (mem_wordsOfLength P A _ z).mp hz
+    let w : Fin (n + 1) → ι := fun j => z.val.get (Fin.cast hlen.symm j)
+    have he : List.ofFn w = z.val := by
+      apply List.ext_getElem
+      · simp [hlen]
+      · intro i h1 h2
+        simp [w, List.getElem_ofFn]
+    have hw : w ∈ s := Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+      change ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
+      rw [he]
+      exact ((TranscendentalSyntax.CyclicWord.accepted_iff_local p R _ A hp).mp z.property).2⟩
+    exact ⟨w, hw, Subtype.ext he⟩
+  · intro w hw
+    change (∏ j, weight (w j)) = ((List.ofFn w).map weight).prod
+    rw [List.map_ofFn]
+    exact (List.prod_ofFn _).symm
 
 end CyclicWord
 end Contraction
