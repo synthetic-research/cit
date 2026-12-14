@@ -54,6 +54,7 @@ theorem compose_right_transport [DecidableEq B]
     rw [e.series_tag, Tagged.stepPerm_zero, Tagged.stepPerm_one]
     change execute (F.1 + e.series 1 2) _ = portSeries p (portSeries q F.1) at h
     rw [h, portSeries_comp, portSeries_comp]
+   rfl
 
 /-- Precomposition in the fixed-copy category acts on input heads
 by the inverse structural port map, fixing all output heads. -/
@@ -92,6 +93,7 @@ theorem compose_left_transport [DecidableEq B]
     change execute (e.series 0 1 + (Tagged.shiftRight F).1) _ =
       portSeries p (portSeries q (portSeries (Tagged.tagPerm Tagged.stepPerm) F.1)) at h
     rw [h, portSeries_comp, portSeries_comp, portSeries_comp]
+   rfl
 
 end PortIso
 
@@ -308,6 +310,7 @@ theorem leftTriple_series {X Y U V R S : SignedInterface B}
     embeddedSeries (liftPortEmbedding T.left)
     (embeddedSeries (liftPortEmbedding T.right) G.1) + _ = _
   rw [embeddedSeries_comp_arrow _ _ F, embeddedSeries_comp_arrow _ _ G]
+ rfl
 
 theorem rightTriple_series {X Y U V R S : SignedInterface B}
     (F : Tagged.Arrow X Y) (G : Tagged.Arrow U V) (H : Tagged.Arrow R S) :
@@ -324,6 +327,7 @@ theorem rightTriple_series {X Y U V R S : SignedInterface B}
     embeddedSeries (liftPortEmbedding T.right)
     (embeddedSeries (liftPortEmbedding T.right) H.1)) = _
   rw [embeddedSeries_comp_arrow _ _ G, embeddedSeries_comp_arrow _ _ H]
+ rfl
 
 /-- Naturality of reassociation for all weighted programmes:
 each of the three original families follows its own inclusion. -/
