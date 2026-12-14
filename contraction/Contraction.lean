@@ -34,6 +34,7 @@ import Contraction.Matrix.SeriesGeometric
 import Contraction.Matrix.BoundaryElimination
 import Contraction.Matrix.FormalHarmonic
 import Contraction.Matrix.FormalLogDet
+import Contraction.Matrix.PolynomialResponse
 import Contraction.Matrix.BoundaryHarmonic
 import Contraction.Matrix.BoundaryContext
 import Contraction.Matrix.EdgeProbe
