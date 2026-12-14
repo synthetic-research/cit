@@ -2,7 +2,7 @@
 
 Hand proof, not Lean certified. This note studies the observational predicate lattice of the actual types pilot; it is not a model of dependent type theory.
 
-Source: [observation.tex](https://github.com/synthetic-research/transcendental-syntax/blob/paper/types-pilot/tex/types-pilot/sections/observation.tex), Lemmas Polars and Transfer, Proposition Closed predicates at the five foci; [types.tex](https://github.com/synthetic-research/transcendental-syntax/blob/paper/types-pilot/tex/types-pilot/sections/types.tex), Definition Compatible, interval and tight types. We use full series at one, including arbitrary nonnegative extended weights. In this note C(R) is the poset of closed point predicates, ordered by inclusion, with closure cl and polar pol. All statements except the explicit scalar examples use only categorical composition and the stated closure facts.
+Source: [observation.tex](https://github.com/synthetic-research/transcendental-syntax/blob/50961264c06dafa0c87861db46a980c7b78819b6/tex/types-pilot/sections/observation.tex), Lemmas Polars and Transfer, Proposition Closed predicates at the five foci; [types.tex](https://github.com/synthetic-research/transcendental-syntax/blob/50961264c06dafa0c87861db46a980c7b78819b6/tex/types-pilot/sections/types.tex), Definition Compatible, interval and tight types. We use full series at one, including arbitrary nonnegative extended weights. In this note C(R) is the poset of closed point predicates, ordered by inclusion, with closure cl and polar pol. All statements except the explicit scalar examples use only categorical composition and the stated closure facts.
 
 ## 1. Closed reindexing and existential image
 
