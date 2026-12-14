@@ -24,7 +24,7 @@ theorem execute_add_avoiding [DecidableEq Symbol]
     execute (S + T) A = execute S A + T := by
   have h := execute_staging_union S T A (fun _ => False) hT
   have hsel : (fun s => A s ∨ False) = A :=
-    funext fun _ => propext (or_false _)
+    funext fun s => or_false (A s)
   rw [execute_empty, hsel] at h
   simpa only [add_comm] using h.symm
 
