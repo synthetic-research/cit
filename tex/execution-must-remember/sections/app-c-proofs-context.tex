@@ -540,7 +540,7 @@ $[\sy a_1, \dots, \sy a_m]$, the classes of $(X + W)_B$ are the cycles
 $\delta_m$ with each occurrence of $\sy e^+$ capped by a distinct
 $[\sy e^-, \sy a_i]$, up to rotation. The rotations act freely on the $m!$
 cappings, so there are $m!/m = (m - 1)!$ classes, each with a trivial group
-and weight $1$, and each weighs $1$. In the second stage, on $B$, an
+and weight $1$, hence of groupoid weight $1$. In the second stage, on $B$, an
 interaction is connected, so it has one instance of a class of the first
 stage, and the residual $[\sy a_1, \dots, \sy a_m]$ makes it an instance of
 the class of $\delta_m$ with its $m$ positions capped. Its classes over that
@@ -941,7 +941,7 @@ Under structural maximality a lone instance is accepted on every set of
 symbols, as no obligation of $Z^{(i)}$ is complementary to a literal of $K$;
 under completeness it is accepted on $B$ exactly when $\sy c \notin B$. So each
 execution has no class, or one class over $K$ whose group is $H_i$, of
-order $2$, with the series $\zs$ or $\frac12 z K$, for both $i$.
+order $2$, with the series $0$ or $\frac12 z K$, for both $i$.
 
 (2) Conjugating by $(2\,3)$ carries $(1\,2)(3\,4)$ to $(1\,3)(2\,4)$. In
 $\Aut_{\Rc}(K)$, which $(1\,2)$ and $(1\,3)(2\,4)$ generate,
@@ -1211,10 +1211,12 @@ $t'_q \eqd t_{\sigma(q)}$, with the variables of $x$ and of $u$ renamed
 apart, and the residual is the image of $K^{\mathrm{m}}$, with the
 variables of $u$, under a principal unifier $\theta$ of them. Such an image
 is a variant of $K^{\mathrm{m}}$, through any bijection of positions,
-exactly when $\theta$ maps the variables of $u$ injectively to variables:
-otherwise either a variable goes to a pair, and the list grows, counting
-symbols, variables and pairs, or the image has fewer distinct variables,
-while variants have the same size and as many distinct variables. And
+exactly when $\theta$ maps the variables of $u$ injectively to variables.
+Otherwise a variable goes to a pair, and the list grows, counting symbols,
+variables and pairs; or a variable goes to a constant, and the image has
+fewer occurrences of variables; or two variables go to one, and the image
+has fewer distinct variables. Variants have the same size, as many
+occurrences of variables and as many distinct variables. And
 $\theta$ does so exactly when some substitution carries each $t'_q$ to
 $t_{\sigma(q)}$, that is, when $K$, read through $\sigma$, is an instance
 of $K'$: such a substitution, with the identity on the variables of $u$, is
