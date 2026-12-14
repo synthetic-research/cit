@@ -164,5 +164,38 @@ theorem degreewise_weight_by_length [Finite ι] [Field k] [CharZero k]
   have hl := (mem_wordsOfLength P.clause (· ∈ A) n w).mp (Finset.mem_filter.mp hw).1
   simp only [mass, hl]
 
+
+/-- The original weighted execution, augmented at the empty
+configuration, has the positive-degree harmonic rooted-word coefficient. -/
+theorem coeff_augmented_wordSum_positive [Finite ι] [DecidableEq ι]
+    [Field k] [CharZero k]
+    (P : Family k Symbol ι) (A : Set Symbol) (p : Symbol)
+    (R : ι → Term Symbol × Term Symbol) (hp : p ∈ A)
+    (hP : P.clause = programme p R) (hd : ∀ i, 0 < P.degree i) (m : Nat) :
+    PowerSeries.coeff m (seriesAugmentation (P.weightedExecution A)) =
+      ∑ n ∈ Finset.range (m + 1),
+        (∑ w ∈ (wordsOfLength P.clause (· ∈ A) n).filter
+          (fun w => (w.val.map P.degree).sum = m), (w.val.map P.weight).prod) / (n : k) := by
+  classical
+  have hs : Function.Surjective (wordClass P.clause (· ∈ A)) := by
+    rw [hP]
+    exact wordClass_surjective p R (· ∈ A) hp
+  have hr : ∀ κ : Execution P.clause (· ∈ A) .closed,
+      Execution.resolvent P.clause (· ∈ A) .closed κ = [] := by
+    intro κ
+    let δ := Execution.rep P.clause (· ∈ A) .closed κ
+    have ha : δ.Accepted P.clause (· ∈ A) .closed :=
+      Execution.rep_accepted P.clause (· ∈ A) .closed κ
+    change δ.resolvent P.clause = []
+    rw [hP] at ha ⊢
+    exact resolvent_eq_nil p R (· ∈ A) hp ha
+  rw [seriesAugmentation, PowerSeries.coeff_map, P.coeff_weightedExecution_eq_sum A m]
+  simp only [hr]
+  rw [← Finset.sum_smul]
+  change augmentation k Symbol (_ • MonoidAlgebra.single (Configuration.mk
+    ([] : Clause Symbol)) (1 : k)) = _
+  rw [map_smul, augmentation_single, smul_eq_mul, mul_one,
+    degreewise_weight_by_length P A hd hs m]
+
 end CyclicWord
 end Contraction
