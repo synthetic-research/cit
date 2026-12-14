@@ -1,3 +1,233 @@
+% ===========================================================================
 \section{Scope, related work, open problems}\label{sec:limitations}\label{sec:outlook}
+% ===========================================================================
 
-Part E writes this section.
+What has been shown, under which hypotheses, and what is left? This
+section states the scope of the results, places them among the work they
+answer or borrow from, and collects the questions that remain.
+
+% ---------------------------------------------------------------------------
+\subsection{Scope}\label{sec:scope}
+% ---------------------------------------------------------------------------
+
+\paragraph{The setting.}
+The setting of this paper differs from that of stellar resolution in three
+ways. We execute under completeness, which links every literal on the
+executed symbols, while Eng and Seiller's saturation, which \PaperI\ reads
+as structural maximality, links only the literals that have a partner
+(Section~\ref{sec:wires} and Appendix~\ref{app:typing}). We weight each
+interaction with its groupoid weight, and evaluate execution at $z = 1$,
+with weights in $[0, \infty]$. And the symbols of an interface carry one
+sign each, while a series may carry both signs on one symbol
+(Proposition~\ref{prop:trace}). Points and tests lie on interfaces, so a
+series with literals on other symbols must be executed on them first.
+Within this setting, the paper treats the multiplicatives without units
+and one exponential, and not the additives.
+
+\paragraph{What is proved, and where.}
+Each characterisation of the proofs of unit-free multiplicative linear
+logic holds for one kind of type at the foci it names, and
+Table~\ref{tab:recovers} records them. \Compat\ types characterise the
+proofs at every focus that accepts $\emptyconf$, so at each of the five
+foci (Theorem~\ref{thm:later}(3)). \Intv\ types characterise them at $\Fe$
+(Theorem~\ref{thm:later}(4)); they fail at $\Fone$
+(Theorem~\ref{thm:plain-terms}), and at $\Ffin$, $\FGoI$ and $\Fset$ they
+recover, among linkings, exactly the mix nets, as \tgt\ types do
+(Corollary~\ref{cor:compare}(1)). \Tgt\ types characterise the proofs only
+of particular sequents: those of Theorem~\ref{thm:later}(5) at $\Fone$,
+among series without plain terms, and those of Theorem~\ref{thm:later}(6)
+and $\alpha^* \tm \alpha$ at $\Fe$ (Corollary~\ref{cor:compare}(3)). That
+the interval picture explains which kind succeeds is a hypothesis, not a
+result (the end of the opening of Section~\ref{sec:proofs}).
+
+The values of the measurement are computed under (H) only
+(Section~\ref{sec:values}), while its growth is described for all finite
+programmes with degrees $1$ and positive weights
+(Theorem~\ref{thm:growth}). Under (H), with rational weights, the tests are
+decidable (Corollary~\ref{cor:decide}); without (H) they are undecidable,
+already for clauses of at most two literals on one symbol
+(Proposition~\ref{prop:undecidable}).
+
+\paragraph{Adequacy in the sources.}
+The question of Section~\ref{sec:question}, whether the type of a formula
+contains exactly the series of its proofs, is Eng and Seiller's question
+for their own behaviours, sets of constellations equal to their
+biorthogonal for the test $\perp^{\mathrm{fin}}$ under saturation, and, in
+their Section~6.2, for the tests $\perp^1$ and $\perp^{\rts}$ too
+\cite[\S6]{EngSeiller2022}. Their Theorem~6.11, for multiplicative linear
+logic with the mix rule, fails as printed, and so does their Lemma~6.8, on
+which its proof rests; Appendix~\ref{app:typing} gives counterexamples in
+each of three readings of their bases of interpretation. Their
+Theorem~6.14 concerns their strict interpretations. We read these as
+testing a constellation without seeing the names of atoms, and their
+Definition~6.9 and Example~6.10 as allowing a proof-like constellation to
+link atoms of any names. In this reading, the linking of $X^\perp$ with $Y$
+and of $Y^\perp$ with $X$ passes their tests for the sequent $X^\perp,
+Y^\perp, X \otimes Y$, in their notation, since it leaves its only
+switching graph acyclic and connected; so the conclusion of their
+Theorem~6.14 holds only up to the names of atoms.
+
+\paragraph{Finite tests.}
+The finite tests of Section~\ref{sec:proofs} single out the proofs, not
+the \tgt\ types that the connectives build. At $\Fone$, at most $3n + 9$
+tests with rational weights, together with the switching tests, single out
+the series of the proof nets of a sequent with $n$ atoms and $n$ duals
+among its leaves, among the series on its interface without plain terms
+(Proposition~\ref{prop:finite-tests}). At $\Fe$ they do so among all
+series, and these series are the points of one \tgt\ type, the polar of at
+most $3n + 9 + 2^p$ tests if the sequent has $p$ pars
+(Corollary~\ref{cor:exact-focus}). A formula as a finite set of tests is
+Girard's idea \cite[\S1.6]{Girard2017TS1}, \cite[annex~A]{Girard2022TS4},
+and so are tests that force links between dual atoms
+\cite[\S4.1]{Girard2017TS1}, \cite[\S3.5]{Girard2022TS4}. The weights of
+the tests make the selection exact among all weighted series: twice the
+series of a proof net has the same clauses, but it meets the base test of
+the proof of Proposition~\ref{prop:finite-tests} in $2 \emptyconf$.
+
+In one interpretation of its atoms, the \tgt\ type of a formula can have
+more points. For $\alpha^* \tm \alpha$, with the symbols $\sy a_1$ and
+$\sy a_2$ at its leaves, interpret $\alpha$ by the \tgt\ type $\ival{K}{K}$
+with $K := \cl\eqto{[\sy a^+]}$, where the arguments are $\nil$. The series
+$[\sy a_1^-, \sy a_2^+]$ sends $[\sy a_1^+]$ to $[\sy a_2^+]$, so it sends
+$K$ into $K$, by transfer (Lemma~\ref{lem:transfer}), and it is a point of
+the formula at every focus (Theorem~\ref{thm:interval-formulas}(2)); but it
+is not the series of a proof net, which is the wire $w = [\sy a_1^-(y), \sy
+a_2^+(y)]$.
+
+\paragraph{Proofs by hand.}
+Lemma~\ref{lem:free-action} is also proved in Lean \cite{TSRepo}. The other
+results are proved by hand only, and the computed checks of
+Appendix~\ref{app:checks} test some of them on examples.
+% status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq,
+% Contraction.Interaction.autCard_le, at main 5614c167
+
+% ---------------------------------------------------------------------------
+\subsection{Related work}\label{sec:related}
+% ---------------------------------------------------------------------------
+
+\paragraph{Transcendental syntax and stellar resolution.}
+Girard proposes to rebuild logic from the interaction of first-order
+clauses \cite{Girard2017TS1,Girard2016TS2}. Eng and Seiller make the
+calculus precise as stellar resolution, and interpret multiplicative linear
+logic in it, with behaviours as the meanings of formulas
+\cite{EngSeiller2020,EngSeiller2022}; Eng's thesis is its exegesis
+\cite{Eng2023}. Maestracci's thesis executes under completeness, which it
+calls saturation \cite[p.~126 and Def.~431, p.~128]{Maestracci2025}. The
+companion paper \PaperI\ studies what execution in stages keeps, under
+completeness and under structural maximality, and \PaperII\ the algebra of
+execution; this paper asks which logic execution supports. Eng and Seiller
+encode Turing machines and show that whether an execution is nonempty in
+their semantics is undecidable \cite[Cor.~3.5]{EngSeiller2022}; their
+encoding needs no clock, since a solvable cycle yields the empty star, our
+empty configuration, which their semantics erases, while here it would be
+a class. Devienne, Leb\`egue and Routier show that whether resolution stops
+is undecidable already for one right-linear binary Horn clause and a goal
+\cite[Thm~8]{DevienneLebegueRoutier1993}.
+
+\paragraph{Generating functions.}
+Section~\ref{sec:measurement} relates the focus $\FGoI$ to the
+orthogonality of the geometry of interaction. On the side of counting,
+Lemma~\ref{lem:trees-cycles}, which sums the terms of the measurement over
+the classes of cycle rank $0$ and $1$, is a multitype form of formulas
+(3.3) and (3.4) of Janson, Knuth, {\L}uczak and Pittel, which give the
+generating functions of the trees and of the components with one cycle of
+labelled multigraphs \cite[\S3]{JansonKnuthLuczakPittel1993}.
+
+\paragraph{Categories and orthogonality.}
+Joyal, Street and Verity's construction $\mathrm{Int}$ turns a traced
+monoidal category into a compact closed one \cite{JoyalStreetVerity1996},
+and Abramsky, Haghverdi and Scott build the geometry of interaction on it
+\cite{AbramskyHaghverdiScott2002}. Bagnol's resolution category, whose
+morphisms are wirings of binary clauses composed by unification, is traced
+by the execution formula \cite[Def.~III.2 and Cor.~III.9]{Bagnol2014}.
+With partial traces, Haghverdi and Scott obtain a Kleene precategory of
+types and conjecture that it carries a $*$-autonomous structure
+\cite[Prop.~6.5 and Conj.~6.7]{HaghverdiScott2010}, and Malherbe, Scott and
+Selinger observe that ``if one assumes a total trace in this setting, the
+type structure collapses'' \cite{MalherbeScottSelinger2012}. The trace of
+$\Progp$ is total (Proposition~\ref{prop:trace}), and the \tgt\ types do
+not collapse: at a focus that accepts some scalar, and only scalars with a
+finite coefficient of $\emptyconf$, as $\Ffin$, $\Fone$, $\FGoI$ and $\Fe$
+do, they are not compact closed, because the dimension of a nonempty
+interface is infinite (Proposition~\ref{prop:not-compact}).
+
+Weighted relations over a continuous semiring form a $*$-autonomous
+category, ``actually, compact closed''
+\cite[\S III.A]{LairdManzonettoMcCuskerPagani2013}, and Tsukada and Asada
+obtain coherence spaces from them with a focussed orthogonality
+\cite{TsukadaAsada2022}. They also form a Lafont category
+\cite[Cor.~III.6]{LairdManzonettoMcCuskerPagani2013}, over $[0, \infty]$
+too \cite[Ex.~II.7]{LairdManzonettoMcCuskerPagani2013}, with the weights
+of $\Prog$; but their scalars compose by multiplication, those of $\Prog$
+by addition, and $\mathrm{Kar}(\Prog)$ is not a Lafont category
+(Proposition~\ref{prop:no-cofree}). For interaction graphs, Maestracci and
+Seiller show that on graphs that come from cobordisms the biorthogonality
+is Hyland and Schalk's tight double glueing with a focussed orthogonality
+\cite[after Thm~10]{MaestracciSeiller2023}. They observe that the trace of
+graphs with inputs and outputs forgets closed paths, so that the compact
+closed category $\mathrm{iG} = \mathrm{Int}(\mathrm{IOGrph})$ has only
+trivial scalars, while ``scalars are necessary to create a focus''
+\cite[\S3 and Def.~3.15]{MaestracciSeiller2026}. They keep the closed paths
+by composing graphs by glueing and realising them as spaces, for
+unweighted graphs, and leave the weighted case open \cite[\S\S4--5,
+Def.~5.13 and Rem.~5.14]{MaestracciSeiller2026}. In $\Prog$, composition
+keeps the interactions that leave no literal, with their groupoid weights,
+as the scalars of the composite.
+
+Eng and Seiller state that the trefoil property and associativity ``ensure
+that one can define a $*$-autonomous category with conducts as objects and
+vehicles as morphisms'', and omit it for lack of space
+\cite[\S4.3]{EngSeiller2020}; they also expect that ``the execution of
+constellation should define a trace'' \cite[\S7]{EngSeiller2022}.
+Proposition~\ref{prop:trace} and Theorem~\ref{thm:interval-formulas}(3)
+give both, under completeness and with the groupoid weights, with \tgt\
+types in the part of conducts. Remark~\ref{rem:slack} compares
+Theorem~\ref{thm:later}(3) with full completeness theorems obtained by
+double glueing.
+
+% ---------------------------------------------------------------------------
+\subsection{Open problems}\label{sec:open}
+% ---------------------------------------------------------------------------
+
+Some questions are asked where they arise: those on foci and kinds of type
+at the end of the opening of Section~\ref{sec:proofs}, and that on adjoints
+of the inclusion $\CatI \to \CatC$ after Theorem~\ref{thm:no-closing}.
+Five more remain.
+\begin{itemize}
+\item \emph{Finite tests for \tgt\ types.} When are the points $U$ of a
+  \tgt\ type $\ival{U}{U}$ the polar $\pol(X)$ of a predicate $X$ that
+  finitely many tests satisfy? This asks for $\pol(X) \le U$, that passing
+  these tests suffices, and for $X \le \pol(U)$, which says $U \le
+  \pol(X)$. At $\Fe$, the series of the proof nets of a sequent with $n$
+  atoms and $n$ duals among its leaves are the points of such a \tgt\ type
+  (Corollary~\ref{cor:exact-focus}). The question is open for the \tgt\
+  types that the connectives build from interpretations of the atoms,
+  which at $\Fe$ need not single out the proofs
+  (Theorem~\ref{thm:later}(2)).
+\item \emph{Deciding (H).} The tests are decidable under (H)
+  (Corollary~\ref{cor:decide}) and not in general
+  (Proposition~\ref{prop:undecidable}). Is (H) decidable? A programme that
+  violates it has a finite matching whose pairs join partners and which is
+  not solvable, so the programmes that satisfy (H) form a $\Pi^0_1$ set;
+  the sufficient condition of Section~\ref{sec:values}, that no two
+  literals on $A$ of one clause share a variable, is decidable.
+\item \emph{The test $\perp^{\rts}$.} No focus gives it
+  (Section~\ref{sec:measurement}), so the constructions of
+  Section~\ref{sec:types} do not apply to it as they stand. What do the
+  three kinds of type become for it?
+\item \emph{Exponentials.} Does $\Prog$ itself have a linear exponential
+  comonad? None has $!I \iso I$, and the comonad of
+  Theorem~\ref{thm:exponential} does not restrict to $\Prog$
+  (Proposition~\ref{prop:unit-exponential}). Is $\Prog$ itself a Lafont
+  category? The first case is the unit, and the comonoids that the proof
+  of Proposition~\ref{prop:no-cofree} uses lie on objects of
+  $\mathrm{Kar}(\Prog)$ that are not objects of $\Prog$. Is a category of
+  \compat, \intv\ or \tgt\ types over $\mathrm{Kar}(\Prog)$ a Lafont
+  category? Does some kind of type with an exponential characterise the
+  proofs of multiplicative exponential linear logic, as \compat\ types do
+  those of unit-free multiplicative linear logic? Girard's exponential by
+  addresses \cite[\S1.1]{Girard2016TS2} is another approach to the
+  exponential, which we have not studied.
+\item \emph{The additives.} Which construction gives the additive
+  connectives over $\Prog$?
+\end{itemize}
