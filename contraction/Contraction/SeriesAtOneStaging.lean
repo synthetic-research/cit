@@ -439,6 +439,28 @@ theorem execute_staging [DecidableEq Symbol] (S T : SeriesAtOne Symbol) (A B : S
   rw [he] at h
   exact h
 
+
+/-- Associativity in a common ambient alphabet with fresh intermediate
+interfaces. The left morphism avoids the second cut, the right
+morphism avoids the first. No wire or relabelling law is assumed. -/
+theorem execute_comp_assoc [DecidableEq Symbol]
+    (F G K : SeriesAtOne Symbol) (A B : Symbol → Prop)
+    (hF : AvoidsSelection F B) (hK : AvoidsSelection K A) :
+    execute (execute (F + G) A + K) B =
+      execute (F + execute (G + K) B) A := by
+  have hsum : K + (F + G) = F + (G + K) := by
+    rw [add_comm K (F + G), add_assoc]
+  have hsel : (fun s => A s ∨ B s) = (fun s => B s ∨ A s) :=
+    funext fun _ => propext or_comm
+  calc
+    _ = execute (K + execute (F + G) A) B := by
+      rw [add_comm (execute (F + G) A) K]
+    _ = execute (K + (F + G)) (fun s => A s ∨ B s) :=
+      execute_staging_union (F + G) K A B hK
+    _ = execute (F + (G + K)) (fun s => B s ∨ A s) := by
+      rw [hsum, hsel]
+    _ = _ := (execute_staging_union (G + K) F B A hF).symm
+
 end CanonicalStaging
 
 end SeriesAtOne
