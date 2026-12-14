@@ -16,7 +16,7 @@ open scoped ENNReal
 
 namespace SeriesAtOne
 
-universe u v
+universe u v w
 
 namespace Tagged
 variable {Base : Type v}
@@ -129,7 +129,7 @@ theorem wire_selected_output_position (X : SignedInterface Base) {i j : ℕ}
 end Tagged
 
 section StarShape
-variable {ι : Type u} {κ : Type u} {Symbol : Type v}
+variable {ι : Type u} {κ : Type w} {Symbol : Type v}
 
 /-- A centre instance comes from the ordinary source family. -/
 def IsCentre (δ : TranscendentalSyntax.Interaction (ι ⊕ κ)) (n : ℕ) : Prop :=
