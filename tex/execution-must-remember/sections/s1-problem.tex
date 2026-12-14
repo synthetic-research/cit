@@ -16,7 +16,8 @@ and proofs that are read through execution.
 
 A programme here is a sum of configurations, such as
 $[\sy c^+, \sy d] + [\sy c^-]$ (Section~\ref{sec:calculus} gives the
-definitions). A configuration is a list of expressions: literals, such as
+definitions). A configuration is a list of expressions, up to renaming its
+variables and reordering it. Its expressions are literals, such as
 $\sy c^+$ or $\sy c^-(x)$, which carry a sign and a symbol, and plain terms,
 such as the constants $\sy a$ and $\sy d$, which never interact; $\sy c^+$
 stands for $\sy c^+(\nil)$. Executing a programme on a set of symbols $A$
