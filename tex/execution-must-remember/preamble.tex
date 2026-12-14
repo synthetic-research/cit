@@ -273,10 +273,11 @@
 \newcommand{\infrule}[3][]{%
   \dfrac{\;#2\;}{\;#3\;}\if\relax\detokenize{#1}\relax\else
   \;\;\text{\small\cond{#1}}\fi}
-% Left-aligned displays, for grammars, declarations and derivations.
+% The house display: centred, with its rows aligned at the & marks. The
+% name is historical; displays used to be set flush left.
 \newenvironment{leftdisplay}
-  {\par\vspace{0.6\abovedisplayskip}\noindent\hspace*{1em}%
-   \begin{minipage}{\dimexpr\linewidth-1em\relax}\(\displaystyle
+  {\par\vspace{0.6\abovedisplayskip}\noindent
+   \begin{minipage}{\linewidth}\centering\(\displaystyle
    \begin{aligned}[t]}
   {\end{aligned}\)\end{minipage}\par\vspace{0.6\belowdisplayskip}%
    \noindent\ignorespacesafterend}
