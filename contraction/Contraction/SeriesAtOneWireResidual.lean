@@ -129,7 +129,6 @@ theorem survivor_selected (p : CentrePosition P Q A δ c) :
   classical
   unfold survivor
   rw [dite_eq_left p.2]
-  rfl
 
 theorem survivor_unselected (p : ℕ)
     (hp : ¬ ∃ a : Literal Symbol,
@@ -154,6 +153,74 @@ theorem survivor_injective :
   · rename_i hp hq
     exact False.elim ((E ⟨q, hq⟩).2 (congrArg Occurrence.inst he).symm)
   · exact congrArg Occurrence.pos he
+
+
+/-- A residual occurrence at the centre is precisely an existing
+unselected centre item. This is closed completion in both directions. -/
+theorem centre_unlinked_iff
+    (h : δ.Accepted (Sum.elim P Q) A .closed) (p : ℕ) :
+    (⟨c, p⟩ : Occurrence) ∈ δ.unlinked (Sum.elim P Q) ↔
+      (∃ x : Item Symbol, δ.item (Sum.elim P Q) ⟨c, p⟩ = some x) ∧
+      ¬ ∃ a : Literal Symbol,
+        δ.literal (Sum.elim P Q) ⟨c, p⟩ = some a ∧ A a.symbol := by
+  rw [Interaction.mem_unlinked, Interaction.mem_occurrences_iff]
+  constructor
+  · rintro ⟨hx, hn⟩
+    exact ⟨hx, fun ⟨a, ha, hs⟩ => hn (h.complete _ _ ha hs)⟩
+  · rintro ⟨hx, hn⟩
+    refine ⟨hx, fun he => ?_⟩
+    obtain ⟨a, ha, hs, _⟩ := h.admissible.hasPartner_of_mem_endpoints he
+    exact hn ⟨a, ha, hs⟩
+
+/-- Exact coverage of unlinked occurrences, once a leaf's only
+unlinked position is its other end. This is a positional statement
+and does not require equality or distinctness of literal values. -/
+theorem survivor_cover (i : I) (hi : δ.instances[c]? = some (.inl i))
+    (h : δ.Accepted (Sum.elim P Q) A .closed)
+    (hleaf : ∀ n : LeafInstance δ c, ∀ p : ℕ,
+      (⟨n.1.val, p⟩ : Occurrence) ∈ δ.unlinked (Sum.elim P Q) ↔ p = r)
+    (o : Occurrence) :
+    o ∈ δ.unlinked (Sum.elim P Q) ↔
+      ∃ p < (P i).length, survivor P Q A c r E p = o := by
+  constructor
+  · intro ho
+    by_cases he : o.inst = c
+    · have hoc : o = ⟨c, o.pos⟩ := by
+        cases o
+        exact congrArg (fun n => Occurrence.mk n _) he
+      have hu := (centre_unlinked_iff P Q A c h o.pos).1 (hoc ▸ ho)
+      obtain ⟨x, hx⟩ := hu.1
+      obtain ⟨j, hj, hitem⟩ := Interaction.item_eq_some.1 hx
+      rw [hi] at hj
+      cases hj
+      refine ⟨o.pos, (List.getElem?_eq_some_iff.1 hitem).1, ?_⟩
+      exact (survivor_unselected P Q A c r E o.pos hu.2).trans hoc.symm
+    · let n : LeafInstance δ c := ⟨⟨o.inst, Interaction.inst_lt_of_mem_unlinked ho⟩, he⟩
+      let p := E.symm n
+      have hoc : o = ⟨n.1.val, o.pos⟩ := by cases o; rfl
+      have hr := (hleaf n o.pos).1 (hoc ▸ ho)
+      obtain ⟨a, ha, _⟩ := p.2
+      obtain ⟨j, hj, hitem⟩ := Interaction.item_eq_some.1 (Interaction.literal_eq_some.1 ha)
+      rw [hi] at hj
+      cases hj
+      refine ⟨p.1, (List.getElem?_eq_some_iff.1 hitem).1, ?_⟩
+      rw [survivor_selected P Q A c r E p]
+      have hn : E p = n := E.apply_symm_apply n
+      rw [hn]
+      exact (congrArg (Occurrence.mk n.1.val) hr.symm).trans hoc.symm
+  · rintro ⟨p, hp, rfl⟩
+    classical
+    by_cases hs : ∃ a : Literal Symbol,
+      δ.literal (Sum.elim P Q) ⟨c, p⟩ = some a ∧ A a.symbol
+    · let q : CentrePosition P Q A δ c := ⟨p, hs⟩
+      change survivor P Q A c r E q.1 ∈ _
+      rw [survivor_selected P Q A c r E q]
+      exact (hleaf (E q) r).2 rfl
+    · rw [survivor_unselected P Q A c r E p hs]
+      apply (centre_unlinked_iff P Q A c h p).2
+      exact ⟨⟨(P i)[p], Interaction.item_eq_some.2
+        ⟨.inl i, hi, List.getElem?_eq_getElem hp⟩⟩, hs⟩
+
 
 end Survivors
 
