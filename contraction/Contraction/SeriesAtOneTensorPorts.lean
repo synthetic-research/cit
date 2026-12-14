@@ -87,7 +87,7 @@ theorem disjoint (T : TensorPorts B) (X Y : SignedInterface B) :
 /-- Tensor object on the same base. Its two source copies are
 disjoint even when X = Y. -/
 noncomputable def tensorObj [DecidableEq B] (T : TensorPorts B)
-    (X Y : Prog B) : Prog B :=
+    (X Y : SignedInterface B) : SignedInterface B :=
   (X.mapPorts T.left).disjointUnion (Y.mapPorts T.right)
 
 theorem tensorObj_allows [DecidableEq B] (T : TensorPorts B)
