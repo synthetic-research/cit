@@ -65,6 +65,73 @@ theorem harmonic_powerSum_finite [Fintype J] (lam : J → ℂ) (r : ℝ)
     have hpos : (1 : ℝ) ≤ (↑(n + 1) : ℝ) := by exact_mod_cast Nat.succ_le_succ (Nat.zero_le n)
     exact (div_le_self (norm_nonneg _) hpos).trans hnorm
 
+/-- Finite nonnegative extended harmonic mass gives real summability
+of the harmonic coefficients. Degree zero is totalized division. -/
+theorem harmonic_summable_of_finite (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n)
+    (h : (∑' n : ℕ, ENNReal.ofReal (a n / (n : ℝ))) < ⊤) :
+    Summable (fun n : ℕ => a n / (n : ℝ)) := by
+  have hs := (ENNReal.hasSum_toReal h.ne).summable
+  simpa only [ENNReal.toReal_ofReal (div_nonneg (ha _) (Nat.cast_nonneg _))] using hs
+
+/-- Nonnegative harmonic summability forces the ordinary arithmetic
+averages to vanish. A fixed finite prefix contributes O(1/N); the
+remaining average is bounded by a tail of the harmonic series.
+No monotonicity or pointwise convergence of a itself is assumed. -/
+theorem average_tendsto_zero_of_harmonic_summable (a : ℕ → ℝ)
+    (ha : ∀ n, 0 ≤ a n) (hs : Summable (fun n : ℕ => a n / (n : ℝ))) :
+    Tendsto (fun N : ℕ => (∑ i ∈ Finset.range N, a i) / (N : ℝ))
+      atTop (𝓝 0) := by
+  let g : ℕ → ℝ := fun n => a n / (n : ℝ)
+  have hg (n : ℕ) : 0 ≤ g n := div_nonneg (ha n) (Nat.cast_nonneg n)
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  have ht : Tendsto (fun k : ℕ => ∑' i : ℕ, g (i + k)) atTop (𝓝 0) :=
+    tendsto_sum_nat_add g
+  obtain ⟨k, hk⟩ := (Metric.tendsto_atTop.mp ht) (ε / 2) (by linarith)
+  let K := k + 1
+  have hK : 0 < K := Nat.succ_pos k
+  have htail : (∑' i : ℕ, g (i + K)) < ε / 2 := by
+    have hh := hk K (Nat.le_succ k)
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg (tsum_nonneg fun i => hg (i + K))] at hh
+    exact hh
+  let C : ℝ := ∑ i ∈ Finset.range K, a i
+  have hC : 0 ≤ C := Finset.sum_nonneg fun i _ => ha i
+  obtain ⟨L, hL⟩ := (Metric.tendsto_atTop.mp
+    (tendsto_const_div_atTop_nhds_zero_nat C)) (ε / 2) (by linarith)
+  refine ⟨max K L, fun N hN => ?_⟩
+  have hKN : K ≤ N := le_trans (le_max_left _ _) hN
+  have hLN : L ≤ N := le_trans (le_max_right _ _) hN
+  have hprefix : C / (N : ℝ) < ε / 2 := by
+    have hh := hL N hLN
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg (div_nonneg hC (Nat.cast_nonneg N))] at hh
+    exact hh
+  have hsplit : (∑ i ∈ Finset.range N, a i) =
+      C + ∑ i ∈ Finset.range (N - K), a (K + i) := by
+    calc
+      _ = ∑ i ∈ Finset.range (K + (N - K)), a i := by rw [Nat.add_sub_of_le hKN]
+      _ = _ := Finset.sum_range_add a K (N - K)
+  have hshift : Summable (fun i : ℕ => g (i + K)) :=
+    (summable_nat_add_iff K).2 hs
+  have hrest : (∑ i ∈ Finset.range (N - K), a (K + i)) / (N : ℝ) ≤
+      ∑' i : ℕ, g (i + K) := by
+    rw [Finset.sum_div]
+    calc
+      _ ≤ ∑ i ∈ Finset.range (N - K), g (i + K) := by
+        apply Finset.sum_le_sum
+        intro i hi
+        have hiN : i + K ≤ N := by
+          have hi' := Finset.mem_range.mp hi
+          omega
+        have hip : 0 < i + K := by omega
+        change a (K + i) / (N : ℝ) ≤ a (i + K) / (↑(i + K) : ℝ)
+        rw [Nat.add_comm K i]
+        exact div_le_div_of_nonneg_left (ha _) (by exact_mod_cast hip) (by exact_mod_cast hiN)
+      _ ≤ _ := hshift.sum_le_tsum _ (fun i _ => hg (i + K))
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg
+    (div_nonneg (Finset.sum_nonneg fun i _ => ha i) (Nat.cast_nonneg N))]
+  rw [hsplit, add_div]
+  linarith
+
 end Spectral
 end CyclicWord
 end Contraction
