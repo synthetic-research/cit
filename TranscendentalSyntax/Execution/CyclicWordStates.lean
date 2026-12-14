@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Execution.CyclicWordTruncation
+import TranscendentalSyntax.Interactions.Renaming
 
 /-!
 # Finite ground states of balanced cyclic words
@@ -43,8 +44,8 @@ theorem mem_enumerate (alphabet : List Symbol) (h : Nat) (t : Term Symbol) :
       · obtain ⟨a, ha, rfl⟩ := List.mem_map.mp ht
         exact .symbol (h + 1) a ha
       · obtain ⟨l, hl, hr⟩ := List.mem_flatMap.mp ht
-        obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hr
-        exact .pair ((ih l).mp hl) ((ih r).mp hr)
+        obtain ⟨r, hr', rfl⟩ := List.mem_map.mp hr
+        exact .pair ((ih l).mp hl) ((ih r).mp hr')
     · intro ht
       change t ∈ alphabet.map Term.symbol ++
         (enumerate alphabet h).flatMap (fun l => (enumerate alphabet h).map (Term.pair l))
@@ -142,6 +143,60 @@ theorem localSolves_iff_closedPath (R : ι → Term Symbol × Term Symbol)
     exact path_of_bounded R S H c hc w τ ht hb
   · rintro ⟨q, hq⟩
     exact local_of_path R S H w q hq
+
+/-- Restrict a closed path to actual word positions. This is the type
+of witnesses to be counted, never the unconstrained total Nat maps. -/
+def FiniteClosedPath (R : ι → Term Symbol × Term Symbol) (S : Symbol → Prop)
+    (H : Nat) (w : List ι) (q : Fin w.length → State S H) : Prop :=
+  ∀ (j : Fin w.length) (i : ι), w[j.val]? = some i →
+    Step R S H i (q j)
+      (q ⟨(j.val + 1) % w.length, Nat.mod_lt _ (Nat.zero_lt_of_lt j.isLt)⟩)
+
+theorem closedPath_iff_finite (R : ι → Term Symbol × Term Symbol)
+    (S : Symbol → Prop) (H : Nat) (c : Symbol) (hc : S c) (w : List ι) :
+    (∃ q, ClosedPath R S H w q) ↔ ∃ q, FiniteClosedPath R S H w q := by
+  constructor
+  · rintro ⟨q, hq⟩
+    exact ⟨fun j => q j.val, fun j i hi => hq j.val j.isLt i hi⟩
+  · rintro ⟨q, hq⟩
+    let Q : Nat → State S H := fun j =>
+      if hj : j < w.length then q ⟨j, hj⟩ else ⟨.symbol c, .symbol H c hc⟩
+    refine ⟨Q, ?_⟩
+    intro j hj i hi
+    have hk : (j + 1) % w.length < w.length := Nat.mod_lt _ (Nat.zero_lt_of_lt hj)
+    simpa only [Q, dif_pos hj, dif_pos hk] using hq ⟨j, hj⟩ i hi
+
+/-- Substitutions agreeing on an instantiated pattern agree on every
+variable of that pattern, by injectivity of the term constructors. -/
+private theorem agree_of_subst_eq (ρ σ : Nat → Term Symbol) (t : Term Symbol)
+    (h : t.subst ρ = t.subst σ) : ∀ x ∈ t.vars, ρ x = σ x := by
+  induction t with
+  | var y =>
+    intro x hx
+    have he : x = y := by simpa [Term.vars] using hx
+    subst x
+    exact h
+  | symbol a => simp [Term.vars]
+  | pair l r ihl ihr =>
+    have he := Term.pair.inj h
+    intro x hx
+    rcases List.mem_append.mp hx with hx | hx
+    · exact ihl he.1 x hx
+    · exact ihr he.2 x hx
+
+/-- No fresh output variables: each indexed edge is a partial function
+on ground states, even if the pattern repeats variables. -/
+theorem step_functional (R : ι → Term Symbol × Term Symbol)
+    (S : Symbol → Prop) (H : Nat) (i : ι)
+    (hr : ∀ x ∈ (R i).2.vars, x ∈ (R i).1.vars)
+    {s t u : State S H} (ht : Step R S H i s t) (hu : Step R S H i s u) :
+    t = u := by
+  obtain ⟨ρ, hρ, hρ'⟩ := ht
+  obtain ⟨σ, hσ, hσ'⟩ := hu
+  have ha := agree_of_subst_eq ρ σ (R i).1 (hρ.trans hσ.symm)
+  have he : (R i).2.subst ρ = (R i).2.subst σ :=
+    Term.subst_congr fun x hx => ha x (hr x hx)
+  exact Subtype.ext (hρ'.symm.trans (he.trans hσ'))
 
 end Truncation
 end CyclicWord
