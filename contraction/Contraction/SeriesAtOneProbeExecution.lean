@@ -103,6 +103,156 @@ theorem generic_coefficient_one (y : B) :
     (d y).1 (dropConfig y 0) = 1 :=
   oneClause_self _
 
+
+/-- The actual selected interface of the singleton probe. -/
+theorem probe_cut_iff (y : B) (i : ℕ) (s : ℕ × B) :
+    s ∈ ((Y y).tagged i).ports ↔ s = (i,y) := by
+  rw [SignedInterface.mem_tagged_ports]
+  change s.1 = i ∧ s.2 ∈ ({y} : Finset B) ↔ _
+  rw [Finset.mem_singleton]
+  exact ⟨fun h => Prod.ext h.1 h.2,fun h => ⟨congrArg Prod.fst h,congrArg Prod.snd h⟩⟩
+
+/-- The two source clauses have exactly one matched pair.
+Use the ordinary centre/leaf star machinery for class uniqueness. -/
+theorem execute_constant_drop [DecidableEq B] (y : B) (t : Term (ℕ × B))
+    (ht : t = .var 0 ∨ t = ground y) :
+    execute (oneClause (constantClause y 0 1) + oneClause (dropClause y 1 t))
+      (fun s => s ∈ ((Y y).tagged 1).ports) =
+      oneClause (dropClause y 0 (.var 0)) := by
+  let P : PUnit.{v+1} → Clause (ℕ × B) := fun _ => constantClause y 0 1
+  let Q : PUnit.{v+1} → Clause (ℕ × B) := fun _ => dropClause y 1 t
+  let A : (ℕ × B) → Prop := fun s => s ∈ ((Y y).tagged 1).ports
+  let L : List (ℕ × PUnit.{v+1}) := [(1,PUnit.unit)]
+  let δ := expandStar PUnit.unit L 0
+  have hpos (j : PUnit.{v+1}) (p : ℕ) (a : Literal (ℕ × B))
+      (ha : (Q j)[p]? = some (Item.literal a)) (_ : A a.symbol) : p = 0 := by
+    have hlt := (List.getElem?_eq_some_iff.1 ha).1
+    change p < 1 at hlt
+    omega
+  have hcover (p : ℕ) (a : Literal (ℕ × B))
+      (ha : (P PUnit.unit)[p]? = some (Item.literal a)) (hs : A a.symbol) :
+      ∃ n : Fin L.length, (L[n.val]).1 = p := by
+    have hlt := (List.getElem?_eq_some_iff.1 ha).1
+    change p < 2 at hlt
+    have hp : p = 0 ∨ p = 1 := by omega
+    rcases hp with rfl | rfl
+    · change some (Item.literal ⟨.neg,(0,y),.var 0⟩) = some (Item.literal a) at ha
+      cases ha
+      have hh := (probe_cut_iff y 1 _).1 hs
+      exact False.elim ((by decide : (0 : ℕ) ≠ 1) (congrArg Prod.fst hh))
+    · exact ⟨⟨0,by decide⟩,rfl⟩
+  let a : Fin L.length → Literal (ℕ × B) := fun _ => ⟨.pos,(1,y),ground y⟩
+  let b : Fin L.length → Literal (ℕ × B) := fun _ => ⟨.neg,(1,y),t⟩
+  have had : δ.Admissible (Sum.elim P Q) A := by
+    apply expandStar_admissible P Q A PUnit.unit L 0 a b
+    · intro n m _
+      apply Fin.ext
+      have hn := n.isLt
+      have hm := m.isLt
+      change n.val < 1 at hn
+      change m.val < 1 at hm
+      omega
+    · intro n
+      have hn : n = ⟨0,by decide⟩ := Fin.ext (by have h := n.isLt; change n.val < 1 at h; omega)
+      subst n
+      rfl
+    · rintro n
+      rfl
+    · intro n
+      exact (probe_cut_iff y 1 _).2 rfl
+    · intro n
+      refine ⟨by decide,rfl,Term.var,fun _ => ground y,?_⟩
+      rcases ht with rfl | rfl <;> rfl
+  have hcomplete := expandStar_complete P Q A PUnit.unit L 0 hcover hpos
+  let μ : Nat → Term (ℕ × B) := fun n =>
+    if n = slot 1 0 ∧ t = .var 0 then ground y else .var n
+  have heq : δ.equations (Sum.elim P Q) =
+      [(ground y,t.rename (slot 1))] := rfl
+  have hμ : FiniteUnification.Principal (δ.equations (Sum.elim P Q)) μ := by
+    rw [heq]
+    rcases ht with rfl | rfl
+    · let rhs : Nat → Option (Term (ℕ × B)) := fun n =>
+        if n = slot 1 0 then some (ground y) else none
+      have hm : μ = leafSubst rhs := by
+        funext n
+        by_cases hn : n = slot 1 0 <;> simp [μ,rhs,leafSubst,hn]
+      rw [hm]
+      apply leafSubst_principal _ rhs
+      · intro e he
+        simp only [List.mem_singleton] at he
+        subst e
+        exact ⟨slot 1 0,ground y,by simp [rhs],Or.inr rfl⟩
+      · intro n g hg
+        by_cases hn : n = slot 1 0
+        · subst n
+          simp [rhs] at hg
+          subst g
+          exact Or.inr (by simp [Term.rename])
+        · simp [rhs,hn] at hg
+      · intro n g hg m hm
+        by_cases hn : n = slot 1 0
+        · subst n
+          simp [rhs] at hg
+          subst g
+          simp [ground,Term.vars] at hm
+        · simp [rhs,hn] at hg
+    · have hm : μ = Term.var := by
+        funext n
+        simp [μ,ground]
+      rw [hm]
+      exact FiniteUnification.principal_reflexive _ [] _ FiniteUnification.principal_empty
+  have hδ : δ.Accepted (Sum.elim P Q) A .closed := ⟨had,⟨μ,hμ.1⟩,hcomplete⟩
+  have hr : Configuration.mk (δ.resolvent (Sum.elim P Q)) =
+      Configuration.mk (dropClause y 0 (.var 0)) := by
+    rw [residual_configuration_principal _ δ μ hμ]
+    have hn : slot 0 0 ≠ slot 1 0 := fun h => (by decide : (0 : ℕ) ≠ 1) (slot_injective h).1
+    have hres : δ.resolventWith (Sum.elim P Q) μ =
+        (dropClause y 0 (.var 0)).map (Item.rename (slot 0)) := by
+      change [Item.literal ⟨.neg,(0,y),μ (slot 0 0)⟩] = _
+      simp [μ,hn,dropClause,Item.rename,Literal.subst,Item.subst]
+    rw [hres,slot_configuration]
+  apply execute_oneClause_star (constantClause y 0 1) Q A 0
+  · intro a b ha hb _
+    exact Tagged.tagged_bound_not_complementary (Y y) (Y y) (by decide : (0 : ℕ) ≠ 1)
+      a b (constant_bound y 0 1 a ha) (constant_bound y 0 1 b hb)
+  · intro i j a b ha hb _
+    exact Tagged.tagged_bound_not_complementary (Y y) SignedInterface.empty
+      (by decide : (1 : ℕ) ≠ 2) a b (drop_bound y 1 2 t a ha) (drop_bound y 1 2 t b hb)
+  · exact hpos
+  · intro j
+    exact ⟨0,⟨.neg,(1,y),t⟩,rfl,(probe_cut_iff y 1 _).2 rfl⟩
+  · intro j j' a b _ _ _
+    exact Subsingleton.elim j j'
+  · exact δ
+  · exact hδ
+  · exact hr
+
+/-- Both generic and specialized drops forget the constant
+output of k, leaving its unconstrained input variable. -/
+theorem constant_then_drop [DecidableEq B] (y : B) (t : Term (ℕ × B))
+    (ht : t = .var 0 ∨ t = ground y) :
+    Tagged.compose (k y) (drop y t) = d y := by
+  apply Subtype.ext
+  change portSeries (Tagged.tagPerm Tagged.returnPerm)
+    (execute (oneClause (constantClause y 0 1) +
+      portSeries (Tagged.tagPerm Tagged.stepPerm) (oneClause (dropClause y 0 t)))
+      (fun s => s ∈ ((Y y).tagged 1).ports)) = _
+  rw [oneClause_transport]
+  change portSeries (Tagged.tagPerm Tagged.returnPerm)
+    (execute (oneClause (constantClause y 0 1) + oneClause (dropClause y 1 t))
+      (fun s => s ∈ ((Y y).tagged 1).ports)) = _
+  rw [execute_constant_drop y t ht,oneClause_transport]
+  rfl
+
+theorem k_then_d [DecidableEq B] (y : B) :
+    Tagged.compose (k y) (d y) = d y :=
+  constant_then_drop y (.var 0) (Or.inl rfl)
+
+theorem k_then_db [DecidableEq B] (y : B) :
+    Tagged.compose (k y) (db y) = d y :=
+  constant_then_drop y (ground y) (Or.inr rfl)
+
+
 end ConstantProbes
 end SeriesAtOne
 end Contraction
