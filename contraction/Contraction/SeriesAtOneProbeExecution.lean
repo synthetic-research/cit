@@ -87,10 +87,10 @@ theorem generic_ne_specialized (y : B) :
   intro h
   have hv := configuration_eq_iff_clauseVariant.1 h
   have hg : Clause.Ground (dropClause y 0 (ground y)) := by
-    intro t ht
-    simp [dropClause] at ht
+    intro t ht ρ
+    simp only [dropClause,List.mem_singleton] at ht
     subst t
-    simp [ground,Item.vars,Literal.vars,Term.vars]
+    rfl
   have he := Clause.eq_of_variant_singleton hg hv
   cases he
 
