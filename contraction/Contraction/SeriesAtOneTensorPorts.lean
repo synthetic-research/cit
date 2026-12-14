@@ -346,7 +346,7 @@ theorem embeddedSeries_add (e : B ↪ B) (S T : SeriesAtOne B)
 on a finite-supported series. The permutation extending the
 embedding on the transported bound is a conjugate of the original
 finite extension. -/
-theorem embeddedSeries_commute [DecidableEq B] (e : B ↪ B) (p : Equiv.Perm B)
+theorem embeddedSeries_commute (e : B ↪ B) (p : Equiv.Perm B)
     (S : SeriesAtOne B) (U : Finset B)
     (hS : SignedSupport S (fun s _ => s ∈ U))
     (hcomm : ∀ s, e (p s) = p (e s)) :
@@ -372,7 +372,7 @@ theorem embeddedSeries_commute [DecidableEq B] (e : B ↪ B) (p : Equiv.Perm B)
 
 /-- Tensor embeddings affect only the base coordinate; composition's
 fresh-copy transport affects only the outer source/target tag. -/
-theorem embeddedSeries_tag [DecidableEq B] (e : B ↪ B) (p : Equiv.Perm ℕ)
+theorem embeddedSeries_tag (e : B ↪ B) (p : Equiv.Perm ℕ)
     (S : SeriesAtOne (ℕ × B)) (U : Finset (ℕ × B))
     (hS : SignedSupport S (fun s _ => s ∈ U)) :
     embeddedSeries (liftPortEmbedding e) (portSeries (Tagged.tagPerm p) S) =
