@@ -159,21 +159,20 @@ theorem closedPath_iff_finite (R : ι → Term Symbol × Term Symbol)
   · rintro ⟨q, hq⟩
     exact ⟨fun j => q j.val, fun j i hi => hq j.val j.isLt i hi⟩
   · rintro ⟨q, hq⟩
-    let Q : Nat → State S H := fun j =>
-      if hj : j < w.length then q ⟨j, hj⟩ else ⟨.symbol c, .symbol H c hc⟩
-    refine ⟨Q, ?_⟩
-    intro j hj i hi
-    have hk : (j + 1) % w.length < w.length := Nat.mod_lt _ (Nat.zero_lt_of_lt hj)
-    change Step R S H i (Q j) (Q ((j + 1) % w.length))
-    have hQ : ∀ k (hk' : k < w.length), Q k = q ⟨k, hk'⟩ := by
-      intro k hk'
-      dsimp only [Q]
-      split
-      · rfl
-      · rename_i hn
-        exact False.elim (hn hk')
-    rw [hQ j hj, hQ _ hk]
-    exact hq ⟨j, hj⟩ i hi
+    by_cases hn : 0 < w.length
+    · let Q : Nat → State S H := fun j => q ⟨j % w.length, Nat.mod_lt _ hn⟩
+      refine ⟨Q, ?_⟩
+      intro j hj i hi
+      change Step R S H i (Q j) (Q ((j + 1) % w.length))
+      have he : ∀ k (hk : k < w.length), Q k = q ⟨k, hk⟩ := by
+        intro k hk
+        apply congrArg q
+        exact Fin.ext (Nat.mod_eq_of_lt hk)
+      rw [he j hj, he _ (Nat.mod_lt _ hn)]
+      exact hq ⟨j, hj⟩ i hi
+    · refine ⟨fun _ => ⟨.symbol c, .symbol H c hc⟩, ?_⟩
+      intro j hj
+      exact False.elim (hn (Nat.zero_lt_of_lt hj))
 
 /-- Substitutions agreeing on an instantiated pattern agree on every
 variable of that pattern, by injectivity of the term constructors. -/
