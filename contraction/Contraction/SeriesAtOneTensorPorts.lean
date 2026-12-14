@@ -413,5 +413,60 @@ theorem arrow_finite_heads {X Y : SignedInterface B} {i j : ℕ}
   · exact hY (SignedInterface.allows_mem hy)
 
 
+
+/-- The embedded sum of two composable local programmes executes
+to the embedding of their composite. The cut is the actual mapped
+interface, not a freely chosen fresh copy. -/
+theorem embeddedSeries_local_comp [DecidableEq B] (e : B ↪ B)
+    {X Y Z : SignedInterface B} {i j k : ℕ}
+    (F : SignedInterface.Program (X.tagged i) (Y.tagged j))
+    (G : SignedInterface.Program (Y.tagged j) (Z.tagged k)) :
+    embeddedSeries (liftPortEmbedding e) (SignedInterface.comp F G).1 =
+      execute (embeddedSeries (liftPortEmbedding e) F.1 +
+        embeddedSeries (liftPortEmbedding e) G.1)
+        (fun s => s ∈ ((Y.mapPorts e).tagged j).ports) := by
+  let U := ((X.tagged i).ports ∪ (Y.tagged j).ports) ∪ (Z.tagged k).ports
+  have hx : (X.tagged i).ports ⊆ U :=
+    Finset.Subset.trans Finset.subset_union_left Finset.subset_union_left
+  have hy : (Y.tagged j).ports ⊆ U :=
+    Finset.Subset.trans Finset.subset_union_right Finset.subset_union_left
+  have hz : (Z.tagged k).ports ⊆ U := Finset.subset_union_right
+  have hF := arrow_finite_heads F U hx hy
+  have hG := arrow_finite_heads G U hy hz
+  have hsum : SignedSupport (F.1 + G.1) (fun s _ => s ∈ U) :=
+    fun C hC a ha => (signedSupport_add F.1 G.1 _ _ hF hG C hC a ha).elim id id
+  change embeddedSeries (liftPortEmbedding e)
+    (execute (F.1 + G.1) (fun s => s ∈ (Y.tagged j).ports)) = _
+  rw [embeddedSeries_execute _ _ U _ hy hsum,
+    embeddedSeries_add _ _ _ U hF hG, mapped_tagged_ports]
+
+/-- Embedded arrows preserve composition in the fixed-copy category.
+All three local copies use a single base embedding. -/
+theorem embedArrow_compose [DecidableEq B] (e : B ↪ B)
+    {X Y Z : SignedInterface B} (F : Tagged.Arrow X Y) (G : Tagged.Arrow Y Z) :
+    embedArrow e (Tagged.compose F G) =
+      Tagged.compose (embedArrow e F) (embedArrow e G) := by
+  apply Subtype.ext
+  let H := SignedInterface.comp F (Tagged.shiftRight G)
+  change embeddedSeries (liftPortEmbedding e)
+    (portSeries (Tagged.tagPerm Tagged.returnPerm) H.1) =
+      portSeries (Tagged.tagPerm Tagged.returnPerm)
+        (execute (embeddedSeries (liftPortEmbedding e) F.1 +
+          portSeries (Tagged.tagPerm Tagged.stepPerm)
+            (embeddedSeries (liftPortEmbedding e) G.1))
+          (fun s => s ∈ ((Y.mapPorts e).tagged 1).ports))
+  rw [embeddedSeries_tag e Tagged.returnPerm H.1
+    ((X.tagged 0).ports ∪ (Z.tagged 2).ports)
+    (arrow_finite_heads H _ Finset.subset_union_left Finset.subset_union_right)]
+  rw [embeddedSeries_local_comp e F (Tagged.shiftRight G)]
+  change portSeries (Tagged.tagPerm Tagged.returnPerm)
+    (execute (embeddedSeries (liftPortEmbedding e) F.1 +
+      embeddedSeries (liftPortEmbedding e) (portSeries (Tagged.tagPerm Tagged.stepPerm) G.1))
+      (fun s => s ∈ ((Y.mapPorts e).tagged 1).ports)) = _
+  rw [embeddedSeries_tag e Tagged.stepPerm G.1
+    ((Y.tagged 0).ports ∪ (Z.tagged 1).ports)
+    (arrow_finite_heads G _ Finset.subset_union_left Finset.subset_union_right)]
+
+
 end SeriesAtOne
 end Contraction
