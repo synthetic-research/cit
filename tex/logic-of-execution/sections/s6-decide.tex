@@ -1,3 +1,779 @@
+% ===========================================================================
 \section{What a test can decide}\label{sec:decide}\label{sec:number}
+% ===========================================================================
 
-Part C writes this section.
+What can a test decide? Two of the sources' tests read one number. For
+finite programmes $P$ and $T$ with degrees and weights $1$, executed
+together on $R$, $T \perp^{\mathrm{fin}} P$ exactly when the measurement
+$\mval = \meas{R}{\mu(P)}{\mu(T)}(1)$ is finite, and $T \perp^1 P$ exactly
+when it is $1$; and when $\mu(P)$ lies on $R$ and $\mu(T)$ on $R^*$, the
+foci $\Ffin$ and $\Fone$ read the same number on the outcome of the point
+$\mu(P)(1)$ against the test $\mu(T)(1)$
+(Proposition~\ref{prop:tests}). With other positive weights, $\mval$ is
+still one number in $[0, \infty]$: the total weight of the classes of
+accepted interactions of $P + T$ on $R$.
+
+\begin{example}[One clause]\label{decide:ex-one-clause}
+Let $P$ have one clause, $[\sy a^-, \sy a^+]$ with the degree $1$ and the
+weight $w > 0$, where $\sy a^\pm$ stands for $\sy a^\pm(\nil)$; let $T$
+be empty, and
+execute them on $R := \{\sy a\}$. An accepted interaction links the literal
+$\sy a^+$ of each instance to the literal $\sy a^-$ of an instance, and it
+is connected, so its instances form a ring: the classes are the cycles of
+$k$ instances, for $k \ge 1$, the cycle of one instance being a loop
+(Figure~\ref{decide:fig-rings}). The weights of the $k$ instances multiply
+to $w^k$, and the automorphisms are the $k$ rotations, so the class has the
+weight $w^k/k$, and the measurement is
+\begin{leftdisplay}
+\meas{R}{\mu(P)}{\zs} = \sum_{k \ge 1} \frac{w^k}{k} \, z^k = -\log(1 -
+  wz).
+\end{leftdisplay}
+So $\mval = -\log(1 - w)$ if $w < 1$, and $\mval = \infty$ if $w \ge 1$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % one instance: a loop
+  \node[ts clause=2] (c) at (0, 0) {$\sy a^-$ \nodepart{two} $\sy a^+$};
+  \draw[ts link] (c.two south) to[out=-90, in=-90, looseness=1.8]
+    (c.one south);
+  \node[ts label] at (0, -1.3) {$k = 1$, weight $w$};
+  % two instances
+  \begin{scope}[xshift=2.6cm]
+    \node[ts clause=2] (d1) at (0, 0) {$\sy a^-$ \nodepart{two} $\sy a^+$};
+    \node[ts clause=2] (d2) at (1.5, 0) {$\sy a^-$ \nodepart{two}
+      $\sy a^+$};
+    \draw[ts link] (d1.east) -- (d2.west);
+    \draw[ts link] (d2.two south) to[out=-90, in=-90, looseness=0.7]
+      (d1.one south);
+    \node[ts label] at (0.75, -1.3) {$k = 2$, weight $w^2/2$};
+  \end{scope}
+  % three instances
+  \begin{scope}[xshift=6.4cm]
+    \node[ts clause=2] (e1) at (0, 0) {$\sy a^-$ \nodepart{two} $\sy a^+$};
+    \node[ts clause=2] (e2) at (1.5, 0) {$\sy a^-$ \nodepart{two}
+      $\sy a^+$};
+    \node[ts clause=2] (e3) at (3.0, 0) {$\sy a^-$ \nodepart{two}
+      $\sy a^+$};
+    \draw[ts link] (e1.east) -- (e2.west);
+    \draw[ts link] (e2.east) -- (e3.west);
+    \draw[ts link] (e3.two south) to[out=-90, in=-90, looseness=0.5]
+      (e1.one south);
+    \node[ts label] at (1.5, -1.3) {$k = 3$, weight $w^3/3$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The classes of Example~\ref{decide:ex-one-clause} with one, two
+and three instances. Each link joins the literal $\sy a^+$ of an instance
+to the literal $\sy a^-$ of the next one around the ring; the class of $k$
+instances has the weight $w^k/k$, as its $k$ rotations are its
+automorphisms.}
+\label{decide:fig-rings}
+\end{figure}
+
+For $w = \frac12$, $\mval = \log 2$, which is transcendental; and $\mval =
+1$ exactly when $w = 1 - e^{-1}$, which is not rational. So with a rational
+weight, $\mval$ is never $1$, and it is finite exactly when $w < 1$. This
+section asks which numbers $\mval$ can be, how fast the coefficients of the
+measurement can grow, and when an algorithm can decide whether $\mval <
+\infty$ and whether $\mval = 1$.
+
+% ---------------------------------------------------------------------------
+\subsection{Values of the measurement}\label{sec:values}
+% ---------------------------------------------------------------------------
+
+In this subsection and the next two, $P$ and $T$ are finite programmes
+with degrees $1$ and positive real weights, executed together on $R$. The set
+of indices of $P + T$ is $J$, and the index $j$ has the list $L_j$ and the
+weight $w_j$. An interaction $\Gamma$ has the set of instances $V_\Gamma$,
+the set of links $M_\Gamma$ and the weight $w(\Gamma)$, the product of the
+weights of its instances. A \emph{class} is an isomorphism class of
+accepted interactions of $P + T$ on $R$, and it has the weight $w(\Gamma) /
+|\Aut\Gamma|$. Every degree is $1$, so $\deg\Gamma = |V_\Gamma|$, and the
+measurement is the series
+\begin{leftdisplay}
+\mval(z) := \meas{R}{\mu(P)}{\mu(T)} = \sum_{[\Gamma]}
+  \frac{w(\Gamma)}{|\Aut\Gamma|} \, z^{|V_\Gamma|},
+\end{leftdisplay}
+summed over the classes; so $\mval = \mval(1)$. A series with nonnegative
+real coefficients $a_n$ has the value $\sum_n a_n \xi^n \in [0, \infty]$
+at each $0 \le \xi \le 1$. By Tonelli's theorem, the values of sums and
+products of such series are the sums and products of their values, with $0
+\cdot \infty = 0$; and the value at $\xi$ increases to the value at $1$ as
+$\xi$ increases to $1$.
+
+A \emph{position on $R$} is an index $j$ together with a position of $L_j$
+whose expression is a literal on $R$. We write $r$ for it, $j(r)$ for its
+index, $\pos(j)$ for the positions on $R$ of the index $j$, and $\pos$ for
+all of them. The position $r$ is positive or negative with its literal, and
+an instance $\gamma$ of the index $j(r)$ has the occurrence $(\gamma, r)$.
+Two positions $r$ and $r'$ are \emph{partners}, $r \dual r'$, when their
+literals have one symbol and opposite signs, and the equation between their
+arguments, with the variables of one renamed apart from those of the other,
+is solvable. A link of a solvable interaction joins occurrences of
+partners, since a unifier of its equation gives one of the equation renamed
+apart. Is the converse true: is an interaction whose links join
+occurrences of partners solvable?
+
+\begin{example}[A counter]\label{decide:ex-counter}
+Let $P := [\sy a^+(\nil)] + [\sy a^-(y), \sy a^+(\sy s(y))]$ and $T :=
+[\sy a^-(y)]$, with degrees and weights $1$, executed together on $\{\sy
+a\}$. An instance of the middle clause has two literals, and the other
+instances have one, so the links of an accepted interaction form a path or
+a cycle. Around a cycle of $k$ instances of the middle clause, with the
+variables $y_1, \dots, y_k$, the links ask for $\sy s(y_1) \eqd y_2, \dots,
+\sy s(y_{k-1}) \eqd y_k$ and $\sy s(y_k) \eqd y_1$, which would make $y_1$
+a proper subterm of itself. So no cycle is solvable, not even the loop of
+one instance, although the two positions of the middle clause are partners.
+Each link joins a positive literal to a negative one, so a path has an
+instance of $[\sy a^+(\nil)]$ at one end, an instance of $[\sy a^-(y)]$ at
+the other, and $k \ge 0$ instances of the middle clause between them. Its
+equations have the unifier that sends the variable of the $i$-th instance
+of the middle clause to $\sy s^{i-1}(\nil)$, and the variable of the
+instance of $[\sy a^-(y)]$ to $\sy s^k(\nil)$
+(Figure~\ref{decide:fig-counter}). So the classes are these paths, one for
+each $k$, each a tree with $k + 2$ instances, which has no automorphism but
+the identity (Section~\ref{sec:measurement}); and the measurement is
+$\sum_{k \ge 0} z^{k + 2} = z^2/(1 - z)$. Every class is a tree, and yet
+there are infinitely many.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[ts clause=1] (s) at (0, 0) {$\sy a^+(\nil)$};
+  \node[ts clause=2] (m1) at (2.9, 0) {$\sy a^-(y_1)$ \nodepart{two}
+    $\sy a^+(\sy s(y_1))$};
+  \node[ts clause=2] (m2) at (6.6, 0) {$\sy a^-(y_2)$ \nodepart{two}
+    $\sy a^+(\sy s(y_2))$};
+  \node[ts clause=1] (t) at (9.5, 0) {$\sy a^-(y_3)$};
+  \draw[ts link] (s.east) -- (m1.west);
+  \draw[ts link] (m1.east) -- (m2.west);
+  \draw[ts link] (m2.east) -- (t.west);
+  % the loop that the partners allow
+  \node[ts clause=2] (l) at (4.75, -1.3) {$\sy a^-(y)$ \nodepart{two}
+    $\sy a^+(\sy s(y))$};
+  \draw[ts link, densely dotted] (l.two south) to[out=-90, in=-90,
+    looseness=1.2] (l.one south);
+  \node[ts symbol] at (4.75, -2.45) {$\sy s(y) \eqd y$};
+\end{tikzpicture}
+\caption{Above, the class of Example~\ref{decide:ex-counter} with $k = 2$.
+Its links ask for $\nil \eqd y_1$, $\sy s(y_1) \eqd y_2$ and $\sy s(y_2)
+\eqd y_3$, which the unifier $y_1 \mapsto \nil$, $y_2 \mapsto \sy
+s(\nil)$, $y_3 \mapsto \sy s(\sy s(\nil))$ solves. Below, the dotted loop
+joins two partners, but its equation $\sy s(y) \eqd y$ has no unifier.}
+\label{decide:fig-counter}
+\end{figure}
+
+The counter is set aside by a hypothesis on unification:
+\begin{leftdisplay}
+&\textup{(H)} && \text{every matching on } R \text{ of the list of a finite
+  set of instances,}\\
+& && \text{whose pairs join occurrences of partners, is solvable.}
+\end{leftdisplay}
+It holds when no two literals on $R$ of one list $L_j$ have a variable in
+common, in particular for ground programmes. Indeed, the equations of the
+pairs of such a matching then have pairwise disjoint sets of variables,
+since instances share no variable; each of them, even for a pair inside one
+instance, is a renaming of the equation of its two positions renamed apart,
+hence solvable; and tidy principal unifiers of the single equations (Fact
+``Tidy unifiers'' of \PaperII) compose to a unifier of all of them. It also
+holds when every literal on $R$ has a variable as its argument, since
+equations between variables are always solvable. It fails for the counter,
+and for $[\sy a^+(y), \sy b^+(y)] + [\sy a^-(\sy c), \sy b^-(\sy d)]$ on
+$\{\sy a, \sy b\}$: each pair is solvable, but together they ask for $y
+\eqd \sy c$ and $y \eqd \sy d$. Under (H), the classes are those of the
+connected interactions that link every occurrence on $R$ to an occurrence
+of a partner.
+
+For a connected interaction $\Gamma$, the \emph{cycle rank}
+\begin{leftdisplay}
+b(\Gamma) := |M_\Gamma| - |V_\Gamma| + 1
+\end{leftdisplay}
+of its graph, which has the instances as vertices and an edge for each link
+(Section~\ref{sec:measurement}), is at least $0$. We use two classical
+facts about finite connected graphs, in which loops and parallel edges are
+allowed: the cycle rank is $0$ exactly when the graph is a tree, with no
+cycle, loop or parallel links; and when it is $1$, the graph has exactly
+one cycle, possibly a loop or two parallel links, and every other link is a
+bridge.
+
+\begin{proposition}[Values of the measurement]\label{prop:values}
+Assume that $P + T$ satisfies \textup{(H)} on $R$.
+\begin{enumerate}
+\item If every class is a tree, the classes are finitely many; so $\mval$
+  is finite, and rational when the weights are.
+\item If every class has cycle rank at most $1$, then
+  \begin{leftdisplay}
+  \mval(\xi) = \mval^{(0)}(\xi) + \mval^{(1)}(\xi) \qquad (0 \le \xi \le
+    1),
+  \end{leftdisplay}
+  where the series $\mval^{(b)}(z)$ sums $w(\Gamma) z^{|V_\Gamma|} /
+  |\Aut\Gamma|$ over the classes of cycle rank $b$. If moreover the weights
+  are rational, a class has cycle rank $1$, and $\mval < \infty$, then
+  \begin{leftdisplay}
+  \mval = a - \tfrac12 \log d
+  \end{leftdisplay}
+  with real algebraic numbers $a \ge 0$ and $0 < d < 1$, and $\mval$ is
+  transcendental.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+In Example~\ref{decide:ex-one-clause}, every class has cycle rank $1$; for
+a rational weight $w < 1$, $a = 0$ and $d = (1 - w)^2$. If a class has
+cycle rank at least $2$, that is, two independent cycles, then $\mval =
+\infty$, with or without (H) (Theorem~\ref{thm:growth}(1)).
+
+The proof uses two classical theorems from outside combinatorics. Which
+real numbers can polynomial conditions single out? By Tarski's decision
+method \cite{Tarski1948}, every first-order formula about the ordered field
+of real numbers, with rational constants, is equivalent to one without
+quantifiers; in particular, the truth of such sentences can be decided. So
+a real number that is the only one to satisfy such a formula in one free
+variable is algebraic. Indeed, the formula is then equivalent to a Boolean
+combination of conditions $f > 0$ and $f = 0$ on the variable, with
+polynomials $f$ with rational coefficients; near a point that is a root of
+none of the nonzero $f$, each condition keeps its truth value, so an
+isolated solution is a root of one of them. And by the Hermite--Lindemann
+theorem \cite{Lindemann1882}, $e^\alpha$ is transcendental for every
+nonzero algebraic number $\alpha$.
+
+The construction counts instances and links. An accepted interaction links
+every occurrence on $R$, so its numbers of instances of each index, and of
+links between the occurrences of each pair of partners, satisfy linear
+equations; under (H), every solution of these equations in natural numbers
+comes from a complete, solvable interaction.
+
+\begin{lemma}[Balance]\label{lem:balance}
+Assume \textup{(H)}. For real vectors $m = (m_j)_{j \in J}$ and $k =
+(k_{rr'})$, indexed by the partners $r \dual r'$ with $r$ positive, let
+$\chi(m, k) := \sum_j m_j - \sum_{r, r'} k_{rr'}$, and let $\mathcal{N}$
+be the set of the $(m, k) \ge 0$ with $\sum_j m_j = 1$ and
+\begin{leftdisplay}
+\sum_{r' \dual r} k_{rr'} = m_{j(r)} \quad (r \text{ positive}), \qquad
+\sum_{r' \dual r} k_{r'r} = m_{j(r)} \quad (r \text{ negative}).
+\end{leftdisplay}
+\begin{enumerate}
+\item There are no classes exactly when $\mathcal{N}$ is empty. Otherwise
+  $\chi$ has a minimum $\chi_*$ on $\mathcal{N}$, which is rational and
+  computed from the partner relation.
+\item When $\mathcal{N}$ is not empty, a class has a cycle exactly when
+  $\chi_* \le 0$, and a class has cycle rank at least $2$ exactly when
+  $\chi_* < 0$.
+\item If $\chi_* > 0$, every class is a tree with at most $1/\chi_*$
+  instances.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{decide:app-balance}) reads each class as a point
+of $\mathcal{N}$. A class $\Gamma$ with $m_j$ instances of each index $j$
+and $k_{rr'}$ links between occurrences of $r$ and of $r'$ gives the point
+$(m, k)/|V_\Gamma|$, where $\chi$ takes the value $(1 -
+b(\Gamma))/|V_\Gamma|$. Conversely, under (H), a solution in natural
+numbers of the equations of $\mathcal{N}$ other than $\sum_j m_j = 1$
+gives a complete, solvable interaction, by joining the occurrences of
+partners in the numbers it prescribes; its components are classes, and
+their numbers $1 - b$ add up to $\chi(m, k)$. And $\mathcal{N}$ is a
+bounded polyhedron, whose vertices are rational and computed from the
+partner relation.
+
+The counter shows that (H) cannot be dropped from
+Proposition~\ref{prop:values}(1) or from Lemma~\ref{lem:balance}: every
+class is a tree, but the classes are infinitely many; and the point of
+$\mathcal{N}$ with one instance of the middle clause and one link between
+its two positions has $\chi = 0$, although no class has a cycle.
+
+How are $\mval^{(0)}$ and $\mval^{(1)}$ computed? Under (H), a class of
+cycle rank $0$ or $1$ can be cut into trees. A \emph{planted tree} at a
+position $r$ on $R$ is a connected interaction whose graph is a tree, whose
+links join occurrences of partners, and in which exactly one occurrence on
+$R$ lies in no link: the occurrence $(\gamma, r)$ of its \emph{root}
+$\gamma$. Let
+\begin{leftdisplay}
+\varphi(r) := \sum_{[\Lambda]} w(\Lambda) \, z^{|V_\Lambda|},
+\end{leftdisplay}
+summed over the isomorphism classes of planted trees $\Lambda$ at $r$.
+Removing the root of a planted tree at $r$ leaves, at each other position
+$r'$ of its index, a planted tree at a partner of $r'$; so
+\begin{leftdisplay}
+\varphi(r) = w_{j(r)} \, z \prod_{r' \in \pos(j(r)) \setminus \{r\}} \;
+  \sum_{r'' \dual r'} \varphi(r'') \qquad (r \in \pos),
+\end{leftdisplay}
+a polynomial system that determines the coefficients of the series
+$\varphi(r)$, one degree after another. A tree has one more instance than
+links, and its automorphisms act freely on its instances and on its links;
+so $\mval^{(0)}$ is the weighted count of the trees with a marked instance,
+up to isomorphism, less that of the trees with a marked link. Cut at the
+mark, each count becomes a polynomial in $z$ and the series $\varphi(r)$. A
+class of cycle rank $1$ is a cycle with planted trees attached, and it
+reads as a closed sequence of \emph{steps}: a step enters an instance at a
+position $r_1$, leaves it at another position $r_2$ of the same index, and
+enters the next instance at a partner $r_3$ of $r_2$, while planted trees
+hang at the other positions. Let $\Omega$ be the matrix, indexed by the
+positions on $R$, whose entry $\Omega(r_1, r_3)$ is the series of the steps
+from $r_1$ to $r_3$, again a polynomial in $z$ and the series
+$\varphi(r)$. Marking an instance on a cycle of $k$ instances, and one of
+the two directions around the cycle, gives $2k$ markings, on which the
+automorphisms act freely; so
+\begin{leftdisplay}
+\mval^{(1)}(z) = \frac12 \sum_{k \ge 1} \frac{\trace(\Omega^k)}{k}.
+\end{leftdisplay}
+At a real point $\xi$ where the entries of $\Omega$ have finite values,
+this sum has the value $-\frac12 \log\det(1 - \Omega)$, for the matrix of
+these values, when every eigenvalue of that matrix has modulus less than
+$1$, and $\infty$ otherwise. And the values of the series $\varphi(r)$ at
+$\xi$ form the least solution in $[0, \infty]$ of the system at $z = \xi$.
+Being the least solution is not an equation, as it compares with all the
+other solutions, but it is a first-order condition about the real numbers,
+once the system is restricted to a set of positions, computed from the
+partner relation, at which planted trees occur in classes; there the values
+are finite when $\mval < \infty$.
+
+Appendix~\ref{decide:app-values} proves these facts, as
+Lemmas~\ref{lem:trees-cycles}, \ref{lem:nonnegative-matrices}
+and~\ref{lem:below-one}, and Appendix~\ref{decide:app-values-proof}
+derives Proposition~\ref{prop:values} from them. Part~(1) follows from
+Lemma~\ref{lem:balance}. In part~(2), with rational weights and $\mval <
+\infty$, the numbers $\mval^{(0)}(\xi)$ and $e^{-2 \mval^{(1)}(\xi)} =
+\det(1 - \Omega)$ are given at each $0 < \xi < 1$ by first-order formulas
+with rational constants, and $a := \mval^{(0)}(1)$ and $d := e^{-2
+\mval^{(1)}(1)}$ are their limits as $\xi$ increases to $1$. So each of $a$
+and $d$ is the only number that some first-order formula with rational
+constants singles out, and it is algebraic. A class of cycle rank $1$ has
+a positive weight, and $\mval^{(1)}(1) \le \mval < \infty$, so $0 < d <
+1$; and if $\mval$ were algebraic, then $\log d = 2(a - \mval)$ would be a
+nonzero algebraic number, and $d = e^{\log d}$ would be transcendental,
+which it is not.
+
+% ---------------------------------------------------------------------------
+\subsection{Growth of the measurement}\label{sec:growth}
+% ---------------------------------------------------------------------------
+
+How fast can the coefficients of the measurement grow? In
+Example~\ref{decide:ex-one-clause}, the coefficient of $z^k$ is $w^k/k$:
+one cycle gives at most exponential growth. Two independent cycles give
+factorial growth.
+
+\begin{example}[Two loops]\label{decide:ex-two-loops}
+Let $P$ have one clause, $[\sy a^-, \sy a^+, \sy b^-, \sy b^+]$ with the
+degree $1$ and the weight $w > 0$, let $T$ be empty, and execute them on
+$\{\sy a, \sy b\}$.
+One instance with a loop on $\sy a$ and a loop on $\sy b$ is accepted, and
+has cycle rank $2$. Number $h$ instances $1, \dots, h$. An interaction of
+them that links every literal joins the literal $\sy a^+$ of each instance
+$i$ to the literal $\sy a^-$ of an instance $\pi(i)$, and $\sy b^+$ to
+$\sy b^-$ along another permutation $\pi'$; it is accepted when it is
+connected, as when $\pi$ is a cycle of length $h$
+(Figure~\ref{decide:fig-lifts}). So at least $(h - 1)! \, h!$ of the
+$(h!)^2$ such interactions are accepted, and by Lemma~\ref{lem:numbered}
+below the classes with $h$ instances have the total weight at least $w^h
+(h - 1)!$. The measurement has the radius of convergence $0$, whatever the
+weight.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % the class of one instance
+  \node[ts node] (g) at (0, 0) {$\gamma$};
+  \draw[ts link] (g) to[out=60, in=120, looseness=7] node[above, ts symbol]
+    {$\sy a$} (g);
+  \draw[ts link] (g) to[out=-60, in=-120, looseness=7] node[below,
+    ts symbol] {$\sy b$} (g);
+  \node[ts label] at (0, -1.75) {$\Gamma$};
+  % a lift to three instances
+  \begin{scope}[xshift=4.6cm]
+    \node[ts node] (g1) at (90:1.1) {$\gamma_1$};
+    \node[ts node] (g2) at (210:1.1) {$\gamma_2$};
+    \node[ts node] (g3) at (330:1.1) {$\gamma_3$};
+    \draw[ts link] (g1) -- node[left, ts symbol] {$\sy a$} (g2);
+    \draw[ts link] (g2) -- node[below, ts symbol] {$\sy a$} (g3);
+    \draw[ts link] (g3) -- node[right, ts symbol] {$\sy a$} (g1);
+    \draw[ts link] (g1) to[out=60, in=120, looseness=7] node[above,
+      ts symbol] {$\sy b$} (g1);
+    \draw[ts link] (g2) to[out=150, in=210, looseness=7] node[left,
+      ts symbol] {$\sy b$} (g2);
+    \draw[ts link] (g3) to[out=-30, in=30, looseness=7] node[right,
+      ts symbol] {$\sy b$} (g3);
+    \node[ts label] at (0, -1.75) {a lift of $\Gamma$ to three instances};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left, the class $\Gamma$ of one instance in
+Example~\ref{decide:ex-two-loops}, of cycle rank $2$. Right, one of its
+lifts to three instances: the links on $\sy a$ follow a cycle of length
+$3$, which makes the lift connected, and the links on $\sy b$ follow any
+permutation, here the identity.}
+\label{decide:fig-lifts}
+\end{figure}
+
+We keep the setting of Subsection~\ref{sec:values}, without (H), and write
+\begin{leftdisplay}
+\mval(z) = \sum_{n \ge 1} a_n z^n,
+\end{leftdisplay}
+so that $a_n$ is the total weight of the classes with $n$ instances. The
+\emph{excess} of a class is
+\begin{leftdisplay}
+\rho(\Gamma) := \frac{|M_\Gamma| - |V_\Gamma|}{|V_\Gamma|} =
+  \frac{b(\Gamma) - 1}{|V_\Gamma|},
+\end{leftdisplay}
+so that $\rho(\Gamma) > 0$ exactly when $b(\Gamma) \ge 2$; and $\rho^*$ is
+the supremum of the excesses of the classes, or $-\infty$ if there is none.
+It is at most $|\pos|$, since each instance has at most $|\pos|$
+occurrences on $R$, so that $|M_\Gamma| \le |\pos| \, |V_\Gamma|$. Let
+$\bar w$ be the largest of $1$ and the weights $w_j$. The series has the
+radius of convergence $1/\limsup_n a_n^{1/n} \in [0, \infty]$ and the
+\emph{growth order}
+\begin{leftdisplay}
+\nu := \limsup_{n \to \infty} \frac{\log \max(1, a_n)}{n \log n};
+\end{leftdisplay}
+a series $\sum_n a_n z^n$ is \emph{Gevrey of order} $\nu' \ge 0$ when $a_n
+\le C^n (n!)^{\nu'}$ for some $C$ and all $n \ge 1$. For a vector $m =
+(m_j)_{j \in J}$ of natural numbers, let $V_m$ be the set of the instances
+$(j, i)$ with $1 \le i \le m_j$, as in \PaperII; let $|m| := \sum_j m_j$,
+$m! := \prod_j m_j!$ and $w^m := \prod_j w_j^{m_j}$; and let
+$\mathrm{Acc}(V_m)$ be the set of the accepted interactions with the set of
+instances $V_m$.
+
+\begin{lemma}[Numbered instances]\label{lem:numbered}
+The classes with $m_j$ instances of each index $j$ have the total weight
+$w^m \, |\mathrm{Acc}(V_m)| / m!$. So
+\begin{leftdisplay}
+a_n = \sum_{|m| = n} \frac{w^m \, |\mathrm{Acc}(V_m)|}{m!}.
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Apply Lemma ``Orbits'' of \PaperII, part~(3), with trivial groups, so that
+its group $H_m$ has the order $m!$, to the function on interactions that
+is $w(\Gamma)$ on the accepted ones and $0$ on the others. It is constant
+on classes, as isomorphisms keep acceptance and weights, and $w(\Gamma) =
+w^m$ when $V_\Gamma = V_m$.
+\end{proof}
+
+\begin{lemma}[Upper bound]\label{lem:upper-bound}
+If a class has $n$ instances, then
+\begin{leftdisplay}
+a_n \le (n + 1)^{|J|} \, \bigl(|J| \, \bar w\bigr)^n \,
+  \frac{\lfloor n (1 + \rho^*) \rfloor!}{n!}.
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{decide:app-upper-bound}) counts. An accepted
+interaction with the set of instances $V_m$ is determined by a bijection,
+for each symbol of $R$, between its positive and its negative occurrences
+on that symbol, and its excess bounds its number of links by $\lfloor n (1
++ \rho^*) \rfloor$; Lemma~\ref{lem:numbered} then gives the bound, with
+$1/m! \le |J|^n/n!$.
+
+The lower bound comes from lifts, as in Example~\ref{decide:ex-two-loops}.
+
+\begin{lemma}[Covers]\label{lem:covers}
+Let $\Gamma$ be a class with cycle rank $b \ge 2$ and $n_0$ instances,
+$m_j$ of each index $j$, and let $c_\Gamma := \prod_j m_j^{m_j}$, with $0^0
+:= 1$. For every $h \ge 1$,
+\begin{leftdisplay}
+a_{h n_0} \ge w(\Gamma)^h \, \frac{(h!)^{b - 2} \, (h - 1)!}{c_\Gamma^h}.
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{decide:app-covers}) lifts $\Gamma$ to $h$ copies
+of each instance: each link of $\Gamma$ becomes $h$ links, which join the
+copies of its two ends along a permutation of $\{1, \dots, h\}$. Every
+choice of these permutations gives a complete, solvable interaction.
+Renumbering the copies along a spanning tree of $\Gamma$ makes the
+permutations of the tree identities, while each of the $b$ other links
+keeps a free permutation, and the lift is connected as soon as one of these
+is a cycle of length $h$. This gives at least $(h!)^{n_0 - 1} (h - 1)! \,
+(h!)^{b - 1}$ accepted lifts, and Lemma~\ref{lem:numbered} divides their
+number by $(hm)!$, which is at most $(h!)^{n_0} c_\Gamma^h$.
+
+\begin{theorem}[Growth]\label{thm:growth}
+\begin{enumerate}
+\item The series $\mval(z)$ has a positive radius of convergence exactly
+  when every class has cycle rank at most $1$. Otherwise $\mval(\xi) =
+  \infty$ for every $\xi > 0$; in particular $\mval = \infty$.
+\item Its growth order is $\nu = \max(0, \rho^*)$.
+\item If $\nu = 0$, then $a_n \le C^n$ for some $C$ and all $n$. If $\nu >
+  0$, then $a_n \le C^n (n!)^\nu$ for some $C$ and all $n$, and for each
+  class $\Gamma$ with $b(\Gamma) \ge 2$ there is a $C'$ with $a_N \ge
+  C'^{-N} (N!)^{\rho(\Gamma)}/N$ for every positive multiple $N$ of
+  $|V_\Gamma|$. So
+  the series is Gevrey of order $\nu$ and of no smaller order, and no
+  growth order lies strictly between the exponential and the factorial of a
+  positive order.
+\item Assume \textup{(H)}. If $\mathcal{N}$ is empty, there are no classes
+  and $\nu = 0$. Otherwise $\rho^* = -\chi_*$, some class has the excess
+  $-\chi_*$, and $\nu = \max(0, -\chi_*)$, which is rational and computed
+  from the partner relation.
+\item If each index has at most two positions on $R$, then every class has
+  cycle rank at most $1$, the radius of convergence is at least $1/(|J| \,
+  \bar w)$, and $\nu = 0$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) If every class has cycle rank at most $1$, then $\rho^* \le 0$, and
+Lemma~\ref{lem:upper-bound} gives $a_n \le (n + 1)^{|J|} (|J| \, \bar
+w)^n$ for every $n$; so the radius of convergence is at least $1/(|J| \,
+\bar w)$. If a class $\Gamma$ has cycle rank $b \ge 2$ and $n_0$
+instances, Lemma~\ref{lem:covers} gives $a_{h n_0} \ge (h - 1)! \,
+(w(\Gamma)/c_\Gamma)^h$, whose root of order $h n_0$ tends to infinity with
+$h$. So the radius is $0$; and for $\xi > 0$, $\mval(\xi) \ge a_{h n_0}
+\xi^{h n_0}$ for every $h$, so $\mval(\xi) = \infty$.
+
+The proofs of (2) to (5) are in Appendix~\ref{decide:app-growth}. Parts
+(2) and (3) compare the bounds of Lemmas~\ref{lem:upper-bound}
+and~\ref{lem:covers} through $\log n! = n \log n + O(n)$. Part (4) reads
+the excesses on the polyhedron $\mathcal{N}$ of Lemma~\ref{lem:balance}: a
+point where $\chi$ is least gives an interaction whose components are
+classes with the average excess $-\chi_*$. In part (5), a finite connected
+graph in which each vertex is an end of at most two links is a path or a
+cycle.
+\end{proof}
+
+So, for finite programmes with degrees $1$ and positive weights, the radius
+of convergence is positive exactly when every class has cycle rank at most
+$1$; otherwise the coefficients grow factorially, with the exact Gevrey
+order $\nu = \rho^* > 0$. Only part~(4) assumes (H). The programmes of
+\PaperII\ may carry groups of symmetries on their clauses. By Corollary
+``Presentation invariance'' of \PaperII, a clause with the group $G$ and
+the weight $w$ executes as the clause with the trivial group and the weight
+$w/|G|$, so the theorem applies to them too.
+
+% ---------------------------------------------------------------------------
+\subsection{Deciding the tests}\label{decide:deciding}
+% ---------------------------------------------------------------------------
+
+Under (H), can an algorithm decide whether $\mval < \infty$ and whether
+$\mval = 1$? Unification computes the partner relation, and the results
+above reduce both questions to it and to Tarski's method.
+
+\begin{corollary}[Deciding the tests]\label{cor:decide}
+Let $P + T$ satisfy \textup{(H)} on $R$, and let the weights be rational.
+Then whether $\mval < \infty$ and whether $\mval = 1$ are decidable, and
+$\mval \ne 1$ as soon as a class has a cycle. With weights $1$, $\mval <
+\infty$ exactly when $\mathcal{N}$ is empty or $\chi_* > 0$; so the tests
+$\perp^{\mathrm{fin}}$ and $\perp^1$ of Proposition~\ref{prop:tests} are
+decided by computing $\chi_*$ and listing the classes.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{decide:app-decide}) follows the sign of $\chi_*$,
+which Lemma~\ref{lem:balance} computes once the unification algorithm
+\cite{Robinson1965} has decided the partners. If $\mathcal{N}$ is empty,
+$\mval = 0$. If $\chi_* > 0$, the classes are trees with at most
+$1/\chi_*$ instances, and listing them computes the rational number
+$\mval$. If $\chi_* < 0$, a class has cycle rank at least $2$, and $\mval =
+\infty$. If $\chi_* = 0$, then $\mval$ is infinite or transcendental by
+Proposition~\ref{prop:values}(2), so $\mval \ne 1$; and $\mval < \infty$
+exactly when a sentence about the real numbers holds: that the least
+solutions at the points $0 < \xi < 1$ give bounded values to the two parts
+of $\mval(\xi)$. Tarski's method decides this sentence. When $\mval <
+\infty$, it decides in the same way, for each rational number $c$, whether
+$a \le c$ and whether $d \le c$, and halving intervals gives $a$ and $d$ to
+any precision. So under (H), with rational
+weights, $\mval$ is computed: it is a rational number, or $\infty$, or $a -
+\frac12 \log d$ with $a$ and $d$ computed to any precision.
+
+% ---------------------------------------------------------------------------
+\subsection{Undecidability without (H)}\label{sec:undecidable}
+% ---------------------------------------------------------------------------
+
+Without (H), can an algorithm still decide the tests? The counter of
+Example~\ref{decide:ex-counter} already computes: unification carries a
+number along a path, one link at a time. It can carry the tape of a machine
+as well, and then the tests are undecidable, already for clauses of at most
+two literals on one symbol. We encode Turing machines in programmes, with a
+clock, like the counter's, that makes every cycle unsolvable.
+
+A \emph{machine} $M$ is a deterministic Turing machine with one tape,
+infinite in both directions, with an initial state $q_0$ and a halting
+state $q_h$ (Appendix~\ref{decide:app-encoding} recalls the rest). It
+\emph{halts} on a word $\omega$ after $k$ steps when its run from the tape
+that holds $\omega$, with the head on the first letter of $\omega$, first
+reaches $q_h$ after $k$ steps; $\mathrm{Halt}(M)$ is the set of the words
+on which it halts. Words, machines and finite programmes are coded by
+words. Which sets of words can an algorithm decide, or at least list? A
+set is \emph{recursively enumerable}, or \emph{r.e.}, when it is
+$\mathrm{Halt}(M)$ for a machine $M$, and a \emph{difference of r.e.\ sets}
+is a set $E \setminus E'$ with $E$ and $E'$ r.e. A set $E$ is $\Sigma^0_1$
+when, for a decidable relation $D$, $\omega \in E$ exactly when $D(\omega,
+i)$ holds for some number $i$; it is $\Sigma^0_2$ when, for a decidable
+relation $D$, $\omega \in E$ exactly when there is an $i$ such that
+$D(\omega, i, l)$ holds for every $l$; and it is $\Pi^0_1$ when its
+complement is $\Sigma^0_1$. The $\Sigma^0_1$ sets are the r.e.\ sets: a
+machine can search for $i$, and a machine halts on $\omega$ exactly when,
+for some $i$, it halts on $\omega$ within $i$ steps. A set $E$
+\emph{reduces} to $E'$ when, for a computable function $f$, $\omega \in E$
+exactly when $f(\omega) \in E'$; and $E'$ is \emph{complete} for a class of
+sets when it lies in the class and every set of the class reduces to it.
+The set of the pairs $(M, \omega)$ with $\omega \in \mathrm{Halt}(M)$ is
+r.e., by a universal machine \cite[\S\S6--7]{Turing1937}, and it is not
+decidable: Turing shows that no machine decides whether a given machine
+ever prints a given symbol \cite[\S8]{Turing1937}, and a machine that runs
+a given one, and halts as soon as this one is about to print the symbol,
+halts exactly when it prints it. Each of the four classes above contains
+this set or its complement, so no set that is complete for one of them is
+decidable.
+
+How does a programme run a machine? Take the states and the letters of $M$
+to be symbols, and write $(t_1, t_2, \dots, t_n)$ for $(t_1, (t_2, \dots,
+t_n))$, and $(t_1)$ for $t_1$. A \emph{snapshot} of $M$ is a ground term
+$(q, t_1, t_2)$: the state $q$, and the \emph{half-tapes} $t_1$ and $t_2$,
+the lists of the letters left of the head, nearest first, and of the
+letters from the head rightwards, each ending with $\nil$. The snapshot of
+a word $\omega = c_1 \cdots c_n$ is $g_\omega := (q_0, \nil, (c_1, \dots,
+c_n, \nil))$. A step of $M$ becomes a \emph{transition clause}
+\begin{leftdisplay}
+[\sy a^-((q, t_1, t_2), y), \ \sy a^+((q', t'_1, t'_2), \sy s(y))]
+\end{leftdisplay}
+on one symbol $\sy a$, where $\sy a^\pm(t, t') := \sy a^\pm((t, t'))$. A
+snapshot to which the step applies is an instance of $(q, t_1, t_2)$, and
+the corresponding instance of $(q', t'_1, t'_2)$ is the next snapshot; the
+variable $y$ is a \emph{clock}, which counts the steps, as in the
+counter. Definition~\ref{def:clocked},
+in Appendix~\ref{decide:app-encoding}, lists these clauses, by the state,
+the letter read, the move, and whether the half-tapes are empty where the
+step acts; they form the programme $\Delta(M)$. Exactly one of them applies
+to each snapshot whose state is not $q_h$, and none to the others
+(Lemma~\ref{lem:determinism}). The \emph{start} $[\sy a^+(g_\omega,
+\nil)]$ of a word $\omega$ begins a run, the \emph{stop} $[\sy a^-((q_h,
+y_1, y_2), y)]$ ends it, and the \emph{wait clause} $[\sy a^-((q_h, y_1,
+y_2), y), \ \sy a^+((q_h, y_1, y_2), \sy s(y))]$ marks time after the
+machine has halted. Every clause has degree and weight $1$.
+
+More generally, call a programme on the one symbol $\sy a$, with degrees
+and weights $1$, \emph{clocked} when each of its clauses is a \emph{start}
+$[\sy a^+(g, \nil)]$ with $g$ ground, a \emph{stop} $[\sy a^-(t, y)]$, or a
+\emph{transition} $[\sy a^-(t, y), \sy a^+(t', \sy s(y))]$; in a stop
+and in a transition, $y$ is a variable that occurs neither in $t$ nor in
+$t'$, and every variable of $t'$ occurs in $t$. A \emph{derivation} is a
+sequence of a start, $k \ge 0$ transitions and a stop, with ground terms
+$g_0, \dots, g_k$: $g_0$ is the
+term $g$ of the start; $g_{i - 1} = t[\theta_i]$ and $g_i = t'[\theta_i]$
+for the terms $t$ and $t'$ of the $i$-th transition and a substitution
+$\theta_i$; and $g_k = t[\theta]$ for the term $t$ of the stop and a
+substitution $\theta$. The terms $g_i$ are determined by the sequence,
+since the variables of $t'$ occur in $t$. For a word $\omega$, the
+programme
+\begin{leftdisplay}
+[\sy a^+(g_\omega, \nil)] + \Delta(M) + [\sy a^-((q_h, y_1, y_2), y)]
+\end{leftdisplay}
+is clocked, and so is this programme with the wait clause added. The
+measurement $\meas{R}{\mu(P)}{\mu(T)}$ depends only on $P + T$, as $\mu(P)
++ \mu(T) = \mu(P + T)$; we call it the measurement of $P + T$.
+
+\begin{proposition}[Runs]\label{prop:runs}
+Let $P$ and $T$ be programmes whose sum $P + T$ is clocked, executed
+together on $\{\sy a\}$.
+\begin{enumerate}
+\item Every connected interaction is a path or a cycle, and no cycle is
+  solvable.
+\item Every accepted interaction is a path from an instance of a start,
+  through instances of transitions, to an instance of a stop, and its
+  sequence of indices is a derivation. This gives a bijection from the
+  classes onto the derivations. The class of a derivation with $k$
+  transitions has no automorphism but the identity and has $k + 2$
+  instances, so the measurement is $\sum z^{k + 2}$, over the derivations.
+\item If $M$ halts on $\omega$ after $k$ steps, then the measurement of
+  $[\sy a^+(g_\omega, \nil)] + \Delta(M) + [\sy a^-((q_h, y_1, y_2), y)]$
+  is $z^{k + 2}$, and that of this programme with the wait clause added is
+  $z^{k + 2}/(1 - z)$. If $M$ does not halt on $\omega$, both are $0$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{decide:app-runs}) follows the clocks. Each
+instance has at most two occurrences, so a connected interaction is a path
+or a cycle. Around a cycle, every instance is an instance of a transition,
+and the links ask the clock of each instance to be $\sy s$ of the clock of
+the previous one, as in the counter, which no unifier allows. Along a path,
+the clock of the $i$-th instance after the start is forced to be $\sy s^{i
+- 1}(\nil)$, so the equations of the links say exactly that the terms of
+the transitions follow one another as in a derivation; and by
+Lemma~\ref{lem:determinism}, the only derivations of the programmes in (3)
+follow the run of $M$ on $\omega$.
+
+\begin{proposition}[Undecidable tests]\label{prop:undecidable}
+Consider finite programmes $P$ and $T$ with degrees and weights $1$,
+executed together on the set $R$ of the symbols of their literals, and let
+$\mval$ be the value at $1$ of the measurement of $P + T$.
+\begin{enumerate}
+\item Whether the execution has a class is $\Sigma^0_1$-complete.
+\item Whether $\mval = 1$, that is, whether $T \perp^1 P$, is complete for
+  the differences of r.e.\ sets.
+\item Whether $\mval < \infty$, that is, whether $T \perp^{\mathrm{fin}}
+  P$, is $\Sigma^0_2$-complete.
+\item Whether the measurement has a positive radius of convergence is
+  $\Pi^0_1$-complete.
+\end{enumerate}
+Parts~\textup{(1)} to~\textup{(3)} hold already when $P + T$ is clocked, so
+that its clauses have at most two literals, all on one symbol, and
+part~\textup{(4)} when its clauses have at most three literals; for clauses
+of at most two literals the radius is always positive
+(Theorem~\ref{thm:growth}(5)). So none of these questions is decidable, and
+no computable function of $P + T$ bounds the number of instances of a
+smallest class, when there is a class.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+\emph{Membership.} The finite interactions of $P + T$ can be listed;
+whether one of them is accepted is decidable by the unification algorithm
+\cite{Robinson1965}, and whether two of them are isomorphic by trying the
+finitely many bijections between their instances. With
+Proposition~\ref{prop:tests} and Theorem~\ref{thm:growth}(1), this puts
+each of the four sets in its class (Appendix~\ref{decide:app-undecidable}).
+
+\emph{Hardness.} (1) Every r.e.\ set is $\mathrm{Halt}(M)$ for a machine
+$M$. The map that sends $\omega$ to $[\sy a^+(g_\omega, \nil)] + \Delta(M)
++ [\sy a^-((q_h, y_1, y_2), y)]$ is computable, and by
+Proposition~\ref{prop:runs}(3) the image of $\omega$ has a class exactly
+when $\omega \in \mathrm{Halt}(M)$. The proofs of (2) to (4), in
+Appendix~\ref{decide:app-undecidable}, build programmes in the same way.
+For (2), a bridge clause starts a second machine $M'$ where the first
+halts, so that $\mval$ is $1$ if only $M$ halts on $\omega$, and $2$ if
+both do. For (3), a growing start writes $n$ letters $1$, for any $n$, and
+hands them to a machine that halts on finitely many such words exactly when
+a $\Sigma^0_2$ condition holds. For (4), the start and the stop carry two
+more literals each, on new symbols; linked to each other, these close the
+path of a halting run into an interaction of cycle rank $2$.
+
+By the background above, none of the four sets is decidable. Finally, if a
+computable function $f$ bounded the number of instances of a smallest class
+of $P + T$, listing the interactions of $P + T$ with at most $f(P + T)$
+instances would decide whether $P + T$ has a class, against (1).
+\end{proof}
+
+Under (H), with rational weights, all four questions are decidable.
+Whether there is a class is, since there is none exactly when
+$\mathcal{N}$ is empty (Lemma~\ref{lem:balance}); so is whether the radius
+is positive, since it is exactly when $\mathcal{N}$ is empty or $\chi_* \ge
+0$ (Theorem~\ref{thm:growth}(1) and Lemma~\ref{lem:balance}(2)); and so are
+the tests (Corollary~\ref{cor:decide}). So every family of finite
+programmes with degrees $1$ and rational weights on which one of these
+questions is undecidable contains infinitely many programmes that violate
+(H), as the counter does: otherwise these algorithms, with a finite table
+for the other programmes, would decide it.
+
+So a test can decide what the cycles of the classes and unification allow.
+Under (H) and with rational weights, the partner relation and the weights
+determine the measurement: when every class is a tree, the classes are
+finitely many and $\mval$ is rational; when a class has one cycle and none
+has two, $\mval$ is infinite, or transcendental of the form $a - \frac12
+\log d$ with algebraic $a$ and $d$; and when a class has two independent
+cycles, with or without (H), its lifts make the coefficients grow like a
+positive power of the factorial, and $\mval(\xi) = \infty$ for every $\xi
+> 0$. Without (H),
+unification carries a computation along a path, and the first two tests
+are undecidable, at the levels of Proposition~\ref{prop:undecidable}.
+Throughout, a clause has as many instances in a class as the class needs:
+execution copies clauses, and the measurement counts the copies. Whether a
+series itself can be copied and discarded coherently is the question of
+Section~\ref{sec:copying}.

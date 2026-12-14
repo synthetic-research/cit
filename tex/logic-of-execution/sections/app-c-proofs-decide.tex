@@ -1,3 +1,725 @@
+% ===========================================================================
 \subsection{Proofs for Section~\ref{sec:decide}}\label{decide:app-proofs}
+% ===========================================================================
 
-Part C writes this subsection.
+This subsection proves the results of Section~\ref{sec:decide} whose proofs
+are only sketched there, with its notation.
+
+\subsubsection{Proof of Lemma~\ref{lem:balance}}\label{decide:app-balance}
+
+Let $\Gamma$ be a complete, solvable interaction with $m_j$ instances of
+each index $j$ and $k_{rr'}$ links between occurrences of $r$ and of $r'$.
+Each occurrence of a position on $R$ lies in one link, which joins it to an
+occurrence of a partner. So $(m, k)$ satisfies the equations of
+$\mathcal{N}$ other than $\sum_j m_j = 1$, and $\chi(m, k) = |V_\Gamma| -
+|M_\Gamma|$. If $\Gamma$ is connected, $(m, k)/|V_\Gamma|$ lies in
+$\mathcal{N}$, where $\chi$ takes the value $(1 - b(\Gamma))/|V_\Gamma|$.
+Conversely, let $(m, k) \ne 0$ satisfy these equations with values in the
+natural numbers. Take $m_j$ new instances of each index $j$. For each
+position $r$ on $R$, split the occurrences of $r$ into groups, one for each
+partner $r'$ of $r$, of size $k_{rr'}$ or $k_{r'r}$; then join the group of
+$r$ for $r'$ to the group of $r'$ for $r$ by a bijection. By (H) this is a
+complete, solvable interaction with these numbers. So $\chi(m, k)$ is the
+sum of the numbers $1 - b$ of its connected components. Each of them is
+complete, and solvable, since a unifier of all the equations unifies those
+of each component; so each is accepted.
+
+$\mathcal{N}$ is a polyhedron, defined by linear equations and inequalities
+with integer coefficients, and bounded, since its coordinates are at most
+$1$. Each of its vertices is the only solution of a system formed by some
+of these equations and some equations $m_j = 0$ or $k_{rr'} = 0$; so the
+vertices are finitely many, rational and computable. If $\mathcal{N}$ is
+not empty, $\chi$ attains its minimum at one of them. (1) A rational point
+of $\mathcal{N}$, times a common denominator, gives a nonempty complete,
+solvable interaction, whose components are classes. (2) A class with
+$b(\Gamma) \ge 1$, or $\ge 2$, gives a point with $\chi \le 0$, or $< 0$.
+Conversely, a rational point where $\chi \le 0$, or $< 0$, times a common
+denominator, gives an interaction whose components have numbers $1 - b$ of
+sum $\le 0$, or $< 0$; so one of them has $b \ge 1$, or $b \ge 2$. (3) If
+$\chi_* > 0$, then $(1 - b(\Gamma))/|V_\Gamma| \ge \chi_*$ for every class,
+so $b(\Gamma) = 0$ and $|V_\Gamma| \le 1/\chi_*$. \qed
+
+\subsubsection{Trees, cycles and least solutions}\label{decide:app-values}
+
+We prove here the three lemmas behind Proposition~\ref{prop:values}, with
+the planted trees and the series $\varphi(r)$ of
+Subsection~\ref{sec:values}. Under (H), a planted tree is
+solvable. An automorphism of a planted tree fixes its root, the only
+instance with an occurrence on $R$ in no link, so it is the identity
+(Lemma~\ref{lem:free-action}). Write $\varphi(r, \xi)$ for the value of
+$\varphi(r)$ at $\xi$, and let $\bar\varphi(r) := \sum_{r' \dual r}
+\varphi(r')$. The position $r$ is \emph{productive} when $\varphi(r) \ne
+0$. For a tuple $\eta = (\eta(r))_{r \in \pos}$ of variables, let
+$\bar\eta(r) := \sum_{r' \dual r} \eta(r')$, and consider the tuple
+$\Phi(z, \eta)$, the polynomial $\Theta(z, \eta)$ and the matrix $\Omega(z,
+\eta)$, indexed by $\pos$, with
+\begin{leftdisplay}
+\Phi(z, \eta)(r) &:= w_{j(r)} \, z \prod_{r' \in \pos(j(r)) \setminus
+  \{r\}} \bar\eta(r'),\\
+\Theta(z, \eta) &:= \sum_{j \in J} w_j \, z \prod_{r \in \pos(j)}
+  \bar\eta(r) \; - \sum_{r \text{ positive}} \eta(r) \, \bar\eta(r),\\
+\Omega(z, \eta)(r_1, r_3) &:= w_{j(r_1)} \, z
+  \sum_{\substack{r_2 \in \pos(j(r_1)) \setminus \{r_1\}\\ r_2 \dual r_3}}
+  \; \prod_{r \in \pos(j(r_1)) \setminus \{r_1, r_2\}} \bar\eta(r).
+\end{leftdisplay}
+Putting the series $\varphi(r)$ for the variables $\eta(r)$ gives the tuple
+of series $\Phi(z, \varphi)$, the series $\Theta(z, \varphi)$ and the
+matrix of series $\Omega(z, \varphi)$, the matrix $\Omega$ of
+Subsection~\ref{sec:values}: the term of $\Omega(z, \eta)(r_1, r_3)$ for
+$r_2$ reads a step, which enters an instance at $r_1$, leaves it at $r_2$,
+and enters the next instance at a partner $r_3$ of $r_2$, while planted
+trees hang at the other positions.
+
+\begin{lemma}[Trees and cycles]\label{lem:trees-cycles}
+Assume \textup{(H)}.
+\begin{enumerate}
+\item The tuple $\varphi = (\varphi(r))_{r \in \pos}$ is the only tuple of
+  series in $z\series{\mathbb{R}}$ with $\varphi = \Phi(z, \varphi)$.
+\item The classes of cycle rank $0$ give $\mval^{(0)}(z) = \Theta(z,
+  \varphi)$.
+\item The classes of cycle rank $1$ give
+  \begin{leftdisplay}
+  \mval^{(1)}(z) = \frac12 \sum_{k \ge 1} \frac{\trace\bigl(\Omega(z,
+    \varphi)^k\bigr)}{k};
+  \end{leftdisplay}
+  those whose cycle has $k$ instances give $\trace(\Omega(z,
+  \varphi)^k)/2k$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let $\Lambda$ be a planted tree at $r$ with root $\gamma$. Since its
+graph is a tree, removing $\gamma$ leaves one component for each $r' \in
+\pos(j(r)) \setminus \{r\}$: the one that contains the instance $\gamma'$
+linked to $(\gamma, r')$, at a partner $r''$ of $r'$. It is a planted tree
+at $r''$ with root $\gamma'$. Conversely, a new instance of the index
+$j(r)$, with each position $r' \ne r$ linked to the root of a planted tree
+at a partner $r''$ of $r'$, is a planted tree at $r$. Isomorphisms map
+roots to roots and keep positions. So the classes of planted trees at $r$
+correspond to the choices, for each $r' \in \pos(j(r)) \setminus \{r\}$, of
+a partner $r''$ of $r'$ and a class of planted trees at $r''$; weights
+multiply and numbers of instances add, which gives the equations. They
+determine the coefficient of $z^n$ in each $\varphi(r)$ from the
+coefficients of lower degree.
+
+(2) Let $\Gamma$ be a tree in a class, with an instance $\gamma$ of the
+index $j$ marked. As in (1), removing $\gamma$ leaves, for each $r \in
+\pos(j)$, a planted tree at the partner whose occurrence is linked to
+$(\gamma, r)$. So the first sum of $\Theta(z, \varphi)$ adds up $w(\Gamma)
+z^{|V_\Gamma|}$ over the classes of trees with a marked instance. The group
+$\Aut\Gamma$ acts freely on $V_\Gamma$ (Lemma~\ref{lem:free-action}), so
+the class of $\Gamma$ carries $|V_\Gamma|/|\Aut\Gamma|$ classes with a
+marked instance. Likewise, removing a marked link leaves two planted trees,
+at its positive and at its negative end, so the second sum adds up over the
+classes of trees with a marked link; and $\Aut\Gamma$ acts freely on the
+links, since an automorphism that fixes a link fixes its positive end. As
+$|V_\Gamma| - |M_\Gamma| = 1$, the difference is $\mval^{(0)}(z)$.
+
+(3) Let $\Gamma$ have cycle rank $1$, and $k$ instances on its cycle. Mark
+an instance $\gamma_1$ of the cycle and one of its two occurrences
+$(\gamma_1, r_1)$ on links of the cycle; for a loop, these are its two
+ends. Automorphisms map the cycle onto itself, and $\Aut\Gamma$ acts freely
+on these $2k$ markings, so the class of $\Gamma$ carries $2k/|\Aut\Gamma|$
+classes of marked interactions. Read the cycle from the marking:
+$(\gamma_1, r'_1)$ is the other occurrence of $\gamma_1$ on the cycle,
+$(\gamma_2, r_2)$ the one linked to it, and so on, until $(\gamma_k, r'_k)$
+is linked to $(\gamma_1, r_1)$. Every other occurrence $(\gamma_i, r)$ on
+$R$ lies on a bridge, beyond which lies a planted tree at a partner of $r$.
+So the classes of marked interactions correspond to the data of the pairs
+$(r_i, r'_i)$ of distinct positions of one index with $r'_i \dual r_{i +
+1}$, the indices $i$ read modulo $k$, and of the partners and classes of
+these planted trees: an isomorphism of marked interactions keeps the data,
+and every datum arises, from $k$ new instances joined in a ring. Summing
+$w(\Gamma) z^{|V_\Gamma|}$ over the data gives $\sum_{r_1, \dots, r_k}
+\Omega(r_1, r_2) \cdots \Omega(r_k, r_1) = \trace(\Omega^k)$, for the
+matrix $\Omega := \Omega(z, \varphi)$.
+\end{proof}
+
+At a real point the series become numbers, and the sum over the cycles
+becomes the logarithm of a determinant.
+
+\begin{lemma}[Nonnegative matrices]\label{lem:nonnegative-matrices}
+Let $\Omega$ be a real square matrix with nonnegative entries, and
+$c(\Omega) := \sum_{k \ge 1} \trace(\Omega^k)/k \in [0, \infty]$. The
+following are equivalent: $c(\Omega) < \infty$; every eigenvalue of
+$\Omega$ has modulus less than $1$; $\Omega \psi < \psi$, entry by entry,
+for some vector $\psi$ with positive entries. Then $\det(1 - \Omega) =
+e^{-c(\Omega)}$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Index the rows and the columns of $\Omega$ by a finite set, and let
+$\zeta_1, \dots, \zeta_n$ be its eigenvalues, with multiplicities, so that
+$\trace(\Omega^k) = \sum_i \zeta_i^k \ge 0$. If every $|\zeta_i| < 1$,
+then $c(\Omega) = -\sum_i \operatorname{Log}(1 - \zeta_i)$, with the
+principal logarithm; so $c(\Omega) < \infty$ and $e^{-c(\Omega)} = \prod_i
+(1 - \zeta_i) = \det(1 - \Omega)$. If $c(\Omega) < \infty$, the series
+$f(s) := \sum_k \trace(\Omega^k) s^k/k$, whose coefficients are
+nonnegative, converges uniformly on the closed unit disc, so it is
+continuous there and holomorphic inside. For small $|s|$ the same
+computation gives $e^{-f(s)} = \det(1 - s\Omega)$; both sides are
+holomorphic on the open disc, so they agree there, and by continuity on the
+closed disc. So $\det(1 - s\Omega) \ne 0$ for $|s| \le 1$, and every
+$|\zeta_i| < 1$. Then $\sum_{k \ge 0} \Omega^k$ converges, and $\psi :=
+\sum_{k \ge 0} \Omega^k \mathbf{1}$, with $\mathbf{1}$ the vector of ones,
+has $\psi \ge \mathbf{1}$ and $\Omega\psi = \psi - \mathbf{1} < \psi$.
+Conversely, let $\Omega \psi < \psi$ with $\psi > 0$, and $\Omega v = \zeta
+v$ with $v \ne 0$. For an index $r$ at which $|v(r)|/\psi(r)$ is largest,
+$|v(r)| > 0$, and
+\begin{leftdisplay}
+|\zeta| \, |v(r)| \le \sum_{r'} \Omega(r, r') \, |v(r')| \le
+  \frac{|v(r)|}{\psi(r)} \, (\Omega\psi)(r) < |v(r)|,
+\end{leftdisplay}
+so $|\zeta| < 1$.
+\end{proof}
+
+At a real point, the equations $\eta = \Phi(\xi, \eta)$ can have solutions
+with infinite entries, so we keep only the positions that matter. By
+Lemma~\ref{lem:trees-cycles}(1), and as the weights are positive, a
+position is productive exactly when every other position of its index has
+a productive partner; by induction on the number of instances of a planted
+tree, the productive positions are reached by iterating this rule from the
+empty set. A \emph{step} is a triple $(r_1, r_2, r_3)$ of positions on $R$
+with $r_2 \ne r_1$ of the index of $r_1$, $r_2 \dual r_3$, and every other
+position of that index with a productive partner; so $\Omega(z,
+\varphi)(r_1, r_3)$ is the sum, over the steps $(r_1, r_2, r_3)$, of
+nonzero series. A step is \emph{cyclic} when it lies in a sequence of steps
+$(r_1, r'_1, r_2), (r_2, r'_2, r_3), \dots, (r_k, r'_k, r_1)$. Let
+$\Omega^\circ(z, \eta)$ keep only the terms of $\Omega(z, \eta)$ from
+cyclic steps. Each nonzero term of $\trace(\Omega(z, \varphi)^k)$ comes
+from such a sequence, so $\trace(\Omega^\circ(z, \varphi)^k) =
+\trace(\Omega(z, \varphi)^k)$. Let $\mathcal{Q}$ be the least set of
+productive positions $r$ with
+\begin{leftdisplay}
+&\textup{(a)} && r \in \mathcal{Q} \text{ if } r \text{ has a productive
+  partner};\\
+&\textup{(b)} && r \in \mathcal{Q} \text{ if } r \dual r'' \text{ for a
+  cyclic step } (r_1, r_2, r_3)\\
+& && \quad \text{and an } r'' \in \pos(j(r_1)) \setminus \{r_1, r_2\};\\
+&\textup{(c)} && r \in \mathcal{Q} \text{ if } r \dual r'' \text{ for an }
+  r' \in \mathcal{Q} \text{ and an } r'' \in \pos(j(r')) \setminus \{r'\}.
+\end{leftdisplay}
+The productive positions, the steps and $\mathcal{Q}$ are computed from the
+partner relation by finite iterations. The series $\Theta(z, \varphi)$, the
+matrix $\Omega^\circ(z, \varphi)$, and the series $\Phi(z, \varphi)(r)$
+for $r \in \mathcal{Q}$, do not change when $\varphi(r')$ is replaced by
+$0$ for every $r' \notin \mathcal{Q}$. Indeed, an unproductive
+$\varphi(r')$ is $0$. A nonzero term of the first sum of $\Theta$ picks a
+productive partner of every position of an index, so these positions are
+productive too, and (a) puts the partners in $\mathcal{Q}$; similarly for
+the second sum. And (b) and (c) cover $\Omega^\circ$ and the series
+$\Phi(z, \varphi)(r)$.
+
+For $0 < \xi < 1$ and $\eta \in [0, \infty)^{\mathcal{Q}}$, let $\Phi(\xi,
+\eta)(r)$ for $r \in \mathcal{Q}$, $\Theta(\xi, \eta)$ and
+$\Omega^\circ(\xi, \eta)$ be the polynomials evaluated at $z = \xi$, with
+$\eta(r) := 0$ for $r \notin \mathcal{Q}$. Write $\mathrm{LS}(\xi, \eta)$,
+for ``least solution'', when $\eta(r) = \Phi(\xi, \eta)(r)$ for every $r
+\in \mathcal{Q}$, and $\eta \le \eta'$ for every $\eta' \in [0,
+\infty)^{\mathcal{Q}}$ with $\eta'(r) = \Phi(\xi, \eta')(r)$ for every $r
+\in \mathcal{Q}$. It is a first-order formula about the real numbers, with
+rational constants when the weights are rational.
+
+\begin{lemma}[Below $1$]\label{lem:below-one}
+Assume \textup{(H)}, and let $0 < \xi < 1$.
+\begin{enumerate}
+\item If $\mathrm{LS}(\xi, \eta)$, then $\eta = (\varphi(r, \xi))_{r \in
+  \mathcal{Q}}$ and $\mval^{(0)}(\xi) = \Theta(\xi, \eta)$. If moreover
+  $\Omega^\circ(\xi, \eta) \psi < \psi$ for some vector $\psi$ with positive
+  entries, then $\mval^{(1)}(\xi) = -\frac12 \log\det(1 - \Omega^\circ(\xi,
+  \eta))$; otherwise $\mval^{(1)}(\xi) = \infty$.
+\item If $\mval < \infty$, then $\varphi(r, \xi) < \infty$ for every $r \in
+  \mathcal{Q}$, and $\mathrm{LS}(\xi, (\varphi(r, \xi))_{r \in
+  \mathcal{Q}})$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Write $\varphi(\cdot, \xi)$ for the tuple $(\varphi(r, \xi))_{r \in
+\mathcal{Q}}$ in $[0, \infty]^{\mathcal{Q}}$.
+
+(1) By Lemma~\ref{lem:trees-cycles}(1) and the choice of $\mathcal{Q}$,
+$\varphi(r, \xi) = \Phi(\xi, \varphi(\cdot, \xi))(r)$ for every $r \in
+\mathcal{Q}$, in $[0, \infty]$. Let $\eta^{(0)} := 0$, and let
+$\eta^{(i + 1)}$ be the tuple of the polynomials $\Phi(z, \eta^{(i)})(r)$
+in $z$, for $r \in \mathcal{Q}$, with $\eta^{(i)}(r') := 0$ for $r' \notin
+\mathcal{Q}$. By induction, they increase coefficient by coefficient and
+agree with $(\varphi(r))_{r \in \mathcal{Q}}$ up to the degree $i$, since
+the coefficient of $z^n$ in $\Phi(z, \eta)(r)$ depends only on the
+coefficients of lower degree in $\eta$. So their values at $\xi$ increase
+to $\varphi(\cdot, \xi)$; and each of these values is at most $\eta'$ for
+every $\eta' \in [0, \infty]^{\mathcal{Q}}$ with $\eta'(r) = \Phi(\xi,
+\eta')(r)$ for every $r \in \mathcal{Q}$, since $\Phi(\xi, \cdot)$ is
+monotone. So $\varphi(\cdot, \xi)$ is the least such $\eta'$. If
+$\mathrm{LS}(\xi, \eta)$, then $\varphi(\cdot, \xi) \le \eta$ is finite,
+hence a solution in $[0, \infty)^{\mathcal{Q}}$, and $\eta \le
+\varphi(\cdot, \xi)$; so $\eta = \varphi(\cdot, \xi)$.
+
+The two sums of $\Theta(\xi, \eta)$ are then the values at $\xi$ of the two
+sums of $\Theta(z, \varphi)$, which do not change when $\varphi(r')$ is
+replaced by $0$ for $r' \notin \mathcal{Q}$. These values are finite, and
+both sums have nonnegative coefficients, so the value at $\xi$ of their
+difference, the series $\mval^{(0)}(z)$ of Lemma~\ref{lem:trees-cycles}(2),
+is $\Theta(\xi, \eta)$. Likewise, the entries of $\Omega^\circ(\xi, \eta)$
+are the values at $\xi$ of those of $\Omega^\circ(z, \varphi)$; since
+$\trace(\Omega^\circ(z, \varphi)^k) = \trace(\Omega(z, \varphi)^k)$,
+Lemma~\ref{lem:trees-cycles}(3) and Tonelli's theorem give $2
+\mval^{(1)}(\xi) = c(\Omega^\circ(\xi, \eta))$, and
+Lemma~\ref{lem:nonnegative-matrices} gives the rest.
+
+(2) First, every $r \in \mathcal{Q}$ is \emph{live}: some class has a link
+at an occurrence $(\gamma, r)$ whose removal leaves $\gamma$ in a planted
+tree at $r$. We show this along the rules that define $\mathcal{Q}$, using
+planted trees at productive positions; each interaction below is complete
+and connected, and its links join occurrences of partners, so it is
+accepted by (H).
+\begin{itemize}
+\item[(a)] Link the roots of a planted tree at $r$ and of a planted tree
+  at a productive partner of $r$.
+\item[(b)] Let the cyclic step $(r_1, r'_1, r_2)$ lie in a sequence of
+  steps $(r_i, r'_i, r_{i + 1})$, for $i$ in $\mathbb{Z}/k$, and let $r
+  \dual r''$ with $r'' \in \pos(j(r_1)) \setminus \{r_1, r'_1\}$. Take new
+  instances $\gamma_i$ of the index $j(r_i)$, with $(\gamma_i, r'_i)$
+  linked to $(\gamma_{i + 1}, r_{i + 1})$. Link every other position of
+  every $\gamma_i$ to the root of a planted tree at a productive partner:
+  at $r$ for the position $r''$ of $\gamma_1$.
+\item[(c)] Let $r \dual r''$ with $r' \in \mathcal{Q}$ and $r'' \in
+  \pos(j(r')) \setminus \{r'\}$. In a class for $r'$, replace the planted
+  tree at $r'$ by one whose root has its position $r''$ linked to the root
+  of a planted tree at $r$, and its other positions to roots of planted
+  trees at productive partners, which exist since $r'$ is productive.
+\end{itemize}
+
+Now let $r$ be live, with the class $\Gamma$, the planted tree $\Lambda_0$
+at $r$, and $\Gamma_0$ the rest of $\Gamma$: its other instances, with
+their links except the one at the root of $\Lambda_0$. Replacing
+$\Lambda_0$ by a planted tree $\Lambda$ at $r$ gives a class
+$\Gamma_\Lambda$, with the weight $w(\Lambda) \, w(\Gamma_0)$ and
+$|V_\Lambda| + |V_{\Gamma_0}|$ instances. With the link at the root of
+$\Lambda$ marked, it determines the class of $\Lambda$: cut that link, and
+keep the side of its end at $r$. A class $\Gamma'$ with $n$ instances
+carries $|M_{\Gamma'}| / |\Aut\Gamma'| \le |\pos| \, n / |\Aut\Gamma'|$
+classes with a marked link, since $\Aut\Gamma'$ acts freely on the links
+(proof of Lemma~\ref{lem:trees-cycles}(2)). Hence
+\begin{leftdisplay}
+w(\Gamma_0) \, \xi^{|V_{\Gamma_0}|} \, \varphi(r, \xi)
+  &\le |\pos| \sum_{[\Gamma']} |V_{\Gamma'}| \, \xi^{|V_{\Gamma'}|} \,
+  \frac{w(\Gamma')}{|\Aut\Gamma'|}\\
+  &\le |\pos| \, \max_{n \ge 1} (n \xi^n) \, \mval < \infty.
+\end{leftdisplay}
+So $\varphi(\cdot, \xi)$ is finite, and $\mathrm{LS}(\xi, \varphi(\cdot,
+\xi))$ by the proof of~(1).
+\end{proof}
+
+\subsubsection{Proof of Proposition~\ref{prop:values}}%
+\label{decide:app-values-proof}
+
+(1) By Lemma~\ref{lem:balance}, either there are no classes, or $\chi_* >
+0$ and every class has at most $1/\chi_*$ instances; finitely many classes
+do. So $\mval$ is a finite sum of numbers $w(\Gamma)/|\Aut\Gamma|$.
+
+(2) Every class has cycle rank $0$ or $1$, so $\mval(\xi) =
+\mval^{(0)}(\xi) + \mval^{(1)}(\xi)$. Now let the weights be rational, a
+class have cycle rank $1$, and $\mval < \infty$. By
+Lemma~\ref{lem:below-one}, for $0 < \xi < 1$ exactly one $\eta$ satisfies
+$\mathrm{LS}(\xi, \eta)$, and since $\mval^{(1)}(\xi) \le \mval < \infty$,
+\begin{leftdisplay}
+\mval^{(0)}(\xi) = \Theta(\xi, \eta), \qquad
+\mval^{(1)}(\xi) = -\tfrac12 \log \det(1 - \Omega^\circ(\xi, \eta)).
+\end{leftdisplay}
+As $\xi$ increases to $1$, $\mval^{(0)}(\xi)$ increases to
+$\mval^{(0)}(1)$ and $\mval^{(1)}(\xi)$ to $\mval^{(1)}(1)$. So $a :=
+\mval^{(0)}(1)$ is the least upper bound of the numbers $\Theta(\xi, \eta)$
+with $0 < \xi < 1$ and $\mathrm{LS}(\xi, \eta)$, and $d := e^{-2
+\mval^{(1)}(1)}$ is the greatest lower bound of the numbers $\det(1 -
+\Omega^\circ(\xi, \eta))$. Since $\mathrm{LS}$ is defined by a first-order
+formula with rational constants, $a$ and $d$ are each the only solution of
+a first-order formula in one free variable with rational constants, and
+they are algebraic (Subsection~\ref{sec:values}). A class of cycle rank $1$
+has positive weight, so $0 < \mval^{(1)}(1) \le \mval$, $0 < d < 1$, and
+$\mval = \mval^{(0)}(1) + \mval^{(1)}(1) = a - \frac12 \log d$. If $\mval$
+were algebraic, so would be $\log d = 2(a - \mval)$, which is not $0$; by
+the Hermite--Lindemann theorem, $d = e^{\log d}$ would be transcendental.
+\qed
+\subsubsection{Proof of Lemma~\ref{lem:upper-bound}}%
+\label{decide:app-upper-bound}
+
+Let $|m| = n$, with $\mathrm{Acc}(V_m)$ not empty. An accepted interaction
+with the set of instances $V_m$ links every occurrence on $R$, so its
+number $n'$ of links is half the number of occurrences on $R$ in $V_m$, and
+it is determined by a bijection, for each symbol of $R$, from the positive
+occurrences of that symbol to the negative ones. Each link has one positive
+end, so if the symbols of $R$ have $k_1, k_2, \dots$ positive occurrences,
+then $k_1 + k_2 + \cdots = n'$, and there are at most $k_1! \, k_2! \cdots
+\le n'!$ such bijections. As the excess $(n' - n)/n$ of the interaction is
+at most $\rho^*$, $n' \le \lfloor n (1 + \rho^*) \rfloor$, and
+$|\mathrm{Acc}(V_m)| \le \lfloor n (1 + \rho^*) \rfloor!$. Moreover $w^m
+\le \bar w^n$, and $1/m! \le |J|^n/n!$, since the multinomial coefficient
+$n!/m!$ is at most $\sum_{|m'| = n} n!/m'! = |J|^n$. There are at most $(n
++ 1)^{|J|}$ vectors $m$ with $|m| = n$, and Lemma~\ref{lem:numbered} gives
+the bound. \qed
+
+\subsubsection{Proof of Lemma~\ref{lem:covers}}\label{decide:app-covers}
+
+Renumbering the instances of each index, we may take $V_\Gamma = V_m$
+(Lemma ``Orbits'' of \PaperII, part~(2)). Let $hm := (h m_j)_{j \in J}$,
+and write $(\gamma, i)$, for $\gamma \in V_m$ and $1 \le i \le h$, for the
+instances of $V_{hm}$, through a bijection from $V_m \times \{1, \dots,
+h\}$ onto $V_{hm}$ that keeps indices. Each link of $\Gamma$ has one
+positive end. A choice $\pi$ of permutations $\pi_\ell$ of $\{1, \dots,
+h\}$, one for each link $\ell$ of $\Gamma$, defines an interaction
+$\Gamma_\pi$ with the set of instances $V_{hm}$: for each link $\ell =
+\{(\gamma, r), (\gamma', r')\}$ of $\Gamma$ with $r$ positive, and each
+$i$, it links $((\gamma, i), r)$ to $((\gamma', \pi_\ell(i)), r')$.
+
+It is complete. It is solvable: if $\theta$ unifies the equations of
+$\Gamma$, the substitution that sends each variable of the instance
+$(\gamma, i)$ to the value of $\theta$ at the corresponding variable of
+$\gamma$ unifies those of $\Gamma_\pi$, since each link of $\Gamma_\pi$
+asks for the equation of a link of $\Gamma$, with the variables of each end
+renamed in this way. And $\Gamma_\pi$ determines $\pi$. For permutations
+$g_\gamma$ of $\{1, \dots, h\}$, $\gamma \in V_m$, the bijection $(\gamma,
+i) \mapsto (\gamma, g_\gamma(i))$ keeps indices and maps $\Gamma_\pi$ onto
+$\Gamma_{\pi'}$, where $\pi'_\ell = g_{\gamma'} \pi_\ell g_\gamma^{-1}$ for
+the link $\ell = \{(\gamma, r), (\gamma', r')\}$ with $r$ positive.
+
+Fix a spanning tree of the graph of $\Gamma$, that is, $n_0 - 1$ links that
+join all its instances, and a link $\ell_1$ outside it. Given $\pi$ on the
+tree, choosing the $g_\gamma$ along the tree from one instance makes $\pi'$
+the identity on its links. Then these links join the instances $(\gamma,
+i)$ with one $i$, and $\Gamma_{\pi'}$, hence $\Gamma_\pi$, is connected
+when $\pi'_{\ell_1}$ is a cycle of length $h$. For fixed $g_\gamma$, the
+map $\pi_\ell \mapsto \pi'_\ell$ is a bijection on each of the $b$ links
+outside the tree. So at least $(h!)^{n_0 - 1} (h - 1)! \, (h!)^{b - 1}$
+choices $\pi$ give an accepted $\Gamma_\pi$, and these are pairwise
+different. They have $h n_0$ instances, and $w^{hm} = w(\Gamma)^h$; so by
+Lemma~\ref{lem:numbered}
+\begin{leftdisplay}
+a_{h n_0} \ge w(\Gamma)^h \, \frac{(h!)^{n_0 + b - 2} \, (h - 1)!}{(hm)!}
+  \ge w(\Gamma)^h \, \frac{(h!)^{b - 2} \, (h - 1)!}{c_\Gamma^h},
+\end{leftdisplay}
+since $(hm)! \le (h!)^{n_0} c_\Gamma^h$: each $(h m_j)!/(h!)^{m_j}$ is a
+multinomial coefficient, at most $m_j^{h m_j}$. \qed
+
+\subsubsection{Proof of Theorem~\ref{thm:growth}(2) to~(5)}%
+\label{decide:app-growth}
+
+(2) By definition $\nu \ge 0$. If $\rho^* \le 0$, the bound in (1) gives
+$\log \max(1, a_n) = O(n)$, so $\nu = 0$. If $\rho^* > 0$,
+Lemma~\ref{lem:upper-bound} and $\lfloor n (1 + \rho^*) \rfloor!/n! \le (n
+(1 + \rho^*))^{\rho^* n}$ give $\log \max(1, a_n) \le \rho^* n \log n +
+O(n)$, so $\nu \le \rho^*$. Conversely, let $\Gamma$ be a class with $b :=
+b(\Gamma) \ge 2$ and $n_0$ instances, and $N := h n_0$. As $\log h! = h
+\log h + O(h)$, Lemma~\ref{lem:covers} gives $\log a_N \ge (b - 1) h \log
+h - O(h)$, while $N \log N = n_0 h \log h + O(h)$; so $\nu \ge (b - 1)/n_0
+= \rho(\Gamma)$. The other classes have $\rho(\Gamma) \le 0$, so $\nu \ge
+\rho^*$.
+
+(3) By (1) and (2), $\nu = 0$ exactly when $\rho^* \le 0$, that is, when
+every class has cycle rank at most $1$, and then (1) gives $a_n \le (n +
+1)^{|J|} (|J| \, \bar w)^n \le (2^{|J|} |J| \, \bar w)^n$. If $\nu =
+\rho^* > 0$, then $n^{\rho^* n} \le e^{\rho^* n} (n!)^{\rho^*}$, since $n!
+\ge (n/e)^n$, and the bound in (2) gives $a_n \le C^n (n!)^{\rho^*}$. For
+a class $\Gamma$ with $b \ge 2$ and $n_0$ instances, and $N = h n_0$, the
+multinomial coefficient $(h n_0)!/(h!)^{n_0}$ is at most $n_0^{h n_0}$; so
+$(N!)^{\rho(\Gamma)} \le (h!)^{b - 1} n_0^{h (b - 1)}$, and
+Lemma~\ref{lem:covers}, with $(h - 1)! = h!/h \ge h!/N$, gives $a_N \ge
+C'^{-N} (N!)^{\rho(\Gamma)}/N$ for $C' := (c_\Gamma \, n_0^{b -
+1}/w(\Gamma))^{1/n_0}$. If $\nu' < \nu$, some class has $\rho(\Gamma) >
+\nu'$, and then $a_N/(C^N (N!)^{\nu'})$ is unbounded for every $C$; so the
+series is not Gevrey of order $\nu'$.
+
+(4) If $\mathcal{N}$ is empty, there are no classes by
+Lemma~\ref{lem:balance}(1). Otherwise, each class $\Gamma$ gives a point of
+$\mathcal{N}$ where $\chi = (1 - b(\Gamma))/|V_\Gamma| = -\rho(\Gamma)$
+(proof of Lemma~\ref{lem:balance}); so $\rho(\Gamma) \le -\chi_*$.
+Conversely, $\chi$ attains $\chi_*$ at a rational point of $\mathcal{N}$.
+Times a common denominator $n$ of its coordinates, it gives a complete,
+solvable interaction whose components $\Gamma_1, \dots, \Gamma_s$ are
+classes, with $\sum_i |V_{\Gamma_i}| = n$ and $\sum_i (|V_{\Gamma_i}| -
+|M_{\Gamma_i}|) = n \chi_*$ (proof of Lemma~\ref{lem:balance}). So
+$-\chi_* = \sum_i (|V_{\Gamma_i}|/n) \, \rho(\Gamma_i)$ is an average of
+the excesses $\rho(\Gamma_i)$, and one of them is at least $-\chi_*$. Hence
+$\rho^* = -\chi_*$, attained, and (2) gives $\nu$;
+Lemma~\ref{lem:balance}(1) computes $\chi_*$.
+
+(5) Each instance has at most two occurrences on $R$, so each vertex of the
+graph of an interaction is an end of at most two links, a loop counting
+twice. A finite connected graph with this property is a path or a cycle, so
+$|M_\Gamma| \le |V_\Gamma|$ and $b(\Gamma) \le 1$ for every class; then (1)
+and (2) apply. \qed
+
+\subsubsection{Proof of Corollary~\ref{cor:decide}}\label{decide:app-decide}
+
+The partners are decided by the unification algorithm
+\cite{Robinson1965}. Compute $\mathcal{N}$ and $\chi_*$
+(Lemma~\ref{lem:balance}). If $\mathcal{N}$ is empty, $\mval = 0$. If
+$\chi_* > 0$, the classes are trees with at most $1/\chi_*$ instances, and
+listing them computes the rational number $\mval$. If $\chi_* < 0$, a class
+has cycle rank at least $2$ (Lemma~\ref{lem:balance}(2)), so $\mval =
+\infty$ by Theorem~\ref{thm:growth}(1). If $\chi_* = 0$, every class has
+cycle rank at most $1$ and one has cycle rank $1$. So $\mval \ne 1$ by
+Proposition~\ref{prop:values}(2), and $\mval < \infty$ exactly when the
+sentence
+\begin{leftdisplay}
+&\exists c_1 \ \exists c_2 > 0 \ \forall \xi \in (0, 1) \ \exists \eta \
+  \exists \psi > 0:\\
+&\quad \mathrm{LS}(\xi, \eta) \wedge \Omega^\circ(\xi, \eta) \psi < \psi
+  \wedge \Theta(\xi, \eta) \le c_1 \wedge \det(1 - \Omega^\circ(\xi,
+  \eta)) \ge c_2
+\end{leftdisplay}
+holds in the real numbers, which Tarski's method decides. Indeed, if $\mval
+< \infty$, Lemmas~\ref{lem:below-one} and~\ref{lem:nonnegative-matrices}
+give $\eta$ and $\psi$ for every $\xi$, with $c_1 := \mval$ and $c_2 :=
+e^{-2\mval}$, since $\mval^{(0)}(\xi) \le \mval$ and $\mval^{(1)}(\xi) \le
+\mval$. Conversely, if the sentence holds, Lemma~\ref{lem:below-one}(1)
+gives $\mval(\xi) = \mval^{(0)}(\xi) + \mval^{(1)}(\xi) \le c_1 - \frac12
+\log c_2$ for $0 < \xi < 1$, hence $\mval \le c_1 - \frac12 \log c_2$.
+Deciding whether $\mval = 1$ needs no quantifier elimination. With weights
+$1$, a class with a cycle makes $\mval$ infinite (proof of
+Proposition~\ref{prop:tests}), and Lemma~\ref{lem:balance} gives the rest.
+
+When $\chi_* = 0$ and $\mval < \infty$, the numbers $a$ and $d$ of
+Proposition~\ref{prop:values}(2) are computed as well. By the proof of
+that proposition, each is the only solution of a first-order formula
+$F(x)$ with rational constants, computed from the partner relation and the
+weights. For each rational number $c$, Tarski's method decides the
+sentences $\exists x \, (F(x) \wedge x \le c)$ and $\exists x \, (F(x)
+\wedge x \ge c)$. Trying $c = \pm 2^i$ for $i = 0, 1, 2, \dots$ finds an
+interval with rational ends that contains the number, and halving it gives
+the number to any precision. As $0 < d < 1$, this gives $\mval = a -
+\frac12 \log d$ to any precision too. \qed
+
+\subsubsection{The clocked encoding}\label{decide:app-encoding}
+
+A machine $M$ has finitely many \emph{states}, among them an initial state
+$q_0$ and a halting state $q_h$; finitely many \emph{letters}, among them
+the blank $\mdlgwhtsquare$; and a transition function $\delta$, which sends
+each state $q \ne q_h$ and letter $c$ to a state, a letter and a move,
+${\leftarrow}$ or ${\rightarrow}$. We take its states and letters to be
+symbols other than $\nil$, $\sy s$, $\sy a$, $\sy b$ and $\sy c$, and write
+$(t_1) := t_1$ and $(t_1, t_2, \dots, t_n) := (t_1, (t_2, \dots, t_n))$,
+so that an equation $(t_1, t_2) \eqd (t'_1, t'_2)$ asks for $t_1 \eqd
+t'_1$ and $t_2 \eqd t'_2$; recall that $\sy s(t) = (\sy s, t)$. A
+\emph{half-tape} is $\nil$ or a pair $(c, t)$ of a letter $c$ and a
+half-tape $t$. A \emph{snapshot} of $M$ is a term $(q, t_1, t_2)$ with a
+state $q$ and half-tapes $t_1$ and $t_2$: the letters left of the head,
+nearest first, and the letters from the head rightwards, with $\nil$ for
+the blank cells beyond. So the head reads $c$ if $t_2 = (c, t)$, and
+$\mdlgwhtsquare$ if $t_2 = \nil$.
+
+\begin{definition}[Clocked encoding]\label{def:clocked}
+The clauses of a machine $M$, on the one symbol $\sy a$, are the
+\emph{stop} and the \emph{wait clause}
+\begin{leftdisplay}
+[\sy a^-((q_h, y_1, y_2), y)], \qquad
+[\sy a^-((q_h, y_1, y_2), y), \ \sy a^+((q_h, y_1, y_2), \sy s(y))],
+\end{leftdisplay}
+the \emph{start} $[\sy a^+(g_\omega, \nil)]$ of each word $\omega$, and,
+for each state $q \ne q_h$ and letter $c$, with $\delta(q, c) = (q', c',
+\mathit{move})$, the \emph{transition clauses}
+\begin{leftdisplay}
+[\sy a^-((q, t_1, t_2), y), \ \sy a^+((q', t'_1, t'_2), \sy s(y))]
+\end{leftdisplay}
+for the rows of this table with that move, those with $t_2 = \nil$ only if
+$c = \mdlgwhtsquare$:
+\begin{leftdisplay}
+  \begin{array}{ccccc}
+    \text{move} & t_1 & t_2 & t'_1 & t'_2\\
+    \hline
+    \rightarrow & y_1 & (c, y_2) & (c', y_1) & y_2\\
+    \rightarrow & y_1 & \nil & (c', y_1) & \nil\\
+    \leftarrow & (y_0, y_1) & (c, y_2) & y_1 & (y_0, c', y_2)\\
+    \leftarrow & \nil & (c, y_2) & \nil & (\mdlgwhtsquare, c', y_2)\\
+    \leftarrow & (y_0, y_1) & \nil & y_1 & (y_0, c', \nil)\\
+    \leftarrow & \nil & \nil & \nil & (\mdlgwhtsquare, c', \nil)
+  \end{array}
+\end{leftdisplay}
+Here $y_0$, $y_1$, $y_2$ and $y$ are variables, and $y$ is the
+\emph{clock}. $\Delta(M)$ is the programme of the transition clauses, and
+every clause has degree and weight $1$.
+\end{definition}
+
+The rows perform the step of $M$ on the two half-tapes: a move to the right
+pushes $c'$ onto the left half-tape; a move to the left takes the nearest
+letter $y_0$ off the left half-tape, or a blank if it is $\nil$, and pushes
+it and $c'$ onto the right one. A step of $M$ leads from a snapshot whose
+state is not $q_h$ to the \emph{next} snapshot, and the \emph{run} of $M$
+on $\omega$ is the sequence of the snapshots from $g_\omega$; $M$ halts on
+$\omega$ after $k$ steps when its $k$-th snapshot is the first with the
+state $q_h$.
+
+\begin{lemma}[Determinism]\label{lem:determinism}
+Let $g$ be a snapshot of $M$ with the state $q$.
+\begin{enumerate}
+\item If $q \ne q_h$, exactly one transition clause has an input $\sy
+  a^-(t, y)$ with $t[\theta] = g$ for a substitution $\theta$. Its output
+  $\sy a^+(t', \sy s(y))$ then has $t'[\theta]$ ground, and $t'[\theta]$
+  is the next snapshot.
+\item If $q = q_h$, no transition clause has such an input. The stop and
+  the wait clause have one, and $t'[\theta] = g$ for the wait clause.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+An input with the state $q''$ has $g$ as an instance only if $q'' = q$.
+There are transition clauses only for the states other than $q_h$, and the
+stop and the wait clause have the state $q_h$; this gives (2), with
+$t'[\theta] = (q_h, y_1, y_2)[\theta] = g$ for the wait clause. Let $q \ne
+q_h$. The transition clauses with the state $q$ differ by the letter $c$
+that they read, for one letter by whether their $t_2$ is $\nil$ or a pair,
+and, for a move to the left, by whether their $t_1$ is. As the half-tapes
+of $g$ are each $\nil$ or a pair, exactly one of these clauses has an input
+with the instance $g$: the one for the letter that the head reads, and for
+the forms of the half-tapes of $g$. Each variable occurs once in its input,
+so $\theta$ exists, and it maps $y_0$, $y_1$ and $y_2$ to ground subterms
+of $g$. The output has no other variables, so $t'[\theta]$ is ground, and
+it is the next snapshot by the description of the rows.
+\end{proof}
+
+\subsubsection{Proof of Proposition~\ref{prop:runs}}\label{decide:app-runs}
+
+(1) Each instance has at most two occurrences, all on $\sy a$, so each
+vertex of the graph of an interaction is an end of at most two links, a
+loop counting twice; so a connected interaction is a path or a cycle. In a
+cycle, every instance has two linked occurrences, so it is an instance of a
+transition, and each link joins the output of an instance to the input of
+an instance. So the cycle runs through instances $\gamma_1, \dots,
+\gamma_l$, the output of $\gamma_i$ linked to the input of $\gamma_{i +
+1}$, with $\gamma_{l + 1} := \gamma_1$. With $y_\gamma$ the clock of the
+instance $\gamma$, the equation of this link asks for $\sy
+s(y_{\gamma_i}) \eqd y_{\gamma_{i + 1}}$. A unifier $\theta$ would make
+each $y_{\gamma_i}[\theta]$ a proper subterm of $y_{\gamma_{i +
+1}}[\theta]$, and so $y_{\gamma_1}[\theta]$ a proper subterm of itself.
+
+(2) An accepted interaction $\Gamma$ is connected and solvable, so it is a
+path by~(1). Every clause has a literal, so a complete interaction has a
+link, and the path has two ends, each with one linked occurrence; as
+$\Gamma$ is complete, its ends are instances of starts or stops, and its
+other instances are instances of transitions. Each link joins an output to
+an input, so the path runs from an instance $\gamma_0$ of a start, through
+instances $\gamma_1, \dots, \gamma_k$ of transitions, to an instance
+$\gamma_{k + 1}$ of a stop. By induction on $i \le k$, the equations of the
+links between $\gamma_0, \dots, \gamma_i$ have a unifier exactly when the
+start and the transitions of $\gamma_1, \dots, \gamma_i$ have ground terms
+$g_0, \dots, g_i$ as in a derivation, and every such unifier then maps the
+output of $\gamma_i$ to $\sy a^+(g_i, \sy s^i(\nil))$. Indeed, once a
+unifier of the earlier equations is applied, the link from $\gamma_i$ to
+$\gamma_{i + 1}$ asks for $(g_i, \sy s^i(\nil)) \eqd (t, y)$, where $\sy
+a^-(t, y)$ is the input of $\gamma_{i + 1}$, whose variables occur in no
+earlier equation. This is solvable exactly when $g_i = t[\theta']$ for a
+substitution $\theta'$, and every unifier then maps the output $\sy a^+(t',
+\sy s(y))$ of $\gamma_{i + 1}$, if there is one, to $\sy a^+(t'[\theta'],
+\sy s^{i + 1}(\nil))$, since the variables of $t'$ occur in $t$. With the
+link into $\gamma_{k + 1}$, $\Gamma$ is solvable exactly when its sequence
+of indices is a derivation, and the path of a derivation is accepted. An
+isomorphism keeps indices and links, so it maps the instance of a start to
+the instance of a start, and the path onto the path in order; so two such
+paths are isomorphic exactly when they have the same sequence of indices.
+Each class has one instance of a start, which its automorphisms fix, so it
+has no automorphism but the identity (Lemma~\ref{lem:free-action}). It has
+$k + 2$ instances, each of degree and weight $1$.
+
+(3) Let $g_0 = g_\omega, g_1, \dots$ be the run. By
+Lemma~\ref{lem:determinism}, as long as the state of $g_{i - 1}$ is not
+$q_h$, the only transition with an input of which $g_{i - 1}$ is an
+instance is the transition clause that gives $g_i$; when it is $q_h$, the
+only one is the wait clause, if present, which gives $g_{i - 1}$ again; and
+the input of the stop has exactly the snapshots with the state $q_h$ as
+instances. So if $M$ halts on $\omega$ after $k$ steps, the only
+derivation of $[\sy a^+(g_\omega, \nil)] + \Delta(M) + [\sy a^-((q_h, y_1,
+y_2), y)]$ is the run followed by the stop, and those of this programme
+with the wait clause added are the run followed by $i \ge 0$ instances of
+the wait clause and the stop; if $M$ does not halt on $\omega$, there are
+none. By~(2), the measurements are $z^{k + 2}$ and $\sum_{i \ge 0} z^{k + 2
++ i} = z^{k + 2}/(1 - z)$, or $0$. \qed
+
+\subsubsection{Proof of Proposition~\ref{prop:undecidable}}%
+\label{decide:app-undecidable}
+
+\emph{Membership.} As the finite interactions of $P + T$ can be listed,
+and acceptance and isomorphism are decidable, the programmes with a class
+form an r.e.\ set, which is~(1). By Proposition~\ref{prop:tests}, $\mval =
+1$ exactly when there is exactly one class, that is, a class but not two
+classes; both conditions are r.e., which is~(2). By
+Proposition~\ref{prop:tests}, $\mval < \infty$ exactly when the classes
+are finitely many, that is, when there is an $n$ such that no interaction
+with more than $n$ instances is accepted; this is $\Sigma^0_2$, which
+is~(3). By Theorem~\ref{thm:growth}(1), the radius is positive exactly
+when no accepted interaction has cycle rank at least $2$; this is
+$\Pi^0_1$, which is~(4).
+
+\emph{Hardness of~(2) to~(4).} Let $E = \mathrm{Halt}(M)$ and $E' =
+\mathrm{Halt}(M')$ be r.e., for
+machines $M$ and $M'$ whose sets of states we take disjoint; $q_h$ is the
+halting state of $M$, and $q'_h$ that of $M'$. Each programme below is
+computed from the word $\omega$, and it is executed on the set of the
+symbols of its literals, as $P + T$ with any $P$ and $T$.
+
+(2) For a word $\omega$, let $g'_\omega$ be its snapshot for $M'$, and
+consider the programme
+\begin{leftdisplay}
+&[\sy a^+(g_\omega, \nil)] + \Delta(M) + [\sy a^-((q_h, y_1, y_2), y)]\\
+&\quad {} + [\sy a^-((q_h, y_1, y_2), y), \ \sy a^+(g'_\omega, \sy s(y))]
+  + \Delta(M') + [\sy a^-((q'_h, y_1, y_2), y)],
+\end{leftdisplay}
+with the stops of $M$ and $M'$, and a \emph{bridge} from the halting state
+of $M$ to the snapshot of $\omega$ for $M'$. It is clocked, and the
+transition clauses of each machine have inputs only with its own states.
+So, by Lemma~\ref{lem:determinism} for $M$ and for $M'$, its derivations
+are the run of $M$ on $\omega$ followed by the stop of $M$, if $M$ halts on
+$\omega$, and the run of $M$ on $\omega$ followed by the bridge, the run of
+$M'$ on $\omega$ and the stop of $M'$, if both halt. By
+Proposition~\ref{prop:runs}(2), $\mval$ is the number of derivations, so
+$\mval = 1$ exactly when $\omega \in E \setminus E'$.
+
+(3) Let $E$ be $\Sigma^0_2$: $\omega \in E$ exactly when there is an $i$
+such that $D(\omega, i, l)$ holds for every $l$. Let $M(\omega)$ be a
+machine with a letter $1$ that, on the word $1^n$ of $n$ letters $1$, looks
+for each $i \le n$ in turn for an $l$ such that $D(\omega, i, l)$ fails,
+and halts when it has found one for every $i \le n$. If $\omega \in E$,
+with such an $i$, then $M(\omega)$ halts on no $1^n$ with $n \ge i$;
+otherwise it halts on every $1^n$. So it halts on finitely many words $1^n$
+exactly when $\omega \in E$. With a new state $q_g$, consider the programme
+\begin{leftdisplay}
+&[\sy a^+((q_g, \nil, \nil), \nil)]
+  + [\sy a^-((q_g, \nil, y_2), y), \ \sy a^+((q_g, \nil, (1, y_2)), \sy
+  s(y))]\\
+&\quad {} + [\sy a^-((q_g, \nil, y_2), y), \ \sy a^+((q_0, \nil, y_2),
+  \sy s(y))]\\
+&\quad {} + \Delta(M(\omega)) + [\sy a^-((q_h, y_1, y_2), y)],
+\end{leftdisplay}
+with the initial and halting states $q_0$ and $q_h$ of $M(\omega)$. It is
+clocked. Only its second and third clauses have inputs with the state
+$q_g$, so by Lemma~\ref{lem:determinism} its derivations go from $(q_g,
+\nil, \nil)$ through $n \ge 0$ instances of the second clause to $(q_g,
+\nil, 1^n)$, where $1^n$ also stands for the half-tape of $n$ letters $1$,
+then through the third clause to the snapshot of $1^n$, and through the run
+of $M(\omega)$ on $1^n$ to the stop: one for each $n$ such that $M(\omega)$
+halts on $1^n$. By Proposition~\ref{prop:runs}(2), $\mval < \infty$
+exactly when $\omega \in E$.
+
+(4) For a word $\omega$, consider the programme
+\begin{leftdisplay}
+\Delta(M) + [\sy a^+(g_\omega, \nil), \sy b^+, \sy c^+]
+  + [\sy a^-((q_h, y_1, y_2), y), \sy b^-, \sy c^-],
+\end{leftdisplay}
+executed on $\{\sy a, \sy b, \sy c\}$. In an accepted interaction, every
+instance has one or two occurrences on $\sy a$, all linked, so the links on
+$\sy a$ form paths and cycles, and as in the proof of
+Proposition~\ref{prop:runs}(1) the cycles are not solvable. So every
+instance lies on a path of links on $\sy a$, whose ends are instances of
+the two new clauses. The literals on $\sy b$ and $\sy c$ play no part in
+the equations of these links, so, as in the proof of
+Proposition~\ref{prop:runs}(2) and~(3), such a path is solvable only if it
+follows the run of $M$ on $\omega$ to the state $q_h$. So if $\omega \notin
+E$, the programme has no class, and its measurement $0$ has an infinite
+radius of convergence. If $\omega \in E$, the path of the run, with its two
+ends also linked on $\sy b$ and on $\sy c$, is an accepted interaction of
+cycle rank $2$, and the radius is $0$ by Theorem~\ref{thm:growth}(1). So
+$\omega \notin E$ exactly when the radius is positive; and every
+$\Pi^0_1$ set is the complement of such an $E$. \qed
