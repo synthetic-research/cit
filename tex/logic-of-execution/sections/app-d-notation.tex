@@ -2,78 +2,662 @@
 \section{Notation}\label{app:notation}
 % ===========================================================================
 
-Table~\ref{tab:notation} lists the symbols of Sections~\ref{sec:observation}
-to~\ref{sec:proofs}. Each symbol has one meaning: the circle $\circ$ is
-composition only, $\perp$ is orthogonality only, and square brackets are
-configurations only. So duality is marked by $*$, a substitution follows
-its term, as in $t[\theta]$, intervals take angle brackets, and the
-predicates $\true$ and $\false$ are words, as $\top$ and $\bot$ would
-recall $\perp$. The letter tells a point from a test: $u$, $v$ name
-points, $x$, $y$, $z$ tests, $U$, $V$, $W$ predicates on points and $X$,
-$Y$, $Z$ predicates on tests; $p$ and $t$ name partitions and terms, and in
-terms $y$ is a variable. The sign of $\tp$ and $\tm$ says which side is
-generated, the points for $\tp$ and the tests for $\tm$; the mark
-$\mathrm{c}$ sets apart the \compat\ tensor and par, which on types differ
-from $\tp$ and $\tm$.
+Table~\ref{tab:notation} lists the notation of the paper by topic, in the
+order of the sections, with the definition, section or example that
+introduces each symbol. Concrete symbols are set upright, as $\sy a$, $\sy
+c$ and $\nil$, and $\sy a'$ and $\sy a''$ are copies of $\sy a$ in
+relabelled copies of an interface. The executed symbols are a subscript, as
+in $\sigma_R$, $P_R$ and $\meas{R}{\sigma}{\tau}$. Two choices of letters
+differ from those of \PaperI\ and \PaperII: sets of symbols are $R$, $S$
+and $Q$, and variables are $y$, $y'$, $y_1, \dots$, as the letter $x$
+names tests.
 
-\begin{table}[ht]
-\centering
+The main symbols have one meaning each: the circle $\circ$ is
+composition, $\perp$ is orthogonality, and square brackets around
+expressions are configurations. So duality is marked by $*$, a
+substitution follows its term, as in $t[\theta]$, intervals of types take
+angle brackets, as in $\ival{U}{U'}$, and the predicates $\true$ and
+$\false$ are words, as $\top$ and $\bot$ would recall $\perp$. The letter
+tells a point from a test: $u$, $v$ name points, $x$, $y$, $z$ tests, $U$,
+$V$, $W$ predicates on points and $X$, $Y$, $Z$ predicates on tests; $p$
+and $t$ name partitions and terms, and in terms $y$ is a variable. The
+focus is $\foc$. The sign of $\tp$ and $\tm$ says which side is generated,
+the points for $\tp$ and the tests for $\tm$; the mark $\mathrm{c}$ sets
+apart the \compat\ tensor and par, which on types differ from $\tp$ and
+$\tm$; and $\otimes$ alone is the tensor product of $\Prog$ and of
+$\Kar(\Prog)$.
+
+Some symbols and letters have a second role, which the context tells
+apart; the table gives each role in the group where it is introduced.
+Square brackets also enclose a class: $[\Gamma]$, of interactions, and
+$[f]$, of morphisms of a quotient of $\Prog$. A star also marks the
+supremum $\rho^*$ and the minimum $\chi_*$ of Section~\ref{sec:decide},
+and the inverse image $r^* A$ of Lemma~\ref{lem:inverse-image}; and the
+circle of $\Omega^\circ$, in Appendix~\ref{decide:app-proofs}, marks the
+cyclic steps. The letter $z$ is also the variable of the degree of graded
+series; in Appendix~\ref{app:typing}, $x$ is a variable and $u$, $v$ are
+terms, and in Appendix~\ref{decide:app-proofs}, $x$ is a real variable.
+The predicate $W$ is on tests in the proof of Theorem~\ref{thm:no-closing}.
+The machines of Section~\ref{sec:undecidable} have states $q$, $q_0$ and
+$q_h$, which are not foci; and $p$ is also the number of pars of a
+sequent in Sections~\ref{question:kinds} and~\ref{sec:scope}. The letter
+$\rho$ is a renaming of variables in Fact~\ref{fact:tidy}, a relabelling
+of symbols in Sections~\ref{sec:at-one} and~\ref{sec:trace} and in
+Appendix~\ref{app:typing}, the excess in Section~\ref{sec:growth}, and
+the map of a coalgebra in Section~\ref{copying:exponential}. In
+Section~\ref{sec:decide} and Appendix~\ref{decide:app-proofs}, $\varphi(r)$
+is the series of the planted trees at $r$, $\Phi$, $\Theta$ and $\Omega$
+are a tuple, a polynomial and a matrix built from such series, $\psi$ is a
+vector, $\xi$ a real number, $\eta$ a tuple of variables, $\zeta_i$
+eigenvalues, $\omega$ a word, $\delta$ the transition function of a
+machine and $\Delta(M)$ its programme. In Section~\ref{sec:copying} and
+Appendix~\ref{copying:app-proofs}, $\varphi$ and $\psi$ are idempotents,
+$\Phi$ and $\Psi$ objects, $\xi$ a family of permutations, $\eta$ the
+unit of an adjunction, $\zeta$ an isomorphism ${!I} \to I$, $\omega$ and
+$\delta$ the counit and the comultiplication of a comonoid, $\Delta$ a sum
+of two wires and $\Delta_\Phi$ a diagonal, and $\Theta_S$ a map of
+hom-sets. The letter $\eta$ is also the unit of a reflection in the proof
+of Theorem~\ref{thm:no-closing} and a literal in the proof of
+Lemma~\ref{lem:positive-generators}, and $\delta$ is an interaction in
+Appendix~\ref{app:typing}. Appendix~\ref{app:typing} keeps Eng and
+Seiller's notation for their own notions, among them $\Phi$, $\Psi$ and
+$\phi$ for constellations and stars, $\Omega$ for a basis of
+interpretation, $\Gamma$ for a sequent, $\mathcal{S}$ for a proof net, and
+$\perp$, $\otimes$ and $\parr$ for their orthogonality, tensor and par, as
+Section~\ref{sec:scope} writes their sequent $X^\perp, Y^\perp, X \otimes
+Y$, and Section~\ref{copying:exponential} and
+Appendix~\ref{copying:app-proofs} quote Hyland and Schalk's linear
+distribution $\kappa$; the last group of the table lists this notation of
+the sources.
+
+\begingroup
 \footnotesize
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}
-  >{\raggedright\arraybackslash}X@{}}
+\begin{longtable}{@{}L{0.28\linewidth}L{0.49\linewidth}L{0.14\linewidth}@{}}
+\caption{Notation, by topic.}\label{tab:notation}\\
 \toprule
-symbol & meaning\\
+symbol & meaning & where\\
 \midrule
-$R, S, Q$; $I$; $R^*$ & interfaces; the empty one; the dual interface\\
-$\sigma, \tau$; $s$ & series; scalars, the series on $I$\\
-$\zs$; $\emptyconf$ & the empty series, $\mathrm{id}_I$; the empty
-  configuration\\
-$t[\theta]$ & the substitution $\theta$ applied to $t$\\
-$\aug(s)$; $s(\emptyconf)$ & augmentation, the total weight; the
-  coefficient of $\emptyconf$\\
-$\meas{R}{\sigma}{\tau}$ & measurement, $\aug\bigl((\sigma +
-  \tau)_R\bigr)$\\
+\endfirsthead
+\toprule
+symbol & meaning & where\\
 \midrule
-$u, v$; $x, y, z$ & points $I \to R$; tests $R \to I$\\
-$\Point(R)$; $\Test(R)$ & $\Prog(I, R)$; $\Prog(R, I)$\\
-$f, g, h$; $x \circ u$, $g \circ f$ & morphisms of $\Prog$; composition,
-  and $x \circ u$ is the outcome\\
-$\foc$; $\Ffin$, $\Fone$, $\FGoI$, $\Fset$, $\Fe$ & a focus, a predicate
-  on scalars; the five foci\\
-$u \perp x$ & orthogonality, $\foc(x \circ u)$\\
-\midrule
-$U, V, W$; $X, Y, Z$ & predicates on points; on tests\\
-$U(u)$; $U \le V$; $U = V$ & $u$ satisfies $U$; every point that
-  satisfies $U$ satisfies $V$; $U \le V$ and $V \le U$\\
-$\true$, $\false$; $\eqto{v}$ & every point, none; the point $v$ alone\\
-$U \orp V$; $U \wedge V$ & pointwise ``or''; pointwise ``and''\\
-$(a : A) \to B$; $(a : A) \times B$ & for every $a$ in $A$, $B$; some $a$
-  in $A$ with $B$\\
-$\pol(U)$; $\cl(U)$ & polar; closure, $\pol(\pol(U))$; $U$ is closed when
-  $\cl(U) \le U$\\
-$f \circ U \le V$; $Y \circ f \le X$ & $f$ sends $U$ into $V$; $y \circ f$
-  satisfies $X$ whenever $y$ satisfies $Y$\\
-$C(R)$; $\bigvee$; $\bigwedge$ & the closed predicates on the points of
-  $R$; join, the closure of ``some''; meet\\
-$L_\lambda$, $\Gg$, $\Mm$ & closed predicates on scalars\\
-\midrule
-$A, B, C$; $A^*$ & types of the three kinds; the dual type\\
-$(R, U, X)$ & a \compat\ type: $U \le \pol(X)$\\
-$\ival{U}{U'}$ & the \intv\ type $(R, U, \pol(U'))$, with the guaranteed
-  points $U$ and the allowed points $U'$\\
-$\CatC$, $\CatI$, $\CatT$ & the categories of the three kinds\\
-$\CatCp$, $\CatCt$; $\clp$, $\clt$ & \compat\ types with closed points,
-  with closed tests; closing the points, the tests\\
-$\CatE$; $\lowf$, $\upf$; $\iota$ & the arrows of $\CatT$ whose series is an identity; the
-  ends of an interval; the inclusion $\CatT \to \CatI$\\
-$\tp$, $\tm$; $\unitp$, $\unitm$ & tensor and par of closed predicates
-  and of \intv\ types; their units\\
-$\ctp$, $\ctm$; $\cunitp$, $\cunitm$ & the \compat\ tensor and par; their
-  units\\
-$\alpha, \beta$; $\alpha^*$; $w$ & atoms; a dual atom; the wire of
-  $\alpha^* \tm \alpha$\\
+\endhead
 \bottomrule
-\end{tabularx}
-\caption{Notation of Sections~\ref{sec:observation} to~\ref{sec:proofs}.}
-\label{tab:notation}
-\end{table}
+\endfoot
+% ---------------------------------------------------------------------------
+\multicolumn{3}{@{}l}{\emph{The calculus} (Section~\ref{sec:calculus})}\\
+\addlinespace[2pt]
+$\Sym$; $\nil$ & the set of symbols; the designated symbol, in $\Sym$ &
+  Sec.~\ref{sec:calculus}\\
+$\Var$; $y$, $y'$, $y_1$ & the variables, a countably infinite set;
+  variables, not $x$, which names tests & Sec.~\ref{sec:calculus}\\
+$t$, $t'$; $(t, t')$ & terms: variables, symbols and pairs of terms; a
+  pair & Sec.~\ref{sec:calculus}\\
+$\sy a(t)$ & the term $(\sy a, t)$ & Sec.~\ref{sec:calculus}\\
+$\sy a^+(t)$, $\sy a^-(t)$; $\pm$, $\mp$ & literals, with the symbol $\sy
+  a$, a sign and the argument $t$; either sign, and the opposite one &
+  Sec.~\ref{sec:calculus}\\
+$\sym(\ell)$; $\sy a^\pm$ & the symbol of a literal; the literal $\sy
+  a^\pm(\nil)$ & Sec.~\ref{sec:calculus}\\
+$\ell$, $\ell'$; $e$ & literals; an expression, a literal or a term, which
+  is then a \emph{plain term} & Sec.~\ref{sec:calculus}\\
+$\theta$, $\theta'$; $t[\theta]$; $\theta\theta'$ & substitutions;
+  $\theta$ applied to $t$; $\theta$, then $\theta'$ &
+  Sec.~\ref{sec:calculus}\\
+$[e_1, \dots, e_n]$; $\emptyconf$ & the configuration of a list, the list
+  up to renaming its variables and permuting its positions; the empty
+  configuration & Sec.~\ref{sec:calculus}\\
+$E$, $E'$; $E E'$ & configurations; their product, that of the
+  concatenated lists renamed apart & Sec.~\ref{sec:calculus}\\
+$t \eqd t'$ & an equation & Sec.~\ref{sec:calculus}\\
+$\ell \dual \ell'$ & $\ell$ and $\ell'$ are complementary: one symbol,
+  opposite signs, and arguments that unify once renamed apart; each is a
+  \emph{partner} of the other & Sec.~\ref{sec:calculus}\\
+$\rho$ & in Fact~\ref{fact:tidy}, a renaming that permutes the variables
+  $V$ of a set of equations & Fact~\ref{fact:tidy}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Programmes and interactions}
+  (Definition~\ref{def:interaction})}\\
+\addlinespace[2pt]
+$P$, $T$; $i$ & programmes, the weighted plain programmes of \PaperII\
+  under completeness; an index & Def.~\ref{def:interaction}\\
+$E_i$; $n_i$; $w_i$ & the configuration of $i$, with a fixed list; its
+  degree $n_i \ge 1$; its weight, in $[0, \infty]$ &
+  Def.~\ref{def:interaction}\\
+$P + T$ & the sum, with the indices of $P$ and of $T$ kept apart &
+  Def.~\ref{def:interaction}\\
+$\Gamma$; $V_\Gamma$; $\gamma$; $i_\gamma$ & an interaction; its finite
+  nonempty set of instances; an instance; its index &
+  Def.~\ref{def:interaction}\\
+$M_\Gamma$; $(\gamma, j)$; $y_\gamma$ & the links; an occurrence, the
+  position $j$ of the list of $E_{i_\gamma}$; the variable $y$ renamed at
+  $\gamma$ & Def.~\ref{def:interaction}\\
+$\res(\Gamma)$; $\theta_\Gamma$ & the residual, the unlinked occurrences
+  under $\theta_\Gamma$, which \PaperI\ calls the plain residual; a
+  principal unifier of the equations of the links &
+  Def.~\ref{def:interaction}\\
+$w(\Gamma)$; $\deg\Gamma$ & the weight $\prod_\gamma w_{i_\gamma}$, with
+  $0 \cdot \infty = 0$; the degree $\sum_\gamma n_{i_\gamma}$ &
+  Def.~\ref{def:interaction}\\
+$[\Gamma]$; $\Aut\Gamma$ & the class of $\Gamma$, its isomorphism class;
+  its group of automorphisms & Def.~\ref{def:interaction}\\
+$P_R$ & the execution of $P$ on $R$: an index for each class of accepted
+  interactions on $R$, with the residual, the degree and the weight
+  $w(\Gamma)/|\Aut\Gamma|$, where \PaperI\ keeps $w(\Gamma)$ and the group
+  & Def.~\ref{def:interaction}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Series and execution}
+  (Sections~\ref{sec:calculus} and~\ref{sec:at-one})}\\
+\addlinespace[2pt]
+$\Alg$ & the configuration algebra, the real vector space on the
+  configurations, with their product & Sec.~\ref{sec:calculus}\\
+$z$; $\series{\Alg}$; $z\series{\Alg}$ & the variable of the degree; the
+  formal series; those of positive degree, the graded series &
+  Sec.~\ref{sec:calculus}\\
+$\sigma$, $\tau$; $a_n$; $(n, E)$ & graded series; the coefficient of
+  $z^n$; a clause, with $E$ of nonzero coefficient in $a_n$ &
+  Sec.~\ref{sec:calculus}\\
+$\mu(P)$ & the graded series $\sum_i w_i z^{n_i} E_i$ that $P$ presents,
+  for finitely many indices of each degree and finite weights &
+  Sec.~\ref{sec:calculus}\\
+$\cp_R$; $\D_R$; $\aug$ & the completeness projection, which keeps the
+  configurations without literals on $R$; the contraction operator; the
+  augmentation, $\aug(E) = 1$ & Def.~\ref{def:execution}\\
+$\E_R[F]$; $\sigma_R$ & the expectation $\cp_R e^{\D_R} F$; the execution
+  $\log \E_R[e^\sigma]$ of a graded series, under completeness &
+  Def.~\ref{def:execution}\\
+$\sigma$, $\tau$; $\sigma(E)$ & series at $1$, from Section~\ref{sec:at-one}
+  on simply series; the weight of $E$ in $\sigma$, in $[0, \infty]$ &
+  Def.~\ref{def:at-one}\\
+$\zs$ & the empty series, which has no clause, and $\mathrm{id}_I$; in
+  Appendix~\ref{app:typing}, also the empty programme &
+  Def.~\ref{def:at-one}, Thm.~\ref{thm:prog}\\
+$\aug(\sigma)$; $s$, $s'$ & the augmentation $\sum_E \sigma(E)$; scalars,
+  series at $1$ without literals & Def.~\ref{def:at-one}\\
+$\sigma(1)$ & the value at $z = 1$ of a graded series with nonnegative
+  coefficients & Def.~\ref{def:at-one}\\
+$\sigma_R$ & the execution at $1$: the sum of $w(\Gamma)/|\Aut\Gamma|
+  \res(\Gamma)$ over the classes of accepted interactions on $R$ of the
+  programme of the clauses of $\sigma$ & Def.~\ref{def:at-one}\\
+(X1), (X2), (X3) & the rules of execution: any programme that presents
+  $\sigma$ computes $\sigma_R$; staging; independent parts &
+  Lem.~\ref{lem:at-one}\\
+$\rho$; $\rho\sigma$ & a relabelling, a bijection of the symbols;
+  $\sigma$ with the symbol of each literal replaced by its image &
+  Sec.~\ref{sec:at-one}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Interfaces and composition}
+  (Sections~\ref{sec:prog} to~\ref{sec:wires})}\\
+\addlinespace[2pt]
+$R$, $S$, $Q$ & sets of symbols; from Section~\ref{sec:prog} on,
+  interfaces, finite sets of symbols with one sign each &
+  Sec.~\ref{sec:calculus}, Def.~\ref{def:prog}\\
+$R^*$; $R \otimes S$; $I$ & the dual, with the opposite signs; the union
+  of interfaces with no common symbol; the empty interface &
+  Def.~\ref{def:prog}\\
+$\sy a'$; $R'$ & the copy of $\sy a$ in $R'$; a relabelled copy of $R$ &
+  Def.~\ref{def:prog}\\
+$\Prog$; $\Prog(R, S)$ & the category of interfaces; its morphisms $R \to
+  S$, the series at $1$ that lie on $R^* \otimes S$ &
+  Def.~\ref{def:prog}\\
+$f$, $g$, $h$ & morphisms of $\Prog$, and later of other categories &
+  Def.~\ref{def:prog}\\
+$g \circ f$ & composition, $(f + g)_S$ for $f \colon R \to S$ and $g
+  \colon S \to Q$ & Def.~\ref{def:prog}\\
+$\mathrm{id}_R$ & the identity, the sum of the \emph{wires} $[\sy
+  a^\mp(y), \sy a'^\pm(y)]$ of the symbols $\sy a$ of $R$, with the sign
+  $\pm$ that $R$ gives $\sy a$ & Def.~\ref{def:prog}\\
+$f \otimes g$; $\mathrm{cup}_R$, $\mathrm{cap}_R$ & the tensor product $f
+  + g$; the unit $I \to R^* \otimes R$ and the counit $R \otimes R^* \to
+  I$ of the duality, the wires of $\mathrm{id}_R$ & Thm.~\ref{thm:prog}\\
+$\Sc$ & the scalars, which compose by addition &
+  Thm.~\ref{thm:prog}\\
+$\swap$; $\dim R$ & the symmetry; the dimension $\mathrm{cap}_R \circ
+  \swap \circ \mathrm{cup}_R$, which is $\infty \cdot \emptyconf$ for $R
+  \ne \emptyset$ & Ex.~\ref{rem:dimension}\\
+$\Progp$; $\mathrm{Tr}^Q$ & the full subcategory on the interfaces whose
+  signs are all $+$; its trace, $\mathrm{Tr}^Q(f) := (\rho f)_Q$, where
+  $\rho$ relabels $Q'$ to $Q$ & Prop.~\ref{prop:trace}\\
+$\tilde\sigma$; $(R^+, R^-)$ & $\sigma$ with its positive literals
+  relabelled to a copy of $R$; the positive and the negative symbols of
+  $R$, all made positive & Prop.~\ref{prop:trace}\\
+$\mathrm{Int}(\Progp)$ & the compact closed category of Joyal, Street and
+  Verity, isomorphic to $\Prog$ & Prop.~\ref{prop:trace}\\
+$\mathcal{O}$; $\mathcal{O}(P, R)$ & a requirement rule; the literals on
+  $R$ of the clauses of $P$ that it requires & Sec.~\ref{sec:wires}\\
+$\sigma^{\mathcal{O}}_R$; $\circ_{\mathcal{O}}$; $\circ_{\mathrm{sm}}$ &
+  execution under $\mathcal{O}$; composition under $\mathcal{O}$, $(f +
+  g)^{\mathcal{O}}_S$; composition under structural maximality &
+  Sec.~\ref{sec:wires}\\
+$\Xi$; $\kappa$; $\mathcal{O}_\Xi$ & a set of cardinals; a cardinal at
+  most $|\Sym|$; the rule that requires the literals whose number of
+  partners lies in $\Xi$ & Sec.~\ref{sec:wires}\\
+$\mathcal{O}_{\mathrm{pv}}$; $\circ_{\mathrm{pv}}$ & the rule that
+  requires the literals with a partner among the literals on $R$ or with a
+  variable as argument; its composition & Sec.~\ref{sec:wires}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Observation} (Section~\ref{sec:observation})}\\
+\addlinespace[2pt]
+$c_0$, $c_1$ & the ground terms $\nil$ and $(\nil, \nil)$, which do not
+  unify & Sec.~\ref{sec:observation}\\
+$u$, $v$; $x$, $y$, $z$ & points, morphisms $I \to R$; tests, morphisms
+  $R \to I$ & Def.~\ref{def:focus}\\
+$\Point(R)$; $\Test(R)$ & $\Prog(I, R)$; $\Prog(R, I)$ &
+  Def.~\ref{def:focus}\\
+$x \circ u$ & the outcome of $u$ against $x$, the scalar $(u + x)_R$ &
+  Def.~\ref{def:focus}\\
+$\foc$; $\foc(s)$ & a focus, a predicate on the scalars; the outcome $s$
+  passes & Def.~\ref{def:focus}\\
+$u \perp x$ & $u$ and $x$ are orthogonal: $\foc(x \circ u)$ &
+  Def.~\ref{def:focus}\\
+$\Ffin$, $\Fone$, $\Fe$ & the foci $\aug(s) < \infty$, $\aug(s) = 1$ and
+  $s = \emptyconf$ & Def.~\ref{def:focus}\\
+$\FGoI$, $\Fset$; $s(\emptyconf)$ & the foci $0 < s(\emptyconf) <
+  \infty$ and $s = \lambda \emptyconf$ for some $\lambda$ in $(0,
+  \infty]$; the coefficient of $\emptyconf$ in $s$ &
+  Def.~\ref{def:focus}\\
+$(a : A) \times B$; $(a : A) \to B$ & some $a$ in $A$ with $B$; for every
+  $a$ in $A$, $B$ & Def.~\ref{def:focus}, Sec.~\ref{sec:polars}\\
+$U$, $V$, $W$; $X$, $Y$, $Z$ & predicates on points; predicates on tests
+  & Sec.~\ref{sec:foci}\\
+$U(u)$; $U \le V$; $U = V$ & $u$ satisfies $U$; every point that satisfies
+  $U$ satisfies $V$; $U \le V$ and $V \le U$ & Sec.~\ref{sec:foci}\\
+$\true$, $\false$; $\eqto{v}$ & satisfied by every point, by none; by the
+  point $v$ alone & Sec.~\ref{sec:foci}\\
+$U \wedge V$; $U \orp V$ & satisfied by the points that satisfy both; by
+  those that satisfy one of them & Sec.~\ref{sec:foci}\\
+$T \perp^{\mathrm{fin}} P$, $T \perp^1 P$ & Eng and Seiller's tests of
+  finiteness and of uniqueness, read on counts: $(P + T)_R$ has finitely
+  many indices; exactly one & Sec.~\ref{sec:measurement}\\
+$T \perp^{\rts} P$ & $(P + T)_R$ has exactly one index, whose
+  configuration is the \emph{roots} of $P + T$, the plain terms of all its
+  clauses & Sec.~\ref{sec:measurement}\\
+$\meas{R}{\sigma}{\tau}$ & the measurement $\aug((\sigma + \tau)_R)$,
+  with $\aug$ acting on each coefficient & Sec.~\ref{sec:measurement}\\
+$\mval$ & the value at $1$ of the measurement of $\mu(P)$ and $\mu(T)$ &
+  Prop.~\ref{prop:tests}\\
+$d$ & the size of a $d$-fold cover: $d$ copies of an interaction, each
+  joined to the next by a copy of a link that is not a bridge &
+  Ex.~\ref{rem:dimension}, Sec.~\ref{sec:measurement}\\
+$\pol(U)$; $\pol(X)$ & the polar: the tests that every point satisfying
+  $U$ passes; the points that pass every test satisfying $X$ &
+  Sec.~\ref{sec:polars}\\
+$\cl(U)$ & the closure $\pol(\pol(U))$; $U$ is \emph{closed} when $\cl(U)
+  = U$ & Sec.~\ref{sec:polars}\\
+$C(R)$; $\bigwedge$; $\bigvee$ & the complete lattice of the closed
+  predicates on the points of $R$; its meet, the pointwise ``and''; its
+  join, the closure of ``$U_i$ for some $i$'' & Lem.~\ref{lem:polars}\\
+$f \circ U \le V$; $Y \circ f \le X$ & $f$ sends $U$ into $V$; $y \circ
+  f$ satisfies $X$ whenever $y$ satisfies $Y$ & Sec.~\ref{sec:polars}\\
+(T), (T$'$) & transfer & Lem.~\ref{lem:transfer}\\
+$U + V$; $X + Y$ & the predicate on the points of $R \otimes S$ satisfied
+  by the sums $u + v$ with $U(u)$ and $V(v)$; likewise on tests &
+  Sec.~\ref{sec:polars}\\
+$U \tp V$; $U \tm V$ & for closed $U$ and $V$: the tensor $\cl(U + V)$;
+  the par $\pol(\pol(U) + \pol(V))$ & Sec.~\ref{sec:polars}\\
+$\pol(\foc)$ & on the points of $I$, the unit $\cl\eqto{\zs}$ of $\tp$ &
+  Prop.~\ref{prop:lattice}\\
+$L_\lambda$; $\Gg$; $\Mm$ & closed predicates on the scalars:
+  $\aug(s) = \lambda$; $s(\emptyconf) < \infty$; $s = \lambda \emptyconf$
+  for some $\lambda$ in $[0, \infty]$ & Prop.~\ref{prop:closed-scalars}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Types} (Section~\ref{sec:types})}\\
+\addlinespace[2pt]
+$A$, $B$, $C$ & types & Def.~\ref{def:types}\\
+$(R, U, X)$ & a \compat\ type: an interface, a predicate $U$ on its points
+  and a predicate $X$ on its tests, with $U \le \pol(X)$ &
+  Def.~\ref{def:types}\\
+$\CatC$, $\CatI$, $\CatT$ & the categories of \compat\ types; of \intv\
+  types, with $U$ and $X$ closed; of \tgt\ types, with $U = \pol(X)$ and
+  $X = \pol(U)$ & Def.~\ref{def:types}\\
+$A \to B$; $\CatC(A, B)$ & a map: a morphism $f \colon R \to S$ with $f
+  \circ U \le V$, the point condition, and $Y \circ f \le X$, the test
+  condition; the predicate on morphisms that says $f$ is a map &
+  Def.~\ref{def:types}\\
+$A^*$ & the dual type $(R^*, X, U)$ & Def.~\ref{def:types}\\
+$\ival{U}{U'}$ & the \intv\ type $(R, U, \pol(U'))$, with the guaranteed
+  points $U$ and the allowed points $U'$; the \tgt\ types are the
+  $\ival{U}{U}$ & Thm.~\ref{thm:intervals}\\
+$\CatT^{\to}$; $\CatE$ & the arrow category of $\CatT$; its full
+  subcategory on the arrows whose series is an identity &
+  Sec.~\ref{sec:intervals}, Prop.~\ref{prop:arrows}\\
+$L \dashv G$ & $L$ is left adjoint to $G$; $L$ is a reflection when $G$
+  is the inclusion of a full subcategory & Sec.~\ref{sec:closing}\\
+$\CatCp$, $\CatCt$ & the \compat\ types with closed points; with closed
+  tests & Sec.~\ref{sec:closing}\\
+$\clp$, $\clt$ & closing the points, $(R, \cl(U), X)$; closing the tests,
+  $(R, U, \cl(X))$ & Sec.~\ref{sec:closing}\\
+$\iota$; $\lowf$, $\upf$ & the inclusion $\CatT \to \CatI$; the ends,
+  $\lowf \ival{U}{U'} := \ival{U}{U}$ and $\upf \ival{U}{U'} :=
+  \ival{U'}{U'}$ & Sec.~\ref{sec:closing}, Thm.~\ref{thm:ends}\\
+$\ival{\cl(U)}{\pol(X)}$ & the \emph{interval of} a \compat\ type $(R, U,
+  X)$, that of $\clp \clt A$ & Sec.~\ref{sec:closing}\\
+$\tp$, $\tm$ & the tensor $\clp(A \ctp B)$ and the par $(A^* \tp
+  B^*)^*$ of \intv\ and of \tgt\ types & Def.~\ref{def:tensors}\\
+$\unitp$, $\unitm$ & their units, $(I, \pol(\foc), \foc)$ and its dual &
+  Def.~\ref{def:tensors}\\
+$\ctp$, $\ctm$ & the \compat\ tensor $(R \otimes S, U + V, \CatC(A,
+  B^*))$ and par $(A^* \ctp B^*)^*$ & Def.~\ref{def:tensors}\\
+$\cunitp$, $\cunitm$ & their units, $(I, \eqto{\zs}, \foc)$ and its dual &
+  Def.~\ref{def:tensors}\\
+$F_0(A)$, $F_1(A)$ & the ends $U$ and $U'$ of $A = \ival{U}{U'}$, read as
+  a filtration with two steps & Prop.~\ref{prop:ends-tensor},
+  Sec.~\ref{sec:tensor}\\
+$(F \otimes G)_n$ & the tensor of filtrations, $\bigvee_{i + j \le n} F_i
+  \tp G_j$ & Sec.~\ref{sec:tensor}\\
+$p$, $p'$; $b$ & partitions of $\{1, \dots, n\}$; a block &
+  Prop.~\ref{prop:partitions}\\
+$u_p$; $x_p$ & the point $\sum_{b \in p} [\sy a_i^+ : i \in b]$; the test
+  $\sum_{b \in p} [\sy a_i^- : i \in b]$ & Prop.~\ref{prop:partitions}\\
+$G(p, p')$; $c$ & the multigraph on the blocks of $p$ and $p'$, with an
+  edge for each $i$; its number of components if it is a forest, and
+  $\infty$ otherwise & Prop.~\ref{prop:partitions}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Formulas and proofs} (Sections~\ref{sec:question}
+  and~\ref{sec:proofs})}\\
+\addlinespace[2pt]
+% The rows of Section 5 after its opening, and of Appendix C.3, are added
+% when that part of the paper lands.
+$\alpha$, $\beta$; $\alpha^*$ & atoms; the dual of $\alpha$ &
+  Sec.~\ref{question:example}\\
+$w$ & the wire $[\sy a_1^-(y), \sy a_2^+(y)]$, the series of the proof net
+  of $\alpha^* \tm \alpha$, whose leaves have the symbols $\sy a_1$ and
+  $\sy a_2$ & Sec.~\ref{question:example}\\
+$D$ & the formula $(\alpha \tp \alpha^*) \tp (\beta \tp \beta^*)$ &
+  Sec.~\ref{question:kinds}\\
+$n$; $p$ & in the numbers of tests $3n + 9$ and $3n + 9 + 2^p$: the number
+  of atoms, and of duals, among the leaves of a sequent; its number of pars
+  & Sec.~\ref{question:kinds}, Sec.~\ref{sec:scope}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{What a test can decide} (Section~\ref{sec:decide},
+  Appendix~\ref{decide:app-proofs})}\\
+\addlinespace[2pt]
+$P$, $T$ & finite programmes with degrees $1$ and positive real weights,
+  executed together on $R$ & Sec.~\ref{sec:values}\\
+$J$; $j$; $L_j$; $w_j$ & the set of indices of $P + T$; an index; its
+  list; its weight & Sec.~\ref{sec:values}\\
+$\mval(z)$ & the measurement, $\sum_{[\Gamma]} w(\Gamma) z^{|V_\Gamma|} /
+  |\Aut\Gamma|$ over the classes; $\mval = \mval(1)$ &
+  Sec.~\ref{sec:values}\\
+$\xi$ & a real number with $0 \le \xi \le 1$, at which series with
+  nonnegative coefficients take values & Sec.~\ref{sec:values}\\
+$r$, $r'$; $j(r)$ & positions on $R$: an index with a position of its list
+  that holds a literal on $R$, unlike the positions of \PaperI\ and
+  \PaperII; the index of $r$ & Sec.~\ref{sec:values}\\
+$\pos(j)$; $\pos$; $(\gamma, r)$ & the positions on $R$ of $j$; all of
+  them; the occurrence of $r$ at an instance $\gamma$ &
+  Sec.~\ref{sec:values}\\
+$r \dual r'$ & $r$ and $r'$ are partners: one symbol, opposite signs, and
+  a solvable equation between their arguments renamed apart &
+  Sec.~\ref{sec:values}\\
+(H) & every matching on $R$ of the list of a finite set of instances,
+  whose pairs join occurrences of partners, is solvable &
+  Sec.~\ref{sec:values}\\
+$b(\Gamma)$ & the cycle rank $|M_\Gamma| - |V_\Gamma| + 1$ of a connected
+  interaction & Sec.~\ref{sec:values}\\
+$\mval^{(b)}(z)$ & the sum of $w(\Gamma) z^{|V_\Gamma|} / |\Aut\Gamma|$
+  over the classes of cycle rank $b$ & Prop.~\ref{prop:values}\\
+$a$; $d$ & the real algebraic numbers $\mval^{(0)}(1)$ and $e^{-2
+  \mval^{(1)}(1)}$, with $\mval = a - \frac12 \log d$ &
+  Prop.~\ref{prop:values}, Sec.~\ref{sec:values}\\
+$m$, $k$; $\chi(m, k)$ & vectors $(m_j)_{j \in J}$ and $(k_{rr'})$, for
+  the partners $r \dual r'$ with $r$ positive; $\sum_j m_j - \sum_{r, r'}
+  k_{rr'}$ & Lem.~\ref{lem:balance}\\
+$\mathcal{N}$; $\chi_*$ & the polyhedron of the $(m, k) \ge 0$ with
+  $\sum_j m_j = 1$ that balance the occurrences; the minimum of $\chi$ on
+  it & Lem.~\ref{lem:balance}\\
+$\Lambda$; $\varphi(r)$ & a planted tree at $r$, a tree interaction in
+  which only the occurrence of $r$ at its root is unlinked on $R$;
+  $\sum_{[\Lambda]} w(\Lambda) z^{|V_\Lambda|}$ over the classes of planted
+  trees at $r$ & Sec.~\ref{sec:values}\\
+$(r_1, r_2, r_3)$; $\Omega$ & a step: it enters an instance at $r_1$,
+  leaves it at $r_2$ and enters the next at a partner $r_3$ of $r_2$; the
+  matrix of the series $\Omega(r_1, r_3)$ of the steps &
+  Sec.~\ref{sec:values}, App.~\ref{decide:app-values}\\
+$\trace$ & the trace of a matrix & Sec.~\ref{sec:values}\\
+$a_n$ & the total weight of the classes with $n$ instances &
+  Sec.~\ref{sec:growth}\\
+$\rho(\Gamma)$; $\rho^*$ & the excess $(b(\Gamma) - 1)/|V_\Gamma|$; the
+  supremum of the excesses of the classes, or $-\infty$ &
+  Sec.~\ref{sec:growth}\\
+$\bar w$; $\nu$ & the largest of $1$ and the weights; the growth order
+  $\limsup_n \log \max(1, a_n)/(n \log n)$ & Sec.~\ref{sec:growth}\\
+$\nu'$; $C$ & a Gevrey order: $a_n \le C^n (n!)^{\nu'}$ for some $C$ and
+  all $n \ge 1$ & Sec.~\ref{sec:growth}\\
+$V_m$; $|m|$, $m!$, $w^m$ & for natural numbers $m_j$: the instances
+  $(j, i)$ with $1 \le i \le m_j$; $\sum_j m_j$, $\prod_j m_j!$ and
+  $\prod_j w_j^{m_j}$ & Sec.~\ref{sec:growth}\\
+$\mathrm{Acc}(V_m)$ & the accepted interactions with the set of instances
+  $V_m$ & Sec.~\ref{sec:growth}\\
+$n_0$; $c_\Gamma$; $h$ & the number of instances of a class $\Gamma$;
+  $\prod_j m_j^{m_j}$, with $0^0 := 1$; the number of copies of each
+  instance in a lift & Lem.~\ref{lem:covers}\\
+$M$; $q_0$, $q_h$; $q$ & a machine, a deterministic Turing machine with
+  one tape; its initial and its halting state; a state &
+  Sec.~\ref{sec:undecidable}, App.~\ref{decide:app-encoding}\\
+$\omega$; $\mathrm{Halt}(M)$ & a word; the words on which $M$ halts &
+  Sec.~\ref{sec:undecidable}\\
+$E \setminus E'$; $D$ & a difference of r.e.\ sets $E$ and $E'$; a
+  decidable relation & Sec.~\ref{sec:undecidable}\\
+$\Sigma^0_1$, $\Sigma^0_2$, $\Pi^0_1$ & the classes of sets of words of
+  the arithmetical hierarchy & Sec.~\ref{sec:undecidable}\\
+$(t_1, t_2, \dots, t_n)$ & the term $(t_1, (t_2, \dots, t_n))$, with
+  $(t_1) := t_1$ & Sec.~\ref{sec:undecidable}\\
+$(q, t_1, t_2)$; $g_\omega$ & a snapshot, with the state $q$ and the
+  half-tapes $t_1$ and $t_2$; the snapshot $(q_0, \nil, (c_1, \dots, c_n,
+  \nil))$ of the word $c_1 \cdots c_n$ & Sec.~\ref{sec:undecidable}\\
+$\sy a^\pm(t, t')$ & the literal $\sy a^\pm((t, t'))$ &
+  Sec.~\ref{sec:undecidable}\\
+$\Delta(M)$ & the programme of the transition clauses of $M$ &
+  Sec.~\ref{sec:undecidable}, Def.~\ref{def:clocked}\\
+$g_0, \dots, g_k$ & the ground terms of a derivation of a clocked
+  programme & Sec.~\ref{sec:undecidable}\\
+$\delta$; $\mdlgwhtsquare$ & the transition function of $M$; the blank &
+  App.~\ref{decide:app-encoding}\\
+$\varphi(r, \xi)$; $\bar\varphi(r)$ & the value of $\varphi(r)$ at $\xi$;
+  $\sum_{r' \dual r} \varphi(r')$; $r$ is \emph{productive} when
+  $\varphi(r) \ne 0$ & App.~\ref{decide:app-values}\\
+$\eta$; $\bar\eta(r)$ & a tuple $(\eta(r))_{r \in \pos}$ of variables;
+  $\sum_{r' \dual r} \eta(r')$ & App.~\ref{decide:app-values}\\
+$\Phi(z, \eta)$; $\Theta(z, \eta)$; $\Omega(z, \eta)$ & the tuple, the
+  polynomial and the matrix whose values at $\eta = \varphi$ give the
+  planted trees, $\mval^{(0)}$ and the steps &
+  App.~\ref{decide:app-values}\\
+$c(\Omega)$; $\psi$ & $\sum_{k \ge 1} \trace(\Omega^k)/k$; a vector with
+  positive entries & Lem.~\ref{lem:nonnegative-matrices}\\
+$\Omega^\circ(z, \eta)$; $\mathcal{Q}$ & $\Omega(z, \eta)$ restricted to
+  the cyclic steps; the least set of productive positions closed under
+  three rules & App.~\ref{decide:app-values}\\
+$\mathrm{LS}(\xi, \eta)$ & $\eta$ is the least solution of $\eta(r) =
+  \Phi(\xi, \eta)(r)$ for $r \in \mathcal{Q}$ &
+  App.~\ref{decide:app-values}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Copying and discarding} (Section~\ref{sec:copying},
+  Appendix~\ref{copying:app-proofs})}\\
+\addlinespace[2pt]
+$\delta$; $\omega$ & copying, a morphism $R \to R \otimes R$ into two
+  relabelled copies of $R$; discarding, a morphism $R \to I$ &
+  Sec.~\ref{sec:copying}\\
+$(R, \omega, \delta)$ & a commutative comonoid & Sec.~\ref{sec:copying}\\
+$\Delta$; $u'$, $u''$ & on $\{\sy a\}$, the sum of the wires to the copies
+  $\sy a'$ and $\sy a''$; $u$ relabelled to the two copies &
+  Sec.~\ref{sec:copying}\\
+$\varphi$, $\psi$ & idempotents: $\varphi \circ \varphi = \varphi$ &
+  Sec.~\ref{copying:products}\\
+$\varphi = i \circ r$ & a splitting of $\varphi$, with $r \circ i =
+  \mathrm{id}$ & Sec.~\ref{copying:products}\\
+$\Kar(\mathbf{C})$; $(R, \varphi)$ & the Karoubi envelope of a category
+  $\mathbf{C}$; an object, an object $R$ of $\mathbf{C}$ with an
+  idempotent $\varphi$ of $R$ & Sec.~\ref{copying:products}\\
+$f \colon (R, \varphi) \to (S, \psi)$ & a morphism, with $\psi \circ f =
+  f = f \circ \varphi$; the identity of $(R, \varphi)$ is $\varphi$ &
+  Sec.~\ref{copying:products}\\
+$\Point(R, \varphi)$; $\Test(R, \varphi)$ & the points $u$ of $R$ with
+  $\varphi \circ u = u$; the tests $x$ of $R$ with $x \circ \varphi = x$ &
+  Sec.~\ref{copying:products}\\
+$(I, \zs)$; $(R, \varphi)^*$ & the unit of $\Kar(\Prog)$; the dual $(R^*,
+  \varphi)$ & Sec.~\ref{copying:products}, Lem.~\ref{lem:karoubi}\\
+$(R, \varphi) \otimes (S, \psi)$ & the tensor product $(R \otimes S,
+  \varphi + \psi)$ & Lem.~\ref{lem:karoubi}\\
+$\CatT(\Kar(\Prog))$ & the \tgt\ types on the objects of $\Kar(\Prog)$;
+  likewise $\CatC(\Kar(\Prog))$ and $\CatI(\Kar(\Prog))$ &
+  Lem.~\ref{lem:karoubi}\\
+$\bar u$, $\bar v$ & the points of $R$ and of $S$ with the weight $\infty$
+  at every configuration that lies on them & Sec.~\ref{copying:products}\\
+$\sim$; $\Prog/{\sim}$; $[f]$ & a congruence on $\Prog$; the quotient;
+  the class of $f$, a morphism of the quotient &
+  Sec.~\ref{copying:products}\\
+$\Kc$ & the category of the morphisms with \emph{one output}, exactly one
+  literal on the target in each clause & Sec.~\ref{copying:one-output}\\
+$J$ & the inclusion $\Kar(\Kc) \to \Kar(\Prog)$ &
+  Lem.~\ref{lem:cartesian}\\
+$\sy a_1, \dots, \sy a_k$; $\pm_i$ & the symbols of $R$, in a fixed
+  order; the sign of $\sy a_i$ & Sec.~\ref{copying:packing}\\
+$\sy b$; $\sy b'$, $\sy b''$ & a symbol with the sign $+$, which carries
+  packings; its relabelled copies & Sec.~\ref{copying:packing}\\
+$n$; $G_n$; $\xi$ & a size list $(n_1, \dots, n_k)$; the group of the
+  families $\xi = (\xi_1, \dots, \xi_k)$ of permutations of the $\{1,
+  \dots, n_i\}$, of order $n_1! \cdots n_k!$ & Def.~\ref{def:bundles}\\
+$\lst(t_1, \dots, t_m)$ & the term $(t_1, \lst(t_2, \dots, t_m))$, with
+  $\lst() := \nil$ & Def.~\ref{def:bundles}\\
+$c_n(t)$; $t\xi$ & the code of size list $n$ of terms $t = (t_{ij})$; the
+  terms $(t_{i \xi_i(j)})$ & Def.~\ref{def:bundles}\\
+$\dec(R)$; $\symm(R)$ & the decoder $\{\sy b\} \to R$; the symmetriser
+  $\{\sy b\} \to \{\sy b\}$ & Def.~\ref{def:bundles}\\
+$L$ & the list of the expressions of a clause other than its literals on
+  $R$ & Def.~\ref{def:bundles}\\
+$\pk_R(E)$; $\pk_R(f)$ & the packing of a clause, the average over $G_n$
+  of $[L, \sy b^+(c_n(t\xi))]$; that of a morphism, $\sum_E f(E)
+  \pk_R(E)$ & Def.~\ref{def:bundles}\\
+$\Phi$, $\Psi$ & objects & Sec.~\ref{copying:exponential}\\
+$(!, \der, \dig, m)$ & a symmetric monoidal comonad, with the counit
+  $\der_\Phi$, the comultiplication $\dig_\Phi$ and the monoidal structure
+  $m_I$, $m_{\Phi, \Psi}$ & Sec.~\ref{copying:exponential}\\
+$\weak_\Phi$; $\dup_\Phi$ & discarding, ${!\Phi} \to I$; duplication,
+  ${!\Phi} \to {!\Phi} \otimes {!\Phi}$ & Sec.~\ref{copying:exponential}\\
+$(\Phi, \rho)$ & a coalgebra, with $\rho \colon \Phi \to {!\Phi}$; the
+  free coalgebra on $\Phi$ is $({!\Phi}, \dig_\Phi)$ &
+  Sec.~\ref{copying:exponential}\\
+$N$; $\eta$ & the right adjoint of $J$; the unit of $J \dashv N$, with
+  $\eta_{(R, \varphi)} := \pk_R(\varphi)$ & Thm.~\ref{thm:exponential}\\
+$\hat\varphi$; $\hat\varphi'$, $\hat\varphi''$ & $\pk_R(\varphi \circ
+  \dec(R))$; $\hat\varphi$ with its target relabelled to $\sy b'$ and to
+  $\sy b''$ & Thm.~\ref{thm:exponential}\\
+$!$ & the comonad $JN$, with ${!(R, \varphi)} = (\{\sy b\}, \hat\varphi)$
+  and ${!R} = (\{\sy b\}, \symm(R))$ & Thm.~\ref{thm:exponential}\\
+$\zeta$ & an isomorphism ${!I} \to I$, in the proof of
+  Proposition~\ref{prop:unit-exponential} &
+  Prop.~\ref{prop:unit-exponential}\\
+$\pk_R(U)$; ${!A}$ & the predicate satisfied by the packings of the
+  points that satisfy $U$; the \tgt\ type $\ival{\cl(\pk_R(U))}
+  {\cl(\pk_R(U))}$ & Sec.~\ref{copying:exponential},
+  Thm.~\ref{thm:exponential-types}\\
+$(\Phi, \omega, \delta)$; $\mathbf{M}$ & a commutative comonoid; a full
+  subcategory of the commutative comonoids &
+  Sec.~\ref{copying:cofree}\\
+$\cpy$; $\drp$ & $[\sy a^-(y), \sy a'^{\,+}(y), \sy a''^{\,+}(y)]$; $[\sy
+  a^-(y)]$ & Prop.~\ref{prop:not-cofree}\\
+$\mathbb{A}$ & the commutative comonoid $(\{\sy a\}, \drp, \cpy)$ &
+  Prop.~\ref{prop:not-cofree}\\
+$\bar J$ & $(R, \varphi) \mapsto ((R, \varphi), \zs, \varphi' +
+  \varphi'')$, from $\Kar(\Kc)$ to the commutative comonoids of
+  $\Kar(\Prog)$ & Prop.~\ref{prop:relative-cofree}\\
+$\rst$ & $[\sy a^-(y), \sy a'^{\,+}(\nil)] \colon \{\sy a\} \to \{\sy
+  a\}$, which replaces every argument by $\nil$ & Sec.~\ref{copying:cofree}\\
+$\lift(h)$ & a morphism of comonoids assigned to $h$, with $f \circ
+  \lift(h) = h$ & Rem.~\ref{rem:natural-lifts}\\
+$\varphi^*$ & the transpose of an idempotent $\varphi$ &
+  App.~\ref{copying:app-karoubi}\\
+$s_\infty$ & the scalar with the coefficient $\infty$ at each
+  configuration without literals & App.~\ref{copying:app-no-products}\\
+$H$; $\Theta$ & a matrix with entries in $[0, \infty]$; the map $g
+  \mapsto \sum_E g(E) H(E, \cdot)$ & Lem.~\ref{lem:bijective-matrices}\\
+$\Theta_S$; $h_\infty$ & $h \mapsto x \circ h$, from $\Kc(S, Q)$ to
+  $\Prog(S, I)$; the morphism $I \to Q$ with one output and the
+  coefficient $\infty$ at each configuration of one literal on $Q$ and
+  plain terms & App.~\ref{copying:app-no-adjoint}\\
+$\mathbf{L}$; $\Phi \times \Phi'$ & $\Kar(\Kc)$; a product in it &
+  App.~\ref{copying:app-exponential}\\
+$\omega_\Phi$; $\Delta_\Phi$ & the morphism $\Phi \to I$; the diagonal
+  $\Phi \to \Phi \times \Phi$ & App.~\ref{copying:app-exponential}\\
+$\nu_0$, $\nu_{\Psi, \Psi'}$ & the monoidal structure of $N$ &
+  App.~\ref{copying:app-exponential}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The sources' typing statements}
+  (Appendix~\ref{app:typing})}\\
+\addlinespace[2pt]
+constellation & a plain programme with countably many indices; a star is
+  a clause, a ray an expression, a colour a signed symbol &
+  Sec.~\ref{app:reading}\\
+$\mathcal{U}$ & the set of all constellations & Sec.~\ref{app:reading}\\
+$T \perp P$ & $T + P$ is strongly normalising, on counts or on sets: Eng
+  and Seiller's $\perp^{\mathrm{fin}}$, not the orthogonality of
+  Section~\ref{sec:observation} & Sec.~\ref{app:reading}\\
+$\mathbf{A}$, $\mathbf{B}$; $\mathbf{A}^\perp$ & sets of constellations;
+  the constellations orthogonal to every member; a behaviour is a set
+  $\mathbf{B}^\perp$ & Sec.~\ref{app:reading}\\
+$\mathbf{A} \odot \mathbf{B}$ & the sums $P + Q$ with $P$ in $\mathbf{A}$
+  and $Q$ in $\mathbf{B}$ & Sec.~\ref{app:reading}\\
+$\emptyset$ & the empty set of constellations, not $\zs$ &
+  Sec.~\ref{app:reading}\\
+$(A, i, t)$; $\alpha$, $\beta$ & a location: a conclusion, an index of
+  occurrence and the path to an atom; locations & Sec.~\ref{app:reading}\\
+$\sy t$; $\sy p_A$ & the colour of tests; the symbol of the conclusion
+  $A$ & Sec.~\ref{app:reading}\\
+$w_{\alpha\beta}$ & the clause $[\sy t^+(\sy p_A(t)), \sy t^+(\sy
+  p_B(u))]$ for $\alpha = (A, i, t)$ and $\beta = (B, j, u)$ &
+  Sec.~\ref{app:reading}\\
+\cond{equality}, \cond{inclusion}, \cond{relabelling} & three readings of
+  the condition on a basis & Sec.~\ref{app:reading}\\
+$M$, $N$; $B_t$; $x_t$ & morphisms $\{\sy a\} \to \{\sy b\} \to \{\sy
+  c\}$; the \tgt\ type $\ival{\pol\eqto{x_t}}{\pol\eqto{x_t}}$; the test
+  $[\sy a^-(t)]$ & Ex.~\ref{ex:constructors}\\
+$X \circ r$ & for $r \colon S \to R$, the predicate on the tests of $S$
+  satisfied by the $x \circ r$ with $X(x)$ & Sec.~\ref{app:reading}\\
+$r^* A$ & the inverse image $\ival{V}{V}$ of a \tgt\ type $A =
+  \ival{U}{U}$, with $V(v) := U(r \circ v)$ & Lem.~\ref{lem:inverse-image}\\
+$\mathrm{Count}_\ell$; $\opp{\ell}$ & the counter $Z + N + H + S + M$;
+  $\ell$ with its sign changed & Lem.~\ref{lem:counter}\\
+$\Omega_\emptyset$, $\Omega_{\mathrm{ax}}$, $\Omega_2$ & the empty basis;
+  the basis of axiom links; the basis of two-literal clauses &
+  Prop.~\ref{prop:empty-basis}, \ref{prop:axiom-basis},
+  \ref{prop:two-ray-basis}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The sources' notation}}\\
+\addlinespace[2pt]
+$\Phi$, $\Psi$; $\phi$ & Eng and Seiller's constellations; a star &
+  Sec.~\ref{app:reading}\\
+$\Omega$; $\Omega(A, i, t)$ & a basis of interpretation; the behaviour it
+  gives at a location & Sec.~\ref{app:reading}\\
+$\mathbf{A} \otimes \mathbf{B}$; $\mathbf{A} \parr \mathbf{B}$ & their
+  tensor $(\mathbf{A} \odot \mathbf{B})^{\perp\perp}$ and par of
+  behaviours, not those of Section~\ref{sec:tensor} &
+  Sec.~\ref{app:reading}\\
+$C'$; $\Phi \Cap_{C'} \Phi'$; $\uplus$ & a set of colours, read as a set
+  of symbols; the variables accessible from both; union &
+  Sec.~\ref{app:reading}\\
+$X_i$, $X_i^\perp$; $A$, $C$; $\vdash \Gamma$ & atoms; conclusions; a
+  sequent & Sec.~\ref{app:reading}\\
+$\lb C, X_i, t\rb$; $\lb \vdash \Gamma\rb$ & interpretations, not the
+  brackets of the measurement & Sec.~\ref{app:reading}\\
+$\Phi^{\mathrm{ax}}_{\mathcal{S}}$; $\mathcal{S}$ & the vehicle of a proof
+  net; a proof net & Sec.~\ref{app:reading}\\
+$\mathrm{Ex}(\Phi)$; $\mathrm{Tests}(\vdash \Gamma)$ & execution; the
+  tests of a sequent, one for each switching & Sec.~\ref{app:reading}\\
+$\kappa_R(u)$ & Hyland and Schalk's linear distribution &
+  Sec.~\ref{copying:exponential}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Checks and proofs} (Appendices~\ref{app:checks}
+  and~\ref{app:proofs})}\\
+\addlinespace[2pt]
+$A$; $S$; $S_A$; $N$ & in Appendix~\ref{app:checks}, in the letters of
+  \PaperII: a set of symbols; a series; its execution on $A$; the degree at
+  which series are truncated & App.~\ref{app:checks}\\
+$F$; $Y$ & in check C9, a morphism; an interface & Tab.~\ref{tab:checks}\\
+$\sigma^{(F, N)}$ & a truncation of $\sigma$: $\min(\sigma(E), N)$ on a
+  finite set $F$ of configurations, and $0$ elsewhere &
+  App.~\ref{interfaces:app-rules}\\
+$E_\gamma$ & the configuration of the instance $\gamma$ &
+  App.~\ref{interfaces:app-rules}\\
+\end{longtable}
+\endgroup
