@@ -4734,7 +4734,7 @@ quantitative obligation is preservation of automorphism cardinality.
 -/
 section WeightedVariants
 universe u
-variable {H : Type u} [DecidableEq Symbol]
+variable {H : Type u}
 variable {P Q : H → Clause Symbol} (R : ∀ i, Clause.Renaming (P i) (Q i))
 variable {A : Symbol → Prop}
 
@@ -4778,6 +4778,8 @@ theorem movePositions_groupoidWeight (w : H → ℝ≥0∞) {δ : Interaction H}
   simp only [groupoidWeight,movePositions_autCard_eq R ha,interactionWeight,
     Interaction.movePositions_instances]
 
+variable [DecidableEq Symbol]
+
 /-- The scalar subfibre transports through the existing core
 correspondence, including arbitrary permutations of clause items. -/
 noncomputable def scalarRename (c : ScalarClass P A) : ScalarClass Q A := by
@@ -4820,6 +4822,7 @@ theorem scalarRename_inverse (c : ScalarClass P A) :
 
 /-- A clause variant, including literal permutations, preserves
 the complete scalar sum, not only the existence of scalar classes. -/
+include R in
 theorem scalar_weightedExecution_renamings (w : H → ℝ≥0∞) :
     weightedExecution (EnrichedObject.embed P) w A [] =
       weightedExecution (EnrichedObject.embed Q) w A [] := by
