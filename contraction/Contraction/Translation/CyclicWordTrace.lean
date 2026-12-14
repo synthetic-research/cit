@@ -1,10 +1,10 @@
-import Contraction.Translation.IndexedTrace
-import Contraction.Translation.CyclicWordSpectral
+import Contraction.Matrix.IndexedTrace
+import Contraction.Matrix.HarmonicTrace
 import Contraction.Translation.CyclicWordExecution
 import Contraction.Translation.CyclicWordMultiplicity
 
 /-!
-# Specialization of indexed traces to ground terms
+# Specialisation of indexed traces to ground terms
 
 A finite tuple of source indices represents the original list obtained
 by List.ofFn. Transporting finite positions along its length equality
