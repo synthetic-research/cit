@@ -113,7 +113,7 @@ empty and singleton contexts have index types in Type 0, so testing
 all finite Type 0 contexts already suffices. -/
 theorem source_boundary_eq_iff_contexts
     {K B H₁ H₂ I₁ I₂ Symbol : Type*} {d : Nat}
-    [Field K] [CharZero K] [Fintype B] [DecidableEq B]
+    [Field K] [CharZero K] [Fintype B]
     [Fintype H₁] [DecidableEq H₁] [Fintype H₂] [DecidableEq H₂]
     [Fintype I₁] [DecidableEq I₁] [Fintype I₂] [DecidableEq I₂]
     (P : CounterRules K (B ⊕ H₁) d I₁)
@@ -124,6 +124,7 @@ theorem source_boundary_eq_iff_contexts
     (P.effective = Q.effective ∧ P.hidden = Q.hidden) ↔
       ∀ (J : Type) [Fintype J] [DecidableEq J] (C : CounterRules K B d J),
         P.observe C S p c nil tagP = Q.observe C S p c nil tagQ := by
+  classical
   constructor
   · rintro ⟨he, hh⟩ J _ _ C
     rw [P.observe_eq C S p c nil base tagP htP hp,
