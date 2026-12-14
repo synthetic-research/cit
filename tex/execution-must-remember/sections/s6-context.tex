@@ -1,4 +1,8 @@
 % Part C writes this file.
+% The inputs, shapes and outputs of a polynomial, as Section 5 defines them.
+\providecommand{\polin}{\operatorname{in}}
+\providecommand{\polsh}{\operatorname{sh}}
+\providecommand{\polout}{\operatorname{out}}
 % ===========================================================================
 \section{What a context can see}\label{sec:context}
 % ===========================================================================
@@ -75,8 +79,8 @@ What does a context see of these classes? Beside a programme $W$ free of
 $\sy c$, an instance of a class over $\emptyconf$ has no occurrence to link,
 so by connectedness it is a whole interaction, accepted with the group,
 weight, degree and residual of its class. Each class $c_m$ thus stays a
-class of its own beside every such context: the counts see one class over
-$\emptyconf$ in each degree, and the weights $1/m$ in degree $m$. The counts
+class of its own beside every such context: it adds one class over
+$\emptyconf$ in degree $m$ to the counts, and $z^m/m$ to the series. The counts
 would be the same with every group forgotten, and the weights with each
 group replaced by any group of the same order. The two observations see
 different parts of the group: the weights see its order, and the counts,
@@ -86,7 +90,7 @@ here, nothing of it.
 \subsection{Observations}\label{sec:observations}
 % ---------------------------------------------------------------------------
 
-Each observation of a programme forgets more of it than the last.
+Each observation reads a programme only in part.
 
 \begin{definition}[Observations]\label{def:readings}
 Let $Y$ be a programme, with classes of objects $\pz Y$.
@@ -127,7 +131,8 @@ that $X_A$ has no class.
 
 \begin{example}[Two readings]\label{ex:readings}
 On all symbols, under either completion, the programme
-$[\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ has one class, and beside $[\sy c^-(\sy b)]$ it has two, in which the clause
+$[\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ has one class, and beside
+$[\sy c^-(\sy b)]$ it has two, in which the clause
 $[\sy c^+(x), \sy d(x)]$ is linked to $[\sy c^-(\sy a)]$ and to
 $[\sy c^-(\sy b)]$. Each instance has one literal, which is required, so an
 accepted interaction is two instances and one link. In the same way
@@ -157,7 +162,7 @@ $\mathrm{AEx}([X, +c(X)] + [-c(X)] + [-c(X)]) = [X] + [X]$'' % the same
 \cite[\S52.3, p.~259]{Eng2023}. We state every result for the reading it
 covers.
 
-\begin{remark}[Finite means finitely many classes]\label{rem:finite}
+\begin{remark}\label{rem:finite}
 An execution is \emph{finite} when it has finitely many classes. A finite
 set of residuals is not enough: the execution of
 Example~\ref{ex:abstract-group} has one residual and infinitely many
@@ -231,19 +236,19 @@ Example~\ref{ex:executing-twice}, and $Y$ a skeletal presentation of
 $X_{\sy b}$. The class of the cycle $\delta_2$ of
 Example~\ref{ex:symmetry} gives $Y$ the clause $[\sy e^+, \sy e^+]$, whose
 group exchanges its two positions (Figure~\ref{remember:fig-cycle}).
-Executed on
-$\sy e$, the two ways of linking these positions to $[\sy e^-, \sy a]$ and
-to $[\sy e^-, \sy d]$ are exchanged by that group, so they form one class
+Executed on $\sy e$, the two ways of linking these positions to
+$[\sy e^-, \sy a]$ and to $[\sy e^-, \sy d]$ are exchanged by that group,
+so they form one class
 of $Y_{\sy e}$, as they do in $X_{\{\sy b, \sy e\}}$. With the group
 forgotten, nothing exchanges them: $(Y^\flat)_{\sy e}$ has two classes over
-$[\sy a, \sy d]$ (Figure~\ref{context:fig-caps}(a)), as the plain residual
-programme has in Example~\ref{ex:symmetry}. Likewise
+$[\sy a, \sy d]$ (Figure~\ref{context:fig-caps}(a)), as in plain staging
+(Example~\ref{ex:symmetry}). Likewise
 $(Y^\flat)_{\sy e}$ has three classes over $[\sy a, \sy a, \sy d]$, one for
 each position of the clause $[\sy e^+, \sy e^+, \sy e^+]$ of $\delta_3$
 capped by $[\sy e^-, \sy d]$, where $X_{\{\sy b, \sy e\}}$ has one. So
 forgetting the groups does not commute with execution, even with the labels
-and the obligations kept. In the other order nothing is lost:
-the classes of $\Int_{\sy e}(X)$ are trees, and executing $\sy e$ first
+and the obligations kept. In the other order nothing is lost: the classes
+of $\Int_{\sy e}(X)$ are trees, and executing $\sy e$ first
 agrees on counts with executing both, with the groups forgotten or not
 (Theorem~\ref{thm:forgetting}(3) below).
 \end{example}
@@ -406,8 +411,9 @@ Forgetting the groups loses counts. Does it lose weights?
 \begin{example}[Executing twice, in weight]\label{ex:weights-twice}
 In Example~\ref{ex:forgetting-twice}, forget the group of the class of each
 cycle $\delta_k$ in $X_{\sy b}$, but divide the weight of its clause by
-$k$, the order of that group. Over $[\sy a, \sy d]$, the two classes of the second stage, on
-$\sy e$, have trivial groups and weigh $1/2$ each, in total $1$, the weight
+$k$, the order of that group. Over $[\sy a, \sy d]$, the two classes of the
+second stage, on $\sy e$, have trivial groups and weigh $1/2$ each, in total
+$1$, the weight
 of the one class of $X_{\{\sy b, \sy e\}}$, whose group is trivial. Over
 $[\sy a, \sy a, \sy d]$, the three classes of the second stage weigh $1/3$
 each, in total $1$ again, the weight of the one direct class, whose group
@@ -442,8 +448,10 @@ are not isomorphic, so the \emph{index counts} of an interaction, its
 numbers $t_j$ of instances of each index $j$, are the same on each class.
 With the index counts fixed, the classes over $Z$ are the orbits of the
 group $\prod_j (G_j \wr \mathfrak{S}_{t_j})$ on a finite set of
-interactions, and those over $Z^{J'}$ the orbits of its subgroup whose
-components at the indices in $J'$ are trivial. So the groupoid weights of
+interactions, and those over $Z^{J'}$ the orbits of its subgroup
+$\prod_{j \notin J'} (G_j \wr \mathfrak{S}_{t_j}) \times
+\prod_{j \in J'} \mathfrak{S}_{t_j}$, which still permutes the instances of
+each index. So the groupoid weights of
 the classes over $Z^{J'}$ inside a class over $Z$ add up to the groupoid
 weight of that class, and $\mu(Z^{J'}_B) = \mu(Z_B)$ for every set of
 symbols $B$ (Lemma~\ref{lem:orbit-stabiliser}, in
@@ -469,8 +477,9 @@ symbols.
   and $Z^{(2)}$ programmes with skeletal presentations such that
   $\mu(Z^{(1)}) = \mu(Z^{(2)})$ and their obligations agree once the
   expressions inert for $H$ are removed. Then $(Z^{(1)} + W)_B$ and
-  $(Z^{(2)} + W)_B$ have the same weights for every $W$ free of $H$. In particular
-  $\mu((\mu(Z) + W)_B) = \mu((Z + W)_B)$ for every programme $W$, with
+  $(Z^{(2)} + W)_B$ have the same weights for every $W$ free of $H$. In
+  particular $\mu((\mu(Z) + W)_B) = \mu((Z + W)_B)$ for every programme $W$,
+  with
   $\mu(Z)$ read as a programme.
 \item \emph{Contextual staging in weight.} In the setting of
   Section~\ref{sec:forgetting}, with no hypothesis on $A$ and $B$, for
@@ -685,7 +694,7 @@ $k y k^{-1}$; so $\chi_X(n, K'; k y k^{-1}) = \chi_X(n, K; y)$. In
 particular $\chi_X(n, K; y)$ depends only on the conjugacy class of $y$,
 and $K$ matters only up to variants.
 
-\begin{lemma}[Cosets]\label{lem:cosets}
+\begin{lemma}\label{lem:cosets}
 Let $X$ be as in Definition~\ref{def:character}. Choose an object
 $x_\kappa$ in each class $\kappa$ of degree $n$ whose labelled list is a
 variant of $K$, and a frame $\psi_\kappa$ of $x_\kappa$ by $K$, and put
@@ -743,31 +752,31 @@ Appendix~\ref{context:app-invariance}).
 How does the character of an execution depend on that of the programme?
 Execution is a polynomial functor (Section~\ref{sec:polynomial}), and the
 answer holds for every polynomial with a finiteness that execution has. Let
-$F = (\Rc \xleftarrow{\;s\;} E \xrightarrow{\;q\;} B \xrightarrow{\;t\;}
-\Rc)$ be a polynomial from $\Rc$ to $\Rc$
+$F = (\Rc \xleftarrow{\;\polin\;} \Lf \xrightarrow{\;\polsh\;} \Sh
+\xrightarrow{\;\polout\;} \Rc)$ be a polynomial from $\Rc$ to $\Rc$
 (Definition~\ref{def:polynomial}). We call $F$ \emph{locally finite} when
 every shape has finitely many automorphisms and at least one leaf, and, for
 every finite family of labelled lists, finitely many classes of shapes have
-leaves whose labelled lists are, through some bijection, variants of the
-lists of the family. For $X$ with degrees, an object $(b, x)$ of
+leaves whose inputs are, through some bijection, variants of the lists
+of the family. For $X$ with degrees, an object $(b, x)$ of
 $\Ext_F(X)$ (Definition~\ref{def:extension}) has the degree
-$\sum_{e \in E_b} n(x_e)$, as in
+$\sum_{u \in \Lf_b} n(x_u)$, as in
 Definition~\ref{def:polynomial-execution}. Let $b$ be a shape and
 $\beta \in \Aut(b)$. A \emph{cycle} of $\beta$ is a cycle
-$c = (e_1, \ldots, e_l)$ of the permutation $\beta_*$ of $E_b$, with
-$\beta_* e_i = e_{i+1}$ for $i < l$ and $\beta_* e_l = e_1$; its length is
+$c = (u_1, \ldots, u_l)$ of the permutation $\beta_*$ of $\Lf_b$, with
+$\beta_* u_i = u_{i+1}$ for $i < l$ and $\beta_* u_l = u_1$; its length is
 $|c| := l$, and its \emph{holonomy} is
 \begin{leftdisplay}
-  \mathrm{hol}_c(\beta) := s(\beta_{e_l}) \cdots s(\beta_{e_2})\,
-  s(\beta_{e_1}) \in \Aut_{\Rc}(s(e_1)),
+  \mathrm{hol}_c(\beta) := \polin(\beta_{u_l}) \cdots \polin(\beta_{u_2})\,
+  \polin(\beta_{u_1}) \in \Aut_{\Rc}(\polin(u_1)),
 \end{leftdisplay}
 the composite of the morphisms of labelled lists that $\beta$ gives around
-the cycle. Starting from $e_2$ instead conjugates it by $s(\beta_{e_1})$,
+the cycle. Starting from $u_2$ instead conjugates it by $\polin(\beta_{u_1})$,
 so the value of a character at it does not depend on the starting leaf.
-When $t(b) \var K$ and $y \in \Aut_{\Rc}(K)$, we say that $\beta$
-\emph{lies over the class of} $y$ when $\psi^{-1}\, t(\beta)\, \psi$ is
+When $\polout(b) \var K$ and $y \in \Aut_{\Rc}(K)$, we say that $\beta$
+\emph{lies over the class of} $y$ when $\psi^{-1}\, \polout(\beta)\, \psi$ is
 conjugate to $y$ in $\Aut_{\Rc}(K)$ for one, equivalently every, morphism
-$\psi \colon K \to t(b)$. For a series $f$ in $z$, $f(z^l)$ is the series
+$\psi \colon K \to \polout(b)$. For a series $f$ in $z$, $f(z^l)$ is the series
 with $z^l$ in place of $z$.
 
 \begin{theorem}[Counts compose]\label{thm:counts-compose}
@@ -778,12 +787,12 @@ $y \in \Aut_{\Rc}(K)$, coefficientwise in $z$,
 \begin{leftdisplay}
   \chi_{\Ext_F(X)}(K; y) = |C(y)| \sum_{b} \frac{1}{|\Aut(b)|}
   \sum_{\beta} \prod_{c}
-  \chi_X\bigl(s(e_c); \mathrm{hol}_c(\beta)\bigr)(z^{|c|}),
+  \chi_X\bigl(\polin(u_c); \mathrm{hol}_c(\beta)\bigr)(z^{|c|}),
 \end{leftdisplay}
-where $b$ runs over one shape in each class of shapes with $t(b) \var K$,
-$\beta$
-over the automorphisms of $b$ that lie over the class of $y$, $c$ over the
-cycles of $\beta$, and $e_c$ is a leaf of $c$.
+where $b$ runs over one shape in each class of shapes with
+$\polout(b) \var K$, $\beta$ over the automorphisms of $b$ that lie over the
+class of $y$, $c$ over the cycles of $\beta$, and $u_c$ is the leaf of $c$ at
+which its holonomy starts.
 \end{theorem}
 % status: by hand, proof in the paper
 
@@ -795,12 +804,12 @@ automorphism $g$ of $x$ with $p(g)\, \psi = \psi y$; counted as Baez and
 Dolan count groupoids \cite{BaezDolan2001}, each class of degree $n$
 contributing $z^n/|\Aut|$, it has the cardinality $\chi_X(K; y)$
 (Lemma~\ref{lem:inertia}). Forgetting the objects of $X$ maps the twisted
-inertia groupoid of $\Ext_F(X)$ onto that of the shapes. Over a shape $b$
+inertia groupoid of $\Ext_F(X)$ to that of the shapes. Over a shape $b$
 with an automorphism $\beta$, the fibre is a product over the cycles of
 $\beta$, and the factor of a cycle of length $l$ is equivalent to a twisted
 inertia groupoid of $X$ at the holonomy, with its degrees multiplied by
-$l$. The factor $|C(y)|$ counts the frames of $t(b)$ by $K$ that turn
-$t(\beta)$ into $y$.
+$l$. The factor $|C(y)|$ counts the morphisms $\psi \colon K \to
+\polout(b)$ that turn $\polout(\beta)$ into $y$.
 
 Execution is an instance of the theorem. The polynomial $\Pol_{A,O}$ of
 execution is locally finite, its shapes are the interactions and its leaves
@@ -872,7 +881,8 @@ Appendix~\ref{context:app-factoring}.
 
 So counts compose through the character: two programmes with the same
 character, and under structural maximality the same obligations, have the
-same counts beside every context, after any number of stages. The
+same counts beside every context, and after any number of stages beside
+contexts finite in each degree. The
 character is coarser than the groups. The cycle types of the framed images,
 the classes of the group of all permutations of positions that they meet,
 would be coarser still, and they do not suffice.
@@ -1098,14 +1108,14 @@ $X^{\cp}_H$ and $Y^{\cp}_H$ together form a one-sided literal family.
 % status: by hand, proof in the paper
 
 The proof (Appendix~\ref{context:app-full-counts}) has three steps. Under
-completeness every occurrence of a literal is required, so labels decide
-nothing once the values are literals: $Z$ and $Z^{\mathrm{v}}$ accept the
-same interactions beside every programme, by the descent of
-complementarity from instances (Fact~\ref{fact:descent}). Equal characters
-then give equal counts, by Corollary~\ref{cor:factoring}(2). Conversely,
-the classes beside a \emph{probe} read the character. The probe $T^{K,C}$
-has one clause, made of the literals of $K$ with their signs changed and a
-term $\sy m(t)$ beside each, with a cyclic group $C$ of automorphisms of
+completeness every occurrence of a literal on the executed symbols is
+required, so labels decide nothing once the values are literals: $Z$ and
+$Z^{\mathrm{v}}$ accept the same interactions beside every programme, by the
+descent of complementarity from instances (Fact~\ref{fact:descent}). Equal
+characters then give equal counts, by Corollary~\ref{cor:factoring}(2).
+Conversely, the classes beside a \emph{probe} read the character. The probe
+$T^{K,C}$ has one clause, made of the literals of $K$ with their signs changed
+and a term $\sy m(t)$ beside each, with a cyclic group $C$ of automorphisms of
 $K$. Beside an object of degree $n$ over $K$, its classes over the terms
 are the orbits of $C$ on the framed fibre, and the other classes over the
 terms are fixed by the character in lower degrees or over more general
@@ -1138,11 +1148,12 @@ private symbols $H$, the relations $X \cxc{H} Y$ and $X \simeq^H_\mu Y$
 hold together exactly when $X_H \approx Y_H$. On one clause with
 interchangeable positions, and under completeness on one-sided literal
 families, Theorems~\ref{thm:wheels} and~\ref{thm:full-counts} say exactly
-what the counts see. On ground plain programmes in which every private
-literal has exactly one partner, the weights in one plain context determine
-the residual programme up to its obligations
-(Theorem~\ref{thm:one-partner}). Beyond these cases the problem is open,
-for counts and for weights (Section~\ref{sec:conclusion}).
+what the counts see. On ground plain programmes with finitely many
+clauses in which every private literal has exactly one partner, given
+enough symbols outside $H$, the weights in one plain context determine the
+residual programme up to its obligations (Theorem~\ref{thm:one-partner}).
+Beyond these cases the problem is open, for counts and for weights
+(Section~\ref{sec:conclusion}).
 
 % ---------------------------------------------------------------------------
 \subsection{What suffices for each observation}\label{sec:needs}
@@ -1165,13 +1176,13 @@ residuals & the labelled residuals: $(X_A)^\flat$ &
   Corollary~\ref{cor:sets}, Theorem~\ref{thm:forgetting}(1) \\
 total number of classes; tests $\perp^{\mathrm{fin}}$, $\perp^1$ &
   the labelled residuals, one for each class: $(X_A)^\flat$, for $X$
-  with trivial groups & Corollary~\ref{cor:tests} \\
+  and $W$ with trivial groups & Corollary~\ref{cor:tests} \\
 counts over each residual & the character $\chi_{X_A}$, and the
   obligations under structural maximality, for $X$ finite in each degree &
   Corollary~\ref{cor:factoring}, Theorem~\ref{thm:staging} \\
  & or the groups, with their action on positions: $X_A$ &
   Theorem~\ref{thm:staging}, Corollary~\ref{cor:one-execution} \\
-the same, groups forgotten & $(X_A)^\flat$: exact when $\rigex$ holds at
+the same, groups forgotten & $(X_A)^\flat$: exact if $\rigex$ holds at
   every staged interaction; $\rigpub{A}{B}$ suffices, and is not
   necessary &
   Theorem~\ref{thm:forgetting}(2), (3), Remark~\ref{rem:rig-not-necessary}
@@ -1196,8 +1207,9 @@ of the groups forgotten in part. Programmes with groups are closed under
 execution, so the comparison of one stage with direct execution iterates,
 and the comparisons compose coherently (Theorem~\ref{thm:staging},
 Proposition~\ref{prop:coherence}); with the groups forgotten, it iterates
-only under rigidity (Corollary~\ref{cor:forgetting-laws}), and the order of
-two stages changes counts (Example~\ref{ex:forgetting-twice}). For counts
+on sets, and on counts under rigidity
+(Corollary~\ref{cor:forgetting-laws}), and the order of two stages can
+change counts (Example~\ref{ex:forgetting-twice}). For counts
 less than the groups suffices: the character, which forgets the kernels of
 the actions on positions, and characters compose over any number of stages
 (Corollary~\ref{cor:factoring}).
@@ -1213,8 +1225,8 @@ $w(\delta)\, f(|\Aut(\delta)|)$ (Proposition~\ref{prop:weights-forced}).
 Whether the data of each row is the least that suffices is open
 (Section~\ref{sec:conclusion}).
 
-One representation is smaller than every row of the table: the one the
-sources feed back, the plain residual programme $r(X_A)$, which keeps the
-values alone, one clause for each class. It forgets labels, obligations,
-weights and groups at once. Section~\ref{sec:plain} asks what it loses,
-mechanism by mechanism, and when it suffices.
+The sources feed back another representation, the plain residual
+programme $r(X_A)$, which keeps the values alone, one clause for each
+class. It forgets labels, obligations, weights and groups at once.
+Section~\ref{sec:plain} asks what it loses, mechanism by mechanism, and when it
+suffices.
