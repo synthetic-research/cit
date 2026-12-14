@@ -1,2 +1,781 @@
 % Part B writes this file.
-% A subsection of Appendix B (proofs), for this part's sections, if needed.
+% ---------------------------------------------------------------------------
+\subsection{Proofs for Sections 4 and 6}\label{execution:app-proofs}
+% ---------------------------------------------------------------------------
+
+\paragraph{The correspondence.}
+We prove Theorem~\ref{thm:correspondence} and
+Proposition~\ref{prop:flow-interactions}. Fix a programme $X$ finite in
+each degree, a set of symbols $B$ and a set of expressions $O$. By~\PaperI\
+(Lemma ``Execution respects equivalence''), an equivalence over $\Rcat$
+between programmes induces, for every $B$ and $O$, an equivalence over
+$\Rcat$ between their interaction groupoids that keeps weights and degrees;
+so it keeps the sums over classes in the two statements, and it keeps the
+series. We may therefore take for $X$ the programme of a skeletal
+presentation $(L, \ob(X), w, G)$, indexed by a set $J$. Its objects are the
+indices; a morphism $j \to j'$ exists only when $j = j'$, and is then an
+element of $G_j$. An isomorphism of interactions over $X$ therefore keeps
+the index of each instance, and its morphisms $g_v$ lie in the groups.
+
+For a finitely supported family $m = (m_j)_{j \in J}$ of natural numbers,
+let $V_m$ be the set of the instances $(j, i)$, for $j \in J$ and
+$1 \leq i \leq m_j$, the instance $(j, i)$ with the object $j$; let $L_m$
+be the concatenation of their lists, with the variables renamed apart, and
+$K_m = \prod_j K_j^{m_j}$ its labelled configuration; and put
+\begin{leftdisplay}
+w^m &:= \prod_j w_j^{m_j}, &
+n \cdot m &:= \sum_j n_j m_j, &
+\lvert H_m \rvert &:= \prod_j m_j! \, \lvert G_j \rvert^{m_j}.
+\end{leftdisplay}
+The interactions with the set of instances $V_m$ are the matchings of the
+positions of $L_m$, since a position of $L_m$ is an occurrence $(v, r)$.
+Such an interaction is admissible on $B$ exactly when its links are
+admissible on $B$ as pairs of $L_m$ (Definition~\ref{def:matching}), and
+then solvable exactly when the matching is, since by (W1) the values at
+admissible pairs are literals; its residual is then the contraction
+$\ctr{K_m}{M_\Gamma}$, as both apply a principal unifier of the same
+equations to the unlinked values and keep the labels, and two principal
+unifiers differ by a renaming. Its degree is $n \cdot m$ and its weight
+$w^m$. In the proofs, interactions may be empty or not connected.
+
+\begin{lemma}[Copies]\label{lem:copies}
+The exponential of the series of $X$ sums over the numbers of copies:
+\begin{leftdisplay}
+e^{\mu(X)} = \sum_m \frac{w^m \, z^{n \cdot m}}{\lvert H_m \rvert} \,
+  K_m,
+\end{leftdisplay}
+over the finitely supported families $m$, finitely many in each degree.
+\end{lemma}
+% status: partly Lean: for unlabelled programmes with trivial groups,
+% Contraction.Family.coeff_seriesExp_programme, in a form indexed by
+% sequences of indices, at main 5614c167; by hand: the rest, proof in the
+% paper
+
+\begin{proof}
+Every $n_j$ is at least $1$, and finitely many indices have a degree at
+most $N$, so finitely many $m$ have $n \cdot m = N$, and in each degree
+only finitely many factors of $e^{\mu(X)} = \prod_j \exp\bigl((w_j /
+\lvert G_j \rvert) z^{n_j} K_j\bigr)$ differ from $1$. The term with the
+powers $K_j^{m_j}$ has the coefficient $\prod_j (w_j / \lvert G_j
+\rvert)^{m_j} / m_j!$, and the product of these powers is $K_m$, since the
+instances share no variable.
+\end{proof}
+
+\begin{lemma}[Orbits]\label{lem:orbits}
+The group $H_m := \prod_j (G_j \wr \mathfrak{S}_{m_j})$, whose elements
+are the pairs $h = (\beta, g)$ of a permutation $\beta$ of $V_m$ that keeps
+indices and a family $(g_v)_{v \in V_m}$ with $g_v \in G_{j(v)}$,
+multiplied as isomorphisms compose, acts on the interactions with the set
+of instances $V_m$: $h \Gamma$ has the links of $\Gamma$ carried by the
+occurrence map $(v, r) \mapsto (\beta(v), p_{j(v)}(g_v)(r))$.
+\begin{enumerate}
+\item Two interactions with the set of instances $V_m$ are isomorphic
+  exactly when they lie in one orbit, the stabiliser of $\Gamma$ is
+  $\Aut\Gamma$, and the order of $H_m$ is $\lvert H_m \rvert$.
+\item Every interaction is isomorphic to one with the set of instances
+  $V_m$, for exactly one $m$: $m_j$ is its number of instances of index
+  $j$.
+\item For every function $\Xi$ on interactions that is constant on
+  classes,
+  \begin{leftdisplay}
+  \frac{1}{\lvert H_m \rvert} \sum_{V_\Gamma = V_m} \Xi(\Gamma)
+    = \sum_{[\Gamma]} \frac{\Xi(\Gamma)}{\lvert\Aut\Gamma\rvert},
+  \end{leftdisplay}
+  where the right sum runs over the classes with $m_j$ instances of each
+  index $j$.
+\end{enumerate}
+\end{lemma}
+% status: partly Lean: for unlabelled programmes with trivial groups,
+% Contraction.Labelled.card_stabilizer, Contraction.Labelled.classOf_eq_iff
+% (1), Contraction.Labelled.exists_labelled (2) and
+% Contraction.Labelled.card_fibre_mul_autCard (3), for interactions indexed
+% by sequences, with the symmetric group on their positions, at main
+% 5614c167; by hand: the rest, proof in the paper
+
+\begin{proof}
+The occurrence map of $h$ is a bijection, so $h \Gamma$ is an interaction,
+and $h$ is an isomorphism $\Gamma \to h \Gamma$. The action is an action
+because the product of $H_m$ is the composition of isomorphisms, whose
+occurrence maps compose, $p$ being a functor.
+(1) An isomorphism between interactions with the set of instances $V_m$ is
+a bijection of $V_m$ that keeps indices, with a family of group elements,
+that is, an element $h$ of $H_m$, and it is an isomorphism $\Gamma \to
+\Gamma'$ exactly when $h \Gamma = \Gamma'$. The order of $H_m$ is
+$\prod_j m_j! \, \lvert G_j \rvert^{m_j}$.
+(2) Renumber the instances of each index; isomorphisms keep the indices of
+instances, so $m$ is determined. (3) By~(1) and~(2), the classes on the
+right correspond to the orbits on the left, and the orbit of $\Gamma$ has
+$\lvert H_m \rvert / \lvert\Aut\Gamma\rvert$ elements.
+\end{proof}
+
+\begin{lemma}[Components]\label{lem:components}
+The \emph{components} of an interaction $\Gamma$ are the interactions on
+the classes of its instances under the equivalence relation generated by
+its links, each with the links among its instances.
+\begin{enumerate}
+\item $\Gamma$ is admissible on $B$, solvable, or complete on $B$ relative
+  to $O$ exactly when each of its components is; then $\res(\Gamma)$ is the
+  product of the residuals of its components. Degrees add up and weights
+  multiply.
+\item If $\Gamma$ has $m_\kappa$ components in each class $\kappa$ of
+  connected interactions, then
+  \begin{leftdisplay}
+  \lvert\Aut\Gamma\rvert = \prod_\kappa m_\kappa! \,
+    \lvert\Aut\kappa\rvert^{m_\kappa}.
+  \end{leftdisplay}
+\item The map $[\Gamma] \mapsto (m_\kappa)_\kappa$ is a bijection from the
+  classes of interactions, the empty one included, to the finitely
+  supported families of natural numbers indexed by the classes of connected
+  interactions.
+\end{enumerate}
+\end{lemma}
+% status: partly Lean: (1) under completeness, for unlabelled programmes
+% with trivial groups, Contraction.Family.closedSum_eq_sum_component and
+% Contraction.Family.degreeOf_smul_closedSum, at main 5614c167; by hand: the
+% rest, proof in the paper
+
+\begin{proof}
+(1) Different components have no instance, hence no variable, in common;
+apply Lemma~\ref{lem:separate} once for each component. Admissibility is a
+condition on each link and completeness on each occurrence, and a link
+lies inside one component.
+(2) An automorphism maps each component onto a component of the same
+class, by its restriction, which is an isomorphism. It is determined by a
+permutation of the components of each class and an isomorphism from each
+component onto its image, and all such data give automorphisms. For a
+class $\kappa$ there are $m_\kappa!$ permutations, and $\lvert\Aut\kappa
+\rvert$ isomorphisms between any two components in $\kappa$, since the
+isomorphisms from one to the other are the composites of one of them with
+the automorphisms of the first.
+(3) An isomorphism maps components onto components, so the family is an
+invariant. Interactions with the same family are isomorphic, component by
+component, and every family is realised by representatives placed side by
+side, with their instances renamed apart.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:correspondence}]
+By Lemma~\ref{lem:copies} and Proposition~\ref{prop:expectation},
+\begin{leftdisplay}
+\E_{B,O}\bigl[e^{\mu(X)}\bigr]
+  = \sum_m \frac{w^m z^{n \cdot m}}{\lvert H_m \rvert}
+    \sum_M \ctr{K_m}{M},
+\end{leftdisplay}
+over the solvable matchings $M$ on $B$ of $L_m$ that contain every
+occurrence required on $B$ relative to $O$. These matchings are the
+interactions with the set of instances $V_m$ that are admissible on $B$,
+solvable and complete on $B$ relative to $O$, with the residual
+$\ctr{K_m}{M}$, the degree $n \cdot m$ and the weight $w^m$. These
+properties are kept by isomorphisms (\PaperI, Lemma ``Transport''), so
+Lemma~\ref{lem:orbits}(3) applies, and
+\begin{leftdisplay}
+\E_{B,O}\bigl[e^{\mu(X)}\bigr] = \sum_{[\Gamma]}
+  \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
+  \res(\Gamma),
+\end{leftdisplay}
+over all classes of interactions admissible on $B$, solvable and complete
+on $B$ relative to $O$, the empty one included, whose term is $1$. For
+each class $\kappa$ of $\Igr_{B,O}(X)$, let $x_\kappa := w(\kappa) \,
+z^{n(\kappa)} \res(\kappa) / \lvert\Aut\kappa\rvert$. By
+Lemma~\ref{lem:components}(1) and~(3), the classes in the sum correspond to
+the families $(m_\kappa)_\kappa$ indexed by the classes of
+$\Igr_{B,O}(X)$, and by Lemma~\ref{lem:components}(1) and~(2) the term of
+the class with $m_\kappa$ components in each class $\kappa$ is
+$\prod_\kappa x_\kappa^{m_\kappa} / m_\kappa!$. So
+\begin{leftdisplay}
+\E_{B,O}\bigl[e^{\mu(X)}\bigr]
+  = \sum_{(m_\kappa)_\kappa} \prod_\kappa
+    \frac{x_\kappa^{m_\kappa}}{m_\kappa!}
+  = \exp\Bigl(\sum_\kappa x_\kappa\Bigr).
+\end{leftdisplay}
+Every $x_\kappa$ has degree at least $1$, and only finitely many have a
+given degree, as for $X_B$ in Section~\ref{sec:execution}, so each sum is
+finite in each degree. Take logarithms. With $O = \ob(X)$ the right side is
+the series of $X_B$, whose obligations are those of $X$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:flow-interactions}]
+The scalar $\tau$ stands for $\tau 1_B$, so $\D_\tau = \tau \D_B$. By
+Lemma~\ref{lem:copies} and Proposition~\ref{prop:matching},
+\begin{leftdisplay}
+e^{\tau \D_B} e^{\mu(X)} = \sum_m \frac{w^m z^{n \cdot m}}{\lvert H_m
+  \rvert} \sum_M \tau^{\lvert M \rvert} \ctr{K_m}{M},
+\end{leftdisplay}
+over all solvable matchings $M$ on $B$ of $L_m$. The number of links is
+kept by isomorphisms and adds up over components, so the proof of
+Theorem~\ref{thm:correspondence}, with the factor $\tau^{\lvert M_\Gamma
+\rvert}$ and without completeness, gives $e^{\tau \D_B} e^{\mu(X)} =
+\exp(\sum_\kappa \tau^{\lvert M_\kappa \rvert} x_\kappa)$, over the classes
+$\kappa$ of the connected, solvable interactions admissible on $B$, which
+are the classes of $\Igr_{B,\emptyset}(X)$, as $\Req(\emptyset)$ is empty.
+Take logarithms. The class of an interaction $\Gamma$ that is not complete
+on $B$ relative to $O$ has a residual with an occurrence required on $B$
+relative to $O$, since the unlinked occurrences keep their labels, so
+$\cp_{B,\Req(O)}$ removes its term, and it keeps the others.
+\end{proof}
+
+\paragraph{Computing a coefficient.}
+We prove the results of Section~\ref{sec:complexity}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:two-clauses}]
+Every occurrence of an instance is on $B$, and under completeness every
+occurrence on $B$ is required, so an accepted interaction links all its
+occurrences. A link admissible on $B$ joins two complementary literals,
+which have opposite signs. An interaction of degree $1$ has one instance,
+whose literals all have the same sign: it has no link, and it is not
+complete, since $d \geq 1$. An interaction of degree $2$ has two instances;
+if they carry the same clause, all its literals have the same sign, and it
+has no link and is not connected. So an accepted interaction $\Gamma$ of
+degree $2$ has one instance $v$ of $L^+$ and one instance $v'$ of $L^-$,
+and its links join each occurrence of $v$ to one of $v'$ and cover all of
+them: they are the links $(v, i) \lk{} (v', \beta(i))$ for a permutation
+$\beta$. The equations of these links are $t_i \eqd u_{\beta(i)}$, with the
+variables renamed apart by the instances, so $\Gamma$ is solvable exactly
+when $\beta$ is.
+
+Conversely, let $\beta$ be solvable. A unifier of the equations $t_i \eqd
+u_{\beta(i)}$ gives a common instance of the two arguments of each,
+renamed apart, so the links $(v, i) \lk{} (v', \beta(i))$ are admissible on
+$B$ (Definition~\ref{def:complementary}), and they form an interaction
+$\Gamma_\beta$ on one instance $v$ of $L^+$ and one instance $v'$ of $L^-$.
+It is connected, since $d \geq 1$, solvable and complete, so it is
+accepted; its residual is $\emptyconf$, its degree $2$ and its weight $1$.
+The groups are trivial, so an isomorphism is a bijection of instances that
+keeps indices and carries links onto links, positions included. Hence every
+accepted interaction of degree $2$ is isomorphic to exactly one
+$\Gamma_\beta$, the one with the same permutation, and $\Aut\Gamma_\beta$
+is trivial, since its two instances have different indices. By
+Theorem~\ref{thm:correspondence}, $\mu(X(L^+, L^-))_B = \mu(X(L^+,
+L^-)_B)$ has no term of degree $1$, and in degree $2$ it has the term $z^2
+\emptyconf$ once for each solvable $\beta$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:colouring-lists}]
+Each list has $6 \lvert \mathsf{E} \rvert$ expressions of bounded size. If
+$\Sym$ has too few symbols, distinct ground terms of size at most
+$\lvert \mathsf{E} \rvert + 3$ can stand for the $\sy g_{\mathsf{pq}}$ and
+the $\sy k_i$, since two ground terms have a unifier only when they are
+equal; the size stays polynomial. By Lemma~\ref{lem:two-clauses}, $N :=
+N(L^+_{\mathsf{G}}, L^-_{\mathsf{G}})$ is the number of solvable
+permutations. An expression of $L^+_{\mathsf{G}}$ for the edge
+$(\mathsf{p}, \mathsf{q})$ has a unifier with no expression of
+$L^-_{\mathsf{G}}$ for another edge, since distinct symbols have none; so a
+solvable $\beta$ sends the six expressions of $L^+_{\mathsf{G}}$ for each
+edge onto the six expressions of $L^-_{\mathsf{G}}$ for that edge. The
+expression of $L^+_{\mathsf{G}}$ sent to $\sy c^-(\sy
+g_{\mathsf{pq}}(x_{\mathsf{p}}, x_{\mathsf{q}}))$ is some $\sy c^+(\sy
+g_{\mathsf{pq}}(\sy k_i, \sy k_{i'}))$ with $i \neq i'$, and its equation
+binds $x_{\mathsf{p}}$ to $\sy k_i$ and $x_{\mathsf{q}}$ to $\sy k_{i'}$;
+the other five equations for the edge bind only their own variables, each
+to a colour. So the equations of $\beta$ have a unifier exactly when the
+colours bound to each $x_{\mathsf{p}}$ agree, and these colours then form a
+proper colouring $\mathsf{c}_\beta$, determined by $\beta$, since every
+vertex lies on an edge. Conversely, for a proper colouring $\mathsf{c}$,
+the solvable $\beta$ with $\mathsf{c}_\beta = \mathsf{c}$ are those that
+send, for each edge $(\mathsf{p}, \mathsf{q})$, the expression $\sy c^+(\sy
+g_{\mathsf{pq}}(\sy k_{\mathsf{c}(\mathsf{p})}, \sy
+k_{\mathsf{c}(\mathsf{q})}))$ to $\sy c^-(\sy
+g_{\mathsf{pq}}(x_{\mathsf{p}}, x_{\mathsf{q}}))$, and the five other
+expressions of $L^+_{\mathsf{G}}$ for the edge to the five other
+expressions of $L^-_{\mathsf{G}}$ for it, in any of $5!$ ways. So $N =
+(5!)^{\lvert \mathsf{E} \rvert} \operatorname{col}_3(\mathsf{G})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:complexity}]
+\emph{Membership.} By Lemma~\ref{lem:two-clauses}, $N$ is the number of
+solvable permutations. A permutation has size polynomial in $d$, and
+whether it is solvable is decided by unification, in time linear in the
+size of its equations \cite{PatersonWegman1978}. So deciding whether $N
+\neq 0$ is in NP, and computing $N$ is in \#P: guess a permutation, and
+accept when it is solvable.
+
+(1) A substitution fixes a ground term, so two ground terms have a unifier
+exactly when they are equal, and $\beta$ is solvable exactly when
+$u_{\beta(i)} = t_i$ for every $i$. Such permutations exist exactly when
+the two lists are permutations of each other, and they are then the
+bijections that send, for each term $t$, the $m_t$ indices of $t$ in the
+first list to the $m_t$ indices of $t$ in the second: there are $\prod_t
+m_t!$ of them.
+
+(2) After renaming apart, the equation $t_i \eqd u_{\beta(i)}$ has only the
+variables of the expression $i$ of $L^+$ and of the expression $\beta(i)$
+of $L^-$, so two equations of the system share no variable. Such a system
+has a unifier exactly when each of its equations has one: unifiers of the
+separate equations, each restricted to the variables of its own equation,
+combine into one substitution, which unifies them all. So $\beta$ is
+solvable exactly when $A_{i\beta(i)} = 1$ for every $i$, and $N =
+\sum_\beta \prod_i A_{i\beta(i)} = \operatorname{perm}(A)$. The matrix
+takes $d^2$ unifications, and $\operatorname{perm}(A) \neq 0$ exactly when
+the bipartite graph with an edge from $i$ to $i'$ whenever $A_{ii'} = 1$
+has a perfect matching, which Hopcroft and Karp's algorithm decides in
+polynomial time \cite{HopcroftKarp1973}. Computing the permanent of a
+matrix with entries $0$ and $1$ is \#P-complete \cite[Abstract and
+Thm~1]{Valiant1979}, and every such matrix $A$ of size $d$ arises from lists
+in which $L^+$ has no variable. Take symbols $\sy 0$, $\sy 1$ and $\sy r$,
+write $\underline{A_{ii'}}$ for the symbol $\sy 0$ or $\sy 1$ that the
+entry $A_{ii'}$ names, and put
+\begin{leftdisplay}
+t_i &:= \sy r(\underline{A_{i1}}, \dots, \underline{A_{id}}),\\
+u_{i'} &:= \sy r(y_{i'1}, \dots, y_{i'(i'-1)}, \sy 1, y_{i'(i'+1)},
+  \dots, y_{i'd}),
+\end{leftdisplay}
+with distinct variables $y_{i'k}$. Then $t_i$ and $u_{i'}$ have a unifier
+exactly when the entry $i'$ of $t_i$ is $\sy 1$, that is, when $A_{ii'} =
+1$; no variable occurs in two expressions, and the lists have size
+$O(d^2)$. If $\Sym$ has too few symbols, distinct ground terms can stand
+for $\sy 0$, $\sy 1$ and $\sy r$, since two ground terms have a unifier
+only when they are equal. So computing the permanent reduces to
+computing $N$ on these inputs, which is therefore \#P-hard, and
+\#P-complete by membership.
+
+(3) Membership was shown above, and computing $N$ is \#P-hard by~(2), whose
+lists $L^+$ have no variable. For NP-hardness we reduce the 3-colourability
+of graphs, which is NP-complete \cite{GareyJohnsonStockmeyer1976}. A graph
+without edges is 3-colourable, and removing isolated vertices does not
+change 3-colourability, so let $\mathsf{G}$ have at least one edge and no
+isolated vertex. Its lists $L^+_{\mathsf{G}}$ and $L^-_{\mathsf{G}}$
+(Lemma~\ref{lem:colouring-lists}) have size polynomial in $\lvert
+\mathsf{V} \rvert + \lvert \mathsf{E} \rvert$, $L^+_{\mathsf{G}}$ has no
+variable, and $N(L^+_{\mathsf{G}}, L^-_{\mathsf{G}}) = (5!)^{\lvert
+\mathsf{E} \rvert} \operatorname{col}_3(\mathsf{G})$ is nonzero exactly
+when $\mathsf{G}$ is 3-colourable.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:has-class}]
+Let $\Gamma$ be an accepted interaction over $X$ on $B$. As in the proof of
+Lemma~\ref{lem:two-clauses}, every occurrence of $\Gamma$ is required, so
+$\Gamma$ links all its occurrences and its residual is $\emptyconf$. A link
+joins two literals of opposite signs, so it joins an occurrence of an
+instance of $L^+_{\mathsf{G}}$, whose literals are positive, to one of an
+instance of $L^-_{\mathsf{G}}$, whose literals are negative. Since $\Gamma$
+has an instance and the lists are not empty, $\Gamma$ has a link, hence an
+instance $v$ of $L^-_{\mathsf{G}}$. Let $\theta$ be a unifier of
+$E(\Gamma)$, and write $(x_{\mathsf{p}})_v$ for the variable
+$x_{\mathsf{p}}$ renamed in $v$. The expression of $v$ for an edge
+$(\mathsf{p}, \mathsf{q})$, $\sy c^-(\sy g_{\mathsf{pq}}((x_{\mathsf{p}})_v,
+(x_{\mathsf{q}})_v))$, is linked to an expression $\sy c^+(\sy
+g_{\mathsf{p'q'}}(\sy k_i, \sy k_{i'}))$ of an instance of
+$L^+_{\mathsf{G}}$, with $i \neq i'$; distinct symbols have no unifier, so
+$(\mathsf{p'}, \mathsf{q'}) = (\mathsf{p}, \mathsf{q})$,
+$(x_{\mathsf{p}})_v[\theta] = \sy k_i$ and $(x_{\mathsf{q}})_v[\theta] = \sy
+k_{i'}$. Every vertex lies on an edge, so $(x_{\mathsf{p}})_v[\theta] = \sy
+k_{\mathsf{c}(\mathsf{p})}$ for a map $\mathsf{c} \colon \mathsf{V} \to \{1,
+2, 3\}$, and $\mathsf{c}(\mathsf{p}) \neq \mathsf{c}(\mathsf{q})$ for every
+edge $(\mathsf{p}, \mathsf{q})$: $\mathsf{c}$ is a proper colouring with
+three colours. Conversely, if $\mathsf{G}$ is 3-colourable, then
+$N(L^+_{\mathsf{G}}, L^-_{\mathsf{G}}) \neq 0$ by
+Lemma~\ref{lem:colouring-lists}, and Lemma~\ref{lem:two-clauses} gives an
+accepted interaction of degree $2$. The lists are built in polynomial time,
+and 3-colourability is NP-complete \cite{GareyJohnsonStockmeyer1976}, so the
+question is NP-hard. The weights of $X(L^+, L^-)$ are $1$, so by
+Theorem~\ref{thm:correspondence} each class adds $1 /
+\lvert\Aut\Gamma\rvert > 0$ to the coefficient of $z^{n(\Gamma)}
+\emptyconf$, and the series $\mu(X(L^+, L^-))_B$ is nonzero exactly when
+there is a class.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:has-class-undecidable}]
+\emph{Membership.} Under completeness every occurrence on $B$ is required,
+so an interaction is accepted when it is admissible on $B$, connected,
+solvable and links every occurrence on $B$. This depends only on $B$ and on
+the lists of $X$, which are labelled by themselves, and they form the
+input. Up to the naming of their instances, there are finitely many
+interactions with at most $n$ instances, as $X$ has finitely many clauses,
+and whether one is accepted is decided by unification
+\cite{Robinson1965}. Listing, for $n = 1, 2, \dots$, the interactions with
+at most $n$ instances over each of the first $n$ inputs, and keeping the
+inputs for which one is accepted, lists exactly the inputs with an
+object. \emph{Hardness.} \PaperIII\ proves it, in its proposition
+``Undecidable tests'', in the subsection ``Undecidability without (H)''. In
+the programmes for which the statement asserts hardness, every expression
+is a literal on $B$, so an accepted interaction links all its occurrences,
+and its residual is $\emptyconf$. \emph{Positive weights.} By
+Theorem~\ref{thm:correspondence}, $\mu(X)_B = \mu(X_B)$, and each class
+adds $w(\Gamma) / \lvert\Aut\Gamma\rvert > 0$ to the coefficient of
+$z^{n(\Gamma)} \res(\Gamma)$; a finite sum of positive numbers is
+positive.
+\end{proof}
+
+\paragraph{Grounding.}
+We prove the results of Section~\ref{sec:grounding}, with its notation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:grounding}]
+(1) \emph{$\Gamma^\sigma$ is accepted.} Its links join the positions of
+$\Gamma$, with the labels of $\Gamma$, so they are admissible on $B$. Its
+values are those of $\Gamma$ under $\sigma$, so the equation of each link
+is $t[\sigma] \eqd u[\sigma]$ for the equation $t \eqd u$ of the link in
+$\Gamma$, an identity, since $\sigma \in \Sol(\Gamma)$; so the identity
+unifies them, and $\Gamma^\sigma$ is solvable. It has the links of
+$\Gamma$, so it is connected, and its required occurrences are those of
+$\Gamma$, since requirement reads labels, so it is complete.
+
+\emph{A functor.} Let $\phi \colon (\Gamma, \sigma) \to (\Gamma',
+\sigma')$. Since $\sigma' = \rho_\phi^{-1} \sigma$ on $\Var_{\Gamma'}$,
+\begin{leftdisplay}
+y[\sigma'_{\phi(v)}] = y_{\phi(v)}[\sigma'] = y_v[\sigma] = y[\sigma_v]
+\end{leftdisplay}
+for every variable $y$ of $L_j$, so the instances $v$ of $\Gamma^\sigma$
+and $\phi(v)$ of $\Gamma'^{\sigma'}$ have the same index $(j, \sigma_v)$.
+So $\phi$ keeps indices and carries the links of $\Gamma^\sigma$, which are
+those of $\Gamma$, onto those of $\Gamma'^{\sigma'}$: it is an isomorphism.
+Identities and composites are kept.
+
+\emph{Full and faithful.} Let $\phi \colon \Gamma^\sigma \to
+\Gamma'^{\sigma'}$ be an isomorphism, a bijection of instances. It keeps
+indices: the instances $v$ and $\phi(v)$ have one index $j$ of $X$, and
+$\sigma'_{\phi(v)} = \sigma_v$; and it carries links onto links. So $\phi$
+is an isomorphism $\Gamma \to \Gamma'$, and $\sigma'$ agrees with
+$\rho_\phi^{-1} \sigma$ on $\Var_{\Gamma'}$: at $y_{\phi(v)}$ both give
+$y[\sigma_v]$. So $\phi$ is a morphism $(\Gamma, \sigma) \to (\Gamma',
+\sigma')$, and the only one sent to $\phi$.
+
+\emph{Essentially surjective.} Let $\tilde\Gamma \in \Igr_{B,O}(X^\gr)$,
+with the index $(j_v, \sigma_v)$ at each instance $v$. Let $\Gamma$ have the
+instances of $\tilde\Gamma$, the index $j_v$ at $v$, and the links of
+$\tilde\Gamma$, position for position, and let $\sigma \colon \Var_\Gamma
+\to \Herb$ send $y_v$ to $y[\sigma_v]$. The labels of $\Gamma$ are those of
+$\tilde\Gamma$, so $\Gamma$ is admissible on $B$, and it is connected and
+complete on $B$ relative to $O$, as $\tilde\Gamma$ is. The value of
+$\Gamma$ at $(v, r)$ becomes under $\sigma$ the value of $\tilde\Gamma$
+there, so $\sigma$ turns each equation of $\Gamma$ into the equation of
+$\tilde\Gamma$ at the same link, which holds, since $\tilde\Gamma$ is
+solvable and ground terms have a unifier only when they are equal. So
+$\Gamma$ is solvable, $\sigma \in \Sol(\Gamma)$, and $\Gamma^\sigma =
+\tilde\Gamma$.
+
+(2) In $\int \Sol$, an isomorphism $\phi \colon \Gamma' \to \Gamma$ is a
+morphism $(\Gamma', \sigma') \to (\Gamma, \Sol(\phi)(\sigma'))$, so every
+object over the class of $\Gamma$ is isomorphic to one of the form
+$(\Gamma, \sigma)$; and the morphisms $(\Gamma, \sigma) \to (\Gamma,
+\sigma'')$ are the automorphisms $\phi$ of $\Gamma$ with
+$\Sol(\phi)(\sigma) = \sigma''$. This is the action groupoid of
+$\Aut\Gamma$ on $\Sol(\Gamma)$; apply~(1).
+
+(3) Extended by the identity, $\sigma$ is a unifier of $E(\Gamma)$, so
+$\sigma = \theta\nu$ for a substitution $\nu$, since $\theta$ is
+principal. The interaction $\Gamma^\sigma$ is ground, so the equations of
+its links are identities, with the identity as tidy principal unifier, and
+its residual is the list of its unlinked occurrences with their values and
+labels. At an unlinked occurrence with the value $e$ in $\Gamma$, this
+value is $e[\sigma] = (e[\theta])[\nu]$, and $e[\theta]$ is the value of
+$\res(\Gamma)$ there; so $\res(\Gamma^\sigma) = \res(\Gamma)[\nu]$, which is
+ground. Conversely, let $\nu'$ be a ground substitution of $\res(\Gamma)$.
+Extend it to the variables of all the terms $y[\theta]$, for $y \in
+\Var_\Gamma$, by any ground terms, and let $\sigma := \theta\nu'$ on
+$\Var_\Gamma$. It maps $\Var_\Gamma$ to $\Herb$, and $t[\sigma] =
+t[\theta][\nu'] = u[\theta][\nu'] = u[\sigma]$ for each equation $t \eqd
+u$ of $\Gamma$; so $\sigma \in \Sol(\Gamma)$, and $\res(\Gamma^\sigma) =
+\res(\Gamma)[\nu']$. The last sentence of the theorem holds because, when
+every literal has a partner in $O$, the two groundings have the same
+accepted interactions and isomorphisms, and residuals with the same
+values, as shown after Definition~\ref{def:grounding}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:hidden}]
+(1) For $\nu \colon \mathcal{Y}(\Gamma) \to \Herb$, read as a substitution,
+$\theta\nu$ maps each $y \in \Var_\Gamma$ to a ground term, since the
+variables of $y[\theta]$ lie in $\mathcal{Y}(\Gamma)$, and it unifies
+$E(\Gamma)$, since $\theta$ does; so its restriction lies in
+$\Sol(\Gamma)$. Conversely, every $\sigma \in \Sol(\Gamma)$, extended by the
+identity, is a unifier of $E(\Gamma)$, hence $\theta\nu$ for a substitution
+$\nu$, since $\theta$ is principal; $\nu$ maps each variable of each
+$y[\theta]$ to a ground term, since $y[\theta][\nu] = y[\sigma]$ is ground.
+And $\sigma$ determines $\nu$ on $\mathcal{Y}(\Gamma)$: each of its
+variables occurs in some $y[\theta]$, and its image under $\nu$ is the
+subterm of $y[\sigma]$ at its place in $y[\theta]$.
+(2) The values of $\res(\Gamma)$ are expressions $e[\theta]$ with the
+variables of $e$ in $\Var_\Gamma$, so $\mathcal{Y}_{\res}(\Gamma) \subseteq
+\mathcal{Y}(\Gamma)$. By~(1) the map is the restriction of the maps
+$\mathcal{Y}(\Gamma) \to \Herb$ to $\mathcal{Y}_{\res}(\Gamma)$. It is onto,
+since $\Herb$ is not empty, and the maps with a given restriction are the
+choices on $\mathcal{Y}(\Gamma) \setminus \mathcal{Y}_{\res}(\Gamma)$.
+(3) Another tidy principal unifier is $\theta\rho$ for a renaming $\rho$
+that permutes the variables of $E(\Gamma)$ and fixes the others
+(Fact~\ref{fact:tidy}(2)); it replaces $\mathcal{Y}(\Gamma)$ and
+$\mathcal{Y}_{\res}(\Gamma)$ by their images under $\rho$. An isomorphism
+$\phi \colon \Gamma \to \Gamma'$ carries $E(\Gamma)$ onto $E(\Gamma')$ by
+the renaming $\rho_\phi$, which carries the variables of $E(\Gamma)$ onto
+those of $E(\Gamma')$. Let $\theta'$ send each $y' \in \Var_{\Gamma'}$ to
+$y'[\rho_\phi^{-1} \theta \rho_\phi]$, and fix every other variable. As
+$\theta$ is tidy, $\theta'$ fixes the variables outside $E(\Gamma')$, its
+values at the variables of $E(\Gamma')$ contain only variables of
+$E(\Gamma')$, and $\rho_\phi \theta' = \theta \rho_\phi$ on
+$\Var_\Gamma$; so $\theta'$ unifies $E(\Gamma')$. It is a tidy principal
+unifier, transported from $\theta$: a substitution $\tau'$ unifies
+$E(\Gamma')$ exactly when $\rho_\phi \tau'$ unifies $E(\Gamma)$, and then
+$\rho_\phi \tau' = \theta\nu$ for a substitution $\nu$, so that $\tau' =
+\theta'\nu'$ for the substitution $\nu'$ that is $\rho_\phi^{-1} \nu$ on
+$\Var_{\Gamma'}$ and $\tau'$ elsewhere. With $\theta'$, the value of
+$\res(\Gamma')$ at $(\phi(v), r)$ is that of $\res(\Gamma)$ at $(v, r)$
+renamed by $\rho_\phi$, so $\mathcal{Y}(\Gamma')$ and
+$\mathcal{Y}_{\res}(\Gamma')$ are the images of $\mathcal{Y}(\Gamma)$ and
+$\mathcal{Y}_{\res}(\Gamma)$ under $\rho_\phi$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:grounding-counts}]
+(1) Fix a class of $\Igr_B(X)$ with representative $\Gamma$, and a labelled
+configuration $K$ with ground values. By Theorem~\ref{thm:grounding}(2),
+the classes of $\Igr_B(X^\gr)$ over it are the orbits of $\Aut\Gamma$ on
+$\Sol(\Gamma)$, the class of $\Gamma^\sigma$ with the automorphism group
+$\Stab(\sigma)$, the degree $n(\Gamma)$ and the weight $w(\Gamma)$, since
+the index $(j, \sigma_v)$ has the weight $w_j$. Isomorphic interactions
+have residuals that are variants (\PaperI, Proposition ``The residual
+functor''), so the set $\Sol_K(\Gamma)$ of the $\sigma \in \Sol(\Gamma)$
+for which $\res(\Gamma^\sigma)$ represents $K$ is a union of orbits. If it
+is finite, the classes in it have the total groupoid weight $\sum w(\Gamma)
+/ \lvert\Stab(\sigma)\rvert$, over one $\sigma$ in each orbit, which is
+$w(\Gamma) \lvert\Sol_K(\Gamma)\rvert / \lvert\Aut\Gamma\rvert$, since the
+orbit of $\sigma$ has $\lvert\Aut\Gamma\rvert / \lvert\Stab(\sigma)\rvert$
+elements. If it is infinite, it contains infinitely many orbits, since
+$\Aut\Gamma$ is finite, each of groupoid weight at least $w(\Gamma) /
+\lvert\Aut\Gamma\rvert$, and the total is again $w(\Gamma)
+\lvert\Sol_K(\Gamma)\rvert / \lvert\Aut\Gamma\rvert$, with $0 \cdot \infty
+= 0$. By Theorem~\ref{thm:grounding}(3) and
+Proposition~\ref{prop:hidden}(2), $\lvert\Sol_K(\Gamma)\rvert$ is
+$\lvert\Herb\rvert^{\operatorname{hid}(\Gamma)}$ times the number of ground
+substitutions $\nu$ of $\res(\Gamma)$ for which $\res(\Gamma)[\nu]$
+represents $K$, and this number is the coefficient of $K$ in
+$\res(\Gamma)^\gr$. Summing these terms, which are nonnegative, over the
+classes gives the formula; and the term of the class of $\Gamma$ in
+$\mu(X_B)$ is $w(\Gamma) z^{n(\Gamma)} \res(\Gamma) /
+\lvert\Aut\Gamma\rvert$ (Definitions~\ref{def:programme}
+and~\ref{def:residual-programme}).
+(2) If $\operatorname{hid}(\Gamma) = 0$ or $w(\Gamma) = 0$, the two terms
+are equal. Otherwise let $K$ be the configuration of a ground instance of
+$\res(\Gamma)$, which exists since $\Herb$ is not empty: its coefficient in
+$\res(\Gamma)^\gr$ is at least $1$, and the coefficient of $z^{n(\Gamma)}
+K$ in the term of the class is $\infty$ in $\mu((X^\gr)_B)$, and finite in
+$\mu(X_B)^\gr$.
+(3) By Theorem~\ref{thm:grounding}(1), every accepted interaction over
+$X^\gr$ on $B$ is isomorphic to some $\Gamma^\sigma$, so it has the degree
+of $\Gamma$ and a variant of the residual of $\Gamma^\sigma$; and every
+$\Gamma^\sigma$ is accepted, with the degree of $\Gamma$. By
+Theorem~\ref{thm:grounding}(3), the residuals of the $\Gamma^\sigma$ are
+exactly the ground instances of $\res(\Gamma)$.
+\end{proof}
+
+\paragraph{The cycle-index form.}
+We prove the results of Section~\ref{sec:cycle-index}, with its notation,
+and the facts on the cycle-index ring stated after
+Definition~\ref{def:twisted}.
+
+\begin{lemma}[The cycle-index ring]\label{lem:zring}
+$\Zring$ is a commutative $\mathbb{Q}$-algebra. Each $\psi_k$ is a
+well-defined algebra endomorphism of $\series{\Zring}$, $\psi_1 =
+\mathrm{id}$ and $\psi_k \psi_l = \psi_{kl}$. $\Exp$ and $\Log$ are inverse
+bijections between $z\series{\Zring}$ and $1 + z\series{\Zring}$, and
+$\Exp(F_1 + F_2) = \Exp F_1 \, \Exp F_2$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Morphisms of $\Rcat$ of two factors, whose renamings of the values have
+disjoint domains and disjoint images, form one of their product, which
+conjugates $h_1 \times h_2$ to the product of the conjugates; exchanging the
+blocks conjugates $h_1 \times h_2$ to $h_2 \times h_1$, and concatenation is
+associative. The map $\operatorname{rot}_k(h)$ is a symmetry of $L^k$: it
+renames copy $i$ to copy $i + 1$, and copy $k$ by the renaming of $h$ and
+then to copy $1$. A morphism $b$ applied in each copy conjugates
+$\operatorname{rot}_k(h)$ to $\operatorname{rot}_k(b h b^{-1})$, and
+reordering the positions of $(L_1 \mathbin{+\!\!+} L_2)^k$, the positions
+of $L_1$ in each copy first, conjugates $\operatorname{rot}_k(h_1 \times
+h_2)$ to
+$\operatorname{rot}_k(h_1) \times \operatorname{rot}_k(h_2)$. Clearly
+$\operatorname{rot}_1(h) = h$. On $(L^l)^k$, $\operatorname{rot}_k(
+\operatorname{rot}_l(h))$ moves $(i, (i', r))$ to $(i + 1, (i', r))$ for $i
+< k$, $(k, (i', r))$ to $(1, (i' + 1, r))$ for $i' < l$, and $(k, (l, r))$
+to $(1, (1, h(r)))$: numbering $(i, i')$ as $(i' - 1) k + i$ makes it
+$\operatorname{rot}_{kl}(h)$. As the $\psi_k$ are linear and $\psi_k$
+multiplies degrees by $k$, collecting the terms $\psi_k \psi_l = \psi_n$
+with $kl = n$ gives
+\begin{leftdisplay}
+\Exp \Log F' = \exp \sum_{n \geq 1} \frac{1}{n} \Bigl(\sum_{l \mid n}
+  \mob(l)\Bigr) \psi_n \log F' = F',
+\end{leftdisplay}
+as $\sum_{l \mid n} \mob(l)$ is $1$ for $n = 1$ and $0$ otherwise;
+likewise $\Log \Exp F = F$, and $\Exp(F_1 + F_2) = \Exp F_1 \, \Exp F_2$.
+The sums are finite in each degree, since $\psi_k F$ has degree at least
+$k$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{coefficients:keeps}]
+(1) Only the indices $j$ of degree $n$ with $L_j \var K$ contribute to
+either side. For such an index fix a morphism $b_j \colon K \to L_j$ of
+$\Rcat$, and let $\hat G_j := b_j^{-1} p_j(G_j) \, b_j \leq
+\Aut_{\Rcat}(K)$ be the framed image of $G_j$. The morphisms $K \to L_j$
+are the $b_j h'$ for $h' \in \Aut_{\Rcat}(K)$, and $(j, b_j h')$ and $(j,
+b_j h'')$ lie in one class exactly when $h'' h'^{-1} \in \hat G_j$; so the
+elements of the framed fibre at $j$ are the cosets $\hat G_j h'$, on which
+$h$ acts by $\hat G_j h' \mapsto \hat G_j h' h^{-1}$. Such a coset is fixed
+by $h$ exactly when $h' h h'^{-1} \in \hat G_j$. The $h'$ with this property
+form a union of cosets $\hat G_j h'$, and there are $\lvert C(h) \rvert \,
+\lvert \hat G_j \cap \mathcal{K} \rvert$ of them, where $\mathcal{K}$ is the
+conjugacy class of $h$, since each element of $\hat G_j \cap \mathcal{K}$
+is $h' h h'^{-1}$ for exactly $\lvert C(h) \rvert$ elements $h'$; so $h$
+fixes $\lvert C(h) \rvert \, \lvert \hat G_j \cap \mathcal{K} \rvert /
+\lvert \hat G_j \rvert$ elements of the fibre at $j$, as in \PaperI. On
+the other side, by transport along $b_j^{-1}$, $[L_j; g] = [K; b_j^{-1}
+p_j(g) \, b_j]$, and as $g$ runs over $G_j$, $b_j^{-1} p_j(g) \, b_j$ runs
+over $\hat G_j$, taking each value $\lvert G_j \rvert / \lvert \hat G_j
+\rvert$ times. So the index $j$ adds $\lvert \hat G_j \cap \mathcal{K}
+\rvert / \lvert \hat G_j \rvert$ to the coefficient of $z^n [K; h]$, and
+summing over the indices gives~(1).
+(2) Summed over the conjugacy classes $\mathcal{K}$ of $\Aut_{\Rcat}(K)$,
+$\lvert \hat G_j \cap \mathcal{K} \rvert / \lvert \hat G_j \rvert$ gives
+$1$ for each index $j$ of degree $n$ with $L_j \var K$, and these indices
+are the classes of such objects. Finally, in the two programmes of the statement every
+element of the group acts as the identity, so both cycle indices are $z \,
+[\emptyconf; 1]$, while their series are $z \emptyconf$ divided by the
+orders $4$ and $2$.
+\end{proof}
+
+\begin{lemma}[Twisted expectation]\label{lem:twisted-expectation}
+$\Et_{B,R}$ is well defined, and on the identity classes it is the
+expectation: $\Et_{B,R}[K; 1] = \iota_1 \E_{B,R}[K]$ for every labelled
+configuration $K$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $h$ be a symmetry of $L$, which renames the values by a renaming $\rho$
+that permutes their variables: the value at $h(r)$ is $e_r[\rho]$. If $h M =
+M$, then $\rho$ carries $E(M)$ onto itself, and $\rho^{-1} \theta_M \rho$
+is a tidy principal unifier of $E(M)$: it unifies $E(M)$, every unifier
+$\tau$ of $E(M)$ is $\rho^{-1} \theta_M \rho \, (\rho^{-1} \nu)$ when $\rho
+\tau = \theta_M \nu$, and it is tidy, as $\rho$ permutes the variables of
+$E(M)$. So
+$\rho^{-1} \theta_M \rho = \theta_M \rho'$ for a renaming $\rho'$
+(Fact~\ref{fact:tidy}(2)), hence $\rho \theta_M = \theta_M \rho \rho'^{-1}$,
+and the value of $\ctr{L}{M}$ at $h(r)$ is
+\begin{leftdisplay}
+e_r[\rho \theta_M] = (e_r[\theta_M])[\rho \rho'^{-1}],
+\end{leftdisplay}
+the value at $r$ under the one renaming $\rho \rho'^{-1}$: $h_M$ is a
+symmetry of $\ctr{L}{M}$, as the labels are kept. By the same argument, a
+morphism $b \colon L \to L'$ of $\Rcat$ carries the matchings of the sum
+for $[L; h]$ to those for $[L'; b h b^{-1}]$, and restricts to morphisms
+$\ctr{L}{M} \to \ctr{L'}{bM}$ that conjugate $h_M$ to $(b h
+b^{-1})_{bM}$; and another tidy principal unifier changes $\ctr{L}{M}$ only
+by a renaming. On the identity every matching is fixed, and the sum is
+that of Proposition~\ref{prop:expectation}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:twisted-copies}]
+Reordering the positions of $L_m$ by the cycles of $\beta$ is a morphism of
+$\Rcat$ onto the concatenation of the lists $L_c$ of the copies in each
+cycle $c$, which conjugates $h$ to the product of its restrictions $h_c$;
+so $[L_m; h] = \prod_c [L_c; h_c]$. Let $c = (v_1, \dots, v_l)$, with
+$\beta(v_i) = v_{i+1}$, indices modulo $l$, be a cycle of copies of $L_j$;
+put $\hol_c := g_{v_l} \cdots g_{v_1}$ and $\bar g_i := (g_{v_{i-1}} \cdots
+g_{v_1})^{-1}$, with $\bar g_1 := 1$. The morphism $(v_i, r) \mapsto (i,
+p_j(\bar g_i)(r))$ from $L_c$ to $L_j^l$ conjugates $h_c$ to
+$\operatorname{rot}_l(p_j(\hol_c))$, so $[L_c; h_c] = \psi_l [L_j;
+\hol_c]$; and as $(g_{v_1}, \dots, g_{v_l})$ runs over $G_j^l$, $\hol_c$
+takes each value $\lvert G_j \rvert^{l-1}$ times. Since $\lvert H_m \rvert
+= \prod_j m_j! \, \lvert G_j \rvert^{m_j}$ (Lemma~\ref{lem:orbits}(1)), the
+right side is
+\begin{leftdisplay}
+\sum_m \prod_j \frac{1}{m_j!} \sum_{\beta \in \mathfrak{S}_{m_j}}
+  \prod_{c} \psi_{\lvert c \rvert} Z_j, \qquad
+Z_j := \frac{z^{n_j}}{\lvert G_j \rvert} \sum_{g \in G_j} [L_j; g],
+\end{leftdisplay}
+with $c$ over the cycles of $\beta$. There are $m! / \prod_l l^{k_l} k_l!$
+permutations of $m$ elements with $k_l$ cycles of length $l$, so
+$\sum_{m \geq 0} \frac{1}{m!} \sum_{\beta \in \mathfrak{S}_m} \prod_c
+F_{\lvert c \rvert} = \exp \sum_l F_l / l$ for elements $F_l$ of degree at
+least $l$ of a commutative algebra of series. With $F_l := \psi_l Z_j$, and
+as finitely many $j$ contribute in each degree, the right side is $\prod_j
+\Exp Z_j = \Exp Z(X)$, by Lemma~\ref{lem:zring}.
+\end{proof}
+
+\begin{lemma}[All interactions]\label{lem:all-interactions}
+For $X$ as in Lemma~\ref{lem:twisted-copies}, a set of symbols $B$ and a
+set of expressions $O$, let $\mathcal{C}_{B,O}$ be the set of the classes
+of the solvable interactions over $X$ admissible on $B$ and complete on $B$
+relative to $O$, connected or not, the empty one included. Then
+\begin{leftdisplay}
+\Et_{B,O}\bigl[\Exp Z(X)\bigr] = Z(\mathcal{C}_{B,O}) =
+  \Exp Z\bigl(\Igr_{B,O}(X)\bigr).
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{lem:twisted-copies}, and as $\Et_{B,O}$ is well defined
+(Lemma~\ref{lem:twisted-expectation}), exchanging the sums over $h$ and
+$M$,
+\begin{leftdisplay}
+\Et_{B,O}\bigl[\Exp Z(X)\bigr] = \sum_m \frac{z^{n \cdot m}}{\lvert H_m
+  \rvert} \sum_{M} \sum_{h \in \Stab M} [\ctr{L_m}{M}; h_M],
+\end{leftdisplay}
+over the solvable matchings $M$ on $B$ of $L_m$ that contain every
+occurrence required on $B$ relative to $O$. These are the interactions with
+the set of instances $V_m$ that are admissible on $B$, solvable and
+complete on $B$ relative to $O$, with the residual $\ctr{L_m}{M}$, and
+$\Stab M$ is their automorphism group, acting on the residual by $h \mapsto
+h_M$ (Lemma~\ref{lem:orbits}(1)). These interactions form a union of
+classes, since isomorphisms keep the three properties (\PaperI, Lemma
+``Transport''), and on them the function $\Gamma \mapsto \sum_{h \in
+\Aut\Gamma} [\res\Gamma; h]$ is constant on classes, since the residual is
+a functor to $\Rcat$: an isomorphism $\phi \colon \Gamma \to \Gamma'$
+transports the term of $h$ to that of $\phi h \phi^{-1}$. So
+Lemma~\ref{lem:orbits}(3), applied to this
+function extended by $0$, gives the first equality. For the second, let $Y$
+be the programme of the classes $\kappa$ of $\Igr_{B,O}(X)$, with
+representatives $\delta_\kappa$, the lists
+$\res\delta_\kappa$, the degrees $n(\delta_\kappa)$, the groups
+$\Aut\delta_\kappa$ acting on them, the weights $w(\delta_\kappa)$ and the
+obligations of $X$, so that $Z(Y) = Z(\Igr_{B,O}(X))$. By
+Lemma~\ref{lem:components}, the classes of $\mathcal{C}_{B,O}$ correspond
+to the families $m = (m_\kappa)_\kappa$, and the class of $m$ is that of
+$m_\kappa$ copies of each $\delta_\kappa$ side by side. By the proof of
+Lemma~\ref{lem:components}(2), an automorphism of this interaction is a
+permutation of the copies of each $\delta_\kappa$ with an automorphism of
+$\delta_\kappa$ for each copy: the automorphisms form the group $H_m$ of
+$Y$, acting on the concatenation of the $\res\delta_\kappa$ as in
+Lemma~\ref{lem:twisted-copies}. So $Z(\mathcal{C}_{B,O}) = \Exp Z(Y)$ by
+that lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cycle-index}]
+By Lemma~\ref{lem:all-interactions}, $\Et_{B,O}[\Exp Z(X)] = \Exp
+Z(\Igr_{B,O}(X))$, and $Z(\Igr_{B,O}(X))$ has positive degree, since an
+accepted interaction has an instance. Apply $\Log$ (Lemma~\ref{lem:zring}).
+With $O = \ob(X)$, $Z(\Igr_B(X)) = Z(X_B)$; under completeness every
+literal lies in $\Req(\ob(X))$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:counts-weights}]
+(1) $h_1 \times h_2$ is the identity exactly when $h_1$ and $h_2$ are, and
+for $k \geq 2$, $\operatorname{rot}_k(h)$ moves $(1, r)$ to $(2, r)$; the
+rest is the definition. (2) An element of $G_j$ acts as the identity
+exactly when it lies in $\ker p_j$. (3) $X_B$ has the weights $1$ and the
+groups $\Aut\delta_\kappa$, so by~(2) the coefficient of $z^n K$ is the sum
+of $(\lvert \ker_\kappa \rvert - 1) / \lvert\Aut\delta_\kappa\rvert \geq 0$
+over the classes $\kappa$ of degree $n$ and residual $K$, where
+$\ker_\kappa$ is the kernel of the action of $\Aut\delta_\kappa$ on
+$\res\delta_\kappa$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ground-cycle-index}]
+Renamings fix ground expressions, so the symmetries of a ground list $L$
+are the permutations of its positions that keep the expression at each
+position: they form the product of the symmetric groups of the sets of
+positions with one expression. Its conjugacy classes are the cycle types on
+each expression, so the map is a bijection onto the monomials, products go
+to products, and $\operatorname{rot}_k(h)$ turns a cycle of length $l$ into
+one of length $kl$. A pair is admissible on $B$ exactly when it holds
+$f^+(t)$ and $f^-(t)$ for a symbol $f \in B$ and a ground term $t$, and then
+it is solvable, with $\theta_M$ the identity. If $h M = M$ and $\{r, r'\}
+\in M$, with $r$ and $r'$ in the cycles $c$ and $c'$ of $h$, then $\{h^i r,
+h^i r'\} \in M$ for all $i$: so $c$ and $c'$ have one length $l$, $M$ pairs
+them position by position in one of $l$ ways, and $c \neq c'$, as their
+expressions have opposite signs; and $h_M$ is $h$ on the other cycles. From
+$m^+$ such cycles on $f^+(t)$ and $m^-$ on $f^-(t)$, $m'$ pairs of cycles
+can be formed in $\binom{m^+}{m'} \binom{m^-}{m'} m'! \, l^{m'}$ ways, the
+coefficient by which $\exp(l \, \partial^2 / \partial \zeta_{f^+(t),l} \,
+\partial \zeta_{f^-(t),l})$ sends $\zeta_{f^+(t),l}^{m^+}
+\zeta_{f^-(t),l}^{m^-}$ to $\zeta_{f^+(t),l}^{m^+ - m'}
+\zeta_{f^-(t),l}^{m^- - m'}$; the operators of
+different pairs $((f, t), l)$ commute. Finally $\cp_{B,R}$ keeps the
+residuals with no required occurrence.
+\end{proof}
