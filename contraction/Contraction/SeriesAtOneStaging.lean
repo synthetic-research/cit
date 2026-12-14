@@ -164,11 +164,13 @@ theorem weightedValueExecution_union_hide (hAB : ∀ s, A s → B s)
       weightedValueExecution Y w B R =
         ∑' c, {c | Clause.Variant (EnrichedExecution.resolvent Y B c) R}.indicator
           (fun c => groupoidWeight w (EnrichedExecution.rep Y B c)) c :=
-    tsum_subtype _ _
+    tsum_subtype {c | Clause.Variant (EnrichedExecution.resolvent Y B c) R}
+      (fun c => groupoidWeight w (EnrichedExecution.rep Y B c))
   have hu : weightedValueExecution (W.union X) (Sum.elim wW wX) B R =
       ∑' d, {d | Clause.Variant (EnrichedExecution.resolvent (W.union X) B d) R}.indicator
         (fun d => groupoidWeight (Sum.elim wW wX) (EnrichedExecution.rep (W.union X) B d)) d :=
-    tsum_subtype _ _
+    tsum_subtype {d | Clause.Variant (EnrichedExecution.resolvent (W.union X) B d) R}
+      (fun d => groupoidWeight (Sum.elim wW wX) (EnrichedExecution.rep (W.union X) B d))
   rw [hv, hu,
     ← (Equiv.sigmaFiberEquiv q).tsum_eq
       (fun c : S => {c | Clause.Variant (EnrichedExecution.resolvent (W.union (X.hide A)) B c) R}.indicator
@@ -250,11 +252,11 @@ theorem present_congr_of_ne_zero (P Q : ι → Clause Symbol)
   funext C
   have hpresent (L : ι → Clause Symbol) :
       present L w C = ∑' i, {i | Configuration.mk (L i) = C}.indicator w i :=
-    tsum_subtype _ _
+    tsum_subtype {i | Configuration.mk (L i) = C} w
   rw [hpresent, hpresent]
   refine tsum_congr fun i => ?_
   by_cases hi : w i = 0
-  · simp [hi]
+  · simp [Set.indicator_apply, hi]
   · by_cases hp : Configuration.mk (P i) = C
     · have hq : Configuration.mk (Q i) = C := (h i hi).symm.trans hp
       rw [Set.indicator_of_mem (s := {i | Configuration.mk (P i) = C}) hp,
