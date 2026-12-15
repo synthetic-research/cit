@@ -547,15 +547,20 @@ integral vectors $(\gamma, \eta) \ne (0, 0)$ in a region:
   over } (\gamma, \eta) \in C(x_i) \times C(y_j).
 \end{leftdisplay}
 With the tests $x_i$ and $y_j$, read on $R \otimes S$, these are at most
-$mn + 2m + 2n$ tests. Each passes the sums $u + v$ of points of $U$ and
-of $V$, by Lemma~\ref{types:lem-verdict}: a marked lift of the first kind
-could fail $u + v$ only through a vector of $C(u) \cap D(x_i)$, and $u$
-passes $x_i$. Conversely, let $w$ pass them all. The tests $x_i$ show
-that the clauses of $w$ without literals, with those whose literals are
-all on $R$, form a point of $U$, and the tests $y_j$ do the same for $S$
-and $V$. A test of the tensor that failed $w$
-would then fail it through an interaction with a residual other than
-$\emptyconf$. Lemma~\ref{types:lem-extension}, the \emph{extension lemma},
+$mn + 2m + 2n$ tests. When one of $U$, $V$, $\pol(U)$ and $\pol(V)$ is
+false, the tensor is true or false, and the appendix checks the bound
+directly. Otherwise each of these tests passes the sums $u + v$ of points
+of $U$ and of $V$, by Lemma~\ref{types:lem-verdict}: a marked lift of the
+first kind could fail $u + v$ only through a vector of $C(u) \cap
+D(x_i)$, and $u$ passes $x_i$. Conversely, let $w$ pass them all. The
+tests $x_i$ show that the clauses of $w$ without literals, with those
+whose literals are all on $R$, form a point of $U$, and the tests $y_j$
+do the same for $S$ and $V$. A test of the tensor passes the sum of these
+two points, whose cone $C$ lies in that of $w$ and whose weight at
+$\emptyconf$ is positive exactly when that of $w$ is; so, by
+Lemma~\ref{types:lem-verdict}, it can fail $w$ only through an
+interaction with a residual other than $\emptyconf$.
+Lemma~\ref{types:lem-extension}, the \emph{extension lemma},
 moves the count vector of that interaction, after adding vectors of the
 pure parts of $w$, into the region of one lift. A star of $N$ copies of
 its instances of clauses of $w$, of background clauses of $w$, and of one
@@ -764,10 +769,11 @@ Theorem~\ref{types:order-fset}, and so is not ground.
 \end{proof}
 
 The other parts are proved in Appendix~\ref{types:app-bases-fset}. A
-ground $v$ has a finite cone, cut out by finitely many linear
-inequalities, and one marked lift for each inequality, with a lift for
-the coordinates outside the cone, a lift that excludes marked clauses,
-and the tests that fix the weight at $\emptyconf$, define $\cl\eqto{v}$.
+ground $v$ has a finitely generated cone, cut out by finitely many linear
+inequalities. One marked lift for each inequality, a lift for the
+coordinates outside the cone, a lift that excludes marked clauses, and
+the zero series if $v(\emptyconf) > 0$, or one test for each pair of
+$\gr(v)$ if $v(\emptyconf) = 0$, define $\cl\eqto{v}$.
 For $v_1$ the cone $C(v_1)$ is the set of the vectors $\gamma$ with
 $\gamma(\sy a, t) = \gamma(\sy b, t)$ for every $t$, and the two
 lexicographic halves of its complement give two lifts. For $v_2$, on the
@@ -870,12 +876,12 @@ of the parts? \compIII\ answers through the wire $w := [\sy a_1^-(y),
 $\emptyconf$, the uniform points of every unit-free formula of
 multiplicative linear logic, for interval types, are exactly the series
 of its proof nets if and only if the predicate $\eqto{w}$ is closed. When
-it is, the series of the proof nets of a formula are exactly the series
-that pass the composites $z \circ p \circ h$, where $h$ runs over the
-block tests of a switching with one block left open, $p$ over the probes
-of that block, which are morphisms into the interface of the wire, and
-$z$ over the tests of $\alpha^* \tm \alpha$ (\compIII, Section ``Finitely
-many tests''). At $\Fe$ the wire is closed, and finitely many composites
+it is, the tests that single out the proof nets of a formula factor
+through the wire: they are composites $z \circ p \circ h$, where $h$ is
+built from the block tests of a switching with one block left open, $p$
+is a probe of that block, a morphism into the interface of the wire, and
+$z$ is a test of $\alpha^* \tm \alpha$ (\compIII, Section ``Finitely many
+tests''). At $\Fe$ the wire is closed, and finitely many composites
 suffice.
 
 At $\Ffin$, $\FGoI$ and $\Fset$ the wire is not closed, as the scalar
