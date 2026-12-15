@@ -218,7 +218,9 @@ passes the test $\zs$ at $\Ffin$, and $\emptyconf$ at $\FGoI$ and $\Fset$,
 which it meets in $\lfree(v)$ and in $\emptyconf + \lfree(v)$; this gives
 the first sentence of~(T). Let $t$ be a trap term of $\ell$, and $E$ a
 clause of $v$ with literals that fits $t$. By Lemma~\ref{lem:stars}, with
-the caps $[\sy a^-(t)]$, or $[\sy a^-(t), \nil]$ at $\Fset$, the test of
+the caps $[\sy a^-(t)]$, or $[\sy a^-(t), \nil]$ at $\Fset$, as $\tau$ (a
+clause $\emptyconf$ of the test adds itself, by
+Lemma~\ref{interfaces:lem-scalars}(3)), the test of
 $H_\alpha$ for $t$ meets $v$ in a scalar to which the capping of $E$
 contributes. At $\Ffin$ and $\FGoI$ this capping has the weight $v(E)
 \cdot \infty^d = \infty$, where $d \ge 1$ is the number of literals of
@@ -240,8 +242,8 @@ or $\emptyconf$, of $H_\alpha$ in $\zs$ at $\Ffin$ and in $2 \emptyconf$ at
 the other two foci, which the focus accepts. Each trap term $t$ of the
 leaves $\alpha$ differs from $t'$, as each $t_i$ has one trap, so no
 capping of $[\sy a^+(t')]$ by $[\sy a^-(t)]$ is solvable; by
-Lemma~\ref{lem:stars}, these series meet the other tests of $H_\alpha$ in
-the same scalars. A point of $\ell$ passes these points of $\alpha$, and
+Lemmas~\ref{lem:stars} and~\ref{interfaces:lem-scalars}(3), these series
+meet the other tests of $H_\alpha$ in the same scalars. A point of $\ell$ passes these points of $\alpha$, and
 the argument above, with the signs exchanged, proves~(T).
 
 \emph{Straddling.} Three facts serve.
@@ -1102,7 +1104,7 @@ $A$ are $\cl(V)$, whatever the brackets, and the tests of $B$ are
 $\pol(W)$. So, if $f$ is a map $A \to B$,
 \begin{leftdisplay}
 &\foc\bigl(x \circ (f \circ v)\bigr) \quad \text{whenever } V(v) \text{
-  and } \pol(W)(x). \qquad (*)
+  and } \pol(W)(x). \qquad (\dagger)
 \end{leftdisplay}
 
 \emph{Uniform points are proof nets.} Let $f$ be a uniform point without
@@ -1123,7 +1125,7 @@ satisfying $V$ has the image $\sum_E f(E) \, \mathrm{out}(E)$, a point of
 $R'$ without plain terms. The only point $\sum_j [\sy d_j^+(y)]$ satisfying
 $W$ passes the three tests of Lemma~\ref{lem:caps}(2) for the weights $1/m$
 and $R_0 := R'$, the tests $[\sy d_j^-(y)]$, and $\Lambda(1/m, c_0)$ and
-$\Lambda(1/m, c_1)$. By~$(*)$, so does the image. By
+$\Lambda(1/m, c_1)$. By~$(\dagger)$, so does the image. By
 Lemma~\ref{lem:caps}, every clause of the image has one literal, the
 clauses at $\sy d_j$ have the total weight $1$, and their arguments unify
 with $c_0$ and with $c_1$, so they are variables. Hence the image is
@@ -1143,7 +1145,7 @@ d_j^-(y_1), \dots, \sy d_j^-(y_k)]$, with distinct variables and $\eta_k :=
 (1 - m(1 - \mu))/\mu^k > 0$, meets the only point $m(1 - \mu) \emptyconf +
 \mu \sum_j [\sy d_j^+(y)]$ satisfying $W$ in a scalar of augmentation $m(1
 - \mu) + \eta_k \mu^k = 1$, and the image in one of augmentation $n(1 -
-\mu) + \eta_k F_j(\mu)^k$, by Lemma~\ref{lem:stars}. By~$(*)$, this is $1$
+\mu) + \eta_k F_j(\mu)^k$, by Lemma~\ref{lem:stars}. By~$(\dagger)$, this is $1$
 for $k = 1$ and $k = 2$. So $F_j(\mu)/\mu$ and its square both equal $(1 -
 n(1 - \mu))/(1 - m(1 - \mu))$, a positive number; hence $F_j(\mu) = \mu$,
 and $n = m$. The clauses with their output at $\sy d_j$ have the total
@@ -1165,12 +1167,12 @@ $c$, where $\theta_E$ is a tidy principal unifier of $t \eqd c$
 $y[\theta_E] = y$ otherwise. By Lemma~\ref{lem:caps}(1), the cap test
 $\Lambda(1/m, y)$ passes the only point $\sum_j [\sy d_j^+(c)]$ satisfying
 $W$, and meets the image in a scalar of augmentation $\frac1m \sum f(E)$
-over these clauses. By~(1), $\sum_E f(E) = m$, so, by~$(*)$, every $t$
+over these clauses. By~(1), $\sum_E f(E) = m$, so, by~$(\dagger)$, every $t$
 unifies with $c$. For $c = c_0$ and $c = c_1$, this makes every $t$ a
 variable. For $c = c_0$, the test $\emptyconf + \Lambda(1, c_1)$, with all
 weights $1$, passes $\sum_j [\sy d_j^+(c_0)]$, as $c_0$ and $c_1$ do not
 unify, and it meets the image in a scalar of augmentation $1 + \sum f(E)$,
-over the clauses with $y \ne t$. By~$(*)$, $y = t$ in every clause. So $f =
+over the clauses with $y \ne t$. By~$(\dagger)$, $y = t$ in every clause. So $f =
 \sum_{i, j} \omega_{ij} \, [\sy a_i^-(y), \sy d_j^+(y)]$ with finite
 $\omega_{ij} \ge 0$, and, by~(1), every column of the matrix $\omega$ adds
 up to $1$.
@@ -1194,7 +1196,7 @@ $\nu_{i_0} = 1 - \rho$ and $\nu_i = 1$ for $i \ne i_0$ has the image $\rho
 \emptyconf + \sum_j \nu'_j \, [\sy d_j^+(y)]$, where $\nu'_j := \sum_i
 \omega_{ij} \nu_i = 1 - \rho \, \omega_{i_0 j}$, and $z$ meets it in a
 scalar of augmentation $1 - N\eta + \rho + \eta \sum_j (1 - \rho \,
-\omega_{i_0 j})^k$. By~$(*)$, this is $1$; that is,
+\omega_{i_0 j})^k$. By~$(\dagger)$, this is $1$; that is,
 \begin{leftdisplay}
 &\textstyle\sum_j \psi(\omega_{i_0 j}) = \psi(1), \qquad \psi(\xi) := 1 -
   (1 - \rho \xi)^k.
@@ -1217,7 +1219,7 @@ d_j^+(\bar c_{\alpha_{\varphi(j)}})]$. By Lemma~\ref{lem:caps}(1), the cap
 test $\Lambda(1/N, t)$ with $t_j := \bar c_{\beta_j}$ passes the only point
 $\sum_j [\sy d_j^+(\bar c_{\beta_j})]$ satisfying $W$, and it meets the
 image in a scalar of augmentation $\frac1N \bigl|\{j : \alpha_{\varphi(j)}
-= \beta_j\}\bigr|$. By~$(*)$, $\alpha_{\varphi(j)} = \beta_j$ for every
+= \beta_j\}\bigr|$. By~$(\dagger)$, $\alpha_{\varphi(j)} = \beta_j$ for every
 $j$, and $f$ is the series of a linking, which is a proof net. These are
 seven interpretations, by types generated by one point, or by two
 in~(4). \qed
@@ -1253,7 +1255,7 @@ Theorem~\ref{thm:later}(5), the points satisfying $W$ and the tests that
 the proof meets them with have no plain terms, and each such test meets
 each such point in a scalar of augmentation $1$. As in the proof of
 Corollary~\ref{cor:exact-focus}(1), this scalar is $\emptyconf$, so these
-tests satisfy $\pol(W)$ at $\Fe$ too, and~$(*)$, at $\Fe$, makes each of
+tests satisfy $\pol(W)$ at $\Fe$ too, and~$(\dagger)$, at $\Fe$, makes each of
 them meet the image in $\emptyconf$, of augmentation $1$. So that proof
 applies to $f$ as soon as $f$ has no plain term. Let $E$ be a clause of $f$
 with a plain term, and take the interpretation of its step~(1). By
@@ -1264,4 +1266,4 @@ Lemma~\ref{lem:stars} again, the cap test $\Lambda(1/m, y)$ of that step
 meets $f \circ v$ in a series whose coefficient at the configuration of the
 plain terms of $E$ is at least $f(E) \, m^{-k} > 0$, where $k$ is the
 number of literals of $\mathrm{out}(E)$. As this configuration is not
-$\emptyconf$, this contradicts~$(*)$. \qed
+$\emptyconf$, this contradicts~$(\dagger)$. \qed
