@@ -346,3 +346,199 @@ is a uniform point for \tgt\ types, nor, by
 Proposition~\ref{prop:uniform}(2), for \intv\ types. At $\Fset$, $w$ plus
 an instance of it is a uniform point by
 Proposition~\ref{prop:beyond-linkings}. \qed
+
+\subsubsection{The proofs of Section~\ref{sec:slack-proofs}}\label{proofs:app-compatible}
+
+\paragraph{Proof nets are uniform.} Follow the induction of
+Appendix~\ref{app:nets-uniform} in an interpretation by \compat\ types,
+without the mix rule. Brackets and the order of the formulas of a sequent
+change its type only by relabelling: $(A \ctp B) \ctp C$ and $A \ctp (B
+\ctp C)$ have the same points, the sums, and the same tests, by currying
+(Proposition~\ref{prop:compatible-maps}(2)), as $B^* \ctm C^* = (B \ctp
+C)^*$; and $A \ctp B$ is $B \ctp A$, relabelled, as
+Definition~\ref{def:tensors} is symmetric. An axiom gives the identity, a
+map $A \to A$, hence a point of $A^* \ctm A$
+(Proposition~\ref{prop:compatible-maps}(1)). At a tensor rule, the points
+$p$ and $q$ are maps $\Gamma^* \to G$ and $\Delta^* \to H$, so $p + q$ is a
+map $\Gamma^* \ctp \Delta^* \to G \ctp H$, as the tensor acts on maps as
+$f + g$ (Proposition~\ref{prop:compatible-maps}(4)), that is, a point of
+$\Gamma \ctm \Delta \ctm (G \ctp H)$. If $\Gamma$ is empty, $p$ is a point
+of $G$, which is a map $\cunitp \to G$, as staging gives $p \circ \zs = p$;
+and $\cunitp \ctp \Delta^* = \Delta^*$
+(Proposition~\ref{prop:compatible-maps}(3)); likewise if $\Delta$ is
+empty. If both are empty, $p + q$ is a sum of points, a point of $G \ctp
+H$. So the series of a proof net is a point in every interpretation, at
+every focus.
+
+\paragraph{Proof of Lemma~\ref{lem:block-tests}.} Let $v^i$ be a point of
+each leaf $i$ of a set $b$ of leaves, and $E$ a configuration without
+literals at these leaves. Executing these leaves in $\sum_{i \in b} v^i +
+\tau^b E$ gives $E$, by Lemma~\ref{lem:stars}: the clause $\tau^b E$ has one
+choice of caps, which caps its literal at each leaf $i$ by $v^i$; the
+equations at different leaves share no variable, and each is solvable, as a
+unary interpretation asks; and a principal unifier binds no variable of
+$E$. We call this~$(*)$. With $E = \emptyconf$, executing the leaves of a
+block $b$ last, it gives~(3) from~(2), by staging.
+
+We prove (1) and~(2) by induction on $F$. For a leaf they are clear. Let $F
+= G \tm H$. In a switching, its blocks are those of $G$ and those of $H$, so
+by~(1) for $G$ and $H$ the sum of its block tests is the sum of a test of
+$G$ and a test of $H$, a test of $G \ctm H$ (Definition~\ref{def:tensors}).
+For~(2), let $b$ be a block of $G$, say. As $u$ is a point of $G \ctm H$,
+executing the leaves of $H$ in $u$ and the block tests of $H$, a test of
+$H$ by~(1), gives a point of $G$; then (2) for $G$ applies, by staging.
+
+Let $F = G \tp H$, and let the \emph{root blocks} $b_G$ and $b_H$ be the
+sets of leaves of the components of the roots of $G$ and $H$ in the
+switched syntax tree; the root block of $F$ is $b_G \cup b_H$, with the
+test $\tau^{b_G} \tau^{b_H}$, and its other blocks are those of $G$ and
+$H$. Let $u^G$ be a point of $G$, and execute the leaves of $G$ in the sum
+of $u^G$, of the block tests of $G$ other than $\tau^{b_G}$, and of
+$\tau^{b_G} \tau^{b_H}$. By staging and~(2) for $G$, executing the leaves
+outside $b_G$ first leaves $\sum_{i \in b_G} v^i + \tau^{b_G}
+\tau^{b_H}$, and by~$(*)$ executing those of $b_G$ then leaves
+$\tau^{b_H}$. So executing the leaves of $G$ in $u^G + \sum_b \tau^b$
+leaves the sum of the block tests of $H$, a test of $H$ by~(1). The same
+holds with $G$ and $H$ exchanged, so the sum is a map $G \to H^*$, a test of
+$G \ctp H$, which is~(1) for $F$. For~(2), $u = u^G + u^H$ with points
+$u^G$ of $G$ and $u^H$ of $H$. If $b$ is the root block of $F$, (2) for $G$
+and for $H$ give the two parts of the sum, by independent parts. Otherwise
+$b$ is a block of $G$, say. Executing the leaves of $H$ first turns $u^H$,
+the block tests of $H$ other than $\tau^{b_H}$, and $\tau^{b_G}
+\tau^{b_H}$ into $\tau^{b_G}$, as above; then (2) for $G$ applies. \qed
+
+\paragraph{Steps (a) to (e).} Let $u$ be a uniform point of $F$, and fix a
+unary interpretation, a switching and tests $\tau^i$ of the leaves. The
+links of an interaction of $u + \sum_b \tau^b$ join instances of clauses of
+$u$ to instances of block tests, as the signs of the two at a leaf are
+opposite. By Lemma~\ref{lem:block-tests}(3) and rule (X1), there is an
+accepted interaction on the symbols of all the leaves, and each has the
+residual $\emptyconf$, as all weights are positive.
+
+(a) \emph{An accepted interaction $\Gamma$ is a tree, with one instance of
+each block test.} Remove the instances of $\tau^b$, for a block $b$. Each
+connected piece that remains is solvable and complete on the symbols of the
+leaves outside $b$, so it is an accepted interaction of the execution of
+Lemma~\ref{lem:block-tests}(2), and its residual is one literal, at a leaf
+of $b$: it had one link to the instances of $\tau^b$. With no such
+instance, $\Gamma$ itself would remain, with the residual $\emptyconf$; as
+$\Gamma$ is connected, there is exactly one, and it lies on no cycle. Every
+cycle would pass through an instance of some block test, so $\Gamma$ is a
+tree. It has one link at each leaf.
+
+(b) \emph{The sets of leaves of the clauses of $u$ form a partition of the
+leaves of $F$, and a clause has one literal at each of its leaves and no
+plain term.} Take the free interpretation, and an accepted $\Gamma$. For a
+leaf $i$, cut the link of $\Gamma$ at $i$, and let $\Gamma_i$ be the part
+with the block test. Let $E$ be a clause of $u$. It has a literal, by
+Lemma~\ref{lem:block-tests}(2), as a clause without literals is an accepted
+interaction on its own. Link a copy of $\Gamma_i$ to each literal of $E$,
+where $i$ is its leaf. The result is accepted, as each new equation binds a
+variable of a block test that occurs nowhere else; its residual,
+$\emptyconf$, keeps the plain terms of $E$, so $E$ has none. By~(a) the
+parts $\Gamma_i$, for the literals of $E$, contain each block test once in
+all; hence these literals are at different leaves. Let $\gamma$ be the
+instance at the other end of the link at one of these leaves, $i$. It lies
+in none of the parts: a part $\Gamma_j$ with $j \ne i$ that contained
+$\gamma$ would contain the block test linked to $\gamma$ at $i$, which is
+in $\Gamma_i$. So the links at $\gamma$, which lead to block tests in these
+parts, are links at leaves of $E$. And the link at each leaf $j$ of $E$
+ends at $\gamma$: otherwise the path from $\gamma$ to its end outside
+$\Gamma_j$, which is in none of the parts either, would start by entering
+some part by its only link, and could not leave it. So $E$ has the leaves
+of $\gamma$, and the leaves of the instances of clauses of $u$ in $\Gamma$
+form a partition, by~(a).
+
+(c) \emph{Let $\omega_J$ be the total weight of the clauses of $u$ whose
+set of leaves is $J$, for each $J$ in the partition. Then $\omega_J = 1$,
+and in every unary interpretation, any choice of one clause for each $J$,
+with the block tests, is an accepted interaction.} By (a) and~(b) an
+accepted interaction is such a choice, with its links determined, and its
+only automorphism is the identity (Lemma~\ref{lem:free-action}). In the
+free interpretation all choices are accepted: a choice links every literal,
+and each of its equations binds a variable of a block test that occurs
+once, so it is complete and solvable; and it is connected, as its graph,
+with a vertex for each $J$ and each block and an edge for each leaf, is the
+same for every choice, and is the graph of an accepted interaction, which
+exists and is a choice. Consider the side of $u$ of the link at a leaf $i$
+of a block $b$, and a \emph{side choice}: one clause for each $J$ on this
+side, with the block tests on it. The side choices are the accepted
+interactions of the execution of Lemma~\ref{lem:block-tests}(2) whose
+residual lies at $i$. Indeed, a side choice is part of a choice, which is
+accepted, and only the link at $i$ leaves it, so it is connected, solvable
+and complete on the leaves outside $b$. Conversely, such an interaction,
+completed by an instance of $\tau^b$ and side choices at the other leaves
+of $b$, is accepted, as each new equation binds a variable of $\tau^b$ that
+occurs once; so it is a choice, by (a) and~(b), and the interaction is its
+side. A side choice has one instance for each $J$ and each block on its
+side, so side choices have no automorphism but the identity and are
+pairwise not isomorphic, and their total weight is the product of the
+$\omega_J$ on the side. By Lemma~\ref{lem:block-tests}(2), where $v^i$ is
+one literal of weight $1$, this product is $1$. The side consists of the
+$J$ that contains $i$, of block tests, and of the sides of other links, for
+which the product is $1$ too; so $\omega_J = 1$. In any unary
+interpretation, the accepted choices then have the total weight $1$, by
+Lemma~\ref{lem:block-tests}(3), and all choices have the total weight
+$\prod_J \omega_J = 1$; so all choices are accepted.
+
+(d) \emph{Every clause of $u$ is a product of wires, each between a leaf
+$\alpha$ and a leaf $\alpha^*$ of the same atom.} Recall that only
+variables unify with both $c_0$ and $c_1$. We apply~(c) to unary
+interpretations.
+\begin{itemize}
+\item Let the point be $[\sy a^+(c_0)]$ and the test $[\sy a^-(c_0)]$, for
+  every atom, and then $[\sy a^+(c_1)]$ and $[\sy a^-(c_1)]$: all
+  arguments of $u$ are variables.
+\item With $c_0$ for one atom and $c_1$ for the others: in a clause, a
+  variable occurs only at leaves of one atom.
+\item Let the point be $[\sy a^+(y)]$ and the tests $[\sy a^-(c_0)]$ and
+  $[\sy a^-(c_1)]$, for every atom. As two leaves $\alpha$ may get
+  different tests, a variable occurs at one leaf $\alpha$ of a clause at
+  most. Exchanging the two signs, it occurs at one leaf $\alpha^*$ at most.
+\item Let the point be $[\sy a^+(c_0)]$ and the test $[\sy a^-(y)]$, for
+  every atom. By Lemma~\ref{lem:block-tests}(2), the literal left at a leaf
+  $\alpha$ has the argument $c_0$, whichever clauses are chosen; so the
+  variable at this leaf occurs at another leaf of its clause, where an
+  equation binds it. Exchanging the two signs, the same holds for a leaf
+  $\alpha^*$.
+\end{itemize}
+
+(e) \emph{Every clause of $u$ is one wire.} Let $F'$ be $F$ with each atom
+$\alpha$ replaced by $\alpha_0 \tp \alpha_1$, and so $\alpha^*$ by
+$\alpha_0^* \tm \alpha_1^*$; let $B$ interpret $\alpha_0 \tp \alpha_1$ in
+the free interpretation, on the symbols $\sy d_0$ and $\sy d_1$. Its only
+point is $[\sy d_0^+(y)] + [\sy d_1^+(y)]$. By Lemma~\ref{lem:stars}, its
+tests are the series of total weight $1$ whose clauses are among $[\sy
+d_0^-(y), \sy d_1^-(y)]$ and $[\sy d_0^-(y), \sy d_1^-(y')]$, as executing
+$\sy d_0$ against $[\sy d_0^+(y)]$ must leave $[\sy d_1^-(y)]$, and
+conversely. Let
+\begin{leftdisplay}
+&A := \bigl(\{\sy a\},\ \eqto{[\sy a^+(c_0)] + [\sy a^+(c_1)]},\
+  \eqto{[\sy a^-(c_0), \sy a^-(c_1)]}\bigr),\\
+&f := [\sy a^-(c_0), \sy d_0^+(y)] + [\sy a^-(c_1), \sy d_1^+(y)],\\
+&g := [\sy d_0^-(y), \sy a^+(c_0)] + [\sy d_1^-(y), \sy a^+(c_1)].
+\end{leftdisplay}
+Then $A$ is a \compat\ type, and $f \colon A \to B$ and $g \colon B \to A$
+are maps: by Lemma~\ref{lem:stars}, $f$ and $g$ exchange the points of $A$
+and $B$; and in a test of $B$ composed with $f$, or the test of $A$
+composed with $g$, each clause is linked to one instance of each clause of
+the other series, which gives $[\sy a^-(c_0), \sy a^-(c_1)]$, or $[\sy
+d_0^-(y), \sy d_1^-(y')]$, with the weight $1$. Interpret every atom of $F$
+by $A$. Composing the point $u$ with a copy of $f$ at each leaf $\alpha$
+and a copy of the dual map $g \colon A^* \to B^*$ at each leaf $\alpha^*$
+gives a point $u'$ of $F'$ in the free interpretation, as the tensor and
+the par act on maps (Proposition~\ref{prop:compatible-maps}(4)). Each wire
+of a clause of $u$ can be linked to the clauses with $c_0$ at both of its
+ends, or to those with $c_1$. These choices are independent for different
+wires, whose variables are distinct. Each choice gives a connected,
+solvable interaction, complete on the symbols of the old leaves, with one
+new literal at each of the chosen leaves $\alpha_0, \alpha_0^*$ or
+$\alpha_1, \alpha_1^*$; it has a positive weight, and no other contribution
+can cancel it. If a clause of $u$ had two wires or more, two choices that
+differ for one of them only would give two clauses of $u'$ whose sets of
+leaves meet without being equal, against~(b) for $u'$ and $F'$, which uses
+only the free interpretation.
+
+By (b) to~(e), $u$ is the series of a linking of $F$; by~(c), each of its
+wires has the weight $1$. By~(a), its pairs and the blocks of any switching
+form a tree, so the linking is a proof net. \qed
