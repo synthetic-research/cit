@@ -134,8 +134,8 @@ Let $I$ be a groupoid.
 \end{enumerate}
 \end{definition}
 
-A programme is a groupoid over $\Rc$ with weights, degrees and
-obligations, and the equivalences over $\Rc$ of
+A programme is a groupoid over $\Rc$ with finite hom-sets, weights, degrees
+and obligations, and the equivalences over $\Rc$ of
 Definition~\ref{def:equivalence} are the equivalences over $\Rc$ in the
 present sense that keep them. Groupoids over $I$ and their maps form
 Kock's homotopy slice over $I$ \cite[\S\S2.1--2.2]{Kock2012}.
@@ -357,8 +357,10 @@ $\hat\alpha$ on the fibre.
 \end{definition}
 
 These are the cartesian morphisms of polynomials of Gambino and Kock, whose
-middle square is a pullback, and the strong natural transformations they
-induce \cite[\S2.1]{GambinoKock2013}; over groupoids, Kock states for
+middle square is a pullback, with the natural isomorphisms
+$a^{\mathrm{in}}$ and $a^{\mathrm{out}}$ in place of equalities, and the
+strong natural transformations they induce
+\cite[\S2.1]{GambinoKock2013}; over groupoids, Kock states for
 polynomial functors in one variable, without proof, that cartesian
 transformations correspond to such diagrams \cite[\S2.6]{Kock2012}. We
 need only that the induced maps are maps, natural in $X$.
@@ -393,7 +395,9 @@ use of a programme only its groupoid and its functor to $\Rc$. We use them
 for every groupoid $X$ over $\Rc$: $\Int_{A,O}(X)$ is the groupoid of the
 interactions over $X$ accepted on $A$ relative to $O$, over $\Rc$ by
 $\res$, and likewise $\Int_{m,O}(X)$, with stage marks, for a multiplicity
-function $m$. A map $(G, a) \colon X \to Y$ over $\Rc$ induces a map
+function $m$. When $X$ has weights and degrees, equal on isomorphic
+objects, as a programme has, so do its interactions, by the formulas of
+Proposition~\ref{prop:groupoid}(3). A map $(G, a) \colon X \to Y$ over $\Rc$ induces a map
 $G_* \colon \Int_{A,O}(X) \to \Int_{A,O}(Y)$ over $\Rc$, given by the
 formulas of Lemma~\ref{lem:A2}: $G_*\Gamma$ has the instances of $\Gamma$,
 the objects $G(x_v)$, and the links of $\Gamma$ moved by
@@ -432,9 +436,9 @@ Let $m$ be a multiplicity function and $O$ a set of expressions.
   $\Ext_{\Pol_{m,O}}(X)$.
 \item For a set of symbols $A$, $\Pol_{A,O} := \Pol_{1_A,O}$ and
   $\Sh_{A,O} := \Sh_{1_A,O}$, where $1_A$ is $1$ on $A$ and $0$ elsewhere.
-\item When $X$ is a programme, an object $(\Gamma, (x_v, \omega_v)_v)$ of
-  $\Pol_{m,O}(X)$ has the weight $\prod_v w(x_v)$ and the degree
-  $\sum_v n(x_v)$.
+\item When $X$ has weights and degrees, an object
+  $(\Gamma, (x_v, \omega_v)_v)$ of $\Pol_{m,O}(X)$ has the weight
+  $\prod_v w(x_v)$ and the degree $\sum_v n(x_v)$.
 \item Under completeness, $\Pol^{\cp}_A := \Pol_{A, O_{\cp}}$, where
   $O_{\cp}$ is the set of the literals $f^+(x)$ and $f^-(x)$, for all
   symbols $f$ and a variable $x$.
@@ -472,8 +476,8 @@ $\Rc$,
 \begin{leftdisplay}
 \Phi^m_Y \circ \Pol_{m,O}(G, a) = G_* \circ \Phi^m_X
 \end{leftdisplay}
-as maps over $\Rc$. If $X$ is a programme, $\Phi^m_X$ keeps weights and
-degrees. At the generic programme, $\Phi^m_{\Rc} \circ \eta = \mathrm{Id}$
+as maps over $\Rc$. If $X$ has weights and degrees, $\Phi^m_X$ keeps them.
+At the generic programme, $\Phi^m_{\Rc} \circ \eta = \mathrm{Id}$
 for the equivalence $\eta \colon \Sh_{m,O} \to \Pol_{m,O}(\Rc)$ of
 Lemma~\ref{lem:extension}(2).
 \end{theorem}
@@ -534,7 +538,7 @@ lone instances of the objects of $W$, is an equivalence over $\Rc$
 \begin{leftdisplay}
 \Int_{A,O}(X) + W \simeq \Int_{A,O}(X + W),
 \end{leftdisplay}
-which keeps weights and degrees. So
+which keeps weights and degrees when $X$ and $W$ have them. So
 $\Pol_{A,O}(X + W) \simeq \Pol_{A,O}(X) + W$ over $\Rc$.
 \end{proposition}
 % status: by hand, proof in the paper
@@ -608,9 +612,9 @@ Explicitly, $\varepsilon(\Gamma, \delta, \psi)$ has as instances the
 leaves $(v, u)$, with the labelled lists of the $\delta_v$; as inner links
 those of the $\delta_v$, with their stage marks; and as outer links those
 of $\Gamma$, a link at the position $r$ of $K_v$ being attached at
-$((v, u), q)$ for $(u, q) := \psi_v(r)$, and a free one, $\lambda$ on a
-symbol $f$, with the mark $m_f + c'(\lambda)$, where $c'(\lambda)$ is its
-mark in $\Gamma$. A morphism $\zeta$ of $M_{m,m'}$, with the isomorphism
+$((v, u), q)$ for $(u, q) := \psi_v(r)$; a free one, $\lambda$ on a
+symbol $f$, has the mark $m_f + c'(\lambda)$, where $c'(\lambda)$ is its
+mark in $\Gamma$, and a forced one the mark $1$. A morphism $\zeta$ of $M_{m,m'}$, with the isomorphism
 $(\phi, g)$ of the outer shapes and the isomorphisms
 $h_v = (\phi_v, g^v)$ of the shapes at the instances, goes to the
 isomorphism with the bijection $(v, u) \mapsto (\phi(v), \phi_v(u))$ and
@@ -625,7 +629,7 @@ Let $O$ be a set of expressions and $m$ and $m'$ multiplicity functions.
   equivalence of groupoids.
 \item For every groupoid $X$ over $\Rc$, $\Theta^{m,m'}_X$ is an
   equivalence over $\Rc$, natural in every map over $\Rc$, which keeps
-  weights and degrees when $X$ is a programme; and under the
+  weights and degrees when $X$ has them; and under the
   representations it is expansion:
   \begin{leftdisplay}
   \Phi^{m+m'}_X \circ \Theta^{m,m'}_X = \Expand \circ
@@ -680,7 +684,8 @@ with a mark $2$, such as the loop formed in the second stage of
 Example~\ref{ex:fixed-obligations}. That second summand is empty for every
 $X$ exactly when no shape has a free link on $A \cap B$, that is, when every
 two complementary literals with their symbol in $A \cap B$ include one in
-$\Req(O)$; this is the exactness theorem (Theorem~\ref{thm:exactness}).
+$\Req(O)$, which is the condition of the exactness theorem
+(Theorem~\ref{thm:exactness}) for all labels at once.
 Under completeness every literal is required, and
 $\Pol^{\cp}_B \circ \Pol^{\cp}_A \simeq \Pol^{\cp}_{A \cup B}$. Whatever $O$
 is, $1_A + 1_B = 1_B + 1_A$ gives $\Pol_B(\Pol_A(X)) \simeq
@@ -747,7 +752,9 @@ $\mathcal{A}$. Then every fibre is finite in each degree, and
 the sum running over one object $c$ in each class of $\mathcal{C}$, with
 finitely many nonzero terms in each degree. If $\mathcal{A}$ has weights,
 the same holds for the weighted cardinalities, the fibres having the
-weights of $\mathcal{A}$.
+weights of $\mathcal{A}$; and the weighted formula holds without the
+finiteness of classes, with its coefficients read in $[0, \infty]$, as
+long as every object of $\mathcal{A}$ has finitely many automorphisms.
 \end{lemma}
 % status: by hand, proof in the paper
 
@@ -782,8 +789,11 @@ $(b, x)$ the degree $\sum_u n(x_u)$ and the weight $\prod_u w(x_u)$, as in
 Definition~\ref{def:polynomial-execution}. When moreover every shape has a
 leaf and finitely many automorphisms, and $\Ext_F(X)$ is finite in each
 degree, the lemma computes the weighted cardinality of $\Ext_F(X)$ shape by
-shape, from these products; and the cardinality of a product, with degrees
-added and weights multiplied, is the product of the cardinalities. The
+shape, from these products. The weighted cardinality of a finite product of
+groupoids that are finite in each degree, with degrees added and weights
+multiplied, is the product of their weighted cardinalities, since its
+classes are the families of classes and its automorphism groups are the
+products of theirs. The
 proof that counts compose (Theorem~\ref{thm:counts-compose}) applies the
 lemma instead to the twisted inertia groupoids of
 Section~\ref{sec:context}, whose cardinalities are the characters

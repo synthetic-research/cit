@@ -6,8 +6,9 @@
 What must the first stage keep, so that executing in stages gives what
 executing at once gives? Of the examples of Section~\ref{sec:problem},
 competition and stranding lose the partners that a literal has in the rest.
-Nothing that the first stage keeps repairs them: the remedy is a condition
-on the rest, privacy. Lost eligibility loses requirements, and witness
+They are repaired by a condition on the rest, privacy, rather than by
+information that the first stage keeps. Lost eligibility loses
+requirements, and witness
 symmetry loses symmetries. These are losses of information, and this
 section keeps it. Which information is needed depends on the completion. We
 begin with completeness, where less is lost.
@@ -207,8 +208,9 @@ The last condition is the \emph{representation invariant}. The
 any $p(x)$.
 \end{definition}
 
-The degrees serve only to grade the weights of Section~\ref{sec:context};
-the reader may take every degree to be $1$. The obligations are part of the
+The degrees serve only to grade the weights and counts of
+Section~\ref{sec:context}, and may be ignored until then. The obligations
+are part of the
 data, not computed from the clauses: after an execution, a programme keeps
 as obligations the expressions of clauses that took part in no class
 (Example~\ref{ex:labels-at-work}(2)).
@@ -492,9 +494,9 @@ notation of its own.
 Execution does not eliminate $A$. Under structural maximality an
 occurrence on $A$ with no partner among the obligations survives in a
 residual; under completeness none does, since every occurrence on $A$ is
-required. In both cases the obligations on $A$ stay in $\ob(X_A)$. An
-execution has infinitely many classes as soon as one accepted interaction
-has a cycle:
+required. In both cases the obligations on $A$ stay in $\ob(X_A)$. The
+execution of a plain programme has infinitely many classes as soon as one
+accepted interaction has a link on a cycle:
 
 \begin{fact}[Covers]\label{fact:covers}
 Let $P$ be a plain programme, $A$ a set of symbols and $\gamma$ a
@@ -513,8 +515,9 @@ not be trees: the cycles $\delta_k$ of Section~\ref{remember:symmetries}
 are accepted.
 
 \begin{corollary}[Residuals never link]\label{cor:exposed}
-Let $X$ be a programme, $O$ a set of expressions containing $\ob(X)$, and
-$\Gamma$, $\Gamma'$ interactions over $X$ accepted on $A$ relative to $O$,
+Let $X$ be a programme, $A$ a set of symbols, $O$ a set of expressions
+containing $\ob(X)$, and $\Gamma$, $\Gamma'$ interactions over $X$
+accepted on $A$ relative to $O$,
 with an unlinked occurrence $o$ of $\Gamma$ and an unlinked occurrence $o'$
 of $\Gamma'$ whose values are literals. Then
 \begin{leftdisplay}
