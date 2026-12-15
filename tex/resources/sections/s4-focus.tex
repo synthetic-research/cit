@@ -13,24 +13,13 @@ points can a focus detect? When does one point pass every test that
 another one passes? And what is the least rank of a point that passes
 exactly the tests that a given point passes?
 
-The smallest example is that of Example~\ref{cost:ex-points}. On the
-interface $R$ whose symbol $\sy a$ is negative and whose symbol $\sy b$ is
-positive, the points
-\begin{leftdisplay}
-u &:= [\sy a^-(y), \sy b^+(y)], & v &:= u + [\sy a^-(\sy c), \sy b^+(\sy
-  c)]
-\end{leftdisplay}
-relate the same ground terms: each relates every ground term to itself,
-and to nothing else. Yet the test $x := \frac34\, [\sy a^+(\sy c), \sy
-b^-(\sy c)]$ closes cycles with the flows that relate $\sy c$ to $\sy c$,
-of which $u$ has one and $v$ has two, and
-\begin{leftdisplay}
-x \circ u &= \sum_{n \ge 1} \frac{(3/4)^n}{n}\, \emptyconf = (\log 4)\,
-  \emptyconf, &
-x \circ v &= \sum_{n \ge 1} \frac{(3/2)^n}{n}\, \emptyconf = \infty\,
-  \emptyconf
-\end{leftdisplay}
-(Proposition~\ref{focus:reverse-probe}). So $u$ passes $x$ at $\Ffin$,
+The smallest example is Example~\ref{cost:ex-points}. Its points $u$
+and $v$, on the interface $R$ whose symbol $\sy a$ is negative and whose
+symbol $\sy b$ is positive, relate the same ground terms: each relates
+every ground term to itself, and to nothing else. Yet its test $x$ closes
+cycles with the flows that relate $\sy c$ to $\sy c$, of which $u$ has
+one and $v$ has two, so that $x \circ u = (\log 4)\, \emptyconf$ and $x
+\circ v = \infty\, \emptyconf$ (Proposition~\ref{focus:reverse-probe}). So $u$ passes $x$ at $\Ffin$,
 which asks for a finite total weight, and $v$ fails it; at $\Fset$, which
 asks only which configurations an outcome has, no test separates them
 (Theorem~\ref{thm:transport}). A weight $\infty$ can also hide a flow from
@@ -139,7 +128,7 @@ $\Fset$ also ask that no configuration other than $\emptyconf$ occur,
 which reads the plain terms of the test only through which configurations
 occur. In the interactions that a coefficient of $\emptyconf$ adds up,
 every item is linked, and a flow can be replaced by a more general one
-without changing the residual: this is where the order of flows by
+without changing the residual (Lemma~\ref{flows:replace}): this is where the order of flows by
 instantiation, and masking, come from (Lemma~\ref{focus:masking}).
 Replacing $[\sy a^-(\sy c), \sy b^+(\sy c)]$ by $[\sy a^-(y), \sy b^+(y)]$
 changes the residual $[\sy m(\sy c)]$ into $[\sy m(y)]$, and no focus
@@ -654,7 +643,7 @@ classes of interactions with the residual $\emptyconf$ are the monomials,
 whose sources are the flows that they use; and they are closed under
 substitution, since an instance of a flow can be replaced by a new instance
 of a more general flow, with the same links, and the interaction stays
-solvable, with the same residual.
+solvable, with the same residual (Lemma~\ref{flows:replace}).
 
 The replacement in the proof keeps the number of items of a residual, not
 the residual itself: in Section~\ref{focus:erasure-sec}, the cycle through
@@ -716,7 +705,7 @@ instances. Replace each flow instance by a new instance of a flow of $v$ of
 which its ground pair is an instance, and keep the test instances and the
 links. Every link joins a flow instance to a test instance, so the ground
 solution, with the matching substitution on each new instance, solves the
-new equations. The new interaction is connected and accepted; its weight is
+new equations (Lemma~\ref{flows:replace}). The new interaction is connected and accepted; its weight is
 nonzero, as every clause of $v$ and of $x$ has a nonzero weight; and its
 residual again consists of the plain terms of the same test instances.
 
@@ -752,10 +741,12 @@ the focus can learn about the flow part depends on the shape of this set.
 If it is empty, every test fails. If its part in $(0, \infty]$ is empty or
 all of $(0, \infty]$, a contribution counts only through whether it is
 positive. Otherwise its part in $(0, \infty]$ is a nonempty proper subset
-of the interval $(0, \infty]$, so it has a boundary point there; and a
-reverse probe, whose contribution $-\log(1 - \lambda\, \gw{u}(t, t'))$
-grows continuously with $\lambda$ from $0$ to $\infty$, crosses that point
-at a value of $\lambda$ that reveals the ground weight.
+of the interval $(0, \infty]$, so it has a boundary point there. A
+reverse probe has the contribution $-\log(1 - \lambda\, \gw{u}(t, t'))$,
+which is $0$ for every $\lambda$ when the ground weight is $0$, $\infty$
+for every $\lambda > 0$ when it is $\infty$, and otherwise grows
+continuously with $\lambda$ from $0$ to $\infty$; so the values of
+$\lambda$ at which it lies beyond that point reveal the ground weight.
 
 \begin{definition}[Normal form at a focus]\label{def:normal-at-focus}
 Let $u$ be a finite flat point and $\foc$ one of the five foci. The
@@ -790,19 +781,21 @@ $\Ffin$ & $u(\emptyconf) = \infty$ & $\emptyset$ & trivial & none\\
 $\Ffin$ & $u(\emptyconf) < \infty$ & $[0, \infty)$ & $[0, \infty]$ &
   $N(u)$\\
 $\FGoI$ & $u(\emptyconf) = \infty$ & $\emptyset$ & trivial & none\\
-$\FGoI$ & $u(\emptyconf) < \infty$ & $(0, \infty)$ or $[0, \infty)$ & $[0,
-  \infty]$ & $N(u)$, and whether $u(\emptyconf) = 0$\\
+$\FGoI$ & $u(\emptyconf) = 0$ & $(0, \infty)$ & $[0, \infty]$ & $N(u)$\\
+$\FGoI$ & $0 < u(\emptyconf) < \infty$ & $[0, \infty)$ & $[0, \infty]$ &
+  $N(u)$\\
 $\Fone$, $\Fe$ & $u(\emptyconf) > 1$ & $\emptyset$ & trivial & none\\
-$\Fone$, $\Fe$ & $u(\emptyconf) < 1$ & $\{1 - u(\emptyconf)\}$ & $[0,
-  \infty]$ & $u(\emptyconf)$ and $N(u)$\\
+$\Fone$, $\Fe$ & $u(\emptyconf) = s$, each $s < 1$ & $\{1 - s\}$ & $[0,
+  \infty]$ & $N(u)$\\
 $\Fone$, $\Fe$ & $u(\emptyconf) = 1$ & $\{0\}$ & Booleans & $\gr(u)$\\
-$\Fset$ & any & $(0, \infty]$ or $[0, \infty]$ & Booleans & $\gr(u)$, and
-  whether $u(\emptyconf) = 0$\\
+$\Fset$ & $u(\emptyconf) = 0$ & $(0, \infty]$ & Booleans & $\gr(u)$\\
+$\Fset$ & $u(\emptyconf) > 0$ & $[0, \infty]$ & Booleans & $\gr(u)$\\
 \bottomrule
 \end{tabular}
 \caption{The normal form at each focus of a finite flat point $u$, from the
-regime rule. Where two sets are given, the first is that of $u(\emptyconf)
-= 0$.}
+regime rule. Each row is one regime, except at $\Fone$ and $\Fe$ below
+one, where each value $s$ of $u(\emptyconf)$ is a regime; the datum is the
+normal form of the flow part in the regime's monoid.}
 \label{focus:table}
 \end{table}
 
@@ -1039,7 +1032,8 @@ The point $w$ has finitely many flows, so one of the flows of which $(t,
 t')$ is an instance has the weight $\infty$. Replace the flow instance by a
 new instance of that flow, and keep everything else. As in the proof of
 Lemma~\ref{focus:marked-support}(1), the ground solution still solves the
-equations, and the new interaction is accepted. Its residual is
+equations, and the new interaction is accepted
+(Lemma~\ref{flows:replace}). Its residual is
 $\emptyconf$, as $x$ has no plain term; its weight is $\infty$, as one
 factor is $\infty$ and none is $0$; and its group is finite (\compIII,
 Lemma ``Free action''). So its class adds $\infty$ to $\Phi_x(w)$.
@@ -1245,7 +1239,8 @@ $\Phi_x(w)$ adds up, over the ways of building an interaction of $x$ with
 slots for flow instances, the products of the weights of the flows that
 fill the slots, for the fillings that leave the equations solvable. A
 transport plan maps fillings by $u$ to fillings by $v$ that remain
-solvable, as it replaces each flow by a more general one, and this gives
+solvable, as it replaces each flow by a more general one
+(Lemma~\ref{flows:replace}), and this gives
 (1) implies (2). The rectangle probes give (3) implies (4), and a ground
 pair is a rectangle. In (i), the rectangle $(y, y')$ has the weight $2$ in
 $u$ and $1$ in $v$. In (ii) the flows of $u$ are moved to $v$ slot by slot.

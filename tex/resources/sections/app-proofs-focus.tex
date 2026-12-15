@@ -16,7 +16,8 @@ $\theta_\Gamma$. Let $\theta_0$ be $\theta_\Gamma$ followed by $\theta'$
 and then by $\nil$ for every variable left; it is a ground unifier of the
 equations of $\Gamma$. Replace each instance of $\Gamma$ by its ground
 instance under $\theta_0$, a configuration of $\gs(\sigma)$, and keep the
-links at the same positions. The two ends of each link become equal ground
+links at the same positions, as in Lemma~\ref{flows:replace} with
+$\theta_0$ for its unifier. The two ends of each link become equal ground
 terms, so the new interaction of $P_0$ is solvable; it is connected and
 complete on $S$, as $\Gamma$ is; and its residual is the configuration of
 the unlinked occurrences of $\Gamma$ under $\theta_0$, which is $E$.
@@ -98,7 +99,8 @@ The monomials are closed under substitution. Replace a flow instance of
 $\Gamma$, of a flow $E$, by a new instance of a flow $F$ of which $E$ is a
 proper instance, with the same links at the same positions. A solution of
 the equations of $\Gamma$, composed on the new instance with a
-substitution that takes $F$ to $E$, solves the new equations. The new
+substitution that takes $F$ to $E$, solves the new equations
+(Lemma~\ref{flows:replace}). The new
 interaction is connected and complete, its residual is still $\emptyconf$,
 as no test instance has changed, and its sources are those of $\Gamma$
 with $E$ replaced by $F$. So \compI, Lemma ``Rerouting''(2), gives
@@ -169,8 +171,11 @@ $\gw{v}(t, t') < \infty$, let $\lambda > 0$ be so small that $-\log(1 -
 \lambda\, \gw{v}(t, t')) \le c$, and let $r := c + \log(1 - \lambda\,
 \gw{v}(t, t'))$. The test $\lambda\, [\sy a^+(t), \sy b^-(t')] + r\,
 \emptyconf$ has the outcome $\emptyconf$ against $v$, so it passes $v$ at
-both foci, and it passes $u$ only if $r - \log(1 - \lambda\, \gw{u}(t, t'))
-= c$, that is, $\gw{u}(t, t') = \gw{v}(t, t')$.
+both foci, and it passes $u$ only if $r + \sum_{n \ge 1} (\lambda\,
+\gw{u}(t, t'))^n / n = c$. The series is $-\log(1 - \lambda\, \gw{u}(t,
+t'))$ when $\lambda\, \gw{u}(t, t') < 1$ and $\infty$ otherwise, so it is
+one to one where it is finite, and this says that $\gw{u}(t, t') =
+\gw{v}(t, t')$.
 
 Conversely, let the conditions hold, and let $v_\infty$ be the sum of the
 flows of $N(v)$ of weight $\infty$. By Theorem~\ref{thm:normal-form}(1),

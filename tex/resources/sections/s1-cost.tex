@@ -298,7 +298,7 @@ rule, the regime rule, reads which from the weight of $\emptyconf$
 says when $u$ lies in $\cl_\foc\eqto{v}$. At $\Fset$, $\Fone$ and $\Fe$,
 the ground relations, the ground weights and the weights of $\emptyconf$
 decide it. At $\Ffin$ and $\FGoI$, a flow order decides it, whose
-decidability is open, with conditions on the weights of $\emptyconf$ and,
+decidability is open (Section~\ref{sec:scope}), with conditions on the weights of $\emptyconf$ and,
 at $\FGoI$, on the ground relations. The rank at a focus of
 $\cl_\foc\eqto{u}$ is attained by an explicit point: it is the rank of the
 normal form, the largest rank of a flow of $u$ that is maximal under the
@@ -316,7 +316,7 @@ $\specrad(\Omega)$ of its step matrix is below $1$, which decides
 finiteness, not values (Theorem~\ref{thm:spectral}). Its zeta function is
 rational, and with rational weights, comparing $\mval$ with $1$ is
 decidable, at a cost that we do not bound
-(Theorem~\ref{thm:rational} and Section~\ref{sec:automaton}). With
+(Theorems~\ref{thm:rational} and~\ref{thm:compare-one}). With
 nonnegative rational weights written in binary,
 Table~\ref{cost:tab-complexity} gives the cost of the three problems at
 each rank (Theorem~\ref{thm:table}). Consider programmes of $m$ balanced
@@ -338,7 +338,8 @@ whether (H) is decidable is open.
 \paragraph{Test number and types.} At each of the five foci, some tight
 type $U$ on one port has $\tn_\foc(U) = \aleph_0$, and its tensor with
 $\cl\eqto{\zs}$ on a fresh port has no finite test basis
-(Theorem~\ref{thm:infinite-bases}); at $\Ffin$ and $\FGoI$ the points of
+(Theorem~\ref{thm:infinite-bases} and
+Proposition~\ref{types:prop-tensor}); at $\Ffin$ and $\FGoI$ the points of
 the witnesses have infinitely many clauses and a weight $\infty$, and at
 the other foci finitely many clauses, of weight $1$. Among the five foci,
 the tight types with finite generating sets of points and of tests are
@@ -370,7 +371,7 @@ that explains it.
 The measures meet in one place that the paper proves. At $\Fset$, let $v$
 be a finite flat point in which $\emptyconf$ has the weight $0$. Then
 $\cl_{\Fset}\eqto{v}$ has a finite test basis exactly when $v$ is ground
-(Section~\ref{sec:types}), that is, exactly when its rank at $\Fset$ is
+(Theorem~\ref{types:thm-bases-fset}), that is, exactly when its rank at $\Fset$ is
 $0$. Indeed, a finite flat point of rank $0$ is ground; every finite flat
 point with the closed predicate of $v$ at $\Fset$ has the ground relation
 of $v$ (Theorem~\ref{thm:transport}); and the ground relation of a finite
