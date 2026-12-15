@@ -362,14 +362,19 @@ changes with $k$ is how large these elements must be. And at one variable,
 finiteness is decided by the elimination that decides existence, run with
 numbers instead of truth values.
 
-For a programme of rules, the nilpotency of Aubert, Bagnol, Pistone and
-Seiller, that the words with a walk, closed or not, have bounded length
-\cite[Lemma~20]{AubertBagnolPistoneSeiller2014}, fails exactly when the
-programme has a solvable word (Fact~\ref{dec:nilpotent}); so
-$\prob{Exist}_k$ asks whether a programme of rank at most $k$ fails to be
-nilpotent. Their bounds fix the height and the arity while the input
-varies; Theorem~\ref{thm:table} lets the whole programme vary and counts
-the variables of a rule.
+Aubert, Bagnol, Pistone and Seiller call a set of balanced flows
+\emph{nilpotent} when its products of $n$ flows vanish for large $n$; a
+set is nilpotent exactly when a finite graph built from it is acyclic
+\cite[Lemma~20]{AubertBagnolPistoneSeiller2014}, and the problems that
+their observations define, with a height and an arity that stay fixed
+while the input varies, lie in co-nondeterministic logarithmic space, and
+in deterministic logarithmic space for deterministic observations
+\cite[Thm~34]{AubertBagnolPistoneSeiller2014}. For a programme of rules,
+nilpotency says that the words with a walk, closed or not, have bounded
+length, and this fails exactly when the programme has a solvable word
+(Fact~\ref{dec:nilpotent}); so $\prob{Exist}_k$ asks whether a programme
+of rank at most $k$ fails to be nilpotent. Theorem~\ref{thm:table} lets
+the whole programme vary and counts the variables of a rule.
 
 The table prices one verdict. What does it cost to compare two points?
 
@@ -684,13 +689,15 @@ only.
 The copies have the same input, so $P'$ is not deterministic, unlike the
 programmes of the lower bounds at ranks $2$ and $3$. Without repeated
 rules, it is open whether $\prob{Fin}_1$ is still $\cc{PosSLP}$-hard when
-all the rules share one weight; with the weight $1$ it is in $\cc{P}$
-(Fact~\ref{dec:reductions}(1)). $\cc{PosSLP}$ meets probabilistic
-programs elsewhere: Etessami and Yannakakis reduce it to the termination
-probabilities of hierarchical recursive Markov chains, whose calls cannot
-recurse \cite[Thm~5.3]{EtessamiYannakakis2009}. A stack of frames of
-bounded height resembles their stack of calls of bounded depth; the two
-results are proved for different syntax.
+all the rules share one weight; with the weight $1$ it is the complement
+of $\prob{Exist}_1$ (Fact~\ref{dec:reductions}(1)), so it lies in
+$\cc{P}$ (Theorem~\ref{thm:table}). $\cc{PosSLP}$ meets probabilistic
+programs elsewhere: Etessami and Yannakakis reduce it to deciding the
+termination probabilities of hierarchical recursive Markov chains with one
+exit, whose calls cannot recurse
+\cite[Thm~5.3]{EtessamiYannakakis2009}. A stack of frames of bounded
+height resembles their stack of calls of bounded depth; the two results
+are proved for different syntax.
 
 % ---------------------------------------------------------------------------
 \subsection{Two variables}\label{dec:sec-two}
