@@ -65,7 +65,7 @@ def main():
             exact={('EL',i) for i in ca}|{('ER',j) for j in cb}
             assert bool(exact)==(not (not ca and not cb))
             ct['support coverage comparisons']+=2;ct['exact coverage comparisons']+=1
-            for key in marked|bare|exact:buckets[key].append((a,b))
+            for key in sorted(marked|bare|exact):buckets[key].append((a,b))
         for key,vals in buckets.items():
             for _ in range(min(30,len(vals)**2)):
                 a,b=rng.choice(vals);c,d=rng.choice(vals);s,t=add(a,c),add(b,d)
