@@ -424,8 +424,9 @@ hidden parameters through $\mu_h$; the map of~(2) is the projection onto
 the second factor, and by Theorem~\ref{thm:grounding}(3) it is
 $\varepsilon_\Gamma$. The automorphisms of a class can move its hidden
 parameters even when the groups of the programme are trivial, since an
-interaction has automorphisms of its own (Example~\ref{coefficients:ex-same-hid}).
-For weights, the action does not matter.
+interaction has automorphisms of its own
+(Example~\ref{coefficients:ex-same-hid}). For weights, the action does not
+matter.
 
 \begin{corollary}[Grounding and counts]\label{cor:grounding-counts}
 Let $X$ be a programme with weights that are nonnegative real numbers, and
@@ -564,19 +565,19 @@ term, each with one link on $\sy a$.}
 Over $\Herb$ the number $\hid$ says enough about counts too: over a class,
 the ground classes with a given residual are infinitely many exactly when
 the class has a hidden parameter. Over a finite set of values it does not,
-and the action on the hidden parameters enters. Call $X$ \emph{flat} when every principal unifier of
-the equations of a solvable interaction over $X$ sends each variable to a
-variable or a constant. This holds, for instance, when the argument of
-every literal among the values of $X$ is a variable, a constant or a tuple
-of variables and constants, and the arguments of the literals on one
-symbol are all tuples of one length, or all variables and constants: the
-equation of a link then splits into equations between variables and
-constants, and solving these identifies variables with each other and
-with constants. A \emph{finite universe} for $X$ is a finite nonempty set $U$
-of $q$ constants that contains the constants of its values. Grounding over $U$
-uses the ground substitutions with values in $U$: they give
-$\Gr_U(L)$, $X^{\gr,U}$, $K^{\gr,U}$ and the ground solutions
-$\Sol_U(\Gamma)$. For a finite group $G$ acting on a finite set $Y$, let
+and the action on the hidden parameters enters. Call $X$ \emph{flat} when
+every principal unifier of the equations of a solvable interaction over $X$
+sends each variable to a variable or a constant. This holds, for instance,
+when the argument of every literal among the values of $X$ is a variable, a
+constant or a tuple of variables and constants, and the arguments of the
+literals on one symbol are all tuples of one length, or all variables and
+constants: the equation of a link then splits into equations between variables
+and constants, and solving these identifies variables with each other and with
+constants. A \emph{finite universe} for $X$ is a finite nonempty set $U$ of
+$q$ constants that contains the constants of its values. Grounding over $U$
+uses the ground substitutions with values in $U$: they give $\Gr_U(L)$,
+$X^{\gr,U}$, $K^{\gr,U}$ and the ground solutions $\Sol_U(\Gamma)$. For a
+finite group $G$ acting on a finite set $Y$, let
 \begin{leftdisplay}
 \Pol_{G, Y}(q) := \frac{1}{\lvert G \rvert} \sum_{g \in G} q^{c(g)},
 \end{leftdisplay}
@@ -654,8 +655,8 @@ even $k$ both have two hidden parameters: in $X$ the equations identify
 $x_i$ with $y_{i+1}$ and $y_i$ with $x_{i+1}$, so the two parameters are
 the classes of $x_1$ and of $y_1$, and in $X'$ they are the classes of the
 $x_i$ and of the $y_i$. So both have the ground weight $q^2/k$ in degree
-$k$, by Proposition~\ref{coefficients:finite-universe}(3). The rotation exchanges
-the two parameters of $X$ and fixes those of $X'$, so in degree $2$
+$k$, by Proposition~\ref{coefficients:finite-universe}(3). The rotation
+exchanges the two parameters of $X$ and fixes those of $X'$, so in degree $2$
 \begin{leftdisplay}
 N_{\emptyconf}(X) = \frac{q^2 + q}{2}, \qquad N_{\emptyconf}(X') = q^2 .
 \end{leftdisplay}
@@ -671,28 +672,26 @@ with the weight $2$ on each side.
 \begin{remark}[Truncations]\label{coefficients:rem-truncations}
 Over $\Herb$, a class with a hidden parameter has infinitely many ground
 classes over each of its ground residuals. Truncating the ground terms does
-not give a canonical finite replacement. Let $\Herb_d$ be the set of the ground terms of depth
-at most $d$ built from $\nil$, so that $\lvert\Herb_0\rvert = 1$ and
-$\lvert\Herb_{d+1}\rvert = \lvert\Herb_d\rvert^2 + 1$, and keep the ground
-instances whose literals have their arguments in $\Herb_d$. Then
-Theorem~\ref{thm:grounding}(3) fails: the plain programme
-$[\sy a^+((x, \nil)), \sy e^+(x)] + [\sy a^-(y)]$, under completeness on
-$\sy a$, has one class, with the residual $[\sy e^+(x)]$ and no hidden
-parameter, and its truncated ground execution has the residuals $[\sy
-e^+(t)]$ for $t \in \Herb_{d-1}$ only: $0$, $1$, $2$ and $5$ of them for
-$d = 0, 1, 2, 3$, against $1$, $2$, $5$ and $26$ ground instances of $[\sy
-e^+(x)]$ in $\Herb_d$. Nor does any normalisation by the depth and the
-residual programme give a common limit: $[\sy a^+(x)] + [\sy a^-(y)]$ and
-$[\sy a^+((x, \nil))] + [\sy a^-((y, \nil))]$, under completeness on $\sy
-a$, have equivalent executions, with one class, the residual $\emptyconf$,
-one hidden parameter and no automorphism but the identity, and their
-truncated ground executions have $\lvert\Herb_d\rvert$ and
-$\lvert\Herb_{d-1}\rvert$ classes, whose ratio tends to $0$. Truncating
+not give a canonical finite replacement. Let $\Herb_d$ be the set of the
+ground terms of depth at most $d$ built from $\nil$, so that
+$\lvert\Herb_0\rvert = 1$ and $\lvert\Herb_{d+1}\rvert = \lvert\Herb_d\rvert^2
++ 1$, and keep the ground instances whose literals have their arguments in
+$\Herb_d$. Then Theorem~\ref{thm:grounding}(3) fails: the plain programme
+$[\sy a^+((x, \nil)), \sy e^+(x)] + [\sy a^-(y)]$, under completeness on $\sy
+a$, has one class, with the residual $[\sy e^+(x)]$ and no hidden parameter,
+and its truncated ground execution has the residuals $[\sy e^+(t)]$ for $t \in
+\Herb_{d-1}$ only: $0$, $1$, $2$ and $5$ of them for $d = 0, 1, 2, 3$, against
+$1$, $2$, $5$ and $26$ ground instances of $[\sy e^+(x)]$ in $\Herb_d$. Nor
+does any normalisation by the depth and the residual programme give a common
+limit: $[\sy a^+(x)] + [\sy a^-(y)]$ and $[\sy a^+((x, \nil))] + [\sy a^-((y,
+\nil))]$, under completeness on $\sy a$, have equivalent executions, with one
+class, the residual $\emptyconf$, one hidden parameter and no automorphism but
+the identity, and their truncated ground executions have $\lvert\Herb_d\rvert$
+and $\lvert\Herb_{d-1}\rvert$ classes, whose ratio tends to $0$. Truncating
 instead the size of the arguments, their number of symbols and pairs, the
-fibres are not uniform: for $[\sy a^+(x, y), \sy e^+(x)] + [\sy a^-(x',
-y')]$ on $\sy a$, with the hidden parameter $y$, the number of values of
-$y$ left beside the residual $[\sy e^+(t)]$ decreases as the size of $t$
-grows.
+fibres are not uniform: for $[\sy a^+(x, y), \sy e^+(x)] + [\sy a^-(x', y')]$
+on $\sy a$, with the hidden parameter $y$, the number of values of $y$ left
+beside the residual $[\sy e^+(t)]$ decreases as the size of $t$ grows.
 \end{remark}
 
 % ---------------------------------------------------------------------------
@@ -1200,12 +1199,12 @@ $\Herb^{\hid}$, on which isomorphisms act by permuting the parameters.
 So a coefficient of the execution of a programme with finitely many
 clauses is a finite sum, computable from the clauses and their weights, but
 computing it is \#P-hard in general, and whether some coefficient is
-nonzero is undecidable, already with the weights $1$. A coefficient forgets the ground solutions that its residual
-does not show, and the number of classes behind it. The cycle index, which
-averages over each group instead of dividing by its order, recovers the
-counts through the characters, by the same three steps read with the
-plethystic exponential and logarithm; the groups themselves are not
-recovered. Section~\ref{sec:classical} turns to the cases in which
-unification does nothing: there, under completeness, the expectation is a
-Gaussian integral, and on edges execution gives a determinant and the
+nonzero is undecidable, already with the weights $1$. A coefficient forgets
+the ground solutions that its residual does not show, and the number of
+classes behind it. The cycle index, which averages over each group instead of
+dividing by its order, recovers the counts through the characters, by the same
+three steps read with the plethystic exponential and logarithm; the groups
+themselves are not recovered. Section~\ref{sec:classical} turns to the cases
+in which unification does nothing: there, under completeness, the expectation
+is a Gaussian integral, and on edges execution gives a determinant and the
 execution formula of the geometry of interaction.

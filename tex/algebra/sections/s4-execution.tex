@@ -460,9 +460,9 @@ e^{\mu(\Int_\sel(X))} &= \mu\bigl(\Fam(\Int_\sel(X))\bigr)
 &= \E_\sel\bigl[\mu(\Fam(X))\bigr] = \E_\sel\bigl[e^{\mu(X)}\bigr],
 \end{leftdisplay}
 by (1) for $\Int_\sel(X)$, by~\compI's Theorem ``Families'' with (4), by
-(2), and by (1) for $X$. The exponential is a bijection from $z\series{\Lam_{\Confs}}$ onto
-$1 + z\series{\Lam_{\Confs}}$, with the logarithm as its inverse, so taking
-logarithms gives the formula.
+(2), and by (1) for $X$. The exponential is a bijection from
+$z\series{\Lam_{\Confs}}$ onto $1 + z\series{\Lam_{\Confs}}$, with the
+logarithm as its inverse, so taking logarithms gives the formula.
 \end{proof}
 
 Each item reads one step of the formula: (1) is the exponential, (2) the
@@ -566,13 +566,13 @@ theorem.
 \begin{remark}[Kernels count]\label{rem:kernels}
 The group of a clause of $X_B$ is kept as a group, with its action, and
 not only as the permutations of positions it induces. In the example that
-opens this section, the plain programme $X = [\sy b^+, \sy b^-]$ requires both of its
-literals on $\sy b$, since each has a partner among its obligations, and
-the classes of $\Int_{\sy b}(X)$ are the $k$-cycles: each has the empty
+opens this section, the plain programme $X = [\sy b^+, \sy b^-]$ requires both
+of its literals on $\sy b$, since each has a partner among its obligations,
+and the classes of $\Int_{\sy b}(X)$ are the $k$-cycles: each has the empty
 residual and the rotation group of order $k$, which acts trivially on the
-positions of $\emptyconf$. The theorem gives $\mu(X_{\sy b}) = -\log(1 -
-z) \, \emptyconf$, with the coefficient $1/k$ in degree $k$: it needs all
-$k$ elements of each group.
+positions of $\emptyconf$. The theorem gives $\mu(X_{\sy b}) = -\log(1 - z) \,
+\emptyconf$, with the coefficient $1/k$ in degree $k$: it needs all $k$
+elements of each group.
 \end{remark}
 
 \begin{remark}[Flattening]\label{rem:flattening}
@@ -735,10 +735,10 @@ S_{\sy b} = \sum_{m \geq 1} \frac{(w z)^m}{m} \, [\sy e^+]^m
   = -\log\bigl(1 - w z \, [\sy e^+]\bigr).
 \end{leftdisplay}
 Directly, as in the example that opens this section: the
-$\sy b$-literals of $K^n$ have $n!$ complete matchings, one for each permutation of the $n$ copies, each
-with residual $[\sy e^+]^n$, so $\E_{\sy b}[e^S] = (1 - w z
-[\sy e^+])^{-1}$, and the logarithm keeps the $(m - 1)!$ cyclic
-permutations of $m$ copies, with the factor $1/m!$, which gives $1/m$.
+$\sy b$-literals of $K^n$ have $n!$ complete matchings, one for each
+permutation of the $n$ copies, each with residual $[\sy e^+]^n$, so $\E_{\sy
+b}[e^S] = (1 - w z [\sy e^+])^{-1}$, and the logarithm keeps the $(m - 1)!$
+cyclic permutations of $m$ copies, with the factor $1/m!$, which gives $1/m$.
 \end{example}
 
 The weight $1/m$ of the $m$-cycle is the inverse of the order of its
@@ -869,8 +869,9 @@ one configuration'' gives Theorem~\ref{thm:multiplicities} for its
 contraction systems, which Section~\ref{sec:composition} proves for every
 linear contraction system; and its Theorem ``Two stages are one marked
 stage'' gives, in stellar resolution, the statements on stages of
-Corollaries~\ref{cor:multiplicities} and~\ref{cor:free-links}. The series keeps the orders of the groups;
-the counts need the groups with their actions on positions.
+Corollaries~\ref{cor:multiplicities} and~\ref{cor:free-links}. The series
+keeps the orders of the groups; the counts need the groups with their
+actions on positions.
 
 So the formula computes, coefficient by coefficient, the classes of
 accepted interactions counted with their symmetries, and the flow builds
