@@ -452,3 +452,211 @@ $\Lam_L$ into itself, the first two identities give the third, and the
 last follows, since $\Fr_O$ commutes with the exponential and the
 logarithm.
 \end{proof}
+
+\subsubsection{A filter replaces (P2)}\label{composition:app-filter}
+
+\begin{proof}[Proof of Corollary~\ref{cor:filter}]
+Let $R := \Req(O)$ and $R_X := \Req(\ob(X))$; then $R_X \subseteq R$,
+since $\ob(X) \subseteq O$.
+\begin{enumerate}
+\item \emph{Projections nest.} $\cp_{A,R} \, \cp_{A,R_X} = \cp_{A,R}$: a
+  configuration that $\cp_{A,R}$ keeps has no occurrence on $A$ with its
+  label in $R$, hence none with its label in $R_X$, and a configuration
+  that $\cp_{A,R_X}$ kills is killed by $\cp_{A,R}$. So
+  $\cp_{A,R} \, \E_{A,\ob(X)} = \E_{A,O}$.
+\item \emph{The filter is a projection.} The series of $\widetilde{X_A}$
+  keeps the terms of $\mu(X_A)$ whose configuration has no occurrence
+  required on $A$ relative to $O$, so it is $\cp_{A,R}\,\mu(X_A)$. The
+  projection $\cp_{A,R}$ is an algebra homomorphism
+  (Proposition~\ref{prop:closure}(1)), so it commutes with the logarithm,
+  and by Theorem~\ref{thm:correspondence} and step~1,
+  \begin{leftdisplay}
+  \mu(\widetilde{X_A}) &= \cp_{A,R} \log \E_{A,\ob(X)}\bigl[e^{\mu(X)}\bigr]
+    = \log \E_{A,O}\bigl[e^{\mu(X)}\bigr].
+  \end{leftdisplay}
+\item \emph{Obligations are data.} Let $X'$ be the programme $X$ with the
+  obligations $O$, which contain its labels. Then $X' + Y$ and $X + Y$ are
+  the same programme. Relative to $X'$, condition (P2) holds trivially,
+  since $\ob(X') \cup \ob(Y) = \ob(X')$, and (P1) is unchanged. By
+  Theorem~\ref{thm:correspondence}, $\mu(X'_A) = \log \E_{A,O}[e^{\mu(X)}]
+  = \mu(\widetilde{X_A})$. So $X'_A + Y$ and $\widetilde{X_A} + Y$ have the
+  same series and the same obligations $O$, and by
+  Corollary~\ref{cor:presentation} their executions on $B$ have the same
+  series. Theorem~\ref{thm:weighted-staging}, applied to $X'$ and $Y$,
+  gives
+  \begin{leftdisplay}
+  \mu\bigl((\widetilde{X_A} + Y)_B\bigr) &= \mu\bigl((X'_A + Y)_B\bigr)
+    = \mu\bigl((X' + Y)_{A \cup B}\bigr)\\
+    &= \mu\bigl((X + Y)_{A \cup B}\bigr).
+  \end{leftdisplay}
+\end{enumerate}
+\end{proof}
+
+\subsubsection{Privacy with (P2) on \texorpdfstring{$A \setminus B$}{A minus B}}%
+\label{composition:app-privacy-sharp}
+
+\begin{proof}[Proof of Corollary~\ref{cor:privacy-sharp}]
+Let $O := \ob(X) \cup \ob(Y)$, $R := \Req(O)$ and
+$R_X := \Req(\ob(X)) \subseteq R$; let $L_X$ be the set of the labels of
+$X$, and $L \subseteq O$ that of $X + Y$. Let $N$ be the set of the labels
+in $L_X$ that are literals on $A$ and lie in $R \setminus R_X$. By (P2) on
+$A \setminus B$, every label in $N$ is a literal on $A \cap B$. No label in
+$N$ has a partner in $L$: a partner in $L_X \subseteq \ob(X)$ would put it
+in $R_X$, and a partner among the labels of $Y$ would be a literal on $A$,
+the label of an occurrence of $Y$ on $A$, which (P1) excludes.
+
+Let $\mathcal{N}$ be the span of the configurations of $\Lam_L$ with an
+occurrence whose label lies in $N$. It is an ideal of $\Lam_L$, since
+products keep occurrences and their labels. An occurrence with its label
+in $N$ lies in no admissible pair, so $\D_B$ maps $\mathcal{N}$ into
+itself; and it is required on $B$ relative to $R$, since its label lies
+in $R$ and is on $A \cap B \subseteq B$, so $\cp_{B,R}$ kills
+$\mathcal{N}$. Hence $\E_{B,O}$ kills $\series{\mathcal{N}}$.
+
+By Theorem~\ref{thm:correspondence} and
+Proposition~\ref{prop:expectation}, the configurations of $\mu(X_A)$ lie in
+$\Lam_{L_X}$ and have no occurrence required on $A$ relative to $R_X$. As
+in the proof of Corollary~\ref{cor:filter}, the series of
+$\widetilde{X_A}$ is $\cp_{A,R} \, \mu(X_A)$. A configuration of
+$\mu(X_A)$ that $\cp_{A,R}$ does not keep has an occurrence on $A$ with its
+label in $R$, hence in $R \setminus R_X$, hence in $N$. So
+$u := \mu(X_A) - \mu(\widetilde{X_A})$ lies in $z\series{\mathcal{N}}$,
+and so does $e^u - 1 = \sum_{k \ge 1} u^k / k!$, since
+$\series{\mathcal{N}}$ is an ideal of $\series{\Lam_L}$. Hence
+\begin{leftdisplay}
+e^{\mu(X_A) + \mu(Y)} - e^{\mu(\widetilde{X_A}) + \mu(Y)}
+  = e^{\mu(\widetilde{X_A}) + \mu(Y)} \bigl(e^u - 1\bigr)
+  \in \series{\mathcal{N}},
+\end{leftdisplay}
+and $\E_{B,O}$ takes the same value on the two exponentials. Both
+$X_A + Y$ and $\widetilde{X_A} + Y$ have the obligations $O$, so by
+Theorem~\ref{thm:correspondence} their executions on $B$ have the same
+series. By Corollary~\ref{cor:filter},
+\begin{leftdisplay}
+\mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((\widetilde{X_A} + Y)_B\bigr)
+  = \mu\bigl((X + Y)_{A \cup B}\bigr).
+\end{leftdisplay}
+If $A \subseteq B$, then $A \setminus B$ is empty, (P2) on it holds for
+every $Y$, and $A \cup B = B$.
+\end{proof}
+
+\subsubsection{What the filter repairs}%
+\label{composition:app-filter-repairs}
+
+The filter of Corollary~\ref{cor:filter} repairs parts~(2) and~(3) of
+Example~\ref{ex:privacy}, and cannot repair part~(1), which breaks (P1).
+In~(2), $O = \{\sy c^+, \sy d, \sy c^-\}$ requires the occurrence
+$\sy c^+$ of the one clause of $X_A$, so $\widetilde{X_A} = \zs$ and, with
+$B = \emptyset$, $\mu(\widetilde{X_A} + Y) = z [\sy d] = \mu((X + Y)_A)$.
+In~(3), $O$ contains $\sy c^-$ and so requires $\sy c^+$, and the filter
+removes the one clause $[\sy c^+, \sy e^+]$ of $X_A$. Then
+$(\widetilde{X_A} + Y)_{\sy e}$ has no class, since $\sy e^-$ is required,
+its partner $\sy e^+$ being an obligation, and nothing links it: both
+sides are $\zs$. In~(1) the filter finds $X_A = \zs$ already, and
+$(\widetilde{X_A} + Y)_{\sy c} = \zs$ still differs from
+$z^2 \, \emptyconf$: the partner of $\sy c^+$ sits in $Y$, and no filter
+on the first stage can supply it.
+
+\subsubsection{The witness}\label{composition:app-witness}
+
+We verify the series of Example~\ref{ex:witness} and the claims made after
+it. Let $S := w z \, K + w_{\sy a} z \, C_{\sy a} + w_{\sy d} z \,
+C_{\sy d}$, executed under completeness.
+
+\emph{The series.} The $n$-cycle on $\sy b$ has the residual
+$[\sy e^+]^n$ and the groupoid weight $w^n / n$, and the caps have no
+literal on $\sy b$; so, by Corollary~\ref{cor:independent}(3),
+\begin{leftdisplay}
+S_{\sy b} = -\log\bigl(1 - w z \, [\sy e^+]\bigr) + w_{\sy a} z \,
+  C_{\sy a} + w_{\sy d} z \, C_{\sy d}.
+\end{leftdisplay}
+In $e^{S_{\sy b}}$, the factor $(1 - w z [\sy e^+])^{-1}$ is
+$\sum_n (w z)^n [\sy e^+]^n$, and the $n$ literals $\sy e^+$ meet $p$
+copies of $C_{\sy a}$ and $q$ of $C_{\sy d}$, with $p + q = n$, in $n!$
+matchings that link every literal on $\sy e$. So, with
+Corollary~\ref{cor:staging} for the second line,
+\begin{leftdisplay}
+\E_{\sy e}\bigl[e^{S_{\sy b}}\bigr]
+  &= \sum_n (w z)^n \bigl(w_{\sy a} z \, [\sy a]
+    + w_{\sy d} z \, [\sy d]\bigr)^n,\\
+S_{\{\sy b, \sy e\}} = (S_{\sy b})_{\sy e}
+  &= -\log\bigl(1 - w z^2 (w_{\sy a} [\sy a] + w_{\sy d} [\sy d])\bigr),
+\end{leftdisplay}
+and the residual $[\sy a, \sy d] = [\sy a] \, [\sy d]$ has the coefficient
+$w^2 w_{\sy a} w_{\sy d} z^4$, the total of either reading in the example.
+
+\emph{A loop clause.} Add $w' z \, [\sy b^+, \sy b^-]$, and follow
+$[\sy a, \sy d]$ with $k$ copies of the new clause. The cycles on $\sy b$
+through two copies of $K$ and $k$ new copies are determined by the numbers
+$g$ and $k - g$ of new copies on their two arcs, read from one copy of $K$
+to the other. In stages, exchanging the two copies of $K$ exchanges $g$ and
+$k - g$, so the first stage has $\lfloor k/2 \rfloor + 1$ such classes,
+each of the groupoid weight $w^2 w'^k$, except the one with $g = k/2$,
+whose rotation halves it. These weights add up to
+$\frac12 (k + 1) w^2 w'^k$, and each residual $[\sy e^+, \sy e^+]$ is
+capped in two ways, which gives $2(\lfloor k/2 \rfloor + 1)$ rigid classes
+of total groupoid weight $(k + 1) w^2 w'^k w_{\sy a} w_{\sy d}$. Directly,
+the caps tell the two copies of $K$ apart, and the $k + 1$ values of $g$
+give $k + 1$ rigid classes, of the groupoid weight
+$w^2 w'^k w_{\sy a} w_{\sy d}$ each. Both totals are the coefficient of
+$z^{k + 4} [\sy a, \sy d]$ in
+\begin{leftdisplay}
+\bigl(S + w' z \, [\sy b^+, \sy b^-]\bigr)_{\{\sy b, \sy e\}}
+  = -\log\bigl(1 - w' z - w z^2 (w_{\sy a} [\sy a]
+  + w_{\sy d} [\sy d])\bigr),
+\end{leftdisplay}
+whose connected accepted interactions are the cycles on $\sy b$ of new
+copies and of capped copies of $K$, each counted with the inverse order of
+its rotations; in degree $k + 4$ the term $x^{k + 2} / (k + 2)$ of
+$-\log(1 - x)$ gives the coefficient $(k + 1) \, w'^k w^2 w_{\sy a}
+w_{\sy d}$.
+
+\subsubsection{Presentation invariance forces the weights}%
+\label{composition:app-forced}
+
+\begin{proof}[Proof of Proposition~\ref{prop:forced}]
+Let $\Gamma$ be an accepted interaction on $A$ over a weighted plain
+programme $X$ under completeness, using the indices $j \in J'$, with $k_j$
+instances of index $j$.
+
+\emph{A programme in which the residual names the class.} For each
+$j \in J'$, with list $L_j = [e_1, \dots, e_l]$, let $L^\sharp_j$ replace
+the argument of each literal $e_p = f^s(t)$, and each plain term $e_p$, by
+a variable $y_p$, and append the plain term
+$(\sy h_j, (y_1, (y_2, \dots (y_l, \nil))))$, where the $y_p$ are distinct
+variables and the $\sy h_j$ distinct new constants. Let $X^\sharp$ be the
+weighted plain programme under completeness of the $L^\sharp_j$,
+$j \in J'$, with the degrees $1$ and the weights $w_j$. In an interaction
+over $X^\sharp$, the equations identify the variables $y_p$ of the two ends
+of each link and nothing else, so every interaction is solvable; and its
+residual determines its class, since the appended terms name the index of
+each instance and share a variable exactly at the two ends of each link.
+Taking the links of $\Gamma$ gives an accepted interaction $\Gamma^\sharp$
+over $X^\sharp$ with the shape of $\Gamma$, the only class with its
+residual $K$.
+
+\emph{Splitting.} Now split each index $j \in J'$ into $k_j$ indices
+$(j, 1), \dots, (j, k_j)$ with weights $w_{j, 1}, \dots, w_{j, k_j}$, by
+repeated splitting. In each degree, both sides of the hypothesis are
+polynomials in the weights, equal for all values of the weights; these
+values form a product of infinite sets, so the two sides are equal as
+polynomials. Compare the coefficients of $K$ and of the monomial
+$\prod_{j, i} w_{j, i}$. Before splitting, only the class of
+$\Gamma^\sharp$ has the residual $K$, with the term
+$\varpi(\Gamma^\sharp) \prod_j w_j^{k_j}$, and the monomial has the
+coefficient $\prod_j k_j!$ in
+$\prod_j (w_{j, 1} + \dots + w_{j, k_j})^{k_j}$. After splitting, the
+classes with residual $K$ that use each new index once are the copies of
+$\Gamma^\sharp$ with their instances of index $j$ labelled bijectively by
+$(j, 1), \dots, (j, k_j)$, up to the action of $\Aut\Gamma^\sharp$ on these
+labellings. This action is free, since an automorphism that fixes a
+labelling fixes every instance, and with trivial groups it is then the
+identity; so there are $\prod_j k_j! / |\Aut\Gamma^\sharp|$ such classes.
+Each is rigid, since every new index has one instance, so $\varpi$ is $1$
+on it, and its weight is the monomial. Hence
+\begin{leftdisplay}
+\varpi(\Gamma^\sharp) \prod_j k_j! = \frac{\prod_j k_j!}{|\Aut\Gamma^\sharp|},
+\end{leftdisplay}
+and $\varpi(\Gamma) = \varpi(\Gamma^\sharp) = 1/|\Aut\Gamma^\sharp| =
+1/|\Aut\Gamma|$, since $\Gamma$ and $\Gamma^\sharp$ have the same shape.
+\end{proof}

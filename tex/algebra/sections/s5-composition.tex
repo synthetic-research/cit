@@ -1020,3 +1020,584 @@ occurrences with no partner in $O$ have been turned into plain terms.
 Completeness is the case where every literal on the executed symbols is
 required; there freezing changes no value, and forgetting the labels is all
 that is needed.
+
+% ---------------------------------------------------------------------------
+\subsection{Weighted staging of programmes}\label{composition:weighted}
+% ---------------------------------------------------------------------------
+
+Do the laws pass to programmes? By the correspondence,
+$\mu(X_B) = \log \E_{B,\ob(X)}[e^{\mu(X)}]$
+(Theorem~\ref{thm:correspondence}): the series of an execution is the
+execution of the series. A part $Y$ added to the residual programme $X_A$
+before the second stage must not interfere with the first stage, which
+was computed without it, and there are two ways in which it can.
+
+\begin{definition}[Privacy]\label{def:privacy}
+Let $X$ and $Y$ be programmes and $A$ a set of symbols. Then $Y$ is
+\emph{free of $A$} when no obligation of $Y$ is a literal on $A$. The
+\emph{privacy conditions} on $Y$ relative to $X$ and $A$ are:
+\begin{itemize}
+\item[(P1)] $Y$ has no occurrence on $A$;
+\item[(P2)] the obligations of $Y$ add no requirement on $A$ to the labels
+  of $X$:
+  \begin{leftdisplay}
+  &\Req_A\bigl(\ob(X) \cup \ob(Y)\bigr) \cap \labels(X)
+    = \Req_A\bigl(\ob(X)\bigr) \cap \labels(X).
+  \end{leftdisplay}
+\end{itemize}
+For a set of symbols $H$, \emph{(P2) on $H$} is the same condition with
+$\Req_H$ in place of $\Req_A$; (P2) is (P2) on $A$.
+\end{definition}
+
+Being free of $A$ implies both: the labels of $Y$ are among its
+obligations, and a partner of a literal on $A$ is a literal on $A$. When
+every literal on $A$ already has a partner in $\ob(X)$, as under
+completeness, (P2) holds whatever the obligations of $Y$. These are
+\compI's conditions of the same names (\compI, before Lemma ``Inert
+survivors'').
+
+\begin{theorem}[Weighted staging]\label{thm:weighted-staging}
+Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$ sets of
+symbols, and let $Y$ satisfy (P1) and (P2) relative to $X$ and $A$. Then
+\begin{leftdisplay}
+&\mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((X + Y)_{A \cup B}\bigr),
+\end{leftdisplay}
+and both sides have the obligations $\ob(X) \cup \ob(Y)$.
+\end{theorem}
+% status: partly Lean: for weighted plain programmes under completeness with
+% the labels forgotten and no literal of Y on A,
+% Contraction.Family.weightedExecution_staged_sum and
+% Contraction.Family.weightedExecution_staged, at main 5614c167; by hand: the
+% rest, proof in the paper; computed, checks C2 and L5 of Appendix
+% app:checks
+
+\begin{proof}
+Let $O := \ob(X) \cup \ob(Y)$, which is the set of obligations of $X + Y$
+and of $X_A + Y$, since execution keeps obligations. Let $L_X$ be the set
+of labels of $X$, and $L \subseteq O$ that of $X + Y$.
+\begin{enumerate}
+\item By Theorem~\ref{thm:correspondence} relative to $\ob(X)$, the series
+  of $X_A$ is $\mu(X_A) = \log \E_{A,\ob(X)}[e^{\mu(X)}]$.
+\item By (P2), the projections $\cp_{A,\Req(\ob(X))}$ and
+  $\cp_{A,\Req(O)}$ agree on $\Lam_{L_X}$, since a projection reads only
+  the requirement of the labels present; and $e^{\D_A}$ maps
+  $\series{\Lam_{L_X}}$ into itself. So $\mu(X_A)$ is also
+  $\log \E_{A,O}[e^{\mu(X)}]$, the execution of $\mu(X)$ on $A$ relative
+  to $O$.
+\item By (P1), $\mu(Y)$ has no occurrence on $A$.
+\item By Lemma~\ref{lem:regimes-source}(1), $L$ is in the full regime for
+  every set of symbols, in particular in the covering regime for
+  $A \cap B$.
+\item By Theorem~\ref{thm:correspondence} applied to $X_A + Y$ and to
+  $X + Y$, step~2, and Corollary~\ref{cor:series-laws}(1) relative to $O$,
+  \begin{leftdisplay}
+  \bigl(\mu((X_A + Y)_B), O\bigr)
+    &= \bigl(\mu(X_A) + \mu(Y), O\bigr)_B
+    = \bigl(\mu(X)_A + \mu(Y), O\bigr)_B\\
+    &= \bigl(\mu(X) + \mu(Y), O\bigr)_{A \cup B}
+    = \bigl(\mu((X + Y)_{A \cup B}), O\bigr),
+  \end{leftdisplay}
+  where $\mu(X)_A$ is executed relative to $O$. \qedhere
+\end{enumerate}
+\end{proof}
+
+The proof uses no rigidity, which would ask that the only automorphism of
+a class be the identity, and counts no orbits; and $A \subseteq B$ is not
+needed. It uses only the covering regime on $A \cap B$, but programmes
+are always in the full regime, since their labels are among their
+obligations. The two laws of composition are its cases $Y = \zs$ and
+$B = \emptyset$: \emph{staging}, $\mu((X_A)_B) = \mu(X_{A \cup B})$, with
+$\mu(X_\emptyset) = \mu(X)$ by Corollary~\ref{cor:independent}(1); and
+\emph{the module law}, $\mu((X + Y)_A) = \mu(X_A + Y)$ when $Y$ satisfies
+(P1) and (P2), in particular when $Y$ is free of
+$A$.\label{cor:laws-programmes}
+% status: partly Lean: staging for weighted plain programmes under
+% completeness with the labels forgotten,
+% Contraction.Family.weightedExecution_staged, at main 5614c167; by hand: the
+% rest, from Theorem thm:weighted-staging
+
+What if $Y$ satisfies (P1) only? Then the obligations of $Y$ may require
+occurrences of $X$ on $A$ that the first stage, relative to $\ob(X)$ alone,
+was allowed to leave unlinked. No later stage can link them: they have no
+partner among the labels of $X$, which lie in $\ob(X)$, and (P1) leaves
+them none in $Y$. But the classes of $X_A$ that keep them can be dropped
+afterwards. With this filter (P2) is no longer needed.
+
+\begin{corollary}[A filter replaces (P2)]\label{cor:filter}
+Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$ sets of
+symbols, and let $Y$ satisfy (P1) relative to $A$. Let
+$O := \ob(X) \cup \ob(Y)$, and let $\widetilde{X_A}$ be the part of $X_A$
+formed by the interactions whose residual has no occurrence required on
+$A$ relative to $O$, with their isomorphisms and the obligations $\ob(X)$
+of $X_A$. Then
+\begin{leftdisplay}
+&\mu\bigl((\widetilde{X_A} + Y)_B\bigr)
+  = \mu\bigl((X + Y)_{A \cup B}\bigr),
+\end{leftdisplay}
+and both sides have the obligations $O$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The filter is the projection $\cp_{A,\Req(O)}$, applied to the series of
+$X_A$. The projections nest, $\cp_{A,\Req(O)} \, \cp_{A,\Req(\ob(X))} =
+\cp_{A,\Req(O)}$, and a projection is an algebra homomorphism
+(Proposition~\ref{prop:closure}(1)), so it commutes with the logarithm. So
+the filter computes the first stage relative to $O$ from the first stage
+relative to $\ob(X)$, and no unification is redone. Obligations are data:
+the programme $X$ may carry the obligations $O$, which contain its labels,
+and then (P2) holds trivially, and Theorem~\ref{thm:weighted-staging}
+applies (Appendix~\ref{composition:app-filter}). The filtered part is
+itself an execution: an interaction accepted on $A$ relative to $\ob(X)$
+whose residual has no occurrence required on $A$ relative to $O$ is
+complete relative to $O$, and conversely. So $\widetilde{X_A}$ is
+$\Int_{A,O}(X)$, the execution on $A$ of $X$ with the obligations $O$, and
+\compI's Proposition ``Privacy''(1), applied to that programme and $Y$,
+gives the corollary as an equivalence of groupoids,
+$(\widetilde{X_A} + Y)_B \simeq (X + Y)_{A \cup B}$.
+
+Under (P2) the filter removes nothing, so the corollary contains
+Theorem~\ref{thm:weighted-staging}. Indeed, a residual of an accepted
+interaction has no occurrence required on $A$ relative to $\ob(X)$, since
+the interaction is complete, and its labels are labels of $X$; under (P2)
+such an occurrence is not required relative to $O$ either. So
+$\widetilde{X_A} = X_A$, and under (P1) the filter does all the work of
+(P2). Does staging need the filter at all? Only on the symbols that the
+second stage does not execute.
+
+\begin{corollary}[Privacy with (P2) on $A \setminus B$]%
+\label{cor:privacy-sharp}
+Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$ sets of
+symbols, and let $Y$ satisfy (P1) relative to $A$ and (P2) on
+$A \setminus B$ relative to $X$. Then
+\begin{leftdisplay}
+&\mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((X + Y)_{A \cup B}\bigr),
+\end{leftdisplay}
+where $X_A$ is executed relative to $\ob(X)$ alone, and both sides have
+the obligations $\ob(X) \cup \ob(Y)$. In particular, if
+$A \subseteq B$, this holds for every $Y$ with (P1), whatever its
+obligations: $\mu((X_A + Y)_B) = \mu((X + Y)_B)$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The filter removes the classes of $X_A$ with an occurrence whose label
+$\ell$ is on $A$ and required relative to $\ob(X) \cup \ob(Y)$, but not
+relative to $\ob(X)$. By (P2) on $A \setminus B$, the symbol of $\ell$ lies
+in $A \cap B$, so the second stage requires that occurrence. It can never
+link it: a partner among the labels of $X$ would make $\ell$ required
+relative to $\ob(X)$, and (P1) leaves no partner in $Y$. So the
+configurations with such an occurrence form an ideal that the second
+expectation kills, and the classes that the filter removes contribute
+nothing (Appendix~\ref{composition:app-privacy-sharp}). The corollary
+absorbs the case $A \subseteq B$, where $A \setminus B$ is empty. For
+weights in $[0, \infty]$, it is the cardinality of \compI's Proposition
+``Privacy''(1), which proves this staging, under the same hypotheses, as
+an equivalence of groupoids over $\Rcat$ that keeps weights and degrees;
+the argument above needs no groupoid and holds for weights in $\field$.
+Condition (P2) on $A \setminus B$ is needed: in
+Example~\ref{ex:privacy}(3) below it fails and staging fails; and, as
+\compI\ shows in Proposition ``Privacy''(5), whenever it fails at a label
+$\ell$ of $X$, the programme with the one clause $[\ell]$ and the
+obligations $\ob(X)$, beside the programme with no clause and the
+obligations $\ob(Y)$, stages wrongly: the left side has the term
+$z [\ell]$, and the right side none.
+
+The hypotheses cannot be weakened further. The examples below use plain
+programmes, to some of which a \emph{support} is added: obligations that
+are not labels.
+
+\begin{example}[Privacy is needed]\label{ex:privacy}
+\leavevmode
+\begin{enumerate}
+\item \emph{Without (P1).} Take $A = B = \{\sy c\}$, $X = [\sy c^+]$ with
+  the support $\{\sy c^-\}$, and $Y = [\sy c^-]$. Then $\sy c^+$ is
+  required relative to $\ob(X)$ and cannot be linked in $X$, so
+  $X_A = \zs$ and $\mu((X_A + Y)_B) = \zs$, since $\sy c^-$ is required
+  and cannot be linked either; while
+  $\mu((X + Y)_{\sy c}) = z^2 \, \emptyconf$.
+\item \emph{Without (P2), the module law fails.} Take $A = \{\sy c\}$,
+  $X = [\sy c^+]$, and $Y = [\sy d]$ with the support $\{\sy c^-\}$, where
+  $\sy d$ is a plain term. Then (P1) holds. Relative to $\ob(X)$ the
+  literal $\sy c^+$ has no partner, so $X_A = X$, and $X_A + Y$ has two
+  clauses; relative to $\ob(X + Y)$ it is required, so $(X + Y)_A$ has the
+  one clause $[\sy d]$.
+\item \emph{Without (P2) on $A \setminus B$, staging fails.} Take
+  $X = [\sy c^+, \sy e^+]$, $Y = [\sy e^-, \sy a]$ with the support
+  $\{\sy c^-\}$, $A = \{\sy c\}$ and $B = \{\sy e\}$. Then $X_A = X$, and
+  $(X_A + Y)_B$ has the class with residual $[\sy c^+, \sy a]$, since
+  $\sy c^+$ is not on $B$; while in $(X + Y)_{A \cup B}$ the literal
+  $\sy c^+$ is required and cannot be linked, so there is no class.
+\end{enumerate}
+\end{example}
+
+Parts~(2) and~(3) are \compI's Proposition ``Privacy''(4) and~(3), read on
+weights. The filter repairs them, and cannot repair part~(1), which breaks
+(P1): there the partner of $\sy c^+$ sits in $Y$, and no filter on the
+first stage can supply it (Appendix~\ref{composition:app-filter-repairs}).
+A small computation shows what the support does. Take $A = \{\sy c\}$,
+$B = \{\sy c, \sy d\}$, $X = [\sy c^+]$ with the support $\{\sy d^+\}$,
+and $Y = [\sy d^-]$, which satisfies (P1) and (P2). Both sides of
+Theorem~\ref{thm:weighted-staging} are $z [\sy c^+]$: the literal
+$\sy d^-$ of $Y$ is required, since $\sy d^+$ is an obligation, and nothing
+can link it. If $X_A$ dropped the support of $X$, the left side would also
+have the term $z [\sy d^-]$.
+
+\paragraph{At one.}
+With nonnegative weights the identities also hold at $z = 1$, for
+programmes with any number of classes. Let $\field = \mathbb{R}$, and allow
+as weights the nonnegative real numbers and infinity, as in~\compI, with
+$0 \cdot \infty = 0$. For a programme $Z$ and a labelled configuration $K$,
+write $\mu_K(Z) \in [0, \infty]$ for the sum of $w_j / |G_j|$ over the
+indices $j$ of a skeletal presentation of $Z$ whose list has the
+configuration $K$. When $Z$ is finite in each degree and its weights are
+finite, $\mu_K(Z)$ is the sum over $n$ of the coefficients of $z^n K$ in
+$\mu(Z)$. For an execution, $\mu_K(X_B)$ is the sum of the groupoid weights
+of the classes of $\Int_B(X)$ with residual $K$.
+
+\begin{corollary}[At one]\label{cor:at-one}
+Let $X$ and $Y$ be programmes with any number of classes and with weights
+in $[0, \infty]$, $A$ and $B$ sets of symbols, and let $Y$ satisfy (P1)
+relative to $A$ and (P2) on $A \setminus B$ relative to $X$. Then for every
+labelled configuration $K$,
+\begin{leftdisplay}
+&\mu_K\bigl((X_A + Y)_B\bigr) = \mu_K\bigl((X + Y)_{A \cup B}\bigr).
+\end{leftdisplay}
+\end{corollary}
+% status: partly Lean: for X and Y with trivial groups, A a subset of B and
+% Y free of A, with the residual programme presented with trivial groups and
+% the groupoid weights, Contraction.weightedExecution_union_hide, at main
+% 5614c167; by hand: the rest, proof in the paper
+
+\begin{proof}
+\compI's Proposition ``Privacy''(1) gives an equivalence over $\Rcat$ from
+$\Int_B(X_A + Y)$ onto $\Int_{A \cup B}(X + Y)$ that keeps weights and
+degrees. It induces a bijection between the classes over $K$ that keeps
+weights and automorphism groups up to isomorphism, so the two sums of
+groupoid weights, of nonnegative terms, are equal.
+\end{proof}
+
+Recall that a weighted plain programme has trivial groups and its lists
+labelled by themselves, with any weights and degrees, and that it is under
+completeness when its obligations require every literal
+(Section~\ref{execution:programmes}). Under completeness the hypotheses
+reduce to (P1).
+
+\begin{corollary}[Weighted staging under completeness]%
+\label{cor:closure-staging}
+Let $X$ and $Y$ be weighted plain programmes under completeness, finite in
+each degree, and $A$ and $B$ sets of symbols, with no literal of $Y$ on
+$A$. Then
+\begin{leftdisplay}
+&\mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((X + Y)_{A \cup B}\bigr),
+  \qquad
+  \mu\bigl((X_A)_B\bigr) = \mu\bigl(X_{A \cup B}\bigr).
+\end{leftdisplay}
+\end{corollary}
+% status: partly Lean: with the labels forgotten,
+% Contraction.Family.weightedExecution_staged_sum and
+% Contraction.Family.weightedExecution_staged, at main 5614c167; by hand: the
+% labelled form, proof in the paper; computed, checks C2 and L5 of Appendix
+% app:checks
+
+\begin{proof}
+Under completeness (P2) holds, and (P1) is the hypothesis on $Y$, whose
+lists are labelled by themselves. Apply
+Theorem~\ref{thm:weighted-staging}.
+\end{proof}
+
+Read on interactions, the left side sums over the classes of
+$\Int_B(X_A + Y)$, and gives a class $\gamma$ the groupoid weight
+$w(\gamma) / |\Aut\gamma|$. Here $w(\gamma)$ multiplies the weights
+$w(\delta_\kappa)$ of the instances of the clauses of $X_A$ and the weights
+of the instances of $Y$, and $\Aut\gamma$ acts through the groups
+$\Aut\delta_\kappa$ of the clauses of $X_A$. The right side gives each
+class $\delta$ of $\Int_{A \cup B}(X + Y)$ the groupoid weight
+$w(\delta) / |\Aut\delta|$. The corollary says that these weights have the
+same sum over the classes with a given degree and residual. Nothing is
+assumed about symmetries.
+
+% ---------------------------------------------------------------------------
+\subsection{Sets, counts and forced weights}\label{composition:sets}
+% ---------------------------------------------------------------------------
+
+What do the weighted laws say about the coarser observations of an
+execution? Two are read from it: the set $\Res(Z_B)$ of the residuals of
+the accepted interactions over a programme $Z$ on $B$, up to variants, and
+the number of classes of $\Int_B(Z)$ with each residual, its counts.
+Forgetting the groups of a skeletal presentation of $Z$ gives the programme
+$Z^\flat$, with the same indices, lists, degrees, weights and obligations,
+and trivial groups. Its interactions are those of $Z$, and only the
+isomorphisms change. So sets of residuals depend neither on the groups nor
+on the weights, while forgetting the groups of $Z$ can change the counts of
+$Z_B$ (Example~\ref{ex:witness} below).
+
+\begin{corollary}[Staging on sets]\label{cor:staging-sets}
+Let $X$ and $Y$ be programmes, $A$ and $B$ sets of symbols, and let $Y$
+satisfy (P1) relative to $A$ and (P2) on $A \setminus B$ relative to $X$.
+Then
+\begin{leftdisplay}
+&\Res\bigl((X_A^\flat + Y)_B\bigr)
+  = \Res\bigl((X + Y)_{A \cup B}\bigr).
+\end{leftdisplay}
+If $X$ is finite in each degree and its weights are positive real numbers,
+the configurations with a nonzero coefficient in $\mu(X_B)$ are the
+residuals of the accepted interactions over $X$ on $B$.
+\end{corollary}
+% status: partly Lean: for trivial groups and Y free of A,
+% TranscendentalSyntax.EnrichedObject.hide_union_hide_sameClauses; for
+% weighted plain programmes under completeness with the labels forgotten,
+% Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff (the last
+% sentence), Contraction.Family.residuals_staged and
+% Contraction.Family.residuals_staged_sum; all at main 5614c167; by hand: the
+% rest, proof in the paper
+
+\begin{proof}
+Forgetting the groups of a skeletal presentation of $X_A$ changes no
+residual of an execution beside $Y$ (\compI, before Corollary ``Staging on
+sets''), and a skeletal presentation of $X_A$ is equivalent to $X_A$, so
+that execution keeps its residuals (\compI, Lemma ``Execution respects
+equivalence''). \compI's Proposition ``Privacy''(1) gives an equivalence
+over $\Rcat$ from $\Int_B(X_A + Y)$ onto $\Int_{A \cup B}(X + Y)$, which
+keeps residuals up to variants. For the last sentence, by
+Theorem~\ref{thm:correspondence} the coefficient of $z^n K$ in $\mu(X_B)$
+is a finite sum of positive groupoid weights, one for each class of degree
+$n$ with residual $K$.
+\end{proof}
+
+On counts, a class counts $1$, while its groupoid weight is its weight
+divided by the order of its automorphism group. The two agree when the
+weights are $1$ and the classes are \emph{rigid}: when their only
+automorphism is the identity. Under completeness, \compI\ proves staging
+on counts in its Theorem ``Counting under completeness'', for a second
+stage on a set of symbols that contains $A$ and a rest with no literal on
+$A$: the staged and the direct executions have the same number of classes
+with each plain residual when either of them has finitely many classes,
+and also when the first stage has. This applies to weighted plain
+programmes $X$ and $Y$ under completeness with no literal of $Y$ on $A$,
+since classes do not depend on the weights and degrees, and to every $B$:
+neither $X_A^\flat$ nor $Y$ then has a literal on $A$, so
+$(X_A^\flat + Y)_B = (X_A^\flat + Y)_{A \cup B}$, a second stage on a set
+that contains $A$.
+
+The smallest witness of lost counts in~\compI\ is its Example ``Witness
+symmetry'': the programme of Example~\ref{formula:cycle}, executed under
+completeness on $\{\sy b, \sy e\}$, first on $\sy b$ and then on $\sy e$.
+\compI\ counts its classes (Example ``Executing twice with the groups
+forgotten''); the weights tell the rest.
+
+\begin{example}[Executing twice]\label{ex:witness}
+Give the clauses $K = [\sy b^+, \sy b^-, \sy e^+]$,
+$C_{\sy a} = [\sy e^-, \sy a]$ and $C_{\sy d} = [\sy e^-, \sy d]$ of
+Example~\ref{formula:cycle} the weights $w$, $w_{\sy a}$ and $w_{\sy d}$,
+and follow the residual $[\sy a, \sy d]$. Read the second stage over the
+programme that presents the series of the first stage with trivial groups,
+one clause for each class of the first stage with its groupoid weight as
+weight (Corollary~\ref{cor:presentation}):
+\begin{leftdisplay}
+&\text{directly:} && \text{one class, a cycle of two copies of } K
+  \text{ capped by } C_{\sy a} \text{ and } C_{\sy d},\\
+& && \text{which is rigid, of groupoid weight }
+  w^2 w_{\sy a} w_{\sy d};\\
+&\text{in stages:} && \text{the } 2\text{-cycle on } \sy b, \text{ of
+  groupoid weight } \tfrac12 w^2,\\
+& && \text{with residual } [\sy e^+, \sy e^+], \text{ capped in two ways:}\\
+& && \text{two rigid classes, each of groupoid weight }
+  \tfrac12 w^2 w_{\sy a} w_{\sy d}.
+\end{leftdisplay}
+Counting classes gives one against two, while the groupoid weights have
+the same sum. For $[\sy a, \sy a, \sy d]$, counting gives one against
+three: the $3$-cycle has the groupoid weight $\frac13 w^3$, and the place
+of the cap $C_{\sy d}$ on its residual $[\sy e^+, \sy e^+, \sy e^+]$ gives
+three rigid classes, each of groupoid weight
+$\frac13 w^3 w_{\sy a}^2 w_{\sy d}$, against one rigid class of groupoid
+weight $w^3 w_{\sy a}^2 w_{\sy d}$ directly.
+\end{example}
+
+Weights do not determine counts, as the example shows; nor do counts
+determine weights (\compI, Proposition ``Counts and weights are
+independent''). Adding the clause $[\sy b^+, \sy b^-]$ makes the count of
+$[\sy a, \sy d]$ infinite, and the grading keeps the counts of each degree
+finite: with $k$ copies of the new clause, $[\sy a, \sy d]$ has
+$2(\lfloor k/2 \rfloor + 1)$ classes in stages against $k + 1$ directly,
+while the groupoid weights still have the same sum
+(Appendix~\ref{composition:app-witness}).
+
+\paragraph{Forced weights.}\label{composition:forced}
+Could other weights do the same? Weights that count every class once are
+not invariant under the presentation, as the smallest case shows. Execute
+the clause $w z [\sy b^+, \sy b^-]$ on $\sy b$ under completeness, and give
+each class $\Gamma$ the weight $\varpi(\Gamma)$ in place of
+$1/|\Aut\Gamma|$. The $2$-cycle, of two instances joined in a ring,
+contributes $\varpi \, w^2 z^2$. Split the clause into two indices with
+weights $w_1$ and $w_2$, where $w_1 + w_2 = w$. The $2$-cycles on two
+instances of one index contribute $\varpi \, (w_1^2 + w_2^2) z^2$, and the
+$2$-cycle through one instance of each index, which is rigid, contributes
+$w_1 w_2 z^2$. Presentation invariance asks for
+\begin{leftdisplay}
+&\varpi \, (w_1 + w_2)^2 = \varpi \, (w_1^2 + w_2^2) + w_1 w_2,
+\end{leftdisplay}
+that is, $\varpi = \frac12$. In general, the weight of a class is forced by
+the same comparison, once the residuals are made to tell the classes apart.
+
+Two interactions $\Gamma$ of $X$ and $\Gamma'$ of $X'$, with trivial
+groups, have the same \emph{shape} when a bijection $\beta$ between the
+indices they use and a bijection $\alpha$ from the instances of $\Gamma$ to
+those of $\Gamma'$, which sends each instance of an index $j$ to an
+instance of $\beta(j)$, carry the links of $\Gamma$ onto those of
+$\Gamma'$, positions included. The shape forgets the terms of the clauses,
+and keeps which instances are copies of one clause and which positions are
+linked. The automorphisms of $\Gamma$ depend only on its shape, and so does
+its groupoid weight divided by its weight.
+
+\begin{proposition}[Presentation invariance forces the weights]%
+\label{prop:forced}
+Let $\varpi$ be a function on the interactions of weighted plain programmes
+under completeness, with $\varpi(\Gamma) = 1$ when $\Aut\Gamma$ is
+trivial, and write $\mu^\varpi(X_A)$ for the series with
+$\varpi(\Gamma) \, w(\Gamma)$ in place of $w(\Gamma) / |\Aut\Gamma|$.
+Suppose that $\varpi$ depends only on the shape, and that for every such
+programme, splitting an index into two, with the same list and degree and
+weights $w'$ and $w''$, leaves $\mu^\varpi(X_A)$ unchanged when the
+original weight is $w' + w''$. Then $\varpi(\Gamma) = 1/|\Aut\Gamma|$ for
+every accepted interaction $\Gamma$.
+\end{proposition}
+% status: by hand, proof in the paper; the controls of Appendix app:checks
+% compute one instance: with each class counted once, the identity of C8
+% fails
+
+The proof first builds, from an accepted interaction $\Gamma$, a programme
+in which an interaction of the same shape is the only class with its
+residual: each clause gets a fresh variable at every position and a plain
+term that names its index and lists these variables, so that the residual
+records the instances and the links. It then splits each index $j$ into as
+many indices as $\Gamma$ has instances of it, $k_j$, and compares the
+coefficients of the monomial that uses each new index once: on one side
+$\varpi(\Gamma)$ times $\prod_j k_j!$, on the other the
+$\prod_j k_j! / |\Aut\Gamma|$ classes of the ways of giving the instances
+of $\Gamma$ the new indices, each rigid
+(Appendix~\ref{composition:app-forced}). The proposition needs no staging
+at all: presentation invariance alone forces the groupoid weights, and
+Theorem~\ref{thm:weighted-staging} then shows that the forced weights
+stage. On the cycles of the witness, staging alone forces them as well
+(\compI, Proposition ``The weights are forced'').
+
+% ---------------------------------------------------------------------------
+\subsection{Two routes to the laws}\label{sec:two-routes}
+% ---------------------------------------------------------------------------
+
+There are two routes to the laws of composition. The \emph{structural}
+route is the staging layer of~\compI: equivalences of groupoids over the
+configurations that keep residuals, weights and degrees, such as the
+expansion of its Theorem ``The staging theorem'',
+\begin{leftdisplay}
+&\Expand \colon \Int_B(X_A + Y) \to \Int_{A \cup B}(X + Y),
+\end{leftdisplay}
+for $Y$ free of $A$, with the quasi-inverse $\Collapse$. The
+\emph{algebraic} route is the one of this section: the correspondence,
+then the tower property and the module law. Groupoid cardinality links
+them: by Lemma~\ref{lem:valuation}(4), an equivalence that keeps residuals,
+weights and degrees keeps the series.
+
+\emph{What each route gives.} The structural route gives the groupoids, and
+with them the weights, the counts and the sets of residuals at once. It
+also gives the filter of Corollary~\ref{cor:filter}, whose filtered part is
+the execution relative to all the obligations, and the exact conditions
+for staging: \compI's Theorem ``Exactness'' says that, for one requirement
+set and under (R$_L$), the two stages are equivalent to one exactly in the
+covering regime on $A \cap B$, which is
+Corollary~\ref{cor:staging-monoid}(3); and its Theorem ``The staging
+theorem''(ii) shows that neither of its two conditions can be dropped. The
+algebraic route gives less on programmes, the weights and not the
+groupoids. It is needed where there is no groupoid to count: in linear
+contraction systems that are not unitary, where a contraction is a
+combination of configurations; and for identities between operators on
+all series, such as the module law of Theorem~\ref{thm:classification}(2)
+with its product witness, the monoid of
+Corollary~\ref{cor:staging-monoid}, and the forced supports of
+Theorem~\ref{thm:multiplicities}, whose parameters lie in $\field$.
+
+\emph{Necessity transfers.} Every algebraic counterexample is a structural
+one: if the series of two executions differ, no equivalence that keeps
+residuals, weights and degrees exists between their groupoids, by the
+contrapositive of Lemma~\ref{lem:valuation}(4). The converse fails:
+Example~\ref{ex:witness} has groupoids with the same series and different
+counts. The smallest instance is Example~\ref{composition:twice}: a link
+inside one instance formed in the first stage and one formed in the second
+expand to the same interaction, and Corollary~\ref{cor:free-links} counts
+what the second stage adds, the factor $2^k$ for the $k$ free links on
+$A \cap B$, whose groupoid form is \compI's Corollary ``Two stages''. For
+one fixed requirement set, the structural and the algebraic conditions for
+staging therefore coincide, and the module law, for an added part with no
+occurrence on the executed symbols, needs no condition on either side
+(\compI, Corollary ``Sums''; Theorem~\ref{thm:classification}(2)).
+
+% ---------------------------------------------------------------------------
+\subsection{What the weights change}\label{composition:weights-change}
+% ---------------------------------------------------------------------------
+
+Executing a part of a programme first can lose information, and \compI\
+names four losses (\compI, Section ``Four losses''): the partners that a
+literal has in the rest, through competition and stranding; the
+requirement that each literal carries, through lost eligibility; and the
+symmetries of each interaction, through witness symmetry. The labels and
+obligations repair the requirement, the weights repair the symmetries for
+the weighted counts, and privacy keeps the partners out.
+
+\paragraph{Symmetries.}
+The residual programme $X_A^\flat$ records the residual of a class, not
+how the class can be turned round. For the weighted counts the repair is
+one number per class, its groupoid weight, carried as the coefficient of
+its residual (Theorem~\ref{thm:weighted-staging},
+Example~\ref{ex:witness}); presentation invariance forces it
+(Proposition~\ref{prop:forced}). The weights do not repair the counts:
+\compI\ shows what does, a character that records part of the groups of
+the classes (recalled in Definition~\ref{def:cycle-index}), which
+determines the counts and composes (\compI, Theorem ``Counts compose'' and
+Corollary ``Factoring'').
+
+\paragraph{Requirement.}
+With the labels kept and the obligations fixed, the requirement is read on
+labels and is a projection of $\Lam$ (Definition~\ref{def:requirement}).
+In \compI's Example ``Lost eligibility'', the first stage instantiates
+$\sy e^+(x)$ to $\sy e^+(\sy a)$. Read as a plain residual,
+$\sy e^+(\sy a)$ has no partner and is not required, and staging adds the
+classes $[\sy e^+(\sy a)]$ and $[\sy e^-(\sy b)]$. With its label
+$\sy e^+(x)$ kept, which has the partner $\sy e^-(\sy b)$, the occurrence
+stays required, and $X_A + Y$ executes to $[\sy d]$, as $X + Y$ does. In
+drop-out, the support keeps an obligation that no clause records any more,
+as in the support example after Example~\ref{ex:privacy}. Consumption needs
+a context with an occurrence on the executed symbols, which (P1) excludes.
+
+\paragraph{Partners in the rest.}
+No data kept on the residual programme repairs the partners that an
+occurrence would have had in the rest. With weights, under completeness,
+\compI's examples ``Competition'' and ``Stranding'' read
+\begin{leftdisplay}
+&\text{competition:} && S = w_1 z [\sy c^+] + w_2 z [\sy c^-], \quad
+  T = w_3 z [\sy c^-] + w_4 z [\sy c^+],\\
+& && (S_{\sy c} + T)_{\sy c} = (w_1 w_2 + w_3 w_4) z^2 \, \emptyconf,\\
+& && (S + T)_{\sy c} = (w_1 + w_4)(w_2 + w_3) z^2 \, \emptyconf;\\
+&\text{stranding:} && S = w_1 z [\sy c^+], \quad T = w_2 z [\sy c^-],\\
+& && (S_{\sy c} + T)_{\sy c} = \zs, \quad
+  (S + T)_{\sy c} = w_1 w_2 z^2 \, \emptyconf.
+\end{leftdisplay}
+The algebra locates the failure: the module law moves only a factor with
+no occurrence on the selection out of the expectation, and $\E_A[F G]$
+need not equal $\E_A[F] \, G$ when $G$ has occurrences on $A$: the first
+links them, among themselves and with those of $F$, and the second leaves
+them as they are. Both examples break (P1), and the weights do not weaken
+it.
+
+\paragraph{Sets, counts and weights.}
+Staging on sets (Corollary~\ref{cor:staging-sets}) needs privacy, and
+staging on counts, which~\compI\ proves under completeness, needs rigidity
+as well. Weighted staging has the hypotheses of staging on sets, because
+the weights make counting an algebra homomorphism: the augmentation of an
+execution is the logarithm of the augmentation of an expectation, and
+expectations stage. This is a reading of
+Theorem~\ref{thm:weighted-staging}, not a further result.
+
+So the laws of composition are identities between operators, and each
+holds exactly in a regime of the contraction graph; outside them, staging
+adds multiplicities. What the laws do not say is what one coefficient
+costs to compute, or what it keeps of the interactions it counts.
+Section~\ref{sec:coefficients} takes up these two questions.
