@@ -38,7 +38,7 @@ under the solution of its equations, is its \emph{plain residual}
 each class of accepted interactions, a class being an interaction up to
 renaming its instances.
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
 \node[ts star=2, anchor=west] (k) at (0,0)
@@ -589,18 +589,20 @@ only through a class whose links do not form a tree
 (Proposition~\ref{prop:weights-need-cycles}).
 
 \paragraph{Structural maximality.}
-The sources accept interactions under structural maximality: their saturated
-diagrams are our interactions that are maximal for extension
-(Fact~\ref{fact:maximality}). It is a second acceptance semantics, which
-Section~\ref{sec:sources} compares with completeness. It is not a functor:
-along the inclusion of $[\sy c^+]$ in $[\sy c^+] + [\sy c^-]$, a partner
-arrives and removes a class, so no functor from programmes and their
-inclusions to groupoids over $\Rc$ has the executions under structural
-maximality as its values (Theorem~\ref{thm:not-functor}). With one set of
-symbols for both stages, plain staging under structural maximality composes
-on sets under three conditions on partners, and on counts with rigidity as
-well (Theorem~\ref{thm:surjection}). The long development is in the
-supplement \cite{MaximalitySupplement}.
+The sources accept interactions under structural maximality: by
+Fact~\ref{fact:maximality}, a connected admissible interaction is maximal
+for extension, as the saturated diagrams of the sources are, exactly when
+it links every literal that structural maximality requires. It is a second acceptance
+semantics, which Section~\ref{sec:sources} compares with completeness. It
+is not a functor: along the inclusion of $[\sy c^+]$ in
+$[\sy c^+] + [\sy c^-]$, a partner arrives and removes a class, so no
+functor from programmes and their inclusions to groupoids over $\Rc$ has
+the executions under structural maximality as its values, even up to
+equivalence (Theorem~\ref{thm:not-functor}). With one set of symbols for
+both stages, plain staging under structural maximality composes on sets
+under three conditions on partners, and on counts with rigidity as well
+(Theorem~\ref{thm:surjection}). The long development is in the supplement
+\cite{MaximalitySupplement}.
 
 \paragraph{What is open.}
 Each kind of information is needed on some programme: staging fails if the
