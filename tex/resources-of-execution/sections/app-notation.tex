@@ -1,4 +1,177 @@
-% Owner: the coordinator. Stub of the skeleton.
+% Owner: the coordinator. Rows for Sections 5 to 7 are completed when
+% Parts C, E and F are integrated.
+% ===========================================================================
 \section{Notation}\label{app:notation}
+% ===========================================================================
 
-The coordinator writes this appendix when the parts are integrated.
+Table~\ref{tab:notation} lists the notation of the paper by topic, in the
+order of the sections, with the definition, section or result that
+introduces each symbol. The paper keeps the notation of \PaperIII, whose
+Appendix~D lists it in full; the first group of the table recalls only the
+part this paper uses. As there, concrete symbols are set upright, as $\sy
+a$, $\sy b$ and $\nil$; variables are $y$, $y'$, $y_1, \dots$, since the
+letter $x$ names tests; and the focus is $\foc$.
+
+Four letters of \PaperIII\ keep their meaning there, so this paper does not
+reuse them. The series that a programme presents is $\mu(P)$, so the
+scalar of a programme is $\mval$. The cycle rank is $b(\Gamma)$, so the
+test number is $\tn_\foc$. Positions are $r$ and $r'$, so the rank at a
+focus is $\rk_\foc$. And $X$, $Y$, $Z$ are predicates on tests. The letter
+$\specrad$ is only the spectral radius, and relabelled copies are written
+$\sy a'$. Complexity classes are set upright in sans serif, as $\cc{NL}$
+and $\cc{PSPACE}$, and decision problems in small capitals, as
+$\prob{Exist}_k$.
+
+\begingroup
+\footnotesize
+\begin{longtable}{@{}L{0.28\linewidth}L{0.49\linewidth}L{0.14\linewidth}@{}}
+\caption{Notation, by topic.}\label{tab:notation}\\
+\toprule
+symbol & meaning & where\\
+\midrule
+\endfirsthead
+\toprule
+symbol & meaning & where\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+% ---------------------------------------------------------------------------
+\multicolumn{3}{@{}l}{\emph{From \PaperIII}}\\
+\addlinespace[2pt]
+$\Sym$; $\nil$ & the set of symbols, which is infinite; the designated
+  symbol & \PaperIII\\
+$y$, $y'$, $y_1$ & variables & \PaperIII\\
+$t$, $t'$; $\sy a(t)$ & terms: variables, symbols and pairs of terms; the
+  term $(\sy a, t)$ & \PaperIII\\
+$\sy a^+(t)$, $\sy a^-(t)$ & literals, with a symbol, a sign and an
+  argument & \PaperIII\\
+$[e_1, \dots, e_n]$; $\emptyconf$; $E$ & a configuration; the empty
+  configuration; a configuration & \PaperIII\\
+$\theta$; $t[\theta]$ & a substitution; $\theta$ applied to $t$ &
+  \PaperIII\\
+$P$, $T$; $w_i$ & programmes; weights, in $[0, \infty]$ & \PaperIII\\
+$\Gamma$; $\res(\Gamma)$; $\Aut\Gamma$ & an interaction; its residual;
+  its group of automorphisms & \PaperIII\\
+$\sigma$, $\tau$; $\sigma(E)$; $\sigma_R$ & series at $1$; the weight of
+  $E$ in $\sigma$; the execution of $\sigma$ on $R$ & \PaperIII\\
+$R$, $S$; $R^*$; $I$ & interfaces; the dual; the empty interface &
+  \PaperIII\\
+$\Prog$; $\otimes$; $\circ$ & the category of interfaces; its tensor
+  product; composition & \PaperIII\\
+$u$, $v$; $x$ & points; tests & \PaperIII\\
+$\foc$; $\Ffin$, $\FGoI$, $\Fone$, $\Fe$, $\Fset$ & a focus; the five
+  foci & \PaperIII\\
+$\pol_\foc$; $\cl_\foc$; $\eqto{u}$ & the polar; the closure; the
+  predicate that holds of $u$ alone & \PaperIII\\
+$U$, $V$ & predicates on points & \PaperIII\\
+$\mval$ & the measurement of a programme against the empty test, the
+  scalar & \PaperIII, Def.~\ref{def:rules}\\
+$a_n$ & the total weight of the classes of accepted interactions with $n$
+  instances, so that $\mval = \sum_n a_n$ & \PaperIII\\
+(H); $r \dual r'$; $b(\Gamma)$ & the hypothesis of \PaperIII; partner
+  positions; the cycle rank & \PaperIII, Sec.~\ref{sec:fragments}\\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Terms and flows} (Section~\ref{sec:flows})}\\
+\addlinespace[2pt]
+$\size{t}$ & the size of $t$, its number of nodes: variables, symbols and
+  pairs & Def.~\ref{def:terms}\\
+$\hgt(t)$ & the height of $t$: $0$ for a variable or a symbol, one more
+  than the larger height for a pair & Def.~\ref{def:terms}\\
+$[\sy c^-(t), \sy d^+(t')]$ & a flow: two literals of opposite signs and
+  no plain term, with the left argument $t$ and the right argument $t'$ &
+  Def.~\ref{def:flows}\\
+$\hgt(E)$ & the height of a flow, the larger height of its arguments &
+  Def.~\ref{def:flows}\\
+$\rk(E)$; $\rk(\sigma)$ & the rank of a flow, its number of distinct
+  variables; the largest rank of a flow of nonzero weight in $\sigma$ &
+  Def.~\ref{def:flows}\\
+$\ProgK{1}$, $\ProgK{2}$ & the morphisms of $\Prog$ whose clauses are
+  $\emptyconf$ or balanced flows of rank at most $1$, or $2$ &
+  Thm.~\ref{thm:caps}\\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Composition and rank}
+  (Section~\ref{sec:composition})}\\
+\addlinespace[2pt]
+$\pi$; $\va(t)$ & an address, a word over $\{1, 2\}$; the set of the
+  addresses of the variables of $t$ & Sec.~\ref{comp:bound}\\
+$k$, $l$ & ranks & Thm.~\ref{thm:composition-bound}\\
+$\sigma_D$; $D$ & the scanner; its parameter, as $\sigma_D$ has $4D+3$
+  flows & Thm.~\ref{thm:scanner}\\
+$\rec{enter}_i$; $\rec{lf}_i$, $\rec{rf}_i$ & the records of the scanner;
+  its frames & Sec.~\ref{comp:scanner}\\
+$E_{\mathrm{fine}}$ & the residual of the scanner, a balanced flow of rank
+  $2^D$ & Thm.~\ref{thm:scanner}\\
+$h$; $m$ & a bound on heights; a bound on the sizes of the arguments &
+  Thm.~\ref{thm:polynomial-residuals}\\
+$\prune_m$; $\trunc_h$ & pruning, which puts $\nil$ at the outermost
+  protected forks; truncation at the height $h$ & Sec.~\ref{comp:pruning}\\
+$t[\nil]$; $\skel(t)$ & $t$ with $\nil$ in place of each variable; the
+  skeleton, the addresses of the subterms with more than $m$ nodes &
+  Sec.~\ref{comp:pruning}\\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{What a focus sees} (Section~\ref{sec:focus})}\\
+\addlinespace[2pt]
+$u(\emptyconf)$; $u_{\fl}$ & the weight of the empty configuration in
+  $u$; the flow part, $u$ without its term $u(\emptyconf)\,\emptyconf$ &
+  Def.~\ref{def:flat-point}\\
+$(t, t')$ & a ground pair, a pair of ground terms &
+  Def.~\ref{def:flat-point}\\
+$\gw{u}(t, t')$ & the ground weight of a ground pair: the total weight of
+  the flows of $u$ of which $(t, t')$ is an instance &
+  Def.~\ref{def:flat-point}\\
+$\gr(u)$ & the ground relation, the ground pairs of positive ground weight
+  & Def.~\ref{def:flat-point}\\
+$\gs(\sigma)$ & the ground support, the ground configurations that are
+  instances of clauses of $\sigma$ & Sec.~\ref{focus:ground-relation}\\
+$N(u)$ & the normal form: the flow part of $u$, less the masked flows,
+  the proper instances of a flow of $u$ of weight $\infty$ &
+  Def.~\ref{def:normal-form}\\
+$N_\foc(u)$ & the normal form at the focus $\foc$: the regime of $u$ and
+  its datum & Def.~\ref{def:normal-at-focus}, Table~\ref{focus:table}\\
+$\rk_\foc(U)$ & the rank at a focus, the least rank of a finite flat point
+  $v$ with $\cl_\foc\eqto{v} = U$ & Def.~\ref{def:rank-focus}\\
+$\er$; $\pf$ & the erasure, which deletes plain terms; the plain-free
+  part, which drops the configurations with plain terms &
+  Lem.~\ref{lem:erasure}\\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Execution as an automaton}
+  (Section~\ref{sec:automaton})}\\
+\addlinespace[2pt]
+$[\sy a^-(t), \sy a^+(t')]$ & a rule, a flow on one symbol &
+  Def.~\ref{def:rules}\\
+$K$ & the finite set of ground states & Lem.~\ref{lem:truncation}\\
+$T_i$; $\Omega$ & the $0/1$ matrix of the rule $i$ on $K$; the step matrix
+  $\sum_i w_i T_i$ & Thm.~\ref{thm:bridge}\\
+$\specrad(\Omega)$ & the spectral radius & Thm.~\ref{thm:spectral}\\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{The cost of deciding}
+  (Section~\ref{sec:deciding})}\\
+\addlinespace[2pt]
+$\prob{Exist}_k$, $\prob{Fin}_k$, $\prob{GoI}_k$, $\prob{Rank}_k$ & the
+  decision problems at rank at most $k$ & Def.~\ref{def:problems}\\
+$\cc{NL}$, $\cc{PL}$, $\cc{P}$, $\cc{PosSLP}$, $\cc{PSPACE}$,
+  $\cc{EXPSPACE}$ & complexity classes & Sec.~\ref{sec:deciding}\\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Recognising decidable fragments}
+  (Section~\ref{sec:fragments})}\\
+\addlinespace[2pt]
+$H_d$ & (H) with solutions whose arguments have height at most $d$ &
+  Def.~\ref{def:height-bound}\\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{The resources of a type}
+  (Section~\ref{sec:types})}\\
+\addlinespace[2pt]
+$X$ & a test basis of $U$, a set of tests with $\pol_\foc(X) = U$ &
+  Def.~\ref{def:test-number}\\
+$\tn_\foc(U)$ & the test number, the least cardinality of a test basis of
+  $U$; $U$ is finitely based when it is finite & Def.~\ref{def:test-number}\\
+\end{longtable}
+\endgroup
