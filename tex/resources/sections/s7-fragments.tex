@@ -1,4 +1,958 @@
-% Part C writes this file.
+% Part C writes this file. Section 7, recognising decidable fragments.
+% Macros of Part C, reported to the coordinator.
+\providecommand{\frempty}{\Lambda}             % the empty word
+\providecommand{\frcode}[1]{\underline{#1}}    % the code of an address
+\providecommand{\frdown}{\mathord{\downarrow}} % a descending state
+\providecommand{\frup}{\mathord{\uparrow}}     % an ascending state
+
 \section{Recognising decidable fragments}\label{sec:fragments}
 
-To be written.
+\compIII\ decides its tests under a hypothesis on unification, (H): every
+matching whose pairs join occurrences of partners is solvable (\compIII,
+Corollary ``Deciding the tests''). Is (H) itself decidable? \compIII\
+leaves this open, as its open problem ``Deciding (H)''. A programme that
+violates (H) has a finite matching that is not solvable, and unification
+checks any given matching; so the programmes that violate (H) can be
+listed, and those that satisfy it form a $\Pi^0_1$ set. What is missing is
+a certificate that (H) holds. Which programmes can be recognised to satisfy
+(H), and where does recognition fail?
+
+Throughout this section $P$ is a finite programme and $R$ a set of
+symbols; the set $\Sym$ of symbols is that of \compIII, infinite and
+containing $\nil$, and the degrees and weights of $P$ play no part. As in
+\compIII, a \emph{position} $r$ on $R$ is an index $j(r)$ with a position
+of its list whose expression is a literal on $R$; we write $t_r$ for the
+argument of that literal, and $\pos$ for the set of the positions on $R$.
+Two positions are \emph{partners}, $r \dual r'$, when their literals have
+one symbol and opposite signs and the equation $t_r \eqd t_{r'}$, with the
+variables of one renamed apart from those of the other, is solvable. An
+instance $\gamma$ of the index $j(r)$ has the occurrence $(\gamma, r)$,
+whose argument $t_r^\gamma$ is $t_r$ with each variable $y$ renamed
+$y_\gamma$. A \emph{matching} is a finite set of instances with a set of
+pairwise disjoint pairs of their occurrences on $R$, each joining the
+occurrences of two partners; we call these pairs \emph{links}, as in an
+interaction. A matching need be neither connected nor complete, and a link
+may join two occurrences of one instance. It is \emph{solvable} when the
+equations of its links have a unifier, and (H) says that every matching is
+solvable. Its graph has the instances as vertices and an edge for each
+link, and a \emph{tree matching} is one whose graph is a tree; a connected
+matching $\Gamma$ has, as in \compIII, the cycle rank $b(\Gamma) :=
+|M_\Gamma| - |V_\Gamma| + 1$, for its sets $V_\Gamma$ of instances and
+$M_\Gamma$ of links. We write $\hgt(P)$ for the largest height of an
+argument on $R$ (Definition~\ref{def:terms}), $\size{P}$ for the sum of
+the sizes of the arguments on $R$, both $0$ when there are none, and
+$\lvert \pos \rvert$ for the number of positions on $R$.
+
+Unification fails in two ways, and the two programmes of \compIII\ that
+violate (H) show one each. In the counter, the clause $[\sy a^-(y), \sy
+a^+(\sy s(y))]$ has a link between its two occurrences whose equation $\sy
+s(y) \eqd y$ makes $y$ a proper subterm of itself; in $[\sy a^+(y), \sy
+b^+(y)] + [\sy a^-(\sy c), \sy b^-(\sy d)]$ on $\{\sy a, \sy b\}$, each
+link alone is solvable, but two links at one instance of the first clause
+ask for $y \eqd \sy c$ and $y \eqd \sy d$. Neither failure need be small.
+On $\{\sy a_0, \dots, \sy a_n\}$, the programme
+\begin{leftdisplay}
+[\sy a_0^+(\sy c)] + [\sy a_0^-(y), \sy a_1^+(y)] + \dots + [\sy
+  a_{n-1}^-(y), \sy a_n^+(y)] + [\sy a_n^-(\sy d)]
+\end{leftdisplay}
+violates (H) by a chain of $n + 1$ links that asks for $\sy c = y_1 = \dots
+= y_n = \sy d$, and every matching with fewer links is solvable. So no
+bound on the size of a failure holds for all programmes, and a certificate
+that (H) holds must say something about all matchings at once. For one
+clause with two literals, a chain of instances is the system of equations
+that Devienne, Leb\`egue, Parrain, Routier and W\"urtz study
+\cite[\S3.2]{DevienneLebegueParrainRoutierWurtz1996}, and they decide
+whether it terminates from a goal when the clause is left-linear
+\cite[Theorem~6.3]{DevienneLebegueParrainRoutierWurtz1996}; neither
+cycles of instances nor programmes of several clauses are covered there.
+
+% ---------------------------------------------------------------------------
+\subsection{Cells and heights}\label{frag:sec-cells}
+% ---------------------------------------------------------------------------
+
+When is one matching solvable, and how tall must its solutions be?
+Unification answers both by grouping the subterms that a solution must make
+equal.
+
+Let $\Gamma$ be a matching. Its \emph{nodes} are the subterms of the
+arguments $t_r^\gamma$ of its occurrences on $R$, linked or not, each taken
+at its place, except that all the places of one variable $y_\gamma$ of an
+instance form a single node. A node is a symbol, a variable, or a pair
+with a left and a right child. Let $\sim$ be the least equivalence on nodes
+that relates the arguments of the two occurrences of each link, and that
+relates the left children, and the right children, of any two related
+pairs; its classes are the \emph{cells} of $\Gamma$. A cell is a
+\emph{clash} when it holds two different symbols, or a symbol and a pair.
+The \emph{cell graph} has the cells as vertices and an edge from the cell
+of each pair to the cell of each of its children.
+
+\begin{lemma}[Clashes and cycles]\label{frag:lem-cells}
+Let $\Gamma$ be a matching.
+\begin{enumerate}
+\item $\Gamma$ is solvable exactly when it has no clash and its cell graph
+  has no cycle.
+\item Let $d \ge 0$. Then $\Gamma$ has a ground unifier under which every
+  argument on $R$ of every instance has height at most $d$ exactly when it
+  has no clash and no walk of $d + 1$ edges in its cell graph starts at the
+  cell of such an argument.
+\item Both conditions are decided in time polynomial in the size of
+  $\Gamma$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{frag:app-cells}) gives each cell a value along
+the cell graph, from its children up, and $\nil$ to a cell of variables;
+the height of the value of a cell is the length of the longest walk from
+it.
+
+This is the usual criterion of unification, read on the matching: the
+cells are the classes that unification merges, and a cycle is what its
+occurs check detects; Huet's algorithm decides both in almost linear time
+\cite[pp.~5-50 and 5-51]{Huet1976}. In particular the partner relation is
+computed in polynomial time. The cells also come in rounds. Let $\equiv_0$
+be the equivalence on nodes generated by the pairs of arguments of linked
+occurrences, and $\equiv_{k+1}$ the one generated by $\equiv_0$ and by the
+pairs of left children, and of right children, of $\equiv_k$-related
+pairs. These relations increase, their union is $\sim$, and as $\Gamma$ is
+finite they are eventually constant. We say that $P$ is \emph{stable after
+$k$ rounds} on $R$ when $\equiv_{k+1}$ equals $\equiv_k$ on every tree
+matching.
+
+Under (H), each matching has a least $d$ for which
+Lemma~\ref{frag:lem-cells}(2) holds; (H) itself asks for no bound on these
+numbers.
+
+\begin{definition}[Height bounds]\label{def:height-bound}
+Let $d \ge 0$. The finite programme $P$ \emph{satisfies $\Hd{d}$} on $R$
+when every matching of $P$ on $R$ has a ground unifier under which every
+argument on $R$ of every instance, linked or not, has height at most $d$.
+It satisfies $\UH$ on $R$, for \emph{uniform height}, when it satisfies
+$\Hd{d}$ for some $d$.
+\end{definition}
+
+So $\Hd{d}$ implies (H), and $\Hd{d}$ implies $\Hd{d+1}$. The arguments of
+unlinked occurrences count: an argument of height $2$ fails $\Hd{1}$ in a
+matching of one instance.
+
+\begin{example}[Growth that stops]\label{frag:ex-growth}
+On $\{\sy a\}$, let $P := E_1 + E_2$ with $E_1 := [\sy a^+((y, y))]$ and
+$E_2 := [\sy a^-(y), \sy a^-((y, y))]$. A link joins an instance of $E_1$
+to one of $E_2$, so each connected matching is an instance of $E_2$ with
+at most two instances of $E_1$ linked to it, or a single instance. If
+instances $\gamma_1$ and $\gamma_2$ of $E_1$ are linked to the first and
+the second occurrence of an instance $\gamma$ of $E_2$, the equations ask
+for $y_\gamma \eqd (y_{\gamma_1}, y_{\gamma_1})$ and $(y_\gamma, y_\gamma)
+\eqd (y_{\gamma_2}, y_{\gamma_2})$, solved by $y_{\gamma_1} := \nil$ and
+$y_\gamma = y_{\gamma_2} := (\nil, \nil)$; then every argument has height
+at most $2$, and the other matchings are solved in the same way. So $P$
+satisfies $\Hd{2}$. It does not satisfy $\Hd{1}$: in this matching
+$y_\gamma$ must be a pair, and $(y_\gamma, y_\gamma)$ has height at least
+$2$.
+\end{example}
+
+% ---------------------------------------------------------------------------
+\subsection{Small witnesses}\label{frag:sec-witnesses}
+% ---------------------------------------------------------------------------
+
+How large must a matching be to show that (H) fails? Its size cannot be
+bounded, as the chain shows; but its shape can.
+
+\begin{proposition}[Low cycle rank]\label{frag:prop-low-rank}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, and $R$ a set of symbols. Then $P$
+violates \textup{(H)} on $R$ exactly when some connected matching $\Gamma$
+with cycle rank $b(\Gamma) \le 1$ is not solvable. More precisely, if a
+matching has a clash, some tree matching has a clash; and if the cell
+graph of a matching has a cycle, so does that of some connected matching
+of cycle rank at most $1$.
+\end{proposition}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_cover.py
+
+Trees alone do not suffice. In $[\sy a^-(y), \sy a^+((y, y'))]$ on $\{\sy
+a\}$, a tree matching is a path of instances, each linked from its second
+occurrence to the first occurrence of the next, and the equations
+$y_{\gamma_{i+1}} \eqd (y_{\gamma_i}, y'_{\gamma_i})$ are solved from the
+first instance onwards; but the link between the two occurrences of one
+instance asks for $y \eqd (y, y')$.
+
+The proof (Appendix~\ref{frag:app-covers}) follows the derivation of a
+clash, or of a cycle of cells, along a walk in the graph of the matching.
+Its key lemma says that the walk can be followed in a covering of the
+matching, whose instances are copies with fresh variables, and that the
+copies carry the same derivation. Copied along a walk, the instances form
+a tree, which keeps a clash. A cycle of cells needs a walk that returns to
+the instance it started from, and copying along it, once it is cut back to
+its reduced form, keeps exactly one cycle of the graph.
+
+\begin{proposition}[Fixed height]\label{frag:prop-fixed-height}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, $R$ a set of symbols, and $d \ge 0$.
+\begin{enumerate}
+\item The programme $P$ satisfies $\Hd{d}$ on $R$ exactly when every
+  tree matching has a ground unifier under which every argument on $R$ has
+  height at most $d$.
+\item Whether $P$ satisfies $\Hd{d}$ on $R$ is decidable.
+\item Testing $\Hd{0}, \Hd{1}, \Hd{2}, \dots$ in turn, alongside a search
+  through the matchings for one that is not solvable, decides \textup{(H)}
+  on every finite programme that satisfies $\UH$ or violates \textup{(H)}.
+  So this search decides \textup{(H)} on all finite programmes exactly when
+  \textup{(H)} implies $\UH$ for all of them.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_uniform_height_H.py
+
+A walk of $d + 1$ edges in a cell graph is derived along a walk in the
+graph of the matching, and copying along that walk keeps it, as no closed
+walk is needed; this gives (1). For (2), the symbols of $P$ and $\nil$ form
+a finite alphabet, and over it there are finitely many ground terms of
+height at most $d$; a tree matching with a root is summarised by the set of
+the assignments of its root instance that extend to a solution of the whole
+tree within the bound, and the finitely many summaries are computed from
+the leaves up (Appendix~\ref{frag:app-fixed}). Part (3) follows, since the
+first search halts exactly on the programmes that satisfy $\UH$, and the
+second exactly on those that violate (H).
+
+So the question splits. Whether (H) implies $\UH$ is open. Where a bound
+$d$ with (H) $\iff \Hd{d}$ can be computed from $P$, (H) is decidable. The
+fragments of Theorem~\ref{thm:fragments} are classes of programmes where
+it can. Their proofs draw on the small witnesses above, on three
+mechanisms, one in each of the next three subsections, and, for rows $5$
+and $6$, on a lemma on right factors (Appendix~\ref{frag:app-factor}); a
+fourth construction, which lets a programme compare two words, gives the
+limits of recognition (Theorem~\ref{frag:thm-limits}).
+
+% ---------------------------------------------------------------------------
+\subsection{Address pumping}\label{frag:sec-pumping}
+% ---------------------------------------------------------------------------
+
+Where does the height of a solution come from? In the counter, follow the
+argument $\sy s(y) = (\sy s, y)$ down to its variable, at address $2$, then
+the same variable at the occurrence of $\sy a^-(y)$, and from there a link
+to a partner: each round trip goes one level deeper into the solution. An
+automaton can follow subterms in this way, with the address below its
+current place kept on a stack.
+
+As in Section~\ref{sec:composition}, an \emph{address} is a word over
+$\{1, 2\}$, and $\frempty$ is the empty word; the subterm of a term $t$
+at the address $\omega$ is $t|_\omega$, with $t|_{\frempty} := t$ and
+$(t_1, t_2)|_{\iota \omega} := t_\iota|_\omega$, for $\iota \in \{1, 2\}$,
+when it exists. A \emph{place} is a pair $(r, \omega)$ of a position $r$
+on $R$ and an address $\omega$ at which $t_r|_\omega$ exists; so there are
+$\size{P}$ places.
+
+\begin{definition}[Address automaton]\label{frag:def-automaton}
+The \emph{address automaton} of $P$ on $R$ has the $2\size{P}$
+\emph{states} $(r, \omega, \frdown)$ and $(r, \omega, \frup)$, for the
+places $(r, \omega)$. A \emph{situation} is a state with an address, its
+\emph{stack}. The \emph{transitions} are, for $\iota \in \{1, 2\}$:
+\begin{leftdisplay}
+&\text{descent:} && ((r, \omega, \frdown), \iota\omega') \to ((r, \omega
+  \iota, \frdown), \omega'),\\
+&\text{ascent:} && ((r, \omega \iota, \frup), \omega') \to ((r, \omega,
+  \frup), \iota\omega'),\\
+&\text{crossing:} && ((r, \frempty, \frup), \omega') \to ((r', \frempty,
+  \frdown), \omega'),\\
+&\text{switch:} && ((r, \omega, \frdown), \omega') \to ((r', \omega'',
+  \frup), \omega'),
+\end{leftdisplay}
+where a descent asks that $t_r|_\omega$ be a pair, a crossing that $r
+\dual r'$, and a switch that $j(r) = j(r')$, that $(r, \omega) \ne (r',
+\omega'')$, and that $t_r|_\omega$ and $t_{r'}|_{\omega''}$ be one
+variable. A switch is \emph{external} when $r \ne r'$ and
+\emph{internal} when $r = r'$. A \emph{run} is a finite sequence of
+situations, each obtained from the one before by a transition; it is
+\emph{closed} when its first and last states are equal.
+\end{definition}
+
+A run reads the arguments of a matching. Its \emph{visits} are its maximal
+segments without crossings; the positions of a visit have one index. A
+matching $\Gamma$ \emph{realises} a run when each visit is given an
+instance of $\Gamma$ of its index so that each crossing, from $(r,
+\frempty, \frup)$ to $(r', \frempty, \frdown)$, follows a link of $\Gamma$
+between the occurrence of $r$ in the instance of the visit before it and
+the occurrence of $r'$ in the instance of the visit after it. Given a
+ground unifier $\theta$ of $\Gamma$, a situation $((r, \omega, \cdot),
+\omega')$ of a visit given the instance $\gamma$ \emph{denotes} the
+subterm $t_r^\gamma[\theta]|_{\omega\omega'}$, when it exists. In the
+counter, let $r_2$ and $r_3$ be the positions of $\sy a^-(y)$ and $\sy
+a^+(\sy s(y))$. The run
+\begin{leftdisplay}
+((r_2, \frempty, \frdown), \frempty) \to ((r_3, 2, \frup), \frempty) \to
+  ((r_3, \frempty, \frup), 2) \to ((r_2, \frempty, \frdown), 2)
+\end{leftdisplay}
+switches, ascends and crosses: it is closed and pushes $2$, and the
+matching that realises it is the loop of \compIII, Example ``A counter'',
+which is not solvable.
+
+\begin{lemma}[Address pumping]\label{frag:lem-pumping}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, and $R$ a set of symbols.
+\begin{enumerate}
+\item In a run realised by a matching with a ground unifier, every
+  transition keeps the denoted subterm: if one situation denotes a
+  subterm, all of them do, and they denote the same one.
+\item A run without internal switches is realised by a matching whose
+  graph is a path. A closed run of positive length without internal
+  switches is realised by a matching whose graph is a cycle, in which its
+  first and last visits have the same instance.
+\item If a run without internal switches has a situation whose stack is
+  longer, by at least $2\size{P}$, than that of an earlier situation,
+  then $P$ violates \textup{(H)} on $R$: some matching whose graph is a
+  cycle is not solvable.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) A descent or an ascent moves a letter between the place and the stack,
+and keeps the address $\omega\omega'$. A crossing follows a link, whose
+two arguments have one value. A switch stays in one instance $\gamma$ and
+moves between two places of one variable $y_\gamma$, so
+$t_r^\gamma[\theta]|_{\omega\omega'}$ and
+$t_{r'}^\gamma[\theta]|_{\omega''\omega'}$ are both
+$y_\gamma[\theta]|_{\omega'}$, if either exists.
+
+(2) In a visit, the direction changes from $\frdown$ to $\frup$ only at a
+switch, and never back, since only a crossing leads to a $\frdown$ state at
+a root. So a visit holds at most one switch, and a visit between two
+crossings holds exactly one: it enters at a position $r$, descends,
+switches and leaves at a position $r'$, with $r \ne r'$ when the switch is
+external. Give each visit a fresh instance of its index and add, for each
+crossing, the link that it follows. Each occurrence then lies in at most
+one link, so this is a matching, and its graph is a path. For a closed
+run, its first and last visits are the two halves of one visit, cut at the
+common state; give them one instance. The run has a crossing, since from a
+$\frdown$ state it cannot return to that state without one, and from an
+$\frup$ state it can only ascend; so this joined visit also holds exactly
+one switch and leaves at a position other than the one at which it enters,
+and the graph is a cycle: one instance with a link between two of its
+occurrences, two instances with two links between them, or a longer cycle.
+
+(3) Let the run have $n + 1$ situations, with stacks of lengths $\ell_0,
+\dots, \ell_n$, where $\ell_n \ge \ell_0 + 2\size{P}$; each transition
+changes the length by at most $1$. Here we take the two situations to be
+the first and the last, as the segment between them is a run. For $\ell_0
+\le \ell \le \ell_n$ let $i_\ell$ be the last $i \le n$ with $\ell_i =
+\ell$. After $i_\ell$ the stack is longer than $\ell$: a shorter stack later
+on would have to pass through length $\ell$ again to reach $\ell_n$. So
+$i_\ell$ increases with $\ell$, and from $i_\ell$ on the run never pops the
+last $\ell$ letters of the stack it had at $i_\ell$, as each transition
+pushes or pops at the front. Of the $2\size{P} + 1$ numbers $\ell_0, \dots,
+\ell_0 + 2\size{P}$, two, $\ell < \ell'$, have the same state at $i_\ell$
+and $i_{\ell'}$, say $(r, \omega, \cdot)$. The segment between them is a
+closed run of positive length that takes the stack from some $\omega'$ to
+$\zeta\omega'$, with $\zeta$ of length $\ell' - \ell \ge 1$, and never pops
+$\omega'$; so the same transitions also form a run from the stack
+$\frempty$ to the stack $\zeta$. By (2) a matching $\Gamma$ whose graph is
+a cycle realises it, with one instance $\gamma$ for its first and last
+visits. If $\Gamma$ had a ground unifier, its first situation would denote
+$t_r^\gamma[\theta]|_\omega$, which exists, and by (1) its last one would
+denote the same term, as $t_r^\gamma[\theta]|_{\omega\zeta}$: a term equal
+to one of its proper subterms, which is impossible.
+\end{proof}
+
+When no variable occurs twice in an argument on $R$, every switch is
+external, and every subterm that a matching forces into its solutions is
+reached by a run from a symbol or a pair written in $P$; then pumping is
+the only way for solutions to grow, and a clash is a run between two
+places that hold different symbols, or a symbol and a pair. This gives the
+linear row of Theorem~\ref{thm:fragments}, with $d = 2\size{P}$
+(Appendix~\ref{frag:app-linear}).
+
+% ---------------------------------------------------------------------------
+\subsection{Folding}\label{frag:sec-folding}
+% ---------------------------------------------------------------------------
+
+What changes when a variable occurs twice in one argument? Let $\sy c \ne
+\sy d$, and let
+\begin{leftdisplay}
+P := [\sy a^+((y, y))] + [\sy a^-((\sy c, y))] + [\sy a^-((y, \sy d))]
+\end{leftdisplay}
+on $\{\sy a\}$. Each instance has one literal, so each link stands alone,
+and every matching is solvable. Yet the address automaton has a run from
+the symbol $\sy c$ to the symbol $\sy d$: from $\sy c$ at address $1$ of
+the second argument, across a link to the first, down to $y$ at address
+$1$, by an internal switch to $y$ at address $2$, and across a link to the
+third argument, down to $\sy d$ (Figure~\ref{frag:fig-folding}). The run
+leaves the instance of the first clause through the occurrence by which it
+entered, and in a matching that occurrence has one link only.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[ts clause=1] (l) at (0, 0) {$\sy a^-((\sy c, y_1))$};
+  \node[ts clause=1] (m) at (4.2, 0) {$\sy a^+((y, y))$};
+  \node[ts clause=1] (r) at (8.4, 0) {$\sy a^-((y_2, \sy d))$};
+  \draw[ts link] (l.east) -- node[above, ts symbol] {$y \eqd \sy c$}
+    (m.west);
+  \draw[ts link, densely dotted] (m.east) -- node[above, ts symbol]
+    {$y \eqd \sy d$} (r.west);
+  \draw[ts arrow, densely dashed] (m.south west) to[out=-60, in=-120,
+    looseness=1.4] node[below, ts label] {internal switch, from address
+    $1$ to $2$} (m.south east);
+\end{tikzpicture}
+\caption{The run of the address automaton from $\sy c$ to $\sy d$. Its two
+crossings would need two links at the one occurrence of $\sy a^+((y,
+y))$; folding rejects, since from that occurrence they lead to positions
+of different clauses.}
+\label{frag:fig-folding}
+\end{figure}
+
+So a run with internal switches must be \emph{folded} before it means
+anything. Number its visits $1, \dots, n$ in order. A crossing from visit
+$i$ to visit $i + 1$ joins the \emph{port} $(i, r)$, the position $r$ at
+which it leaves visit $i$, to the port $(i + 1, r')$; as partners have
+opposite signs, $r \ne r'$. Folding reads only the \emph{route} of the
+run: the indices of its visits and the pairs of ports that its crossings
+join. Any such sequence is a route, whether or not a run has it: $n$
+indices, and for each $i < n$ a position $r$ of the $i$-th and a partner
+$r'$ of $r$ of the next, a word over a finite alphabet; a matching
+realises a route as it realises a run. Folding starts from a partition of
+the visits, the singletons or a coarser one that requires some visits to
+share an instance, and repeats: if a block holds visits of different
+indices, or two crossings meet one block at one position and lead to ports
+at different positions, it rejects; if two crossings meet one block at one
+position and lead to ports at one position in different blocks, it merges
+these blocks. When nothing changes, it accepts.
+
+\begin{lemma}[Folding]\label{frag:lem-folding}
+Let a route be given, with a partition of its visits. Every matching that
+realises the route, with the visits of each block given one instance,
+gives the visits of each final block of folding one instance. Folding
+accepts exactly when such a matching exists, and then the final blocks,
+one instance each, linked at the occurrences that the crossings join, form
+one. It runs in time polynomial in the length of the route.
+\end{lemma}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_folding.py
+
+\begin{proof}
+Let $\Gamma$ realise the route and give the visits of each block one
+instance. The visits of a block then have one index. If two crossings
+meet one block at the position $r$, both follow the link of the one
+occurrence of $r$ in its instance, so they lead to the same occurrence:
+the same position, in the same instance. So the merges of folding keep the
+property, by induction, and its rejections never happen. Conversely, if
+folding accepts, all the crossings that meet a final block at one
+position lead to one position of one final block, other than their own
+position, and from there back to them; so the final blocks, one instance
+each, linked at the occurrences that the crossings join, form a matching
+that realises the route. There are fewer merges than visits, and each is
+found by scanning the crossings.
+\end{proof}
+
+With folding, the failures of (H) have finite certificates, whatever the
+shape of the arguments.
+
+\begin{proposition}[Folding certificates]\label{frag:prop-certificates}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, and $R$ a set of symbols. Then $P$
+violates \textup{(H)} on $R$ exactly when the address automaton has one of
+the following runs:
+\begin{enumerate}
+\item[\textup{(A)}] a run from $((r, \omega, \frup), \frempty)$ to $((r',
+  \omega', \frdown), \frempty)$ whose route folding accepts, where
+  $t_r|_\omega$ and $t_{r'}|_{\omega'}$ are two different symbols, or a
+  symbol and a pair;
+\item[\textup{(B)}] a closed run from a situation with the stack
+  $\frempty$ to one with a nonempty stack, whose route folding accepts when
+  its first and last visits are required to share an instance.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+A run (A) forces two different labels on one subterm, by
+Lemma~\ref{frag:lem-pumping}(1), and a run (B) forces a term to equal a
+proper subterm, as in Lemma~\ref{frag:lem-pumping}(3). Conversely, an
+unsolvable matching has finitely many places and links, and its own
+automaton, whose states are the places of its instances, either joins two
+places that hold different symbols, or a symbol and a pair, or pumps; the
+proof (Appendix~\ref{frag:app-forced}) rests on a lemma that builds a
+solution from the labels that the runs force. In
+Example~\ref{frag:ex-growth}, the run from an instance of $E_1$ at address
+$\omega$, across to the first occurrence of $E_2$, by an external switch
+to address $1\omega$ of the second, across to another instance of $E_1$,
+and by an internal switch to address $2\omega$, gains the prefix $2$ at
+the clause $E_1$. It is no certificate: closing it would link one
+occurrence of $E_1$ to both occurrences of $E_2$, and folding rejects.
+
+% ---------------------------------------------------------------------------
+\subsection{Marked contexts}\label{frag:sec-marked}
+% ---------------------------------------------------------------------------
+
+What if one link imposes several equations at once? On $\{\sy b\}$, a link
+between $\sy b^+((y, y'))$ and $\sy b^-((y'', y''))$ asks for $y = y''$
+and $y' = y''$, and a path from $y$ to $y'$ crosses this one link twice.
+Arguments about single runs then lose track of which links a path may
+reuse. The third mechanism cuts a tree matching instead, and keeps on each
+link the record of what crosses it.
+
+A \emph{marking scheme} for $P$ on $R$ gives each index a finite set of
+\emph{local vertices}, copied in each of its instances, and a finite set
+of \emph{local edges} between them; and each ordered pair $(r, r')$ of
+partners a finite set of \emph{link edges}, each between two local
+vertices of $j(r)$ or $j(r')$, read on a link between occurrences of $r$
+and $r'$ with $j(r)$ on the side of $r$. Each edge has a set of allowed
+directions, each with an integer \emph{gain}. A \emph{marking} of a
+matching chooses some local edges of its instances and some link edges of
+its links, each with an allowed direction, so that at every local vertex
+at most one chosen edge leaves and at most one enters. Its \emph{gain} is
+the sum of the gains of the chosen edges in their directions. A local
+vertex is a \emph{source} when one more chosen edge leaves it than enters
+it, and a \emph{sink} in the opposite case.
+
+Let $\Gamma$ be a tree matching with a root, and let it be marked. Each
+other instance $\gamma$ has a parent, and its \emph{record} is the pair
+$(r, r')$ of the positions at which the link to its parent meets the
+parent and $\gamma$, with the chosen link edges of that link and their
+directions. Its \emph{profile} is its record with the numbers of sources
+and of sinks among the local vertices of the instances of its subtree, the
+instances of $\Gamma$ below $\gamma$ and $\gamma$ itself.
+
+\begin{lemma}[Marked contexts]\label{frag:lem-marked}
+Let $\Gamma$ be a rooted tree matching, marked with at most one source and
+at most one sink, and let $\gamma$ be an instance strictly above another,
+$\gamma'$, with the same profile; let $(r, r')$ be their common pair of
+positions and $\gamma_0$ the parent of $\gamma'$. Let $\Gamma^\circ$ be
+the subtree of $\gamma$ with the subtree of $\gamma'$ removed, and with a
+link from the occurrence of $r$ in $\gamma_0$ to the occurrence of $r'$ in
+$\gamma$; and let $\Gamma'$ be $\Gamma$ with the subtree of $\gamma$
+replaced by that of $\gamma'$, linked to the parent of $\gamma$ at $r$ and
+$r'$. Choose on each new link the edges of the common record, and keep all
+other chosen edges.
+\begin{enumerate}
+\item $\Gamma^\circ$ is a connected matching of cycle rank $1$, and
+  $\Gamma'$ is a tree matching with fewer instances.
+\item At each local vertex of $\Gamma^\circ$, as many chosen edges enter as
+  leave, and the gain of $\Gamma$ is the sum of the gains of
+  $\Gamma^\circ$ and $\Gamma'$.
+\item Each local vertex of $\Gamma'$ has the chosen edges it has in
+  $\Gamma$, in number and direction; so $\Gamma'$ is marked, with at most
+  one source and at most one sink.
+\item Let $n$ bound the number of profiles, and let $\delta$ be the
+  largest number of positions on $R$ of an index. If every such
+  $\Gamma^\circ$, for $\Gamma$ and for the tree matchings obtained from it
+  in this way, has gain $0$, then the gain of $\Gamma$ is that of a rooted
+  tree matching, marked with at most one source and at most one sink,
+  whose branches hold no two instances with one profile, and which has at
+  most $1 + \delta + \dots + \delta^n$ instances.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={ts node}]
+  \node (a0) at (0, 0) {};
+  \node[label={[ts label]left:$\gamma$}] (a1) at (0, -0.9) {};
+  \node (a2) at (0.5, -1.8) {};
+  \node[label={[ts label]left:$\gamma_0$}] (a3) at (0.5, -2.7) {};
+  \node[label={[ts label]left:$\gamma'$}] (a4) at (0.5, -3.6) {};
+  \node (b1) at (-0.6, -1.8) {};
+  \node (b2) at (1.2, -3.6) {};
+  \draw (a0) -- (a1) -- (a2) -- (a3) -- (a4);
+  \draw (a1) -- (b1);
+  \draw (a3) -- (b2);
+  \node[draw=none, ts label] at (0.3, -4.4) {$\Gamma$};
+  \node[label={[ts label]left:$\gamma$}] (c1) at (4, -0.9) {};
+  \node (c2) at (4.5, -1.8) {};
+  \node[label={[ts label]left:$\gamma_0$}] (c3) at (4.5, -2.7) {};
+  \node (d1) at (3.4, -1.8) {};
+  \node (d2) at (5.2, -3.6) {};
+  \draw (c1) -- (c2) -- (c3);
+  \draw (c1) -- (d1);
+  \draw (c3) -- (d2);
+  \draw[densely dashed] (c3) to[out=10, in=0, looseness=1.6] (c1);
+  \node[draw=none, ts label] at (4.3, -4.4) {$\Gamma^\circ$};
+  \node (e0) at (8, 0) {};
+  \node[label={[ts label]left:$\gamma'$}] (e4) at (8, -0.9) {};
+  \draw[densely dashed] (e0) -- (e4);
+  \node[draw=none, ts label] at (8, -4.4) {$\Gamma'$};
+\end{tikzpicture}
+\caption{Lemma~\ref{frag:lem-marked}. The closing $\Gamma^\circ$ keeps the
+instances from $\gamma$ down to $\gamma_0$ and links $\gamma_0$ back to
+$\gamma$; the shortening $\Gamma'$ hangs the subtree of $\gamma'$, not
+drawn, where $\gamma$ was. The new links, dashed, carry the common
+record.}
+\label{frag:fig-marked}
+\end{figure}
+
+The lemma cuts a branch between two instances with one profile into two
+pieces (Figure~\ref{frag:fig-marked}). The new links carry the common
+record, so every local vertex meets the chosen edges it met before; the
+subtrees of $\gamma$ and of $\gamma'$ hold equally many sources and sinks,
+so the closing $\Gamma^\circ$ holds none, and the gains add. Repeating the
+cut while some branch holds two instances with one profile bounds the
+depth of the tree by the number of profiles. The proof is in
+Appendix~\ref{frag:app-marked}.
+
+At a closing, the chosen edges form directed cycles, since at every vertex
+as many enter as leave, at most one of each. So the hypothesis of (4)
+holds as soon as every connected matching of cycle rank $1$ is solvable,
+if the gains are differences of heights that a solution forces, which add
+up to $0$ around a cycle, as along an equation $y \eqd t$ whose term $t$
+has all its leaves on one variable; or if the gains are nonnegative and a
+solution forbids a cycle of positive gain, as it forbids a cycle through
+an edge from a pair to its child.
+
+% ---------------------------------------------------------------------------
+\subsection{Comparing words}\label{frag:sec-pcp}
+% ---------------------------------------------------------------------------
+
+Can a programme compare two words? Two arguments can carry two words, one
+on each side of a pair, and a chain of instances can lengthen them, each
+instance wrapping or unwrapping the two sides it receives. For an address
+$\omega$ and a term $t$, let $\kappa_\omega(t)$ be $t$ placed at the
+address $\omega$ among fresh variables:
+\begin{leftdisplay}
+&\kappa_{\frempty}(t) := t, && \kappa_{1\omega}(t) := (\kappa_\omega(t),
+  y), && \kappa_{2\omega}(t) := (y, \kappa_\omega(t)),
+\end{leftdisplay}
+with a new variable $y$ at each letter. For nonempty addresses $\omega$
+and $\omega'$, the two \emph{tiles} on $\{\sy a\}$ are
+\begin{leftdisplay}
+&E^+_{\omega, \omega'} := [\sy a^-((y, y')), \sy a^+((\kappa_\omega(y),
+  \kappa_{\omega'}(y')))],\\
+&E^-_{\omega, \omega'} := [\sy a^-((\kappa_\omega(y),
+  \kappa_{\omega'}(y'))), \sy a^+((y, y'))],
+\end{leftdisplay}
+and the \emph{code} $\frcode{\omega}$ of an address replaces each letter,
+$1$ by $11$ and $2$ by $12$.
+
+\begin{lemma}[Codings]\label{frag:lem-codings}
+Let $\omega$ and $\omega'$ be addresses, and $t$ and $t'$ terms without
+the fresh variables of the contexts.
+\begin{enumerate}
+\item $\kappa_\omega(\kappa_{\omega'}(t)) = \kappa_{\omega\omega'}(t)$, up
+  to the names of the fresh variables.
+\item If neither of $\omega$ and $\omega'$ is a prefix of the other,
+  $\kappa_\omega(t) \eqd \kappa_{\omega'}(t')$ is solvable. If $\omega =
+  \omega'$, it is solvable exactly when $t \eqd t'$ is. If $\omega' =
+  \omega\zeta$, it is solvable exactly when $t \eqd \kappa_\zeta(t')$ is.
+\item If $\omega \ne \omega'$, neither of $\frcode{\omega}2$ and
+  $\frcode{\omega'}2$ is a prefix of the other.
+\item Along a path of instances of tiles $E^\pm_{\omega_1, \omega'_1},
+  \dots, E^\pm_{\omega_n, \omega'_n}$, all with the sign $+$ or all with
+  the sign $-$, each linked from its positive occurrence to the negative
+  occurrence of the next, the equations of the links say that the last
+  positive argument is $(\kappa_{\omega_n \cdots \omega_1}(y),
+  \kappa_{\omega'_n \cdots \omega'_1}(y'))$, for the variables $y, y'$ of
+  the first instance, with the sign $+$; and that the first negative
+  argument is $(\kappa_{\omega_1 \cdots \omega_n}(y), \kappa_{\omega'_1
+  \cdots \omega'_n}(y'))$, for the variables $y, y'$ of the last
+  instance, with the sign $-$.
+\item The link between the two occurrences of one instance of a tile is
+  not solvable. So every programme with a tile violates \textup{(H)}.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+Parts (1), (2) and (4) unfold the definitions: two contexts on fresh
+variables agree wherever their addresses part, and along a path of tiles
+each link fixes the variables of one instance from those of its
+neighbour. Part (3) holds because a code reads in blocks of two letters
+that begin with $1$, and (5) because the link asks for $(y, y') \eqd
+(\kappa_\omega(y), \kappa_{\omega'}(y'))$, where $\kappa_\omega(y)$
+contains $y$ properly. The proof is in Appendix~\ref{frag:app-codings}.
+
+By (2) and (3), two coded words followed by $2$ meet exactly where they are
+equal; this is how the programmes of Theorem~\ref{frag:thm-limits} compare
+the two sides of an instance of Post's correspondence problem. By (5),
+each of them violates (H): the codings decide nothing about (H) itself.
+
+% ---------------------------------------------------------------------------
+\subsection{The decidable fragments}\label{frag:sec-table}
+% ---------------------------------------------------------------------------
+
+Which programmes have a computable $d$ with (H) $\iff \Hd{d}$? A term is
+\emph{pure} when its leaves are all one variable; a variable is pure. The
+rows of Table~\ref{frag:tab-fragments} are conditions on the arguments on
+$R$:
+\begin{enumerate}
+\item each is a variable or a ground term;
+\item each is ground or $\sy a_1(\sy a_2(\cdots \sy a_n(y)))$, for symbols
+  $\sy a_i$ and $n \ge 0$;
+\item for each pair of partners, decomposing $t_r \eqd t_{r'}$, renamed
+  apart, at the pairs on both sides, and dropping the equations between
+  equal ground terms, leaves only equations between two variables, or
+  between a variable and a ground term;
+\item each is linear;
+\item each is ground or pure;
+\item each has at most one variable, which may occur several times;
+\item for each pair of partners, a principal unifier of $t_r \eqd t_{r'}$,
+  renamed apart, in solved form (no variable that it binds occurs in its
+  values) binds each such variable to a ground term or to a pure term;
+  this does not depend on the unifier chosen, as two principal unifiers
+  differ by a renaming (\compI, Lemma ``Principal unifiers'');
+\item $P$ is stable after $k$ rounds, for a given $k$;
+\item within each index, the arguments on $R$ have the same set of
+  variables.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+ & fragment & $d$ with (H) $\iff \Hd{d}$ & deciding (H) \\
+\midrule
+1 & variables or ground terms & $h$ & $O(\lvert\pos\rvert^3)$ operations\\
+2 & unary symbols & $2\size{P}$ & polynomial time\\
+3 & flat partners & $2h$ & exponential time\\
+  & \quad and linear & $2h$ & polynomial time\\
+4 & linear & $2\size{P}$ & polynomial time\\
+5 & pure & $h\,(2\lvert\pos\rvert\,(2h+1)+1)$ & polynomial time\\
+6 & one variable & $d_6(P)$ & decidable\\
+7 & monadic unifiers & $d_7(P)$ & decidable\\
+8 & stable after $k$ rounds & $d_8(P, k)$ & decidable\\
+9 & same variables & $d_9(P)$ & decidable\\
+\bottomrule
+\end{tabular}
+\caption{The decidable fragments of Theorem~\ref{thm:fragments}, with $h
+:= \hgt(P)$. Row 1 counts operations once equal ground terms are
+identified. Row 2 is the case of row 4 in which every argument is ground
+or unary, and takes its bound. The bounds of rows 6 to 9 are explicit
+functions of $P$, and of $k$, given with their proofs.}
+\label{frag:tab-fragments}
+\end{table}
+
+\begin{theorem}[Decidable fragments]\label{thm:fragments}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, and $R$ a set of symbols such that $P$
+lies in one of the fragments of Table~\ref{frag:tab-fragments}. Then $P$
+satisfies \textup{(H)} on $R$ exactly when it satisfies $\Hd{d}$ for the
+$d$ of its row, and whether it does is decided within the cost of its row,
+measured in the size of $P$. Whether $P$ lies in one of the rows $1$ to
+$7$ and $9$ is decidable, and so is whether it is stable after $k$ rounds,
+for each given $k$.
+\end{theorem}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py
+
+The proofs are in Appendix~\ref{app:proofs-fragments}, row by row. In row
+1, the equations of a matching join variables and ground terms, and (H)
+fails exactly when a graph on $2\lvert\pos\rvert$ vertices joins two
+different ground arguments. In row 3, after decomposition the same holds
+with ground subterms; a clash, the only failure, lifts to a tree
+(Proposition~\ref{frag:prop-low-rank}), and summaries of trees by
+partitions of their root variables and ground terms decide (H). Rows 2 and
+4 rest on address pumping: every forced subterm is reached by a run
+without internal switches, so under (H) its depth is less than
+$2\size{P}$, and the obstructions of Lemma~\ref{frag:lem-pumping}(3) and
+of Proposition~\ref{frag:prop-certificates}(A) are found by a saturation
+of the runs between empty stacks. Row 5 rests on unique factorisation: a
+pure term other than a variable factors uniquely into pure terms that
+admit no further factor, and a ground term uniquely into such factors
+applied to a ground term that admits none; replacing the factors by new
+unary symbols turns $P$ into a programme of row 2 whose matchings are
+solvable exactly when those of $P$ are. Row 6 runs address pumping on
+words of such factors, and bounds the values that two different factors
+can share. Rows 7 and 8 rest on marked contexts: in row 7 heights add up
+along the equations that the unifiers leave, and in row 8 the rounds bound
+the addresses that a walk through the cells needs, so that each such walk
+is marked in a tree and shortened. Row 9 rests on address pumping again:
+the arguments at one position of an index are read off those at another,
+and under (H) with addresses of bounded length, so that the equations of
+every matching fall into one finite set, which bounds their least
+solutions.
+
+The bounds of rows 1 to 5 are polynomial in the size of $P$; for rows 6
+to 9 the bounds are explicit, and we claim no complexity bound. In row 8,
+being stable after $k$ rounds is a property of all tree matchings, decided
+by translating it into monadic second-order logic on finite trees
+(Appendix~\ref{frag:app-rounds}). The procedures of this section were also
+run on small programmes; Appendix~\ref{app:checks} lists these checks,
+which support the proofs and replace none.
+
+Row 9 contains the programmes in which, in each index with two or more
+positions on $R$, the arguments on $R$ have the same leaves, counted with
+multiplicity. There the turns between the positions of an index are
+elements of Thompson's group $V$, and a theorem of R\"over explains the
+finiteness that the proof of row 9 obtains directly
+(Appendix~\ref{frag:app-tables}).
+
+% ---------------------------------------------------------------------------
+\subsection{Reductions}\label{frag:sec-reductions}
+% ---------------------------------------------------------------------------
+
+What can be done outside the table? Two reductions shrink the question. A
+\emph{partner set} is a symmetric set of pairs of partners; a matching
+\emph{for} it is one whose links join occurrences of pairs in it, and (H)
+and $\Hd{d}$ for it are defined as before.
+Proposition~\ref{frag:prop-fixed-height} and the linear row of
+Theorem~\ref{thm:fragments} hold for partner sets, with the same proofs,
+which only follow links that are allowed.
+
+Split the partner relation into an \emph{inner} partner set $\mathcal{I}$
+and the \emph{outer} rest. The inner links of a matching form
+\emph{components}; the \emph{exposed} occurrences of a component are its
+occurrences without an inner link whose position has an outer partner.
+Solving the inner equations of a component by a principal unifier, and
+applying it to the exposed arguments, gives a \emph{decoration}, a clause
+whose occurrences keep their original positions; two exposed occurrences
+of decorations may be linked when their original positions are outer
+partners.
+
+\begin{proposition}[Contraction]\label{frag:prop-contraction}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, $R$ a set of symbols, and $\mathcal{I}$
+an inner partner set.
+\begin{enumerate}
+\item Whether the components of the matchings of $P$ have bounded size is
+  decidable. If they do, then either a component, or a link between the
+  exposed occurrences of two components, is not solvable, and $P$ violates
+  \textup{(H)} on $R$; or $P$ satisfies \textup{(H)} on $R$ exactly when
+  the programme of the decorations of the finitely many components does,
+  for the outer pairs. If moreover the exposed arguments of the
+  decorations are linear, then (H) is decidable, and $P$ satisfies it
+  exactly when it satisfies $\Hd{d}$, for a $d$ computed from $P$.
+\item Let $P$ satisfy $\Hd{d}$ for $\mathcal{I}$, and let the exposed
+  arguments of every tree component be linear after its unifier. Then
+  whether $P$ satisfies \textup{(H)} on $R$ is decidable, and $P$
+  satisfies it exactly when it satisfies $\Hd{d +
+  2\size{P^{\mathrm{dec}}}}$, where $P^{\mathrm{dec}}$ is the finite
+  programme of the decorations of tree components with one or two exposed
+  occurrences.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_gadgets.py, check_H_marked.py
+
+Part (1) applies when the components are bounded, which a graph test on
+the positions decides; part (2) allows unbounded components, and keeps of
+each only what one or two of its exposed occurrences can see, a finite
+set of decorations under $\Hd{d}$ for $\mathcal{I}$. Neither needs the
+whole of $P$ to be linear: in $[\sy a^-((y, y)), \sy a^+((y, y))]$, a link
+outside $\mathcal{I}$ would expose a nonlinear argument, so every link
+must be inner, and then the components are chains and cycles of any
+length, which (2) handles. Proposition~\ref{frag:prop-certificates} gives
+a third reduction, of failures to finite certificates, and the rounds give
+a fourth.
+
+\begin{proposition}[Rounds]\label{frag:prop-rounds}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, $R$ a set of symbols, and $k \ge 0$. If
+$P$ satisfies $\Hd{k}$ on $R$, it is stable after $k$ rounds, and then
+$\equiv_k$ is the relation $\sim$ of every matching. If $P$ satisfies
+\textup{(H)} on $R$, it satisfies $\UH$ exactly when it is stable after
+some number of rounds.
+\end{proposition}
+% status: by hand, proof in the paper
+
+If a matching has a ground unifier whose arguments have height at most
+$k$, two related nodes are joined by a chain of links and of moves between
+pairs and their children along which the unifier keeps one value; as
+every value has height at most $k$, the chain never climbs more than $k$
+levels above its ends, and $k$ rounds relate them
+(Appendix~\ref{frag:app-contraction}); this is the first part. With row 8
+of Theorem~\ref{thm:fragments}, the second follows. So under (H), $\UH$
+asks whether the rounds are bounded, and whether (H) implies $\UH$ asks
+whether (H) bounds them.
+
+% ---------------------------------------------------------------------------
+\subsection{Limits}\label{frag:sec-limits}
+% ---------------------------------------------------------------------------
+
+Where does recognition fail? Not, so far, at (H) itself: we know no
+programme that satisfies (H) and violates $\UH$, and no proof that (H) is
+undecidable. What fails are natural relaxations of (H), and questions that
+a proof of decidability might hope to settle on the way. A \emph{rational
+term} is a possibly infinite term with finitely many different subterms; a
+matching has a \emph{rational unifier} when some substitution by rational
+terms solves it. By Lemma~\ref{frag:lem-cells} and its proof, read with
+rational values, a matching has a rational unifier exactly when it has no
+clash. Post's correspondence problem asks, for a finite list of pairs
+$(\omega_i, \omega'_i)$ of nonempty words over $\{1, 2\}$, whether
+$\omega_{i_1} \cdots \omega_{i_n} = \omega'_{i_1} \cdots \omega'_{i_n}$ for
+some $n \ge 1$ and indices $i_1, \dots, i_n$; it is undecidable
+\cite{Post1946}, in the form stated by \cite[Theorem~3.1]{Finkel2011}. Its
+\emph{infinite} version asks for an infinite sequence of indices along
+which the two infinite words agree, and it is undecidable too
+\cite{Ruohonen1985,Gire1986}, in the form stated by
+\cite[Theorem~3.2]{Finkel2011}.
+
+\begin{theorem}[Limits of recognition]\label{frag:thm-limits}
+Let $R = \{\sy a\}$. Each of the following questions about a finite
+programme $P$ over the infinite set of symbols of \compIII, whatever its
+weights, whose clauses have at most two literals, is undecidable; each
+concerns a variant of \textup{(H)}, not \textup{(H)} itself.
+\begin{enumerate}
+\item Whether every tree matching of $P$ is solvable; and whether every
+  matching of $P$ has a rational unifier. All the programmes of the
+  reduction violate \textup{(H)}, and no computable function of $P$ bounds
+  the size of a smallest tree matching that is not solvable, when there is
+  one.
+\item Whether every tree matching of $P$ is solvable, even when no symbol
+  occurs in the arguments, so that every matching has a rational unifier
+  and the tree matchings that are not solvable are those whose cell graphs
+  have a cycle. All the programmes of the reduction violate \textup{(H)}.
+\item Whether a given context-free set of routes contains one that folding
+  accepts, even for one fixed programme that satisfies $\Hd{1}$, whose
+  routes that folding accepts do not form a context-free language. For a
+  regular set of routes this is decidable, for every finite programme, and
+  so it is when the first and last visits of the route must share an
+  instance.
+\item Whether $P$ is stable after some number of rounds, even when every
+  tree matching of $P$ is solvable and every matching has a rational
+  unifier; and no computable function of $P$ bounds the least such number
+  of rounds, when there is one. All the programmes of the reduction
+  violate \textup{(H)}.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_pcp.py, check_H_occurs_pcp.py, check_H_trace_languages.py, check_H_stabilization.py
+
+The reductions of (1), (2) and (4) use tiles
+(Lemma~\ref{frag:lem-codings}), one for each pair of words. For (1), the
+tiles $E^-$ of the coded words lie between a start $[\sy a^+((y, y))]$ and
+an end $[\sy a^-((\kappa_2(\sy c), \kappa_2(\sy d)))]$ with $\sy c \ne \sy
+d$; a path from the start to the end asks for
+$\kappa_{\frcode{\upsilon}2}(\sy c) \eqd \kappa_{\frcode{\upsilon'}2}(\sy
+d)$, where $\upsilon$ and $\upsilon'$ are the words that its tiles spell, a
+clash exactly when they are equal, and every matching of tiles alone has
+the rational unifier that sends every variable to the term $t_\infty =
+(t_\infty, t_\infty)$. For (2), the tiles $E^+$ of the coded words, a
+start $[\sy a^+((\kappa_2((y, y)), \kappa_2(y)))]$ and the end $[\sy
+a^-((y, y))]$ turn the same comparison into $(y, y) \eqd y$, a failure of
+the occurs check. For (4), the tiles $E^+$ of the plain words and the end
+$[\sy a^-((y, y))]$, without a start: a path of tiles that ends at the end
+first becomes stable after $1 + n$ rounds, where $n$ is the length of the
+longest common prefix of the words that it spells, or after $2 + n$ rounds
+when both words go on past it; so the rounds are bounded exactly when
+these common prefixes are, which by K\"onig's lemma is when the infinite
+problem has no solution. Part (3) uses folding: in the fixed programme, a
+route that goes out along a chain of instances and comes back must come
+back along the same chain, so folding compares a word with its reverse,
+and three passes force $A^nB^nC^n$; context-free constraints then capture
+the emptiness of the intersection of two context-free languages
+\cite{BarHillelPerlesShamir1961}, while regular ones are checked on trees
+of instances in monadic second-order logic
+\cite{ThatcherWright1968,Doner1970}.
+
+% ---------------------------------------------------------------------------
+\subsection{What was learned}\label{frag:sec-learned}
+% ---------------------------------------------------------------------------
+
+Recognition rests on three mechanisms and meets two obstacles. Address
+pumping turns the growth of solutions into the stack of an automaton;
+folding turns a run into a matching, or shows that none exists; marked
+contexts cut a tree of instances where two instances look alike. In each
+fragment of Theorem~\ref{thm:fragments}, these mechanisms, helped in rows
+5 and 6 by the factorisation into right factors, or in rows 1 and 3 a
+direct look at the equations, bound the height of the solutions by a
+number $d$ computed from the programme, and from $k$ in row 8; there (H)
+becomes $\Hd{d}$.
+
+One obstacle is whether (H) implies $\UH$; by
+Proposition~\ref{frag:prop-fixed-height} a proof would decide (H) for
+every finite programme, and by Theorem~\ref{frag:thm-limits}(4) it would
+have to use that the matchings that are not trees are solvable, since the
+solvable tree matchings and the rational unifiers do not bound the rounds.
+The other is the reach of the mechanisms. Marked contexts handle partner
+unifiers that bind variables to ground terms or to terms with all their
+leaves on one variable (row 7), and reading the arguments of an index off
+one another handles indices whose arguments have the same variables (row
+9); unifiers that bind a variable to any other term, with one variable and
+symbols among its leaves or with several variables, and arguments of one
+index with different sets of variables, are beyond these proofs.
+
+Sections~\ref{sec:deciding} and~\ref{sec:fragments} priced single verdicts
+and the hypothesis under which they are computed. A type is fixed by many
+tests at once; Section~\ref{sec:types} asks how many it needs.
