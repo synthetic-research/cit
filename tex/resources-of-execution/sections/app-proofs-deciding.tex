@@ -88,13 +88,13 @@ vertex by vertex, with a counter up to the number of vertices; so
 $\prob{Exist}_0$ is in $\cc{NL}$. Reachability in a directed graph is
 $\cc{NL}$-complete under logspace reductions
 \cite[Thm~4.18]{AroraBarak2009}. Given a graph with $n$ vertices and two
-vertices $v$ and $v'$, take a symbol $\sy n_{v_1, e}$ for every vertex
-$v_1$ and every $e < n$, the rules $[\sy a^-(\sy n_{v_1, e}), \sy a^+(\sy
-n_{v_2, e+1})]$ for $e < n - 1$ and for every edge $v_1 \to v_2$ and every
-$v_2 = v_1$, and the rule $[\sy a^-(\sy n_{v', n-1}), \sy a^+(\sy n_{v,
-0})]$. Every closed walk uses the last rule, since the others raise $e$;
-so a word is solvable exactly when $v'$ is reachable from $v$ in at most $n
-- 1$ steps, that is, at all.
+vertices $v$ and $v'$, take a symbol $\sy{node}_{v_1, e}$ for every vertex
+$v_1$ and every $e < n$, the rules $[\sy a^-(\sy{node}_{v_1, e}), \sy
+a^+(\sy{node}_{v_2, e+1})]$ for $e < n - 1$ and for every edge $v_1 \to
+v_2$ and every $v_2 = v_1$, and the rule $[\sy a^-(\sy{node}_{v', n-1}),
+\sy a^+(\sy{node}_{v, 0})]$. Every closed walk uses the last rule, since
+the others raise $e$; so the programme has a solvable word exactly when
+$v'$ is reachable from $v$ in at most $n - 1$ steps, that is, at all.
 
 \emph{Step 2 (membership in $\cc{PL}$).} By
 Proposition~\ref{auto:prop:ground} and Theorem~\ref{thm:spectral}, $\mval
@@ -112,7 +112,8 @@ integer matrix has a positive determinant, which is in $\cc{PL}$
 under such reductions \cite[Cor.~10]{AllenderOgihara1996}. By
 Fact~\ref{dec:reductions}(2) and Step~1, $\prob{GoI}_0$ is the
 intersection of $\prob{Fin}_0$ with a problem in $\cc{NL}$, and $\cc{NL}
-\subseteq \cc{PL}$ \cite[Thm~8]{AllenderOgihara1996}.
+\subseteq \cc{PL}$ \cite[Thm~8]{AllenderOgihara1996}; so $\prob{GoI}_0$ is
+in $\cc{PL}$, which is closed under intersection by the same corollary.
 
 \emph{Step 3 ($\cc{PL}$-hardness).} Let a problem in $\cc{PL}$ be decided
 by a probabilistic machine in logarithmic space and polynomial time
@@ -277,14 +278,15 @@ $i$ as $\mathrm{op}_{i,1}, \dots, \mathrm{op}_{i, n_i}$. The control
 states are $o_0$, the pairs $\langle i, e \rangle$ with $0 \le e < n_i$,
 and the triples $\langle i, e, g \rangle$ with $1 \le e \le n_i$ and $g \in
 \decBs$; put $\langle i, n_i \rangle := o_0$. The \emph{stack tree} has
-the stacks of $K_1$ and a root $\diamond$; the children of $\diamond$ are
+the stacks of $K_1$ and a root $\diamond$, the empty stack of
+Section~\ref{sec:deciding}; the children of $\diamond$ are
 the stacks $(g;)$, and the children of a stack with $k < h$ frames are the
 stacks with one more frame on top. The vertices of the micro graph are the
 pairs $(o, v)$ of a control state $o$ and a vertex $v$ of the stack tree,
 and its edges are:
 \begin{itemize}
-\item from $(o_0, v)$ to $(\langle i, 0 \rangle, v)$, with the weight
-  $w_i$;
+\item from $(o_0, v)$ to $(\langle i, 0 \rangle, v)$, for every stack $v$
+  of $K_1$, with the weight $w_i$;
 \item from $(\langle i, e - 1 \rangle, v)$ to $(\langle i, e \rangle,
   v')$, with the weight $1$, when $\mathrm{op}_{i,e}$ sends $v$ to $v'$ by
   removing or adding a frame;
@@ -460,11 +462,12 @@ for $0$.
 \begin{proof}[Proof of Lemma~\ref{dec:sign-filter}]
 We move every value towards $\pm 1$ without changing its sign, and then
 compare a sum with $n - 1$. If $n = 0$, output a program for $1$.
-Otherwise let every given program have at most $d$ operations. Each
-operation at most squares or doubles the largest absolute value so far,
-so $|\eta_j| \le 2^{2^d}$, and $\xi_j := 2\eta_j - 1$ is an odd integer
-with $1 \le |\xi_j| \le \Lambda_{d+1}$, where $\Lambda_i := 2^{2^i}$; and
-$\eta_j > 0$ exactly when $\xi_j > 0$. For $i \ge 1$ let
+Otherwise let every given program have at most $d$ operations, and put
+$\Lambda_i := 2^{2^i}$. Each operation at most squares or doubles the
+largest absolute value so far, which starts at $1$, so by induction on $d$,
+$|\eta_j| \le \Lambda_d/2$. So $\xi_j := 2\eta_j - 1$ is an odd integer
+with $1 \le |\xi_j| \le \Lambda_d + 1 \le \Lambda_{d+1}$, and $\eta_j > 0$
+exactly when $\xi_j > 0$. For $i \ge 1$ let
 \begin{leftdisplay}
 \varphi_i(\xi) := \frac12 \Bigl(\frac{\xi}{\Lambda_{i-1}} +
   \frac{\Lambda_{i-1}}{\xi}\Bigr), \qquad
@@ -500,7 +503,8 @@ size.
 
 \subsubsection{Circuits as rules}
 
-A \emph{circuit} is a list of gates $1, \dots, d$: gate $i$ is a constant,
+A \emph{circuit} is a list of gates $1, \dots, d$, with $d \ge 1$: gate
+$i$ is a constant,
 a nonnegative rational number, or the sum, the average or the product of
 two gates $i', i'' < i$. Its value $\decval(i)$ is computed in the evident
 way, and gate $d$ is its output. The \emph{level} of a gate is
@@ -636,8 +640,9 @@ induction, $\eta_j^\pm \le 2^{2^j - 1}$.
 that $\lambda_0 = 1/2$ and $\lambda_e = \lambda_{e-1}^2/2$, and
 $\tilde\eta^\pm_{j,e} := \lambda_e\eta_j^\pm$ for $1 \le j \le e \le d$.
 These numbers lie in $[0, 1/2]$, since $\lambda_e 2^{2^j - 1} \le
-2^{-2^e}$. For $e \ge 2$ they satisfy, with $\operatorname{avg}(\xi,
-\xi') := (\xi + \xi')/2$:
+2^{-2^e}$. They satisfy, with $\operatorname{avg}(\xi, \xi') := (\xi +
+\xi')/2$, where the first three cases arise only for $e \ge 2$, as the
+line $1$ is a constant:
 \begin{itemize}
 \item for $j < e$, $\tilde\eta^\pm_{j,e} = \lambda_{e-1}
   \operatorname{avg}(\tilde\eta^\pm_{j,e-1}, 0)$;

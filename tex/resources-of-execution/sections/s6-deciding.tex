@@ -507,9 +507,10 @@ gives a closed walk whose terms have canonical stacks. The proof is in
 Appendix~\ref{app:proofs-deciding}.
 
 \paragraph{Elimination.} A macro moves up to $2h$ frames at once. Split it
-into \emph{micro steps}, each of which pushes or pops one frame, or changes
-the base by way of the empty stack, through fresh control states, with the
-rule's weight on the first step and the weight $1$ on the others. The
+into \emph{micro steps} through fresh control states: a first step that
+chooses the rule, with its weight, and then steps of weight $1$, each of
+which pushes or pops one frame, or changes the base by way of the empty
+stack. The
 vertices of the \emph{micro graph} are the pairs of a control state and a
 stack or the empty stack, and every cycle passes through the control state
 $o_0$ that separates two macros. Cutting a closed micro walk at its visits
