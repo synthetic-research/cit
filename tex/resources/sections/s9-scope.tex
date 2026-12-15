@@ -471,17 +471,13 @@ what an observation of \compIII\ sees.
   (Section~\ref{sec:focus}).
 \end{itemize}
 
-\paragraph{The cost of deciding.}
-\begin{itemize}
-\item \emph{The complexity of $\cc{PosSLP}$.} $\cc{PosSLP}$ lies in the
-  counting hierarchy; is it in $\cc{P}$? By Theorem~\ref{thm:posslp}, a
-  polynomial algorithm for weighted finiteness with at most one variable
-  per rule would give one for $\cc{PosSLP}$, and conversely.
-\item \emph{One weight for all rules.} Is $\prob{Fin}_1$ still
-  $\cc{PosSLP}$-hard when all the rules of a programme have one weight and
-  no rule occurs twice? The reduction behind Theorem~\ref{thm:posslp}
-  gives its rules several weights.
-\end{itemize}
+\paragraph{The cost of deciding.} \emph{The complexity of
+$\cc{PosSLP}$.} $\cc{PosSLP}$ lies in the counting hierarchy; is it in
+$\cc{P}$? By Theorem~\ref{thm:posslp}, a polynomial algorithm for
+weighted finiteness with at most one variable per rule would give one for
+$\cc{PosSLP}$, and conversely. The first implication holds already for
+programmes without repeated rules, all of whose rules have the weight
+$\frac12$ (Proposition~\ref{dec:one-weight}).
 
 \paragraph{Recognising decidable fragments.} The first problem is the
 question ``Deciding (H)'' of \compIII, which Section~\ref{sec:fragments}
