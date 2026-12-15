@@ -72,7 +72,7 @@ section as follows.
   programmes of balanced rules of rank at most $k$, over pairs and
   constants, with nonnegative rational weights written in binary; the size
   of an input counts the explicit syntax of its terms and the bits of its
-  identifiers (Definition~\ref{def:problems}). Each class in
+  identifiers and of its weights (Definition~\ref{def:problems}). Each class in
   Theorem~\ref{thm:table} is meant under the reductions stated there. The
   rank problems give every clause of a programme the same weight, one over
   twice the number of clauses, so that its execution on its hidden symbols
@@ -80,8 +80,8 @@ section as follows.
   is the same at $\Ffin$, $\FGoI$, $\Fone$ and $\Fe$, and can differ at
   $\Fset$ (Theorem~\ref{thm:rank-complexity}). The
   exact complexity of $\cc{PosSLP}$ is unknown, so
-  Theorem~\ref{thm:posslp} says that weighted finiteness with one variable
-  per rule is in $\cc{P}$ exactly when $\cc{PosSLP}$ is.
+  Theorem~\ref{thm:posslp} says that weighted finiteness with at most one
+  variable per rule is in $\cc{P}$ exactly when $\cc{PosSLP}$ is.
 \item \emph{Recognising decidable fragments} (Section~\ref{sec:fragments}).
   Condition (H) of \PaperIII, with its terms and partners: matchings are
   partial, pairs inside one instance are allowed, and the height that $\Hd{d}$
@@ -113,8 +113,9 @@ $\FGoI$ and $\Fone$; the erasure maps, the transport to all the tests of
 closure in Theorem~\ref{thm:caps}, the symbolic automaton, the rationality
 of the zeta function and the comparison with $1$ are proved by hand.
 Sections~\ref{sec:deciding} to~\ref{sec:types} are proved by hand;
-Section~\ref{sec:deciding} uses the pruning step of
-Lemma~\ref{lem:pruning}, which is in Lean. The
+Section~\ref{sec:deciding} uses the truncation of
+Lemma~\ref{lem:truncation} and the pruning of Lemma~\ref{lem:pruning},
+which are partly in Lean. The
 computed checks of Appendix~\ref{app:checks} run the constructions of
 Sections~\ref{sec:composition}, \ref{sec:deciding}
 and~\ref{sec:fragments} on finitely many cases. They support the proofs
@@ -429,6 +430,6 @@ and~\ref{sec:deciding}.
   test bases is open (Section~\ref{types:sec-finite}).
 \item \emph{The complexity of $\cc{PosSLP}$.} $\cc{PosSLP}$ lies in the
   counting hierarchy; is it in $\cc{P}$? By Theorem~\ref{thm:posslp}, a
-  polynomial algorithm for weighted finiteness with one variable per rule
-  would give one for $\cc{PosSLP}$, and conversely.
+  polynomial algorithm for weighted finiteness with at most one variable
+  per rule would give one for $\cc{PosSLP}$, and conversely.
 \end{itemize}

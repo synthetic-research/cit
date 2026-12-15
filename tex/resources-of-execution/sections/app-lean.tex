@@ -150,7 +150,13 @@ Declaration and file & Statement, and scope\\
   whose sides have at most $m$ nodes, at most two variable occurrences
   and the same occurrences, the pruned instances of its two sides are
   instances of them by one substitution. \emph{Scope:} no balance of
-  depths is needed.\\[2pt]
+  depths is needed.\\
+\leandecl{prune\_\allowbreak no\_\allowbreak incomparable}\newline
+  \leanfile{TranscendentalSyntax/\allowbreak Terms/\allowbreak
+  ProtectedSize:68}
+  & After pruning, any two forks of a term lie on one chain from the
+  root (Lemma~\ref{lem:pruning}(2)). \emph{Scope:} for either value of
+  the flag that records a fork outside the current subtree.\\[2pt]
 \multicolumn{2}{@{}l}{\emph{Section~\ref{sec:focus},
   \nameref{sec:focus}}}\\*[2pt]
 \leandecl{support\_\allowbreak commutes}\newline
