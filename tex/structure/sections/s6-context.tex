@@ -194,9 +194,7 @@ $[\sy c^+]$ is linked to either instance of $[\sy c^-]$:
   r\bigl(([\sy c^+] + [\sy c^-])_{\Sym}\bigr) &= \emptyconf.
 \end{leftdisplay}
 The last two executions have the same plain residuals but not the same
-counts. The library checks these two under structural maximality, and that
-completeness accepts the same interactions when every literal has a
-partner.
+counts.
 \end{example}
 % status: Lean Examples.Three.listing, Examples.Pair.oneClass, for
 % structural maximality, with EveryLiteralHasPartner.accepted_iff for
@@ -218,8 +216,7 @@ classes, and so has that of $[\sy b^+(x), \sy b^-(x)]$ on $\sy b$, under
 either completion, whose classes are, as in that example, the cycles of
 links, one of each length, each solvable, its equations identifying the
 variables of its instances: $r([\sy b^+(x), \sy b^-(x)]_{\sy b}) =
-\emptyconf + \emptyconf + \cdots$. The library proves that there are
-infinitely many classes, with the single plain residual $\emptyconf$.
+\emptyconf + \emptyconf + \cdots$.
 \end{remark}
 % status: partly Lean: the infinitely many classes and the single plain
 % residual, Examples.Loop.not_finiteClasses,
@@ -436,10 +433,7 @@ links on $B \setminus A$, so $\rigpub{A}{B}$ makes it the identity.
 Conversely, a plain \emph{probe}, with one clause $[\opp{e_t}]$ for each
 position $t$ of a residual whose label is a literal on $B \setminus A$,
 $e_t$ being the value there and $\opp{e_t}$ the same literal with its sign
-changed, makes a moved position visible. For $A \subseteq B$ and programmes
-whose groups are trivial, the library proves (1), (2) with the counts from
-injectivity over every residual, and the sufficiency of $\rigpub{A}{B}$
-with its tree and finite cases.
+changed, makes a moved position visible.
 
 In Example~\ref{ex:forgetting-twice}, $\rigpub{\{\sy b\}}{\{\sy e\}}$
 fails for $X$, since the rotation of $\delta_2$ exchanges its two unlinked
@@ -449,30 +443,26 @@ not necessary, and witness symmetry is necessary for forgetting the groups
 to change counts, but not sufficient (Remarks~\ref{rem:rig-not-necessary}
 and~\ref{rem:counting-obstruction}). For a plain module $P$ with private
 symbols $H$, read with $A = H$, $B = \Sym$ and plain contexts $W$, the
-theorem says that forgetting the groups of $P_H$ keeps the counts beside
-every plain context exactly when every automorphism of every class of
-$\Int_H(P)$ fixes its unlinked occurrences whose labels are public
-literals, in particular when $\Int_H(P)$ has finitely many classes
+theorem says that the comparison is injective beside every plain context
+exactly when every automorphism of every class of $\Int_H(P)$ fixes its
+unlinked occurrences whose labels are public literals, and that forgetting
+the groups of $P_H$ then keeps the counts beside every plain context, in
+particular when $\Int_H(P)$ has finitely many classes
 (Corollary~\ref{cor:modules-counts}). With the groups forgotten, the laws
 of Corollary~\ref{cor:laws} hold on sets, and on counts under rigidity
 (Corollary~\ref{cor:forgetting-laws}).
 
 \paragraph{Weights.}\label{sec:weights}
-Forgetting the groups loses counts. Does it lose weights?
-
-\begin{example}[Executing twice, in weight]\label{ex:weights-twice}
-In Example~\ref{ex:forgetting-twice}, forget the group of the class of each
+Forgetting the groups loses counts. Does it lose weights? In
+Example~\ref{ex:forgetting-twice}, forget the group of the class of each
 cycle $\delta_k$ in $X_{\sy b}$, but divide the weight of its clause by
-$k$, the order of that group. Over $[\sy a, \sy d]$, the two classes of the
-second stage, on $\sy e$, have trivial groups and weigh $1/2$ each, in total
-$1$, the weight of the one class of $X_{\{\sy b, \sy e\}}$, whose group is
-trivial. Over $[\sy a, \sy a, \sy d]$, the three classes of the second
-stage weigh $1/3$ each, in total $1$ again, the weight of the one direct
-class, whose group is trivial. So the weights agree over these residuals,
-although the counts differ.
-\end{example}
-
-This is no accident. If a finite group $G$ acts on a finite set $S$, the
+$k$, the order of that group. The second stage, on $\sy e$, has two classes
+over $[\sy a, \sy d]$, each with a trivial group and the weight $1/2$
+(Proposition~\ref{prop:hierarchy}(2)), and three over
+$[\sy a, \sy a, \sy d]$, each with a trivial group and the weight $1/3$:
+in total $1$ both times, the weight of the one direct class, whose group is
+trivial. The weights agree although the counts differ, and this is no
+accident. If a finite group $G$ acts on a finite set $S$, the
 classes of the groupoid with the objects $S$ and the morphisms
 $g \colon s \to gs$ are the orbits, with the stabilisers as automorphism
 groups, and by the orbit--stabiliser theorem
@@ -566,15 +556,14 @@ an index above each of its instances, and their groupoid weights add up to
 that of $\bar\Gamma$.
 \end{proof}
 
-For $A \subseteq B$ and programmes whose groups are trivial, the library
-proves (3). So execution keeps one structure at three levels: the residuals
+So execution keeps one structure at three levels: the residuals
 (Corollary~\ref{cor:sets}); the groupoid of interactions, up to
 equivalence, when each residual clause carries the automorphism group of
 its class (Theorem~\ref{thm:staging}); and the cardinality of that
 groupoid, which the groupoid weights compute from the orders of the groups
-alone. In Example~\ref{ex:weights-twice}, the first stage with the divided
-weights is $Y'$, and (3) says that its second stage has the weights of
-$X_{\{\sy b, \sy e\}}$ over every residual. The laws of composition
+alone. In Proposition~\ref{prop:hierarchy}(2), the first stage with the
+divided weights is $Y'$, and (3) says that its second stage has the
+weights of $X_{\{\sy b, \sy e\}}$ over every residual. The laws of composition
 therefore hold in weight with no rigidity hypothesis, for the
 representation that keeps only the orders of the groups, with
 $X \simeq^H_\mu Z$ the equality of weights beside every context free of
@@ -674,7 +663,7 @@ finite, or equal to $1$. On sets the two tests do not change either
 
 So the three observations need different parts of the groups. Residuals
 need none of them; weights need their orders, and nothing more; counts need
-more than the orders, since in Example~\ref{ex:weights-twice} the second
+more than the orders, since in Proposition~\ref{prop:hierarchy}(2) the second
 stage has two classes over $[\sy a, \sy d]$ where $X_{\{\sy b, \sy e\}}$
 has one. These are statements of adequacy: they say what a first stage
 may keep. What does a context actually see? For weights, the answer turns
@@ -1529,9 +1518,9 @@ $W$, as the context; and $X$ and $X'$ present the same series
 The obstruction is not a failure of composition. Framed fibres compose:
 for each shape $b$ of $F$, the morphisms of $\Ext_F(X)$ over
 $\mathrm{id}_b$ are families of morphisms of $X$, one at each leaf, each
-moving a frame; so the classes of the objects over $b$ are the families of
-elements of the framed fibres $F_X(\polin(u))$, $u \in \Lf_b$, all degrees
-together, and the framed fibre of $\Ext_F(X)$ at $K$ is, as a set with an
+moving a frame; so the objects over $b$, up to the morphisms over
+$\mathrm{id}_b$, are the families of elements of the framed fibres
+$F_X(\polin(u))$, $u \in \Lf_b$, all degrees together, and the framed fibre of $\Ext_F(X)$ at $K$ is, as a set with an
 action of $\Aut_{\Rc}(K)$, the disjoint union over the classes of shapes
 of the quotients
 \begin{leftdisplay}
@@ -1813,21 +1802,15 @@ coherently (Theorem~\ref{thm:staging}, Proposition~\ref{prop:coherence});
 with the groups forgotten, it iterates on sets, and on counts under
 rigidity (Corollary~\ref{cor:forgetting-laws}), and the order of two stages
 can change counts (Example~\ref{ex:forgetting-twice}). For counts less than
-the groups suffices: the character, and characters compose over any number
-of stages beside contexts finite in each degree
-(Corollary~\ref{cor:factoring}). How little suffices is known only in part,
-and every claim of minimality carries its scope. That the character with
-labels forgotten is exactly what contexts see through counts is proved
-only under completeness, on one-sided literal families
-(Theorem~\ref{thm:full-counts}), and on one clause with interchangeable
-positions (Theorem~\ref{thm:wheels}); with plain terms as values, contexts
-see less (Remark~\ref{rem:terms}). That the masked weight series with
-labels forgotten is exactly what contexts see through weights is proved
-only under completeness, for locally finite residual programmes with
-literal values (Theorem~\ref{thm:full-weights}); under structural
-maximality it is known on saturated programmes
+the groups suffices: characters compose over any number of stages beside
+contexts finite in each degree (Corollary~\ref{cor:factoring}). What
+contexts see is known only within the scopes of the full abstraction
+theorems above: with plain terms as values, contexts see less than the
+character (Remark~\ref{rem:terms}), and under structural maximality the
+weights are known exactly only on saturated programmes
 (Proposition~\ref{context:prop-sm-weights}). Whether the data of each row
-is the least that suffices is open (Section~\ref{sec:conclusion}).
+is the least that suffices is open in general
+(Section~\ref{sec:conclusion}).
 
 The sources feed back another representation, the plain residual
 programme $r(X_A)$, which keeps the values alone, one clause for each
