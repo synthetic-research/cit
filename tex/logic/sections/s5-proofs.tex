@@ -1,4 +1,487 @@
 % Part C writes this file.
-\section{Proofs as uniform points}\label{sec:proofs}
+% ===========================================================================
+\section{Proofs as uniform points}\label{sec:proofs}\label{sec:nets}
+% ===========================================================================
 
-To be written.
+\providecommand{\Fpow}{\mathcal{F}_{\mathrm{pow}}}
+
+A proof of a formula should give a point of its type in every
+interpretation of its atoms. Is every series that is a point in every
+interpretation the series of a proof? Take the formula $\alpha^* \tm
+\alpha$, whose only proof is an axiom. Its series is the wire
+\begin{leftdisplay}
+&w := [\sy a_1^-(y), \sy a_2^+(y)]
+\end{leftdisplay}
+from the leaf $\alpha^*$, with the symbol $\sy a_1$, to the leaf $\alpha$,
+with the symbol $\sy a_2$. Other series behave like proofs. At
+$\Ffin$, the series $w + \emptyconf$ is a point of the type of $\alpha^*
+\tm \alpha$ in every interpretation by \intv\ or by \tgt\ types. At
+$\Fone$, so is $[\sy a_1^-(y), \sy a_2^+(y), \nil]$, the wire with a plain
+term. At $\Fe$, let
+\begin{leftdisplay}
+&D := (\alpha \tp \alpha^*) \tp (\beta \tp \beta^*);
+\end{leftdisplay}
+then every series on the interface of $D^* \tm D$, the empty series
+included, is a point of its type in every interpretation by \tgt\ types.
+The first and the third of these come from the way the focus treats the
+scalars, the series without literals: $\Ffin$ accepts $s + \emptyconf$
+whenever it accepts $s$, and $\Fe$ accepts only scalars with bounded
+coefficients, which leaves a map from a \tgt\ type to itself no room to
+carry a scalar. The second comes from what the focus forgets: a test
+cannot see a plain term through the augmentation. Which foci, then, let
+the types single out the proofs, and which kind of type does it?
+
+\paragraph{Formulas and proofs.}
+A \emph{formula} is built from atoms $\alpha, \beta, \dots$ and their duals
+$\alpha^*, \beta^*, \dots$ with $\tp$ and $\tm$, without units; duals of
+formulas are given by the De Morgan laws, and a \emph{sequent}, a list of
+formulas taken up to order, is the par of its formulas. The proofs of
+multiplicative linear logic are built by the rules
+\begin{leftdisplay}
+&\dfrac{}{\vdash \alpha^*, \alpha}\ \text{(axiom)}
+  &&\dfrac{\vdash \Gamma, G \qquad \vdash \Delta, H}{\vdash \Gamma,
+  \Delta, G \tp H}\ \text{(tensor)}\\[1ex]
+&\dfrac{\vdash \Gamma, G, H}{\vdash \Gamma, G \tm H}\ \text{(par)}
+  &&\dfrac{\vdash \Gamma \qquad \vdash \Delta}{\vdash \Gamma, \Delta}\
+  \text{(mix)}
+\end{leftdisplay}
+where the mix rule is used only where we say so. The \emph{leaves} of a
+formula are the occurrences of atoms and duals in it, and its interface has
+a symbol $\sy a_i$ for each leaf $i$, with the sign $+$ if the leaf is an
+atom and $-$ if it is a dual. Each axiom of a proof pairs a leaf $\alpha$
+of its conclusion with a leaf $\alpha^*$.
+
+\label{def:nets}A \emph{linking} of a formula pairs each leaf $\alpha$ with
+a leaf $\alpha^*$ of the same atom, and its series is the sum of the wires
+$[\sy a_i^+(y), \sy a_j^-(y)]$ of its pairs. A \emph{switching graph} of
+the linking is the syntax tree of the formula, with the edge to one of the
+two premises of each par removed, and an edge for each pair. The linking
+is a \emph{proof net} when every switching graph is a tree, and a
+\emph{mix net} when every switching graph is a forest
+(Figure~\ref{fig:proof-net}). By Danos and Regnier's theorem the proof
+nets are the linkings given by proofs \cite{DanosRegnier1989},
+\cite[Thm.~22]{AcclavioMaieli2020}, and by Fleury and Retor\'e's theorem
+the mix nets are those given by proofs with the mix rule
+\cite{FleuryRetore1994}. Retor\'e proves it with acyclicity stated for the
+cycles that use at most one premise of each par, which are the cycles of
+the switching graphs \cite[Def.~3.9, Prop.~3.10 and Thm.~4.2]{Retore1993}.
+So the question ``which series are proofs?'' asks which series are the
+series of proof nets. The wire $w$ is the series of the only linking of
+$\alpha^* \tm \alpha$, and Figure~\ref{fig:traps}(a) shows a linking that
+is not a mix net.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \node[ts node] (r) at (0, 1.9) {$\tm$};
+  \node[ts node] (p) at (-1.5, 0.95) {$\tm$};
+  \node[ts node] (t) at (1.5, 0.95) {$\tp$};
+  \node (l1) at (-2.1, 0) {$\alpha^*$};
+  \node (l2) at (-0.9, 0) {$\beta^*$};
+  \node (l3) at (0.9, 0) {$\alpha$};
+  \node (l4) at (2.1, 0) {$\beta$};
+  \draw (r) -- (p);
+  \draw[densely dotted] (r) -- (t);
+  \draw (p) -- (l1);
+  \draw[densely dotted] (p) -- (l2);
+  \draw (t) -- (l3);
+  \draw (t) -- (l4);
+  \draw[ts wire] (l1.south) to[out=-60, in=-120] (l3.south);
+  \draw[ts wire] (l2.south) to[out=-60, in=-120] (l4.south);
+\end{tikzpicture}
+\caption{The proof net of $(\alpha^* \tm \beta^*) \tm (\alpha \tp
+\beta)$, with leaves $1$ to $4$ from the left; its series is $[\sy
+a_3^+(y), \sy a_1^-(y)] + [\sy a_4^+(y), \sy a_2^-(y)]$. The switching
+graph that removes the two dotted premise edges is a path, hence a tree,
+and so are the other three.}
+\label{fig:proof-net}
+\end{figure}
+
+\paragraph{Uniform points.}
+A proof gives a point in every interpretation; we ask the converse of the
+series that do.
+
+\begin{definition}[Uniform points]\label{def:uniform}
+Fix a focus and one of the three kinds: \compat, \intv\ or \tgt\ types.
+An \emph{interpretation} assigns to each atom a type of this kind on the
+interface $\{\sy a\}$ with the sign $+$. A leaf $\alpha$ then stands for
+the type of $\alpha$, and a leaf $\alpha^*$ for its dual, with $\sy a$
+relabelled to the symbol of the leaf; a formula stands for the type that
+the connectives of this kind build from its leaves. A \emph{uniform point}
+of a formula is a series that is a point of its type in every
+interpretation.
+\end{definition}
+
+\begin{proposition}[Uniform points of intervals]\label{prop:uniform}
+Fix a focus.
+\begin{enumerate}
+\item For \intv\ types, and for \tgt\ types, the uniform points of a
+  formula form a closed predicate. So if $u$ is a uniform point and
+  $\pol\eqto{u} \le \pol\eqto{u'}$, then $u'$ is a uniform point.
+\item Every uniform point for \intv\ types is a uniform point for \tgt\
+  types. For $\alpha^* \tm \beta$, with $\alpha \ne \beta$, and for
+  $\alpha^* \tm \alpha$, the two kinds have the same uniform points.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) In each interpretation, the formula stands for an \intv\ type, whose
+points form a closed predicate; the uniform points are their meet over all
+interpretations, which is closed (Lemma~\ref{lem:polars}). If $K$ is
+closed and $K(u)$, then $\pol(K) \le \pol\eqto{u} \le \pol\eqto{u'}$, so
+$u'$ satisfies $\cl\eqto{u'} \le \cl(K) = K$. (2) An interpretation by
+\tgt\ types is one by \intv\ types, with the same type for the formula,
+as the inclusion of the \tgt\ types into the \intv\ types preserves the
+connectives (Theorem~\ref{thm:interval-formulas}(3)). Conversely, let $f$
+be a uniform point of $\alpha^* \tm \beta$ for \tgt\ types, and let $A =
+\ival{U}{U'}$ and $B = \ival{V}{V'}$ interpret $\alpha$ and $\beta$, with
+$B = A$ if $\beta = \alpha$. The ends $\ival{U}{U}$, $\ival{U'}{U'}$,
+$\ival{V}{V}$ and $\ival{V'}{V'}$ are \tgt, so $f$ is a point of
+$(\lowf A)^* \tm \lowf B$ and of $(\upf A)^* \tm \upf B$; hence $f \circ U
+\le V$ and $f \circ U' \le V'$, which make it a point of $A^* \tm B$
+(Theorem~\ref{thm:interval-formulas}(2)).
+\end{proof}
+
+\begin{lemma}[Proof nets are uniform]\label{lem:nets-uniform}
+At every focus, the series of a proof net of a formula is a uniform point
+for \intv\ types, hence for \tgt\ types. If $\foc$ accepts sums,
+accepting $s + s'$ whenever it accepts $s$ and $s'$, as $\Ffin$, $\FGoI$
+and $\Fset$ do, so is the series of a mix net.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{app:nets-uniform}) follows a proof of the
+formula: an axiom gives a wire, a point of $A^* \tm A$, as the points of
+$A^* \tm B$ are the maps $A \to B$ (Theorem~\ref{thm:interval-formulas});
+a tensor rule tensors two maps; and the sum of two points that the mix
+rule forms passes the tests of the par when $\foc$ accepts sums.
+
+\paragraph{Absorbed scalars.}
+Why is $w + \emptyconf$ a uniform point at $\Ffin$? A test $x$ meets it
+in $x \circ w + \emptyconf$, as adding a scalar to a point adds it to every
+outcome (Lemma~\ref{interfaces:lem-scalars}), and $\Ffin$ accepts this
+scalar whenever it accepts $x \circ w$: it absorbs $\emptyconf$. Recall
+that a focus $\foc$ \emph{absorbs} a scalar $c$ when $\foc(s + c)$
+whenever $\foc(s)$, and that $\operatorname{Stab}(\foc)$ is the predicate
+of the scalars that $\foc$ absorbs (Definition~\ref{def:absorbed}).
+
+\begin{proposition}[Absorbed scalars act on uniform points]\label{prop:absorbed-act}
+Let $\foc$ absorb a scalar $c$. With \intv\ types and with \tgt\ types,
+$u + c$ is a uniform point of a formula whenever $u$ is one.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $U = \pol(X)$ be a closed predicate on the points of an interface.
+For a point $u$ that satisfies $U$ and a test $x$ that satisfies $X$,
+\begin{leftdisplay}
+&x \circ (u + c) = x \circ u + c,
+\end{leftdisplay}
+which $\foc$ accepts, as it accepts $x \circ u$; so $u + c$ satisfies $U$.
+The uniform points of a formula form a closed predicate
+(Proposition~\ref{prop:uniform}(1)).
+\end{proof}
+
+If $c \ne \zs$, the series $u + c$ is not the series of a linking, which
+has no clause without literals. So \intv\ and \tgt\ types can single out
+the proofs only at a focus that absorbs no scalar other than $\zs$. In
+these two kinds the unit of the tensor is $\unitp =
+\ival{\operatorname{Stab}(\foc)}{\operatorname{Stab}(\foc)}$
+(Proposition~\ref{prop:units}), so its maps to itself are the scalars $t$
+such that $t + c$ is absorbed whenever $c$ is, which are the absorbed
+scalars, as $\zs$ is absorbed and a sum of absorbed scalars is absorbed. The condition says that the unit has a single map to
+itself. Two families of foci fail it. $\Ffin$, $\FGoI$ and $\Fset$ absorb
+$\emptyconf$: adding it raises a finite augmentation, or a finite nonzero
+coefficient of $\emptyconf$, by $1$, and turns $\lambda \emptyconf$ into
+$(\lambda + 1) \emptyconf$. And if whether $\foc$ accepts a scalar depends
+only on its coefficients at the configurations of a finite set, then one
+of the configurations $[\nil]$, $[\nil, \nil]$, \dots, which have no
+literals, lies outside the set, and $\foc$ absorbs it.
+
+\paragraph{Plain terms.}
+At a focus that reads only the augmentation, a test cannot see a plain
+term.
+
+\begin{theorem}[Plain terms]\label{thm:plain-terms}\label{rem:plain-terms}
+Let the focus be determined by the augmentation
+(Section~\ref{sec:measurement}), as $\Ffin$ and $\Fone$ are. With \intv\
+types and with \tgt\ types, for every formula that has a proof net, the
+series of a proof net with a plain term, such as $\nil$, added to one of
+its wires is a uniform point, and it is not the series of a linking. So
+neither kind characterises the proofs at such a focus.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $u'$ be obtained from a point $u$ by adding a plain term to the
+configuration of one index of a programme that presents $u$, and compute
+$x \circ u$ with this programme, as rule (X1) allows
+(Lemma~\ref{lem:at-one}). The instances of the changed index keep their
+literals, so the interactions before and after the change correspond,
+with the same links, equations, weights and automorphisms; only residuals
+change, and the augmentation of an execution does not depend on them. So
+$\aug(x \circ u') = \aug(x \circ u)$ for every test $x$, and
+$\pol\eqto{u} = \pol\eqto{u'}$. The series of a proof net is a uniform
+point (Lemma~\ref{lem:nets-uniform}), so the series with the plain term
+is one (Proposition~\ref{prop:uniform}(1)). A wire has no plain term.
+\end{proof}
+
+At $\Ffin$, $\FGoI$ and $\Fset$, other changes keep every test that a
+point passes, though the changed point can pass more.
+
+\begin{proposition}[Uniform points that are not linkings]\label{prop:beyond-linkings}
+With \intv\ types and with \tgt\ types, at $\Ffin$, $\FGoI$ and $\Fset$,
+$u + \emptyconf$ is a uniform point of a formula whenever $u$ is one, for
+instance $w + \emptyconf$ of $\alpha^* \tm \alpha$. Other uniform points
+of $\alpha^* \tm \alpha$ are $\zs$ and $\lambda w$, for $0 < \lambda <
+1$, at $\Ffin$, and $2w$ and $w$ plus an instance of it at $\Fset$. None
+of these series is the series of a linking.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The first sentence is Proposition~\ref{prop:absorbed-act}, as these foci
+absorb $\emptyconf$, with the uniform point $w$
+(Lemma~\ref{lem:nets-uniform}). For the others, by
+Proposition~\ref{prop:uniform}(1), it suffices that each passes every
+test $x$ that $w$ passes. At $\Ffin$, lowering the coefficients of a point
+lowers those of $x \circ u$, by rule (X1), and so keeps the augmentation
+finite. At $\Fset$, orthogonality depends only on the residuals of the
+accepted interactions of clauses with nonzero weights. Changing nonzero
+weights keeps them; an interaction that uses an instance of a clause is an
+instance of one that uses the clause, so adding instances of clauses adds
+only instances of residuals, and $\emptyconf$ is its own only instance.
+Finally, the series of a linking is a sum of wires, and that of the only
+linking of $\alpha^* \tm \alpha$ is $w$.
+\end{proof}
+
+The following theorem collects what the kinds recover at the five foci.
+All its parts but~(2) use tests built from the switchings of formulas,
+and Table~\ref{tab:recovers} sums it up.
+
+\begin{theorem}[Proved below]\label{thm:later}
+\leavevmode
+\begin{enumerate}
+\item\proofsitemlabel{thm:linkings} At $\Ffin$, $\FGoI$ and $\Fset$, with
+  \tgt\ types, the series of a linking is a uniform point exactly when the
+  linking is a mix net.
+\item At every focus $\foc \le \Fone$, such as $\Fone$ and $\Fe$, with
+  \tgt\ types, every series on the interface of $D^* \tm D$ is a uniform
+  point.
+\item\proofsitemlabel{thm:slack-proofs} At every focus that accepts
+  $\emptyconf$, with \compat\ types, the uniform points of a formula are
+  exactly the series of its proof nets.
+\item\proofsitemlabel{thm:closed-proofs} At $\Fe$, with \intv\ types, the
+  uniform points of a formula are exactly the series of its proof nets.
+\item\proofsitemlabel{prop:tensors-of-atoms} At $\Fone$, with \tgt\
+  types, let $\Gamma := \alpha_1^*, \dots, \alpha_n^*, \beta_1 \tp \dots
+  \tp \beta_m$, with $n, m \ge 1$, atoms $\alpha_i$ and $\beta_j$, and any
+  brackets. A series without plain terms is a uniform point of $\Gamma$
+  exactly when it is the series of a proof net of $\Gamma$.
+\item At $\Fe$, with \tgt\ types, the same holds for every series, plain
+  terms allowed.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Part~(1) is proved in Section~\ref{sec:linkings}, (2) below, (3) in
+Section~\ref{sec:slack-proofs}, (4) in Section~\ref{sec:closed-proofs} as
+a case of Theorem~\ref{thm:closed-wire}, and (5) and~(6) in
+Section~\ref{sec:finite-tests}.
+
+\paragraph{The empty focus and the collapse.}
+Why is every series a uniform point of $D^* \tm D$ at $\Fe$? The answer
+lies in the scalars again, and it is clearest at the focus that accepts
+nothing: there no type has both a point and a test, and $D$ loses its
+points in every kind.
+
+\begin{proposition}[The empty focus]\label{proofs:prop:empty-focus}
+Let $\foc$ accept no scalar. In each of the three kinds and in every
+interpretation, $D$ has no point, and every series on the interface of
+$D^* \tm D$ is a uniform point.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+A point and a test of one type would meet in a scalar that $\foc$
+accepts. So each type has no point or no test. In the \compat\ kind, the
+points of $A \ctp A^*$ are the sums of a point and a test of $A$, and
+there are none. In the \intv\ and \tgt\ kinds, both ends of $A \tp A^*$
+are joins of predicates $\cl(K + \pol(K'))$, where $K \le K'$ are ends of
+$A = \ival{U}{U'}$ (Theorem~\ref{thm:interval-formulas}(1)); a point $k$
+satisfying $K$ and a test $y$ satisfying $\pol(K')$ would meet in an
+accepted scalar, as $K(k)$ gives $K'(k)$, so the sums are none again, and
+$\cl(\false) = \false$, as $\foc$ rejects $s_\infty$
+(Proposition~\ref{prop:closed-scalars}). So $A \tp A^*$ has no point, and
+neither has $D$, a tensor with this factor. In the \intv\ and \tgt\ kinds
+$D$ is therefore $\ival{\false}{\false} = \mathrm{L}(R_D)$, where $R_D$ is
+its interface. In the \compat\ kind its tests are the maps from $A \ctp
+A^*$, which has no point, to the dual of $B \ctp B^*$, whose tests are the
+points of $B \ctp B^*$, of which there are none; so every series is a
+test, and $D = \mathrm{L}(R_D)$ again. Every morphism $R_D \to R_D$ is a
+map $\mathrm{L}(R_D) \to D$ (Theorem~\ref{thm:adjoints}), and the maps $D
+\to D$ are the points of $D^* \tm D$ (Proposition~\ref{prop:compatible-maps},
+Theorem~\ref{thm:interval-formulas}).
+\end{proof}
+
+At a focus that accepts some scalar, $D$ loses its points or its tests
+through the maps of its atoms. Recall that the \emph{literal-free part}
+$\lfree(\sigma)$ of a series $\sigma$ is the sum of its clauses without
+literals, with their weights (Section~\ref{sec:interfaces}). A \tgt\ type
+is \emph{degenerate} when it has no point or no test; a map $f \colon A
+\to A$ is \emph{lossless} when $\lfree(f) = \zs$, and \emph{lossy}
+otherwise; and $A$ is \emph{lossless} when every map $A \to A$ is
+lossless. A degenerate type is not lossless, as $\mathrm{id} + \emptyconf$
+is then a map. Recall also that a focus is \emph{bounded} when, for every
+configuration $E$ without literals, the coefficients $s(E)$ of the scalars
+$s$ that it accepts have a finite supremum $M_E$
+(Proposition~\ref{prop:classes}).
+
+\begin{theorem}[The collapse theorem]\label{thm:collapse}
+Let $\foc$ be a focus that absorbs no scalar other than $\zs$ and accepts
+some scalar other than $\zs$. Consider \tgt\ types.
+\begin{enumerate}
+\item In every interpretation in which $\alpha$ or $\beta$ stands for a
+  degenerate or a lossless type, $D$ has no point or no test, and every
+  series on the interface of $D^* \tm D$ is a point of its type.
+\item If $\foc$ is bounded, every \tgt\ type is degenerate or lossless, and
+  every series on the interface of $D^* \tm D$ is a uniform point.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The hypotheses of~(2) hold at every bounded focus that accepts a scalar
+other than $\zs$: if it absorbed $c$ and accepted $s$, it would accept the
+scalars $s + nc$, for $n \ge 1$, and so $c = \zs$
+(Proposition~\ref{prop:classes}). The proof
+(Appendix~\ref{proofs:app-opening}) rests on two facts about scalars: a
+test $x$ meets $u + s$, for a point $u$ and a scalar $s$, in $x \circ u +
+s$, and it meets the scalar $s$ itself, read as a point, in $s +
+\lfree(x)$ (Lemma~\ref{interfaces:lem-scalars}). The tests of $A \tp A^*$
+are the maps $A \to A$, so if $A$ is lossless, every accepted scalar is a
+point of $A \tp A^*$. For a test $\zeta$ of $D$ and a point $p$ of $B \tp
+B^*$, the points $s + p$ of $D$, for the accepted scalars $s$, then make
+$\zeta \circ p$ an absorbed scalar, so $\zeta \circ p = \zs$. But if $B$
+is lossless, an accepted $s \ne \zs$ is a point $p$ of $B \tp B^*$, and if
+a map $f$ of $B$ is lossy, $p := f \circ v + y$, for a point $v$ and a
+test $y$ of $B$, carries the scalar $\lfree(f) \ne \zs$; either way
+$\zeta \circ p \ne \zs$, as weights are nonnegative, so $D$ has no test.
+At a bounded focus, a map $f \colon A \to A$, a point $u$ and a test $x$
+give the accepted scalars $x \circ f^n \circ u$, which carry $n$ times
+$\lfree(f)$; so $\lfree(f) = \zs$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:later}(2)]
+A focus $\foc \le \Fone$ accepts only scalars of augmentation $1$, so it is
+bounded, with $M_E \le 1$, and it does not accept $\zs$. If it accepts no
+scalar, Proposition~\ref{proofs:prop:empty-focus} applies, and otherwise
+Theorem~\ref{thm:collapse}(2).
+\end{proof}
+
+At a focus that is not bounded, a nondegenerate atom can be lossy. Take
+$\foc_+ := \{n \emptyconf : n \ge 1\} \cup \{[\nil]\}$, which is neither
+bounded nor absorbing (Proposition~\ref{prop:classes}). Let $u := [\sy a^+(y)] + \emptyconf$ and $A :=
+\ival{\cl\eqto{u}}{\cl\eqto{u}}$. A test $x$ of $A$ meets $u$ in $x \circ
+[\sy a^+(y)] + \emptyconf$, which is not $[\nil]$, so it is $n
+\emptyconf$ for some $n \ge 1$; it meets $u + \emptyconf$ in $(n + 1)
+\emptyconf$. So the lossy series $w + \emptyconf$, relabelled, sends $u$
+to the point $u + \emptyconf$ of $A$, and, by transfer
+(Lemma~\ref{lem:transfer}), it sends $\cl\eqto{u}$ into $\cl\eqto{u +
+\emptyconf} \le \cl\eqto{u}$: it is a map $A \to A$. The interpretations
+that Theorem~\ref{thm:collapse} leaves open are those in which both atoms
+are lossy and not degenerate, and in them the scalars still decide one
+family of series.
+
+\begin{lemma}[Shifted identities]\label{proofs:lem:shifted}
+Fix a focus and an interpretation of $\alpha$ and $\beta$ by \tgt\ types
+$A$ and $B$, and let $\pi$ be the series of the proof net of $D^* \tm D$
+that pairs each leaf of $D^*$ with the leaf of $D$ that it dualises. For
+a scalar $c$, the series $\pi + c$ is a point of $D^* \tm D$ exactly when
+\begin{leftdisplay}
+&\foc\bigl(z \circ (u + x + v + y) + c\bigr)
+\end{leftdisplay}
+for every test $z$ of $D$, all points $u$ of $A$ and $v$ of $B$, and all
+tests $x$ of $A$ and $y$ of $B$, relabelled to the leaves of $D$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The series $\pi$ is the identity of the interface of $D$, relabelled, so
+$\pi + c$ is a point of $D^* \tm D$ when it is a map $D \to D$
+(Theorem~\ref{thm:interval-formulas}(2)), that is, as $D$ is \tgt, when it
+sends the points of $D$ to points of $D$ (Theorem~\ref{thm:intervals}(4)).
+By stability (Proposition~\ref{prop:lattice}), the points of $D$ are the
+closure of the sums $g = u + x + v + y$, so by transfer
+(Lemma~\ref{lem:transfer}) it suffices, and it is necessary, that $\pi +
+c$ sends each $g$ to a point. It sends $g$ to $g + c$, and a test $z$ of
+$D$ meets $g + c$ in $z \circ g + c$.
+\end{proof}
+
+At $\foc_+$, with $c = n \emptyconf$ for an integer $n \ge 1$, the scalar
+$s + c$ lies in $\foc_+$ for every $s$ in $\foc_+$ other than $[\nil]$.
+So in a \tgt\ interpretation $\pi + n \emptyconf$ is a point of $D^* \tm
+D$ exactly when no test of $D$ meets a sum $u + x + v + y$ in $[\nil]$;
+the condition is the same for every $n \ge 1$.
+
+\paragraph{Comparing the kinds.}
+Interval types escape the collapse at $\Fe$ (Theorem~\ref{thm:later}(4)).
+What they need for it shows in the morphisms that carry the lower end of
+an atom into its upper end. For an \intv\ type $\ival{U}{U'}$ on $R$, a
+\emph{half map} is a morphism $h \colon R \to R$ with $h \circ U \le U'$;
+it is \emph{lossy} when $\lfree(h) \ne \zs$. The half maps of a \tgt\
+type are its maps to itself (Theorem~\ref{thm:intervals}(4)).
+
+\begin{corollary}[Comparing the kinds]\label{cor:compare}
+\leavevmode
+\begin{enumerate}
+\item At $\Ffin$, $\FGoI$ and $\Fset$, with \intv\ types, the series of a
+  linking is a uniform point exactly when the linking is a mix net.
+\item At $\Fe$, the inclusion of Proposition~\ref{prop:uniform}(2) is
+  strict: $\zs$ is a uniform point of $D^* \tm D$ for \tgt\ types, and not
+  for \intv\ types.
+\item At $\Fe$, with \tgt\ types, the uniform points of $\alpha^* \tm
+  \alpha$ are exactly $w$, and $\alpha^* \tm \beta$ has none. So at $\Fe$
+  \tgt\ types characterise the proofs of $\alpha^* \tm \alpha$, though not
+  those of $D^* \tm D$.
+\item Let $\foc$ be bounded and accept a scalar other than $\zs$, as
+  $\Fone$ and $\Fe$ do. In every interpretation by \intv\ types in which
+  $\zs$ is not a point of $D^* \tm D$, some atom stands for a type that
+  is not \tgt\ and has a lossy half map. So every family of
+  interpretations by \intv\ types whose common points of $D^* \tm D$ are
+  exactly the series of its proof nets has such an atom.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}[Proof of (1) to~(3)]
+(1) A linking that is not a mix net gives no uniform point for \tgt\
+types, by Theorem~\ref{thm:later}(1), hence none for \intv\ types
+(Proposition~\ref{prop:uniform}(2)); a mix net gives one, by
+Lemma~\ref{lem:nets-uniform}. (2) By Theorem~\ref{thm:later}(2) and~(4),
+as $\zs$ is not the series of a proof net. (3) By
+Theorem~\ref{thm:later}(4), the uniform points of $\alpha^* \tm \alpha$
+for \intv\ types are $w$ alone, and $\alpha^* \tm \beta$ has none, having
+no linking; Proposition~\ref{prop:uniform}(2) transfers this to \tgt\
+types. The rest is Theorem~\ref{thm:later}(2).
+\end{proof}
+
+The proof of~(4) (Appendix~\ref{proofs:app-opening}) reads the tests of
+the lower end of $A \tp A^*$ as the half maps of $A$, so that a scalar $s$
+satisfies this end exactly when $\foc(s + \lfree(h))$ for every half map
+$h$. If neither atom has a lossy half map, the sums $s + s'$ of two
+accepted scalars satisfy the lower end of $D$, and a test $z$ of this end
+would meet them in $\lfree(z) + s + s'$. But no scalar $t$ has $\foc(t + s
++ s')$ for all accepted $s$ and $s'$: $t + s$ would be absorbed, hence
+$\zs$, for every accepted $s$, and $\foc$ accepts a scalar other than
+$\zs$. So both ends of $D$ are $\true$, and $\zs$ is a map $D \to D$. A
+\tgt\ atom with a lossy half map has a lossy map, so it is degenerate, by
+Theorem~\ref{thm:collapse}(2), and then $D$ has no point. For instance, at
+$\Fe$ the interval $\ival{\cl\eqto{u}}{\pol\eqto{x}}$ of
+Example~\ref{ex:interval}, with $u = [\sy a^+(y)]$ and $x = [\sy a^-(y)]$,
+has the lossy half map $h := \frac12 w + \frac12 \emptyconf$, relabelled:
+by transfer it suffices that $h \circ u$ passes $x$, and
+\begin{leftdisplay}
+&h \circ u = \tfrac12 u + \tfrac12 \emptyconf, \qquad x \circ h \circ u =
+  \tfrac12 \emptyconf + \tfrac12 \emptyconf = \emptyconf,
+\end{leftdisplay}
+and $\lfree(h) = \frac12 \emptyconf$.

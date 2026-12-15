@@ -1,4 +1,200 @@
 % Part C writes this file.
-\subsection{Proofs for Section~\ref{sec:proofs}}\label{app:proofs-proofs}
+% ===========================================================================
+\subsection{Proofs for Section~\ref{sec:proofs}}\label{app:proofs-proofs}\label{proofs:app-proofs}
+% ===========================================================================
 
-To be written.
+\subsubsection{Proof of Lemma~\ref{lem:nets-uniform}}\label{app:nets-uniform}
+
+By Danos and Regnier's theorem \cite{DanosRegnier1989},
+\cite[Thm.~22]{AcclavioMaieli2020}, a proof net of a formula is the
+linking given by the axioms of a proof of it, and by Fleury and
+Retor\'e's theorem \cite{FleuryRetore1994}, \cite[Thm.~4.2]{Retore1993}, a
+mix net is given by a proof with the mix rule. Fix an interpretation by
+\intv\ types. For a sequent $\Gamma = G_1, \dots, G_k$, write also $\Gamma$
+for the type $G_1 \tm \dots \tm G_k$, with any brackets, which change it
+only by relabelling. We show, by induction on the proof, that for every
+sequent $\Gamma$ of the proof, the sum of the wires of the axioms above
+$\Gamma$ is a point of $\Gamma$.
+\begin{itemize}
+\item \emph{Axiom} $\alpha^*, \alpha$, with $\alpha$ interpreted by $A$.
+  The wire is $\mathrm{id}_{\{\sy a\}}$, relabelled, a map $A \to A$,
+  hence a point of $A^* \tm A$ (Theorem~\ref{thm:interval-formulas}(2)).
+\item \emph{Par}, from $\Gamma, G, H$ to $\Gamma, G \tm H$: the type does
+  not change.
+\item \emph{Tensor}, from $\Gamma, G$ and $\Delta, H$ to $\Gamma, \Delta,
+  G \tp H$, with the series $u$ and $v$. If $\Gamma$ and $\Delta$ are not
+  empty, $u$ is a point of $\Gamma \tm G$, that is, a map $\Gamma^* \to
+  G$, and $v$ is a map $\Delta^* \to H$
+  (Theorem~\ref{thm:interval-formulas}(2)). So $u + v = u \otimes v$ is a
+  map $\Gamma^* \tp \Delta^* \to G \tp H$
+  (Theorem~\ref{thm:interval-formulas}(3)), that is, a point of $\Gamma
+  \tm \Delta \tm (G \tp H)$, up to relabelling. If $\Gamma$ is empty, $u$
+  is a point of $G$, that is, a map $\unitp \to G$
+  (Theorem~\ref{thm:interval-formulas}(3)), and $\unitp \tp \Delta^* =
+  \Delta^*$, so $u + v$ is a map $\Delta^* \to G \tp H$; likewise if
+  $\Delta$ is empty. If both are empty, $u + v$ satisfies $U_G + U_H$,
+  where $U_G$ and $U_H$ are the points of $G$ and $H$, hence the points
+  $U_G \tp U_H$ of $G \tp H$.
+\item \emph{Mix}, from $\Gamma$ and $\Delta$ to $\Gamma, \Delta$, with
+  $\Gamma = \ival{U}{U'}$, $\Delta = \ival{V}{V'}$, and points $u$ and $v$
+  with $U(u)$ and $V(v)$. By Theorem~\ref{thm:interval-formulas}(1), the
+  points of $\Gamma \tm \Delta$ are the series that pass every test $x +
+  y$ with $\pol(U)(x)$ and $\pol(V')(y)$, or with $\pol(U')(x)$ and
+  $\pol(V)(y)$. For each such test, $\foc$ accepts $x \circ u$ and $y
+  \circ v$, as $\pol(U') \le \pol(U)$ and $\pol(V') \le \pol(V)$; and by
+  independent parts $(x + y) \circ (u + v) = x \circ u + y \circ v$, which
+  $\foc$ accepts if it accepts sums.
+\end{itemize}
+The focus enters only in the mix rule. So the series of a proof net, and
+that of a mix net if $\foc$ accepts sums, is a uniform point for \intv\
+types, and hence, by Proposition~\ref{prop:uniform}(2), for \tgt\ types.
+\qed
+
+\subsubsection{The collapse theorem and the half maps}\label{proofs:app-opening}
+
+Both proofs use the scalar facts of Lemma~\ref{interfaces:lem-scalars}: for
+a morphism $f$, a point $u$, a test $x$ and a scalar $s$,
+\begin{leftdisplay}
+&f \circ (u + s) = f \circ u + s, \qquad x \circ (u + s) = x \circ u + s,
+  \qquad x \circ s = \lfree(x) + s,
+\end{leftdisplay}
+where in the last identity $s$ is read as a point; and a sum of scalars is
+$\zs$ only if each is, as weights are nonnegative.
+
+\paragraph{Proof of Theorem~\ref{thm:collapse}.}
+Let $A$ and $B$ be the \tgt\ types of $\alpha$ and $\beta$, on the
+interfaces $R$ and $S$, relabelled to the leaves of $D$, so that $D = (A
+\tp A^*) \tp (B \tp B^*)$ lies on $R_D = R \otimes R^* \otimes S \otimes
+S^*$.
+
+\emph{Step 1 ($\foc$ rejects $s_\infty$).} As $s + s_\infty = s_\infty$
+for every scalar $s$ (Lemma~\ref{interfaces:lem-scalars}), a focus that
+accepts $s_\infty$ absorbs it, and $s_\infty \ne \zs$. So $\foc$ rejects
+$s_\infty$, and $\cl(\false) = \false$ on the points of every interface
+(Proposition~\ref{prop:closed-scalars}).
+
+\emph{Step 2 (the tests of $A \tp A^*$ are the maps $A \to A$).} The
+points of $A \tp A^*$ are the closure of the sums $u + x$ of a point $u$
+and a test $x$ of $A$, and its tests are the morphisms $f$ with $\foc(f
+\circ (u + x))$ for all of them (Theorem~\ref{thm:interval-formulas}(1)).
+Read as a morphism $R \to R$, $f$ meets $u + x$ in $x \circ (f \circ u)$,
+by staging; so $f$ is a test exactly when $f \circ u$ passes every test of
+$A$ for every point $u$, that is, as $A$ is \tgt, when $f$ is a map $A \to
+A$ (Theorem~\ref{thm:intervals}(4)).
+
+\emph{Step 3 (a degenerate atom).} Let $A$ have no point or no test. Then
+$A$ or $A^*$ has no point, there is no sum $u + x$, and the points of $A
+\tp A^*$ are $\cl(\false) = \false$ (Step~1). The points of $D$ are the
+closure of the sums of a point of $A \tp A^*$ and a point of $B \tp B^*$,
+so $D$ has no point either. The same holds if $B$ has no point or no test.
+
+\emph{Step 4 (a lossless atom).} Let neither atom be degenerate, and let
+one, say $A$, be lossless; the other case is the same, with the two
+factors of $D$ exchanged. Every scalar $s$ that $\foc$ accepts, read as a
+point of $R \otimes R^*$, is a point of $A \tp A^*$: a test $f$ of $A \tp
+A^*$ is a map $A \to A$ (Step~2), so it meets $s$ in $\lfree(f) + s = s$.
+Let $\zeta$ be a test of $D$, and $p$ a point of $B \tp B^*$, read as a
+point of $R_D$ without literals on $R \otimes R^*$. For every accepted
+$s$, the series $s + p$ is a sum of a point of $A \tp A^*$ and a point of
+$B \tp B^*$, hence a point of $D$, so
+\begin{leftdisplay}
+&\foc\bigl(\zeta \circ (s + p)\bigr), \qquad \zeta \circ (s + p) = \zeta
+  \circ p + s.
+\end{leftdisplay}
+So $\foc$ absorbs $\zeta \circ p$, and $\zeta \circ p = \zs$. Now choose
+$p$:
+\begin{itemize}
+\item if $B$ is lossless, then by the argument above for $A$, an accepted
+  scalar $s_0 \ne \zs$ is a point $p := s_0$ of $B \tp B^*$, and $\zeta
+  \circ s_0 = \lfree(\zeta) + s_0 \ne \zs$;
+\item if $B$ is lossy, let $f \colon B \to B$ be a map with $c :=
+  \lfree(f) \ne \zs$, and write $f = g + c$, where $g$ is the sum of the
+  clauses of $f$ with literals; for a point $v$ and a test $y$ of $B$, the
+  series $f \circ v$ is a point of $B$, so $p := f \circ v + y$ is a point
+  of $B \tp B^*$, and
+  \begin{leftdisplay}
+  \zeta \circ p &= \zeta \circ (g \circ v + c + y)\\
+  &= \zeta \circ (g \circ v + y) + c \ne \zs.
+  \end{leftdisplay}
+\end{itemize}
+Either way $\zeta \circ p \ne \zs$, so $D$ has no test.
+
+\emph{Step 5 (proof of~(1)).} By Steps 3 and~4, $D$ has no point or no
+test. If it has no point, every morphism $R_D \to R_D$ sends the points of
+$D$ to points of $D$, vacuously; if it has no test, its points are
+$\pol(\false) = \true$, and again every morphism sends them to points. So
+every morphism $R_D \to R_D$ is a map $D \to D$
+(Theorem~\ref{thm:intervals}(4)), that is, a point of $D^* \tm D$
+(Theorem~\ref{thm:interval-formulas}(2)).
+
+\emph{Step 6 (proof of~(2)).} Let $\foc$ be bounded, let $A$ be a \tgt\
+type with a point $u$ and a test $x$, and let $f \colon A \to A$ be a map,
+with $c := \lfree(f)$ and $f = g + c$ as in Step~4. By induction on $n \ge
+1$, $f^n = g_n + n c$ for a morphism $g_n$: $g_1 := g$, and
+\begin{leftdisplay}
+f^{n+1} &= (g + c) \circ (g_n + n c)\\
+&= g \circ g_n + (n + 1) c.
+\end{leftdisplay}
+The composite $f^n$ is a map, so $f^n \circ u$ is a point of $A$, and
+$\foc$ accepts
+\begin{leftdisplay}
+&x \circ f^n \circ u = x \circ (g_n \circ u) + n c.
+\end{leftdisplay}
+For a configuration $E$ without literals, its coefficient at $E$ is at
+least $n \, c(E)$, and at most $M_E < \infty$, for every $n$; so $c(E) =
+0$, and $c = \zs$. So every \tgt\ type with a point and a test is
+lossless, and in every interpretation by \tgt\ types both atoms are
+degenerate or lossless; (1) applies to each. \qed
+
+\paragraph{Proof of Corollary~\ref{cor:compare}(4).}
+Let $\foc$ be bounded and accept a scalar other than $\zs$. It absorbs no
+scalar other than $\zs$ (Proposition~\ref{prop:classes}), so, as in Step~1
+above, it rejects $s_\infty$.
+
+\emph{Step 1 (no scalar passes every sum).} No scalar $t$ has $\foc(t + s +
+s')$ for all accepted scalars $s$ and $s'$. Otherwise, for each accepted
+$s$, the scalar $t + s$ would be absorbed, hence $\zs$, so that $s = \zs$;
+but $\foc$ accepts a scalar other than $\zs$.
+
+\emph{Step 2 (half maps are the tests of the lower end).} Let $A =
+\ival{U}{U'}$ be an \intv\ type on $R$. As $A^* =
+\ival{\pol(U')}{\pol(U)}$ (Theorem~\ref{thm:intervals}(3)), the lower end
+of $A \tp A^*$ is $U \tp \pol(U') = \cl(U + \pol(U'))$
+(Theorem~\ref{thm:interval-formulas}(1)), whose tests are those of $\pol(U
++ \pol(U'))$. A morphism $h \colon R \to R$, read as a test of $R \otimes
+R^*$, meets $u + y$ in $y \circ (h \circ u)$, by staging; so it is a test
+of the lower end exactly when $h \circ u$ satisfies $\pol(\pol(U')) = U'$
+for every point $u$ satisfying $U$, that is, when $h$ is a half map of $A$.
+A scalar $s$, read as a point of $R \otimes R^*$, meets $h$ in $\lfree(h)
++ s$. So $s$ satisfies the lower end of $A \tp A^*$ exactly when
+$\foc(\lfree(h) + s)$ for every half map $h$ of $A$.
+
+\emph{Step 3 (without lossy half maps, $\zs$ is a point of $D^* \tm D$).}
+Let neither atom type have a lossy half map. By Step~2, every accepted
+scalar satisfies the lower ends of $A \tp A^*$ and of $B \tp B^*$; so the
+sum $s + s'$ of two accepted scalars satisfies the lower end of $D$, the
+closure of the sums of points of these two lower ends
+(Theorem~\ref{thm:interval-formulas}(1)). A test $z$ of the lower end of
+$D$ would meet each such sum in $\lfree(z) + s + s'$, which $\foc$ would
+accept, against Step~1. So the lower end of $D$ has no test: it is
+$\pol(\false) = \true$, and so is the upper end, which lies above it. Every
+morphism $R_D \to R_D$ is then a map $D \to D$
+(Theorem~\ref{thm:intervals}(2)), and $\zs$ is a point of $D^* \tm D$
+(Theorem~\ref{thm:interval-formulas}(2)).
+
+\emph{Step 4 (the atom is not \tgt).} So if $\zs$ is not a point of $D^*
+\tm D$, some atom, say $\alpha$, stands for an \intv\ type $A$ with a lossy
+half map $h$. If $A$ were \tgt, $h$ would be a lossy map $A \to A$
+(Theorem~\ref{thm:intervals}(4)), and $A$ would be degenerate, by
+Theorem~\ref{thm:collapse}(2). Then $A$ or $A^*$ would have no point, and
+a \tgt\ type with no point is $\mathrm{L}(\cdot)$; the \intv\ tensor with
+a factor $\mathrm{L}(\cdot)$ is $\mathrm{L}(\cdot)$, as $\foc$ rejects
+$s_\infty$ (Corollary~\ref{cor:adjoints-tensor}), so $D =
+\mathrm{L}(R_D)$, and every morphism $R_D \to R_D$, $\zs$ among them, is a
+map $D \to D$ (Theorem~\ref{thm:adjoints}), against the hypothesis. So $A$
+is not \tgt.
+
+\emph{Step 5 (families).} A family of interpretations whose common points
+of $D^* \tm D$ are exactly the series of its proof nets has an
+interpretation in which $\zs$ is not a point, as $\zs$ is not the series
+of a linking; Step~4 applies to it. \qed
