@@ -104,6 +104,19 @@ Fix a focus $\foc$ and an interface $R$.
   $\foc$ rejects $s_\infty$, for \intv\ types and for \tgt\ types. In each
   case $\mathrm{U}$ is faithful, and it preserves every limit and every
   colimit that exists.
+\item At every focus, $\mathrm{U}$ also has adjoints on \intv\ types and
+  on \tgt\ types. The types
+  \begin{leftdisplay}
+  &\mathrm{L}'(R) := \ival{\cl(\false)}{\cl(\false)} = \bigl(R,
+    \cl(\false), \true\bigr), \qquad \mathrm{G}'(R) := \ival{\true}{\true}
+    = \bigl(R, \true, \cl(\false)\bigr)
+  \end{leftdisplay}
+  are \tgt; for every \intv\ type $B$ on an interface $S$, every morphism
+  $R \to S$ is a map $\mathrm{L}'(R) \to B$, and every morphism $S \to R$
+  is a map $B \to \mathrm{G}'(R)$. So $\mathrm{L}' \dashv \mathrm{U} \dashv
+  \mathrm{G}'$, with identities of $\Prog$ as units and counits, for \intv\
+  types and for \tgt\ types. Moreover $\mathrm{L}' = \mathrm{L}$ and
+  $\mathrm{G}' = \mathrm{G}$ exactly when $\foc$ rejects $s_\infty$.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -138,11 +151,29 @@ are natural, and $\mathrm{L}$ and $\mathrm{G}$, acting on morphisms as the
 identity on series, are functors. A map is determined by its series, so
 $\mathrm{U}$ is faithful; it preserves limits as a right adjoint and
 colimits as a left adjoint.
+
+(4) By Lemma~\ref{lem:polars}(2), $\pol(\cl(\false)) = \pol(\false) =
+\true$, and $\cl(\false) = \pol(\pol(\false)) = \pol(\true)$, on the
+tests as on the points; so the two types are as displayed. Their ends
+$\cl(\false)$ and $\true$ are closed, so they are \tgt\
+(Theorem~\ref{thm:intervals}(4)). Let $B = \ival{V}{V'}$. A morphism $f
+\colon R \to S$ sends $\false$ into the closed predicates $V$ and $V'$, so
+it sends $\cl(\false)$ into them (Lemma~\ref{lem:transfer}), and it is a
+map $\mathrm{L}'(R) \to B$ by Theorem~\ref{thm:intervals}(2). A morphism
+$S \to R$ sends $V$ and $V'$ into $\true$, so it is a map $B \to
+\mathrm{G}'(R)$. The adjunctions follow as in~(3). Finally
+$\mathrm{L}'(R) = \mathrm{L}(R)$ exactly when $\cl(\false) = \false$ on the
+points of $R$, and $\mathrm{G}'(R) = \mathrm{G}(R)$ exactly when the same
+holds on the tests. Both hold when $\foc$ rejects $s_\infty$, by~(1), and
+both fail when $\foc$ accepts $s_\infty$, which then satisfies
+$\cl(\false)$ as a point and as a test, by the proof of~(1).
 \end{proof}
 
 So, at a focus that rejects $s_\infty$, every type $A$ on $R$, of each
 kind, lies between two types that see nothing: the identity of $R$ is a
-map $\mathrm{L}(R) \to A$ and a map $A \to \mathrm{G}(R)$. At a focus that
+map $\mathrm{L}(R) \to A$ and a map $A \to \mathrm{G}(R)$. At every focus,
+by~(4), every \intv\ type on $R$ lies in the same way between
+$\mathrm{L}'(R)$ and $\mathrm{G}'(R)$. At a focus that
 accepts $s_\infty$, the computation in the proof shows more: $s_\infty$
 passes every test of $R$, so every closed predicate on the points of $R$
 holds of it, and every \intv\ type on $R$ has the point $s_\infty$.
@@ -602,6 +633,9 @@ the tensor and the par of the kind, and $1$ for the unit of its tensor.
   &\mathrm{L}(R) \otimes B = \mathrm{L}(R \otimes S), \qquad
     \mathrm{G}(R) \parr B = \mathrm{G}(R \otimes S).
   \end{leftdisplay}
+  For \intv\ and \tgt\ types, at every focus,
+  $\mathrm{L}'(R) \otimes B = \mathrm{L}'(R \otimes S)$ and
+  $\mathrm{G}'(R) \parr B = \mathrm{G}'(R \otimes S)$.
 \item Under the hypothesis of~(2), $\mathrm{L}$ is oplax monoidal, with
   the identities $\mathrm{L}(R \otimes R') \to \mathrm{L}(R) \otimes
   \mathrm{L}(R')$ as its binary comparisons and the empty series
@@ -633,6 +667,18 @@ $\mathrm{G}(R)^* = \mathrm{L}(R^*)$, so
 &\mathrm{G}(R) \parr B = \bigl(\mathrm{L}(R^*) \otimes B^*\bigr)^* =
   \mathrm{L}(R^* \otimes S^*)^* = \mathrm{G}(R \otimes S).
 \end{leftdisplay}
+For $\mathrm{L}'(R) = \ival{\cl(\false)}{\cl(\false)}$, both ends of
+$\mathrm{L}'(R) \tp B$ are joins of predicates $\cl(\false) \tp W =
+\cl(\cl(\false) + W)$, by Theorem~\ref{thm:interval-formulas}(1). A point
+$x$ of $R$ that satisfies $\cl(\false) = \pol(\true)$ passes every test of
+$R$. For a point $w$ of $S$ and a test $z$ of $R \otimes S$, staging gives
+$z \circ (x + w) = (z \circ w) \circ x$, the outcome of $x$ against the
+test $z \circ w$ of $R$ (Lemma~\ref{lem:at-one}), so $x + w$ passes $z$.
+So $\cl(\false) + W \le \cl(\false)$ on $R \otimes S$, and both ends are
+$\cl(\false)$, the bottom of $C(R \otimes S)$ (Lemma~\ref{lem:polars}(4)):
+$\mathrm{L}'(R) \otimes B = \mathrm{L}'(R \otimes S)$. The par follows as
+for $\mathrm{G}$, since $\mathrm{G}'(R)^* = \ival{\pol(\true)}{\pol(\true)}
+= \mathrm{L}'(R^*)$ (Theorem~\ref{thm:intervals}(3)).
 
 (3) By~(2) and Theorem~\ref{thm:adjoints}(2), the identities and the
 empty series $\zs = \mathrm{id}_I$ are maps, as they leave types
