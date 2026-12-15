@@ -44,8 +44,9 @@ upright, as in $\sy c^+(\sy a)$; a symbol used as a term is a
 \emph{constant}; an expression that is a term is a \emph{plain term}; a
 literal is \emph{on} a set of symbols $B$ when its symbol lies in $B$; and
 an expression without variables is \emph{ground}. A substitution never
-changes the sign or the symbol of a literal. Term variables are $x$, $y$,
-$u$ and $v$, with primes and indices; the letter $z$ is kept for the
+changes the sign or the symbol of a literal. Term variables are $x$ and
+$y$, with primes and indices, and also $u$ and $v$ in
+Section~\ref{contraction:separating}; the letter $z$ is kept for the
 grading of Section~\ref{configurations:algebras}.
 
 How do two configurations combine? A clause may be used any number of
@@ -216,9 +217,10 @@ symbols.
 % system" (4)
 
 Part~(1) is why an instance never gains a partner: a literal complementary
-to an instance of $m$ is complementary to $m$. By~(3) every subset of a
-solvable matching is solvable, and the residual does not depend on the
-order in which the pairs are contracted; by~(4) contracting inside one
+to an instance of $m$ is complementary to $m$. Every subset of a solvable
+matching is solvable, since its equations are among those of the matching,
+and by~(3) the residual does not depend on the order in which the pairs are
+contracted; by~(4) contracting inside one
 factor of a product leaves the other factors alone,
 $\ctr{(K_1 K_2)}{M_1} = (\ctr{K_1}{M_1}) \, K_2$. Solvability of a
 matching is not decided by its pairs one by one, nor by its pairs of pairs.
@@ -239,8 +241,8 @@ is solvable:
 In $\ctr{K}{P}$ the pair $Q$ has the equation $\sy c \eqd \sy d$, so the
 matching $\{P, Q\}$ is not solvable. Likewise, the configuration
 \begin{leftdisplay}
-[\sy a^+(x_1), \sy a^-(x_2), \sy b^+(x_2), \sy b^-(x_3), \sy c^+(x_3),
-  \sy c^-(\sy f(x_1))]
+[\sy a^+(x_1), \sy a^-(x_2), \sy b^+(x_2), \sy b^-(x_3), \sy e^+(x_3),
+  \sy e^-(\sy f(x_1))]
 \end{leftdisplay}
 has three pairs, with the equations $x_1 \eqd x_2$, $x_2 \eqd x_3$ and
 $x_3 \eqd \sy f(x_1)$. Any two of them are solvable together, and all three

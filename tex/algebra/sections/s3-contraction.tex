@@ -637,12 +637,11 @@ follows, since $\Forget$ is an algebra homomorphism
 (Proposition~\ref{prop:polynomial}).
 \end{proof}
 
-This is where (W1) is used: on the list
-$[\lab{\sy c^+}{\sy c^+}, \lab{\sy c^-}{\sy c^+}]$, which (W1) excludes,
-$\D_{\sy c}$ would give $\zs$, since its labels are not complementary,
-while $\D_{\sy c}$ of its values $[\sy c^+, \sy c^-]$ gives $\emptyconf$.
-The axioms cannot decide such questions: labels, (W1) and descent are
-specific to the calculus.
+Here (W1) is used, through Lemma~\ref{lem:labels-values}: without it,
+$\D_{\sy c}$ would give $\zs$ on $[\lab{\sy c^+}{\sy c^+},
+\lab{\sy c^-}{\sy c^+}]$, whose values $[\sy c^+, \sy c^-]$ contract to
+$\emptyconf$. The axioms cannot decide such questions: labels, (W1) and
+descent are specific to the calculus.
 
 What, in stellar resolution, does unification contribute? Exactly (C4) and
 (U). Axiom (C1) holds because a residual keeps its labels, (C2) because
@@ -725,7 +724,7 @@ logarithm of a determinant comes with counts, not with sets.
 
 Are the axioms independent where the results use them? Unification modulo
 commutativity, which is not unitary, keeps (C1)--(C3) and loses (C4). Let $\sy f$ be a binary symbol, \emph{commutative}:
-$\sy f(t, u) = \sy f(u, t)$ for all terms. Unification modulo commutativity
+$\sy f(t, t') = \sy f(t', t)$ for all terms $t$ and $t'$. Unification modulo commutativity
 is finitary: every finite set of equations has a finite minimal complete
 set of unifiers, unique up to equivalence \cite{BaaderSnyder2001}. In
 \emph{commutative contraction}, configurations are as in
