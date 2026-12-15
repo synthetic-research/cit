@@ -334,9 +334,10 @@ with the address $\pi'_y$ of $y$ in $t'$.
 Whether $\pi_y \pi$ is a fork depends only on $y[\theta]$ and $\pi$.
 Whether it is protected depends only on $\theta$, $y$ and $\pi$: a witness
 cannot be explicit, as it would then be a protected explicit fork, so it
-is a fork $\pi_y \pi''$ with $\pi''$ not comparable with $\pi$, or any fork
-inside $y'[\theta]$ for the other variable $y'$, whose address is not
-comparable with $\pi_y$ because both are variable addresses. The flow has
+is a fork $\pi_y \pi''$ with $\pi''$ not comparable with $\pi$, or, if the
+flow has a second variable $y'$, any fork inside $y'[\theta]$, whose
+address is not comparable with $\pi_y$ because both are variable
+addresses. The flow has
 the same variables on both sides, each once, so $\pi_y \pi$ is a protected
 fork of $t[\theta]$ exactly when $\pi'_y \pi$ is one of $t'[\theta]$, and
 likewise for the protected forks that have no protected fork as a proper
