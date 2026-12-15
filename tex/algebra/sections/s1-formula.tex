@@ -1,4 +1,460 @@
-% Part A writes this file.
-\section{One formula}\label{sec:formula}
+% ===========================================================================
+\section{One formula}\label{sec:formula}\label{sec:intro}
+% ===========================================================================
+% The averaged value of an interaction, defined in Section 3.
+\providecommand{\val}{\operatorname{val}}
 
-To be written.
+What is the weighted algebra of execution, and which of its laws are
+forced? We ask this of stellar resolution, the model of execution of
+Girard's transcendental syntax \cite{Girard2017TS1,Girard2016TS2} in the
+form given by Eng and Seiller \cite{EngSeiller2020,EngSeiller2022,Eng2023},
+with the obligations and labels of \compI. A programme is made of clauses,
+which are lists of terms and signed literals. It is executed on a set of
+symbols by linking literals with the same symbol and opposite signs,
+solving the equations between their arguments by unification, and keeping
+what is left. One execution forms many interactions; several can leave the
+same residual, and one can have symmetries. Counted with its symmetries,
+an execution is one formula in an algebra of configurations,
+\begin{leftdisplay}
+S_B = \log \cp_{B,R} \, e^{\D_B} e^S,
+\end{leftdisplay}
+and its laws of composition are identities between the operators of this
+formula. Which of them are forced? Four properties of contraction, which
+\compI\ isolates for staging, sort them: the formula uses three, staging
+uses another, and an axiom of realisation makes the exact conditions of the
+laws necessary. On graphs, the measurement of the geometry of interaction
+is forced as well.
+
+% ---------------------------------------------------------------------------
+\subsection{Execution, from the smallest example}\label{formula:smallest}
+% ---------------------------------------------------------------------------
+
+Execute the programme $[\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ on the
+symbol $\sy c$. Its clauses are configurations, lists of expressions up to
+renaming their variables and reordering them. Execution takes copies of
+the clauses, the \emph{instances}, and \emph{links} an occurrence of
+$\sy c^+$ to one of $\sy c^-$. Linking one instance of each clause gives
+the equation $x \eqd \sy a$, whose solution $x \mapsto \sy a$ leaves the
+\emph{residual}:
+\begin{leftdisplay}
+[\sy c^+(x), \sy d(x)] \text{ and } [\sy c^-(\sy a)] \text{ execute on }
+  \sy c \text{ to } [\sy d(\sy a)].
+\end{leftdisplay}
+Which links must an execution form? As in \compI, a programme carries a
+set of expressions, its \emph{obligations}, and a literal on the executed
+symbols is \emph{required} when, as it was written, it has a partner among
+them; under \emph{completeness} every literal on the executed symbols is
+required. An \emph{interaction} is a set of instances with links between
+their occurrences, distinct links disjoint. It is \emph{accepted} when it
+is connected, the equations of its links are solvable together, and every
+required occurrence is linked. Above, under completeness, an accepted
+interaction has one link between two instances, and the execution has one
+class of accepted interactions, with the residual $[\sy d(\sy a)]$.
+
+What, then, is the result of an execution? \compI\ shows that executions
+compose once each class of accepted interactions keeps its residual with
+its labels, its weight and its group of automorphisms, and that the plain
+residuals alone fail to compose on counts. The result is the residual
+programme $X_B$ of a programme $X$, and its classes $[\Gamma]$ make a
+series,
+\begin{leftdisplay}
+\mu(X_B) = \sum_{[\Gamma]} \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \,
+  z^{n(\Gamma)} \, \res(\Gamma),
+\end{leftdisplay}
+where the weight $w(\Gamma)$ multiplies the weights of the instances, the
+degree $n(\Gamma)$ adds their degrees, so that it counts the instances when
+every degree is $1$, and $\res(\Gamma)$ is the residual. Each class counts
+with its \emph{groupoid weight} $w(\Gamma) / \lvert\Aut\Gamma\rvert$.
+Above, with weights and degrees $1$, the series is $z^2 [\sy d(\sy a)]$.
+This is what an execution computes. How is it computed from the programme,
+without listing interactions, and which laws does it obey?
+
+% ---------------------------------------------------------------------------
+\subsection{Four steps}\label{formula:four-steps}
+% ---------------------------------------------------------------------------
+
+Configurations multiply: the product of two is their juxtaposition with
+the variables renamed apart, and the configurations are the monomials of a
+polynomial algebra (Section~\ref{sec:configurations}). In its labelled form
+each expression keeps, beside its \emph{value}, its \emph{label}, the
+expression as it was written, on which requirement is read. A programme $X$
+presents a series $\mu(X)$ in this algebra: each clause, a labelled
+configuration $K_j$ with a weight $w_j$, a degree $n_j$ and a finite group
+$G_j$ of symmetries, contributes $(w_j / \lvert G_j\rvert) \, z^{n_j} K_j$.
+Two operators act on series:
+\begin{leftdisplay}
+&\D_B && \text{removes a pair of complementary literals on } B,
+  \text{ applies their}\\
+& && \text{principal unifier, and sums over the pairs
+  (\emph{contraction});}\\
+&\cp_{B,R} && \text{keeps the configurations with no occurrence on } B\\
+& && \text{required relative to the set } R
+  \text{ (\emph{requirement projection}).}
+\end{leftdisplay}
+The \emph{execution} of a series $S$ on $B$ relative to $R$ is
+\begin{leftdisplay}
+S_B := \log \E_{B,R}\bigl[e^S\bigr], \qquad
+\E_{B,R} := \cp_{B,R} \, e^{\D_B}.
+\end{leftdisplay}
+Read from the inside, it has four steps:
+\begin{enumerate}
+\item $e^S$ supplies finite families of copies of the clauses, $m$ copies
+  of one clause with the factor $1/m!$;
+\item $e^{\D_B}$ links them in every solvable way, each set of pairs once
+  (Proposition~\ref{prop:matching});
+\item $\cp_{B,R}$ keeps the outcomes in which every required occurrence is
+  linked;
+\item the logarithm keeps the connected outcomes.
+\end{enumerate}
+That the logarithm keeps the connected outcomes is a theorem about
+interactions, not about configurations: the residual of a connected
+interaction need not be a connected configuration. The smallest example in
+which the symmetries matter shows the four steps at work.
+
+\begin{example}[The cycle]\label{formula:cycle}
+Let $K := [\sy b^+, \sy b^-, \sy e^+]$, $C_{\sy a} := [\sy e^-, \sy a]$ and
+$C_{\sy d} := [\sy e^-, \sy d]$, and execute the plain programme
+$X := K + C_{\sy a} + C_{\sy d}$, with weights and degrees $1$, on
+$B := \{\sy b, \sy e\}$ under completeness. Its series is
+$S := z(K + C_{\sy a} + C_{\sy d})$, and under completeness we may compute
+without labels (Propositions~\ref{prop:closure}(3)
+and~\ref{prop:forget}). An accepted interaction links every literal on
+$B$, and it is connected: its instances of $K$ form one cycle on $\sy b$,
+each capped on $\sy e$ by an instance of $C_{\sy a}$ or of $C_{\sy d}$
+(Figure~\ref{fig:cycle}). Follow the residual $[\sy a, \sy a]$, of degree
+$4$.
+\begin{enumerate}
+\item The exponential $e^S$ contains $\frac{1}{2!} \frac{1}{2!} \, z^4
+  K^2 C_{\sy a}^2$: two copies of $K$ and two of $C_{\sy a}$.
+\item The operator $e^{\D_B}$ forms every matching of the two $\sy b^+$,
+  two $\sy b^-$, two $\sy e^+$ and two $\sy e^-$ of $K^2 C_{\sy a}^2$;
+  without variables, all are solvable.
+\item The completeness projection keeps the matchings that link all eight
+  literals: two on $\sy b$ times two on $\sy e$, each leaving
+  $[\sy a, \sy a]$. The coefficient becomes $\frac14 \cdot 4 = 1$.
+\item Of these four matchings, two link each copy of $K$ to itself, and
+  give two capped loops, which are not connected; the other two form a
+  $2$-cycle with both caps. The degree-$2$ part of $\E_B[e^S]$ is
+  $z^2([\sy a] + [\sy d])$, one capped loop of each kind, and the logarithm
+  subtracts half its square, $\frac12$ at $z^4 [\sy a, \sy a]$. What
+  remains is $\frac12$.
+\end{enumerate}
+The remaining $\frac12$ is one class: the $2$-cycle capped twice by
+$C_{\sy a}$. It has two automorphisms, the identity and the rotation of
+the cycle, which exchanges the two copies of $K$ and the two copies of
+$C_{\sy a}$; its groupoid weight is $\frac12$. With one cap of each kind,
+the term $\frac12 z^4 K^2 C_{\sy a} C_{\sy d}$ has four complete
+matchings, in total $2$; the logarithm removes $1$, the product of the two
+capped loops, and leaves $1$: the $2$-cycle capped by $C_{\sy a}$ and
+$C_{\sy d}$ is rigid, since the rotation would exchange its caps. In
+general, in degree $2n$, the $n$ copies of $K$ have $n!$ complete matchings
+on $\sy b$ and the $n$ caps have $n!$ on $\sy e$, which turn the factorials
+of $e^S$ into binomial coefficients:
+\begin{leftdisplay}
+\E_B\bigl[e^S\bigr] = \sum_{n \ge 0} z^{2n} ([\sy a] + [\sy d])^n, \qquad
+S_B = -\log\bigl(1 - z^2 ([\sy a] + [\sy d])\bigr).
+\end{leftdisplay}
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+% (a) the 2-cycle on b
+\node[ts note, anchor=east] at (-3mm, 0) {(a)};
+\node[ts star=3, anchor=west] (u) at (0, 0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\node[ts star=3, anchor=west] (v) at (30mm, 0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\draw[ts link] (u.one north) to[bend left=35]
+  node[ts colour, above] {$\sy b$} (v.two north);
+\draw[ts link] (u.two north) to[bend left=40] (v.one north);
+\draw[ts arrow] ($(v.east) + (5mm, 0)$) --
+  node[ts colour, above=1pt] {on $\sy b$} ++(14mm, 0) coordinate (o1);
+\node[ts star=2, anchor=west] (E) at ($(o1) + (3mm, 0)$)
+  {$\sy e^+$\nodepart{two}$\sy e^+$};
+\draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, semithick]
+  (E.one north) to[bend left=70] node[ts note, above] {$\mathbb{Z}/2$}
+  (E.two north);
+\node[ts note, anchor=west] at ($(E.east) + (2mm, 0)$) {weight $\frac12$};
+% (b) the cycle with its two caps
+\begin{scope}[yshift=-26mm]
+\node[ts note, anchor=east] at (-3mm, 0) {(b)};
+\node[ts star=3, anchor=west] (u2) at (0, 0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\node[ts star=3, anchor=west] (v2) at (30mm, 0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\draw[ts link] (u2.one north) to[bend left=35]
+  node[ts colour, above] {$\sy b$} (v2.two north);
+\draw[ts link] (u2.two north) to[bend left=40] (v2.one north);
+\node[ts star=2, anchor=one north] (ca) at ($(u2.three south) + (0, -7mm)$)
+  {$\sy e^-$\nodepart{two}$\sy a$};
+\node[ts star=2, anchor=one north] (cd) at ($(v2.three south) + (0, -7mm)$)
+  {$\sy e^-$\nodepart{two}$\sy d$};
+\draw[ts link] (u2.three south) to
+  node[ts colour, left] {$\sy e$} (ca.one north);
+\draw[ts link] (v2.three south) to
+  node[ts colour, left] {$\sy e$} (cd.one north);
+\draw[ts arrow] ($(v2.east) + (5mm, -4mm)$) --
+  node[ts colour, above=1pt] {on $\{\sy b, \sy e\}$} ++(16mm, 0)
+  coordinate (o2);
+\node[ts star=2, anchor=west] (r2) at ($(o2) + (3mm, 0)$)
+  {$\sy a$\nodepart{two}$\sy d$};
+\node[ts note, anchor=west] at ($(r2.east) + (2mm, 0)$) {weight $1$};
+\end{scope}
+\end{tikzpicture}
+\caption{The cycle of Example~\ref{formula:cycle}. (a) The $2$-cycle on
+$\sy b$: two instances of $K = [\sy b^+, \sy b^-, \sy e^+]$, each
+$\sy b^+$ linked to the other's $\sy b^-$. Exchanging the instances is an
+automorphism, which exchanges the two unlinked occurrences of $\sy e^+$:
+the class has the residual $[\sy e^+, \sy e^+]$ with the group
+$\mathbb{Z}/2$, and the groupoid weight $\frac12$. (b) The same cycle with
+its two caps $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$: the rotation would
+exchange the caps, so the class is rigid, with residual $[\sy a, \sy d]$
+and weight $1$. With two caps $[\sy e^-, \sy a]$ the rotation is an
+automorphism, and the class has the weight $\frac12$.}
+\label{fig:cycle}
+\end{figure}
+
+Why divide by the symmetries? Not to normalise: the division is what makes
+the exponential and the logarithm count. The exponential takes $m$ copies
+of a clause with the factor $1/m!$, the inverse order of the group that
+permutes them. An outcome made of $m$ copies of one connected interaction
+$\Gamma$ has $m! \, \lvert\Aut\Gamma\rvert^m$ automorphisms, so its
+groupoid weight is $(w(\Gamma)/\lvert\Aut\Gamma\rvert)^m / m!$, the term
+of degree $m$ of an exponential. So the groupoid weights of all outcomes
+are the exponential of those of the connected ones, and the logarithm
+recovers the connected ones: this is the exponential formula for connected
+structures \cite{Joyal1981,BergeronLabelleLeroux1998},
+\cite[Ch.~5]{StanleyEC2}. Counting classes instead breaks it already in
+the example: the two capped loops form one class, where the exponential
+needs $\frac12 = 1^2 / 2!$. For weighted plain programmes under
+completeness, the groupoid weights are the only weights that depend only
+on the shape of an interaction, are $1$ on interactions without
+symmetries, and make listing a clause twice, with weights $w_1$ and $w_2$,
+the same as listing it once with weight $w_1 + w_2$
+(Proposition~\ref{prop:forced}).
+
+Staging needs them too. Executing $X$ on $\sy b$ first gives the cycles on
+$\sy b$, the $n$-cycle with the residual $[\sy e^+]^n$ and the weight
+$1/n$, and the caps unchanged:
+\begin{leftdisplay}
+S_{\sy b} = -\log\bigl(1 - z \, [\sy e^+]\bigr) + z \, C_{\sy a}
+  + z \, C_{\sy d}.
+\end{leftdisplay}
+The $2$-cycle has the weight $\frac12$ (Figure~\ref{fig:cycle}(a)). Its
+residual $[\sy e^+, \sy e^+]$, with this weight, is capped on $\sy e$ by
+$C_{\sy a}$ and $C_{\sy d}$ in two ways, each of weight $\frac12$: in total
+$1$, the weight of $[\sy a, \sy d]$ at once. Fed back as a plain clause, of
+weight $1$, it would give two classes and the total $2$: the rotation of
+the cycle, which identifies the two cappings at once, is lost in stages.
+With the weights kept, $(S_{\sy b})_{\sy e} = S_{\{\sy b, \sy e\}}$ for
+every series under completeness (Corollary~\ref{cor:series-laws}), and
+\compI\ shows that staging alone forces the weight $1/n$ on the $n$-cycle,
+in its proposition ``The weights are forced''.
+
+% ---------------------------------------------------------------------------
+\subsection{The results}\label{formula:results}
+% ---------------------------------------------------------------------------
+
+\paragraph{Contraction and its axioms (Sections~\ref{sec:configurations}
+and~\ref{sec:contraction}).}
+The configurations of stellar resolution, with and without labels, are
+the monomials of polynomial algebras, and the requirement projections are
+algebra homomorphisms (Propositions~\ref{prop:polynomial}
+and~\ref{prop:closure}). The contraction operator is of order two in
+Grothendieck's sense, with binary resolution as its bracket
+(Propositions~\ref{prop:fusion} and~\ref{prop:order-two}). Its properties
+are read off four axioms of a contraction system with values in finite
+formal combinations: (C1) types are kept, (C2) naturality, (C3) locality
+and (C4) staging. For every such system with (C1)--(C3), and every
+groupoid $X$ over its configurations,
+\begin{leftdisplay}
+\log \cp_{B,R} \, e^{\D_B} e^{\mu(X)} = \sum_{[\Gamma]}
+  \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
+  \val(\Gamma),
+\end{leftdisplay}
+over the connected interactions complete for $R$, where $\val(\Gamma)$ is
+the contraction averaged over the orders of the links; (C4) is exactly what
+makes it the global contraction
+(Theorem~\ref{thm:contraction-correspondence}). Order two and the flow
+equation need (C3) alone, staging needs (C1) and (C4) without locality,
+and the necessity of the exact conditions needs an axiom (R) of
+realisation (Table~\ref{tab:axioms}). Stellar resolution satisfies all of
+them, and its unification contributes exactly (C4) and unitarity; a
+relational system, the join-project step of conjunctive queries and tensor
+networks, is an instance without terms (Example~\ref{ex:contraction-relational});
+and unification modulo commutativity keeps (C1)--(C3) and fails (C4)
+(Proposition~\ref{prop:contraction-commutative}).
+
+\paragraph{The execution formula (Section~\ref{sec:execution}).}
+For every programme $X$ finite in each degree, that is, with finitely many
+classes of clauses in each degree, every set of symbols $B$ and every set
+of obligations $O$, each coefficient of $\log \E_{B,\Req(O)}[e^{\mu(X)}]$ is
+the sum of the groupoid weights of the classes of accepted interactions
+relative to $O$ with that degree and residual; with $O = \ob(X)$,
+\begin{leftdisplay}
+\mu(X_B) = \mu(X)_B
+\end{leftdisplay}
+(Theorem~\ref{thm:correspondence}). The series of the execution is the
+execution of the series, whatever the groups of the clauses, and it
+depends only on the series and the obligations of the programme
+(Corollary~\ref{cor:presentation}). Execution can be run one pair at a
+time: $\Flow_\tau(S) := \log(e^{\tau \D_B} e^S)$ satisfies
+\begin{leftdisplay}
+\partial_\tau \Flow_\tau(S) = \D_B \Flow_\tau(S)
+  + \tfrac12 \fus{\Flow_\tau(S)}{\Flow_\tau(S)}_B,
+\end{leftdisplay}
+whose two terms contract a pair inside a connected piece and fuse two
+pieces, and $S_B = \cp_{B,R} \, \Flow_1(S)$ (Theorem~\ref{thm:flow}).
+
+\paragraph{The laws (Section~\ref{sec:composition}).}
+Execution extends to multiplicities $m$, which count how often each symbol
+is executed, and for every requirement set $R$, on all series,
+\begin{leftdisplay}
+\E_{m',R} \, \E_{m,R} = \E_{m + m',R}
+\end{leftdisplay}
+(Theorem~\ref{thm:multiplicities}): staging adds multiplicities, and
+always commutes. Executing on $A$ and then on $B$ is executing with the
+multiplicity $1_A + 1_B$, which, for a programme finite in each degree,
+counts each interaction with the factor $2^k$ for its $k$ free links on
+$A \cap B$, links with no required end (Corollary~\ref{cor:free-links}).
+So the laws of sets hold exactly under conditions on one graph, the
+contraction graph of the labels present, whose edges join complementary
+labels on the executed symbols: staging holds exactly in the covering
+regime, where every edge on the shared symbols has a required end, and the
+module law exactly in the full regime, where every label with an edge is
+required (Theorem~\ref{thm:classification} and
+Corollary~\ref{cor:series-laws}). For programmes finite in each degree,
+weighted staging,
+\begin{leftdisplay}
+\mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((X + Y)_{A \cup B}\bigr),
+\end{leftdisplay}
+holds under privacy conditions on $Y$, with no hypothesis on symmetries
+(Theorem~\ref{thm:weighted-staging}), and a filter replaces one of them
+(Corollary~\ref{cor:filter}); it holds at $z = 1$ and on sets of residuals
+(Corollaries~\ref{cor:at-one} and~\ref{cor:staging-sets}).
+
+\paragraph{What a coefficient costs and keeps
+(Section~\ref{sec:coefficients}).}
+Each coefficient of an execution is a finite sum, but computing one is
+\#P-hard in general, already for two clauses of degree $1$ on one symbol
+(Theorem~\ref{thm:complexity}). Grounding, which replaces variables by
+ground terms, commutes with execution on sets, while on counts each class
+carries a factor for its hidden parameters, the variables that its residual
+does not determine, permuted by its symmetries (Theorem~\ref{thm:grounding},
+Proposition~\ref{prop:hidden} and Corollary~\ref{cor:grounding-counts}).
+Read on cycle indices, with the plethystic exponential and logarithm and an
+expectation twisted by the symmetries, the formula becomes
+\begin{leftdisplay}
+Z(X_B) = \Log \Et_{B,\ob(X)}\bigl[\Exp Z(X)\bigr]
+\end{leftdisplay}
+for every programme finite in each degree (Theorem~\ref{thm:cycle-index}):
+it computes the characters of the executions, in the sense of \compI, and
+not their groups.
+
+\paragraph{Classical cases (Section~\ref{sec:classical}).}
+Under completeness and without variables, the expectation is a formal
+Gaussian expectation, and the correspondence is Wick's theorem
+(Theorem~\ref{thm:goi-wick}). For ground configurations of two literals of
+opposite signs, the edges of a graph, the coefficient of the empty
+configuration is $-\log\det(1 - \Omega_{AA})$, the measurement of Girard's
+geometry of interaction \cite{Girard2011GoI5} and of Seiller's interaction
+graphs \cite{Seiller2012IGM}, and the rest is their execution formula
+(Theorem~\ref{thm:goi-det}). Execution represents Seiller's interaction
+graphs, their measurement and their execution
+(Theorem~\ref{thm:goi-execution}), and his trefoil property and adjunction
+follow from staging (Theorem~\ref{thm:goi-trefoil} and
+Corollary~\ref{cor:goi-adjunction}). Merging parallel edges forces the
+measurement $-\log(1 - x)$, up to a constant factor, without assuming that
+the measurement is a power series (Proposition~\ref{prop:goi-forced}). A
+parameter $\hbar$ grades each interaction by its cycle rank
+(Proposition~\ref{prop:loop-expansion} and
+Corollary~\ref{cor:loop-staging}); for series of edges, the execution
+formula of the geometry of interaction is the part without $\hbar$, and
+the determinant the part with $\hbar$ (Corollary~\ref{cor:goi-loops}).
+
+\paragraph{Reading guide.}
+Sections~\ref{sec:configurations} and~\ref{sec:contraction} build the
+algebra and the operator, and Section~\ref{sec:execution} the formula on
+programmes. Sections~\ref{sec:composition}, \ref{sec:coefficients}
+and~\ref{sec:classical} each rest on these, and Section~\ref{sec:classical}
+also uses the staging law of Section~\ref{sec:composition}.
+Section~\ref{sec:related} relates the results to the literature. Long
+proofs are in Appendix~\ref{app:proofs}, the computed checks in
+Appendix~\ref{app:checks}, and the notation in Appendix~\ref{app:notation}.
+
+% ---------------------------------------------------------------------------
+\subsection{What is classical and what is new}\label{formula:classical}
+% ---------------------------------------------------------------------------
+
+Much is classical. The exponential formula for connected structures turns
+the symmetry factors into the logarithm. The operator itself has a
+classical shape: on cycle indices the execution formula is Getzler and
+Kapranov's formula $\Log \exp(\Delta) \Exp$ for the characteristic of a
+free modular operad \cite[(8.11) and Thm~8.13]{GetzlerKapranov1998}, with
+a requirement projection inserted, and their coherence conditions for
+contractions are the axioms (C2)--(C4) \cite[Thm~3.7]{GetzlerKapranov1998}.
+Under completeness and without variables the correspondence is Wick's
+theorem \cite{Wick1950}, and on edges the determinant comes from the
+expansion $-\log\det(1 - M) = \sum_{k \ge 1} \operatorname{tr}(M^k)/k$.
+Fusion is binary resolution \cite{Robinson1965}, and the flow equation is
+the Hopf--Cole transform \cite{Hopf1950,Cole1951} of the heat equation of
+the contraction operator. The hardness of a coefficient comes from the
+permanent of a matrix of zeros and ones \cite[Abstract and
+Thm~1]{Valiant1979}. The correspondence combines the orbit--stabiliser
+theorem with the exponential principle, and the groupoid weights are those
+of groupoid cardinality.
+
+What is new is the following.
+\begin{enumerate}
+\item Stellar resolution is a staged unitary contraction system: its
+  unification contributes exactly staging (C4) and unitarity, and staging
+  is independent of locality.
+\item The requirement layer: labels and obligations make requirement
+  partial, read on the expressions as they were written; its edges are
+  forced or free, and the laws hold under exact conditions, which are
+  necessary under (R).
+\item Grounding: sets and counts part, a class on counts carries a factor
+  $\lvert\Herb\rvert^{\mathrm{hid}}$ for its hidden parameters, and these
+  parameters carry the symmetries of the class.
+\item The dictionary with Seiller's interaction graphs: their measurement,
+  execution, trefoil property and adjunction come from execution and
+  staging.
+\item The determinant without analyticity: merging parallel edges alone
+  forces the measurement $-\log(1 - x)$, up to a constant factor.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\subsection{What this paper takes from Paper I}\label{formula:paper-one}
+% ---------------------------------------------------------------------------
+
+\compI\ asks what execution must keep for executing in stages to give what
+executing at once gives. The residual programme suffices: for each class of
+accepted interactions it keeps the residual with its labels, the weight,
+the degree and the automorphism group, and it keeps the obligations.
+\compI's principal result, the staging theorem, states staging as an
+equivalence of groupoids over the labelled lists that keeps weights. We
+take from \compI\ the calculus (Section~\ref{sec:configurations}), its
+contraction systems and the groupoids over them
+(Section~\ref{sec:contraction}), and its programmes, interactions and
+residual programmes (Section~\ref{sec:execution}). This paper proves the
+weighted forms: the formula computes the groupoid cardinality of the
+execution, and the laws become identities between operators on series.
+
+\paragraph{The series.}
+This paper is the second in the series \emph{A Theory of Compositional
+Interaction}, and treats quantity: the weighted algebra of execution and
+the exact conditions under which it composes. Paper~I \compI,
+\emph{Structure}, treats staging, symmetry and what execution must
+remember, and Paper~III \compIII, \emph{Logic}, meaning, the types and
+proofs that are read through execution. Paper~IV \compIV,
+\emph{Resources}, treats what it costs to compute the results of execution
+and to represent what an observation keeps.
+
+\paragraph{Status.}
+Every theorem, proposition, lemma and corollary is proved in the paper or
+cited, with the source and the result named. Results that rest on
+computation alone are stated as observations. Parts of the case of
+completeness without labels are also proved in Lean \cite{TSRepo}, and a
+reference implementation computes both sides of the main identities on
+examples and on random programmes (Appendix~\ref{app:checks}).
