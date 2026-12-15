@@ -571,53 +571,14 @@ still fails, because it is not located.
 % Staging.AtMostOnePartner.separated, Located.keepsEachPartner,
 % Located.everyClauseInClass, at main 8438f77d
 
-\paragraph{The two semantics side by side.}
-Table~\ref{tab:semantics} sets these results beside those of
-Section~\ref{sec:plain}: under completeness the requirement reads only
-symbols, and under structural maximality it is recomputed from the values
-that the first stage hands on.
-
-\begin{table}[htb]
-\centering
-\small
-\begin{tabularx}{\textwidth}{@{}L{0.16\textwidth}%
-  >{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
-Plain staging & Under completeness & Under structural maximality \\
-\midrule
-by parts, on sets & \cond{private}, with $A \subseteq B$
-  (Thm.~\ref{thm:closure}(2)) & \cond{separated}, \cond{keeps partners}
-  and \cond{finds partners}, with one set of symbols
-  (Cor.~\ref{cor:surjection}(1)) \\
-\addlinespace
-by parts, on counts & and \cond{rigid} (Thm.~\ref{thm:closure}(3)), which
-  finitely many classes give (Thm.~\ref{thm:closure-counting}(3)) & and
-  \cond{rigid} (Cor.~\ref{cor:surjection}(3)), which finitely many classes
-  give (Cor.~\ref{cor:finite}) \\
-\addlinespace
-by symbols, on sets & no condition (Thm.~\ref{thm:closure}(1)) &
-  \cond{keeps partners in plain residuals} (Prop.~\ref{prop:symbols}) \\
-\addlinespace
-by symbols, on counts & and the rigidity of the classes of the first stage
-  that the second uses (Thm.~\ref{thm:closure}(3)) & and the same rigidity
-  (Prop.~\ref{prop:symbols}) \\
-\addlinespace
-which side can gain plain residuals & only the direct one
-  (Prop.~\ref{prop:inclusion}) & either: the direct one by competition, the
-  staged one by lost eligibility (Cor.~\ref{cor:inclusions}) \\
-\bottomrule
-\end{tabularx}
-\caption{Sufficient conditions for plain staging to be faithful, under
-each completion; an entry for counts adds to the conditions for sets. The
-mechanisms under each completion are those of Table~\ref{tab:mechanisms}.
-Under structural maximality, staging by parts needs one set of symbols for
-both stages.}
-\label{tab:semantics}
-\end{table}
-
-Under structural maximality the three conditions need one set of symbols
-for both stages. With $Q := \zs$, $A := \{\sy c\}$, $B := \{\sy a, \sy c\}$
-and
+\paragraph{One set of symbols.}
+Section~\ref{sec:plain} sets the two completions side by side. Under
+completeness the requirement reads only symbols, and staging by parts needs
+\cond{private} with $A \subseteq B$ (Theorem~\ref{thm:closure}(2)); under
+structural maximality it is recomputed from the values that the first stage
+hands on, and the three conditions need one set of symbols for both
+stages. For instance, let $Q := \zs$, $A := \{\sy c\}$,
+$B := \{\sy a, \sy c\}$ and
 \begin{leftdisplay}
 P := [\sy a^+(x), \sy c^+(x)] + [\sy c^-(\sy 0)] + [\sy a^-(\sy 1)],
 \end{leftdisplay}
