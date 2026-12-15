@@ -151,7 +151,6 @@ def concrete(rng,ct):
             g=ground(u,env);assert g==out[p] and match(t,g) is not None
         ct['reconstructed concrete solutions']+=1
 
-
 def deeper_frontiers(rng,ct):
     def term(d):return P(term(d-1),term(d-1)) if d and rng.random()<.6 else rng.choice([V(0),V(1),V(2),'nil','c','d'])
     for _ in range(500):
