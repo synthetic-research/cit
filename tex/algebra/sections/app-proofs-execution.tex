@@ -1,4 +1,176 @@
 % Part B writes this file.
+% ---------------------------------------------------------------------------
 \subsection{Proofs for Section~\ref{sec:execution}}\label{app:proofs-execution}
+% ---------------------------------------------------------------------------
 
-To be written.
+\paragraph{The valuation.} We prove items (1), (2), (4) and (5) of
+Lemma~\ref{lem:valuation}; item (3) is proved after its statement. Fix the
+selection $\sel = (\selm, \selq)$ of the contraction system $\Confs$, which
+satisfies (C2).
+
+\begin{proof}[Proof of Lemma~\ref{lem:valuation}\textup{(1)}]
+Choose an object $x_\kappa$ in each class $\kappa$ of $X$. A family with
+$m_\kappa$ members in each class $\kappa$ is isomorphic to the family of
+$m_\kappa$ copies of each $x_\kappa$, and to no other family of
+representatives, since an isomorphism of families matches members with
+isomorphic objects. So the classes of $\Fam(X)$ are the finitely supported
+families $m = (m_\kappa)_\kappa$ of natural numbers, the empty family being
+$m = 0$. An automorphism $(\phi, g)$ of the family of representatives moves
+each copy of $x_\kappa$ to a copy of $x_\kappa$, and has an automorphism
+$g_v$ of $x_\kappa$ at each copy $v$; every such pair is an automorphism.
+So the automorphism group is the product of the wreath products
+$\Aut(x_\kappa) \wr \mathfrak{S}_{m_\kappa}$, of order
+$\prod_\kappa m_\kappa! \, \lvert\Aut x_\kappa\rvert^{m_\kappa}$. The
+weight, the degree and the configuration of the family are
+$\prod_\kappa w(x_\kappa)^{m_\kappa}$, $\sum_\kappa m_\kappa n(x_\kappa)$
+and $\prod_\kappa C_{x_\kappa}^{m_\kappa}$. Every $n(x_\kappa)$ is at least
+$1$, and finitely many classes have each degree, so finitely many $m$ have
+each degree, and $\Fam(X)$ is finite in each degree. With
+$a_\kappa := w(x_\kappa) z^{n(x_\kappa)} C_{x_\kappa} /
+\lvert\Aut x_\kappa\rvert$,
+\begin{leftdisplay}
+\mu\bigl(\Fam(X)\bigr) = \sum_m \prod_\kappa \frac{a_\kappa^{m_\kappa}}
+  {m_\kappa!} = \prod_\kappa e^{a_\kappa} = e^{\mu(X)},
+\end{leftdisplay}
+where in each degree only finitely many factors differ from $1$, as
+$a_\kappa$ has degree $n(x_\kappa) \geq 1$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:valuation}\textup{(2)}]
+For an object $y$ of $Y$, let $F(y)$ be the set of the pairs $(N, c)$
+such that $(y, N, c)$ is an object of $\Econf_\sel(Y)$; it is finite, as
+$S_y$ is finite and the marks are bounded. Let $g \colon y \to y'$ be an
+isomorphism of $Y$, and $s := p(g)$, so that $s_* C_y = C_{y'}$. The
+bijection $s$ keeps types, so it carries a matching complete for $\selq$ to
+another, and the number of marks of each pair to that of its image; by
+(C2), $C_{y'}/sN = (s|)_*(C_y/N)$, so $sN$ is solvable when $N$ is, with an
+isomorphic residual. So $g$ is an isomorphism from $(y, N, c)$ to
+$(y', sN, c \circ s^{-1})$ in $\Econf_\sel(Y)$, and $(N, c) \mapsto (sN, c
+\circ s^{-1})$ is a bijection from $F(y)$ onto $F(y')$.
+
+Choose an object $y$ in each class of $Y$. By the above, every object of
+$\Econf_\sel(Y)$ is isomorphic to one over a chosen $y$. A morphism
+$(y, N, c) \to (y, N', c')$ is an automorphism $g$ of $y$ that carries
+$(N, c)$ to $(N', c')$; so two objects over $y$ are isomorphic exactly
+when they lie in one orbit of $\Aut(y)$ on $F(y)$, and the automorphism
+group of $(y, N, c)$ is the stabiliser $\Stab(N, c)$. An orbit has
+$\lvert\Aut y\rvert / \lvert\Stab(N, c)\rvert$ elements, whose residuals are
+isomorphic, and all of the weight and the degree of $y$. So the classes
+over $y$ contribute
+\begin{leftdisplay}
+\sum_{\text{orbits}} \frac{w(y)\, z^{n(y)}}{\lvert\Stab(N, c)\rvert}\,
+  C_y/N
+  = \frac{w(y)\, z^{n(y)}}{\lvert\Aut y\rvert} \sum_{(N, c) \in F(y)}
+  C_y/N = \frac{w(y)\, z^{n(y)}}{\lvert\Aut y\rvert}\, \E_\sel[C_y],
+\end{leftdisplay}
+and summing over the chosen objects gives
+$\mu(\Econf_\sel(Y)) = \E_\sel[\mu(Y)]$. Each class of degree $d$ lies over
+one of the finitely many classes of $Y$ of degree $d$, and over each in one
+of finitely many orbits; so $\Econf_\sel(Y)$ is finite in each degree.
+This is~\compI's Lemma ``Fibred cardinality'' for the functor
+$\Econf_\sel(Y) \to Y$ that forgets $(N, c)$, whose fibre over $y$ is the
+set $F(y)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:valuation}\textup{(4)}]
+An equivalence $(G, a)$ over $\Rk$ is full, faithful and meets every
+class, so it induces a bijection between the classes, and isomorphisms
+$\Aut(y) \to \Aut(G y)$. The component $a_y$ is an isomorphism
+$p(y) \to p'(G y)$ of $\Rk$, so $C_y$ and $C'_{Gy}$ have the same class
+in $\Lam_{\Confs}$; and weights and degrees are kept. So the two series
+have the same terms.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:valuation}\textup{(5)}]
+Both $\Int_\sel(X)$ and $\Int_{\bar\sel}(X)$ are finite in each degree, by
+(3). An object of $\Int_\sel(X)$ is $((x_v)_v, N, c)$ with
+$1 \leq c(\lambda) \leq \selm(\lambda)$, so every pair of $N$ has
+$\bar\selm(\lambda) = 1$; hence $U((x_v)_v, N, c) := ((x_v)_v, N, 1)$,
+with $1$ the marking by $1$, is an object of $\Int_{\bar\sel}(X)$, with the
+same residual, weight and degree, and $U$ sends a morphism to itself. The
+objects $(\Gamma, c)$ over an object $\Gamma$ of $\Int_{\bar\sel}(X)$ are
+its markings, $\prod_{\lambda \in N_\Gamma} \selm(\lambda)$ of them. An
+isomorphism $h \colon \Gamma' \to \Gamma$ of $\Int_{\bar\sel}(X)$ keeps
+types, hence numbers of marks, so it is an isomorphism
+$(\Gamma', c') \to (\Gamma, c' \circ \hat h^{-1})$ of $\Int_\sel(X)$ for
+each marking $c'$, where $\hat h$ is the bijection it induces on pairs.
+So, as in (2), every object of $\Int_\sel(X)$ is isomorphic to one over the
+chosen object $\Gamma$ of its class in $\Int_{\bar\sel}(X)$, the classes
+over $\Gamma$ are the orbits of $\Aut\Gamma$ on its markings, the
+automorphism group of $(\Gamma, c)$ is the stabiliser of $c$, and the
+classes over $\Gamma$ contribute
+$\bigl(\prod_{\lambda \in N_\Gamma} \selm(\lambda)\bigr)\,
+w(\Gamma)\, z^{n(\Gamma)} \res(\Gamma) / \lvert\Aut\Gamma\rvert$.
+\end{proof}
+
+\paragraph{The flow.}
+
+\begin{proof}[Proof of~\eqref{lem:exp-derivative}]
+The fusion bracket is a derivation in each argument
+(Proposition~\ref{prop:order-two}(2)), so
+$\fus{F}{F^{n-1}}_B = (n - 1) F^{n-2} \fus{F}{F}_B$ for $n \geq 2$, and by
+induction on $n \geq 1$, from the definition of the bracket
+(Definition~\ref{def:fusion}),
+\begin{leftdisplay}
+\D_B(F^n) &= \D_B(F) \, F^{n-1} + F \, \D_B(F^{n-1})
+  + \fus{F}{F^{n-1}}_B\\
+&= n F^{n-1} \, \D_B F + \tbinom{n}{2} F^{n-2} \, \fus{F}{F}_B .
+\end{leftdisplay}
+Dividing by $n!$ and summing over $n \geq 1$, with $\D_B(1) = 0$, gives
+the identity; the sums are finite in each degree, as $F$ has positive
+degree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:flow}]
+Each $\D_{\{f\}}$ removes two occurrences on $f$, so $\D_\tau$ is locally
+nilpotent, and $e^{\D_\tau}$ maps each coefficient to a finite sum; it
+keeps the degree in $z$ and fixes $1$, since $\D_\tau 1 = 0$. So
+$e^{\D_\tau} e^S$ is $1$ plus a series of positive degree, and
+$\Flow_\tau(S)$ is defined.
+(1) $\Flow_0(S) = \log e^S = S$. The operators $\D_{\{f\}}$ commute with
+each other, by Proposition~\ref{prop:laws}(1), so $e^{\D_\tau}
+e^{\D_{\tau'}} = e^{\D_{\tau + \tau'}}$, and
+\begin{leftdisplay}
+\Flow_\tau\bigl(\Flow_{\tau'}(S)\bigr) = \log\bigl(e^{\D_\tau}
+  e^{\D_{\tau'}} e^S\bigr) = \Flow_{\tau + \tau'}(S).
+\end{leftdisplay}
+(2) Write $\Flow := \Flow_\tau(S)$, which is a polynomial in $\tau$ in each
+degree. Then $\partial_\tau e^\Flow = \partial_\tau (e^{\tau \D_B} e^S) =
+\D_B e^\Flow$, while $\partial_\tau e^\Flow = e^\Flow \partial_\tau \Flow$,
+since the algebra is commutative; the identity~\eqref{lem:exp-derivative},
+over $\field[\tau]$, gives the equation after division by the invertible
+$e^\Flow$.
+(3) $\cp_{B,R}$ is an algebra homomorphism
+(Proposition~\ref{prop:closure}(1)), applied coefficientwise, so it
+commutes with the logarithm: $\cp_{B,R} \Flow_{1_B}(S) = \log \cp_{B,R}
+e^{\D_B} e^S$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:flow-interactions}]
+For an integer $\tau \geq 1$, the selection
+$\sel_\tau := (\tau 1_B, \emptyset)$ of stellar resolution gives each pair
+admissible on $B$ the marks $1, \dots, \tau$, gives the other pairs none,
+and requires nothing; so $\bar\sel_\tau = (B, \emptyset)$, and
+$\Int_{\bar\sel_\tau}(X) = \Int_{B,\emptyset}(X)$, as $\Req(\emptyset)$ is
+empty. By Proposition~\ref{prop:matching},
+$\E_{\sel_\tau}[K] = \sum_M \tau^{\lvert M \rvert} \ctr{K}{M} =
+e^{\tau \D_B} K$, over the solvable matchings $M$ on $B$. So
+Lemma~\ref{lem:valuation}(3) and~(5) give
+\begin{leftdisplay}
+\Flow_\tau(\mu(X)) = \log \E_{\sel_\tau}\bigl[e^{\mu(X)}\bigr]
+  = \mu\bigl(\Int_{\sel_\tau}(X)\bigr) = \sum_{[\Gamma]}
+  \tau^{\lvert M_\Gamma \rvert} \, \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert}
+  \, z^{n(\Gamma)} \, \res(\Gamma),
+\end{leftdisplay}
+over the classes of $\Int_{B,\emptyset}(X)$. In each degree, both sides
+are polynomials in $\tau$ with coefficients in $\Lam$: the right side is a
+finite sum, as $\Int_{B,\emptyset}(X)$ is finite in each degree, and the
+left side is a polynomial by the proof of Corollary~\ref{cor:recursion}.
+Their difference has infinitely many roots, so it is zero, and the
+identity holds for a formal $\tau$; then $\Flow^{(k)}$ is the sum over the
+classes with $k$ links. An interaction that is not complete on $B$
+relative to $O$ has an unlinked occurrence required on $B$ relative to
+$O$, which its residual keeps with its label, so $\cp_{B,\Req(O)}$ removes
+its term; it keeps the terms of the others, whose residuals have no
+occurrence required on $B$.
+\end{proof}
