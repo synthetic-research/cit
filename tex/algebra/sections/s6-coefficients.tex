@@ -1,4 +1,206 @@
 % Part B writes this file.
+% ===========================================================================
 \section{What a coefficient costs and keeps}\label{sec:coefficients}
+% ===========================================================================
 
-To be written.
+By Theorem~\ref{thm:correspondence}, each coefficient of an execution is a
+finite sum of groupoid weights, one for each class of accepted interactions
+with the given degree and residual. What does computing one coefficient
+cost, and what does a coefficient keep of the interactions it counts?
+
+The smallest example already shows where the cost lies. Execute on
+$\sy c$, under completeness, the two clauses $[\sy c^+(\sy a), \sy
+c^+(\sy b)]$ and $[\sy c^-(x), \sy c^-(y)]$, with constants $\sy a \neq
+\sy b$. An accepted interaction of degree $2$ has one instance of each
+clause, and its links pair the two literals of the first with those of the
+second by a permutation. Both permutations are solvable, by $x \mapsto \sy
+a$, $y \mapsto \sy b$ and by $x \mapsto \sy b$, $y \mapsto \sy a$, so the
+coefficient of $z^2 \emptyconf$ is $2$. Replace the second clause by
+$[\sy c^-(x), \sy c^-(x)]$: each permutation now asks for $x \eqd \sy a$
+and $x \eqd \sy b$ together, and the coefficient of $z^2 \emptyconf$ is
+$0$. The links of one interaction are solved together, through the
+variables that the positions of a clause share, and counting the solvable
+ones can be as hard as counting the colourings of a graph. What a
+coefficient keeps is a second question. It sums $w(\Gamma) /
+\lvert\Aut\Gamma\rvert$ over the classes, so it forgets how many classes
+there are and with which groups; and a clause with variables stands for
+its ground instances, whose execution a coefficient need not determine.
+
+% ---------------------------------------------------------------------------
+\subsection{Computing a coefficient}\label{sec:complexity}
+% ---------------------------------------------------------------------------
+
+Computing one coefficient is hard already for two clauses of degree $1$ on
+one symbol. Fix a symbol $\sy c$ and put $B := \{\sy c\}$. For $d \geq 1$
+and terms $t_1, \dots, t_d$ and $u_1, \dots, u_d$, let
+\begin{leftdisplay}
+L^+ &:= [\sy c^+(t_1), \dots, \sy c^+(t_d)], &
+L^- &:= [\sy c^-(u_1), \dots, \sy c^-(u_d)],
+\end{leftdisplay}
+and let $X(L^+, L^-)$ be the plain programme with the two clauses $L^+$
+and $L^-$, under completeness: its lists are labelled by themselves, with
+degree and weight $1$, and its obligations are its expressions together
+with $f^+(x)$ and $f^-(x)$ for every symbol $f$. Write $N(L^+, L^-)$ for
+the coefficient of $z^2 \emptyconf$ in $\mu(X(L^+, L^-))_B$. A permutation
+$\beta$ of $\{1, \dots, d\}$ is \emph{solvable} when the equations $t_i
+\eqd u_{\beta(i)}$, for $1 \leq i \leq d$, with the variables of $L^-$
+renamed apart from those of $L^+$, have a common unifier.
+
+\begin{lemma}[Two clauses]\label{lem:two-clauses}
+The classes of accepted interactions of degree $2$ over $X(L^+, L^-)$ on
+$B$ correspond one to one to the solvable permutations. Each has the
+residual $\emptyconf$ and no automorphism but the identity, and no accepted
+interaction has degree $1$. So the part of degree at most $2$ of
+$\mu(X(L^+, L^-))_B$ is $N(L^+, L^-) \, z^2 \emptyconf$, and $N(L^+,
+L^-)$ is the number of solvable permutations.
+\end{lemma}
+% status: by hand, proof in the paper; computed, check C9 of
+% Appendix app:checks
+
+Every occurrence is on $B$ and required, so an accepted interaction links
+all its occurrences, and a link joins a positive literal to a negative one;
+the proof (Appendix~\ref{app:proofs-coefficients}) reads the permutation
+off the links of an instance of $L^+$ and one of $L^-$. By
+Proposition~\ref{prop:matching} on $\Alg$, $N(L^+, L^-)$ is also the
+coefficient of $\emptyconf$ in $e^{\D_B}(L^+ L^-)$, the contraction of a
+single configuration. The size of the input is that of the lists written
+out, the number of occurrences of symbols and variables in $L^+$ and
+$L^-$. We take the class \#P from Valiant \cite[Sec.~2]{Valiant1979}: a
+function is in \#P when it counts the accepting computations of a
+nondeterministic Turing machine that runs in polynomial time. It is
+\emph{\#P-hard} when every function in \#P can be computed in polynomial
+time with an oracle for it, and \emph{\#P-complete} when it is moreover in
+\#P.
+
+The hard instances come from graphs. Let $\mathsf{G}$ be a finite graph,
+with the set of vertices $\mathsf{V}$ and the set of edges $\mathsf{E}$. A
+\emph{proper colouring} of $\mathsf{G}$ with three colours is a map
+$\mathsf{c} \colon \mathsf{V} \to \{1, 2, 3\}$ that gives the two ends of
+every edge different values, and $\operatorname{col}_3(\mathsf{G})$ is
+their number.
+
+\begin{lemma}[Lists that count colourings]\label{lem:colouring-lists}
+Let $\mathsf{G}$ have at least one edge and no isolated vertex, and orient
+each edge as a pair $(\mathsf{p}, \mathsf{q})$ of vertices. Take a symbol
+$\sy g_{\mathsf{pq}}$ for each edge, three symbols $\sy k_1$, $\sy k_2$
+and $\sy k_3$ for the colours, and a variable $x_{\mathsf{p}}$ for each
+vertex. The lists $L^+_{\mathsf{G}}$ and $L^-_{\mathsf{G}}$ have, for each
+edge $(\mathsf{p}, \mathsf{q})$:
+\begin{itemize}
+\item in $L^+_{\mathsf{G}}$, the six expressions $\sy c^+(\sy
+  g_{\mathsf{pq}}(\sy k_i, \sy k_{i'}))$, one for each ordered pair $(i,
+  i')$ of distinct colours;
+\item in $L^-_{\mathsf{G}}$, the expression $\sy c^-(\sy
+  g_{\mathsf{pq}}(x_{\mathsf{p}}, x_{\mathsf{q}}))$, whose variables are
+  shared with the edges at $\mathsf{p}$ and at $\mathsf{q}$, and five
+  expressions $\sy c^-(\sy g_{\mathsf{pq}}(y_{\mathsf{pq},k},
+  y'_{\mathsf{pq},k}))$, $1 \leq k \leq 5$, whose variables occur nowhere
+  else.
+\end{itemize}
+They have size polynomial in $\lvert \mathsf{V} \rvert + \lvert \mathsf{E}
+\rvert$, $L^+_{\mathsf{G}}$ has no variable, and
+\begin{leftdisplay}
+N(L^+_{\mathsf{G}}, L^-_{\mathsf{G}}) = (5!)^{\lvert \mathsf{E} \rvert} \,
+  \operatorname{col}_3(\mathsf{G}).
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+An expression of $L^+_{\mathsf{G}}$ for one edge can only be paired with
+one of $L^-_{\mathsf{G}}$ for the same edge, since distinct symbols have no
+unifier. The expression with $x_{\mathsf{p}}$ and $x_{\mathsf{q}}$ then
+receives the colours of the two ends, the five others receive the remaining
+pairs in any of $5!$ orders, and the shared variables make the colours of a
+vertex agree across its edges (Appendix~\ref{app:proofs-coefficients}).
+
+\begin{theorem}[Computing a coefficient]\label{thm:complexity}
+Let $N := N(L^+, L^-)$.
+\begin{enumerate}
+\item \emph{Ground arguments.} If no $t_i$ and no $u_i$ has a variable,
+  then $N = \prod_t m_t!$ when the lists $(t_1, \dots, t_d)$ and $(u_1,
+  \dots, u_d)$ are permutations of each other, where $m_t$ is the number of
+  indices $i$ with $t_i = t$; otherwise $N = 0$.
+\item \emph{Separated variables.} If no variable occurs in two expressions
+  of $L^+$, nor in two expressions of $L^-$, then $N =
+  \operatorname{perm}(A)$, the permanent of the matrix with $A_{ii'} = 1$
+  when $t_i$ and $u_{i'}$, renamed apart, have a unifier, and $A_{ii'} = 0$
+  otherwise. Whether $N \neq 0$ is then decided in polynomial time, and
+  computing $N$ is \#P-complete, already when $L^+$ has no variable.
+\item \emph{Shared variables.} For $L^+$ without variables and $L^-$
+  arbitrary, deciding whether $N \neq 0$ is NP-complete, and computing $N$
+  is \#P-complete.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper; computed, check C9 of
+% Appendix app:checks
+
+Membership is direct: a permutation is a certificate, checked by
+unification in linear time \cite{PatersonWegman1978}. With ground arguments
+a permutation is solvable exactly when it matches equal terms. With
+separated variables the equations of a permutation share no variable, so
+it is solvable exactly when each of its equations is, and $N$ is a
+permanent. Computing the permanent of a matrix of zeros and ones is
+\#P-complete \cite[Abstract and Thm~1]{Valiant1979}, every such matrix
+arises, and whether the permanent is nonzero is whether a bipartite graph
+has a perfect matching, which Hopcroft and Karp's algorithm decides in
+polynomial time \cite{HopcroftKarp1973}. With shared variables,
+Lemma~\ref{lem:colouring-lists} reduces 3-colourability, which is
+NP-complete \cite{GareyJohnsonStockmeyer1976}, to the nonvanishing of $N$.
+The proofs are in Appendix~\ref{app:proofs-coefficients}.
+
+So $N(L^+, L^-)$, a number of solvable permutations, is \#P-complete to
+compute on these inputs. A coefficient of an execution in general is a sum
+of groupoid weights, a rational number when the weights are, and not a
+number of accepting computations; what the theorem shows for it is that
+computing a coefficient is \#P-hard in general. The same lists show that
+already the existence of a class, in any degree, is hard.
+
+\begin{corollary}[Whether execution has a class]\label{cor:has-class}
+Let $\mathsf{G}$ be as in Lemma~\ref{lem:colouring-lists}, and $X :=
+X(L^+_{\mathsf{G}}, L^-_{\mathsf{G}})$. Every accepted interaction over $X$
+on $B$, of any degree, has the residual $\emptyconf$, and there is one
+exactly when $\mathsf{G}$ is 3-colourable. So deciding whether $\Int_B(X)$
+has an object, for a weighted plain programme $X$ under completeness with
+finitely many clauses and a set of symbols $B$, is NP-hard, already for
+the programmes $X(L^+, L^-)$ with $L^+$ without variables; for these, it is
+the question whether the series $\mu(X(L^+, L^-))_B$ is nonzero.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The hardness has two sources. With ground arguments both questions are
+easy, by~(1). With separated variables each link is solved on its own, and
+only the count is hard, as for perfect matchings, whose existence is easy
+and whose number is a permanent. With shared variables the links are
+solved together, and already their existence is hard. In every case a
+coefficient is a finite sum, and it is computable. Whether some
+coefficient is nonzero is a question about all degrees at once. A set of
+inputs is \emph{$\Sigma^0_1$-complete} when an algorithm lists exactly its
+elements, and every set that an algorithm lists reduces to it: some
+computable map sends exactly the elements of that set into it.
+
+\begin{corollary}[Whether execution has a class, over all
+degrees]\label{cor:has-class-undecidable}
+For a weighted plain programme $X$ under completeness with finitely many
+clauses and a finite set of symbols $B$, whether $\Int_B(X)$ has an object
+depends only on $B$ and on the lists of $X$, and the set of the pairs of
+$B$ and the lists of $X$ for which it has one is $\Sigma^0_1$-complete; so
+the question is undecidable.
+Hardness holds already when the degrees and weights are $1$, each list has
+at most two expressions, all of them literals on one symbol $\sy a$, and $B
+= \{\sy a\}$; every class then has the residual $\emptyconf$. When the
+weights are positive real numbers, as when they are $1$, $\Int_B(X)$ has an
+object exactly when the series $\mu(X)_B$ is nonzero.
+\end{corollary}
+% status: by hand, proof in the paper, except the hardness, which is proved
+% in [III], in its subsection Undecidability without (H)
+
+The interactions of each degree are finitely many up to the naming of their
+instances, and whether one is accepted is decided by unification, so an
+algorithm lists the inputs with an object; the hardness is~\compIII's
+Proposition ``Undecidable tests''. So the general question is undecidable,
+and NP-hard already on programmes for which it is decidable. All the
+undecidability lies in the quantifier over the degrees: each coefficient is
+computable, and no computable function of the programme bounds the degree
+of a smallest class, since with such a bound the finitely many interactions
+up to it would decide the question.
+

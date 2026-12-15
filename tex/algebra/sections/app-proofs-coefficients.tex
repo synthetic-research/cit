@@ -1,4 +1,184 @@
 % Part B writes this file.
+% ---------------------------------------------------------------------------
 \subsection{Proofs for Section~\ref{sec:coefficients}}\label{app:proofs-coefficients}
+% ---------------------------------------------------------------------------
 
-To be written.
+\paragraph{Computing a coefficient.}
+
+\begin{proof}[Proof of Lemma~\ref{lem:two-clauses}]
+Every occurrence of an instance is on $B$, and under completeness every
+occurrence on $B$ is required, so an accepted interaction links all its
+occurrences. A link admissible on $B$ joins two complementary literals,
+which have opposite signs. An interaction of degree $1$ has one instance,
+whose literals all have the same sign: it has no link, and it is not
+complete, since $d \geq 1$. An interaction of degree $2$ has two instances;
+if they carry the same clause, all its literals have the same sign, and it
+has no link and is not connected. So an accepted interaction $\Gamma$ of
+degree $2$ has one instance $v$ of $L^+$ and one instance $v'$ of $L^-$,
+and its links join each occurrence of $v$ to one of $v'$ and cover all of
+them: they are the links $(v, i) \lk{} (v', \beta(i))$ for a permutation
+$\beta$. The equations of these links are $t_i \eqd u_{\beta(i)}$, with the
+variables renamed apart by the instances, so $\Gamma$ is solvable exactly
+when $\beta$ is.
+
+Conversely, let $\beta$ be solvable. A unifier of the equations $t_i \eqd
+u_{\beta(i)}$ gives a common instance of the two arguments of each,
+renamed apart, so the links $(v, i) \lk{} (v', \beta(i))$ join
+complementary labels and are admissible on $B$; they form an interaction
+$\Gamma_\beta$ on one instance $v$ of $L^+$ and one instance $v'$ of
+$L^-$. It is connected, since $d \geq 1$, solvable and complete, so it is
+accepted; its residual is $\emptyconf$, its degree $2$ and its weight $1$.
+The groups are trivial, so an isomorphism is a bijection of instances that
+keeps indices and carries links onto links, positions included. Hence every
+accepted interaction of degree $2$ is isomorphic to exactly one
+$\Gamma_\beta$, the one with the same permutation, and $\Aut\Gamma_\beta$
+is trivial, since its two instances have different indices. By
+Theorem~\ref{thm:correspondence}, $\mu(X(L^+, L^-))_B = \mu(X(L^+,
+L^-)_B)$ has no term of degree $1$, and in degree $2$ it has the term $z^2
+\emptyconf$ once for each solvable $\beta$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:colouring-lists}]
+Each list has $6 \lvert \mathsf{E} \rvert$ expressions of bounded size. If
+$\Sym$ has too few symbols, distinct ground terms of size at most
+$\lvert \mathsf{E} \rvert + 3$ can stand for the $\sy g_{\mathsf{pq}}$ and
+the $\sy k_i$, since two ground terms have a unifier only when they are
+equal; the size stays polynomial. By Lemma~\ref{lem:two-clauses}, $N :=
+N(L^+_{\mathsf{G}}, L^-_{\mathsf{G}})$ is the number of solvable
+permutations. An expression of $L^+_{\mathsf{G}}$ for the edge
+$(\mathsf{p}, \mathsf{q})$ has a unifier with no expression of
+$L^-_{\mathsf{G}}$ for another edge, since distinct symbols have none; so a
+solvable $\beta$ sends the six expressions of $L^+_{\mathsf{G}}$ for each
+edge onto the six expressions of $L^-_{\mathsf{G}}$ for that edge. The
+expression of $L^+_{\mathsf{G}}$ sent to $\sy c^-(\sy
+g_{\mathsf{pq}}(x_{\mathsf{p}}, x_{\mathsf{q}}))$ is some $\sy c^+(\sy
+g_{\mathsf{pq}}(\sy k_i, \sy k_{i'}))$ with $i \neq i'$, and its equation
+binds $x_{\mathsf{p}}$ to $\sy k_i$ and $x_{\mathsf{q}}$ to $\sy k_{i'}$;
+the other five equations for the edge bind only their own variables, each
+to a colour. So the equations of $\beta$ have a unifier exactly when the
+colours bound to each $x_{\mathsf{p}}$ agree, and these colours then form a
+proper colouring $\mathsf{c}_\beta$, determined by $\beta$, since every
+vertex lies on an edge. Conversely, for a proper colouring $\mathsf{c}$,
+the solvable $\beta$ with $\mathsf{c}_\beta = \mathsf{c}$ are those that
+send, for each edge $(\mathsf{p}, \mathsf{q})$, the expression $\sy c^+(\sy
+g_{\mathsf{pq}}(\sy k_{\mathsf{c}(\mathsf{p})}, \sy
+k_{\mathsf{c}(\mathsf{q})}))$ to $\sy c^-(\sy
+g_{\mathsf{pq}}(x_{\mathsf{p}}, x_{\mathsf{q}}))$, and the five other
+expressions of $L^+_{\mathsf{G}}$ for the edge to the five other
+expressions of $L^-_{\mathsf{G}}$ for it, in any of $5!$ ways. So $N =
+(5!)^{\lvert \mathsf{E} \rvert} \operatorname{col}_3(\mathsf{G})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:complexity}]
+\emph{Membership.} By Lemma~\ref{lem:two-clauses}, $N$ is the number of
+solvable permutations. A permutation has size polynomial in $d$, and
+whether it is solvable is decided by unification, in time linear in the
+size of its equations \cite{PatersonWegman1978}. So deciding whether $N
+\neq 0$ is in NP, and computing $N$ is in \#P: guess a permutation, and
+accept when it is solvable.
+
+(1) A substitution fixes a ground term, so two ground terms have a unifier
+exactly when they are equal, and $\beta$ is solvable exactly when
+$u_{\beta(i)} = t_i$ for every $i$. Such permutations exist exactly when
+the two lists are permutations of each other, and they are then the
+bijections that send, for each term $t$, the $m_t$ indices of $t$ in the
+first list to the $m_t$ indices of $t$ in the second: there are $\prod_t
+m_t!$ of them.
+
+(2) After renaming apart, the equation $t_i \eqd u_{\beta(i)}$ has only the
+variables of the expression $i$ of $L^+$ and of the expression $\beta(i)$
+of $L^-$, so two equations of the system share no variable. Such a system
+has a unifier exactly when each of its equations has one: unifiers of the
+separate equations, each restricted to the variables of its own equation,
+combine into one substitution, which unifies them all. So $\beta$ is
+solvable exactly when $A_{i\beta(i)} = 1$ for every $i$, and $N =
+\sum_\beta \prod_i A_{i\beta(i)} = \operatorname{perm}(A)$. The matrix
+takes $d^2$ unifications, and $\operatorname{perm}(A) \neq 0$ exactly when
+the bipartite graph with an edge from $i$ to $i'$ whenever $A_{ii'} = 1$
+has a perfect matching, which Hopcroft and Karp's algorithm decides in
+polynomial time \cite{HopcroftKarp1973}. Computing the permanent of a
+matrix with entries $0$ and $1$ is \#P-complete \cite[Abstract and
+Thm~1]{Valiant1979}, and every such matrix $A$ of size $d$ arises from lists
+in which $L^+$ has no variable. Take symbols $\sy 0$, $\sy 1$ and $\sy r$,
+write $\underline{A_{ii'}}$ for the symbol $\sy 0$ or $\sy 1$ that the
+entry $A_{ii'}$ names, and put
+\begin{leftdisplay}
+t_i &:= \sy r(\underline{A_{i1}}, \dots, \underline{A_{id}}),\\
+u_{i'} &:= \sy r(y_{i'1}, \dots, y_{i'(i'-1)}, \sy 1, y_{i'(i'+1)},
+  \dots, y_{i'd}),
+\end{leftdisplay}
+with distinct variables $y_{i'k}$. Then $t_i$ and $u_{i'}$ have a unifier
+exactly when the entry $i'$ of $t_i$ is $\sy 1$, that is, when $A_{ii'} =
+1$; no variable occurs in two expressions, and the lists have size
+$O(d^2)$. If $\Sym$ has too few symbols, distinct ground terms can stand
+for $\sy 0$, $\sy 1$ and $\sy r$, since two ground terms have a unifier
+only when they are equal. So computing the permanent reduces to
+computing $N$ on these inputs, which is therefore \#P-hard, and
+\#P-complete by membership.
+
+(3) Membership was shown above, and computing $N$ is \#P-hard by~(2), whose
+lists $L^+$ have no variable. For NP-hardness we reduce the 3-colourability
+of graphs, which is NP-complete \cite{GareyJohnsonStockmeyer1976}. A graph
+without edges is 3-colourable, and removing isolated vertices does not
+change 3-colourability, so let $\mathsf{G}$ have at least one edge and no
+isolated vertex. Its lists $L^+_{\mathsf{G}}$ and $L^-_{\mathsf{G}}$
+(Lemma~\ref{lem:colouring-lists}) have size polynomial in $\lvert
+\mathsf{V} \rvert + \lvert \mathsf{E} \rvert$, $L^+_{\mathsf{G}}$ has no
+variable, and $N(L^+_{\mathsf{G}}, L^-_{\mathsf{G}}) = (5!)^{\lvert
+\mathsf{E} \rvert} \operatorname{col}_3(\mathsf{G})$ is nonzero exactly
+when $\mathsf{G}$ is 3-colourable.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:has-class}]
+Let $\Gamma$ be an accepted interaction over $X$ on $B$. As in the proof of
+Lemma~\ref{lem:two-clauses}, every occurrence of $\Gamma$ is required, so
+$\Gamma$ links all its occurrences and its residual is $\emptyconf$. A link
+joins two literals of opposite signs, so it joins an occurrence of an
+instance of $L^+_{\mathsf{G}}$, whose literals are positive, to one of an
+instance of $L^-_{\mathsf{G}}$, whose literals are negative. Since $\Gamma$
+has an instance and the lists are not empty, $\Gamma$ has a link, hence an
+instance $v$ of $L^-_{\mathsf{G}}$. Let $\theta$ be a unifier of
+$E(\Gamma)$, and write $(x_{\mathsf{p}})_v$ for the variable
+$x_{\mathsf{p}}$ renamed in $v$. The expression of $v$ for an edge
+$(\mathsf{p}, \mathsf{q})$, $\sy c^-(\sy g_{\mathsf{pq}}((x_{\mathsf{p}})_v,
+(x_{\mathsf{q}})_v))$, is linked to an expression $\sy c^+(\sy
+g_{\mathsf{p'q'}}(\sy k_i, \sy k_{i'}))$ of an instance of
+$L^+_{\mathsf{G}}$, with $i \neq i'$; distinct symbols have no unifier, so
+$(\mathsf{p'}, \mathsf{q'}) = (\mathsf{p}, \mathsf{q})$,
+$(x_{\mathsf{p}})_v[\theta] = \sy k_i$ and $(x_{\mathsf{q}})_v[\theta] = \sy
+k_{i'}$. Every vertex lies on an edge, so $(x_{\mathsf{p}})_v[\theta] = \sy
+k_{\mathsf{c}(\mathsf{p})}$ for a map $\mathsf{c} \colon \mathsf{V} \to \{1,
+2, 3\}$, and $\mathsf{c}(\mathsf{p}) \neq \mathsf{c}(\mathsf{q})$ for every
+edge $(\mathsf{p}, \mathsf{q})$: $\mathsf{c}$ is a proper colouring with
+three colours. Conversely, if $\mathsf{G}$ is 3-colourable, then
+$N(L^+_{\mathsf{G}}, L^-_{\mathsf{G}}) \neq 0$ by
+Lemma~\ref{lem:colouring-lists}, and Lemma~\ref{lem:two-clauses} gives an
+accepted interaction of degree $2$. The lists are built in polynomial time,
+and 3-colourability is NP-complete \cite{GareyJohnsonStockmeyer1976}, so the
+question is NP-hard. The weights of $X(L^+, L^-)$ are $1$, so by
+Theorem~\ref{thm:correspondence} each class adds $1 /
+\lvert\Aut\Gamma\rvert > 0$ to the coefficient of $z^{n(\Gamma)}
+\emptyconf$, and the series $\mu(X(L^+, L^-))_B$ is nonzero exactly when
+there is a class.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:has-class-undecidable}]
+\emph{Membership.} Under completeness every occurrence on $B$ is required,
+so an interaction is accepted when it is admissible on $B$, connected,
+solvable and links every occurrence on $B$. This depends only on $B$ and on
+the lists of $X$, which are labelled by themselves, and they form the
+input. Up to the naming of their instances, there are finitely many
+interactions with at most $n$ instances, as $X$ has finitely many clauses,
+and whether one is accepted is decided by unification
+\cite{Robinson1965}. Listing, for $n = 1, 2, \dots$, the interactions with
+at most $n$ instances over each of the first $n$ inputs, and keeping the
+inputs for which one is accepted, lists exactly the inputs with an
+object. \emph{Hardness.}~\compIII\ proves it, in its Proposition
+``Undecidable tests''. In the programmes for which the statement asserts
+hardness, every expression is a literal on $B$, so an accepted interaction
+links all its occurrences, and its residual is $\emptyconf$.
+\emph{Positive weights.} By Theorem~\ref{thm:correspondence}, $\mu(X)_B =
+\mu(X_B)$, and each class adds $w(\Gamma) / \lvert\Aut\Gamma\rvert > 0$ to
+the coefficient of $z^{n(\Gamma)} \res(\Gamma)$; a finite sum of positive
+numbers is positive.
+\end{proof}
