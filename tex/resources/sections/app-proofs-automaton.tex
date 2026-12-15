@@ -788,7 +788,8 @@ the input $\eta := c_k \cdots c_1$ of length $k$. By \compIII, Lemma
 ``Determinism'', the walk then follows the run of $M$ on $\eta$, and it
 reaches the reset exactly when $M$ halts on $\eta$. So the excursions
 correspond to the words $\eta$ on the letters $\sy 0$ and $\sy 1$ in
-$\mathrm{Halt}(M)$, with the weights $2^{-|\eta|}$, and by
+the set $\mathrm{Halt}(M)$ of the inputs on which $M$ halts, with the
+weights $2^{-|\eta|}$, and by
 Lemma~\ref{auto:lem:reset},
 \begin{leftdisplay}
 \mval = -\log\Bigl(1 - \sum_{\eta} 2^{-|\eta|}\Bigr) \qquad \text{(over

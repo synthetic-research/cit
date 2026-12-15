@@ -1,4 +1,678 @@
-% The coordinator writes this file.
+% ===========================================================================
 \section{Notation}\label{app:notation}
+% ===========================================================================
 
-To be written.
+Table~\ref{tab:notation} lists the notation of the paper section by
+section, from the opening to the open problems, and then what the
+appendices add; notation that Section~\ref{sec:cost} only announces is
+listed with the section that develops it. The last column gives the
+definition, section or subsection that introduces each symbol. Notation of
+\compI, \compII\ and \compIII\ is marked as theirs, with the place where
+this paper recalls it.
+Concrete symbols are set upright, as $\sy a$, $\sy c$ and $\nil$. Square
+brackets enclose configurations, as $[\sy a^-(t), \sy b^+(t')]$, and
+classes, as $[\Gamma]$. A substitution follows its term, as in
+$t[\theta]$. A set of symbols as a subscript of a series or a programme
+marks its execution on that set, as in $\sigma_R$ and $P_S$. The focus is
+left out of $\pol_\foc$, $\cl_\foc$ and $\le_\foc$ when it is fixed. Small
+capitals name decision problems, as $\prob{Fin}_k$, and sans-serif letters
+complexity classes, as $\cc{P}$. Primes and indices give further objects of
+the same kind, as $u'$ and $E_1$, unless a row says otherwise. Some letters
+have a second role in part of the paper, among them $A$, $B$, $c$, $d$,
+$D$, $e$, $f$, $F$, $g$, $G$, $h$, $H$, $J$, $K$, $L$, $M$, $N$, $p$, $P$,
+$q$, $Q$, $r$, $s$, $S$, $t$, $T$, $v$, $V$, $w$, $W$, $x$, $X$, $y$, $z$,
+$\alpha$, $\beta$, $\gamma$, $\delta$, $\Delta$, $\epsilon$, $\varepsilon$,
+$\zeta$, $\eta$, $\Theta$, $\vartheta$, $\iota$, $\kappa$, $\Lambda$,
+$\mu$, $\Xi$, $\pi$, $\rho$, $\sigma$, $\Sigma$, $\Phi$, $\psi$, $\omega$
+and $\Omega$; the table lists each role in the group where it is
+introduced. Letters for numbers, such as $k$, $l$, $m$, $n$, $\lambda$ and
+$\xi$, are reused with the meaning given where they occur. The notation of the
+sources, which quotations keep, is marked as theirs.
+
+\begingroup
+\small
+\begin{longtable}{@{}L{0.22\textwidth}L{0.57\textwidth}L{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Defined in \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table~\ref{tab:notation}, continued}} \\
+\toprule
+Symbol & Meaning & Defined in \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{Notation, by topic. Each row gives a symbol, its meaning, and the
+definition, section or subsection where it is introduced.}
+\label{tab:notation}
+\endlastfoot
+% ---------------------------------------------------------------------------
+\multicolumn{3}{@{}l}{\emph{What an observation costs}
+  (Section~\ref{sec:cost})} \\
+\addlinespace[2pt]
+\compI, \compII, \compIII & Papers I, II and III of the series, cited by
+  the names of their results & Sec.~\ref{cost:companions} \\
+$u$, $v$, $w$; $x$ & points of an interface; tests, with the opposite
+  signs; from \compIII & Sec.~\ref{sec:cost} \\
+$x \circ u$; $\foc$ & the outcome, a series without literals; a focus, a
+  predicate on outcomes, and $u$ \emph{passes} $x$ when $x \circ u$
+  satisfies it; from \compIII & Sec.~\ref{sec:cost} \\
+$\eqto{u}$; $\cl_\foc\eqto{u}$ & the predicate ``is $u$'', which $u$
+  alone satisfies; the \emph{principal closed predicate} of $u$, the
+  points that pass every test that $u$ passes; from \compIII &
+  Sec.~\ref{sec:cost} \\
+$R$, $S$; $Q$ & interfaces, finite sets of symbols each with a sign; a
+  further interface; from \compIII. In Sections~\ref{sec:cost}
+  and~\ref{sec:focus}, $R$ has $\sy a$ negative and $\sy b$ positive &
+  Sec.~\ref{cost:example}, Sec.~\ref{focus:flat} \\
+$\Prog$; $g \circ f$ & the compact closed category of interfaces and
+  series composed by execution; the composite $(f + g)_S$ of $f \colon R
+  \to S$ and $g \colon S \to Q$; from \compIII & Sec.~\ref{cost:example},
+  Ex.~\ref{flows:ex-four} \\
+$\emptyconf$; $\zs$ & the empty configuration; the empty series; from
+  \compIII & Sec.~\ref{cost:example} \\
+$U$, $V$, $W$ & closed predicates on the points of an interface; from
+  \compIII & Sec.~\ref{cost:measures} \\
+$\nil$ & the designated symbol of \compI, used as the fallback symbol &
+  Sec.~\ref{cost:results},
+  Sec.~\ref{auto:sec:rules} \\
+$\Theta(\cdot)$; $O(\cdot)$ & a quantity between two positive constant
+  multiples of the argument; one at most a constant multiple of it &
+  Sec.~\ref{cost:results}, Sec.~\ref{sec:composition} \\
+$\cc{L}$; $\cc{coNL}$ & deterministic logarithmic space; the complements
+  of the problems in $\cc{NL}$ & Sec.~\ref{cost:classical} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Flows} (Section~\ref{sec:flows})} \\
+\addlinespace[2pt]
+$t$, $t'$; $\sy a(t)$ & terms, which are variables, symbols and pairs $(t,
+  t')$; the pair $(\sy a, t)$; from \compI & Sec.~\ref{flows:terms} \\
+$y$, $y'$, $y_0, \dots$ & variables; the letter $x$ names tests &
+  Sec.~\ref{flows:terms} \\
+$\theta$; $t[\theta]$; $\theta\theta'$ & a substitution; its value on
+  $t$; $\theta$ followed by $\theta'$; from \compI &
+  Sec.~\ref{flows:terms} \\
+$t \eqd t'$ & an equation. A unifier of equations is \emph{principal}
+  when every unifier is it followed by a substitution; from \compI &
+  Def.~\ref{flows:product} \\
+$\size{t}$; $\hgt(t)$ & the number of nodes of $t$; its height in
+  pairs & Def.~\ref{def:terms} \\
+$\pi$; $|\pi|$; $t|_\pi$ & an address, a word over $\{1, 2\}$; its length,
+  a depth; the subterm of $t$ at $\pi$ & Def.~\ref{def:terms} \\
+$\operatorname{va}(t)$ & the addresses of the occurrences of variables in
+  $t$ & Def.~\ref{def:terms} \\
+$E$; $t$, $t'$ & a flow $[\sy c^-(t), \sy d^+(t')]$; its left and right
+  arguments & Def.~\ref{def:flows} \\
+$\hgt(E)$; $\rk(E)$ & the larger height of its arguments; its rank, the
+  number of its distinct variables & Def.~\ref{def:flows} \\
+$\sigma$; $\rk(\sigma)$ & a series, and a substitution in
+  Lemma~\ref{flows:replace}; the largest rank of a flow of nonzero weight
+  in $\sigma$, or $0$ & Def.~\ref{def:flows}, Lem.~\ref{flows:replace} \\
+$E_1, \dots, E_n$ & flows $[\sy a_j^-(t_j), \sy a_{j+1}^+(t'_j)]$, whose
+  principal product links each to the next & Def.~\ref{flows:product} \\
+$\bar t$ & the overlay $t[\theta] = t'[\theta]$ of two linear terms &
+  Lem.~\ref{flows:overlay} \\
+$\Gamma$; $\gamma$; $\res(\Gamma)$; $\theta_\Gamma$ & an interaction, from
+  \compI; its instances; its residual, the plain residual of \compI; a
+  principal unifier of its equations & Sec.~\ref{flows:paths} \\
+$\sigma_R$; $w(\Gamma)$; $\Aut\Gamma$; $[\Gamma]$ & the execution of
+  $\sigma$ on $R$; the weight of $\Gamma$; its automorphisms; its class;
+  from \compIII & Sec.~\ref{flows:paths} \\
+$P$ & a programme; from \compIII & Prop.~\ref{prop:paths-cycles} \\
+$s_\gamma$; $\rho_\gamma$ & a bijection of positions and a substitution
+  given to the instance $\gamma$ & Lem.~\ref{flows:replace} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Composition and rank}
+  (Section~\ref{sec:composition})} \\
+\addlinespace[2pt]
+$k$, $l$; $E$ & the ranks of two balanced flows; their principal product,
+  of rank at most $\max(k, l, k + l - 2)$ when $k, l \ge 1$, and $0$
+  otherwise & Thm.~\ref{thm:composition-bound} \\
+$\Prog_k$ & for $k = 1, 2$, the morphisms of $\Prog$ whose clauses are
+  $\emptyconf$ or balanced flows of rank at most $k$ & Thm.~\ref{thm:caps}
+  \\
+$D$; $\sy a$, $\sy b$; $\sy e$ & the depth of the scanner; its public
+  symbols; its hidden one & Sec.~\ref{comp:scanner} \\
+$\sy{pad}$, $\sy{left}$, $\sy{right}$, $\sy{stop}$ & the other symbols of
+  the arguments of the scanner & Sec.~\ref{comp:scanner} \\
+$\sy{enter}_i$, $\sy{turn}_i$, $\sy{done}_i$ & the phase symbols at the
+  level $i$ & Sec.~\ref{comp:scanner} \\
+$\sy{pad}^n(t)$ & $t$ inside $n$ pads & Sec.~\ref{comp:scanner} \\
+$\mathrm{enter}_i(t, t')$; $\mathrm{bl}_i$ & the record of the phase
+  $\sy{enter}_i$, with the current subtree $t$ and the context $t'$, and
+  likewise $\mathrm{turn}_i$ and $\mathrm{done}_i$; the ballast &
+  Sec.~\ref{comp:scanner}, Sec.~\ref{dec:sec-three} \\
+$\mathrm{lf}_i(t, t')$, $\mathrm{rf}_i(t, t')$ & the left and the right
+  frame, which hold a subtree $t$ and the outer context $t'$ &
+  Sec.~\ref{comp:scanner} \\
+$\sigma_D$; $\mathrm{tree}_D$; $E_{\mathrm{fine}}$ & the scanner, of $4D +
+  3$ flows; a term with distinct variables at its $2^D$ addresses of
+  length $D$; the residual of the scanner, of rank $2^D$ &
+  Sec.~\ref{comp:scanner} \\
+$n_D$ & the number of bits of the scanner & Thm.~\ref{thm:scanner} \\
+$\sy e'$; $f_D$, $g_D$; $S$ & a copy of $\sy e$; the two morphisms into
+  which the scanner splits; the interface $\{\sy e, \sy e'\}$ &
+  Sec.~\ref{comp:scanner} \\
+$m$; $h$ & bounds on the nodes and on the heights of arguments. A subterm
+  is \emph{large} when it has more than $m$ nodes & Sec.~\ref{comp:pruning}
+  \\
+$s$; $\operatorname{pr}_m(s)$ & a term; its pruning, with $\nil$ at its
+  outermost protected forks & Sec.~\ref{comp:pruning} \\
+$t[\nil]$; $\Phi$ & $t$ with $\nil$ for its variables; a map on terms that
+  commutes with the steps & Lem.~\ref{comp:transfer} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{What a focus sees} (Section~\ref{sec:focus})}
+  \\
+\addlinespace[2pt]
+$\Ffin$, $\FGoI$, $\Fone$, $\Fe$, $\Fset$ & the five foci of \compIII,
+  which accept $\sigma$ when $\aug(\sigma) < \infty$, $0 <
+  \sigma(\emptyconf) < \infty$, $\aug(\sigma) = 1$, $\sigma = \emptyconf$,
+  and $\sigma = r\, \emptyconf$ with $r \in (0, \infty]$ &
+  Sec.~\ref{focus:erasure-sec} \\
+$\aug(\sigma)$; $\sigma(E)$ & the augmentation, the total weight of
+  $\sigma$; the weight of $E$ in $\sigma$ & Sec.~\ref{focus:erasure-sec} \\
+$\er$; $\pf$ & the erasure, which deletes plain terms; the plain-free part,
+  the clauses without plain terms & Sec.~\ref{focus:erasure-sec} \\
+$\Prog_0$ & the morphisms of $\Prog$ without plain terms &
+  Sec.~\ref{focus:erasure-sec} \\
+$S$ & a set of symbols, as in $\sigma_S$ & Lem.~\ref{lem:erasure} \\
+$\pol_\foc$; $\cl_\foc$ & the polar and the closure at $\foc$; from
+  \compIII & Sec.~\ref{focus:flat} \\
+$u$; $w_i$ & a finite flat point, finitely many flows and $\emptyconf$;
+  the weights of its flows & Def.~\ref{def:flat-point} \\
+$u_{\fl}$ & the flow part of $u$, without its weight at $\emptyconf$ &
+  Def.~\ref{def:flat-point} \\
+$(t, t')$; $\gw{u}(t, t')$; $\gr(u)$ & a ground pair; the ground weight,
+  the total weight of the flows of $u$ that have it as an instance; the
+  ground relation, its support & Def.~\ref{def:flat-point} \\
+$E \preceq E'$; $E \prec E'$ & $E$ is an instance of $E'$; a proper one &
+  Sec.~\ref{focus:flat} \\
+$E^\sharp$ & $E$ with distinct new symbols for its variables &
+  Sec.~\ref{focus:flat} \\
+$\lambda$; $L$; $[L^n]$ & the weight of a reverse probe $\lambda[\sy
+  a^+(t), \sy b^-(t'), L]$; its list of ground plain terms; $n$ copies of
+  $L$ & Prop.~\ref{focus:reverse-probe} \\
+$\mathrm{mk}_{t, t'}$ & the marked test $[\sy a^+(t), \sy b^-(t'), \sy c]$
+  & Sec.~\ref{focus:probes} \\
+$\gs(\sigma)$ & the ground support, the ground instances of the clauses
+  of $\sigma$ & Sec.~\ref{focus:ground-relation} \\
+$P$; $u^{\uparrow}$ & a finite set of flows; the transform of \compI,
+  which adds up the weights above each flow & Sec.~\ref{focus:normal} \\
+$N(u)$ & the normal form, the flow part without the proper instances of
+  flows of weight $\infty$ & Def.~\ref{def:normal-form} \\
+$\Phi_x(u)$ & $(x \circ u_{\fl})(\emptyconf)$ & Sec.~\ref{focus:normal} \\
+$A_\foc$ & the numbers that the focus $\foc$ accepts &
+  Sec.~\ref{focus:transport-sec} \\
+$r$; $s$; $\Delta_\foc(s)$ & a contribution of the flow part; a scalar;
+  the contributions $r$ with $s + r \in A_\foc$ &
+  Sec.~\ref{focus:transport-sec} \\
+$s \sim s'$; $N_\foc(u)$ & $\Delta_\foc(s) = \Delta_\foc(s')$, whose
+  classes are the regimes; the regime of $u$ with the normal form of its
+  flow part in the monoid $\{0\}$, $\{0 < 1\}$ or $[0, \infty]$ of the
+  regime & Def.~\ref{def:normal-at-focus} \\
+$u \le_\foc v$; $v_\infty$ & $u \in \cl_\foc\eqto{v}$; the flows of
+  $N(v)$ of weight $\infty$ & Sec.~\ref{focus:order-sec} \\
+$u \sqsubseteq v$ & the flow order: $\Phi_x(v) < \infty$ implies
+  $\Phi_x(u) < \infty$ for every test $x$ without plain terms &
+  Def.~\ref{focus:def-flow-order} \\
+$(t, t')$; $\sy c$, $\sy d$, $\sy k$; $\sy f(t)$, $\sy h(t)$ & in a point,
+  the flow $[\sy a^-(t), \sy b^+(t')]$ of weight $1$; distinct constants;
+  the terms $(\sy f, t)$ and $(\sy h, t)$ & Sec.~\ref{focus:flow-order} \\
+$\pi(F, G)$; $F$, $G$ & a transport plan from $u$ to $v$; flows of $N(u)$
+  and of $N(v)$ & Sec.~\ref{focus:flow-order} \\
+$(t, t')$; $\gw{u}(t, t')$ & a \emph{rectangle}, two terms with no common
+  variable; the weight of $u$ on it & Sec.~\ref{focus:flow-order} \\
+$x_\lambda$ & the test $\lambda [\sy a^+(y), \sy b^-(\sy f(y))]$ &
+  Prop.~\ref{focus:constant-factor} \\
+$\rk_\foc(U)$ & the least rank of a finite flat point $v$ with
+  $\cl_\foc\eqto{v} = U$ & Def.~\ref{def:rank-focus} \\
+$E_{\mathrm{broad}}$; $u_D$ & a flow of rank $1$ of which
+  $E_{\mathrm{fine}}$ is an instance; $w E_{\mathrm{broad}} + w'
+  E_{\mathrm{fine}}$, for weights $w$ and $w'$ & Sec.~\ref{focus:rank} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Execution as an automaton}
+  (Section~\ref{sec:automaton})} \\
+\addlinespace[2pt]
+$E_i$, $i \in J$; $w_i$ & the rules $[\sy a^-(t_i), \sy a^+(t'_i)]$ of a
+  programme, with their inputs and outputs; their weights &
+  Def.~\ref{def:rules} \\
+$\meas{R}{\sigma}{\tau}$; $\mu(P)$ & the measurement $\aug((\sigma +
+  \tau)_R)$ of graded series; the graded series that $P$ presents; from
+  \compIII & Def.~\ref{def:rules} \\
+$\mval(z)$; $a_n$; $\mval$ & the scalar as a series; its coefficients;
+  $\mval(1)$ & Def.~\ref{def:rules} \\
+$V_\Gamma$ & the set of the instances of $\Gamma$ & Def.~\ref{def:rules},
+  Sec.~\ref{sec:fragments} \\
+$\omega$; $|\omega|$; $w(\omega)$; $\Gamma_\omega$ & a word $i_1 \cdots
+  i_n$; its length; its weight; its cycle & Def.~\ref{def:rules} \\
+$\Sym$ & the infinite set of symbols of \compIII, with $\nil$ &
+  Sec.~\ref{auto:sec:rules} \\
+$g_0, \dots, g_n$ & a walk, whose consecutive terms form steps of the
+  rules & Sec.~\ref{auto:sec:rules} \\
+$E_\omega$ & the principal product of the rules of $\omega$ &
+  Sec.~\ref{auto:sec:automaton} \\
+$h$ & the largest height of an argument of the rules &
+  Thm.~\ref{thm:automaton} \\
+$\iota$; $\Phi$; $\ini$, $\acc$ & the initial state of the symbolic
+  automaton; its matrix; the indicator vectors of its initial and
+  accepting states & Thm.~\ref{thm:automaton} \\
+$\mathbb{Q}(w)$ & the field generated by the weights &
+  Thm.~\ref{thm:automaton} \\
+$\Sym_P$; $K$ & the symbols of $P$; the ground terms of height at most $h$
+  over $\Sym_P \cup \{\nil\}$ & Lem.~\ref{lem:truncation} \\
+$\tcut{h'}{g}$; $d(y)$ & the truncation of $g$ at the height $h'$; the
+  depth of $y$ & Sec.~\ref{auto:sec:support} \\
+$T_i$; $T_\omega$; $\Omega$ & the matrix of the steps of $E_i$ in $K$;
+  $T_{i_1} \cdots T_{i_n}$; the step matrix $\sum_i w_i T_i$ &
+  Sec.~\ref{auto:sec:support} \\
+$\trace$; $\specrad(\Omega)$ & the trace; the spectral radius &
+  Sec.~\ref{auto:sec:support}, Sec.~\ref{auto:sec:finite} \\
+$c(\Omega)$; $\mathbf{1}$; $\psi$ & $\sum_{n \ge 1} \trace(\Omega^n)/n$;
+  the vector of ones; $(1 - \Omega)^{-1}\mathbf{1}$ & Thm.~\ref{thm:spectral}
+  \\
+$\zeta(z)$ & the zeta function $\exp \mval(z)$ & Sec.~\ref{auto:sec:finite}
+  \\
+$\dual$; $\Omega_{\dual}$ & the partner relation of \compIII, as in
+  $\sy a^+(t'_i) \dual \sy a^-(t_{i'})$; the partner matrix &
+  Sec.~\ref{auto:sec:finite} \\
+$\bar w$ & the largest of $1$ and the weights & Sec.~\ref{auto:sec:finite}
+  \\
+$\agr$ & the agreement of ground terms & Sec.~\ref{auto:sec:values} \\
+$\ext{k}$; $\Omega_k$ & the $k$-th exterior power; $\sum_i w_i \ext{k}
+  T_i$ & Thm.~\ref{thm:rational} \\
+$\nu$; $\nu^d$ & a word, in Theorem~\ref{thm:rational} a solvable cyclic
+  word that is not a power; $\nu$ repeated $d$ times &
+  Sec.~\ref{auto:sec:rules} \\
+$\xi$ & a real variable & Thm.~\ref{thm:rational} \\
+$c$, $c'$; $F$ & real algebraic numbers; a rational function &
+  Thm.~\ref{thm:compare-one} \\
+$\kappa$ & a control symbol, as in a stack $(\kappa, t)$ &
+  Sec.~\ref{auto:sec:beyond} \\
+$\Omega^\circ$; $\Omega^\pm_{\sy c}$ & the matrices of the levels; of the
+  pushes and pops of $\sy c$ & Sec.~\ref{auto:sec:beyond} \\
+$\Xi(z)$ & the matrix of the series of the arches; in
+  Lemma~\ref{auto:lem:reset}, the series of the excursions &
+  Prop.~\ref{auto:prop:one-stack} \\
+$i_0$; $t'_{i_0}$ & a reset; its anchor & Sec.~\ref{auto:sec:beyond} \\
+$\Sigma^0_1$, $\Sigma^0_2$; $\Pi^0_1$, $\Pi^0_2$ & the r.e.\ sets, and
+  the sets $\exists i\, \forall l$ over a decidable relation; their
+  complements & Sec.~\ref{auto:sec:beyond}, Sec.~\ref{sec:fragments},
+  Sec.~\ref{rel:related} \\
+$\Psi(z)$; $\psi_n$ & $\sum_{n \ge 0} \psi_n z^n$; its coefficients
+  $\binom{2n}{n}^2$ & Thm.~\ref{auto:thm:outside},
+  App.~\ref{auto:app-outside} \\
+$\sy{gen}$, $\sy{inc}$, $\sy{ret}$, $\sy{end}$; $\sy 0$, $\sy 1$ & the
+  tags of the counter; its digits & Thm.~\ref{auto:thm:outside} \\
+$(t_1, t_2, \dots, t_n)$ & $(t_1, (t_2, \dots, t_n))$; from \compIII &
+  Thm.~\ref{auto:thm:outside}, Ex.~\ref{dec:ex-doubling} \\
+$\eta$; $\Lang$; $|\Lang|$ & a binary input; a set of binary words, after
+  Theorem~\ref{auto:thm:outside} the words $\sy 1^n$ on which a machine
+  halts; its number of elements & Sec.~\ref{auto:sec:beyond} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{The cost of deciding}
+  (Section~\ref{sec:deciding})} \\
+\addlinespace[2pt]
+$\decpad(t)$ & $(\sy{pad}, t)$ & Ex.~\ref{dec:ex-doubling} \\
+$\sy n_j$; $\sy g_i$; $D_d$ & the heights of a stack; its tasks; a
+  programme whose shortest solvable word has $2^d$ letters &
+  Ex.~\ref{dec:ex-doubling} \\
+$\prob{Exist}_k$; $\prob{Fin}_k$; $\prob{GoI}_k$ & for balanced rules of
+  rank at most $k$: is there a solvable word; is $\mval < \infty$; is $0 <
+  \mval < \infty$ & Def.~\ref{def:problems} \\
+$\prob{Rank}_k$; $j$; $S$ & does the rank at $\foc$ of the closed predicate
+  of $P_S$ reach $j$; the target; the hidden symbols &
+  Def.~\ref{def:problems} \\
+$n$; $\cc{NL}$, $\cc{P}$; $\cc{PSPACE}$, $\cc{EXPSPACE}$ & the size of the
+  input; nondeterministic space $O(\log n)$, polynomial time; space
+  $n^{O(1)}$, $2^{n^{O(1)}}$ & Sec.~\ref{dec:sec-problems} \\
+$\cc{PL}$ & probabilistic logarithmic space & Sec.~\ref{dec:sec-problems}
+  \\
+$\eta_j$; $d$ & the integer of the line $j$ of a straight-line program;
+  its number of lines & Sec.~\ref{dec:sec-problems} \\
+$\cc{PosSLP}$; $\cc{PP}$ & does a straight-line program compute a
+  positive integer?; probabilistic polynomial time &
+  Sec.~\ref{dec:sec-problems} \\
+$g \cdot i$ & the image of $g$ under the rule $i$ &
+  Sec.~\ref{dec:sec-supports} \\
+$K$; $\Omega_K$ & a finite set on which the rules act; the matrix of their
+  weights on it & Lem.~\ref{dec:transfer} \\
+$(1 - \Omega)_v$ & $1 - \Omega$ with the column of $v \in K$ replaced
+  by $\mathbf 1$ & Lem.~\ref{dec:det-test} \\
+$x$; $u_P$ & the wire test $[\sy a^+(y), \sy b^-(y)]$; the point $\sum_i
+  w_i [\sy a^-(t_i), \sy b^+(t'_i)]$ of a programme of rules &
+  Sec.~\ref{dec:sec-table} \\
+$(\dechole, g)$, $(g, \dechole)$; $\decFr$ & frames; the frames of the
+  rules & Sec.~\ref{dec:sec-one} \\
+$(g; f_1, \dots, f_n)$; $\decwrap$ & a stack, a base $g$ with frames; its
+  term & Sec.~\ref{dec:sec-one} \\
+$\decBs$; $K_1$ & the bases; the stacks with a base in $\decBs$ and at
+  most $h$ frames & Lem.~\ref{dec:compiler} \\
+$o_0$ & the control state between two macros & Sec.~\ref{dec:sec-one} \\
+$\xi_j$; $\Lambda_i$; $\eta^\pm$, $\tilde\eta^\pm$ & $2\eta_j - 1$, where
+  the iteration for the sign starts; $2^{2^i}$; the values of two programs
+  without subtraction whose difference is that of the program, and their
+  normalised values & Sec.~\ref{dec:sec-one} \\
+$P'$; $P''$; $\sy e$, $\sy m_{i,k}$ & $P$ with a rule split in two; with
+  each rule split into two steps; the new symbols of these steps &
+  Prop.~\ref{dec:one-weight} \\
+$K_2$; $m$ & the terms of $K$ with at most $(1 + m)\, h(h + 1)/2 + m$
+  nodes; the largest size of an argument of the rules &
+  Lem.~\ref{lem:support} \\
+$L$; $c$, $c'$ & the number of cells; the letters read and written &
+  Sec.~\ref{dec:sec-two} \\
+$\star$; $\sy{run}$ & a new symbol; the lower bounds' hidden symbol &
+  Sec.~\ref{dec:sec-rank} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Recognising decidable fragments}
+  (Section~\ref{sec:fragments})} \\
+\addlinespace[2pt]
+$P$; $R$ & a finite programme; a set of symbols & Sec.~\ref{sec:fragments}
+  \\
+$r$; $j(r)$; $t_r$; $\pos$ & a position on $R$; its index; its argument;
+  the set of the positions on $R$ & Sec.~\ref{sec:fragments} \\
+$r \dual r'$ & $r$ and $r'$ are partners & Sec.~\ref{sec:fragments} \\
+$(\gamma, r)$; $t_r^\gamma$; $y_\gamma$ & an occurrence; its argument; the
+  copy of $y$ in $\gamma$ & Sec.~\ref{sec:fragments} \\
+$\Gamma$ & a matching: instances, with disjoint links between occurrences
+  of partners & Sec.~\ref{sec:fragments} \\
+(H) & every matching is solvable; from \compIII &
+  Sec.~\ref{auto:sec:finite}, Sec.~\ref{sec:fragments} \\
+$b(\Gamma)$; $M_\Gamma$ & the cycle rank $|M_\Gamma| - |V_\Gamma| + 1$;
+  the links & Sec.~\ref{sec:fragments} \\
+$\hgt(P)$; $\size{P}$ & the largest height, and the total size, of the
+  arguments on $R$ & Sec.~\ref{sec:fragments} \\
+$\sim$ & the equivalence on nodes whose classes are the cells &
+  Sec.~\ref{frag:sec-cells} \\
+$\equiv_k$ & the equivalence after $k$ rounds & Sec.~\ref{frag:sec-cells}
+  \\
+$\Hd{d}$; $\UH$ & every matching has a ground unifier with the arguments on
+  $R$ of height at most $d$; $\Hd{d}$ for some $d$ &
+  Def.~\ref{def:height-bound} \\
+$\omega$; $\frempty$; $\iota$ & an address; the empty word; a letter, $1$
+  or $2$ & Sec.~\ref{frag:sec-pumping} \\
+$(r, \omega)$ & a place & Sec.~\ref{frag:sec-pumping} \\
+$(r, \omega, \frdown)$, $(r, \omega, \frup)$ & the states of the address
+  automaton & Def.~\ref{frag:def-automaton} \\
+$(i, r)$ & a port & Sec.~\ref{frag:sec-folding} \\
+$\kappa_\omega(t)$; $E^\pm_{\omega, \omega'}$ & $t$ at the address
+  $\omega$ among new variables; the tiles & Sec.~\ref{frag:sec-pcp} \\
+$\frcode{\omega}$; $\zeta$ & the code of $\omega$; an address, as in
+  $\omega' = \omega\zeta$ & Sec.~\ref{frag:sec-pcp} \\
+$h$; $d_6(P)$, $d_7(P)$, $d_8(P, k)$, $d_9(P)$ & $\hgt(P)$; the height
+  bounds of the rows $6$ to $9$ of the decidable fragments &
+  Thm.~\ref{thm:fragments} \\
+$V$ & Thompson's group & Sec.~\ref{frag:sec-table} \\
+$\mathcal{I}$; $P^{\mathrm{dec}}$ & an inner partner set; a programme of
+  decorations & Sec.~\ref{frag:sec-reductions} \\
+$(\omega_i, \omega'_i)$ & the pairs of Post's correspondence problem &
+  Sec.~\ref{frag:sec-limits} \\
+$\upsilon$, $\upsilon'$; $t_\infty$ & the words that tiles spell; the
+  rational term with $t_\infty = (t_\infty, t_\infty)$ &
+  Sec.~\ref{frag:sec-limits} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{The resources of a type}
+  (Section~\ref{sec:types})} \\
+\addlinespace[2pt]
+$\ival{U}{U}$ & the tight type $(R, U, \pol(U))$; from \compIII &
+  Sec.~\ref{sec:types} \\
+$n$; $p$ & the number of the leaves of a sequent that are atoms, which is
+  also that of its leaves that are duals; the number of its pars &
+  Sec.~\ref{sec:types} \\
+$c_k$; $u_k$, $x_k$ & the ground terms $c_0 := \nil$, $c_{k+1} := (\nil,
+  c_k)$; the point $[\sy a^+(c_k)]$ and the test $[\sy a^-(c_k)]$ &
+  Sec.~\ref{sec:types} \\
+$w = (w_k)$; $u^w$; $\lambda_k$ & a sequence of coordinates in $[0,
+  \infty]$; the point $\sum_k w_k u_k$; positive weights &
+  Sec.~\ref{sec:types} \\
+$X$; $\tn_\foc(U)$ & a test basis of $U$, with $\pol_\foc(X) = U$; the
+  test number, the least size of a test basis & Def.~\ref{def:test-number}
+  \\
+$R^*$; $G$ & the dual interface, whose tests are the points of $R$, from
+  \compIII; a set of points with $\cl(G) = U$ &
+  Sec.~\ref{types:sec-bases} \\
+$\mathbf{1}$; $J_x$ & the sequence of ones; the coordinates that $x$
+  reads & Lem.~\ref{types:lem-coordinates} \\
+$E^k_n$ & the configuration of $n$ literals $\sy a^+(c_k)$ &
+  Sec.~\ref{types:sec-infinite} \\
+$z_k$; $X_\foc$; $U_\foc$ & the tests of the theorem at $\foc$; the set of
+  them; $\pol_\foc(X_\foc)$ & Thm.~\ref{thm:infinite-bases} \\
+$\aleph_0$; $\Point_1(R)$ & the countable cardinal; the points with
+  finitely many clauses, each of weight $1$ & Thm.~\ref{thm:infinite-bases}
+  \\
+$R \otimes S$; $U \tp V$; $U \tm V$ & the tensor of interfaces; that of
+  closed predicates, $\cl(U + V)$; the par $\pol(\pol(U) + \pol(V))$; from
+  \compIII &
+  Prop.~\ref{types:prop-tensor}, Sec.~\ref{types:sec-tensors} \\
+$S$; $V$; $W$ & the interface $\{\sy b\}$; $\cl\eqto{\zs}$ on it; $U \tp
+  V$ & Prop.~\ref{types:prop-tensor} \\
+$\alpha$, $\beta$; $\alpha^*$ & atoms; the dual of $\alpha$ &
+  Prop.~\ref{types:prop-tensor} \\
+$f$; $\lfree(v)$ & $\mathrm{id}_R \otimes \zs$; the literal-free part
+  of $v$, from \compIII & Sec.~\ref{types:sec-tensors}
+  \\
+$X + Y$ & the sums $x + y$ of a test of $X$ and a test of $Y$ &
+  Sec.~\ref{types:sec-tensors} \\
+$T$; $G$, $H$ & finite sets of tests and of points with $U = \pol(T) =
+  \cl(G)$, a finite presentation & Sec.~\ref{types:sec-presentations} \\
+$c$; $d$ & a fixed ground term; another ground term &
+  Sec.~\ref{types:sec-presentations} \\
+$g$; $U_g$; $x_g$; $[\sy a^-(c)^j]$ & the point $[\sy a^+(c)]$; $\cl(\{\zs,
+  g\})$; a test that defines $U_g$; the clause of $j$ literals $\sy
+  a^-(c)$ & Sec.~\ref{types:sec-presentations} \\
+$W$; $B$ & a total weight; a dual copy of $\ival{U_g}{U_g}$ on $\sy b$ &
+  Sec.~\ref{types:sec-presentations} \\
+$u_k$; $q_j$ & the point $[\sy a^+(c), \sy b^+(c)^k]$; total weights of
+  clauses of a test & Sec.~\ref{types:sec-presentations} \\
+$F(s)$; $t$; $L$ & $\sum_j q_j s^j$; the least fixed point of $F(s)^k$;
+  the mass $kF(t)^{k-1}F'(t)$ & Sec.~\ref{types:sec-presentations} \\
+$m$, $n$; $\Tight$; $\unitp$, $\unitm$ & test numbers; the category of
+  tight types of \compIII; its units & Thm.~\ref{thm:finite-presentations}
+  \\
+$(\sy a, t)$ & a coordinate. A count vector counts the literals of a
+  ground clause at each coordinate & Sec.~\ref{types:sec-presentations} \\
+$C(p)$; $D(p)$ & the cone of the count vectors of $p$; its part that
+  involves a marked clause, one with a plain term &
+  Sec.~\ref{types:sec-presentations} \\
+$[\gamma, \eta]$; $[\gamma, \eta, \nil]$ & the ground clause of count
+  vectors $\gamma$ on $R$ and $\eta$ on $S$; its marked form &
+  Sec.~\ref{types:sec-presentations} \\
+$w_1$, $w_2$, $w_3$; $s$ & the weights of the clauses $[\sy a^+(c_0)]$,
+  $[\sy a^+(c_1)]$ and $[\sy a^+(c_2)]$ of a point; its weight at
+  $\emptyconf$ & Sec.~\ref{types:sec-presentations} \\
+$Q$; $X$, $Y$, $Z$ & the polynomial of a test; its variables &
+  Sec.~\ref{types:sec-presentations} \\
+$x$, $y$, $z$; $F$, $H$ & the weights of the monomials $X$, $Y$ and $Z^4$
+  of a test; polynomials in $X$ and $Y$ & Sec.~\ref{types:sec-presentations}
+  \\
+$H_N$; $F_N$ & the terms of degree at most $N$ of $(1 - t)^{-1/4}$; $1 -
+  (1 - t)H_N(t)^4$ & Sec.~\ref{types:sec-presentations} \\
+$u \le v$ & the order $\le_\foc$ at $\Fset$: $u$ satisfies $\cl\eqto{v}$ &
+  Sec.~\ref{types:sec-order} \\
+$e_{\sy a, t}$ & the unit vector at $(\sy a, t)$ & Sec.~\ref{types:sec-order}
+  \\
+$\wedge$; $\vee$; $e$ & meet; join; $\zs$ at $\Ffin$ and $\emptyconf$ at
+  $\FGoI$ & Thm.~\ref{thm:infinite-bases}, Prop.~\ref{types:prop-operations}
+  \\
+$w$ & the wire $[\sy a_1^-(y), \sy a_2^+(y)]$; from \compIII &
+  Sec.~\ref{types:sec-compositional} \\
+$z \circ p \circ h$ & a test through the wire: $h$ from block tests, $p$ a
+  probe, $z$ a test of $\alpha^* \tm \alpha$; from \compIII &
+  Sec.~\ref{types:sec-compositional} \\
+$D$ & the formula $(\alpha \tp \alpha^*) \tp (\beta \tp \beta^*)$ &
+  Sec.~\ref{types:sec-compositional} \\
+$f, g \colon A \to B$ & maps of types, \emph{point-equal} when they agree
+  on every point of $A$ & Sec.~\ref{types:sec-point-equality} \\
+$\orp$; $\false$ & or; the empty predicate; from \compIII &
+  Sec.~\ref{types:sec-point-equality} \\
+$R$, $S$; $A$, $B$; $u$, $e$ & the interfaces $\{\sy p, \sy n\}$ and
+  $\{\sy o\}$; compatible types on them, from \compIII; two points &
+  Sec.~\ref{types:sec-point-equality} \\
+$M$; $q$, $q_0$, $q_h$; $f_M$ & a two-counter machine; its states, initial
+  and halting; its series & Sec.~\ref{types:sec-point-equality} \\
+$\sy s^m(\nil)$; $\mathrm{cf}(q, t_1, t_2, t_3)$ & the numerals; the term
+  $(q, (t_1, (t_2, t_3)))$ & Sec.~\ref{types:sec-point-equality} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Scope, related work, open problems}
+  (Section~\ref{sec:scope})} \\
+\addlinespace[2pt]
+$\cc{NC}^2$ & the problems decided by Boolean circuits of fan-in two, of
+  polynomial size and depth $O(\log^2 n)$ & Sec.~\ref{rel:related},
+  App.~\ref{app:proofs-deciding} \\
+$\{2^n \emptyconf : n \ge 0\}$ & the focus of \compIII\ that accepts
+  exactly the outcomes $2^n \emptyconf$; it closes the wire &
+  Sec.~\ref{rel:open} \\
+cut out by probes & said of a predicate that holds of exactly the points
+  that a set of morphisms into the interface of the wire all send to the
+  wire & Sec.~\ref{rel:open} \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\addlinespace[2pt]
+$t' \leftarrow t$ & a flow of Aubert, Bagnol, Pistone and Seiller &
+  Sec.~\ref{flows:paths} \\
+$\zeta_G$; $\Omega_G$ & Seiller's zeta function of a graph $G$; its
+  matrix & Sec.~\ref{auto:sec:finite} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{The appendices}} \\
+\addlinespace[2pt]
+$\mathrm{ov}(t, t')$ & the overlay, defined by recursion &
+  App.~\ref{app:proofs-flows} \\
+$\Phi$, $\Phi'$; $V$; $x$ & sets of equations; the variables of $\Phi$;
+  a variable & App.~\ref{app:proofs-flows} \\
+$f \otimes g$; $I$; $\mathrm{cup}_R$, $\mathrm{cap}_R$ & the tensor
+  product $f + g$; its unit; the units and counits of the duality; from
+  \compIII & App.~\ref{app:proofs-composition} \\
+$\xi_i$; $\kappa_n$ & the nodes of a record besides its two terms; the
+  steps of a run through a full subtree of depth $n$ &
+  App.~\ref{app:proofs-composition} \\
+$\operatorname{pend}_i$; $\operatorname{pot}$ & the pending work of a
+  context; the potential of a record & App.~\ref{app:proofs-composition} \\
+$\operatorname{sk}(s)$ & the addresses of the large subterms of $s$ &
+  App.~\ref{app:proofs-composition} \\
+$P_0$ & the ground programme of $\gs(\sigma)$ & App.~\ref{app:proofs-focus}
+  \\
+$s_u$, $s_v$; $c$ & $u(\emptyconf)$, $v(\emptyconf)$; $1 - s_v$ &
+  App.~\ref{app:proofs-focus} \\
+$S$; $m_X$; $s_i$, $s'_i$ & a skeleton of a test, with slots; its number of
+  instances of the clause $X$; the arguments that the slot $i$ meets &
+  App.~\ref{app:proofs-focus} \\
+$\alpha$; $S_\alpha$ & a filling of the slots by flows; the interaction
+  that it gives & App.~\ref{app:proofs-focus} \\
+$c(S)$; $\#_w(S)$ & the coefficient of $S$; the number of solvable
+  fillings by $w$ & App.~\ref{app:proofs-focus} \\
+$Q$; $z$; $\beta_J$; $H$ & a set of slots; a variable; a filling; a
+  multigraph & App.~\ref{app:proofs-focus} \\
+$t^{(k)}$, $t'^{(k)}$ & the arguments of $\gamma_k$ &
+  App.~\ref{app:proofs-automaton} \\
+$\Sigma_1$, $\Sigma_2$; $\Sigma_\omega$; $\theta_\omega$ & finite sets of
+  equations; the equations of the path of $\omega$; a tidy principal
+  unifier of them & App.~\ref{auto:app-automaton} \\
+$\Log$; $V$; $\lambda_j$, $\lambda'_j$; $L$ & the principal logarithm;
+  $c - c' + \int_0^1 F(\xi)\, d\xi$; the poles of $F$, and $1 -
+  1/\lambda_j$; $\sum_j F_{j, 1} \Log\lambda'_j$, with the coefficients
+  $F_{j, 1}$ of the partial fractions of $F$ & App.~\ref{auto:app-compare}
+  \\
+$\bar g$; $\ell_k$; $\Xi^*$ & a stack; the excess of a word; $(1 -
+  \Xi)^{-1}$ & App.~\ref{auto:app-one-stack} \\
+$\mval_{\le k}$ & the partial sum $\sum_{n \le k} a_n$ &
+  App.~\ref{auto:app-outside} \\
+$\kappa_0$, $\kappa_h$, $\kappa_g$; $P_M$; $\Delta(M)$; $\mathrm{Halt}(M)$
+  & the initial and the halting state of a machine $M$ of \compIII, and a
+  new symbol; the programme of $M$; the transition clauses, from
+  \compIII; the words on which $M$ halts, from \compIII &
+  App.~\ref{auto:app-outside} \\
+$L_k$, $L$; $d_k$; $\Lang_0$; $\mathcal{E}$; $\Lang_\eta$ & a computable
+  nondecreasing sequence of rational numbers, and its limit; dyadic numbers
+  that tend to $1 - e^{-L}$; a set of words $\sy 1^n$ that is r.e.\ but not
+  decidable; a $\Sigma^0_2$ set of words; the words $\sy 1^n$ on which the
+  machine $M_\eta$ of a word $\eta$ halts & App.~\ref{auto:app-outside} \\
+$f[g]$; $\mathrm{pop}_f$, $\mathrm{push}_f$, $\mathrm{test}_{g_1, g_2}$ &
+  $g$ wrapped by the frame $f$; the operations of the macros &
+  App.~\ref{app:proofs-deciding} \\
+$\langle i, e \rangle$, $\langle i, e, g \rangle$; $\diamond$;
+  $\Omega_{\mathrm{mic}}$ & control states; the empty stack; the matrix of
+  the micro graph & Lem.~\ref{dec:micro} \\
+$\pi$; $\tilde\Omega_v$ & the first pivot; the block of $v$ after
+  elimination & App.~\ref{app:proofs-deciding} \\
+$\decval$; $\decroom$; $\langle t \rangle_j$ & the value of a gate; its
+  headroom; a stack of height $j$ & Lem.~\ref{dec:gates} \\
+$F(r)$ & the next dispatch record after $r$ & Lem.~\ref{dec:clocked} \\
+$\Theta$; $\vartheta_0$, $\vartheta_{\mathrm{acc}}$,
+  $\vartheta_{\mathrm{rej}}$; $\Sigma$; $\mdlgwhtsquare$; $\delta$ & the
+  states of a Turing machine; its initial and halting states; its letters;
+  the blank; its transitions & Prop.~\ref{dec:two-stack} \\
+$L_0$; $L_1$; $L$ & the cells of the tape; those of the clock; $L_0 + L_1$
+  & Prop.~\ref{dec:two-stack} \\
+$\langle \sy{tag} \mid t \mid t' \rangle^j$; $\langle \sy{tag} \mid t \mid
+  t' \rangle_i$ & a record at the cut $j$; one at the level $i$ &
+  Prop.~\ref{dec:two-stack}, Prop.~\ref{dec:zipper} \\
+$\decclk$; $\decadr$ & the number on the clock; the number of a leaf &
+  Prop.~\ref{dec:two-stack}, Prop.~\ref{dec:zipper} \\
+$t \to t'$ & the flow $[\sy{run}^-(t), \sy{run}^+(t')]$ &
+  App.~\ref{app:proofs-deciding} \\
+$\delta$ & the largest number of positions on $R$ of an index &
+  App.~\ref{app:proofs-fragments} \\
+$\pi$; $\pi^{-1}$ & a walk of darts in a matching; its reverse &
+  App.~\ref{frag:app-covers} \\
+$\mathcal{G}_d$; $\Theta_j$ & the ground terms of height at most $d$;
+  assignments of them to the variables of $j$ & App.~\ref{frag:app-fixed}
+  \\
+$(\gamma, r, \omega)$ & a site & App.~\ref{frag:app-forced} \\
+$t t'$ & the product $t[t'/y]$ of one-variable terms &
+  App.~\ref{frag:app-factor} \\
+$m_6$, $h_6$, $n_6$; $\eta_7$, $h_7$, $\Delta_7$; $\eta_8$, $n_8$ & the
+  parts of $d_6(P) = m_6 + (n_6 + 2) h_6$, of $d_7(P) = h + h_7 +
+  \Delta_7$ and of $d_8(P, k) = \eta_8 (1 + \delta + \dots +
+  \delta^{n_8})$ & App.~\ref{frag:app-onevar} and~\ref{frag:app-rounds}
+  \\
+$E_{\mathrm s}$; $E_{\mathrm e}$ & the start and the end of a programme of
+  tiles & App.~\ref{frag:app-limits} \\
+$P_w$; $n_k(\Gamma)$; $w_x(\Gamma)$ & a programme presenting $u^w + x$;
+  the number of instances of the index $k$ in $\Gamma$; the product of the
+  weights of its other instances over $|\Aut\Gamma|$ &
+  App.~\ref{types:app-detect} \\
+$A \oplus B$; $C_S$ & the vectors $(\gamma, \eta)$ with $\gamma \in A$,
+  $\eta \in B$; all the vectors on $S$ & App.~\ref{types:app-presentations}
+  \\
+$s$; $w_R$, $w_S$; $u_0$, $v_0$ & $w(\emptyconf)\, \emptyconf$; the sums
+  of the clauses of $w$ with all literals on $R$, and on $S$; the
+  backgrounds & App.~\ref{types:app-presentations} \\
+$P_\gamma$, $P^{\nil}_\gamma$; $\kappa$, $\mu$ & the point of one ground
+  clause of count vector $\gamma$, unmarked and marked; vectors of
+  $C(u_0)$ and of $C(v_0)$ & App.~\ref{types:app-presentations} \\
+$\beta$, $\lambda$; $t_j$, $d_j$, $s_j$ & $\frac14$ and $\frac1{4096}$;
+  $\lambda\, 16^j$, $2^j/8$ and $1 - \beta - t_j$, for $j = 0, 1, 2$ &
+  App.~\ref{types:app-presentations} \\
+$p_j$; $g_j$; $v(z)$ & the generators $s_j \emptyconf + t_j [\sy a^+(c_0)]
+  + t_j [\sy a^+(c_1)] + d_j [\sy a^+(c_2)]$ of the first type; their
+  weight vectors $(t_j, t_j, d_j)$; $(1, z, z^2)$ &
+  App.~\ref{types:app-presentations} \\
+$P(w)$; $\epsilon$; $\vartheta$, $\varepsilon$ & a polynomial that
+  vanishes exactly at $g_0$, $g_1$ and $g_2$; the exponent $i + k + l/4$,
+  and in Step~6 a small positive number; small positive numbers &
+  App.~\ref{types:app-presentations} \\
+$Q_T$; $\kappa_T$; $\Lambda$ & the polynomial of the test $T$; its constant
+  term; a linear functional & App.~\ref{types:app-presentations} \\
+$h_j$; $J(X, Y)$ & the coefficients of $(1 - t)^{-1/4}$; a polynomial
+  vanishing at the pairs $(x_i, y_i)$ of finitely many tests &
+  App.~\ref{types:app-presentations} \\
+$T^{\nil}_K$; $T_D$ & tests whose cones $D$ are spanned by a set $K$ of
+  vectors; one with no cone $D$ & App.~\ref{types:app-bases-fset} \\
+$\delta(\gamma)_t$; $\Omega^\pm$; $K_\pm$ & $\gamma(\sy a, t) - \gamma(\sy
+  b, t)$; the vectors whose first nonzero entry is positive, or negative;
+  the integral $\gamma$ with $\delta(\gamma) \in \Omega^\pm$ &
+  App.~\ref{types:app-bases-fset} \\
+$t_n$; $\alpha_n$, $\beta_n$; $S_n$ & the terms $\sy f^n(c)$; the entries
+  of $\gamma$ at $(\sy a, t_n)$ and at $(\sy b, t_n)$; $\sum_{l \le n}
+  (\alpha_l - \beta_l)$ & App.~\ref{types:app-bases-fset} \\
+\end{longtable}
+\endgroup
