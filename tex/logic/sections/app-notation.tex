@@ -1,4 +1,632 @@
-% The coordinator writes this file.
+% The tables of the previous appendix float; without the page break they
+% are set after the whole notation table.
+\clearpage
+% ===========================================================================
 \section{Notation}\label{app:notation}
+% ===========================================================================
 
-To be written.
+Table~\ref{tab:notation} lists the notation of the paper section by
+section, from the category of interfaces to the open problems, and then
+what the appendices add; notation that Section~\ref{sec:question}
+introduces is listed with the section that develops it. The last column
+gives the definition, section or subsection that introduces each symbol,
+and a row that recalls notation of a companion paper names it, \compI,
+\compII\ or \compIV. Concrete symbols are set upright, as $\sy a$, $\sy b$
+and $\nil$. Sets of symbols are $R$, $S$ and $Q$, variables $y$, $y'$,
+$y_1, \dots$, points $u$ and $v$, and tests $x$; predicates on points are
+$U$, $V$ and $W$, and predicates on tests $X$, $Y$ and $Z$. A substitution
+follows its term, as in $y[\theta]$, and a set of symbols as a subscript
+of a series marks its execution on these symbols, as in $\sigma_R$. A
+prime on a symbol or an interface marks a relabelled copy, as $\sy a'$ and
+$R'$; other primes and indices give further objects of the same kind. Some
+letters have a second role in part of the paper: $a$, $b$, $c$, $d$, $e$,
+$f$, $g$, $h$, $i$, $k$, $m$, $n$, $p$, $q$, $r$, $s$, $t$, $w$, $y$, $z$,
+$\ell$, $A$, $B$, $C$, $D$, $E$, $F$, $G$, $H$, $J$, $K$, $L$, $M$, $N$,
+$P$, $Q$, $T$, $U$, $V$, $W$, $X$, $Y$, $Z$, $\alpha$, $\Gamma$, $\delta$,
+$\Delta$,
+$\varepsilon$, $\zeta$, $\eta$, $\Theta$, $\iota$, $\kappa$, $\Lambda$,
+$\mu$, $\nu$, $\xi$, $\pi$, $\rho$, $\Sigma$, $\varphi$, $\Phi$, $\chi$,
+$\psi$ and $\omega$; the table lists each role in the group where it is
+introduced. The notation of the sources, which quotations and comparisons
+keep, is marked as theirs.
+
+\begingroup
+\small
+\begin{longtable}{@{}L{0.22\textwidth}L{0.57\textwidth}L{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Defined in \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table~\ref{tab:notation}, continued}} \\
+\toprule
+Symbol & Meaning & Defined in \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{Notation, section by section. Each row gives a symbol, its
+meaning, and the definition, section or subsection where it is
+introduced.}
+\label{tab:notation}
+\endlastfoot
+% ---------------------------------------------------------------------------
+\multicolumn{3}{@{}l}{\emph{The category of interfaces}
+  (Section~\ref{sec:interfaces})} \\
+\addlinespace[2pt]
+$\Sym$; $\nil$; $\Var$ & the set of symbols, infinite from
+  Definition~\ref{def:prog} on; its designated symbol; the countably
+  infinite set of variables; from \compI & Sec.~\ref{sec:calculus} \\
+$R$, $S$, $Q$; $y$, $y'$, $y_1$ & sets of symbols, and from
+  Definition~\ref{def:prog} on interfaces; variables &
+  Sec.~\ref{sec:calculus} \\
+$t$, $t'$; $\sy a(t)$ & terms: variables, symbols and pairs $(t, t')$;
+  the term $(\sy a, t)$ & Sec.~\ref{sec:calculus} \\
+$\sy a^{\pm}(t)$; $\sym$; $\sy a^{\pm}$ & a literal, with a sign, a
+  symbol and an argument, \emph{on} $R$ when $\sy a$ lies in $R$; its
+  symbol; $\sy a^{\pm}(\nil)$; from \compI & Sec.~\ref{sec:calculus} \\
+$e$ & an expression: a literal, or a term, which is then a \emph{plain
+  term}; \emph{ground} when it has no variable & Sec.~\ref{sec:calculus}
+  \\
+$\theta$; $y[\theta]$; $\theta\theta'$ & a substitution; the term that it
+  gives $y$; $\theta$ followed by $\theta'$ & Sec.~\ref{sec:calculus} \\
+$[e_1, \dots, e_n]$; $\emptyconf$; $E E'$ & a configuration, a list of
+  expressions up to variants; the empty one; the product, which
+  concatenates two lists renamed apart; from \compI &
+  Sec.~\ref{sec:calculus} \\
+$t \eqd t'$; $V$; $\rho$ & an equation, solved by a unifier,
+  \emph{principal} or \emph{tidy}; the variables of the equations; a
+  renaming that permutes $V$; from \compI & Sec.~\ref{sec:calculus},
+  Fact~\ref{fact:tidy} \\
+$\ell \dual \ell'$ & complementary literals, each a \emph{partner} of the
+  other; from \compI & Sec.~\ref{sec:calculus} \\
+$P$, $T$; $i$; $E_i$, $n_i$, $w_i$ & programmes, the plain programmes of
+  \compI\ with weights and degrees; an index; its configuration, with a
+  fixed list, its degree $n_i \ge 1$ and its weight $w_i \in [0, \infty]$
+  & Def.~\ref{def:interaction} \\
+$\Gamma$; $V_\Gamma$, $\gamma$, $i_\gamma$; $M_\Gamma$; $(\gamma, j)$;
+  $y_\gamma$ & an interaction, \emph{accepted on} $R$ when it is on $R$,
+  connected, solvable and complete on $R$; its instances, each with an
+  index; its links, a \emph{matching}; an occurrence; $y$ renamed for
+  $\gamma$ & Def.~\ref{def:interaction} \\
+$\res(\Gamma)$; $\theta_\Gamma$ & the residual; a principal unifier of the
+  equations of $\Gamma$ & Def.~\ref{def:interaction} \\
+$w(\Gamma)$; $\deg\Gamma$; $[\Gamma]$; $\Aut\Gamma$ & $\prod_\gamma
+  w_{i_\gamma}$, with $0 \cdot \infty = 0$; $\sum_\gamma n_{i_\gamma}$; a
+  class; the automorphism group & Def.~\ref{def:interaction} \\
+$P_R$; $P + T$ & the execution, with an index of the weight $w(\Gamma)/
+  |\Aut\Gamma|$ for each class of accepted interactions on $R$; the sum,
+  with the indices kept apart & Def.~\ref{def:interaction} \\
+$\Alg$; $z$; $z\series{\Alg}$ & the configuration algebra; the grading
+  variable; the graded series $\sum_{n \ge 1} a_n z^n$, whose
+  \emph{clauses} are pairs $(n, E)$; from \compII &
+  Sec.~\ref{sec:calculus} \\
+$\sigma$, $\tau$; $\mu(P)$ & series, graded before
+  Section~\ref{sec:at-one} and at $1$ from there on; the graded series
+  $\sum_i w_i z^{n_i} E_i$ that $P$ presents & Sec.~\ref{sec:calculus} \\
+$p$; $E/p$ & a pair of $E$ on $R$; the contraction along it &
+  Def.~\ref{def:execution} \\
+$\cp_R$; $\D_R$; $\aug$ & the completeness projection; the contraction
+  operator, $E \mapsto \sum_p E/p$; the augmentation, $\aug(E) := 1$;
+  from \compII & Def.~\ref{def:execution} \\
+$\E_R[F]$; $\sigma_R$ & $\cp_R \, e^{\D_R} F$; the execution on $R$,
+  $\log \E_R[e^\sigma]$, and at $1$ the sum of $w(\Gamma)/|\Aut\Gamma| \,
+  \res(\Gamma)$ over the classes; from \compII &
+  Def.~\ref{def:execution}, Def.~\ref{def:at-one} \\
+$\sigma(E)$; $\zs$; $\aug(\sigma)$; $s$, $t$; $\sigma(1)$ & the weight of
+  $E$ in a series at $1$; the empty series; $\sum_E \sigma(E)$; scalars,
+  the series without literals; the value at $z = 1$ &
+  Def.~\ref{def:at-one} \\
+\textup{(X1)}--\textup{(X3)}; $N$ & the three rules of execution, (X2)
+  staging and (X3) independent parts; the cap of a truncation &
+  Lem.~\ref{interfaces:rules}, Sec.~\ref{sec:at-one} \\
+$\rho\sigma$ & $\sigma$ relabelled by a bijection $\rho$ of the symbols,
+  with $(\rho\sigma)_{\rho(R)} = \rho(\sigma_R)$ & Sec.~\ref{sec:at-one} \\
+$R^*$; $R \otimes S$; $I$ & for interfaces, finite sets of symbols with
+  signs: the dual; the union, without common symbol; $\emptyset$ &
+  Def.~\ref{def:prog} \\
+$\Prog$; $\Prog(R, S)$; $g \circ f$ & the category of interfaces; the
+  series at $1$ that \emph{lie on} $R^* \otimes S$; $(f + g)_S$ &
+  Def.~\ref{def:prog} \\
+$\mathrm{id}_R$; $\sy a'$, $R'$ & the sum of the \emph{wires} $[\sy
+  a^{\mp}(y), \sy a'^{\pm}(y)]$; relabelled copies & Def.~\ref{def:prog}
+  \\
+$f \otimes g$; $\mathrm{cup}_R$, $\mathrm{cap}_R$; $\Sc$ & $f + g$; the
+  unit and the counit of the duality; the scalars, which compose by
+  addition & Thm.~\ref{thm:prog} \\
+$\dim R$; $\swap$; $d$ & $\mathrm{cap}_R \circ \swap \circ
+  \mathrm{cup}_R$; the symmetry; the size of the $d$-fold cover, a class
+  of the weight $1/d$ & Ex.~\ref{rem:dimension} \\
+$\Progp$; $\mathrm{Tr}^Q$; $\tilde\sigma$ & $\Prog$ on the interfaces
+  with the sign $+$ alone; its trace; $\sigma$ with its positive literals
+  relabelled & Prop.~\ref{prop:trace} \\
+$\mathrm{Int}(\Progp)$; $(R^+, R^-)$ & Joyal, Street and Verity's compact
+  closed category on $\Progp$; the positive and the negative symbols of
+  $R$ & Prop.~\ref{prop:trace} \\
+$\mathcal{O}$; $\mathcal{O}(P, R)$; $\sigma^{\mathcal{O}}_R$;
+  $\circ_{\mathcal{O}}$ & a requirement rule; the literals that it
+  requires; execution and composition under it & Sec.~\ref{sec:wires} \\
+$\circ_{\mathrm{sm}}$; $\mathcal{O}_\Xi$, $\kappa$;
+  $\mathcal{O}_{\mathrm{pv}}$ & composition under structural maximality,
+  \compI's name for Eng and Seiller's saturation; the rule of the partner
+  counts in a set $\Xi$ of cardinals $\kappa$; a partner or a variable &
+  Sec.~\ref{sec:wires} \\
+$\lfree(\sigma)$; $s_\infty$ & the clauses without literals; the scalar
+  $\infty$ at each configuration without literals, absorbing in the
+  zero-sum-free monoid $(\Sc, +, \zs)$ & Sec.~\ref{interfaces:scalars},
+  Lem.~\ref{interfaces:lem-scalars} \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\addlinespace[2pt]
+$(p^-, p^+)$ & Girard's pair of a predicate symbol, for inputs and for
+  outputs & Sec.~\ref{sec:trace} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Observation} (Section~\ref{sec:observation})}
+  \\
+\addlinespace[2pt]
+$c_0$, $c_1$ & the ground terms $\nil$ and $(\nil, \nil)$, which do not
+  unify; closed terms in Section~\ref{sec:copying} &
+  Sec.~\ref{sec:observation} \\
+$u$, $u_0$; $x$, $x_1$ & $[\sy a^+(y)]$ and $[\sy a^+(c_0)]$; $[\sy
+  a^-(y)]$ and $[\sy a^-(c_1)]$ & Ex.~\ref{ex:one-symbol} \\
+$\Point(R)$; $\Test(R)$; $y$, $z$ & $\Prog(I, R)$; $\Prog(R, I)$; tests
+  besides $x$ & Def.~\ref{def:focus}, Sec.~\ref{sec:polars} \\
+$x \circ u$; $\foc$; $u \perp x$ & the outcome $(u + x)_R$; a focus, a
+  predicate on the scalars, which \emph{accepts} or \emph{rejects} each;
+  $\foc(x \circ u)$ & Def.~\ref{def:focus} \\
+$\Ffin$; $\Fone$; $\Fe$ & the foci $\aug(s) < \infty$; $\aug(s) = 1$;
+  $s = \emptyconf$ & Def.~\ref{def:focus} \\
+$\FGoI$; $\Fset$; $s(\emptyconf)$ & the foci $0 < s(\emptyconf) <
+  \infty$; $s = \lambda \emptyconf$ for some $\lambda \in (0, \infty]$;
+  the weight of $\emptyconf$ in $s$ & Def.~\ref{def:focus} \\
+$(a : A) \times B$; $(a : A) \to B$ & ``some $a$ in $A$ with $B$''; ``for
+  every $a$ in $A$, $B$'' & Def.~\ref{def:focus}, Sec.~\ref{sec:polars} \\
+$U(u)$; $U \le V$; $U = V$ & $u$ satisfies $U$; every point that
+  satisfies $U$ satisfies $V$; both & Sec.~\ref{sec:foci} \\
+$\true$, $\false$; $\wedge$; $\eqto{v}$; $\orp$ & every point, and none,
+  $\false$ also the empty focus; and; $v$ alone; or & Sec.~\ref{sec:foci},
+  Prop.~\ref{prop:classes} \\
+$J$ & $\foc$ is \emph{determined by the augmentation} when $\foc(s)$ is
+  $\aug(s) \in J$ & Sec.~\ref{sec:measurement} \\
+$\perp^{\mathrm{fin}}$, $\perp^1$, $\perp^{\rts}$ & Eng and Seiller's
+  tests, as \compI\ states them: finitely many indices; one; one, the
+  \emph{roots} & Sec.~\ref{sec:measurement} \\
+$\meas{R}{\sigma}{\tau}$; $\mval$ & the measurement $\aug((\sigma +
+  \tau)_R)$; its value at $1$, for finite programmes &
+  Sec.~\ref{sec:measurement}, Prop.~\ref{prop:tests} \\
+$\ell$; $d$ & a link that is not a \emph{bridge}; the size of the
+  $d$-fold cover along it; from \compI & Sec.~\ref{sec:measurement} \\
+$\pol(U)$, $\pol(X)$; $\cl(U)$ & the polars; the closure $\pol(\pol(U))$,
+  and $U$ is \emph{closed} when $\cl(U) = U$ & Sec.~\ref{sec:polars} \\
+$C(R)$; $\bigwedge$, $\bigvee$; $E_u$ & the complete lattice of the
+  closed predicates; its meet and its join; $\eqto{u}$ &
+  Lem.~\ref{lem:polars} \\
+$f \circ U \le V$; $Y \circ f \le X$ & $f$ \emph{sends} $U$ into $V$;
+  likewise for tests & Sec.~\ref{sec:polars} \\
+\textup{(T)}, \textup{(T$'$)} & transfer, without and with closures &
+  Lem.~\ref{lem:transfer} \\
+$U + V$; $U \tp V$; $U \tm V$ & the sums $u + v$; the tensor $\cl(U +
+  V)$; the par $\pol(\pol(U) + \pol(V))$ & Sec.~\ref{sec:polars},
+  Prop.~\ref{prop:lattice} \\
+$c$; $\operatorname{Stab}(\foc)$ & a scalar added to a point; the scalars
+  that $\foc$ \emph{absorbs}, \emph{absorbing} when one is not $\zs$ &
+  Sec.~\ref{observation:scalar-layer}, Def.~\ref{def:absorbed} \\
+$w$; \textup{(U0)} & a \emph{fatal} scalar; no scalar $t$ has $\foc(t +
+  s)$ for every $s$ & Def.~\ref{def:fatal} \\
+$(M, +, 0)$; $z$; $K$, $K'$ & a commutative monoid; an absorbing element;
+  predicates on the scalars & Prop.~\ref{prop:fatal},
+  Sec.~\ref{observation:scalar-layer} \\
+$M_E(\foc)$ & $\sup \{t(E) : \foc(t)\}$, with $\sup \emptyset := 0$;
+  $\foc$ is \emph{bounded} when all are finite &
+  Def.~\ref{observation:def-bounded} \\
+$\foc_+$; $\Fpow$; $\Gg$; $\Mm$ & the foci $s = n \emptyconf$, $n \ge
+  1$, or $[\nil]$; $s = 2^n \emptyconf$, $n \ge 0$; the predicates
+  $s(\emptyconf) < \infty$ and $s = \lambda \emptyconf$, $\lambda \in [0,
+  \infty]$ & Sec.~\ref{observation:scalar-layer} \\
+$u \sim u'$; $L_\lambda$ & observational equivalence, $\pol\eqto{u} =
+  \pol\eqto{u'}$; $\aug(s) = \lambda$ &
+  Sec.~\ref{observation:scalar-layer}, Prop.~\ref{prop:closed-scalars} \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\addlinespace[2pt]
+focussed; behaviour & Hyland and Schalk's word for an orthogonality given
+  by a focus; Eng and Seiller's set of series equal to its biorthogonal,
+  whose part closed predicates play & Sec.~\ref{sec:foci},
+  Sec.~\ref{sec:polars} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Types} (Section~\ref{sec:types})} \\
+\addlinespace[2pt]
+$A = (R, U, X)$; $B$, $C$ & a \compat\ type, $U \le \pol(X)$; \intv\
+  with closed sides, \tgt\ with each side the polar of the other; also $B
+  = (S, V, Y)$ and $C = (Q, W, Z)$ & Def.~\ref{def:types} \\
+$f \colon A \to B$; $A^*$ & a map, with the \emph{point} and the
+  \emph{test condition}; the dual $(R^*, X, U)$ & Def.~\ref{def:types} \\
+$\CatC$, $\CatI$, $\CatT$; $\CatC(A,\allowbreak B)$ & the categories of
+  the three kinds; the maps among the morphisms $R \to S$ &
+  Def.~\ref{def:types} \\
+$\mathrm{L}(R)$; $\mathrm{G}(R)$; $\mathrm{U}$ & $(R, \false, \true)$;
+  $(R, \true, \false)$; the forgetful functor & Sec.~\ref{sec:compatible}
+  \\
+$F \dashv H$; $\mathcal{C}$, $\mathcal{D}$ & $F$ is left adjoint to $H$;
+  categories & Sec.~\ref{sec:compatible} \\
+$\mathrm{L}'(R)$; $\mathrm{G}'(R)$ & $(R, \cl(\false), \true)$; $(R,
+  \true, \cl(\false))$ & Thm.~\ref{thm:adjoints} \\
+$\ival{U}{U'}$ & the \intv\ type $(R, U, \pol(U'))$, which
+  \emph{guarantees} $U$ and \emph{allows} $U'$ &
+  Sec.~\ref{question:kinds}, Thm.~\ref{thm:intervals} \\
+$\CatT^{\to}$; $(f_0, f_1)$; $\CatE$ & the arrow category of $\CatT$; a
+  morphism of arrows; the arrows whose series is an identity, with $\CatI
+  \iso \CatE$ & Sec.~\ref{sec:intervals}, Prop.~\ref{prop:arrows} \\
+$\CatCp$, $\CatCt$; $\clp$, $\clt$ & the \compat\ types with closed
+  points, and with closed tests; closing the points, and the tests;
+  $\clp \clt A$ is the \emph{interval of} $A$ & Sec.~\ref{sec:closing} \\
+$E^k_n$; $u_k$; $Y_0$, $Y_1$, $Y$ & $n$ literals $\sy a^+(c_k)$; $\sum_n
+  2^{-n} E^k_n$; closed predicates on tests, and $Y := {}$``$Y_0 \orp
+  Y_1$'' & Thm.~\ref{thm:no-closing} \\
+$\eta$; $x_{\lambda_0, \lambda_1}$ & a reflection into $\CatI$;
+  $\lambda_0 [\sy a^-(c_0)] + \lambda_1 [\sy a^-(c_1)]$ &
+  Sec.~\ref{sec:closing} \\
+$\iota$; $\lowf$, $\upf$; $\mathcal{C}^{\to}$ & the inclusion $\CatT \to
+  \CatI$; the ends, $\ival{U}{U}$ and $\ival{U'}{U'}$; an arrow category,
+  with $\mathrm{dom}$ and $\mathrm{cod}$ & Sec.~\ref{sec:closing},
+  Thm.~\ref{thm:ends} \\
+$\tp$, $\unitp$; $\tm$, $\unitm$ & in a $*$-autonomous category, the
+  tensor and its unit; the par $(A^* \tp B^*)^*$ and $(\unitp)^*$ &
+  Sec.~\ref{sec:tensor} \\
+$A \ctp B$; $A \ctm B$ & the \compat\ tensor $(R \otimes S, U + V,
+  \CatC(A, B^*))$; $(A^* \ctp B^*)^*$ & Def.~\ref{def:tensors} \\
+$\cunitp$; $\cunitm$ & $(I, \eqto{\zs}, \foc)$; $(I, \foc, \eqto{\zs})$
+  & Def.~\ref{def:tensors} \\
+$A \tp B$, $\unitp$; $A \tm B$, $\unitm$ & for \intv\ types, $\clp(A \ctp
+  B)$ and $(I, \pol(\foc), \foc)$; their duals & Def.~\ref{def:tensors}
+  \\
+$\otimes$, $\parr$, $1$ & the tensor, the par and the unit of one kind &
+  Cor.~\ref{cor:adjoints-tensor} \\
+$D$ & a tensor with the factors $A$ and $A^*$ & Sec.~\ref{sec:tensor} \\
+$A_k$; $F_0$, $F_1$; $(F \otimes G)_n$ & \intv\ types $\ival{U_k}{U'_k}$;
+  $F_0(A_k) := U_k$ and $F_1(A_k) := U'_k$, a filtration; $\bigvee_{i + j
+  \le n} F_i \tp G_j$ & Prop.~\ref{prop:ends-tensor},
+  Sec.~\ref{sec:tensor} \\
+$u_0$, $u_1$, $v_0$, $v_1$; $x_{\mathrm{sep}}$ & the points $[\sy
+  a^+(c_k)]$ and $[\sy b^+(c_k)]$; a test that separates two ends &
+  Ex.~\ref{ex:comparisons} \\
+$p$, $p'$; $b$; $u_p$, $x_p$ & partitions; their blocks; $\sum_{b \in p}
+  [\sy a_i^+ : i \in b]$ and $\sum_{b \in p} [\sy a_i^- : i \in b]$ &
+  Prop.~\ref{prop:partitions} \\
+$G(p, p')$; $c$ & the multigraph of the blocks; its number of components
+  if it is a forest, and $\infty$ otherwise & Prop.~\ref{prop:partitions}
+  \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\addlinespace[2pt]
+slack & Hyland and Schalk's name for \compat\ types &
+  Sec.~\ref{sec:compatible} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Proofs as uniform points}
+  (Section~\ref{sec:proofs})} \\
+\addlinespace[2pt]
+$w$ & the wire $[\sy a_1^-(y), \sy a_2^+(y)]$ &
+  Sec.~\ref{question:example} \\
+$D$; $R_D$ & $(\alpha \tp \alpha^*) \tp (\beta \tp \beta^*)$; its
+  interface & Sec.~\ref{question:kinds}, Sec.~\ref{sec:proofs} \\
+$\alpha$, $\beta$, $\zeta$; $\alpha^*$; $F$, $G$, $H$ & atoms; duals;
+  formulas & Sec.~\ref{sec:proofs} \\
+$\vdash \Gamma$; $\Gamma$, $\Delta$ & a sequent, the par of a list of
+  formulas up to order; lists of formulas & Sec.~\ref{sec:proofs} \\
+$i$; $\sy a_i$ & a leaf; its symbol, with the sign $+$ at an atom and $-$
+  at a dual & Sec.~\ref{sec:proofs} \\
+$z$; $p$ & a test of $D$; a point of $B \tp B^*$ & Sec.~\ref{sec:proofs}
+  \\
+$\pi$ & the proof net of $D^* \tm D$ that pairs dual leaves &
+  Lem.~\ref{proofs:lem:shifted} \\
+$h$ & a \emph{half map} of $\ival{U}{U'}$: $h \circ U \le U'$ &
+  Sec.~\ref{sec:proofs} \\
+$b$; $b_1, \dots, b_k$; $o_i$, $\iota_{i + 1}$; $n_i$ & a block of a
+  switching; blocks on a cycle; the leaves of $b_i$ and $b_{i + 1}$ that
+  the $i$th pair joins; the lowest common ancestor of $\iota_i$ and $o_i$
+  & Sec.~\ref{sec:linkings} \\
+$A$; $\kappa$; $\res(E, \kappa)$ & a set of symbols; a choice of caps;
+  the residual of its capping & Lem.~\ref{lem:stars} \\
+$t_1, \dots, t_k$; $H_\alpha$ & ground terms, each with a trap; tests that
+  generate those of $\alpha$ & Sec.~\ref{sec:linkings} \\
+\textup{(T)}; \textup{(N)}, \textup{(O)} & the trap property; the claims
+  of the induction on subformulas & Sec.~\ref{sec:linkings} \\
+$\delta^i$; $x$; $x^G$ & the clause at $\iota_i$ and $o_i$; the trap
+  test; its clauses at $G$ & Sec.~\ref{sec:linkings} \\
+$U_\alpha$, $X_\alpha$ & the points and the tests of $\alpha$ in a
+  \emph{unary} interpretation, or in the \emph{free} one &
+  Sec.~\ref{sec:slack-proofs} \\
+$\tau^i$; $\tau^b$; $v^i$ & a test of the leaf $i$; the block test
+  $\prod_{i \in b} \tau^i$; a point of the leaf $i$ &
+  Sec.~\ref{sec:slack-proofs} \\
+$J$; $k$ & a set of leaves; the number of atoms &
+  Sec.~\ref{sec:slack-proofs}, Cor.~\ref{rem:slack-closed} \\
+$R_w$ & the interface of $\alpha^* \tm \alpha$; the \emph{wire is
+  closed} when $\eqto{w}$ is & Sec.~\ref{sec:closed-proofs} \\
+$x^{l,m}$; $x_c$; $x_*$ & $l [\sy a_1^+(y)] + m [\sy a_2^-(y)] + (1 -
+  lm) \emptyconf$; $[\sy a_1^+(c)] + [\sy a_2^-(c)]$; $\frac12 (x_{c_0} +
+  x_{c_1} + \emptyconf)$ & Prop.~\ref{proofs:prop:wire} \\
+$r(E)$; $P_E$; $C_{ij}$ & weights; lists of plain terms; the weight of
+  the clauses with $i$ literals on $\sy a_1$ and $j$ on $\sy a_2$ &
+  Prop.~\ref{proofs:prop:wire} \\
+$p$; $\Phi$ & a \emph{probe}, $p \colon R \to R_w$; probes, which
+  \emph{cut out} the points $r$ with $p \circ r = w$ &
+  Sec.~\ref{sec:closed-proofs} \\
+$\sy a^\pm(t)$, $\sy a^\mp(t)$ & with the sign of $\sy a$ in $R$, and
+  with the other & Sec.~\ref{sec:closed-proofs} \\
+$[\sy a^\mp(t)] \, w$ & a \emph{marked} clause: a \emph{counter} when $t$
+  is a variable, a \emph{ground probe} when $t$ is ground &
+  Sec.~\ref{sec:closed-proofs} \\
+$\Sigma_b$; $\er(\sigma)$ & the sums $\sum_{i \in b} v^i$; the erasure,
+  without plain terms; \compIV, Lemma ``Erasure'' &
+  Lem.~\ref{lem:closed-block-tests}, Sec.~\ref{sec:closed-proofs} \\
+$R_b$; $h$; $f_F$, $F'$, $H_F$, $\Phi_h$ & the interface of $b$; $\sum_{b'
+  \ne b} \tau^{b'} + \mathrm{id}_{R_b}$; the morphisms, the formula and the
+  probes of the factorisation & Sec.~\ref{sec:finite-tests} \\
+$\Lambda(\lambda, t)$; $\lambda^E$ & the cap test $\sum_{\sy a}
+  \lambda_{\sy a} [\sy a^{\mp}(t_{\sy a})]$; $\prod_{\sy a} \lambda_{\sy
+  a}^{k_{\sy a}}$, with $0^0 := 1$ & Sec.~\ref{sec:finite-tests} \\
+$R_0$; $\lambda'$, $\lambda''$; $d(E)$ & a set of symbols; $\lambda$
+  divided on $R_0$ by $2$, and by $4$; the literals of $E$ on $R_0$ &
+  Lem.~\ref{lem:caps} \\
+$n$; $L^+$, $L^-$; $\zeta_i$; $\lambda_i$ & the number of atom leaves;
+  the atom and the dual leaves; the atom of $i$; $\lambda_{\sy a_i}$ &
+  Prop.~\ref{prop:finite-tests} \\
+$\mathcal{T}_\Gamma$; $\chi^k$; $c_\pm$; $z^i$; $\bar c_\zeta$ & at most
+  $3n + 9$ tests; the marginal weights; $c_0$ on $L^+$ and $c_1$ on $L^-$;
+  the exclusion tests; ground terms of atoms &
+  Prop.~\ref{prop:finite-tests} \\
+$\sy d_j$; $U_\zeta$; $\mu$, $\rho$ & the symbols of the $\beta_j$; the
+  generator of the type of $\zeta$; weights & Sec.~\ref{sec:finite-tests}
+  \\
+$p$; $X$ & the number of pars; at most $3n + 9 + 2^p$ tests &
+  Sec.~\ref{question:kinds}, Cor.~\ref{cor:exact-focus} \\
+$G$, $T$ & finite sets of the points and tests of a \emph{finitely
+  presented} type; \compIV, Theorem ``Finite presentations under tensor'' &
+  Sec.~\ref{sec:finite-tests} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{What a test can decide}
+  (Section~\ref{sec:decide})} \\
+\addlinespace[2pt]
+$\mval(z)$; $\mval$ & the measurement, $\sum_{[\Gamma]}
+  w(\Gamma)/|\Aut\Gamma| \, z^{|V_\Gamma|}$; its value at $1$ &
+  Sec.~\ref{sec:values} \\
+$J$; $j$; $L_j$, $w_j$; $\xi$ & the indices of $P + T$; an index; its list
+  and its weight; a real point, $0 \le \xi \le 1$ & Sec.~\ref{sec:values}
+  \\
+$r$; $j(r)$; $\pos(j)$, $\pos$; $r \dual r'$ & a position on $R$; its
+  index; the positions of $j$, and all; partners & Sec.~\ref{sec:values}
+  \\
+$\sy s$ & the symbol that counts, in the counter and in the clocks &
+  Ex.~\ref{decide:ex-counter} \\
+\textup{(H)} & every matching on $R$ whose links join partners is
+  solvable & Sec.~\ref{question:further}, Sec.~\ref{sec:values} \\
+$b(\Gamma)$ & the cycle rank $|M_\Gamma| - |V_\Gamma| + 1$ &
+  Sec.~\ref{sec:values} \\
+$m$, $k$; $\chi$; $\mathcal{N}$; $\chi_*$ & real vectors; $\sum_j m_j -
+  \sum k_{rr'}$; a polyhedron; the minimum of $\chi$ on it &
+  Lem.~\ref{lem:balance} \\
+$\Lambda$; $\varphi(r)$; $\mval^{(b)}$; $\Omega$; $\trace$ & a planted
+  tree; $\sum_{[\Lambda]} w(\Lambda) z^{|V_\Lambda|}$; the part of cycle
+  rank $b$; the matrix of the steps; the trace & Sec.~\ref{sec:values} \\
+$a$; $d$ & the algebraic numbers with $\mval = a - \frac12 \log d$ &
+  Prop.~\ref{prop:values} \\
+$f$; $\alpha$ & polynomials with rational coefficients; a nonzero
+  algebraic number & Sec.~\ref{sec:values} \\
+$h$; $\pi$, $\pi'$ & a number of instances; permutations &
+  Ex.~\ref{decide:ex-two-loops} \\
+$a_n$; $\rho(\Gamma)$; $\rho^*$ & the coefficients of $\mval(z)$; the
+  excess $(b(\Gamma) - 1)/|V_\Gamma|$; its supremum & Sec.~\ref{sec:growth}
+  \\
+$\bar w$; $\nu$; $\nu'$ & the largest of $1$ and the weights; the growth
+  order; a Gevrey order & Sec.~\ref{sec:growth} \\
+$V_m$; $|m|$, $m!$, $w^m$; $\mathrm{Acc}(V_m)$ & the instances $(j, i)$,
+  $i \le m_j$; $\sum_j m_j$, $\prod_j m_j!$, $\prod_j w_j^{m_j}$; the
+  accepted interactions on $V_m$ & Sec.~\ref{sec:growth} \\
+$n_0$; $c_\Gamma$; $h$; $N$; $C'$; $G$ & the instances of a class;
+  $\prod_j m_j^{m_j}$; the copies of each instance; multiples of
+  $|V_\Gamma|$; a constant; a group of symmetries & Lem.~\ref{lem:covers},
+  Thm.~\ref{thm:growth} \\
+$M$; $q_0$, $q_h$; $\omega$; $\mathrm{Halt}(M)$ & a machine; its initial
+  and its halting state; a word; the words on which $M$ halts &
+  Sec.~\ref{sec:undecidable} \\
+r.e.; $E \setminus E'$; $D$; $\Sigma^0_1$, $\Sigma^0_2$, $\Pi^0_1$ &
+  recursively enumerable; a difference of r.e.\ sets; a decidable
+  relation; classes of sets & Sec.~\ref{sec:undecidable} \\
+$(t_1, \dots, t_n)$; $(t_1)$ & $(t_1, (t_2, \dots, t_n))$; $t_1$ &
+  Sec.~\ref{sec:undecidable} \\
+$(q, t_1, t_2)$; $g_\omega$; $c_i$ & a snapshot, with \emph{half-tapes};
+  the snapshot of $\omega = c_1 \cdots c_n$; letters &
+  Sec.~\ref{sec:undecidable} \\
+$\sy a^\pm(t, t')$; $y$; $\Delta(M)$ & $\sy a^\pm((t, t'))$; a clock; the
+  transition clauses & Sec.~\ref{sec:undecidable}, Def.~\ref{def:clocked}
+  \\
+$g_0, \dots, g_k$; $\theta_i$ & the ground terms and the substitutions of
+  a derivation of a \emph{clocked} programme & Sec.~\ref{sec:undecidable}
+  \\
+$M'$ & a second machine, started by a bridge clause &
+  Prop.~\ref{prop:undecidable} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Copying and discarding}
+  (Section~\ref{sec:copying})} \\
+\addlinespace[2pt]
+$\delta$; $\omega$; $(R, \omega, \delta)$ & copying, $R \to R \otimes R$;
+  discarding, $R \to I$; a commutative comonoid & Sec.~\ref{sec:copying}
+  \\
+$\sy a''$; $\Delta$; $u'$, $u''$ & a second copy of $\sy a$; the wires to
+  $\sy a'$ and to $\sy a''$; $u$ relabelled to the two copies &
+  Sec.~\ref{sec:copying} \\
+$\varphi$, $\psi$; $\Kar(\mathbf{C})$ & idempotents; the Karoubi envelope
+  of a category $\mathbf{C}$ & Sec.~\ref{copying:products} \\
+$(R, \varphi)$; $\mathrm{id}_{(R, \varphi)}$ & an object of
+  $\Kar(\mathbf{C})$; its identity, $\varphi$ & Sec.~\ref{copying:products}
+  \\
+$\Point(R, \varphi)$; $\Test(R, \varphi)$ & the points $u$ with $\varphi
+  \circ u = u$; the tests $x$ with $x \circ \varphi = x$ &
+  Sec.~\ref{copying:products} \\
+$(I, \zs)$; $(R, \varphi) \otimes (S, \psi)$; $(R, \varphi)^*$ & the
+  unit; $(R \otimes S, \varphi + \psi)$; the dual $(R^*, \varphi)$ &
+  Sec.~\ref{copying:products}, Lem.~\ref{lem:karoubi} \\
+$\Phi$, $\Psi$; $\mathrm{L}$, $\mathrm{G}$, $\mathrm{L}'$, $\mathrm{G}'$,
+  $\mathrm{U}$ & objects of $\Kar(\Prog)$; the functors of
+  Theorem~\ref{thm:adjoints} over $\Kar(\Prog)$ & Lem.~\ref{lem:karoubi} \\
+$\bar u$, $\bar v$ & the greatest points & Sec.~\ref{copying:products} \\
+$\sim$; $\Prog/{\sim}$; $[f]$ & a congruence; the quotient; a class &
+  Sec.~\ref{copying:products} \\
+$\Kc$; $\Kar(\Kc)$; $J$ & the morphisms with \emph{one output}; a
+  cartesian category; its inclusion into $\Kar(\Prog)$ &
+  Def.~\ref{def:one-output}, Lem.~\ref{lem:cartesian} \\
+$R$; $\pm_i$; $\{\sy b\}$; $\sy b'$, $\sy b''$ & $\{\sy a_1, \dots, \sy
+  a_k\}$, in a fixed order; its signs; an interface of the sign $+$; its
+  copies & Sec.~\ref{copying:packing} \\
+$n$; $G_n$; $\xi$ & a size list; its group of order $n_1! \cdots n_k!$;
+  a family of permutations & Def.~\ref{def:bundles} \\
+$\lst$; $c_n(t)$; $t\xi$ & the term of a list, $\lst() := \nil$; the
+  code of terms $t = (t_{ij})$; the family $(t_{i \xi_i(j)})$ &
+  Def.~\ref{def:bundles} \\
+$\dec(R)$; $\symm(R)$; $L$ & the decoder; the symmetriser; the other
+  expressions of a clause & Def.~\ref{def:bundles} \\
+$\pk_R(E)$, $\pk_R(f)$; $\pk(u)$ & packings; a packing whose interface is
+  left implicit & Def.~\ref{def:bundles}, Sec.~\ref{copying:mell} \\
+$(!, \der, \dig, m)$; $\weak$, $\dup$ & a symmetric monoidal comonad;
+  discarding and duplication & Sec.~\ref{copying:exponential} \\
+$(\Phi, \rho)$ & a coalgebra, $\rho \colon \Phi \to {!\Phi}$ &
+  Sec.~\ref{copying:exponential} \\
+$N$; $\hat\varphi$; $\eta$ & the right adjoint of $J$; $\pk_R(\varphi
+  \circ \dec(R))$; the unit & Thm.~\ref{thm:exponential} \\
+$!$; $\hat\varphi'$, $\hat\varphi''$ & $JN$, with ${!R} = (\{\sy b\},
+  \symm(R))$; $\hat\varphi$ relabelled to $\sy b'$ and to $\sy b''$ &
+  Thm.~\ref{thm:exponential} \\
+$\mathbf{C}$ & a symmetric monoidal category; $\Prog$ or $\Kar(\Prog)$ &
+  Prop.~\ref{prop:unit-exponential}, Prop.~\ref{prop:not-cofree} \\
+$\pk_R(U)$; ${!A}$ & the packings of the points that satisfy $U$; the
+  exponential type & Sec.~\ref{copying:exponential},
+  Thm.~\ref{thm:exponential-types} \\
+$\mathbf{M}$ & commutative comonoids of a new-Lafont category, after
+  Melli\`es & Sec.~\ref{copying:cofree} \\
+$\cpy$; $\drp$; $\mathbb{A}$ & $[\sy a^-(y), \sy a'^{\,+}(y), \sy
+  a''^{\,+}(y)]$; $[\sy a^-(y)]$; the comonoid $(\{\sy a\}, \drp, \cpy)$ &
+  Prop.~\ref{prop:not-cofree} \\
+$\bar J$; $\rst$; $\lift(h)$ & the comonoids $((R, \varphi), \zs,
+  \varphi' + \varphi'')$; $[\sy a^-(y), \sy a'^{\,+}(\nil)]$; a lift of $h$
+  to a morphism of comonoids & Prop.~\ref{prop:relative-cofree},
+  Rem.~\ref{rem:natural-lifts} \\
+$P_A$, $T_A$; ${?A}$ & the points and the tests of ${!A}$ under a
+  \emph{lift}; $({!(A^*)})^*$ & Def.~\ref{copying:def-lift} \\
+$\sigma \cdot \sigma'$; $\sigma^k$ & the product of series; its powers &
+  Sec.~\ref{copying:lifts} \\
+$c_1$; $h$ & the code $c_{(0)}() = \lst(\nil)$, which is the term $c_1$
+  of Section~\ref{sec:observation}; the test $[\sy b^-(c_1)]$ &
+  Ex.~\ref{copying:ex-generated} \\
+$m_0$; $d$, $d^k$ & the scalar of the nullary mix rule; the series of the
+  proof of $\vdash {?\alpha}, {?\alpha^*}$, and its powers &
+  Thm.~\ref{thm:mell-sound}, Thm.~\ref{thm:no-lift} \\
+$c$; $h$ & $c_{(1, 1)}(\nil, \nil)$, an inaccessible code; the test $[\sy
+  b^-(c)]$ & Thm.~\ref{thm:no-lift} \\
+$A_u$; $\sy b_1$, $\sy b_2$; $\dec_{ij}$; $g$ & $(\{\sy a\}, \eqto{u},
+  \false)$; packed symbols; $\dec(\{\sy a\})$ from $\sy b_i$ to $\sy
+  a_j$; a map $\{1, 2\} \to \{1, 2\}$ & Sec.~\ref{copying:mell},
+  Thm.~\ref{thm:small-sequents} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Scope, related work, open problems}
+  (Section~\ref{sec:limitations})} \\
+\addlinespace[2pt]
+$K$ & the closed predicate $\cl\eqto{[\sy a^+]}$ & Sec.~\ref{sec:scope}
+  \\
+$\pi$ & the proof net of Lemma~\ref{proofs:lem:shifted}; $D$ is
+  \emph{nil-free} when no test meets a point in $[\nil]$ &
+  Sec.~\ref{sec:open} \\
+$p_X$; $\kappa$; $F(f)$ & the wires on the codes $\kappa$ of the
+  packings of the points of $X$; $p_B \circ {!f} \circ p_A$ &
+  Sec.~\ref{sec:open} \\
+$\CatC_{\mathrm{pt}}$ & the point quotient, by the \emph{point-equal}
+  maps & Prop.~\ref{scope:point-quotient} \\
+$P(C)$; $P \star Q$; $[P, Q]$ & a separated presheaf at $C$; the Day
+  convolution; the internal hom & Rem.~\ref{scope:separated} \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\addlinespace[2pt]
+$X^\perp$, $Y^\perp$, $X \otimes Y$ & Eng and Seiller's atoms, duals and
+  tensor & Sec.~\ref{sec:scope} \\
+$\mathrm{iG}$; $\mathrm{IOGrph}$ & Maestracci and Seiller's
+  $\mathrm{Int}(\mathrm{IOGrph})$; their graphs with inputs and outputs &
+  Sec.~\ref{sec:related} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{The appendices}} \\
+\addlinespace[2pt]
+$y_i \eqd t_i$; $\sigma^{(F, N)}$ & a solved form; a truncation,
+  $\min(\sigma(E), N)$ on a finite set $F$ & App.~\ref{interfaces:app-tidy}
+  \\
+$\mathcal{O}'$; $\circ_{\mathrm{pv}}$ & a rule that executes as
+  completeness does and requires less; the composition of
+  $\mathcal{O}_{\mathrm{pv}}$ & App.~\ref{interfaces:app-requirement} \\
+$\alpha$; $\Gamma_d$; $(\gamma, i)$ & an automorphism; the $d$-fold
+  cover, with a voltage in $\mathbb{Z}/d$; its instances &
+  App.~\ref{app:tests} \\
+$B_S$; $X'_\eta$ & $(S, \false, \false)$; $x \mapsto X'(x \circ
+  \eta^{-1})$ & App.~\ref{app:no-closing} \\
+$\mathcal{K}$; $A^\vee$, $X^\vee$; $\varepsilon$ & $\CatI$ or $\CatT$;
+  duals in it; the counit of a duality, with the unit $\eta$ &
+  App.~\ref{app:not-compact} \\
+$\Gamma$ & also the type of a sequent & App.~\ref{app:nets-uniform} \\
+$b_G$, $b_H$; $\omega_J$ & root blocks; the weight of the clauses at $J$
+  & App.~\ref{proofs:app-compatible} \\
+$\sy d_0$, $\sy d_1$; $A$, $B$; $f$, $g$ & in step~(e), the symbols of
+  $\alpha_0 \tp \alpha_1$; its types; maps & App.~\ref{proofs:app-compatible}
+  \\
+$u_t$; $x_{T_0}$; $b_t$ & $[\sy a^+(t)]$; tests with the ground terms of
+  $T_0$; $\frac12 [\sy a^+(t)] + \frac12 \emptyconf$; also inputs and
+  outputs, on $\sy a_1$ and on $\sy a_2$ & App.~\ref{proofs:app-closed-wire}
+  \\
+$A_{\cl}$; $D_j$; $B_{\cl}$ & $A$ of step~(e) with its sides closed; the
+  \intv\ types on $\{\sy d_j\}$ with closed sides; $D_0 \tp D_1$ &
+  App.~\ref{proofs:app-closed-wire} \\
+$w^{ij}$; $\varphi$; $\omega_{ij}$ & $[\sy a_i^+(y), \sy a_j^-(y)]$; a
+  bijection $L^+ \to L^-$; $u(w^{ij})$ & App.~\ref{proofs:app-finite} \\
+$\bar\varphi(r)$; $\eta$, $\bar\eta(r)$ & $\sum_{r' \dual r}
+  \varphi(r')$, with $r$ \emph{productive} when $\varphi(r) \ne 0$;
+  variables, and $\sum_{r' \dual r} \eta(r')$ &
+  App.~\ref{decide:app-values} \\
+$\Phi$, $\Theta$, $\Omega$ & as functions of $(z, \eta)$, the tuple, the
+  polynomial and the matrix of the planted trees and the steps &
+  App.~\ref{decide:app-values} \\
+$c(\Omega)$; $\zeta_i$; $\psi$; $\mathbf{1}$ & $\sum_k
+  \trace(\Omega^k)/k$; the eigenvalues; a vector with $\Omega \psi <
+  \psi$; the vector of ones & Lem.~\ref{lem:nonnegative-matrices} \\
+$(r_1, r_2, r_3)$; $\Omega^\circ$; $\mathcal{Q}$; $\mathrm{LS}$ & a step,
+  \emph{cyclic} or not; the cyclic terms; a set of \emph{live} positions;
+  ``least solution'' & App.~\ref{decide:app-values} \\
+$hm$; $\pi_\ell$; $\Gamma_\pi$ & $(h m_j)_j$; permutations; a lift of
+  $\Gamma$ & App.~\ref{decide:app-covers} \\
+$\mdlgwhtsquare$; $\delta$; ${\leftarrow}$, ${\rightarrow}$ & the blank;
+  the transition function; the moves & App.~\ref{decide:app-encoding} \\
+$\mathcal{X}$, $\mathcal{Y}$; $H$; $\Theta$; $1_K$; $E_K$ & sets; a
+  matrix; $g \mapsto \sum_E g(E) \, H(E, \cdot)$; an indicator; the $E$
+  with $H(E, K) \ne 0$ & Lem.~\ref{lem:bijective-matrices} \\
+$\mathbf{L}$; $\Phi \times \Phi'$; $\omega_\Phi$, $\Delta_\Phi$; $\nu_0$,
+  $\nu_{\Psi, \Psi'}$ & $\Kar(\Kc)$; the product; the morphism to $I$ and
+  the diagonal, with $\weak_\Psi := J(\omega_{N\Psi})$ and $\dup_\Psi :=
+  J(\Delta_{N\Psi})$; the monoidal structure of $N$ &
+  App.~\ref{copying:app-exponential} \\
+$Z$; $e_i$; $r_0$; $s$, $r$ & $(R, \varphi)$; the size list with $1$ at
+  $i$; a part of $\dec(R)$; $\eta_Z$ and $\varphi \circ r_0 \circ
+  \hat\varphi$ & App.~\ref{copying:app-lnl} \\
+$K_k$; $f_\lambda$; $D$ & $k$ copies of $\sy b_1^-(c_1)$; $\dec(R) +
+  \lambda h^2$; $A \ctp B$ & App.~\ref{copying:app-no-lift} \\
+$Q$; $\mathrm{out}(E)$; $\pi_u$, $\rho_u$ & the packed symbols of the
+  source; $E$ without its inputs; the points of the source and of the
+  target & App.~\ref{copying:app-small} \\
+$D_n$, $W^n_{\sy e, \xi}$, $D^n_{ij}$; $w^n_{ij}$, $w_i$ & the clauses of
+  $\dec$, of $\symm$ and of $\dec_{ij}$; their weights &
+  App.~\ref{copying:app-small} \\
+$F$; $Y$ & in $(F + \mathrm{id}_Y)_Y$, a morphism and an interface &
+  App.~\ref{app:checks} \\
+\end{longtable}
+\endgroup

@@ -1015,13 +1015,13 @@ product, for every point $p$ of ${!A}$
 At $\Fe$, let $A := (\{\sy a\}, \eqto{\zs}, \false)$, whose only point is
 $\zs$ and which has no test. Weakening forces the test $\emptyconf$ of
 ${!A}$, the only accepted scalar, and dereliction forces nothing, as $A$
-has no test. Let $c_0 := c_{(0)}() = \lst(\nil)$ be the ground code of
-the size list $(0)$. The test $h := [\sy b^-(c_0)]$ of ${!\{\sy a\}}$ is
+has no test. The ground code of the size list $(0)$ is $c_{(0)}() =
+\lst(\nil) = c_1$. The test $h := [\sy b^-(c_1)]$ of ${!\{\sy a\}}$ is
 fixed by $\symm(\{\sy a\})$, which on the codes of the size list $(0)$ is
 a wire, and it meets the only point $\pk(\zs) = \zs$ of ${!A}$ in $\zs$.
 By Proposition~\ref{copying:forced}(1), every lift has
 \[
-  T_A\bigl(\emptyconf + [\sy b^-(c_0), \sy b^-(c_0)]\bigr).
+  T_A\bigl(\emptyconf + [\sy b^-(c_1), \sy b^-(c_1)]\bigr).
 \]
 So the choice $T_A := \eqto{\emptyconf}$, which contains every test that
 weakening and dereliction force, belongs to no lift.
@@ -1152,11 +1152,11 @@ of $d^k$ against a packed point and a packed test is, by
 Lemma~\ref{lem:cappings-mult}, the $k$-th power of the outcome of $d$,
 which is accepted; so $d^k$ is a map at a focus closed under the product,
 as the five foci are. At $\Fe$, Proposition~\ref{copying:forced}(2)
-gives this for every lift. The powers differ: with the code $c_0$ of
+gives this for every lift. The powers differ: with the code $c_1$ of
 Example~\ref{copying:ex-generated}, $d$ has the clause $[\sy
-b_1^-(c_0)]$, of weight $1$, and no clause with two literals with the
-argument $c_0$ or without literals, so the configuration of $k$ copies of
-$\sy b_1^-(c_0)$ has the weight $1$ in $d^k$ and $0$ in the other
+b_1^-(c_1)]$, of weight $1$, and no clause with two literals with the
+argument $c_1$ or without literals, so the configuration of $k$ copies of
+$\sy b_1^-(c_1)$ has the weight $1$ in $d^k$ and $0$ in the other
 powers. So plain MELL already fails on a provable sequent, with no
 accepted scalar involved. In~(3), the code $c$ is \emph{inaccessible}:
 no packing of a point of $\alpha \tp \beta$ has it, as the packing of a

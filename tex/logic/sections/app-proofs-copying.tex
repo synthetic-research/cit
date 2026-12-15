@@ -1140,21 +1140,21 @@ symbol have the same sign when both lie in wires or both in decoder
 clauses; so a wire is linked only to decoder clauses, and a decoder
 clause only to wires. A decoder clause of size $n$ has $n$
 literals on the executed symbols and one on $\sy b_1$ or $\sy b_2$, which
-stays in the residual. So each decoder clause $[\sy b_i^-(c_0)]$ of size
+stays in the residual. So each decoder clause $[\sy b_i^-(c_1)]$ of size
 $0$ is alone an accepted interaction, of weight $1$, with itself as
 residual; and every other accepted interaction is connected, contains no
 such clause, and contains a decoder clause of size $n \ge 1$. Its
 residual has literals on $\sy b_1$ or $\sy b_2$, whose arguments are
-codes $c_{(n)}(t)$ with $n \ge 1$, which differ from $c_0 = (\nil,
+codes $c_{(n)}(t)$ with $n \ge 1$, which differ from $c_1 = (\nil,
 \nil)$, as a substitution keeps the list structure of a code. So
-$d([\sy b_1^-(c_0)]) = 1$, $d$ has no clause without literals, and its
-only clauses with a literal with the argument $c_0$ are $[\sy b_1^-(c_0)]$
-and $[\sy b_2^-(c_0)]$.
+$d([\sy b_1^-(c_1)]) = 1$, $d$ has no clause without literals, and its
+only clauses with a literal with the argument $c_1$ are $[\sy b_1^-(c_1)]$
+and $[\sy b_2^-(c_1)]$.
 
 \emph{The powers are distinct.} Let $K_k$ be the configuration of $k$
-copies of $\sy b_1^-(c_0)$. A product $E_1 \cdots E_j$ of clauses of $d$
+copies of $\sy b_1^-(c_1)$. A product $E_1 \cdots E_j$ of clauses of $d$
 is $K_k$ only if each $E_i$ is a nonempty configuration of literals
-$\sy b_1^-(c_0)$; so each $E_i$ is $[\sy b_1^-(c_0)]$, and $j = k$. Hence
+$\sy b_1^-(c_1)$; so each $E_i$ is $[\sy b_1^-(c_1)]$, and $j = k$. Hence
 $d^j(K_k)$ is $1$ if $j = k$ and $0$ otherwise. So the powers $d^k$, for
 $k \ge 1$, are pairwise distinct, and as none has a clause without
 literals, none is a scalar.
@@ -1374,7 +1374,7 @@ one of the configurations
 &D^n_{ij} := [\sy b_i^-(c_{(n)}(y)), \sy a_j^+(y_1), \dots, \sy
   a_j^+(y_n)] &&\text{in~(iv)},
 \end{leftdisplay}
-where $D^0_{i1} = D^0_{i2} = [\sy b_i^-(c_0)]$. These are the clauses of
+where $D^0_{i1} = D^0_{i2} = [\sy b_i^-(c_1)]$. These are the clauses of
 $\dec(\{\sy a\})$, of $\symm(\{\sy a\})$ with its target on $\sy e$, and
 of $\dec_{ij}$. The $W^n_{\sy e, \xi}$ with $\xi \in G_{(n)}$ are
 pairwise distinct: a renaming that keeps the input $c_{(n)}(y)$ fixes
@@ -1395,7 +1395,7 @@ $G_{(n)}$. So $f = f \circ \symm$ gives
 \]
 for every $\zeta$, and $f$ is $\symm(\{\sy a\})$ in~(ii) and $\symm' +
 \symm'' = \dup$ in~(iii). In~(iv), write $w^n_{ij} := f(D^n_{ij})$ for $n
-\ge 1$ and $w_i := f([\sy b_i^-(c_0)])$. As $\rho_u$ in Step~3 has the
+\ge 1$ and $w_i := f([\sy b_i^-(c_1)])$. As $\rho_u$ in Step~3 has the
 weight $1$ at $[\sy a_j^+(y_1), \dots, \sy a_j^+(y_n)]$ for $n \ge 1$, and
 the weight $2$ at $\emptyconf$,
 \[
