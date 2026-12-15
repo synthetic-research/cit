@@ -8,13 +8,8 @@ configurations of one negative and one positive literal, such as
 $[\sy a^-(y), \sy b^+(y)]$, which take a term in on one symbol and pass it
 on, on another. Flows compose by execution, as the morphisms of $\Prog$ do
 (\compIII, Definition ``Interfaces and the category $\Prog$''). What is
-the composite of two flows, and how many variables does it need? This
-section shows that a composite of flows is a principal product along a
-path of instances (Proposition~\ref{prop:paths-cycles}), computed two
-flows at a time (Lemma~\ref{flows:stages}), and that products of balanced
-flows stay balanced and no higher than their factors
-(Lemma~\ref{flows:balanced}). It uses the calculus of \compI\ and the
-execution of \compIII.
+the composite of two flows, and how many variables does it need? Already
+the smallest example gains a variable.
 
 \begin{example}[Three variables become four]\label{flows:ex-four}
 The example shows that composing two flows can raise the number of their
@@ -458,8 +453,8 @@ positive literal, and at most one enters it by its negative literal.
 
 \begin{proposition}[Paths and cycles]\label{prop:paths-cycles}
 Let $P$ be a programme whose configurations are flows, $R$ a set of
-symbols, and $\Gamma$ an interaction of $P$ that is accepted on $R$. Then
-exactly one of the following holds.
+symbols, and $\Gamma$ an interaction of $P$ that is accepted on $R$ under
+completeness. Then exactly one of the following holds.
 \begin{enumerate}
 \item \proofsitemlabel{flows:item-path} $\Gamma$ is a \emph{path}: its
   instances can be numbered $\gamma_1, \dots, \gamma_n$, with $n \ge 1$, so
@@ -601,8 +596,8 @@ clause at $r$, with the variables renamed as in $\gamma$.
 
 \begin{lemma}[Replacing instances]\label{flows:replace}
 Let $P$ and $P'$ be programmes, $R$ a set of symbols, $\Gamma$ an
-interaction of $P$ accepted on $R$, and $\theta$ a unifier of its
-equations. Give each instance $\gamma$ of $\Gamma$ an index $i'_\gamma$ of
+interaction of $P$ accepted on $R$ under completeness, and $\theta$ a
+unifier of its equations. Give each instance $\gamma$ of $\Gamma$ an index $i'_\gamma$ of
 $P'$, a bijection $s_\gamma$ from the positions of the clause of $\gamma$
 to those of the clause $P'(i'_\gamma)$, and a substitution $\rho_\gamma$,
 such that for every position $r$
@@ -616,7 +611,8 @@ instance $\gamma$ of $\Gamma$, and, for each link of $\Gamma$ between the
 occurrences $(\gamma_1, r_1)$ and $(\gamma_2, r_2)$, a link between
 $(\gamma'_1, s_{\gamma_1}(r_1))$ and $(\gamma'_2, s_{\gamma_2}(r_2))$.
 \begin{enumerate}
-\item $\Gamma'$ is an interaction of $P'$ accepted on $R$. If the clauses
+\item $\Gamma'$ is an interaction of $P'$ accepted on $R$ under
+  completeness. If the clauses
   of the instances of $\Gamma$ are flows, so are those of $\Gamma'$, and
   $\Gamma'$ is a path or a cycle exactly when $\Gamma$ is, with its
   instances in the same order.

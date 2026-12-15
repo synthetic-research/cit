@@ -346,36 +346,36 @@ prunings make the same cuts inside each $y[\theta]$ and none elsewhere,
 which gives~(1).
 
 (2) Pruning puts a single node in place of a subterm, so each subterm of
-$\operatorname{pr}_m(u)$ at an address that was not cut has at most as
-many nodes as the subterm of $u$ at the same address. A fork of
-$\operatorname{pr}_m(u)$ is therefore a fork of $u$ that was neither cut
-nor below a cut. Two forks of $\operatorname{pr}_m(u)$ that were not
-comparable would be protected forks of $u$, and each would have been cut
+$\operatorname{pr}_m(s)$ at an address that was not cut has at most as
+many nodes as the subterm of $s$ at the same address. A fork of
+$\operatorname{pr}_m(s)$ is therefore a fork of $s$ that was neither cut
+nor below a cut. Two forks of $\operatorname{pr}_m(s)$ that were not
+comparable would be protected forks of $s$, and each would have been cut
 or lie below a cut.
 
-(3) If no subterm of $u$ is large, $\size{u} \le m$. Otherwise let the
-\emph{skeleton} $\operatorname{sk}(u)$ be the set of the addresses of the
+(3) If no subterm of $s$ is large, $\size{s} \le m$. Otherwise let the
+\emph{skeleton} $\operatorname{sk}(s)$ be the set of the addresses of the
 large subterms. It contains the root and every prefix of its addresses.
 Its addresses hold pairs, as a term of more than $m \ge 1$ nodes is a
 pair, so they have length at most $h - 1$; and its forks are its addresses
-whose two components lie in $\operatorname{sk}(u)$. From one length to the
-next, the number of addresses of $\operatorname{sk}(u)$ grows at most by
+whose two components lie in $\operatorname{sk}(s)$. From one length to the
+next, the number of addresses of $\operatorname{sk}(s)$ grows at most by
 the number of its forks of that length. The forks lie on one chain, so
 they have distinct lengths, and at most $d$ of them have a length less
-than $d$. So $\operatorname{sk}(u)$ has at most $1 + d$ addresses of
+than $d$. So $\operatorname{sk}(s)$ has at most $1 + d$ addresses of
 length $d$, and
 \begin{leftdisplay}
-|\operatorname{sk}(u)| \le \sum_{d=0}^{h-1} (1 + d) = \frac{h(h + 1)}{2}.
+|\operatorname{sk}(s)| \le \sum_{d=0}^{h-1} (1 + d) = \frac{h(h + 1)}{2}.
 \end{leftdisplay}
-Every other address of $u$ lies in a subterm at a component of an address
-of $\operatorname{sk}(u)$ that is not itself in $\operatorname{sk}(u)$.
-There are $|\operatorname{sk}(u)| + 1$ such components, as the
-$|\operatorname{sk}(u)|$ pairs have $2|\operatorname{sk}(u)|$ components,
-of which $|\operatorname{sk}(u)| - 1$, all but the root, lie in
-$\operatorname{sk}(u)$; and each of these subterms has at most $m$ nodes.
+Every other address of $s$ lies in a subterm at a component of an address
+of $\operatorname{sk}(s)$ that is not itself in $\operatorname{sk}(s)$.
+There are $|\operatorname{sk}(s)| + 1$ such components, as the
+$|\operatorname{sk}(s)|$ pairs have $2|\operatorname{sk}(s)|$ components,
+of which $|\operatorname{sk}(s)| - 1$, all but the root, lie in
+$\operatorname{sk}(s)$; and each of these subterms has at most $m$ nodes.
 So
 \begin{leftdisplay}
-\size{u} &\le |\operatorname{sk}(u)| + (|\operatorname{sk}(u)| + 1)\, m\\
+\size{s} &\le |\operatorname{sk}(s)| + (|\operatorname{sk}(s)| + 1)\, m\\
   &\le (1 + m)\, \frac{h(h + 1)}{2} + m.
 \end{leftdisplay}
 \qed

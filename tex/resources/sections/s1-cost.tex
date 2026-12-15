@@ -1,4 +1,560 @@
 % Part A writes this file.
+% ===========================================================================
 \section{What an observation costs}\label{sec:cost}
+% ===========================================================================
 
-To be written.
+Paper~III \compIII\ reads logic from execution. Execution links literals
+with one symbol and opposite signs, solves the equations between their
+arguments by unification, and keeps what is left, each class of accepted
+interactions with its weight. A \emph{point} $u$ and a \emph{test} $x$ of
+an interface $R$ meet in an \emph{outcome} $x \circ u$, a series without
+literals, and a \emph{focus} $\foc$, a predicate on outcomes, says whether
+the outcome passes, that is, whether $u$ passes $x$. The points that pass
+every test that $u$ passes form the \emph{principal closed predicate}
+$\cl_\foc\eqto{u}$, and the types of \compIII\ are built from such
+predicates. So $\cl_\foc\eqto{u}$ is what an observation at $\foc$ keeps
+of $u$.
+
+What does an observation cost? What it keeps can be kept by a point that
+presents it, by an algorithm that decides its verdicts, or by a set of
+tests that pins it down, and each has a cost. This paper measures the
+three. The answers depend on the focus, and on how many variables the
+clauses of a point carry.
+
+\paragraph{The series.}
+The paper is the fourth in the series \emph{A Theory of Compositional
+Interaction}, and treats resources: what it costs to compute the results
+of execution and to represent what an observation keeps. Paper~I \compI,
+\emph{Structure}, treats staging, symmetry, and what execution must
+remember; Paper~II \compII, \emph{Algebra}, treats quantity, the weighted
+algebra of execution; and Paper~III \compIII, \emph{Logic}, treats
+meaning, the types and proofs that are read through execution.
+
+% ---------------------------------------------------------------------------
+\subsection{The smallest example}\label{cost:example}
+% ---------------------------------------------------------------------------
+
+The smallest example already shows that an observation can keep more than
+the ground instances of a point, and that what it keeps depends on the
+focus. Let $R$ be the interface whose symbol $\sy a$ is negative and whose
+symbol $\sy b$ is positive. A point of $R$ is a series whose literals are
+of the forms $\sy a^-(t)$ and $\sy b^+(t)$, and a test of $R$ a series
+whose literals are of the forms $\sy a^+(t)$ and $\sy b^-(t)$ (\compIII,
+Definitions ``Interfaces and the category $\Prog$'' and ``Outcomes and
+foci''). The simplest clauses of a point are \emph{flows} $[\sy a^-(t),
+\sy b^+(t')]$, which take a term in on $\sy a$ and pass it on, on $\sy b$
+(Definition~\ref{def:flows}).
+
+\begin{example}[One ground relation, two observations]\label{cost:ex-points}
+Let $\sy c$ be a symbol, and take the points and the test
+\begin{leftdisplay}
+&u := [\sy a^-(y),\ \sy b^+(y)], \qquad v := [\sy a^-(y),\ \sy b^+(y)] +
+  [\sy a^-(\sy c),\ \sy b^+(\sy c)],\\
+&x := \tfrac34\, [\sy a^+(\sy c),\ \sy b^-(\sy c)],
+\end{leftdisplay}
+where each clause of $u$ and of $v$ has the weight $1$.
+\begin{enumerate}
+\item \proofsitemlabel{cost:item-ground} For ground terms $t$ and $t'$, the
+  flow $[\sy a^-(t), \sy b^+(t')]$ is an instance of a clause of $u$
+  exactly when $t = t'$, and the same holds for $v$: the two points have
+  the same ground relation.
+\item \proofsitemlabel{cost:item-outcomes} Their outcomes against $x$ are
+  \begin{leftdisplay}
+  &x \circ u = \log 4 \cdot \emptyconf, \qquad x \circ v = \infty \cdot
+    \emptyconf.
+  \end{leftdisplay}
+\end{enumerate}
+So at $\Ffin$, which asks that the total weight of an outcome be finite,
+$u$ passes $x$ and $v$ fails it, and $\cl_{\Ffin}\eqto{u} \ne
+\cl_{\Ffin}\eqto{v}$.
+\end{example}
+% status: partly Lean: Contraction.QuantitativeCycle.groupoidWeight_cycle
+% (the weight of the class of a cycle, through the rotations that fix its
+% word) and Contraction.QuantitativeZeta.contextualScalar_reverse_probe
+% (the outcome against a test of one flow is the execution of the probe
+% programme), at main 603d9447; by hand: the classes and the values log 4
+% and infinity, proof in the paper
+
+The flow $[\sy a^-(t), \sy b^+(t')]$ is an instance of $[\sy a^-(y), \sy
+b^+(y)]$ when $t = y[\theta] = t'$ for some substitution $\theta$, and an
+instance of $[\sy a^-(\sy c), \sy b^+(\sy c)]$ when $t = \sy c = t'$; this
+is~(1). Part~(2) is a case of Proposition~\ref{focus:reverse-probe}, and
+the count behind it is short. The outcome $x \circ u = (u + x)_R$ is the
+sum, over the classes of the interactions of $u + x$ that are accepted on
+$R = \{\sy a, \sy b\}$, of their weights times their residuals (\compIII,
+Definition ``Series at $1$''). Every literal of $u + x$ is on $R$, so such
+an interaction links all its literals. A link joins an instance of a
+clause of the point to an instance of the clause of the test, and the
+interaction is connected, so it is a cycle that alternates $n \ge 1$
+instances of the point with $n$ instances of the test
+(Proposition~\ref{prop:paths-cycles} and Figure~\ref{cost:fig-cycles}).
+Its equations ask that $[\sy a^-(\sy c), \sy b^+(\sy c)]$ be an instance
+of the flow of each instance of the point, which holds for both flows of
+$u$ and $v$, by~(1), and its residual is $\emptyconf$. For $u$ there is
+one class for each $n$. An automorphism of the cycle that fixes one
+instance is the identity (\compI, Lemma ``Free action''), so the
+automorphisms are the $n$ rotations, the class weighs $\frac1n
+(\frac34)^n$, and
+\begin{leftdisplay}
+x \circ u &= \sum_{n \ge 1} \frac1n \Bigl(\tfrac34\Bigr)^n \emptyconf =
+  -\log\Bigl(1 - \tfrac34\Bigr) \emptyconf = \log 4 \cdot \emptyconf.
+\end{leftdisplay}
+For $v$, each instance of the point comes from one of its two flows, and
+the classes with $n$ instances of the point weigh together $\frac1n
+(\frac34 \cdot 2)^n$, whose sum over $n$ is infinite.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % n = 1
+  \node[ts node] (p) at (0, 0.6) {$u$};
+  \node[ts node] (q) at (0, -0.6) {$x$};
+  \draw[ts link] (p) to[bend right=45] node[left, ts symbol] {$\sy b$}
+    (q);
+  \draw[ts link] (q) to[bend right=45] node[right, ts symbol] {$\sy a$}
+    (p);
+  \node[ts label] at (0, -1.7) {$n = 1$, weight $\frac34$};
+  % n = 2
+  \begin{scope}[xshift=3.6cm]
+    \node[ts node] (a0) at (90:0.85) {$u$};
+    \node[ts node] (a1) at (0:0.85) {$x$};
+    \node[ts node] (a2) at (270:0.85) {$u$};
+    \node[ts node] (a3) at (180:0.85) {$x$};
+    \draw[ts link] (a0) -- node[ts symbol, auto=left] {$\sy b$} (a1);
+    \draw[ts link] (a1) -- node[ts symbol, auto=left] {$\sy a$} (a2);
+    \draw[ts link] (a2) -- node[ts symbol, auto=left] {$\sy b$} (a3);
+    \draw[ts link] (a3) -- node[ts symbol, auto=left] {$\sy a$} (a0);
+    \node[ts label] at (0, -1.7) {$n = 2$, weight $\frac12
+      (\frac34)^2$};
+  \end{scope}
+  % n = 3
+  \begin{scope}[xshift=7.4cm]
+    \foreach \k/\w in {0/u, 1/x, 2/u, 3/x, 4/u, 5/x} {
+      \node[ts node] (b\k) at (90 - 60*\k:0.95) {$\w$};
+    }
+    \foreach \k/\l/\s in {0/1/b, 1/2/a, 2/3/b, 3/4/a, 4/5/b, 5/0/a} {
+      \draw[ts link] (b\k) -- node[ts symbol, auto=left] {$\sy \s$}
+        (b\l);
+    }
+    \node[ts label] at (0, -1.7) {$n = 3$, weight $\frac13
+      (\frac34)^3$};
+  \end{scope}
+  \node[ts label] at (9.6, 0) {$\cdots$};
+\end{tikzpicture}
+\caption{The classes of accepted interactions of $u + x$ in
+Example~\ref{cost:ex-points}. A node marked $u$ is an instance of the
+clause $[\sy a^-(y), \sy b^+(y)]$ of $u$, one marked $x$ an instance of the
+clause of the test, and an edge is a link, marked with its symbol. The
+class with $n$ instances of each has $n$ rotations and the weight
+$\frac1n (\frac34)^n$, and these weights add up to $\log 4$. For $v$, each
+node marked $u$ may be an instance of either clause of $v$, and the weights
+add up to $\infty$.}
+\label{cost:fig-cycles}
+\end{figure}
+
+What did the test see? Not the ground relation, which $u$ and $v$ share,
+but a number at the ground pair $(\sy c, \sy c)$ that it offers: the
+\emph{ground weight} of the point there, the total weight of its flows of
+which $[\sy a^-(\sy c), \sy b^+(\sy c)]$ is an instance, $1$ for $u$ and
+$2$ for $v$ (Definition~\ref{def:flat-point}). The test closes cycles
+through the point, and the outcome adds up a logarithmic series in that
+weight, as in \compIII, Example ``One clause''. Logic programming knows
+the gap between ground instances and the clauses that produce them: the
+programs $\{\sy d(y)\}$ and $\{\sy d(y), \sy d(\sy c)\}$ have the same
+least Herbrand model, and different computed answers, which the
+s-semantics of Falaschi, Levi, Palamidessi and Martelli records; their
+example adds one fact to both programs
+\cite[\S4, p.~295]{FalaschiLeviPalamidessiMartelli1989}. The same count
+applies to every test $w\, [\sy a^+(t), \sy b^-(t')]$, for ground terms
+$t$ and $t'$ and a weight $w > 0$, except that a solvable cycle can only
+pass through the flows of which $[\sy a^-(t), \sy b^+(t')]$ is an
+instance. A point $u'$ of $R$ made of finitely many flows and
+$\emptyconf$, with $u'(\emptyconf) < \infty$, passes this test at $\Ffin$
+exactly when $w\, \gw{u'}(t, t') < 1$; so these tests, the \emph{reverse
+probes}, read every ground weight of $u'$
+(Proposition~\ref{focus:reverse-probe}).
+
+The verdicts depend on the focus. The test $x$ also separates $u$ and $v$
+at $\FGoI$, which asks that the weight of $\emptyconf$ in an outcome lie
+strictly between $0$ and $\infty$. At $\Fone$, which asks for the total
+weight $1$, and at $\Fe$, which accepts exactly the outcome $\emptyconf$,
+both outcomes fail; but the test
+\begin{leftdisplay}
+&x' := \tfrac12\, [\sy a^+(\sy c),\ \sy b^-(\sy c)] + (1 - \log 2)\,
+  \emptyconf
+\end{leftdisplay}
+separates them there. An instance of its clause $\emptyconf$ has no
+literal, so it forms an accepted interaction alone, with the residual
+$\emptyconf$, and it lies in no other accepted interaction, since these are
+connected. With the count above, for $\frac12$ in place of $\frac34$,
+\begin{leftdisplay}
+&x' \circ u = (\log 2 + 1 - \log 2)\, \emptyconf = \emptyconf, \qquad x'
+  \circ v = \infty \cdot \emptyconf,
+\end{leftdisplay}
+so $u$ passes $x'$ and $v$ fails it at $\Fone$ and at $\Fe$. At $\Fset$,
+which accepts the nonzero multiples of $\emptyconf$, $u$ and $v$ pass the
+same tests (Theorem~\ref{thm:transport}): for such points, a test at
+$\Fset$ sees the ground relation, and whether the weight of $\emptyconf$
+in the point is $0$, and nothing more.
+
+So what an observation keeps of a point can be more than its ground
+relation, and it depends on the focus. Section~\ref{sec:focus} shows what
+it keeps of a \emph{finite flat point}, a point of $R$ with finitely many
+clauses, each a flow or $\emptyconf$ (Definition~\ref{def:flat-point}). At
+$\Ffin$, if the weight of $\emptyconf$ is finite, it is the \emph{normal
+form} of the point: its flows with their weights, except those that are
+proper instances of a flow of weight $\infty$; equivalently, all its
+ground weights (Theorems~\ref{thm:normal-form} and~\ref{thm:transport}).
+Keeping it has costs, and the next question is how to measure them.
+
+% ---------------------------------------------------------------------------
+\subsection{Three measures}\label{cost:measures}
+% ---------------------------------------------------------------------------
+
+What does it cost to keep $\cl_\foc\eqto{u}$? We measure three costs, each
+in its own sections.
+
+\paragraph{Rank.} How many variables must the flows of a point carry to
+present a closed predicate? The \emph{rank} of a flow is its number of
+distinct variables, and the rank of a point is the largest rank of its
+flows, or $0$ if it has none (Definition~\ref{def:flows}). The \emph{rank
+at a focus} $\rk_\foc(U)$ of a closed predicate $U$ is the least rank of a
+finite flat point $v$ with $\cl_\foc\eqto{v} = U$. It is defined only when
+$U$ has such a point, and the paper claims nothing about other
+presentations.
+
+\paragraph{Complexity.} How hard is it to decide what an observation sees?
+A \emph{rule} is a flow $[\sy a^-(t), \sy a^+(t')]$ on one symbol, and a
+finite programme of rules is executed on that symbol; its \emph{scalar}
+$\mval$ is the total weight of the classes of its accepted interactions
+(Definition~\ref{def:rules}). For programmes of rules with rational weights
+written in binary, we ask whether an accepted interaction exists, whether
+$\mval$ is finite, as $\Ffin$ asks of an outcome, and whether $0 < \mval <
+\infty$, as $\FGoI$ asks; and, for programmes of flows that are executed on
+some of their symbols into a point of $R$, whether the rank at a focus
+of its closed predicate reaches a given number
+(Definition~\ref{def:problems}). We also ask on which fragments of the
+calculus the hypothesis (H), under which \compIII\ decides its tests
+(\compIII, Corollary ``Deciding the tests''), can be decided.
+
+\paragraph{Test number.} How many tests does it take to define a closed
+predicate? A \emph{test basis} of a closed predicate $U$ at $\foc$ is a set
+$X$ of tests with $\pol_\foc(X) = U$, and the \emph{test number}
+$\tn_\foc(U)$ is the least cardinality of a test basis
+(Definition~\ref{def:test-number}). It is always defined, since
+$\pol_\foc(U)$ is a test basis of a closed $U$. Section~\ref{sec:types}
+measures it on the types of \compIII.
+
+% ---------------------------------------------------------------------------
+\subsection{The results}\label{cost:results}
+% ---------------------------------------------------------------------------
+
+The symbols are those of \compIII, from an infinite set. The normal forms
+of Section~\ref{sec:focus} need infinitely many of them, while the
+automaton of Section~\ref{sec:automaton} uses, for each programme, only
+the symbols of the programme and the symbol $\nil$, and the scanner of
+Section~\ref{sec:composition} only its own symbols and $\nil$. Weights lie
+in $[0, \infty]$ unless a result says otherwise.
+
+\paragraph{Rank under composition.} The principal product of two balanced
+flows of ranks $k$ and $l$ is a balanced flow of rank at most
+\begin{leftdisplay}
+\max(k, l, k + l - 2),
+\end{leftdisplay}
+or $0$ if $k$ or $l$ is $0$, and the bound is attained
+(Theorem~\ref{thm:composition-bound}). So the balanced flows of rank at
+most $1$, and those of rank at most $2$, with the clause $\emptyconf$, form
+compact closed subcategories of $\Prog$ (Theorem~\ref{thm:caps}); for $k
+\ge 3$, those of rank at most $k$ do not (Proposition~\ref{comp:split}).
+From rank $3$ on, the rank of a composite has no bound: $4D + 3$ balanced,
+size-preserving flows of rank at most $3$, on $3D + 9$ symbols, executed
+on one of them under completeness, have exactly one class of accepted
+interactions, and its residual has the rank $2^D$
+(Theorem~\ref{thm:scanner}). Written with $n = \Theta(D^3 \log D)$ bits,
+these flows give the rank
+\begin{leftdisplay}
+2^D = 2^{\Theta((n / \log n)^{1/3})},
+\end{leftdisplay}
+which grows faster than every polynomial in $n$. At rank at most $2$ the
+residuals stay small. If the flows of a path are balanced, of rank at most
+$2$, with arguments of at most $m$ nodes and height at most $h$, and their
+principal product is defined, the arguments of the residual have height at
+most $h$ and at most
+\begin{leftdisplay}
+(1 + m)\, \frac{h(h + 1)}{2} + m
+\end{leftdisplay}
+nodes, whatever the length of the path
+(Theorem~\ref{thm:polynomial-residuals}).
+
+\paragraph{What a focus sees.} Let $u$ and $v$ be finite flat points. They
+have the same ground weights exactly when they have the same normal form,
+an instance of the masking theorem of \compI\
+(Theorem~\ref{thm:normal-form}). At each of the five foci, they pass the
+same tests, among all the tests of \compIII, exactly when they have the
+same normal form at that focus: a part read from the weight of
+$\emptyconf$, and the normal form, the ground relation or nothing. One
+rule, the regime rule, reads which from the weight of $\emptyconf$
+(Theorem~\ref{thm:transport}). Theorem~\ref{thm:order} (Order at a focus)
+says when $u$ lies in $\cl_\foc\eqto{v}$. At $\Fset$, $\Fone$ and $\Fe$,
+the ground relations, the ground weights and the weights of $\emptyconf$
+decide it. At $\Ffin$ and $\FGoI$, a flow order decides it, whose
+decidability is open, with conditions on the weights of $\emptyconf$ and,
+at $\FGoI$, on the ground relations. The rank at a focus is attained by an
+explicit point: it is the rank of the normal form, the largest rank of a
+flow of $u$ that is maximal under the instance order, or $0$, according to
+the regime (Theorem~\ref{thm:rank-focus}). The foci can differ as much as
+the scanner allows. For $D \ge 1$ and weights in $(0, \infty)$, its
+residual, of rank $2^D$, and a flow of rank $1$ of which it is an instance
+form a finite flat point whose closed predicate has the rank $2^D$ at
+$\Ffin$, $\FGoI$, $\Fone$ and $\Fe$, and $1$ at $\Fset$, and at $\Fone$
+and $\Fe$ once $\emptyconf$ is added (Theorem~\ref{thm:scanner-closures}).
+
+\paragraph{The cost of deciding.} For a finite programme of balanced rules,
+the scalar $\mval$ is finite exactly when the spectral radius
+$\specrad(\Omega)$ of its step matrix is below $1$, which decides
+finiteness, not values (Theorem~\ref{thm:spectral}). Its zeta function is
+rational, and with rational weights, comparing $\mval$ with $1$ is
+decidable, at a cost that we do not bound
+(Theorem~\ref{thm:rational} and Section~\ref{sec:automaton}). With
+nonnegative rational weights written in binary,
+Table~\ref{cost:tab-complexity} gives the cost of the three problems at
+each rank (Theorem~\ref{thm:table}). Consider programmes of $m$ balanced
+flows of rank at most $k$, each of weight $1/(2m)$, executed on their
+hidden symbols into a finite flat point. Deciding whether the rank at a
+focus of its closed predicate reaches a number $j$ has the same answer at
+$\Ffin$, $\FGoI$, $\Fone$ and $\Fe$, and it is $\cc{P}$-complete for $k =
+1$; $\cc{PSPACE}$-complete for $k = 2$, already for $j = 2$ and one fixed
+ground relation; and $\cc{EXPSPACE}$-complete for $k \ge 3$, already when
+the rank is $1$ or $2^D$ and the ground relation is fixed
+(Theorem~\ref{thm:rank-complexity}). On each of several fragments of the
+calculus, among them arguments that are variables or ground terms, unary
+symbols, linear arguments, and clauses whose arguments have the same
+variables, (H) holds exactly when $\Hd{d}$ does, (H) with solutions of
+height at most an explicit $d$; so (H) is decidable there
+(Theorem~\ref{thm:fragments}). Some variants of (H) are undecidable, and
+whether (H) is decidable is open.
+
+\paragraph{Test number and types.} At each of the five foci, some tight
+type $U$ on one port has $\tn_\foc(U) = \aleph_0$, and its tensor with
+$\cl\eqto{\zs}$ on a fresh port has no finite test basis
+(Theorem~\ref{thm:infinite-bases}); at $\Ffin$ and $\FGoI$ the points of
+the witnesses have infinitely many clauses and a weight $\infty$, and at
+the other foci finitely many clauses, of weight $1$. Among the five foci,
+the tight types with finite generating sets of points and of tests are
+closed under tensor exactly at $\Fset$, where the tensor of two types with
+defining sets of $m$ and $n$ tests has one of at most
+\begin{leftdisplay}
+mn + 2m + 2n
+\end{leftdisplay}
+tests (Theorem~\ref{thm:finite-presentations}). Whether two typed maps
+between compatible types at fixed interfaces agree on every point is
+co-r.e.-hard, already for finite programmes with weights $1$ in one
+hom-set, so it has no sound and complete r.e.\ proof system; with rational
+weights, each degree of an execution has finitely many accepted classes,
+which can be computed (Theorem~\ref{types:undecidable-equality}). At
+$\Fe$, at most $3n + 9 + 2^p$ tests define the tight type of the proof
+nets of a sequent with $n$ atoms and $n$ duals among its leaves and $p$
+pars, by \compIII, Corollary ``Finite tests at $\Fe$''
+(Section~\ref{sec:types}).
+
+\paragraph{One line, and one relation.} The rank results draw one line,
+between the ranks $2$ and $3$: balanced flows of rank at most $2$ compose
+into flows of rank at most $2$, with residuals of polynomial size, and
+from rank $3$ on, composition creates variables without bound.
+Table~\ref{cost:tab-complexity} has a line at the same place: at rank $2$
+the problems are $\cc{PSPACE}$-complete, and from rank $3$ on they are
+$\cc{EXPSPACE}$-complete. We record the coincidence, and claim no theorem
+that explains it.
+
+The measures meet in one place that the paper proves. At $\Fset$, let $v$
+be a finite flat point in which $\emptyconf$ has the weight $0$. Then
+$\cl_{\Fset}\eqto{v}$ has a finite test basis exactly when $v$ is ground
+(Section~\ref{sec:types}), that is, exactly when its rank at $\Fset$ is
+$0$. Indeed, a finite flat point of rank $0$ is ground; every finite flat
+point with the closed predicate of $v$ at $\Fset$ has the ground relation
+of $v$ (Theorem~\ref{thm:transport}); and the ground relation of a finite
+flat point is finite exactly when the point is ground, since a flow with a
+variable has infinitely many ground instances. When $\emptyconf$ has a
+positive weight, both answers occur at rank $1$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}c@{\qquad}l@{\qquad}l@{}}
+\toprule
+$k$ & $\prob{Exist}_k$ & $\prob{Fin}_k$ and $\prob{GoI}_k$\\
+\midrule
+$0$ & $\cc{NL}$-complete & $\cc{PL}$-complete\\
+$1$ & $\cc{P}$-complete & $\cc{PosSLP}$-complete\\
+$2$ & $\cc{PSPACE}$-complete & $\cc{PSPACE}$-complete\\
+$\ge 3$ & $\cc{EXPSPACE}$-complete & $\cc{EXPSPACE}$-complete\\
+\bottomrule
+\end{tabular}
+\caption{The cost of deciding, for finite programmes of balanced rules of
+rank at most $k$, with nonnegative rational weights written in binary
+(Theorem~\ref{thm:table}). $\prob{Exist}_k$ asks whether the programme,
+executed on its symbol, has an accepted interaction; $\prob{Fin}_k$
+whether its scalar $\mval$ is finite; and $\prob{GoI}_k$ whether $0 <
+\mval < \infty$. Completeness is under logarithmic-space reductions for
+$\prob{Exist}_0$, $\prob{Fin}_0$, $\prob{GoI}_0$ and $\prob{Exist}_1$;
+under polynomial-time many-one reductions for $\prob{Fin}_1$ and
+$\prob{GoI}_1$, which are therefore in $\cc{P}$ exactly when
+$\cc{PosSLP}$ is; and under polynomial-time reductions for $k = 2$ and $k
+\ge 3$. The three problems are also $\cc{EXPSPACE}$-complete when the rank
+is unrestricted.}
+\label{cost:tab-complexity}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\subsection{Classical, adapted and new}\label{cost:classical}
+% ---------------------------------------------------------------------------
+
+Several tools are classical. Section~\ref{sec:automaton} bounds the
+scalars by the traces of the powers of a matrix $\Omega$, and the series
+$\sum_{n \ge 1} \trace(\Omega^n)\, z^n/n = -\log \det(1 - z\Omega)$ is
+the logarithm of the zeta function of a weighted graph: the zeta function
+of Bowen and Lanford \cite{BowenLanford1970}, in the weighted form that
+Seiller states \cite[Prop.~1.13]{Seiller2024Zeta}. Baker's theorem on
+linear forms in logarithms \cite{Baker1967LF2,Baker1967} makes the
+comparison of a scalar with $1$ decidable. The classes of
+Section~\ref{sec:deciding} come with their complete problems, and one of
+them is the problem $\cc{PosSLP}$ of Allender, B\"urgisser,
+Kjeldgaard-Pedersen and Miltersen, whether an integer given by an
+arithmetic circuit is positive; it lies in the counting hierarchy, and no
+polynomial algorithm for it is known
+\cite{AllenderBurgisserKjeldgaardPedersenMiltersen2009}.
+Section~\ref{sec:fragments} uses Post's correspondence problem
+\cite{Post1946} and monadic second-order logic on finite trees
+\cite{ThatcherWright1968,Doner1970}. Section~\ref{sec:types} compiles
+counter machines into finite programmes, as in the classical simulation of
+counter machines by Horn clauses, and Eng and Seiller state that stellar
+resolution is Turing-complete \cite[Prop.~3.7]{EngSeiller2022},
+\cite[Thm.~36]{EngSeiller2020}; the consequence for the equality of typed
+maps is new.
+
+One tool is proved here. The canonical finite forms of
+Section~\ref{sec:focus} rest on a covering lemma
+(Lemma~\ref{focus:fresh}): over an infinite set of symbols, the ground
+instances of a term lie among those of finitely many terms only when they
+lie among those of one of them. Its existential counterpart is
+Colmerauer's independence of inequations: over finite and infinite trees,
+equations and finitely many inequations have a common solution as soon as
+the equations have one with each inequation alone
+\cite[p.~97]{Colmerauer1984}. Lassez and Marriott study explicit
+representations of the instances of a term that are instances of none of
+finitely many others \cite{LassezMarriott1987}. The gap between ground
+instances and symbolic clauses is the one that the s-semantics of logic
+programs records \cite{FalaschiLeviPalamidessiMartelli1989}; see also
+\cite[Exs.~2.1 and~2.2]{FalaschiLeviMartelliPalamidessi1993}.
+
+Other results adapt earlier work, and the work lies in the translation and
+in checking hypotheses. In the resolution semiring of Aubert, Bagnol,
+Pistone and Seiller, products of balanced flows stay balanced
+\cite[Lemma~14]{AubertBagnolPistoneSeiller2014}, a balanced wiring is
+nilpotent exactly when a finite graph is acyclic
+\cite[Lemma~20]{AubertBagnolPistoneSeiller2014}, and the inputs that a
+fixed observation accepts form a language in $\cc{coNL}$, and in $\cc{L}$
+when the observation is deterministic
+\cite[Thm.~34]{AubertBagnolPistoneSeiller2014}. Section~\ref{sec:automaton}
+also works on a finite set of ground states, and
+Section~\ref{sec:deciding} varies the whole programme and grades the cost
+by the number of variables per rule. Aubert, Bagnol and Seiller decide in
+polynomial time the nilpotency of sums of unary flows, built from unary
+function symbols and one variable, of bounded height
+\cite[Thm.~IV.10]{AubertBagnolSeiller2015}, and sketch how to remove the
+bound on the height \cite[Rem.~IV.11]{AubertBagnolSeiller2015}; Bagnol
+proposed polynomial space as a class to study next \cite[p.~76]{Bagnol2014}.
+The weighted problems at one variable are close to the decision problem
+for the hierarchical recursive Markov chains of Etessami and Yannakakis
+with one exit, to which $\cc{PosSLP}$ reduces
+\cite[Thm.~5.3]{EtessamiYannakakis2009}. Section~\ref{sec:scope} compares
+these works in more detail.
+
+We found no earlier statement of the bound on the rank of a composite
+(Theorem~\ref{thm:composition-bound}), of a family like the scanner
+(Theorem~\ref{thm:scanner}), or of the classification of
+$\prob{Exist}_k$ in Table~\ref{cost:tab-complexity}. Our searches covered
+the resolution semiring, unification and cycle unification, binary Horn
+clauses and the boundedness of Datalog programs; they were targeted rather
+than systematic, and we claim no priority. Most of the other results are
+about notions that this series defines: the foci, the measurement and the
+hypothesis (H) of \compIII, and its types.
+
+% ---------------------------------------------------------------------------
+\subsection{Papers I, II and III}\label{cost:companions}
+% ---------------------------------------------------------------------------
+
+\compI\ fixes the calculus: terms, literals and configurations,
+unification, links, interactions and their residuals, completeness, and
+execution. It proves, for contraction systems, of which the calculus is an
+instance, that executing in stages is executing once, and it says what a
+context sees of an execution. \compIII\ builds the compact closed category
+$\Prog$ of series composed by execution, the five foci, the polars and
+closed predicates, and the types read through them.
+
+We take from \compI\ the calculus, with Lemma ``Principal unifiers'',
+Fact ``Staged unification'' and Lemma ``Variables outside the equations''
+(Section~\ref{sec:flows}) and Lemma ``Free action'', for the automorphisms
+of interactions. We also take from it the observation layer: Theorem
+``Masking'', in its linear form and over derivation systems, of which the
+normal form of Section~\ref{sec:focus} is an instance, and Lemma
+``Rerouting''. From \compII\ we take Theorem ``Determinant and execution
+formula'' (Section~\ref{sec:automaton}). From \compIII\ we take the
+category $\Prog$ (Definition ``Interfaces and the category $\Prog$'' and
+Theorem ``A compact closed category''), series at $1$, the foci, polars and
+closures (Definition ``Outcomes and foci'' and Lemma ``Polars''), the
+types (Definition ``Compatible, interval and tight types''), and the
+hypothesis (H) under which it decides its tests, with Theorem ``Growth''
+(Sections~\ref{sec:automaton} and~\ref{sec:fragments}). We
+restate in our sections only what a reader needs, and cite the companions
+by the names of their results.
+
+\paragraph{Reading guide.} We assume first-order unification, compact
+closed categories, and the complexity classes from logarithmic space to
+exponential space with their reductions. The notions from other fields
+that single sections use, such as zeta functions of weighted graphs,
+$\cc{PosSLP}$, Post's correspondence problem and tree automata, are
+recalled where they are used, with the sources named above.
+Figure~\ref{cost:fig-sections} shows how the sections depend on each
+other. The three measures can be read apart: the rank in
+Sections~\ref{sec:flows} to~\ref{sec:focus}, the complexity in
+Sections~\ref{sec:automaton} to~\ref{sec:fragments}, and the test number
+in Section~\ref{sec:types}, which needs Section~\ref{sec:focus}. A first
+reading can skip Sections~\ref{sec:automaton} to~\ref{sec:fragments}, and
+the proofs in the appendix.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[sec/.style={ts box, font=\footnotesize, inner sep=3pt}]
+  \node[sec] (s2) at (0, 0) {\S\ref{sec:flows} Flows};
+  \node[sec] (s3) at (2.9, 0) {\S\ref{sec:composition} Rank};
+  \node[sec] (s4) at (5.8, 0) {\S\ref{sec:focus} Foci};
+  \node[sec] (s8) at (8.7, 0) {\S\ref{sec:types} Types};
+  \node[sec] (s7) at (0, -1.4) {\S\ref{sec:fragments} Fragments};
+  \node[sec] (s5) at (2.9, -1.4) {\S\ref{sec:automaton} Automaton};
+  \node[sec] (s6) at (5.8, -1.4) {\S\ref{sec:deciding} Deciding};
+  \draw[ts arrow] (s2) -- (s3);
+  \draw[ts arrow] (s3) -- (s4);
+  \draw[ts arrow] (s4) -- (s8);
+  \draw[ts arrow] (s2) -- (s7);
+  \draw[ts arrow] (s2) -- (s5);
+  \draw[ts arrow] (s5) -- (s6);
+  \draw[ts arrow] (s3) -- (s6);
+  \draw[ts arrow] (s4) -- (s6);
+\end{tikzpicture}
+\caption{How the sections depend on each other: an arrow from one section
+to another means that the second uses results of the first.
+Section~\ref{sec:scope} uses all of them.}
+\label{cost:fig-sections}
+\end{figure}
+
+\paragraph{Status.}
+Each result says whether it is a theorem, an observation supported by
+computation, a conjecture or an open problem; a result that rests on
+computation alone is never stated as a theorem. Each theorem, proposition,
+lemma and corollary is proved in the paper, in the text or in
+Appendix~\ref{app:proofs}, from what the paper restates of the companions
+and from the classical results named above, unless its statement cites
+it. Many proofs are also checked in Lean, and computations check others on
+bounded families of examples; Appendix~\ref{app:checks} summarises both,
+and Appendix~\ref{app:notation} lists the notation.

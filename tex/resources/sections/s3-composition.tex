@@ -8,14 +8,8 @@ Executing a path of flows leaves a flow, the principal product of its flows
 variables (Definition~\ref{def:flows}), counts the parts of an argument
 that the flow carries across without looking at them. How does the rank
 behave under composition, and how large can the arguments of a residual
-become? This section answers with four results. A product of balanced flows
-of ranks $k$ and $l$ has a rank at most $\max(k, l, k + l - 2)$ (Theorem
-``Composition bound''), so balanced flows of rank at most $1$, and of rank
-at most $2$, form compact closed subcategories of $\Prog$ (Theorem ``Two
-compact closed subcategories''). At rank $3$ there is no bound: $4D + 3$
-flows of rank at most $3$ have a residual of rank $2^D$ (Theorem ``The
-scanner''). At rank at most $2$ the residuals also stay small (Theorem
-``Polynomial residuals''). The section uses Section~\ref{sec:flows}.
+become? Two flows of rank $3$ already give a flow of rank $4$
+(Example~\ref{flows:ex-four}).
 
 % ---------------------------------------------------------------------------
 \subsection{The composition bound}\label{comp:bound}
@@ -220,8 +214,8 @@ For every $D \ge 0$, the scanner $\sigma_D$ has the following properties.
   and the entry and the exit rank $1$. Each argument has at most $3D^2 + 7D
   + 9$ nodes.
   \proofsitemlabel{comp:scanner-1}
-\item Executed on $\{\sy e\}$, it has exactly one class of accepted
-  interactions. That class is a path through $5 \cdot 2^D - 2$ instances,
+\item Executed on $\{\sy e\}$, under completeness, it has exactly one
+  class of accepted interactions. That class is a path through $5 \cdot 2^D - 2$ instances,
   from the entry to the exit, and
   \begin{leftdisplay}
   (\sigma_D)_{\{\sy e\}} = E_{\mathrm{fine}},
@@ -407,13 +401,13 @@ linearity and the equal sets of variables on the two sides.)
   \operatorname{pr}_m(t'[\theta]) &= t'[\theta'].
   \end{leftdisplay}
   \proofsitemlabel{comp:pruning-1}
-\item For every term $u$, any two forks of $\operatorname{pr}_m(u)$ are
+\item For every term $s$, any two forks of $\operatorname{pr}_m(s)$ are
   comparable: they lie on one chain from the root.
   \proofsitemlabel{comp:pruning-2}
-\item Every term $u$ of height at most $h$ whose forks lie on one chain
+\item Every term $s$ of height at most $h$ whose forks lie on one chain
   has
   \begin{leftdisplay}
-  \size{u} \le (1 + m)\, \frac{h(h + 1)}{2} + m.
+  \size{s} \le (1 + m)\, \frac{h(h + 1)}{2} + m.
   \end{leftdisplay}
   \proofsitemlabel{comp:pruning-3}
 \end{enumerate}
@@ -425,7 +419,7 @@ linearity and the equal sets of variables on the two sides.)
 % 603d9447; by hand: proof in the paper, and part (3), with the bound
 % (1 + m)h(h + 1)/2 + m
 
-Parts~(2) and~(3) do not involve the flow: they hold for every term $u$.
+Parts~(2) and~(3) do not involve the flow: they hold for every term $s$.
 
 The proof is in Appendix~\ref{app:proofs-composition}. For~(1): at rank
 at most $2$, a protected fork of $t[\theta]$ cannot lie at a pair of $t$,
