@@ -72,9 +72,9 @@ In $\Prog$, testing is composition.
 \begin{definition}[Outcomes and foci]\label{def:focus}
 A \emph{point} of an interface $R$ is a morphism $u \colon I \to R$, and a
 \emph{test} of $R$ is a morphism $x \colon R \to I$:
-\[
-  \Point(R) := \Prog(I, R), \qquad \Test(R) := \Prog(R, I).
-\]
+\begin{leftdisplay}
+\Point(R) := \Prog(I, R), \qquad \Test(R) := \Prog(R, I).
+\end{leftdisplay}
 The \emph{outcome} of $u$ against $x$ is the scalar $x \circ u = (u +
 x)_R$. A \emph{focus} is a predicate $\foc$ on the scalars; $\foc(s)$ says
 that the outcome $s$ passes: $\foc$ \emph{accepts} $s$, and otherwise
@@ -145,9 +145,9 @@ clauses renamed apart. The indices of $(P + T)_R$ are the classes of its
 accepted interactions. The first two tests read only how many classes
 there are, and with weights a count becomes a number: the
 \emph{measurement} of graded series $\sigma$ and $\tau$ on $R$ is
-\[
-  \meas{R}{\sigma}{\tau} := \aug\bigl((\sigma + \tau)_R\bigr),
-\]
+\begin{leftdisplay}
+\meas{R}{\sigma}{\tau} := \aug\bigl((\sigma + \tau)_R\bigr),
+\end{leftdisplay}
 with $\aug$ acting on each coefficient. For programmes, it adds up the
 weights of the classes of accepted interactions of $P + T$ on $R$, each
 with the factor $z^{\deg\Gamma}$.
