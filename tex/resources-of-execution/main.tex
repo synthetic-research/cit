@@ -17,8 +17,9 @@
 %     % status: open
 % - The companion papers are cited as [I], [II] and [III], by the names of
 %   their results.
-% - Each part has its own bibliography file, refs-<part>.bib; they are
-%   merged into references.bib when the parts are integrated.
+% - One bibliography, references.bib, with only the works the paper cites;
+%   the comment above an entry says which copy its details were checked
+%   against.
 
 \input{preamble}
 
@@ -41,7 +42,7 @@
 
 \nocite{PaperI,PaperII,PaperIII}
 \bibliographystyle{plain}
-\bibliography{references,refs-a,refs-b,refs-c,refs-d,refs-e,refs-f}
+\bibliography{references}
 
 \appendix
 \section{Proofs}\label{app:proofs}

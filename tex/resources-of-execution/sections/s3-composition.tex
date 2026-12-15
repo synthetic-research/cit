@@ -241,7 +241,7 @@ path. The next construction shows that this growth is real at rank $3$.
 % ---------------------------------------------------------------------------
 
 Can a fixed set of flows of rank $3$ produce residuals of unbounded rank?
-A flow of rank $3$ can split a pair $(y_0, y_1)$ in its focus, follow one
+A flow of rank $3$ can split a pair $(y_0, y_1)$ that it visits, follow one
 part and keep the other in a frame, with a third variable for the rest of
 the context. A depth-first walk over a binary tree does exactly this. Its
 residual relates every full tree to itself, and so has one variable for
@@ -260,7 +260,7 @@ $\sy{pad}^0(t) = t$ and $\sy{pad}^{n+1}(t) = (\sy{pad},
   (\sy{pad}^{2D+i}(t), \sy{pad}^{2D-2i}(t')))\bigr),\\
 \rec{bl}_i &:= \sy{pad}^{(D - i)(3D + 3i - 1)/2}(\sy{pad}),
 \end{leftdisplay}
-with a \emph{focus} $t$ and a \emph{context} $t'$; $\rec{turn}_i(t, t')$
+with a \emph{current subtree} $t$ and a \emph{context} $t'$; $\rec{turn}_i(t, t')$
 and $\rec{done}_i(t, t')$ are the same with $\sy{turn}_i$ and
 $\sy{done}_i$ in place of $\sy{enter}_i$. The paddings, and the
 \emph{ballast} $\rec{bl}_i$, make the flows below balanced and
@@ -339,7 +339,7 @@ ground state matches the left argument of at most one flow: the phase
 symbol, which carries the level, selects the flow, and on the way up the
 frame at the head of the context selects left or right. Starting from
 $\rec{enter}_i(t, t')$, the run walks the tree $t$ depth first. It reaches
-$\rec{done}_i(t, t')$, with the same focus and context, exactly when $t$
+$\rec{done}_i(t, t')$, with the same current subtree and context, exactly when $t$
 has pairs at all its addresses of length less than $D - i$, and the walk
 then takes $5 \cdot 2^{D - i} - 4$ steps. The entry and the exit add the
 walk at level $0$ with the context $\sy{stop}$. So the only path from the

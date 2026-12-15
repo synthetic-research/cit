@@ -77,12 +77,12 @@ likewise in $t'$.
 \paragraph{The scanner.}
 We prove Theorem~\ref{thm:scanner}, with the notation of
 Section~\ref{comp:scanner}. In each of the records $\rec{enter}_i(t, t')$,
-$\rec{turn}_i(t, t')$ and $\rec{done}_i(t, t')$, the focus $t$ lies at the
+$\rec{turn}_i(t, t')$ and $\rec{done}_i(t, t')$, the current subtree $t$ lies at the
 depth $2D + i + 3$ and the context $t'$ at the depth $2D - 2i + 3$. The
 exponent $(D - i)(3D + 3i - 1)/2$ in $\rec{bl}_i$ is a whole number, since
 $D - i$ and $3D + 3i - 1$ do not have the same parity. A term
 $\sy{pad}^n(t)$ has $2n + \size{t}$ nodes. So a record has, besides its
-focus and its context, three pairs, its phase symbol, the $(D - i)(3D + 3i
+current subtree and its context, three pairs, its phase symbol, the $(D - i)(3D + 3i
 - 1) + 1$ nodes of $\rec{bl}_i$, and $2(2D + i) + 2(2D - 2i)$ nodes of
 padding:
 \begin{leftdisplay}

@@ -1,5 +1,4 @@
-% Owner: the coordinator. Rows for Section 6 are completed when Part F is
-% integrated.
+% Owner: the coordinator.
 % ===========================================================================
 \section{Notation}\label{app:notation}
 % ===========================================================================
@@ -185,6 +184,27 @@ $\prob{Exist}_k$, $\prob{Fin}_k$, $\prob{GoI}_k$, $\prob{Rank}_k$ & the
   decision problems at rank at most $k$ & Def.~\ref{def:problems}\\
 $\cc{NL}$, $\cc{PL}$, $\cc{P}$, $\cc{PosSLP}$, $\cc{PSPACE}$,
   $\cc{EXPSPACE}$ & complexity classes & Sec.~\ref{sec:deciding}\\
+$D_d$ & the programme of Example~\ref{dec:ex-doubling}, whose shortest
+  solvable word has $2^d$ letters & Ex.~\ref{dec:ex-doubling}\\
+$g \cdot i$; $g \cdot \omega$ & the image of $g$ under the rule $i$, when
+  it is defined; under the letters of the word $\omega$ in turn &
+  Sec.~\ref{sec:deciding}\\
+$\Omega_K$; $c(\Omega)$ & the matrix of the weighted steps of the rules
+  on a support $K$; the sum $\sum_{n \ge 1} \trace(\Omega^n)/n$ &
+  Lem.~\ref{dec:transfer}\\
+$(1 - \Omega)_v$ & the matrix $1 - \Omega$ with its column $v$ replaced by
+  the vector $\mathbf 1$ of ones & Lem.~\ref{dec:det-test}\\
+$\decFr$; $(\dechole, g)$, $(g, \dechole)$ & the frames of a programme of
+  rank $1$; the frames that wrap a ground term into a pair with the
+  sibling $g$ & Sec.~\ref{sec:deciding}\\
+$\decBs$; $(g; f_1, \dots, f_n)$; $\decwrap(v)$ & the bases, closed under
+  subterms; a stack, with its base $g$ and its frames, $f_n$ outermost;
+  the term that the stack $v$ denotes & Sec.~\ref{sec:deciding}\\
+$K_1$; $K_2$ & the support at rank $1$, of stacks; the support at rank
+  $2$, of pruned terms & Lem.~\ref{dec:compiler},
+  Lem.~\ref{lem:support}\\
+$\Lambda_i$ & the number $2^{2^i}$, a scale of the sign iteration &
+  Lem.~\ref{dec:sign-filter}\\
 % ---------------------------------------------------------------------------
 \midrule
 \multicolumn{3}{@{}l}{\emph{Recognising decidable fragments}

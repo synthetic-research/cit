@@ -675,7 +675,7 @@ With three variables, a programme of polynomial size can walk through a
 tree with exponentially many leaves, and the problems become
 $\cc{EXPSPACE}$-hard. The walk uses the records of the scanner
 (Section~\ref{comp:scanner}) with other tags. A record at the level $i$
-holds a \emph{focus} $t$, the subtree being visited, and a \emph{context}
+holds a \emph{current subtree} $t$, the one being visited, and a \emph{context}
 $t'$, the frames of the path from the root to it:
 \begin{leftdisplay}
 (\sy{tag}, \decbal_i, \decpad^{2D+i}(t), \decpad^{2D-2i}(t')).

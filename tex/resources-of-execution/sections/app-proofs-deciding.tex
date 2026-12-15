@@ -891,7 +891,7 @@ integer $D \ge 2$ polynomial in $n_0$ with $2^{D-1} > n_0$. Put $\kappa :=
 \decbal_i &:= \decpad^{(D-i)(3D+3i-1)/2}(\sy{pad}),
 \end{leftdisplay}
 the records of the scanner (Section~\ref{comp:scanner}) with a tag in
-place of the phase symbol, a \emph{focus} $t$ and a \emph{context} $t'$.
+place of the phase symbol, a \emph{current subtree} $t$ and a \emph{context} $t'$.
 The ballast $\decbal_i$ has $1 + 3D^2 - D - 3i^2 + i$ nodes, a number
 smaller by $6i + 2$ at the level $i + 1$. A \emph{frame} made at the level
 $i$ is a term $(\sy{left}, t_1, \decpad^{3i+1}(t_2))$ or $(\sy{right},
@@ -918,7 +918,7 @@ $y_1$ at the depth $2D - 2i + 3$, and the explicit part grows by $6i + 2$
 nodes, which the ballast gives back; so every rule is balanced, of rank at
 most $3$, keeps the size of a term, and has $O(D^2)$ nodes.
 
-\emph{Navigation.} The memory is the focus at the root: a full binary tree
+\emph{Navigation.} The memory is the current subtree at the root: a full binary tree
 of height $D$, whose left subtree, the \emph{tape}, and right subtree, the
 \emph{clock}, are its two \emph{regions}, of $2^{D-1}$ leaves each. A
 leaf of a region has the \emph{address} whose binary digits, most
@@ -1164,7 +1164,7 @@ over every letter, then to the swap
 \langle \sy{swap} \mid y \mid y_1 \rangle_0 \to
   \langle \sy{scan} \mid y_1 \mid y \rangle_0,
 \end{leftdisplay}
-then to a scan of the new focus, with tags of its own, that changes the
+then to a scan of the new current subtree, with tags of its own, that changes the
 tag at every leaf and reads none, then to the same swap back, to the tag
 $\sy{fin}$, and to the exit
 \begin{leftdisplay}
