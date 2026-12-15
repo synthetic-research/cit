@@ -259,11 +259,15 @@ If $E(N)$ is not solvable, $K/N$ is undefined.
 
 Whether $K/N$ is defined does not depend on $\theta_N$, and another choice
 of $\theta_N$ changes $K/N$ into a variant fixing positions
-(Lemma~\ref{lem:principal-unique}). So contraction is a partial function on
-lists up to variants fixing positions. Along the empty matching it gives
-$K$ back, up to such a variant: by Lemma~\ref{lem:principal-unique},
-applied to the identity, the principal unifiers of the empty set of
-equations are renamings of all variables.
+(Lemma~\ref{lem:principal-unique}). Renaming $K$ first changes nothing
+more: a renaming of the variables of $K$ extends to a permutation $\pi$ of
+all variables, and if $\pi'$ is the inverse permutation, then
+$\pi'\theta_N$ is a principal unifier of the equations of $N$ in $K[\pi]$,
+with which $K[\pi]/N = K/N$. So contraction is a partial function on lists
+up to variants fixing positions. Along the empty matching it gives $K$
+back, up to such a variant: by Lemma~\ref{lem:principal-unique}, applied
+to the identity, the principal unifiers of the empty set of equations are
+renamings of all variables.
 
 \begin{figure}[tbp]
 \centering
@@ -327,9 +331,9 @@ K/(N \cup N')
 So $K/(N \cup N')$ and $(K/N)/N'$ are variants fixing positions, whatever
 principal unifiers compute them.
 
-Contraction also acts locally. A list juxtaposed with $K$, with no variable
-in common with it, shares no equation with a matching of $K$; contracting
-$K$ only renames its variables.
+Contraction also acts locally. A list $K'$ juxtaposed with $K$, with no
+variable in common with it, takes no part in the equations of a matching of
+$K$, and contracting $K$ only renames the variables of $K'$.
 
 \begin{lemma}[Locality]\label{lem:locality}
 Let $K$ and $K'$ be lists on disjoint sets of positions with no variable in
@@ -397,7 +401,8 @@ P + \zs \cong P, \qquad P + T \cong T + P, \qquad
 Plain programmes may be indexed by any set, because an execution can have
 infinitely many classes, and staging feeds them back as a programme. A
 clause with no literal, such as $[\sy d]$ for a constant $\sy d$ or the
-empty clause $\emptyconf$, takes part in no link.
+empty clause $\emptyconf$, takes part in no link of the interactions that
+an execution keeps, which link literals only.
 
 Executing a plain programme links occurrences of its literals in copies of
 its clauses, renamed apart.
@@ -528,21 +533,23 @@ r(P^{\cp}_{\Sym}) = \zs .
 On all symbols, completeness discards the clause $[\sy c^-(x),
 \sy e^+(x)]$, because nothing in $P$ could link its literal $\sy e^+(x)$.
 The completion of the sources, structural maximality
-(Section~\ref{sec:remember}), requires only the literals that have a
+(Definition~\ref{def:completion}), requires only the literals that have a
 partner, and keeps the class on all symbols.
 
 \paragraph{Fresh symbols.}
 Some constructions use \emph{fresh} symbols, which occur in none of the
-programmes at hand; each use presupposes that enough of them exist. They
-do when $\Sym$ is infinite and the programmes at hand use only finitely
-many symbols. Otherwise $\Sym$ can be enlarged, and this changes no
-execution of the programmes at hand. Replacing each new symbol by $\nil$
-carries a common instance of two terms over the old symbols to a common
-instance over the old symbols, so complementarity and solvability do not
-change. And Robinson's algorithm computes, from equations over the old
-symbols, a unifier over the old symbols that stays principal when symbols
-are added \cite{Robinson1965}; so, by Lemma~\ref{lem:principal-unique},
-the plain residuals change only by renamings.
+programmes at hand. Each use presupposes that enough of them exist: one for
+each use, and, for some constructions of Section~\ref{sec:plain}, one for
+each labelled list. They exist when $\Sym$ is infinite and the programmes at
+hand use only finitely many symbols. Otherwise $\Sym$ can be enlarged, and
+this changes no execution of the programmes at hand. Replacing each new
+symbol by $\nil$ carries a common instance of two terms over the old symbols
+to a common instance over the old symbols, so complementarity and
+solvability do not change. And Robinson's algorithm computes, from equations
+over the old symbols, a unifier over the old symbols that stays principal
+when symbols are added \cite{Robinson1965}; so, by
+Lemma~\ref{lem:principal-unique}, the plain residuals change only by
+renamings.
 
 \paragraph{What Section~\ref{sec:staging} uses.}
 An execution, read through its plain residuals, is again a plain programme,
