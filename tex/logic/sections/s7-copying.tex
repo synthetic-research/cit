@@ -809,8 +809,8 @@ Proposition~\ref{prop:not-cofree}.
 \item Take the \compat, the \intv\ or the \tgt\ types, at any focus, over
   $\Prog$ or over $\Kar(\Prog)$. For every type $\Psi$, no commutative
   comonoid with a map to $\Psi$ is cofree on $\Psi$: the universal
-  property already fails for the comonoids $(L(I), \zs, \zs)$ and
-  $(L(\{\sy a\}), \drp, \cpy)$, with $L'$ in place of $L$ for \intv\ and
+  property already fails for the comonoids $(\mathrm{L}(I), \zs, \zs)$ and
+  $(\mathrm{L}(\{\sy a\}), \drp, \cpy)$, with $\mathrm{L}'$ in place of $\mathrm{L}$ for \intv\ and
   \tgt\ types. So none of these categories is a Lafont category.
 \end{enumerate}
 \end{proposition}
@@ -919,27 +919,20 @@ with the product $E E'$ of configurations, whose unit is $\emptyconf$;
 we write $\emptyconf$ also for the series with the single clause
 $\emptyconf$ of weight $1$, and $\sigma^k$ for the powers. The formula of
 Lemma~\ref{lem:stars} computes an execution against a series $\tau$ each
-of whose clauses has exactly one literal, on the executed symbols. It
-still holds when these clauses have other literals, off the executed
-symbols, and then execution respects this product.
+of whose clauses has exactly one literal on the executed symbols, and
+possibly others off them; such an execution respects this product.
 
 \begin{lemma}[Cappings, second part]\label{lem:cappings-mult}
 Let $Q$ be a set of symbols, and $\sigma$, $\sigma'$ and $\tau$ series
 such that each clause of $\tau$ has exactly one literal on $Q$, and, for
 each symbol of $Q$, the literals of $\sigma$ and of $\sigma'$ with this
-symbol have one sign and those of $\tau$ the other.
-\begin{enumerate}
-\item The formula of Lemma~\ref{lem:stars}, with $Q$ for $A$, computes
-  $(\sigma + \tau)_Q$, where the residual of a capping also contains the
-  expressions of its caps other than their literals on $Q$.
-\item $(\sigma + \tau)_Q$ is linear in $\sigma$: it keeps sums, also
-  infinite ones, and multiplication by weights in $[0, \infty]$. And it
-  is multiplicative:
-  \[
-    (\sigma \cdot \sigma' + \tau)_Q = (\sigma + \tau)_Q \cdot (\sigma' +
-    \tau)_Q, \qquad (\emptyconf + \tau)_Q = \emptyconf.
-  \]
-\end{enumerate}
+symbol have one sign and those of $\tau$ the other. Then $(\sigma +
+\tau)_Q$ is linear in $\sigma$: it keeps sums, also infinite ones, and
+multiplication by weights in $[0, \infty]$. And it is multiplicative:
+\[
+  (\sigma \cdot \sigma' + \tau)_Q = (\sigma + \tau)_Q \cdot (\sigma' +
+  \tau)_Q, \qquad (\emptyconf + \tau)_Q = \emptyconf.
+\]
 \end{lemma}
 % status: by hand, proof in the paper
 
@@ -1008,7 +1001,8 @@ $\Psi$.
 
 For~(1), the series $z := t' + h' \cdot k''$, with $t$ and $h$ on the
 first copy of ${!\Psi}$ and $k$ on the second, is a test of ${!A} \ctp
-{!A}$: by Lemma~\ref{lem:cappings-mult} and point rigidity, a point $p$
+{!A}$: by point rigidity and Lemmas~\ref{lem:stars}
+and~\ref{lem:cappings-mult}, a point $p$
 on the first copy turns it into $t \circ p + (h \circ p) \cdot k'' = t
 \circ p$, an accepted scalar, which is a test by weakening, and a point on
 the second copy turns it into $t'$. Composed with $\dup = \hat\varphi' +
@@ -1078,7 +1072,7 @@ identity of ${!\{\sy a\}}$; and $\vdash {?\alpha^*}, {!\alpha} \tp
   sequent of MELL is a uniform point of the sequent. The series depends
   neither on the kind, nor on the focus, nor on the lift.
 \item Read the nullary mix rule, which proves the empty sequent, as a
-  fixed scalar $m_0$. In \compat\ types, at a focus that accepts $m_0$,
+  fixed scalar $m_0$. In each kind, at a focus that accepts $m_0$,
   and for every lift, the series of every proof of MELL with this rule is
   a uniform point of its sequent.
 \end{enumerate}
@@ -1089,24 +1083,27 @@ identity of ${!\{\sy a\}}$; and $\vdash {?\alpha^*}, {!\alpha} \tp
 (1) The kind is a $*$-autonomous category (Lemma~\ref{lem:karoubi}(2)),
 and a lift is a linear exponential comonad on it. Such a category
 interprets each proof of a sequent by a map from the unit to the type of
-the sequent \cite[p.~36]{Mellies2009}, and the series of a map from the
+the sequent \cite[p.~36 and \S7.4]{Mellies2009}, and the series of a map from the
 unit is a point of its target, the image of the point $\zs$ of the unit. The forgetful functor to $\Kar(\Prog)$
 carries the structure of the kind, and the lift, to those of
 $\Kar(\Prog)$ and its exponential; so the series of the map is the
 interpretation of the proof in $\Kar(\Prog)$, the same in every
 interpretation of the atoms, at every focus and for every lift.
-(2) The nullary mix rule is interpreted by the map $m_0 \colon \cunitp
-\to \cunitm$, which it is exactly when $\foc(m_0)$, as the points of
-$\cunitm = (I, \foc, \eqto{\zs})$ are the accepted scalars; with this
-map, the interpretation of~(1) extends to the proofs with the rule. No
+(2) The nullary mix rule is interpreted by the map $m_0 \colon \unitp
+\to \unitm$, which it is exactly when $\foc(m_0)$. For \compat\ types,
+the points of $\cunitm = (I, \foc, \eqto{\zs})$ are the accepted
+scalars. For \intv\ and \tgt\ types, $\unitp = (I, \pol(\foc), \foc)$
+and $\unitm = (I, \foc, \pol(\foc))$, and both conditions of a map ask
+that $\foc(m_0 + s)$ whenever $\pol(\foc)(s)$; as $\pol(\foc)(\zs)$,
+this holds exactly when $\foc(m_0)$. With this map, the interpretation
+of~(1) extends to the proofs with the rule. No
 cut elimination is used.
 \end{proof}
 
 Is every uniform point the series of a proof? No, for three reasons;
-except where the theorem names one lift, each holds for every choice of
-tests.
+except where the theorem names one lift, each holds for every lift.
 
-\begin{theorem}[No compatible lift characterises MELL or IMELL]\label{thm:no-lift}
+\begin{theorem}[No compatible lift characterises MELL or its intuitionistic fragment]\label{thm:no-lift}
 \leavevmode
 \begin{enumerate}
 \item Fix a kind, a lift, and a focus that accepts some scalar. Every
@@ -1168,11 +1165,11 @@ the size lists $(n, 0)$ and $(0, n)$ only. By point rigidity, $h$ meets
 every point of ${!(\alpha \tp \beta)}$ in $\zs$, so adding $\lambda h^2$
 changes no outcome against points, and forced additions keep the tests.
 The proof series come from cut elimination \cite{Girard1987}, which does
-not change the series \cite[pp.~21 and~36]{Mellies2009}, and from the laws of
+not change the series \cite[pp.~21 and~36, and \S7.4]{Mellies2009}, and from the laws of
 the comonoids $({!\Psi}, \weak, \dup)$
 (Appendix~\ref{copying:app-no-lift}).
 
-Small sequents are characterised, at every focus. The single-point
+In \compat\ types, small sequents are characterised, at every focus. The single-point
 interpretations $A_u := (\{\sy a\}, \eqto{u}, \false)$, by point
 rigidity, force a uniform point $f$ of $\vdash {?\alpha^*}, \alpha$ to
 have $f \circ \pk(u) = u$ for every point $u$ of $\{\sy a\}$, and similar
@@ -1200,13 +1197,13 @@ atom from the $g(j)$-th exponential.
 
 The proof reads off the clauses of a uniform point $f$ in five steps
 (Appendix~\ref{copying:app-small}). Every input of $f$, that is, every
-literal on a packed symbol, has a code as its argument, as $f$ is fixed
-by the symmetriser. The empty point $u = \zs$ removes the clauses without
+literal on the packed symbol of a formula ${?\alpha^*}$, has a code as
+its argument, as $f$ is fixed by the symmetriser. The empty point $u = \zs$ removes the clauses without
 input. Scaling $u$ by $\lambda \in (0, \infty)$ scales the contribution
 of a clause with $k$ inputs by $\lambda^k$, while the required outcome
 scales by $\lambda$; this removes the clauses with two or more inputs.
 The points $[\sy a^+(y_1), \dots, \sy a^+(y_n)]$ then fix the rest of each
-clause, and ground points with a count of term sizes leave only the
+clause, and ground points, with $\nil$ for every variable, leave only the
 clauses whose input lists a permutation of the variables of their
 outputs. For~(ii) and~(iii), $f = f \circ \symm$ makes the weights of the
 permutations equal. For~(iv), a last interpretation with the two points
@@ -1235,9 +1232,15 @@ $\vdash {?\alpha}$ has the series $\emptyconf$, and every proof of $\vdash
 
 So in \compat\ types at $\Fe$ the uniform points of these two sequents
 are the series of their proofs with the nullary mix rule, while plain
-MELL proves neither. For~(1), take the interpretation $\alpha \mapsto
-L(\{\sy a\})$, which has no point. Its dual has every point of $\{\sy
-a\}^*$, and the packings of these points are points of ${!(L(\{\sy
+MELL proves neither. In \intv\ and \tgt\ types at $\Fe$, every point
+of the object of $\vdash {?\alpha} \tp {?\beta}$, such as $\zs$, is a
+uniform point, while with $m_0 = \emptyconf$, the only
+scalar that $\Fe$ accepts, its proofs have the
+series $2 \emptyconf$. With Theorem~\ref{thm:no-lift}(1) at the other
+four foci, in no kind does a lift characterise MELL with the nullary mix
+rule at any of the five foci. For~(1), take the interpretation $\alpha \mapsto
+\mathrm{L}(\{\sy a\})$, which has no point. Its dual has every point of $\{\sy
+a\}^*$, and the packings of these points are points of ${!(\mathrm{L}(\{\sy
 a\})^*)}$, in every kind; a test of this object that meets all of them in
 $\emptyconf$ is $\emptyconf$ itself, as scaling a point by $\lambda$
 scales the contribution of a clause with $k$ literals on the packed symbol
@@ -1264,11 +1267,12 @@ comonoids of the series with one output, but no commutative comonoid of
 $\Prog$ or of $\Kar(\Prog)$ is cofree, and no type has a cofree
 commutative comonoid. MELL is sound in all three kinds, and its small
 sequents are characterised in \compat\ types. But at a focus that
-accepts some scalar, no choice of tests on this exponential characterises
+accepts some scalar, no lift of this exponential characterises
 MELL, in any kind, as every accepted scalar is a uniform point of $\vdash
-{?\alpha}$. In \compat\ types none characterises MELL at $\Fe$ even on a
-provable sequent, nor its intuitionistic fragment at any focus, nor MELL
-with the nullary mix rule at any of the five foci: the points of ${!A}$
+{?\alpha}$, and at the five foci none characterises MELL with the
+nullary mix rule. In \compat\ types none characterises MELL at $\Fe$
+even on a provable sequent, nor its intuitionistic fragment at any
+focus: the points of ${!A}$
 are rigid, outcomes along packings are multiplicative, and tests must
 absorb what weakening and duplication pull back.
 Section~\ref{sec:limitations} places these results among related work

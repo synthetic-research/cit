@@ -948,22 +948,8 @@ comonoid, and none of these categories is a Lafont category. \qed
 \subsubsection{Proof of Lemma~\ref{lem:cappings-mult}}\label{copying:app-cappings}
 % ---------------------------------------------------------------------------
 
-(1) The proof of Lemma~\ref{lem:stars} applies. By rule (X1), the
-programme of the clauses of $\sigma$ and of $\tau$, with their weights,
-computes $(\sigma + \tau)_Q$. By the condition on signs, no link joins two
-instances of clauses of $\sigma$, or two of clauses of $\tau$. An instance
-of a clause of $\tau$ has one literal on $Q$, so it has at most one link,
-and alone it is not complete on $Q$. So a connected interaction that is
-complete on $Q$ has exactly one instance of a clause $E$ of $\sigma$, and
-an instance of a clause of $\tau$ linked at each position of $E$ that
-holds a literal on $Q$: it is the capping of a choice of caps. Its
-unlinked occurrences are those of $E$ and of its caps, except their
-literals on $Q$, and its residual is their configuration under a
-principal unifier. Cappings of one choice are isomorphic, and a capping
-has a single instance of the index of $E$, so its only automorphism is the
-identity (Lemma~\ref{lem:free-action}).
-
-(2) By~(1), $(\sigma + \tau)_Q = \sum_E \sigma(E) \, c(E)$, summed over
+By Lemma~\ref{lem:stars}, with $Q$ for $A$, $(\sigma + \tau)_Q = \sum_E
+\sigma(E) \, c(E)$, summed over
 the clauses $E$ of $\sigma$, where
 \[
   c(E) := \textstyle\sum_\kappa \prod_j \tau\bigl(\kappa(j)\bigr) \,
@@ -1022,7 +1008,8 @@ three facts.
   clause of $\hat\varphi \otimes \hat\varphi$ has
   exactly one literal on the target copies of $\sy b'$ and $\sy b''$, and
   each clause of $\dup = \hat\varphi' + \hat\varphi''$ exactly one on
-  $\{\sy b', \sy b''\}$, its output. So Lemma~\ref{lem:cappings-mult} applies to composition with
+  $\{\sy b', \sy b''\}$, its output. So Lemmas~\ref{lem:stars}
+  and~\ref{lem:cappings-mult} apply to composition with
   $p'$, $p''$, $\hat\varphi \otimes \hat\varphi$ and $\dup$. A series on
   one copy has no literal on the other, and a cap on the other copy is
   never linked; so, for instance, $\sigma' \circ (\hat\varphi \otimes
@@ -1105,7 +1092,7 @@ formula, and they move, copy or erase whole subproofs, which may contain
 it; so they apply to MELL with this rule as well, and to the
 intuitionistic sequent calculus of MELL. The interpretation of a proof
 in a $*$-autonomous category with a linear exponential comonad does not
-change under cut elimination \cite[pp.~21 and~36]{Mellies2009}, and the steps
+change under cut elimination \cite[pp.~21 and~36, and \S7.4]{Mellies2009}, and the steps
 that copy or erase a subproof are naturality and comonoid equations that
 hold for any map in its place, as for the map $m_0$; so a proof has the
 series of its cut-free forms (Theorem~\ref{thm:mell-sound}). In these
@@ -1229,7 +1216,7 @@ Lemma~\ref{lem:cappings-mult}, $h^2 \circ \symm(R) = h^2$ and $h^2 \circ p
 
 \emph{The maps.} As $\dec(R) \circ \symm(R) = \dec(R)$
 (Lemma~\ref{lem:packing}(3)), $f_\lambda$ is a morphism ${!R} \to R$. For
-a point $p = \pk_R(u + v)$ of ${!D}$, Lemma~\ref{lem:cappings-mult}(2)
+a point $p = \pk_R(u + v)$ of ${!D}$, Lemma~\ref{lem:cappings-mult}
 and Lemma~\ref{lem:packing}(1) give $f_\lambda \circ p = \dec(R) \circ p +
 \lambda \, h^2 \circ p = u + v$, a point of $D$. For a test $x$ of $D$,
 the clause of $h^2$ has no literal on $R$, so it stands alone in the
@@ -1300,7 +1287,7 @@ where $\rho_u$, the only point of the target, is $u$ in~(i), $\pk(u)$ on
 $\sy b'$ in~(ii), $\pk(u)$ on $\sy b'$ plus $\pk(u)$ on $\sy b''$
 in~(iii), and $u$ on $\sy a_1$ plus $u$ on $\sy a_2$ in~(iv). Each clause
 of $\pi_u$ has exactly one literal, on $Q$, so
-Lemma~\ref{lem:cappings-mult} computes $f \circ \pi_u$.
+Lemma~\ref{lem:stars}, with $Q$ for $A$, computes $f \circ \pi_u$.
 
 \emph{Step 0: inputs are codes.} The series $f$ is fixed by the
 symmetriser on each symbol of $Q$. Each clause of the symmetriser has two
@@ -1328,7 +1315,7 @@ nothing in the clause of $f$. So each clause $E$ of $f$ has exactly one
 choice of caps, of weight $1$, with the residual $\mathrm{out}(E)$. For
 $\lambda \in (0, \infty)$, $\pi_{\lambda u} = \lambda \pi_u$ and
 $\rho_{\lambda u} = \lambda \rho_u$, so by
-Lemma~\ref{lem:cappings-mult}(1),
+Lemma~\ref{lem:stars},
 \[
   \textstyle\sum_{k \ge 1} \lambda^k g_k = \lambda \rho_u, \qquad
   \text{where } g_k := \sum_{E} f(E) \, \mathrm{out}(E),
@@ -1445,11 +1432,11 @@ for every lift, ${!u} \circ m_I$ is a map $\unitp \to {!B}$, and its
 series $\pk(u)$ (Theorem~\ref{thm:exponential}(2)) is a point of ${!B}$.
 
 (1) By Theorem~\ref{thm:no-lift}(1), $\emptyconf$ is a uniform point of
-$\vdash {?\alpha}$. Let $x$ be one, and interpret $\alpha$ by $L(\{\sy
+$\vdash {?\alpha}$. Let $x$ be one, and interpret $\alpha$ by $\mathrm{L}(\{\sy
 a\}) = (\{\sy a\}, \false, \true)$, a type of each kind, as $\Fe$ rejects
 $s_\infty$ (Lemma~\ref{lem:karoubi}(3)). Its dual has every point $v$ of
-$\{\sy a\}^*$ as a point, so $\pk(v)$ is a point of ${!(L(\{\sy
-a\})^*)}$, and $x$, a point of ${?L(\{\sy a\})}$, is a test of this
+$\{\sy a\}^*$ as a point, so $\pk(v)$ is a point of ${!(\mathrm{L}(\{\sy
+a\})^*)}$, and $x$, a point of ${?\mathrm{L}(\{\sy a\})}$, is a test of this
 object: $x \circ \pk(v) = \emptyconf$. As in Step~0 of the proof of
 Theorem~\ref{thm:small-sequents}, every literal of $x$ on the packed
 symbol has a code as its argument. Take $v := \sum_{n \ge 0} [\sy
@@ -1473,9 +1460,9 @@ the sums. A test $x$ of their object meets the point $2 \emptyconf$ in $2
 alone, as do those of $x$ without literals, and the other clauses of $x$
 are never complete. This scalar has a coefficient at least $2$ at
 $\emptyconf$, so $\Fe$ rejects it, and the type has no test. In \compat\
-types, interpret $\alpha$ and $\beta$ by $L(\{\sy a_1\})$ and $L(\{\sy
-a_2\})$: by the proof of~(1), the only point of each of ${?L(\{\sy
-a_1\})}$ and ${?L(\{\sy a_2\})}$ is $\emptyconf$, so the only point of
+types, interpret $\alpha$ and $\beta$ by $\mathrm{L}(\{\sy a_1\})$ and $\mathrm{L}(\{\sy
+a_2\})$: by the proof of~(1), the only point of each of ${?\mathrm{L}(\{\sy
+a_1\})}$ and ${?\mathrm{L}(\{\sy a_2\})}$ is $\emptyconf$, so the only point of
 their tensor is $2 \emptyconf$, which is therefore the only uniform
 point. In \intv\ and \tgt\ types, the points of ${?A} \tp
 {?B}$ form a closed predicate that contains $2 \emptyconf$, hence
@@ -1537,7 +1524,7 @@ map ${!(A \ctp B)} \to A \ctp B$ for every $\lambda \in [0, \infty)$. A
 point of ${!(A \ctp B)}$ is a packing $w = \pk_R(u + v)$ of a point $u + v$
 of $A \ctp B$ (Theorem~\ref{thm:point-rigidity}). Each clause of $w$ has
 exactly one literal on $\sy b$, so composing with $w$ is linear
-(Lemma~\ref{lem:cappings-mult}(2)), and
+(Lemma~\ref{lem:cappings-mult}), and
 \begin{leftdisplay}
 (\dec(R) + \lambda h^2) \circ w = \dec(R) \circ w + \lambda \, h^2 \circ
   w.
@@ -1591,7 +1578,7 @@ f$ on $\{\sy a_1\}$, each instance of $f$ keeps its literal $\sy
 a_2^+(t_3)$, so a clause of $f \circ \dec(\{\sy a_1\})$ has the literals
 on $\sy a_2$ of the form $\sy a_2^+(t_3)$, say $m \ge 0$ of them. Its
 packing has the one literal $\sy b_2^+(c_{(m)}(t_3, \dots, t_3))$ on $\sy
-b_2$. So every clause of ${!f}$, and, by Lemma~\ref{lem:cappings-mult}(1),
+b_2$. So every clause of ${!f}$, and, by Lemma~\ref{lem:stars},
 every clause of ${!f} \circ p_A$, has exactly one literal on $\sy b_2$,
 with a code of the form $c_{(m)}(t_3, \dots, t_3)$. This code does not
 unify with $c_{(1)}(t_4)$: the size lists differ if $m \ne 1$, and $t_3
@@ -1628,5 +1615,5 @@ $p_A$ caps its two literals on $\sy b_1$ with the two wires of $p_A$, and
 composing with $p_C$ caps the wire of $p_C$ with the resulting clause,
 each time with the same ground codes. These accepted interactions have
 trivial automorphisms, and they give $E$, with $\sy b_3$ relabelled $\sy
-b_3'$, with a weight at least $1$ (Lemma~\ref{lem:cappings-mult}(1)). So
+b_3'$, with a weight at least $1$ (Lemma~\ref{lem:stars}). So
 $F(g \circ f) \ne \zs$. \qed
