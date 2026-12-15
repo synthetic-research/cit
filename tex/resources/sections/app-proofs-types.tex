@@ -1,15 +1,117 @@
 % Part D writes this file.
 \subsection{Proofs for Section~\ref{sec:types}}\label{app:proofs-types}
 
-This subsection computes the outcomes that the proof of
+This subsection proves Lemmas~\ref{types:lem-coordinates}
+and~\ref{types:lem-detect}, computes the outcomes that the proof of
 Theorem~\ref{thm:infinite-bases} uses, and proves
 Proposition~\ref{types:prop-tensor},
-Theorem~\ref{thm:finite-presentations},
+Theorem~\ref{thm:finite-presentations}, Theorem~\ref{types:order-fset},
 Theorem~\ref{types:thm-bases-fset}, item~(3) of
 Proposition~\ref{types:prop-operations} at the foci other than $\Fset$,
-and Theorem~\ref{types:undecidable-equality}. In the first two parts, as
+and Theorem~\ref{types:undecidable-equality}. In the first three parts, as
 in Section~\ref{types:sec-infinite}, $R = \{\sy a\}$ and $S = \{\sy b\}$,
 both with the sign $+$.
+
+\subsubsection{Proofs of Lemmas~\ref{types:lem-coordinates}
+and~\ref{types:lem-detect}}\label{types:app-detect}
+
+\emph{Lemma~\ref{types:lem-coordinates}.} \emph{Step 1: the outcome is a sum of monomials.} Present $u^w + x$ by the
+programme $P_w$ with an index $k$ for each natural number $k$, with the
+configuration $u_k$ and the weight $w_k$, zero included, and an index $E$
+for each clause $E$ of $x$, with the weight $x(E)$; the two kinds of
+indices are kept apart. As $x$ lies on $R^*$, none of its clauses is a
+$u_k$, so $P_w$ presents $u^w + x$, and by rule~(X1) of \compIII, Lemma
+``Three rules'', it computes $x \circ u^w = (u^w + x)_R$, whatever its
+weights. The interactions of $P_w$, which of them are accepted, their
+classes and their residuals do not depend on $w$; only the weights of the
+classes do. An accepted interaction $\Gamma$ is connected and has finitely
+many instances. Let $n_k(\Gamma)$ be the number of its instances of the
+index $k$, and $w_x(\Gamma)$ the product of the weights $x(E)$ of its
+other instances, divided by $|\Aut\Gamma|$, which is finite and at least
+$1$ (\compIII, Lemma ``Free action''). Then $w_x(\Gamma)$ lies in $(0,
+\infty]$, and the weight of the class of $\Gamma$ is
+\begin{leftdisplay}
+\frac{w(\Gamma)}{|\Aut\Gamma|} &= w_x(\Gamma) \prod_k
+  w_k^{n_k(\Gamma)},
+\end{leftdisplay}
+with $w_k^0 := 1$ for every $w_k$, $\infty$ included, and $0 \cdot \infty
+= 0$. Hence the quantity that the focus reads, the \emph{reading of $x$ at
+$w$}, is
+\begin{leftdisplay}
+\sum_{[\Gamma]} w_x(\Gamma) \prod_k w_k^{n_k(\Gamma)},
+\end{leftdisplay}
+over the classes of accepted interactions of $P_w$ on $R$ at $\Ffin$, where
+it is $\aug(x \circ u^w)$, and over those with the residual $\emptyconf$
+at $\FGoI$, where it is $(x \circ u^w)(\emptyconf)$. The point $u^w$
+passes $x$ exactly when the reading is finite, at $\Ffin$, and exactly
+when it is finite and not $0$, at $\FGoI$.
+
+\emph{Step 2: finitely many coordinates.} Let $J_x$ be the set of the $k$
+with $n_k(\Gamma) > 0$ for some class $[\Gamma]$ of the reading. For $k$
+outside $J_x$, the coordinate $w_k$ occurs in the reading only with the
+exponent $0$, so the reading, and whether $u^w$ passes $x$, depend only on
+the coordinates in $J_x$. It remains to show that $J_x$ is finite. At $w
+= \mathbf{1}$ the reading is $\sum_{[\Gamma]} w_x(\Gamma)$, which is finite
+by hypothesis, so each $w_x(\Gamma)$ is finite. Suppose that $J_x$ is
+infinite. Then there are classes $[\Gamma_1], [\Gamma_2], \dots$ of the
+reading and numbers $k_1, k_2, \dots$ such that $n_{k_j}(\Gamma_j) > 0$
+and $n_{k_j}(\Gamma_i) = 0$ for $i < j$: once $\Gamma_1, \dots,
+\Gamma_{j-1}$ are chosen, they have finitely many instances, so some
+$k_j$ in $J_x$ is the index of none of them, and some class of the
+reading has an instance of $k_j$. The $k_j$ are then distinct, and so are
+the classes $[\Gamma_j]$. Let $w_{k_j} := \max(1, 1/w_x(\Gamma_j))$ for
+each $j$, and $w_k := 1$ for every other $k$. Every coordinate is finite
+and at least $1$, so for each $j$ the term of $[\Gamma_j]$ in the reading
+is at least
+\begin{leftdisplay}
+w_x(\Gamma_j) \, w_{k_j}^{n_{k_j}(\Gamma_j)} &\ge w_x(\Gamma_j) \,
+  w_{k_j} \ge 1,
+\end{leftdisplay}
+and the reading is infinite, against the hypothesis. \qed
+
+\emph{Lemma~\ref{types:lem-detect}.} \emph{Step 1: a failure has a witness.} The outcome $x \circ \zs$ is the
+literal-free part $\lfree(x)$ of $x$ (\compIII, after Lemma
+``Cappings''), and it passes $\foc$. Against $u_k$, each clause $E$ of
+$x$ has one choice of caps, which caps every literal of $E$ with the
+clause of $u_k$, and its capping is solvable exactly when $E$ fits $c_k$.
+So Lemma ``Cappings'' of \compIII\ gives
+\begin{leftdisplay}
+x \circ u_k &= \lfree(x) + \sum_E x(E) \, \res_k(E),
+\end{leftdisplay}
+over the clauses $E$ of $x$ with at least one literal that fit $c_k$,
+where $\res_k(E)$ is the residual of the capping of $E$: its plain terms,
+under a substitution. At $\Fone$, $\aug(\lfree(x)) = 1$, so the
+augmentation of $x \circ u_k$ is $1 + \sum_E x(E)$; at $\Fe$, $\lfree(x)
+= \emptyconf$; at $\Fset$, $\lfree(x) = \lambda \emptyconf$ with $0 <
+\lambda \le \infty$, and the sum adds a configuration other than
+$\emptyconf$ only through a clause $E$ with a plain term. So if $u_k$ fails
+$x$, then $x$ has a \emph{witness for $k$}: a clause with at least one
+literal that fits $c_k$ and, at $\Fset$, has a plain term.
+
+\emph{Step 2: two witnesses glue.} Suppose that $u_k$ and $u_{k'}$ fail
+$x$, with $k \ne k'$, and take witnesses $E$ for $k$ and $E'$ for $k'$,
+with $n$ and $n'$ literals. In the programme of the clauses of $x +
+E^k_n E^{k'}_{n'}$, let $\Gamma$ be the interaction with one instance of
+$E$, one of $E'$, two instances even if $E = E'$, and one of $E^k_n
+E^{k'}_{n'}$, whose literals $\sy a^+(c_k)$ are linked to those of $E$
+and whose literals $\sy a^+(c_{k'})$ to those of $E'$
+(Figure~\ref{types:fig-glue}). It is on $R$, connected and complete on
+$R$. It is solvable: a substitution that maps the arguments of $E$ to
+$c_k$ and one that maps those of $E'$ to $c_{k'}$ act on the variables of
+different instances, and the third instance is ground. Its only
+automorphism is the identity, as it has one instance of the index of
+$E^k_n E^{k'}_{n'}$ (\compIII, Lemma ``Free action''), so its class has
+the weight $x(E) \, x(E') > 0$; its residual consists of the plain terms of
+$E$ and $E'$, under a substitution. The clauses of $x$ without literals
+form classes of their own, so, coefficient by coefficient,
+\begin{leftdisplay}
+x \circ E^k_n E^{k'}_{n'} &\ge \lfree(x) + x(E) \, x(E') \,
+  \res(\Gamma).
+\end{leftdisplay}
+At $\Fone$ its augmentation exceeds $1$; at $\Fe$ it is not $\emptyconf$;
+at $\Fset$, $\res(\Gamma)$ contains the plain term of $E$, and a
+configuration other than $\emptyconf$ has a nonzero coefficient. In each
+case $E^k_n E^{k'}_{n'}$ fails $x$, against the hypothesis. \qed
 
 \subsubsection{The outcomes in the proof of
 Theorem~\ref{thm:infinite-bases}}\label{types:app-outcomes}
@@ -659,6 +761,50 @@ point $w(F, H_N(X + Y))$ meets each $T_i$ in $\emptyconf$, and the test $x
 X + y Y + (1 - x - y) Z^4$ of $W$ in $(1 + \epsilon J(x, y))
 \emptyconf$, which fails. So $\pol(\{T_1, \dots, T_p\}) \ne W$. This
 covers $p = 0$, with $J = (X + Y)^{N + 1}$. \qed
+
+\subsubsection{Proof of Theorem~\ref{types:order-fset}}%
+\label{types:app-order}
+
+For an integral vector $\gamma \ne 0$ with finitely many nonzero entries,
+write $[\gamma]$ for the ground clause of the tests of $R$ with the count
+vector $\gamma$, and $[\gamma, \nil]$ for its marked form. By
+Lemma~\ref{types:lem-verdict}, for a point $p$ that is not impossible:
+\begin{enumerate}
+\item[(a)] the test $\emptyconf$ passes $p$;
+\item[(b)] the test $\emptyconf + [\gamma, \nil]$ passes $p$ exactly when
+  $\gamma \notin C(p)$, as its cones are the multiples of $\gamma$;
+\item[(c)] the test $\emptyconf + [\gamma]$ passes $p$ exactly when
+  $\gamma \notin D(p)$;
+\item[(d)] the test $\zs$ passes $p$ exactly when $p(\emptyconf) > 0$;
+\item[(e)] the test $[\gamma]$ passes $p$ exactly when $\gamma \notin
+  D(p)$, and $p(\emptyconf) > 0$ or $\gamma \in C(p)$.
+\end{enumerate}
+An impossible point passes no test, so $\cl\eqto{v}$ holds of every point
+when $v$ is impossible. Let $v$ not be impossible, and $u \le v$. By~(a),
+$u$ is not impossible. By~(b), an integral vector outside $C(v)$ lies
+outside $C(u)$; as every vector of $C(u)$ is a positive multiple of an
+integral one, $C(u) \subseteq C(v)$. Likewise~(c) gives $D(u) \subseteq
+D(v)$, and~(d) gives $u(\emptyconf) > 0$ when $v(\emptyconf) > 0$. If
+$u(\emptyconf) = 0$, then $v(\emptyconf) = 0$, and for an integral
+$\gamma$ in $C(v) \setminus D(v)$, (e) shows that $[\gamma]$ passes $v$,
+hence $u$, so that $\gamma \in C(u)$.
+
+Conversely, assume the conditions, and let a test $x$ pass $v$. Then $x$
+is not impossible, $D(u) \cap C(x) \subseteq D(v) \cap C(x) = \emptyset$
+and $C(u) \cap D(x) \subseteq C(v) \cap D(x) = \emptyset$. If
+$u(\emptyconf) > 0$ or $x(\emptyconf) > 0$, then $x$ passes $u$.
+Otherwise $v(\emptyconf) = 0$, so $C(v) \cap C(x)$ contains a vector
+$\gamma \ne 0$, which is not in $D(v)$, as $D(v) \cap C(x) = \emptyset$;
+so $\gamma$ lies in $C(u) \cap C(x)$, and $x$ passes $u$.
+
+(1) follows by taking the order both ways. (2) A finite flat point is
+not impossible, its cone $D$ is empty, and its cone $C$ is generated by
+the vectors $e_{\sy a, t} + e_{\sy b, t'}$ for $(t, t') \in \gr(u)$,
+where $e_{\sy a, t}$ is the unit vector at the coordinate $(\sy a, t)$.
+Each of these vectors spans an extreme ray of the cone: a sum of
+nonnegative multiples of such vectors equals $e_{\sy a, t} + e_{\sy b,
+t'}$ only if every term with a nonzero coefficient is that vector. So
+$C(u) \subseteq C(v)$ exactly when $\gr(u) \subseteq \gr(v)$. \qed
 
 \subsubsection{Proof of Theorem~\ref{types:thm-bases-fset}}%
 \label{types:app-bases-fset}
