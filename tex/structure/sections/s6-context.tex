@@ -1718,10 +1718,14 @@ Neither invariant determines the other: the clause $[\sy f^+(\sy a)]$ of
 weight $1$ and of weight $2$, with $H$ empty, have the same character and
 different weights, and two such clauses of weight $1$ against one of
 weight $2$ have the same weights and different counts. The pair identifies
-programmes that equivalence over $\Rc$ separates, in four ways: the labels
-at literal positions; the obligations; weights redistributed among indices
-with the same labelled list, degree and group; and a group replaced by one
-whose framed image is Gassmann equivalent, with $w/|G|$ kept.
+programmes that equivalence over $\Rc$ separates. It forgets the labels at
+literal positions and the obligations, and of the classes over each list
+in each degree it keeps only the sum of the permutation characters on the
+cosets of their framed images (Lemma~\ref{lem:cosets}) and the sum of
+their ratios $w/|G|$. So it identifies, for instance, weights redistributed
+among indices with the same labelled list, degree and group, and a group
+replaced by one whose framed image is Gassmann equivalent, with $w/|G|$
+kept.
 
 Under structural maximality these identifications are forced as well: a
 label that every context requires, its value kept, and obligations that
@@ -1729,8 +1733,8 @@ require the same literals once the expressions inert for the private
 symbols are pruned (Example~\ref{ex:invisible-label}); redistributed
 weights (Example~\ref{ex:redistributed-weights}), both in
 Appendix~\ref{context:app-identifications}; and Gassmann equivalent groups
-(Example~\ref{ex:sixteen}). Section~\ref{sec:full-weights} adds a fifth, a
-label at an unstarred position. The problem is to find an
+(Example~\ref{ex:sixteen}). Section~\ref{sec:full-weights} adds one more,
+a label at an unstarred position. The problem is to find an
 equivalence $\approx$ of programmes, read on the programmes themselves,
 such that for all modules $X$ and $Y$ with private symbols $H$ the
 relations $X \cxc{H} Y$ and $X \simeq^H_\mu Y$ hold together exactly when
