@@ -1,4 +1,779 @@
-% The coordinator writes this file.
+% The tables of the previous appendix float; without the page break they
+% are set after the whole notation table.
+\clearpage
+% ===========================================================================
 \section{Notation}\label{app:notation}
+% ===========================================================================
 
-To be written.
+Table~\ref{tab:notation} lists the notation of the paper section by
+section, from the calculus to the conclusion, and then what the appendices
+add; notation that Section~\ref{sec:problem} introduces is listed with the
+section that develops it. The last column gives the definition, section or
+subsection that introduces each symbol.
+Concrete symbols are set upright, as $\sy c$, $\sy a$ and $\nil$, and a
+letter that stands for any symbol is italic, as $f$. Square brackets
+enclose lists and configurations, and a substitution follows its
+expression, as in $t[\theta]$. A set of symbols as a subscript of a
+programme marks its execution, as in $X_A$, which binds more tightly than
+sum; a superscript marks the completion, as in $X^{\cp}_A$; and a single
+symbol $f$ stands for the set $\{f\}$. A selection or a multiplicity as a
+subscript of $\Int$ marks the execution that it selects, as in
+$\Int_{(m, \selr)}(X)$. Small capitals name conditions, such as
+\cond{separated}, and label the rows of displays. Primes and indices give
+further objects of the same kind, as $X'$ and $O_1$, unless a row says
+otherwise. Some letters have a second role in part of the paper, among
+them $c$, $E$, $f$, $K$, $m$, $M$, $N$, $S$, $T$, $V$, $\alpha$,
+$\lambda$, $\Lambda$ and $\varepsilon$; the table lists each role in the
+group where it is introduced. The notation of the sources, which
+quotations keep, is marked as theirs.
+
+\begingroup
+\small
+\begin{longtable}{@{}L{0.22\textwidth}L{0.57\textwidth}L{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Defined in \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table~\ref{tab:notation}, continued}} \\
+\toprule
+Symbol & Meaning & Defined in \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{Notation, by topic. Each row gives a symbol, its meaning, and the
+definition, section or subsection where it is introduced.}
+\label{tab:notation}
+\endlastfoot
+% ---------------------------------------------------------------------------
+\multicolumn{3}{@{}l}{\emph{The calculus} (Section~\ref{sec:calculus})} \\
+\addlinespace[2pt]
+$\Sym$; $\Var$ & the set of symbols, with the designated symbol $\nil$; the
+  countably infinite set of variables & Def.~\ref{def:terms} \\
+$x$, $y$ & variables & Def.~\ref{def:terms} \\
+$t$, $u$ & terms: a variable, a symbol, or a pair $(t, u)$ &
+  Def.~\ref{def:terms} \\
+$f$ & a symbol; used as a term, a \emph{constant} & Def.~\ref{def:terms},
+  Sec.~\ref{sec:terms} \\
+$s$; $\bar s$ & a sign, $+$ or $-$; the opposite sign &
+  Def.~\ref{def:terms} \\
+$\ell$, $m$; $f^s(t)$ & literals; the literal with the sign $s$, the symbol
+  $f$ and the argument $t$ & Def.~\ref{def:terms} \\
+$e$ & an expression, a term or a literal; one that is a term is a
+  \emph{plain term} & Def.~\ref{def:terms} \\
+$\sym(\ell)$; $\sym(\lambda)$ & the symbol of a literal; of a link &
+  Def.~\ref{def:terms}, Def.~\ref{def:executed-links} \\
+$f(t)$; $f(t_1, \dots, t_n)$; $f^s$ & the pair $(f, t)$; for $n \ge 2$,
+  the term $(f, (t_1, (t_2, \dots (t_n, \nil))))$; the literal $f^s(\nil)$ &
+  Def.~\ref{def:terms} \\
+$\theta$, $\sigma$, $\tau$, $\rho$ & substitutions; $e[\theta]$ is $\theta$
+  applied to $e$, and $\theta\sigma$ is $\theta$ followed by $\sigma$ &
+  Def.~\ref{def:terms} \\
+$[e_1, \dots, e_n]$; $K_r$; $r$, $q$ & the list with the positions
+  $1, \dots, n$, or its configuration; the expression of a list $K$ at the
+  position $r$; positions & Def.~\ref{def:terms}, Sec.~\ref{sec:terms} \\
+$K \var K'$ & $K$ and $K'$ are variants: one renaming and a bijection of
+  positions carry one onto the other; with the identity of the positions,
+  they are \emph{variants fixing positions} & Sec.~\ref{sec:terms},
+  Def.~\ref{def:R} \\
+$K \sqcup K'$ & the juxtaposition of lists on disjoint sets of positions &
+  Sec.~\ref{sec:terms} \\
+$C$, $D$; $\emptyconf$ & configurations, lists up to variants, each also
+  the plain programme with that one clause; the empty configuration &
+  Sec.~\ref{sec:terms}, Def.~\ref{calculus:plain} \\
+$t \eqd u$ & an equation, a pair of terms & Def.~\ref{def:unifiers} \\
+$E$, $F$; $F[\theta]$ & sets of equations; the equations of $F$ with
+  $\theta$ applied to both sides & Def.~\ref{def:unifiers},
+  Sec.~\ref{calculus:unification} \\
+$\ell \dual m$; $\ell \ndual m$ & $\ell$ and $m$ are complementary: one
+  symbol, opposite signs, and arguments with a common instance once renamed
+  apart; they are not. A \emph{partner} of $\ell$ is a literal
+  complementary to it & Def.~\ref{def:complementary} \\
+$\infrule{\text{premises}}{\text{conclusion}}$ & an inference rule: the
+  conclusion holds whenever the premises hold & Def.~\ref{def:complementary} \\
+$N$; $E(N)$; $\theta_N$; $K/N$ & a matching of a list, a set of disjoint
+  pairs of positions holding literals with one symbol and opposite signs;
+  the equations of its pairs; a principal unifier of them; the contraction
+  of $K$ along $N$, undefined when $E(N)$ has no unifier &
+  Def.~\ref{calculus:contraction} \\
+$P = (P(i))_{i \in I}$ & a plain programme: a family of configurations,
+  its clauses $P(i)$, indexed by a set $I$ & Def.~\ref{calculus:plain} \\
+$P$, $Q$, $T$ & plain programmes; $P$ is executed first, and the rest is
+  $T$ in Section~\ref{sec:problem} and $Q$ in Sections~\ref{sec:plain}
+  and~\ref{sec:sources}; elsewhere $T$ is a test or a plain context &
+  Def.~\ref{calculus:plain} \\
+$P + T$; $\zs$ & the sum, indexed by the pairs $(1, i)$ and $(2, j)$; the
+  empty programme & Def.~\ref{calculus:plain} \\
+$\cong$ & equal up to reindexing; elsewhere, isomorphic &
+  Sec.~\ref{sec:interactions} \\
+$\lit(P)$; $\lit_A(P)$ & the literals of the clauses of $P$; those whose
+  symbol lies in $A$ & Def.~\ref{calculus:plain} \\
+$\ell \dual P$ & $\ell$ has a partner in $\lit(P)$ &
+  Def.~\ref{calculus:plain} \\
+$A$, $B$ & sets of symbols & Def.~\ref{calculus:plain} \\
+$\Gamma$, $\Delta$, $\delta$ & interactions & Def.~\ref{calculus:interaction}
+  \\
+$v$; $i_v$ & an instance of an interaction; its index &
+  Def.~\ref{calculus:interaction} \\
+$o = (v, r)$; $e_o$; $y_v$ & an occurrence, the position $r$ at the
+  instance $v$; its expression, with each variable $y$ renamed apart to
+  $y_v$ & Def.~\ref{calculus:interaction} \\
+$o \lk{} o'$; $C \lk{f} D$ & the link $\{o, o'\}$; an interaction with one
+  link, on $f$, between an instance of $C$ and one of $D$ &
+  Def.~\ref{calculus:interaction}, Sec.~\ref{sec:interactions} \\
+$\occ(\Gamma)$; $\linked(\Gamma)$ & the occurrences of $\Gamma$; the linked
+  ones & Def.~\ref{calculus:interaction} \\
+$E(\Gamma)$ & the equations $t \eqd u$ given by the links of $\Gamma$
+  between $f^s(t)$ and $f^{\bar s}(u)$ & Def.~\ref{calculus:interaction} \\
+\cond{admissible}, \cond{connected}, \cond{solvable} & every link joins
+  complementary literals on $A$; any two instances are joined by a path of
+  links; $E(\Gamma)$ has a unifier & Def.~\ref{calculus:interaction} \\
+$\theta_\Gamma$; $r(\Gamma)$ & a principal unifier of $E(\Gamma)$; the plain
+  residual, the unlinked occurrences with their expressions under
+  $\theta_\Gamma$ & Def.~\ref{calculus:residual} \\
+$\phi \colon \Gamma \to \Gamma'$ & an isomorphism over a plain programme: a
+  bijection of instances that keeps indices and carries the links onto the
+  links; a \emph{class} is an isomorphism class &
+  Def.~\ref{calculus:iso} \\
+$P^{\cp}_A$, $P_A$; $r(P^{\cp}_A)$, $r(P_A)$ & the executions of $P$ on
+  $A$ under completeness and under structural maximality; their plain
+  residuals, one clause for each class & Sec.~\ref{sec:problem},
+  Def.~\ref{calculus:completeness}, Def.~\ref{def:execution} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Execution that remembers}
+  (Section~\ref{sec:remember})} \\
+\addlinespace[2pt]
+$(e \mid e')$ & a labelled expression, with the value $e$ and the label
+  $e'$ & Def.~\ref{def:labelled} \\
+\textup{(W1)} & the value is an instance of the label &
+  Def.~\ref{def:labelled} \\
+$K = (K_r)_r$, $L$ & labelled lists; $[e_1, \dots, e_n]$ is labelled by
+  itself as $[(e_1 \mid e_1), \dots, (e_n \mid e_n)]$ &
+  Def.~\ref{def:labelled} \\
+$\labels(K)$ & the set of the labels of $K$ & Def.~\ref{def:labelled} \\
+$O$, $O'$ & sets of expressions, as obligations &
+  Def.~\ref{def:requirement} \\
+$\Req(O)$; $\Req_A(O)$ & the literals with a partner in $O$; those whose
+  symbol lies in $A$ & Def.~\ref{def:requirement} \\
+$\Rc$; $s \colon K \to K'$ & the groupoid of labelled lists; a morphism, a
+  bijection of positions through which $K'$ reads as a variant of $K$ &
+  Def.~\ref{def:R} \\
+$\Aut_{\Rc}(K)$ & the automorphisms of $K$ in $\Rc$ &
+  Sec.~\ref{sec:programmes} \\
+$X$, $Y$, $Z$, $W$ & programmes & Def.~\ref{def:programme} \\
+$x$; $g \colon x \to x'$ & an object of a programme; a morphism &
+  Def.~\ref{def:programme} \\
+$p$; $p(x)$; $p(g)$ & the functor of a programme to $\Rc$; the labelled
+  list of $x$; the bijection of positions of $g$ &
+  Def.~\ref{def:programme} \\
+$w(x)$; $n(x)$ & the weight, a nonnegative real number or $\infty$; the
+  degree, a positive integer & Def.~\ref{def:programme} \\
+$\ob(X)$ & the obligations of $X$, expressions up to renaming that include
+  every label; the others form the \emph{support} &
+  Def.~\ref{def:programme} \\
+$(L, O, w, G)$ & a skeletal presentation: labelled lists $L_j$ for
+  $j \in J$, obligations $O$, weights $w_j$, degrees $n_j$, and finite
+  groups $G_j$ acting through $p_j \colon G_j \to \Aut_{\Rc}(L_j)$ &
+  Def.~\ref{def:presentation} \\
+$X + Y$; $\zs$ & the sum, a disjoint union with the obligations united; the
+  empty programme. $X$ is \emph{free of} $A$ when none of its obligations
+  is a literal on $A$ & Def.~\ref{def:clauses} \\
+$x_v$; $e_o$; $\ell_o$ & the object at the instance $v$; the value and the
+  label at the occurrence $o$ & Def.~\ref{def:interaction} \\
+$\res(\Gamma)$; $r(\Gamma)$ & the residual, the unlinked occurrences with
+  their values under $\theta_\Gamma$ and their labels; its list of values
+  & Def.~\ref{def:solvable} \\
+$X^{\cp}$; $X^{\sm}$; $\gamma$ & $X$ with every $f^s(x)$ added to its
+  obligations, for completeness; $X$ itself, for structural maximality; a
+  completion & Def.~\ref{def:completion} \\
+$(\phi, g) \colon \Gamma \to \Gamma'$ & an isomorphism of interactions: a
+  bijection $\phi$ of instances with morphisms
+  $g_v \colon x_v \to x'_{\phi(v)}$ that carry the links onto the links &
+  Def.~\ref{def:iso} \\
+$\Int_{A,O}(X)$; $\Int_A(X)$; $\Int^\gamma_A(X)$ & the interaction groupoid,
+  of the interactions accepted on $A$ relative to $O$; with $O = \ob(X)$;
+  with $X^\gamma$ in place of $X$. Without $A$: all symbols &
+  Def.~\ref{def:groupoid} \\
+$\pz$; $\Aut(\Gamma)$ & the set of classes, as $\pz \Int_A(X)$; the
+  automorphism group & Def.~\ref{def:groupoid} \\
+$\hat s$ & the map of occurrences $(v, r) \mapsto (\phi(v), s_v(r))$ &
+  Lem.~\ref{lem:transport} \\
+$w(\Gamma)$; $n(\Gamma)$ & the weight $\prod_v w(x_v)$; the degree
+  $\sum_v n(x_v)$ & Prop.~\ref{prop:groupoid} \\
+$X_A$; $X^\gamma_A$ & the execution of $X$ on $A$, the programme
+  $\Int_A(X)$; the execution of $X^\gamma$ & Def.~\ref{def:execution} \\
+$\kappa$; $\delta_\kappa$ & a class; the interaction that a skeletal
+  presentation of $X_A$, the \emph{residual programme}, chooses in it &
+  Def.~\ref{def:execution} \\
+$(G, a)$; $X \simeq Y$ & an equivalence over $\Rc$: an equivalence of
+  groupoids $G$ with a natural isomorphism
+  $a \colon p_X \Rightarrow p_Y \circ G$, keeping weights, degrees and
+  obligations; there is one & Def.~\ref{def:equivalence} \\
+$G_*$ & the map that $(G, a)$ induces on interaction groupoids &
+  Lem.~\ref{lem:A2} \\
+$X^\flat$; $r(X)$ & $X$ with its groups forgotten; the plain programme of
+  its values & Def.~\ref{def:forget} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Staging} (Section~\ref{sec:staging})} \\
+\addlinespace[2pt]
+$\Types$; $\Types_A$ & the types of a contraction system, with a
+  complementarity $\dual$ and a partial symbol map $\sym$; the types whose
+  symbol lies in $A$ & Def.~\ref{def:contraction-system} \\
+$\Confs[S]$; $\typ(C)$; $s_*$ & the configurations on a finite set of
+  positions $S$; the types of $C$, a map $S \to \Types$; the transport
+  along a bijection $s$ & Def.~\ref{def:contraction-system} \\
+$C C'$; $S \sqcup S'$; $\prod_v C_v$ & the product of configurations; the
+  tagged union $(\{1\} \times S) \cup (\{2\} \times S')$, whose tags the
+  bijections $\alpha$, $\gamma$ and $\lambda$ move; the product of a finite
+  family, on the positions $(v, r)$ & Def.~\ref{def:contraction-system},
+  Sec.~\ref{staging:sec:systems} \\
+$N$; $C/N$ & a matching of $C$, whose pairs have complementary types; the
+  contraction, which may be undefined; $N$ is \emph{solvable} when $C/N$ is
+  defined & Def.~\ref{def:contraction-system} \\
+\textup{(C1)}--\textup{(C4)} & the contraction axioms: types are kept,
+  naturality, locality, staging & Sec.~\ref{staging:sec:systems} \\
+\textup{(R0$_L$)}, \textup{(R$_L$)}; \textup{(R0)}, \textup{(R)} &
+  realisation on a set of types $L$: each type of $L$, and each two
+  complementary ones, are the types of a configuration, on one and on two
+  positions, the latter contractible for \textup{(R$_L$)}; the same for all
+  types & Def.~\ref{def:realisation} \\
+$\Rk$; $(S, C)$; $\Rk^L$ & the groupoid of configurations and the
+  bijections of their positions; an object; its full subgroupoid on the
+  configurations whose types lie in $L$ & Sec.~\ref{staging:sec:systems} \\
+$p(y) = (S_y, C_y)$ & the configuration of an object $y$ of a groupoid
+  over $\Rk$, which has weights in $[0, \infty]$ and degrees in
+  $\mathbb{N}$; maps $(G, a)$ and equivalences over $\Rk$ are as over $\Rc$
+  & Sec.~\ref{staging:sec:systems} \\
+$E \colon \Rc \to \Rk$ & the functor that sends a labelled list to its
+  class; through it, groupoids over $\Rk$ are those over $\Rc$ &
+  Lem.~\ref{lem:stellar-system} \\
+$\sel = (\selm, \selq)$; $\selm(\lambda)$ & a selection: a number of marks
+  $\selm\{\ell, \ell'\}$ for every two complementary types, and a set of
+  required types; the number of marks of a pair $\lambda$ of positions &
+  Def.~\ref{def:selection} \\
+$\sel \cdot \sel'$; $\selm \oplus_{\selq} \selm'$ & the composite, first
+  $\sel$ and then $\sel'$; its marks, which add those of $\sel'$ only on the
+  pairs with no end in $\selq$ & Def.~\ref{def:selection} \\
+$(A, \selr)$; $\selm_A$; $\selr$ & the selection of $A$ relative to
+  $\selr$; its marks, one on each pair whose symbol is in $A$; a set of
+  types & Def.~\ref{def:selection} \\
+$m$; $|m|$; $m_f$; $1_A$ & a multiplicity $\Sym \to \mathbb{N}$; its
+  support, the symbols $f$ with $m_f \ge 1$; its value at $f$; the
+  multiplicity $1$ on $A$ and $0$ elsewhere, with
+  $(1_A, \selr) = (A, \selr)$ & Def.~\ref{def:multiplicities} \\
+$(m, \selr)$ & the selection of $m$ relative to $\selr$; a pair of
+  complementary types is \emph{free} when neither is in $\selr$, and
+  \emph{forced} otherwise & Def.~\ref{def:multiplicities} \\
+$c$; $c(\lambda)$ & marks on the pairs of a matching,
+  $c(\lambda) \in \{1, \dots, \selm(\lambda)\}$; for a multiplicity, the
+  \emph{stage marks}, $1, \dots, m_f$ on a free link on $f$ and $1$ on a
+  forced one & Def.~\ref{def:two-groupoids},
+  Def.~\ref{def:multiplicities} \\
+$sN$; $s|$ & for a bijection $s$ of positions and a matching $N$, the
+  images under $s$ of the pairs of $N$; the restriction of $s$ to the
+  positions outside $\bigcup N$ & Sec.~\ref{staging:sec:systems} \\
+$\Econf_\sel(Y)$; $(y, N, c)$ & the groupoid of the triples of an object,
+  a complete solvable matching of its configuration, and marks; one of
+  them, with the residual $C_y/N$ & Def.~\ref{def:two-groupoids} \\
+$\Fam(X)$; $(x_v)_{v \in V}$ & the groupoid of the finite families of
+  objects, the empty family included, over $\Rk$ by the product; a family &
+  Def.~\ref{def:two-groupoids} \\
+$\Int_\sel(X)$ & the execution of the selection $\sel$: the nonempty
+  families with a matching that connects them &
+  Def.~\ref{def:two-groupoids} \\
+$\Int_{m,O}(X)$ & $\Int_{(m, \Req(O))}(X)$: the interactions accepted on
+  $|m|$ relative to $O$, with stage marks & Sec.~\ref{staging:sec:three} \\
+$\Merge$; $\eta_Y$ & merging the two stages of one configuration,
+  $\Econf_{\sel'}(\Econf_\sel(Y)) \to \Econf_{\sel \cdot \sel'}(Y)$; the
+  isomorphism $Y \to \Econf_{(0, \emptyset)}(Y)$ &
+  Thm.~\ref{thm:one-configuration} \\
+$\Union$; $\mathrm{Cut}$ & the union of a family of executions; its
+  quasi-inverse, which cuts along the connected components &
+  Thm.~\ref{thm:families} \\
+$\Gamma[\delta]$; $s_v$; $\sigma$ & the gluing of the families $\delta_v$,
+  each with a solvable matching, at the elements $v$ of $\Gamma$, with its
+  inner and outer pairs; the morphism $\res(\delta_v) \to p(y_v)$ that
+  attaches $\delta_v$; the map of the positions outside the inner pairs
+  onto those of $\Gamma$ & Def.~\ref{def:gluing} \\
+$(v, u)$; $((v, u), q)$ & the element of the gluing for an element $u$ of
+  $\delta_v$; a position of it & Def.~\ref{def:gluing} \\
+$\Expand$ & expansion, which replaces each instance that carries an
+  execution of the first stage by that execution, with its links, and
+  marks the links of the second stage beyond those of the first &
+  Def.~\ref{def:expand}, Thm.~\ref{thm:staging} \\
+$D$; $\Delta|_D$ & a first-stage component, a class of instances under
+  paths of pairs of the first stage, those marked at most $\selm$;
+  $\Delta$ restricted to it & Def.~\ref{def:expand} \\
+$\Collapse$ & collapse, which makes each first-stage component one instance
+  & Def.~\ref{def:expand} \\
+$\iota_Y$ & the lone instances $Y \to \Int_\sel(Y)$, an equivalence when
+  $Y$ is \emph{inert} for $\sel$ & Lem.~\ref{staging:lem:lone} \\
+$H$; $W$; $T$ & the private symbols of a module, the others being
+  \emph{public}; a context, a programme free of $H$; a plain context, a
+  plain programme with no private literal, \emph{narrow} for $P$ when it
+  uses only terms and the public symbols of literals of $P$ &
+  Def.~\ref{def:contexts} \\
+\textup{(P1)}, \textup{(P2)} & the privacy of $Y$ relative to $X$ and $A$:
+  no label of $Y$ is a literal on $A$, and every label of $X$ on $A$
+  complementary to an obligation of $Y$ is complementary to one of $X$;
+  \textup{(P2)} \emph{on} $A \setminus B$ asks this of the labels of $X$
+  on $A \setminus B$ only & Sec.~\ref{staging:sec:programmes},
+  Prop.~\ref{prop:privacy} \\
+$\Theta$; $\selq''$ & forgetting the marks of expansion,
+  $\Int_{(B, \selr_2)}(\Int_{(A, \selr_1)}(X)) \to
+  \Int_{(A \cup B, \selq'')}(X)$; the required types
+  $(\selr_1 \cap \Types_A) \cup (\selr_2 \cap \Types_B)$. A set of types
+  $L$ is \emph{covering} on $H$ relative to $\selr$ when every two
+  complementary types of $L$ on $H$ include one in $\selr$ &
+  Sec.~\ref{sec:staging-theorem}, Thm.~\ref{thm:staging} \\
+$E_0$ & in the necessity proofs, the configuration on no position to
+  which a configuration on two positions contracts & Thm.~\ref{thm:staging}
+  \\
+\textup{(L1)}, \textup{(L2)}, \textup{(3)}--\textup{(5)} & the laws:
+  staging, the module law, contextual staging, independent parts,
+  idempotence and commutativity & Cor.~\ref{cor:laws} \\
+$\Expand_{\sel, \sel'}$; $\iota$; $\Expand^{X_A}_{B,B'}$ & the expansion
+  $\Int_{\sel'}(\Int_\sel(X)) \to \Int_{\sel \cdot \sel'}(X)$; the
+  equivalence $X \to \Int_{(0, \emptyset)}(X)$; the expansion at the
+  programme $X_A$ & Prop.~\ref{prop:coherence} \\
+$E_k$; $\delta_k$ & in examples, the list $[\sy e^+, \dots, \sy e^+]$ of
+  $k$ expressions; the directed cycle of $k$ instances of
+  $[\sy b^+, \sy b^-, \sy e^+]$, whose plain residual is $E_k$ &
+  Ex.~\ref{ex:symmetry}, Ex.~\ref{ex:executing-twice} \\
+$X \cxs{H} Y$; $X \cxc{H} Y$; $X \simeq^H_\mu Y$ & $(X + W)_{\Sym}$ and
+  $(Y + W)_{\Sym}$ have the same residuals, counts, weights, for every $W$
+  free of $H$ & Def.~\ref{def:ctx-equiv} \\
+$\simeq^H_\bullet$ & any of the three & Thm.~\ref{thm:algebra} \\
+$X \aps Y$; $X \apc Y$ & for skeletal presentations with trivial groups,
+  after removing expressions of their supports inert for $H$: the same
+  obligations, and every labelled list of each a variant of one of the
+  other; the same obligations, and a bijection of indices that carries
+  each labelled list to a variant & Def.~\ref{def:ctx-equiv} \\
+$(\mathbb{N}^{\Sym}, +, 0)$ & the monoid of the multiplicities, which acts
+  on groupoids over $\Rk$ by $m \mapsto \Int_{(m, \selr)}$ &
+  Thm.~\ref{thm:multiplicities} \\
+$U_m$; $\Theta_{A,B}$ & forgetting stage marks,
+  $\Int_{(m, \selr)}(X) \to \Int_{(|m|, \selr)}(X)$; the map $\Theta$ with
+  $\selr_1 = \selr_2 = \selr$, which is $U_{1_A + 1_B} \circ \Expand$ &
+  Sec.~\ref{sec:multiplicities}, Cor.~\ref{cor:forgetting-colours} \\
+$\Rk^L$, generic & $\Rk^L$ over $\Rk$ by its inclusion, with every weight
+  and degree $1$, to which every groupoid over $\Rk^L$ maps by its functor
+  & Sec.~\ref{sec:multiplicities} \\
+$N_m(\Delta)$; $\fr(\Delta)$; $\mu_Y(C, d)$ & the number of choices of
+  stage marks on $\Delta$ for $m$; the free links of $\Delta$ on
+  $A \cap B$; the sum of the groupoid weights of the classes of $Y$ over $C$
+  of degree $d$ & Sec.~\ref{sec:multiplicities} \\
+$\mathcal{T}(X)$; $\Lambda$ & the groupoid of the pairs $(\Delta, \Lambda)$;
+  the links on $A \cap B$ formed in the second stage &
+  Cor.~\ref{cor:two-stages} \\
+$\Fact(\Delta)$ & the groupoid of the factorisations of $\Delta$, the pairs
+  $(\Gamma, \xi)$ with $\xi \colon \Theta_{A,B}(\Gamma) \to \Delta$ &
+  Cor.~\ref{cor:factorisation} \\
+$\approx$ & in the witness without principal residuals, the least
+  equivalence on terms respected by pairing with
+  $\sy g(t, t') \approx \sy g(t', t)$ & Prop.~\ref{prop:staging-witnesses}
+  \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Execution is a polynomial functor}
+  (Section~\ref{sec:polynomial})} \\
+\addlinespace[2pt]
+$I$, $J$; $p_X \colon X \to I$ & groupoids; a groupoid over $I$ &
+  Def.~\ref{def:over} \\
+$(G, a)$ over $I$ & a map over $I$: a functor $G$ with a natural
+  isomorphism $a \colon p_X \Rightarrow p_Y \circ G$; an equivalence over
+  $I$ when $G$ is an equivalence & Def.~\ref{def:over} \\
+$F$; $F' \circ F$ & a polynomial
+  $I \leftarrow \Lf \rightarrow \Sh \rightarrow J$; the substitution of
+  $F$ into $F'$ & Def.~\ref{def:polynomial}, Def.~\ref{def:substitution}
+  \\
+$\Sh$; $\Lf$; $\Lf_b$ & the groupoids of shapes and of leaves; the leaves
+  of the shape $b$ & Def.~\ref{def:polynomial} \\
+$\polin$; $\polsh$; $\polout$ & the input of a leaf; the shape of a leaf, a
+  finite covering; the output of a shape & Def.~\ref{def:polynomial} \\
+$b$; $u$ & a shape; a leaf & Def.~\ref{def:polynomial} \\
+$\beta$; $\beta_u$; $\beta_*$ & a morphism of shapes; its lift at the leaf
+  $u$, $u \to \beta_* u$; the bijection of leaves & Def.~\ref{def:polynomial}
+  \\
+$\Ext_F(X)$; $(b, x)$; $\omega_u$ & the extension; its objects, with
+  $x = (x_u, \omega_u)_{u \in \Lf_b}$; the frames
+  $\omega_u \colon \polin(u) \to p(x_u)$ & Def.~\ref{def:extension} \\
+$(\beta, \xi)$; $(\dagger)$ & a morphism of the extension; the condition
+  that its components respect the frames & Def.~\ref{def:extension} \\
+$\eta_F$ & the equivalence $\Sh \to \Ext_F(I)$ that fills each leaf with
+  its input & Lem.~\ref{lem:extension} \\
+$M$; $(b', b, \psi)$; $\zeta$ & the shapes $\Ext_{F'}(\Sh)$ of $F' \circ F$;
+  a shape $b'$ with shapes $b_v$ and isomorphisms
+  $\psi_v \colon \polin'(v) \to \polout(b_v)$; a morphism of $M$ &
+  Def.~\ref{def:substitution} \\
+$(\alpha, \hat\alpha, a^{\mathrm{out}})$; $\alpha_X$ & a cartesian morphism
+  of polynomials, with $\hat\alpha$ bijective on the leaves of each shape
+  and keeping inputs, and $a^{\mathrm{out}}$ comparing outputs; the map
+  that it induces at $X$ & Def.~\ref{def:cartesian} \\
+$\Rc$, generic; $K_v$ & the generic programme, $\Rc$ over itself by the
+  identity; the labelled list at an instance $v$ of an interaction over it.
+  The \emph{lone instance} of $x$ has one instance and no link &
+  Sec.~\ref{sec:polynomial-execution} \\
+$\Sh_{m,O}$; $\Lf_{m,O}$; $(\phi, g)_v$ & the shapes, the interactions over
+  the generic programme accepted on $|m|$ relative to $O$, with stage
+  marks; their leaves, the pairs $(\Gamma, v)$; a morphism of leaves &
+  Def.~\ref{def:polynomial-execution} \\
+$\Pol_{m,O}$; $\Pol_{m,O}(X)$; $\Pol_{A,O}$ & the polynomial of execution
+  with the multiplicity $m$ relative to $O$; its extension at $X$;
+  $\Pol_{1_A, O}$, with the shapes $\Sh_{A,O}$ &
+  Def.~\ref{def:polynomial-execution} \\
+$\Pol^{\cp}_A$; $O_{\cp}$ & $\Pol_{A, O_{\cp}}$; the literals $f^+(x)$ and
+  $f^-(x)$, for all symbols $f$ & Def.~\ref{def:polynomial-execution} \\
+$\Phi^m_X$; $\Phi_X$; $\omega_*\Gamma$ & the equivalence
+  $\Pol_{m,O}(X) \to \Int_{m,O}(X)$; $\Phi^{1_A}_X$; $\Gamma$ with its links
+  moved along the frames & Thm.~\ref{thm:representation} \\
+$\Pol_m$, $\Pol_A$; $\Sh_m$; $M_{m,m'}$ & $\Pol_{m,O}$ and $\Pol_{A,O}$ for
+  a fixed $O$; the shapes of $\Pol_m$;
+  the shapes $\Pol_{m'}(\Sh_m)$ of $\Pol_{m'} \circ \Pol_m$, the triples
+  $(\Gamma, \delta, \psi)$ & Sec.~\ref{sec:substitution} \\
+$\varepsilon$; $\hat\varepsilon$; $\varepsilon_{m,m'}$ & the expansion of
+  shapes $M_{m,m'} \to \Sh_{m+m'}$; on leaves; the expansion morphism
+  $\Pol_{m'} \circ \Pol_m \to \Pol_{m+m'}$ &
+  Def.~\ref{def:expansion-morphism} \\
+$\Theta^{m,m'}_X$ & the map $\Pol_{m'}(\Pol_m(X)) \to \Pol_{m+m'}(X)$ that
+  it induces & Def.~\ref{def:expansion-morphism} \\
+$|\mathcal{G}|$; $|\mathcal{G}|_w$ & for a groupoid with degrees that is
+  \emph{finite in each degree}, its cardinality
+  $\sum_a z^{n(a)}/|\Aut(a)|$; with weights,
+  $\sum_a w(a)\, z^{n(a)}/|\Aut(a)|$ & Sec.~\ref{polynomial:cardinality}
+  \\
+$\pi^{-1}(c)$; $\mathcal{A}$, $\mathcal{C}$ & the fibre of a functor
+  $\pi \colon \mathcal{A} \to \mathcal{C}$ over $c$; groupoids, in the
+  lemma and the example before it & Sec.~\ref{polynomial:cardinality},
+  Lem.~\ref{lem:fibred-cardinality} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{What a context can see}
+  (Section~\ref{sec:context})} \\
+\addlinespace[2pt]
+$c_m$ & the cycle of $m$ instances of $[\sy c^+, \sy c^-]$ &
+  Ex.~\ref{ex:abstract-group} \\
+$\Res(X)$ & the residuals of $X$, its labelled lists $p(x)$ up to variants
+  & Def.~\ref{def:readings} \\
+$\#(X)$ & the counts: at each labelled configuration $K$, the number of
+  classes of objects $x$ with $p(x) \var K$; \emph{refined by degree}, for
+  each degree & Def.~\ref{def:readings} \\
+$\mu(X)$; $z$ & the weights, the series of the groupoid weights
+  $w(x)/|\Aut(x)|$ of the classes; the variable that marks degrees &
+  Def.~\ref{def:readings} \\
+$x_\kappa$ & an object of the class $\kappa$ & Def.~\ref{def:readings} \\
+$\Lambda X$; $[z^n K]$; $C(g)$; $g^{\Aut(x)}$ & the inertia groupoid, of
+  the pairs of an object and an automorphism; the coefficient at $z^n K$;
+  the centraliser of $g$; its conjugacy class & Sec.~\ref{sec:observations}
+  \\
+$r(X_A) = C_1 + \dots + C_n$ & in examples: $X_A$ has one class for each
+  configuration listed, with that configuration as its plain residual;
+  $r(X_A) = \zs$: it has no class & Sec.~\ref{sec:observations} \\
+$Y$; $\mathcal{E}$ & a skeletal presentation of $X_A$, whose instances in
+  an interaction over $Y + W$ are the \emph{residual instances}; expansion,
+  the equivalence $\Int_B(Y + W) \to \Int_{A \cup B}(X + W)$ &
+  Sec.~\ref{sec:forgetting} \\
+$q$; $\St(K)$, $\Dir(K)$ & the comparison of classes over $Y^\flat + W$
+  and over $X + W$; the staged and the direct classes over $K$ &
+  Sec.~\ref{sec:forgetting} \\
+$\Gamma^\alpha$; $\alpha_v$ & the reattachment of $\Gamma$; the
+  automorphisms of the $\delta_{\kappa(v)}$, at its residual instances $v$,
+  that move its links & Def.~\ref{def:rigidity} \\
+$\rigex$; $\rigpub{A}{B}$ & every reattachment of $\Gamma$ is isomorphic
+  to $\Gamma$; every automorphism of each $\delta_\kappa$ fixes the
+  positions whose labels are literals on $B \setminus A$ &
+  Def.~\ref{def:rigidity} \\
+$\opp{e}$ & the literal $e$ with its sign changed &
+  Sec.~\ref{sec:forgetting} \\
+$G$, $S$; $\mathcal{O}$; $\mathrm{Stab}$ & a finite group acting on a
+  finite set; an orbit; the stabiliser of a point & Sec.~\ref{sec:weights}
+  \\
+$Z^{J'}$; $t_j$ & $Z$ with the groups $G_j$, $j \in J'$, made trivial and
+  their weights divided by $|G_j|$; the index counts, the number of
+  instances of $j$ & Sec.~\ref{sec:weights} \\
+$Z'$ & $(L, O, (w_j / |G_j|)_j, 1)$: the groups made weights &
+  Sec.~\ref{sec:weights} \\
+$\varpi(\delta)$; $f$ & a weight given to each class $\delta$; a function
+  of the order of its group, with $f(1) = 1$, as in
+  $\varpi(\delta) = w(\delta)\, f(|\Aut(\delta)|)$ &
+  Prop.~\ref{prop:weights-forced} \\
+$T \perp^{\mathrm{fin}} P$; $T \perp^1 P$; $T \perp^{\mathrm{roots}} P$ &
+  the tests of $P$ by $T$, on counts: $(T + P)^\gamma_A$ has finitely many
+  classes; exactly one; exactly one, whose plain residual is a variant of
+  the roots. On sets, the first two count plain residuals up to variants
+  instead of classes, and the third asks that the roots be the only plain
+  residual & Def.~\ref{def:tests} \\
+$\operatorname{roots}(T + P)$ & the configuration of the plain terms of
+  the clauses, renamed apart & Def.~\ref{def:tests} \\
+$\Mon$; $\Ord$; $\hat u$; $u_{>p}$ & a commutative monoid; a finite order;
+  the transform of $u \colon \Ord \to \Mon$, $\hat u(p) = \sum_{q \ge p}
+  u(q)$; the sum above $p$ & Sec.~\ref{sec:masking} \\
+$N(u)$; $w \dle v$ & the normal form, $u$ with every \emph{masked} point
+  set to $0$; $w$ is $v$ with some values set to $0$. A monoid may be
+  \emph{cancellative up to absorption} & Def.~\ref{def:masked} \\
+$\pord$; $\Der(p)$; $\src(d)$; $c(d)$ & in a derivation system, the strict
+  order on patterns; the derivations of $p$; the multiset of the sources
+  of $d$; its coefficient & Def.~\ref{context:def-derivations} \\
+$d \circ_q e$; $w_u(d)$; $\hat u(p)$ & the substitution of $e$ in $d$ at
+  the source $q$; $c(d) \prod_{q \in \src(d)} u(q)$; $u(p)$ plus the
+  weights of the derivations of $p$. A function $u$ is \emph{locally
+  finite} when finitely many derivations of each pattern have a positive
+  weight & Def.~\ref{context:def-derivations} \\
+$\mathcal{A}$; $\Phi(u)$ & a set of monomials $\alpha$, closed under
+  substitution; the observable $\sum_\alpha c(\alpha) \prod_q u(q)$ &
+  Lem.~\ref{lem:rerouting} \\
+$X \simeq^{H,\cp}_\mu Y$; $Z$, $V$ & $(X + W)^{\cp}_{\Sym}$ and
+  $(Y + W)^{\cp}_{\Sym}$ have the same weights for every $W$ free of $H$;
+  skeletal presentations of $X^{\cp}_H$ and $Y^{\cp}_H$ &
+  Sec.~\ref{sec:full-weights} \\
+$K^{\mathrm{v}}$; $Z^{\mathrm{v}}$ & $K$ with its values as labels; $Z$
+  with each $p(z)$ so replaced and its values added to its obligations.
+  The series $\mu(Z^{\mathrm{v}})$ is that of $Z$ \emph{with labels
+  forgotten} & Sec.~\ref{sec:full-weights} \\
+$(n, K)$; $\Pat_u$; $u_Z$ & a pattern, a degree and a configuration of
+  literals, ordered by $\pord$; the programme with one index for each
+  pattern, of weight $u(n, K)$; the residual series of $Z$, read on
+  $\mu(Z^{\mathrm{v}})$ & Def.~\ref{context:def-patterns} \\
+$W_K$; $m_{f,s}(t)$; $\varepsilon_+$, $\varepsilon_-$; $M(K)$ & the probe,
+  one clause $[f^{\bar s}(x), m_{f,s}(x)]$ for each symbol and sign of a
+  literal of $K$; the marker $f(\varepsilon_s, t)$; the terms $\nil$ and
+  $(\nil, \nil)$; the labelled list of the markers of $K$ &
+  Sec.~\ref{sec:full-weights} \\
+$R_X$; $\mu_\star(Z)$; $Z^{\mathrm{pv}}$ & under structural maximality,
+  with $Z$ and $V$ presenting $X_H$ and $Y_H$: the literals not on $H$
+  required by $\ob(X)$, the labels of the \emph{starred} public positions;
+  $\mu(Z)$ with each labelled configuration replaced by its class, a label
+  in $R_X$ going to any label in $R_X$; $Z$ with the label of each public
+  position replaced by its value. $Z$ is \emph{saturated} when every public
+  position is starred & Sec.~\ref{sec:full-weights},
+  Prop.~\ref{context:prop-sm-weights} \\
+$\psi$; $F_X(n, K)$ & a frame of $x$ by $K$, a morphism
+  $K \to p(x)$ of $\Rc$; the framed fibre, the classes of the pairs
+  $(x, \psi)$ with $x$ of degree $n$ & Def.~\ref{def:character} \\
+$\chi_X(n, K; y)$; $\chi_X(K; y)$ & the number of elements of $F_X(n, K)$
+  that $y \in \Aut_{\Rc}(K)$ fixes; the series of these numbers in $z$; the
+  character $\chi_X$ & Def.~\ref{def:character} \\
+$H$, $H'$; $\mathcal{C}$ & subgroups of a finite group $G$, Gassmann
+  equivalent when they meet every conjugacy class $\mathcal{C}$ of $G$ in
+  as many elements & Sec.~\ref{sec:characters} \\
+$H_\kappa$; $C(y)$; $y^{\Aut_{\Rc}(K)}$ & the framed image of the group of
+  $\kappa$; the centraliser of $y$; its conjugacy class &
+  Lem.~\ref{lem:cosets} \\
+$c = (u_1, \dots, u_l)$; $|c|$; $\mathrm{hol}_c(\beta)$ & a cycle of
+  $\beta_*$ on the leaves; its length $l$; its holonomy &
+  Sec.~\ref{sec:characters} \\
+$f(z^l)$ & the series $f$ with $z^l$ in place of $z$ &
+  Sec.~\ref{sec:characters} \\
+$\Lambda_{K,y}(X)$ & the twisted inertia groupoid, of the triples
+  $(x, \psi, g)$ with $p(g)\, \psi = \psi y$ & Sec.~\ref{sec:characters} \\
+$\rho$ & a homomorphism from a group $G$ to $\Aut_{\Rc}(L)$ or to
+  $\mathfrak{S}_d$ & Cor.~\ref{thm:gassmann} \\
+$L_d$; $\mathfrak{S}_d$; $X^\rho$ & $d$ expressions
+  $\sy e^+(\sy a)$; the permutations of $d$ positions; $L_d$ with the
+  group $G$ acting through $\rho$ & Ex.~\ref{ex:sixteen} \\
+$\lambda$; $a_l$; $W^\lambda$; $M_l$; $R_\lambda$; $\mathrm{Rot}_\lambda$
+  & a partition of $d$; the number of its parts equal to $l$; the wheel, a
+  plain context; its clause for $l$; the labelled list over which the
+  wheel's classes are counted; the rotations of the cycles &
+  Thm.~\ref{thm:wheels}, App.~\ref{context:app-wheels} \\
+$X \simeq^{H,\cp}_\# Y$; $\chi_{Z^{\mathrm{v}}}$ & $(X + W)^{\cp}_{\Sym}$
+  and $(Y + W)^{\cp}_{\Sym}$ have the same counts, refined by degree, for
+  every $W$ free of $H$; the character of $Z$ with labels forgotten. A
+  \emph{one-sided literal family} has literal values, of one sign for each
+  symbol & Sec.~\ref{sec:full-abstraction} \\
+$T^{K,C}$ & the probe: one clause, the literals of $K$ with their signs
+  changed, each beside a term $\sy m(t)$, with a cyclic group $C$ of
+  automorphisms of $K$ & Sec.~\ref{sec:full-abstraction} \\
+$\approx$ & a fully abstract equivalence of programmes, which is sought &
+  Sec.~\ref{sec:needs} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Plain residuals and their limits}
+  (Section~\ref{sec:plain})} \\
+\addlinespace[2pt]
+$K$; $G$ & the stuck list $[\sy c^-, \sy c^+, \sy c^+, \sy e^+]$; the list
+  $[\sy b^+, \sy b'^+]$, whose literals have no partner &
+  Sec.~\ref{sec:mechanisms}, Ex.~\ref{ex:tripleA}, Lem.~\ref{lem:stuck} \\
+$\mathcal{A}$; $\mathcal{A}^*$ & the triple
+  $([\sy c^-], [\sy c^+] + [\sy c^-], G)$, whose two bracketings differ; the
+  triple $([\sy c^-, \sy d], [\sy c^+] + [\sy c^-], G)$, in which sealing
+  the middle part with stubs loses the plain residual $[\sy d]$ &
+  Ex.~\ref{ex:tripleA}, Sec.~\ref{plain:limits} \\
+$R$ & a plain programme: the third part of $\mathcal{A}$; the plain
+  representation $r(P^{\cp}_H)$; a plain representation in the lower bounds
+  & Ex.~\ref{ex:tripleA}, Thm.~\ref{thm:plain-private},
+  Prop.~\ref{prop:LB} \\
+$\St$; $\Dir$ & the staged and the direct executions,
+  $r((Q + r(P^\gamma_A))^\gamma_B)$ and $r((Q + P)^\gamma_B)$; a staging
+  is \emph{faithful} on sets or on counts when they have the same
+  residuals or counts & Def.~\ref{def:staging} \\
+$\St(C)$; $\Dir(C)$ & their classes over the configuration $C$ &
+  Sec.~\ref{sec:problem} \\
+$\theta_\kappa$; $r_\kappa$ & a principal unifier of the equations of
+  $\delta_\kappa$; its clause $r(\delta_\kappa)$ of $r(P^\gamma_A)$ &
+  Sec.~\ref{plain:staging} \\
+\cond{separated}, \cond{keeps partners}, \cond{finds partners},
+  \cond{rigid}, \cond{private} & the conditions on a staging: no literal of
+  $P$ on $A$ has partners in both $P$ and $Q$; an unlinked expression on
+  $B$ with a partner in $Q$ keeps one as a value; a literal of $Q$ on $B$
+  with a partner in $P$ and none in $Q$ has one in $r(P^\gamma_A)$; every
+  automorphism of a class used in the second stage fixes its unlinked
+  occurrences; $Q$ has no literal on $A$ & Def.~\ref{def:conditions} \\
+$\varepsilon$ & a staged interaction, over $Q + r(P_A)$ &
+  Prop.~\ref{prop:inclusion}, Def.~\ref{def:expansion} \\
+$\Stub(S)$; $g$ & the stubs $[e, g^+, g^+, g^-]$ of the expressions $e$
+  of $S$; their fresh symbol; $\Stub(P)$ stubs the public literals of $P$
+  & Sec.~\ref{plain:representations} \\
+$X^\circ$ & $X$ with its labels as its only obligations &
+  Sec.~\ref{plain:representations} \\
+$P^{\mathrm{lab}}$; $P^{\mathrm{stub}}$ & $((P_H)^\flat)^\circ + \Stub(P)$;
+  $r(P_H) + \Stub(P)$ & Thm.~\ref{thm:B2} \\
+$\lambda = (\ell, m)$; $\Lambda$ & a link of $P$, a pair of complementary
+  literals, \emph{public} when its symbol is, \emph{live} when a class of
+  $P_{\Sym}$ links them; the literals of $P$ reached from $\ell$ and $m$
+  through partners & Def.~\ref{def:executed-links} \\
+$P^\lambda$; $h$ & $P$ with the symbols of $\Lambda$ replaced by $h$; a
+  fresh private symbol & Def.~\ref{def:executed-links} \\
+$P^{\lambda,\mathrm{stub}}$; $P^{\lambda,\mathrm{lab}}$ &
+  $r((P^\lambda)_{\Sym}) + \Stub(P)$; $(P^\lambda)_{H \cup \{h\}}$ with its
+  groups forgotten, and its labels and the public literals of $P$ as its
+  obligations & Def.~\ref{def:executed-links} \\
+$I$; $I(P)$ & a representation scheme; the representation of $P$ &
+  Sec.~\ref{plain:representations}, Def.~\ref{def:executed-links} \\
+$m'$, $\ell'$; $\ell_\delta$, $m_\delta$ & the probes: $m'$ a fresh copy
+  of an instance of $m$ complementary to $\ell$, and, for a class $\delta$
+  that links $\lambda$, $m'$ and $\ell'$ fresh copies of
+  $\opp{\ell_\delta}$ and $\opp{m_\delta}$; the values at the ends of
+  $\lambda$ in $\delta$ & Thm.~\ref{thm:C0}, Lem.~\ref{lem:probes} \\
+$P^{\mathrm{int}}$ & a module whose plain residual a private link
+  instantiates & Sec.~\ref{sec:variables} \\
+$P^{\lambda,\cp}$ & $r((P^\lambda)^{\cp}_{H \cup \{h\}})$, the plain
+  representation of the sealed module under completeness &
+  Sec.~\ref{plain:limits} \\
+$\mathrm{Cap}(\delta)$; $\mathrm{Cap}^f(\delta)$ & the caps $[v']$, $v'$ a
+  fresh copy of $\opp{v}$, of the unlinked literal occurrences of $\delta$;
+  the marked caps $[v', f_o]$ & Sec.~\ref{plain:limits} \\
+$c$; $f$ & in the caps theorem, the symbol of $\lambda$; a fresh constant
+  & Thm.~\ref{thm:caps} \\
+$P^{\mathrm{sym}}$ & the module $[\sy b^+, \sy b^-, \sy e^+]$, with
+  $\sy b$ private & Sec.~\ref{sec:symmetric} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Stellar resolution and structural maximality}
+  (Section~\ref{sec:sources})} \\
+\addlinespace[2pt]
+$\Progsub$ & the category of the programmes and their inclusions, up to
+  isomorphism the inclusions $X \to X + W$ & Sec.~\ref{sec:not-functor} \\
+$\Expand(\varepsilon)$; $\pz \Expand$ & plain expansion; the map that it
+  induces on classes & Def.~\ref{def:expansion},
+  Thm.~\ref{thm:surjection} \\
+\cond{in pieces}, \cond{variables separated} & conditions on the clauses
+  and the variables of $P$ & Cor.~\ref{cor:ground},
+  Sec.~\ref{sec:maximality} \\
+\cond{keeps partners in plain residuals} & the condition of staging by
+  symbols & Prop.~\ref{prop:symbols} \\
+$\mathrm{CA}_A$; $\sy k$; $\mathrm{pr}$; $\mathrm{ef}_A(X)$;
+  $\mathrm{CA}_\Lambda$ & the catch-alls $[f^s(x), \sy k]$ on $A$; their
+  fresh constant; the projection, which drops the classes whose plain
+  residual contains $\sy k$; the explicit form of $X$ on $A$; the
+  catch-alls $[e, \sy k]$ of the literals $e$ of $\Lambda$ &
+  App.~\ref{app:proofs-sources}, Prop.~\ref{prop:explicit-forms} \\
+$\mathcal{A}'$ & the triple $(T, P, \zs)$, with $P$ and $T$ as in
+  Example~\ref{ex:competition}(1), with four classes in its left
+  bracketing and two in its right &
+  Sec.~\ref{sec:related-ig} \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\addlinespace[2pt]
+$\delta \sqsubseteq \delta'$ & ES2022's order of extension on diagrams &
+  Sec.~\ref{sources:saturation} \\
+$\mathrm{AEx}$ & the execution of Eng's thesis, which counts classes &
+  Sec.~\ref{sec:observations} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Conclusion and open problems}
+  (Section~\ref{sec:conclusion})} \\
+\addlinespace[2pt]
+$K$; $V_4$; $C_2$ & the list $L_4$ of Example~\ref{ex:sixteen}; the
+  identity and the three products of two disjoint transpositions; the
+  group $\{1, (1\,2)(3\,4)\}$ & Sec.~\ref{conclusion:minimality} \\
+$L^{(m)}$; $p$ & $L$ repeated $m$ times; a prime &
+  Sec.~\ref{conclusion:minimality},
+  Thm.~\ref{conclusion:p-subgroups} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{The appendices}} \\
+\addlinespace[2pt]
+$(\bar v, v, u)$; $\chi_\Gamma$ & a leaf of three stages; the renaming of
+  instances between the two bracketings & App.~\ref{staging:app:coherence}
+  \\
+$\mathcal{M}$; $\Lambda(\Gamma)$; $F(\Gamma, \xi)$ & the stage marks
+  allowed on $\Delta$; the links on $A \cap B$ formed in the second stage
+  of $\Gamma$; their image under $\xi$, a subset of $\fr(\Delta)$ &
+  App.~\ref{staging:app:multiplicities} \\
+$\Gad(X)$; $N_C$, $M_C$; $V_C$; $h_C$ & the gadget: the stubs of the
+  support, with the lists $N_C$ and $M_C$ for each labelled list $C$ whose
+  values are not all renamings of its labels; the list of the values of
+  every other $C$; the fresh symbol of $C$ & Prop.~\ref{prop:gadget} \\
+$\Pi_X$; $V_C$, $E_C$; $\operatorname{rk} C$; $N(C)$ & the partner graph
+  of the private positions; the numbers of vertices and of edges of a
+  component $C$; its rank $E_C - V_C + 1$; its public expressions &
+  Def.~\ref{def:one-partner} \\
+$\Omega$; $\pi_k$; $\mathrm{tr}_m(n)$; $u_m(n)$ & an $m$-set; its
+  permutations; the number of transitive $m$-sets on $\{1, \dots, n\}$;
+  $\mathrm{tr}_m(n)/n!$ & Def.~\ref{def:one-partner} \\
+$N^{\Omega}$; $N^n$ & the ground list with the positions $\Omega \times R$;
+  $N$ repeated $n$ times & Def.~\ref{def:one-partner} \\
+$T_X$ & the programme of the covers of the partner graph &
+  Prop.~\ref{prop:covers} \\
+$W_{\mathrm{cap}}$; $\sy m_f$, $\bar{\sy m}_f$ & the capping context on a
+  finite set of symbols $F$, whose clauses are \emph{caps}, their literals
+  \emph{ports} and their terms \emph{markers}; the marker symbols &
+  App.~\ref{one-partner:ground} \\
+$M$; $\mathrm{cap}_M(L)$; $c_L$; $S_n(Z)$ & a self-matching of $L$; the
+  residual of $L$ with $M$ linked and the rest capped; the number of
+  literal positions of $L$; the sum of $(w_j/|G_j|)\, L_j$ over the indices
+  of degree $n$. A class has a \emph{$Z$-degree}, its degree less its caps
+  & Lem.~\ref{lem:capping} \\
+$\Gamma/S$; $N(S)$ & the quotient by a group $S$ of automorphisms; the
+  normaliser of $S$ & Lem.~\ref{one-partner:quotient} \\
+$\alpha$; $\Gamma^\alpha$; $t_c$; $\tilde g$, $\beta_g$ & a voltage, with
+  values in $\mathbb{Z}/m$, and its net voltage along walks; the cyclic
+  cover; the shifts of its layers; the lift of an automorphism $g$, with
+  its correction $\beta_g$ & Lem.~\ref{one-partner:cyclic} \\
+$M$; $V(M)$, $E(M)$; $r(M)$; $n_{V,r}$; $S_r(z)$ & a minimal closed
+  connected interaction; its numbers of instances and of links; its rank;
+  the number of classes of such interactions with $V$ instances and rank
+  $r$; $\sum_n u_r(n)\, z^n$ & App.~\ref{one-partner:closed} \\
+$\beta_r(N)$; $a_r(n)$; $c_K$; $\nu_V$, $\xi_K$ & the Witt exponents; $n\,
+  u_r(n)$; $\sum_{V \mid K} \sum_{r \ge 1} n_{V,r}\, \beta_r(K/V)$, for
+  integers
+  $K$ and $V$; the differences of the $n_{V,0}$ and of the $c_K$ of two
+  programmes & App.~\ref{one-partner:weights},
+  Prop.~\ref{prop:weights-decide} \\
+$P$; $\mathcal{C}$, $\mathcal{B}$ & a nontrivial $p$-subgroup; the
+  voltages with values in $\mathbb{Z}/p$, and those of the form
+  $\lambda \mapsto \beta(w) - \beta(v)$ & App.~\ref{one-partner:groups} \\
+$\lit_A(O)$ & the literals of $O$ whose symbol lies in $A$; $O$ and $O'$
+  are \emph{equivalent on} $A$ when $\Req_A(O) = \Req_A(O')$ &
+  App.~\ref{app:obligations} \\
+$\Gr(t)$; $\Gr(S)$ & the ground instances of $t$; of the terms of $S$ &
+  Def.~\ref{def:instances} \\
+$\Max(M)$; $\Max_A(O)$ & most general expressions of $M$, one in each
+  class of variants; $\Max(\lit_A(O))$ & Def.~\ref{def:instances} \\
+$O_{f^s}$ & the arguments $t$ of the literals $f^s(t)$ of $O$ &
+  App.~\ref{sec:normal-forms} \\
+$t|_p$; $\epsilon$; $|p|$ & the subterm of $t$ at the node $p$, a word over
+  $\{1, 2\}$; the empty word; the depth of $p$ &
+  App.~\ref{sec:normal-forms} \\
+$\Hull(S)$; $\Hull_A(O)$; $\Basis_A(O)$ & the terms whose ground instances
+  are all instances of terms of $S$; the literals on $A$ whose partners all
+  lie in $\Req(O)$; $\Max(\Hull_A(O))$ & Def.~\ref{def:hull} \\
+$\mathrm{Tm}_h$; $\operatorname{dp}(x)$ & the terms of height $h$; the
+  least depth of a node of a term that holds $x$ &
+  App.~\ref{sec:finite-symbols} \\
+\end{longtable}
+\endgroup
