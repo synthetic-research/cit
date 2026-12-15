@@ -321,4 +321,642 @@ theorems of this section hold when contraction is not a partial function,
 as for contraction valued in formal combinations, is not settled here.
 \end{remark}
 
+% ---------------------------------------------------------------------------
+\subsection{Selections}\label{staging:sec:selections}
+% ---------------------------------------------------------------------------
+
+Which links may a stage form, and which positions must it link? Executing
+on a set of symbols $A$ relative to a set of expressions $O$ answers both:
+a link may join two complementary labels on $A$, and a position must be
+linked when its label is in $\Req_A(O)$. Two stages may answer differently,
+and then their order matters. Let $K := [\sy c^+, \sy c^-]$, labelled by
+itself, and execute it twice on $\sy c$: once relative to
+$O_1 := \emptyset$, which requires nothing, and once relative to
+$O_2 := \{\sy c^-\}$, which requires $\sy c^+$. Count the classes over
+$[\,]$ with one instance of $K$ in all.
+\begin{itemize}
+\item \emph{First relative to $O_1$, then relative to $O_2$.} The first
+  stage has the lone instance of $K$, with the residual $K$, and the
+  \emph{loop}, the instance of $K$ with its two positions linked, with the
+  residual $[\,]$. In the second stage $\sy c^+$ is required, so the
+  residual $K$ must be linked into a loop, and the residual $[\,]$ is
+  accepted alone. There are two classes over $[\,]$: the loop formed in the
+  first stage, and the loop formed in the second.
+\item \emph{First relative to $O_2$, then relative to $O_1$.} The first
+  stage must link $\sy c^+$, so it has only the loop, and the second stage
+  accepts its residual alone. There is one class over $[\,]$.
+\end{itemize}
+In the first order the second stage can form a link that the first stage
+could have formed; in the second it cannot, since the first stage required
+$\sy c^+$ and so linked every $\sy c^+$ it had. What a stage may link and
+what it must link, and how often a link can be formed in two stages, is
+recorded by a selection.
+
+\begin{definition}[Selections]\label{def:selection}
+A \emph{selection} $\sel = (\selm, \selq)$ of a contraction system consists
+of a number $\selm\{\ell, \ell'\} \in \mathbb{N}$ for every two
+complementary types $\ell$ and $\ell'$, the number of \emph{marks} of the
+pair, and a set $\selq \subseteq \Types$ of \emph{required} types. For a
+pair $\lambda$ of positions with complementary types $\ell$ and $\ell'$,
+$\selm(\lambda) := \selm\{\ell, \ell'\}$, and $\lambda$ has an \emph{end
+in} $\selq$ when $\ell \in \selq$ or $\ell' \in \selq$. The
+\emph{composite} of $\sel$ and $\sel' = (\selm', \selq')$, first $\sel$ and
+then $\sel'$, is
+\begin{leftdisplay}
+\sel \cdot \sel' &:= \bigl(\selm \oplus_{\selq} \selm',\
+  \selq \cup \selq'\bigr),\\
+(\selm \oplus_{\selq} \selm')\{\ell, \ell'\} &:= \selm\{\ell, \ell'\} +
+  [\ell, \ell' \notin \selq]\, \selm'\{\ell, \ell'\},
+\end{leftdisplay}
+where $[\ell, \ell' \notin \selq]$ is $1$ when neither $\ell$ nor $\ell'$
+is in $\selq$, and $0$ otherwise. For a set of symbols $A$ and a set of
+types $\selr$, the \emph{selection of $A$ relative to $\selr$} is
+\begin{leftdisplay}
+(A, \selr) := \bigl(\selm_A,\ \selr \cap \Types_A\bigr), \qquad
+\selm_A\{\ell, \ell'\} := [\sym(\ell) \in A].
+\end{leftdisplay}
+\end{definition}
+
+A pair with no mark cannot be linked, and a link on a pair with $k$ marks
+carries one of $k$ marks, which isomorphisms keep. A position whose type
+the first stage requires is linked in the first stage, so no link of the
+second stage has an end in $\selq$: this is why the composite adds the
+marks of $\sel'$ only to the pairs with no end in $\selq$. In stellar
+resolution the execution on $A$ relative to $O$ is the execution of the
+selection $(A, \Req(O))$ (Lemma~\ref{staging:lem:stellar-reading} below).
+
+Executing on $A$ and then on $B$ executes the symbols of $A \cap B$ twice.
+How often is each symbol executed? A multiplicity says it.
+
+\begin{definition}[Multiplicities]\label{def:multiplicities}
+A \emph{multiplicity} is a function $m \colon \Sym \to \mathbb{N}$, with
+the \emph{support} $|m| := \{ f : m_f \ge 1 \}$; multiplicities add
+pointwise, and $1_A$ is $1$ on a set of symbols $A$ and $0$ elsewhere. Fix
+a set of types $\selr$. A pair of complementary types, and a link whose
+ends have these types, is \emph{free} relative to $\selr$ when neither type
+is in $\selr$, and \emph{forced} otherwise. The \emph{selection of $m$
+relative to $\selr$} is
+\begin{leftdisplay}
+(m, \selr) := \bigl(\selm,\ \selr \cap \Types_{|m|}\bigr), \qquad
+\selm\{\ell, \ell'\} := \begin{cases} m_f & \text{if } \{\ell, \ell'\}
+  \text{ is free},\\ [f \in |m|] & \text{if it is forced}, \end{cases}
+\end{leftdisplay}
+where $f := \sym(\ell)$. In an execution for $(m, \selr)$
+(Definition~\ref{def:two-groupoids}), the marks of the links are their
+\emph{stage marks}: a free link on $f$ carries one of the marks
+$1, \dots, m_f$, and a forced link the one mark $1$.
+\end{definition}
+
+For a set of symbols, $(1_A, \selr) = (A, \selr)$: both give every pair the
+mark $[\sym(\ell) \in A]$. Since a forced link has one possible mark,
+stage marks amount to a mark on each free link. A pair of labels of a
+programme $X$ is forced relative to $\Req(\ob(X))$, since each of its
+labels is complementary to the other, an obligation of $X$; so
+multiplicities change nothing for a programme executed relative to its own
+obligations (Remark~\ref{rem:multiplicity-scope}).
+
+\begin{lemma}[Selections form a monoid]\label{lem:selection-monoid}
+\leavevmode
+\begin{enumerate}
+\item The selections form a monoid under composition, whose unit
+  $(0, \emptyset)$ has no mark and no required type.
+\item The monoid is not commutative.
+\item For every set of types $\selr$, $m \mapsto (m, \selr)$ is a monoid
+  map from the multiplicities under addition:
+  \begin{leftdisplay}
+  (m, \selr) \cdot (m', \selr) = (m + m', \selr), \qquad
+  (0, \selr) = (0, \emptyset).
+  \end{leftdisplay}
+  In particular $(A, \selr) \cdot (B, \selr) = (1_A + 1_B, \selr) =
+  (B, \selr) \cdot (A, \selr)$ for sets of symbols $A$ and $B$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The required types of a composite are a union, which is associative
+with the unit $\emptyset$. Both bracketings of $\sel_1$, $\sel_2$ and
+$\sel_3$ give a pair the marks
+$\selm_1 + [\text{no end in } \selq_1]\, \selm_2 + [\text{no end in }
+\selq_1 \cup \selq_2]\, \selm_3$, since the product of
+$[\text{no end in } \selq_1]$ and $[\text{no end in } \selq_2]$ is
+$[\text{no end in } \selq_1 \cup \selq_2]$; and $(0, \emptyset)$ adds no
+mark and requires nothing, on either side. (2) In stellar resolution, let
+$\sel_1 := (\{\sy c\}, \Req(O_1))$ and
+$\sel_2 := (\{\sy c\}, \Req(O_2))$, with $O_1 = \emptyset$ and
+$O_2 = \{\sy c^-\}$ as in the example above, so that $\sel_1$ requires
+nothing and $\sel_2$ requires $\sy c^+$. Then $\sel_1 \cdot \sel_2$ gives
+the pair $\{\sy c^+, \sy c^-\}$ the marks $1 + 1 = 2$, and
+$\sel_2 \cdot \sel_1$ gives it $1 + 0 = 1$. (3) Both sides require
+$\selr \cap \Types_{|m| \cup |m'|}$, as $|m + m'| = |m| \cup |m'|$. A free
+pair has no end in $\selr$, so it gets $m_f + m'_f$ marks on both sides. A
+forced pair on $f$ gets $1$ mark on the left if $f \in |m|$, since then its
+end in $\selr$ lies in $\selr \cap \Types_{|m|}$ and the second stage adds
+nothing; and $[f \in |m'|]$ marks if $f \notin |m|$. In both cases it gets
+$[f \in |m| \cup |m'|]$, as on the right. Finally $(0, \selr)$ has no mark
+and requires $\selr \cap \Types_{\emptyset} = \emptyset$.
+\end{proof}
+
+The two classes against one of the example are the two composites of (2):
+the loop with its link marked $1$ or $2$, against the loop with its link
+marked $1$ (Theorem~\ref{thm:one-configuration} below).
+
+% ---------------------------------------------------------------------------
+\subsection{Three theorems}\label{staging:sec:three}\label{sec:stages}
+% ---------------------------------------------------------------------------
+
+What is an execution in a contraction system? An interaction is a finite
+family of objects with a matching of the product of their configurations,
+and its residual is the contraction. One object with a matching is already
+the case of one configuration, and it carries the first theorem.
+
+\begin{definition}[The two groupoids of a selection]\label{def:two-groupoids}
+Let $\sel = (\selm, \selq)$ be a selection of a contraction system.
+\begin{enumerate}
+\item For a groupoid $Y$ over $\Rk$, the groupoid $\Econf_\sel(Y)$ has as
+  objects the triples $(y, N, c)$ of an object $y$ of $Y$, a solvable
+  matching $N$ of $C_y$ and \emph{marks}
+  $c(\lambda) \in \{1, \dots, \selm(\lambda)\}$ for the pairs
+  $\lambda \in N$, such that $N$ is \emph{complete}: every position of
+  $S_y$ whose type is in $\selq$ lies in a pair of $N$. A morphism
+  $g \colon (y, N, c) \to (y', N', c')$ is a morphism $g \colon y \to y'$
+  of $Y$ with $p(g) N = N'$ and $c'(p(g)\lambda) = c(\lambda)$ for
+  $\lambda \in N$. The \emph{residual} is
+  \begin{leftdisplay}
+  \res(y, N, c) := \bigl(S_y \setminus \textstyle\bigcup N,\ C_y/N\bigr),
+  \qquad \res(g) := p(g)|,
+  \end{leftdisplay}
+  and $(y, N, c)$ has the weight and the degree of $y$.
+\item For a groupoid $X$ over $\Rk$, the groupoid $\Fam(X)$ has as objects
+  the families $(x_v)_{v \in V}$ of objects of $X$ indexed by finite sets
+  $V$, the empty family included, and as morphisms
+  $(x_v)_{v \in V} \to (x'_{v'})_{v' \in V'}$ the pairs $(\phi, g)$ of a
+  bijection $\phi \colon V \to V'$ and morphisms
+  $g_v \colon x_v \to x'_{\phi(v)}$, composed as in
+  Definition~\ref{def:iso}. It lies over $\Rk$ by the product: the family
+  has the positions $(v, r)$, for $r \in S_{x_v}$, and the configuration
+  $\prod_v C_{x_v}$, and $(\phi, g)$ has the bijection
+  $(v, r) \mapsto (\phi(v), p(g_v)(r))$. Its weight is $\prod_v w(x_v)$,
+  with $0 \cdot \infty = 0$ and the empty product $1$, and its degree is
+  $\sum_v n(x_v)$.
+\item The \emph{execution} $\Int_\sel(X)$ is the full subgroupoid of
+  $\Econf_\sel(\Fam(X))$ on the objects $((x_v)_{v \in V}, N, c)$ with $V$
+  nonempty and \emph{connected} by $N$: every two elements of $V$ are
+  joined by a path of pairs of $N$.
+\end{enumerate}
+\end{definition}
+
+For an object $\Gamma = ((x_v)_{v \in V}, N, c)$ of $\Int_\sel(X)$ we keep
+the words of Section~\ref{sec:remember}: the elements of $V$ are its
+\emph{instances}, the positions $(v, r)$ its \emph{occurrences}, the pairs
+of $N$ its \emph{links}, and $\res(\Gamma)$ its residual. Marks, completeness
+and solvability are the conditions of acceptance, read through the
+selection, and connectedness is the same as for interactions. An
+equivalence of the data carries executions along.
+
+\begin{lemma}[Maps and equivalences]\label{staging:lem:maps}
+Let $\sel$ be a selection of a contraction system that satisfies
+\textup{(C2)}.
+\begin{enumerate}
+\item $\Econf_\sel(Y)$, $\Fam(X)$ and $\Int_\sel(X)$ are groupoids over
+  $\Rk$ with finite hom-sets; in particular $\res$ is a functor.
+\item A map $(G, a) \colon Y \to Y'$ over $\Rk$ induces the map
+  $\Econf_\sel(G, a)$ over $\Rk$ that sends $(y, N, c)$ to
+  $(G y, a_y N, c \circ a_y^{-1})$ and $g$ to $G g$, with the restrictions
+  of the $a_y$ on residuals. Likewise $(G, a)$ induces the map
+  $\Fam(G, a)$ that sends $(x_v)_v$ to $(G x_v)_v$ and $(\phi, g)$ to
+  $(\phi, (G g_v)_v)$, with the bijections
+  $(v, r) \mapsto (v, a_{x_v}(r))$; and $\Int_\sel(G, a)$ is the
+  restriction of $\Econf_\sel(\Fam(G, a))$. These constructions keep
+  identities and composites, an isomorphism $\beta$ over $\Rk$ between two
+  maps induces one between the induced maps, with the components $\beta_y$
+  or $(\mathrm{id}, (\beta_{x_v})_v)$, and the induced maps keep weights
+  and degrees when $(G, a)$ does.
+\item If $(G, a)$ is an equivalence over $\Rk$, so are the three induced
+  maps.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+Morphisms of $\Rk$ keep types, hence marks, completeness and the graph of
+the links, and (C2) carries solvability and residuals along them. For (3),
+an object $(y', N', c')$ of $\Econf_\sel(Y')$ with an isomorphism
+$h \colon G y \to y'$ comes from $(y, s^{-1} N', c' \circ s)$, where
+$s := p'(h)\, a_y$, which is solvable by (C2). The proof is in
+Appendix~\ref{staging:app:maps}.
+
+\begin{lemma}[The stellar reading]\label{staging:lem:stellar-reading}
+In stellar resolution, let $X$ be a groupoid over $\Rc$, $A$ a set of
+symbols and $O$ a set of expressions. Reading an object
+$((x_v)_{v \in V}, N, c)$ of $\Int_{(A, \Req(O))}(X)$ as the interaction
+over $X$ with the instances $V$, the object $x_v$ at each instance $v$ and
+the links $N$ is a bijection onto the objects of $\Int_{A,O}(X)$; the two
+groupoids have the same morphisms, $E$ carries the residual of
+Definition~\ref{def:solvable} to the residual above, and weights and
+degrees agree. So
+\begin{leftdisplay}
+\Int_{(A, \Req(O))}(X) = \Int_{A,O}(X), \qquad
+X_A = \Int_{(A, \Req(\ob(X)))}(X).
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The selection $(A, \Req(O))$ gives a pair of complementary labels one mark
+if their symbol is in $A$ and none otherwise, and it requires
+$\Req(O) \cap \Types_A = \Req_A(O)$ (Definition~\ref{def:requirement}). So
+$N$ is a set of disjoint links between complementary labels on $A$, that
+is, the links of an interaction admissible on $A$, each with the one mark
+$1$; completeness is completeness on $A$ relative to $O$; the values of the
+product are those of the $p(x_v)$ with their variables renamed apart, as
+for the occurrences of Definition~\ref{def:interaction}, so solvability is
+the solvability of the equations of the links; and connectedness is the
+same. The morphisms of both groupoids are the bijections of instances with
+morphisms of $X$ whose occurrence maps carry links onto links
+(Definition~\ref{def:iso}), and they keep the marks, which are all $1$.
+The residual $C/N$ is the class of the residual of
+Definition~\ref{def:solvable}, and weights and degrees are those of
+Proposition~\ref{prop:groupoid}(3).
+\end{proof}
+
+For a multiplicity $m$ we write
+$\Int_{m,O}(X) := \Int_{(m, \Req(O))}(X)$. By the same reading, its
+objects are the interactions over $X$ accepted on $|m|$ relative to $O$,
+each with stage marks (Definition~\ref{def:multiplicities}), and its
+morphisms are the isomorphisms of interactions that keep stage marks.
+
+What is executing one configuration in two stages? The first stage links a
+matching $N$ of the configuration of $y$, and the second a matching $N'$ of
+what remains. Together they link $N \sqcup N'$, and the marks can say which
+stage formed each link: the first stage uses the marks up to $\selm$, and
+the second the marks beyond.
+
+\begin{theorem}[Staging one configuration]\label{thm:one-configuration}
+Let $\sel = (\selm, \selq)$ and $\sel' = (\selm', \selq')$ be selections of
+a contraction system that satisfies \textup{(C1)}, \textup{(C2)} and
+\textup{(C4)}, and let $Y$ be a groupoid over $\Rk$.
+\begin{enumerate}
+\item \emph{Merging} the two stages,
+  \begin{leftdisplay}
+  \Merge \colon \Econf_{\sel'}\bigl(\Econf_\sel(Y)\bigr) &\to
+    \Econf_{\sel \cdot \sel'}(Y),\\
+  \bigl((y, N, c), N', c'\bigr) &\mapsto \bigl(y,\ N \sqcup N',\
+    c \cup (\selm + c')\bigr), \qquad g \mapsto g,
+  \end{leftdisplay}
+  where $(\selm + c')(\lambda) := \selm(\lambda) + c'(\lambda)$ for
+  $\lambda \in N'$, is an isomorphism of groupoids with
+  $\res(\Merge(z)) = \res(z)$, so an isomorphism over $\Rk$ with the
+  identity natural isomorphism. It keeps weights and degrees, and
+  $\Merge \circ \Econf_{\sel'}(\Econf_\sel(G, a)) =
+  \Econf_{\sel \cdot \sel'}(G, a) \circ \Merge$ for every map $(G, a)$ over
+  $\Rk$.
+\item The functor $\eta_Y \colon Y \to \Econf_{(0, \emptyset)}(Y)$, which
+  sends $y$ to $(y, \emptyset, \emptyset)$ and $g$ to $g$, is an
+  isomorphism over $\Rk$ with $\res \circ \eta_Y = p$.
+\item Merging is strictly associative and unital: for selections $\sel_1$,
+  $\sel_2$ and $\sel_3$, the two functors from
+  $\Econf_{\sel_3}\Econf_{\sel_2}\Econf_{\sel_1}(Y)$ to
+  $\Econf_{\sel_1 \cdot \sel_2 \cdot \sel_3}(Y)$ agree, and so do the
+  units:
+  \begin{leftdisplay}
+  \Merge \circ \Econf_{\sel_3}(\Merge) &= \Merge \circ \Merge,\\
+  \Merge \circ \Econf_\sel(\eta_Y) &= \mathrm{id} =
+    \Merge \circ \eta_{\Econf_\sel(Y)}.
+  \end{leftdisplay}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+\emph{Merging lands in the target.} The pairs of $N'$ lie outside
+$\bigcup N$ and have complementary types in $C_y/N$, hence in $C_y$, by
+(C1); so $N \sqcup N'$ is a matching of $C_y$, solvable as
+$C_y/(N \sqcup N') = (C_y/N)/N'$, by (C4). A pair of $N'$ has its ends
+outside $\bigcup N$, so by the completeness of $N$ neither of its types is
+in $\selq$, and its new mark satisfies
+$\selm(\lambda) < \selm(\lambda) + c'(\lambda) \le \selm(\lambda) +
+\selm'(\lambda) = (\selm \oplus_\selq \selm')(\lambda)$; a pair of $N$
+keeps its mark, at most $\selm(\lambda)$. A position with its type in
+$\selq$ lies in $\bigcup N$, and one with its type in $\selq'$ lies in
+$\bigcup N$ or, keeping its type by (C1), in $\bigcup N'$.
+
+\emph{Merging is invertible.} For $(y, M, d)$ in
+$\Econf_{\sel \cdot \sel'}(Y)$, let $N$ be the set of the pairs
+$\lambda \in M$ with $d(\lambda) \le \selm(\lambda)$, and $N' := M
+\setminus N$, with the marks $d$ on $N$ and $d - \selm$ on $N'$. A pair
+with an end in $\selq$ has at most $\selm(\lambda)$ marks, so it lies in
+$N$, and $N$ is complete for $\selq$; a pair of $N'$ has more than
+$\selm(\lambda)$ marks, so it has no end in $\selq$, and
+$1 \le d(\lambda) - \selm(\lambda) \le \selm'(\lambda)$; a position outside
+$\bigcup N$ with its type in $\selq'$ lies in a pair of $M$ that is not in
+$N$; and $C_y/N$ and $(C_y/N)/N'$ are defined, since
+$C_y/M = (C_y/N)/N'$ is. The two constructions are inverse to each other.
+A morphism of $Y$ keeps types, hence the numbers of marks, hence the split
+of $M$; so the morphisms on both sides are the same morphisms of $Y$.
+Residuals agree by (C4), and weights and degrees are those of $y$. A map
+$(G, a)$ moves pairs and marks along $a_y$ on both sides, and
+$\selm(a_y \lambda) = \selm(\lambda)$.
+
+\emph{Unit and associativity.} (2) holds because $C_y/\emptyset = C_y$ and
+the empty matching is complete for $\emptyset$. In (3), both composites
+act as
+\begin{leftdisplay}
+&\bigl(((y, N_1, c_1), N_2, c_2), N_3, c_3\bigr)\\
+&\qquad \mapsto \bigl(y,\ N_1 \sqcup N_2 \sqcup N_3,\
+  c_1 \cup (\selm_1 + c_2) \cup (\selm_1 + \selm_2 + c_3)\bigr):
+\end{leftdisplay}
+a pair of $N_3$ has no end in $\selq_1$, as its ends are not linked by
+$N_1$, so $(\selm_1 \oplus_{\selq_1} \selm_2)(\lambda) = \selm_1(\lambda) +
+\selm_2(\lambda)$. The units add no pair and no mark. On morphisms every
+functor involved is the identity.
+\end{proof}
+
+Locality (C3) is not used: one configuration has no factors. What does an
+execution of a family look like? Its links make a graph on the family,
+which falls apart into connected pieces, and each piece is an execution of
+the objects it meets. This is where locality enters.
+
+\begin{theorem}[Families]\label{thm:families}
+Let $\sel$ be a selection of a contraction system that satisfies
+\textup{(C2)}--\textup{(C4)}, and $X$ a groupoid over $\Rk$. Taking the
+union of a family of executions,
+\begin{leftdisplay}
+\Union \colon \Fam\bigl(\Int_\sel(X)\bigr) &\to
+  \Econf_\sel\bigl(\Fam(X)\bigr),\\
+(\Gamma_j)_{j \in J} &\mapsto \Bigl((x_{j,v})_{(j, v)},\
+  \textstyle\bigsqcup_j N_j,\ \bigsqcup_j c_j\Bigr),
+\end{leftdisplay}
+where $\Gamma_j = ((x_{j,v})_{v \in V_j}, N_j, c_j)$ and the pairs of
+$N_j$ are read through $(v, r) \mapsto ((j, v), r)$, and sending a
+morphism $(\psi, h)$, with $h_j = (\phi_j, g^j)$, to the bijection
+$(j, v) \mapsto (\psi(j), \phi_j(v))$ with the morphisms $g^j_v$, is an
+equivalence over $\Rk$, with the bijections
+$(j, (v, r)) \mapsto ((j, v), r)$ on residuals. It keeps weights and
+degrees, and it is natural in maps $X \to X'$ over $\Rk$. Its quasi-inverse
+$\mathrm{Cut}$ cuts an object $((x_u)_{u \in U}, M, d)$ into the family
+$(\Gamma_D)_D$ indexed by the connected components $D$ of the graph of $M$
+on $U$, where $\Gamma_D$ has the instances $D$ and the pairs of $M$ inside
+$D$; the composites with $\Union$ are isomorphic over $\Rk$ to the
+identities by renamings of instances. An object of
+$\Econf_\sel(\Fam(X))$ is isomorphic to the union of a family with one
+element exactly when its index set is nonempty and connected by its
+matching.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{staging:lem:products}, the contraction of
+$\prod_{(j, v)} C_{x_{j,v}}$ along $\bigsqcup_j N_j$ is
+$\prod_j \res(\Gamma_j)$, transported along
+$(j, (v, r)) \mapsto ((j, v), r)$ by (C2); so the union is solvable, and
+these bijections form a natural isomorphism of residuals. Marks and
+completeness are read pair by pair and position by position, weights
+multiply and degrees add over the same objects. The link graph of the union
+is the disjoint union of the link graphs of the $\Gamma_j$, each nonempty
+and connected, so its connected components are the sets
+$\{j\} \times V_j$. A morphism carries links onto links, hence components
+onto components, and restricts on each to an isomorphism
+$\Gamma_j \to \Gamma'_{\psi(j)}$; and the image of $(j, v)$ determines
+$\psi(j)$, since $V_j$ is nonempty. So $\Union$ is fully faithful. For an
+object $((x_u)_{u \in U}, M, d)$, each pair of $M$ lies in one component
+$D$; by Lemma~\ref{staging:lem:products}, read from left to right, the
+contraction along $M$ is defined only if the contraction of each
+$\prod_{u \in D} C_{x_u}$ along the pairs inside $D$ is; so each
+$\Gamma_D$ is an object of $\Int_\sel(X)$, and renaming each instance
+$(D, u)$ to $u$ is an isomorphism from $\Union((\Gamma_D)_D)$ onto the
+object. For $U$ empty the family of components is empty. The remaining
+checks, on $\mathrm{Cut}$ and the naturality, are in
+Appendix~\ref{staging:app:families}.
+\end{proof}
+
+Axiom (C1) is not used here. Connectedness is what makes the union an
+equivalence: if executions were allowed to be disconnected, an execution
+with two unlinked instances and a family of two executions with one
+instance each would be two classes over the same residual
+(Proposition~\ref{prop:staging-witnesses}(4)).
+
+Can an execution be solved in stages, its parts first and the links between
+them afterwards? Replace each instance of an execution by an execution
+whose residual is the configuration of that instance, and attach each link
+where that residual puts its position. The result is written like a
+substitution, since it substitutes executions for instances.
+
+\begin{definition}[Gluing]\label{def:gluing}
+Let $X$ and $Y$ be groupoids over $\Rk$. Let
+$\Gamma = ((y_v)_{v \in V}, N)$ be a family of objects of $Y$ with a
+matching $N$ of $\prod_v C_{y_v}$. For each $v \in V$, let
+$\delta_v = ((x_u)_{u \in U_v}, N_v)$ be a family of objects of $X$ with a
+solvable matching $N_v$ of $\prod_{u} C_{x_u}$, whose \emph{residual}
+$\res(\delta_v)$ is the contraction on the positions outside
+$\bigcup N_v$, and let $s_v \colon \res(\delta_v) \to p(y_v)$ be a
+morphism of $\Rk$. Let $\sigma((v, u), q) := (v, s_v(u, q))$ for each
+position $(u, q)$ of $\res(\delta_v)$. The \emph{gluing} $\Gamma[\delta]$ is
+the family $(x_u)_{(v, u)}$, indexed by the pairs $(v, u)$ with
+$u \in U_v$, with the following pairs of positions of its product:
+\begin{itemize}
+\item the \emph{inner} pairs $\{((v, u), q), ((v, u'), q')\}$, for each
+  $v$ and each pair $\{(u, q), (u', q')\}$ of $N_v$;
+\item the \emph{outer} pairs $\{\sigma^{-1}(v, r), \sigma^{-1}(v', r')\}$,
+  for each pair $\{(v, r), (v', r')\}$ of $N$.
+\end{itemize}
+When $\Gamma$ and the $\delta_v$ carry marks, each pair of $\Gamma[\delta]$
+carries the mark of the pair it comes from.
+\end{definition}
+
+If the system satisfies (C1), the positions of $\res(\delta_v)$ keep their
+types, and $s_v$ keeps types, so an outer pair has the types of the pair of
+$N$ it comes from, and the inner and outer pairs form a matching.
+
+\begin{lemma}[Solving in stages]\label{lem:stages}
+In a contraction system that satisfies \textup{(C1)}--\textup{(C4)}, let
+$\Gamma[\delta]$ be a gluing as in Definition~\ref{def:gluing}.
+\begin{enumerate}
+\item $\sigma$ is a bijection from the positions of $\Gamma[\delta]$
+  outside its inner pairs onto the positions of $\Gamma$; it keeps types
+  and carries the outer pairs onto $N$.
+\item If every $\delta_v$ has a nonempty index set, connected by $N_v$,
+  then the index set of $\Gamma[\delta]$ is nonempty and connected by its
+  pairs exactly when $V$ is nonempty and connected by $N$. For a
+  selection, the marks of $\Gamma[\delta]$ are allowed exactly when those
+  of $\Gamma$ and of every $\delta_v$ are.
+\item $\Gamma[\delta]$ is solvable exactly when $\Gamma$ is, and then
+  $\sigma$ restricts to a morphism $\res(\Gamma[\delta]) \to \res(\Gamma)$
+  of $\Rk$.
+\item For a set of types $\selq$, $\Gamma[\delta]$ is complete for $\selq$
+  exactly when $\Gamma$ is.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The positions of $\Gamma[\delta]$ outside the inner pairs are the
+$((v, u), q)$ with $(u, q)$ a position of $\res(\delta_v)$, of the type
+that $C_{x_u}$ has at $q$, by (C1); $\sigma$ maps them bijectively onto the
+positions of $\Gamma$, keeping types since each $s_v$ does, and carries the
+outer pairs onto $N$ by definition. (2) An outer pair has the types, hence
+the number of marks, of its pair of $N$. Contracting each block
+$\{v\} \times U_v$ of the link graph of $\Gamma[\delta]$, which is
+nonempty and connected, gives the link graph of $\Gamma$, since the outer
+pairs join the blocks $v$ and $v'$ exactly as the pairs of $N$ join $v$ and
+$v'$. (3) Let $D := \prod_{(v, u)} C_{x_u}$, with the inner pairs
+$N_{\mathrm{in}}$ and the outer pairs $N_{\mathrm{out}}$. By (C4),
+$D/(N_{\mathrm{in}} \sqcup N_{\mathrm{out}}) =
+(D/N_{\mathrm{in}})/N_{\mathrm{out}}$. By
+Lemma~\ref{staging:lem:products}, $D/N_{\mathrm{in}}$ is
+$\prod_v \res(\delta_v)$, up to the bijection
+$((v, u), q) \mapsto (v, (u, q))$, and it is defined since every
+$\delta_v$ is solvable; transporting along the bijections $s_v$ gives
+$\prod_v C_{y_v}$, by naturality of the product, and carries
+$N_{\mathrm{out}}$ onto $N$. So, by (C2),
+$D/(N_{\mathrm{in}} \sqcup N_{\mathrm{out}})$ and $(\prod_v C_{y_v})/N$ are
+defined together, and $\sigma$ carries the first to the second. (4) A
+position in an inner pair is linked; any other has the type of its image
+under $\sigma$, and lies in an outer pair exactly when its image lies in a
+pair of $N$.
+\end{proof}
+
+The content is (3), which is (C4), Lemma~\ref{staging:lem:products} and
+(C2). In stellar resolution it says that solving the parts and then the
+links between them solves the whole, with a residual that is a variant of
+the one-step residual.
+
+\paragraph{Expansion and collapse.}\label{sec:expand-collapse} An object of
+the two-stage execution $\Int_{\sel'}(\Int_\sel(X))$ is an execution
+$\Gamma = ((\Gamma_j)_{j \in J}, N', c')$ whose instances $j$ carry
+executions $\Gamma_j = ((x_{j,v})_{v \in V_j}, N_j, c_j)$ of the first
+stage. Since each $\Gamma_j$ is an execution, $\Gamma$ unfolds into a single
+family; conversely, an execution of the composite selection can be cut
+along the links of the second stage, which its marks identify.
+
+\begin{definition}[Expansion and collapse]\label{def:expand}%
+\label{def:collapse}
+Let $\sel = (\selm, \selq)$ and $\sel'$ be selections and $X$ a groupoid
+over $\Rk$.
+\begin{enumerate}
+\item The \emph{expansion} of $\Gamma = ((\Gamma_j)_{j \in J}, N', c')$ in
+  $\Int_{\sel'}(\Int_\sel(X))$ is the gluing
+  \begin{leftdisplay}
+  \Expand(\Gamma) := \Gamma[\delta], \qquad \delta_j := \Gamma_j,\quad
+  s_j := \mathrm{id},
+  \end{leftdisplay}
+  with the inner pairs marked by the $c_j$, and the outer pair that comes
+  from $\lambda \in N'$ marked $\selm(\lambda) + c'(\lambda)$. For a
+  morphism $(\psi, h)$, with $h_j = (\phi_j, g^j)$, $\Expand(\psi, h)$ is
+  the bijection $(j, v) \mapsto (\psi(j), \phi_j(v))$ with the morphisms
+  $g^j_v$.
+\item In an object $\Delta = ((x_u)_{u \in U}, M, d)$ of
+  $\Int_{\sel \cdot \sel'}(X)$, a pair $\lambda \in M$ is \emph{of the
+  first stage} when $d(\lambda) \le \selm(\lambda)$, and \emph{of the
+  second stage} otherwise. The \emph{first-stage components} of $\Delta$
+  are the classes of $U$ under paths of pairs of the first stage; for such
+  a component $D$, $\Delta|_D$ has the instances $D$ and the pairs of the
+  first stage inside $D$, with their marks. The \emph{collapse}
+  $\Collapse(\Delta)$ is the family $(\Delta|_D)_D$, indexed by the
+  first-stage components, with the pairs of the second stage, a position
+  $(u, q)$ with $u \in D$ read as the position $(D, (u, q))$, and each such
+  pair $\lambda$ marked $d(\lambda) - \selm(\lambda)$. On morphisms,
+  $\Collapse$ restricts an isomorphism to each first-stage component.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Two stages are one marked stage]\label{thm:marked-stage}%
+\label{prop:expand}\label{prop:collapse}\label{lem:decomposition}
+Let $\sel$ and $\sel'$ be selections of a contraction system that
+satisfies \textup{(C1)}--\textup{(C4)}, and $X$ a groupoid over $\Rk$.
+\begin{enumerate}
+\item Expansion is an equivalence over $\Rk$,
+  \begin{leftdisplay}
+  \Expand \colon \Int_{\sel'}\bigl(\Int_\sel(X)\bigr) \to
+    \Int_{\sel \cdot \sel'}(X),
+  \end{leftdisplay}
+  with the bijections $(j, (v, r)) \mapsto ((j, v), r)$ on residuals. It
+  keeps weights and degrees, and it is natural in maps $X \to X'$ over
+  $\Rk$.
+\item The pairs of the first stage of $\Expand(\Gamma)$ are its inner
+  pairs, and its first-stage components are the sets $\{j\} \times V_j$.
+  So $\Gamma$ is connected exactly when the graph of all the links of its
+  expansion is.
+\item Collapse is a functor from $\Int_{\sel \cdot \sel'}(X)$ to
+  $\Int_{\sel'}(\Int_\sel(X))$, and $\Collapse \circ \Expand$ and
+  $\Expand \circ \Collapse$ are isomorphic over $\Rk$ to the identities by
+  the canonical renamings of instances: $\Expand(\Collapse(\Delta))$ is
+  $\Delta$ with each instance $u$ renamed $(D, u)$, for its first-stage
+  component $D$, and $\Collapse(\Expand(\Gamma))$ is $\Gamma$ with each
+  instance $j$ renamed $\{j\} \times V_j$ and each $\Gamma_j$ replaced by
+  its copy with each instance $v$ renamed $(j, v)$.
+\end{enumerate}
+No covering condition, no fixed set of obligations and no condition on a
+context is assumed.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{staging:lem:maps}(3) and Theorems~\ref{thm:families}
+and~\ref{thm:one-configuration}, the composite
+\begin{leftdisplay}
+\Econf_{\sel'}\bigl(\Fam(\Int_\sel(X))\bigr)
+  \xrightarrow{\ \Econf_{\sel'}(\Union)\ }
+  \Econf_{\sel'}\bigl(\Econf_\sel(\Fam(X))\bigr)
+  \xrightarrow{\ \Merge\ } \Econf_{\sel \cdot \sel'}\bigl(\Fam(X)\bigr)
+\end{leftdisplay}
+is an equivalence over $\Rk$ that keeps weights and degrees, natural in
+$X$. It is $\Expand$, on objects and on morphisms: $\Union$ places the
+instances of the $\Gamma_j$ side by side as the pairs $(j, v)$, with the
+inner pairs and their marks; $\Econf_{\sel'}(\Union)$ moves the pairs of
+$N'$ along $(j, (v, r)) \mapsto ((j, v), r)$, which makes them the outer
+pairs; and $\Merge$ adds them with the marks $\selm + c'$. The source and
+the target of $\Expand$ are the full subgroupoids of these groupoids on the
+objects whose index sets are nonempty and connected by their matchings;
+both are closed under isomorphism, and by Lemma~\ref{lem:stages}(2) an
+object of the source is in $\Int_{\sel'}(\Int_\sel(X))$ exactly when its
+image is in $\Int_{\sel \cdot \sel'}(X)$. So the equivalence restricts to
+(1). In $\Merge$ the pairs with at most $\selm(\lambda)$ marks are those of
+the first stage, which gives (2). For (3), $\Collapse$ is the composite of
+the inverse of $\Merge$, which splits the pairs by their marks, with
+$\Econf_{\sel'}(\mathrm{Cut})$, which cuts along the components of the
+first-stage pairs; Lemma~\ref{staging:lem:maps}(2) carries the renamings
+of Theorem~\ref{thm:families} to the stated isomorphisms
+(Appendix~\ref{staging:app:marked-stage}).
+\end{proof}
+
+So the two-stage execution is always an execution, of the composite
+selection, and nothing is lost: the marks record which stage formed each
+link, and the first-stage components are recovered from them. Whether this
+is the execution of $A \cup B$ is now a question about the composite
+selection alone, and Section~\ref{sec:staging-theorem} answers it.
+
+When is executing a groupoid the same as leaving it alone? When nothing can
+be linked and nothing is required.
+
+\begin{lemma}[Lone instances]\label{staging:lem:lone}
+Let $\sel = (\selm, \selq)$ be a selection of a contraction system that
+satisfies \textup{(C2)} and $C/\emptyset = C$, and let $Y$ be a groupoid
+over $\Rk$ that is \emph{inert} for $\sel$: no type of a configuration
+$C_y$ is in $\selq$, and no two types of configurations $C_y$ and
+$C_{y'}$, for objects $y$ and $y'$ that may be equal, are complementary
+with $\selm \ge 1$. Then
+\begin{leftdisplay}
+\iota_Y \colon Y \to \Int_\sel(Y), \qquad
+y \mapsto \bigl((y)_{v \in \{1\}}, \emptyset, \emptyset\bigr), \quad
+g \mapsto (\mathrm{id}, g),
+\end{leftdisplay}
+is an equivalence over $\Rk$, with the bijections $r \mapsto (1, r)$ on
+residuals, natural in maps between such groupoids, that keeps weights and
+degrees. In particular $\Int_{(0, \emptyset)}(X) \simeq X$ for every
+groupoid $X$ over $\Rk$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+A pair of an object of $\Int_\sel(Y)$ would join two complementary types
+with at least one mark, which inertness excludes; so an object has no pair
+and, being connected, one instance. Conversely, one instance with no pair
+is an object: nothing is required, and $C/\emptyset = C$. So every object
+is isomorphic, by renaming its instance to $1$, to one in the image of
+$\iota_Y$, and $\iota_Y$ is fully faithful, since an isomorphism between
+two lone instances is the identity of $\{1\}$ with a morphism of $Y$. The
+residual of $\iota_Y(y)$ is $C_y$ on the positions $(1, r)$, and its weight
+and degree are those of $y$. Every groupoid is inert for $(0, \emptyset)$.
+\end{proof}
+
 % END OF PART B DRAFT
