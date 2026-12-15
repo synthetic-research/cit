@@ -1,8 +1,9 @@
 # Computed checks of Paper IV
 
 These scripts test, on finitely many cases, constructions of Sections 3, 6
-and 7 of *A Theory of Compositional Interaction IV: The Resources of
-Execution*. The appendix "Computed checks" of the paper describes them.
+and 7 of *A Theory of Compositional Interaction IV: Resources*. The
+appendix "Checks and mechanisation" of the paper sums them up in one table,
+and the file `../record/computed-checks.md` describes each of them.
 
 They are bounded checks. They support the proofs of the paper and replace
 none of them. A check that passes shows that two computations agree on the
