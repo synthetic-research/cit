@@ -126,7 +126,8 @@ say that $P$ is \emph{stable after $k$ rounds} on $R$ when $\equiv_{k+1}$
 equals $\equiv_k$ on every tree matching.
 
 Under (H), each matching has a least $d$ for which
-Lemma~\ref{frag:lem-cells}(2) holds; nothing in (H) bounds these numbers.
+Lemma~\ref{frag:lem-cells}(2) holds; (H) itself asks for no bound on these
+numbers.
 
 \begin{definition}[Height bounds]\label{def:height-bound}
 Let $d \ge 0$. The finite programme $P$ \emph{satisfies $\Hd{d}$} on $R$
@@ -800,8 +801,8 @@ and under (H) with addresses of bounded length, so that the equations of
 every matching fall into one finite set, which bounds their least
 solutions.
 
-The bounds of rows 1 to 5 are polynomial in the size of $P$, and those of
-rows 6 to 9 are far larger; we claim no complexity bound for rows 6 to 9. In row 8,
+The bounds of rows 1 to 5 are polynomial in the size of $P$; for rows 6
+to 9 the bounds are explicit, and we claim no complexity bound. In row 8,
 being stable after $k$ rounds is a property of all tree matchings, decided
 by translating it into monadic second-order logic on finite trees
 (Appendix~\ref{frag:app-rounds}). The procedures of this section were also

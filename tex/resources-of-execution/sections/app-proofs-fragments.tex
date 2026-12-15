@@ -474,9 +474,10 @@ with $t = y$. A symbol is a tail.
 Let $t[g/y] = t'[g'/y]$, with $\size{g} \le \size{g'}$, where either $t$
 and $t'$ are pure and $g$ and $g'$ ground, or $t$, $t'$, $g$ and $g'$ are
 terms whose only variable is $y$, each with at least one occurrence of it.
-Then $g' = \varphi[g/y]$ and $t = t' \varphi$ for a term $\varphi$ of the
-same kind as $t$. For a fixed $g$ of either kind, $\varphi \mapsto
-\varphi[g/y]$ is injective on the terms $\varphi$ of that kind.
+Then $g' = \varphi[g/y]$ and $t = t' \varphi$ for a subterm $\varphi$ of
+$t$ that contains $y$, so pure when $t$ is. For a fixed $g$ of either kind,
+$\varphi \mapsto \varphi[g/y]$ is injective on the terms $\varphi$ of the
+kind of $t$.
 \end{lemma}
 % status: by hand, proof in the paper
 
@@ -489,22 +490,22 @@ $t$ is pure; in the second, the copy of $g'$ at $\omega$ holds a variable,
 which lies in a copy of $g$. Either way $\omega$ is comparable with a place
 $\omega'$ of $y$ in $t$. If $\omega$ extended $\omega'$ strictly, $g' =
 \bar g|_\omega$ would be a proper subterm of $g = \bar g|_{\omega'}$,
-against $\size{g} \le \size{g'}$. So $\omega$ is a prefix of the places of
-$y$ in $t$ that it is comparable with, and $\bar g|_\omega = g'$ is
-$\varphi_\omega[g/y]$, where $\varphi_\omega$ replaces by $y$ the copies of
-$g$ below $\omega$; outside these copies $g'$ is made of pairs of $t$ in
-the first case, and holds no variable in the second, so $\varphi_\omega$ is
-of the same kind as $t$.
+against $\size{g} \le \size{g'}$. So $\omega$ is a prefix of a place of
+$y$ in $t$, hence an address of $t$, and $g' = \bar g|_\omega$ is
+$\varphi_\omega[g/y]$ for the subterm $\varphi_\omega := t|_\omega$, which
+contains $y$; it is of the kind of $t$, pure in the first case and with
+the one variable $y$ in the second.
 
-For injectivity, let $\varphi[g] = \varphi'[g]$, writing $\varphi[g]$ for
-$\varphi[g/y]$, and compare $\varphi$ and $\varphi'$ from the root down. A
-part $y$ of one is matched by a part $y$ of the other: a pair with $y$
-would grow under the substitution, and a ground part has no variable,
-while $g$ has one in the second case, and there are no ground parts in
-the first. Ground parts are matched by equal ground parts, since the
-substitution keeps variables. Pairs with $y$ are matched by pairs, whose
-sides are compared in the same way. So $\varphi_\omega$ does not depend on
-$\omega$; call it $\varphi$. Then
+For injectivity, write $\varphi[g]$ for $\varphi[g/y]$, let $\varphi[g] =
+\varphi'[g]$ for two terms of the kind of $t$, and compare $\varphi$ and
+$\varphi'$ from the root down. Where one of them is $y$, so is the other:
+a term with $y$ other than $y$ becomes larger than $g$ under the
+substitution, and a ground part, which occurs only in the second case,
+stays without variables, while $g$ then has one. Where one of them is
+ground, so is the other, by the same reasons, and the two parts are
+equal. Where both are pairs, their sides are compared in the same way. So
+$\varphi = \varphi'$, and $\varphi_\omega$ does not depend on $\omega$;
+call it $\varphi$. Then
 $\bar g = t'[\varphi[g]] = (t' \varphi)[g]$ and $\bar g = t[g]$, and
 injectivity gives $t = t' \varphi$.
 \end{proof}
@@ -919,10 +920,10 @@ row 9 obtains directly, from address pumping; that proof does not use
 R\"over's theorem.
 
 \begin{proof}[Proof of the last sentence of Theorem~\ref{thm:fragments}]
-Rows 1, 2, 4, 5, 6 and 9 are conditions on the arguments; row 3 asks for a
-decomposition and row 7 for a unifier of each pair of partners, both
-computed by unification, and the factorisations of row 5 take polynomial
-time. Stability after $k$ rounds is decided in the proof of row 8.
+Rows 1, 2, 4, 5, 6 and 9 are conditions on the arguments, checked by
+reading them; rows 3 and 7 ask for a decomposition and for a most general
+unifier of each pair of partners, both computed by unification. Stability
+after $k$ rounds is decided in the proof of row 8.
 \end{proof}
 
 % ---------------------------------------------------------------------------
