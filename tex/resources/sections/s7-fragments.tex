@@ -216,9 +216,11 @@ second exactly on those that violate (H).
 So the question splits. Whether (H) implies $\UH$ is open. Where a bound
 $d$ with (H) $\iff \Hd{d}$ can be computed from $P$, (H) is decidable. The
 fragments of Theorem~\ref{thm:fragments} are classes of programmes where
-it can. Their proofs rest on the three mechanisms of the next three
-subsections; a fourth construction, which lets a programme compare two
-words, gives the limits of recognition (Theorem~\ref{frag:thm-limits}).
+it can. Their proofs draw on the small witnesses above, on three
+mechanisms, one in each of the next three subsections, and, for rows $5$
+and $6$, on a lemma on right factors (Appendix~\ref{frag:app-factor}); a
+fourth construction, which lets a programme compare two words, gives the
+limits of recognition (Theorem~\ref{frag:thm-limits}).
 
 % ---------------------------------------------------------------------------
 \subsection{Address pumping}\label{frag:sec-pumping}
@@ -932,15 +934,16 @@ Recognition rests on three mechanisms and meets two obstacles. Address
 pumping turns the growth of solutions into the stack of an automaton;
 folding turns a run into a matching, or shows that none exists; marked
 contexts cut a tree of instances where two instances look alike. In each
-fragment of Theorem~\ref{thm:fragments}, these mechanisms, or in rows 1
-and 3 a direct look at the equations, bound the height of the solutions
-by a number $d$ computed from the programme, and from $k$ in row 8; there
-(H) becomes $\Hd{d}$.
+fragment of Theorem~\ref{thm:fragments}, these mechanisms, helped in rows
+5 and 6 by the factorisation into right factors, or in rows 1 and 3 a
+direct look at the equations, bound the height of the solutions by a
+number $d$ computed from the programme, and from $k$ in row 8; there (H)
+becomes $\Hd{d}$.
 
 One obstacle is whether (H) implies $\UH$; by
 Proposition~\ref{frag:prop-fixed-height} a proof would decide (H) for
 every finite programme, and by Theorem~\ref{frag:thm-limits}(4) it would
-have to use that the matchings of cycle rank $1$ are solvable, since the
+have to use that the matchings that are not trees are solvable, since the
 solvable tree matchings and the rational unifiers do not bound the rounds.
 The other is the reach of the mechanisms. Marked contexts handle partner
 unifiers that bind variables to ground terms or to terms with all their
