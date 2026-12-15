@@ -10,6 +10,10 @@
 %   its Section 8 on the premises, with their cross-references fixed:
 %   results of Paper I are cited as [I] with their names. The introduction
 %   is new.
+% - Its last section, on the sources' typing statements, is the appendix
+%   "The sources' typing statements" of the previous version of Paper III
+%   (folder tex/logic-of-execution at 56d58fe9), with its proofs; results
+%   of Paper III are cited as [III] with their names.
 % - Quotations are exact, as in Paper I, whose preamble says how page
 %   numbers are given.
 
@@ -25,15 +29,21 @@ fail as printed: in Eng and Seiller's article of 2022, the partial
 pre-execution lemma, the confluence theorem, the invariance of
 orthogonality under execution, associativity, the trefoil property and the
 adjunction; and the corresponding statements of Eng's thesis. This
-companion note to Paper I gives, for each, a witness that meets its
-premises, with the mechanism by which it fails, and the reading of the
-sources' definitions on which the failures rest. Every statement has a
-failure proved in Lean.
+companion note to Papers I and III gives, for each, a witness that meets
+its premises, with the mechanism by which it fails, and the reading of the
+sources' definitions on which the failures rest; each of these failures is
+proved in Lean. It then reads the typing statements of the 2022 article: a
+divergent clause refutes two of its lemmas on behaviours, its completeness
+theorem for multiplicative linear logic with the mix rule fails, and so
+does the lemma on which its proof rests, and for one basis of
+interpretation its soundness theorem fails too. These failures are proved
+by hand.
 \end{abstract}
 
 \tableofcontents
 
 \input{body}
+\input{typing-statements}
 
 \section*{Companion papers}
 \addcontentsline{toc}{section}{Companion papers}
