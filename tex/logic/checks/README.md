@@ -1,10 +1,12 @@
 # Computed checks
 
 These scripts accompany *A Theory of Compositional Interaction III:
-The Logic of Execution*. They compute both sides of identities on examples
-and random series, exactly, with rational coefficients. Appendix B of the
-paper describes the two checks it uses, C9 and C10. The scripts need
-Python 3 and its standard library only.
+Logic*. They compute both sides of identities on examples and random
+series, exactly, with rational coefficients. The appendix "Computed
+checks" of the paper lists the two checks it uses, C9 and C10, in one
+table, and the record `tex/logic/record/computed-checks.md` describes
+them. The scripts need Python 3 and its standard library only. Run them
+in this folder, `tex/logic/checks`:
 
     python3 -I -B checks.py C9 C10     the checks of this paper
     python3 -I -B checks.py            every check
@@ -18,9 +20,11 @@ The random generators have fixed seeds, so every run gives the same cases.
   as the composite with a cap, the zigzag identities, the dimension of an
   interface, associativity and the tensor product. Its random morphisms
   have variables, function symbols and plain terms.
-- C10 checks Section 4 and Appendix A: the partitions proposition on all
-  pairs of partitions of up to three elements, and the maps of the example
-  on constructors and addresses, at z = 1.
+- C10 checks the partitions proposition of Section 4 on all pairs of
+  partitions of up to three elements, and, at z = 1, the maps of the
+  example on constructors and addresses, which the previous version of
+  the paper had in its Appendix A and which is now in the companion note
+  *Where the Sources' Statements Fail*.
 
 C9 and C10 compute with the grading. They compare each identity with the
 degree of each clause raised by the number of wires it meets, or take
@@ -29,8 +33,8 @@ values at z = 1.
 `checks.py` also holds the checks C0 to C8. C0 tests the shared code
 against brute force and a second unification algorithm; C1 to C8 test
 identities of the companion paper *A Theory of Compositional
-Interaction II: The Algebra of Execution*. This paper does not use them, and this file does not describe
-them further.
+Interaction II: Algebra*. This paper does not use them, and this file does
+not describe them further.
 
 ## Files
 
