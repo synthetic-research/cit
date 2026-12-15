@@ -1486,3 +1486,143 @@ is the tensor rule, with the premises $\vdash {?\alpha}$ and $\vdash
 {?\beta}$, and the series is $\emptyconf + \emptyconf = 2 \emptyconf$.
 By cut elimination, as in the proof of Theorem~\ref{thm:no-lift}, every
 proof has this series. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{scope:point-quotient}}\label{scope:app-point-quotient}
+% ---------------------------------------------------------------------------
+
+(1) Point equality is an equivalence relation on each set of maps. Let
+$f, f' \colon A \to B$ and $g, g' \colon B \to C$ be point-equal pairs,
+and $u$ a point of $A$. As $f$ is a map, $f \circ u = f' \circ u$ is a
+point of $B$, at which $g$ and $g'$ agree; by associativity,
+\begin{leftdisplay}
+(g \circ f) \circ u = g \circ (f \circ u) = g \circ (f' \circ u) = g'
+  \circ (f' \circ u) = (g' \circ f') \circ u.
+\end{leftdisplay}
+For the tensor, let $f, f' \colon A \to A'$ and $g, g' \colon B \to B'$
+be point-equal pairs. The points of $A \ctp B$ are the sums $u + v$ of a
+point $u$ of $A$ and a point $v$ of $B$ (Definition~\ref{def:tensors}),
+and the tensor of maps is their sum. The series $u + f$ and $v + g$ have
+no symbol in common, so independent parts~(X3) gives
+\begin{leftdisplay}
+(f + g) \circ (u + v) = (u + f)_{R} + (v + g)_{S} = f \circ u + g \circ
+  v,
+\end{leftdisplay}
+where $R$ and $S$ are the interfaces of $A$ and of $B$; this is $f' \circ
+u + g' \circ v = (f' + g') \circ (u + v)$. For the exponential, let $f, f'
+\colon A \to B$ be point-equal, with $A$ on $(R, \varphi)$ and $B$ on $(S,
+\psi)$. By point rigidity (Theorem~\ref{thm:point-rigidity}), the points of
+${!A}$ are the packings $\pk_R(u)$ of the points $u$ of $A$, and ${!f} =
+\pk_S(f \circ \dec(R))$. As $\pk_R(u)$ has one output, parts~(4) and~(1)
+of Lemma~\ref{lem:packing} give
+\begin{leftdisplay}
+{!f} \circ \pk_R(u) = \pk_S(f \circ \dec(R) \circ \pk_R(u)) = \pk_S(f
+  \circ u),
+\end{leftdisplay}
+and likewise for $f'$; as $f \circ u = f' \circ u$, ${!f}$ and ${!f'}$
+are point-equal. So composition, the tensor and the exponential are
+defined on the classes. The identities, the structure maps of the
+symmetric monoidal structure and those of the exponential, $\der$, $\dig$,
+$\weak$, $\dup$, $m_I$ and $m$, are maps; their classes satisfy every
+equation that the maps satisfy, and these include the equations of a
+symmetric monoidal category and of a linear exponential comonad.
+
+(2) By Theorem~\ref{thm:no-lift}(3) and
+Proposition~\ref{prop:compatible-maps}(1), $\dec(R) + \lambda h^2$ is a
+map ${!(A \ctp B)} \to A \ctp B$ for every $\lambda \in [0, \infty)$. A
+point of ${!(A \ctp B)}$ is a packing $w = \pk_R(u + v)$ of a point $u + v$
+of $A \ctp B$ (Theorem~\ref{thm:point-rigidity}). Each clause of $w$ has
+exactly one literal on $\sy b$, so composing with $w$ is linear
+(Lemma~\ref{lem:cappings-mult}(2)), and
+\begin{leftdisplay}
+(\dec(R) + \lambda h^2) \circ w = \dec(R) \circ w + \lambda \, h^2 \circ
+  w.
+\end{leftdisplay}
+Each clause of $u + v$ has its literals on $\sy a_1$ only or on $\sy a_2$
+only, so the codes of the literals of $w$ have the size lists $(n, 0)$
+and $(0, n)$, while $c$ has the size list $(1, 1)$; codes with different
+size lists have no unifier (Section~\ref{copying:packing}). So the
+literals of $h^2 = [\sy b^-(c), \sy b^-(c)]$ have no partner in $w$, the
+literals of $w$, all on $\sy b$ with the sign $+$, have none but these,
+and no interaction of $w + h^2$ is complete on $\sy b$: $h^2 \circ w =
+\zs$. So the two maps are point-equal. Their names are the same series,
+read as points of the type of the sequent, that is, as maps from
+$\cunitp$ (Proposition~\ref{prop:compatible-maps}(1)). The only point of
+$\cunitp$ is $\zs$, the identity of $I$, so a map $\sigma$ from $\cunitp$
+has the single composite $\sigma \circ \zs = \sigma$ with a point, and two
+such maps are point-equal only when they are equal. The series differ, as
+$h^2$ has the clause $[\sy b^-(c), \sy b^-(c)]$, with two literals on $\sy
+b$, which no clause of $\dec(R)$ has. So currying, which sends a map ${!(A
+\ctp B)} \to A \ctp B$ to its name, sends two point-equal maps to two
+names that are not point-equal.
+
+(3) Write $\sy b_1$, $\sy b_2$ and $\sy b_3$ for the packed symbols of
+${!A}$, ${!B}$ and ${!C}$, with their copies $\sy b_i'$, and $c_{(n)}(s_1,
+\dots, s_n)$ for the code of size list $(n)$ on one symbol; $c_{(0)}()$ is
+the code of the empty list. The packings of the points of $A$, $B$ and $C$
+are $[\sy b_1^+(c_{(1)}(t_1))]$ and $[\sy b_1^+(c_{(1)}(t_2))]$;
+$\zs$ and $[\sy b_2^+(c_{(1)}(t_4))]$; and $\zs$ and $[\sy
+b_3^+(c_{(1)}(t_3))]$. So
+\begin{leftdisplay}
+p_A &= [\sy b_1^-(c_{(1)}(t_1)), \sy b_1'^{\,+}(c_{(1)}(t_1))] + [\sy
+  b_1^-(c_{(1)}(t_2)), \sy b_1'^{\,+}(c_{(1)}(t_2))],\\
+p_B &= [\sy b_2^-(c_{(1)}(t_4)), \sy b_2'^{\,+}(c_{(1)}(t_4))], \qquad
+  p_C = [\sy b_3^-(c_{(1)}(t_3)), \sy b_3'^{\,+}(c_{(1)}(t_3))].
+\end{leftdisplay}
+
+\emph{The maps.} The clause of $f$ has the literals $\sy a_1^-(t_1)$ and
+$\sy a_1^-(t_2)$, and a point of $A$ has one clause, with one literal, of
+argument $t_1$ or $t_2$; as $t_1 \ne t_2$ are ground, one of the two
+literals of $f$ has no partner, and an instance of the point alone is not
+complete. So $f \circ u = \zs$, a point of $B$, for both points $u$ of
+$A$. Likewise $g \circ \zs = \zs$ (Lemma~\ref{lem:surviving}(2)), and $g
+\circ [\sy a_2^+(t_4)] = \zs$ as $t_3 \ne t_4$. The types have no tests,
+so $f$ and $g$ are maps. An instance of $f$ and one of $g$, linked on $\sy
+a_2$, form the only accepted interactions of $f + g$ on $\{\sy a_2\}$, as
+each clause has one literal there; so $g \circ f = [\sy a_1^-(t_1), \sy
+a_1^-(t_2), \sy a_3^+(t_3)]$.
+
+\emph{$F(f) = \zs$.} In an accepted interaction of $\dec(\{\sy a_1\}) +
+f$ on $\{\sy a_1\}$, each instance of $f$ keeps its literal $\sy
+a_2^+(t_3)$, so a clause of $f \circ \dec(\{\sy a_1\})$ has the literals
+on $\sy a_2$ of the form $\sy a_2^+(t_3)$, say $m \ge 0$ of them. Its
+packing has the one literal $\sy b_2^+(c_{(m)}(t_3, \dots, t_3))$ on $\sy
+b_2$. So every clause of ${!f}$, and, by Lemma~\ref{lem:cappings-mult}(1),
+every clause of ${!f} \circ p_A$, has exactly one literal on $\sy b_2$,
+with a code of the form $c_{(m)}(t_3, \dots, t_3)$. This code does not
+unify with $c_{(1)}(t_4)$: the size lists differ if $m \ne 1$, and $t_3
+\ne t_4$. So in $p_B \circ ({!f} \circ p_A)$ no literal on $\sy b_2$ has
+a partner, every clause of both series has one, and $F(f) = \zs$.
+
+\emph{$F(g) = \zs$.} In an accepted interaction of $\dec(\{\sy a_2\}) +
+g$ on $\{\sy a_2\}$, each instance of $g$ has one literal on $\sy a_2$,
+linked to one instance of the decoder; so the interaction has one instance
+of the decoder, of some size list $(n)$, with each of its $n$ literals $\sy
+a_2^+(y_j)$ linked to an instance of $g$, and $y_j \mapsto t_3$. Its
+residual has the one literal $\sy b_2^-(c_{(n)}(t_3, \dots, t_3))$ on $\sy
+b_2$, which packing keeps. This code does not unify with $c_{(1)}(t_4)$,
+so no clause of ${!g}$ can be linked to $p_B$, and ${!g} \circ p_B = \zs$.
+Hence $F(g) = p_C \circ \zs = \zs$ (Lemma~\ref{lem:surviving}(2)), and
+$F(g) \circ F(f) = \zs$.
+
+\emph{$F(g \circ f) \ne \zs$.} Let $\Gamma$ consist of one instance of $g
+\circ f$ and two instances of the clause $[\sy b_1^-(c_{(1)}(y)), \sy
+a_1^+(y)]$ of $\dec(\{\sy a_1\})$, of size list $(1)$, linked to $\sy
+a_1^-(t_1)$ and to $\sy a_1^-(t_2)$. It is connected and complete on $\{\sy
+a_1\}$, and solvable, with $y \mapsto t_1$ in the first instance and $y
+\mapsto t_2$ in the second; an automorphism fixes the one instance of $g
+\circ f$, hence the instances linked to each of its literals, so it is the
+identity. So $(g \circ f) \circ \dec(\{\sy a_1\})$ has the clause $[\sy
+b_1^-(c_{(1)}(t_1)), \sy b_1^-(c_{(1)}(t_2)), \sy a_3^+(t_3)]$ with a
+weight at least $1$, the weights being nonnegative, and its packing is
+\begin{leftdisplay}
+E := [\sy b_1^-(c_{(1)}(t_1)),\ \sy b_1^-(c_{(1)}(t_2)),\ \sy
+  b_3^+(c_{(1)}(t_3))],
+\end{leftdisplay}
+a clause of ${!(g \circ f)}$ with a weight at least $1$. Composing with
+$p_A$ caps its two literals on $\sy b_1$ with the two wires of $p_A$, and
+composing with $p_C$ caps the wire of $p_C$ with the resulting clause,
+each time with the same ground codes. These accepted interactions have
+trivial automorphisms, and they give $E$, with $\sy b_3$ relabelled $\sy
+b_3'$, with a weight at least $1$ (Lemma~\ref{lem:cappings-mult}(1)). So
+$F(g \circ f) \ne \zs$. \qed
