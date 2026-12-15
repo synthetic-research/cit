@@ -289,7 +289,8 @@ $\lambda \ne 1$ is a separate open question.
 Which foci close the wire? Among the five foci only $\Fe$
 (Proposition~\ref{proofs:prop:wire}); also $\Fpow$ and $\foc_+$; and at
 $\Fone$ it is closed among the series without plain terms. The next test
-cases are bounded foci that are not determined by the augmentation. Is
+cases are other bounded foci that, like $\Fe$, are not determined by the
+augmentation. Is
 every predicate that is closed at $\Fe$ cut out by probes? The predicates
 of Lemma~\ref{proofs:lem:cut-out} are; a test case is the closure of the
 predicate satisfied by the single point $[\sy a^+(y), \sy a^+(y)]$, whose
@@ -313,9 +314,12 @@ the five foci, the \tgt\ types whose points and whose tests both have
 finite generating sets are closed under the tensor exactly at $\Fset$ (its
 Theorem ``Finite presentations under tensor''); so at $\Fset$, with atoms
 interpreted by such types, every formula has a \tgt\ type of this form,
-and at the other four foci not always. The question stays open when only
-the tests of the atoms are finitely generated, that is, when the atoms are
-interpreted by polars of finitely many tests, at $\Fset$ too.
+and at the other four foci not always. When only the tests of the atoms
+are finitely generated, that is, when the atoms are interpreted by polars
+of finitely many tests, every formula without dual atoms still stands at
+$\Fset$ for such a polar, as the tensor and the par keep finite test bases
+there; a dual atom alone need not (its Theorem ``Test bases at
+$\Fset$''(2)), and which formulas with dual atoms do is open.
 
 \paragraph{Deciding (H).}
 Whether the measurement is finite and whether it is $1$ are decidable
@@ -432,9 +436,12 @@ of $P(C)$ is determined by its restrictions along the points of $C$. As
 every point of $A \ctp B$ is a sum of points of $A$ and of $B$, every
 element of a Day convolution $P \star Q$ at $\cunitp$ is the image of a
 pair of elements of $P$ and of $Q$ at $\cunitp$. So the internal hom $[P,
-Q]$ of presheaves is separated whenever $Q$ is, the separated presheaves
-form an exponential ideal, and by Day's reflection theorem \cite{Day1972}
-they form a symmetric monoidal closed category, into which the Yoneda
+Q]$ of presheaves is separated whenever $Q$ is, and the separated
+presheaves form an exponential ideal. They are reflective: quotienting
+each $P(C)$ by agreement along the points of $C$ is functorial, as $h
+\circ u'$ is a point of $C$ for every map $h \colon C' \to C$ and every
+point $u'$ of $C'$. So by Day's reflection theorem \cite{Day1972} they
+form a symmetric monoidal closed category, into which the Yoneda
 embedding carries $\CatC_{\mathrm{pt}}$ fully faithfully and strong
 monoidally. Its function type identifies $\dec(R)$ with $\dec(R) +
 \lambda h^2$, as its elements at $\cunitp$ are classes of point-equal

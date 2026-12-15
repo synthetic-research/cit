@@ -41,7 +41,7 @@ not describe them further.
 | file | contents |
 | --- | --- |
 | `terms.py` | the code both sides share: terms, literals and expressions; Robinson unification with the occurs check; the canonical form of configurations |
-| `tsalg.py` | the algebra side: series of configurations truncated at a degree, the product, the contraction operator D_A, the completeness projection pi_A, exponential and logarithm, the expectation E_A, the execution S_A and the augmentation; also the bracket and the flow that C5 and C6 use |
+| `tsalg.py` | the algebra side: series of configurations truncated at a degree, the product, the contraction operator D_A, the completeness projection cp_A, exponential and logarithm, the expectation E_A, the execution S_A and the augmentation; also the bracket and the flow that C5 and C6 use |
 | `interactions.py` | the enumeration side: mu(P_A) for a programme P, by listing interactions, sorting them into isomorphism classes and counting automorphisms by brute force |
 | `checks.py` | runs the checks C0 to C10 and prints a table; it also holds the test-only code (a second unification algorithm, the brute-force canonical form, power series, determinants and graph walks) |
 | `mutations.py` | breaks one function at a time and records which of the checks C0 to C8 notice; a test of the checks, not part of them |
@@ -70,19 +70,5 @@ enumeration.
 
 ## Recorded run
 
-C9 and C10 pass. The run below, of these files with Python 3.14.0, took
-39 s. The degree is the largest power of z compared; "at 1" means values at
-z = 1.
-
-| check | what | result | degrees | cases | seconds | note |
-| --- | --- | --- | --- | --- | --- | --- |
-| C9 | identity laws: S_A = mu(P_A) = F relabelled | pass | z^1..z^4 | 60 (46 with literals on X, 46 on Y) | 0.6 | degree raised by the wires used |
-| C9 | S_b = (cap on b1, b2) o split(S) | pass | z^1..z^6 | 40 | 3.6 | degree raised by the b+ literals |
-| C9 | zigzag: a path of four wires executes to one wire | pass | z^1..z^8 | 2 | 1.3 |  |
-| C9 | dimension: two wires joined at both ends | pass | z^1..z^10 | 1 | 0.8 | sum of z^2m / m |
-| C9 | associativity, random arguments | pass | z^1..z^5 | 150 (23 with a composite of 2 or more clauses) | 15.2 |  |
-| C9 | associativity, mostly unifiable arguments | pass | z^1..z^5 | 60 (45 with a composite of 3 or more clauses) | 9.1 |  |
-| C9 | (F' + G') o (F + G) = (F' o F) + (G' o G) | pass | z^1..z^5 | 25 (14 with a composite of 2 or more clauses) | 6.4 |  |
-| C10 | partitions: x_q o u_p = components of a forest, else a double cover | pass | z^1..z^6 | 30 pairs on up to 3 elements (11 with a cycle) | 1.7 |  |
-| C10 | constructor M and destructor N: N o M = id, M o N is not | pass | at 1 | 8 identities | 0.1 |  |
-| C10 | addresses: N' o M' = id, M' o N' is a projection | pass | at 1 | 2 | 0.2 |  |
+C9 and C10 pass. The latest run, with its cases, degrees and times, is in
+`record/computed-checks.md`.
