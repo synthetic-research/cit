@@ -359,9 +359,9 @@ the steps of its rules on $K = \{\nil, \sy c, \sy d\}$; the word $1 \cdots
 \subsection{When the scalar is finite}\label{auto:sec:finite}
 % ---------------------------------------------------------------------------
 
-A factor $|K|$ is invisible to a test of finiteness. Recall that the
-spectral radius $\specrad(\Omega)$ is the largest modulus of an
-eigenvalue of $\Omega$, or $0$ if $K$ is empty.
+When is the scalar finite? A factor $|K|$ is invisible to the question,
+so the bridge answers it with the spectral radius $\specrad(\Omega)$, the
+largest modulus of an eigenvalue of $\Omega$, or $0$ if $K$ is empty.
 
 \begin{theorem}[Finiteness]\label{thm:spectral}
 Let $P$, $K$ and $\Omega$ be as in Theorem~\ref{thm:bridge}. Then $\mval <
@@ -458,8 +458,8 @@ ground solutions, while $\mval$ counts words. In the example,
 $-\log\det(1 - \Omega) = -3 \log(1 - w_1) = 3\mval$. Exterior powers of
 the matrices $T_i$ recover the count of words (Theorem~\ref{thm:rational}).
 
-\paragraph{The hypothesis (H).} How does this compare with \compIII,
-Section~6? For rules, (H) says that a word is solvable as soon as the
+\paragraph{The hypothesis (H).} How do these results compare with those of
+\compIII\ under (H)? For rules, (H) says that a word is solvable as soon as the
 output of each letter is a partner of the input of the next. The solvable
 words are then the closed walks of the graph on the indices with an edge
 from $i$ to $i'$ when $\sy a^+(t'_i) \dual \sy a^-(t_{i'})$, and the proof
@@ -692,12 +692,13 @@ $\sum_n n \, a_n z^n = z\Xi'(z)/(1 - \Xi(z))$
 
 Without balance, what can the scalar be, and what can be decided about
 it? Examples answer the first question, and the machines of \compIII,
-Section~6, with their clocked encoding, the second. Call a rule
+Section ``What a test can decide'', with their clocked encoding, the
+second. Call a rule
 \emph{linear} when each of its
 variables occurs once in its input and once in its output; a balanced rule
 is a linear rule that keeps depths. A number in $[0, \infty]$ is
 \emph{left-c.e.} when it is the limit of a computable nondecreasing
-sequence of rational numbers. As in \compIII, Section~6, a
+sequence of rational numbers. As in that section of \compIII, a
 $\Sigma^0_2$ set is one of the form $\exists i \, \forall l$ over a
 decidable relation; a set is $\Pi^0_2$ when its complement is
 $\Sigma^0_2$.
