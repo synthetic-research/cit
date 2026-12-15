@@ -212,10 +212,32 @@ internal hom from $B$ to $C$. For $C = \cunitm$, it is
 \end{leftdisplay}
 by the definition of $\ctm$ and~(3). \qed
 
-\subsubsection{Proof of Theorem~\ref{thm:interval-formulas}(3): the
-structure}\label{app:interval-formulas}
+\subsubsection{Proof of Theorem~\ref{thm:interval-formulas}}\label{app:interval-formulas}
 
-Let $A = \ival{U}{U'}$, $B = \ival{V}{V'}$ and $C = \ival{W}{W'}$ be
+(1) Read $z$ as a morphism $R \to S^*$. The points of $B^*$ are the tests
+$\pol(V')$ of $B$, and by staging $(z \circ u) \circ v' = z \circ (u +
+v')$; so $z \circ U \le \pol(V')$ says $\pol(U + V')(z)$. Likewise $V
+\circ z \le \pol(U')$ says $\pol(U' + V)(z)$. By
+Lemma~\ref{lem:polars}(4), the meet of the two is the polar of ``$(U +
+V') \orp (U' + V)$'', so it is closed, and its polar is $\cl(U + V') \vee
+\cl(U' + V) = (U \tp V') \vee (U' \tp V)$; and $\clp$ closes the points
+$U + V$ to $U \tp V$. The dual of
+\begin{leftdisplay}
+A^* \tp B^* = \bigl\langle &\pol(U') \tp \pol(V'),\\
+&(\pol(U') \tp \pol(V)) \vee (\pol(U) \tp \pol(V')) \bigr\rangle
+\end{leftdisplay}
+is the stated par, by Theorem~\ref{thm:intervals}(3), as $\pol$ exchanges
+$\vee$ and $\wedge$ and $\tp$ and $\tm$ (Lemma~\ref{lem:polars}(4),
+Proposition~\ref{prop:lattice}(4)). Finally $\unitp = (I, \pol(\foc),
+\foc)$, where $\foc = \pol\eqto{\zs}$ is closed, and $\unitm$ is its dual.
+
+(2) By staging, $f$, read as a point of $R^* \otimes S$, meets the test $u
++ y$ in $y \circ (f \circ u)$. So it satisfies $\pol(K) \tm W = \pol(K +
+\pol(W))$ exactly when $W(f \circ u)$ whenever $K(u)$. The rest is
+Theorem~\ref{thm:intervals}(2) and~(4), and the par formula for $A^* =
+\ival{\pol(U')}{\pol(U)}$.
+
+(3) Let $A = \ival{U}{U'}$, $B = \ival{V}{V'}$ and $C = \ival{W}{W'}$ be
 \intv\ types.
 
 \emph{Maps.} Let $f \colon A \to A_1 = \ival{U_1}{U'_1}$ and $g \colon B
@@ -261,8 +283,14 @@ on series. So $\CatI$ has the internal hom $B^* \tm C$ from $B$ to $C$,
 and $\unitm$ is dualising: the internal hom from $A$ to $\unitm$ is $A^*
 \tm \unitm = (A \tp \unitp)^* = A^*$, and the canonical map from $A$ to
 $A^{**} = A$ is made of wires, as in $\Prog$, so it is an isomorphism. So
-$\CatI$ is $*$-autonomous, and so is its full subcategory $\CatT$, which
-contains the units and the tensors and duals of its objects. \qed
+$\CatI$ is $*$-autonomous. By~(1) with $U = U'$ and $V = V'$, the
+tensors, duals and units of \tgt\ types are \tgt, so the full subcategory
+$\CatT$ is $*$-autonomous too.
+
+\emph{Points as maps.} A map $\unitp \to A$ is a point $f$ with $f \circ
+\pol(\foc) \le U$, as $U \le U'$ (Theorem~\ref{thm:intervals}(2)); since
+$\pol(\foc)(\zs)$ and $f \circ \zs = f$, it satisfies $U$, and conversely
+$U + \pol(\foc) \le U \tp \pol(\foc) = U$. \qed
 
 \subsubsection{Proof of Proposition~\ref{prop:ends-tensor}}\label{app:ends-tensor}
 

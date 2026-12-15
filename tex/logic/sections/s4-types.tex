@@ -237,19 +237,27 @@ $\CatT^{\to}$ be the arrow category of $\CatT$: its objects are the maps
 $g \colon A_0 \to A_1$ of \tgt\ types, and a morphism from $g$ to $h
 \colon B_0 \to B_1$ is a pair $(f_0, f_1)$ of maps with $f_1 \circ g = h
 \circ f_0$. Let $\CatE$ be its full subcategory on the arrows whose series
-is the identity of an interface. Sending an \intv\ type $\ival{U}{U'}$ on
-$R$ to the arrow $\mathrm{id}_R \colon \ival{U}{U} \to \ival{U'}{U'}$, and
-a map $f$ to $(f, f)$, is an isomorphism of categories
+is the identity of an interface.
+
+\begin{proposition}[The arrow picture]\label{prop:arrows}
+Sending an \intv\ type $\ival{U}{U'}$ on $R$ to the arrow $\mathrm{id}_R
+\colon \ival{U}{U} \to \ival{U'}{U'}$, and a map $f$ to $(f, f)$, is an
+isomorphism of categories
 \begin{leftdisplay}
 &\CatI \cong \CatE.
 \end{leftdisplay}
-Indeed, $\mathrm{id}_R$ is a map $\ival{U}{U} \to \ival{U'}{U'}$ exactly
-when $U \le U'$ (Theorem~\ref{thm:intervals}(4)), so the objects of
-$\CatE$ on $R$ are the intervals on $R$ (Theorem~\ref{thm:intervals}(1)).
-A morphism $(f_0, f_1) \colon \mathrm{id}_R \to \mathrm{id}_S$ has $f_1
-\circ \mathrm{id}_R = \mathrm{id}_S \circ f_0$, so $f_0 = f_1 =: f$, a map
-at both ends, and by Theorem~\ref{thm:intervals}(2) these are the maps of
-the intervals; composition and identities agree.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Theorem~\ref{thm:intervals}(4), $\mathrm{id}_R$ is a map $\ival{U}{U}
+\to \ival{U'}{U'}$ exactly when $U \le U'$; so the objects of $\CatE$ on
+$R$ are the intervals on $R$ (Theorem~\ref{thm:intervals}(1)). A morphism
+$(f_0, f_1) \colon \mathrm{id}_R \to \mathrm{id}_S$ has $f_1 \circ
+\mathrm{id}_R = \mathrm{id}_S \circ f_0$, so $f_0 = f_1 =: f$, a map at
+both ends; by Theorem~\ref{thm:intervals}(2) these are the maps of the
+intervals. Composition and identities agree.
+\end{proof}
 
 % ---------------------------------------------------------------------------
 \subsection{Universal approximations}\label{sec:closing}
@@ -394,7 +402,8 @@ $\lowf(A^*) = (\upf A)^*$ and $\upf(A^*) = (\lowf A)^*$.
 % status: by hand, proof in the paper
 
 \begin{proof}
-Under the isomorphism $\CatI \cong \CatE$ of Section~\ref{sec:intervals},
+Under the isomorphism $\CatI \cong \CatE$ of
+Proposition~\ref{prop:arrows},
 $\lowf$ and $\upf$ are the domain and the codomain, and $\iota$ is $A
 \mapsto \mathrm{id}_A$. In every arrow category $\mathcal{C}^{\to}$, for
 an arrow $g \colon a \to b$ and an object $c$, a morphism $g \to
@@ -547,31 +556,14 @@ types.
 \end{theorem}
 % status: by hand, proof in the paper
 
-\begin{proof}
-(1) Read $z$ as a morphism $R \to S^*$. The points of $B^*$ are the tests
-$\pol(V')$ of $B$, and by staging $(z \circ u) \circ v' = z \circ (u +
-v')$; so $z \circ U \le \pol(V')$ says $\pol(U + V')(z)$. Likewise $V
-\circ z \le \pol(U')$ says $\pol(U' + V)(z)$. By
-Lemma~\ref{lem:polars}(4), the meet of the two is the polar of ``$(U +
-V') \orp (U' + V)$'', so it is closed, and its polar is $\cl(U + V') \vee
-\cl(U' + V) = (U \tp V') \vee (U' \tp V)$; and $\clp$ closes the points
-$U + V$ to $U \tp V$. The dual of
-\begin{leftdisplay}
-A^* \tp B^* = \bigl\langle &\pol(U') \tp \pol(V'),\\
-&(\pol(U') \tp \pol(V)) \vee (\pol(U) \tp \pol(V')) \bigr\rangle
-\end{leftdisplay}
-is the stated par, by Theorem~\ref{thm:intervals}(3), as $\pol$ exchanges
-$\vee$ and $\wedge$ and $\tp$ and $\tm$ (Lemma~\ref{lem:polars}(4),
-Proposition~\ref{prop:lattice}(4)). Finally $\unitp = (I, \pol(\foc),
-\foc)$, where $\foc = \pol\eqto{\zs}$ is closed, and $\unitm$ is its dual.
-
-(2) By staging, $f$, read as a point of $R^* \otimes S$, meets the test $u
-+ y$ in $y \circ (f \circ u)$. So it satisfies $\pol(K) \tm W = \pol(K +
-\pol(W))$ exactly when $W(f \circ u)$ whenever $K(u)$. The rest is
-Theorem~\ref{thm:intervals}(2) and~(4), and the par formula for $A^* =
-\ival{\pol(U')}{\pol(U)}$.
-
-(3) For \intv\ types $A$, $B$ and $C$, Proposition~\ref{prop:closing} and
+The proof (Appendix~\ref{app:interval-formulas}) unfolds the definitions
+by staging. For~(1), a test $z$ of $A \ctp B$, read as a morphism $R \to
+S^*$, sends $U$ to points of $B^*$, the tests $\pol(V')$ of $B$, exactly
+when $\pol(U + V')(z)$, as $(z \circ u) \circ v' = z \circ (u + v')$; and
+likewise $V \circ z \le \pol(U')$ says $\pol(U' + V)(z)$. So the tests of
+$A \ctp B$ are the polar of ``$(U + V') \orp (U' + V)$'', whose closure is
+$(U \tp V') \vee (U' \tp V)$ (Lemma~\ref{lem:polars}(4)). For~(3), with
+\intv\ types $A$, $B$ and $C$, Proposition~\ref{prop:closing} and
 currying give
 \begin{leftdisplay}
 \CatI(A \tp B, C) &= \CatC(A \ctp B, C)\\
@@ -582,17 +574,9 @@ currying give
 the first equality holds as $\clp$ is a reflection and $C$ has closed
 points, the second is currying, the third holds as $\clt$ is a
 coreflection and $A$ has closed tests, and the last as $B^* \tm C = (B
-\tp C^*)^* = \clt(B^* \ctm C)$. With $C^*$ in place of $C$, these identities on series identify the maps
-$A \tp B \to C^*$ with the maps $A \to (B \tp C)^*$, naturally. By~(1)
-and Proposition~\ref{prop:lattice}, the tensor is symmetric, has the unit
-$\unitp$ and is associative on objects; its structure maps are those of
-$\Prog$, which relabel (Appendix~\ref{app:interval-formulas}). By~(1)
-with $U = U'$ and $V = V'$, the tensors, duals and units of \tgt\ types
-are \tgt, so $\CatT$ is $*$-autonomous too. Lastly, a map $\unitp \to A$
-is a point $f$ with $f \circ \pol(\foc) \le U$, as $U \le U'$; since
-$\pol(\foc)(\zs)$ and $f \circ \zs = f$, it satisfies $U$, and conversely
-$U + \pol(\foc) \le U \tp \pol(\foc) = U$.
-\end{proof}
+\tp C^*)^* = \clt(B^* \ctm C)$. With $C^*$ in place of $C$, these
+identities on series give the $*$-autonomous structure; the structure maps
+are those of $\Prog$, which relabel.
 
 \paragraph{The adjoints and the tensor.}
 Kelly's doctrinal adjunction says how the adjoints of a strong monoidal

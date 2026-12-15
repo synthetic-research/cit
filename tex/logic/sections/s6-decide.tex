@@ -266,25 +266,29 @@ $r'$ of its index, a planted tree at a partner of $r'$; so
   \sum_{r'' \dual r'} \varphi(r'') \qquad (r \in \pos),
 \end{leftdisplay}
 a polynomial system that determines the coefficients of the series
-$\varphi(r)$, one degree after another. Write $\mval^{(b)}(z)$ for the
-part of $\mval(z)$ from the classes of cycle rank $b$. A tree has one more
-instance than links, and its automorphisms act freely on its instances and
-on its links; so $\mval^{(0)}$ is the weighted count of the trees with a
-marked instance, up to isomorphism, less that of the trees with a marked
-link. Cut at the mark, each count becomes a polynomial in $z$ and the
-series $\varphi(r)$. A class of cycle rank $1$ is a cycle with planted
-trees attached, and it reads as a closed sequence of \emph{steps}: a step
-enters an instance at a position $r_1$, leaves it at another position $r_2$
-of the same index, and enters the next instance at a partner $r_3$ of
-$r_2$, while planted trees hang at the other positions. Let $\Omega$ be the
-matrix, indexed by the positions on $R$, whose entry $\Omega(r_1, r_3)$ is
-the series of the steps from $r_1$ to $r_3$, again a polynomial in $z$ and
-the series $\varphi(r)$. Marking an instance on a cycle of $k$ instances,
-and one of the two directions around the cycle, gives $2k$ markings, on
-which the automorphisms act freely; so
+$\varphi(r)$, one degree after another.
+
+Write $\mval^{(b)}(z)$ for the part of $\mval(z)$ from the classes of
+cycle rank $b$. A tree has one more instance than links, and its
+automorphisms act freely on its instances and on its links; so
+$\mval^{(0)}$ is the weighted count of the trees with a marked instance,
+up to isomorphism, less that of the trees with a marked link. Cut at the
+mark, each count becomes a polynomial in $z$ and the series $\varphi(r)$.
+
+A class of cycle rank $1$ is a cycle with planted trees attached, and it
+reads as a closed sequence of \emph{steps}: a step enters an instance at a
+position $r_1$, leaves it at another position $r_2$ of the same index, and
+enters the next instance at a partner $r_3$ of $r_2$, while planted trees
+hang at the other positions. Let $\Omega$ be the matrix, indexed by the
+positions on $R$, whose entry $\Omega(r_1, r_3)$ is the series of the
+steps from $r_1$ to $r_3$, again a polynomial in $z$ and the series
+$\varphi(r)$. Marking an instance on a cycle of $k$ instances, and one of
+the two directions around the cycle, gives $2k$ markings, on which the
+automorphisms act freely; so
 \begin{leftdisplay}
 &\mval^{(1)}(z) = \frac12 \sum_{k \ge 1} \frac{\trace(\Omega^k)}{k}.
 \end{leftdisplay}
+
 At a real point $\xi$ where the entries of $\Omega$ have finite values,
 this sum has the value $-\frac12 \log\det(1 - \Omega)$, for the matrix of
 these values, when every eigenvalue of that matrix has modulus less than
@@ -444,8 +448,9 @@ question is which power of the factorial does: the series has the
 &\nu := \limsup_{n \to \infty} \frac{\log \max(1, a_n)}{n \log n},
 \end{leftdisplay}
 and a series $\sum_n a_n z^n$ is \emph{Gevrey of order} $\nu' \ge 0$ when
-$a_n \le C^n (n!)^{\nu'}$ for some $C$ and all $n \ge 1$. For a vector $m
-= (m_j)_{j \in J}$ of natural numbers, let $V_m$ be the set of the
+$a_n \le C^n (n!)^{\nu'}$ for some $C$ and all $n \ge 1$.
+
+For a vector $m = (m_j)_{j \in J}$ of natural numbers, let $V_m$ be the set of the
 instances $(j, i)$ with $1 \le i \le m_j$; let $|m| := \sum_j m_j$, $m! :=
 \prod_j m_j!$ and $w^m := \prod_j w_j^{m_j}$; and let $\mathrm{Acc}(V_m)$
 be the set of the accepted interactions with the set of instances $V_m$.
@@ -635,28 +640,30 @@ with an initial state $q_0$ and a halting state $q_h$
 a word $\omega$ after $k$ steps when its run from the tape that holds
 $\omega$, with the head on the first letter of $\omega$, first reaches
 $q_h$ after $k$ steps; $\mathrm{Halt}(M)$ is the set of the words on which
-it halts. Words, machines and finite programmes are coded by words. A set
-is \emph{recursively enumerable}, or \emph{r.e.}, when it is
-$\mathrm{Halt}(M)$ for a machine $M$, and a \emph{difference of r.e.\
-sets} is a set $E \setminus E'$ with $E$ and $E'$ r.e. A set $E$ is
-$\Sigma^0_1$ when, for a decidable relation $D$, $\omega \in E$ exactly
-when $D(\omega, i)$ holds for some number $i$; it is $\Sigma^0_2$ when, for
-a decidable relation $D$, $\omega \in E$ exactly when there is an $i$ such
-that $D(\omega, i, l)$ holds for every $l$; and it is $\Pi^0_1$ when its
-complement is $\Sigma^0_1$. The $\Sigma^0_1$ sets are the r.e.\ sets: a
-machine can search for $i$, and a machine halts on $\omega$ exactly when,
-for some $i$, it halts on $\omega$ within $i$ steps. A set $E$
-\emph{reduces} to $E'$ when, for a computable function $f$, $\omega \in E$
-exactly when $f(\omega) \in E'$; and $E'$ is \emph{complete} for a class of
-sets when it lies in the class and every set of the class reduces to it.
-The set of the pairs $(M, \omega)$ with $\omega \in \mathrm{Halt}(M)$ is
-r.e., by a universal machine \cite[\S\S6--7]{Turing1937}, and it is not
-decidable: Turing shows that no machine decides whether a given machine
-ever prints a given symbol \cite[\S8]{Turing1937}, and a machine that runs
-a given one, and halts as soon as this one is about to print the symbol,
-halts exactly when it prints it. Each of the four classes above contains
-this set or its complement, so no set that is complete for one of them is
-decidable.
+it halts. Words, machines and finite programmes are coded by words.
+
+A set of words is \emph{recursively enumerable}, or \emph{r.e.}, when it
+is $\mathrm{Halt}(M)$ for a machine $M$, and a \emph{difference of r.e.\
+sets} is a set $E \setminus E'$ with $E$ and $E'$ r.e. For a decidable
+relation $D$, the set of the words $\omega$ such that $D(\omega, i)$ for
+some number $i$ is $\Sigma^0_1$, and the set of the $\omega$ for which
+some $i$ has $D(\omega, i, l)$ for every $l$ is $\Sigma^0_2$; a set is
+$\Pi^0_1$ when its complement is $\Sigma^0_1$. The $\Sigma^0_1$ sets are
+the r.e.\ sets: a machine can search for $i$, and a machine halts on
+$\omega$ exactly when, for some $i$, it halts on $\omega$ within $i$
+steps.
+
+A set $E$ \emph{reduces} to $E'$ when, for a computable function $f$,
+$\omega \in E$ exactly when $f(\omega) \in E'$; and $E'$ is
+\emph{complete} for a class of sets when it lies in the class and every
+set of the class reduces to it. The set of the pairs $(M, \omega)$ with
+$\omega \in \mathrm{Halt}(M)$ is r.e., by a universal machine
+\cite[\S\S6--7]{Turing1937}, and it is not decidable: Turing shows that no
+machine decides whether a given machine ever prints a given symbol
+\cite[\S8]{Turing1937}, and a machine that runs a given one, and halts as
+soon as this one is about to print the symbol, halts exactly when it
+prints it. Each of the four classes above contains this set or its
+complement, so no set that is complete for one of them is decidable.
 
 How does a programme run a machine? Take the states and the letters of $M$
 to be symbols, and write $(t_1, t_2, \dots, t_n)$ for $(t_1, (t_2, \dots,
@@ -677,10 +684,11 @@ Definition~\ref{def:clocked}, in Appendix~\ref{decide:app-encoding}, lists
 these clauses, by the state, the letter read, the move, and whether the
 half-tapes are empty where the step acts; they form the programme
 $\Delta(M)$. Exactly one of them applies to each snapshot whose state is
-not $q_h$, and none to the others (Lemma~\ref{lem:determinism}). The
-\emph{start} $[\sy a^+(g_\omega, \nil)]$ of a word $\omega$ begins a run,
-the \emph{stop} $[\sy a^-((q_h, y_1, y_2), y)]$ ends it, and the
-\emph{wait clause}
+not $q_h$, and none to the others (Lemma~\ref{lem:determinism}).
+
+A run begins with the \emph{start} $[\sy a^+(g_\omega, \nil)]$ of the
+word $\omega$, and ends with the \emph{stop} $[\sy a^-((q_h, y_1, y_2),
+y)]$; the \emph{wait clause}
 \begin{leftdisplay}
 &[\sy a^-((q_h, y_1, y_2), y), \ \sy a^+((q_h, y_1, y_2), \sy s(y))]
 \end{leftdisplay}
