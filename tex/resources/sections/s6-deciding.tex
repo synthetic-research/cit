@@ -113,11 +113,11 @@ That integer is computed by about $2d$ multiplications, by repeated
 squaring, but it can have exponentially many digits, and deciding
 finiteness will mean deciding the signs of such integers. When it is
 positive, $e^{\mval} = \eta'^{\,2^{d-1}}/(\eta'^{\,2^{d-1}} -
-2\eta^{2^{d-1}})$ is rational, as Theorem~\ref{thm:rational} says of every
-finite scalar with rational weights; but its numerator and denominator can
-have exponentially many digits too. The rules of
-$D_d$ have at most one variable each, and the number of variables of a
-rule, its rank, is what the cost depends on.
+2\eta^{2^{d-1}})$ is rational, as Theorem~\ref{thm:rational} says
+whenever the weights are rational and $\mval$ is finite; but its numerator
+and denominator can have exponentially many digits too. The rules of $D_d$
+have at most one variable each, and the number of variables of a rule, its
+rank, is what the cost depends on.
 
 % ---------------------------------------------------------------------------
 \subsection{The problems}\label{dec:sec-problems}
@@ -740,8 +740,8 @@ The lower bound simulates a machine with polynomial space. As in
 \compIII, Proposition ``Undecidable tests'', the tape is cut in two lists
 at the head; there the clauses are not balanced, a clock $\sy s(y)$ grows
 at every step, and the tests are undecidable. Here balance keeps each
-variable at its depth, so the tape has a fixed number $L$ of cells, and a
-record at the cut $j$ holds
+variable at its depth, so the simulation uses a tape with a fixed number
+$L$ of cells, and a record at the cut $j$ holds
 \begin{leftdisplay}
 (\sy{tag}, \decpad^{L-j}(t), \decpad^{j}(t')),
 \end{leftdisplay}
