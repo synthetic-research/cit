@@ -129,7 +129,26 @@ by the identities of Appendix~\ref{copying:app-no-products}. If the focus
 rejects $s_\infty$, the test $t$ fails every point and the point $v$
 fails every test, so both conditions hold. If it accepts $s_\infty$, $v$
 passes every test and $t$ passes every point, so neither holds, and
-neither $L(\Psi)$ nor $G(\Psi)$ is an \intv\ type. \qed
+neither $L(\Psi)$ nor $G(\Psi)$ is an \intv\ type.
+
+At every focus, $L'(\Psi)$ and $G'(\Psi)$ are \tgt\ types. On the points
+of $\Psi$, $\cl(\false) = \pol(\pol(\false)) = \pol(\true)$, the points
+that pass every test; so every test passes every point satisfying
+$\cl(\false)$, and $\pol(\cl(\false)) = \true$. Hence $L'(\Psi) = (\Psi,
+\pol(\true), \true)$ has each side the polar of the other, and so has
+$G'(\Psi)$, dually. Let $B = (\Psi', V, Y)$ be an \intv\ type, and $f
+\colon \Psi \to \Psi'$ a morphism. The point condition $f \circ \false \le
+V$ holds vacuously, and $V$ is closed, so $f \circ \cl(\false) \le V$ by
+Lemma~\ref{lem:transfer}; the test condition $Y \circ f \le \true$ always
+holds. So every morphism $\Psi \to \Psi'$ is a map $L'(\Psi) \to B$, and
+dually every morphism $\Psi' \to \Psi$ is a map $B \to G'(\Psi)$, as the
+tests $Y$ of $B$ are closed. As for \compat\ types, $L' \dashv U \dashv
+G'$ on \intv\ types, and on \tgt\ types, which form a full subcategory
+containing $L'(\Psi)$ and $G'(\Psi)$, with the identity series as units
+and counits. If the focus rejects $s_\infty$, then $\cl(\false) = \false$
+on the points and on the tests, so $L' = L$ and $G' = G$; if it accepts
+$s_\infty$, the point $v$ satisfies $\cl(\false)$, so $L'(\Psi) \ne
+L(\Psi)$, and dually $G'(\Psi) \ne G(\Psi)$. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{prop:no-products}}\label{copying:app-no-products}
@@ -189,25 +208,14 @@ s = \zs$, and as weights are nonnegative, $x \circ r = x' \circ r =
 \zs$. So every point $r + s$ is sent to $(s, s)$, and $(\zs,
 \emptyconf)$ is not reached, a contradiction.
 
-(2) By Lemma~\ref{lem:karoubi}(3), and by Theorem~\ref{thm:adjoints} over
-$\Prog$, the forgetful functor $U$ has the left adjoint $L$, so it
+(2) By Lemma~\ref{lem:karoubi}(3), and by Theorem~\ref{thm:adjoints}
+over $\Prog$, the forgetful functor $U$ has a left adjoint, $L$ on
+\compat\ types and $L'$ on \intv\ and \tgt\ types, at every focus. So it
 carries limits to limits: a terminal type $T$ to a terminal object $UT$
 of $\Prog$ or of $\Kar(\Prog)$, and a product of types $A$ and $B$, with
 its projections, to a product of $UA$ and $UB$. Over $\Prog$ both
 contradict~(1); over $\Kar(\Prog)$ the first does, and so does the
 second when $UA = UB = (I, \zs)$.
-
-(3) At a focus that rejects $s_\infty$, this is~(2). Let the focus accept
-$s_\infty$; by~(2) it remains to treat \intv\ types, which include the
-\tgt\ ones. Let $A = (R, U, X)$ be one. Its predicates $U$ and $X$ are
-closed, and a closed predicate is kept by adding $s_\infty$: if $U =
-\pol(Y)$, then $y \circ (u + s_\infty) = y \circ u + s_\infty = s_\infty$
-is accepted for every test $y$ with $Y(y)$, and likewise for $X$. So
-$\mathrm{id}_R + s_\infty$ sends each point $u$ of $A$ to the point $u +
-s_\infty$, and each test $x$ of $A$, by precomposition, to the test $x +
-s_\infty$: it is a map $A \to A$. It differs from $\mathrm{id}_R$, which
-has no clause without literals. So $A$ has two endomorphisms and is not
-terminal; for the same reason it is not initial.
 
 Finally, $R \mapsto R^*$, $(R, \varphi) \mapsto (R, \varphi)^*$ and $A
 \mapsto A^*$, the identity on series, are isomorphisms from these
@@ -906,15 +914,21 @@ a^-(\nil)]$, where $v$ lies on $S$ and $[\sy a^-(\nil)]$ is not a
 renaming of $\drp$; so $(f \circ g')(\drp) = 0$. Hence no object of
 $\Prog$ or of $\Kar(\Prog)$ has a cofree commutative comonoid.
 
-(2) By Lemma~\ref{lem:karoubi}(3), and by Theorem~\ref{thm:adjoints} over
-$\Prog$, $L(\Psi) = (\Psi, \false, \true)$ is a type of the kind for
-every object $\Psi$, and every morphism out of $L(\Psi)$ is a map to
-every type on its target. The tensor of the kind gives $L(\Psi) \otimes
-L(\Psi') = L(\Psi \otimes \Psi')$: for \compat\ types, the points of
+(2) In this proof, $L$ stands for $L'$ on \intv\ and \tgt\ types. By
+Lemma~\ref{lem:karoubi}(3), and by Theorem~\ref{thm:adjoints} over
+$\Prog$, $L(\Psi)$ is a type of the kind for every object $\Psi$, at
+every focus, and every morphism out of $L(\Psi)$ is a map to every type
+of the kind on its target. The tensor of the kind gives $L(\Psi) \otimes
+L(\Psi') = L(\Psi \otimes \Psi')$. For \compat\ types, the points of
 $L(\Psi) \ctp L(\Psi')$ are $\false + \false = \false$, and its tests are
-the maps $L(\Psi) \to L(\Psi')^* = G(\Psi'^*)$, which are all the tests;
-for \intv\ and \tgt\ types, closing the points keeps $\false$, which is
-closed. The unit of the kind lies on $(I, \zs)$. So the structure maps
+the maps $L(\Psi) \to L(\Psi')^* = G(\Psi'^*)$, which are all the tests.
+For \intv\ types, the tests of $L'(\Psi) \tp L'(\Psi')$ are those of
+$L'(\Psi) \ctp L'(\Psi')$, the maps $L'(\Psi) \to L'(\Psi')^* =
+G'(\Psi'^*)$, which are all the tests; so its points, a closed predicate
+that every test passes, lie below $\pol(\true) = \cl(\false)$, the least
+closed predicate, and are $\cl(\false)$. The \tgt\ tensor of \tgt\ types
+is their \intv\ tensor (Theorem~\ref{thm:interval-formulas}(3)). The unit
+of the kind lies on $(I, \zs)$. So the structure maps
 of the comonoids $((I, \zs), \zs, \zs)$ and $\mathbb{A}$ of the base are
 maps $L(I) \to \unitp$, $L(I) \to L(I) \otimes L(I)$, $L(\{\sy a\}) \to
 \unitp$ and $L(\{\sy a\}) \to L(\{\sy a\}) \otimes L(\{\sy a\})$; the
