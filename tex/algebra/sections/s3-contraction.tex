@@ -724,8 +724,7 @@ logarithm of a determinant comes with counts, not with sets.
 % ---------------------------------------------------------------------------
 
 Are the axioms independent where the results use them? Unification modulo
-an equational theory that is not unitary keeps (C1)--(C3) and loses (C4).
-Let $\sy f$ be a binary symbol, \emph{commutative}:
+commutativity, which is not unitary, keeps (C1)--(C3) and loses (C4). Let $\sy f$ be a binary symbol, \emph{commutative}:
 $\sy f(t, u) = \sy f(u, t)$ for all terms. Unification modulo commutativity
 is finitary: every finite set of equations has a finite minimal complete
 set of unifiers, unique up to equivalence \cite{BaaderSnyder2001}. In
@@ -733,9 +732,9 @@ set of unifiers, unique up to equivalence \cite{BaaderSnyder2001}. In
 Proposition~\ref{prop:contraction-stellar}(2), with terms taken modulo
 commutativity, and $\ctr{C}{N}$ is the sum, over a minimal complete set of
 unifiers of $E(N)$, of the contractions that they give. Axioms (C1) and
-(C2) hold as for syntactic unification, and so does (C3), with the
-unifiers chosen to fix the variables of the other factor and to introduce
-none of them.
+(C2) hold as for syntactic unification, and so does (C3): the equations of
+a matching of one factor have no variable of the other, so their unifiers
+can be chosen to fix those variables and to introduce none of them.
 
 \begin{proposition}[Commutative unification fails staging]%
 \label{prop:contraction-commutative}
@@ -750,10 +749,12 @@ with its pair $P$ on $\sy a$ and its pair $Q$ on $\sy b$. Then
 \ctr{(\ctr{C}{Q})}{P} = \ctr{C}{\{P, Q\}} = [\sy r^+(\sy g(u, u))].
 \end{leftdisplay}
 So \textup{(C4)} fails, $\D_{\sy a} \D_{\sy b} [C] \ne \D_{\sy b}
-\D_{\sy a} [C]$, $\val(C, \{P, Q\}) = \frac32 [\sy r^+(\sy g(u, u))]$, and,
-under completeness, staging on $\sy a$ and then $\sy b$, staging on
-$\sy b$ and then $\sy a$, and executing on $\{\sy a, \sy b\}$ at once give
-$2$, $1$ and $\frac32$ times $[\sy r^+(\sy g(u, u))]$.
+\D_{\sy a} [C]$ and $\val(C, \{P, Q\}) = \frac32 [\sy r^+(\sy g(u, u))]$.
+Let $K_1$ and $K_2$ be the two factors of $C$, $S := z [K_1] + z [K_2]$,
+and $S_B := \log \cp_B \, e^{\D_B} e^S$, with the completeness projection
+$\cp_B := \cp_{B,\Types}$. The coefficients of $z^2 [\sy r^+(\sy g(u, u))]$
+in $(S_{\sy a})_{\sy b}$, in $(S_{\sy b})_{\sy a}$ and in
+$S_{\{\sy a, \sy b\}}$ are $2$, $1$ and $\frac32$.
 \end{proposition}
 % status: by hand, proof in the paper
 
@@ -765,22 +766,25 @@ $\sy f(x, y) \eqd \sy f(v, v)$, which has one (Appendix~\ref{app:proofs-contract
 
 So staging, the residual form of the correspondence and the first law of
 contraction need (C4), while the correspondence with averaged values holds
-without it. The other separations are computed, by brute force against the
-operator on small configurations.
+without it. \compI\ gives a system without terms that satisfies
+(C1)--(C3) and (R) and fails (C4): only matchings of at most one pair
+contract there (Proposition ``Each property is needed'' in \compI). The
+other separations are computed, by brute force against the operator on
+small configurations.
 
 \begin{observation}[Further separating instances]%
 \label{obs:contraction-separating}
 \leavevmode
 \begin{enumerate}
-\item Unification with a bound on the depth of terms, and a relational
-  system without terms, satisfy \textup{(C1)}--\textup{(C3)} and fail
-  \textup{(C4)}.
+\item Unification with a bound on the depth of terms, in which a
+  contraction that would create a term deeper than the bound is $0$,
+  satisfies \textup{(C1)}--\textup{(C3)} and fails \textup{(C4)}.
 \item Unification with rigid variables, which are never renamed apart, so
   that the product juxtaposes lists as they are and a contraction applies
-  its unifier to the whole list, and a relational system whose contractions
-  are weighted by size, satisfy \textup{(C1)}, \textup{(C2)} and
-  \textup{(C4)} and fail \textup{(C3)}; staging adds multiplicities in
-  both, and for rigid variables the correspondence fails in degree $3$.
+  its unifier to the whole list, satisfies \textup{(C1)}, \textup{(C2)} and
+  \textup{(C4)} and fails \textup{(C3)}. So staging adds multiplicities
+  there (Theorem~\ref{thm:multiplicities}), while the correspondence fails
+  in degree $3$.
 \end{enumerate}
 \end{observation}
 % status: computed, brute force against the operator on small
@@ -802,6 +806,6 @@ with the requirement projection inserted
 
 So the formula needs (C1)--(C3), staging needs (C1) and (C4), and the
 necessity of the exact conditions needs (R); stellar resolution has them
-all, and (C4) is what its unification contributes. On programmes, where
+all, and (C4) and (U) are what its unification contributes. On programmes, where
 (C4) makes each coefficient a sum of residuals, the formula becomes the
 execution of the next section.

@@ -140,9 +140,28 @@ $\{P, Q\}$ together force $x$, $y$, $u$ and $v$ to be equal, and give the
 same. By Lemma~\ref{lem:contraction-pairs}, (C4) would make the two orders
 agree. $C$ has one pair on each symbol, so $\D_{\sy b} \D_{\sy a} [C]$ and
 $\D_{\sy a} \D_{\sy b} [C]$ are the two iterated contractions, and
-$\val(C, \{P, Q\})$ is their mean. Under completeness, staging on
-$\sy a$ keeps $\ctr{C}{P}$ and then $\ctr{(\ctr{C}{P})}{Q}$; staging on
-$\sy b$ first keeps $\ctr{(\ctr{C}{Q})}{P}$; and at once, the term
-$\frac12(\D_{\sy a} + \D_{\sy b})^2 [C]$, which is $\val(C, \{P, Q\})$, is
-the only one with no position on $\sy a$ or $\sy b$.
+$\val(C, \{P, Q\})$ is their mean.
+
+For the executions, write $A := [\sy a^-(\sy f(u, u))] = \ctr{K_2}{Q}$ and
+compute in degrees $1$ and $2$; once the part of degree $1$ of a series
+$1 + F$ vanishes, its logarithm agrees with $F$ in degree $2$. A
+configuration survives $\cp_B$ only if it has no position on $B$. Both
+$K_1$ and $K_2$ keep a literal on $\sy a$, and so do the configurations of
+$\frac12 K_1^2$ and $\frac12 K_2^2$ and their contractions, since two
+literals $\sy a^+$, or two literals $\sy a^-$, form no pair. So
+$S_{\{\sy a, \sy b\}}$ and $S_{\sy a}$ vanish in degree $1$, and in degree
+$2$ only the term $[C] = [K_1][K_2]$ of $e^S$ contributes: by
+Proposition~\ref{prop:matching}, $S_{\{\sy a, \sy b\}}$ has
+$z^2 \val(C, \{P, Q\})$, and $S_{\sy a}$ has $z^2 [\ctr{C}{P}]$, whose
+contraction on $\sy b$ gives $(S_{\sy a})_{\sy b}$ the term
+$z^2 [\ctr{(\ctr{C}{P})}{Q}]$. In the other order, $K_1$ has no position on
+$\sy b$, so $S_{\sy b}$ has $z [K_1] + z [A]$ in degree $1$. In degree $2$,
+by Theorem~\ref{thm:contraction-correspondence}, it comes from connected
+interactions of two instances linked on $\sy b$, which are copies of $K_2$;
+their configurations have two literals $\sy a^-$ and no $\sy a^+$, form no
+pair on $\sy a$ and do not survive $\cp_{\sy a}$. In degree $2$,
+$e^{S_{\sy b}}$ has the term $z^2 [K_1] [A]$, whose one pair on $\sy a$
+contracts to $[\sy r^+(\sy g(u, u))]$, beside $\frac12 z^2 [K_1]^2$ and
+$\frac12 z^2 [A]^2$, which have no pair on $\sy a$. So
+$(S_{\sy b})_{\sy a}$ has $z^2 [\sy r^+(\sy g(u, u))]$.
 \end{proof}
