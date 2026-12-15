@@ -7,10 +7,11 @@ Which results are proved in Lean, which are supported by computed checks,
 and which rest on proofs by hand alone? Table~\ref{checks:tab} answers
 section by section; the status line of each result, where it appears, is
 the authority. Two folders accompany the source of this paper. The folder
-\texttt{record} lists the $52$ Lean declarations, at commit
+\texttt{record} lists $52$ of the Lean declarations, at commit
 \texttt{603d9447} of the main branch of the Lean library of this series,
 each with what it states in the terms of this paper and where its scope
-differs from the statement of the paper; it also describes each computed
+differs from the statement of the paper, and the status lines of the
+results name further ones; it also describes each computed
 check, with its counts and the time of one run. The folder
 \texttt{checks} holds the $33$ scripts of the checks and their recorded
 outputs, and its file \texttt{README.md} gives the commands.
@@ -65,10 +66,10 @@ Lean & Computed & By hand\\
   The composition bound and its attainment; the flows, sizes and
   residual of the scanner; the size of residuals and of pruned terms;
   pruning commutes with steps ($9$).
-  & Pruning and its size bound, with a negative control at three
-  variables ($2$ scripts).
-  & The size of the scanner in bits; the count $(1 + m)(h + 1)^2 +
-  m$.\\[4pt]
+  & Pruning and the size bound $(1 + 2m)(h + 1)^2 + m$, with a negative
+  control at three variables ($2$ scripts).
+  & The size of the scanner in bits; the count $(1 + m)h(h + 1)/2 + m$ of
+  Lemma~\ref{lem:pruning}(3).\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:focus}, \nameref{sec:focus}}}\\*[2pt]
   Ground relations and their congruences; canonical bases and least
   ranks of finite flat points; the normal form; the observations of the

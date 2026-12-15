@@ -77,8 +77,8 @@ already determine its points.
 
 Read on the dual interface, a test basis is a set of generators. A test
 of $R^*$ is a series on $R$, that is a point of $R$, and the two meet in
-the same series (\compIII, after Definition ``Compatible, interval and
-tight types''). So a set $G$ of points of $R$ is a test basis of the
+the same series (\compIII, Definition ``Compatible, interval and tight
+types''(4), and the text after it). So a set $G$ of points of $R$ is a test basis of the
 closed predicate $\pol(U)$ on the points of $R^*$ exactly when $\pol(G) =
 \pol(U)$, that is, exactly when $\cl(G) = U$. We call $U$ \emph{finitely
 generated} when $\cl(G) = U$ for a finite set $G$. This says that the
@@ -362,8 +362,9 @@ out the proof nets (\compIII, Theorem ``Proved below''(2)).
 For the types that the connectives build, Proposition~\ref{types:prop-tensor}
 answers the question of \compIII\ when an atom is interpreted by a type
 that is not finitely based. Suppose instead that every atom is. The par
-keeps finite test bases, and the dual turns a test basis into a set of
-generators (Section~\ref{types:sec-bases}). So the types to look at are
+keeps finite test bases (Section~\ref{types:sec-tensors}), and the dual
+turns a test basis into a set of generators
+(Section~\ref{types:sec-bases}). So the types to look at are
 the \emph{finitely presented} ones: the \tgt\ types $\ival{U}{U}$ with $U =
 \pol(T) = \cl(G)$ for a finite set $T$ of tests and a finite set $G$ of
 points. The dual of such a type is finitely presented, with $T$ and $G$
@@ -604,9 +605,9 @@ dual interface, the \tgt\ type $\ival{\pol\eqto{v}}{\pol\eqto{v}}$ has the
 one test $v$, and its points are not finitely generated, as a finite set
 $G$ with $\cl(G) = \pol\eqto{v}$ would be a finite test basis of
 $\cl\eqto{v}$. So the formulas built from atoms and their duals need both
-sides finite. At $\Fset$ the bound of~(1) uses only the test bases of the
-factors: the tensor keeps finite test bases, and so does the par, at
-every focus. Which of these formulas stand for finitely based types when
+sides finite. At $\Fset$ the tensor keeps finite test bases, as the bound
+of~(1) uses only the test bases of the factors; the par keeps them at
+every focus (Section~\ref{types:sec-tensors}). Which of these formulas stand for finitely based types when
 the atoms are interpreted by finitely based types that are not finitely
 generated is open (Section~\ref{rel:open}).
 
@@ -787,8 +788,8 @@ the transport at one place while any two of them together do not.
 
 The connectives act on closed predicates. Do they keep the principal ones,
 the closures $\cl\eqto{u}$ of single points? Two of them do, at every
-focus; the join does not, at any of the five; and at $\Fset$ the meet
-does.
+focus; the join does not, at any of the five (at $\Ffin$ and $\FGoI$, no
+finite flat point generates it); and at $\Fset$ the meet does.
 
 \begin{proposition}[Operations on principal predicates]%
 \label{types:prop-operations}
@@ -858,9 +859,8 @@ based. The generator $w$ of~(4) need not be flat. For $u := \emptyconf +
 e_{\sy b, d}$, and $w$ may be taken to be $\emptyconf + [\sy a^-(c), \sy
 b^+(c), \sy a^-(d), \sy b^+(d)]$, a clause with four literals. No finite
 flat point has this cone, whose ray contains none of the vectors $e_{\sy
-a, t} + e_{\sy b, t'}$; so the meet of the principal predicates of two
-ground finite flat points is principal, and no finite flat point
-generates it.
+a, t} + e_{\sy b, t'}$; so the meet of these two principal predicates is
+principal, and no finite flat point generates it.
 
 % ---------------------------------------------------------------------------
 \subsection{Compositional tests}\label{types:sec-compositional}
@@ -880,8 +880,8 @@ it is, the tests that single out the proof nets of a formula factor
 through the wire: they are composites $z \circ p \circ h$, where $h$ is
 built from the block tests of a switching with one block left open, $p$
 is a probe of that block, a morphism into the interface of the wire, and
-$z$ is a test of $\alpha^* \tm \alpha$ (\compIII, Section ``Finitely many
-tests''). At $\Fe$ the wire is closed, and finitely many composites
+$z$ is a test that the wire passes (\compIII, Theorem ``Factorisation of
+proof tests'', in Section ``Finitely many tests''). At $\Fe$ the wire is closed, and finitely many composites
 suffice.
 
 At $\Ffin$, $\FGoI$ and $\Fset$ the wire is not closed, as the scalar

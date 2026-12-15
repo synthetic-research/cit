@@ -438,18 +438,16 @@ what an observation of \compIII\ sees.
   the flows (Lemma~\ref{flows:balanced}), and an argument of height $h$
   has at least $2h + 1$ nodes, so the rank is at most $2^{(n - 1)/2}$.
   What is the fastest growth?
-\item \emph{The size of residuals at rank $2$.} At rank at most $2$ the
-  residuals have polynomial size
-  (Theorem~\ref{thm:polynomial-residuals}). What is the tight bound, for
-  flows whose sides have at most $m$ nodes and height at most $h$? A finer
-  count of skeletons than the one of Section~\ref{sec:composition}, which
-  we have checked only in outline, gives at most $(1 + m)h(h + 1)/2 + m$
-  nodes.
+\item \emph{The size of residuals at rank $2$.} At rank at most $2$, for
+  flows whose sides have at most $m$ nodes and height at most $h$, the
+  residuals have at most $(1 + m)h(h + 1)/2 + m$ nodes
+  (Theorem~\ref{thm:polynomial-residuals} and
+  Lemma~\ref{lem:pruning}(3)). How tight is this bound?
   The following is an observation from a random search, not a theorem,
   and its script is not among the checks of Appendix~\ref{app:checks}. In
   $27{,}804$ random programmes of balanced flows of rank at most $2$, with
   $m \le 15$ and $h \le 4$, all the residuals of all paths were computed,
-  and none had more than $27$ nodes, while that count allows $175$ at $m =
+  and none had more than $27$ nodes, while the bound allows $175$ at $m =
   15$ and $h = 4$.
 \end{itemize}
 
@@ -560,9 +558,11 @@ that single out the proofs are then built from tests of the parts
 (Section~\ref{types:sec-compositional}). Four questions remain.
 \begin{itemize}
 \item \emph{Which foci close the wire?} Among the foci that accept
-  $\emptyconf$, $\Fe$ closes it, and so does the focus $\{2^n \emptyconf
-  : n \ge 0\}$ of \compIII, while $\Ffin$, $\FGoI$, $\Fset$ and $\Fone$
-  do not (Section~\ref{types:sec-compositional}).
+  $\emptyconf$, $\Fe$ closes it, and so do the two foci of \compIII\ that
+  accept the scalars $2^n \emptyconf$ for $n \ge 0$, and the scalars $n
+  \emptyconf$ for $n \ge 1$ with $[\nil]$ (\compIII, Propositions ``The
+  wire at the foci'' and ``The wire at $q_+$''), while $\Ffin$, $\FGoI$,
+  $\Fset$ and $\Fone$ do not (Section~\ref{types:sec-compositional}).
 \item \emph{Probes.} Call a predicate \emph{cut out by probes} when it
   holds of exactly the points that a set of morphisms into the interface
   of the wire all send to the wire. Is every closed predicate at $\Fe$ cut
