@@ -363,9 +363,9 @@ number of subterms of the arguments of $P$ plus $|\decFr|^2 + 1$.
 
 \begin{lemma}\label{dec:micro}
 Let $\Omega_{\mathrm{mic}}$ be the matrix of the micro graph. Then
-$c(\Omega_{\mathrm{mic}}) = c(\Omega_{K_1})$. So $P$ has a solvable word
-exactly when the micro graph has a closed walk, and $\mval < \infty$
-exactly when $\specrad(\Omega_{\mathrm{mic}}) < 1$.
+$c(\Omega_{\mathrm{mic}}) = c(\Omega_{K_1})$. Moreover, $P$ has a solvable
+word exactly when the micro graph has a closed walk, whatever the weights,
+and $\mval < \infty$ exactly when $\specrad(\Omega_{\mathrm{mic}}) < 1$.
 \end{lemma}
 % status: by hand, proof in the paper
 
@@ -378,11 +378,14 @@ to a later one of the same rule; so every closed walk visits $o_0$. A
 closed walk that starts at $(o_0, v)$ and visits $o_0$ $e$ times is a
 sequence of $e$ complete macros, from $v$ back to $v$, and its weight is
 that of the word of their rules; conversely, every closed walk of macros
-gives one such walk, the operations being partial maps. By
+gives one such walk, the operations being partial maps. This
+correspondence does not use the weights, and an edge of the weight $0$ is
+still an edge; so, by Lemma~\ref{dec:compiler}(2), $P$ has a solvable word
+exactly when the micro graph has a closed walk. By
 Lemma~\ref{dec:rotation}, $c(\Omega_{\mathrm{mic}}) = \sum_{e \ge 1}
-\trace(\Omega_{K_1}^e)/e = c(\Omega_{K_1})$. The rest follows from
-Lemmas~\ref{dec:compiler} and~\ref{dec:transfer} and \PaperIII, Lemma
-``Nonnegative matrices''.
+\trace(\Omega_{K_1}^e)/e = c(\Omega_{K_1})$, and the claim on $\mval$
+follows from Lemma~\ref{dec:transfer} and \PaperIII, Lemma ``Nonnegative
+matrices''.
 \end{proof}
 
 \begin{proposition}\label{dec:exist-one}
@@ -767,7 +770,8 @@ then blanks; let $L_1$ be the least number with $2^{L_1} > |\Theta| L_0
 first $j$ entries of the list $t$, nearest first, and the cells $j + 1,
 \dots, L$ are the first $L - j$ entries of $t'$. The cells $1, \dots, L_0$
 hold the tape, and the cells $L_0 + 1, \dots, L$ a binary clock, with the
-digits $\sy 0$ and $\sy 1$, least significant first. The head on the cell
+digits $\sy 0$ and $\sy 1$, least significant first; the letters, the two
+digits and the padding symbol are distinct symbols. The head on the cell
 $j + 1$ goes with the cut $j$, so that it reads the first entry of $t'$.
 The rules are of three kinds, for symbols $\sy{tag}$ and $\sy{tag}'$ and
 letters or digits $c$ and $c'$:
@@ -808,7 +812,10 @@ head and a direction of move.
   to the cut $0$; and go to $\sy{disp}_{\vartheta_0, 0}$.
 \item At $\sy{disp}_{\vartheta_{\mathrm{rej}}, j}$ there is no rule.
 \end{itemize}
-There are polynomially many tags, and the rules are computed in polynomial
+The dispatches are the tags $\sy{disp}_{\vartheta, j}$ with $0 \le j <
+L_0$, at which the head is on a cell of the tape, and there is no rule for
+a step of the machine to a cut $j + m$ outside this range; the machine
+never takes such a step. There are polynomially many tags, and the rules are computed in polynomial
 time. A move to the right and a write read the first entry of $t'$, and a
 move to the left the first entry of $t$. Two such inputs do not unify when
 they read in the same direction at different cuts, nor when one reads to
