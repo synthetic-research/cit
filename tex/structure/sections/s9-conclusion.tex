@@ -3,9 +3,11 @@
 
 What information must execution retain to be compositional? The paper
 answers in two layers. In the structural layer
-(Sections~\ref{sec:staging} and~\ref{sec:polynomial}), staging is exact in
-every contraction system, and for stellar resolution this means that
-labels, obligations and symmetries suffice. In the observation layer (Section~\ref{sec:context}), each
+(Sections~\ref{sec:staging} and~\ref{sec:polynomial}), two stages are one
+marked stage in every contraction system that satisfies the four
+contraction axioms, and staging is exact under the two conditions of the
+staging theorem; for stellar resolution this means that labels,
+obligations and symmetries suffice. In the observation layer (Section~\ref{sec:context}), each
 observation needs less, and for weights and counts the paper says what a
 context sees, within stated scopes. Section~\ref{sec:plain} measures what
 is lost when execution keeps plain lists only. Two questions on full
@@ -21,13 +23,14 @@ determine (Proposition~\ref{conclusion:rings}).
 % ---------------------------------------------------------------------------
 
 \paragraph{Staging is exact on the residual programme.}
-In every contraction system, that is, under the four contraction axioms
+In every contraction system that satisfies the four contraction axioms
 (Definition~\ref{def:contraction-system}), one configuration and families
 stage exactly, and two stages are one marked stage
 (Theorems~\ref{thm:one-configuration}, \ref{thm:families}
 and~\ref{thm:marked-stage}); stellar resolution is a contraction system
-(Lemma~\ref{lem:stellar-system}), and each axiom is needed
-(Section~\ref{sec:staging}). For programmes this gives the staging
+(Lemma~\ref{lem:stellar-system}); (C1), (C3) and (C4) are each needed
+for staging, realisation for the necessity of its conditions, and (C2) is
+what makes the residual a functor (Section~\ref{sec:staging}). For programmes this gives the staging
 theorem: beside every programme $W$ free of the symbols $A$ executed
 first, the residual programme $X_A$ may replace $X$, as expansion is an
 equivalence of groupoids over $\Rc$,
@@ -35,8 +38,8 @@ equivalence of groupoids over $\Rc$,
 &(X_A + W)_B \simeq (X + W)_{A \cup B},
 \end{leftdisplay}
 that keeps weights and degrees (Theorem~\ref{thm:staging}). So the
-residuals, the counts and the weights all compose. Privacy, that the
-context is free of $A$, is a condition on the composition
+residuals, the counts and the weights all compose. Privacy, for which it
+suffices that the context be free of $A$, is a condition on the composition
 (Proposition~\ref{prop:privacy}); the labels with their obligations, and
 the groups, are information that the residual programme keeps. Indexed by
 multiplicities, which record how often each symbol has been executed,
@@ -67,9 +70,11 @@ see of the weights is known exactly on saturated programmes
 (Section~\ref{sec:context}).
 
 \paragraph{Each kind of information is needed on some programme.}
-If the two stages read different requirements, if a residual labels its
-values by themselves, or if the second stage forgets the groups, staging
-fails on a small programme (Proposition~\ref{prop:staging-witnesses}).
+Staging fails on a small programme if the two stages read different
+requirements (Proposition~\ref{prop:privacy}(3), and in general
+Theorem~\ref{thm:staging}(ii)), if a residual labels its values by
+themselves, or if the second stage forgets the groups
+(Proposition~\ref{prop:staging-witnesses}(1) and~(7)).
 Under structural maximality, each of the four conditions of plain staging
 can fail while the other three hold, and staging then fails
 (Proposition~\ref{prop:irredundance}). If the residual programme, with its

@@ -205,8 +205,8 @@ symbol executed first. Neither can occur when no literal of the rest has a
 symbol executed first: when those symbols are \emph{private} to $P$. This
 remedy is a condition on the composition, not information to keep, since
 the first stage has already decided the links of its literals. For
-programmes, privacy asks that the rest be free of the symbols executed
-first (Section~\ref{sec:staging}).
+programmes, it suffices for privacy that the rest be free of the symbols
+executed first (Section~\ref{sec:staging}).
 
 \paragraph{Requirements.}
 Under structural maximality, a literal on the executed symbols must be
@@ -487,14 +487,15 @@ whose morphisms are their isomorphisms
 Section~\ref{sec:staging} derives staging from four axioms. A
 \emph{contraction system} (Definition~\ref{def:contraction-system}) has
 types, some of them complementary, complementary types carrying one symbol;
-configurations on finite sets of positions, with a product; and a partial contraction along
-matchings of complementary positions, which keeps types~(C1), is
-natural~(C2), acts inside one factor of a product as on that factor
-alone~(C3), and can be done in stages~(C4). Stellar resolution is one, by
+configurations on finite sets of positions, with a product; and a
+partial contraction along matchings of complementary positions. The four
+axioms ask that contraction keep types~(C1), be natural~(C2), act inside
+one factor of a product as on that factor alone~(C3), and be done in
+stages~(C4). Stellar resolution is one, by
 the facts of Section~\ref{sec:calculus} (Lemma~\ref{lem:stellar-system}).
 A \emph{selection} says how many marks each complementary pair may carry,
 zero forbidding the link, and which types must be linked. Three theorems
-hold in every contraction system: one configuration executed in two stages
+hold in every contraction system that satisfies the four axioms: one configuration executed in two stages
 is executed once, with the composite selection
 (Theorem~\ref{thm:one-configuration}); executions of families are families
 of executions (Theorem~\ref{thm:families}); and two stages of execution
@@ -517,8 +518,9 @@ $X$ on symbols that only the first stage executes
 (Proposition~\ref{prop:privacy}). A set of symbols does not record in which
 stage a link on $A \cap B$ was formed; indexed instead by how often each
 symbol is executed, executions compose by adding these multiplicities, with
-no condition (Theorem~\ref{thm:multiplicities}). Each axiom is needed
-(Proposition~\ref{prop:staging-witnesses}). For fixed obligations,
+no condition (Theorem~\ref{thm:multiplicities}). Axioms (C1), (C3) and (C4) are each needed
+(Proposition~\ref{prop:staging-witnesses}), and (C2) is what makes the
+residual a functor. For fixed obligations,
 Section~\ref{sec:polynomial} packages execution as a polynomial functor on
 groupoids over $\Rc$ (Theorem~\ref{thm:representation}) and staging as
 substitution of polynomials (Theorem~\ref{thm:substitution}).
@@ -605,9 +607,9 @@ under three conditions on partners, and on counts with rigidity as well
 
 \paragraph{What is open.}
 Each kind of information is needed on some programme: staging fails if the
-two stages read different requirements, if a residual labels its values by
-themselves, or if the second stage forgets the groups
-(Proposition~\ref{prop:staging-witnesses}), and the weights must divide by
+two stages read different requirements (Proposition~\ref{prop:privacy}(3)),
+if a residual labels its values by themselves, or if the second stage
+forgets the groups (Proposition~\ref{prop:staging-witnesses}(1) and~(7)), and the weights must divide by
 the orders of the groups (Proposition~\ref{prop:weights-forced}). Whether
 the whole representation is the least that suffices is open. Under
 completeness the results above say exactly what contexts see, in their

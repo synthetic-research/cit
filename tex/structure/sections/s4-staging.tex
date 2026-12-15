@@ -261,8 +261,8 @@ $K'$ fixing positions, renamed apart from $K/N$. (C4) is staged unification
 (Fact~\ref{fact:staged-unification}(2)), in the form of the display that
 follows Definition~\ref{calculus:contraction}, with (C1) for the labels;
 along the empty matching a principal unifier is a renaming. For
-\textup{(R)}, a literal $\ell$, labelled by itself, is a configuration on
-one position. For complementary literals $\ell = f^s(t)$ and
+\textup{(R)}, an expression $\ell$, labelled by itself, is a configuration
+on one position. For complementary literals $\ell = f^s(t)$ and
 $\ell' = f^{\bar s}(u)$, let $\nu$ rename the variables of $\ell'$ apart
 from those of $\ell$; the list $[\ell, \ell'[\nu]]$, labelled by itself,
 has the one equation $t \eqd u[\nu]$, which is solvable: if
@@ -441,7 +441,7 @@ the loop with its link marked $1$ or $2$, against the loop with its link
 marked $1$ (Theorem~\ref{thm:one-configuration} below).
 
 % ---------------------------------------------------------------------------
-\subsection{Three theorems}\label{staging:sec:three}\label{sec:stages}
+\subsection{Three theorems}\label{staging:sec:three}
 % ---------------------------------------------------------------------------
 
 What is an execution in a contraction system? An interaction is a finite
@@ -801,7 +801,7 @@ The content is (3), which is (C4), Lemma~\ref{staging:lem:products} and
 links between them solves the whole, with a residual that is a variant of
 the one-step residual.
 
-\paragraph{Expansion and collapse.}\label{sec:expand-collapse} An object of
+\paragraph{Expansion and collapse.} An object of
 the two-stage execution $\Int_{\sel'}(\Int_\sel(X))$ is an execution
 $\Gamma = ((\Gamma_j)_{j \in J}, N', c')$ whose instances $j$ carry
 executions $\Gamma_j = ((x_{j,v})_{v \in V_j}, N_j, c_j)$ of the first
@@ -809,8 +809,7 @@ stage. Since each $\Gamma_j$ is an execution, $\Gamma$ unfolds into a single
 family; conversely, an execution of the composite selection can be cut
 along the links of the second stage, which its marks identify.
 
-\begin{definition}[Expansion and collapse]\label{def:expand}%
-\label{def:collapse}
+\begin{definition}[Expansion and collapse]\label{def:expand}
 Let $\sel = (\selm, \selq)$ and $\sel'$ be selections and $X$ a groupoid
 over $\Rk$.
 \begin{enumerate}
@@ -840,8 +839,7 @@ over $\Rk$.
 \end{enumerate}
 \end{definition}
 
-\begin{theorem}[Two stages are one marked stage]\label{thm:marked-stage}%
-\label{prop:expand}\label{prop:collapse}\label{lem:decomposition}
+\begin{theorem}[Two stages are one marked stage]\label{thm:marked-stage}
 Let $\sel$ and $\sel'$ be selections of a contraction system that
 satisfies \textup{(C1)}--\textup{(C4)}, and $X$ a groupoid over $\Rk$.
 \begin{enumerate}
@@ -941,8 +939,7 @@ and degree are those of $y$. Every groupoid is inert for $(0, \emptyset)$.
 \end{proof}
 
 % ---------------------------------------------------------------------------
-\subsection{Corollaries for programmes}\label{staging:sec:programmes}%
-\label{sec:modules}
+\subsection{Corollaries for programmes}\label{staging:sec:programmes}
 % ---------------------------------------------------------------------------
 
 Recall that a programme is free of a set of symbols $A$ when none of its
@@ -985,7 +982,7 @@ Example~\ref{staging:ex:context}, $X_{\sy c} \simeq X$ keeps all there is.
 And it depends on the selections: when the second stage executes $A$
 again, (P1) alone suffices (Proposition~\ref{prop:privacy}).
 
-\paragraph{Survivors.}\label{sec:survivors} A link of an admissible
+\paragraph{Survivors.} A link of an admissible
 interaction joins two literals with one symbol, the \emph{symbol} of the
 link, and the link is \emph{on} $A$ when its symbol is in $A$. What becomes
 of the literals on $A$ that the first stage leaves unlinked? An occurrence
@@ -1248,8 +1245,8 @@ with (P1) and with (P2) on $A \setminus B$.
 \begin{proposition}[Privacy]\label{prop:privacy}
 Let $X$ and $Y$ be programmes and $A$ and $B$ sets of symbols.
 \begin{enumerate}
-\item Let $Y$ satisfy \textup{(P1)} relative to $A$, and \textup{(P2)} for
-  the labels of $X$ on $A \setminus B$: every label of $X$ on
+\item Let $Y$ satisfy \textup{(P1)} relative to $A$, and \textup{(P2)} on
+  $A \setminus B$: every label of $X$ on
   $A \setminus B$ that is complementary to an obligation of $Y$ is
   complementary to an obligation of $X$. Then expansion is an equivalence
   over $\Rc$ from $\Int_B(X_A + Y)$ onto $\Int_{A \cup B}(X + Y)$ that
@@ -1269,8 +1266,8 @@ Let $X$ and $Y$ be programmes and $A$ and $B$ sets of symbols.
   programme $Y$ with the clause $[\sy d]$, labelled by itself, and the
   obligations $\{\sy d, \sy c^-\}$, where $\sy d$ is a term, and
   $A := \{\sy c\}$, $X_A + Y$ has two classes and $(X + Y)_A$ has one.
-\item The condition of (1) is not necessary for given $X$ and $Y$. But
-  whenever it fails, staging fails for programmes with the same
+\item Condition \textup{(P2)} on $A \setminus B$ is not necessary for
+  given $X$ and $Y$. But whenever it fails, staging fails for programmes with the same
   obligations: if it fails at a label $\ell$ of $X$, let $X'$ be the
   programme with the one clause $[\ell]$, labelled by itself, and the
   obligations $\ob(X)$, and $Y'$ the programme with no clause and the
@@ -1288,9 +1285,10 @@ $A$, so, as in the proof of Theorem~\ref{thm:staging},
 $\Int_B(X_A + Y) \simeq \Int_{(B, \selr_2)}(\Int_{(A, \selr_1)}(X + Y))$,
 and (b) holds. For (a), $\selr_1 \subseteq \selr_2$; and a label on
 $A \setminus B$ in $\selr_2$ is a label of $X$, by (P1), complementary to an
-obligation of $X$ or of $Y$, hence, by the hypothesis, to one of $X$: it
+obligation of $X$ or of $Y$, hence, by (P2) on $A \setminus B$, to one
+of $X$: it
 lies in $\selr_1$. So Theorem~\ref{thm:staging}(i) applies to $X + Y$. (2)
-(P2) gives the condition of (1), and so does $A \subseteq B$, which makes
+(P2) gives (P2) on $A \setminus B$, and so does $A \subseteq B$, which makes
 $A \setminus B$ empty and $A \cup B = B$.
 
 (3) $X_A$ executes $X$ relative to $\{\sy c^+, \sy e^+\}$, which requires
@@ -1311,7 +1309,7 @@ fails; here $B = \emptyset$, and $(X_A + Y)_\emptyset \simeq X_A + Y$.
 (5) For $A := \{\sy c, \sy g\}$, $B := \emptyset$,
 $X := [\sy c^+, \sy g^+]$ with the obligations
 $\{\sy c^+, \sy g^+, \sy g^-\}$, and $Y$ with no clause and the
-obligation $\sy c^-$, (P1) holds and the condition fails at $\sy c^+$,
+obligation $\sy c^-$, (P1) holds and (P2) on $A \setminus B$ fails at $\sy c^+$,
 which is complementary to $\sy c^-$ and to no obligation of $X$. Yet both
 sides are empty: relative to $\ob(X)$, and to $\ob(X) \cup \ob(Y)$, the
 label $\sy g^+$ is required, and no label is a partner of it. For $X'$ and
@@ -1331,7 +1329,7 @@ of obligations, $\Int_{A,O}$ with $O$ not containing the labels, need not
 compose: (b) can fail. Section~\ref{sec:multiplicities} says what the
 two-stage execution is then.
 
-\paragraph{The laws.}\label{sec:consequences}
+\paragraph{The laws.}
 
 \begin{corollary}[The laws]\label{cor:laws}
 Let $X$, $Y$ and $W$ be programmes, and $A$ and $B$ sets of symbols.
@@ -1415,7 +1413,7 @@ execution is therefore defined up to these specified equivalences. On
 skeletal presentations the comparisons must be carried along: we do not
 claim that chosen representatives agree.
 
-\paragraph{One execution, with its groups.}\label{sec:sets} A skeletal
+\paragraph{One execution, with its groups.} A skeletal
 presentation $Y$ of $X_A$, the residual programme of
 Definition~\ref{def:execution}, chooses a representative $\delta_\kappa$ of
 each class $\kappa$ of $\Int_A(X)$; it is the full subgroupoid of $X_A$ on
@@ -2048,10 +2046,10 @@ groupoid of the factorisations of $\Delta$.
 \end{corollary}
 % status: by hand, proof in the paper
 
-$\Fact(\Delta)$ is the homotopy fibre of $\Theta_{A,B}$ over $\Delta$.
-Expansion is an equivalence, so it is equivalent to the homotopy fibre of
-$U_{1_A + 1_B}$ over $\Delta$, which is equivalent to the discrete
-groupoid of the choices of stage marks of $\Delta$. The proof is in
+As $\Theta_{A,B} = U_{1_A + 1_B} \circ \Expand$ and expansion is an
+equivalence, $\Fact(\Delta)$ is equivalent to the groupoid of the same
+pairs for $U_{1_A + 1_B}$, which is equivalent to the discrete groupoid of
+the choices of stage marks of $\Delta$. The proof is in
 Appendix~\ref{staging:app:multiplicities}. So every execution on $A \cup B$
 is, in exactly one way up to unique isomorphism, an execution on $B$ whose
 links avoid $A$, over executions on $A$, and collapse computes it. The
@@ -2267,8 +2265,8 @@ literals, as for the obligations $\{f^s(x) : f \in \Sym,\ s \in \{+, -\}\}$
     + [\sy c^-(\sy b)],
   \end{leftdisplay}
   under completeness, with $A := \{\sy c\}$ and $B := \{\sy e\}$. Over
-  $[\,]$, the two-stage execution has four classes, none with a link on
-  $A$, and the direct execution two.
+  $[\,]$, the two-stage execution has four classes, and the direct execution
+  two.
 \item \emph{Without \textup{(C4)}.} Change: the types are $f^+$ and $f^-$,
   for all symbols $f$, with $f^+ \dual f^-$ and the symbol $f$; a
   configuration on $S$ is a map $S \to \Types$, transported by composition,
@@ -2295,8 +2293,7 @@ literals, as for the obligations $\{f^s(x) : f \in \Sym,\ s \in \{+, -\}\}$
   under completeness, with $A := \{\sy c\}$ and $B := \{\sy e\}$. The
   equation $\sy g(x, y) \eqd \sy g(\sy a, \sy b)$ has no principal unifier,
   and the chosen unifiers break (C4). Whatever the choices, over $[\,]$ the
-  two-stage execution has one class, with no link on $A$, and the direct
-  execution two.
+  two-stage execution has one class, and the direct execution two.
 \item \emph{Without \textup{(R)}.} Change: the types and configurations of
   (3), with $C/\emptyset := C$ and $C/N$ undefined for every nonempty
   matching $N$. Then (C1)--(C4) and (R0) hold, and (R) fails. Every
@@ -2320,7 +2317,7 @@ literals, as for the obligations $\{f^s(x) : f \in \Sym,\ s \in \{+, -\}\}$
     $X := [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-,
     \sy d]$, with the requirement $\Req(\ob(X))$, $A := \{\sy b\}$ and
     $B := \{\sy e\}$. Over $[\sy a, \sy d]$, the two-stage execution has two
-    classes, with no link on $A$, and the direct execution one.
+    classes, and the direct execution one.
   \item Change: the second stage executes a skeletal presentation of $X_A$
     in which each group is replaced by its image in the automorphism
     group, in $\Rc$, of its residual. Let $X := [\sy c^+, \sy c^-]$, with
