@@ -215,7 +215,7 @@ Fix a requirement set $R$.
   (Definition ``Multiplicities''). Multiplicities add pointwise, and a set
   of symbols $B$ is the multiplicity $1_B$, which is $1$ on $B$ and $0$
   elsewhere.
-\item For a parameter vector $\tau$ and a set of symbols $B$, its
+\item For a parameter vector $\tau$ and a set of symbols $B$, the
   \emph{forced support},
   \begin{leftdisplay}
   &\D_{(\tau,B),R} := \Dforced_B + \Dfree_\tau, \qquad
@@ -508,7 +508,7 @@ the free links of $\Gamma$, with $f$ the symbol of the link. Then
 summed over the classes of $\Int_{|m|,O}(X)$. In particular, executing
 $\mu(X)$ relative to $O$ in stages on $A_1, \dots, A_n$ is the case
 $m = 1_{A_1} + \dots + 1_{A_n}$, where $m_f$ counts the stages whose
-selection contains $f$. With two stages, on $A$ and then on $B$, the factor
+set of symbols contains $f$. With two stages, on $A$ and then on $B$, the factor
 $c_m(\Gamma)$ is $2^{k(\Gamma)}$, where $k(\Gamma)$ is the number of free
 links of $\Gamma$ on $A \cap B$.
 \end{corollary}
@@ -633,8 +633,8 @@ create the pairs that break the laws.
 law & condition on $L$ and $R$\\
 \midrule
 correspondence (Theorem~\ref{thm:contraction-correspondence}) & none\\
-tower on disjoint selections & none\\
-module law, factor with no position on the selection & none\\
+tower on disjoint sets of symbols & none\\
+module law, factor with no position on the executed symbols & none\\
 idempotence on $B$; tower on $B$ and $B'$ & the covering regime for $B$;
   for $B \cap B'$\\
 full module law: a conditional expectation & the full regime for $B$\\
@@ -729,8 +729,8 @@ Corollary~\ref{cor:staging-monoid}(3). For~(3), the witnesses of
 Theorem~\ref{thm:classification} separate the two sides in degree~$1$ and
 in degree~$2$.
 
-Two consequences hold with no condition at all. A selection on which
-nothing is linked changes nothing, and executions on parts with no symbol
+Two consequences hold with no condition at all. A set of symbols on
+which nothing is linked changes nothing, and executions on parts with no symbol
 in common can be done apart.
 
 \begin{corollary}[Independent parts]\label{cor:independent}
@@ -1069,7 +1069,9 @@ with such an occurrence form an ideal that the second expectation kills,
 and the classes that the filter removes contribute nothing; with
 Corollary~\ref{cor:filter}, this proves the corollary without groupoids
 (Appendix~\ref{composition:app-privacy-sharp}). Condition (P2) on
-$A \setminus B$ is needed: whenever it fails at a label $\ell$ of $X$, the
+$A \setminus B$ is not necessary for given $X$ and $Y$, but it is needed
+across the programmes with the same obligations: whenever it fails at a
+label $\ell$ of $X$, the
 programme with the one clause $[\ell]$ and the obligations $\ob(X)$,
 beside the programme with no clause and the obligations $\ob(Y)$, stages
 wrongly (\compI, Proposition ``Privacy''(5)). The examples below use plain
@@ -1236,8 +1238,11 @@ literal on $A$: the staged and the direct executions have the same number
 of classes with each plain residual when either of them has finitely many
 classes, and also when the first stage has. This applies to weighted plain
 programmes $X$ and $Y$ under completeness with no literal of $Y$ on $A$,
-and to every $B$: classes do not depend on weights and degrees, and
-neither $X_A^\flat$ nor $Y$ has a literal on $A$, so that
+and to every $B$: classes do not depend on weights and degrees; keeping
+the labels of $X_A^\flat$ changes no class, since values that unify have
+complementary labels (Fact~\ref{lem:descent}(1)) and under completeness
+every literal is required either way; and neither $X_A^\flat$ nor $Y$ has
+a literal on $A$, so that
 $(X_A^\flat + Y)_B = (X_A^\flat + Y)_{A \cup B}$. The smallest witness of
 lost counts in~\compI\ is its Example ``Witness symmetry'', the programme
 of Example~\ref{formula:cycle} executed under completeness first on
@@ -1372,7 +1377,7 @@ Corollary~\ref{cor:staging-sets} & Proposition ``Privacy''(1),
 \bottomrule
 \end{tabular}
 \end{center}
-The statements of Sections~\ref{sec:multiplicities}
+The other statements of Sections~\ref{sec:multiplicities}
 and~\ref{composition:exact} are not cardinalities: they are identities
 between operators on all series, in every linear contraction system with
 the axioms they name, unitary or not.
@@ -1428,7 +1433,7 @@ composes (\compI, Theorem ``Counts compose'' and Corollary
 
 \emph{Requirement.} With the labels kept and the obligations fixed, the
 requirement is read on labels (Definition~\ref{def:requirement}). In
-\compI's Example ``Lost eligibility'', the first stage instantiates
+\compI's Example ``Lost eligibility''(3), the first stage instantiates
 $\sy e^+(x)$ to $\sy e^+(\sy a)$, which, read as a plain residual, has no
 partner and is not required, so staging adds the classes
 $[\sy e^+(\sy a)]$ and $[\sy e^-(\sy b)]$. With its label $\sy e^+(x)$
