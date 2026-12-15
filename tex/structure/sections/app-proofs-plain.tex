@@ -251,7 +251,7 @@ $\sy b^-$. Against it, the literal $\sy b^-$ of $Q$ is complementary to the
 obligation $\sy b^+$, hence required, and has no partner among the labels,
 so no accepted interaction contains $Q$.
 
-\begin{proposition}[Redundancy under the library's hypotheses]%
+\begin{proposition}[Redundancy under the hypotheses of the Lean library]%
 \label{prop:redundancy}
 In the setting of Proposition~\ref{prop:H}, with the first stage on $A$
 and the second on $B \supseteq A$, suppose that executing $P$ on $A$ only
@@ -269,7 +269,7 @@ Proposition~\ref{prop:H} gives
 \begin{leftdisplay}
 &\Res\bigl(r((r(P_A) + Q)_B)\bigr) = \Res\bigl(r((P + Q)_B)\bigr),
 \end{leftdisplay}
-which is the library's theorem.
+the conclusion of the Lean library's staging theorem.
 \end{proposition}
 % status: partly Lean: the conclusion, Staging.sameResolvents_preExecution
 % (F29), at main 8438f77d; by hand: its derivation from Proposition prop:H,
@@ -304,8 +304,9 @@ $\ell$ is a value of $r(P_A)$, by semantic separation. Conversely, every
 value with its symbol in $B \setminus A$ is a renaming of a literal of $P$.
 So the obligations with their symbol in $B \setminus A$ agree up to
 renaming, and an unlinked occurrence is required on one side exactly when
-it is on the other. Proposition~\ref{prop:embedding} turns the plain side
-into the library's execution.
+it is on the other. By Proposition~\ref{prop:embedding}, the execution of
+the plain side is the plain execution of Section~\ref{sec:calculus}, the
+one that the Lean library uses.
 \end{proof}
 
 Semantic separation thus makes the labels redundant, as it rules out
@@ -400,44 +401,47 @@ A representation scheme assigns to each plain module $P$, with private
 symbols $H$, a representation $I(P)$, with a sum with contexts and an
 execution with no context. We ask of it:
 \begin{description}
-\item[(R1) normal form] no link remains between two private literals of
+\item[Normal form:] no link remains between two private literals of
   $I(P)$, and $I$ is idempotent up to redundant obligations;
-\item[(R2) projection] executing $I(P)$ with no context agrees with
+\item[Projection:] executing $I(P)$ with no context agrees with
   $P_{\Sym}$;
-\item[(R3) economy] $I(P)$ depends only on the part of $P_{\Sym}$ with no
+\item[Economy:] $I(P)$ depends only on the part of $P_{\Sym}$ with no
   unlinked public occurrence, on the private residuals, and on data indexed
   by unlinked public occurrences or by public literals;
-\item[(R4) compositionality] executing $I(P)$ against any context $T$
+\item[Compositionality:] executing $I(P)$ against any context $T$
   agrees with $(P + T)_{\Sym}$ in the reading stated, and the
   representations of two modules, neither with a literal on the other's
   private symbols, compose by sums.
 \end{description}
-Criterion~(R3) is informal: a theorem about economy would need a definition
-of it first. The residual programme meets (R2), since $(P_H)_{\Sym} \simeq
-P_{\Sym}$ (Theorem~\ref{thm:staging} with $W = \zs$), and (R4), since
+Economy is informal: a theorem about it would need a definition of it
+first. The residual programme meets projection, since $(P_H)_{\Sym} \simeq
+P_{\Sym}$ (Theorem~\ref{thm:staging} with $W = \zs$), and
+compositionality, since
 $(P_H + T)_{\Sym} \simeq (P + T)_{\Sym}$ for every context $T$, and $(P +
 P')_{H \cup H'} \simeq P_H + P'_{H'}$ when neither $P$ nor $P'$ has a
 literal on the other's private symbols (Corollaries~\ref{cor:laws}
 and~\ref{cor:sets}); with the groups forgotten, it meets both on sets, and
-on counts under rigidity (Theorem~\ref{thm:forgetting}). It meets (R3) as
-far as that criterion goes: the private classes with no unlinked public
+on counts under rigidity (Theorem~\ref{thm:forgetting}). It meets economy
+as far as that criterion goes: the private classes with no unlinked public
 occurrence are classes of $P_{\Sym}$, the others are recorded by their
 residuals, and of the obligations only the public literals act; the terms
 and the private literals that are not labels are inert and may be pruned
 (Proposition~\ref{prop:private-execution}).
 
-Taken literally, (R1) fails for the stub encodings: a stub contains private
-literals that are required. What matters about a stub is that it occurs in
-no accepted interaction. So (R1) splits into two forms. Its
-\emph{structural} form, for a programme, is that no private label is
+Taken literally, the normal form fails for the stub encodings: a stub
+contains private literals that are required. What matters about a stub is
+that it occurs in no accepted interaction. So the normal form splits into
+two forms. Its \emph{structural} form, for a programme, is that no private label is
 complementary to an obligation; it holds for $P_H$, since a label of $P_H$
 on $H$ sits at an unlinked occurrence of an interaction complete on $H$
 relative to the expressions of $P$, and so is complementary to none of
 them, and it gives idempotence,
 $(P_H)_H \simeq P_H$ (Corollary~\ref{cor:laws}). Its
-\emph{observational} form is (R1-obs).
+\emph{observational} form is the observational normal form of
+Section~\ref{plain:representations}: no accepted interaction over the
+representation and a context has a link on a private symbol.
 
-\paragraph{(R1-obs).}
+\paragraph{The observational normal form.}
 Let $W$ be a context for $H$. No label of $W$ is a literal on $H$, so a
 link on $H$ in an interaction over $P_H + W$ would join two positions of
 residual instances. Their labels are expressions of $P$ at unlinked
@@ -453,10 +457,10 @@ labels; the same argument applies. It applies also to the plain programme
 $P^{\mathrm{stub}}$ of Proposition~\ref{prop:plain-residuals}, whose labels
 are its values: by Fact~\ref{fact:descent}, two of its private values that
 were complementary would have complementary labels in $(P_H)^\flat$,
-which the argument above excludes. Under completeness, $r(P^{\cp}_H)$ has no literal on $H$ at all. A class that
-uses a gadget contains its link on the private symbol $h_C$
-(Proposition~\ref{prop:gadget}), so the gadget fails (R1-obs) as soon as
-some class uses one.
+which the argument above excludes. Under completeness, $r(P^{\cp}_H)$
+has no literal on $H$ at all. A class that uses a gadget contains its link
+on the private symbol $h_C$ (Proposition~\ref{prop:gadget}), so the gadget
+fails the observational normal form as soon as some class uses one.
 
 \paragraph{Proof of Theorem~\ref{thm:stubs}.}
 Let $Z := X^\circ + \Stub(S) + W$. The expressions of a stub are its
@@ -597,21 +601,27 @@ list share no variable, even when the expressions of the module that they
 come from did. This loses nothing. Every operation of the calculus reads a
 label only through complementarity with a label or an obligation renamed
 apart, through its sign and symbol, by copying it, or up to its own
-renaming, as condition (W1) and variants of residuals do; so labels taken
-independently up to renaming suffice for every operation, repeated
-execution and sums included. The sharing between the expressions of a list
+renaming, as condition \textup{(W1)} and variants of residuals do; so
+labels taken independently up to renaming suffice for every operation,
+repeated execution and sums included. The sharing between the expressions of a list
 lives in its values, which every principal unifier updates. Conditions that
 inspect the variables shared inside a list, such as \cond{variables
 separated} of the supplement~\cite{MaximalitySupplement}, do not
-survive this, and must be read on values. We checked this by hand, against
-each definition.
+survive this, and must be read on values. The definitions that read labels
+are those of the requirement and of admissibility, which compare a label
+with a label or an obligation renamed apart
+(Definitions~\ref{def:requirement} and~\ref{def:interaction}), of the
+morphisms of $\Rc$, which read each label up to its own renaming
+(Definition~\ref{def:R}), of residuals, which copy labels
+(Definition~\ref{def:solvable}), and of inert obligations, which compare
+them with obligations (Definition~\ref{def:inert}).
 
 \paragraph{The gadget.}
 For a labelled list $C$ whose labels $e'_1, \ldots, e'_n$ have values $e_1,
 \ldots, e_n$, not all renamings of them, let $e''_1, \ldots, e''_n$ be the
 labels renamed apart, $\bar x$ the list of their variables, and $\sigma$ the
 substitution with $e''_i[\sigma] = e_i$ for every $i$, which exists by
-(W1), since the $e''_i$ share no variable. With a fresh symbol $h_C$,
+\textup{(W1)}, since the $e''_i$ share no variable. With a fresh symbol $h_C$,
 \begin{leftdisplay}
 &N_C := [e''_1, \ldots, e''_n, h_C^+(\bar x)], \qquad
   M_C := [h_C^-(\bar x[\sigma])].
@@ -710,9 +720,10 @@ the same counts for every plain context $W$.
 
 \begin{proof}
 Plain contexts are contexts with trivial groups, which gives one direction
-of each statement. Conversely, let $W$ be a context for $H$. The
-programmes $X + W$ and $X + W^\flat$ have the same objects and labelled
-lists, so the interactions over them are the same, accepted under the same
+of each statement. Conversely, let $W$ be a context for $H$. Sums and
+execution respect equivalence over $\Rc$ (Lemma~\ref{lem:A2}), so we may
+take $W$ on a skeletal presentation. The programmes $X + W$ and $X +
+W^\flat$ then have the same objects and labelled lists, so the interactions over them are the same, accepted under the same
 conditions and with the same residuals; only their isomorphisms differ. So
 $\Res((X + W)_{\Sym}) = \Res((X + W^\flat)_{\Sym})$, and likewise for $Y$;
 and $W^\flat$, which has the obligations of $W$, is a context for $H$ with
@@ -754,7 +765,9 @@ elements. This is the construction behind Fact~\ref{fact:covers}.
 \begin{proof}[Proof of Theorem~\ref{thm:plain-private}]
 (1) An interaction accepted on $H$ under completeness links every
 occurrence of a literal on $H$, and a plain residual lists the values at
-unlinked occurrences, which have the symbols of their expressions. (2)
+unlinked occurrences, which have the symbols of their expressions. No label of
+a context for $H$ is a literal on $H$ either, so no interaction over $R$
+and a context has a link on $H$. (2)
 and~(3) are Theorem~\ref{thm:closure}(2) and~(3) and
 Theorem~\ref{thm:closure-counting}(3), with $Q := T$, $A := H$ and $B :=
 \Sym$; \cond{private} holds, since $T$ has no literal on $H$.

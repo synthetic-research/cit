@@ -272,8 +272,9 @@ plain residual in both.
 % status: by hand, proof in the paper
 
 \begin{proof}
-A value is an instance of its label (W1), so the two have the same sign
-and symbol. Under completeness an occurrence is required on $B$ exactly
+A value is an instance of its label (\textup{(W1)} of
+Definition~\ref{def:labelled}), so the two have the same sign and
+symbol. Under completeness an occurrence is required on $B$ exactly
 when its label is a literal on $B$ (Definition~\ref{def:completion}), that
 is, when its value is. If $\Gamma$ is admissible on $B$, its links join
 labels, hence values, with one symbol in $B$ and opposite signs.
@@ -454,8 +455,8 @@ $\St = [\sy e^+(\sy a)] + [\sy e^-(\sy b)] + [\sy d]$ while $\Dir = [\sy
 d]$, since at once the first list of $P$ would need $x = \sy a$ and $x =
 \sy b$. With one set of symbols for both stages, \cond{separated},
 \cond{keeps partners} and \cond{finds partners} suffice on sets, and with
-\cond{rigid} on counts (Section~\ref{sec:sources}, after
-Theorem~\ref{thm:surjection}). Each of them is needed among the four.
+\cond{rigid} on counts (Theorem~\ref{thm:surjection} and
+Corollary~\ref{cor:surjection}). Each of them is needed among the four.
 % status: by hand, proof in the paper
 
 \begin{proposition}[Irredundance]\label{prop:irredundance}
@@ -526,10 +527,12 @@ b\}$, the plain residual $[\sy d]$ of the direct execution is lost
 first, with both stages on all symbols, the residual programme with its
 groups forgotten agrees with the direct execution on sets under
 \cond{separated} alone, and on counts with \cond{rigid} as well
-(Remark~\ref{rem:B2prime}). Under the library's semantic separation, which
-rules out instantiation, and its normalisation, which rules out drop-out,
-labels and obligations are redundant, and plain staging agrees with the
-direct execution on sets (Proposition~\ref{prop:redundancy}).
+(Remark~\ref{rem:B2prime}). The Lean library (Appendix~\ref{app:mechanisation})
+proves plain staging by parts under two hypotheses of its own: semantic
+separation, which rules out instantiation, and normalisation, which rules
+out drop-out. Under them labels and obligations are redundant, and plain
+staging agrees with the direct execution on sets
+(Proposition~\ref{prop:redundancy}).
 % status: by hand, proof in the paper
 
 So under structural maximality the requirement must be remembered:
@@ -546,10 +549,10 @@ free of $H$ (Definition~\ref{def:contexts}). A \emph{representation scheme}
 assigns to each plain module a representation that is executed against
 contexts in its place; the residual programme $P_H$, which keeps the labels
 and obligations, is one. Appendix~\ref{app:representations} states four
-criteria for a scheme, (R1)~normal form, (R2)~projection, (R3)~economy and
-(R4)~compositionality, and checks them for $P_H$. We use one form of the
-first, \emph{(R1-obs)}: no accepted interaction over the representation and
-a context has a link on a private symbol. It holds for $P_H$ and for the
+criteria for a scheme, normal form, projection, economy and
+compositionality, and checks them for $P_H$. We use one form of the first,
+the \emph{observational normal form}: no accepted interaction over the
+representation and a context has a link on a private symbol. It holds for $P_H$ and for the
 plain representations below, and fails for the module itself as soon as
 one of its classes has a private link, which is then executed again.
 
@@ -567,7 +570,8 @@ with plain residual $C$, whatever their degrees.
 Under completeness, let $P$ be a plain module with private symbols $H$,
 and $R := r(P^{\cp}_H)$.
 \begin{enumerate}
-\item No literal of $R$ has its symbol in $H$; so (R1-obs) holds.
+\item No literal of $R$ has its symbol in $H$; so the observational
+  normal form holds.
 \item For every plain context $T$, $\Res\bigl(r((R + T)^{\cp}_{\Sym})\bigr)
   = \Res\bigl(r((P + T)^{\cp}_{\Sym})\bigr)$.
 \item The two executions have the same number of classes over each plain
@@ -677,8 +681,8 @@ on a fresh private symbol, and a one-literal list whose argument carries
 the substitution from the labels to the values. Merging the two, which
 every accepted interaction links, gives the labelled list back
 (Proposition~\ref{prop:gadget}); every class that uses a gadget contains
-its private link, so the gadget fails (R1-obs) as soon as a class uses
-it. With gadgets, plain contexts decide contextual equivalence on sets
+its private link, so the gadget fails the observational normal form as
+soon as a class uses it. With gadgets, plain contexts decide contextual equivalence on sets
 (Corollary~\ref{cor:plain-contexts}).
 
 % ---------------------------------------------------------------------------
@@ -1013,12 +1017,11 @@ an interaction as in~(1), and~(1) separates the sets of plain residuals.
 So executing a public link that is live under completeness changes the
 counts and the weights, and the sets when the link is a bridge of its
 class or lies on a cycle of a class with an unlinked occurrence. When
-$\kappa$ is a class of $P^{\cp}_{\Sym}$ no caps are needed. A public link
-that is not live under completeness, because every interaction that links
-$\ell$ to $m$, is admissible on $H \cup \{c\}$, connected and solvable, and
-links every literal on $H$ leaves some literal on $c$ unlinked, and for
-which no interaction $\delta$ as in~(1) exists, is covered by neither
-part. The proof is in Appendix~\ref{app:limits}, which
+$\kappa$ is a class of $P^{\cp}_{\Sym}$ no caps are needed. Neither part
+covers a public link that is not live under completeness, so that every
+interaction that links $\ell$ to $m$ and is connected, solvable, admissible
+on $H \cup \{c\}$ and complete on $H$ leaves some literal on $c$ unlinked,
+and for which no interaction $\delta$ as in~(1) exists. The proof is in Appendix~\ref{app:limits}, which
 also checks what else survives: the triple $\mathcal{A}^*$, whose union
 has the plain residuals $\{[\sy d], \emptyconf\}$ against $\{\emptyconf\}$
 for the sealed side; the swap wire, separated as under structural
@@ -1140,15 +1143,15 @@ kind, which results show that each must be remembered?
   (Theorem~\ref{thm:closure}(1)), and the plain residuals of the execution
   on the private symbols represent a module
   (Theorem~\ref{thm:plain-private}); \compII's algebraic execution forgets
-  the labels for the same reason. Under structural maximality, and other
-  obligations, it must be kept, as labels with obligations, or plainly
+  the labels for the same reason. Under structural maximality it must be
+  kept, as labels with obligations, or plainly
   through conditions, stubs and links: the conditions \cond{keeps
   partners} and \cond{finds partners} are irredundant
   (Proposition~\ref{prop:irredundance}), sealing a public link loses
-  eligibility (Theorem~\ref{thm:C0}), and a plain programme needs a link in
-  every class whose plain residual is instantiation-witnessed, and a
-  partner for every literal that has a partner in the module
-  (Proposition~\ref{prop:LB}).
+  eligibility (Theorem~\ref{thm:C0}), and a plain programme that
+  represents a module on sets needs a link in every class whose plain
+  residual is instantiation-witnessed, and a partner for every literal that
+  has a partner in the module (Proposition~\ref{prop:LB}).
 \item[The symmetries.] They are needed for counts and weights under both
   completions: \cond{rigid} cannot be dropped from
   Theorem~\ref{thm:closure}(3), and the weights are forced
@@ -1161,7 +1164,8 @@ kind, which results show that each must be remembered?
   characters of Section~\ref{sec:context} can replace the groups, and they
   compose; that the character with labels forgotten is exactly what
   contexts see through counts is proved only under completeness, on
-  one-sided literal families (Theorem~\ref{thm:full-counts}).
+  one-sided literal families finite in each degree
+  (Theorem~\ref{thm:full-counts}).
 \end{description}
 Each result shows that one kind of information is needed on some
 programme. None shows that the full representation, with privacy as a

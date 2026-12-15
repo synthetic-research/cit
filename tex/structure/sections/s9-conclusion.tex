@@ -40,8 +40,8 @@ context is free of $A$, is a condition on the composition
 (Proposition~\ref{prop:privacy}); the labels with their obligations, and
 the groups, are information that the residual programme keeps. Indexed by
 multiplicities, which record how often each symbol has been executed,
-executions compose by addition, with no condition
-(Theorem~\ref{thm:multiplicities}). Execution is a polynomial functor, and
+executions relative to one fixed set of obligations compose by addition,
+with no further condition (Theorem~\ref{thm:multiplicities}). Execution is a polynomial functor, and
 staging is substitution of polynomials (Theorems~\ref{thm:representation}
 and~\ref{thm:substitution}).
 
@@ -83,14 +83,14 @@ symbols always and by parts under \cond{private}
 (Theorem~\ref{thm:closure}), and executing a plain module on its private
 symbols composes on sets, and on counts and weights under \cond{rigid}
 (Theorem~\ref{thm:plain-private}). So labels and obligations matter under
-structural maximality, and under obligations other than those of
-completeness. There, stubs encode the obligations, and the labelled
+structural maximality. There, stubs encode the obligations, and the labelled
 residuals with stubs represent a plain module on sets beside every context
 that does not use the stub symbol (Theorems~\ref{thm:stubs}
 and~\ref{thm:B2}); no representation scheme that is compositional on sets
 executes a public link (Theorem~\ref{thm:C0}); and a plain representation
-needs links, and literals complementary to those that the module requires
-(Proposition~\ref{prop:LB}). Under either completion, a plain
+needs a link in every class whose plain residual is
+instantiation-witnessed, and literals complementary to those that the
+module requires (Proposition~\ref{prop:LB}). Under either completion, a plain
 representation that gives a plain residual a weight that is not an
 integer needs a cycle of links (Proposition~\ref{prop:weights-need-cycles}),
 and across one symmetric boundary a plain programme of the kind stated
@@ -127,9 +127,10 @@ $w(\delta)\, f(|\Aut(\delta)|)$. \emph{Full abstraction} asks for an
 equivalence $\approx$ of programmes, read on the programmes themselves,
 such that for all modules $X$ and $Y$ with private symbols $H$ the
 relations $X \cxc{H} Y$ and $X \simeq^H_\mu Y$ hold together exactly when
-$X_H \approx Y_H$. Under completeness, on one-sided literal families,
-Corollary~\ref{cor:counts-weights} gives it: the same characters with
-labels forgotten and the same weight series. Outside that scope both
+$X_H \approx Y_H$. Under completeness, on one-sided literal families
+finite in each degree, with counts refined by degree,
+Corollary~\ref{cor:counts-weights} gives it: the same characters and the
+same weight series, both with labels forgotten. Outside that scope both
 problems are open. The rest of this subsection concerns plain programmes,
 whose residual programmes have the weight $1$ at every index.
 
@@ -199,7 +200,10 @@ as $C_2$, $C_2$ and $C_2$, all six of one degree.
 The corollary holds whatever the obligations, for ground programmes and
 others. For ground programmes with finitely many clauses that are
 one-partner on $H$, Theorem~\ref{thm:one-partner} had already excluded
-such residual programmes, given enough symbols outside $H$. When the parts
+such residual programmes when their obligations agree once the expressions
+inert for $H$ are removed, given enough symbols outside $H$: such
+programmes satisfy $X \simeq^H_\mu Y$, as in the example above, and the
+theorem would make $X^\gamma_H$ and $Y^\gamma_H$ equivalent. When the parts
 over the empty list differ, the theorem constrains their groups.
 
 \begin{corollary}[Finitely many degrees]%
@@ -226,7 +230,8 @@ nothing; as accepted interactions are connected, the only accepted
 interaction that contains it is that instance alone, which is accepted,
 with the group, weight, degree and residual of the class. By contextual
 staging (Corollary~\ref{cor:laws}), contexts see the classes of $X_H$ over
-$\emptyconf$ only through their number and their weights.
+$\emptyconf$ only through their number and their weights in each
+degree.
 
 \begin{question}\label{q:closed}
 Are there plain programmes $X$ and $Y$ and a set of symbols $H$ such that
@@ -305,8 +310,9 @@ $|G|$ (Example~\ref{ex:sixteen}), and by Corollary~\ref{thm:gassmann} no
 context sees more. Under completeness, plain contexts see what all
 contexts see of the weights in the scopes of Theorem~\ref{thm:full-weights}
 and Corollary~\ref{cor:weights-one-sided}, whose probes are plain, and of
-the ground counts refined by degree, on one-sided literal families with
-ground values, given enough unused symbols (Theorem~\ref{thm:full-counts}).
+the counts refined by degree on one-sided literal families finite in each
+degree with ground values, given infinitely many symbols outside $H$ that
+the residual programmes do not use (Theorem~\ref{thm:full-counts}).
 Under structural maximality the answer for weights is yes on saturated
 programmes (Section~\ref{sec:context}) and open in general. For counts
 that are not ground it is open under either completion.
@@ -356,8 +362,9 @@ is that such a link can be executed exactly when every path through the
 module acts on the context's terms as a direct link does. Under
 completeness, Theorem~\ref{thm:caps} separates on counts and weights every
 public link that is live under completeness, and on sets those for which
-an interaction as in its part~(1) exists; which of the other public links
-a scheme that is compositional on sets can execute is open.
+an interaction as in its part~(1) exists and those that lie on a cycle of a
+class with an unlinked occurrence; which of the other public links a
+scheme that is compositional on sets can execute is open.
 
 \paragraph{Plain representations.}
 Plain contexts that may use enough fresh symbols tell programmes apart as
