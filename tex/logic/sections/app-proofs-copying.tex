@@ -1017,11 +1017,12 @@ three facts.
 \begin{itemize}
 \item By point rigidity, every point $p$ of ${!A}$ is a packing, each of
   whose clauses has exactly one literal, on $\sy b$. Each clause of
-  $\hat\varphi$ has one literal on its source and one on its target; so
-  each clause of $\hat\varphi \otimes \hat\varphi$ has exactly one literal
-  on the target copies of $\sy b'$ and $\sy b''$, and each clause of $\dup
-  = \hat\varphi' + \hat\varphi''$ exactly one on $\{\sy b', \sy b''\}$, its
-  output. So Lemma~\ref{lem:cappings-mult} applies to composition with
+  $\hat\varphi$ has exactly one literal on its target, as $\hat\varphi$
+  has one output, though it may have several on its source; so each
+  clause of $\hat\varphi \otimes \hat\varphi$ has
+  exactly one literal on the target copies of $\sy b'$ and $\sy b''$, and
+  each clause of $\dup = \hat\varphi' + \hat\varphi''$ exactly one on
+  $\{\sy b', \sy b''\}$, its output. So Lemma~\ref{lem:cappings-mult} applies to composition with
   $p'$, $p''$, $\hat\varphi \otimes \hat\varphi$ and $\dup$. A series on
   one copy has no literal on the other, and a cap on the other copy is
   never linked; so, for instance, $\sigma' \circ (\hat\varphi \otimes
@@ -1076,12 +1077,15 @@ satisfies $T_A$.
 
 Let $f$ and $g$ be maps ${!B} \to {?C}$, for \compat\ types $B$ on
 $\Psi_B$ and $C$ on $\Psi_C$. The object of ${?C}$ is the dual of
-${!(\Psi_C^*)}$, with the same idempotent. Each clause of the idempotent
-of ${!\Psi_B}$, and of that of ${!(\Psi_C^*)}$, has one literal on each
-copy of its packed symbol; so, by Lemma~\ref{lem:cappings-mult}, the
-composites of $f \cdot g$ with these idempotents, on either side, are the
-products of those of $f$ and of $g$, which are $f$ and $g$, and $f \cdot
-g$ is a morphism ${!\Psi_B} \to {?\Psi_C}$. For a
+${!(\Psi_C^*)}$, with the same idempotent, read from the target copy of
+its packed symbol to the source copy. Each clause of the idempotent of
+${!\Psi_B}$, and of that of ${!(\Psi_C^*)}$, has exactly one literal on
+the target copy, and these are the literals that the composites of a
+morphism ${!\Psi_B} \to {?\Psi_C}$ with the two idempotents execute; so,
+by Lemma~\ref{lem:cappings-mult}, the composites of $f \cdot g$ with these
+idempotents, on either side, are the products of those of $f$ and of $g$,
+which are $f$ and $g$, and $f \cdot g$ is a morphism ${!\Psi_B} \to
+{?\Psi_C}$. For a
 point $p$ of ${!B}$, $(f \cdot g) \circ p = (f \circ p) \cdot (g \circ
 p)$ is a product of tests of ${!(C^*)}$, so it is a test of ${!(C^*)}$,
 that is, a point of ${?C}$. A test of ${?C}$ is a point $v$ of
