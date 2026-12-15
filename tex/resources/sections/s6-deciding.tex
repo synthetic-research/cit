@@ -1,4 +1,946 @@
-% Part C writes this file.
+% Part C writes this file. Section 6, the cost of deciding.
+% Macros of Part C, reported to the coordinator.
+\providecommand{\decpad}{\operatorname{pad}}        % pad(t) := (pad, t)
+\providecommand{\decFr}{\mathrm{Fr}}                % the frames of a programme
+\providecommand{\decBs}{\mathrm{Bs}}                % its bases
+\providecommand{\decwrap}{\operatorname{wrap}}      % the term a stack denotes
+\providecommand{\dechole}{\bullet}                  % the hole of a frame
+\providecommand{\decbal}{\mathrm{bl}}               % the ballast of the scanner
+\providecommand{\skel}{\operatorname{sk}}           % the skeleton of a term
+
 \section{The cost of deciding}\label{sec:deciding}
 
-To be written.
+Section~\ref{sec:automaton} decides two questions about a finite programme
+of balanced rules: does it have an accepted interaction at all, and is its
+scalar $\mval$ finite? Both come down to a finite graph. But the graph can
+be exponentially large, and a cycle in it exponentially long. What does it
+cost to decide the two questions, and on what does the cost depend?
+
+\begin{example}[A cycle of $2^d$ instances]\label{dec:ex-doubling}
+A programme of $O(d^2)$ rules of size $O(d)$, with at most one variable
+each, can have no solvable word shorter than $2^d$ letters. Fix $d \ge 2$, write $\decpad(t) := (\sy{pad}, t)$, and write $(t_1, t_2,
+\dots, t_n)$ for $(t_1, (t_2, \dots, t_n))$, as in \compIII. Read a term
+$(\sy n_j, \decpad^{d-j}(t))$ as a stack of height $j$: its first $j$
+entries, $t = (\sy g_{i_1}, \sy g_{i_2}, \dots, \sy g_{i_j}, t_0)$, are
+the symbols of pending tasks, the top first, and the padding keeps the rest
+$t_0$ at the depth $d + 1$, whatever $j$ is. The programme $D_d$ has three
+kinds of rules:
+\begin{leftdisplay}
+&\text{retire:} && [\sy a^-((\sy n_j, \decpad^{d-j}((\sy g_0, y)))),\
+  \sy a^+((\sy n_{j-1}, \decpad^{d-j+1}(y)))],\\
+&\text{split:} && [\sy a^-((\sy n_j, \decpad^{d-j}((\sy g_i, y)))),\
+  \sy a^+((\sy n_{j+1}, \decpad^{d-j-1}((\sy g_{i-1}, \sy g_{i-1},
+  y))))],\\
+&\text{reset:} && [\sy a^-((\sy n_0, \decpad^{d}(\nil))),\
+  \sy a^+((\sy n_1, \decpad^{d-1}((\sy g_{d-1}, \nil))))],
+\end{leftdisplay}
+the first for $1 \le j \le d$ with the weight $w$, the second for $1 \le
+i, j \le d - 1$ with the weight $1$, and the reset with the weight $2$;
+so $d^2 - d + 2$ rules. The first kind retires a task $\sy g_0$; the second
+splits a task $\sy g_i$ into two tasks $\sy g_{i-1}$. Each rule is
+balanced: the variable of a retiring step or a split lies at the depth $d
+- j + 2$ on both sides. And each rule keeps the size of a term: both sides
+have $2(d - j) + 5$ nodes, and the reset's have $2d + 3$
+(Figure~\ref{dec:fig-split}).
+
+Which words are solvable? Give a term $(\sy n_j, \decpad^{d-j}(t))$ the
+potential $\sum (2^{i+1} - 1)$, summed over the entries $\sy g_i$ among the
+first $j$ entries of $t$, up to the first entry that is not such a symbol.
+A retiring step lowers the potential by $1$, and so does a split, since
+\begin{leftdisplay}
+2(2^i - 1) = (2^{i+1} - 1) - 1;
+\end{leftdisplay}
+the entries below the first $j$ are never read. So every closed walk uses
+the reset, and every solvable word contains it. The output argument of the
+reset is ground, so the reset is a reset in the sense of
+Section~\ref{sec:automaton}, with that argument as its anchor. At most one
+rule applies to any term, so the walk from the anchor is forced. By
+induction on $i$, a task $\sy g_i$ at the height $j$, with $i + j \le d$,
+is finished after exactly $2^{i+1} - 1$ steps, $2^i$ of them retiring,
+leaving the stack of height $j - 1$ below it: a split, and then the two
+tasks $\sy g_{i-1}$ at the heights $j + 1$ and $j$. So the walk reaches the
+input argument of the reset after $2^d - 1$ steps, and $D_d$ has one
+excursion: these $2^{d-1}$ retiring steps and $2^{d-1} - 1$ splits,
+followed by the reset. It has $2^d$ letters and the weight $\Xi(1) =
+2w^{2^{d-1}}$, so by Lemma~\ref{auto:lem:reset}
+\begin{leftdisplay}
+\mval = -\log\bigl(1 - 2w^{2^{d-1}}\bigr) \text{ if } 2w^{2^{d-1}} < 1,
+  \qquad \mval = \infty \text{ otherwise.}
+\end{leftdisplay}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    level distance=7mm, sibling distance=11mm,
+    every child node/.style={font=\footnotesize},
+    pair/.style={circle, draw, inner sep=1.3pt}]
+  \node[pair] at (0, 0) {}
+    child {node {$\sy n_{d-1}$}}
+    child {node[pair] {}
+      child {node {$\sy{pad}$}}
+      child {node[pair] {}
+        child {node {$\sy g_i$}}
+        child {node {$y$}}}};
+  \node[pair] at (5.2, 0) {}
+    child {node {$\sy n_{d}$}}
+    child {node[pair] {}
+      child {node {$\sy g_{i-1}$}}
+      child {node[pair] {}
+        child {node {$\sy g_{i-1}$}}
+        child {node {$y$}}}};
+  \draw[ts arrow] (2.3, -0.9) -- node[ts label, above] {split}
+    (3.9, -0.9);
+  \node[ts label] at (0.55, -2.8) {$y$ at depth $3$};
+  \node[ts label] at (5.75, -2.8) {$y$ at depth $3$};
+\end{tikzpicture}
+\caption{A split of the programme $D_d$ of Example~\ref{dec:ex-doubling},
+at the height $j = d - 1$. A padding symbol becomes a second copy of the
+task, so the variable keeps its depth and the term keeps its seven
+nodes.}
+\label{dec:fig-split}
+\end{figure}
+
+The example has $d^2 - d + 2$ rules of size $O(d)$, and its shortest
+solvable word has $2^d$ letters. So an algorithm that follows a cycle step
+by step can take exponential time: it must reason about the stack instead.
+And the weight of the cycle can have exponentially many digits. For $w =
+\eta/\eta'$, with positive integers $\eta$ and $\eta'$, $\mval$ is finite
+exactly when the integer $\eta'^{\,2^{d-1}} - 2\eta^{2^{d-1}}$ is positive.
+That integer is computed by about $2d$ multiplications, by repeated
+squaring, but it can have exponentially many digits, and deciding
+finiteness will mean deciding the signs of such integers. The rules of
+$D_d$ have at most one variable each, and the number of variables of a
+rule, its rank, is what the cost depends on.
+
+% ---------------------------------------------------------------------------
+\subsection{The problems}\label{dec:sec-problems}
+% ---------------------------------------------------------------------------
+
+\begin{definition}[The problems]\label{def:problems}
+Let $k \ge 0$. An \emph{instance of rank $k$} is a finite programme $P$
+of balanced rules $E_i = [\sy a^-(t_i), \sy a^+(t'_i)]$, for $i$ in a
+finite set $J$, of rank at most $k$ (Definitions~\ref{def:terms},
+\ref{def:flows} and~\ref{def:rules}), with weights $w_i$ that are
+nonnegative rational numbers written in binary; two indices may carry the
+same rule. Its \emph{size} counts every node of the arguments $t_i$ and
+$t'_i$, written as explicit trees, the bits of the identifiers of their
+symbols and variables, and the bits of the weights.
+\begin{enumerate}
+\item $\prob{Exist}_k$: does $P$ have an accepted interaction on
+  $\{\sy a\}$, that is, a solvable word
+  (Proposition~\ref{auto:prop:words})?
+\item $\prob{Fin}_k$: is $\mval < \infty$?
+\item $\prob{GoI}_k$: is $0 < \mval < \infty$?
+\item $\prob{Rank}_k$: here an instance is a finite programme $P$ of
+  balanced flows of rank at most $k$ together with a positive integer $j$
+  written in binary. Each flow of $P$ has its negative literal on a public
+  symbol $\sy a$ or on a symbol of a finite set $S$ of hidden symbols, and
+  its positive literal on a public symbol $\sy b$ or on a symbol of $S$,
+  and each of the $|P|$ flows has the weight $1/(2|P|)$. Let $u := P_S$
+  be the execution of $P$ on $S$, a point of the interface $R$ of $\sy
+  a^-$ and $\sy b^+$. At a given focus $\foc$, is $\rk_\foc(\cl_\foc\eqto
+  u) \ge j$?
+\end{enumerate}
+Without the bound on the rank, the problems are written with $k =
+\infty$.
+\end{definition}
+
+The scalar $\mval$ is the one of Definition~\ref{def:rules}, with $P$
+executed on $\{\sy a\}$ and no test: $\prob{Fin}_k$ and $\prob{GoI}_k$ ask
+whether the outcome $\mval\,\emptyconf$ passes the foci $\Ffin$ and
+$\FGoI$. Malformed inputs are rejected.
+
+In $\prob{Rank}_k$ the weights are small enough that the point $u$ always
+has a rank. Its flows are the residuals of the paths from $\sy a^-$ to
+$\sy b^+$ through hidden links (Proposition~\ref{prop:paths-cycles}). These
+residuals are balanced flows of height at most the largest height $h$ of an
+argument of $P$ (Lemma~\ref{flows:balanced}), and over the finitely many
+symbols of $P$ there are finitely many such flows up to renaming. A path
+has no automorphism but the identity, since an automorphism fixes the one
+instance with an unlinked literal $\sy a^-$ and acts freely on instances
+(\compIII, Lemma ``Free action''). So the paths of $n$ instances weigh
+$(2|P|)^{-n}$ each, there are at most $|P|^n$ of them, and each
+coefficient of a flow is at most $\sum_{n \ge 1} 2^{-n} = 1$. A class
+$[\Gamma]$ of cycles of $n$ instances, read along its links from each of
+its instances, gives $n / |\Aut\Gamma|$ distinct words of indices, and
+distinct classes give distinct words; so these classes weigh at most
+$|P|^n (2|P|)^{-n} / n = 2^{-n}/n$ in total, and
+\begin{leftdisplay}
+u(\emptyconf) \le \sum_{n \ge 1} \frac{2^{-n}}{n} = \log 2 < 1.
+\end{leftdisplay}
+Hence $u$ is a finite flat point (Definition~\ref{def:flat-point}) with
+$u(\emptyconf) < 1$. At the foci $\Ffin$, $\FGoI$, $\Fone$ and $\Fe$ such
+a point lies in the regime whose datum is its normal form, and its rank at
+the focus is the rank of its normal form (Theorems~\ref{thm:transport}
+and~\ref{thm:rank-focus}). No flow has the weight $\infty$, so the normal
+form is the flow part of $u$, and the question is whether some path from
+$\sy a^-$ to $\sy b^+$ has a residual with at least $j$ variables.
+
+\paragraph{The classes.} How is the cost of a decision measured? By the
+resources that a Turing machine needs to decide it, as functions of the
+size $n$ of the input. $\cc{NL}$ is the class of the problems decided in
+space $O(\log n)$ by a nondeterministic machine, $\cc{P}$ those decided in
+polynomial time, and $\cc{PSPACE}$ and $\cc{EXPSPACE}$ those decided in
+space $n^{O(1)}$ and $2^{n^{O(1)}}$. Nondeterminism does not change the two
+space classes, by Savitch's theorem \cite[Thm~4.14]{AroraBarak2009}, and
+$\cc{PSPACE} \subsetneq \cc{EXPSPACE}$
+\cite[\S4]{AllenderLouiRegan2009a}. A \emph{probabilistic} machine may
+toss coins; $\cc{PL}$ is the class of the problems that a probabilistic
+machine decides in logarithmic space, accepting exactly when the
+probability of acceptance exceeds $1/2$, and asking for polynomial time as
+well does not change the class \cite[Thm~6]{AllenderOgihara1996}.
+
+How hard is it to decide the sign of an integer that has a short
+description but exponentially many digits, like the integer of
+Example~\ref{dec:ex-doubling}? A \emph{straight-line program} is a list of
+lines $1, \dots, d$, with $d \ge 1$, each of which computes an integer
+$\eta_j$ from the constants and from earlier lines:
+\begin{leftdisplay}
+\eta_j \in \{0, 1\}, \quad \text{or} \quad \eta_j = \eta_{j'} +
+  \eta_{j''}, \quad \eta_j = \eta_{j'} - \eta_{j''}, \quad \eta_j =
+  \eta_{j'}\eta_{j''} \qquad (j', j'' < j).
+\end{leftdisplay}
+The program \emph{computes} $\eta_d$. A line at most doubles or squares the
+largest of $1$ and the absolute values of the earlier lines, so by
+induction on $j$,
+\begin{leftdisplay}
+|\eta_j| \le 2^{2^j - 1}.
+\end{leftdisplay}
+$\cc{PosSLP}$ asks whether a straight-line program computes a positive
+integer \cite[\S2]{AllenderBurgisserKjeldgaardPedersenMiltersen2009}. It
+lies in the counting hierarchy, in $\cc{P}^{\cc{PP}^{\cc{PP}^{\cc{PP}}}}$
+\cite[Thm~1.4]{AllenderBurgisserKjeldgaardPedersenMiltersen2009}, and no
+polynomial-time algorithm for it is known. A problem is \emph{hard} for a
+class under a kind of reduction when every problem of the class reduces to
+it, and \emph{complete} when it also lies in the class. The reductions are
+computed in logarithmic space for $\cc{NL}$, $\cc{PL}$ and $\cc{P}$, and
+in polynomial time otherwise; all of ours are many-one.
+
+% ---------------------------------------------------------------------------
+\subsection{Walks and finite supports}\label{dec:sec-supports}
+% ---------------------------------------------------------------------------
+
+A word $i_1 \cdots i_n$ is solvable exactly when it has a closed walk $g_0,
+g_1, \dots, g_n = g_0$, a sequence of ground terms in which each $(g_{r-1},
+g_r)$ is a step of the rule $i_r$ (Proposition~\ref{auto:prop:words}(2)).
+A balanced rule acts on ground terms as a partial function
+(Lemma~\ref{lem:truncation}(1)): we write $g \cdot i$ for the image of $g$
+under the rule $i$, when it is defined, and $g \cdot i_1 \cdots i_n$ for
+$(\cdots(g \cdot i_1)\cdots) \cdot i_n$. Section~\ref{sec:automaton}
+restricts the walks to the finite set $K$ of Lemma~\ref{lem:truncation}.
+What does such a set have to do? Only what the next lemma asks; it applies
+as well to the smaller sets of ranks $1$ and $2$ below, whose elements need
+not be ground terms.
+
+\begin{lemma}[Supports]\label{dec:transfer}
+Let $P$ be a finite programme of balanced rules with weights $w_i \in [0,
+\infty)$, and $K$ a finite set on which each rule $i$ acts as a partial
+map $v \mapsto v \cdot i$, such that a word $i_1 \cdots i_n$ is solvable
+exactly when $v \cdot i_1 \cdots i_n = v$ for some $v$ in $K$. Let
+$\Omega_K$ be the matrix
+\begin{leftdisplay}
+\Omega_K(v, v') := \sum_{i \colon v \cdot i = v'} w_i \qquad (v, v' \in
+  K).
+\end{leftdisplay}
+Then for every $n \ge 1$
+\begin{leftdisplay}
+n \, a_n \le \trace(\Omega_K^n) \le |K| \, n \, a_n,
+\end{leftdisplay}
+and $\mval < \infty$ exactly when $\specrad(\Omega_K) < 1$.
+\end{lemma}
+% status: partly Lean: Contraction.CyclicWord.tupleMass_trace_bounds and Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius, at main 603d9447, for the set K of Lemma lem:truncation; by hand: any finite set K with partial maps, proof in the paper
+
+\begin{proof}
+Expanding the power, and since the maps are partial functions,
+\begin{leftdisplay}
+\trace(\Omega_K^n) = \sum_{|\omega| = n} w(\omega) \,
+  \#\{v \in K : v \cdot \omega = v\},
+\end{leftdisplay}
+summed over the words $\omega$ of length $n$. The count is $0$ for a word
+that is not solvable and between $1$ and $|K|$ for one that is, and
+Proposition~\ref{auto:prop:words}(3) gives the bounds. Dividing by $n$ and
+summing over $n$,
+\begin{leftdisplay}
+\mval = \sum_{n \ge 1} a_n \le c(\Omega_K) \le |K| \, \mval, \qquad
+  c(\Omega) := \sum_{n \ge 1} \frac{\trace(\Omega^n)}{n},
+\end{leftdisplay}
+and $c(\Omega_K) < \infty$ exactly when $\specrad(\Omega_K) < 1$, by
+\compIII, Lemma ``Nonnegative matrices''; the spectral radius of the empty
+matrix is $0$.
+\end{proof}
+
+For the set $K$ of Lemma~\ref{lem:truncation} this is
+Theorems~\ref{thm:bridge} and~\ref{thm:spectral}. So finiteness is a
+question about the spectral radius of a nonnegative matrix. Can it be
+decided without computing an eigenvalue? Signs of determinants suffice.
+
+\begin{lemma}[A sign test]\label{dec:det-test}
+Let $\Omega$ be a square matrix with nonnegative real entries, indexed by
+a finite set $K$, and for $v$ in $K$ let $(1 - \Omega)_v$ be the matrix
+$1 - \Omega$ with its column $v$ replaced by the vector $\mathbf 1$ of
+ones. Then $\specrad(\Omega) < 1$ exactly when $\det(1 - \Omega) > 0$ and
+$\det(1 - \Omega)_v > 0$ for every $v$ in $K$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+If $\specrad(\Omega) < 1$, the vector $\psi := \sum_{e \ge 0} \Omega^e
+\mathbf 1$ has entries at least $1$ and solves $(1 - \Omega)\psi = \mathbf
+1$, and $\det(1 - \Omega) = e^{-c(\Omega)} > 0$, by \compIII, Lemma
+``Nonnegative matrices''. By Cramer's rule, $\psi(v) = \det(1 - \Omega)_v /
+\det(1 - \Omega)$, so every $\det(1 - \Omega)_v$ is positive. Conversely,
+if all these determinants are positive, $1 - \Omega$ is invertible, the
+solution $\psi$ of $(1 - \Omega)\psi = \mathbf 1$ has the positive entries
+$\psi(v) = \det(1 - \Omega)_v / \det(1 - \Omega)$, and each entry of
+$\Omega\psi = \psi - \mathbf 1$ is smaller than the same entry of $\psi$;
+so $\specrad(\Omega) < 1$, by the same lemma.
+\end{proof}
+
+With rational entries, multiplying these matrices by a common denominator
+of the entries of $\Omega$, a positive integer, gives integer matrices
+whose determinants have the same signs. When $K$ is exponentially large,
+$\Omega_K$ cannot be written down, but its entries can be computed one at a
+time, and the signs of the determinants are still decided in small space.
+
+\begin{lemma}[A succinct sign test]\label{dec:succinct}
+Let $n \ge 1$, and let $K$ be a set of codes of at most $n$ bits, with a
+partial map $v \mapsto v \cdot i$ on $K$ and a nonnegative rational weight
+$w_i$ for each $i$ in a set of at most $n$ indices, each weight written
+with at most $n$ bits. Suppose that membership in $K$ and the maps are
+computed in space polynomial in $n$. Then whether $\specrad(\Omega_K) < 1$
+is decided in space polynomial in $n$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The idea is to pad $K$ to the set of all strings of at most $n$ bits, so
+that Lemma~\ref{dec:det-test} asks for the signs of exponentially many
+integer determinants of exponential dimension, one after the other. The
+determinant is computed by uniform Boolean circuits of polylogarithmic
+depth \cite[\S5, p.~13]{Cook1985}, here of depth polynomial in $n$, and
+such a circuit is evaluated depth first, in space of the order of its depth
+plus the logarithm of its size, by a theorem of Borodin
+\cite[Lemma~1 and Thm~4, p.~738]{Borodin1977}. The proof is in
+Appendix~\ref{app:proofs-deciding}.
+
+% ---------------------------------------------------------------------------
+\subsection{The table}\label{dec:sec-table}
+% ---------------------------------------------------------------------------
+
+How does the cost grow with the rank? It rises with each of the first
+three variables of a rule, and a fourth adds nothing.
+
+\begin{theorem}[The cost of deciding]\label{thm:table}
+For finite programmes of balanced rules of rank at most $k$, over the
+infinite set of symbols of \compIII, with nonnegative rational weights
+written in binary and no test:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+rank & $\prob{Exist}_k$ & $\prob{Fin}_k$ and $\prob{GoI}_k$ \\
+\midrule
+$k = 0$ & $\cc{NL}$-complete & $\cc{PL}$-complete \\
+$k = 1$ & $\cc{P}$-complete & $\cc{PosSLP}$-complete \\
+$k = 2$ & $\cc{PSPACE}$-complete & $\cc{PSPACE}$-complete \\
+$k \ge 3$ and $k = \infty$ & $\cc{EXPSPACE}$-complete
+  & $\cc{EXPSPACE}$-complete \\
+\bottomrule
+\end{tabular}
+\end{center}
+Completeness is under logspace reductions for $\cc{NL}$, $\cc{PL}$ and
+$\cc{P}$, and under polynomial-time many-one reductions for the other
+classes. For $k \ge 2$ the lower bounds hold already for deterministic
+programmes, in which no two rules have unifiable inputs, all of whose rules
+keep the size of a term.
+\end{theorem}
+% status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded, TranscendentalSyntax.ProtectedFork.prune_step, TranscendentalSyntax.ProtectedFork.prune_no_incomparable and TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, at main 603d9447, for the supports; by hand: the rest, proof in the paper
+% checked by computation: the scripts of checks/deciding listed for this theorem in Appendix app:checks
+
+The proof is completed in Appendix~\ref{app:proofs-deciding}, one rank at
+a time; the subsections below give the idea at each rank, and
+Appendix~\ref{app:checks} also runs the constructions on finitely many
+cases. The weights play no part in $\prob{Exist}_k$. The entry
+$\cc{PosSLP}$ is Theorem~\ref{thm:posslp} below; since no polynomial-time
+algorithm for $\cc{PosSLP}$ is known, it says that finiteness at rank $1$
+can be decided in polynomial time exactly when $\cc{PosSLP}$ can. Of two
+adjacent ranks, only $2$ and $3$ are separated without a hypothesis, since
+$\cc{PSPACE} \subsetneq \cc{EXPSPACE}$. Two features run through the
+proofs. A cycle of rank $k$ can be found on a finite set on which each rule
+acts as a partial map, of ground terms or of stacks that denote them; what
+changes with $k$ is how large these elements must be. And at one variable,
+finiteness is decided by the elimination that decides existence, run with
+numbers instead of truth values.
+
+For a programme of rules, the nilpotency of Aubert, Bagnol, Pistone and
+Seiller, that the words with a walk, closed or not, have bounded length
+\cite[Lemma~20]{AubertBagnolPistoneSeiller2014}, fails exactly when the
+programme has a solvable word (Fact~\ref{dec:nilpotent}); so
+$\prob{Exist}_k$ asks whether a programme of rank at most $k$ fails to be
+nilpotent. Their bounds fix the height and the arity while the input
+varies; Theorem~\ref{thm:table} lets the whole programme vary and counts
+the variables of a rule.
+
+The table prices one verdict. What does it cost to compare two points?
+
+\begin{remark}[Comparing and deciding]\label{dec:rem-order}
+At $\Fset$, $\Fone$ and $\Fe$, comparing two finite flat points is cheap,
+while deciding one verdict can be as hard as the hardest row of the table.
+
+\emph{Comparing.} At $\Fset$, Theorem~\ref{thm:order} gives $u \le v$
+exactly when $\gr(u) \subseteq \gr(v)$, and either $u(\emptyconf) > 0$,
+or $v(\emptyconf) = 0$ and $\gr(u) = \gr(v)$. At $\Fone$ and $\Fe$ it reads
+the order from $u(\emptyconf)$, $v(\emptyconf)$, the inclusion of the
+ground relations and, when $v(\emptyconf) < 1$, the equality of the ground
+weights of $u$ and $v$ on the ground pairs of finite ground weight of $v$.
+Each of these comparisons is decided by matching. First, $\gr(u)
+\subseteq \gr(v)$ exactly when every flow of $u$ is an instance of a flow
+of $v$ (Proposition~\ref{focus:ground}). Second, when $\gr(u) \subseteq
+\gr(v)$, the ground weights agree on those pairs exactly when
+\begin{leftdisplay}
+N(u + v_\infty) = N(v),
+\end{leftdisplay}
+where $v_\infty$ is the part of $N(v)$ of weight $\infty$: by
+Theorem~\ref{thm:normal-form}, both conditions say that $\gw{u} +
+\gw{v_\infty} = \gw{v}$, since $\gw{v_\infty}$ is $\infty$ where $\gw{v}$
+is and $0$ elsewhere (a flow of $v$ of weight $\infty$ is a flow of $N(v)$
+or a proper instance of one of weight $\infty$). Normal forms are computed
+by deleting the proper instances of flows of weight $\infty$
+(Definition~\ref{def:normal-form}), and two finite flat points are equal
+when their flows match both ways with the same weights. So at these three
+foci the order is decided by polynomially many matchings and comparisons
+of weights, in polynomial time, at every rank.
+
+\emph{Deciding.} Let $x := [\sy a^+(y), \sy b^-(y)]$ be the wire test of
+$R$. For a finite programme $P$ of rules $[\sy a^-(t_i), \sy a^+(t'_i)]$,
+$i \in J$, with weights $w_i$, let $u_P := \sum_{i \in J} w_i [\sy
+a^-(t_i), \sy b^+(t'_i)]$. Every literal of $u_P + x$ lies on $R$, and
+each instance has one literal on $\sy a$ and one on $\sy b$; so a
+connected accepted interaction on $R$ is a cycle that alternates instances
+of flows of $u_P$ and of $x$, and its residual is $\emptyconf$. A wire
+passes the argument of each output on unchanged, so after its variable is
+eliminated the cycle asks for the equations of the cycle of the word of
+its flows in $P$; it has the weight of that word, and its automorphisms
+are the rotations that fix the word. By
+Proposition~\ref{auto:prop:words}(1), therefore,
+\begin{leftdisplay}
+x \circ u_P = \mval \, \emptyconf,
+\end{leftdisplay}
+with the scalar $\mval$ of $P$. So $u_P$ passes $x$ at $\Fset$ exactly
+when $\mval > 0$, and $u_P + \emptyconf$ passes $x$ at $\Fone$, or at
+$\Fe$, exactly when $1 + \mval = 1$, that is, $\mval = 0$. With all
+weights $1$, $\mval > 0$ exactly when $P$ has a solvable word
+(Fact~\ref{dec:reductions}(2)). By Theorem~\ref{thm:table}, and as
+$\cc{EXPSPACE}$ is closed under complement, deciding whether a finite flat
+point of rank at most $3$ passes the single test $x$ is $\cc{EXPSPACE}$-hard
+at each of the three foci, and at rank at most $2$ it is
+$\cc{PSPACE}$-hard.
+\end{remark}
+
+% ---------------------------------------------------------------------------
+\subsection{Ground rules}\label{dec:sec-ground}
+% ---------------------------------------------------------------------------
+
+At rank $0$ every rule is a pair of ground terms, an edge of an explicit
+graph whose vertices are the arguments of $P$, and a word is solvable
+exactly when it reads a closed walk of that graph. Existence is cycle
+detection, which is in $\cc{NL}$, and it is $\cc{NL}$-hard because
+reachability is \cite[Thm~4.18]{AroraBarak2009}: in a graph made of
+layers, with one edge back from the target to the source, every cycle uses
+that edge. Finiteness is Lemma~\ref{dec:det-test} on the explicit matrix
+$\Omega$ of the graph (Proposition~\ref{auto:prop:ground}): a conjunction
+of polynomially many questions whether an integer matrix, computed in
+logarithmic space, has a positive determinant.
+
+Why should that be $\cc{PL}$-complete? A probabilistic machine in
+logarithmic space and polynomial time is a weighted graph: its
+configurations, stamped with the time, are the vertices, a coin toss is a
+pair of edges of weight $1/2$, and the probability of acceptance is a sum
+over paths. Send each rejecting configuration to a new vertex, and send that
+vertex back to the start with the weight $2$. This edge is a reset in the
+sense of Section~\ref{sec:automaton}, every cycle uses it, and its
+excursions are the rejecting runs; so $\Xi(1)$ is twice the probability of
+rejection, and by Lemma~\ref{auto:lem:reset} $\mval$ is finite exactly when
+the machine rejects with probability less than $1/2$, that is, when it
+accepts. On the side of membership, three results on $\cc{PL}$ do the
+work: the integer matrices with a positive determinant form a problem in
+$\cc{PL}$ \cite[Cor.~4 and Thm~6]{AllenderOgihara1996}; $\cc{PL}$ is
+closed under logspace conjunctive truth-table reductions, in particular
+under intersection \cite[Cor.~10]{AllenderOgihara1996}; and $\cc{NL}
+\subseteq \cc{PL}$ \cite[Thm~8]{AllenderOgihara1996}, which settles the
+cycle of positive weight that $\prob{GoI}_0$ asks for. The proof is
+Proposition~\ref{dec:rank-zero} in Appendix~\ref{app:proofs-deciding}.
+
+% ---------------------------------------------------------------------------
+\subsection{One variable}\label{dec:sec-one}
+% ---------------------------------------------------------------------------
+
+At rank $1$ the cycles can be exponentially long
+(Example~\ref{dec:ex-doubling}). Yet existence is decided in polynomial
+time. The reason is that a term with one marked position is a stack.
+
+\paragraph{Frames.} Let $[\sy a^-(t), \sy a^+(t')]$ be a rule of rank $1$,
+with its variable $y$. Follow $t$ from its root to $y$: at each pair on the
+way, $y$ lies on one side and the other side is a ground term, its
+\emph{sibling}. So $t$ is a word of \emph{frames}: the frame $(\dechole,
+g)$ wraps a ground term $g'$ into $(g', g)$, and $(g, \dechole)$ wraps it
+into $(g, g')$. A step of the rule pops the frames of $t$ and pushes those
+of $t'$, as many of each, since $y$ has the same depth on both sides. The
+frames that occur in the rules of $P$ form a finite set $\decFr$. A ground
+term is then read as a \emph{stack} $(g; f_1, \dots, f_n)$, a ground
+\emph{base} $g$ with the frames $f_1, \dots, f_n$ wrapped round it, $f_n$
+outermost; it \emph{denotes} the term $\decwrap(g; f_1, \dots, f_n)$
+obtained by wrapping.
+
+Two things go wrong. A term can be read as a stack in several ways. And a
+rule may need to pop a frame that the stack does not show, because the
+frame is hidden in the base. A dictionary of bases repairs both. Let
+$\decBs$ hold the ground subterms of the arguments of $P$, the fallback
+symbol $\nil$, and every pair $(g', g)$ such that $(\dechole, g)$ and $(g',
+\dechole)$ are frames of $\decFr$; it is closed under subterms. If two
+different frames both read a term, that is, if the term is the result of
+wrapping some term with either of them, they are on opposite sides, and the
+term is in $\decBs$. So a term outside $\decBs$ is read by at most one
+frame, and every term that has a stack with its base in $\decBs$ has
+exactly one \emph{canonical} stack, which stops at the first subterm in
+$\decBs$. A rule then becomes a \emph{macro}, a fixed sequence of local
+operations on stacks: pop a frame if it is on top, or take a child of the
+base; push a frame, or replace the base by the wrapped term when that is in
+$\decBs$; for a ground rule, test and replace the base of a stack without
+frames.
+
+\begin{lemma}[Frames]\label{dec:compiler}
+Let $P$ be a finite programme of balanced rules of rank at most $1$, and
+$h$ the largest height of an argument of its rules, or $0$ if it has none.
+Let $K_1$ be the set of stacks with a base in $\decBs$ and at most $h$
+frames from $\decFr$, and let each rule $i$ act on $K_1$ by its macro, $v
+\mapsto v \cdot i$.
+\begin{enumerate}
+\item If $v \cdot i = v'$, then $(\decwrap(v), \decwrap(v'))$ is a step of
+  the rule $i$.
+  \proofsitemlabel{dec:compiler-1}
+\item A word $i_1 \cdots i_n$ is solvable exactly when $v \cdot i_1 \cdots
+  i_n = v$ for some $v$ in $K_1$.
+  \proofsitemlabel{dec:compiler-2}
+\end{enumerate}
+So Lemma~\ref{dec:transfer} applies to $K_1$.
+\end{lemma}
+% status: by hand, proof in the paper
+% checked by computation: checks/deciding/check_cr48_compiler.py and ts660_s23.py (Appendix app:checks)
+
+Part~(1) holds operation by operation. The point of part~(2) is to lift a
+solvable word to stacks without passing to a power of it. The word has a
+closed walk of terms of height at most $h$ (Lemma~\ref{lem:truncation}).
+If a term of the walk has a canonical stack, the macros carry that stack
+round the cycle and back to itself. Otherwise no rule of the word is ground
+and no term of the walk lies in $\decBs$. Cut the walk at a step whose
+variable matches the smallest term: no later step reads into that term,
+since it would match a smaller one, and no step leaves its line of frames
+for a sibling, since the term that it matches would then lie in $\decBs$.
+So the term is never read, it occurs once, and putting $\nil$ in its place
+gives a closed walk whose terms have canonical stacks. The proof is in
+Appendix~\ref{app:proofs-deciding}.
+
+\paragraph{Elimination.} A macro moves up to $2h$ frames at once. Split it
+into \emph{micro steps} through fresh control states: a first step that
+chooses the rule, with its weight, and then steps of weight $1$, each of
+which pushes or pops one frame, or changes the base by way of the empty
+stack. The vertices of the \emph{micro graph} are the pairs of a control
+state and a stack or the empty stack, and every cycle passes through the
+control state $o_0$ that separates two macros. Cutting a closed micro walk
+at its visits to $o_0$ matches it with a closed walk of macros of the same
+weight, whatever the weights are. So the micro graph has a closed walk
+exactly when $P$ has a solvable word, the two matrices have the same sum
+$c(\Omega)$, and $\mval < \infty$ exactly when the micro matrix has
+spectral radius less than $1$ (Lemma~\ref{dec:micro}).
+
+The micro graph has a shape that the macro graph lacks. Its stacks form a
+tree, each stack a child of the stack with one frame fewer and each base a
+child of the empty stack, and every micro step stays at a stack, moves to a
+child or moves to the parent, depending only on the control state, the top
+of the stack and the number of its frames. So a subtree touches the rest of
+the graph only through its root, and the subtrees below two stacks with
+the same top and the same number of frames, the same \emph{shape}, are
+copies of each other. There are polynomially many shapes. Over the truth
+values, eliminating a subtree replaces it by the relation that it induces
+on the control states at its root: which control states lead to which,
+through excursions into the subtree. Computing these relations shape by
+shape, from the leaves up, decides whether the graph has a cycle in
+polynomial time. Over the real numbers the same elimination computes Schur
+complements, and its pivots decide whether the spectral radius is less
+than $1$. The difference is in the numbers: a relation has polynomially
+many bits, and a pivot can have exponentially many.
+
+Existence at rank $1$ is also $\cc{P}$-hard. The stack of
+Example~\ref{dec:ex-doubling} can evaluate a monotone Boolean circuit: an
+\emph{or} gate becomes two rules, one for each input, an \emph{and} gate
+pushes both its inputs, and a true input retires. The value problem for
+monotone Boolean circuits is $\cc{P}$-complete under logspace reductions
+\cite[Thm~8.9.1]{Savage1998}, \cite[Thm~6.2.2]{GreenlawHooverRuzzo1995},
+a result of Goldschlager \cite{Goldschlager1977}.
+
+What does finiteness cost at one variable? Exactly as much as the sign of
+a straight-line program.
+
+\begin{theorem}[Finiteness at one variable]\label{thm:posslp}
+For finite programmes of balanced rules of rank at most $1$, over the
+infinite set of symbols of \compIII, with nonnegative rational weights
+written in binary and no test, $\prob{Fin}_1$ and $\prob{GoI}_1$ are
+$\cc{PosSLP}$-complete under polynomial-time many-one reductions. The
+lower bound holds already for weights in $\{1/2, 1\}$.
+\end{theorem}
+% status: by hand, proof in the paper
+% checked by computation: checks/deciding/check_cr48_compiler.py and checks/deciding/check_cr48_bounds.py (Appendix app:checks)
+
+The theorem explains the second column at rank $1$: the elimination that
+decides existence in polynomial time decides finiteness as well, but its
+numbers have signs as hard to decide as $\cc{PosSLP}$, and no harder.
+The upper bound runs the elimination with symbols for numbers. A positive
+pivot is an M-matrix test in disguise.
+
+\begin{lemma}[Pivots]\label{dec:pivots}
+Let $\Omega$ be a nonnegative real square matrix. Gaussian elimination on
+$1 - \Omega$, in any fixed order of the indices and without exchanging
+rows, meets only positive pivots exactly when $\specrad(\Omega) < 1$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Pivots are quotients of leading principal minors, so the lemma is part of
+the theory of M-matrices of Fiedler and Pt\'ak, recalled in
+Section~\ref{sec:automaton} \cite[Theorem~(4,3), $8^\circ$, $9^\circ$
+and~$11^\circ$]{FiedlerPtak1962}; the proof in
+Appendix~\ref{app:proofs-deciding} follows one step of the elimination.
+Eliminating the stack tree from the leaves up gives, for each shape, a
+square matrix indexed by the control states, computed from the matrices of
+the children by one Schur complement, and the pivots of the whole
+elimination are the pivots of these matrices. Write every number of the
+elimination as a pair of a numerator and a denominator, each given by a
+straight-line program; then each pivot test asks whether an integer with a
+straight-line program of polynomial size is positive, and the first pivot
+that is not positive fails its own test. This gives polynomially many
+questions to $\cc{PosSLP}$, all of which must be answered yes. One
+question suffices.
+
+\begin{lemma}[A sign filter]\label{dec:sign-filter}
+There is a polynomial-time algorithm that turns straight-line programs for
+integers $\eta_1, \dots, \eta_n$ into one straight-line program for an
+integer $\eta$ with $\eta > 0$ exactly when every $\eta_j > 0$.
+\end{lemma}
+% status: by hand, proof in the paper
+% checked by computation: checks/deciding/check_cr48_bounds.py (Appendix app:checks)
+
+The idea is the Newton iteration for the sign, $\xi \mapsto (\xi +
+1/\xi)/2$, which keeps the sign of a nonzero number and drives its absolute
+value to $1$; it is due to Roberts \cite{Roberts1980} (see
+\cite[\S\S5.3, 5.5 and~5.10]{Higham2008} and the survey
+\cite{KenneyLaub1995}). Unscaled, a step only halves a large value, and the
+integer of a straight-line program with $d$ lines can have $2^{d-2} + 1$
+binary digits, so plain steps alone could need about $2^{d-2}$ steps. So
+the iteration starts from $\xi_j := 2\eta_j - 1$, with $1 \le |\xi_j| \le
+\Lambda_{d+1}$ for $\Lambda_i := 2^{2^i}$, and its step $i$, for $i = d +
+1, d, \dots, 1$, first divides by $\Lambda_{i-1}$, the geometric mean of
+the range $[1, \Lambda_i]$; so it maps that range into $[1,
+\Lambda_{i-1}]$. These $d + 1$ scaled steps bring every absolute value
+into $[1, 2]$, and $\lceil \log_2(4n) \rceil$ plain steps then bring it
+within $1/(4n)$ of $1$, with the sign of $\eta_j$. All the $\eta_j$ are
+positive exactly when the sum of the values exceeds $n - 1$, and on
+fractions of integers each step costs a few operations and never divides
+by zero. The lemma uses no closure property of $\cc{PosSLP}$.
+
+The lower bound turns an integer into a weight. Split a straight-line
+program into a difference $\eta^+ - \eta^-$ of two programs without
+subtraction, make all its paths equally long, and divide the values at each
+layer by a power of $2$ that brings them into $[0, 1/2]$. With complements,
+\begin{leftdisplay}
+1 - \xi\xi' = (1 - \xi) + \xi(1 - \xi'),
+\end{leftdisplay}
+the number $(1 - \tilde\eta^+) + \tilde\eta^-$ of the normalised values has
+a circuit of sums, averages and products, with the constants $0$, $1/2$
+and $1$, and it is less than $1$ exactly when $\eta^+ > \eta^-$. A stack
+of pending gates, as in Example~\ref{dec:ex-doubling}, compiles such a
+circuit into rules: a sum branches with the weight $1$, an average with
+$1/2$, a product pushes both its inputs, and a constant pops with its
+value as weight. Every cycle crosses the reset, the excursions weigh the
+value of the circuit in all, and Lemma~\ref{auto:lem:reset} gives $\mval =
+-\log(1 - \Xi(1))$, read as $\infty$ when $\Xi(1) \ge 1$
+(Lemma~\ref{dec:gates} and Proposition~\ref{dec:posslp-hard}).
+
+The scalar depends on the weights only through their sums over rules with
+the same arguments. Since a programme may repeat a rule, one weight then
+suffices for the lower bounds at ranks $0$ and $1$.
+
+\begin{proposition}[One weight]\label{dec:one-weight}
+Let $P$ be a finite programme of rules, over the symbols of \compIII, with
+weights in $[0, \infty)$, and let $P'$ be obtained from $P$ by replacing a
+rule $E_i$ by two rules with the arguments of $E_i$ and weights $w', w''
+\ge 0$ with $w' + w'' = w_i$.
+\begin{enumerate}
+\item $P$ and $P'$ have the same scalar $\mval(z)$, as a power series, and
+  the rules of $P'$ are those of $P$.
+  \proofsitemlabel{dec:one-weight-1}
+\item $\prob{Fin}_0$ and $\prob{GoI}_0$ are $\cc{PL}$-hard under logspace
+  reductions, and $\prob{Fin}_1$ and $\prob{GoI}_1$ are $\cc{PosSLP}$-hard
+  under polynomial-time many-one reductions, already on programmes all of
+  whose rules have the weight $1/2$.
+  \proofsitemlabel{dec:one-weight-2}
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By Proposition~\ref{auto:prop:words}(3), $n\,a_n$ is the total weight
+of the solvable words of length $n$. Send each word of $P'$ to the word of
+$P$ that writes $i$ for both new indices. Whether a word is solvable
+depends only on the arguments of its letters, so a word of $P'$ is
+solvable exactly when its image is; and the words of $P'$ over a word
+$\omega = i_1 \cdots i_n$ of $P$ weigh in total
+\begin{leftdisplay}
+\prod_{r = 1}^{n} \Bigl(\sum_{i' \mapsto i_r} w_{i'}\Bigr) = w(\omega),
+\end{leftdisplay}
+the sum running over the indices $i'$ of $P'$ sent to $i_r$. So every
+$a_n$, and with them $\mval(z)$, is the same for $P$ and $P'$.
+
+(2) The reductions of Propositions~\ref{dec:rank-zero}
+and~\ref{dec:posslp-hard} produce programmes with weights in $\{1/2, 1,
+2\}$ and in $\{1/2, 1\}$. Replace each rule of weight $2$ by two copies of
+weight $1$, and then each rule of weight $1$ by two copies of weight
+$1/2$. This is computed in logarithmic space, at most quadruples the size,
+and keeps $\mval$ by~(1). The map of Fact~\ref{dec:reductions}(3), which
+carries $\prob{Fin}_k$ to $\prob{GoI}_k$, adds only a rule of weight
+$1/2$.
+\end{proof}
+
+The copies have the same input, so $P'$ is not deterministic, unlike the
+programmes of the lower bounds at ranks $2$ and $3$. Without repeated
+rules, it is open whether $\prob{Fin}_1$ is still $\cc{PosSLP}$-hard when
+all the rules share one weight; with the weight $1$ it is in $\cc{P}$
+(Fact~\ref{dec:reductions}(1)). $\cc{PosSLP}$ meets probabilistic
+programs elsewhere: Etessami and Yannakakis reduce it to the termination
+probabilities of hierarchical recursive Markov chains, whose calls cannot
+recurse \cite[Thm~5.3]{EtessamiYannakakis2009}. A stack of frames of
+bounded height resembles their stack of calls of bounded depth; the two
+results are proved for different syntax.
+
+% ---------------------------------------------------------------------------
+\subsection{Two variables}\label{dec:sec-two}
+% ---------------------------------------------------------------------------
+
+With two variables a term can grow, and it has no stack. What stays small?
+The terms of a walk, once they are pruned (Section~\ref{comp:pruning}).
+
+\begin{lemma}[A polynomial support]\label{lem:support}
+Let $P$ be a finite programme of balanced rules of rank at most $2$, $h$
+the largest height and $m$ the largest size of an argument of its rules
+($h := 0$ and $m := 1$ if it has none), and $K_2$ the set of the terms of
+the set $K$ of Lemma~\ref{lem:truncation} with at most
+\begin{leftdisplay}
+(1 + m)(h + 1)^2 + m
+\end{leftdisplay}
+nodes. Each rule acts on $K_2$ as a partial function, defined where its
+output lies in $K_2$. Then a word is solvable exactly when it has a closed
+walk in $K_2$. The elements of $K_2$ have codes of polynomially many bits,
+on which membership in $K_2$ and the rules are computed in polynomial
+time.
+\end{lemma}
+% status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded (closed walks in K), TranscendentalSyntax.ProtectedFork.prune_step and TranscendentalSyntax.ProtectedFork.prune_no_incomparable (the pruning steps), at main 603d9447; by hand: the bound (1 + m)(h + 1)^2 + m, sharper than the (1 + 2m)(h + 1)^2 + m of TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, and the assembly for ground walks, proof in the paper
+% checked by computation: checks/deciding/check_h4_pruning.py and ts660_s24.py (Appendix app:checks)
+
+\begin{proof}
+A closed walk in $K_2$ is a closed walk, so its word is solvable
+(Proposition~\ref{auto:prop:words}(2)). Conversely, a solvable word has a
+closed walk in $K$ (Lemma~\ref{lem:truncation}(2)). Pruning at the size
+$m$, which puts $\nil$ in place of the subterms at the outermost protected
+forks of a term (Section~\ref{comp:pruning}), is a function on ground
+terms, and it maps each step $(t[\theta], t'[\theta])$ of a rule of $P$ to
+the step $(t[\theta'], t'[\theta'])$ of the same rule
+(Lemma~\ref{lem:pruning}(1)); so it maps the walk to a closed walk of the
+same word. It only puts $\nil$ in place of subterms, so the new walk lies
+in $K$, and the forks of its terms lie on one chain
+(Lemma~\ref{lem:pruning}(2)).
+
+Let $g$ be a term of height at most $h$ whose forks lie on one chain, and
+let its \emph{skeleton} $\skel(g)$ be the set of the addresses of its
+large subterms, those of more than $m$ nodes. If $\skel(g)$ is empty, $g$
+has at most $m$ nodes. Otherwise $\skel(g)$ contains the root and every
+prefix of its addresses, its addresses hold pairs, as $m \ge 1$, and its
+addresses with both components in $\skel(g)$ are the forks, at most $h$
+of them, all on one chain. The addresses of $\skel(g)$ on the chain from
+the root through the deepest fork, continued down through large
+components as long as there is one, have distinct depths, so there are at
+most $h + 1$ of them; every other address of $\skel(g)$ lies on a chain
+of at most $h$ addresses that hangs from one of the forks. So
+\begin{leftdisplay}
+|\skel(g)| \le (h + 1) + h^2 \le (h + 1)^2.
+\end{leftdisplay}
+Every other address of $g$ lies in a subterm of at most $m$ nodes whose
+parent is an address of $\skel(g)$. There are $|\skel(g)| + 1$ of these
+subterms, as the addresses of $\skel(g)$ have $2|\skel(g)|$ components, of
+which $|\skel(g)| - 1$ lie in $\skel(g)$. So
+\begin{leftdisplay}
+\size{g} \le |\skel(g)| + (|\skel(g)| + 1)\, m \le (1 + m)(h + 1)^2 + m,
+\end{leftdisplay}
+and the new walk lies in $K_2$. The codes are the explicit trees, and a
+step from a term is found by matching the term against the input argument
+of the rule.
+\end{proof}
+
+The set $K$ of Lemma~\ref{lem:truncation} is the computation space of
+Aubert, Bagnol, Pistone and Seiller (Section~\ref{sec:automaton}); pruning
+is what lets a walk keep to its elements of polynomial size.
+Lemma~\ref{lem:support} puts $\prob{Exist}_2$ in $\cc{PSPACE}$: guess a
+term of $K_2$ and a walk, step by step, keeping only the current term,
+and use Savitch's theorem. With Lemma~\ref{dec:transfer} on $K_2$ and
+Lemma~\ref{dec:succinct}, it puts $\prob{Fin}_2$ in $\cc{PSPACE}$ too. A
+walk can still be exponentially long.
+
+The lower bound simulates a machine with polynomial space. The tape is cut
+in two lists at the head, and a record at the cut $j$ of a tape of $L$
+cells holds
+\begin{leftdisplay}
+(\sy{tag}, \decpad^{L-j}(t), \decpad^{j}(t')),
+\end{leftdisplay}
+with the $j$ cells left of the cut in $t$, nearest first, and the others
+in $t'$. Moving the cut to the right moves a cell from one list to the
+other, with a variable for each list:
+\begin{leftdisplay}
+&[\sy a^-((\sy{tag}, \decpad^{L-j}(y), \decpad^{j}((c, y')))),\\
+&\phantom{[}\sy a^+((\sy{tag}', \decpad^{L-j-1}((c', y)),
+  \decpad^{j+1}(y')))],
+\end{leftdisplay}
+where $c$ is the letter read and $c'$ the letter written. The padding moves
+from one field to the other and keeps both variables at their depths, and
+the size of the term is kept. Since the start of a cycle is arbitrary, a
+binary clock on the same tape counts the steps of the machine. Every cycle
+then passes through a restart of the machine from its initial
+configuration, which only acceptance allows. This argument, which the
+construction at three variables uses as well, is
+Lemma~\ref{dec:clocked} in Appendix~\ref{app:proofs-deciding}: if a clock
+rises by exactly $1$ from one step of the machine to the next, and only
+acceptance leads back to the initial configuration, then the programme has
+a closed walk exactly when the machine accepts. The construction is
+Proposition~\ref{dec:two-stack}.
+
+% ---------------------------------------------------------------------------
+\subsection{Three variables}\label{dec:sec-three}
+% ---------------------------------------------------------------------------
+
+With three variables, a programme of polynomial size can walk through a
+tree with exponentially many leaves, and the problems become
+$\cc{EXPSPACE}$-hard. The walk uses the records of the scanner
+(Section~\ref{comp:scanner}) with other tags. A record at the level $i$
+holds a \emph{current subtree} $t$, the one being visited, and a
+\emph{context} $t'$, the frames of the path from the root to it:
+\begin{leftdisplay}
+(\sy{tag}, \decbal_i, \decpad^{2D+i}(t), \decpad^{2D-2i}(t')).
+\end{leftdisplay}
+Descending to the left child replaces $t = (y, y')$ and $t' = y_1$ by $y$
+and the new frame $(\sy{left}, y_1, \decpad^{3i+1}(y'))$; this needs the
+three variables. The padding keeps the variables at their depths, and the
+ground \emph{ballast} $\decbal_i$ of the scanner, of $1 + 3D^2 - D - 3i^2
++ i$ nodes, shrinks by the $6i + 2$ nodes that the descent adds. This is a
+zipper in Huet's sense \cite{Huet1997}, made balanced and size-preserving,
+and each rule has $O(D^2)$ nodes. A machine with exponential space keeps
+its tape in the leaves of one half of a tree of height $D$ and a clock in
+the other. The heart of the construction is the clock of
+Lemma~\ref{dec:clocked}: a step to the next leaf that succeeds on an
+arbitrary, possibly malformed, context raises the address that the context
+encodes by exactly $1$, and the clock rises by exactly $1$ between two
+steps of the machine (Proposition~\ref{dec:zipper}).
+
+The upper bound needs no new idea. On the set $K$ of
+Lemma~\ref{lem:truncation}, terms have at most $2^{h+1} - 1$ nodes and
+codes of exponentially many bits, and Lemmas~\ref{dec:transfer}
+and~\ref{dec:succinct}, with Savitch's theorem for existence, give
+$\cc{EXPSPACE}$ for every rank, bounded or not.
+
+% ---------------------------------------------------------------------------
+\subsection{Deciding the rank}\label{dec:sec-rank}
+% ---------------------------------------------------------------------------
+
+The same constructions decide the rank of a point. Section~\ref{sec:focus}
+reduced the rank at a focus to the rank of a normal form, and for the
+points of $\prob{Rank}_k$ that is the largest number of variables of the
+residual of a public path (Definition~\ref{def:problems} and the remarks
+after it). So the rank asks for a path, not for a cycle. How hard is it to
+find a path whose residual keeps many variables?
+
+\begin{theorem}[Deciding the rank]\label{thm:rank-complexity}
+Let $\prob{Rank}_k$ be as in Definition~\ref{def:problems}: balanced flows
+of rank at most $k$ over the infinite set of symbols of \compIII, with
+the weights $1/(2|P|)$, at any of the foci $\Ffin$, $\FGoI$, $\Fone$ and
+$\Fe$, against the tests of \compIII; the answer does not depend on which
+of these foci.
+\begin{enumerate}
+\item $\prob{Rank}_0$ always has the answer no, since the rank is $0$.
+  \proofsitemlabel{dec:rank-1}
+\item $\prob{Rank}_1$ is $\cc{P}$-complete under logspace reductions.
+  \proofsitemlabel{dec:rank-2}
+\item $\prob{Rank}_2$ is $\cc{PSPACE}$-complete under polynomial-time
+  reductions, already for $j = 2$ on a family of programmes whose points
+  all have one and the same ground relation.
+  \proofsitemlabel{dec:rank-3}
+\item $\prob{Rank}_k$, for each $k \ge 3$ and for $k = \infty$, is
+  $\cc{EXPSPACE}$-complete under polynomial-time reductions, already on a
+  family whose points all have one and the same ground relation and the
+  rank $1$ or $2^D$, where $D$ grows polynomially with the input.
+  \proofsitemlabel{dec:rank-4}
+\end{enumerate}
+At $\Fset$ the points of the two families have the rank $1$.
+\end{theorem}
+% status: by hand, proof in the paper
+% checked by computation: checks/deciding/cr5_public_compiler.py (Appendix app:checks)
+
+From rank $1$ on, the rank of a point costs what existence costs, row by
+row, at the foci that read the normal form, while at $\Fset$ the families
+of the lower bounds have the constant rank $1$. For rank $1$, a path has a
+residual with a variable exactly when it transmits a new symbol $\star$
+from its input to its output. A term with one $\star$ is a stack of frames
+down to $\star$, and the question becomes whether a regular set of stacks
+meets the set of stacks from which a pushdown system reaches its exit,
+which is computed in polynomial time \cite[Thm~2.1 and the remark after
+it]{BouajjaniEsparzaMaler1997}. For rank $2$ and higher, a search through
+the prefix products of paths needs polynomial space, since residuals of
+rank at most $2$ have polynomial size
+(Theorem~\ref{thm:polynomial-residuals}), and exponential space in general,
+since they have height at most $h$. The lower bounds reuse the
+constructions of the previous subsections, on a hidden symbol $\sy{run}$,
+entered once from a public symbol instead of restarted by a cycle. At each
+tag the rules differ only at places that are explicit in the terms that a
+path builds from its entry, and where such a term has a variable at a
+place that a rule reads, the tag has a single rule; so the path is unique,
+and its residual keeps the variables that no rule reads. A machine that
+accepts restores its tape and transmits the two rests of its lists, which
+it never reads, or, at rank $3$, scans depth first, like the scanner of
+Theorem~\ref{thm:scanner}, a payload with $2^D$ leaves that it never
+reads. A broad flow $[\sy a^-((\sy{start}, y)), \sy b^+((\sy{done}, y))]$
+of rank $1$, added to every programme, has all these residuals as
+instances, so the ground relation never changes while the rank jumps from
+$1$ to $2$, or from $1$ to $2^D$. At $\Fset$ only the ground relation
+counts, and the broad flow alone gives the rank $1$
+(Theorem~\ref{thm:rank-focus}).
+
+% ---------------------------------------------------------------------------
+\subsection{What was learned}\label{dec:sec-learned}
+% ---------------------------------------------------------------------------
+
+Two lessons run through the table. First, the rank decides how large a
+support must be. Ground rules have an explicit graph; one variable gives
+stacks of frames over a dictionary of polynomial size; two variables give
+terms of polynomial size after pruning; three variables let a programme of
+polynomial size walk through an exponential tree. Second, at one variable,
+existence and finiteness are decided by the same elimination. Over the
+truth values, eliminating the stack tree shape by shape decides existence
+in polynomial time. Over the real numbers its pivots decide finiteness, but
+they can carry exponentially many bits, and deciding their signs is as hard
+as $\cc{PosSLP}$, and no harder. At rank $0$ the two columns of the table
+differ as $\cc{NL}$ and $\cc{PL}$, and at rank $1$ as $\cc{P}$ and
+$\cc{PosSLP}$; from rank $2$ on, the space needed to find a cycle also
+suffices to compute the numbers, and the columns agree. The cost belongs to
+the verdict, not to the order: comparing two points at $\Fset$, $\Fone$ and
+$\Fe$ takes matching alone (Remark~\ref{dec:rem-order}).
+
+All of this assumed balanced rules, which make every word visible on a
+finite support. Without balance, \compIII\ decides its tests under a
+hypothesis on unification, (H): every matching whose pairs join
+occurrences of partners is solvable (\compIII, Corollary ``Deciding the
+tests''). Section~\ref{sec:fragments} asks which programmes can be
+recognised to satisfy it.
