@@ -613,3 +613,121 @@ read on labelled interactions), with $dn$ instances, hence with at most
 $dn$ automorphisms, by the second fact, and the sum is at least
 $\sum_{d \ge 1} 1/(dn) = \infty$.
 \end{proof}
+
+\subsubsection{Masking over derivation systems}\label{context:app-masking}
+
+Throughout, $u$ and $v$ are functions from the patterns of a derivation
+system to $[0, \infty]$, and products and sums are taken in $[0, \infty]$
+with $0 \cdot \infty = 0$. A finite product is positive exactly when no
+factor is $0$, and $\infty$ exactly when moreover some factor is $\infty$.
+So a derivation $d$ has $w_u(d) > 0$ exactly when $u$ is positive at each
+of its sources, and then $w_u(d) = \infty$ exactly when $u$ is $\infty$ at
+one of them, as $c(d)$ is positive and finite. We call $d$
+\emph{$u$-positive} when $w_u(d) > 0$.
+
+\emph{Repeated substitution.} Let $d_0$ be a derivation of $p$, and
+$d_{i+1} := d_i \circ_{q_i} e_i$ for $i < k$, with $q_i$ a source of $d_i$
+and $e_i$ a derivation of $q_i$. Then the multisets
+$\src(d_0), \dots, \src(d_k)$ are pairwise distinct, and so are
+$d_0, \dots, d_k$. Indeed, suppose that $\src(d_i) = \src(d_j)$ with
+$i < j$, and let $q^*$ be maximal for $\pord$ among $q_i, \dots, q_{j-1}$,
+a finite set. The step from $d_l$ to $d_{l+1}$ removes one copy of $q_l$
+and adds sources $\pord q_l$; none of them is $q^*$, since $q^* \pord q_l$
+would contradict the maximality of $q^*$. So the multiplicity of $q^*$
+decreases strictly from $\src(d_i)$ to $\src(d_j)$, a contradiction.
+
+\begin{proof}[Proof of Lemma~\ref{lem:rerouting}]
+(1) Let $p$ be masked in $u$, and $d$ a derivation of $p$ with
+$w_u(d) = \infty$. If a source $q$ of $d$ is masked, it has a derivation
+$e$ with $w_u(e) = \infty$, and $d \circ_q e$ has positive values of $u$
+at all its sources and the value $\infty$ at one of them, one of $e$; so
+$w_u(d \circ_q e) = \infty$. Repeat with $d \circ_q e$ in place of $d$. By
+repeated substitution the derivations so obtained are pairwise distinct;
+each has the weight $\infty$, and only finitely many derivations of $p$ are
+$u$-positive. So the process stops, at a derivation of weight $\infty$ with
+no masked source.
+
+(2) As $N(u) \le u$ pointwise, $\Phi(N(u)) \le \Phi(u)$. If no monomial
+$\alpha$ with a positive term $c(\alpha) \prod_{q \in \src(\alpha)} u(q)$
+has a masked pattern, the two sums agree term by term, since $N(u) = u$
+off the masked patterns. Otherwise let $\alpha$ be such a monomial with a
+masked pattern. Replace each copy of a masked pattern of $\alpha$, one at a
+time, by the sources of a derivation given by (1). By closure under
+substitution, this gives a monomial $\alpha'$ whose patterns are unmasked,
+with positive values of $u$, one of them $\infty$: a source of a derivation
+of weight $\infty$. Its term is the same under $N(u)$ as under $u$, and it
+is $\infty$, as $c(\alpha') > 0$. So $\Phi(N(u)) = \infty = \Phi(u)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:masking}]
+(1) As $N(u) \le u$, $w_{N(u)} \le w_u$, so $N(u)$ is locally finite, and
+a pattern masked in $N(u)$ is masked in $u$. Conversely, a pattern masked
+in $u$ has a derivation $d$ of weight $\infty$ with no masked source
+(Lemma~\ref{lem:rerouting}(1)), and $w_{N(u)}(d) = w_u(d) = \infty$. For
+each pattern $p$, the transform $\hat u(p)$ is the observable whose
+monomials are the derivations of $p$, with their sources and coefficients,
+and one more monomial with the single pattern $p$ and the coefficient $1$;
+it is closed under substitution, since substituting a derivation $e$ of
+$p$ in the last monomial gives $e$. Lemma~\ref{lem:rerouting}(2) gives
+$\widehat{N(u)}(p) = \hat u(p)$.
+
+(2) If $N(u) = N(v)$, then $\hat u = \widehat{N(u)} = \widehat{N(v)} =
+\hat v$ by (1). Conversely, let $\hat u = \hat v$, and write $u' := N(u)$
+and $v' := N(v)$. By (1), $u'$ and $v'$ are locally finite, with the
+masked patterns of $u$ and $v$, at which they are $0$, and
+$\hat u' = \hat v'$. Let $D$ be the set of the patterns at which $u'$ and
+$v'$ differ, and suppose that $D$ is not empty. For $x$ one of $u'$ and
+$v'$, write $y$ for the other. Three facts hold.
+\begin{enumerate}
+\item[(F1)] \emph{Each $p \in D$ has a derivation that is $u'$-positive or
+  $v'$-positive and has a source in $D$.} Otherwise, at each derivation $d$
+  of $p$ that is positive on one side, $u'$ and $v'$ agree at all the
+  sources, so $w_{u'}(d) = w_{v'}(d)$; and both weights are $0$ at the
+  other derivations. So $p$ is masked in $u'$ exactly when it is masked in
+  $v'$. If it is masked in both, $u'(p) = 0 = v'(p)$. If in neither, the
+  sum $\sigma$ of the weights of the derivations of $p$, the same on both
+  sides, is a sum of finitely many finite numbers, by local finiteness, and
+  $u'(p) + \sigma = \hat u'(p) = \hat v'(p) = v'(p) + \sigma$ gives
+  $u'(p) = v'(p)$. Either way $p \notin D$.
+\item[(F2)] \emph{If $r \in D$ and $x(r) = 0$, then $r$ has an
+  $x$-positive derivation.} Indeed $y(r) > 0$, so
+  $0 < \hat y(r) = \hat x(r) = \sum_{d \in \Der(r)} w_x(d)$.
+\item[(F3)] \emph{If $d$ is $x$-positive and $e$ is an $x$-positive
+  derivation of a source $q$ of $d$, then $d \circ_q e$ is
+  $x$-positive}, since each of its sources is one of $d$ or of $e$.
+\end{enumerate}
+By (F1) and dependent choice there are patterns $r_0, r_1, \ldots$ in $D$
+and derivations $d_i$ of $r_i$, each positive on one side, with $r_{i+1}$
+among the sources of $d_i$. Then $r_{i+1} \pord r_i$, so the $r_i$ are
+pairwise distinct. We show, by induction on $k - i$:
+\begin{enumerate}
+\item[(C)] \emph{for $i < k$ and each side $x$ with $x(r_k) > 0$, $r_i$ has
+  an $x$-positive derivation with $r_k$ among its sources.}
+\end{enumerate}
+Let $k = i + 1$. If $d_i$ is $x$-positive, it serves. Otherwise it is
+$y$-positive. Replace each copy of a source $q$ of $d_i$ with $x(q) = 0$,
+one at a time, by the sources of an $x$-positive derivation of $q$: such a
+$q$ has $y(q) > 0 = x(q)$, so it lies in $D$, and (F2) applies. No copy of
+$r_{i+1}$ is replaced, as $x(r_{i+1}) > 0$, and the result is
+$x$-positive. Let $k > i + 1$, and let $e$ be an $x$-positive derivation of
+$r_{i+1}$ with $r_k$ among its sources, by induction. If
+$x(r_{i+1}) > 0$, the case $k = i + 1$ gives an $x$-positive derivation
+$d$ of $r_i$ with the source $r_{i+1}$, and $d \circ_{r_{i+1}} e$ serves,
+by (F3). If $x(r_{i+1}) = 0$, then $y(r_{i+1}) > 0$, and the case
+$k = i + 1$ for $y$ gives a $y$-positive derivation $d$ of $r_i$ with the
+source $r_{i+1}$. In $d$, replace each copy of a source $q$ with
+$x(q) = 0$ but one copy of $r_{i+1}$ by the sources of an $x$-positive
+derivation of $q$, as above, and substitute $e$ in the remaining copy of
+$r_{i+1}$. The result is $x$-positive, with $r_k$ among its sources.
+
+Each $r_k$ lies in $D$, so some side is positive at it, and infinitely
+many $k \ge 1$ share a side $x$. For each of them, (C) gives an
+$x$-positive derivation of $r_0$ with $r_k$ among its sources. A derivation
+has finitely many sources, and the $r_k$ are distinct; so these are
+infinitely many $x$-positive derivations of $r_0$, against the local
+finiteness of $x$. So $D$ is empty, and $N(u) = N(v)$.
+
+(3) If $\hat v = \hat u$, then $N(u) = N(v)$ by (2), and $N(v)(p)$ is $0$
+or $v(p)$ for every $p$. In $[0, \infty]$, $w \dle v$ implies
+$w \le v$.
+\end{proof}

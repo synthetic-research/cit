@@ -3,6 +3,14 @@
 \providecommand{\polin}{\operatorname{in}}
 \providecommand{\polsh}{\operatorname{sh}}
 \providecommand{\polout}{\operatorname{out}}
+% Derivation systems and masking (Sections 6.2 and 6.3).
+\providecommand{\Der}{\operatorname{Der}}
+\providecommand{\src}{\operatorname{src}}
+\providecommand{\Mon}{\mathbb{M}}
+\providecommand{\Ord}{\mathbb{P}}
+\providecommand{\Pat}{\mathcal{P}}
+\providecommand{\pord}{\mathrel{\vartriangleleft}}
+\providecommand{\dle}{\mathrel{\preccurlyeq}}
 % ===========================================================================
 \section{What a context can see}\label{sec:context}
 % ===========================================================================
@@ -671,3 +679,288 @@ stage has two classes over $[\sy a, \sy d]$ where $X_{\{\sy b, \sy e\}}$
 has one. These are statements of adequacy: they say what a first stage
 may keep. What does a context actually see? For weights, the answer turns
 on one phenomenon, which the next subsection isolates.
+
+% ---------------------------------------------------------------------------
+\subsection{Weights up to masking}\label{sec:masking}
+% ---------------------------------------------------------------------------
+
+Beside a programme $W$ free of the private symbols $H$ of a module $X$,
+the staging theorem computes the weights of $(X + W)^{\cp}_{\Sym}$ from
+the residual programme of $X^{\cp}_H$. Does a context see the whole series
+of that programme? A clause can be invisible.
+
+\begin{example}[A masked clause]\label{context:ex-masked}
+In this example a number before a clause is its weight; otherwise a clause
+is read as in a plain programme, labelled by itself, of degree $1$, with
+its expressions as obligations. Let $H := \{\sy k\}$ and
+\begin{leftdisplay}
+  X_1 &:= \infty\,[\sy f^+(\sy a), \sy h^+(\sy c)]
+    + \infty\,[\sy h^-(\sy c), \sy g^+(\sy b)],\\
+  X_2 &:= X_1 + [\sy f^+(\sy a), \sy k^+] + [\sy k^-, \sy g^+(\sy b)].
+\end{leftdisplay}
+Executed on $\sy k$ under completeness, each clause of $X_1$ is a class by
+itself, as it has no literal on $\sy k$. In $X_2$ the literals $\sy k^+$
+and $\sy k^-$ are required, so an accepted interaction that uses one of the
+two new clauses links them to each other; its residual is
+$E := [\sy f^+(\sy a), \sy g^+(\sy b)]$, labelled by itself, with the
+degree $2$, the weight $1$ and a trivial group. So skeletal presentations
+$Z_1$ and $Z_2$ of $(X_1)^{\cp}_H$ and $(X_2)^{\cp}_H$ differ by one class,
+\begin{leftdisplay}
+  \mu(Z_2) = \mu(Z_1) + z^2 E,
+\end{leftdisplay}
+and yet no context free of $\sy k$ sees $E$. Under completeness every
+literal of an accepted interaction is linked. In an accepted interaction
+over $Z_2 + W$ that uses $E$, replace each instance of $E$ by an instance
+of each clause of $X_1$, the two linked on $\sy h$, and move the links at
+$\sy f^+(\sy a)$ and at $\sy g^+(\sy b)$ to the new instances. The result
+is accepted over $Z_1 + W$, with the same degree, since the pair has the
+degree $2$ of $E$, the same residual, and the weight $\infty$ unless the
+weight was $0$. So $E$ adds to a coefficient of the series of
+$(Z_2 + W)_{\Sym}$ only where the series of $(Z_1 + W)_{\Sym}$ is already
+$\infty$, and the two modules have the same weights beside every context.
+The degree matters: in $X_3 := X_1 + [\sy f^+(\sy a), \sy g^+(\sy b)]$ the
+clause $E$ has the degree $1$, the pair no longer replaces it, and a
+context separates $X_3$ from $X_1$ (Section~\ref{sec:full-weights}).
+\end{example}
+
+The clause $E$ is invisible because the residual programme has a second
+way to produce its degree and its list, the pair linked on $\sy h$, whose
+weight is $\infty$: whatever $E$ adds to a coefficient, the pair has made
+it $\infty$ already. We say that $E$ is \emph{masked}. A sum with an
+absorbing value can be inverted only up to masking, and, as we show, exactly
+up to it: first for sums over a finite order, then for sums over
+derivations, which is the form the weights of a module take.
+
+\paragraph{Sums over a finite order.}
+Let $\Mon$ be a commutative monoid, written additively, and $\Ord$ a
+finite order. A function $u \colon \Ord \to \Mon$ has the \emph{transform}
+$\hat u$ and the sums $u_{>p}$ above each point,
+\begin{leftdisplay}
+  \hat u(p) := \sum_{q \ge p} u(q), \qquad u_{>p} := \sum_{q > p} u(q).
+\end{leftdisplay}
+When $\Mon$ is a group, $\hat u$ determines $u$, from the maximal points
+down, as $u(p) = \hat u(p) - u_{>p}$. In $[0, \infty]$ it does not: on
+two points $p < q$, every function with $u(q) = \infty$ has the transform
+$\infty$ at both points, whatever $u(p)$ is.
+
+\begin{definition}[Masked points and the normal form]\label{def:masked}
+Let $u \colon \Ord \to \Mon$. A point $p$ is \emph{masked} in $u$ when
+$u(p) + u_{>p} = u_{>p}$, and the \emph{normal form} $N(u)$ is $u$ with
+every masked point set to $0$. The monoid $\Mon$ is \emph{cancellative up
+to absorption} when, for all $a, b, s \in \Mon$,
+\begin{leftdisplay}
+  a + s = b + s \quad\text{implies}\quad a = b \ \text{ or } \
+  a + s = b + s = s.
+\end{leftdisplay}
+For $w, v \colon \Ord \to \Mon$ we write $w \dle v$ when
+$w(p) \in \{0, v(p)\}$ for every $p$: $w$ is $v$ with some values deleted.
+\end{definition}
+
+Every point at which $u$ is $0$ is masked. In $[0, \infty]$, a point $p$
+is masked exactly when $u(p) = 0$ or $u_{>p} = \infty$.
+
+\begin{theorem}[Masking]\label{thm:masking-linear}
+Let $\Mon$ be a commutative monoid, $\Ord$ a finite order, and
+$u, v \colon \Ord \to \Mon$.
+\begin{enumerate}
+\item $\sum_{q \in U} N(u)(q) = \sum_{q \in U} u(q)$ for every up-set $U$
+  of $\Ord$. Hence $\widehat{N(u)} = \hat u$, the masked points of $N(u)$
+  are those of $u$, and $N(N(u)) = N(u)$.
+\item If $\Mon$ is cancellative up to absorption, then $\hat u = \hat v$
+  if and only if $N(u) = N(v)$.
+\item Conversely, if $\Ord$ has two points $p < q$, and $\hat u = \hat v$
+  implies $N(u) = N(v)$ for all functions $u, v \colon \Ord \to \Mon$,
+  then $\Mon$ is cancellative up to absorption.
+\item If $\Mon$ is cancellative up to absorption, then $N(u)$ is the least
+  element, for $\dle$, of the fibre $\{v : \hat v = \hat u\}$, and
+  its only element $w$ with $N(w) = w$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By induction on the number of points of $U$. If $U$ is not empty, let
+$p$ be a minimal point of $U$. Then $U' := U \setminus \{p\}$ is an up-set
+containing every point above $p$, and $\sum_{U'} N(u) = \sum_{U'} u$ by
+induction. If $p$ is not masked, $N(u)(p) = u(p)$. If it is, then
+$N(u)(p) = 0$, and, writing $\sum_{U'} u = u_{>p} + s$,
+\begin{leftdisplay}
+  \sum_{U} u = u(p) + u_{>p} + s = u_{>p} + s = \sum_{U'} u
+  = \sum_{U} N(u).
+\end{leftdisplay}
+The up-sets $\{q : q \ge p\}$ give $\widehat{N(u)} = \hat u$, and the
+up-sets $\{q : q > p\}$ give $N(u)_{>p} = u_{>p}$. Masking at $p$ reads
+$u(p)$ and $u_{>p}$, and $N(u)(p)$ is $0$ where $p$ is masked and $u(p)$
+elsewhere; so the masked points of $N(u)$ are those of $u$.
+
+(2) If $N(u) = N(v)$, then $\hat u = \hat v$ by (1). Conversely, let
+$\hat u = \hat v$, and suppose that $N(u)$ and $N(v)$ agree at the points
+above $p$. By (1), $u_{>p} = N(u)_{>p} = N(v)_{>p} = v_{>p} =: s$, and
+\begin{leftdisplay}
+  u(p) + s = \hat u(p) = \hat v(p) = v(p) + s.
+\end{leftdisplay}
+Either $u(p) = v(p)$, and $p$ is masked in both or in neither; or
+$u(p) + s = v(p) + s = s$, and $p$ is masked in both. Either way
+$N(u)(p) = N(v)(p)$. As $\Ord$ is finite, induction downwards from its
+maximal points gives $N(u) = N(v)$.
+
+(3) Suppose that $a + s = b + s \ne s$ and $a \ne b$. Let $u$ and $v$ be
+$0$ except at $p$ and $q$, with $u(p) := a$, $v(p) := b$ and
+$u(q) := v(q) := s$. Every point $r \le p$ has $r \le q$, so
+$\hat u = \hat v$. At $p$ the sums above are $u_{>p} = v_{>p} = s$, and
+$a + s = b + s \ne s$, so $p$ is masked in neither, and
+$N(u)(p) = a \ne b = N(v)(p)$.
+
+(4) If $\hat v = \hat u$, then $N(u) = N(v) \dle v$ by (2), and
+$N(u)$ lies in the fibre by (1). If moreover $N(w) = w$ for $w$ in the
+fibre, then $w = N(w) = N(u)$ by (2), and $N(N(u)) = N(u)$ by (1).
+\end{proof}
+
+The condition is exactly right: (3) shows that no weaker condition makes
+(2) hold on an order with two comparable points, while on an order with no
+two comparable points $\hat u = u = N(u)$, and (2) holds in every monoid.
+In (4), $N(u)$ is not characterised as the element of its fibre with no
+masked point: every point at which a function is $0$ is masked, and
+$N(u)$ is $0$ at its masked points.
+
+Many monoids are cancellative up to absorption: every cancellative monoid,
+such as $\mathbb{N}$; the half-line $[0, \infty]$, since $a + s = b + s$
+gives $a = b$ when $s$ is finite, and absorbs everything when
+$s = \infty$; and every chain with least element $0$ under $\max$, since
+$\max(a, s) = \max(b, s) > s$ gives $a = b$, and otherwise both are
+absorbed. The last include the Booleans $\{0 < 1\}$, where $\hat u$ is the
+indicator of the down-set generated by the support of $u$, and $N(u)$ that
+of the maximal points of the support. Two monoids that are not: the
+truncated sums on $\{0, 1, 2\}$, with $a + b$ read as $\min(a + b, 2)$,
+where $1 + 1 = 2 + 1 = 2 \ne 1$; and the pairs of Booleans under $\max$,
+where $\max((0, 1), (1, 0)) = \max((1, 1), (1, 0)) = (1, 1) \ne (1, 0)$.
+In the first, the functions $(1, 1)$ and $(2, 1)$ on $p < q$ have the same
+transform and different normal forms.
+
+\paragraph{Sums over derivations.}
+In Example~\ref{context:ex-masked}, the degree and the list of $E$ do not
+lie above anything: the pair produces them by a link. A sum over an order
+becomes a sum over derivations.
+
+\begin{definition}[Derivation systems]\label{context:def-derivations}
+A \emph{derivation system} has a set of \emph{patterns} with a strict order
+$\pord$, and, for each pattern $p$, a set $\Der(p)$ of \emph{derivations} of
+$p$. A derivation $d$ of $p$ has a finite nonempty multiset $\src(d)$ of
+\emph{sources}, each $q \pord p$, and a \emph{coefficient}
+$c(d) \in (0, \infty)$. For each derivation $d$ of $p$, each source $q$ of
+$d$, and each derivation $e$ of $q$, the system has a derivation
+$d \circ_q e$ of $p$, the \emph{substitution} of $e$ in $d$, with the
+sources $\src(d) - q + \src(e)$. For a function $u$ from the patterns to
+$[0, \infty]$, with $0 \cdot \infty := 0$,
+\begin{leftdisplay}
+  w_u(d) := c(d) \prod_{q \in \src(d)} u(q), \qquad
+  \hat u(p) := u(p) + \sum_{d \in \Der(p)} w_u(d),
+\end{leftdisplay}
+the product running over the multiset. The function $u$ is \emph{locally
+finite} when, for each pattern $p$, only finitely many derivations $d$ of
+$p$ have $w_u(d) > 0$. A pattern $p$ is \emph{masked} in $u$ when
+$w_u(d) = \infty$ for some derivation $d$ of $p$, $N(u)$ is $u$ with every
+masked pattern set to $0$, and $w \dle v$ when $w(p) \in \{0, v(p)\}$
+for every pattern $p$.
+\end{definition}
+
+A sum over a finite order $\Ord$, with values in $[0, \infty]$, is the
+derivation system whose patterns are the points, with $q \pord p$ when
+$p < q$, one derivation $d_{p,q}$ of $p$ for each $q > p$, with the source
+$q$ and the coefficient $1$, and $d_{p,q} \circ_q d_{q,r} := d_{p,r}$.
+Then $\hat u$ is the transform of $u$ over $\Ord$, a point is masked in
+the new sense exactly when $u_{>p} = \infty$. The two notions of a masked
+point differ only at points where $u$ is $0$, so the two normal forms
+agree.
+
+\begin{lemma}[Rerouting]\label{lem:rerouting}
+In a derivation system, let $u$ be locally finite.
+\begin{enumerate}
+\item Every pattern masked in $u$ has a derivation $d$ with
+  $w_u(d) = \infty$ none of whose sources is masked in $u$.
+\item Let $\mathcal{A}$ be a set of \emph{monomials} $\alpha$, each with a
+  finite multiset $\src(\alpha)$ of patterns and a coefficient
+  $c(\alpha) \in (0, \infty]$, \emph{closed under substitution}: for each
+  $\alpha$, each $q \in \src(\alpha)$ and each derivation $e$ of $q$, some
+  monomial has the patterns $\src(\alpha) - q + \src(e)$. Then the
+  \emph{observable}
+  \begin{leftdisplay}
+    \Phi(u) := \sum_{\alpha \in \mathcal{A}} c(\alpha)
+      \prod_{q \in \src(\alpha)} u(q)
+  \end{leftdisplay}
+  satisfies $\Phi(N(u)) = \Phi(u)$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{theorem}[Masking over derivation systems]\label{thm:masking}
+In a derivation system, let $u$ and $v$ be locally finite.
+\begin{enumerate}
+\item $N(u)$ is locally finite, has the masked patterns of $u$, and
+  $\widehat{N(u)} = \hat u$.
+\item $\hat u = \hat v$ if and only if $N(u) = N(v)$.
+\item If $\hat v = \hat u$, then $N(u) \dle v$. So $N(u)$ is the
+  least locally finite function with the transform $\hat u$, for
+  $\dle$ and pointwise.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The order $\pord$ need not be well founded, and in
+Section~\ref{sec:full-weights} it is not. It serves only to keep a pattern
+out of the sources of its derivations, and of the derivations below them:
+it is enough that no derivation of a pattern $p$ has $p$ among its sources,
+since the relation ``$q$ is a source of a derivation of $p$'' is then
+irreflexive, and transitive by substitution, so a strict order with the
+sources below. The proofs (Appendix~\ref{context:app-masking}) use no
+induction along $\pord$. Rerouting substitutes, at each masked source of a
+derivation of weight $\infty$, a derivation of weight $\infty$. Each
+substitution gives a new derivation of $p$, since the multisets of sources
+never repeat: the largest pattern removed is never put back. Local
+finiteness at $p$ therefore stops the process. For (2), if $N(u)$ and $N(v)$
+differ, the patterns where they differ contain a descending chain, each
+with a derivation through the next that is positive on one side;
+substituting along the chain gives infinitely many derivations of its first
+pattern that are positive on one side, against local finiteness.
+
+\paragraph{Masking cannot be circular.}
+Can a pattern be masked only through patterns that are masked only through
+it? Under the hypotheses of Theorem~\ref{thm:masking}, no. By rerouting,
+every masked pattern has a derivation of weight $\infty$ through unmasked
+patterns, so removing all the masked patterns at once leaves each of them
+masked, and chains of masked justifications collapse, by substitution,
+into single derivations. Each hypothesis is needed. In each of the
+following systems the coefficients not given are $1$, and
+$\widehat{N(u)} \ne \hat u$, against (1).
+\begin{itemize}
+\item \emph{Strict order.} One pattern $q$, with one derivation $e$, whose
+  source is $q$ itself, $e \circ_q e := e$, and $u(q) := \infty$. Then $q$
+  is masked only by itself, $N(u) = 0$, and $\widehat{N(u)}(q) = 0$ while
+  $\hat u(q) = \infty$.
+\item \emph{Substitution.} Patterns $r \pord q \pord p$, with one derivation
+  of $p$, from $q$, and one of $q$, from $r$, but none of $p$ from $r$, and
+  $u := (r \colon \infty, q \colon 1, p \colon 0)$. Then $q$ is masked and
+  $p$ is not, and $\hat u(p) = 1$ while $\widehat{N(u)}(p) = 0$.
+\item \emph{Well-foundedness or local finiteness.} Patterns $p_n$, for
+  $n \in \mathbb{N}$, with $p_m \pord p_n$ when $m > n$; one derivation
+  $d_{n,m}$ of $p_n$ from $p_m$ for each $m > n$, with
+  $d_{n,m} \circ_{p_m} d_{m,k} := d_{n,k}$; and $u := \infty$ everywhere.
+  Every pattern is masked only through lower masked patterns, and $N(u) = 0$
+  while $\hat u = \infty$. With a well-founded order, rerouting holds by
+  induction without local finiteness, but (2) still fails without it: for
+  patterns $q_i \pord p$, $i \in \mathbb{N}$, with one derivation of $p$
+  from each $q_i$, the functions $u := (q_i \colon 1, p \colon 0)$ and
+  $v := u + (p \colon 1)$ have $\hat u = \hat v$, and $N(u) = u \ne v =
+  N(v)$.
+\item \emph{Coefficients of composites in $(0, \infty)$.} Patterns
+  $r \pord q \pord p$, with derivations $d$ of $p$ from $q$, $e$ of $q$ from
+  $r$, and $d \circ_q e$ of $p$ from $r$. If $c(d \circ_q e) := 0$ and
+  $u := (r \colon \infty, q \colon 1, p \colon 0)$, then $\hat u(p) = 1$
+  and $\widehat{N(u)}(p) = 0$. If $c(e) := \infty$ and
+  $u := (r \colon 1, q \colon 1, p \colon 0)$, then $\hat u(p) = 2$ and
+  $\widehat{N(u)}(p) = 1$.
+\end{itemize}
+So a sum with an absorbing value is inverted exactly up to masking,
+provided that derivations go strictly down and that each pattern has
+finitely many positive ones. The weights of a module beside its contexts
+are such sums.
