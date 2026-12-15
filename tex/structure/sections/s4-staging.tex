@@ -1,4 +1,324 @@
 % Part B writes this file.
-\section{Staging}\label{sec:staging}
+% ---------------------------------------------------------------------------
+% Notation of the structural layer. Each new name is used through one macro,
+% so that a later renaming touches one line: types and configurations on
+% positions, the groupoid of configurations, families, the groupoid of one
+% configuration with a matching, merging and union, selections (marks and
+% required types), requirement sets, and the free links of an interaction.
+% ---------------------------------------------------------------------------
+\providecommand{\Types}{\mathbb{T}}
+\providecommand{\Confs}{\mathbb{K}}
+\providecommand{\typ}{\operatorname{typ}}
+\providecommand{\Rk}{\Rc_{\Confs}}
+\providecommand{\Fam}{\operatorname{Fam}}
+\providecommand{\Econf}{\symcal{E}}
+\providecommand{\Merge}{\operatorname{Merge}}
+\providecommand{\Union}{\operatorname{Union}}
+\providecommand{\sel}{\mathsf{s}}
+\providecommand{\selm}{\mathsf{n}}
+\providecommand{\selq}{\mathsf{Q}}
+\providecommand{\selr}{\mathsf{R}}
+\providecommand{\fr}{\operatorname{fr}}
 
-To be written.
+% ===========================================================================
+\section{Staging}\label{sec:staging}
+% ===========================================================================
+
+Execution keeps its result as a programme, $X_A$, so it can be executed
+again, alone or beside other programmes. When is executing $X_A$ beside a
+programme $W$ on a set of symbols $B$ the same as executing $X$ beside $W$
+on $A \cup B$ at once, and what does that need? The smallest programmes
+already show that the answer depends on $W$.
+
+\begin{example}[A context that uses the first stage]%
+\label{staging:ex:context}
+Let $X := [\sy c^+]$, and let $Y$ be the programme with the one clause
+$[\sy d]$, labelled by itself, where $\sy d$ is a term, and the obligations
+$\{\sy d, \sy c^-\}$. Execute on $\sy c$ in two orders.
+\begin{itemize}
+\item \emph{First execute $X$ on $\sy c$, then add $Y$.} Relative to
+  $\ob(X) = \{\sy c^+\}$ nothing is complementary to $\sy c^+$, so
+  $\sy c^+$ is not required, and the one accepted interaction is the
+  instance of $[\sy c^+]$ alone: $X_{\sy c} \simeq X$. The programme
+  $X_{\sy c} + Y$ has two classes of objects, over $[\sy c^+]$ and over
+  $[\sy d]$.
+\item \emph{First add $Y$, then execute on $\sy c$.} Relative to
+  $\{\sy c^+, \sy d, \sy c^-\}$ the literal $\sy c^+$ is required, since
+  $\sy c^-$ is an obligation, and no label is a partner of it. So no
+  accepted interaction contains $[\sy c^+]$, and $(X + Y)_{\sy c}$ has one
+  class, over $[\sy d]$.
+\end{itemize}
+\end{example}
+
+Nothing was lost in the first stage: $X_{\sy c}$ is equivalent to $X$ over
+$\Rc$. The two orders disagree because $Y$ uses the symbol $\sy c$ that the
+first stage executed: its obligation $\sy c^-$ makes $\sy c^+$ required
+after the first stage has decided without it. So the condition for staging
+bears on how the two stages are put together, on the context and on the
+requirements of each stage, and not on what $X_{\sy c}$ keeps.
+
+Executing in two stages solves each interaction in two steps: first the
+links inside the interactions of the first stage, then the links between
+them. Whether this gives what solving all the links at once gives is a
+question about contraction, and the answer uses four properties of
+contraction and nothing else about the calculus. We state them as axioms,
+so that each proof shows what it uses.
+
+% ---------------------------------------------------------------------------
+\subsection{Contraction systems}\label{staging:sec:systems}
+% ---------------------------------------------------------------------------
+
+What does execution do with the lists it is given? It puts them side by
+side, with their variables renamed apart, and solves the equations of some
+links between complementary labels; each unlinked position keeps its label
+and gets a new value. The labels decide which links are allowed and which
+positions must be linked; the values decide whether the links can be
+solved. A contraction system keeps exactly this much.
+
+\begin{definition}[Contraction systems]\label{def:contraction-system}
+A \emph{contraction system} consists of the following data.
+\begin{enumerate}
+\item A set $\Types$ of \emph{types}; a symmetric relation $\dual$ on
+  $\Types$, \emph{complementarity}; and a partial map
+  $\sym \colon \Types \to \Sym$, the \emph{symbol}, defined at every type
+  that is complementary to some type, with $\sym(\ell) = \sym(\ell')$ when
+  $\ell \dual \ell'$. For a set of symbols $A$, $\Types_A$ is the set of
+  the types whose symbol is defined and lies in $A$.
+\item For each finite set $S$, a set $\Confs[S]$ of \emph{configurations
+  on the positions} $S$, each with its \emph{types}
+  $\typ(C) \colon S \to \Types$; and for each bijection
+  $s \colon S \to S'$, a \emph{transport}
+  $s_* \colon \Confs[S] \to \Confs[S']$, with $(\mathrm{id}_S)_* =
+  \mathrm{id}$, $(s's)_* = s'_* s_*$ and
+  $\typ(s_* C) = \typ(C) \circ s^{-1}$.
+\item A \emph{product} $C C' \in \Confs[S \sqcup S']$ of
+  $C \in \Confs[S]$ and $C' \in \Confs[S']$, on the tagged union
+  $S \sqcup S' := (\{1\} \times S) \cup (\{2\} \times S')$, with the types
+  of $C$ on $\{1\} \times S$ and those of $C'$ on $\{2\} \times S'$. It is
+  natural, $(s \sqcup s')_*(C C') = (s_* C)(s'_* C')$, and associative,
+  commutative and unital up to the bijections that move the tags:
+  \begin{leftdisplay}
+  \alpha_*\bigl((C C') C''\bigr) = C (C' C''), \qquad
+  \gamma_*(C C') = C' C, \qquad \lambda_*(\emptyconf\, C) = C,
+  \end{leftdisplay}
+  for a unit $\emptyconf \in \Confs[\emptyset]$, where $\alpha$ sends
+  $(1, (1, r))$, $(1, (2, r'))$ and $(2, r'')$ to $(1, r)$,
+  $(2, (1, r'))$ and $(2, (2, r''))$, $\gamma$ exchanges the tags $1$
+  and $2$, and $\lambda$ sends $(2, r)$ to $r$.
+\item For $C \in \Confs[S]$ and a \emph{matching} $N$ of $C$, a set of
+  pairwise disjoint two-element subsets of $S$, its \emph{pairs}, each made
+  of two positions with complementary types, a \emph{contraction}
+  $C/N \in \Confs[S \setminus \bigcup N]$, which may be undefined. The
+  matching is \emph{solvable} when $C/N$ is defined.
+\end{enumerate}
+\end{definition}
+
+Contraction is partial, so its laws are equalities of partial maps: an
+equation between expressions that may be undefined means that both sides
+are undefined, or both are defined and equal, and an expression with an
+undefined part is undefined. For a bijection $s \colon S \to S'$ and a
+matching $N$ of $C$, $sN := \{ s(P) : P \in N \}$, and
+$s| \colon S \setminus \bigcup N \to S' \setminus \bigcup sN$ is the
+restriction of $s$. The \emph{contraction axioms} are the following.
+\begin{description}
+\item[\textup{(C1)}] \emph{Types are kept}: when $C/N$ is defined, its
+  types are those of $C$ on $S \setminus \bigcup N$.
+\item[\textup{(C2)}] \emph{Naturality}: $(s_* C)/(sN) = (s|)_*(C/N)$ for
+  every bijection $s \colon S \to S'$.
+\item[\textup{(C3)}] \emph{Locality}: $(C C')/N = (C/N)\, C'$ for every
+  matching $N$ of $C$, read in $S \sqcup S'$ through $r \mapsto (1, r)$.
+\item[\textup{(C4)}] \emph{Staging}: $C/\emptyset = C$, and
+  $C/(N \cup N') = (C/N)/N'$ for every matching $N \cup N'$ of $C$ that is
+  the union of disjoint sets of pairs $N$ and $N'$.
+\end{description}
+In (C4), the pairs of $N'$ lie outside $\bigcup N$, so by (C1) they are a
+matching of $C/N$ whenever $C/N$ is defined. By (C4) a subset of a
+solvable matching is solvable, and a solvable matching can be contracted
+part by part, in any order. With (C2) and commutativity, (C3) also
+contracts inside the second factor:
+$(C C')/N' = C\, (C'/N')$ for a matching $N'$ of $C'$, read through
+$r \mapsto (2, r)$.
+
+How is a product of several configurations formed? For a finite family
+$(C_v)_{v \in V}$ with $C_v \in \Confs[S_v]$, the product
+$\prod_v C_v$ is the configuration on the positions
+$\{(v, r) : v \in V,\ r \in S_v\}$ obtained by multiplying the $C_v$ in
+some order and bracketing and transporting the result along the bijection
+that keeps, at each position, its tag $v$ and its position $r$; for $V$
+empty it is $\emptyconf$. It does not depend on the order and the
+bracketing. Two orders and bracketings are related by a composite of the
+bijections $\alpha$, $\gamma$ and their products with identities, each
+step justified by the laws above and naturality; such a composite keeps the
+tag and the position of every element, and a bijection between two sets of
+tagged positions with this property is unique. For the same reason the
+product is natural in bijections of the positions of each factor and of the
+index set, and $\prod_{(v, u)} C_{v,u}$ is $\prod_v \prod_u C_{v,u}$
+transported along $((v, u), q) \mapsto (v, (u, q))$. A matching $N_v$ of
+$C_v$ is read in the product through $r \mapsto (v, r)$.
+
+\begin{lemma}[Contraction of products]\label{staging:lem:products}
+In a contraction system that satisfies \textup{(C2)}--\textup{(C4)}, let
+$(C_v)_{v \in V}$ be a finite family of configurations, with a matching
+$N_v$ of each $C_v$. Then
+\begin{leftdisplay}
+\Bigl(\prod_v C_v\Bigr) \Big/ \bigsqcup_v N_v = \prod_v \bigl(C_v/N_v\bigr).
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By induction on $|V|$. For $V$ empty both sides are $\emptyconf$, by
+(C4). Otherwise choose $k \in V$, let $V' := V \setminus \{k\}$, and let
+$P := \prod_{v \in V'} C_v$ and $N' := \bigsqcup_{v \in V'} N_v$. Up to the
+transport along the bijection that keeps tags and positions, which (C2)
+carries through contractions, the left-hand side is
+$(P\, C_k)/(N' \sqcup N_k)$, and
+\begin{leftdisplay}
+(P\, C_k)/(N' \sqcup N_k) &= \bigl((P\, C_k)/N'\bigr)/N_k
+  = \bigl((P/N')\, C_k\bigr)/N_k\\
+  &= (P/N')\,(C_k/N_k),
+\end{leftdisplay}
+by (C4), by (C3), and by (C3) in the second factor. By induction
+$P/N' = \prod_{v \in V'} (C_v/N_v)$, and the last product is
+$\prod_v (C_v/N_v)$ up to the same transport. Each step is an equality of
+partial maps, so the two sides are undefined together.
+\end{proof}
+
+\begin{definition}[Realisation]\label{def:realisation}
+Let $L$ be a set of types of a contraction system. The system satisfies
+\textup{(R0$_L$)} when every type in $L$ is the type of a configuration on
+one position, and every two complementary types in $L$ are the types of a
+configuration on two positions. It satisfies \textup{(R$_L$)} when,
+moreover, such a configuration $C$ on two positions $r$ and $q$ can be
+chosen with $C/\{\{r, q\}\}$ defined. \textup{(R0)} and \textup{(R)} are
+\textup{(R0$_{\Types}$)} and \textup{(R$_{\Types}$)}.
+\end{definition}
+
+Realisation serves only to show that conditions are needed: it provides
+the smallest configurations on which a condition can fail.
+
+\paragraph{The groupoid of configurations.} Configurations and the
+bijections of their positions form a groupoid $\Rk$, whose objects are the
+pairs $(S, C)$ with $C \in \Confs[S]$, and whose morphisms
+$(S, C) \to (S', C')$ are the bijections $s \colon S \to S'$ with
+$s_* C = C'$. A \emph{groupoid over} $\Rk$ is a groupoid $Y$ with finite
+hom-sets and a functor $p \colon Y \to \Rk$, with a \emph{weight}
+$w(y) \in [0, \infty]$ and a \emph{degree} $n(y) \in \mathbb{N}$ for each
+object, equal on isomorphic objects; we write $p(y) = (S_y, C_y)$. A
+\emph{map} $(G, a) \colon Y \to Y'$ over $\Rk$ is a functor $G$ with a
+natural isomorphism $a \colon p \Rightarrow p' G$, and maps compose by
+$(G', a')(G, a) := (G'G, (a'_{Gy} a_y)_y)$. A map is an
+\emph{equivalence over} $\Rk$ when $G$ is an equivalence of groupoids, and
+it \emph{keeps weights and degrees} when $w'(Gy) = w(y)$ and
+$n'(Gy) = n(y)$. Two maps $(G, a)$ and $(G', a')$ from $Y$ to $Y'$ are
+\emph{isomorphic over} $\Rk$ when a natural isomorphism
+$\beta \colon G \Rightarrow G'$ has $p'(\beta_y)\, a_y = a'_y$ for every
+$y$. The sum $Y + Y'$ is the disjoint union. For a set of types $L$,
+$\Rk^L$ is the full subgroupoid of $\Rk$ on the configurations whose types
+all lie in $L$, and $Y$ lies over $\Rk^L$ when $p$ lands in it.
+
+An equivalence over $\Rk$ induces a bijection between the classes of its
+source and of its target that keeps automorphism groups up to isomorphism,
+and it carries the classes \emph{over} a configuration, those whose
+configuration is isomorphic to it in $\Rk$, onto the classes over that
+configuration; when it keeps degrees, it does so degree by degree. To show
+that two groupoids over $\Rk$ are not equivalent, we count classes over one
+configuration.
+
+\paragraph{The stellar instance.} The calculus of
+Sections~\ref{sec:calculus} and~\ref{sec:remember} is a contraction
+system, and each of its axioms is a lemma proved there.
+
+\begin{lemma}[Stellar resolution is a contraction system]%
+\label{lem:stellar-system}
+The following data form a contraction system that satisfies
+\textup{(C1)}--\textup{(C4)} and \textup{(R)}, and in which no type is
+complementary to itself.
+\begin{enumerate}
+\item The types are the expressions up to renaming, with the
+  complementarity of Definition~\ref{def:complementary}, under which a term
+  is complementary to nothing, and the symbol of a literal.
+\item $\Confs[S]$ is the set of the labelled lists with the positions $S$
+  up to variants fixing positions, that is, up to the morphisms of $\Rc$
+  whose bijection is the identity of $S$
+  (Definition~\ref{def:R}); $\typ$ gives each position its label, and
+  $s_*$ renumbers the positions.
+\item The product puts two labelled lists side by side, with the variables
+  of the values of the second renamed apart from those of the first.
+\item For a matching $N$, $C/N$ contracts the values along $N$
+  (Definition~\ref{calculus:contraction}) and keeps the labels: it is
+  undefined when the equations $E(N)$ of the pairs have no unifier, and
+  otherwise it is the labelled list of the positions outside
+  $\bigcup N$, each value under a principal unifier $\theta_N$ of $E(N)$
+  and each label unchanged.
+\end{enumerate}
+The functor $E \colon \Rc \to \Rk$ that sends a labelled list to its class
+and a morphism to its bijection is full, faithful and surjective on
+objects.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Complementarity is symmetric and unchanged by renaming, a literal is not
+complementary to itself, since the signs differ, and a term is
+complementary to nothing (Definition~\ref{def:complementary}). By
+\textup{(W1)}, the values at the two positions of a pair are literals with
+the symbol of the labels and opposite signs, so a matching of a labelled
+list is a matching of its list of values in the sense of
+Definition~\ref{calculus:contraction}. That definition, with the remarks
+after it, shows that contraction is a partial function on lists up to
+variants fixing positions; the labels are untouched, and a value under
+$\theta_N$ is still an instance of its label, so $C/N$ is a well-defined
+element of $\Confs[S \setminus \bigcup N]$. Placing lists side by side,
+renamed apart, is well defined up to variants and is natural, associative,
+commutative and unital. (C1) holds because a residual keeps its labels
+(Definition~\ref{def:solvable}). (C2) holds because renumbering the
+positions does not change the equations, so $(s_*C)/(sN)$ and $C/N$ are
+computed with the same unifier, at positions renumbered by $s$; this is
+Lemma~\ref{lem:transport} for an interaction with one instance. (C3) is
+Lemma~\ref{lem:locality}: the list $K'[\theta_N]$ there is a variant of
+$K'$ fixing positions, renamed apart from $K/N$. (C4) is staged unification
+(Fact~\ref{fact:staged-unification}(2)), in the form of the display that
+follows Definition~\ref{calculus:contraction}, with (C1) for the labels;
+along the empty matching a principal unifier is a renaming. For
+\textup{(R)}, a literal $\ell$, labelled by itself, is a configuration on
+one position. For complementary literals $\ell = f^s(t)$ and
+$\ell' = f^{\bar s}(u)$, let $\nu$ rename the variables of $\ell'$ apart
+from those of $\ell$; the list $[\ell, \ell'[\nu]]$, labelled by itself,
+has the one equation $t \eqd u[\nu]$, which is solvable: if
+$t[\tau] = u[\tau']$ (Definition~\ref{def:complementary}), the substitution
+that is $\tau$ on the variables of $t$ and $\nu^{-1}\tau'$ on those of
+$u[\nu]$ unifies it. Finally, a bijection $s$ is a morphism $K \to K'$ of
+$\Rc$ exactly when $s_*$ carries the class of $K$ to that of $K'$
+(Definition~\ref{def:R}), so $E$ is full and faithful, and every class has
+a representative.
+\end{proof}
+
+Since $E$ is full, faithful and surjective on objects, groupoids over $\Rc$
+with their maps, equivalences and isomorphisms of maps are the same as
+those over $\Rk$, through $E$. In the stellar instance we therefore write
+$\Rc$ for $\Rk$, and a programme is a groupoid over $\Rc$ with degrees at
+least $1$ and obligations; the equivalences over $\Rc$ of
+Definition~\ref{def:equivalence} are the equivalences over $\Rc$ that keep
+weights, degrees and obligations.
+
+\begin{remark}[Pair by pair]\label{staging:rem:pairs}
+Given (C1), axiom (C4) says that contractions along disjoint single pairs
+commute as partial maps and that $C/N$ is their composite, in any order:
+by induction on the number of pairs. In stellar resolution this is
+\compII's Lemma ``Contracting in stages'', and (C3) is its Lemma
+``Separate factors''. Solvability is still a property of the whole
+matching, not of its pairs: in \compII's Example ``Each pair, but not
+both'', each of two pairs is solvable and the two together are not. Among
+the questions left open in \compII's conclusion, ``Abstract contraction
+systems'' asks for axioms on a contraction operator from which the exact
+conditions for staging follow, and notes that their necessity needs an
+axiom realising every complementary pair by a contraction. For contraction
+that is a partial function, (C1)--(C4) are such axioms and (R) is that
+axiom: the staging theorem below (Theorem~\ref{thm:staging}) derives exact
+conditions from them, for the groupoids of this paper. Whether the
+theorems of this section hold when contraction is not a partial function,
+as for contraction valued in formal combinations, is not settled here.
+\end{remark}
+
+% END OF PART B DRAFT
