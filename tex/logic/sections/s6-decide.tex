@@ -299,7 +299,9 @@ these facts, as Lemmas~\ref{lem:trees-cycles},
 \ref{lem:nonnegative-matrices} and~\ref{lem:below-one}.
 
 \begin{proposition}[Values of the measurement]\label{prop:values}
-Assume that $P + T$ satisfies \textup{(H)} on $R$.
+Let $P$ and $T$ be finite programmes with degrees $1$ and positive real
+weights, executed together on $R$, and assume that $P + T$ satisfies
+\textup{(H)} on $R$.
 \begin{enumerate}
 \item If every class is a tree, the classes are finitely many; so $\mval$
   is finite, and rational when the weights are.
@@ -435,9 +437,9 @@ It is at most $|\pos|$, since each instance has at most $|\pos|$
 occurrences on $R$, so that $|M_\Gamma| \le |\pos| \, |V_\Gamma|$. Let
 $\bar w$ be the largest of $1$ and the weights $w_j$. The series has the
 radius of convergence $1/\limsup_n a_n^{1/n} \in [0, \infty]$. When the
-radius is $0$, the coefficients grow faster than every exponential, and
-the question is which power of the factorial they reach: the series has
-the \emph{growth order}
+radius is $0$, no exponential $C^n$ bounds the coefficients, and the
+question is which power of the factorial does: the series has the
+\emph{growth order}
 \begin{leftdisplay}
 &\nu := \limsup_{n \to \infty} \frac{\log \max(1, a_n)}{n \log n},
 \end{leftdisplay}
@@ -517,7 +519,7 @@ is a cycle of length $h$. This gives at least $(h!)^{n_0 - 1} (h - 1)! \,
 (h!)^{b - 1}$ accepted lifts, and Lemma~\ref{lem:numbered} divides their
 number by $(hm)!$, which is at most $(h!)^{n_0} c_\Gamma^h$.
 
-The two bounds meet, and they answer the question.
+Together, the two bounds give the growth exactly.
 
 \begin{theorem}[Growth]\label{thm:growth}
 Let $P$ and $T$ be finite programmes with degrees $1$ and positive real
@@ -588,7 +590,9 @@ $\mval = 1$? Unification computes the partner relation, and the results
 above reduce both questions to it and to Tarski's method.
 
 \begin{corollary}[Deciding the tests]\label{cor:decide}
-Let $P + T$ satisfy \textup{(H)} on $R$, and let the weights be rational.
+Let $P$ and $T$ be finite programmes with degrees $1$ and positive
+rational weights, executed together on $R$, and let $P + T$ satisfy
+\textup{(H)} on $R$.
 Then whether $\mval < \infty$ and whether $\mval = 1$ are decidable, and
 $\mval \ne 1$ as soon as a class has a cycle. With weights $1$, $\mval <
 \infty$ exactly when $\mathcal{N}$ is empty or $\chi_* > 0$; so the tests
