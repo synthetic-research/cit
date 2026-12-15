@@ -1,4 +1,393 @@
 % Part E writes this file.
-\section{Conclusion and open problems}\label{sec:conclusion}
+\section{Conclusion and open problems}\label{sec:conclusion}\label{sec:open}
 
-To be written.
+What information must execution retain to be compositional? The paper
+answers in two layers. In the structural layer
+(Sections~\ref{sec:staging} and~\ref{sec:polynomial}), staging is exact in
+every contraction system, and for stellar resolution this means that
+labels, obligations and symmetries suffice. In the observation layer (Section~\ref{sec:context}), each
+observation needs less, and for weights and counts the paper says what a
+context sees, within stated scopes. Section~\ref{sec:plain} measures what
+is lost when execution keeps plain lists only. Two questions on full
+abstraction for plain programmes are settled here. No plain programmes
+realise the families of groups over four ports that counts and weights
+cannot tell apart (Corollary~\ref{conclusion:four-ports}, from
+Theorem~\ref{conclusion:p-subgroups}); and plain programmes with infinitely
+many clauses can have parts over the empty list that their weights do not
+determine (Proposition~\ref{conclusion:rings}).
+
+% ---------------------------------------------------------------------------
+\subsection{What is established}\label{conclusion:established}
+% ---------------------------------------------------------------------------
+
+\paragraph{Staging is exact on the residual programme.}
+In every contraction system, that is, under the four contraction axioms
+(Definition~\ref{def:contraction-system}), one configuration and families
+stage exactly, and two stages are one marked stage
+(Theorems~\ref{thm:one-configuration}, \ref{thm:families}
+and~\ref{thm:marked-stage}); stellar resolution is a contraction system
+(Lemma~\ref{lem:stellar-system}), and each axiom is needed
+(Section~\ref{sec:staging}). For programmes this gives the staging
+theorem: beside every programme $W$ free of the symbols $A$ executed
+first, the residual programme $X_A$ may replace $X$, as expansion is an
+equivalence of groupoids over $\Rc$,
+\begin{leftdisplay}
+&(X_A + W)_B \simeq (X + W)_{A \cup B},
+\end{leftdisplay}
+that keeps weights and degrees (Theorem~\ref{thm:staging}). So the
+residuals, the counts and the weights all compose. Privacy, that the
+context is free of $A$, is a condition on the composition
+(Proposition~\ref{prop:privacy}); the labels with their obligations, and
+the groups, are information that the residual programme keeps. Indexed by
+multiplicities, which record how often each symbol has been executed,
+executions relative to one fixed set of obligations compose by addition,
+with no further condition (Theorem~\ref{thm:multiplicities}). Execution is a polynomial functor, and
+staging is substitution of polynomials (Theorems~\ref{thm:representation}
+and~\ref{thm:substitution}).
+
+\paragraph{Each observation needs less.}
+The counts need only the characters, which compose from stage to stage
+(Theorem~\ref{thm:counts-compose}), and the weights only the orders of the
+groups (Theorem~\ref{thm:weights}). Under completeness, contexts free of
+the private symbols see exactly the weight series of the residual
+programme up to masking, with labels forgotten, when the residual
+programmes have literal values and are locally finite
+(Theorem~\ref{thm:full-weights}). With literal values, they see that
+series without masking when no two values of a residual programme are
+complementary (Corollary~\ref{cor:weights-one-sided}), or when the
+residual programmes have finitely many classes in each degree and finite
+weights (Corollary~\ref{cor:weights-finite}). Under completeness, on
+one-sided literal families finite in each degree, contexts see exactly
+the characters with labels forgotten through the counts refined by degree
+(Theorem~\ref{thm:full-counts}), and exactly these characters and the
+weight series with labels forgotten through counts and weights together
+(Corollary~\ref{cor:counts-weights}); every claim of minimality for counts
+carries that scope. Under structural maximality, what contexts
+see of the weights is known exactly on saturated programmes
+(Section~\ref{sec:context}).
+
+\paragraph{Each kind of information is needed on some programme.}
+If the two stages read different requirements, if a residual labels its
+values by themselves, or if the second stage forgets the groups, staging
+fails on a small programme (Proposition~\ref{prop:staging-witnesses}).
+Under structural maximality, each of the four conditions of plain staging
+can fail while the other three hold, and staging then fails
+(Proposition~\ref{prop:irredundance}). If the residual programme, with its
+groups forgotten, gives each class its weight times $f(m)$, for a function
+$f$ of the order $m$ of its group with $f(1) = 1$, then staging keeps
+weights only if $f(m) = 1/m$ (Proposition~\ref{prop:weights-forced}).
+
+\paragraph{Plain residuals.}
+Under completeness, plain staging keeps the sets of plain residuals, by
+symbols always and by parts under \cond{private}
+(Theorem~\ref{thm:closure}), and executing a plain module on its private
+symbols composes on sets, and on counts and weights under \cond{rigid}
+(Theorem~\ref{thm:plain-private}). So labels and obligations matter under
+structural maximality. There, stubs encode the obligations, and the labelled
+residuals with stubs represent a plain module on sets beside every context
+that does not use the stub symbol (Theorems~\ref{thm:stubs}
+and~\ref{thm:B2}); no representation scheme that is compositional on sets
+executes a public link (Theorem~\ref{thm:C0}); and a plain representation
+needs a link in every class whose plain residual is
+instantiation-witnessed, and literals complementary to those that the
+module requires (Proposition~\ref{prop:LB}). Under either completion, a plain
+representation that gives a plain residual a weight that is not an
+integer needs a cycle of links (Proposition~\ref{prop:weights-need-cycles}),
+and across one symmetric boundary a plain programme of the kind stated
+there that keeps the counts needs a cycle of private links
+(Proposition~\ref{prop:symmetric-boundary}), where the residual programme
+with its groups needs none.
+
+\paragraph{The sources.}
+Section~\ref{sec:sources} compares stellar resolution under structural
+maximality with the sources, whose compositional statements fail as
+printed~\cite{SourcesNote}. What rescues staging is of the kinds above:
+conditions on partners and on symmetries for plain staging
+(Theorem~\ref{thm:surjection}), and, beside a context free of the symbols
+executed first, the residual programme (Theorem~\ref{thm:staging}).
+
+\paragraph{Status.}
+Each result stated as a theorem, proposition, lemma or corollary is proved
+in the paper or cited; results that rest on computation alone are stated
+in words as observations. Appendix~\ref{app:mechanisation} lists what Lean
+proves.
+
+% ---------------------------------------------------------------------------
+\subsection{Minimality and full abstraction}\label{conclusion:minimality}
+% ---------------------------------------------------------------------------
+
+Is the residual programme the least that suffices, and can the contexts see
+all of it? The staging theorem is adequacy: labels, obligations and groups
+suffice. \emph{Minimality} asks whether, for each observation, the
+representation of Section~\ref{sec:context} is the least that suffices.
+The lower bounds of Section~\ref{sec:plain} concern plain representations
+only, and Proposition~\ref{prop:weights-forced} forces the weights on the
+cycles of its witness, and on every class only among weights of the form
+$w(\delta)\, f(|\Aut(\delta)|)$. \emph{Full abstraction} asks for an
+equivalence $\approx$ of programmes, read on the programmes themselves,
+such that for all modules $X$ and $Y$ with private symbols $H$ the
+relations $X \cxc{H} Y$ and $X \simeq^H_\mu Y$ hold together exactly when
+$X_H \approx Y_H$. Under completeness, on one-sided literal families
+finite in each degree, with counts refined by degree,
+Corollary~\ref{cor:counts-weights} gives it: the same characters and the
+same weight series, both with labels forgotten. Outside that scope both
+problems are open. The rest of this subsection concerns plain programmes,
+whose residual programmes have the weight $1$ at every index.
+
+\paragraph{Groups that counts and weights cannot tell apart.}
+Let $K := L_4$, the list of Example~\ref{ex:sixteen} with four positions
+$\sy e^+(\sy a)$; let $V_4 \le \mathfrak{S}_4$ consist of the identity and
+the three products of two disjoint transpositions, and $C_2 := \{1,
+(1\,2)(3\,4)\}$. The families of subgroups $(V_4, V_4, 1)$ and $(C_2, C_2,
+C_2)$ have the same sums of the inverse orders,
+\begin{leftdisplay}
+&\tfrac{1}{4} + \tfrac{1}{4} + 1 = \tfrac{3}{2} = 3 \cdot \tfrac{1}{2},
+\end{leftdisplay}
+and the same sums of their permutation characters, which count the left
+cosets in $\mathfrak{S}_4$ that a permutation fixes: $6 + 6 + 24 = 3 \cdot
+12$ at the identity, $6 + 6 + 0 = 3 \cdot 4$ at the products of two
+disjoint transpositions, and $0$ elsewhere. Let $X$ and $Y$ be modules
+with private symbols $H$ whose residual programmes have the same
+obligations once the expressions inert for $H$ are removed, and differ
+only over $K$: there the first has three classes, whose groups act on the
+positions of $K$ as $V_4$, $V_4$ and $1$, and the second three, whose
+groups act as $C_2$, $C_2$ and $C_2$, all six of one degree. Then $X
+\simeq^H_\mu Y$, by Theorem~\ref{thm:weights} and contextual staging
+(Corollary~\ref{cor:laws}), and $X \cxc{H} Y$, by
+Corollary~\ref{cor:factoring}, with the other parts in the context,
+Lemma~\ref{lem:pruning} and contextual staging; while $X_H$ and $Y_H$ are
+not equivalent over $\Rc$. Can $X$ and $Y$ be plain? For a labelled list
+$L$ and $m \geq 1$, let $L^{(m)}$ be $L$ repeated $m$ times.
+
+\begin{theorem}[Subgroups of prime-power order]%
+\label{conclusion:p-subgroups}
+Let $X$ and $Y$ be plain programmes, $H$ a set of symbols, $\gamma$ a
+completion, $L$ a labelled list whose values are ground, $n \geq 1$, $p$ a
+prime and $j \geq 0$. Assume that for every class of $X^\gamma_H$ over a
+variant of $L^{(p^{j+1})}$, of degree $p^{j+1} n$, some class of
+$Y^\gamma_H$ over a variant of $L^{(p^{j+1})}$, of the same degree, has an
+isomorphic group. Then every nontrivial $p$-subgroup of the group of a
+class of $X^\gamma_H$ over a variant of $L$, of degree $n$, is isomorphic to
+a subgroup of the group of a class of $Y^\gamma_H$ over a variant of $L$,
+of degree $n$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{one-partner:groups}) climbs and comes back down.
+A nontrivial $p$-group of automorphisms of a connected interaction lifts,
+through a cyclic cover of degree $p$, to a $p$-group with a central
+subgroup of order $p$; after $j + 1$ such covers the hypothesis carries the
+group over to $Y$, and the quotient by the image of the central subgroups
+returns to the degree $n$ and to the list $L$. Over a plain programme the
+group of a connected interaction acts freely on its instances, which is
+what makes the quotient return to $L$. The trivial subgroup must be
+excluded: for $H := \{\sy a\}$, $X := [\sy a^+] + [\sy a^-]$, $Y := \zs$,
+$L := \emptyconf$, $p := 2$, $j := 0$ and $n := 2$, the hypothesis holds,
+as $X_H$ has no class of degree $4$, while $X_H$ has a class over
+$\emptyconf$ of degree $2$ and $Y_H$ has none.
+
+\begin{corollary}[Four ports]\label{conclusion:four-ports}
+There are no plain programmes $X$ and $Y$, set of symbols $H$ and
+completion $\gamma$ such that the parts of $X^\gamma_H$ and $Y^\gamma_H$
+over the labelled lists that are not variants of $K$ are equivalent as
+groupoids over $\Rc$ keeping degrees, while over the variants of $K$ the
+first has exactly three classes, whose groups act on the positions of $K$
+as $V_4$, $V_4$ and $1$, and the second has exactly three, whose groups act
+as $C_2$, $C_2$ and $C_2$, all six of one degree.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The corollary holds whatever the obligations, for ground programmes and
+others. For ground programmes with finitely many clauses that are
+one-partner on $H$, Theorem~\ref{thm:one-partner} had already excluded
+such residual programmes when their obligations agree once the expressions
+inert for $H$ are removed, given enough symbols outside $H$: such
+programmes satisfy $X \simeq^H_\mu Y$, as in the example above, and the
+theorem would make $X^\gamma_H$ and $Y^\gamma_H$ equivalent. When the parts
+over the empty list differ, Theorem~\ref{conclusion:p-subgroups} constrains
+their groups.
+
+\begin{corollary}[Finitely many degrees]%
+\label{conclusion:finitely-many-degrees}
+Let $X$ and $Y$ be plain programmes, $H$ a set of symbols and $\gamma$ a
+completion. Assume that in all but finitely many degrees the classes of
+$X^\gamma_H$ and of $Y^\gamma_H$ over $\emptyconf$ of that degree form
+equivalent groupoids. Then, for every degree $d$ and prime $p$, every
+nontrivial $p$-subgroup of the group of a class of $X^\gamma_H$ over
+$\emptyconf$ of degree $d$ is isomorphic to a subgroup of the group of a
+class of $Y^\gamma_H$ over $\emptyconf$ of degree $d$, and conversely.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The corollary constrains the parts over $\emptyconf$ when they differ in
+finitely many degrees, but it does not prevent them from differing: the
+programmes of Example~\ref{one-partner:infinite-weights} differ in degree
+$2$ alone, where the nontrivial $p$-subgroups of their groups agree.
+
+\paragraph{Closed classes.}
+A class of $X_H$ over the empty list $\emptyconf$ has no position. Beside a
+programme $W$ free of $H$, an instance of it is therefore linked to
+nothing; as accepted interactions are connected, the only accepted
+interaction that contains it is that instance alone, which is accepted,
+with the group, weight, degree and residual of the class. By contextual
+staging (Corollary~\ref{cor:laws}), contexts see the classes of $X_H$ over
+$\emptyconf$ only through their number and their weights in each
+degree.
+
+\begin{question}\label{q:closed}
+Are there plain programmes $X$ and $Y$ and a set of symbols $H$ such that
+$X_H$ and $Y_H$ have the same obligations once the expressions inert for
+$H$ are removed, and equivalent parts over the labelled lists other than
+$\emptyconf$, while their parts over $\emptyconf$ have the same weights and
+are not equivalent as groupoids over $\Rc$ with weights and degrees?
+\end{question}
+% status: answered yes (Proposition Rings), by hand, proof in the paper
+
+Such programmes satisfy $X \simeq^H_\mu Y$, by Theorem~\ref{thm:weights}
+on presentations and contextual staging (Corollary~\ref{cor:laws}). With
+infinitely many clauses they exist.
+
+\begin{proposition}[Rings]\label{conclusion:rings}
+Under either completion, the ground plain programmes $X$ and $Y$ of
+Example~\ref{one-partner:rings}, with $H := \{\sy k\}$, answer
+Question~\ref{q:closed} positively. The programme $X$ has infinitely many
+clauses.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Every class of $X_H$ and of $Y_H$ is closed, so their parts over the lists
+other than $\emptyconf$ are empty. As they have no label, every literal on
+$H$ among their obligations is inert for $H$; the others are the literals
+$f^s(x)$ with $f \notin H$, which completeness adds on both sides. Their
+parts over $\emptyconf$ have the same weights and are not equivalent
+(Example~\ref{one-partner:rings}).
+\end{proof}
+
+Appendix~\ref{one-partner:closed} describes the part over $\emptyconf$ of
+every plain programme. Each of its classes covers a unique minimal
+interaction, and the part is a sum, over the minimal interactions, of the
+finite transitive sets of a free group whose rank is that of the minimal
+interaction (Proposition~\ref{prop:closed-classes}). The weights decide the
+part in several cases, among them when the minimal interactions of the two
+programmes differ in finitely many entries, and when one programme has
+finitely many clauses and its minimal interactions have rank at most $1$
+(Proposition~\ref{prop:weights-decide}).
+
+\begin{question}\label{q:closed-finite}
+Are there such programmes with finitely many clauses?
+\end{question}
+% status: open
+
+The classes over $\emptyconf$ of such programmes are finitely many in each
+degree. By Proposition~\ref{prop:weights-decide}, their minimal
+interactions would differ in infinitely many entries, their parts over
+$\emptyconf$ in infinitely many degrees, and both programmes would need a
+minimal interaction of rank at least $2$; a programme with finitely many
+clauses can have infinitely many minimal interactions
+(Remark~\ref{one-partner:finite-programmes}). By
+Theorem~\ref{thm:one-partner}, with finitely many clauses, they cannot both
+be ground and one-partner on $H$, given enough symbols outside $H$.
+Searches by computer over hundreds of thousands of small ground programmes
+with finitely many clauses found no such pair; this is an observation, not
+a theorem.
+
+\paragraph{Plain contexts.}
+All the contexts used above to tell programmes apart are plain.
+
+\begin{question}\label{q:groups-plain}
+Let $H$ be a set of symbols with infinitely many symbols outside it, and
+$X$ and $Y$ programmes such that $(X + T)_{\Sym}$ and $(Y + T)_{\Sym}$
+have the same counts and the same weights for every plain context $T$ for
+$H$. Do $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have the same counts and the
+same weights for every context $W$ for $H$?
+\end{question}
+% status: open
+
+For two programmes $X^\rho$ and $X^{\rho'}$ of Example~\ref{ex:sixteen},
+with $\sy e \notin H$, the answer is yes: plain contexts see the Gassmann
+class of $\rho(G)$ (Theorem~\ref{thm:wheels}), the empty context sees
+$|G|$ (Example~\ref{ex:sixteen}), and by Corollary~\ref{thm:gassmann} no
+context sees more. Under completeness, plain contexts see what all
+contexts see of the weights in the scopes of Theorem~\ref{thm:full-weights}
+and Corollary~\ref{cor:weights-one-sided}, whose probes are plain, and of
+the counts refined by degree on one-sided literal families finite in each
+degree with ground values, given infinitely many symbols outside $H$ that
+the residual programmes do not use (Theorem~\ref{thm:full-counts}).
+Under structural maximality the answer for weights is yes on saturated
+programmes (Section~\ref{sec:context}) and open in general. For counts
+that are not ground it is open under either completion.
+
+% ---------------------------------------------------------------------------
+\subsection{Other problems}\label{sec:other-problems}
+% ---------------------------------------------------------------------------
+
+\paragraph{Counts.}
+Beyond Theorems~\ref{thm:wheels} and~\ref{thm:full-counts}, what contexts
+see of the counts is open, in particular for values that are not
+one-sided, where a context can link its own literals. With the groups
+kept, counts compose with no hypothesis, and $\cxc{H}$ is a congruence for
+execution (Theorems~\ref{thm:staging} and~\ref{thm:algebra}). With the
+groups forgotten, the congruence holds when $\rigpub{A}{\Sym}$ holds for
+both programmes (Section~\ref{sec:context}); whether $X \cxc{H} Z$ implies
+$(X_A)^\flat \cxc{H \cup A} (Z_A)^\flat$ without rigidity is open.
+
+\paragraph{Weights.}
+Under structural maximality the exact invariant for weights is open: the
+sufficient and the necessary conditions of Section~\ref{sec:context}
+coincide on saturated programmes, and a label at a position that is forced
+whenever its clause takes part can be invisible. Under completeness the
+exact invariant without local finiteness is open.
+
+\paragraph{Obligations.}
+On a set of symbols $A$, two sets of obligations act alike in every
+context exactly when they require the same literals on $A$
+(Proposition~\ref{prop:obligations-equivalent}).
+Appendix~\ref{app:obligations} describes the classes of this equivalence by
+their bases, decides it over a finite set of symbols, and computes the
+basis of a finite set whose arguments are linear. What remains open is a
+finite description of the basis of a finite set of obligations over a
+finite set of symbols when the arguments are not linear: it is a decidable
+set (Proposition~\ref{prop:basis-membership}), and it can be infinite
+(Example~\ref{ex:infinite-basis}).
+
+\paragraph{Public links.}
+Question~\ref{q:cycle} asks when a representation scheme that is
+compositional on sets can execute a live public link that lies only on
+cycles, in classes with no unlinked occurrence. Both outcomes occur
+(Section~\ref{sec:limits}): the identity wire $[\sy c^+, \sy c^-]$ is
+executed invisibly against every plain context in which $\sy c$ occurs only
+in the literals $\sy c^+$ and $\sy c^-$, and a plain context separates the
+swap wire. A natural guess, which we have neither made precise nor tested,
+is that such a link can be executed exactly when every path through the
+module acts on the context's terms as a direct link does. Under
+completeness, Theorem~\ref{thm:caps} separates on counts and weights every
+public link that is live under completeness, and on sets those for which
+an interaction as in its part~(1) exists and those that lie on a cycle of a
+class with an unlinked occurrence; which of the other public links a
+scheme that is compositional on sets can execute is open.
+
+\paragraph{Plain representations.}
+Plain contexts that may use enough fresh symbols tell programmes apart as
+well as all contexts do on sets, and as well as contexts with trivial
+groups do on counts (Corollary~\ref{cor:plain-contexts}). Whether they also
+do as well on counts as contexts whose clauses carry groups is part of
+Question~\ref{q:groups-plain}, and whether narrow plain contexts are as
+strong is open. So is a bound on the number of distinct links that a plain
+representation needs, beyond the bound class by class of
+Proposition~\ref{prop:LB}(1). Under completeness most limits of
+Section~\ref{sec:limits} disappear, and those that come from competition
+between partners survive.
+
+\paragraph{The sources.}
+The associativity theorem of ES2020~\cite[Thm.~68]{EngSeiller2020} has a
+premise on locations, and we have not checked whether the witnesses of the
+companion note~\cite{SourcesNote} meet it.
+
+\paragraph{Beyond this paper.}
+If types are to emerge from interaction, as transcendental syntax
+proposes, composition is among the structures they must inherit, and the
+results above describe what an execution has to keep for that. The
+companion papers continue from here: \compII\ asks what execution computes
+and which algebraic laws govern it, \compIII\ how logical structure arises
+from execution, and \compIV\ what observing an execution costs.
