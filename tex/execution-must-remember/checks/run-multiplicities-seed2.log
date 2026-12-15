@@ -1,7 +1,0 @@
-wire, 1 stages, closed coefficients [Fraction(1, 1), Fraction(1, 2), Fraction(1, 3), Fraction(1, 4), Fraction(1, 5)] expected -log(1-1z): [Fraction(1, 1), Fraction(1, 2), Fraction(1, 3), Fraction(1, 4), Fraction(1, 5)] OK
-wire, 2 stages, closed coefficients [Fraction(2, 1), Fraction(2, 1), Fraction(8, 3), Fraction(4, 1), Fraction(32, 5)] expected -log(1-2z): [Fraction(2, 1), Fraction(2, 1), Fraction(8, 3), Fraction(4, 1), Fraction(32, 5)] OK
-wire, 3 stages, closed coefficients [Fraction(3, 1), Fraction(9, 2), Fraction(9, 1), Fraction(81, 4), Fraction(243, 5)] expected -log(1-3z): [Fraction(3, 1), Fraction(9, 2), Fraction(9, 1), Fraction(81, 4), Fraction(243, 5)] OK
-seed 2, 120 trials, degree <= 3
-fibres: 628 accepted interactions on C checked, 0 failures
-series: 240 comparisons (two and three stages), 0 failures; two-stage cases where staging differs from direct execution: 21
-exit 0 seconds 101

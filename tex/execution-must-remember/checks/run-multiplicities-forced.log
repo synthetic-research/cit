@@ -1,8 +1,0 @@
-seed 7, 120 trials, degree <= 3, obligations on c
-comm_bad 0
-pred_bad 0
-m1_caught 22
-m2_caught 11
-defect 11
-cases 120
-exit 0 seconds 2
