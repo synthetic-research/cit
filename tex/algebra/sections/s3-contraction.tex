@@ -732,9 +732,12 @@ set of unifiers, unique up to equivalence \cite{BaaderSnyder2001}. In
 Proposition~\ref{prop:contraction-stellar}(2), with terms taken modulo
 commutativity, and $\ctr{C}{N}$ is the sum, over a minimal complete set of
 unifiers of $E(N)$, of the contractions that they give. Axioms (C1) and
-(C2) hold as for syntactic unification, and so does (C3): the equations of
-a matching of one factor have no variable of the other, so their unifiers
-can be chosen to fix those variables and to introduce none of them.
+(C2) hold as for syntactic unification, and so does (C3). For a matching
+$N$ of $C$, the equations $E(N)$ have no variable of $C'$, so a minimal
+complete set of unifiers of $E(N)$ can be chosen to fix the variables of
+$C'$ and to introduce none of them; each such unifier then contracts
+$C C'$ to its contraction of $C$ times $C'$, and summing over the set
+gives $\ctr{(C C')}{N} = (\ctr{C}{N}) \, C'$.
 
 \begin{proposition}[Commutative unification fails staging]%
 \label{prop:contraction-commutative}
@@ -802,10 +805,11 @@ may be linked, and the projection $\cp_{B,R}$. On cycle indices the
 execution formula takes the shape of their formula for the characteristic
 of a free modular operad \cite[(8.11) and Thm~8.13]{GetzlerKapranov1998},
 with the requirement projection inserted
-(Theorem~\ref{thm:cycle-index}).
+(Corollary~\ref{thm:cycle-index}).
 
 So the formula needs (C1)--(C3), staging needs (C1) and (C4), and the
 necessity of the exact conditions needs realisation; stellar resolution has
-them all, and (C4) and (U) are what its unification contributes. On programmes, where
+them all, and (C4) and (U) are what its staged unification contributes.
+On programmes, where
 (C4) makes each coefficient a sum of residuals, the formula becomes the
 execution of the next section.

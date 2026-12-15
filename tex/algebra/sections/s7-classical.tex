@@ -434,20 +434,22 @@ contraction, the join and projection of conjunctive queries, is a
 contraction system without terms
 (Example~\ref{ex:contraction-relational}), and its values may be sets or
 counts. In its example on $X_{\sy a} = \{0, 1\}$,
-the two configurations are the swap $N$ and the identity $Q$ of
-$X_{\sy a}$, and the classes of execution on $\sy a$ are again the cycles
-of $k$ instances, whose value is read on the composite relation around the
-cycle. Counted, this value is its trace, and the series is a determinant,
+the two configurations are the swap $\mathrm{N}$ and the identity
+$\mathrm{Q}$ of $X_{\sy a}$, and the classes of execution on $\sy a$ are
+again the cycles of $k$ instances, whose value is read on the composite
+relation around the cycle. Counted, over $\mathbb{N}$, this value is its
+trace, a configuration on no position, and the total mass $\nu$ of the
+series is a determinant,
 \begin{leftdisplay}
-\sum_{k \ge 1} \frac{z^k}{k} \trace\bigl((N + Q)^k\bigr) \, \emptyconf
-  = -\log\det\bigl(1 - z (N + Q)\bigr) \, \emptyconf
-  = -\log(1 - 2z) \, \emptyconf.
+\sum_{k \ge 1} \frac{z^k}{k} \trace\bigl((\mathrm{N} + \mathrm{Q})^k\bigr)
+  = -\log\det\bigl(1 - z (\mathrm{N} + \mathrm{Q})\bigr)
+  = -\log(1 - 2z).
 \end{leftdisplay}
-On sets, the value only says whether the composite has a fixed point,
+On sets, over $\mathbb{B}$, the value only says whether the composite has a fixed point,
 which it has exactly when the cycle passes an even number of swaps; so
 $2^{k - 1}$ of the $2^k$ sequences of $k$ clauses count, and the series is
-$-\frac12 \log(1 - 2z) \, \emptyconf$. This is $-\log\det(1 - zM)$ for no
-matrix $M$, since $(1 - 2z)^{1/2}$ is not a polynomial. The same split
+$-\frac12 \log(1 - 2z) \, \emptyconf$. This is
+$-\log\det(1 - zM) \, \emptyconf$ for no matrix $M$, since $(1 - 2z)^{1/2}$ is not a polynomial. The same split
 separates sets from counts in grounding: on sets execution commutes with
 grounding, on counts only up to the factor
 $\lvert\Herb\rvert^{\operatorname{hid}(\Gamma)}$ of each class
