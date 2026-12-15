@@ -1,4 +1,1157 @@
-% Owner: Part E. Stub of the skeleton.
+% Owner: Part E.
 \subsection{Proofs for Section~\ref{sec:fragments}}\label{app:proofs-fragments}
 
-Part E writes this appendix.
+This appendix proves the results of Section~\ref{sec:fragments} that the
+section states without a full proof. Throughout, $P$ is a finite programme,
+$R$ a set of symbols, $h := \hgt(P)$, and $\delta$ the largest number of
+positions on $R$ of an index, or $0$ when $P$ is empty; the words of
+Section~\ref{sec:fragments} keep their meaning.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Cells}\label{frag:app-cells}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Lemma~\ref{frag:lem-cells}]
+Let $\Gamma$ have a unifier; composing it with the substitution that sends
+every variable to $\nil$ gives a ground unifier $\theta$. Each node $\xi$
+has a value $\xi[\theta]$, the ground term that its place holds under
+$\theta$. Equality of values is an equivalence that relates the arguments
+of linked occurrences, and the children of two pairs with equal values; so
+it contains $\sim$, and the nodes of a cell have one value. Hence no cell
+holds two different symbols, or a symbol and a pair, and along each edge of
+the cell graph the value passes to one of its children, whose height is
+smaller. So the cell graph has no cycle, and a walk from the cell of an
+argument of height at most $d$ has at most $d$ edges.
+
+Conversely, assume that there is no clash and no cycle; under the condition
+of (2) there is no cycle either, since every cell holds a subterm of an
+argument and so is reached from the cell of an argument. Give each cell a
+value, by induction along the cell graph: its symbol if it holds one; the
+pair of the values of the cells of the children of any of its pairs, which
+does not depend on the pair, as the children of two related pairs are
+related; and $\nil$ if it holds only variables. Let $y_\gamma[\theta]$ be
+the value of the cell of the node $y_\gamma$, for each variable node, and
+$\nil$ for the other variables. By induction on the subterms, each node
+has the value of its cell; the arguments of linked occurrences lie in one
+cell, so $\theta$ is a unifier. By induction, the height of the value of a
+cell is the largest number of edges of a walk from it, which gives (2).
+
+For (3), the cells are computed by merging, starting from the links: each
+merge of two cells that hold pairs asks to merge the cells of their
+children, and there are fewer merges than nodes. Clashes, cycles and
+longest walks are then read off the cell graph. The proof uses only that
+the links are equations between terms: it applies, unchanged, to any
+finite set of equations between terms.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Copies along walks}\label{frag:app-covers}
+% ---------------------------------------------------------------------------
+
+Let $\Gamma$ be a matching. Each link of $\Gamma$ gives two \emph{darts},
+one in each direction; a dart from $\gamma$ to $\gamma'$ records the
+occurrences that its link joins, at $\gamma$ and at $\gamma'$, so that a
+link inside one instance gives two different darts from that instance to
+itself. A \emph{walk} is a finite sequence of darts, each beginning at the
+instance where the one before ends; $\pi^{-1}$ is the walk $\pi$ read
+backwards, each dart reversed. A walk is \emph{closed} when it ends where
+it begins, and \emph{reduced} when no dart in it is followed by its
+reverse; deleting such pairs, as long as there are any, gives its
+\emph{reduced form}.
+
+A \emph{covering} of $\Gamma$ is a set of instances, possibly infinite,
+each a copy of an instance of $\Gamma$ with its own variables, together
+with pairwise disjoint links between their occurrences, such that at each
+copy the darts correspond one to one, with their occurrences, to the darts
+of $\Gamma$ at the instance it copies. A walk of $\Gamma$ then
+\emph{lifts}, from any copy of its first instance, to a unique walk of the
+covering; the lifts of a walk and of its reduced form end at the same copy.
+A finite set of copies, with links of the covering between them, is a
+matching, since these links join copies of partners and are disjoint. Two
+coverings are used.
+\begin{itemize}
+\item The \emph{tree covering} at an instance $\gamma_0$. Its copies are
+  the reduced walks from $\gamma_0$, each a copy of the instance where it
+  ends, and a dart at the end of a walk $\pi$ leads from $\pi$ to the
+  reduced form of $\pi$ followed by that dart. Its graph is a tree.
+\item The \emph{cyclic covering} of a nonempty closed walk $\pi$ that stays
+  reduced when it is read cyclically, its last dart not being the reverse
+  of its first. Take one copy for each dart of $\pi$, of the instance where
+  that dart begins, and link each copy to the next one, and the last to the
+  first, along the darts of $\pi$. The two darts used at each copy differ,
+  as $\pi$ is reduced cyclically, so these links are disjoint. Then attach
+  to each copy, for each dart of $\Gamma$ not yet used there, a branch of a
+  tree covering. Its graph has exactly one cycle.
+\end{itemize}
+
+\begin{lemma}[Copies along walks]\label{frag:lem-walks}
+Let $\xi$ and $\xi'$ be nodes of instances $\gamma$ and $\gamma'$ of a
+matching $\Gamma$, with $\xi \sim \xi'$. There is a walk $\pi$ from
+$\gamma$ to $\gamma'$ such that, in every covering and from every copy
+$\tilde\gamma$ of $\gamma$, the lift of $\pi$ ends at a copy
+$\tilde\gamma'$ of $\gamma'$, and the copies of $\xi$ in $\tilde\gamma$ and
+of $\xi'$ in $\tilde\gamma'$ are related by $\sim$ in every matching of the
+covering that contains the copies and links of the lift.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By induction on a derivation of $\xi \sim \xi'$ from the rules that define
+$\sim$; a larger matching only relates more nodes. If $\xi$ and $\xi'$ are
+the arguments of the two occurrences of a link, $\pi$ is one of its darts,
+and the lift crosses a copy of the link, which relates the copies of the
+two arguments. If $\xi = \xi'$, $\pi$ is empty. For symmetry, take
+$\pi^{-1}$, whose lift is the reverse of the lift of $\pi$. For
+transitivity, concatenate the walks: the second lift begins at the copy
+where the first ends, which holds the copy of the middle node. If $\xi$ and
+$\xi'$ are the children, on one side, of pairs $\xi_0 \sim \xi'_0$, take the
+walk of $\xi_0 \sim \xi'_0$: the copies of $\xi_0$ and $\xi'_0$ are related
+pairs, so their children on that side are related.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-low-rank}]
+A connected matching of cycle rank $0$ or $1$ that is not solvable
+violates (H). Conversely, let $\Gamma$ be a matching that is not solvable;
+by Lemma~\ref{frag:lem-cells}, it has a clash or its cell graph has a
+cycle.
+
+If it has a clash, two related nodes $\xi \sim \xi'$ hold two different
+symbols, or a symbol and a pair. Lift the walk $\pi$ of
+Lemma~\ref{frag:lem-walks} into the tree covering at its first instance,
+from the empty walk. The copies and links of the lift form a tree matching,
+in which the copies of $\xi$ and $\xi'$ are related: a clash.
+
+If its cell graph has a cycle, there are pair nodes $\xi_0, \dots,
+\xi_{n-1}$ and children $\xi'_i$ of $\xi_i$ with $\xi'_i \sim \xi_{i+1}$,
+indices taken modulo $n$. Lemma~\ref{frag:lem-walks} gives a walk $\pi_i$
+from the instance of $\xi'_i$, which is that of $\xi_i$, to that of
+$\xi_{i+1}$; then $\pi := \pi_0 \cdots \pi_{n-1}$ is a closed walk at the
+instance $\gamma$ of $\xi_0$. Suppose that $\pi$ lifts to a closed walk,
+from a copy $\tilde\gamma$ of $\gamma$ to itself, in some covering. Its
+copies and links form a connected matching in which the copies satisfy
+$\tilde\xi'_i \sim \tilde\xi_{i+1}$, with the copy $\tilde\xi_0$ of
+$\xi_0$ in $\tilde\gamma$ at both ends: its cell graph has a cycle. Such a
+covering exists. If the reduced form of $\pi$ is empty, the lift of $\pi$
+into the tree covering at $\gamma$ is closed. Otherwise the reduced form is
+$\pi' \pi'' \pi'^{-1}$, where $\pi''$ is nonempty and reduced when read
+cyclically. In the cyclic covering of $\pi''$, lift $\pi'^{-1}$ from the
+copy at which $\pi''$ begins, to a copy $\tilde\gamma$ of $\gamma$; the
+lift of $\pi' \pi'' \pi'^{-1}$ from $\tilde\gamma$ is closed, and so is
+that of $\pi$. Its copies and links form a connected matching whose graph
+lies in that of the cyclic covering, so its cycle rank is $0$ or $1$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Fixed heights}\label{frag:app-fixed}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-fixed-height}]
+(1) One direction is immediate. Conversely, let a matching $\Gamma$ have no
+ground unifier within height $d$. By Lemma~\ref{frag:lem-cells}(2), it has
+a clash, and then the proof of Proposition~\ref{frag:prop-low-rank} gives
+a tree matching with a clash, which has no unifier at all; or its cell
+graph has a walk of $d + 1$ edges from the cell of an argument $\xi$. Then
+there are pair nodes $\xi_0, \dots, \xi_d$, one in each cell of the walk
+but the last, and children $\xi'_i$ of $\xi_i$, with $\xi \sim \xi_0$ and
+$\xi'_i \sim \xi_{i+1}$ for $i < d$. Concatenate the walks that
+Lemma~\ref{frag:lem-walks} gives for these relations, and lift the result
+into the tree covering at its first instance. The copies and links of the
+lift form a tree matching in which the copies satisfy $\tilde\xi \sim
+\tilde\xi_0$ and $\tilde\xi'_i \sim \tilde\xi_{i+1}$. Its cell graph has a
+walk of $d + 1$ edges from the cell of an argument, so by
+Lemma~\ref{frag:lem-cells}(2) it has no ground unifier within height $d$.
+
+(2) Let $\Sym_P$ be the finite set of the symbols that occur in the
+arguments on $R$, with $\nil$, and $\mathcal{G}_d$ the finite set of the
+ground terms of height at most $d$ whose symbols lie in $\Sym_P$. A ground
+unifier within height $d$ remains one when every symbol outside $\Sym_P$ in
+its values is replaced by $\nil$, since the arguments have their symbols in
+$\Sym_P$; so only values in $\mathcal{G}_d$ matter. For an index $j$, let
+$\Theta_j$ be the set of the assignments $\theta$ of values in
+$\mathcal{G}_d$ to the variables of its arguments on $R$ under which these
+arguments have height at most $d$. Consider tree matchings with a
+\emph{root} instance, of an index $j$, and a \emph{reserved} position $r_0$
+of $j$ for a link to a parent, or none. The \emph{summary} of such a tree
+is the set of the assignments in $\Theta_j$ of its root that extend to a
+ground unifier of the whole tree within height $d$. A single instance has
+the summary $\Theta_j$. A root whose children are attached at different
+positions $r \ne r_0$, by links to their reserved positions $r'$, has as
+summary the set of the $\theta \in \Theta_j$ such that, for each child,
+some $\theta'$ in its summary has $t_r[\theta] = t_{r'}[\theta']$: the
+children have their own variables, so these conditions are independent.
+Starting from the single instances and forming these combinations until
+nothing new appears computes the finitely many summaries of all trees, by
+induction on their height, and by (1) $P$ satisfies $\Hd{d}$ exactly when
+none of them is empty.
+
+(3) The test of $\Hd{0}, \Hd{1}, \dots$ succeeds for some $d$ exactly when
+$P$ satisfies $\UH$, and the search through the matchings halts exactly
+when $P$ violates (H). If (H) implies $\UH$ for every finite programme, one
+of them halts on every programme; if some programme satisfies (H) but not
+$\UH$, neither halts on it.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Forced labels}\label{frag:app-forced}
+% ---------------------------------------------------------------------------
+
+Folding certificates rest on a description of the solutions of a matching
+by the labels that its links force at each address. Let $\Gamma$ be a
+matching. A \emph{site} of $\Gamma$ is a triple $(\gamma, r, \omega)$ of
+an instance $\gamma$, a position $r$ of its index and an address $\omega$;
+its \emph{depth} is the length of $\omega$. The \emph{site graph} of
+$\Gamma$ has the sites as vertices and two kinds of edges, its
+\emph{moves}, for every address $\omega$:
+\begin{itemize}
+\item a \emph{link move} joins $(\gamma, r, \omega)$ and $(\gamma', r',
+  \omega)$ when a link of $\Gamma$ joins the occurrences $(\gamma, r)$ and
+  $(\gamma', r')$;
+\item a \emph{sharing move} joins $(\gamma, r, \omega_1\omega)$ and
+  $(\gamma, r', \omega_2\omega)$ when $t_r|_{\omega_1}$ and
+  $t_{r'}|_{\omega_2}$ are one variable and $(r, \omega_1) \ne (r',
+  \omega_2)$.
+\end{itemize}
+A site $(\gamma, r, \omega)$ is \emph{labelled} when $t_r|_\omega$ exists
+and is not a variable; its \emph{label} is $t_r|_\omega$ when it is a
+symbol, and the word pair otherwise. A label is \emph{forced} at a site
+when the site is joined, in the site graph, to a labelled site with that
+label. The proofs below use only that the links are equations between
+the arguments of their occurrences, so they apply to any finite set of
+instances of clauses with such links.
+
+\begin{lemma}[Forced labels]\label{frag:lem-forced}
+A matching $\Gamma$ is solvable exactly when no site has two different
+labels forced at it and the sites at which a label is forced have bounded
+depth. If so, and these depths are at most $n$, then $\Gamma$ has a ground
+unifier under which every argument on $R$ has height at most $n + 1$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $\theta$ be a ground unifier. Give a site $(\gamma, r, \omega)$ the
+value $t_r^\gamma[\theta]|_\omega$, when it exists. Across a move, the
+values of the two sites both exist or both do not, and they are equal: a
+link joins two arguments with one value, and a sharing move joins two
+places of one variable $y_\gamma$, whose values are both
+$y_\gamma[\theta]|_\omega$. A labelled site has a value whose head, a
+symbol or a pair, is its label. So the value of a site at which a label is
+forced exists and has that head; no site has two labels forced at it, and
+their depths are at most the largest height of an argument under
+$\theta$.
+
+Conversely, assume both conditions, with depths at most $n$. First, if a
+label is forced at $(\gamma, r, \omega)$, the label pair is forced at
+$(\gamma, r, \omega')$ for every proper prefix $\omega'$ of $\omega$. This
+holds at a labelled site, whose proper prefixes are pairs of $t_r$. It
+passes across a link move, which applies to prefixes as well. It passes
+across a sharing move from $(\gamma, r', \omega_2\omega)$ to $(\gamma, r,
+\omega_1\omega)$: a proper prefix of $\omega_1\omega$ is either a proper
+prefix of $\omega_1$, a pair of $t_r$ since $t_r|_{\omega_1}$ is a
+variable, or $\omega_1\omega''$ for a proper prefix $\omega''$ of $\omega$,
+joined to $(\gamma, r', \omega_2\omega'')$ by a sharing move.
+
+For each occurrence $(\gamma, r)$, let $\bar t_{\gamma, r}$ be the term
+that holds, at the root and below every address at which pair is forced,
+the label forced at the address if there is one, and $\nil$ otherwise. By
+the previous paragraph and the bound on depths, this is a term of height
+at most $n + 1$; a symbol is never forced at an address below another
+forced address, since the label pair would be forced there too. For a
+variable $y$ of $\gamma$ with a place $\omega_1$ in $t_r$, put
+$y_\gamma[\theta] := \bar t_{\gamma, r}|_{\omega_1}$, which exists since
+the proper prefixes of $\omega_1$ are pairs of $t_r$. This does not depend
+on the place: sharing moves join $(\gamma, r, \omega_1\omega)$ and
+$(\gamma, r', \omega_2\omega)$ for every $\omega$, so the same labels are
+forced below the two places. Give the other variables $\nil$. By induction
+on $t_r$, $t_r^\gamma[\theta] = \bar t_{\gamma, r}$; and link moves force
+the same labels at the same addresses of two linked occurrences, so their
+terms $\bar t$ are equal. So $\theta$ is a ground unifier, within height
+$n + 1$.
+\end{proof}
+
+\begin{lemma}[Paths and runs]\label{frag:lem-paths}
+Let a path of the site graph of a matching $\Gamma$ join a labelled site
+$(\gamma_0, r_0, \omega_0)$ to a site $(\gamma, r, \omega)$. Then $\Gamma$
+realises a run of the address automaton from $((r_0, \omega_0, \frup),
+\frempty)$, in a visit given $\gamma_0$, to a situation $((r, \frempty,
+\cdot), \omega)$, in a visit given $\gamma$. If $(\gamma, r, \omega)$ is
+labelled too and is not $(\gamma_0, r_0, \omega_0)$, then $\Gamma$ also
+realises a run from $((r_0, \omega_0, \frup), \frempty)$ to $((r, \omega,
+\frdown), \frempty)$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Take a shortest such path. Two link moves never follow each other: the
+second would leave the occurrence reached by the first along its only link,
+back to where the first began. Two sharing moves never follow each other
+either. The second would leave $(\gamma, r', \omega_2\omega)$ from a place
+$\omega_3$ of a variable in $t_{r'}$ that is a prefix of $\omega_2\omega$;
+as the places of variables are leaves of $t_{r'}$, $\omega_3 = \omega_2$,
+and the two moves would combine into one sharing move, or cancel. The
+first move is a link move, since a labelled place has no variable place
+among its prefixes, and for the same reason the last move ends at a
+labelled site only if it is a link move. So the path alternates link moves
+and sharing moves, and begins with a link move.
+
+Read it as a run. Start at $((r_0, \omega_0, \frup), \frempty)$ and ascend to
+$((r_0, \frempty, \frup), \omega_0)$. A link move from $(\gamma_1, r_1,
+\omega)$ to $(\gamma_2, r_2, \omega)$ is a crossing from $((r_1, \frempty,
+\frup), \omega)$ to $((r_2, \frempty, \frdown), \omega)$, as linked positions are
+partners. A sharing move from $(\gamma_2, r_2, \omega_1\omega)$ to
+$(\gamma_2, r_3, \omega_2\omega)$ follows such a crossing: descend along
+$\omega_1$ to $((r_2, \omega_1, \frdown), \omega)$, switch to $((r_3,
+\omega_2, \frup), \omega)$ and ascend to $((r_3, \frempty, \frup),
+\omega_2\omega)$. Give each visit the instance of its moves; each crossing
+then follows a link of $\Gamma$. The run ends at $((r, \frempty, \frdown),
+\omega)$ after a link move and at $((r, \frempty, \frup), \omega)$ after a
+sharing move. If $(\gamma, r, \omega)$ is labelled, the last move is a
+link move, and the run continues by descending along $\omega$ to $((r,
+\omega, \frdown), \frempty)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-certificates}]
+Assume first that folding accepts the route of a run (A). By
+Lemma~\ref{frag:lem-folding} a matching $\Gamma$ realises it. If $\Gamma$
+had a ground unifier $\theta$, the first situation, in a visit given
+$\gamma$, would denote $t_r^\gamma[\theta]|_\omega$, whose head is the
+label of $t_r|_\omega$; by Lemma~\ref{frag:lem-pumping}(1), the last
+situation would denote the same term, whose head is the label of
+$t_{r'}|_{\omega'}$, which is different. So $\Gamma$ is not solvable. A
+run (B), from $((r, \omega, \cdot), \frempty)$ to $((r, \omega, \cdot),
+\zeta)$ with $\zeta$ nonempty, is realised by a matching that gives its
+first and last visits one instance $\gamma$; under a ground unifier its
+first situation would denote $t_r^\gamma[\theta]|_\omega$, and by
+Lemma~\ref{frag:lem-pumping}(1) the last one would denote the same term,
+as its proper subterm $t_r^\gamma[\theta]|_{\omega\zeta}$, which is
+impossible.
+
+Conversely, let $\Gamma$ be a matching that is not solvable. By
+Lemma~\ref{frag:lem-forced}, either some site has two different labels
+forced at it, or the sites at which a label is forced have unbounded
+depth. In the first case, two labelled sites with different labels are
+joined by a path, and Lemma~\ref{frag:lem-paths} gives a run between them
+that $\Gamma$ realises; by Lemma~\ref{frag:lem-folding}, folding accepts
+its route, and it is a run (A). In the second case, as there are finitely
+many labelled sites, one of them is joined to sites of every depth. Let
+$n_\Gamma$ be the number of triples of an instance of $\Gamma$, a place of
+its index and a direction, and take a site of depth at least $n_\Gamma$
+joined to that labelled site. Lemma~\ref{frag:lem-paths} gives a run that
+$\Gamma$ realises, from the stack $\frempty$ to a stack of length at least
+$n_\Gamma$; give each of its situations, as a \emph{concrete state}, the
+instance of its visit with its state. The argument of
+Lemma~\ref{frag:lem-pumping}(3), with the $n_\Gamma$ concrete states in
+place of the $2\size{P}$ states, gives two situations with one concrete
+state between which the run goes from a stack $\omega'$ to a stack
+$\zeta\omega'$, with $\zeta$ nonempty, without popping $\omega'$. The same
+transitions form a closed run from $\frempty$ to $\zeta$, and $\Gamma$
+realises it with its first and last visits given one instance; by
+Lemma~\ref{frag:lem-folding}, folding accepts its route when these visits
+are required to share an instance. It is a run (B).
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Linear arguments: rows 2 and 4}\label{frag:app-linear}
+% ---------------------------------------------------------------------------
+
+Let every argument on $R$ be linear. Then the address automaton has no
+internal switch, since an internal switch joins two places of one variable
+in one argument; so Lemma~\ref{frag:lem-pumping}(2) and (3) apply to all
+its runs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 4]
+Assume (H) and let $\Gamma$ be a matching; it is solvable. Let a label be
+forced at a site $(\gamma, r, \omega)$. By Lemma~\ref{frag:lem-paths},
+$\Gamma$ realises a run from a situation with the stack $\frempty$ to the
+situation $((r, \frempty, \cdot), \omega)$. If $\omega$ had length at least
+$2\size{P}$, Lemma~\ref{frag:lem-pumping}(3) would contradict (H). So these
+sites have depth less than $2\size{P}$, and by Lemma~\ref{frag:lem-forced}
+the matching $\Gamma$ has a ground unifier within height $2\size{P}$. So
+(H) implies $\Hd{2\size{P}}$, and the converse holds by definition.
+
+To decide (H), search, from each situation $((r, \omega, \frup), \frempty)$
+at a place $(r, \omega)$ that is not a variable, for:
+\begin{enumerate}
+\item[(a)] a situation whose stack has length $2\size{P}$;
+\item[(b)] a situation $((r', \omega', \frdown), \frempty)$ whose place is not
+  a variable and has a different label.
+\end{enumerate}
+If (a) is found, (H) fails by Lemma~\ref{frag:lem-pumping}(3). If (b) is
+found, a path matching realises the run, by
+Lemma~\ref{frag:lem-pumping}(2), and as in the proof of
+Proposition~\ref{frag:prop-certificates} it is not solvable. Conversely,
+if (H) fails, some matching is not solvable, and by
+Lemma~\ref{frag:lem-forced} it forces two different labels at one site,
+which gives (b) by Lemma~\ref{frag:lem-paths}, or it forces labels at sites
+of unbounded depth, which gives a run from the stack $\frempty$ to longer
+and longer stacks, and so (a), as the length of the stack changes by at
+most one at each transition. The address automaton is a pushdown system
+with $2\size{P}$ control states and the stack alphabet $\{1, 2\}$, and (a)
+and (b) ask whether a given situation reaches a regular set of
+situations. The set of the situations that reach a regular set is
+regular, and an automaton for it is computed in time polynomial in the
+sizes of the system and of an automaton for the set
+\cite[Theorem~2.1 and the remark after it]{BouajjaniEsparzaMaler1997}. The
+states, the transitions and the starting situations are polynomial in
+number, and partners are found by unification in polynomial time; so (H)
+is decided in polynomial time.
+\end{proof}
+
+Row 2 is a case of row 4: an argument $\sy a_1(\cdots \sy a_n(y))$ has one
+occurrence of its variable, and a ground argument none.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Rows 1 and 3: flat equations}\label{frag:app-flat}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 1]
+Every link of a matching asks $y \eqd y'$, $y \eqd g$ or $g \eqd g'$, for
+variables $y, y'$ of instances and ground arguments $g, g'$, and two linked
+ground arguments are equal, as their positions are partners. Such a set of
+equations is solvable exactly when no chain of equations joins two
+different ground terms; then each variable takes the ground term of its
+chain, or $\nil$, and every argument has height at most $h$. So (H) implies
+$\Hd{h}$.
+
+Let the graph $G_1$ have the vertices $(r, 0)$ and $(r, 1)$ for the
+positions $r$, an edge from $(r, 0)$ to $(r', 1)$ when $r \dual r'$, and an
+edge from $(r, 1)$ to $(r', 0)$ when $r \ne r'$ are positions of one index
+whose arguments are one variable. Then (H) fails exactly when some $(r, 0)$
+with a ground argument $g$ reaches some $(r', 1)$ with a ground argument
+other than $g$. Such a path, taken shortest, gives a matching that is a
+path: one fresh instance for each edge between positions of one index, and
+one at each end; its links are disjoint, and its equations join the two
+ground terms. Conversely, in a matching that is not solvable, take a
+shortest chain of equations between two different ground terms; at each of
+its variables, the two links used meet different occurrences of one
+instance, of two different positions, so the chain projects to such a path
+in $G_1$. A search from each vertex with a ground argument takes
+$O(\lvert\pos\rvert^2)$ operations once equal ground terms are identified,
+and $O(\lvert\pos\rvert^3)$ in all.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 3]
+Decomposing the equation of a link at the pairs of both sides leaves, by
+the condition of row 3, equations between two variables or between a
+variable and a ground subterm of an argument, together with equations
+between equal ground terms; for a link between two occurrences of one
+instance, the variables of the two sides are then identified, which keeps
+the decomposition valid. As for row 1, a matching is solvable exactly when
+no chain of these equations joins two different ground terms, and then
+each variable takes a ground term of height at most $h$, or $\nil$; every
+argument then has height at most $2h$, as its variables lie at depth at
+most $h$. So (H) implies $\Hd{2h}$. A matching that is not solvable has
+two different ground terms in one cell, and decomposing them down to
+their first difference gives a clash; so by
+Proposition~\ref{frag:prop-low-rank} some tree matching is not solvable.
+
+To decide (H) on trees, summarise a tree matching with a root of index $j$
+and a reserved position, as in the proof of
+Proposition~\ref{frag:prop-fixed-height}(2), by the partition that its
+equations induce on the variables of the root's arguments together with
+the finitely many ground terms of these equations, or by a failure when
+they join two different ground terms. A child attached at a free position
+adds its summary, on fresh variables, and the equations of its link; the
+partition of the union is restricted again to the root's variables and
+the ground terms. There are at most exponentially many summaries, each
+computed in polynomial time, so the saturation runs in exponential time,
+and (H) holds exactly when it reaches no failure. When the arguments are
+also linear, row 4 applies and gives polynomial time.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Row 5: pure terms}\label{frag:app-factor}
+% ---------------------------------------------------------------------------
+
+A term is \emph{pure} when its leaves are all one variable $y$, and a
+\emph{one-variable term} when $y$ is its only variable and occurs in it at
+least once; pure terms are one-variable terms. For one-variable terms $t$
+and $t'$, write $t t' := t[t'/y]$; this product is associative, with unit
+$y$, and $\size{t t'} > \size{t'}$ unless $t = y$, as $t'$ then sits
+strictly inside $t t'$. If $t t'$ is pure, so are $t$ and $t'$, since
+their leaves other than the copies of $y$ in $t$ are leaves of $t t'$; and
+for pure terms heights add, $\hgt(t t') = \hgt(t) + \hgt(t')$, since
+every leaf of $t$ is $y$. A one-variable term other than $y$ is
+\emph{irreducible} when it is not the product of two one-variable terms
+other than $y$; for a pure term this says that it is not the product of
+two pure terms other than $y$. A ground term $g$ is a \emph{tail} when $g
+= t[g'/y]$, for a pure $t$ and a ground $g'$, only with $t = y$. A symbol
+is a tail.
+
+\begin{lemma}[Right factors]\label{frag:lem-right-factors}
+Let $t[g/y] = t'[g'/y]$, with $\size{g} \le \size{g'}$, where either $t$
+and $t'$ are pure and $g$ and $g'$ ground, or $t$, $t'$, $g$ and $g'$ are
+one-variable terms.
+Then $g' = \varphi[g/y]$ and $t = t' \varphi$ for a subterm $\varphi$ of
+$t$ that contains $y$, so pure when $t$ is. For a fixed $g$ of either kind,
+$\varphi \mapsto \varphi[g/y]$ is injective on the terms $\varphi$ of the
+kind of $t$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Write $\bar g := t[g/y]$ for the common term. The copies of $g$ in $\bar g$
+sit at the places of $y$ in $t$, and those of $g'$ at the places of $y$ in
+$t'$. Let $\omega$ be a place of $y$ in $t'$. In the first case the places
+of $y$ in $t$ meet every path from the root of $\bar g$ to a leaf, since
+$t$ is pure; in the second, the copy of $g'$ at $\omega$ holds a variable,
+which lies in a copy of $g$. Either way $\omega$ is comparable with a place
+$\omega'$ of $y$ in $t$. If $\omega$ extended $\omega'$ strictly, $g' =
+\bar g|_\omega$ would be a proper subterm of $g = \bar g|_{\omega'}$,
+against $\size{g} \le \size{g'}$. So $\omega$ is a prefix of a place of
+$y$ in $t$, hence an address of $t$, and $g' = \bar g|_\omega$ is
+$\varphi_\omega[g/y]$ for the subterm $\varphi_\omega := t|_\omega$, which
+contains $y$; it is of the kind of $t$, pure in the first case and with
+the one variable $y$ in the second.
+
+For injectivity, write $\varphi[g]$ for $\varphi[g/y]$, let $\varphi[g] =
+\varphi'[g]$ for two terms of the kind of $t$, and compare $\varphi$ and
+$\varphi'$ from the root down. Where one of them is $y$, so is the other:
+a term with $y$ other than $y$ becomes larger than $g$ under the
+substitution, and a ground part, which occurs only in the second case,
+stays without variables, while $g$ then has one. Where one of them is
+ground, so is the other, by the same reasons, and the two parts are
+equal. Where both are pairs, their sides are compared in the same way. So
+$\varphi = \varphi'$, and $\varphi_\omega$ does not depend on $\omega$;
+call it $\varphi$. Then
+$\bar g = t'[\varphi[g]] = (t' \varphi)[g]$ and $\bar g = t[g]$, and
+injectivity gives $t = t' \varphi$.
+\end{proof}
+
+So one-variable terms factor uniquely, and the factors of a pure term are
+pure. A one-variable term other than $y$ is a product of irreducible ones,
+by induction on its size, as both factors of a product of one-variable
+terms other than $y$ are smaller. If
+$\varphi_1 \cdots \varphi_n = \varphi'_1 \cdots \varphi'_{n'}$ with
+irreducible factors and $\size{\varphi_n} \le \size{\varphi'_{n'}}$,
+Lemma~\ref{frag:lem-right-factors} gives $\varphi'_{n'} = \chi \varphi_n$,
+so $\chi = y$ and $\varphi'_{n'} = \varphi_n$, and then $\varphi_1 \cdots
+\varphi_{n-1} = \varphi'_1 \cdots \varphi'_{n'-1}$; by induction the
+factorisations agree. Every ground term $g$ is $\varphi_1 \cdots
+\varphi_n[g_0/y]$ for irreducible $\varphi_i$ and a tail $g_0$: take $g_0$
+of least size with $g = t[g_0/y]$ for a pure $t$, which is a tail, and
+factor $t$. Both are unique: if $t[g_0] = t'[g'_0]$ for tails with
+$\size{g_0} \le \size{g'_0}$, the lemma gives $g'_0 = \varphi[g_0]$, so
+$\varphi = y$, $g'_0 = g_0$ and then $t = t'$. Factors are found in
+polynomial time: a pure term $t'$ is a right factor of $t$, that is $t =
+t'' t'$ for a pure $t''$, exactly when every path from the root of $t$ to
+a leaf meets a copy of $t'$, the copies being taken from the root down;
+replacing them by $y$ then gives $t''$. The smallest right factor other
+than $y$ is irreducible, and the same test, with ground terms, finds
+tails.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 5]
+Let $\Phi$ be the finite set of the irreducible factors of the pure
+arguments on $R$ and of the ground ones. Choose symbols that do not occur
+in $P$, one $\sy a_\varphi$ for each $\varphi \in \Phi$ and one $\sy
+c_{g_0}$ for each tail $g_0$ of a ground argument, all different. The
+\emph{letter programme} $P'$ replaces each pure argument $\varphi_1 \cdots
+\varphi_n$ on $R$, in its variable $y$, by $\sy a_{\varphi_1}(\cdots \sy
+a_{\varphi_n}(y))$, and each ground argument $\varphi_1 \cdots
+\varphi_n[g_0/y]$ by $\sy a_{\varphi_1}(\cdots \sy a_{\varphi_n}(\sy
+c_{g_0}))$. It has the indices and positions of $P$, and its arguments are
+those of row 2.
+
+A finite set of equations between arguments of instances is solvable in
+$P$ exactly when the corresponding set is solvable in $P'$; in particular
+the two programmes have the same partners and the same matchings, with the
+same solvable ones. Given a ground unifier for $P$, factor each value as a
+word of irreducible terms applied to a tail, and send it to the term of
+$P'$ that spells the same word in letters $\sy a_\varphi$, followed by $\sy
+c_{g_0}$ for its tail $g_0$, using further new symbols, all different, for
+the irreducible terms outside $\Phi$ and the tails that are not those of
+ground arguments. An equation of $P$ holds exactly when the words and the
+tails of its two sides agree, by unique factorisation, and so does the
+corresponding equation of $P'$. Conversely, given a ground unifier for
+$P'$, read each value as a word of letters $\sy a_\varphi$ followed by a
+term not of the form $(\sy a_\varphi, t)$; send it to the product of the
+irreducible terms $\varphi$ of the word, applied to $g_0$ if the rest is
+$\sy c_{g_0}$, and to a new symbol otherwise, one for each different rest.
+Again the equations correspond.
+
+Every argument of $P'$ has at most $h$ letters, since each irreducible
+term has height at least $1$ and heights add; so $\size{P'} \le
+\lvert\pos\rvert(2h + 1)$. Assume (H) for $P$, hence for $P'$. By row 4
+each matching has a ground unifier for $P'$ under which every argument has
+height at most $2\size{P'}$, so has at most $2\size{P'}$ letters. Its image
+for $P$ gives each argument a value that is a product of at most
+$2\size{P'}$ irreducible terms of $\Phi$, each of height at most $h$,
+applied to a tail of height at most $h$ or to a symbol; its height is at
+most $(2\size{P'} + 1) h \le h(2\lvert\pos\rvert(2h + 1) + 1)$. The
+factorisations, $P'$ and the decision of row 4 take polynomial time.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Row 6: one variable}\label{frag:app-onevar}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 6]
+The one-variable terms form a monoid under the product $t t' :=
+t[t'/y]$ of Appendix~\ref{frag:app-factor}, and they factor uniquely into
+irreducible ones, as shown there after
+Lemma~\ref{frag:lem-right-factors}. Each such term is
+injective on ground terms and increases their size, unless it is $y$.
+
+\emph{Links.} Let $t_r$ and $t_{r'}$ be one-variable terms, in $y$ and
+$y'$ after renaming apart. A most general unifier of $t_r \eqd t_{r'}$
+either binds one variable to a one-variable term $t$ in the other, and
+then the solutions are exactly those of $y = t[y'/y]$, or of $y' = t$,
+with $t$ in $y$; or it binds both to ground terms, and then this is the
+only solution, since $t_r$ and $t_{r'}$ are injective. Call the link
+\emph{free} in the first case and \emph{fixed} in the second; a link
+between a one-variable argument and a ground one also fixes its variable,
+and a link between two ground arguments imposes nothing. Let $\Phi$ be the
+finite set of the irreducible factors of the terms $t$ of free links. Two
+different letters $\varphi \ne \varphi'$ of $\Phi$ have no common value
+$\varphi[g] = \varphi'[g']$ with $g$ not ground, which would make one a
+left factor of the other; so they have at most one common ground value.
+Let $m_6 \ge 1$ bound the sizes of these common values and of the values
+that fixed links give, and let $h_6 \ge h$ bound the heights of the
+letters of $\Phi$.
+
+\emph{Levels.} Call a ground term \emph{low} when its size is at most
+$m_6$, and \emph{high} otherwise. A high term $g$ has at most one
+\emph{predecessor}, a term $g'$ with $g = \varphi[g']$ for some $\varphi
+\in \Phi$: two different letters would have a common value of size more
+than $m_6$, and one letter is injective. Removing predecessors from a high
+term ends, as sizes decrease, at a low term or at a high term without
+predecessor, its \emph{base}; so $g = \varphi_1 \cdots \varphi_n[g_0]$ for
+a unique word $\varphi_1 \cdots \varphi_n$ and base $g_0$, and $n$ is the
+\emph{level} of $g$.
+
+\emph{Pumping.} The \emph{letter automaton} has the states $(r, 0)$ and
+$(r, 1)$, for the positions $r$ whose argument has a variable, and one
+further state for each letter of each term $t$ of a free link between
+two positions. A crossing from $(r, 0)$ to $(r', 1)$ passes through the
+states of the free link of $r$ and $r'$, adding or removing the letters of
+its term $t$ one at a time, at the front of a word of letters; a switch
+goes from $(r, 1)$ to $(r', 0)$ for different positions $r \ne r'$ of one
+index with one variable. Let $n_6$ be the number of states. If a closed
+run of this automaton never removes a letter of the word it starts with,
+and ends with a longer word, then (H) fails: one fresh instance for each
+switch, linked along the crossings and closed, gives a matching whose
+graph is a cycle, in which removed letters cancel added ones by
+injectivity, so that a value $g$ would equal $\varphi_1 \cdots
+\varphi_n[g]$ with $n \ge 1$, which is larger.
+
+Let $\Gamma$ be solvable, with a ground unifier, and assume (H). In the
+graph whose vertices are the variables of the instances of $\Gamma$ and
+whose edges are its free links, a path without repeated vertices meets
+each variable through two links at different occurrences, of different
+positions, so it projects to a run of the letter automaton, each free link
+subdivided into one transition per letter. Along a stretch of such a path
+whose values are all high, each transition changes the level by one,
+keeping the base, and the level never rises by more than $n_6$ above its
+start: by the argument of Lemma~\ref{frag:lem-pumping}(3), a larger rise
+gives two moments with one state between which the run adds a nonempty
+word without removing any letter below it, which the previous paragraph
+excludes.
+
+\emph{Shortening.} In a component of this graph with a low value, every
+high value is reached from a low one by a path whose last stretch is high
+and begins at level $1$, with the low value as its base; so it is the
+product of at most $n_6 + 1$ letters applied to a low term, and has height
+at most $m_6 + (n_6 + 1) h_6$. In a component without a low value, all
+values have one base; let $n_0$ be the least level. Every level is at most
+$n_0 + n_6$, and every word ends with the word of a value of level $n_0$,
+as the levels along a path never fall below $n_0$. Removing this common
+end from every word and replacing the common base by $\nil$ keeps every
+free link and changes no fixed value, as fixed values are low; the new
+values have height at most $n_6 h_6$. Variables on no free link keep their
+fixed value or take $\nil$. So every matching has a ground unifier under
+which the arguments have height at most $d_6(P) := m_6 + (n_6 + 2) h_6$,
+and (H) implies $\Hd{d_6(P)}$, which is decided by
+Proposition~\ref{frag:prop-fixed-height}(2).
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Rows 7 and 8: marked contexts}\label{frag:app-rounds}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 7]
+For each pair of partners $(r, r')$, the chosen unifier of $t_r \eqd
+t_{r'}$, read on the variables of a link, is equivalent to the equation of
+the link, also when the link joins two occurrences of one instance and the
+variables of its two sides are identified. Two idempotent most general
+unifiers in solved form differ by a renaming of variables, which keeps
+ground terms ground and pure terms pure; so the condition of row 7 does
+not depend on the choice. The bindings are \emph{fixed},
+$y = g$ with $g$ ground, or \emph{free}, $y = t$ with $t$ a pure term in a
+variable $y'$. Every solution satisfies $\hgt(y) = \hgt(y') + \hgt(t)$
+along a free binding, since every leaf of $t$ is $y'$. Let $n_{rr'}$ be the
+number of free bindings of the pair, $\eta_7$ the largest sum of the
+heights of the terms $t$ of the free bindings of one pair, and $h_7$ the
+largest height of a ground term $g$ of a fixed binding.
+
+Take the marking scheme whose local vertices are the variables of the
+arguments on $R$ of an index, with no local edges, and whose link edges,
+on a pair $(r, r')$, are its free bindings, each allowed in both
+directions, with the gain $\hgt(t)$ from $y'$ to $y$ and $-\hgt(t)$ back;
+both ends may lie on one side of the link. In a matching, consider the
+graph whose vertices are the variables of its instances and whose edges
+are the free bindings of its links. A path without repeated vertices in
+this graph is a marking with one source and one sink, whose gain, in every
+solution, is the height of the value at its sink minus that at its
+source. Its links, followed along the path in the tree covering, give a
+tree matching with the same marked path: a binding between two variables
+of one side stays in one copy, and the lift visits no vertex twice, as
+its projection does not. Under (H), every matching $\Gamma^\circ$ of
+Lemma~\ref{frag:lem-marked} is solvable, and its chosen edges form closed
+walks, along which the heights of a solution return to their start; so
+its gain is $0$. By Lemma~\ref{frag:lem-marked}(4), the path has the gain
+of a marked tree matching with at most $1 + \delta + \dots +
+\delta^{n_7}$ instances, where $n_7 := 4\sum_{(r, r')} 3^{n_{rr'}}$ bounds the number of
+profiles, as a record chooses for each free binding of its pair whether it
+is chosen and in which direction. Each instance other than the root
+contributes at most $\eta_7$, through the link to its parent, so the gain
+of the path is at most $\Delta_7 := \eta_7 (1 + \delta + \dots +
+\delta^{n_7})$ in absolute value.
+
+Now let $\Gamma$ be solvable, with a ground unifier. In a component of the
+graph of free bindings with a variable that a fixed binding fixes, a path
+from that variable bounds every height by $h_7 + \Delta_7$. In a component
+without one, factor each value as a word of irreducible pure terms applied
+to a tail (Section~\ref{frag:app-factor}); along a free binding $y = t$,
+the word of $y$ is that of $t$ followed by that of $y'$, and the tails
+agree. Let a vertex have a word of least length. Its word ends every word
+of the component: along a path from it, each step adds the word of a term
+$t$ in front or removes it, and no word is shorter. Remove this common end
+from every word and replace the common tail by $\nil$. Every free binding
+still holds, and each value now has, as its height, its height minus that
+of the chosen vertex, which is the gain of a path, at most $\Delta_7$.
+Variables on no free binding keep their fixed value, or take $\nil$. So
+every argument has height at most $d_7(P) := h + h_7 + \Delta_7$, (H)
+implies $\Hd{d_7(P)}$, and this is decided by
+Proposition~\ref{frag:prop-fixed-height}(2).
+\end{proof}
+
+For row 8, rounds are read on addresses of bounded length. Let $\Gamma$ be
+a matching and $k \ge 0$. Its \emph{$k$-graph} has the vertices $(\xi,
+\omega)$, for nodes $\xi$ and addresses $\omega$ of length at most $k$,
+and edges joining $(\xi_1, \omega)$ and $(\xi_2, \omega)$ for the
+arguments $\xi_1, \xi_2$ of the occurrences of each link, and $(\xi',
+\omega)$ and $(\xi, \iota\omega)$ for each pair node $\xi$ with the child
+$\xi'$ on the side $\iota \in \{1, 2\}$, when $\omega$ has length less than
+$k$. Under a ground unifier the vertex $(\xi, \omega)$ has the value
+$\xi[\theta]|_\omega$, when it exists, and along every edge the values of
+the two ends both exist or both do not, and are equal.
+
+\begin{lemma}[Rounds as stacks]\label{frag:lem-stack-rounds}
+Two nodes satisfy $\xi \equiv_k \xi'$ exactly when $(\xi, \frempty)$ and
+$(\xi', \frempty)$ are joined in the $k$-graph.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For $k = 0$, both sides are generated by the links. Let the claim hold for
+$k$. If two pair nodes are joined from $(\cdot, \frempty)$ in the
+$k$-graph, their children $\xi$ and $\xi'$ on the side $\iota$ are joined
+in the $(k+1)$-graph: climb from $(\xi, \frempty)$ to the parent at
+$\iota$, follow the path with $\iota$ at the end of every address, and
+descend to $(\xi', \frempty)$. As links give edges too, $\equiv_{k+1}$
+relates only nodes joined in the $(k+1)$-graph. Conversely, a path of the
+$(k+1)$-graph between vertices at $\frempty$ splits into link edges at
+$\frempty$ and excursions that climb from a child to its parent, at an
+address $\iota$, and return to $\frempty$; edges change addresses only at
+the front, so the letter $\iota$ stays at the end of the address
+meanwhile, and the excursion returns by descending at that letter.
+Dropping it leaves a path of the $k$-graph between the two parents, which
+are therefore related by $\equiv_k$, so that their children are related by
+$\equiv_{k+1}$.
+\end{proof}
+
+If $P$ is stable after $k$ rounds, then $\equiv_k$ is $\sim$ on every
+matching $\Gamma$. Stability gives $\equiv_{k'} = \equiv_k$ on every tree
+matching for every $k' \ge k$, by induction on $k'$. Two related nodes of
+$\Gamma$ are joined in the $k'$-graph for some $k'$; lifting that path into
+the tree covering, as in Lemma~\ref{frag:lem-walks}, joins their copies in
+a tree matching, where they are therefore related by $\equiv_k$, and the
+path of the $k$-graph that joins them there projects back to $\Gamma$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 8]
+Add to the $k$-graph a \emph{strict} edge, directed and of gain $1$, from
+$(\xi, \frempty)$ to $(\xi', \frempty)$ for each pair node $\xi$ and child
+$\xi'$; the other edges have gain $0$. Under a ground unifier a strict edge
+passes from a value to its child, so along a walk the value at the end is
+the subterm of the value at the start at an address whose length is the
+gain of the walk; so no closed walk has positive gain in a solvable
+matching. Let $\Gamma$ be solvable, with $\equiv_k = \sim$. By
+Lemma~\ref{frag:lem-cells}(2) the least height within which $\Gamma$ has a
+ground unifier is the largest number of edges of a walk in the cell graph
+from the cell of an argument, and by Lemma~\ref{frag:lem-stack-rounds}
+such a walk gives a walk in the $k$-graph with strict edges, from $(\xi,
+\frempty)$ for an argument $\xi$, whose gain is its number of edges.
+Deleting its closed parts, which have gain $0$, leaves a path without
+repeated vertices and with the same gain; lift it into a tree matching,
+as above.
+
+Take the marking scheme whose local vertices for an index are the pairs
+$(\xi, \omega)$ of a node of its arguments on $R$ and an address of length
+at most $k$; whose local edges are the child edges, allowed in both
+directions with gain $0$, and the strict edges; and whose link edges, on a
+pair of partners, join their two arguments at each address of length at
+most $k$, allowed in both directions with gain $0$. The path is a marking
+with one source and one sink, and all gains are nonnegative. Under (H),
+each $\Gamma^\circ$ of Lemma~\ref{frag:lem-marked} is solvable, and its
+chosen edges form closed walks, which have gain $0$; so its gain is $0$. By
+Lemma~\ref{frag:lem-marked}(4), the gain of the path is at most $d_8(P, k)
+:= \eta_8 (1 + \delta + \dots + \delta^{n_8})$, where $\eta_8$ is twice the largest
+number of pair nodes in the arguments on $R$ of one index, which bounds
+the strict edges of an instance, and $n_8 := 4\lvert\pos\rvert^2\,
+3^{2^{k+1}-1}$ bounds the number of profiles, as a record chooses one of
+three options for each of the $2^{k+1} - 1$ addresses of length at most
+$k$. So, if $P$ is stable after $k$ rounds, (H) implies $\Hd{d_8(P, k)}$,
+which is decided by Proposition~\ref{frag:prop-fixed-height}(2).
+
+Whether $P$ is stable after $k$ rounds is decidable. Encode a tree matching
+as a finite tree whose nodes carry the index of an instance, the position
+that links it to its parent and the positions at which its children are
+linked, with at most $\delta$ children; that it is a matching is a
+condition on the labels of neighbouring nodes. For each pair of a node
+$\xi$ of an index and an address $\omega$ of length at most $k + 1$, a set
+of tree nodes tells which copies of $(\xi, \omega)$ a path reaches;
+reachability in the $k$-graph and in the $(k+1)$-graph is then expressed
+in monadic second-order logic, as membership in every family of such sets
+that contains the start and is closed under the edges. So some tree
+matching has $\xi \equiv_{k+1} \xi'$ but not $\xi \equiv_k \xi'$ exactly
+when a sentence of monadic second-order logic has a finite tree model,
+which is decidable \cite{ThatcherWright1968,Doner1970}.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Row 9: the same variables}\label{frag:app-tables}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 9]
+\emph{Transfers.} For two different positions $r, r'$ on $R$ of one index,
+the \emph{transfer} from $r$ to $r'$ has an \emph{entry} for each leaf of
+$t_{r'}$: for a symbol $\sy c$ at the address $\omega'$, the entry
+$\omega' \mapsto \sy c$; for a variable at $\omega'$, the entry $\omega'
+\mapsto \omega$ for one chosen place $\omega$ of the same variable in
+$t_r$, which exists since the two arguments have the same variables. In
+any instance, under any ground unifier, the value of $t_{r'}$ at
+$\omega'$ is $\sy c$, or the value of $t_r$ at $\omega$; so the transfer
+computes the value at $r'$ from the value at $r$. A link has the transfer
+with the one entry $\frempty \mapsto \frempty$. Transfers compose along a
+sequence of positions in which each step is a link or a turn between two
+positions of one index. Let $\omega_2 \mapsto \omega_1$ be an entry of the
+later transfer and $\omega_3 \mapsto x$ one of the earlier, with $x$ an
+address or a symbol. If $\omega_1 = \omega_3\zeta$, they give the entry
+$\omega_2 \mapsto x\zeta$ when $x$ is an address, $\omega_2 \mapsto x$
+when $x$ is a symbol and $\zeta = \frempty$, and when $x$ is a symbol and
+$\zeta \ne \frempty$ the sequence asks for a subterm of a symbol and has
+no solution. If $\omega_3 = \omega_1\zeta$ with $\zeta \ne \frempty$, they
+give the entry $\omega_2\zeta \mapsto x$. Symbol entries of the later
+transfer are kept. The output addresses of the entries of a composite
+form the leaves of a binary tree, and in every solution of a matching
+that realises the sequence the composite computes the value at its last
+position from the value at its first.
+
+\emph{Bounded transfers.} Assume that every matching whose graph is a
+cycle is solvable, and let $\omega' \mapsto \omega$ be an entry of the
+composite transfer of a sequence from $r_0$ to $r_m$ that alternates links
+and turns. The entry is read by
+a run of the address automaton without internal switches, from $((r_0,
+\frempty, \cdot), \omega)$ to $((r_m, \frempty, \cdot), \omega')$: a turn
+entry descends to its chosen place, switches by an external switch, and
+ascends; a link is a crossing; and composition concatenates the runs,
+appending $\zeta$ to the stacks of one of them. By induction on the
+composition, this run reaches the empty stack: the run of a turn entry
+does, at its switch, that of a link is a crossing at the empty stack, and
+each composite contains the run of one of its two entries unchanged. From that situation to the end the stack grows to
+$\omega'$, so $\omega'$ is shorter than $2\size{P}$ by
+Lemma~\ref{frag:lem-pumping}(3). The run read backwards, with $\frdown$
+and $\frup$ exchanged, is again a run without internal switches: a
+descent becomes an ascent, a crossing a crossing and a switch a switch. So
+$\omega$ is shorter than $2\size{P}$ too. A symbol entry $\omega' \mapsto
+\sy c$ is read by a run from the place of its symbol, with the empty
+stack, so $\omega'$ is shorter than $2\size{P}$. Hence the composite
+transfers of solvable alternating sequences lie in a finite set
+$\mathcal{T}$: their
+addresses have length less than $2\size{P}$, and their symbols occur in
+$P$.
+
+\emph{Compression.} Let $\Gamma$ be a connected matching. Choose an
+occurrence, and for every occurrence a shortest route to it, through links
+and turns between different occurrences of one instance; shortest routes
+alternate the two, as an occurrence has at most one link and two turns in
+a row can be replaced by one. Let $\psi$ be the composite transfer of the
+route to each occurrence, and introduce a variable $y_0$ for the value at
+the chosen occurrence, a variable $y_\psi$ for each transfer $\psi$ used,
+and the equations: $y_0 = \kappa_\omega(y')$, with a fresh $y'$, for each
+entry of $\psi$ that reads $\omega$, so that $y_0$ has a subterm $y'$ at
+$\omega$; $y_\psi$ equal to the term whose leaves are the output
+addresses of $\psi$, holding at each the $y'$ of its entry or its symbol;
+for each different pair of an index and the transfers at its positions,
+one copy of the variables of the index, with each of its arguments on $R$
+equal to the $y_\psi$ of its position; and, for each link, the equation
+between the $y_\psi$ of its two occurrences. These equations are solvable
+exactly when $\Gamma$ is, with the same values of the arguments. A ground
+unifier of $\Gamma$ gives $y_0$ and the $y_\psi$, as transfers compute
+values, and each copy the values of one instance with that index and
+those transfers. Conversely, a solution of the equations gives every
+instance the values of its copy, under which its arguments are the
+$y_\psi$ of its occurrences, and the equations of the links hold. The
+proof of Lemma~\ref{frag:lem-cells} applies to any finite set of
+equations between terms. If every matching whose graph is a cycle is
+solvable, the equations of all the solvable matchings belong to one
+finite set, fixed once with one name for each transfer of $\mathcal{T}$,
+entry, and pair of an index and transfers. Let $d_9(P)$ be one more than
+the number of nodes of this set of equations. A solvable subset has a
+ground unifier under which every term has height less than $d_9(P)$, by
+Lemma~\ref{frag:lem-cells}(2), since its cell graph has fewer cells than
+nodes. So every solvable matching, taken component by component, has a
+ground unifier within height $d_9(P)$; (H) implies $\Hd{d_9(P)}$, which is
+decided by Proposition~\ref{frag:prop-fixed-height}(2).
+\end{proof}
+
+\paragraph{Thompson's group $V$.} Row 9 contains the programmes in which,
+in each index with two or more positions on $R$, the arguments on $R$
+have the same leaves, variables and symbols, counted with multiplicity.
+There, numbering the leaves consistently across the positions of an index
+makes each turn from one position to another a bijection between the leaf
+addresses of two binary trees, that is, an element of Thompson's group
+$V$, acting on infinite words over $\{1, 2\}$ by replacing prefixes; a walk through
+turns and links gives a product in $V$. If every matching whose graph is
+a cycle is solvable, the product $g$ along a closed walk is realised by a
+solvable matching, and it carries the leaf addresses of the value at the
+start, a finite ground term, back to themselves; some power of $g$ fixes
+each of them, so $g$ has finite order. The products of the closed walks
+at one position, in a part of the graph of positions in which any two are
+joined both ways, form a group: the inverse of an element of finite order
+is one of its powers. This group is finitely generated, by one element
+for each turn and link of the part, and its elements have finite order.
+R\"over proved that the groups $G_{n,r}$ are torsion locally finite
+\cite[Theorem~3, p.~310]{Rover1999}, and $V$ is $G_{2,1}$
+\cite[p.~284]{Rover1999}; so this group is finite, and the products along
+all walks lie in a finite set. This is the finiteness that the proof of
+row 9 obtains directly, from address pumping; that proof does not use
+R\"over's theorem.
+
+\begin{proof}[Proof of the last sentence of Theorem~\ref{thm:fragments}]
+Rows 1, 2, 4, 5, 6 and 9 are conditions on the arguments, checked by
+reading them; rows 3 and 7 ask for a decomposition and for a most general
+unifier of each pair of partners, both computed by unification. Stability
+after $k$ rounds is decided in the proof of row 8.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Reductions}\label{frag:app-contraction}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-contraction}]
+(1) Let the graph $G_{\mathcal I}$ have the vertices $(r, 0)$ and $(r, 1)$,
+for the positions $r$, an edge from $(r, 0)$ to $(r', 1)$ for each pair
+$(r, r')$ of $\mathcal I$, and an edge from $(r, 1)$ to $(r', 0)$ for
+different positions $r \ne r'$ of one index. A path in a component of a
+matching projects to a walk of $G_{\mathcal I}$, and a cycle of the
+component, a loop and two parallel links included, to a closed walk, since
+two links at one instance meet different occurrences; conversely a closed
+walk of $G_{\mathcal I}$, repeated and realised with fresh instances, gives
+components of every size. So the components are bounded exactly when
+$G_{\mathcal I}$ has no cycle, and then they are trees whose paths have at
+most $\lvert\pos\rvert$ links, with at most $1 + \delta + \dots +
+\delta^{\lvert\pos\rvert}$ instances, which can be listed. If one of them, or a link between
+the exposed occurrences of two copies of them, is not solvable, (H)
+fails. Otherwise, for each matching, solving its components by most
+general unifiers turns its other links into links between decorations,
+which keep the positions of their exposed occurrences, and a unifier of
+the original equations is a unifier of the components followed by one of
+the decorated equations. So $P$ satisfies (H) exactly when every matching
+of the decorations for the outer pairs is solvable. If the exposed
+arguments of the decorations are linear, row 4 for this partner set
+decides it, and a unifier within height $2\size{P^{\mathrm{dec}}}$ of the
+decorated equations, where $P^{\mathrm{dec}}$ is the programme of the
+decorations, gives a unifier of the original matching within height $d :=
+2\size{P^{\mathrm{dec}}} + h'$, where $h'$ is the largest height of an
+argument after the unifier of its component.
+
+(2) For a fixed $d$, $\Hd{d}$ for $\mathcal I$ is decidable by
+Proposition~\ref{frag:prop-fixed-height}(2). Under it, the arguments of a
+tree component after its unifier have height at most $d$, since every
+ground unifier within height $d$ is an instance of the most general one.
+The joint values, within height $d + 1$, of one or two marked exposed
+occurrences of a tree component are computed by the saturation of
+Proposition~\ref{frag:prop-fixed-height}(2), carrying the marks. Height $d
++ 1$ separates a variable from a symbol and two variables from each
+other, as each variable can take $\nil$ or $(\nil, \nil)$ independently;
+so these values determine the decorations of one or two exposed
+occurrences up to renaming, which are finitely many, and whether they are
+linear. Let $P^{\mathrm{dec}}$ be the programme of these decorations, for
+the partner set of the pairs of exposed occurrences whose original
+positions are outer partners. If two of its decorations are linked by
+such a pair whose arguments are not unifiable, the two components, joined
+by that link, form a matching of $P$ that is not solvable; row 4 for this
+partner set finds this as a clash. Each matching of $P^{\mathrm{dec}}$
+for this partner set expands into a matching of $P$, so (H) for $P$
+implies (H) for $P^{\mathrm{dec}}$.
+
+Conversely, let (H) hold for $P^{\mathrm{dec}}$, and let $\Gamma$ be a
+tree matching of $P$. Solve its components; their exposed arguments are
+linear, and the decorations with their outer links form a finite set
+of instances with links, to which the proofs of
+Lemmas~\ref{frag:lem-forced} and~\ref{frag:lem-paths} apply. A path of
+its site graph that joins a labelled site to another site alternates
+links and sharing moves, and each sharing move turns between two exposed
+occurrences of one component, whose joint decoration is in
+$P^{\mathrm{dec}}$. Giving each turn a fresh instance of that decoration
+gives a path matching of $P^{\mathrm{dec}}$ with the same labels at the
+same addresses. By row 4 for $P^{\mathrm{dec}}$, the labels forced on the
+exposed arguments therefore have depth less than
+$2\size{P^{\mathrm{dec}}}$, and no two different ones meet at one site;
+Lemma~\ref{frag:lem-forced} then gives the exposed arguments values within
+height $2\size{P^{\mathrm{dec}}}$, hence their variables too. The other
+variables take $\nil$, and the arguments of $\Gamma$ get values within
+height $d + 2\size{P^{\mathrm{dec}}}$. By
+Proposition~\ref{frag:prop-fixed-height}(1), $P$ satisfies $\Hd{d +
+2\size{P^{\mathrm{dec}}}}$. So $P$ satisfies (H) exactly when
+$P^{\mathrm{dec}}$ does, which row 4 decides.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-rounds}]
+Let $\Gamma$ have a ground unifier $\theta$ within height $k$; the value
+of every node has height at most $k$, being a subterm of the value of an
+argument. Two related nodes $\xi \sim \xi'$ are joined in the $k'$-graph
+for some $k'$, by Lemma~\ref{frag:lem-stack-rounds}. Along such a path,
+every vertex $(\xi'', \omega)$ has the value $\xi''[\theta]|_\omega =
+\xi[\theta]$, since the start has a value and every edge keeps values. So
+$\omega$ has length at most $\hgt(\xi''[\theta]) \le k$, the path lies in
+the $k$-graph, and $\xi \equiv_k \xi'$ by
+Lemma~\ref{frag:lem-stack-rounds}. If $P$ satisfies $\Hd{k}$, this holds in
+every matching: $\equiv_k$ is $\sim$, and on tree matchings
+$\equiv_{k+1}$ equals $\equiv_k$, so $P$ is stable after $k$ rounds. In
+particular $\UH$ implies stability after some number of rounds;
+conversely, under (H), stability after $k$ rounds gives $\Hd{d_8(P, k)}$
+by row 8, and so $\UH$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Limits}\label{frag:app-limits}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-limits}(1)]
+Given pairs $(\omega_i, \omega'_i)$ of nonempty words over $\{1, 2\}$, $i = 1,
+\dots, m$, let $P$ be the programme on $\{\sy a\}$ with the start
+$E_\mathrm s := [\sy a^+((y, y))]$, the tiles $E^-_{\frcode{\omega_i},
+\frcode{\omega'_i}}$ and the end $E_\mathrm e := [\sy a^-((\kappa_2(\sy c),
+\kappa_2(\sy d)))]$, for symbols $\sy c \ne \sy d$. The positive occurrence
+of the start is a partner of the negative occurrence of every tile, as two
+contexts on fresh variables have a common instance; the positive
+occurrence $(y, y')$ of a tile is a partner of every negative occurrence;
+and the start is not a partner of the end, which asks for $\sy c = \sy d$
+at the address $2$. Each instance has at most one positive and one
+negative occurrence, so the connected matchings are single instances,
+paths of tiles that may begin at the start and end at the end, and cycles
+of tiles.
+
+A path from the start through the tiles $i_1, \dots, i_n$ to the end asks,
+by Lemma~\ref{frag:lem-codings}(4) and (1), for
+$\kappa_{\frcode{\upsilon}2}(\sy c) \eqd \kappa_{\frcode{\upsilon'}2}(\sy
+d)$, with $\upsilon := \omega_{i_1} \cdots \omega_{i_n}$ and $\upsilon' :=
+\omega'_{i_1} \cdots \omega'_{i_n}$, and its other variables are then
+determined or free; by Lemma~\ref{frag:lem-codings}(2) and (3) it is
+solvable exactly when $\upsilon \ne \upsilon'$, and otherwise it has a
+clash. A path from the start that does not reach the end asks in the same
+way for $\kappa_{\frcode{\upsilon}}(y) \eqd \kappa_{\frcode{\upsilon'}}(y')$,
+for the two different variables $y, y'$ of its last tile, which is
+solvable by Lemma~\ref{frag:lem-codings}(2) in each of its three cases. A
+path without the start has its variables determined backwards, from the
+end or from its last tile, and no other equation. So every tree matching
+is solvable exactly when the given pairs have no solution of Post's
+correspondence problem. The same holds for
+rational unifiers, which exist for every matching without a clash: every
+cycle of tiles, without symbols, is solved by $t_\infty = (t_\infty,
+t_\infty)$ for every variable. A computable bound on a smallest tree
+matching that is not solvable would decide the problem by search. Every
+tile violates (H), by Lemma~\ref{frag:lem-codings}(5).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-limits}(2)]
+Take the start $[\sy a^+((\kappa_2((y, y)), \kappa_2(y)))]$, the tiles
+$E^+_{\frcode{\omega_i}, \frcode{\omega'_i}}$ and the end $[\sy a^-((y,
+y))]$, without symbols in the arguments. The partners and the connected
+matchings are as in (1); the start is not a partner of the end, which
+would ask for $(y, y) = y$ at the address $2$. A path from the start
+through the tiles $i_1, \dots, i_n$ to the end asks, by
+Lemma~\ref{frag:lem-codings}(4), for $\kappa_{\frcode{\upsilon}2}((y, y))
+\eqd \kappa_{\frcode{\upsilon'}2}(y)$, now with $\upsilon := \omega_{i_n}
+\cdots \omega_{i_1}$ and $\upsilon' := \omega'_{i_n} \cdots
+\omega'_{i_1}$; it is not solvable exactly when $\upsilon = \upsilon'$,
+which asks for $(y, y) = y$, and the reversed sequence of indices is then
+a solution. A path from the start that does not reach the end, or a path
+of tiles alone, has its variables determined forwards, from its first
+instance. A path to the end without
+the start asks for $\kappa_{\frcode{\upsilon}}(y) \eqd
+\kappa_{\frcode{\upsilon'}}(y')$, for the two different variables $y, y'$
+of its first tile, which is solvable by Lemma~\ref{frag:lem-codings}(2).
+Every matching has the rational unifier $t_\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-limits}(3)]
+Take the programme of the four indices $E_\mathrm s := [\sy a^+((y, y))]$,
+$E_1 := E_2 := [\sy a^-((y, y)), \sy a^+((y, y))]$ and $E_\mathrm e := [\sy
+a^-((y, y))]$; every positive occurrence is a partner of every negative
+one, and $\nil$ for every variable gives $\Hd{1}$. For words
+$\upsilon$ and $\upsilon'$ over $\{1, 2\}$, consider the route that goes from the start
+along instances of $E_{\upsilon_1}, \dots, E_{\upsilon_n}$ to the end, and
+returns along $E_{\upsilon'_1}, \dots, E_{\upsilon'_{n'}}$ to the start, by
+the opposite occurrences. The end has one occurrence, so folding
+identifies the visits before and after it, and then, one by one, each
+visit of the return with the corresponding visit out: folding accepts
+exactly when $\upsilon'$ is the reverse of $\upsilon$. A third pass, which
+leaves the start again by its one occurrence, is likewise forced to
+repeat the first. So the routes of three passes that folding accepts,
+restricted to a regular set and relabelled, give $\{A^n B^n C^n \mid n \ge
+0\}$, which is not context-free; so neither are the routes that folding
+accepts. Given two context-free languages $\mathcal{L}_1, \mathcal{L}_2$
+over $\{1, 2\}$, the routes of two passes with $\upsilon \in
+\mathcal{L}_1$ and $\upsilon'$ the reverse of a word of $\mathcal{L}_2$
+form a context-free set, which contains a route that folding accepts
+exactly when $\mathcal{L}_1 \cap \mathcal{L}_2$ is not empty; this is
+undecidable \cite{BarHillelPerlesShamir1961}.
+
+Let a regular set of routes be given. By Lemma~\ref{frag:lem-folding}, a
+route that folding accepts is realised by a matching, and its visits give
+a walk of instances. Lifting the walk into the tree covering, as in the
+proof of Proposition~\ref{frag:prop-low-rank}, gives a tree matching that
+realises the route. When the first and last visits must share an
+instance, the walk is closed, and the cyclic covering of that proof gives
+a connected matching of cycle rank $0$ or $1$, a tree with at most one
+more link, in which the lift is closed. Conversely a matching that
+realises a route makes folding accept it. Encode these matchings as finite
+labelled trees, as in the proof of row 8, with the extra link marked at
+its two ends. On each of them, the pairs of an instance and a state of a
+finite automaton for the set form a finite graph, whose reachability is
+expressed in monadic second-order logic; so the question asks whether a
+sentence has a finite tree model, which is decidable
+\cite{ThatcherWright1968,Doner1970}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-limits}(4)]
+Take the tiles $E^+_{\omega_i, \omega'_i}$ of the plain words and the end
+$[\sy a^-((y, y))]$, without a start; the partners and the connected
+matchings are as in (2), without the start. Every tree matching is
+solvable: a path that ends at the end asks for $\kappa_\upsilon(y) \eqd
+\kappa_{\upsilon'}(y')$, for the two different variables $y, y'$ of its
+first tile, which is solvable by Lemma~\ref{frag:lem-codings}(2), and the
+other paths have their variables determined forwards from their first
+tile. Over rational terms, $t_\infty$ solves every matching. A path of $n$
+tiles ending at the end spells $\upsilon := \omega_{i_n} \cdots
+\omega_{i_1}$ and $\upsilon' := \omega'_{i_n} \cdots \omega'_{i_1}$. The
+first round relates, at the end, the two outermost pairs of the two
+tracks, and nothing else across the tracks; each further round relates
+the next two nodes of the two tracks while the words agree, and one more
+when both words go on with different letters. So the path first becomes
+stable after $1 + n'$ rounds, or $2 + n'$ when both words go on past their
+longest common prefix, of length $n'$; paths without the end, and cycles,
+are stable after one round. So $P$ is stable after some number of rounds
+exactly when the common prefixes of the words that the paths spell are
+bounded. If the infinite problem has a solution, its finite parts, laid
+along paths in reverse order, give unbounded common prefixes. Conversely, if they are unbounded, the
+sequences of indices whose two words are comparable, one a prefix of the
+other, form a finitely branching tree, closed under prefixes, with
+members of every length, as each tile adds at most the length of the
+longest word; by K\"onig's lemma it has an infinite branch, which solves
+the infinite problem. A computable bound on the number of rounds would
+decide this, by the decidability of stability for a given number of
+rounds. Every tile violates (H), by Lemma~\ref{frag:lem-codings}(5).
+\end{proof}
