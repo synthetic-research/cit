@@ -542,3 +542,346 @@ only the free interpretation.
 By (b) to~(e), $u$ is the series of a linking of $F$; by~(c), each of its
 wires has the weight $1$. By~(a), its pairs and the blocks of any switching
 form a tree, so the linking is a proof net. \qed
+
+\subsubsection{The proofs of Section~\ref{sec:closed-proofs}}\label{proofs:app-closed-wire}\label{proofs:app-intervals}
+
+We use two facts about terms: only variables unify with both $c_0$ and
+$c_1$ (Section~\ref{sec:slack-proofs}); and a term, or a list of terms,
+with a variable has infinitely many ground instances, as substituting one
+ground term for all its variables gives an instance with this term in the
+place of a variable.
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:cut-out}.} Call the probes
+\begin{leftdisplay}
+&[\sy a^\mp(y)] \, w, \qquad [\sy a^\mp(c)] \, w, \qquad [\sy a^\mp(e)]
+\end{leftdisplay}
+the \emph{counter} of $\sy a$, the \emph{ground probe} of a ground term
+$c$, and, as a clause of a probe, the \emph{catcher} of a ground term $e$;
+all are without plain terms. Let $r$ be a point of $\{\sy a\}$. Against
+the counter every choice of caps is solvable, as its argument is a
+variable that occurs nowhere else (Lemma~\ref{lem:stars}), and every cap
+is marked. So, by Lemma~\ref{proofs:lem:star-probes}, the counter sends $r$
+to $w$ exactly when $r = \sum_E r(E) \, [\sy a^\pm(t_E)]$ is a sum of
+single literals without plain terms with $\sum_E r(E) = 1$, and half the
+counter does exactly when $r$ is such a sum with $\sum_E r(E) = 2$. Let $r$
+be such a sum. A probe whose clauses are ground probes and catchers then
+sends $r$ to $w$ exactly when no argument $t_E$ unifies with the term of a
+catcher and the weights $r(E)$ times the weights of the marked clauses
+whose terms unify with $t_E$ add up to $1$. Each point of the six
+predicates is sent to $w$ by each probe below; we say so only where it is
+not immediate.
+
+(1) $\eqto{[\sy a^\pm(y)]}$: the counter and the ground probes of $c_0$
+and $c_1$. If $r$ passes the counter, the ground probe of $c$ asks the
+clauses whose argument unifies with $c$ to have the total weight $1$, that
+is, all clauses. So every argument unifies with $c_0$ and with $c_1$, is a
+variable, and $r = [\sy a^\pm(y)]$.
+
+(2) $\eqto{[\sy a^\pm(c_0)]}$: the counter and $[\sy a^\mp(c_0)] \, w +
+[\sy a^\mp(c_1)]$. The second forbids the arguments that unify with $c_1$,
+and asks the clauses whose argument unifies with $c_0$ to have the total
+weight $1$. So every argument unifies with $c_0$ and not with $c_1$: it is
+$c_0$, as the variables unify with $c_1$.
+
+(3) $\eqto{[\sy a^\pm(c_1)]}$: the counter and $[\sy a^\mp(c_1)] \, w$ plus
+the catchers of $(c_1, c_0)$, $(c_0, c_1)$ and $(c_1, c_1)$. The terms that
+unify with $c_1 = (\nil, \nil)$ are the variables and the pairs $(s, s')$
+in which each of $s$ and $s'$ is $\nil$ or a variable. Each of them other
+than $c_1$ unifies with a catcher: a variable with all three, $(s, \nil)$
+with $(c_1, c_0)$, $(\nil, s')$ with $(c_0, c_1)$, and $(s, s')$, with
+variables $s$ and $s'$, with $(c_1, c_1)$; and $c_1$ unifies with none. So,
+as in~(2), $r = [\sy a^\pm(c_1)]$.
+
+(4) $\eqto{[\sy a^\pm(c_0)]} \orp \eqto{[\sy a^\pm(c_1)]}$: the counter,
+$[\sy a^\mp(c_0)] \, w + [\sy a^\mp(c_1)] \, w$ plus the three catchers
+of~(3), and $[\sy a^\mp(y), \sy a^\mp(y)] \, w$. By the first two, as in
+(2) and~(3), every argument is $c_0$ or $c_1$, as the other terms that
+unify with $c_0$, the variables, are caught too; so $r = \lambda [\sy
+a^\pm(c_0)] + (1 - \lambda) [\sy a^\pm(c_1)]$ for some $\lambda$ in $[0,
+1]$. In a connected interaction of $r$ and the third probe that is complete
+on $\{\sy a\}$, an instance of its clause is linked at its two literals to
+two instances of clauses of $r$, which have one literal each, and nothing
+else is linked; it is solvable exactly when the two arguments are equal,
+and its only automorphism is the identity, as it has one instance of the
+index of the probe (Lemma~\ref{lem:free-action}). So the third probe sends
+$r$ to $(\lambda^2 + (1 - \lambda)^2) \, w$, which is $w$ exactly when
+$\lambda$ is $0$ or $1$.
+
+(5) $\eqto{[\sy a^\pm(c_0)] + [\sy a^\pm(c_1)]}$: half the counter, half
+the second probe of~(4), and the ground probes of $c_0$ and $c_1$. By the
+first, $r$ is a sum of single literals without plain terms of the total
+weight $2$. By the second, no argument is caught, and the clauses whose
+argument unifies with $c_0$ or with $c_1$, each of which unifies with only
+one of them, have the total weight $2$; so every argument is $c_0$ or
+$c_1$. By the ground probes, each of $[\sy a^\pm(c_0)]$ and $[\sy
+a^\pm(c_1)]$ has the weight $1$.
+
+(6) $\eqto{[\sy a^\pm(c_0), \sy a^\pm(c_1)]}$: with $G''$ the set of the
+ground terms other than $c_0$ and $c_1$, the probes
+\begin{leftdisplay}
+&p_0 := [\sy a^\mp(c_0)] \, w + [\sy a^\mp(c_1)] + \textstyle\sum_{e \in
+  G''} [\sy a^\mp(e)],\\
+&p_1 := [\sy a^\mp(c_0)] + [\sy a^\mp(c_1)] \, w + \textstyle\sum_{e \in
+  G''} [\sy a^\mp(e)],\\
+&p_2 := [\sy a^\mp(c_0)] \, w + [\sy a^\mp(c_1)] + \textstyle\sum_{e \in
+  G''} [\sy a^\mp(e)] \, w.
+\end{leftdisplay}
+Against each of them, the point $[\sy a^\pm(c_0), \sy a^\pm(c_1)]$ has one
+solvable choice of caps, the clause of $c_0$ at $c_0$ and that of $c_1$ at
+$c_1$, with one marked cap. Let $r$ pass the three. Every ground term is
+the term of one clause of each $p_i$, so each ground instance of the
+arguments of a clause $E$ of $r$ gives a solvable choice of caps for $E$,
+which caps each literal by the clause of its instance. By
+Lemma~\ref{proofs:lem:star-probes}, $E$ has no plain term, and each such
+choice marks one cap: in $p_0$, so exactly one argument of the instance is
+$c_0$; in $p_1$, exactly one is $c_1$; and in $p_2$, exactly one is not
+$c_1$. So $E$ has two literals, and every ground instance of their
+arguments is $(c_0, c_1)$ or $(c_1, c_0)$. Then these arguments have no
+variable, $E = [\sy a^\pm(c_0), \sy a^\pm(c_1)]$, as a configuration is a
+list taken up to order, and the weights give $r(E) = 1$.
+
+\emph{Sums.} Let $R = \{\sy a_1, \dots, \sy a_n\}$ with $n \ge 2$, the
+case $n = 1$ being done, and let each $P_i$ be one of the first four
+predicates on $\{\sy a_i\}$; their points are single literals of weight
+$1$. For a vector $\omega$ of positive weights with $\sum_i \omega_i = 1$,
+the probe $\sum_i \omega_i [\sy a_i^\mp(y)] \, w$ sends a sum of points of
+the $P_i$ to $\sum_i \omega_i w = w$, and it sends a point $r$ of $R$ to $w$
+exactly when $r$ is a sum of single literals without plain terms whose total
+weights $N_i$ on the symbols $\sy a_i$ satisfy $\sum_i \omega_i N_i = 1$,
+by Lemma~\ref{proofs:lem:star-probes}. Take $n$ linearly independent such
+vectors. Each $N_i$ is finite, as $\omega_i > 0$, and the $n$ equations
+have the one solution $N_i = 1$ for all $i$. So $r = \sum_i r_i$, where
+$r_i$ is a sum of single literals on $\sy a_i$ of the total weight $1$. For
+a probe $\rho$ of $P_i$ above, let
+\begin{leftdisplay}
+&\rho^{(i)} := \tfrac12 \rho + \tfrac{1}{2(n - 1)} \textstyle\sum_{j \ne
+  i} [\sy a_j^\mp(y)] \, w.
+\end{leftdisplay}
+Every clause of $r$ has one literal, and every clause of $\rho^{(i)}$ has
+its literals on one symbol, so a connected interaction of $r$ and
+$\rho^{(i)}$ that is complete on $R$ involves one symbol and one instance
+of a clause of $\rho^{(i)}$; hence $\rho^{(i)} \circ r = \frac12 (\rho
+\circ r_i) + \frac12 w$, and $\rho^{(i)}$ sends $r$ to $w$ exactly when
+$\rho$ sends $r_i$ to $w$. The same holds for the sums of points of the
+$P_i$. So these probes, finitely many with finitely many clauses each,
+cut out $P_1 + \dots + P_n$. \qed
+
+\paragraph{Proof of Lemma~\ref{lem:closed-block-tests}.} Write $R_b$ for
+the interface of the leaves of a block $b$. The \intv\ tensor and par
+differ from the \compat\ ones only in the points of $G \tp H$, which are
+the closure $\cl(U + V)$ of the sums of points of $G$ and of $H$, and in
+the tests of $G \tm H$, the closure of the sums of tests
+(Definition~\ref{def:tensors}); the tests of $G \tp H$ are the maps $G \to
+H^*$, and the points of $G \tm H$ the maps $G^* \to H$. The computation
+$(*)$ of Appendix~\ref{proofs:app-compatible} holds as it stands for points
+$v^i$ that satisfy $U_\alpha$, or $X_\alpha$ at a leaf $\alpha^*$. We prove
+(1) and~(2) by induction on $F$. For a leaf $i$, the only block is $\{i\}$,
+$\tau^i$ is a test, and $u$ satisfies $\cl(U_\alpha)$, or $\cl(X_\alpha)$
+at a leaf $\alpha^*$, which is $\cl(\Sigma_{\{i\}})$.
+
+Let $F = G \tm H$. By~(1) for $G$ and $H$, the sum of the block tests is a
+test of $G$ plus a test of $H$, a test of $F$. For~(2), let $b$ be a block
+of $G$, say. As $u$ is a map $H^* \to G$, executing the leaves of $H$ in
+$u$ and the block tests of $H$, a test of $H$ by~(1), gives a point of $G$;
+then (2) for $G$ applies, by staging.
+
+Let $F = G \tp H$, with the root blocks $b_G$ and $b_H$; the root block of
+$F$ is $b_G \cup b_H$, with the test $\tau^{b_G} \tau^{b_H}$
+(Appendix~\ref{proofs:app-compatible}). For~(1), let $u^G$ be a point of
+$G$. By staging, executing the leaves of $G$ in $u^G + \sum_b \tau^b$
+executes first those outside $b_G$, which gives a point $r$ of $R_{b_G}$
+that satisfies $\cl(\Sigma_{b_G})$, by~(2) for $G$, and then those of
+$b_G$, in $r$ and the morphism $\psi$, from $R_{b_G}$ to the dual of the
+interface of $H$, formed by $\tau^{b_G} \tau^{b_H}$ and the block tests of
+$H$ other than $\tau^{b_H}$. By~$(*)$, $\psi$ sends each point satisfying
+$\Sigma_{b_G}$ to the sum of the block tests of $H$, a test of $H$ by~(1)
+for $H$; the tests of $H$ form a closed predicate, so by transfer
+(Lemma~\ref{lem:transfer}) $\psi$ sends $r$ to a test of $H$. With $G$ and
+$H$ exchanged, this shows that $\sum_b \tau^b$ is a map $G \to H^*$, a test
+of $F$.
+
+For~(2), fix a block $b$, and let $h$ be the morphism from the interface
+of $F$ to $R_b$ that executes the leaves outside $b$ against the other
+block tests. The points of $F$ are the closure of the sums $u^G + u^H$ of a
+point of $G$ and a point of $H$, so by transfer it suffices that $h$ sends
+these sums into the closed predicate $\cl(\Sigma_b)$. If $b$ is the root
+block, independent parts give $h \circ (u^G + u^H) = r^G + r^H$, where
+$r^G$ and $r^H$ satisfy $\cl(\Sigma_{b_G})$ and $\cl(\Sigma_{b_H})$, by~(2)
+for $G$ and $H$; and $\cl(\Sigma_{b_G}) + \cl(\Sigma_{b_H}) \le
+\cl(\Sigma_{b_G} + \Sigma_{b_H}) = \cl(\Sigma_b)$, as stability
+(Proposition~\ref{prop:lattice}(1)) gives $\pol(\Sigma_{b_G} +
+\Sigma_{b_H}) = \pol(\cl(\Sigma_{b_G}) + \cl(\Sigma_{b_H}))$. Otherwise $b$
+is a block of $G$, say. Executing first the leaves of $H$ outside $b_H$
+gives a point $r^H$ of $R_{b_H}$ that satisfies $\cl(\Sigma_{b_H})$,
+by~(2) for $H$. The rest of the execution is a morphism $\Psi \colon
+R_{b_H} \to R_b$, formed by $u^G$, the block tests of $G$ other than
+$\tau^b$ and $\tau^{b_G}$, and $\tau^{b_G} \tau^{b_H}$. A point satisfying
+$\Sigma_{b_H}$ is a sum $\sum_{i \in b_H} v^i$, and by~$(*)$ and staging
+$\Psi$ sends it to the result of executing the leaves of $G$ outside $b$ in
+$u^G$ and the block tests of $G$ other than $\tau^b$, which satisfies
+$\cl(\Sigma_b)$ by~(2) for $G$. By transfer, $\Psi$ sends $r^H$ into
+$\cl(\Sigma_b)$ too.
+
+Finally, let the wire be closed. The sides of the unary interpretations of
+the proof of Theorem~\ref{thm:later}(3) are among the first four predicates
+of Lemma~\ref{proofs:lem:cut-out}, with either sign, and the predicates
+$\Sigma_b$ are sums of them on distinct symbols; so they are cut out by
+probes, and closed. Then the interpretation is the unary one, $\cl(\Sigma_b)
+= \Sigma_b$, (2) is Lemma~\ref{lem:block-tests}(2), and~(3) follows from
+it by~$(*)$. \qed
+
+\paragraph{Proof of Theorem~\ref{thm:closed-wire}, (iii) $\Rightarrow$
+(i).} Let $\foc$ accept $\emptyconf$, and let the wire be closed. Then
+every predicate cut out by probes is closed, and by
+Lemma~\ref{proofs:lem:cut-out} so are the six predicates, with either sign,
+and the sums of the first four on distinct symbols. Proof nets give
+uniform points (Lemma~\ref{lem:nets-uniform}). Conversely, let $u$ be a
+uniform point of a formula $F$ for \intv\ types, and follow the proof of
+Theorem~\ref{thm:later}(3) (Appendix~\ref{proofs:app-compatible}). Its
+unary interpretations have closed sides, so they are \intv\ types, and in
+them Lemma~\ref{lem:block-tests} holds with the connectives of \intv\
+types (Lemma~\ref{lem:closed-block-tests}); steps (a) to~(d) use nothing
+else of $u$. Step~(e) uses the type $A$, whose sides are the fifth
+predicate with the sign $+$ and the sixth with the sign $-$, both closed;
+the free types on $\{\sy d_0\}$ and $\{\sy d_1\}$, with the closed sides
+$\eqto{[\sy d_j^+(y)]}$ and $\eqto{[\sy d_j^-(y)]}$; their tensor $B$; the
+maps $f$ and $g$; and the functoriality of the connectives. The \intv\
+tensor of the two free types has as points the closure of the sums,
+$\cl\eqto{[\sy d_0^+(y)] + [\sy d_1^+(y)]}$, which is $\eqto{[\sy d_0^+(y)]
++ [\sy d_1^+(y)]}$ by Lemma~\ref{proofs:lem:cut-out}, and as tests those
+of the \compat\ tensor (Definition~\ref{def:tensors}). So it is $B$, and
+$f$ and $g$ are maps of \intv\ types. The connectives of \intv\ types are
+functors (Theorem~\ref{thm:interval-formulas}(3)), so composing $u$ with
+$f$ and $g$ at the leaves gives a point of $F'$ in the free interpretation,
+to which step~(b) applies. Hence $u$ is the series of a proof net. The
+interpretations used are those counted in Corollary~\ref{rem:slack-closed}.
+\qed
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:plain-free}.} Let $\foc$ be
+determined by the augmentation and accept $\emptyconf$, and let $w$ be the
+only point of $\cl\eqto{w}$ without plain terms.
+
+\emph{Relative rigidity.} Let $K$ be cut out by a set $\Phi$ of probes
+without plain terms, and let $r$ be a point without plain terms that
+satisfies $\cl(K)$. Each $p$ in $\Phi$ sends $K$ into $\eqto{w}$, hence
+$\cl(K)$ into $\cl\eqto{w}$, by transfer; and $p \circ r$ has no plain
+terms, as the residuals of $p + r$ keep only plain terms of their clauses.
+So $p \circ r = w$, and $r$ satisfies $K$. By
+Lemma~\ref{proofs:lem:cut-out}, this applies to the six predicates, with
+either sign, and to the sums of the first four on distinct symbols.
+
+\emph{Steps (a) to~(d).} Interpret each atom by $(\{\sy a\}, \cl(U_\alpha),
+\cl(X_\alpha))$, for the unary interpretations of the proof of
+Theorem~\ref{thm:later}(3); these are \intv\ types, as $\foc$ accepts
+$\emptyconf$. Let $u$ be a uniform point without plain terms, and choose
+the tests $\tau^i$ as in that proof, without plain terms. By
+Lemma~\ref{lem:closed-block-tests}(2), executing the leaves outside a block
+$b$ in $u + \sum_{b' \ne b} \tau^{b'}$ gives a point that satisfies
+$\cl(\Sigma_b)$; it has no plain terms, so it satisfies $\Sigma_b$, by
+relative rigidity. So Lemma~\ref{lem:block-tests}(2) holds for $u$,
+and~(3) follows by~$(*)$. Steps (a) to~(d) use nothing else.
+
+\emph{Step~(e).} Let $A_{\cl}$ be the type $A$ of step~(e) with its two
+sides closed; let $D_j$, for $j = 0, 1$, be the \intv\ type on $\{\sy
+d_j\}$ with the sides $\cl\eqto{[\sy d_j^+(y)]}$ and $\cl\eqto{[\sy
+d_j^-(y)]}$; and let $B_{\cl} := D_0 \tp D_1$. The points of $B_{\cl}$ are
+$\cl\eqto{[\sy d_0^+(y)] + [\sy d_1^+(y)]}$, by stability, and its tests
+are the maps $D_0 \to D_1^*$. The morphisms $f$ and $g$ of step~(e) send
+the points of $A$ and of $B$ to points of $B$ and of $A$, so by transfer
+they send the points of $A_{\cl}$ and of $B_{\cl}$ to points of $B_{\cl}$
+and of $A_{\cl}$. A test of $B$ sends the point $[\sy d_0^+(y)]$ of $D_0$ to
+a test of $D_1$, and the point $[\sy d_1^+(y)]$ of $D_1$ to a test of $D_0$,
+so by transfer it is a map $D_0 \to D_1^*$, a test of $B_{\cl}$. The test of
+$A$ composed with $g$ is a test of $B$, hence of $B_{\cl}$, and the tests of
+$B_{\cl}$ form a closed predicate; so by transfer $g$ meets the test
+condition. For $f$, let $z$ be a test of $B_{\cl}$. Its erasure $\er(z)$ is
+a test of $B_{\cl}$ without plain terms, as the tests of $B_{\cl}$ form a
+closed predicate. It sends $[\sy d_0^+(y)]$ to a series without plain
+terms that satisfies $\cl\eqto{[\sy d_1^-(y)]}$, hence to $[\sy
+d_1^-(y)]$, by relative rigidity, and likewise $[\sy d_1^+(y)]$ to $[\sy
+d_0^-(y)]$. So $\er(z)$ is one of the tests of $B$ found in step~(e), and,
+as erasure commutes with execution, $\er(z \circ f) = \er(z) \circ f =
+[\sy a^-(c_0), \sy a^-(c_1)]$. The test side of $A_{\cl}$ is closed, so it
+holds of $z \circ f$ too. Thus $f$ and $g$ are maps, and composing $u$ with
+them at the leaves, as in step~(e), gives a point of $F'$ without plain
+terms in the interpretation of its atoms by the types $D_j$
+(Theorem~\ref{thm:interval-formulas}(3)). Step~(b) applies to it, by the
+argument above, and step~(e) concludes.
+
+\emph{The converse.} The uniform points of $\alpha^* \tm \alpha$ form a
+closed predicate that contains $w$ (Proposition~\ref{prop:uniform}(1),
+Lemma~\ref{lem:nets-uniform}), so they contain every point of
+$\cl\eqto{w}$. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:q-plus}.} Recall that
+$\foc_+$ accepts the scalars $n \emptyconf$, for the integers $n \ge 1$, and
+$[\nil]$. Let $f$ be a uniform point of $\alpha^* \tm \alpha$ for \tgt\
+types. In an interpretation of $\alpha$ by a \tgt\ type $A$, $f$ is a map $A
+\to A$ (Theorem~\ref{thm:interval-formulas}(2)), so it sends the points of
+$A$ to points of $A$. Call the literals of a clause $E$ of $f$ on $\sy a_1$
+its \emph{inputs}, and those on $\sy a_2$ its \emph{outputs}; the points of
+$A$ are relabelled to $\sy a_1$, and their images, on $\sy a_2$, back to
+$\sy a$. Against a
+point whose clauses are single literals, each input of $E$ is capped by one
+of them, and the residual is $E$ without its inputs, under a principal
+unifier (Lemma~\ref{lem:stars}).
+
+\emph{Step 1.} Let $t$ be a ground term, and let the type be generated by
+$u_t := [\sy a^+(t)]$. The tests $[\nil]$ and
+\begin{leftdisplay}
+&x_{T_0} := [\sy a^-(t), \nil] + \textstyle\sum_{t' \in T_0} [\sy a^-(t'),
+  \nil],
+\end{leftdisplay}
+for the finite sets $T_0$ of ground terms other than $t$, meet $u_t$ in
+$[\nil]$ (Lemma~\ref{lem:stars}), so they are tests of the type, and $v :=
+f \circ u_t$ passes them. The test $[\nil]$ meets $v$ in $[\nil] +
+\lfree(v)$ (Lemma~\ref{interfaces:lem-scalars}), so $\lfree(v) = \zs$. By
+Lemma~\ref{lem:stars}, $x_{T_0}$ meets $v$ in the sum, over the clauses
+$E'$ of $v$ and their solvable choices of caps, of $v(E')$ times the plain
+terms of $E'$, under the unifier, with one $\nil$ for each literal of $E'$.
+Each of these configurations has a $\nil$, so the outcome is $[\nil]$: each
+clause with a solvable choice has one literal and no plain term, and the
+weights of the solvable choices add up to $1$. Every clause $E'$ of $v$
+has literals, and its arguments have a ground instance; for the set $T_0$
+of the ground terms of this instance other than $t$, $E'$ has a solvable
+choice of caps. So every clause of $v$ is a single literal $[\sy a^+(s)]$
+without plain terms, and, with $T_0 = \emptyset$, those whose argument
+unifies with $t$ have the total weight $1$. If $s \ne t$, then $s$ has a
+ground instance $t' \ne t$, itself if it is ground, and against $x_{\{t'\}}$
+this clause has a solvable choice besides those of the clauses whose
+argument unifies with $t$, which would raise the total weight above $1$. So
+$v = [\sy a^+(t)]$. Read on $f$: the clauses of $f$ whose inputs fit $t$
+have the total weight $1$, and each has no plain term and one output, whose
+argument becomes $t$ under the unifier. A clause without inputs would fit
+every $t$, with the identity as unifier, and its output would have every
+ground term as argument; so every clause of $f$ has an input.
+
+\emph{Step 2.} Let the type be generated by $b_t := \frac12 [\sy a^+(t)] +
+\frac12 \emptyconf$, which the test $[\sy a^-(t)]$ meets in $\frac12
+\emptyconf + \frac12 \emptyconf = \emptyconf$. By
+Lemma~\ref{interfaces:lem-scalars} and Step~1, $f \circ b_t = \sum_E f(E)
+\, 2^{-k_E} [\sy a^+(t)] + \frac12 \emptyconf$, over the clauses $E$ whose
+inputs fit $t$, where $k_E \ge 1$ is the number of inputs of $E$, each
+capped by the clause $\frac12 [\sy a_1^+(t)]$. The test meets it in
+$(\frac12 + \sum_E f(E) \, 2^{-k_E}) \emptyconf$. As these weights $f(E)$
+add up to $1$, the coefficient lies in $(\frac12, 1]$, and $\foc_+$ accepts
+it only if it is $1$, that is, if $k_E = 1$ for each of these clauses.
+
+\emph{Step 3.} Let the type be generated by $[\sy a^+(y)]$, which the test
+$[\sy a^-(y), \nil]$ meets in $[\nil]$. Every choice of caps of $f$ against
+$[\sy a_1^+(y)]$ is solvable, so $f \circ [\sy a_1^+(y)]$ is the sum of the
+clauses of $f$ without their inputs, with their weights
+(Lemma~\ref{lem:stars}), and the test meets it in the sum of $f(E)$ times
+the plain terms of $E$ with one $\nil$ for each output. Some clause has an
+output, by Step~1, so this scalar is $[\nil]$, and the weights of $f$ add
+up to $1$. By Step~1 the clauses whose inputs fit $t$ have the total weight
+$1$, for every ground term $t$; so every clause fits every ground term. By
+Step~2 it has one input, whose argument $s$ unifies with $c_0$ and with
+$c_1$ and is a variable; by Step~1 it has one output, whose argument
+becomes $t$ when $s$ becomes $t$, for every ground term $t$, so it is $s$,
+and no plain term. So every clause of $f$ is $w$, and $f = w$, a uniform
+point (Lemma~\ref{lem:nets-uniform}).
+
+The wire is then closed, by Theorem~\ref{thm:closed-wire}, (v)
+$\Rightarrow$ (iii), and as $\foc_+$ accepts $\emptyconf$, (iii)
+$\Rightarrow$ (i) gives the rest. \qed

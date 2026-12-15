@@ -4,6 +4,7 @@
 % ===========================================================================
 
 \providecommand{\Fpow}{\mathcal{F}_{\mathrm{pow}}}
+\providecommand{\er}{\operatorname{er}}
 
 A proof of a formula should give a point of its type in every
 interpretation of its atoms. Is every series that is a point in every
@@ -1028,3 +1029,426 @@ sense, and in it no net realises a sequent; so the bases have to be
 restricted.
 \end{remark}
 % status: cited, Tan Thm 2.2.14; Schalk and Steele Thms 4.24 and 5.11; Haghverdi Thm 10.6.11; Loader Thm 10; Ragot, Seiller and Tortora de Falco Thm 88
+
+
+% ===========================================================================
+\subsection{The closed wire}\label{sec:closed-proofs}\label{sec:closed-wire}
+% ===========================================================================
+
+\Tgt\ types fail at $\Fe$: every series on the interface of $D^* \tm D$ is
+a uniform point (Theorem~\ref{thm:later}(2)). Do \intv\ types, which close
+each side but do not make each side the polar of the other, succeed, and at
+which foci? The smallest formula decides. Let $R_w := \{\sy a_1, \sy
+a_2\}$, with the signs $-$ and $+$, be the interface of $\alpha^* \tm
+\alpha$. Its uniform points form a closed predicate that contains $w$
+(Proposition~\ref{prop:uniform}(1), Lemma~\ref{lem:nets-uniform}), so they
+contain every point of $\cl\eqto{w}$, every series that passes all the
+tests that $w$ passes. Either kind can therefore characterise the proofs of
+$\alpha^* \tm \alpha$ only if this closure is $\eqto{w}$ itself. We say
+that the \emph{wire is closed} at a focus when the predicate $\eqto{w}$ on
+the points of $R_w$ is closed there.
+
+\begin{proposition}[The wire at the foci]\label{proofs:prop:wire}
+For $0 < l, m \le 1$ and a ground term $c$, let
+\begin{leftdisplay}
+&x^{l,m} := l\,[\sy a_1^+(y)] + m\,[\sy a_2^-(y)] + (1 - lm) \emptyconf,
+  \qquad x_c := [\sy a_1^+(c)] + [\sy a_2^-(c)],\\
+&x_* := \tfrac12 \bigl([\sy a_1^+(c_0)] + [\sy a_1^+(c_1)] + [\sy
+  a_2^-(c_0)] + [\sy a_2^-(c_1)]\bigr) + \tfrac12 \emptyconf.
+\end{leftdisplay}
+\begin{enumerate}
+\item The wire meets each of these tests in $\emptyconf$, and at $\Fe$ a
+  point of $R_w$ that meets each of $x^{l,m}$, $x_{c_0}$, $x_{c_1}$ and
+  $x_*$ in $\emptyconf$ is $w$. So the wire is closed at $\Fe$.
+\item At $\Fpow$, the closure of a predicate lies below its closure at
+  $\Fe$. So every predicate that is closed at $\Fe$ is closed at $\Fpow$,
+  and the wire is closed at $\Fpow$.
+\item At $\Fone$, the points of $\cl\eqto{w}$ are the series $\sum_E r(E)
+  \, [\sy a_1^-(y), \sy a_2^+(y), P_E]$ of total weight $1$, where each
+  $P_E$ is a list of plain terms. So $w$ is the only one without plain
+  terms, and the wire is not closed.
+\item If $\foc$ absorbs a scalar $c \ne \zs$, as $\Ffin$, $\FGoI$ and
+  $\Fset$ absorb $\emptyconf$, then $w + c$ satisfies $\cl\eqto{w}$, and the
+  wire is not closed.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Each clause of the tests has at most one literal, whose argument is a
+ground term or a variable that occurs nowhere else. By Lemma~\ref{lem:stars},
+and as the clause $\emptyconf$ of a test adds itself to the outcome
+(Lemma~\ref{interfaces:lem-scalars}), a point $r$ of $R_w$ meets $x^{l,m}$
+in
+\begin{leftdisplay}
+&x^{l,m} \circ r = (1 - lm) \emptyconf + \sum_E r(E) \, l^{i_E} m^{j_E}
+  \, [P_E],
+\end{leftdisplay}
+where $i_E$ and $j_E$ are the numbers of literals of the clause $E$ of $r$
+on $\sy a_1$ and on $\sy a_2$, and $[P_E]$ is the configuration of its
+plain terms. For $w$ this is $\emptyconf$; so is $x_c \circ w$, from one
+capping, and $x_* \circ w$, from two cappings of the weight $\frac14$
+besides $\frac12 \emptyconf$. Now let $r$ meet the four kinds of tests in
+$\emptyconf$ at $\Fe$. As the weights are positive, no clause of $r$ has a
+plain term, and the total weights $C_{ij}$ of the clauses with $i$ literals
+on $\sy a_1$ and $j$ on $\sy a_2$ satisfy
+\begin{leftdisplay}
+&\textstyle\sum_{i, j \ge 0} C_{ij} \, l^i m^j = lm \qquad \text{for } 0 <
+  l, m \le 1;
+\end{leftdisplay}
+at $l = m = 1$ the sum is $1$, so each $C_{ij}$ is finite. For a fixed $m$,
+the left side is a power series in $l$ with nonnegative coefficients and a
+finite sum at $l = 1$, which equals $ml$ on $(0, 1]$; by the uniqueness of
+power series its coefficients are those of $ml$. Reading these
+coefficients as power series in $m$ in the same way gives $C_{11} = 1$ and
+$C_{ij} = 0$ otherwise. So $r = \sum_E r(E) \, [\sy a_1^-(s_E), \sy
+a_2^+(t_E)]$, with the total weight $1$. The test $x_c$ meets $r$ in the
+total weight of the clauses whose two arguments unify with $c$ at once,
+times $\emptyconf$; so each $s_E$ and each $t_E$ unifies with $c_0$ and
+with $c_1$, and is a variable. Then $x_*$ meets $r$ in $(\frac12 + \sum_E
+r(E) \, k_E) \emptyconf$, where $k_E = \frac12$ if $s_E = t_E$, from two
+solvable cappings, and $k_E = 1$ otherwise, from four. So $s_E = t_E$ for
+every $E$, and $r = w$.
+
+(2) Let $U$ be a predicate on the points of an interface, and $x$ a test
+that meets every point satisfying $U$ in $\emptyconf$, that is, a test
+that satisfies the polar of $U$ at $\Fe$. Then $x$ and $x + \emptyconf$
+meet these points in $\emptyconf$ and in $2 \emptyconf$
+(Lemma~\ref{interfaces:lem-scalars}), which $\Fpow$ accepts. A point $r$ in
+the closure of $U$ at $\Fpow$ passes both: $x \circ r = 2^n \emptyconf$ and
+$x \circ r + \emptyconf = 2^{n'} \emptyconf$ for integers $n, n' \ge 0$.
+Then $2^n + 1 = 2^{n'}$, which forces $n = 0$, so $r$ meets $x$ in
+$\emptyconf$. Hence $r$ lies in the closure of $U$ at $\Fe$.
+
+(3) At $\Fone$ the computations of~(1) hold for the augmentations, which
+do not see the plain terms; so a point that meets the four kinds of tests
+in scalars of the augmentation $1$ has the stated form. Conversely,
+removing the plain terms of such a series gives $w$, and by the argument of
+Theorem~\ref{thm:plain-terms}, applied to every clause, a test meets the
+series and $w$ in scalars of the same augmentation; so the series passes
+every test that $w$ passes. (4) The proof of
+Proposition~\ref{prop:absorbed-act}, with $U := \cl\eqto{w}$, shows that $w
++ c$ satisfies $\cl\eqto{w}$, and $w + c \ne w$.
+\end{proof}
+
+\paragraph{Probes.} Why should the smallest formula decide every formula?
+The proof of Theorem~\ref{thm:later}(3) asks of each atom that its points
+and its tests satisfy chosen predicates on one symbol, and of each block
+that the sums of points of its leaves satisfy their sum. For \intv\ types
+these predicates must be closed. They are, wherever the wire is: each is
+cut out by morphisms into $R_w$. A \emph{probe} of an interface $R$ is a
+morphism $p \colon R \to R_w$, with the two symbols of the wire taken
+outside $R$, and a set $\Phi$ of probes \emph{cuts out} the predicate
+satisfied by the points $r$ of $R$ with $p \circ r = w$ for every $p$ in
+$\Phi$. If the wire is closed, every predicate $K$ cut out by probes is
+closed: each $p$ in $\Phi$ sends $K$ into the closed predicate $\eqto{w}$,
+hence sends $\cl(K)$ there too, by transfer (Lemma~\ref{lem:transfer}), so
+that $\cl(K) \le K$. Which predicates probes cut out depends on execution
+alone, not on the focus.
+
+For a symbol $\sy a$ of $R$, write $\sy a^\pm(t)$ for the literal on $\sy
+a$ with the sign of $\sy a$ in $R$, and $\sy a^\mp(t)$ for the literal
+with the other sign, which a probe has. A probe is a \emph{star probe}
+when each of its clauses has exactly one literal on $R$. The star probes
+below have clauses $[\sy a^\mp(t)]$ and \emph{marked} clauses $[\sy
+a^\mp(t)] \, w$, products that carry a copy of the wire with a variable of
+its own.
+
+\begin{lemma}[Star probes]\label{proofs:lem:star-probes}
+Let $p$ be a probe of $R$ whose clauses are $[\sy a^\mp(t)]$ or $[\sy
+a^\mp(t)] \, w$, for symbols $\sy a$ of $R$ and terms $t$. A point $r$ of
+$R$ satisfies $p \circ r = w$ exactly when
+\begin{enumerate}
+\item for each clause $E$ of $r$ and each choice of caps $\kappa$ for $E$
+  whose capping is solvable (Lemma~\ref{lem:stars}, with $\sigma := r$ and
+  $\tau := p$), $E$ has no plain term and exactly one cap $\kappa(j)$ is
+  marked; and
+\item $\sum_{(E, \kappa)} r(E) \prod_j p(\kappa(j)) = 1$, over these
+  clauses and choices.
+\end{enumerate}
+In particular $r$ then has no clause without literals, whose empty choice
+of caps is solvable and marks no cap.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{lem:stars}, $p \circ r = (r + p)_R$ is the sum of $r(E)
+\prod_j p(\kappa(j)) \res(E, \kappa)$ over the clauses $E$ of $r$ and
+their choices of caps $\kappa$ with a solvable capping. The residual
+consists of the plain terms of $E$ and of a copy of $w$ for each marked
+cap, under a principal unifier of the capping, and the variables of these
+copies occur in no equation, so the unifier leaves them alone. So the
+residual is $w$ exactly when $E$ has no plain term and exactly one cap is
+marked. All weights are positive, and $w$ is one clause of weight $1$; so
+$p \circ r = w$ exactly when every residual is $w$ and the weights add up
+to $1$.
+\end{proof}
+
+\begin{lemma}[Predicates cut out by probes]\label{proofs:lem:cut-out}
+Let $\sy a$ be a symbol with either sign. On the points of $\{\sy a\}$,
+each of the six predicates
+\begin{leftdisplay}
+&\eqto{[\sy a^\pm(y)]}, \quad \eqto{[\sy a^\pm(c_0)]}, \quad \eqto{[\sy
+  a^\pm(c_1)]}, \quad \eqto{[\sy a^\pm(c_0)]} \orp \eqto{[\sy
+  a^\pm(c_1)]},\\
+&\eqto{[\sy a^\pm(c_0)] + [\sy a^\pm(c_1)]}, \quad \eqto{[\sy
+  a^\pm(c_0), \sy a^\pm(c_1)]}
+\end{leftdisplay}
+is cut out by probes without plain terms, and each of the first five by
+finitely many probes with finitely many clauses. On the points of an
+interface $\{\sy a_1, \dots, \sy a_n\}$, with $n \ge 1$, so is every sum
+$P_1 + \dots + P_n$ in which $P_i$ is one of the first four predicates on
+$\{\sy a_i\}$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The probes (Appendix~\ref{proofs:app-closed-wire}) are of five kinds. The
+\emph{counter} $[\sy a^\mp(y)] \, w$ makes a point a sum of single
+literals without plain terms, by Lemma~\ref{proofs:lem:star-probes}, and
+weighs them; the \emph{ground probe} $[\sy a^\mp(c)] \, w$ weighs the
+literals whose argument unifies with $c$. A \emph{catcher} is an unmarked
+clause $[\sy a^\mp(e)]$ for a ground term $e$: added to a probe, it
+forbids every argument that unifies with $e$. The catcher of $c_1$ serves
+for $c_0$, whose other partners are the variables; the catchers of the
+three ground terms $(c_1, c_0)$, $(c_0, c_1)$ and $(c_1, c_1)$ serve for
+$c_1$, whose other partners are the variables and the pairs with a
+variable, and for the fourth and the fifth predicates. The probe $[\sy
+a^\mp(y), \sy a^\mp(y)] \, w$, which is not a star, sends $\lambda [\sy
+a^\pm(c_0)] + (1 - \lambda) [\sy a^\pm(c_1)]$ to $(\lambda^2 + (1 -
+\lambda)^2) \, w$, and so separates the fourth predicate from the mixtures
+of its two points. The sixth predicate needs catchers of all the ground
+terms other than $c_0$ and $c_1$. For a sum on $n \ge 2$ symbols, counters
+with $n$ linearly independent vectors of weights make the weight on each
+symbol $1$; then half of a probe of $P_i$, plus counters on the other
+symbols, tests the part of the point on $\sy a_i$ alone.
+
+The proof of Theorem~\ref{thm:later}(3) uses these predicates through the
+block tests, and closing the sides of the types weakens the block lemma
+only to closures.
+
+\begin{lemma}[Block tests with closures]\label{lem:closed-block-tests}
+Let $\foc$ accept $\emptyconf$. Interpret each atom $\alpha$ by the \intv\
+type $(\{\sy a\}, \cl(U_\alpha), \cl(X_\alpha))$, where $(\{\sy a\},
+U_\alpha, X_\alpha)$ is a unary interpretation. Fix a switching of a
+formula $F$, and for each leaf $i$ a test $\tau^i$ that satisfies
+$X_\alpha$ if $i$ is a leaf $\alpha$, and $U_\alpha$, relabelled, if $i$ is
+a leaf $\alpha^*$. For a block $b$, let $\Sigma_b$ be the predicate
+satisfied by the sums $\sum_{i \in b} v^i$ in which $v^i$ satisfies
+$U_\alpha$ if $i$ is a leaf $\alpha$, and $X_\alpha$, relabelled, if $i$ is
+a leaf $\alpha^*$. Let $u$ be a point of $F$.
+\begin{enumerate}
+\item $\sum_b \tau^b$ is a test of $F$.
+\item For each block $b$, executing the leaves outside $b$ in $u +
+  \sum_{b' \ne b} \tau^{b'}$ gives a point that satisfies $\cl(\Sigma_b)$.
+\end{enumerate}
+If the wire is closed, and the unary interpretation is one of those of the
+proof of Theorem~\ref{thm:later}(3), then $U_\alpha$, $X_\alpha$ and
+$\Sigma_b$ are closed, and Lemma~\ref{lem:block-tests} holds in this
+interpretation with the connectives of \intv\ types.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-closed-wire}) follows that of
+Lemma~\ref{lem:block-tests}. The \intv\ connectives differ from the
+\compat\ ones only in the points of a tensor and the tests of a par, which
+are the closures of the sums. Each step that executes a sum of points of
+the leaves of a block becomes a morphism that sends $\Sigma_b$ into a
+closed predicate, and transfer extends it to $\cl(\Sigma_b)$; at the root
+block of a tensor, stability (Proposition~\ref{prop:lattice}(1)) gives
+$\cl(\Sigma) + \cl(\Sigma') \le \cl(\Sigma + \Sigma')$ for predicates on
+disjoint interfaces. The sides of the unary interpretations of the proof of
+Theorem~\ref{thm:later}(3) are among the first four predicates of
+Lemma~\ref{proofs:lem:cut-out}, with either sign, and $\Sigma_b$ is a sum
+of them.
+
+\begin{theorem}[The closed wire]\label{thm:closed-wire}
+Let $\foc$ accept $\emptyconf$. The following are equivalent.
+\begin{enumerate}
+\item[(i)] With \intv\ types, the uniform points of every formula are
+  exactly the series of its proof nets.
+\item[(ii)] With \intv\ types, the uniform points of $\alpha^* \tm \alpha$
+  are exactly $w$.
+\item[(iii)] The wire is closed.
+\item[(iv)] For every formula, the series of its proof nets form a closed
+  predicate.
+\item[(v)] With \tgt\ types, the uniform points of $\alpha^* \tm \alpha$
+  are exactly $w$.
+\end{enumerate}
+If they hold, then for a formula with $k$ different atoms the $8 + \lceil
+\log_2 k \rceil$ interpretations of Corollary~\ref{rem:slack-closed} are by
+\intv\ types, and in them a series is a point of the formula exactly when
+it is the series of a proof net. At a focus that rejects $\emptyconf$,
+(i) still implies (ii) and~(iv), each of (ii), (iv) and~(v)
+implies~(iii), and (ii) and~(v) are equivalent.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}[Proof of all but \textup{(iii)} $\Rightarrow$ \textup{(i)}]
+These steps hold at every focus. (i) gives (ii), as $\alpha^* \tm \alpha$
+has one proof net, with the series $w$. (ii) and~(v) are equivalent by
+Proposition~\ref{prop:uniform}(2). The uniform points of a formula form a
+closed predicate (Proposition~\ref{prop:uniform}(1)), so (ii)
+gives~(iii), and (i) gives~(iv). And (iv) for $\alpha^* \tm \alpha$
+is~(iii).
+\end{proof}
+
+For (iii) $\Rightarrow$ (i) (Appendix~\ref{proofs:app-closed-wire}), the
+proof of Theorem~\ref{thm:later}(3) runs with \intv\ types. If the wire is
+closed, every predicate of Lemma~\ref{proofs:lem:cut-out} is closed. So the
+unary interpretations of that proof, and the type of its step~(e), are
+\intv\ types; Lemma~\ref{lem:block-tests} holds in them with the
+connectives of \intv\ types (Lemma~\ref{lem:closed-block-tests}); the
+tensor of the two free \intv\ types of step~(e) has the one point $[\sy
+d_0^+(y)] + [\sy d_1^+(y)]$, as its points are the closure of the sums;
+and the connectives of \intv\ types are functors
+(Theorem~\ref{thm:interval-formulas}(3)). With
+Proposition~\ref{proofs:prop:wire}, the theorem settles the five foci and
+$\Fpow$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:later}(4)]
+$\Fe$ accepts $\emptyconf$, and the wire is closed there
+(Proposition~\ref{proofs:prop:wire}(1)); Theorem~\ref{thm:closed-wire}
+applies.
+\end{proof}
+
+At $\Fpow$, which accepts $\emptyconf$ and closes the wire
+(Proposition~\ref{proofs:prop:wire}(2)), \intv\ types characterise the
+proofs as well. At $\Ffin$, $\FGoI$, $\Fset$ and $\Fone$ the wire is not
+closed (Proposition~\ref{proofs:prop:wire}(3) and~(4)): the uniform points
+$w + \emptyconf$ of Proposition~\ref{prop:beyond-linkings} and the wire
+with a plain term of Theorem~\ref{thm:plain-terms} lie in its closure. At
+$\Fone$ the plain terms are the only obstruction.
+
+\paragraph{Series without plain terms.} The \emph{erasure} $\er(\sigma)$
+of a series $\sigma$ removes the plain terms of each clause and adds the
+weights of the clauses that become equal. At a focus determined by the
+augmentation, a test meets $\sigma$ and $\er(\sigma)$ in scalars of the
+same augmentation, by the argument of Theorem~\ref{thm:plain-terms}
+applied to every clause; so a closed predicate, on points or on tests,
+holds of $\sigma$ exactly when it holds of $\er(\sigma)$. The same argument
+shows that erasure commutes with execution: $\er(\sigma_R) =
+\er(\sigma)_R$.
+
+\begin{theorem}[Series without plain terms]\label{proofs:thm:plain-free}
+Let $\foc$ be determined by the augmentation and accept $\emptyconf$, and
+let $w$ be the only point of $\cl\eqto{w}$ without plain terms, as at
+$\Fone$ (Proposition~\ref{proofs:prop:wire}(3)). With \intv\ types, the
+uniform points without plain terms of every formula are exactly the series
+of its proof nets. Conversely, at every focus, if the uniform points
+without plain terms of $\alpha^* \tm \alpha$ are exactly $w$, then $w$ is
+the only point of $\cl\eqto{w}$ without plain terms.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-closed-wire}) interprets each atom by
+the closures of the sides of the interpretations of
+Theorem~\ref{thm:later}(3), as in Lemma~\ref{lem:closed-block-tests}. A
+probe without plain terms sends a point without plain terms to a series
+without plain terms, as residuals keep only plain terms of clauses. So if
+such a point satisfies the closure of a predicate that probes without
+plain terms cut out, these probes send it into $\cl\eqto{w}$, by transfer,
+hence to $w$ itself, and the point satisfies the predicate. For a uniform
+point without plain terms, every execution in steps (a) to~(d) is without
+plain terms, and Lemma~\ref{lem:closed-block-tests} gives
+Lemma~\ref{lem:block-tests}(2) exactly. In step~(e) the tests of the types
+may carry plain terms, and erasure, which keeps every closed predicate and
+commutes with execution, reduces them to tests without plain terms. The
+converse holds as $\cl\eqto{w}$ lies below the closed predicate of the
+uniform points of $\alpha^* \tm \alpha$.
+
+\begin{corollary}[Erasure]\label{proofs:cor:erasure}
+Under the hypotheses of Theorem~\ref{proofs:thm:plain-free}, a series is a
+uniform point of a formula for \intv\ types exactly when its erasure is the
+series of a proof net of the formula. In particular, at $\Fone$, as at
+$\Fe$ (Corollary~\ref{cor:compare}(2)), $\zs$ is a uniform point of $D^*
+\tm D$ for \tgt\ types and not for \intv\ types.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The uniform points form a closed predicate
+(Proposition~\ref{prop:uniform}(1)), which holds of a series exactly when
+it holds of its erasure, and the erasure has no plain terms; apply
+Theorem~\ref{proofs:thm:plain-free}. The erasure of $\zs$ is $\zs$, which
+is not the series of a proof net, and $\zs$ is a uniform point of $D^* \tm
+D$ for \tgt\ types by Theorem~\ref{thm:later}(2).
+\end{proof}
+
+\paragraph{Tight types.} For \tgt\ types the smallest formula does not
+decide every formula: at $\Fe$ the wire is closed, but $D^* \tm D$
+collapses (Theorem~\ref{thm:later}(2)). It still constrains the focus. If
+\tgt\ types characterise the proofs at a focus, the wire is closed there
+(Theorem~\ref{thm:closed-wire}, (v) $\Rightarrow$ (iii)), and the focus
+lies in the third class of Proposition~\ref{prop:classes}, neither bounded
+nor absorbing (Remark~\ref{rem:slack}). $\Fpow$ and $\foc_+$ lie in this
+class, and the wire is closed at both: at $\Fpow$ by
+Proposition~\ref{proofs:prop:wire}(2), and at $\foc_+$ by the following
+characterisation, which uses \tgt\ types generated by one point.
+
+\begin{proposition}[The wire at $\foc_+$]\label{proofs:prop:q-plus}
+At $\foc_+$, with \tgt\ types, the uniform points of $\alpha^* \tm \alpha$
+are exactly $w$. So the wire is closed at $\foc_+$, and with \intv\ types
+the uniform points of every formula at $\foc_+$ are exactly the series of
+its proof nets.
+\end{proposition}
+% status: by hand, proof in the paper
+
+A uniform point $f$ is a map from each \tgt\ type of $\alpha$ to itself,
+and three kinds of types pin it down (Appendix~\ref{proofs:app-closed-wire}).
+For a ground term $t$, the type generated by $[\sy a^+(t)]$ has the tests
+$[\nil]$ and $[\sy a^-(t), \nil] + \sum_{t' \in T_0} [\sy a^-(t'), \nil]$,
+for the finite sets $T_0$ of ground terms other than $t$, which meet $[\sy
+a^+(t)]$ in $[\nil]$. As $\foc_+$ accepts $[\nil]$ but not $[\nil]$ plus
+another scalar $\ne \zs$, these tests force $f \circ [\sy a_1^+(t)] = [\sy
+a_2^+(t)]$. The type generated by $\frac12 [\sy a^+(t)] + \frac12
+\emptyconf$, with the test $[\sy a^-(t)]$, then forces each clause of $f$
+to have one literal on $\sy a_1$, as $\foc_+$ accepts $\lambda \emptyconf$
+only for the integers $\lambda \ge 1$; and the free type, with the test
+$[\sy a^-(y), \nil]$, forces the weights of $f$ to add up to $1$. Whether
+\tgt\ types characterise the proofs of every formula at $\Fpow$ or at
+$\foc_+$ is open (Section~\ref{sec:limitations}).
+
+\paragraph{What each kind recovers.}\label{sec:recovers}
+Table~\ref{tab:recovers} reads the results of this section at the five
+foci. Its row of \intv\ types is one property read at each focus: whether
+the wire is closed, and at $\Fone$ whether it is closed among the series
+without plain terms.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}
+  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+ & $\Ffin$, $\FGoI$, $\Fset$ & $\Fone$ & $\Fe$\\
+\midrule
+\compat & proof nets (\ref{thm:later}(3)) & proof nets (\ref{thm:later}(3))
+  & proof nets (\ref{thm:later}(3))\\
+\intv & among linkings, the mix nets (\ref{cor:compare}(1)); other series
+  too (\ref{prop:beyond-linkings}) & proof nets among the series without
+  plain terms (\ref{proofs:thm:plain-free}); fails with plain terms
+  (\ref{thm:plain-terms}) & proof nets (\ref{thm:later}(4))\\
+\tgt & among linkings, the mix nets (\ref{thm:later}(1)); other series too
+  (\ref{prop:beyond-linkings}) & fails (\ref{thm:later}(2),
+  \ref{thm:plain-terms}); the sequents of \ref{thm:later}(5), without plain
+  terms & fails on $D^* \tm D$ (\ref{thm:later}(2)); $\alpha^* \tm \alpha$
+  (\ref{cor:compare}(3)); the sequents of \ref{thm:later}(6)\\
+\bottomrule
+\end{tabularx}
+\caption{What each kind of type recovers of the proofs of multiplicative
+linear logic, at the five foci. At $\Fpow$ and $\foc_+$, \intv\ types
+recover the proof nets (\ref{thm:closed-wire}, \ref{proofs:prop:wire}(2),
+\ref{proofs:prop:q-plus}).}
+\label{tab:recovers}
+\end{table}
+
+So \intv\ types single out the proofs with interpretations whose sides are
+cut out by probes and whose tests are chosen, not generated; one closure
+computation, on the two symbols of the wire, decides every formula. Taking
+as tests all those that the points pass would give \tgt\ types, which
+collapse $D^* \tm D$ at the bounded foci (Theorem~\ref{thm:collapse}); by
+Corollary~\ref{cor:compare}(4), at such a focus some atom must stand for
+an \intv\ type that is not \tgt. These interpretations test all formulas at
+once; how few tests suffice for one formula is the question of
+Section~\ref{sec:finite-tests}.
