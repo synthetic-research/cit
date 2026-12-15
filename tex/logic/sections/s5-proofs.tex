@@ -16,19 +16,21 @@ interpretation the series of a proof? Take the formula $\alpha^* \tm
 from the leaf $\alpha^*$, with the symbol $\sy a_1$, to the leaf $\alpha$,
 with the symbol $\sy a_2$. Other series behave like proofs. At
 $\Ffin$, the series $w + \emptyconf$ is a point of the type of $\alpha^*
-\tm \alpha$ in every interpretation by \intv\ or by \tgt\ types. At
-$\Fone$, so is $[\sy a_1^-(y), \sy a_2^+(y), \nil]$, the wire with a plain
-term. At $\Fe$, let
+\tm \alpha$ in every interpretation by \intv\ or by \tgt\ types
+(Proposition~\ref{prop:beyond-linkings}). At $\Fone$, so is $[\sy
+a_1^-(y), \sy a_2^+(y), \nil]$, the wire with a plain term
+(Theorem~\ref{thm:plain-terms}). At $\Fe$, let
 \begin{leftdisplay}
 &D := (\alpha \tp \alpha^*) \tp (\beta \tp \beta^*);
 \end{leftdisplay}
 then every series on the interface of $D^* \tm D$, the empty series
-included, is a point of its type in every interpretation by \tgt\ types.
-The first and the third of these come from the way the focus treats the
-scalars, the series without literals: $\Ffin$ accepts $s + \emptyconf$
-whenever it accepts $s$, and $\Fe$ accepts only scalars with bounded
-coefficients, which leaves a map from a \tgt\ type to itself no room to
-carry a scalar. The second comes from what the focus forgets: a test
+included, is a point of its type in every interpretation by \tgt\ types
+(Theorem~\ref{thm:later}(2)). The first and the third of these come from
+the way the focus treats the scalars, the series without literals: $\Ffin$
+accepts $s + \emptyconf$ whenever it accepts $s$
+(Proposition~\ref{prop:absorbed-act}), and $\Fe$ accepts only scalars
+with bounded coefficients, which leaves a map from a \tgt\ type to itself
+no room to carry a scalar (Theorem~\ref{thm:collapse}). The second comes from what the focus forgets: a test
 cannot see a plain term through the augmentation. Which foci, then, let
 the types single out the proofs, and which kind of type does it?
 
@@ -1005,7 +1007,7 @@ Schalk and Steele over those of their categories that are zero-sum-free,
 for the focus that accepts only the canonical map from the unit of the
 tensor to that of the par \cite[Fact~2.12 and Thm.~5.11]{SchalkSteele2015}.
 Here the mix rule fails: a linking with two components in a switching
-meets its block tests in $2 \emptyconf$, whereas
+meets its block tests in $2 \emptyconf$ (Lemma~\ref{lem:switching-tests}), whereas
 Lemma~\ref{lem:block-tests}(3) asks $\emptyconf$ of a point. This comes
 from the chosen points and tests and their tensor and par, not from the
 focus: it holds even when the focus accepts $2 \emptyconf$. Other models
