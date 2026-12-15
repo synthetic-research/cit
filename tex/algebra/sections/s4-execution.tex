@@ -357,10 +357,10 @@ systems''), which may satisfy the axioms \textup{(C1)} \emph{types are
 kept}, \textup{(C2)} \emph{naturality}, \textup{(C3)} \emph{locality} and
 \textup{(C4)} \emph{staging}, and $\Rk$ its groupoid of configurations and
 bijections of positions. The classes of configurations span an algebra
-$\Lam_{\Confs}$ over $\field$, with the product of configurations; it is
+$\Lam(\Confs)$ over $\field$, with the product of configurations; it is
 commutative, with the empty configuration as unit, and we write a
 configuration also for its class. For stellar resolution, $\Rk$ is $\Rcat$
-and $\Lam_{\Confs}$ is $\Lam$ (\compI, Lemma ``Stellar resolution is a
+and $\Lam(\Confs)$ is $\Lam$ (\compI, Lemma ``Stellar resolution is a
 contraction system''). A \emph{groupoid over} $\Rk$, as in~\compI, has a
 functor $p$ to $\Rk$, with $p(y) = (S_y, C_y)$, and here a weight
 $w(y) \in \field$ and a degree $n(y) \in \mathbb{N}$ for each object, equal
@@ -368,7 +368,7 @@ on isomorphic objects. It is \emph{finite in each degree} when it has
 finitely many classes of each degree, and its \emph{series} is then
 \begin{leftdisplay}
 \mu(Y) := \sum_{[y]} \frac{w(y)}{\lvert\Aut y\rvert} \, z^{n(y)} \, C_y
-  \;\in\; \series{\Lam_{\Confs}}.
+  \;\in\; \series{\Lam(\Confs)}.
 \end{leftdisplay}
 A programme is such a groupoid over $\Rcat$, with degrees at least $1$,
 and this is its series.
@@ -387,7 +387,7 @@ $c(\lambda) \in \{1, \dots, \selm(\lambda)\}$ on its pairs, over the
 residual $C_y/N$; and the \emph{execution} $\Int_\sel(X)$, the full
 subgroupoid of $\Econf_\sel(\Fam(X))$ on the families that are nonempty and
 connected by their matchings. The \emph{expectation} of $\sel$ is the
-$\field[\![z]\!]$-linear map of $\series{\Lam_{\Confs}}$, applied
+$\field[\![z]\!]$-linear map of $\series{\Lam(\Confs)}$, applied
 coefficientwise, that sums over these matchings:
 \begin{leftdisplay}
 \E_\sel[C] := \sum_{(N, c)} C/N,
@@ -458,7 +458,7 @@ e^{\mu(\Int_\sel(X))} &= \mu\bigl(\Fam(\Int_\sel(X))\bigr)
 \end{leftdisplay}
 by (1) for $\Int_\sel(X)$, by~\compI's Theorem ``Families'' with (4), by
 (2), and by (1) for $X$. The exponential is a bijection from
-$z\series{\Lam_{\Confs}}$ onto $1 + z\series{\Lam_{\Confs}}$, with the
+$z\series{\Lam(\Confs)}$ onto $1 + z\series{\Lam(\Confs)}$, with the
 logarithm as its inverse, so taking logarithms gives the formula.
 \end{proof}
 

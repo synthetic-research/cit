@@ -1,4 +1,572 @@
-% The coordinator writes this file.
+% The tables of the previous appendix float; without the page break they
+% are set after the whole notation table.
+\clearpage
+% ===========================================================================
 \section{Notation}\label{app:notation}
+% ===========================================================================
 
-To be written.
+Table~\ref{tab:notation} lists the notation of the paper section by
+section, and then what the appendices add; notation that
+Section~\ref{sec:formula} previews is listed with the section that defines
+it. The last column gives the definition, section or subsection that
+introduces each symbol; ``from \compI'' marks notation of \compI, with the
+place where this paper recalls it. Concrete symbols are set upright, as
+$\sy c$, $\sy a$ and $\nil$, and a letter that stands for any symbol is
+italic, as $f$; sans-serif, calligraphic, blackboard and fraktur letters
+are symbols of their own. Square brackets enclose lists and
+configurations, and a substitution follows its expression, as in
+$t[\theta]$. A set of symbols or a multiplicity as a subscript of a series
+or of a programme marks its execution, as in $S_B$, $X_B$ and $S_m$, which
+binds more tightly than sum, as in $X_A + Y$. Primes and indices give
+further objects of the same kind, as $X'$ and $B_1$, unless a row says
+otherwise. Letters that serve one example or one step of a proof are not
+listed. Some letters have a second role in part of the paper: $A$, $C$,
+$E$, $F$, $G$, $H$, $K$, $L$, $N$, $P$, $Q$, $S$, $T$, $U$, $V$, $X$, $Y$,
+$Z$, $a$, $b$, $c$, $e$, $g$, $h$, $m$, $p$, $q$, $r$, $s$, $t$, $u$, $v$,
+$x$, $y$, $\delta$, $\varepsilon$, $\iota$, $\mu$, $\nu$, $\pi$, $\sigma$,
+$\phi$, $\Gamma$, $\Delta$, $\Theta$, $\Lambda$, $\Phi$ and $\Omega$; the
+table lists each role in the group where it is introduced. The notation of the
+sources, which quotations keep, is marked as theirs.
+
+\begingroup
+\small
+\begin{longtable}{@{}L{0.22\textwidth}L{0.57\textwidth}L{0.14\textwidth}@{}}
+\toprule
+Symbol & Meaning & Defined in \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table~\ref{tab:notation}, continued}} \\
+\toprule
+Symbol & Meaning & Defined in \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{Notation, by topic. Each row gives a symbol, its meaning, and the
+definition, section or subsection where it is introduced.}
+\label{tab:notation}
+\endlastfoot
+% ---------------------------------------------------------------------------
+\multicolumn{3}{@{}l}{\emph{One formula} (Section~\ref{sec:formula})} \\
+\addlinespace[2pt]
+$K$; $C_{\sy a}$, $C_{\sy d}$; $X$ & the clauses $[\sy b^+, \sy b^-, \sy
+  e^+]$, $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$ of the cycle; the plain
+  programme $K + C_{\sy a} + C_{\sy d}$, executed on $\{\sy b, \sy e\}$ &
+  Ex.~\ref{formula:cycle} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{The algebra of configurations}
+  (Section~\ref{sec:configurations})} \\
+\addlinespace[2pt]
+$\Sym$; $\nil$; $\Var$ & the symbols; the designated symbol; the variables
+  & from \compI, Sec.~\ref{configurations:configurations} \\
+$x$, $y$; $t$, $u$ & variables, also $u$, $v$ in
+  Section~\ref{contraction:separating}; terms, from variables and symbols
+  by pairs $(t, u)$ & Sec.~\ref{configurations:configurations} \\
+$f$; $s$, $\bar s$ & a symbol, a \emph{constant} as a term; a sign, $+$ or
+  $-$, and the opposite sign & Sec.~\ref{configurations:configurations} \\
+$\ell$, $m$; $f^s(t)$ & literals; the literal of sign $s$, symbol $f$
+  and argument $t$ & Sec.~\ref{configurations:configurations} \\
+$\sym(\ell)$; $e$ & the symbol of $\ell$; an expression, a \emph{plain
+  term} or a literal, \emph{ground} when it has no variable &
+  Sec.~\ref{configurations:configurations} \\
+$f(t)$; $f^s$ & the pair $(f, t)$, tuples nested to the right and closed
+  by $\nil$; the literal $f^s(\nil)$ &
+  Sec.~\ref{configurations:configurations} \\
+$\theta$, $\sigma$ & substitutions; $\theta\sigma$ applies
+  $\theta$, then $\sigma$ & Sec.~\ref{configurations:configurations} \\
+$L$; $L \var L'$ & a list, expressions indexed by a finite set of
+  \emph{positions}; variants, equal up to renamings &
+  Sec.~\ref{configurations:configurations} \\
+$K$; $\emptyconf$ & a configuration, a list up to variants; the empty one
+  & Sec.~\ref{configurations:configurations} \\
+$A$, $B$ & sets of symbols; a literal is \emph{on} $B$ when its symbol
+  lies in $B$ & Sec.~\ref{configurations:configurations} \\
+$K K'$ & the product, with the unit $\emptyconf$; positions that share a
+  variable lie in one \emph{component} &
+  Def.~\ref{def:configuration} \\
+$\ell \dual \ell'$ & complementary literals; a \emph{partner} of $\ell$ is
+  a literal complementary to it & from \compI,
+  Sec.~\ref{configurations:labels} \\
+$\lab{e}{e'}$; \textup{(W1)} & a labelled expression, with the value $e$
+  and the label $e'$; $e$ is an instance of $e'$ & from \compI,
+  Sec.~\ref{configurations:labels} \\
+$K$, $L$ & also labelled configurations and labelled lists & from \compI,
+  Sec.~\ref{configurations:labels} \\
+$\labels(K)$; $\Forget(K)$ & the labels of $K$; the configuration of its
+  values & Def.~\ref{def:labelled} \\
+$P$, $Q$; $t \eqd u$ & pairs of positions, \emph{admissible} on $B$ with
+  complementary labels on $B$; the equation of a pair &
+  Def.~\ref{def:matching} \\
+$M$; $E(M)$; $\theta_M$ & a matching, a set of disjoint admissible pairs;
+  their equations; a principal unifier of them & Def.~\ref{def:matching}
+  \\
+$\ctr{K}{M}$; $\ctr{K}{P}$ & the contraction of $K$ along $M$, its
+  \emph{residual}; $\ctr{K}{\{P\}}$ & Def.~\ref{def:matching} \\
+$\field$ & a field of characteristic~$0$; $\mathbb{R}$ to evaluate &
+  Sec.~\ref{configurations:algebras} \\
+$\Alg$; $\Lam$; $\Lam_L$ & the configuration algebra; the labelled one;
+  its span of the configurations with labels in a set $L$ &
+  Def.~\ref{def:algebra} \\
+$\Forget$; $\iota$ & forgetting labels, $\Lam \to \Alg$; labelling by
+  itself & Def.~\ref{def:algebra} \\
+$\zs$; $1$ & the empty sum; $\emptyconf$, as a scalar stands for its
+  multiple of $\emptyconf$ & Sec.~\ref{configurations:algebras} \\
+$z$; $\series{\Lam}$; $z\series{\Lam}$ & the variable of the degree;
+  formal series, likewise $\series{\Alg}$; those of positive degree &
+  Def.~\ref{def:series} \\
+$F$, $G$, $S$, $T$; $e^F$; $\log$ & series; the exponential; the logarithm
+  & Def.~\ref{def:series} \\
+$(n, K)$; $s_{n,K}$ & a \emph{clause} of $S$, of \emph{degree} $n$; its
+  \emph{weight}, the coefficient of $z^n K$ & Def.~\ref{def:series} \\
+$\aug$ & the augmentation, $\aug(K) := 1$, on each coefficient &
+  Def.~\ref{def:series} \\
+$O$; $\Req(O)$; $\Req_B(O)$ & obligations; the literals with a partner in
+  $O$; those on $B$ & from \compI, Sec.~\ref{configurations:requirement}
+  \\
+$R$ & a requirement set, of literals up to renaming; \emph{completeness}
+  requires all literals & Def.~\ref{def:requirement} \\
+$\cp_{B,R}$; $\Img_{B,R}$ & the requirement projection: it kills what has
+  an occurrence required on $B$; its image &
+  Def.~\ref{def:requirement} \\
+$\cp_B$; $\Free{B}$; $\Ideal{B}$ & the completeness projection: it keeps
+  what has no literal on $B$; its image; its kernel &
+  Def.~\ref{def:requirement} \\
+$\cp_B$, $\Img_B$ on $\Lam$ & $\cp_{B,R}$ and $\Img_{B,R}$ for $R$ all
+  literals & Sec.~\ref{configurations:requirement} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Contraction} (Section~\ref{sec:contraction})}
+  \\
+\addlinespace[2pt]
+$\Types$; $\dual$; $\Types_B$ & the types of a linear contraction system;
+  complementarity; the types on $B$ & from \compI,
+  Def.~\ref{def:contraction-system-linear} \\
+$S$; $\Confs[S]$; $\typ(C)$ & a finite set of positions; the
+  configurations on $S$; the types of a configuration $C$ &
+  Def.~\ref{def:contraction-system-linear} \\
+$C C'$; $s_*$ & the product, on $S \sqcup S'$; the transport along a
+  bijection $s$ of positions & Def.~\ref{def:contraction-system-linear} \\
+$N$; $\ctr{C}{N}$ & a matching of $C$; the contraction, in
+  $\field\Confs[S \setminus \bigcup N]$ &
+  Def.~\ref{def:contraction-system-linear} \\
+\textup{(C1)}--\textup{(C4)}; \textup{(U)}; \textup{(R)} & the axioms:
+  types kept, naturality, locality, staging; unitarity; realisation &
+  Def.~\ref{def:contraction-system-linear} \\
+$\sigma$; $\ctr{C}{\sigma}$ & an ordering $(P_1, \dots, P_k)$ of a
+  matching; the contraction pair by pair & Sec.~\ref{contraction:systems}
+  \\
+$\Rk$; $\Lam(\Confs)$ & the groupoid of configurations and bijections of
+  positions; the algebra on its classes $[C]$ & from
+  \compI, Sec.~\ref{contraction:systems} \\
+$\D_B$; $e^{\D_B}$ & the contraction operator, the sum of the
+  $[\ctr{C}{P}]$ over the pairs $P$ on $B$; its exponential &
+  Def.~\ref{def:contraction} \\
+$\cp_{B,R}$ & for a set $R$ of types, the projection that kills the
+  configurations with a type in $R \cap \Types_B$ &
+  Def.~\ref{def:contraction} \\
+$\fus{F}{G}_B$ & the fusion bracket $\D_B(F G) - \D_B(F) \, G - F \,
+  \D_B(G)$ & Def.~\ref{def:fusion} \\
+off $B$ & said of a series with no position of a type in $\Types_B$ &
+  Prop.~\ref{prop:laws} \\
+$\val(C, N)$ & the average of $[\ctr{C}{\sigma}]$ over the orderings of
+  $N$ & Sec.~\ref{contraction:operators} \\
+$X$; $x$; $p(x) = (S_x, C_x)$ & a groupoid over $\Rk$; an object; its
+  configuration & from \compI, Sec.~\ref{contraction:correspondence} \\
+$w(x)$, $n(x)$; $\mu(X)$ & the weight and the degree, at least $1$; the
+  series $\sum_{[x]} w(x) \, z^{n(x)} [C_x] / \lvert\Aut x\rvert$ &
+  Sec.~\ref{contraction:correspondence} \\
+$\Fam(X)$; $C_F$; $(\phi, g)$ & the finite families $F = (x_v)_{v \in
+  V}$; their product; a morphism, a bijection with morphisms $g_v$ & from \compI, Sec.~\ref{contraction:correspondence} \\
+$\Gamma = (F, N)$; $\val(\Gamma)$ & an interaction, a family with a
+  matching of $C_F$; $\val(C_F, N)$ & Sec.~\ref{contraction:correspondence}
+  \\
+$\mathbb{S}$; $\mathbb{B}$ & a commutative semiring without zero
+  divisors; the Booleans &
+  Ex.~\ref{ex:contraction-relational} \\
+$X_a$; $T$ & a finite set of indices for each symbol $a$; a tensor, a
+  configuration of the relational system & Ex.~\ref{ex:contraction-relational}
+  \\
+$\mathrm{N}$, $\mathrm{Q}$; $\nu[T]$ & the swap and the identity on $\{0,
+  1\}$; the total mass & Ex.~\ref{ex:contraction-relational}
+  \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{The execution formula}
+  (Section~\ref{sec:execution})} \\
+\addlinespace[2pt]
+$\E_{B,R}$; $\E_{B,O}$; $\E_B$ & the expectation $\cp_{B,R} \,
+  e^{\D_B}$; $\E_{B,\Req(O)}$; $\cp_B \, e^{\D_B}$, under completeness &
+  Def.~\ref{def:execution} \\
+$(S, O)$; $(S, O)_B$; $S_B$ & an algebraic programme; its execution
+  $(S_B, O)$, with $S_B := \log \E_{B,O}[e^S]$, or $\log \E_B[e^S]$ under
+  completeness & Def.~\ref{def:execution} \\
+$(S, O) + (T, O')$ & the sum $(S + T, O \cup O')$ &
+  Def.~\ref{def:execution} \\
+$\Rcat$; $\Aut_{\Rcat}(L)$ & the groupoid of the labelled lists; the
+  \emph{symmetries} of $L$ & from \compI, Sec.~\ref{execution:programmes}
+  \\
+$X$, $Y$; $p$; $\ob(X)$; $X^{\cp}$ & programmes; their functor to
+  $\Rcat$; the obligations, which contain the labels; the completion &
+  from \compI, Sec.~\ref{execution:programmes} \\
+$\mu(X)$; $X + Y$; $\zs$ & the series $\sum_{[x]} w(x) \, z^{n(x)} p(x) /
+  \lvert\Aut x\rvert$; the sum; the empty programme &
+  Def.~\ref{def:programme} \\
+$(L, O, w, G)$ & a skeletal presentation: lists $L_j$, of configurations
+  $K_j$, weights $w_j$, degrees $n_j$, groups $G_j$ and $p_j \colon G_j \to
+  \Aut_{\Rcat}(L_j)$ & from \compI, Sec.~\ref{execution:programmes} \\
+$\Gamma$; $V_\Gamma$; $x_v$; $M_\Gamma$ & an interaction; its instances;
+  the object at $v$; its links & from \compI, Def.~\ref{def:interaction} \\
+$o = (v, r)$; $e_o$, $\ell_o$; $y_v$ & an occurrence; its value and its
+  label; the variable $y$ renamed at $v$ & Def.~\ref{def:interaction} \\
+$E(\Gamma)$; $\theta_\Gamma$; $\res(\Gamma)$ & the equations of the links;
+  a principal unifier; the residual, of the unlinked occurrences &
+  Def.~\ref{def:interaction} \\
+$w(\Gamma)$; $n(\Gamma)$; $\Aut\Gamma$ & $\prod_v w(x_v)$; $\sum_v
+  n(x_v)$; the automorphisms & Def.~\ref{def:interaction} \\
+$\Int_{B,O}(X)$; $\Int_B(X)$ & the interactions \emph{accepted} on $B$
+  relative to $O$; $\Int_{B,\ob(X)}(X)$ & Def.~\ref{def:interaction} \\
+$X_B$; $\delta_\kappa$ & the execution, on $\Int_B(X)$; in a residual
+  programme, the interaction of a class $\kappa$ &
+  Def.~\ref{def:interaction} \\
+$r(\Gamma)$ & the plain residual $\Forget(\res(\Gamma))$ &
+  Sec.~\ref{execution:programmes} \\
+$Y$; $y$; $\mu(Y)$ & a groupoid over $\Rk$, with degrees in $\mathbb{N}$;
+  an object; its series & Sec.~\ref{execution:counts} \\
+$\sel = (\selm, \selq)$ & a selection: \emph{marks} $\selm$ for each pair
+  of types, and required types $\selq$ & from \compI,
+  Sec.~\ref{execution:counts} \\
+$\Econf_\sel(Y)$; $c$ & the triples of an object, a complete solvable
+  matching and marks; the marks & from \compI, Sec.~\ref{execution:counts}
+  \\
+$\Int_\sel(X)$; $\E_\sel$ & the execution of $\sel$; its expectation,
+  $\E_\sel[C] := \sum_{(N, c)} \ctr{C}{N}$ & from \compI,
+  Sec.~\ref{execution:counts} \\
+$\bar\sel$ & $(\bar\selm, \selq)$, with $\bar\selm := \min(\selm, 1)$ &
+  Lem.~\ref{lem:valuation} \\
+$\mathfrak{S}_m$; $\wr$ & the symmetric group; the wreath product &
+  Sec.~\ref{execution:counts} \\
+$\Lambda Y$ & the inertia groupoid: objects with an automorphism &
+  Sec.~\ref{execution:counts} \\
+$\tau$; $1_B$ & a parameter vector $(\tau_f)_{f \in \Sym}$, a scalar
+  $\tau$ standing for $\tau 1_B$; $1$ on $B$, $0$ elsewhere &
+  Sec.~\ref{execution:flow} \\
+$\D_\tau$; $\Flow_\tau$ & $\sum_f \tau_f \, \D_{\{f\}}$; the contraction
+  flow $S \mapsto \log(e^{\D_\tau} e^S)$ & Sec.~\ref{execution:flow},
+  Thm.~\ref{thm:flow} \\
+$\sel_\tau$ & the selection $(\tau 1_B, \emptyset)$, for an integer $\tau$
+  & Sec.~\ref{execution:flow} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{The algebra of composition}
+  (Section~\ref{sec:composition})} \\
+\addlinespace[2pt]
+$S_A$ & $\log \E_{A,R}[e^S]$, for a fixed requirement set $R$ &
+  Sec.~\ref{sec:composition} \\
+$\Lam$; $\Lam_L$; $R$ & in Sections~\ref{composition:regimes}
+  to~\ref{composition:exact}, the algebra of a linear contraction system;
+  its part with types in a set $L$; a set of types &
+  Sec.~\ref{composition:regimes} \\
+$\Graph_B$; $\Graph_B[L]$ & the contraction graph: the types, with an edge
+  for complementary types on $B$; its part on $L$ & Def.~\ref{def:graph}
+  \\
+forced, free & said of an edge, a pair or a link with an end in $R$, or
+  with none & Def.~\ref{def:graph} \\
+covering, full & regimes: every edge of $\Graph_B[L]$ is forced; every
+  vertex of it with an edge is in $R$ &
+  Def.~\ref{def:graph} \\
+$\D_\Phi$; $\Dforced_B$, $\Dfree_B$ & the contraction along a set $\Phi$
+  of edges; along the forced and the free edges on $B$ &
+  Def.~\ref{def:multiplicity} \\
+$m$; $m_f$; $|m|$; $1_B$ & a multiplicity $\Sym \to
+  \mathbb{N}$; its value at $f$; its support; the multiplicity of $B$ &
+  from \compI, Def.~\ref{def:multiplicity} \\
+$\Dfree_\tau$; $\D_{(\tau,B),R}$ & $\sum_f \tau_f \, \Dfree_{\{f\}}$;
+  $\Dforced_B + \Dfree_\tau$, of \emph{forced support} $B$ &
+  Def.~\ref{def:multiplicity} \\
+$\E_{(\tau,B),R}$ & $\cp_{B,R} \, e^{\D_{(\tau,B),R}}$ &
+  Def.~\ref{def:multiplicity} \\
+$\D_{m,R}$; $\E_{m,R}$ & $\D_{(m,|m|),R}$; $\E_{(m,|m|),R}$, the
+  expectation of the selection $(m, R)$ & Def.~\ref{def:multiplicity} \\
+$S_m$; $(S, O)_m$ & $\log \E_{m,R}[e^S]$; $(\log \E_{m,\Req(O)}[e^S], O)$
+  & Def.~\ref{def:multiplicity} \\
+$\Sym_{\mathrm{free}}$; $\Sym_{\mathrm{cov}}$; $\E_f$ & the symbols with a
+  free edge; the other symbols of types in $L \cap R$; $\E_{\{f\},R}$ &
+  Cor.~\ref{cor:staging-monoid} \\
+$c_m(M)$, $c_m(\Gamma)$; $k(\Gamma)$ & the product of the $m_f$ over the
+  free pairs or links, each on its symbol $f$; the number of free links on
+  $A \cap B$ &
+  Prop.~\ref{prop:matching-multiplicities}, Cor.~\ref{cor:free-links} \\
+$\E_B$; $\Img$ & in Theorem~\ref{thm:classification}, $\E_{B,R}$ and
+  $\Img_{B,R}$ & Thm.~\ref{thm:classification} \\
+blocks system & configurations with blocks of positions, of the types
+  $\sy f^+$ and $\sy f^-$ & Sec.~\ref{composition:exact} \\
+invariant & said of an algebraic programme whose labels lie in its
+  obligations & Sec.~\ref{composition:semilattice} \\
+$f^s_\flat$; $\Fr_O$ & new symbols; freezing, which turns $f^s(t)$, if
+  its label has no partner in $O$, into $(f^s_\flat, t)$ &
+  Def.~\ref{def:uncolouring} \\
+free of $A$; \textup{(P1)}, \textup{(P2)} & no obligation is a literal on
+  $A$; the privacy conditions, and \textup{(P2)} on a set $H$ of symbols &
+  from \compI, Def.~\ref{def:privacy} \\
+$\widetilde{X_A}$ & the part of $X_A$ whose residuals have no occurrence
+  required on $A$ & Cor.~\ref{cor:filter} \\
+support & the obligations that are not labels &
+  Sec.~\ref{composition:weighted} \\
+$Z$; $\mu_K(Z)$ & a programme; for weights in $[0, \infty]$, the weight
+  of $K$ in $\mu(Z)$ & Sec.~\ref{composition:weighted} \\
+$\Res(Z_B)$; $Z^\flat$ & the residuals up to variants; a presentation
+  with its groups forgotten & Sec.~\ref{composition:sets} \\
+counts; rigid & the numbers of classes with each residual; with the
+  identity as only automorphism & Sec.~\ref{composition:sets} \\
+$\varpi$; $\mu^\varpi$ & a weight of classes in place of $1 /
+  \lvert\Aut\Gamma\rvert$; the series with it & Sec.~\ref{composition:sets}
+  \\
+shape & interactions up to bijections of indices and instances that
+  keep the links & Sec.~\ref{composition:sets} \\
+$\Expand$; $\Collapse$ & the expansion $\Int_B(X_A + Y) \to \Int_{A \cup
+  B}(X + Y)$; its quasi-inverse & from \compI, Sec.~\ref{sec:two-routes} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{What a coefficient costs and keeps}
+  (Section~\ref{sec:coefficients})} \\
+\addlinespace[2pt]
+$B$; $L^+$, $L^-$ & in Section~\ref{sec:complexity}, $\{\sy c\}$; the lists
+  $[\sy c^+(t_1), \dots, \sy c^+(t_d)]$ and $[\sy c^-(u_1), \dots, \sy
+  c^-(u_d)]$ & Sec.~\ref{sec:complexity} \\
+$X(L^+, L^-)$; $N(L^+, L^-)$ & the plain programme of the two lists; the
+  coefficient of $z^2 \emptyconf$ in its execution on $B$ &
+  Sec.~\ref{sec:complexity} \\
+solvable & said of a permutation $\beta$ when the equations $t_i \eqd
+  u_{\beta(i)}$ have a common unifier & Sec.~\ref{sec:complexity} \\
+\#P; $\Sigma^0_1$ & Valiant's class of counting functions; the sets that
+  an algorithm can list & Sec.~\ref{sec:complexity} \\
+$\mathsf{G}$; $\operatorname{col}_3(\mathsf{G})$ & a finite graph; its
+  number of proper colourings with three colours & Sec.~\ref{sec:complexity}
+  \\
+$m_t$; $\operatorname{perm}(A)$ & the number of $i$ with $t_i = t$; the
+  permanent of the matrix with $A_{ii'} = 1$ when $t_i$ and $u_{i'}$ unify
+  & Thm.~\ref{thm:complexity} \\
+$\Herb$; $\nu$ & the ground terms; a ground substitution &
+  Def.~\ref{def:grounding} \\
+$L[\nu]$; $\Gr(L)$ & the ground instance, with the labels kept; the
+  ground substitutions of $L$ & Def.~\ref{def:grounding} \\
+$\rho_s$; $\Gr(s)$ & the renaming of a morphism $s$ of $\Rcat$; $\nu
+  \mapsto \rho_s^{-1} \nu$ & from \compI, Def.~\ref{def:grounding} \\
+$X^\gr$; $K^\gr$, $F^\gr$ & the grounding, of the objects $(x, \nu)$; the
+  sum of the ground instances, term by term & Def.~\ref{def:grounding} \\
+$\Var_\Gamma$; $\Sol(\Gamma)$ & the variables $y_v$ of $\Gamma$; its
+  ground solutions $\sigma \colon \Var_\Gamma \to \Herb$ &
+  Sec.~\ref{sec:grounding} \\
+$\rho_h$; $\Sol(h)$ & the renaming of an isomorphism $h$; $\sigma \mapsto
+  \rho_h^{-1} \sigma$ & Sec.~\ref{sec:grounding} \\
+$\int \Sol$; $\Stab(\sigma)$; $\Gamma^\sigma$ & the groupoid of elements;
+  the stabiliser of $\sigma$; the interaction over $X^\gr$ &
+  Sec.~\ref{sec:grounding} \\
+$\Par(\Gamma)$; $\Par_{\res}(\Gamma)$ & the parameters, the variables of
+  the $y[\theta]$; those of the residual & Sec.~\ref{sec:grounding} \\
+$\hid(\Gamma)$ & the number of \emph{hidden} parameters, those of
+  $\Par(\Gamma) \setminus \Par_{\res}(\Gamma)$ & Sec.~\ref{sec:grounding}
+  \\
+$\pi \colon \mathcal{A} \to \mathcal{C}$ & a discrete fibration: each
+  morphism out of $\pi(a)$ has exactly one lift & Sec.~\ref{sec:grounding}
+  \\
+$\varepsilon_\Gamma$; $\varepsilon$ & the map $\Sol(\Gamma) \to
+  \Gr(\res(\Gamma))$; the natural transformation $\Sol \Rightarrow \Gr
+  \circ \res$ & Thm.~\ref{thm:grounding} \\
+$\mu_h$ & the bijection $\Par(\Gamma) \to \Par(\Gamma')$ of $h$ &
+  Prop.~\ref{prop:hidden} \\
+flat; $U$; $q$ & said of $X$ when its unifiers send variables to
+  variables or constants; a finite universe of constants; its size &
+  Sec.~\ref{sec:grounding} \\
+$\Gr_U$, $X^{\gr,U}$, $\Sol_U$ & the same, with values in $U$ &
+  Sec.~\ref{sec:grounding} \\
+$\Pol_{G,Y}(q)$; $c(g)$ & $\frac{1}{\lvert G\rvert} \sum_g q^{c(g)}$, for
+  a group $G$ acting on a finite set $Y$; the number of cycles of $g$ &
+  Sec.~\ref{sec:grounding} \\
+$N_K(\Gamma)$; $T_n(q)$, $W_n(q)$ & the number of classes over $\Gamma$
+  with residual $K$; of classes of degree $n$, and their weight & Prop.~\ref{coefficients:finite-universe} \\
+$[L; h]$ & a twisted configuration, a labelled list with a symmetry, up
+  to transport & Def.~\ref{def:twisted} \\
+$\Zring$; $\psi_k$ & the cycle-index ring, over $\mathbb{Q}$; Adams
+  operations & Def.~\ref{def:twisted} \\
+$\Exp$; $\Log$; $\mob$ & plethystic exponential and logarithm;
+  M\"obius function & Def.~\ref{def:twisted} \\
+$Z(Y)$ & the cycle index, $\sum_{[y]} \frac{z^{n(y)}}{\lvert\Aut
+  y\rvert} \sum_g [p(y); p(g)]$ & Def.~\ref{def:cycle-index} \\
+$\chi_X$ & the character, which counts the points of the framed fibre
+  that a symmetry fixes & from \compI, Def.~\ref{def:cycle-index} \\
+$C(h)$; $H_\kappa$ & the centraliser of $h$; the framed image of $\Aut
+  x_\kappa$ & Prop.~\ref{coefficients:keeps}, Sec.~\ref{sec:cycle-index}
+  \\
+$\Et_{B,R}$; $\Et_{B,O}$, $\Et_B$ & the twisted expectation, over the
+  matchings that $h$ keeps; its forms as for $\E$ &
+  Def.~\ref{def:twisted-expectation} \\
+$\iota_1$; $H_m$ & $K \mapsto [K; 1]$; $\prod_\kappa \Aut(x_\kappa) \wr
+  \mathfrak{S}_{m_\kappa}$, whose elements have a \emph{holonomy} on each
+  cycle of copies & Sec.~\ref{sec:cycle-index} \\
+$\eta$ & the map $[L; 1] \mapsto K$, the configuration of $L$, and $[L;
+  h] \mapsto \zs$ for $h \ne 1$ & Sec.~\ref{sec:cycle-index} \\
+$[L; h]^{\gr,U}$ & the sum of the $[L[\nu]; h]$ over the $\nu \in
+  \Gr_U(L)$ that $h$ fixes & Sec.~\ref{sec:cycle-index} \\
+$c(h)$; $c'(h)$ & the numbers of cycles of $\mu_h$ on the hidden
+  parameters and on those of the residual &
+  Prop.~\ref{coefficients:ground-cycle-index} \\
+$\zeta_{e,l}$; $\mathbb{Q}[\zeta]$ & indeterminates, for a ground
+  expression $e$ and a cycle length $l$; their polynomials &
+  Prop.~\ref{prop:ground-cycle-index} \\
+$X_A^+$ & $X_A$ with a new position, labelled by a variable $x_0$, for
+  each hidden parameter & Prop.~\ref{coefficients:after-stage} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Classical cases}
+  (Section~\ref{sec:classical})} \\
+\addlinespace[2pt]
+$\phi$, $\bar\phi$ & $[\sy b^+]$ and $[\sy b^-]$; in
+  Section~\ref{sec:goi-wick}, a standard complex Gaussian variable and its
+  conjugate & Sec.~\ref{sec:classical} \\
+$\mathcal{N}_1$; $\delta_{a\bar a}$ & the standard complex Gaussian law;
+  Kronecker's delta & Sec.~\ref{sec:goi-wick} \\
+$\Alg_\gr$; $\lambda = (f, t)$ & the span of the ground configurations; a
+  location, a symbol with a ground term & Sec.~\ref{sec:goi-wick} \\
+$\lambda^s$; $\phi_\lambda$, $\bar\phi_\lambda$ & the literal $f^s(t)$;
+  the indeterminates $[\lambda^+]$ and $[\lambda^-]$ &
+  Sec.~\ref{sec:goi-wick} \\
+$U$; $\mathcal{N}_U$ & a finite set of locations; the law of independent
+  standard complex Gaussian $\phi_\lambda$ & Thm.~\ref{thm:goi-wick} \\
+$[\lambda^-, \lambda'^+]$ & the edge $\bar\phi_\lambda \phi_{\lambda'}$
+  from $\lambda$ to $\lambda'$, with a \emph{tail} and a \emph{head}; a
+  \emph{loop} when $\lambda = \lambda'$ & Def.~\ref{def:goi-edges} \\
+$\Omega$; $\Mat_U$; $\trace$ & the matrix of a series of edges on $U$,
+  tails in the rows; the square matrices on $U$; the trace &
+  Def.~\ref{def:goi-edges} \\
+$U_A$, $U_\partial$; $\Omega_{AA}$, $\Omega_{A\partial}$ & the locations
+  on $A$, and the others; the blocks of $\Omega$ &
+  Def.~\ref{def:goi-edges} \\
+$\omega$; $\Omega^\partial$ & $\Omega / z$, for a finite series;
+  $\Omega_{\partial\partial} + \Omega_{\partial A} (1 - \Omega_{AA})^{-1}
+  \Omega_{A\partial}$ & Def.~\ref{def:goi-edges}, Thm.~\ref{thm:goi-det}
+  \\
+$\nu^d$ & $d$ copies of a sequence $\nu$, which is \emph{primitive} when
+  it is no such power with $d \ge 2$ & Sec.~\ref{sec:goi-det} \\
+$K$; $\Omega$ & in Section~\ref{sec:goi-det}, a finite set of ground
+  terms; the matrix of the weighted steps on $K$ & from \compIV,
+  Sec.~\ref{sec:goi-det} \\
+$F$, $G$, $H$; $e$; $v$; $\xi$ & in Sections~\ref{sec:goi-ig}
+  and~\ref{sec:classical-forced}, graphs; edges; vertices; paths &
+  Sec.~\ref{sec:goi-ig} \\
+$V(G)$, $E(G)$, $\omega_G$ & the vertices, edges and weights, in $(0,
+  1]$, of $G$ & Def.~\ref{def:goi-seiller} \\
+$E(v, v')$; $\widehat G$ & the edges from $v$ to $v'$; the merged graph &
+  Def.~\ref{def:goi-seiller} \\
+$\omega(\xi)$; $\Circ(F, G)$ & the product of the weights of $\xi$; the
+  alternating 1-cycles up to rotation & Def.~\ref{def:goi-seiller} \\
+$F \exe G$; $\symd$ & graph execution, by alternating paths; symmetric
+  difference & Def.~\ref{def:goi-seiller} \\
+$\sm FG$; $\sm FG_m$ & $\sum_\xi -\log(1 - \omega(\xi))$ over $\xi \in
+  \Circ(F, G)$; the same with $m(\omega(\xi))$ & Def.~\ref{def:goi-seiller}
+  \\
+$\proj f = (a, F)$; $\proj f \exe \proj g$ & a project, a wager $a \ge 0$
+  with a graph; the cut & Def.~\ref{def:goi-seiller} \\
+$\sm{\proj f}{\proj g}$ & $a + b + \sm FG$, for $\proj g = (b, G)$;
+  \emph{orthogonal} when it is neither $0$ nor $\infty$ &
+  Def.~\ref{def:goi-seiller} \\
+$\sm FG_z$ & the graded measurement, for weights in $z\field[\![z]\!]$ &
+  Def.~\ref{def:goi-graded} \\
+$\mathfrak{D}$; $\outside$; $G^v$ & a finite set of graded graphs; the
+  outside; the side of $v$ other than $G$ & Def.~\ref{def:goi-encoding} \\
+$v_{GH}$, $v^s_{GH}$; $\langle e\rangle$ & the symbol of $v$ from $G$ to
+  $H$, and its literal; the configuration of an edge &
+  Def.~\ref{def:goi-encoding} \\
+$\enc G$; $A_{GH}$ & the encoding $\sum_e \omega_G(e) \, \langle e\rangle$;
+  the cut, the symbols of the shared vertices & Def.~\ref{def:goi-encoding}
+  \\
+$\mathfrak{D}_{GH}$; $h(v)$ & $\mathfrak{D}$ with $G \exe H$ for $G$ and
+  $H$; the one of $G$, $H$ that contains $v$, and $\bar h(v)$ the other &
+  Def.~\ref{def:goi-encoding} \\
+$f_\xi$, $g_\xi$ & the first tail symbol and the last head symbol of
+  $\xi$ & Thm.~\ref{thm:goi-execution} \\
+$\enc \proj f$; $\omega_{\widehat F}$ & $a z \, \emptyconf + \enc F$; the
+  matrix of $\widehat F$, sources in the rows & Sec.~\ref{sec:goi-ig} \\
+$m$; $a$, $b$ & a measurement, on $(0, 1]$ or $(0, 1)$; the weights of two
+  parallel edges & Sec.~\ref{sec:classical-forced} \\
+$L(i, j)$ & the number of primitive words with $i$ letters $a$ and $j$
+  letters $b$, up to rotation & Sec.~\ref{sec:classical-forced} \\
+$c$ & the constant factor of the logarithm & Prop.~\ref{prop:goi-forced}
+  \\
+$(m_n)$; $c_{d,n}$; $b_N$ & a length-graded measurement; the coefficients
+  of $m_n$; for a spectral one, $c_{d,n} = n \, b_{nd}$ &
+  Sec.~\ref{sec:classical-forced} \\
+$\hbar$; $\field(\!(\hbar)\!)$ & the loop parameter; the Laurent series
+  over $\field$ & Sec.~\ref{sec:goi-loops} \\
+$S_{B,R}$; $\E^\hbar_{B,R}$ & $\log \E_{B,R}[e^S]$; $\cp_{B,R} \,
+  e^{\hbar \D_B}$ & Def.~\ref{def:loop-graded} \\
+$S^\hbar_{B,R}$ & $\hbar \log \E^\hbar_{B,R}[e^{S/\hbar}]$, with
+  $S^\hbar_{B,O}$ and $S^\hbar_B$ as for $S_B$ & Def.~\ref{def:loop-graded}
+  \\
+$b(\Gamma)$; $X^\hbar_B$ & the cycle rank $\lvert M_\Gamma\rvert - \lvert
+  V_\Gamma\rvert + 1$; $X_B$ with the weights times $\hbar^{b(\Gamma)}$ &
+  Def.~\ref{def:loop-graded} \\
+$\npos{K}$; $\Theta$ & the number of positions of $K$ with a positive
+  label; $K \mapsto \hbar^{\npos{K} - 1} K$ & Lem.~\ref{lem:rescaling} \\
+$\Expand(\Delta)$; $\delta_v$ & the expansion of an interaction $\Delta$
+  over $X_A + Y$; the interaction of $X_A$ at $v$ & from \compI,
+  Sec.~\ref{sec:goi-loops} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Related work and conclusion}
+  (Section~\ref{sec:related})} \\
+\addlinespace[2pt]
+$P$; $Q$ & Girard's clauses $z [\sy a^+(y), \sy a^-(y), \sy b^+(y)]$ and
+  $z [\sy a^-(y), \sy a^+(\sy f(y))]$ & Sec.~\ref{related:work} \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\addlinespace[2pt]
+$a \circ_{pq} b$; $c_{pq}$ & Getzler and Kapranov's composition, here
+  $\ctr{(a b)}{\{p, q\}}$; their contraction &
+  Sec.~\ref{contraction:separating} \\
+$\operatorname{Ch}(\mathbb{M}V)$; $\Delta$; $p_n$ & their characteristic
+  of a free modular operad; their operator; the power sums &
+  Sec.~\ref{sec:cycle-index} \\
+$g(G)$, $g(v)$; $b_1(G)$ & their genus of a graph and of a vertex; the
+  first Betti number & Sec.~\ref{sec:goi-loops} \\
+$\Gamma(\Phi, S)$; $\partial_\Phi$ & Costello's $\hbar
+  \log(\exp(\hbar\partial_\Phi) \exp(S/\hbar))$; his operator &
+  Sec.~\ref{sec:goi-loops} \\
+$L$; $U$; $V$ & Ledoux's operator, here $\D_B$; $e^{\Flow}$, as in
+  Hopf--Cole; $-\Flow_t$, as in Polchinski's equation, with $\Delta V$,
+  $\nabla V$ & Sec.~\ref{execution:flow} \\
+$C(F, G)$; Def.~14 & Seiller's name for $\Circ(F, G)$; a number of
+  Seiller's paper & Sec.~\ref{sec:goi-ig} \\
+$m(t)$ & Ehrhard and Regnier's order of the isotropy group of a resource
+  term & Sec.~\ref{related:work} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{The appendices}} \\
+\addlinespace[2pt]
+$F(y)$; $\hat h$ & the pairs $(N, c)$ with $(y, N, c)$ in
+  $\Econf_\sel(Y)$; the bijection of pairs of an isomorphism $h$ &
+  App.~\ref{app:proofs-execution} \\
+$\cp_B$, $\D$; $V$ & in the proof of Theorem~\ref{thm:multiplicities},
+  $\cp_{B,R}$ and $\D_{(\tau,B),R}$; $\Img_{B,R}$ &
+  App.~\ref{app:proofs-composition} \\
+$(t, \mathfrak{P})$ & a configuration of the blocks system: types, blocks
+  & App.~\ref{app:proofs-composition} \\
+$\Theta_{B,B'}$ & the equivalence of \compI's Theorem ``Exactness'' &
+  App.~\ref{app:proofs-composition} \\
+$R_X$; $L_X$ & $\Req(\ob(X))$; the labels of $X$ &
+  App.~\ref{app:proofs-composition} \\
+$o \lk{} o'$ & a link between two occurrences &
+  App.~\ref{app:proofs-coefficients} \\
+$\mathcal{A}_K$ & the full subgroupoid of $\int \Sol$ over $K$ &
+  App.~\ref{app:proofs-coefficients} \\
+$\hol_c$; $\ker_\kappa$ & the holonomy of a cycle $c$ of copies; the
+  kernel of the action of $\Aut\delta_\kappa$ on $\res\delta_\kappa$ &
+  App.~\ref{app:proofs-coefficients} \\
+$X/\hbar$; $K_x$ & $X$ with the weights divided by $\hbar$; the labelled
+  configuration of $p(x)$ & App.~\ref{app:proofs-classical} \\
+C0--C9, L0--L7, M1--M4, Z1, T & the computed checks &
+  App.~\ref{app:checks} \\
+\end{longtable}
+\endgroup
