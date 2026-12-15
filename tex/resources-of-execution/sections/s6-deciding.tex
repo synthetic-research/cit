@@ -279,53 +279,15 @@ is decided in space polynomial in $n$.
 \end{lemma}
 % status: by hand, proof in the paper
 
-\begin{proof}
-Let $K'$ be the set of all strings of at most $n$ bits, and extend
-$\Omega_K$ by zero rows and columns to a matrix $\Omega'$ indexed by $K'$.
-It has the eigenvalues of $\Omega_K$ and otherwise $0$, so
-$\specrad(\Omega') = \specrad(\Omega_K)$. By Lemma~\ref{dec:det-test},
-$\specrad(\Omega') < 1$ exactly when $|K'| + 1$ determinants are positive.
-Multiply the matrices by the product of the denominators of the weights, a
-positive integer of at most $n^2$ bits, and decide the signs of the
-determinants of the resulting integer matrices one after the other, with a
-counter of $n + 2$ bits. Each of these matrices has the dimension $|K'| <
-2^{n+1}$ and entries of at most $n^2 + 2n + 2$ bits, sign included, and
-each entry is computed in space polynomial in $n$ from the hypotheses.
-Write $n'$ for the number of bits of such a matrix; then $\log n' = O(n)$.
-
-The determinant of an integer matrix is computed by a family of Boolean
-circuits of fan-in two, one for each length of input, of size polynomial
-and of depth $O(\log^2)$ in that length, that is, by an $\cc{NC}^2$ family
-\cite[\S5, p.~13]{Cook1985}, \cite[para.~6.1-5]{MahajanVinay1997}; one
-such family comes from Berkowitz's division-free algorithm
-\cite{Berkowitz1984} \cite[para.~1-4]{MahajanVinay1997}. The family can
-be taken log-space uniform \cite[Prop.~2.2]{Cook1985}: a machine with work
-space $O(\log n')$ writes out the circuit for the length $n'$, giving for
-each gate its name, its operation and the names of its inputs
-\cite[Def.~2.3.7]{GreenlawHooverRuzzo1995}. Here the circuit has
-$(n')^{O(1)} = 2^{O(n)}$ gates, a size that is not polynomial in $n$,
-the names have $O(n)$ bits, the depth is $O(n^2)$, and the description of
-any one gate is found in space $O(n)$, by running that machine and
-discarding its output up to the gate; the machine's input, $n'$ ones, is
-simulated by a counter.
-
-The last step goes from depth to space, and a theorem of Borodin gives it
-\cite[Lemma~1 and Thm~4, p.~738]{Borodin1977}, which Allender, Loui and
-Regan restate \cite[Thm~13(a)]{AllenderLouiRegan2009a}. A circuit of
-fan-in two is evaluated depth first, in space of the order of its depth
-plus the logarithm of its size, besides the space that describes its
-gates, whatever its size. We write out a cruder version, which suffices
-here, for the circuit above. To find the value of a gate, keep its name; find
-the values of its two inputs one after the other, by the same procedure,
-keeping the value of the first while the second is found; and apply the
-gate's operation. At any time the procedure keeps, for each gate on one
-path from the output, its name, which of its inputs is being evaluated and
-at most one value, so $O(n^3)$ bits; besides, it finds one description of
-a gate at a time, and computes one entry of the matrix, an input of the
-circuit, when it needs one. So each output bit of the circuit is evaluated
-in space polynomial in $n$, and the sign of the determinant is read from
-the output bits, one at a time, with a counter of polynomially many bits.
-\end{proof}
+The idea is to pad $K$ to the set of all strings of at most $n$ bits, so
+that Lemma~\ref{dec:det-test} asks for the signs of exponentially many
+integer determinants of exponential dimension, one after the other. The
+determinant is computed by uniform Boolean circuits of polylogarithmic
+depth \cite[\S5, p.~13]{Cook1985}, here of depth polynomial in $n$, and
+such a circuit is evaluated depth first, in space of the order of its depth
+plus the logarithm of its size, by a theorem of Borodin
+\cite[Lemma~1 and Thm~4, p.~738]{Borodin1977}. The proof is in
+Appendix~\ref{app:proofs-deciding}.
 
 \subsection{The table}
 
