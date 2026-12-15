@@ -738,29 +738,18 @@ that its gadget, a plain programme, keeps apart.
 
 \paragraph{Under completeness.}\label{plain:app-representations-cp}
 We prove Theorem~\ref{thm:plain-private}. Two facts about a connected
-interaction $\Gamma$ over a programme whose groups are trivial, such as a
-plain programme, recur. First, \emph{an automorphism that fixes an
-instance is the identity}: its morphism at that instance is an identity, so
-it fixes each occurrence of the instance, hence the link at each, hence
-the instance at the other end, and so on along links, by connectedness.
-Second, \emph{covers}: let $\Gamma$ be accepted on $A$ for a completion,
-with $V$ instances and no unlinked occurrence, and let $\lambda = \{(v_0,
-r_0), (w_0, r'_0)\}$ be a link whose removal leaves $\Gamma$ connected. For
-$n \ge 1$, the \emph{$n$-fold cover} $\Gamma_n$ of $\Gamma$ along $\lambda$
-has the instances $(v, i)$, for $v$ an instance of $\Gamma$ and $i \in
-\mathbb{Z}/n$, with the clause of $v$; for each link $\{(v, r), (w, r')\}
-\neq \lambda$ of $\Gamma$ the links $\{((v, i), r), ((w, i), r')\}$; and the
-links $\{((v_0, i), r_0), ((w_0, i + 1), r'_0)\}$. Each sheet $\{(v, i)\}$
-is connected without its copy of $\lambda$, and the lifts of $\lambda$ join
-sheet $i$ to sheet $i + 1$, so $\Gamma_n$ is connected; every occurrence is
-linked, each link joins the expressions of a link of $\Gamma$, so it is
-admissible on $A$ and complete; and the substitution that sends each
-variable $y_{(v, i)}$ to $y_v[\theta]$, for a unifier $\theta$ of the
-equations of $\Gamma$, solves its equations, since each is an equation of
-$\Gamma$ with its two sides renamed. So $\Gamma_n$ is accepted on $A$, with
-$nV$ instances, and by the first fact its group acts freely on them, so it
-has at most $nV$ elements. This is the construction behind
-Fact~\ref{fact:covers}.
+interaction $\Gamma$ over a plain programme recur, both proved in
+Appendix~\ref{app:one-partner}. First, \emph{an automorphism that fixes an
+instance is the identity} (Lemma~\ref{one-partner:free}). Second,
+\emph{covers}: let $\Gamma$ be accepted on $A$ for a completion, with $V$
+instances and no unlinked occurrence, and let $\lambda$ be a link whose
+removal leaves $\Gamma$ connected. For $n \ge 1$, the \emph{$n$-fold cover}
+$\Gamma_n$ of $\Gamma$ along $\lambda$ is the cyclic cover of
+Lemma~\ref{one-partner:cyclic} for the voltage with values in
+$\mathbb{Z}/n$ that is $1$ on $\lambda$ and $0$ on the other links. By that
+lemma it is connected, closed and accepted on $A$, with $nV$ instances, and
+by the first fact its group acts freely on them, so it has at most $nV$
+elements. This is the construction behind Fact~\ref{fact:covers}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:plain-private}]
 (1) An interaction accepted on $H$ under completeness links every
