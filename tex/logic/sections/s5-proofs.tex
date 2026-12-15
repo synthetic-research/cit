@@ -1069,8 +1069,8 @@ For $0 < l, m \le 1$ and a ground term $c$, let
   \, [\sy a_1^-(y), \sy a_2^+(y), P_E]$ of total weight $1$, where each
   $P_E$ is a list of plain terms. So $w$ is the only one without plain
   terms, and the wire is not closed.
-\item If $\foc$ absorbs a scalar $c \ne \zs$, as $\Ffin$, $\FGoI$ and
-  $\Fset$ absorb $\emptyconf$, then $w + c$ satisfies $\cl\eqto{w}$, and the
+\item If $\foc$ absorbs a scalar $s \ne \zs$, as $\Ffin$, $\FGoI$ and
+  $\Fset$ absorb $\emptyconf$, then $w + s$ satisfies $\cl\eqto{w}$, and the
   wire is not closed.
 \end{enumerate}
 \end{proposition}
@@ -1462,13 +1462,13 @@ identity law (Theorem~\ref{thm:prog}), $h \circ u$ is the execution of the
 leaves outside $b$ in $u + \sum_{b' \ne b} \tau^{b'}$, on the copy, and we
 let the predicate $\Sigma_b$ of Lemma~\ref{lem:closed-block-tests} stand on
 the copy too. In step~(e) of the proof of Theorem~\ref{thm:later}(3)
-(Appendix~\ref{proofs:app-compatible}), let $\kappa$ be the morphism made
+(Appendix~\ref{proofs:app-compatible}), let $f_F$ be the morphism made
 of a copy of the map $f$ at each leaf $\alpha$ and a copy of the map $g$
-at each leaf $\alpha^*$, so that $\kappa \circ u$ is the point $u'$ of that
+at each leaf $\alpha^*$, so that $f_F \circ u$ is the point $u'$ of that
 step. Let $H_F$ be the set of the morphisms $h$, for the unary ones among
 the interpretations of Corollary~\ref{rem:slack-closed}, the switchings of
 $F$, the choices of the tests $\tau^i$ and the blocks, together with the
-morphisms $h' \circ \kappa$, for the morphisms $h'$ of the formula $F'$ of
+morphisms $h' \circ f_F$, for the morphisms $h'$ of the formula $F'$ of
 step~(e) in the free interpretation. For $h$ in $H_F$, with the block $b$,
 the predicate $\Sigma_b$ is a sum of the first four predicates of
 Lemma~\ref{proofs:lem:cut-out} (Section~\ref{sec:closed-proofs}); let
