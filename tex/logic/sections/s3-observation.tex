@@ -533,7 +533,7 @@ below. They are predicates on the scalars, hence foci:
 \begin{leftdisplay}
 &\foc_+(s) := (s = n \emptyconf \text{ for an integer } n \ge 1) \orp (s
   = [\nil]),\\
-&\mathcal{F}_{\mathrm{pow}}(s) := (s = 2^n \emptyconf \text{ for an
+&\Fpow(s) := (s = 2^n \emptyconf \text{ for an
   integer } n \ge 0).
 \end{leftdisplay}
 Two predicates on the scalars describe what $\FGoI$ and $\Fset$ absorb:
@@ -551,7 +551,7 @@ Two predicates on the scalars describe what $\FGoI$ and $\Fset$ absorb:
   empty focus $\false$, which accepts none, is both. So the foci that
   accept some scalar fall into three disjoint classes: the \emph{bounded}
   foci, the \emph{absorbing} foci, and those that are neither.
-\item The five foci, $\foc_+$ and $\mathcal{F}_{\mathrm{pow}}$ absorb the
+\item The five foci, $\foc_+$ and $\Fpow$ absorb the
   scalars, and lie in the classes, of Table~\ref{observation:table}.
 \end{enumerate}
 \end{proposition}
@@ -571,7 +571,7 @@ $\Fset$ & $s = \lambda \emptyconf$, $\lambda \in (0, \infty]$ & $\Mm$ &
   absorbing\\
 $\foc_+$ & $s = n \emptyconf$, $n \ge 1$, or $s = [\nil]$ & $\eqto{\zs}$ &
   neither\\
-$\mathcal{F}_{\mathrm{pow}}$ & $s = 2^n \emptyconf$, $n \ge 0$ &
+$\Fpow$ & $s = 2^n \emptyconf$, $n \ge 0$ &
   $\eqto{\zs}$ & neither\\
 \bottomrule
 \end{tabular}
@@ -653,7 +653,7 @@ are made of classes. At the five foci they can all be listed.
   $\true$ and the meets of the polars of the classes.
 \item At every focus that rejects $\zs$ and absorbs no scalar other than
   $\zs$, such as $\Fe$, $\Fone$, $\foc_+$ and
-  $\mathcal{F}_{\mathrm{pow}}$, the closed predicates $\eqto{\zs}$ and
+  $\Fpow$, the closed predicates $\eqto{\zs}$ and
   $\foc$ on $I$ have the join $\true$, and ``$\eqto{\zs} \orp \foc$'' is
   not closed.
 \item At $\Ffin$, $\FGoI$ and $\Fset$, the closed predicates on $I$ form a

@@ -130,9 +130,11 @@ the scalars of finite total weight and those of total weight $1$; $\Fe$
 accepts exactly $\emptyconf$; $\FGoI$ asks that the weight of
 $\emptyconf$ be neither $0$ nor $\infty$, as the orthogonality of the
 geometry of interaction does; and $\Fset$ asks that $\emptyconf$ be the
-only configuration of nonzero weight. All five accept $\emptyconf$, and
-so does a sixth, $\mathcal{F}_{\mathrm{pow}}$, which accepts the scalars
-$2^n \emptyconf$ for the integers $n \ge 0$ and serves as a witness. A
+only configuration of nonzero weight. All five accept $\emptyconf$, and so
+do two more that serve as witnesses (Section~\ref{sec:observation}):
+$\Fpow$, which accepts the scalars $2^n \emptyconf$ for the integers $n
+\ge 0$, and $\foc_+$, which accepts the scalars $n \emptyconf$ for the
+integers $n \ge 1$ and the scalar $[\nil]$. A
 kind of type \emph{characterises the proofs} of a formula, at a focus,
 when the uniform points of the formula for types of that kind are exactly
 the series of its proof nets. Table~\ref{question:tab-coarse} shows where
@@ -141,14 +143,14 @@ each kind characterises the proofs of every formula.
 \begin{table}[ht]
 \centering
 \small
-\begin{tabular}{@{}l@{\qquad}c@{\qquad}c@{\qquad}c@{\qquad}c@{}}
+\begin{tabular}{@{}l@{\qquad}c@{\qquad}c@{\qquad}c@{\qquad}c@{\qquad}c@{}}
 \toprule
  & $\Ffin$, $\FGoI$, $\Fset$ & $\Fone$ & $\Fe$ &
-  $\mathcal{F}_{\mathrm{pow}}$\\
+  $\Fpow$ & $\foc_+$\\
 \midrule
-\compat & yes & yes & yes & yes\\
-\intv & no & no & yes & yes\\
-\tgt & no & no & no & open\\
+\compat & yes & yes & yes & yes & yes\\
+\intv & no & no & yes & yes & yes\\
+\tgt & no & no & no & open & open\\
 \bottomrule
 \end{tabular}
 \caption{Whether, for each kind of type and each focus, the uniform points
@@ -188,8 +190,9 @@ The smallest example decides every formula: the predicates that the proof
 needs on larger interfaces are meets of inverse images of $\eqto{w}$ along
 morphisms into the interface of $\alpha^* \tm \alpha$, and inverse images
 of closed predicates are closed (Lemma~\ref{lem:transfer}). We say that
-the \emph{wire is closed} when $\eqto{w}$ is. It is closed at $\Fe$ and at
-$\mathcal{F}_{\mathrm{pow}}$; it is not at the foci that absorb
+the \emph{wire is closed} when $\eqto{w}$ is. It is closed at $\Fe$, at
+$\Fpow$ and at $\foc_+$ (Propositions~\ref{proofs:prop:wire}
+and~\ref{proofs:prop:q-plus}); it is not at the foci that absorb
 $\emptyconf$, nor at $\Fone$, where a test does not see plain terms.
 Among the series without plain terms, \intv\ types at $\Fone$ do
 characterise the proofs (Section~\ref{sec:proofs}). With \tgt\ types, the
@@ -270,8 +273,7 @@ $\foc$ matter.
 A focus that accepts some scalar is bounded, absorbing or neither, and
 never both (Proposition~\ref{prop:classes}). $\Fone$ and $\Fe$ are
 bounded, and $\Ffin$, $\FGoI$ and $\Fset$ absorbing. The third class holds
-$\mathcal{F}_{\mathrm{pow}}$ and the focus $\foc_+$, which accepts the
-scalars $n \emptyconf$ for the integers $n \ge 1$ and the scalar $[\nil]$.
+$\Fpow$ and $\foc_+$.
 
 The obstructions follow the classes.
 \begin{itemize}
@@ -289,8 +291,10 @@ The obstructions follow the classes.
   and no two types have a product (Proposition~\ref{prop:no-products}).
 \end{itemize}
 Neither of the first two obstructions applies in the third class. There
-the wire is closed at $\mathcal{F}_{\mathrm{pow}}$, and whether \tgt\
-types characterise the proofs at some focus of the third class is open
+the wire is closed at $\Fpow$ and at $\foc_+$, and at $\foc_+$ the \tgt\
+types already give $w$ as the only uniform point of $\alpha^* \tm \alpha$
+(Proposition~\ref{proofs:prop:q-plus}); whether \tgt\ types characterise
+the proofs of every formula at some focus of the third class is open
 (Section~\ref{sec:limitations}).
 
 Not everything is read off the scalars. $\Fone$ and $\Fe$ absorb the same
