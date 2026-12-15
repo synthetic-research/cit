@@ -464,3 +464,225 @@ depend on $q$, and at $q = 1$ they are $1$ and $w(\Gamma) /
 one element, so the functor that forgets it is bijective on objects, and,
 as $\Sol_U(h)$ maps the one element to the one element, on morphisms.
 \end{proof}
+
+\paragraph{The cycle-index form.} We prove the results of
+Section~\ref{sec:cycle-index}, with its notation, and the facts on the
+cycle-index ring stated after Definition~\ref{def:twisted}.
+
+\begin{lemma}[The cycle-index ring]\label{lem:zring}
+$\Zring$ is a commutative $\mathbb{Q}$-algebra. Each $\psi_k$ is a
+well-defined algebra endomorphism of $\series{\Zring}$, $\psi_1 =
+\mathrm{id}$ and $\psi_k \psi_l = \psi_{kl}$. $\Exp$ and $\Log$ are inverse
+bijections between $z\series{\Zring}$ and $1 + z\series{\Zring}$, and
+$\Exp(F_1 + F_2) = \Exp F_1 \, \Exp F_2$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Morphisms of $\Rcat$ of two factors, whose renamings of the values have
+disjoint domains and disjoint images, form one of their product, which
+conjugates $h_1 \times h_2$ to the product of the conjugates; exchanging the
+blocks conjugates $h_1 \times h_2$ to $h_2 \times h_1$, and concatenation is
+associative. So the product is well defined, commutative and associative.
+The map $\operatorname{rot}_k(h)$ is a symmetry of $L^k$: it renames copy
+$i$ to copy $i + 1$, and copy $k$ by the renaming of $h$ and then to copy
+$1$. A morphism $b$ applied in each copy conjugates
+$\operatorname{rot}_k(h)$ to $\operatorname{rot}_k(b h b^{-1})$, and
+reordering the positions of $(L_1 \mathbin{+\!\!+} L_2)^k$, the positions
+of $L_1$ in each copy first, conjugates $\operatorname{rot}_k(h_1 \times
+h_2)$ to $\operatorname{rot}_k(h_1) \times \operatorname{rot}_k(h_2)$; so
+$\psi_k$ is well defined and multiplicative. Clearly
+$\operatorname{rot}_1(h) = h$. On $(L^l)^k$, $\operatorname{rot}_k(
+\operatorname{rot}_l(h))$ moves $(i, (i', r))$ to $(i + 1, (i', r))$ for $i
+< k$, $(k, (i', r))$ to $(1, (i' + 1, r))$ for $i' < l$, and $(k, (l, r))$
+to $(1, (1, h(r)))$: numbering $(i, i')$ as $(i' - 1) k + i$ makes it
+$\operatorname{rot}_{kl}(h)$. As the $\psi_k$ are linear and $\psi_k$
+multiplies degrees by $k$, collecting the terms $\psi_k \psi_l = \psi_n$
+with $kl = n$ gives
+\begin{leftdisplay}
+\Exp \Log F' = \exp \sum_{n \geq 1} \frac{1}{n} \Bigl(\sum_{l \mid n}
+  \mob(l)\Bigr) \psi_n \log F' = F',
+\end{leftdisplay}
+as $\sum_{l \mid n} \mob(l)$ is $1$ for $n = 1$ and $0$ otherwise;
+likewise $\Log \Exp F = F$, and $\Exp(F_1 + F_2) = \Exp F_1 \, \Exp F_2$
+since the $\psi_k$ are additive. The sums are finite in each degree, since
+$\psi_k F$ has degree at least $k$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{coefficients:keeps}]
+Take a skeletal presentation $(L, O, w, G)$ of $X$, with one index in each
+class. (1) Only the indices $j$ of degree $n$ with $L_j$ a variant of $K$
+contribute to either side. For such an index fix a morphism $b_j \colon K
+\to L_j$ of $\Rcat$, and let $\hat G_j := b_j^{-1} p_j(G_j) \, b_j \leq
+\Aut_{\Rcat}(K)$ be the framed image of $G_j$. The morphisms $K \to L_j$
+are the $b_j h'$ for $h' \in \Aut_{\Rcat}(K)$, and $(j, b_j h')$ and $(j,
+b_j h'')$ lie in one class exactly when $h'' h'^{-1} \in \hat G_j$; so the
+elements of the framed fibre at $j$ are the cosets $\hat G_j h'$, on which
+$h$ acts by $\hat G_j h' \mapsto \hat G_j h' h^{-1}$. Such a coset is fixed
+by $h$ exactly when $h' h h'^{-1} \in \hat G_j$. The $h'$ with this property
+form a union of cosets $\hat G_j h'$, and there are $\lvert C(h) \rvert \,
+\lvert \hat G_j \cap \mathcal{K} \rvert$ of them, where $\mathcal{K}$ is the
+conjugacy class of $h$, since each element of $\hat G_j \cap \mathcal{K}$
+is $h' h h'^{-1}$ for exactly $\lvert C(h) \rvert$ elements $h'$; so $h$
+fixes $\lvert C(h) \rvert \, \lvert \hat G_j \cap \mathcal{K} \rvert /
+\lvert \hat G_j \rvert$ elements of the fibre at $j$. On the other side, by
+transport along $b_j^{-1}$, $[L_j; g] = [K; b_j^{-1} p_j(g) \, b_j]$, and
+as $g$ runs over $G_j$, $b_j^{-1} p_j(g) \, b_j$ runs over $\hat G_j$,
+taking each value $\lvert G_j \rvert / \lvert \hat G_j \rvert$ times. So
+the index $j$ adds $\lvert \hat G_j \cap \mathcal{K} \rvert / \lvert \hat
+G_j \rvert$ to the coefficient of $z^n [K; h]$, and summing over the
+indices gives~(1).
+(2) Summed over the conjugacy classes $\mathcal{K}$ of $\Aut_{\Rcat}(K)$,
+$\lvert \hat G_j \cap \mathcal{K} \rvert / \lvert \hat G_j \rvert$ gives
+$1$ for each index $j$ of degree $n$ with $L_j$ a variant of $K$, and
+these indices are the classes of such objects. Finally, in the two
+programmes of the statement every element of the group acts as the
+identity, so both cycle indices are $z \, [\emptyconf; 1]$, while their
+series are $z \emptyconf$ divided by the orders $4$ and $2$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:twisted-valuation}]
+The cycle index of a groupoid over $\Rcat$ does not depend on the objects
+chosen in the classes, by transport along isomorphisms, as noted after
+Definition~\ref{def:cycle-index}.
+
+(3) Let $(G, a) \colon Y \to Y'$ be an equivalence over $\Rcat$ that keeps
+degrees, with $a_y \colon p(y) \to p'(Gy)$. It induces a bijection of
+classes, which keeps degrees, and isomorphisms $\Aut y \to \Aut Gy$, and
+naturality gives $p'(Gg) \, a_y = a_y \, p(g)$, so that $[p(y); p(g)] =
+[p'(Gy); p'(Gg)]$ by transport along $a_y$.
+
+(2) Let $\sel := (B, R)$. It gives each pair of complementary labels on $B$
+one mark and the others none, and it requires $R \cap \Types_B$; so the
+objects of $\Econf_\sel(Y)$ are the pairs $(y, N)$ of an object $y$ and a
+matching $N$ of $p(y)$ in the set $\mathcal{M}(y)$ of the matchings of
+Definition~\ref{def:twisted-expectation}, with the residual
+$\ctr{p(y)}{N}$, and the automorphisms of $(y, N)$ are the $g \in \Aut y$
+with $p(g) N = N$, acting on the residual by $p(g)_N$. It is finite in
+each degree by Lemma~\ref{lem:valuation}(2). Its classes over the class of
+$y$ are the orbits of $\Aut y$ on $\mathcal{M}(y)$, with the stabilisers
+as automorphism groups. For $k \in \Aut y$, $p(k)$ restricts to a morphism
+$\ctr{p(y)}{N} \to \ctr{p(y)}{p(k)N}$ that conjugates $p(g)_N$ to $p(k g
+k^{-1})_{p(k)N}$, so the sum of $[\ctr{p(y)}{N}; p(g)_N]$ over the
+stabiliser of $N$ is constant on orbits. By the orbit--stabiliser theorem,
+\begin{leftdisplay}
+Z\bigl(\Econf_\sel(Y)\bigr) &= \sum_{[y]}
+  \frac{z^{n(y)}}{\lvert\Aut y\rvert} \sum_{N \in \mathcal{M}(y)}
+  \sum_{\substack{g \in \Aut y\\ p(g) N = N}} [\ctr{p(y)}{N}; p(g)_N]\\
+&= \sum_{[y]} \frac{z^{n(y)}}{\lvert\Aut y\rvert} \sum_{g \in \Aut y}
+  \Et_{B,R}[p(y); p(g)] = \Et_{B,R}\bigl[Z(Y)\bigr].
+\end{leftdisplay}
+
+(1) $\Fam(X)$ is finite in each degree by Lemma~\ref{lem:valuation}(1).
+Fix an object $x_\kappa$ in each class $\kappa$ of $X$, with $L_\kappa :=
+p(x_\kappa)$, $G_\kappa := \Aut x_\kappa$ and $n_\kappa := n(x_\kappa)$.
+The classes of $\Fam(X)$ are those of the families $x_m$ with $m_\kappa$
+copies of each $x_\kappa$, for the finitely supported $m = (m_\kappa)$;
+the list of $x_m$ is the concatenation $L_m$ of the copies, renamed apart,
+and its automorphisms form the group $H_m := \prod_\kappa G_\kappa \wr
+\mathfrak{S}_{m_\kappa}$ of the pairs $h = (\beta, g)$ of a permutation
+$\beta$ of the copies that keeps their classes and an element $g_v$ of the
+group of each copy $v$, acting by $(v, r) \mapsto (\beta(v), p(g_v)(r))$.
+Reordering the positions of $L_m$ by the cycles of $\beta$ is a morphism of
+$\Rcat$ onto the concatenation of the lists $L_c$ of the copies in each
+cycle $c$, which conjugates $h$ to the product of its restrictions $h_c$;
+so $[L_m; h] = \prod_c [L_c; h_c]$. Let $c = (v_1, \dots, v_l)$, with
+$\beta(v_i) = v_{i+1}$, indices modulo $l$, be a cycle of copies of
+$x_\kappa$; put $\hol_c := g_{v_l} \cdots g_{v_1}$ and $\bar g_i :=
+(g_{v_{i-1}} \cdots g_{v_1})^{-1}$, with $\bar g_1 := 1$. The morphism
+$(v_i, r) \mapsto (i, p(\bar g_i)(r))$ from $L_c$ to $L_\kappa^l$
+conjugates $h_c$ to $\operatorname{rot}_l(p(\hol_c))$, as $\bar g_{i+1}
+g_{v_i} \bar g_i^{-1} = 1$ for $i < l$ and $\bar g_1 g_{v_l} \bar g_l^{-1}
+= \hol_c$; so $z^{l n_\kappa} [L_c; h_c] = \psi_l (z^{n_\kappa}
+[L_\kappa; p(\hol_c)])$. As $(g_{v_1}, \dots, g_{v_l})$ runs over $G_\kappa^l$, $\hol_c$
+takes each value $\lvert G_\kappa \rvert^{l-1}$ times. Since $\lvert H_m
+\rvert = \prod_\kappa m_\kappa! \, \lvert G_\kappa \rvert^{m_\kappa}$,
+\begin{leftdisplay}
+Z\bigl(\Fam(X)\bigr) = \sum_m \prod_\kappa \frac{1}{m_\kappa!}
+  \sum_{\beta \in \mathfrak{S}_{m_\kappa}} \prod_{c} \psi_{\lvert c
+  \rvert} Z_\kappa, \qquad
+Z_\kappa := \frac{z^{n_\kappa}}{\lvert G_\kappa \rvert} \sum_{g \in
+  G_\kappa} [L_\kappa; p(g)],
+\end{leftdisplay}
+with $c$ over the cycles of $\beta$. There are $m! / \prod_l l^{k_l}
+k_l!$ permutations of $m$ elements with $k_l$ cycles of length $l$, so
+$\sum_{m \geq 0} \frac{1}{m!} \sum_{\beta \in \mathfrak{S}_m} \prod_c
+F_{\lvert c \rvert} = \exp \sum_l F_l / l$ for elements $F_l$ of degree at
+least $l$ of a commutative algebra of series. With $F_l := \psi_l
+Z_\kappa$, and as finitely many $\kappa$ contribute in each degree, the
+right side is $\prod_\kappa \Exp Z_\kappa = \Exp Z(X)$, by
+Lemma~\ref{lem:zring}.
+\end{proof}
+
+\begin{proof}[Proof of the statements on counts and weights,
+  Section~\ref{sec:cycle-index}]
+(1) $h_1 \times h_2$ is the identity exactly when $h_1$ and $h_2$ are, and
+for $k \geq 2$, $\operatorname{rot}_k(h)$ moves $(1, r)$ to $(2, r)$; the
+rest is the definition. (2) An element of $G_j$ acts as the identity
+exactly when it lies in $\ker p_j$, so $\eta Z(X) = \sum_j (\lvert \ker
+p_j \rvert / \lvert G_j \rvert) z^{n_j} K_j$. (3) The execution $X_B$ has
+the weights $1$ and the groups $\Aut\delta_\kappa$ of a residual programme,
+so by~(2) the coefficient of $z^n K$ is the sum of $(\lvert \ker_\kappa
+\rvert - 1) / \lvert\Aut\delta_\kappa\rvert \geq 0$ over the classes
+$\kappa$ of degree $n$ and residual $K$, where $\ker_\kappa$ is the kernel
+of the action of $\Aut\delta_\kappa$ on $\res\delta_\kappa$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{coefficients:ground-cycle-index}]
+By Theorem~\ref{thm:grounding}(1), over $U$
+(Proposition~\ref{coefficients:finite-universe}(1)), $\Int_{B,O}(X^{\gr,U})$
+is isomorphic over $\Rcat$ to $\int \Sol_U$, which lies over $\Rcat$ by
+$(\Gamma, \sigma) \mapsto \res(\Gamma)[\varepsilon_\Gamma(\sigma)]$ and $h
+\mapsto \res(h)$, keeping degrees; both are finite in each degree, by
+Proposition~\ref{coefficients:finite-universe}(3). By
+Lemma~\ref{lem:twisted-valuation}(3) it suffices to compute $Z(\int
+\Sol_U)$. Its classes over the class of $\Gamma$ are the orbits of
+$\Aut\Gamma$ on $\Sol_U(\Gamma)$, with the stabilisers as automorphism
+groups, and by the naturality of $\varepsilon$ an element $k \in
+\Aut\Gamma$ transports the term of $h \in \Stab(\sigma)$ to that of $k h
+k^{-1} \in \Stab(\Sol_U(k)\sigma)$. By the orbit--stabiliser theorem,
+\begin{leftdisplay}
+Z\Bigl(\int \Sol_U\Bigr) = \sum_{[\Gamma]}
+  \frac{z^{n(\Gamma)}}{\lvert\Aut\Gamma\rvert} \sum_{h \in \Aut\Gamma}
+  \sum_{\sigma} \bigl[\res(\Gamma)[\varepsilon_\Gamma(\sigma)];
+  \res(h)\bigr],
+\end{leftdisplay}
+over the $\sigma \in \Sol_U(\Gamma)$ with $\Sol_U(h)(\sigma) = \sigma$.
+Let $\theta$ be a principal unifier of $E(\Gamma)$ and $Y := \Par(\Gamma)
+\setminus \Par_{\res}(\Gamma)$. By Proposition~\ref{prop:hidden}(1), (2)
+and~(4), with $\Gamma' = \Gamma$ and $\theta' = \theta$, the map $\theta\nu
+\mapsto (\nu|_Y, \nu|_{\Par_{\res}(\Gamma)})$ is a bijection from
+$\Sol_U(\Gamma)$ onto $U^Y \times \Gr_U(\res\Gamma)$, under which
+$\varepsilon_\Gamma$ is the second projection and $\Sol_U(h)$ is $(a, \nu')
+\mapsto (a \circ \mu_h^{-1}, \nu' \circ \mu_h^{-1})$; on the second factor
+this is $\Gr_U(\res(h))$, since $\mu_h$ is the renaming of $\res(h)$ on
+$\Par_{\res}(\Gamma)$. So $\sigma$ is fixed by $h$ exactly when $a$ is
+constant on the cycles of $\mu_h$ on $Y$, which leaves $q^{c(h)}$ choices,
+and $\nu'$ is fixed by $\Gr_U(\res(h))$. The inner sum is therefore
+$q^{c(h)} [\res\Gamma; h]^{\gr,U}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ground-cycle-index}]
+Renamings fix ground expressions, so the symmetries of a ground list $L$
+are the permutations of its positions that keep the expression at each
+position: they form the product of the symmetric groups of the sets of
+positions with one expression. Its conjugacy classes are the cycle types on
+each expression, so the map is a bijection onto the monomials, products go
+to products, and $\operatorname{rot}_k(h)$ turns a cycle of length $l$ into
+one of length $kl$. A pair is admissible on $B$ exactly when it holds
+$f^+(t)$ and $f^-(t)$ for a symbol $f \in B$ and a ground term $t$, since
+ground terms have a common instance only when they are equal, and then it
+is solvable, with the identity as principal unifier. If $h M = M$ and $\{r,
+r'\} \in M$, with $r$ and $r'$ in the cycles $c$ and $c'$ of $h$, then
+$\{h^i r, h^i r'\} \in M$ for all $i$: so $c$ and $c'$ have one length
+$l$, $M$ pairs them position by position in one of $l$ ways, and $c \neq
+c'$, as their expressions have opposite signs; and $h_M$ is $h$ on the
+other cycles. From $m^+$ such cycles on $f^+(t)$ and $m^-$ on $f^-(t)$,
+$m'$ pairs of cycles can be formed in $\binom{m^+}{m'} \binom{m^-}{m'} m'!
+\, l^{m'}$ ways, the coefficient by which $\exp(l \, \partial^2 / \partial
+\zeta_{f^+(t),l} \, \partial \zeta_{f^-(t),l})$ sends
+$\zeta_{f^+(t),l}^{m^+} \zeta_{f^-(t),l}^{m^-}$ to $\zeta_{f^+(t),l}^{m^+ -
+m'} \zeta_{f^-(t),l}^{m^- - m'}$; the operators of different pairs $((f,
+t), l)$ commute. Finally $\cp_{B,R}$ keeps the residuals with no required
+occurrence.
+\end{proof}

@@ -472,21 +472,22 @@ parameter contributes to it. On sets the two sides always agree, by~(3):
 read on the sets of degrees and residuals, execution commutes with
 grounding.
 
-\begin{remark}[Grounding as a morphism]\label{coefficients:rem-morphism}
-Principality is what makes grounding commute with execution on sets. Read
-the ground instances of a labelled list $L$ as a relation on its
-positions: a set of rows, with a ground value at each position. Contracting
-a pair $P$ of $L$ and then grounding gives the relation obtained by
-grounding and then contracting $P$ in the relational sense, which keeps
-the rows whose values at $P$ are complementary ground literals and deletes
-the two columns: such a row is $L[\sigma]$ for a ground solution $\sigma$
-of the equation of $P$, which is $\theta_P \nu$ for a substitution $\nu$,
-and its other columns form $(\ctr{L}{P})[\nu]$; conversely every ground
-instance of $\ctr{L}{P}$ arises so, as in Theorem~\ref{thm:grounding}(3).
-So grounding is a morphism from stellar resolution to relational
-contraction on sets (Section~\ref{sec:contraction}). It is not one into
-relations with multiplicities: each row of the contraction comes from
-$\lvert\Herb\rvert^k$ rows, where $k$ is the number of variables that
+\begin{remark}[Grounding and relations]\label{coefficients:rem-morphism}
+Principality is what makes grounding commute with contraction on sets.
+Read the ground instances of a labelled list $L$ as a relation on its
+positions: a set of rows, with a ground value at each position. Let $P$ be
+a solvable pair of $L$ and $\theta_P$ a principal unifier of its equation.
+Grounding $\ctr{L}{P}$ gives the relation obtained by grounding $L$, keeping
+the rows whose values at $P$ have equal arguments, and deleting the two
+columns of $P$: the join and projection of relational contraction
+(Example~\ref{ex:contraction-relational}) over the Booleans, with the ground
+arguments as indices. Indeed such a row is $L[\sigma]$ for a ground solution
+$\sigma$ of the equation of $P$, which is $\theta_P \nu$ for a
+substitution $\nu$, and its other columns form $(\ctr{L}{P})[\nu]$;
+conversely every ground instance of $\ctr{L}{P}$ arises so, as in
+Theorem~\ref{thm:grounding}(3). With multiplicities the two differ: the
+join and projection reach each row of the grounding of $\ctr{L}{P}$ from
+$\lvert\Herb\rvert^k$ rows, where $k$ is the number of the variables that
 $\theta_P$ leaves and $\ctr{L}{P}$ does not show, which is the factor of
 Corollary~\ref{cor:grounding-counts}(1).
 \end{remark}
@@ -692,4 +693,406 @@ a^+(x, y), \sy e^+(x)] + [\sy a^-(u, v)]$ on $\sy a$, with the hidden
 parameter $y$, the number of values of $y$ left beside the residual $[\sy
 e^+(t)]$ decreases as $t$ grows.
 \end{remark}
+
+% ---------------------------------------------------------------------------
+\subsection{The cycle-index form}\label{sec:cycle-index}
+% ---------------------------------------------------------------------------
+
+What does a coefficient keep of the symmetries? Only the orders of the
+groups: a class of weight $1$ with two automorphisms, and two such classes
+with four each, give the same coefficient $\frac12$. The counts, the
+numbers of classes of each degree over each residual, are lost.~\compI\
+shows that the counts of an execution are not determined by its weights
+(Proposition ``Counts and weights are independent''), and that they are
+determined by less than the groups: by the characters $\chi_X$, which
+compose from stage to stage (Theorem ``Counts compose''). Can the formula
+compute the characters?
+
+Classical counting with symmetry shows how. How many multisets of objects
+are there, when $a_n$ objects have size $n$? The exponential $e^f$ of $f =
+\sum_n a_n z^n$ counts a family of distinct objects once, but a family
+with repetitions by a fraction. Burnside's lemma counts the orbits of a
+finite group as the average number of points that its elements fix. A
+sequence of $m$ objects is fixed by a permutation of its places exactly
+when it is constant on each cycle, and a cycle of length $k$ then carries
+one object $k$ times, counted by $f(z^k)$. Averaging over the
+permutations, by their cycles, gives the \emph{plethystic exponential}
+\begin{leftdisplay}
+\exp \sum_{k \geq 1} \frac{f(z^k)}{k} = \prod_n (1 - z^n)^{-a_n},
+\end{leftdisplay}
+which counts the multisets. Recording the cycles instead of evaluating them
+gives the \emph{cycle index} of a group of permutations, the average over
+its elements of a monomial in one indeterminate for each length of cycle;
+for species it is Joyal's cycle index series
+\cite{Joyal1981,BergeronLabelleLeroux1998}. When the objects carry
+symmetries themselves, a cycle of length $k$ must also record how going
+once round it acts on its object: on a labelled list, by a symmetry, up to
+conjugacy. This is the ring below.
+
+\begin{definition}[The cycle-index ring]\label{def:twisted}
+A \emph{twisted configuration} $[L; h]$ is a labelled list $L$ with a
+symmetry $h \in \Aut_{\Rcat}(L)$, up to \emph{transport}: $[L; h] = [L'; b
+h b^{-1}]$ for every morphism $b \colon L \to L'$ of $\Rcat$. So it is a
+labelled configuration with a conjugacy class of the symmetries of a
+representative. The \emph{cycle-index ring} $\Zring$ is the vector space
+over $\mathbb{Q}$ with basis the twisted configurations, with the product
+\begin{leftdisplay}
+[L_1; h_1] \, [L_2; h_2] := [L_1 \mathbin{+\!\!+} L_2; h_1 \times h_2],
+\end{leftdisplay}
+for representatives whose values share no variable, where $h_1 \times h_2$
+acts as $h_1$ on the positions of $L_1$ and as $h_2$ on those of $L_2$, and
+with the unit $[\emptyconf; 1]$. The \emph{Adams operation} $\psi_k$, for
+$k \geq 1$, is the $\mathbb{Q}$-linear map of $\series{\Zring}$, applied
+coefficientwise, with
+\begin{leftdisplay}
+\psi_k \bigl(z^n [L; h]\bigr) := z^{kn} \, [L^k;
+  \operatorname{rot}_k(h)],
+\end{leftdisplay}
+where $L^k$ is the concatenation of $k$ copies of $L$ whose values share
+no variable, with the positions $(i, r)$, and the \emph{rotation}
+$\operatorname{rot}_k(h)$ moves $(i, r)$ to $(i + 1, r)$ for $i < k$ and
+$(k, r)$ to $(1, h(r))$. For $F \in z\series{\Zring}$ and $F' \in 1 +
+z\series{\Zring}$, the \emph{plethystic exponential and logarithm} are
+\begin{leftdisplay}
+\Exp F &:= \exp \sum_{k \geq 1} \frac{\psi_k F}{k}, &
+\Log F' &:= \sum_{k \geq 1} \frac{\mob(k)}{k} \, \psi_k \log F',
+\end{leftdisplay}
+with $\mob$ the M\"obius function.
+\end{definition}
+
+Conjugacy classes are taken in the symmetries of the product, which can be
+more than those of the factors: $[[\sy b^+, \sy b^+]; (1\,2)] = \psi_2
+[[\sy b^+]; 1]$ is no product of twisted configurations of $[\sy b^+]$.
+The ring $\Zring$ is a commutative $\mathbb{Q}$-algebra, each $\psi_k$ is
+an algebra endomorphism of $\series{\Zring}$, with $\psi_1 = \mathrm{id}$
+and $\psi_k \psi_l = \psi_{kl}$, and $\Exp$ and $\Log$ are inverse
+bijections between $z\series{\Zring}$ and $1 + z\series{\Zring}$, with
+$\Exp(F_1 + F_2) = \Exp F_1 \, \Exp F_2$ (Lemma~\ref{lem:zring}, in
+Appendix~\ref{app:proofs-coefficients}). These are Getzler and Kapranov's
+plethystic exponential and logarithm \cite[(8.4) and
+Prop.~8.6]{GetzlerKapranov1998}, with $\psi_k$ in the place of their
+plethysm $p_k \circ (-)$ \cite[(8.1)]{GetzlerKapranov1998}.
+
+\begin{definition}[Cycle index and character]\label{def:cycle-index}
+Let $Y$ be a groupoid over $\Rcat$ with degrees in $\mathbb{N}$, finite in
+each degree. Its \emph{cycle index} is the average over the groups
+\begin{leftdisplay}
+Z(Y) := \sum_{[y]} \frac{z^{n(y)}}{\lvert\Aut y\rvert} \sum_{g \in \Aut y}
+  [p(y); p(g)] \;\in\; \series{\Zring}.
+\end{leftdisplay}
+For a programme with a skeletal presentation $(L, O, w, G)$ and for
+$\Int_{B,O}(X)$, read over $\Rcat$ by the residual functor, it is
+\begin{leftdisplay}
+Z(X) &= \sum_j \frac{z^{n_j}}{\lvert G_j \rvert} \sum_{g \in G_j}
+  [L_j; g], &
+Z\bigl(\Int_{B,O}(X)\bigr) &= \sum_{[\Gamma]}
+  \frac{z^{n(\Gamma)}}{\lvert\Aut\Gamma\rvert} \sum_{h \in \Aut\Gamma}
+  [\res\Gamma; h],
+\end{leftdisplay}
+writing $[L_j; g]$ for $[L_j; p_j(g)]$ and $[\res\Gamma; h]$ for the
+residual with the symmetry $\res(h)$. The \emph{character} $\chi_X$ of
+a programme $X$ finite in each degree is that of~\compI\ (Definition
+``Framed fibres and characters''). For a labelled list $K$ and $n \geq 1$,
+the \emph{framed fibre} of $X$ at $n$ and $K$ is the set of the classes of
+the pairs $(x, b)$ of an object $x$ of degree $n$ and a morphism $b \colon
+K \to p(x)$ of $\Rcat$, where $(x, b)$ and $(x', p(g) \, b)$ lie in one
+class for every morphism $g \colon x \to x'$ of $X$. The group
+$\Aut_{\Rcat}(K)$ acts on it by $h [x, b] := [x, b h^{-1}]$, and
+$\chi_X(n, K; h)$ is the number of the elements that $h$ fixes.
+\end{definition}
+
+The cycle index does not depend on the objects chosen: an isomorphism $k
+\colon y \to y'$ transports $[p(y); p(g)]$ to $[p(y'); p(k g k^{-1})]$.
+It is the cardinality of the inertia groupoid $\Lambda Y$ of
+Section~\ref{sec:execution}, each object $(y, g)$ counted by the twisted
+configuration $[p(y); p(g)]$: the classes of $\Lambda Y$ over the class of
+$y$ are the conjugacy classes of $\Aut y$, with the centralisers as
+automorphism groups, and a conjugacy class with the centraliser $C$ has
+$\lvert\Aut y\rvert / \lvert C \rvert$ elements. Sending every twisted
+configuration to $1$ turns $Z(Y)$ into $\sum_{[y]} z^{n(y)}$, the counts by
+degree. The cycle index keeps exactly the characters, and not the groups.
+
+\begin{proposition}[What the cycle index keeps]\label{coefficients:keeps}
+Let $X$ be a programme finite in each degree, $K$ a labelled list, $n \geq
+1$, and $h \in \Aut_{\Rcat}(K)$, with the centraliser $C(h)$.
+\begin{enumerate}
+\item The coefficient of $z^n [K; h]$ in $Z(X)$ is $\chi_X(n, K; h) /
+  \lvert C(h) \rvert$.
+\item The number of classes of objects of $X$ of degree $n$ whose lists are
+  variants of $K$ is the sum of the coefficients of $z^n [K; h']$ in
+  $Z(X)$, over one element $h'$ of each conjugacy class of
+  $\Aut_{\Rcat}(K)$.
+\end{enumerate}
+So $Z(X)$ and $\chi_X$ determine each other, and they determine the counts
+by degree. They do not determine the groups: the programmes with one clause
+$\emptyconf$ of degree and weight $1$ and the groups $\mathbb{Z}/4$ and
+$\mathbb{Z}/2$, acting trivially, have the same cycle index $z \,
+[\emptyconf; 1]$, and the series $\frac14 z \emptyconf$ and $\frac12 z
+\emptyconf$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+For a class $\kappa$ of degree $n$ over $K$, a morphism $\psi \colon K \to
+p(x_\kappa)$ transports the average over $\Aut x_\kappa$ to the average
+over the framed image $H_\kappa := \psi^{-1} p(\Aut x_\kappa) \psi \leq
+\Aut_{\Rcat}(K)$, which puts $\lvert H_\kappa \cap \mathcal{K} \rvert /
+\lvert H_\kappa \rvert$ on each conjugacy class $\mathcal{K}$ of
+$\Aut_{\Rcat}(K)$; by~\compI's lemma after its Definition ``Framed fibres
+and characters'', the character at an element of $\mathcal{K}$ is $\lvert
+C(h) \rvert$ times this, summed over $\kappa$, and these fractions add up
+to $1$ over $\mathcal{K}$ (Appendix~\ref{app:proofs-coefficients}).
+Execution is computed on cycle indices by a twisted form of the
+expectation, which contracts only the matchings that a symmetry fixes.
+
+\begin{definition}[Twisted expectation]\label{def:twisted-expectation}
+For a set of symbols $B$ and a requirement set $R$, the \emph{twisted
+expectation} is the linear map of $\series{\Zring}$, applied
+coefficientwise, with
+\begin{leftdisplay}
+\Et_{B,R}[L; h] := \sum_M [\ctr{L}{M}; h_M],
+\end{leftdisplay}
+over the solvable matchings $M$ on $B$ of $L$ that contain every occurrence
+required on $B$ relative to $R$ and satisfy $h M = M$, where $\ctr{L}{M}$
+is read as the labelled list of the positions outside the pairs of $M$
+(Definition~\ref{def:matching}), and $h_M$ restricts $h$ to them. We write
+$\Et_{B,O} := \Et_{B,\Req(O)}$, and $\Et_B$ under completeness.
+\end{definition}
+
+The twisted expectation is well defined, and on the identity classes it is
+the expectation: $\Et_{B,R}[K; 1] = \iota_1 \E_{B,R}[K]$, where $\iota_1$
+sends each labelled configuration $K'$ to $[K'; 1]$, extended linearly.
+The first is naturality (C2) for stellar resolution (\compI, Lemma
+``Stellar resolution is a contraction system''): a morphism $b \colon L
+\to L'$ of $\Rcat$ keeps labels and carries a solvable matching $M$ to
+$bM$, and it restricts to a morphism $\ctr{L}{M} \to \ctr{L'}{bM}$. With
+$b = h$ and $hM = M$, this says that $h_M$ is a symmetry of the residual;
+with any $b$, that the matchings fixed by $h$ go to those fixed by $b h
+b^{-1}$, with conjugate restrictions. The second is
+Proposition~\ref{prop:expectation}, as the identity fixes every matching.
+The three steps of the formula then hold with their symmetries.
+
+\begin{lemma}[Valuation with symmetries]\label{lem:twisted-valuation}%
+\label{lem:twisted-copies}
+Let $B$ be a set of symbols and $R$ a requirement set.
+\begin{enumerate}
+\item \emph{Copies with their symmetries.} For a groupoid $X$ over $\Rcat$
+  with degrees at least $1$, finite in each degree,
+  \begin{leftdisplay}
+  Z\bigl(\Fam(X)\bigr) = \Exp Z(X).
+  \end{leftdisplay}
+\item \emph{Matchings.} For a groupoid $Y$ over $\Rcat$ with degrees in
+  $\mathbb{N}$, finite in each degree,
+  \begin{leftdisplay}
+  Z\bigl(\Econf_{(B,R)}(Y)\bigr) = \Et_{B,R}\bigl[Z(Y)\bigr].
+  \end{leftdisplay}
+\item \emph{Equivalences.} Two groupoids over $\Rcat$, finite in each
+  degree, that are equivalent over $\Rcat$ by an equivalence that keeps
+  degrees have the same cycle index.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+Items (2) and (3) are the orbit counts of Lemma~\ref{lem:valuation}(2)
+and~(4), with each sum over a group kept as a sum of twisted
+configurations instead of its order. In~(1), the automorphisms of a family
+with $m_\kappa$ members in each class $\kappa$ form the group $H_m :=
+\prod_\kappa \Aut(x_\kappa) \wr \mathfrak{S}_{m_\kappa}$, and a twisted
+configuration of the family splits along the cycles of its permutation: a
+cycle of length $l$ of copies of $x_\kappa$ contributes $\psi_l$ of a
+twisted configuration of $x_\kappa$ at the \emph{holonomy}, the product of
+the group elements around the cycle, at which~\compI's Theorem ``Counts
+compose'' takes the characters. As the elements vary, the holonomy takes each
+value equally often, and summing over the permutations by their cycles
+gives the exponential of $\sum_l \psi_l Z(X) / l$
+(Appendix~\ref{app:proofs-coefficients}). This is P\'olya's mechanism,
+with the symmetries of the clauses carried along.
+
+\begin{corollary}[Cycle-index form of execution]\label{thm:cycle-index}
+For a programme $X$ finite in each degree, a set of symbols $B$ and a set
+of expressions $O$,
+\begin{leftdisplay}
+Z\bigl(\Int_{B,O}(X)\bigr) = \Log \Et_{B,O}\bigl[\Exp Z(X)\bigr].
+\end{leftdisplay}
+In particular $Z(X_B) = \Log \Et_{B,\ob(X)}[\Exp Z(X)]$, and under
+completeness $Z(X_B) = \Log \Et_B[\Exp Z(X)]$.
+\end{corollary}
+% status: by hand, proof in the paper; computed on ground lists, check Z1 of
+% Appendix app:checks
+
+\begin{proof}
+Let $\sel := (B, \Req(O))$, so that $\Int_\sel(X) = \Int_{B,O}(X)$
+(\compI, Lemma ``The stellar reading''); it is finite in each degree, with
+degrees at least $1$ (Lemma~\ref{lem:valuation}(3)). By
+Lemma~\ref{lem:twisted-valuation}(1) for $\Int_{B,O}(X)$,~\compI's Theorem
+``Families'' with Lemma~\ref{lem:twisted-valuation}(3),
+Lemma~\ref{lem:twisted-valuation}(2), and
+Lemma~\ref{lem:twisted-valuation}(1) for $X$,
+\begin{leftdisplay}
+\Exp Z\bigl(\Int_{B,O}(X)\bigr) &= Z\bigl(\Fam(\Int_\sel(X))\bigr) =
+  Z\bigl(\Econf_\sel(\Fam(X))\bigr)\\
+  &= \Et_{B,O}\bigl[Z(\Fam(X))\bigr] = \Et_{B,O}\bigl[\Exp Z(X)\bigr].
+\end{leftdisplay}
+$Z(\Int_{B,O}(X))$ has positive degree, so applying $\Log$ gives the
+formula (Lemma~\ref{lem:zring}). With $O = \ob(X)$ this is $Z(X_B)$; under
+completeness every literal lies in $\Req(\ob(X))$.
+\end{proof}
+
+This is the operator form $S_B = \log \E_{B,O}[e^S]$ of
+Definition~\ref{def:execution}, with the exponential, the expectation and
+the logarithm replaced by $\Exp$, $\Et_{B,O}$ and $\Log$, read on the cycle
+index instead of the series, and its proof is that of
+Theorem~\ref{thm:correspondence} read on inertia groupoids. By
+Proposition~\ref{coefficients:keeps}, it computes the characters of the
+execution and its counts by degree, from those of the programme; the
+groups of the execution are not computed.
+
+\paragraph{Counts and weights.}\label{prop:counts-weights}
+Let $\eta \colon \series{\Zring} \to \series{\Lam}$ be the linear map that
+keeps the identity classes: $\eta[L; 1] := K$, the labelled configuration
+of $L$, and $\eta[L; h] := 0$ for $h \neq 1$. Then:
+\begin{enumerate}
+\item $\eta$ is an algebra homomorphism, $\eta \iota_1 = \mathrm{id}$, and
+  $\eta \psi_k [L; h] = 0$ for $k \geq 2$ unless $L$ is empty. For $h \neq
+  1$, $\eta \Et_{B,R}[L; h]$ is the sum of the labelled configurations of
+  the $\ctr{L}{M}$ over the matchings $M$ of
+  Definition~\ref{def:twisted-expectation} with $h_M = 1$.
+\item For a programme $X$ finite in each degree, with a skeletal
+  presentation,
+  \begin{leftdisplay}
+  \eta Z(X) - \mu(X) = \sum_j \frac{\lvert \ker p_j \rvert - w_j}{\lvert
+    G_j \rvert} \, z^{n_j} K_j.
+  \end{leftdisplay}
+\item If moreover $X$ has weights $1$, then $\eta Z(X_B) - \mu(X_B)$ has
+  nonnegative coefficients, and it vanishes exactly when every class of
+  $\Int_B(X)$ acts faithfully on its residual.
+\end{enumerate}
+% status: by hand, proof in the paper
+So the cycle index carries the counts, and the series the weights. With
+weights $1$ and faithful groups, the series is the identity part of the
+cycle index, by~(2), and execution keeps this exactly when no class has a
+kernel, by~(3). By~(1), the two differ because $\Exp$ has terms $\psi_k$,
+$k \geq 2$, that the identity part does not see, and which the twisted
+expectation can send to identity classes, creating kernels
+(Example~\ref{ex:cycle-index}). The proofs are in
+Appendix~\ref{app:proofs-coefficients}.
+
+The counts of a grounding have a cycle-index form too, in which each
+symmetry of a class counts the values of the hidden parameters that it
+fixes. For a twisted configuration $[L; h]$ and a finite universe $U$, let
+$[L; h]^{\gr,U} := \sum_\nu [L[\nu]; h]$, over the $\nu \in \Gr_U(L)$ with
+$\Gr_U(h)(\nu) = \nu$; this is well defined, since a morphism $b \colon L
+\to L'$ carries the substitutions fixed by $h$ to those fixed by $b h
+b^{-1}$, and $h$ is a symmetry of $L[\nu]$ when it fixes $\nu$.
+
+\begin{proposition}[Cycle-index form of grounding]%
+\label{coefficients:ground-cycle-index}
+Let $X$ be a flat programme finite in each degree, $U$ a finite universe
+for $X$ with $q$ elements, $B$ a set of symbols and $O$ a set of
+expressions. Then
+\begin{leftdisplay}
+Z\bigl(\Int_{B,O}(X^{\gr,U})\bigr) = \sum_{[\Gamma]}
+  \frac{z^{n(\Gamma)}}{\lvert\Aut\Gamma\rvert} \sum_{h \in \Aut\Gamma}
+  q^{c(h)} \, [\res\Gamma; h]^{\gr,U},
+\end{leftdisplay}
+over the classes of $\Int_{B,O}(X)$, where $c(h)$ is the number of cycles
+of $\mu_h$ on the hidden parameters of $\Gamma$.
+\end{proposition}
+% status: by hand, proof in the paper; also computed (function-free
+% programmes, 304 cases)
+
+The proof is the orbit count of Theorem~\ref{thm:grounding}(2), with each
+stabiliser kept as a sum of twisted configurations: by
+Proposition~\ref{prop:hidden}(4), a symmetry $h$ of $\Gamma$ fixes a
+ground solution exactly when it fixes its residual part and its values on
+the hidden parameters, which are constant on the cycles of $\mu_h$
+(Appendix~\ref{app:proofs-coefficients}). Sending every twisted
+configuration to $1$ gives back the counts $T_n(q)$ of
+Proposition~\ref{coefficients:finite-universe}(3), since a symmetry $h$
+fixes $q^{c'(h)}$ ground substitutions of the residual, where $c'(h)$ is the
+number of cycles of $\mu_h$ on its parameters. On ground lists the ring is
+a polynomial ring, and Corollary~\ref{thm:cycle-index} becomes an identity
+of classical plethystic calculus.
+
+\begin{proposition}[Ground clauses]\label{prop:ground-cycle-index}
+Call a labelled list \emph{ground} when it is a ground list labelled by
+itself, and send a ground twisted configuration $[L; h]$ to the monomial
+$\prod_c \zeta_{e_c, \lvert c \rvert}$ over the cycles $c$ of $h$, where
+$e_c$ is the expression at the positions of $c$, and the $\zeta_{e,l}$, for
+ground expressions $e$ and $l \geq 1$, are indeterminates. This is an
+isomorphism from the span of the ground twisted configurations onto the
+polynomial algebra $\mathbb{Q}[\zeta]$, with $\psi_k \zeta_{e,l} =
+\zeta_{e,kl}$, and on this span
+\begin{leftdisplay}
+\Et_{B,R} = \cp_{B,R} \exp \sum_{(f, t)} \sum_{l \geq 1} l \,
+  \frac{\partial^2}{\partial \zeta_{f^+(t),l} \, \partial
+  \zeta_{f^-(t),l}},
+\end{leftdisplay}
+with $(f, t)$ over the pairs of a symbol $f \in B$ and a ground term $t$,
+and $\cp_{B,R}$ setting $\zeta_{e,l} := 0$ for the literals $e$ on $B$ in
+$R$. So for ground lists Corollary~\ref{thm:cycle-index} is an identity in
+$\series{\mathbb{Q}[\zeta]}$, with the classical plethystic $\Exp$ and
+$\Log$.
+\end{proposition}
+% status: by hand, proof in the paper; computed, check Z1 of
+% Appendix app:checks
+
+A symmetry of a ground list permutes equal expressions, and a matching
+fixed by it pairs two of its cycles of one length, position by position, in
+one of $l$ ways (Appendix~\ref{app:proofs-coefficients}). This has the
+shape of Getzler and Kapranov's formula for the characteristic of a free
+modular operad \cite[(8.11) and Thm~8.13]{GetzlerKapranov1998}, which in
+their notation reads
+\begin{leftdisplay}
+\operatorname{Ch}(\mathbb{M}V) = \Log\bigl(\exp(\Delta)
+  \Exp(\operatorname{Ch} V)\bigr), \qquad \Delta = \sum_{n \geq 1} \hbar^n
+  \Bigl(\frac{n}{2} \frac{\partial^2}{\partial p_n^2} +
+  \frac{\partial}{\partial p_{2n}}\Bigr),
+\end{leftdisplay}
+with the pairing in the place of $\Delta$. Their operator joins legs of one
+kind, and its second term pairs a cycle of length $2n$ with itself. A link
+joins complementary literals, so here no term pairs a cycle with itself;
+and the projection, which their formula does not have, keeps the complete
+interactions. The terms with $l = 1$ are $\D_B$ on the ground algebra
+(Proposition~\ref{prop:goi-ground}).
+
+\paragraph{Classes, not cycle types.}\label{rem:cycle-types}
+On ground lists a conjugacy class of symmetries is a cycle type on each
+expression, and $Z$ is a classical cycle index in many sorts. In general
+the conjugacy classes of $\Aut_{\Rcat}(K)$ are needed: \compI's
+Proposition ``Cycle types do not suffice'' gives two programmes with one
+clause, whose groups, of order~$2$ in a dihedral group of order~$8$, have
+the same cycle types on positions, and a third clause beside which the two
+executions have different counts. Products and the $\psi_k$ act on cycle
+types, and the counts are sums of coefficients over cycle types
+(Proposition~\ref{coefficients:keeps}(2)); so the twisted expectation does
+not act on cycle types.
+
+\begin{example}[The $k$-cycles]\label{ex:cycle-index}
+Let $X$ be the plain programme $[\sy b^+, \sy b^-]$ of the opening example
+of Section~\ref{sec:execution} (Remark~\ref{rem:kernels}), with the
+configuration $K$. Then $Z(X) = z [K; 1]$, and by
+Lemma~\ref{lem:twisted-valuation}(1)
+\begin{leftdisplay}
+\Exp Z(X) = \sum_{m \geq 0} \frac{z^m}{m!} \sum_{\beta \in
+  \mathfrak{S}_m} [K^m; \beta],
+\end{leftdisplay}
+with $\beta$ permuting the copies. A complete matching of $K^m$ links the
+$\sy b^+$ of each copy $i$ to the $\sy b^-$ of a copy $\alpha(i)$, for a
+permutation $\alpha$; it is fixed by $\beta$ exactly when $\beta\alpha =
+\alpha\beta$, and it leaves $\emptyconf$. A conjugacy class of
+$\mathfrak{S}_m$ has $m! / \lvert C(\beta) \rvert$ elements, so there are
+$m! \operatorname{p}(m)$ commuting pairs, where $\operatorname{p}(m)$ is
+the number of partitions of $m$, and
+\begin{leftdisplay}
+\Et_{\sy b, \ob(X)}\bigl[\Exp Z(X)\bigr] &= \sum_{m \geq 0}
+  \operatorname{p}(m) \, z^m [\emptyconf; 1] = \prod_{k \geq 1}
+  \frac{[\emptyconf; 1]}{1 - z^k}\\
+  &= \Exp \sum_{k \geq 1} z^k [\emptyconf; 1].
+\end{leftdisplay}
+So $Z(X_{\sy b}) = \sum_k z^k [\emptyconf; 1]$: one class in each degree,
+the $k$-cycle, whose group of order $k$ acts trivially on $\emptyconf$,
+against $\mu(X_{\sy b}) = \sum_k (z^k / k) \emptyconf$. The cycle index
+counts the class and does not see its group; the series sees the order of
+the group and does not count the class.
+\end{example}
 
