@@ -462,19 +462,25 @@ also linear, row 4 applies and gives polynomial time.
 \subsubsection{Row 5: pure terms}\label{frag:app-factor}
 % ---------------------------------------------------------------------------
 
-A term is \emph{pure} when its leaves are all one variable $y$. For pure
-terms $t$ and $t'$ in $y$, write $t t' := t[t'/y]$; this product is
-associative, with unit $y$. Heights add, $\hgt(t t') = \hgt(t) +
-\hgt(t')$, since every leaf of $t$ is $y$, and $\size{t t'} > \size{t'}$
-unless $t = y$. A pure term other than $y$ is \emph{irreducible} when it is
-not the product of two pure terms other than $y$. A ground term $g$ is a
-\emph{tail} when $g = t[g'/y]$, for a pure $t$ and a ground $g'$, only
-with $t = y$. A symbol is a tail.
+A term is \emph{pure} when its leaves are all one variable $y$, and a
+\emph{one-variable term} when $y$ is its only variable and occurs in it at
+least once; pure terms are one-variable terms. For one-variable terms $t$
+and $t'$, write $t t' := t[t'/y]$; this product is associative, with unit
+$y$, and $\size{t t'} > \size{t'}$ unless $t = y$, as $t'$ then sits
+strictly inside $t t'$. If $t t'$ is pure, so are $t$ and $t'$, since
+their leaves other than the copies of $y$ in $t$ are leaves of $t t'$; and
+for pure terms heights add, $\hgt(t t') = \hgt(t) + \hgt(t')$, since
+every leaf of $t$ is $y$. A one-variable term other than $y$ is
+\emph{irreducible} when it is not the product of two one-variable terms
+other than $y$; for a pure term this says that it is not the product of
+two pure terms other than $y$. A ground term $g$ is a \emph{tail} when $g
+= t[g'/y]$, for a pure $t$ and a ground $g'$, only with $t = y$. A symbol
+is a tail.
 
 \begin{lemma}[Right factors]\label{frag:lem-right-factors}
 Let $t[g/y] = t'[g'/y]$, with $\size{g} \le \size{g'}$, where either $t$
 and $t'$ are pure and $g$ and $g'$ ground, or $t$, $t'$, $g$ and $g'$ are
-terms whose only variable is $y$, each with at least one occurrence of it.
+one-variable terms.
 Then $g' = \varphi[g/y]$ and $t = t' \varphi$ for a subterm $\varphi$ of
 $t$ that contains $y$, so pure when $t$ is. For a fixed $g$ of either kind,
 $\varphi \mapsto \varphi[g/y]$ is injective on the terms $\varphi$ of the
@@ -511,9 +517,10 @@ $\bar g = t'[\varphi[g]] = (t' \varphi)[g]$ and $\bar g = t[g]$, and
 injectivity gives $t = t' \varphi$.
 \end{proof}
 
-So pure terms factor uniquely, as do terms with one variable. A pure term
-other than $y$ is a product of irreducible ones, by induction on its size,
-as both factors of a product of pure terms other than $y$ are smaller. If
+So one-variable terms factor uniquely, and the factors of a pure term are
+pure. A one-variable term other than $y$ is a product of irreducible ones,
+by induction on its size, as both factors of a product of one-variable
+terms other than $y$ are smaller. If
 $\varphi_1 \cdots \varphi_n = \varphi'_1 \cdots \varphi'_{n'}$ with
 irreducible factors and $\size{\varphi_n} \le \size{\varphi'_{n'}}$,
 Lemma~\ref{frag:lem-right-factors} gives $\varphi'_{n'} = \chi \varphi_n$,
@@ -578,10 +585,10 @@ factorisations, $P'$ and the decision of row 4 take polynomial time.
 % ---------------------------------------------------------------------------
 
 \begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 6]
-Call a term whose only variable is $y$, with at least one occurrence, a
-\emph{one-variable term}; the product $t t' := t[t'/y]$ makes these a
-monoid, and they factor uniquely into irreducible ones by
-Lemma~\ref{frag:lem-right-factors}, as pure terms do. Each such term is
+The one-variable terms form a monoid under the product $t t' :=
+t[t'/y]$ of Appendix~\ref{frag:app-factor}, and they factor uniquely into
+irreducible ones, as shown there after
+Lemma~\ref{frag:lem-right-factors}. Each such term is
 injective on ground terms and increases their size, unless it is $y$.
 
 \emph{Links.} Let $t_r$ and $t_{r'}$ be one-variable terms, in $y$ and
@@ -1070,8 +1077,9 @@ Lemma~\ref{frag:lem-codings}(4), for $\kappa_{\frcode{\upsilon}2}((y, y))
 \cdots \omega_{i_1}$ and $\upsilon' := \omega'_{i_n} \cdots
 \omega'_{i_1}$; it is not solvable exactly when $\upsilon = \upsilon'$,
 which asks for $(y, y) = y$, and the reversed sequence of indices is then
-a solution. A path from the start that does not reach the end has its
-variables determined forwards, from the start. A path to the end without
+a solution. A path from the start that does not reach the end, or a path
+of tiles alone, has its variables determined forwards, from its first
+instance. A path to the end without
 the start asks for $\kappa_{\frcode{\upsilon}}(y) \eqd
 \kappa_{\frcode{\upsilon'}}(y')$, for the two different variables $y, y'$
 of its first tile, which is solvable by Lemma~\ref{frag:lem-codings}(2).
@@ -1137,8 +1145,8 @@ stable after $1 + n'$ rounds, or $2 + n'$ when both words go on past their
 longest common prefix, of length $n'$; paths without the end, and cycles,
 are stable after one round. So $P$ is stable after some number of rounds
 exactly when the common prefixes of the words that the paths spell are
-bounded. If the infinite problem has a solution, its finite parts give
-unbounded common prefixes. Conversely, if they are unbounded, the
+bounded. If the infinite problem has a solution, its finite parts, laid
+along paths in reverse order, give unbounded common prefixes. Conversely, if they are unbounded, the
 sequences of indices whose two words are comparable, one a prefix of the
 other, form a finitely branching tree, closed under prefixes, with
 members of every length, as each tile adds at most the length of the

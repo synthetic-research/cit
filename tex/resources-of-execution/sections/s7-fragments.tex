@@ -400,8 +400,8 @@ it entered, and in a matching that occurrence has one link only.
 \end{tikzpicture}
 \caption{The run of the address automaton from $\sy c$ to $\sy d$. Its two
 crossings would need two links at the one occurrence of $\sy a^+((y,
-y))$; folding identifies the instances on either side, and rejects, since
-their clauses differ.}
+y))$; folding rejects, since from that occurrence they lead to positions of
+different clauses.}
 \label{frag:fig-folding}
 \end{figure}
 
@@ -427,8 +427,8 @@ Let a route be given, with a partition of its visits. Every matching that
 realises the route, with the visits of each block given one instance,
 gives the visits of each final block of folding one instance. Folding
 accepts exactly when such a matching exists, and then the final blocks,
-one instance each, with one link for each pair of ports that a crossing
-joins, form one. It runs in time polynomial in the length of the route.
+one instance each, linked at the occurrences that the crossings join, form
+one. It runs in time polynomial in the length of the route.
 \end{lemma}
 % status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_folding.py
 
@@ -440,9 +440,10 @@ occurrence of $r$ in its instance, so they lead to the same occurrence: the
 same position, in the same instance. So the merges of folding keep the
 property, by induction, and its rejections never happen. Conversely, if
 folding accepts, all the crossings that meet a final block at one
-position lead to a single port of a final block, at a position other than
-their own; so the final blocks, one instance each, with one link for each
-joined pair of ports, form a matching that realises the route. There are
+position lead to one position of one final block, other than their own
+position, and from there back to them; so the final blocks, one instance
+each, linked at the occurrences that the crossings join, form a matching
+that realises the route. There are
 fewer merges than visits, and each is found by scanning the crossings.
 \end{proof}
 
@@ -614,11 +615,12 @@ and that of $\Gamma'$ is the sum over the other instances, $\gamma'$ now
 carrying its equal record on its new link.
 
 (4) Replace $\Gamma$ by $\Gamma'$ as long as some branch holds two
-instances with one profile. By (2) and (3), the gain and the conditions are
-kept, and the number of instances decreases, so this stops. Then the
-instances of a branch below the root have different profiles, so a branch
-holds at most $n$ of them, and each instance has at most $\delta$
-children.
+instances with one profile. By (2), (3) and the hypothesis on the gains of
+the closings, the gain and the conditions are kept, and the number of
+instances decreases, so this stops. Then the instances of a branch below
+the root have different profiles, so a branch holds at most $n$ of them;
+as each instance has at most $\delta$ children, there are at most $1 +
+\delta + \dots + \delta^n$ instances.
 \end{proof}
 
 At a closing, the chosen edges form directed cycles, since at every vertex
@@ -985,6 +987,6 @@ is the reach of the mechanisms. Marked contexts handle partner unifiers
 that bind variables to ground terms or to terms with all their leaves on
 one variable (row 7), and reading the arguments of an index off one
 another handles indices whose arguments have the same variables (row 9);
-unifiers that bind a variable to a term with
-several variables, and arguments of one index with different sets of
-variables, are beyond these proofs.
+unifiers that bind a variable to any other term, with one variable and
+symbols among its leaves or with several variables, and arguments of one
+index with different sets of variables, are beyond these proofs.
