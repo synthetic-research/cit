@@ -193,12 +193,9 @@ configurations without labels contracted in $\Alg$:
 \D_{\sy c} [\sy c^+(x), \sy c^-(\sy f(x))] &= \zs
   \qquad \text{since } x \eqd \sy f(x) \text{ has no unifier},\\
 \D_{\sy c} \bigl([\sy c^+(x)] \, [\sy c^-(\sy f(x))]\bigr) &= \emptyconf
-  \qquad \text{by } x \mapsto \sy f(y),\\
-\D_{\sy b} \bigl([\sy b^+, \sy b^-, \sy e^+]^2\bigr) &=
-  4 \, [\sy b^+, \sy b^-, \sy e^+, \sy e^+].
+  \qquad \text{by } x \mapsto \sy f(y).
 \end{leftdisplay}
-In the last line the four pairs are the two inside the factors and the two
-that join them. In $\Lam$ the labels stay as they were written while the
+In $\Lam$ the labels stay as they were written while the
 values are instantiated, as in Figure~\ref{configurations:fig-labelled}:
 \begin{leftdisplay}
 \D_{\sy c} \, [\lab{\sy c^-(x)}{\sy c^-(x)}, \lab{\sy e^+(x)}{\sy e^+(x)},
@@ -573,11 +570,15 @@ staging adds multiplicities & Thm.~\ref{thm:multiplicities}
   & (C1), (C4)\\
 necessity of the exact conditions & Thm.~\ref{thm:classification}
   & (R)\\
+\quad for the module law & & products realised\\
 \bottomrule
 \end{tabular}
 \caption{The axioms that each result uses, beside (C2), which every result
 uses since the operators need it. (U) is used only to read the sums
-through the groupoids of \protect\compI.}
+through the groupoids of \protect\compI. Products are realised when every
+two complementary types are the types of two configurations on one
+position each whose product contracts along its pair to a nonzero
+combination.}
 \label{tab:axioms}
 \end{table}
 
@@ -804,7 +805,7 @@ with the requirement projection inserted
 (Theorem~\ref{thm:cycle-index}).
 
 So the formula needs (C1)--(C3), staging needs (C1) and (C4), and the
-necessity of the exact conditions needs (R); stellar resolution has them
-all, and (C4) and (U) are what its unification contributes. On programmes, where
+necessity of the exact conditions needs realisation; stellar resolution has
+them all, and (C4) and (U) are what its unification contributes. On programmes, where
 (C4) makes each coefficient a sum of residuals, the formula becomes the
 execution of the next section.
