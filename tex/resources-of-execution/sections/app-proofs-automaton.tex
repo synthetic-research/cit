@@ -666,26 +666,28 @@ for odd $n$. By Stirling's formula, $\binom{2n}{n}^2 = 16^n (\pi n)^{-1}
 (1 + O(1/n))$, so $a_{2n}$ behaves like $(16w^2)^n/(2\pi n^2)$, and $\mval
 < \infty$ exactly when $16w^2 \le 1$.
 
-Then $f(z) := z\zeta'(z)/\zeta(z) = z\mval'(z) = \sum_{n \ge 1}
-\binom{2n}{n}^2 (w^2 z^2)^n = \Psi(w^2 z^2) - 1$. The coefficients $\psi_n
-:= \binom{2n}{n}^2$ of $\Psi$ satisfy $(n + 1)^2 \psi_{n + 1} = 4(2n +
-1)^2 \psi_n$, which says, coefficient by coefficient, that
+Then $z\zeta'(z)/\zeta(z) = z\mval'(z) = \sum_{n \ge 1}
+\binom{2n}{n}^2 (w^2 z^2)^n = \Psi_w(z) - 1$, with $\Psi_w(z) :=
+\Psi(w^2 z^2)$. The coefficients $\psi_n := \binom{2n}{n}^2$ of $\Psi$
+satisfy $(n + 1)^2 \psi_{n + 1} = 4(2n + 1)^2 \psi_n$, which says,
+coefficient by coefficient, that
 \begin{leftdisplay}
 z(1 - 16z) \Psi''(z) + (1 - 32z) \Psi'(z) - 4\Psi(z) = 0.
 \end{leftdisplay}
-By the chain rule, $G(z) := \Psi(w^2 z^2)$ satisfies
+By the chain rule, $\Psi_w$ satisfies
 \begin{leftdisplay}
-z(1 - 16w^2z^2) G'' + (1 - 48w^2z^2) G' - 16w^2 z G = 0.
+z(1 - 16w^2z^2) \Psi_w'' + (1 - 48w^2z^2) \Psi_w' - 16w^2 z \Psi_w = 0.
 \end{leftdisplay}
-For the constant $1$, the left-hand side is $-16w^2 z$; so for $f = G - 1$
-it is $16w^2 z$. Dividing by $z$, differentiating and multiplying by $z^2$
-gives
+Dividing by $z$, differentiating and multiplying by $z^2$ gives
 \begin{leftdisplay}
-z^2(1 - 16w^2z^2) f''' + (z - 80w^2z^3) f'' - (1 + 64w^2z^2) f' = 0,
+z^2(1 - 16w^2z^2) \Psi_w''' + (z - 80w^2z^3) \Psi_w'' - (1 + 64w^2z^2)
+  \Psi_w' = 0,
 \end{leftdisplay}
-a linear differential equation with polynomial coefficients. If $\zeta$ were
-algebraic over $\mathbb{C}(z)$, so would be $\zeta'$, $f$ and $G = f + 1$,
-and then $\Psi$, as $z$ is algebraic over $\mathbb{C}(w^2 z^2)$. But
+a linear differential equation with polynomial coefficients in the
+derivatives alone, so $\Psi_w - 1 = z\zeta'/\zeta$ satisfies it as well.
+Let $w > 0$. If $\zeta$ were algebraic over $\mathbb{C}(z)$, so would be
+$\zeta'$ and $\Psi_w = 1 + z\zeta'/\zeta$, and then $\Psi$, as $z$ is
+algebraic over $\mathbb{C}(w^2 z^2)$. But
 $\Psi(\xi) - \frac1\pi \sum_{n \ge 1} (16\xi)^n/n$ has coefficients
 $O(16^n/n^2)$, so it stays bounded on $[0, \frac1{16})$, and $\Psi(\xi) =
 -\frac1\pi \log(1 - 16\xi) + O(1)$ as $\xi$ tends to $\frac1{16}$. An
