@@ -964,3 +964,250 @@ So a sum with an absorbing value is inverted exactly up to masking,
 provided that derivations go strictly down and that each pattern has
 finitely many positive ones. The weights of a module beside its contexts
 are such sums.
+
+% ---------------------------------------------------------------------------
+\subsection{Full abstraction for weights}\label{sec:full-weights}
+% ---------------------------------------------------------------------------
+
+What exactly do the weights beside its contexts see of a module? Let $X$
+and $Y$ be modules with private symbols $H$. Under completeness we write
+$X \simeq^{H,\cp}_\mu Y$ when $(X + W)^{\cp}_{\Sym}$ and
+$(Y + W)^{\cp}_{\Sym}$ have the same weights for every programme $W$ free
+of $H$, the counterpart of the relation $\simeq^H_\mu$ of
+Definition~\ref{def:ctx-equiv}. Let $Z$ and $V$ be skeletal presentations of
+$X^{\cp}_H$ and $Y^{\cp}_H$, the \emph{residual programmes}. As
+$(X + W)^{\cp} = X^{\cp} + W$, the staging theorem gives the weights of
+$(X + W)^{\cp}_{\Sym}$ as those of $(Z + W)_{\Sym}$, an execution under
+completeness, since the obligations of $Z$ are those of $X^{\cp}$
+(Proposition~\ref{prop:execution-programme}). Under completeness every
+literal on $H$ is required, so no value of $Z$ is a literal on $H$. We
+assume that every value of $Z$ and of $V$ is a literal.
+
+Two things are invisible. The first is the labels. For a labelled list
+$K$, let $K^{\mathrm{v}}$ be the list of its values, labelled by itself. A
+morphism $K \to K'$ of $\Rc$ is also one from $K^{\mathrm{v}}$ to
+$K'^{\mathrm{v}}$, since the renaming that carries the values renames each
+value on its own; so $K \mapsto K^{\mathrm{v}}$ is a functor from $\Rc$ to
+itself. For a programme $Z$, let $Z^{\mathrm{v}}$ be $Z$ with each $p(z)$
+replaced by $p(z)^{\mathrm{v}}$ and the values of $Z$ added to its
+obligations. Under completeness every occurrence whose label is a literal
+is required, and for solvable interactions admissibility reads only the
+values (Fact~\ref{fact:descent}); so, when the values of $Z$ are literals,
+$Z$ and $Z^{\mathrm{v}}$ accept the same interactions beside every
+programme, with the same residuals (Appendix~\ref{context:app-full-weights}).
+We call $\mu(Z^{\mathrm{v}})$ the weight series of $Z$ \emph{with labels
+forgotten}. The second is the masked classes of
+Example~\ref{context:ex-masked}. To say which are masked, we read the series
+as a function on patterns.
+
+\begin{definition}[Patterns]\label{context:def-patterns}
+A \emph{pattern} is a pair $(n, K)$ of a degree $n \ge 1$ and a
+configuration $K$ of literals, with $(n', K') \pord (n, K)$ when $n' < n$,
+or $n' = n$ and $K'$ has more positions than $K$. For a function $u$ from
+the patterns to $[0, \infty]$, the programme $\Pat_u$ has one index for
+each pattern $(n, K)$, with a list of $K$ labelled by itself, the weight
+$u(n, K)$, the degree $n$ and the trivial group, and every literal as an
+obligation. A \emph{derivation} of $(n, K)$ is a class of interactions
+$\Delta$ over $\Pat_u$, which do not depend on $u$, with at least one
+link, admissible on $\Sym$, connected and solvable, of degree $n$, whose
+plain residual is a variant of $K$. Its sources are the patterns of its
+instances, and its coefficient is $1/|\Aut(\Delta)|$. The \emph{residual
+series} of $Z$ is the function $u_Z$ that gives a pattern $(n, K)$ the
+coefficient of $\mu(Z^{\mathrm{v}})$ at $z^n K$, with $K$ labelled by
+itself. We call $Z$ \emph{locally finite} when $u_Z$ is.
+\end{definition}
+
+So $w_u(d) = w(\Delta)/|\Aut(\Delta)|$ is the groupoid weight of $\Delta$
+over $\Pat_u$, and $Z$ is locally finite when, for each degree and each
+configuration, finitely many classes of such interactions over
+$\Pat_{u_Z}$ have a positive weight. The sources of a derivation lie
+strictly below it: an interaction with two or more instances has instances
+of smaller degree, since every degree is at least $1$; one with a single
+instance has a link inside it, so its pattern has the same degree and two
+more positions for each link. Substitution replaces an instance by a copy
+of a derivation of its pattern, the links at the instance moving to the
+unlinked occurrences of the copy (Lemma~\ref{context:lem-gluing}), so the
+patterns form a derivation system. Its order is not well founded: a single
+instance of $(n, K \sqcup [\sy h^+(\sy c), \sy h^-(\sy c)])$, its two last
+positions linked, is a derivation of $(n, K)$, and so on without end in
+one degree. Theorem~\ref{thm:masking} does not need it. A residual
+programme is locally finite when it has finitely many classes of positive
+weight in each degree, since an interaction of degree $n$ has at most $n$
+instances, each with finitely many positions; and when no two of its
+values are complementary, since then no link joins two positions of
+instances of positive weight.
+
+\begin{theorem}[Full abstraction for weights]\label{thm:full-weights}
+Let $X$ and $Y$ be modules with private symbols $H$ whose residual
+programmes $Z$ and $V$ under completeness have literal values and are
+locally finite. Then
+\begin{leftdisplay}
+  X \simeq^{H,\cp}_\mu Y \iff N(u_Z) = N(u_V).
+\end{leftdisplay}
+So the contexts free of $H$ see, of the weights, exactly the weight series
+of the residual programme with labels forgotten, up to masking. Plain
+contexts suffice: the empty programme, and one plain programme $W_K$ for
+each nonempty configuration $K$ of literals not on $H$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{context:app-full-weights}) has two halves. By
+staging, the labels, and Theorem~\ref{thm:weights}(2), the weights of
+$(X + W)^{\cp}_{\Sym}$ are those of $(\Pat_{u_Z} + W)^{\cp}_{\Sym}$. Each
+coefficient of this series is an observable of $u_Z$ in the sense of
+Lemma~\ref{lem:rerouting}: its monomials are the classes of accepted
+interactions over $\Pat + W$, with the patterns of their instances as
+sources, and gluing a derivation into an instance keeps acceptance, degree
+and residual, so the monomials are closed under substitution. Hence the
+weights depend only on $N(u_Z)$. Conversely, the probe
+\begin{leftdisplay}
+  W_K &:= \sum_{(f, s)} \bigl[f^{\bar s}(x), m_{f,s}(x)\bigr],\\
+  m_{f,s}(t) &:= f(\varepsilon_s, t),
+  \qquad \varepsilon_+ := \nil, \quad \varepsilon_- := (\nil, \nil),
+\end{leftdisplay}
+has one clause for each symbol $f$ and sign $s$ of a literal of $K$, whose
+\emph{marker} $m_{f,s}(t)$ is a plain term from which $f$, $s$ and $t$ can
+be read. Beside it, every literal is linked, each clause of $W_K$ caps one
+literal, and the residual lists the markers of the caps. For
+$K = [f_1^{s_1}(t_1), \dots, f_k^{s_k}(t_k)]$, let $M(K)$ be the labelled
+list of the $(m_{f_i,s_i}(t_i) \mid m_{f_i,s_i}(x))$. The coefficient of
+the weights of $(X + W_K)^{\cp}_{\Sym}$ at $z^{n+k} M(K)$ is then
+$\hat u_Z(n, K)$, and that of $X^{\cp}_{\Sym}$ at $z^n \emptyconf$ is
+$\hat u_Z(n, \emptyconf)$; patterns with a literal on $H$ have
+$\hat u_Z = 0$. Theorem~\ref{thm:masking}(2) concludes.
+
+Two cases need no masking: when no pattern has a derivation of positive
+weight, and when none has one of weight $\infty$. Then $N(u_Z) = u_Z$, and
+the series itself is what the contexts see.
+
+\begin{corollary}[One-sided values]\label{cor:weights-one-sided}
+Let $X$ and $Y$ be modules with private symbols $H$ whose residual
+programmes $Z$ and $V$ under completeness have literal values, no two of
+the values of $Z$ complementary, and no two of those of $V$. Then
+$X \simeq^{H,\cp}_\mu Y$ if and only if $\mu(Z^{\mathrm{v}}) =
+\mu(V^{\mathrm{v}})$. No finiteness, groundness or hypothesis on the groups
+is needed.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{corollary}[Finite weights]\label{cor:weights-finite}
+Let $X$ and $Y$ be modules with private symbols $H$ whose residual
+programmes $Z$ and $V$ under completeness have literal values, finitely many
+classes in each degree, and finite weights. Then $X \simeq^{H,\cp}_\mu Y$
+if and only if $\mu(Z^{\mathrm{v}}) = \mu(V^{\mathrm{v}})$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+In the first, a link between two instances of positive weight over
+$\Pat_{u_Z}$ would join two complementary values of $Z$, so no derivation
+has a positive weight, $u_Z$ is locally finite, and nothing is masked. In
+the second, $Z$ is locally finite, and $u_Z$ has finite values, sums of
+finitely many finite groupoid weights in each degree; so every derivation
+has a finite weight, and nothing is masked. A family of literals with one
+sign for each symbol, a \emph{one-sided} family, has no two complementary
+values.
+
+Both hypotheses of Corollary~\ref{cor:weights-finite} are needed. In
+Example~\ref{context:ex-masked}, $Z_1$ and $Z_2$ have finitely many
+classes in each degree but the weight $\infty$; the pattern $(2, E)$ has
+the derivation of weight $\infty$ formed by the pair, so it is masked, and
+$N(u_{Z_1}) = N(u_{Z_2})$ although $u_{Z_1} \ne u_{Z_2}$. The degree of $E$
+matters: in $X_3$, the pattern $(1, E)$ has no derivation of positive
+weight, and $W_E$ reads $1$ for $X_3$ and $0$ for $X_1$ at $z^3 M(E)$.
+Finite weights do not suffice either.
+
+\begin{example}[Infinitely many classes in one degree]%
+\label{context:ex-one-degree}
+With $H := \{\sy k\}$ and distinct constants $\sy c_i$, let
+\begin{leftdisplay}
+  X &:= \sum_{i \in \mathbb{N}} \bigl([\sy f^+(\sy a), \sy h^+(\sy c_i)]
+    + [\sy h^-(\sy c_i), \sy g^+(\sy b)]\bigr),\\
+  Y &:= X + [\sy f^+(\sy a), \sy k^+] + [\sy k^-, \sy g^+(\sy b)],
+\end{leftdisplay}
+all of weight $1$. As in Example~\ref{context:ex-masked}, the residual
+programme of $Y$ is that of $X$ with one more class, over
+$E = [\sy f^+(\sy a), \sy g^+(\sy b)]$, of degree $2$ and weight $1$; all
+weights are finite. Beside a context $W$ free of $\sy k$, let $\Gamma$ be
+an accepted interaction over the residual programme of $Y$ and $W$, of
+positive weight, that uses $E$. For each of the infinitely many $i$ such
+that no instance of $\Gamma$ comes from a clause of $X$ with $\sy c_i$,
+replacing each instance of $E$ by the two clauses with $\sy c_i$, linked
+on $\sy h$, gives an
+accepted interaction over the residual programme of $X$ and $W$, with the
+degree, the residual and the weight of $\Gamma$, and with an automorphism
+group isomorphic to $\Aut(\Gamma)$; these are pairwise not isomorphic. So
+the coefficient to which $\Gamma$ contributes is $\infty$ on both sides,
+and $X \simeq^{H,\cp}_\mu Y$, although the series differ at $z^2 E$. Here
+the pattern $(2, E)$ has infinitely many derivations of weight $1$, and
+the residual programmes are not locally finite.
+\end{example}
+
+\paragraph{Under structural maximality.}
+Without completeness the labels no longer drop out, since a context
+requires a literal only if its obligations have a partner for it; what the
+weights see is then known only on either side of a gap. In this paragraph
+$Z$ and $V$ are skeletal presentations of $X_H$ and $Y_H$, executed under
+structural maximality, and $X \simeq^H_\mu Y$ is the relation of
+Definition~\ref{def:ctx-equiv}. A
+position of $Z$ is \emph{public} when its value is a literal not on $H$,
+and then its label is a literal with the same symbol and sign. Let $R_X$
+be the set of the literals not on $H$ required by $\ob(X)$, and call a
+public position \emph{starred} when its label lies in $R_X$. Two labelled
+lists are \emph{$R_X$-equivalent} when a bijection of their positions
+carries their values by one renaming and each label to a renaming of the
+other, except that a label in $R_X$ may go to any label in $R_X$; let
+$\mu_\star(Z)$ be $\mu(Z)$ with each labelled configuration replaced by its
+class. Let $Z^{\mathrm{pv}}$ be $Z$ with the label of each public position
+replaced by its value, and call $Z$ \emph{saturated} when every public
+position is starred.
+
+\begin{proposition}[Weights under structural maximality]%
+\label{context:prop-sm-weights}
+In this setting:
+\begin{enumerate}
+\item If $R_X = R_Y$ and $\mu_\star(Z) = \mu_\star(V)$, then
+  $X \simeq^H_\mu Y$.
+\item Suppose that $X \simeq^H_\mu Y$, and that some symbol outside $H$
+  occurs in neither $X$ nor $Y$. Then $R_X = R_Y$; and if no two values of
+  $Z$ are complementary, nor two of $V$, then $\mu(Z^{\mathrm{pv}}) =
+  \mu(V^{\mathrm{pv}})$.
+\item Under the hypotheses of (2) on symbols and values, if $Z$ and $V$ are
+  saturated, then $X \simeq^H_\mu Y$ if and only if $R_X = R_Y$ and
+  $\mu_\star(Z) = \mu_\star(V)$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+A starred position is required beside every context, so it is always
+linked, and its label never shows; for solvable interactions admissibility
+reads only values. That is (1). For (2), with $\sy u$ the unused symbol,
+the context $[m, \sy u^+]$ alone is accepted exactly when the literal $m$,
+not on $H$, is not in $R_X$, and a probe as in
+Theorem~\ref{thm:full-weights}, with
+markers built on $\sy u$, caps every public position and reads
+$\mu(Z^{\mathrm{pv}})$. On saturated programmes the two series carry the
+same information, which gives (3) (Appendix~\ref{context:app-sm-weights}).
+
+Neither condition is the exact invariant. A label at an unstarred position
+can be invisible, when the position is required whenever its clause takes
+part: with $H := \{\sy h, \sy g\}$, the programmes
+\begin{leftdisplay}
+  X &:= [\sy f^+(\sy a, y), \sy f^+(x, \sy b), \sy h^+(x, y)]
+    + [\sy h^-(\sy a, \sy b)] + [\sy f^-(\sy a, \sy c)],\\
+  Y &:= [\sy f^+(\sy a, y), \sy f^+(\sy a, \sy b), \sy h^+(y)]
+    + [\sy h^-(\sy b)] + [\sy f^-(\sy a, \sy c)]\\
+    &\phantom{:=}\ {}+ [\sy g^+(z), \sy f^+(x, \sy b)]
+    + [\sy g^-(x), \sy g^+(\sy s(x))]
+\end{leftdisplay}
+have the same counts and weights beside every context free of $H$, and
+$R_X = R_Y$, but their residual programmes differ in the label of an
+unstarred position, $\sy f^+(x, \sy b)$ against $\sy f^+(\sy a, \sy b)$,
+so $\mu_\star(Z) \ne \mu_\star(V)$. And labels at unstarred positions can
+matter: $[\sy h^+(\sy a), \sy f^+(\sy a)] + [\sy h^-(\sy a)] + G$, with
+$G := [\sy g^+(z), \sy f^+(x)] + [\sy g^-(x), \sy g^+(\sy s(x))]$, and
+$[\sy h^+(\sy a)] + [\sy h^-(x), \sy f^+(x)]$ have the same $R$ and the
+same series with public labels replaced by values, and the empty context
+separates them (Appendix~\ref{context:app-sm-weights}). The last two
+clauses of $Y$, and those of $G$, take part in no accepted interaction:
+they only add obligations. The exact invariant under structural
+maximality is open.

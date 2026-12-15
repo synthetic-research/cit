@@ -731,3 +731,380 @@ finiteness of $x$. So $D$ is empty, and $N(u) = N(v)$.
 or $v(p)$ for every $p$. In $[0, \infty]$, $w \dle v$ implies
 $w \le v$.
 \end{proof}
+
+\subsubsection{Full abstraction for weights}\label{context:app-full-weights}
+
+Two lemmas carry the proof: the labels drop out under completeness, and
+derivations can be glued into instances.
+
+\begin{lemma}[Labels under completeness]\label{context:lem-labels}
+Let $U$ be a programme whose values are literals, and $W$ a programme.
+Then $(U + W)^{\cp}_{\Sym}$ and $(U^{\mathrm{v}} + W)^{\cp}_{\Sym}$ have the
+same accepted interactions, with the same isomorphisms, residuals, weights
+and degrees.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The programmes $U$ and $U^{\mathrm{v}}$ have the same groupoid, weights and
+degrees, so the interactions over $U + W$ and over $U^{\mathrm{v}} + W$ are
+the same, with the same isomorphisms and values, hence the same equations.
+Under completeness on $\Sym$ an occurrence is required exactly when its
+label is a literal (Definition~\ref{def:completion}); by \textup{(W1)} the
+labels of $U$ and of $U^{\mathrm{v}}$ are literals, so every occurrence of
+$U$ is required in both readings, and the occurrences of $W$ are required
+alike. In either reading a link between complementary labels joins two
+values with one symbol and opposite signs, by \textup{(W1)}. In a solvable
+interaction the equation of such a link has a solution, so its values are
+complementary, and so, by Fact~\ref{fact:descent}, are its labels in both
+readings, as each value is an instance of its label. So the same
+interactions are accepted. Every occurrence of $U$ is linked in them, so
+their residuals consist of occurrences of $W$, with the same values and
+labels.
+\end{proof}
+
+\begin{lemma}[Gluing]\label{context:lem-gluing}
+Let $u$ be a function on patterns, $W$ a programme, $\Gamma$ an
+interaction over $\Pat_u + W$ that is admissible on $\Sym$, connected and
+solvable, $v$ an instance of $\Gamma$ at a pattern $q = (m, L)$, and
+$\Delta$ an interaction over $\Pat_u$ that is admissible on $\Sym$,
+connected and solvable, of degree $m$, with a variant
+$s \colon r(\Delta) \to L$ of its plain residual. Let $\Gamma[v := \Delta]$
+be $\Gamma$ with $v$ replaced by a copy of $\Delta$, with its own instances
+and links, each link of $\Gamma$ at a position $r$ of $v$ moved to the
+unlinked occurrence $s^{-1}(r)$ of the copy. Then $\Gamma[v := \Delta]$ is
+admissible on $\Sym$, connected and solvable, has the degree and the
+instances of $W$ of $\Gamma$, and its plain residual is a variant of that
+of $\Gamma$. If $\Gamma$ links every occurrence of $v$, its residual is a
+variant of that of $\Gamma$, and it is accepted under completeness when
+$\Gamma$ is.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The degree is $n(\Gamma) - m + n(\Delta) = n(\Gamma)$. The copy of
+$\Delta$ is connected, and every instance of $\Gamma$ linked to $v$ is
+linked to it, so $\Gamma[v := \Delta]$ is connected. Its links are those
+of $\Gamma$ not at $v$, those of $\Delta$, and the moved links. The first
+two kinds keep their labels. A moved link joins $o := s^{-1}(r)$ to an
+occurrence $o'$ with $L_r \dual \ell_{o'}$, as $\Gamma$ is admissible, and
+$L_r$ is an instance of the value of $o$ in $r(\Delta)$, itself an
+instance of the label $\ell_o$; so $\ell_o \dual \ell_{o'}$, by
+Fact~\ref{fact:descent}, and the link is admissible on $\Sym$.
+
+The plain residual of an admissible interaction is the contraction of the
+juxtaposition of its instances, renamed apart, along its links
+(Section~\ref{sec:calculus}). Contract first along the links of $\Delta$:
+by Lemma~\ref{lem:locality}, this gives $r(\Delta)$ juxtaposed with the
+other instances of $\Gamma$, renamed apart from it, and by
+Fact~\ref{fact:staged-unification} the whole contraction is defined exactly
+when the rest, along the other links, is. Through $s$, the list $r(\Delta)$
+is a variant of $L$, and the other instances are renamed by a renaming of
+their own variables; together these form one renaming, carrying the list
+at hand onto the juxtaposition of the instances of $\Gamma$, with $v$
+renamed, under which the remaining links are those of $\Gamma$. As
+contraction is a partial function on lists up to variants, the rest is
+defined, since $\Gamma$ is solvable, and its result is a variant of
+$r(\Gamma)$, positions corresponding through $s$. So
+$\Gamma[v := \Delta]$ is solvable, with a plain residual that is a variant
+of $r(\Gamma)$. If $\Gamma$ links every occurrence of $v$, the unlinked
+occurrences of $\Gamma[v := \Delta]$ are those of $\Gamma$, with their
+labels, so the residual is a variant of $\res(\Gamma)$. If moreover
+$\Gamma$ is accepted under completeness, every occurrence of
+$\Gamma[v := \Delta]$ is linked except those of $\Gamma$ that are not, so
+it is complete, hence accepted.
+\end{proof}
+
+So substitution in the derivation system of
+Definition~\ref{context:def-patterns} is gluing, with one choice of the
+variant $s$ for each derivation: if $\Gamma$ is a derivation of a pattern
+$p$ and $\Delta$ one of the pattern $q$ of an instance $v$ of $\Gamma$, then
+$\Gamma[v := \Delta]$ has a link, and is a derivation of $p$ with the
+sources $\src(\Gamma) - q + \src(\Delta)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:full-weights}]
+\emph{The weights through patterns.} Let $W$ be free of $H$. As
+$(X + W)^{\cp} = X^{\cp} + W$, the staging theorem and
+Lemma~\ref{lem:A2} give the weights of $(X + W)^{\cp}_{\Sym}$ as those of
+$(Z + W)_{\Sym}$, whose obligations contain those of the completion. By
+Lemma~\ref{context:lem-labels} these are the weights of
+$(Z^{\mathrm{v}} + W)^{\cp}_{\Sym}$, and by Theorem~\ref{thm:weights}(2)
+those of $(\bar Z + W)^{\cp}_{\Sym}$, with $\bar Z := \mu(Z^{\mathrm{v}})$
+read as a programme. The programme $\Pat_{u_Z}$ is $\bar Z$ with indices of
+weight $0$ added and every literal as an obligation. Under completeness
+every literal is required either way, and an interaction with an instance
+of weight $0$ has the weight $0$; so the weights of $(X + W)^{\cp}_{\Sym}$
+are those of $(\Pat_{u_Z} + W)^{\cp}_{\Sym}$.
+
+\emph{Soundness.} Fix a degree $n$ and a labelled configuration $K$. The
+classes of interactions over $\Pat_u + W$, and their automorphism groups,
+do not depend on $u$. Let $\mathcal{A}$ be the set of the classes $[\Gamma]$
+of interactions over $\Pat + W$, accepted on $\Sym$ under completeness, of
+degree $n$, with a residual that is a variant of $K$, whose instances of
+$W$ have weights with a positive product $w_W(\Gamma)$; each has the
+patterns of its instances of $\Pat$ as its multiset, and the coefficient
+$w_W(\Gamma)/|\Aut(\Gamma)| \in (0, \infty]$. Then the coefficient of
+$\mu((\Pat_u + W)^{\cp}_{\Sym})$ at $z^n K$ is the observable
+\begin{leftdisplay}
+  \Phi(u) = \sum_{[\Gamma] \in \mathcal{A}}
+    \frac{w_W(\Gamma)}{|\Aut(\Gamma)|} \prod_{v} u(q_v),
+\end{leftdisplay}
+the product over the instances $v$ of $\Pat$, at the patterns $q_v$; the
+other classes have the weight $0$. Under completeness $\Gamma$ links every
+literal, in particular every occurrence of an instance of $\Pat$, so by
+Lemma~\ref{context:lem-gluing} gluing a derivation into an instance gives a
+class in $\mathcal{A}$: $\mathcal{A}$ is closed under substitution. As $u_Z$
+is locally finite, Lemma~\ref{lem:rerouting}(2) gives
+$\Phi(u_Z) = \Phi(N(u_Z))$, and likewise for $V$. So, if
+$N(u_Z) = N(u_V)$, the weights of $(X + W)^{\cp}_{\Sym}$ and of
+$(Y + W)^{\cp}_{\Sym}$ agree for every $W$ free of $H$.
+
+\emph{Realisation.} Let $K = [f_1^{s_1}(t_1), \dots, f_k^{s_k}(t_k)]$ be
+a nonempty list of literals not on $H$, and $n \ge 1$. The probe $W_K$ is a
+plain programme free of $H$. We show that, for every function $u$ on
+patterns,
+\begin{leftdisplay}
+  [z^{n+k} M(K)]\, \mu\bigl((\Pat_u + W_K)^{\cp}_{\Sym}\bigr)
+  = \hat u(n, K).
+\end{leftdisplay}
+Let $\Gamma$ be accepted, under completeness on $\Sym$, over
+$\Pat_u + W_K$. Every literal of $\Gamma$ is linked. An instance of $W_K$,
+a \emph{cap}, has one literal and one marker, a plain term, so the residual
+of $\Gamma$ consists of the markers of its caps. If a cap is linked to a
+cap, the two form $\Gamma$, by connectedness, with the degree $2$ and a
+residual of length $2$; if that length is $k$, then $n + k \ge 3 > 2$, so
+such a $\Gamma$ does not count here. Otherwise every cap is linked to an instance of $\Pat$. Removing the
+caps leaves an interaction $\Delta$ over $\Pat_u$, admissible, connected,
+since each cap has one link, and solvable, whose unlinked occurrences are
+exactly those linked to caps. Each cap adds a fresh variable $x$ and the
+equation between $x$ and the argument of the occurrence it caps; so the
+principal unifier of $\Delta$, extended by these values of the variables of
+the caps, is one of $\Gamma$ (Fact~\ref{fact:staged-unification}), and
+$\res(\Gamma)$ is $M(r(\Delta))$, with one cap for each unlinked occurrence
+of $\Delta$. A marker $m_{f,s}(t)$ determines $f$, $s$ and $t$, and its
+label $m_{f,s}(x)$ is determined by $f$ and $s$, so $M(K') \var M(K)$
+exactly when $K' \var K$. Hence $\Gamma$ has the degree $n + k$ and a
+residual that is a variant of $M(K)$ exactly when $\Delta$ has the degree
+$n$ and a plain residual that is a variant of $K$. Conversely, every such
+$\Delta$, capped at each unlinked occurrence by the clause of $W_K$ of its
+symbol and sign, gives such a $\Gamma$, accepted: a cap $f^{\bar s}(x)$ is
+complementary to every literal $f^s(t)$. An isomorphism between two such
+interactions keeps indices, so it maps caps to caps and restricts to an
+isomorphism of the $\Delta$; conversely an isomorphism of the $\Delta$
+extends uniquely, each cap following the occurrence it caps. So the classes
+of these $\Gamma$ are those of the $\Delta$, with isomorphic automorphism
+groups and the same weights, as caps weigh $1$. The $\Delta$ without a link
+is a single instance of the pattern $(n, K)$, of groupoid weight
+$u(n, K)$, and those with a link are the derivations of $(n, K)$. The sum
+is $\hat u(n, K)$. In the same way, for $K$ empty, the accepted
+interactions over $\Pat_u$ of degree $n$ with an empty residual are the
+single instance of $(n, \emptyconf)$ and the derivations of
+$(n, \emptyconf)$, so the coefficient of $\mu((\Pat_u)^{\cp}_{\Sym})$ at
+$z^n \emptyconf$ is $\hat u(n, \emptyconf)$.
+
+\emph{The converse.} Let $X \simeq^{H,\cp}_\mu Y$. By the first step, with
+$W := W_K$ and $W := \zs$, $\hat u_Z(n, K) = \hat u_V(n, K)$ for every
+pattern $(n, K)$ with no literal on $H$. If $K$ has a literal on $H$, then
+$u_Z(n, K) = 0$, since no value of $Z$ is a literal on $H$; and a
+derivation of $(n, K)$ of positive weight would have only instances of
+patterns of positive value, lists of values of $Z$, so a plain residual
+made of instances of these values, with no literal on $H$. So
+$\hat u_Z(n, K) = 0 = \hat u_V(n, K)$. Hence $\hat u_Z = \hat u_V$, and
+Theorem~\ref{thm:masking}(2) gives $N(u_Z) = N(u_V)$.
+\end{proof}
+
+The corollaries are proved after them in the text. In
+Example~\ref{context:ex-one-degree}, an automorphism of a rerouted
+interaction keeps indices, so it maps the instances of the clauses with
+$\sy c_i$, which come in pairs linked on $\sy h$, to such instances, pair
+to pair; collapsing each pair back to an instance of $E$ gives an
+automorphism of $\Gamma$, and this is a bijection. Two rerouted
+interactions with different $i$ are not isomorphic, since they have
+different numbers of instances of the clause
+$[\sy f^+(\sy a), \sy h^+(\sy c_i)]$.
+
+\subsubsection{Weights under structural maximality}%
+\label{context:app-sm-weights}
+
+In the setting of Proposition~\ref{context:prop-sm-weights}, let $W$ be free
+of $H$, and consider interactions over $Z + W$ accepted on $\Sym$ under
+structural maximality, that is, relative to $\ob(X) \cup \ob(W)$, since
+$\ob(Z) = \ob(X)$ (Proposition~\ref{prop:execution-programme}). Five facts
+hold.
+\begin{enumerate}
+\item[(i)] A starred position is always required, as its label lies in
+  $R_X \subseteq \Req(\ob(X))$.
+\item[(ii)] An occurrence, of $Z$ or of $W$, whose label is a literal
+  $\ell$ not on $H$ is required exactly when
+  $\ell \in R_X \cup \Req(\ob(W))$, since the requirement of a union is the
+  union of the requirements.
+\item[(iii)] An occurrence of $Z$ whose label $\ell$ is a literal on $H$ is
+  neither required nor linked. Indeed the position survived in an accepted
+  interaction of $X_H$, so $\ell \notin \Req(\ob(X))$; no obligation of
+  $W$, which is free of $H$, is on $H$; and a link at the occurrence would
+  join it to a label complementary to $\ell$, on $H$, so to a label of $Z$,
+  hence an obligation of $X$, which would make $\ell$ required. No label
+  of $W$ is on $H$.
+\item[(iv)] An occurrence whose label is a plain term is neither required
+  nor linked.
+\item[(v)] A solvable interaction is admissible on $\Sym$ exactly when each
+  link joins two values with one symbol and opposite signs: the equation
+  of such a link has a solution, so the values are complementary, and so
+  are the labels (Fact~\ref{fact:descent}).
+\end{enumerate}
+So acceptance reads the values, which positions are starred, and the
+labels at the other positions; and a residual shows no starred position,
+since an accepted interaction links it. By the last sentence of
+Theorem~\ref{thm:weights}(2), replacing $Z$ by $\mu(Z)$ read as a
+programme, with trivial groups, positive weights and the obligations
+$\ob(X)$, changes no weight beside $W$; so we may assume that $Z$ and $V$
+are of this form, with the same labels as before.
+
+\begin{proof}[Proof of Proposition~\ref{context:prop-sm-weights}]
+(1) Let $R := R_X = R_Y$. For each class $\bar\kappa$ of $R$-equivalence,
+with a degree, whose coefficient $c_{\bar\kappa}$ in
+$\mu_\star(Z) = \mu_\star(V)$ is positive, fix an index of $Z$ and one of
+$V$ in that class. Let $Q_X$ be the programme with one index for each such
+$\bar\kappa$, with the labelled list of the chosen index of $Z$, its
+degree, the weight $c_{\bar\kappa}$, the trivial group and the obligations
+$\ob(X)$; define $Q_Y$ in the same way from $V$, with $\ob(Y)$. For each
+index $j$ of $Z$, in the class $\bar\kappa$, fix an $R$-equivalence $s_j$
+from its list to that of $\bar\kappa$ in $Q_X$. Replacing the index $j$ of
+each instance by $\bar\kappa$, and moving its links along $s_j$, maps the
+interactions over $Z + W$ to those over $Q_X + W$. It keeps the values up
+to a renaming at each instance, so the equations, solvability,
+connectedness and, by (v), admissibility; it carries starred positions to
+starred positions, and each other label to a renaming of it, so by
+(i)--(iv), which hold for $Q_X$ as for $Z$, it keeps requirements, hence
+acceptance, and the residual up to a variant. The proof of
+Theorem~\ref{thm:weights}(2) then applies word for word: the classes above
+the class of an interaction $\bar\Gamma$ over $Q_X + W$ are the orbits of
+$\Aut(\bar\Gamma)$ on the choices of an index in the class of each
+instance, and their groupoid weights add up to that of $\bar\Gamma$, as
+$c_{\bar\kappa}$ is the sum of the weights of the indices of $Z$ in
+$\bar\kappa$. So $\mu((Z + W)_{\Sym}) = \mu((Q_X + W)_{\Sym})$, and
+likewise for $V$ and $Q_Y$. Finally $Q_X$ and $Q_Y$ have the same indices,
+weights and degrees, and $R$-equivalent lists; moving links along fixed
+$R$-equivalences is a bijection between the interactions over $Q_X + W$
+and over $Q_Y + W$. It keeps acceptance: by (i)--(iv), read once relative
+to $\ob(X) \cup \ob(W)$ and once relative to $\ob(Y) \cup \ob(W)$, starred
+positions are required on both sides, as $R_X = R_Y$; the other labels
+that are literals not on $H$ are renamed, and are required exactly when
+they lie in $\Req(\ob(W))$; the labels on $H$ of $Q_X$ and $Q_Y$, which
+are labels of $Z$ and of $V$, and the plain terms, are never required; and
+the occurrences of $W$ are required alike. It keeps isomorphisms, weights,
+degrees and residuals up to variants. By staging, $X \simeq^H_\mu Y$.
+
+(2) Let $\sy u$ be a symbol outside $H$ that occurs in neither $X$ nor
+$Y$; then it occurs in no value, label or obligation of $Z$ or $V$. A
+literal on $\sy u$ lies in neither $R_X$ nor $R_Y$. Let $m$ be a literal
+on another symbol, not on $H$, and $W := [m, \sy u^+]$, a plain clause free
+of $H$. By staging, the weights of $(X + W)_{\Sym}$ are those of
+$(Z + W)_{\Sym}$. An interaction of degree $1$ has one instance; no list of
+$Z$ contains $\sy u$, so the only class of degree $1$ whose residual is a
+variant of $[m, \sy u^+]$, labelled by itself, is the instance of $W$
+alone. It is accepted exactly when neither of its literals is required.
+The literal $\sy u^+$ is not, as no obligation of $X$ or $W$ is
+complementary to it; and $m$ is required exactly when $m \in R_X$, as $m$
+is complementary neither to itself nor to $\sy u^+$. So the coefficient at
+$z\, [m, \sy u^+]$ is $1$ if $m \notin R_X$ and $0$ otherwise, and
+$X \simeq^H_\mu Y$ gives $R_X = R_Y$.
+
+Let now no two values of $Z$ be complementary, nor two of $V$. For a
+labelled list $K$, with $p$ public positions, let
+\begin{leftdisplay}
+  W_K := \sum_{(f, s)} \bigl[f^{\bar s}(x), m'_{f,s}(x)\bigr],
+  \qquad m'_{f,s}(t) := \sy u(f, \varepsilon_s, t),
+\end{leftdisplay}
+the sum over the symbols and signs of the public positions of $K$, a plain
+programme free of $H$; and let $M'(K)$ be $K$ with each public position
+$(f^s(t) \mid \ell)$ replaced by $(m'_{f,s}(t) \mid m'_{f,s}(x))$. We
+show that the coefficient of $\mu((Z + W_K)_{\Sym})$ at $z^{n + p} M'(K)$
+is that of $\mu(Z^{\mathrm{pv}})$ at $z^n K^{\mathrm{pv}}$, where
+$K^{\mathrm{pv}}$ is $K$ with each public label replaced by its value. Let
+$\Gamma$ be accepted over $Z + W_K$ with a residual that is a variant of
+$M'(K)$. No link joins two instances of $Z$, nor two positions of one,
+since their values would be complementary. A cap, an instance of $W_K$,
+has one literal, so one link at most. If $\Gamma$ has no instance of $Z$,
+it is one cap, whose residual has a literal not on $H$, unlike $M'(K)$, or
+two caps linked to each other, of degree $2 < n + p$ if their two markers
+are all of $M'(K)$. Otherwise, by connectedness, $\Gamma$ is one instance
+of $Z$, at an index with a list $K'$, with caps. Its private positions and
+plain terms are unlinked, by (iii) and (iv); its public positions are
+linked, since $M'(K)$ shows none; and its residual is $M'(K')$, the
+variables of the caps taking the arguments they are linked to. The markers
+contain $\sy u$ and the values of $Z$ do not, so a variant of $M'(K')$ onto
+$M'(K)$ maps markers to markers; as a marker determines $f$, $s$ and $t$,
+$M'(K') \var M'(K)$ exactly when $K'^{\mathrm{pv}} \var K^{\mathrm{pv}}$,
+and then the index has the degree $n$. Conversely, an instance of such an
+index, with a cap at each public position, is accepted: its public
+positions are required, by the obligations of $W_K$, and capped; its
+private positions and plain terms are not required; and the literals of
+the caps are linked. Such a $\Gamma$ has a trivial automorphism group,
+since an automorphism fixes the positions of the instance of $Z$ and each
+cap follows the position it caps, and the weight of the index; any two of
+them at one index are isomorphic, by exchanging caps. So the coefficient
+is the sum of the weights of the indices of $Z$ of degree $n$ whose lists,
+with public labels replaced by values, are variants of $K^{\mathrm{pv}}$:
+the coefficient of $\mu(Z^{\mathrm{pv}})$ at $z^n K^{\mathrm{pv}}$. Taking
+$K$ among the lists of $Z$ and of $V$, $X \simeq^H_\mu Y$ gives
+$\mu(Z^{\mathrm{pv}}) = \mu(V^{\mathrm{pv}})$.
+
+(3) If $X \simeq^H_\mu Y$, then (2) gives $R_X = R_Y =: R$ and
+$\mu(Z^{\mathrm{pv}}) = \mu(V^{\mathrm{pv}})$. For saturated lists, $K$
+and $K'$ are $R$-equivalent exactly when
+$K^{\mathrm{pv}} \var K'^{\mathrm{pv}}$: in both, the values are carried
+by one renaming, the labels at private positions and plain terms to
+renamings, and public positions to public positions, whose labels lie in
+$R$ on both sides and are replaced by the values. So the classes of
+$R$-equivalence of the lists of $Z$ and $V$ correspond to the variant
+classes of their forms with public labels replaced by values, with the same
+coefficients, and $\mu_\star(Z) = \mu_\star(V)$. The converse is (1).
+\end{proof}
+
+\emph{The witnesses of Section~\ref{sec:full-weights}.} In the first, the
+executions on $H$ link the literals on $\sy h$ in pairs, and accept no
+interaction with the last two clauses of $Y$. Their literals on $\sy g$
+are required, so they would all be linked, in pairs of opposite signs. An
+instance of $[\sy g^+(z), \sy f^+(x, \sy b)]$ has a literal $\sy g^+$ and
+none $\sy g^-$, and an instance of $[\sy g^-(x), \sy g^+(\sy s(x))]$ one of
+each; so there would be no instance of the first, and the instances of the
+second would form cycles, each giving an equation $x \eqd \sy s^k(x)$ with
+$k \ge 1$, which has no solution. So, with weights $1$ and trivial
+groups,
+\begin{leftdisplay}
+  \mu(Z) &= z^2\, [(\sy f^+(\sy a, \sy b) \mid \sy f^+(\sy a, y)),
+    (\sy f^+(\sy a, \sy b) \mid \sy f^+(x, \sy b))]
+    + z\, [\sy f^-(\sy a, \sy c)],\\
+  \mu(V) &= z^2\, [(\sy f^+(\sy a, \sy b) \mid \sy f^+(\sy a, y)),
+    (\sy f^+(\sy a, \sy b) \mid \sy f^+(\sy a, \sy b))]
+    + z\, [\sy f^-(\sy a, \sy c)].
+\end{leftdisplay}
+Both $\ob(X)$ and $\ob(Y)$ require, among the literals not on $H$, exactly
+the $\sy f^-(t)$ with $t$ unifiable, once renamed apart, with
+$(\sy a, y)$ or $(x, \sy b)$, and the $\sy f^+(t)$ with $t$ unifiable
+with $(\sy a, \sy c)$; so $R_X = R_Y$, the label $\sy f^+(\sy a, y)$ is
+starred, and $\sy f^+(x, \sy b)$ and $\sy f^+(\sy a, \sy b)$ are not,
+which gives $\mu_\star(Z) \ne \mu_\star(V)$. Match the classes of $Z$ and
+$V$ in order. Beside $W$ free of $H$, by (i)--(v), the interactions over
+$Z + W$ and over $V + W$ are the same, with the same requirements, except
+at the second position of the first class, whose label
+$\sy f^+(x, \sy b)$, respectively $\sy f^+(\sy a, \sy b)$, is required
+exactly when it lies in $\Req(\ob(W))$. In an accepted interaction on
+either side, the first, starred, position of an instance of that class is
+linked: not to the first class, whose values have the same sign, nor to
+the second, whose value $\sy f^-(\sy a, \sy c)$ is not complementary to
+$\sy f^+(\sy a, \sy b)$, so to an occurrence of $W$ whose label $\ell'$,
+an obligation of $W$, is complementary to $\sy f^+(\sy a, \sy b)$, by (v),
+hence to its generalisation $\sy f^+(x, \sy b)$
+(Fact~\ref{fact:descent}). So both labels of the second position are then
+required, and the two sides accept the same interactions, with the same
+isomorphisms, residuals, weights and degrees: they have the same counts and
+weights. In the second witness the residual programmes have the series
+$z^2\, [(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$ and
+$z^2\, [(\sy f^+(\sy a) \mid \sy f^+(x))]$; both $R$ consist of all the
+literals $\sy f^-(t)$, as $\sy f^+(x)$ is an obligation on both sides;
+and the series with public labels replaced by values agree. Beside the
+empty context the literal $\sy f^+(\sy a)$ is neither required nor
+linkable, as no obligation and no value is complementary to it, so the two
+executions on $\Sym$ have these two series, which differ.
