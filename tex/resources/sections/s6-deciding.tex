@@ -152,30 +152,14 @@ whether the outcome $\mval\,\emptyconf$ passes the foci $\Ffin$ and
 $\FGoI$. Malformed inputs are rejected.
 
 In $\prob{Rank}_k$ the weights are small enough that the point $u$ always
-has a rank. Its flows are the residuals of the paths from $\sy a^-$ to
-$\sy b^+$ through hidden links (Proposition~\ref{prop:paths-cycles}). These
-residuals are balanced flows of height at most the largest height $h$ of an
-argument of $P$ (Lemma~\ref{flows:balanced}), and over the finitely many
-symbols of $P$ there are finitely many such flows up to renaming. A path
-has no automorphism but the identity, since an automorphism fixes the one
-instance with an unlinked literal $\sy a^-$ and acts freely on instances
-(\compIII, Lemma ``Free action''). So the paths of $n$ instances weigh
-$(2|P|)^{-n}$ each, there are at most $|P|^n$ of them, and each
-coefficient of a flow is at most $\sum_{n \ge 1} 2^{-n} = 1$. A class
-$[\Gamma]$ of cycles of $n$ instances, read along its links from each of
-its instances, gives $n / |\Aut\Gamma|$ distinct words of indices, and
-distinct classes give distinct words; so these classes weigh at most
-$|P|^n (2|P|)^{-n} / n = 2^{-n}/n$ in total, and
-\begin{leftdisplay}
-u(\emptyconf) \le \sum_{n \ge 1} \frac{2^{-n}}{n} = \log 2 < 1.
-\end{leftdisplay}
-Hence $u$ is a finite flat point (Definition~\ref{def:flat-point}) with
-$u(\emptyconf) < 1$. At the foci $\Ffin$, $\FGoI$, $\Fone$ and $\Fe$ such
-a point lies in the regime whose datum is its normal form, and its rank at
-the focus is the rank of its normal form (Theorems~\ref{thm:transport}
-and~\ref{thm:rank-focus}). No flow has the weight $\infty$, so the normal
-form is the flow part of $u$, and the question is whether some path from
-$\sy a^-$ to $\sy b^+$ has a residual with at least $j$ variables.
+has a rank, and a simple one. Its flows are the residuals of the paths
+from $\sy a^-$ to $\sy b^+$ through hidden links, each with a finite
+coefficient, and $u(\emptyconf) \le \log 2 < 1$; so at the foci $\Ffin$,
+$\FGoI$, $\Fone$ and $\Fe$ its rank is the largest number of variables of
+such a residual (Lemma~\ref{dec:rank-points}, in
+Appendix~\ref{app:proofs-deciding}). The question is thus whether some
+path from $\sy a^-$ to $\sy b^+$ has a residual with at least $j$
+variables.
 
 \paragraph{The classes.} How is the cost of a decision measured? By the
 resources that a Turing machine needs to decide it, as functions of the
@@ -686,28 +670,10 @@ rule $E_i$ by two rules with the arguments of $E_i$ and weights $w', w''
 \end{proposition}
 % status: by hand, proof in the paper
 
-\begin{proof}
-(1) By Proposition~\ref{auto:prop:words}(3), $n\,a_n$ is the total weight
-of the solvable words of length $n$. Send each word of $P'$ to the word of
-$P$ that writes $i$ for both new indices. Whether a word is solvable
-depends only on the arguments of its letters, so a word of $P'$ is
-solvable exactly when its image is; and the words of $P'$ over a word
-$\omega = i_1 \cdots i_n$ of $P$ weigh in total
-\begin{leftdisplay}
-\prod_{r = 1}^{n} \Bigl(\sum_{i' \mapsto i_r} w_{i'}\Bigr) = w(\omega),
-\end{leftdisplay}
-the sum running over the indices $i'$ of $P'$ sent to $i_r$. So every
-$a_n$, and with them $\mval(z)$, is the same for $P$ and $P'$.
-
-(2) The reductions of Propositions~\ref{dec:rank-zero}
-and~\ref{dec:posslp-hard} produce programmes with weights in $\{1/2, 1,
-2\}$ and in $\{1/2, 1\}$. Replace each rule of weight $2$ by two copies of
-weight $1$, and then each rule of weight $1$ by two copies of weight
-$1/2$. This is computed in logarithmic space, at most quadruples the size,
-and keeps $\mval$ by~(1). The map of Fact~\ref{dec:reductions}(3), which
-carries $\prob{Fin}_k$ to $\prob{GoI}_k$, adds only a rule of weight
-$1/2$.
-\end{proof}
+The proof is in Appendix~\ref{app:proofs-deciding}: the words of $P'$
+over a word of $P$ are solvable together with it and weigh what it weighs,
+and the reductions of the lower bounds use the weights $1/2$, $1$ and $2$
+only.
 
 The copies have the same input, so $P'$ is not deterministic, unlike the
 programmes of the lower bounds at ranks $2$ and $3$. Without repeated
@@ -744,44 +710,15 @@ time.
 % status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded (closed walks in K), TranscendentalSyntax.ProtectedFork.prune_step and TranscendentalSyntax.ProtectedFork.prune_no_incomparable (the pruning steps), at main 603d9447; by hand: the bound (1 + m)(h + 1)^2 + m, sharper than the (1 + 2m)(h + 1)^2 + m of TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, and the assembly for ground walks, proof in the paper
 % checked by computation: checks/deciding/check_h4_pruning.py and ts660_s24.py (Appendix app:checks)
 
-\begin{proof}
-A closed walk in $K_2$ is a closed walk, so its word is solvable
-(Proposition~\ref{auto:prop:words}(2)). Conversely, a solvable word has a
-closed walk in $K$ (Lemma~\ref{lem:truncation}(2)). Pruning at the size
-$m$, which puts $\nil$ in place of the subterms at the outermost protected
-forks of a term (Section~\ref{comp:pruning}), is a function on ground
-terms, and it maps each step $(t[\theta], t'[\theta])$ of a rule of $P$ to
-the step $(t[\theta'], t'[\theta'])$ of the same rule
-(Lemma~\ref{lem:pruning}(1)); so it maps the walk to a closed walk of the
-same word. It only puts $\nil$ in place of subterms, so the new walk lies
-in $K$, and the forks of its terms lie on one chain
-(Lemma~\ref{lem:pruning}(2)).
-
-Let $g$ be a term of height at most $h$ whose forks lie on one chain, and
-let its \emph{skeleton} $\skel(g)$ be the set of the addresses of its
-large subterms, those of more than $m$ nodes. If $\skel(g)$ is empty, $g$
-has at most $m$ nodes. Otherwise $\skel(g)$ contains the root and every
-prefix of its addresses, its addresses hold pairs, as $m \ge 1$, and its
-addresses with both components in $\skel(g)$ are the forks, at most $h$
-of them, all on one chain. The addresses of $\skel(g)$ on the chain from
-the root through the deepest fork, continued down through large
-components as long as there is one, have distinct depths, so there are at
-most $h + 1$ of them; every other address of $\skel(g)$ lies on a chain
-of at most $h$ addresses that hangs from one of the forks. So
-\begin{leftdisplay}
-|\skel(g)| \le (h + 1) + h^2 \le (h + 1)^2.
-\end{leftdisplay}
-Every other address of $g$ lies in a subterm of at most $m$ nodes whose
-parent is an address of $\skel(g)$. There are $|\skel(g)| + 1$ of these
-subterms, as the addresses of $\skel(g)$ have $2|\skel(g)|$ components, of
-which $|\skel(g)| - 1$ lie in $\skel(g)$. So
-\begin{leftdisplay}
-\size{g} \le |\skel(g)| + (|\skel(g)| + 1)\, m \le (1 + m)(h + 1)^2 + m,
-\end{leftdisplay}
-and the new walk lies in $K_2$. The codes are the explicit trees, and a
-step from a term is found by matching the term against the input argument
-of the rule.
-\end{proof}
+Pruning at the size $m$ puts $\nil$ in place of the subterms at the
+outermost protected forks of a term (Section~\ref{comp:pruning}). It maps
+each step of a rule to a step of the same rule, so it maps a closed walk to
+a closed walk of the same word, and it leaves the forks of each term on one
+chain (Lemma~\ref{lem:pruning}). A term of height at most $h$ whose forks
+lie on one chain has at most $(h + 1)^2$ subterms of more than $m$ nodes,
+and every other node lies in one of at most $(h + 1)^2 + 1$ subterms of at
+most $m$ nodes that hang from them; this gives the bound. The proof is in
+Appendix~\ref{app:proofs-deciding}.
 
 The set $K$ of Lemma~\ref{lem:truncation} is the computation space of
 Aubert, Bagnol, Pistone and Seiller (Section~\ref{sec:automaton}); pruning
@@ -859,8 +796,7 @@ $\cc{EXPSPACE}$ for every rank, bounded or not.
 The same constructions decide the rank of a point. Section~\ref{sec:focus}
 reduced the rank at a focus to the rank of a normal form, and for the
 points of $\prob{Rank}_k$ that is the largest number of variables of the
-residual of a public path (Definition~\ref{def:problems} and the remarks
-after it). So the rank asks for a path, not for a cycle. How hard is it to
+residual of a public path (Lemma~\ref{dec:rank-points}). So the rank asks for a path, not for a cycle. How hard is it to
 find a path whose residual keeps many variables?
 
 \begin{theorem}[Deciding the rank]\label{thm:rank-complexity}
