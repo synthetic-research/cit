@@ -3,9 +3,9 @@
 
 What information must execution retain to be compositional? The paper
 answers in two layers. In the structural layer
-(Sections~\ref{sec:staging} and~\ref{sec:polynomial}), labels, obligations
-and symmetries suffice for staging to be exact, in every contraction
-system. In the observation layer (Section~\ref{sec:context}), each
+(Sections~\ref{sec:staging} and~\ref{sec:polynomial}), staging is exact in
+every contraction system, and for stellar resolution this means that
+labels, obligations and symmetries suffice. In the observation layer (Section~\ref{sec:context}), each
 observation needs less, and for weights and counts the paper says what a
 context sees, within stated scopes. Section~\ref{sec:plain} measures what
 is lost when execution keeps plain lists only. Two questions on full
@@ -51,16 +51,18 @@ The counts need only the characters, which compose from stage to stage
 groups (Theorem~\ref{thm:weights}). Under completeness, contexts free of
 the private symbols see exactly the weight series of the residual
 programme up to masking, with labels forgotten, when the residual
-programmes are locally finite (Theorem~\ref{thm:full-weights}); they see
-the weight series itself when the values are literals no two of which are
+programmes have literal values and are locally finite
+(Theorem~\ref{thm:full-weights}). With literal values, they see that
+series without masking when no two values of a residual programme are
 complementary (Corollary~\ref{cor:weights-one-sided}), or when the
 residual programmes have finitely many classes in each degree and finite
 weights (Corollary~\ref{cor:weights-finite}). Under completeness, on
-one-sided literal families, contexts see exactly the characters with
-labels forgotten through counts (Theorem~\ref{thm:full-counts}), and
-exactly the characters and the weight series through counts and weights
-together (Corollary~\ref{cor:counts-weights}); every claim of minimality
-for counts carries that scope. Under structural maximality, what contexts
+one-sided literal families finite in each degree, contexts see exactly
+the characters with labels forgotten through the counts refined by degree
+(Theorem~\ref{thm:full-counts}), and exactly these characters and the
+weight series with labels forgotten through counts and weights together
+(Corollary~\ref{cor:counts-weights}); every claim of minimality for counts
+carries that scope. Under structural maximality, what contexts
 see of the weights is known exactly on saturated programmes
 (Section~\ref{sec:context}).
 

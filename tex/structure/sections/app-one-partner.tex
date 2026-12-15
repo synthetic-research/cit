@@ -164,33 +164,35 @@ $F$ be a finite set of symbols outside $H$, and choose distinct symbols
 $\sy m_f$ and $\bar{\sy m}_f$, for $f \in F$, outside $H \cup F$. The
 \emph{capping context} is the plain programme
 \begin{leftdisplay}
-&W_{\mathrm{cap}} := \sum_{f \in F} \bigl([f^-(x), \sy m_f^+(x)] +
-  [f^+(x), \bar{\sy m}_f^+(x)]\bigr),
+&W_{\mathrm{cap}} := \sum_{f \in F} \bigl([f^-(x), \sy m_f(x)] +
+  [f^+(x), \bar{\sy m}_f(x)]\bigr),
 \end{leftdisplay}
-a plain context for $H$. We call its clauses \emph{caps}, their literals on
-$F$ \emph{ports}, and the others \emph{markers}.
+a plain context for $H$. We call its clauses \emph{caps}, their literals
+\emph{ports}, and their terms \emph{markers}. Markers are terms, so that
+neither completion requires them.
 
 \begin{lemma}[Capping]\label{lem:capping}
-Let $Z$ and $Z'$ be programmes with skeletal presentations whose labels are
-ground, so that each value is its label, with finite weights and finitely
-many indices of each degree. Suppose that $F$ contains the symbol of every
-literal label of $Z$ and $Z'$, and that the marker symbols occur in no
-label and no obligation of $Z$ or $Z'$. If
-$(Z + W_{\mathrm{cap}})_{\Sym}$ and $(Z' + W_{\mathrm{cap}})_{\Sym}$ have
-the same weights, then $\mu(Z) = \mu(Z')$.
+Let $\gamma$ be a completion, and $Z$ and $Z'$ programmes with skeletal
+presentations whose labels are ground, so that each value is its label,
+with finite weights and finitely many indices of each degree. Suppose that
+$F$ contains the symbol of every literal label of $Z$ and $Z'$, and that
+the marker symbols occur in no label of $Z$ or $Z'$. If
+$(Z + W_{\mathrm{cap}})^\gamma_{\Sym}$ and
+$(Z' + W_{\mathrm{cap}})^\gamma_{\Sym}$ have the same weights, then
+$\mu(Z) = \mu(Z')$.
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
 \emph{Requirement.} In $Z + W_{\mathrm{cap}}$, every literal label
 $f^s(t)$ of $Z$ has the partner $f^{\bar s}(x)$ among the obligations of
-$W_{\mathrm{cap}}$, and so does every port. No label or obligation of $Z$,
-$Z'$ or $W_{\mathrm{cap}}$ is complementary to a marker, so markers are
-neither required nor linked; and terms are neither. So acceptance does not
-depend on the obligations of $Z$: replacing them by
-$O := \ob(Z) \cup \ob(Z')$ changes no interaction groupoid
-$\Int_{\Sym}(Y + W_{\mathrm{cap}})$, for $Y$ the restriction of $Z$ to some
-of its indices, and likewise for $Z'$.
+$W_{\mathrm{cap}}$, and so does every port; so, under either completion,
+every literal label is required. Terms, the markers among them, are
+neither required nor linked. So acceptance does not depend on the
+obligations of $Z$: replacing them by $O := \ob(Z) \cup \ob(Z')$ changes
+no interaction groupoid of $Y + W_{\mathrm{cap}}$ on $\Sym$ for $\gamma$,
+for $Y$ the restriction of $Z$ to some of its indices, and likewise for
+$Z'$.
 
 \emph{Degrees.} Each cap instance of an accepted interaction $\Gamma$
 leaves exactly one marker in its residual, so the number $c$ of markers is
@@ -202,8 +204,8 @@ $n$, or several, each of degree less than $n$.
 \emph{Several instances.} Let $Z_{<n}$ be the restriction of $Z$ to its
 indices of degree less than $n$, with the obligations $O$. The classes of
 $Z$-degree $n$ with several instances of $Z$ are the classes of
-$\Int_{\Sym}(Z_{<n} + W_{\mathrm{cap}})$ of $Z$-degree $n$, with the same
-groups, weights and residuals.
+$(Z_{<n} + W_{\mathrm{cap}})^\gamma_{\Sym}$ of $Z$-degree $n$, with the
+same groups, weights and residuals.
 
 \emph{One instance.} Let $\Gamma$ have one instance $v$ of $Z$, at an index
 with the labelled list $L$, the group $G$ acting through $p$, the weight
@@ -212,12 +214,12 @@ connected interaction of its own, so every cap of $\Gamma$ is linked to
 $v$. Thus $\Gamma$ is given by a \emph{self-matching} $M$ of $L$, a set of
 disjoint pairs of positions with complementary expressions, linked within
 $v$, together with a cap at each other literal position,
-$[f^-(x), \sy m_f^+(x)]$ at $f^+(t)$ and $[f^+(x), \bar{\sy m}_f^+(x)]$ at
+$[f^-(x), \sy m_f(x)]$ at $f^+(t)$ and $[f^+(x), \bar{\sy m}_f(x)]$ at
 $f^-(t)$. Every self-matching gives an accepted interaction $\Gamma_M$:
 connected, solvable, since the expressions of $L$ are ground, and
 complete. Its residual $\mathrm{cap}_M(L)$ has the terms of $L$ and, at the
-capped positions, the markers $(\sy m_f^+(t) \mid \sy m_f^+(x))$ and
-$(\bar{\sy m}_f^+(t) \mid \bar{\sy m}_f^+(x))$: it has $c_L - 2|M|$
+capped positions, the markers $(\sy m_f(t) \mid \sy m_f(x))$ and
+$(\bar{\sy m}_f(t) \mid \bar{\sy m}_f(x))$: it has $c_L - 2|M|$
 markers, with $c_L$ the number of literal positions of $L$, and its degree
 is $n + c_L - 2|M|$. An isomorphism $\Gamma_M \to \Gamma_{M'}$ is an
 element $g \in G$ such that $p(g)$ carries $M$ onto $M'$, its action on the
@@ -236,12 +238,12 @@ $S_n(Z) = S_n(Z')$ by induction on $n$. If it holds below $n$, then
 $\mu(Z_{<n}) = \mu(Z'_{<n})$, the obligations are $O$ on both sides, and
 Theorem~\ref{thm:weights}, for presentations with the same weights and
 with its set $H$ empty, gives the same weights to
-$(Z_{<n} + W_{\mathrm{cap}})_{\Sym}$ and
-$(Z'_{<n} + W_{\mathrm{cap}})_{\Sym}$. So the classes of $Z$-degree $n$
+$(Z_{<n} + W_{\mathrm{cap}})^\gamma_{\Sym}$ and
+$(Z'_{<n} + W_{\mathrm{cap}})^\gamma_{\Sym}$. So the classes of $Z$-degree $n$
 with several instances of $Z$ contribute alike on both sides. The
 $Z$-degree of a class is read on its degree and its residual, the weights
-of $(Z + W_{\mathrm{cap}})_{\Sym}$ and $(Z' + W_{\mathrm{cap}})_{\Sym}$
-agree by hypothesis, and all their coefficients are finite, since a class
+of $(Z + W_{\mathrm{cap}})^\gamma_{\Sym}$ and
+$(Z' + W_{\mathrm{cap}})^\gamma_{\Sym}$ agree by hypothesis, and all their coefficients are finite, since a class
 of degree $D$ has at most $D$ instances, of finitely many indices. So the
 classes with one instance of $Z$, of degree $n$, contribute alike too. With
 $\delta := S_n(Z) - S_n(Z')$, whose coefficient at $K$ is written
@@ -253,45 +255,46 @@ If $\delta \neq 0$, take $K$ with $\delta_K \neq 0$ and $c_K$ largest. A
 term $\mathrm{cap}_M(K')$ with $\delta_{K'} \neq 0$ that is a variant of
 $\mathrm{cap}_\emptyset(K)$ has $c_K = c_{K'} - 2|M| \leq c_{K'} \leq c_K$
 markers, so $M = \emptyset$, and then $K' \var K$: the marker symbols are
-distinct and occur nowhere else, so the expressions of $K$ are read back
-from $\mathrm{cap}_\emptyset(K)$, $\sy m_f^+(t)$ as $f^+(t)$ and
-$\bar{\sy m}_f^+(t)$ as $f^-(t)$. So the coefficient of
+distinct and occur in no label of $Z$ or $Z'$, so the expressions of $K$
+are read back from $\mathrm{cap}_\emptyset(K)$, $\sy m_f(t)$ as $f^+(t)$
+and $\bar{\sy m}_f(t)$ as $f^-(t)$. So the coefficient of
 $z^{n + c_K}\, \mathrm{cap}_\emptyset(K)$ is $\delta_K \neq 0$, a
 contradiction.
 \end{proof}
 
 \begin{theorem}[One partner]\label{thm:one-partner}
-Let $X$ and $Y$ be plain programmes with finitely many clauses and ground
-expressions, both one-partner on $H$. Let $F$ be the set of the symbols of
-their public literals, and suppose that at least $2|F|$ symbols outside $H$
-occur in neither programme; build $W_{\mathrm{cap}}$ with such symbols as
-markers. If $(X + W_{\mathrm{cap}})_{\Sym}$ and
-$(Y + W_{\mathrm{cap}})_{\Sym}$ have the same weights, in particular if
-$X \simeq^H_\mu Y$, then the components of $\Pi_X$ and $\Pi_Y$ have the
-same triples $(\operatorname{rk} C, V_C, N(C))$, counted with multiplicity
-and with $N(C)$ up to the order of its expressions, and $X_H$ and $Y_H$ are
-equivalent as groupoids over $\Rc$, by an equivalence that keeps weights
-and degrees.
+Let $\gamma$ be a completion, and $X$ and $Y$ plain programmes with
+finitely many clauses and ground expressions, both one-partner on $H$. Let
+$F$ be the set of the symbols of their public literals, and suppose that
+at least $2|F|$ symbols outside $H$ occur in neither programme; build
+$W_{\mathrm{cap}}$ with such symbols as marker symbols. If
+$(X + W_{\mathrm{cap}})^\gamma_{\Sym}$ and
+$(Y + W_{\mathrm{cap}})^\gamma_{\Sym}$ have the same weights, in particular
+if $X \simeq^H_\mu Y$ under $\gamma$, then the components of $\Pi_X$ and
+$\Pi_Y$ have the same triples $(\operatorname{rk} C, V_C, N(C))$, counted
+with multiplicity and with $N(C)$ up to the order of its expressions, and
+$X^\gamma_H$ and $Y^\gamma_H$ are equivalent as groupoids over $\Rc$, by an
+equivalence that keeps weights and degrees.
 \end{theorem}
 % status: by hand, proof in the paper
 
 The obligations are not compared: an equivalence over $\Rc$ also needs
-$\ob(X) = \ob(Y)$.
+$\ob(X^\gamma) = \ob(Y^\gamma)$.
 
 \begin{proof}
 $W_{\mathrm{cap}}$ is a plain context for $H$, and by contextual staging
 (Corollary~\ref{cor:laws}), Proposition~\ref{prop:covers} and
-Lemma~\ref{lem:A2}, $(X + W_{\mathrm{cap}})_{\Sym}$ is equivalent over
-$\Rc$ to $(Z + W_{\mathrm{cap}})_{\Sym}$, for $Z$ a skeletal presentation
-of $T_X$, and likewise for $Y$ with $Z'$; equivalences over $\Rc$ keep the
-weights. $Z$ and $Z'$ satisfy the hypotheses of Lemma~\ref{lem:capping}:
-their labels are public expressions of $X$ and $Y$, ground, with the
-symbols of their literals in $F$; their labels and obligations are
-expressions of $X$ and $Y$, in which no marker occurs; their weights are
+Lemma~\ref{lem:A2}, $(X + W_{\mathrm{cap}})^\gamma_{\Sym}$ is equivalent
+over $\Rc$ to $(Z + W_{\mathrm{cap}})^\gamma_{\Sym}$, for $Z$ a skeletal
+presentation of $T_X$, and likewise for $Y$ with $Z'$; equivalences over
+$\Rc$ keep the weights. $Z$ and $Z'$ satisfy the hypotheses of
+Lemma~\ref{lem:capping}: their labels are public expressions of $X$ and
+$Y$, ground, with the symbols of their literals in $F$, and no marker
+symbol occurs in them; their weights are
 $1$; and each degree $D$ has finitely many indices, the classes of the
 $(C, \Omega)$ with $|\Omega|\, V_C = D$. So $\mu(Z) = \mu(Z')$, that is,
-$\mu(X_H) = \mu(Y_H)$, the series that Proposition~\ref{prop:covers}
-gives.
+$\mu(X^\gamma_H) = \mu(Y^\gamma_H)$, the series that
+Proposition~\ref{prop:covers} gives.
 
 A component $C$ contributes at the points $n \kappa_C$, $n \geq 1$, of the
 monoid of the pairs $(D, \nu)$ of a degree and a finite multiset of ground
@@ -350,14 +353,17 @@ expressions. Then $(C, \Omega) \mapsto (C', \Omega)$, with the identity on
 morphisms, and the morphisms $\mathrm{id} \times s_C$ of $\Rc$ from
 $N(C)^{\Omega}$ to $N(C')^{\Omega}$ form an isomorphism from $T_X$ to $T_Y$
 of groupoids over $\Rc$ that keeps weights and degrees, and
-Proposition~\ref{prop:covers} gives the equivalence of $X_H$ and $Y_H$.
+Proposition~\ref{prop:covers} gives the equivalence of $X^\gamma_H$ and
+$Y^\gamma_H$.
 \end{proof}
 
-The proof uses finitely many clauses where it needs finitely many
-differences $\delta_{m,k}$. Without them the theorem fails: the programmes
+Beyond making $F$ finite, the proof uses finitely many clauses where it
+needs finitely many differences $\delta_{m,k}$, and without them the
+theorem fails: the programmes
 of Example~\ref{one-partner:rings} are ground and one-partner on $H$, have
 no public literal, so that $F$ is empty and $W_{\mathrm{cap}} = \zs$, and
-have the same weights, while $X_H$ and $Y_H$ are not equivalent.
+have the same weights, while $X^\gamma_H$ and $Y^\gamma_H$ are not
+equivalent, under either completion.
 
 % ---------------------------------------------------------------------------
 \subsection{Free action, quotients and cyclic covers}%
@@ -462,8 +468,9 @@ $y_{[v]}[\bar\theta] = y_v[\theta]$. Conversely, $\bar\mu_c$ is
 $\bar\theta$ followed by some substitution $\eta'$, so
 $y_{[v]}[\bar\theta][\eta'] = \mu_c(y_v) = y_v[\theta][\eta_c]$. If
 $y_{[v]}[\bar\theta]$ is ground, then $y_v[\theta][\eta_c]$ is that same
-ground term for every ground term $c$, so $y_v[\theta]$ has no variable, as
-there are two distinct ground terms, such as two distinct constants. A value is ground exactly when the images of its variables
+ground term for every ground term $c$, so $y_v[\theta]$ has no variable,
+as there are two distinct ground terms, such as $\nil$ and
+$(\nil, \nil)$. A value is ground exactly when the images of its variables
 are, which gives~(2).
 
 (3) An element $g$ of $N(S)$ carries $S$-orbits of instances and of links
@@ -816,24 +823,24 @@ Witt exponents, the weights are
 &\sum_V n_{V,0}\, z^V + \sum_K c_K\, S_1(z^K),
 \end{leftdisplay}
 each coefficient a finite sum. Let $\nu_V := n_{V,0} - n'_{V,0}$ and
-$\gamma_K := c_K - c'_K$, integers. The weights agree exactly when, at each
+$\xi_K := c_K - c'_K$, integers. The weights agree exactly when, at each
 $z^m$,
 \begin{leftdisplay}
-&m\, \nu_m + \sum_{K \mid m} K\, \gamma_K = 0.
+&m\, \nu_m + \sum_{K \mid m} K\, \xi_K = 0.
 \end{leftdisplay}
 Suppose so and that $\nu \neq 0$, and let $V_0$ be the least $V$ with
 $\nu_V \neq 0$. At each $m < V_0$ the display reads $\sum_{K \mid m} K
-\gamma_K = 0$, so $\gamma_K = 0$ for $K < V_0$, by induction on $K$; at $m
-= V_0$ it then gives $\gamma_{V_0} = -\nu_{V_0}$. Let $q$ be a prime larger
+\xi_K = 0$, so $\xi_K = 0$ for $K < V_0$, by induction on $K$; at $m
+= V_0$ it then gives $\xi_{V_0} = -\nu_{V_0}$. Let $q$ be a prime larger
 than $V_0$. The divisors of $V_0 q$ are the $d$ and the $dq$ for $d \mid
 V_0$, so at $m = V_0 q$ the display reads
 \begin{leftdisplay}
 &V_0\, q\, \nu_{V_0 q} - V_0\, \nu_{V_0}
-  + q \sum_{d \mid V_0} d\, \gamma_{dq} = 0.
+  + q \sum_{d \mid V_0} d\, \xi_{dq} = 0.
 \end{leftdisplay}
 So $q$ divides $V_0\, \nu_{V_0}$, hence $\nu_{V_0}$, for every prime $q >
-V_0$, and $\nu_{V_0} = 0$, a contradiction. So $\nu = 0$, and then $\gamma
-= 0$, by induction on $K$. Conversely, if $\nu = 0$ and $\gamma = 0$, the
+V_0$, and $\nu_{V_0} = 0$, a contradiction. So $\nu = 0$, and then $\xi
+= 0$, by induction on $K$. Conversely, if $\nu = 0$ and $\xi = 0$, the
 display holds.
 
 (2) The closed classes are not equivalent, so by
