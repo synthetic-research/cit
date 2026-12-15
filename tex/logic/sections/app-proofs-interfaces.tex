@@ -1,4 +1,289 @@
-% Part A writes this file.
-\subsection{Proofs for Section~\ref{sec:interfaces}}\label{app:proofs-interfaces}
+\subsection{Proofs for Section~\ref{sec:interfaces}}\label{app:proofs-interfaces}%
+\label{interfaces:app-proofs}
 
-To be written.
+Two arguments of Section~\ref{sec:interfaces} are given here, and both rest
+on the nonnegativity of weights. Sums of nonnegative terms grow with the
+weights and commute with directed suprema, which reduces the three rules at
+$1$ to the graded rules of \compII. And a class accepted under a weaker
+requirement can only add to an execution, never cancel a class, which
+reduces the comparison of requirement rules with completeness to the
+linking of the literals on the executed symbols.
+
+\paragraph{The rules at one.}\label{interfaces:app-rules}
+For graded series, Lemma~\ref{interfaces:rules} collects results of
+\compII, as stated after it. We prove it at $1$.
+
+\begin{proof}[Proof of Lemma~\textup{\ref{interfaces:rules}} at $1$]
+Fix a set of symbols $R$ and a configuration $D$. For a series $\sigma$,
+take the programme with one index for each configuration $E$, of weight
+$\sigma(E)$ and degree $1$: its classes that use a configuration outside
+the clauses of $\sigma$ have the weight $0$. So the coefficient of $D$ in
+$\sigma_R$ is a sum of the monomials $\prod_{\gamma \in V_\Gamma}
+\sigma(E_\gamma) / |\Aut\Gamma|$, where $E_\gamma$ is the configuration of
+the instance $\gamma$, over a set of classes that does not depend on
+$\sigma$; the same holds for the sum in~(X1), with the weights $w_i$ in
+place of the values $\sigma(E)$. Such sums are monotone in the weights and
+commute with suprema of directed families: sums of nonnegative terms do, by
+monotone convergence, and finite products of nondecreasing families in
+$[0, \infty]$ converge to the product of the suprema, with $0 \cdot \infty
+= 0$. Every series $\sigma$ at $1$ is the supremum of the directed family
+of its \emph{truncations} $\sigma^{(F, N)}$, for finite sets $F$ of
+clauses and numbers $N \in \mathbb{N}$, where $\sigma^{(F, N)}(E) :=
+\min(\sigma(E), N)$ for $E \in F$ and $0$ otherwise.
+
+(X1) For a programme with finitely many indices and finite weights, give
+every index the degree $1$, which changes no class, weight or residual.
+This programme and the programme of the clauses of $\sigma$ then present
+the same graded series $\sum_E \sigma(E) \, z E$, so by Theorem
+``Correspondence'' of \compII\ their executions present the same graded
+series, the execution of this one. The value at $1$ of the series that the
+execution of a programme presents is the sum in~(X1) for that programme;
+so the two sums agree, and for the programme of the clauses the sum is
+$\sigma_R$. In general, the truncations of the programme to finite sets of
+indices, with the weights capped at $N$, present series at $1$ with
+finitely many clauses and finite weights. They form a directed family with
+the supremum $\sigma$, the sum in~(X1) for each of them is its execution,
+by the finite case, and both sides commute with directed suprema. For a
+graded series $\sigma$ with nonnegative coefficients, Theorem
+``Correspondence'' of \compII\ computes $\sigma_R$ with the programme of
+the clauses $(n, E)$ of $\sigma$, whose weights add up to the values of
+$\sigma(1)$; so the value of $\sigma_R$ at $1$ is $(\sigma(1))_R$.
+
+(X2) and (X3). A connected interaction on $\emptyset$ has one instance and
+no link, so $\sigma_\emptyset = \sigma$. For series $\sigma$ and $\tau$
+with finitely many clauses and finite weights, apply the graded rules to
+$\sum_E \sigma(E) \, z E$ and $\sum_E \tau(E) \, z E$, and take values at
+$1$ with~(X1), twice on the left of~(X2). Both sides of each identity
+commute with suprema of directed families in $(\sigma, \tau)$: on the left
+of~(X2), $\sigma_R + \tau$ is presented, by~(X1), by the programme with an
+index for each class of $\sigma$ on $R$ and one for each configuration,
+whose set of indices does not depend on the weights, and whose weights
+commute with directed suprema. Truncation keeps the conditions on literals,
+so the identities hold for all $\sigma$ and $\tau$.
+\end{proof}
+
+\paragraph{Requirement rules.}\label{interfaces:app-requirement}
+The claims of Section~\ref{sec:wires} follow from three lemmas, whose
+proofs compare interactions directly. A series is executed with the
+programme of its clauses, so the instances of its interactions have
+positive weights.
+
+\begin{lemma}[Requirement rules and completeness]\label{lem:choices}
+Let $\mathcal{O}$ be a requirement rule, $\sigma$ a series and $R$ a set of
+symbols.
+\begin{enumerate}
+\item Every interaction accepted under completeness is accepted under
+  $\mathcal{O}$, so $\sigma_R \le \sigma^{\mathcal{O}}_R$ coefficientwise.
+\item If an interaction accepted under $\mathcal{O}$ leaves an occurrence
+  on $R$ unlinked, then $\sigma^{\mathcal{O}}_R$ has a clause with a
+  literal on $R$.
+\item The following are equivalent: $\sigma^{\mathcal{O}}_R = \sigma_R$;
+  $\sigma^{\mathcal{O}}_R$ has no literal on $R$; every interaction
+  accepted under $\mathcal{O}$ links every occurrence on $R$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) An interaction accepted under completeness is connected and solvable
+and links every occurrence on $R$, in particular every occurrence of a
+required literal. Its class, residual and weight do not depend on the
+rule, and the weights lie in $[0, \infty]$.
+
+(2) Let $\Gamma$ be accepted under $\mathcal{O}$, with an occurrence of a
+literal $\sy a^{\pm}(t)$, $\sy a \in R$, in no link. Then $\res(\Gamma)$
+contains the literal $\sy a^{\pm}(t[\theta_\Gamma])$ on $R$. Each instance
+of $\Gamma$ is one of a clause $E$ of $\sigma$, of weight $\sigma(E) > 0$,
+so $w(\Gamma) > 0$; as the sum that defines $\sigma^{\mathcal{O}}_R$ has
+nonnegative terms, the coefficient of $\res(\Gamma)$ in it is at least
+$w(\Gamma) / |\Aut\Gamma| > 0$.
+
+(3) An interaction that links every occurrence on $R$ has no literal on
+$R$ in its residual, so $\sigma_R$ has none. Hence the first condition
+implies the second, and the second implies the third by~(2). If every
+interaction accepted under $\mathcal{O}$ links every occurrence on $R$, it
+is accepted under completeness, and by~(1) the two executions sum over the
+same classes.
+\end{proof}
+
+\begin{lemma}[Identities under a requirement rule]%
+\label{prop:choice-identities}
+Let $\mathcal{O}$ be a requirement rule, and $R$ and $S$ interfaces.
+\begin{enumerate}
+\item For $f \in \Prog(R, S)$, $\mathrm{id}_S \circ_{\mathcal{O}} f = f$
+  if and only if $\mathcal{O}$ requires every literal on $S$ of the
+  clauses of $f + \mathrm{id}_S$, and $f \circ_{\mathcal{O}}
+  \mathrm{id}_R = f$ if and only if it requires every literal on $R$ of
+  the clauses of $\mathrm{id}_R + f$.
+\item Let $\mathrm{id}_S$ join a relabelled copy $S''$ of $S$ to $S$, and
+  let $e \in \Prog(S, S)$ join $S$ to a copy $S'$. If $e
+  \circ_{\mathcal{O}} \mathrm{id}_S$ is the sum of the wires from $S''$ to
+  $S'$, then $e = \mathrm{id}_S$; and likewise for $\mathrm{id}_S
+  \circ_{\mathcal{O}} e$, with $e$ joining $S''$ to $S$ and
+  $\mathrm{id}_S$ joining $S$ to $S'$. So a left identity for the
+  morphisms into $S$ is $\mathrm{id}_S$, and so is a right identity for
+  the morphisms out of $S$.
+\item Under structural maximality, $\mathrm{id}_S \circ_{\mathrm{sm}} \zs
+  = \mathrm{id}_S$ for $\zs \in \Prog(R, S)$, and $\zs
+  \circ_{\mathrm{sm}} \mathrm{id}_S = \mathrm{id}_S$ for $\zs \in
+  \Prog(S, Q)$. If $S$ is nonempty, no series is a left identity for the
+  morphisms into $S$, nor a right identity for the morphisms out of $S$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let $P$ be the programme of the clauses of $f + \mathrm{id}_S$. If
+$\mathcal{O}$ requires every literal on $S$ of $P$, the interactions
+accepted under $\mathcal{O}$ are those accepted under completeness, and
+$\mathrm{id}_S \circ_{\mathcal{O}} f = \mathrm{id}_S \circ f = f$ by
+Theorem~\ref{thm:prog}. Otherwise, let $\ell$ be a literal on $S$ of $P$
+that $\mathcal{O}$ does not require. If $\ell$ is the literal on $S$ of a
+wire, the interaction with one instance of this wire and no link is
+accepted. Otherwise $\ell$ is a literal of a clause $E$ of $f$: take one
+instance of $E$ and, for each occurrence in it of a required literal, one
+instance of the wire of its symbol, linked to it. This interaction is
+connected, and solvable, since each equation sets the variable of its own
+wire; it links every occurrence of a required literal, as the literals of
+the wires on $S$ are linked and their other literals are not on $S$. Both
+interactions leave an occurrence of $\ell$ unlinked, so $\mathrm{id}_S
+\circ_{\mathcal{O}} f$ has a literal on $S$ by Lemma~\ref{lem:choices}(2),
+while $f$, relabelled, has none. The second equivalence is proved in the
+same way.
+
+(2) The composite $e \circ_{\mathcal{O}} \mathrm{id}_S$, the wires from
+$S''$ to $S'$, has no literal on $S$, so it is $e \circ \mathrm{id}_S$ by
+Lemma~\ref{lem:choices}(3), for the series $\mathrm{id}_S + e$ and the set
+$S$; and this is $e$ relabelled from $S$ to $S''$, by
+Theorem~\ref{thm:prog}. So $e$, relabelled, consists of the wires from
+$S''$ to $S'$, and $e = \mathrm{id}_S$. The other case is symmetric, with
+$\mathrm{id}_S \circ e = e$. A left identity $e$ for the morphisms into
+$S$ satisfies $e \circ_{\mathcal{O}} \mathrm{id}_S = \mathrm{id}_S$, and a
+right identity for the morphisms out of $S$ satisfies $\mathrm{id}_S
+\circ_{\mathcal{O}} e = \mathrm{id}_S$.
+
+(3) The clauses of $\zs + \mathrm{id}_S$ are the wires. Each has one
+literal on $S$, on its own symbol, so no literal on $S$ has a partner, and
+nothing is required on $S$. So a connected interaction on $S$ has no link,
+hence one instance, and it is accepted, with its wire as residual and the
+weight $1$. The same holds for the wires of $\mathrm{id}_S + \zs$ on $S$.
+If $S$ is nonempty, then $\mathrm{id}_S \ne \zs$, so the wires are neither
+a left identity for $\zs \in \Prog(R, S)$ nor a right identity for $\zs
+\in \Prog(S, Q)$, and by~(2) no other series is one.
+\end{proof}
+
+The wires that~(2) composes with have variables as arguments, and
+morphisms whose arguments on $S$ are ground would not suffice. Under
+completeness, for $S = \{\sy a\}$ with the sign $+$ and $\sy b$ the copy
+of $\sy a$ in $S'$, the series
+\begin{leftdisplay}
+\textstyle\sum_{\sy c \in \Sym} [\sy a^-(\sy c), \sy b^+(\sy c)] +
+  [\sy a^-((y, y')), \sy b^+((y, y'))]
+\end{leftdisplay}
+composes with every morphism into $S$ whose arguments on $S$ are ground as
+$\mathrm{id}_S$ does, since a ground argument unifies with the argument
+of exactly one of its literals with the symbol $\sy a$; but it does not
+compose with $[\sy a^+(y)]$ as $\mathrm{id}_S$ does, as it sends it to
+$\sum_{\sy c \in \Sym} [\sy b^+(\sy c)] + [\sy b^+((y, y'))]$.
+
+\begin{lemma}[Composites within the hom-sets]\label{prop:typed-choices}
+Let $\mathcal{O}$ be a requirement rule, $f \in \Prog(R, S)$ and $g \in
+\Prog(S, Q)$. The following are equivalent: $g \circ_{\mathcal{O}} f \in
+\Prog(R, Q)$; every interaction of $f + g$ on $S$ accepted under
+$\mathcal{O}$ links every occurrence on $S$; and $g \circ_{\mathcal{O}} f
+= g \circ f$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The literals of $g \circ_{\mathcal{O}} f$ are literals of $f$ or of $g$,
+with their symbols and signs, so the first condition says that it has no
+literal on $S$. Lemma~\ref{lem:choices}(3), for the series $f + g$ and the
+set $S$, gives the equivalences.
+\end{proof}
+
+So if $\circ_{\mathcal{O}}$ keeps every composite within the hom-sets, it
+is $\circ$; and a category with the interfaces as objects, the sets
+$\Prog(R, S)$ as hom-sets and the composition $\circ$ has the wires as
+identities, since a category has only one identity on each object. The
+rule may still differ from completeness. Let $\mathcal{O}'(P, R)$ be the
+set of the literals on $R$ of the clauses of $P$ except those that have a
+partner but occur only in clauses with a literal on $R$ that has none. A
+literal without a partner is required by both rules and is never linked,
+since the two literals of a link in a solvable interaction are partners;
+so neither rule accepts an interaction with an instance of a clause that
+has such a literal on $R$. On the other clauses both rules require every
+literal on $R$. So $\mathcal{O}'$ executes every series as completeness
+does, while it requires fewer literals as soon as some literal with a
+partner occurs only in clauses with a literal on $R$ that has none.
+
+\paragraph{Counting partners.}
+We prove the claim of Section~\ref{sec:wires} on the rules
+$\mathcal{O}_\Xi$. There are $|\Sym|$ configurations, as $\Sym$ is
+infinite and $\Var$ countable, so a series has at most $|\Sym|$ clauses,
+and a literal has at most $|\Sym|$ partners in the programme of its
+clauses, with either count. So if $\Xi$ contains every $\kappa \le
+|\Sym|$, then $\mathcal{O}_\Xi$ requires every literal on $R$ of these
+programmes, as completeness does, and the wires are identities by
+Theorem~\ref{thm:prog}. Conversely, let $\kappa \le |\Sym|$, let $S :=
+\{\sy a\}$ with the sign $+$, and $\sy b$ the copy of $\sy a$ in $S'$.
+Take $\kappa$ different ground terms $t_j$, $j \in J$, which exist since
+every symbol is a ground term, and $f := \sum_{j \in J} [\sy a^+(t_j)] \in
+\Prog(I, S)$. In the clauses of $f + \mathrm{id}_S$, the literal $\sy
+a^-(y)$ of the wire $[\sy a^-(y), \sy b^+(y)]$ has exactly $\kappa$
+partners, with either count: the literals $\sy a^+(t_j)$, which are
+different and occur once each. If the wires are identities under
+$\mathcal{O}_\Xi$, then $\mathcal{O}_\Xi$ requires $\sy a^-(y)$, by
+Lemma~\ref{prop:choice-identities}(1), so $\kappa \in \Xi$.
+
+\paragraph{A partner or a variable.}
+We check the claims of Section~\ref{sec:wires} on
+$\mathcal{O}_{\mathrm{pv}}$, which requires the literals on $R$ of the
+clauses of $P$ that have a partner among these literals or a variable as
+argument; we write $\circ_{\mathrm{pv}}$ for its composition. In the
+clauses of $f + \mathrm{id}_S$, for $f \in \Prog(R, S)$, the literals of
+the wires on $S$ have variables as arguments, and each literal $\sy
+a^{\pm}(t)$ of $f$ on $S$ has a partner, the literal $\sy a^{\mp}(y)$ of
+the wire of the symbol $\sy a$; likewise on $R$ in $\mathrm{id}_R + f$. So
+Lemma~\ref{prop:choice-identities}(1) makes the wires identities. On $\{\sy
+a\}$ the rule executes $[\sy a^+(\nil)]$ as $[\sy a^+(\nil)]$ and $[\sy
+a^+(y)]$ as $\zs$: the literal $\sy a^+(\nil)$ has no partner and a ground
+argument, so it is not required, and the single instance of its clause is
+accepted, while $\sy a^+(y)$ is required and has no partner to be linked
+to. In both programmes the literal has no partner, so a rule
+$\mathcal{O}_\Xi$ requires both literals or neither; hence
+$\mathcal{O}_{\mathrm{pv}}$ is neither completeness nor a rule
+$\mathcal{O}_\Xi$. Its composition is not associative. Let $S := \{\sy
+a\}$ and $Q := \{\sy b\}$, with the sign $+$, and
+\begin{leftdisplay}
+f := [\sy a^+((\nil, \nil))], \qquad
+g := [\sy a^-(y), \sy b^+(y)], \qquad
+h := [\sy b^-(\nil)],
+\end{leftdisplay}
+in $\Prog(I, S)$, $\Prog(S, Q)$ and $\Prog(Q, I)$. Then
+\begin{leftdisplay}
+&h \circ_{\mathrm{pv}} (g \circ_{\mathrm{pv}} f)
+  = [\sy b^+((\nil, \nil))] + [\sy b^-(\nil)],\\
+&(h \circ_{\mathrm{pv}} g) \circ_{\mathrm{pv}} f
+  = [\sy a^+((\nil, \nil))] + [\sy a^-(\nil)],
+\end{leftdisplay}
+and neither is a scalar, while under completeness both composites are
+$\zs$. In both bracketings the first composition instantiates $y$, and the
+second computes the requirement of the instantiated literal, which has
+neither a variable as argument nor a partner.
+
+For the composites, in $f + g$ the literal $\sy a^+((\nil, \nil))$ has the
+partner $\sy a^-(y)$, which has a variable as argument, so both are
+required. Each clause has one literal on $S$, so an accepted interaction
+has one instance of each clause, linked, with the residual $[\sy b^+((\nil,
+\nil))]$ and the weight $1$: this is $g \circ_{\mathrm{pv}} f$. Different
+ground terms do not unify, so $\sy b^+((\nil, \nil))$ and $\sy b^-(\nil)$
+are not partners; their arguments are ground, so neither is required, and
+as a link between them is not solvable, the accepted interactions are the
+two single instances. This gives $h \circ_{\mathrm{pv}} (g
+\circ_{\mathrm{pv}} f)$. In the same way $h \circ_{\mathrm{pv}} g = [\sy
+a^-(\nil)]$, as $\sy b^+(y)$ has a variable as argument and $\sy
+b^-(\nil)$ a partner, and $(h \circ_{\mathrm{pv}} g) \circ_{\mathrm{pv}} f$
+follows. Under completeness, the first compositions give the same series,
+and the second ones must link literals whose arguments do not unify, so
+they give $\zs$.
