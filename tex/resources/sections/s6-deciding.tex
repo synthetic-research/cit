@@ -12,7 +12,8 @@
 
 Section~\ref{sec:automaton} decides two questions about a finite programme
 of balanced rules: does it have an accepted interaction at all, and is its
-scalar $\mval$ finite? Both come down to a finite graph. But the graph can
+scalar $\mval$ finite? Both come down to a finite graph
+(Theorems~\ref{thm:automaton} and~\ref{thm:spectral}). But the graph can
 be exponentially large, and a cycle in it exponentially long. What does it
 cost to decide the two questions, and on what does the cost depend?
 
@@ -110,7 +111,11 @@ And the weight of the cycle can have exponentially many digits. For $w =
 exactly when the integer $\eta'^{\,2^{d-1}} - 2\eta^{2^{d-1}}$ is positive.
 That integer is computed by about $2d$ multiplications, by repeated
 squaring, but it can have exponentially many digits, and deciding
-finiteness will mean deciding the signs of such integers. The rules of
+finiteness will mean deciding the signs of such integers. When it is
+positive, $e^{\mval} = \eta'^{\,2^{d-1}}/(\eta'^{\,2^{d-1}} -
+2\eta^{2^{d-1}})$ is rational, as Theorem~\ref{thm:rational} says of every
+finite scalar with rational weights; but its numerator and denominator can
+have exponentially many digits too. The rules of
 $D_d$ have at most one variable each, and the number of variables of a
 rule, its rank, is what the cost depends on.
 
@@ -731,9 +736,12 @@ and use Savitch's theorem. With Lemma~\ref{dec:transfer} on $K_2$ and
 Lemma~\ref{dec:succinct}, it puts $\prob{Fin}_2$ in $\cc{PSPACE}$ too. A
 walk can still be exponentially long.
 
-The lower bound simulates a machine with polynomial space. The tape is cut
-in two lists at the head, and a record at the cut $j$ of a tape of $L$
-cells holds
+The lower bound simulates a machine with polynomial space. As in
+\compIII, Proposition ``Undecidable tests'', the tape is cut in two lists
+at the head; there the clauses are not balanced, a clock $\sy s(y)$ grows
+at every step, and the tests are undecidable. Here balance keeps each
+variable at its depth, so the tape has a fixed number $L$ of cells, and a
+record at the cut $j$ holds
 \begin{leftdisplay}
 (\sy{tag}, \decpad^{L-j}(t), \decpad^{j}(t')),
 \end{leftdisplay}
@@ -880,8 +888,6 @@ the verdict, not to the order: comparing two points at $\Fset$, $\Fone$ and
 $\Fe$ takes matching alone (Remark~\ref{dec:rem-order}).
 
 All of this assumed balanced rules, which make every word visible on a
-finite support. Without balance, \compIII\ decides its tests under a
-hypothesis on unification, (H): every matching whose pairs join
-occurrences of partners is solvable (\compIII, Corollary ``Deciding the
-tests''). Section~\ref{sec:fragments} asks which programmes can be
-recognised to satisfy it.
+finite support. Without balance, \compIII\ decides its tests only under a
+hypothesis on unification, and Section~\ref{sec:fragments} asks which
+programmes can be recognised to satisfy it.
