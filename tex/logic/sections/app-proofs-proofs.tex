@@ -93,31 +93,31 @@ one, say $A$, be lossless; the other case is the same, with the two
 factors of $D$ exchanged. Every scalar $s$ that $\foc$ accepts, read as a
 point of $R \otimes R^*$, is a point of $A \tp A^*$: a test $f$ of $A \tp
 A^*$ is a map $A \to A$ (Step~2), so it meets $s$ in $\lfree(f) + s = s$.
-Let $\zeta$ be a test of $D$, and $p$ a point of $B \tp B^*$, read as a
+Let $z$ be a test of $D$, and $p$ a point of $B \tp B^*$, read as a
 point of $R_D$ without literals on $R \otimes R^*$. For every accepted
 $s$, the series $s + p$ is a sum of a point of $A \tp A^*$ and a point of
 $B \tp B^*$, hence a point of $D$, so
 \begin{leftdisplay}
-&\foc\bigl(\zeta \circ (s + p)\bigr), \qquad \zeta \circ (s + p) = \zeta
+&\foc\bigl(z \circ (s + p)\bigr), \qquad z \circ (s + p) = z
   \circ p + s.
 \end{leftdisplay}
-So $\foc$ absorbs $\zeta \circ p$, and $\zeta \circ p = \zs$. Now choose
+So $\foc$ absorbs $z \circ p$, and $z \circ p = \zs$. Now choose
 $p$:
 \begin{itemize}
 \item if $B$ is lossless, then by the argument above for $A$, an accepted
-  scalar $s_0 \ne \zs$ is a point $p := s_0$ of $B \tp B^*$, and $\zeta
-  \circ s_0 = \lfree(\zeta) + s_0 \ne \zs$;
+  scalar $s_0 \ne \zs$ is a point $p := s_0$ of $B \tp B^*$, and $z
+  \circ s_0 = \lfree(z) + s_0 \ne \zs$;
 \item if $B$ is lossy, let $f \colon B \to B$ be a map with $c :=
   \lfree(f) \ne \zs$, and write $f = g + c$, where $g$ is the sum of the
   clauses of $f$ with literals; for a point $v$ and a test $y$ of $B$, the
   series $f \circ v$ is a point of $B$, so $p := f \circ v + y$ is a point
   of $B \tp B^*$, and
   \begin{leftdisplay}
-  \zeta \circ p &= \zeta \circ (g \circ v + c + y)\\
-  &= \zeta \circ (g \circ v + y) + c \ne \zs.
+  z \circ p &= z \circ (g \circ v + c + y)\\
+  &= z \circ (g \circ v + y) + c \ne \zs.
   \end{leftdisplay}
 \end{itemize}
-Either way $\zeta \circ p \ne \zs$, so $D$ has no test.
+Either way $z \circ p \ne \zs$, so $D$ has no test.
 
 \emph{Step 5 (proof of~(1)).} By Steps 3 and~4, $D$ has no point or no
 test. If it has no point, every morphism $R_D \to R_D$ sends the points of
