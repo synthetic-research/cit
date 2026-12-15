@@ -168,9 +168,9 @@ $\cp_{|m|,R}$, which reads only the positions on $|m|$ whose types lie in
 $R$, and those lie on symbols of
 $\Sym_{\mathrm{free}} \cup \Sym_{\mathrm{cov}}$.
 
-\emph{Necessity.} Assume (R$_L$). Suppose that $m_f \ne m'_f$ for some
+\emph{Necessity.} Assume (R). Suppose that $m_f \ne m'_f$ for some
 $f \in \Sym_{\mathrm{free}}$. Take a free edge $\{\ell, \ell'\}$ of
-$\Graph_{\{f\}}[L]$, and by (R$_L$) a configuration $C$ on two positions,
+$\Graph_{\{f\}}[L]$, and by (R) a configuration $C$ on two positions,
 of the types $\ell$ and $\ell'$, whose contraction $\ctr{C}{P}$ along its
 pair $P$ is not zero. Then $C \in \Lam_L$, its only pair is free, on $f$,
 and neither of its positions is required, so
@@ -187,7 +187,7 @@ $C := [\lab{\ell}{\ell}, \lab{\ell'[\rho]}{\ell'}]$ will do, as in
 instance $t[\sigma] = u[\sigma']$ gives a unifier of $t \eqd u[\rho]$,
 and $\ctr{C}{P} = \emptyconf$. Suppose instead that some
 $f \in \Sym_{\mathrm{cov}}$ lies in $|m|$ and not in $|m'|$. Take a type
-$\ell \in L$ on $f$ that lies in $R$, and by (R$_L$) a configuration $C$
+$\ell \in L$ on $f$ that lies in $R$, and by (R) a configuration $C$
 on one position, of type $\ell$. It has no pair, and its position is
 required on $|m|$ and not on $|m'|$, so $\E_{m,R}[z C] = \zs$ while
 $\E_{m',R}[z C] = z C$.
@@ -200,7 +200,7 @@ m \longmapsto \bigl((m_f)_{f \in \Sym_{\mathrm{free}}},
 is a homomorphism of monoids from the multiplicities onto the product, and
 by Theorem~\ref{thm:multiplicities} so is $m \mapsto \E_{m,R}$, onto the
 set of these operators on $\series{\Lam_L}$ under composition. Under
-(R$_L$) the two maps have the same fibres, so the operators form a monoid
+(R) the two maps have the same fibres, so the operators form a monoid
 isomorphic to the product, which is commutative.
 
 (2) By Theorem~\ref{thm:multiplicities}, a composite of the $\E_f$ is
@@ -210,7 +210,7 @@ times. The three laws hold, by Theorem~\ref{thm:multiplicities} and the
 sufficiency in~(1). They rewrite every composite into a normal form, which
 takes the $\E_f$ in a fixed order of the symbols, $m_f$ times for
 $f \in \Sym_{\mathrm{free}}$ and once for
-$f \in \Sym_{\mathrm{cov}} \cap |m|$. Under (R$_L$), by~(1), two
+$f \in \Sym_{\mathrm{cov}} \cap |m|$. Under (R), by~(1), two
 composites that agree on $\series{\Lam_L}$ have the same normal form, so
 their identity follows from the laws.
 
@@ -220,9 +220,36 @@ $1_B + 1_{B'}$ and $1_{B \cup B'}$ have the same support, and differ
 exactly on $B \cap B'$, where the first is $2$. By~(1) the two operators
 agree on $\series{\Lam_L}$ when no symbol of $B \cap B'$ lies in
 $\Sym_{\mathrm{free}}$, that is, when no edge of $\Graph_{B \cap B'}[L]$
-is free: the covering regime for $B \cap B'$; and under (R$_L$), only
+is free: the covering regime for $B \cap B'$; and under (R), only
 then.
 \end{proof}
+
+\subsubsection{Requirements that change}\label{composition:app-changing}
+
+Let the first stage execute $B_1$ relative to $R_1$ and the second $B_2$
+relative to $R_2$, in a linear contraction system that satisfies (C1),
+(C2) and (C4), and let $\Phi$ be the set of the edges of $\Graph_{B_2}$
+that have no end in $R_1$ if their symbol is in $B_1$. A configuration
+that $\cp_{B_1,R_1}$ keeps has no pair whose types form an edge of
+$\Graph_{B_2}$ outside $\Phi$, since such an edge has its symbol in $B_1$
+and an end in $R_1$, which would be required on $B_1$; so $\D_{B_2}$ acts
+as $\D_\Phi$ on the image of $\cp_{B_1,R_1}$. Every edge of $\Phi$ is
+free relative to $R_1$ or has its symbol outside $B_1$, so, by
+Lemma~\ref{lem:selected}, $\D_\Phi$ commutes with $\cp_{B_1,R_1}$, and
+hence maps its image into itself, and with $\D_{B_1}$. As in the proof of
+Theorem~\ref{thm:multiplicities},
+\begin{leftdisplay}
+\E_{B_2,R_2} \, \E_{B_1,R_1} = \cp_{B_2,R_2} \, e^{\D_\Phi} \,
+  \cp_{B_1,R_1} \, e^{\D_{B_1}} = \cp_{B_2,R_2} \, \cp_{B_1,R_1} \,
+  e^{\D_{B_1} + \D_\Phi}.
+\end{leftdisplay}
+A pair on $B_1 \cap B_2$ with no end in $R_1$ is contracted with the
+factor $2$, a pair on $B_1$ with an end in $R_1$ or on $B_2 \setminus B_1$
+with the factor $1$, and the projections require the types in $R_1$ on
+$B_1$ and those in $R_2$ on $B_2$: these are the marks and the required
+types of the composite of the selections $(B_1, R_1)$ and $(B_2, R_2)$ in
+\compI's Definition ``Selections''. For $R_1 = R_2$ this is
+Theorem~\ref{thm:multiplicities} with $m = 1_{B_1}$ and $m' = 1_{B_2}$.
 
 \subsubsection{The matching identity with multiplicities}%
 \label{composition:app-matching}
@@ -274,7 +301,7 @@ $\D_B F$ have their types in $L$, so induction gives
 $\D_B^k(F G) = \D_B^k(F) \, G$, and the projection is handled as before.
 
 \emph{Necessity.} (1) If $L$ is not in the covering regime, take a free
-edge $\{\ell, \ell'\}$ of $\Graph_B[L]$, and by (R$_L$) a configuration
+edge $\{\ell, \ell'\}$ of $\Graph_B[L]$, and by (R) a configuration
 $C$ on two positions, of these types, with $\ctr{C}{P} \ne \zs$ for its
 pair $P$. Its types are not in $R$, so $C \in \Img \cap \Lam_L$; and
 $\D_B C = \ctr{C}{P}$, a combination of configurations on no position, so
@@ -301,8 +328,8 @@ Corollary~\ref{cor:staging-monoid}, and contracts to $\emptyconf$.
 
 \subsubsection{The blocks system}\label{composition:app-blocks}
 
-Let the types be $\sy f^+$ and $\sy f^-$, complementary, with the symbol
-$\sy f$. A configuration on $S$ is a pair $(t, \mathfrak{P})$ of a map
+In the \emph{blocks system}, the types are $\sy f^+$ and $\sy f^-$,
+complementary, with the symbol $\sy f$. A configuration on $S$ is a pair $(t, \mathfrak{P})$ of a map
 $t \colon S \to \{\sy f^+, \sy f^-\}$ and a partition $\mathfrak{P}$ of $S$
 into \emph{blocks}; a bijection $s$ transports it to
 $(t \circ s^{-1}, s\mathfrak{P})$; the product of $(t, \mathfrak{P})$ and
