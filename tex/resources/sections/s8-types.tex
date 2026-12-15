@@ -1,4 +1,1020 @@
 % Part D writes this file.
+% ===========================================================================
 \section{The resources of a type}\label{sec:types}
+% ===========================================================================
 
-To be written.
+How many tests does it take to say what a type is? At a focus $\foc$, a
+closed predicate $U$ on the points of an interface is the polar of its
+own polar: a point satisfies $U$ exactly when it passes every test that
+all the points satisfying $U$ pass. So the tests of the \tgt\ type
+$\ival{U}{U}$ determine its points. Sometimes a few of them do. At $\Fe$,
+for a sequent with $n \ge 1$ leaves that are atoms, $n$ that are duals and
+$p$ pars, \compIII\ chooses at most $3n + 9 + 2^p$ tests whose polar is
+satisfied exactly by the series of the proof nets of the sequent
+(Corollary ``Finite tests at $\Fe$'' of \compIII). Can finitely many
+tests always take the place of all of them?
+
+\paragraph{One test for each ground term.} Give the interface $R := \{\sy
+a\}$ the sign $+$, and let $c_0 := \nil$ and $c_{k+1} := (\nil, c_k)$ for
+$k \ge 0$. These ground terms are pairwise distinct, so two of them unify
+only when they are equal. For each $k$, let
+\begin{leftdisplay}
+u_k &:= [\sy a^+(c_k)], & x_k &:= [\sy a^-(c_k)],
+\end{leftdisplay}
+a point and a test of $R$, and for a sequence $w = (w_k)_{k \in
+\mathbb{N}}$ in $[0, \infty]^{\mathbb{N}}$, let $u^w := \sum_k w_k \, u_k$.
+Each clause of $u^w$ and of $x_k$ has one literal, and the capping of the
+clause $u_{k'}$ by the clause $x_k$ is solvable exactly when $c_{k'} =
+c_k$, with the residual $\emptyconf$. So, by Lemma ``Cappings'' of
+\compIII,
+\begin{leftdisplay}
+x_k \circ u^w &= w_k \, \emptyconf.
+\end{leftdisplay}
+At $\Ffin$, then, $u^w$ passes $x_k$ exactly when $w_k$ is finite, and it
+satisfies the closed predicate $\pol(\text{$x_k$ for some $k$})$ exactly
+when every coordinate $w_k$ is finite. Can one test do the work of many?
+A sum of the $x_k$ reads infinitely many coordinates at once, and that is
+too much: for weights $\lambda_k > 0$,
+\begin{leftdisplay}
+\Bigl(\sum_k \lambda_k \, x_k\Bigr) \circ u^w &= \Bigl(\sum_k \lambda_k
+  w_k\Bigr) \emptyconf,
+\end{leftdisplay}
+again by Lemma ``Cappings'', and this is $\infty \cdot \emptyconf$ for the
+point with $w_k := 1/\lambda_k$, all of whose coordinates are finite. So
+the sum fails a point of the predicate, and it is not one of its tests.
+Does every test of the predicate, whatever its clauses, read only finitely
+many coordinates? And is that why no finitely many tests define the
+predicate?
+
+% ---------------------------------------------------------------------------
+\subsection{Test bases}\label{types:sec-bases}
+% ---------------------------------------------------------------------------
+
+The rank at a focus (Theorem~\ref{thm:rank-focus}) measures a closed
+predicate by the least rank of a finite flat point that generates it. The
+third measure of this paper counts the tests that define a closed
+predicate.
+
+\begin{definition}[Test bases]\label{def:test-number}
+Fix a focus $\foc$ and an interface $R$, and let $U$ be a closed predicate
+on the points of $R$. A \emph{test basis} of $U$ is a set $X$ of tests of
+$R$ with
+\begin{leftdisplay}
+\pol_\foc(X) &= U,
+\end{leftdisplay}
+where $X$ is read as the predicate ``is in $X$''. The \emph{test number}
+$\tn_\foc(U)$ is the least cardinality of a test basis of $U$. We call $U$
+\emph{finitely based} when $\tn_\foc(U)$ is finite.
+\end{definition}
+
+The test number is always defined. As $U$ is closed, $\pol(\pol(U)) =
+\cl(U) = U$, so $\pol(U)$ is a test basis, and $\tn_\foc(U)$ is at most the
+cardinality of the set of tests that satisfy $\pol(U)$. A test basis $X$ of
+$U$ consists of tests of the \tgt\ type $\ival{U}{U} = (R, U, \pol(U))$:
+from $U \le \pol(X)$, Lemma ``Polars''(1) of \compIII\ gives $X \le
+\pol(U)$. So $\tn_\foc(U)$ asks how few of the tests of a \tgt\ type
+already determine its points.
+
+Read on the dual interface, a test basis is a set of generators. A test
+of $R^*$ is a series on $R$, that is a point of $R$, and the two meet in
+the same series (\compIII, after Definition ``Compatible, interval and
+tight types''). So a set $G$ of points of $R$ is a test basis of the
+closed predicate $\pol(U)$ on the points of $R^*$ exactly when $\pol(G) =
+\pol(U)$, that is, exactly when $\cl(G) = U$. We call $U$ \emph{finitely
+generated} when $\cl(G) = U$ for a finite set $G$. This says that the
+dual type $\ival{U}{U}^* = \ival{\pol(U)}{\pol(U)}$ is finitely based
+(\compIII, Theorem ``Interval representation''(3)).
+
+% ---------------------------------------------------------------------------
+\subsection{Infinite test bases}\label{types:sec-infinite}
+% ---------------------------------------------------------------------------
+
+At $\Ffin$ and $\FGoI$, the opening example becomes a theorem once every
+test, and not only sums of the $x_k$, is shown to read finitely many
+coordinates. The outcome of a test against $u^w$ is a sum of monomials in
+the coordinates, with positive coefficients, one for each class of
+accepted interactions, and such a sum that is finite at every point with
+finite coordinates involves finitely many coordinates. Write $\mathbf{1}$ for the sequence whose coordinates are all
+$1$.
+
+\begin{lemma}\label{types:lem-coordinates}
+Let $\foc$ be $\Ffin$ or $\FGoI$, and let $x$ be a test of $R$ that every
+point $u^w$ with finite coordinates passes. Then there is a finite set
+$J_x$ of natural numbers such that, for all $w$ and $w'$ in $[0,
+\infty]^{\mathbb{N}}$ that agree on $J_x$, the point $u^w$ passes $x$
+exactly when $u^{w'}$ does.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{types:app-detect}. Present $u^w + x$ by
+one programme for all $w$. Its accepted interactions, their classes and
+their residuals do not depend on $w$; only the weights of the classes do,
+and the weight of a class is a monomial in the coordinates, with a
+coefficient that does not depend on $w$. If infinitely many coordinates
+occurred in the classes that the focus reads, a point with finite
+coordinates, large enough on one coordinate of each of infinitely many
+classes, would make the reading infinite, against the hypothesis.
+
+The lemma holds for every test: with infinitely many clauses, with plain
+terms, with any weights. \compIII\ reads outcomes in the same way, as
+sums of monomials in the weights of two tests, in its proof of Theorem
+``No best closing'' at $\Ffin$ and $\FGoI$.
+
+At $\Fone$, $\Fe$ and $\Fset$ the coordinates play no part. These foci ask
+for equality, or for a multiple of $\emptyconf$, rather than finiteness,
+and a test can then fail at most one of the points $u_k$, provided that
+it passes the points that mix two ground terms. As in Theorem ``No best
+closing'' of \compIII, let $E^k_n$ be the configuration of $n$ literals
+$\sy a^+(c_k)$, so that the product $E^k_n E^{k'}_{n'}$ has $n$ literals
+$\sy a^+(c_k)$ and $n'$ literals $\sy a^+(c_{k'})$; we read a
+configuration as the point with that one clause, of the weight $1$. A
+configuration $E$ on $\sy a$ \emph{fits} a ground term $t$ when one
+substitution maps the argument of each literal of $E$ to $t$ (\compIII,
+after Lemma ``Cappings'').
+
+\begin{lemma}\label{types:lem-detect}
+Let $\foc$ be $\Fone$, $\Fe$ or $\Fset$, and let $x$ be a test of $R$ that
+passes $\zs$ and the points $E^k_n E^{k'}_{n'}$ for all $k \ne k'$ and
+$n, n' \ge 1$. Then $u_k$ passes $x$ for every $k$ but at most one.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{types:app-detect}. If $u_k$ fails $x$,
+Lemma ``Cappings'' of \compIII\ gives a \emph{witness for $k$}: a clause
+of $x$ with at least one literal that fits $c_k$ and, at $\Fset$, has a
+plain term. Two witnesses, for $k \ne k'$, glue through the point $E^k_n
+E^{k'}_{n'}$ into one interaction (Figure~\ref{types:fig-glue}). Its only
+automorphism is the identity, as it has one instance of that point, and
+its class makes $E^k_n E^{k'}_{n'}$ fail $x$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[ts clause=2] (e) at (0, 0) {$\sy a^-(c_k)$ \nodepart{two} $\nil$};
+  \node[ts clause=3] (m) at (3.8, -2.0) {$\sy a^+(c_k)$ \nodepart{two}
+    $\sy a^+(c_{k'})$ \nodepart{three} $\sy a^+(c_{k'})$};
+  \node[ts clause=3] (f) at (7.8, 0) {$\sy a^-(y)$ \nodepart{two}
+    $\sy a^-(y)$ \nodepart{three} $y$};
+  \draw[ts link] (e.one south) -- node[pos=0.5, anchor=north east,
+    ts symbol] {$c_k \eqd c_k$} (m.one north);
+  \draw[ts link] (f.one south) -- node[pos=0.6, anchor=south east,
+    ts symbol] {$y \eqd c_{k'}$} (m.two north);
+  \draw[ts link] (f.two south) -- node[pos=0.4, anchor=north west,
+    ts symbol] {$y \eqd c_{k'}$} (m.three north);
+  \node[ts label, anchor=south] at (e.north) {$E$, a witness for $k$};
+  \node[ts label, anchor=south] at (f.north) {$E'$, a witness for $k'$};
+  \node[ts label, anchor=north] at (m.south) {$E^k_1 E^{k'}_2$, a point
+    that mixes $c_k$ and $c_{k'}$};
+\end{tikzpicture}
+\caption{The gluing of Lemma~\ref{types:lem-detect}, with $n = 1$ and $n'
+= 2$. The clause $E = [\sy a^-(c_k), \nil]$ fits $c_k$, and $E' = [\sy
+a^-(y), \sy a^-(y), y]$ fits $c_{k'}$; both have a plain term, so they are
+witnesses at each of $\Fone$, $\Fe$ and $\Fset$. The equations of the
+links set $y$ to $c_{k'}$, and the residual is $[\nil, c_{k'}]$.}
+\label{types:fig-glue}
+\end{figure}
+
+At $\Fset$ a witness needs a plain term: a test that passes $\zs$ there
+already gives $\emptyconf$ a nonzero coefficient, and more weight on
+$\emptyconf$ keeps an outcome that $\Fset$ accepts. The defining tests
+below carry the plain term $\nil$ at $\Fset$ for the same reason.
+
+\begin{theorem}[Infinite test bases]\label{thm:infinite-bases}
+Work in the category $\Prog$ of \compIII, with its infinite set of
+symbols, its weights in $[0, \infty]$, and all its points and tests. Let
+$R := \{\sy a\}$, with the sign $+$. At each of the five foci, let
+\begin{leftdisplay}
+z_k &:= x_k &&\text{at } \Ffin,\\
+z_k &:= \emptyconf + x_k &&\text{at } \FGoI, \Fone \text{ and } \Fe,\\
+z_k &:= \emptyconf + [\sy a^-(c_k), \nil] &&\text{at } \Fset,
+\end{leftdisplay}
+for $k \in \mathbb{N}$, let $X_\foc$ be the set of the tests $z_k$, and
+$U_\foc := \pol_\foc(X_\foc)$. Then $\ival{U_\foc}{U_\foc}$ is a \tgt\
+type on $R$, and
+\begin{leftdisplay}
+\tn_\foc(U_\foc) &= \aleph_0.
+\end{leftdisplay}
+\begin{enumerate}
+\item At $\Ffin$ and $\FGoI$, the point $u^w$ satisfies $U_\foc$ exactly
+  when every coordinate $w_k$ is finite.
+\item At $\Fone$, $\Fe$ and $\Fset$, let $\Point_1(R)$ be the predicate
+  satisfied by the points of $R$ with finitely many clauses, each of the
+  weight $1$. No set $X$ of finitely many tests of $R$ has
+  \begin{leftdisplay}
+  \pol_\foc(X) \wedge \Point_1(R) &= U_\foc \wedge \Point_1(R),
+  \end{leftdisplay}
+  while $X_\foc$ has it.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+As a polar, $U_\foc$ is closed (\compIII, Lemma ``Polars''(3)), so
+$\ival{U_\foc}{U_\foc}$ is \tgt\ (\compIII, Theorem ``Interval
+representation''(4)). The set $X_\foc$ is countable, and it is a test
+basis of $U_\foc$ by definition, so $\tn_\foc(U_\foc) \le \aleph_0$. It
+remains to show that $U_\foc$ has no finite test basis, and~(1)
+and~(2). The outcomes used below follow from Lemma ``Cappings'' of
+\compIII, with independent parts for the clause $\emptyconf$ of $z_k$
+(Appendix~\ref{types:app-outcomes}).
+
+\emph{At $\Ffin$ and $\FGoI$.} The outcome $z_k \circ u^w$ is $w_k
+\emptyconf$ at $\Ffin$ and $(1 + w_k) \emptyconf$ at $\FGoI$, and each
+passes exactly when $w_k$ is finite; this is~(1). Let $X$ be a finite test
+basis of $U_\foc$. Then $X \le \pol(U_\foc)$, and by~(1) every point $u^w$
+with finite coordinates passes every test in $X$. By
+Lemma~\ref{types:lem-coordinates}, the union $J$ of the sets $J_x$, for
+the tests $x$ in $X$, is finite; choose $k$ outside $J$. Let $w'$ be
+$\mathbf{1}$ with the coordinate $k$ replaced by $\infty$. By~(1),
+$u^{\mathbf{1}}$ satisfies $U_\foc$, so it passes every test in $X$; as
+$w'$ agrees with $\mathbf{1}$ on $J$, so does $u^{w'}$, which therefore
+satisfies $\pol(X) = U_\foc$. But $w'_k = \infty$, against~(1).
+
+\emph{At $\Fone$, $\Fe$ and $\Fset$.} Every $z_{k''}$ meets $\zs$ in
+$\emptyconf$, and it meets $E^k_n E^{k'}_{n'}$, for $k \ne k'$, in
+$\emptyconf$ too, as the ground terms $c_k$ and $c_{k'}$ are not both
+$c_{k''}$. So $\zs$ and these points satisfy $U_\foc$, and they satisfy
+$\Point_1(R)$. On the other hand $z_k \circ u_k$ is $2 \emptyconf$ at
+$\Fone$ and $\Fe$, and $\emptyconf + [\nil]$ at $\Fset$, so $u_k$ does not
+satisfy $U_\foc$. Now let $X$ be a finite set of tests with $\pol(X) \wedge
+\Point_1(R) = U_\foc \wedge \Point_1(R)$. Every test in $X$ passes $\zs$
+and the points $E^k_n E^{k'}_{n'}$, so by Lemma~\ref{types:lem-detect}
+each fails at most one of the points $u_k$. Choose $k$ such that $u_k$
+fails none of them. Then $u_k$, which has one clause, of the weight $1$,
+satisfies $\pol(X) \wedge \Point_1(R) = U_\foc \wedge \Point_1(R)$, and
+$u_k$ does not satisfy $U_\foc$. This proves~(2); and a finite test basis
+$X$ of $U_\foc$ would have $\pol(X) \wedge \Point_1(R) = U_\foc \wedge
+\Point_1(R)$.
+\end{proof}
+
+\paragraph{What the proofs use.} The tests are arbitrary throughout: any
+series on $R^*$, with any number of clauses, plain terms and weights in
+$[0, \infty]$. At $\Ffin$ and $\FGoI$ the proof uses points with
+infinitely many clauses, the $u^w$, to show that a test of the type reads
+finitely many coordinates, and a point with the weight $\infty$,
+$u^{w'}$, to separate. A point outside $U_\foc$ must have infinitely many
+clauses or the weight $\infty$ somewhere. For let $u$ have finitely
+many clauses and finite weights. By Lemma ``Cappings'', the outcome $(u +
+x_k)_R$ is a sum, over some clauses $E$ of $u$, of the weight $u(E)$ times
+a residual, so it has an augmentation at most $\aug(u) < \infty$; and $z_k
+\circ u$ is this outcome at $\Ffin$, and $\emptyconf$ plus it at $\FGoI$,
+with a coefficient of $\emptyconf$ between $1$ and $1 + \aug(u)$. So $u$
+passes every $z_k$, and satisfies $U_\foc$. At $\Fone$, $\Fe$ and $\Fset$,
+every point that the proof uses has at most one clause, of the weight
+$1$, and part~(2) states the obstruction for these points, with polars
+taken relative to them. This is a statement about that restricted
+question of testing; it does not claim that these points form a
+subcategory of $\Prog$.
+
+% ---------------------------------------------------------------------------
+\subsection{Tensors}\label{types:sec-tensors}
+% ---------------------------------------------------------------------------
+
+\compIII\ asks its question of finite tests for the \tgt\ types that the
+connectives build from interpretations of the atoms. Does the obstruction
+survive a connective? It does, already for a tensor with the \tgt\ type
+generated by the empty series on a fresh symbol.
+
+\begin{proposition}[Tensors]\label{types:prop-tensor}
+Fix one of the five foci, and work as in Theorem~\ref{thm:infinite-bases}.
+Let $S := \{\sy b\}$, with the sign $+$, where $\sy b \ne \sy a$; let $U$
+be a closed predicate on the points of $R$, let $V := \cl\eqto{\zs}$ on
+the points of $S$, and let
+\begin{leftdisplay}
+W &:= U \tp V,
+\end{leftdisplay}
+a closed predicate on the points of $R \otimes S$. Then $\tn_\foc(U) \le
+\tn_\foc(W)$. So $W$ is not finitely based when $U$ is not, as for $U :=
+U_\foc$. For two atoms $\alpha$ and $\beta$, an interpretation by \tgt\
+types that interprets $\alpha$ by $\ival{U}{U}$ and $\beta$ by
+$\ival{V}{V}$ makes the formula $\alpha \tp \beta$, with the symbols $\sy
+a$ and $\sy b$ at its two leaves, stand for the \tgt\ type $\ival{W}{W}$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The idea is to pull a test basis back along the morphism $f :=
+\mathrm{id}_R \otimes \zs \colon R \to R \otimes S$, which sends a point
+$u$ of $R$ to $u + \zs$, that is $u$ read as a point of $R \otimes S$. The
+proof rests on one fact: $f$ sends into $W$ exactly the points of $U$. If
+$U(u)$, then $u + \zs$ is in $W$, as $\zs$ satisfies $V$. Conversely, a
+test $y$ of $R$ that fails $u$ and that every point of $U$ passes can be
+read as a test of $R \otimes S$, the tensor of $y$ with the zero test of
+$S$. It meets a sum $u' + v$, with $U(u')$ and $V(v)$, in $y \circ u' +
+\lfree(v)$, by independent parts. The scalar $\lfree(v)$ does not change
+the verdict: the test $\emptyconf$ of $S$ passes $\zs$, so it passes $v$,
+and this makes $\lfree(v)$ of finite augmentation at $\Ffin$, of finite
+coefficient of $\emptyconf$ at $\FGoI$, zero at $\Fone$ and $\Fe$, and a
+multiple of $\emptyconf$ at $\Fset$. Each of these can be added to an
+outcome that the focus accepts, and the sum is accepted. So $y$ passes the
+sums, and hence the points of $W$ (\compIII, Lemma ``Polars''(2)), but it
+meets $u + \zs$ in $y \circ u$, which fails. A test basis of $W$ then
+gives one of $U$, of at most the same cardinality, by transfer (\compIII,
+Lemma ``Transfer''). The details are in Appendix~\ref{types:app-tensor}.
+
+\paragraph{The par keeps finite test bases.} The proposition bounds the
+test number of a tensor from below. The par is bounded from above, at
+every focus, with no new proof. For closed predicates $U$ on the points of
+$R$ and $V$ on those of $S$, the par
+\begin{leftdisplay}
+U \tm V &:= \pol\bigl(\pol(U) + \pol(V)\bigr)
+\end{leftdisplay}
+is satisfied by the points of $R \otimes S$ that pass every sum $x + y$ of
+a test $x$ with $\pol(U)(x)$ and a test $y$ with $\pol(V)(y)$ (\compIII,
+Section ``Polars and closure''). If $X$ and $Y$ are test bases of $U$ and
+$V$, then $\pol(U) = \pol(\pol(X)) = \cl(X)$ and $\pol(V) = \cl(Y)$, and
+stability (\compIII, Proposition ``Tensor and par of closed
+predicates''(1), read on the dual interfaces, whose points are the tests)
+gives
+\begin{leftdisplay}
+U \tm V &= \pol\bigl(\cl(X) + \cl(Y)\bigr) = \pol(X + Y).
+\end{leftdisplay}
+The set $X + Y$ of the sums $x + y$ has at most $|X|\,|Y|$ members, so
+\begin{leftdisplay}
+\tn_\foc(U \tm V) &\le \tn_\foc(U) \, \tn_\foc(V).
+\end{leftdisplay}
+In the same way the tensor keeps finite sets of generators: if $\cl(G) =
+U$ and $\cl(H) = V$, then $U \tp V = \cl(U + V) = \cl(G + H)$, by
+stability on points. Whether the tensor keeps finite test bases is the
+question of the next subsection.
+
+% ---------------------------------------------------------------------------
+\subsection{Finite presentations under tensor}\label{types:sec-presentations}
+% ---------------------------------------------------------------------------
+
+When are finitely many tests enough? The finite tests of \compIII\ give
+finite test numbers. At $\Fe$, take a sequent with $n \ge 1$ leaves that
+are atoms, $n$ that are duals and $p$ pars. By Corollary ``Finite tests at
+$\Fe$'' of \compIII, the series of its proof nets are the points of the
+\tgt\ type $\ival{\pol(X)}{\pol(X)}$, for a set $X$ of at most $3n + 9 +
+2^p$ tests: the tests of Proposition ``Finite tests for proof nets'' of
+\compIII\ and the switching tests of the switchings of the sequent. So
+\begin{leftdisplay}
+\tn_{\Fe}\bigl(\pol_{\Fe}(X)\bigr) &\le 3n + 9 + 2^p.
+\end{leftdisplay}
+% status: cited, [III] Corollary "Finite tests at F_[ ]"
+This does not contradict Theorem~\ref{thm:infinite-bases}: the two results
+bound the test numbers of different types. The corollary chooses finitely
+many tests for one sequent, and their polar is a \tgt\ type whose points
+are the series of the proof nets. It is not the type that the connectives
+build from interpretations of the atoms, which at $\Fe$ need not single
+out the proof nets (\compIII, Theorem ``Proved below''(2)).
+
+For the types that the connectives build, Proposition~\ref{types:prop-tensor}
+answers the question of \compIII\ when an atom is interpreted by a type
+that is not finitely based. Suppose instead that every atom is. The par
+keeps finite test bases, and the dual turns a test basis into a set of
+generators (Section~\ref{types:sec-bases}). So the types to look at are
+the \emph{finitely presented} ones: the \tgt\ types $\ival{U}{U}$ with $U =
+\pol(T) = \cl(G)$ for a finite set $T$ of tests and a finite set $G$ of
+points. The dual of such a type is finitely presented, with $T$ and $G$
+exchanged, and so is the par of two of them whenever the tensor of their
+duals is. The tensor of two finitely presented types is finitely
+generated, by $G + H$. Is it finitely based?
+
+\paragraph{A branching process.} At $\Ffin$, fix a ground term $c$, let $g
+:= [\sy a^+(c)]$, a point of $R = \{\sy a\}$, and let $U_g :=
+\cl(\{\zs, g\})$. Write $[\sy a^-(c)^j]$ for the clause of $j$ literals
+$\sy a^-(c)$.
+One test defines $U_g$:
+\begin{leftdisplay}
+x_g &:= \sum_{j \ge 1} \frac{1}{j^2}\, [\sy a^-(c)^j] + \sum_{d \ne c}
+  \infty\, [\sy a^-(d)],
+\end{leftdisplay}
+where $d$ ranges over the ground terms other than $c$. A point that passes
+$x_g$ has, besides its clauses without literals, only clauses whose
+literals are $\sy a^+(c)$; a clause with two literals or more would form,
+with three of its instances and instances of $[\sy a^-(c)^3]$, a complete
+bipartite interaction of cycle rank at least $2$, which makes the outcome
+infinite by Theorem ``Growth''(1) of \compIII. And the clauses $[\sy
+a^+(c)]$, of total weight $W$, meet $x_g$ in $\sum_j W^j/j^2$, which is
+finite exactly when $W \le 1$. Let $B$ be the dual of the copy of
+$\ival{U_g}{U_g}$ on the symbol $\sy b$ with the sign $-$: a \tgt\ type on
+$S = \{\sy b\}$, with the sign $+$, whose points are generated by the copy
+of $x_g$ and whose test basis is $\{\zs, [\sy b^-(c)]\}$. Both types are
+finitely presented.
+
+A test $x$ of the tensor meets the point $u_k := [\sy a^+(c), \sy
+b^+(c)^k]$, for $k \ge 2$, only through its clauses whose arguments one
+substitution maps to $c$, and these, by transfer, are constrained as the
+points of the copy of $U_g$ are: they have at most one literal $\sy
+b^-$; those with one literal $\sy b^-$ and $j$ literals $\sy a^-$ have
+total weights $q_j$ with $\sum_j q_j \le 1$; and those with no literal
+$\sy b^-$ have a finite total weight. The accepted interactions of $u_k +
+x$ are
+trees, and graphs with one cycle. With $F(s) := \sum_j q_j s^j$ and $t$
+the least fixed point of $F(s)^k$ in $[0, 1]$, the trees have a finite
+total weight, and the cycles contribute $\sum_{n \ge 1} L^n / n$, with
+\begin{leftdisplay}
+L &= k\, F(t)^{k-1} F'(t).
+\end{leftdisplay}
+This is the mass of a branching process, and $L \ge 1$ only at its
+critical point: $u_k$ fails $x$ exactly when $F(1) = 1$ and $\sum_j j\,
+q_j = 1/k$. So each test of the tensor fails at most one of the points
+$u_k$, while the test $(1 - 1/k)\, [\sy b^-(c)] + (1/k)\, [\sy b^-(c), \sy
+a^-(c)]$ of the tensor fails $u_k$. As in
+Theorem~\ref{thm:infinite-bases}, no finitely many tests define the
+tensor. At $\FGoI$ the same argument runs with $\emptyconf$ added to $x_g$
+and to $u_k$, and with the clauses without plain terms.
+
+\begin{theorem}[Finite presentations under tensor]%
+\label{thm:finite-presentations}
+Work as in Theorem~\ref{thm:infinite-bases}, and let $R$ and $S$ be
+disjoint interfaces.
+\begin{enumerate}
+\item At $\Fset$, let $U$ and $V$ be closed predicates on the points of
+  $R$ and of $S$ with finite test numbers $m$ and $n$. Then
+  \begin{leftdisplay}
+  \tn_{\Fset}(U \tp V) &\le mn + 2m + 2n.
+  \end{leftdisplay}
+  So the finitely presented \tgt\ types form a full subcategory of
+  $\Tight$ that contains the units and is closed under the tensor, the
+  dual and the par; it is $*$-autonomous, with the structure of $\Tight$.
+\item At each of $\Ffin$, $\FGoI$, $\Fone$ and $\Fe$, there are finitely
+  presented \tgt\ types $\ival{U}{U}$ on $\{\sy a\}$ and $\ival{V}{V}$ on
+  $\{\sy b\}$, with $\sy a \ne \sy b$, both with the sign $+$, such that
+  $U \tp V$ is not finitely based. At $\Ffin$ and $\FGoI$, the points of
+  both types have literals; at $\Fone$ and $\Fe$, those of the second
+  have none.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{types:app-presentations}. At $\Ffin$ and
+$\FGoI$ it is the branching process above. At the other foci the
+mechanisms differ, and so do the results.
+
+\paragraph{Count cones.} At $\Fset$ the weights play no part. Fix an
+interface $R$. A \emph{coordinate} of $R$ is a pair $(\sy a, t)$ of a
+symbol $\sy a$ of $R$ and a ground term $t$. The \emph{count vector} of a
+ground clause with at least one literal counts, at each coordinate $(\sy
+a, t)$, its literals with the symbol $\sy a$ and the argument $t$,
+whatever their signs; it has finitely many nonzero entries, all natural
+numbers, and it is not zero. We call a vector \emph{integral} when its
+entries are natural numbers, finitely many of them nonzero; every integral
+vector other than $0$ is the count vector of a ground clause of a point of
+$R$, and of one of a test. We call a clause with a plain term
+\emph{marked}. For a series $p$ on $R$ or on $R^*$, let $C(p)$ be the set
+of the finite sums $\sum_i \lambda_i \gamma_i$ with rationals $\lambda_i
+\ge 0$, each $\gamma_i$ the count vector of a ground instance of a clause
+$E_i$ of $p$ with at least one literal and $p(E_i) > 0$; and let $D(p)$ be
+the set of those sums with $\lambda_i > 0$ for some marked $E_i$. So
+$C(p)$ is a convex cone of rational vectors that contains $0$, while $D(p)
+\subseteq C(p)$ does not contain $0$ and is closed under positive
+rational multiples and under adding vectors of $C(p)$. Call $p$
+\emph{impossible} when some clause without literals other than
+$\emptyconf$ has a nonzero weight in $p$.
+
+\begin{lemma}[Balancing]\label{types:lem-balancing}
+Let $p$ be a point and $x$ a test of $R$, with weights in $[0, \infty]$.
+\begin{enumerate}
+\item The series $p + x$ has an accepted interaction on $R$ with a literal
+  and a nonzero weight exactly when $C(p) \cap C(x) \ne \{0\}$.
+\item It has one whose residual, moreover, is not $\emptyconf$ exactly when
+  $D(p) \cap C(x)$ or $C(p) \cap D(x)$ is not empty.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The literals of $p$ have the signs of their symbols in $R$, and those of
+$x$ the opposite signs, so every link of an interaction of $p + x$ joins
+an instance of a clause of $p$ to one of a clause of $x$. Let $\Gamma$ be
+an accepted interaction with a literal and a nonzero weight. Compose a
+unifier of its equations with a substitution that sends the remaining
+variables to ground terms. Every instance becomes ground, linked literals
+get equal arguments, and, as $\Gamma$ is complete on $R$, its links pair
+the literals of its $p$-instances with those of its $x$-instances,
+coordinate by coordinate. So the count vectors of the grounded instances
+of $p$ and of $x$ have the same sum $\gamma \ne 0$, which lies in $C(p)
+\cap C(x)$. As every literal of $\Gamma$ is linked, its residual consists
+of plain terms; it is not $\emptyconf$ exactly when an instance is
+marked, and then $\gamma$ lies in $D(p)$ or in $D(x)$.
+
+Conversely, let $\gamma \ne 0$ lie in $C(p) \cap C(x)$, with expressions
+$\sum_i \lambda_i \gamma_i$ and $\sum_j \mu_j \gamma'_j$. Choose a
+positive integer $N$ that makes every $N\lambda_i$ and $N\mu_j$ an
+integer, and take $N\lambda_i$ instances of the clause of $\gamma_i$ and
+$N\mu_j$ instances of that of $\gamma'_j$, each with the substitution of
+its ground instance. Both families have the count vector $N\gamma$, so a
+bijection between their literals that keeps coordinates links them, and
+the substitutions, which act on the variables of distinct instances,
+together solve every equation. Each connected component is an accepted
+interaction with literals and a nonzero weight. If $\lambda_i > 0$ or
+$\mu_j > 0$ for a marked clause, the component of its instance has a
+residual other than $\emptyconf$.
+\end{proof}
+
+The balancing lemma turns the verdict at $\Fset$ into a statement about
+cones. A clause without literals is an accepted interaction of its own,
+with itself as residual. So:
+
+\begin{lemma}\label{types:lem-verdict}
+At $\Fset$, a test $x$ passes a point $p$ of $R$ exactly when neither $p$
+nor $x$ is impossible, $D(p) \cap C(x) = C(p) \cap D(x) = \emptyset$, and
+$p(\emptyconf) > 0$, or $x(\emptyconf) > 0$, or $C(p) \cap C(x) \ne
+\{0\}$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The outcome $x \circ p$ is $(p(\emptyconf) + x(\emptyconf))\,
+\emptyconf$, plus the other clauses without literals of $p$ and of $x$
+with their weights, plus the classes with literals. It is $\lambda
+\emptyconf$ with $\lambda > 0$ exactly when no clause without literals
+other than $\emptyconf$ has a nonzero weight, no class with literals and a
+nonzero weight has a residual other than $\emptyconf$, which is the
+condition on $D$ by Lemma~\ref{types:lem-balancing}(2), and $\lambda > 0$,
+which is then the last condition, by
+Lemma~\ref{types:lem-balancing}(1).
+\end{proof}
+
+So at $\Fset$ the verdict depends on two points only through whether they
+are impossible, whether their weights at $\emptyconf$ are positive, and
+their cones. For the tensor of $U = \pol(X)$ and $V = \pol(Y)$, on
+disjoint interfaces $R$ and $S$, with $X = \{x_1, \dots, x_m\}$ and $Y =
+\{y_1, \dots, y_n\}$, write
+$[\gamma, \eta]$ for the ground clause of the tests of $R \otimes S$ whose
+count vector is $\gamma$ on the coordinates of $R$ and $\eta$ on those of
+$S$, and $[\gamma, \eta, \nil]$ for its marked form. A \emph{lift} is
+$\emptyconf$ plus one such clause, of the weight $1$, for each pair of
+integral vectors $(\gamma, \eta) \ne (0, 0)$ in a region:
+\begin{leftdisplay}
+&\text{for each } i, \text{ the marked lift over } \gamma \in D(x_i),
+  \text{ any } \eta;\\
+&\text{for each } j, \text{ the marked lift over } \eta \in D(y_j),
+  \text{ any } \gamma;\\
+&\text{for each } i \text{ and } j, \text{ the lift without plain terms
+  over } (\gamma, \eta) \in C(x_i) \times C(y_j).
+\end{leftdisplay}
+With the tests $x_i$ and $y_j$, read on $R \otimes S$, these are at most
+$mn + 2m + 2n$ tests. When one of $U$, $V$, $\pol(U)$ and $\pol(V)$ is
+false, the tensor is true or false, and the appendix checks the bound
+directly. Otherwise each of these tests passes the sums $u + v$ of points
+of $U$ and of $V$, by Lemma~\ref{types:lem-verdict}: a marked lift of the
+first kind could fail $u + v$ only through a vector of $C(u) \cap
+D(x_i)$, and $u$ passes $x_i$. Conversely, let $w$ pass them all. The
+tests $x_i$ show that the clauses of $w$ without literals, with those
+whose literals are all on $R$, form a point of $U$, and the tests $y_j$
+do the same for $S$ and $V$. A test of the tensor passes the sum of these
+two points, whose cone $C$ lies in that of $w$ and whose weight at
+$\emptyconf$ is positive exactly when that of $w$ is; so, by
+Lemma~\ref{types:lem-verdict}, it can fail $w$ only through an
+interaction with a residual other than $\emptyconf$.
+Lemma~\ref{types:lem-extension}, the \emph{extension lemma},
+moves the count vector of that interaction, after adding vectors of the
+pure parts of $w$, into the region of one lift. A star of $N$ copies of
+its instances of clauses of $w$, of background clauses of $w$, and of one
+clause of that lift then makes $w$ fail the lift.
+
+\paragraph{Exact identities.} At $\Fone$ and $\Fe$ a test must meet exact
+values. Let $c_0$, $c_1$ and $c_2$ be the ground terms of the opening of
+this section. Against a point whose clauses are $[\sy a^+(c_0)]$, $[\sy
+a^+(c_1)]$ and $[\sy a^+(c_2)]$, with the weights $w_1$, $w_2$ and $w_3$,
+and $\emptyconf$ with the weight $s$, a test without plain terms whose
+clauses are ground in $c_0$, $c_1$ and $c_2$ has the augmentation $s +
+Q(w)$. Here $Q$ is the polynomial in which the monomial $X^i Y^k Z^l$ has
+as coefficient the weight of the clause of $i$, $k$ and $l$ literals $\sy
+a^-(c_0)$, $\sy a^-(c_1)$ and $\sy a^-(c_2)$. So testing such points is
+evaluating polynomials with nonnegative coefficients, exactly. The first
+type of the theorem has three such points as generators, and three tests,
+which pin the vector $w$ to the generators. The second is generated by
+$\frac{1}{4} \emptyconf$ on $\{\sy b\}$, and its points have no literals.
+A test of the tensor then acts, on the points used below, through the
+total weights $x$, $y$ and $z$ of its monomials $X$, $Y$ and $Z^4$ alone,
+with $x + y + z = 1$, and a point whose clauses spell $F(X, Y) + Z\,
+H(X, Y)$ meets it in
+\begin{leftdisplay}
+F(x, y) + z\, H(x, y)^4.
+\end{leftdisplay}
+Let $H_N(t)$ be the sum of the terms of degree at most $N$ of the power
+series of $(1 - t)^{-1/4}$, and $F_N(t) := 1 - (1 - t)\, H_N(t)^4$. Both
+have nonnegative coefficients, so $F = F_N(X + Y)$ and $H = H_N(X + Y)$
+give a point of the tensor; and the coefficients of $F_N$ are positive in
+every degree from $N + 1$ to $4N + 1$. Finitely many tests fix finitely
+many pairs $(x_i, y_i)$, and a homogeneous polynomial of degree $N + 1$
+that vanishes at all of them and not everywhere can be added to $F$
+without leaving the tests. That point is not in the tensor.
+
+\paragraph{What the hypotheses do.} \emph{Two-sided is the right
+hypothesis.} Finite test bases alone are not kept by the dual: at $\Fset$,
+the point $v := [\sy a^-(y), \sy b^+(y)]$ of the interface of
+Section~\ref{sec:focus} has a closed predicate $\cl\eqto{v}$ that is not
+finitely based (Theorem~\ref{types:thm-bases-fset}(2) below). Read on the
+dual interface, the \tgt\ type $\ival{\pol\eqto{v}}{\pol\eqto{v}}$ has the
+one test $v$, and its points are not finitely generated, as a finite set
+$G$ with $\cl(G) = \pol\eqto{v}$ would be a finite test basis of
+$\cl\eqto{v}$. So the formulas built from atoms and their duals need both
+sides finite. At $\Fset$ the bound of~(1) uses only the test bases of the
+factors: the tensor keeps finite test bases, and so does the par, at
+every focus. Which of these formulas stand for finitely based types when
+the atoms are interpreted by finitely based types that are not finitely
+generated is open (Section~\ref{rel:open}).
+
+\emph{The second atom.} At $\Fone$ and $\Fe$, the second type of~(2) has
+only points without literals, like the type $V$ of
+Proposition~\ref{types:prop-tensor}. Whether two finitely presented types
+whose points have literals can have a tensor that is not finitely based,
+at these foci, is open.
+
+\emph{Why the foci differ.} At $\Fset$ the verdict reads supports, through
+the cones of Lemma~\ref{types:lem-verdict}; this is the support
+observation of Section~\ref{sec:focus} (\ref{focus:support}), by which
+only $\Fset$ depends on supports alone. At $\Ffin$ and $\FGoI$ a test
+reads weights, and a test of the tensor can sit at the critical point of
+a branching process, for one $k$ at a time. At $\Fone$ and $\Fe$ a test
+must meet exact polynomial identities, and finitely many identities leave
+room for a perturbation.
+
+% ---------------------------------------------------------------------------
+\subsection{The order at \texorpdfstring{$\Fset$}{F\_set}}%
+\label{types:sec-order}
+% ---------------------------------------------------------------------------
+
+When does the closed predicate of one point lie inside that of another?
+Write $u \le v$ when $u$ satisfies $\cl\eqto{v}$, that is, when $u$ passes
+every test that $v$ passes. Theorem~\ref{thm:order} answers this for
+finite flat points at each of the five foci. At $\Fset$ the count cones
+answer it for all points.
+
+Take the interface $R$ of Section~\ref{sec:focus}, whose symbol $\sy a$ is
+negative and whose symbol $\sy b$ is positive, two distinct ground terms
+$c$ and $d$, and the finite flat points
+\begin{leftdisplay}
+u &:= [\sy a^-(c), \sy b^+(c)], & v &:= u + [\sy a^-(d), \sy b^+(d)],
+\end{leftdisplay}
+with nothing at $\emptyconf$. The point $v$ relates more ground terms
+than $u$, and its cones contain those of $u$. Yet $u \not\le v$: the test
+$[\sy a^+(d), \sy b^-(d)]$ meets $v$ in $\infty\, \emptyconf$, through
+its cycles with the second flow of $v$, and $\Fset$ accepts this; it
+meets $u$ in $\zs$. With the weight $1$ at $\emptyconf$ on both, $u \le
+v$. So the order reads the cones, and also the weight at $\emptyconf$.
+
+\begin{theorem}[The order at $\Fset$]\label{types:order-fset}
+At $\Fset$, let $u$ and $v$ be points of an interface $R$, with any
+clauses and weights. Then $u \le v$ exactly when $v$ is impossible, or
+$u$ is not impossible and
+\begin{leftdisplay}
+C(u) &\subseteq C(v), \qquad D(u) \subseteq D(v), \qquad \text{and either
+  } u(\emptyconf) > 0, \\
+&\text{or } v(\emptyconf) = 0 \text{ and } C(v) \setminus D(v) \subseteq
+  C(u).
+\end{leftdisplay}
+\begin{enumerate}
+\item So $\cl\eqto{u} = \cl\eqto{v}$ exactly when $u$ and $v$ are both
+  impossible, or neither is and they have the same cones and both or
+  neither have a positive weight at $\emptyconf$.
+\item For finite flat points of the interface of
+  Section~\ref{sec:focus}, $u \le v$ exactly when $\gr(u) \subseteq
+  \gr(v)$ and either $u(\emptyconf) > 0$, or $v(\emptyconf) = 0$ and
+  $\gr(u) = \gr(v)$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{types:app-order}. Five tests read the
+conditions, by Lemma~\ref{types:lem-verdict}: $\emptyconf$ detects
+impossibility; $\emptyconf + [\gamma, \nil]$ and $\emptyconf + [\gamma]$,
+for the ground clauses with an integral count vector $\gamma$, detect the
+vectors of $C$ and of $D$; the zero series detects a positive weight at
+$\emptyconf$; and $[\gamma]$ reads $C$ and $D$ together when no weight
+sits there. Conversely, under the conditions, Lemma~\ref{types:lem-verdict}
+carries every test that $v$ passes over to $u$. Item~(2) holds because
+each vector $e_{\sy a, t} + e_{\sy b, t'}$, for the unit vectors $e_{\sy a,
+t}$ and $e_{\sy b, t'}$ at the coordinates $(\sy a, t)$ and $(\sy b, t')$,
+spans an extreme ray of the cone of a finite flat point.
+
+For finite flat points, (2) is the case $\Fset$ of
+Theorem~\ref{thm:order}. With a positive weight at $\emptyconf$, the order
+is inclusion of the cones. With none on either side, it asks for more:
+the points $u$ and $v$ above have $C(u) \subseteq C(v)$, but not $C(v)
+\subseteq C(u)$. By~(1), the closed predicate $\cl\eqto{u}$ determines
+the cones of $u$, and the cones and the two bits of impossibility and of
+$\emptyconf$ determine it. It does not determine the cone of the part of
+$u$ without plain terms: on $\{\sy a\}$, with the sign $+$, the points
+$[\sy a^+(c), \nil]$ and $[\sy a^+(c), \nil] + [\sy a^+(c)]$ have the
+same cones, so the same closed predicate, while the parts without plain
+terms, $\zs$ and $[\sy a^+(c)]$, have different cones.
+
+% ---------------------------------------------------------------------------
+\subsection{Test bases at \texorpdfstring{$\Fset$}{F\_set}}%
+\label{types:sec-bases-fset}
+% ---------------------------------------------------------------------------
+
+Which principal predicates have finite test bases? At $\Fset$ the order
+answers this for finite flat points, and it relates the test number to the
+rank. The lower bounds come from one mechanism, which is the gluing of
+Lemma~\ref{types:lem-detect} read through the cones.
+
+\begin{lemma}\label{types:lem-pairwise}
+At $\Fset$, let $v$ be a point of $R$ that is not impossible, and let
+$\gamma_1, \dots, \gamma_m$ be integral vectors outside $C(v)$ with
+$\gamma_i + \gamma_j \in C(v)$ for all $i \ne j$. Then
+$\tn_{\Fset}(\cl\eqto{v}) \ge m$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $X$ be a test basis of $\cl\eqto{v}$; its tests pass $v$, so none is
+impossible. Let $u_i$ be the point of $R$ made of $\emptyconf$ and one
+ground clause with the count vector $\gamma_i$, both of the weight $1$.
+It is not below $v$, by Theorem~\ref{types:order-fset}, as $\gamma_i \in
+C(u_i) \setminus C(v)$. So some $x \in X$ fails $u_i$, and by
+Lemma~\ref{types:lem-verdict}, as $u_i(\emptyconf) > 0$ and $D(u_i)$ is
+empty, $\gamma_i \in D(x)$. If $x$ also failed $u_j$, then $\gamma_i +
+\gamma_j$ would lie in $D(x) \cap C(v)$, and $x$ would fail $v$. So each
+test of $X$ fails at most one of the points $u_i$, and $X$ has at least
+$m$ tests.
+\end{proof}
+
+\begin{theorem}[Test bases at $\Fset$]\label{types:thm-bases-fset}
+At $\Fset$, let $v$ be a finite flat point of the interface $R$ of
+Section~\ref{sec:focus}.
+\begin{enumerate}
+\item If $v$ is ground, $\cl\eqto{v}$ is finitely based.
+\item If $v(\emptyconf) = 0$ and $v$ is not ground, $\cl\eqto{v}$ is not
+  finitely based. So for $v(\emptyconf) = 0$, $\cl\eqto{v}$ is finitely
+  based exactly when it is the closed predicate of a ground finite flat
+  point, that is, when its rank at $\Fset$ is $0$.
+\item If $v(\emptyconf) > 0$, the rank does not decide. Let $\sy f$ be a
+  symbol, and
+  \begin{leftdisplay}
+  v_1 &:= \emptyconf + [\sy a^-(y), \sy b^+(y)], & v_2 &:= v_1 + [\sy
+    a^-(y), \sy b^+(\sy f(y))],
+  \end{leftdisplay}
+  both of rank $1$. Then $2 \le \tn_{\Fset}(\cl\eqto{v_1}) \le 4$, while
+  $\cl\eqto{v_2}$ is not finitely based; its test number is $\aleph_0$
+  when the set of symbols is countable.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}[Proof of~(2)]
+Let $X$ be a finite set of tests with $\pol(X) = \cl\eqto{v}$. Each $x \in
+X$ passes $v$. If $x(\emptyconf) = 0$, then, as $v(\emptyconf) = 0$,
+Lemmas~\ref{types:lem-verdict} and~\ref{types:lem-balancing} give an
+accepted interaction of $v + x$ with a literal and a nonzero weight;
+ground it, and collect the ground pairs of its instances of flows of $v$.
+Let $u$ be the finite flat point with one flow of the weight $1$ for each
+pair collected for some $x \in X$, and nothing at $\emptyconf$. Then
+$\gr(u)$ is a finite part of $\gr(v)$, and each $x \in X$ passes $u$ by
+Lemma~\ref{types:lem-verdict}: $x$ is not impossible, $D(u)$ is empty,
+$C(u) \cap D(x) \subseteq C(v) \cap D(x) = \emptyset$, and, when
+$x(\emptyconf) = 0$, the grounded interaction gives a nonzero vector of
+$C(u) \cap C(x)$.
+But $\gr(v)$ is infinite, as a flow with a variable has infinitely many
+ground instances, so $u \not\le v$ by Theorem~\ref{types:order-fset}(2),
+while $u$ satisfies $\pol(X)$. A finite flat point with the closed
+predicate $\cl\eqto{v}$ has the same ground relation, again by
+Theorem~\ref{types:order-fset}, and so is not ground.
+\end{proof}
+
+The other parts are proved in Appendix~\ref{types:app-bases-fset}. A
+ground $v$ has a finitely generated cone, cut out by finitely many linear
+inequalities. One marked lift for each inequality, a lift for the
+coordinates outside the cone, a lift that excludes marked clauses, and
+the zero series if $v(\emptyconf) > 0$, or one test for each pair of
+$\gr(v)$ if $v(\emptyconf) = 0$, define $\cl\eqto{v}$.
+For $v_1$ the cone $C(v_1)$ is the set of the vectors $\gamma$ with
+$\gamma(\sy a, t) = \gamma(\sy b, t)$ for every $t$, and the two
+lexicographic halves of its complement give two lifts. For $v_2$, on the
+chain of the terms $\sy f^k(c)$, the cone becomes a transport along a
+path, and for every $m$ the lemma applies to $m$ vectors that each break
+the transport at one place while any two of them together do not.
+
+% ---------------------------------------------------------------------------
+\subsection{Operations on principal predicates}\label{types:sec-operations}
+% ---------------------------------------------------------------------------
+
+The connectives act on closed predicates. Do they keep the principal ones,
+the closures $\cl\eqto{u}$ of single points? Two of them do, at every
+focus; the join does not, at any of the five; and at $\Fset$ the meet
+does.
+
+\begin{proposition}[Operations on principal predicates]%
+\label{types:prop-operations}
+Fix one of the five foci.
+\begin{enumerate}
+\item For points $u$ of $R$ and $v$ of $S$, on disjoint interfaces,
+  $\cl\eqto{u} \tp \cl\eqto{v} = \cl\eqto{u + v}$, and $u \le u'$ implies
+  $u + v \le u' + v$.
+\item For a morphism $f \colon R \to S$, $u \le u'$ implies $f \circ u
+  \le f \circ u'$, and $\cl(f \circ \cl\eqto{u}) = \cl\eqto{f \circ u}$.
+\item The join $\cl\eqto{u_1} \vee \cl\eqto{u_2} = \cl(\{u_1, u_2\})$
+  need not be principal. On the interface of Section~\ref{sec:focus},
+  with distinct ground terms $c$ and $d$, take
+  \begin{leftdisplay}
+  &u_i := \emptyconf + [\sy a^-(c_i), \sy b^+(c_i)], \text{ with } c_1 :=
+    c,\ c_2 := d, &&\text{at } \Fset;\\
+  &u_1 := e + [\sy a^-(c), \sy b^+(y)],\ u_2 := e + [\sy a^-(y), \sy
+    b^+(c)] &&\text{at } \Ffin \text{ and } \FGoI;\\
+  &u_1 := \tfrac{1}{2} \emptyconf,\ u_2 := \tfrac{1}{4} \emptyconf +
+    [\sy a^-(c), \sy b^+(c)] &&\text{at } \Fone \text{ and } \Fe,
+  \end{leftdisplay}
+  with $e := \zs$ at $\Ffin$ and $e := \emptyconf$ at $\FGoI$. At $\Fset$,
+  $\Fone$ and $\Fe$, no point $w$ has $\cl\eqto{w} = \cl(\{u_1, u_2\})$;
+  at $\Ffin$ and $\FGoI$, no finite flat point has.
+\item At $\Fset$, let $u$ and $v$ be finite flat points with positive
+  weights at $\emptyconf$. Then $\cl\eqto{u} \wedge \cl\eqto{v} =
+  \cl\eqto{w}$, where $w$ is $\emptyconf$ plus one ground clause of the
+  weight $1$ with the count vector $\gamma$, for each integral $\gamma
+  \ne 0$ in $C(u) \cap C(v)$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Stability (\compIII, Proposition ``Tensor and par of closed
+predicates''(1)), used on each side, gives $\pol(\cl\eqto{u} +
+\cl\eqto{v}) = \pol\eqto{u + v}$; take polars. If $u \le u'$, then $u + v$
+satisfies $\cl\eqto{u'} + \eqto{v}$, whose closure is $\cl\eqto{u' + v}$
+by the same rule. (2) By transfer (\compIII, Lemma ``Transfer'', (T$'$)),
+$f$ sends $\cl\eqto{u}$ into the closed predicate $\cl\eqto{f \circ u}$,
+and $f \circ u$ satisfies $f \circ \cl\eqto{u}$; this gives the identity,
+and, for $u$ in $\cl\eqto{u'}$, it puts $f \circ u$ in $\cl\eqto{f \circ
+u'}$. (4) By Theorem~\ref{types:order-fset}, as $u$, $v$ and $w$ are not
+impossible, have positive weights at $\emptyconf$ and empty cones $D$, a
+point $p$ lies below $w$ exactly when $p$ is not impossible,
+$p(\emptyconf) > 0$, $D(p)$ is empty and $C(p) \subseteq C(w)$; and $C(w)
+= C(u) \cap C(v)$, as every vector of the intersection is a positive
+multiple of an integral one. This is to lie below $u$ and below $v$.
+(3) At $\Fset$, the test $x := \emptyconf + [\sy a^+(c), \sy b^-(c), \sy
+a^+(d), \sy b^-(d), \nil]$ passes $u_1$ and $u_2$, by
+Lemma~\ref{types:lem-verdict}, so it passes every point of the join. If
+$\cl\eqto{w}$ were the join, $x$ would pass $w$, so $w$ would not be
+impossible; and as $u_1 \le w$ and $u_2 \le w$, $C(w)$ would contain
+$e_{\sy a, c} + e_{\sy b, c}$ and $e_{\sy a, d} + e_{\sy b, d}$
+(Theorem~\ref{types:order-fset}), hence their sum, which lies in $D(x)$,
+and $x$ would fail $w$. The other foci are treated in
+Appendix~\ref{types:app-operations}.
+\end{proof}
+
+At $\Fset$, (1), Theorem~\ref{thm:finite-presentations}(1) and
+Theorem~\ref{types:thm-bases-fset}(1) together show that the tensor of
+the principal predicates of two ground finite flat points is finitely
+based. The generator $w$ of~(4) need not be flat. For $u := \emptyconf +
+[\sy a^-(c), \sy b^+(c)] + [\sy a^-(d), \sy b^+(d)]$ and $v := \emptyconf
++ [\sy a^-(c), \sy b^+(d)] + [\sy a^-(d), \sy b^+(c)]$, the cone $C(u)
+\cap C(v)$ is the ray of $e_{\sy a, c} + e_{\sy b, c} + e_{\sy a, d} +
+e_{\sy b, d}$, and $w$ may be taken to be $\emptyconf + [\sy a^-(c), \sy
+b^+(c), \sy a^-(d), \sy b^+(d)]$, a clause with four literals. No finite
+flat point has this cone, whose ray contains none of the vectors $e_{\sy
+a, t} + e_{\sy b, t'}$; so the meet of the principal predicates of two
+ground finite flat points is principal, and no finite flat point
+generates it.
+
+% ---------------------------------------------------------------------------
+\subsection{Compositional tests}\label{types:sec-compositional}
+% ---------------------------------------------------------------------------
+
+At $\Fe$, the tensor of two finitely presented types need not be finitely
+based (Theorem~\ref{thm:finite-presentations}(2)), and yet the proof nets
+of each sequent are singled out by finitely many tests (\compIII,
+Corollary ``Finite tests at $\Fe$''). Can such tests be built from tests
+of the parts? \compIII\ answers through the wire $w := [\sy a_1^-(y),
+\sy a_2^+(y)]$, the series of the only proof net of $\alpha^* \tm
+\alpha$. By its Theorem ``The closed wire'', at a focus that accepts
+$\emptyconf$, the uniform points of every unit-free formula of
+multiplicative linear logic, for interval types, are exactly the series
+of its proof nets if and only if the predicate $\eqto{w}$ is closed. When
+it is, the tests that single out the proof nets of a formula factor
+through the wire: they are composites $z \circ p \circ h$, where $h$ is
+built from the block tests of a switching with one block left open, $p$
+is a probe of that block, a morphism into the interface of the wire, and
+$z$ is a test of $\alpha^* \tm \alpha$ (\compIII, Section ``Finitely many
+tests''). At $\Fe$ the wire is closed, and finitely many composites
+suffice.
+
+At $\Ffin$, $\FGoI$ and $\Fset$ the wire is not closed, as the scalar
+$\emptyconf$ is absorbed: if $x \circ w$ is accepted, so is $x \circ (w +
+\emptyconf) = x \circ w + \emptyconf$, so that $w + \emptyconf$ satisfies
+$\cl\eqto{w}$. At $\Fone$ the closure of $\eqto{w}$ is the set of the
+wires with plain terms attached, of total weight $1$ (\compIII, Section
+``The closed wire''). At these four foci no tests single out the proofs,
+not even those of $\alpha^* \tm \alpha$. So, at a focus that accepts
+$\emptyconf$, tests that single out the proof nets of every formula exist
+exactly when the wire is closed, and then they can be built from tests of
+the parts.
+
+What is not compositional is the types. For $D := (\alpha \tp \alpha^*)
+\tp (\beta \tp \beta^*)$, at $\Fone$ and $\Fe$, the \tgt\ types that the
+connectives build from interpretations of the atoms admit every series on
+the interface of $D^* \tm D$ as a uniform point (\compIII, Theorem
+``Proved below''(2)), and at $\Fe$ the tensor of finitely presented types
+need not be finitely based (Theorem~\ref{thm:finite-presentations}(2)).
+The positive counterpart of finite presentations is a factorisation of the
+tests, not a finite presentation of the types.
+
+% ---------------------------------------------------------------------------
+\subsection{Undecidable point equality}\label{types:sec-point-equality}
+% ---------------------------------------------------------------------------
+
+The test number measures how many tests say what a type is. How hard is
+it to say when two maps of types are equal? Call two maps $f, g \colon A
+\to B$ \emph{point-equal} when $f \circ u = g \circ u$ for every point
+$u$ of $A$ (\compIII). Point equality ignores tests and compares outputs.
+Even between two fixed types with three points in all, and for finite
+programmes with weights $1$, it cannot be decided.
+
+The smallest example of the mechanism is Example ``A counter'' of
+\compIII: the clauses $[\sy a^+(\nil)]$ and $[\sy a^-(y), \sy a^+(\sy
+s(y))]$, executed with $[\sy a^-(y)]$, have one class for each length of
+path, and no cycle, as a cycle would make a variable a proper subterm of
+itself. A path of clauses that carries a counter can carry a machine.
+
+\paragraph{The types and the compilation.} Let $R := \{\sy p, \sy n\}$
+and $S := \{\sy o\}$, all with the sign $+$, and
+\begin{leftdisplay}
+A &:= \bigl(R, \eqto{u}, \false\bigr), & u &:= [\sy p^+(y), \sy n^+(y)],\\
+B &:= \bigl(S, \eqto{\zs} \orp \eqto{e}, \false\bigr), & e &:= [\sy
+  o^+(\nil)],
+\end{leftdisplay}
+compatible types at every focus, with no tests (\compIII, Definition
+``Compatible, interval and tight types''). A map $A \to B$ is a morphism
+$f \colon R \to S$ with $f \circ u \in \{\zs, e\}$. A deterministic
+two-counter machine $M$ has finitely many states, among them an initial
+state $q_0$ and a halting state $q_h$, and for each other state $q$ one
+instruction: increment counter $i$ and go to $q'$; or, if counter $i$ is
+$0$, go to $q'$, and otherwise decrement it and go to $q''$. Whether $M$
+halts from $q_0$ with both counters $0$ is undecidable
+\cite{Minsky1967}. Code the states by distinct symbols, the numbers by
+the numerals $\sy s^m(\nil)$ for a symbol $\sy s$, and a state $q$ with
+the counters $t_1$, $t_2$ and the clock $t_3$ by the term
+\begin{leftdisplay}
+\mathrm{cf}(q, t_1, t_2, t_3) &:= \bigl(q, (t_1, (t_2, t_3))\bigr).
+\end{leftdisplay}
+The series $f_M \colon R \to S$ has the following clauses, each of the
+weight $1$: the start clause $[\sy p^-(\mathrm{cf}(q_0, \nil, \nil,
+\nil))]$; for an increment of counter $1$ from $q$ to $q'$, the clause
+\begin{leftdisplay}
+\bigl[\sy n^-(\mathrm{cf}(q, y_1, y_2, y_3)),\ \sy p^-(\mathrm{cf}(q',
+  \sy s(y_1), y_2, \sy s(y_3)))\bigr];
+\end{leftdisplay}
+for a test of counter $1$ at $q$, the two clauses
+\begin{leftdisplay}
+&\bigl[\sy n^-(\mathrm{cf}(q, \nil, y_2, y_3)),\ \sy p^-(\mathrm{cf}(q',
+  \nil, y_2, \sy s(y_3)))\bigr],\\
+&\bigl[\sy n^-(\mathrm{cf}(q, \sy s(y_1), y_2, y_3)),\ \sy
+  p^-(\mathrm{cf}(q'', y_1, y_2, \sy s(y_3)))\bigr];
+\end{leftdisplay}
+the same for counter $2$; and the end clause $[\sy n^-(\mathrm{cf}(q_h,
+y_1, y_2, y_3)), \sy o^+(\nil)]$. Its literals on $R$ are negative and
+its literal on $S$ is positive, so it is a morphism $R \to S$. Each
+transition clause advances the clock.
+
+\begin{theorem}[Undecidable point equality]%
+\label{types:undecidable-equality}
+At every focus, for every deterministic two-counter machine $M$, $f_M$
+is a map $A \to B$, and
+\begin{leftdisplay}
+f_M \circ u &= \begin{cases} e & \text{if } M \text{ halts},\\
+  \zs & \text{otherwise.} \end{cases}
+\end{leftdisplay}
+\begin{enumerate}
+\item So $f_M$ and the map $\zs$ are point-equal exactly when $M$ does
+  not halt. Point equality of maps $A \to B$ given by finite programmes
+  with weights $1$ is co-r.e.-hard, so undecidable, and no recursively
+  enumerable proof system is sound and complete for it.
+\item The same holds with the tests $\pol\eqto{u}$ on $A$ and
+  $\eqto{\emptyconf}$ on $B$, at every focus that accepts $\emptyconf$.
+\item Each degree can be computed: for a finite programme with rational
+  weights and positive integer degrees, the classes of each degree of its
+  graded execution are finitely many and can be listed. With the degree
+  $1$ on every clause, a halting run of $M$ with $k$ steps appears in the
+  degree $2k + 3$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{types:app-point-equality}. Every clause of
+$f_M$ and of $u$ has at most two literals on $R$, so an accepted
+interaction of $u + f_M$ is a path or a cycle that alternates clauses of
+$f_M$ and instances of $u$. Around a cycle the clock asks for a term
+equal to a proper successor of itself, which has no unifier, as in
+Example ``A counter''. A path runs from the start clause to the end
+clause, and it is solvable exactly when it spells the run of $M$ to
+$q_h$; it has one instance of the start clause, so its only automorphism
+is the identity (\compIII, Lemma ``Free action''). The reduction is the
+classical simulation of a counter machine by Horn clauses: Horn clauses
+compute every computable function \cite{Tarnlund1977}, and one binary
+clause with two unit clauses already has the power of Turing machines
+\cite[Cor.~8.1]{DevienneLebegueParrainRoutierWurtz1996}. Stellar
+resolution is Turing-complete \cite[Theorem~36]{EngSeiller2020},
+\cite[Proposition~3.7]{EngSeiller2022}. What is new here is the
+consequence for typed equality: the maps lie in one fixed hom-set of
+compatible types, with a single point to test.
+
+\paragraph{What was learned.} A closed predicate need not be the polar of
+finitely many tests, at any of the five foci, on one symbol, and through
+a tensor. At $\Ffin$ and $\FGoI$ an outcome is a sum of monomials in the
+weights of the point, and a test of a tensor can sit at the critical
+point of a branching process, for one point at a time. At $\Fone$ and
+$\Fe$ a test must meet exact identities, which finitely many tests leave
+room to perturb. At $\Fset$ the verdict reads only supports, through two
+cones and two bits; there the tensor keeps finite test bases, the order
+of principal predicates is read from the cones, and the principal
+predicate of a finite flat point with no weight at $\emptyconf$ has a
+finite test basis exactly when its rank is $0$. Where the wire is closed,
+the tests that single out the proofs factor through it, even at $\Fe$,
+where the tensor loses finite test bases. And equality of maps, read on
+points alone, is undecidable at fixed types, although each degree is
+computable.
