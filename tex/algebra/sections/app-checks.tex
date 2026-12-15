@@ -8,7 +8,8 @@ The identities of this paper are proved by hand, and some of them also in
 Lean. As a check on the proofs, and on our reading of the definitions, we
 computed both sides of the main identities on examples and on random
 programmes, exactly, with rational coefficients, up to a fixed degree in
-$z$. Tables~\ref{tab:checks} and~\ref{tab:labchecks} list the checks;
+$z$. Tables~\ref{tab:checks}, \ref{tab:labchecks}
+and~\ref{tab:countchecks} list the checks;
 every identity holds, and every control, an identity with a hypothesis
 removed, fails, as it should. The scripts use Python~3 and its standard
 library only. They are in the folder \texttt{tex/algebra/checks} of the
@@ -135,6 +136,19 @@ T & Theorem~\ref{thm:classification}, Corollaries~\ref{cor:staging-monoid}(3)
   2001 to 2003: every identity holds, for instance 1259 of 1259 towers in
   the covering regime; every witness of necessity fails, 221 of 221 and
   355 of 355 \\
+\bottomrule
+\end{tabularx}
+\caption{The checks relative to obligations, on labelled programmes.}
+\label{tab:labchecks}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Check & Result & What is computed, and the outcome \\
+\midrule
 M1 & Example~\ref{ex:wire} &
   the wire executed in $n = 1$, $2$ and $3$ stages: the coefficients of
   $-\log(1 - n z)$, to $z^5$ \\
@@ -157,8 +171,7 @@ Z1 & Theorem~\ref{thm:cycle-index} and
   without the factor $l$ and with $\exp$ and $\log$: fail in 104 and 88 \\
 \bottomrule
 \end{tabularx}
-\caption{The checks relative to obligations, of multiplicities and of
-counts. In L1 to L7 the programmes are labelled; in M1 to M4 the
+\caption{The checks of multiplicities and of counts. In M1 to M4 the
 obligations are fixed in every stage; in Z1 the lists are ground.}
-\label{tab:labchecks}
+\label{tab:countchecks}
 \end{table}
