@@ -323,8 +323,8 @@ pair of leaves.
 
 When does a functor between groupoids of shapes induce maps between
 extensions? When it comes with a bijection from the leaves of each shape
-onto the leaves of its image, compatible with the inputs and the outputs
-up to isomorphism.
+onto those of its image that keeps their inputs, and keeps outputs up to
+isomorphism.
 
 \begin{definition}[Cartesian morphisms]\label{def:cartesian}
 Let
@@ -335,19 +335,20 @@ F &= \bigl( I \xleftarrow{\;\polin\;} \Lf \xrightarrow{\;\polsh\;} \Sh
   \xrightarrow{\;\polout\;} J \bigr)
 \end{leftdisplay}
 be polynomials. A \emph{cartesian morphism}
-$(\alpha, \hat\alpha, a^{\mathrm{in}}, a^{\mathrm{out}}) \colon F' \to F$
-consists of functors $\alpha \colon \Sh' \to \Sh$ and
-$\hat\alpha \colon \Lf' \to \Lf$ with
-$\polsh \circ \hat\alpha = \alpha \circ \polsh'$, such that $\hat\alpha$
-maps each fibre $\Lf'_{b'}$ bijectively onto $\Lf_{\alpha b'}$, and natural
-isomorphisms $a^{\mathrm{in}} \colon \polin' \Rightarrow \polin \circ
-\hat\alpha$ and $a^{\mathrm{out}} \colon \polout' \Rightarrow \polout
-\circ \alpha$. For a groupoid $X$ over $I$ it induces the map
-$\alpha_X \colon \Ext_{F'}(X) \to \Ext_F(X)$ over $J$,
+$(\alpha, \hat\alpha, a^{\mathrm{out}}) \colon F' \to F$ consists of
+functors $\alpha \colon \Sh' \to \Sh$ and $\hat\alpha \colon \Lf' \to
+\Lf$ with
+\begin{leftdisplay}
+\polsh \circ \hat\alpha = \alpha \circ \polsh', \qquad
+\polin \circ \hat\alpha = \polin',
+\end{leftdisplay}
+such that $\hat\alpha$ maps each fibre $\Lf'_{b'}$ bijectively onto
+$\Lf_{\alpha b'}$, and a natural isomorphism $a^{\mathrm{out}} \colon
+\polout' \Rightarrow \polout \circ \alpha$. For a groupoid $X$ over $I$ it
+induces the map $\alpha_X \colon \Ext_{F'}(X) \to \Ext_F(X)$ over $J$,
 \begin{leftdisplay}
 \alpha_X(b', x) &:= \bigl(\alpha b',\ (x_{\hat\alpha^{-1} u},\
-  \omega_{\hat\alpha^{-1} u}\, (a^{\mathrm{in}}_{\hat\alpha^{-1}
-  u})^{-1})_{u \in \Lf_{\alpha b'}}\bigr),\\
+  \omega_{\hat\alpha^{-1} u})_{u \in \Lf_{\alpha b'}}\bigr),\\
 \alpha_X(\beta', \xi) &:= \bigl(\alpha\beta',\ (\xi_{\hat\alpha^{-1}
   u})_u\bigr),
 \end{leftdisplay}
@@ -357,17 +358,17 @@ $\hat\alpha$ on the fibre.
 \end{definition}
 
 These are the cartesian morphisms of polynomials of Gambino and Kock, whose
-middle square is a pullback, with the natural isomorphisms
-$a^{\mathrm{in}}$ and $a^{\mathrm{out}}$ in place of equalities, and the
-strong natural transformations they induce
+middle square is a pullback, with the outputs kept up to the natural
+isomorphism $a^{\mathrm{out}}$, and the strong natural transformations they
+induce
 \cite[\S2.1]{GambinoKock2013}; over groupoids, Kock states for
 polynomial functors in one variable, without proof, that cartesian
 transformations correspond to such diagrams \cite[\S2.6]{Kock2012}. We
 need only that the induced maps are maps, natural in $X$.
 
 \begin{lemma}\label{lem:cartesian}
-Let $(\alpha, \hat\alpha, a^{\mathrm{in}}, a^{\mathrm{out}}) \colon F' \to
-F$ be a cartesian morphism of polynomials from $I$ to $J$. Then $\alpha_X$
+Let $(\alpha, \hat\alpha, a^{\mathrm{out}}) \colon F' \to F$ be a
+cartesian morphism of polynomials from $I$ to $J$. Then $\alpha_X$
 is a map over $J$ for every groupoid $X$ over $I$, and
 \begin{leftdisplay}
 \alpha_Y \circ \Ext_{F'}(G, a) = \Ext_F(G, a) \circ \alpha_X
@@ -379,7 +380,7 @@ as maps over $J$, for every map $(G, a) \colon X \to Y$ over $I$.
 The key is that $\hat\alpha$ carries lifts to lifts: for a morphism
 $\beta'$ of $\Sh'$ and a leaf $u'$ of its source,
 $\hat\alpha(\beta'_{u'}) = (\alpha\beta')_{\hat\alpha u'}$, by the
-uniqueness of lifts. With the naturality of $a^{\mathrm{in}}$, this turns
+uniqueness of lifts; so $\polin \circ \hat\alpha = \polin'$ turns
 condition $(\dagger)$ for $F'$ into $(\dagger)$ for $F$.
 
 % ---------------------------------------------------------------------------
@@ -590,8 +591,8 @@ $\varepsilon := \Expand \circ \Phi^{m'}_{\Sh_m} \colon M_{m,m'} \to
 \Sh_{m+m'}$, expansion at the generic programme. The \emph{expansion
 morphism} is
 \begin{leftdisplay}
-\varepsilon_{m,m'} := (\varepsilon, \hat\varepsilon, \mathrm{id},
-  a^{\mathrm{out}}) \colon \Pol_{m'} \circ \Pol_m \to \Pol_{m+m'},
+\varepsilon_{m,m'} := (\varepsilon, \hat\varepsilon, a^{\mathrm{out}})
+  \colon \Pol_{m'} \circ \Pol_m \to \Pol_{m+m'},
 \end{leftdisplay}
 where $\hat\varepsilon$ sends the leaf $((\Gamma, \delta, \psi), v, u)$ to
 the leaf $(\varepsilon(\Gamma, \delta, \psi), (v, u))$ and the morphism
@@ -651,8 +652,7 @@ Theorem~\ref{thm:multiplicities}; so $\varepsilon$ is an equivalence. The
 functor $\hat\varepsilon$ maps the leaves $(v, u)$ of a shape bijectively
 onto the instances of its expansion, which are the same pairs, with the
 same labelled lists; this makes $\varepsilon_{m,m'}$ a cartesian
-morphism, with the identity as $a^{\mathrm{in}}$
-(Appendix~\ref{polynomial:app:substitution}).
+morphism (Appendix~\ref{polynomial:app:substitution}).
 
 (2) By Lemmas~\ref{lem:cartesian} and~\ref{lem:substitution},
 $\Theta^{m,m'}_X$ is a map over $\Rc$, natural in $X$. The formula is

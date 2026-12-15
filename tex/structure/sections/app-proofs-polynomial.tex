@@ -87,26 +87,18 @@ $\hat\alpha(\beta'_{u'})$ has the source $\hat\alpha u'$ and lies over
 $\polsh(\hat\alpha(\beta'_{u'})) = \alpha(\polsh'(\beta'_{u'})) =
 \alpha\beta'$. By the uniqueness of lifts,
 $\hat\alpha(\beta'_{u'}) = (\alpha\beta')_{\hat\alpha u'}$ and
-$\hat\alpha(\beta'_* u') = (\alpha\beta')_* \hat\alpha u'$. With the
-naturality of $a^{\mathrm{in}}$ this gives
-\begin{leftdisplay}
-\polin'(\beta'_{u'})\, (a^{\mathrm{in}}_{u'})^{-1}
-  = (a^{\mathrm{in}}_{\beta'_* u'})^{-1}\,
-     \polin\bigl((\alpha\beta')_{\hat\alpha u'}\bigr).
-     \qquad \textup{($\ddagger$)}
-\end{leftdisplay}
-Let $(\beta', \xi) \colon (b', x) \to (\tilde b', \tilde x)$ be a
-morphism of $\Ext_{F'}(X)$, $u'$ a leaf of $b'$ and $u := \hat\alpha u'$.
-The family of $\alpha_X(\tilde b', \tilde x)$ has at
+$\hat\alpha(\beta'_* u') = (\alpha\beta')_* \hat\alpha u'$. Let
+$(\beta', \xi) \colon (b', x) \to (\tilde b', \tilde x)$ be a morphism of
+$\Ext_{F'}(X)$, $u'$ a leaf of $b'$ and $u := \hat\alpha u'$. The family
+of $\alpha_X(\tilde b', \tilde x)$ has at
 $(\alpha\beta')_* u = \hat\alpha(\beta'_* u')$ the object
-$\tilde x_{\beta'_* u'}$, the target of $\xi_{u'}$; and by $(\dagger)$ and
-$(\ddagger)$,
+$\tilde x_{\beta'_* u'}$, the target of $\xi_{u'}$, with the frame
+$\tilde\omega_{\beta'_* u'}$; and by $(\dagger)$ and
+$\polin \circ \hat\alpha = \polin'$,
 \begin{leftdisplay}
-p(\xi_{u'})\, \omega_{u'}\, (a^{\mathrm{in}}_{u'})^{-1}
-  &= \tilde\omega_{\beta'_* u'}\, \polin'(\beta'_{u'})\,
-     (a^{\mathrm{in}}_{u'})^{-1}\\
-  &= \tilde\omega_{\beta'_* u'}\, (a^{\mathrm{in}}_{\beta'_* u'})^{-1}\,
-     \polin\bigl((\alpha\beta')_u\bigr),
+p(\xi_{u'})\, \omega_{u'}
+  = \tilde\omega_{\beta'_* u'}\, \polin'(\beta'_{u'})
+  = \tilde\omega_{\beta'_* u'}\, \polin\bigl((\alpha\beta')_u\bigr),
 \end{leftdisplay}
 which is $(\dagger)$ for $\alpha_X(\beta', \xi)$ at $u$. The map
 $\alpha_X$ preserves composites and identities, componentwise, since
@@ -115,8 +107,7 @@ $a^{\mathrm{out}}$ is natural. So $\alpha_X$ is a map over $J$. Both
 composites of the lemma send $(b', x)$ to
 \begin{leftdisplay}
 \bigl(\alpha b',\ (G x_{\hat\alpha^{-1} u},\
-  a_{x_{\hat\alpha^{-1} u}}\, \omega_{\hat\alpha^{-1} u}\,
-  (a^{\mathrm{in}}_{\hat\alpha^{-1} u})^{-1})_u\bigr)
+  a_{x_{\hat\alpha^{-1} u}}\, \omega_{\hat\alpha^{-1} u})_u\bigr)
 \end{leftdisplay}
 and $(\beta', \xi)$ to $(\alpha\beta', (G \xi_{\hat\alpha^{-1} u})_u)$,
 with the natural isomorphism $a^{\mathrm{out}}$.
@@ -194,9 +185,8 @@ $\varepsilon(\Gamma, \delta, \psi)$ is the labelled list of $\delta_v$ at
 $u$, which is $\polin''((\Gamma, \delta, \psi), v, u)$; and
 $\varepsilon(\zeta)$ acts at $(v, u)$ by the morphism $g^v_u$, which is
 $\polin''(\zeta_{(v,u)})$. So $\polin \circ \hat\varepsilon = \polin''$,
-with $\polin$ the input functor of $\Pol_{m+m'}$, and the identity is a
-natural isomorphism; $a^{\mathrm{out}}$ is natural, as the natural
-isomorphism of a map over $\Rc$. So $\varepsilon_{m,m'}$ is a cartesian
+with $\polin$ the input functor of $\Pol_{m+m'}$; and $a^{\mathrm{out}}$ is
+natural, as the natural isomorphism of a map over $\Rc$. So $\varepsilon_{m,m'}$ is a cartesian
 morphism.
 
 \emph{The formula.} Take an object of $\Ext_{\Pol_{m'} \circ \Pol_m}(X)$:
@@ -209,8 +199,8 @@ the $\omega_{(v,u)}$, with their marks, and the links of $\Gamma$, a link
 at the position $r$ of $K_v$ being attached at
 $((v, u), \omega_{(v,u)}(q))$ for $(u, q) := \psi_v(r)$, and a free one,
 $\lambda$ on $f$, marked $m_f + c'(\lambda)$. On the left,
-$\Theta^{m,m'}_X$ keeps the frames (Definition~\ref{def:cartesian}, with
-the identity as $a^{\mathrm{in}}$), and $\Phi^{m+m'}_X$ moves the links of
+$\Theta^{m,m'}_X$ keeps the frames (Definition~\ref{def:cartesian}), and
+$\Phi^{m+m'}_X$ moves the links of
 $\varepsilon(\Gamma, \delta, \psi)$ along them. On the right,
 $\Pol_{m'}(\Phi^m_X)$ moves the links of each $\delta_v$ along the frames
 and composes each $\psi_v$ with the natural isomorphism of $\Phi^m_X$,
