@@ -1,4 +1,173 @@
-% Part A writes this file.
+% ---------------------------------------------------------------------------
 \subsection{Proofs for Section~\ref{sec:calculus}}\label{app:proofs-calculus}
+% ---------------------------------------------------------------------------
 
-To be written.
+This subsection proves the claims of Example~\ref{ex:symmetry} and
+Lemma~\ref{lem:locality}.
+
+\subsubsection{The claims of Example~\ref{ex:symmetry}}%
+\label{proofs-calculus:symmetry}
+
+\begin{proof}[Proof of the claims of Example~\ref{ex:symmetry}]
+Here $P = [\sy b^+, \sy b^-, \sy e^+]$ and
+$T = [\sy e^-, \sy a] + [\sy e^-, \sy d]$, and $E_m$ is the list of $m$
+expressions $\sy e^+$. The literals $\sy b^\pm$ and $\sy e^\pm$ stand for
+$\sy b^\pm(\nil)$ and $\sy e^\pm(\nil)$, so every equation below is
+$\nil \eqd \nil$ and every interaction is solvable. Every programme here is
+plain, so an isomorphism of interactions keeps the index of each instance
+and the positions of its expressions (Definition~\ref{calculus:iso}).
+
+\emph{Step 1 (the first stage).} In $P$, only $\sy b^+$ and $\sy b^-$ have
+partners, so structural maximality on all symbols and completeness on
+$\{\sy b\}$ both require exactly these two literals and allow links only
+between them; they accept the same interactions over $P$. Let $\delta$ be
+one. In each instance, the $\sy b^+$ and the $\sy b^-$ are required, so
+linked, each to one occurrence, since links are disjoint, and a link joins
+a $\sy b^+$ to a $\sy b^-$. For an instance $v$, let $v^+$ be the instance
+whose $\sy b^-$ is linked to the $\sy b^+$ of $v$. As each $\sy b^-$ lies
+on one link, the map $v \mapsto v^+$ is injective, hence a permutation of
+the finite set of instances, and the links of $\delta$ are those from
+position~$1$ of $v$ to position~$2$ of $v^+$. The instances that links join
+to $v$ are $v^+$ and the instance $w$ with $w^+ = v$, so, as $\delta$ is
+connected, the permutation is a single cycle through all $k$ instances.
+Numbering them along it, so that $v^+ = v + 1$ modulo $k$, gives an
+isomorphism $\delta \cong \delta_k$; conversely each $\delta_k$, $k \ge 1$,
+is accepted, and $\delta_k \not\cong \delta_{k'}$ for $k \ne k'$. The plain
+residual of $\delta_k$ is $E_k$, made of the $k$ occurrences of $\sy e^+$.
+An automorphism $\phi$ of $\delta_k$ carries the link at position~$1$ of
+$v$ to the link at position~$1$ of $\phi(v)$, so $\phi(v^+) = \phi(v)^+$,
+and $\phi$ is the rotation by $\phi(1) - 1$; every rotation is an
+automorphism. So
+\begin{leftdisplay}
+r(P_{\Sym}) = r(P^{\cp}_{\sy b}) = E_1 + E_2 + E_3 + \cdots,
+\end{leftdisplay}
+with one class, that of $\delta_k$, for each $k \ge 1$, and
+$\Aut(\delta_k) \cong \mathbb{Z}/k$.
+
+\emph{Step 2 (the staged classes are the nonempty words).} In
+$T + r(P_{\Sym})$, every literal has the symbol $\sy e$ and a partner, so
+structural maximality on all symbols and completeness on
+$\{\sy b, \sy e\}$ both require every literal and allow the same links. Let
+$\varepsilon$ be an accepted interaction over $T + r(P_{\Sym})$. A link
+joins an $\sy e^-$ to an $\sy e^+$, and every literal is linked, to one
+occurrence. An instance of a clause of $T$ has one literal, so it lies on
+exactly one link, to an instance of some $E_m$. A path of links between two
+instances of clauses $E_m$ would pass through an instance of a clause of
+$T$, entering and leaving it by two links, which is impossible. There is
+an instance of some $E_m$, since $\varepsilon$ is not empty and an
+instance of a clause of $T$ is linked to one. As $\varepsilon$ is
+connected, it therefore has exactly one instance $u$ of a clause $E_m$, and
+the $m$ positions of $u$ are linked to $m$ distinct instances of clauses of
+$T$, which are all the other instances. Let
+$w_p \in \{\sy a, \sy d\}$ be the constant of the instance linked to
+position $p$, and call $w_1 \cdots w_m$ the \emph{word} of $\varepsilon$;
+the plain residual of $\varepsilon$ is a variant of
+$[w_1, \dots, w_m]$. An isomorphism keeps indices, so it maps $u$ to the
+instance of $E_m$ of the other interaction, and the instance linked to each
+position of $u$ to the instance linked to the same position: isomorphic
+interactions have the same word. Conversely, interactions with the same
+word are isomorphic, and every nonempty word is the word of an accepted
+interaction. So the staged classes are the nonempty words in $\sy a$ and
+$\sy d$: $\St([\sy a, \sy d])$ consists of the words $\sy a \sy d$ and
+$\sy d \sy a$, and $\St([\sy a, \sy a, \sy d])$ of
+$\sy a \sy a \sy d$, $\sy a \sy d \sy a$ and $\sy d \sy a \sy a$.
+
+\emph{Step 3 (the direct classes are the nonempty necklaces).} In
+$T + P$, again every literal has its symbol in $\{\sy b, \sy e\}$ and a
+partner, and the two completions accept the same interactions. Let
+$\varepsilon$ be accepted over $T + P$. Links join a $\sy b^+$ to a
+$\sy b^-$ or an $\sy e^+$ to an $\sy e^-$, and, as in Step~2, each instance
+of a clause of $T$ lies on exactly one link, to the $\sy e^+$ of an
+instance of $P$, so no path of links passes through it. Hence the instances
+of $P$ are connected by the links on $\sy b$ alone; there is at least one,
+and, as in Step~1, they form a cycle $\delta_k$. The $\sy e^+$ of each of
+them is linked to an instance of a clause of $T$ of its own, and these are
+all the other instances. Reading their constants along the cycle gives a
+word up to rotation, a \emph{necklace}, and the plain residual of
+$\varepsilon$ is a variant of the list of its letters. An isomorphism maps
+the cycle onto the cycle and commutes with $v \mapsto v^+$, as in Step~1, so
+after numbering it is a rotation, and it carries the instance of a clause
+of $T$ at each instance of $P$ along. So two such interactions are
+isomorphic exactly when their words are rotations of each other, and the
+direct classes are the nonempty necklaces in $\sy a$ and $\sy d$. The words
+$\sy a \sy d$ and $\sy d \sy a$ are rotations of each other, and so are
+$\sy a \sy a \sy d$, $\sy a \sy d \sy a$ and $\sy d \sy a \sy a$, so
+\begin{leftdisplay}
+|\Dir([\sy a, \sy d])| = |\Dir([\sy a, \sy a, \sy d])| = 1.
+\end{leftdisplay}
+
+\emph{Step 4 (the verdict).} On both sides the plain residuals are, up to
+variants, exactly the nonempty lists of the constants $\sy a$ and $\sy d$,
+so the two sides have the same plain residuals. Over $[\sy a, \sy d]$ the
+staged side has two classes and the direct side one, so the counts differ.
+\end{proof}
+
+\subsubsection{Locality}\label{proofs-calculus:locality}
+
+The proof of Lemma~\ref{lem:locality} rests on the following property of
+principal unifiers.
+
+\begin{lemma}[Variables outside the equations]%
+\label{proofs-calculus:outside}
+Let $E$ be a set of equations, $V$ the set of the variables that occur in
+it, and $\theta$ a principal unifier of $E$.
+\begin{enumerate}
+\item For every variable $y \notin V$, the term $y[\theta]$ is a variable.
+\item For distinct variables $y_1, y_2 \notin V$,
+  $y_1[\theta] \ne y_2[\theta]$.
+\item For variables $y \notin V$ and $x \in V$, the variable $y[\theta]$
+  does not occur in the term $x[\theta]$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Each part changes $\theta$ outside $V$. A substitution $\tau$ that agrees
+with $\theta$ on $V$ is a unifier of $E$, since the equations of $E$ have
+their variables in $V$; so $\tau = \theta\sigma$ for some substitution
+$\sigma$, and
+\begin{leftdisplay}
+x[\theta] = x[\tau] = x[\theta][\sigma] \quad (x \in V), \qquad
+y[\tau] = y[\theta][\sigma] \quad (y \notin V).
+\end{leftdisplay}
+(1) Let $\tau$ send $y$ to a variable and agree with $\theta$ elsewhere.
+Then $y[\theta][\sigma]$ is a variable; as a substitution sends a symbol
+to itself and a pair to a pair, $y[\theta]$ is a variable.
+
+(2) Let $\tau$ send $y_1$ to $\nil$ and $y_2$ to $(\nil, \nil)$, and agree
+with $\theta$ elsewhere. If $y_1[\theta] = y_2[\theta]$, then
+$\nil = y_1[\theta][\sigma] = y_2[\theta][\sigma] = (\nil, \nil)$, which is
+false.
+
+(3) For a term $t$, let $|t|$ be the number of occurrences of symbols and
+variables in $t$; a term that occurs in $t$ has at most $|t|$ of them. Let
+$g$ be a ground term with $|g| > |x[\theta]|$, such as
+$(\nil, (\nil, \dots (\nil, \nil) \dots))$ with enough occurrences of
+$\nil$, and let $\tau$ send $y$ to $g$ and agree with $\theta$ elsewhere.
+If the variable $z := y[\theta]$ occurred in $x[\theta]$, then
+$z[\sigma] = y[\tau] = g$ would occur in $x[\theta][\sigma] = x[\theta]$,
+so $|g| \le |x[\theta]|$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:locality}]
+The pairs of $N$ are sets of positions of $K$, and they hold the same
+literals in $K \sqcup K'$ as in $K$. So $N$ is a matching of $K \sqcup K'$,
+with the same set of equations $E(N)$, and the two contractions are defined
+together. Let them be defined, let $\theta := \theta_N$, and let $V$ be the
+set of the variables of $E(N)$. They occur in $K$, so no variable of $K'$
+lies in $V$. The positions of $K'$ lie outside the pairs of $N$, so, by
+Definition~\ref{calculus:contraction},
+\begin{leftdisplay}
+(K \sqcup K')/N = \bigl((K \sqcup K')_r[\theta]\bigr)_{r \notin \bigcup N}
+= (K/N) \sqcup K'[\theta].
+\end{leftdisplay}
+By Lemma~\ref{proofs-calculus:outside}(1) and~(2), $\theta$ maps the
+variables of $K'$ injectively to variables. Let $y'$ be a variable of
+$K'$. A variable of $K/N$ occurs in a term $x[\theta]$ for a variable $x$
+of $K$. If $x \in V$, the variable $y'[\theta]$ does not occur in
+$x[\theta]$, by Lemma~\ref{proofs-calculus:outside}(3). If $x \notin V$,
+then $x[\theta]$ is a variable, by Lemma~\ref{proofs-calculus:outside}(1),
+and it differs from $y'[\theta]$ by Lemma~\ref{proofs-calculus:outside}(2),
+since $x \ne y'$: the lists $K$ and $K'$ have no variable in common. So no
+variable of $K'[\theta]$ occurs in $K/N$.
+\end{proof}
