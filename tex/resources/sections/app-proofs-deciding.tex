@@ -10,7 +10,7 @@
 \providecommand{\decwrap}{\operatorname{wrap}}
 \providecommand{\dechole}{\bullet}
 \providecommand{\decbal}{\mathrm{bl}}
-\providecommand{\skel}{\operatorname{sk}}
+
 
 \subsection{Proofs for Section~\ref{sec:deciding}}\label{app:proofs-deciding}
 
@@ -776,16 +776,43 @@ $\omega = i_1 \cdots i_n$ of $P$ weigh in total
 the sum running over the indices $i'$ of $P'$ sent to $i_r$. So every
 $a_n$, and with them $\mval(z)$, is the same for $P$ and $P'$.
 
-(2) The reductions of Propositions~\ref{dec:rank-zero}
+(2) The variables of both rules of a pair are those of $t_i$, each once on
+each side, and the symbols $\sy e$ and $\sy m_{i,k}$ lower them all by one
+level; so the rules are balanced when $E_i$ is, and $P''$ has the rank of
+$P$. The symbol $\sy m_{i,k}$ occurs in exactly two rules of $P''$, in the
+output of the first and in the input of the second, so no rule of $P''$ is
+repeated, even where $P$ repeats one. In a word of $P''$, the output
+$\sy a^+(\sy m_{i,k}(t_i))$ can be followed only by the second rule of
+the same pair, as a term $\sy m_{i,k}(s)$ unifies neither with a term
+$\sy e(s')$ nor with a term $\sy m_{i',k'}(s')$ for $(i', k') \ne (i, k)$;
+and the output of a second rule can be followed only by a first rule. So a
+solvable word of $P''$ has an even length $2n$ and writes, pair by pair,
+a word $\omega = i_1 \cdots i_n$ of $P$ with a number $k_r \le 4
+w_{i_r}$ for each letter, read from the start of the pair of $i_1$ or
+from its middle. Its equations are those of $\omega$, with $\sy e$
+put around both sides of each, and the equations of the links inside the
+pairs, each of which equates $\sy m_{i,k}(t_i)$ with a copy of itself on
+fresh variables and so only renames variables; so the word is solvable
+exactly when $\omega$ is. Over each solvable word $\omega$ of $P$ of
+length $n$ there are $2 \prod_r 4 w_{i_r}$ solvable words of $P''$, each of
+length $2n$ and of weight $4^{-n}$, so of total weight $2 w(\omega)$. By
+Proposition~\ref{auto:prop:words}(3), the scalar $\sum_{l} a''_l z^l$ of
+$P''$ has $2n\, a''_{2n} = 2 n\, a_n$, and $a''_l = 0$ for odd $l$; that
+is, it is $\mval(z^2)$.
+
+(3) The reductions of Propositions~\ref{dec:rank-zero}
 and~\ref{dec:posslp-hard} produce programmes with weights in $\{1/2, 1,
-2\}$ and in $\{1/2, 1\}$. Replace each rule of weight $2$ by two copies of
-weight $1$, and then each rule of weight $1$ by two copies of weight
-$1/2$. This is computed in logarithmic space, at most quadruples the size,
-and keeps $\mval$ by~(1). The map of Fact~\ref{dec:reductions}(3), which
-carries $\prob{Fin}_0$ to $\prob{GoI}_0$, keeps the weights and adds only
-a rule of weight $1/2$; and the programmes of
-Proposition~\ref{dec:posslp-hard} answer $\prob{Fin}_1$ and
-$\prob{GoI}_1$ alike.
+2\}$ and in $\{1/2, 1\}$, and the map of Fact~\ref{dec:reductions}(3),
+which carries $\prob{Fin}_0$ to $\prob{GoI}_0$, keeps the weights and adds
+only a rule of weight $1/2$. Apply~(2) to the programmes that they
+produce. Every weight is then $1/2$, no rule is repeated, the rank is
+kept, and the scalar becomes $\mval(z^2)$, whose value at $1$ is $\mval$,
+finite or not, as the coefficients are nonnegative. This is computed in
+logarithmic space. The programmes of Proposition~\ref{dec:posslp-hard}
+answer $\prob{Fin}_1$ and $\prob{GoI}_1$ alike. With repeated rules,
+(1) gives the same weights more simply: replace each rule of weight $2$ by
+two copies of weight $1$, and then each rule of weight $1$ by two copies
+of weight $1/2$.
 \end{proof}
 
 \subsubsection{Clocked simulation}
@@ -856,30 +883,9 @@ walk of the same word. It only puts $\nil$ in place of subterms, so the new
 walk lies in $K$, and the forks of its terms lie on one chain
 (Lemma~\ref{lem:pruning}(2)).
 
-Let $g$ be a term of height at most $h$ whose forks lie on one chain, and
-let its \emph{skeleton} $\skel(g)$ be the set of the addresses of its
-large subterms, those of more than $m$ nodes. If $\skel(g)$ is empty, $g$
-has at most $m$ nodes. Otherwise $\skel(g)$ contains the root and every
-prefix of its addresses, its addresses hold pairs, as $m \ge 1$, and its
-addresses with both components in $\skel(g)$ are the forks, at most $h$
-of them, all on one chain. The addresses of $\skel(g)$ on the chain from
-the root through the deepest fork, continued down through large
-components as long as there is one, have distinct depths, so there are at
-most $h + 1$ of them, and every fork is among them. Every other address of
-$\skel(g)$ lies below a fork, in its component off that chain, where no
-address is a fork; so it lies on a chain of at most $h$ addresses that
-hangs from that fork. So
-\begin{leftdisplay}
-|\skel(g)| \le (h + 1) + h^2 \le (h + 1)^2.
-\end{leftdisplay}
-Every other address of $g$ lies in a subterm of at most $m$ nodes whose
-parent is an address of $\skel(g)$. There are $|\skel(g)| + 1$ of these
-subterms, as the addresses of $\skel(g)$ have $2|\skel(g)|$ components, of
-which $|\skel(g)| - 1$ lie in $\skel(g)$. So
-\begin{leftdisplay}
-\size{g} \le |\skel(g)| + (|\skel(g)| + 1)\, m \le (1 + m)(h + 1)^2 + m,
-\end{leftdisplay}
-and the new walk lies in $K_2$. The codes are the explicit trees, and a
+Each term of the new walk lies in $K$, so its height is at most $h$, and
+its forks lie on one chain; so it has at most $(1 + m)\, h(h + 1)/2 + m$
+nodes (Lemma~\ref{lem:pruning}(3)), and the new walk lies in $K_2$. The codes are the explicit trees, and a
 step from a term is found by matching the term against the input argument
 of the rule.
 \end{proof}
@@ -1258,7 +1264,7 @@ u(\emptyconf) \le \sum_{n \ge 1} \frac{2^{-n}}{n} = \log 2 < 1.
 \end{leftdisplay}
 Hence $u$ is a finite flat point (Definition~\ref{def:flat-point}) with
 $u(\emptyconf) < 1$. At the foci $\Ffin$, $\FGoI$, $\Fone$ and $\Fe$ such
-a point lies in the regime whose datum is its normal form, and its rank at
+a point lies in a regime with the monoid $[0, \infty]$, and its rank at
 the focus is the rank of its normal form (Theorems~\ref{thm:transport}
 and~\ref{thm:rank-focus}). No flow has the weight $\infty$, so the normal
 form is the flow part of $u$, whose rank is the largest number of variables

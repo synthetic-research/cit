@@ -6,7 +6,6 @@
 \providecommand{\decwrap}{\operatorname{wrap}}      % the term a stack denotes
 \providecommand{\dechole}{\bullet}                  % the hole of a frame
 \providecommand{\decbal}{\mathrm{bl}}               % the ballast of the scanner
-\providecommand{\skel}{\operatorname{sk}}           % the skeleton of a term
 
 \section{The cost of deciding}\label{sec:deciding}
 
@@ -390,7 +389,7 @@ ground relations and, when $v(\emptyconf) < 1$, the equality of the ground
 weights of $u$ and $v$ on the ground pairs of finite ground weight of $v$.
 Each of these comparisons is decided by matching. First, $\gr(u)
 \subseteq \gr(v)$ exactly when every flow of $u$ is an instance of a flow
-of $v$ (Proposition~\ref{focus:ground}). Second, when $\gr(u) \subseteq
+of $v$ (Proposition~\ref{focus:ground}(3)). Second, when $\gr(u) \subseteq
 \gr(v)$, the ground weights agree on those pairs exactly when
 \begin{leftdisplay}
 N(u + v_\infty) = N(v),
@@ -661,37 +660,53 @@ value of the circuit in all, and Lemma~\ref{auto:lem:reset} gives $\mval =
 
 The scalar depends on the weights only through their sums over rules with
 the same arguments. Since a programme may repeat a rule, one weight then
-suffices for the lower bounds at ranks $0$ and $1$.
+suffices for the lower bounds at ranks $0$ and $1$; and a rule split into
+two steps through fresh symbols gives one weight with no rule repeated.
 
 \begin{proposition}[One weight]\label{dec:one-weight}
-Let $P$ be a finite programme of rules, over the symbols of \compIII, with
-weights in $[0, \infty)$, and let $P'$ be obtained from $P$ by replacing a
-rule $E_i$ by two rules with the arguments of $E_i$ and weights $w', w''
-\ge 0$ with $w' + w'' = w_i$.
+Let $P$ be a finite programme of rules $E_i = [\sy a^-(t_i), \sy
+a^+(t'_i)]$, for $i \in J$, over the symbols of \compIII, with weights
+$w_i \in [0, \infty)$.
 \begin{enumerate}
-\item $P$ and $P'$ have the same scalar $\mval(z)$, as a power series, and
-  the rules of $P'$ are those of $P$.
+\item Let $P'$ be obtained from $P$ by replacing a rule $E_i$ by two rules
+  with the arguments of $E_i$ and weights $w', w'' \ge 0$ with $w' + w'' =
+  w_i$. Then $P$ and $P'$ have the same scalar $\mval(z)$, as a power
+  series, and the rules of $P'$ are those of $P$.
   \proofsitemlabel{dec:one-weight-1}
+\item Let every $4 w_i$ be an integer, let $\sy e$ and $\sy m_{i,k}$, for
+  $i \in J$ and $1 \le k \le 4 w_i$, be distinct symbols that do not occur
+  in $P$, and let $P''$ have, for each such $i$ and $k$, the two rules
+  \begin{leftdisplay}
+  &[\sy a^-(\sy e(t_i)),\ \sy a^+(\sy m_{i,k}(t_i))], \qquad
+    [\sy a^-(\sy m_{i,k}(t_i)),\ \sy a^+(\sy e(t'_i))],
+  \end{leftdisplay}
+  each of weight $1/2$. Then no rule of $P''$ is repeated, its rules are
+  balanced when those of $P$ are, $P''$ has the rank of $P$, and its
+  scalar is $\mval(z^2)$.
+  \proofsitemlabel{dec:one-weight-split}
 \item $\prob{Fin}_0$ and $\prob{GoI}_0$ are $\cc{PL}$-hard under logspace
   reductions, and $\prob{Fin}_1$ and $\prob{GoI}_1$ are $\cc{PosSLP}$-hard
   under polynomial-time many-one reductions, already on programmes all of
-  whose rules have the weight $1/2$.
+  whose rules have the weight $1/2$ and in which no rule is repeated.
   \proofsitemlabel{dec:one-weight-2}
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
 
-The proof is in Appendix~\ref{app:proofs-deciding}: the words of $P'$
-over a word of $P$ are solvable together with it and weigh what it weighs,
-and the reductions of the lower bounds use the weights $1/2$, $1$ and $2$
-only.
+The proof is in Appendix~\ref{app:proofs-deciding}. The words of $P'$
+over a word of $P$ are solvable together with it and weigh what it weighs.
+The words of $P''$ over a word of $P$ are solvable together with it, as
+the middle terms only rename variables; they are twice as long, and they
+weigh twice what it weighs, once for each of the two places in a step
+where they can start. The reductions of the lower bounds use the weights
+$1/2$, $1$ and $2$ only.
 
-The copies have the same input, so $P'$ is not deterministic, unlike the
-programmes of the lower bounds at ranks $2$ and $3$. Without repeated
-rules, it is open whether $\prob{Fin}_1$ is still $\cc{PosSLP}$-hard when
-all the rules share one weight; with the weight $1$ it is the complement
-of $\prob{Exist}_1$ (Fact~\ref{dec:reductions}(1)), so it lies in
-$\cc{P}$ (Theorem~\ref{thm:table}). $\cc{PosSLP}$ meets probabilistic
+Neither construction keeps determinism: the copies of a rule, and the
+first steps of the splits of a rule, share their input, unlike the rules
+of the programmes of the lower bounds at ranks $2$ and $3$. With the
+weight $1$ in place of $1/2$, $\prob{Fin}_1$ is the complement of
+$\prob{Exist}_1$ (Fact~\ref{dec:reductions}(1)), so it lies in $\cc{P}$
+(Theorem~\ref{thm:table}). $\cc{PosSLP}$ meets probabilistic
 programs elsewhere: Etessami and Yannakakis reduce it to deciding the
 termination probabilities of hierarchical recursive Markov chains with one
 exit, whose calls cannot recurse
@@ -712,7 +727,7 @@ the largest height and $m$ the largest size of an argument of its rules
 ($h := 0$ and $m := 1$ if it has none), and $K_2$ the set of the terms of
 the set $K$ of Lemma~\ref{lem:truncation} with at most
 \begin{leftdisplay}
-(1 + m)(h + 1)^2 + m
+(1 + m)\, \frac{h(h + 1)}{2} + m
 \end{leftdisplay}
 nodes. Each rule acts on $K_2$ as a partial function, defined where its
 output lies in $K_2$. Then a word is solvable exactly when it has a closed
@@ -720,7 +735,7 @@ walk in $K_2$. The elements of $K_2$ have codes of polynomially many bits,
 on which membership in $K_2$ and the rules are computed in polynomial
 time.
 \end{lemma}
-% status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded (closed walks in K), TranscendentalSyntax.ProtectedFork.prune_step and TranscendentalSyntax.ProtectedFork.prune_no_incomparable (the pruning steps), at main 603d9447; by hand: the bound (1 + m)(h + 1)^2 + m, sharper than the (1 + 2m)(h + 1)^2 + m of TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, and the assembly for ground walks, proof in the paper
+% status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded (closed walks in K), TranscendentalSyntax.ProtectedFork.prune_step and TranscendentalSyntax.ProtectedFork.prune_no_incomparable (the pruning steps), at main 603d9447; by hand: the bound (1 + m)h(h + 1)/2 + m of Lemma Pruning(3), sharper than the (1 + 2m)(h + 1)^2 + m of TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, and the assembly for ground walks, proof in the paper
 % checked by computation: checks/deciding/check_h4_pruning.py and ts660_s24.py (Appendix app:checks)
 
 Pruning at the size $m$ puts $\nil$ in place of the subterms at the
@@ -728,9 +743,8 @@ outermost protected forks of a term (Section~\ref{comp:pruning}). It maps
 each step of a rule to a step of the same rule, so it maps a closed walk to
 a closed walk of the same word, and it leaves the forks of each term on one
 chain (Lemma~\ref{lem:pruning}). A term of height at most $h$ whose forks
-lie on one chain has at most $(h + 1)^2$ subterms of more than $m$ nodes,
-and every other node lies in one of at most $(h + 1)^2 + 1$ subterms of at
-most $m$ nodes that hang from them; this gives the bound. The proof is in
+lie on one chain has at most the number of nodes of the bound
+(Lemma~\ref{lem:pruning}(3)). The proof is in
 Appendix~\ref{app:proofs-deciding}.
 
 The set $K$ of Lemma~\ref{lem:truncation} is the computation space of
@@ -859,11 +873,13 @@ rank at most $2$ have polynomial size
 (Theorem~\ref{thm:polynomial-residuals}), and exponential space in general,
 since they have height at most $h$. The lower bounds reuse the
 constructions of the previous subsections, on a hidden symbol $\sy{run}$,
-entered once from a public symbol instead of restarted by a cycle. At each
-tag the rules differ only at places that are explicit in the terms that a
-path builds from its entry, and where such a term has a variable at a
-place that a rule reads, the tag has a single rule; so the path is unique,
-and its residual keeps the variables that no rule reads. A machine that
+entered once from a public symbol instead of restarted by a cycle. At rank
+$1$ the paths are the evaluations of the output gate of a circuit, which
+may be several, and they all have one residual. At ranks $2$ and $3$, at
+each tag the rules differ only at places that are explicit in the terms
+that a path builds from its entry, and where such a term has a variable at
+a place that a rule reads, the tag has a single rule; so the path is
+unique. In each case the residual keeps the variables that no rule reads. A machine that
 accepts restores its tape and transmits the two rests of its lists, which
 it never reads, or, at rank $3$, scans depth first, like the scanner of
 Theorem~\ref{thm:scanner}, a payload with $2^D$ leaves that it never
