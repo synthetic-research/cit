@@ -384,7 +384,7 @@ which gives (b) by Lemma~\ref{frag:lem-paths}, or it forces labels at sites
 of unbounded depth, which gives a run from the stack $\frempty$ to longer
 and longer stacks, and so (a), as the length of the stack changes by at
 most one at each transition. The address automaton is a pushdown system
-with $2\size{P}$ control states and the stack alphabet $\{0, 1\}$, and (a)
+with $2\size{P}$ control states and the stack alphabet $\{1, 2\}$, and (a)
 and (b) ask whether a given situation reaches a regular set of
 situations. The set of the situations that reach a regular set is
 regular, and an automaton for it is computed in time polynomial in the
@@ -721,7 +721,7 @@ a matching and $k \ge 0$. Its \emph{$k$-graph} has the vertices $(\xi,
 and edges joining $(\xi_1, \omega)$ and $(\xi_2, \omega)$ for the
 arguments $\xi_1, \xi_2$ of the occurrences of each link, and $(\xi',
 \omega)$ and $(\xi, \iota\omega)$ for each pair node $\xi$ with the child
-$\xi'$ on the side $\iota \in \{0, 1\}$, when $\omega$ has length less than
+$\xi'$ on the side $\iota \in \{1, 2\}$, when $\omega$ has length less than
 $k$. Under a ground unifier the vertex $(\xi, \omega)$ has the value
 $\xi[\theta]|_\omega$, when it exists, and along every edge the values of
 the two ends both exist or both do not, and are equal.
@@ -901,7 +901,7 @@ have the same leaves, variables and symbols, counted with multiplicity.
 There, numbering the leaves consistently across the positions of an index
 makes each turn from one position to another a bijection between the leaf
 addresses of two binary trees, that is, an element of Thompson's group
-$V$, acting on infinite binary words by replacing prefixes; a walk through
+$V$, acting on infinite words over $\{1, 2\}$ by replacing prefixes; a walk through
 turns and links gives a product in $V$. If every matching whose graph is
 a cycle is solvable, the product $g$ along a closed walk is realised by a
 solvable matching, and it carries the leaf addresses of the value at the
@@ -912,7 +912,7 @@ joined both ways, form a group: the inverse of an element of finite order
 is one of its powers. This group is finitely generated, by one element
 for each turn and link of the part, and its elements have finite order.
 R\"over proved that the groups $G_{n,r}$ are torsion locally finite
-\cite[Theorem~3]{Rover1999}, and $V$ is $G_{2,1}$
+\cite[Theorem~3, p.~310]{Rover1999}, and $V$ is $G_{2,1}$
 \cite[p.~284]{Rover1999}; so this group is finite, and the products along
 all walks lie in a finite set. This is the finiteness that the proof of
 row 9 obtains directly, from address pumping; that proof does not use
@@ -948,7 +948,7 @@ general unifiers turns its other links into links between decorations,
 which keep the positions of their exposed occurrences, and a unifier of
 the original equations is a unifier of the components followed by one of
 the decorated equations. So $P$ satisfies (H) exactly when every matching
-of the decorations for the external pairs is solvable. If the exposed
+of the decorations for the outer pairs is solvable. If the exposed
 arguments of the decorations are linear, row 4 for this partner set
 decides it, and a unifier within height $2\size{P^{\mathrm{dec}}}$ of the
 decorated equations, where $P^{\mathrm{dec}}$ is the programme of the
@@ -969,7 +969,7 @@ so these values determine the decorations of one or two exposed
 occurrences up to renaming, which are finitely many, and whether they are
 linear. Let $P^{\mathrm{dec}}$ be the programme of these decorations, for
 the partner set of the pairs of exposed occurrences whose original
-positions are external partners. If two of its decorations are linked by
+positions are outer partners. If two of its decorations are linked by
 such a pair whose arguments are not unifiable, the two components, joined
 by that link, form a matching of $P$ that is not solvable; row 4 for this
 partner set finds this as a clash. Each matching of $P^{\mathrm{dec}}$
@@ -978,7 +978,7 @@ implies (H) for $P^{\mathrm{dec}}$.
 
 Conversely, let (H) hold for $P^{\mathrm{dec}}$, and let $\Gamma$ be a
 tree matching of $P$. Solve its components; their exposed arguments are
-linear, and the decorations with their external links form a finite set
+linear, and the decorations with their outer links form a finite set
 of instances with links, to which the proofs of
 Lemmas~\ref{frag:lem-forced} and~\ref{frag:lem-paths} apply. A path of
 its site graph that joins a labelled site to another site alternates
@@ -1020,23 +1020,23 @@ by row 8, and so $\UH$.
 % ---------------------------------------------------------------------------
 
 \begin{proof}[Proof of Theorem~\ref{frag:thm-limits}(1)]
-Given pairs $(\omega_i, \omega'_i)$ of nonempty binary words, $i = 1,
+Given pairs $(\omega_i, \omega'_i)$ of nonempty words over $\{1, 2\}$, $i = 1,
 \dots, m$, let $P$ be the programme on $\{\sy a\}$ with the start
 $E_\mathrm s := [\sy a^+((y, y))]$, the tiles $E^-_{\frcode{\omega_i},
-\frcode{\omega'_i}}$ and the end $E_\mathrm e := [\sy a^-((\kappa_1(\sy c),
-\kappa_1(\sy d)))]$, for symbols $\sy c \ne \sy d$. The positive occurrence
+\frcode{\omega'_i}}$ and the end $E_\mathrm e := [\sy a^-((\kappa_2(\sy c),
+\kappa_2(\sy d)))]$, for symbols $\sy c \ne \sy d$. The positive occurrence
 of the start is a partner of the negative occurrence of every tile, as two
 contexts on fresh variables have a common instance; the positive
 occurrence $(y, y')$ of a tile is a partner of every negative occurrence;
 and the start is not a partner of the end, which asks for $\sy c = \sy d$
-at the address $1$. Each instance has at most one positive and one
+at the address $2$. Each instance has at most one positive and one
 negative occurrence, so the connected matchings are single instances,
 paths of tiles that may begin at the start and end at the end, and cycles
 of tiles.
 
 A path from the start through the tiles $i_1, \dots, i_n$ to the end asks,
 by Lemma~\ref{frag:lem-codings}(4) and (1), for
-$\kappa_{\frcode{\upsilon}1}(\sy c) \eqd \kappa_{\frcode{\upsilon'}1}(\sy
+$\kappa_{\frcode{\upsilon}2}(\sy c) \eqd \kappa_{\frcode{\upsilon'}2}(\sy
 d)$, with $\upsilon := \omega_{i_1} \cdots \omega_{i_n}$ and $\upsilon' :=
 \omega'_{i_1} \cdots \omega'_{i_n}$, and its other variables are then
 determined or free; by Lemma~\ref{frag:lem-codings}(2) and (3) it is
@@ -1057,14 +1057,14 @@ tile violates (H), by Lemma~\ref{frag:lem-codings}(5).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{frag:thm-limits}(2)]
-Take the start $[\sy a^+((\kappa_1((y, y)), \kappa_1(y)))]$, the tiles
+Take the start $[\sy a^+((\kappa_2((y, y)), \kappa_2(y)))]$, the tiles
 $E^+_{\frcode{\omega_i}, \frcode{\omega'_i}}$ and the end $[\sy a^-((y,
 y))]$, without symbols in the arguments. The partners and the connected
 matchings are as in (1); the start is not a partner of the end, which
-would ask for $(y, y) = y$ at the address $1$. A path from the start
+would ask for $(y, y) = y$ at the address $2$. A path from the start
 through the tiles $i_1, \dots, i_n$ to the end asks, by
-Lemma~\ref{frag:lem-codings}(4), for $\kappa_{\frcode{\upsilon}1}((y, y))
-\eqd \kappa_{\frcode{\upsilon'}1}(y)$, now with $\upsilon := \omega_{i_n}
+Lemma~\ref{frag:lem-codings}(4), for $\kappa_{\frcode{\upsilon}2}((y, y))
+\eqd \kappa_{\frcode{\upsilon'}2}(y)$, now with $\upsilon := \omega_{i_n}
 \cdots \omega_{i_1}$ and $\upsilon' := \omega'_{i_n} \cdots
 \omega'_{i_1}$; it is not solvable exactly when $\upsilon = \upsilon'$,
 which asks for $(y, y) = y$, and the reversed sequence of indices is then
@@ -1078,10 +1078,10 @@ Every matching has the rational unifier $t_\infty$.
 
 \begin{proof}[Proof of Theorem~\ref{frag:thm-limits}(3)]
 Take the programme of the four indices $E_\mathrm s := [\sy a^+((y, y))]$,
-$E_0 := E_1 := [\sy a^-((y, y)), \sy a^+((y, y))]$ and $E_\mathrm e := [\sy
+$E_1 := E_2 := [\sy a^-((y, y)), \sy a^+((y, y))]$ and $E_\mathrm e := [\sy
 a^-((y, y))]$; every positive occurrence is a partner of every negative
-one, and $\nil$ for every variable gives $\Hd{1}$. For binary words
-$\upsilon$ and $\upsilon'$, consider the route that goes from the start
+one, and $\nil$ for every variable gives $\Hd{1}$. For words
+$\upsilon$ and $\upsilon'$ over $\{1, 2\}$, consider the route that goes from the start
 along instances of $E_{\upsilon_1}, \dots, E_{\upsilon_n}$ to the end, and
 returns along $E_{\upsilon'_1}, \dots, E_{\upsilon'_{n'}}$ to the start, by
 the opposite occurrences. The end has one occurrence, so folding
@@ -1093,7 +1093,7 @@ repeat the first. So the routes of three passes that folding accepts,
 restricted to a regular set and relabelled, give $\{A^n B^n C^n \mid n \ge
 0\}$, which is not context-free; so neither are the routes that folding
 accepts. Given two context-free languages $\mathcal{L}_1, \mathcal{L}_2$
-over $\{0, 1\}$, the routes of two passes with $\upsilon \in
+over $\{1, 2\}$, the routes of two passes with $\upsilon \in
 \mathcal{L}_1$ and $\upsilon'$ the reverse of a word of $\mathcal{L}_2$
 form a context-free set, which contains a route that folding accepts
 exactly when $\mathcal{L}_1 \cap \mathcal{L}_2$ is not empty; this is

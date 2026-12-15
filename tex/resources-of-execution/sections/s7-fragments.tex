@@ -3,7 +3,7 @@
 \providecommand{\Hd}[1]{\mathrm{H}_{#1}}  % (H) with solutions of height at most #1
 \providecommand{\UH}{\mathrm{UH}}         % uniform height: H_d for some d
 \providecommand{\frempty}{\Lambda}             % the empty word
-\providecommand{\frcode}[1]{\underline{#1}}    % the code of a binary word
+\providecommand{\frcode}[1]{\underline{#1}}    % the code of an address
 \providecommand{\frdown}{\mathord{\downarrow}} % a descending state
 \providecommand{\frup}{\mathord{\uparrow}}     % an ascending state
 
@@ -171,7 +171,7 @@ precisely, if a matching has a clash, some tree matching has a clash; and
 if the cell graph of a matching has a cycle, so does that of some connected
 matching of cycle rank at most $1$.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_cover.py
 
 Trees alone do not suffice. In $[\sy a^-(y), \sy a^+((y, y'))]$ on $\{\sy
 a\}$, a tree matching is a path of instances, each linked from its second
@@ -203,7 +203,7 @@ Let $d \ge 0$.
   \textup{(H)} implies $\UH$ for all of them.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_uniform_height_H.py
 
 A walk of $d + 1$ edges in a cell graph is derived along a walk in the
 graph of the matching, and copying along that walk keeps it, as no closed
@@ -226,24 +226,25 @@ it can, and their proofs rest on four mechanisms.
 % ---------------------------------------------------------------------------
 
 Where does the height of a solution come from? In the counter, follow the
-argument $\sy s(y) = (\sy s, y)$ down to its variable, at address $1$, then
+argument $\sy s(y) = (\sy s, y)$ down to its variable, at address $2$, then
 the same variable at the occurrence of $\sy a^-(y)$, and from there a link
 to a partner: each round trip goes one level deeper into the solution. An
 automaton can follow subterms in this way, with the address below its
 current place kept on a stack.
 
-An \emph{address} is a word over $\{0, 1\}$, and $\frempty$ is the empty
-word; the subterm of a term $t$ at the address $\omega$ is $t|_\omega$,
-with $t|_{\frempty} := t$ and $(t_0, t_1)|_{\iota \omega} := t_\iota|_\omega$,
-for $\iota \in \{0, 1\}$, when it exists. A \emph{place} is a pair $(r, \omega)$ of a position $r$ on $R$ and
-an address $\omega$ at which $t_r|_\omega$ exists; so there are $\size{P}$
-places.
+As in Section~\ref{sec:composition}, an \emph{address} is a word over
+$\{1, 2\}$, and $\frempty$ is the empty word; the subterm of a term $t$
+at the address $\omega$ is $t|_\omega$, with $t|_{\frempty} := t$ and
+$(t_1, t_2)|_{\iota \omega} := t_\iota|_\omega$, for $\iota \in \{1, 2\}$,
+when it exists. A \emph{place} is a pair $(r, \omega)$ of a position $r$
+on $R$ and an address $\omega$ at which $t_r|_\omega$ exists; so there are
+$\size{P}$ places.
 
 \begin{definition}[Address automaton]\label{frag:def-automaton}
 The \emph{address automaton} of $P$ on $R$ has the $2\size{P}$
 \emph{states} $(r, \omega, \frdown)$ and $(r, \omega, \frup)$, for the places
 $(r, \omega)$. A \emph{situation} is a state with an address, its
-\emph{stack}. The \emph{transitions} are, for $\iota \in \{0, 1\}$:
+\emph{stack}. The \emph{transitions} are, for $\iota \in \{1, 2\}$:
 \begin{leftdisplay}
 &\text{descent:} && ((r, \omega, \frdown), \iota\omega') \to ((r, \omega
   \iota, \frdown), \omega'),\\
@@ -276,10 +277,10 @@ $t_r^\gamma[\theta]|_{\omega\omega'}$, when it exists. In the counter, let
 $r_2$ and $r_3$ be the positions of $\sy a^-(y)$ and $\sy a^+(\sy s(y))$.
 The run
 \begin{leftdisplay}
-((r_2, \frempty, \frdown), \frempty) \to ((r_3, 1, \frup), \frempty) \to ((r_3,
-  \frempty, \frup), 1) \to ((r_2, \frempty, \frdown), 1)
+((r_2, \frempty, \frdown), \frempty) \to ((r_3, 2, \frup), \frempty) \to ((r_3,
+  \frempty, \frup), 2) \to ((r_2, \frempty, \frdown), 2)
 \end{leftdisplay}
-switches, ascends and crosses: it is closed and pushes $1$, and the
+switches, ascends and crosses: it is closed and pushes $2$, and the
 matching that realises it is the loop of \PaperIII, Example ``A
 counter'', which is not solvable.
 
@@ -372,9 +373,9 @@ P := [\sy a^+((y, y))] + [\sy a^-((\sy c, y))] + [\sy a^-((y, \sy d))]
 \end{leftdisplay}
 on $\{\sy a\}$. Each instance has one literal, so each link stands alone,
 and every matching is solvable. Yet the address automaton has a run from
-the symbol $\sy c$ to the symbol $\sy d$: from $\sy c$ at address $0$ of the
-second argument, across a link to the first, down to $y$ at address $0$,
-by an internal switch to $y$ at address $1$, and across a link to the
+the symbol $\sy c$ to the symbol $\sy d$: from $\sy c$ at address $1$ of the
+second argument, across a link to the first, down to $y$ at address $1$,
+by an internal switch to $y$ at address $2$, and across a link to the
 third argument, down to $\sy d$ (Figure~\ref{frag:fig-folding}). The
 run leaves the instance of the first clause through the occurrence by which
 it entered, and in a matching that occurrence has one link only.
@@ -391,7 +392,7 @@ it entered, and in a matching that occurrence has one link only.
     {$y \eqd \sy d$} (r.west);
   \draw[ts arrow, densely dashed] (m.south west) to[out=-60, in=-120,
     looseness=1.4] node[below, ts label] {internal switch, from address
-    $0$ to $1$} (m.south east);
+    $1$ to $2$} (m.south east);
 \end{tikzpicture}
 \caption{The run of the address automaton from $\sy c$ to $\sy d$. Its two
 crossings would need two links at the one occurrence of $\sy a^+((y,
@@ -425,7 +426,7 @@ accepts exactly when such a matching exists, and then the final blocks,
 one instance each, with one link for each pair of ports that a crossing
 joins, form one. It runs in time polynomial in the length of the route.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_folding.py
 
 \begin{proof}
 Let $\Gamma$ realise the route and give the visits of each block one
@@ -469,8 +470,8 @@ proof (Appendix~\ref{frag:app-forced})
 rests on a lemma that builds a solution from the labels that the runs
 force. In Example~\ref{frag:ex-growth}, the run from an instance of $E_1$
 at address $\omega$, across to the first occurrence of $E_2$, by an external
-switch to address $0\omega$ of the second, across to another instance of
-$E_1$, and by an internal switch to address $1\omega$, gains the prefix $1$
+switch to address $1\omega$ of the second, across to another instance of
+$E_1$, and by an internal switch to address $2\omega$, gains the prefix $2$
 at the clause $E_1$. It is no certificate: closing it would link one
 occurrence of $E_1$ to both occurrences of $E_2$, and folding rejects.
 
@@ -630,14 +631,14 @@ from a pair to its child.
 
 Can a programme compare two words? Two arguments can carry two words, one
 on each side of a pair, and a chain of instances can lengthen them, each
-instance wrapping or unwrapping the two sides it receives. For a binary
-word $\omega$ and a term $t$, let $\kappa_\omega(t)$ be $t$ placed at the
+instance wrapping or unwrapping the two sides it receives. For an address
+$\omega$ and a term $t$, let $\kappa_\omega(t)$ be $t$ placed at the
 address $\omega$ among fresh variables:
 \begin{leftdisplay}
-&\kappa_{\frempty}(t) := t, && \kappa_{0\omega}(t) := (\kappa_\omega(t), y),
-  && \kappa_{1\omega}(t) := (y, \kappa_\omega(t)),
+&\kappa_{\frempty}(t) := t, && \kappa_{1\omega}(t) := (\kappa_\omega(t), y),
+  && \kappa_{2\omega}(t) := (y, \kappa_\omega(t)),
 \end{leftdisplay}
-with a new variable $y$ at each letter. For nonempty binary words $\omega$
+with a new variable $y$ at each letter. For nonempty addresses $\omega$
 and $\omega'$, the two \emph{tiles} on $\{\sy a\}$ are
 \begin{leftdisplay}
 &E^+_{\omega, \omega'} := [\sy a^-((y, y')), \sy a^+((\kappa_\omega(y),
@@ -645,11 +646,11 @@ and $\omega'$, the two \emph{tiles} on $\{\sy a\}$ are
 &E^-_{\omega, \omega'} := [\sy a^-((\kappa_\omega(y), \kappa_{\omega'}(y'))),
   \sy a^+((y, y'))],
 \end{leftdisplay}
-and the \emph{code} $\frcode{\omega}$ of a binary word replaces each letter,
-$0$ by $00$ and $1$ by $01$.
+and the \emph{code} $\frcode{\omega}$ of an address replaces each letter,
+$1$ by $11$ and $2$ by $12$.
 
 \begin{lemma}[Codings]\label{frag:lem-codings}
-Let $\omega$ and $\omega'$ be binary words, and $t$ and $t'$ terms without
+Let $\omega$ and $\omega'$ be addresses, and $t$ and $t'$ terms without
 the fresh variables of the contexts.
 \begin{enumerate}
 \item $\kappa_\omega(\kappa_{\omega'}(t)) = \kappa_{\omega\omega'}(t)$, up to
@@ -658,8 +659,8 @@ the fresh variables of the contexts.
   $\kappa_\omega(t) \eqd \kappa_{\omega'}(t')$ is solvable. If $\omega =
   \omega'$, it is solvable exactly when $t \eqd t'$ is. If $\omega' =
   \omega\zeta$, it is solvable exactly when $t \eqd \kappa_\zeta(t')$ is.
-\item If $\omega \ne \omega'$, neither of $\frcode{\omega}1$ and
-  $\frcode{\omega'}1$ is a prefix of the other.
+\item If $\omega \ne \omega'$, neither of $\frcode{\omega}2$ and
+  $\frcode{\omega'}2$ is a prefix of the other.
 \item Along a path of instances of tiles $E^\pm_{\omega_1, \omega'_1},
   \dots, E^\pm_{\omega_n, \omega'_n}$, all with the sign $+$ or all with
   the sign $-$, each linked from its positive occurrence to the negative
@@ -685,9 +686,9 @@ fresh variables, it is an instance of both sides. Otherwise decompose
 along the common prefix: the fresh variables on the two sides are
 different, so the equations between them are solved by sending one to the
 other, and what remains is $t \eqd t'$, or $t \eqd \kappa_\zeta(t')$. (3)
-The code reads in blocks of two letters that begin with $0$, so if
-$\frcode{\omega}1$ were a proper prefix of $\frcode{\omega'}1$, then $1$ would
-stand where $\frcode{\omega'}$ has a block beginning with $0$; and equal
+The code reads in blocks of two letters that begin with $1$, so if
+$\frcode{\omega}2$ were a proper prefix of $\frcode{\omega'}2$, then $2$ would
+stand where $\frcode{\omega'}$ has a block beginning with $1$; and equal
 codes have equal words. (4) With the sign $+$, the link from the $i$-th
 instance to the next asks for $(y_{i+1}, y'_{i+1}) \eqd
 (\kappa_{\omega_i}(y_i), \kappa_{\omega'_i}(y'_i))$, which determines the
@@ -700,7 +701,7 @@ $y$ properly, as $\omega$ is not empty; the two positions are partners, as
 the equation renamed apart is solvable.
 \end{proof}
 
-By (2) and (3), two coded words followed by $1$ meet exactly where they are
+By (2) and (3), two coded words followed by $2$ meet exactly where they are
 equal; this is how the programmes of Theorem~\ref{frag:thm-limits} compare
 the two sides of an instance of Post's correspondence problem. By (5), each
 of them violates (H): the codings decide nothing about (H) itself.
@@ -770,7 +771,7 @@ in the size of $P$. Whether $P$ lies in one of the rows $1$ to $7$ and $9$
 is decidable, and so is whether it is stable after $k$ rounds, for each
 given $k$.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py
 
 The proofs are in Appendix~\ref{app:proofs-fragments}, row by row. In row
 1, the equations of a matching join variables and ground terms, and (H)
@@ -826,25 +827,25 @@ Proposition~\ref{frag:prop-fixed-height} and the linear row of
 Theorem~\ref{thm:fragments} hold for partner sets, with the same proofs,
 which only follow links that are allowed.
 
-Split the partner relation into an \emph{internal} partner set
-$\mathcal{I}$ and the \emph{external} rest. The internal links of a matching form
+Split the partner relation into an \emph{inner} partner set $\mathcal{I}$
+and the \emph{outer} rest. The inner links of a matching form
 \emph{components}; the \emph{exposed} occurrences of a component are its
-occurrences without an internal link whose position has an external
-partner. Solving the internal equations of a component by a most general
+occurrences without an inner link whose position has an outer partner.
+Solving the inner equations of a component by a most general
 unifier, and applying it to the exposed arguments, gives a
 \emph{decoration}, a clause whose occurrences keep their original
 positions; two exposed occurrences of decorations may be linked when their
-original positions are external partners.
+original positions are outer partners.
 
 \begin{proposition}[Contraction]\label{frag:prop-contraction}
-Let $\mathcal{I}$ be an internal partner set.
+Let $\mathcal{I}$ be an inner partner set.
 \begin{enumerate}
 \item Whether the components of the matchings of $P$ have bounded size is
   decidable. If they do, then either a component, or a link between the
   exposed occurrences of two components, is not solvable, and $P$ violates
   \textup{(H)} on $R$; or $P$ satisfies \textup{(H)} on $R$ exactly when
   the programme of the decorations of the finitely many components does,
-  for the external pairs. If moreover the exposed arguments of the
+  for the outer pairs. If moreover the exposed arguments of the
   decorations are linear, then (H) is decidable, and $P$ satisfies it
   exactly when it satisfies $\Hd{d}$, for a $d$ computed from $P$.
 \item Let $P$ satisfy $\Hd{d}$ for $\mathcal{I}$, and let the exposed
@@ -855,7 +856,7 @@ Let $\mathcal{I}$ be an internal partner set.
   tree components with one or two exposed occurrences.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_gadgets.py, check_H_marked.py
 
 Part (1) applies when the components are bounded, which a graph test on
 the positions decides; part (2) allows unbounded components, and keeps of
@@ -863,7 +864,7 @@ each only what one or two of its exposed occurrences can see, a finite
 set of decorations under $\Hd{d}$ for $\mathcal{I}$. Neither needs the
 whole of $P$ to be linear: in $[\sy a^-((y, y)), \sy a^+((y, y))]$, a link
 outside $\mathcal{I}$ would expose a nonlinear argument, so every link
-must be internal, and then the components are chains and cycles of any
+must be inner, and then the components are chains and cycles of any
 length, which (2) handles. Proposition~\ref{frag:prop-certificates} gives
 a third reduction, of failures to finite certificates, and the rounds give
 a fourth.
@@ -899,7 +900,7 @@ matching has a \emph{rational unifier} when some substitution by rational
 terms solves it. By Lemma~\ref{frag:lem-cells} and its proof, read with
 rational values, a matching has a rational unifier exactly when it has no
 clash. Post's correspondence problem asks, for a finite list of pairs
-$(\omega_i, \omega'_i)$ of nonempty binary words, whether $\omega_{i_1}
+$(\omega_i, \omega'_i)$ of nonempty words over $\{1, 2\}$, whether $\omega_{i_1}
 \cdots \omega_{i_n} = \omega'_{i_1} \cdots \omega'_{i_n}$ for some $n \ge
 1$ and indices $i_1, \dots, i_n$; it is undecidable \cite{Post1946}, in
 the form stated by \cite[Theorem~3.1]{Finkel2011}. Its \emph{infinite}
@@ -935,19 +936,19 @@ concerns a variant of \textup{(H)}, not \textup{(H)} itself.
   \textup{(H)}.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_pcp.py, check_H_occurs_pcp.py, check_H_trace_languages.py, check_H_stabilization.py
 
 The reductions of (1), (2) and (4) use tiles
 (Lemma~\ref{frag:lem-codings}), one for each pair of words. For (1), the
 tiles $E^-$ of the coded words lie between a start $[\sy a^+((y, y))]$ and
-an end $[\sy a^-((\kappa_1(\sy c), \kappa_1(\sy d)))]$ with $\sy c \ne \sy
-d$; a path from the start to the end asks for $\kappa_{\frcode{\upsilon}1}(\sy
-c) \eqd \kappa_{\frcode{\upsilon'}1}(\sy d)$, where $\upsilon$ and
+an end $[\sy a^-((\kappa_2(\sy c), \kappa_2(\sy d)))]$ with $\sy c \ne \sy
+d$; a path from the start to the end asks for $\kappa_{\frcode{\upsilon}2}(\sy
+c) \eqd \kappa_{\frcode{\upsilon'}2}(\sy d)$, where $\upsilon$ and
 $\upsilon'$ are the words that its tiles spell, a clash exactly when they
 are equal, and every matching of tiles alone has the rational unifier that
 sends every variable to the term $t_\infty = (t_\infty, t_\infty)$. For
-(2), the tiles $E^+$ of the coded words, a start $[\sy a^+((\kappa_1((y,
-y)), \kappa_1(y)))]$ and the end $[\sy a^-((y, y))]$ turn the same
+(2), the tiles $E^+$ of the coded words, a start $[\sy a^+((\kappa_2((y,
+y)), \kappa_2(y)))]$ and the end $[\sy a^-((y, y))]$ turn the same
 comparison into $(y, y) \eqd y$, a failure of the occurs check. For (4),
 the tiles $E^+$ of the plain words and the end $[\sy a^-((y, y))]$, without
 a start: a path of tiles that ends at the end first becomes stable after
@@ -969,8 +970,10 @@ Proposition~\ref{frag:prop-fixed-height} a proof would decide (H) for every
 finite programme, and by Theorem~\ref{frag:thm-limits}(4) it would have to
 use that the matchings of cycle rank $1$ are solvable, since the solvable
 tree matchings and the rational unifiers do not bound the rounds. The other
-is the reach of the mechanisms: two cases lie outside every fragment, a
-partner unifier that binds a variable to a term with several variables,
-and arguments of one index with different sets of variables. The next
-section turns from programmes to types, and counts the tests that a type
-needs.
+is the reach of the mechanisms. Marked contexts handle partner unifiers
+that bind variables to ground terms or to terms with all their leaves on
+one variable (row 7), and reading the arguments of an index off one
+another handles indices whose arguments have the same variables (row 9);
+unifiers that bind a variable to a term with
+several variables, and arguments of one index with different sets of
+variables, are beyond these proofs.
