@@ -686,3 +686,80 @@ m'} \zeta_{f^-(t),l}^{m^- - m'}$; the operators of different pairs $((f,
 t), l)$ commute. Finally $\cp_{B,R}$ keeps the residuals with no required
 occurrence.
 \end{proof}
+
+\paragraph{Why count up to unification.}
+
+\begin{proof}[Proof of Proposition~\ref{coefficients:after-stage}]
+Both $(X^\gr)_A$ and $(X_A)^\gr$ have the obligations $\ob(X)$. Through
+the isomorphism of Theorem~\ref{thm:grounding}(1), $\int\varepsilon$
+sends an object to one with the same list, and a morphism to one with the
+same bijection of positions (proof of Theorem~\ref{thm:grounding}(4)).
+
+(1) Send an interaction over $(X^\gr)_A$ to the interaction over
+$(X_A)^\gr$ with the same instances and links and the images of its
+objects, and an isomorphism $(\phi, g)$ to $(\phi, (\int\varepsilon)(g))$,
+which has the same occurrence map. As the lists, the obligations and the
+occurrence maps are the same, the two interactions have the same values,
+labels, equations and required occurrences, so one is accepted on $B$
+exactly when the other is, with the same residual, weight and degree; and
+this is a functor over $\Rcat$. Let $\Delta$ have the object $y_v$ at each
+instance $v$. By the same remark, the interactions over $(X^\gr)_A$ sent
+to $\Delta$ are those with the instances and links of $\Delta$ and an
+object in the fibre of $\int\varepsilon$ over $y_v$ at each $v$, all
+accepted: the fibre over $\Delta$ is the product of these fibres. An
+isomorphism $(\phi, g) \colon \Delta \to \Delta'$ lifts at such an
+interaction $\tilde\Delta$ to $(\phi, \tilde g)$, where $\tilde g_v$ is the
+lift of $g_v$ at the object of $\tilde\Delta$ at $v$; it has the
+occurrence map of $(\phi, g)$, so it carries the links of $\tilde\Delta$
+onto those of its target, and it is the only lift. So the functor is a
+discrete fibration. By Theorem~\ref{thm:grounding}(4), with
+Proposition~\ref{prop:hidden}(1), (2) and~(4), the fibre of
+$\int\varepsilon$ over $y_v = (\delta_v, \nu_v)$ is in bijection with the
+maps from the hidden parameters $Y_v$ of $\delta_v$ to $\Herb$, and the lift
+of an isomorphism $g_v \colon \delta_v \to \delta_{\phi(v)}$ carries $a_v$
+to $a_v \circ \mu_{g_v}^{-1}$. So $\Aut\Delta$ acts on the product of the
+$\Herb^{Y_v}$ through the bijection $(v, y) \mapsto (\phi(v),
+\mu_{g_v}(y))$ of the coordinates.
+
+(2) Every fibre is nonempty, as $\Herb$ is, and the functor keeps degrees
+and residuals. Over $U$, the same holds with $U$ in place of $\Herb$, by
+Proposition~\ref{coefficients:finite-universe}(1). For a discrete fibration,
+the objects over the class of $\Delta$ form a groupoid equivalent to the
+action groupoid of $\Aut\Delta$ on the fibre over $\Delta$: their classes
+are the orbits, with the stabilisers as automorphism groups. By the
+orbit--stabiliser theorem their total weight is $w(\Delta)$ times
+$q^{h(\Delta)} / \lvert\Aut\Delta\rvert$. If $h(\Delta) = 0$ the fibre has
+one element. Otherwise the $q \geq 2$ constant maps lie in distinct orbits,
+since permuting the coordinates keeps a constant map.
+
+(3) The values of the list of $\delta$ in $X_A^+$ are those of
+$\res(\delta)$, with the variables $\Par_{\res}(\delta)$, and the hidden
+parameters of $\delta$; so their variables are $\Par(\delta)$. The map
+$p^+(h)$ is a morphism of $\Rcat$: on the old positions it is $\res(h)$,
+which renames by $\mu_h$ (Proposition~\ref{prop:hidden}(4)); on the new
+positions it carries the value $y$ to the value $\mu_h(y)$ at its image,
+with the same label $x_0$; so it renames all values by the one bijection
+$\mu_h$, and it is a functor since $\mu_{h'h} = \mu_{h'}\mu_h$. The new
+value $y$ is an instance of the label $x_0$, and the label $x_0$, a term,
+is complementary to nothing, so adding it to the obligations requires
+nothing new: $X_A^+$ is a programme. An object of $(X_A^+)^\gr$ is a pair
+$(\delta, \nu)$ with $\nu \colon \Par(\delta) \to \Herb$, and a morphism
+$h \colon (\delta, \nu) \to (\delta', \nu')$ is an isomorphism $h$ with
+$\nu \circ \mu_h^{-1} = \nu'$. By Proposition~\ref{prop:hidden}(1)
+and~(4), $(\delta, \nu) \mapsto (\delta, \theta_\delta \nu)$ and $h \mapsto
+h$ is an isomorphism onto $\int \Sol$, for the chosen principal unifiers
+$\theta_\delta$; composed with that of Theorem~\ref{thm:grounding}(1), it
+is an isomorphism $(X_A^+)^\gr \cong (X^\gr)_A$ that keeps weights and
+degrees. The list of $(\delta, \nu)$ is $\res(\delta)[\nu]$ followed by the
+new positions with the values $\nu(y)$, while that of its image is
+$\res(\delta)[\nu|_{\Par_{\res}(\delta)}]$
+(Theorem~\ref{thm:grounding}(3)), and the bijections of positions agree on
+the old positions. On $B$, a new position is never linked, as its label is
+complementary to nothing, nor required; so an interaction over
+$(X_A^+)^\gr$ and its image, with the same instances and links, have the
+same equations, the same required occurrences on $B$, since adding $x_0$
+to the obligations does not change $\Req_B$, and the same isomorphisms.
+The induced functor is therefore an isomorphism of the executions on $B$
+that keeps weights and degrees, and the residuals differ by the new
+positions, which stay unlinked.
+\end{proof}

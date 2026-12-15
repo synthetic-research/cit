@@ -1096,3 +1096,114 @@ counts the class and does not see its group; the series sees the order of
 the group and does not count the class.
 \end{example}
 
+% ---------------------------------------------------------------------------
+\subsection{Why count up to unification}\label{coefficients:why}
+% ---------------------------------------------------------------------------
+
+Grounding is the classical meaning of a clause with variables. Why should a
+coefficient count interactions up to unification rather than their ground
+instances? The results above give four answers.
+
+\emph{Symbolic counts are finite.} Over $\Herb$, every class with a hidden
+parameter has infinitely many ground classes, of infinite total weight
+(Corollary~\ref{cor:grounding-counts}), and truncating the ground terms
+gives no canonical finite replacement
+(Remark~\ref{coefficients:rem-truncations}). The symbolic counts are finite
+as soon as the programme is finite in each degree
+(Lemma~\ref{lem:valuation}(3)).
+
+\emph{They are universal.} Over a finite universe, the ground counts and
+weights of each degree are the polynomials $T_n(q)$ and $W_n(q)$ of
+Proposition~\ref{coefficients:finite-universe}(3), and the symbolic counts
+and weights are their values at $q = 1$. The execution, with the action of
+each class on its parameters, determines all these polynomials; the
+residual programme does not, even with the numbers of hidden parameters
+(Example~\ref{coefficients:ex-same-hid}). Conversely, no ground execution
+determines the symbolic counts.
+
+\begin{example}[One class or two]\label{coefficients:ex-one-or-two}
+Let $X_1 := [\sy a^+(x)] + [\sy a^-(y)]$ and $X_2 := [\sy a^+(\sy c)] +
+[\sy a^+(\sy e)] + [\sy a^-(\sy c)] + [\sy a^-(\sy e)]$, plain programmes
+under completeness on $\sy a$, over the finite universe $U := \{\sy c, \sy
+e\}$; both are flat. Each class on $\sy a$ links one positive clause to one
+negative clause, with the residual $\emptyconf$, the degree $2$ and no
+automorphism but the identity. $X_1$ has one such class, whose equation $x
+\eqd y$ leaves one hidden parameter; $X_2$ has two, since $\sy a^+(\sy c)$
+and $\sy a^-(\sy e)$ are not complementary. Over $U$, the class of $X_1$
+has the two ground classes $x = y = \sy c$ and $x = y = \sy e$, by
+Theorem~\ref{thm:grounding}(2), and $X_2$ is ground. So the executions on
+$\sy a$ of $X_1^{\gr,U}$ and $X_2^{\gr,U}$ both have two classes with the
+residual $\emptyconf$, the degree $2$, the weight $1$ and trivial groups,
+and they are equivalent over $\Rcat$ by an equivalence that keeps weights
+and degrees, while the symbolic executions have one class and two.
+\end{example}
+
+\emph{They compose exactly.} Executing in two stages is executing once:
+$(X_A)_B \simeq X_{A \cup B}$ over $\Rcat$, keeping weights and degrees
+(\compI, Theorem ``The staging theorem''; Section~\ref{sec:composition}).
+Grounding the first stage keeps the sets, and loses counts and weights by
+the hidden parameters of its classes, which can be carried along.
+
+\begin{proposition}[Grounding after a stage]\label{coefficients:after-stage}
+Let $X$ be a programme and $A$ and $B$ sets of symbols.
+\begin{enumerate}
+\item The functor $\int\varepsilon \colon (X^\gr)_A \to (X_A)^\gr$ of
+  Theorem~\ref{thm:grounding}(4), with $O = \ob(X)$, induces a functor
+  \begin{leftdisplay}
+  \Int_B\bigl((X^\gr)_A\bigr) \longrightarrow \Int_B\bigl((X_A)^\gr\bigr)
+  \end{leftdisplay}
+  that keeps the instances, the links and the residuals. It is a discrete
+  fibration over $\Rcat$ that keeps weights and degrees, and its fibre over
+  an interaction $\Delta$ with the object $(\delta_v, \nu_v)$ at each
+  instance $v$ is in bijection with $\Herb^{h(\Delta)}$, $h(\Delta) :=
+  \sum_v \hid(\delta_v)$, on which $\Aut\Delta$ acts by permuting the
+  coordinates.
+\item So both sides have the same pairs of degrees and residuals. If $X$
+  is flat, then over a finite universe $U$ with $q \geq 2$ elements the
+  classes over the class of $\Delta$ have the total weight $q^{h(\Delta)}
+  w(\Delta) / \lvert\Aut\Delta\rvert$, and there is more than one of them
+  exactly when $h(\Delta) \geq 1$.
+\item Choose a principal unifier for each object of $\Int_A(X)$, and let
+  $X_A^+$ be the programme $X_A$ with each list $\res(\delta)$ extended by
+  one new position for each hidden parameter $y$ of $\delta$, holding the
+  value $y$ and labelled by a variable $x_0$ fixed once for all, on which
+  an isomorphism $h$ acts by $\mu_h$, and with $x_0$ added to the
+  obligations. Then $(X_A^+)^\gr$ is isomorphic to $(X^\gr)_A$, by an
+  isomorphism that keeps weights and degrees and deletes the new positions
+  from the lists, and so are their executions on $B$, whose residuals
+  differ only by the new positions.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper; also computed for (2) and for (3)
+% with inert literals in place of the new positions (function-free
+% programmes, 60 trials)
+
+The fibre over $\Delta$ is the product of the fibres of $\int\varepsilon$ at
+its instances, since an interaction over $(X^\gr)_A$ with the instances and
+links of $\Delta$ is accepted exactly when $\Delta$ is: the two programmes
+have the same lists and obligations. In~(3) the new positions are never
+linked or required, as their label is a term, and the grounding of $X_A^+$
+records the values of the hidden parameters as values of positions, which
+isomorphisms permute by $\mu_h$ (Appendix~\ref{app:proofs-coefficients}).
+By~(3) and the staging theorem of~\compI, grounding the first stage with its
+hidden parameters and executing the result on $B$ gives the ground
+execution on $A \cup B$, up to the new positions of the residuals.
+
+\emph{The difference is exact.} The two pictures differ by the hidden
+parameters and the symmetries that permute them, and by nothing else: by
+Theorem~\ref{thm:grounding}(4) and Proposition~\ref{prop:hidden}(4), the
+functor $\int\varepsilon$ is a discrete fibration with the fibres
+$\Herb^{\hid}$, on which isomorphisms act by permuting the parameters.
+
+So a coefficient of the execution of a programme with finitely many
+clauses is a finite sum, computable from the clauses and their weights, but
+computing it is \#P-hard in general, and whether some coefficient is
+nonzero is undecidable, already with the weights $1$. A coefficient forgets the ground solutions that its residual
+does not show, and the number of classes behind it. The cycle index, which
+averages over each group instead of dividing by its order, recovers the
+counts through the characters, by the same three steps read with the
+plethystic exponential and logarithm; the groups themselves are not
+recovered. Section~\ref{sec:classical} turns to the cases in which
+unification does nothing: there, under completeness, the expectation is a
+Gaussian integral, and on edges execution gives a determinant and the
+execution formula of the geometry of interaction.
