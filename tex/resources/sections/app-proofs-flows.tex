@@ -1,4 +1,74 @@
 % Part A writes this file.
 \subsection{Proofs for Section~\ref{sec:flows}}\label{app:proofs-flows}
 
-To be written.
+\paragraph{Lemma~\ref{flows:overlay} (Overlay).}
+The proof builds one principal unifier by recursion on the two terms, reads
+the addresses off the recursion, and then passes to every principal
+unifier.
+
+\emph{Step 1 (the recursion).} Define the term $\mathrm{ov}(t, t')$ by
+recursion on $t$ and $t'$: it is $t'$ if $t$ is a variable; $t$ if $t'$ is
+a variable and $t$ is not; $t$ if both are the same symbol; and
+\begin{leftdisplay}
+&\mathrm{ov}(t, t') := (\mathrm{ov}(t_1, t'_1),\ \mathrm{ov}(t_2, t'_2))
+  && \text{if } t = (t_1, t_2) \text{ and } t' = (t'_1, t'_2).
+\end{leftdisplay}
+A substitution sends a symbol to itself and a pair to a pair, and it
+unifies two pairs exactly when it unifies their first components and their
+second components. So a unifier of $t \eqd t'$ unifies the two terms at
+every step of the recursion, and the recursion never meets a symbol
+against a pair, nor two different symbols: $\mathrm{ov}(t, t')$ is
+defined. Each component equation again has linear terms with no common
+variable.
+
+\emph{Step 2 ($\mathrm{ov}(t, t')$ has the properties~(1) and~(2)).} By
+induction on $t$ and $t'$. If $t$ is a variable, the overlay is $t'$; the
+only address of $t$ is the empty one, which $t'$ also has; and the
+comparable pairs are the pairs of the empty address with an address of
+$\operatorname{va}(t')$, whose longer members are the addresses of
+$\operatorname{va}(t')$, distinct for distinct pairs; and $t'$ is linear.
+The case where only $t'$ is a variable is the same, and two equal symbols
+have one address and no variable. For two pairs, the addresses, the
+variable addresses and the comparable pairs of $t$ and $t'$ are those of
+their components, with the letter $1$ or $2$ put in front, and an address
+that starts with $1$ is not comparable with one that starts with $2$; so
+the induction hypothesis gives~(1) and the description of the variable
+addresses in~(2). The components of the overlay are linear, by induction,
+and they share no variable, as their variables are among those of $t_1$
+and $t'_1$ and among those of $t_2$ and $t'_2$, which are disjoint because
+$t$ and $t'$ are linear and share no variable. So $\mathrm{ov}(t, t')$ is
+linear, and its distinct variable addresses hold distinct variables.
+
+\emph{Step 3 (a principal unifier).} Let $\theta_0$ send each variable $y$
+of $t$ or of $t'$, at the address $\pi$, to $\mathrm{ov}(t, t')|_\pi$, and
+fix every other variable. It is well defined, since $t$ and $t'$ are
+linear and share no variable, and $\pi$ is an address of the overlay, by
+Step~2. The same induction gives
+\begin{leftdisplay}
+&t[\theta_0] = t'[\theta_0] = \mathrm{ov}(t, t'):
+\end{leftdisplay}
+if $t$ is a variable, $\theta_0$ sends it to $t'$ and fixes every variable
+of $t'$. Let $\theta'$ be any unifier of $t \eqd t'$. By induction,
+$\mathrm{ov}(t, t')[\theta'] = t[\theta'] = t'[\theta']$. So, for a
+variable $y$ at the address $\pi$ in $t$,
+\begin{leftdisplay}
+y[\theta_0\theta'] &= \mathrm{ov}(t, t')|_\pi[\theta']
+  = \bigl(\mathrm{ov}(t, t')[\theta']\bigr)|_\pi
+  && \pi \text{ is an address of the overlay}\\
+  &= t[\theta']|_\pi = y[\theta'] && t \text{ has } y \text{ at } \pi,
+\end{leftdisplay}
+likewise for the variables of $t'$, and $\theta_0$ fixes the other
+variables. Hence $\theta' = \theta_0\theta'$, and the unifier $\theta_0$
+is principal.
+
+\emph{Step 4 (every principal unifier).} By \compI, Lemma ``Principal
+unifiers'', $\theta = \theta_0\sigma$ for a substitution $\sigma$ that
+renames the variables occurring in the terms $x[\theta_0]$, among them the
+variables of $\mathrm{ov}(t, t')$. So $\bar t = \mathrm{ov}(t,
+t')[\sigma]$ is the overlay with its variables renamed injectively: it has
+the same addresses, the same kind of node at each address, and the same
+variable addresses, and it is linear. This gives~(1) and~(2). Part~(3)
+holds for every unifier: if $y$ lies at $\pi$ in $t$, then $y[\theta] =
+t[\theta]|_\pi = \bar t|_\pi$, and likewise in $t'$. The height of a term
+is the largest length of its addresses, so~(4) follows from~(1).
+\qed
