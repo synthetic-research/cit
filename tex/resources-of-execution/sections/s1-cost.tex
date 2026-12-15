@@ -286,11 +286,11 @@ tight types that the connectives build from atoms with finite test bases
 % ---------------------------------------------------------------------------
 
 Table~\ref{cost:tab-results} lists the main results with their scopes, and
-Table~\ref{cost:tab-complexity} the cost of deciding. Two standing
-assumptions differ between sections. The normal forms of
-Section~\ref{sec:focus} use the infinite set of symbols of \PaperIII; the
-automaton of Section~\ref{sec:automaton} is built over a finite set of
-symbols with a fallback symbol. A \emph{finite flat point} is a point of
+Table~\ref{cost:tab-complexity} the cost of deciding. The symbols are
+those of \PaperIII, from an infinite set. The normal forms of
+Section~\ref{sec:focus} need infinitely many of them, while the automaton
+of Section~\ref{sec:automaton} uses, for each programme, only the symbols
+of the programme and the fallback symbol $\nil$. A \emph{finite flat point} is a point of
 the interface $R$ above with finitely many clauses, each a flow $[\sy
 a^-(t), \sy b^+(t')]$, balanced or not, or $\emptyconf$
 (Definition~\ref{def:flat-point}); its \emph{normal form at $\foc$},
@@ -363,8 +363,8 @@ spectral radius $\specrad(\Omega)$ of its step matrix is below $1$; this
 decides finiteness, not values. The zeta function is rational, and
 comparing $\mval$ with $1$ is decidable; no bound on its complexity is
 claimed.
-& Finite programmes of balanced rules; a finite set of symbols with a
-fallback symbol; rational weights for the comparison &
+& Finite programmes of balanced rules; rational weights for the
+comparison &
 Theorems~\ref{thm:spectral}, \ref{thm:rational}
 and~\ref{thm:compare-one}\\[3pt]
 Deciding whether an accepted interaction exists, whether $\mval$ is finite,

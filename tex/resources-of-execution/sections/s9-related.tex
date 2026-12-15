@@ -54,7 +54,9 @@ section as follows.
 \item \emph{Execution as an automaton} (Section~\ref{sec:automaton}).
   Finite programmes of rules, the flows $[\sy a^-(t), \sy a^+(t')]$ on one
   symbol, executed on $\{\sy a\}$, with finite nonnegative weights; the
-  theorems of the section assume the rules balanced. The matrix of the
+  theorems of the section assume the rules balanced, except
+  Theorem~\ref{auto:thm:outside}, which shows what fails without balance.
+  The matrix of the
   bridge is finite because it acts on the ground terms of bounded height
   over a finite alphabet, the symbols of the rules and a fallback constant
   (Lemma~\ref{lem:truncation}), while the normal forms of
@@ -271,10 +273,10 @@ n a_n &\le \trace(\Omega^n) \le \lvert K\rvert \, n a_n
 \end{leftdisplay}
 (Theorem~\ref{thm:bridge}) decides finiteness by the spectral criterion
 (Theorem~\ref{thm:spectral}), but does not give the value. The rationality
-of the zeta function (Theorem~\ref{thm:rational}) rests on Berstel and
-Reutenauer's theorem that the zeta function of a cyclic language that a
-finite automaton recognises is rational
-\cite[Thm~1]{BerstelReutenauer1990}. Outside the fragment, the zeta
+of the zeta function (Theorem~\ref{thm:rational}) is proved with exterior
+powers; without the weights it also follows from Berstel and Reutenauer's
+theorem that the zeta function of a cyclic language that a finite
+automaton recognises is rational \cite[Thm~1]{BerstelReutenauer1990}. Outside the fragment, the zeta
 function of a programme with two stacks is transcendental: its counts are
 $\binom{2n}{n}^2$, and $\sum_n \binom{2n}{n}^2 z^n$ has a logarithmic
 singularity at $z = 1/16$ (Section~\ref{sec:automaton}). Flajolet uses this
