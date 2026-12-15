@@ -1,9 +1,12 @@
 # Computed checks
 
 These scripts compute both sides of the main identities of *A Theory of
-Compositional Interaction II: The Algebra of Execution* on examples and
-random programmes, exactly, with rational coefficients. Appendix A of the
-paper describes them.
+Compositional Interaction II: Algebra* on examples and random programmes,
+exactly, with rational coefficients. The appendix "Computed checks" of the
+paper lists them in one table, and the record
+`tex/algebra/record/computed-checks.md` describes them. Until December 2026
+this folder was `tex/algebra-of-execution/checks`, beside the previous
+version of the paper, whose Appendix A described them.
 They need Python 3 and its standard library only. There are four groups:
 
 - the checks C0 to C9 compute under completeness, on the algebra of
@@ -11,10 +14,10 @@ They need Python 3 and its standard library only. There are four groups:
 - the checks L0 to L7, and the exact-conditions check, compute on labelled
   configurations, relative to a set of obligations;
 - the checks M1 to M4 compute on interactions, relative to obligations that
-  are fixed in every stage, for staging with multiplicities (the subsection
+  are fixed in every stage, for staging with multiplicities (Theorem
   "Staging adds multiplicities" of the paper);
 - the check Z1 computes cycle indices, for programmes with ground lists and
-  groups (the subsection "The cycle-index form").
+  groups (the cycle-index form of execution).
 
 The code, its comments and the tables it prints keep the names of an
 earlier draft of the paper: *closure* is completeness, an *item* is an

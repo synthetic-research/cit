@@ -1,4 +1,321 @@
 % Part D writes this file.
+% ===========================================================================
 \section{Related work and conclusion}\label{sec:related}
+% ===========================================================================
 
-To be written.
+Which parts of this algebra were known, and in what form? Without
+variables the formula is classical, and on edges, configurations of two
+ground literals of opposite signs, it is the geometry of interaction
+(Section~\ref{sec:classical}). On cycle indices the operator has the shape
+of Getzler and Kapranov's formula for modular operads. The sources of
+transcendental syntax state laws of composition, but without weights.
+
+% ---------------------------------------------------------------------------
+\subsection{Related work}\label{related:work}
+% ---------------------------------------------------------------------------
+
+\paragraph{Transcendental syntax and stellar resolution.}
+Girard proposes to rebuild logic from the interaction of first-order
+clauses \cite{Girard2017TS1,Girard2016TS2}. Eng and Seiller make the
+calculus precise as stellar resolution and interpret multiplicative linear
+logic in it, in two papers, ES2020 and ES2022
+\cite{EngSeiller2020,EngSeiller2022}, and Eng's thesis is its exegesis
+\cite{Eng2023}. ES2022 takes constellations to be indexed families
+precisely ``to allow a quantitative analysis in the normal form''
+\cite[p.~17]{EngSeiller2022}. Its concealing, which removes the stars that
+keep a coloured ray \cite[Def.~2.28]{EngSeiller2022}, is the completeness
+projection on all symbols, applied to a constellation as to the sum of its
+stars. Its confluence theorem is staging by symbols for disjoint sets,
+under its saturation, which is structural maximality
+\cite[Thm~3.18]{EngSeiller2022}. \compI\ shows, in its section ``Stellar
+resolution and structural maximality'', that this theorem and the other
+compositional statements of the sources fail as printed, already for the
+programmes of our calculus; under completeness, staging by symbols holds
+on sets of plain residuals, for any two sets of symbols, but not in
+general on counts (its Theorem ``Plain staging under completeness'').
+Maestracci's thesis, whose saturation is completeness \cite[p.~126 and
+Def.~431, p.~128]{Maestracci2025}, states staging by symbols and, under a
+premise on the links between the parties, by parts \cite[Def.~469,
+p.~141, and pp.~142--143]{Maestracci2025}; its executions are multisets,
+and \compI\ shows that its proofs establish these laws on sets of plain
+residuals, while both fail on counts. We know of no weights, exponentials
+or logarithms in this literature. \compI\ proves staging as an equivalence
+of groupoids that keeps weights (its Theorem ``The staging theorem''); here
+staging is an identity of operators on series in every linear contraction
+system that satisfies (C1), (C2) and (C4)
+(Theorem~\ref{thm:multiplicities}), and staging by parts with private
+symbols an identity of series through unification
+(Theorem~\ref{thm:weighted-staging}).
+
+\paragraph{Strong normalisation.}\label{rem:strong-normalisation}
+Girard executes a constellation when it strongly normalises: when it has
+finitely many correct dendrites, which are trees of links, and no closed
+one \cite[\S2.3]{Girard2016TS2}. This condition does not stage, as Girard
+observes \cite[\S2.4]{Girard2016TS2}. In our notation his example is the
+clause $P = z \, [\sy a^+(y), \sy a^-(y), \sy b^+(y)]$, with his green and
+magenta as $\sy a^+$ and $\sy a^-$ and his blue as $\sy b^+$, which has no
+partner. Eliminating $\sy a$ and $\sy b$ at once, $P$ does not strongly
+normalise, since its copies form chains of every length along $\sy a$.
+Eliminating $\sy b$ first leaves nothing, since $\sy b^+(y)$ can never be
+linked, and eliminating $\sy a$ from nothing leaves nothing. Completeness
+has no such discrepancy, as Corollary~\ref{cor:staging} requires:
+\begin{leftdisplay}
+&P_{\{\sy a, \sy b\}} = (P_{\sy b})_{\sy a} = (P_{\sy a})_{\sy b} = \zs,
+  \qquad
+  P_{\sy a} = \sum_{m \ge 1} \frac{z^m}{m} \,
+  [\sy b^+(y), \dots, \sy b^+(y)],
+\end{leftdisplay}
+where the configuration of degree $m$ has $m$ expressions $\sy b^+(y)$ and
+the one variable $y$: $P_{\sy a}$ collects the cycles of $m$ copies, which
+are not dendrites. Nor does a finite execution give strong normalisation:
+the copies of $Q = z \, [\sy a^-(y), \sy a^+(\sy f(y))]$ form solvable
+chains of every length, so $Q$ does not strongly normalise, while
+$Q_{\sy a} = \zs$, since a cycle of $m$ copies asks for
+$y = \sy f^m(y)$.
+
+\paragraph{Resolution and unification.}
+Fusion is binary resolution (Proposition~\ref{prop:fusion}). The matchings
+that the exponential of the contraction operator sums over are close to
+the matings of Andrews \cite{Andrews1981} and the connections of Bibel
+\cite{Bibel1981}: sets of pairs of complementary literals, in copies of
+formulas, that unify together. There a literal may lie in several pairs,
+and the sets serve to search for refutations, without weights. Girard's
+geometry of interaction for the additives composes its operators by
+unification \cite{Girard1995GoI3}, and Bagnol studies the resulting algebra
+as the resolution semiring \cite{Bagnol2014}; its product joins two clauses
+by unification, as fusion does, but groupoid weights do not appear there.
+That a principal unifier of a union of two sets of equations can be found
+in stages, first for one set and then for the image of the other, is
+elementary (\compI, Fact ``Staged unification''); it is what gives the
+axiom (C4), and unification modulo commutativity, where an equation can
+need several most general unifiers \cite{BaaderSnyder2001}, loses it
+(Section~\ref{contraction:separating}). Stochastic logic
+programs put probabilities on refutations \cite{Cussens2001}, and
+Mjolsness gives rule-based systems an operator semantics with
+Feynman-diagram expansions \cite{Mjolsness2005}, but the encoding of logic
+programs that he writes out is propositional. Compositional semantics of
+logic programs, which compose the meanings of the parts of a programme
+\cite{BossiGabbrielliLeviMeo1994}, address a question related to staging.
+
+\paragraph{Rewriting and rule algebras.}
+Behr and coauthors represent graph rewriting rules as operators on the
+vector space spanned by isomorphism classes of graphs, with commutation
+relations that generalise those of the Heisenberg--Weyl algebra, normal
+ordering and exponential generating functions
+\cite{BehrDanosGarnier2016,BehrDanosGarnierHeindel2016,BehrDanosGarnier2020,BehrSobocinski2020}.
+The contraction operator is of this kind: it acts on the span of
+configurations, which are lists up to renaming and permutation, and it
+counts matches. It differs in two ways. It is not a fixed rule, since it
+acts on any pair of literals of opposite signs on the executed symbols and
+applies their principal unifier to the whole configuration; and its
+exponential is followed by a logarithm, which produces the groupoid
+weights. Symmetries also correct the rates of rules in the Kappa language
+\cite{DanosFeretFontanaHarmerKrivine2008}, for matchings of site graphs
+rather than unification.
+
+\paragraph{Gaussian integrals and renormalisation.}
+Without variables, the formula is Wick's theorem
+(Section~\ref{sec:goi-wick}), and it has the form of Costello's
+$\Gamma(\Phi, S)$ at $\hbar = 1$ (Section~\ref{sec:goi-loops}). With the
+propagator between two scales in place of $\Phi$, $\Gamma(\Phi, S)$ takes
+an effective action at one scale to the effective action at the other, and
+it satisfies a semigroup law, a form of the exact renormalisation group
+equation \cite[\S1.3]{Costello2007}. Bauerschmidt, Brydges and Slade prove
+the same law for Gaussian convolutions
+\cite[Cor.~2.1.11]{BauerschmidtBrydgesSlade2019}. We read the tower
+property (Corollary~\ref{thm:tower}) as the semigroup law, with sets of
+symbols in place of scales; Section~\ref{execution:flow} compares the flow
+with Polchinski's equation. Blute and Panangaden interpret proof nets as
+operators in a calculus inspired by Feynman diagrams, whose only binder is
+a formal integral, and show that the equations of the
+multiplicative-exponential fragment of linear logic hold there
+\cite{BlutePanangaden2010}. The partial requirement, read on labels, has no
+counterpart in this literature.
+
+\paragraph{Modular operads.}
+On cycle indices the execution formula has the shape of Getzler and
+Kapranov's formula $\Log \exp(\Delta) \Exp$ for the characteristic of a
+free modular operad \cite[(8.11) and Thm~8.13]{GetzlerKapranov1998},
+without unification and with a requirement projection inserted
+(Section~\ref{sec:coefficients}), and their coherence conditions for
+contractions, with the product $a \circ_{pq} b := c_{pq}(a \cdot b)$, are
+the axioms (C2)--(C4) \cite[Thm~3.7]{GetzlerKapranov1998}
+(Section~\ref{sec:contraction}). Their parameter $\hbar$ counts the genus
+of a graph, and restored here it counts the cycle rank of an interaction
+(Section~\ref{sec:goi-loops}). Their sums run over stable graphs, in which
+a vertex of genus zero has at least three legs, and stability makes each
+sum finite \cite[(2.8) and Lemma~2.16]{GetzlerKapranov1998}. Here the
+degree in $z$ does that work, as it does the work of Costello's cubic
+hypothesis (Section~\ref{execution:expectation}).
+
+\paragraph{Groupoids, species and symmetry factors.}
+Section~\ref{sec:groupoids} reads the weights $1/\lvert\Aut\Gamma\rvert$
+through groupoid cardinality and the exponential formula of species, and
+the valuation lemma (Lemma~\ref{lem:valuation}) states the formula for the
+cardinality of a groupoid and of its inertia groupoid. Baez, Hoffnung and
+Walker obtain the symmetry factors of Feynman diagrams as ``a natural
+consequence of groupoid cardinality''
+\cite[\S4.1]{BaezHoffnungWalker2010}. The same weights occur in the Taylor
+expansion of $\lambda$-terms. Ehrhard and Regnier showed that the
+coefficient of a resource term is $1/m(t)$, where $m(t)$ is the order of
+its isotropy group \cite{EhrhardRegnier2008}, as Tsukada, Asada and Ong
+recall; they and Olimpieri and Vaux Auclair explain it by groupoids of
+rigid terms \cite{TsukadaAsadaOng2017,OlimpieriVauxAuclair2022}, and
+Tsukada, Asada and Ong extend the rigid Taylor expansion to weights
+\cite{TsukadaAsadaOng2018}. The groupoid weights of this paper are of the
+same nature, for resolution.
+
+\paragraph{Geometry of interaction.}
+Section~\ref{sec:goi-ig} derives the measurement, the graph execution, the
+trefoil property and the adjunction of Seiller's interaction graphs from
+execution and staging, for the measurement $-\log(1 - x)$. Seiller relates
+this measurement to the zeta function of a graph \cite{Seiller2024Zeta}. He
+remarks that the choice of $-\log(1 - x)$ is essential to its invariance
+under merging parallel edges \cite[Prop.~16 and the remark after
+Def.~14]{Seiller2012IGM}. Proposition~\ref{prop:goi-forced} proves it: up
+to a constant factor, $-\log(1 - x)$ is the only function into
+$[0, \infty)$ that passes the test, with no regularity assumed, and the
+constant measurement $\infty$ is unchanged too
+\cite[Lemma~115]{Seiller2016IGA}. Among the measurements that also read
+the length of a circuit, merging keeps exactly the traces of power series
+in $\omega_{\widehat F} \omega_{\widehat G}$
+(Proposition~\ref{prop:classical-spectral}). On two parallel edges of equal
+weight, the invariance is the cyclotomic identity of Metropolis and Rota
+\cite{MetropolisRota1983}. On graphs, the adjunction and the trefoil
+property, equalities of measurements, hold for every measurement
+\cite[Thm~15 and the remark after Def.~14]{Seiller2012IGM},
+\cite[Prop.~12 and Cor.~13]{Seiller2016IGA}; on graphings, the trefoil
+property holds for measurements that satisfy conditions, which whole
+families of measurements do \cite[Thms~40 and~58]{Seiller2017IGG}, numbered
+as in arXiv:1405.6331v3. The same logarithm of a determinant, with the
+weight $1/k$ for each oriented loop of $k$ vertices, appears in
+Abdesselam's perturbative approach to the Jacobian conjecture
+\cite{Abdesselam2003}. \compI\ compares the associativity of execution with
+that of interaction graphs, in its subsection ``Interaction graphs and
+other compositional semantics''.
+
+% ---------------------------------------------------------------------------
+\subsection{What is new}\label{related:new}
+% ---------------------------------------------------------------------------
+
+What, against this literature, does the paper add? Not the operator: on
+cycle indices it is Getzler and Kapranov's $\Log \exp(\Delta) \Exp$ with a
+requirement projection inserted between the exponential and the logarithm,
+and their coherence conditions for contractions are the axioms
+(C2)--(C4). Not the equation either: without variables it is Wick's
+theorem, and on edges it is the determinant of the geometry of
+interaction. What is new is narrower.
+\begin{enumerate}
+\item \emph{Stellar resolution is a staged unitary contraction system}
+  (Proposition~\ref{prop:contraction-stellar}). That unification can be
+  done in stages is elementary; what is new is that this is exactly the
+  axiom (C4) that staging needs, with unitarity (U), and that staging
+  needs no locality (Theorem~\ref{thm:multiplicities}). Unification
+  modulo commutativity keeps (C1)--(C3) and loses (C4), and relational
+  contraction, the join and projection of conjunctive queries over a
+  semiring, satisfies the axioms with no terms
+  (Section~\ref{contraction:separating} and
+  Example~\ref{ex:contraction-relational}).
+\item \emph{The requirement layer.} Labels and obligations make
+  requirement partial, read on the expressions as they were written; the
+  edges of the contraction graph are forced or free, and the laws of
+  staging hold under exact conditions, which are necessary under (R)
+  (Theorem~\ref{thm:classification}). Getzler and Kapranov's formula has
+  no counterpart: it may contract any two legs, and no leg must be
+  contracted.
+\item \emph{Grounding.} Grounding commutes with execution on sets, and it
+  needs principal unifiers; on counts over a finite universe $\Herb$,
+  each class carries the factor $\lvert\Herb\rvert^{\mathrm{hid}}$ of its
+  hidden parameters, which its automorphisms permute
+  (Theorem~\ref{thm:grounding}, Proposition~\ref{prop:hidden} and
+  Corollary~\ref{cor:grounding-counts}). The cycle-index form of
+  execution counts through this action
+  (Section~\ref{sec:coefficients}).
+\item \emph{The dictionary with Seiller's interaction graphs}
+  (Table~\ref{classical:tab-goi}): the measurement, the graph execution,
+  the trefoil property and the adjunction come from execution and staging,
+  and the determinant holds for all finite graphs, as an identity of
+  formal series.
+\item \emph{The determinant without analyticity}: merging parallel edges
+  alone forces $-\log(1 - x)$, up to a constant factor, or the constant
+  measurement $\infty$ (Proposition~\ref{prop:goi-forced}), and the traces
+  of power series among the measurements that read the length
+  (Proposition~\ref{prop:classical-spectral}).
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\subsection{Conclusion}\label{sec:conclusion}
+% ---------------------------------------------------------------------------
+
+Execution in transcendental syntax is contraction with substitution. One
+operator removes a pair of literals of opposite signs on the executed
+symbols and applies their principal unifier. Its exponential, followed by
+the projection that keeps the configurations with no required occurrence
+on the executed symbols, is the expectation, and execution is the
+logarithm of the expectation of the exponential of a series. Each notion
+of the calculus is an operation of the algebra:
+\begin{itemize}
+\item a configuration is a basis element, and a programme presents a
+  series;
+\item copies are powers, and the factorials of the exponential count them;
+\item an interaction is a term of $e^{\D_B}$ applied to copies, and an
+  unsolvable one gives no term;
+\item requirement is a projection, read on labels, and keeping the
+  connected interactions is the logarithm;
+\item fusion is the bracket of the contraction operator, and the flow adds
+  one link at a time, inside a connected piece or between two;
+\item staging is the tower property of the expectation, and the module
+  law is its linearity over the image of the projection;
+\item when every literal on the executed symbols is required, forgetting
+  the labels leaves execution under completeness
+  (Corollary~\ref{cor:closure-forgets}), and freezing the occurrences with
+  no partner among the obligations turns structural maximality into
+  completeness (Section~\ref{sec:composition}).
+\end{itemize}
+
+Two questions shape this reading: which properties of contraction the
+formula and its laws use, and which property makes the exact conditions
+necessary. Both are answered. The axioms are those of \compI's contraction
+systems, read linearly (Section~\ref{sec:contraction}): types are kept
+(C1), naturality (C2) and locality (C3) give the correspondence
+(Theorem~\ref{thm:contraction-correspondence}), locality alone gives
+order two and the flow, and (C1), (C2) and staging (C4) give the laws of
+staging, without locality (Theorem~\ref{thm:multiplicities}). Realisation
+(R), which realises every edge of the contraction graph by a nonzero
+contraction, makes the exact conditions necessary
+(Theorem~\ref{thm:classification}). The conditions on the requirements of
+the two stages are settled as well: \compI's staging theorem, in its
+general form, states them for groupoids over every contraction system,
+and shows that neither can be dropped; for programmes that bring their own
+obligations, its Proposition ``Privacy'' needs (P2) only on $A \setminus
+B$, and Corollary~\ref{cor:privacy-sharp} is the weighted form.
+
+Several questions remain open.
+\begin{itemize}
+\item \emph{Numbers.} All identities are between formal series.
+  Corollary~\ref{cor:at-one} carries weighted staging to $z = 1$, with
+  weights in $[0, \infty]$. For the total weight of the classes, the
+  augmentation of an execution, \compIII\ settles convergence in $z$ in
+  its Theorem ``Growth'', for finite programmes with degrees $1$ and
+  positive weights: the radius of convergence is positive exactly when
+  every class has cycle rank at most $1$, and otherwise the coefficients
+  grow factorially, with an exact Gevrey order. At $z = 1$, \compIV\
+  decides when the determinant of clauses of two literals on one symbol,
+  with variables, is finite (its Theorems ``The bridge'' and
+  ``Finiteness''). Identities that apply the exponential or the logarithm
+  to numbers beyond these remain open.
+\item \emph{Signed measurements.} Proposition~\ref{prop:goi-forced}
+  concerns functions into $[0, \infty]$, and
+  Proposition~\ref{prop:classical-spectral} formal series of any sign.
+  Whether merging forces the logarithm among real functions of any sign,
+  with no regularity, is open: the proof uses nonnegativity to make the
+  measurement monotone, and the additive limit linear.
+\item \emph{Literature.} The dictionary with perturbative quantum field
+  theory (Table~\ref{classical:tab-physics}) is a theorem in its first
+  rows and a reading in the others. We have not compared the algebra with
+  categorical frameworks for operations, such as Kaufmann and Ward's
+  Feynman categories, which unify operads and their relatives
+  \cite{KaufmannWard2017}, nor with the identification of indices in
+  matrix and tensor models, which may be a partial counterpart of
+  substitution (Section~\ref{sec:goi-wick}).
+\end{itemize}
