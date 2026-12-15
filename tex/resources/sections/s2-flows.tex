@@ -316,45 +316,14 @@ of $F$ and $E_n$ is defined, and then the two products are equal.
 % status: by hand, proof in the paper, from [I] Staged unification and
 % Variables outside the equations
 
-\begin{proof}
-Let $\Phi$ be the set of the equations $t'_j \eqd t_{j+1}$ for $j < n -
-1$, $V$ the set of their variables, and $\Phi'$ the equation $t'_{n-1}
-\eqd t_n$. If the product of $E_1, \dots, E_n$ is defined, $\Phi \cup
-\Phi'$ has a unifier, which also unifies $\Phi$; so under either side of
-the claim, $\Phi$ has a unifier. Let $\theta_1$ be a principal unifier of
-$\Phi$; then
-\begin{leftdisplay}
-&F = [\sy a_1^-(t_1[\theta_1]),\ \sy a_n^+(t'_{n-1}[\theta_1])].
-\end{leftdisplay}
-
-\emph{Step 1 ($\theta_1$ renames $E_n$ apart from $F$).} The variables of
-$E_n$ lie outside $V$, since the flows share no variable. By \compI, Lemma
-``Variables outside the equations'', $\theta_1$ sends them injectively to
-variables; none of these occurs in a term $x[\theta_1]$ with $x \in V$,
-and none equals $x[\theta_1]$ for another variable $x \notin V$. Every
-variable of $F$ occurs in a term $x[\theta_1]$ for a variable $x$ of $E_1$
-or of $E_{n-1}$, so no variable of $E_n[\theta_1]$ occurs in $F$. Hence
-$E_n[\theta_1]$ is a copy of $E_n$ renamed apart from $F$, and the product
-of $F$ and $E_n$ may be computed with it. Its equation is
-$t'_{n-1}[\theta_1] \eqd t_n[\theta_1]$, which is $\Phi'[\theta_1]$; so
-that product is defined exactly when $\Phi'[\theta_1]$ has a unifier, and
-it is then
-\begin{leftdisplay}
-&[\sy a_1^-(t_1[\theta_1][\theta_2]),\ \sy a_{n+1}^+(t'_n[\theta_1]
-  [\theta_2])] && \text{for a principal unifier } \theta_2 \text{ of }
-  \Phi'[\theta_1].
-\end{leftdisplay}
-
-\emph{Step 2 (the two products agree).} By \compI, Fact ``Staged
-unification'', $\Phi \cup \Phi'$ has a unifier exactly when
-$\Phi'[\theta_1]$ has one, and then $\theta_1\theta_2$ is a principal
-unifier of $\Phi \cup \Phi'$. With it, the product of $E_1, \dots, E_n$ is
-\begin{leftdisplay}
-&[\sy a_1^-(t_1[\theta_1\theta_2]),\ \sy a_{n+1}^+(t'_n[\theta_1
-  \theta_2])],
-\end{leftdisplay}
-which is the product of $F$ and $E_n$ of Step~1.
-\end{proof}
+The proof (Appendix~\ref{app:proofs-flows}) unifies in two stages. A
+principal unifier $\theta_1$ of the first $n - 2$ equations gives $F$, and
+it renames $E_n$ apart from $F$: it sends the variables of $E_n$, which
+lie outside these equations, injectively to variables that occur in no
+other value of $\theta_1$ (\compI, Lemma ``Variables outside the
+equations''). A principal unifier of the last equation under $\theta_1$,
+composed with $\theta_1$, is then a principal unifier of all the equations
+(\compI, Fact ``Staged unification'').
 
 How does a product of balanced flows look? Each variable of a balanced flow
 carries a subterm from one side to the other, at the same depth; so the
@@ -378,46 +347,16 @@ $t'_1$ and $t_2$.
 % 2), at main 603d9447; by hand: balance at every rank and the rank for
 % n = 2, proof in the paper
 
-\begin{proof}
-\emph{Two flows.} Let $n = 2$. The arguments $t'_1$ and $t_2$ are linear,
-since the flows are balanced, and they share no variable. Let $\theta$ be a
-principal unifier of $t'_1 \eqd t_2$. By Lemma~\ref{flows:overlay}, the
-overlay $o := t'_1[\theta] = t_2[\theta]$ is linear, and
-\begin{leftdisplay}
-&E = [\sy a_1^-(t_1[\theta]),\ \sy a_3^+(t'_2[\theta])].
-\end{leftdisplay}
-Since $E_1$ is balanced, $t_1$ and $t'_1$ have the same variables, each
-occurring once in each, at the same depth. So the occurrences of a
-variable $z$ in $t_1[\theta]$ and in $t'_1[\theta] = o$ arise in the same
-way, from an occurrence of $z$ in some $y[\theta]$ placed at the occurrence
-of $y$, and have the same depths. As $o$ is linear, $z$ occurs exactly
-once in $t_1[\theta]$, at its depth in $o$, if it occurs in $o$, and not
-at all otherwise. The same holds for $t'_2[\theta]$ and $t_2[\theta] = o$,
-since $E_2$ is balanced. So $E$ is balanced, and its variables are those
-of $o$; this is the claim on $\rk(E)$.
-
-For the height, an occurrence in $t_1[\theta]$ is either an occurrence of
-a symbol or a pair of $t_1$, of depth at most $\hgt(t_1)$, or an
-occurrence in the copy of $y[\theta]$ placed at the occurrence of a
-variable $y$ of $t_1$, of depth $d + d'$, where $d$ is the depth of $y$ in
-$t_1$ and $d'$ the depth of the occurrence in $y[\theta]$. The variable
-$y$ also has the depth $d$ in $t'_1$, so $o = t'_1[\theta]$ has an
-occurrence of the depth $d + d'$, and $d + d' \le \hgt(o)$. Hence, by
-Lemma~\ref{comp:overlay-4},
-\begin{leftdisplay}
-\hgt(t_1[\theta]) &\le \max(\hgt(t_1), \hgt(o))\\
-  &= \max(\hgt(t_1), \hgt(t'_1), \hgt(t_2)) \le \max(\hgt(E_1),
-  \hgt(E_2)),
-\end{leftdisplay}
-and in the same way $\hgt(t'_2[\theta]) \le \max(\hgt(t'_2), \hgt(o))
-\le \max(\hgt(E_1), \hgt(E_2))$.
-
-\emph{Any number of flows.} By induction on $n$; for $n = 1$, $E = E_1$.
-For $n \ge 3$, by Lemma~\ref{flows:stages}, $E$ is the product of the
-product $F$ of $E_1, \dots, E_{n-1}$ and $E_n$; by induction $F$ is
-balanced, with $\hgt(F) \le \max_{j < n} \hgt(E_j)$, and the case of two
-flows applies to $F$ and $E_n$.
-\end{proof}
+The proof (Appendix~\ref{app:proofs-flows}) treats two flows and then
+argues by induction with Lemma~\ref{flows:stages}. For two flows, let
+$\theta$ be a principal unifier of $t'_1 \eqd t_2$. As $E_1$ is balanced, a
+variable occurs in $t_1[\theta]$ in the same way and at the same depth as
+in the overlay $t'_1[\theta]$, which is linear by
+Lemma~\ref{flows:overlay}; as $E_2$ is balanced, the same holds for
+$t'_2[\theta]$ and $t_2[\theta]$. So a variable occurs once on each side of
+the product exactly when it is a variable of the overlay. An occurrence
+below a variable $y$ of $t_1$ has the depth that it has below $y$ in the
+overlay, which bounds the height.
 
 % ---------------------------------------------------------------------------
 \subsection{Paths and cycles}\label{flows:paths}
