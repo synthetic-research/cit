@@ -260,19 +260,10 @@ and for each of them $\Forget(\ctr{K}{M}) = \ctr{\Forget(K)}{M}$.
 \end{lemma}
 % status: by hand, proof in the paper
 
-\begin{proof}
-If the labels of a pair are complementary literals on $B$, its values are
-literals on $B$ with opposite signs, by (W1). Conversely, let the values
-$f^s(t)$ and $f^{\bar s}(u)$, with $f \in B$, have a unifier $\sigma$ of
-$t \eqd u$. Each value is an instance of its label, so the labels are
-$f^s(t')$ and $f^{\bar s}(u')$ with $t = t'[\tau]$ and $u = u'[\tau']$,
-and $t'[\tau\sigma] = u'[\tau'\sigma]$. The labels have no variable in
-common, so this is a common instance of their arguments renamed apart: the
-labels are complementary. So the pairs that are admissible on $B$ and
-solvable are the solvable pairs on $B$ of the values. A matching has the
-same equations in $K$ and in $\Forget(K)$, so the same unifiers, and the
-two contractions apply the same principal unifier to the same values.
-\end{proof}
+One direction is (W1): complementary labels on $B$ have values that are
+literals on $B$ with opposite signs. The other is Fact~\ref{lem:descent}(1):
+a unifier of the values gives a common instance of the labels
+(Appendix~\ref{app:proofs-contraction}).
 
 Condition (W1) is what makes this work. A position with the value
 $\sy c^-$ and the label $\sy c^+$ would not form an admissible pair with
@@ -316,22 +307,9 @@ and $\Forget \circ \iota$ is the identity.
 \end{proposition}
 % status: by hand, proof in the paper
 
-\begin{proof}
-The products are associative and commutative with unit $\emptyconf$. A
-configuration is the product of the configurations of its components:
-components share no variable, so a list is, up to a bijection of its
-positions, the juxtaposition of its components with no variable in common.
-This is its only factorisation into connected configurations, up to the
-order of the factors: if $K = K_1 \cdots K_m$ with every $K_j$ connected, a
-list of $K$ is the juxtaposition of lists of the $K_j$ with no common
-variable, positions from different factors are never joined, and the
-positions of one factor are all related; so the components are exactly
-the factors. The same holds for labelled configurations, since joining is
-read on values. The labels of a product are those of its factors, which
-gives the statement on $\Lam_L$. Both products rename the values of the
-factors apart, so $\Forget$ is multiplicative; so is labelling by itself,
-since labels are renamed one by one in any case.
-\end{proof}
+The products are associative and commutative with unit $\emptyconf$, and a
+configuration is the product of its components, in only one way, since
+components share no variable (Appendix~\ref{app:proofs-contraction}).
 
 The algebras forget which literals were written in one list when they
 share no variable: $[\sy a^+, \sy b^+] = [\sy a^+] \, [\sy b^+]$. They do
@@ -439,21 +417,9 @@ $\cp_B$ and $\Img_B$ also on $\Lam$.
 % Contraction.closure_comp_closure and Contraction.isCompl_free_ideal, at
 % main 5614c167; by hand: (1) and (3), proof in the paper
 
-\begin{proof}
-(1) The occurrences of a product $K K'$ are those of $K$ and of $K'$, with
-their labels, so $K K'$ has an occurrence required on $B$ exactly when $K$
-or $K'$ has one: $\cp_{B,R}(K K')$ is $K K'$ when $\cp_{B,R}$ keeps both
-factors, and $\zs$ otherwise, which is $\cp_{B,R}(K) \, \cp_{B,R}(K')$.
-The unit has no occurrence, and a configuration that is kept is kept
-again. An occurrence is required on $B \cup B'$ exactly when it is
-required on $B$ or on $B'$, which gives the composite, and $\cp_{B,R}$
-keeps or kills each configuration without changing its labels. (2) is the
-same argument on $\Alg$, with every literal on $B$ required: a product is
-$B$-free exactly when its factors are, so $\Ideal{B}$ is an ideal. (3) By
-(W1) a value is a literal on $B$ exactly when its label is; when every
-such label lies in $R$, $K$ has an occurrence required on $B$ exactly when
-$\Forget(K)$ has a literal on $B$.
-\end{proof}
+The occurrences of a product are those of its factors, with their labels,
+and an occurrence is required on $B \cup B'$ exactly when it is required
+on $B$ or on $B'$; (3) is (W1) (Appendix~\ref{app:proofs-contraction}).
 
 The completeness projection sets to zero the connected configurations with
 a literal on $B$; in the ground case, where these are single literals, it

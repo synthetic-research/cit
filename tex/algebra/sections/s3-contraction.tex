@@ -319,35 +319,9 @@ Grothendieck's sense, with $\D_B(1) = \zs$.
 % status: by hand, proof in the paper; computed, check C5 of the checks
 % appendix, for stellar configurations without labels
 
-\begin{proof}
-(1) A pair inside $C_1$ contracts $C_1 C_2 C_3$ to
-$(\ctr{C_1}{P}) \, C_2 C_3$, and a pair with one end in $C_1$ and the other
-in $C_2$ contracts it to $(\ctr{(C_1 C_2)}{P}) \, C_3$, by (C3) applied to
-the product of $C_1 C_2$, or of $C_1$, with the rest; by
-Proposition~\ref{prop:fusion} the latter terms sum to
-$\fus{C_1}{C_2}_B C_3$. The other cases follow by (C2) and commutativity.
-(2) Symmetry holds since the product is commutative. By~(1) and the
-definition of the bracket,
-\begin{leftdisplay}
-\fus{C_1}{C_2 C_3}_B &= \D_B(C_1 C_2 C_3) - \D_B(C_1) C_2 C_3
-  - C_1 \D_B(C_2 C_3)\\
-&= \fus{C_1}{C_2}_B C_3 + \fus{C_1}{C_3}_B C_2 + \fus{C_2}{C_3}_B C_1
-  - C_1 \fus{C_2}{C_3}_B\\
-&= \fus{C_1}{C_2}_B C_3 + C_2 \fus{C_1}{C_3}_B,
-\end{leftdisplay}
-since $\D_B(C_2 C_3) = \D_B(C_2) C_3 + C_2 \D_B(C_3) + \fus{C_2}{C_3}_B$,
-and the terms with $\D_B(C_j)$ cancel. Both sides are bilinear and
-continuous in each degree, which gives~(2). For a linear operator $\D$
-with $\D(1) = 0$ and bracket $\{\cdot, \cdot\}$, the second commutator of
-$\D$ with the multiplications by $a$ and $b$ is
-\begin{leftdisplay}
-c \mapsto \D(a b c) - a \D(b c) - b \D(a c) + a b \D(c)
-  = \{a, b c\} - b \{a, c\},
-\end{leftdisplay}
-which sends $1$ to $\{a, b\}$. Order at most two asks that it be the
-multiplication by $\{a, b\}$; this holds exactly when the bracket is a
-derivation in its second argument.
-\end{proof}
+The pairs of a product lie inside one factor or join two, and (C3)
+contracts inside a factor, which gives~(1); expanding the bracket with~(1)
+gives~(2) (Appendix~\ref{app:proofs-contraction}).
 
 Contraction keeps types, commutes with itself, and leaves alone what has
 nothing on the contracted symbols; each law uses its own axioms.
@@ -373,21 +347,10 @@ completeness projection, and~(3) for $G \in \series{\Free{B}}$.
 % identity), at main 5614c167; by hand: the rest, proof in the paper;
 % computed, check C5 of the checks appendix, without labels
 
-\begin{proof}
-(1) By (C1), the pairs on $B'$ of a configuration of $\ctr{C}{P}$ are the
-pairs on $B'$ of $C$ disjoint from $P$. So $\D_{B'} \D_B [C]$ is the sum
-of $[\ctr{(\ctr{C}{P})}{Q}]$ over the ordered pairs $(P, Q)$ of disjoint
-pairs of $C$, $P$ on $B$ and $Q$ on $B'$, and $\D_B \D_{B'} [C]$ is the
-sum of $[\ctr{(\ctr{C}{Q})}{P}]$ over the same pairs; by (C4) both terms
-are $[\ctr{C}{\{P, Q\}}]$. (2) A pair on $B'$ has two positions with types
-in $\Types_{B'}$, hence none in $\Types_B$, and by (C1) the other
-positions keep their types. So the positions whose type lies in
-$R \cap \Types_B$ are the same before and after, and $\D_{B'}$ maps the
-configurations kept by $\cp_{B,R}$ to combinations of such configurations,
-and the others to combinations of others. (3) For configurations $C$ and
-$C'$ with no position of $C'$ on $B$, every pair on $B$ of $C C'$ lies in
-$C$, and contracts $C C'$ to $(\ctr{C}{P}) \, C'$, by (C3).
-\end{proof}
+Under (C1) the pairs of a contraction are the pairs of the configuration
+disjoint from the contracted one, and (C4) makes the two orders agree,
+which gives~(1); a pair on $B'$ has no position on $B$, and (C1) keeps the
+other types, which gives~(2); and~(3) is (C3) (Appendix~\ref{app:proofs-contraction}).
 
 What does the exponential of $\D_B$ count? Its factorials count the orders
 in which the pairs of a matching are contracted. For a configuration $C$
@@ -582,9 +545,8 @@ makes the averaged value the global contraction: given (C1), it holds
 exactly when every ordering of every matching contracts to the global
 contraction (Lemma~\ref{lem:contraction-pairs}). Table~\ref{tab:axioms}
 lists, beside the standing axiom (C2), the axioms that each result on the
-operator uses. The flow, the staging law and the exact conditions are
-proved in later sections; their proofs use the axioms listed, through the
-propositions of this section. The flow equation needs only the order two of
+operator uses; the flow, the staging law and the exact conditions use them
+through the propositions of this section. The flow equation needs only the order two of
 $\D_B$, while the law $\Flow_\tau \Flow_{\tau'} = \Flow_{\tau + \tau'}$ for
 parameter vectors, which mixes several symbols, uses
 Proposition~\ref{prop:laws}(1); for multiples of one set of symbols it
@@ -593,25 +555,24 @@ needs nothing.
 \begin{table}[tbp]
 \centering
 \small
-\begin{tabular}{@{}L{0.52\linewidth}L{0.22\linewidth}@{}}
+\begin{tabular}{@{}lll@{}}
 \toprule
-result & axioms used\\
+result & & axioms used\\
 \midrule
-fusion and order two (Propositions~\ref{prop:fusion}
-  and~\ref{prop:order-two}) & (C3)\\
-laws (Proposition~\ref{prop:laws}) & (1): (C1), (C4); (2): (C1); (3):
-  (C3)\\
-matching identity (Proposition~\ref{prop:matching}) & (C1)\\
-\quad with global contractions & (C1), (C4)\\
-correspondence (Theorem~\ref{thm:contraction-correspondence}) & (C1),
-  (C3)\\
-\quad with global contractions & (C1), (C3), (C4)\\
-flow equation (Theorem~\ref{thm:flow}) & (C3)\\
-\quad semigroup law for parameter vectors & (C1), (C4)\\
-staging adds multiplicities (Theorem~\ref{thm:multiplicities}) & (C1),
-  (C4)\\
-necessity of the exact conditions (Theorem~\ref{thm:classification}) &
-  (R)\\
+fusion, order two & Props.~\ref{prop:fusion}, \ref{prop:order-two}
+  & (C3)\\
+laws (1), (2), (3) & Prop.~\ref{prop:laws}
+  & (C1) and (C4); (C1); (C3)\\
+matching identity & Prop.~\ref{prop:matching} & (C1)\\
+correspondence & Thm.~\ref{thm:contraction-correspondence}
+  & (C1), (C3)\\
+\quad with global contractions & & (C1), (C3), (C4)\\
+flow equation & Thm.~\ref{thm:flow} & (C3)\\
+\quad its semigroup law & & (C1), (C4)\\
+staging adds multiplicities & Thm.~\ref{thm:multiplicities}
+  & (C1), (C4)\\
+necessity of the exact conditions & Thm.~\ref{thm:classification}
+  & (R)\\
 \bottomrule
 \end{tabular}
 \caption{The axioms that each result uses, beside (C2), which every result
@@ -650,20 +611,9 @@ labels, and so does a system with no terms at all.
 % status: by hand, proof in the paper; (1) cites [I] Lemma "Stellar
 % resolution is a contraction system"
 
-\begin{proof}
-(1) \compI's Lemma ``Stellar resolution is a contraction system'' gives
-(C1)--(C4) and (R); a contraction is a single labelled configuration or
-undefined, which is (U). Its functor from labelled lists to $\Rk$ is full,
-faithful and surjective on objects, so the classes of $\Rk$ are the
-labelled configurations, with the product of Definition~\ref{def:labelled}.
-(2) A substitution keeps the sign and the symbol of a literal, which gives
-(C1); renumbering positions does not change the equations, which gives
-(C2); (C3) is \compI's Lemma ``Locality'', and (C4) the display after its
-Definition ``Contraction along a matching''. Contraction is single-valued;
-and $[f^s]$, $[\nil]$ and $[f^+, f^-]$, whose pair has the solvable
-equation $\nil \eqd \nil$, give (R). The classes of $\Rk$ are the
-configurations.
-\end{proof}
+Part~(1) is \compI's lemma, with (U) since a contraction is one labelled
+configuration or undefined; part~(2) follows in the same way from the
+results of \compI\ on lists (Appendix~\ref{app:proofs-contraction}).
 
 The labelled and unlabelled operators agree once the labels are forgotten,
 because each value is an instance of its label.
@@ -718,7 +668,8 @@ signed symbols $a^s$, with $a^s \dual a^{\bar s}$. A configuration on $S$
 with the types $(a_r^{s_r})_{r \in S}$ is a nonzero function
 $T \colon \prod_{r \in S} X_{a_r} \to \mathbb{S}$, a tensor with one index
 for each position; transport renumbers the indices, and the product is the
-tensor product, $(T T')(i, i') := T(i) \, T'(i')$. Contraction along a
+tensor product, $(T T')(i, i') := T(i) \, T'(i')$, which is nonzero since
+$\mathbb{S}$ has no zero divisors. Contraction along a
 matching $N$ sums over the indices of each pair set equal,
 \begin{leftdisplay}
 (\ctr{T}{N})(i) := \sum_{j} T(i, j),
@@ -730,10 +681,10 @@ satisfaction over $\mathbb{B}$, counting over $\mathbb{N}$, and the
 contraction of tensor networks over a field. The system satisfies
 (C1)--(C4), (U) and (R). Types are kept, and renumbering commutes with the
 sums. As functions $\ctr{(T T')}{N} = (\ctr{T}{N}) \, T'$, and a product of
-nonzero tensors is nonzero, since $\mathbb{S}$ has no zero divisors: this
-is (C3). Axiom (C4) is the exchange of finite sums. For (R), the tensor on
-two positions that is $1$ at one point $(x, x)$ and $0$ elsewhere has the
-contraction $1$.
+nonzero tensors is nonzero: this is (C3). Axiom (C4) is the exchange of
+finite sums. For (R), the tensor on one position that is $1$ everywhere has
+any given type, and the tensor on two positions that is $1$ at one point
+$(x, x)$ and $0$ elsewhere has the contraction $1$.
 
 On $X_a = \{0, 1\}$, let $\mathrm{N}$ and $\mathrm{Q}$ be the
 configurations on two positions with the types $a^+$ and $a^-$ given by the
@@ -806,35 +757,11 @@ $2$, $1$ and $\frac32$ times $[\sy r^+(\sy g(u, u))]$.
 \end{proposition}
 % status: by hand, proof in the paper
 
-\begin{proof}
-A substitution $\sigma$ unifies $\sy f(x, y) \eqd \sy f(u, v)$ modulo
-commutativity exactly when $(x\sigma, y\sigma)$ equals $(u\sigma, v\sigma)$
-or $(v\sigma, u\sigma)$, so every unifier is an instance of
-$\theta_1 := \{x \mapsto u, y \mapsto v\}$ or of
-$\theta_2 := \{x \mapsto v, y \mapsto u\}$. Neither is an instance of the
-other: $\theta_2 = \theta_1\tau$ would give $u\tau = u$ and $u\tau = v$.
-So $\{\theta_1, \theta_2\}$ is a minimal complete set, and
-\begin{leftdisplay}
-\ctr{C}{P} = [\sy r^+(\sy g(u, v)), \sy b^+(u), \sy b^-(v)]
-  + [\sy r^+(\sy g(v, u)), \sy b^+(u), \sy b^-(v)].
-\end{leftdisplay}
-In each term the pair $Q$ has the equation $u \eqd v$, with the principal
-unifier $u \mapsto v$, so each contracts to $[\sy r^+(\sy g(v, v))] =
-[\sy r^+(\sy g(u, u))]$. In the other order, $u \mapsto v$ first gives
-$[\sy a^+(\sy f(x, y)), \sy r^+(\sy g(x, y)), \sy a^-(\sy f(v, v))]$, and
-$\sy f(x, y) \eqd \sy f(v, v)$ has the one minimal unifier
-$\{x, y \mapsto v\}$, since both readings ask $x\sigma = y\sigma =
-v\sigma$; the result is $[\sy r^+(\sy g(u, u))]$. The equations of
-$\{P, Q\}$ together force $x$, $y$, $u$ and $v$ to be equal, and give the
-same. By Lemma~\ref{lem:contraction-pairs}, (C4) would make the two orders
-agree. $C$ has one pair on each symbol, so $\D_{\sy b} \D_{\sy a} [C]$ and
-$\D_{\sy a} \D_{\sy b} [C]$ are the two iterated contractions, and
-$\val(C, \{P, Q\})$ is their mean. Under completeness, staging on
-$\sy a$ keeps $\ctr{C}{P}$ and then $\ctr{(\ctr{C}{P})}{Q}$; staging on
-$\sy b$ first keeps $\ctr{(\ctr{C}{Q})}{P}$; and at once, the term
-$\frac12(\D_{\sy a} + \D_{\sy b})^2 [C]$, which is $\val(C, \{P, Q\})$, is
-the only one with no position on $\sy a$ or $\sy b$.
-\end{proof}
+The equation $\sy f(x, y) \eqd \sy f(u, v)$ has two minimal unifiers,
+$\{x \mapsto u, y \mapsto v\}$ and $\{x \mapsto v, y \mapsto u\}$, and
+contracting the pair on $\sy b$ afterwards identifies their results; if
+the pair on $\sy b$ is contracted first, the equation becomes
+$\sy f(x, y) \eqd \sy f(v, v)$, which has one (Appendix~\ref{app:proofs-contraction}).
 
 So staging, the residual form of the correspondence and the first law of
 contraction need (C4), while the correspondence with averaged values holds

@@ -1,4 +1,148 @@
 % Part A writes this file.
 \subsection{Proofs for Sections~\ref{sec:configurations} and~\ref{sec:contraction}}\label{app:proofs-contraction}
+% Notation shared with Section 3.
+\providecommand{\Types}{\mathbb{T}}
+\providecommand{\Confs}{\mathbb{K}}
+\providecommand{\typ}{\operatorname{typ}}
+\providecommand{\Rk}{\Rcat_{\Confs}}
+\providecommand{\val}{\operatorname{val}}
 
-To be written.
+These proofs use only the definitions and the facts cited in Sections~\ref{sec:configurations} and~\ref{sec:contraction}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:labels-values} (Labels and values)]
+If the labels of a pair are complementary literals on $B$, its values are
+literals on $B$ with opposite signs, by (W1). Conversely, let the values
+$f^s(t)$ and $f^{\bar s}(u)$, with $f \in B$, have a unifier $\sigma$ of
+$t \eqd u$. Each value is an instance of its label, so the labels are
+$f^s(t')$ and $f^{\bar s}(u')$ with $t = t'[\tau]$ and $u = u'[\tau']$,
+and $t'[\tau\sigma] = u'[\tau'\sigma]$. The labels have no variable in
+common, so this is a common instance of their arguments renamed apart: the
+labels are complementary. So the pairs that are admissible on $B$ and
+solvable are the solvable pairs on $B$ of the values. A matching has the
+same equations in $K$ and in $\Forget(K)$, so the same unifiers, and the
+two contractions apply the same principal unifier to the same values.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:polynomial} (Polynomial algebras)]
+The products are associative and commutative with unit $\emptyconf$. A
+configuration is the product of the configurations of its components:
+components share no variable, so a list is, up to a bijection of its
+positions, the juxtaposition of its components with no variable in common.
+This is its only factorisation into connected configurations, up to the
+order of the factors: if $K = K_1 \cdots K_m$ with every $K_j$ connected, a
+list of $K$ is the juxtaposition of lists of the $K_j$ with no common
+variable, positions from different factors are never joined, and the
+positions of one factor are all related; so the components are exactly
+the factors. The same holds for labelled configurations, since joining is
+read on values. The labels of a product are those of its factors, which
+gives the statement on $\Lam_L$. Both products rename the values of the
+factors apart, so $\Forget$ is multiplicative; so is labelling by itself,
+since labels are renamed one by one in any case.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:closure} (Projections are homomorphisms)]
+(1) The occurrences of a product $K K'$ are those of $K$ and of $K'$, with
+their labels, so $K K'$ has an occurrence required on $B$ exactly when $K$
+or $K'$ has one: $\cp_{B,R}(K K')$ is $K K'$ when $\cp_{B,R}$ keeps both
+factors, and $\zs$ otherwise, which is $\cp_{B,R}(K) \, \cp_{B,R}(K')$.
+The unit has no occurrence, and a configuration that is kept is kept
+again. An occurrence is required on $B \cup B'$ exactly when it is
+required on $B$ or on $B'$, which gives the composite, and $\cp_{B,R}$
+keeps or kills each configuration without changing its labels. (2) is the
+same argument on $\Alg$, with every literal on $B$ required: a product is
+$B$-free exactly when its factors are, so $\Ideal{B}$ is an ideal. (3) By
+(W1) a value is a literal on $B$ exactly when its label is; when every
+such label lies in $R$, $K$ has an occurrence required on $B$ exactly when
+$\Forget(K)$ has a literal on $B$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:order-two} (Contraction is of order two)]
+(1) A pair inside $C_1$ contracts $C_1 C_2 C_3$ to
+$(\ctr{C_1}{P}) \, C_2 C_3$, and a pair with one end in $C_1$ and the other
+in $C_2$ contracts it to $(\ctr{(C_1 C_2)}{P}) \, C_3$, by (C3) applied to
+the product of $C_1 C_2$, or of $C_1$, with the rest; by
+Proposition~\ref{prop:fusion} the latter terms sum to
+$\fus{C_1}{C_2}_B C_3$. The other cases follow by (C2) and commutativity.
+(2) Symmetry holds since the product is commutative. By~(1) and the
+definition of the bracket,
+\begin{leftdisplay}
+\fus{C_1}{C_2 C_3}_B &= \D_B(C_1 C_2 C_3) - \D_B(C_1) C_2 C_3
+  - C_1 \D_B(C_2 C_3)\\
+&= \fus{C_1}{C_2}_B C_3 + \fus{C_1}{C_3}_B C_2 + \fus{C_2}{C_3}_B C_1
+  - C_1 \fus{C_2}{C_3}_B\\
+&= \fus{C_1}{C_2}_B C_3 + C_2 \fus{C_1}{C_3}_B,
+\end{leftdisplay}
+since $\D_B(C_2 C_3) = \D_B(C_2) C_3 + C_2 \D_B(C_3) + \fus{C_2}{C_3}_B$,
+and the terms with $\D_B(C_j)$ cancel. Both sides are bilinear and
+continuous in each degree, which gives~(2). For a linear operator $\D$
+with $\D(1) = 0$ and bracket $\{\cdot, \cdot\}$, the second commutator of
+$\D$ with the multiplications by $a$ and $b$ is
+\begin{leftdisplay}
+c \mapsto \D(a b c) - a \D(b c) - b \D(a c) + a b \D(c)
+  = \{a, b c\} - b \{a, c\},
+\end{leftdisplay}
+which sends $1$ to $\{a, b\}$. Order at most two asks that it be the
+multiplication by $\{a, b\}$; this holds exactly when the bracket is a
+derivation in its second argument.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:laws} (Laws of contraction)]
+(1) By (C1), the pairs on $B'$ of a configuration of $\ctr{C}{P}$ are the
+pairs on $B'$ of $C$ disjoint from $P$. So $\D_{B'} \D_B [C]$ is the sum
+of $[\ctr{(\ctr{C}{P})}{Q}]$ over the ordered pairs $(P, Q)$ of disjoint
+pairs of $C$, $P$ on $B$ and $Q$ on $B'$, and $\D_B \D_{B'} [C]$ is the
+sum of $[\ctr{(\ctr{C}{Q})}{P}]$ over the same pairs; by (C4) both terms
+are $[\ctr{C}{\{P, Q\}}]$. (2) A pair on $B'$ has two positions with types
+in $\Types_{B'}$, hence none in $\Types_B$, and by (C1) the other
+positions keep their types. So the positions whose type lies in
+$R \cap \Types_B$ are the same before and after, and $\D_{B'}$ maps the
+configurations kept by $\cp_{B,R}$ to combinations of such configurations,
+and the others to combinations of others. (3) For configurations $C$ and
+$C'$ with no position of $C'$ on $B$, every pair on $B$ of $C C'$ lies in
+$C$, and contracts $C C'$ to $(\ctr{C}{P}) \, C'$, by (C3).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:contraction-stellar} (Stellar resolution)]
+(1) \compI's Lemma ``Stellar resolution is a contraction system'' gives
+(C1)--(C4) and (R); a contraction is a single labelled configuration or
+undefined, which is (U). Its functor from labelled lists to $\Rk$ is full,
+faithful and surjective on objects, so the classes of $\Rk$ are the
+labelled configurations, with the product of Definition~\ref{def:labelled}.
+(2) A substitution keeps the sign and the symbol of a literal, which gives
+(C1); renumbering positions does not change the equations, which gives
+(C2); (C3) is \compI's Lemma ``Locality'', and (C4) the display after its
+Definition ``Contraction along a matching''. Contraction is single-valued;
+and $[f^s]$, $[\nil]$ and $[f^+, f^-]$, whose pair has the solvable
+equation $\nil \eqd \nil$, give (R). The classes of $\Rk$ are the
+configurations.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:contraction-commutative} (Commutative unification fails staging)]
+A substitution $\sigma$ unifies $\sy f(x, y) \eqd \sy f(u, v)$ modulo
+commutativity exactly when $(x\sigma, y\sigma)$ equals $(u\sigma, v\sigma)$
+or $(v\sigma, u\sigma)$, so every unifier is an instance of
+$\theta_1 := \{x \mapsto u, y \mapsto v\}$ or of
+$\theta_2 := \{x \mapsto v, y \mapsto u\}$. Neither is an instance of the
+other: $\theta_2 = \theta_1\tau$ would give $u\tau = u$ and $u\tau = v$.
+So $\{\theta_1, \theta_2\}$ is a minimal complete set, and
+\begin{leftdisplay}
+\ctr{C}{P} = [\sy r^+(\sy g(u, v)), \sy b^+(u), \sy b^-(v)]
+  + [\sy r^+(\sy g(v, u)), \sy b^+(u), \sy b^-(v)].
+\end{leftdisplay}
+In each term the pair $Q$ has the equation $u \eqd v$, with the principal
+unifier $u \mapsto v$, so each contracts to $[\sy r^+(\sy g(v, v))] =
+[\sy r^+(\sy g(u, u))]$. In the other order, $u \mapsto v$ first gives
+$[\sy a^+(\sy f(x, y)), \sy r^+(\sy g(x, y)), \sy a^-(\sy f(v, v))]$, and
+$\sy f(x, y) \eqd \sy f(v, v)$ has the one minimal unifier
+$\{x, y \mapsto v\}$, since both readings ask $x\sigma = y\sigma =
+v\sigma$; the result is $[\sy r^+(\sy g(u, u))]$. The equations of
+$\{P, Q\}$ together force $x$, $y$, $u$ and $v$ to be equal, and give the
+same. By Lemma~\ref{lem:contraction-pairs}, (C4) would make the two orders
+agree. $C$ has one pair on each symbol, so $\D_{\sy b} \D_{\sy a} [C]$ and
+$\D_{\sy a} \D_{\sy b} [C]$ are the two iterated contractions, and
+$\val(C, \{P, Q\})$ is their mean. Under completeness, staging on
+$\sy a$ keeps $\ctr{C}{P}$ and then $\ctr{(\ctr{C}{P})}{Q}$; staging on
+$\sy b$ first keeps $\ctr{(\ctr{C}{Q})}{P}$; and at once, the term
+$\frac12(\D_{\sy a} + \D_{\sy b})^2 [C]$, which is $\val(C, \{P, Q\})$, is
+the only one with no position on $\sy a$ or $\sy b$.
+\end{proof}

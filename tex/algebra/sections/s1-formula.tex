@@ -267,7 +267,8 @@ Grothendieck's sense, with binary resolution as its bracket
 are read off four axioms of a contraction system with values in finite
 formal combinations: (C1) types are kept, (C2) naturality, (C3) locality
 and (C4) staging. For every such system with (C1)--(C3), and every
-groupoid $X$ over its configurations,
+groupoid $X$ over its configurations with finitely many classes in each
+degree,
 \begin{leftdisplay}
 \log \cp_{B,R} \, e^{\D_B} e^{\mu(X)} = \sum_{[\Gamma]}
   \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
@@ -365,8 +366,9 @@ graphs, their measurement and their execution
 (Theorem~\ref{thm:goi-execution}), and his trefoil property and adjunction
 follow from staging (Theorem~\ref{thm:goi-trefoil} and
 Corollary~\ref{cor:goi-adjunction}). Merging parallel edges forces the
-measurement $-\log(1 - x)$, up to a constant factor, without assuming that
-the measurement is a power series (Proposition~\ref{prop:goi-forced}). A
+measurement $-\log(1 - x)$, up to a constant factor, or the constant
+measurement $\infty$, without assuming that the measurement is a power
+series (Proposition~\ref{prop:goi-forced}). A
 parameter $\hbar$ grades each interaction by its cycle rank
 (Proposition~\ref{prop:loop-expansion} and
 Corollary~\ref{cor:loop-staging}); for series of edges, the execution
@@ -414,14 +416,16 @@ What is new is the following.
   partial, read on the expressions as they were written; its edges are
   forced or free, and the laws hold under exact conditions, which are
   necessary under (R).
-\item Grounding: sets and counts part, a class on counts carries a factor
-  $\lvert\Herb\rvert^{\mathrm{hid}}$ for its hidden parameters, and these
-  parameters carry the symmetries of the class.
+\item Grounding: it commutes with execution on sets, while on counts over
+  a finite universe $\Herb$ each class carries the factor
+  $\lvert\Herb\rvert^{\mathrm{hid}}$ of its hidden parameters, which its
+  symmetries permute.
 \item The dictionary with Seiller's interaction graphs: their measurement,
   execution, trefoil property and adjunction come from execution and
   staging.
 \item The determinant without analyticity: merging parallel edges alone
-  forces the measurement $-\log(1 - x)$, up to a constant factor.
+  forces the measurement $-\log(1 - x)$, up to a constant factor, or the
+  constant measurement $\infty$.
 \end{enumerate}
 
 % ---------------------------------------------------------------------------
