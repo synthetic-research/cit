@@ -243,3 +243,212 @@ of $C$ on the positions outside $M$, so $\cp_{|m|,R}$ keeps them exactly
 when $M$ contains every position of $C$ required on $|m|$, and kills them
 otherwise.
 \end{proof}
+
+\subsubsection{Exact conditions}\label{composition:app-classification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+The positions of a product are those of its factors, with their types, so
+a product has a position required on $B$ exactly when a factor has one:
+$\cp_{B,R}(H G) = \cp_{B,R}(H) \, \cp_{B,R}(G)$.
+
+\emph{Sufficiency.} (1) $\cp_{B,R}$ projects onto $\Img$, so
+$\E_B[F] \in \series{\Img}$. Let $C \in \Img \cap \Lam_L$ be a
+configuration. A pair of $C$ on $B$ has types that form an edge of
+$\Graph_B[L]$; in the covering regime one end has its type in $R$, and it
+is on $B$, so $C$ would have a required position. So $\D_B C = \zs$, and
+$\E_B[C] = \cp_{B,R} C = C$.
+
+(2) Let $F$ and $G$ be configurations, with $G$ on no position on $B$. A
+pair on $B$ of $F G$ has both positions on $B$, so both lie in $F$, and by
+(C3), $\ctr{(F G)}{P} = (\ctr{F}{P}) \, G$. So
+$\D_B(F G) = \D_B(F) \, G$ for every configuration $F$, hence for every
+combination, and by induction $\D_B^k(F G) = \D_B^k(F) \, G$. With
+$\cp_{B,R}(H G) = \cp_{B,R}(H) \, G$, this gives
+$\E_B[F G] = \E_B[F] \, G$. Now let $L$ be in the full regime, and let
+$F, G \in \Lam_L$ be configurations, with $G \in \Img$. A pair on $B$ of
+$F G$ with a position $p$ in $G$ has types that form an edge of
+$\Graph_B[L]$, so the type of $p$ lies in $R$ and $p$ is required on $B$,
+which is impossible. So every pair on $B$ of $F G$ lies in $F$, and
+$\D_B(F G) = \D_B(F) \, G$ by (C3). By (C1) the configurations of
+$\D_B F$ have their types in $L$, so induction gives
+$\D_B^k(F G) = \D_B^k(F) \, G$, and the projection is handled as before.
+
+\emph{Necessity.} (1) If $L$ is not in the covering regime, take a free
+edge $\{\ell, \ell'\}$ of $\Graph_B[L]$, and by (R$_L$) a configuration
+$C$ on two positions, of these types, with $\ctr{C}{P} \ne \zs$ for its
+pair $P$. Its types are not in $R$, so $C \in \Img \cap \Lam_L$; and
+$\D_B C = \ctr{C}{P}$, a combination of configurations on no position, so
+$\E_B[z C] = z C + z \, \ctr{C}{P} \ne z C$.
+(2) If $L$ is not in the full regime, take an edge $\{\ell, \ell'\}$ of
+$\Graph_B[L]$ with $\ell' \notin R$, and configurations $C_\ell$ and
+$C_{\ell'}$ on one position, of the types $\ell$ and $\ell'$, whose product
+contracts along its pair $P$ to a nonzero combination. Let
+$F := z C_\ell$ and $G := z C_{\ell'}$, which lies in
+$\series{\Img \cap \Lam_L}$. A configuration on one position has no pair,
+so $\E_B[F] \, G = z^2 \, \cp_{B,R}(C_\ell) \, C_{\ell'}$, which is $\zs$
+or a multiple of a configuration on two positions; while
+$\E_B[F G] = z^2 \bigl(\cp_{B,R}(C_\ell C_{\ell'})
++ \ctr{(C_\ell C_{\ell'})}{P}\bigr)$ has the nonzero part
+$z^2 \, \ctr{(C_\ell C_{\ell'})}{P}$ on no position.
+
+\emph{Stellar resolution.} It satisfies (C1)--(C4) and (R) by \compI's
+Lemma ``Stellar resolution is a contraction system''. For complementary
+labels $\ell$ and $\ell'$, the product of $[\lab{\ell}{\ell}]$ and
+$[\lab{\ell'}{\ell'}]$ is $[\lab{\ell}{\ell}, \lab{\ell'[\rho]}{\ell'}]$,
+with $\rho$ renaming apart, whose pair is solvable, as in the proof of
+Corollary~\ref{cor:staging-monoid}, and contracts to $\emptyconf$.
+\end{proof}
+
+\subsubsection{The blocks system}\label{composition:app-blocks}
+
+Let the types be $\sy f^+$ and $\sy f^-$, complementary, with the symbol
+$\sy f$. A configuration on $S$ is a pair $(t, \mathfrak{P})$ of a map
+$t \colon S \to \{\sy f^+, \sy f^-\}$ and a partition $\mathfrak{P}$ of $S$
+into \emph{blocks}; a bijection $s$ transports it to
+$(t \circ s^{-1}, s\mathfrak{P})$; the product of $(t, \mathfrak{P})$ and
+$(t', \mathfrak{P}')$ is the configuration on $S \sqcup S'$ with $t$ and
+$t'$ on the two tags and the blocks of $\mathfrak{P}$ and of
+$\mathfrak{P}'$, tagged; and the unit is the configuration on no position.
+For a matching $N$, $\ctr{(t, \mathfrak{P})}{N}$ is defined when every pair
+of $N$ lies in one block, and is then the restriction of $t$ to
+$S \setminus \bigcup N$ with the nonempty sets $b \setminus \bigcup N$,
+$b \in \mathfrak{P}$, as blocks; otherwise it is undefined, and $\zs$ in
+the linear reading. The product is natural, associative, commutative and
+unital up to the bijections that move the tags, as tagged unions are.
+
+\begin{proof}[The axioms]
+(C1) holds by definition. (C2): a bijection carries blocks to blocks, and
+pairs inside a block to pairs inside its image. (C3): the blocks of
+$C C'$ are those of $C$ and of $C'$, so a pair of a matching of $C$ lies in
+a block of $C C'$ exactly when it lies in a block of $C$, and restricting
+$C C'$ outside the matching restricts $C$. (C4): $\ctr{C}{\emptyset} = C$;
+for disjoint $N$ and $N'$, a pair of $N'$ lies outside $\bigcup N$, so it
+lies in a block of $\ctr{C}{N}$ exactly when it lies in a block of $C$,
+and restricting twice is restricting once. (R): a configuration on two
+positions of the types $\sy f^+$ and $\sy f^-$, with one block, contracts
+to the configuration on no position. No type is complementary to itself.
+\end{proof}
+
+\begin{proof}[The module law outside the full regime]
+Let $L = \{\sy f^+, \sy f^-\}$, $B = \{\sy f\}$ and $R = \{\sy f^+\}$. The
+one edge of $\Graph_B[L]$ is forced, and its end $\sy f^-$ is not in $R$,
+so $L$ is in the covering regime and not in the full one. Let $F$ and $G$
+be configurations, with $G \in \Img$: no position of $G$ has the type
+$\sy f^+$. A pair of $F G$ with a position in $G$ has its other position
+of the type $\sy f^+$, hence in $F$, and its two positions lie in
+different blocks of $F G$, so $\ctr{(F G)}{P} = \zs$. A pair inside $F$
+gives $\ctr{(F G)}{P} = (\ctr{F}{P}) \, G$ by (C3). So
+$\D_B(F G) = \D_B(F) \, G$, and since contraction keeps types, induction
+gives $\D_B^k(F G) = \D_B^k(F) \, G$; with
+$\cp_{B,R}(H G) = \cp_{B,R}(H) \, G$, $\E_B[F G] = \E_B[F] \, G$. Both
+sides are bilinear, so the identity holds on
+$\series{\Lam_L} \times \series{\Img \cap \Lam_L}$.
+\end{proof}
+
+\subsubsection{Staging and the module law}\label{composition:app-series-laws}
+
+\begin{proof}[Proof of Corollary~\ref{cor:series-laws}]
+Every series here lies in $\series{\Lam_L}$, since contraction and the
+projections keep labels. Let $X$ and $Y$ be groupoids over $\Rcat$ with
+trivial groups, one object for each term of $S$ and of $T$, with its
+coefficient as weight and its degree, so that $\mu(X) = S$ and
+$\mu(Y) = T$ (Section~\ref{execution:programmes}). For every set of
+symbols $B$, the selection $(B, R)$ of \compI\ has the expectation
+$\E_{B,R}$ (Section~\ref{execution:counts}), so
+Lemma~\ref{lem:valuation}(3) gives $\mu(\Int_{(B,R)}(Z)) = \mu(Z)_B$ for
+every groupoid $Z$ over $\Rcat$ with degrees at least $1$, finite in each
+degree; and $\mu$ adds over sums.
+
+(1) No label of $Y$ is on $B$, so none is required on $B$, and a pair with
+a label of $Y$ is not on $B$ and has no mark for $(B, R)$. By \compI's
+Corollary ``Sums'', $\Int_{(B,R)}(X) + Y \simeq \Int_{(B,R)}(X + Y)$ over
+$\Rcat$, keeping weights and degrees, so $S_B + T = (S + T)_B$ by
+Lemma~\ref{lem:valuation}(4). If $L$ is in the covering regime for
+$B \cap B'$, \compI's Theorem ``Exactness'', (a) implies (b), makes
+\begin{leftdisplay}
+\Theta_{B,B'} \colon \Int_{(B',R)}\bigl(\Int_{(B,R)}(X + Y)\bigr) \to
+  \Int_{(B \cup B',R)}(X + Y)
+\end{leftdisplay}
+an equivalence over $\Rcat$ that keeps weights and degrees, and
+$\Int_{(B',R)}$ carries the equivalence of ``Sums'' to one (\compI, Lemma
+``Maps and equivalences''(3)). Composing,
+$\Int_{(B',R)}(\Int_{(B,R)}(X) + Y) \simeq \Int_{(B \cup B',R)}(X + Y)$,
+and Lemma~\ref{lem:valuation}(3) and~(4) give
+$(S_B + T)_{B'} = (S + T)_{B \cup B'}$. The covering regime holds for
+$B \cap B' = \emptyset$, since $\Graph_\emptyset[L]$ has no edge.
+
+(2) The same proof applies once ``Sums'' applies to $Y$. A label of $Y$ on
+$B$ is not in $R$, since $T \in \series{\Img_{B,R}}$; in the full regime
+it then has no edge in $\Graph_B[L]$, so no pair with a label of $Y$ has a
+mark for $(B, R)$. The full regime for $B$ implies the covering regime for
+$B \cap B'$.
+
+(3) Sufficiency is~(1) and~(2), with $T = \zs$ for staging. For necessity,
+write $S = \sum_n s_n z^n$; in degree $1$, $S_B = z \, \E_B[s_1]$ plus
+terms of degree at least $2$. If $L$ is not in the covering regime for
+$B \cap B'$, take the witness $C$ of Corollary~\ref{cor:staging-monoid}(1)
+for a free edge on a symbol of $B \cap B'$, and $S = z C$. By
+Corollary~\ref{cor:multiplicities}(3), the degree-$1$ terms are
+$z (C + 2 \, \emptyconf)$ for $(S_B)_{B'}$ and $z (C + \emptyconf)$ for
+$S_{B \cup B'}$. If $L$ is not in the full regime for $B$, take $\ell$ and
+$\ell'$ as in the proof of Theorem~\ref{thm:classification}(2), with
+$\ell' \notin R$, and $S = z [\lab{\ell}{\ell}]$ and
+$T = z [\lab{\ell'}{\ell'}]$. No configuration of $e^S$ or of $e^T$ has an
+admissible pair, since the labels of each are all equal and no literal is
+complementary to itself; so $S_B = \cp_{B,R}(S)$, and $S_B + T$ has no
+term of degree $2$. In degree $2$, $\E_B[e^{S + T}]$ has the terms
+\begin{leftdisplay}
+\cp_{B,R}\bigl(\tfrac12 S^2 + S T + \tfrac12 T^2\bigr) + z^2 \, \emptyconf
+  = \tfrac12 \bigl(\cp_{B,R}(S) + T\bigr)^2 + z^2 \, \emptyconf,
+\end{leftdisplay}
+since $\cp_{B,R}$ is a homomorphism that fixes $T$, and the pair of $S T$
+contracts to $\emptyconf$. Its degree-$1$ part is $\cp_{B,R}(S) + T$, so
+the logarithm subtracts $\frac12 (\cp_{B,R}(S) + T)^2$, and $(S + T)_B$
+has the term $z^2 \, \emptyconf$ in degree $2$.
+\end{proof}
+
+\subsubsection{Independent parts}\label{composition:app-independent}
+
+\begin{proof}[Proof of Corollary~\ref{cor:independent}]
+(1) $\D_\emptyset = 0$, and $\cp_{\emptyset,R}$ is the identity, since no
+occurrence is on $\emptyset$; so $\E_\emptyset$ is the identity, and
+$S_\emptyset = \log e^S = S$. The rest is
+Corollary~\ref{cor:series-laws}(1).
+(2) Let $L$ be the set of the labels of $S$ and $T$. No label of $S$ is a
+literal on $B$, and no label of $T$ is a literal on $A$, so no label in $L$
+is a literal on $A \cap B$, $\Graph_{A \cap B}[L]$ has no edge, and $L$ is
+in the covering regime for $A \cap B$. By
+Corollary~\ref{cor:series-laws}(1), since $T$ has no occurrence on $A$,
+$(S + T)_{A \cup B} = (S_A + T)_B$. The labels of $S_A$ are labels of $S$,
+so $S_A$ has no occurrence on $B$, and the module law gives
+$(T + S_A)_B = T_B + S_A$. The sets $A$ and $B$ need not be disjoint.
+(3) Apply~(1) and~(2) to the series labelled by themselves, which have no
+occurrence where $S$ and $T$ have no literal, and map back by $\Forget$, by
+Corollary~\ref{cor:closure-forgets}.
+\end{proof}
+
+\subsubsection{Freezing}\label{composition:app-freezing}
+
+\begin{proof}[Proof of Proposition~\ref{prop:uncolouring}]
+Freezing acts position by position and keeps values apart, so it is an
+algebra homomorphism; it commutes with substitution, since
+$(f^s_\flat, t)[\theta] = (f^s_\flat, t[\theta])$; and contraction keeps
+labels, hence which positions are frozen. Let $K \in \Lam_L$ be a labelled
+configuration. An admissible pair of $K$ on $B$ has labels that form an
+edge of $\Graph_B[L]$; in the full regime both lie in $\Req(O)$, so both
+values stay literals, and the pair is solvable in $K$ exactly when it is a
+solvable pair on $B$ of $\Fr_O K$, with the same equation. Conversely, a
+solvable pair on $B$ of $\Fr_O K$ holds two literals, which were not
+frozen; by (W1) their labels are literals $f^s(t')$ and $f^{\bar s}(u')$
+with $f \in B$, and they are complementary by Fact~\ref{lem:descent}(1),
+since the values unify. So the pairs that $\D_B$ contracts in $K$ and in
+$\Fr_O K$ are the same, both contractions apply the same unifier, and
+$\Fr_O(\ctr{K}{P}) = \ctr{(\Fr_O K)}{P}$. For the projection, which needs
+no regime: an occurrence of $K$ is required on $B$ exactly when its label
+is a literal on $B$ with a partner in $O$, that is, by (W1), exactly when
+its value is a literal on $B$ that freezing keeps; so $\cp_{B,\Req(O)}$
+keeps $K$ exactly when $\Fr_O K$ has no literal on $B$. Since $\D_B$ maps
+$\Lam_L$ into itself, the first two identities give the third, and the
+last follows, since $\Fr_O$ commutes with the exponential and the
+logarithm.
+\end{proof}
