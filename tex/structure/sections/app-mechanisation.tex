@@ -1,4 +1,162 @@
 % Part F writes this file.
+% Placeholder of part F, reported to the coordinator: the tag of this
+% version of the paper in the repository, which the coordinator fills.
+\providecommand{\papertag}{\texttt{[tag]}}
 \section{Mechanisation and computed checks}\label{app:mechanisation}
 
-To be written.
+Which results of this paper has a machine checked? A Lean library proves
+those of Table~\ref{tab:lean}, as stated or in the reading that the table
+gives. The others, among them contraction systems, the staging theorem for
+programmes with groups, the polynomial semantics, masking, characters and
+the limits of plain representations, are proved by hand. The computed
+checks of Table~\ref{tab:computed} are evidence on examples, not proofs.
+The repository of the library \cite{TSRepo}, at the tag \papertag{} of
+this paper, holds in the folder \texttt{tex/structure/record} the
+declarations and what they prove, item by item, and the inventory of the
+computed checks; and in the folder \texttt{tex/structure/checks} the
+scripts of the first two checks, the logs of their runs and how to run
+them.
+
+\paragraph{The library.}
+The library formalises the calculus of Sections~\ref{sec:calculus}
+and~\ref{sec:remember} in Lean~4, at commit \texttt{8438f77d}. Its core
+depends on Lean alone, and a second package on Mathlib and the core; its
+continuous integration treats every warning as an error and admits no
+axiom beyond Lean's three standard ones. Its proofs are classical: it
+computes principal unifiers, with certificates, but not executions, whose
+classes it takes as a quotient with chosen representatives. Its general
+objects are programmes whose groups are trivial, without weights or
+degrees; the second package adds the groups of the classes of one
+execution, and weights. We did not find another mechanisation of stellar
+resolution; the implementations we found are executable prototypes, the
+program of Eng's thesis \cite[\S51.1]{Eng2023} and Stellogen
+(\url{https://github.com/engboris/stellogen}).
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & Items & What Lean proves \\
+\midrule
+The syntax (Section~\ref{sec:calculus}) & F1, F4 &
+  a reformulation, more general; no literal is complementary to itself \\
+Facts~\ref{fact:descent} and~\ref{fact:staged-unification} & F31, F33 &
+  as stated, with lists of equations for sets \\
+Execution of plain programmes (Definitions~\ref{def:completion},
+  \ref{def:execution} and~\ref{def:forget}) & F7 &
+  for every completion; the plain residual of a class does not depend on
+  its representative or on the unifier \\
+Plain programmes read as programmes (Section~\ref{sec:remember});
+  Fact~\ref{fact:covers} & F45, F34 &
+  the two executions agree; covers, for plain programmes \\
+\midrule
+Theorem~\ref{thm:staging} & package &
+  for $X$ whose groups are trivial and $W$ free of $A$: expansion is a
+  bijection from the classes of $(X_A + W)_B$ onto those of
+  $(X + W)_{A \cup B}$ that keeps residuals up to variants, and a
+  bijection on automorphisms \\
+Theorem~\ref{thm:algebra}, with the groups forgotten & F47, F49 &
+  sums, congruence, executing twice, associativity and idempotence, for
+  programmes whose groups are trivial \\
+\midrule
+Definition~\ref{def:readings}; the cycles behind
+  Proposition~\ref{prop:hierarchy} & F8, F9, F13 &
+  the comparisons of executions on sets and on counts; the covers of a
+  loop, pairwise not isomorphic, and their rotations \\
+Theorem~\ref{thm:forgetting} & F46 &
+  in part, for trivial groups and $A \subseteq B$: the comparison is onto
+  and keeps residuals; its fibres; the tree and finite cases \\
+Theorem~\ref{thm:weights} & package &
+  the weights of one execution, for $A \subseteq B$, with weights on the
+  indices and no degrees \\
+Lemma~\ref{lem:rigidity} & F40 & as stated \\
+\midrule
+The mechanisms (Examples~\ref{ex:competition}, \ref{ex:eligibility},
+  \ref{ex:symmetry} and~\ref{ex:tripleA}) and
+  Proposition~\ref{prop:irredundance} & F10--F15, F35, C1 &
+  the witnesses, under each completion, and the stuck list behind
+  drop-out \\
+Theorems~\ref{thm:closure} and~\ref{thm:closure-counting} & C2--C5 &
+  as stated, and the witnesses that their hypotheses are needed \\
+Proposition~\ref{prop:H}; Remark~\ref{rem:mll} & F50, C6 & as stated \\
+\midrule
+Fact~\ref{fact:maximality} & F32 & as stated \\
+Definition~\ref{def:expansion}, Theorem~\ref{thm:surjection},
+  Corollary~\ref{cor:surjection} & F36--F38 &
+  as stated, and under completeness with \cond{private} \\
+Propositions~\ref{prop:split} and~\ref{prop:rig-finite},
+  Corollaries~\ref{cor:inclusions}, \ref{cor:finite}
+  and~\ref{cor:ground} & F36, F39, F41--F44 &
+  as stated; Corollary~\ref{cor:ground} on sets also without
+  groundness \\
+Propositions~\ref{prop:classification} and~\ref{prop:symbols}; located
+  linear programmes & F28, F30 & as stated \\
+The statements of the sources that fail \cite{SourcesNote} &
+  F2, F3, F5, F6, F16--F27 &
+  the readings of the sources' definitions; each failure on its
+  witnesses, for the selections closed under $\operatorname{op}$; the
+  premises \\
+\bottomrule
+\end{tabularx}
+\caption{The results that the Lean library proves. The items are those of
+the declaration list in the repository, which says what is by hand;
+``package'' refers to its section on the second package.}
+\label{tab:lean}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
+\toprule
+Result & What is computed & Outcome \\
+\midrule
+Theorem~\ref{thm:staging}, with Corollary~\ref{cor:laws},
+  Theorem~\ref{thm:weights} and Proposition~\ref{prop:privacy} &
+  both sides, class by class, on ground programmes with groups and
+  kernels: $8$ by hand, $1{,}138$ random or targeted, up to $7$ leaves;
+  three broken comparisons, on $400$ more &
+  agreement where the hypotheses hold; each broken one fails \\
+Theorem~\ref{thm:multiplicities} &
+  the wire; the $2^k$ splittings; the series of two and three stages;
+  commutation; two mutants; $390$ programmes with variables, up to
+  degree~$3$ & agreement; the mutants are told apart \\
+Proposition~\ref{prop:privacy}, with (P2) on $A \setminus B$ only &
+  both sides on small programmes, up to degree~$4$ & agreement \\
+Theorem~\ref{thm:counts-compose}, against
+  Definition~\ref{def:character} &
+  brute force: kernels, both completions, cycles with holonomy, the group
+  $D_4$ & no mismatch in more than $4{,}000$ pairs $(K, y)$ \\
+Proposition~\ref{prop:cycle-types}, Theorem~\ref{thm:wheels},
+  Corollary~\ref{thm:gassmann} &
+  the example; the classes beside wheels for the subgroups of
+  $\mathfrak{S}_2$ to $\mathfrak{S}_4$, and the numbers of double cosets
+  for those of $\mathfrak{S}_1$ to $\mathfrak{S}_6$; Gassmann pairs in
+  $\mathfrak{S}_6$ to $\mathfrak{S}_8$, one beside $13$ contexts &
+  agreement; equal numbers exactly for Gassmann-equivalent subgroups \\
+Theorem~\ref{thm:full-counts} & its probes, in $14$ cases; with labels
+  forgotten, a witness beside $6$ contexts & agreement \\
+Theorem~\ref{thm:full-weights} & the reading of the probes, for three
+  modules to degree~$3$ & agreement \\
+The families $(V_4, V_4, 1)$ and $(C_2, C_2, C_2)$ over $L_4$
+  (Section~\ref{sec:conclusion}) &
+  characters, weights, and classes beside all wheels; actions and
+  quotients in $700$ trials; the invariant double covers of a class with
+  group $V_4$ &
+  equal; all free and solvable; $7$ covers, all with groups of
+  order~$8$ \\
+Question~\ref{q:closed-finite} & searches over hundreds of thousands of
+  small finite ground programmes & no pair found \\
+Theorem~\ref{thm:caps} and the limits under completeness &
+  both completions, up to degree~$4$ & agreement \\
+Theorems~\ref{thm:masking-linear} and~\ref{thm:masking} &
+  $8$ orders and $7$ monoids; $60$ random derivation systems &
+  agreement; no failure \\
+\bottomrule
+\end{tabularx}
+\caption{The computed checks, evidence on finite examples, not proofs.
+The first two have their scripts and logs in the repository; the scripts
+of the others are not there, and its inventory says what each computed.}
+\label{tab:computed}
+\end{table}
