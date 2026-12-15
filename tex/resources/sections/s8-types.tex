@@ -968,3 +968,160 @@ flat point has this cone, whose ray contains none of the vectors $e_{\sy
 a, t} + e_{\sy b, t'}$; so the meet of the principal predicates of two
 ground finite flat points is principal, and no finite flat point
 generates it.
+
+% ---------------------------------------------------------------------------
+\subsection{Compositional tests}\label{types:sec-compositional}
+% ---------------------------------------------------------------------------
+
+At $\Fe$, the tensor of two finitely presented types need not be finitely
+based (Theorem~\ref{thm:finite-presentations}(2)), and yet the proof nets
+of each sequent are singled out by finitely many tests (\compIII,
+Corollary ``Finite tests at $\Fe$''). Can such tests be built from tests
+of the parts? \compIII\ answers through the wire $w := [\sy a_1^-(y),
+\sy a_2^+(y)]$, the series of the only proof net of $\alpha^* \tm
+\alpha$. By its Theorem ``The closed wire'', at a focus that accepts
+$\emptyconf$, the uniform points of every unit-free formula of
+multiplicative linear logic, for interval types, are exactly the series
+of its proof nets if and only if the predicate $\eqto{w}$ is closed. When
+it is, the series of the proof nets of a formula are exactly the series
+that pass the composites $z \circ p \circ h$, where $h$ runs over the
+block tests of a switching with one block left open, $p$ over the probes
+of that block, which are morphisms into the interface of the wire, and
+$z$ over the tests of $\alpha^* \tm \alpha$ (\compIII, Section ``Finitely
+many tests''). At $\Fe$ the wire is closed, and finitely many composites
+suffice.
+
+At $\Ffin$, $\FGoI$ and $\Fset$ the wire is not closed, as the scalar
+$\emptyconf$ is absorbed: if $x \circ w$ is accepted, so is $x \circ (w +
+\emptyconf) = x \circ w + \emptyconf$, so that $w + \emptyconf$ satisfies
+$\cl\eqto{w}$. At $\Fone$ the closure of $\eqto{w}$ is the set of the
+wires with plain terms attached, of total weight $1$ (\compIII, Section
+``The closed wire''). At these four foci no tests single out the proofs,
+not even those of $\alpha^* \tm \alpha$. So, at a focus that accepts
+$\emptyconf$, tests that single out the proof nets of every formula exist
+exactly when the wire is closed, and then they can be built from tests of
+the parts.
+
+What is not compositional is the types. For $D := (\alpha \tp \alpha^*)
+\tp (\beta \tp \beta^*)$, at $\Fone$ and $\Fe$, the \tgt\ types that the
+connectives build from interpretations of the atoms admit every series on
+the interface of $D^* \tm D$ as a uniform point (\compIII, Theorem
+``Proved below''(2)), and at $\Fe$ the tensor of finitely presented types
+need not be finitely based (Theorem~\ref{thm:finite-presentations}(2)).
+The positive counterpart of finite presentations is a factorisation of the
+tests, not a finite presentation of the types.
+
+% ---------------------------------------------------------------------------
+\subsection{Undecidable point equality}\label{types:sec-point-equality}
+% ---------------------------------------------------------------------------
+
+The test number measures how many tests say what a type is. How hard is
+it to say when two maps of types are equal? Call two maps $f, g \colon A
+\to B$ \emph{point-equal} when $f \circ u = g \circ u$ for every point
+$u$ of $A$ (\compIII). Point equality ignores tests and compares outputs.
+Even between two fixed types with three points in all, and for finite
+programmes with weights $1$, it cannot be decided.
+
+The smallest example of the mechanism is Example ``A counter'' of
+\compIII: the clauses $[\sy a^+(\nil)]$ and $[\sy a^-(y), \sy a^+(\sy
+s(y))]$, executed with $[\sy a^-(y)]$, have one class for each length of
+path, and no cycle, as a cycle would make a variable a proper subterm of
+itself. A path of clauses that carries a counter can carry a machine.
+
+\paragraph{The types and the compilation.} Let $R := \{\sy p, \sy n\}$
+and $S := \{\sy o\}$, all with the sign $+$, and
+\begin{leftdisplay}
+A &:= \bigl(R, \eqto{u}, \false\bigr), & u &:= [\sy p^+(y), \sy n^+(y)],\\
+B &:= \bigl(S, \eqto{\zs} \orp \eqto{e}, \false\bigr), & e &:= [\sy
+  o^+(\nil)],
+\end{leftdisplay}
+compatible types at every focus, with no tests (\compIII, Definition
+``Compatible, interval and tight types''). A map $A \to B$ is a morphism
+$f \colon R \to S$ with $f \circ u \in \{\zs, e\}$. A deterministic
+two-counter machine $M$ has finitely many states, among them an initial
+state $q_0$ and a halting state $q_h$, and for each other state $q$ one
+instruction: increment counter $i$ and go to $q'$; or, if counter $i$ is
+$0$, go to $q'$, and otherwise decrement it and go to $q''$. Whether $M$
+halts from $q_0$ with both counters $0$ is undecidable
+\cite{Minsky1967}. Code the states by distinct symbols, the numbers by
+the numerals $\sy s^m(\nil)$ for a symbol $\sy s$, and a state $q$ with
+the counters $t_1$, $t_2$ and the clock $t_3$ by the term
+\begin{leftdisplay}
+\mathrm{cf}(q, t_1, t_2, t_3) &:= \bigl(q, (t_1, (t_2, t_3))\bigr).
+\end{leftdisplay}
+The series $f_M \colon R \to S$ has the following clauses, each of the
+weight $1$: the start clause $[\sy p^-(\mathrm{cf}(q_0, \nil, \nil,
+\nil))]$; for an increment of counter $1$ from $q$ to $q'$, the clause
+\begin{leftdisplay}
+\bigl[\sy n^-(\mathrm{cf}(q, y_1, y_2, y_3)),\ \sy p^-(\mathrm{cf}(q',
+  \sy s(y_1), y_2, \sy s(y_3)))\bigr];
+\end{leftdisplay}
+for a test of counter $1$ at $q$, the two clauses
+\begin{leftdisplay}
+&\bigl[\sy n^-(\mathrm{cf}(q, \nil, y_2, y_3)),\ \sy p^-(\mathrm{cf}(q',
+  \nil, y_2, \sy s(y_3)))\bigr],\\
+&\bigl[\sy n^-(\mathrm{cf}(q, \sy s(y_1), y_2, y_3)),\ \sy
+  p^-(\mathrm{cf}(q'', y_1, y_2, \sy s(y_3)))\bigr];
+\end{leftdisplay}
+the same for counter $2$; and the end clause $[\sy n^-(\mathrm{cf}(q_h,
+y_1, y_2, y_3)), \sy o^+(\nil)]$. Its literals on $R$ are negative and
+its literal on $S$ is positive, so it is a morphism $R \to S$. Each
+transition clause advances the clock.
+
+\begin{theorem}[Undecidable point equality]%
+\label{types:undecidable-equality}
+At every focus, for every deterministic two-counter machine $M$, $f_M$
+is a map $A \to B$, and
+\begin{leftdisplay}
+f_M \circ u &= \begin{cases} e & \text{if } M \text{ halts},\\
+  \zs & \text{otherwise.} \end{cases}
+\end{leftdisplay}
+\begin{enumerate}
+\item So $f_M$ and the map $\zs$ are point-equal exactly when $M$ does
+  not halt. Point equality of maps $A \to B$ given by finite programmes
+  with weights $1$ is co-r.e.-hard, so undecidable, and no recursively
+  enumerable proof system is sound and complete for it.
+\item The same holds with the tests $\pol\eqto{u}$ on $A$ and
+  $\eqto{\emptyconf}$ on $B$.
+\item Each degree can be computed: for a finite programme with rational
+  weights and positive integer degrees, the classes of each degree of its
+  graded execution are finitely many and can be listed. With the degree
+  $1$ on every clause, a halting run of $M$ with $k$ steps appears in the
+  degree $2k + 3$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{types:app-point-equality}. Every clause of
+$f_M$ and of $u$ has at most two literals on $R$, so an accepted
+interaction of $u + f_M$ is a path or a cycle that alternates clauses of
+$f_M$ and instances of $u$. Around a cycle the clock asks for a term
+equal to a proper successor of itself, which has no unifier, as in
+Example ``A counter''. A path runs from the start clause to the end
+clause, and it is solvable exactly when it spells the run of $M$ to
+$q_h$; it has one instance of the start clause, so its only automorphism
+is the identity (\compIII, Lemma ``Free action''). The reduction is the
+classical simulation of a counter machine by Horn clauses: Horn clauses
+compute every computable function \cite{Tarnlund1977}, and one binary
+clause with two unit clauses already has the power of Turing machines
+\cite[Cor.~8.1]{DevienneLebegueParrainRoutierWurtz1996}. Stellar
+resolution is Turing-complete \cite[Theorem~36]{EngSeiller2020},
+\cite[Proposition~3.7]{EngSeiller2022}. What is new here is the
+consequence for typed equality: the maps lie in one fixed hom-set of
+compatible types, with a single point to test.
+
+\paragraph{What was learned.} A closed predicate need not be the polar of
+finitely many tests, at any of the five foci, on one symbol, and through
+a tensor. At $\Ffin$ and $\FGoI$ an outcome is a sum of monomials in the
+weights of the point, and a test of a tensor can sit at the critical
+point of a branching process, for one point at a time. At $\Fone$ and
+$\Fe$ a test must meet exact identities, which finitely many tests leave
+room to perturb. At $\Fset$ the verdict reads only supports, through two
+cones and two bits; there the tensor keeps finite test bases, the order
+of principal predicates is read from the cones, and the principal
+predicate of a finite flat point with no weight at $\emptyconf$ has a
+finite test basis exactly when its rank is $0$. Where the wire is closed,
+the tests that single out the proofs factor through it, even at $\Fe$,
+where the tensor loses finite test bases. And equality of maps, read on
+points alone, is undecidable at fixed types, although each degree is
+computable.
