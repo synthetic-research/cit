@@ -1,4 +1,276 @@
-% Part D writes this file.
-\section{Copying and discarding}\label{sec:copying}
+% ===========================================================================
+\section{Copying and discarding}\label{sec:copying}\label{sec:exponentials}
+% ===========================================================================
 
-To be written.
+In linear logic, only the formulas marked by an exponential modality may
+be copied or discarded, and a model of the exponential must say what
+copying and discarding are. When can a series be copied and discarded
+coherently? Copying an object $R$ is a morphism $\delta \colon R \to R
+\otimes R$, into two relabelled copies of $R$, and discarding it a
+morphism $\omega \colon R \to I$. Coherence asks that discarding either
+copy give back the original, that copying one of the two copies again give
+the same result whichever is copied, and that exchanging the copies change
+nothing:
+\begin{leftdisplay}
+&(\omega \otimes \mathrm{id}_R) \circ \delta = \mathrm{id}_R =
+  (\mathrm{id}_R \otimes \omega) \circ \delta,\\
+&(\delta \otimes \mathrm{id}_R) \circ \delta = (\mathrm{id}_R \otimes
+  \delta) \circ \delta, \qquad \swap \circ \delta = \delta,
+\end{leftdisplay}
+up to the structure isomorphisms, which in $\Prog$ relabel
+(Theorem~\ref{thm:prog}). In a symmetric monoidal category, a triple $(R,
+\omega, \delta)$ with these laws is a \emph{commutative comonoid}.
+
+On $R = \{\sy a\}$, with the sign $+$ and the relabelled copies $\sy a'$
+and $\sy a''$, the natural candidates are the sum of the wires to the two
+copies and the empty series:
+\[
+  \Delta := [\sy a^-(y), \sy a'^{\,+}(y)] + [\sy a^-(y), \sy a''^{\,+}(y)]
+  \colon \{\sy a\} \to \{\sy a'\} \otimes \{\sy a''\}, \qquad \zs \colon
+  \{\sy a\} \to I.
+\]
+They form a commutative comonoid (Lemma~\ref{lem:cartesian} below). A
+point $u$ of $\{\sy a\}$ should be copied to $u' + u''$, where $u'$ and
+$u''$ are $u$ relabelled to the two copies, and discarded to $\zs =
+\mathrm{id}_I$.
+
+\begin{example}[Copying a clause]\label{copying:ex-clause}
+With the closed terms $c_0 := \nil$ and $c_1 := (\nil, \nil)$ of
+Example~\ref{ex:one-symbol}, take the points
+\[
+  v_1 := [\sy a^+(c_0)], \qquad v_2 := [\sy a^+(c_0), \sy a^+(c_1)],
+  \qquad \emptyconf
+\]
+of $\{\sy a\}$, whose clauses have one, two and no literals. A wire has
+one literal on $\sy a$, so an accepted interaction of $\Delta \circ v =
+(v + \Delta)_{\{\sy a\}}$ is one instance of a clause of $v$ with a wire
+linked at each of its literals (Figure~\ref{copying:fig-clause}); its
+only automorphism is the identity (Lemma~\ref{lem:free-action}). Against
+$\zs$ no literal can be linked. Hence
+\begin{leftdisplay}
+&\Delta \circ v_1 = v_1' + v_1'', &&\zs \circ v_1 = \zs,\\
+&\Delta \circ v_2 = v_2' + v_2'' + [\sy a'^{\,+}(c_0), \sy
+  a''^{\,+}(c_1)] + [\sy a''^{\,+}(c_0), \sy a'^{\,+}(c_1)], &&\zs \circ
+  v_2 = \zs,\\
+&\Delta \circ \emptyconf = \emptyconf, &&\zs \circ \emptyconf =
+  \emptyconf.
+\end{leftdisplay}
+Only $v_1$ is copied and discarded. The two literals of $v_2$ choose their
+copies independently, and the clause without literals passes through
+both, once, where copying should give it twice.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % (a) the clause of v_1 and one wire
+  \node[ts clause=2] (w) at (0, -1.5) {$\sy a^-(y)$
+    \nodepart{two} $\sy a'^{\,+}(y)$};
+  \path (w.one north) ++(0, 1.1) node[ts clause=1, anchor=south] (v)
+    {$\sy a^+(c_0)$};
+  \draw[ts link] (v.south) -- node[right, ts symbol] {$y \eqd c_0$}
+    (w.one north);
+  \node[ts label] at (0, -2.4) {(a) residual $[\sy a'^{\,+}(c_0)]$};
+  % (b) the clause of v_2 and two wires
+  \begin{scope}[xshift=6.2cm]
+    \node[ts clause=2] (u) at (0, 0) {$\sy a^+(c_0)$
+      \nodepart{two} $\sy a^+(c_1)$};
+    \node[ts clause=2] (w1) at (-1.75, -1.5) {$\sy a^-(y)$
+      \nodepart{two} $\sy a'^{\,+}(y)$};
+    \node[ts clause=2] (w2) at (1.75, -1.5) {$\sy a^-(y)$
+      \nodepart{two} $\sy a''^{\,+}(y)$};
+    \draw[ts link] (u.one south) -- node[above left, ts symbol]
+      {$y \eqd c_0$} (w1.one north);
+    \draw[ts link] (u.two south) -- node[above right, ts symbol]
+      {$y \eqd c_1$} (w2.one north);
+    \node[ts label] at (0, -2.4) {(b) residual $[\sy a'^{\,+}(c_0), \sy
+      a''^{\,+}(c_1)]$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Copying with the sum $\Delta$ of two wires. (a) An accepted
+interaction of $\Delta \circ v_1$; the other one uses the wire to $\sy
+a''$. (b) One of the four accepted interactions of $\Delta \circ v_2$:
+each literal of the clause chooses its wire.}
+\label{copying:fig-clause}
+\end{figure}
+
+So a clause is copied and discarded when it has exactly one literal on
+the interface, one \emph{output} (Lemma~\ref{lem:cartesian}). A clause
+without one survives discarding, and a clause with several has its
+outputs distributed among the copies.
+
+% ---------------------------------------------------------------------------
+\subsection{No finite products}\label{copying:products}\label{def:karoubi}
+% ---------------------------------------------------------------------------
+
+Is there a better choice, perhaps on other objects? In a category with
+finite products, the diagonals and the morphisms to the terminal object
+copy and discard every morphism. The example shows the obstacle in
+$\Prog$: a composition never removes a clause without literals on the
+interface that it executes.
+
+\begin{lemma}[Surviving clauses]\label{lem:surviving}
+Let $f \colon R \to S$ and $g \colon S \to Q$ be morphisms of $\Prog$.
+\begin{enumerate}
+\item If $E$ is a clause of $f$ without literals on $S$, then $(g \circ
+  f)(E) \ge f(E)$; likewise for a clause of $g$.
+\item For the empty series $\zs \colon S \to Q$, $\zs \circ f$ is the sum
+  of the $f(E) \, E$ over the clauses $E$ of $f$ without literals on $S$;
+  likewise $g \circ \zs$, for $\zs \colon R \to S$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+One instance of such a clause $E$, without links, is an accepted
+interaction: it is connected, it has no equation to solve, and it is
+complete on $S$, where it has no literal. Its class contributes $f(E) \,
+E$, the other classes add terms in $[0, \infty]$, and against $\zs$
+nothing can be linked (Appendix~\ref{copying:app-surviving}). So the empty
+series is no zero morphism: it is $\mathrm{id}_I$
+(Theorem~\ref{thm:prog}), and composing with it keeps every clause without
+literals on the executed interface.
+
+Could products exist after adding objects? A morphism $\varphi \colon R
+\to R$ with $\varphi \circ \varphi = \varphi$, an \emph{idempotent},
+describes the part of $R$ that it fixes; in a category in which $\varphi
+= i \circ r$ for morphisms with $r \circ i = \mathrm{id}$, that part is an
+object, a retract of $R$. Adding such an object for every idempotent
+gives the \emph{Karoubi envelope} $\Kar(\mathbf{C})$ of a category
+$\mathbf{C}$. Its objects are the pairs $(R, \varphi)$ of an object $R$ of
+$\mathbf{C}$ and an idempotent $\varphi$ of $R$; its morphisms, composed
+as in $\mathbf{C}$, and its identities are
+\begin{leftdisplay}
+&f \colon (R, \varphi) \to (S, \psi), \text{ a morphism } f \colon R \to
+  S \text{ of } \mathbf{C} \text{ with } \psi \circ f = f = f \circ
+  \varphi,\\
+&\mathrm{id}_{(R, \varphi)} := \varphi.
+\end{leftdisplay}
+We identify $R$ with $(R, \mathrm{id}_R)$, so that $\mathbf{C}$ is a full
+subcategory. In $\Kar(\Prog)$ the unit is $(I, \zs)$, as $\mathrm{id}_I =
+\zs$. A \emph{point} of $(R, \varphi)$ is a morphism $(I, \zs) \to (R,
+\varphi)$, a point $u$ of $R$ with $\varphi \circ u = u$, and a
+\emph{test} is a morphism $(R, \varphi) \to (I, \zs)$, a test $x$ of $R$
+with $x \circ \varphi = x$; we write $\Point(R, \varphi)$ and $\Test(R,
+\varphi)$ for them. Every object $(R, \varphi)$ has the point $\varphi
+\circ \zs$ and the test $\zs \circ \varphi$.
+
+\begin{lemma}[Splitting keeps the structure]\label{lem:karoubi}
+\leavevmode
+\begin{enumerate}
+\item $\Kar(\Prog)$ is compact closed, with the tensor product $(R,
+  \varphi) \otimes (S, \psi) := (R \otimes S, \varphi + \psi)$, the unit
+  $(I, \zs)$ and the dual $(R, \varphi)^* := (R^*, \varphi)$, where
+  $\varphi$, a series on $R^* \otimes R$, is read as a morphism $R^* \to
+  R^*$. Its scalars are those of $\Prog$, and on the full subcategory
+  $\Prog$ its structure is that of $\Prog$.
+\item At every focus, the definitions of Sections~\ref{sec:observation}
+  and~\ref{sec:types} apply to the objects of $\Kar(\Prog)$, with these
+  points and tests, and Lemmas~\ref{lem:polars} and~\ref{lem:transfer},
+  Propositions~\ref{prop:lattice}, \ref{prop:closing}
+  and~\ref{prop:compatible-maps}, and Theorems~\ref{thm:intervals}
+  and~\ref{thm:interval-formulas} hold for them. So the \compat, \intv\
+  and \tgt\ types on the objects of $\Kar(\Prog)$ form $*$-autonomous
+  categories $\CatC(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and
+  $\CatT(\Kar(\Prog))$; the types on interfaces form full subcategories,
+  on which their structure is that of $\CatC$, $\CatI$ and $\CatT$.
+\item With $L(\Psi) := (\Psi, \false, \true)$ and $G(\Psi) := (\Psi,
+  \true, \false)$ for objects $\Psi$ of $\Kar(\Prog)$, the forgetful
+  functor $U$ from the types of each kind has the adjoints $L \dashv U
+  \dashv G$ of Theorem~\ref{thm:adjoints}: for \compat\ types at every
+  focus, and for \intv\ and \tgt\ types at every focus that rejects
+  $s_\infty$. At a focus that accepts $s_\infty$, neither $L(\Psi)$ nor
+  $G(\Psi)$ is an \intv\ type, for any object $\Psi$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The Karoubi envelope of a compact closed category is compact closed:
+its structure maps, composed with idempotents, serve, and the transpose
+of an idempotent is one. The proofs of Sections~\ref{sec:observation}
+and~\ref{sec:types} compose points, tests and morphisms and use the
+compact closed structure; stability holds with the morphism $u \otimes
+\psi$ in place of $u \otimes \mathrm{id}_S$, as it sends a point $v$ of
+$(S, \psi)$ to $u + v$. For \compat\ types, the maps $A \to \cunitm$, for
+$\cunitm = (I, \foc, \eqto{\zs})$, are the tests of $A$, which makes $A
+\mapsto A^*$ the duality of a $*$-autonomous category. For~(3), every
+morphism out of $L(\Psi)$, and every morphism into $G(\Psi)$, is a map.
+On $(R, \varphi)$, every test meets the point $\varphi \circ \zs +
+s_\infty$ in $s_\infty$, and the test $\zs \circ \varphi + s_\infty$ meets
+every point in $s_\infty$; so $\false$ is closed, on the points and on the
+tests, exactly when the focus rejects $s_\infty$
+(Appendix~\ref{copying:app-karoubi}).
+
+\begin{proposition}[No finite products]\label{prop:no-products}
+\leavevmode
+\begin{enumerate}
+\item $\Prog$ has no terminal object, and no two interfaces have a
+  product. $\Kar(\Prog)$ has no terminal object, and its unit $(I, \zs)$
+  has no product with itself.
+\item Take the \compat\ types at any focus, or the \intv\ or the \tgt\
+  types at a focus that rejects $s_\infty$, as the five foci do, over
+  $\Prog$ or over $\Kar(\Prog)$. Their category has no terminal object.
+  Over $\Prog$ no two types have a product in it, and over $\Kar(\Prog)$
+  no two types on the unit have a product in it.
+\item Over $\Prog$, at every focus, none of $\CatC$, $\CatI$ and $\CatT$
+  has a terminal object.
+\end{enumerate}
+Dually, none of these categories has an initial object, and the
+corresponding coproducts do not exist.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Adding a scalar to a morphism commutes with composition. In $\Prog$, let
+$\bar u$ and $\bar v$ be the greatest points of $R$ and $S$, with the
+weight $\infty$ at every configuration that lies on them. A product of
+$R$ and $S$ would have points with the projections $(\bar u, \zs)$ and
+$(\zs, \bar v)$, and by Lemma~\ref{lem:surviving}(1) they have no clause
+without literals. Their sum $u$ has the projections $\bar u$ and $\bar
+v$, as composition is monotone, and so has $u + \emptyconf$, as $\bar u$
+and $\bar v$ already have the weight $\infty$ at $\emptyconf$. In
+$\Kar(\Prog)$ an idempotent with the weight $\infty$ at $\emptyconf$
+absorbs the added $\emptyconf$, and other morphisms serve. Part~(2)
+follows from~(1) and the adjoints: as a right adjoint, $U$ carries a
+terminal type to a terminal object and a product of types to a product of
+their objects. For~(3) at a focus that accepts $s_\infty$, adding
+$s_\infty$ to $\mathrm{id}_A$ gives a second map $A \to A$ for every
+\intv\ type $A$ (Appendix~\ref{copying:app-no-products}).
+
+Part~(3) does not extend to $\Kar(\Prog)$: the series $s_\infty$ is an
+idempotent of $I$, and the object $(I, s_\infty)$ has the single
+endomorphism $s_\infty$. At a focus that accepts $s_\infty$, we do not
+know whether two \intv\ or \tgt\ types can have a product, or whether
+these types over $\Kar(\Prog)$ have a terminal object. In a compact closed
+category, finite products are biproducts \cite[Thm.~1]{Houston2008}, so
+by~(1) neither $\Prog$ nor $\Kar(\Prog)$ has finite biproducts. A Seely
+category, another standard model of the exponential, has finite products
+\cite{Mellies2009}; by~(2) and~(3), no category of types considered here
+is one, except possibly the \intv\ and the \tgt\ types over $\Kar(\Prog)$
+at a focus that accepts $s_\infty$.
+
+Could products appear in a quotient of $\Prog$, which identifies
+morphisms and keeps the objects? A \emph{congruence} on $\Prog$ is an
+equivalence relation $\sim$ on each $\Prog(R, S)$ such that $g \circ f
+\circ h \sim g \circ f' \circ h$ whenever $f \sim f'$; the quotient
+$\Prog/{\sim}$ has the interfaces as objects and the classes $[f]$ as
+morphisms.
+
+\begin{proposition}[No products in a quotient]\label{prop:no-quotient-products}
+Let $\sim$ be a congruence on $\Prog$ such that, for all scalars $s \sim
+s'$, $\Fe(s)$ holds exactly when $\Fe(s')$ does, and $\FGoI(s)$ exactly
+when $\FGoI(s')$ does. Then $\Prog/{\sim}$ has no terminal object, and
+no two interfaces have a product in it. Dually, it has no initial
+object, and no two interfaces have a coproduct in it.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Read as a test, the scalar $\emptyconf$ meets a point $u$ in
+$\emptyconf$ plus the clauses of $u$ without literals. So $\Fe$ tells
+whether $u$ has such a clause, and $\FGoI$ whether $u(\emptyconf) =
+\infty$; equivalent points agree on both, and the argument for $\Prog$
+runs on representatives, with the empty test telling $u$ from $u +
+\emptyconf$ at $\Fe$ (Appendix~\ref{copying:app-no-quotient}). The
+proposition concerns the congruences that keep the objects of $\Prog$ and
+the verdicts of $\Fe$ and $\FGoI$ on scalars, and its proof uses points
+with the weight $\infty$; it says nothing about quotients of the
+categories of types, or about constructions that add or remove
+objects.

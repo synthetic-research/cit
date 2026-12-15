@@ -1,4 +1,277 @@
-% Part D writes this file.
-\subsection{Proofs for Section~\ref{sec:copying}}\label{app:proofs-copying}
+\subsection{Proofs for Sections~\ref{sec:copying} and~\ref{sec:limitations}}\label{app:proofs-copying}\label{copying:app-proofs}
 
-To be written.
+This subsection proves the results of Sections~\ref{sec:copying}
+and~\ref{sec:limitations} whose proofs are only sketched there.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{lem:surviving}}\label{copying:app-surviving}
+% ---------------------------------------------------------------------------
+
+By rule (X1), $g \circ f = (f + g)_S$ may be computed with the programme
+that has an index for each clause of $f$ and one for each clause of $g$,
+with their weights. A pair on $S$ joins a literal of $f$ to a literal of
+$g$, as the literals of $f$ on $S$ have the signs of $S$ and those of $g$
+the opposite signs.
+
+(1) One instance of $E$, without links, is an accepted interaction: it is
+connected, it has no equation to solve, and it is complete on $S$, as $E$
+has no literal on $S$. Its weight is $f(E)$, or $g(E)$, its residual is
+$E$, and its only automorphism is the identity. The other classes add
+terms in $[0, \infty]$.
+
+(2) The series $\zs$ has no clause, so no interaction of $f + \zs$ has a
+link. An accepted interaction is then one instance of a clause of $f$,
+without literals on $S$ by completeness, and~(1) gives its term. The same
+holds for $\zs + g$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{lem:karoubi}}\label{copying:app-karoubi}
+% ---------------------------------------------------------------------------
+
+(1) Let $\mathbf{C}$ be a compact closed category. The tensor product of
+two morphisms of $\Kar(\mathbf{C})$ is one, since $(\varphi_2 \otimes
+\psi_2) \circ (f \otimes f') \circ (\varphi_1 \otimes \psi_1) =
+(\varphi_2 \circ f \circ \varphi_1) \otimes (\psi_2 \circ f' \circ
+\psi_1)$. The structure isomorphisms of $\mathbf{C}$, composed with
+tensor products of idempotents, are natural isomorphisms of
+$\Kar(\mathbf{C})$ and satisfy the coherence conditions, because those of
+$\mathbf{C}$ are natural and do. The transpose $\varphi^*$ of an
+idempotent $\varphi$ of $R$ is idempotent and slides along the unit of
+the duality, $(\varphi^* \otimes \mathrm{id}_R) \circ \mathrm{cup}_R =
+(\mathrm{id}_{R^*} \otimes \varphi) \circ \mathrm{cup}_R$. So $(\varphi^*
+\otimes \varphi) \circ \mathrm{cup}_R$ and $\mathrm{cap}_R \circ (\varphi
+\otimes \varphi^*)$ are a unit and a counit for $(R^*, \varphi^*)$: each
+composite of a zigzag identity is the zigzag composite of $\mathbf{C}$
+with copies of $\varphi$ along its path, hence a power of $\varphi$,
+which is $\varphi$, the identity of $(R, \varphi)$. In $\Prog$, composing
+with wires relabels (Theorem~\ref{thm:prog}), so the transpose of $f
+\colon R \to S$ is $f$ itself, read as a morphism $S^* \to R^*$; both lie
+on $R^* \otimes S$. Since $\mathrm{id}_I = \zs$, every scalar $s$ is a
+morphism $(I, \zs) \to (I, \zs)$, as $\zs \circ s = s = s \circ \zs$. An
+interface has the same points, tests and morphisms in both categories,
+and the tensor product, the dual and the unit of interfaces are those of
+$\Prog$.
+
+(2) The points and the tests of $(R, \varphi)$ are morphisms of
+$\Kar(\Prog)$, and their outcome $x \circ u$ is a scalar. The proofs of
+the listed results use the following facts about $\Prog$, and each holds
+in $\Kar(\Prog)$.
+\begin{itemize}
+\item Lemma~\ref{lem:polars} holds for every relation between points and
+  tests, and transfer uses only the associativity of composition.
+\item Stability uses, for a point $u$ of $R$, the morphism $u \otimes
+  \mathrm{id}_S$, which sends a point $v$ of $S$ to $u + v$. For a point
+  $u$ of $(R, \varphi)$, the series $u \otimes \psi = u + \psi$ is a
+  morphism $(S, \psi) \to (R, \varphi) \otimes (S, \psi)$, as $(\varphi +
+  \psi) \circ (u + \psi) = \varphi \circ u + \psi \circ \psi = u + \psi$
+  and $(u + \psi) \circ \psi = u + \psi$ by independent parts; and it
+  sends a point $v$ of $(S, \psi)$ to $u + \psi \circ v = u + v$.
+\item The points and the tests of the unit $(I, \zs)$ are all the
+  scalars, and $x \circ (u + s) = x \circ u + s$ for every scalar $s$.
+\item The other steps are identities between composites of points, tests
+  and morphisms, which hold in $\Prog$ and so in $\Kar(\Prog)$. The
+  structure maps of $\Kar(\Prog)$ are those of $\Prog$ composed with
+  idempotents, which fix points and tests; so they act on points and
+  tests as relabellings, as those of $\Prog$ do.
+\end{itemize}
+So the definitions of Section~\ref{sec:types} give the categories
+$\CatC(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and $\CatT(\Kar(\Prog))$, and
+Theorem~\ref{thm:interval-formulas}(3) makes the last two
+$*$-autonomous, with the structure maps of $\Kar(\Prog)$. For \compat\
+types, over $\Prog$ or over $\Kar(\Prog)$, the points of both bracketings
+of $A \ctp B \ctp C$ are the sums $u + v + w$, and their tests agree by
+currying (Proposition~\ref{prop:compatible-maps}(2), with $C^*$ for $C$),
+as $B^* \ctm C^* = (B \ctp C)^*$; the tests $\CatC(A, B^*)$ of $A \ctp B$
+are symmetric in $A$ and $B$; and the unit law is
+Proposition~\ref{prop:compatible-maps}(3). For maps $f \colon A \to A'$
+and $g \colon B \to B'$, $f + g$ is a map $A \ctp B \to A' \ctp B'$:
+$(f + g) \circ (u + v) = f \circ u + g \circ v$, and, by staging, a test
+$z$ of $A' \ctp B'$ meets $f + g$ and a point $u$ of $A$ in the test $(z
+\circ (f \circ u)) \circ g$ of $B$, and likewise for a point of $B$. So
+the structure maps of $\Prog$ and of $\Kar(\Prog)$ make the \compat\ types
+symmetric monoidal, and currying makes them closed.
+
+They are $*$-autonomous, with the dualising type $\cunitm = (I, \foc,
+\eqto{\zs})$. For a \compat\ type $A = (\Psi, U, X)$, a map $A \to
+\cunitm$ is a test $x$ of $\Psi$ with $x \circ U \le \foc$ and $X(\zs
+\circ x)$, that is, $X(x)$, as $\zs \circ x = x$; as $X \le \pol(U)$,
+these are the tests $X$. By Proposition~\ref{prop:compatible-maps}(1),
+the type $A^* \ctm \cunitm$ of these maps has the points $X$ and the
+tests $U + \eqto{\zs} = U$, so it is $A^* = (\Psi^*, X, U)$, and the
+canonical map from $A$ to $(A^* \ctm \cunitm)^* \ctm \cunitm = A$ is the
+identity. By~(1), the types of each kind on interfaces, with their tensor
+products, duals and units, are those of $\CatC$, $\CatI$ and $\CatT$.
+
+(3) Let $\Psi = (R, \varphi)$. Every \compat\ type has the form $(\Psi,
+U, X)$ with $U \le \pol(X)$, so $L(\Psi)$ and $G(\Psi)$ are \compat\
+types. A map $L(\Psi) \to B$, for $B = (\Psi', V, Y)$, is a morphism $f
+\colon \Psi \to \Psi'$ that sends the points satisfying $\false$ into $V$
+and the tests satisfying $Y$ to tests satisfying $\true$: every morphism
+is one. Dually, every morphism $\Psi' \to \Psi$ is a map $B \to
+G(\Psi)$. So $\Kar(\Prog)(\Psi, UB) = \CatC(L\Psi, B)$ and
+$\Kar(\Prog)(UB, \Psi) = \CatC(B, G\Psi)$, naturally, with the identity
+series as units and counits: $L \dashv U \dashv G$.
+
+For \intv\ and \tgt\ types the same computation applies once $L(\Psi)$
+and $G(\Psi)$ are types: $L(\Psi) = \ival{\false}{\false}$ needs
+$\false$ closed on the points of $\Psi$, that is, no point passing every
+test, and $G(\Psi) = \ival{\true}{\true}$ needs $\pol(\true) = \false$,
+that is, no test passing every point; then both are \tgt. The series
+$s_\infty$ has $s + s_\infty = s_\infty$ for every scalar $s$. The point
+$v := \varphi \circ \zs + s_\infty$ of $\Psi$, and the test $t := \zs
+\circ \varphi + s_\infty$, give, for all tests $x$ and points $u$ of
+$\Psi$,
+\[
+  x \circ v = x \circ \varphi \circ \zs + s_\infty = s_\infty, \qquad t
+  \circ u = \zs \circ \varphi \circ u + s_\infty = s_\infty,
+\]
+by the identities of Appendix~\ref{copying:app-no-products}. If the focus
+rejects $s_\infty$, the test $t$ fails every point and the point $v$
+fails every test, so both conditions hold. If it accepts $s_\infty$, $v$
+passes every test and $t$ passes every point, so neither holds, and
+neither $L(\Psi)$ nor $G(\Psi)$ is an \intv\ type. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{prop:no-products}}\label{copying:app-no-products}
+% ---------------------------------------------------------------------------
+
+Composition is monotone in each argument, as execution is. If a series
+$s$ has no literal on the interface that a composition executes,
+independent parts and staging give
+\[
+  g \circ (f + s) = g \circ f + s, \qquad (g + s) \circ f = g \circ f + s,
+\]
+whenever the sums are morphisms; in particular for every scalar $s$.
+
+(1) \emph{In $\Prog$.} The points $\zs$ and $\emptyconf$ of an interface
+$Q$ differ, so $Q$ is not terminal. Suppose that $Q$, with the
+projections $f \colon Q \to R$ and $g \colon Q \to S$, is a product of
+interfaces $R$ and $S$. Let $\bar u$ be the point of $R$ with the weight
+$\infty$ at every configuration that lies on $R$, and $\bar v$ the point
+of $S$ with the weight $\infty$ at every configuration that lies on $S$.
+So $u \le \bar u$ for every point $u$ of $R$, and $\bar u(\emptyconf) =
+\infty$; likewise for $\bar v$. Take points $u_1$ and $u_2$ of $Q$ with
+\[
+  f \circ u_1 = \bar u, \qquad g \circ u_1 = \zs, \qquad f \circ u_2 =
+  \zs, \qquad g \circ u_2 = \bar v.
+\]
+By Lemma~\ref{lem:surviving}(1), a clause of $u_1$ without literals would
+keep at least its weight in $g \circ u_1 = \zs$; so $u_1$ has none, and
+likewise $u_2$. Let $u := u_1 + u_2$. By monotonicity, $f \circ u \ge f
+\circ u_1 = \bar u$, so $f \circ u = \bar u$, and likewise $g \circ u =
+\bar v$. By the identities above,
+\[
+  f \circ (u + \emptyconf) = \bar u + \emptyconf = \bar u, \qquad g \circ
+  (u + \emptyconf) = \bar v + \emptyconf = \bar v.
+\]
+But $u(\emptyconf) = 0$ and $(u + \emptyconf)(\emptyconf) = 1$: the
+points $u$ and $u + \emptyconf$ of $Q$ differ and have the same
+projections, a contradiction.
+
+\emph{In $\Kar(\Prog)$.} Let $(R, \varphi)$ be an object, and $\sy a
+\notin R$ a symbol with the sign $+$. By the identities above, $\varphi
+\circ \zs$ and $\varphi \circ \zs + [\sy a^-(y)]$ are morphisms $\{\sy
+a\} \to (R, \varphi)$, and they differ, as $\varphi \circ \zs$ has no
+literal on $\sy a$. So $(R, \varphi)$ is not terminal.
+
+Suppose that $(R, \varphi)$, with the tests $x$ and $x'$, is a product of
+the unit with itself. Then $u \mapsto (x \circ u, x' \circ u)$ is a
+bijection from the points of $(R, \varphi)$ onto the pairs of scalars.
+For each point $u$, $u + s_\infty$ is a point, sent to $(x \circ u +
+s_\infty, x' \circ u + s_\infty) = (s_\infty, s_\infty)$. By
+injectivity, all points agree at the configurations with literals. The
+point $r := \varphi \circ \zs$ has $r \le \varphi \circ u = u$ for every
+point $u$, so $u = r + s$ for the scalar $s$ with $s(K) := u(K) - r(K)$
+if $r(K) < \infty$ and $s(K) := 0$ otherwise, at each configuration $K$
+without literals; conversely, each $r + s$ is a point. By surjectivity,
+some $r + s$ is sent to $(\zs, \zs)$; then $x \circ r + s = x' \circ r +
+s = \zs$, and as weights are nonnegative, $x \circ r = x' \circ r =
+\zs$. So every point $r + s$ is sent to $(s, s)$, and $(\zs,
+\emptyconf)$ is not reached, a contradiction.
+
+(2) By Lemma~\ref{lem:karoubi}(3), and by Theorem~\ref{thm:adjoints} over
+$\Prog$, the forgetful functor $U$ has the left adjoint $L$, so it
+carries limits to limits: a terminal type $T$ to a terminal object $UT$
+of $\Prog$ or of $\Kar(\Prog)$, and a product of types $A$ and $B$, with
+its projections, to a product of $UA$ and $UB$. Over $\Prog$ both
+contradict~(1); over $\Kar(\Prog)$ the first does, and so does the
+second when $UA = UB = (I, \zs)$.
+
+(3) At a focus that rejects $s_\infty$, this is~(2). Let the focus accept
+$s_\infty$; by~(2) it remains to treat \intv\ types, which include the
+\tgt\ ones. Let $A = (R, U, X)$ be one. Its predicates $U$ and $X$ are
+closed, and a closed predicate is kept by adding $s_\infty$: if $U =
+\pol(Y)$, then $y \circ (u + s_\infty) = y \circ u + s_\infty = s_\infty$
+is accepted for every test $y$ with $Y(y)$, and likewise for $X$. So
+$\mathrm{id}_R + s_\infty$ sends each point $u$ of $A$ to the point $u +
+s_\infty$, and each test $x$ of $A$, by precomposition, to the test $x +
+s_\infty$: it is a map $A \to A$. It differs from $\mathrm{id}_R$, which
+has no clause without literals. So $A$ has two endomorphisms and is not
+terminal; for the same reason it is not initial.
+
+Finally, $R \mapsto R^*$, $(R, \varphi) \mapsto (R, \varphi)^*$ and $A
+\mapsto A^*$, the identity on series, are isomorphisms from these
+categories to their opposites (Definition~\ref{def:types},
+Theorem~\ref{thm:intervals}(3), Lemma~\ref{lem:karoubi}). They map
+interfaces to interfaces, fix the unit, and map the types on the unit to
+types on the unit; so initial objects and coproducts would give terminal
+objects and products. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{prop:no-quotient-products}}\label{copying:app-no-quotient}
+% ---------------------------------------------------------------------------
+
+If $f \sim f'$ and $g \sim g'$, then $g \circ f \sim g \circ f' \sim g'
+\circ f'$; so the classes compose, and $\Prog/{\sim}$ is a category. We
+use the identities, the monotonicity and the points $\bar u$ and $\bar v$
+of the proof of Proposition~\ref{prop:no-products}.
+
+\emph{What the two foci see.} Let $u$ be a point of an interface $S$,
+and read the scalar $\emptyconf$ as a test of $S$. By the identities, with
+the empty test $\zs$ of $S$,
+\[
+  \emptyconf \circ u = \zs \circ u + \emptyconf,
+\]
+where $\zs \circ u$ is the sum of the clauses of $u$ without literals,
+with their weights (Lemma~\ref{lem:surviving}(2)). So $\Fe(\emptyconf
+\circ u)$ holds exactly when $u$ has no clause without literals; and, as
+$(\emptyconf \circ u)(\emptyconf) = u(\emptyconf) + 1 > 0$,
+$\FGoI(\emptyconf \circ u)$ fails exactly when $u(\emptyconf) = \infty$.
+If $u \sim u'$, then $\emptyconf \circ u \sim \emptyconf \circ u'$, and
+the hypothesis on the two foci gives: $u$ has no clause without literals
+exactly when $u'$ has none, and $u(\emptyconf) = \infty$ exactly when
+$u'(\emptyconf) = \infty$.
+
+\emph{Products.} Suppose that $Q$, with $[f]$ and $[g]$, is a product of
+interfaces $R$ and $S$ in $\Prog/{\sim}$, and take points $u_1$ and $u_2$
+of $Q$ with
+\[
+  f \circ u_1 \sim \bar u, \qquad g \circ u_1 \sim \zs, \qquad f \circ
+  u_2 \sim \zs, \qquad g \circ u_2 \sim \bar v.
+\]
+As $\zs$ has no clause without literals, neither has $g \circ u_1$, and
+by Lemma~\ref{lem:surviving}(1) neither has $u_1$; likewise $u_2$. As
+$\bar u(\emptyconf) = \infty$, $(f \circ u_1)(\emptyconf) = \infty$, and
+likewise $(g \circ u_2)(\emptyconf) = \infty$. Let $u := u_1 + u_2$. By
+monotonicity, $(f \circ u)(\emptyconf) = (g \circ u)(\emptyconf) =
+\infty$, so by the identities
+\[
+  f \circ (u + \emptyconf) = f \circ u + \emptyconf = f \circ u, \qquad g
+  \circ (u + \emptyconf) = g \circ u + \emptyconf = g \circ u.
+\]
+But the empty test of $Q$ meets $u$ in $\zs$, as $u$ has no clause
+without literals, and $u + \emptyconf$ in $\emptyconf$; $\Fe$ tells these
+scalars apart, so $u \not\sim u + \emptyconf$. The classes $[u] \ne [u +
+\emptyconf]$ have the same projections, a contradiction.
+
+\emph{Terminal objects.} The empty test of an interface $Q$ meets its
+points $\zs$ and $\emptyconf$ in $\zs$ and $\emptyconf$, which $\Fe$
+tells apart; so $[\zs] \ne [\emptyconf]$, and $Q$ is not terminal.
+
+\emph{Duals.} Exchange points and tests: use the tests of $R$ and $S$
+with the weight $\infty$ at every configuration that lies on $R^*$ and on
+$S^*$ in place of $\bar u$ and $\bar v$, the point $\emptyconf$ in place
+of the test $\emptyconf$, and the empty point in place of the empty test.
+Lemma~\ref{lem:surviving} and the identities hold on both sides of a
+composite, so the same steps show that $\Prog/{\sim}$ has no initial
+object, and that no two interfaces have a coproduct in it. \qed
