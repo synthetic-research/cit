@@ -1211,3 +1211,626 @@ separates them (Appendix~\ref{context:app-sm-weights}). The last two
 clauses of $Y$, and those of $G$, take part in no accepted interaction:
 they only add obligations. The exact invariant under structural
 maximality is open.
+
+% ---------------------------------------------------------------------------
+\subsection{Counts}\label{sec:characters}
+% ---------------------------------------------------------------------------
+
+Counts need the groups, since forgetting them adds classes
+(Example~\ref{ex:forgetting-twice}), but not all of each group: in
+Example~\ref{ex:abstract-group} a context counts one class $c_m$ in each
+degree, whatever its group. Which part of the groups do counts see? Three
+classical notions answer it. A finite group $G$ acting on a finite set has
+the \emph{permutation character}, the number of points that each element
+fixes, and Burnside's lemma counts the orbits as the average number of
+fixed points. Two subgroups $H$ and $H'$ of $G$ are \emph{Gassmann
+equivalent} in $G$ when $|H \cap \mathcal{C}| = |H' \cap \mathcal{C}|$ for
+every conjugacy class $\mathcal{C}$ of $G$; summing over the classes gives
+$|H| = |H'|$. The notion is also called rational equivalence
+\cite[Def.~2.8]{Sutherland2021}. Equivalently, every cyclic subgroup of
+$G$ fixes as many cosets of $H$ as of $H'$, and the permutation
+representations of $G$ on the cosets of $H$ and of $H'$ are isomorphic over
+$\mathbb{Q}$ \cite[Prop.~2.6]{Sutherland2021}. We use only the definition.
+
+The groupoids of this subsection have degrees and are finite in each
+degree, as in Section~\ref{sec:polynomial}: each object $x$ has a degree
+$n(x) \ge 1$, equal on isomorphic objects, each object has finitely many
+automorphisms, and there are finitely many classes of each degree. A
+programme with a skeletal presentation that has finitely many indices of
+each degree is finite in each degree.
+
+\begin{definition}[Framed fibres and characters]\label{def:character}
+Let $X$ be a groupoid over $\Rc$ with degrees, finite in each degree, $K$ a
+labelled list and $n \ge 1$. A \emph{frame} of an object $x$ by $K$ is a
+morphism $\psi \colon K \to p(x)$ of $\Rc$. The \emph{framed fibre}
+$F_X(n, K)$ is the set of the classes of the pairs $(x, \psi)$ of an object
+$x$ of degree $n$ and a frame $\psi$ of $x$ by $K$, where $(x, \psi)$ and
+$(x', \psi')$ lie in one class when $\psi' = p(h)\, \psi$ for a morphism
+$h \colon x \to x'$ of $X$. The group $\Aut_{\Rc}(K)$ acts on it: $y$
+sends the class of $(x, \psi)$ to the class of $(x, \psi\, y^{-1})$. The
+\emph{character} of $X$ at $n$ and $K$ is the permutation character of this
+action: $\chi_X(n, K; y)$ is the number of elements of $F_X(n, K)$ that
+$y \in \Aut_{\Rc}(K)$ fixes. We write
+\begin{leftdisplay}
+  \chi_X(K; y) := \sum_{n \ge 1} \chi_X(n, K; y)\, z^n,
+\end{leftdisplay}
+and call the family $\chi_X$ of these functions the \emph{character} of
+$X$.
+\end{definition}
+
+The framed fibre is finite, since an object has finitely many frames by $K$
+and there are finitely many classes of degree $n$. A morphism
+$k \colon K \to K'$ of $\Rc$ gives the bijection from $F_X(n, K)$ onto
+$F_X(n, K')$ that sends the class of $(x, \psi)$ to that of
+$(x, \psi k^{-1})$, and it carries the action of $y$ to that of
+$k y k^{-1}$; so $\chi_X(n, K'; k y k^{-1}) = \chi_X(n, K; y)$. In
+particular $\chi_X(n, K; y)$ depends only on the conjugacy class of $y$,
+and $K$ matters only up to variants.
+
+\begin{lemma}\label{lem:cosets}
+Let $X$ be as in Definition~\ref{def:character}. Choose an object
+$x_\kappa$ in each class $\kappa$ of degree $n$ whose labelled list is a
+variant of $K$, and a frame $\psi_\kappa$ of $x_\kappa$ by $K$, and put
+\begin{leftdisplay}
+  H_\kappa := \psi_\kappa^{-1}\, p(\Aut(x_\kappa))\, \psi_\kappa
+  \le \Aut_{\Rc}(K),
+\end{leftdisplay}
+the \emph{framed image} of the group of $\kappa$. Then $F_X(n, K)$ is
+isomorphic to the disjoint union of the sets of cosets
+$\Aut_{\Rc}(K)/H_\kappa$, on which $\Aut_{\Rc}(K)$ acts by multiplication
+on the left, and
+\begin{leftdisplay}
+  \chi_X(n, K; y) = \sum_\kappa
+    \frac{|C(y)|\, |H_\kappa \cap y^{\Aut_{\Rc}(K)}|}{|H_\kappa|},
+\end{leftdisplay}
+where $C(y)$ is the centraliser of $y$ in $\Aut_{\Rc}(K)$ and
+$y^{\Aut_{\Rc}(K)}$ its conjugacy class.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The frames of $x_\kappa$ by $K$ are the $\psi_\kappa a$, for
+$a \in \Aut_{\Rc}(K)$, and two of them give one element of the framed fibre
+exactly when they differ by an element of $H_\kappa$; a coset $aH$ is fixed
+by $y$ exactly when $a^{-1} y a \in H$, and counting these elements $a$
+gives the formula (Appendix~\ref{context:app-cosets}).
+
+So the character of a programme with one class over $K$, of framed image
+$H$, records how many elements of $H$ fall in each conjugacy class of
+$\Aut_{\Rc}(K)$, and these numbers determine it: its value at the identity
+is $|\Aut_{\Rc}(K)|/|H|$, and
+$|H \cap y^{\Aut_{\Rc}(K)}| = \chi(y)\, |y^{\Aut_{\Rc}(K)}| / \chi(1)$.
+These are the conjugacy classes of the clause's own group $\Aut_{\Rc}(K)$,
+whose elements respect the variables that positions share, not those of
+the group of all permutations of positions. Two programmes with one class
+each, over $K$ and of one degree, have the same character exactly when the
+framed images of their groups are Gassmann equivalent in $\Aut_{\Rc}(K)$.
+The character forgets the kernels of the actions on positions, which the
+weights see: two programmes with one object each, the clause
+$\emptyconf$, weight and degree $1$, and the groups $\mathbb{Z}/4$ and
+$\mathbb{Z}/2$ acting trivially, have the same character, $1$ at the
+identity over $\emptyconf$ in degree $1$ and $0$ elsewhere, but the
+weights $\frac14 z\, \emptyconf$ and $\frac12 z\, \emptyconf$. The
+character is invariant under equivalence over $\Rc$ that keeps degrees,
+and additive over sums (Lemma~\ref{lem:character-invariance}, in
+Appendix~\ref{context:app-invariance}).
+
+How does the character of an execution depend on that of the programme?
+Execution is a polynomial functor (Theorem~\ref{thm:representation}), and
+the answer holds for every polynomial with a finiteness that execution
+has. Let $F = (\Rc \xleftarrow{\;\polin\;} \Lf \xrightarrow{\;\polsh\;}
+\Sh \xrightarrow{\;\polout\;} \Rc)$ be a polynomial from $\Rc$ to $\Rc$
+(Definition~\ref{def:polynomial}). We call $F$ \emph{locally finite} when
+every shape has finitely many automorphisms and at least one leaf, and, for
+every finite family of labelled lists, finitely many classes of shapes have
+leaves whose inputs are, through some bijection, variants of the lists of
+the family. For $X$ with degrees, an object $(b, x)$ of $\Ext_F(X)$
+(Definition~\ref{def:extension}) has the degree
+$\sum_{u \in \Lf_b} n(x_u)$. Let $b$ be a shape and $\beta \in \Aut(b)$. A
+\emph{cycle} of $\beta$ is a cycle $c = (u_1, \ldots, u_l)$ of the
+permutation $\beta_*$ of $\Lf_b$, with $\beta_* u_i = u_{i+1}$ for $i < l$
+and $\beta_* u_l = u_1$; its length is $|c| := l$, and its
+\emph{holonomy} is
+\begin{leftdisplay}
+  \mathrm{hol}_c(\beta) := \polin(\beta_{u_l}) \cdots \polin(\beta_{u_2})\,
+  \polin(\beta_{u_1}) \in \Aut_{\Rc}(\polin(u_1)),
+\end{leftdisplay}
+the composite of the morphisms of labelled lists that $\beta$ gives around
+the cycle. Starting from $u_2$ instead conjugates it by
+$\polin(\beta_{u_1})$, so the value of a character at it does not depend
+on the starting leaf. When $\polout(b) \var K$ and
+$y \in \Aut_{\Rc}(K)$, we say that $\beta$ \emph{lies over the class of}
+$y$ when $\psi^{-1}\, \polout(\beta)\, \psi$ is conjugate to $y$ in
+$\Aut_{\Rc}(K)$ for one, equivalently every, morphism
+$\psi \colon K \to \polout(b)$. For a series $f$ in $z$, $f(z^l)$ is the
+series with $z^l$ in place of $z$.
+
+\begin{theorem}[Counts compose]\label{thm:counts-compose}
+Let $F$ be a locally finite polynomial from $\Rc$ to $\Rc$, and $X$ a
+groupoid over $\Rc$ with degrees, finite in each degree. Then $\Ext_F(X)$
+is finite in each degree, and for every labelled list $K$ and every
+$y \in \Aut_{\Rc}(K)$, coefficientwise in $z$,
+\begin{leftdisplay}
+  \chi_{\Ext_F(X)}(K; y) = |C(y)| \sum_{b} \frac{1}{|\Aut(b)|}
+  \sum_{\beta} \prod_{c}
+  \chi_X\bigl(\polin(u_c); \mathrm{hol}_c(\beta)\bigr)(z^{|c|}),
+\end{leftdisplay}
+where $b$ runs over one shape in each class of shapes with
+$\polout(b) \var K$, $\beta$ over the automorphisms of $b$ that lie over the
+class of $y$, $c$ over the cycles of $\beta$, and $u_c$ is the leaf of $c$ at
+which its holonomy starts.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{context:app-counts-compose}) reads the character
+as a cardinality. For $y \in \Aut_{\Rc}(K)$, the \emph{twisted inertia
+groupoid} $\Lambda_{K,y}(X)$ has as objects the triples $(x, \psi, g)$ of
+an object $x$, a frame $\psi$ of $x$ by $K$ and an automorphism $g$ of $x$
+with $p(g)\, \psi = \psi y$, and its cardinality is $\chi_X(K; y)$
+(Lemma~\ref{lem:inertia}). Forgetting the objects of $X$ maps the twisted
+inertia groupoid of $\Ext_F(X)$ to that of the shapes and lifts morphisms,
+so [Fibred cardinality] (Lemma~\ref{lem:fibred-cardinality}) computes it
+fibre by fibre. Over a shape $b$ with an automorphism $\beta$, the fibre is
+a product over the cycles of $\beta$, and the factor of a cycle of length
+$l$ is equivalent to a twisted inertia groupoid of $X$ at the holonomy,
+with its degrees multiplied by $l$. The factor $|C(y)|$ counts the
+morphisms $\psi \colon K \to \polout(b)$ that turn $\polout(\beta)$ into
+$y$.
+
+Execution is an instance. The polynomial $\Pol_{A,O}$ of execution
+(Definition~\ref{def:polynomial-execution}) is locally finite, its shapes
+are the interactions over the generic programme and its leaves their
+instances, and the holonomy of an automorphism $(\phi, g)$ around a cycle
+$(v_1 \cdots v_l)$ of $\phi$ is the product $g_{v_l} \cdots g_{v_1}$ of its
+components around the cycle. So, for $X$ with degrees and finite in each
+degree, $\Int_{A,O}(X)$ is finite in each degree, and its character is
+given by the formula of Theorem~\ref{thm:counts-compose}, the sum running
+over the classes of shapes with a residual over $K$ and over their
+automorphisms (Corollary~\ref{cor:characters-executions}, in
+Appendix~\ref{context:app-characters-executions}). The character of $X_A$
+is the case $O = \ob(X)$, and that of $X^{\cp}_A$ the case
+$O = O_{\cp}$ (Corollary~\ref{cor:executions}). For the elements of the
+groups $\prod_j G_j \wr \mathfrak{S}_{t_j}$ of the index counts, this
+holonomy is the classical cycle product of an element of a wreath product.
+
+The mechanism is P\'olya's: a cycle of length $l$ of an automorphism of a
+shape contributes the inner series at $z^l$, evaluated at the holonomy. For
+species with an action of a fixed finite group, equation~(14) of
+Gainer-Dewar \cite[p.~9]{GainerDewar2015}, which that paper attributes to
+Henderson, is the case in which every holonomy is a power of one element;
+for the groups $\prod_i \mathfrak{S}_i \wr \mathfrak{S}_{\nu_i}$ of Kannan
+and Song \cite[(1.1), p.~3]{KannanSong2026}, the action that their Lemma~2
+characterises \cite[p.~8]{KannanSong2026} is the case of full symmetric
+groups. Here each labelled list $K$ has its own group $\Aut_{\Rc}(K)$, made
+by the variables that its positions share, and the class of the holonomy
+in that group, not its cycle type, is needed
+(Proposition~\ref{prop:cycle-types}). We found no count-level substitution
+theorem for polynomials over groupoids whose groups are arbitrary, in the
+sources we read.
+
+\begin{corollary}[Factoring]\label{cor:factoring}
+Let $\gamma$ be a completion.
+\begin{enumerate}
+\item Let $X$ and $W^{(1)}, W^{(2)}, \ldots$ be programmes finite in each
+  degree, $A_1, A_2, \ldots$ sets of symbols, $Y^{(0)} := X$ and
+  $Y^{(k)} := (Y^{(k-1)} + W^{(k)})^\gamma_{A_k}$. Then each $Y^{(k)}$ is
+  finite in each degree, and its character and its obligations are
+  determined by $\chi_X$, $\ob(X)$, the $W^{(i)}$ and the $A_i$; under
+  completeness its character does not depend on $\ob(X)$. So are its
+  residuals and its counts, refined by degree: the number of its classes of
+  degree $n$ over $K$ is
+  \begin{leftdisplay}
+    \frac{1}{|\Aut_{\Rc}(K)|} \sum_{y \in \Aut_{\Rc}(K)}
+    \chi_{Y^{(k)}}(n, K; y).
+  \end{leftdisplay}
+\item Let $X$ and $X'$ be programmes finite in each degree with
+  $\chi_X = \chi_{X'}$, and, under structural maximality,
+  $\ob(X) = \ob(X')$. Then for every programme $W$, finite in each degree
+  or not, and every set of symbols $B$, $(X + W)^\gamma_B$ and
+  $(X' + W)^\gamma_B$ have the same counts, refined by degree.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+In (1), each $Y^{(k)}$ is an execution relative to obligations that
+$\ob(X)$, the $W^{(i)}$ and the completion determine, and characters are
+additive and compose; the classes of degree $n$ over $K$ are the orbits of
+$\Aut_{\Rc}(K)$ on the framed fibre (Lemma~\ref{lem:cosets}), and
+Burnside's lemma counts them. Part~(2) follows from (1) by inclusion and
+exclusion over the finite sets of classes of $W$ that an interaction meets
+(Appendix~\ref{context:app-factoring}).
+
+So counts compose through the character: two programmes with the same
+character, and under structural maximality the same obligations, have the
+same counts beside every context, and after any number of stages beside
+contexts finite in each degree. The character is coarser than the groups.
+The cycle types of the framed images, the classes of the group of all
+permutations of positions that they meet, would be coarser still, and they
+do not suffice.
+
+\begin{proposition}[Cycle types do not suffice]\label{prop:cycle-types}
+Let $K$ be the labelled list
+\begin{leftdisplay}
+  K := [\sy c^+(x), \sy c^+(x), \sy c^+(y), \sy c^+(y)],
+\end{leftdisplay}
+labelled by itself. $\Aut_{\Rc}(K)$ is the dihedral group of order $8$ of
+the permutations of positions that keep the blocks $\{1, 2\}$ and
+$\{3, 4\}$ or exchange them. For $i = 1, 2$, let $Z^{(i)}$ be the programme
+with one index, the labelled list $K$, weight and degree $1$, the
+obligations $\{\sy c^+(x)\}$, and the group $H_i$ acting by inclusion,
+where $H_1 := \{1, (1\,2)(3\,4)\}$ and $H_2 := \{1, (1\,3)(2\,4)\}$.
+\begin{enumerate}
+\item On every set of symbols and under either completion, the executions
+  of $Z^{(1)}$ and of $Z^{(2)}$ have the same residuals, counts and
+  weights.
+\item $H_1$ and $H_2$ are conjugate in the group of all permutations of
+  the positions, so their elements have the same cycle types. They are not
+  conjugate in $\Aut_{\Rc}(K)$, in which $H_1$ is central.
+\item Over $K$ and in degree $1$, $\chi_{Z^{(1)}}$ is $4$ at $1$ and at
+  $(1\,2)(3\,4)$, and $\chi_{Z^{(2)}}$ is $4$ at $1$ and $2$ at
+  $(1\,3)(2\,4)$ and at $(1\,4)(2\,3)$; both are $0$ elsewhere.
+\item Let $T := [\sy c^-(u), \sy c^-(u), \sy m(u)]$. In degree $3$,
+  $(Z^{(1)} + T)^{\cp}_{\{\sy c\}}$ has $6$ classes over
+  $[\sy m(x), \sy m(x)]$ and $2$ over $[\sy m(x), \sy m(y)]$, and
+  $(Z^{(2)} + T)^{\cp}_{\{\sy c\}}$ has $5$ and $3$, these configurations
+  being labelled by themselves.
+\item Both groups arise from plain programmes. Executed on $\{\sy b\}$
+  under completeness, the interaction of two instances of
+  $[\sy b^+, \sy b^-, \sy c^+(x), \sy c^+(x)]$ in which the $\sy b^+$ of
+  each is linked to the $\sy b^-$ of the other has a residual that is a
+  variant of $K$, and, for a suitable frame, the framed image $H_2$ of its
+  automorphism group. For $[\sy b^+(x, y), \sy b^-(x, y), \sy c^+(x),
+  \sy c^+(y)]$ the framed image is $H_1$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+In (4), an accepted interaction of degree $3$ links the four positions of
+one instance of $K$ to the four occurrences of $\sy c^-(u)$ in two
+instances of $T$, and its residual records whether each instance of $T$
+takes one position of each block of $K$, or a whole block; Burnside's lemma
+counts the orbits, on the $24$ such linkings, of the group of order $4$ of
+the pairs of an element of $H_i$ and a permutation of the two instances of
+$T$ (Appendix~\ref{context:app-cycle-types}). So the plain context $T$
+separates by counts $Z^{(1)}$ and $Z^{(2)}$, whose groups have the same
+cycle types: $(1\,2)(3\,4)$ keeps the blocks, and $(1\,3)(2\,4)$ exchanges
+them. What contexts cannot separate, by Corollary~\ref{cor:factoring}, is a
+group replaced by one whose framed image is Gassmann equivalent.
+
+\begin{corollary}[The Gassmann obstruction]\label{thm:gassmann}
+Let $X$ and $X'$ be programmes with skeletal presentations that differ only
+at one index $j_0$: they have the same indices, labelled lists,
+obligations and degrees, the same weights and groups at the other indices,
+and at $j_0$ the labelled list $L$ with the groups $G$ and $G'$, acting
+through $\rho \colon G \to \Aut_{\Rc}(L)$ and
+$\rho' \colon G' \to \Aut_{\Rc}(L)$, and the weights $w$ and $w'$. Let $W$
+be a programme and $B$ a set of symbols.
+\begin{enumerate}
+\item $\Res((X + W)_B) = \Res((X' + W)_B)$.
+\item If $\rho(G)$ and $\rho'(G')$ are Gassmann equivalent in
+  $\Aut_{\Rc}(L)$, then $(X + W)_B$ and $(X' + W)_B$ have the same counts.
+\item If $w / |G| = w' / |G'|$, then $(X + W)_B$ and $(X' + W)_B$ have the
+  same weights. Under the hypothesis of (2), with both actions faithful,
+  this condition is $w = w'$.
+\end{enumerate}
+The same holds under completeness. So $X \cxs{H} X'$ for every set of
+symbols $H$, $X \cxc{H} X'$ under the hypothesis of (2), and
+$X \simeq^H_\mu X'$ under that of (3).
+\end{corollary}
+% status: by hand, proof in the paper
+
+Indeed, the interactions over $X + W$ and $X' + W$ are the same, accepted
+under the same conditions (Lemma~\ref{lem:orbit-stabiliser}); the index
+$j_0$ alone has the same character in $X$ and in $X'$, by
+Lemma~\ref{lem:cosets} with the frame $\mathrm{id}_L$, so that
+Corollary~\ref{cor:factoring}(2) applies with the other indices, beside
+$W$, as the context; and $X$ and $X'$ present the same series
+(Theorem~\ref{thm:weights}(2); Appendix~\ref{context:app-gassmann}).
+
+The obstruction is not a failure of composition. Framed fibres compose:
+for each shape $b$ of $F$, the morphisms of $\Ext_F(X)$ over
+$\mathrm{id}_b$ are families of morphisms of $X$, one at each leaf, each
+moving a frame; so the classes of the objects over $b$ are the families of
+elements of the framed fibres $F_X(\polin(u))$, $u \in \Lf_b$, all degrees
+together, and the framed fibre of $\Ext_F(X)$ at $K$ is, as a set with an
+action of $\Aut_{\Rc}(K)$, the disjoint union over the classes of shapes
+of the quotients
+\begin{leftdisplay}
+  \Bigl(\Rc(K, \polout(b)) \times \prod_{u \in \Lf_b}
+    F_X(\polin(u))\Bigr) \Big/ \Aut(b),
+\end{leftdisplay}
+graded by the sum of the degrees, with $\beta \in \Aut(b)$ acting by
+$\polout(\beta)$ on the first factor and moving the element at $u$ along
+$\polin(\beta_u)$ to $\beta_* u$, and $\Aut_{\Rc}(K)$ acting on the first
+factor (Appendix~\ref{context:app-framed}). So each framed fibre of
+$\Ext_F(X)$ is determined, up to isomorphism, by those of $X$, with their
+actions, and composition holds already for these sets with actions.
+Counting classes counts orbits, and by Burnside's lemma the number of
+orbits of any group on a set is linear in the permutation character, which
+cannot tell apart the sets of cosets of two Gassmann equivalent subgroups
+that are not conjugate. So the obstruction is what counting orbits forgets
+after a step that composes.
+
+\paragraph{Full abstraction for counts.}\label{sec:full-abstraction}
+Do contexts see the whole character? The staging theorem is
+\emph{adequacy}: replacing a first stage by its residual programme changes
+nothing that a context free of the symbols executed first observes, on
+residuals, counts and weights alike (Corollary~\ref{cor:laws}(3)). It shows
+that labels, obligations and groups suffice, not that they are needed.
+\emph{Full abstraction} asks for an equivalence of programmes, read on the
+programmes themselves, that holds exactly when no context tells them
+apart. Equivalence over $\Rc$ is not one: it keeps the obligations, and
+removing inert obligations changes no observation
+(Lemma~\ref{lem:pruning}); and by Corollary~\ref{thm:gassmann} contexts see
+the group of a clause only up to Gassmann equivalence of its framed image.
+Example~\ref{ex:sixteen} shows the identification this forces, under
+structural maximality.
+
+\begin{example}[Sixteen positions]\label{ex:sixteen}
+For $d \ge 1$, let $L_d := [\sy e^+(\sy a), \ldots, \sy e^+(\sy a)]$ have
+$d$ positions; every permutation of them is an automorphism in $\Rc$, so
+$\Aut_{\Rc}(L_d) = \mathfrak{S}_d$. For a finite group $G$ and a
+homomorphism $\rho \colon G \to \mathfrak{S}_d$, let $X^\rho$ be the
+programme with one index, the labelled list $L_d$, the group $G$ acting
+through $\rho$, weight and degree $1$, and the obligations
+$\{\sy e^+(\sy a)\}$. No two of its labels are complementary and none is
+required, so on every set of symbols $H$ its accepted interactions are its
+instances alone, $(X^\rho)_H \simeq X^\rho$, and its series is
+$(1/|G|)\, z\, L_d$.
+
+Let $d := 16$, and let $G := \mathbb{Z}/4 \times \mathbb{Z}/4$ and
+$G' := Q_8 \times \mathbb{Z}/2$, with $Q_8$ the quaternion group of order
+$8$, act regularly through $\rho$ and $\rho'$: number the positions by the
+elements of the group, which acts by multiplication on the left. Each group
+has $1$, $3$ and $12$ elements of orders $1$, $2$ and $4$. In a regular
+action an element of order $o$ permutes the $16$ positions in $16/o$ cycles
+of length $o$, and the conjugacy classes of $\mathfrak{S}_{16}$ are the
+cycle types; so $\rho(G)$ and $\rho'(G')$ meet the classes of the cycle
+types $1^{16}$, $2^8$ and $4^4$ in $1$, $3$ and $12$ elements and no other
+class, and they are Gassmann equivalent. The actions are faithful, so by
+Corollary~\ref{thm:gassmann}, $X^\rho \cxs{H} X^{\rho'}$,
+$X^\rho \cxc{H} X^{\rho'}$ and $X^\rho \simeq^H_\mu X^{\rho'}$ for every
+$H$. Yet $X^\rho \not\simeq X^{\rho'}$: an equivalence over $\Rc$ would
+give an isomorphism between the automorphism groups of the two objects, $G$
+and $G'$, and $G$ is commutative while $G'$ is not. As each is equivalent
+to its own residual programme on $H$, a fully abstract equivalence must
+identify them. With weights $w$ and $w'$ in place of $1$, the empty context
+gives the series $(w/16)\, z\, L_{16}$ and $(w'/16)\, z\, L_{16}$, so the
+condition of Corollary~\ref{thm:gassmann}(3) cannot be dropped.
+\end{example}
+
+The counts of plain contexts already see the Gassmann class. For a
+partition $\lambda$ of $d$, with $a_l$ parts equal to $l$, choose distinct
+symbols $\sy b_l$ and $\sy c_l$, for each $l$ with $a_l > 0$, outside
+$H \cup \{\sy e\}$. The \emph{wheel} $W^\lambda$ is the plain programme
+with one clause
+\begin{leftdisplay}
+  M_l := [\sy e^-(\sy a), \ldots, \sy e^-(\sy a), \sy b_l^+(x),
+  \sy b_l^-(x), \sy c_l^+(x)],
+\end{leftdisplay}
+with $a_l$ literals $\sy e^-(\sy a)$, for each $l$ with $a_l > 0$, and
+$R_\lambda$ is the labelled list with, for each such $l$, $l$ positions
+carrying $(\sy c_l^+(y_l) \mid \sy c_l^+(x))$, the variables $y_l$ being
+distinct. If $\sy e \notin H$, $W^\lambda$ is a plain context for $H$.
+
+\begin{theorem}[Wheels]\label{thm:wheels}
+Let $d \ge 1$, let $H$ be a set of symbols with $\sy e \notin H$ and at
+least $2d$ symbols outside $H \cup \{\sy e\}$, and let $G$ and $G'$ be
+finite groups with homomorphisms $\rho \colon G \to \mathfrak{S}_d$ and
+$\rho' \colon G' \to \mathfrak{S}_d$. The following are equivalent:
+\begin{enumerate}
+\item $\rho(G)$ and $\rho'(G')$ are Gassmann equivalent in
+  $\mathfrak{S}_d$;
+\item $X^\rho \cxc{H} X^{\rho'}$;
+\item $(X^\rho + T)_{\Sym}$ and $(X^{\rho'} + T)_{\Sym}$ have the same
+  counts for every plain context $T$ for $H$;
+\item for every partition $\lambda$ of $d$, $(X^\rho + W^\lambda)_{\Sym}$
+  and $(X^{\rho'} + W^\lambda)_{\Sym}$ have the same number of classes over
+  $R_\lambda$.
+\end{enumerate}
+Moreover $X^\rho \cxs{H} X^{\rho'}$ always, and
+$X^\rho \simeq^H_\mu X^{\rho'}$ exactly when $|G| = |G'|$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{context:app-wheels}) shows that an accepted
+interaction over $X^\rho + W^\lambda$ with a residual over $R_\lambda$ has
+one instance of $L_d$ and, for each $l$ with $a_l > 0$, $l$ instances of
+$M_l$ whose links on $\sy b_l$ form one cycle. Its classes are the double
+cosets of $\mathrm{Rot}_\lambda$ and $\rho(G)$ in $\mathfrak{S}_d$, where
+$\mathrm{Rot}_\lambda \cong \prod_{a_l > 0} \mathbb{Z}/l$ rotates the
+cycles. By Burnside's lemma their number is an average, over
+$\mathrm{Rot}_\lambda$, of the permutation character of $\mathfrak{S}_d$ on
+the cosets of $\rho(G)$. The elements of $\mathrm{Rot}_\lambda$ have the
+cycle type $\lambda$, or more cycles than $\lambda$ has parts; so, by
+induction on $d$ minus the number of parts of $\lambda$, these numbers
+determine the character, and with it the Gassmann class.
+
+Under completeness, on clauses of literals with one sign for each symbol,
+contexts see exactly the character, once labels are forgotten. We write
+$X \simeq^{H,\cp}_\# Y$ when $(X + W)^{\cp}_{\Sym}$ and
+$(Y + W)^{\cp}_{\Sym}$ have the same counts, refined by degree, for every
+programme $W$ free of $H$. With $K^{\mathrm{v}}$ and $Z^{\mathrm{v}}$ as in
+Section~\ref{sec:full-weights}, we call $\chi_{Z^{\mathrm{v}}}$ the
+character of $Z$ \emph{with labels forgotten}. A family of labelled lists is
+a \emph{one-sided literal family} when each of its values is a literal and,
+for each symbol, its values with that symbol have the same sign; as each
+value is an instance of its label (\textup{(W1)} of
+Definition~\ref{def:labelled}), its labels are then literals with the same
+symbols and signs.
+
+\begin{theorem}[Full abstraction for counts]\label{thm:full-counts}
+Let $X$ and $Y$ be modules with private symbols $H$ such that $X^{\cp}_H$
+and $Y^{\cp}_H$ are finite in each degree, as they are when $X$ and $Y$ are
+(Corollary~\ref{cor:characters-executions}), and the labelled lists of
+$X^{\cp}_H$ and $Y^{\cp}_H$ together form a one-sided literal family.
+\begin{enumerate}
+\item $X \simeq^{H,\cp}_\# Y$ if and only if $X^{\cp}_H$ and $Y^{\cp}_H$
+  have the same character with labels forgotten.
+\item If the values of these labelled lists are moreover ground, and
+  infinitely many symbols outside $H$ occur in none of them, the same holds
+  with plain contexts in place of programmes free of $H$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{context:app-full-counts}) has three steps. Under
+completeness the labels decide nothing once the values are literals
+(Lemma~\ref{context:lem-labels}), so the residual programmes may be read
+with labels forgotten. Equal characters then give equal counts, by
+Corollary~\ref{cor:factoring}(2). Conversely, the classes beside a
+\emph{probe} read the character. The probe $T^{K,C}$ has one clause, made
+of the literals of $K$ with their signs changed and a term $\sy m(t)$
+beside each, with a cyclic group $C$ of automorphisms of $K$. Beside an
+object of degree $n$ over $K$, its classes over the terms are the orbits
+of $C$ on the framed fibre, and the other classes over the terms are fixed
+by the character in lower degrees or over more general lists; so it reads
+the sum $\sum_{y \in C} \chi(y)$, and these sums, for all cyclic subgroups
+$C$, determine $\chi$ by induction on $|C|$. For (2), the wheels of
+Theorem~\ref{thm:wheels} play the part of the probes.
+
+The labels must be forgotten. With $H := \{\sy h\}$, the residual
+programmes under completeness of $[\sy h^+(\sy a)] + [\sy h^-(x),
+\sy f^+(x)]$ and of $[\sy h^+(\sy a), \sy f^+(\sy a)] + [\sy h^-(\sy a)]$
+have one class each, of degree $2$ with a trivial group, over
+$[(\sy f^+(\sy a) \mid \sy f^+(x))]$ and over
+$[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$. These lists are not variants, so
+the characters differ; with labels forgotten they agree, and the theorem
+gives the two modules the same counts beside every context. The values must
+be literals: with plain terms as values, contexts see less than the
+character (Remark~\ref{rem:terms}, in
+Appendix~\ref{context:app-identifications}).
+
+% ---------------------------------------------------------------------------
+\subsection{Counts and weights together}\label{sec:needs}
+% ---------------------------------------------------------------------------
+
+What do counts and weights see together? Under completeness, on one-sided
+literal families, the two full abstraction theorems combine.
+
+\begin{corollary}[Counts and weights together]\label{cor:counts-weights}
+Let $X$ and $Y$ be as in Theorem~\ref{thm:full-counts}. Then
+$X \simeq^{H,\cp}_\# Y$ and $X \simeq^{H,\cp}_\mu Y$ hold together if and
+only if $(X^{\cp}_H)^{\mathrm{v}}$ and $(Y^{\cp}_H)^{\mathrm{v}}$ have the
+same character and the same weight series.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The counts are Theorem~\ref{thm:full-counts}(1). In a one-sided literal
+family the values are literals and no two of them are complementary, as
+complementary literals have one symbol and opposite signs; so
+Corollary~\ref{cor:weights-one-sided} applies to skeletal presentations of
+$X^{\cp}_H$ and $Y^{\cp}_H$, whose series with labels forgotten are those
+of $(X^{\cp}_H)^{\mathrm{v}}$ and $(Y^{\cp}_H)^{\mathrm{v}}$.
+\end{proof}
+
+Neither invariant determines the other: the clause $[\sy f^+(\sy a)]$ of
+weight $1$ and of weight $2$, with $H$ empty, have the same character and
+different weights, and two such clauses of weight $1$ against one of
+weight $2$ have the same weights and different counts. The pair identifies
+programmes that equivalence over $\Rc$ separates, in four ways: the labels
+at literal positions; the obligations; weights redistributed among indices
+with the same labelled list, degree and group; and a group replaced by one
+whose framed image is Gassmann equivalent, with $w/|G|$ kept.
+
+Under structural maximality these identifications are forced as well: a
+label that every context requires, its value kept, and obligations that
+require the same literals once the expressions inert for the private
+symbols are pruned (Example~\ref{ex:invisible-label}); redistributed
+weights (Example~\ref{ex:redistributed-weights}), both in
+Appendix~\ref{context:app-identifications}; and Gassmann equivalent groups
+(Example~\ref{ex:sixteen}). Section~\ref{sec:full-weights} adds a fifth, a
+label at an unstarred position. The problem is to find an
+equivalence $\approx$ of programmes, read on the programmes themselves,
+such that for all modules $X$ and $Y$ with private symbols $H$ the
+relations $X \cxc{H} Y$ and $X \simeq^H_\mu Y$ hold together exactly when
+$X_H \approx Y_H$. Under completeness, on one-sided literal families,
+Corollary~\ref{cor:counts-weights} solves its counterpart, with counts
+refined by degree: $\approx$ is the equality of the characters and of the
+weight series with labels forgotten. On one clause with interchangeable positions,
+Theorem~\ref{thm:wheels} says exactly what the counts see. On ground plain
+programmes with finitely many clauses in which every private literal has
+exactly one partner, given enough symbols outside $H$, the weights in one
+plain context determine the residual programme up to its obligations
+(Theorem~\ref{thm:one-partner}). Beyond these cases the problem is open,
+for counts and for weights (Section~\ref{sec:conclusion}).
+
+Table~\ref{tab:needs} collects, for each observation, a representation of
+the first stage that suffices for it to compose, and, for counts and
+weights, what is lost on the way: at valuation, what the character or the
+weight series of a programme forgets of it; at observation, what a context
+forgets of these. In each row, the
+representation $Z$ of $X_A$ is executed beside a context $W$ free of $A$,
+on $B$, and compared with $(X + W)_{A \cup B}$.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.1cm}>{\raggedright\arraybackslash}X
+  L{3.6cm}L{2.3cm}@{}}
+\toprule
+Observation & A representation $Z$ that suffices & Lost at valuation /
+  lost at observation & Result \\
+\midrule
+residuals & the labelled residuals: $(X_A)^\flat$ & &
+  Corollary~\ref{cor:sets}, Theorem~\ref{thm:forgetting}(1) \\
+total number of classes; tests $\perp^{\mathrm{fin}}$, $\perp^1$ &
+  the labelled residuals, one for each class: $(X_A)^\flat$, for $X$
+  and $W$ with trivial groups & & Corollary~\ref{cor:tests} \\
+counts over each residual & the character $\chi_{X_A}$, and the
+  obligations under structural maximality, for $X$ finite in each degree &
+  valuation: the weights, the kernels of the actions, and the framed
+  images beyond the sum of their permutation characters; observation: the
+  labels, exactly, under completeness on one-sided literal families &
+  Corollary~\ref{cor:factoring}, Theorem~\ref{thm:full-counts} \\
+ & or the groups, with their action on positions: $X_A$ & &
+  Theorem~\ref{thm:staging} \\
+the same, groups forgotten & $(X_A)^\flat$: exact if $\rigex$ holds at
+  every staged interaction; $\rigpub{A}{B}$ suffices, and is not
+  necessary & &
+  Theorem~\ref{thm:forgetting}(2), (3), Remark~\ref{rem:rig-not-necessary}
+  \\
+weights & the orders of the groups: $(X_A)'$, or $\mu(X_A)$ read as a
+  programme & valuation: the groups beyond $w/|G|$, and how weight is
+  shared among classes over one list; observation: the labels and the
+  masked patterns, exactly, under completeness for locally finite residual
+  programmes with literal values &
+  Theorems~\ref{thm:weights} and~\ref{thm:full-weights} \\
+the groupoid, up to equivalence & the groups with their actions: $X_A$ &
+  & Theorem~\ref{thm:staging} \\
+\bottomrule
+\end{tabularx}
+\caption{Representations of the first stage that suffice for each
+observation to compose, and what is lost at valuation and at observation
+(Section~\ref{sec:needs}). Which representation is the least that
+suffices is open in general.}
+\label{tab:needs}
+\end{table}
+
+Programmes with groups are closed under execution, so the comparison of
+one stage with direct execution iterates, and the comparisons compose
+coherently (Theorem~\ref{thm:staging}, Proposition~\ref{prop:coherence});
+with the groups forgotten, it iterates on sets, and on counts under
+rigidity (Corollary~\ref{cor:forgetting-laws}), and the order of two stages
+can change counts (Example~\ref{ex:forgetting-twice}). For counts less than
+the groups suffices: the character, and characters compose over any number
+of stages beside contexts finite in each degree
+(Corollary~\ref{cor:factoring}). How little suffices is known only in part,
+and every claim of minimality carries its scope. That the character with
+labels forgotten is exactly what contexts see through counts is proved
+only under completeness, on one-sided literal families
+(Theorem~\ref{thm:full-counts}), and on one clause with interchangeable
+positions (Theorem~\ref{thm:wheels}); with plain terms as values, contexts
+see less (Remark~\ref{rem:terms}). That the masked weight series with
+labels forgotten is exactly what contexts see through weights is proved
+only under completeness, for locally finite residual programmes with
+literal values (Theorem~\ref{thm:full-weights}); under structural
+maximality it is known on saturated programmes
+(Proposition~\ref{context:prop-sm-weights}). Whether the data of each row
+is the least that suffices is open (Section~\ref{sec:conclusion}).
+
+The sources feed back another representation, the plain residual
+programme $r(X_A)$, which keeps the values alone, one clause for each
+class. It forgets labels, obligations, weights and groups at once.
+Section~\ref{sec:plain} asks what it loses, mechanism by mechanism, and
+when it suffices.
