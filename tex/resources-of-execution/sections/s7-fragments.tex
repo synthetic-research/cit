@@ -2,10 +2,10 @@
 % Macros of Part E (reported to the coordinator).
 \providecommand{\Hd}[1]{\mathrm{H}_{#1}}  % (H) with solutions of height at most #1
 \providecommand{\UH}{\mathrm{UH}}         % uniform height: H_d for some d
-\providecommand{\eword}{\Lambda}           % the empty word
-\providecommand{\code}[1]{\underline{#1}}  % the code of a binary word
-\providecommand{\dn}{\mathord{\downarrow}} % a descending state
-\providecommand{\upp}{\mathord{\uparrow}}  % an ascending state
+\providecommand{\frempty}{\Lambda}             % the empty word
+\providecommand{\frcode}[1]{\underline{#1}}    % the code of a binary word
+\providecommand{\frdown}{\mathord{\downarrow}} % a descending state
+\providecommand{\frup}{\mathord{\uparrow}}     % an ascending state
 
 % ===========================================================================
 \section{Recognising decidable fragments}\label{sec:fragments}
@@ -39,7 +39,10 @@ interaction. A matching need be neither connected nor complete, and a link
 may join two occurrences of one instance. It is \emph{solvable} when the
 equations of its links have a unifier, and (H) says that every matching is
 solvable. Its graph has the instances as vertices and an edge for each
-link, and a \emph{tree matching} is one whose graph is a tree. We write
+link, and a \emph{tree matching} is one whose graph is a tree; a connected
+matching $\Gamma$ has, as in \PaperIII, the cycle rank $b(\Gamma) :=
+|M_\Gamma| - |V_\Gamma| + 1$, for its sets $V_\Gamma$ of instances and
+$M_\Gamma$ of links. We write
 $\hgt(P)$ for the largest height of an argument on $R$
 (Definition~\ref{def:terms}), $\size{P}$ for the sum of the sizes of the
 arguments on $R$, both $0$ when there are none, and $\lvert \pos \rvert$
@@ -52,13 +55,13 @@ s(y) \eqd y$ makes $y$ a proper subterm of itself; in $[\sy a^+(y), \sy
 b^+(y)] + [\sy a^-(\sy c), \sy b^-(\sy d)]$ on $\{\sy a, \sy b\}$, each
 link alone is solvable, but two links at one instance of the first clause
 ask for $y \eqd \sy c$ and $y \eqd \sy d$. Neither failure need be small.
-On $\{\sy a_0, \dots, \sy a_m\}$, the programme
+On $\{\sy a_0, \dots, \sy a_n\}$, the programme
 \begin{leftdisplay}
 [\sy a_0^+(\sy c)] + [\sy a_0^-(y), \sy a_1^+(y)] + \dots + [\sy
-  a_{m-1}^-(y), \sy a_m^+(y)] + [\sy a_m^-(\sy d)]
+  a_{n-1}^-(y), \sy a_n^+(y)] + [\sy a_n^-(\sy d)]
 \end{leftdisplay}
-violates (H) by a chain of $m + 1$ links that asks for $\sy c = y_1 = \dots
-= y_m = \sy d$, and every matching with fewer links is solvable. So no
+violates (H) by a chain of $n + 1$ links that asks for $\sy c = y_1 = \dots
+= y_n = \sy d$, and every matching with fewer links is solvable. So no
 bound on the size of a failure holds for all programmes, and a certificate
 that (H) holds must say something about all matchings at once. For one
 clause with two literals, a chain of instances is the system of equations
@@ -83,9 +86,9 @@ instance form a single node. A node is a symbol, a variable, or a pair
 with a left and a right child. Let $\sim$ be the least equivalence on nodes
 that relates the arguments of the two occurrences of each link, and that
 relates the left children, and the right children, of any two related
-pairs; its classes are the \emph{cells} of $\Gamma$. A cell is
-\emph{rigid} when it holds a symbol or a pair, and it is a \emph{clash}
-when it holds two different symbols, or a symbol and a pair. The
+pairs; its classes are the \emph{cells} of $\Gamma$. A cell is a
+\emph{clash} when it holds two different symbols, or a symbol and a
+pair. The
 \emph{cell graph} has the cells as vertices and an edge from the cell of
 each pair to the cell of each of its children.
 
@@ -162,7 +165,8 @@ bounded, as the chain shows; but its shape can.
 
 \begin{proposition}[Low cycle rank]\label{frag:prop-low-rank}
 The finite programme $P$ violates \textup{(H)} on $R$ exactly when some
-connected matching of cycle rank $0$ or $1$ is not solvable. More
+connected matching $\Gamma$ with cycle rank $b(\Gamma) \le 1$ is not
+solvable. More
 precisely, if a matching has a clash, some tree matching has a clash; and
 if the cell graph of a matching has a cycle, so does that of some connected
 matching of cycle rank at most $1$.
@@ -178,10 +182,10 @@ instance asks for $y \eqd (y, y')$.
 
 The proof (Appendix~\ref{frag:app-covers}) follows the derivation of a
 clash, or of a cycle of cells, along a walk in the graph of the matching.
-Its key lemma says that the instances met along such a walk can be copied,
-afresh at each step, and linked as the walk goes, and that the copies carry
-the same derivation. Copied along a walk, the instances form a tree, which
-keeps a clash. A cycle of cells needs a walk that returns to the instance
+Its key lemma says that the walk can be followed in a covering of the
+matching, whose instances are copies with fresh variables, and that the
+copies carry the same derivation. Copied along a walk, the instances form
+a tree, which keeps a clash. A cycle of cells needs a walk that returns to the instance
 it started from, and copying along it, once it is cut back to its reduced
 form, keeps exactly one cycle of the graph.
 
@@ -228,69 +232,69 @@ to a partner: each round trip goes one level deeper into the solution. An
 automaton can follow subterms in this way, with the address below its
 current place kept on a stack.
 
-An \emph{address} is a word over $\{0, 1\}$, and $\eword$ is the empty
+An \emph{address} is a word over $\{0, 1\}$, and $\frempty$ is the empty
 word; the subterm of a term $t$ at the address $\omega$ is $t|_\omega$,
-with $t|_{\eword} := t$ and $(t_0, t_1)|_{b \omega} := t_b|_\omega$, when it
-exists. A \emph{place} is a pair $(r, \omega)$ of a position $r$ on $R$ and
+with $t|_{\frempty} := t$ and $(t_0, t_1)|_{\iota \omega} := t_\iota|_\omega$,
+for $\iota \in \{0, 1\}$, when it exists. A \emph{place} is a pair $(r, \omega)$ of a position $r$ on $R$ and
 an address $\omega$ at which $t_r|_\omega$ exists; so there are $\size{P}$
 places.
 
 \begin{definition}[Address automaton]\label{frag:def-automaton}
 The \emph{address automaton} of $P$ on $R$ has the $2\size{P}$
-\emph{states} $(r, \omega, \dn)$ and $(r, \omega, \upp)$, for the places
-$(r, \omega)$. A \emph{configuration} is a state with an address, its
-\emph{stack}. The \emph{steps} are, for $b \in \{0, 1\}$:
+\emph{states} $(r, \omega, \frdown)$ and $(r, \omega, \frup)$, for the places
+$(r, \omega)$. A \emph{situation} is a state with an address, its
+\emph{stack}. The \emph{transitions} are, for $\iota \in \{0, 1\}$:
 \begin{leftdisplay}
-&\text{descend:} && ((r, \omega, \dn), b\omega') \to ((r, \omega b,
-  \dn), \omega'),\\
-&\text{ascend:} && ((r, \omega b, \upp), \omega') \to ((r, \omega,
-  \upp), b\omega'),\\
-&\text{partner:} && ((r, \eword, \upp), \omega') \to ((r', \eword, \dn),
+&\text{descent:} && ((r, \omega, \frdown), \iota\omega') \to ((r, \omega
+  \iota, \frdown), \omega'),\\
+&\text{ascent:} && ((r, \omega \iota, \frup), \omega') \to ((r, \omega,
+  \frup), \iota\omega'),\\
+&\text{crossing:} && ((r, \frempty, \frup), \omega') \to ((r', \frempty, \frdown),
   \omega'),\\
-&\text{switch:} && ((r, \omega, \dn), \omega') \to ((r', \omega'',
-  \upp), \omega'),
+&\text{switch:} && ((r, \omega, \frdown), \omega') \to ((r', \omega'',
+  \frup), \omega'),
 \end{leftdisplay}
-where a descent asks that $t_r|_\omega$ be a pair, a partner step that $r
+where a descent asks that $t_r|_\omega$ be a pair, a crossing that $r
 \dual r'$, and a switch that $j(r) = j(r')$, that $(r, \omega) \ne (r',
 \omega'')$, and that $t_r|_\omega$ and $t_{r'}|_{\omega''}$ be one
-variable. A switch is \emph{external} when $r \ne r'$ and \emph{internal} when $r =
-r'$. A \emph{run} is a finite sequence of configurations, each obtained
-from the one before by a step; it is \emph{closed} when its first and last
-states are equal.
+variable. A switch is \emph{external} when $r \ne r'$ and
+\emph{internal} when $r = r'$. A \emph{run} is a finite sequence of
+situations, each obtained from the one before by a transition; it is
+\emph{closed} when its first and last states are equal.
 \end{definition}
 
 A run reads the arguments of a matching. Its \emph{visits} are its maximal
-segments without partner steps; the positions of a visit have one index. A
+segments without crossings; the positions of a visit have one index. A
 matching $\Gamma$ \emph{realises} a run when each visit is given an
-instance of $\Gamma$ of its index so that each partner step, from $(r,
-\eword, \upp)$ to $(r', \eword, \dn)$, follows a link of $\Gamma$ between
-the occurrence of $r$ in the instance of the visit before it and the
+instance of $\Gamma$ of its index so that each crossing, from $(r, \frempty,
+\frup)$ to $(r', \frempty, \frdown)$, follows a link of $\Gamma$ between the
+occurrence of $r$ in the instance of the visit before it and the
 occurrence of $r'$ in the instance of the visit after it. Given a ground
-unifier $\theta$ of $\Gamma$, a configuration $((r, \omega, \cdot),
-\omega')$ of a visit given the instance $\gamma$ \emph{denotes} the subterm
+unifier $\theta$ of $\Gamma$, a situation $((r, \omega, \cdot), \omega')$
+of a visit given the instance $\gamma$ \emph{denotes} the subterm
 $t_r^\gamma[\theta]|_{\omega\omega'}$, when it exists. In the counter, let
 $r_2$ and $r_3$ be the positions of $\sy a^-(y)$ and $\sy a^+(\sy s(y))$.
 The run
 \begin{leftdisplay}
-((r_2, \eword, \dn), \eword) \to ((r_3, 1, \upp), \eword) \to ((r_3,
-  \eword, \upp), 1) \to ((r_2, \eword, \dn), 1)
+((r_2, \frempty, \frdown), \frempty) \to ((r_3, 1, \frup), \frempty) \to ((r_3,
+  \frempty, \frup), 1) \to ((r_2, \frempty, \frdown), 1)
 \end{leftdisplay}
-switches, ascends and takes a partner step: it is closed and pushes $1$,
-and the matching that realises it is the loop of \PaperIII, Example ``A
+switches, ascends and crosses: it is closed and pushes $1$, and the
+matching that realises it is the loop of \PaperIII, Example ``A
 counter'', which is not solvable.
 
 \begin{lemma}[Address pumping]\label{frag:lem-pumping}
 Let $P$ be a finite programme and $R$ a set of symbols.
 \begin{enumerate}
-\item In a run realised by a matching with a ground unifier, every step
-  keeps the denoted subterm: if one configuration denotes a subterm, all
+\item In a run realised by a matching with a ground unifier, every
+  transition keeps the denoted subterm: if one situation denotes a subterm, all
   of them do, and they denote the same one.
 \item A run without internal switches is realised by a matching whose graph
   is a path. A closed run of positive length without internal switches is
   realised by a matching whose graph is a cycle, in which its first and
   last visits have the same instance.
-\item If a run without internal switches has a configuration whose stack is
-  longer, by at least $2\size{P}$, than that of an earlier configuration,
+\item If a run without internal switches has a situation whose stack is
+  longer, by at least $2\size{P}$, than that of an earlier situation,
   then $P$ violates \textup{(H)} on $R$: some matching whose graph is a
   cycle is not solvable.
 \end{enumerate}
@@ -299,50 +303,50 @@ Let $P$ be a finite programme and $R$ a set of symbols.
 
 \begin{proof}
 (1) A descent or an ascent moves a letter between the place and the stack,
-and keeps the address $\omega\omega'$. A partner step follows a link, whose
+and keeps the address $\omega\omega'$. A crossing follows a link, whose
 two arguments have one value. A switch stays in one instance $\gamma$ and
 moves between two places of one variable $y_\gamma$, so
 $t_r^\gamma[\theta]|_{\omega\omega'}$ and
 $t_{r'}^\gamma[\theta]|_{\omega''\omega'}$ are both
 $y_\gamma[\theta]|_{\omega'}$, if either exists.
 
-(2) In a visit, the direction changes from $\dn$ to $\upp$ only at a
-switch, and never back, since only a partner step leads to a $\dn$ state at
+(2) In a visit, the direction changes from $\frdown$ to $\frup$ only at a
+switch, and never back, since only a crossing leads to a $\frdown$ state at
 a root. So a visit holds at most one switch, and a visit between two
-partner steps holds exactly one: it enters at a position $r$, descends,
+crossings holds exactly one: it enters at a position $r$, descends,
 switches and leaves at a position $r'$, with $r \ne r'$ when the switch is
 external. Give each visit a fresh instance of its index and add, for each
-partner step, the link that it follows. Each occurrence then lies in at
+crossing, the link that it follows. Each occurrence then lies in at
 most one link, so this is a matching, and its graph is a path. For a closed
 run, its first and last visits are the two halves of one visit, cut at the
-common state; give them one instance. The run has a partner step, since
-from a $\dn$ state it cannot return to that state without one, and from an
-$\upp$ state it can only ascend; so this joined visit also holds exactly
+common state; give them one instance. The run has a crossing, since
+from a $\frdown$ state it cannot return to that state without one, and from an
+$\frup$ state it can only ascend; so this joined visit also holds exactly
 one switch and leaves at a position other than the one at which it enters,
 and the graph is a cycle: one instance with a link between two of its
 occurrences, two instances with two links between them, or a longer cycle.
 
-(3) Let the run have $n + 1$ configurations, with stacks of lengths
-$\lambda_0, \dots, \lambda_n$, where $\lambda_n \ge \lambda_0 +
-2\size{P}$; each step changes the length by at most $1$. Here we take the
-two configurations to be the first and the last, as the segment between
-them is a run. For $\lambda_0 \le \lambda \le
-\lambda_n$ let $i_\lambda$ be the last $i \le n$ with $\lambda_i =
-\lambda$. After $i_\lambda$ the stack is longer than $\lambda$: a shorter
-stack later on would have to pass through length $\lambda$ again to reach
-$\lambda_n$. So $i_\lambda$ increases with $\lambda$, and from
-$i_\lambda$ on the run never pops the last $\lambda$ letters of the stack
-it had at $i_\lambda$, as each step pushes or pops at the front. Of the
-$2\size{P} + 1$ numbers $\lambda_0, \dots, \lambda_0 + 2\size{P}$, two,
-$\lambda < \lambda'$, have the same state at $i_\lambda$ and
-$i_{\lambda'}$, say $(r, \omega, \cdot)$. The segment between them is a
+(3) Let the run have $n + 1$ situations, with stacks of lengths
+$\ell_0, \dots, \ell_n$, where $\ell_n \ge \ell_0 +
+2\size{P}$; each transition changes the length by at most $1$. Here we take the
+two situations to be the first and the last, as the segment between
+them is a run. For $\ell_0 \le \ell \le
+\ell_n$ let $i_\ell$ be the last $i \le n$ with $\ell_i =
+\ell$. After $i_\ell$ the stack is longer than $\ell$: a shorter
+stack later on would have to pass through length $\ell$ again to reach
+$\ell_n$. So $i_\ell$ increases with $\ell$, and from
+$i_\ell$ on the run never pops the last $\ell$ letters of the stack
+it had at $i_\ell$, as each transition pushes or pops at the front. Of the
+$2\size{P} + 1$ numbers $\ell_0, \dots, \ell_0 + 2\size{P}$, two,
+$\ell < \ell'$, have the same state at $i_\ell$ and
+$i_{\ell'}$, say $(r, \omega, \cdot)$. The segment between them is a
 closed run of positive length that takes the stack from some $\omega'$ to
-$\zeta\omega'$, with $\zeta$ of length $\lambda' - \lambda \ge 1$, and
-never pops $\omega'$; so the same steps also form a run from the stack
-$\eword$ to the stack $\zeta$. By (2) a matching
+$\zeta\omega'$, with $\zeta$ of length $\ell' - \ell \ge 1$, and
+never pops $\omega'$; so the same transitions also form a run from the stack
+$\frempty$ to the stack $\zeta$. By (2) a matching
 $\Gamma$ whose graph is a cycle realises it, with one instance $\gamma$ for
 its first and last visits. If $\Gamma$ had a ground unifier, its first
-configuration would denote $t_r^\gamma[\theta]|_\omega$, which exists, and
+situation would denote $t_r^\gamma[\theta]|_\omega$, which exists, and
 by (1) its last one would denote the same term, as
 $t_r^\gamma[\theta]|_{\omega\zeta}$: a term equal to one of its proper
 subterms, which is impossible.
@@ -352,7 +356,8 @@ When no variable occurs twice in an argument on $R$, every switch is
 external, and every subterm that a matching forces into its solutions is
 reached by a run from a symbol or a pair written in $P$; then pumping is
 the only way for solutions to grow, and a clash is a run between two
-different rigid places. This gives the linear row of
+places that hold different symbols, or a symbol and a pair. This gives
+the linear row of
 Theorem~\ref{thm:fragments}, with $d = 2\size{P}$
 (Appendix~\ref{frag:app-linear}).
 
@@ -368,9 +373,9 @@ P := [\sy a^+((y, y))] + [\sy a^-((\sy c, y))] + [\sy a^-((y, \sy d))]
 on $\{\sy a\}$. Each instance has one literal, so each link stands alone,
 and every matching is solvable. Yet the address automaton has a run from
 the symbol $\sy c$ to the symbol $\sy d$: from $\sy c$ at address $0$ of the
-second argument, across a partner step to the first, down to $y$ at address
-$0$, by an internal switch to $y$ at address $1$, and across a partner step
-to the third argument, down to $\sy d$ (Figure~\ref{frag:fig-folding}). The
+second argument, across a link to the first, down to $y$ at address $0$,
+by an internal switch to $y$ at address $1$, and across a link to the
+third argument, down to $\sy d$ (Figure~\ref{frag:fig-folding}). The
 run leaves the instance of the first clause through the occurrence by which
 it entered, and in a matching that occurrence has one link only.
 
@@ -389,49 +394,51 @@ it entered, and in a matching that occurrence has one link only.
     $0$ to $1$} (m.south east);
 \end{tikzpicture}
 \caption{The run of the address automaton from $\sy c$ to $\sy d$. Its two
-partner steps would need two links at the one occurrence of $\sy a^+((y,
+crossings would need two links at the one occurrence of $\sy a^+((y,
 y))$; folding identifies the instances on either side, and rejects, since
 their clauses differ.}
 \label{frag:fig-folding}
 \end{figure}
 
 So a run with internal switches must be \emph{folded} before it means
-anything. Number its visits $1, \dots, m$ in order. A partner step from
-visit $i$ to visit $i + 1$ joins the \emph{port} $(i, r)$, the position
-$r$ at which it leaves visit $i$, to the port $(i + 1, r')$; as partners
-have opposite signs, $r \ne r'$. Folding reads only the \emph{route} of the
-run: the indices of its visits and the ports that its partner steps join.
-It starts from a partition of the visits, the singletons or a coarser one
-that requires some visits to share an instance, and repeats: if a block
-holds visits of different indices, or two partner steps meet one block at
-one position and lead to ports at different positions, it rejects; if two
-partner steps meet one block at one position and lead to ports at one
-position in different blocks, it merges these blocks. When nothing
-changes, it accepts.
+anything. Number its visits $1, \dots, n$ in order. A crossing from visit
+$i$ to visit $i + 1$ joins the \emph{port} $(i, r)$, the position $r$ at
+which it leaves visit $i$, to the port $(i + 1, r')$; as partners have
+opposite signs, $r \ne r'$. Folding reads only the \emph{route} of the
+run: the indices of its visits and the pairs of ports that its crossings
+join. Any such sequence is a route, whether or not a run has it: $n$
+indices, and for each $i < n$ a position $r$ of the $i$-th and a partner
+$r'$ of $r$ of the next, a word over a finite alphabet; a matching
+realises a route as it realises a run. Folding starts from a partition of
+the visits, the singletons or a coarser one that requires some visits to
+share an instance, and repeats: if a block holds visits of different
+indices, or two crossings meet one block at one position and lead to ports
+at different positions, it rejects; if two crossings meet one block at one
+position and lead to ports at one position in different blocks, it merges
+these blocks. When nothing changes, it accepts.
 
 \begin{lemma}[Folding]\label{frag:lem-folding}
-Let a run of the address automaton be given, with a partition of its
-visits. Every matching that realises the run, with the visits of each block
-given one instance, gives the visits of each final block of folding one
-instance. Folding accepts exactly when such a matching exists, and then the
-final blocks, one instance each, with one link for each pair of ports that
-a partner step joins, form one. It runs in time polynomial in the length of
-the run.
+Let a route be given, with a partition of its visits. Every matching that
+realises the route, with the visits of each block given one instance,
+gives the visits of each final block of folding one instance. Folding
+accepts exactly when such a matching exists, and then the final blocks,
+one instance each, with one link for each pair of ports that a crossing
+joins, form one. It runs in time polynomial in the length of the route.
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
-Let $\Gamma$ realise the run and give the visits of each block one
-instance. The visits of a block then have one index. If two partner steps
+Let $\Gamma$ realise the route and give the visits of each block one
+instance. The visits of a block then have one index. If two crossings
 meet one block at the position $r$, both follow the link of the one
 occurrence of $r$ in its instance, so they lead to the same occurrence: the
 same position, in the same instance. So the merges of folding keep the
 property, by induction, and its rejections never happen. Conversely, if
-folding accepts, all the partner steps that meet a final block at one
+folding accepts, all the crossings that meet a final block at one
 position lead to a single port of a final block, at a position other than
 their own; so the final blocks, one instance each, with one link for each
-joined pair of ports, form a matching that realises the run. There are
-fewer merges than visits, and each is found by scanning the partner steps.
+joined pair of ports, form a matching that realises the route. There are
+fewer merges than visits, and each is found by scanning the crossings.
 \end{proof}
 
 With folding, the failures of (H) have finite certificates, whatever the
@@ -441,12 +448,13 @@ shape of the arguments.
 The finite programme $P$ violates \textup{(H)} on $R$ exactly when the
 address automaton has one of the following runs:
 \begin{enumerate}
-\item[\textup{(A)}] a run from $((r, \omega, \upp), \eword)$ to $((r',
-  \omega', \dn), \eword)$ that folding accepts, where $t_r|_\omega$ and
-  $t_{r'}|_{\omega'}$ are two different symbols, or a symbol and a pair;
-\item[\textup{(B)}] a closed run from a configuration with the stack
-  $\eword$ to one with a nonempty stack, which folding accepts when its
-  first and last visits are required to share an instance.
+\item[\textup{(A)}] a run from $((r, \omega, \frup), \frempty)$ to $((r',
+  \omega', \frdown), \frempty)$ whose route folding accepts, where
+  $t_r|_\omega$ and $t_{r'}|_{\omega'}$ are two different symbols, or a
+  symbol and a pair;
+\item[\textup{(B)}] a closed run from a situation with the stack
+  $\frempty$ to one with a nonempty stack, whose route folding accepts when
+  its first and last visits are required to share an instance.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
@@ -456,7 +464,8 @@ Lemma~\ref{frag:lem-pumping}(1), and a run (B) forces a term to equal a
 proper subterm, as in Lemma~\ref{frag:lem-pumping}(3). Conversely, an
 unsolvable matching has finitely many places and links, and its own
 automaton, whose states are the places of its instances, either joins two
-different rigid places or pumps; the proof (Appendix~\ref{frag:app-forced})
+places that hold different symbols, or a symbol and a pair, or pumps; the
+proof (Appendix~\ref{frag:app-forced})
 rests on a lemma that builds a solution from the labels that the runs
 force. In Example~\ref{frag:ex-growth}, the run from an instance of $E_1$
 at address $\omega$, across to the first occurrence of $E_2$, by an external
@@ -482,26 +491,27 @@ A \emph{marking scheme} for $P$ on $R$ gives each index a finite set of
 a finite set of \emph{link edges}, each between two local vertices of $j(r)$
 or $j(r')$, read on a link between occurrences of $r$ and $r'$ with $j(r)$
 on the side of $r$. Each edge has a set of allowed directions, each with an
-integer weight. A \emph{marking} of a matching chooses some local edges of
+integer \emph{gain}. A \emph{marking} of a matching chooses some local edges of
 its instances and some link edges of its links, each with an allowed
 direction, so that at every local vertex at most one chosen edge leaves and
-at most one enters. Its \emph{weight} is the sum of the weights of the
-chosen edges in their directions. A local vertex is a \emph{start} when one
-more chosen edge leaves it than enters it, and an \emph{end} in the
+at most one enters. Its \emph{gain} is the sum of the gains of the
+chosen edges in their directions. A local vertex is a \emph{source} when
+one more chosen edge leaves it than enters it, and a \emph{sink} in the
 opposite case.
 
 Let $\Gamma$ be a tree matching with a root, and let it be marked. Each
 other instance $\gamma$ has a parent, and its \emph{record} is the pair
 $(r, r')$ of the positions at which the link to its parent meets the parent
 and $\gamma$, with the chosen link edges of that link and their directions.
-Its \emph{state} is its record with the numbers of starts and of ends among
+Its \emph{profile} is its record with the numbers of sources and of sinks
+among
 the local vertices of the instances of its subtree, the instances of
 $\Gamma$ below $\gamma$ and $\gamma$ itself.
 
 \begin{lemma}[Marked contexts]\label{frag:lem-marked}
-Let $\Gamma$ be a rooted tree matching, marked with at most one start and at
-most one end, and let $\gamma$ be an instance strictly above another,
-$\gamma'$, with the same state; let $(r, r')$ be their common pair of
+Let $\Gamma$ be a rooted tree matching, marked with at most one source and
+at most one sink, and let $\gamma$ be an instance strictly above another,
+$\gamma'$, with the same profile; let $(r, r')$ be their common pair of
 positions and $\gamma_0$ the parent of $\gamma'$. Let $\Gamma^\circ$ be the
 subtree of $\gamma$ with the subtree of $\gamma'$ removed, and with a link
 from the occurrence of $r$ in $\gamma_0$ to the occurrence of $r'$ in
@@ -513,17 +523,17 @@ other chosen edges.
 \item $\Gamma^\circ$ is a connected matching of cycle rank $1$, and
   $\Gamma'$ is a tree matching with fewer instances.
 \item At each local vertex of $\Gamma^\circ$, as many chosen edges enter as
-  leave, and the weight of $\Gamma$ is the sum of the weights of
+  leave, and the gain of $\Gamma$ is the sum of the gains of
   $\Gamma^\circ$ and $\Gamma'$.
 \item Each local vertex of $\Gamma'$ has the chosen edges it has in
   $\Gamma$, in number and direction; so $\Gamma'$ is marked, with at most
-  one start and at most one end.
-\item Let $n$ be the number of possible states, and $\delta$ the largest
-  number of positions on $R$ of an index. If every such $\Gamma^\circ$, for
-  $\Gamma$ and for the tree matchings obtained from it in this way, has
-  weight $0$, then the weight of $\Gamma$ is that of a rooted tree
-  matching, marked with at most one start and at most one end, whose
-  branches hold no two instances with one state, and which has at most
+  one source and at most one sink.
+\item Let $n$ bound the number of profiles, and let $\delta$ be the
+  largest number of positions on $R$ of an index. If every such
+  $\Gamma^\circ$, for $\Gamma$ and for the tree matchings obtained from it
+  in this way, has gain $0$, then the gain of $\Gamma$ is that of a rooted
+  tree matching, marked with at most one source and at most one sink, whose
+  branches hold no two instances with one profile, and which has at most
   $\sum_{i=0}^{n}\delta^i$ instances.
 \end{enumerate}
 \end{lemma}
@@ -584,22 +594,23 @@ as had the link from $\gamma$ to its parent, and it carries the same chosen
 edges; when $\gamma_0 = \gamma$, both sides are at $\gamma$, as before. So
 every local vertex of $\Gamma^\circ$ meets the chosen edges it met in
 $\Gamma$, and the same holds in $\Gamma'$ at the parent of $\gamma$ and at
-$\gamma'$. Write $X$ for the instances of $\Gamma^\circ$. The starts of the
-subtree of $\gamma$ are those in $X$ and those in the subtree of $\gamma'$,
-counted in $\Gamma$; as the two subtrees have the same numbers of starts
-and of ends, $X$ has none. So in $\Gamma^\circ$ every local vertex has as
-many chosen edges entering as leaving, and $\Gamma'$ has the starts and the
-ends of $\Gamma$. Count the chosen edges of each link with the instance
-below it. Then the weight of $\Gamma$ is the sum, over its instances, of
-the weights of their local edges and of their links; that of $\Gamma^\circ$
-is the sum over $X$, the new link carrying the record of $\gamma$; and that
-of $\Gamma'$ is the sum over the other instances, $\gamma'$ now carrying
-its equal record on its new link.
+$\gamma'$. The sources of the subtree of $\gamma$ are those in
+$V_{\Gamma^\circ}$, the instances of $\Gamma^\circ$, and those in the
+subtree of $\gamma'$, counted in $\Gamma$, and so are its sinks; as the two
+subtrees have the same numbers of sources and of sinks, $V_{\Gamma^\circ}$
+has none. So in $\Gamma^\circ$ every local vertex has as many chosen edges
+entering as leaving, and $\Gamma'$ has the sources and
+the sinks of $\Gamma$. Count the chosen edges of each link with the instance
+below it. Then the gain of $\Gamma$ is the sum, over its instances, of the
+gains of their local edges and of their links; that of $\Gamma^\circ$ is the
+sum over $V_{\Gamma^\circ}$, the new link carrying the record of $\gamma$;
+and that of $\Gamma'$ is the sum over the other instances, $\gamma'$ now
+carrying its equal record on its new link.
 
 (4) Replace $\Gamma$ by $\Gamma'$ as long as some branch holds two
-instances with one state. By (2) and (3), the weight and the conditions are
+instances with one profile. By (2) and (3), the gain and the conditions are
 kept, and the number of instances decreases, so this stops. Then the
-instances of a branch below the root have different states, so a branch
+instances of a branch below the root have different profiles, so a branch
 holds at most $n$ of them, and each instance has at most $\delta$
 children.
 \end{proof}
@@ -607,11 +618,11 @@ children.
 At a closing, the chosen edges form directed cycles, since at every vertex
 as many enter as leave, at most one of each. So the hypothesis of (4) holds
 as soon as every connected matching of cycle rank $1$ is solvable, if the
-weights are differences of heights that a solution forces, which add up to
+gains are differences of heights that a solution forces, which add up to
 $0$ around a cycle, as along an equation $y \eqd t$ whose term $t$ has all
-its leaves on one variable; or if the weights are nonnegative and a
-solution forbids a cycle of positive weight, as it forbids a cycle through
-a step from a pair to its child.
+its leaves on one variable; or if the gains are nonnegative and a solution
+forbids a cycle of positive gain, as it forbids a cycle through an edge
+from a pair to its child.
 
 % ---------------------------------------------------------------------------
 \subsection{PCP codings}\label{frag:sec-pcp}
@@ -623,10 +634,10 @@ instance wrapping or unwrapping the two sides it receives. For a binary
 word $\omega$ and a term $t$, let $\kappa_\omega(t)$ be $t$ placed at the
 address $\omega$ among fresh variables:
 \begin{leftdisplay}
-&\kappa_{\eword}(t) := t, && \kappa_{0\omega}(t) := (\kappa_\omega(t), y),
+&\kappa_{\frempty}(t) := t, && \kappa_{0\omega}(t) := (\kappa_\omega(t), y),
   && \kappa_{1\omega}(t) := (y, \kappa_\omega(t)),
 \end{leftdisplay}
-with a new variable $y$ at each step. For nonempty binary words $\omega$
+with a new variable $y$ at each letter. For nonempty binary words $\omega$
 and $\omega'$, the two \emph{tiles} on $\{\sy a\}$ are
 \begin{leftdisplay}
 &E^+_{\omega, \omega'} := [\sy a^-((y, y')), \sy a^+((\kappa_\omega(y),
@@ -634,7 +645,7 @@ and $\omega'$, the two \emph{tiles} on $\{\sy a\}$ are
 &E^-_{\omega, \omega'} := [\sy a^-((\kappa_\omega(y), \kappa_{\omega'}(y'))),
   \sy a^+((y, y'))],
 \end{leftdisplay}
-and the \emph{code} $\code{\omega}$ of a binary word replaces each letter,
+and the \emph{code} $\frcode{\omega}$ of a binary word replaces each letter,
 $0$ by $00$ and $1$ by $01$.
 
 \begin{lemma}[Codings]\label{frag:lem-codings}
@@ -647,17 +658,17 @@ the fresh variables of the contexts.
   $\kappa_\omega(t) \eqd \kappa_{\omega'}(t')$ is solvable. If $\omega =
   \omega'$, it is solvable exactly when $t \eqd t'$ is. If $\omega' =
   \omega\zeta$, it is solvable exactly when $t \eqd \kappa_\zeta(t')$ is.
-\item If $\omega \ne \omega'$, neither of $\code{\omega}1$ and
-  $\code{\omega'}1$ is a prefix of the other.
+\item If $\omega \ne \omega'$, neither of $\frcode{\omega}1$ and
+  $\frcode{\omega'}1$ is a prefix of the other.
 \item Along a path of instances of tiles $E^\pm_{\omega_1, \omega'_1},
-  \dots, E^\pm_{\omega_k, \omega'_k}$, all with the sign $+$ or all with
+  \dots, E^\pm_{\omega_n, \omega'_n}$, all with the sign $+$ or all with
   the sign $-$, each linked from its positive occurrence to the negative
   occurrence of the next, the equations of the links say that the last
-  positive argument is $(\kappa_{\omega_k \cdots \omega_1}(y),
-  \kappa_{\omega'_k \cdots \omega'_1}(y'))$, for the variables $y, y'$ of
+  positive argument is $(\kappa_{\omega_n \cdots \omega_1}(y),
+  \kappa_{\omega'_n \cdots \omega'_1}(y'))$, for the variables $y, y'$ of
   the first instance, with the sign $+$; and that the first negative
-  argument is $(\kappa_{\omega_1 \cdots \omega_k}(y),
-  \kappa_{\omega'_1 \cdots \omega'_k}(y'))$, for the variables $y, y'$ of
+  argument is $(\kappa_{\omega_1 \cdots \omega_n}(y),
+  \kappa_{\omega'_1 \cdots \omega'_n}(y'))$, for the variables $y, y'$ of
   the last instance, with the sign $-$.
 \item The link between the two occurrences of one instance of a tile is not
   solvable. So every programme with a tile violates \textup{(H)}.
@@ -675,8 +686,8 @@ along the common prefix: the fresh variables on the two sides are
 different, so the equations between them are solved by sending one to the
 other, and what remains is $t \eqd t'$, or $t \eqd \kappa_\zeta(t')$. (3)
 The code reads in blocks of two letters that begin with $0$, so if
-$\code{\omega}1$ were a proper prefix of $\code{\omega'}1$, then $1$ would
-stand where $\code{\omega'}$ has a block beginning with $0$; and equal
+$\frcode{\omega}1$ were a proper prefix of $\frcode{\omega'}1$, then $1$ would
+stand where $\frcode{\omega'}$ has a block beginning with $0$; and equal
 codes have equal words. (4) With the sign $+$, the link from the $i$-th
 instance to the next asks for $(y_{i+1}, y'_{i+1}) \eqd
 (\kappa_{\omega_i}(y_i), \kappa_{\omega'_i}(y'_i))$, which determines the
@@ -713,9 +724,10 @@ $R$:
 \item each is linear;
 \item each is ground or pure;
 \item each has at most one variable, which may occur several times;
-\item for each pair of partners, the most general unifier of $t_r \eqd
-  t_{r'}$, renamed apart, computed in solved form, binds each variable that
-  it moves to a ground term or to a pure term;
+\item for each pair of partners, a most general unifier of $t_r \eqd
+  t_{r'}$, renamed apart, in solved form (no variable that it binds occurs
+  in its values) binds each such variable to a ground term or to a pure
+  term; this does not depend on the unifier chosen;
 \item $P$ is stable after $k$ rounds, for a given $k$;
 \item within each index, the arguments on $R$ have the same set of
   variables.
@@ -728,7 +740,7 @@ $R$:
 \hline
  & fragment & $d$ with (H) $\iff \Hd{d}$ & deciding (H) \\
 \hline
-1 & variables or ground terms & $h$ & $O(\lvert\pos\rvert^3)$ steps\\
+1 & variables or ground terms & $h$ & $O(\lvert\pos\rvert^3)$ operations\\
 2 & unary symbols & $2\size{P}$ & polynomial time\\
 3 & flat partners & $2h$ & exponential time\\
   & \quad and linear & $2h$ & polynomial time\\
@@ -741,8 +753,9 @@ $R$:
 \hline
 \end{tabular}
 \caption{The decidable fragments of Theorem~\ref{thm:fragments}, with $h
-:= \hgt(P)$. Row 1 counts steps once equal ground terms are identified. Row 2 is the case of
-row 4 in which every argument is ground or unary, and takes its bound. The
+:= \hgt(P)$. Row 1 counts operations once equal ground terms are
+identified. Row 2 is the case of row 4 in which every argument is ground
+or unary, and takes its bound. The
 bounds of rows 6 to 9 are explicit functions of $P$, and of $k$, given with
 their proofs.}
 \label{frag:tab-fragments}
@@ -786,16 +799,17 @@ and under (H) with addresses of bounded length, so that the equations of
 every matching fall into one finite set, which bounds their least
 solutions.
 
-The bounds of rows 1 to 5 are of the size of $P$, and those of rows 6 to 9
-are far larger; we claim no complexity bound for rows 6 to 9. In row 8,
+The bounds of rows 1 to 5 are polynomial in the size of $P$, and those of
+rows 6 to 9 are far larger; we claim no complexity bound for rows 6 to 9. In row 8,
 being stable after $k$ rounds is a property of all tree matchings, decided
 by translating it into monadic second-order logic on finite trees
 (Appendix~\ref{frag:app-rounds}). The procedures of this section were also
 run on small programmes; Appendix~\ref{app:checks} lists these checks,
 which support the proofs and replace none.
 
-Row 9 contains the programmes in which the arguments of each index have
-the same leaves. There the passages between the positions of an index are
+Row 9 contains the programmes in which, in each index with two or more
+positions on $R$, the arguments on $R$ have the same leaves, counted with
+multiplicity. There the turns between the positions of an index are
 elements of Thompson's group $V$, and a theorem of R\"over explains the
 finiteness that the proof of row 9 obtains directly
 (Appendix~\ref{frag:app-tables}).
@@ -805,15 +819,15 @@ finiteness that the proof of row 9 obtains directly
 % ---------------------------------------------------------------------------
 
 What can be done outside the table? Two reductions shrink the question. A
-\emph{table} is a symmetric set $\mathcal{T}$ of pairs of partners, and a
-$\mathcal{T}$-matching is a matching whose links join occurrences of pairs
-in $\mathcal{T}$; (H) and $\Hd{d}$ for $\mathcal{T}$ are defined as before.
+\emph{partner set} is a symmetric set of pairs of partners; a matching
+\emph{for} it is one whose links join occurrences of pairs in it, and (H)
+and $\Hd{d}$ for it are defined as before.
 Proposition~\ref{frag:prop-fixed-height} and the linear row of
-Theorem~\ref{thm:fragments} hold for tables, with the same proofs, which
-only follow links that are allowed.
+Theorem~\ref{thm:fragments} hold for partner sets, with the same proofs,
+which only follow links that are allowed.
 
-Split the partner relation into an \emph{internal} table $\mathcal{I}$ and
-the external rest. The internal links of a matching form
+Split the partner relation into an \emph{internal} partner set
+$\mathcal{I}$ and the \emph{external} rest. The internal links of a matching form
 \emph{components}; the \emph{exposed} occurrences of a component are its
 occurrences without an internal link whose position has an external
 partner. Solving the internal equations of a component by a most general
@@ -823,22 +837,22 @@ positions; two exposed occurrences of decorations may be linked when their
 original positions are external partners.
 
 \begin{proposition}[Contraction]\label{frag:prop-contraction}
-Let $\mathcal{I}$ be an internal table.
+Let $\mathcal{I}$ be an internal partner set.
 \begin{enumerate}
 \item Whether the components of the matchings of $P$ have bounded size is
   decidable. If they do, then either a component, or a link between the
   exposed occurrences of two components, is not solvable, and $P$ violates
   \textup{(H)} on $R$; or $P$ satisfies \textup{(H)} on $R$ exactly when
   the programme of the decorations of the finitely many components does,
-  for the external table. If moreover the exposed arguments of the
+  for the external pairs. If moreover the exposed arguments of the
   decorations are linear, then (H) is decidable, and $P$ satisfies it
   exactly when it satisfies $\Hd{d}$, for a $d$ computed from $P$.
 \item Let $P$ satisfy $\Hd{d}$ for $\mathcal{I}$, and let the exposed
   arguments of every tree component be linear after its unifier. Then
   whether $P$ satisfies \textup{(H)} on $R$ is decidable, and $P$
-  satisfies it exactly when it satisfies $\Hd{d + 2e}$, where $e$ is the
-  sum of the sizes of the exposed arguments of the decorations with one or
-  two exposed occurrences.
+  satisfies it exactly when it satisfies $\Hd{d + 2\size{P^{\mathrm{dec}}}}$,
+  where $P^{\mathrm{dec}}$ is the finite programme of the decorations of
+  tree components with one or two exposed occurrences.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
@@ -862,10 +876,13 @@ stable after some number of rounds.
 \end{proposition}
 % status: by hand, proof in the paper
 
-In a matching with a solution whose arguments have height at most $k$, two
-related nodes whose value has height $h$ are related after $k - h$ rounds,
-by induction downwards from the arguments; this is the first part. With
-row 8 of Theorem~\ref{thm:fragments}, the second follows. So under (H),
+If a matching has a ground unifier whose arguments have height at most
+$k$, two related nodes are joined by a chain of links and of moves between
+pairs and their children along which the unifier keeps one value; as
+every value has height at most $k$, the chain never climbs more than $k$
+levels above its ends, and $k$ rounds relate them
+(Appendix~\ref{frag:app-contraction}); this is the first part. With row 8
+of Theorem~\ref{thm:fragments}, the second follows. So under (H),
 $\UH$ asks whether the rounds are bounded, and whether (H) implies $\UH$
 asks whether (H) bounds them.
 
@@ -883,8 +900,8 @@ terms solves it. By Lemma~\ref{frag:lem-cells} and its proof, read with
 rational values, a matching has a rational unifier exactly when it has no
 clash. Post's correspondence problem asks, for a finite list of pairs
 $(\omega_i, \omega'_i)$ of nonempty binary words, whether $\omega_{i_1}
-\cdots \omega_{i_k} = \omega'_{i_1} \cdots \omega'_{i_k}$ for some $k \ge
-1$ and indices $i_1, \dots, i_k$; it is undecidable \cite{Post1946}, in
+\cdots \omega_{i_n} = \omega'_{i_1} \cdots \omega'_{i_n}$ for some $n \ge
+1$ and indices $i_1, \dots, i_n$; it is undecidable \cite{Post1946}, in
 the form stated by \cite[Theorem~3.1]{Finkel2011}. Its \emph{infinite}
 version asks for an infinite sequence of indices along which the two
 infinite words agree, and it is undecidable too
@@ -907,8 +924,10 @@ concerns a variant of \textup{(H)}, not \textup{(H)} itself.
   have a cycle. All the programmes of the reduction violate \textup{(H)}.
 \item Whether a given context-free set of routes contains one that folding
   accepts, even for one fixed programme that satisfies $\Hd{1}$, whose
-  accepted routes do not form a context-free language. For a regular set
-  of routes this is decidable, for every finite programme.
+  routes that folding accepts do not form a context-free language. For a
+  regular set of routes this is decidable, for every finite programme, and
+  so it is when the first and last visits of the route must share an
+  instance.
 \item Whether $P$ is stable after some number of rounds, even when every
   tree matching of $P$ is solvable and every matching has a rational
   unifier; and no computable function of $P$ bounds the least such number
@@ -922,8 +941,8 @@ The reductions of (1), (2) and (4) use tiles
 (Lemma~\ref{frag:lem-codings}), one for each pair of words. For (1), the
 tiles $E^-$ of the coded words lie between a start $[\sy a^+((y, y))]$ and
 an end $[\sy a^-((\kappa_1(\sy c), \kappa_1(\sy d)))]$ with $\sy c \ne \sy
-d$; a path from the start to the end asks for $\kappa_{\code{\upsilon}1}(\sy
-c) \eqd \kappa_{\code{\upsilon'}1}(\sy d)$, where $\upsilon$ and
+d$; a path from the start to the end asks for $\kappa_{\frcode{\upsilon}1}(\sy
+c) \eqd \kappa_{\frcode{\upsilon'}1}(\sy d)$, where $\upsilon$ and
 $\upsilon'$ are the words that its tiles spell, a clash exactly when they
 are equal, and every matching of tiles alone has the rational unifier that
 sends every variable to the term $t_\infty = (t_\infty, t_\infty)$. For
@@ -936,8 +955,8 @@ $1 + n$ rounds, where $n$ is the length of the longest common prefix of the
 words that it spells, or after $2 + n$ rounds when both words go on past
 it; so the rounds are bounded exactly when these common prefixes are, which
 by K\"onig's lemma is when the infinite problem has no solution.
-Part (3) uses folding: in the fixed programme, a run that goes out along a
-chain of instances and comes back must come back along the same chain, so
+Part (3) uses folding: in the fixed programme, a route that goes out along
+a chain of instances and comes back must come back along the same chain, so
 folding compares a word with its reverse, and three passes force
 $A^nB^nC^n$; context-free constraints then capture the emptiness of the
 intersection of two context-free languages
