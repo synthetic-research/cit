@@ -1,4 +1,434 @@
 % Part B writes this file.
 \subsection{Proofs for Section~\ref{sec:focus}}\label{app:proofs-focus}
 
-To be written.
+\paragraph{Grounding commutes with execution.}
+We prove Proposition~\ref{focus:ground}(1). Let $P$ be the programme of the
+clauses of $\sigma$, and $P_0$ the programme with one index, of weight $1$,
+for each configuration of $\gs(\sigma)$. Every class of accepted
+interactions of $P$ has a nonzero weight, as every clause has one and
+every group is finite (\compIII, Lemma ``Free action''). So the clauses
+of $\sigma_S$ are the residuals of the accepted interactions of $P$ on
+$S$.
+
+Let $E$ be a ground instance $\res(\Gamma)[\theta']$ of such a residual,
+where $\res(\Gamma)$ is computed with the principal unifier
+$\theta_\Gamma$. Let $\theta_0$ be $\theta_\Gamma$ followed by $\theta'$
+and then by $\nil$ for every variable left; it is a ground unifier of the
+equations of $\Gamma$. Replace each instance of $\Gamma$ by its ground
+instance under $\theta_0$, a configuration of $\gs(\sigma)$, and keep the
+links at the same positions. The two ends of each link become equal ground
+terms, so the new interaction of $P_0$ is solvable; it is connected and
+complete on $S$, as $\Gamma$ is; and its residual is the configuration of
+the unlinked occurrences of $\Gamma$ under $\theta_0$, which is $E$.
+
+Conversely, let $\Gamma_0$ be an accepted interaction of $P_0$ on $S$.
+Each of its instances is a ground configuration $E_j[\theta_j]$, with
+$E_j$ a clause of $\sigma$. Let $\Gamma$ have an instance of $E_j$ for each
+$j$, with new variables, and the links of $\Gamma_0$, at the same
+positions. The substitution that acts as $\theta_j$ on the variables of
+the $j$-th instance solves the equations of $\Gamma$, so $\Gamma$ is
+accepted, and it is $\theta_\Gamma$ followed by some substitution, as
+$\theta_\Gamma$ is principal. So $\res(\Gamma_0)$, the unlinked
+occurrences under that solution, is a ground instance of $\res(\Gamma)$, a
+clause of $\sigma_S$.
+
+\paragraph{Erasure commutes with execution.}
+We prove Lemma~\ref{lem:erasure}(1). Let $P$ be the programme of the
+clauses of $\sigma$, with one index for each clause $E$, the list of $E$
+and the weight $\sigma(E)$.
+
+For $\er$, let $P^{\mathrm e}$ have the same indices and weights, with the
+list of $\er\, E$, obtained from that of $E$ by deleting its plain terms,
+in place of that of $E$. It presents $\er\, \sigma$: the weights of its
+indices with a configuration $E'$ add up to $\sum_{\er E = E'} \sigma(E)
+= (\er\, \sigma)(E')$. So $(\er\, \sigma)_S$ may be computed with
+$P^{\mathrm e}$ (\compIII, Lemma ``Three rules'', (X1)). The positions of
+the literals of $\er\, E$ are those of $E$ with the plain positions removed,
+and links join literals only. So the interactions of $P^{\mathrm e}$
+correspond one to one to those of $P$, with the same instances, links,
+equations, unifiers and isomorphisms. One is connected, solvable, complete
+or accepted exactly when the other is, and their weights and groups agree.
+The unlinked occurrences of an interaction of $P^{\mathrm e}$ are the
+unlinked literal occurrences of the corresponding interaction $\Gamma$ of
+$P$, so its residual is $\er\, \res(\Gamma)$. Hence
+\begin{leftdisplay}
+(\er\, \sigma)_S = \sum_{[\Gamma]} \frac{w(\Gamma)}{|\Aut\Gamma|}\,
+  \er\, \res(\Gamma) = \er(\sigma_S),
+\end{leftdisplay}
+as $\er$ adds up weights, and sums in $[0, \infty]$ may be regrouped at
+will.
+
+For $\pf$, the programme of the clauses of $\pf\, \sigma$ is the part of
+$P$ on the indices whose configurations have no plain term. Its
+interactions are those of $P$ that use only such indices, with the same
+isomorphisms and groups. Plain terms are never linked, and a substitution
+never turns a plain term into a literal, so the residual of an interaction
+of $P$ has a plain term exactly when one of its instances has one. So the
+classes of $P$ whose residual has no plain term are the classes of that
+part, and $\pf(\sigma_S) = (\pf\, \sigma)_S$.
+
+\paragraph{Rerouting for tests.}
+We prove Lemma~\ref{focus:masking}. The flows of $R$ form a derivation
+system in the sense of \compI\ (Definition ``Derivation systems''): its
+patterns are the flows; a flow $E$
+has one derivation for each flow $F$ of which it is a proper instance, with
+the source $F$ and the coefficient $1$; and the substitution of the
+derivation of $F$ from $G$ in that of $E$ from $F$ is the derivation of $E$
+from $G$. The strict order of the system puts $F$ below $E$ when $E \prec
+F$, so the sources lie below. The weights of $u$ form a locally finite
+function on the patterns, as $u$ has finitely many flows; and a flow is
+masked in the sense of \compI\ exactly when it is a proper instance of a
+flow of weight $\infty$, so the normal form of \compI\ is $N(u)$.
+
+The monomials are the classes $[\Gamma]$ of the connected, complete and
+solvable interactions on $R$, with the residual $\emptyconf$, of instances
+of clauses of $x$ and of instances of flows, with any flows. The sources
+of $[\Gamma]$ are the flows of its flow instances, with multiplicity, and
+its coefficient is the product of the weights in $x$ of the clauses of its
+test instances, divided by $|\Aut\Gamma|$, which is finite (\compIII,
+Lemma ``Free action''); so the coefficient lies in $(0, \infty]$.
+Isomorphisms keep the flows of the instances, so the classes of accepted
+interactions of $u_{\fl} + x$ with the residual $\emptyconf$ are the
+monomials whose sources are flows of $u$, with the same groups, and
+$\Phi_x(u)$ is the observable of \compI: the sum, over the monomials, of
+the coefficient times the product of the weights in $u$ of the sources, the
+monomials with a source outside $u$ contributing $0$.
+
+The monomials are closed under substitution. Replace a flow instance of
+$\Gamma$, of a flow $E$, by a new instance of a flow $F$ of which $E$ is a
+proper instance, with the same links at the same positions. A solution of
+the equations of $\Gamma$, composed on the new instance with a
+substitution that takes $F$ to $E$, solves the new equations. The new
+interaction is connected and complete, its residual is still $\emptyconf$,
+as no test instance has changed, and its sources are those of $\Gamma$
+with $E$ replaced by $F$. So \compI, Lemma ``Rerouting''(2), gives
+$\Phi_x(N(u)) = \Phi_x(u)$.
+
+\paragraph{The order at a focus.}
+We prove Theorem~\ref{thm:order}. Write $s_u := u(\emptyconf)$ and $s_v :=
+v(\emptyconf)$, and use the five verdicts of
+Section~\ref{focus:transport-sec}. If $s_v = \infty$ at $\Ffin$ or at
+$\FGoI$, or $s_v > 1$ at $\Fone$ or at $\Fe$, the number that the focus
+reads is $\infty$, or exceeds $1$, against $v$ for every test; so $v$
+passes no test, and every $u$ lies below it. The other cases follow.
+
+\emph{(1) $\Ffin$, $s_v < \infty$.} The empty test $\zs$ passes $v$, so
+it passes $u$, and $s_u < \infty$. A test $y$ without plain terms has $\er\,
+y = y$; if $\Phi_y(v) < \infty$, it passes $v$, so it passes $u$, and
+$\Phi_y(u) < \infty$. So $u \sqsubseteq v$. Conversely, let these hold and
+let $x$ pass $v$. Then $\Phi_{\er x}(v) < \infty$, and $\er\, x$ has no
+plain term, so $\Phi_{\er x}(u) < \infty$, and $x$ passes $u$.
+
+\emph{(2) $\FGoI$.} Since $\Phi_x = \Phi_{\pf x}$, a test passes a point
+exactly when its plain-free part does. If $0 < s_v < \infty$, the test
+$\zs$ passes $v$, so $0 < s_u < \infty$; every test $y$ without plain terms
+with $\Phi_y(v) < \infty$ passes $v$, so $\Phi_y(u) < \infty$. Conversely,
+if $x$ passes $v$, then $\Phi_{\pf x}(v) < \infty$, so $\Phi_{\pf x}(u) <
+\infty$, and $s_u + \Phi_x(u) \in (0, \infty)$ as $s_u > 0$.
+
+Let $s_v = 0$. The test $\emptyconf$ passes $v$, so $s_u + 1 < \infty$. If
+$y$ has no plain term and $\Phi_y(v) < \infty$, then $y + \emptyconf$, with
+the contribution $\Phi_y(v) + 1$ (\compIII, Lemma ``Three rules'', (X3)),
+passes $v$, so it passes $u$, and $\Phi_y(u) < \infty$; so $u \sqsubseteq
+v$. If $s_u = 0$ and $0 < \gw{v}(t, t') < \infty$, the reverse probe
+$\lambda\, [\sy a^+(t), \sy b^-(t')]$ with $\lambda\, \gw{v}(t, t') < 1$
+has a contribution in $(0, \infty)$ against $v$
+(Proposition~\ref{focus:reverse-probe}), so it passes $v$; it passes $u$
+only if $\gw{u}(t, t') > 0$. Conversely, let the conditions hold, let $x$
+pass $v$, and $y := \pf\, x$. Then $0 < \Phi_y(v) < \infty$, and
+$\Phi_y(u) < \infty$ as $u \sqsubseteq v$; it remains to see that $s_u +
+\Phi_y(u) > 0$. This is clear if $s_u > 0$, or if $y(\emptyconf) > 0$, as
+$\Phi_y(u) \ge y(\emptyconf)$. Otherwise $\Phi_y(v) > 0$ gives an accepted
+interaction $\Gamma$ of $v_{\fl} + y$ of nonzero weight, with the residual
+$\emptyconf$ and at least one flow instance. Take a unifier of $\Gamma$
+followed by $\nil$ for every variable. The ground pair of each flow
+instance has a positive ground weight in $v$, and a finite one by
+Lemma~\ref{focus:replacement}, as $\Phi_y(v) < \infty$; so it lies in
+$\gr(u)$. Lemma~\ref{focus:marked-support}(1), with $u$ and $v$ exchanged,
+gives an accepted interaction of $u_{\fl} + y$ of nonzero weight whose
+residual has no item, and $\Phi_y(u) > 0$.
+
+\emph{(3) $\Fone$ and $\Fe$, $s_v = 1$.} The test $\zs$ has the outcome
+$\emptyconf$ against $v$, so it passes $v$, and $s_u = 1$. If $(t, t')
+\notin \gr(v)$, the probe $[\sy a^+(t), \sy b^-(t')]$ has the outcome
+$\emptyconf$ against $v$, so it passes $v$; it passes $u$ only if $\gw{u}(t,
+t') = 0$. So $\gr(u) \subseteq \gr(v)$. Conversely, let these hold, let $x$
+pass $v$, and let $y := \er\, x$ at $\Fone$ and $y := \pf\, x$ at $\Fe$.
+Then $\Phi_y(v) = 0$. If $\Phi_y(u) > 0$, then $y(\emptyconf) = 0$, as
+$\Phi_y(v) \ge y(\emptyconf)$, and $u_{\fl} + y$ has an accepted interaction
+of nonzero weight with the residual $\emptyconf$ and a flow instance; the
+ground pairs of a grounding of it lie in $\gr(u) \subseteq \gr(v)$, and
+Lemma~\ref{focus:marked-support}(1) gives $\Phi_y(v) > 0$, which is not the
+case. So $s_u + \Phi_y(u) = 1$. At $\Fe$, the outcome $x \circ v_{\fl}$ has
+no clause other than $\emptyconf$, so neither has $x \circ u_{\fl}$, by
+Lemma~\ref{focus:marked-support}(2).
+
+\emph{(3) $\Fone$ and $\Fe$, $s_v < 1$.} Let $c := 1 - s_v > 0$. The test
+$c\, \emptyconf$ passes $v$, so $s_u + c = 1$ and $s_u = s_v$. Let
+$\gw{v}(t, t') < \infty$, let $\lambda > 0$ be so small that $-\log(1 -
+\lambda\, \gw{v}(t, t')) \le c$, and let $r := c + \log(1 - \lambda\,
+\gw{v}(t, t'))$. The test $\lambda\, [\sy a^+(t), \sy b^-(t')] + r\,
+\emptyconf$ has the outcome $\emptyconf$ against $v$, so it passes $v$ at
+both foci, and it passes $u$ only if $r - \log(1 - \lambda\, \gw{u}(t, t'))
+= c$, that is, $\gw{u}(t, t') = \gw{v}(t, t')$.
+
+Conversely, let the conditions hold, and let $v_\infty$ be the sum of the
+flows of $N(v)$ of weight $\infty$. By Theorem~\ref{thm:normal-form}(1),
+$\gw{v} = \gw{N(v)}$. At a ground pair with $\gw{v}(t, t') < \infty$, no
+flow of $v_\infty$ has $(t, t')$ as an instance, so $\gw{u + v_\infty}(t,
+t') = \gw{u}(t, t') = \gw{v}(t, t')$. At a ground pair with $\gw{v}(t, t')
+= \infty$, one of the finitely many flows of $N(v)$ of which $(t, t')$ is
+an instance has the weight $\infty$, so $\gw{u + v_\infty}(t, t') =
+\infty$. Hence $\gw{u + v_\infty} = \gw{v}$, and $N(u + v_\infty) = N(v)$
+by Theorem~\ref{thm:normal-form}(2); conversely, $N(u + v_\infty) = N(v)$
+gives back the conditions on the ground weights, by the first of these
+remarks and Theorem~\ref{thm:normal-form}(1). Now let $x$ pass $v$, with
+$y := \er\, x$ at $\Fone$ and $y := \pf\, x$ at $\Fe$, so that $\Phi_y(v) =
+c$. By Lemma~\ref{focus:masking}, applied twice,
+\begin{leftdisplay}
+\Phi_y(u + v_\infty) = \Phi_y\bigl(N(u + v_\infty)\bigr) =
+  \Phi_y\bigl(N(v)\bigr) = \Phi_y(v) = c.
+\end{leftdisplay}
+By Lemma~\ref{focus:padding}, $\Phi_y(u + v_\infty)$ is $\Phi_y(u)$ plus
+the contributions of the classes that use a flow of $v_\infty$; each of
+them has the weight $\infty$, as one factor is $\infty$ and none is $0$,
+and $c$ is finite, so there are none, and $\Phi_y(u) = c$. So $s_u +
+\Phi_y(u) = 1$. At $\Fe$ the support condition passes from $v$ to $u$ by
+Lemma~\ref{focus:marked-support}(2), since $\gr(u) \subseteq \gr(v)$: a
+ground pair outside $\gr(v)$ has $\gw{v}(t, t') = 0$, so $\gw{u}(t, t') =
+0$.
+
+\emph{(4) $\Fset$.} If $(t, t') \notin \gr(v)$, the test $\mathrm{mk}_{t,
+t'} + \emptyconf$ passes $v$, as its outcome is $(s_v + 1)\, \emptyconf$;
+it passes $u$ only if $(t, t') \notin \gr(u)$. So $\gr(u) \subseteq
+\gr(v)$. The test $\zs$ passes a point exactly when its scalar is positive,
+so $s_v > 0$ forces $s_u > 0$. If $s_u = s_v = 0$ and $(t, t') \in
+\gr(v)$, the probe $[\sy a^+(t), \sy b^-(t')]$ passes $v$, as its
+contribution is positive and it has no plain term, and it passes $u$ only
+if $(t, t') \in \gr(u)$; so then $\gr(u) = \gr(v)$. Conversely, let the
+conditions hold and let $x$ pass $v$. As $x \circ v_{\fl}$ has no clause
+other than $\emptyconf$, neither has $x \circ u_{\fl}$, by
+Lemma~\ref{focus:marked-support}(2). If $s_u > 0$ the coefficient of
+$\emptyconf$ is positive. Otherwise $s_v = 0$ and $\gr(u) = \gr(v)$, and
+$\Phi_x(v) > 0$ gives $\Phi_x(u) > 0$, by
+Lemma~\ref{focus:marked-support}(2) again.
+
+\paragraph{Counting fillings.}
+Let $x$ be a test of $R$ without plain terms. A \emph{skeleton} $S$ of $x$
+has $n \ge 1$ \emph{slots}, numbered from $1$ to $n$, each with the two
+literals $\sy a^-$ and $\sy b^+$; for each clause $X \ne \emptyconf$ of
+$x$, a number $m_X$ of instances of $X$, numbered from $1$ to $m_X$, all
+but finitely many of these numbers being $0$; and links, each joining a
+literal of a slot to a literal of a test instance with the same symbol and
+the opposite sign, such that every literal is in exactly one link and the
+whole is connected. A slot $i$ \emph{meets} the argument $s_i$ of the
+literal $\sy a^+$ and the argument $s_i'$ of the literal $\sy b^-$ to which
+its literals are linked, in the variables of their test instances. A
+\emph{filling} $\alpha$ of $S$ by a finite flat point $w$ assigns a flow
+$\alpha(i)$ of $w$ to each slot $i$, and $S_\alpha$ is the interaction in
+which the slot $i$ is a new instance of $\alpha(i)$. It is accepted exactly
+when its equations are solvable. With
+\begin{leftdisplay}
+c(S) := \frac{\prod_X x(X)^{m_X}}{n!\, \prod_X m_X!},
+\end{leftdisplay}
+the coefficient of $\emptyconf$ is
+\begin{leftdisplay}
+\Phi_x(w) = x(\emptyconf) + \sum_S c(S) \sum_\alpha \prod_{i=1}^{n}
+  w\bigl(\alpha(i)\bigr)\, \bigl[S_\alpha \text{ is solvable}\bigr],
+\end{leftdisplay}
+the sums running over all skeletons of $x$ and all fillings by $w$. Indeed,
+every clause of $x$ other than $\emptyconf$ has a literal, and every link
+joins a flow instance to a test instance, so every accepted interaction
+$\Gamma$ of $w_{\fl} + x$ other than the clause $\emptyconf$ of $x$ alone
+has a flow instance. Numbering its flow instances, and the instances of
+each clause of $x$, turns $\Gamma$ into a pair $(S, \alpha)$ with
+$S_\alpha$ isomorphic to $\Gamma$. There are $n!\, \prod_X m_X!$ numberings;
+two of them give the same pair exactly when they differ by an automorphism
+of $\Gamma$, and only the identity fixes every number. So the class of
+$\Gamma$ gives $n!\, \prod_X m_X! / |\Aut\Gamma|$ pairs, each of the weight
+$w(\Gamma) = \prod_X x(X)^{m_X} \prod_i w(\alpha(i))$, which is the formula.
+By Lemma~\ref{focus:masking} the fillings may be taken by $N(w)$ instead of
+$w$. For a point all of whose flows have the weight $1$, the inner sum is
+the number $\#_w(S)$ of the fillings $\alpha$ with $S_\alpha$ solvable.
+
+\paragraph{The flow order.}
+We prove Theorem~\ref{focus:flow-chain}.
+
+\emph{(1) implies (2).} Let $\pi$ be a transport plan from $u$ to $v$, let
+$S$ be a skeleton, and let the fillings be by $N(u)$ and by $N(v)$. For a
+filling $\alpha$ by $N(u)$, the row sums give
+\begin{leftdisplay}
+\prod_i N(u)\bigl(\alpha(i)\bigr) = \prod_i \sum_G \pi\bigl(\alpha(i),
+  G\bigr) = \sum_\beta \prod_i \pi\bigl(\alpha(i), \beta(i)\bigr),
+\end{leftdisplay}
+over the fillings $\beta$ by $N(v)$. If the product for $\beta$ is
+nonzero, each $\alpha(i)$ is an instance of $\beta(i)$; then, if
+$S_\alpha$ is solvable, so is $S_\beta$, since a solution of $S_\alpha$,
+composed on each slot $i$ with a substitution that takes $\beta(i)$ to
+$\alpha(i)$, solves it. Exchanging the sums and using the column sums,
+\begin{leftdisplay}
+\sum_\alpha \prod_i N(u)\bigl(\alpha(i)\bigr) [S_\alpha \text{ solvable}]
+  &\le \sum_\beta [S_\beta \text{ solvable}] \prod_i \sum_F \pi\bigl(F,
+  \beta(i)\bigr)\\
+  &\le \sum_\beta [S_\beta \text{ solvable}] \prod_i
+  N(v)\bigl(\beta(i)\bigr).
+\end{leftdisplay}
+Multiplying by $c(S)$ and adding up gives $\Phi_x(u) \le \Phi_x(v)$, by the
+count and Lemma~\ref{focus:masking}.
+
+\emph{(2) implies (3)} is clear.
+
+\emph{(3) implies (4).} Let $(t, t')$ be a rectangle, and $\lambda > 0$
+with $\lambda\, \gw{v}(t, t') < 1$. By
+Proposition~\ref{focus:rectangle-probe}, the rectangle probe has a finite
+contribution against $v$, so against $u$, and $\lambda\, \gw{u}(t, t') <
+1$. As $\lambda$ ranges over these values, $\gw{u}(t, t') \le \gw{v}(t,
+t')$.
+
+\emph{(4) implies (5)}, as a ground pair is a rectangle.
+
+\emph{Witness (i).} The ground weight of $u$ at $(t, t')$ is $1$ if $t$ is
+$\sy c$ or $\sy d$, and $0$ otherwise, and that of $v$ is $1$; so (5)
+holds. Both flows of $u$ have a common instance with the rectangle $(y,
+y')$, and so (4) fails: $2 > 1$. At $\lambda = \frac34$ the rectangle probe
+has the contributions $\infty$ against $u$ and $\log 4$ against $v$.
+
+\emph{Witness (ii).} A transport plan would send the weights of $(\sy c,
+y)$ and of $(y, \sy c)$, of which $(y, y')$ is the only flow of $v$ above
+them, to $(y, y')$, of weight $1 < 2$; so (1) fails. For (2), fix a skeleton
+$S$, with the terms $s_i$ and $s_i'$ met by its slots. Filling the slot $i$
+with $(\sy c, y)$ adds the equations $\sy c \eqd s_i$ and $y_i \eqd s_i'$,
+where $y_i$, the variable of the new instance, occurs nowhere else; so it
+adds only the condition $s_i \eqd \sy c$. Likewise $(y, \sy c)$ adds $s_i'
+\eqd \sy c$. Equations between terms and the constant $\sy c$ are solvable
+together exactly when each of the terms is a variable or $\sy c$. So the
+solvable fillings by $u$ are the products of independent choices, and
+\begin{leftdisplay}
+\#_u(S) = \prod_{i=1}^{n} k_i, \qquad k_i := [s_i \in \Var \cup \{\sy
+  c\}] + [s_i' \in \Var \cup \{\sy c\}].
+\end{leftdisplay}
+Filling the slot $i$ with $(y, y')$ adds no condition, and with $(y, y)$ it
+adds $s_i \eqd s_i'$. Send a solvable filling $\alpha$ by $u$ to the
+filling $\beta$ by $v$ with $\beta(i) := (y, y)$ when $k_i = 2$ and
+$\alpha(i) = (y, \sy c)$, and $\beta(i) := (y, y')$ otherwise. This map is
+one to one, as $\alpha(i)$ is forced where $k_i = 1$. Its values are
+solvable: their conditions are equations between terms that are variables
+or $\sy c$, which putting $\sy c$ for every variable solves. So $\#_u(S)
+\le \#_v(S)$ for every skeleton, and $\Phi_x(u) \le \Phi_x(v)$ by the
+count.
+
+\emph{Witness (iii).} The ground weight of $u$ is at most $1$, and that of
+$v$ at least $1$, as $(y, y')$ has every ground pair as an instance; so (5)
+holds. Both flows of $u$ have a common instance with the rectangle $(y,
+\sy k)$, and of the flows of $v$ only $(y, y')$ has one, since $\sy h(y)$ is
+a pair and $\sy k$ a symbol; so (4) fails, $2 > 1$, and at $\lambda =
+\frac34$ the rectangle probe has the contributions $\infty$ against $u$ and
+$\log 4$ against $v$, so (3) fails. In (ii) the flows $(\sy c, y)$, $(y,
+\sy c)$ and $(y, y)$ are proper instances of $(y, y')$, and no other two
+flows are comparable; in (iii) the same holds for $(\sy c, y)$, $(\sy d,
+y)$, $(y, \sy h(y))$ and $(y, y')$, all weights are $1$, and the map in
+this order is the isomorphism of the theorem.
+
+\emph{Witness (iv).} Let $(t, t')$ be a rectangle. The flow $(\sy c, y)$
+has a common instance with it exactly when $t$ is a variable or $\sy c$,
+and $(\sy d, y)$ exactly when $t$ is a variable or $\sy d$; so both have one
+only when $t$ is a variable, and then so has $(y, y)$, as $t$ does not occur
+in $t'$. So $\gw{u}(t, t') \le \gw{v}(t, t')$, as $(y, y')$ always counts:
+(4) holds. Proposition~\ref{focus:constant-factor} gives (3) and the
+failure of (2).
+
+\paragraph{A constant factor.}
+We prove Proposition~\ref{focus:constant-factor}. Against $x_\lambda$, the
+accepted interactions are the cycles of
+Proposition~\ref{focus:reverse-probe}, and the classes with $n$ flow
+instances correspond to the words of $n$ flows up to rotation, the sum over
+them being that of $\lambda^n/n$ over the solvable words. The flow instance
+between the $j$-th and the $(j + 1)$-th probe instance meets the term $y_j$
+of the first and $\sy f(y_{j+1})$ of the second, indices modulo $n$, where
+$y_j$ is the variable of the $j$-th probe instance. With $(\sy c, y)$ or
+$(\sy d, y)$ it puts $y_j \eqd \sy c$ or $y_j \eqd \sy d$, and its own
+variable takes the value $\sy f(y_{j+1})$; so all $2^n$ words of flows of
+$u$ are solvable. With $(y, y)$ it puts $y_j \eqd \sy f(y_{j+1})$, and with
+$(y, y')$ nothing. All $n$ equations together say that $y_1$ is $\sy f$
+applied $n$ times to itself, which no term is; if some slot has $(y,
+y')$, the other equations form chains, which are solved from their ends.
+So $2^n - 1$ words of flows of $v$ are solvable, and for
+$0 < \lambda < \frac12$
+\begin{leftdisplay}
+\Phi_{x_\lambda}(u) &= \sum_{n \ge 1} \frac{(2\lambda)^n}{n} = -\log(1 -
+  2\lambda),\\
+\Phi_{x_\lambda}(v) &= \sum_{n \ge 1} \frac{(2\lambda)^n - \lambda^n}{n} =
+  -\log(1 - 2\lambda) + \log(1 - \lambda).
+\end{leftdisplay}
+
+For the bound, let $x$ have no plain term and $\Phi_x(v) < \infty$, so
+$x(\emptyconf) < \infty$. We compare $\#_u(S)$ and $\#_v(S)$ on each
+skeleton $S$ with $c(S) > 0$. The \emph{cycle rank} of $S$ is the number of
+its links minus the number of its slots and test instances, plus one.
+
+\emph{Step 1: only cycle rank at most $1$.} Filling every slot with $(y,
+y')$ makes $S$ solvable, as the two variables of each slot occur only in
+its own two equations. If $S$ had cycle rank at least $2$, this would be an
+accepted interaction of $v_{\fl} + x$ of nonzero weight and of cycle rank
+at least $2$, with the residual $\emptyconf$, as nothing has a plain term.
+By \compIII, Theorem ``Growth''(1), applied to the finitely many clauses
+that it uses, with their weights lowered to finite positive values, such a
+class makes the coefficient of $\emptyconf$ infinite; and coefficients do
+not decrease when weights are raised or clauses added. So $\Phi_x(v)$ would
+be infinite. Hence $S$ has cycle rank at most $1$.
+
+\emph{Step 2: the count for $u$.} As for witness (ii), the flow $(\sy c,
+y)$ in the slot $i$ adds the condition $s_i \eqd \sy c$, and $(\sy d, y)$
+adds $s_i \eqd \sy d$. So $\#_u(S) = 2^k$, where $k$ is the number of
+distinct variables among $s_1, \dots, s_n$, if each $s_i$ is a variable,
+$\sy c$ or $\sy d$, and $\#_u(S) = 0$ otherwise.
+
+\emph{Step 3: the count for $v$.} Let $\#_u(S) > 0$. If $k = 0$, filling
+every slot with $(y, y')$ gives $\#_v(S) \ge 1 = \#_u(S)$. Let $k \ge 1$,
+and choose a set $Q$ of $k$ slots, one slot $i$ with $s_i = z$ for each of
+the $k$ variables $z$. For $J \subseteq Q$, let $\beta_J$ fill the slots of
+$J$ with $(y, y)$ and the others with $(y, y')$. Its conditions are $s_i
+\eqd s_i'$ for $i \in J$, whose left sides are distinct variables. Such a
+system is solvable unless its dependencies close a cycle: distinct slots
+$i_1, \dots, i_r$ of $J$ such that the variable $s_{i_{j+1}}$ occurs in
+$s_{i_j}'$ for each $j$, indices modulo $r$; without such a cycle,
+substituting along the dependencies solves it. The variables of different
+test instances are distinct, so in such a cycle the test instance met by
+the slot $i_j$ at $\sy b^-$ is the one met by the slot $i_{j+1}$ at $\sy
+a^+$. Let $H$ be the multigraph whose vertices are the test instances of
+$S$ and whose edges are its slots, each joining the instance that it meets
+at $\sy a^+$ to the one that it meets at $\sy b^-$. The slots $i_1, \dots,
+i_r$ then form a closed trail in $H$. Now $H$ is connected, and its cycle
+rank, the number of its edges minus that of its vertices plus one, is that
+of $S$, at most $1$, since each slot has two links. The edges of a closed
+trail are a union of edge-disjoint cycles, and $H$ has at most one cycle
+$C$; so $\beta_J$ can fail only if $J$ contains the edges of $C$, which
+happens for at most $2^{k-1}$ of the $2^k$ sets $J$. The fillings $\beta_J$
+are distinct, so $\#_v(S) \ge 2^k - 2^{k-1} = \#_u(S)/2$.
+
+\emph{Step 4.} By the count, adding up over the skeletons with $c(S) > 0$,
+\begin{leftdisplay}
+\Phi_x(u) - x(\emptyconf) = \sum_S c(S)\, \#_u(S) \le 2 \sum_S c(S)\,
+  \#_v(S) = 2\, \bigl(\Phi_x(v) - x(\emptyconf)\bigr).
+\end{leftdisplay}
+
+\paragraph{Special cases.}
+We prove Proposition~\ref{focus:flow-special}. In both parts (1) implies
+(2), (3) and (4) by Theorem~\ref{focus:flow-chain}, and (4) implies (5).
+
+(1) Assume (5). Distinct ground flows are not instances of one another, so
+by Theorem~\ref{thm:normal-form}(1) the ground weight $\gw{v} = \gw{N(v)}$
+is $N(v)(F)$ at each flow $F$ of $N(v)$, and $0$ elsewhere. So $\gr(v)$ is
+finite, and $\gr(u) \subseteq \gr(v)$. A flow with a variable has
+infinitely many ground instances, so every flow of $N(u)$ is ground, and
+likewise $N(u)(F) = \gw{u}(F) \le \gw{v}(F) = N(v)(F)$ for each of them.
+The plan $\pi(F, F) := N(u)(F)$ gives (1).
+
+(2) Assume (4). Let $F$ be a flow of $N(u)$, and let the symbols of
+$F^\sharp$ occur in neither $F$ nor $G$. Then $\gw{v}(F^\sharp) \ge
+\gw{u}(F^\sharp) \ge N(u)(F) > 0$, so the ground pair of $F^\sharp$ is an
+instance of $G$, and $F \preceq G$ by Lemma~\ref{focus:fresh}(1). Every
+flow has a common instance with the rectangle $(y, y')$, so its weights are
+the total weights of the flows of $N(u)$ and of $N(v)$, which (4) compares.
+Conversely, if every flow of $N(u)$ is an instance of $G$, with a total
+weight of at most $w$, the plan that sends all of $N(u)$ to $G$ gives (1).
