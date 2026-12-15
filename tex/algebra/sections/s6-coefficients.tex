@@ -214,9 +214,10 @@ up to it would decide the question.
 \providecommand{\Pol}{P}
 
 A clause with variables stands for its ground instances. Does executing a
-programme compute the execution of its ground instances? The clauses
-$[\sy a^+(y)]$ and $[\sy a^-(y')]$, executed on $\sy a$, have one class:
-one instance of each, linked, with the empty residual and the weight $1$.
+programme compute the execution of its ground instances? The plain
+programme $[\sy a^+(y)] + [\sy a^-(y')]$, executed on $\sy a$, has one
+class: one instance of each clause, linked, with the empty residual and the
+weight $1$.
 Their ground instances $[\sy a^+(t)]$ and $[\sy a^-(t')]$ have one class
 for each ground term $t$, each with the empty residual and the weight $1$.
 The equation $y \eqd y'$ leaves one variable that the residual does not
@@ -561,10 +562,10 @@ term, each with one link on $\sy a$.}
 \label{coefficients:fig-ground}
 \end{figure}
 
-Over $\Herb$ the number $\hid$ is enough for counts too, since a class has
-infinitely many ground classes exactly when it has a hidden parameter.
-Over a finite set of values it is not, and the action on the hidden
-parameters enters. Call $X$ \emph{flat} when every principal unifier of
+Over $\Herb$ the number $\hid$ says enough about counts too: over a class,
+the ground classes with a given residual are infinitely many exactly when
+the class has a hidden parameter. Over a finite set of values it does not,
+and the action on the hidden parameters enters. Call $X$ \emph{flat} when every principal unifier of
 the equations of a solvable interaction over $X$ sends each variable to a
 variable or a constant. This holds, for instance, when the argument of
 every literal among the values of $X$ is a variable, a constant or a tuple
@@ -572,8 +573,8 @@ of variables and constants, and the arguments of the literals on one
 symbol are all tuples of one length, or all variables and constants: the
 equation of a link then splits into equations between variables and
 constants, and solving these identifies variables with each other and
-with constants. A \emph{finite universe} for $X$ is a finite set $U$ of $q$
-constants that contains the constants of its values. Grounding over $U$
+with constants. A \emph{finite universe} for $X$ is a finite nonempty set $U$
+of $q$ constants that contains the constants of its values. Grounding over $U$
 uses the ground substitutions with values in $U$: they give
 $\Gr_U(L)$, $X^{\gr,U}$, $K^{\gr,U}$ and the ground solutions
 $\Sol_U(\Gamma)$. For a finite group $G$ acting on a finite set $Y$, let
@@ -654,7 +655,7 @@ even $k$ both have two hidden parameters: in $X$ the equations identify
 $x_i$ with $y_{i+1}$ and $y_i$ with $x_{i+1}$, so the two parameters are
 the classes of $x_1$ and of $y_1$, and in $X'$ they are the classes of the
 $x_i$ and of the $y_i$. So both have the ground weight $q^2/k$ in degree
-$k$, by Corollary~\ref{cor:grounding-counts}(1). The rotation exchanges
+$k$, by Proposition~\ref{coefficients:finite-universe}(3). The rotation exchanges
 the two parameters of $X$ and fixes those of $X'$, so in degree $2$
 \begin{leftdisplay}
 N_{\emptyconf}(X) = \frac{q^2 + q}{2}, \qquad N_{\emptyconf}(X') = q^2 .
@@ -669,9 +670,9 @@ with the weight $2$ on each side.
 \end{example}
 
 \begin{remark}[Truncations]\label{coefficients:rem-truncations}
-Over $\Herb$, every class with a hidden parameter has infinitely many
-ground classes. Truncating the ground terms does not give a canonical
-finite replacement. Let $\Herb_d$ be the set of the ground terms of depth
+Over $\Herb$, a class with a hidden parameter has infinitely many ground
+classes over each of its ground residuals. Truncating the ground terms does
+not give a canonical finite replacement. Let $\Herb_d$ be the set of the ground terms of depth
 at most $d$ built from $\nil$, so that $\lvert\Herb_0\rvert = 1$ and
 $\lvert\Herb_{d+1}\rvert = \lvert\Herb_d\rvert^2 + 1$, and keep the ground
 instances whose literals have their arguments in $\Herb_d$. Then
@@ -684,14 +685,15 @@ $d = 0, 1, 2, 3$, against $1$, $2$, $5$ and $26$ ground instances of $[\sy
 e^+(x)]$ in $\Herb_d$. Nor does any normalisation by the depth and the
 residual programme give a common limit: $[\sy a^+(x)] + [\sy a^-(y)]$ and
 $[\sy a^+((x, \nil))] + [\sy a^-((y, \nil))]$, under completeness on $\sy
-a$, have isomorphic residual programmes, one class with the residual
-$\emptyconf$, one hidden parameter and no automorphism but the identity,
-and their truncated ground executions have $\lvert\Herb_d\rvert$ and
-$\lvert\Herb_{d-1}\rvert$ classes, whose ratio tends to $0$. Truncating the
-size of the arguments instead, the fibres are not uniform: for $[\sy
-a^+(x, y), \sy e^+(x)] + [\sy a^-(u, v)]$ on $\sy a$, with the hidden
-parameter $y$, the number of values of $y$ left beside the residual $[\sy
-e^+(t)]$ decreases as $t$ grows.
+a$, have equivalent executions, with one class, the residual $\emptyconf$,
+one hidden parameter and no automorphism but the identity, and their
+truncated ground executions have $\lvert\Herb_d\rvert$ and
+$\lvert\Herb_{d-1}\rvert$ classes, whose ratio tends to $0$. Truncating
+instead the size of the arguments, their number of symbols and pairs, the
+fibres are not uniform: for $[\sy a^+(x, y), \sy e^+(x)] + [\sy a^-(x',
+y')]$ on $\sy a$, with the hidden parameter $y$, the number of values of
+$y$ left beside the residual $[\sy e^+(t)]$ decreases as the size of $t$
+grows.
 \end{remark}
 
 % ---------------------------------------------------------------------------
@@ -840,7 +842,8 @@ over the framed image $H_\kappa := \psi^{-1} p(\Aut x_\kappa) \psi \leq
 $\Aut_{\Rcat}(K)$; by~\compI's lemma after its Definition ``Framed fibres
 and characters'', the character at an element of $\mathcal{K}$ is $\lvert
 C(h) \rvert$ times this, summed over $\kappa$, and these fractions add up
-to $1$ over $\mathcal{K}$ (Appendix~\ref{app:proofs-coefficients}).
+to $1$ over the conjugacy classes, for each $\kappa$
+(Appendix~\ref{app:proofs-coefficients}).
 Execution is computed on cycle indices by a twisted form of the
 expectation, which contracts only the matchings that a symmetry fixes.
 
@@ -1104,22 +1107,24 @@ Grounding is the classical meaning of a clause with variables. Why should a
 coefficient count interactions up to unification rather than their ground
 instances? The results above give four answers.
 
-\emph{Symbolic counts are finite.} Over $\Herb$, every class with a hidden
-parameter has infinitely many ground classes, of infinite total weight
+\emph{Symbolic counts are finite.} Over $\Herb$, a class with a hidden
+parameter has infinitely many ground classes over each of its ground
+residuals, of infinite total weight when its weight is positive
 (Corollary~\ref{cor:grounding-counts}), and truncating the ground terms
 gives no canonical finite replacement
 (Remark~\ref{coefficients:rem-truncations}). The symbolic counts are finite
 as soon as the programme is finite in each degree
 (Lemma~\ref{lem:valuation}(3)).
 
-\emph{They are universal.} Over a finite universe, the ground counts and
-weights of each degree are the polynomials $T_n(q)$ and $W_n(q)$ of
+\emph{They are universal.} For a flat programme over a finite universe,
+the ground counts and weights of each degree are the polynomials $T_n(q)$
+and $W_n(q)$ of
 Proposition~\ref{coefficients:finite-universe}(3), and the symbolic counts
 and weights are their values at $q = 1$. The execution, with the action of
 each class on its parameters, determines all these polynomials; the
 residual programme does not, even with the numbers of hidden parameters
-(Example~\ref{coefficients:ex-same-hid}). Conversely, no ground execution
-determines the symbolic counts.
+(Example~\ref{coefficients:ex-same-hid}). Conversely, the ground execution
+over a finite universe does not determine the symbolic counts.
 
 \begin{example}[One class or two]\label{coefficients:ex-one-or-two}
 Let $X_1 := [\sy a^+(x)] + [\sy a^-(y)]$ and $X_2 := [\sy a^+(\sy c)] +

@@ -411,7 +411,10 @@ $\res(\Gamma)$.
 \begin{proof}[Proof of Proposition~\ref{coefficients:finite-universe}]
 (1) Let $\Gamma$ be solvable and $\theta$ a principal unifier of
 $E(\Gamma)$. By flatness every term $y[\theta]$, for $y \in \Var_\Gamma$,
-is a variable or a constant of the values of $X$, which lies in $U$; so
+is a variable or a constant. Such a constant occurs in $E(\Gamma)$:
+otherwise replacing it by a fresh variable in every term $x[\theta]$ gives
+a unifier of $E(\Gamma)$ that does not factor through $\theta$. So it is a
+constant of the values of $X$, which lies in $U$; so
 $\theta\nu$ maps $\Var_\Gamma$ into $U$ exactly when $\nu$ maps
 $\Par(\Gamma)$ into $U$. With this, the proofs above go through with $U$
 in place of $\Herb$: the proof of Theorem~\ref{thm:grounding}(1) and~(2)
