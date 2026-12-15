@@ -604,12 +604,10 @@ to absorption, and two more such monoids describe what the foci see. In the
 Booleans $\{0 < 1\}$ under $\max$, the transform of the support of $u$
 takes the value $1$ at $E \in P$ exactly when a flow of $u$ lies above $E$,
 that is, by Lemma~\ref{focus:fresh}(1), when the ground pair of $E^\sharp$
-lies in $\gr(u)$; and the normal form of the support is the set of the
-maximal flows of $u$. So the Boolean case of \compI's theorem is
-Proposition~\ref{focus:ground}(3): two finite flat points have the same
-ground relation exactly when they have the same maximal flows, and these
-are least. In the trivial monoid $\{0\}$ every point is masked, and the
-normal form is empty.
+lies in $\gr(u)$; the normal form of the support is the set of the maximal
+flows of $u$, and the theorem becomes Proposition~\ref{focus:ground}(3).
+In the trivial monoid $\{0\}$ every point is masked, and the normal form
+is empty.
 
 The theorem needs infinitely many symbols. If the arguments could use the
 symbol $\nil$ only, every ground term would be $\nil$ or a pair, and the
@@ -971,33 +969,30 @@ finite terms can add up to $\infty$. $\Fone$ and $\Fe$ ask for exact
 values.
 
 \paragraph{Why finitely many flows.}
-Both theorems need finitely many flows, while points of $R$ may have
-infinitely many; the definitions of the ground weight and of the normal
-form apply to them unchanged. Let $u_1 := [\sy a^-(y), \sy b^+(y)]$, and
-let $v_1$ be the sum of the flows $[\sy a^-(t), \sy b^+(t)]$ over all
-ground terms $t$, all of weight $1$. Their ground weights agree, $1$ at the
-pairs $(t, t)$ and $0$ elsewhere, and neither has a masked flow; so
-Theorem~\ref{thm:normal-form}(2) fails for them. The test $\lambda\, [\sy
-a^+(y), \sy b^-(y)]$, with $0 < \lambda < 1$, separates them at $\Ffin$:
-its cycles with $u_1$ give one class for each length $n$, with $n$
-automorphisms, so the outcome is $-\log(1 - \lambda)\, \emptyconf$; a
-solvable cycle with $v_1$ uses $n$ instances of one ground flow, and the
-infinitely many ground flows give $\infty\, \emptyconf$. What fails is the
-covering statement of Lemma~\ref{focus:fresh}(2): the ground instances of
-$[\sy a^-(y), \sy b^+(y)]$ are covered by flows of $v_1$ of which it is no
-instance. Conversely, let $u_2$ be the sum of the flows $\infty\, [\sy
-a^-(t), \sy b^+(t)]$ over all ground terms $t$, and $v_2 := u_2 + [\sy
-a^-(y), \sy b^+(y)]$. No flow is masked, as the new flow lies above the
-flows of weight $\infty$ and not below them, so the two normal forms
-differ. Yet $u_2$ and $v_2$ pass the same tests at all five foci. An
-accepted interaction of $v_2 + x$ that uses the new flow can be grounded,
-by a unifier followed by $\nil$ for every variable, and each instance of
-the new flow replaced by an instance of a flow of $u_2$ of weight
-$\infty$, as in the proof of Lemma~\ref{focus:marked-support}(1). So
-$\Phi_x(u_2) = \infty$ whenever the new flow adds to $\Phi_x(v_2)$, and
-$\Phi_x(u_2) = \Phi_x(v_2)$ for every test $x$. The ground relations agree,
-and the same grounding transfers the support conditions. So the normal
-form is too fine a datum for points with infinitely many flows.
+Points of $R$ may have infinitely many flows, and the ground weight and the
+normal form are defined for them as well; but neither theorem extends to
+them. Let $u_1
+:= [\sy a^-(y), \sy b^+(y)]$, and let $v_1$ be the sum of the flows $[\sy
+a^-(t), \sy b^+(t)]$ over all ground terms $t$, with the weight $1$. Their
+ground weights agree, and nothing is masked, so
+Theorem~\ref{thm:normal-form}(2) fails. The test $\lambda\, [\sy a^+(y),
+\sy b^-(y)]$, with $0 < \lambda < 1$, separates them at $\Ffin$: its
+cycles with $u_1$ give one class for each length $n$, with $n$
+automorphisms, and the outcome $-\log(1 - \lambda)\, \emptyconf$, while a
+cycle with $v_1$ uses one ground flow, and the infinitely many ground flows
+give $\infty\, \emptyconf$. What fails is the covering statement of
+Lemma~\ref{focus:fresh}(2). Conversely, let $u_2$ be the sum of the flows
+$\infty\, [\sy a^-(t), \sy b^+(t)]$ over all ground terms $t$, and $v_2 :=
+u_2 + [\sy a^-(y), \sy b^+(y)]$. Nothing is masked, as the new flow lies
+above the flows of weight $\infty$, so the normal forms differ; yet $u_2$
+and $v_2$ pass the same tests at all five foci. An accepted interaction of
+$v_2 + x$ that uses the new flow can be grounded, and the instances of the
+new flow replaced by instances of flows of $u_2$ of weight $\infty$, as in
+the proof of Lemma~\ref{focus:marked-support}(1). So $\Phi_x(u_2) =
+\Phi_x(v_2)$ for every test $x$, as $\Phi_x(u_2) = \infty$ whenever the
+new flow adds to $\Phi_x(v_2)$; and the same grounding transfers the
+support conditions. The normal form is too fine a
+datum for points with infinitely many flows.
 
 % ---------------------------------------------------------------------------
 \subsection{The order at a focus}\label{focus:order-sec}
@@ -1106,21 +1101,23 @@ N(v)$: adding to $u$ the flows of weight $\infty$ of $v$ gives back $v$,
 up to masking. If $v$ has no flow of weight $\infty$, this says $N(u) =
 N(v)$, and $u$ lies below $v$ only when it is equivalent to it.
 
-Taking the order both ways gives back Table~\ref{focus:table}. At $\Ffin$,
-$u \sqsubseteq v \sqsubseteq u$ says $N(u) = N(v)$: one direction is
+Taking the order both ways gives back Table~\ref{focus:table}. The points
+that pass no test are above all others, and form the regimes of the
+trivial monoid; the other cases follow. At $\Ffin$, $u \sqsubseteq v
+\sqsubseteq u$ says $N(u) = N(v)$: one direction is
 Lemma~\ref{focus:masking}; for the other, if $\gw{v}(t, t') < \gw{u}(t,
 t')$, a reverse probe with $\lambda\, \gw{v}(t, t') < 1 \le \lambda\,
-\gw{u}(t, t')$ gives a finite contribution against $v$ and an infinite one
+\gw{u}(t, t')$ has a finite contribution against $v$ and an infinite one
 against $u$, so $\gw{u} = \gw{v}$, and Theorem~\ref{thm:normal-form}(2)
 applies. At $\FGoI$ the conditions on the scalars, taken both ways, say
-that $u(\emptyconf)$ and $v(\emptyconf)$ are both $\infty$, both in $(0,
-\infty)$ or both $0$; with both $0$, the flow order both ways already
-gives $N(u) = N(v)$, so $\gr(u) = \gr(v)$. At $\Fset$ the order both ways
-gives $\gr(u) = \gr(v)$, with $u(\emptyconf) > 0$ exactly when
-$v(\emptyconf) > 0$. At $\Fone$ and $\Fe$ below one it gives
-$u(\emptyconf) = v(\emptyconf)$ and equal ground weights wherever one of
-them is finite, so everywhere, and $N(u) = N(v)$. The order itself is not
-an inclusion of data.
+that both are in $(0, \infty)$ or both are $0$, and the flow order both
+ways gives $N(u) = N(v)$, with which the condition on ground pairs holds
+both ways. At
+$\Fone$ and $\Fe$ at one, the order both ways gives $\gr(u) = \gr(v)$;
+below one, it gives $u(\emptyconf) = v(\emptyconf)$ and equal ground
+weights wherever one of them is finite, so everywhere, and $N(u) = N(v)$.
+At $\Fset$ it gives $\gr(u) = \gr(v)$, with $u(\emptyconf) > 0$ exactly
+when $v(\emptyconf) > 0$. The order itself is not an inclusion of data.
 
 \begin{example}[Weight $\infty$ in the order]\label{focus:ex-order}
 At $\FGoI$, the empty point $\zs$ lies below $v := \infty\, [\sy a^-(\sy
