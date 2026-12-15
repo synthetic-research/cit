@@ -1,0 +1,80 @@
+% A Theory of Compositional Interaction I: Structure.
+% Rewritten from architecture outline version 2 and the contract of the
+% rewrite. The notation, the preamble and the conventions are those of the
+% previous version of this paper (folder tex/execution-must-remember at
+% c48c002f), with the changes the contract lists.
+%
+% Conventions.
+% - It compiles with LuaLaTeX and BibTeX (fontspec, unicode-math, TeX Gyre
+%   Pagella and Pagella Math). The files are plain ASCII.
+% - After each theorem, proposition, lemma, corollary and fact, a comment
+%   gives its status, in one of these forms:
+%     % status: Lean <declarations>, at main 8438f77d
+%     % status: by hand, proof in the paper
+%     % status: cited, <the source and its result>
+%     % status: computed, <the check>
+%     % status: partly Lean: <what>; by hand: <what>
+%     % status: conjecture
+%     % status: open
+% - The companion papers are cited as [II], [III] and [IV], by the names of
+%   their results.
+
+\input{preamble}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/abstract}
+
+\tableofcontents
+
+% Sections.
+\input{sections/s1-problem}
+\input{sections/s2-calculus}
+\input{sections/s3-remember}
+\input{sections/s4-staging}
+\input{sections/s5-polynomial}
+\input{sections/s6-context}
+\input{sections/s7-plain}
+\input{sections/s8-sources}
+\input{sections/s9-conclusion}
+\input{sections/acknowledgements}
+
+\section*{Companion papers}
+\addcontentsline{toc}{section}{Companion papers}
+\begin{description}
+\item[\hypertarget{companion:II}{[II]}] \emph{A Theory of Compositional
+  Interaction II: Algebra}. In preparation.
+\item[\hypertarget{companion:III}{[III]}] \emph{A Theory of Compositional
+  Interaction III: Logic}. In preparation.
+\item[\hypertarget{companion:IV}{[IV]}] \emph{A Theory of Compositional
+  Interaction IV: Resources}. In preparation.
+\end{description}
+This paper is [I] of the series.
+
+% The bibliography is set ragged right: its long addresses leave justified
+% lines too loose.
+\begingroup
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+
+% ===========================================================================
+
+\appendix
+
+\section{Proofs}\label{app:proofs}
+\input{sections/app-proofs-calculus}
+\input{sections/app-proofs-remember}
+\input{sections/app-proofs-staging}
+\input{sections/app-proofs-polynomial}
+\input{sections/app-proofs-context}
+\input{sections/app-proofs-plain}
+\input{sections/app-proofs-sources}
+\input{sections/app-one-partner}
+\input{sections/app-obligations}
+\input{sections/app-mechanisation}
+\input{sections/app-notation}
+\end{document}
