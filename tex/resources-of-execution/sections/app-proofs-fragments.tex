@@ -3,7 +3,8 @@
 
 This appendix proves the results of Section~\ref{sec:fragments} that the
 section states without a full proof. Throughout, $P$ is a finite programme,
-$R$ a set of symbols and $h := \hgt(P)$, and the words of
+$R$ a set of symbols, $h := \hgt(P)$, and $\delta$ the largest number of
+positions on $R$ of an index, or $0$ when $P$ is empty; the words of
 Section~\ref{sec:fragments} keep their meaning.
 
 % ---------------------------------------------------------------------------
@@ -690,13 +691,13 @@ its projection does not. Under (H), every matching $\Gamma^\circ$ of
 Lemma~\ref{frag:lem-marked} is solvable, and its chosen edges form closed
 walks, along which the heights of a solution return to their start; so
 its gain is $0$. By Lemma~\ref{frag:lem-marked}(4), the path has the gain
-of a marked tree matching with at most $\sum_{i=0}^{n_7} \delta^i$
-instances, where $n_7 := 4\sum_{(r, r')} 3^{n_{rr'}}$ bounds the number of
+of a marked tree matching with at most $1 + \delta + \dots +
+\delta^{n_7}$ instances, where $n_7 := 4\sum_{(r, r')} 3^{n_{rr'}}$ bounds the number of
 profiles, as a record chooses for each free binding of its pair whether it
 is chosen and in which direction. Each instance other than the root
 contributes at most $\eta_7$, through the link to its parent, so the gain
-of the path is at most $\Delta_7 := \eta_7 \sum_{i=0}^{n_7} \delta^i$ in
-absolute value.
+of the path is at most $\Delta_7 := \eta_7 (1 + \delta + \dots +
+\delta^{n_7})$ in absolute value.
 
 Now let $\Gamma$ be solvable, with a ground unifier. In a component of the
 graph of free bindings with a variable that a fixed binding fixes, a path
@@ -786,7 +787,7 @@ with one source and one sink, and all gains are nonnegative. Under (H),
 each $\Gamma^\circ$ of Lemma~\ref{frag:lem-marked} is solvable, and its
 chosen edges form closed walks, which have gain $0$; so its gain is $0$. By
 Lemma~\ref{frag:lem-marked}(4), the gain of the path is at most $d_8(P, k)
-:= \eta_8 \sum_{i=0}^{n_8} \delta^i$, where $\eta_8$ is twice the largest
+:= \eta_8 (1 + \delta + \dots + \delta^{n_8})$, where $\eta_8$ is twice the largest
 number of pair nodes in the arguments on $R$ of one index, which bounds
 the strict edges of an instance, and $n_8 := 4\lvert\pos\rvert^2\,
 3^{2^{k+1}-1}$ bounds the number of profiles, as a record chooses one of
@@ -941,8 +942,8 @@ two links at one instance meet different occurrences; conversely a closed
 walk of $G_{\mathcal I}$, repeated and realised with fresh instances, gives
 components of every size. So the components are bounded exactly when
 $G_{\mathcal I}$ has no cycle, and then they are trees whose paths have at
-most $\lvert\pos\rvert$ links, with at most $\sum_{i=0}^{\lvert\pos\rvert}
-\delta^i$ instances, which can be listed. If one of them, or a link between
+most $\lvert\pos\rvert$ links, with at most $1 + \delta + \dots +
+\delta^{\lvert\pos\rvert}$ instances, which can be listed. If one of them, or a link between
 the exposed occurrences of two copies of them, is not solvable, (H)
 fails. Otherwise, for each matching, solving its components by most
 general unifiers turns its other links into links between decorations,

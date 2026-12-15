@@ -165,8 +165,9 @@ How large must a matching be to show that (H) fails? Its size cannot be
 bounded, as the chain shows; but its shape can.
 
 \begin{proposition}[Low cycle rank]\label{frag:prop-low-rank}
-The finite programme $P$ violates \textup{(H)} on $R$ exactly when some
-connected matching $\Gamma$ with cycle rank $b(\Gamma) \le 1$ is not
+Let $P$ be a finite programme over the infinite set of symbols of
+\PaperIII, whatever its weights, and $R$ a set of symbols. Then $P$
+violates \textup{(H)} on $R$ exactly when some connected matching $\Gamma$ with cycle rank $b(\Gamma) \le 1$ is not
 solvable. More
 precisely, if a matching has a clash, some tree matching has a clash; and
 if the cell graph of a matching has a cycle, so does that of some connected
@@ -191,9 +192,10 @@ it started from, and copying along it, once it is cut back to its reduced
 form, keeps exactly one cycle of the graph.
 
 \begin{proposition}[Fixed height]\label{frag:prop-fixed-height}
-Let $d \ge 0$.
+Let $P$ be a finite programme over the infinite set of symbols of
+\PaperIII, whatever its weights, $R$ a set of symbols, and $d \ge 0$.
 \begin{enumerate}
-\item The finite programme $P$ satisfies $\Hd{d}$ on $R$ exactly when every
+\item The programme $P$ satisfies $\Hd{d}$ on $R$ exactly when every
   tree matching has a ground unifier under which every argument on $R$ has
   height at most $d$.
 \item Whether $P$ satisfies $\Hd{d}$ on $R$ is decidable.
@@ -286,7 +288,8 @@ matching that realises it is the loop of \PaperIII, Example ``A
 counter'', which is not solvable.
 
 \begin{lemma}[Address pumping]\label{frag:lem-pumping}
-Let $P$ be a finite programme and $R$ a set of symbols.
+Let $P$ be a finite programme over the infinite set of symbols of
+\PaperIII, whatever its weights, and $R$ a set of symbols.
 \begin{enumerate}
 \item In a run realised by a matching with a ground unifier, every
   transition keeps the denoted subterm: if one situation denotes a subterm, all
@@ -447,8 +450,9 @@ With folding, the failures of (H) have finite certificates, whatever the
 shape of the arguments.
 
 \begin{proposition}[Folding certificates]\label{frag:prop-certificates}
-The finite programme $P$ violates \textup{(H)} on $R$ exactly when the
-address automaton has one of the following runs:
+Let $P$ be a finite programme over the infinite set of symbols of
+\PaperIII, whatever its weights, and $R$ a set of symbols. Then $P$
+violates \textup{(H)} on $R$ exactly when the address automaton has one of the following runs:
 \begin{enumerate}
 \item[\textup{(A)}] a run from $((r, \omega, \frup), \frempty)$ to $((r',
   \omega', \frdown), \frempty)$ whose route folding accepts, where
@@ -536,7 +540,7 @@ other chosen edges.
   in this way, has gain $0$, then the gain of $\Gamma$ is that of a rooted
   tree matching, marked with at most one source and at most one sink, whose
   branches hold no two instances with one profile, and which has at most
-  $\sum_{i=0}^{n}\delta^i$ instances.
+  $1 + \delta + \dots + \delta^n$ instances.
 \end{enumerate}
 \end{lemma}
 % status: by hand, proof in the paper
@@ -764,8 +768,9 @@ their proofs.}
 \end{table}
 
 \begin{theorem}[Decidable fragments]\label{thm:fragments}
-Let $P$ be a finite programme and $R$ a set of symbols, and let $P$ lie in
-one of the fragments of Table~\ref{frag:tab-fragments}. Then $P$ satisfies
+Let $P$ be a finite programme over the infinite set of symbols of
+\PaperIII, whatever its weights, and $R$ a set of symbols such that $P$
+lies in one of the fragments of Table~\ref{frag:tab-fragments}. Then $P$ satisfies
 \textup{(H)} on $R$ exactly when it satisfies $\Hd{d}$ for the $d$ of its
 row, and whether it does is decided within the cost of its row, measured
 in the size of $P$. Whether $P$ lies in one of the rows $1$ to $7$ and $9$
@@ -839,7 +844,9 @@ positions; two exposed occurrences of decorations may be linked when their
 original positions are outer partners.
 
 \begin{proposition}[Contraction]\label{frag:prop-contraction}
-Let $\mathcal{I}$ be an inner partner set.
+Let $P$ be a finite programme over the infinite set of symbols of
+\PaperIII, whatever its weights, $R$ a set of symbols, and $\mathcal{I}$
+an inner partner set.
 \begin{enumerate}
 \item Whether the components of the matchings of $P$ have bounded size is
   decidable. If they do, then either a component, or a link between the
@@ -871,7 +878,9 @@ a third reduction, of failures to finite certificates, and the rounds give
 a fourth.
 
 \begin{proposition}[Rounds]\label{frag:prop-rounds}
-Let $k \ge 0$. If $P$ satisfies $\Hd{k}$ on $R$, it is stable after $k$
+Let $P$ be a finite programme over the infinite set of symbols of
+\PaperIII, whatever its weights, $R$ a set of symbols, and $k \ge 0$. If
+$P$ satisfies $\Hd{k}$ on $R$, it is stable after $k$
 rounds, and then $\equiv_k$ is the relation $\sim$ of every matching. If
 $P$ satisfies \textup{(H)} on $R$, it satisfies $\UH$ exactly when it is
 stable after some number of rounds.
@@ -911,8 +920,9 @@ infinite words agree, and it is undecidable too
 \cite[Theorem~3.2]{Finkel2011}.
 
 \begin{theorem}[Limits of recognition]\label{frag:thm-limits}
-Each of the following questions about a finite programme $P$ on $\{\sy
-a\}$, whose clauses have at most two literals, is undecidable; each
+Let $R = \{\sy a\}$. Each of the following questions about a finite
+programme $P$ over the infinite set of symbols of \PaperIII, whatever its
+weights, whose clauses have at most two literals, is undecidable; each
 concerns a variant of \textup{(H)}, not \textup{(H)} itself.
 \begin{enumerate}
 \item Whether every tree matching of $P$ is solvable; and whether every
