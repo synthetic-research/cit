@@ -1,5 +1,5 @@
-% Owner: the coordinator. Rows for Sections 5 to 7 are completed when
-% Parts C, E and F are integrated.
+% Owner: the coordinator. Rows for Section 6 are completed when Part F is
+% integrated.
 % ===========================================================================
 \section{Notation}\label{app:notation}
 % ===========================================================================
@@ -190,8 +190,38 @@ $\cc{NL}$, $\cc{PL}$, $\cc{P}$, $\cc{PosSLP}$, $\cc{PSPACE}$,
 \multicolumn{3}{@{}l}{\emph{Recognising decidable fragments}
   (Section~\ref{sec:fragments})}\\
 \addlinespace[2pt]
-$H_d$ & (H) with solutions whose arguments have height at most $d$ &
+$\Hd{d}$; $\UH$ & (H) with ground unifiers under which the arguments on
+  $R$ have height at most $d$; uniform height, $\Hd{d}$ for some $d$ &
   Def.~\ref{def:height-bound}\\
+$\pos$; $t_r$; $t_r^\gamma$ & the positions on $R$; the argument of the
+  position $r$; that argument in the instance $\gamma$, with each variable
+  $y$ renamed $y_\gamma$ & Sec.~\ref{sec:fragments}\\
+$\hgt(P)$; $\size{P}$ & the largest height, and the sum of the sizes, of
+  the arguments on $R$ & Sec.~\ref{sec:fragments}\\
+$V_\Gamma$, $M_\Gamma$ & the instances and the links of a matching
+  $\Gamma$ & Sec.~\ref{sec:fragments}\\
+$\sim$; $\equiv_k$ & the equivalence on nodes whose classes are the cells;
+  the equivalence after $k$ rounds & Sec.~\ref{frag:sec-cells}\\
+$\omega$; $\frempty$; $t|_\omega$ & an address, a word over $\{1, 2\}$;
+  the empty word; the subterm of $t$ at $\omega$ &
+  Sec.~\ref{frag:sec-pumping}\\
+$(r, \omega, \frdown)$, $(r, \omega, \frup)$ & the descending and the
+  ascending state of the address automaton at the place $(r, \omega)$ &
+  Def.~\ref{frag:def-automaton}\\
+$\delta$ & the largest number of positions on $R$ of an index &
+  Lem.~\ref{frag:lem-marked}\\
+$\kappa_\omega(t)$; $\frcode{\omega}$ & $t$ placed at the address
+  $\omega$ among fresh variables; the code of $\omega$ &
+  Sec.~\ref{frag:sec-pcp}\\
+$E^+_{\omega, \omega'}$, $E^-_{\omega, \omega'}$ & the two tiles of a pair
+  of addresses & Sec.~\ref{frag:sec-pcp}\\
+$d_6(P), \dots, d_9(P)$ & the bounds of rows 6 to 9 of the fragments &
+  Thm.~\ref{thm:fragments}\\
+$\mathcal{I}$; $P^{\mathrm{dec}}$ & an inner partner set; the programme of
+  the decorations & Prop.~\ref{frag:prop-contraction}\\
+$t_\infty$ & the rational term with $t_\infty = (t_\infty, t_\infty)$ &
+  Sec.~\ref{frag:sec-limits}\\
+$V$ & Thompson's group & Sec.~\ref{frag:sec-table}\\
 % ---------------------------------------------------------------------------
 \midrule
 \multicolumn{3}{@{}l}{\emph{The resources of a type}

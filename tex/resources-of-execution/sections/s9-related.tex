@@ -84,10 +84,10 @@ section as follows.
   per rule is in $\cc{P}$ exactly when $\cc{PosSLP}$ is.
 \item \emph{Recognising decidable fragments} (Section~\ref{sec:fragments}).
   Condition (H) of \PaperIII, with its terms and partners: matchings are
-  partial, pairs inside one instance are allowed, and the height that $H_d$
+  partial, pairs inside one instance are allowed, and the height that $\Hd{d}$
   bounds counts pairs (Definition~\ref{def:height-bound}). Each fragment of
   Theorem~\ref{thm:fragments} comes with a bound $d$ such that (H) holds
-  exactly when $H_d$ does, so (H) is decidable on it. The
+  exactly when $\Hd{d}$ does, so (H) is decidable on it. The
   undecidable problems of Section~\ref{sec:fragments} are variants of (H),
   not (H) itself: (H) for the matchings that are trees, (H) over rational
   trees, folding under a context-free constraint, and stabilisation after a
@@ -400,12 +400,12 @@ and~\ref{sec:deciding}.
 \begin{itemize}
 \item \emph{Deciding (H).} Is (H) decidable? Theorem~\ref{thm:fragments}
   decides it on fragments, each with a bound $d$ such that (H) holds
-  exactly when $H_d$ does, and Section~\ref{sec:fragments} shows that
+  exactly when $\Hd{d}$ does, and Section~\ref{sec:fragments} shows that
   variants of (H) are undecidable. Condition (H) itself is open.
-\item \emph{(H) and a uniform height.} Does (H) imply that $H_d$ holds for
-  some $d$? Each $H_d$ is decidable, and a failure of (H) is a finite
+\item \emph{(H) and a uniform height.} Does (H) imply that $\Hd{d}$ holds for
+  some $d$? Each $\Hd{d}$ is decidable, and a failure of (H) is a finite
   matching that is not solvable, so a search for a failure of (H), run
-  while $H_0, H_1, \dots$ are tested, decides (H) on every programme
+  while $\Hd{0}, \Hd{1}, \dots$ are tested, decides (H) on every programme
   exactly when the implication holds. Under (H), a bound $d$ exists exactly
   when the programme stabilises after some number of decomposition rounds.
   No computable function bounds that number, but the programmes that show
@@ -416,7 +416,7 @@ and~\ref{sec:deciding}.
   variable to a ground term or to a pure term, whose leaves are all one
   variable. Its next cases let a unifier bind a variable to a term with one
   variable and symbols among its leaves, or with several variables. Is
-  there then still a computable $d$ such that (H) holds exactly when $H_d$
+  there then still a computable $d$ such that (H) holds exactly when $\Hd{d}$
   does?
 \item \emph{Arguments with different sets of variables.} Another fragment
   asks that the arguments on $R$ of each clause have the same set of
