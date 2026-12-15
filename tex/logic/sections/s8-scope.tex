@@ -118,8 +118,8 @@ mathematics.
 The finite tests of Section~\ref{sec:proofs} single out the proofs, not
 the \tgt\ types that the connectives build. At $\Fone$, at most $3n + 9$
 tests with rational weights, together with the switching tests, single
-out the series of the proof nets of a sequent with $n$ atoms and $n$
-duals among its leaves, among the series on its interface without plain
+out the series of the proof nets of a sequent with $n \ge 1$ atoms and
+$n$ duals among its leaves, among the series on its interface without plain
 terms (Proposition~\ref{prop:finite-tests}). At $\Fe$ they do so among all
 series, and these series are the points of one \tgt\ type, the polar of
 at most $3n + 9 + 2^p$ tests if the sequent has $p$ pars
@@ -244,10 +244,11 @@ with a linear exponential comonad interprets the proofs of MELL
 comonad \cite[p.~140]{Mellies2009}, for which a cartesian category of
 comonoids suffices \cite[p.~163]{Mellies2009}; and if the induced functor
 to the commutative comonoids is full and faithful, the adjunction defines
-a Lafont category in the extended sense \cite[p.~177]{Mellies2009}. In a
-compact closed category, finite products are biproducts
-\cite[Thm.~1]{Houston2008}, so no category of types here has the finite
-products of a Seely category (Proposition~\ref{prop:no-products}).
+a Lafont category in the extended sense \cite[p.~177]{Mellies2009}. A
+Seely category has finite products, and neither $\Prog$, nor
+$\Kar(\Prog)$, nor any category of types here has them
+(Proposition~\ref{prop:no-products}); in a compact closed category,
+finite products would already be biproducts \cite[Thm.~1]{Houston2008}.
 Theorem~\ref{thm:exponential-types} lifts the exponential to types, with
 generators that play the part of Hyland and Schalk's linear distribution
 \cite{HylandSchalk2003}. Fully complete models of linear logic with
@@ -303,8 +304,8 @@ When are the points $U$ of a \tgt\ type $\ival{U}{U}$ the polar $\pol(X)$
 of a predicate $X$ that finitely many tests satisfy? This asks for
 $\pol(X) \le U$, that passing these tests suffices, and for $X \le
 \pol(U)$, which says $U \le \pol(X)$. At $\Fe$, the series of the proof
-nets of a sequent with $n$ atoms and $n$ duals among its leaves are the
-points of such a \tgt\ type (Corollary~\ref{cor:exact-focus}). For the
+nets of a sequent with $n \ge 1$ atoms and $n$ duals among its leaves are
+the points of such a \tgt\ type (Corollary~\ref{cor:exact-focus}). For the
 \tgt\ types that the connectives build, \compIV\ answers the question in
 part. At each of the five foci some \tgt\ type on one symbol is not the
 polar of finitely many tests (its Theorem ``Infinite test bases''). Among
@@ -342,15 +343,15 @@ MELL, as \compat\ types characterise those of unit-free multiplicative
 linear logic? Not with the exponential of Theorem~\ref{thm:exponential},
 whatever the tests: no lift characterises MELL at any focus, and no lift
 to \compat\ types characterises intuitionistic MELL at any focus
-(Section~\ref{sec:scope} and Theorem~\ref{thm:no-lift}), as the points of
-a lift are rigid and some of its tests are forced
-(Section~\ref{copying:lifts}). Does a condition that excludes the accepted
-scalars restore completeness? Not as a condition on the focus: the empty
-focus accepts no scalar, and unit-free multiplicative linear logic
-collapses there (Proposition~\ref{proofs:prop:empty-focus}). The
-condition must be on the uniform points, and excluding the clauses without
-literals does not suffice: at $\Fe$ the powers $d^k$ of
-Theorem~\ref{thm:no-lift}(2) have none. What remains open is a change of
+(Section~\ref{sec:scope} and Theorem~\ref{thm:no-lift}). Weakening makes
+every accepted scalar a uniform point of $\vdash {?\alpha}$, and the
+other counterexamples come from the rigid points of a lift and its forced
+tests (Section~\ref{copying:lifts}). Does a condition that excludes the
+accepted scalars restore completeness? Not as a condition on the focus:
+the empty focus accepts no scalar, and unit-free multiplicative linear
+logic collapses there (Proposition~\ref{proofs:prop:empty-focus}). Nor
+does excluding the clauses without literals from the uniform points: at
+$\Fe$ the powers $d^k$ of Theorem~\ref{thm:no-lift}(2) have none. What remains open is a change of
 the exponential, for example one whose packed objects have no
 inaccessible code, or of the tensor. Does $\Prog$ itself have a linear
 exponential comonad? None has ${!I} \iso I$, and the comonad of
@@ -459,6 +460,6 @@ over it at any focus (Proposition~\ref{prop:no-products}), nor a quotient
 of $\Prog$ by a congruence that keeps the verdicts of $\Fe$ and $\FGoI$ on
 scalars (Proposition~\ref{prop:no-quotient-products}). These proofs use
 the weight $\infty$, which composites of series with finite weights can
-already have (Example~\ref{rem:dimension}). A construction must add
-objects, change the morphisms, or, in a quotient, give up one of these
-foci.
+already have (Example~\ref{rem:dimension}). A construction of products
+must change the objects of $\Prog$, or its morphisms otherwise than by
+such a quotient.
