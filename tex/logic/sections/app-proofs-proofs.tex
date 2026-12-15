@@ -152,9 +152,11 @@ scalar other than $\zs$ (Proposition~\ref{prop:classes}), so, as in Step~1
 above, it rejects $s_\infty$.
 
 \emph{Step 1 (no scalar passes every sum).} No scalar $t$ has $\foc(t + s +
-s')$ for all accepted scalars $s$ and $s'$. Otherwise, for each accepted
-$s$, the scalar $t + s$ would be absorbed, hence $\zs$, so that $s = \zs$;
-but $\foc$ accepts a scalar other than $\zs$.
+s')$ for all accepted scalars $s$ and $s'$, that is, no scalar satisfies
+$\pol(\foc + \foc)$ on $I$ (Proposition~\ref{observation:units}(4)):
+otherwise, for each accepted $s$, the scalar $t + s$ would be absorbed,
+hence $\zs$, so that $s = \zs$, as weights are nonnegative; but $\foc$
+accepts a scalar other than $\zs$.
 
 \emph{Step 2 (half maps are the tests of the lower end).} Let $A =
 \ival{U}{U'}$ be an \intv\ type on $R$. As $A^* =
@@ -198,3 +200,149 @@ is not \tgt.
 of $D^* \tm D$ are exactly the series of its proof nets has an
 interpretation in which $\zs$ is not a point, as $\zs$ is not the series
 of a linking; Step~4 applies to it. \qed
+
+\subsubsection{The claims of Section~\ref{sec:linkings}}\label{proofs:app-linkings}
+
+Fix the interpretation by the predicates $H_\alpha$. The type of each leaf
+is \tgt, so its points are the series that pass all its tests, and its
+tests the series that all its points pass. For \tgt\ types $A =
+\ival{U}{U}$ and $B = \ival{V}{V}$, the tests of $A \tp B$ are $\pol(U +
+V)$, the tests that every sum of a point of $A$ and a point of $B$ passes,
+and the sum of a test of $A$ and a test of $B$ is a test of $A \tm B$
+(Theorem~\ref{thm:interval-formulas}(1)). A test $x$ meets a scalar $s$,
+read as a point, in $s + \lfree(x)$ (Lemma~\ref{interfaces:lem-scalars}).
+
+\emph{Proof of (T).} Let $\ell$ be a leaf $\alpha$, so that the points of
+$\ell$ are those of $\pol(H_\alpha)$, relabelled. A point $v$ of $\ell$
+passes the test $\zs$ at $\Ffin$, and $\emptyconf$ at $\FGoI$ and $\Fset$,
+which it meets in $\lfree(v)$ and in $\emptyconf + \lfree(v)$; this gives
+the first sentence of~(T). Let $t$ be a trap term of $\ell$, and $E$ a
+clause of $v$ with literals that fits $t$. By Lemma~\ref{lem:stars}, with
+the caps $[\sy a^-(t)]$, or $[\sy a^-(t), \nil]$ at $\Fset$, the test of
+$H_\alpha$ for $t$ meets $v$ in a scalar to which the capping of $E$
+contributes. At $\Ffin$ and $\FGoI$ this capping has the weight $v(E)
+\cdot \infty^d = \infty$, where $d \ge 1$ is the number of literals of
+$E$, and its residual is $E$ without its literals, under a substitution,
+which is $\emptyconf$ when $E$ has no plain term; at $\Fset$ its residual
+contains $\nil$. So the scalar has an infinite augmentation at $\Ffin$, an
+infinite coefficient of $\emptyconf$ at $\FGoI$ when $E$ has no plain
+term, and a configuration other than $\emptyconf$ at $\Fset$, and the focus
+rejects it. Hence $v$ has no such clause $E$.
+
+Let $\ell$ be a leaf $\alpha^*$, so that its points are the tests of
+$\alpha$, those of $\cl(H_\alpha)$, relabelled. The following series
+satisfy $\pol(H_\alpha)$, so they are points of $\alpha$: $\zs$ at $\Ffin$
+and $\emptyconf$ at $\FGoI$ and $\Fset$; and, for each trap term $t'$ of
+the leaves $\alpha^*$, the series $\infty \cdot [\sy a^+(t')]$,
+$\emptyconf + \infty \cdot [\sy a^+(t')]$ and $\emptyconf + [\sy a^+(t'),
+\nil]$ at $\Ffin$, $\FGoI$ and $\Fset$. Indeed, each meets the test $\zs$,
+or $\emptyconf$, of $H_\alpha$ in $\zs$ at $\Ffin$ and in $2 \emptyconf$ at
+the other two foci, which the focus accepts. Each trap term $t$ of the
+leaves $\alpha$ differs from $t'$, as each $t_i$ has one trap, so no
+capping of $[\sy a^+(t')]$ by $[\sy a^-(t)]$ is solvable; by
+Lemma~\ref{lem:stars}, these series meet the other tests of $H_\alpha$ in
+the same scalars. A point of $\ell$ passes these points of $\alpha$, and
+the argument above, with the signs exchanged, proves~(T).
+
+\emph{Straddling.} Three facts serve.
+\begin{enumerate}
+\item[(i)] At most one $\delta^i$ straddles a subformula $G$. If $\delta^i$
+  does, the path between $\iota_i$ and $o_i$ in the component of $b_i$
+  joins a leaf of $G$ to a leaf outside $G$, so it passes through the root
+  of $G$; then $b_i$ is the block of the component that contains the root
+  of $G$, and the blocks $b_i$ are distinct.
+\item[(ii)] No $\delta^j$ straddles a node $n_i$: by~(i), it would be
+  $\delta^i$, as $n_i$ lies on the path between $\iota_i$ and $o_i$, and
+  both leaves of $\delta^i$ are leaves of $n_i$. As $\delta^i$ straddles
+  both premises of $n_i$, the nodes $n_i$ are distinct.
+\item[(iii)] If $\delta^i$ straddles a premise of a node $G \ne n_i$, then
+  it straddles $G$: otherwise $\iota_i$ and $o_i$ are leaves of $G$, one in
+  each premise, and $G$ is their lowest common ancestor $n_i$.
+\end{enumerate}
+
+\emph{Proof of (N) and (O)}, by induction on $G$.
+
+\emph{A leaf $G$.} If some $\delta^i$ straddles it, $G$ is a leaf of a pair
+of the cycle, $x^G = \zs$, and~(O) holds, as $x^G + y = y$. Otherwise
+$x^G$ is $\zs$ at $\Ffin$ and $\emptyconf$ at $\FGoI$ and $\Fset$, which is
+a test of every leaf: it satisfies $H_\alpha$, and it is a point of
+$\alpha$, as shown above.
+
+\emph{A node $G = G_1 \tm G_2$.} It is no $n_i$, so $x^G = x^{G_1} +
+x^{G_2}$, and by~(iii) a $\delta^i$ that straddles $G_1$ or $G_2$ straddles
+$G$. In~(N), both premises satisfy~(N), and $x^G$ is the sum of a test of
+$G_1$ and a test of $G_2$, hence a test of $G$. In~(O), with $r$ in $G_1$,
+say, $\delta^i$ straddles $G_1$ and not $G_2$, and by~(i) and~(iii) no
+other $\delta^j$ straddles $G_1$ or $G_2$; so $x^G + y = (x^{G_1} + y) +
+x^{G_2}$ is again such a sum.
+
+\emph{A node $G = G_1 \tp G_2$ that is no $n_i$.} The premises satisfy~(N)
+and~(O) as for a par, with $r$ in $G_1$ in~(O). Let $u$ and $u'$ be points
+of $G_1$ and $G_2$. By independent parts, $x^G \circ (u + u') = x^{G_1}
+\circ u + x^{G_2} \circ u'$ in~(N), and $(x^G + y) \circ (u + u') =
+(x^{G_1} + y) \circ u + x^{G_2} \circ u'$ in~(O). The focus accepts sums,
+so $x^G$, or $x^G + y$, is a test of $G$.
+
+\emph{A node $G = n_i = G_1 \tp G_2$, with $\iota_i$ in $G_1$, say.}
+By~(ii) no $\delta^j$ straddles $G$, and by~(i) $\delta^i$ is the only one
+that straddles $G_1$ or $G_2$. Let $u$ and $u'$ be points of $G_1$ and
+$G_2$, and let $R_1$ and $R_2$ be the sets of the symbols of the leaves of
+$G_1$ other than $\iota_i$ and of the leaves of $G_2$ other than $o_i$.
+Neither $\delta^i$ nor the clause $\emptyconf$ has a literal on $R_1 \cup
+R_2$, so staging and independent parts give
+\begin{leftdisplay}
+&x^G \circ (u + u') = (v + v' + \delta^i)_{\{\sy a_{\iota_i}, \sy
+  a_{o_i}\}} \; (+ \emptyconf),\\
+&\text{where } v := (u + x^{G_1})_{R_1} \text{ and } v' := (u' +
+  x^{G_2})_{R_2}.
+\end{leftdisplay}
+For a test $y$ of the leaf $\iota_i$, staging gives $y \circ v = (x^{G_1} +
+y) \circ u$, which the focus accepts by~(O) for $G_1$; so $v$ is a point of
+$\iota_i$, and likewise $v'$ is a point of $o_i$.
+
+Take an accepted interaction of $v + v' + \delta^i$ on these two symbols
+that contains an instance of $\delta^i$. The literal of this instance at
+$\iota_i$ is linked to an instance of a clause $E$ of $v$, as $v'$ has no
+literal there. Every literal of $E$ is at $\iota_i$, and it is linked to an
+instance of $\delta^i$, the only clause with literals of the other sign
+there; so the interaction is solvable only if $E$ fits the argument
+$t_{i-1}$ of $\delta^i$ at $\iota_i$. The trap of $t_{i-1}$ is $\iota_i$,
+so by~(T) $v$ has no such clause at $\Ffin$ and $\Fset$, and at $\FGoI$
+only clauses with plain terms, which lie in the residual, so that the
+residual is not $\emptyconf$. An accepted interaction without $\delta^i$
+is an instance of a clause without literals of $v$ or of $v'$. So $x^G
+\circ (u + u')$
+\begin{itemize}
+\item is $\lfree(v) + \lfree(v')$, of finite augmentation, at $\Ffin$;
+\item has the coefficient $v(\emptyconf) + v'(\emptyconf) + 1$ of
+  $\emptyconf$, which lies in $(0, \infty)$, at $\FGoI$;
+\item is $\lfree(v) + \lfree(v') + \emptyconf$, whose only configuration
+  is $\emptyconf$, at $\Fset$;
+\end{itemize}
+by~(T) for $v$ and $v'$. The focus accepts it, so $x^G$ is a test of $G$,
+which is~(N) for $G$. \qed
+
+\subsubsection{Raising coefficients}\label{proofs:app-beyond}
+
+At $\Ffin$, interpret $\alpha$ by the \tgt\ type
+$\ival{\cl\eqto{u}}{\cl\eqto{u}}$, where $u := [\sy a^+(y)]$, and let
+\begin{leftdisplay}
+&x := \sum_{j \ge 1} 2^{-j} \, [\sy a^-(y_1), \dots, \sy a^-(y_j)],
+\end{leftdisplay}
+with distinct variables. By Lemma~\ref{lem:stars}, with $\sigma := x$ and
+$\tau := u$, the $j$th clause of $x$ has one capping by $u$, with the
+residual $\emptyconf$; so $x \circ u = \emptyconf$, and $x$ is a test. The
+wire plus its instance at $c_0$, $[\sy a_1^-(y), \sy a_2^+(y)] + [\sy
+a_1^-(c_0), \sy a_2^+(c_0)]$, sends $u$ to $[\sy a^+(y)] + [\sy
+a^+(c_0)]$, relabelled; against this, the $j$th clause of $x$ has $2^j$
+solvable cappings, and $x$ meets it in $\sum_j 2^{-j} 2^j \, \emptyconf =
+\infty \cdot \emptyconf$. So the series is not a map from this type to
+itself, nor a point of $\alpha^* \tm \alpha$
+(Theorem~\ref{thm:interval-formulas}(2)). Likewise, for $\lambda > 1$,
+$\lambda w$ sends $u$ to $\lambda u$, and the test $\sum_j \lambda^{-j} \,
+[\sy a^-(y_1), \dots, \sy a^-(y_j)]$ meets $u$ in $(\lambda - 1)^{-1} \,
+\emptyconf$ and $\lambda u$ in $\infty \cdot \emptyconf$. So neither series
+is a uniform point for \tgt\ types, nor, by
+Proposition~\ref{prop:uniform}(2), for \intv\ types. At $\Fset$, $w$ plus
+an instance of it is a uniform point by
+Proposition~\ref{prop:beyond-linkings}. \qed
