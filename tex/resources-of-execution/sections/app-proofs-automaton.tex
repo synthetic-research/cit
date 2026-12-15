@@ -169,18 +169,18 @@ $y[\theta]$, at a depth at most $d(y) + \hgt(y[\theta]) \le h$; so $g' \in
 K$.
 
 (2) For a ground term $g$ and an integer $h' \ge 0$, define the
-\emph{truncation} $\trunc{h'}{g}$ by induction on $g$: a symbol of
+\emph{truncation} $\tcut{h'}{g}$ by induction on $g$: a symbol of
 $\Sym_P$ is kept, any other symbol becomes $\nil$, and
 \begin{leftdisplay}
-\trunc{0}{(g_1, g_2)} := \nil, \qquad \trunc{h'}{(g_1, g_2)} :=
-  (\trunc{h' - 1}{g_1}, \trunc{h' - 1}{g_2}) \quad (h' \ge 1).
+\tcut{0}{(g_1, g_2)} := \nil, \qquad \tcut{h'}{(g_1, g_2)} :=
+  (\tcut{h' - 1}{g_1}, \tcut{h' - 1}{g_2}) \quad (h' \ge 1).
 \end{leftdisplay}
-By induction, $\trunc{h'}{g}$ has height at most $h'$ and symbols in
-$\Sym_P \cup \{\nil\}$; so $\trunc{h}{g} \in K$. Let $t$ be an argument of
+By induction, $\tcut{h'}{g}$ has height at most $h'$ and symbols in
+$\Sym_P \cup \{\nil\}$; so $\tcut{h}{g} \in K$. Let $t$ be an argument of
 a rule of $P$ in which each variable $y$ has one depth $d(y)$, and $\theta$
 a substitution with ground values on the variables of $t$. Then
 \begin{leftdisplay}
-\trunc{h}{t[\theta]} = t[\theta'], \qquad y[\theta'] := \trunc{h -
+\tcut{h}{t[\theta]} = t[\theta'], \qquad y[\theta'] := \tcut{h -
   d(y)}{y[\theta]}.
 \end{leftdisplay}
 Indeed, by induction on the subterms of $t$, the value under $\theta$ of a
@@ -198,11 +198,11 @@ t'_{i_k}[\theta_k]$. As $E_{i_k}$ is balanced, each of its variables has
 the same depth in both arguments, so the same substitution $\theta'_k$
 serves for both, and the pair
 \begin{leftdisplay}
-(\trunc{h}{g_{k - 1}}, \trunc{h}{g_k}) = (t_{i_k}[\theta'_k],
+(\tcut{h}{g_{k - 1}}, \tcut{h}{g_k}) = (t_{i_k}[\theta'_k],
   t'_{i_k}[\theta'_k])
 \end{leftdisplay}
 is a step of $E_{i_k}$. So the truncations
-$\trunc{h}{g_0}, \dots, \trunc{h}{g_n}$ form a closed walk of $\omega$ in
+$\tcut{h}{g_0}, \dots, \tcut{h}{g_n}$ form a closed walk of $\omega$ in
 $K$. Conversely, a closed walk in $K$ is a closed walk, and
 Proposition~\ref{auto:prop:words}(2) ends the proof. \qed
 
@@ -300,8 +300,8 @@ So $1 - \det(1 - T_\omega)$ is $1$ if $\omega$ is solvable and $0$
 otherwise, and the expansion $\det(1 + A) = \sum_{k = 0}^{|K|} \trace(\ext{k}
 A)$, at $A = -T_\omega$, gives the formula of~(1).
 
-The exterior powers are multiplicative, $\ext{k}(AB) = \ext{k}A \,
-\ext{k}B$, by the Cauchy--Binet formula; so $\sum_{|\omega| = n} w(\omega)
+By the Cauchy--Binet formula, the exterior powers are multiplicative,
+$\ext{k}(AB) = \ext{k}A \, \ext{k}B$; so $\sum_{|\omega| = n} w(\omega)
 \ext{k} T_\omega = \Omega_k^n$. With Proposition~\ref{auto:prop:words}(3),
 \begin{leftdisplay}
 n \, a_n = \sum_{|\omega| = n} w(\omega) \bigl(1 - \det(1 -

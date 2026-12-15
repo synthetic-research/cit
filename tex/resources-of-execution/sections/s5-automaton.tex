@@ -1,7 +1,7 @@
 % Owner: Part C. Section 5, "Execution as an automaton".
 % Macros of Part C.
 \providecommand{\ext}[1]{{\textstyle\bigwedge}^{#1}}  % exterior power
-\providecommand{\trunc}[2]{\lfloor #2 \rfloor_{#1}}  % truncation at a height bound
+\providecommand{\tcut}[2]{\lfloor #2 \rfloor_{#1}}  % truncation at a height bound
 \providecommand{\acc}{\mathbf{1}_{\mathrm{acc}}}     % accepting states
 \providecommand{\ini}{\mathbf{1}_{\iota}}            % the initial state
 \providecommand{\Lang}{\mathcal{L}}                  % a set of binary words
@@ -242,12 +242,12 @@ symbols lie in $\Sym_P \cup \{\nil\}$.
 % by hand: that the steps from K stay in K
 
 The key is a truncation. For a ground term $g$ and a height bound $h' \ge
-0$, let $\trunc{h'}{g}$ keep the symbols of $\Sym_P$, replace every other
+0$, let $\tcut{h'}{g}$ keep the symbols of $\Sym_P$, replace every other
 symbol by $\nil$, and replace by $\nil$ every pair at depth $h'$ or more;
-so $\trunc{h}{g} \in K$. If $t$ is an argument of a rule of $P$, in which a
+so $\tcut{h}{g} \in K$. If $t$ is an argument of a rule of $P$, in which a
 variable $y$ lies at the depth $d(y)$, then
 \begin{leftdisplay}
-\trunc{h}{t[\theta]} = t[\theta'], \qquad y[\theta'] := \trunc{h -
+\tcut{h}{t[\theta]} = t[\theta'], \qquad y[\theta'] := \tcut{h -
   d(y)}{y[\theta]},
 \end{leftdisplay}
 by induction on $t$. As each variable has one depth in both arguments of a
@@ -440,11 +440,14 @@ Bowen and Lanford \cite{BowenLanford1970}, as restated by Berstel and
 Reutenauer \cite[Proposition~2, p.~539]{BerstelReutenauer1990} and by
 Seiller \cite[Proposition~1.11]{Seiller2024Zeta}. For weighted graphs,
 Seiller states it as $\log\zeta_G(z) = -\log\det(1 - z\Omega_G)$ for
-every directed weighted graph $G$ and small $|z|$, with $\zeta_G$ the
-product of $(1 - w(\nu) z^{|\nu|})^{-1}$ over the prime closed paths $\nu$
-and $\Omega_G$ the matrix that sums the weights of parallel edges
-\cite[Proposition~1.13]{Seiller2024Zeta}. For ground rules, $\Omega_G =
-\Omega$ and $\zeta = \zeta_G$: a prime closed path is a solvable cyclic word
+every directed weighted graph $G$ and small $|z|$, with $\Omega_G$ the
+matrix that sums the weights of parallel edges
+\cite[Proposition~1.13]{Seiller2024Zeta}. We read $\zeta_G$ as the product
+of $(1 - w(\nu) z^{|\nu|})^{-1}$ over the prime closed paths $\nu$: the
+weighted form of his Definition~1.8, which the identity requires, since
+his Definition~1.12 prints the factor without the exponent $|\nu|$. For
+ground rules, $\Omega_G = \Omega$ and $\zeta = \zeta_G$: a prime closed
+path is a solvable cyclic word
 that is not a power, and $\mval(z)$ sums $w(\nu)^d z^{d|\nu|}/d$ over these
 words $\nu$ and the numbers $d \ge 1$ (Proposition~\ref{auto:prop:words}).
 
