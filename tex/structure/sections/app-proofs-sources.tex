@@ -45,6 +45,23 @@ $\sy c^+$ has a partner, and no connected interaction extends them, since
 $\sy a^+$ has none.
 % status: by hand: the two examples, proof in the paper
 
+\paragraph{Proof of Corollary~\ref{cor:inclusions}.}
+Expansion, under \cond{keeps partners} and \cond{finds partners}, gives
+$\Res(\St) \subseteq \Res(\Dir)$, and collapse, under \cond{separated},
+gives $\Res(\Dir) \subseteq \Res(\St)$ \cite[\S4]{MaximalitySupplement}.
+\qed
+
+\paragraph{Proof of Proposition~\ref{prop:rig-finite}.}
+(1) By Fact~\ref{fact:covers}, every interaction in $\Int_A(P)$ is a tree,
+and the rigidity lemma (Lemma~\ref{lem:rigidity}) applies to each
+$\delta_\kappa$: an automorphism of an admissible tree over a plain
+programme is the identity. (2) If $r_\kappa$ is the clause of an instance
+of an accepted interaction $\varepsilon$ over $Q + r(P_A)$, then
+$\Expand(\varepsilon)$ is accepted, by plain expansion
+\cite[\S4]{MaximalitySupplement}, hence a tree by Fact~\ref{fact:covers};
+the copy of $\delta_\kappa$ in it is a connected part of a tree, hence a
+tree, and the rigidity lemma applies. \qed
+
 \paragraph{Proof of Corollary~\ref{cor:ground}.}
 Let $P$ have no variables, and assume \cond{separated} and \cond{in
 pieces}. The plan is to derive \cond{keeps partners} and \cond{finds
@@ -93,15 +110,15 @@ partner of $m$ in $P$, at a position of a clause $C$; then $\ell$ is on
 $A$. If $\ell$ has a partner in $P$, it is required on $A$ relative to the
 expressions of $P$, so every accepted interaction over $P$ links its
 occurrence at every instance of $C$; and $\ell$ has partners in $P$ and in
-$Q$, so \cond{separated} fails at $\ell$. This is case~(a). Otherwise the
+$Q$, so \cond{separated} fails at $\ell$: consumption. Otherwise the
 occurrence of $\ell$ is unlinked in every admissible interaction over $P$.
 Either $C$ is the clause of no instance of an accepted interaction over
-$P$, which is case~(b); or it is the clause of an instance of some
+$P$: drop-out; or it is the clause of an instance of some
 accepted interaction, hence of an instance of some representative
 $\delta_\kappa$, where the occurrence of $\ell$ is unlinked. Then
 $\ell[\theta_\kappa]$ is a literal of $r(P_A)$, and since $m$ has no
-partner there, $\ell[\theta_\kappa] \ndual m$, which is case~(c). So the
-three cases are exhaustive.
+partner there, $\ell[\theta_\kappa] \ndual m$: instantiation. So the
+three cases are exhaustive, in the order stated.
 
 (3) If \cond{keeps partners} fails, some class $\kappa$ and some unlinked
 occurrence $o$ of $\delta_\kappa$, holding a literal $\ell = e_o$ on $A$,
