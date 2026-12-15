@@ -366,10 +366,11 @@ algorithm for $\cc{PosSLP}$ is known, it says that finiteness at rank $1$
 can be decided in polynomial time exactly when $\cc{PosSLP}$ can. Of two
 adjacent ranks, only $2$ and $3$ are separated without a hypothesis, since
 $\cc{PSPACE} \subsetneq \cc{EXPSPACE}$. Two features run through the
-proofs. A cycle of rank $k$ can be found on a finite set of ground terms on
-which each rule is a partial function; what changes with $k$ is the size of
-these terms. And finiteness is decided by the elimination that decides
-existence, run with numbers instead of truth values.
+proofs. A cycle of rank $k$ can be found on a finite set on which each rule
+acts as a partial map, of ground terms or of stacks that denote them; what
+changes with $k$ is how large these elements must be. And at one variable,
+finiteness is decided by the elimination that decides existence, run with
+numbers instead of truth values.
 
 \paragraph{Earlier bounds.} Aubert, Bagnol, Pistone and Seiller used
 balanced flows to characterise logarithmic space. They call a set of
@@ -477,7 +478,8 @@ frames.
 
 \begin{lemma}[Frames]\label{dec:compiler}
 Let $P$ be a finite programme of balanced rules of rank at most $1$, and
-$h$ the largest height of an argument of its rules. Let $K_1$ be the set
+$h$ the largest height of an argument of its rules, or $0$ if it has none.
+Let $K_1$ be the set
 of stacks with a base in $\decBs$ and at most $h$ frames from $\decFr$, and
 let each rule $i$ act on $K_1$ by its macro, $v \mapsto v \cdot i$.
 \begin{enumerate}
@@ -590,7 +592,7 @@ The idea is the Newton iteration for the sign, $\xi \mapsto (\xi +
 value to $1$; it is due to Roberts \cite{Roberts1980} (see
 \cite[\S\S5.3, 5.5 and~5.10]{Higham2008} and the survey
 \cite{KenneyLaub1995}). Unscaled, a step only halves a large value, and the
-integer of a straight-line program with $d$ operations can have up to
+integer of a straight-line program with $d$ operations can have about
 $2^{d-1}$ binary digits, so plain steps alone could need about as many
 steps. So the iteration starts from $\xi_j := 2\eta_j - 1$, with $1 \le
 |\xi_j| \le \Lambda_{d+1}$ for $\Lambda_i := 2^{2^i}$, and its step $i$,
@@ -642,8 +644,9 @@ With two variables a term can grow, and it has no stack. What stays small?
 
 \begin{lemma}[A polynomial support]\label{lem:support}
 Let $P$ be a finite programme of balanced rules of rank at most $2$, $h$
-the largest height and $m$ the largest size of an argument of its rules,
-and $K_2$ the set of the terms of the set $K$ of
+the largest height and $m$ the largest size of an argument of its rules
+($h := 0$ and $m := 1$ if it has none), and $K_2$ the set of the terms of
+the set $K$ of
 Lemma~\ref{lem:truncation} with at most $(1 + 2m)(h + 1)^2 + m$ nodes.
 Each rule acts on $K_2$ as a partial function, defined where its output
 lies in $K_2$. Then a word is solvable exactly when it has a closed walk
@@ -673,7 +676,8 @@ the term against the input argument of the rule.
 
 The set $K$ of Lemma~\ref{lem:truncation} is the computation space of
 Aubert, Bagnol, Pistone and Seiller (Section~\ref{sec:automaton}); pruning
-is what makes its elements polynomial. Lemma~\ref{lem:support} puts
+is what lets a walk keep to its elements of polynomial size.
+Lemma~\ref{lem:support} puts
 $\prob{Exist}_2$ in $\cc{PSPACE}$: guess a term of $K_2$ and a walk, step
 by step, keeping only the current term, and use Savitch's theorem. With
 Lemma~\ref{dec:transfer} on $K_2$ and Lemma~\ref{dec:succinct}, it puts
@@ -791,11 +795,12 @@ Two lessons run through the table. First, the rank decides how large a
 support must be. Ground rules have an explicit graph; one variable gives
 stacks of frames over a dictionary of polynomial size; two variables give
 terms of polynomial size after pruning; three variables let a programme of
-polynomial size walk through an exponential tree. Second, existence and
-finiteness are decided by the same elimination. Over the truth values,
-eliminating the stack tree shape by shape decides existence in polynomial
-time. Over the real numbers its pivots decide finiteness, but they carry
-exponentially many bits, and deciding their signs is $\cc{PosSLP}$. At rank
+polynomial size walk through an exponential tree. Second, at one variable,
+existence and finiteness are decided by the same elimination. Over the
+truth values, eliminating the stack tree shape by shape decides existence
+in polynomial time. Over the real numbers its pivots decide finiteness, but
+they can carry exponentially many bits, and deciding their signs is as hard
+as $\cc{PosSLP}$, and no harder. At rank
 $0$ the two columns of the table differ as $\cc{NL}$ and $\cc{PL}$, and at
 rank $1$ as $\cc{P}$ and $\cc{PosSLP}$; from rank $2$ on, the space needed
 to find a cycle also suffices to compute the numbers, and the columns

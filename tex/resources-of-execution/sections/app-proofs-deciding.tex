@@ -888,8 +888,8 @@ next macro.
 \begin{itemize}
 \item for $\vartheta$ not halting, increment the clock: $\mathrm{first}$
   into the clock; at a leaf that holds $\kappa - 1$, write $0$ and
-  $\mathrm{next}$; at a leaf that holds a digit $e < \kappa - 1$, write $e +
-  1$ and $\mathrm{return}$. Then make the step: $\mathrm{first}$ into the
+  $\mathrm{next}$; at a leaf that holds a smaller digit, write the next
+  digit and $\mathrm{return}$. Then make the step: $\mathrm{first}$ into the
   tape; at a leaf with an unmarked letter, $\mathrm{next}$; at the leaf
   with the marked letter $c$, if $\delta(\vartheta, c) = (\vartheta', c',
   m)$, write $c'$, marked if $m = 0$; for $m = \pm 1$, $\mathrm{next}$ or
