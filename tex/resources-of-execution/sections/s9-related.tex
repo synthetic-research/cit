@@ -411,11 +411,13 @@ and~\ref{sec:deciding}.
   No computable function bounds that number, but the programmes that show
   this violate (H), so a proof of the implication must use the
   solvability of cyclic matchings (Section~\ref{sec:fragments}).
-\item \emph{Bindings to terms with several variables.} One fragment of
+\item \emph{Bindings beyond pure terms.} One fragment of
   Theorem~\ref{thm:fragments} asks that the unifiers of partners bind each
-  variable to a ground term or to a term with one variable. Its next case
-  lets a unifier bind a variable to a term with several variables. Is there
-  then still a computable $d$ such that (H) holds exactly when $H_d$ does?
+  variable to a ground term or to a pure term, whose leaves are all one
+  variable. Its next cases let a unifier bind a variable to a term with one
+  variable and symbols among its leaves, or with several variables. Is
+  there then still a computable $d$ such that (H) holds exactly when $H_d$
+  does?
 \item \emph{Arguments with different sets of variables.} Another fragment
   asks that the arguments on $R$ of each clause have the same set of
   variables, and leaves their shapes, multiplicities and constants free.
