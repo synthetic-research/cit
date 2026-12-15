@@ -1,0 +1,53 @@
+% Where the Sources' Statements Fail: a companion note to
+% A Theory of Compositional Interaction I: Structure (Paper I).
+%
+% Conventions.
+% - It compiles with LuaLaTeX and BibTeX, from a copy of Paper I's
+%   preamble. The files are plain ASCII.
+% - Its text is the appendices "ES2022's definitions" and "The sources'
+%   statements that fail as printed" of the previous version of Paper I
+%   (folder tex/execution-must-remember at c48c002f), and the paragraph of
+%   its Section 8 on the premises, with their cross-references fixed:
+%   results of Paper I are cited as [I] with their names. The introduction
+%   is new.
+% - Quotations are exact, as in Paper I, whose preamble says how page
+%   numbers are given.
+
+\input{preamble}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Several compositional statements of the sources of stellar resolution
+fail as printed: in Eng and Seiller's article of 2022, the partial
+pre-execution lemma, the confluence theorem, the invariance of
+orthogonality under execution, associativity, the trefoil property and the
+adjunction; and the corresponding statements of Eng's thesis. This
+companion note to Paper I gives, for each, a witness that meets its
+premises, with the mechanism by which it fails, and the reading of the
+sources' definitions on which the failures rest. Every statement has a
+failure proved in Lean.
+\end{abstract}
+
+\tableofcontents
+
+\input{body}
+
+\section*{Companion papers}
+\addcontentsline{toc}{section}{Companion papers}
+\begin{description}
+\item[\hypertarget{companion:I}{[I]}] \emph{A Theory of Compositional
+  Interaction I: Structure}. In preparation.
+\item[\hypertarget{companion:III}{[III]}] \emph{A Theory of Compositional
+  Interaction III: Logic}. In preparation.
+\end{description}
+
+\begingroup
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+
+\end{document}
