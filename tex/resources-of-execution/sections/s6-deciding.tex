@@ -571,7 +571,7 @@ by zero. The lemma uses no closure property of $\cc{PosSLP}$.
 The lower bound turns an integer into a weight. Split a straight-line
 program into a difference $\eta^+ - \eta^-$ of two programs without
 subtraction, make all its paths equally long, and divide the values at each
-level by a power of $2$ that brings them into $[0, 1/2]$. With complements,
+layer by a power of $2$ that brings them into $[0, 1/2]$. With complements,
 $1 - \xi\xi' = (1 - \xi) + \xi(1 - \xi')$, the number $(1 - \tilde\eta^+) +
 \tilde\eta^-$ of the normalised values has a circuit of sums, averages and
 products, with the constants $0$, $1/2$ and $1$, and it is less than $1$
@@ -674,7 +674,7 @@ proof are in Appendix~\ref{app:proofs-deciding}.
 With three variables, a programme of polynomial size can walk through a
 tree with exponentially many leaves, and the problems become
 $\cc{EXPSPACE}$-hard. The walk uses the records of the scanner
-(Section~\ref{comp:scanner}) with other tags. A record at the depth $i$
+(Section~\ref{comp:scanner}) with other tags. A record at the level $i$
 holds a \emph{focus} $t$, the subtree being visited, and a \emph{context}
 $t'$, the frames of the path from the root to it:
 \begin{leftdisplay}

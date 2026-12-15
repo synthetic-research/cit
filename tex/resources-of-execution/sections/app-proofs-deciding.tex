@@ -1,7 +1,7 @@
 % Owner: Part F. Proofs for Section 6.
 % Macros of Part F used only in this appendix, reported to the coordinator.
 \providecommand{\decval}{\operatorname{val}}   % the value of a gate
-\providecommand{\declev}{\operatorname{lev}}   % the level of a gate
+\providecommand{\decroom}{\operatorname{room}} % the headroom of a gate
 \providecommand{\decadr}{\operatorname{adr}}   % the address that a context encodes
 \providecommand{\decclk}{\operatorname{clk}}   % the number that a clock holds
 
@@ -563,10 +563,10 @@ A \emph{circuit} is a list of gates $1, \dots, d$, with $d \ge 1$: gate
 $i$ is a constant,
 a nonnegative rational number, or the sum, the average or the product of
 two gates $i', i'' < i$. Its value $\decval(i)$ is computed in the evident
-way, and gate $d$ is its output. The \emph{level} of a gate is
-$\declev(i) := 0$ for a constant, $\max(\declev(i'), \declev(i''))$ for a
-sum or an average, and $\max(1 + \declev(i'), \declev(i''))$ for a
-product; so $\declev(i) \le i - 1$. Write $\langle t \rangle_j := (\sy n_j,
+way, and gate $d$ is its output. The \emph{headroom} of a gate is
+$\decroom(i) := 0$ for a constant, $\max(\decroom(i'), \decroom(i''))$ for a
+sum or an average, and $\max(1 + \decroom(i'), \decroom(i''))$ for a
+product; so $\decroom(i) \le i - 1$. Write $\langle t \rangle_j := (\sy n_j,
 \decpad^{d-j}(t))$, a stack of height $j$ as in
 Example~\ref{dec:ex-doubling}, and $t \to t'$ for the rule $[\sy a^-(t),
 \sy a^+(t')]$.
@@ -611,28 +611,28 @@ rule but the reset lowers the potential, and every closed walk uses the
 reset.
 
 \emph{Step 3 (evaluation).} For a gate $i$, a height $j \ge 1$ with $j +
-\declev(i) \le d$ and a ground term $g$, an \emph{evaluation} of $i$ at the
+\decroom(i) \le d$ and a ground term $g$, an \emph{evaluation} of $i$ at the
 height $j$ over $g$ is a word with a walk from $\langle (\sy g_i, g)
 \rangle_j$ to $\langle g \rangle_{j-1}$ whose terms, but the last, are
 stacks of height at least $j$. We show by induction on $i$ that the
 evaluations of $i$ have the total weight $\decval(i)$, whatever $g$ is. A
 constant $c > 0$ has one evaluation, its rule; a constant $0$ has none. A
 sum or an average begins with one of its two rules and continues with an
-evaluation of $i'$ or of $i''$ at the same height, as $j + \declev(i') \le
-j + \declev(i) \le d$; this gives $\decval(i') + \decval(i'')$, or their
-average. A product has $j + 1 \le j + \declev(i) \le d$, so its rule
+evaluation of $i'$ or of $i''$ at the same height, as $j + \decroom(i') \le
+j + \decroom(i) \le d$; this gives $\decval(i') + \decval(i'')$, or their
+average. A product has $j + 1 \le j + \decroom(i) \le d$, so its rule
 exists. After it the walk stays at heights at least $j + 1$ until it first
 returns to the height $j$, at the term $\langle (\sy g_{i''}, g)
 \rangle_j$, since no rule touches the entries below the top. So an
 evaluation of $i$ is its rule, an evaluation of $i'$ at the height $j + 1$
 over $(\sy g_{i''}, g)$, and an evaluation of $i''$ at the height $j$ over
-$g$, chosen freely; as $(j + 1) + \declev(i') \le j + \declev(i)$ and $j +
-\declev(i'') \le j + \declev(i)$, they weigh $\decval(i')\decval(i'')$ in
+$g$, chosen freely; as $(j + 1) + \decroom(i') \le j + \decroom(i)$ and $j +
+\decroom(i'') \le j + \decroom(i)$, they weigh $\decval(i')\decval(i'')$ in
 total.
 
 \emph{Step 4 (the excursions).} The output of the reset is ground, so the
 reset is a reset, with the anchor $\langle (\sy g_d, \nil) \rangle_1$, and
-$1 + \declev(d) \le d$. The words without the reset that have a walk from
+$1 + \decroom(d) \le d$. The words without the reset that have a walk from
 the anchor to the input $\langle \nil \rangle_0$ of the reset are the
 evaluations of $d$ at the height $1$ over $\nil$, since the entries below
 the top stay $\nil$ and a stack of height $0$ is reached only at the end.
@@ -884,7 +884,7 @@ integer $D \ge 2$ polynomial in $n_0$ with $2^{D-1} > n_0$. Put $\kappa :=
 2|\Sigma||\Theta|$, so that $\kappa^{2^{D-1}} > |\Theta| 2^{D-1}
 |\Sigma|^{2^{D-1}}$.
 
-\emph{The records.} At the depth $i$, $0 \le i \le D$, write
+\emph{The records.} At the level $i$, $0 \le i \le D$, write
 \begin{leftdisplay}
 \langle \sy{tag} \mid t \mid t' \rangle_i &:= (\sy{tag}, \decbal_i,
   \decpad^{2D+i}(t), \decpad^{2D-2i}(t')),\\
@@ -893,11 +893,11 @@ integer $D \ge 2$ polynomial in $n_0$ with $2^{D-1} > n_0$. Put $\kappa :=
 the records of the scanner (Section~\ref{comp:scanner}) with a tag in
 place of the phase symbol, a \emph{focus} $t$ and a \emph{context} $t'$.
 The ballast $\decbal_i$ has $1 + 3D^2 - D - 3i^2 + i$ nodes, a number
-smaller by $6i + 2$ at the depth $i + 1$. A \emph{frame} made at the depth
+smaller by $6i + 2$ at the level $i + 1$. A \emph{frame} made at the level
 $i$ is a term $(\sy{left}, t_1, \decpad^{3i+1}(t_2))$ or $(\sy{right},
 t_1, \decpad^{3i+1}(t_2))$, with the older context $t_1$ and the sibling
-$t_2$. The rules are a descent to the left or to the right at a depth $i <
-D$, the inverse ascents with other tags, a write at the depth $D$, a
+$t_2$. The rules are a descent to the left or to the right at a level $i <
+D$, the inverse ascents with other tags, a write at the level $D$, a
 change of tag, and a test of the context at the root:
 \begin{leftdisplay}
 &\langle \sy{tag} \mid (y, y') \mid y_1 \rangle_i \to
@@ -910,8 +910,8 @@ change of tag, and a test of the context at the root:
   \langle \sy{tag}' \mid c' \mid y_1 \rangle_D &&\text{a write,}\\
 &\langle \sy{tag} \mid y \mid y_1 \rangle_i \to
   \langle \sy{tag}' \mid y \mid y_1 \rangle_i &&\text{a change of tag,}\\
-&\langle \sy{tag} \mid y \mid \sy{end} \rangle_0 \to
-  \langle \sy{tag}' \mid y \mid \sy{end} \rangle_0 &&\text{a test.}
+&\langle \sy{tag} \mid y \mid \sy{stop} \rangle_0 \to
+  \langle \sy{tag}' \mid y \mid \sy{stop} \rangle_0 &&\text{a test.}
 \end{leftdisplay}
 In a descent the variables $y$ and $y'$ stay at the depth $2D + i + 4$ and
 $y_1$ at the depth $2D - 2i + 3$, and the explicit part grows by $6i + 2$
@@ -926,23 +926,23 @@ significant first, are $0$ for left and $1$ for right along its path below
 the root of the region. The tape holds letters, one of them marked for the
 head, and the clock holds digits $0, \dots, \kappa - 1$, least significant
 at the address $0$; all of them are symbols. The macros below are compiled
-into rules with tags of their own, each tag used at one depth, so that
+into rules with tags of their own, each tag used at one level, so that
 their tags carry no cycle. Every action at a leaf is a write, possibly of
 the symbol already there, which reads that symbol and sets the tag of the
 next macro.
 \begin{itemize}
-\item $\mathrm{first}$ into a region: test the context $\sy{end}$ at the
-  root, descend into the region, and descend to the left down to the depth
+\item $\mathrm{first}$ into a region: test the context $\sy{stop}$ at the
+  root, descend into the region, and descend to the left down to the level
   $D$.
-\item $\mathrm{next}$: ascend through right frames made at depths $i \ge
-  1$; at the first left frame made at a depth $i \ge 1$, ascend through it,
-  descend to the right, and descend to the left down to the depth $D$. If
+\item $\mathrm{next}$: ascend through right frames made at levels $i \ge
+  1$; at the first left frame made at a level $i \ge 1$, ascend through it,
+  descend to the right, and descend to the left down to the level $D$. If
   there is no such left frame, $\mathrm{next}$ stops, except in the scans
   of the reset, where it ascends to the root and tests the context
-  $\sy{end}$.
+  $\sy{stop}$.
 \item $\mathrm{prev}$: the same with left and right exchanged.
 \item $\mathrm{return}$: ascend to the root through frames of either kind,
-  and test the context $\sy{end}$.
+  and test the context $\sy{stop}$.
 \end{itemize}
 
 \emph{The phases.} At $\sy{disp}_\vartheta$, at the root:
@@ -967,23 +967,23 @@ next macro.
 The initial content is the input with its first letter marked, or a
 marked blank if the input is empty, followed by blanks. There are
 polynomially many rules, computed in polynomial time. The ground ballast
-fixes the depth of a record. At one tag the rules are a single rule,
+fixes the level of a record. At one tag the rules are a single rule,
 writes that read different symbols, or ascents through frames of
 different kinds; so no two inputs unify, and the programme is
 deterministic.
 
-\emph{Step 1 (addresses).} For a record at the depth $D$, read its context
-from the top: it is \emph{valid} at the depth $i$ when it has the form of a
-frame made at the depth $i$, and then the older context is read at the
-depth $i - 1$. Let $\decadr$ be the sum of $2^{D-1-i}$ over the right
-frames made at the depths $i = D - 1, D - 2, \dots, 1$ that are read
+\emph{Step 1 (addresses).} For a record at the level $D$, read its context
+from the top: it is \emph{valid} at the level $i$ when it has the form of a
+frame made at the level $i$, and then the older context is read at the
+level $i - 1$. Let $\decadr$ be the sum of $2^{D-1-i}$ over the right
+frames made at the levels $i = D - 1, D - 2, \dots, 1$ that are read
 before the first that is not valid; so $0 \le \decadr < 2^{D-1}$. A
 $\mathrm{next}$ that succeeds within its region raises $\decadr$ by
 exactly $1$, whatever the context: it removes $j$ right frames made at the
-depths $D - 1, \dots, D - j$ and a left frame made at the depth $D - j -
+levels $D - 1, \dots, D - j$ and a left frame made at the level $D - j -
 1 \ge 1$, all valid, since the ascents matched them, and puts back a right
-frame at the depth $D - j - 1$ and left frames at the depths $D - j,
-\dots, D - 1$; the older context is unchanged, at the same depths, and is
+frame at the level $D - j - 1$ and left frames at the levels $D - j,
+\dots, D - 1$; the older context is unchanged, at the same levels, and is
 read in the same way. The removed frames contribute $2^j - 1$ and the new
 ones $2^j$. A write keeps the context.
 
@@ -999,7 +999,7 @@ of $d_e\kappa^e$ over the addresses $e$ of the clock, where $d_e$ is the
 digit at the end of the path to $e$ from the root, and $0$ if the path is
 missing or ends at no digit. A segment from $\sy{disp}_\vartheta$, with
 $\vartheta$ not halting, begins with $\mathrm{first}$, which tests the
-context $\sy{end}$. From there every context is valid, every ascent puts
+context $\sy{stop}$. From there every context is valid, every ascent puts
 back together what a descent took apart, and $\mathrm{next}$ goes from the
 address $e$ to the address $e + 1$. So the increment writes $0$ over the
 digits $\kappa - 1$ at the addresses $0, \dots, e - 1$ and $d_e + 1$ over
@@ -1011,12 +1011,12 @@ $\decclk < \kappa^{2^{D-1}}$, every closed walk passes through an
 accepting dispatch and the whole reset that follows it.
 
 \emph{Step 4 (the reset).} A scan of the reset starts at the root with the
-context $\sy{end}$ and visits the addresses $0, 1, \dots, 2^{D-1} - 1$ of
+context $\sy{stop}$ and visits the addresses $0, 1, \dots, 2^{D-1} - 1$ of
 its region in order, leaving the region only after the last; each visit
 writes over a symbol. So when the reset completes, both regions are full
 binary trees of height $D - 1$, the tape holds the initial content with
 the head on the cell $1$, the clock holds $0$, and the walk is at
-$\sy{disp}_{\vartheta_0}$ with the context $\sy{end}$: at the initial
+$\sy{disp}_{\vartheta_0}$ with the context $\sy{stop}$: at the initial
 record, which is now determined entirely.
 
 \emph{Step 5 (simulation).} From the initial record the walk is forced,
