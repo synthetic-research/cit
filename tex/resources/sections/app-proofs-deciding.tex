@@ -2,7 +2,7 @@
 % Macros of Part C used only in this appendix, reported to the coordinator.
 \providecommand{\decval}{\operatorname{val}}   % the value of a gate
 \providecommand{\decroom}{\operatorname{room}} % the headroom of a gate
-\providecommand{\decadr}{\operatorname{num}}   % the leaf number that a context encodes
+\providecommand{\decadr}{\operatorname{num}}   % the leaf number of a context
 \providecommand{\decclk}{\operatorname{clk}}   % the number that a clock holds
 \providecommand{\decpad}{\operatorname{pad}}
 \providecommand{\decFr}{\mathrm{Fr}}
@@ -1052,9 +1052,10 @@ by $6i + 2$ at the level $i + 1$. A context $(\sy{left}, t_1,
 \decpad^{3i+1}(t_2))$ or $(\sy{right}, t_1, \decpad^{3i+1}(t_2))$ adds to
 the older context $t_1$ the frame $(\dechole, t_2)$ or $(t_2, \dechole)$
 of Section~\ref{dec:sec-one}, with the sibling $t_2$: a \emph{left} or a
-\emph{right frame made at the level $i$}. The rules are a descent to the left or to the right at a level $i <
-D$, the inverse ascents with other tags, a write at the level $D$, a
-change of tag, and a test of the context at the root:
+\emph{right frame made at the level $i$}. The rules are a descent to the
+left or to the right at a level $i < D$, the inverse ascents with other
+tags, a write at the level $D$, a change of tag, and a test of the context
+at the root:
 \begin{leftdisplay}
 &\langle \sy{tag} \mid (y, y') \mid y_1 \rangle_i \to
   \langle \sy{tag}' \mid y \mid (\sy{left}, y_1, \decpad^{3i+1}(y'))
@@ -1080,10 +1081,11 @@ subtree, the \emph{clock}, are its two \emph{regions}, of $2^{D-1}$ leaves
 each. A leaf of a region has the \emph{number} whose binary digits, most
 significant first, are $0$ for left and $1$ for right along its path below
 the root of the region. The tape holds letters, one of them marked for the
-head, and the clock holds digits $0, \dots, \kappa - 1$, least significant
-at the leaf numbered $0$; all of them are symbols. The macros below are compiled
-into rules with tags of their own, each tag used at one level, so that
-their tags carry no cycle. Every action at a leaf is a write, possibly of
+head, and the clock holds digits $0, \dots, \kappa - 1$, least
+significant at the leaf numbered $0$; all of them are symbols. The macros
+below are compiled into rules with tags of their own, each tag used at one
+level, so that their tags carry no cycle. Every action at a leaf is a
+write, possibly of
 the symbol already there, which reads that symbol and sets the tag of the
 next macro.
 \begin{itemize}
@@ -1127,12 +1129,13 @@ fixes the level of a record. At one tag the rules are a single rule,
 writes that read different symbols, or ascents through frames of
 different kinds; so no two inputs unify.
 
-\emph{Leaf numbers.} For a record at the level $D$, read its context from the
-top: it is \emph{valid} at the level $i$ when it is a context that adds a
-frame made at the level $i$, and then the older context is read at the
-level $i - 1$. Let $\decadr$ be the sum of $2^{D-1-i}$ over the right frames made at
-the levels $i = D - 1, D - 2, \dots, 1$ that are read before the first that
-is not valid; so $0 \le \decadr < 2^{D-1}$. A $\mathrm{next}$ that
+\emph{Leaf numbers.} For a record at the level $D$, read its context from
+the top: it is \emph{valid} at the level $i$ when it is a context that
+adds a frame made at the level $i$, and then the older context is read at
+the level $i - 1$. Let $\decadr$ be the sum of $2^{D-1-i}$ over the right
+frames made at the levels $i = D - 1, D - 2, \dots, 1$ that are read
+before the first that is not valid; so $0 \le \decadr < 2^{D-1}$. A
+$\mathrm{next}$ that
 succeeds within its region raises $\decadr$ by exactly $1$, whatever the
 context: it removes $j$ right frames made at the levels $D - 1, \dots, D -
 j$ and a left frame made at the level $D - j - 1 \ge 1$, all valid, since
@@ -1167,8 +1170,9 @@ context $\sy{stop}$. From there every context is valid, every ascent puts
 back together what a descent took apart, and $\mathrm{next}$ goes from the
 leaf numbered $e$ to the leaf numbered $e + 1$. So the increment writes
 $0$ over the digits $\kappa - 1$ at the leaves numbered $0, \dots, e - 1$
-and $d_e + 1$ over the digit $d_e < \kappa - 1$ at the leaf numbered $e$; it cannot pass the last
-leaf, where $\mathrm{next}$ has no exit. So $\decclk$ rises by
+and $d_e + 1$ over the digit $d_e < \kappa - 1$ at the leaf numbered
+$e$; it cannot pass the last leaf, where $\mathrm{next}$ has no exit. So
+$\decclk$ rises by
 \begin{leftdisplay}
 \kappa^e - (\kappa - 1)\sum_{e' < e}\kappa^{e'} = 1.
 \end{leftdisplay}
@@ -1178,8 +1182,8 @@ rule.
 
 \emph{Hypothesis (3).} A scan of the reset starts at the root with the
 context $\sy{stop}$ and visits the leaves numbered $0, 1, \dots, 2^{D-1}
-- 1$ of its region in order, leaving the region only after the last; each visit
-writes over a symbol. So when the reset completes, both regions are full
+- 1$ of its region in order, leaving the region only after the last; each
+visit writes over a symbol. So when the reset completes, both regions are full
 binary trees of height $D - 1$, the tape holds the initial content with
 the head on the cell $1$, the clock holds $0$, and the walk is at
 $\sy{disp}_{\vartheta_0}$ with the context $\sy{stop}$: at the initial
@@ -1230,7 +1234,7 @@ $u(\emptyconf) \le \log 2 < 1$, its flows are the residuals of the paths
 from $\sy a^-$ to $\sy b^+$ through hidden links, each with a coefficient
 at most $1$, and at each of the foci $\Ffin$, $\FGoI$, $\Fone$ and $\Fe$
 the rank $\rk_\foc(\cl_\foc\eqto u)$ is the largest number of variables of
-such a residual.
+such a residual, or $0$ if there is none.
 \end{lemma}
 % status: by hand, proof in the paper
 
@@ -1258,11 +1262,12 @@ a point lies in the regime whose datum is its normal form, and its rank at
 the focus is the rank of its normal form (Theorems~\ref{thm:transport}
 and~\ref{thm:rank-focus}). No flow has the weight $\infty$, so the normal
 form is the flow part of $u$, whose rank is the largest number of variables
-of a residual.
+of a residual, or $0$ if there is none.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:rank-complexity}]
-By Lemma~\ref{dec:rank-points}, the question is whether a path from $\sy a^-$ to $\sy b^+$ has a residual with at least
+By Lemma~\ref{dec:rank-points}, the question is whether a path from $\sy
+a^-$ to $\sy b^+$ has a residual with at least
 $j$ variables. A path is a sequence of flows $E_1, \dots, E_n$ of $P$, the
 first with its negative literal on $\sy a$ and the last with its positive
 literal on $\sy b$, each with its positive literal on the symbol of the

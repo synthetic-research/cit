@@ -18,8 +18,9 @@ cost to decide the two questions, and on what does the cost depend?
 
 \begin{example}[A cycle of $2^d$ instances]\label{dec:ex-doubling}
 A programme of $O(d^2)$ rules of size $O(d)$, with at most one variable
-each, can have no solvable word shorter than $2^d$ letters. Fix $d \ge 2$, write $\decpad(t) := (\sy{pad}, t)$, and write $(t_1, t_2,
-\dots, t_n)$ for $(t_1, (t_2, \dots, t_n))$, as in \compIII. Read a term
+each, can have no solvable word shorter than $2^d$ letters. Fix $d \ge
+2$, write $\decpad(t) := (\sy{pad}, t)$, and write $(t_1, t_2, \dots,
+t_n)$ for $(t_1, (t_2, \dots, t_n))$, as in \compIII. Read a term
 $(\sy n_j, \decpad^{d-j}(t))$ as a stack of height $j$: its first $j$
 entries, $t = (\sy g_{i_1}, \sy g_{i_2}, \dots, \sy g_{i_j}, t_0)$, are
 the symbols of pending tasks, the top first, and the padding keeps the rest
@@ -156,7 +157,7 @@ has a rank, and a simple one. Its flows are the residuals of the paths
 from $\sy a^-$ to $\sy b^+$ through hidden links, each with a finite
 coefficient, and $u(\emptyconf) \le \log 2 < 1$; so at the foci $\Ffin$,
 $\FGoI$, $\Fone$ and $\Fe$ its rank is the largest number of variables of
-such a residual (Lemma~\ref{dec:rank-points}, in
+such a residual, or $0$ if there is none (Lemma~\ref{dec:rank-points}, in
 Appendix~\ref{app:proofs-deciding}). The question is thus whether some
 path from $\sy a^-$ to $\sy b^+$ has a residual with at least $j$
 variables.
@@ -227,7 +228,8 @@ $\Omega_K$ be the matrix
 \Omega_K(v, v') := \sum_{i \colon v \cdot i = v'} w_i \qquad (v, v' \in
   K).
 \end{leftdisplay}
-Then for every $n \ge 1$
+Then, with the coefficients $a_n$ of $\mval(z)$
+(Definition~\ref{def:rules}), for every $n \ge 1$
 \begin{leftdisplay}
 n \, a_n \le \trace(\Omega_K^n) \le |K| \, n \, a_n,
 \end{leftdisplay}
@@ -589,9 +591,8 @@ rows, meets only positive pivots exactly when $\specrad(\Omega) < 1$.
 % status: by hand, proof in the paper
 
 Pivots are quotients of leading principal minors, so the lemma is part of
-the theory of M-matrices of Fiedler and Pt\'ak, recalled in
-Section~\ref{sec:automaton} \cite[Theorem~(4,3), $8^\circ$, $9^\circ$
-and~$11^\circ$]{FiedlerPtak1962}; the proof in
+the theory of M-matrices of Fiedler and Pt\'ak \cite[Theorem~(4,3),
+$8^\circ$, $9^\circ$ and~$11^\circ$]{FiedlerPtak1962}; the proof in
 Appendix~\ref{app:proofs-deciding} follows one step of the elimination.
 Eliminating the stack tree from the leaves up gives, for each shape, a
 square matrix indexed by the control states, computed from the matrices of
@@ -721,8 +722,9 @@ most $m$ nodes that hang from them; this gives the bound. The proof is in
 Appendix~\ref{app:proofs-deciding}.
 
 The set $K$ of Lemma~\ref{lem:truncation} is the computation space of
-Aubert, Bagnol, Pistone and Seiller (Section~\ref{sec:automaton}); pruning
-is what lets a walk keep to its elements of polynomial size.
+Aubert, Bagnol, Pistone and Seiller
+\cite[Definition~16]{AubertBagnolPistoneSeiller2014}; pruning is what lets
+a walk keep to its elements of polynomial size.
 Lemma~\ref{lem:support} puts $\prob{Exist}_2$ in $\cc{PSPACE}$: guess a
 term of $K_2$ and a walk, step by step, keeping only the current term,
 and use Savitch's theorem. With Lemma~\ref{dec:transfer} on $K_2$ and
@@ -772,17 +774,18 @@ the root to it, as the stacks of Section~\ref{dec:sec-one} do:
 \end{leftdisplay}
 Descending to the left child replaces $t = (y, y')$ and $t' = y_1$ by $y$
 and $(\sy{left}, y_1, \decpad^{3i+1}(y'))$, which adds the frame
-$(\dechole, y')$ to the context; this needs the three variables. The padding keeps the variables at their depths, and the
-ground \emph{ballast} $\decbal_i$ of the scanner, of $1 + 3D^2 - D - 3i^2
-+ i$ nodes, shrinks by the $6i + 2$ nodes that the descent adds. This is a
+$(\dechole, y')$ to the context; this needs the three variables. The
+padding keeps the variables at their depths, and the ground
+\emph{ballast} $\decbal_i$ of the scanner, of $1 + 3D^2 - D - 3i^2 + i$
+nodes, shrinks by the $6i + 2$ nodes that the descent adds. This is a
 zipper in Huet's sense \cite{Huet1997}, made balanced and size-preserving,
 and each rule has $O(D^2)$ nodes. A machine with exponential space keeps
 its tape in the leaves of one half of a tree of height $D$ and a clock in
 the other. The heart of the construction is the clock of
 Lemma~\ref{dec:clocked}: a step to the next leaf that succeeds on an
 arbitrary, possibly malformed, context raises the number of the leaf that
-the context encodes by exactly $1$, and the clock rises by exactly $1$ between two
-steps of the machine (Proposition~\ref{dec:zipper}).
+the context encodes by exactly $1$, and the clock rises by exactly $1$
+between two steps of the machine (Proposition~\ref{dec:zipper}).
 
 The upper bound needs no new idea. On the set $K$ of
 Lemma~\ref{lem:truncation}, terms have at most $2^{h+1} - 1$ nodes and
@@ -797,8 +800,9 @@ $\cc{EXPSPACE}$ for every rank, bounded or not.
 The same constructions decide the rank of a point. Section~\ref{sec:focus}
 reduced the rank at a focus to the rank of a normal form, and for the
 points of $\prob{Rank}_k$ that is the largest number of variables of the
-residual of a public path (Lemma~\ref{dec:rank-points}). So the rank asks for a path, not for a cycle. How hard is it to
-find a path whose residual keeps many variables?
+residual of a public path (Lemma~\ref{dec:rank-points}). So the rank
+asks for a path, not for a cycle. How hard is it to find a path whose
+residual keeps many variables?
 
 \begin{theorem}[Deciding the rank]\label{thm:rank-complexity}
 Let $\prob{Rank}_k$ be as in Definition~\ref{def:problems}: balanced flows
