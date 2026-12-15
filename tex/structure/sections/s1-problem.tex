@@ -436,7 +436,7 @@ their characters (Theorem~\ref{thm:counts-compose}).
 \begin{tabular}{@{}L{0.15\textwidth}L{0.24\textwidth}L{0.32\textwidth}%
   L{0.19\textwidth}@{}}
 \toprule
-What is lost & Mechanism & Smallest witness ($P$;~$T$) & Remedy \\
+What is lost & Mechanism & Witness ($P$;~$T$) & Remedy \\
 \midrule
 partners in the rest & competition, under both completions &
   $[\sy c^+] + [\sy c^-]$; $[\sy c^-] + [\sy c^+]$ &
@@ -454,8 +454,8 @@ symmetries & witness symmetry, under both completions; counts only &
 \bottomrule
 \end{tabular}
 \caption{The four losses of plain staging: what is lost, the mechanism that
-loses it and under which completion, its smallest witness
-(Section~\ref{sec:mechanisms}), and the remedy, a condition on the
+loses it and under which completion, a witness from
+Section~\ref{sec:mechanisms}, and the remedy, a condition on the
 composition or information that the execution keeps
 (Section~\ref{sec:remember}).}
 \label{tab:intro}\label{tab:three-kinds}
@@ -486,8 +486,8 @@ whose morphisms are their isomorphisms
 \paragraph{The structural layer.}
 Section~\ref{sec:staging} derives staging from four axioms. A
 \emph{contraction system} (Definition~\ref{def:contraction-system}) has
-types, some of them complementary, each with a symbol; configurations on
-finite sets of positions, with a product; and a partial contraction along
+types, some of them complementary, complementary types carrying one symbol;
+configurations on finite sets of positions, with a product; and a partial contraction along
 matchings of complementary positions, which keeps types~(C1), is
 natural~(C2), acts inside one factor of a product as on that factor
 alone~(C3), and can be done in stages~(C4). Stellar resolution is one, by
@@ -512,12 +512,12 @@ free of $A$, for every observation that equivalence keeps: sets, counts and
 weights. The same theorems say exactly when two stages with their own
 requirements are one execution (Theorem~\ref{thm:staging}). They give
 privacy, under which a programme with no label on $A$ may stand beside the
-first stage as long as its obligations add requirements to the labels of
-$X$ only on symbols that the second stage executes again
-(Proposition~\ref{prop:privacy}). And, as a link that neither stage must
-form can be formed in either, they make executions indexed by how often
-each symbol is executed compose by adding these multiplicities, with no
-condition (Theorem~\ref{thm:multiplicities}). Each axiom is needed
+first stage as long as its obligations add no requirement to the labels of
+$X$ on symbols that only the first stage executes
+(Proposition~\ref{prop:privacy}). A set of symbols does not record in which
+stage a link on $A \cap B$ was formed; indexed instead by how often each
+symbol is executed, executions compose by adding these multiplicities, with
+no condition (Theorem~\ref{thm:multiplicities}). Each axiom is needed
 (Proposition~\ref{prop:staging-witnesses}). For fixed obligations,
 Section~\ref{sec:polynomial} packages execution as a polynomial functor on
 groupoids over $\Rc$ (Theorem~\ref{thm:representation}) and staging as
@@ -555,8 +555,9 @@ exactly what contexts see, in the following scope.
   (Corollary~\ref{cor:weights-finite}); each of these last two hypotheses
   is needed.
 \item \emph{Counts, through characters.} For modules whose residual
-  programmes have finitely many classes in each degree and, as values,
-  literals with one sign for each symbol, the counts beside every context,
+  programmes are finite in each degree, with finitely many classes and
+  finite groups, and have, as values, literals with one sign for each
+  symbol, the counts beside every context,
   refined by degree, determine exactly the character with labels forgotten
   (Theorem~\ref{thm:full-counts}). A group can be replaced, unseen by
   counts, by a non-conjugate group with the same permutation character,
