@@ -305,20 +305,19 @@ weights, degrees and obligations.
 \begin{remark}[Pair by pair]\label{staging:rem:pairs}
 Given (C1), axiom (C4) says that contractions along disjoint single pairs
 commute as partial maps and that $C/N$ is their composite, in any order:
-by induction on the number of pairs. In stellar resolution this is
-\compII's Lemma ``Contracting in stages'', and (C3) is its Lemma
-``Separate factors''. Solvability is still a property of the whole
-matching, not of its pairs: in \compII's Example ``Each pair, but not
-both'', each of two pairs is solvable and the two together are not. Among
-the questions left open in \compII's conclusion, ``Abstract contraction
-systems'' asks for axioms on a contraction operator from which the exact
-conditions for staging follow, and notes that their necessity needs an
-axiom realising every complementary pair by a contraction. For contraction
-that is a partial function, (C1)--(C4) are such axioms and (R) is that
-axiom: the staging theorem below (Theorem~\ref{thm:staging}) derives exact
-conditions from them, for the groupoids of this paper. Whether the
-theorems of this section hold when contraction is not a partial function,
-as for contraction valued in formal combinations, is not settled here.
+by induction on the number of pairs. In stellar resolution this is the
+staged contraction shown after Definition~\ref{calculus:contraction}, and
+(C3) is Lemma~\ref{lem:locality}. Solvability is still a property of the
+whole matching, not of its pairs. In
+$K := [\sy c^+(\sy a), \sy c^-(x), \sy e^+(x), \sy e^-(\sy b)]$, labelled
+by itself, with distinct constants $\sy a$ and $\sy b$, the pair on
+$\sy c$ gives the equation $\sy a \eqd x$ and the pair on $\sy e$ gives
+$x \eqd \sy b$: each pair is solvable, and the two together are not.
+The axioms (C1)--(C4) are axioms from which the exact conditions for
+staging follow, and (R) is the axiom that gives their necessity
+(Theorem~\ref{thm:staging}). \compII\ takes them up for contraction valued
+in finite formal combinations, of which the systems here are the unitary
+case.
 \end{remark}
 
 % ---------------------------------------------------------------------------
@@ -1245,10 +1244,13 @@ $\selr_1$, let $X$ have one such object over a configuration $C$ on two
 positions of types $\ell$ and $\ell'$ that contracts along the pair, to
 $E_0$. In degree $1$, over $E_0$, the two-stage execution has two classes,
 the pair linked in the first stage or in the second, and the direct
-execution has one. If neither type is complementary to itself, only the
-class of degree $1$ of the direct execution over $E_0$ has a trivial
-automorphism group, against two in the two-stage execution. The counts are
-in Appendix~\ref{staging:app:staging}.
+execution has one. If neither type is complementary to itself, each link
+over $E_0$ joins a position of type $\ell$ to one of type $\ell'$, so a
+class of the direct execution over $E_0$ is a directed cycle of $k$
+instances, whose rotations are automorphisms, and only $k = 1$ gives a
+trivial group; the two-stage execution has at least two classes over $E_0$
+with a trivial group, the two of degree $1$. The counts are in
+Appendix~\ref{staging:app:staging}.
 \end{proof}
 
 The theorem never inspects $X$: expansion substitutes the recorded
@@ -1802,5 +1804,393 @@ $(X_A)_B \cxs{A \cup B} X_{A \cup B}$, and the congruence (ii) for
 $\cxs{H}$ needs only the sets of residuals; on sets, Lean proves these for
 programmes with trivial groups. The theorem is stronger: the programmes
 themselves are equivalent, with their groups.
+
+% ---------------------------------------------------------------------------
+\subsection{Multiplicities}\label{sec:multiplicities}
+% ---------------------------------------------------------------------------
+
+What does the two-stage execution compute where the staging theorem does
+not apply? Fix one set of required types $\selr$ for both stages and for
+the direct execution. Condition (a) of Theorem~\ref{thm:staging} then
+holds, and only covering can fail. In the example of
+Section~\ref{staging:sec:selections}, executed twice on $\sy c$ relative
+to $O_1 = \emptyset$, the loop of $K = [\sy c^+, \sy c^-]$ is formed in the
+first stage or in the second: two classes over $[\,]$ with one instance of
+$K$, against one when $\sy c$ is executed once. The symbol $\sy c$ is
+executed twice, and a link on it whose types are not required can be formed
+in either execution. A set of symbols does not record how often each symbol
+is executed; a multiplicity does, and the stage mark of a free link records
+the execution that formed it (Definition~\ref{def:multiplicities}).
+Throughout this subsection, $\selr$ is a fixed set of types of a
+contraction system that satisfies (C1)--(C4), and free and forced are
+relative to $\selr$. In stellar resolution $\selr = \Req(O)$, and
+$\Int_{(m, \selr)}(X)$ is $\Int_{m,O}(X)$.
+
+\begin{theorem}[Staging adds multiplicities]\label{thm:multiplicities}
+Let $m$, $m'$ and $m''$ be multiplicities. For every groupoid $X$ over
+$\Rk$, the groupoid $\Rk$ itself included:
+\begin{enumerate}
+\item Expansion is an equivalence over $\Rk$,
+  \begin{leftdisplay}
+  \Expand \colon \Int_{(m', \selr)}\bigl(\Int_{(m, \selr)}(X)\bigr) \to
+    \Int_{(m + m', \selr)}(X),
+  \end{leftdisplay}
+  with the quasi-inverse collapse, that keeps weights and degrees and is
+  natural in maps $X \to X'$ over $\Rk$. It glues the executions of the
+  first stage into the instances of the second
+  (Definition~\ref{def:gluing}), and a free link on $f$ formed in the
+  second stage with the stage mark $c'$ gets the stage mark $m_f + c'$.
+\item $\iota_X \colon X \to \Int_{(0, \selr)}(X)$ is an equivalence over
+  $\Rk$, natural in $X$, that keeps weights and degrees.
+\item The equivalences of (1) and (2) are coherent, by the renamings of
+  instances of Proposition~\ref{prop:coherence}. So
+  $m \mapsto \Int_{(m, \selr)}$ is a pseudo-action of the monoid
+  $(\mathbb{N}^{\Sym}, +, 0)$ on groupoids over $\Rk$.
+\item In particular, executions with one requirement commute and add up:
+  \begin{leftdisplay}
+  \Int_{(B, \selr)}\bigl(\Int_{(A, \selr)}(X)\bigr) \simeq
+    \Int_{(1_A + 1_B, \selr)}(X) \simeq
+    \Int_{(A, \selr)}\bigl(\Int_{(B, \selr)}(X)\bigr)
+  \end{leftdisplay}
+  for all sets of symbols $A$ and $B$, and $n$ executions on $A$ are one
+  execution with the multiplicity $n 1_A$.
+\end{enumerate}
+No covering condition is assumed. In stellar resolution,
+$\Int_{m',O}(\Int_{m,O}(X)) \simeq \Int_{m+m',O}(X)$ for every set of
+expressions $O$ and every groupoid $X$ over $\Rc$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{lem:selection-monoid}(3),
+$(m, \selr) \cdot (m', \selr) = (m + m', \selr)$, so (1) is
+Theorem~\ref{thm:marked-stage} for these selections; an outer pair
+$\lambda$ on $f$ gets the marks $\selm(\lambda) + c'(\lambda)$, and
+$\selm(\lambda) = m_f$ when $\lambda$ is free. (2) is
+Lemma~\ref{staging:lem:lone}, as $(0, \selr) = (0, \emptyset)$. (3) is
+Proposition~\ref{prop:coherence} for the selections $(m, \selr)$, which
+compose as their multiplicities add. (4) follows from (1), since
+$1_A + 1_B = 1_B + 1_A$, and by induction on $n$. The stellar form is
+Lemma~\ref{staging:lem:stellar-reading}.
+\end{proof}
+
+So staging always composes once executions are indexed by multiplicities,
+and with one requirement it commutes, whether or not the labels are
+covering. What do the stage marks add? We write an object of
+$\Int_{(m, \selr)}(X)$ as $(\Delta, c)$, where $\Delta$ is its family with
+its matching and $c$ its marks. \emph{Forgetting stage marks},
+\begin{leftdisplay}
+U_m \colon \Int_{(m, \selr)}(X) \to \Int_{(|m|, \selr)}(X), \qquad
+(\Delta, c) \mapsto \Delta,
+\end{leftdisplay}
+keeps the morphisms; $\Delta$ is an object of the target, read with every
+mark $1$, since $(m, \selr)$ and $(|m|, \selr)$ give at least one mark to
+the same pairs, those on $|m|$, and require the same types,
+$\selr \cap \Types_{|m|}$. The groupoid $\Rk^L$, over $\Rk$ by its
+inclusion and with every weight and degree $1$, is \emph{generic}: every
+groupoid over $\Rk^L$ maps to it over $\Rk$ by its functor $p$.
+
+\begin{corollary}[Forgetting stage marks]\label{cor:forgetting-colours}
+Let $m$ be a multiplicity and $L$ a set of types.
+\begin{enumerate}
+\item $U_m$ is a map over $\Rk$, with the identity bijections on
+  residuals, natural in $X$, that keeps weights and degrees; it is faithful
+  and surjective on objects.
+\item $U_m$ is an equivalence at $X$ exactly when no object of
+  $\Int_{(|m|, \selr)}(X)$ has a free link on a symbol $f$ with
+  $m_f \ge 2$, and then it is an isomorphism. So it is an isomorphism at
+  every groupoid over $\Rk^L$ if it is one at the generic groupoid
+  $\Rk^L$, and both hold if $L$ is covering on $\{f : m_f \ge 2\}$
+  relative to $\selr$. If the system satisfies \textup{(R$_L$)} and $U_m$
+  is an equivalence at $\Rk^L$, then $L$ is covering on that set.
+\item For sets of symbols $A$ and $B$, the map $\Theta$ of
+  Theorem~\ref{thm:staging} with $\selr_1 = \selr_2 = \selr$ is
+  \begin{leftdisplay}
+  \Theta_{A,B} = U_{1_A + 1_B} \circ \Expand \colon
+    \Int_{(B, \selr)}\bigl(\Int_{(A, \selr)}(X)\bigr) \to
+    \Int_{(A \cup B, \selr)}(X).
+  \end{leftdisplay}
+  The maps $\Theta_{A,B}$ and $\iota$ satisfy the associativity and unit
+  laws of Proposition~\ref{prop:coherence}, up to the same renamings: with
+  one requirement, sets of symbols act laxly, by the pseudo-action of
+  multiplicities followed by forgetting stage marks.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+Forgetting loses exactly the choice of a mark on the free links whose
+symbols are executed at least twice: such a link has several stage marks,
+and no isomorphism over the identity of the interaction relates them. The
+loop of the example above, marked $1$ or $2$, is the witness that $U_m$ is
+not full. A map over $\Rk$ keeps types, so it carries a free link on $f$ to
+a free link on $f$; this is why the generic groupoid decides. The proof is
+in Appendix~\ref{staging:app:multiplicities}.
+
+How many classes does a two-stage execution have? Count them with
+weights. For an object $\Delta$ of $\Int_{(|m|, \selr)}(X)$, let
+$N_m(\Delta)$ be the product of the numbers $m_f$ over the free links of
+$\Delta$, $f$ the symbol of each link: the number of its stage marks for
+$m$. For two sets of symbols, $N_{1_A + 1_B}(\Delta) = 2^{|\fr(\Delta)|}$,
+where $\fr(\Delta)$ is the set of the free links of $\Delta$ on $A \cap B$.
+For a groupoid $Y$ over $\Rk$, a configuration $C$ and a degree $d$, let
+\begin{leftdisplay}
+\mu_Y(C, d) := \sum_{[y]} \frac{w(y)}{|\Aut(y)|} \in [0, \infty],
+\end{leftdisplay}
+summed over the classes of the objects $y$ of $Y$ over $C$ of degree $d$.
+An equivalence over $\Rk$ that keeps weights and degrees keeps $\mu$.
+
+\begin{corollary}[Counting stages]\label{cor:counting-stages}
+Let $m$ be a multiplicity and $X$ a groupoid over $\Rk$.
+\begin{enumerate}
+\item For every object $\Delta$ of $\Int_{(|m|, \selr)}(X)$, the classes of
+  the objects $\Gamma$ of $\Int_{(m, \selr)}(X)$ with
+  $U_m(\Gamma) \cong \Delta$ satisfy
+  \begin{leftdisplay}
+  \sum_{[\Gamma]} \frac{1}{|\Aut(\Gamma)|} =
+    \frac{N_m(\Delta)}{|\Aut(\Delta)|}.
+  \end{leftdisplay}
+\item Let $A_1, \dots, A_n$ be sets of symbols, $n \ge 0$,
+  $m := 1_{A_1} + \dots + 1_{A_n}$, and let $Y$ be the execution of $X$ on
+  $A_1$, then on $A_2$, and so on to $A_n$, each relative to $\selr$. Then
+  \begin{leftdisplay}
+  \mu_Y(C, d) = \sum_{[\Delta]} N_m(\Delta)\, \frac{w(\Delta)}{|\Aut(\Delta)|},
+  \end{leftdisplay}
+  summed over the classes of $\Int_{(A_1 \cup \dots \cup A_n, \selr)}(X)$
+  over $C$ of degree $d$: each class counts once for each way of assigning
+  its free links to stages that execute their symbols.
+\item In stellar resolution, let $\ell$ and $\ell'$ be complementary
+  literals on a symbol of $A$, neither in $\Req(O)$, let $\nu$ rename the
+  variables of $\ell'$ apart from those of $\ell$, and let $K$ be the plain
+  programme with the one clause $[\ell, \ell'[\nu]]$. After $k \ge 1$
+  executions of $K$ on $A$ relative to $O$, the classes over $[\,]$ give
+  \begin{leftdisplay}
+  \sum_{[\kappa]} \frac{z^{n(\kappa)}}{|\Aut(\kappa)|} = -\log(1 - kz).
+  \end{leftdisplay}
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+The count in (1) is the orbit--stabiliser theorem: $\Aut(\Delta)$ permutes
+the $N_m(\Delta)$ choices of stage marks, and the classes in question are
+its orbits, each with the stabiliser as automorphism group. In (2),
+Theorem~\ref{thm:multiplicities} replaces the $n$ stages by one execution
+with the multiplicity $m$. In (3), the classes over $[\,]$ of one execution
+are the cycles of $j \ge 1$ instances of $K$, with the $j$ rotations as
+automorphisms, and a cycle has $j$ free links, hence $k^j$ choices of
+marks; and $\sum_{j \ge 1} k^j z^j/j = -\log(1 - kz)$. The proof is in
+Appendix~\ref{staging:app:multiplicities}.
+
+\begin{corollary}[Two stages]\label{cor:two-stages}
+Let $A$ and $B$ be sets of symbols and $X$ a groupoid over $\Rk$.
+\begin{enumerate}
+\item Let $\mathcal{T}(X)$ be the groupoid of the pairs $(\Delta, \Lambda)$
+  of an object $\Delta$ of $\Int_{(A \cup B, \selr)}(X)$ and a set
+  $\Lambda \subseteq \fr(\Delta)$, whose morphisms
+  $(\Delta, \Lambda) \to (\Delta', \Lambda')$ are the morphisms
+  $\Delta \to \Delta'$ that carry $\Lambda$ onto $\Lambda'$, over $\Rk$ by
+  the residual of $\Delta$. Then
+  $\Int_{(B, \selr)}(\Int_{(A, \selr)}(X)) \simeq \mathcal{T}(X)$ over
+  $\Rk$, naturally in $X$, keeping weights and degrees, and $\Lambda$ is
+  the set of the links on $A \cap B$ formed in the second stage.
+\item For each object $\Delta$, the classes of the pairs
+  $(\Delta', \Lambda)$ with $\Delta' \cong \Delta$ satisfy
+  \begin{leftdisplay}
+  \sum_{[(\Delta', \Lambda)]} \frac{1}{|\Aut(\Delta', \Lambda)|} =
+    \frac{2^{|\fr(\Delta)|}}{|\Aut(\Delta)|}.
+  \end{leftdisplay}
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For $1_A + 1_B$, a free link on $A \cap B$ has the stage mark $1$ or $2$,
+and every other link the mark $1$. So
+$(\Delta, c) \mapsto (\Delta, c^{-1}(2))$ is an isomorphism over $\Rk$
+from $\Int_{(1_A + 1_B, \selr)}(X)$ onto $\mathcal{T}(X)$, and (1) follows
+from Theorem~\ref{thm:multiplicities}(1): in an expansion, the links marked
+$2$ are the free links on $A \cap B$ formed in the second stage, with the
+marks $1 + 1$. (2) is Corollary~\ref{cor:counting-stages}(1).
+\end{proof}
+
+Is the two-stage execution with one requirement the execution of
+$A \cup B$? Only covering can fail, and the generic groupoid decides it for
+all.
+
+\begin{theorem}[Exactness]\label{thm:exactness}
+Let $L$ be a set of types and $A$ and $B$ sets of symbols. Consider the
+conditions:
+\begin{enumerate}
+\item[\textup{(a)}] $L$ is covering on $A \cap B$ relative to $\selr$;
+\item[\textup{(b)}] $\Theta_{A,B}$ is an equivalence over $\Rk$ at every
+  groupoid over $\Rk^L$;
+\item[\textup{(c)}] $\Theta_{A,B}$ is an equivalence at the generic
+  groupoid $\Rk^L$.
+\end{enumerate}
+Then (a) implies (b), and (b) and (c) are equivalent. If the system
+satisfies \textup{(R$_L$)}, (c) implies (a). In stellar resolution, for a
+set of expressions $O$ and a set $L$ of expressions closed under renaming,
+the three conditions are equivalent, with $\selr = \Req(O)$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Corollary~\ref{cor:forgetting-colours}(3),
+$\Theta_{A,B} = U_{1_A + 1_B} \circ \Expand$, and expansion is an
+equivalence (Theorem~\ref{thm:multiplicities}(1)); so $\Theta_{A,B}$ is an
+equivalence at $X$ exactly when $U_{1_A + 1_B}$ is. As $1_A + 1_B$ is at
+least $2$ exactly on $A \cap B$, Corollary~\ref{cor:forgetting-colours}(2)
+gives the three implications. Stellar resolution satisfies \textup{(R)}
+(Lemma~\ref{lem:stellar-system}), and a set of expressions closed under
+renaming is a set of types.
+\end{proof}
+
+A single groupoid other than the generic one does not decide:
+$\Theta_{A,B}$ is an equivalence at the empty groupoid whatever $L$ is. If
+$\selr$ contains every type on $A \cap B$, as under completeness, (a) holds
+for every $L$, and staging with one requirement is exact at every groupoid
+over $\Rk$. For a programme executed relative to its own obligations, (a)
+holds by the representation invariant; this is how the staging theorem
+used it.
+
+When is a two-stage execution of $\Delta$ unique? Exactly when no free link
+on $A \cap B$ can be moved from one stage to the other.
+
+\begin{corollary}[Unique factorisation]\label{cor:factorisation}
+Let $A$ and $B$ be sets of symbols, $X$ a groupoid over $\Rk$, and
+$\Delta$ an object of $\Int_{(A \cup B, \selr)}(X)$. A
+\emph{factorisation} of $\Delta$ is an object $\Gamma$ of
+$\Int_{(B, \selr)}(\Int_{(A, \selr)}(X))$ with an isomorphism
+$\xi \colon \Theta_{A,B}(\Gamma) \to \Delta$; a morphism
+$(\Gamma, \xi) \to (\Gamma', \xi')$ is a morphism
+$\zeta \colon \Gamma \to \Gamma'$ with
+$\xi' \circ \Theta_{A,B}(\zeta) = \xi$. Let $\Fact(\Delta)$ be the
+groupoid of the factorisations of $\Delta$.
+\begin{enumerate}
+\item $\Fact(\Delta)$ is equivalent to the discrete groupoid on the subsets
+  of $\fr(\Delta)$; the subset of $(\Gamma, \xi)$ is the image under $\xi$
+  of the set of the links on $A \cap B$ that the second stage of $\Gamma$
+  forms. So, up to isomorphism, $\Delta$ has $2^{|\fr(\Delta)|}$
+  factorisations, each with only the identity as automorphism.
+\item The factorisations whose second stage forms no link on $A$ form a
+  contractible groupoid: there is one, and between any two of them exactly
+  one morphism. Collapse along the links on $A$ gives one.
+\item Every $\Fact(\Delta)$, for every groupoid $X$ over $\Rk^L$, is
+  contractible if $L$ is covering on $A \cap B$ relative to $\selr$; under
+  \textup{(R$_L$)}, only then.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+$\Fact(\Delta)$ is the homotopy fibre of $\Theta_{A,B}$ over $\Delta$.
+Expansion is an equivalence, so it is the homotopy fibre of
+$U_{1_A + 1_B}$, whose objects over $\Delta$ are its choices of stage
+marks, related by no morphism other than identities. The proof is in
+Appendix~\ref{staging:app:multiplicities}. So every execution on $A \cup B$
+is, in exactly one way up to unique isomorphism, an execution on $B$ whose
+links avoid $A$, over executions on $A$, and collapse computes it. The
+classes of two-stage executions whose expansions are isomorphic to $\Delta$
+can be fewer than $2^{|\fr(\Delta)|}$, since automorphisms of $\Delta$ may
+exchange the subsets (Corollary~\ref{cor:two-stages}(2)).
+
+Is executing twice on the same symbols the same as executing once? For a
+programme, $(X_A)_A \simeq X_A$ (Corollary~\ref{cor:laws}). With one
+requirement it depends again on covering. Say that $A$ is \emph{inert} in
+a groupoid $Y$ over $\Rk$ when $Y$ is inert for the selection
+$(A, \selr)$ (Lemma~\ref{staging:lem:lone}): no type of $Y$ on $A$ is in
+$\selr$, and no two types of $Y$ on $A$ are complementary.
+
+\begin{theorem}[Idempotence]\label{thm:idempotence}
+Let $L$ be a set of types and $A$ a set of symbols.
+\begin{enumerate}
+\item If $A$ is inert in $Y$, then
+  $\iota_Y \colon Y \to \Int_{(A, \selr)}(Y)$ is an equivalence over
+  $\Rk$, natural in maps between such groupoids.
+\item If $L$ is covering on $A$ relative to $\selr$, then $A$ is inert in
+  $\Int_{(A, \selr)}(X)$ for every groupoid $X$ over $\Rk^L$; under
+  \textup{(R0$_L$)}, only then.
+\item If $L$ is covering on $A$ relative to $\selr$, execution on $A$ is
+  idempotent on groupoids over $\Rk^L$: its values are groupoids in which
+  $A$ is inert, on which it is equivalent to the identity by (1), and
+  $\Theta_{A,A}$ is a quasi-inverse of $\iota$ at its values. If $\selr$
+  contains every type on $A$, as under completeness, $A$ is inert in $Y$
+  exactly when no type of $Y$ is on $A$.
+\item If $L$ is not covering on $A$ relative to $\selr$ and the system
+  satisfies \textup{(R$_L$)}, there is a groupoid $X$ over $\Rk^L$ with one
+  object and one morphism, of degree $1$, for which no equivalence over
+  $\Rk$ that keeps degrees relates
+  $\Int_{(A, \selr)}(\Int_{(A, \selr)}(X))$ and $\Int_{(A, \selr)}(X)$; and
+  none at all if neither of the two types at which covering fails is
+  complementary to itself. In stellar resolution, for
+  $K = [\sy c^+, \sy c^-]$, $O = \emptyset$ and $A = \{\sy c\}$, the
+  classes over $[\,]$ give the series $-\log(1 - z)$ for one execution and
+  $-\log(1 - 2z)$ for two.
+\item Let $\ell, \ell' \in L$ be complementary types on $A$ with
+  $\ell \in \selr$, let $C$ and $C'$ be configurations on one position, of
+  types $\ell$ and $\ell'$, and let $X$ have one object over each and only
+  identities. There is no map over $\Rk$ from $X$ to
+  $\Int_{(A, \selr)}(X)$; and if $C C'$ contracts along its pair, as in
+  stellar resolution, there is none from $\Int_{(A, \selr)}(X)$ to $X$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Items (1) to (3) rest on survivors: the types on $A$ of a residual are
+never required (Lemma~\ref{lem:inert}), and when $L$ is covering on $A$ no
+two of them are complementary; a groupoid in which $A$ is inert has only
+lone instances (Lemma~\ref{staging:lem:lone}). Item (4) is
+Theorem~\ref{thm:staging}(ii) with $A = B$, and its series are
+Corollary~\ref{cor:counting-stages}(3) for $k = 1$ and $k = 2$. For (5),
+$X$ has an object over $C$, and no residual of $\Int_{(A, \selr)}(X)$ has a
+position of type $\ell$, which is required; and $\Int_{(A, \selr)}(X)$ has
+an object over a configuration on no position, and $X$ has none. The proof
+is in Appendix~\ref{staging:app:multiplicities}.
+
+So when $L$ is covering on $A$ relative to $\selr$ and has two
+complementary types on $A$, one of which is then in $\selr$, execution on
+$A$ is a retraction that is neither a reflection nor a coreflection onto
+the groupoids in which $A$ is inert: by (5), the groupoid $X$ there admits
+neither the component of a unit, a map $X \to \Int_{(A, \selr)}(X)$, nor
+that of a counit, a map $\Int_{(A, \selr)}(X) \to X$, natural or not. This
+is the case under completeness whenever $L$ has two complementary types on
+$A$.
+
+\begin{remark}[Where multiplicities matter]\label{rem:multiplicity-scope}
+Stage marks sit on free links only, and a programme executed relative to
+its own obligations has none. Let a set of expressions $O$ contain every
+label of a groupoid $X$ over $\Rc$, as the representation invariant
+ensures for $O = \ob(X) \cup \ob(W)$ at $X + W$, the setting of
+Theorem~\ref{thm:staging}, and let $\selr = \Req(O)$. Two complementary
+labels of $X$ are each complementary to the other, an element of $O$, so
+both are in $\selr$, and every link over $X$ is forced. Under completeness
+every literal is required, and again every link is forced. In both cases the labels are covering on every set
+of symbols, every $U_m$ is an isomorphism
+(Corollary~\ref{cor:forgetting-colours}(2)), and
+Theorem~\ref{thm:multiplicities} reduces to the staging of sets of
+symbols: Theorem~\ref{thm:staging} for programmes, and
+Theorem~\ref{thm:exactness} under completeness. The theorem says something
+new where the requirement is a fixed parameter and the input any groupoid
+over $\Rk$, as for the polynomial functors of Section~\ref{sec:polynomial}.
+There the two-stage execution is always the execution with the
+multiplicity $1_A + 1_B$ (Corollary~\ref{cor:two-stages}), and it is the
+execution on $A \cup B$ exactly when the labels are covering on $A \cap B$
+(Theorem~\ref{thm:exactness}). \compII\ proves the same law for weights,
+in its Theorem ``Staging adds multiplicities'', with multiplicities as in
+its Definition ``Free pairs and multiplicities''.
+
+Multiplicities are natural numbers, not elements of a ring, and not only
+because marks are counted. Lemma~\ref{lem:selection-monoid}(3) uses
+$|m + m'| = |m| \cup |m'|$, which fails as soon as values can cancel. Let
+$K := [\sy c^+, \sy c^-]$, labelled by itself, with $\sy c^+$ required. Its
+pair is forced, and a stage whose support contains $\sy c$ must link every
+$\sy c^+$: after a stage with the multiplicity $1$ on $\sy c$, no residual
+has a position of type $\sy c^+$ (Lemma~\ref{lem:inert}), so no class is
+over $K$, and a later stage, which links positions or leaves them, cannot
+bring one back. A stage with the multiplicity $0$ executes nothing and
+keeps the class of $K$. So stages with the multiplicities $1$ and $-1$ on
+$\sy c$ could not compose to the execution with their sum $0$, however a
+negative number of marks were read. When nothing is required, \compII's Theorem ``Contraction flow''
+adds parameters in a field; requirements bring in the support, and
+supports add only where nothing cancels.
+\end{remark}
 
 % END OF PART B DRAFT
