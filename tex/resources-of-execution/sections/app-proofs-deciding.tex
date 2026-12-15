@@ -1,4 +1,1108 @@
-% Owner: Part F. Stub of the skeleton.
+% Owner: Part F. Proofs for Section 6.
+% Macros of Part F used only in this appendix, reported to the coordinator.
+\providecommand{\decval}{\operatorname{val}}   % the value of a gate
+\providecommand{\declev}{\operatorname{lev}}   % the level of a gate
+\providecommand{\decadr}{\operatorname{adr}}   % the address that a context encodes
+\providecommand{\decclk}{\operatorname{clk}}   % the number that a clock holds
+
 \subsection{Proofs for Section~\ref{sec:deciding}}\label{app:proofs-deciding}
 
-Part F writes this appendix.
+\subsubsection{Truncation and nilpotency}
+
+Let $P$ be a finite programme of balanced rules, $h$ at least the largest
+height of its terms, and $\bot$ a symbol that does not occur in $P$. For a
+ground term $g$ and $n \ge 0$, the \emph{truncation} $\dectr{g}{n}$ keeps
+the symbols of $P$, replaces the other symbols by $\bot$, and cuts $g$ at
+the depth $n$:
+\begin{leftdisplay}
+&\dectr{c}{n} := c \text{ for a symbol } c \text{ of } P, \qquad
+  \dectr{c}{n} := \bot \text{ for any other symbol } c,\\
+&\dectr{(g_1, g_2)}{0} := \bot, \qquad
+  \dectr{(g_1, g_2)}{n+1} := (\dectr{g_1}{n}, \dectr{g_2}{n}).
+\end{leftdisplay}
+It has height at most $n$, and its symbols are those of $P$ and $\bot$.
+
+\begin{fact}[Truncation]\label{dec:trunc}
+If a rule of $P$ rewrites $g$ to $g'$, it rewrites $\dectr{g}{h}$ to
+$\dectr{g'}{h}$.
+\end{fact}
+% status: partly Lean: localSolves_iff_bounded, at main 603d9447, for solvable words; by hand: truncation as a function on ground terms, proof in the paper
+
+\begin{proof}
+Let the rule be $[\sy a^-(t), \sy a^+(t')]$, with $g = t[\theta]$ and $g'
+= t'[\theta]$, and let $d_y$ be the depth of a variable $y$, the same in
+$t$ and in $t'$. Put $\theta'(y) := \dectr{\theta(y)}{h - d_y}$. For every
+occurrence of a subterm $s$ of $t$ at a depth $e$, $\dectr{s[\theta]}{h -
+e} = s[\theta']$, by induction on $s$: for a variable this is the
+definition of $\theta'$; a symbol of $t$ is a symbol of $P$; and a pair
+has $e + 1 \le \hgt(t) \le h$, so the truncation goes inside it. For $s =
+t$ this gives $\dectr{g}{h} = t[\theta']$, and in the same way
+$\dectr{g'}{h} = t'[\theta']$.
+\end{proof}
+
+So truncation maps a ground closed walk to a ground closed walk that reads
+the same word, in the finite set of the ground terms of height at most $h$
+over the symbols of $P$ and $\bot$. A word $i_1 \cdots i_n$ is
+\emph{solvable as a chain} when there are ground terms $g_0, \dots, g_n$
+such that the rule $i_r$ rewrites $g_{r-1}$ to $g_r$ for every $r$, and
+the programme is \emph{nilpotent} when these words have bounded length.
+
+\begin{fact}\label{dec:nilpotent}
+A finite programme of balanced rules is nilpotent exactly when it has no
+solvable cyclic word.
+\end{fact}
+% status: by hand, proof in the paper
+
+\begin{proof}
+If a ground closed walk reads a cyclic word $\omega$, going round it $e$
+times shows that $\omega^e$ is solvable as a chain, for every $e$.
+Conversely, let $K$ be the set of the ground terms of height at most $h$
+over the symbols of $P$ and $\bot$. By Fact~\ref{dec:trunc}, a word that is
+solvable as a chain is solvable by a chain in $K$; if its length is at
+least $|K|$, two terms of the chain coincide, and the rules between them
+form a solvable cyclic word.
+\end{proof}
+
+\subsubsection{Reductions between the problems}
+
+\begin{fact}\label{dec:reductions}
+Let $k \ge 0$ and let $P$ be a finite programme of balanced rules of rank
+at most $k$.
+\begin{enumerate}
+\item If every weight of $P$ is $1$, then $\mval < \infty$ exactly when
+  $P$ has no solvable cyclic word.
+\item $\mval > 0$ exactly when the rules of positive weight have a
+  solvable cyclic word.
+\item A map computed in logarithmic space sends $P$ to a programme $P'$
+  of rank at most $k$ with $\mval(P') = \mval(P) + \log 2$; and $P'$ is
+  deterministic, or keeps the size of a term, when $P$ does.
+\end{enumerate}
+So $\prob{Fin}_k$ on unit weights is the complement of $\prob{Exist}_k$;
+$\prob{GoI}_k$ is the intersection of $\prob{Fin}_k$ with a problem that
+reduces to $\prob{Exist}_k$ in logarithmic space; and $\prob{Fin}_k$
+reduces to $\prob{GoI}_k$ in logarithmic space.
+\end{fact}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) If a cyclic word $\omega$ of length $n$ is solvable, so is $\omega^e$
+for every $e$, and the rooted word $\omega^e$ has the weight $1$; so
+$a_{en} \ge 1/(en)$ by Definition~\ref{def:rules}, and $\mval \ge \sum_{e
+\ge 1} 1/(en) = \infty$. If no cyclic word is solvable, $\mval = 0$.
+(2) The solvable cyclic words of positive weight are the solvable cyclic
+words of the rules of positive weight.
+(3) Let $P'$ have the rules $[\sy a^-((\sy{tag}, t_i)), \sy a^+((\sy{tag},
+t'_i))]$ with the weights $w_i$, for the rules $[\sy a^-(t_i), \sy
+a^+(t'_i)]$ of $P$, and the rule $[\sy a^-(\sy{loop}), \sy
+a^+(\sy{loop})]$ with the weight $1/2$, for two symbols $\sy{tag}$ and
+$\sy{loop}$ that do not occur in $P$. The new rules are balanced, have the
+ranks of the old ones and keep the size when they do, and $\sy{loop}$
+unifies with no other input. A ground closed walk of $P'$ stays at
+$\sy{loop}$, or consists of terms $(\sy{tag}, g)$ and is a walk of $P$
+with $\sy{tag}$ added. So the solvable cyclic words of $P'$ are those of
+$P$ and the powers of the new rule, and $\mval(P') = \mval(P) + \sum_{e
+\ge 1} 2^{-e}/e = \mval(P) + \log 2$.
+\end{proof}
+
+\subsubsection{Ground rules}
+
+\begin{proposition}\label{dec:rank-zero}
+$\prob{Exist}_0$ is $\cc{NL}$-complete, and $\prob{Fin}_0$ and
+$\prob{GoI}_0$ are $\cc{PL}$-complete, under logspace reductions.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+At rank $0$ every rule is a pair of ground terms, and a cyclic word is
+solvable exactly when it reads a closed walk in the graph whose vertices
+are the terms of $P$ and whose edges are its rules.
+
+\emph{Step 1 (existence).} A nondeterministic machine guesses a closed walk
+vertex by vertex, with a counter up to the number of vertices; so
+$\prob{Exist}_0$ is in $\cc{NL}$. Reachability in a directed graph is
+$\cc{NL}$-complete under logspace reductions \cite{AroraBarak2009}. Given
+a graph with $n$ vertices and two vertices $v$ and $v'$, take a symbol
+$\sy n_{v_1, e}$ for every vertex $v_1$ and every $e < n$, and the rules
+$[\sy a^-(\sy n_{v_1, e}), \sy a^+(\sy n_{v_2, e+1})]$ for every edge
+$v_1 \to v_2$ and for $v_2 = v_1$, for $e < n - 1$, and the rule $[\sy
+a^-(\sy n_{v', n-1}), \sy a^+(\sy n_{v, 0})]$. Every closed walk uses the
+last rule, since the others raise $e$; so a cyclic word is solvable
+exactly when $v'$ is reachable from $v$ in at most $n - 1$ steps, that is,
+at all.
+
+\emph{Step 2 (membership in $\cc{PL}$).} Lemma~\ref{dec:transfer} applies
+to the set $K$ of the terms of $P$, on which each rule acts as a partial
+map, with the matrix $\Omega$ of the graph. With Lemma~\ref{dec:det-test},
+$\mval < \infty$ exactly when $|K| + 1$ integer matrices have positive
+determinants. Their entries are sums of products of the numerators and
+the denominators of the weights, and are computed in logarithmic space,
+since iterated multiplication is \cite[Cor.~6.3 and
+\S2]{HesseAllenderBarrington2002}. So $\prob{Fin}_0$ reduces, by a
+logspace conjunctive truth-table reduction, to the problem whether an
+integer matrix has a positive determinant, which is in $\cc{PL}$
+\cite[Cor.~4 and Thm~6]{AllenderOgihara1996}; and $\cc{PL}$ is closed
+under such reductions \cite[Cor.~10]{AllenderOgihara1996}. By
+Fact~\ref{dec:reductions}(2) and Step~1, $\prob{GoI}_0$ is the
+intersection of $\prob{Fin}_0$ with a problem in $\cc{NL}$, and $\cc{NL}
+\subseteq \cc{PL}$ \cite[Thm~8]{AllenderOgihara1996}.
+
+\emph{Step 3 ($\cc{PL}$-hardness).} Let a problem in $\cc{PL}$ be decided
+by a probabilistic machine in logarithmic space and polynomial time
+\cite[Thm~6]{AllenderOgihara1996}. On an input, take a symbol for every
+pair $(\chi, e)$ of a configuration $\chi$ and a time $e$ up to the time
+bound, and a symbol $\sy r$. Take the rules: from $(\chi, e)$ to $(\chi',
+e + 1)$ with the weight $1$ for a deterministic step from $\chi$ to
+$\chi'$, and $1/2$ for each outcome of a coin toss, adding the weights of
+parallel rules; from $(\chi, e)$ to $\sy r$ with the weight $1$ when
+$\chi$ rejects; and from $\sy r$ to $(\chi_0, 0)$, for the initial
+configuration $\chi_0$, with the weight $2$. They are computed in
+logarithmic space. Every cycle uses the last rule, since the others raise
+the time or end at $\sy r$, and the paths from $(\chi_0, 0)$ to $\sy r$
+are the rejecting runs, weighted by their probabilities. By
+Lemma~\ref{dec:excursion}, $\bar w$ is twice the probability of
+rejection, and $\mval < \infty$ exactly when the machine accepts. So
+$\prob{Fin}_0$ is $\cc{PL}$-hard, and so is $\prob{GoI}_0$, by
+Fact~\ref{dec:reductions}(3).
+\end{proof}
+
+\subsubsection{Frames}
+
+\begin{proof}[Proof of Lemma~\ref{dec:compiler}]
+We define the operations on stacks, show that they are sound and that they
+keep canonical stacks, and then lift a solvable word without passing to a
+power of it.
+
+Write $f[s]$ for the term that the frame $f$ wraps around $s$, so that
+$\decwrap(g; f_1, \dots, f_k) = f_k[\cdots f_1[g] \cdots]$. The operations
+are partial maps on the stacks $v = (g; f_1, \dots, f_k)$:
+\begin{itemize}
+\item $\mathrm{pop}_f$: if $k \ge 1$ and $f_k = f$, remove $f_k$; if $k =
+  0$ and $g = f[g']$, give $(g';)$;
+\item $\mathrm{push}_f$: if $k = 0$ and $f[g] \in \decBs$, give
+  $(f[g];)$; otherwise add $f$ on top;
+\item $\mathrm{test}_{g_1, g_2}$: if $k = 0$ and $g = g_1$, give $(g_2;)$.
+\end{itemize}
+A rule with a variable $y$ has the input $t = f_1[\cdots f_n[y] \cdots]$
+and the output $t' = f'_1[\cdots f'_n[y] \cdots]$, with frames of
+$\decFr$ and the same $n$, by balance. Its macro is $\mathrm{pop}_{f_1},
+\dots, \mathrm{pop}_{f_n}, \mathrm{push}_{f'_n}, \dots,
+\mathrm{push}_{f'_1}$, in this order, and the identity if $n = 0$. The
+macro of a ground rule $[\sy a^-(g_1), \sy a^+(g_2)]$ is $\mathrm{test}_{g_1,
+g_2}$. As $\decBs$ is closed under subterms and holds the ground terms of
+$P$, the bases stay in $\decBs$.
+
+\emph{Step 1 (soundness).} The operation $\mathrm{pop}_f$ sends $v$ to a
+stack $v'$ with $\decwrap(v) = f[\decwrap(v')]$, $\mathrm{push}_f$ sends
+$v$ to a stack $v'$ with $\decwrap(v') = f[\decwrap(v)]$, and
+$\mathrm{test}_{g_1, g_2}$ sends a stack that denotes $g_1$ to one that
+denotes $g_2$. So if the macro of a rule sends $v$ to $v'$, and $s$ is the
+term denoted after the pops, then $\decwrap(v) = t[y := s]$ and
+$\decwrap(v') = t'[y := s]$, and the rule rewrites $\decwrap(v)$ to
+$\decwrap(v')$: this is part~(1). The pops lower the number of frames, and
+the pushes raise it to at most the larger of its first value and $n \le
+h$; so the macros act on $K_1$.
+
+\emph{Step 2 (canonical stacks).} The \emph{canonical stack} of a ground
+term $g$ is $(g;)$ if $g \in \decBs$. If $g \notin \decBs$ and a frame $f$
+of $\decFr$ reads $g$, with $g = f[g']$, then $f$ is unique
+(Section~\ref{sec:deciding}), and the canonical stack of $g$ is that of
+$g'$ with $f$ added on top. Otherwise $g$ has none. By induction on the
+number of frames, $g$ has a canonical stack exactly when some stack with
+its base in $\decBs$ denotes $g$, and the canonical stack has at most
+$\hgt(g)$ frames.
+
+\emph{Step 3 (canonical stacks are kept).} Let $v$ be the canonical stack
+of $g$, and let a rule rewrite $g$ to a term $g'$ of height at most $h$.
+We show that its macro sends $v$ to the canonical stack of $g'$, which
+lies in $K_1$. For a ground rule, $g \in \decBs$ and $v = (g;)$, and the
+test gives $(g';)$, which is canonical as $g' \in \decBs$. Otherwise $g =
+f_1[\cdots f_n[s] \cdots]$ and $g' = f'_1[\cdots f'_n[s] \cdots]$. Before
+$\mathrm{pop}_{f_{r+1}}$, let the stack be the canonical stack of $g_r :=
+f_{r+1}[\cdots f_n[s] \cdots]$. If $g_r \notin \decBs$, its top is the one
+frame that reads $g_r$, which is $f_{r+1}$, and the pop leaves the
+canonical stack of $g_{r+1}$. If $g_r \in \decBs$, the stack is $(g_r;)$,
+and the pop gives $(g_{r+1};)$, canonical as $g_{r+1} \in \decBs$. So
+after the pops the stack is the canonical stack of $s$. Before
+$\mathrm{push}_{f'_r}$, let the stack $v'$ be the canonical stack of $g'_r
+:= f'_{r+1}[\cdots f'_n[s] \cdots]$. If $v'$ has no frame and
+$f'_r[g'_r] \in \decBs$, the push gives $(f'_r[g'_r];)$, which is
+canonical. Otherwise it adds $f'_r$ on top, and the result is canonical as
+soon as $f'_r[g'_r] \notin \decBs$. When $v'$ has no frame this is the
+case left; when $v'$ has a frame, $g'_r \notin \decBs$, and neither is its
+parent $f'_r[g'_r]$, since $\decBs$ is closed under subterms.
+
+\emph{Step 4 (lifting).} If $v \cdot i_1 \cdots i_n = v$, then by Step~1
+the terms $\decwrap(v), \decwrap(v \cdot i_1), \dots$ form a ground closed
+walk that reads $i_1 \cdots i_n$, which is therefore solvable. Conversely,
+let a ground closed walk $g_0, \dots, g_n = g_0$ read $i_1 \cdots i_n$,
+truncated at the height $h$ by Fact~\ref{dec:trunc}. Indices are taken
+modulo $n$.
+
+\emph{Case A: some $g_j$ has a canonical stack.} By Step~3, so do $g_{j+1},
+g_{j+2}, \dots$, and the macros send each canonical stack to the next.
+After $n$ steps the walk is back at $g_j$; so $v \cdot i_1 \cdots i_n = v$
+for the canonical stack $v$ of $g_0$.
+
+\emph{Case B: no $g_j$ has a canonical stack.} Then no $g_j$ lies in
+$\decBs$, and no rule of the word is ground, since a ground rule has its
+output in $\decBs$. Let the step $r$ match its variable with the term
+$s_r$, so that $g_{r-1} = t[y := s_r]$ and $g_r = t'[y := s_r]$ for the
+terms $t$ and $t'$ of the rule $i_r$, and choose $r_0$ with $|s_{r_0}|$
+smallest; write $s := s_{r_0}$. We show by induction on $r = r_0, \dots,
+r_0 + n$ that $g_r = \Phi_r[s]$ for a word $\Phi_r$ of frames of $\decFr$:
+the term $s$ sits in $g_r$ below a line of frames of $\decFr$. This holds
+for $r_0$, as $g_{r_0} = t'[y := s]$. Let it hold for $r$, and compare the
+positions of $s$ and of $s_{r+1}$ in $g_r$. If $s_{r+1}$ lies strictly
+inside $s$, then $|s_{r+1}| < |s|$, against the choice of $r_0$. If the
+two positions are disjoint, $s_{r+1}$ lies in the sibling of a frame of
+$\Phi_r$, a ground subterm of a term of $P$; so $s_{r+1} \in \decBs$, and
+$g_{r+1} = t'[y := s_{r+1}]$ has a stack with its base in $\decBs$,
+against Case~B. So $s_{r+1} = \Psi[s]$ for the frames $\Psi$ of $\Phi_r$
+below the position of $s_{r+1}$, and $g_{r+1} = \Phi_{r+1}[s]$, where
+$\Phi_{r+1}$ is the frames of $t'$ followed by $\Psi$.
+
+Moreover $s$ occurs only once in $g_{r_0}$: another occurrence would lie in
+the sibling of a frame of $\Phi_{r_0}$, so $s$ would lie in $\decBs$, and
+$g_{r_0}$ would have a stack with its base in $\decBs$. As $g_{r_0 + n} =
+g_{r_0}$, it follows that $\Phi_{r_0 + n} = \Phi_{r_0}$. Replacing $s$ by
+$\bot$ in every $g_r$ therefore gives a ground closed walk of the terms
+$\Phi_r[\bot]$ that reads the same word, the step $r + 1$ matching its
+variable with $\Psi[\bot]$. Its terms have heights at most $h$ and stacks
+with the base $\bot \in \decBs$, so Case~A applies to it.
+\end{proof}
+
+\subsubsection{The stack tree}
+
+\begin{lemma}\label{dec:rotation}
+Let $\Omega$ be a nonnegative square matrix, read as a graph with weighted
+edges, and mark a set of its indices that every closed walk visits. Then
+$c(\Omega)$ is the sum of $w/e$ over the closed walks that start at a
+marked index, where $w$ is the product of the weights of the edges of the
+walk and $e$ the number of its visits to marked indices, the start
+counted and the end not.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+$\trace(\Omega^n)$ is the sum of $w$ over the closed walks of length $n$,
+each with its start. Rotating a closed walk to start at one of its visits
+to a marked index is a bijection from the pairs of a closed walk of length
+$n$ and such a visit onto the pairs of a closed walk of length $n$ that
+starts at a marked index and an offset in $\{0, \dots, n - 1\}$, and it
+keeps $w$ and $e$. Every closed walk visits a marked index, so
+$\trace(\Omega^n)$ is the sum of $w/e$ over the pairs of the first kind,
+that is, $n$ times the sum of $w/e$ over the closed walks of length $n$
+that start at a marked index. Dividing by $n$ and summing over $n$ gives
+the claim.
+\end{proof}
+
+\paragraph{The micro graph.} Number the operations of the macro of a rule
+$i$ as $\mathrm{op}_{i,1}, \dots, \mathrm{op}_{i, m_i}$. The control
+states are $o_0$, the pairs $\langle i, e \rangle$ with $0 \le e < m_i$,
+and the triples $\langle i, e, g \rangle$ with $1 \le e \le m_i$ and $g \in
+\decBs$; put $\langle i, m_i \rangle := o_0$. The \emph{stack tree} has
+the stacks of $K_1$ and a root $\varepsilon$; the children of
+$\varepsilon$ are the stacks $(g;)$, and the children of a stack with $k <
+h$ frames are the stacks with one more frame on top. The vertices of the
+micro graph are the pairs $(o, v)$ of a control state $o$ and a vertex $v$
+of the stack tree, and its edges are:
+\begin{itemize}
+\item from $(o_0, v)$ to $(\langle i, 0 \rangle, v)$, with the weight
+  $w_i$;
+\item from $(\langle i, e - 1 \rangle, v)$ to $(\langle i, e \rangle,
+  v')$, with the weight $1$, when $\mathrm{op}_{i,e}$ sends $v$ to $v'$ by
+  removing or adding a frame;
+\item when $\mathrm{op}_{i,e}$ sends a stack $(g;)$ to $(g';)$, from
+  $(\langle i, e - 1 \rangle, (g;))$ to $(\langle i, e, g' \rangle,
+  \varepsilon)$ and from $(\langle i, e, g' \rangle, \varepsilon)$ to
+  $(\langle i, e \rangle, (g';))$, both with the weight $1$.
+\end{itemize}
+So every edge stays at a vertex of the stack tree or joins a vertex to its
+parent or to a child. The \emph{shape} of a stack is its top frame and its
+number of frames if it has a frame, and its base otherwise. The edges at a
+vertex $(o, v)$, and those between $v$ and its children, depend only on
+$o$ and on the shape of $v$; so the parts of the micro graph at the
+subtrees of two stacks of the same shape are isomorphic, by the map that
+replaces one stack by the other below the frames added on top. There are
+at most $h|\decFr| + |\decBs|$ shapes, and $|\decBs|$ is at most the
+number of subterms of $P$ plus $|\decFr|^2 + 1$.
+
+\begin{lemma}\label{dec:micro}
+Let $\Omega_{\mathrm{mic}}$ be the matrix of the micro graph. Then
+$c(\Omega_{\mathrm{mic}}) = c(\Omega_{K_1})$. So $P$ has a solvable cyclic
+word exactly when the micro graph has a closed walk, and $\mval < \infty$
+exactly when $\specrad(\Omega_{\mathrm{mic}}) < 1$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Along an edge that does not end at $o_0$, the pair $(i, e)$ of the control
+state grows; so every closed walk visits $o_0$. A closed walk that starts
+at $(o_0, v)$ and visits $o_0$ $e$ times is a sequence of $e$ complete
+macros, from $v$ back to $v$, and its weight is that of the word of their
+rules; conversely, every closed walk of macros gives one such walk, the
+operations being partial maps. By Lemma~\ref{dec:rotation},
+$c(\Omega_{\mathrm{mic}}) = \sum_{e \ge 1} \trace(\Omega_{K_1}^e)/e =
+c(\Omega_{K_1})$. The rest follows from Lemmas~\ref{dec:compiler}
+and~\ref{dec:transfer} and \PaperIII, Lemma ``Nonnegative matrices''.
+\end{proof}
+
+\begin{proposition}\label{dec:exist-one}
+$\prob{Exist}_1$ is in $\cc{P}$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For a vertex $v$ of the stack tree, write $o \rightsquigarrow_v o'$ when a walk
+of the micro graph goes from $(o, v)$ to $(o', v)$ through vertices whose
+stacks lie in the subtree of $v$; and write $o \to_v o'$ when there is an
+edge from $(o, v)$ to $(o', v)$, or a child $v_1$ of $v$ with edges from
+$(o, v)$ to some $(o_1, v_1)$ and from some $(o_2, v_1)$ to $(o', v)$ and
+$o_1 \rightsquigarrow_{v_1} o_2$. Cutting a walk at its visits to $v$ shows that
+$\rightsquigarrow_v$ is the reflexive and transitive closure of $\to_v$. Both
+depend only on the shape of $v$, by the isomorphism above. Compute them for
+the shapes with $h$ frames, then with $h - 1$ frames, and so on, then for
+the bases and for $\varepsilon$: each step is a transitive closure on the
+control states, and there are polynomially many control states and
+shapes. A closed walk exists exactly when $o \to_v^+ o$ for some $v$ and
+$o$: cut the walk at its visits to its vertex nearest to $\varepsilon$. By
+Lemma~\ref{dec:micro}, this decides $\prob{Exist}_1$ in polynomial time.
+\end{proof}
+
+\subsubsection{Pivots and the sign filter}
+
+\begin{proof}[Proof of Lemma~\ref{dec:pivots}]
+We show that one step of the elimination keeps two properties, and then
+factor the matrix. Let $\Xi := 1 - \Omega$; its entries off the diagonal
+are not positive.
+
+\emph{Step 1 (one step).} Let $\Xi$ be a square matrix whose entries off
+the diagonal are not positive, with $\Xi(1, 1) > 0$, and let $\Xi'$ be its
+Schur complement, with the entries $\Xi(i, j) - \Xi(i, 1)\Xi(1,
+j)/\Xi(1, 1)$ for $i, j \ne 1$. As $\Xi(i, 1)\Xi(1, j) \ge 0$, the entries
+of $\Xi'$ off the diagonal are not positive either. If moreover $\Xi\psi >
+0$ for a vector $\psi > 0$, entry by entry, then for the vector $\psi'$ of
+the entries $\psi(i)$, $i \ne 1$,
+\begin{leftdisplay}
+(\Xi'\psi')(i) = (\Xi\psi)(i) - \frac{\Xi(i, 1)}{\Xi(1, 1)}(\Xi\psi)(1)
+  \ge (\Xi\psi)(i) > 0.
+\end{leftdisplay}
+And $\Xi\psi > 0$ with $\psi > 0$ already forces $\Xi(1, 1) > 0$, since
+$\Xi(1, 1)\psi(1) \ge (\Xi\psi)(1)$.
+
+\emph{Step 2 (if $\specrad(\Omega) < 1$).} An order of the indices is a
+permutation of the rows and the columns, which keeps $\Omega$ nonnegative
+and keeps its spectral radius; so take the given order. The vector $\psi
+:= \sum_{n \ge 0} \Omega^n \mathbf 1$ has $\psi \ge \mathbf 1$ and $\Xi\psi
+= \mathbf 1$. By Step~1 and induction, every pivot is positive.
+
+\emph{Step 3 (if every pivot is positive).} The elimination writes $\Xi =
+LU$, with $L$ lower triangular with ones on the diagonal and $U$ upper
+triangular with the pivots on the diagonal. The entries of $L$ below the
+diagonal are the multipliers $\Xi(i, 1)/\Xi(1, 1)$ of the successive Schur
+complements, and the entries of $U$ above it are their first rows; by
+Step~1, which needs only positive pivots for the sign pattern, all these
+entries are not positive. So $L = 1 - N$ and $U = U_0(1 - N')$, with
+$U_0$ the diagonal matrix of the pivots and $N$ and $N'$ nonnegative and
+nilpotent. Hence $L^{-1} = \sum_{e} N^e$ and $U^{-1} = \sum_{e} N'^e
+U_0^{-1}$ are nonnegative, and so is $\Xi^{-1} = U^{-1}L^{-1}$. An
+invertible matrix has no row of zeros, so $\psi := \Xi^{-1}\mathbf 1 > 0$,
+and $\Omega\psi = \psi - \mathbf 1 < \psi$; so $\specrad(\Omega) < 1$ by
+\PaperIII, Lemma ``Nonnegative matrices''.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:posslp}]
+We run the elimination of Lemma~\ref{dec:pivots} on the micro graph, shape
+by shape, and write its pivot tests as straight-line programs.
+
+\emph{Step 1 (blocks).} Order the vertices of the micro graph so that, for
+every vertex $v$ of the stack tree, the vertices at the subtrees of its
+children come before the control states at $v$, in an order that depends
+only on shapes. Elimination of the first indices of a matrix meets the
+pivots of elimination on its leading block, and leaves the Schur
+complement on the other indices. The vertices strictly below $v$ are
+joined to the rest only through $v$; so when they have been eliminated,
+the block of the remaining matrix at the control states of $v$ is
+\begin{leftdisplay}
+J_v = \Xi_{vv} - \sum_{v_1} \Xi_{v v_1} J_{v_1}^{-1} \Xi_{v_1 v},
+\end{leftdisplay}
+summed over the children $v_1$ of $v$, where $\Xi := 1 -
+\Omega_{\mathrm{mic}}$ and $\Xi_{v v_1}$ is its block at the control states
+of $v$ and of $v_1$; and eliminating the control states of $v$ meets the
+pivots of elimination on $J_v$. By induction, $J_v$ depends only on the
+shape of $v$, and the pivots of the whole elimination are those of the
+blocks $J_v$, one for each shape and one for $\varepsilon$. By
+Lemmas~\ref{dec:pivots} and~\ref{dec:micro}, $\mval < \infty$ exactly
+when all of them are positive.
+
+\emph{Step 2 (straight-line programs).} Compute the blocks shape by shape,
+from $h$ frames down to $\varepsilon$, with $J_{v_1}^{-1}$ by
+Gauss--Jordan elimination, which meets the pivots of $J_{v_1}$. Write every
+number as a pair $(\eta, \eta')$ of integers with the value $\eta/\eta'$,
+each given by a straight-line program: a weight from its binary digits, and
+\begin{leftdisplay}
+\frac{\eta_1}{\eta'_1} \pm \frac{\eta_2}{\eta'_2} = \frac{\eta_1\eta'_2
+  \pm \eta_2\eta'_1}{\eta'_1\eta'_2}, \qquad
+\frac{\eta_1}{\eta'_1} \cdot \frac{\eta_2}{\eta'_2} =
+  \frac{\eta_1\eta_2}{\eta'_1\eta'_2}, \qquad
+\frac{\eta_1}{\eta'_1} \Big/ \frac{\eta_2}{\eta'_2} =
+  \frac{\eta_1\eta'_2}{\eta'_1\eta_2},
+\end{leftdisplay}
+where the quotient is used only to divide by a pivot. The test of a pivot
+$\eta/\eta'$ is the integer $\eta\eta'$. Each shape costs polynomially
+many operations, so the programs have polynomial size. If every pivot is
+positive, so is every test. Otherwise, at the first pivot that is not
+positive, every division before it was by a positive pivot, so its
+denominator $\eta'$ is not $0$, and its test $\eta\eta' \le 0$ fails. So
+$\mval < \infty$ exactly when every test is positive, and
+Lemma~\ref{dec:sign-filter} turns the tests into one instance of
+$\cc{PosSLP}$, in polynomial time.
+
+\emph{Step 3 ($\prob{GoI}_1$).} First decide in polynomial time whether
+$\mval > 0$, by Fact~\ref{dec:reductions}(2) and
+Proposition~\ref{dec:exist-one}; if not, output a straight-line program
+for $0$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{dec:sign-filter}]
+We move every value towards $\pm 1$ without changing its sign, and then
+compare a sum with $n - 1$. If $n = 0$, output a program for $1$.
+Otherwise let every given program have at most $d$ operations. Each
+operation at most squares or doubles the largest absolute value so far,
+so $|\eta_j| \le 2^{2^d}$, and $\xi_j := 2\eta_j - 1$ is an odd integer
+with $1 \le |\xi_j| \le \Lambda_{d+1}$, where $\Lambda_i := 2^{2^i}$; and
+$\eta_j > 0$ exactly when $\xi_j > 0$. For $i \ge 1$ let
+\begin{leftdisplay}
+\varphi_i(\xi) := \frac12 \Bigl(\frac{\xi}{\Lambda_{i-1}} +
+  \frac{\Lambda_{i-1}}{\xi}\Bigr), \qquad
+\varphi_0(\xi) := \frac12 \Bigl(\xi + \frac1\xi\Bigr).
+\end{leftdisplay}
+Each $\varphi_i$ is odd and keeps the sign. For $i \ge 1$ it maps $[1,
+\Lambda_i]$ into $[1, \Lambda_{i-1}]$: its values there are at least $1$,
+by the inequality of the arithmetic and geometric means, and, since it is
+convex on $(0, \infty)$ and $\Lambda_i = \Lambda_{i-1}^2$, at most its
+common value $(\Lambda_{i-1} + 1/\Lambda_{i-1})/2 \le \Lambda_{i-1}$ at the
+two ends. And $\varphi_0(1 + \epsilon) = 1 + \epsilon^2/(2(1 + \epsilon))
+\le 1 + \epsilon/2$ for $\epsilon \ge 0$. So applying $\varphi_{d+1},
+\varphi_d, \dots, \varphi_1$, and then $\lceil \log_2(4n) \rceil$ times
+$\varphi_0$, to $\xi_j$ gives a number $\bar\xi_j$ with the sign of
+$\eta_j$ and $1 \le |\bar\xi_j| \le 1 + 1/(4n)$. If every $\eta_j > 0$,
+then $\sum_j \bar\xi_j \ge n > n - 1$; otherwise $\sum_j \bar\xi_j \le (n
+- 1)(1 + 1/(4n)) - 1 < n - 1$.
+
+In integers, $\varphi_i(\zeta/\zeta') = (\zeta^2 +
+\Lambda_{i-1}^2\zeta'^2)/(2\Lambda_{i-1}\zeta\zeta')$ for $i \ge 1$, and
+$\varphi_0(\zeta/\zeta') = (\zeta^2 + \zeta'^2)/(2\zeta\zeta')$; starting
+from $(\xi_j, 1)$, neither integer is ever $0$. With $\Lambda_{i-1}$
+computed by $i - 1$ squarings of $2$, this gives straight-line programs of
+polynomial size for integers $\zeta_j$ and $\zeta'_j$ with $\bar\xi_j =
+\zeta_j/\zeta'_j$. Finally the integer
+\begin{leftdisplay}
+\eta := \Bigl(\sum_j \zeta_j \prod_{j' \ne j} \zeta'_{j'} - (n - 1)
+  \prod_{j'} \zeta'_{j'}\Bigr) \prod_{j'} \zeta'_{j'}
+\end{leftdisplay}
+has the sign of $\sum_j \bar\xi_j - (n - 1)$, and a program of polynomial
+size.
+\end{proof}
+
+\subsubsection{Circuits as rules}
+
+A \emph{circuit} is a list of gates $1, \dots, d$: gate $i$ is a constant,
+a nonnegative rational number, or the sum, the average or the product of
+two gates $i', i'' < i$. Its value $\decval(i)$ is computed in the evident
+way, and gate $d$ is its output. The \emph{level} of a gate is
+$\declev(i) := 0$ for a constant, $\max(\declev(i'), \declev(i''))$ for a
+sum or an average, and $\max(1 + \declev(i'), \declev(i''))$ for a
+product; so $\declev(i) \le i - 1$. Write $\langle t \rangle_j := (\sy n_j,
+\decpad^{d-j}(t))$, a stack of height $j$ as in
+Example~\ref{dec:ex-doubling}.
+
+\begin{lemma}\label{dec:gates}
+Let a circuit have $d$ gates. Take the following rules, for $1 \le j \le d$
+and every gate $i$, with the weight $1$ for a product, a sum and the
+reset, $1/2$ for an average, $c$ for a constant $c > 0$, and no rule for a
+constant $0$:
+\begin{leftdisplay}
+&\text{product, for } j < d: &&
+  [\sy a^-(\langle (\sy g_i, y) \rangle_j),\
+  \sy a^+(\langle (\sy g_{i'}, \sy g_{i''}, y) \rangle_{j+1})],\\
+&\text{sum and average:} &&
+  [\sy a^-(\langle (\sy g_i, y) \rangle_j),\
+  \sy a^+(\langle (\sy g_{i'}, y) \rangle_j)] \text{ and }
+  [\sy a^-(\langle (\sy g_i, y) \rangle_j),\
+  \sy a^+(\langle (\sy g_{i''}, y) \rangle_j)],\\
+&\text{constant:} &&
+  [\sy a^-(\langle (\sy g_i, y) \rangle_j),\
+  \sy a^+(\langle y \rangle_{j-1})],\\
+&\text{reset:} &&
+  [\sy a^-(\langle \nil \rangle_0),\
+  \sy a^+(\langle (\sy g_d, \nil) \rangle_1)].
+\end{leftdisplay}
+They are balanced, of rank at most $1$, keep the size of a term, and are
+computed in logarithmic space. Every solvable cyclic word contains the
+reset, and $\bar w = \decval(d)$ in Lemma~\ref{dec:excursion}.
+\end{lemma}
+% status: by hand, proof in the paper
+% checked by computation: check_cr48_bounds.py at 8dba450b
+
+\begin{proof}
+\emph{Step 1 (balance and size).} Both sides of a rule at the height $j$
+have $2(d - j) + 5$ nodes and the variable at the depth $d - j + 2$, as in
+Example~\ref{dec:ex-doubling}; the reset has $2d + 3$ nodes on each side.
+
+\emph{Step 2 (every cycle crosses the reset).} Give a term $\langle t
+\rangle_j$ the potential $\sum 3^i$ over the leading entries $\sy g_i$ of
+$t$, at most $j$ of them, up to the first entry that is not a gate symbol.
+A product replaces $3^i$ by $3^{i'} + 3^{i''} < 3^i$, a sum or an average
+replaces it by a smaller power of $3$, and a constant removes it. So every
+rule but the reset lowers the potential, and every closed walk uses the
+reset.
+
+\emph{Step 3 (evaluation).} For a gate $i$, a height $j$ with $j +
+\declev(i) \le d$ and a ground term $s$, an \emph{evaluation} of $i$ is a
+word of rules that rewrites $\langle (\sy g_i, s) \rangle_j$ to $\langle s
+\rangle_{j-1}$ through terms of height at least $j$, that is, with a
+symbol $\sy n_{j'}$, $j' \ge j$, at the root. We show by induction on $i$
+that the evaluations of $i$ have the total weight $\decval(i)$, whatever
+$s$ is. A constant $c > 0$ has one evaluation, its rule; a constant $0$ has
+none. A sum or an average begins with one of its two rules and continues
+with an evaluation of $i'$ or of $i''$ at the same height, as $j +
+\declev(i') \le j + \declev(i) \le d$; this gives $\decval(i') +
+\decval(i'')$, or their average. A product has $j + 1 \le j + \declev(i)
+\le d$, so its rule exists. After it the walk stays at heights at least $j
++ 1$ until it first returns to the height $j$, at the term $\langle (\sy
+g_{i''}, s) \rangle_j$, since no rule touches the entries below the top.
+So an evaluation of $i$ is its rule, an evaluation of $i'$ at the height
+$j + 1$ over $(\sy g_{i''}, s)$, and an evaluation of $i''$ at the height
+$j$, chosen freely; as $(j + 1) + \declev(i') \le j + \declev(i)$ and $j +
+\declev(i'') \le j + \declev(i)$, they weigh $\decval(i')\decval(i'')$ in
+total.
+
+\emph{Step 4.} After the reset the walk is at $\langle (\sy g_d, \nil)
+\rangle_1$, and $1 + \declev(d) \le d$. The words without the reset that
+return to $\langle \nil \rangle_0$ are the evaluations of $d$ at the height
+$1$ over $\nil$, since the entries below the top stay $\nil$ and a term
+$\langle s \rangle_0$ is reached only at the end. So $\bar w =
+\decval(d)$.
+\end{proof}
+
+\begin{proposition}\label{dec:p-hard}
+$\prob{Exist}_1$ is $\cc{P}$-hard under logspace reductions.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+A monotone Boolean circuit has input gates, each true or false, and gates
+\emph{and} and \emph{or} with two inputs, wired without cycles. Its value
+problem is $\cc{P}$-complete under logspace reductions
+\cite[Thm~8.9.1]{Savage1998}, \cite[Thm~6.2.2]{GreenlawHooverRuzzo1995},
+\cite{Goldschlager1977}. Its gates need not come in an order in which
+every gate follows its inputs, but logarithmic space suffices to make them
+so. Let the circuit have $n$ gates, and make $n$ copies $(v, e)$, $0 \le e
+< n$, of every gate $v$: the copy $(v, e)$ of an input is that input; the
+copy $(v, 0)$ of another gate is false; and for $e \ge 1$ the copy $(v,
+e)$ applies the operation of $v$ to the copies $(\cdot, e - 1)$ of its
+inputs. By induction on $e$, the copy $(v, e)$ has the value of $v$ as
+soon as every path of gates into $v$ has at most $e$ gates besides $v$;
+so the copy $(v, n - 1)$ of the output has the value of the output. Listed
+by $e$, every gate follows its inputs. Now read true as the constant $1$,
+false as $0$, \emph{or} as a sum and \emph{and} as a product; the value is
+positive exactly when the circuit is true. The rules of
+Lemma~\ref{dec:gates} have positive weights, so they have a solvable
+cyclic word exactly when $\bar w > 0$, that is, when the circuit is true.
+All these maps are computed in logarithmic space, and such maps compose
+\cite[p.~351]{Savage1998}.
+\end{proof}
+
+\begin{proposition}\label{dec:posslp-hard}
+$\prob{Fin}_1$ and $\prob{GoI}_1$ are $\cc{PosSLP}$-hard under
+polynomial-time many-one reductions, already for weights in $\{1/2, 1\}$.
+\end{proposition}
+% status: by hand, proof in the paper
+% checked by computation: check_cr48_bounds.py at 8dba450b
+
+\begin{proof}
+We turn a straight-line program into a circuit of sums, averages and
+products whose value is less than $1$ exactly when the program computes a
+positive integer, and compile it by Lemma~\ref{dec:gates}.
+
+\emph{Step 1 (signs).} Let the program have the lines $1, \dots, d$; line
+$j$ is $0$, $1$, or $\eta_{j'} + \eta_{j''}$, $\eta_{j'} - \eta_{j''}$ or
+$\eta_{j'}\eta_{j''}$ for $j', j'' < j$, its value is $\eta_j$, and the
+program computes $\eta_d$. Define nonnegative integers $\eta_j^+$ and
+$\eta_j^-$ with $\eta_j = \eta_j^+ - \eta_j^-$: $(0, 0)$ and $(1, 0)$ for
+the constants, $(\eta_{j'}^+ + \eta_{j''}^+, \eta_{j'}^- + \eta_{j''}^-)$
+for a sum, $(\eta_{j'}^+ + \eta_{j''}^-, \eta_{j'}^- + \eta_{j''}^+)$ for a
+difference, and $(\eta_{j'}^+\eta_{j''}^+ + \eta_{j'}^-\eta_{j''}^-,
+\eta_{j'}^+\eta_{j''}^- + \eta_{j'}^-\eta_{j''}^+)$ for a product. By
+induction, $\eta_j^\pm \le 2^{2^j - 1}$.
+
+\emph{Step 2 (normalisation).} Put $\lambda_e := 2^{-(2^{e+1} - 1)}$, so
+that $\lambda_0 = 1/2$ and $\lambda_e = \lambda_{e-1}^2/2$, and
+$\tilde\eta^\pm_{j,e} := \lambda_e\eta_j^\pm$ for $1 \le j \le e \le d$.
+These numbers lie in $[0, 1/2]$, since $\lambda_e 2^{2^j - 1} \le
+2^{-2^e}$. For $e \ge 2$ they satisfy, with $\operatorname{avg}(\xi,
+\xi') := (\xi + \xi')/2$:
+\begin{itemize}
+\item for $j < e$, $\tilde\eta^\pm_{j,e} = \lambda_{e-1}
+  \operatorname{avg}(\tilde\eta^\pm_{j,e-1}, 0)$;
+\item for $j = e$ and a sum, $\tilde\eta^\pm_{j,e} = \lambda_{e-1}
+  \operatorname{avg}(\tilde\eta^\pm_{j',e-1}, \tilde\eta^\pm_{j'',e-1})$,
+  and the same with the signs of $j''$ exchanged for a difference;
+\item for $j = e$ and a product, $\tilde\eta^+_{j,e} =
+  \operatorname{avg}(\tilde\eta^+_{j',e-1}\tilde\eta^+_{j'',e-1},
+  \tilde\eta^-_{j',e-1}\tilde\eta^-_{j'',e-1})$, and the same with the
+  signs of $j''$ exchanged for $\tilde\eta^-_{j,e}$;
+\item for $j = e$ and a constant $c$, $\tilde\eta^+_{j,e} = \lambda_e c$
+  and $\tilde\eta^-_{j,e} = 0$.
+\end{itemize}
+With $\lambda_0 = 1/2$ and $\lambda_e = \operatorname{avg}(\lambda_{e-1}
+\lambda_{e-1}, 0)$, this is a circuit of averages and products, with the
+constants $0$, $1/2$ and $1$, that computes every $\tilde\eta^\pm_{j,e}$.
+
+\emph{Step 3 (complements).} For every gate of this circuit, with a value
+$\xi$, add a gate with the value $1 - \xi$: for a constant $c$ the
+constant $1 - c$, and
+\begin{leftdisplay}
+1 - \operatorname{avg}(\xi, \xi') = \operatorname{avg}(1 - \xi, 1 - \xi'),
+  \qquad 1 - \xi\xi' = (1 - \xi) + \xi(1 - \xi').
+\end{leftdisplay}
+Add an output gate $\bar w := (1 - \tilde\eta^+_{d,d}) +
+\tilde\eta^-_{d,d}$. Then $1/2 \le \bar w \le 3/2$, and $\bar w < 1$
+exactly when $\eta_d^+ > \eta_d^-$, that is, when $\eta_d > 0$.
+
+\emph{Step 4.} The circuit has $O(d^2)$ gates, each after its inputs, and
+is computed in polynomial time. The rules of Lemma~\ref{dec:gates} for it
+have the weights $1/2$ and $1$, and $\mval = -\log(1 - \bar w)$ or
+$\infty$; so $\mval < \infty$ exactly when $\eta_d > 0$. As $\bar w \ge
+1/2$, $\mval > 0$, so the same programme answers $\prob{GoI}_1$.
+\end{proof}
+
+\subsubsection{Two variables}
+
+\begin{proposition}\label{dec:two-stack}
+$\prob{Exist}_2$ is $\cc{PSPACE}$-hard under polynomial-time reductions,
+already for deterministic programmes whose rules keep the size of a term.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We compile a machine with polynomial space and a clock, and show that
+every cycle passes through its initial configuration.
+
+\emph{The machine.} Let a problem in $\cc{PSPACE}$ be decided by a
+deterministic Turing machine with one tape, with a finite set $\Theta$ of
+states, among them an initial state $\vartheta_0$ and two halting states
+$\vartheta_{\mathrm{acc}}$ and $\vartheta_{\mathrm{rej}}$, a finite set
+$\Sigma$ of letters, among them the blank $\mdlgwhtsquare$, and a
+transition function $\delta$ with the moves $-1$, $0$ and $+1$. On an
+input $\omega$ it halts, with its head starting on the cell $1$ and never
+leaving the cells $1, \dots, L_0$, for a polynomial $L_0 > |\omega|$. Let
+$L_1$ be the least number with $2^{L_1} > |\Theta| L_0 |\Sigma|^{L_0}$,
+and $L := L_0 + L_1$.
+
+\emph{The records.} At the cut $j$, $0 \le j \le L$, write $\langle
+\sy{tag} \mid t \mid t' \rangle^j := (\sy{tag}, \decpad^{L-j}(t),
+\decpad^j(t'))$, for a symbol $\sy{tag}$. The cells $1, \dots, j$ are the
+first $j$ entries of the list $t$, nearest first, and the cells $j + 1,
+\dots, L$ are the first $L - j$ entries of $t'$. The cells $1, \dots, L_0$
+hold the tape, and the cells $L_0 + 1, \dots, L$ a binary clock, with the
+digits $\sy 0$ and $\sy 1$, least significant first. The head on the cell
+$\iota$ goes with the cut $\iota - 1$, so that it reads the first entry
+of $t'$. The rules are of three kinds, for symbols $\sy{tag}$ and
+$\sy{tag}'$ and letters or digits $c$ and $c'$: a move to the right at a
+cut $j < L$, a move to the left at a cut $j > 0$, and a write at a cut $j
+< L$,
+\begin{leftdisplay}
+&\langle \sy{tag} \mid y \mid (c, y') \rangle^j \to
+  \langle \sy{tag}' \mid (c', y) \mid y' \rangle^{j+1}, \qquad
+\langle \sy{tag} \mid (c, y) \mid y' \rangle^j \to
+  \langle \sy{tag}' \mid y \mid (c', y') \rangle^{j-1},\\
+&\langle \sy{tag} \mid y \mid (c, y') \rangle^j \to
+  \langle \sy{tag}' \mid y \mid (c', y') \rangle^j,
+\end{leftdisplay}
+where $s \to s'$ stands for the rule $[\sy a^-(s), \sy a^+(s')]$. Each is
+balanced, of rank $2$, and has $2L + 7$ nodes on each side. A move carries
+one cell across the cut and rewrites it from $c$ to $c'$; a \emph{scan} is
+a sequence of moves in one direction that rewrite each cell as itself,
+with one rule for each letter or digit.
+
+\emph{The phases.} The tags record the phase, the cut and the following
+data.
+\begin{itemize}
+\item At $\sy{disp}_{\vartheta, \iota}$, at the cut $\iota - 1$, with
+  $\vartheta$ not halting: scan to the right up to the cut $L_0$. Then
+  increment the clock: at a cut $j \ge L_0$, a move to the right rewrites
+  a digit $\sy 1$ as $\sy 0$, and a write rewrites a digit $\sy 0$ as $\sy
+  1$. Then scan to the left back to the cut $\iota - 1$. Then, if
+  $\delta(\vartheta, c) = (\vartheta', c', m)$ for the letter $c$ under
+  the head, rewrite $c$ as $c'$ by a write, followed for $m = \pm 1$ by a
+  move in that direction that rewrites the cell it carries as itself, and
+  go to $\sy{disp}_{\vartheta', \iota + m}$.
+\item At $\sy{disp}_{\vartheta_{\mathrm{acc}}, \iota}$, the \emph{reset}:
+  scan to the left to the cut $0$; move to the right up to the cut $L$,
+  rewriting every letter or digit as the initial content of its cell,
+  which is $\omega$, then blanks, then digits $\sy 0$; scan to the left to
+  the cut $0$; and go to $\sy{disp}_{\vartheta_0, 1}$.
+\item At $\sy{disp}_{\vartheta_{\mathrm{rej}}, \iota}$ there is no rule.
+\end{itemize}
+There are polynomially many tags, and the rules are computed in polynomial
+time. At each tag the rules read different letters or digits, so the
+programme is deterministic.
+
+\emph{Step 1 (cells and clock).} Read the cells of any record from its two
+lists as above; a cell is missing when its list is too short. A rule keeps
+every cell but the one it rewrites, and keeps the order of the cells. Let
+$\decclk$ be the sum of $2^e$ over the clock cells $L_0 + 1 + e$ that hold
+$\sy 1$.
+
+\emph{Step 2 (every closed walk meets a dispatch).} Between two
+dispatches, and within the reset, the phases come in a fixed order, and
+each moves the cut in one direction; so the tags other than the
+dispatches carry no cycle.
+
+\emph{Step 3 (the clock rises).} Let a walk go from
+$\sy{disp}_{\vartheta, \iota}$, with $\vartheta$ not halting, to the next
+dispatch. The scans keep every cell; the increment rewrites digits $\sy 1$
+at the clock cells $L_0 + 1, \dots, L_0 + e$ as $\sy 0$ and a digit $\sy
+0$ at the cell $L_0 + e + 1$ as $\sy 1$, for some $e < L_1$, since no rule
+moves on from the cut $L$; and the step of the machine rewrites a tape
+cell. So $\decclk$ rises by $2^e - (2^e - 1) = 1$. As $\decclk <
+2^{L_1}$, a closed walk does not consist of such segments alone; by
+Step~2, it passes through an accepting dispatch and the whole reset that
+follows it.
+
+\emph{Step 4 (the reset).} A reset that completes reads all the $L$ cells
+and leaves, at $\sy{disp}_{\vartheta_0, 1}$, a record that holds the
+initial configuration on $\omega$ and the clock $0$. Only the rests of the
+two lists, beyond the $L$ cells, are not determined, and no rule reads
+them.
+
+\emph{Step 5 (simulation).} From such a record the walk is forced, and by
+induction the record at its $e$-th dispatch holds the configuration of the
+machine after $e$ steps, with the clock $e$. If the machine rejects
+$\omega$, the walk stops. If it accepts, it does so in fewer than
+$|\Theta| L_0 |\Sigma|^{L_0} < 2^{L_1}$ steps, since a halting
+deterministic run repeats no configuration; so the clock does not
+overflow, and the reset returns the walk to the initial record.
+
+So if the machine accepts $\omega$, the walk from the initial record with
+the rests $\nil$ is closed. Conversely, by Steps~3 and~4 a closed walk
+passes through a record of the initial configuration; from there it is
+forced, and by Step~3 it must reach an accepting dispatch again to close
+up; so the machine accepts $\omega$.
+\end{proof}
+
+\subsubsection{Three variables}
+
+\begin{proposition}\label{dec:zipper}
+$\prob{Exist}_3$ is $\cc{EXPSPACE}$-hard under polynomial-time
+reductions, already for deterministic programmes whose rules keep the size
+of a term.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+We compile a machine with exponential space into navigation in a tree,
+and follow the proof of Proposition~\ref{dec:two-stack}, with addresses
+in the place of cuts.
+
+\emph{The machine.} Let a problem in $\cc{EXPSPACE}$ be decided by a
+machine as in the proof of Proposition~\ref{dec:two-stack} that, on an
+input $\omega$, uses only the cells $1, \dots, 2^{D-1}$, for an integer $D
+\ge 2$ polynomial in $|\omega|$ with $2^{D-1} > |\omega|$. Put $\kappa :=
+2|\Sigma||\Theta|$, so that $\kappa^{2^{D-1}} > |\Theta| 2^{D-1}
+|\Sigma|^{2^{D-1}}$.
+
+\emph{The records.} At the depth $i$, $0 \le i \le D$, write $\langle
+\sy{tag} \mid t \mid t' \rangle_i := (\sy{tag}, \decbal_i,
+\decpad^{2D+i}(t), \decpad^{2D-2i}(t'))$, with the \emph{focus} $t$ and
+the \emph{context} $t'$. The ballast $\decbal_i$ is a fixed ground binary
+tree with $1 + 3D^2 - D - 3i^2 + i$ nodes, a number that is odd, at least
+$1$, and smaller by $6i + 2$ at the depth $i + 1$. A \emph{frame} made at
+the depth $i$ is a term $(\sy{left}, t_1, \decpad^{3i+1}(t_2))$ or
+$(\sy{right}, t_1, \decpad^{3i+1}(t_2))$, with the older context $t_1$ and
+the sibling $t_2$. The rules are a descent to the left or to the right at
+a depth $i < D$, the inverse ascents with other tags, a write at the depth
+$D$, a change of tag, and a test of the context at the root:
+\begin{leftdisplay}
+&\langle \sy{tag} \mid (y, y') \mid y_1 \rangle_i \to
+  \langle \sy{tag}' \mid y \mid (\sy{left}, y_1, \decpad^{3i+1}(y'))
+  \rangle_{i+1},\\
+&\langle \sy{tag} \mid (y, y') \mid y_1 \rangle_i \to
+  \langle \sy{tag}' \mid y' \mid (\sy{right}, y_1, \decpad^{3i+1}(y))
+  \rangle_{i+1},\\
+&\langle \sy{tag} \mid c \mid y_1 \rangle_D \to
+  \langle \sy{tag}' \mid c' \mid y_1 \rangle_D, \qquad
+\langle \sy{tag} \mid y \mid y_1 \rangle_i \to
+  \langle \sy{tag}' \mid y \mid y_1 \rangle_i, \qquad
+\langle \sy{tag} \mid y \mid \sy{end} \rangle_0 \to
+  \langle \sy{tag}' \mid y \mid \sy{end} \rangle_0.
+\end{leftdisplay}
+In a descent the variables $y$ and $y'$ stay at the depth $2D + i + 4$ and
+$y_1$ at the depth $2D - 2i + 3$, and the explicit part grows by $6i + 2$
+nodes, which the ballast gives back; so every rule is balanced, of rank at
+most $3$, keeps the size of a term, and has $O(D^2)$ nodes.
+
+\emph{Navigation.} The memory is the focus at the root: a full binary tree
+of height $D$, whose left subtree, the \emph{tape}, and right subtree, the
+\emph{clock}, are its two \emph{regions}, of $2^{D-1}$ leaves each. A
+leaf of a region has the \emph{address} whose binary digits, most
+significant first, are $0$ for left and $1$ for right along its path below
+the root of the region. The tape holds letters, one of them marked for the
+head, and the clock holds digits $0, \dots, \kappa - 1$, least significant
+at the address $0$; all of them are symbols. The macros below are compiled
+into rules with tags of their own, indexed by the depth, so that their
+tags carry no cycle.
+\begin{itemize}
+\item $\mathrm{first}$ into a region: test the context $\sy{end}$ at the
+  root, descend into the region, and descend to the left down to the depth
+  $D$.
+\item $\mathrm{next}$: ascend through right frames made at depths $i \ge
+  1$; at the first left frame made at a depth $i \ge 1$, ascend through it,
+  descend to the right, and descend to the left down to the depth $D$. If
+  there is no such left frame, $\mathrm{next}$ stops, except in the scans
+  of the reset, where it ascends to the root and tests the context
+  $\sy{end}$.
+\item $\mathrm{prev}$: the same with left and right exchanged.
+\item $\mathrm{return}$: ascend to the root through frames of either kind,
+  and test the context $\sy{end}$.
+\end{itemize}
+
+\emph{The phases.} At $\sy{disp}_\vartheta$, at the root:
+\begin{itemize}
+\item for $\vartheta$ not halting, increment the clock: $\mathrm{first}$
+  into the clock; at a leaf that holds $\kappa - 1$, write $0$ and
+  $\mathrm{next}$; at a leaf that holds a digit $e < \kappa - 1$, write $e +
+  1$ and $\mathrm{return}$. Then make the step: $\mathrm{first}$ into the
+  tape; at a leaf with an unmarked letter, $\mathrm{next}$; at the leaf
+  with the marked letter $c$, if $\delta(\vartheta, c) = (\vartheta', c',
+  m)$, write $c'$, marked if $m = 0$; for $m = \pm 1$, $\mathrm{next}$ or
+  $\mathrm{prev}$, and mark the unmarked letter found there; then
+  $\mathrm{return}$ to $\sy{disp}_{\vartheta'}$;
+\item for $\vartheta_{\mathrm{acc}}$, the \emph{reset}: $\mathrm{first}$
+  into the tape; at the leaf with the address $e$, write the initial
+  content of the cell $e + 1$ over any letter, marked or not, and
+  $\mathrm{next}$, counting $e$ in the tags up to $|\omega|$; after the
+  last leaf, the same scan of the clock, writing $0$ over any digit; then
+  $\sy{disp}_{\vartheta_0}$;
+\item for $\vartheta_{\mathrm{rej}}$, no rule.
+\end{itemize}
+The initial content is the input with its first letter marked, or a
+marked blank if the input is empty, followed by blanks. There are
+polynomially many rules, computed in polynomial time, and at each tag they
+read different markers or symbols; so the programme is deterministic.
+
+\emph{Step 1 (addresses).} For a record at the depth $D$, read its context
+from the top: it is \emph{valid} at the depth $i$ when it has the form of a
+frame made at the depth $i$, and then the older context is read at the
+depth $i - 1$. Let $\decadr$ be the sum of $2^{D-1-i}$ over the right
+frames made at the depths $i = D - 1, D - 2, \dots, 1$ that are read
+before the first that is not valid; so $0 \le \decadr < 2^{D-1}$. A
+$\mathrm{next}$ that succeeds within its region raises $\decadr$ by
+exactly $1$, whatever the context: it removes $j$ right frames made at the
+depths $D - 1, \dots, D - j$ and a left frame made at the depth $D - j -
+1 \ge 1$, all valid, since the ascents matched them, and puts back a right
+frame at the depth $D - j - 1$ and left frames at the depths $D - j,
+\dots, D - 1$; the older context is unchanged, at the same depths, and is
+read in the same way. The removed frames contribute $2^j - 1$ and the new
+ones $2^j$. A write keeps the context.
+
+\emph{Step 2 (every closed walk meets a dispatch).} With the dispatches
+removed, the phases come in a fixed order, except for three loops: the
+carry of the increment, the skip of the step, and the scans of the reset.
+Each goes round by a write and a $\mathrm{next}$ within its region, so by
+Step~1 it raises $\decadr$ by $1$ and cannot close up. So every closed walk
+passes through a dispatch.
+
+\emph{Step 3 (the clock rises).} At a dispatch, let $\decclk$ be the sum
+of $d_e\kappa^e$ over the addresses $e$ of the clock, where $d_e$ is the
+digit at the end of the path to $e$ from the root, and $0$ if the path is
+missing or ends at no digit. A segment from $\sy{disp}_\vartheta$, with
+$\vartheta$ not halting, begins with $\mathrm{first}$, which tests the
+context $\sy{end}$. From there every context is valid, every ascent puts
+back together what a descent took apart, and $\mathrm{next}$ goes from the
+address $e$ to the address $e + 1$. So the increment writes $0$ over the
+digits $\kappa - 1$ at the addresses $0, \dots, e - 1$ and $d + 1$ over a
+digit $d < \kappa - 1$ at the address $e$; it cannot pass the last leaf,
+where $\mathrm{next}$ has no exit. So $\decclk$ rises by $\kappa^e -
+(\kappa - 1)\sum_{e' < e}\kappa^{e'} = 1$. The step changes only the tape:
+the clock waits in the sibling of the frame made at the root. As $\decclk
+< \kappa^{2^{D-1}}$, every closed walk passes through an accepting dispatch
+and the whole reset that follows it.
+
+\emph{Step 4 (the reset).} A scan of the reset starts at the root with the
+context $\sy{end}$ and visits the addresses $0, 1, \dots, 2^{D-1} - 1$ of
+its region in order, leaving the region only after the last; each visit
+writes over a symbol. So when the reset completes, both regions are full
+binary trees of height $D - 1$, the tape holds the initial content with
+the head on the cell $1$, the clock holds $0$, and the walk is at
+$\sy{disp}_{\vartheta_0}$ with the context $\sy{end}$: at the initial
+record, which is now determined entirely.
+
+\emph{Step 5 (simulation).} From the initial record the walk is forced,
+and by induction the record at its $e$-th dispatch holds the configuration
+of the machine after $e$ steps, with one marked cell, and the clock $e$.
+An accepting run has fewer than $|\Theta| 2^{D-1} |\Sigma|^{2^{D-1}} <
+\kappa^{2^{D-1}}$ steps. As in the proof of
+Proposition~\ref{dec:two-stack}, a closed walk exists exactly when the
+machine accepts $\omega$.
+\end{proof}
+
+\subsubsection{The table and the rank}
+
+\begin{proof}[Proof of Theorem~\ref{thm:table}]
+Rank $0$ is Proposition~\ref{dec:rank-zero}. At rank $1$, $\prob{Exist}_1$
+is in $\cc{P}$ by Proposition~\ref{dec:exist-one} and $\cc{P}$-hard by
+Proposition~\ref{dec:p-hard}, and the bounds for $\prob{Fin}_1$ and
+$\prob{GoI}_1$ are Theorem~\ref{thm:posslp}, proved above and in
+Proposition~\ref{dec:posslp-hard}. At rank $2$, a solvable cyclic word
+reads a closed walk in $K_2$ (Lemma~\ref{lem:support}), which a
+nondeterministic machine guesses term by term in polynomial space, with a
+counter up to $|K_2|$; so $\prob{Exist}_2$ is in $\cc{PSPACE}$, by
+Savitch's theorem. Lemma~\ref{dec:transfer} on $K_2$ and
+Lemma~\ref{dec:succinct} put $\prob{Fin}_2$ in $\cc{PSPACE}$, and
+Fact~\ref{dec:reductions}(2) puts $\prob{GoI}_2$ there. For $k \ge 3$ and
+$k = \infty$, the same arguments run on the set $K$ of the proof of
+Fact~\ref{dec:nilpotent}, whose terms have at most $2^{h+1} - 1$ nodes,
+in exponential space. The lower bounds for $\prob{Exist}_2$ and
+$\prob{Exist}_3$ are Propositions~\ref{dec:two-stack}
+and~\ref{dec:zipper}, and they hold for every larger rank. As
+$\cc{PSPACE}$ and $\cc{EXPSPACE}$ are closed under complement,
+Fact~\ref{dec:reductions}(1) turns them into lower bounds for
+$\prob{Fin}_k$, with unit weights, and Fact~\ref{dec:reductions}(3) into
+lower bounds for $\prob{GoI}_k$; both keep determinism and the size of
+terms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank-complexity}]
+By the remarks after Definition~\ref{def:problems}, the question is
+whether a path from $\sy a^-$ to $\sy b^+$ has a residual with at least
+$j$ variables. A path is a sequence of flows $E_1, \dots, E_n$ of $P$, the
+first with its negative literal on $\sy a$ and the last with its positive
+literal on $\sy b$, each with its positive literal on the symbol of the
+negative literal of the next, whose instances, linked in this way, have a
+common unifier. Its residual is the principal product of its flows, and
+the principal products of $E_1, \dots, E_r$ are its \emph{prefix
+products} (Proposition~\ref{prop:paths-cycles}). They are balanced flows,
+no higher than the terms of $P$
+\cite[Lem.~14]{AubertBagnolPistoneSeiller2014}, of rank at most $1$ when
+$k \le 1$ and at most $2$ when $k \le 2$
+(Theorem~\ref{thm:composition-bound}). We bound them for the upper bounds
+and reuse the constructions above for the lower bounds.
+
+\emph{Step 1 (rank $0$).} At rank $0$ every residual is ground.
+
+\emph{Step 2 (rank $1$, upper bound).} Let $\star$ be a symbol that does
+not occur in $P$. If the residual $[\sy a^-(t), \sy b^+(t')]$ of a path
+has a variable, putting $\star$ for it gives a ground instance of the path
+with exactly one $\star$ in each term, since the variable occurs once in
+$t$ and balanced flows keep the number of occurrences of a variable along
+a path. Conversely, if a ground instance of a path has a $\star$ in its
+first term, the $\star$ comes from a variable of the residual, of which
+every ground instance is an instance. A ground term with exactly one
+$\star$ is a stack of frames down to $\star$, in one way only, and a flow
+of rank $1$ rewrites it as a macro of Section~\ref{sec:deciding} does,
+popping the frames of its input and pushing those of its output; a flow of
+rank $0$ has no $\star$. A frame whose sibling is not that of a frame of
+$P$ is never popped, and may be replaced by a frame with a fixed new
+sibling. So the paths with a variable in their residual are the runs of a
+pushdown system from the control $\sy a$, with any stack, to the control
+$\sy b$; its control states are the symbols of the literals and the
+intermediate states of the macros. The configurations from which a
+regular set of configurations is reachable form a regular set, computed
+in polynomial time \cite[Thm~2.1 and the remark after
+it]{BouajjaniEsparzaMaler1997}, and whether it meets the configurations
+with the control $\sy a$ is decided in polynomial time. For $j \ge 2$ the
+answer is no.
+
+\emph{Step 3 (ranks $2$ and more, upper bounds).} Guess a path flow by
+flow, keeping its last prefix product, and accept when it ends on $\sy b$
+with at least $j$ variables. A shortest path whose residual has $j$
+variables has no two prefix products that are equal up to the names of
+their variables, since the flows between them could be cut out; so a
+counter up to the number of prefix products bounds the guess. At rank at
+most $2$ the prefix products have polynomial size
+(Theorem~\ref{thm:polynomial-residuals}), and in general at most $2^{h+1}
+- 1$ nodes. By Savitch's theorem, $\prob{Rank}_2$ is in $\cc{PSPACE}$, and
+$\prob{Rank}_k$ in $\cc{EXPSPACE}$.
+
+\emph{Step 4 (rank $1$, lower bound).} Take a monotone circuit made
+ordered as in the proof of Proposition~\ref{dec:p-hard}, and the rules of
+Lemma~\ref{dec:gates} without the reset, as flows on a hidden symbol $\sy
+c$, with the entry and the exit
+\begin{leftdisplay}
+[\sy a^-((\sy{in}, \decpad^{d}(y))),\ \sy c^+(\langle (\sy g_d, y)
+  \rangle_1)], \qquad
+[\sy c^-(\langle y \rangle_0),\ \sy b^+((\sy{out}, \decpad^{d}(y)))].
+\end{leftdisplay}
+A path is the entry, an evaluation of the gate $d$ at the height $1$ over
+the rest $y$, which no rule reads, and the exit. So it exists exactly
+when the circuit is true, and its residual is $[\sy a^-((\sy{in},
+\decpad^{d}(y))), \sy b^+((\sy{out}, \decpad^{d}(y)))]$. The rank is $1$
+or $0$, and the map is computed in logarithmic space.
+
+\emph{Step 5 (rank $2$, lower bound).} Take the records of the proof of
+Proposition~\ref{dec:two-stack} with $L := L_0$ cells and no clock, so
+that a dispatch goes directly to the step of the machine, on a hidden
+symbol $\sy c$. At $\sy{disp}_{\vartheta_{\mathrm{acc}}, \iota}$, scan to
+the left to the cut $0$, rewrite the cells as their initial contents $c_1,
+\dots, c_L$ while moving to the right, and scan back to the cut $0$, to
+the tag $\sy{fin}$. Add an entry, an exit and a \emph{broad} flow:
+\begin{leftdisplay}
+&[\sy a^-((\sy{start}, \decpad^{L}(y), \decpad^{L}(y'))),\
+  \sy c^+(\langle \sy{disp}_{\vartheta_0, 1} \mid y \mid (c_1, \dots,
+  c_L, y') \rangle^0)],\\
+&[\sy c^-(\langle \sy{fin} \mid y \mid (c_1, \dots, c_L, y')
+  \rangle^0),\ \sy b^+((\sy{done}, \decpad^{L}(y),
+  \decpad^{L}(y')))],\\
+&[\sy a^-((\sy{start}, y)),\ \sy b^+((\sy{done}, y))].
+\end{leftdisplay}
+All are balanced, of rank at most $2$. From the entry the rules are
+deterministic and never read the rests $y$ and $y'$; so there is one path
+through them if the machine accepts $\omega$ and none otherwise, and its
+residual $[\sy a^-((\sy{start}, \decpad^{L}(y), \decpad^{L}(y'))), \sy
+b^+((\sy{done}, \decpad^{L}(y), \decpad^{L}(y')))]$ has two variables
+and is an instance of the broad flow. So the rank is $2$ or $1$, and the
+ground relation is always that of the broad flow.
+
+\emph{Step 6 (rank $3$ and more, lower bound).} Take the records of the
+proof of Proposition~\ref{dec:zipper} with a memory of height $D$ that is
+all tape, so that $\mathrm{first}$, $\mathrm{next}$ and $\mathrm{return}$
+act on the whole memory, with no clock, and with no test of the context,
+which a variable carries; on a hidden symbol $\sy c$. The entry
+$[\sy a^-((\sy{start}, \decbal_0, \decpad^{2D}(y), \decpad^{2D}(y_1))),
+\sy c^+(\langle \sy{init} \mid y \mid y_1 \rangle_0)]$ leads to a scan
+that writes the initial content over the symbol $\sy 0$ at every leaf,
+and over nothing else, and then to $\sy{disp}_{\vartheta_0}$; the
+simulation follows, without the clock; and $\sy{disp}_{\vartheta_{\mathrm{acc}}}$
+leads to a scan that writes $\sy 0$ over every letter, then to
+\begin{leftdisplay}
+\langle \sy{swap} \mid y \mid y_1 \rangle_0 \to
+  \langle \sy{scan} \mid y_1 \mid y \rangle_0,
+\end{leftdisplay}
+then to a scan of the new focus, with tags of its own, that changes the
+tag at every leaf and reads none, then to the same swap back, to the tag
+$\sy{fin}$, and to the exit $[\sy c^-(\langle \sy{fin} \mid y \mid y_1
+\rangle_0), \sy b^+((\sy{done}, \decbal_0, \decpad^{2D}(y),
+\decpad^{2D}(y_1)))]$. Add the broad flow $[\sy a^-((\sy{start}, y)), \sy
+b^+((\sy{done}, y))]$. From the entry the rules are deterministic. The
+first scan forces $y$ to be the full binary tree $Z$ of height $D$ with
+$\sy 0$ at every leaf; the simulation never reads $y_1$; the cleanup
+brings the memory back to $Z$; and the scan of the payload forces $y_1$ to
+be a full binary tree $T$ of height $D$, whose $2^D$ leaves stay
+variables, like the scanner of Theorem~\ref{thm:scanner}. So there is one
+path through these flows if the machine accepts $\omega$ and none
+otherwise, and its residual $[\sy a^-((\sy{start}, \decbal_0,
+\decpad^{2D}(Z), \decpad^{2D}(T))), \sy b^+((\sy{done}, \decbal_0,
+\decpad^{2D}(Z), \decpad^{2D}(T)))]$ has $2^D$ variables and is an
+instance of the broad flow. So the rank is $2^D$ or $1$, and the ground
+relation is always that of the broad flow.
+
+\emph{Step 7 (the foci).} At $\Ffin$, $\FGoI$, $\Fone$ and $\Fe$ the rank
+is the largest number of variables of a residual, by the remarks after
+Definition~\ref{def:problems}. At $\Fset$ it is the largest rank of a flow
+of the point that is maximal for the instance order
+(Theorem~\ref{thm:rank-focus}); on the families of Steps~5 and~6 the broad
+flow is the only such flow, so the rank is $1$.
+\end{proof}

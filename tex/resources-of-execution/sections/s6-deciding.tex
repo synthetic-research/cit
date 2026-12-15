@@ -6,6 +6,7 @@
 \providecommand{\decwrap}{\operatorname{wrap}}      % the term a stack denotes
 \providecommand{\dectr}[2]{\lfloor #1 \rfloor_{#2}} % truncation at a height
 \providecommand{\dechole}{\bullet}                  % the hole of a frame
+\providecommand{\decbal}{\mathrm{bal}}              % the ballast of a record
 
 \section{The cost of deciding}\label{sec:deciding}
 
@@ -250,28 +251,23 @@ answer in signs of determinants.
 \begin{lemma}[A sign test]\label{dec:det-test}
 Let $\Omega$ be a square matrix with nonnegative rational entries, indexed
 by a finite set $K$, let $\Delta \ge 1$ be an integer such that
-$\Delta\Omega$ has integer entries, and put $B := \Delta(1 - \Omega)$. For
-$v$ in $K$, let $B_v$ be $B$ with its column $v$ replaced by the column
-whose entries are all $\Delta$. Then $\specrad(\Omega) < 1$ exactly when
-$\det B > 0$ and $\det B_v > 0$ for every $v$ in $K$.
+$\Delta\Omega$ has integer entries, and put $\Xi := \Delta(1 - \Omega)$.
+For $v$ in $K$, let $\Xi_v$ be $\Xi$ with its column $v$ replaced by the
+column whose entries are all $\Delta$. Then $\specrad(\Omega) < 1$ exactly
+when $\det \Xi > 0$ and $\det \Xi_v > 0$ for every $v$ in $K$.
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
-Suppose that $\specrad(\Omega) < 1$. Then $1 - \Omega$ is invertible,
-with the inverse $\sum_{n \ge 0} \Omega^n$. Its determinant is the
-product of the numbers $1 - \lambda$ over the eigenvalues $\lambda$ of
-$\Omega$, with multiplicity; the real eigenvalues are less than $1$, and
-the others come in conjugate pairs, so $\det B = \Delta^{|K|} \det(1 -
-\Omega) > 0$. The vector $\psi := \sum_{n \ge 0} \Omega^n \mathbf 1$,
-with $\mathbf 1$ the vector of ones, has every entry at least $1$ and
-solves $B\psi = \Delta\mathbf 1$, so by Cramer's rule $\psi(v) = \det B_v
-/ \det B$, and $\det B_v > 0$. Conversely, if all these determinants are
-positive, $B\psi = \Delta\mathbf 1$ has the solution $\psi(v) = \det B_v /
-\det B > 0$, and $\Omega\psi = \psi - \mathbf 1 \le c\,\psi$ for $c :=
-\max_v (1 - 1/\psi(v)) < 1$. Since $\Omega$ is nonnegative, $\Omega^n\psi
-\le c^n\psi$ for every $n$, so every entry of $\Omega^n$ is at most a
-constant times $c^n$, and $\specrad(\Omega) \le c < 1$.
+Suppose that $\specrad(\Omega) < 1$. Then $\det \Xi = \Delta^{|K|}
+\det(1 - \Omega) = \Delta^{|K|} e^{-c(\Omega)} > 0$, by \PaperIII, Lemma
+``Nonnegative matrices''. The vector $\psi := \sum_{n \ge 0} \Omega^n
+\mathbf 1$, with $\mathbf 1$ the vector of ones, has every entry at least
+$1$ and solves $\Xi\psi = \Delta\mathbf 1$, so by Cramer's rule $\psi(v) =
+\det \Xi_v / \det \Xi$, and $\det \Xi_v > 0$. Conversely, if all these
+determinants are positive, $\Xi\psi = \Delta\mathbf 1$ has the solution
+$\psi(v) = \det \Xi_v / \det \Xi > 0$, and $\Omega\psi = \psi - \mathbf 1
+< \psi$; so $\specrad(\Omega) < 1$ by the same lemma.
 \end{proof}
 
 When $K$ is exponentially large, $\Omega_K$ cannot be written down, but
@@ -304,30 +300,34 @@ matrix; then $\log n' = O(n)$.
 
 The determinant of an integer matrix is computed by a family of Boolean
 circuits of fan-in two, one for each length of input, of size polynomial
-and of depth $O(\log^2)$ in that length \cite[\S5, p.~13]{Cook1985},
-\cite[para.~6.1-5]{MahajanVinay1997}; one such family comes from
-Berkowitz's division-free algorithm \cite{Berkowitz1984}
-\cite[para.~1-4]{MahajanVinay1997}. The family can be taken log-space
-uniform \cite[Prop.~2.2]{Cook1985}: a machine with work space $O(\log n')$
-writes out the circuit for the length $n'$, giving for each gate its name,
-its operation and the names of its inputs
-\cite[Def.~2.3.7]{GreenlawHooverRuzzo1995}. Here the names have $O(n)$
-bits, the depth is $O(n^2)$, and the description of any one gate is found
-in space $O(n)$, by running that machine and discarding its output up to
-the gate; the machine's input, $n'$ ones, is simulated by a counter.
+and of depth $O(\log^2)$ in that length, that is, by an $\cc{NC}^2$ family
+\cite[\S5, p.~13]{Cook1985}, \cite[para.~6.1-5]{MahajanVinay1997}; one
+such family comes from Berkowitz's division-free algorithm
+\cite{Berkowitz1984} \cite[para.~1-4]{MahajanVinay1997}. The family can
+be taken log-space uniform \cite[Prop.~2.2]{Cook1985}: a machine with work
+space $O(\log n')$ writes out the circuit for the length $n'$, giving for
+each gate its name, its operation and the names of its inputs
+\cite[Def.~2.3.7]{GreenlawHooverRuzzo1995}. Here the circuit has
+$(n')^{O(1)} = 2^{O(n)}$ gates, a size that is not polynomial in $n$,
+the names have $O(n)$ bits, the depth is $O(n^2)$, and the description of
+any one gate is found in space $O(n)$, by running that machine and
+discarding its output up to the gate; the machine's input, $n'$ ones, is
+simulated by a counter.
 
-We evaluate the circuit depth first, as in Borodin's simulation of depth
-by space \cite{Borodin1977} \cite[Thm~13(a)]{AllenderLouiRegan2009a}. To
-find the value of a gate, keep its name; find the values of its two inputs
-one after the other, by the same procedure, keeping the value of the first
-while the second is found; and apply the gate's operation. At any time the
-procedure keeps, for each gate on one path from the output, its name, which
-of its inputs is being evaluated and at most one value, so $O(n^3)$ bits;
-besides, it finds one description of a gate at a time, and computes one
-entry of the matrix, an input of the circuit, when it needs one. So each
-output bit of the circuit is evaluated in space polynomial in $n$, and the
-sign of the determinant is read from the output bits, one at a time, with
-a counter of polynomially many bits.
+The last step goes from depth to space, and it is Borodin's
+\cite{Borodin1977} \cite[Thm~13(a)]{AllenderLouiRegan2009a}: a circuit of
+fan-in two whose gates are described in some space is evaluated depth
+first, in that space times its depth, whatever its size. We write it out
+for the circuit above. To find the value of a gate, keep its name; find
+the values of its two inputs one after the other, by the same procedure,
+keeping the value of the first while the second is found; and apply the
+gate's operation. At any time the procedure keeps, for each gate on one
+path from the output, its name, which of its inputs is being evaluated and
+at most one value, so $O(n^3)$ bits; besides, it finds one description of
+a gate at a time, and computes one entry of the matrix, an input of the
+circuit, when it needs one. So each output bit of the circuit is evaluated
+in space polynomial in $n$, and the sign of the determinant is read from
+the output bits, one at a time, with a counter of polynomially many bits.
 \end{proof}
 
 A programme can also force every cycle through one rule. Then the scalar
@@ -350,10 +350,10 @@ Then
 
 \begin{proof}
 A cyclic word that contains $i_0$ exactly $e$ times is solvable exactly
-when, cut before each $i_0$, it reads $i_0 x_1 \, i_0 x_2 \cdots i_0 x_e$
-with each $x_s$ a word without $i_0$ that rewrites $t'$ to $t$: a ground
-closed walk that reads it is at $t$ before each $i_0$ and at $t'$ after
-it. For $n, e \ge 1$, let $a_{n,e}$ be $1/n$ times the total weight of the
+when, cut before each $i_0$, it reads $i_0 \omega_1 \, i_0 \omega_2 \cdots
+i_0 \omega_e$, where each of the words $\omega_1, \dots, \omega_e$ does not
+contain $i_0$ and rewrites $t'$ to $t$: a ground closed walk that reads it
+is at $t$ before each $i_0$ and at $t'$ after it. For $n, e \ge 1$, let $a_{n,e}$ be $1/n$ times the total weight of the
 solvable rooted words of length $n$ with $e$ occurrences of $i_0$, so that
 $a_n = \sum_e a_{n,e}$ by Definition~\ref{def:rules}, as every solvable
 word contains $i_0$. Rotating a word to start at a marked occurrence of
@@ -362,7 +362,7 @@ occurrences of $i_0$ onto the pairs of such a word that begins with $i_0$
 and one of $n$ offsets. Weights do not change under rotation, so $e \,
 a_{n,e}$ is the total weight of the solvable rooted words of length $n$
 with $e$ occurrences of $i_0$ that begin with $i_0$. Summing over $n$,
-these words are the free choices of $x_1, \dots, x_e$, so
+these words are the free choices of $\omega_1, \dots, \omega_e$, so
 \begin{leftdisplay}
 \mval = \sum_{n \ge 1} \sum_{e \ge 1} a_{n,e}
   = \sum_{e \ge 1} \frac{1}{e} \sum_{n \ge 1} e \, a_{n,e}
@@ -400,7 +400,8 @@ classes. For $k \ge 2$ the lower bounds hold already for deterministic
 programmes, in which no two rules have unifiable inputs, all of whose rules
 keep the size of a term.
 \end{theorem}
-% status: partly Lean: localSolves_iff_bounded, prune_step, prune_no_incomparable and nodes_le_polynomial, at main 603d9447, for the supports; by hand: the rest, proof in the paper, with computed checks check_h4_pruning.py, check_cr48_compiler.py and check_cr48_bounds.py at 8dba450b
+% status: partly Lean: localSolves_iff_bounded, prune_step, prune_no_incomparable and nodes_le_polynomial, at main 603d9447, for the supports; by hand: the rest, proof in the paper
+% checked by computation: check_h4_pruning.py, check_cr48_compiler.py and check_cr48_bounds.py at 8dba450b
 
 The proof takes the rest of the section, one rank at a time, and is
 completed in Appendix~\ref{app:proofs-deciding}. The weights play no part
@@ -426,7 +427,7 @@ in deterministic logarithmic space for deterministic observations
 \cite[Thm~34]{AubertBagnolPistoneSeiller2014}. For a programme of rules,
 nilpotency says that the words solvable as chains, rather than as cycles,
 have bounded length, and this fails exactly when the programme has a
-solvable cyclic word (Appendix~\ref{app:proofs-deciding}). So
+solvable cyclic word (Fact~\ref{dec:nilpotent}). So
 $\prob{Exist}_k$ asks whether a programme of rank at most $k$ fails to be
 nilpotent. Bagnol named polynomial space as a first candidate for the cost
 of nilpotency, since the size of the computation space grows exponentially
@@ -531,7 +532,8 @@ $i$ act on $K_1$ by its macro, $v \mapsto v \cdot i$.
 \end{enumerate}
 So Lemma~\ref{dec:transfer} applies to $K_1$.
 \end{lemma}
-% status: by hand, proof in the paper, with the computed check check_cr48_compiler.py at 8dba450b
+% status: by hand, proof in the paper
+% checked by computation: check_cr48_compiler.py at 8dba450b
 
 Part~(1) holds operation by operation. The point of part~(2) is to lift a
 solvable word to stacks without passing to a power of it. Truncation gives
@@ -563,12 +565,13 @@ child of the empty stack, and every micro step stays at a stack, moves to a
 child or moves to the parent, depending only on the control state, the top
 of the stack and the number of its frames. So a subtree touches the rest of
 the graph only through its root, and the subtrees below two stacks with
-the same top and the same number of frames are copies of each other. There
-are polynomially many such \emph{types}. Over the truth values,
-eliminating a subtree replaces it by the relation that it induces on the
-control states at its root: which control states lead to which, through
-excursions into the subtree. Computing these relations type by type, from
-the leaves up, decides whether the graph has a cycle in polynomial time.
+the same top and the same number of frames, the same \emph{shape}, are
+copies of each other. There are polynomially many shapes. Over the truth
+values, eliminating a subtree replaces it by the relation that it induces
+on the control states at its root: which control states lead to which,
+through excursions into the subtree. Computing these relations shape by
+shape, from the leaves up, decides whether the graph has a cycle in
+polynomial time.
 Over the real numbers the same elimination computes Schur complements, and
 its pivots decide whether the spectral radius is less than $1$. The
 difference is in the numbers: a relation has polynomially many bits, and a
@@ -589,7 +592,8 @@ written in binary and no test, $\prob{Fin}_1$ and $\prob{GoI}_1$ are
 $\cc{PosSLP}$-complete under polynomial-time many-one reductions. The
 lower bound holds already for weights in $\{1/2, 1\}$.
 \end{theorem}
-% status: by hand, proof in the paper, with the computed checks check_cr48_compiler.py and check_cr48_bounds.py at 8dba450b
+% status: by hand, proof in the paper
+% checked by computation: check_cr48_compiler.py and check_cr48_bounds.py at 8dba450b
 
 The upper bound runs the elimination with symbols for numbers. A positive
 pivot is an M-matrix test in disguise.
@@ -605,8 +609,8 @@ exchanging rows, meets only positive pivots exactly when $\specrad(\Omega)
 This is part of the classical theory of M-matrices
 \cite[(4,3) Theorem, conditions~8, 9 and~11]{FiedlerPtak1962}; the proof
 in Appendix~\ref{app:proofs-deciding} also shows that the Schur complements
-of the elimination keep the sign pattern. Eliminating the stack tree type
-by type gives, for each type, a block $J$ of the size of the set of control
+of the elimination keep the sign pattern. Eliminating the stack tree shape
+by shape gives, for each shape, a block $J$ of the size of the set of control
 states, computed from the blocks of its children by one Schur complement,
 and the pivots of the whole elimination are the pivots inside these
 blocks. Write every number of the elimination as a pair of a numerator and
@@ -621,7 +625,8 @@ There is a polynomial-time algorithm that turns straight-line programs for
 integers $\eta_1, \dots, \eta_n$ into one straight-line program for an
 integer $\eta$ with $\eta > 0$ exactly when every $\eta_j > 0$.
 \end{lemma}
-% status: by hand, proof in the paper, with the computed check check_cr48_bounds.py at 8dba450b
+% status: by hand, proof in the paper
+% checked by computation: check_cr48_bounds.py at 8dba450b
 
 The idea is the Newton iteration for the sign, $\xi \mapsto (\xi +
 1/\xi)/2$, which keeps the sign of a nonzero number and drives its absolute
@@ -750,12 +755,12 @@ $\cc{EXPSPACE}$-hard. A record at the depth $i$ of the walk holds a
 \emph{focus} $t$, the subtree being visited, and a \emph{context} $t'$, the
 frames of the path from the root to it:
 \begin{leftdisplay}
-(\sy{tag}, \sy{bal}_i, \decpad^{2D+i}(t), \decpad^{2D-2i}(t')).
+(\sy{tag}, \decbal_i, \decpad^{2D+i}(t), \decpad^{2D-2i}(t')).
 \end{leftdisplay}
-Descending to the left child replaces $t = (y, y')$ and $t' = y''$ by $y$
-and the new frame $(\sy{left}, y'', \decpad^{3i+1}(y'))$; this needs the
+Descending to the left child replaces $t = (y, y')$ and $t' = y_1$ by $y$
+and the new frame $(\sy{left}, y_1, \decpad^{3i+1}(y'))$; this needs the
 three variables. The padding keeps the variables at their depths, and the
-ground \emph{ballast} $\sy{bal}_i$, a fixed binary tree of $1 + 3D^2 - D -
+ground \emph{ballast} $\decbal_i$, a fixed binary tree of $1 + 3D^2 - D -
 3i^2 + i$ nodes, shrinks by the $6i + 2$ nodes that the descent adds. This
 is a zipper in Huet's sense \cite{Huet1997}, made balanced and
 size-preserving, and each rule has $O(D^2)$ nodes. A machine with
@@ -763,8 +768,8 @@ exponential space keeps its tape in the leaves of one half of a tree of
 height $D$ and a clock in the other. The proof that every cycle passes
 through the initial configuration is the heart of the construction: a step
 to the next leaf that succeeds on an arbitrary, possibly malformed, context
-raises a rank of that context by exactly $1$, and the clock rises by
-exactly $1$ between two steps of the machine.
+raises the address that the context encodes by exactly $1$, and the clock
+rises by exactly $1$ between two steps of the machine.
 
 The upper bound needs no new idea. On the support of
 Lemma~\ref{lem:truncation}, terms have at most $2^{h+1} - 1$ nodes and
@@ -799,7 +804,8 @@ of these foci.
 \end{enumerate}
 At $\Fset$ the points of the two families have the rank $1$.
 \end{theorem}
-% status: by hand, proof in the paper, with the computed check cr5_public_compiler.py at 7cfbd17c (38 fixtures, output SHA-256 a05962e1)
+% status: by hand, proof in the paper
+% checked by computation: cr5_public_compiler.py at 7cfbd17c (38 fixtures, output SHA-256 a05962e1)
 
 For rank $1$, a path has a residual with a variable exactly when it
 transmits a fresh symbol $\star$ from its input to its output. A term with
@@ -831,7 +837,7 @@ stacks of frames over a dictionary of polynomial size; two variables give
 terms of polynomial size after pruning; three variables let a programme of
 polynomial size walk through an exponential tree. Second, existence and
 finiteness are decided by the same elimination. Over the truth values,
-eliminating the stack tree type by type decides existence in polynomial
+eliminating the stack tree shape by shape decides existence in polynomial
 time. Over the real numbers its pivots decide finiteness, but they carry
 exponentially many bits, and deciding their signs is $\cc{PosSLP}$. At rank
 $0$ the two columns of the table differ as $\cc{NL}$ and $\cc{PL}$, and at
