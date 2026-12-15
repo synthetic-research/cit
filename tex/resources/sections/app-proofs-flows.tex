@@ -72,3 +72,37 @@ holds for every unifier: if $y$ lies at $\pi$ in $t$, then $y[\theta] =
 t[\theta]|_\pi = \bar t|_\pi$, and likewise in $t'$. The height of a term
 is the largest length of its addresses, so~(4) follows from~(1).
 \qed
+
+\paragraph{Lemma~\ref{flows:replace} (Replacing instances).}
+Let $\theta'$ act on the variables of each instance $\gamma'$ as
+$\rho_\gamma$ acts on the variables of the clause $P'(i'_\gamma)$, through
+the renaming of $\gamma'$, and fix every other variable. Then, for every
+occurrence $(\gamma, r)$ of $\Gamma$,
+\begin{leftdisplay}
+&(\text{the expression of } \gamma' \text{ at } s_\gamma(r))[\theta'] =
+  (\text{the expression of } \gamma \text{ at } r)[\theta].
+\end{leftdisplay}
+A substitution changes neither the sign nor the symbol of a literal, and
+never turns a plain term into a literal. So $(\gamma', s_\gamma(r))$ holds
+a literal exactly when $(\gamma, r)$ does, with the same sign and symbol.
+Each link of $\Gamma'$ therefore joins a positive and a negative literal
+with one symbol, which lies in $R$. Distinct links of $\Gamma'$ are
+disjoint, as the maps $(\gamma, r) \mapsto (\gamma', s_\gamma(r))$ are
+injective, and $\Gamma'$ is connected, as $\Gamma$ is. Every occurrence of
+$\Gamma'$ is $(\gamma', s_\gamma(r))$ for an occurrence $(\gamma, r)$ of
+$\Gamma$, so an occurrence of a literal on $R$ in $\Gamma'$ comes from one
+in $\Gamma$, which is linked, and it is linked. A link of $\Gamma$ with
+the equation $u_1 \eqd u_2$ has the equation $u'_1 \eqd u'_2$ in
+$\Gamma'$, with
+\begin{leftdisplay}
+&u'_1[\theta'] = u_1[\theta] = u_2[\theta] = u'_2[\theta'];
+\end{leftdisplay}
+so $\theta'$ unifies the equations of $\Gamma'$, and $\Gamma'$ is accepted
+on $R$. A clause of $\Gamma'$ has the signs and the plain terms of the
+corresponding clause of $\Gamma$, and the links of $\Gamma'$ join the
+corresponding occurrences, which gives the rest of~(1). As
+$\theta_{\Gamma'}$ is principal, $\theta' = \theta_{\Gamma'}\sigma$ for
+some substitution $\sigma$, and the display above, at the unlinked
+occurrences, is~(2). For $\theta = \theta_\Gamma$, the left-hand sides form
+$\res(\Gamma)$.
+\qed
