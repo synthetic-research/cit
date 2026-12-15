@@ -1158,14 +1158,13 @@ Let $X$ be a programme and $A$ and $B$ sets of symbols.
   that keeps the instances, the links and the residuals. It is a discrete
   fibration over $\Rcat$ that keeps weights and degrees, and its fibre over
   an interaction $\Delta$ with the object $(\delta_v, \nu_v)$ at each
-  instance $v$ is in bijection with $\Herb^{h(\Delta)}$, $h(\Delta) :=
-  \sum_v \hid(\delta_v)$, on which $\Aut\Delta$ acts by permuting the
-  coordinates.
+  instance $v$ is in bijection with $\Herb^{\sum_v \hid(\delta_v)}$, on
+  which $\Aut\Delta$ acts by permuting the coordinates.
 \item So both sides have the same pairs of degrees and residuals. If $X$
   is flat, then over a finite universe $U$ with $q \geq 2$ elements the
-  classes over the class of $\Delta$ have the total weight $q^{h(\Delta)}
-  w(\Delta) / \lvert\Aut\Delta\rvert$, and there is more than one of them
-  exactly when $h(\Delta) \geq 1$.
+  classes over the class of $\Delta$ have the total weight $q^{\sum_v
+  \hid(\delta_v)} w(\Delta) / \lvert\Aut\Delta\rvert$, and there is more
+  than one of them exactly when some $\delta_v$ has a hidden parameter.
 \item Choose a principal unifier for each object of $\Int_A(X)$, and let
   $X_A^+$ be the programme $X_A$ with each list $\res(\delta)$ extended by
   one new position for each hidden parameter $y$ of $\delta$, holding the
