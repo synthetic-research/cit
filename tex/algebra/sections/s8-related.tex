@@ -150,9 +150,11 @@ hypothesis (Section~\ref{execution:expectation}).
 
 \paragraph{Groupoids, species and symmetry factors.}
 Section~\ref{sec:groupoids} reads the weights $1/\lvert\Aut\Gamma\rvert$
-through groupoid cardinality and the exponential formula of species, and
-the valuation lemma (Lemma~\ref{lem:valuation}) states the formula for the
-cardinality of a groupoid and of its inertia groupoid. Baez, Hoffnung and
+through groupoid cardinality and the exponential formula of species: the
+series of a groupoid is its cardinality, weighted, graded by degree and
+sorted by configuration (Lemma~\ref{lem:valuation}), and the counts of a
+programme are the cardinality of its inertia groupoid
+(Section~\ref{sec:execution}). Baez, Hoffnung and
 Walker obtain the symmetry factors of Feynman diagrams as ``a natural
 consequence of groupoid cardinality''
 \cite[\S4.1]{BaezHoffnungWalker2010}. The same weights occur in the Taylor
@@ -209,8 +211,8 @@ interaction. What is new is narrower.
 \item \emph{Stellar resolution is a staged unitary contraction system}
   (Proposition~\ref{prop:contraction-stellar}). That unification can be
   done in stages is elementary; what is new is that this is exactly the
-  axiom (C4) that staging needs, with unitarity (U), and that staging
-  needs no locality (Theorem~\ref{thm:multiplicities}). Unification
+  axiom (C4) that staging needs, and that staging needs neither locality
+  nor unitarity (Theorem~\ref{thm:multiplicities}). Unification
   modulo commutativity keeps (C1)--(C3) and loses (C4), and relational
   contraction, the join and projection of conjunctive queries over a
   semiring, satisfies the axioms with no terms
@@ -224,13 +226,15 @@ interaction. What is new is narrower.
   no counterpart: it may contract any two legs, and no leg must be
   contracted.
 \item \emph{Grounding.} Grounding commutes with execution on sets, and it
-  needs principal unifiers; on counts over a finite universe $\Herb$,
-  each class carries the factor $\lvert\Herb\rvert^{\mathrm{hid}}$ of its
-  hidden parameters, which its automorphisms permute
-  (Theorem~\ref{thm:grounding}, Proposition~\ref{prop:hidden} and
-  Corollary~\ref{cor:grounding-counts}). The cycle-index form of
-  execution counts through this action
-  (Section~\ref{sec:coefficients}).
+  needs principal unifiers. With weights, each class $\Gamma$ carries the
+  factor $\lvert\Herb\rvert^{\operatorname{hid}(\Gamma)}$ of its hidden
+  parameters, or $q^{\operatorname{hid}(\Gamma)}$ over a finite universe
+  of $q$ constants, and its
+  automorphisms permute these parameters (Theorem~\ref{thm:grounding},
+  Proposition~\ref{prop:hidden} and
+  Corollary~\ref{cor:grounding-counts}). Over a finite universe the
+  number of ground classes counts through this action
+  (Proposition~\ref{coefficients:finite-universe}).
 \item \emph{The dictionary with Seiller's interaction graphs}
   (Table~\ref{classical:tab-goi}): the measurement, the graph execution,
   the trefoil property and the adjunction come from execution and staging,
@@ -268,9 +272,10 @@ of the calculus is an operation of the algebra:
   law is its linearity over the image of the projection;
 \item when every literal on the executed symbols is required, forgetting
   the labels leaves execution under completeness
-  (Corollary~\ref{cor:closure-forgets}), and freezing the occurrences with
-  no partner among the obligations turns structural maximality into
-  completeness (Section~\ref{sec:composition}).
+  (Corollary~\ref{cor:closure-forgets}), and in the full regime, freezing
+  the occurrences with no partner among the obligations turns execution
+  relative to the obligations into execution under completeness
+  (Proposition~\ref{prop:uncolouring}).
 \end{itemize}
 
 Two questions shape this reading: which properties of contraction the
@@ -279,7 +284,8 @@ necessary. Both are answered. The axioms are those of \compI's contraction
 systems, read linearly (Section~\ref{sec:contraction}): types are kept
 (C1), naturality (C2) and locality (C3) give the correspondence
 (Theorem~\ref{thm:contraction-correspondence}), locality alone gives
-order two and the flow, and (C1), (C2) and staging (C4) give the laws of
+order two and the flow equation, and (C1), (C2) and staging (C4) give the
+laws of
 staging, without locality (Theorem~\ref{thm:multiplicities}). Realisation
 (R), which realises every edge of the contraction graph by a nonzero
 contraction, makes the exact conditions necessary

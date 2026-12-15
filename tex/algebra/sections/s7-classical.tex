@@ -186,7 +186,7 @@ Feynman graphs, each weighted by the inverse order of its group of
 automorphisms: instances are the vertices, links the propagators and the
 expressions of the residual the external legs, and
 $1 / \lvert\Aut\Gamma\rvert$ is the contribution of $\Gamma$ to the
-cardinality of a groupoid (Lemma~\ref{lem:valuation}). Staging is Fubini's
+cardinality of a groupoid (Section~\ref{sec:groupoids}). Staging is Fubini's
 theorem: for disjoint $A$ and $B$, Corollary~\ref{thm:tower}(3) integrates
 over the locations on $A$ and then over those on $B$. With variables, a
 matching no longer contributes a product over its pairs, since two
@@ -745,7 +745,7 @@ is $A_{FH} \cup A_{GH}$, and the encoding of $H$ does not change
 (Lemma~\ref{lem:goi-inherited} in Appendix~\ref{app:proofs-classical}).
 
 \begin{theorem}[Trefoil and associativity]\label{thm:goi-trefoil}
-For graded graphs $F$, $G$ and $H$ with
+For distinct graded graphs $F$, $G$ and $H$ with
 $V(F) \cap V(G) \cap V(H) = \emptyset$, an encoding of $\{F, G, H\}$,
 $S := \enc F + \enc G + \enc H$ and
 $A := A_{FG} \cup A_{GH} \cup A_{HF}$,
@@ -814,8 +814,12 @@ without its hypothesis $V(G) \cup V(H) \subseteq V(F)$, as in
 % status: by hand, proof in the paper
 
 \begin{proof}
-The first two lines of Theorem~\ref{thm:goi-trefoil}, with $\sm GH_z = 0$,
-$G \exe H = G \cup H$, and the symmetry of the measurement.
+Taking copies of the graphs with pairwise disjoint sets of edges changes
+neither side, and the three graphs have no common vertex. If two of the
+copies are equal, they have no edge, and both sides are $0$. Otherwise
+apply the first two lines of Theorem~\ref{thm:goi-trefoil}, with
+$\sm GH_z = 0$, $G \exe H = G \cup H$, and the symmetry of the
+measurement.
 \end{proof}
 
 The determinant is Seiller's Corollary~61.1, which he proves for operator
@@ -886,7 +890,8 @@ the choice of $-\log(1 - x)$ & forced by merging, with no regularity &
 \end{tabular}
 \caption{Seiller's interaction graphs and execution. Each row is proved in
 this section: for graded graphs, and at $z = 1$ for graphs in Seiller's
-sense, except the last two rows, which are proved for finite graphs.}
+sense, except the last two rows: the determinant is proved for finite
+graphs, and the forcing needs only finite graphs.}
 \label{classical:tab-goi}
 \end{table}
 
@@ -1076,9 +1081,10 @@ spectral, with $b_N = 1/N$ and $f(t) = -\log(1 - t)$. Spectral
 measurements are traces. Let $\omega_{\widehat F}$ and
 $\omega_{\widehat G}$ be the matrices of the total weights on
 $V(F) \cup V(G)$, sources in the rows, as in
-Corollary~\ref{cor:goi-det}. The $N$-th power of their product sums the
-closed alternating walks of $2N$ edges that start with an edge of $F$,
-and these walks are the powers of the 1-cycles.
+Corollary~\ref{cor:goi-det}. The trace of the $N$-th power of their
+product sums the weights of the closed alternating walks of $2N$ edges
+that start with an edge of $F$, and these walks are the powers of the
+1-cycles.
 
 \begin{lemma}[Traces and circuits]\label{lem:classical-trace}
 For graded graphs $F$ and $G$, the matrix
@@ -1091,8 +1097,8 @@ $P := \omega_{\widehat F} \omega_{\widehat G}$ and $N \ge 1$,
 \end{lemma}
 % status: by hand, proof in the paper
 
-A circuit of length $2n$ has $2n$ cyclic permutations, $n$ of which start
-with an edge of $F$, and the $d$-th power of each is a closed walk of
+A 1-circuit of length $2n$ has $2n$ cyclic permutations, $n$ of which
+start with an edge of $F$, and the $d$-th power of each is a closed walk of
 $2nd$ edges; the proof is in Appendix~\ref{app:proofs-classical}. Summed
 against the coefficients of $f$, the lemma regroups
 $\trace f(P)$ by circuits; and merging invariance on two parallel edges
@@ -1151,8 +1157,10 @@ $z$. For finite graphs with weights in $(0, 1]$, read with the weights
 $\omega(e) \, z$, a circuit $\nu$ of length $2n$ has the weight
 $z^{2n} \omega(\nu)$, so at a real $z \in (0, 1)$ the graded measurement
 gives it $-\log(1 - z^{2n} \omega(\nu))$, which depends on $n$. Merging
-does not change it, since it is Seiller's measurement of the graphs with
-every weight multiplied by $z$ (Corollary~\ref{cor:goi-merging}). As a
+does not change it: its value, in $[0, \infty]$, is Seiller's measurement
+of the graphs with every weight multiplied by $z$
+(Lemma~\ref{lem:goi-graded}), which merging keeps
+(Corollary~\ref{cor:goi-merging}). As a
 length-graded measurement of the weights $\omega$, with
 $c_{d,n} = z^{2nd}/d$, it is spectral, with $f(t) = -\log(1 - z^2 t)$;
 Proposition~\ref{prop:goi-forced} recovers it only at $z = 1$. The second
