@@ -1,0 +1,195 @@
+% Preamble of the paper; main.tex inputs it.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{texgyrepagella}[Extension=.otf, UprightFont=*-regular,
+  BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmathfont{texgyrepagella-math.otf}
+\setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular,
+  BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic,
+  Scale=MatchLowercase]
+\setmonofont{lmmono10}[Extension=.otf, UprightFont=*-regular,
+  Scale=MatchLowercase]
+\linespread{1.05}
+\usepackage{microtype}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.multipart,fit}
+% Figures draw an instance of a configuration as a row of boxes, one for each
+% expression, and a link as an arc marked with its symbol (as in Paper I).
+\tikzset{
+  ts star/.style={rectangle split, rectangle split horizontal,
+    rectangle split parts=#1, draw, rounded corners=1.5pt,
+    inner xsep=3.5pt, inner ysep=3pt, font=\small},
+  ts star/.default=1,
+  ts link/.style={semithick},
+  ts colour/.style={font=\footnotesize, inner sep=1.2pt},
+  ts block/.style={draw, densely dashed, rounded corners=5pt, inner sep=5pt},
+  ts arrow/.style={-{Stealth[length=2mm]}, semithick},
+  ts note/.style={font=\footnotesize, align=left, inner sep=1pt},
+  ts row/.style={font=\footnotesize, anchor=east},
+}
+\usepackage{tikz-cd}
+\usepackage[super,nomove]{cite}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+% A citation with a note is a superscript too.
+\def\@cite#1#2{\begingroup\leavevmode
+  \@if@fillglue\lastskip\relax\unskip
+  \@tempcnta\spacefactor\/%
+  \@citess{#1\if@tempswa\@safe@activesfalse\citemid{#2}\fi}%
+  \spacefactor\@tempcnta
+  \endgroup\@restore@auxhandle}
+\renewcommand\@biblabel[1]{#1.}
+\makeatother
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{2em}
+
+% ---------------------------------------------------------------------------
+% Lean declarations: the text names those of the staged unification fact.
+% The other declarations are cited by statement in the status comments. All
+% are at main 5614c167.
+% ---------------------------------------------------------------------------
+\newcommand{\lean}[1]{\texttt{#1}}
+\newenvironment{leanline}
+  {\par\smallskip\noindent\begingroup\footnotesize\raggedright
+   \textsc{lean}\enspace\ignorespaces}
+  {\par\endgroup\smallskip}
+
+% ---------------------------------------------------------------------------
+% Theorem-like environments
+% ---------------------------------------------------------------------------
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------------------------------------------------------------------------
+% Notation
+% ---------------------------------------------------------------------------
+% Concrete symbols are upright; nil is the designated symbol.
+\newcommand{\sy}[1]{\mathrm{#1}}
+\newcommand{\nil}{\mathrm{nil}}
+\newcommand{\Sym}{\mathcal{S}}               % all symbols
+\newcommand{\Var}{\mathcal{V}}               % variables
+\newcommand{\field}{\Bbbk}                   % the field of weights
+\newcommand{\eqd}{\doteq}                    % an equation
+\newcommand{\var}{\sim}                      % variants of lists
+\newcommand{\comp}{\bowtie}                  % complementary literals
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\lit}{\operatorname{lit}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\iso}{\cong}
+\newcommand{\lab}[2]{(#1 \mathbin{|} #2)}     % a labelled item (value | label)
+\newcommand{\labels}{\operatorname{labels}}     % the labels of a configuration
+\newcommand{\ob}{\operatorname{ob}}          % the obligations of a programme
+\newcommand{\Req}{\operatorname{Req}}        % requirement
+% The configuration algebras.
+\newcommand{\Alg}{\mathcal{A}}               % unlabelled configurations
+\newcommand{\Lam}{\Lambda}                   % labelled configurations
+\newcommand{\Free}[1]{\mathcal{A}_{\setminus #1}}
+\newcommand{\Ideal}[1]{\ker\cp_{#1}}  % the configurations with an occurrence on #1 span ker pi_#1
+\newcommand{\Img}{\mathfrak{F}}              % image of a requirement projection
+\newcommand{\series}[1]{#1[\![z]\!]}
+\newcommand{\Forget}{\mathsf{F}}             % forgetting labels
+\newcommand{\Fr}{\operatorname{Fr}}          % freezing (the old uncolouring)
+\newcommand{\Unc}{\Fr}                       % old name, kept so that copied text renders the new symbol
+% The operators.
+\newcommand{\D}{\mathsf{D}}                  % contraction operator D_A
+\newcommand{\Dfree}{\D^{\mathrm{free}}}      % contraction of the free pairs
+\newcommand{\Dforced}{\D^{\mathrm{forced}}}  % contraction of the forced pairs
+\newcommand{\fus}[2]{\{#1, #2\}}             % fusion bracket {F,G}_A
+\newcommand{\cp}{\pi}                        % projections pi_{B,R}, pi_B
+\newcommand{\E}{\mathbb{E}}                  % expectation
+\newcommand{\aug}{\varepsilon}               % augmentation
+\newcommand{\Flow}{\Psi}                     % the contraction flow
+\newcommand{\res}{\operatorname{res}}        % residual of an interaction
+% Interactions and programmes, with the names of Paper I.
+\newcommand{\dual}{\mathrel{\bowtie}}       % complementary
+\newcommand{\occ}{\operatorname{occ}}       % the occurrences of an interaction
+\newcommand{\linked}{\operatorname{linked}} % its linked occurrences
+% A link drawn in words: a dash marked with the two positions.
+\newcommand{\lk}[1]{\mathrel{\overset{#1}{\text{---}}}}
+\newcommand{\outside}{\mathrm{out}}         % the outside of a vertex
+% The number of positions of K whose label is a positive literal.
+\newcommand{\npos}[1]{\lvert #1\rvert_{+}}
+\newcommand{\Igr}{\symcal{I}}               % the interaction groupoid (calligraphic, as in Paper I)
+\providecommand{\Int}{\Igr}                  % Paper Is name for the same macro
+\newcommand{\Rcat}{\mathcal{R}}              % the groupoid of labelled clauses
+\newcommand{\Graph}{\mathcal{G}}             % the contraction graph
+\newcommand{\Expand}{\operatorname{Expand}}
+\newcommand{\Collapse}{\operatorname{Collapse}}
+\newcommand{\Herb}{\mathcal{H}}              % the ground terms
+\newcommand{\Res}{\operatorname{Res}}        % the residuals of a programme, as in Paper I
+\newcommand{\Sol}{\operatorname{Sol}}        % ground solutions of an interaction
+\newcommand{\Stab}{\operatorname{Stab}}      % stabiliser
+% Counts: the cycle-index ring and its operators.
+\newcommand{\Zring}{\mathcal{Z}}             % the cycle-index ring
+\newcommand{\Exp}{\operatorname{Exp}}        % plethystic exponential
+\newcommand{\Log}{\operatorname{Log}}        % plethystic logarithm
+\newcommand{\mob}{\operatorname{M\ddot{o}b}} % the Moebius function
+\newcommand{\Et}{\widetilde{\E}}             % twisted expectation
+\newcommand{\hol}{\operatorname{hol}}        % holonomy of a cycle
+% Contraction of a configuration along a matching: K/M.
+\newcommand{\ctr}[2]{#1/#2}
+% The house display: centred, with its rows aligned at the & marks. The
+% name is historical; displays used to be set flush left.
+\newenvironment{leftdisplay}
+  {\par\vspace{0.6\abovedisplayskip}\noindent
+   \begin{minipage}{\linewidth}\centering\(\displaystyle
+   \begin{aligned}[t]}
+  {\end{aligned}\)\end{minipage}\par\vspace{0.6\belowdisplayskip}%
+   \noindent\ignorespacesafterend}
+\newcommand{\cond}[1]{\textsc{#1}}
+% Section 8: Seiller's interaction graphs and the encoding of graphs.
+\newcommand{\sm}[2]{\langle\!\langle #1, #2 \rangle\!\rangle} % Seiller's measurement
+\newcommand{\exe}{\mathbin{::}}           % Seiller's execution of graphs
+\newcommand{\enc}{\operatorname{enc}}     % encoding of a graph
+\newcommand{\Circ}{\operatorname{Circ}}   % alternating 1-circuits
+\newcommand{\gr}{\mathrm{gr}}             % ground
+\newcommand{\proj}[1]{\mathfrak{#1}}      % projects
+\newcommand{\Mat}{\operatorname{Mat}}     % square matrices
+\newcommand{\trace}{\operatorname{tr}}    % trace
+\newcommand{\symd}{\mathbin{\triangle}}   % symmetric difference
+\newcommand{\out}{\circ}                  % the outside of a vertex
+% Companion papers, cited as [I], [III] and [IV]; the entries are in the
+% bibliography (\nocite in main.tex).
+\newcommand{\PaperI}{\hyperlink{cite.PaperI}{[I]}}
+\newcommand{\PaperIII}{\hyperlink{cite.PaperIII}{[III]}}
+\newcommand{\PaperIV}{\hyperlink{cite.PaperIV}{[IV]}}
+
+% The empty programme or series, and the empty configuration (contract).
+\providecommand{\zs}{\mathbf{0}}
+\providecommand{\emptyconf}{[\,]}
+
+\newcommand{\papertitle}{A Theory of Compositional Interaction II:
+  Algebra}
+\title{A Theory of Compositional Interaction II:\\
+  Algebra}
+% The companion papers, also as \compI, \compII, \compIII and \compIV.
+\providecommand{\compI}{\PaperI}
+\providecommand{\compIII}{\PaperIII}
+\providecommand{\compIV}{\PaperIV}
+\hypersetup{pdftitle={\papertitle}, pdfauthor={Rin Arakaki}}
+\author{Rin Arakaki}
+\date{Draft of 15 December 2026}
+
