@@ -247,8 +247,8 @@ fail, as $E$ has ground instances.
 How can a test read the ground weight of a point? The simplest test that
 meets a flow is one ground clause in the opposite direction, a
 \emph{reverse probe}. The point and the test carry opposite signs, so
-their instances can only alternate, and the accepted interactions are
-cycles (Figure~\ref{focus:fig-cycle}).
+their instances can only alternate, and the accepted interactions that use
+a flow are cycles (Figure~\ref{focus:fig-cycle}).
 
 \begin{figure}[ht]
 \centering
@@ -605,7 +605,8 @@ Booleans $\{0 < 1\}$ under $\max$, the transform of the support of $u$
 takes the value $1$ at $E \in P$ exactly when a flow of $u$ lies above $E$,
 that is, by Lemma~\ref{focus:fresh}(1), when the ground pair of $E^\sharp$
 lies in $\gr(u)$; the normal form of the support is the set of the maximal
-flows of $u$, and the theorem becomes Proposition~\ref{focus:ground}(3).
+flows of $u$, and parts (2) and (4) of the theorem become
+Proposition~\ref{focus:ground}(3).
 In the trivial monoid $\{0\}$ every point is masked, and the normal form
 is empty.
 
@@ -684,8 +685,8 @@ With Lemma~\ref{lem:erasure}(3), the five verdicts on a test $x$ read
 \end{leftdisplay}
 By Lemma~\ref{focus:masking}, applied to $x$ and to $\er\, x$, the
 coefficients depend only on the normal form. Whether they vanish, and
-whether other clauses occur, depends only on the ground relation, as
-grounding shows.
+whether other clauses occur, depends only on the ground relation, by the
+next lemma.
 
 \begin{lemma}[Marked support]\label{focus:marked-support}
 Let $u$ and $v$ be finite flat points and $x$ a test of $R$.
@@ -762,8 +763,9 @@ The \emph{regime rule} gives each regime a monoid: the trivial monoid if
 $\Delta_\foc(u(\emptyconf))$ is empty; the Booleans if
 $\Delta_\foc(u(\emptyconf)) \cap (0, \infty]$ is empty or all of $(0,
 \infty]$; and $[0, \infty]$ otherwise. The \emph{normal form of $u$ at
-$\foc$}, $N_\foc(u)$, consists of the regime of $u$, its scalar part, and
-of the normal form of its flow part in the regime's monoid: nothing in the
+$\foc$}, $N_\foc(u)$, consists of the regime of $u$, which is what the
+focus reads of the scalar $u(\emptyconf)$, and of the normal form of its
+flow part in the regime's monoid: nothing in the
 trivial monoid; in the Booleans, the set of the maximal flows of $u$, or
 equivalently $\gr(u)$ (Proposition~\ref{focus:ground}(3)); and $N(u)$ in
 $[0, \infty]$. So $N_\foc(u) = N_\foc(v)$ means that $u$ and $v$ are in
@@ -1122,9 +1124,9 @@ when $v(\emptyconf) > 0$. The order itself is not an inclusion of data.
 \begin{example}[Weight $\infty$ in the order]\label{focus:ex-order}
 At $\FGoI$, the empty point $\zs$ lies below $v := \infty\, [\sy a^-(\sy
 c), \sy b^+(\sy c)]$, although $\gr(\zs)$ is empty. Every accepted
-interaction of $v_{\fl} + y$ that uses the flow has the weight $\infty$, so
-a test $y$ without plain terms passes $v$ only if there is none, and then
-its contribution is its own scalar $y(\emptyconf) \in (0, \infty)$, and it
+interaction of $v_{\fl} + x$ that uses the flow has the weight $\infty$, so
+a test $x$ without plain terms passes $v$ only if there is none, and then
+its contribution is its own scalar $x(\emptyconf) \in (0, \infty)$, and it
 passes $\zs$; by Lemma~\ref{lem:erasure}(3), every test passes $\FGoI$ as
 its plain-free part does. The order is strict: the test $\emptyconf + [\sy
 a^+(\sy c), \sy b^-(\sy c)]$ passes $\zs$ and fails $v$. At $\Fone$,
@@ -1184,8 +1186,8 @@ Let $w$ be a finite flat point, $(t, t')$ a rectangle and $\lambda \in (0,
 
 \begin{proof}
 As for Proposition~\ref{focus:reverse-probe}, with $L$ empty, the accepted
-interactions other than the clause $\emptyconf$ are cycles in which $n \ge
-1$ flow instances alternate with $n$ probe instances, the classes
+interactions of $w_{\fl}$ and the probe are cycles in which $n \ge 1$ flow
+instances alternate with $n$ probe instances, the classes
 correspond to the words $i_1 \cdots i_n$ of flows up to rotation, and the
 automorphisms to the rotations that fix the word. One step changes. The
 flow instance between two consecutive probe instances meets the term $t$

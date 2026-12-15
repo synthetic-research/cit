@@ -113,53 +113,53 @@ reads is $\infty$, or exceeds $1$, against $v$ for every test; so $v$
 passes no test, and every $u$ lies below it. The other cases follow.
 
 \emph{(1) $\Ffin$, $s_v < \infty$.} The empty test $\zs$ passes $v$, so
-it passes $u$, and $s_u < \infty$. A test $y$ without plain terms has $\er\,
-y = y$; if $\Phi_y(v) < \infty$, it passes $v$, so it passes $u$, and
-$\Phi_y(u) < \infty$. So $u \sqsubseteq v$. Conversely, let these hold and
+it passes $u$, and $s_u < \infty$. A test $x'$ without plain terms has $\er\,
+x' = x'$; if $\Phi_{x'}(v) < \infty$, it passes $v$, so it passes $u$, and
+$\Phi_{x'}(u) < \infty$. So $u \sqsubseteq v$. Conversely, let these hold and
 let $x$ pass $v$. Then $\Phi_{\er x}(v) < \infty$, and $\er\, x$ has no
 plain term, so $\Phi_{\er x}(u) < \infty$, and $x$ passes $u$.
 
 \emph{(2) $\FGoI$.} Since $\Phi_x = \Phi_{\pf x}$, a test passes a point
 exactly when its plain-free part does. If $0 < s_v < \infty$, the test
-$\zs$ passes $v$, so $0 < s_u < \infty$; every test $y$ without plain terms
-with $\Phi_y(v) < \infty$ passes $v$, so $\Phi_y(u) < \infty$. Conversely,
+$\zs$ passes $v$, so $0 < s_u < \infty$; every test $x'$ without plain terms
+with $\Phi_{x'}(v) < \infty$ passes $v$, so $\Phi_{x'}(u) < \infty$. Conversely,
 if $x$ passes $v$, then $\Phi_{\pf x}(v) < \infty$, so $\Phi_{\pf x}(u) <
 \infty$, and $s_u + \Phi_x(u) \in (0, \infty)$ as $s_u > 0$.
 
 Let $s_v = 0$. The test $\emptyconf$ passes $v$, so $s_u + 1 < \infty$. If
-$y$ has no plain term and $\Phi_y(v) < \infty$, then $y + \emptyconf$, with
-the contribution $\Phi_y(v) + 1$ (\compIII, Lemma ``Three rules'', (X3)),
-passes $v$, so it passes $u$, and $\Phi_y(u) < \infty$; so $u \sqsubseteq
+$x'$ has no plain term and $\Phi_{x'}(v) < \infty$, then $x' + \emptyconf$, with
+the contribution $\Phi_{x'}(v) + 1$ (\compIII, Lemma ``Three rules'', (X3)),
+passes $v$, so it passes $u$, and $\Phi_{x'}(u) < \infty$; so $u \sqsubseteq
 v$. If $s_u = 0$ and $0 < \gw{v}(t, t') < \infty$, the reverse probe
 $\lambda\, [\sy a^+(t), \sy b^-(t')]$ with $\lambda\, \gw{v}(t, t') < 1$
 has a contribution in $(0, \infty)$ against $v$
 (Proposition~\ref{focus:reverse-probe}), so it passes $v$; it passes $u$
 only if $\gw{u}(t, t') > 0$. Conversely, let the conditions hold, let $x$
-pass $v$, and $y := \pf\, x$. Then $0 < \Phi_y(v) < \infty$, and
-$\Phi_y(u) < \infty$ as $u \sqsubseteq v$; it remains to see that $s_u +
-\Phi_y(u) > 0$. This is clear if $s_u > 0$, or if $y(\emptyconf) > 0$, as
-$\Phi_y(u) \ge y(\emptyconf)$. Otherwise $\Phi_y(v) > 0$ gives an accepted
-interaction $\Gamma$ of $v_{\fl} + y$ of nonzero weight, with the residual
+pass $v$, and $x' := \pf\, x$. Then $0 < \Phi_{x'}(v) < \infty$, and
+$\Phi_{x'}(u) < \infty$ as $u \sqsubseteq v$; it remains to see that $s_u +
+\Phi_{x'}(u) > 0$. This is clear if $s_u > 0$, or if $x'(\emptyconf) > 0$, as
+$\Phi_{x'}(u) \ge x'(\emptyconf)$. Otherwise $\Phi_{x'}(v) > 0$ gives an accepted
+interaction $\Gamma$ of $v_{\fl} + x'$ of nonzero weight, with the residual
 $\emptyconf$ and at least one flow instance. Take a unifier of $\Gamma$
 followed by $\nil$ for every variable. The ground pair of each flow
 instance has a positive ground weight in $v$, and a finite one by
-Lemma~\ref{focus:replacement}, as $\Phi_y(v) < \infty$; so it lies in
+Lemma~\ref{focus:replacement}, as $\Phi_{x'}(v) < \infty$; so it lies in
 $\gr(u)$. Lemma~\ref{focus:marked-support}(1), with $u$ and $v$ exchanged,
-gives an accepted interaction of $u_{\fl} + y$ of nonzero weight whose
-residual has no item, and $\Phi_y(u) > 0$.
+gives an accepted interaction of $u_{\fl} + x'$ of nonzero weight whose
+residual has no item, and $\Phi_{x'}(u) > 0$.
 
 \emph{(3) $\Fone$ and $\Fe$, $s_v = 1$.} The test $\zs$ has the outcome
 $\emptyconf$ against $v$, so it passes $v$, and $s_u = 1$. If $(t, t')
 \notin \gr(v)$, the probe $[\sy a^+(t), \sy b^-(t')]$ has the outcome
 $\emptyconf$ against $v$, so it passes $v$; it passes $u$ only if $\gw{u}(t,
 t') = 0$. So $\gr(u) \subseteq \gr(v)$. Conversely, let these hold, let $x$
-pass $v$, and let $y := \er\, x$ at $\Fone$ and $y := \pf\, x$ at $\Fe$.
-Then $\Phi_y(v) = 0$. If $\Phi_y(u) > 0$, then $y(\emptyconf) = 0$, as
-$\Phi_y(v) \ge y(\emptyconf)$, and $u_{\fl} + y$ has an accepted interaction
+pass $v$, and let $x' := \er\, x$ at $\Fone$ and $x' := \pf\, x$ at $\Fe$.
+Then $\Phi_{x'}(v) = 0$. If $\Phi_{x'}(u) > 0$, then $x'(\emptyconf) = 0$, as
+$\Phi_{x'}(v) \ge x'(\emptyconf)$, and $u_{\fl} + x'$ has an accepted interaction
 of nonzero weight with the residual $\emptyconf$ and a flow instance; the
 ground pairs of a grounding of it lie in $\gr(u) \subseteq \gr(v)$, and
-Lemma~\ref{focus:marked-support}(1) gives $\Phi_y(v) > 0$, which is not the
-case. So $s_u + \Phi_y(u) = 1$. At $\Fe$, the outcome $x \circ v_{\fl}$ has
+Lemma~\ref{focus:marked-support}(1) gives $\Phi_{x'}(v) > 0$, which is not the
+case. So $s_u + \Phi_{x'}(u) = 1$. At $\Fe$, the outcome $x \circ v_{\fl}$ has
 no clause other than $\emptyconf$, so neither has $x \circ u_{\fl}$, by
 Lemma~\ref{focus:marked-support}(2).
 
@@ -183,17 +183,17 @@ an instance has the weight $\infty$, so $\gw{u + v_\infty}(t, t') =
 by Theorem~\ref{thm:normal-form}(2); conversely, $N(u + v_\infty) = N(v)$
 gives back the conditions on the ground weights, by the first of these
 remarks and Theorem~\ref{thm:normal-form}(1). Now let $x$ pass $v$, with
-$y := \er\, x$ at $\Fone$ and $y := \pf\, x$ at $\Fe$, so that $\Phi_y(v) =
+$x' := \er\, x$ at $\Fone$ and $x' := \pf\, x$ at $\Fe$, so that $\Phi_{x'}(v) =
 c$. By Lemma~\ref{focus:masking}, applied twice,
 \begin{leftdisplay}
-\Phi_y(u + v_\infty) = \Phi_y\bigl(N(u + v_\infty)\bigr) =
-  \Phi_y\bigl(N(v)\bigr) = \Phi_y(v) = c.
+\Phi_{x'}(u + v_\infty) = \Phi_{x'}\bigl(N(u + v_\infty)\bigr) =
+  \Phi_{x'}\bigl(N(v)\bigr) = \Phi_{x'}(v) = c.
 \end{leftdisplay}
-By Lemma~\ref{focus:padding}, $\Phi_y(u + v_\infty)$ is $\Phi_y(u)$ plus
+By Lemma~\ref{focus:padding}, $\Phi_{x'}(u + v_\infty)$ is $\Phi_{x'}(u)$ plus
 the contributions of the classes that use a flow of $v_\infty$; each of
 them has the weight $\infty$, as one factor is $\infty$ and none is $0$,
-and $c$ is finite, so there are none, and $\Phi_y(u) = c$. So $s_u +
-\Phi_y(u) = 1$. At $\Fe$ the support condition passes from $v$ to $u$ by
+and $c$ is finite, so there are none, and $\Phi_{x'}(u) = c$. So $s_u +
+\Phi_{x'}(u) = 1$. At $\Fe$ the support condition passes from $v$ to $u$ by
 Lemma~\ref{focus:marked-support}(2), since $\gr(u) \subseteq \gr(v)$: a
 ground pair outside $\gr(v)$ has $\gw{v}(t, t') = 0$, so $\gw{u}(t, t') =
 0$.
