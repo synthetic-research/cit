@@ -612,9 +612,9 @@ Explicitly, $\varepsilon(\Gamma, \delta, \psi)$ has as instances the
 leaves $(v, u)$, with the labelled lists of the $\delta_v$; as inner links
 those of the $\delta_v$, with their stage marks; and as outer links those
 of $\Gamma$, a link at the position $r$ of $K_v$ being attached at
-$((v, u), q)$ for $(u, q) := \psi_v(r)$; a free one, $\lambda$ on a
-symbol $f$, has the mark $m_f + c'(\lambda)$, where $c'(\lambda)$ is its
-mark in $\Gamma$, and a forced one the mark $1$. A morphism $\zeta$ of $M_{m,m'}$, with the isomorphism
+$((v, u), q)$ for $(u, q) := \psi_v(r)$, and a free one, $\lambda$ on a
+symbol $f$, having the mark $m_f + c'(\lambda)$, where $c'(\lambda)$ is
+its mark in $\Gamma$. A morphism $\zeta$ of $M_{m,m'}$, with the isomorphism
 $(\phi, g)$ of the outer shapes and the isomorphisms
 $h_v = (\phi_v, g^v)$ of the shapes at the instances, goes to the
 isomorphism with the bijection $(v, u) \mapsto (\phi(v), \phi_v(u))$ and
@@ -670,16 +670,16 @@ degrees.
 
 Sets of symbols are the multiplicity functions $1_A$, and executing on $A$
 and then on $B$ is executing with $1_A + 1_B$, which is $2$ on $A \cap B$.
-In an expansion, an inner link carries the mark $1$; an outer link on $A$
-joins two literals that the first stage left unlinked, which are not
-required, so it is free, and its mark is $1 + 1 = 2$; and an outer link on
-$B \setminus A$ carries the mark $1$. So the links marked $2$ are the links
-on $A \cap B$ made in the second stage. An isomorphism keeps marks, so the
+In an expansion, a free inner link carries the mark $1$, and a free outer
+link on a symbol $f$ the mark $1 + 1$ if $f \in A$, and $0 + 1$ otherwise.
+An outer link on $A$ joins two literals that the first stage left unlinked,
+which are not required, so it is free. So the links marked $2$ are the
+links on $A \cap B$ made in the second stage. An isomorphism keeps marks, so the
 shapes with every mark $1$ form a union of components, which forgetting the
 marks carries isomorphically onto $\Sh_{A \cup B,O}$, each interaction
 accepted on $A \cup B$ having exactly one such marking. By
-Lemma~\ref{lem:extension}(3), $\Pol_B(\Pol_A(X))$ is therefore equivalent
-to the sum of $\Pol_{A \cup B,O}(X)$ and of the extension over the shapes
+Theorem~\ref{thm:substitution}(2) and Lemma~\ref{lem:extension}(3),
+$\Pol_B(\Pol_A(X))$ is therefore equivalent to the sum of $\Pol_{A \cup B,O}(X)$ and of the extension over the shapes
 with a mark $2$, such as the loop formed in the second stage of
 Example~\ref{ex:fixed-obligations}. That second summand is empty for every
 $X$ exactly when no shape has a free link on $A \cap B$, that is, when every
@@ -809,6 +809,6 @@ polynomials once each link records its stage
 (Theorem~\ref{thm:substitution}). Structural maximality evaluates, at each
 programme, the polynomial of its own obligations
 (Corollary~\ref{cor:executions}). What a context can see of an execution
-is the question of Section~\ref{sec:context}, and its answers are
-cardinalities in the sense of this section: the weights, and the counts
-through the inertia groupoids.
+is the question of Section~\ref{sec:context}; two of its observations, the
+weights and the counts, are cardinalities in the sense of this section, of
+the groupoids and of their inertia groupoids.
