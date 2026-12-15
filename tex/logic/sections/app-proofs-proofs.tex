@@ -551,6 +551,61 @@ with a variable has infinitely many ground instances, as substituting one
 ground term for all its variables gives an instance with this term in the
 place of a variable.
 
+\paragraph{Proof of Proposition~\ref{proofs:prop:wire}.} (1) Each clause of the tests has at most one literal, whose argument is a
+ground term or a variable that occurs nowhere else. By Lemma~\ref{lem:stars},
+and as the clause $\emptyconf$ of a test adds itself to the outcome
+(Lemma~\ref{interfaces:lem-scalars}), a point $r$ of $R_w$ meets $x^{l,m}$
+in
+\begin{leftdisplay}
+&x^{l,m} \circ r = (1 - lm) \emptyconf + \sum_E r(E) \, l^{i_E} m^{j_E}
+  \, [P_E],
+\end{leftdisplay}
+where $i_E$ and $j_E$ are the numbers of literals of the clause $E$ of $r$
+on $\sy a_1$ and on $\sy a_2$, and $[P_E]$ is the configuration of its
+plain terms. For $w$ this is $\emptyconf$; so is $x_c \circ w$, from one
+capping, and $x_* \circ w$, from two cappings of the weight $\frac14$
+besides $\frac12 \emptyconf$. Now let $r$ meet the four kinds of tests in
+$\emptyconf$ at $\Fe$. As the weights are positive, no clause of $r$ has a
+plain term, and the total weights $C_{ij}$ of the clauses with $i$ literals
+on $\sy a_1$ and $j$ on $\sy a_2$ satisfy
+\begin{leftdisplay}
+&\textstyle\sum_{i, j \ge 0} C_{ij} \, l^i m^j = lm \qquad \text{for } 0 <
+  l, m \le 1;
+\end{leftdisplay}
+at $l = m = 1$ the sum is $1$, so each $C_{ij}$ is finite. For a fixed $m$,
+the left side is a power series in $l$ with nonnegative coefficients and a
+finite sum at $l = 1$, which equals $ml$ on $(0, 1]$; by the uniqueness of
+power series its coefficients are those of $ml$. Reading these
+coefficients as power series in $m$ in the same way gives $C_{11} = 1$ and
+$C_{ij} = 0$ otherwise. So $r = \sum_E r(E) \, [\sy a_1^-(s_E), \sy
+a_2^+(t_E)]$, with the total weight $1$. The test $x_c$ meets $r$ in the
+total weight of the clauses whose two arguments unify with $c$ at once,
+times $\emptyconf$; so each $s_E$ and each $t_E$ unifies with $c_0$ and
+with $c_1$, and is a variable. Then $x_*$ meets $r$ in $(\frac12 + \sum_E
+r(E) \, k_E) \emptyconf$, where $k_E = \frac12$ if $s_E = t_E$, from two
+solvable cappings, and $k_E = 1$ otherwise, from four. So $s_E = t_E$ for
+every $E$, and $r = w$.
+
+(2) Let $U$ be a predicate on the points of an interface, and $x$ a test
+that meets every point satisfying $U$ in $\emptyconf$, that is, a test
+that satisfies the polar of $U$ at $\Fe$. Then $x$ and $x + \emptyconf$
+meet these points in $\emptyconf$ and in $2 \emptyconf$
+(Lemma~\ref{interfaces:lem-scalars}), which $\Fpow$ accepts. A point $r$ in
+the closure of $U$ at $\Fpow$ passes both: $x \circ r = 2^n \emptyconf$ and
+$x \circ r + \emptyconf = 2^{n'} \emptyconf$ for integers $n, n' \ge 0$.
+Then $2^n + 1 = 2^{n'}$, which forces $n = 0$, so $r$ meets $x$ in
+$\emptyconf$. Hence $r$ lies in the closure of $U$ at $\Fe$.
+
+(3) At $\Fone$ the computations of~(1) hold for the augmentations, which
+do not see the plain terms; so a point that meets the four kinds of tests
+in scalars of the augmentation $1$ has the stated form. Conversely,
+removing the plain terms of such a series gives $w$, and by the argument of
+Theorem~\ref{thm:plain-terms}, applied to every clause, a test meets the
+series and $w$ in scalars of the same augmentation; so the series passes
+every test that $w$ passes. (4) The proof of
+Proposition~\ref{prop:absorbed-act}, with $U := \cl\eqto{w}$, shows that $w
++ c$ satisfies $\cl\eqto{w}$, and $w + c \ne w$. \qed
+
 \paragraph{Proof of Lemma~\ref{proofs:lem:cut-out}.} Call the probes
 \begin{leftdisplay}
 &[\sy a^\mp(y)] \, w, \qquad [\sy a^\mp(c)] \, w, \qquad [\sy a^\mp(e)]
