@@ -1,4 +1,853 @@
 % Part D writes this file.
 \subsection{Proofs for Section~\ref{sec:types}}\label{app:proofs-types}
 
-To be written.
+This subsection computes the outcomes that the proof of
+Theorem~\ref{thm:infinite-bases} uses, and proves
+Proposition~\ref{types:prop-tensor},
+Theorem~\ref{thm:finite-presentations},
+Theorem~\ref{types:thm-bases-fset}, item~(3) of
+Proposition~\ref{types:prop-operations} at the foci other than $\Fset$,
+and Theorem~\ref{types:undecidable-equality}. In the first two parts, as
+in Section~\ref{types:sec-infinite}, $R = \{\sy a\}$ and $S = \{\sy b\}$,
+both with the sign $+$.
+
+\subsubsection{The outcomes in the proof of
+Theorem~\ref{thm:infinite-bases}}\label{types:app-outcomes}
+
+Each test $z_k$ is $z'_k$ or $\emptyconf + z'_k$, where $z'_k$ is the
+single clause $x_k = [\sy a^-(c_k)]$ or $[\sy a^-(c_k), \nil]$, with one
+literal and the weight $1$. For a point $u$ of $R$, the scalar $\emptyconf$
+has no literal on $R$, and $z'_k + u$ has no literal on the empty set of
+symbols; so independent parts~(X3) and $\sigma_\emptyset = \sigma$, from
+staging~(X2), give
+\begin{leftdisplay}
+(\emptyconf + z'_k + u)_R &= \emptyconf_\emptyset + (z'_k + u)_R =
+  \emptyconf + (z'_k + u)_R
+\end{leftdisplay}
+(\compIII, Lemma ``Three rules''). The outcome $(z'_k + u)_R$ is given by
+Lemma ``Cappings'' of \compIII, with $\sigma := u$ and $\tau := z'_k$:
+each clause $E$ of $u$ has one choice of caps, which caps each literal of
+$E$ with an instance of $z'_k$, and its capping is solvable exactly when
+$E$ fits $c_k$. So $(z'_k + u)_R$ is the sum, over the clauses $E$ of $u$
+that fit $c_k$, of $u(E)$ times the residual of the capping: the plain
+terms of $E$, under a substitution, together with one plain term $\nil$
+for each literal of $E$ when $z'_k = [\sy a^-(c_k), \nil]$. The clauses of
+$u$ without literals fit every $c_k$, with the residual $E$. Hence:
+\begin{enumerate}
+\item The clause $u_{k'}$ of $u^w$ fits $c_k$ exactly when $k' = k$, so
+  $x_k \circ u^w = w_k \emptyconf$. At $\Ffin$, $z_k \circ u^w = w_k
+  \emptyconf$, whose augmentation is finite exactly when $w_k$ is. At
+  $\FGoI$, $z_k \circ u^w = (1 + w_k) \emptyconf$, whose coefficient of
+  $\emptyconf$ lies in $(0, \infty)$ exactly when $w_k$ is finite.
+\item The point $\zs$ has no clause, so $z_{k''} \circ \zs = \emptyconf$ at
+  $\FGoI$, $\Fone$, $\Fe$ and $\Fset$.
+\item For $k \ne k'$ and $n, n' \ge 1$, the clause $E^k_n E^{k'}_{n'}$
+  fits no $c_{k''}$, since a substitution leaves the ground arguments $c_k$
+  and $c_{k'}$ unchanged and they are not both $c_{k''}$. So $z_{k''} \circ
+  E^k_n E^{k'}_{n'} = \emptyconf$ at $\Fone$, $\Fe$ and $\Fset$.
+\item The clause $u_k$ fits $c_k$, with the residual $\emptyconf$ against
+  $x_k$ and $[\nil]$ against $[\sy a^-(c_k), \nil]$. So $z_k \circ u_k =
+  2 \emptyconf$ at $\Fone$ and $\Fe$, which fails both, and $z_k \circ u_k
+  = \emptyconf + [\nil]$ at $\Fset$, which is not a multiple of
+  $\emptyconf$ and fails.
+\end{enumerate}
+The outcome $\emptyconf$ of items~(2) and~(3) passes $\Fone$, $\Fe$ and
+$\Fset$.
+
+\subsubsection{Proof of Proposition~\ref{types:prop-tensor}}%
+\label{types:app-tensor}
+
+Fix the focus. Every scalar lies on every interface, so the scalar
+$\emptyconf$ is a test of $S$, and a test of $R$, which lies on $R^*$,
+lies on $(R \otimes S)^* = R^* \otimes S^*$ and is also a test of $R
+\otimes S$: its tensor $y \otimes \zs = y + \zs = y$ with the zero test of
+$S$ (\compIII, Theorem ``A compact closed category''). Likewise a point
+$u$ of $R$ is the point $u + \zs$ of $R \otimes S$.
+
+\emph{Step 1: the literal-free part of a point of $V$.} For a point $v$ of
+$S$, all the literals of $v$ have the sign $+$, so no link joins two of
+them, and an interaction of $v$ that is connected and complete on $S$ is
+one instance of a clause without literals; so $v_S = \lfree(v)$. In the
+same way $\emptyconf \circ v = (v + \emptyconf)_S = \lfree(v) +
+\emptyconf$, and in particular $\emptyconf \circ \zs = \emptyconf$, which
+passes each of the five foci. So the test $\emptyconf$ satisfies
+$\pol\eqto{\zs}$, and every point $v$ with $V(v)$ passes it, as $V =
+\pol(\pol\eqto{\zs})$. This gives, at each focus:
+\begin{leftdisplay}
+&\aug(\lfree(v)) < \infty &&\text{at } \Ffin, \text{ as } \aug(\lfree(v) +
+  \emptyconf) < \infty,\\
+&\lfree(v)(\emptyconf) < \infty &&\text{at } \FGoI, \text{ as }
+  \lfree(v)(\emptyconf) + 1 < \infty,\\
+&\lfree(v) = \zs &&\text{at } \Fone \text{ and } \Fe, \text{ as }
+  \aug(\lfree(v)) + 1 = 1,\\
+&\lfree(v) = \lambda' \emptyconf \text{ for some } \lambda' \in [0,
+  \infty] &&\text{at } \Fset, \text{ as } \lfree(v) + \emptyconf \text{ is
+  a multiple of } \emptyconf.
+\end{leftdisplay}
+In each case, if a scalar $s$ passes the focus, so does $s + \lfree(v)$:
+at $\Ffin$ the augmentations add; at $\FGoI$ the coefficients of
+$\emptyconf$ add, and a number in $(0, \infty)$ plus one in $[0, \infty)$
+lies in $(0, \infty)$; at $\Fone$ and $\Fe$ nothing is added; and at
+$\Fset$, $\lambda_s \emptyconf + \lambda' \emptyconf = (\lambda_s +
+\lambda') \emptyconf$ with $\lambda_s + \lambda' \in (0, \infty]$ when
+$\lambda_s \in (0, \infty]$.
+
+\emph{Step 2: the tests of $U$ are tests of $W$.} Let $y$ be a test of $R$
+with $\pol(U)(y)$, and let $U(u')$ and $V(v)$. The series $u' + y$ has no
+literal on $S$, and $v$ none on $R$, so independent parts~(X3) give
+\begin{leftdisplay}
+y \circ (u' + v) &= (u' + y + v)_{R \cup S} = (u' + y)_R + v_S = y \circ
+  u' + \lfree(v),
+\end{leftdisplay}
+with $y$ read as a test of $R \otimes S$. The outcome $y \circ u'$ passes,
+so $y \circ (u' + v)$ passes, by Step~1. So $y$ satisfies $\pol(U + V)$,
+which is $\pol(\cl(U + V)) = \pol(W)$ (\compIII, Lemma ``Polars''(2)).
+
+\emph{Step 3: $f$ sends exactly the points of $U$ into $W$.} Let $f :=
+\mathrm{id}_R \otimes \zs \colon R \to R \otimes S$, the series
+$\mathrm{id}_R + \zs = \mathrm{id}_R$; for a point $u$ of $R$, $f \circ u$
+is $u$, read as the point $u + \zs$ of $R \otimes S$ (\compIII, Theorem
+``A compact closed category''). If $U(u)$, then $u + \zs$ is a sum with
+$U(u)$ and $V(\zs)$, and it satisfies $\cl(U + V) = W$. If $U(u)$ fails,
+then, as $U = \pol(\pol(U))$, some test $y$ with $\pol(U)(y)$ fails $u$.
+By Step~2, $y$ satisfies $\pol(W)$; and $y \circ (u + \zs) = y \circ u +
+\lfree(\zs) = y \circ u$, by the computation of Step~2 with $v := \zs$,
+fails. So $u + \zs$ does not satisfy $\pol(\pol(W))$, and not $W$, as $W
+\le \cl(W)$. Hence, for every point $u$ of $R$,
+\begin{leftdisplay}
+U(u) &\iff W(f \circ u).
+\end{leftdisplay}
+
+\emph{Step 4: transfer.} Let $X$ be a test basis of $W$, and $X'$ the set
+of the tests $y \circ f$ of $R$, for $y$ in $X$; it has at most the
+cardinality of $X$. For a point $u$ of $R$ and a test $y$ of $R \otimes
+S$, $(y \circ f) \circ u = y \circ (f \circ u)$ (\compIII, Lemma
+``Transfer''). So $u$ satisfies $\pol(X')$ exactly when $f \circ u$
+satisfies $\pol(X) = W$, that is, by Step~3, exactly when $U(u)$. So $X'$
+is a test basis of $U$, and $\tn_\foc(U) \le \tn_\foc(W)$.
+
+\emph{Step 5: the formula.} With $\alpha$ interpreted by $\ival{U}{U}$ and
+$\beta$ by $\ival{V}{V}$, both \tgt\ as $U$ and $V$ are closed
+(\compIII, Theorem ``Interval representation''(4)), the leaves of $\alpha
+\tp \beta$ stand for these types at the symbols $\sy a$ and $\sy b$, and
+the formula for their tensor $\ival{U}{U} \tp \ival{V}{V} = \ival{U \tp
+V}{U \tp V} = \ival{W}{W}$ (\compIII, Theorem ``Interval
+formulas''(1) and~(3)). \qed
+
+\subsubsection{Proof of Theorem~\ref{thm:finite-presentations}}%
+\label{types:app-presentations}
+
+\paragraph{At $\Ffin$ and $\FGoI$.} Let $e := \zs$ at $\Ffin$ and $e :=
+\emptyconf$ at $\FGoI$. At $\FGoI$ the verdict depends only on the parts
+without plain terms of the point and of the test
+(Lemma~\ref{lem:erasure}(3)); there we drop the clauses with plain terms
+from every point and test, so that every class has the residual
+$\emptyconf$. At both foci, the \emph{reading} of a test $x$ at a point
+$u$ is then the total weight of the classes of accepted interactions of
+$u + x$; $\Ffin$ asks that it be finite, and $\FGoI$ that it be finite and
+positive. Clauses without literals form classes of their own. We use
+Theorem ``Growth''(1) of \compIII\ in this form: if $u + x$ has an
+accepted interaction of cycle rank at least $2$ whose instances have
+nonzero weights, the reading is infinite. Indeed the finitely many clauses
+of the interaction, with their weights lowered to finite positive
+numbers, form a finite programme with a class of cycle rank at least $2$,
+whose measurement is infinite; its classes are classes of $u + x$, with
+weights at most those of $u + x$.
+
+\emph{Step 1: the atom.} Let $g := [\sy a^+(c)]$, $U_g := \cl(\{\zs,
+g\})$, and
+\begin{leftdisplay}
+x_g &:= e + \sum_{j \ge 1} \frac{1}{j^2}\, [\sy a^-(c)^j] + \sum_{d \ne
+  c} \infty\, [\sy a^-(d)].
+\end{leftdisplay}
+We show that a point $u$ passes $x_g$ exactly when (i) the clauses of $u$
+without literals have a finite total weight; (ii) every clause of $u$
+with a literal and a nonzero weight has exactly one literal, $\sy
+a^+(c)$; and (iii) these clauses have a total weight $W \le 1$.
+
+Let $u$ pass $x_g$; (i) is clear. Let $E$ be a clause of $u$ with
+literals and $u(E) > 0$. If some argument of $E$ is not $c$, a
+substitution makes every argument of $E$ ground and one of them, say $t$,
+other than $c$, as there are infinitely many ground terms. One instance
+of $E$, with this substitution, and for each of its literals $\sy
+a^+(t')$ one instance of $[\sy a^-(c)]$ if $t' = c$, and of $[\sy
+a^-(t')]$ otherwise, form an accepted interaction whose weight contains
+the factor $\infty$ of $[\sy a^-(t)]$ and is infinite. So all the
+arguments of $E$ are $c$. If $E$ has $r \ge 2$ literals, three instances
+of $E$ and $r$ instances of $[\sy a^-(c)^3]$, the $i$-th of which is
+linked to the $i$-th literal of each instance of $E$, form an accepted
+interaction with $3 + r$ instances and $3r$ links, of cycle rank $2(r -
+1) \ge 2$, and the reading is infinite. This gives~(ii). Under~(i)
+and~(ii), the accepted interactions with literals are stars: one instance
+of a clause $[\sy a^-(c)^j]$, whose $j$ literals are linked to instances
+of clauses with the one literal $\sy a^+(c)$, one each. A star has only
+the identity automorphism, as its centre is its only instance of its
+index (\compIII, Lemma ``Free action''). Summing over the clauses at the
+$j$ positions, the reading of $x_g$ at $u$ is
+\begin{leftdisplay}
+\text{the reading of } e + \text{the weight of } \lfree(u) + \sum_{j \ge
+  1} \frac{W^j}{j^2},
+\end{leftdisplay}
+which is finite exactly when $W \le 1$; this gives~(iii). Conversely,
+let $u$ satisfy (i)--(iii), and let $y$ pass $\zs$ and $g$. The accepted
+interactions of $u + y$ with literals are, in the same way, stars, with
+one instance of a clause $E$ of $y$ at the centre and $|E|$ leaves; the
+classes with the centre $E$ have the total weight $y(E)\, W^{|E|} \le
+y(E)$, the weight of the class of $g + y$ with $|E|$ instances of $g$
+around $E$. So the reading of $y$ at $u$ is at most the weight of
+$\lfree(u)$ plus the reading of $y$ at $g$, which is finite; and at
+$\FGoI$ it is at least $\lfree(y)(\emptyconf) = (y \circ
+\zs)(\emptyconf) > 0$. So $u$ passes $y$. As $x_g$ passes $\zs$ and $g$,
+by~(i)--(iii),
+\begin{leftdisplay}
+\pol(\{x_g\}) &= \cl(\{\zs, g\}) = U_g.
+\end{leftdisplay}
+
+\emph{Step 2: the second type.} Let $g'$ and $x'_g$ be the copies of $g$
+and $x_g$ in which every literal on $\sy a$ becomes a literal on $\sy b$
+with the opposite sign, and $V' := \cl(\{\zs, g'\}) = \pol(\{x'_g\})$, a
+closed predicate on the points of $\{\sy b\}$ with the sign $-$; Step~1,
+which does not depend on the name or the sign of the symbol, describes
+it, with $\sy b^-$ in place of $\sy a^+$. The dual $B$ of the \tgt\ type
+$\ival{V'}{V'}$ lies on $S$, and its points satisfy
+\begin{leftdisplay}
+V := \pol(V') &= \cl(\{x'_g\}) = \pol(\{\zs, g'\}).
+\end{leftdisplay}
+So $\ival{U_g}{U_g}$ and $B = \ival{V}{V}$ are finitely presented, and
+the points of both have literals. Let $W := U_g \tp V = \cl(U_g + V)$.
+
+\emph{Step 3: the tests of the tensor.} Let $x$ be a test of $R \otimes
+S$ with $\pol(W)(x)$. For a point $v$ of $S$ with $V(v)$, staging gives
+\begin{leftdisplay}
+\bigl((g + x)_{\{\sy a\}} + v\bigr)_S &= (g + x + v)_{R \cup S} = x \circ
+  (g + v),
+\end{leftdisplay}
+which passes, as $g + v$ satisfies $U_g + V$. So the series $(g +
+x)_{\{\sy a\}}$, whose literals are on $\sy b$ with the sign $-$,
+satisfies $\pol(V) = V'$; and so does $(\zs + x)_{\{\sy a\}}$. Call a
+clause of $x$ \emph{eligible} when its weight is not zero and one
+substitution maps all its arguments to $c$. Each clause $E$ of $x$ whose
+arguments on $\sy a$ one substitution maps to $c$ gives, with one
+instance of $g$ at each of its literals on $\sy a$, a class of $g + x$ of
+the weight $x(E)$, whose residual is $E$ without its literals on $\sy a$,
+under the most general such substitution. By Step~1 for $V'$, an
+eligible clause has at most one literal on $\sy b$. Call \emph{$q$-clauses}
+the eligible clauses with one literal on $\sy b$, and
+\emph{$r$-clauses} those with none and at least one literal on $\sy a$;
+let $q_j$ and $r_j$ be the total weights of those with $j$ literals on
+$\sy a$. Then
+\begin{leftdisplay}
+\sum_{j \ge 0} q_j &\le 1, & \sum_{j \ge 1} r_j &< \infty,
+\end{leftdisplay}
+and the clauses of $x$ without literals have a finite total weight.
+
+\emph{Step 4: trees and cycles.} For $k \ge 2$ let $u_k := e + P$ with $P
+:= [\sy a^+(c), \sy b^+(c)^k]$. In an accepted interaction of $u_k + x$
+with literals, every instance of a clause of $x$ is linked only to
+instances of $P$, which are ground, so its clause is eligible. Direct
+each link on $\sy b$ from the instance of $P$ to that of $x$, and each
+link on $\sy a$ from the instance of $x$ to that of $P$. An instance of
+$P$ has one incoming and $k$ outgoing links; an instance of a $q$-clause
+with $j$ literals on $\sy a$ has one incoming and $j$ outgoing links;
+and one of an $r$-clause has none incoming. A finite connected graph has
+at least as many links as instances, less one; here the links number the
+instances with an incoming link. So at most one instance has none: the
+interaction is a tree directed away from an instance of an $r$-clause, or
+it has one directed cycle, which alternates instances of $P$ and of
+$q$-clauses, with trees directed away from it.
+
+Let $F(s) := \sum_j q_j s^j$ and $H(s) := F(s)^k$, nondecreasing and
+continuous on $[0, 1]$, with $H(1) \le 1$. Call \emph{planted} a tree
+whose root is an instance of $P$ with its literal on $\sy a$ left
+unlinked. Each of the $k$ children of its root is an instance of a
+$q$-clause whose $j$ children are roots of planted trees; and its only
+automorphism is the identity, as an isomorphism that fixes the root
+fixes, along the links, every instance. So the planted trees with at most
+$n$ levels of instances of $P$ have the total weight $H^n(0)$, and all of
+them the weight $t := \lim_n H^n(0)$, the least fixed point of $H$ in
+$[0, 1]$. The trees directed away from an instance of an $r$-clause have
+the total weight $\sum_j r_j t^j < \infty$. On a cycle, an instance of $P$
+chooses one of its $k$ outgoing links to continue the cycle, and carries
+planted trees through its $k - 1$ other children; an instance of a
+$q$-clause chooses one of its $j$ outgoing links. With one instance of
+$P$ on the cycle marked, the cycles with $n$ instances of $P$ have the
+total weight $L^n$, where
+\begin{leftdisplay}
+L &:= k\, F(t)^{k-1} F'(t) = H'(t),
+\end{leftdisplay}
+with the derivative from the left, possibly infinite, when $t = 1$. The
+automorphisms of a cycle act freely on its $n$ markings (\compIII, Lemma
+``Free action''), so the classes of cycles have the total weight $\sum_{n
+\ge 1} L^n / n$. With the weights of $e$ and of the clauses of $x$
+without literals, the reading of $x$ at $u_k$ is finite exactly when $L <
+1$; at $\FGoI$ it is positive, as $u_k$ contains $\emptyconf$.
+
+\emph{Step 5: criticality.} We show that $L \ge 1$ exactly when
+\begin{leftdisplay}
+F(1) &= 1 & &\text{and} & \sum_{j \ge 1} j\, q_j &= \frac{1}{k}.
+\end{leftdisplay}
+If $q_0 = 0$, then $H(0) = 0$, so $t = 0$ and $L = k F(0)^{k-1} F'(0) =
+0$, as $k \ge 2$; and the condition fails, as then $\sum_j j q_j \ge
+F(1)$. Let $q_0 > 0$, so that $t \ge H(0) > 0$. If $F$ is constant, $L =
+0$ and $\sum_j j q_j = 0$. Otherwise $F > 0$ and $F' > 0$ on $(0, 1)$,
+and $H$ is strictly convex there, as $H'' = k(k - 1) F^{k-2} F'^2 + k
+F^{k-1} F''$. If $t < 1$, strict convexity on $[t, 1]$ gives $H'(t) <
+(H(1) - H(t))/(1 - t) \le 1$. If $t = 1$, then $F(1) = 1$, and $H'(1) \le
+1$: otherwise $H(s) < s$ for some $s < 1$, and as $H(0) \ge 0$, $H$ would
+have a fixed point below $s$, against the choice of $t$. So $L \ge 1$
+exactly when $t = 1$ and $H'(1) = k \sum_j j q_j = 1$. Conversely, if
+$F(1) = 1$ and $\sum_j j q_j = 1/k$, then $q_0 > 0$, as otherwise $\sum_j
+j q_j \ge F(1) = 1$, and $F$ is not constant; so $H(1) = 1$ and $H'(1) =
+1$, strict convexity gives $H(s) > s$ for $0 < s < 1$, and $H(0) > 0$. So
+$t = 1$ and $L = 1$.
+
+\emph{Step 6: no finite test basis.} By Steps~4 and~5, a test of $W$
+fails $u_k$ for at most one $k$, the one with $\sum_j j q_j = 1/k$. The
+test
+\begin{leftdisplay}
+x_k &:= e + \Bigl(1 - \frac{1}{k}\Bigr) [\sy b^-(c)] + \frac{1}{k}\, [\sy
+  b^-(c), \sy a^-(c)]
+\end{leftdisplay}
+satisfies $\pol(W)$: by stability, $\pol(W) = \pol(U_g + V) = \pol(\{\zs,
+g\} + \{x'_g\})$, and by staging, as above, $x_k$ meets $\zs + x'_g$ and
+$g + x'_g$ in the outcomes of $x'_g$ against $(\zs + x_k)_{\{\sy a\}} = e
++ (1 - 1/k) g'$ and $(g + x_k)_{\{\sy a\}} = e + g'$, which satisfy $V'$
+by Step~1. Its $F(s)$ is $1 - 1/k + s/k$, so it fails $u_k$, and $u_k$
+does not satisfy $W$. A finite test basis $X$ of $W$ lies in $\pol(W)$,
+so some $u_k$ passes all its tests and satisfies $\pol(X) = W$, which is
+absurd.
+
+\paragraph{At $\Fset$.} Let $U = \pol(X)$ and $V = \pol(Y)$ with $X =
+\{x_1, \dots, x_m\}$ and $Y = \{y_1, \dots, y_n\}$, on disjoint
+interfaces $R$ and $S$, and $W := U \tp V = \cl(U + V)$, so that $\pol(W)
+= \pol(U + V)$. A point or a test is impossible exactly when it passes
+nothing, as the clause without literals that makes it impossible stays
+in every outcome.
+
+\emph{The empty cases.} If $U$ or $V$ is false, so is $U + V$; then
+$\pol(W)$ is true, and $W$ is false, which is the polar of the impossible
+test $[\nil]$ alone; and as $\pol(\emptyset)$ is true, $m \ge 1$ or $n
+\ge 1$, so $1 \le mn + 2m + 2n$. If $U$ and $V$ hold of some points, but
+$\pol(U)$ or $\pol(V)$ is false, then $U$ or $V$ is true and holds of an
+impossible point; so $\pol(U + V)$ is false, $W$ is true, and the empty
+set is a test basis. From now on, $U$, $V$, $\pol(U)$ and $\pol(V)$ all
+hold of something, so that no point of $U$ or of $V$ and no test in $X$
+or $Y$ is impossible.
+
+\emph{Cones of sums.} For points $u$ of $R$ and $v$ of $S$, the
+coordinates of $R$ and of $S$ are disjoint, and
+\begin{leftdisplay}
+C(u + v) &= C(u) \oplus C(v),\\
+D(u + v) &= \bigl(D(u) \oplus C(v)\bigr) \cup \bigl(C(u) \oplus
+  D(v)\bigr),
+\end{leftdisplay}
+where $A \oplus B$ is the set of the vectors $(\gamma, \eta)$ with $\gamma
+\in A$ and $\eta \in B$.
+
+\emph{Admissibility.} Let $U(u)$ and $V(v)$. The test $x_i$, read on $R
+\otimes S$, meets $u + v$ in $x_i \circ u + \lfree(v)$, by independent
+parts, as in Appendix~\ref{types:app-tensor}, and $\lfree(v) =
+v(\emptyconf)\, \emptyconf$; so it passes. Likewise for $y_j$. The lifts
+are not impossible and have the weight $1$ at $\emptyconf$. The marked
+lift of $x_i$ has the cones $D = D(x_i) \oplus C_S$ and $C = D \cup
+\{0\}$, where $C_S$ is the set of all the vectors on $S$; a nonzero
+vector of $C$ in $C(u + v)$ would put a vector of $C(u) \cap D(x_i)$, and
+$u$ would fail $x_i$ (Lemma~\ref{types:lem-verdict}). So the lift passes
+$u + v$, and so does the marked lift of $y_j$. The lift of $x_i$ and
+$y_j$ without plain terms has $D = \emptyset$ and $C = C(x_i) \oplus
+C(y_j)$; a vector of $C \cap D(u + v)$ would put a vector of $D(u)$ in
+$C(x_i)$ or one of $D(v)$ in $C(y_j)$. So all the tests pass the sums,
+hence the points of $W$ (\compIII, Lemma ``Polars''(2)).
+
+\emph{Two backgrounds.} Let $w$ pass all the tests; it is not
+impossible. Write $s := w(\emptyconf)\, \emptyconf$, and $w_R$ and $w_S$
+for the sums of the clauses of $w$ with literals that are all on $R$, and
+all on $S$. Against $x_i$, a clause of $w$ with a literal on $S$ takes
+part in no accepted interaction, so $x_i \circ w = x_i \circ (s + w_R)$,
+and $s + w_R$ satisfies $U$; likewise $s + w_S$ satisfies $V$. Let $u_0$
+and $v_0$ be $s + w_R$ and $s + w_S$ with the plain terms deleted from
+every clause and the weights of equal clauses added. A ground instance of
+a clause of $u_0$ extends to one of the clause of $w_R$ that it comes
+from, with the same literals, so $C(u_0) = C(w_R)$, while $D(u_0)$ is
+empty and $u_0$ has the weight of $w$ at $\emptyconf$. By
+Lemma~\ref{types:lem-verdict}, $u_0$ passes every test that $s + w_R$
+passes, so $U(u_0)$; likewise $V(v_0)$.
+
+\emph{Positivity.} Let $z$ satisfy $\pol(W)$; it is not impossible. If
+$w(\emptyconf) = 0$, then $w_R + w_S$ satisfies $U + V$, and $z$ passes
+it, so $z(\emptyconf) > 0$ or $C(w_R + w_S) \cap C(z) \ne \{0\}$, and
+$C(w_R + w_S) \subseteq C(w)$. So, by Lemma~\ref{types:lem-verdict}, $z$
+fails $w$ only if $D(w) \cap C(z)$ or $C(w) \cap D(z)$ is not empty, that
+is, by Lemma~\ref{types:lem-balancing}, only through an accepted
+interaction with a nonzero weight and a residual other than
+$\emptyconf$.
+
+\emph{Centres.} For an integral vector $\gamma \ne 0$ on $R$, let
+$P_\gamma$ be the point of $R$ with one ground clause of the count vector
+$\gamma$ and the weight $1$, and $P^{\nil}_\gamma$ the same with the plain
+term $\nil$ added to the clause; let $P_0 := \zs$. Define $P'_\eta$ and
+$P'^{\nil}_\eta$ on $S$ in the same way.
+
+\begin{lemma}[Extension]\label{types:lem-extension}
+Let $\gamma \ne 0$ be an integral vector on $R$.
+\begin{enumerate}
+\item If $u_0 + P_\gamma$ does not satisfy $U$, then $\gamma + \kappa \in
+  D(x_i)$ for some $i$ and some $\kappa \in C(u_0)$.
+\item If $u_0 + P_\gamma$ satisfies $U$ and $u_0 + P^{\nil}_\gamma$ does
+  not, then $\gamma + \kappa \in C(x_i)$ for some $i$ and some $\kappa \in
+  C(u_0)$.
+\end{enumerate}
+The same holds on $S$, with $v_0$, $P'_\eta$, $P'^{\nil}_\eta$ and the
+tests $y_j$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Some $x_i$ fails $u_0 + P_\gamma$. This point is not impossible, its
+cone $D$ is empty, its cone $C$ contains $C(u_0)$, and its weight at
+$\emptyconf$ is that of $u_0$, which passes $x_i$. By
+Lemma~\ref{types:lem-verdict}, the failure is a vector $\alpha \gamma +
+\kappa_0$ of $D(x_i)$, with a rational $\alpha \ge 0$ and $\kappa_0 \in
+C(u_0)$. If $\alpha = 0$, then $u_0$ fails $x_i$; so $\alpha > 0$, and
+$\gamma + \kappa_0 / \alpha \in D(x_i)$. (2) Some $x_i$ fails $u_0 +
+P^{\nil}_\gamma$. Its cone $C$ is that of $u_0 + P_\gamma$, which passes
+$x_i$; so the failure is a vector of $D(u_0 + P^{\nil}_\gamma) \cap
+C(x_i)$, which has the form $\alpha \gamma + \kappa_0$ with $\alpha > 0$
+and $\kappa_0 \in C(u_0)$; divide by $\alpha$.
+\end{proof}
+
+\emph{Completeness.} Let $z$ satisfy $\pol(W)$ and fail $w$. By
+positivity, $w + z$ has an accepted interaction $\Gamma$ with a nonzero
+weight and a residual other than $\emptyconf$. Ground it, and let
+$(\gamma, \eta) \ne (0, 0)$ be the sum of the count vectors of its
+instances of clauses of $w$, which is also that of its instances of
+clauses of $z$. The grounded instances of clauses of $z$ in $\Gamma$ and
+one instance of each of the clauses of $P_\gamma$ and $P'_\eta$ that
+exist have equal count vectors, and a bijection between their literals
+that keeps coordinates links them; we call this the \emph{matching} of
+$\Gamma$. Each of its connected components is accepted, with a nonzero
+weight.
+
+\emph{Case I: $u_0 + P_\gamma$ does not satisfy $U$, or $v_0 + P'_\eta$
+does not satisfy $V$.} Say the first; then $\gamma \ne 0$, and
+Lemma~\ref{types:lem-extension}(1) gives $\gamma + \kappa \in D(x_i)$,
+with $\kappa \in C(u_0)$. Take the marked lift of $x_i$. The second is
+the same, with the marked lift of a test $y_j$.
+
+\emph{Case II: $u_0 + P_\gamma$ satisfies $U$, and $v_0 + P'_\eta$
+satisfies $V$.} Then $z$ passes their sum, so no instance of a clause of
+$z$ in $\Gamma$ is marked, as the component of the matching that
+contained it would have a residual other than $\emptyconf$. So an
+instance of a clause of $w$ in $\Gamma$ is marked. If $\gamma \ne 0$,
+then $u_0 + P^{\nil}_\gamma$ does not satisfy $U$: otherwise $z$ would
+pass $u_0 + P^{\nil}_\gamma + v_0 + P'_\eta$, while the matching, with
+$P^{\nil}_\gamma$ in place of $P_\gamma$, has a component with the plain
+term $\nil$ in its residual. So Lemma~\ref{types:lem-extension}(2) gives
+$\gamma + \kappa \in C(x_i)$, with $\kappa \in C(u_0)$; if $\gamma = 0$,
+take any $i$ and $\kappa := 0$. In the same way $\eta + \mu \in C(y_j)$,
+with $\mu \in C(v_0)$. Take the lift of $x_i$ and $y_j$ without plain
+terms.
+
+\emph{The separating star.} Let $\kappa = \sum_l \lambda_l \gamma_l$,
+with rationals $\lambda_l > 0$ and count vectors $\gamma_l$ of ground
+instances of clauses of $w_R$, and likewise $\mu$ in Case~II; choose a
+positive integer $N$ that makes every coefficient $N \lambda_l$ an
+integer. The vector $N(\gamma + \kappa, \eta)$ in Case~I, and $N(\gamma +
+\kappa, \eta + \mu)$ in Case~II, is integral, not zero, and lies in the
+region of the chosen lift, so the lift has a clause with this count
+vector. Take one instance of it, $N$ instances of each instance of a
+clause of $w$ in $\Gamma$, with its ground substitution, and $N
+\lambda_l$ instances of the clause of $\gamma_l$, with its ground
+instance; link all their literals to the literals of the clause of the
+lift, keeping coordinates. This interaction is connected, as every
+instance is linked to the clause of the lift, complete and solvable, and
+its weight is not zero. Its residual contains the plain term $\nil$ of
+the lift in Case~I, and the plain term of a marked instance of a clause
+of $w$ in Case~II. So $w$ fails the lift, against the choice of $w$.
+Hence $w$ passes every test of $\pol(W)$, and $W(w)$: the at most $mn +
+2m + 2n$ tests form a test basis of $W$.
+
+\emph{The subcategory.} The dual of a finitely presented \tgt\ type
+exchanges $T$ and $G$. The tensor of two of them is generated by $G + H$,
+by stability, and has a finite test basis by what precedes; the par is
+the dual of the tensor of the duals. The units are finitely presented:
+the points of $\unitp$ form the closed predicate $\cl\eqto{\zs}$ on the
+scalars (\compIII, Proposition ``Tensor and par of closed
+predicates''(2)), which at $\Fset$ holds of the scalars $\mu\,
+\emptyconf$ with $\mu \in [0, \infty]$, and is $\pol(\{\emptyconf\})$; and
+$\unitm$ is its dual. As the subcategory is full, the $*$-autonomous
+structure of $\Tight$ (\compIII, Theorem ``Interval formulas''(3))
+restricts to it.
+
+\paragraph{At $\Fone$ and $\Fe$.} At $\Fone$ the verdict depends only on
+the erasures of the point and of the test (Lemma~\ref{lem:erasure}(3)).
+At $\Fe$ a test $x$ passes $u$ exactly when $x \circ u = \emptyconf$: the
+classes have the total weight $1$, and none of nonzero weight has a
+residual other than $\emptyconf$. At both foci, call the total weight of
+the classes the \emph{reading}. Write $c_0$, $c_1$ and $c_2$ for the
+ground terms of the opening of Section~\ref{sec:types}, and
+\begin{leftdisplay}
+\beta &:= \tfrac{1}{4}, & \lambda &:= \tfrac{1}{4096}, & t_j &:=
+  \lambda\, 16^j, & d_j &:= \tfrac{2^j}{8}, & s_j &:= 1 - \beta - t_j,
+\end{leftdisplay}
+for $j = 0, 1, 2$, so that $d_j^4 = t_j$ and $(s_0, s_1, s_2) =
+(\frac{3071}{4096}, \frac{191}{256}, \frac{11}{16})$. A \emph{test
+polynomial} $Q$ in $X$, $Y$ and $Z$ with nonnegative coefficients stands
+for the test without plain terms that gives the clause of $i$, $k$ and
+$l$ literals $\sy a^-(c_0)$, $\sy a^-(c_1)$ and $\sy a^-(c_2)$ the
+coefficient of $X^i Y^k Z^l$, and $\emptyconf$ the constant coefficient.
+Against a point $s \emptyconf + w_1 [\sy a^+(c_0)] + w_2 [\sy a^+(c_1)] +
+w_3 [\sy a^+(c_2)]$, its classes with literals are stars around one
+instance of a clause of $Q$, with trivial automorphism groups, and the
+outcome is $(s + Q(w)) \emptyconf$.
+
+\emph{Step 1: the first type.} Let $p_j := s_j \emptyconf + t_j [\sy
+a^+(c_0)] + t_j [\sy a^+(c_1)] + d_j [\sy a^+(c_2)]$, with the weight
+vector $g_j := (t_j, t_j, d_j)$. A test polynomial passes $p_j$ exactly
+when $Q(g_j) = \beta + t_j$. The monomial $X^i Y^k Z^l$ takes at $g_j$
+the value $\lambda^\epsilon\, 16^{j\epsilon}$, with $\epsilon := i + k +
+l/4$; so, with $v(z) := (1, z, z^2)$, its values at the three points form
+the column $\lambda^\epsilon v(16^\epsilon)$, and the required values form
+$\beta v(1) + \lambda v(16)$. The identity
+\begin{leftdisplay}
+2\, v(4096) + 596700\, v(8) &= 317696\, v(1) + 279006\, v(16)
+\end{leftdisplay}
+gives, with $\delta := 1/2285625344$, the test polynomial
+\begin{leftdisplay}
+Q_0 &:= (\beta - 317696\, \delta) + \Bigl(1 - \frac{279006\,
+  \delta}{\lambda}\Bigr) X\\
+&\phantom{:=}\ + \frac{\delta}{\lambda^3} (X^3 + Y^3) + 512 \cdot
+  596700\, \delta\, Z^3,
+\end{leftdisplay}
+whose coefficients are $\frac{2230815}{8928224}$,
+$\frac{139504}{279007}$, $\frac{8388608}{279007}$ twice, and
+$\frac{149175}{1116028}$, all positive, and which takes the required
+values. Let
+\begin{leftdisplay}
+P(w) &:= \prod_{j=0}^{2} \sum_{i=1}^{3} (w_i - g_{ji})^2,
+\end{leftdisplay}
+a polynomial that is nonnegative and vanishes exactly at $g_0$, $g_1$
+and $g_2$, and let $S_P$ be the sum of the monomials in the support of
+$P$. The columns of $1$, $X$ and $X^3$ are $v(1)$, $\lambda v(16)$ and
+$\lambda^3 v(4096)$, which are linearly independent, so a linear
+combination of $1$, $X$ and $X^3$ can be subtracted from $S_P$ to give a
+polynomial $S'_P$ that vanishes at $g_0$, $g_1$ and $g_2$. For a small
+$\vartheta > 0$, $Q := Q_0 + \vartheta S'_P$ has nonnegative
+coefficients, positive at the monomials of $Q_0$ and of $P$, and for a
+small $\varepsilon > 0$ so has $Q' := Q + \varepsilon P$; both take the
+required values. Let $T_{\mathrm{out}}$ be the sum of the ground clauses
+without plain terms whose literals are $\sy a^-$ and one of whose
+arguments is not $c_0$, $c_1$ or $c_2$, each with the weight $1$. The
+three tests
+\begin{leftdisplay}
+Q, \qquad Q + T_{\mathrm{out}}, \qquad Q'
+\end{leftdisplay}
+pass $p_0$, $p_1$ and $p_2$, as $T_{\mathrm{out}}$ meets no clause of
+theirs. Let $u$ pass the three tests. The classes of $u + Q$ are classes
+of $u + Q + T_{\mathrm{out}}$, and both readings are $1$, so no class
+with an instance of $T_{\mathrm{out}}$ has a nonzero weight. So every
+clause of $u$ with literals and a nonzero weight has all its arguments
+among $c_0$, $c_1$ and $c_2$: otherwise a ground instance of it with an
+argument outside them meets the clause of $T_{\mathrm{out}}$ with the same
+count vector. Such a clause with $r \ge 2$ literals would form, with
+three of its instances and the clauses $X^3$, $Y^3$ and $Z^3$ of $Q$ at
+its $r$ literals, an interaction of cycle rank $2(r - 1)$, and make the
+reading infinite (\compIII, Theorem ``Growth''(1)). So these clauses have
+one literal, and the cubes of $Q$ make their total weights $w_1$, $w_2$
+and $w_3$ on $c_0$, $c_1$ and $c_2$ finite. At $\Fe$, a marked clause of
+this kind, or a clause without literals other than $\emptyconf$, would
+give a residual other than $\emptyconf$, so $u = s \emptyconf + w_1 [\sy
+a^+(c_0)] + w_2 [\sy a^+(c_1)] + w_3 [\sy a^+(c_2)]$. At $\Fone$ the
+erasure of $u$ has this form. Then $s + Q(w) = 1 = s + Q'(w)$, so $P(w) =
+0$, $w = g_j$ for some $j$, and $s = 1 - Q(g_j) = s_j$: the point $u$, or
+at $\Fone$ its erasure, is $p_j$. So $U := \cl(\{p_0, p_1, p_2\})$ is the
+polar of the three tests, and $\ival{U}{U}$ is finitely presented.
+
+\emph{Step 2: the second type.} On $S = \{\sy b\}$, let $V :=
+\cl\eqto{\beta \emptyconf}$. The tests $(1 - \beta) \emptyconf$ and $(1 -
+\beta) \emptyconf + \sum_t [\sy b^-(t)]$, over all ground terms $t$, pass
+$\beta \emptyconf$. A point $v$ that passes both has no clause with
+literals and a nonzero weight, as a ground instance of one would meet the
+clauses $[\sy b^-(t)]$, and its clauses without literals have the total
+weight $\beta$, and are $\beta \emptyconf$ at $\Fe$. Every such point
+passes every test that $\beta \emptyconf$ passes, as only the clauses
+without literals of the test meet it. So $V$ is the polar of the two
+tests, $\ival{V}{V}$ is finitely presented, and its points have no
+literals.
+
+\emph{Step 3: the tests of the tensor.} Let $W := U \tp V$; by stability,
+$\pol(W) = \pol(\{p_j + \beta \emptyconf : j = 0, 1, 2\})$. The points
+used below have their literals on $\sy a$, with arguments among $c_0$,
+$c_1$ and $c_2$, so a clause of a test with a literal on $\sy b$ meets
+none of them. For a clause $E$ of a test whose literals are on $\sy a$,
+an \emph{assignment} gives each literal of $E$ one of $c_0$, $c_1$ and
+$c_2$, such that one substitution maps each argument to the term it is
+given. In an accepted interaction with such a point, each instance of $E$
+has the assignment read from the ground literals it is linked to, and an
+isomorphism, which keeps positions and the clauses of the point, keeps
+it. So the test can be replaced by the sum, over the clauses $E$ and
+their assignments, of the ground clause of the assignment with the
+weight of $E$: the classes and their groups do not change. At $\Fone$ we
+erase plain terms. At $\Fe$, a clause with a plain term and an
+assignment would meet $p_j$, whose three coordinates have positive
+weights, in a class with a plain term in its residual; so a test of $W$
+has none. Thus a test $T$ of $W$ acts on these points as a test
+polynomial $Q_T$, with a constant term $\kappa_T$. Against $p_j + \beta
+\emptyconf$ it gives $\beta + s_j + Q_T(g_j) = 1$, so $Q_T(g_j) = t_j$,
+and the columns of the monomials of $Q_T$, with the column $v(1)$ for
+$\kappa_T$, weighted by the coefficients, add up to $\lambda v(16)$. The
+functional
+\begin{leftdisplay}
+\Lambda(a_0, a_1, a_2) &:= 256\, a_0 - 32\, a_1 + a_2, \qquad \Lambda(v(z))
+  = (z - 16)^2,
+\end{leftdisplay}
+vanishes at $\lambda v(16)$, is $225$ at $v(1)$, and is nonnegative on
+every column; as each coordinate of the sum is finite, $\Lambda$ may be
+applied term by term, and every term vanishes. So $\kappa_T = 0$, and
+every monomial of $Q_T$ with a nonzero coefficient has $\epsilon = 1$: it
+is $X$, $Y$ or $Z^4$. Their coefficients $x$, $y$ and $z$ satisfy $x + y
++ z = 1$, as $Z^4$ takes the value $d_j^4 = t_j$. Conversely every such
+triple gives a test of $W$.
+
+\emph{Step 4: realising polynomials.} For polynomials $F$ and $H$ in $X$
+and $Y$ with nonnegative finite coefficients and $F(0, 0) = 0$, let $w(F,
+H)$ be the point that gives the clause of $i$ literals $\sy a^+(c_0)$ and
+$k$ literals $\sy a^+(c_1)$ the coefficient of $X^i Y^k$ in $F$, and the
+same clause with one more literal $\sy a^+(c_2)$ the coefficient of $X^i
+Y^k$ in $H$. Against the test $x X + y Y + z Z^4$, a clause from $F$ is
+the centre of a star of leaves $X$ and $Y$; a clause from $H$ is linked,
+through its one literal on $c_2$, to an instance of $Z^4$, which is linked
+to four such clauses, each with its leaves, and to nothing else. These
+trees have trivial groups, and summing over the clauses at each
+position, the test meets $w(F, H)$ in
+\begin{leftdisplay}
+\bigl(F(x, y) + z\, H(x, y)^4\bigr) \emptyconf.
+\end{leftdisplay}
+By Step~3 this holds for every test of $W$.
+
+\emph{Step 5: exact identities.} Let $h_j := (\frac{1}{4})_j / j!$, the
+coefficients of $(1 - t)^{-1/4}$, with the rising factorial $(\frac14)_j$
+and $(\frac14)_0 := 1$; let $H_N(t) := \sum_{j=0}^{N} h_j t^j$ and $F_N(t)
+:= 1 - (1 - t) H_N(t)^4$, for $N \ge 1$. From $(j + 1) h_{j+1} = (j +
+\frac14) h_j$,
+\begin{leftdisplay}
+(1 - t) H_N'(t) - \tfrac14 H_N(t) &= -\bigl(N + \tfrac14\bigr) h_N
+  t^N,\\
+F_N'(t) &= (4N + 1)\, h_N t^N H_N(t)^3.
+\end{leftdisplay}
+All the coefficients of $H_N^3$ of degrees $0$ to $3N$ are positive, and
+$F_N(0) = 0$; so $F_N$ has nonnegative coefficients, positive exactly in
+the degrees $N + 1$ to $4N + 1$. By Step~4, with $t := x + y$ and $z = 1
+- t$, the point $w(F_N(X + Y), H_N(X + Y))$ meets every test of $W$ in
+$(F_N(t) + (1 - t) H_N(t)^4) \emptyconf = \emptyconf$, so it satisfies
+$W$.
+
+\emph{Step 6: no finite test basis.} Let $T_1, \dots, T_p$ be tests of
+$W$, with the triples $(x_i, y_i, z_i)$. Let $r$ be the number of the
+pairs $(x_i, y_i) \ne (0, 0)$, choose $N$ with $N + 1 \ge 2r$, and let
+\begin{leftdisplay}
+J(X, Y) &:= (X + Y)^{N + 1 - 2r} \prod_{(x_i, y_i) \ne (0, 0)} (y_i X -
+  x_i Y)^2,
+\end{leftdisplay}
+a nonzero homogeneous polynomial of degree $N + 1$, nonnegative for
+nonnegative arguments, which vanishes at every pair $(x_i, y_i)$. It is
+positive at some $(x, y)$ with $x, y > 0$ and $x + y < 1$, off the
+finitely many lines on which it vanishes. Every monomial of degree $N + 1$
+has a positive coefficient in $F_N(X + Y)$, so $F := F_N(X + Y) +
+\epsilon J$ has nonnegative coefficients for a small $\epsilon > 0$. The
+point $w(F, H_N(X + Y))$ meets each $T_i$ in $\emptyconf$, and the test $x
+X + y Y + (1 - x - y) Z^4$ of $W$ in $(1 + \epsilon J(x, y))
+\emptyconf$, which fails. So $\pol(\{T_1, \dots, T_p\}) \ne W$. This
+covers $p = 0$, with $J = (X + Y)^{N + 1}$. \qed
+
+\subsubsection{Proof of Theorem~\ref{types:thm-bases-fset}}%
+\label{types:app-bases-fset}
+
+Part~(2) is proved in Section~\ref{types:sec-bases-fset}. Write $e_{\sy a,
+t}$ for the unit vector at the coordinate $(\sy a, t)$. For a set $K$ of
+integral vectors $\gamma \ne 0$ that is closed under sums, let
+$T^{\nil}_K$ be the test $\emptyconf$ plus one ground clause $[\gamma,
+\nil]$ of the weight $1$ for each $\gamma \in K$; its cone $D$ is the set
+of the positive rational multiples of the vectors of $K$. Let $T_D$ be
+$\emptyconf$ plus one ground clause $[\gamma]$ without plain terms for
+each integral $\gamma \ne 0$; its cone $D$ is empty. Both pass a point $p$
+that is not impossible exactly when $D(p) \cap C(T) = C(p) \cap D(T) =
+\emptyset$ (Lemma~\ref{types:lem-verdict}).
+
+(1) The relation $\gr(v)$ is finite, and $C(v)$ is generated by the
+vectors $e_{\sy a, t} + e_{\sy b, t'}$, for $(t, t') \in \gr(v)$. Let $F$
+be the finite set of the coordinates of these vectors. As a finitely
+generated cone of rational vectors on $F$, $C(v)$ is the set of the
+nonnegative vectors on $F$ with $\ell_1 \ge 0$, \dots, $\ell_r \ge 0$,
+for finitely many rational linear forms $\ell_1, \dots, \ell_r$ (Weyl
+and Minkowski). Take the tests $T^{\nil}_K$ for $K$ the set of the
+integral vectors with a positive entry outside $F$, and for $K$ the set
+of the integral vectors on $F$ with $\ell_q < 0$, one for each $q$; the
+test $T_D$; and the zero series if $v(\emptyconf) > 0$, or, if
+$v(\emptyconf) = 0$, the tests $[\sy a^+(t), \sy b^-(t')]$ for $(t, t')
+\in \gr(v)$. Each set $K$ is closed under sums and misses $C(v)$, and
+$D(v)$ is empty, so these tests pass $v$; the zero series passes it when
+$v(\emptyconf) > 0$, and $[\sy a^+(t), \sy b^-(t')]$ when its vector lies
+in $C(v)$. Let $u$ pass them all. It is not impossible; an integral
+vector of $C(u)$ outside $C(v)$ would lie in one of the sets $K$, so
+$C(u) \subseteq C(v)$; $T_D$ gives $D(u) = \emptyset$; and either
+$u(\emptyconf) > 0$, or $v(\emptyconf) = 0$ and every vector $e_{\sy a,
+t} + e_{\sy b, t'}$ of $v$ lies in $C(u)$, so that $C(v) \subseteq C(u)$.
+By Theorem~\ref{types:order-fset}, $u \le v$.
+
+(3) \emph{The point $v_1$.} Its cone $C(v_1)$ is the set of the vectors
+$\gamma$ with $\gamma(\sy a, t) = \gamma(\sy b, t)$ for every $t$, and
+$D(v_1)$ is empty. Let $\delta(\gamma)_t := \gamma(\sy a, t) - \gamma(\sy
+b, t)$, and choose a total order on the ground terms. Let $\Omega^+$ be
+the set of the vectors $d \ne 0$ with finitely many nonzero entries whose
+first nonzero entry is positive, and $\Omega^- := -\Omega^+$; each is
+closed under sums, and $\Omega^+$, $\Omega^-$ and $\{0\}$ partition these
+vectors. Let $K_\pm$ be the set of the integral $\gamma$ with
+$\delta(\gamma) \in \Omega^\pm$. The four tests
+\begin{leftdisplay}
+\zs, \qquad T_D, \qquad T^{\nil}_{K_+}, \qquad T^{\nil}_{K_-}
+\end{leftdisplay}
+pass $v_1$, as $v_1(\emptyconf) > 0$ and $\delta$ vanishes on $C(v_1)$. A
+point $u$ that passes them is not impossible, has $u(\emptyconf) > 0$ and
+$D(u) = \emptyset$, and an integral vector of $C(u)$ outside $C(v_1)$
+would lie in $K_+$ or $K_-$; so $u \le v_1$ by
+Theorem~\ref{types:order-fset}, and $\tn_{\Fset}(\cl\eqto{v_1}) \le 4$.
+The vectors $e_{\sy a, c}$ and $e_{\sy b, c}$ lie outside $C(v_1)$, and
+their sum inside, so $\tn_{\Fset}(\cl\eqto{v_1}) \ge 2$ by
+Lemma~\ref{types:lem-pairwise}.
+
+\emph{The point $v_2$.} Let $t_n := \sy f^n(c)$ for $n \ge 0$, pairwise
+distinct ground terms. Let $\gamma$ be an integral vector whose nonzero
+entries lie at the coordinates $(\sy a, t_n)$ and $(\sy b, t_n)$ for $n <
+M$, with $\alpha_n := \gamma(\sy a, t_n)$ and $\beta_n := \gamma(\sy b,
+t_n)$. The vectors that generate $C(v_2)$ are $e_{\sy a, t} + e_{\sy b,
+t}$ and $e_{\sy a, t} + e_{\sy b, \sy f(t)}$, so $\gamma$ lies in
+$C(v_2)$ exactly when each entry $\alpha_n$ can be split between the
+coordinates $(\sy b, t_n)$ and $(\sy b, t_{n+1})$ so as to fill the
+entries $\beta_n$ exactly. With $S_n := \sum_{l \le n} (\alpha_l -
+\beta_l)$, which is the part sent from $(\sy a, t_n)$ to $(\sy b,
+t_{n+1})$, this is
+\begin{leftdisplay}
+0 \le S_n \le \beta_{n+1} \quad (n < M - 1), \qquad S_{M-1} = 0.
+\end{leftdisplay}
+Given $m \ge 2$, let $M := m + 2$ and $\beta_n := 3$ for all $n < M$, and,
+for $i = 1, \dots, m$, let $\gamma^{(i)}$ have the sums $S^{(i)}_n := 1$
+for $n < M - 1$ and $n \ne i$, $S^{(i)}_i := -1$ and $S^{(i)}_{M-1} :=
+0$; its entries $\alpha^{(i)}_n = 3 + S^{(i)}_n - S^{(i)}_{n-1}$, with
+$S^{(i)}_{-1} := 0$, lie between $1$ and $5$. Then $\gamma^{(i)} \notin
+C(v_2)$, as $S^{(i)}_i < 0$, while $\gamma^{(i)} + \gamma^{(j)}$, for $i
+\ne j$, has the sums $2$, except $0$ at $i$, at $j$ and at $M - 1$, and
+the entries $6$ on $\sy b$, so it lies in $C(v_2)$. By
+Lemma~\ref{types:lem-pairwise}, $\tn_{\Fset}(\cl\eqto{v_2}) \ge m$ for
+every $m$. When the set of symbols is countable, so is the set of the
+integral vectors; the zero series, $T_D$ and the tests $\emptyconf +
+[\gamma, \nil]$, for the integral $\gamma \notin C(v_2)$, then form a
+countable test basis, by the argument for $v_1$. \qed
+
+\subsubsection{Joins at \texorpdfstring{$\Ffin$, $\FGoI$, $\Fone$ and
+$\Fe$}{F\_fin, F\_GoI, F\_1 and F\_[ ]}}\label{types:app-operations}
+
+The polar of the join $\cl(\{u_1, u_2\})$ is the set of the tests that
+pass $u_1$ and $u_2$ (\compIII, Lemma ``Polars''(2)).
+
+\emph{At $\Ffin$ and $\FGoI$.} Let $w$ be a finite flat point with
+$\cl\eqto{w} = \cl(\{u_1, u_2\})$. By
+Proposition~\ref{focus:reverse-probe}, the test $\lambda [\sy a^+(t), \sy
+b^-(t')]$, for $\lambda \in (0, \infty)$, meets a finite flat point $p$
+in $(p(\emptyconf) - \log(1 - \lambda\, \gw{p}(t, t'))) \emptyconf$ when
+$\lambda\, \gw{p}(t, t') < 1$, and in $\infty \emptyconf$ otherwise.
+Against $u_1$ and $u_2$, whose weight at $\emptyconf$ is $0$ at $\Ffin$
+and $1$ at $\FGoI$, it passes exactly when $\lambda\, \gw{u_i}(t, t') <
+1$. At a ground pair that $u_1$ and $u_2$ do not relate, all these tests
+pass $u_1$ and $u_2$, hence $w$, which forces $w(\emptyconf) < \infty$,
+and $w(\emptyconf) > 0$ at $\FGoI$; then such a test passes $w$ exactly
+when $\lambda\, \gw{w}(t, t') < 1$. Comparing the sets of the $\lambda$
+that pass,
+\begin{leftdisplay}
+\gw{w}(t, t') &= \max\bigl(\gw{u_1}(t, t'), \gw{u_2}(t, t')\bigr),
+\end{leftdisplay}
+which is $1$ when $t = c$ or $t' = c$, and $0$ otherwise. By
+Lemma~\ref{focus:fresh}(1), applied to the flow $[\sy a^-(c), \sy
+b^+(y)]$ with a symbol that occurs in no flow of $w$ in place of $y$, the
+flows of $w$ of which $[\sy a^-(c), \sy b^+(y)]$ is an instance have the
+total weight $1$; and so have the flows of which $[\sy a^-(y), \sy
+b^+(c)]$ is an instance. No flow of $w$ lies in both families: its two
+arguments would be distinct variables, and $w$ would relate every ground
+pair. All these flows have $(c, c)$ as an instance, so $\gw{w}(c, c) \ge
+2$, against the display.
+
+\emph{At $\Fone$ and $\Fe$.} The test $\frac12 \emptyconf + \mu [\sy
+a^+(c), \sy b^-(c)]$, with $-\log(1 - \mu) = \frac14$, meets $u_1$ in
+$(\frac12 + \frac12) \emptyconf$ and $u_2$ in $(\frac14 + \frac12 +
+\frac14) \emptyconf$, by Proposition~\ref{focus:reverse-probe}, and it
+fails $\zs$; so the join is not true. A scalar test $\lambda \emptyconf$
+passes $u_1$ only for $\lambda = \frac12$, and $u_2$ only for $\lambda =
+\frac34$, so no scalar test passes both. Let $w$ be any point. Its
+clauses without literals stay in every outcome. If they are $s
+\emptyconf$ with $s \le 1$, or, at $\Fone$, if their total weight $s$ is
+at most $1$, then $w$ passes the scalar test $(1 - s) \emptyconf$, which
+does not pass both $u_1$ and $u_2$; otherwise $w$ passes no test. In
+both cases $\pol\eqto{w} \ne \pol(\{u_1, u_2\})$. \qed
+
+\subsubsection{Proof of Theorem~\ref{types:undecidable-equality}}%
+\label{types:app-point-equality}
+
+\emph{The outcome.} Compute $f_M \circ u = (u + f_M)_R$ with the programme
+of the clauses of $u$ and $f_M$ (\compIII, Lemma ``Three rules'', (X1)).
+The literals of $u$ on $R$ are positive and those of $f_M$ negative, so a
+link joins an instance of $u$ to one of a clause of $f_M$, on the same
+symbol, and no instance has a loop. An instance of $u$ or of a transition
+clause has two literals on $R$, and the start and end clauses one each.
+So an accepted interaction, which is connected and links every literal on
+$R$, is a path or a cycle that alternates instances of $u$ and of clauses
+of $f_M$. A transition clause takes a configuration through its literal
+$\sy n^-$ and passes the next one through $\sy p^-$, and an instance of
+$u$, through its one variable, makes the argument of the literal $\sy
+p^-$ before it equal to that of the literal $\sy n^-$ after it. A cycle
+has only instances of $u$ and of transition clauses. Around a cycle with
+$n \ge 1$ transition instances, whose clock variables are $y_3^{(1)},
+\dots, y_3^{(n)}$ in the order of the cycle, the links ask for
+$y_3^{(l+1)} \eqd \sy s(y_3^{(l)})$ and $y_3^{(1)} \eqd \sy
+s(y_3^{(n)})$, so no cycle is solvable. The ends of a path have one link
+each, so they are instances of the start and the end clause; as the
+start clause has only $\sy p^-$ and the end clause only $\sy n^-$, a path
+runs from an instance of the start clause through $k \ge 0$ transition
+instances to an instance of the end clause. Its equations are solved
+from the start: after $l$ transitions the configuration is a ground term
+$\mathrm{cf}(q, \sy s^{m_1}(\nil), \sy s^{m_2}(\nil), \sy s^l(\nil))$, and,
+as $M$ is deterministic, the literal $\sy n^-$ of exactly one transition
+clause, and of no end clause, unifies with it when $q \ne q_h$, while
+only that of the end clause does when $q = q_h$. So a path is solvable
+exactly when its transitions are the first $k$ steps of the run of $M$
+from $q_0$ with both counters $0$, and the run is in $q_h$ after them;
+there is one such path if $M$ halts, and none otherwise. Its residual is
+$[\sy o^+(\nil)] = e$, its weight is $1$, and its group is trivial, as it
+has one instance of the start clause (\compIII, Lemma ``Free action'').
+So $f_M \circ u$ is $e$ or $\zs$, and $f_M$ is a map $A \to B$ at every
+focus, as $B$ has no tests.
+
+(1) The zero morphism $\zs$ is a map $A \to B$ with $\zs \circ u = \zs$,
+and $u$ is the only point of $A$; so $f_M$ and $\zs$ are point-equal
+exactly when $M$ does not halt. The map $M \mapsto f_M$ is computable,
+and the set of the machines that do not halt is not recursively
+enumerable \cite{Minsky1967}. So point equality is co-r.e.-hard, and a
+recursively enumerable proof system that proves exactly the true point
+equalities would enumerate the machines that do not halt.
+
+(2) With these tests, $u$ passes every test of $\pol\eqto{u}$, and $\zs$
+and $e$ pass $\emptyconf$, as $\emptyconf \circ \zs = \emptyconf \circ e
+= \emptyconf$; so the types are compatible at every focus that accepts
+$\emptyconf$, as the five foci do. For the test condition, $(\emptyconf
+\circ f_M) \circ u = \emptyconf \circ (f_M \circ u) = \emptyconf$
+(\compIII, Lemma ``Transfer''), so $\emptyconf \circ f_M$ satisfies
+$\pol\eqto{u}$; the same holds for $\zs$. The points, and point equality,
+are unchanged.
+
+(3) A class of degree $n$ has at most $n$ instances, as every degree is
+at least $1$. With finitely many clauses there are, up to isomorphism,
+finitely many interactions with at most $n$ instances, and whether one is
+solvable and accepted, its residual and its group can be computed, as
+unification can \cite{Robinson1965}. So each degree is a finite sum that
+can be computed exactly. The path of a halting run with $k$ transitions
+has $k + 2$ instances of clauses of $f_M$ and $k + 1$ of $u$, so the
+degree $2k + 3$. \qed
