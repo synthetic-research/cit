@@ -885,3 +885,327 @@ point (Lemma~\ref{lem:nets-uniform}).
 The wire is then closed, by Theorem~\ref{thm:closed-wire}, (v)
 $\Rightarrow$ (iii), and as $\foc_+$ accepts $\emptyconf$, (iii)
 $\Rightarrow$ (i) gives the rest. \qed
+
+\subsubsection{The proofs of Section~\ref{sec:finite-tests}}\label{proofs:app-finite}
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:factorisation}.} Composition
+in $\Prog$ is associative (Theorem~\ref{thm:prog}), so a test $z \circ p
+\circ h$ meets a point $u$ of the interface of $F$ in $z \circ (p \circ (h
+\circ u))$.
+
+\emph{Proof nets pass.} Let $u$ be the series of a proof net of $F$. The
+focus accepts $\emptyconf$, so $u$ is a uniform point with \compat\ types
+(the proof of Theorem~\ref{thm:later}(3)), and a point of $F$ in each unary
+interpretation; by Lemma~\ref{lem:block-tests}(2), each morphism $h$ of
+such an interpretation, with the block $b$, sends $u$ to a point that
+satisfies $\Sigma_b$. In the interpretation of step~(e) by the type $A$,
+$u$ is a point of $F$, so $u' = \kappa \circ u$ is a point of $F'$ in the
+free interpretation, and Lemma~\ref{lem:block-tests}(2) gives the same for
+the morphisms $h' \circ \kappa$. As $\Phi_h$ cuts out $\Sigma_b$, $p \circ
+h \circ u = w$ for every $p$ in $\Phi_h$, and $w$ passes the tests $z$:
+those of~(1) by their definition, and the eight tests at $\Fone$ and
+at~$\Fe$.
+
+\emph{Only proof nets pass.} Let $u$ pass the tests of~(1), or those
+of~(2), and at $\Fone$ let it have no plain term. Let $h$ be in $H_F$,
+with the block $b$, and $p$ in $\Phi_h$. The point $v := p \circ h \circ
+u$ of $R_w$ passes the tests $z$ of the statement. In~(1), $v$ then
+satisfies $\cl\eqto{w}$, which is $\eqto{w}$, as the wire is closed.
+In~(2), at $\Fe$, the eight tests single out $w$ among all points of
+$R_w$; at $\Fone$, they single it out among the points without plain
+terms, and $v$ has none, as $u$, $h$ and $p$ have none and a residual
+consists of expressions of the linked clauses. So $p \circ h \circ u = w$
+for every $p$ in $\Phi_h$, and $h \circ u$ satisfies $\Sigma_b$.
+
+Thus, in each unary interpretation among those of
+Corollary~\ref{rem:slack-closed}, for each switching, each choice of tests
+of the leaves and each block $b$, executing the leaves outside $b$ in $u +
+\sum_{b' \ne b} \tau^{b'}$ gives a point that satisfies $\Sigma_b$, as
+Lemma~\ref{lem:block-tests}(2) says of a point of $F$; executing the leaves
+of $b$ as well then gives $\emptyconf$, by staging and the computation that
+follows Lemma~\ref{lem:block-tests}, as Lemma~\ref{lem:block-tests}(3)
+says. The same holds for $u'$ and $F'$ in the free interpretation. Steps
+(a) to~(e) of the proof of Theorem~\ref{thm:later}(3)
+(Appendix~\ref{proofs:app-compatible}) use of $u$ only these two
+conclusions of Lemma~\ref{lem:block-tests}, in these interpretations, and
+of $u'$ only step~(b), which uses them in the free interpretation. So these
+steps apply, and $u$ is the series of a proof net of $F$. \qed
+
+\paragraph{Proof of Lemma~\ref{lem:caps}.} (1) The cap test is a test of
+$R$ and $u$ is a point, so Lemma~\ref{lem:stars} applies to $\sigma := u$
+and $\tau := \Lambda(\lambda, t)$, on $R$. A clause $E$ of $u$ has a
+choice of caps only if $\lambda_{\sy a} > 0$ for the symbols $\sy a$ of
+its literals, that is, if $\lambda^E > 0$, and then exactly one, whose
+capping has the weight $u(E) \lambda^E$. The capping is solvable exactly
+when $E$ fits $t$: a cap whose argument is a variable has its own variable
+in each instance, which occurs in one equation. By independent parts, $(s
++ \Lambda(\lambda, t)) \circ u = s + \Lambda(\lambda, t) \circ u$.
+
+(2) Let $d(E)$ be the number of literals of $E$ on $R_0$. All clauses fit
+$t$ and have $\lambda^E > 0$, so, by~(1), the three tests give the
+augmentations $\sum_E u(E) \lambda^E$, $\frac12 + \sum_E u(E) \lambda^E \,
+2^{-d(E)}$ and $\frac34 + \sum_E u(E) \lambda^E \, 4^{-d(E)}$. If all
+three are $1$, every $u(E) \lambda^E$ is finite, and
+\begin{leftdisplay}
+&\textstyle\sum_E u(E) \lambda^E \bigl(2^{-d(E)} - \frac12\bigr)^2 =
+  \frac14 - \frac12 + \frac14 = 0,
+\end{leftdisplay}
+so $d(E) = 1$ for every clause, as $u(E) \lambda^E > 0$. Conversely, if
+$d(E) = 1$ for every clause and $\sum_E u(E) \lambda^E = 1$, the three
+augmentations are $1$. \qed
+
+\paragraph{Proof of Lemma~\ref{lem:switching-tests}.} Each leaf has one
+literal in $u$, in the wire of its pair, and one in $x$, in the block test
+of its block, with the opposite sign. So the proof of
+Proposition~\ref{prop:partitions} applies, for the partition of the leaves
+into pairs and their partition into blocks, with one change: the
+configurations have variables. But the equations of an interaction equate
+variables, so it is solvable, and its residual is $\emptyconf$ if it is
+complete, as then every expression is a linked literal. So $x \circ u = c'
+\emptyconf$, where $c'$ is the number of components of the multigraph whose
+vertices are the pairs and the blocks, with an edge for each leaf between
+its pair and its block, if it is a forest, and $c' = \infty$ otherwise. A
+pair has two leaves, so this multigraph is that of the blocks and the pairs
+with each edge cut in two by a vertex; it is a forest exactly when that one
+is, with the same number of components. At $\Fone$, $u$ passes $x$ exactly
+when $c = 1$, that is, when the multigraph of the blocks and the pairs is a
+tree. As in Section~\ref{sec:linkings}, contracting the components of the
+switched syntax tree, which are trees, keeps the number of components and
+whether there is a cycle; so this holds for every switching exactly when
+the linking is a proof net. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:finite-tests}.} \emph{Proof nets
+pass.} A linking pairs each $i \in L^+$ with a leaf $\varphi(i) \in L^-$ of
+the same atom, for a bijection $\varphi$, and its series is $u = \sum_{i
+\in L^+} w^{i \varphi(i)}$, where $w^{ij} := [\sy a_i^+(y), \sy
+a_j^-(y)]$. Each clause $E$ of $u$ has one literal at a leaf in $L^+$ and
+one in $L^-$, so $\lambda^E = 1/n$; and it fits the arguments $y$, $c_0$,
+$c_1$ and $\bar c$, but not $c_\pm$, as $c_0$ and $c_1$ do not unify. So,
+by Lemma~\ref{lem:caps}, $u$ passes all the tests of $\mathcal{T}_\Gamma$
+but the exclusion tests; for the marginal test of $k$, only the wire at $k$
+contributes, with the weight $1$. Against $z^i$, a clause of $z^i$ with
+literals at $j$ and $k$ has one of them, say $k$, different from
+$\varphi(i)$. Its literal at $k$ can only be linked to an instance of
+$w^{\varphi^{-1}(k) k}$, whose literal at $\varphi^{-1}(k) \ne i$ no
+literal of $z^i$ can be linked to. Wires alone are not complete either, so
+the only accepted interaction is the clause $\emptyconf$ alone, and $z^i
+\circ u = \emptyconf$. By Lemma~\ref{lem:switching-tests}, $u$ passes the
+switching tests, as the linking is a proof net.
+
+\emph{Only proof nets pass.} Let $u$ pass all these tests.
+
+(a) By Lemma~\ref{lem:caps}(2), with $R_0$ the symbols of the leaves in
+$L^+$, and then in $L^-$, every clause of $u$ has exactly one literal at a
+leaf in $L^+$ and one at a leaf in $L^-$, and $\sum_E u(E) \lambda^E = 1$.
+So $\lambda^E = 1/n$ for every clause, the clauses have the total weight
+$n$, and, as $u$ has no plain terms, every clause is $[\sy a_i^+(t), \sy
+a_j^-(t')]$ with $i \in L^+$ and $j \in L^-$.
+
+(b) By Lemma~\ref{lem:caps}(1), the marginal test of $k$ gives $\sum u(E)
+= 1$, over the clauses $E$ with a literal at $k$.
+
+(c) The ground test $\Lambda(\lambda, c_0)$ gives $\frac1n \sum u(E) = 1$,
+over the clauses that fit $c_0$; as the clauses have the total weight $n$,
+every clause fits $c_0$, and likewise $c_1$. So $t$ and $t'$ unify with
+$c_0$ and with $c_1$: they are variables. The sharing test gives $1 + \sum
+u(E) = 1$, over the clauses that fit $c_\pm$, which are those with $t \ne
+t'$. So every clause is a wire $w^{ij}$, and $u = \sum_{i, j}
+\omega_{ij} \, w^{ij}$ with $\omega_{ij} := u(w^{ij})$ finite; by~(b),
+every row and every column of the matrix $\omega$ adds up to $1$.
+
+(d) If $\omega_{ij} > 0$ and $\omega_{ik} > 0$ for $j \ne k$, one instance
+of the clause of $z^i$ for $\{j, k\}$, linked at $i$ and $j$ to an instance
+of $w^{ij}$, and at $i$ and $k$ to an instance of $w^{ik}$, is an accepted
+interaction, whose only automorphism is the identity
+(Lemma~\ref{lem:free-action}). With the clause $\emptyconf$, this gives
+$\aug(z^i \circ u) \ge 1 + \omega_{ij} \omega_{ik} > 1$. So each row of
+$\omega$ has one nonzero entry, which is $1$, and, as the columns add up
+to $1$, $u = \sum_{i \in L^+} w^{i \varphi(i)}$ for a bijection $\varphi
+\colon L^+ \to L^-$.
+
+(e) The atom test gives $\frac1n \bigl|\{i \in L^+ : \bar c_{\zeta_i} =
+\bar c_{\zeta_{\varphi(i)}}\}\bigr| = 1$. So $\zeta_{\varphi(i)} = \zeta_i$
+for every $i$, and $u$ is the series of a linking. By
+Lemma~\ref{lem:switching-tests}, the linking is a proof net. \qed
+
+\paragraph{Proof of Theorem~\ref{thm:later}(5).} The series of a proof net
+is a uniform point (Lemma~\ref{lem:nets-uniform}). For the converse, let $R
+:= \{\sy a_1, \dots, \sy a_n\}$ and $R' := \{\sy d_1, \dots, \sy d_m\}$,
+with the sign $+$, and let $A$ and $B$ be the tensors of the types of the
+$\alpha_i$ and of the $\beta_j$, on $R$ and $R'$. In every interpretation,
+$\Gamma$ stands for $A^* \tm B$, whose points are the maps $A \to B$
+(Theorem~\ref{thm:interval-formulas}(2)).
+
+\emph{Generated types.} Let each atom $\zeta$ be interpreted by the type
+generated by a predicate $U_\zeta$ on the points of $\{\sy a\}$. Let $V$ be
+the predicate satisfied by the sums of a point satisfying $U_{\alpha_i}$,
+relabelled to $\sy a_i$, for each $i$, and $W$ the predicate satisfied by
+the sums of a point satisfying $U_{\beta_j}$, relabelled to $\sy d_j$, for
+each $j$. By Proposition~\ref{prop:lattice}(2) and stability, the points of
+$A$ are $\cl(V)$, whatever the brackets, and the tests of $B$ are
+$\pol(W)$. So, if $f$ is a map $A \to B$,
+\begin{leftdisplay}
+&\foc\bigl(x \circ (f \circ v)\bigr) \quad \text{whenever } V(v) \text{
+  and } \pol(W)(x). \qquad (*)
+\end{leftdisplay}
+
+\emph{Uniform points are proof nets.} Let $f$ be a uniform point without
+plain terms. Its literals on $R$ are negative and those on $R'$ positive.
+For a clause $E$ of $f$, let $\mathrm{out}(E)$ be $E$ without its literals
+on $R$, and $d(E)$ the number of these literals. In each interpretation
+below, the points satisfying $V$ are sums of scalars and of clauses with
+one literal each. We compute $f \circ v = (v + f)_R$ by
+Lemma~\ref{lem:stars}, with $\sigma := f$ and $\tau$ the clauses of $v$
+that have literals; by independent parts, the scalars of $v$ pass through
+execution unchanged, and so do those of the points of $R'$ that tests meet
+below. We write $\Lambda(1/m, t)$ for the cap test on $R'$ with all weights
+$1/m$.
+
+(1) \emph{One output, with a variable.} Let every $U_\zeta$ be $\eqto{[\sy
+a^+(y)]}$. By Lemma~\ref{lem:stars}, the only point $\sum_i [\sy a_i^+(y)]$
+satisfying $V$ has the image $\sum_E f(E) \, \mathrm{out}(E)$, a point of
+$R'$ without plain terms. The only point $\sum_j [\sy d_j^+(y)]$ satisfying
+$W$ passes the three tests of Lemma~\ref{lem:caps}(2) for the weights $1/m$
+and $R_0 := R'$, the tests $[\sy d_j^-(y)]$, and $\Lambda(1/m, c_0)$ and
+$\Lambda(1/m, c_1)$. By~$(*)$, so does the image. By
+Lemma~\ref{lem:caps}, every clause of the image has one literal, the
+clauses at $\sy d_j$ have the total weight $1$, and their arguments unify
+with $c_0$ and with $c_1$, so they are variables. Hence the image is
+$\sum_j [\sy d_j^+(y)]$: every clause $E$ of $f$ has $\mathrm{out}(E) =
+[\sy d_j^+(y)]$ for some $j$, with a variable $y$, and for each $j$ these
+clauses have the total weight $1$.
+
+(2) \emph{One input, and $n = m$.} Fix $\mu_0 \in (0, 1)$ with $\mu_0^2 > 1
+- 1/\max(n, m)$, and let $\mu$ be $\mu_0$ or $\mu_0^2$; then $n(1 - \mu) <
+1$ and $m(1 - \mu) < 1$. Let every $U_\zeta$ be $\eqto{(1 - \mu)
+\emptyconf + \mu [\sy a^+(y)]}$. By Lemma~\ref{lem:stars} and~(1), the only
+point satisfying $V$ has the image $n(1 - \mu) \emptyconf + \sum_j
+F_j(\mu) \, [\sy d_j^+(y)]$, where $F_j(\mu) := \sum f(E) \, \mu^{d(E)}$
+over the clauses $E$ with $\mathrm{out}(E) = [\sy d_j^+(y)]$; by~(1),
+$F_j(\mu) \le 1$. Fix $j$. For $k = 1, 2$, the test $\eta_k \, [\sy
+d_j^-(y_1), \dots, \sy d_j^-(y_k)]$, with distinct variables and $\eta_k :=
+(1 - m(1 - \mu))/\mu^k > 0$, meets the only point $m(1 - \mu) \emptyconf +
+\mu \sum_j [\sy d_j^+(y)]$ satisfying $W$ in a scalar of augmentation $m(1
+- \mu) + \eta_k \mu^k = 1$, and the image in one of augmentation $n(1 -
+\mu) + \eta_k F_j(\mu)^k$, by Lemma~\ref{lem:stars}. By~$(*)$, this is $1$
+for $k = 1$ and $k = 2$. So $F_j(\mu)/\mu$ and its square both equal $(1 -
+n(1 - \mu))/(1 - m(1 - \mu))$, a positive number; hence $F_j(\mu) = \mu$,
+and $n = m$. The clauses with their output at $\sy d_j$ have the total
+weight $1$, by~(1), and $F_j(\mu_0) = \mu_0$ and $F_j(\mu_0^2) = \mu_0^2$
+give
+\begin{leftdisplay}
+&\textstyle\sum f(E) \bigl(\mu_0^{d(E)} - \mu_0\bigr)^2 = \mu_0^2 -
+  2\mu_0^2 + \mu_0^2 = 0
+\end{leftdisplay}
+over these clauses. So $d(E) = 1$ for every clause.
+
+(3) \emph{Wires.} By~(1) and~(2), every clause of $f$ is $[\sy a_i^-(t),
+\sy d_j^+(y)]$, with a term $t$ and a variable $y$. Let every $U_\zeta$ be
+$\eqto{[\sy a^+(c)]}$, for a ground term $c$. By Lemma~\ref{lem:stars}, the
+only point $\sum_i [\sy a_i^+(c)]$ satisfying $V$ has the image $\sum f(E)
+\, [\sy d_j^+(y[\theta_E])]$, over the clauses $E$ whose $t$ unifies with
+$c$, where $\theta_E$ is a tidy principal unifier of $t \eqd c$
+(Fact~\ref{fact:tidy}): $y[\theta_E]$ is ground if $y$ occurs in $t$, and
+$y[\theta_E] = y$ otherwise. By Lemma~\ref{lem:caps}(1), the cap test
+$\Lambda(1/m, y)$ passes the only point $\sum_j [\sy d_j^+(c)]$ satisfying
+$W$, and meets the image in a scalar of augmentation $\frac1m \sum f(E)$
+over these clauses. By~(1), $\sum_E f(E) = m$, so, by~$(*)$, every $t$
+unifies with $c$. For $c = c_0$ and $c = c_1$, this makes every $t$ a
+variable. For $c = c_0$, the test $\emptyconf + \Lambda(1, c_1)$, with all
+weights $1$, passes $\sum_j [\sy d_j^+(c_0)]$, as $c_0$ and $c_1$ do not
+unify, and it meets the image in a scalar of augmentation $1 + \sum f(E)$,
+over the clauses with $y \ne t$. By~$(*)$, $y = t$ in every clause. So $f =
+\sum_{i, j} \omega_{ij} \, [\sy a_i^-(y), \sy d_j^+(y)]$ with finite
+$\omega_{ij} \ge 0$, and, by~(1), every column of the matrix $\omega$ adds
+up to $1$.
+
+(4) \emph{A bijection.} Let $N := n = m$. Choose $\rho \in (0, 1/N)$ and an
+integer $k \ge 2$ with $\eta := \rho/(1 - (1 - \rho)^k) \le 1/N$; there is
+one, as $\eta$ tends to $\rho$ as $k$ grows. Let every $U_\zeta$ be
+$\eqto{[\sy a^+(y)]} \orp \eqto{\rho \emptyconf + (1 - \rho) [\sy
+a^+(y)]}$. The points satisfying $V$ are $\sum_i (1 - \nu_i) \emptyconf +
+\sum_i \nu_i \, [\sy a_i^+(y)]$, with $\nu_i \in \{1, 1 - \rho\}$, and
+those satisfying $W$ are alike, with $\sy d_j$ in place of $\sy a_i$. By
+Lemma~\ref{lem:stars}, the test
+\begin{leftdisplay}
+&z := (1 - N\eta) \emptyconf + \eta \textstyle\sum_j [\sy d_j^-(y_1),
+  \dots, \sy d_j^-(y_k)],
+\end{leftdisplay}
+with distinct variables in each clause, meets them in scalars of
+augmentation $1 - N\eta + \sum_j \bigl((1 - \nu_j) + \eta \nu_j^k\bigr) =
+1$, as $\rho + \eta (1 - \rho)^k = \eta$. The point satisfying $V$ with
+$\nu_{i_0} = 1 - \rho$ and $\nu_i = 1$ for $i \ne i_0$ has the image $\rho
+\emptyconf + \sum_j \nu'_j \, [\sy d_j^+(y)]$, where $\nu'_j := \sum_i
+\omega_{ij} \nu_i = 1 - \rho \, \omega_{i_0 j}$, and $z$ meets it in a
+scalar of augmentation $1 - N\eta + \rho + \eta \sum_j (1 - \rho \,
+\omega_{i_0 j})^k$. By~$(*)$, this is $1$; that is,
+\begin{leftdisplay}
+&\textstyle\sum_j \psi(\omega_{i_0 j}) = \psi(1), \qquad \psi(\xi) := 1 -
+  (1 - \rho \xi)^k.
+\end{leftdisplay}
+On $[0, 1]$ the function $\psi$ is strictly concave, as $k \ge 2$, and
+$\psi(0) = 0$; so $\psi(\xi) \ge \xi \, \psi(1)$, with equality only for
+$\xi = 0$ and $\xi = 1$. The entries of $\omega$ lie in $[0, 1]$, as the
+columns add up to $1$. So $\psi(1) = \sum_j \psi(\omega_{i_0 j}) \ge
+\psi(1) \sum_j \omega_{i_0 j}$, and every row of $\omega$ adds up to at
+most $1$. The $N$ columns add up to $N$ in all, so every row adds up to
+$1$, every inequality $\psi(\omega_{i_0 j}) \ge \omega_{i_0 j} \,
+\psi(1)$ is an equality, and $\omega$ is the matrix of a bijection: $f =
+\sum_j [\sy a_{\varphi(j)}^-(y), \sy d_j^+(y)]$ for a bijection $\varphi$.
+
+(5) \emph{Atoms.} Choose ground terms $\bar c_\zeta$, different for
+different atoms, and let $U_\zeta := \eqto{[\sy a^+(\bar c_\zeta)]}$ for
+each atom $\zeta$. By Lemma~\ref{lem:stars}, the only point $\sum_i [\sy
+a_i^+(\bar c_{\alpha_i})]$ satisfying $V$ has the image $\sum_j [\sy
+d_j^+(\bar c_{\alpha_{\varphi(j)}})]$. By Lemma~\ref{lem:caps}(1), the cap
+test $\Lambda(1/N, t)$ with $t_j := \bar c_{\beta_j}$ passes the only point
+$\sum_j [\sy d_j^+(\bar c_{\beta_j})]$ satisfying $W$, and it meets the
+image in a scalar of augmentation $\frac1N \bigl|\{j : \alpha_{\varphi(j)}
+= \beta_j\}\bigr|$. By~$(*)$, $\alpha_{\varphi(j)} = \beta_j$ for every
+$j$, and $f$ is the series of a linking, which is a proof net. These are
+seven interpretations, by types generated by one point, or by two
+in~(4). \qed
+
+\paragraph{Proof of Corollary~\ref{cor:exact-focus}.} (1) A scalar that
+$\Fe$ accepts has the augmentation $1$. Let $u$ be the series of a proof
+net. No clause of $u$, of a test of $\mathcal{T}_\Gamma$ or of a switching
+test has a plain term, and all their literals are on $R$, so an accepted
+interaction of $u$ and such a test links all its expressions and has the
+residual $\emptyconf$. Hence such a test $x$ meets $u$ in $\aug(x \circ u)
+\, \emptyconf$, which is $\emptyconf$ by
+Proposition~\ref{prop:finite-tests}. Conversely, let $u$ pass these tests.
+Then it passes them at $\Fone$, and by Proposition~\ref{prop:finite-tests}
+it suffices to show that $u$ has no plain term. Let $E$ be a clause of $u$
+with a plain term. The base test $\Lambda(\lambda, y)$ has positive weights
+and variable arguments, so, by Lemma~\ref{lem:stars}, $E$ has one choice of
+caps, whose capping is solvable, with the weight $u(E) \lambda^E > 0$ and
+the residual $E$ without its literals: the configuration of the plain terms
+of $E$, which is not $\emptyconf$. All coefficients are nonnegative, so
+$\Lambda(\lambda, y) \circ u$ has a nonzero coefficient at this
+configuration, and it is not $\emptyconf$.
+
+(2) By~(1), the points satisfying $\pol(X)$ are the series of the proof
+nets. The set $\mathcal{T}_\Gamma$ has at most $3n + 9$ tests, and a
+switching chooses a premise of each of the $p$ pars, so there are at most
+$2^p$ switching tests. As $\pol(X)$ is closed, $\ival{\pol(X)}{\pol(X)}$ is
+a \tgt\ type, with the tests $\pol(\pol(X)) = \cl(X)$. \qed
+
+\paragraph{Proof of Theorem~\ref{thm:later}(6).} The series of a proof net
+is a uniform point (Lemma~\ref{lem:nets-uniform}). Conversely, let $f$ be a
+uniform point. In the seven interpretations of the proof of
+Theorem~\ref{thm:later}(5), the points satisfying $W$ and the tests that
+the proof meets them with have no plain terms, and each such test meets
+each such point in a scalar of augmentation $1$. As in the proof of
+Corollary~\ref{cor:exact-focus}(1), this scalar is $\emptyconf$, so these
+tests satisfy $\pol(W)$ at $\Fe$ too, and~$(*)$, at $\Fe$, makes each of
+them meet the image in $\emptyconf$, of augmentation $1$. So that proof
+applies to $f$ as soon as $f$ has no plain term. Let $E$ be a clause of $f$
+with a plain term, and take the interpretation of its step~(1). By
+Lemma~\ref{lem:stars}, the only point $v$ satisfying $V$ has the image $f
+\circ v = \sum_{E'} f(E') \, \mathrm{out}(E')$, and the plain terms of $E$
+stay in $\mathrm{out}(E)$, whose literals are on $R'$. By
+Lemma~\ref{lem:stars} again, the cap test $\Lambda(1/m, y)$ of that step
+meets $f \circ v$ in a series whose coefficient at the configuration of the
+plain terms of $E$ is at least $f(E) \, m^{-k} > 0$, where $k$ is the
+number of literals of $\mathrm{out}(E)$. As this configuration is not
+$\emptyconf$, this contradicts~$(*)$. \qed
