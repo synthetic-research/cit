@@ -639,24 +639,26 @@ $\Sol_U(\Gamma)$ as on the pairs of a map from the hidden parameters to
 $U$ and a ground substitution of the residual, and the orbits of a group
 on such pairs are, over each orbit of the second component, the orbits of
 its stabiliser on the first. The proof is in
-Appendix~\ref{app:proofs-coefficients}. Two programmes can agree in the
-residual programme and in the numbers of hidden parameters, and still have
-different counts.
+Appendix~\ref{app:proofs-coefficients}. Two programmes can have the same
+classes in one degree, with the same residuals, groups and numbers of
+hidden parameters, and still have different counts in that degree.
 
 \begin{example}[Same residual, same hidden parameters]%
 \label{coefficients:ex-same-hid}
 Let $X := [\sy b^+(x, y), \sy b^-(y, x)]$ and $X' := [\sy b^+(x, y),
 \sy b^-(x, y)]$, plain programmes under completeness on $\sy b$, over a
-finite universe $U$ with $q$ elements; both are flat. As in the opening
-example of Section~\ref{sec:execution}, each has one class in each degree
+finite universe $U$ with $q$ elements; both are flat. As in the example
+that opens Section~\ref{sec:execution}, each has one class in each degree
 $k \geq 1$, the $k$-cycle, with the residual $\emptyconf$ and the rotation
 group $\mathbb{Z}/k$, so their executions are equivalent over $\Rcat$. For
 even $k$ both have two hidden parameters: in $X$ the equations identify
 $x_i$ with $y_{i+1}$ and $y_i$ with $x_{i+1}$, so the two parameters are
 the classes of $x_1$ and of $y_1$, and in $X'$ they are the classes of the
-$x_i$ and of the $y_i$. So both have the ground weight $q^2/k$ in degree
-$k$, by Proposition~\ref{coefficients:finite-universe}(3). The rotation
-exchanges the two parameters of $X$ and fixes those of $X'$, so in degree $2$
+$x_i$ and of the $y_i$. So for even $k$ both have the ground weight
+$q^2/k$ in degree $k$, by Proposition~\ref{coefficients:finite-universe}(3).
+(For odd $k$ the equations of $X$ identify all the variables, and $X$ has
+one hidden parameter.) The rotation exchanges the two parameters of $X$ and
+fixes those of $X'$, so in degree $2$
 \begin{leftdisplay}
 N_{\emptyconf}(X) = \frac{q^2 + q}{2}, \qquad N_{\emptyconf}(X') = q^2 .
 \end{leftdisplay}
@@ -1120,7 +1122,8 @@ and $W_n(q)$ of
 Proposition~\ref{coefficients:finite-universe}(3), and the symbolic counts
 and weights are their values at $q = 1$. The execution, with the action of
 each class on its parameters, determines all these polynomials; the
-residual programme does not, even with the numbers of hidden parameters
+classes of one degree, with their residuals, groups and numbers of hidden
+parameters, do not determine the counts of that degree
 (Example~\ref{coefficients:ex-same-hid}). Conversely, the ground execution
 over a finite universe does not determine the symbolic counts.
 
