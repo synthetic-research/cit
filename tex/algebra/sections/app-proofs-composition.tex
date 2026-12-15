@@ -1,4 +1,245 @@
 % Part C writes this file.
 \subsection{Proofs for Section~\ref{sec:composition}}\label{app:proofs-composition}
+\label{composition:proofs}
 
-To be written.
+Throughout, $R$ is a fixed requirement set, and free and forced pairs,
+links and edges are relative to it. In a linear contraction system, a
+matching $N$ of a configuration $C$ on the positions $S$ gives a
+combination $\ctr{C}{N}$ of configurations on $S \setminus \bigcup N$;
+under (C1) each of them has the types of $C$ there, so a matching of $C$
+outside $\bigcup N$ is a matching of each of them, and $\ctr{C}{N}$ is
+contracted along it term by term.
+
+\subsubsection{Where the full regime comes from}\label{composition:app-regimes}
+
+\begin{proof}[Proof of Lemma~\ref{lem:regimes-source}]
+(1) Let $\{\ell, \ell'\}$ be an edge of $\Graph_B[L]$, and
+$\ell' = o[\theta]$ with $o \in O$. Then $\ell$ is complementary to
+$o[\theta]$, hence to $o$ by Fact~\ref{lem:descent}(1), and
+$\ell \in \Req(O)$. The same holds for $\ell'$, with the roles exchanged.
+(2) Relative to $O \cup L$, a label of $L$ on $B$ is required when it has a
+partner in $O$ or in $L$. A partner in $L$ is an edge of $\Graph_B[L]$; so
+in the full regime it adds nothing, and the two requirements agree.
+Conversely, if they agree, let $\{\ell, \ell'\}$ be an edge of
+$\Graph_B[L]$. Each end has a partner in $L$, the other end, so it is
+required relative to $O \cup L$, hence relative to $O$.
+\end{proof}
+
+\subsubsection{The operators of multiplicities}%
+\label{composition:app-operators}
+
+Let $\tau$ be a parameter vector and $B$ a set of symbols. Only finitely
+many symbols occur in the types of a configuration, so
+$\D_{(\tau,B),R} \, C$ is a finite sum; each contraction along a pair
+removes two positions, so a product of more than $n/2$ operators $\D_\Phi$
+vanishes on a configuration on $n$ positions, and $\D_{(\tau,B),R}$ is
+locally nilpotent. The unit $\emptyconf$ has no pair and no position, so
+the operator fixes it. So, as for $\E_{B,R}$
+(Proposition~\ref{prop:expectation}), $\E_{(\tau,B),R}$ is linear over
+$\field[\![z]\!]$, keeps the degree in $z$ and sends $e^S$ into
+$1 + z\series{\Lam}$. Under (C1), $\D_\Phi$ maps $\Lam_L$ into itself,
+since the positions of $\ctr{C}{P}$ keep their types, and $\cp_{B,R}$,
+which keeps or kills each configuration, does too; so $\E_{(\tau,B),R}$
+maps $\series{\Lam_L}$ into itself.
+
+\subsubsection{Contractions selected by labels}\label{composition:app-selected}
+
+\begin{proof}[Proof of Lemma~\ref{lem:selected}]
+(1) Let $C$ be a configuration on the positions $S$. By (C1), the
+configurations of $\ctr{C}{P}$ have the types of $C$ on $S \setminus P$,
+so the pairs that $\D_\Phi$ selects in them are the pairs $Q$ of $C$
+disjoint from $P$ whose types form an edge in $\Phi$, the same for each of
+them; and by (C4), $\ctr{(\ctr{C}{P})}{Q} = \ctr{C}{\{P, Q\}}$. So
+\begin{leftdisplay}
+\D_\Phi \D_{\Phi'} C = \sum_{(P, Q)} \ctr{C}{\{P, Q\}},
+\end{leftdisplay}
+over the ordered pairs of disjoint pairs $P$ and $Q$ of $C$ whose types
+form an edge in $\Phi'$ and an edge in $\Phi$ respectively; and
+$\D_{\Phi'} \D_\Phi C$ is the same sum, with $Q$ contracted first.
+
+(2) Let $P$ be a pair that $\D_\Phi$ contracts. Neither of its positions is
+required on $B$: if its edge is free, neither type lies in $R$, and
+otherwise its symbol lies outside $B$, so neither position is on $B$. By
+(C1), contracting $P$ keeps the types of the other positions. So the
+configurations of $\ctr{C}{P}$ have a position required on $B$ exactly when
+$C$ has one: if $\cp_{B,R}$ kills $C$, it kills $\D_\Phi C$, and if it
+keeps $C$, it keeps $\D_\Phi C$. Both sides of~(2) agree on $C$.
+
+The last sentence follows by linearity: $\D_B$, $\Dforced_B$ and each
+$\Dfree_{\{f\}}$ are operators $\D_\Phi$, the edges of $\Dfree_{\{f\}}$ are
+all free, and on a configuration the sum that defines $\Dfree_\tau$ is
+finite.
+\end{proof}
+
+\subsubsection{Staging adds multiplicities}%
+\label{composition:app-thm-multiplicities}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multiplicities}]
+Write $\cp_B := \cp_{B,R}$, $\D := \D_{(\tau,B),R}$, and let
+$V := \Img_{B,R}$, the span of the configurations with no position
+required on $B$. The operators act coefficientwise, so it is enough to
+compare them on $\Lam$.
+\begin{enumerate}
+\item \emph{Forced pairs on $B$ vanish on $V$.} A forced pair on a symbol
+  $f \in B$ has a position whose type lies in $R$ and is on $f$, and that
+  position is required on $B$. A configuration in $V$ has no such
+  position, so $\Dforced_{\{f\}}$ vanishes on $V$ for every $f \in B$.
+\item \emph{What keeps $V$.} Let
+  $\D' := \Dforced_{B' \setminus B} + \Dfree_{\tau'}$. Its edges are free
+  or have their symbols outside $B$, so by Lemma~\ref{lem:selected}(2) it
+  commutes with $\cp_B$, and it maps $V$, the image of $\cp_B$, into
+  itself.
+\item \emph{The second stage on $V$.} By step~1,
+  $\D_{(\tau',B'),R} = \Dforced_{B'} + \Dfree_{\tau'}$ agrees with $\D'$
+  on $V$, and by step~2, $\D'$ maps $V$ into itself. So
+  $\D_{(\tau',B'),R}^k = \D'^k$ on $V$ for every $k$, and
+  $e^{\D_{(\tau',B'),R}} = e^{\D'}$ on $V$.
+\item \emph{Moving the projection.} By Lemma~\ref{lem:selected},
+  $\cp_B$ commutes with $\D'$, and $\D'$ commutes with $\D$. Both are
+  locally nilpotent, and so is their sum, so
+  $e^{\D'} e^{\D} = e^{\D' + \D}$, by the binomial formula on each
+  configuration. The operator $\cp_B \, e^{\D}$ takes its values in $V$,
+  and $\cp_{B'} \cp_B = \cp_{B \cup B'}$, since a configuration has a
+  position required on $B \cup B'$ exactly when it has one on $B$ or on
+  $B'$. So
+  \begin{leftdisplay}
+  \E_{(\tau',B'),R} \, \E_{(\tau,B),R} &= \cp_{B'} \, e^{\D'} \cp_B \,
+    e^{\D} = \cp_{B'} \cp_B \, e^{\D'} e^{\D}
+    = \cp_{B \cup B'} \, e^{\D' + \D}.
+  \end{leftdisplay}
+\item \emph{Adding the operators.} The sets $B' \setminus B$ and $B$
+  are disjoint with union $B \cup B'$, and $\Dfree_\tau$ is linear in
+  $\tau$, so
+  \begin{leftdisplay}
+  \D' + \D &= \Dforced_{B' \setminus B} + \Dforced_B
+      + \Dfree_{\tau'} + \Dfree_\tau\\
+    &= \Dforced_{B \cup B'} + \Dfree_{\tau + \tau'}
+    = \D_{(\tau + \tau', B \cup B'),R}.
+  \end{leftdisplay}
+\end{enumerate}
+Finally $\D_{(0,\emptyset),R} = 0$, and $\cp_{\emptyset,R}$ is the
+identity, since no position is on $\emptyset$; so $\E_{(0,\emptyset),R}$
+is the identity. For multiplicities, $|m + m'| = |m| \cup |m'|$, since
+natural numbers do not cancel, so
+$\E_{(m + m', |m| \cup |m'|),R} = \E_{m + m',R}$.
+\end{proof}
+
+\subsubsection{Execution is an action of multiplicities}%
+\label{composition:app-multiplicities}
+
+\begin{proof}[Proof of Corollary~\ref{cor:multiplicities}]
+(1) $e^{S_m} = \E_{m,R}[e^S]$, so by Theorem~\ref{thm:multiplicities}
+\begin{leftdisplay}
+e^{(S_m)_{m'}} = \E_{m',R}\bigl[\E_{m,R}[e^S]\bigr] = \E_{m + m',R}[e^S]
+  = e^{S_{m + m'}};
+\end{leftdisplay}
+take logarithms. Since $\E_{0,R}$ is the identity, $S_0 = S$. For an
+algebraic programme take $R = \Req(O)$; execution keeps $O$.
+(2) By induction on $n$, with~(1) and $S_A = S_{1_A}$; addition of
+multiplicities is commutative.
+(3) The multiplicity $1_A + 1_B$ has the support $A \cup B$, the value $2$
+on $A \cap B$ and $1$ on the rest of its support, so
+\begin{leftdisplay}
+\D_{1_A + 1_B,R} = \Dforced_{A \cup B} + \Dfree_{A \cup B}
+  + \Dfree_{A \cap B} = \D_{A \cup B} + \Dfree_{A \cap B}.
+\end{leftdisplay}
+Apply~(2).
+\end{proof}
+
+\subsubsection{The laws of staging}\label{composition:app-staging-monoid}
+
+\begin{proof}[Proof of Corollary~\ref{cor:staging-monoid}]
+By (C1), contraction keeps types, and the projections keep or kill
+configurations, so every series in the proof lies in $\series{\Lam_L}$,
+and only pairs whose types form an edge of $\Graph_{\Sym}[L]$ occur. If
+$f \notin \Sym_{\mathrm{free}}$, every edge of $\Graph_{\{f\}}[L]$ is
+forced, so $\Dfree_{\{f\}}$ vanishes on $\Lam_L$. If
+$f \notin \Sym_{\mathrm{free}} \cup \Sym_{\mathrm{cov}}$, no type in $L$
+on $f$ lies in $R$, so no position on $f$ is required, and
+$\Graph_{\{f\}}[L]$ has no free edge and no forced edge, hence no edge; so
+$\D_{\{f\}}$ vanishes on $\Lam_L$.
+
+(1) \emph{Sufficiency.} By what precedes, on $\Lam_L$ the operator
+$\Dfree_m$ depends only on the values of $m$ on $\Sym_{\mathrm{free}}$; the
+operator $\Dforced_{|m|}$ depends only on
+$|m| \cap (\Sym_{\mathrm{free}} \cup \Sym_{\mathrm{cov}})$, which these
+values and $|m| \cap \Sym_{\mathrm{cov}}$ determine; and so does
+$\cp_{|m|,R}$, which reads only the positions on $|m|$ whose types lie in
+$R$, and those lie on symbols of
+$\Sym_{\mathrm{free}} \cup \Sym_{\mathrm{cov}}$.
+
+\emph{Necessity.} Assume (R$_L$). Suppose that $m_f \ne m'_f$ for some
+$f \in \Sym_{\mathrm{free}}$. Take a free edge $\{\ell, \ell'\}$ of
+$\Graph_{\{f\}}[L]$, and by (R$_L$) a configuration $C$ on two positions,
+of the types $\ell$ and $\ell'$, whose contraction $\ctr{C}{P}$ along its
+pair $P$ is not zero. Then $C \in \Lam_L$, its only pair is free, on $f$,
+and neither of its positions is required, so
+$\D_{m,R} C = m_f \, \ctr{C}{P}$, $\D_{m,R}^2 C = \zs$, and
+\begin{leftdisplay}
+\E_{m,R}[z C] = z C + m_f \, z \, \ctr{C}{P}.
+\end{leftdisplay}
+The configurations of $\ctr{C}{P}$ are on no position, and $C$ is on two,
+so this differs for $m$ and $m'$, as $\field$ has characteristic $0$. In
+stellar resolution, for $\ell = f^s(t)$ and $\ell' = f^{\bar s}(u)$, let
+$\rho$ rename the variables of $\ell'$ apart from those of $\ell$; then
+$C := [\lab{\ell}{\ell}, \lab{\ell'[\rho]}{\ell'}]$ will do, as in
+\compI's Lemma ``Stellar resolution is a contraction system'': a common
+instance $t[\sigma] = u[\sigma']$ gives a unifier of $t \eqd u[\rho]$,
+and $\ctr{C}{P} = \emptyconf$. Suppose instead that some
+$f \in \Sym_{\mathrm{cov}}$ lies in $|m|$ and not in $|m'|$. Take a type
+$\ell \in L$ on $f$ that lies in $R$, and by (R$_L$) a configuration $C$
+on one position, of type $\ell$. It has no pair, and its position is
+required on $|m|$ and not on $|m'|$, so $\E_{m,R}[z C] = \zs$ while
+$\E_{m',R}[z C] = z C$.
+
+Finally, the map
+\begin{leftdisplay}
+m \longmapsto \bigl((m_f)_{f \in \Sym_{\mathrm{free}}},
+  (\min(m_f, 1))_{f \in \Sym_{\mathrm{cov}}}\bigr)
+\end{leftdisplay}
+is a homomorphism of monoids from the multiplicities onto the product, and
+by Theorem~\ref{thm:multiplicities} so is $m \mapsto \E_{m,R}$, onto the
+set of these operators on $\series{\Lam_L}$ under composition. Under
+(R$_L$) the two maps have the same fibres, so the operators form a monoid
+isomorphic to the product, which is commutative.
+
+(2) By Theorem~\ref{thm:multiplicities}, a composite of the $\E_f$ is
+$\E_{m,R}$ with $m_f$ the number of its factors $\E_f$, and $\E_{m,R}$, for
+$m$ of finite support, is the composite of the $\E_f$, each taken $m_f$
+times. The three laws hold, by Theorem~\ref{thm:multiplicities} and the
+sufficiency in~(1). They rewrite every composite into a normal form, which
+takes the $\E_f$ in a fixed order of the symbols, $m_f$ times for
+$f \in \Sym_{\mathrm{free}}$ and once for
+$f \in \Sym_{\mathrm{cov}} \cap |m|$. Under (R$_L$), by~(1), two
+composites that agree on $\series{\Lam_L}$ have the same normal form, so
+their identity follows from the laws.
+
+(3) By Theorem~\ref{thm:multiplicities},
+$\E_{B',R} \E_{B,R} = \E_{1_B + 1_{B'},R}$. The multiplicities
+$1_B + 1_{B'}$ and $1_{B \cup B'}$ have the same support, and differ
+exactly on $B \cap B'$, where the first is $2$. By~(1) the two operators
+agree on $\series{\Lam_L}$ when no symbol of $B \cap B'$ lies in
+$\Sym_{\mathrm{free}}$, that is, when no edge of $\Graph_{B \cap B'}[L]$
+is free: the covering regime for $B \cap B'$; and under (R$_L$), only
+then.
+\end{proof}
+
+\subsubsection{The matching identity with multiplicities}%
+\label{composition:app-matching}
+
+\begin{proof}[Proof of Proposition~\ref{prop:matching-multiplicities}]
+For a pair $P$ on $|m|$, let $c_m(P)$ be $m_f$ if $P$ is free and on $f$,
+and $1$ if it is forced, so that $\D_{m,R} C$ is the sum of
+$c_m(P) \, \ctr{C}{P}$ over the pairs $P$ of $C$ on $|m|$. By induction on
+$k$, with (C1) and (C4) at each step as in the proof of
+Lemma~\ref{lem:selected}(1), $\D_{m,R}^k C$ is the sum of
+$c_m(P_1) \cdots c_m(P_k) \, \ctr{C}{\{P_1, \dots, P_k\}}$ over the
+sequences of pairwise disjoint pairs of $C$ on $|m|$: the factor of a pair
+is read on its types, which contraction keeps, so it is the same at every
+step. A matching $M$ with $k$ pairs arises from each of its $k!$
+orderings, each with the factor $c_m(M)$; this gives the first identity.
+For the second, by (C1) the configurations of $\ctr{C}{M}$ have the types
+of $C$ on the positions outside $M$, so $\cp_{|m|,R}$ keeps them exactly
+when $M$ contains every position of $C$ required on $|m|$, and kills them
+otherwise.
+\end{proof}
