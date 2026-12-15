@@ -142,12 +142,40 @@ $\er$; $\pf$ & the erasure, which deletes plain terms; the plain-free
 \multicolumn{3}{@{}l}{\emph{Execution as an automaton}
   (Section~\ref{sec:automaton})}\\
 \addlinespace[2pt]
-$[\sy a^-(t), \sy a^+(t')]$ & a rule, a flow on one symbol &
-  Def.~\ref{def:rules}\\
-$K$ & the finite set of ground states & Lem.~\ref{lem:truncation}\\
+$[\sy a^-(t), \sy a^+(t')]$; $J$; $w_i$ & a rule, a flow on one symbol,
+  with its input and its output; the indices of a programme of rules; the
+  weight of the rule $i$ & Def.~\ref{def:rules}\\
+$\mval(z)$, $\mval$; $a_n$ & the scalar of a programme of rules, as a
+  series and at $z = 1$; its coefficients & Def.~\ref{def:rules}\\
+$\omega$; $\lvert\omega\rvert$; $w(\omega)$ & a word, a sequence of
+  indices; its length; its weight, the product of the weights of its
+  letters & Def.~\ref{def:rules}\\
+$E_\omega$ & the product of a word, the principal product of its rules &
+  Sec.~\ref{sec:automaton}\\
+$\iota$; $\Phi$; $\ini$, $\acc$ & the initial state of the symbolic
+  automaton; its matrix of weights; the indicator vectors of the initial
+  and of the accepting states & Thm.~\ref{thm:automaton}\\
+$h$; $\Sym_P$; $K$; $\tcut{h'}{g}$ & the largest height of an argument of
+  a rule; the symbols of the rules; the ground terms of height at most $h$
+  over $\Sym_P \cup \{\nil\}$; the truncation of $g$ at the height $h'$ &
+  Lem.~\ref{lem:truncation}\\
 $T_i$; $\Omega$ & the $0/1$ matrix of the rule $i$ on $K$; the step matrix
   $\sum_i w_i T_i$ & Thm.~\ref{thm:bridge}\\
 $\specrad(\Omega)$ & the spectral radius & Thm.~\ref{thm:spectral}\\
+$\zeta(z)$ & the zeta function $\exp \mval(z)$ & Sec.~\ref{sec:automaton}\\
+$\Omega_{\dual}$ & the partner matrix of a programme of ground rules &
+  Sec.~\ref{sec:automaton}\\
+$\agr$ & the agreement map, which keeps what $d$ terms agree on &
+  Lem.~\ref{auto:lem:powers}\\
+$\ext{k}$; $T_\omega$; $\Omega_k$ & the $k$-th exterior power; the matrix
+  of the word $\omega$ on $K$; the matrix $\sum_i w_i \ext{k} T_i$ &
+  Thm.~\ref{thm:rational}\\
+$\kappa$; $\Xi$ & a control symbol; the matrix of the weighted series of
+  the arches & Prop.~\ref{auto:prop:one-stack}\\
+$i_0$; $\Xi(z)$ & a reset, whose output argument is ground, the anchor;
+  the weighted series of the excursions & Lem.~\ref{auto:lem:reset}\\
+$\Psi$, $\Psi_w$ & the series $\sum_{n \ge 0} \binom{2n}{n}^2 z^n$ and
+  $\Psi(w^2 z^2)$ of two stacks & Thm.~\ref{auto:thm:outside}\\
 % ---------------------------------------------------------------------------
 \midrule
 \multicolumn{3}{@{}l}{\emph{The cost of deciding}
