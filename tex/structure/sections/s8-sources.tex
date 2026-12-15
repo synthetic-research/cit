@@ -34,7 +34,7 @@ depends on the programme around it. Under completeness it depends only on
 the symbol of the literal; $\sy c^+$ is then required in both executions,
 and $X$ alone has no class. Structural maximality is the semantics of the
 sources, and the residual programme makes it compose
-(Section~\ref{sec:remember}); this section compares it with completeness
+(Theorem~\ref{thm:staging}); this section compares it with completeness
 where the first stage hands on only plain residuals, as the sources do.
 
 Quotations keep their source's notation. In comparisons, a constellation is
@@ -44,7 +44,8 @@ interaction, correctness solvability, an actualisation a plain residual,
 and saturation, as we show first, structural maximality. Eng's thesis, the
 most complete account of stellar resolution, is the source of two of our
 choices: it builds ray-injectivity, our disjoint links, into its diagrams
-\cite[\S49.16, p.~236]{Eng2023}, and it counts classes. When we say that we
+\cite[\S49.16, p.~236]{Eng2023}, and it counts classes
+\cite[\S\S69.3--69.4]{Eng2023}. When we say that we
 did not find something, we mean in the stellar sources, in the works citing
 them that our search turned up, and in the work on interaction graphs and
 linear realisability; this is not a proof of novelty.
@@ -93,8 +94,9 @@ The order ignores solvability, hence \emph{structurally} maximal. In
 \begin{leftdisplay}
 P := [\sy a^+(x), \sy b^+(x)] + [\sy a^-(\sy c)] + [\sy b^-(\sy d)],
 \end{leftdisplay}
-no solvable interaction extends $[\sy a^+(x), \sy b^+(x)] \lk{\sy a}
-[\sy a^-(\sy c)]$, since linking $\sy b^+(x)$ to $\sy b^-(\sy d)$ needs
+on $\{\sy a, \sy b\}$, no solvable interaction extends
+$[\sy a^+(x), \sy b^+(x)] \lk{\sy a} [\sy a^-(\sy c)]$, since linking
+$\sy b^+(x)$ to $\sy b^-(\sy d)$ needs
 $x \mapsto \sy c$ and $x \mapsto \sy d$; yet it is not structurally
 maximal, as $\sy b^+(x) \dual \sy b^-(\sy d)$. Requirement is decided on
 the clauses of the programme, independently of solvability; this is the
@@ -240,9 +242,10 @@ bijection.
 
 The proof \cite[\S\S4--5]{MaximalitySupplement} solves an expansion in two
 stages, inside each copy and then along the links of $\varepsilon$
-(Fact~\ref{fact:staged-unification}). Expansion keeps solvability with no
-condition (Fact~\ref{fact:descent}), and completeness by \cond{keeps
-partners} at the unlinked occurrences of the copies and \cond{finds
+(Fact~\ref{fact:staged-unification}). Expansion keeps admissibility, since
+complementarity descends from instances (Fact~\ref{fact:descent}), and
+solvability, with no condition; it keeps completeness by \cond{keeps
+partners} at the unlinked occurrences of the copies and by \cond{finds
 partners} at those of the instances of $Q$. Onto is collapse read
 backwards, and needs \cond{separated} to make each block an accepted
 interaction over $P$. A collapse depends on a choice of isomorphisms from
@@ -381,8 +384,8 @@ holds in each of the following cases:
 % Staging.Rigid.of_finiteClasses_direct_maximal, Staging.Rigid.of_isTree,
 % Staging.isTree_of_isTree_expand, at main 8438f77d
 
-The proof is in Appendix~\ref{app:proofs-sources}; Lean proves the first
-case for any completion of either stage.
+The proof is in Appendix~\ref{app:proofs-sources}; Lean proves both
+cases, the first for any completion of either stage.
 
 \begin{corollary}[The finite case]\label{cor:finite}
 Let both stages be under structural maximality on $A$, and assume
@@ -553,8 +556,9 @@ ES2022's orthogonalities $\perp^{\mathrm{fin}}$ and $\perp^1$
 \cite[Def.~5.1, p.~44]{EngSeiller2022}, on sets and on counts. They follow
 from Corollary~\ref{cor:surjection}: at most one partner gives
 \cond{separated}; locatedness gives \cond{keeps partners}; the three
-properties give \cond{in pieces}, and with it \cond{finds partners}; and
-finitely many classes give \cond{rigid} \cite[\S10]{MaximalitySupplement}.
+properties give \cond{in pieces}, which with \cond{separated} and
+locatedness gives \cond{finds partners}; and finitely many classes give
+\cond{rigid} \cite[\S10]{MaximalitySupplement}.
 The instantiation example has at most one partner for each literal and
 still fails, because it is not located.
 % status: Lean LocatedLinear.conditionsHold, LocatedLinear.bracketing,
@@ -573,11 +577,12 @@ still fails, because it is not located.
 
 \paragraph{One set of symbols.}
 Section~\ref{sec:plain} sets the two completions side by side. Under
-completeness the requirement reads only symbols, and staging by parts needs
-\cond{private} with $A \subseteq B$ (Theorem~\ref{thm:closure}(2)); under
-structural maximality it is recomputed from the values that the first stage
-hands on, and the three conditions need one set of symbols for both
-stages. For instance, let $Q := \zs$, $A := \{\sy c\}$,
+completeness the requirement reads only symbols, and staging by parts is
+faithful on sets under \cond{private}, with $A \subseteq B$
+(Theorem~\ref{thm:closure}(2)). Under structural maximality the requirement
+is recomputed from the values that the first stage hands on, and the three
+conditions suffice with one set of symbols for both stages, but not with
+more symbols in the second. For instance, let $Q := \zs$, $A := \{\sy c\}$,
 $B := \{\sy a, \sy c\}$ and
 \begin{leftdisplay}
 P := [\sy a^+(x), \sy c^+(x)] + [\sy c^-(\sy 0)] + [\sy a^-(\sy 1)],
@@ -682,7 +687,9 @@ clauses for every symbol make every literal required, so that explicit
 forms keep exactly the classes with no unlinked literal: the \emph{complete
 part} of execution, which is completeness on all symbols. Staging by
 symbols and staging by parts agree on the complete part, on sets, the
-latter under \cond{separated} alone; and the stubs of
+latter under \cond{separated} alone when the first stage is executed under
+structural maximality and the catch-alls are added to its output; and the
+stubs of
 Theorem~\ref{thm:stubs} are catch-all clauses restricted to a module's own
 literals (Proposition~\ref{prop:explicit-forms}, in
 Appendix~\ref{app:proofs-sources}). So explicit forms reconstruct
@@ -725,7 +732,12 @@ needs \cite[p.~50]{EngSeiller2022}. There, execution is associative for
 three graphs whose sets of vertices have no common element
 \cite{Seiller2012IGM,MaestracciSeiller2026}, an assumption that comes from
 the locativity of the framework; paths consume nothing, so a three-way
-premise suffices there, and for plain execution none does. Seiller's
+premise suffices there. For plain execution none does \cite{SourcesNote},
+under either completion: the triple
+$\mathcal{A}' := ([\sy c^-] + [\sy c^+], [\sy c^+] + [\sy c^-], \zs)$, which
+is Example~\ref{ex:competition}(1) beside an empty third party, has two
+classes in its right bracketing and four in its left one, under each
+completion. Seiller's
 habilitation has the closest precedent we found in this family for keeping
 what execution discards: when paths may use no edge twice, ``One therefore
 has to bookkeep some information to avoid using twice an edge once
@@ -740,8 +752,8 @@ execution as an axiom \cite[Def.~10.1.1]{Seiller2024HDR},
 \cite[Def.~10]{LucquinPellissierSeiller2026},
 \cite[Def.~11]{GastaldiJarvisSeillerTerilla2026}, and the first two list
 transcendental syntax among their examples. Plain execution is associative
-only under conditions, under either completion (Example~\ref{ex:tripleA});
-kept as a programme, execution is associative whenever each programme added
+only under conditions, under either completion, as the triples
+$\mathcal{A}$ and $\mathcal{A}'$ show; kept as a programme, execution is associative whenever each programme added
 is free of the symbols executed before it (Theorem~\ref{thm:algebra}).
 Maestracci and Seiller recover the data that composition loses in
 interaction graphs with wagers, and ask: ``But why lose and then recover
@@ -761,8 +773,10 @@ union is obtained ``by choosing a semantic domain based on clauses''
 correct under closedness and independence conditions
 \cite{LloydShepherdson1991,LeuschelBruynooghe2002}, analogues of \cond{in
 pieces} with \cond{finds partners} and of \cond{separated}. In CSP,
-failures give a congruence for parallel composition where traces do not
-\cite[\S3.3 and \S8.1]{Roscoe1997}; linearity excludes competition in
+failures, which record what a process can still refuse, give a congruence
+for parallel composition with synchronisation where the traces on which a
+process can deadlock do not \cite[\S3.3, pp.~93--94, and \S8.1,
+pp.~184--185]{Roscoe1997}; linearity excludes competition in
 interaction nets \cite[Cor.~5.4]{deFalco2010}; and in game semantics with
 symmetry, congruence relies on thin strategies, ``without which congruence
 fails'' \cite[p.~24:46]{CastellanClairambault2024}, as counts rely on

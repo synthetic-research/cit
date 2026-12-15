@@ -164,10 +164,11 @@ indexed by the classes that it keeps.
 
 Let $X$ be a plain programme in which $\sy k$ does not occur, and $Z$ a
 plain programme of clauses $[e, \sy k]$, each with a literal $e$ in which
-$\sy k$ does not occur, such as $\mathrm{CA}_A$. A solvable interaction
-over $X + Z$ has an instance of a clause of $Z$ exactly when its plain
-residual contains $\sy k$. If it has one, the term $\sy k$ of that instance
-is unlinked, and its value is $\sy k$. If it has none, its equations do not
+$\sy k$ does not occur, such as $\mathrm{CA}_A$. An admissible solvable
+interaction over $X + Z$ has an instance of a clause of $Z$ exactly when
+its plain residual contains $\sy k$. If it has one, the term $\sy k$ of
+that instance is unlinked, since admissible links join literals, and its
+value is $\sy k$. If it has none, its equations do not
 contain $\sy k$, and neither do the values of their principal unifier
 $\theta$: otherwise, replacing $\sy k$ by a fresh variable in the values of
 $\theta$ would give another unifier, since the equations do not contain
