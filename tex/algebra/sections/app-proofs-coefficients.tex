@@ -182,3 +182,285 @@ links all its occurrences, and its residual is $\emptyconf$.
 the coefficient of $z^{n(\Gamma)} \res(\Gamma)$; a finite sum of positive
 numbers is positive.
 \end{proof}
+
+\paragraph{Grounding.} We prove the results of Section~\ref{sec:grounding},
+with its notation. Substitutions are composed from left to right, as in
+\compI: $\theta\sigma$ applies $\theta$ and then $\sigma$.
+
+\begin{proof}[Proof that $\Sol$ is a functor]
+Let $h = (\phi, g) \colon \Gamma \to \Gamma'$. The value of $\Gamma$ at
+$(v, r)$ is the value $e$ of $p(x_v)$ at $r$, renamed by $v$, and the
+morphism $p(g_v)$ of $\Rcat$ carries $e$ to the value $e[\rho_{p(g_v)}]$
+of $p(x'_{\phi(v)})$ at $p(g_v)(r)$. So $\rho_h$ carries the value at
+$(v, r)$ to the value at $(\phi(v), p(g_v)(r))$, and since the occurrence
+map carries the links of $\Gamma$ onto those of $\Gamma'$, it carries
+$E(\Gamma)$ onto $E(\Gamma')$. For $\sigma \in \Sol(\Gamma)$ and an
+equation $t[\rho_h] \eqd u[\rho_h]$ of $\Gamma'$,
+$t[\rho_h][\rho_h^{-1}\sigma] = t[\sigma] = u[\sigma] =
+u[\rho_h][\rho_h^{-1}\sigma]$, so $\Sol(h)(\sigma) \in \Sol(\Gamma')$.
+Since $p$ is a functor and $\rho_{s's} = \rho_s \rho_{s'}$ in $\Rcat$,
+$\rho_{h'h} = \rho_h \rho_{h'}$, and $\Sol(h'h) = \Sol(h')\Sol(h)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:hidden}]
+(1) For $\nu \colon \Par(\Gamma) \to \Herb$, $\theta\nu$ maps each $y \in
+\Var_\Gamma$ to the ground term $y[\theta][\nu]$, since the variables of
+$y[\theta]$ lie in $\Par(\Gamma)$, and it unifies $E(\Gamma)$, since
+$\theta$ does; so its restriction lies in $\Sol(\Gamma)$. Conversely,
+every $\sigma \in \Sol(\Gamma)$, extended by the identity, is a unifier of
+$E(\Gamma)$, whose variables lie in $\Var_\Gamma$; so $\sigma = \theta\nu$
+for a substitution $\nu$, since $\theta$ is principal. Each variable $w \in
+\Par(\Gamma)$ occurs in some $y[\theta]$, and $w[\nu]$ is the subterm of the
+ground term $y[\sigma] = y[\theta][\nu]$ at its place: so $\nu$ maps
+$\Par(\Gamma)$ into $\Herb$, and $\sigma$ determines it there.
+(2) The values of $\res(\Gamma)$ are expressions $e[\theta]$ with the
+variables of $e$ in $\Var_\Gamma$, so $\Par_{\res}(\Gamma) \subseteq
+\Par(\Gamma)$. By~(1) the map is the restriction of the maps
+$\Par(\Gamma) \to \Herb$ to $\Par_{\res}(\Gamma)$. It is onto, since
+$\Herb$ is not empty, and the maps with a given restriction are the
+choices on $\Par(\Gamma) \setminus \Par_{\res}(\Gamma)$.
+(4) Extend $\rho_h$ to a permutation of all the variables. It carries
+$E(\Gamma)$ onto $E(\Gamma')$, so $\rho_h\theta'$ unifies $E(\Gamma)$; and
+it is principal: a unifier $\tau$ of $E(\Gamma)$ gives the unifier
+$\rho_h^{-1}\tau$ of $E(\Gamma')$, which is $\theta'\kappa$ for some
+$\kappa$, so that $\tau = \rho_h\theta'\kappa$. By~\compI's Lemma
+``Principal unifiers'', $\rho_h\theta' = \theta\pi$ for a substitution
+$\pi$ that is a renaming of the variables occurring in the terms
+$x[\theta]$. So $y[\rho_h][\theta'] = y[\theta][\pi]$ for $y \in
+\Var_\Gamma$, and $\pi$ maps $\Par(\Gamma)$ injectively onto the set of the
+variables of the terms $y[\rho_h][\theta']$, which is $\Par(\Gamma')$, as
+$y[\rho_h]$ runs over $\Var_{\Gamma'}$. Put $\mu_h := \pi$ on
+$\Par(\Gamma)$. Any bijection with the defining property agrees with $\pi$
+on the variables of each $y[\theta]$, at their places, so $\mu_h$ is
+unique. An unlinked occurrence $o$ with the value $e$ goes to the unlinked
+occurrence $h(o)$ with the value $e[\rho_h]$, and the residual values there
+are $e[\theta]$ and $e[\rho_h][\theta'] = e[\theta][\mu_h]$. So $\mu_h$ maps
+$\Par_{\res}(\Gamma)$ onto $\Par_{\res}(\Gamma')$, by the renaming of
+values that comes with the morphism $\res(h)$ (\compI, Proposition ``The
+residual functor''), and, being a bijection, the hidden parameters onto
+the hidden parameters. From $y[\rho_h\rho_{h'}][\theta''] =
+y[\rho_h][\theta'][\mu_{h'}] = y[\theta][\mu_h][\mu_{h'}]$ and uniqueness,
+$\mu_{h'h} = \mu_{h'}\mu_h$ as maps. Finally, for $y' \in \Var_{\Gamma'}$
+and $y := y'[\rho_h^{-1}]$, the defining property gives $y[\theta] =
+y'[\theta'][\mu_h^{-1}]$, so
+\begin{leftdisplay}
+\Sol(h)(\theta\nu)(y') = y[\theta][\nu] = y'[\theta'][\mu_h^{-1}][\nu] =
+  y'\bigl[\theta'(\nu \circ \mu_h^{-1})\bigr].
+\end{leftdisplay}
+(3) Another principal unifier is $\theta\pi$ for a renaming $\pi$ of the
+variables occurring in the terms $x[\theta]$ (\compI, Lemma ``Principal
+unifiers''); it replaces $\Par(\Gamma)$ and $\Par_{\res}(\Gamma)$ by their
+images under $\pi$, which has the same number of hidden parameters. For
+isomorphic interactions, apply~(4).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grounding}]
+(1) \emph{$\Gamma^\sigma$ is accepted.} Its links join the occurrences of
+$\Gamma$, with the labels of $\Gamma$, so they are admissible on $B$. The
+equation of each link is $t[\sigma] \eqd u[\sigma]$ for the equation $t
+\eqd u$ of the link in $\Gamma$, an identity, so $\Gamma^\sigma$ is
+solvable. It has the links of $\Gamma$, so it is connected, and its
+required occurrences are those of $\Gamma$, since requirement reads
+labels, so it is complete.
+
+\emph{A functor.} Let $h = (\phi, g) \colon (\Gamma, \sigma) \to (\Gamma',
+\sigma')$. For a variable $y'$ of the values of $p(x'_{\phi(v)})$,
+\begin{leftdisplay}
+\Gr(p(g_v))(\sigma_v)(y') &= \bigl(y'[\rho_{p(g_v)}^{-1}]\bigr)_v[\sigma]
+  = y'_{\phi(v)}[\rho_h^{-1}\sigma]\\
+  &= y'_{\phi(v)}[\sigma'] = \sigma'_{\phi(v)}(y'),
+\end{leftdisplay}
+so $g_v$ is a morphism $(x_v, \sigma_v) \to (x'_{\phi(v)},
+\sigma'_{\phi(v)})$ of $X^\gr$. The occurrence map of $(\phi, g)$ over
+$X^\gr$ is that over $X$, since $p^\gr(g_v) = p(g_v)$; so $(\phi, g)$ is
+an isomorphism $\Gamma^\sigma \to \Gamma'^{\sigma'}$. Identities and
+composites are kept.
+
+\emph{Bijective on morphisms.} An isomorphism $(\phi, g) \colon
+\Gamma^\sigma \to \Gamma'^{\sigma'}$ over $X^\gr$ consists of morphisms
+$g_v$ of $X$ with $\Gr(p(g_v))(\sigma_v) = \sigma'_{\phi(v)}$, whose
+occurrence map carries links onto links. So $(\phi, g)$ is an isomorphism
+$\Gamma \to \Gamma'$, and by the display, read backwards, $\sigma'$ and
+$\rho_h^{-1}\sigma$ agree at every variable of $\Gamma'$: it is a morphism
+$(\Gamma, \sigma) \to (\Gamma', \sigma')$, and the only one sent to
+$(\phi, g)$.
+
+\emph{Bijective on objects.} $\Gamma^\sigma$ determines $\Gamma$ and
+$\sigma$, as $\sigma(y_v) = y[\sigma_v]$. Let $\tilde\Gamma \in
+\Int_{B,O}(X^\gr)$, with the object $(x_v, \sigma_v)$ at each instance
+$v$. Let $\Gamma$ have the instances of $\tilde\Gamma$, the object $x_v$
+at $v$, and the links of $\tilde\Gamma$, and let $\sigma(y_v) :=
+y[\sigma_v]$. The labels of $\Gamma$ are those of $\tilde\Gamma$, so
+$\Gamma$ is admissible on $B$, connected and complete on $B$ relative to
+$O$. Under $\sigma$ the value of $\Gamma$ at each occurrence becomes that
+of $\tilde\Gamma$, so $\sigma$ turns each equation of $\Gamma$ into the
+equation of $\tilde\Gamma$ at the same link, which holds, since
+$\tilde\Gamma$ is solvable and ground terms have a unifier only when they
+are equal. So $\Gamma$ is accepted, $\sigma \in \Sol(\Gamma)$ and
+$\Gamma^\sigma = \tilde\Gamma$. Weights and degrees are those of the
+objects $x_v$.
+
+(2) In $\int \Sol$, an isomorphism $h \colon \Gamma' \to \Gamma$ is a
+morphism $(\Gamma', \sigma') \to (\Gamma, \Sol(h)(\sigma'))$, so every
+object over the class of $\Gamma$ is isomorphic to one of the form
+$(\Gamma, \sigma)$, and the morphisms $(\Gamma, \sigma) \to (\Gamma,
+\sigma'')$ are the automorphisms $h$ with $\Sol(h)(\sigma) = \sigma''$.
+This is the action groupoid of $\Aut\Gamma$ on $\Sol(\Gamma)$; apply~(1).
+
+(3) Extended by the identity, $\sigma$ is a unifier of $E(\Gamma)$, so
+$\sigma = \theta\nu$ for a substitution $\nu$. The interaction
+$\Gamma^\sigma$ is ground, so the equations of its links are identities,
+and its residual is the list of its unlinked occurrences with their values
+and labels. At an unlinked occurrence with the value $e$ in $\Gamma$, this
+value is $e[\sigma] = e[\theta][\nu]$, and $e[\theta]$ is the value of
+$\res(\Gamma)$ there; so $\res(\Gamma^\sigma) = \res(\Gamma)[\nu]$.
+Conversely, a ground substitution $\nu'$ of $\res(\Gamma)$, extended to
+$\Par(\Gamma)$ by any ground terms, gives $\sigma := \theta\nu' \in
+\Sol(\Gamma)$ by Proposition~\ref{prop:hidden}(1), with
+$\res(\Gamma^\sigma) = \res(\Gamma)[\nu']$.
+
+(4) By~(3) and Proposition~\ref{prop:hidden}(1), $\varepsilon_\Gamma$ is
+the map of Proposition~\ref{prop:hidden}(2): a ground substitution of
+$\res(\Gamma)$ is determined by the ground instance that it gives. For $h
+\colon \Gamma \to \Gamma'$, Proposition~\ref{prop:hidden}(4) gives
+\begin{leftdisplay}
+\varepsilon_{\Gamma'}\bigl(\Sol(h)(\theta\nu)\bigr) = (\nu \circ
+  \mu_h^{-1})|_{\Par_{\res}(\Gamma')} = \Gr(\res(h))\bigl(\varepsilon_\Gamma
+  (\theta\nu)\bigr),
+\end{leftdisplay}
+since $\Gr(\res(h))$ composes with the inverse of the renaming of
+$\res(h)$, which is $\mu_h$ on $\Par_{\res}(\Gamma)$. So $\varepsilon$ is
+natural. The grounding of the programme $\Int_{B,O}(X)$ is the groupoid
+of elements of $\Gr \circ \res$, and $\int\varepsilon$ is a functor into
+it. It lies over $\Rcat$: the list of $(\Gamma, \varepsilon_\Gamma(\sigma))$
+is $\res(\Gamma)[\varepsilon_\Gamma(\sigma)] = \res(\Gamma^\sigma)$, and
+both send $h$ to the restriction of its occurrence map; weights and
+degrees are those of $\Gamma$. A morphism $h \colon (\Gamma,
+\varepsilon_\Gamma(\sigma)) \to (\Gamma', \nu'')$ lifts to $h \colon
+(\Gamma, \sigma) \to (\Gamma', \Sol(h)(\sigma))$, which lies over it by
+naturality, and a lift of $h$ from $(\Gamma, \sigma)$ is $h$ with this
+target: so $\int\varepsilon$ is a discrete fibration, and its fibre over
+$(\Gamma, \nu')$ is the fibre of $\varepsilon_\Gamma$ over $\nu'$, in
+bijection with $\Herb^{\hid(\Gamma)}$ by Proposition~\ref{prop:hidden}(2).
+
+If no object has a hidden parameter, every $\varepsilon_\Gamma$ is a
+bijection, and $\int\varepsilon$ is bijective on objects and, by
+naturality, on morphisms. If $\hid(\Gamma) \geq 1$, the fibre over some
+$(\Gamma, \nu')$ has two objects $a \neq a'$, since $\Herb$ is infinite,
+and the identity of $(\Gamma, \nu')$ lifts from $a$ only to $a$: so no
+morphism $a \to a'$ lies over it, and $\int\varepsilon$ is not full. Let
+$X$ be finite in each degree. Then so is $\Int_{B,O}(X)$
+(Lemma~\ref{lem:valuation}(3)), and for a ground labelled configuration
+$K$ and $n \geq 1$, $\Int_{B,O}(X)^\gr$ has finitely many classes of
+degree $n$ whose lists represent $K$: over each of the finitely many
+classes of degree $n$, they are orbits in the finite set of the ground
+substitutions $\nu'$ with $\res(\Gamma)[\nu']$ representing $K$. Let
+$\hid(\Gamma) \geq 1$, $\nu'$ a ground substitution of $\res(\Gamma)$, $K$
+the configuration of $\res(\Gamma)[\nu']$ and $n := n(\Gamma)$. The fibre
+over $(\Gamma, \nu')$ is infinite, its objects have residuals that
+represent $K$, and each class of $\int\Sol$ meets it in a part of an
+orbit of the finite group $\Aut\Gamma$; so $\Int_{B,O}(X^\gr)$ has
+infinitely many
+classes of degree $n$ whose residuals represent $K$. An equivalence over
+$\Rcat$ that keeps degrees would induce a bijection between these sets of
+classes.
+
+The last sentence of the theorem holds because, when every literal has a
+partner in $O$, the two groundings have the same accepted interactions and
+isomorphisms, and residuals with the same values, as shown after
+Definition~\ref{def:grounding}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:grounding-counts}]
+(1) Fix a ground labelled configuration $K$, and let $\mathcal{A}_K$ be the
+full subgroupoid of $\int\Sol \cong \Int_B(X^\gr)$ on the objects
+$(\Gamma, \sigma)$ for which $\res(\Gamma^\sigma)$ represents $K$; it is a
+union of classes, since isomorphic interactions have residuals that are
+variants. The functor $\pi \colon \mathcal{A}_K \to \Int_B(X)$ that
+forgets $\sigma$ lifts every morphism: $h \colon \Gamma \to \Gamma'$ lifts
+to $h \colon (\Gamma, \sigma) \to (\Gamma', \Sol(h)(\sigma))$. The objects
+of $\mathcal{A}_K$ have finitely many automorphisms, as $\Stab(\sigma)
+\leq \Aut\Gamma$. By~\compI's Lemma ``Fibred cardinality'', in its
+weighted form with coefficients in $[0, \infty]$, the weighted
+cardinality of $\mathcal{A}_K$, which is the coefficient of $K$ in
+$\mu((X^\gr)_B)$, is the sum over the classes of $\Int_B(X)$ of
+$\lvert\pi^{-1}(\Gamma)\rvert_w / \lvert\Aut\Gamma\rvert$. The fibre
+$\pi^{-1}(\Gamma)$ has only identities, and its objects are the
+$(\Gamma, \sigma)$ with $\res(\Gamma^\sigma)$ representing $K$, each of
+weight $w(\Gamma)$ and degree $n(\Gamma)$. By
+Theorem~\ref{thm:grounding}(3) and Proposition~\ref{prop:hidden}(2), they
+are $\lvert\Herb\rvert^{\hid(\Gamma)}$ times as many as the ground
+substitutions $\nu'$ of $\res(\Gamma)$ with $\res(\Gamma)[\nu']$
+representing $K$, whose number is the coefficient of $K$ in
+$\res(\Gamma)^\gr$. This gives the formula. The term of the class of
+$\Gamma$ in $\mu(X_B)$ is $w(\Gamma) z^{n(\Gamma)} \res(\Gamma) /
+\lvert\Aut\Gamma\rvert$ (Theorem~\ref{thm:correspondence}), and its
+grounding replaces $\res(\Gamma)$ by $\res(\Gamma)^\gr$.
+(2) If $\hid(\Gamma) = 0$ or $w(\Gamma) = 0$, the two terms are equal.
+Otherwise let $K$ be the configuration of a ground instance of
+$\res(\Gamma)$: its coefficient in $\res(\Gamma)^\gr$ is at least $1$, and
+the coefficient of $z^{n(\Gamma)} K$ in the term of the class is $\infty$
+in $\mu((X^\gr)_B)$, and finite in $\mu(X_B)^\gr$.
+(3) By Theorem~\ref{thm:grounding}(1), every accepted interaction over
+$X^\gr$ on $B$ is some $\Gamma^\sigma$, with the degree of $\Gamma$, and
+every $\Gamma^\sigma$ is accepted. By Theorem~\ref{thm:grounding}(3), the
+residuals of the $\Gamma^\sigma$ are exactly the ground instances of
+$\res(\Gamma)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{coefficients:finite-universe}]
+(1) Let $\Gamma$ be solvable and $\theta$ a principal unifier of
+$E(\Gamma)$. By flatness every term $y[\theta]$, for $y \in \Var_\Gamma$,
+is a variable or a constant of the values of $X$, which lies in $U$; so
+$\theta\nu$ maps $\Var_\Gamma$ into $U$ exactly when $\nu$ maps
+$\Par(\Gamma)$ into $U$. With this, the proofs above go through with $U$
+in place of $\Herb$: the proof of Theorem~\ref{thm:grounding}(1) and~(2)
+uses of $\Herb$ only that ground terms have a unifier only when they are
+equal; Proposition~\ref{prop:hidden}(1) and~(2) and
+Theorem~\ref{thm:grounding}(3) use that the extensions of $\nu$ stay in
+the set of values, which flatness gives, and that this set is not empty;
+and the rest is unchanged. In Theorem~\ref{thm:grounding}(4), when $q = 1$
+every fibre has one element, and the last two sentences fail. When $q \geq
+2$, a fibre over an object with a hidden parameter has at least two
+objects, which gives the first of them as above; for the second, the
+numbers of classes of degree $n(\Gamma)$ whose residuals represent $K$ are
+finite on both sides, and by~(2) the side of $\Int_{B,O}(X^{\gr,U})$
+exceeds the other in the contribution of $\Gamma$, and is at least as
+large in the others. In Corollary~\ref{cor:grounding-counts}(2) the factor
+is $q^{\hid(\Gamma)}$, which is $1$ exactly when $\hid(\Gamma) = 0$ if
+$q \geq 2$.
+
+(2) By Theorem~\ref{thm:grounding}(2), the classes over the class of
+$\Gamma$ with residuals variants of $K$ are the orbits of $\Aut\Gamma$ on
+the set of the $\sigma \in \Sol_U(\Gamma)$ with
+$\varepsilon_\Gamma(\sigma) \in \Gr_K(\Gamma)$. By
+Proposition~\ref{prop:hidden}(1), (2) and~(4), with $\Gamma' = \Gamma$,
+$\sigma = \theta\nu \mapsto (\nu|_{Y}, \nu|_{\Par_{\res}(\Gamma)})$, with
+$Y := \Par(\Gamma) \setminus \Par_{\res}(\Gamma)$, is a bijection onto
+$U^Y \times \Gr_K(\Gamma)$, which carries the action of $h$ to $(a, \nu')
+\mapsto (a \circ \mu_h^{-1}, \nu' \circ \mu_h^{-1})$. The orbits of a group
+on such a product lie over the orbits of the second factor, and over the
+orbit of $\nu'$ they correspond to the orbits of $\Stab(\nu')$ on $U^Y$,
+since each meets $U^Y \times \{\nu'\}$ in one such orbit. An element $g$
+fixes $a \in U^Y$ exactly when $a$ is constant on the cycles of $\mu_g$,
+so it fixes $q^{c(g)}$ maps, and Burnside's lemma gives
+$\Pol_{\Stab(\nu'), Y}(q)$ orbits. If $q \geq 2$, then $q^{c(g)} \leq
+q^{\lvert Y \rvert}$, with equality exactly when $\mu_g$ fixes every
+element of $Y$; so $\Pol_{\Stab(\nu'), Y}(q) = q^{\hid(\Gamma)}$ exactly
+when $\Stab(\nu')$ fixes every hidden parameter. And the constant maps are
+$q$ fixed points of every element, so $\Pol_{\Stab(\nu'), Y}(q) \geq q \geq
+2$ when $Y$ is not empty, while it is $1$ when $Y$ is empty.
+
+(3) By Lemma~\ref{lem:valuation}(3), $\Int_{B,O}(X)$ is finite in each
+degree. By Theorem~\ref{thm:grounding}(2) and
+Proposition~\ref{prop:hidden}(1) and~(4), the classes over the class of
+$\Gamma$ are the orbits of $\Aut\Gamma$ on $U^{\Par(\Gamma)}$, acting by
+$\nu \mapsto \nu \circ \mu_h^{-1}$; Burnside's lemma counts them as
+$\Pol_{\Aut\Gamma, \Par(\Gamma)}(q)$, and the orbit--stabiliser theorem
+gives their total weight $w(\Gamma) q^{\lvert\Par(\Gamma)\rvert} /
+\lvert\Aut\Gamma\rvert$. Both are polynomials in $q$, as $c(g)$ does not
+depend on $q$, and at $q = 1$ they are $1$ and $w(\Gamma) /
+\lvert\Aut\Gamma\rvert$. Over $U = \{\sy c\}$, each $\Sol_U(\Gamma)$ has
+one element, so the functor that forgets it is bijective on objects, and,
+as $\Sol_U(h)$ maps the one element to the one element, on morphisms.
+\end{proof}
