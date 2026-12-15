@@ -423,7 +423,8 @@ $\mval = -\log\det(1 - \Omega)$ when $\specrad(\Omega) < 1$, and $\mval =
 \end{proposition}
 % status: cited, [II] Theorem "Determinant and execution formula" (the
 % coefficient of the empty configuration); on weighted graphs, Bowen and
-% Lanford, and Seiller 2024, Proposition 1.13
+% Lanford, and Seiller 2024, Proposition 1.13; the short proof in the
+% paper is by hand
 
 Each $T_i$ has the single entry $1$ at $(g_i, g'_i)$, so each $T_\omega$
 has at most one entry $1$ in all, and $\trace(T_\omega) \in \{0, 1\}$ is
@@ -506,8 +507,9 @@ recognised by a finite automaton, so it has a rational zeta function
 \cite[Theorem~1, p.~536]{BerstelReutenauer1990}, and its characteristic
 series is a combination with integer coefficients of traces of finite
 deterministic automata \cite[Theorem~2, p.~537]{BerstelReutenauer1990}.
-With the weights, the exterior powers $\ext{k}$ of the matrices $T_i$ give
-such a combination explicitly.
+With the weights, the exterior powers $\ext{k}$ of the matrices $T_i$,
+whose entries are $0$ and $\pm 1$, give an explicit formula of this
+kind.
 
 \begin{theorem}[Rational values]\label{thm:rational}
 Let $P$ be a programme of balanced rules, over the symbols of \PaperIII,
@@ -797,6 +799,6 @@ never $1$. For ground rules the step matrix reads each word once, and the
 determinant formula of \PaperII\ follows. Without balance, one stack gives
 algebraic zeta functions, two stacks can give transcendental ones, a
 counter a natural boundary, and a reset with a clock every left-c.e.
-scalar, so that finiteness is $\Sigma^0_2$-complete. Balance is what makes
-finiteness decidable, and Section~\ref{sec:deciding} asks what deciding it
-costs.
+scalar, so that finiteness is $\Sigma^0_2$-complete. Balance makes
+finiteness decidable, and linear rules with one reset do not;
+Section~\ref{sec:deciding} asks what deciding it costs.
