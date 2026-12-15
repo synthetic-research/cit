@@ -582,25 +582,12 @@ faithful on sets under \cond{private}, with $A \subseteq B$
 (Theorem~\ref{thm:closure}(2)). Under structural maximality the requirement
 is recomputed from the values that the first stage hands on, and the three
 conditions suffice with one set of symbols for both stages, but not with
-more symbols in the second. For instance, let $Q := \zs$, $A := \{\sy c\}$,
-$B := \{\sy a, \sy c\}$ and
-\begin{leftdisplay}
-P := [\sy a^+(x), \sy c^+(x)] + [\sy c^-(\sy 0)] + [\sy a^-(\sy 1)],
-\end{leftdisplay}
-where $\sy 0$ and $\sy 1$ are constants, \cond{separated}, \cond{keeps
-partners} and \cond{finds partners} hold, the last two because
-$Q = \zs$, yet
-\begin{leftdisplay}
-\St = r\bigl(r(P_{\{\sy c\}})_B\bigr) = [\sy a^+(\sy 0)] +
-  [\sy a^-(\sy 1)], \qquad \Dir = r(P_B) = \zs.
-\end{leftdisplay}
-The first stage links $\sy c^+(x)$ to $\sy c^-(\sy 0)$ and leaves
-$\sy a^+(\sy 0)$, which is not complementary to $\sy a^-(\sy 1)$; on $B$ at
-once, linking both literals of the first clause needs $x \mapsto \sy 0$ and
-$x \mapsto \sy 1$. A literal of $P$ whose symbol only the second stage
-executes may have a partner in $P$ itself, which the first
-stage leaves unlinked.
-% status: by hand, proof in the paper
+more symbols in the second: a literal of $P$ whose symbol only the second
+stage executes may have a partner in $P$ itself, which the first stage
+leaves unlinked, and the supplement gives a programme with no rest, $Q =
+\zs$, whose staged execution gains two plain residuals in this way
+\cite[\S1]{MaximalitySupplement}.
+% status: by hand, proof in the supplement
 
 So under the sources' completion, plain staging by parts is faithful on
 sets under three irredundant conditions, and on counts when rigidity, which
@@ -731,13 +718,13 @@ ES2022 points to Seiller's interaction graphs for the restriction that it
 needs \cite[p.~50]{EngSeiller2022}. There, execution is associative for
 three graphs whose sets of vertices have no common element
 \cite{Seiller2012IGM,MaestracciSeiller2026}, an assumption that comes from
-the locativity of the framework; paths consume nothing, so a three-way
-premise suffices there. For plain execution none does \cite{SourcesNote},
-under either completion: the triple
-$\mathcal{A}' := ([\sy c^-] + [\sy c^+], [\sy c^+] + [\sy c^-], \zs)$, which
-is Example~\ref{ex:competition}(1) beside an empty third party, has two
-classes in its right bracketing and four in its left one, under each
-completion. Seiller's
+the locativity of the framework, and composition up to delocation is
+associative \cite{Seiller2012IGM}. Paths consume nothing, so a three-way
+premise suffices there. For plain execution none does, under either
+completion, since such a premise holds when one party is empty
+\cite[Rem.~3.3]{SourcesNote}: with $P$ and $T$ as in
+Example~\ref{ex:competition}(1), the triple $\mathcal{A}' := (T, P, \zs)$
+has four classes in its left bracketing and two in its right one. Seiller's
 habilitation has the closest precedent we found in this family for keeping
 what execution discards: when paths may use no edge twice, ``One therefore
 has to bookkeep some information to avoid using twice an edge once
@@ -753,8 +740,9 @@ execution as an axiom \cite[Def.~10.1.1]{Seiller2024HDR},
 \cite[Def.~11]{GastaldiJarvisSeillerTerilla2026}, and the first two list
 transcendental syntax among their examples. Plain execution is associative
 only under conditions, under either completion, as the triples
-$\mathcal{A}$ and $\mathcal{A}'$ show; kept as a programme, execution is associative whenever each programme added
-is free of the symbols executed before it (Theorem~\ref{thm:algebra}).
+$\mathcal{A}$ and $\mathcal{A}'$ show; kept as a programme, execution is
+associative whenever each programme added is free of the symbols executed
+before it (Theorem~\ref{thm:algebra}).
 Maestracci and Seiller recover the data that composition loses in
 interaction graphs with wagers, and ask: ``But why lose and then recover
 the data?'' \cite[p.~8]{MaestracciSeiller2026}. We take this as an analogy
@@ -773,19 +761,22 @@ union is obtained ``by choosing a semantic domain based on clauses''
 correct under closedness and independence conditions
 \cite{LloydShepherdson1991,LeuschelBruynooghe2002}, analogues of \cond{in
 pieces} with \cond{finds partners} and of \cond{separated}. In CSP,
-failures, which record what a process can still refuse, give a congruence
-for parallel composition with synchronisation where the traces on which a
-process can deadlock do not \cite[\S3.3, pp.~93--94, and \S8.1,
-pp.~184--185]{Roscoe1997}; linearity excludes competition in
-interaction nets \cite[Cor.~5.4]{deFalco2010}; and in game semantics with
-symmetry, congruence relies on thin strategies, ``without which congruence
-fails'' \cite[p.~24:46]{CastellanClairambault2024}, as counts rely on
-rigidity here once the groups are forgotten (Theorem~\ref{thm:forgetting}).
+failures, which record what a process can still refuse
+\cite[\S3.3, pp.~93--94]{Roscoe1997}, give a congruence for parallel
+composition with synchronisation where the traces on which a process can
+deadlock do not \cite[\S8.1, pp.~184--185]{Roscoe1997}. Linearity excludes
+competition, as in interaction nets \cite[Cor.~5.4]{deFalco2010}, and in
+Girard's geometry of interaction staged execution needs only nilpotency
+\cite{Girard1995GoI3}. In game semantics with symmetry, congruence relies
+on thin strategies, ``without which congruence fails''
+\cite[p.~24:46]{CastellanClairambault2024}, as counts rely on rigidity here
+once the groups are forgotten (Theorem~\ref{thm:forgetting}).
 % Sources: Lloyd--Shepherdson through Leuschel--Bruynooghe; Bossi et al.,
 % following Gaifman--Shapiro, through Etalle--Gabbrielli (CWI report p. 6);
 % Roscoe, Sections 3.3 (pp. 93-94) and 8.1 (pp. 184-185); de Falco,
-% Cor. 5.4. Not consulted: the published version of Etalle--Gabbrielli. Wo
-% is cited in its revision of 24 November 2026.
+% Cor. 5.4; GoI III at its Theorem 1 ("transitivity of cut") and Remark 4.
+% Not consulted: the published version of Etalle--Gabbrielli. Wo is cited
+% in its revision of 24 November 2026.
 
 So the sources' completion is the first obstacle: structural maximality
 decides requirement relative to the programme at hand, so a part cannot
