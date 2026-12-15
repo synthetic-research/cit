@@ -1,8 +1,10 @@
-"""Check Z1 of Appendix A: the cycle-index form of execution, on programmes
-with ground lists and groups.
+"""Check Z1 of the computed checks (the appendix "Computed checks" of the
+paper, and tex/algebra/record/computed-checks.md): the cycle-index form of
+execution, on programmes with ground lists and groups.
 
-Theorem 6.35 of the paper says Z(I_{B,R}(X)) = Log E~_{B,R}[Exp Z(X)], and
-Proposition 6.37 says that on ground lists the twisted expectation is
+The cycle-index form of execution in the paper says
+Z(I_{B,R}(X)) = Log E~_{B,R}[Exp Z(X)], and Proposition "Ground clauses"
+says that on ground lists the twisted expectation is
 pi_{B,R} exp(sum of l d^2/dp[f+(t),l] dp[f-(t),l]), over the locations
 (f, t) with f in B and over l >= 1. Both sides below compute the cycle index
 as a polynomial in z and the indeterminates p[e,l], for ground items e and
@@ -15,7 +17,8 @@ each cycle of length l of the symmetry, on positions holding e.
   the family, pairs of a permutation of the instances that keeps indices and
   an element of the group of each instance, and adds, for each orbit, z^deg
   divided by the order of the stabiliser, times the sum of the monomials of
-  the stabiliser acting on the residual (Definition 6.28, Lemma 6.8).
+  the stabiliser acting on the residual (Definition "Cycle index and
+  character", Lemma "Orbits").
 - The algebra side computes Z(X) from the lists and the groups of X, then
   Exp, the pairing, the projection and Log, as polynomials truncated at
   degree N in z.
