@@ -142,8 +142,10 @@ every item is linked, and a flow can be replaced by a more general one
 without changing the residual: this is where the order of flows by
 instantiation, and masking, come from (Lemma~\ref{focus:masking}).
 Replacing $[\sy a^-(\sy c), \sy b^+(\sy c)]$ by $[\sy a^-(y), \sy b^+(y)]$
-changes the residual $[\sy m(\sy c)]$, and no focus reads that
-coefficient.
+changes the residual $[\sy m(\sy c)]$ into $[\sy m(y)]$, and no focus
+tells the two apart: $\Ffin$ and $\Fone$ read them after erasure, where
+both are $\emptyconf$, $\FGoI$ does not read them, and $\Fe$ and $\Fset$
+read them only as configurations other than $\emptyconf$.
 
 % ---------------------------------------------------------------------------
 \subsection{Finite flat points}\label{focus:flat}
