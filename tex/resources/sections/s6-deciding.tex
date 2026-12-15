@@ -765,13 +765,14 @@ tree with exponentially many leaves, and the problems become
 $\cc{EXPSPACE}$-hard. The walk uses the records of the scanner
 (Section~\ref{comp:scanner}) with other tags. A record at the level $i$
 holds a \emph{current subtree} $t$, the one being visited, and a
-\emph{context} $t'$, the frames of the path from the root to it:
+\emph{context} $t'$, a term that writes down the frames of the path from
+the root to it, as the stacks of Section~\ref{dec:sec-one} do:
 \begin{leftdisplay}
 (\sy{tag}, \decbal_i, \decpad^{2D+i}(t), \decpad^{2D-2i}(t')).
 \end{leftdisplay}
 Descending to the left child replaces $t = (y, y')$ and $t' = y_1$ by $y$
-and the new frame $(\sy{left}, y_1, \decpad^{3i+1}(y'))$; this needs the
-three variables. The padding keeps the variables at their depths, and the
+and $(\sy{left}, y_1, \decpad^{3i+1}(y'))$, which adds the frame
+$(\dechole, y')$ to the context; this needs the three variables. The padding keeps the variables at their depths, and the
 ground \emph{ballast} $\decbal_i$ of the scanner, of $1 + 3D^2 - D - 3i^2
 + i$ nodes, shrinks by the $6i + 2$ nodes that the descent adds. This is a
 zipper in Huet's sense \cite{Huet1997}, made balanced and size-preserving,
@@ -779,8 +780,8 @@ and each rule has $O(D^2)$ nodes. A machine with exponential space keeps
 its tape in the leaves of one half of a tree of height $D$ and a clock in
 the other. The heart of the construction is the clock of
 Lemma~\ref{dec:clocked}: a step to the next leaf that succeeds on an
-arbitrary, possibly malformed, context raises the address that the context
-encodes by exactly $1$, and the clock rises by exactly $1$ between two
+arbitrary, possibly malformed, context raises the number of the leaf that
+the context encodes by exactly $1$, and the clock rises by exactly $1$ between two
 steps of the machine (Proposition~\ref{dec:zipper}).
 
 The upper bound needs no new idea. On the set $K$ of
