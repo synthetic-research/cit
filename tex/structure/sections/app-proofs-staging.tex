@@ -1,4 +1,839 @@
 % Part B writes this file.
 \subsection{Proofs for Section~\ref{sec:staging}}\label{app:proofs-staging}
 
-To be written.
+Throughout, a morphism of $\Rk$ keeps types; so it keeps the symbol and the
+number of marks of a pair, whether a pair is free or forced, and whether a
+type is required. We use this without comment.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Maps and equivalences}\label{staging:app:maps}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Lemma~\ref{staging:lem:maps}]
+(1) In $\Econf_\sel(Y)$, composites and inverses are taken in $Y$: if
+$p(g) N = N'$ and $c'(p(g)\lambda) = c(\lambda)$ for $\lambda \in N$, then
+$p(g^{-1}) N' = N$ and $c(p(g^{-1})\lambda') = c'(\lambda')$ for
+$\lambda' \in N'$. Its hom-sets are subsets of those of $Y$, so they are
+finite. The bijection $p(g)$ carries $\bigcup N$ onto $\bigcup N'$, so it
+restricts to a bijection
+$p(g)| \colon S_y \setminus \bigcup N \to S_{y'} \setminus \bigcup N'$, and
+\begin{leftdisplay}
+(p(g)|)_*(C_y/N) = \bigl(p(g)_* C_y\bigr)/\bigl(p(g) N\bigr) = C_{y'}/N'
+\end{leftdisplay}
+by (C2), since $p(g)_* C_y = C_{y'}$. So $\res(g)$ is a morphism of $\Rk$,
+and $\res$ is a functor, as restriction keeps identities and composites. In
+$\Fam(X)$, a morphism $(\phi, g)$ has the inverse
+$(\phi^{-1}, (g^{-1}_{\phi^{-1}(v')})_{v'})$; there are finitely many
+bijections between two finite sets, and finitely many morphisms $g_v$ for
+each, so the hom-sets are finite. The bijection
+$(v, r) \mapsto (\phi(v), p(g_v)(r))$ carries $\prod_v C_{x_v}$ to
+$\prod_{v'} C_{x'_{v'}}$, since the product is natural in bijections of the
+index set and of the positions of each factor
+(Section~\ref{staging:sec:systems}), and these bijections compose as the
+morphisms do. Weights and degrees are a product and a sum over the
+instances, unchanged by a morphism, since $w(x'_{\phi(v)}) = w(x_v)$ and
+$n(x'_{\phi(v)}) = n(x_v)$. Finally, $\Int_\sel(X)$ is a full subgroupoid
+of $\Econf_\sel(\Fam(X))$.
+
+(2) Let $(y, N, c)$ be an object of $\Econf_\sel(Y)$. As $a_y$ is a
+morphism $p(y) \to p'(Gy)$ of $\Rk$, the set $a_y N$ is a matching of
+$C_{Gy}$, the marks $c \circ a_y^{-1}$ are allowed, and $a_y N$ is
+complete. It is solvable, since
+\begin{leftdisplay}
+C_{Gy}/(a_y N) = \bigl((a_y)_* C_y\bigr)/(a_y N) = (a_y|)_*(C_y/N)
+\end{leftdisplay}
+by (C2), and $a_y|$ is a morphism of $\Rk$ from $\res(y, N, c)$ to the
+residual of the image. For a morphism $g \colon (y, N, c) \to (y', N', c')$,
+naturality of $a$ gives $p'(Gg)\, a_y = a_{y'}\, p(g)$, so $Gg$ carries
+$a_y N$ onto $a_{y'} p(g) N = a_{y'} N'$, keeps the marks, and
+$\res(Gg) \circ a_y| = a_{y'}| \circ \res(g)$: the restrictions form a
+natural isomorphism. The map $\Fam(G, a)$ is a map over $\Rk$: its
+bijections $(v, r) \mapsto (v, a_{x_v}(r))$ are morphisms of $\Rk$ by
+naturality of the product, and natural by naturality of $a$. So the
+first part applies to $\Econf_\sel(\Fam(G, a))$. It keeps the instances
+and the link graph, hence nonempty index sets and connectedness, so
+$\Int_\sel(G, a)$ lands in $\Int_\sel(X')$. A composite $(G', a')(G, a)$
+moves pairs and marks along $a'_{Gy}\, a_y$, as the composite of the
+induced maps does, and the identity map induces the identity. If
+$\beta \colon (G, a) \Rightarrow (G', a')$ is an isomorphism over $\Rk$,
+then $p'(\beta_y)\, a_y = a'_y$, so $\beta_y$ carries $a_y N$ onto
+$a'_y N$ and the marks $c \circ a_y^{-1}$ to $c \circ a'^{-1}_y$: it is a
+morphism between the images of $(y, N, c)$, natural since $\beta$ is, with
+$\res(\beta_y) \circ a_y| = a'_y|$. For $\Fam$ the components
+$(\mathrm{id}, (\beta_{x_v})_v)$ behave in the same way. Weights and
+degrees are those of the objects $Gy$ and $Gx_v$.
+
+(3) Let $G$ be an equivalence. A morphism $h \colon Gy \to Gy'$ is $Gg$
+for exactly one $g \colon y \to y'$, and $p'(Gg)\, a_y = a_{y'}\, p(g)$;
+as $a_{y'}$ is a bijection, $Gg$ carries $a_y N$ onto $a_{y'} N'$ with the
+marks exactly when $g$ carries $N$ onto $N'$ with the marks. So
+$\Econf_\sel(G, a)$ is fully faithful. For an object $(y', N', c')$ of
+$\Econf_\sel(Y')$, choose $y$ with an isomorphism $h \colon Gy \to y'$,
+let $s := p'(h)\, a_y$, a morphism $p(y) \to p'(y')$ of $\Rk$, and let
+$N := s^{-1} N'$ and $c := c' \circ s$. By (C2),
+$C_{y'}/N' = (s|)_*(C_y/N)$, and the left-hand side is defined, so $N$ is
+solvable; it is complete and its marks are allowed, since $s$ keeps types.
+Then $h$ is an isomorphism from $(Gy, a_y N, c \circ a_y^{-1})$ onto
+$(y', N', c')$. For $\Fam(G, a)$, a morphism $(\phi, (h_v)_v)$ between two
+images is $(\phi, (Gg_v)_v)$ for unique morphisms $g_v$, and every family
+$(x'_v)_v$ is isomorphic, by $(\mathrm{id}, (h_v)_v)$, to the image of a
+family $(x_v)_v$ with isomorphisms $h_v \colon Gx_v \to x'_v$. So
+$\Fam(G, a)$ is an equivalence, and so is $\Econf_\sel(\Fam(G, a))$, by
+what precedes. It keeps the instances and the link graph, and so does every
+isomorphism; so an object lies in $\Int_\sel(X)$ exactly when its image lies
+in $\Int_\sel(X')$, and both full subgroupoids are closed under
+isomorphism. An object of $\Int_\sel(X')$ is isomorphic to the image of an
+object of $\Econf_\sel(\Fam(X))$, which then lies in $\Int_\sel(X)$; so the
+restriction is an equivalence.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Families}\label{staging:app:families}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:families}]
+\emph{Plan.} We check that $\Union$ is a functor and a map over $\Rk$,
+natural in $X$; that $\mathrm{Cut}$ is a functor and a map over $\Rk$; and
+that the renamings of instances are isomorphisms over $\Rk$ between the
+composites and the identities. Solvability, marks, completeness, weights,
+degrees and full faithfulness are in the body of the proof.
+
+\emph{Union.} A morphism $(\psi, h)$ of $\Fam(\Int_\sel(X))$, with
+$h_j = (\phi_j, g^j) \colon \Gamma_j \to \Gamma'_{\psi(j)}$, gives the
+morphism $\Union(\psi, h)$ of $\Fam(X)$, whose bijection on positions
+sends $((j, v), r)$ to $((\psi(j), \phi_j(v)), p(g^j_v)(r))$. On the
+positions of $\Gamma_j$, read through $(v, r) \mapsto ((j, v), r)$, this
+is the bijection of $h_j$, which carries $N_j$ onto $N'_{\psi(j)}$ with
+the marks; so $\Union(\psi, h)$ is a morphism of $\Econf_\sel(\Fam(X))$,
+and $\Union$ keeps identities and composites, component by component. The
+family $(\Gamma_j)_j$ has the configuration $\prod_j \res(\Gamma_j)$, on
+the positions $(j, (v, r))$, and $(\psi, h)$ acts on it by
+$(j, (v, r)) \mapsto (\psi(j), (\phi_j(v), p(g^j_v)(r)))$; the bijection
+$(j, (v, r)) \mapsto ((j, v), r)$ carries this to the action of
+$\Union(\psi, h)$ on residuals. So these bijections are natural, and
+$\Union$ is a map over $\Rk$.
+
+\emph{Naturality.} For a map $(G, a) \colon X \to X'$ over $\Rk$, the
+composites $\Union \circ \Fam(\Int_\sel(G, a))$ and
+$\Econf_\sel(\Fam(G, a)) \circ \Union$ both send $(\Gamma_j)_j$ to the
+family $(Gx_{j,v})_{(j, v)}$, with the pairs of the $N_j$ moved along
+$((j, v), r) \mapsto ((j, v), a_{x_{j,v}}(r))$ and the same marks, and a
+morphism $(\psi, h)$ to the bijection $(j, v) \mapsto (\psi(j), \phi_j(v))$
+with the morphisms $Gg^j_v$; on residuals both have the bijections
+$(j, (v, r)) \mapsto ((j, v), a_{x_{j,v}}(r))$. So they are equal as maps
+over $\Rk$.
+
+\emph{Cut.} Let $\Delta = ((x_u)_{u \in U}, M, d)$ be an object of
+$\Econf_\sel(\Fam(X))$. For a component $D$ of its link graph, $\Gamma_D$
+has a nonempty index set, connected by the pairs of $M$ inside $D$; its
+marks are allowed; it is complete, since a pair of $M$ that contains a
+position $(u, q)$ with $u \in D$ lies inside $D$; and it is solvable, by
+the body of the proof. A morphism $(\phi, g) \colon \Delta \to \Delta'$
+carries $M$ onto $M'$, hence the link graph of $\Delta$ onto that of
+$\Delta'$ and each component $D$ onto a component $\phi(D)$, and its
+restriction $(\phi|_D, (g_u)_{u \in D})$ is a morphism
+$\Gamma_D \to \Gamma'_{\phi(D)}$. So
+\begin{leftdisplay}
+\mathrm{Cut}(\phi, g) := \bigl(D \mapsto \phi(D),\
+  (\phi|_D, (g_u)_{u \in D})_D\bigr)
+\end{leftdisplay}
+is a morphism of $\Fam(\Int_\sel(X))$, and $\mathrm{Cut}$ is a functor.
+Transported along $(u, q) \mapsto (D, (u, q))$, with $D$ the component of
+$u$, the product $\prod_u C_{x_u}$ is $\prod_D \prod_{u \in D} C_{x_u}$
+(Section~\ref{staging:sec:systems}), and $M$ becomes the disjoint union of
+the sets of pairs inside the components. So, by (C2) and
+Lemma~\ref{staging:lem:products}, the restriction of this bijection to the
+unlinked positions is a morphism of $\Rk$ from $\res(\Delta)$ to
+$\prod_D \res(\Gamma_D)$, the configuration of $\mathrm{Cut}(\Delta)$.
+These morphisms are natural, as $\mathrm{Cut}(\phi, g)$ acts on the
+positions $(D, (u, q))$ as $(\phi, g)$ acts on the positions $(u, q)$; so
+$\mathrm{Cut}$ is a map over $\Rk$.
+
+\emph{The renamings.} Let $\varepsilon_\Delta$ rename each instance
+$(D, u)$ of $\Union(\mathrm{Cut}(\Delta))$ to $u$, with identity
+morphisms. Every pair of $M$ lies inside a component, so
+$\varepsilon_\Delta$ carries the pairs of $\Union(\mathrm{Cut}(\Delta))$
+onto $M$, with the marks: it is an isomorphism
+$\Union(\mathrm{Cut}(\Delta)) \to \Delta$. On residuals it is
+$((D, u), q) \mapsto (u, q)$, inverse to the composite of the bijections
+of $\mathrm{Cut}$ and of $\Union$; so $\varepsilon$ is an isomorphism over
+$\Rk$ from $\Union \circ \mathrm{Cut}$ to the identity, natural since
+$\varepsilon_{\Delta'} \circ \Union(\mathrm{Cut}(\phi, g))$ and
+$(\phi, g) \circ \varepsilon_\Delta$ both send $(D, u)$ to $\phi(u)$ with
+the morphism $g_u$. By the body of the proof, the components of
+$\Union((\Gamma_j)_j)$ are the sets $\{j\} \times V_j$, and the piece over
+$\{j\} \times V_j$ is $\Gamma_j$ with each instance $v$ renamed $(j, v)$.
+Let $\omega_{(\Gamma_j)_j}$ be the morphism of $\Fam(\Int_\sel(X))$ that
+sends $j$ to $\{j\} \times V_j$, with these renamings, with identity
+morphisms, as isomorphisms of $\Int_\sel(X)$. In the same way $\omega$ is
+an isomorphism over $\Rk$ from the identity to $\mathrm{Cut} \circ \Union$.
+So $\mathrm{Cut}$ is a quasi-inverse of $\Union$; for $U$ empty both
+families are empty.
+
+Finally, the union of a family with one element $\Gamma$ is $\Gamma$ with
+its instances renamed, so its index set is nonempty and connected, and so
+is that of every object isomorphic to it. Conversely, if the index set of
+$\Delta$ is nonempty and connected by $M$, then $\mathrm{Cut}(\Delta)$ has
+one element, and $\varepsilon_\Delta$ is an isomorphism from its union onto
+$\Delta$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Expansion and collapse}\label{staging:app:marked-stage}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:marked-stage}]
+Let $\sel = (\selm, \selq)$, and let $\Delta = ((x_u)_{u \in U}, M, d)$ be
+an object of $\Econf_{\sel \cdot \sel'}(\Fam(X))$. The inverse of $\Merge$
+(Theorem~\ref{thm:one-configuration}) sends it to
+$(\Delta_1, M_2, d - \selm)$, where $M_1$ is the set of the pairs of the
+first stage, $\Delta_1 := ((x_u)_u, M_1, d|_{M_1})$, and
+$M_2 := M \setminus M_1$. Then $\Econf_{\sel'}(\mathrm{Cut})$ replaces
+$\Delta_1$ by the family $(\Delta|_D)_D$ of its pieces over the components
+of $M_1$, the first-stage components, and moves the pairs of $M_2$ along
+the bijection $(u, q) \mapsto (D, (u, q))$ of $\mathrm{Cut}$ on residuals
+(Lemma~\ref{staging:lem:maps}(2)). The result is $\Collapse(\Delta)$, and on
+morphisms both restrict an isomorphism to each first-stage component. So
+\begin{leftdisplay}
+\Collapse = \Econf_{\sel'}(\mathrm{Cut}) \circ \Merge^{-1}, \qquad
+\Expand = \Merge \circ \Econf_{\sel'}(\Union),
+\end{leftdisplay}
+restricted to the full subgroupoids of the theorem, and $\Collapse$ is a
+functor and a map over $\Rk$. If $\Delta$ lies in
+$\Int_{\sel \cdot \sel'}(X)$, its link graph is nonempty and connected;
+identifying the instances of each first-stage component gives the graph of
+$M_2$ on the components, which is therefore nonempty and connected, so
+$\Collapse(\Delta)$ lies in $\Int_{\sel'}(\Int_\sel(X))$. By
+Lemma~\ref{staging:lem:maps}(2), $\Econf_{\sel'}$ keeps composites and
+carries the isomorphisms $\varepsilon \colon \Union \circ \mathrm{Cut}
+\Rightarrow \mathrm{id}$ and $\omega \colon \mathrm{id} \Rightarrow
+\mathrm{Cut} \circ \Union$ of Appendix~\ref{staging:app:families} to
+isomorphisms over $\Rk$:
+\begin{leftdisplay}
+\Expand \circ \Collapse &= \Merge \circ \Econf_{\sel'}(\Union \circ
+  \mathrm{Cut}) \circ \Merge^{-1} \cong \mathrm{id},\\
+\Collapse \circ \Expand &= \Econf_{\sel'}(\mathrm{Cut} \circ \Union) \cong
+  \mathrm{id}.
+\end{leftdisplay}
+Their components are those of $\varepsilon$ and of $\omega^{-1}$: the
+renamings of the statement, read from the composites to the identities.
+They lie in the full subgroupoids, which are closed under isomorphism.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Necessity in the staging theorem}\label{staging:app:staging}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[The counts in the proof of Theorem~\ref{thm:staging}(ii)]
+Let $\ell, \ell' \in L$ be complementary types on $A \cap B$, neither in
+$\selr_1$, and let $X$ have one object $x$, of degree $1$ and with only its
+identity, over a configuration $C$ on two positions $r$ and $q$, of types
+$\ell$ and $\ell'$, with $E_0 := C/\{\{r, q\}\}$ defined; $X$ lies over
+$\Rk^L$, and $E_0$ is a configuration on no position. An object of degree
+$1$ of either execution has one instance of $x$. One instance carrying $x$
+has two matchings, $\emptyset$ and the pair of $r$ and $q$; this pair has
+one mark for each of the selections $(A, \selr_1)$, $(B, \selr_2)$ and
+$(A \cup B, \selr_2)$, as its symbol lies in $A \cap B$, and it is
+solvable by (C2), with the residual $E_0$.
+
+\emph{The direct execution.} Over $E_0$, an object of degree $1$ links the
+pair. It is complete and connected, so there is one class of degree $1$
+over $E_0$, and its only automorphism is the identity, since $x$ has only
+its identity.
+
+\emph{The two-stage execution.} The first stage requires neither $\ell$
+nor $\ell'$, so its classes of degree $1$ are the lone instance of $x$,
+with the residual $C$ moved to the positions $(1, r)$ and $(1, q)$, and the
+instance of $x$ with its pair linked, with the residual $E_0$. In degree
+$1$ over $E_0$, the second stage has the lone instance of the second of
+these, and the instance of the first with its pair linked, which is
+solvable by (C2) and (C4), as the first has the residual $C$ moved by a
+bijection, and has the residual $E_0$. These two objects are not
+isomorphic, since an isomorphism carries the object of the first stage at
+the instance to an isomorphic one, and both have trivial groups, as $x$
+has only its identity. So the two-stage execution has two classes of
+degree $1$ over $E_0$, against one; an equivalence over $\Rk$ that keeps
+degrees would induce a bijection between these classes, and there is none.
+
+\emph{All degrees.} Let neither $\ell$ nor $\ell'$ be complementary to
+itself. An object of the direct execution over $E_0$ links every position.
+Each of its links joins a position of type $\ell$ to one of type $\ell'$,
+and each instance has one of each; so sending each instance $v$ to the
+instance whose position of type $\ell'$ is linked to the position of type
+$\ell$ of $v$ is a permutation $\sigma$ of its $k$ instances, one cycle,
+as the object is connected. Each power of $\sigma$, with identity
+morphisms, carries the links onto the links, with their marks, which are
+all $1$; so these are $k$ distinct automorphisms, and only an object of
+degree $1$ can have a trivial group. So the direct execution has exactly
+one class over $E_0$ with a trivial group, and the two-stage execution has
+at least two, the two of degree $1$. An equivalence over $\Rk$ would
+induce a bijection between the classes over $E_0$ that keeps automorphism
+groups up to isomorphism, so there is none.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Coherence}\label{staging:app:coherence}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Proposition~\ref{prop:coherence}]
+Let $\sel_i = (\selm_i, \selq_i)$, and write an object of
+$\Int_{\sel_3}\Int_{\sel_2}\Int_{\sel_1}(X)$ as
+\begin{leftdisplay}
+\Gamma &= \bigl((\Gamma_{\bar v})_{\bar v}, N_3, c_3\bigr), \qquad
+\Gamma_{\bar v} = \bigl((\delta_{\bar v, v})_v, N_{2, \bar v},
+  c_{2, \bar v}\bigr),\\
+\delta_{\bar v, v} &= \bigl((x_{\bar v, v, u})_u, N_{1, \bar v, v},
+  c_{1, \bar v, v}\bigr).
+\end{leftdisplay}
+The triples $(\bar v, v, u)$ are its \emph{leaves}.
+
+\emph{The first composite.} $\Int_{\sel_3}(\Expand_{\sel_1, \sel_2})$
+replaces each $\Gamma_{\bar v}$ by its expansion, with the instances
+$(v, u)$, and moves the pairs of $N_3$ along the bijections
+$(v, (u, r)) \mapsto ((v, u), r)$ of that expansion on residuals
+(Lemma~\ref{staging:lem:maps}(2)); $\Expand_{\sel_1 \sel_2, \sel_3}$ then
+glues. The result has the instances $(\bar v, (v, u))$, the object
+$x_{\bar v, v, u}$ at each, the pairs of the $N_1$, of the $N_2$ and of
+$N_3$ at the positions of the leaves where they lie in $\Gamma$, and the
+marks $c_1$, $\selm_1 + c_2$ and $(\selm_1 \oplus_{\selq_1} \selm_2) +
+c_3$.
+
+\emph{The second composite.} $\Expand^{\Int_{\sel_1}(X)}_{\sel_2, \sel_3}$
+glues the $\Gamma_{\bar v}$, with the instances $(\bar v, v)$ carrying the
+$\delta_{\bar v, v}$, the pairs of the $N_2$ and of $N_3$, and the marks
+$c_2$ and $\selm_2 + c_3$; then $\Expand_{\sel_1, \sel_2 \sel_3}$ glues the
+$\delta_{\bar v, v}$, with the instances $((\bar v, v), u)$, the pairs of
+the $N_1$, of the $N_2$ and of $N_3$ at the positions of the same leaves,
+and the marks $c_1$, $\selm_1 + c_2$ and $\selm_1 + \selm_2 + c_3$.
+
+The marks agree, as in the associativity of merging
+(Theorem~\ref{thm:one-configuration}(3)): a pair of $N_3$ has no end in
+$\selq_1$, so $(\selm_1 \oplus_{\selq_1} \selm_2)(\lambda) =
+\selm_1(\lambda) + \selm_2(\lambda)$. The renaming $\chi_\Gamma$ of each
+instance $(\bar v, (v, u))$ to $((\bar v, v), u)$, with identity
+morphisms, therefore carries the pairs of the first image onto those of the
+second, with their marks: it is an isomorphism of
+$\Int_{\sel_1 \sel_2 \sel_3}(X)$. A morphism of
+$\Int_{\sel_3}\Int_{\sel_2}\Int_{\sel_1}(X)$ acts on the leaves by a
+bijection $(\bar v, v, u) \mapsto (\psi(\bar v), \phi_{\bar v}(v),
+\phi_{\bar v, v}(u))$ with morphisms $g_{\bar v, v, u}$ of $X$, and both
+composites send it to this bijection, in their bracketings, with the same
+morphisms; so $\chi$ is natural. On residuals, both composites send the
+position $(\bar v, (v, (u, r)))$ of $\res(\Gamma)$ to the position $r$ of
+the leaf $(\bar v, v, u)$, in their bracketings, which $\chi_\Gamma$
+relates; so $\chi$ is an isomorphism over $\Rk$.
+
+\emph{Units.} For $\Delta = ((x_u)_{u \in U}, M, d)$ in $\Int_\sel(X)$,
+$\Int_\sel(\iota_X)$ replaces each $x_u$ by its lone instance and moves $M$
+along $(u, r) \mapsto (u, (1, r))$, and $\Expand_{(0, \emptyset), \sel}$
+then gives $\Delta$ with the instances $(u, 1)$ and the marks $0 + d$. The
+expansion $\Expand_{\sel, (0, \emptyset)}$ of $\iota_{\Int_\sel(X)}(\Delta)$
+is $\Delta$ with the instances $(1, u)$. The renamings $(u, 1) \mapsto u$
+and $(1, u) \mapsto u$, with identity morphisms, are isomorphisms onto
+$\Delta$, natural and over $\Rk$ in the same way.
+
+\emph{The pseudo-action.} Each of these isomorphisms renames every leaf
+from one bracketing of its components to another, with identity morphisms,
+and so do their composites and their images under the maps
+$\Int_\sel$ and $\Expand$. Between two bracketings of the same components
+there is only one such renaming, so any two composites of these
+isomorphisms between the same two functors, for four stages or with the
+units, are equal. These are the coherence conditions of a pseudo-action,
+with $\Expand$ and $\iota$ as its structure equivalences.
+
+\emph{Forgetting marks.} Let $\selr$ be a set of types and $A$, $B$ and
+$B'$ sets of symbols, and let $\Theta_{A,B} := U_{1_A + 1_B} \circ
+\Expand$ for the selections $(A, \selr)$ and $(B, \selr)$
+(Corollary~\ref{cor:forgetting-colours}(3)). Gluing does not depend on the
+marks, so $\Theta_{A \cup B, B'} \circ \Int_{(B', \selr)}(\Theta_{A,B})$
+and $\Theta_{A, B \cup B'} \circ \Theta^{\Int_{(A, \selr)}(X)}_{B, B'}$
+send $\Gamma$ to the family of its leaves with the pairs of the three
+stages, as above, every mark $1$, and they act on morphisms and on
+residuals as the two composites above, since forgetting marks is the
+identity on morphisms and on residuals. So $\chi$ is an isomorphism over
+$\Rk$ between them, the unit renamings are isomorphisms in the same way,
+as $U_{1_A}$ is the identity, and the coherence conditions hold as before.
+For a programme $X$ and $\selr := \Req(\ob(X))$, the equivalences of
+Theorem~\ref{thm:staging} with $W$ empty are these maps $\Theta$, with
+every mark of an expansion $1$ (proof of that theorem); this gives the
+statement for programmes.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{The same clauses}\label{staging:app:same-clauses}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Proposition~\ref{prop:same-clauses}]
+Let $W$ be a programme free of $H$. (1) Sums respect $\simeq$
+(Definition~\ref{def:equivalence}), so $X + W \simeq Y + W$, and
+$(X + W)_{\Sym} \simeq (Y + W)_{\Sym}$ by Lemma~\ref{lem:A2}. An
+equivalence over $\Rc$ induces a bijection of classes that carries each
+labelled list to a variant and keeps weights, degrees and automorphism
+groups up to isomorphism (Section~\ref{staging:sec:systems}); so
+equivalent programmes have the same residuals, counts and weights, and so
+do $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$.
+
+(2) By Lemma~\ref{lem:pruning}, removing expressions inert for $H$ from the
+supports changes no groupoid $\Int_{\Sym}(X + W)$, from which the
+residuals, counts and weights of $(X + W)_{\Sym}$ are read; so we may
+assume $\ob(X) = \ob(Y)$. If $X \apc Y$, the bijection of indices, with a
+morphism of $\Rc$ from each labelled list of $X$ to the labelled list of
+$Y$ at the image index, is an isomorphism over $\Rc$ from $X$ to $Y$, as
+both have only identities; it need not keep weights or degrees. With the
+identity of $W$ it is an equivalence $X + W \to Y + W$ over $\Rc$, and
+Lemma~\ref{staging:lem:maps}(3), read through
+Lemma~\ref{staging:lem:stellar-reading} for the requirement
+$\Req(\ob(X) \cup \ob(W))$, gives an equivalence over $\Rc$ from
+$\Int_{\Sym}(X + W)$ to $\Int_{\Sym}(Y + W)$. It induces a bijection
+between the classes over each labelled list, so the counts and the
+residuals agree. If $X \aps Y$, let $\Gamma$ be an interaction over $X + W$
+accepted on $\Sym$. At each instance of $\Gamma$ that carries an index of
+$X$, put an index of $Y$ whose labelled list is a variant of it, by a
+morphism $s_v$ of $\Rc$; keep the instances that carry objects of $W$, with
+$s_v$ the identity; and move the links along
+$(v, r) \mapsto (v, s_v(r))$. By Lemma~\ref{lem:transport}, the result is
+an interaction over $Y + W$ accepted on $\Sym$ relative to the same
+obligations, with a variant residual. So every residual of
+$(X + W)_{\Sym}$ is one of $(Y + W)_{\Sym}$, and conversely.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Multiplicities}\label{staging:app:multiplicities}
+% ---------------------------------------------------------------------------
+
+In this subsection $\selr$ is fixed, and free and forced are relative to
+it.
+
+\begin{proof}[Proof of Corollary~\ref{cor:forgetting-colours}]
+(1) The selections $(m, \selr)$ and $(|m|, \selr)$ require the same types,
+$\selr \cap \Types_{|m|}$, and give at least one mark to the same pairs,
+those on $|m|$: a free pair on $f$ has $m_f$ marks for the first and
+$[f \in |m|]$ for the second, and a forced pair $[f \in |m|]$ for both.
+Solvability and connectedness do not involve marks. So for an object
+$(\Delta, c)$ of $\Int_{(m, \selr)}(X)$, $\Delta$ with every mark $1$ is an
+object of $\Int_{(|m|, \selr)}(X)$; and every object of
+$\Int_{(|m|, \selr)}(X)$, whose marks are all $1$, is $U_m(\Delta, 1)$, for
+its family and matching $\Delta$ with every stage mark $1$. So $U_m$ is
+well defined and surjective on objects. A morphism
+$(\Delta, c) \to (\Delta', c')$ is a morphism $\Delta \to \Delta'$ that
+keeps the marks, and $U_m$ is the identity on morphisms: a faithful
+functor. Residuals, weights and degrees do not involve marks, so $U_m$ is a
+map over $\Rk$ with the identity bijections, keeping weights and degrees.
+For a map $(G, a) \colon X \to X'$, both
+$U_m \circ \Int_{(m, \selr)}(G, a)$ and
+$\Int_{(|m|, \selr)}(G, a) \circ U_m$ apply $G$ at the instances and move
+the pairs along the $a_{x_v}$, with the same bijections on residuals.
+
+(2) If no object of $\Int_{(|m|, \selr)}(X)$ has a free pair on a symbol
+$f$ with $m_f \ge 2$, every pair of an object has exactly one allowed mark
+for $(m, \selr)$; so $(\Delta, 1)$ is the only object over $\Delta$, every
+morphism keeps these marks, and $U_m$ is an isomorphism. If $\Delta$ has
+such a pair $\lambda$, let $c$ mark $\lambda$ with $2$ and every other pair
+with $1$; no morphism $(\Delta, 1) \to (\Delta, c)$ is sent to the
+identity of $\Delta$, so $U_m$ is not full, and not an equivalence. For a
+groupoid $X$ over $\Rk^L$, the map $\Int_{(|m|, \selr)}(p, \mathrm{id})$
+to the execution of the generic groupoid (Lemma~\ref{staging:lem:maps}(2))
+carries an object with a free pair on $f$ to one with a free pair on $f$;
+so if $U_m$ is an isomorphism at $\Rk^L$, it is one at $X$. If $L$ is
+covering on $\{f : m_f \ge 2\}$ relative to $\selr$, no free pair between
+types of $L$ has its symbol in that set, so $U_m$ is an isomorphism at
+$\Rk^L$. Conversely, let $\ell, \ell' \in L$ be complementary types on a
+symbol $f$ with $m_f \ge 2$, neither in $\selr$. Under (R$_L$), some
+configuration $C$ on two positions, of types $\ell$ and $\ell'$, contracts
+along its pair; it is an object of $\Rk^L$, and its one instance with the
+pair linked is an object of $\Int_{(|m|, \selr)}(\Rk^L)$, solvable by
+(C2), complete and connected, with a free pair on $f$. So $U_m$ is not an
+equivalence at $\Rk^L$.
+
+(3) By Lemma~\ref{lem:selection-monoid}(3), $(A, \selr) \cdot (B, \selr) =
+(1_A + 1_B, \selr)$, whose support is $A \cup B$, and the set $\selq''$ of
+Theorem~\ref{thm:staging} is $\selr \cap \Types_{A \cup B}$; so forgetting
+the marks of expansion is $U_{1_A + 1_B} \circ \Expand$. The laws are the
+last paragraph of the proof of Proposition~\ref{prop:coherence}
+(Appendix~\ref{staging:app:coherence}).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:counting-stages}]
+(1) If $h \colon U_m(\Gamma) \to \Delta$ is an isomorphism, it carries the
+marks of $\Gamma$ to allowed marks $c$ on the pairs of $\Delta$, and it is
+then an isomorphism $\Gamma \to (\Delta, c)$. Let $\mathcal{M}$ be the set
+of the allowed markings of $\Delta$, with $N_m(\Delta)$ elements. The
+group $\Aut(\Delta)$, finite as hom-sets are, acts on $\mathcal{M}$ by
+$h \cdot c := c \circ h^{-1}$, where $h$ moves the pairs. The objects
+$(\Delta, c)$ and $(\Delta, c')$ are isomorphic exactly when $c'$ lies in
+the orbit of $c$, and $\Aut(\Delta, c)$ is the stabiliser of $c$. By the
+orbit--stabiliser theorem,
+\begin{leftdisplay}
+\sum_{[\Gamma]} \frac{1}{|\Aut(\Gamma)|} =
+  \sum_{\text{orbits } \Omega} \frac{|\Omega|}{|\Aut(\Delta)|} =
+  \frac{|\mathcal{M}|}{|\Aut(\Delta)|} = \frac{N_m(\Delta)}{|\Aut(\Delta)|}.
+\end{leftdisplay}
+
+(2) Since $(A_i, \selr) = (1_{A_i}, \selr)$,
+Theorem~\ref{thm:multiplicities}(1), applied $n - 1$ times with
+Lemma~\ref{staging:lem:maps}(3) if $n \ge 1$, and (2) if $n = 0$, make $Y$
+equivalent over $\Rk$ to $\Int_{(m, \selr)}(X)$, keeping weights and
+degrees; so they have the same $\mu$. The support of $m$ is
+$A_1 \cup \dots \cup A_n$. Group the classes of $\Int_{(m, \selr)}(X)$ over
+$C$ of degree $d$ by the classes of their images under $U_m$, which have
+the same residual, weight and degree. By (1) the classes over the class of
+$\Delta$ contribute $w(\Delta)\, N_m(\Delta)/|\Aut(\Delta)|$, with
+$0 \cdot \infty = 0$ and $N_m(\Delta) \ge 1$. For a free link on $f$, $m_f$
+is the number of the sets $A_i$ that contain $f$.
+
+(3) By (2) with $m := k 1_A$, the left-hand side is
+$\sum_{[\Delta]} k^{j(\Delta)} z^{n(\Delta)}/|\Aut(\Delta)|$, over the
+classes of $\Int_{A,O}(K)$ over $[\,]$, where $j(\Delta)$ is the number of
+the free links of $\Delta$; all weights are $1$. Each instance of $K$ has
+two positions, with the labels $\ell$ and $\ell'[\nu]$, and no literal is
+complementary to itself; so a link joins a position of label $\ell$ to one
+of label $\ell'[\nu]$, and it is free, as neither label is in $\Req(O)$,
+which is closed under renaming. An object over $[\,]$ links every position,
+so its links send each instance to the instance whose second position is
+linked to its first, a permutation, which is one cycle as the object is
+connected. A cycle of $j \ge 1$ instances is solvable: the equation of each
+link relates the value of $\ell$ at one instance to that of $\ell'[\nu]$ at
+the same or another one, these two values have no variable in common, and
+the equations of distinct links have no variable in common; each equation
+is solvable, as $\ell$ and $\ell'$ are complementary, so they are solvable
+together. Any two cycles of $j$ instances are isomorphic, and the
+automorphisms of one are the bijections of its instances that commute with
+the cycle, with identity morphisms, as $K$ has only identities: the $j$
+rotations. A cycle of $j$ instances has degree $j$ and $j$ free links. So
+the left-hand side is $\sum_{j \ge 1} k^j z^j/j = -\log(1 - kz)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:factorisation}]
+For $\Gamma$ in $\Int_{(B, \selr)}(\Int_{(A, \selr)}(X))$, let
+$\Lambda(\Gamma)$ be the set of the links on $A \cap B$ that its second
+stage forms: those marked $2$ in $\Expand(\Gamma)$ (proof of
+Corollary~\ref{cor:two-stages}), all free.
+
+(1) For a morphism $\zeta \colon (\Gamma, \xi) \to (\Gamma', \xi')$, the
+morphism $\Theta_{A,B}(\zeta)$ is $\Expand(\zeta)$, which keeps the marks,
+so it carries $\Lambda(\Gamma)$ onto $\Lambda(\Gamma')$, and
+$\xi(\Lambda(\Gamma)) = \xi'(\Lambda(\Gamma'))$. So
+$F(\Gamma, \xi) := \xi(\Lambda(\Gamma))$, a subset of $\fr(\Delta)$,
+defines a functor from $\Fact(\Delta)$ to the discrete groupoid on the
+subsets of $\fr(\Delta)$. It is essentially surjective: for
+$\Lambda \subseteq \fr(\Delta)$, mark the links of $\Lambda$ with $2$ and
+the others with $1$; this object of $\Int_{(1_A + 1_B, \selr)}(X)$ is
+isomorphic to $\Expand(\Gamma)$ for some $\Gamma$, by an isomorphism $e$
+that keeps the marks, and $(\Gamma, U_{1_A + 1_B}(e))$ is a factorisation
+with the subset $\Lambda$. It is fully faithful: if
+$F(\Gamma, \xi) = F(\Gamma', \xi')$, then
+$\xi'^{-1} \xi \colon \Theta_{A,B}(\Gamma) \to \Theta_{A,B}(\Gamma')$
+carries $\Lambda(\Gamma)$ onto $\Lambda(\Gamma')$, so it keeps the marks
+and is a morphism $\Expand(\Gamma) \to \Expand(\Gamma')$; expansion is
+fully faithful, so it is $\Expand(\zeta)$ for exactly one $\zeta$, the one
+morphism $(\Gamma, \xi) \to (\Gamma', \xi')$; and there is no morphism
+when the subsets differ, as $F$ is a functor. So $\Fact(\Delta)$ is
+equivalent to the discrete groupoid, which has $2^{|\fr(\Delta)|}$
+objects, each with only its identity.
+
+(2) A second stage forms no link on $A$ exactly when it forms none on
+$A \cap B$, that is, when $F$ is empty; by (1) these factorisations form a
+contractible groupoid. Let $(\Delta, 1)$ be $\Delta$ with the stage mark
+$1$ on every link, an object of $\Int_{(1_A + 1_B, \selr)}(X)$. For the
+selection $(A, \selr)$, a link with the mark $1$ is of the first stage
+exactly when its symbol lies in $A$, so the first-stage components of
+$(\Delta, 1)$ are those of its links on $A$, and
+$\Gamma := \Collapse(\Delta, 1)$ forms its links on $A$ in the first stage.
+With the renaming $\xi$ of Theorem~\ref{thm:marked-stage}(3), with its
+marks forgotten, $(\Gamma, \xi)$ is such a factorisation.
+
+(3) If $L$ is covering on $A \cap B$ relative to $\selr$ and $X$ lies over
+$\Rk^L$, no object has a free link on $A \cap B$: its two types would lie
+in $L$ and neither in $\selr$. So $\fr(\Delta)$ is empty and
+$\Fact(\Delta)$ is contractible, by (1). If covering fails, under
+(R$_L$), the object built in the proof of
+Corollary~\ref{cor:forgetting-colours}(2), on a symbol of $A \cap B$, is an
+object of $\Int_{(A \cup B, \selr)}(\Rk^L)$ with one free link on
+$A \cap B$, whose groupoid of factorisations has two classes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:idempotence}]
+(1) $A$ is inert in $Y$ exactly when $Y$ is inert for $(A, \selr)$, so
+this is Lemma~\ref{staging:lem:lone}, which also keeps weights and
+degrees.
+
+(2) Let $X$ lie over $\Rk^L$. A type of $\Int_{(A, \selr)}(X)$ is the type
+of a position of a residual, which is the type of that position in the
+product of the configurations of the family, by (C1); so it lies in $L$,
+and by Lemma~\ref{lem:inert} it is not in $\selr \cap \Types_A$. So no
+type of $\Int_{(A, \selr)}(X)$ on $A$ is in $\selr$, and if two of them
+were complementary, covering would put one of them in $\selr$: $A$ is
+inert. Conversely, let $\ell, \ell' \in L$ be complementary types on $A$,
+neither in $\selr$. Under (R0$_L$), let $X$ have two objects, of weight and
+degree $1$ and with only their identities, over configurations on one
+position of type $\ell$ and on one position of type $\ell'$. Their lone
+instances are objects of $\Int_{(A, \selr)}(X)$, as nothing is required at
+their positions and $C/\emptyset = C$, and their residuals have the
+complementary types $\ell$ and $\ell'$ on $A$. So $A$ is not inert in
+$\Int_{(A, \selr)}(X)$.
+
+(3) Let $X$ lie over $\Rk^L$ and $Y := \Int_{(A, \selr)}(X)$. By (C1), $Y$
+lies over $\Rk^L$, and by (2) $A$ is inert in $Y$, so
+$\iota_Y \colon Y \to \Int_{(A, \selr)}(Y)$ is an equivalence by (1). The
+composite $\Theta_{A,A} \circ \iota_Y$ sends $\Delta$ to the expansion of
+its lone instance, which is $\Delta$ with each instance $u$ renamed
+$(1, u)$ and its marks, all $1$, forgotten; the renaming
+$(1, u) \mapsto u$, with identity morphisms, is a natural isomorphism over
+$\Rk$ from $\Theta_{A,A} \circ \iota_Y$ to the identity. As $\iota_Y$ is
+an equivalence, $\Theta_{A,A}$ is a quasi-inverse of it. If $\selr$
+contains every type on $A$, the first condition of inertness says that no
+type of $Y$ is on $A$, and then the second holds.
+
+(4) With $B := A$ and $\selr_1 = \selr_2 := \selr$, condition (a) of
+Theorem~\ref{thm:staging} holds, and (b) is covering on $A$ relative to
+$\selr$; so this is Theorem~\ref{thm:staging}(ii). The series are
+Corollary~\ref{cor:counting-stages}(3) for $\ell = \sy c^+$ and
+$\ell' = \sy c^-$, which have no variable, with $k = 1$ and $k = 2$;
+nothing is required relative to $\emptyset$.
+
+(5) A map over $\Rk$ from $X$ to $\Int_{(A, \selr)}(X)$ would give an
+isomorphism of $\Rk$ from $D$ to the residual of an object; isomorphisms
+of $\Rk$ keep types, and by Lemma~\ref{lem:inert} no residual has a
+position of type $\ell$, which lies in $\selr \cap \Types_A$. The one
+instance of the object of $X$, with its pair linked, is an object of
+$\Int_{(A, \selr)}(X)$: the pair has a mark, as its symbol is in $A$; it
+is solvable by (C2), as $D$ contracts along it; it leaves no position
+unlinked; and one instance is connected. Its residual is a configuration on
+no position, and a map over $\Rk$ from $\Int_{(A, \selr)}(X)$ to $X$ would
+give an isomorphism of $\Rk$ from it to $D$, which has two positions.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Each property is needed}\label{staging:app:witnesses}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Proposition~\ref{prop:staging-witnesses}]
+\emph{Plan.} In each item we list the classes of the two executions over
+one configuration and compare them: an equivalence over $\Rk$ induces a
+bijection between the classes over a configuration that keeps automorphism
+groups (Section~\ref{staging:sec:systems}). Where an item says that axioms
+still hold, we check them first.
+
+(1) \emph{The axioms.} The change keeps the configurations, products and
+contractions of stellar resolution and changes only the types, which
+renumbering and products move with the values. The pairs of a matching
+hold complementary values, that is, literals with one symbol and opposite
+signs whose arguments have a common instance, so contraction along them is
+that of Definition~\ref{calculus:contraction}, and (C2) and (C3), which
+are equations between configurations, hold as in
+Lemma~\ref{lem:stellar-system}; so does $C/\emptyset = C$. For the rest of
+(C4), let $N \cup N'$ be a matching of $C$, with $N$ and $N'$ disjoint. If
+$C/(N \cup N')$ is defined, so is $C/N$, and the equations of $N'$ under
+$\theta_N$ have a unifier (Fact~\ref{fact:staged-unification}(2)); so the
+values at each pair of $N'$ have a common instance, hence are
+complementary, $N'$ is a matching of $C/N$, and
+$(C/N)/N' = C/(N \cup N')$ by staged unification. If $C/(N \cup N')$ is
+undefined, then $C/N$ is undefined, or $N'$ is not a matching of $C/N$, or
+it is one and its equations under $\theta_N$ have no unifier, by staged
+unification again; in each case $(C/N)/N'$ is undefined. (C1) fails:
+contracting $[\sy c^+(\sy a), \sy c^-(x), \sy e^+(x)]$ along its pair on
+$\sy c$ gives $[\sy e^+(\sy a)]$, of the type $\sy e^+(\sy a)$, not
+$\sy e^+(x)$.
+
+\emph{The counts.} Let $O := \ob(X) = \{\sy c^-(x), \sy e^+(x),
+\sy c^+(\sy a), \sy e^-(\sy b)\}$. Every literal of $O$ is in $\Req(O)$, as
+$\sy c^-(x)$ and $\sy c^+(\sy a)$ are complementary, and so are
+$\sy e^+(x)$ and $\sy e^-(\sy b)$. In the first stage, an object with an
+instance of $[\sy c^-(x), \sy e^+(x)]$ or of $[\sy c^+(\sy a)]$ links its
+literal on $\sy c$, and each instance has at most one. So the classes are
+$\delta := [\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]$, solved
+by sending $x$ to $\sy a$, and the lone instance of $[\sy e^-(\sy b)]$,
+whose literal is not on $A$; both have trivial groups. Under the change,
+$\res(\delta) = [\sy e^+(\sy a)]$ has the type $\sy e^+(\sy a)$. In the
+second stage, $\sy e^+(\sy a)$ is not in $\Req(O)$, since the only literal
+of $O$ with the symbol $\sy e$ and the sign $-$ is $\sy e^-(\sy b)$, and
+$\sy a$ and $\sy b$ have no common instance; $\sy e^-(\sy b)$ is in
+$\Req(O)$; and $\sy e^+(\sy a)$ and $\sy e^-(\sy b)$ are not complementary,
+so no link joins them. So the one class is the lone instance of the class
+of $\delta$, over $[\sy e^+(\sy a)]$, with no link in the second stage. In
+the direct execution, an object with an instance of
+$[\sy c^-(x), \sy e^+(x)]$ links its two literals, which are required, to
+$\sy c^+(\sy a)$ and to $\sy e^-(\sy b)$, their only partners, and the
+equations $x \eqd \sy a$ and $x \eqd \sy b$ have no common unifier; and the
+required literal of an instance of $[\sy c^+(\sy a)]$ or of
+$[\sy e^-(\sy b)]$ can be linked only to an instance of
+$[\sy c^-(x), \sy e^+(x)]$. So the direct execution is empty.
+
+(2) \emph{The axiom.} Contracting $C\, C'$, with
+$C := [\sy c^+(x), \sy e^+]\, [\sy c^-(\sy a)]$ and
+$C' := [\sy c^+(x), \sy e^-]$, along the pair $N$ on $\sy c$ of $C$ puts
+every value under the unifier that sends $x$ to $\sy a$, and gives
+$[\sy e^+, \sy c^+(\sy a), \sy e^-]$, while $(C/N)\, C'$ is
+$[\sy e^+, \sy c^+(x), \sy e^-]$: (C3) fails.
+
+\emph{The counts.} Under completeness every literal is required. In the
+first stage, each instance has exactly one literal on $\sy c$, which must
+be linked. So an object is an instance of $[\sy c^+(x), \sy e^+]$ or of
+$[\sy c^+(x), \sy e^-]$ linked to an instance of $[\sy c^-(t)]$, for
+$t \in \{\sy a, \sy b\}$, with the equation $x \eqd t$ and the residual
+$[\sy e^+]$ or $[\sy e^-]$. These four classes have trivial groups, as
+their two instances carry distinct lists. In the second stage each residual
+has one literal, on $\sy e$, which must be linked; so an object is an
+instance carrying a class with the residual $[\sy e^+]$ linked on $\sy e$
+to one carrying a class with the residual $[\sy e^-]$. Each of the four
+such objects is solvable, as its equation is $\nil \eqd \nil$, and has the
+residual $[\,]$ and its one link on $\sy e$; no two are isomorphic, since
+an isomorphism carries each instance to one carrying an isomorphic class.
+In the direct execution every literal is linked. The links on $\sy e$ join
+the $\sy e^+$ of an instance of $[\sy c^+(x), \sy e^+]$ to the $\sy e^-$
+of an instance of $[\sy c^+(x), \sy e^-]$, and the links on $\sy c$ join
+each of these to its own instance of some $[\sy c^-(t)]$, which has no
+other literal. So a connected object has exactly four instances, of
+$[\sy c^-(t)]$, $[\sy c^+(x), \sy e^+]$, $[\sy c^+(x), \sy e^-]$ and
+$[\sy c^-(t')]$, in this order along its links. Under the change both
+literals $\sy c^+(x)$ carry the same variable $x$, so the equations
+$x \eqd t$ and $x \eqd t'$ are solvable together exactly when $t = t'$:
+two classes, both over $[\,]$, with trivial groups, as an automorphism
+fixes the instances of the two distinct middle lists and hence their
+neighbours.
+
+(3) \emph{The axioms.} The product is natural, associative, commutative
+and unital up to the bijections of tags, as maps to $\Types$ are
+transported by composition, and $C/\emptyset = C$. Definedness depends
+only on the number of pairs, and restriction keeps types and commutes with
+transport, so (C1) and (C2) hold; (C3) holds, since $N$ has the same pairs
+in $C$ and in $C\, C'$, and restricting $C\, C'$ outside $\bigcup N$ gives
+$(C/N)\, C'$. (R) holds, as every type, and every two complementary types,
+are the types of a map on one or two positions, and a single pair can be
+contracted. (C4) fails: for two disjoint pairs $N$ and $N'$ of a
+configuration, $C/(N \cup N')$ is undefined, while $(C/N)/N'$ is defined.
+
+\emph{The counts.} Every type is required. In the first stage, an object
+links every position on $\sy c$; each instance has at most one, and only
+$[\sy c^+, \sy e^+]$ and $[\sy c^-]$ have one. So the classes are
+$[\sy c^+, \sy e^+] \lk{\sy c} [\sy c^-]$, with one pair and the residual
+$[\sy e^+]$, and the lone instance of $[\sy e^-]$, whose position is not
+on $A$. In the second stage the two residuals must be linked on $\sy e$,
+by one pair: one class, over the configuration on no position. In the
+direct execution, an instance of $[\sy c^+, \sy e^+]$ must be linked on
+$\sy c$ and on $\sy e$, by two pairs, along which contraction is
+undefined; and an instance of $[\sy c^-]$ or of $[\sy e^-]$ can be linked
+only to an instance of $[\sy c^+, \sy e^+]$. So the direct execution is
+empty.
+
+(4) \emph{Two facts about $\approx$.} (i) A symbol $f$ is equivalent only
+to itself: the relation that holds between two terms when both are $f$ or
+neither is, is an equivalence relation, respected by pairing, and it holds
+between $\sy g(t, t')$ and $\sy g(t', t)$, which are pairs; so it contains
+$\approx$. (ii) Equivalent terms have the same multiset of \emph{leaves},
+the symbols and variables that occur in them, counted with multiplicity:
+by the same argument, since the leaves of a pair are those of its two terms
+together, and $\sy g(t, t')$ and $\sy g(t', t)$ have the same leaves.
+
+\emph{No principal unifier.} Here
+$\sy g(t, t') = (\sy g, (t, (t', \nil)))$. If
+$\sy g(t, t') \approx \sy g(\sy a, \sy b)$, then by (ii) $t$ and $t'$ have
+one leaf each, and these are $\sy a$ and $\sy b$ in some order; and
+$\sy g(\sy a, \sy b) \approx \sy g(\sy b, \sy a)$. So a substitution
+$\tau$ unifies $\sy g(x, y) \eqd \sy g(\sy a, \sy b)$ exactly when
+$(x[\tau], y[\tau])$ is $(\sy a, \sy b)$ or $(\sy b, \sy a)$. A principal
+unifier $\theta$ would be a unifier through which every unifier $\tau$
+factors up to $\approx$, with $x[\tau] \approx x[\theta][\sigma]$ for some
+$\sigma$. But $x[\theta]$ is $\sy a$ or $\sy b$, so
+$x[\theta][\sigma] = x[\theta]$, and $x[\tau] = x[\theta]$ by (i), for
+every unifier $\tau$; yet there are unifiers with $x[\tau] = \sy a$ and
+with $x[\tau] = \sy b$.
+
+\emph{The counts.} Under completeness every literal is required. In the
+first stage the literals on $\sy c$ must be linked, each instance has at
+most one, and $\sy c^+(\sy g(x, y))$ is complementary to
+$\sy c^-(\sy g(\sy a, \sy b))$; so the classes are
+$\delta := [\sy c^+(\sy g(x, y)), \sy e^+(x)] \lk{\sy c}
+[\sy c^-(\sy g(\sy a, \sy b))]$ and the lone instances of
+$[\sy e^-(\sy a)]$ and of $[\sy e^-(\sy b)]$, all with trivial groups.
+Whatever interaction is chosen in the class of $\delta$, and whatever
+unifier $\tau$ is chosen for it, its residual is
+$[(\sy e^+(t_0) \mid \sy e^+(x))]$, where $t_0 := x_v[\tau]$, which is
+$\sy a$ or $\sy b$, for its instance $v$ of the first list; the other two
+residuals are the lists themselves. In the second stage the literals on
+$\sy e$ must be linked, and a link from $\sy e^+(t_0)$ to $\sy e^-(t)$
+gives the equation $t_0 \eqd t$, which has a unifier exactly when
+$t = t_0$, by (i). So the one class links the first residual to
+$[\sy e^-(t_0)]$; its residual is $[\,]$ and its link is on $\sy e$. In
+the direct execution every literal is linked; an object is an instance $v$
+of the first list linked on $\sy c$ to an instance of the second and on
+$\sy e$ to an instance of some $[\sy e^-(t)]$, as these have one literal
+each, with the equations $\sy g(x_v, y_v) \eqd \sy g(\sy a, \sy b)$ and
+$x_v \eqd t$. For each $t \in \{\sy a, \sy b\}$ they are solved by sending
+$x_v$ to $t$ and $y_v$ to the other constant: two classes, over $[\,]$,
+with trivial groups.
+
+\emph{The chosen unifiers break \textup{(C4)}.} Let $C$ be the product of
+the four lists of $X$, $N$ its pair on $\sy c$, and $N_t$, for
+$t \in \{\sy a, \sy b\}$, its pair joining $\sy e^+(x)$ to
+$\sy e^-(t)$. For both $t$, $C/(N \cup N_t)$ is defined, by sending $x$ to
+$t$ and $y$ to the other constant. But $C/N$ is taken under one chosen
+unifier, which sends $x$ to one constant $t_1$, and $(C/N)/N_t$ is
+undefined for $t \ne t_1$, whose equation is $t_1 \eqd t$.
+
+(5) \emph{The axioms.} (C1) and (C2) hold, as in (3). (C3) holds: both
+sides are defined only when $N$ is empty, and then both are $C\, C'$. (C4)
+holds: $C/(N \cup N')$ and $(C/N)/N'$ are both defined only when $N$ and
+$N'$ are empty, and then both are $C$. (R0) holds as in (3), and (R)
+fails, as no pair can be contracted.
+
+\emph{Staging.} A nonempty matching is never solvable, so every object of
+an execution has no pair and, being connected, one instance: it is a lone
+instance, an object exactly when no type of its configuration is required.
+So $\Int_{(B, \selr)}(\Int_{(A, \selr)}(X))$ consists of the lone instances
+of the lone instances of the objects of $X$ with no type in
+$\selr \cap \Types_A$ and none in $\selr \cap \Types_B$, and
+$\Int_{(A \cup B, \selr)}(X)$ of the lone instances of the objects with no
+type in $\selr \cap \Types_{A \cup B}$, the same objects. The map
+$\Theta_{A,B}$ keeps the object and renames its instance $(1, 1)$, and the
+morphisms of both groupoids are those of $X$ at that instance; so it is an
+equivalence over $\Rk$ that keeps weights and degrees, whatever $L$ is.
+For $\selr := \emptyset$ and $A = B := \{\sy c\}$, the types $\sy c^+$ and
+$\sy c^-$ are complementary and neither is in $\selr$, so $\Types$ is not
+covering on $\{\sy c\}$; and $\Theta_{A,A}$ is an equivalence that keeps
+degrees at every groupoid over $\Rk$, the generic one included. These are
+the failures stated.
+
+(6) Without connectedness, an object for the selection
+$(\emptyset, \selr) = (0, \emptyset)$ is a nonempty family with no pair,
+and it is accepted, as nothing is required. So the first stage, and the
+direct execution, have one class for each $n \ge 1$, of $n$ instances and
+no link, with the residual $[\sy d, \dots, \sy d]$ on $n$ positions; over
+$[\sy d, \sy d]$ the direct execution has the one class of two instances.
+An object of the second stage has instances carrying classes of
+$n_1, \dots, n_k$ instances, no link, and a residual on
+$n_1 + \dots + n_k$ positions. Over $[\sy d, \sy d]$ it is one instance
+carrying the class of two instances, or two instances each carrying the
+class of one: two classes, as an isomorphism keeps the number of instances
+of the second stage.
+
+(7)(a) By Example~\ref{ex:executing-twice}, the direct execution
+$X_{\{\sy b, \sy e\}}$ has one class over $[\sy a, \sy d]$. Under the
+change, the two-stage execution is $(Y^\flat)_{\sy e}$ for a skeletal
+presentation $Y$ of $X_{\sy b}$, which has two classes over
+$[\sy a, \sy d]$ (Example~\ref{ex:forgetting-twice}); its links are on
+$\sy e$, not on $A$.
+
+(b) By Example~\ref{ex:abstract-group}, the classes of $X_{\sy c}$ over
+$[\,]$ are the cycles $c_m$ of $m \ge 1$ instances, each with the cyclic
+group of order $m$, which moves no position of the residual $[\,]$, as it
+has none; they are also the classes of the direct execution, on
+$A \cup B = \{\sy c\}$. Under the change every group is trivial. The
+second stage executes on $\emptyset$, so by Lemma~\ref{staging:lem:lone}
+its classes are the lone instances of the objects $c_m$, with trivial
+groups. So the two-stage execution has infinitely many classes over $[\,]$
+with a trivial group, and the direct execution one, $c_1$.
+
+(8) Under completeness, the changed selection of $A$ requires every
+literal, and gives a mark only to the pairs on $\sy c$. An instance of
+$[\sy c^+, \sy e^+]$ or of $[\sy e^-]$ has a literal on $\sy e$, which no
+pair can link, and an instance of $[\sy c^-]$ can be linked only to the
+$\sy c^+$ of an instance of $[\sy c^+, \sy e^+]$. So the first stage is
+empty, and so is the second. On $A \cup B$, the interaction in which an
+instance of $[\sy c^+, \sy e^+]$ is linked on $\sy c$ to an instance of
+$[\sy c^-]$ and on $\sy e$ to an instance of $[\sy e^-]$ links every
+literal, and it is connected and solvable. Every object links each
+literal; the lists $[\sy c^-]$ and $[\sy e^-]$ have one literal each, and
+no two instances of $[\sy c^+, \sy e^+]$ can be linked; so this is the only
+class, over $[\,]$.
+\end{proof}
