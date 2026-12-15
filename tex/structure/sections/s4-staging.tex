@@ -734,7 +734,7 @@ Axiom (C1) is not used here. Connectedness is what makes the union an
 equivalence: if executions could be disconnected, the family of two lone
 instances and the one execution with both instances unlinked would be two
 families of executions with the same union, and two stages would count
-both (Proposition~\ref{prop:staging-witnesses}(9)).
+both (Proposition~\ref{prop:staging-witnesses}(6)).
 
 Can an execution be solved in stages, its parts first and the links between
 them afterwards? Replace each instance of an execution by an execution
@@ -1827,8 +1827,9 @@ relative to $\selr$. In stellar resolution $\selr = \Req(O)$, and
 $\Int_{(m, \selr)}(X)$ is $\Int_{m,O}(X)$.
 
 \begin{theorem}[Staging adds multiplicities]\label{thm:multiplicities}
-Let $m$, $m'$ and $m''$ be multiplicities. For every groupoid $X$ over
-$\Rk$, the groupoid $\Rk$ itself included:
+Let $m$ and $m'$ be multiplicities. For every groupoid $X$ over $\Rk$, the
+groupoid $\Rk$ itself included, over itself by the identity and with every
+weight and degree $1$:
 \begin{enumerate}
 \item Expansion is an equivalence over $\Rk$,
   \begin{leftdisplay}
@@ -1988,7 +1989,7 @@ Let $A$ and $B$ be sets of symbols and $X$ a groupoid over $\Rk$.
   $\Lambda \subseteq \fr(\Delta)$, whose morphisms
   $(\Delta, \Lambda) \to (\Delta', \Lambda')$ are the morphisms
   $\Delta \to \Delta'$ that carry $\Lambda$ onto $\Lambda'$, over $\Rk$ by
-  the residual of $\Delta$. Then
+  the residual of $\Delta$ and with its weight and degree. Then
   $\Int_{(B, \selr)}(\Int_{(A, \selr)}(X)) \simeq \mathcal{T}(X)$ over
   $\Rk$, naturally in $X$, keeping weights and degrees, and $\Lambda$ is
   the set of the links on $A \cap B$ formed in the second stage.
@@ -2044,8 +2045,8 @@ gives the three implications. Stellar resolution satisfies \textup{(R)}
 renaming is a set of types.
 \end{proof}
 
-A single groupoid other than the generic one does not decide:
-$\Theta_{A,B}$ is an equivalence at the empty groupoid whatever $L$ is. If
+Not every groupoid decides: $\Theta_{A,B}$ is an equivalence at the empty
+groupoid whatever $L$ is. If
 $\selr$ contains every type on $A \cap B$, as under completeness, (a) holds
 for every $L$, and staging with one requirement is exact at every groupoid
 over $\Rk$. For a programme executed relative to its own obligations, (a)
@@ -2082,9 +2083,9 @@ groupoid of the factorisations of $\Delta$.
 % status: by hand, proof in the paper
 
 $\Fact(\Delta)$ is the homotopy fibre of $\Theta_{A,B}$ over $\Delta$.
-Expansion is an equivalence, so it is the homotopy fibre of
-$U_{1_A + 1_B}$, whose objects over $\Delta$ are its choices of stage
-marks, related by no morphism other than identities. The proof is in
+Expansion is an equivalence, so it is equivalent to the homotopy fibre of
+$U_{1_A + 1_B}$ over $\Delta$, which is equivalent to the discrete
+groupoid of the choices of stage marks of $\Delta$. The proof is in
 Appendix~\ref{staging:app:multiplicities}. So every execution on $A \cup B$
 is, in exactly one way up to unique isomorphism, an execution on $B$ whose
 links avoid $A$, over executions on $A$, and collapse computes it. The
@@ -2124,12 +2125,12 @@ Let $L$ be a set of types and $A$ a set of symbols.
   $K = [\sy c^+, \sy c^-]$, $O = \emptyset$ and $A = \{\sy c\}$, the
   classes over $[\,]$ give the series $-\log(1 - z)$ for one execution and
   $-\log(1 - 2z)$ for two.
-\item Let $\ell, \ell' \in L$ be complementary types on $A$ with
-  $\ell \in \selr$, let $C$ and $C'$ be configurations on one position, of
-  types $\ell$ and $\ell'$, and let $X$ have one object over each and only
-  identities. There is no map over $\Rk$ from $X$ to
-  $\Int_{(A, \selr)}(X)$; and if $C C'$ contracts along its pair, as in
-  stellar resolution, there is none from $\Int_{(A, \selr)}(X)$ to $X$.
+\item Let the system satisfy \textup{(R$_L$)}, and let
+  $\ell, \ell' \in L$ be complementary types on $A$ with $\ell \in \selr$.
+  Let $X$ have one object, with only its identity, over a configuration
+  $D$ on two positions, of types $\ell$ and $\ell'$, that contracts along
+  its pair. There is no map over $\Rk$ from $X$ to
+  $\Int_{(A, \selr)}(X)$, and none from $\Int_{(A, \selr)}(X)$ to $X$.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -2140,23 +2141,24 @@ two of them are complementary; a groupoid in which $A$ is inert has only
 lone instances (Lemma~\ref{staging:lem:lone}). Item (4) is
 Theorem~\ref{thm:staging}(ii) with $A = B$, and its series are
 Corollary~\ref{cor:counting-stages}(3) for $k = 1$ and $k = 2$. For (5),
-$X$ has an object over $C$, and no residual of $\Int_{(A, \selr)}(X)$ has a
-position of type $\ell$, which is required; and $\Int_{(A, \selr)}(X)$ has
-an object over a configuration on no position, and $X$ has none. The proof
-is in Appendix~\ref{staging:app:multiplicities}.
+$D$ has a position of type $\ell$, which is required, and no residual of
+$\Int_{(A, \selr)}(X)$ has one; and $\Int_{(A, \selr)}(X)$ has an object
+over a configuration on no position, the loop on $D$, and $X$ has none.
+The proof is in Appendix~\ref{staging:app:multiplicities}.
 
-So when $L$ is covering on $A$ relative to $\selr$ and has two
-complementary types on $A$, one of which is then in $\selr$, execution on
-$A$ is a retraction that is neither a reflection nor a coreflection onto
-the groupoids in which $A$ is inert: by (5), the groupoid $X$ there admits
-neither the component of a unit, a map $X \to \Int_{(A, \selr)}(X)$, nor
-that of a counit, a map $\Int_{(A, \selr)}(X) \to X$, natural or not. This
-is the case under completeness whenever $L$ has two complementary types on
+So when the system satisfies \textup{(R$_L$)} and $L$ is covering on $A$
+relative to $\selr$ and has two complementary types on $A$, one of which
+is then in $\selr$, execution on $A$ is a retraction onto the groupoids in
+which $A$ is inert that is neither a reflection nor a coreflection: by
+(5), the groupoid $X$ there admits neither the component of a unit, a map
+$X \to \Int_{(A, \selr)}(X)$, nor that of a counit, a map
+$\Int_{(A, \selr)}(X) \to X$, natural or not. This is the case in stellar
+resolution under completeness whenever $L$ has two complementary types on
 $A$.
 
 \begin{remark}[Where multiplicities matter]\label{rem:multiplicity-scope}
-Stage marks sit on free links only, and a programme executed relative to
-its own obligations has none. Let a set of expressions $O$ contain every
+Only a free link can have more than one stage mark, and a programme
+executed relative to its own obligations has no free link. Let a set of expressions $O$ contain every
 label of a groupoid $X$ over $\Rc$, as the representation invariant
 ensures for $O = \ob(X) \cup \ob(W)$ at $X + W$, the setting of
 Theorem~\ref{thm:staging}, and let $\selr = \Req(O)$. Two complementary
@@ -2192,5 +2194,222 @@ negative number of marks were read. When nothing is required, \compII's Theorem 
 adds parameters in a field; requirements bring in the support, and
 supports add only where nothing cancels.
 \end{remark}
+
+% ---------------------------------------------------------------------------
+\subsection{What staging uses}\label{sec:staging-uses}
+% ---------------------------------------------------------------------------
+
+Which of the assumptions do these results need, and can any of them be
+dropped? Table~\ref{staging:tab:uses} lists the axioms that each proof
+uses.
+
+\begin{table}[tbp]
+\centering
+\begin{tabularx}{\textwidth}{@{}Xl@{}}
+\toprule
+Result & Axioms used\\
+\midrule
+Lemma~\ref{staging:lem:maps}; Corollary~\ref{cor:forgetting-colours}(1),
+  (2), but its last sentence & (C2)\\
+Lemma~\ref{staging:lem:lone}; Corollary~\ref{cor:sums};
+  Theorem~\ref{thm:idempotence}(1) & (C2), $C/\emptyset = C$\\
+Lemma~\ref{lem:inert}; Theorem~\ref{thm:idempotence}(2), its first half &
+  (C1)\\
+Theorem~\ref{thm:one-configuration} & (C1), (C2), (C4)\\
+Lemma~\ref{staging:lem:products}; Theorem~\ref{thm:families} &
+  (C2)--(C4)\\
+Lemma~\ref{lem:stages}; Theorems~\ref{thm:marked-stage}
+  and~\ref{thm:staging}(i); Proposition~\ref{prop:coherence}; the other
+  results of Section~\ref{sec:multiplicities}, but those below &
+  (C1)--(C4)\\
+Theorem~\ref{thm:staging}(ii) for (a); Theorem~\ref{thm:idempotence}(2),
+  its second half & (R0$_L$)\\
+Theorem~\ref{thm:staging}(ii) for (b);
+  Corollaries~\ref{cor:forgetting-colours}(2), its last sentence,
+  and~\ref{cor:factorisation}(3), its second half;
+  Theorems~\ref{thm:exactness}, (c) implies (a), and~\ref{thm:idempotence}(4),
+  (5) & (R$_L$)\\
+The results for programmes, Section~\ref{staging:sec:programmes} & the
+  stellar instance\\
+\bottomrule
+\end{tabularx}
+\caption{The axioms that the proofs of Section~\ref{sec:staging} use. A
+result in a row also uses the axioms of the results it cites; the rows
+with realisation use it to build the smallest groupoid on which a
+condition fails.}
+\label{staging:tab:uses}
+\end{table}
+
+In stellar resolution, the assumptions come from eight properties of the
+calculus: \emph{one requirement} for the stages and the direct execution;
+\emph{separate instances}, as distinct instances of an interaction share
+no variable (Definition~\ref{def:interaction}); \emph{principal residuals},
+as every solvable set of equations has a principal unifier
+(Lemma~\ref{lem:principal-unique}); \emph{connectedness} of the accepted
+interactions; \emph{requirement by symbol}, as an execution on $H$ must link
+exactly the occurrences whose labels lie in $\Req_H(O)$, which have their
+symbols in $H$;
+\emph{labels kept} by residuals (Definition~\ref{def:solvable});
+\emph{covering} on the symbols executed twice; and \emph{symmetries kept},
+as the second stage executes the first with all its isomorphisms. Three of
+them are axioms: labels kept is (C1), separate instances is (C3), and
+principal residuals make contraction a function on configurations, which
+satisfies (C4) by staged unification (Lemma~\ref{lem:stellar-system}). Two
+are part of the definition of execution
+(Definition~\ref{def:two-groupoids}): an execution is connected, and the
+second stage executes the groupoid $\Int_\sel(X)$ with all its morphisms.
+The other three are conditions on the selections, not properties of
+contraction. Requirement by symbol is the form $\selr \cap \Types_A$ of the
+required types of the selection $(A, \selr)$; one requirement and covering
+are conditions (a) and (b) of Theorem~\ref{thm:staging}, which lets the
+requirement change between the stages as long as (a) holds. Axiom (C2) is
+of another kind: the residual of Definition~\ref{def:two-groupoids} is a
+functor because of it, since $\res(g) = p(g)|$ is a morphism of $\Rk$
+exactly when (C2) holds for $p(g)$ at the matching. It makes the statements
+of this section meaningful, and we do not separate it by an example.
+
+\begin{proposition}[Each property is needed]\label{prop:staging-witnesses}
+In each item below, the change stated there breaks the axiom or the
+property named. In each item but (5), staging fails: the two-stage
+execution, by the selections of $A$ and then of $B$, and the direct
+execution, by the selection of $A \cup B$, are not equivalent over $\Rk$.
+In (5), staging holds where realisation makes it fail. Every list is
+labelled by itself and every programme is plain; $\sy a$, $\sy b$ and
+$\sy d$ are distinct constants; $\sy g$ is a symbol other than $\sy a$ and
+$\sy b$; under \emph{completeness} the requirement is the set of all
+literals, as for the obligations $\{f^s(x) : f \in \Sym,\ s \in \{+, -\}\}$
+(Definition~\ref{def:completion}).
+\begin{enumerate}
+\item \emph{Without \textup{(C1)}: labels become values.} Change: in
+  stellar resolution, the type of each position of a configuration is its
+  value, so that a contraction relabels every remaining position by its new
+  value; (C2), (C3) and (C4) still hold, the last when $(C/N)/N'$ is read
+  as undefined if $N'$ is not a matching of $C/N$. Let
+  $X := [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)] + [\sy e^-(\sy b)]$,
+  with the requirement $\Req(\ob(X))$, $A := \{\sy c\}$ and
+  $B := \{\sy e\}$. The two-stage execution has one class, over
+  $[\sy e^+(\sy a)]$, with no link, and the direct execution is empty.
+\item \emph{Without \textup{(C3)}: instances share their variables.}
+  Change: the values of an interaction are those of its objects, not
+  renamed apart, and a contraction puts every value under its unifier.
+  Then (C3) fails: contracting $[\sy c^+(x), \sy e^+]\, [\sy c^-(\sy a)]$
+  along its link on $\sy c$, beside $[\sy c^+(x), \sy e^-]$, sends the $x$
+  of that list to $\sy a$ as well. Let
+  \begin{leftdisplay}
+  X &:= [\sy c^+(x), \sy e^+] + [\sy c^+(x), \sy e^-] + [\sy c^-(\sy a)]
+    + [\sy c^-(\sy b)],
+  \end{leftdisplay}
+  under completeness, with $A := \{\sy c\}$ and $B := \{\sy e\}$. Over
+  $[\,]$, the two-stage execution has four classes, none with a link on
+  $A$, and the direct execution two.
+\item \emph{Without \textup{(C4)}.} Change: the types are $f^+$ and $f^-$,
+  for all symbols $f$, with $f^+ \dual f^-$ and the symbol $f$; a
+  configuration on $S$ is a map $S \to \Types$, transported by composition,
+  with the product on the tagged union; and $C/N$ is the restriction of $C$
+  to $S \setminus \bigcup N$ when $N$ has at most one pair, and undefined
+  otherwise. Then (C1)--(C3) and (R) hold, and (C4) fails. Let
+  $X := [\sy c^+, \sy e^+] + [\sy c^-] + [\sy e^-]$, with every type
+  required, $A := \{\sy c\}$ and $B := \{\sy e\}$. Over the configuration on
+  no position, the two-stage execution has one class, and the direct
+  execution none.
+\item \emph{Without principal residuals.} Change: terms are read modulo the
+  commutativity of $\sy g$, that is, modulo the least equivalence relation
+  $\approx$ on terms that is respected by pairing and has
+  $\sy g(t, t') \approx \sy g(t', t)$ for all terms $t$ and $t'$; a unifier
+  of a set of equations makes the two sides of each equation equivalent;
+  the residual of a solvable interaction is taken under a unifier chosen
+  for it; and the second stage executes one interaction chosen in each
+  class of the first stage, with its chosen residual and its automorphism
+  group. Let
+  \begin{leftdisplay}
+  X &:= [\sy c^+(\sy g(x, y)), \sy e^+(x)] + [\sy c^-(\sy g(\sy a,
+    \sy b))] + [\sy e^-(\sy a)] + [\sy e^-(\sy b)],
+  \end{leftdisplay}
+  under completeness, with $A := \{\sy c\}$ and $B := \{\sy e\}$. The
+  equation $\sy g(x, y) \eqd \sy g(\sy a, \sy b)$ has no principal unifier,
+  and the chosen unifiers break (C4). Whatever the choices, over $[\,]$ the
+  two-stage execution has one class, with no link on $A$, and the direct
+  execution two.
+\item \emph{Without \textup{(R)}.} Change: the types and configurations of
+  (3), with $C/\emptyset := C$ and $C/N$ undefined for every nonempty
+  matching $N$. Then (C1)--(C4) and (R0) hold, and (R) fails. Every
+  execution is a lone instance, and for every set of types $\selr$ and all
+  sets of symbols $A$ and $B$, the map $\Theta_{A,B}$ of
+  Corollary~\ref{cor:forgetting-colours}(3) is an equivalence over $\Rk$ at
+  every groupoid over $\Rk$, whether or not $\Types$ is covering on
+  $A \cap B$ relative to $\selr$. So for $L := \Types$, $\selr := \emptyset$
+  and $A = B := \{\sy c\}$, condition (c) of Theorem~\ref{thm:exactness}
+  holds and (a) fails, and the conclusions of
+  Theorem~\ref{thm:staging}(ii) for (b) and of
+  Theorem~\ref{thm:idempotence}(4) fail.
+\item \emph{Without connectedness.} Change: executions need not be
+  connected. Let $X := [\sy d]$, $A = B := \emptyset$, and let the
+  requirement be any set of types. Over $[\sy d, \sy d]$, the two-stage
+  execution has two classes, with no link, and the direct execution one.
+\item \emph{Without symmetries kept.}
+  \begin{enumerate}
+  \item Change: the second stage executes $(X_A)^\flat$, a skeletal
+    presentation of the first stage with every group trivial. Let
+    $X := [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-,
+    \sy d]$, with the requirement $\Req(\ob(X))$, $A := \{\sy b\}$ and
+    $B := \{\sy e\}$. Over $[\sy a, \sy d]$, the two-stage execution has two
+    classes, with no link on $A$, and the direct execution one.
+  \item Change: the second stage executes a skeletal presentation of $X_A$
+    in which each group is replaced by its image in the automorphism
+    group, in $\Rc$, of its residual. Let $X := [\sy c^+, \sy c^-]$, with
+    the requirement $\Req(\ob(X))$, $A := \{\sy c\}$ and
+    $B := \emptyset$. Both executions have infinitely many classes over
+    $[\,]$; in the two-stage execution every class has a trivial group, and
+    in the direct execution only one does.
+  \end{enumerate}
+\item \emph{Without requirement by symbol.} Change: the selection of a set
+  of symbols $H$ relative to $\selr$ requires every type in $\selr$,
+  whatever its symbol: it is $(\selm_H, \selr)$. Let
+  $X := [\sy c^+, \sy e^+] + [\sy c^-] + [\sy e^-]$, under completeness,
+  with $A := \{\sy c\}$ and $B := \{\sy e\}$. The two-stage execution is
+  empty, and the direct execution has one class, over $[\,]$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Each witness is checked by listing, in the two executions, the classes
+over one configuration; the checks are in
+Appendix~\ref{staging:app:witnesses}. In (1) and (3), the two selections
+compose to the selection of $A \cup B$, as $A \cap B$ is empty, so the
+failure is that of Theorem~\ref{thm:marked-stage}. In (2), the two
+interactions of the first stage that send $x$ to $\sy a$ and to $\sy b$
+form a family whose union is not solvable, so Theorem~\ref{thm:families}
+fails: (C3) is what carries contraction from the parts of a family to the
+whole. In (4) the residual depends on
+the choice: $\sy g(x, y) \eqd \sy g(\sy a, \sy b)$ is solved by sending
+$x$ to $\sy a$ or to $\sy b$, and only the chosen one survives into the
+second stage. Item (5) concerns only the necessity statements, and (6) is
+the connectedness that Theorem~\ref{thm:families} needs. Item (7)(a) is
+Example~\ref{ex:executing-twice} with the groups forgotten
+(Example~\ref{ex:forgetting-twice}), and (7)(b) is
+Example~\ref{ex:abstract-group} with the groups replaced by their actions.
+In (8) the two changed selections compose to the selection of $A$ alone,
+as every pair has an end required by the first. The conditions of
+Theorem~\ref{thm:staging} are needed by its part (ii): one requirement
+fails in Proposition~\ref{prop:privacy}(3), and covering in the example of
+Section~\ref{staging:sec:selections}.
+
+\paragraph{What was learned.} Staging rests on four properties of
+contraction: it keeps types, it is natural, it is local, and it can be
+done in stages. From them alone, executing in two stages is always one
+execution, of the composite selection, whose marks record which stage
+formed each link (Theorem~\ref{thm:marked-stage}). Whether the composite
+selection is that of $A \cup B$ is a question about requirements, with an
+exact answer: conditions (a) and (b) suffice, and with realisation each is
+needed (Theorem~\ref{thm:staging}). A programme meets both through its
+representation invariant, beside every context free of $A$; so execution
+of programmes stages exactly, keeping whole groupoids, their classes and
+their automorphism groups. With a fixed requirement, a set of symbols
+forgets how often each symbol is executed, and a multiplicity remembers it:
+staging adds multiplicities, with no condition, and the stage marks of the
+free links are exactly what the sets forget. Expansion and collapse never
+inspect the groupoid they act on. Is execution itself one construction,
+applied to every groupoid alike? The next section shows that it is a
+polynomial functor.
 
 % END OF PART B DRAFT
