@@ -173,20 +173,20 @@ with $x \circ \varphi = x$; we write $\Point(R, \varphi)$ and $\Test(R,
   categories $\CatC(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and
   $\CatT(\Kar(\Prog))$; the types on interfaces form full subcategories,
   on which their structure is that of $\CatC$, $\CatI$ and $\CatT$.
-\item At every focus, the forgetful functor $U$ from the types of each
+\item At every focus, the forgetful functor $\mathrm{U}$ from the types of each
   kind has a left and a right adjoint, as in Theorem~\ref{thm:adjoints}.
   For objects $\Psi$ of $\Kar(\Prog)$, let
   \begin{leftdisplay}
-  &L(\Psi) := (\Psi, \false, \true), &&G(\Psi) := (\Psi, \true,
+  &\mathrm{L}(\Psi) := (\Psi, \false, \true), &&\mathrm{G}(\Psi) := (\Psi, \true,
     \false),\\
-  &L'(\Psi) := (\Psi, \cl(\false), \true), &&G'(\Psi) := (\Psi, \true,
+  &\mathrm{L}'(\Psi) := (\Psi, \cl(\false), \true), &&\mathrm{G}'(\Psi) := (\Psi, \true,
     \cl(\false)).
   \end{leftdisplay}
-  On \compat\ types the adjoints are $L \dashv U \dashv G$, and on \intv\
-  and \tgt\ types they are $L' \dashv U \dashv G'$
-  (Theorem~\ref{thm:adjoints}(4)). These are $L$ and $G$ exactly when the
+  On \compat\ types the adjoints are $\mathrm{L} \dashv \mathrm{U} \dashv \mathrm{G}$, and on \intv\
+  and \tgt\ types they are $\mathrm{L}' \dashv \mathrm{U} \dashv \mathrm{G}'$
+  (Theorem~\ref{thm:adjoints}(4)). These are $\mathrm{L}$ and $\mathrm{G}$ exactly when the
   focus rejects $s_\infty$; at a focus that accepts $s_\infty$, neither
-  $L(\Psi)$ nor $G(\Psi)$ is an \intv\ type, for any object $\Psi$.
+  $\mathrm{L}(\Psi)$ nor $\mathrm{G}(\Psi)$ is an \intv\ type, for any object $\Psi$.
 \end{enumerate}
 \end{lemma}
 % status: by hand, proof in the paper
@@ -200,9 +200,9 @@ compact closed structure; stability holds with the morphism $u \otimes
 $(S, \psi)$ to $u + v$. For \compat\ types, the maps $A \to \cunitm$, for
 $\cunitm = (I, \foc, \eqto{\zs})$, are the tests of $A$, which makes $A
 \mapsto A^*$ the duality of a $*$-autonomous category. For~(3), every
-morphism out of $L(\Psi)$, and every morphism into $G(\Psi)$, is a map;
-by transfer, every morphism out of $L'(\Psi)$ into a type with closed
-points is a map, and dually for $G'(\Psi)$. On $(R, \varphi)$, every test
+morphism out of $\mathrm{L}(\Psi)$, and every morphism into $\mathrm{G}(\Psi)$, is a map;
+by transfer, every morphism out of $\mathrm{L}'(\Psi)$ into a type with closed
+points is a map, and dually for $\mathrm{G}'(\Psi)$. On $(R, \varphi)$, every test
 meets the point $\varphi \circ \zs + s_\infty$ in $s_\infty$, and the
 test $\zs \circ \varphi + s_\infty$ meets every point in $s_\infty$; so
 $\false$ is closed, on the points and on the tests, exactly when the focus
@@ -233,16 +233,17 @@ without literals. Their sum $u$ has the projections $\bar u$ and $\bar
 v$, as composition is monotone, and so has $u + \emptyconf$, as $\bar u$
 and $\bar v$ already have the weight $\infty$ at $\emptyconf$. In
 $\Kar(\Prog)$ an idempotent with the weight $\infty$ at $\emptyconf$
-absorbs the added $\emptyconf$, and other morphisms serve. Part~(2)
+absorbs the added $\emptyconf$, and the points $u + s_\infty$ serve
+instead. Part~(2)
 follows from~(1) and the adjoints of Lemma~\ref{lem:karoubi}(3): as a
-right adjoint, $U$ carries a terminal type to a terminal object and a
+right adjoint, $\mathrm{U}$ carries a terminal type to a terminal object and a
 product of types to a product of their objects
 (Appendix~\ref{copying:app-no-products}).
 
 By~(1), neither $\Prog$ nor $\Kar(\Prog)$ has finite biproducts; in a
 compact closed category, finite products would already be biproducts
 \cite[Thm.~1]{Houston2008}. A Seely category, another standard model of the
-exponential, has finite products \cite{Mellies2009}; by~(2), no category
+exponential, has finite products \cite[\S7.3, p.~145]{Mellies2009}; by~(2), no category
 of types considered here is one.
 
 Could products appear in a quotient of $\Prog$, which identifies
@@ -528,7 +529,7 @@ under $J$ of the cartesian structure of $\Kar(\Kc)$; and the conditions
 of a linear exponential comonad follow, as Benton shows for a cartesian
 closed category \cite[\S2.2.1 and Cor.~8]{Benton1994}
 (Appendix~\ref{copying:app-exponential}). In fact $\Kar(\Kc)$ is
-cartesian closed, so Benton's result applies as it stands.
+cartesian closed (Proposition~\ref{copying:lnl}(1)), so Benton's result applies as it stands.
 
 \begin{proposition}[A linear--non-linear adjunction]\label{copying:lnl}
 \leavevmode
@@ -574,8 +575,7 @@ At the unit, ${!(I, \zs)} = (\{\sy b\}, \symm(I))$, with $\symm(I) =
 \begin{proposition}[No exponential with ${!I} \iso I$]\label{prop:unit-exponential}
 \leavevmode
 \begin{enumerate}
-\item Let $\mathbf{C}$ be a symmetric monoidal category whose scalars
-  commute, as those of $\Prog$ and of $\Kar(\Prog)$ do. If $\mathbf{C}$
+\item Let $\mathbf{C}$ be a symmetric monoidal category. If $\mathbf{C}$
   has a scalar other than $\mathrm{id}_I$, it has no linear exponential
   comonad $!$ with ${!I} \iso I$. So neither $\Prog$ nor $\Kar(\Prog)$
   has one.
@@ -592,8 +592,9 @@ At the unit, ${!(I, \zs)} = (\{\sy b\}, \symm(I))$, with $\symm(I) =
 $d := \der_I \circ \zeta^{-1}$, $w := \weak_I \circ \zeta^{-1}$ and $k :=
 \zeta \circ m_I$. As $\der$ and $\weak$ are monoidal, $d \circ k =
 \der_I \circ m_I = \mathrm{id}_I$ and $w \circ k = \weak_I \circ m_I =
-\mathrm{id}_I$. As scalars commute, $k \circ d = \mathrm{id}_I$, so $k$
-is invertible, with the inverse $d = w$. Hence $\der_I = \weak_I$, and
+\mathrm{id}_I$. Scalars commute in every monoidal category, as $s \circ t
+= \lambda_I \circ (s \otimes t) \circ \lambda_I^{-1} = t \circ s$; so $k
+\circ d = \mathrm{id}_I$, and $k$ is invertible, with the inverse $d = w$. Hence $\der_I = \weak_I$, and
 it is invertible. For a scalar $s$, naturality of $\der$ and of $\weak$
 gives $s \circ \der_I = \der_I \circ {!s}$ and $\weak_I \circ {!s} =
 \weak_I$; so $s \circ \der_I = \der_I$, and $s = \mathrm{id}_I$. In
@@ -777,7 +778,8 @@ exactly one, and $F$ has one output (Appendix~\ref{copying:app-relative}).
 Given~(1), parts~(2) and~(3) are an instance of Melli\`es's observation
 that ``every linear-non-linear adjunction whose induced functor Comon(L,
 n) is full and faithful, defines a Lafont category in the extended
-sense'' \cite[p.~177]{Mellies2009}: the comonoid of a product, in a
+sense'' \cite[p.~177]{Mellies2009}, where $L$ names the linear category,
+not our left adjoint: the comonoid of a product, in a
 cartesian category, is the tensor product of the comonoids of its
 factors, and part~(3) is the adjunction of
 Theorem~\ref{thm:exponential}(1), read on comonoids by~(1).
@@ -824,20 +826,22 @@ uniqueness it is $u + \drp$. Tracing its clause $\drp$ back through
 $\rst$ gives $g'$ a clause $[\sy a^-(t)]$, which the counit law makes
 $\drp$; as in the proof of Proposition~\ref{prop:not-cofree}(2), this
 clause survives in $f \circ g' = v + [\sy a^-(\nil)]$, which has none.
-For~(2), the forgetful functor $U$ is strict symmetric monoidal and
-faithful, every morphism out of $L(\Psi)$, and every morphism out of
-$L'(\Psi)$ into an \intv\ type, is a map (Lemma~\ref{lem:karoubi}(3)),
-and $L(\Psi) \otimes L(\Psi') = L(\Psi \otimes \Psi')$, and likewise for
-$L'$. So these left adjoints carry the comonoids of the base, and the
+For~(2), the forgetful functor $\mathrm{U}$ is strict symmetric monoidal and
+faithful, every morphism out of $\mathrm{L}(\Psi)$, and every morphism out of
+$\mathrm{L}'(\Psi)$ into an \intv\ type, is a map (Lemma~\ref{lem:karoubi}(3)),
+and $\mathrm{L}(\Psi) \otimes \mathrm{L}(\Psi') = \mathrm{L}(\Psi \otimes \Psi')$, and likewise for
+$\mathrm{L}'$ (over $\Prog$ by Corollary~\ref{cor:adjoints-tensor}(2), and
+over $\Kar(\Prog)$ in Appendix~\ref{copying:app-no-cofree}). So these left adjoints carry the comonoids of the base, and the
 morphisms $\drp$ and $\rst$, to comonoids and morphisms of comonoids of
 types, and the proof of~(1) runs on the underlying series, with the map
-$\psi \circ \zs \colon L(I) \to \Psi$, or $L'(I) \to \Psi$, in place of
+$\psi \circ \zs \colon \mathrm{L}(I) \to \Psi$, or $\mathrm{L}'(I) \to \Psi$, in place of
 a point (Appendix~\ref{copying:app-no-cofree}). In the language of
-doctrinal adjunction, $L$ and $L'$ are oplax monoidal \cite{Kelly1974},
-with identities as binary structure maps, but not strong: the nullary
-structure map of $L$, the empty series $L(I) \to \cunitp$, is not
-invertible, as $L(I)$ has no point; that of $L'$, the empty series
-$L'(I) \to \unitp$, is invertible only if the focus accepts every scalar,
+doctrinal adjunction, $\mathrm{L}$ and $\mathrm{L}'$ are oplax monoidal \cite{Kelly1974},
+with identities as binary structure maps, but not strong (for $\mathrm{L}$
+over $\Prog$, Corollary~\ref{cor:adjoints-tensor}(3)): the nullary
+structure map of $\mathrm{L}$, the empty series $\mathrm{L}(I) \to \cunitp$, is not
+invertible, as $\mathrm{L}(I)$ has no point; that of $\mathrm{L}'$, the empty series
+$\mathrm{L}'(I) \to \unitp$, is invertible only if the focus accepts every scalar,
 as the point $\zs$ of $\unitp$ satisfies $\cl(\false) = \pol(\true)$
 only then.
 
