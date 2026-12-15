@@ -623,10 +623,13 @@ by~(1); and $\foc$ is a union of classes, as $\foc(u) = \foc(u + \zs)$.
 If another equivalence relation $\approx$ has both properties and $u
 \approx u'$, then $u + t \approx u' + t$, so $\foc(u + t)$ and $\foc(u' +
 t)$ agree for every $t$, and $u \sim u'$. (3) A scalar $w$ is fatal
-exactly when $\pol\eqto{w} = \false$, that is, when $\cl\eqto{w} =
-\pol(\false) = \true$; so the fatal scalars form one class. If $w$ is
-fatal, so is $w + c$ (Proposition~\ref{prop:fatal}(1)), and $w + c \sim
-w$.
+exactly when $\pol\eqto{w} = \false$. If some scalar is fatal, then
+\textup{(U0)} holds (Proposition~\ref{prop:fatal}(2)), so $\pol(\true) =
+\false$; as $\pol\eqto{w} = \pol(\cl\eqto{w})$
+(Lemma~\ref{lem:polars}(2)), $\pol\eqto{w} = \false$ exactly when
+$\cl\eqto{w} = \true$. So the fatal scalars are the scalars whose closure
+is $\true$, and they form one class. If $w$ is fatal, so is $w + c$
+(Proposition~\ref{prop:fatal}(1)), and $w + c \sim w$.
 \end{proof}
 
 On $I$, then, a scalar is known by its class, and the closed predicates

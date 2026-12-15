@@ -1,13 +1,54 @@
 \subsection{Proofs for Section~\ref{sec:interfaces}}\label{app:proofs-interfaces}%
 \label{interfaces:app-proofs}
 
-Two arguments of Section~\ref{sec:interfaces} are given here, and both rest
-on the nonnegativity of weights. Sums of nonnegative terms grow with the
-weights and commute with directed suprema, which reduces the three rules at
-$1$ to the graded rules of \compII. And a class accepted under a weaker
-requirement can only add to an execution, never cancel a class, which
-reduces the comparison of requirement rules with completeness to the
-linking of the literals on the executed symbols.
+Three arguments of Section~\ref{sec:interfaces} are given here. The first
+shows that tidy principal unifiers differ only by a permutation of the
+variables of their equations. The other two rest on the nonnegativity of
+weights. Sums of nonnegative terms grow with the weights and commute with
+directed suprema, which reduces the three rules at $1$ to the graded rules
+of \compII. And a class accepted under a weaker requirement can only add
+to an execution, never cancel a class, which reduces the comparison of
+requirement rules with completeness to the linking of the literals on the
+executed symbols.
+
+\paragraph{Tidy unifiers.}\label{interfaces:app-tidy}
+
+\begin{proof}[Proof of Fact~\textup{\ref{fact:tidy}}]
+(1) The unification algorithm \cite{Robinson1965,BaaderSnyder2001}
+transforms a finite set of equations with a unifier, by steps that keep
+its unifiers, into a \emph{solved form} $y_1 \eqd t_1, \dots, y_n \eqd
+t_n$, with distinct variables $y_i$ that occur in no $t_j$; the
+substitution $\theta$ with $y_i[\theta] := t_i$ that fixes every other
+variable is a principal unifier of the solved form, hence of the given
+equations. Its steps split an equation between
+two pairs into two equations, delete an equation between equal terms, turn
+an equation $t \eqd y$ round when $t$ is not a variable, and replace $y$
+by $t$ in the other equations when $y \eqd t$ is one of them and $y$ does
+not occur in $t$; none of them introduces a variable. So the $y_i$ and the
+variables of the $t_i$ lie in $V$, and $\theta$ is tidy.
+
+(2) Both $\theta$ and $\theta'$ are principal unifiers, so $\theta' =
+\theta\sigma$ and $\theta = \theta'\sigma'$ for some substitutions $\sigma$
+and $\sigma'$. For $y \in V$,
+\begin{leftdisplay}
+y[\theta][\sigma\sigma'] = y[\theta'][\sigma'] = y[\theta],
+\end{leftdisplay}
+so $\sigma\sigma'$ fixes the term $y[\theta]$, and hence, by induction on
+terms, each of its variables. Let $W$ be the set of the variables of the
+terms $y[\theta]$ for $y \in V$; it lies in $V$, as $\theta$ is tidy. For
+$y' \in W$, $y'[\sigma][\sigma'] = y'$, so $y'[\sigma]$ is a variable,
+since a substitution sends a symbol to itself and a pair to a pair; and
+$y'_1[\sigma] = y'_2[\sigma]$ gives $y'_1 = y'_2$, on applying $\sigma'$.
+So $\sigma$ maps $W$ injectively to variables, and these lie in $V$: each
+occurs in a value $y[\theta'] = y[\theta][\sigma]$ with $y \in V$, and
+$\theta'$ is tidy. As $V$ is finite, this injection of $W$ into $V$
+extends to a permutation of $V$; let $\rho$ be the renaming that permutes
+$V$ by it and fixes every other variable. Then $\theta'$ and $\theta\rho$
+agree on $V$: the variables of $y[\theta]$ lie in $W$, where $\rho$ and
+$\sigma$ agree, so $y[\theta][\rho] = y[\theta][\sigma] = y[\theta']$. And
+they agree outside $V$, where $\theta$, $\theta'$ and $\rho$ fix every
+variable.
+\end{proof}
 
 \paragraph{The rules at one.}\label{interfaces:app-rules}
 For graded series, Lemma~\ref{interfaces:rules} collects results of

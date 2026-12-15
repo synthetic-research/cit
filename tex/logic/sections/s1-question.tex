@@ -484,7 +484,7 @@ for some \tgt\ type at each of the five foci (its theorem ``Infinite test
 bases'').
 
 We take from \compI\ its calculus under completeness, and from \compII\ the
-formula, its fact ``Tidy unifiers'' and these four results.
+formula and these four results.
 Section~\ref{sec:interfaces} restates them, the four results as three
 rules of execution (Lemma~\ref{interfaces:rules}); where a proof needs
 more of \compI\ or \compII, it cites the result by name.
@@ -506,13 +506,15 @@ computation alone is never stated as a theorem. Every theorem,
 proposition, lemma and corollary is proved in the paper, from what
 Section~\ref{sec:interfaces} restates, from results of \compI\ and
 \compII\ cited by name, and from classical results: Robinson's
-unification algorithm \cite{Robinson1965}, Hyland and Schalk's
+unification algorithm \cite{Robinson1965,BaaderSnyder2001}, Hyland and
+Schalk's
 constructions, Danos and Regnier's and Fleury and Retor\'e's theorems,
 Kelly's doctrinal adjunction \cite{Kelly1974}, a lemma of Benton
 \cite{Benton1994}, Tarski's decision method \cite{Tarski1948}, the
 Hermite--Lindemann theorem \cite{Lindemann1882} and Turing's
 undecidability theorem \cite{Turing1937}. The proofs are by hand;
-Lemma~\ref{lem:free-action} is also proved in Lean \cite{TSRepo}; and a
+Lemma~\ref{lem:free-action} and Fact~\ref{fact:tidy} are also proved in
+Lean \cite{TSRepo}; and a
 reference implementation computes both sides of the identities of
 Theorem~\ref{thm:prog} and Propositions~\ref{prop:trace}
 and~\ref{prop:partitions}, on examples and on random series
