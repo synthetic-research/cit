@@ -240,7 +240,12 @@ path. The next construction shows that this growth is real at rank $3$.
 \subsection{The scanner}\label{comp:scanner}
 % ---------------------------------------------------------------------------
 
-Can a fixed set of flows of rank $3$ produce residuals of unbounded rank?
+How large can the rank of a residual of flows of rank $3$ be? For a fixed
+finite programme of balanced flows it is bounded: a principal residual of
+balanced flows is balanced and no higher than the flows
+(Lemma~\ref{flows:balanced}), and the variables of a balanced flow of
+height $h$ occupy distinct leaves of its left argument, so its rank is at
+most $2^h$. But it can be exponential in the size of the programme.
 A flow of rank $3$ can split a pair $(y_0, y_1)$ that it visits, follow one
 part and keep the other in a frame, with a third variable for the rest of
 the context. A depth-first walk over a binary tree does exactly this. Its
@@ -425,8 +430,9 @@ can need it where the ground relation does not
 % ---------------------------------------------------------------------------
 
 At rank at most $2$ the rank of a residual stays at most $2$, but how large
-can its arguments get? A path of flows of rank $2$ can copy a subtree to a
-deeper place and fill in the rest, and nothing in the bound on ranks stops
+can its arguments get? A path of flows of rank $2$ can move a subtree to
+another place at the same depth and fill in the rest, and nothing in the
+bound on ranks stops
 a residual from growing with the length of the path. Height does not grow:
 for balanced flows a principal residual is no higher than the arguments of
 the flows (Lemma~\ref{flows:balanced}). For one product of two flows this is Lemma~14 of
