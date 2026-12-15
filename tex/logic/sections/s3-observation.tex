@@ -1,4 +1,704 @@
-% Part A writes this file.
-\section{Observation}\label{sec:observation}
+% ===========================================================================
+\section{Observation}\label{sec:observation}\label{sec:tests}
+% ===========================================================================
 
-To be written.
+What can an interaction reveal about a series? Take the interface $R :=
+\{\sy a\}$, with the sign $+$, and the terms $c_0 := \nil$ and $c_1 :=
+(\nil, \nil)$, which have no variables and do not unify.
+
+\begin{example}[One symbol]\label{ex:one-symbol}
+The series $u := [\sy a^+(y)]$ and its instance $u_0 := u[\theta] = [\sy
+a^+(c_0)]$, where $y[\theta] := c_0$, lie on $R$; the series $x := [\sy
+a^-(y)]$ and $x_1 := [\sy a^-(c_1)]$ lie on $R^*$. Execute each of $u$
+and $u_0$ with each of $x$ and $x_1$ on $R$. Each has one literal, so an
+accepted interaction, being connected and complete on $R$, has one
+instance of each and one link. It is accepted when the equation of the
+link has a unifier, and its residual is then $\emptyconf$. Hence
+\begin{leftdisplay}
+&(u + x_1)_R = \emptyconf &&\text{the equation } y \eqd c_1 \text{ has
+  a unifier},\\
+&(u_0 + x_1)_R = \zs &&\text{the equation } c_0 \eqd c_1 \text{ has
+  none},\\
+&(u + x)_R = (u_0 + x)_R = \emptyconf &&\text{the variable of } x
+  \text{ takes any argument}.
+\end{leftdisplay}
+So $x_1$ tells $u$ from its instance $u_0$, and $x$ does not
+(Figure~\ref{fig:point-test}): a test sees the arguments of literals, not
+only their symbols.
+\end{example}
+
+Whether $x_1$ separates them depends on how the outcome is read: a
+reading that accepts $\emptyconf$ and rejects the empty series $\zs$
+does, and one that asks only whether the total weight is finite does not.
+This section asks what each reading keeps.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % (a) a point and a test closing to a scalar
+  \node[ts box] (u) at (0, 0) {$u$};
+  \node[ts box] (x) at (2.2, 0) {$x$};
+  \draw[ts wire] (u.east) -- node[above, ts label] {$R$} (x.west);
+  \node[ts label] at (1.1, -0.9) {$x \circ u = (u + x)_R \in \Sc$};
+  \node[ts label] at (1.1, -1.6) {(a)};
+  % (b) the two interactions of the example
+  \begin{scope}[xshift=4.6cm, yshift=0.35cm]
+    \node[ts clause=1] (p) at (0, 0) {$\sy a^+(y)$};
+    \node[ts clause=1] (t) at (2.6, 0) {$\sy a^-(c_1)$};
+    \draw[ts link] (p.north) to[bend left=35]
+      node[above, ts symbol] {$y \eqd c_1$} (t.north);
+    \node[ts label, anchor=west] at (3.4, 0) {$(u + x_1)_R =
+      \emptyconf$};
+    \node[ts clause=1] (p0) at (0, -1.3) {$\sy a^+(c_0)$};
+    \node[ts clause=1] (t0) at (2.6, -1.3) {$\sy a^-(c_1)$};
+    \draw[ts link, densely dotted] (p0.north) to[bend left=35]
+      node[above, ts symbol] {$c_0 \eqd c_1$} (t0.north);
+    \node[ts label, anchor=west] at (3.4, -1.3) {$(u_0 + x_1)_R = \zs$};
+    \node[ts label] at (1.3, -1.95) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) A point and a test of $R$ compose to a scalar, their outcome.
+(b) The executions of Example~\ref{ex:one-symbol} with $x_1$; the dotted
+link is not solvable.}
+\label{fig:point-test}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{Outcomes and foci}\label{sec:foci}
+% ---------------------------------------------------------------------------
+
+In $\Prog$, testing is composition.
+
+\begin{definition}[Outcomes and foci]\label{def:focus}
+A \emph{point} of an interface $R$ is a morphism $u \colon I \to R$, and a
+\emph{test} of $R$ is a morphism $x \colon R \to I$:
+\[
+  \Point(R) := \Prog(I, R), \qquad \Test(R) := \Prog(R, I).
+\]
+The \emph{outcome} of $u$ against $x$ is the scalar $x \circ u = (u +
+x)_R$. A \emph{focus} is a predicate $\foc$ on the scalars; $\foc(s)$ says
+that the outcome $s$ passes: $\foc$ \emph{accepts} $s$, and otherwise
+\emph{rejects} it. A point
+$u$ and a test $x$ are \emph{orthogonal}, $u \perp x$, when $\foc(x \circ
+u)$. We use five foci:
+\begin{leftdisplay}
+&\Ffin(s) := \bigl(\aug(s) < \infty\bigr), \qquad \Fone(s) :=
+  \bigl(\aug(s) = 1\bigr), \qquad \Fe(s) := (s = \emptyconf),\\
+&\FGoI(s) := \bigl(0 < s(\emptyconf) < \infty\bigr), \qquad \Fset(s) :=
+  (\lambda : (0, \infty]) \times (s = \lambda \emptyconf),
+\end{leftdisplay}
+where $s(\emptyconf)$ is the weight of $\emptyconf$ in $s$, and $(a :
+A) \times B$ reads ``some $a$ in $A$ with $B$''.
+\end{definition}
+
+In words, $u \perp x$ asks of the classes of accepted interactions of $u
++ x$ on $R$ that their total weight be finite ($\Ffin$) or $1$ ($\Fone$);
+that the total weight of the classes with the residual $\emptyconf$ be
+neither $0$ nor $\infty$ ($\FGoI$); that some class have a nonzero
+weight, and every such class the residual $\emptyconf$ ($\Fset$); and,
+for $\Fe$, the focus that accepts exactly the scalar $\emptyconf$, that
+moreover the total weight be $1$. The focus $\FGoI$ is the orthogonality
+of Girard's geometry of interaction and of Seiller's interaction graphs,
+which asks that a measurement be neither $0$ nor $\infty$
+\cite{Girard2011GoI5,Seiller2012IGM}; on the ground configurations of
+two literals that encode graphs, their measurement is the weight of
+$\emptyconf$ in ours (\compII, Theorem ``Graph execution and
+measurement''). In Hyland and Schalk's words, an orthogonality given by a
+focus is \emph{focussed} \cite[Ex.~5.1(2)]{HylandSchalk2003}; the word
+has nothing to do with focusing in proof search. In
+Example~\ref{ex:one-symbol}, $x_1$ separates $u$ from $u_0$ at each of
+the five foci except $\Ffin$.
+
+\paragraph{Predicates.} A predicate $U$ on the points of $R$ says of each
+point $u$ whether it satisfies $U$, written $U(u)$, as a focus does of
+scalars. We write $U \le V$ when every point that satisfies $U$
+satisfies $V$, and $U = V$ when $U \le V$ and $V \le U$. A reader used to
+sets may read a predicate as the set of the points that satisfy it, and
+$\le$ as inclusion. The predicates $\true$ and $\false$ are satisfied by
+every point and by none, $U \wedge V$ by the points that satisfy both, and
+$\eqto{v}$ by the point $v$ alone; we write ``$U \orp V$'' for the points
+that satisfy one of them. Predicates on points are named $U$, $V$, $W$,
+and predicates on tests $X$, $Y$, $Z$. A test of $R$ is a point of $R^*$,
+and $x \circ u = (u + x)_R$ is symmetric in $u$ and $x$; so every
+statement below about points holds for tests, and we state the version for
+points.
+
+% ---------------------------------------------------------------------------
+\subsection{Measurement}\label{sec:measurement}
+% ---------------------------------------------------------------------------
+
+The augmentation $\aug(x \circ u)$ is one reading of the outcome: the
+total weight of the classes, whatever their residuals. A focus is
+\emph{determined by the augmentation} when $\foc(s)$ is $\aug(s) \in J$
+for some subset $J$ of $[0, \infty]$; $\Ffin$ and $\Fone$ are, with $J =
+[0, \infty)$ and $J = \{1\}$.
+
+This reading underlies two of the tests of the sources. Eng and Seiller
+define three tests, which they call orthogonalities
+\cite[Def.~5.1]{EngSeiller2022}, and \compI\ states them for its plain
+programmes (its Definition ``Tests''). For programmes $P$ and $T$ executed
+together on a set $R$ of symbols, $T \perp^{\mathrm{fin}} P$ when $(P +
+T)_R$ has finitely many indices, $T \perp^1 P$ when it has exactly one,
+and $T \perp^{\rts} P$ when it has exactly one, whose configuration is
+the \emph{roots} of $P + T$: the plain terms of all its clauses, different
+clauses renamed apart. The indices of $(P + T)_R$ are the classes of its
+accepted interactions. The first two tests read only how many classes
+there are, and with weights a count becomes a number: the
+\emph{measurement} of graded series $\sigma$ and $\tau$ on $R$ is
+\[
+  \meas{R}{\sigma}{\tau} := \aug\bigl((\sigma + \tau)_R\bigr),
+\]
+with $\aug$ acting on each coefficient. For programmes, it adds up the
+weights of the classes of accepted interactions of $P + T$ on $R$, each
+with the factor $z^{\deg\Gamma}$.
+
+\begin{proposition}[Counts and the measurement]\label{prop:tests}
+Let $P$ and $T$ be finite programmes with degrees and weights $1$,
+executed together on $R$, and let $\mval :=
+\meas{R}{\mu(P)}{\mu(T)}(1)$. Then
+\begin{leftdisplay}
+&T \perp^{\mathrm{fin}} P &&\iff \mval < \infty,\\
+&T \perp^{1} P &&\iff \mval = 1,\\
+&T \perp^{\rts} P &&\iff (\mu(P) + \mu(T))_R(1) \text{ is the roots of }
+  P + T.
+\end{leftdisplay}
+If $\mu(P)$ lies on $R$ and $\mu(T)$ on $R^*$, then $\mval = \aug(x \circ
+u)$ for the point $u := \mu(P)(1)$ and the test $x := \mu(T)(1)$; so $T
+\perp^{\mathrm{fin}} P$ exactly when $u \perp x$ at $\Ffin$, and $T
+\perp^1 P$ exactly when $u \perp x$ at $\Fone$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{app:tests}) reads an interaction as a graph: the
+vertices are its instances, and each link is an edge between the instances
+of its two literals. A link is a \emph{bridge} when removing it
+disconnects the graph, and the interaction is a \emph{tree} when it is
+connected and every link is a bridge. A tree has no automorphism but the
+identity, so its class has the weight $1$. If a link $\ell$ is not a
+bridge, cut it, take $d$ copies of the interaction, and join each copy to
+the next by a copy of $\ell$: this gives an accepted interaction, the
+\emph{$d$-fold cover}, for each $d \ge 1$ (Figure~\ref{fig:cover}; \compI,
+Fact ``Covers'' and Lemma ``Cyclic covers''). Covers of different sizes
+lie in different classes, and the $d$-fold cover of an interaction with
+$k$ instances has at most $dk$ automorphisms
+(Lemma~\ref{lem:free-action}). So the covers alone contribute at least
+$\sum_{d \ge 1} 1/(dk) = \infty$: the measurement is the number of
+classes when these are finitely many trees, and it is infinite otherwise.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.75]
+  % the interaction
+  \node[ts node] (v) at (0, 0.7) {$\gamma$};
+  \node[ts node] (w) at (0, -0.7) {$\gamma'$};
+  \draw[ts link] (v) to[bend right=35] (w);
+  \draw[ts link, densely dashed] (v) to[bend left=35]
+    node[right, ts symbol] {$\ell$} (w);
+  \node[ts label] at (0, -2.1) {$\Gamma$};
+  % the 3-fold cover
+  \begin{scope}[xshift=4.5cm]
+    \foreach \k in {0, 1, 2} {
+      \node[ts node] (v\k) at (90-120*\k:1.2) {$\gamma_{\k}$};
+      \node[ts node] (w\k) at (150-120*\k:1.2) {$\gamma'_{\k}$};
+    }
+    \foreach \k in {0, 1, 2} {
+      \draw[ts link] (v\k) -- (w\k);
+    }
+    \draw[ts link, densely dashed] (v0) -- node[ts symbol, auto=left]
+      {$\ell_0$} (w1);
+    \draw[ts link, densely dashed] (v1) -- node[ts symbol, auto=left]
+      {$\ell_1$} (w2);
+    \draw[ts link, densely dashed] (v2) -- node[ts symbol, auto=left]
+      {$\ell_2$} (w0);
+    \node[ts label] at (0, -2.1) {the $3$-fold cover of $\Gamma$};
+  \end{scope}
+\end{tikzpicture}
+\caption{An accepted interaction $\Gamma$ of two instances of different
+clauses, whose link $\ell$ is not a bridge, and its $3$-fold cover, whose
+class has the weight $1/3$ when the clauses have the weight $1$. For the
+two wires of the dimension of $\{\sy a\}$, the $d$-fold covers are all
+the accepted interactions, and $\sum_{d \ge 1} 1/d = \infty$.}
+\label{fig:cover}
+\end{figure}
+
+The correspondence has limits. It needs the weights $1$: with smaller
+weights, the covers of an interaction with one cycle can have a finite
+total weight; for rational weights, and under a condition on unification
+that ground programmes meet, Section~\ref{sec:decide} computes $\mval$ and
+decides the first two tests, which without that condition are
+undecidable. The third test compares the outcome with the roots, which no
+reading of the outcome can do: on $R = \{\sy a\}$, with plain terms $\sy
+r(y)$ and $\sy r(c_0)$, the test $x := [\sy a^-(c_0)]$ meets the points
+$u := [\sy a^+(y), \sy r(y)]$ and $u' := [\sy a^+(c_0), \sy r(c_0)]$,
+read as programmes with one index each, in the same outcome $[\sy
+r(c_0)]$; but $x \perp^{\rts} u'$ holds, and $x \perp^{\rts} u$ fails,
+as the roots $[\sy r(y)]$ of $u + x$ are not the outcome. Some foci, on
+the other hand, read more than the augmentation: on $I$, the tests
+$\emptyconf$ and $[\nil]$ meet the point $\zs$ in outcomes of
+augmentation $1$, and $\emptyconf$ passes $\FGoI$, $\Fset$ and $\Fe$,
+while $[\nil]$ passes none.
+
+\paragraph{Transfer is the same as having a focus.} A focus reads the
+outcome alone, and this is what lets tests move along morphisms. For a
+morphism $f \colon R \to S$, a point $u$ of $R$ and a test $y$ of $S$,
+associativity gives $y \circ (f \circ u) = (y \circ f) \circ u$, so at
+every focus
+\begin{leftdisplay}
+f \circ u \perp y \iff u \perp y \circ f.
+\end{leftdisplay}
+Conversely, let each interface $R$ carry a relation $\perp_R$ between its
+points and its tests, such that $f \circ u \perp_S y$ exactly when $u
+\perp_R y \circ f$, for all $f$, $u$ and $y$. Apply this to the morphism
+$u \colon I \to R$, the point $\mathrm{id}_I = \zs$ of $I$ and a test $x$
+of $R$: as $u \circ \zs = u$, it says that $u \perp_R x$ exactly when $\zs
+\perp_I x \circ u$. So the relations are given by the focus $\foc(s) :=
+(\zs \perp_I s)$. The third test separates two points with the same
+outcome, so no focus gives it, and no family of relations that agrees
+with it on the two pairs above moves along morphisms. The constructions of
+this section and the next move predicates along morphisms
+(Lemma~\ref{lem:transfer}), so they are not available for it.
+
+% ---------------------------------------------------------------------------
+\subsection{Polars and closure}\label{sec:polars}
+% ---------------------------------------------------------------------------
+
+Which tests do all the points of a collection pass, and which points pass
+all these tests? Fix a focus $\foc$ and an interface $R$. For a predicate
+$U$ on the points and a predicate $X$ on the tests of $R$, let
+\begin{leftdisplay}
+&\pol(U)(x) := (u : \Point(R)) \to U(u) \to \foc(x \circ u),\\
+&\pol(X)(u) := (x : \Test(R)) \to X(x) \to \foc(x \circ u), \quad
+  \cl(U) := \pol(\pol(U)),
+\end{leftdisplay}
+where $(a : A) \to B$ reads ``for every $a$ in $A$, $B$''. The
+\emph{polar} $\pol(U)$ is satisfied by the tests that every point
+satisfying $U$ passes, and the \emph{closure} $\cl(U)$ by the points that
+pass all these tests. The predicate $U$ is \emph{closed} when $\cl(U) =
+U$; as $U \le \cl(U)$ always holds, this means $\cl(U) \le U$. Closure and
+closed mean only this. Closed predicates play the part of Eng and
+Seiller's behaviours, sets of series equal to their biorthogonal
+\cite[Def.~5.11]{EngSeiller2022}.
+
+\begin{lemma}[Polars]\label{lem:polars}
+Let $U$ and $U'$ be predicates on the points of $R$, and $X$ one on its
+tests.
+\begin{enumerate}
+\item $U \le \pol(X)$ exactly when $X \le \pol(U)$.
+\item If $U \le U'$, then $\pol(U') \le \pol(U)$. Moreover $U \le \cl(U)$
+  and $\pol(\cl(U)) = \pol(U)$.
+\item The closed predicates are the polars $\pol(X)$, and $\cl(U)$ is the
+  least closed predicate above $U$.
+\item The closed predicates on the points of $R$ form a complete lattice
+  $C(R)$. Its meet $\bigwedge$ is the pointwise ``and''; its join is
+  $\bigvee_i U_i := \cl(U_i \text{ for some } i)$, and $\bigvee_i
+  \cl(E_i) = \cl(E_i \text{ for some } i)$ for all predicates $E_i$; its
+  top is $\true$ and its bottom $\cl(\false)$. The polar of ``$U_i$ for
+  some $i$'' is $\bigwedge_i \pol(U_i)$, and $\pol$ is an order-reversing
+  bijection from $C(R)$ onto the closed predicates on the tests, with the
+  inverse $\pol$; it exchanges $\bigvee$ and $\bigwedge$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+These are the facts of any Galois connection (Appendix~\ref{app:polars}).
+A join can be larger than the ``or'' of its arguments
+(Proposition~\ref{prop:closed-scalars}(3)). The closures $\cl\eqto{u}$ of
+single points generate $C(R)$ under joins: a closed $U$ is
+$\bigvee_{u} \cl\eqto{u}$, over the points $u$ that satisfy $U$, by~(4)
+for the predicates $E_u := \eqto{u}$, as ``$E_u$ for some such $u$'' is
+$U$ and $\cl(U) = U$.
+
+Polars move along morphisms by one rule. A morphism $f \colon R \to S$
+acts on points by $u \mapsto f \circ u$ and on tests by $y \mapsto y \circ
+f$. We say that $f$ \emph{sends} $U$ into $V$, and write $f \circ U \le
+V$, when $(u : \Point(R)) \to U(u) \to V(f \circ u)$; likewise $Y \circ f
+\le X$ means $(y : \Test(S)) \to Y(y) \to X(y \circ f)$.
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+Let $f \colon R \to S$ be a morphism, $u$ a point of $R$ and $y$ a test of
+$S$. Then $y \circ (f \circ u) = (y \circ f) \circ u$, so $f \circ u \perp
+y$ exactly when $u \perp y \circ f$. For a predicate $U$ on the points of
+$R$ and a predicate $Y$ on the tests of $S$:
+\begin{leftdisplay}
+&\text{(T)} && f \circ U \le \pol(Y) \iff Y \circ f \le \pol(U),\\
+&\text{(T$'$)} && f \circ U \le \pol(Y) \iff f \circ \cl(U) \le \pol(Y)
+  \iff \cl(Y) \circ f \le \pol(U).
+\end{leftdisplay}
+So if $V$ is closed and $f \circ U \le V$, then $f \circ \cl(U) \le V$;
+and if $X$ is closed and $Y \circ f \le X$, then $\cl(Y) \circ f \le X$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+By staging, both sides of the identity are the scalar $(u + f + y)_{R
+\cup S}$: transfer is staging seen through a focus, as
+$\meas{R}{\sigma_Q}{\tau} = \meas{Q \cup R}{\sigma}{\tau}$, for $\tau$
+without literals on $Q$, is staging seen through the augmentation. Both
+sides of (T) say that $u \perp y \circ f$ whenever $U(u)$ and $Y(y)$;
+(T$'$) adds Lemma~\ref{lem:polars}(2) (Appendix~\ref{app:transfer}).
+
+Which closed predicate do sums of points generate? For predicates $U$ on
+the points of $R$ and $V$ on those of $S$, the predicate $U + V$ on the
+points of $R \otimes S$ is satisfied by the sums $u + v$ with $U(u)$ and
+$V(v)$; likewise $X + Y$ for predicates on tests. For closed $U$ and $V$,
+let
+\begin{leftdisplay}
+&U \tp V := \pol(Z), \qquad U \tm V := \pol\bigl(\pol(U) +
+  \pol(V)\bigr),\\
+&\text{where } Z(z) := (u : \Point(R)) \to (v : \Point(S)) \to{}\\
+&\hphantom{\text{where } Z(z) := {}} U(u) \to V(v) \to \foc\bigl(z \circ
+  (u + v)\bigr).
+\end{leftdisplay}
+Since $Z = \pol(U + V)$, the \emph{tensor} $U \tp V$ is $\cl(U + V)$, the
+least closed predicate that all the sums satisfy; the \emph{par} $U \tm V$
+is satisfied by the points that pass every sum $x + y$ of tests with
+$\pol(U)(x)$ and $\pol(V)(y)$. They are the points of the tensor and of
+the par of \tgt\ types (Definition~\ref{def:tensors}).
+
+\begin{proposition}[Tensor and par of closed predicates]\label{prop:lattice}
+Let $U$, $U_i$, $V$ and $W$ be closed predicates on the points of $R$,
+$R$, $S$ and $Q$.
+\begin{enumerate}
+\item \emph{Stability.} For all predicates $E$ on the points of $R$ and
+  $F$ on those of $S$, $\pol(E + F) = \pol(\cl(E) + F) = \pol(E +
+  \cl(F))$.
+\item $(U \tp V) \tp W = U \tp (V \tp W) = \cl(U + V + W)$ and $U \tp V =
+  V \tp U$. On the points of $I$, the closed predicate $\pol(\foc) =
+  \cl\eqto{\zs}$ is a unit: $U \tp \pol(\foc) = U$.
+\item $\tp$ preserves all joins in each argument, the empty join included:
+  $(\bigvee_i U_i) \tp V = \bigvee_i (U_i \tp V)$. Likewise $\tm$
+  preserves all meets in each argument. Both are monotone.
+\item $\pol(U \tp V) = \pol(U) \tm \pol(V)$ and $\pol(U \tm V) = \pol(U)
+  \tp \pol(V)$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Stability is transfer (T$'$) along the morphisms $u \otimes
+\mathrm{id}_S \colon S \to R \otimes S$, which send a point $v$ to $u +
+v$; the rest follows from it and Lemma~\ref{lem:polars}
+(Appendix~\ref{app:lattice}).
+
+% ---------------------------------------------------------------------------
+\subsection{Absorbed and fatal scalars}\label{observation:scalar-layer}
+% ---------------------------------------------------------------------------
+
+Is $\false$ closed? Is the join of two closed predicates their ``or''? The
+answers depend on the focus. What do they depend on? A scalar added to a
+point is added to each of its outcomes: by
+Lemma~\ref{interfaces:action},
+\begin{leftdisplay}
+x \circ (u + c) = x \circ u + c \qquad \text{for every scalar } c.
+\end{leftdisplay}
+At $\Ffin$, adding $\emptyconf$ to an accepted outcome leaves it
+accepted, and adding $\infty \cdot \emptyconf$ to any outcome makes it
+rejected. At $\Fone$, adding a scalar other than $\zs$ to an accepted
+outcome makes it rejected, as the augmentation grows. A focus is known, for
+the questions above, by what it does with a scalar added to an outcome.
+
+\begin{definition}[Absorbed scalars]\label{def:absorbed}
+Fix a focus $\foc$. A scalar $c$ is \emph{absorbed} by $\foc$ when adding
+it to an accepted scalar gives an accepted scalar:
+\begin{leftdisplay}
+\operatorname{Stab}(\foc)(c) := (s : \Sc) \to \foc(s) \to \foc(s + c).
+\end{leftdisplay}
+The focus is \emph{absorbing} when it absorbs some scalar other than
+$\zs$.
+\end{definition}
+
+Absorbed scalars keep every closed predicate: if $U$ is closed, $U(u)$
+and $c$ is absorbed, then $U(u + c)$, as every test $x$ with
+$\pol(U)(x)$ meets $u + c$ in $x \circ u + c$. On $I$ they are the polar
+of $\foc$ and the closure of $\zs$
+(Proposition~\ref{observation:units}(1)), the unit of the tensor of
+closed predicates (Proposition~\ref{prop:lattice}(2)).
+
+\begin{definition}[Fatal scalars]\label{def:fatal}
+Fix a focus $\foc$. A scalar $w$ is \emph{fatal} for $\foc$ when $\foc$
+rejects every $w + t$, for $t$ a scalar. The focus satisfies the condition
+\emph{\textup{(U0)}} when no scalar $t$ has $\foc(t + s)$ for every
+scalar $s$.
+\end{definition}
+
+On $I$, a scalar $w$ is fatal when no test passes the point $w$,
+$\pol\eqto{w} = \false$, and (U0) says that no point passes every test,
+$\pol(\true) = \false$. In $\Prog$ the sums $w + t$ are the scalars $s$
+with $s(E) \ge w(E)$ at every configuration $E$ (take $t := s - w$, with
+$\infty - a := \infty$, and $t(E) := 0$ where $w(E) = \infty$); so $w$ is
+fatal when $\foc$ rejects every scalar above it. All the sums $w + t$
+count, not only $w + \dots + w$: the focus $\eqto{s_\infty}$ rejects
+every $n \emptyconf$, but no scalar is fatal for it, as $w + s_\infty =
+s_\infty$.
+
+The next proposition holds in any commutative monoid $(M, +, 0)$ with a
+predicate $\foc$ on $M$, for which Definitions~\ref{def:absorbed}
+and~\ref{def:fatal} read as they do in $\Prog$.
+
+\begin{proposition}[Fatal scalars]\label{prop:fatal}
+Let $(M, +, 0)$ be a commutative monoid and $\foc$ a predicate on $M$.
+\begin{enumerate}
+\item The absorbed elements form a submonoid of $M$, and the fatal
+  elements an ideal: $w + c$ is fatal for every $c$ when $w$ is.
+\item If some element is fatal, then \textup{(U0)} holds.
+\item The converse fails: \textup{(U0)} holds and no element is fatal for
+  $M = \mathbb{Z}/2$ with $\foc = \eqto{0}$, and for $M = (\mathbb{N},
+  +)$, in which $a + b = 0$ only if $a = b = 0$, with $\foc$ satisfied by
+  the even numbers.
+\item If $M$ has an \emph{absorbing element} $z$, with $z + s = z$ for
+  every $s$, then these are equivalent: $\foc$ rejects $z$; $z$ is fatal;
+  some element is fatal; \textup{(U0)}.
+\item In $\Prog$, these are equivalent: $\foc$ rejects $s_\infty$;
+  $s_\infty$ is fatal; some scalar is fatal; \textup{(U0)}; no point of
+  $I$ passes every test of $I$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) $0$ is absorbed, and if $c$ and $d$ are absorbed and $\foc(s)$, then
+$\foc(s + c)$ and $\foc(s + c + d)$. If $w$ is fatal, every $(w + c) + t
+= w + (c + t)$ is rejected. (2) Let $w$ be fatal. If some $t$ had $\foc(t
++ s)$ for every $s$, then $\foc(t + w)$; but $t + w = w + t$ is
+rejected. (3) In $\mathbb{Z}/2$, $t + (t + 1) = 1$ is rejected for every
+$t$, and $w + w = 0$ is accepted. In $\mathbb{N}$, one of $t$ and $t + 1$
+is odd, and $w + w$ is even. (4) If $\foc$ rejects $z$, it rejects every
+$z + t = z$, so $z$ is fatal; then some element is fatal, and~(2) gives
+(U0). If $\foc$ accepts $z$, then $t := z$ has $\foc(z + s)$ for every
+$s$, against (U0). (5) $s_\infty$ is an absorbing element
+(Lemma~\ref{interfaces:s-infinity}), so~(4) applies; and a point $t$ of
+$I$ passes every test $s$ exactly when $\foc(t + s)$ for every $s$.
+\end{proof}
+
+On $I$, the absorbed and the accepted scalars are each other's polars, and
+the maps between the units of the types of Section~\ref{sec:types} are
+scalars. For predicates $K$ and $K'$ on the scalars, write $c + K \le
+K'$ when $K'(c + k)$ whenever $K(k)$: the morphism $c \colon I \to I$
+sends $K$ into $K'$.
+
+\begin{proposition}[Absorbed scalars on $I$]\label{observation:units}
+Fix a focus $\foc$.
+\begin{enumerate}
+\item On $I$, $\pol\eqto{\zs} = \foc$, $\pol(\foc) =
+  \operatorname{Stab}(\foc)$ and $\pol(\operatorname{Stab}(\foc)) =
+  \foc$. So $\foc$ and $\operatorname{Stab}(\foc)$ are closed, and
+  $\cl\eqto{\zs} = \operatorname{Stab}(\foc)$.
+\item For $K$ and $K'$ among $\operatorname{Stab}(\foc)$ and $\foc$, the
+  scalars $c$ with $c + K \le K'$ are the absorbed scalars when $K = K'$,
+  the accepted scalars when $K = \operatorname{Stab}(\foc)$ and $K' =
+  \foc$, and the scalars that satisfy $\pol(\foc + \foc)$ when $K = \foc$
+  and $K' = \operatorname{Stab}(\foc)$.
+\item $\zs$ satisfies $\pol(\foc + \foc)$ exactly when $\foc$ is
+  \emph{closed under sums}: $\foc(a + b)$ whenever $\foc(a)$ and
+  $\foc(b)$. And $\operatorname{Stab}(\foc) = \foc$ exactly when $\foc$
+  accepts $\zs$ and is closed under sums.
+\item If $\foc$ is closed under sums, it absorbs every scalar that it
+  accepts. If $\foc$ absorbs no scalar other than $\zs$ and accepts one
+  other than $\zs$, then no scalar satisfies $\pol(\foc + \foc)$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Each item unfolds the definitions on $I$, where $x \circ u = u + x$: for
+instance, $\pol(\foc)(c)$ says that $\foc(s + c)$ for every accepted $s$,
+which is Definition~\ref{def:absorbed}. Item~(4) adds that $\Prog$ is
+zero-sum-free (Appendix~\ref{observation:app-units}).
+
+Section~\ref{sec:types} calls $\unitp = (I, \pol(\foc), \foc) = (I,
+\operatorname{Stab}(\foc), \foc)$ the unit of the \intv\ and \tgt\ types,
+and $\unitm = (I, \foc, \operatorname{Stab}(\foc))$ its dual
+(Definition~\ref{def:tensors}). A map between two of them is a scalar that
+satisfies the condition of~(2) on points, and the same condition on tests
+in the opposite direction, which by~(1) and~(2) says the same. So the
+endomorphisms of $\unitp$ and of $\unitm$ are the absorbed scalars, the
+maps $\unitp \to \unitm$ the accepted scalars, and the maps $\unitm \to
+\unitp$ the scalars that satisfy $\pol(\foc + \foc)$;
+Proposition~\ref{prop:units} draws the consequences for the mix rule. The
+second claim of~(4) needs zero-sum-freeness: in $\mathbb{Z}/2$ with $\foc
+= \eqto{1}$, only $0$ is absorbed and $1$ is accepted, yet $1$ satisfies
+$\pol(\foc + \foc)$.
+
+Which foci absorb some scalar, and which keep every weight bounded?
+
+\begin{definition}[Bounded foci]\label{observation:def-bounded}
+A focus $\foc$ is \emph{bounded} when, for every configuration $E$
+without literals, the weights $t(E)$ of the accepted scalars $t$ have a
+finite bound:
+\begin{leftdisplay}
+M_E(\foc) := \sup \{t(E) : \foc(t)\} < \infty, \qquad \text{with } \sup
+  \emptyset := 0.
+\end{leftdisplay}
+\end{definition}
+
+Besides the five foci, two more serve as witnesses in the third class
+below. They are predicates on the scalars, hence foci:
+\begin{leftdisplay}
+&\foc_+(s) := (s = n \emptyconf \text{ for an integer } n \ge 1) \orp (s
+  = [\nil]),\\
+&\mathcal{F}_{\mathrm{pow}}(s) := (s = 2^n \emptyconf \text{ for an
+  integer } n \ge 0).
+\end{leftdisplay}
+Two predicates on the scalars describe what $\FGoI$ and $\Fset$ absorb:
+\begin{leftdisplay}
+\Gg(s) := \bigl(s(\emptyconf) < \infty\bigr), \qquad \Mm(s) := (\lambda :
+  [0, \infty]) \times (s = \lambda \emptyconf).
+\end{leftdisplay}
+
+\begin{proposition}[Three classes of foci]\label{prop:classes}
+\leavevmode
+\begin{enumerate}
+\item A focus that accepts $s_\infty$ absorbs it. So a focus that is not
+  absorbing rejects $s_\infty$, and satisfies \textup{(U0)}.
+\item No focus that accepts some scalar is both bounded and absorbing; the
+  empty focus $\false$, which accepts none, is both. So the foci that
+  accept some scalar fall into three disjoint classes: the \emph{bounded}
+  foci, the \emph{absorbing} foci, and those that are neither.
+\item The five foci, $\foc_+$ and $\mathcal{F}_{\mathrm{pow}}$ absorb the
+  scalars, and lie in the classes, of Table~\ref{observation:table}.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+focus & it accepts $s$ when & absorbed scalars & class\\
+\midrule
+$\Fe$ & $s = \emptyconf$ & $\eqto{\zs}$ & bounded\\
+$\Fone$ & $\aug(s) = 1$ & $\eqto{\zs}$ & bounded\\
+$\Ffin$ & $\aug(s) < \infty$ & $\Ffin$ & absorbing\\
+$\FGoI$ & $0 < s(\emptyconf) < \infty$ & $\Gg$ & absorbing\\
+$\Fset$ & $s = \lambda \emptyconf$, $\lambda \in (0, \infty]$ & $\Mm$ &
+  absorbing\\
+$\foc_+$ & $s = n \emptyconf$, $n \ge 1$, or $s = [\nil]$ & $\eqto{\zs}$ &
+  neither\\
+$\mathcal{F}_{\mathrm{pow}}$ & $s = 2^n \emptyconf$, $n \ge 0$ &
+  $\eqto{\zs}$ & neither\\
+\bottomrule
+\end{tabular}
+\caption{Seven foci, the scalars that each absorbs, and their classes
+(Proposition~\ref{prop:classes}); $n$ is an integer.}
+\label{observation:table}
+\end{table}
+
+\begin{proof}[Proof of \textup{(1)} and \textup{(2)}]
+(1) If $\foc(s_\infty)$, then every accepted $s$ gives $\foc(s +
+s_\infty)$, as $s + s_\infty = s_\infty$; and $s_\infty \ne \zs$. The
+second claim then follows by Proposition~\ref{prop:fatal}(5). (2) Let
+$\foc$ accept $s$ and absorb $c \ne \zs$, and let $E$ be a configuration
+with $c(E) > 0$. Then $\foc(s + nc)$ for every integer $n \ge 1$, so
+$M_E(\foc) \ge s(E) + n \, c(E)$ for every $n$, and $M_E(\foc) = \infty$.
+The empty focus absorbs every scalar, and $M_E(\false) = 0$.
+\end{proof}
+
+The table is checked in Appendix~\ref{observation:app-classes}.
+
+When do two scalars behave alike under a focus? On every interface, call
+two points $u$ and $u'$ \emph{observationally equivalent}, $u \sim u'$,
+when they pass the same tests: $\pol\eqto{u} = \pol\eqto{u'}$, or
+equivalently $\cl\eqto{u} = \cl\eqto{u'}$, by
+Lemma~\ref{lem:polars}(2) and~(4).
+
+\begin{proposition}[Observational equivalence of scalars]\label{prop:congruence}
+Fix a focus $\foc$.
+\begin{enumerate}
+\item Morphisms keep observational equivalence: if $u \sim u'$, then $f
+  \circ u \sim f \circ u'$.
+\item On $I$, $u \sim u'$ exactly when $\foc(u + t)$ and $\foc(u' + t)$
+  agree for every scalar $t$. So $\sim$ is the \emph{syntactic
+  congruence} of $\foc$ in $(\Sc, +)$: the largest equivalence relation on
+  the scalars that adding a scalar keeps and of which $\foc$ is a union of
+  classes.
+\item The fatal scalars, if there are any, form one class. It is the
+  class whose closure is $\true$, and it absorbs every class: $w + c \sim
+  w$ for every scalar $c$ and fatal $w$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) A test $y$ passes $f \circ u$ exactly when $y \circ f$ passes $u$
+(Lemma~\ref{lem:transfer}). (2) On $I$, $x \circ u = u + x$. Adding a
+scalar $c$ is the morphism $c \colon I \to I$, so it keeps $\sim$,
+by~(1); and $\foc$ is a union of classes, as $\foc(u) = \foc(u + \zs)$.
+If another equivalence relation $\approx$ has both properties and $u
+\approx u'$, then $u + t \approx u' + t$, so $\foc(u + t)$ and $\foc(u' +
+t)$ agree for every $t$, and $u \sim u'$. (3) A scalar $w$ is fatal
+exactly when $\pol\eqto{w} = \false$, that is, when $\cl\eqto{w} =
+\pol(\false) = \true$; so the fatal scalars form one class. If $w$ is
+fatal, so is $w + c$ (Proposition~\ref{prop:fatal}(1)), and $w + c \sim
+w$.
+\end{proof}
+
+On $I$, then, a scalar is known by its class, and the closed predicates
+are made of classes. At the five foci they can all be listed.
+
+\begin{proposition}[Closed predicates at the five foci]\label{prop:closed-scalars}
+\leavevmode
+\begin{enumerate}
+\item For every focus $\foc$, these are equivalent: $\foc$ rejects
+  $s_\infty$; $\false$ is a closed predicate on the points of some
+  interface; $\false$ is closed on the points, and on the tests, of every
+  interface. Then $\false$ is the bottom of $C(R)$, and $\pol(\true) =
+  \false$. The five foci reject $s_\infty$.
+\item The points and the tests of $I$ are the scalars, and $x \circ u = u
+  + x$; so the closed predicates on the points of $I$ and on its tests are
+  the same. At the five foci, the classes of observational equivalence
+  and their polars, and the closed predicates on $I$, are those of
+  Table~\ref{observation:table-closed}, where $L_\lambda(s) :=
+  \bigl(\aug(s) = \lambda\bigr)$; besides these classes, each focus has
+  the fatal class, with the polar $\false$. The closed predicates are
+  $\true$ and the meets of the polars of the classes.
+\item At every focus that rejects $\zs$ and absorbs no scalar other than
+  $\zs$, such as $\Fe$, $\Fone$, $\foc_+$ and
+  $\mathcal{F}_{\mathrm{pow}}$, the closed predicates $\eqto{\zs}$ and
+  $\foc$ on $I$ have the join $\true$, and ``$\eqto{\zs} \orp \foc$'' is
+  not closed.
+\item At $\Ffin$, $\FGoI$ and $\Fset$, the closed predicates on $I$ form a
+  finite chain, so ``$U_i$ for some $i$'' is closed for every family of
+  closed predicates $U_i$ on $I$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+focus & class & its polar & closed predicates on $I$\\
+\midrule
+$\Fe$ & $\eqto{\lambda \emptyconf}$ & $\eqto{(1 - \lambda) \emptyconf}$ &
+  $\false$, $\true$, $\eqto{\lambda \emptyconf}$\\
+$\Fone$ & $L_\lambda$ & $L_{1 - \lambda}$ & $\false$, $\true$,
+  $L_\lambda$\\
+$\Ffin$ & $\Ffin$ & $\Ffin$ & $\false < \Ffin < \true$\\
+$\FGoI$ & $s(\emptyconf) = 0$ & $\FGoI$ & $\false < \FGoI < \Gg <
+  \true$\\
+& $\FGoI$ & $\Gg$ & \\
+$\Fset$ & $\eqto{\zs}$ & $\Fset$ & $\false < \Fset < \Mm < \true$\\
+& $\Fset$ & $\Mm$ & \\
+\bottomrule
+\end{tabular}
+\caption{The classes of scalars other than the fatal class, their polars,
+and the closed predicates on $I$, at the five foci
+(Proposition~\ref{prop:closed-scalars}(2)); $\lambda$ ranges over $[0,
+1]$. At $\Fone$, $L_0 = \eqto{\zs}$ and $L_1 = \Fone$.}
+\label{observation:table-closed}
+\end{table}
+
+The proof (Appendix~\ref{app:closed-scalars}) computes the polars of
+single scalars. For~(1), the point $s_\infty$ of any interface meets
+every test $x$ in $\lfree(x) + s_\infty = s_\infty$, and a point $u$
+meets every scalar test $s$ in $\lfree(u) + s$
+(Lemma~\ref{interfaces:lem-scalars}); so some point passes every test
+exactly when (U0) fails. For~(3), the polar of ``$\eqto{\zs} \orp
+\foc$'' is $\foc \wedge \eqto{\zs} = \false$, and some scalar is neither
+$\zs$ nor accepted because $\Prog$ is zero-sum-free and nontrivial. In
+other monoids this needs a hypothesis: in $\mathbb{Z}/2$ with $\foc =
+\eqto{1}$, only $0$ is absorbed and $\foc$ rejects $0$, but ``$\eqto{0}
+\orp \foc$'' is $\true$, which is closed.
+
+So a focus is read, for the questions of this section, off the scalars:
+which it accepts, which it absorbs, and which are fatal. A point is known up
+to the tests it passes, and on $I$ the closed predicates are made of the
+classes of scalars. The next section puts a predicate on points and one on
+tests together into a type.
