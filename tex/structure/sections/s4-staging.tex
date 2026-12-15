@@ -1032,53 +1032,38 @@ in $A$, is not in it. The labels of $X$ are obligations of $X$, by the
 representation invariant.
 \end{proof}
 
-\begin{corollary}[Survivors never link]\label{cor:survivors}
-Let $X$ and $W$ be programmes, with $W$ free of $A$.
-\begin{enumerate}
-\item Every label of $X_A + W$ whose symbol is in $A$ is the label of a
-  survivor on $A$ of an object of $X_A$.
-\item No two labels of $X_A + W$ whose symbol is in $A$ are complementary.
-  So no interaction over $X_A + W$ that is admissible on a set of symbols
-  has a link on $A$.
-\item No label of $X_A + W$ whose symbol is in $A$ is required relative to
-  $\ob(X_A + W) = \ob(X) \cup \ob(W)$.
-\item Hence, for every set of symbols $B$,
-  \begin{leftdisplay}
-  \Int_B(X_A + W) &= \Int_{A \cup B}(X_A + W),
-  \end{leftdisplay}
-  with the same objects and the same isomorphisms.
-\end{enumerate}
-\end{corollary}
+So survivors never link. Let $X$ and $W$ be programmes, with $W$ free of
+$A$. Every label of $X_A + W$ on $A$ is the label of a survivor on $A$ of
+an object of $X_A$: no label of $W$ is a literal on $A$, and the positions
+of the residual of an interaction are its unlinked occurrences. No two of
+these labels are complementary: a label complementary to the label $\ell$
+of a survivor has the symbol of $\ell$, so it is again a label of $X_A$,
+hence of $X$ (Proposition~\ref{prop:execution-programme}), which
+Lemma~\ref{lem:inert} excludes. As a link of an admissible interaction
+joins complementary labels, no interaction over $X_A + W$ that is
+admissible on a set of symbols has a link on $A$. And none of these labels is required relative to
+$\ob(X_A + W) = \ob(X) \cup \ob(W)$: an obligation complementary to $\ell$
+is a literal on $A$, none is in $\ob(W)$, and Lemma~\ref{lem:inert}
+excludes $\ob(X)$. Hence, for every set of symbols $B$, an interaction over
+$X_A + W$ is admissible on $A \cup B$ exactly when it is admissible on $B$,
+it has the same required occurrences on both, and connectedness,
+solvability and isomorphisms do not depend on the set of symbols:
+\begin{leftdisplay}
+\Int_B(X_A + W) &= \Int_{A \cup B}(X_A + W),
+\end{leftdisplay}
+with the same objects and the same isomorphisms. For programmes whose
+clauses carry no groups, Lean checks these statements
+(Appendix~\ref{app:mechanisation}).
 % status: partly Lean: for programmes whose clauses carry no groups,
 % EnrichedObject.labelsUnlinkable_hide, EnrichedObject.LabelsUnlinkable.union,
 % EnrichedObject.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at
-% main 8438f77d; by hand: the general case, proof in the paper
+% main 8438f77d; by hand: the general case, in the paragraph above
 
-\begin{proof}
-(1) Since $W$ is free of $A$, no label of $W$ is a literal on $A$. The
-labels of $X_A$ are those of the residuals $\res(\delta)$ of its objects
-$\delta$, and the positions of $\res(\delta)$ are the unlinked occurrences
-of $\delta$. (2) Let $\ell$ be the label of a survivor of
-$\delta \in \Int_A(X)$, and $\ell'$ a label complementary to it. Then
-$\ell'$ has the symbol of $\ell$, which is in $A$, so by (1) it is a label
-of $X_A$, hence a label of $X$
-(Proposition~\ref{prop:execution-programme}), which
-Lemma~\ref{lem:inert} excludes. A link of an admissible interaction joins
-complementary labels, so none is on $A$. (3) An obligation complementary to
-$\ell$ is a literal with its symbol in $A$. None is in $\ob(W)$, and
-Lemma~\ref{lem:inert} excludes $\ob(X)$. (4) By (2), an interaction is
-admissible on $A \cup B$ exactly when it is admissible on $B$. By (3), an
-occurrence whose label has its symbol in $A$ is never required, so the
-required occurrences on $A \cup B$ and on $B$ are the same. Connectedness,
-solvability and isomorphisms do not depend on the set of symbols.
-\end{proof}
-
-For programmes whose clauses carry no groups, Lean checks the corollary
-(Appendix~\ref{app:mechanisation}). So the residuals of an execution on $A$
-cannot link with each other on $A$, and a context free of $A$ can neither
-link them on $A$ nor require them: a second execution is blind to $A$. The survivors stay in the
-residuals; execution does not eliminate $A$. In the first stage, a context
-that cannot link on $A$ stays aside.
+So the residuals of an execution on $A$ cannot link with each other on $A$,
+and a context free of $A$ can neither link them on $A$ nor require them: a
+second execution is blind to $A$. The survivors stay in the residuals;
+execution does not eliminate $A$. In the first stage, a context that cannot
+link on $A$ stays aside.
 
 \begin{corollary}[Sums]\label{cor:sums}
 Let $\sel = (\selm, \selq)$ be a selection of a contraction system that
@@ -2203,7 +2188,7 @@ Which of the assumptions do these results need, and can any of them be
 dropped? Table~\ref{staging:tab:uses} lists the axioms that each proof
 uses.
 
-\begin{table}[tbp]
+\begin{table}[htbp]
 \centering
 \begin{tabularx}{\textwidth}{@{}Xl@{}}
 \toprule
