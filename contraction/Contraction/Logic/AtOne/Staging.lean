@@ -40,6 +40,9 @@ configurations.
   every literal, so by (X1), the reading above and the hiding on configurations, `(σ_R + τ)` and
   `(σ + τ)` execute alike on `R ∪ S`; and `σ_R + τ` has no literal on `R`, so its execution on
   `R ∪ S` is that on `S`.
+* **The condition is needed** (`Series.staging_iff`): staging holds for every `σ` and `S`
+  exactly when `τ` has no literal on `R`. At `σ = 0` and `S = ∅` it reads `0_R + τ = τ_R`, and
+  `τ_R` has no literal on `R` (`Series.execution_noLiteralOn`).
 
 Core declarations used: `EnrichedObject.single`, `EnrichedObject.eq_of_reaches`,
 `EnrichedObject.eq_of_isomorphic_single`, `EnrichedObject.residual_single_variant`,
@@ -461,6 +464,19 @@ theorem execution_staging (σ τ : Series Symbol) {R S : Set Symbol} (hτ : τ.N
   funext D
   rw [execution_valuesProgramme hH, execution_valuesProgramme hU]
   exact tsum_resolvent_union_hide hAB (clauseObject_avoids hτ) σ τ.clauseProgramme.weight D
+
+/-- **Staging needs its condition** (Paper III at 964c2c6a, Lemma 2.6 (LOG-006), rule (X2)):
+`(σ_R + τ)_S = (σ + τ)_{R ∪ S}` holds for every `σ` and `S` exactly when `τ` has no literal
+on `R`. Already `σ = 0` and `S = ∅` force the condition, since `σ_R` has no literal on `R`. -/
+theorem staging_iff (τ : Series Symbol) (R : Set Symbol) :
+    (∀ (σ : Series Symbol) (S : Set Symbol),
+      (σ.execution R + τ).execution S = (σ + τ).execution (R ∪ S)) ↔ τ.NoLiteralOn R := by
+  refine ⟨fun h E hE => ?_, fun hτ σ S => execution_staging σ τ hτ⟩
+  have h0 := h 0 ∅
+  rw [execution_empty, zero_add, Set.union_empty] at h0
+  refine τ.execution_noLiteralOn R E ?_
+  rw [← h0]
+  exact fun h' => hE (add_eq_zero.1 h').2
 
 end Series
 
