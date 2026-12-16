@@ -90,12 +90,12 @@ theorem trace_groundPaths [Fintype ι] {k : Type*} [CommSemiring k]
 
 /-- Weighted mass of the solvable indexed tuples, counted once per
 word, not once per bounded ground-state realization. -/
-noncomputable def tupleMass [Fintype ι] (R : ι → Term Symbol × Term Symbol)
-    (weight : ι → ℝ) (n : Nat) : ℝ := by
+noncomputable def tupleMass [Fintype ι] {K : Type*} [CommSemiring K]
+    (R : ι → Term Symbol × Term Symbol) (weight : ι → K) (n : Nat) : K := by
   classical
   exact ∑ w : Fin (n + 1) → ι,
     (if ∃ σ, TranscendentalSyntax.CyclicWord.LocalSolves R (List.ofFn w) σ
-      then 1 else 0 : ℝ) * ∏ j, weight (w j)
+      then 1 else 0 : K) * ∏ j, weight (w j)
 
 /-- The uniform bounded-multiplicity estimate transfers to the
 weighted trace at each positive length. No spectral assertion is used. -/
@@ -141,9 +141,9 @@ theorem tupleMass_trace_bounds [Fintype ι]
 open scoped Classical in
 /-- The tuple mass is exactly the existing accepted rooted-list mass.
 No ground state assignments or substitution witnesses are counted. -/
-theorem tupleMass_eq_wordSum [Fintype ι]
+theorem tupleMass_eq_wordSum [Fintype ι] {K : Type*} [CommSemiring K]
     (p : Symbol) (R : ι → Term Symbol × Term Symbol)
-    (A : Symbol → Prop) (hp : A p) (weight : ι → ℝ) (n : Nat) :
+    (A : Symbol → Prop) (hp : A p) (weight : ι → K) (n : Nat) :
     tupleMass R weight n =
       ∑ w ∈ wordsOfLength (TranscendentalSyntax.CyclicWord.programme p R) A (n + 1),
         (w.val.map weight).prod := by

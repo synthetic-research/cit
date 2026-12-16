@@ -33,6 +33,7 @@ import TranscendentalSyntax.Interactions.Transfer
 import TranscendentalSyntax.Interactions.VariableArguments
 import TranscendentalSyntax.Execution.Completion
 import TranscendentalSyntax.Execution.CyclicWord
+import TranscendentalSyntax.Execution.CounterCyclicWord
 import TranscendentalSyntax.Execution.CyclicWordTruncation
 import TranscendentalSyntax.Execution.CyclicWordStates
 import TranscendentalSyntax.Execution.Execution
