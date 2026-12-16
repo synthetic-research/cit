@@ -141,6 +141,9 @@ lower bound developed in [research issue #660](https://github.com/synthetic-rese
 | `Contraction/Logic/AtOne/Completeness.lean` | Paper III's completeness as execution relative to every literal: an enriched object whose obligations meet every literal on `A` executes as its values under closure (`accepted_iff`, `executionEquiv`); the closed embedding of a programme. |
 | `Contraction/Logic/AtOne/Series.lean` | Paper III's series at 1 and their execution in `[0, ∞]`: configurations as the core's variant classes, heads, programmes with any indices and weights, presentation, the execution `σ_R` as a sum over classes of their weights divided by their numbers of automorphisms. |
 | `Contraction/Logic/AtOne/Presentation.lean` | Rule (X1) at 1 (Paper III, Lemma 2.6): every programme that presents `σ`, with any indices and weights in `[0, ∞]`, executes to `σ_R`; variants keep automorphism counts, and merging indices is an orbit count over colourings. |
+| `Contraction/Logic/AtOne/Support.lean` | The support of an execution at 1 (Paper III, Theorem 2.8, proof): `σ_R` has no literal on `R`, and its literals are literals of `σ` with their signs and symbols. |
+| `Contraction/Logic/AtOne/Staging.lean` | Rule (X2) at 1 (Paper III, Lemma 2.6): `σ_∅ = σ`, and `(σ_R + τ)_S = (σ + τ)_{R ∪ S}` when `τ` has no literal on `R`, from the first paper's weighted hiding adequacy read on configurations. |
+| `Contraction/Logic/AtOne/Parts.lean` | Rule (X3) at 1 (Paper III, Lemma 2.6) without its condition `R ∩ S = ∅`, and inert parts: `(τ + α)_S = τ_S + α` when `α` has no literal on `S`. |
 
 The scanner lower bound is 2^D for the left-hole presentation rank of any
 observationally equivalent finite flat presentation under the explicit fresh

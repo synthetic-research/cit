@@ -138,28 +138,29 @@ namespace Programme
 
 variable {Symbol : Type v} [DecidableEq Symbol] {I : Type u}
 
-/-- A bijection of classes that keeps residuals and weights keeps the execution. -/
+/-- A bijection of classes that keeps residuals and weights keeps the execution. The two
+executions may be on different sets of symbols. -/
 theorem execution_eq_of_equiv {J : Type u'} {P : Programme Symbol I} {Q : Programme Symbol J}
-    (R : Set Symbol)
-    (f : Execution P.clause (· ∈ R) .closed ≃ Execution Q.clause (· ∈ R) .closed)
-    (hres : ∀ κ, Q.residual R (f κ) = P.residual R κ)
-    (hwt : ∀ κ, Q.classWeight R (f κ) = P.classWeight R κ) :
-    P.execution R = Q.execution R := by
+    {R R' : Set Symbol}
+    (f : Execution P.clause (· ∈ R) .closed ≃ Execution Q.clause (· ∈ R') .closed)
+    (hres : ∀ κ, Q.residual R' (f κ) = P.residual R κ)
+    (hwt : ∀ κ, Q.classWeight R' (f κ) = P.classWeight R κ) :
+    P.execution R = Q.execution R' := by
   funext D
   rw [execution_apply, execution_apply]
-  let f' := f.subtypeEquiv (p := fun κ => P.residual R κ = D) (q := fun κ => Q.residual R κ = D)
-    fun κ => by rw [hres]
+  let f' := f.subtypeEquiv (p := fun κ => P.residual R κ = D)
+    (q := fun κ => Q.residual R' κ = D) fun κ => by rw [hres]
   calc ∑' κ : {κ // P.residual R κ = D}, P.classWeight R κ
-      = ∑' κ : {κ // P.residual R κ = D}, Q.classWeight R (f' κ) :=
+      = ∑' κ : {κ // P.residual R κ = D}, Q.classWeight R' (f' κ) :=
         tsum_congr fun κ => (hwt κ.1).symm
-    _ = _ := f'.tsum_eq (fun κ' : {κ' // Q.residual R κ' = D} => Q.classWeight R κ'.1)
+    _ = _ := f'.tsum_eq (fun κ' : {κ' // Q.residual R' κ' = D} => Q.classWeight R' κ'.1)
 
 /-- **Lists of one configuration execute alike.** Replacing each list of a programme by a variant
 of it, with the same weights, does not change the execution. -/
 theorem execution_eq_of_variant {P Q : Programme Symbol I}
     (hv : ∀ i, Clause.Variant (P.clause i) (Q.clause i)) (hw : P.weight = Q.weight)
     (R : Set Symbol) : P.execution R = Q.execution R := by
-  refine execution_eq_of_equiv R (Equiv.ofBijective _
+  refine execution_eq_of_equiv (Equiv.ofBijective _
     ⟨(Execution.Correspondence.ofVariant hv (· ∈ R) .closed).execution_injective,
       (Execution.Correspondence.ofVariant hv (· ∈ R) .closed).execution_surjective⟩)
     (fun κ => ?_) (fun κ => ?_)
