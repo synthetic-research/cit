@@ -2,7 +2,7 @@
 
 **Status: the inventory of current usage, 2026-12-16. Not a naming baseline.** Nothing has been renamed.
 - **What it records.** The words the four papers and the Lean library use now, region by region (Section 2); the words with several senses (Section 3); the census counts (Section 8); and the findings made on the way (Section 9).
-- **What it no longer does.** It began as a proposal of the series' names. On 2026-12-16 the owner said "go" to a stricter method instead: a small core of words, each defined from lists and substitution, tested by restating the principal results of the four papers in those words. That note is `docs/essential-vocabulary.md`, in preparation on this branch; it replaces this file as the naming proposal.
+- **What it no longer does.** It began as a proposal of the series' names. On 2026-12-16 the owner said "go" to a stricter method instead: a small core of words, each defined from lists and substitution, tested by restating the principal results of the four papers in those words. That note is `docs/essential-vocabulary.md`; it replaces this file as the naming proposal.
 - **The seven choices of Section 6** are no longer asked. The essential vocabulary answers them by its four questions.
 - **Sections 1, 4, 5 and 7** record the earlier proposal's method and recommendations. They are kept as a record, not as recommendations.
 - **Starting point.** The inventory starts from the notions of the theory map (`docs/theory-map.md`). The owner accepted the map's Sections 2, 3 and 6 as the provisional baseline on 2026-12-16.
