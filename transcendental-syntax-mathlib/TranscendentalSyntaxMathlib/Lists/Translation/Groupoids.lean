@@ -418,7 +418,7 @@ abbrev SequenceInteraction : Type v :=
     (LinksMatch P.clause (· ∈ A))
 
 /-- The core's side is a groupoid: a full subcategory of a groupoid. -/
-instance : IsGroupoid (SequenceInteraction P A) :=
+instance SequenceInteraction.isGroupoid : IsGroupoid (SequenceInteraction P A) :=
   isGroupoid_of_reflects_iso (ObjectProperty.ι _)
 
 namespace Interaction
@@ -440,17 +440,19 @@ noncomputable def ofSequenceFullyFaithful : (ofSequenceFunctor P A).FullyFaithfu
   preimage_map {X Y} f :=
     ObjectProperty.hom_ext _ ((isoEquiv X.property Y.property).symm_apply_apply f.hom)
 
-instance : (ofSequenceFunctor P A).Full := (ofSequenceFullyFaithful P A).full
+instance ofSequenceFunctor_full : (ofSequenceFunctor P A).Full :=
+  (ofSequenceFullyFaithful P A).full
 
-instance : (ofSequenceFunctor P A).Faithful := (ofSequenceFullyFaithful P A).faithful
+instance ofSequenceFunctor_faithful : (ofSequenceFunctor P A).Faithful :=
+  (ofSequenceFullyFaithful P A).faithful
 
 /-- **The translation is essentially surjective**, by the bridge's `isoOfSequence`. -/
-instance : (ofSequenceFunctor P A).EssSurj where
+instance ofSequenceFunctor_essSurj : (ofSequenceFunctor P A).EssSurj where
   mem_essImage Γ := ⟨⟨toSequence Γ, linksMatch_toSequence Γ⟩,
     ⟨(Groupoid.isoEquivHom _ _).symm (isoOfSequence Γ).symm⟩⟩
 
 /-- **The translation is an equivalence of groupoids.** -/
-instance : (ofSequenceFunctor P A).IsEquivalence where
+instance ofSequenceFunctor_isEquivalence : (ofSequenceFunctor P A).IsEquivalence where
 
 /-- **The inverse functor**: `toSequence` on objects, `isoEquivToSequence` on morphisms. -/
 @[simps]
@@ -557,7 +559,7 @@ def acceptedOn : ObjectProperty (Contraction.Interaction P A) :=
 def sequenceAcceptedOn : ObjectProperty (SequenceInteraction P A) :=
   fun X => X.obj.Accepted P.clause (· ∈ A) .closed
 
-instance : (acceptedOn P A).IsClosedUnderIsomorphisms where
+instance acceptedOn_isClosedUnderIsomorphisms : (acceptedOn P A).IsClosedUnderIsomorphisms where
   of_iso e hΓ := ⟨(Contraction.Interaction.Iso.connected_iff e.hom).2 hΓ.1,
     (Contraction.Interaction.Iso.solvable_iff e.hom).2 hΓ.2.1,
     (Contraction.Interaction.Iso.closed_iff e.hom).2 hΓ.2.2⟩
