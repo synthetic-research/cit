@@ -50,3 +50,5 @@ import Contraction.Logic.AtOne.Presentation
 import Contraction.Logic.AtOne.Support
 import Contraction.Logic.AtOne.Staging
 import Contraction.Logic.AtOne.Parts
+import Contraction.Logic.AtOne.Relabelling
+import Contraction.Logic.AtOne.Scalars

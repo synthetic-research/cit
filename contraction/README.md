@@ -144,6 +144,8 @@ lower bound developed in [research issue #660](https://github.com/synthetic-rese
 | `Contraction/Logic/AtOne/Support.lean` | The support of an execution at 1 (Paper III, Theorem 2.8, proof): `σ_R` has no literal on `R`, and its literals are literals of `σ` with their signs and symbols. |
 | `Contraction/Logic/AtOne/Staging.lean` | Rule (X2) at 1 (Paper III, Lemma 2.6): `σ_∅ = σ`, and `(σ_R + τ)_S = (σ + τ)_{R ∪ S}` when `τ` has no literal on `R`, from the first paper's weighted hiding adequacy read on configurations. |
 | `Contraction/Logic/AtOne/Parts.lean` | Rule (X3) at 1 (Paper III, Lemma 2.6) without its condition `R ∩ S = ∅`, and inert parts: `(τ + α)_S = τ_S + α` when `α` has no literal on `S`. |
+| `Contraction/Logic/AtOne/Relabelling.lean` | Relabelling at 1 (Paper III, after Lemma 2.6): a bijection of the symbols, acting on the heads of literals only, keeps links, equations and acceptance, so `(ρσ)_{ρ(R)} = ρ(σ_R)`. |
+| `Contraction/Logic/AtOne/Scalars.lean` | Paper III's scalars at 1 (Lemma 2.13, items 1 to 4): a zero-sum-free nontrivial monoid, the absorbing scalar `s_∞`, scalars passing through composition, and the vacuum: a series on an interface executes to its literal-free part. |
 
 The scanner lower bound is 2^D for the left-hole presentation rank of any
 observationally equivalent finite flat presentation under the explicit fresh
