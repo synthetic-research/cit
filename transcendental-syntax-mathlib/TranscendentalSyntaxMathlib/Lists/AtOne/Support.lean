@@ -86,7 +86,7 @@ theorem residual_free (R : Set Symbol) (κ : Execution P.clause (· ∈ R) .clos
 theorem execution_noLiteralOn (R : Set Symbol) : (P.execution R).NoLiteralOn R := by
   intro D hD
   by_contra hfree
-  refine hD (ENNReal.tsum_eq_zero.2 fun κ => absurd ?_ hfree)
+  refine hD (tsum_eq_zero_iff.2 fun κ => absurd ?_ hfree)
   rw [← κ.2]
   exact P.residual_free R κ.1
 
@@ -115,7 +115,7 @@ theorem heads_execution {R : Set Symbol} {D : Configuration Symbol}
     (hD : P.execution R D ≠ 0) {p : Sign × Symbol} (hp : p ∈ D.heads) :
     ∃ i, P.weight i ≠ 0 ∧ p ∈ listHeads (P.clause i) := by
   by_contra hno
-  refine hD (ENNReal.tsum_eq_zero.2 fun κ => ?_)
+  refine hD (tsum_eq_zero_iff.2 fun κ => ?_)
   by_contra hκ
   have hp' : p ∈ listHeads (Execution.resolvent P.clause (· ∈ R) .closed κ.1) := by
     have := κ.2

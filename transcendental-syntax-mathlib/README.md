@@ -8,8 +8,8 @@ branch `paper/contraction`, by statement number.
 
 - **A separate package.** The library `TranscendentalSyntaxMathlib`, whose declarations are in
   the namespace `Contraction`, lives in its own Lake package, `transcendental-syntax-mathlib`, in
-  this directory, with its own `lakefile.toml`, `lean-toolchain` (the core's, Lean v4.35.0) and
-  `lake-manifest.json`. It requires Mathlib at the tag `v4.35.0` and the core package
+  this directory, with its own `lakefile.toml`, `lean-toolchain` (the core's, Lean v4.37.0) and
+  `lake-manifest.json`. It requires Mathlib at the tag `v4.37.0` and the core package
   `transcendental-syntax` by path (`..`). The core library stays free of dependencies: the root
   `lakefile.toml` does not require Mathlib.
 - **The core's syntax.** Terms, literals, items, lists of items, substitutions, the certified

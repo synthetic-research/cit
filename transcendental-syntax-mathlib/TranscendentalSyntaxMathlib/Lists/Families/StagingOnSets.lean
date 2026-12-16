@@ -97,12 +97,12 @@ theorem coeff_coeff_weightedExecution [Field k] [CharZero k] (d : ℕ) (C : Conf
         if q.out.residual = C then q.out.weight / (q.out.autCard : k) else 0 := by
   rw [weightedExecution, coeff_mk, finsum_eq_sum_of_support_subset _
     (s := (Labelled.finite_classes (P := P) (A := A) d).toFinset) ?_]
-  · rw [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  · rw [MonoidAlgebra.coeff_sum, sum_apply]
     refine Finset.sum_congr rfl fun q hq => ?_
     rw [Set.Finite.mem_toFinset] at hq
     have hq' : q.out.Connected ∧ q.out.Solvable ∧ q.out.Closed ∧ q.out.degree = d := hq
-    rw [ite_eq_left hq', MonoidAlgebra.coeff_smul, MonoidAlgebra.coeff_single, Finsupp.smul_apply,
-      Finsupp.single_apply]
+    rw [ite_eq_left hq', MonoidAlgebra.coeff_smul, MonoidAlgebra.coeff_single, smul_apply,
+      Finsupp.single_apply, eq_comm (a := C)]
     split_ifs <;> simp
   · intro q hq
     rw [Function.mem_support] at hq

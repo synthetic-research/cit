@@ -1790,12 +1790,12 @@
     {
      "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
-     "line": 263
+     "line": 264
     },
     {
      "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
-     "line": 223
+     "line": 224
     }
    ],
    "proofs": [
@@ -2084,7 +2084,7 @@
     {
      "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
-     "line": 263
+     "line": 264
     }
    ],
    "proofs": [

@@ -252,13 +252,13 @@ theorem valueAtOne_measurement (hP : ∀ i, 0 ≤ P.weight i) (hQ : ∀ j, 0 ≤
       exact hq (ite_eq_right fun h' => h ((hs q).2 h'))
   rw [valueAtOne]
   simp_rw [hcoeff]
-  rw [ENNReal.tsum_comm]
+  rw [tsum_comm]
   refine tsum_congr fun q => ?_
   by_cases hC : q.out.Connected ∧ q.out.Solvable ∧ q.out.Closed
   · rw [tsum_eq_single q.out.degree fun d hd => ite_eq_right fun h => hd h.2.2.2.symm,
       ite_eq_left ⟨hC.1, hC.2.1, hC.2.2, rfl⟩, ite_eq_left hC]
   · rw [ite_eq_right hC]
-    exact ENNReal.tsum_eq_zero.2 fun d => ite_eq_right fun h => hC ⟨h.1, h.2.1, h.2.2.1⟩
+    exact tsum_eq_zero_iff.2 fun d => ite_eq_right fun h => hC ⟨h.1, h.2.1, h.2.2.1⟩
 
 end Family
 

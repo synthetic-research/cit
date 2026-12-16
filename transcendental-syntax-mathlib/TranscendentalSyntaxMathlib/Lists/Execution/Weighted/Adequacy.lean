@@ -43,7 +43,7 @@ hiding the weights `μ(δ_κ)` (`hiddenWeight`).
   (`interactionWeight_staged`).
 * **Item 2** (`weightedExecution_union_hide`): when `W` is free of `A`,
   `⟨X ∖ A + W⟩^μ_B = ⟨X + W⟩^μ_B` at every labelled clause. The sum over `S` is regrouped by the
-  fibres of `q` (in `[0, ∞]`, `ENNReal.tsum_sigma'`); every fibre is nonempty, and lies over the
+  fibres of `q` (in `[0, ∞]`, `tsum_sigma'`); every fibre is nonempty, and lies over the
   residual of its class up to variants
   (`TranscendentalSyntax.EnrichedObject.residual_expansionClass`, Theorem 6.11(1) in the core).
 
@@ -366,7 +366,7 @@ theorem weightedExecution_union_hide (hAB : ∀ s, A s → B s) (hW : W.Avoids A
       weightedExecution (W.union X) (Sum.elim wW wX) B R := by
   rw [weightedExecution_eq_tsum, weightedExecution_eq_tsum,
     ← (Equiv.sigmaFiberEquiv (EnrichedObject.expansionClass X A W B hAB)).tsum_eq,
-    ENNReal.tsum_sigma']
+    tsum_sigma']
   refine tsum_congr fun d => ?_
   simp only [Equiv.sigmaFiberEquiv_apply]
   obtain ⟨c₀, hc₀⟩ := EnrichedObject.expansionClass_surjective hAB hW d
@@ -380,7 +380,7 @@ theorem weightedExecution_union_hide (hAB : ∀ s, A s → B s) (hW : W.Avoids A
     exact h1.symm.trans hd
   · rw [Set.indicator_of_notMem (s := {d | LabelledClause.Variant
       (EnrichedExecution.residual (W.union X) B d) R}) hd]
-    refine ENNReal.tsum_eq_zero.2 fun c => Set.indicator_of_notMem (fun hc => hd ?_) _
+    refine tsum_eq_zero_iff.2 fun c => Set.indicator_of_notMem (fun hc => hd ?_) _
     have h1 := EnrichedObject.residual_expansionClass hAB c.1
     rw [c.2] at h1
     exact h1.trans hc

@@ -345,7 +345,7 @@ theorem clauseProgramme_presents (σ : Series Symbol) : σ.clauseProgramme.Prese
     Configuration.mk (Configuration.out i.1) = E}, σ i.1.1 = σ E
   by_cases hE : σ E = 0
   · rw [hE]
-    refine ENNReal.tsum_eq_zero.2 fun i => ?_
+    refine tsum_eq_zero_iff.2 fun i => ?_
     have : i.1.1 = E := (Configuration.mk_out _).symm.trans i.2
     rw [this, hE]
   · let i₀ : {i : {E : Configuration Symbol // σ E ≠ 0} //

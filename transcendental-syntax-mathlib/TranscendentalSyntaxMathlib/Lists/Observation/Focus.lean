@@ -173,7 +173,7 @@ theorem forward_scalar_false (a b : Symbol) (P : I → GroundProbe.Pair Symbol)
   let F : I → Clause Symbol := fun i => GroundProbe.flowClause a b (P i).1 (P i).2
   change (∑' c : ScalarClass F (fun _ => False),
     groupoidWeight w (scalarRep F _ c)) = 0
-  apply ENNReal.tsum_eq_zero.2
+  apply tsum_eq_zero_iff.2
   intro c
   let δ := scalarRep F (fun _ => False) c
   have ha := EnrichedObject.accepted_embed.mp
@@ -336,7 +336,7 @@ theorem logSeries_strict_below_one {x y : ℝ≥0∞}
   have hf := (QuantitativeCycle.logSeries_finite_iff x).mpr hx
   unfold QuantitativeCycle.logSeries at hf ⊢
   apply ENNReal.tsum_lt_tsum (i := 0) hf.ne
-    (fun n => ENNReal.div_le_div_right (pow_le_pow_left' hxy.le _) _)
+    (fun n => ENNReal.div_le_div_right (pow_le_pow_left hxy.le _) _)
   simpa using hxy
 
 /-- Every positive finite scalar budget has a positive subcritical
@@ -510,7 +510,7 @@ theorem scalar_zero_of_weight_support
       weightedExecution (EnrichedObject.embed F) v A [] = 0 := by
   change (∑' k : ScalarClass F A, groupoidWeight w (scalarRep F A k)) = 0 ↔
     (∑' k : ScalarClass F A, groupoidWeight v (scalarRep F A k)) = 0
-  rw [ENNReal.tsum_eq_zero,ENNReal.tsum_eq_zero]
+  rw [tsum_eq_zero_iff,tsum_eq_zero_iff]
   apply forall_congr'
   intro k
   let δ := scalarRep F A k
@@ -601,10 +601,10 @@ theorem logSeries_zero_iff (x : ℝ≥0∞) :
   unfold QuantitativeCycle.logSeries
   constructor
   · intro h
-    have H := (ENNReal.tsum_eq_zero.mp h) 0
+    have H := (tsum_eq_zero_iff.mp h) 0
     simpa using H
   · rintro rfl
-    apply ENNReal.tsum_eq_zero.mpr
+    apply tsum_eq_zero_iff.mpr
     intro n
     simp
 

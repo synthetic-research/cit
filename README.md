@@ -75,7 +75,7 @@ The readings of the sources in [`docs/`](docs/README.md) link to the archive for
 
 ## Build and check
 
-Install [Lean 4](https://lean-lang.org/) with elan, which selects the toolchain pinned in `lean-toolchain` (Lean v4.35.0). Then, from the repository root, build the library:
+Install [Lean 4](https://lean-lang.org/) with elan, which selects the toolchain pinned in `lean-toolchain` (Lean v4.37.0). Then, from the repository root, build the library:
 
 ```sh
 lake build --wfail

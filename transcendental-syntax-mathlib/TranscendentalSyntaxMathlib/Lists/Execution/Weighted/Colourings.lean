@@ -560,7 +560,7 @@ theorem scalar_weightedExecution_aggregate [DecidableEq Symbol]
       weightedExecution (EnrichedObject.embed Q) (coarseWeight e w) A [] := by
   rw [weightedExecution_eq_tsum,weightedExecution_eq_tsum,
     ← (Equiv.sigmaFiberEquiv (coarseClass e P Q he hs A)).tsum_eq,
-    ENNReal.tsum_sigma']
+    tsum_sigma']
   refine tsum_congr fun d => ?_
   simp only [Equiv.sigmaFiberEquiv_apply]
   by_cases hd : LabelledClause.Variant
@@ -574,7 +574,7 @@ theorem scalar_weightedExecution_aggregate [DecidableEq Symbol]
     exact h.mpr hd
   · rw [Set.indicator_of_notMem (s := {d | LabelledClause.Variant
         (EnrichedExecution.residual (EnrichedObject.embed Q) A d) []}) hd]
-    refine ENNReal.tsum_eq_zero.2 fun c => Set.indicator_of_notMem (fun hc => hd ?_) _
+    refine tsum_eq_zero_iff.2 fun c => Set.indicator_of_notMem (fun hc => hd ?_) _
     have h := coarseClass_scalar_iff e P Q he hs A c.val
     rw [c.property] at h
     exact h.mp hc

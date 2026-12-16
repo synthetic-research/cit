@@ -210,7 +210,7 @@ theorem resolvent_relabel [DecidableEq Symbol] :
   simp only [TranscendentalSyntax.Interaction.resolvent,
     TranscendentalSyntax.Interaction.resolventWith, unifier_relabel, unlinked_relabel,
     item_relabel, relabelClause, List.map_filterMap]
-  refine List.filterMap_congr fun o _ => ?_
+  refine List.filterMap_congr rfl fun o _ => ?_
   cases δ.item P o with
   | none => rfl
   | some x =>
