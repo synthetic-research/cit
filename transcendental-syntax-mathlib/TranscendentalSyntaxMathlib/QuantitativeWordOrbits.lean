@@ -1,6 +1,6 @@
 import TranscendentalSyntaxMathlib.QuantitativeCycle
-import TranscendentalSyntax.Execution.QuantitativeWords
-import TranscendentalSyntax.Execution.QuantitativeWordRotation
+import TranscendentalSyntax.Cycles.ReverseProbes.Words
+import TranscendentalSyntax.Cycles.ReverseProbes.WordRotation
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.GroupTheory.GroupAction.Quotient
 

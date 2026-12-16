@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.CyclicWordStates
+import TranscendentalSyntax.Cycles.States
 import Mathlib.SetTheory.Cardinal.NatCard
 import Mathlib.Data.Finset.Basic
 

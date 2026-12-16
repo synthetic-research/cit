@@ -1,7 +1,7 @@
 import TranscendentalSyntaxMathlib.QuantitativeLengthSum
 import TranscendentalSyntaxMathlib.QuantitativeTomography
-import TranscendentalSyntax.Composition.Hiding.Embedding
-import TranscendentalSyntax.Composition.Hiding.Union
+import TranscendentalSyntax.Execution.Labelled.Embedding
+import TranscendentalSyntax.Execution.Labelled.Union
 
 /-!
 # The complete reverse-probe series

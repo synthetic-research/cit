@@ -1,7 +1,7 @@
 import TranscendentalSyntaxMathlib.QuantitativeZeta
 import TranscendentalSyntaxMathlib.QuantitativeZeta.Focus
-import TranscendentalSyntax.Execution.GroundPairBasis
-import TranscendentalSyntax.Execution.ResourceSplitScalar
+import TranscendentalSyntax.Ground.PairBasis
+import TranscendentalSyntax.Width.SplitScanner.Scalar
 import TranscendentalSyntaxMathlib.WeightedHiding.Adequacy
 
 /-!

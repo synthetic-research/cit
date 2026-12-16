@@ -1,5 +1,5 @@
 import TranscendentalSyntaxMathlib.Translation.Automorphisms
-import TranscendentalSyntax.Execution.CyclicWord
+import TranscendentalSyntax.Cycles.Words
 
 /-!
 # Automorphisms of indexed cyclic words

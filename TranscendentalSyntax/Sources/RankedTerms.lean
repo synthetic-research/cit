@@ -1,9 +1,9 @@
 import TranscendentalSyntax.Terms.Term
 import TranscendentalSyntax.Terms.Lists
-import TranscendentalSyntax.Terms.PrincipalUnifier
-import TranscendentalSyntax.Terms.FiniteUnification
-import TranscendentalSyntax.Terms.TotalUnification
-import TranscendentalSyntax.Terms.TotalExecutableUnifier
+import TranscendentalSyntax.Terms.Unification.PrincipalUnifier
+import TranscendentalSyntax.Terms.Unification.FiniteUnification
+import TranscendentalSyntax.Terms.Unification.TotalUnification
+import TranscendentalSyntax.Terms.Unification.TotalExecutableUnifier
 
 /-!
 # ES2022's terms and their encoding as binary terms

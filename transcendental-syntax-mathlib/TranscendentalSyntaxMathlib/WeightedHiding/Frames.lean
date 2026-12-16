@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Fin
 import TranscendentalSyntaxMathlib.Translation.Automorphisms
-import TranscendentalSyntax.Composition.Fibres
+import TranscendentalSyntax.Staging.Fibres
 
 /-!
 # Frames
@@ -9,7 +9,7 @@ The first paper at f4bcd4dd, the proof of Theorem 6.27 (weighted hiding adequacy
 contractions along them, orbits, stabilisers and the count, in the form of the paragraph after
 the proof, which fixes one contraction and reads the others as its reattachments. This module
 states them for arbitrary pieces over a staged programme, as the core's
-`Composition/Reattachment.lean` states reattachments; `TranscendentalSyntaxMathlib.WeightedHiding.Adequacy`
+`Staging/Reattachment.lean` states reattachments; `TranscendentalSyntaxMathlib.WeightedHiding.Adequacy`
 applies them to hiding.
 
 Fix an interaction `ε` over the staged programme `Staging.staged Ψ' Ψ rep`, admissible on `C`,
