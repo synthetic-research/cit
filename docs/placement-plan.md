@@ -28,7 +28,7 @@ The owner decided on 2026-12-16:
 | second package folder, today `contraction/` | the second package | renamed (Section 3; #685); folders inside move |
 | `tex/` | the four papers, Paper I's two companion documents, the ledger tool | added by its own pull request |
 | `docs/` | the theory map, the vocabulary, the results map, the source audits | paths updated |
-| `research/` | research records | unchanged |
+| `research/` | research records | retired on 2026-12-16: its one folder, `compositional-resources/`, was recorded against Paper IV and the Lean library; two of its scripts moved to `tex/resources/checks/composition/`, and its notes stay in the history |
 
 - **The core package has its own folder.** The plan first kept the core at the root, since a folder of its own would change every CI path, the ledger's two roots, Paper I's link generator and every path in the docs once more. Decided by the owner on 2026-12-16, after the relocations: the core moves into `transcendental-syntax/`, beside `transcendental-syntax-mathlib/`. The two packages are then laid out alike, and the root holds the research project, not one of its implementations. Module roots, declaration names and namespaces stay as they are.
 - **The papers keep the folder `tex/`.** Paper I prints `tex/...` paths in its mechanisation appendix, and the generated ledger files name the ledger tool's path. Renaming the folder would need a paper edit and rebuilt ledgers, for no gain.
