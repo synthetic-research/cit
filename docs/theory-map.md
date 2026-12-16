@@ -14,7 +14,14 @@ Four reviews of the first pass were checked against the sources. This pass appli
 - every result family separates its role, its significance, and what to do with its mathematics, its Lean code and its place in the papers (Section 6);
 - errors of the first pass are corrected in I5, I6, I7, I10, I18, I25 and I26, and I1, I3 and I28 are made precise.
 
-The map raised eight foundational questions, F1 to F8 (Section 9.1). They are being researched, and their answers will enter the map once they are checked.
+The map raised eight foundational questions, F1 to F8 (Section 9.1). They are being researched, and their answers enter the map once they are checked.
+
+**Revised after the review of the second pass:**
+- the graph follows mathematical necessity. Full abstraction no longer depends on Paper IV's normal forms, the category with a focus is Prog with a chosen focus, and linear and nonlinear masking are separate starting points;
+- I5, I10 and I18 are tightened;
+- Section 6 assesses the principal results of Papers III and IV;
+- no word in the naming registry is kept for fitting its definition;
+- F8 is split into F8a and F8b, and F3 is answered.
 
 Nothing here is adopted until the owner approves it. Names (Section 7) are provisional, and placement is a proposal. Nothing has been renamed or moved.
 
@@ -85,7 +92,7 @@ The notions form a graph, not a stack of layers. Each notion is placed under the
 
 Dashed edges are open links, each tied to a question of Section 9.
 
-### 2.1 Four starting points
+### 2.1 Five starting points
 
 1. **Contraction systems.**
    - **Structural** (I Def 4.2, STR-045): configurations with sorts, a product, and contraction along matchings, which may be undefined. The axioms are (C1) sorts are kept, (C2) naturality, (C3) locality and (C4) staging, with optionally (R) realisation.
@@ -99,15 +106,16 @@ Dashed edges are open links, each tied to a question of Section 9.
    - (X2);
    - relabelling commuting with execution;
    - the wires law.
-3. **Ordered monoids for masking,** of two kinds:
-   - linear masking: a commutative monoid and a finite order (I Def 6.14, STR-114; I Thm 6.15, STR-115);
-   - nonlinear masking: derivation systems with values in [0, ∞] and 0·∞ = 0, for locally finite functions (I Def 6.16, STR-116; I Thm 6.18, STR-118).
-4. **Categories with a focus** (C, I, K, q), with q a predicate on the maps I → K (#680). Paper III's types are the case of Prog at a focus.
+3. **Linear masking:** a commutative monoid and a finite order (I Def 6.14, STR-114; I Thm 6.15, STR-115).
+4. **Nonlinear masking:** derivation systems with values in [0, ∞] and 0·∞ = 0, for locally finite functions (I Def 6.16, STR-116; I Thm 6.18, STR-118).
+   - It needs more structure than linear masking: a product as well as a sum.
+   - Linear masking with values in [0, ∞] is a case of it (Paper I, after Def 6.16). Linear masking in other monoids is not.
+5. **Categories with a focus** (C, I, K, q), with q a predicate on the maps I → K (#680). Paper III's types are the case of Prog with a chosen focus.
 
 These are where the theory starts now. Three questions ask whether some of them are one structure or follow from another:
-- F3: what known structure a contraction system is;
+- F3: what known structure a contraction system is (answered in Section 9.1);
 - F5: which contraction systems give models of the rules;
-- F7: whether masking is closure at a one-point focus, which would join the third starting point to the fourth.
+- F7: whether masking is closure at a one-point focus, which would join the two masking starting points to the fifth.
 
 ### 2.2 The graph
 
@@ -115,7 +123,8 @@ These are where the theory starts now. Three questions ask whether some of them 
 flowchart TD
   CS["Contraction systems<br/>structural I Def 4.2; linear II Def 3.1"]
   RU["Rules of execution<br/>III Lemma 2.6; #678"]
-  OM["Ordered monoids for masking<br/>I Thms 6.15, 6.18"]
+  OML["Linear masking<br/>I Thm 6.15"]
+  OMN["Nonlinear masking<br/>I Thm 6.18"]
   CF["Categories with a focus<br/>#680"]
   UNI["Unification systems<br/>labelled, plain, ground"]
   STG["Staging<br/>I Thms 4.13, 4.18; II Thm 5.6"]
@@ -125,9 +134,10 @@ flowchart TD
   SER["Series, weighted cardinality<br/>II Lemma 4.6, Thm 4.7"]
   AT1["Series at 1<br/>III Def 2.5"]
   PROG["Prog, compact closed<br/>III Thm 2.8"]
+  PFOC["Prog with a chosen focus<br/>III Def 3.2"]
   TYP["Types: concepts and intervals<br/>III Def 4.1"]
-  MSK["Normal forms at foci<br/>IV Thms 4.8, 4.12"]
-  FA["Full abstraction<br/>I Thms 6.20, 6.33"]
+  MSK["Normal forms at foci<br/>IV Defs 4.7, 4.11"]
+  FA["Full abstraction<br/>I Thms 6.20, 6.33; IV Thms 4.8, 4.12"]
   RES["Width and rank at a focus<br/>IV Defs 2.3, 4.22"]
 
   UNI -->|instance of| CS
@@ -139,17 +149,26 @@ flowchart TD
   SER -->|represented by| AT1
   AT1 -->|instance of| RU
   PROG -->|derived from| RU
-  PROG -->|instance of| CF
+  PFOC -->|depends on| PROG
+  PFOC -->|instance of| CF
   TYP -->|depends on| CF
-  MSK -->|instance of| OM
-  FA -->|depends on| MSK
-  RES -->|depends on| MSK
+  OML -->|"instance of, in [0, ∞]"| OMN
+  MSK -->|instance of| OML
+  FA -->|"derived from: I Thm 6.20"| OMN
+  FA -->|"depends on: IV Thms 4.8, 4.12"| MSK
   RES -->|depends on| UNI
+  RES -->|depends on| PFOC
+  RES -->|"derived from: IV Thm 4.23"| MSK
   POL -.->|"the square: Q6, F4"| SER
   CS -.->|"which systems: F5"| RU
-  OM -.->|"masking at a focus: F7"| CF
+  OML -.->|"masking at a focus: F7"| CF
   EXE -.->|"Prog with groups: F4"| PROG
 ```
+
+The edges show mathematical necessity, not closeness of subject:
+- I Thm 6.20 is derived from nonlinear masking;
+- I Thm 6.33 uses a triangular inversion of its own, so it has no edge to masking;
+- IV Thms 4.8 and 4.12 depend on Paper IV's normal forms.
 
 The edges into models are in Section 5, and the ladder of levels is drawn in I3.
 
@@ -187,7 +206,7 @@ Each table is ordered by weakest hypotheses.
 | the par, in its Lean form | K = I | #680 |
 | currying | a closed structure | |
 
-**From ordered monoids** [paper]:
+**From the two kinds of masking** [paper]:
 
 | Notion or law | Needs | Source |
 | --- | --- | --- |
@@ -309,7 +328,7 @@ Each table is ordered by weakest hypotheses.
 | I7 full abstraction | analogy, with one shared theorem | open in general (F6) | paper, hand (checked) | keep distinct for now |
 | I8 composition | derivation | proved | paper, hand, Lean | derive |
 | I9 the trace and the wires law | derivation | proved | paper, Lean | derive |
-| I10 masking with the monoid as a parameter | specialisation | proved; the Boolean rows conjectured as instances of I Thm 6.18 (F7) | paper, Lean | derive |
+| I10 masking: two theorems and their instances | specialisation | proved; generalising nonlinear masking, and the Boolean rows as its instances, open (F7) | paper, Lean | keep the two theorems; derive the instances |
 | I11 width and cycle rank | distinction | proved | paper | keep distinct |
 | I12 the covering law and the zeta formula | identity; specialisation | proved | paper, hand (checked), Lean | unify; derive |
 | I13 observation and valuation | representation | proved | paper, hand | keep the bridge |
@@ -317,7 +336,7 @@ Each table is ordered by weakest hypotheses.
 | I15 collapse is not contraction | distinction | proved | Lean | keep distinct |
 | I16 free action | identity | proved | paper, Lean | unify |
 | I17 duplicates in the Lean library | equivalence | proved; one question open (Q17) | Lean | unify |
-| I18 types: concepts and double gluing | equivalence | proved | Lean, literature | unify with the established vocabulary |
+| I18 types: concepts and double gluing | equivalence | proved; the preconcept name provisional | Lean; literature, not re-read | use established names only where checked |
 | I19 phase space on the unit | identity | proved | hand (checked) | unify |
 | I20 grounding and execution | representation; distinction on weights | proved | paper, hand (checked) | keep the bridge |
 | I21 the principal product | identity; derivation | proved | hand | derive |
@@ -417,14 +436,16 @@ flowchart LR
   | Level | Object | Keeps | Loses |
   | --- | --- | --- | --- |
   | counter execution | full patterns | everything, the minimum counter height included | — |
-  | the edge model | the boundary matrix Ω^∂, of Laurent polynomials in x | charges and weights | the minimum counter height |
+  | the edge model | the boundary matrix Ω^∂: power series in the degree z whose coefficients are Laurent polynomials in x | charges and weights | the minimum counter height |
   | the closed measurement | the constant term in x of the edge model's closed scalar, class by class | the closed scalar | everything open |
 
 - **Closed part.** The closed execution of the counter programme is the constant term in x of II Thm 7.4's scalar [Lean: #674 `augmented_eq_projected_negLogDet`, proved class by class; the reading through II Thm 7.4 is hand, checked numerically].
 - **Open part.** Executing the private states turns the counter programme into one on the boundary, whose matrix is II's boundary part Ω^∂ [hand; numerical checks in the dossier]. #674 never forms this execution. The matrix forgets the minimum counter height [hand, checked]. Witness: a rule from b to h that pops 1 and a rule from h to b that pushes 1, executed on h, give a rule from b to b of charge 0 and degree 2 that needs a counter of at least 1. A direct rule from b to b of charge 0 and degree 2 needs none, and both have the boundary matrix z², for equal weights.
 - **The constant term is a trace, not a valuation** [hand, checked].
   - It is linear and not multiplicative: CT(x)·CT(x⁻¹) = 0, while CT(x·x⁻¹) = 1.
-  - It commutes with execution, whose classes are connected, and not with the expectation of an exponential. Witness: an increment and a decrement on one control state. The counter expectation has the Catalan numbers as coefficients, while the edge expectation followed by the constant term has the central binomial coefficients.
+  - What it transfers is the closed scalar, class by class (the closed part above). It does not commute with execution in general:
+    - not with the expectation of an exponential. Witness: an increment and a decrement on one control state. The counter expectation has the Catalan numbers as coefficients, while the edge expectation followed by the constant term has the central binomial coefficients;
+    - and on open parts the boundary matrix forgets the minimum counter height.
   - So #674's formula is not an instance of II Lemma 4.6.
 - **What is specific to counters.** Only #673's fact: a cycle is solvable exactly when its charge is 0.
 
@@ -478,8 +499,13 @@ flowchart LR
 - **The trace** of Prog is a merge of symbols followed by execution [paper: III Prop 2.11, corrected at b4852e2b].
 - **The wires law:** (σ + wires_S along ρ)_S = ρ_*σ, for ρ with ρ(S) ∩ S = ∅ that fixes σ's other head symbols [Lean: #679 `Series.execution_add_wires`]. It contains both identity laws and the merge step of the trace.
 
-**I10. Masking: one construction with the monoid as a parameter.**
-*Specialisation · proved; the Boolean rows conjectured to be instances of I Thm 6.18 (F7) · paper, Lean · derive the instances from I Thms 6.15 and 6.18.*
+**I10. Masking: two theorems and their instances.**
+*Specialisation · proved; generalising nonlinear masking, and the Boolean rows as its instances, open (F7) · paper, Lean · keep the two theorems and derive the instances.*
+- **Two theorems.**
+  - Linear masking (I Thm 6.15) holds for any commutative monoid and a finite order, and is exact when the monoid is cancellative up to absorption.
+  - Nonlinear masking (I Thm 6.18) holds for derivation systems with values in [0, ∞] only.
+  - Linear masking with values in [0, ∞] is a case of nonlinear masking (Paper I, after Def 6.16).
+  - Which other value systems nonlinear masking allows is open (F7).
 - **The six places:**
 
   | Monoid | Order | Place |
@@ -521,7 +547,7 @@ flowchart LR
   - the matrix law Σ tr(Ωᵏ)/k = −log det(1 − Ω) is in #674;
   - only finiteness is on main.
 - **Counter rules are Paper IV's rules** (IV Def 5.1, RES-044). The counter classification is a corollary of main's classification of cyclic words [Lean: #674]. IV Thm 5.13(1), two stacks on one symbol, is the instance with two counters: 2n·a_{2n} = C(2n, n)² w^{2n} counts the closed walks on ℤ² [hand; numerical checks in two dossiers].
-- **Where acceptance factors through a group** [hand; F8]:
+- **Where acceptance factors through a group** [hand; F8a]:
   - counter rules act through the bicyclic monoid, which is E-unitary with group image ℤ;
   - stacks with two symbols do not: a word with trivial image in the free group can be unsolvable.
 
@@ -563,12 +589,12 @@ flowchart LR
 - **Open (Q17).** Do any core proofs use the values of `Interaction.Iso` outside the instance ranges?
 
 **I18. Types are formal concept analysis together with double gluing.**
-*Equivalence · proved · Lean, literature · use the established vocabulary where it is exact.*
+*Equivalence · proved for tight and interval types; the preconcept name provisional · Lean; literature, not re-read · use established names only where checked.*
 - **The identities** [Lean: #680 `IntervalType.equivConcepts`, `TightType.equivConcepts`, `isClosed_iff_isExtent`]:
   - tight types are concepts;
   - interval types are intervals of the concept lattice;
   - closed predicates are extents and intents.
-- **Compatible types.** III Def 4.1(1) asks U ≤ pol(X): every point of the type passes every test of the type. This is Wille's condition for a preconcept [literature, not re-read]. Hyland and Schalk call such types slack, and III cites their Def 8.
+- **Compatible types.** III Def 4.1(1) asks U ≤ pol(X): every point of the type passes every test of the type. This is Wille's condition for a preconcept [literature, not re-read]; the name stays provisional until that definition is checked. Hyland and Schalk call such types slack, and III cites their Def 8.
 - **The categories.** Each category of types is topological over the base [hand]. So III Thm 4.2 (LOG-029) is the standard consequence.
 - **Duals live over the opposite category** [hand]. A type on R over (C, I, K, q), with its points and tests exchanged, is a type on R over (C^op, K, I, q). Inside C, duals need more:
   - dual objects, as in Prog, where III Def 4.1(4) sets A* := (R*, X, U), a test of R being a point of R*;
@@ -788,7 +814,7 @@ Width at most 2 is closed under composition and execution, and width 3 is not. T
 - observation: IV Cor 4.24, Prop 4.6 and Thm 4.25;
 - decision: IV Thms 6.6 and 6.14.
 
-IV claims no theorem linking the lines (Q12, F8).
+IV claims no theorem linking the lines (Q12, F8b).
 
 ### 4.11 Observation factors through a retraction
 
@@ -885,17 +911,25 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | the rules and Prog (III Section 2; #678, #679) | structural law | principal | keep; F5 asks which systems give models | #678: core, with an instance at 1 from #679 | keep |
 | the flow (II Section 4.4) | special case of staging, plus the flow equation | supporting | derive from staging | — | keep as a corollary |
 | regimes, exact conditions and freezing (II Sections 5.4–5.6) | where the operators are conditional expectations | supporting | keep | #677 | keep |
-| masking and derivation systems (I Section 6.2; IV Thms 4.8 and 4.12) | the inversion method | core | one theorem with the monoid as a parameter (I10) | masking for every monoid cancellative up to absorption | state it before any interaction |
+| masking and derivation systems (I Section 6.2; IV Thms 4.8 and 4.12) | the inversion method | core | two theorems: linear masking with the monoid as a parameter, and nonlinear masking over [0, ∞]; generalising the second is open (F7) (I10) | linear masking for every monoid cancellative up to absorption | state them before any interaction |
 | full abstraction (I Sections 6.3–6.4; IV Section 4; #674) | characterisation | principal | results to keep; one theorem is F6 | the normal forms at three foci; #674's | keep: Thms 6.20 and 6.33 and Cor 6.34 central; Cors 6.21 and 6.22 and Prop 6.24 supporting; Cor 6.30, Ex 6.31 and Thm 6.32 as obstructions |
 | observation (III Section 3) | phase space on the unit, focussed orthogonality elsewhere | core | keep | — | keep |
 | types, general part (III Def 4.1 to Prop 4.13; #680) | structure over a category with a focus | core | state once over any category with a focus | #680: core; apply it at Prog | state once |
 | types, Prog-specific (III Thm 4.7, Props 4.16 to 4.18 and examples) | model | supporting | model and examples | — | examples |
+| the closed wire (III Thm 5.21, LOG-066) | characterisation | principal | keep: when the focus accepts [ ], interval types are complete for every formula exactly when the wire is closed | — | keep |
+| factorisation of proof tests (III Thm 5.25, LOG-070) | characterisation | principal | keep: when the wire is closed, tests made from the tests that the wire passes single out the proofs of a formula; at F_e finitely many suffice | — | keep |
 | III Section 5's non-closure results | examples | supporting | examples under III Thm 5.21 | — | examples |
-| width (IV Sections 2 and 3, Prop 4.6, Cor 4.24, Thm 4.25) | resource law | principal | keep; F8 asks whether the width line is one theorem | `Resource*`, reorganised by Paper IV's concepts | keep |
+| exponentials and their limits (III Section 7; III Thm 7.21, LOG-107; III Thm 7.25, LOG-111) | construction and obstruction | principal | keep: the exponentials; point rigidity, the points of !A are the packings of the points of A; no compatible lift characterises MELL or its intuitionistic fragment | — | keep |
+| width (IV Sections 2 and 3, Prop 4.6, Cor 4.24, Thm 4.25) | resource law | principal | keep; F8b asks whether the width line is one theorem | `Resource*`, reorganised by Paper IV's concepts | keep |
 | covering and zeta (I Appendix B, III Section 6, IV Section 5, II Section 7) | counting law | core | keep; cite Hall (I12) | cyclic words and matrices: supporting, below the model | keep |
 | complexity (IV Section 6) | decision procedures | principal | keep | — | keep, as a principal result of Paper IV |
 | fragments (IV Section 7) | decision procedures | supporting | keep | — | keep |
-| test bases (IV Section 8) | presentation resources | core | keep | — | keep |
+| observational order (IV Thm 4.17, RES-035; IV Prop 4.18; IV Thm 4.19, RES-037) | characterisation | core | keep: the order at each focus on finite flat points, and the chain of flow orders with witnesses that the converses fail | — | keep |
+| finite presentations under tensor (IV Thm 8.6, RES-091) | presentation resources | core | keep: at F_set the finitely presented tight types form a \*-autonomous full subcategory; at the other four foci a tensor of two of them can fail to be finitely based | — | keep |
+| the order at F_set (IV Thm 8.9, RES-094) | characterisation | core | keep: the order is read from count cones | — | keep |
+| test bases at F_set (IV Thm 8.11, RES-096) | presentation resources | core | keep: with no weight at [ ], a point's closed predicate is finitely based exactly when its rank at F_set is 0; with a positive weight there, the rank does not decide | — | keep |
+| undecidable point equality (IV Thm 8.13, RES-098) | obstruction | principal | keep: point equality of maps given by finite programmes with weights 1 is undecidable, through two-counter machines | — | keep |
+| the rest of IV Section 8 (test bases) | presentation resources | core | keep | — | keep |
 | the counter transfer and boundary full abstraction (#673, #674) | bridge and characterisation | core | results to keep (I5, I7) | extract: the matrix modules are general and are the missing Lean half of II Thm 7.4; the counter results follow | IV Section 5.6, or I Section 6 |
 | one obstruction (I Thm 8.3, III Ex 2.12, II Ex 5.25) | obstruction | supporting | one family, explained by II Cor 5.20 | — | one family |
 
@@ -928,7 +962,7 @@ Problems and candidates only. The names stay provisional until the owner decides
   - rename the core structure `Staging.Collapse`;
   - retitle IV Prop 7.13;
   - say "the contraction rule" in III.
-- **Fusion:** fusion is along one pair with an end in each factor; the fusion bracket is the sum over such pairs (I25). Keep both words, with these domains.
+- **Fusion:** fusion is along one pair with an end in each factor; the fusion bracket is the sum over such pairs (I25). Whether either needs a name, or is better described by its defining operation, is for the vocabulary design.
 - **Collapse:** Paper I's collapse, and III Thm 5.9 "The collapse theorem".
 - **Type:** the type of a position, and Paper III's types. Candidate: "sort" for the first.
 - **Configuration:** a configuration on S and its class. Candidate: "configuration" for the class, and "on S" for the other.
@@ -981,7 +1015,7 @@ Problems and candidates only. The names stay provisional until the owner decides
 - **LaTeX labels:** for example `def:uncolouring` for freezing.
 - **Docstrings** that cite research ids, papers by commit, or the old F-items.
 
-**Words that fit exactly (keep):**
+**Words with no conflict found (not adopted).** Fitting its definition is no reason to keep a word. Several of these were on the owner's list of unclear words (2026-12-13): focus, tight, closure, and the "wire" and "points" in closed wire and uniform point.
 - focus, with Hyland and Schalk's "focussed orthogonality" named once;
 - compatible, interval and tight;
 - polar and closure;
@@ -1021,12 +1055,19 @@ Building the map raised eight questions about the foundations. Each comes from a
 
 - **F1. What is a map between two interaction theories?** Five transfers of execution are proved separately: forgetting labels (I26), weighted cardinality (I3), counters to charged edges (I5), relational to ground contraction (I27) and grounding (I20). No notion of morphism makes "execution commutes" one theorem with these as instances.
 - **F2. Can every linear contraction system be lifted coherently to individual outcomes?** Coherently means compatibly with staging, products and renaming. This sharpens Q1 (I1).
-- **F3. What known structure is a contraction system?** The coherence conditions of a modular operad follow from (C1) to (C4) but miss locality (C3). The hypothesis to test is that contraction systems are algebras over a Feynman category whose graphs may be disconnected, with colours carrying an involution (Kaufmann and Ward). This refines Q16.
+- **F3. What known structure is a contraction system?** The coherence conditions of a modular operad follow from (C1) to (C4) but miss locality (C3). This refines Q16.
+  - **Answered** (record on #681, checked).
+    - A contraction system satisfying (C1) to (C4) is a lax symmetric monoidal functor from the category of contractions to partial maps, with product and unit everywhere defined.
+    - In the literature it is a non-unital circuit algebra (Raynor), or an op over Kaufmann and Ward's Feynman category of graphs that may be disconnected. It is not a modular operad, whose graphs are connected.
+    - What is new: complementarity is a relation, not an involution; contraction is partial; there is a unit for the product but no identities for contraction; and linear systems carry a basis.
 - **F4. Is there a Prog that keeps the groups?** It would be a symmetric monoidal bicategory of interfaces whose weighted cardinality is Prog. Q6 is the first step and Q7 the question itself.
 - **F5. Which contraction systems give a model of the rules of execution?** The wires law needs configurations that act as identities. The hypothesis to test is that Prog is the Joyal–Street–Verity Int construction on a traced category of one-sided programmes. Q8 and Q9 are part of it.
 - **F6. Can full abstraction be one theorem,** with the class of contexts and the reading as parameters (I7)?
 - **F7. Are masking and foci one structure?** Masking is absorption at a one-point focus (I10), the scalars on the unit form a phase space (I19), and tight types are concepts (I18). Also: the algebraic hypotheses of nonlinear masking, and whether the Boolean rows of I10 follow from I Thm 6.18.
-- **F8. When does acceptance reduce to a group, and is the width line one phenomenon?** For which rule monoids does acceptance factor through a group, and is the closed part then a Fuglede–Kadison determinant over it? This is Q15. Is the width line of 4.10 one theorem? This is Q12.
+- **F8a. When does acceptance reduce to a group?** For which rule monoids does acceptance factor through a group, and is the closed part then a Fuglede–Kadison determinant over it? This is Q15.
+- **F8b. Is the width line one phenomenon?** Width at most 2 is closed under composition and execution, and the cost of deciding changes at the same line (4.10). Is there one theorem behind both? This is Q12.
+
+F8a and F8b were one question in the first list. They stay separate unless a connection is found.
 
 ### 9.2 Questions of the first pass
 
@@ -1047,9 +1088,9 @@ Building the map raised eight questions about the foundations. Each comes from a
 - **Q9.** What is the smallest set of rules (4.2)? Part of F5.
 - **Q10.** Do series with obligations form a category under structural maximality, with privacy as the condition? Do its identity laws fail in weight, or only in counts?
 - **Q11.** When do full outcomes determine a point? The dossiers prove it when some symbol is unused [hand].
-- **Q12.** Is there a theorem linking IV's width line with its complexity line? Part of F8.
+- **Q12.** Is there a theorem linking IV's width line with its complexity line? Part of F8b.
 - **Q13.** Does Paper I Prop B.8's equivalence extend to symbolic programmes under (H)?
 - **Q14.** At F_fin, F_GoI, F₁ and F_e, are principal predicates of finite flat points finitely based only when N_φ is ground, as at F_set?
-- **Q15.** When does acceptance factor through a group? This is the E-unitary hypothesis of I12. Part of F8.
-- **Q16.** Are contraction systems coloured modular operads with an involution on colours (Kaufmann and Ward)? Refined as F3.
+- **Q15.** When does acceptance factor through a group? This is the E-unitary hypothesis of I12. Part of F8a.
+- **Q16.** Are contraction systems coloured modular operads with an involution on colours (Kaufmann and Ward)? Refined as F3, and answered there: no.
 - **Q17.** Do any core proofs use the values of `Interaction.Iso` outside the instance ranges?
