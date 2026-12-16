@@ -16,7 +16,7 @@ rev = "v4.37.0"
 
 [[require]]
 name = "transcendental-syntax"
-path = ".."
+path = "../transcendental-syntax"
 
 [[lean_lib]]
 name = "TranscendentalSyntaxMathlib"

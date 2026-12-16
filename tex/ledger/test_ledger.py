@@ -147,7 +147,7 @@ def main():
             write('tex/p/main.tex', MAIN)
             write('tex/p/part.tex', PART)
             write('tex/p/ledger/keys.toml', 'prefix = "T"\n')
-            write('TranscendentalSyntax/Foo.lean', LEAN)
+            write('transcendental-syntax/TranscendentalSyntax/Foo.lean', LEAN)
             code, out = run('build', 'tex/p')
             expect(code == 0, f'build fails: {out}')
             data = json.load(open('tex/p/ledger/results.json', encoding='utf-8'))

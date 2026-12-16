@@ -38,8 +38,10 @@ put its modules anywhere under `NAME/`, each reachable from the root. In both ca
 directly in the package root, other than the root, is reported as a misplaced source.
 Nothing else is scanned, so dependencies in `.lake/` are not.
 
-Usage: check_import_boundary.py [--lean-imports FILE] [REPO_ROOT]
+Usage: check_import_boundary.py [--lean-imports FILE] [PACKAGE_ROOT]
        check_import_boundary.py --library NAME [--lean-imports FILE] [PACKAGE_ROOT]
+
+PACKAGE_ROOT is the current directory by default. The core package is `transcendental-syntax/`.
 """
 import sys
 from pathlib import Path
