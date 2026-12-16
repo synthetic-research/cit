@@ -91,13 +91,13 @@ theorem polynomial_response_entry_eq_iff_prefix
         _ ≤ Fintype.card n₂ * ell + (Fintype.card n₁ - 1) * ell :=
           Nat.add_le_add (natDegree_det_le _ ell (natDegree_one_sub_entry N ell dN))
             (natDegree_adjugate_le _ ell (natDegree_one_sub_entry M ell dM) i j)
-        _ = _ := by rw [← Nat.add_mul]; congr 1 <;> omega
+        _ = _ := by rw [← Nat.add_mul]; congr 1; omega
     · apply le_trans Polynomial.natDegree_mul_le
       calc
         _ ≤ Fintype.card n₁ * ell + (Fintype.card n₂ - 1) * ell :=
           Nat.add_le_add (natDegree_det_le _ ell (natDegree_one_sub_entry M ell dM))
             (natDegree_adjugate_le _ ell (natDegree_one_sub_entry N ell dN) a b)
-        _ = _ := by rw [← Nat.add_mul]; congr 1 <;> omega
+        _ = _ := by rw [← Nat.add_mul]; congr 1; omega
 
 /-- Exact effective-boundary equality iff a bounded prefix of the
 original boundary responses agrees. Empty boundaries are allowed,
