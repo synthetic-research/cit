@@ -138,6 +138,9 @@ lower bound developed in [research issue #660](https://github.com/synthetic-rese
 | `Contraction/QuantitativeZeta/Focus.lean` | Complete finite, GoI and unit focus classifications and minimum finite-presentation rank. |
 | `Contraction/QuantitativeZeta/ScannerTransport.lean` | Concrete broad/fine residual ranks, the actual hidden scanner's weight and residual, scalar erasure and clause-variant transport. |
 | `Contraction/QuantitativeZeta/ScannerObservation.lean` | Canonical contextual observation of actual weighted hiding and the lower bound `scanner_hidden_presentation_rank_lower_bound`; exact correspondence to original operand indices. |
+| `Contraction/Logic/AtOne/Completeness.lean` | Paper III's completeness as execution relative to every literal: an enriched object whose obligations meet every literal on `A` executes as its values under closure (`accepted_iff`, `executionEquiv`); the closed embedding of a programme. |
+| `Contraction/Logic/AtOne/Series.lean` | Paper III's series at 1 and their execution in `[0, ∞]`: configurations as the core's variant classes, heads, programmes with any indices and weights, presentation, the execution `σ_R` as a sum over classes of their weights divided by their numbers of automorphisms. |
+| `Contraction/Logic/AtOne/Presentation.lean` | Rule (X1) at 1 (Paper III, Lemma 2.6): every programme that presents `σ`, with any indices and weights in `[0, ∞]`, executes to `σ_R`; variants keep automorphism counts, and merging indices is an orbit count over colourings. |
 
 The scanner lower bound is 2^D for the left-hole presentation rank of any
 observationally equivalent finite flat presentation under the explicit fresh

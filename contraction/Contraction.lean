@@ -44,3 +44,6 @@ import Contraction.QuantitativeZeta
 import Contraction.QuantitativeZeta.Focus
 import Contraction.QuantitativeZeta.ScannerTransport
 import Contraction.QuantitativeZeta.ScannerObservation
+import Contraction.Logic.AtOne.Completeness
+import Contraction.Logic.AtOne.Series
+import Contraction.Logic.AtOne.Presentation
