@@ -126,14 +126,14 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-110](#alg-110) | Corollary 7.15 | The determinant | by hand |  | [sections/s7-classical.tex:836](../sections/s7-classical.tex#L836) |
 | [ALG-111](#alg-111) | Proposition 7.16 | The determinant is forced | by hand |  | [sections/s7-classical.tex:941](../sections/s7-classical.tex#L941) |
 | [ALG-122](#alg-122) | Proposition 7.17 | Measurements of any sign | by hand |  | [sections/s7-classical.tex:1046](../sections/s7-classical.tex#L1046) |
-| [ALG-123](#alg-123) | Remark 7.18 | Derivations | by hand |  | [sections/s7-classical.tex:1147](../sections/s7-classical.tex#L1147) |
-| [ALG-112](#alg-112) | Lemma 7.19 | Traces and circuits | by hand |  | [sections/s7-classical.tex:1222](../sections/s7-classical.tex#L1222) |
-| [ALG-113](#alg-113) | Proposition 7.20 | Spectral measurements | by hand |  | [sections/s7-classical.tex:1240](../sections/s7-classical.tex#L1240) |
-| [ALG-114](#alg-114) | Definition 7.21 | Loop-graded execution |  |  | [sections/s7-classical.tex:1341](../sections/s7-classical.tex#L1341) |
-| [ALG-115](#alg-115) | Proposition 7.22 | Loop expansion | by hand |  | [sections/s7-classical.tex:1374](../sections/s7-classical.tex#L1374) |
-| [ALG-116](#alg-116) | Lemma 7.23 |  | by hand |  | [sections/s7-classical.tex:1438](../sections/s7-classical.tex#L1438) |
-| [ALG-117](#alg-117) | Corollary 7.24 | The loop grading stages | by hand |  | [sections/s7-classical.tex:1459](../sections/s7-classical.tex#L1459) |
-| [ALG-118](#alg-118) | Corollary 7.25 | Tree level and one loop | by hand |  | [sections/s7-classical.tex:1520](../sections/s7-classical.tex#L1520) |
+| [ALG-123](#alg-123) | Remark 7.18 | Derivations | by hand |  | [sections/s7-classical.tex:1154](../sections/s7-classical.tex#L1154) |
+| [ALG-112](#alg-112) | Lemma 7.19 | Traces and circuits | by hand |  | [sections/s7-classical.tex:1229](../sections/s7-classical.tex#L1229) |
+| [ALG-113](#alg-113) | Proposition 7.20 | Spectral measurements | by hand |  | [sections/s7-classical.tex:1247](../sections/s7-classical.tex#L1247) |
+| [ALG-114](#alg-114) | Definition 7.21 | Loop-graded execution |  |  | [sections/s7-classical.tex:1348](../sections/s7-classical.tex#L1348) |
+| [ALG-115](#alg-115) | Proposition 7.22 | Loop expansion | by hand |  | [sections/s7-classical.tex:1381](../sections/s7-classical.tex#L1381) |
+| [ALG-116](#alg-116) | Lemma 7.23 |  | by hand |  | [sections/s7-classical.tex:1445](../sections/s7-classical.tex#L1445) |
+| [ALG-117](#alg-117) | Corollary 7.24 | The loop grading stages | by hand |  | [sections/s7-classical.tex:1466](../sections/s7-classical.tex#L1466) |
+| [ALG-118](#alg-118) | Corollary 7.25 | Tree level and one loop | by hand |  | [sections/s7-classical.tex:1527](../sections/s7-classical.tex#L1527) |
 | [ALG-119](#alg-119) | Lemma A.1 | The cycle-index ring | by hand |  | [sections/app-proofs-coefficients.tex:475](../sections/app-proofs-coefficients.tex#L475) |
 | [ALG-120](#alg-120) | Lemma A.2 |  | by hand |  | [sections/app-proofs-classical.tex:65](../sections/app-proofs-classical.tex#L65) |
 | [ALG-121](#alg-121) | Lemma A.3 |  | by hand |  | [sections/app-proofs-classical.tex:150](../sections/app-proofs-classical.tex#L150) |
@@ -3389,11 +3389,11 @@ and after merging.
 <a id="alg-122"></a>
 
 - Label `prop:classical-signed`; [sections/s7-classical.tex:1046–1060](../sections/s7-classical.tex#L1046); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/s7-classical.tex:1063–1137](../sections/s7-classical.tex#L1063).
+- Proofs: [sections/s7-classical.tex:1063–1144](../sections/s7-classical.tex#L1063).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.16](#alg-111).
 - Cited by: [Remark 7.18](#alg-123).
-- Fingerprint `8e09335e1f1a01f1`, proofs `23a11f713d390ffd`.
+- Fingerprint `8e09335e1f1a01f1`, proofs `2be120fc7e0615bb`.
 
 ```latex
 Let $m \colon (0, 1) \to \mathbb{R}$ be a function, and let $C \ge 0$,
@@ -3415,7 +3415,7 @@ m(x) = -c \log(1 - x) \qquad (0 < x < 1).
 
 <a id="alg-123"></a>
 
-- Label `rem:classical-derivation`; [sections/s7-classical.tex:1147–1187](../sections/s7-classical.tex#L1147); Section 7.4 (Which measurements merging keeps).
+- Label `rem:classical-derivation`; [sections/s7-classical.tex:1154–1194](../sections/s7-classical.tex#L1154); Section 7.4 (Which measurements merging keeps).
 - Status: by hand, proof in the remark
 - Cites: [Proposition 7.17](#alg-122), [Proposition 7.16](#alg-111).
 - Fingerprint `68655e8f1ffea076`.
@@ -3466,7 +3466,7 @@ example to an external review of an earlier version of this series.
 
 <a id="alg-112"></a>
 
-- Label `lem:classical-trace`; [sections/s7-classical.tex:1222–1230](../sections/s7-classical.tex#L1222); Section 7.4 (Which measurements merging keeps).
+- Label `lem:classical-trace`; [sections/s7-classical.tex:1229–1237](../sections/s7-classical.tex#L1229); Section 7.4 (Which measurements merging keeps).
 - Proofs: [sections/app-proofs-classical.tex:193–211](../sections/app-proofs-classical.tex#L193).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.5](#alg-100).
@@ -3487,7 +3487,7 @@ $P := \omega_{\widehat F} \omega_{\widehat G}$ and $N \ge 1$,
 
 <a id="alg-113"></a>
 
-- Label `prop:classical-spectral`; [sections/s7-classical.tex:1240–1258](../sections/s7-classical.tex#L1240); Section 7.4 (Which measurements merging keeps).
+- Label `prop:classical-spectral`; [sections/s7-classical.tex:1247–1265](../sections/s7-classical.tex#L1247); Section 7.4 (Which measurements merging keeps).
 - Proofs: [sections/app-proofs-classical.tex:213–255](../sections/app-proofs-classical.tex#L213).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.19](#alg-112), [Lemma A.2](#alg-120).
@@ -3517,7 +3517,7 @@ Let $m$ be a length-graded measurement.
 
 <a id="alg-114"></a>
 
-- Label `def:loop-graded`; [sections/s7-classical.tex:1341–1359](../sections/s7-classical.tex#L1341); Section 7.5 (The loop expansion).
+- Label `def:loop-graded`; [sections/s7-classical.tex:1348–1366](../sections/s7-classical.tex#L1348); Section 7.5 (The loop expansion).
 - Cited by: [Proposition 7.22](#alg-115), [Corollary 7.24](#alg-117).
 - Fingerprint `ee57cb120ad13a41`.
 
@@ -3545,7 +3545,7 @@ multiplied by $\hbar^{b(\Gamma)}$.
 
 <a id="alg-115"></a>
 
-- Label `prop:loop-expansion`; [sections/s7-classical.tex:1374–1389](../sections/s7-classical.tex#L1374); Section 7.5 (The loop expansion).
+- Label `prop:loop-expansion`; [sections/s7-classical.tex:1381–1396](../sections/s7-classical.tex#L1381); Section 7.5 (The loop expansion).
 - Proofs: [sections/app-proofs-classical.tex:257–284](../sections/app-proofs-classical.tex#L257).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.7](#alg-033), [Proposition 2.11](#alg-012), [Theorem 4.12](#alg-038), [Proposition 4.15](#alg-041), [Definition 7.21](#alg-114).
@@ -3573,7 +3573,7 @@ tree.
 
 <a id="alg-116"></a>
 
-- Label `lem:rescaling`; [sections/s7-classical.tex:1438–1449](../sections/s7-classical.tex#L1438); Section 7.5 (The loop expansion).
+- Label `lem:rescaling`; [sections/s7-classical.tex:1445–1456](../sections/s7-classical.tex#L1445); Section 7.5 (The loop expansion).
 - Proofs: [sections/app-proofs-classical.tex:286–307](../sections/app-proofs-classical.tex#L286).
 - Status: by hand, proof in the paper
 - Cited by: [Corollary 7.24](#alg-117), [Corollary 7.25](#alg-118).
@@ -3596,7 +3596,7 @@ positive literals of $K$.
 
 <a id="alg-117"></a>
 
-- Label `cor:loop-staging`; [sections/s7-classical.tex:1459–1474](../sections/s7-classical.tex#L1459); Section 7.5 (The loop expansion).
+- Label `cor:loop-staging`; [sections/s7-classical.tex:1466–1481](../sections/s7-classical.tex#L1466); Section 7.5 (The loop expansion).
 - Proofs: [sections/app-proofs-classical.tex:309–353](../sections/app-proofs-classical.tex#L309).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.14](#alg-055), [Corollary 5.15](#alg-056), [Corollary 5.16](#alg-057), [Definition 7.21](#alg-114), [Definition 5.21](#alg-062), [Lemma 7.23](#alg-116), [Definition 4.4](#alg-030), [Theorem 5.22](#alg-063), [Proposition 7.22](#alg-115), [Theorem 4.7](#alg-033).
@@ -3623,8 +3623,8 @@ positive literals of $K$.
 
 <a id="alg-118"></a>
 
-- Label `cor:goi-loops`; [sections/s7-classical.tex:1520–1532](../sections/s7-classical.tex#L1520); Section 7.5 (The loop expansion).
-- Proofs: [sections/s7-classical.tex:1535–1543](../sections/s7-classical.tex#L1535).
+- Label `cor:goi-loops`; [sections/s7-classical.tex:1527–1539](../sections/s7-classical.tex#L1527); Section 7.5 (The loop expansion).
+- Proofs: [sections/s7-classical.tex:1542–1550](../sections/s7-classical.tex#L1542).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.5](#alg-100), [Lemma 7.23](#alg-116), [Theorem 7.4](#alg-099), [Proposition 7.22](#alg-115).
 - Fingerprint `366770d2b6fae25c`, proofs `73a160444f481438`.
@@ -3743,9 +3743,9 @@ particular when $Y$ is free of $A$.
 
 ```
 
-### sections/s7-classical.tex:1496
+### sections/s7-classical.tex:1503
 
-- [sections/s7-classical.tex:1496–1514](../sections/s7-classical.tex#L1496); Section A (Proofs).
+- [sections/s7-classical.tex:1503–1521](../sections/s7-classical.tex#L1503); Section A (Proofs).
 - Status: by hand, the count in the paper
 - Fingerprint `f3764c821a30ef29`.
 

@@ -3895,7 +3895,7 @@
     {
      "file": "sections/s7-classical.tex",
      "line": 1063,
-     "end_line": 1137
+     "end_line": 1144
     }
    ],
    "cites": [
@@ -3906,7 +3906,7 @@
     "rem:classical-derivation"
    ],
    "fingerprint": "8e09335e1f1a01f1",
-   "proof_fingerprint": "23a11f713d390ffd",
+   "proof_fingerprint": "2be120fc7e0615bb",
    "statement": "Let $m \\colon (0, 1) \\to \\mathbb{R}$ be a function, and let $C \\ge 0$,\n$\\alpha > 0$ and $x_0 \\in (0, 1)$ be such that\n\\begin{leftdisplay}\n\\lvert m(x) \\rvert \\le C x^\\alpha \\qquad (0 < x \\le x_0).\n\\end{leftdisplay}\nSuppose that, for the graphs $F$ and $G$ of\nProposition~\\ref{prop:goi-forced}, for every $k \\ge 2$ and all weights in\n$(0, 1)$ with a sum less than $1$, the sum that defines $\\sm FG_m$\nconverges absolutely and merging does not change it. Then there is\n$c \\in \\mathbb{R}$ with\n\\begin{leftdisplay}\nm(x) = -c \\log(1 - x) \\qquad (0 < x < 1).\n\\end{leftdisplay}",
    "checks": []
   },
@@ -3918,8 +3918,8 @@
    "title": "Derivations",
    "label": "rem:classical-derivation",
    "file": "sections/s7-classical.tex",
-   "line": 1147,
-   "end_line": 1187,
+   "line": 1154,
+   "end_line": 1194,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -3945,8 +3945,8 @@
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 1222,
-   "end_line": 1230,
+   "line": 1229,
+   "end_line": 1237,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -3979,8 +3979,8 @@
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 1240,
-   "end_line": 1258,
+   "line": 1247,
+   "end_line": 1265,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -4012,8 +4012,8 @@
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 1341,
-   "end_line": 1359,
+   "line": 1348,
+   "end_line": 1366,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -4039,8 +4039,8 @@
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 1374,
-   "end_line": 1389,
+   "line": 1381,
+   "end_line": 1396,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -4078,8 +4078,8 @@
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 1438,
-   "end_line": 1449,
+   "line": 1445,
+   "end_line": 1456,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -4111,8 +4111,8 @@
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 1459,
-   "end_line": 1474,
+   "line": 1466,
+   "end_line": 1481,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -4152,8 +4152,8 @@
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 1520,
-   "end_line": 1532,
+   "line": 1527,
+   "end_line": 1539,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -4162,8 +4162,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1535,
-     "end_line": 1543
+     "line": 1542,
+     "end_line": 1550
     }
    ],
    "cites": [
@@ -4330,8 +4330,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 1496,
-   "end_line": 1514,
+   "line": 1503,
+   "end_line": 1521,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",

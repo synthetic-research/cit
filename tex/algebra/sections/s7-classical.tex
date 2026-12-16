@@ -1108,23 +1108,30 @@ $\beta = \alpha$ and $K = C$, finitely many steps give a constant $K$ with
 $\lvert m(x) \rvert \le K x$ for $0 < x \le x_1$.
 
 \emph{The derivative at $0$.} By the bound on the defect with $\beta = 1$,
-$\lvert \delta(a, b) \rvert \le 2K ab$ when $a + b \le x_1$. For
-$0 < x \le x_1$, the numbers $A_r(x) := 2^r m(2^{-r} x)$ satisfy
-$A_{r + 1}(x) - A_r(x) = -2^r \delta(2^{-r-1} x, 2^{-r-1} x)$, so
-$\lvert A_{r + 1}(x) - A_r(x) \rvert \le 2^{-r-1} K x^2$, and they
-converge to a limit $A(x)$ with $\lvert m(x) - A(x) \rvert \le K x^2$ and
-$\lvert A(x) \rvert \le K x$. Moreover $A(a + b) = A(a) + A(b)$ when
-$a + b \le x_1$, since
-$\lvert 2^r \delta(2^{-r} a, 2^{-r} b) \rvert \le 2^{1 - r} K ab$. So
-$A(px_1/q) = (p/q) A(x_1)$ for positive integers $p \le q$, and for a real
-$t \in (0, 1]$ and a rational $p/q < t$,
+$\lvert \delta(a, b) \rvert \le 2K ab$ when $a + b \le x_1$. As in the
+proof of Proposition~\ref{prop:goi-forced}, we compare $m(y')$ with
+$m(y)$ through multiples of $y'$. For $0 < y' < y \le x_1$, let
+$n := \lfloor y/y' \rfloor$ and $r := y - n y'$, so that $0 \le r < y'$.
+Adding $y'$ to itself $n$ times, and then $r$, gives
 \begin{leftdisplay}
-\bigl\lvert A(t x_1) - (p/q) A(x_1) \bigr\rvert
-  = \bigl\lvert A\bigl((t - p/q) x_1\bigr) \bigr\rvert
-  \le K (t - p/q) x_1.
+m(y) = n \, m(y') + \sum_{1 \le j < n} \delta(j y', y')
+  + m(r) + \delta(n y', r),
 \end{leftdisplay}
-Hence $A(y) = cy$ for $0 < y \le x_1$, with $c := A(x_1)/x_1$, and
-$\lvert m(y) - cy \rvert \le K y^2$: $m(y)/y \to c$ as $y \to 0$.
+where the last two terms are read as $0$ when $r = 0$. Since
+$\lvert \delta(j y', y') \rvert \le 2K j y'^2$, $\lvert m(r) \rvert \le K y'$
+and $\lvert \delta(n y', r) \rvert \le 2K y y'$, this gives
+$\lvert m(y) - n \, m(y') \rvert \le K y^2 + K y' + 2K y y'$; and
+$\lvert n/y - 1/y' \rvert = r/(y y') < 1/y$, so
+\begin{leftdisplay}
+\Bigl\lvert \frac{m(y)}{y} - \frac{m(y')}{y'} \Bigr\rvert
+  \le \frac{\lvert m(y) - n \, m(y') \rvert}{y}
+  + \lvert m(y') \rvert \Bigl\lvert \frac{n}{y} - \frac{1}{y'} \Bigr\rvert
+  \le K y + 2K y' + \frac{2K y'}{y}.
+\end{leftdisplay}
+Given $\varepsilon > 0$, fix $y$ with $K y < \varepsilon$: then $m(y')/y'$
+lies within $2\varepsilon$ of $m(y)/y$ for all small enough $y'$. So
+$m(y)/y$ satisfies Cauchy's criterion as $y \to 0$, and tends to a limit
+$c$.
 
 \emph{The logarithm.} This is the last step of the proof of
 Proposition~\ref{prop:goi-forced}, with absolute values. For
