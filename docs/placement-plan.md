@@ -1,8 +1,12 @@
 # Placement plan for the Lean library
 
-This plan gives every Lean module a place, organised by what it depends on mathematically. It covers main as it stands, with #677 to #680 merged, and the open pull requests #673 and #674. The library stays in two packages, split by their software dependencies. Inside each package, folders follow the dependency graph: each folder imports only the folders that an explicit graph permits (Section 5), and a check in CI enforces this.
+This plan gives every Lean module a place, organised by what it depends on mathematically. It covers main with #677 to #680 merged, and the pull requests #673 and #674, which have since been merged as well. The library stays in two packages, split by their software dependencies. Inside each package, folders follow the dependency graph: each folder imports only the folders that an explicit graph permits (Section 5), and a check in CI enforces this.
 
 The move changes file paths and import lines only. Declaration names, namespaces and proofs stay as they are. Renaming follows later, as separate steps, each on the owner's word.
+
+**Status.** The owner approved this plan on 2026-12-16, and with it the order of pull requests in Section 10, each step its own pull request. The approval added two points, both now in the plan:
+- the declaration comparison also compares the defining values of definitions and instances (Section 7);
+- the namespaces stay apart until the two types of interactions are one (Section 3).
 
 The full table of 311 modules is in [`placement-table.md`](placement-table.md).
 
@@ -35,11 +39,11 @@ The owner decided on 2026-12-16:
 
 | Name (module root) | For | Against |
 | --- | --- | --- |
-| **`TranscendentalSyntaxMathlib`** (recommended) | It names what separates the packages, the dependency on Mathlib. No mathematical word is spent on it. | Long. It is read mostly in import lines. |
+| **`TranscendentalSyntaxMathlib`** (chosen) | It names what separates the packages, the dependency on Mathlib. No mathematical word is spent on it. | Long. It is read mostly in import lines. |
 | `CompositionalInteraction` | The subject of the series. | It suggests that the core is not about compositional interaction, and it is. |
 | `Interaction` | Short; the subject. | "Interaction" is a core word with its own meaning (a set of linked instances) and a core folder, `Interactions/`. |
 
-Recommended: Lake package `transcendental-syntax-mathlib`, in the folder `transcendental-syntax-mathlib/`, with module root `TranscendentalSyntaxMathlib`.
+Decided (2026-12-16): Lake package `transcendental-syntax-mathlib`, in the folder `transcendental-syntax-mathlib/`, with module root `TranscendentalSyntaxMathlib`. The namespaces stay as they are for now (below).
 
 **Namespaces, later.** Both packages could share one namespace, `TranscendentalSyntax`, with sub-namespaces named by meaning. Then `open TranscendentalSyntax` reaches both, and no mathematical name carries a package name. This changes every declaration's full name in the second package, so it belongs to the renaming step.
 
@@ -47,6 +51,8 @@ This is not a mechanical rename. Ten capitalised names are declared in both pack
 - Each package has its own type of interactions, and `Lists/Translation` translates between them.
 - So one namespace needs either one type of interactions, or a sub-namespace for the list model's.
 - The other seven (Closed, Free, Full, Linked, Literal, Orthogonal, Variant) sit in different sub-namespaces. They are ambiguous only under `open`.
+
+**Decided (2026-12-16): first one type of interactions, then one namespace.** The three clashes show a duplication in the mathematics, not only in the names. A qualifier added to avoid them would keep a distinction that the restructuring is meant to remove. So the namespaces stay as they are until the two types of interactions are unified (Section 9). The second package and its module root are renamed now all the same (Section 10, step 4).
 
 ## 4. The target tree
 
@@ -134,7 +140,8 @@ flowchart BT
     Staging --> Execution
     Ground --> Execution
     Width --> Ground
-    Cycles --> Width
+    Cycles --> Execution
+    Cycles -->|"ReverseProbes only"| Width
     Sources --> Staging
     Examples --> Sources
     Examples --> Cycles
@@ -158,7 +165,7 @@ flowchart BT
   Connections -.->|"I3"| Types
 ```
 
-The picture shows top-level folders only. The check works on the finer graph below.
+The picture shows top-level folders only. The check works on the finer graph below, and where the two differ the tables decide. The one labelled edge is an example: only `Cycles/ReverseProbes/` imports from `Width/`.
 
 **The rule.** The check holds a list of permitted edges between the folders of the tables below. A module may import:
 - modules in its own folder;
@@ -278,9 +285,18 @@ The graph check lands in the same pull request as each relocation. A rule is nev
 
 **The core cannot use Mathlib; this needs no new check.** The core's lakefile requires nothing, and CI builds the core on its own, so an import of Mathlib fails that build.
 
-**Each relocation keeps the mathematics.** A successful build could still have lost a theorem that nothing uses. So each relocation pull request, and the pull request of small moves, compares the declarations before and after:
-- A script lists every declaration of both libraries, with a fingerprint of its statement.
-- Compiler-generated declarations are left out. Private names are compared without their module part, which changes with the path.
+**Each relocation keeps the mathematics.** A successful build could still have lost a theorem that nothing uses. A definition could also keep its name and type and change its value: `def f (n : Nat) : Nat := n + 1` and `def f (n : Nat) : Nat := n + 2` have the same name and type. So each relocation pull request, and the pull request of small moves, compares the declarations before and after. A script lists every declaration of both libraries, with fingerprints of what must be kept:
+
+| Kind | Kept |
+| --- | --- |
+| Theorem | name and statement |
+| Definition | name, type and defining value |
+| Inductive type, structure | name, parameters, type, and each constructor with its type |
+| Axiom | name and type |
+| Instance | name, type, defining value, and its registration (class and priority) |
+
+- Proofs of theorems are not compared: the aim is to keep the statements and the definitions that compute.
+- Private names are compared without their module part, which changes with the path. Compiler-generated declarations are normalised the same way.
 - The lists before and after must agree, and the pull request reports the comparison.
 - The script stays in the repository for later restructurings.
 
@@ -295,7 +311,7 @@ The graph check lands in the same pull request as each relocation. A rule is nev
 | Boundary elimination | elimination, response, the boundary's full abstraction for matrices, probes | `Algebra/Matrix/Boundary/` |
 | Counter programmes | Counter* in today's Translation/ | `Lists/Cycles/Counters/` |
 
-**Recommendation: merge #673 and #674 before the relocation,** so that their files move with the rest. Both merge cleanly with main today, and none of their declaration names clashes with #677 to #680. If they wait, I move their new files on their branches after the relocation.
+**Both were merged before the relocation,** on 2026-12-16, so that their files move with the rest. Each took main in and passed CI again before it was merged, and none of their declaration names clashes with #677 to #680.
 
 **#659 stays a source.** Its programmes with groups are extracted in step 4 (Section 9).
 
@@ -305,6 +321,7 @@ The graph check lands in the same pull request as each relocation. A rule is nev
 - **I1. The list model is a contraction system.** An instance of #677's contraction systems for lists and unification, in `Lists/ConfigurationAlgebra/`. It builds on today's `Unifier` and `Matching`, which define the list model's contraction (pairs, matchings, contracting in stages).
 - **I2. Series at 1 satisfy the rules of execution.** An instance of `ExecutionRules` for #679's series. It needs head symbols separate from the symbols inside terms, because the rules relabel the symbols of literals only.
 - **I3. Prog carries types.** Prog with a chosen predicate on scalars is an instance of #680's structure. The instance lives in `Connections/`, which imports both theories, so neither theory imports the other.
+- **One type of interactions.** Each package has its own type of interactions, `Interaction`, with its own `Interaction.Iso` and `Interaction.Solvable`, and `Lists/Translation` translates between them. Unifying them comes before the namespaces are merged (Section 3), and it retires the bridge (below).
 - **One type for one programme.** Three Lean types present the same programme: `EnrichedObject` (`Execution/Labelled/`), `Family` (`Lists/Families/`) and #679's `Programme` (`Lists/AtOne/`). Theory map I17.
 - **#659's programmes with groups,** extracted.
 
@@ -313,13 +330,14 @@ The graph check lands in the same pull request as each relocation. A rule is nev
 - **The bridge** (`Lists/Translation/`, 3 modules). It has 9 dependents, all in cyclic words and counters. It goes once `CyclicWordExecution` is proved for one interaction type.
 
 **Step 5, renaming, needs the owner's word** for:
-- the namespaces (Section 3) and the declarations, by the adopted vocabulary;
+- one namespace for both packages, once there is one type of interactions (Section 3);
+- the declarations, by the adopted vocabulary;
 - programmes that carry their requirement in Lean. Lean's ContextEquivE and ContextEquivN keep their meaning, or the change is proved (#681, 7770072272).
 
 ## 10. The order of pull requests
 
-1. **The papers onto main** (#683), a separate pull request, already approved.
-2. **#673, then #674,** if the owner merges them (Section 8). #674 takes main in after #673 lands and is checked again.
+1. **The papers onto main** (#683). Merged.
+2. **#673, then #674** (Section 8). Both merged, each after taking main in and passing CI again.
 3. **The small code moves** of Section 6, in one pull request with no statement changed. The declaration comparison of Section 7 confirms it.
 4. **The second package's name** (Section 3): folder, Lake package and module root. Only paths and import lines change.
 5. **The core's relocation**, by the table. It also updates:
@@ -329,7 +347,7 @@ The graph check lands in the same pull request as each relocation. A rule is nev
    - the four ledgers, rebuilt;
    - Paper I's Lean links, regenerated with their pin moved.
 6. **The second package's relocation**, in the same way.
-7. **Step 4, then step 5** (Section 9).
+7. **Later, each reviewed on its own:** step 4, the restructuring of the mathematics, then step 5, the names and namespaces (Section 9).
 
 Each relocation is one pull request. It is built and checked in full before review, and nothing else changes in it.
 

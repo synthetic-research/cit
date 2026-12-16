@@ -926,7 +926,14 @@ The same answer started three pieces of work: the investigation of obligations (
 - the set of symbols is fixed once, and every result that takes a fresh symbol states that enough exist (item 3);
 - "configuration" only for an element of a contraction system with its positions, C ∈ 𝕂[S]. It is kept apart from its class, from a list and from a clause (item 5).
 
-The same reply asked for a check: does dropping the enlargement of the set of symbols narrow any theorem? A requirement has no *unique* extension to new symbols, but an extension may still exist. The check is under way.
+The same reply asked for a check: does dropping the enlargement of the set of symbols narrow any theorem? A requirement has no *unique* extension to new symbols, but an extension may still exist. The check was done the same day (record on #681, 2026-12-16): extensions always exist, and a few results of Papers I and II need explicit hypotheses once the set of symbols stays fixed.
+
+**Approved by the owner on 2026-12-16, after that check:** the set of symbols stays fixed within each mathematical setting, and the results state the hypotheses on unused symbols that the check found. In particular:
+- a symbol that heads no literal is not thereby unused: a hypothesis says whether it may occur inside terms;
+- an infinite set of symbols is not assumed to leave unused symbols for every programme, since a requirement may have literals headed by every symbol;
+- a programme whose requirement is complete has no unused required heads, so results that need one exclude it;
+- Paper II's freezing names the set of symbols it maps into;
+- the results on extending a requirement to more symbols stay, as results in their own right, instead of an implicit enlargement of the set of symbols.
 
 1. **"Flow"** (decided).
    - The four questions justify a word for Paper IV's notion. They do not justify the word "flow" (the review's point, which I accept).
