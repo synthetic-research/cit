@@ -35,9 +35,10 @@ Still proposals:
 Nothing has been renamed or moved.
 
 **Answers entered since the approval** (each checked; the records are on #681):
-- F1, F4, F5, F8a and F8b are answered (Section 9.1);
-- three dashed edges of the graph are now proved edges: the square from polynomials to series, models of the rules from contraction systems, and Prog as the weighted cardinality of programmes with groups;
-- the entries these answers bear on point to them: I3, I5, I12, I13, I20, I26, I27, I30, 2.3, 4.2, 4.9, 4.10, 5.2, 5.4, the mathematics and Lean columns of Section 6, and Section 9.
+- F1, F4, F5, F6, F7, F8a and F8b are answered (Section 9.1);
+- the four dashed edges of the graph are resolved. Three are now proved edges: the square from polynomials to series, models of the rules from contraction systems, and Prog as the weighted cardinality of programmes with groups. The fourth, masking at a focus, holds pointwise only (F7);
+- the entries these answers bear on point to them: I3, I5, I7, I10, I12, I13, I19, I20, I22, I26, I27, I30, 2.3, 4.2, 4.9, 4.10, 5.2, 5.3, 5.4, the mathematics and Lean columns of Section 6, and Section 9;
+- with F6 answered, the kind and status of I7 change, in Section 3's table and in I7 itself.
 
 The roles and significance in Section 6 are unchanged.
 
@@ -131,7 +132,7 @@ Dashed edges are open links, each tied to a question of Section 9.
 These are where the theory starts now. Three questions ask whether some of them are one structure or follow from another:
 - F3: what known structure a contraction system is (answered in Section 9.1);
 - F5: which contraction systems give models of the rules (answered in Section 9.1);
-- F7: whether masking is closure at a one-point focus, which would join the two masking starting points to the fifth.
+- F7: whether masking is closure at a one-point focus, which would join the two masking starting points to the fifth (answered in Section 9.1: pointwise it is, but globally the structures compose, so the starting points stay separate).
 
 ### 2.2 The graph
 
@@ -177,7 +178,7 @@ flowchart TD
   RES -->|"derived from: IV Thm 4.23"| MSK
   POL -->|"represented by: the square, F4"| SER
   CS -->|"gives a model at 1, given a unit series: F5"| RU
-  OML -.->|"masking at a focus: F7"| CF
+  OML -->|"pointwise: absorption at a one-point focus, F7"| CF
   EXE -->|"represented by, at 1: F4"| PROG
 ```
 
@@ -188,7 +189,7 @@ The edges show mathematical necessity, not closeness of subject:
 
 The edges into models are in Section 5, and the ladder of levels is drawn in I3.
 
-The dashed edge is an open question (F7). The edges marked F4 and F5 were dashed until those answers were checked (Section 9.1); their proofs are by hand.
+The edges marked F4, F5 and F7 were dashed until those answers were checked (Section 9.1); their proofs are by hand. The F7 edge holds pointwise only: globally, masking and foci compose rather than form one structure.
 
 ### 2.3 What each notion needs
 
@@ -343,10 +344,10 @@ Each table is ordered by weakest hypotheses.
 | I4 staging is one law | derivation | proved | paper, hand, Lean | derive |
 | I5 the counter formulas and II Thm 7.4 | representation; derivation | proved | Lean, hand (checked), computation | keep the bridge |
 | I6 Schur's identity from staging | derivation | proved | hand (checked) | derive |
-| I7 full abstraction | analogy, with one shared theorem | open in general (F6) | paper, hand (checked) | keep distinct for now |
+| I7 full abstraction | derivation: one theorem, with rerouting and inversion shared | proved (F6) | paper, hand (checked) | keep the results; whether to present them as instances is for the owner |
 | I8 composition | derivation | proved | paper, hand, Lean | derive |
 | I9 the trace and the wires law | derivation | proved | paper, Lean | derive |
-| I10 masking: two theorems and their instances | specialisation | proved; generalising nonlinear masking, and the Boolean rows as its instances, open (F7) | paper, Lean | keep the two theorems; derive the instances |
+| I10 masking: two theorems and their instances | specialisation | proved; nonlinear masking holds over semirings under two conditions, and the Boolean rows are its instances (F7) | paper, Lean, hand | keep the two theorems; derive the instances |
 | I11 width and cycle rank | distinction | proved | paper | keep distinct |
 | I12 the covering law and the zeta formula | identity; specialisation | proved | paper, hand (checked), Lean | unify; derive |
 | I13 observation and valuation | representation | proved | paper, hand | keep the bridge |
@@ -481,14 +482,14 @@ flowchart LR
 - **In the counter model,** staging gives only the constant term of the logarithm of Schur's identity (#674 `measurement_add_context`). There the private factor is seen as exp CT log det(1 − D) and not as CT det(1 − D). Witness: D = z(x + 1/x), where the first is (1 + √(1 − 4z²))/2 and the second is 1.
 
 **I7. Full abstraction: a shared pattern, with one shared theorem.**
-*Analogy for the pattern, derivation for the inversion step · open in general (F6) · paper, hand (checked) · keep the results distinct until F6 is answered.*
+*Derivation: one theorem with four hypotheses · proved by hand (F6) · paper, hand (checked) · keep the results; whether to present them as instances is for the owner.*
 - **One relation.** Observational equivalence is the syntactic congruence of the reading: the largest equivalence that contexts preserve and that the reading respects [hand, checked; Myhill–Nerode]. III Prop 3.13(2) is the case on the unit.
 - **A pattern in three steps:**
   1. adequacy, through a valuation that composes with execution;
   2. separation, through probes that read a triangular transform of the valuation;
   3. canonical classification, through inversion.
 
-  Only the inversion is one theorem: masking, I Thm 6.15, and I Thm 6.18 for derivation systems [paper]. The other two steps are proved separately in each instance:
+  Only the inversion is one theorem: masking, I Thm 6.15, and I Thm 6.18 for derivation systems [paper]. The other two steps are proved separately in each instance (F6 corrects this sentence; see below):
   - I Thm 6.20 (STR-120), for weights;
   - I Thm 6.33 (STR-133), for counts, the cancellative case, with its own triangular inversion;
   - IV Thms 4.8 and 4.12 (RES-026, RES-030), at foci, whose proofs apply I Thm 6.15;
@@ -501,6 +502,12 @@ flowchart LR
   - counter programmes: the boundary part and the closed part [Lean: #674], coarser than the execution;
   - weights: N(u) [paper];
   - counts: characters [paper].
+- **One theorem (F6)** [hand, checked].
+  - **Hypotheses:** adequacy, the outcome is a function of a valuation; rerouting, that function does not change when the normal form replaces the valuation; separation, probes determine the transform on the supports; inversion, equal transforms on the supports give equal normal forms.
+  - **Conclusion:** equivalence in all contexts, equality of normal forms and equivalence under the probes coincide, and so does every class of contexts in between.
+  - **Shared:** rerouting (I Lemma 6.17, extended to semirings) and inversion (linear masking, nonlinear masking, or exact triangular inversion). Specific to each model: adequacy and separation.
+  - **Instances:** all five results above. In each, the reading factors through a map of the kinds found for F1: forgetting labels, weighted cardinality, the character of the groups, the regime quotient, or the charge relabelling.
+  - Above the class of contexts where adequacy holds, the relation can get finer, as with counter contexts and ground contexts.
 
 **I8. Composition: take the sum, then execute the shared symbols.**
 *Derivation · proved · paper, hand, Lean · derive: associativity is staging.*
@@ -521,12 +528,13 @@ flowchart LR
 - **The wires law:** (σ + wires_S along ρ)_S = ρ_*σ, for ρ with ρ(S) ∩ S = ∅ that fixes σ's other head symbols [Lean: #679 `Series.execution_add_wires`]. It contains both identity laws and the merge step of the trace.
 
 **I10. Masking: two theorems and their instances.**
-*Specialisation · proved; generalising nonlinear masking, and the Boolean rows as its instances, open (F7) · paper, Lean · keep the two theorems and derive the instances.*
+*Specialisation · proved; nonlinear masking over semirings and the Boolean rows as its instances, by hand (F7) · paper, Lean, hand · keep the two theorems and derive the instances.*
 - **Two theorems.**
   - Linear masking (I Thm 6.15) holds for any commutative monoid and a finite order, and is exact when the monoid is cancellative up to absorption.
   - Nonlinear masking (I Thm 6.18) holds for derivation systems with values in [0, ∞] only.
   - Linear masking with values in [0, ∞] is a case of nonlinear masking (Paper I, after Def 6.16).
-  - Which other value systems nonlinear masking allows is open (F7).
+  - **Which value systems nonlinear masking allows** [hand, checked; F7]. Over a commutative semiring, with coefficients from a set C, it holds on well-founded systems exactly when the sum is cancellative up to absorption and if b + c₂x = c₂x, then c₁b + c₃x = c₃x, for all coefficients. Off well-founded systems it also needs no zero divisors. The instances are in 5.3.
+  - On well-founded orders both theorems are instances of one inversion of a triangular transform over a monoid cancellative up to absorption, given rerouting [hand, checked; F7]. Nonlinear masking off well-founded systems, which I Thm 6.20 needs, has its own argument.
 - **The six places:**
 
   | Monoid | Order | Place |
@@ -539,8 +547,8 @@ flowchart LR
   | the monoid of the regime | flows | IV Def 4.11, Thm 4.12 (RES-029, RES-030) |
 
 - **Status** [paper]. IV's proof of Thm 4.8 applies Paper I's masking theorem in [0, ∞], and names the Boolean case. Lean has only the [0, ∞] instance.
-- **The Boolean rows** may be I Thm 6.18 with values in {0, ∞}, which is closed under sum and product [hypothesis; F7]. Each row has parts of its own, such as the supply of fresh symbols in I Thm C.5.
-- **Masking is absorption by a one-point focus** [hand, checked]. With III Def 3.7, p is masked exactly when u(p) is absorbed by the focus {u_{>p}}.
+- **The Boolean rows are instances** [hand, checked; F7]. Put ∞ on the literals or flows and order them by generality: masking leaves the most general ones. This gives the equivalence of (b) and (c) in I Thm C.5(2) without fresh symbols, the antichain half of C.5(1), C.5(3) given (a) ⟺ (b), and the equality and rank parts of IV Prop 4.5(3). Each row keeps parts of its own: adequacy, separation through fresh symbols, and the complexity bound.
+- **Masking is absorption by a one-point focus** [hand, checked]. With III Def 3.7, p is masked exactly when u(p) is absorbed by the focus {u_{>p}}. This identification is pointwise only [hand, checked; F7]: the normal form is not monotone, so it is no closure operator, and at F_fin the least element of a closure is the empty point.
 - **Distinction: N and N_φ represent different equivalences** [paper; values checked]. N represents equal ground weights; N_φ represents equivalence at φ.
   - Witness: IV Ex 1.1 (RES-001), where x∘u = log 4·[ ] and x∘v = ∞·[ ].
   - Neither extends to infinitely many flows (IV Section 4.5).
@@ -626,6 +634,7 @@ flowchart LR
 
 **I19. On the unit, Paper III's scalars are Girard's phase space.**
 *Identity · proved · hand (checked) · unify: name the phase space once.* On the unit, x∘u = u + x. So the polar is the phase-space dual in (Sc, +), with the focus as the pole, and the closed predicates on the unit are the facts.
+- **Masking in a phase space** [hand, checked; F7]. In a monoid cancellative up to absorption, masking is absorption at a one-point focus of this kind. Sc is not such a monoid, so masking runs in Paper IV's quotients of [0, ∞] instead (I22).
 
 **I20. Grounding and execution.**
 *Representation on supports, distinction on weights · proved · paper, hand (checked) · keep the bridge.*
@@ -642,6 +651,7 @@ flowchart LR
 
 **I22. The regime as Paper III's observational class of the scalar.**
 *Identity · conjectured · unchecked · keep provisional until it is checked.* At the five foci, the classes computed from III Prop 3.13(2) are said to be the regimes of IV's table. The argument has not been checked independently.
+- **The regimes' monoids** [hand, checked; F7]: the quotients of [0, ∞] by the identity, the support map and the total map. Masking is exact in each, and agrees with masking upstairs. The identification with Paper III's classes stays unchecked.
 
 **I23. Finite presentation.**
 *Equivalence by duality, and derivation · proved · paper, hand (checked) · derive: drop the redundant clause.*
@@ -904,12 +914,19 @@ Which contraction systems give models is F5, answered in Section 9.1.
 
 | Monoid | Kind | Normal form |
 | --- | --- | --- |
-| [0, ∞] | cancellative up to absorption | N deletes values absorbed by the weights above them |
+| [0, ∞] | cancellative up to absorption; nonlinear masking needs finite coefficients (F7) | N deletes values absorbed by the weights above them |
 | the Booleans | cancellative up to absorption | the maximal elements |
 | the trivial monoid | cancellative up to absorption | everything is deleted |
 | ℕ and ℝ≥0 | cancellative | N is the identity |
-| cardinals | cancellative up to absorption [hand] | — |
+| cardinals | cancellative up to absorption [hand]; nonlinear masking with finite coefficients (F7) | — |
 | the scalars Sc | not cancellative up to absorption [hand, witness] | masking must be done coordinate by coordinate |
+| max-times on [0, ∞], with (sup C)² ≤ inf C | cancellative up to absorption, as a chain (F7) | N deletes values not above a weight above them |
+| max-min on a chain, with one coefficient | cancellative up to absorption, as a chain (F7) | as for max-times |
+| rings without zero divisors | cancellative; nonlinear masking on every system, and the transform is injective (F7) | N is the identity |
+| ℤ/6 and the dual numbers | cancellative; nonlinear masking only on well-founded systems (F7) | N is the identity |
+| pairs of Booleans | not cancellative up to absorption; part (1) of nonlinear masking holds and (2) fails (F7) | — |
+
+The F7 rows are by hand, checked. An idempotent monoid is cancellative up to absorption exactly when it is a chain [hand, checked; F7].
 
 ### 5.4 Foci and categories with a focus
 
@@ -954,8 +971,8 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | the rules and Prog (III Section 2; #678, #679) | structural law | principal | keep; F5: every system in the papers' form gives a model, with the wires law exactly when it has a unit series | #678: core, with an instance at 1 from #679; a model instance can follow F5's theorems | keep |
 | the flow (II Section 4.4) | special case of staging, plus the flow equation | supporting | derive from staging | — | keep as a corollary |
 | regimes, exact conditions and freezing (II Sections 5.4–5.6) | where the operators are conditional expectations | supporting | keep | #677 | keep |
-| masking and derivation systems (I Section 6.2; IV Thms 4.8 and 4.12) | the inversion method | core | two theorems: linear masking with the monoid as a parameter, and nonlinear masking over [0, ∞]; generalising the second is open (F7) (I10) | linear masking for every monoid cancellative up to absorption | state them before any interaction |
-| full abstraction (I Sections 6.3–6.4; IV Section 4; #674) | characterisation | principal | results to keep; one theorem is F6 | the normal forms at three foci; #674's | keep: Thms 6.20 and 6.33 and Cor 6.34 central; Cors 6.21 and 6.22 and Prop 6.24 supporting; Cor 6.30, Ex 6.31 and Thm 6.32 as obstructions |
+| masking and derivation systems (I Section 6.2; IV Thms 4.8 and 4.12) | the inversion method | core | two theorems: linear masking with the monoid as a parameter, and nonlinear masking over semirings under F7's conditions (I10) | linear masking for every monoid cancellative up to absorption; nonlinear masking fits a commutative semiring with a predicate for cancellation up to absorption (F7) | state them before any interaction |
+| full abstraction (I Sections 6.3–6.4; IV Section 4; #674) | characterisation | principal | results to keep; F6 gives one theorem of which all five are instances | the normal forms at three foci; #674's; the triangular inversion generalises #674's induction (F6) | keep: Thms 6.20 and 6.33 and Cor 6.34 central; Cors 6.21 and 6.22 and Prop 6.24 supporting; Cor 6.30, Ex 6.31 and Thm 6.32 as obstructions |
 | observation (III Section 3) | phase space on the unit, focussed orthogonality elsewhere | core | keep | — | keep |
 | types, general part (III Def 4.1 to Prop 4.13; #680) | structure over a category with a focus | core | state once over any category with a focus | #680: core; apply it at Prog | state once |
 | types, Prog-specific (III Thm 4.7, Props 4.16 to 4.18 and examples) | model | supporting | model and examples | — | examples |
@@ -1094,7 +1111,7 @@ A proposal. The order follows the backbone, not the ease of porting.
 
 ### 9.1 Foundational questions
 
-Building the map raised eight questions about the foundations. Each comes from a relationship or a witness above. Answers enter the map once they are checked: F1, F3, F4, F5, F8a and F8b are answered below, the answers to F6 and F7 are being checked, and F2 is being researched.
+Building the map raised eight questions about the foundations. Each comes from a relationship or a witness above. Answers enter the map once they are checked: all but F2 are answered below, and F2 is being researched.
 
 - **F1. What is a map between two interaction theories?** Five transfers of execution are proved separately: forgetting labels (I26), weighted cardinality (I3), counters to charged edges (I5), relational to ground contraction (I27) and grounding (I20). No notion of morphism makes "execution commutes" one theorem with these as instances.
   - **Answered** for contraction systems (record on #681, checked).
@@ -1122,7 +1139,12 @@ Building the map raised eight questions about the foundations. Each comes from a
     - The hypothesis holds up to equivalence: Prog is equivalent, not isomorphic, to the Int construction on its one-sided part, with execution as the trace.
     - The value of a closed loop depends on the system: ∞·[ ] in plain unification, and 0 when contraction may not close a cycle (5.2).
 - **F6. Can full abstraction be one theorem,** with the class of contexts and the reading as parameters (I7)?
+  - **Answered: yes** (record on #681, checked). One theorem with four hypotheses: adequacy, rerouting, separation and inversion. Rerouting and inversion are shared theorems; adequacy and separation are specific to each model. I Thms 6.20 and 6.33, IV Thms 4.8 and 4.12, and #674's theorem are instances (I7).
 - **F7. Are masking and foci one structure?** Masking is absorption at a one-point focus (I10), the scalars on the unit form a phase space (I19), and tight types are concepts (I18). Also: the algebraic hypotheses of nonlinear masking, and whether the Boolean rows of I10 follow from I Thm 6.18.
+  - **Answered** (record on #681, checked).
+    - Not one structure: they compose. Pointwise, masking is absorption at a one-point focus. A value focus reads through weighted cardinality, then a quotient of [0, ∞] in which masking is exact, then masking there. The only single structure is the polarity built from the transform, which says nothing new.
+    - Nonlinear masking holds over a commutative semiring on well-founded systems exactly when the sum is cancellative up to absorption and the coefficients satisfy one absorption condition; with no zero divisors, on every system (I10, 5.3).
+    - The Boolean rows follow, for their normal-form parts; fresh symbols serve only separation (I10).
 - **F8a. When does acceptance reduce to a group?** For which rule monoids does acceptance factor through a group, and is the closed part then a Fuglede–Kadison determinant over it? This is Q15.
   - **Answered** (record on #681, checked).
     - Acceptance factors through a group exactly when solvable cycles are closed under inserting and deleting solvable cycles, at each state of the canonical control. There is then a canonical groupoid, with torsion-free vertex groups.
@@ -1142,7 +1164,7 @@ F8a and F8b were one question in the first list, and were answered separately.
 - **Q3.** Answered in shape by I7. What remains:
   - two-sided contexts;
   - weights under structural maximality;
-  - counts without finiteness;
+  - counts without finiteness, where F7's toy suggests a masking theorem [hypothesis];
   - the normal form of counter programmes at absorbing foci.
 - **Q4.** Answered: associativity in Prog is an instance of staging (I8).
 - **Q5.** Answered by I18. What remains: the monoidal and \*-autonomous structure of the categories of types over a symmetric monoidal closed category.
