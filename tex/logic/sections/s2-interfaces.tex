@@ -335,11 +335,13 @@ $\sum_E \sigma(E) \, z E$, evaluated at $z = 1$. \compII\ proves staging at
 $1$ in the same way, for programmes with groups and obligations (its
 Corollary ``At one'').
 
-A bijection $\rho$ of the set of symbols \emph{relabels} a series by
-replacing the symbol $\sy a$ of each literal $\sy a^{\pm}(t)$ with
-$\rho(\sy a)$; terms, and the symbols inside them, are left alone.
-Relabelling keeps links, equations, unifiers and isomorphisms of
-interactions, so $(\rho\sigma)_{\rho(R)} = \rho(\sigma_R)$.
+A map $\rho$ from the set of symbols to itself \emph{relabels} a series
+by replacing the symbol $\sy a$ of each literal $\sy a^{\pm}(t)$ with
+$\rho(\sy a)$; terms, and the symbols inside them, are left alone. When
+$\rho$ is a bijection, relabelling keeps links, equations, unifiers and
+isomorphisms of interactions, so $(\rho\sigma)_{\rho(R)} = \rho(\sigma_R)$.
+A map that is not injective \emph{merges} symbols, and can create links
+(Proposition~\ref{prop:trace}).
 
 % ---------------------------------------------------------------------------
 \subsection{Interfaces and composition}\label{sec:prog}
@@ -421,11 +423,11 @@ one instance of the index of $E$. So $\mathrm{id}_S \circ f$ is $f$
 relabelled, with the same weights, infinite ones included; in the same way
 $f \circ \mathrm{id}_R = f$.
 
-\emph{Tensor.} For $f \colon R \to S$, $g \colon S \to Q$, $f' \colon R'
-\to S'$ and $g' \colon S' \to Q'$, independent parts~(X3) gives
+\emph{Tensor.} For $f \colon R \to S$, $g \colon S \to Q$, $f_2 \colon
+R_2 \to S_2$ and $g_2 \colon S_2 \to Q_2$, independent parts~(X3) gives
 \begin{leftdisplay}
-(g \otimes g') \circ (f \otimes f') = (f + g + f' + g')_{S \cup S'} =
-  (g \circ f) \otimes (g' \circ f'),
+(g \otimes g_2) \circ (f \otimes f_2) = (f + g + f_2 + g_2)_{S \cup S_2} =
+  (g \circ f) \otimes (g_2 \circ f_2),
 \end{leftdisplay}
 and $\mathrm{id}_R \otimes \mathrm{id}_S = \mathrm{id}_{R \otimes S}$. The
 associativity, unit and symmetry isomorphisms are wires between relabelled
@@ -558,14 +560,16 @@ are negative and those on $S$ positive.
 \begin{enumerate}
 \item $\Progp$ is a traced symmetric monoidal category. The trace of $f
   \colon R \otimes Q \to S \otimes Q'$, where $Q'$ is a relabelled copy of
-  $Q$, is $\mathrm{Tr}^Q(f) := (\rho f)_Q$, where $\rho$ relabels $Q'$ to
-  $Q$.
+  $Q$, is $\mathrm{Tr}^Q(f) := (\rho f)_Q$, where $\rho$ merges $Q'$ into
+  $Q$: it maps each symbol $\sy a'$ of $Q'$ to $\sy a$ and fixes the other
+  symbols.
 \item Let $\sigma$ be a series at $1$ whose literals have their symbols in
-  a finite set $R$, and $\tilde\sigma$ the series $\sigma$ with its
-  positive literals relabelled to a copy $R'$ of $R$: a morphism
-  $\tilde\sigma \colon R \to R'$ of $\Progp$. For $Q \subseteq R$,
-  $\sigma_Q$ is $\mathrm{Tr}^Q(\tilde\sigma)$, with its positive literals
-  relabelled back.
+  a finite set $R$, and $\tilde\sigma$ the series $\sigma$ in which the
+  symbol $\sy a$ of each positive literal is replaced by its copy $\sy a'$
+  in a relabelled copy $R'$ of $R$: a morphism $\tilde\sigma \colon R \to
+  R'$ of $\Progp$. For $Q \subseteq R$, $\sigma_Q$ is
+  $\mathrm{Tr}^Q(\tilde\sigma)$ with $(R \setminus Q)'$ merged into
+  $R \setminus Q$.
 \item $\Prog$ is isomorphic to $\mathrm{Int}(\Progp)$, the compact closed
   category of Joyal, Street and Verity \cite{JoyalStreetVerity1996}: an
   interface $R$ corresponds to the pair $(R^+, R^-)$ of its sets of
@@ -581,8 +585,16 @@ are negative and those on $S$ positive.
 \otimes (\swap \circ \mathrm{cup}_Q))$ is a trace of $f$, the canonical one
 \cite{JoyalStreetVerity1996}. In $\Prog$ its wires join the outputs of $f$
 on $Q'$ to its inputs on $Q$, through a path of three wires. By
-staging~(X2) and the identity law (Theorem~\ref{thm:prog}), which make
-composing with wires relabel, it is $(\rho f)_Q$. Its literals are those
+staging~(X2) and the identity law (Theorem~\ref{thm:prog}), the path
+composes to one wire from each symbol $\sy a'$ of $Q'$ to $\sy a$.
+Executing $Q'$ first replaces each literal of $f$ on $\sy a'$ by one on
+$\sy a$, by the step \emph{Identities} of that proof, which links only
+literals on the executed symbols and so applies although $f$ has literals
+on $Q$. So the trace is $(\rho f)_Q$. A bijection in place of $\rho$ would
+not do: one that maps $Q'$ onto $Q$ moves $Q$ off itself, so no literal
+on $Q$ can be linked, and for $f = \mathrm{id}_Q$ it gives $\zs$, while
+the trace is $\dim Q = \infty \cdot \emptyconf$
+(Example~\ref{rem:dimension}). The trace's literals are those
 of $f$ on $R$ and on $S$, so it is a morphism of $\Progp$ when $f$ is one,
 and the trace restricts to $\Progp$, which contains the unit, the tensor
 products and the symmetries. (2) is~(1) with $R \setminus Q$ in place of

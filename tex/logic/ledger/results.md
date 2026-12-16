@@ -20,13 +20,13 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-004](#log-004) | Definition 2.4 | Execution of graded series |  |  | [sections/s2-interfaces.tex:217](../sections/s2-interfaces.tex#L217) |
 | [LOG-005](#log-005) | Definition 2.5 | `Series at $1$` |  |  | [sections/s2-interfaces.tex:266](../sections/s2-interfaces.tex#L266) |
 | [LOG-006](#log-006) | Lemma 2.6 | Three rules | by hand |  | [sections/s2-interfaces.tex:293](../sections/s2-interfaces.tex#L293) |
-| [LOG-007](#log-007) | Definition 2.7 | `Interfaces and the category $\Prog$` |  |  | [sections/s2-interfaces.tex:356](../sections/s2-interfaces.tex#L356) |
-| [LOG-008](#log-008) | Theorem 2.8 | A compact closed category | by hand |  | [sections/s2-interfaces.tex:388](../sections/s2-interfaces.tex#L388) |
-| [LOG-009](#log-009) | Example 2.9 | Evaluation after coevaluation |  |  | [sections/s2-interfaces.tex:451](../sections/s2-interfaces.tex#L451) |
-| [LOG-010](#log-010) | Remark 2.10 | Why at one, and why signs |  |  | [sections/s2-interfaces.tex:531](../sections/s2-interfaces.tex#L531) |
-| [LOG-011](#log-011) | Proposition 2.11 | Execution is a trace | by hand |  | [sections/s2-interfaces.tex:554](../sections/s2-interfaces.tex#L554) |
-| [LOG-012](#log-012) | Example 2.12 | Wires under structural maximality |  |  | [sections/s2-interfaces.tex:629](../sections/s2-interfaces.tex#L629) |
-| [LOG-013](#log-013) | Lemma 2.13 | `Scalars of $\Prog$` | by hand |  | [sections/s2-interfaces.tex:766](../sections/s2-interfaces.tex#L766) |
+| [LOG-007](#log-007) | Definition 2.7 | `Interfaces and the category $\Prog$` |  |  | [sections/s2-interfaces.tex:358](../sections/s2-interfaces.tex#L358) |
+| [LOG-008](#log-008) | Theorem 2.8 | A compact closed category | by hand |  | [sections/s2-interfaces.tex:390](../sections/s2-interfaces.tex#L390) |
+| [LOG-009](#log-009) | Example 2.9 | Evaluation after coevaluation |  |  | [sections/s2-interfaces.tex:453](../sections/s2-interfaces.tex#L453) |
+| [LOG-010](#log-010) | Remark 2.10 | Why at one, and why signs |  |  | [sections/s2-interfaces.tex:533](../sections/s2-interfaces.tex#L533) |
+| [LOG-011](#log-011) | Proposition 2.11 | Execution is a trace | by hand |  | [sections/s2-interfaces.tex:556](../sections/s2-interfaces.tex#L556) |
+| [LOG-012](#log-012) | Example 2.12 | Wires under structural maximality |  |  | [sections/s2-interfaces.tex:641](../sections/s2-interfaces.tex#L641) |
+| [LOG-013](#log-013) | Lemma 2.13 | `Scalars of $\Prog$` | by hand |  | [sections/s2-interfaces.tex:778](../sections/s2-interfaces.tex#L778) |
 | [LOG-014](#log-014) | Example 3.1 | One symbol |  |  | [sections/s3-observation.tex:9](../sections/s3-observation.tex#L9) |
 | [LOG-015](#log-015) | Definition 3.2 | Outcomes and foci |  |  | [sections/s3-observation.tex:72](../sections/s3-observation.tex#L72) |
 | [LOG-016](#log-016) | Proposition 3.3 | Counts and the measurement | by hand |  | [sections/s3-observation.tex:155](../sections/s3-observation.tex#L155) |
@@ -332,7 +332,7 @@ sets of symbols.
 
 <a id="log-007"></a>
 
-- Label `def:prog`; [sections/s2-interfaces.tex:356–377](../sections/s2-interfaces.tex#L356); Section 2.3 (Interfaces and composition).
+- Label `def:prog`; [sections/s2-interfaces.tex:358–379](../sections/s2-interfaces.tex#L358); Section 2.3 (Interfaces and composition).
 - Fingerprint `5a3694a4a917d3b9`.
 
 ```latex
@@ -362,12 +362,12 @@ outside it.
 
 <a id="log-008"></a>
 
-- Label `thm:prog`; [sections/s2-interfaces.tex:388–396](../sections/s2-interfaces.tex#L388); Section 2.3 (Interfaces and composition).
-- Proofs: [sections/s2-interfaces.tex:399–444](../sections/s2-interfaces.tex#L399).
+- Label `thm:prog`; [sections/s2-interfaces.tex:390–398](../sections/s2-interfaces.tex#L390); Section 2.3 (Interfaces and composition).
+- Proofs: [sections/s2-interfaces.tex:401–446](../sections/s2-interfaces.tex#L401).
 - Status: by hand, proof in the paper
 - Cites: [Definition 2.5](#log-005), [Lemma 2.3](#log-003).
 - Cited by: [Proposition 2.11](#log-011), [Lemma 2.13](#log-013), [Theorem 5.25](#log-070), [Proposition 7.13](#log-099), [Lemma A.2](#log-117).
-- Fingerprint `7f6ff0fb22b5e0a3`, proofs `df5ac423661c6a12`.
+- Fingerprint `7f6ff0fb22b5e0a3`, proofs `9fcf2d40d805c738`.
 
 ```latex
 $\Prog$ is a compact closed category, with the tensor product $R \otimes
@@ -383,9 +383,9 @@ they compose by addition, and $\mathrm{id}_I = \zs$.
 
 <a id="log-009"></a>
 
-- Label `rem:dimension`; [sections/s2-interfaces.tex:451–486](../sections/s2-interfaces.tex#L451); Section 2.3 (Interfaces and composition).
+- Label `rem:dimension`; [sections/s2-interfaces.tex:453–488](../sections/s2-interfaces.tex#L453); Section 2.3 (Interfaces and composition).
 - Cites: [Lemma 2.3](#log-003).
-- Cited by: [Lemma 2.13](#log-013).
+- Cited by: [Proposition 2.11](#log-011), [Lemma 2.13](#log-013).
 - Fingerprint `b1f2a0cf4bae4468`.
 
 ```latex
@@ -429,7 +429,7 @@ identities.
 
 <a id="log-010"></a>
 
-- Label `rem:why-one`; [sections/s2-interfaces.tex:531–542](../sections/s2-interfaces.tex#L531); Section 2.3 (Interfaces and composition).
+- Label `rem:why-one`; [sections/s2-interfaces.tex:533–544](../sections/s2-interfaces.tex#L533); Section 2.3 (Interfaces and composition).
 - Fingerprint `37cbfb3ad7f0734c`.
 
 ```latex
@@ -449,11 +449,11 @@ $\emptyconf$ comes from the link inside $f$.
 
 <a id="log-011"></a>
 
-- Label `prop:trace`; [sections/s2-interfaces.tex:554–575](../sections/s2-interfaces.tex#L554); Section 2.4 (Execution is a trace).
-- Proofs: [sections/s2-interfaces.tex:578–598](../sections/s2-interfaces.tex#L578).
+- Label `prop:trace`; [sections/s2-interfaces.tex:556–579](../sections/s2-interfaces.tex#L556); Section 2.4 (Execution is a trace).
+- Proofs: [sections/s2-interfaces.tex:582–610](../sections/s2-interfaces.tex#L582).
 - Status: by hand, proof in the paper
-- Cites: [Theorem 2.8](#log-008).
-- Fingerprint `6037487233816cbe`, proofs `0a2ed4ab37b36b19`.
+- Cites: [Theorem 2.8](#log-008), [Example 2.9](#log-009).
+- Fingerprint `a5fc952f241b7f95`, proofs `65a5dd1792e76544`.
 
 ```latex
 Let $\Progp$ be the full subcategory of $\Prog$ on the interfaces whose
@@ -462,14 +462,16 @@ are negative and those on $S$ positive.
 \begin{enumerate}
 \item $\Progp$ is a traced symmetric monoidal category. The trace of $f
   \colon R \otimes Q \to S \otimes Q'$, where $Q'$ is a relabelled copy of
-  $Q$, is $\mathrm{Tr}^Q(f) := (\rho f)_Q$, where $\rho$ relabels $Q'$ to
-  $Q$.
+  $Q$, is $\mathrm{Tr}^Q(f) := (\rho f)_Q$, where $\rho$ merges $Q'$ into
+  $Q$: it maps each symbol $\sy a'$ of $Q'$ to $\sy a$ and fixes the other
+  symbols.
 \item Let $\sigma$ be a series at $1$ whose literals have their symbols in
-  a finite set $R$, and $\tilde\sigma$ the series $\sigma$ with its
-  positive literals relabelled to a copy $R'$ of $R$: a morphism
-  $\tilde\sigma \colon R \to R'$ of $\Progp$. For $Q \subseteq R$,
-  $\sigma_Q$ is $\mathrm{Tr}^Q(\tilde\sigma)$, with its positive literals
-  relabelled back.
+  a finite set $R$, and $\tilde\sigma$ the series $\sigma$ in which the
+  symbol $\sy a$ of each positive literal is replaced by its copy $\sy a'$
+  in a relabelled copy $R'$ of $R$: a morphism $\tilde\sigma \colon R \to
+  R'$ of $\Progp$. For $Q \subseteq R$, $\sigma_Q$ is
+  $\mathrm{Tr}^Q(\tilde\sigma)$ with $(R \setminus Q)'$ merged into
+  $R \setminus Q$.
 \item $\Prog$ is isomorphic to $\mathrm{Int}(\Progp)$, the compact closed
   category of Joyal, Street and Verity \cite{JoyalStreetVerity1996}: an
   interface $R$ corresponds to the pair $(R^+, R^-)$ of its sets of
@@ -482,7 +484,7 @@ are negative and those on $S$ positive.
 
 <a id="log-012"></a>
 
-- Label `prop:wires`; [sections/s2-interfaces.tex:629–658](../sections/s2-interfaces.tex#L629); Section 2.5 (Wires under other requirements).
+- Label `prop:wires`; [sections/s2-interfaces.tex:641–670](../sections/s2-interfaces.tex#L641); Section 2.5 (Wires under other requirements).
 - Fingerprint `fd5b7dadae2db7e1`.
 
 ```latex
@@ -520,8 +522,8 @@ number of classes under structural maximality.
 
 <a id="log-013"></a>
 
-- Label `interfaces:lem-scalars`; [sections/s2-interfaces.tex:766–792](../sections/s2-interfaces.tex#L766); Section 2.6 (Scalars).
-- Proofs: [sections/s2-interfaces.tex:795–809](../sections/s2-interfaces.tex#L795).
+- Label `interfaces:lem-scalars`; [sections/s2-interfaces.tex:778–804](../sections/s2-interfaces.tex#L778); Section 2.6 (Scalars).
+- Proofs: [sections/s2-interfaces.tex:807–821](../sections/s2-interfaces.tex#L807).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 2.8](#log-008), [Example 2.9](#log-009).
 - Cited by: [Proposition 3.6](#log-019), [Proposition 3.9](#log-022), [Proposition 3.10](#log-023), [Proposition 3.14](#log-027), [Theorem 5.9](#log-054), [Corollary 5.11](#log-056), [Proposition 5.13](#log-058), [Proposition 5.17](#log-062), [Proposition 5.24](#log-069).

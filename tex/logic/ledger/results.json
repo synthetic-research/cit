@@ -207,8 +207,8 @@
    "title": "Interfaces and the category $\\Prog$",
    "label": "def:prog",
    "file": "sections/s2-interfaces.tex",
-   "line": 356,
-   "end_line": 377,
+   "line": 358,
+   "end_line": 379,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "none",
@@ -231,8 +231,8 @@
    "title": "A compact closed category",
    "label": "thm:prog",
    "file": "sections/s2-interfaces.tex",
-   "line": 388,
-   "end_line": 396,
+   "line": 390,
+   "end_line": 398,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "by hand",
@@ -241,8 +241,8 @@
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 399,
-     "end_line": 444
+     "line": 401,
+     "end_line": 446
     }
    ],
    "cites": [
@@ -258,7 +258,7 @@
     "prop:choice-identities"
    ],
    "fingerprint": "7f6ff0fb22b5e0a3",
-   "proof_fingerprint": "df5ac423661c6a12",
+   "proof_fingerprint": "9fcf2d40d805c738",
    "statement": "$\\Prog$ is a compact closed category, with the tensor product $R \\otimes\nS$ on objects and $f \\otimes g := f + g$ on morphisms, the unit $I$ and the\ndual $R^*$. The unit $\\mathrm{cup}_R \\colon I \\to R^* \\otimes R$ and the\ncounit $\\mathrm{cap}_R \\colon R \\otimes R^* \\to I$ of the duality are the\nwires of $\\mathrm{id}_R$, which lie on $R^* \\otimes R$, the interface of\nboth. The scalars $\\Sc$ are the scalars of Definition~\\ref{def:at-one};\nthey compose by addition, and $\\mathrm{id}_I = \\zs$.",
    "checks": []
   },
@@ -270,8 +270,8 @@
    "title": "Evaluation after coevaluation",
    "label": "rem:dimension",
    "file": "sections/s2-interfaces.tex",
-   "line": 451,
-   "end_line": 486,
+   "line": 453,
+   "end_line": 488,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "none",
@@ -283,6 +283,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "prop:trace",
     "interfaces:lem-scalars"
    ],
    "fingerprint": "b1f2a0cf4bae4468",
@@ -298,8 +299,8 @@
    "title": "Why at one, and why signs",
    "label": "rem:why-one",
    "file": "sections/s2-interfaces.tex",
-   "line": 531,
-   "end_line": 542,
+   "line": 533,
+   "end_line": 544,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "none",
@@ -322,8 +323,8 @@
    "title": "Execution is a trace",
    "label": "prop:trace",
    "file": "sections/s2-interfaces.tex",
-   "line": 554,
-   "end_line": 575,
+   "line": 556,
+   "end_line": 579,
    "section": "2.4",
    "section_title": "Execution is a trace",
    "status_class": "by hand",
@@ -332,18 +333,19 @@
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 578,
-     "end_line": 598
+     "line": 582,
+     "end_line": 610
     }
    ],
    "cites": [
-    "thm:prog"
+    "thm:prog",
+    "rem:dimension"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "6037487233816cbe",
-   "proof_fingerprint": "0a2ed4ab37b36b19",
-   "statement": "Let $\\Progp$ be the full subcategory of $\\Prog$ on the interfaces whose\nsigns are all $+$. In a morphism $R \\to S$ of $\\Progp$, the literals on $R$\nare negative and those on $S$ positive.\n\\begin{enumerate}\n\\item $\\Progp$ is a traced symmetric monoidal category. The trace of $f\n  \\colon R \\otimes Q \\to S \\otimes Q'$, where $Q'$ is a relabelled copy of\n  $Q$, is $\\mathrm{Tr}^Q(f) := (\\rho f)_Q$, where $\\rho$ relabels $Q'$ to\n  $Q$.\n\\item Let $\\sigma$ be a series at $1$ whose literals have their symbols in\n  a finite set $R$, and $\\tilde\\sigma$ the series $\\sigma$ with its\n  positive literals relabelled to a copy $R'$ of $R$: a morphism\n  $\\tilde\\sigma \\colon R \\to R'$ of $\\Progp$. For $Q \\subseteq R$,\n  $\\sigma_Q$ is $\\mathrm{Tr}^Q(\\tilde\\sigma)$, with its positive literals\n  relabelled back.\n\\item $\\Prog$ is isomorphic to $\\mathrm{Int}(\\Progp)$, the compact closed\n  category of Joyal, Street and Verity \\cite{JoyalStreetVerity1996}: an\n  interface $R$ corresponds to the pair $(R^+, R^-)$ of its sets of\n  positive and of negative symbols, all made positive, and a morphism to\n  itself.\n\\end{enumerate}",
+   "fingerprint": "a5fc952f241b7f95",
+   "proof_fingerprint": "65a5dd1792e76544",
+   "statement": "Let $\\Progp$ be the full subcategory of $\\Prog$ on the interfaces whose\nsigns are all $+$. In a morphism $R \\to S$ of $\\Progp$, the literals on $R$\nare negative and those on $S$ positive.\n\\begin{enumerate}\n\\item $\\Progp$ is a traced symmetric monoidal category. The trace of $f\n  \\colon R \\otimes Q \\to S \\otimes Q'$, where $Q'$ is a relabelled copy of\n  $Q$, is $\\mathrm{Tr}^Q(f) := (\\rho f)_Q$, where $\\rho$ merges $Q'$ into\n  $Q$: it maps each symbol $\\sy a'$ of $Q'$ to $\\sy a$ and fixes the other\n  symbols.\n\\item Let $\\sigma$ be a series at $1$ whose literals have their symbols in\n  a finite set $R$, and $\\tilde\\sigma$ the series $\\sigma$ in which the\n  symbol $\\sy a$ of each positive literal is replaced by its copy $\\sy a'$\n  in a relabelled copy $R'$ of $R$: a morphism $\\tilde\\sigma \\colon R \\to\n  R'$ of $\\Progp$. For $Q \\subseteq R$, $\\sigma_Q$ is\n  $\\mathrm{Tr}^Q(\\tilde\\sigma)$ with $(R \\setminus Q)'$ merged into\n  $R \\setminus Q$.\n\\item $\\Prog$ is isomorphic to $\\mathrm{Int}(\\Progp)$, the compact closed\n  category of Joyal, Street and Verity \\cite{JoyalStreetVerity1996}: an\n  interface $R$ corresponds to the pair $(R^+, R^-)$ of its sets of\n  positive and of negative symbols, all made positive, and a morphism to\n  itself.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -354,8 +356,8 @@
    "title": "Wires under structural maximality",
    "label": "prop:wires",
    "file": "sections/s2-interfaces.tex",
-   "line": 629,
-   "end_line": 658,
+   "line": 641,
+   "end_line": 670,
    "section": "2.5",
    "section_title": "Wires under other requirements",
    "status_class": "none",
@@ -378,8 +380,8 @@
    "title": "Scalars of $\\Prog$",
    "label": "interfaces:lem-scalars",
    "file": "sections/s2-interfaces.tex",
-   "line": 766,
-   "end_line": 792,
+   "line": 778,
+   "end_line": 804,
    "section": "2.6",
    "section_title": "Scalars",
    "status_class": "by hand",
@@ -388,8 +390,8 @@
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 795,
-     "end_line": 809
+     "line": 807,
+     "end_line": 821
     }
    ],
    "cites": [
