@@ -102,5 +102,6 @@ import TranscendentalSyntaxMathlib.Lists.Cycles.Counters.Grading
 import TranscendentalSyntaxMathlib.Lists.Cycles.Counters.LogDet
 import TranscendentalSyntaxMathlib.Lists.Cycles.Counters.Trace
 import TranscendentalSyntaxMathlib.Lists.Translation.Execution
+import TranscendentalSyntaxMathlib.Lists.Translation.Groupoids
 import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences

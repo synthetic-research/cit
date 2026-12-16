@@ -315,9 +315,14 @@ sets of symbols.
   on $S$ and $\tau$ none on $R$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper; the graded rules are cited from
-% [II]: Correspondence, Presentation invariance, Staging under completeness
-% and Independent parts
+% status: partly Lean: at 1, (X1)
+% Contraction.AtOne.Programme.Presents.execution_eq, (X2)
+% Contraction.AtOne.Series.execution_empty and
+% Contraction.AtOne.Series.execution_staging, and (X3)
+% Contraction.AtOne.Series.execution_independent, at main d26d58cd; by hand:
+% in (X1), that execution commutes with taking values at 1, proof in the
+% paper; the graded rules are cited from [II]: Correspondence, Presentation
+% invariance, Staging under completeness and Independent parts
 
 For graded series the rules are theorems of \compII: (X1) is its Theorem
 ``Correspondence'' with its Corollary ``Presentation invariance'', (X2) is
@@ -396,7 +401,30 @@ wires of $\mathrm{id}_R$, which lie on $R^* \otimes R$, the interface of
 both. The scalars $\Sc$ are the scalars of Definition~\ref{def:at-one};
 they compose by addition, and $\mathrm{id}_I = \zs$.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: for every family of series that satisfies the rules
+% Contraction.Logic.ExecutionRules, in place of the series at 1, the category
+% Contraction.Logic.Prog, by Contraction.Logic.Prog.comp_assoc,
+% Contraction.Logic.Prog.comp_id and Contraction.Logic.Prog.id_comp; its
+% symmetric monoidal structure, by
+% Contraction.Logic.Prog.tensorHom_comp_tensorHom,
+% Contraction.Logic.Prog.pentagon_wires, Contraction.Logic.Prog.triangle_wires
+% and Contraction.Logic.Prog.braiding_def; its duals, by
+% Contraction.Logic.Prog.coevaluation_evaluation,
+% Contraction.Logic.Prog.evaluation_coevaluation,
+% Contraction.Logic.Prog.exactPairingDual and
+% Contraction.Logic.Prog.exactPairingOfDual, with cup and cap the wires of the
+% identity, Contraction.Logic.Prog.coevaluation_ofDual_series and
+% Contraction.Logic.Prog.evaluation_ofDual_series; and its scalars,
+% Contraction.Logic.Prog.scalarsMulEquiv,
+% Contraction.Logic.Prog.exists_scalar_relabel,
+% Contraction.Logic.Prog.scalar_comp_series and
+% Contraction.Logic.Prog.id_unit_series; at 1, the steps Composition,
+% Contraction.AtOne.Series.execution_noLiteralOn,
+% Contraction.AtOne.Series.heads_execution and
+% Contraction.AtOne.Series.LiesOn.execution, and Identities,
+% Contraction.AtOne.Series.execution_add_wires and
+% Contraction.AtOne.Series.execution_add_wires_relabel, at main d26d58cd; by
+% hand: that the series at 1 form such a family, proof in the paper
 
 \begin{proof}
 \emph{Composition.} The execution $(f + g)_S$ has no literal on $S$, and
@@ -802,7 +830,22 @@ Let $R$, $S$ and $Q$ be interfaces.
   \emptyconf$ for $R \ne I$, and $\dim I = \zs$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: at 1, (1) Contraction.AtOne.Series.isScalar_zero,
+% Contraction.AtOne.Series.IsScalar.add,
+% Contraction.AtOne.Series.add_eq_zero_iff and
+% Contraction.AtOne.Series.emptyConfiguration_ne_zero, (2)
+% Contraction.AtOne.Series.add_infinity, (3)
+% Contraction.AtOne.Series.execution_add_scalar,
+% Contraction.AtOne.Series.compose_add_scalar_left and
+% Contraction.AtOne.Series.compose_add_scalar_right, and (4)
+% Contraction.AtOne.Series.execution_eq_literalFree and
+% Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn; for every
+% family of series that satisfies the rules Contraction.Logic.ExecutionRules,
+% the monoid of scalars in (1), Contraction.Logic.Prog.scalarsMulEquiv, (3)
+% Contraction.Logic.Prog.Hom.addScalar, Contraction.Logic.Prog.addScalar_comp
+% and Contraction.Logic.Prog.comp_addScalar, and the value of dim I in (5),
+% Contraction.Logic.Prog.dim_unit_series, at main d26d58cd; by hand: the value
+% of dim R for R other than I in (5), proof in the paper
 
 \begin{proof}
 (1) The monoid is that of Theorem~\ref{thm:prog}. Weights are

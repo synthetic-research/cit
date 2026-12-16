@@ -141,11 +141,19 @@ a_1^+]$ to $[\sy a_2^+]$, so it sends $K$ into $K$, by transfer
 focus (Theorem~\ref{thm:interval-formulas}(2)); but it is not the series
 of a proof net, which is the wire $w = [\sy a_1^-(y), \sy a_2^+(y)]$.
 
-\paragraph{Proofs by hand.}
+\paragraph{Proofs by hand and in Lean.}
 Lemma~\ref{lem:free-action} and Fact~\ref{fact:tidy} are also proved in
-Lean \cite{TSRepo}. The other results are proved by hand only, and the
-computed checks of Appendix~\ref{app:checks} test some of them on
-examples.
+Lean \cite{TSRepo}. So are parts of Sections~\ref{sec:interfaces}
+to~\ref{sec:types}, in a general form: the rules of
+Lemma~\ref{lem:at-one} at~$1$; the category of Theorem~\ref{thm:prog},
+with its symmetric monoidal structure, its duals and its scalars, over
+every family of series that satisfies the rules of execution; and parts of
+the results of Sections~\ref{sec:observation} and~\ref{sec:types} on
+polars, closed predicates and types, for a category with a focus in place
+of $\Prog$. That the series at~$1$ form such a family, so that $\Prog$
+at~$1$ is an instance, is proved by hand only. The other results are
+proved by hand only, and the computed checks of
+Appendix~\ref{app:checks} test some of them on examples.
 % status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq,
 % Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and
 % Contraction.tidy_unique, at main 8438f77d
@@ -245,14 +253,23 @@ with a linear exponential comonad interprets the proofs of MELL
 comonad \cite[p.~140]{Mellies2009}, for which a cartesian category of
 comonoids suffices \cite[p.~163]{Mellies2009}; and if the induced functor
 to the commutative comonoids is full and faithful, the adjunction defines
-a Lafont category in the extended sense \cite[p.~177]{Mellies2009}. A
-Seely category has finite products, and neither $\Prog$, nor
+a Lafont category in the extended sense \cite[p.~177]{Mellies2009}.
+Geoffroy, Tasson and Walch characterise, through finitary approximants,
+when the exponential of a model is Lafont, and find that integrable cones
+are and K\"othe spaces are not \cite{GeoffroyTassonWalch2026}; for $\Prog$
+and $\Kar(\Prog)$ the universal property already fails over the unit
+comonoid (Proposition~\ref{prop:no-cofree}). A Seely category has finite products, and neither $\Prog$, nor
 $\Kar(\Prog)$, nor any category of types here has them
 (Proposition~\ref{prop:no-products}); in a compact closed category,
 finite products would already be biproducts \cite[Thm.~1]{Houston2008}.
 Theorem~\ref{thm:exponential-types} lifts the exponential to types, with
 generators that play the part of Hyland and Schalk's linear distribution
-\cite{HylandSchalk2003}. Fully complete models of linear logic with
+\cite{HylandSchalk2003}. Hamano lifts the free exponential through Hyland
+and Schalk's double glueing when the orthogonality is reciprocal
+\cite{Hamano2026}; $\Kar(\Prog)$ has no free exponential
+(Proposition~\ref{prop:no-cofree}), and
+Theorem~\ref{thm:exponential-types} lifts the exponential of
+Theorem~\ref{thm:exponential} instead. Fully complete models of linear logic with
 exponentials exist elsewhere: Melli\`es's asynchronous games for
 propositional linear logic \cite{Mellies2005}, and ludics with
 repetitions for a polarised MELL \cite{BasaldellaFaggian2011}. The line of

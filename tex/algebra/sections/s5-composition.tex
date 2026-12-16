@@ -257,7 +257,16 @@ In particular, under (C4), $\D_B$, $\Dforced_B$ and $\Dfree_\tau$ commute
 with each other, for all sets $B$ and parameter vectors $\tau$; and
 $\cp_{B,R}$ commutes with $\Dfree_\tau$, also on the symbols of $B$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: on formal combinations of configurations, with D_Phi
+% the operator Contraction.LinearContractionSystem.selected, (1)
+% Contraction.LinearContractionSystem.weighted_comm and (2)
+% Contraction.LinearContractionSystem.project_weighted_comm; on the
+% configuration algebra through Contraction.commute_descend,
+% Contraction.LinearContractionSystem.weighted_equivariant and
+% Contraction.LinearContractionSystem.project_equivariant; and the closing
+% sentence through the fields of the operators
+% Contraction.LinearContractionSystem.classOperators, at main d26d58cd; by
+% hand: the series, coefficientwise, proof in the paper
 
 Both parts are read pair by pair. By (C1), contracting a pair keeps the
 types of the other positions, so it does not change which later pairs
@@ -277,9 +286,16 @@ $B'$ sets of symbols. On $\series{\Lam}$,
 In particular $\E_{m',R} \, \E_{m,R} = \E_{m + m',R}$ for all
 multiplicities $m$ and $m'$, and $\E_{0,R}$ is the identity.
 \end{theorem}
-% status: by hand, proof in the paper; computed indirectly, on the series
-% of programmes through Theorem thm:correspondence, checks M1, M3 and M4 of
-% Appendix app:checks
+% status: partly Lean: on the configuration algebra,
+% Contraction.LinearContractionSystem.classExpectation_mul_classExpectation
+% and Contraction.LinearContractionSystem.classExpectation_zero_empty, and for
+% multiplicities Contraction.MultiplicityOperators.multiplicityExpectation_add
+% and Contraction.MultiplicityOperators.multiplicityExpectation_zero, for the
+% operators Contraction.LinearContractionSystem.classOperators by
+% Contraction.LinearContractionSystem.classExpectation_eq, at main d26d58cd;
+% by hand: the series, coefficientwise, proof in the paper; computed
+% indirectly, on the series of programmes through Theorem thm:correspondence,
+% checks M1, M3 and M4 of Appendix app:checks
 
 No regime is assumed, and locality (C3) is not used. A forced pair on $f$
 has a required end, which must be linked at the first stage whose forced
@@ -333,9 +349,17 @@ multiplicities, and let $A$, $B$ and $A_1, \dots, A_n$ be sets of symbols.
   e^{\D_{A \cup B} + \Dfree_{A \cap B}} e^S$.
 \end{enumerate}
 \end{corollary}
-% status: by hand, proof in the paper; computed, (2) for two and three
-% stages on the series of programmes, checks M3 and M4 of Appendix
-% app:checks
+% status: partly Lean: for operators of multiplicities on a commutative
+% algebra whose expectations fix 1, in place of the configuration algebra, (1)
+% Contraction.MultiplicityOperators.execution_zero and
+% Contraction.MultiplicityOperators.execution_execution, (2)
+% Contraction.MultiplicityOperators.execution_stages,
+% Contraction.MultiplicityOperators.foldl_execution and
+% Contraction.MultiplicityOperators.execution_comm, and (3)
+% Contraction.MultiplicityOperators.execution_execution_indicator, at main
+% d26d58cd; by hand: the configuration algebra as such an algebra, and stellar
+% resolution in (1), proof in the paper; computed, (2) for two and three
+% stages on the series of programmes, checks M3 and M4 of Appendix app:checks
 
 Taking logarithms turns the theorem into~(1), induction on the number of
 stages gives~(2), and~(3) reads off the multiplicity $1_A + 1_B$, which is
@@ -432,8 +456,17 @@ write $\E_f := \E_{\{f\},R}$.
 Stellar resolution satisfies (R) (\compI, Lemma ``Stellar resolution is a
 contraction system''), so there every ``only then'' holds.
 \end{corollary}
-% status: by hand, proof in the paper; computed, (3) in check L3 and in the
-% exact-conditions check of Appendix app:checks
+% status: partly Lean: on the configuration algebra, (1) without the monoid
+% isomorphism,
+% Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_of and,
+% under (R),
+% Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_iff, and
+% (3) Contraction.LinearContractionSystem.classExpectation_tower and, under
+% (R), Contraction.LinearContractionSystem.classExpectation_tower_iff, at main
+% d26d58cd; by hand: (2), the isomorphism in (1), the series, coefficientwise,
+% and the closing sentence on stellar resolution, proof in the paper;
+% computed, (3) in check L3 and in the exact-conditions check of Appendix
+% app:checks
 
 On a symbol $f$ outside $\Sym_{\mathrm{free}}$ every edge of
 $\Graph_{\{f\}}[L]$ is forced, so $\Dfree_{\{f\}}$ vanishes on $\Lam_L$,
@@ -586,8 +619,20 @@ $\E_B := \E_{B,R}$ and $\Img := \Img_{B,R}$.
 Stellar resolution satisfies (C1)--(C4) and (R), and its products are
 realised.
 \end{theorem}
-% status: by hand, proof in the paper; computed, check L2 and the
-% exact-conditions check of Appendix app:checks
+% status: partly Lean: (1) on the configuration algebra,
+% Contraction.LinearContractionSystem.classExpectation_mem_image,
+% Contraction.LinearContractionSystem.classExpectation_eq_self_of_covering
+% and, under (R),
+% Contraction.LinearContractionSystem.classExpectation_eq_self_iff; (2) on
+% representatives, for a combination F and a configuration G,
+% Contraction.LinearContractionSystem.expectation_mulRight_of_noPositionOn and
+% Contraction.LinearContractionSystem.expectation_mulRight_of_full, and, for
+% configurations F and G read in classes, both directions,
+% Contraction.LinearContractionSystem.toOrbits_module_law_iff, at main
+% d26d58cd; by hand: (2) for combinations F and G read in classes, the series,
+% coefficientwise, and the closing sentence on stellar resolution, proof in
+% the paper; computed, check L2 and the exact-conditions check of Appendix
+% app:checks
 
 Sufficiency is read on configurations. In the covering regime a
 configuration in $\Img \cap \Lam_L$ has no pair on $B$, since one end of

@@ -120,7 +120,43 @@ Fix a focus $\foc$ and an interface $R$.
   $\mathrm{G}' = \mathrm{G}$ exactly when $\foc$ rejects $s_\infty$.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: for a category with a focus in place of Prog, with the
+% condition that false is closed, on the points or on the tests, in place of
+% the rejection of s_infinity, (1)
+% Contraction.Logic.CompatibleType.allTests_isInterval_iff,
+% Contraction.Logic.CompatibleType.allPoints_isInterval_iff,
+% Contraction.Logic.CompatibleType.isTight_allTests and
+% Contraction.Logic.CompatibleType.isTight_allPoints, and, for a scalar that
+% absorbs on both sides in place of s_infinity and an interface with a point
+% and a test,
+% Contraction.Logic.CompatibleType.allTests_isInterval_iff_of_absorbing and
+% Contraction.Logic.CompatibleType.allPoints_isInterval_iff_of_absorbing, (2)
+% Contraction.Logic.CompatibleType.isMap_allTests and
+% Contraction.Logic.CompatibleType.isMap_allPoints, (3)
+% Contraction.Logic.CompatibleType.allTestsAdjunction,
+% Contraction.Logic.CompatibleType.allPointsAdjunction,
+% Contraction.Logic.IntervalType.allTestsAdjunction,
+% Contraction.Logic.IntervalType.allPointsAdjunction,
+% Contraction.Logic.TightType.allTestsAdjunction,
+% Contraction.Logic.TightType.allPointsAdjunction,
+% Contraction.Logic.CompatibleType.forget_preservesLimits,
+% Contraction.Logic.CompatibleType.forget_preservesColimits,
+% Contraction.Logic.IntervalType.forget_preservesLimits,
+% Contraction.Logic.IntervalType.forget_preservesColimits,
+% Contraction.Logic.TightType.forget_preservesLimits and
+% Contraction.Logic.TightType.forget_preservesColimits, and (4)
+% Contraction.Logic.CompatibleType.isTight_closedAllTests,
+% Contraction.Logic.CompatibleType.isTight_closedAllPoints,
+% Contraction.Logic.CompatibleType.isMap_closedAllTests,
+% Contraction.Logic.CompatibleType.isMap_closedAllPoints,
+% Contraction.Logic.IntervalType.closedAllTestsAdjunction,
+% Contraction.Logic.IntervalType.closedAllPointsAdjunction,
+% Contraction.Logic.TightType.closedAllTestsAdjunction,
+% Contraction.Logic.TightType.closedAllPointsAdjunction,
+% Contraction.Logic.CompatibleType.closedAllTests_eq_allTests_iff and
+% Contraction.Logic.CompatibleType.closedAllPoints_eq_allPoints_iff, at main
+% d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog and Lemma
+% interfaces:lem-scalars
 
 \begin{proof}
 (1) There is nothing to check for compatibility. The predicate $\true$ is
@@ -208,7 +244,20 @@ Fix a focus and an interface $R$.
   test condition.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: for a category with a focus in place of Prog, with the
+% dual type over the opposite category in (3), (1)
+% Contraction.Logic.CompatibleType.isInterval_ival,
+% Contraction.Logic.CompatibleType.testPolar_tests_ival,
+% Contraction.Logic.CompatibleType.IsInterval.ival_eq and
+% Contraction.Logic.IntervalType.equivPairs, (2)
+% Contraction.Logic.CompatibleType.isMap_ival_iff, (3)
+% Contraction.Logic.CompatibleType.dual_ival, and (4)
+% Contraction.Logic.CompatibleType.isTight_ival_self,
+% Contraction.Logic.CompatibleType.IsTight.ival_eq,
+% Contraction.Logic.CompatibleType.mapsTo_points_iff_mapsTo_tests and
+% Contraction.Logic.CompatibleType.isMap_iff_of_isTight, at main d26d58cd; by
+% hand: Prog at 1 as an instance, with the dual type on R* in (3), Theorem
+% thm:prog
 
 \begin{proof}
 (1) If $U$ and $X$ are closed and $U \le \pol(X)$, then $U' := \pol(X)$
@@ -280,7 +329,12 @@ isomorphism of categories
 &\CatI \cong \CatE.
 \end{leftdisplay}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: for a category with a focus in place of Prog,
+% Contraction.Logic.IntervalType.toIdentitySeriesFullyFaithful and
+% Contraction.Logic.IntervalType.toIdentitySeries_obj_bijective, with
+% Contraction.Logic.IntervalType.toArrow and
+% Contraction.Logic.IntervalType.toArrowFullyFaithful, at main d26d58cd; by
+% hand: Prog at 1 as an instance, Theorem thm:prog
 
 \begin{proof}
 By Theorem~\ref{thm:intervals}(4), $\mathrm{id}_R$ is a map $\ival{U}{U}
@@ -329,7 +383,20 @@ on objects, and let both act on maps as the identity on series.
   $\clp \clt A \to A$ exactly when its points are.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: for a category with a focus in place of Prog, (1)
+% Contraction.Logic.CompatibleType.closePoints,
+% Contraction.Logic.CompatibleType.closePointsAdjunction,
+% Contraction.Logic.CompatibleType.closePointsAdjunction_unit_app and
+% Contraction.Logic.CompatibleType.isMap_closePointsObj_iff, (2)
+% Contraction.Logic.CompatibleType.closeTests,
+% Contraction.Logic.CompatibleType.closeTestsAdjunction,
+% Contraction.Logic.CompatibleType.closeTestsAdjunction_counit_app and
+% Contraction.Logic.CompatibleType.isMap_closeTestsObj_iff, and (3)
+% Contraction.Logic.CompatibleType.isMap_id_closePointsObj_closeTestsObj_iff,
+% Contraction.Logic.CompatibleType.isMap_closePointsObj_closeTestsObj_id_iff,
+% Contraction.Logic.CompatibleType.closePointsIntervalAdjunction and
+% Contraction.Logic.CompatibleType.closeTestsIntervalAdjunction, at main
+% d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog
 
 \begin{proof}
 (1) As $U \le \pol(X)$ and $\pol(X)$ is closed, $\cl(U) \le \pol(X)$, so
@@ -432,7 +499,14 @@ $\lowf$ and $\upf$ are functors $\CatI \to \CatT$, and $\upf \dashv \iota
 \dashv \lowf$, with identities of $\Prog$ as units and counits. Moreover
 $\lowf(A^*) = (\upf A)^*$ and $\upf(A^*) = (\lowf A)^*$.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: for a category with a focus in place of Prog, with the
+% dual type over the opposite category, Contraction.Logic.IntervalType.low,
+% Contraction.Logic.IntervalType.up,
+% Contraction.Logic.IntervalType.upAdjunction and
+% Contraction.Logic.IntervalType.lowAdjunction, with identities as units and
+% counits, and the duals, Contraction.Logic.CompatibleType.low_dual and
+% Contraction.Logic.CompatibleType.up_dual, at main d26d58cd; by hand: Prog at
+% 1 as an instance, with the dual type on R*, Theorem thm:prog
 
 \begin{proof}
 Under the isomorphism $\CatI \cong \CatE$ of
@@ -529,7 +603,18 @@ types.
   hom from $A$ to $\cunitm$ is $A^* \ctm \cunitm = A^*$.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: for a monoidal closed category with a focus in place of
+% Prog, with the par defined without duals and the par of A* and B read as the
+% internal hom Contraction.Logic.CompatibleType.linearHom, (1)
+% Contraction.Logic.CompatibleType.tensor and
+% Contraction.Logic.CompatibleType.mem_linearHom_points, (2) currying the
+% other factor, Contraction.Logic.CompatibleType.isMap_tensor_iff and
+% Contraction.Logic.CompatibleType.isMap_curry_iff, (3) up to the right
+% unitor, Contraction.Logic.CompatibleType.tensorUnitIso, and in (4) the
+% tensor and the par of maps, Contraction.Logic.CompatibleType.IsMap.tensor
+% and Contraction.Logic.CompatibleType.IsMap.par, at main d26d58cd; by hand:
+% the rest of (4), proof in the paper, and Prog at 1 as an instance, Theorem
+% thm:prog
 
 \begin{proof}
 (1) By staging (Lemma~\ref{lem:at-one}), $z \circ (u + v) = (z \circ u +
@@ -587,7 +672,26 @@ types.
   structure. The maps $\unitp \to A$ are the points satisfying $U$.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: for a monoidal closed category with a focus in place of
+% Prog, with the par defined without duals and the par of A* and B read as an
+% internal hom, (1) Contraction.Logic.CompatibleType.tensorTests_eq,
+% Contraction.Logic.CompatibleType.isTestClosed_tensorTests,
+% Contraction.Logic.CompatibleType.intervalTensor_eq_ival,
+% Contraction.Logic.CompatibleType.intervalPar_eq_ival,
+% Contraction.Logic.CompatibleType.intervalUnit_eq_ival and
+% Contraction.Logic.CompatibleType.parUnit_eq_ival, (2)
+% Contraction.Logic.CompatibleType.setOf_isMap_eq,
+% Contraction.Logic.CompatibleType.linearHom_points_eq and
+% Contraction.Logic.CompatibleType.isInterval_intervalHom, and in (3) the
+% tensor and the par of maps,
+% Contraction.Logic.CompatibleType.IsMap.intervalTensor and
+% Contraction.Logic.CompatibleType.IsMap.intervalPar, of tight types,
+% Contraction.Logic.CompatibleType.isTight_intervalTensor and
+% Contraction.Logic.CompatibleType.isTight_intervalPar, currying,
+% Contraction.Logic.CompatibleType.isMap_curry_iff_intervalTensor, and its
+% last sentence, Contraction.Logic.CompatibleType.isMap_intervalUnit_iff, at
+% main d26d58cd; by hand: the rest of (3), proof in the paper, and Prog at 1
+% as an instance, Theorem thm:prog
 
 The proof (Appendix~\ref{app:interval-formulas}) unfolds the definitions
 by staging. For~(1), a test $z$ of $A \ctp B$, read as a morphism $R \to
@@ -647,7 +751,22 @@ the tensor and the par of the kind, and $1$ for the unit of its tensor.
 A \tgt\ type with no point is $\mathrm{L}(R)$, and a \tgt\ type with no
 test is $\mathrm{G}(R)$.
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: for a monoidal category with a focus in place of Prog,
+% with the par defined without duals and with the condition that false is
+% closed in place of the rejection of s_infinity, (2) for compatible types
+% and, except G(R) par B, for interval types,
+% Contraction.Logic.CompatibleType.allTests_tensor,
+% Contraction.Logic.CompatibleType.allTests_intervalTensor,
+% Contraction.Logic.CompatibleType.closedAllTests_intervalTensor,
+% Contraction.Logic.CompatibleType.par_allPoints and
+% Contraction.Logic.CompatibleType.intervalPar_closedAllPoints, and in (3)
+% that there is no map from the unit to L(I),
+% Contraction.Logic.CompatibleType.not_isMap_intervalUnit_allTests and
+% Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests, at main
+% d26d58cd; by hand: (1), in (2) G(R) par B for interval types and the
+% equations for tight types, the rest of (3) and the closing sentence, proof
+% in the paper, and Prog at 1 as an instance, Theorem thm:prog and Lemma
+% interfaces:lem-scalars
 
 \begin{proof}
 (1) The interfaces of $A \otimes B$, $1$ and $A^*$ are $R \otimes S$, $I$
@@ -728,7 +847,18 @@ for $1 \le k \le n$, be \intv\ types.
   $\pol(\foc)$.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: for a monoidal category with a focus in place of Prog,
+% with the par defined without duals, (1) without its last sentence,
+% Contraction.Logic.CompatibleType.low_intervalTensor,
+% Contraction.Logic.CompatibleType.up_intervalPar,
+% Contraction.Logic.CompatibleType.low_intervalUnit,
+% Contraction.Logic.CompatibleType.up_intervalUnit,
+% Contraction.Logic.CompatibleType.low_parUnit,
+% Contraction.Logic.CompatibleType.up_parUnit,
+% Contraction.Logic.CompatibleType.isMap_up_intervalTensor and
+% Contraction.Logic.CompatibleType.isMap_low_intervalPar, at main d26d58cd; by
+% hand: (2) and the last sentence of (1), proof in the paper, and Prog at 1 as
+% an instance, Theorem thm:prog
 
 Both parts are read off Theorem~\ref{thm:interval-formulas}(1): (1) as
 $\tp$ and $\tm$ are monotone, and (2) by induction on the bracketing, as
@@ -832,7 +962,13 @@ $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
   \zs$ is a map $\unitm \to \unitp$.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: for a monoidal category with a focus in place of Prog,
+% with the par defined without duals, the first sentence,
+% Contraction.Logic.CompatibleType.intervalUnit_eq_ival_absorbed,
+% Contraction.Logic.CompatibleType.isTight_intervalUnit,
+% Contraction.Logic.CompatibleType.parUnit_eq_ival and
+% Contraction.Logic.CompatibleType.isTight_parUnit, at main d26d58cd; by hand:
+% the rest, proof in the paper, and Prog at 1 as an instance, Theorem thm:prog
 
 The maps between the units are scalars, and
 Proposition~\ref{observation:units}(2)--(4) decides them: the identity is a map $\unitm
