@@ -146,6 +146,7 @@ lower bound developed in [research issue #660](https://github.com/synthetic-rese
 | `Contraction/Logic/AtOne/Parts.lean` | Rule (X3) at 1 (Paper III, Lemma 2.6) without its condition `R ∩ S = ∅`, and inert parts: `(τ + α)_S = τ_S + α` when `α` has no literal on `S`. |
 | `Contraction/Logic/AtOne/Relabelling.lean` | Relabelling at 1 (Paper III, after Lemma 2.6): a bijection of the symbols, acting on the heads of literals only, keeps links, equations and acceptance, so `(ρσ)_{ρ(R)} = ρ(σ_R)`. |
 | `Contraction/Logic/AtOne/Scalars.lean` | Paper III's scalars at 1 (Lemma 2.13, items 1 to 4): a zero-sum-free nontrivial monoid, the absorbing scalar `s_∞`, scalars passing through composition, and the vacuum: a series on an interface executes to its literal-free part. |
+| `Contraction/Logic/AtOne/Identity.lean` | The identity law at 1 (Paper III, Theorem 2.8, proof): a series executed on `S` with the wires of `S` is relabelled along them, with the same weights; every accepted interaction is one list with one wire on each of its literals on `S`, and has no automorphism but the identity. |
 
 The scanner lower bound is 2^D for the left-hole presentation rank of any
 observationally equivalent finite flat presentation under the explicit fresh

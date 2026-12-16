@@ -52,3 +52,4 @@ import Contraction.Logic.AtOne.Staging
 import Contraction.Logic.AtOne.Parts
 import Contraction.Logic.AtOne.Relabelling
 import Contraction.Logic.AtOne.Scalars
+import Contraction.Logic.AtOne.Identity
