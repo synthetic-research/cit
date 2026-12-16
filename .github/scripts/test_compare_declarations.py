@@ -34,10 +34,13 @@ class CompareTest(unittest.TestCase):
         return status, out.getvalue()
 
     def test_equal_lists_agree(self):
-        status, out = self.run_main([self.write(*FLIP)], [self.write(*reversed(FLIP))])
+        # The lines of a record after its kind line, and the records, may come in any order.
+        sign = ["T.Sign\tkind\tinductive", "T.Sign\ttype\tSort(1)"]
+        status, out = self.run_main(
+            [self.write(*FLIP, *sign)], [self.write(*sign, FLIP[0], *reversed(FLIP[1:]))])
         self.assertEqual(status, 0)
         self.assertIn("definition: 1 before, 1 after", out)
-        self.assertIn("The 1 declarations agree.", out)
+        self.assertIn("The 2 declarations agree.", out)
 
     def test_changed_value_is_reported(self):
         changed = FLIP[:2] + ["T.Sign.flip\tvalue\tv2"]
@@ -62,7 +65,23 @@ class CompareTest(unittest.TestCase):
         lemma = ["private T.aux\tkind\ttheorem", "private T.aux\ttype\tP"]
         status, out = self.run_main([self.write(*lemma, *lemma)], [self.write(*lemma)])
         self.assertEqual(status, 1)
-        self.assertIn("changed: private T.aux: kind, type", out)
+        self.assertIn("changed: private T.aux: 2 declarations before and 1 after", out)
+
+    def test_fields_stay_with_their_declaration(self):
+        # Two private declarations of one name exchange their reducibility: the fields of the
+        # side are the same, but no record is.
+        def twin(value, reducibility):
+            return ["private T.twin\tkind\tdefinition", f"private T.twin\tvalue\t{value}",
+                    f"private T.twin\treducibility\t{reducibility}"]
+        before = twin(0, "@[reducible]") + twin(1, "")
+        after = twin(0, "") + twin(1, "@[reducible]")
+        status, out = self.run_main([self.write(*before)], [self.write(*after)])
+        self.assertEqual(status, 1)
+        self.assertIn("changed: private T.twin: reducibility, value", out)
+
+    def test_record_must_start_with_its_kind_line(self):
+        with self.assertRaises(SystemExit):
+            self.run_main([self.write(*reversed(FLIP))], [self.write(*FLIP)])
 
     def test_malformed_line_is_refused(self):
         with self.assertRaises(SystemExit):

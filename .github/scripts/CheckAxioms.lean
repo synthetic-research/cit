@@ -25,7 +25,8 @@ Run from the repository root after `lake build`:
 
     lake env lean --run .github/scripts/CheckAxioms.lean
 
-and, for the package `transcendental-syntax-mathlib/` (library `Contraction`), from its directory after its build:
+and, for the package `transcendental-syntax-mathlib/` (library `TranscendentalSyntaxMathlib`),
+from its directory after its build:
 
     lake env lean --run ../.github/scripts/CheckAxioms.lean --library TranscendentalSyntaxMathlib
 
