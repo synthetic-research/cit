@@ -67,7 +67,7 @@ Execution/               12
   Labelled/               4   labelled execution, the four modules that do not use staging
 Staging/                 20   today's Composition/
   Labelled/               6   labelled staging: Adequacy, Algebra, Coherence, Fibres, PreExecution, Rigidity
-Ground/                  15   every ground module (Execution/Ground*, GroundBasis, GroundMaxima, GroundWitness)
+Ground/                  14   every ground module (Execution/Ground*, GroundBasis, GroundMaxima, GroundWitness), less ProbeShape
 Width/                        Paper IV's width, from today's Resource* modules
   Chains/                 9   paths, closure, height, overlay, sharpness; Protected*
   BinaryClauses/          6   interactions, executions and residuals of binary clauses; DirectedChain
