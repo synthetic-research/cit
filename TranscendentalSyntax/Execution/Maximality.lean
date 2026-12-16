@@ -23,7 +23,7 @@ strictly extends it.
   position `k` of some clause `i`. A fresh instance of `i`, linked from `o` at position `k`, is a
   strict extension (`addLink`).
 
-The order ignores solvability, hence *structurally* maximal. `Examples/Instantiation.lean` gives a
+The order ignores solvability, hence *structurally* maximal. `Examples/Execution/Instantiation.lean` gives a
 solvable interaction that no solvable interaction strictly extends, and that is still not
 complete for `Completion.maximal`.
 

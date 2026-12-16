@@ -58,7 +58,7 @@ abbrev Clause (Symbol : Type) := List (Item Symbol)
 - **One vocabulary of symbols.** A symbol occurs inside terms, or signed at the head of a literal. Nothing in the theory compares the two uses, so ES2022's separate colours and function symbols are recovered by taking `Symbol` to be their disjoint union.
 - **Signs occur only at the head of a literal, by construction.** Every clause is therefore in ES2022's objective fragment without a hypothesis, and substitution never turns a term into a literal. Mathematically `±f(t)` is a term with a signed head, so the items of a clause are its terms, as the user chose. Lean gives literals their own type only to keep signs at the head.
 - Two literals are **complementary** when their signs differ, their symbols are equal and their arguments unify after renaming apart. This is ES2022's duality (Definition 2.11): `r ⋈ r′` when `{r = op(r′)}` has a solution, where `op` flips the sign. No literal is complementary to itself, because its sign is not opposite to its own.
-- **Signs and symbols are structure, not an encoding in lists.** The simplification series encodes them in lists: `±c(t)` as `[c, [t]]` or `[[t], c]`, linked through the pattern `[[x, y], [y, x]]`. That encoding needs side conditions in every proof: no bare variable as a linking term, and no symbol that is a one-element list. It becomes a theorem in `Examples/`, not the definition [Lean: `Examples/ListEncoding`, `Examples/ListReading`]. The exact side condition is that no term item has a two-element list as an instance: no term item is a variable, `[a, b]`, `[a | x]` or `[a, b | x]`. Excluding variables and two-element lists is not enough, since `[c | x]` links with the encoding of `−c(t)`. A symbol is never a one-element list, because symbols are atoms.
+- **Signs and symbols are structure, not an encoding in lists.** The simplification series encodes them in lists: `±c(t)` as `[c, [t]]` or `[[t], c]`, linked through the pattern `[[x, y], [y, x]]`. That encoding needs side conditions in every proof: no bare variable as a linking term, and no symbol that is a one-element list. It becomes a theorem in `Examples/`, not the definition [Lean: `Examples/Encodings/ListEncoding`, `Examples/Encodings/ListReading`]. The exact side condition is that no term item has a two-element list as an instance: no term item is a variable, `[a, b]`, `[a | x]` or `[a, b | x]`. Excluding variables and two-element lists is not enough, since `[c | x]` links with the encoding of `−c(t)`. A symbol is never a one-element list, because symbols are atoms.
 - A **clause** is a finite list of items: terms and literals. Its variables are local: each use of a clause renames them apart.
 - A **programme** is a finite list of clauses when written. Theorems are stated for a **family** of clauses indexed by any type, because an execution (§2.6) can have infinitely many results and staging feeds them back as a programme.
 
@@ -128,7 +128,7 @@ The library states staging generically (§6, decision 9). A first part `Ψ` give
 - the number of classes: finite, or exactly one;
 - ES2022's orthogonalities: ⊥fin (finitely many classes), ⊥1 (exactly one class) and ⊥R (exactly one class, whose resolvent is, up to permutation and renaming, the clause of all terms of the programme). When the programme has infinitely many terms, they form no clause, and ⊥R fails.
 
-The library's tests are ⊥fin and ⊥1. Under closure, staging preserves them, and preserves uniqueness with a given resolvent. It does not preserve ⊥R, whose expected resolvent is recomputed from the staged programme (§4.2, item 4). ⊥R stays in `Sources/` with its counterexample.
+The library's tests are ⊥fin and ⊥1. Under closure, staging preserves them, and preserves uniqueness with a given resolvent. It does not preserve ⊥R, whose expected resolvent is recomputed from the staged programme (§4.2, item 4). ⊥R stays with the sources, in `Sources/Tests/`, and its counterexample is in `Audit/`.
 
 In ⊥R's expected resolvent the terms of different clauses are renamed apart; the old library joined them as printed. The two readings agree when every term is ground, as in the ⊥R counterexamples of the audit and of §4.2, item 4, and can differ otherwise (§6, decision 12).
 
@@ -174,25 +174,25 @@ Every item is now proved. The last column names the modules; [the results map](r
 | --- | --- | --- | --- |
 | Terms, unification, staged unification | F33, and the certified unifier | `Terms/` | [Lean: `Terms/`] |
 | Literals, complementarity and its instances, no self-complementary literal | F1, F2, F4, F31 | `Interactions/`; F1 holds by construction and F2 automatically, since symbols are selected by name | [Lean: `Interactions/Literals`; in ES2022's words `Sources/ES2022`, `Sources/Correspondence`] |
-| Execution as classes and as resolvents; structural maximality as the absence of linkable unlinked items; covers; stuck clauses; the loop [+b(X), −b(X)] | F7–F9, F13, F32, F34, F35 | `Execution/` | [Lean: `Execution/`, `Interactions/Invariance`, `Examples/Loop`; in ES2022's words `Sources/Correspondence`, `Sources/Audit/Constellations`] |
-| Expansion, contraction and their surjection; counts per resolvent; the split by hypothesis; rigidity, rigidity from finiteness and the finite case; instantiation; the ground case; staging by symbols | F14, F15, F36–F44 | `Composition/` | [Lean: `Composition/`, `Execution/Rigidity`, `Terms/PrincipalRenaming`, `Examples/Irredundance`, `Examples/WitnessSymmetry`, `Examples/Competition`] |
-| Enriched execution and hiding: the embedding of diagrams, adequacy, congruence, hiding twice, counts | F45–F50 | `Composition/Hiding/` | [Lean: `Composition/Hiding/`, `Examples/EnrichedLabels`] |
-| The library's own staging results under structural maximality | F28–F30 | `Composition/` | [Lean: `Composition/RenamingStages`, `Composition/Locations`, `Testing/Trefoil`, `Examples/LocatedLinear`] |
-| The audit: statements of ES2022 and Eng's thesis that fail | F3, F5, F6, F10–F12, F16–F27 | `Sources/` | [Lean: `Sources/Audit/`, `Sources/ES2022`, `Sources/Correspondence`, with the examples they read in `Examples/`] |
+| Execution as classes and as resolvents; structural maximality as the absence of linkable unlinked items; covers; stuck clauses; the loop [+b(X), −b(X)] | F7–F9, F13, F32, F34, F35 | `Execution/` | [Lean: `Execution/`, `Interactions/Invariance`, `Cycles/Loop`; in ES2022's words `Sources/Correspondence`, `Audit/Constellations`] |
+| Expansion, contraction and their surjection; counts per resolvent; the split by hypothesis; rigidity, rigidity from finiteness and the finite case; instantiation; the ground case; staging by symbols | F14, F15, F36–F44 | `Staging/` | [Lean: `Staging/`, `Execution/Rigidity`, `Terms/Unification/PrincipalRenaming`, `Examples/Staging/Irredundance`, `Examples/Staging/WitnessSymmetry`, `Examples/Staging/Competition`] |
+| Enriched execution and hiding: the embedding of diagrams, adequacy, congruence, hiding twice, counts | F45–F50 | `Execution/Labelled/`, `Staging/Labelled/` | [Lean: `Execution/Labelled/`, `Staging/Labelled/`, `Examples/Execution/EnrichedLabels`] |
+| The library's own staging results under structural maximality | F28–F30 | `Staging/` | [Lean: `Staging/RenamingStages`, `Staging/Locations`, `Sources/Tests/Trefoil`, `Examples/Tests/LocatedLinear`] |
+| The audit: statements of ES2022 and Eng's thesis that fail | F3, F5, F6, F10–F12, F16–F27 | `Audit/` | [Lean: `Audit/`, `Sources/ES2022`, `Sources/Correspondence`, with the examples they read in `Examples/`] |
 
 ### 4.2 The closure results
 
 These were found during the simplification series and proved by hand. Each is now proved in the library, in the modules marked after it; [the results map](results-map.md) names the declarations. What stays by hand is marked [hand].
 
-1. **Structural maximality is closure on the required literals** (§2.5). Given the paper's Fact 2.10 this is immediate. Its content is the account of what staging loses. Closure's requirement depends only on symbols and survives staging. Structural maximality's is recomputed on resolvents and shrinks in three ways: a required literal is instantiated so that its partners no longer match (instantiation), its partners are linked in the first stage (consumption), or their clauses produce no first-stage class (drop-out). Competition, where each occurrence is used once, belongs to interaction itself and remains under closure. So under closure staging adds no resolvent, with no premise: each staged class has a direct class whose resolvent is a variant of its own. In the paper's examples, consumption leaves only competition, which changes the counts and not the resolvents, and drop-out disappears. Closure loses in a way of its own instead (stranding). A clause of the first part whose selected literals have all their partners in the second part must have them linked in the first stage, so it occurs in no first-stage class, and the direct classes that link it to the second part are lost. Structural maximality does not require those literals in the first stage, and keeps these classes. So each completion's failure mirrors the other's virtue: structural maximality recomputes its requirement on the part executed, and closure does not. Privacy rules out competition and stranding alike, since both need a link between the two parts on a symbol of the first stage. An earlier draft stated this item as a first pass that turns every literal with no complementary literal into a term. That transforms the programme and changes resolvents, so the requirement form replaces it. [Lean: `Execution/Completion`, `Execution/Maximality`, `Composition/Counting`, `Examples/Eligibility`, `Examples/Consumption`, `Examples/DropOut`, `Examples/ClosedCompetition`, `Examples/ClosedConsumption`, `Examples/ClosedDropOut`, `Examples/Stranding`]
-2. **Closure composes.** Staging by symbols holds with no premise, and staging by parts holds when the symbols executed first are private, on sets of resolvents. [Lean: `Composition/StagingBySymbols`, `Composition/Counting`]
-3. **Counting under closure.** Assume the symbols executed first are private. Then expansion maps staged classes onto direct classes, with finitely many staged classes over each direct one. If either side is finite, every direct class is a tree and expansion is a bijection. So ⊥fin and ⊥1 are invariant under staging. This is the closure counterpart of the paper's finite case (Theorem 4.7, Lemma 4.11, Proposition 4.12, Corollary 4.13), with privacy in place of (Sep), (L1) and (L2). Privacy is degenerate when both stages execute the same symbols, so these results concern a first stage on fewer symbols than the second, as in hiding. [Lean: `Composition/Surjection`, `Composition/Fibres`, `Composition/FiniteCase`, `Testing/Staging`]
-4. **⊥R is not invariant under staging.** [Lean: `Sources/RootsStaging`] Take Φ = [p, +a, +b] + [−a] + [−a, +d], with a private to Φ, against the test [−b]:
+1. **Structural maximality is closure on the required literals** (§2.5). Given the paper's Fact 2.10 this is immediate. Its content is the account of what staging loses. Closure's requirement depends only on symbols and survives staging. Structural maximality's is recomputed on resolvents and shrinks in three ways: a required literal is instantiated so that its partners no longer match (instantiation), its partners are linked in the first stage (consumption), or their clauses produce no first-stage class (drop-out). Competition, where each occurrence is used once, belongs to interaction itself and remains under closure. So under closure staging adds no resolvent, with no premise: each staged class has a direct class whose resolvent is a variant of its own. In the paper's examples, consumption leaves only competition, which changes the counts and not the resolvents, and drop-out disappears. Closure loses in a way of its own instead (stranding). A clause of the first part whose selected literals have all their partners in the second part must have them linked in the first stage, so it occurs in no first-stage class, and the direct classes that link it to the second part are lost. Structural maximality does not require those literals in the first stage, and keeps these classes. So each completion's failure mirrors the other's virtue: structural maximality recomputes its requirement on the part executed, and closure does not. Privacy rules out competition and stranding alike, since both need a link between the two parts on a symbol of the first stage. An earlier draft stated this item as a first pass that turns every literal with no complementary literal into a term. That transforms the programme and changes resolvents, so the requirement form replaces it. [Lean: `Execution/Completion`, `Execution/Maximality`, `Staging/Counting`, `Examples/Staging/Eligibility`, `Examples/Staging/Consumption`, `Examples/Staging/DropOut`, `Examples/Staging/ClosedCompetition`, `Examples/Staging/ClosedConsumption`, `Examples/Staging/ClosedDropOut`, `Examples/Staging/Stranding`]
+2. **Closure composes.** Staging by symbols holds with no premise, and staging by parts holds when the symbols executed first are private, on sets of resolvents. [Lean: `Staging/StagingBySymbols`, `Staging/Counting`]
+3. **Counting under closure.** Assume the symbols executed first are private. Then expansion maps staged classes onto direct classes, with finitely many staged classes over each direct one. If either side is finite, every direct class is a tree and expansion is a bijection. So ⊥fin and ⊥1 are invariant under staging. This is the closure counterpart of the paper's finite case (Theorem 4.7, Lemma 4.11, Proposition 4.12, Corollary 4.13), with privacy in place of (Sep), (L1) and (L2). Privacy is degenerate when both stages execute the same symbols, so these results concern a first stage on fewer symbols than the second, as in hiding. [Lean: `Staging/Surjection`, `Staging/Fibres`, `Staging/FiniteCase`, `Sources/Tests/Staging`]
+4. **⊥R is not invariant under staging.** [Lean: `Audit/RootsStaging`] Take Φ = [p, +a, +b] + [−a] + [−a, +d], with a private to Φ, against the test [−b]:
    - Executed at once, there is one class, with resolvent [p], which is all the terms of the programme, so ⊥R holds.
    - Staged, the first stage gives [p, +b] and [p, +b, +d]. Against [−b] there is still one class, with resolvent [p]. But the terms of the staged programme are [p, p], because the class [p, +b, +d] never completes and still carries p. So ⊥R fails.
    - Uniqueness and the resolvent survive; what changes is the expected resolvent, which ⊥R recomputes from the staged programme.
    - Under structural maximality the class with +d is kept, and both sides fail ⊥R. The failure is closure's.
-5. **Witness symmetry survives closure.** [Lean: `Examples/WitnessSymmetry`, `Examples/WitnessSymmetryBySymbols`] The paper's Example 3.6 refutes the counted forms of Maestracci's staging laws (paper §7.1, from `347cc8c3`) [hand].
+5. **Witness symmetry survives closure.** [Lean: `Examples/Staging/WitnessSymmetry`, `Examples/Staging/WitnessSymmetryBySymbols`] The paper's Example 3.6 refutes the counted forms of Maestracci's staging laws (paper §7.1, from `347cc8c3`) [hand].
 6. **MLL.** In the vehicles and tests of ES2022's Definition 4.27, every literal has a complementary literal, so closure and structural maximality agree there [Lean: `Execution/Agreement`, `Sources/MLL`], and ES2022's Theorem 4.31 carries over to closure, by hand from this agreement. Theorem 4.31 itself is not rebuilt (§4.3).
 
 ### 4.3 Adequacy check
@@ -215,9 +215,9 @@ The [scope audit](scope-audit.md) compares each item, and each closure result of
 Proved beyond the items of the paper's appendix:
 
 - **Closure throughout.** Expansion, contraction, the surjection, the counts, rigidity, the fibres and the finite case hold for closure, with the first-stage symbols inside the second-stage ones, as well as for structural maximality, where the results on executions use one selection for both stages, as in the paper (§6, decision 9).
-- **Staging.** The rest of Proposition 4.10, item 2 (the fibres of expansion are the classes of the reattachments, finitely many, and expansion is injective at a class exactly when (Rig^exact) holds there), and its item 3 (`Composition/Fibres`). Proposition 4.18 on sets and on counts (`Composition/StagingBySymbols`). Corollary 4.17 itself, on sets and on counts, and for ground triples on both bracketings (`Composition/Classification`). Associativity under the conditions for both bracketings (`Composition/Associativity`), and the trefoil property and the adjunction under them (`Testing/Trefoil`).
-- **Irredundance and classification.** Proposition 4.20 for every row of Table 4, with each condition checked (`Examples/Irredundance`), and the counts of Example 3.6 for the resolvent [a, d] (`Examples/WitnessSymmetry`). Proposition 4.21 on sets and on counts (`Composition/Classification`).
-- **Hiding.** Theorem 5.11, item 2 (`Composition/Hiding/Fibres`). Theorem 5.22, items (i), (iii), (v) and (vi), and item (ii) for union and, under rigidity, for ≡N (`Composition/Hiding/Objects`, `Composition/Hiding/Coherence`, `Composition/Hiding/Algebra`, `Composition/Hiding/Fibres`). Hiding twice on counts under rigidity (`Composition/Hiding/Coherence`). Proposition 5.15, union with disjoint private symbols (`Composition/Hiding/Union`).
+- **Staging.** The rest of Proposition 4.10, item 2 (the fibres of expansion are the classes of the reattachments, finitely many, and expansion is injective at a class exactly when (Rig^exact) holds there), and its item 3 (`Staging/Fibres`). Proposition 4.18 on sets and on counts (`Staging/StagingBySymbols`). Corollary 4.17 itself, on sets and on counts, and for ground triples on both bracketings (`Staging/Classification`). Associativity under the conditions for both bracketings (`Staging/Associativity`), and the trefoil property and the adjunction under them (`Sources/Tests/Trefoil`).
+- **Irredundance and classification.** Proposition 4.20 for every row of Table 4, with each condition checked (`Examples/Staging/Irredundance`), and the counts of Example 3.6 for the resolvent [a, d] (`Examples/Staging/WitnessSymmetry`). Proposition 4.21 on sets and on counts (`Staging/Classification`).
+- **Hiding.** Theorem 5.11, item 2 (`Staging/Labelled/Fibres`). Theorem 5.22, items (i), (iii), (v) and (vi), and item (ii) for union and, under rigidity, for ≡N (`Execution/Labelled/Objects`, `Staging/Labelled/Coherence`, `Staging/Labelled/Algebra`, `Staging/Labelled/Fibres`). Hiding twice on counts under rigidity (`Staging/Labelled/Coherence`). Proposition 5.15, union with disjoint private symbols (`Execution/Labelled/Union`).
 - **Sources.** ES2022's definitions related to the library's: diagrams and interactions, correctness and solvability, saturation and structural maximality, and the two executions in bijection (`Sources/Correspondence`); the term bridge (`Sources/RankedTerms`); ES2022's proof-structures, vehicles and tests for MLL (`Sources/MLL`). The counts of F17 are exact, where the archive proved "at least two".
 
 Not proved:
@@ -225,7 +225,7 @@ Not proved:
 - **Hiding.** Theorem 5.22, item (iv), staging. The general step from ≈_set to ≡E and from ≈ to ≡N (the paragraph after Definition 5.8). In Theorem 5.11, item 2, the direction from injectivity over the clauses with finitely many classes to the same counts; in its item 3, the necessity of Rig_pub(A, B), and Remark 5.12. Proposition 5.21 (`prop:coherence`), the equivalence of ≈ with the injectivity of q over each labelled residual that finitely many classes have. That the library's ≡E and ≡N, whose contexts may have any index type, agree with the paper's, whose contexts are countable (Definition 5.1).
 - **Example 5.9.** As in the paper's appendix, Exh_P(Ψ) is given as computed by hand: its computation from Ψ is not proved. The comparison Ex(Ψ ⊎ T) = {[d]} is proved for the same clauses (`Examples.Eligibility.direct_maximal`).
 - **F30's located corollaries of F28 and F29.** Locatedness gives their hypotheses (`Located.onlyRenames`, `Located.everyClauseInClass`), but the corollaries are not stated.
-- **ES2022's Lemma 5.2 as printed**, which fails (F19). `Testing/Staging` proves the comparisons it makes for ⊥fin and ⊥1, under the conditions of staging.
+- **ES2022's Lemma 5.2 as printed**, which fails (F19). `Sources/Tests/Staging` proves the comparisons it makes for ⊥fin and ⊥1, under the conditions of staging.
 - **The audit, by hand only.**
   - The premises marked with a dagger in Table 2. The library reads ES2022's Definition 3.15 as `ES2022.NoSharedVariables`, and the thesis's §64.7 as `ES2022.NoSharedRays`, with walks of at least one edge (`ES2022.SharedRayIn`). The conditions of F26 and F27 are proved to give these premises. Not in Lean: ES2022's stronger gloss of Definition 3.15 ("no path from one constellation to the other"), the path and single-link readings of §64.7, and the premise of §69.46 read over all three constellations. Every path and every single link is a walk, so a premise proved with walks holds in the other two readings.
   - In the row of Lemma 5.2: that ⊥1 and ⊥fin do not separate [+c, +d] ⊎ [−c] from [−c, −d] on sets. The library proves the failure for ⊥R on sets.
@@ -263,7 +263,7 @@ The first version of this note listed six choices. The user settled the vocabula
 1. Binary terms with list notation and no grammar restriction (§2.1).
 2. Signs and symbols as structure, with literals as their own type and the list encoding as a theorem (§2.2).
 3. The vocabulary of §3: *term*, *clause*, *programme* and *symbol* (the user's), *resolvent* and *structurally maximal*.
-4. The tests kept under closure are ⊥fin and ⊥1, with the failure of ⊥R recorded in `Sources/`. ES2022 states that ⊥1, like ⊥R, gives a fully complete model of MLL.
+4. The tests kept under closure are ⊥fin and ⊥1, with the failure of ⊥R recorded in `Audit/`. ES2022 states that ⊥1, like ⊥R, gives a fully complete model of MLL.
 5. ES2022's MLL criterion is in scope as an adequacy check, bounded as in §4.3.
 6. The archive tag is `pre-reconstruction`.
 
@@ -277,22 +277,51 @@ These were settled during the rebuild, on 10 December 2026:
 
 This was settled after the review of the reconstruction, on 10 December 2026:
 
-12. ⊥R's roots are renamed apart: the terms of the clause at position `n` of the list are renamed by `slot n` (`Sources/Roots`). ES2022's Definition 5.1 does not say how the variables of different stars are kept apart, and neither reading is claimed to be ES2022's. The old library joined the roots as printed; that reading is kept for comparison (`Sources/PrintedRoots`, and in the audit `ES2022.Test.printedRoots`, which is not one of ES2022's tests).
-    - The two readings agree when every term is ground (`Orthogonal.printedRoots_iff_roots`, `Orthogonal.printedRootsSets_iff_rootsSets`). So each ⊥R counterexample of the audit (`Sources/Audit/`) and of §4.2, item 4 (`Sources/RootsStaging`) holds in both readings, with its twin for the roots as printed next to it.
-    - With variables they can differ. Two presentations of one programme, clause by clause variants of each other, are told apart by ⊥R as printed, while ⊥R renamed apart fails for both (`Examples/Presentations`, `Sources/RootsPresentation`).
+12. ⊥R's roots are renamed apart: the terms of the clause at position `n` of the list are renamed by `slot n` (`Sources/Tests/Roots`). ES2022's Definition 5.1 does not say how the variables of different stars are kept apart, and neither reading is claimed to be ES2022's. The old library joined the roots as printed; that reading is kept for comparison (`Audit/PrintedRoots`, and in the audit `ES2022.Test.printedRoots`, which is not one of ES2022's tests).
+    - The two readings agree when every term is ground (`Orthogonal.printedRoots_iff_roots`, `Orthogonal.printedRootsSets_iff_rootsSets`). So each ⊥R counterexample of the audit (`Audit/`) and of §4.2, item 4 (`Audit/RootsStaging`) holds in both readings, with its twin for the roots as printed next to it.
+    - With variables they can differ. Two presentations of one programme, clause by clause variants of each other, are told apart by ⊥R as printed, while ⊥R renamed apart fails for both (`Examples/Tests/Presentations`, `Audit/RootsPresentation`).
     - ⊥R renamed apart does not depend on the presentation. It is unchanged under every bijection of the indices of the union that carries each clause to a variant, on counts and on sets (`Orthogonal.roots_of_reindex`, `Orthogonal.rootsSets_of_reindex`). So it is symmetric (`Orthogonal.roots_comm`) and unchanged when each clause is replaced by a variant (`Orthogonal.roots_of_variant`), as ⊥fin and ⊥1 are. ⊥R as printed is not, by the previous item.
 
 ## 7. The final layout
 
 ```
 TranscendentalSyntax/
-  Terms/          terms, substitution, the certified unifier
-  Interactions/   literals, clauses, interactions, isomorphism, resolvents
-  Execution/      completion, execution, observations
-  Composition/    expansion, contraction, staging, rigidity, hiding
-  Testing/        orthogonality and tests
-  Sources/        ES2022 and Eng's thesis in their own words, the term bridge, and the audit
-  Examples/       counterexamples and the list encoding
+  Terms/                 terms, lists as nested pairs, size
+    Unification/         substitution, unification and the certified unifier
+      Fuel/              the unifier with fuel, and the fuel it needs
+  Interactions/          signs, literals, clauses, interactions, isomorphism, resolvents
+  Execution/             completion, execution, observations, rigidity
+    Labelled/            clauses with labelled items, and their execution
+  Staging/               expansion, contraction, staging, and their counts
+    Labelled/            staging labelled execution: adequacy, coherence, fibres, rigidity
+  Ground/                ground probes, fresh constants and ground witnesses
+  Width/
+    Chains/              paths of clause copies, their closure, height and pruning
+    BinaryClauses/       interactions, executions and residuals of binary clauses
+    Patterns/            finite shapes, supports, alphabets and patterns
+    Scanner/             the scanner programme and its theorems
+    SplitScanner/        the split scanner programme and its theorems
+  Cycles/                cyclic words and the loop
+    ReverseProbes/       reverse ground probes and the cyclic words they read
+    Counters/            counters on cyclic words
+  Sources/               ES2022 in its own words, its MLL vehicles, the term bridge, the correspondence
+    Tests/               ES2022's tests: orthogonality, ⊥fin, ⊥1, ⊥R, covers, the trefoil
+  Examples/
+    Tools/               tools that compute the executions of small programmes
+    Staging/             counterexamples about staging
+    Execution/           examples of labelled execution and instantiation
+    Tests/               examples about tests and presentations
+    Encodings/           the list encoding
+  Audit/                 the statements of ES2022 and of Eng's thesis that fail, with their witnesses
 ```
+
+The rebuild left seven directories: `Terms`, `Interactions`, `Execution`, `Composition`, `Testing`, `Sources` and `Examples`. On 16 December 2026 the placement plan of the theory map (#682) replaced them with the folders above. The modules moved with no statement changed:
+- `Composition/` became `Staging/`, and its hiding modules went to `Execution/Labelled/` and `Staging/Labelled/`;
+- `Testing/` and `Sources/Roots` became `Sources/Tests/`;
+- `Sources/Audit/`, with `Sources/PrintedRoots`, `Sources/RootsStaging` and `Sources/RootsPresentation`, became `Audit/`;
+- the unifier went to `Terms/Unification/`;
+- the ground, width and cycle modules left `Terms/`, `Interactions/` and `Execution/` for folders of their own, and the loop and its cycles left `Examples/` for `Cycles/`, since the theory uses them.
+
+A module may import only from its own folder and from the folders that its folder reaches by the permitted edges listed in `.github/scripts/check_import_boundary.py`.
 
 There is one library, `TranscendentalSyntax`. The old modules outside these directories, `Calibration` and `Experiments` are at the archive tag `pre-reconstruction`.

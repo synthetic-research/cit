@@ -1,6 +1,6 @@
 import TranscendentalSyntaxMathlib.QuantitativeZeta
 import TranscendentalSyntaxMathlib.QuantitativeZeta.NormalForms
-import TranscendentalSyntax.Execution.GroundPairBasis
+import TranscendentalSyntax.Ground.PairBasis
 import TranscendentalSyntaxMathlib.QuantitativeProbeSeries
 
 /-!

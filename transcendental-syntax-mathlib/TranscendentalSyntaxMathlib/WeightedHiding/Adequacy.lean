@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Field
 import TranscendentalSyntaxMathlib.WeightedHiding.Frames
 import TranscendentalSyntaxMathlib.WeightedHiding.Weights
-import TranscendentalSyntax.Composition.Hiding.Fibres
+import TranscendentalSyntax.Staging.Labelled.Fibres
 
 /-!
 # Weighted hiding adequacy
@@ -10,7 +10,7 @@ The first paper at f4bcd4dd, Theorem 6.27 (weighted hiding adequacy), items 1 (f
 (executions), with the weighted objects of its Definition 6.26
 (`TranscendentalSyntaxMathlib.WeightedHiding.Weights`). Fix an enriched object `X`, sets of symbols `A ⊆ B`
 (`hAB`) and an enriched object `W`. As in the core's form of the paper's Theorem 6.11
-(`TranscendentalSyntax.Composition.Hiding.Adequacy` and `.Fibres`), the context comes first:
+(`TranscendentalSyntax.Staging.Labelled.Adequacy` and `.Fibres`), the context comes first:
 `S` is the execution of `W ⊎ Hide_A(X)` on `B` (`W.union (X.hide A)`, the paper's `X ∖ A + W`),
 `U` that of `W ⊎ X` on `B`, and `q : S → U` is the core's
 `TranscendentalSyntax.EnrichedObject.expansionClass`, the class of the expansion of a

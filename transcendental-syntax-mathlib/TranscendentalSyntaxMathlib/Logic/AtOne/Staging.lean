@@ -2,7 +2,7 @@ import TranscendentalSyntaxMathlib.Logic.AtOne.Completeness
 import TranscendentalSyntaxMathlib.Logic.AtOne.Presentation
 import TranscendentalSyntaxMathlib.Logic.AtOne.Support
 import TranscendentalSyntaxMathlib.WeightedHiding.Adequacy
-import TranscendentalSyntax.Composition.Hiding.Coherence
+import TranscendentalSyntax.Staging.Labelled.Coherence
 
 /-!
 # Staging at 1

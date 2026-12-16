@@ -1,6 +1,6 @@
 import TranscendentalSyntaxMathlib.WeightedHiding.Colourings
 import TranscendentalSyntaxMathlib.QuantitativeZeta.NormalForms
-import TranscendentalSyntax.Execution.GroundPairBasis
+import TranscendentalSyntax.Ground.PairBasis
 import TranscendentalSyntaxMathlib.QuantitativeProbeSeries
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Quot

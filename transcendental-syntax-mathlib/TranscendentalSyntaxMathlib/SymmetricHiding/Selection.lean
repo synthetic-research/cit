@@ -1,5 +1,5 @@
 import TranscendentalSyntaxMathlib.SymmetricHiding.Adequacy
-import TranscendentalSyntax.Composition.Hiding.Coherence
+import TranscendentalSyntax.Staging.Labelled.Coherence
 
 /-!
 # Symmetric hiding adequacy without `A ⊆ B`

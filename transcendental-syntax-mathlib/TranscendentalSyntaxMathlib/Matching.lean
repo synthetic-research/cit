@@ -1,6 +1,6 @@
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Sum
-import TranscendentalSyntax.Terms.StagedUnification
+import TranscendentalSyntax.Terms.Unification.StagedUnification
 import TranscendentalSyntaxMathlib.Algebra
 import TranscendentalSyntaxMathlib.Unifier
 

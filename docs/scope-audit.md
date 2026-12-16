@@ -87,10 +87,10 @@ Each entry has these fields:
 
 1. **The walk reading of the thesis's §64.7.** The design note (§4.5) said the walk reading is not in Lean. `ES2022.SharedRayIn` uses walks of at least one edge, so `ES2022.NoSharedRays` is that reading. The note also called the conditions of F26 and F27 surrogates; they are proved to give the premises.
 2. **One selection under structural maximality.** The design note (§4.5) and the results map said that staging holds for both completions with the first-stage symbols inside the second-stage ones. That is true for closure and for the generic lemmas. Under structural maximality, every result on executions uses one selection for both stages, as the paper does: the expansion of a complete interaction is complete only when the second-stage symbols lie inside the first-stage ones (`Staging.complete_expand_maximal`).
-3. **Example 5.9.** The design note (§4.5) and `Examples/EnrichedLabels` said that Ex(Ψ ⊎ T) = {[d]} is not proved. `Examples.Eligibility.direct_maximal` proves it for the same clauses.
-4. **A missing lemma.** The header of `Examples/Cycles` cited `cycleAt_unit`, which does not exist. The equation holds by definition.
-5. **Pointers.** The headers of `Composition/Counting`, `Composition/FiniteCase` and `Composition/Surjection` said that a result is "not proved here" without saying where it is proved. They now point to `Composition/FiniteCase`, `Composition/Fibres` and `Composition/Injectivity`.
-6. **Notation.** `Composition/Classification`, `Examples/Listing` and `Examples/Competition` wrote ≡E and ≡N for the paper's ≃_E and ≃_#, and `Composition/Classification` wrote ≢E and ≢N for its ≄_E and ≄_#. In the paper (as ≡_E and ≡_#) and in `Composition/Hiding`, ≡E and ≡N are the contextual equivalences. The quotations of Corollary 4.17 and Example 3.4 are now verbatim, with the paper's (H2′); the library writes that condition (H2), and `Composition/Instantiation` now says so.
+3. **Example 5.9.** The design note (§4.5) and `Examples/Execution/EnrichedLabels` said that Ex(Ψ ⊎ T) = {[d]} is not proved. `Examples.Eligibility.direct_maximal` proves it for the same clauses.
+4. **A missing lemma.** The header of `Cycles/Cycle` cited `cycleAt_unit`, which does not exist. The equation holds by definition.
+5. **Pointers.** The headers of `Staging/Counting`, `Staging/FiniteCase` and `Staging/Surjection` said that a result is "not proved here" without saying where it is proved. They now point to `Staging/FiniteCase`, `Staging/Fibres` and `Staging/Injectivity`.
+6. **Notation.** `Staging/Classification`, `Examples/Tools/Listing` and `Examples/Staging/Competition` wrote ≡E and ≡N for the paper's ≃_E and ≃_#, and `Staging/Classification` wrote ≢E and ≢N for its ≄_E and ≄_#. In the paper (as ≡_E and ≡_#) and in the labelled modules (`Execution/Labelled/`, `Staging/Labelled/`), ≡E and ≡N are the contextual equivalences. The quotations of Corollary 4.17 and Example 3.4 are now verbatim, with the paper's (H2′); the library writes that condition (H2), and `Staging/Instantiation` now says so.
 7. **The results map.** Some rows omitted declarations that prove their item. Several row titles, copied from the paper's appendix, described less than is now proved (F33, F38, F39, F42, F44). F49's row attributed to Remark 5.25 results that compare objects with ≈_set and ≈, which belong to Proposition 5.21 and Theorem 5.22. The map now gives each row's verdict.
 
 ### Narrower than the paper, or not proved
@@ -255,7 +255,7 @@ For the rewrite. None of these affects a result.
   - ℬ: `ES2022.DropOut.not_theorem520`, `not_theorem6943`, for every reading; `Examples.DropOut.bracketings_differ`, `not_sameResolvents`.
   - Rows 1 and 3: `Examples.Irredundance.SeparatedFailsOnCounts.row` and `FindsPartnersFailsByDropOut.row`, each with every condition of Definition 4.3 checked.
 - **Hypotheses.** None beyond the paper's. The source premises are proved: the witnesses are ground, and the third party links nothing outside itself or is empty.
-- **Completion.** Structural maximality. Under closure, on symbol c, 𝒜′ still separates the bracketings on counts and not on sets (`Examples/ClosedCompetition`). The staging of Example 3.5(1), 𝒜's right bracketing without its third clause, keeps the resolvents and changes the counts (`Examples/ClosedConsumption`). ℬ's right bracketing, where drop-out occurs, gives the same resolvents and the same counts (`Examples/ClosedDropOut`).
+- **Completion.** Structural maximality. Under closure, on symbol c, 𝒜′ still separates the bracketings on counts and not on sets (`Examples/Staging/ClosedCompetition`). The staging of Example 3.5(1), 𝒜's right bracketing without its third clause, keeps the resolvents and changes the counts (`Examples/Staging/ClosedConsumption`). ℬ's right bracketing, where drop-out occurs, gives the same resolvents and the same counts (`Examples/Staging/ClosedDropOut`).
 - **Observation.** 𝒜 and ℬ in both readings; 𝒜′ on counts only, since the two sides agree on sets.
 - **Compared with the paper.** More general. The row theorems check every condition, and the source refutations hold for op-closed selections, which implies they hold as printed (`ES2022.Theorem520.opClosed`).
 - **Evidence.** Lean. The readings of ES2022's Definition 3.15 and the thesis's §64.7 are by hand: walks with at least one edge, with the n-ary set computed inside the union.
@@ -305,11 +305,11 @@ For the rewrite. None of these affects a result.
   - `Examples.Irredundance.SeparatedFailsOnSets.row`, `KeepsPartnersFails.row` and `FindsPartnersFails.row`, each with every condition checked.
   - `Examples.Competition.OnSets.not_sameResolvents`, with the full sets in `OnSets.Union.resolventsAre` and `OnSets.Staged.resolventsAre`.
 - **Hypotheses.** None beyond the paper's.
-- **Completion.** Structural maximality. Row 2 also holds under closure on symbol c (`Examples/ClosedCompetition`).
+- **Completion.** Structural maximality. Row 2 also holds under closure on symbol c (`Examples/Staging/ClosedCompetition`).
 - **Observation.** Sets of resolvents.
 - **Compared with the paper.** Same. For rows 5 and 6, only the differing resolvent is computed, not Table 4's full sets.
 - **Evidence.** Lean.
-- **For the rewrite.** Part of Proposition 4.20, which `Examples/Irredundance` now proves for every row. Present the seven rows as one result (F10, F12, F14, F15).
+- **For the rewrite.** Part of Proposition 4.20, which `Examples/Staging/Irredundance` now proves for every row. Present the seven rows as one result (F10, F12, F14, F15).
 
 ### F15–F30: the audit of the sources, and the old library's staging results
 
@@ -578,7 +578,7 @@ Notation for this part:
   - Corollary 4.9: a resolvent of U only means that (Sep) fails, and a resolvent of S only means that (L1) or (L2) fails.
 - **Lean.**
   - Lemma 4.5: `Staging.expand_spec`, `Staging.Isomorphic.expand`, `complete_expand_maximal` and `complete_expand_closed`, combined as `accepted_expand_maximal` and `accepted_expand_closed`.
-  - Lemma 4.6(1), in `Composition/Blocks`: `admissible_blockOf`, `solvable_blockOf`, `complete_blockOf_maximal` (under (Sep)), `complete_blockOf_closed` (under `Private`).
+  - Lemma 4.6(1), in `Staging/Blocks`: `admissible_blockOf`, `solvable_blockOf`, `complete_blockOf_maximal` (under (Sep)), `complete_blockOf_closed` (under `Private`).
   - Lemma 4.6(2) and (3): `Staging.Contraction` with `.admissible`, `.solvable`, `.resolvent_variant`, `.complete` and `.iso`. Existence: `Contraction.nonempty`, `exists_class_of_blocks`.
   - Corollary 4.9: `Staging.not_separated_of_direct_only`, `not_keepsPartners_or_not_findsPartners_of_staged_only`.
 - **Hypotheses.** None beyond the paper's. A contraction is the paper's choice of block representatives, given as data.
@@ -606,7 +606,7 @@ Notation for this part:
 - **Lean.**
   - (1): `Staging.sameResolvents_maximal`.
   - (2): `exists_injective_with_maximal`, `exists_surjective_with_maximal`, `exactlyWith_le_maximal`.
-  - (3), in `Composition/FiniteCase`: `sameCounts_maximal` and `exists_bijective_with_maximal`.
+  - (3), in `Staging/FiniteCase`: `sameCounts_maximal` and `exists_bijective_with_maximal`.
   - The closure forms, under `Private`: `sameResolvents_closed`, `exactlyWith_le_closed`, `sameCounts_closed`, and the per-resolvent maps.
 - **Hypotheses.** None beyond the paper's. Programmes are indexed by any type, not only countable ones, so the section of q is chosen classically.
 - **Completion.** Structural maximality, and closure.
@@ -799,7 +799,7 @@ The paper states none of these. They come from the design note's §4.2. Each ent
 - **Lean.**
   - `Completion.Requires`; `Interaction.accepted_maximal_of_closed` and `complete_maximal_iff`.
   - Instantiation: `Examples.Eligibility` gives 1 direct class against 3 staged under structural maximality, and 1 against 1 under closure.
-  - Competition under closure: `Examples/ClosedCompetition`, on counts (4 classes against 2) and on sets.
+  - Competition under closure: `Examples/Staging/ClosedCompetition`, on counts (4 classes against 2) and on sets.
   - Under closure staging adds no resolvent, with no premise: `Staging.exists_variant_direct_closed`.
   - Consumption under closure, Ψ = [+c] ⊎ [−c] first, then Ψ′ = [−c], with c selected: the same resolvents, {[ ]}, and not the same counts, 1 staged class against 2 direct (`Examples.Consumed.closed_sameResolvents`, `closed_not_sameCounts`).
   - Drop-out under closure, Ψ = K ⊎ G first on {c}, then Ψ′ = [−e] on {c, e}: both sides are {G}, on sets and on counts (`Examples.DropOut.closed_sameResolvents`, `closed_sameCounts`); on every symbol both sides are empty (`allClosed_sameCounts`).
@@ -845,7 +845,7 @@ The paper states none of these. They come from the design note's §4.2. Each ent
   - Staged, there is one class [p], but the terms of the staged programme are [p, p], so ⊥R fails.
   - Under structural maximality both sides fail.
 - **In the paper.** Table 2's ⊥R failures, under structural maximality.
-- **Lean.** In `Sources/RootsStaging`, namespace `Examples.RootsStaging`: `direct_roots`, `staged_oneClass`, `staged_not_rootsSets`, `staged_not_roots`, and the structurally maximal control (`Maximal.direct_not_roots`, `Maximal.staged_not_roots`, and their forms on sets).
+- **Lean.** In `Audit/RootsStaging`, namespace `Examples.RootsStaging`: `direct_roots`, `staged_oneClass`, `staged_not_rootsSets`, `staged_not_roots`, and the structurally maximal control (`Maximal.direct_not_roots`, `Maximal.staged_not_roots`, and their forms on sets).
 - **Hypotheses.** None; it is one example. The first stage is {a}, which is private, so the example lies inside C3's hypotheses.
 - **Completion.** Closure, with structural maximality as the control.
 - **Observation.** ⊥R on sets and counts, and ⊥1.

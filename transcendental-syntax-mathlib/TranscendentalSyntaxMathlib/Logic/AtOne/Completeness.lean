@@ -1,5 +1,5 @@
 import Mathlib.Logic.Equiv.Basic
-import TranscendentalSyntax.Composition.Hiding.Enriched
+import TranscendentalSyntax.Execution.Labelled.Enriched
 
 /-!
 # Completeness is execution relative to every literal

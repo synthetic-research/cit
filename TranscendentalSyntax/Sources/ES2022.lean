@@ -1,8 +1,8 @@
 import TranscendentalSyntax.Terms.Term
-import TranscendentalSyntax.Terms.FiniteUnification
-import TranscendentalSyntax.Terms.TotalUnification
-import TranscendentalSyntax.Terms.UnificationObstructions
-import TranscendentalSyntax.Terms.TotalExecutableUnifier
+import TranscendentalSyntax.Terms.Unification.FiniteUnification
+import TranscendentalSyntax.Terms.Unification.TotalUnification
+import TranscendentalSyntax.Terms.Unification.Obstructions
+import TranscendentalSyntax.Terms.Unification.TotalExecutableUnifier
 import TranscendentalSyntax.Interactions.Literals
 import TranscendentalSyntax.Interactions.Interaction
 import TranscendentalSyntax.Sources.RankedTerms

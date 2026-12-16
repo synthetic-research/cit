@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Composition.Hiding.Fibres
+import TranscendentalSyntax.Staging.Labelled.Fibres
 
 /-!
 # The decomposition lemma
@@ -8,10 +8,10 @@ adequacy): the `A`-components of an expansion are its copies and its single inst
 of `W`, since an accepted interaction over `X ∖ A + W` has no link on `A` (the proof of its
 Theorem 6.11, step *Expansion*).
 
-The core proves the two halves for staged programmes, in `Composition/Injectivity.lean` ("the
+The core proves the two halves for staged programmes, in `Staging/Injectivity.lean` ("the
 units of an expansion are its copies"): two instances in one unit of an expansion lie in one copy
 (`Staging.copyOf_eq_of_same`), and the instances of the copy of a piece are in one unit
-(`Staging.same_of_copy`). A unit (`Staging.Same`, `Staging.unitOf`, in `Composition/Blocks.lean`)
+(`Staging.same_of_copy`). A unit (`Staging.Same`, `Staging.unitOf`, in `Staging/Blocks.lean`)
 is a component of the links that join two instances of clauses of the first stage on a symbol of
 `A` (`Staging.Inner`); the copy of an instance of the expansion is the instance of the staged
 interaction whose block contains it (`Staging.copyOf`).

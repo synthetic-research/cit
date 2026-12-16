@@ -19,42 +19,42 @@
    "lean": [
     {
      "name": "Examples.Competition.OnCounts.sameResolvents",
-     "path": "TranscendentalSyntax/Examples/Competition.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Competition.lean",
      "line": 301
     },
     {
      "name": "Examples.Competition.OnCounts.not_sameCounts",
-     "path": "TranscendentalSyntax/Examples/Competition.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Competition.lean",
      "line": 308
     },
     {
      "name": "Examples.Competition.OnSets.not_sameResolvents",
-     "path": "TranscendentalSyntax/Examples/Competition.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Competition.lean",
      "line": 676
     },
     {
      "name": "Examples.Competition.OnSets.Union.resolventsAre",
-     "path": "TranscendentalSyntax/Examples/Competition.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Competition.lean",
      "line": 461
     },
     {
      "name": "Examples.Competition.OnSets.Staged.resolventsAre",
-     "path": "TranscendentalSyntax/Examples/Competition.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Competition.lean",
      "line": 646
     },
     {
      "name": "Examples.maximal_iff_closed",
-     "path": "TranscendentalSyntax/Examples/ClosedCompetition.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/ClosedCompetition.lean",
      "line": 64
     },
     {
      "name": "Examples.Competition.OnSets.closed_not_sameResolvents",
-     "path": "TranscendentalSyntax/Examples/ClosedCompetition.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/ClosedCompetition.lean",
      "line": 240
     },
     {
      "name": "Examples.Competition.OnCounts.closed_not_sameCounts",
-     "path": "TranscendentalSyntax/Examples/ClosedCompetition.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/ClosedCompetition.lean",
      "line": 168
     }
    ],
@@ -84,17 +84,17 @@
    "lean": [
     {
      "name": "Examples.Stranding.closed_not_sameResolvents",
-     "path": "TranscendentalSyntax/Examples/Stranding.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Stranding.lean",
      "line": 210
     },
     {
      "name": "Examples.Stranding.maximal_sameResolvents",
-     "path": "TranscendentalSyntax/Examples/Stranding.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Stranding.lean",
      "line": 257
     },
     {
      "name": "Examples.Stranding.maximal_sameCounts",
-     "path": "TranscendentalSyntax/Examples/Stranding.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Stranding.lean",
      "line": 264
     }
    ],
@@ -124,77 +124,77 @@
    "lean": [
     {
      "name": "Examples.Pair.listing",
-     "path": "TranscendentalSyntax/Examples/Consumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Consumption.lean",
      "line": 114
     },
     {
      "name": "Examples.Consumed.staged",
-     "path": "TranscendentalSyntax/Examples/Consumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Consumption.lean",
      "line": 817
     },
     {
      "name": "Examples.Consumed.listing",
-     "path": "TranscendentalSyntax/Examples/Consumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Consumption.lean",
      "line": 844
     },
     {
      "name": "Examples.Consumed.direct",
-     "path": "TranscendentalSyntax/Examples/Consumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Consumption.lean",
      "line": 795
     },
     {
      "name": "Examples.Three.listing",
-     "path": "TranscendentalSyntax/Examples/Consumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Consumption.lean",
      "line": 220
     },
     {
      "name": "Examples.Consumed.not_sameResolvents",
-     "path": "TranscendentalSyntax/Examples/Consumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Consumption.lean",
      "line": 853
     },
     {
      "name": "Examples.DropOut.First.listing",
-     "path": "TranscendentalSyntax/Examples/DropOut.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/DropOut.lean",
      "line": 190
     },
     {
      "name": "Examples.DropOut.Staged.staged",
-     "path": "TranscendentalSyntax/Examples/DropOut.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/DropOut.lean",
      "line": 209
     },
     {
      "name": "Examples.DropOut.Staged.listing",
-     "path": "TranscendentalSyntax/Examples/DropOut.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/DropOut.lean",
      "line": 271
     },
     {
      "name": "Examples.DropOut.direct",
-     "path": "TranscendentalSyntax/Examples/DropOut.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/DropOut.lean",
      "line": 281
     },
     {
      "name": "Examples.DropOut.Union.listing",
-     "path": "TranscendentalSyntax/Examples/DropOut.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/DropOut.lean",
      "line": 129
     },
     {
      "name": "Examples.DropOut.not_sameResolvents",
-     "path": "TranscendentalSyntax/Examples/DropOut.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/DropOut.lean",
      "line": 299
     },
     {
      "name": "Examples.Eligibility.first_maximal",
-     "path": "TranscendentalSyntax/Examples/Eligibility.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Eligibility.lean",
      "line": 284
     },
     {
      "name": "Examples.Eligibility.direct_maximal",
-     "path": "TranscendentalSyntax/Examples/Eligibility.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Eligibility.lean",
      "line": 437
     },
     {
      "name": "Examples.Eligibility.staged_maximal",
-     "path": "TranscendentalSyntax/Examples/Eligibility.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Eligibility.lean",
      "line": 509
     }
    ],
@@ -226,22 +226,22 @@
    "lean": [
     {
      "name": "Examples.WitnessSymmetry.direct_maximal",
-     "path": "TranscendentalSyntax/Examples/WitnessSymmetry.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean",
      "line": 869
     },
     {
      "name": "Examples.WitnessSymmetry.staged_maximal",
-     "path": "TranscendentalSyntax/Examples/WitnessSymmetry.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean",
      "line": 879
     },
     {
      "name": "Examples.WitnessSymmetry.direct_closed",
-     "path": "TranscendentalSyntax/Examples/WitnessSymmetry.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean",
      "line": 874
     },
     {
      "name": "Examples.WitnessSymmetry.staged_closed",
-     "path": "TranscendentalSyntax/Examples/WitnessSymmetry.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean",
      "line": 885
     }
    ],
@@ -366,17 +366,17 @@
    "lean": [
     {
      "name": "FiniteUnification.Principal.factor_append",
-     "path": "TranscendentalSyntax/Terms/StagedUnification.lean",
+     "path": "TranscendentalSyntax/Terms/Unification/StagedUnification.lean",
      "line": 86
     },
     {
      "name": "FiniteUnification.Principal.compose_append",
-     "path": "TranscendentalSyntax/Terms/StagedUnification.lean",
+     "path": "TranscendentalSyntax/Terms/Unification/StagedUnification.lean",
      "line": 102
     },
     {
      "name": "FiniteUnification.Principal.solvable_append_iff",
-     "path": "TranscendentalSyntax/Terms/StagedUnification.lean",
+     "path": "TranscendentalSyntax/Terms/Unification/StagedUnification.lean",
      "line": 118
     }
    ],
@@ -928,47 +928,47 @@
    "lean": [
     {
      "name": "EnrichedObject.embedding",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 150
     },
     {
      "name": "EnrichedObject.embedding_union",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 162
     },
     {
      "name": "EnrichedObject.accepted_embed",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 62
     },
     {
      "name": "EnrichedObject.complete_embed",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 54
     },
     {
      "name": "EnrichedObject.embedClass",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 102
     },
     {
      "name": "EnrichedObject.embedClassInv",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 108
     },
     {
      "name": "EnrichedObject.resolvent_embedClass",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 131
     },
     {
      "name": "EnrichedObject.residual_embed_values",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 78
     },
     {
      "name": "EnrichedObject.residual_embed_labels",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 84
     }
    ],
@@ -1498,7 +1498,7 @@
    "lean": [
     {
      "name": "EnrichedObject.embedding",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 150
     }
    ],
@@ -1543,17 +1543,17 @@
    "lean": [
     {
      "name": "EnrichedLabels.hidden",
-     "path": "TranscendentalSyntax/Examples/EnrichedLabels.lean",
+     "path": "TranscendentalSyntax/Examples/Execution/EnrichedLabels.lean",
      "line": 65
     },
     {
      "name": "EnrichedLabels.class_eq_dClass",
-     "path": "TranscendentalSyntax/Examples/EnrichedLabels.lean",
+     "path": "TranscendentalSyntax/Examples/Execution/EnrichedLabels.lean",
      "line": 207
     },
     {
      "name": "Examples.Eligibility.direct_maximal",
-     "path": "TranscendentalSyntax/Examples/Eligibility.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Eligibility.lean",
      "line": 437
     }
    ],
@@ -2599,37 +2599,37 @@
    "lean": [
     {
      "name": "EnrichedObject.expansionClass_surjective",
-     "path": "TranscendentalSyntax/Composition/Hiding/Adequacy.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
      "line": 613
     },
     {
      "name": "EnrichedObject.hiding_resolventsAgree",
-     "path": "TranscendentalSyntax/Composition/Hiding/Adequacy.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
      "line": 642
     },
     {
      "name": "EnrichedObject.hiding_sameClauses",
-     "path": "TranscendentalSyntax/Composition/Hiding/Adequacy.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
      "line": 667
     },
     {
      "name": "EnrichedObject.hide_union_hide_sameClauses",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 211
     },
     {
      "name": "EnrichedObject.embedding_union",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 162
     },
     {
      "name": "EnrichedObject.embedding",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 150
     },
     {
      "name": "EnrichedObject.ofModule_union",
-     "path": "TranscendentalSyntax/Composition/Hiding/Union.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Union.lean",
      "line": 600
     }
    ],
@@ -2734,52 +2734,52 @@
    "lean": [
     {
      "name": "EnrichedObject.union_comm",
-     "path": "TranscendentalSyntax/Composition/Hiding/Objects.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Objects.lean",
      "line": 222
     },
     {
      "name": "EnrichedObject.hide_hide_sameClauses",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 244
     },
     {
      "name": "EnrichedObject.hide_or_sameClauses_hide_hide",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 252
     },
     {
      "name": "EnrichedObject.hide_hide_sameCounts",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 331
     },
     {
      "name": "EnrichedObject.compose_assoc_sameClauses",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 295
     },
     {
      "name": "EnrichedObject.compose_assoc_sameCounts",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 340
     },
     {
      "name": "EnrichedObject.hide_hide_self",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 492
     },
     {
      "name": "EnrichedObject.ContextEquivE.union",
-     "path": "TranscendentalSyntax/Composition/Hiding/Algebra.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Algebra.lean",
      "line": 154
     },
     {
      "name": "EnrichedObject.ContextEquivE.hide_symbol",
-     "path": "TranscendentalSyntax/Composition/Hiding/Algebra.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Algebra.lean",
      "line": 179
     },
     {
      "name": "EnrichedObject.compose_assoc_contextEquivE",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 597
     }
    ],
@@ -3704,12 +3704,12 @@
    "lean": [
     {
      "name": "Examples.Three.listing",
-     "path": "TranscendentalSyntax/Examples/Consumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Consumption.lean",
      "line": 220
     },
     {
      "name": "Examples.Pair.oneClass",
-     "path": "TranscendentalSyntax/Examples/Consumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Consumption.lean",
      "line": 124
     },
     {
@@ -3744,22 +3744,22 @@
    "lean": [
     {
      "name": "Examples.Loop.not_finiteClasses",
-     "path": "TranscendentalSyntax/Examples/Loop.lean",
+     "path": "TranscendentalSyntax/Cycles/Loop.lean",
      "line": 179
     },
     {
      "name": "Examples.Loop.execution_resolvent_eq_nil",
-     "path": "TranscendentalSyntax/Examples/Loop.lean",
+     "path": "TranscendentalSyntax/Cycles/Loop.lean",
      "line": 203
     },
     {
      "name": "Examples.Loop.cycle_accepted",
-     "path": "TranscendentalSyntax/Examples/Loop.lean",
+     "path": "TranscendentalSyntax/Cycles/Loop.lean",
      "line": 244
     },
     {
      "name": "Examples.Loop.cycle_not_isomorphic",
-     "path": "TranscendentalSyntax/Examples/Loop.lean",
+     "path": "TranscendentalSyntax/Cycles/Loop.lean",
      "line": 250
     }
    ],
@@ -3885,42 +3885,42 @@
    "lean": [
     {
      "name": "EnrichedObject.expansionClass_surjective",
-     "path": "TranscendentalSyntax/Composition/Hiding/Adequacy.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
      "line": 613
     },
     {
      "name": "EnrichedObject.hiding_resolventsAgree",
-     "path": "TranscendentalSyntax/Composition/Hiding/Adequacy.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
      "line": 642
     },
     {
      "name": "EnrichedObject.expansionClass_injectiveAt_iff",
-     "path": "TranscendentalSyntax/Composition/Hiding/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Fibres.lean",
      "line": 266
     },
     {
      "name": "EnrichedObject.injectiveOn_of_countsAgree",
-     "path": "TranscendentalSyntax/Composition/Hiding/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Fibres.lean",
      "line": 389
     },
     {
      "name": "EnrichedObject.countsAgree_of_injectiveOn",
-     "path": "TranscendentalSyntax/Composition/Hiding/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Fibres.lean",
      "line": 406
     },
     {
      "name": "EnrichedObject.hiding_sameCounts_of_rigidPub",
-     "path": "TranscendentalSyntax/Composition/Hiding/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Fibres.lean",
      "line": 313
     },
     {
      "name": "EnrichedObject.rigidPub_of_isTree",
-     "path": "TranscendentalSyntax/Composition/Hiding/Rigidity.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Rigidity.lean",
      "line": 190
     },
     {
      "name": "EnrichedObject.rigidPub_of_finiteClasses",
-     "path": "TranscendentalSyntax/Composition/Hiding/Rigidity.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Rigidity.lean",
      "line": 273
     }
    ],
@@ -4838,17 +4838,17 @@
    "lean": [
     {
      "name": "Examples.TripleA.bracketings_differ",
-     "path": "TranscendentalSyntax/Examples/Consumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Consumption.lean",
      "line": 779
     },
     {
      "name": "Examples.TripleA.left_faithful",
-     "path": "TranscendentalSyntax/Examples/Consumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Consumption.lean",
      "line": 765
     },
     {
      "name": "Examples.TripleA.right_unfaithful",
-     "path": "TranscendentalSyntax/Examples/Consumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Consumption.lean",
      "line": 637
     }
    ],
@@ -4979,7 +4979,7 @@
    "lean": [
     {
      "name": "Staging.exists_variant_direct_closed",
-     "path": "TranscendentalSyntax/Composition/Counting.lean",
+     "path": "TranscendentalSyntax/Staging/Counting.lean",
      "line": 190
     }
    ],
@@ -5107,27 +5107,27 @@
    "lean": [
     {
      "name": "Staging.sameResolvents_twoStages_closed",
-     "path": "TranscendentalSyntax/Composition/StagingBySymbols.lean",
+     "path": "TranscendentalSyntax/Staging/StagingBySymbols.lean",
      "line": 326
     },
     {
      "name": "Staging.sameResolvents_closed",
-     "path": "TranscendentalSyntax/Composition/Counting.lean",
+     "path": "TranscendentalSyntax/Staging/Counting.lean",
      "line": 200
     },
     {
      "name": "Staging.sameCounts_closed",
-     "path": "TranscendentalSyntax/Composition/FiniteCase.lean",
+     "path": "TranscendentalSyntax/Staging/FiniteCase.lean",
      "line": 194
     },
     {
      "name": "Staging.sameCounts_twoStages_closed",
-     "path": "TranscendentalSyntax/Composition/StagingBySymbols.lean",
+     "path": "TranscendentalSyntax/Staging/StagingBySymbols.lean",
      "line": 385
     },
     {
      "name": "Staging.RigidSecondStage",
-     "path": "TranscendentalSyntax/Composition/StagingBySymbols.lean",
+     "path": "TranscendentalSyntax/Staging/StagingBySymbols.lean",
      "line": 346
     }
    ],
@@ -5172,37 +5172,37 @@
    "lean": [
     {
      "name": "Staging.expandClosed_surjective",
-     "path": "TranscendentalSyntax/Composition/Surjection.lean",
+     "path": "TranscendentalSyntax/Staging/Surjection.lean",
      "line": 230
     },
     {
      "name": "Staging.exists_list_of_expandClosed_eq",
-     "path": "TranscendentalSyntax/Composition/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Fibres.lean",
      "line": 444
     },
     {
      "name": "Staging.finiteClasses_iff_closed",
-     "path": "TranscendentalSyntax/Composition/FiniteCase.lean",
+     "path": "TranscendentalSyntax/Staging/FiniteCase.lean",
      "line": 244
     },
     {
      "name": "Staging.oneClass_iff_closed",
-     "path": "TranscendentalSyntax/Composition/FiniteCase.lean",
+     "path": "TranscendentalSyntax/Staging/FiniteCase.lean",
      "line": 265
     },
     {
      "name": "Staging.isTree_of_finiteClasses_closed",
-     "path": "TranscendentalSyntax/Composition/FiniteCase.lean",
+     "path": "TranscendentalSyntax/Staging/FiniteCase.lean",
      "line": 183
     },
     {
      "name": "Staging.bijective_of_finiteClasses_closed",
-     "path": "TranscendentalSyntax/Composition/FiniteCase.lean",
+     "path": "TranscendentalSyntax/Staging/FiniteCase.lean",
      "line": 252
     },
     {
      "name": "Staging.sameCounts_closed_of_finiteClasses",
-     "path": "TranscendentalSyntax/Composition/FiniteCase.lean",
+     "path": "TranscendentalSyntax/Staging/FiniteCase.lean",
      "line": 218
     }
    ],
@@ -5246,22 +5246,22 @@
    "lean": [
     {
      "name": "Orthogonal.finiteClasses_staged_iff_closed",
-     "path": "TranscendentalSyntax/Testing/Staging.lean",
+     "path": "TranscendentalSyntax/Sources/Tests/Staging.lean",
      "line": 134
     },
     {
      "name": "Orthogonal.oneClass_staged_iff_closed",
-     "path": "TranscendentalSyntax/Testing/Staging.lean",
+     "path": "TranscendentalSyntax/Sources/Tests/Staging.lean",
      "line": 141
     },
     {
      "name": "Orthogonal.finiteResolvents_staged_iff_closed",
-     "path": "TranscendentalSyntax/Testing/Staging.lean",
+     "path": "TranscendentalSyntax/Sources/Tests/Staging.lean",
      "line": 159
     },
     {
      "name": "Orthogonal.oneResolvent_staged_iff_closed",
-     "path": "TranscendentalSyntax/Testing/Staging.lean",
+     "path": "TranscendentalSyntax/Sources/Tests/Staging.lean",
      "line": 167
     }
    ],
@@ -5300,42 +5300,42 @@
    "lean": [
     {
      "name": "Examples.Irredundance.SeparatedFailsOnCounts.row",
-     "path": "TranscendentalSyntax/Examples/Irredundance.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Irredundance.lean",
      "line": 368
     },
     {
      "name": "Examples.Irredundance.SeparatedFailsOnSets.row",
-     "path": "TranscendentalSyntax/Examples/Irredundance.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Irredundance.lean",
      "line": 457
     },
     {
      "name": "Examples.Irredundance.FindsPartnersFailsByDropOut.row",
-     "path": "TranscendentalSyntax/Examples/Irredundance.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Irredundance.lean",
      "line": 605
     },
     {
      "name": "Examples.Irredundance.BothFailByInstantiation.row",
-     "path": "TranscendentalSyntax/Examples/Irredundance.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Irredundance.lean",
      "line": 737
     },
     {
      "name": "Examples.Irredundance.KeepsPartnersFails.row",
-     "path": "TranscendentalSyntax/Examples/Irredundance.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Irredundance.lean",
      "line": 979
     },
     {
      "name": "Examples.Irredundance.FindsPartnersFails.row",
-     "path": "TranscendentalSyntax/Examples/Irredundance.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Irredundance.lean",
      "line": 1169
     },
     {
      "name": "Examples.Irredundance.RigidFails.row",
-     "path": "TranscendentalSyntax/Examples/Irredundance.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Irredundance.lean",
      "line": 1279
     },
     {
      "name": "Examples.Irredundance.RigidFails.not_sameCounts",
-     "path": "TranscendentalSyntax/Examples/Irredundance.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Irredundance.lean",
      "line": 1245
     }
    ],
@@ -5365,17 +5365,17 @@
    "lean": [
     {
      "name": "EnrichedObject.hide_embed_sameClauses",
-     "path": "TranscendentalSyntax/Composition/Hiding/PreExecution.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/PreExecution.lean",
      "line": 64
     },
     {
      "name": "EnrichedObject.hide_embed_sameCounts_of_rigidPub",
-     "path": "TranscendentalSyntax/Composition/Hiding/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Fibres.lean",
      "line": 422
     },
     {
      "name": "EnrichedObject.hide_embed_bijective_withResolvent",
-     "path": "TranscendentalSyntax/Composition/Hiding/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Fibres.lean",
      "line": 434
     }
    ],
@@ -5670,7 +5670,7 @@
    "lean": [
     {
      "name": "Examples.WitnessSymmetry.direct_maximal",
-     "path": "TranscendentalSyntax/Examples/WitnessSymmetry.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean",
      "line": 869
     }
    ],
@@ -5869,27 +5869,27 @@
    "lean": [
     {
      "name": "Staging.expandMaximal",
-     "path": "TranscendentalSyntax/Composition/Surjection.lean",
+     "path": "TranscendentalSyntax/Staging/Surjection.lean",
      "line": 240
     },
     {
      "name": "Staging.resolvent_expandMaximal",
-     "path": "TranscendentalSyntax/Composition/Surjection.lean",
+     "path": "TranscendentalSyntax/Staging/Surjection.lean",
      "line": 250
     },
     {
      "name": "Staging.expandMaximal_surjective",
-     "path": "TranscendentalSyntax/Composition/Surjection.lean",
+     "path": "TranscendentalSyntax/Staging/Surjection.lean",
      "line": 259
     },
     {
      "name": "Staging.expandMaximal_bijective",
-     "path": "TranscendentalSyntax/Composition/Injectivity.lean",
+     "path": "TranscendentalSyntax/Staging/Injectivity.lean",
      "line": 747
     },
     {
      "name": "Staging.expandMaximal_injective",
-     "path": "TranscendentalSyntax/Composition/Injectivity.lean",
+     "path": "TranscendentalSyntax/Staging/Injectivity.lean",
      "line": 736
     }
    ],
@@ -5921,32 +5921,32 @@
    "lean": [
     {
      "name": "Staging.sameResolvents_maximal",
-     "path": "TranscendentalSyntax/Composition/Counting.lean",
+     "path": "TranscendentalSyntax/Staging/Counting.lean",
      "line": 272
     },
     {
      "name": "Staging.exists_surjective_with_maximal",
-     "path": "TranscendentalSyntax/Composition/Counting.lean",
+     "path": "TranscendentalSyntax/Staging/Counting.lean",
      "line": 283
     },
     {
      "name": "Staging.exists_injective_with_maximal",
-     "path": "TranscendentalSyntax/Composition/Counting.lean",
+     "path": "TranscendentalSyntax/Staging/Counting.lean",
      "line": 310
     },
     {
      "name": "Staging.exactlyWith_le_maximal",
-     "path": "TranscendentalSyntax/Composition/Counting.lean",
+     "path": "TranscendentalSyntax/Staging/Counting.lean",
      "line": 325
     },
     {
      "name": "Staging.sameCounts_maximal",
-     "path": "TranscendentalSyntax/Composition/FiniteCase.lean",
+     "path": "TranscendentalSyntax/Staging/FiniteCase.lean",
      "line": 333
     },
     {
      "name": "Staging.exists_bijective_with_maximal",
-     "path": "TranscendentalSyntax/Composition/FiniteCase.lean",
+     "path": "TranscendentalSyntax/Staging/FiniteCase.lean",
      "line": 346
     }
    ],
@@ -5988,67 +5988,67 @@
    "lean": [
     {
      "name": "Staging.contractMaximal",
-     "path": "TranscendentalSyntax/Composition/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Fibres.lean",
      "line": 607
     },
     {
      "name": "Staging.contractMaximal_injective",
-     "path": "TranscendentalSyntax/Composition/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Fibres.lean",
      "line": 626
     },
     {
      "name": "Staging.exists_injective_contract_maximal",
-     "path": "TranscendentalSyntax/Composition/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Fibres.lean",
      "line": 641
     },
     {
      "name": "Staging.exactlyWith_le_separated",
-     "path": "TranscendentalSyntax/Composition/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Fibres.lean",
      "line": 656
     },
     {
      "name": "Staging.expandMaximal_eq_iff",
-     "path": "TranscendentalSyntax/Composition/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Fibres.lean",
      "line": 565
     },
     {
      "name": "Staging.exists_list_of_expandMaximal_eq",
-     "path": "TranscendentalSyntax/Composition/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Fibres.lean",
      "line": 580
     },
     {
      "name": "Staging.expandMaximal_injectiveAt_iff",
-     "path": "TranscendentalSyntax/Composition/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Fibres.lean",
      "line": 594
     },
     {
      "name": "Staging.exists_injective_expand_maximal",
-     "path": "TranscendentalSyntax/Composition/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Fibres.lean",
      "line": 667
     },
     {
      "name": "Staging.exactlyWith_le_expand_maximal",
-     "path": "TranscendentalSyntax/Composition/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Fibres.lean",
      "line": 692
     },
     {
      "name": "Staging.RigidAt.of_rigid",
-     "path": "TranscendentalSyntax/Composition/Conditions.lean",
+     "path": "TranscendentalSyntax/Staging/Conditions.lean",
      "line": 174
     },
     {
      "name": "Staging.expandMaximal_injective",
-     "path": "TranscendentalSyntax/Composition/Injectivity.lean",
+     "path": "TranscendentalSyntax/Staging/Injectivity.lean",
      "line": 736
     },
     {
      "name": "Staging.not_separated_of_count",
-     "path": "TranscendentalSyntax/Composition/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Fibres.lean",
      "line": 704
     },
     {
      "name": "Staging.count_failure_maximal",
-     "path": "TranscendentalSyntax/Composition/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Fibres.lean",
      "line": 716
     }
    ],
@@ -6078,22 +6078,22 @@
    "lean": [
     {
      "name": "Staging.not_separated_of_direct_only",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 183
     },
     {
      "name": "Staging.not_keepsPartners_or_not_findsPartners_of_staged_only",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 193
     },
     {
      "name": "Staging.exists_staged_of_separated",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 147
     },
     {
      "name": "Staging.exists_direct_of_keepsPartners",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 172
     }
    ],
@@ -6129,22 +6129,22 @@
    "lean": [
     {
      "name": "Staging.Rigid.of_finiteClasses",
-     "path": "TranscendentalSyntax/Composition/Rigidity.lean",
+     "path": "TranscendentalSyntax/Staging/Rigidity.lean",
      "line": 125
     },
     {
      "name": "Staging.Rigid.of_finiteClasses_direct_maximal",
-     "path": "TranscendentalSyntax/Composition/Rigidity.lean",
+     "path": "TranscendentalSyntax/Staging/Rigidity.lean",
      "line": 156
     },
     {
      "name": "Staging.Rigid.of_isTree",
-     "path": "TranscendentalSyntax/Composition/Rigidity.lean",
+     "path": "TranscendentalSyntax/Staging/Rigidity.lean",
      "line": 115
     },
     {
      "name": "Staging.isTree_of_isTree_expand",
-     "path": "TranscendentalSyntax/Composition/Rigidity.lean",
+     "path": "TranscendentalSyntax/Staging/Rigidity.lean",
      "line": 89
     }
    ],
@@ -6185,12 +6185,12 @@
    "lean": [
     {
      "name": "Staging.sameCounts_maximal_of_finiteClasses",
-     "path": "TranscendentalSyntax/Composition/FiniteCase.lean",
+     "path": "TranscendentalSyntax/Staging/FiniteCase.lean",
      "line": 361
     },
     {
      "name": "Staging.exists_bijective_with_maximal_of_finiteClasses",
-     "path": "TranscendentalSyntax/Composition/FiniteCase.lean",
+     "path": "TranscendentalSyntax/Staging/FiniteCase.lean",
      "line": 376
     }
    ],
@@ -6231,17 +6231,17 @@
    "lean": [
     {
      "name": "Staging.Ground.sameResolvents",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 223
     },
     {
      "name": "Staging.Ground.sameCounts",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 235
     },
     {
      "name": "Staging.Ground.sameCounts_bracketings",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 258
     }
    ],
@@ -6280,27 +6280,27 @@
    "lean": [
     {
      "name": "Staging.not_conditions_of_not_sameResolvents",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 278
     },
     {
      "name": "Staging.exists_competition_of_not_separated",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 294
     },
     {
      "name": "Staging.findsPartners_failure_cases",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 312
     },
     {
      "name": "Staging.exists_instantiation_of_not_keepsPartners",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 359
     },
     {
      "name": "Staging.exists_symmetry_of_not_sameCounts",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 382
     }
    ],
@@ -6343,22 +6343,22 @@
    "lean": [
     {
      "name": "Staging.sameResolvents_twoStages",
-     "path": "TranscendentalSyntax/Composition/StagingBySymbols.lean",
+     "path": "TranscendentalSyntax/Staging/StagingBySymbols.lean",
      "line": 309
     },
     {
      "name": "Staging.sameCounts_twoStages",
-     "path": "TranscendentalSyntax/Composition/StagingBySymbols.lean",
+     "path": "TranscendentalSyntax/Staging/StagingBySymbols.lean",
      "line": 367
     },
     {
      "name": "Staging.KeepsPartnersInResolvents",
-     "path": "TranscendentalSyntax/Composition/StagingBySymbols.lean",
+     "path": "TranscendentalSyntax/Staging/StagingBySymbols.lean",
      "line": 127
     },
     {
      "name": "Staging.RigidSecondStage",
-     "path": "TranscendentalSyntax/Composition/StagingBySymbols.lean",
+     "path": "TranscendentalSyntax/Staging/StagingBySymbols.lean",
      "line": 346
     }
    ],
@@ -6599,12 +6599,12 @@
    "lean": [
     {
      "name": "FiniteUnification.Principal.var_of_unused",
-     "path": "TranscendentalSyntax/Terms/PrincipalRenaming.lean",
+     "path": "TranscendentalSyntax/Terms/Unification/PrincipalRenaming.lean",
      "line": 108
     },
     {
      "name": "FiniteUnification.Principal.injective_unused",
-     "path": "TranscendentalSyntax/Terms/PrincipalRenaming.lean",
+     "path": "TranscendentalSyntax/Terms/Unification/PrincipalRenaming.lean",
      "line": 126
     }
    ],
@@ -6788,17 +6788,17 @@
    "lean": [
     {
      "name": "EnrichedObject.hiding_sameCounts_of_rigidPub",
-     "path": "TranscendentalSyntax/Composition/Hiding/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Fibres.lean",
      "line": 313
     },
     {
      "name": "EnrichedObject.injectiveOn_of_countsAgree",
-     "path": "TranscendentalSyntax/Composition/Hiding/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Fibres.lean",
      "line": 389
     },
     {
      "name": "EnrichedObject.embedding_union",
-     "path": "TranscendentalSyntax/Composition/Hiding/Embedding.lean",
+     "path": "TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 162
     }
    ],
@@ -6836,42 +6836,42 @@
    "lean": [
     {
      "name": "EnrichedObject.hide_hide_sameClauses",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 244
     },
     {
      "name": "EnrichedObject.hide_or_sameClauses_hide_hide",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 252
     },
     {
      "name": "EnrichedObject.hide_hide_sameCounts",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 331
     },
     {
      "name": "EnrichedObject.compose_assoc_sameClauses",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 295
     },
     {
      "name": "EnrichedObject.compose_assoc_sameCounts",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 340
     },
     {
      "name": "EnrichedObject.hide_hide_self",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 492
     },
     {
      "name": "EnrichedObject.ContextEquivE.hide_symbol",
-     "path": "TranscendentalSyntax/Composition/Hiding/Algebra.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Algebra.lean",
      "line": 179
     },
     {
      "name": "EnrichedObject.ContextEquivN.hide_symbol",
-     "path": "TranscendentalSyntax/Composition/Hiding/Fibres.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Fibres.lean",
      "line": 475
     }
    ],
@@ -7270,42 +7270,42 @@
    "lean": [
     {
      "name": "Examples.RootsStaging.direct_roots",
-     "path": "TranscendentalSyntax/Sources/RootsStaging.lean",
+     "path": "TranscendentalSyntax/Audit/RootsStaging.lean",
      "line": 619
     },
     {
      "name": "Examples.RootsStaging.staged_oneClass",
-     "path": "TranscendentalSyntax/Sources/RootsStaging.lean",
+     "path": "TranscendentalSyntax/Audit/RootsStaging.lean",
      "line": 830
     },
     {
      "name": "Examples.RootsStaging.staged_not_roots",
-     "path": "TranscendentalSyntax/Sources/RootsStaging.lean",
+     "path": "TranscendentalSyntax/Audit/RootsStaging.lean",
      "line": 871
     },
     {
      "name": "Examples.RootsStaging.staged_not_rootsSets",
-     "path": "TranscendentalSyntax/Sources/RootsStaging.lean",
+     "path": "TranscendentalSyntax/Audit/RootsStaging.lean",
      "line": 836
     },
     {
      "name": "Examples.RootsStaging.Maximal.direct_not_roots",
-     "path": "TranscendentalSyntax/Sources/RootsStaging.lean",
+     "path": "TranscendentalSyntax/Audit/RootsStaging.lean",
      "line": 927
     },
     {
      "name": "Examples.RootsStaging.Maximal.staged_not_roots",
-     "path": "TranscendentalSyntax/Sources/RootsStaging.lean",
+     "path": "TranscendentalSyntax/Audit/RootsStaging.lean",
      "line": 1045
     },
     {
      "name": "Examples.RootsStaging.direct_printedRoots",
-     "path": "TranscendentalSyntax/Sources/RootsStaging.lean",
+     "path": "TranscendentalSyntax/Audit/RootsStaging.lean",
      "line": 1069
     },
     {
      "name": "Examples.RootsStaging.staged_not_printedRoots",
-     "path": "TranscendentalSyntax/Sources/RootsStaging.lean",
+     "path": "TranscendentalSyntax/Audit/RootsStaging.lean",
      "line": 1079
     }
    ],
@@ -7443,7 +7443,7 @@
    "lean": [
     {
      "name": "Staging.sameResolvents_preExecution",
-     "path": "TranscendentalSyntax/Composition/RenamingStages.lean",
+     "path": "TranscendentalSyntax/Staging/RenamingStages.lean",
      "line": 281
     }
    ],
@@ -8808,32 +8808,32 @@
    "lean": [
     {
      "name": "Examples.Consumed.closed_sameResolvents",
-     "path": "TranscendentalSyntax/Examples/ClosedConsumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/ClosedConsumption.lean",
      "line": 145
     },
     {
      "name": "Examples.Consumed.closed_not_sameCounts",
-     "path": "TranscendentalSyntax/Examples/ClosedConsumption.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/ClosedConsumption.lean",
      "line": 153
     },
     {
      "name": "Examples.DropOut.closed_sameResolvents",
-     "path": "TranscendentalSyntax/Examples/ClosedDropOut.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/ClosedDropOut.lean",
      "line": 259
     },
     {
      "name": "Examples.DropOut.closed_sameCounts",
-     "path": "TranscendentalSyntax/Examples/ClosedDropOut.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/ClosedDropOut.lean",
      "line": 241
     },
     {
      "name": "Examples.Eligibility.direct_closed",
-     "path": "TranscendentalSyntax/Examples/Eligibility.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Eligibility.lean",
      "line": 443
     },
     {
      "name": "Examples.Eligibility.staged_closed",
-     "path": "TranscendentalSyntax/Examples/Eligibility.lean",
+     "path": "TranscendentalSyntax/Examples/Staging/Eligibility.lean",
      "line": 572
     }
    ],
@@ -8863,17 +8863,17 @@
    "lean": [
     {
      "name": "EnrichedObject.labelsUnlinkable_hide",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 111
     },
     {
      "name": "EnrichedObject.LabelsUnlinkable.union",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 121
     },
     {
      "name": "EnrichedObject.accepted_or_iff",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 166
     },
     {
@@ -8956,12 +8956,12 @@
    "lean": [
     {
      "name": "Staging.finiteClasses_iff_maximal",
-     "path": "TranscendentalSyntax/Composition/FiniteCase.lean",
+     "path": "TranscendentalSyntax/Staging/FiniteCase.lean",
      "line": 391
     },
     {
      "name": "Staging.bijective_of_finiteClasses_maximal",
-     "path": "TranscendentalSyntax/Composition/FiniteCase.lean",
+     "path": "TranscendentalSyntax/Staging/FiniteCase.lean",
      "line": 401
     }
    ],
@@ -8979,7 +8979,7 @@
    "lean": [
     {
      "name": "Staging.VariablesSeparated.sameResolvents",
-     "path": "TranscendentalSyntax/Composition/Classification.lean",
+     "path": "TranscendentalSyntax/Staging/Classification.lean",
      "line": 213
     }
    ],
@@ -8997,77 +8997,77 @@
    "lean": [
     {
      "name": "LocatedLinear.conditionsHold",
-     "path": "TranscendentalSyntax/Composition/Locations.lean",
+     "path": "TranscendentalSyntax/Staging/Locations.lean",
      "line": 648
     },
     {
      "name": "LocatedLinear.bracketing",
-     "path": "TranscendentalSyntax/Composition/Locations.lean",
+     "path": "TranscendentalSyntax/Staging/Locations.lean",
      "line": 660
     },
     {
      "name": "Staging.sameResolvents_bracketings_of_locatedLinear",
-     "path": "TranscendentalSyntax/Composition/Locations.lean",
+     "path": "TranscendentalSyntax/Staging/Locations.lean",
      "line": 679
     },
     {
      "name": "Staging.sameCounts_bracketings_of_locatedLinear",
-     "path": "TranscendentalSyntax/Composition/Locations.lean",
+     "path": "TranscendentalSyntax/Staging/Locations.lean",
      "line": 689
     },
     {
      "name": "Orthogonal.trefoil_finiteResolvents_of_locatedLinear",
-     "path": "TranscendentalSyntax/Testing/Trefoil.lean",
+     "path": "TranscendentalSyntax/Sources/Tests/Trefoil.lean",
      "line": 173
     },
     {
      "name": "Orthogonal.trefoil_oneResolvent_of_locatedLinear",
-     "path": "TranscendentalSyntax/Testing/Trefoil.lean",
+     "path": "TranscendentalSyntax/Sources/Tests/Trefoil.lean",
      "line": 180
     },
     {
      "name": "Orthogonal.trefoil_finiteClasses_of_locatedLinear",
-     "path": "TranscendentalSyntax/Testing/Trefoil.lean",
+     "path": "TranscendentalSyntax/Sources/Tests/Trefoil.lean",
      "line": 187
     },
     {
      "name": "Orthogonal.trefoil_oneClass_of_locatedLinear",
-     "path": "TranscendentalSyntax/Testing/Trefoil.lean",
+     "path": "TranscendentalSyntax/Sources/Tests/Trefoil.lean",
      "line": 195
     },
     {
      "name": "Orthogonal.adjunction_finiteResolvents_of_locatedLinear",
-     "path": "TranscendentalSyntax/Testing/Trefoil.lean",
+     "path": "TranscendentalSyntax/Sources/Tests/Trefoil.lean",
      "line": 203
     },
     {
      "name": "Orthogonal.adjunction_oneResolvent_of_locatedLinear",
-     "path": "TranscendentalSyntax/Testing/Trefoil.lean",
+     "path": "TranscendentalSyntax/Sources/Tests/Trefoil.lean",
      "line": 210
     },
     {
      "name": "Orthogonal.adjunction_finiteClasses_of_locatedLinear",
-     "path": "TranscendentalSyntax/Testing/Trefoil.lean",
+     "path": "TranscendentalSyntax/Sources/Tests/Trefoil.lean",
      "line": 217
     },
     {
      "name": "Orthogonal.adjunction_oneClass_of_locatedLinear",
-     "path": "TranscendentalSyntax/Testing/Trefoil.lean",
+     "path": "TranscendentalSyntax/Sources/Tests/Trefoil.lean",
      "line": 225
     },
     {
      "name": "Staging.AtMostOnePartner.separated",
-     "path": "TranscendentalSyntax/Composition/Associativity.lean",
+     "path": "TranscendentalSyntax/Staging/Associativity.lean",
      "line": 146
     },
     {
      "name": "Located.keepsEachPartner",
-     "path": "TranscendentalSyntax/Composition/Locations.lean",
+     "path": "TranscendentalSyntax/Staging/Locations.lean",
      "line": 318
     },
     {
      "name": "Located.everyClauseInClass",
-     "path": "TranscendentalSyntax/Composition/Locations.lean",
+     "path": "TranscendentalSyntax/Staging/Locations.lean",
      "line": 503
     }
    ],

@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Check that every module is in the library's directories and reachable from the root
+      - name: Check that every module is in a listed folder, imports only along the permitted edges and is reachable from the root
         run: |
           python3 .github/scripts/test_check_import_boundary.py
           python3 .github/scripts/check_import_boundary.py
@@ -25,7 +25,9 @@ jobs:
           # and only repeats the build's linter warnings.
           lint: false
       - name: Check that every project import is used
-        run: lake env lean --run .github/scripts/CheckImports.lean
+        run: lake env lean --run .github/scripts/CheckImports.lean --imports "$RUNNER_TEMP/lean-imports.tsv"
+      - name: Check the import boundaries again with the imports that Lean read
+        run: python3 .github/scripts/check_import_boundary.py --lean-imports "$RUNNER_TEMP/lean-imports.tsv"
       - name: Audit the axioms of every declaration
         run: lake env lean --run .github/scripts/CheckAxioms.lean
       - name: Test the listing of declarations on a small library built for the test
@@ -97,7 +99,12 @@ jobs:
         working-directory: transcendental-syntax-mathlib
         run: >
           lake env lean --run ../.github/scripts/CheckImports.lean --library TranscendentalSyntaxMathlib
-          --dependency TranscendentalSyntax
+          --dependency TranscendentalSyntax --imports "$RUNNER_TEMP/lean-imports.tsv"
+      - name: Check the package's import boundaries again with the imports that Lean read
+        working-directory: transcendental-syntax-mathlib
+        run: >
+          python3 ../.github/scripts/check_import_boundary.py --library TranscendentalSyntaxMathlib
+          --lean-imports "$RUNNER_TEMP/lean-imports.tsv" .
       - name: Audit the axioms of every declaration of the package
         working-directory: transcendental-syntax-mathlib
         run: lake env lean --run ../.github/scripts/CheckAxioms.lean --library TranscendentalSyntaxMathlib

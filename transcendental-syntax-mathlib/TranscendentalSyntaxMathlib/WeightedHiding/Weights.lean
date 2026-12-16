@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import TranscendentalSyntaxMathlib.Translation.Automorphisms
-import TranscendentalSyntax.Composition.Hiding.Enriched
+import TranscendentalSyntax.Execution.Labelled.Enriched
 
 /-!
 # Weights and the weighted execution

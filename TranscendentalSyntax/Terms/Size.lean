@@ -10,7 +10,7 @@ number of nodes, it does not increase the number of variable occurrences
 occurrences (`holes_eq_of_instances`).
 
 These declarations keep the namespace `ResourceOverlay` of the module they come from,
-`Terms/ResourceOverlay.lean`, until the names of the library are revised.
+`Width/Chains/Overlay.lean`, until the names of the library are revised.
 -/
 
 namespace TranscendentalSyntax

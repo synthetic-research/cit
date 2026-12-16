@@ -1,5 +1,5 @@
 import Mathlib.Data.Finset.Union
-import TranscendentalSyntax.Terms.TotalExecutableUnifier
+import TranscendentalSyntax.Terms.Unification.TotalExecutableUnifier
 import TranscendentalSyntaxMathlib.Configuration
 
 /-!

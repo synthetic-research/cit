@@ -1,5 +1,5 @@
 import TranscendentalSyntaxMathlib.WeightedHiding.Weights
-import TranscendentalSyntax.Execution.QuantitativeCycle
+import TranscendentalSyntax.Cycles.ReverseProbes.Cycle
 
 /-!
 # Actual groupoid denominator for an indexed cyclic word

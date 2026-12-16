@@ -5,7 +5,7 @@ import TranscendentalSyntax.Interactions.Invariance
 # Transferring solutions, resolvents and connectivity between interactions
 
 Facts for comparing two interactions whose occurrences correspond, as an
-interaction and its expansion or its contraction do (`Composition/`):
+interaction and its expansion or its contraction do (`Staging/`):
 
 * the `p`-th item of a resolvent comes from the `p`-th unlinked occurrence
   (`getElem?_resolventWith`), so a resolvent has one item per unlinked occurrence

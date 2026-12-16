@@ -1,6 +1,6 @@
 import TranscendentalSyntaxMathlib.QuantitativeFibreSum
 import TranscendentalSyntaxMathlib.WeightedHiding.Weights
-import TranscendentalSyntax.Composition.Hiding.Embedding
+import TranscendentalSyntax.Execution.Labelled.Embedding
 import TranscendentalSyntax.Execution.Reindexing
 
 /-!

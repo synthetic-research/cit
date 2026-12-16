@@ -1,12 +1,12 @@
 import TranscendentalSyntaxMathlib.WeightedHiding.Frames
-import TranscendentalSyntax.Composition.Hiding.Fibres
+import TranscendentalSyntax.Staging.Labelled.Fibres
 
 /-!
 # Symmetric isomorphisms
 
 The first paper at 0a8a6b16, Definition 6.32 (symmetric isomorphisms) and the paragraph after it.
 They are stated for interactions over a staged programme `Staging.staged Ψ' Ψ rep`, as the core's
-`Composition/Reattachment.lean` states reattachments; the last section reads them over
+`Staging/Reattachment.lean` states reattachments; the last section reads them over
 `W ⊎ Hide_A(X)` (`W.union (X.hide A)`, the paper's `X ∖ A + W`), whose values are the staged
 programme over the representatives `δ_κ` of the classes of `X` on `A`
 (`EnrichedObject.values_union_hide`).

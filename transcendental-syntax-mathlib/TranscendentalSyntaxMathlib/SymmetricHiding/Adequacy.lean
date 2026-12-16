@@ -5,7 +5,7 @@ import TranscendentalSyntaxMathlib.WeightedHiding.Adequacy
 # Symmetric hiding adequacy
 
 The first paper at 0a8a6b16, Theorem 6.33 (symmetric hiding adequacy) and the paragraph after its
-proof. As in the core's form of its Theorem 6.11 (`TranscendentalSyntax.Composition.Hiding.Adequacy`
+proof. As in the core's form of its Theorem 6.11 (`TranscendentalSyntax.Staging.Labelled.Adequacy`
 and `.Fibres`), the context comes first: the paper's `X ∖ A + W` is `W.union (X.hide A)` and its
 `X + W` is `W.union X`. The groupoid `S` has the accepted interactions over `X ∖ A + W` on `B` and
 their symmetric isomorphisms (`SymmetricIso`, in `TranscendentalSyntaxMathlib.SymmetricHiding.Isomorphisms`), and

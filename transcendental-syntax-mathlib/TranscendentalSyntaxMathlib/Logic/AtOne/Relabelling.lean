@@ -1,5 +1,5 @@
 import TranscendentalSyntaxMathlib.Logic.AtOne.Presentation
-import TranscendentalSyntax.Execution.GroundRelabel
+import TranscendentalSyntax.Ground.Relabel
 
 /-!
 # Relabelling at 1

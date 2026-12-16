@@ -1,6 +1,6 @@
 import TranscendentalSyntaxMathlib.QuantitativeWordOrbits
 import TranscendentalSyntaxMathlib.QuantitativeFibreSum
-import TranscendentalSyntax.Execution.QuantitativeWordClasses
+import TranscendentalSyntax.Cycles.ReverseProbes.WordClasses
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
