@@ -7,8 +7,8 @@ import Mathlib.CategoryTheory.Comma.Arrow
 Paper III (Logic) at 964c2c6a, Sections 4.2 and 4.3: Theorem 4.3 (interval representation,
 LOG-030), items 1, 2 and 4, Proposition 4.5 (the arrow picture, LOG-032) and Theorem 4.8 (the
 ends are adjoints, LOG-035), without the sentence on duals. Item 3 of Theorem 4.3 and the
-sentence on duals of Theorem 4.8 are about the dual type of Definition 4.1(4), which is not
-formalised here.
+sentence on duals of Theorem 4.8 are about the dual type of Definition 4.1(4); they are in
+`Contraction.Logic.Duals`.
 
 For a focus `q : Focus I K` in a category `C` (`Contraction.Logic.Polars`):
 * `CompatibleType.ival q U U' h`: the interval `⟨U, U'⟩ := (R, U, pol(U'))`, for `U ≤ U'`.
