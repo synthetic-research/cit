@@ -109,7 +109,7 @@ Types/                    9   #680: polars, scalars, types, intervals, tensor, d
 Connections/              0   new: modules that relate two abstract theories and import exactly those two; the first is I3 (Section 9)
 Lists/                        the list model of all the above; may import the core
   ConfigurationAlgebra/   8   the configuration algebra of lists, matching, expectation, staging, the unifier
-  Families/              11
+  Families/              13
   Execution/
     Weighted/             5   weighted execution (formerly weighted hiding), Automorphisms and Colourings (Section 6)
     Symmetric/            4   symmetric execution (formerly symmetric hiding)
@@ -118,7 +118,7 @@ Lists/                        the list model of all the above; may import the co
   Cycles/                 5   cyclic words over the list model
     ReverseProbes/        4
     Counters/             6   #674's counter programmes
-  Translation/            3   the bridge between two interaction types; to retire (Section 9)
+  Translation/            4   the bridge between two interaction types; to retire (Section 9)
 ```
 
 Four of the folder names differ from the first inventory:
@@ -333,7 +333,7 @@ The graph check lands in the same pull request as each relocation. A rule is nev
 
 **Two retirements need the owner's word, each on its own:**
 - **The fuel branch** (`Terms/Unification/Fuel/`, 7 modules). Nothing outside it imports it. It can go to an archive tag. `ExecutableUnifier` then shrinks to the occurs check, the only part the certified unifier uses.
-- **The bridge** (`Lists/Translation/`, 3 modules). It has 9 dependents, all in cyclic words and counters. It goes once `CyclicWordExecution` is proved for one interaction type.
+- **The bridge** (`Lists/Translation/`, 4 modules). It has 9 dependents, all in cyclic words and counters. It goes once `CyclicWordExecution` is proved for one interaction type.
 
 **Step 5, renaming, needs the owner's word** for:
 - one namespace for both packages, once there is one type of interactions (Section 3);
