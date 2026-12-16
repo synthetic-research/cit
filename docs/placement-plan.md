@@ -109,6 +109,8 @@ Four of the folder names differ from the first inventory:
 - `Types`, not `Focus`. The vocabulary note dissolves "focus" (Section 5 of `essential-vocabulary.md`), and the code has two unrelated focus notions: #680's `Focus I K` and Paper IV's `ScalarFocus`.
 - `Audit`, at the top of the core. Inside `Sources/`, its 30 imports of `Examples/` would close a cycle.
 
+One placement is the owner's choice. The scanner and the split scanner (24 modules) prove theorems about one programme each, and Paper IV cites them as its witnesses (IV Sections 3 and 4). The plan keeps them in `Width/`, with the results they witness. Under a strict reading of "examples are kept apart", they would go to `Examples/Width/` instead.
+
 ## 5. The import graph
 
 An arrow A → B means that modules in A import modules in B. Dashed arrows are the three connections still to be formalised (Section 9).
