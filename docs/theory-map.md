@@ -23,7 +23,16 @@ The map raised eight foundational questions, F1 to F8 (Section 9.1). They are be
 - no word in the naming registry is kept for fitting its definition;
 - F8 is split into F8a and F8b, and F3 is answered.
 
-Nothing here is adopted until the owner approves it. Names (Section 7) are provisional, and placement is a proposal. Nothing has been renamed or moved.
+**Approved as the provisional baseline (the owner, 2026-12-16; approval point 1):**
+- Sections 2 and 3: the dependency graph and the identities;
+- Section 6: the roles and significance of the result families.
+
+Still proposals:
+- what to do with each result: Section 6's columns for the mathematics, the Lean code and the papers;
+- names: Section 7, to be replaced by the vocabulary design in `docs/vocabulary.md`;
+- placement.
+
+Nothing has been renamed or moved.
 
 The map describes the mathematics of the series *A Theory of Compositional Interaction* and of its Lean library:
 - the notions and how they depend on one another;
