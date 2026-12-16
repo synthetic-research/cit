@@ -1,9 +1,11 @@
 # Vocabulary
 
-**Status: a proposal for the owner, 2026-12-16.** Nothing has been renamed.
-- **Starting point.** The design starts from the notions of the theory map (`docs/theory-map.md`). The owner accepted the map's Sections 2, 3 and 6 as the provisional baseline on 2026-12-16.
-- **Once approved,** this vocabulary replaces the map's naming registry (Section 7). Renaming the papers and Lean then follows, in batches, as a separate step.
-- **For the owner:** Section 6 asks seven questions. Everything else is a recommendation, to approve as a whole or to amend item by item.
+**Status: the inventory of current usage, 2026-12-16. Not a naming baseline.** Nothing has been renamed.
+- **What it records.** The words the four papers and the Lean library use now, region by region (Section 2); the words with several senses (Section 3); the census counts (Section 8); and the findings made on the way (Section 9).
+- **What it no longer does.** It began as a proposal of the series' names. On 2026-12-16 the owner said "go" to a stricter method instead: a small core of words, each defined from lists and substitution, tested by restating the principal results of the four papers in those words. That note is `docs/essential-vocabulary.md`, in preparation on this branch; it replaces this file as the naming proposal.
+- **The seven choices of Section 6** are no longer asked. The essential vocabulary answers them by its four questions.
+- **Sections 1, 4, 5 and 7** record the earlier proposal's method and recommendations. They are kept as a record, not as recommendations.
+- **Starting point.** The inventory starts from the notions of the theory map (`docs/theory-map.md`). The owner accepted the map's Sections 2, 3 and 6 as the provisional baseline on 2026-12-16.
 
 ## 1. How the vocabulary is designed
 
@@ -360,6 +362,8 @@ The owner's list of unclear words, with the decision and the gloss for the first
 - **additive, multiplicative.** Kept as literature names. "In linear logic the multiplicative connectives, tensor and par, put two formulas side by side, and both are used; the additive connectives offer a choice between two formulas, of which one is used." The algebraic senses are said in words.
 
 ## 6. Choices for the owner
+
+*Record only: these choices are no longer asked (2026-12-16). The essential vocabulary (`docs/essential-vocabulary.md`) answers them.*
 
 Each choice comes with a recommendation; the counts are from the census, as uses (uses inside statements).
 

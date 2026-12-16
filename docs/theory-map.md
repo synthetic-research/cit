@@ -29,7 +29,7 @@ The map raised eight foundational questions, F1 to F8 (Section 9.1). They are be
 
 Still proposals:
 - what to do with each result: Section 6's columns for the mathematics, the Lean code and the papers;
-- names: Section 7, to be replaced by the vocabulary design in `docs/vocabulary.md`;
+- names: Section 7, to be replaced by the core vocabulary in `docs/essential-vocabulary.md` (in preparation); `docs/vocabulary.md` is the inventory of current usage;
 - placement.
 
 Nothing has been renamed or moved.
@@ -1015,7 +1015,7 @@ The mathematics and the artefact are judged separately: a family can be core mat
 
 ## 7. Naming registry (provisional)
 
-The vocabulary proposal (`docs/vocabulary.md`, 2026-12-16) settles these problems and replaces this section once the owner approves it. Problems and candidates only. The names stay provisional until the owner decides; nothing has been renamed. Each problem names its situation (Section 1).
+The core vocabulary (`docs/essential-vocabulary.md`, in preparation) settles these problems and replaces this section once the owner approves it; `docs/vocabulary.md` is the inventory of current usage. Problems and candidates only. The names stay provisional until the owner decides; nothing has been renamed. Each problem names its situation (Section 1).
 
 **One name, different objects (distinguish).**
 - **Programme:** the groupoid of I Def 3.4; the family of III Def 2.2; three Lean types. Candidates: "programme" for the groupoid; "weighted plain programme" for III's; one Lean `Programme`.
