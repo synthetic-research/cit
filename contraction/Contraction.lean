@@ -48,3 +48,4 @@ import Contraction.Logic.Prog.Rules
 import Contraction.Logic.Prog.Category
 import Contraction.Logic.Prog.Monoidal
 import Contraction.Logic.Prog.Duality
+import Contraction.Logic.Prog.Scalars
