@@ -106,3 +106,5 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Groupoids
 import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
 import TranscendentalSyntaxMathlib.Connections.ProgTypes
+import TranscendentalSyntaxMathlib.Connections.Observation
+import TranscendentalSyntaxMathlib.Connections.NoBestClosing
