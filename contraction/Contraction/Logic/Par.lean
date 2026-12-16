@@ -8,7 +8,8 @@ import Contraction.Logic.Tensor
 Paper III (Logic) at 964c2c6a, for a focus on the scalars, the morphisms `I ⟶ I` of the unit
 object of a monoidal category: Definition 4.9 (tensors, LOG-036) for the compatible and the
 interval par, `A ⅋c B := (A* ⊗c B*)*` and `A ⅋ B := (A* ⊗ B*)*`, defined directly on `R ⊗ S`, so
-that no dual object is needed; Theorem 4.11 (interval formulas, LOG-038), item 1 for the par;
+that no dual object is needed; Proposition 4.10 (LOG-037), item 4, the par on maps; Theorem 4.11
+(interval formulas, LOG-038), item 1 for the par, and from item 3 the par on maps;
 Corollary 4.12 (LOG-039), item 2 for the par; and Proposition 4.13 (the ends of a tensor,
 LOG-040), item 1 for the par.
 
@@ -17,7 +18,9 @@ LOG-040), item 1 for the par.
   `comp_sumOfTests'`.
 * `CompatibleType.par A B := (R ⊗ S, C(A*, B), X + Y)`: its points `p` send the tests of `A` to
   points of `B` and the tests of `B` to points of `A`, and its tests are the sums `x + y`;
-  `CompatibleType.intervalPar A B := clt(A ⅋c B)`.
+  `CompatibleType.intervalPar A B := clt(A ⅋c B)`; on maps, `CompatibleType.IsMap.par` and
+  `CompatibleType.IsMap.intervalPar` (Proposition 4.10(4) and Theorem 4.11(3): the par acts as
+  `f ⊗ g`), with `coevalLeft_tensorHom`, `coevalRight_tensorHom` and `sumOfTests_tensorHom`.
 * Theorem 4.11(1): `CompatibleType.parPoints_eq`, `CompatibleType.isInterval_intervalPar`,
   `CompatibleType.testPolar_intervalPar_tests` and `CompatibleType.intervalPar_eq_ival`
   (`A ⅋ B = ⟨(U ⅋ V') ∧ (U' ⅋ V), U' ⅋ V'⟩`); for tight types
@@ -68,6 +71,24 @@ theorem comp_sumOfTests' (p : 𝟙_ C ⟶ R ⊗ S) (x : R ⟶ 𝟙_ C) (y : S �
   rw [tensorHom_def', unitors_equal]
   simp only [Category.assoc, rightUnitor_naturality]
 
+theorem coevalLeft_tensorHom {R' S' : C} (p : 𝟙_ C ⟶ R ⊗ S) (f : R ⟶ R') (g : S ⟶ S')
+    (x : R' ⟶ 𝟙_ C) : coevalLeft (p ≫ (f ⊗ₘ g)) x = coevalLeft p (f ≫ x) ≫ g := by
+  unfold coevalLeft
+  rw [tensorHom_def, comp_whiskerRight]
+  simp only [Category.assoc]
+  rw [whisker_exchange_assoc, leftUnitor_naturality]
+
+theorem coevalRight_tensorHom {R' S' : C} (p : 𝟙_ C ⟶ R ⊗ S) (f : R ⟶ R') (g : S ⟶ S')
+    (y : S' ⟶ 𝟙_ C) : coevalRight (p ≫ (f ⊗ₘ g)) y = coevalRight p (g ≫ y) ≫ f := by
+  unfold coevalRight
+  rw [tensorHom_def', whiskerLeft_comp]
+  simp only [Category.assoc]
+  rw [← whisker_exchange_assoc, rightUnitor_naturality]
+
+theorem sumOfTests_tensorHom {R' S' : C} (f : R ⟶ R') (g : S ⟶ S') (x : R' ⟶ 𝟙_ C)
+    (y : S' ⟶ 𝟙_ C) : (f ⊗ₘ g) ≫ sumOfTests x y = sumOfTests (f ≫ x) (g ≫ y) := by
+  simp only [sumOfTests, tensorHom_comp_tensorHom_assoc]
+
 theorem Focus.par_mono (q : Focus (𝟙_ C) (𝟙_ C)) {U U' : Set (𝟙_ C ⟶ R)}
     {V V' : Set (𝟙_ C ⟶ S)} (hU : U ⊆ U') (hV : V ⊆ V') : q.par U V ⊆ q.par U' V' :=
   q.testPolar_anti (image2_subset (q.polar_anti hU) (q.polar_anti hV))
@@ -101,6 +122,30 @@ def par (A B : CompatibleType q) : CompatibleType q :=
 /-- The interval par `A ⅋ B := (A* ⊗ B*)* = clt(A ⅋c B)` (Definition 4.9). -/
 def intervalPar (A B : CompatibleType q) : CompatibleType q :=
   closeTestsObj q (par A B)
+
+/-- **Proposition 4.10(4)** for the par (Paper III at 964c2c6a, LOG-037): on maps `f : A ⟶ A'` and
+`g : B ⟶ B'`, the par acts as `f ⊗ g`. -/
+theorem IsMap.par {A A' B B' : CompatibleType q} {f : A.interface ⟶ A'.interface}
+    {g : B.interface ⟶ B'.interface} (hf : IsMap A A' f) (hg : IsMap B B' g) :
+    IsMap (par A B) (par A' B') (f ⊗ₘ g) := by
+  refine ⟨?_, ?_⟩
+  · intro (p : 𝟙_ C ⟶ A.interface ⊗ B.interface) hp
+    change p ≫ (f ⊗ₘ g) ∈ parPoints A' B'
+    refine ⟨fun x hx => ?_, fun y hy => ?_⟩
+    · rw [coevalLeft_tensorHom]
+      exact hg.1 (hp.1 _ (hf.2 hx))
+    · rw [coevalRight_tensorHom]
+      exact hf.1 (hp.2 _ (hg.2 hy))
+  · rintro _ ⟨x, hx, y, hy, rfl⟩
+    change (f ⊗ₘ g) ≫ sumOfTests x y ∈ testSums A.tests B.tests
+    rw [sumOfTests_tensorHom]
+    exact mem_image2_of_mem (hf.2 hx) (hg.2 hy)
+
+/-- The interval par acts on maps as `f ⊗ g` (Theorem 4.11(3), on maps). -/
+theorem IsMap.intervalPar {A A' B B' : CompatibleType q} {f : A.interface ⟶ A'.interface}
+    {g : B.interface ⟶ B'.interface} (hf : IsMap A A' f) (hg : IsMap B B' g) :
+    IsMap (intervalPar A B) (intervalPar A' B') (f ⊗ₘ g) :=
+  (hf.par hg).closeTestsObj
 
 /-! ### Theorem 4.11(1) for the par -/
 
