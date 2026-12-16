@@ -1592,12 +1592,12 @@
     {
      "name": "Contraction.CyclicWord.coeff_augmented_wordSum",
      "path": "contraction/Contraction/Translation/CyclicWordExecution.lean",
-     "line": 297
+     "line": 298
     },
     {
      "name": "Contraction.CyclicWord.valueAtOne_hide_wordSum",
      "path": "contraction/Contraction/Translation/CyclicWordExecution.lean",
-     "line": 327
+     "line": 328
     }
    ],
    "proofs": [],
