@@ -115,39 +115,43 @@ class CheckTest(unittest.TestCase):
 
 
 class OtherLibraryTest(unittest.TestCase):
-    """`--library NAME`: a second package's library, such as `Contraction`."""
+    """`--library NAME`: a second package's library, such as `TranscendentalSyntaxMathlib`."""
 
     def package(self, extra):
         return write_tree(self, {
-            "Contraction.lean": "import Contraction.A\n",
-            "Contraction/A.lean": "import Contraction.Sub.B\nimport Mathlib.Data.Nat.Basic\n",
+            "TranscendentalSyntaxMathlib.lean": "import TranscendentalSyntaxMathlib.A\n",
+            "TranscendentalSyntaxMathlib/A.lean":
+                "import TranscendentalSyntaxMathlib.Sub.B\nimport Mathlib.Data.Nat.Basic\n",
             # Any layout under the library's directory.
-            "Contraction/Sub/B.lean": "import TranscendentalSyntax.Terms.Term\n",
+            "TranscendentalSyntaxMathlib/Sub/B.lean": "import TranscendentalSyntax.Terms.Term\n",
             # Dependencies are not scanned.
             ".lake/packages/mathlib/Mathlib/Data/Nat/Basic.lean": "",
-            ".lake/packages/mathlib/Contraction/Stray.lean": "",
+            ".lake/packages/mathlib/TranscendentalSyntaxMathlib/Stray.lean": "",
             **extra,
         })
 
     def test_clean_package(self):
-        self.assertEqual(check(self.package({}), "Contraction"), [])
+        self.assertEqual(check(self.package({}), "TranscendentalSyntaxMathlib"), [])
 
     def test_missing_root_import(self):
-        repo = self.package({"Contraction/Orphan.lean": "import Contraction.A\n"})
-        self.assertEqual(check(repo, "Contraction"), [
-            "Contraction/Orphan.lean: is not reachable from Contraction.lean, so Lake does not "
-            "build it"])
+        repo = self.package(
+            {"TranscendentalSyntaxMathlib/Orphan.lean": "import TranscendentalSyntaxMathlib.A\n"})
+        self.assertEqual(check(repo, "TranscendentalSyntaxMathlib"), [
+            "TranscendentalSyntaxMathlib/Orphan.lean: is not reachable from "
+            "TranscendentalSyntaxMathlib.lean, so Lake does not build it"])
 
     def test_misplaced_source(self):
         repo = self.package({"Orphan.lean": ""})
-        self.assertEqual(check(repo, "Contraction"),
-                         ["Orphan.lean: is outside the library's directory Contraction/"])
+        self.assertEqual(check(repo, "TranscendentalSyntaxMathlib"), [
+            "Orphan.lean: is outside the library's directory TranscendentalSyntaxMathlib/"])
 
     def test_missing_root(self):
-        repo = write_tree(self, {"Contraction/A.lean": ""})
-        found = check(repo, "Contraction")
-        self.assertTrue(any("Contraction.lean: the root is missing" in v for v in found))
-        self.assertTrue(any("Contraction/A.lean" in v and "not reachable" in v for v in found))
+        repo = write_tree(self, {"TranscendentalSyntaxMathlib/A.lean": ""})
+        found = check(repo, "TranscendentalSyntaxMathlib")
+        self.assertTrue(any("TranscendentalSyntaxMathlib.lean: the root is missing" in v
+                            for v in found))
+        self.assertTrue(any("TranscendentalSyntaxMathlib/A.lean" in v and "not reachable" in v
+                            for v in found))
 
     def test_core_rules_unchanged(self):
         # The core's directory rule still applies to the core, and only to it.
@@ -161,13 +165,14 @@ class OtherLibraryTest(unittest.TestCase):
 
     def test_main_with_library(self):
         good = self.package({})
-        bad = self.package({"Contraction/Orphan.lean": ""})
+        bad = self.package({"TranscendentalSyntaxMathlib/Orphan.lean": ""})
+        lib = "TranscendentalSyntaxMathlib"
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(main(["x", "--library", "Contraction", str(good)]), 0)
-            self.assertEqual(main(["x", "--library", "Contraction", str(bad)]), 1)
+            self.assertEqual(main(["x", "--library", lib, str(good)]), 0)
+            self.assertEqual(main(["x", "--library", lib, str(bad)]), 1)
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(main(["x", "--library"]), 2)
-            self.assertEqual(main(["x", "--library", "Contraction", str(good), "extra"]), 2)
+            self.assertEqual(main(["x", "--library", lib, str(good), "extra"]), 2)
 
 
 if __name__ == "__main__":

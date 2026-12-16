@@ -71,19 +71,20 @@ jobs:
           EOF
           rm "$probe"
 
-  # The package `contraction/`: the library `Contraction`, which depends on Mathlib and on the
-  # core library by path. Its build also builds the core, in the root's `.lake`.
-  contraction:
+  # The package `transcendental-syntax-mathlib/`: the library `TranscendentalSyntaxMathlib`, in the
+  # namespace `Contraction`, which depends on Mathlib and on the core library by path. Its build
+  # also builds the core, in the root's `.lake`.
+  transcendental-syntax-mathlib:
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7
       - name: Check that the package's modules are where the library expects them and reachable from its root
-        run: python3 .github/scripts/check_import_boundary.py --library Contraction contraction
+        run: python3 .github/scripts/check_import_boundary.py --library TranscendentalSyntaxMathlib transcendental-syntax-mathlib
       - uses: leanprover/lean-action@v1
         with:
-          lake-package-directory: contraction
+          lake-package-directory: transcendental-syntax-mathlib
           test: false
           # Any warning fails the build, as in the core job.
           build-args: --wfail
@@ -93,20 +94,20 @@ jobs:
           # too would store several gigabytes for every commit.
           use-github-cache: false
       - name: Check that every import of the package's modules and of the core is used
-        working-directory: contraction
+        working-directory: transcendental-syntax-mathlib
         run: >
-          lake env lean --run ../.github/scripts/CheckImports.lean --library Contraction
+          lake env lean --run ../.github/scripts/CheckImports.lean --library TranscendentalSyntaxMathlib
           --dependency TranscendentalSyntax
       - name: Audit the axioms of every declaration of the package
-        working-directory: contraction
-        run: lake env lean --run ../.github/scripts/CheckAxioms.lean --library Contraction
+        working-directory: transcendental-syntax-mathlib
+        run: lake env lean --run ../.github/scripts/CheckAxioms.lean --library TranscendentalSyntaxMathlib
       - name: Self-test the package's axiom audit on forbidden declarations planted in it
         timeout-minutes: 10
-        working-directory: contraction
+        working-directory: transcendental-syntax-mathlib
         run: |
           # As in the core job: the probe is a module that the root does not import, so the
           # audit must find it by walking the source tree.
-          probe=Contraction/AxiomAuditProbe.lean
+          probe=TranscendentalSyntaxMathlib/AxiomAuditProbe.lean
           cat > "$probe" <<'EOF'
           theorem Contraction.axiomAuditProbe : False := sorry
           theorem Contraction.axiomAuditNativeProbe : 2 + 2 = 4 := by native_decide
@@ -116,8 +117,8 @@ jobs:
           theorem Contraction.axiomAuditTransitiveProbe : 2 = 1 :=
             Contraction.axiomAuditUseProbe.symm
           EOF
-          lake build Contraction.AxiomAuditProbe
-          if out=$(lake env lean --run ../.github/scripts/CheckAxioms.lean --library Contraction 2>&1); then
+          lake build TranscendentalSyntaxMathlib.AxiomAuditProbe
+          if out=$(lake env lean --run ../.github/scripts/CheckAxioms.lean --library TranscendentalSyntaxMathlib 2>&1); then
             echo "$out"
             echo "CheckAxioms.lean did not fail on the planted declarations"
             exit 1

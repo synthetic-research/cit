@@ -18,9 +18,10 @@ Header parsing fails closed: an unterminated block comment, an `import` without 
 module name, or an `import` outside the module header is reported as a violation.
 
 With `--library NAME`, the same checks apply to another library of a package rooted at
-PACKAGE_ROOT, such as the library `Contraction` of the package `contraction/`: the root
-`NAME.lean`, and modules anywhere under `NAME/`, each reachable from the root. A `.lean`
-file directly in the package root, other than the root, is reported as a misplaced source.
+PACKAGE_ROOT, such as the library `TranscendentalSyntaxMathlib` of the package
+`transcendental-syntax-mathlib/`: the root `NAME.lean`, and modules anywhere under `NAME/`, each
+reachable from the root. A `.lean` file directly in the package root, other than the root, is
+reported as a misplaced source.
 Nothing else is scanned, so dependencies in `.lake/` are not.
 
 Usage: check_import_boundary.py [REPO_ROOT]

@@ -15,10 +15,10 @@ Run from the repository root after `lake build`, which builds the library:
 
     lake env lean --run .github/scripts/CheckImports.lean
 
-and, for the package `contraction/`, whose modules import the core library and Mathlib, from its
-directory after its build; imports of Mathlib are not checked:
+and, for the package `transcendental-syntax-mathlib/`, whose modules import the core library and
+Mathlib, from its directory after its build; imports of Mathlib are not checked:
 
-    lake env lean --run ../.github/scripts/CheckImports.lean --library Contraction \
+    lake env lean --run ../.github/scripts/CheckImports.lean --library TranscendentalSyntaxMathlib \
       --dependency TranscendentalSyntax
 
 An import needed for a reason this check cannot see, such as notation, can be
