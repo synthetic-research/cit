@@ -21,17 +21,17 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-005](#res-005) | Definition 2.4 | Principal product |  |  | [sections/s2-flows.tex:237](../sections/s2-flows.tex#L237) |
 | [RES-006](#res-006) | Lemma 2.5 | Overlay | partly Lean | 4 | [sections/s2-flows.tex:259](../sections/s2-flows.tex#L259) |
 | [RES-007](#res-007) | Lemma 2.6 | Products in stages | by hand |  | [sections/s2-flows.tex:311](../sections/s2-flows.tex#L311) |
-| [RES-008](#res-008) | Lemma 2.7 | Balanced products | partly Lean | 4 | [sections/s2-flows.tex:334](../sections/s2-flows.tex#L334) |
-| [RES-009](#res-009) | Proposition 2.8 | Paths and cycles | partly Lean | 6 | [sections/s2-flows.tex:394](../sections/s2-flows.tex#L394) |
-| [RES-010](#res-010) | Lemma 2.9 | Replacing instances | by hand |  | [sections/s2-flows.tex:537](../sections/s2-flows.tex#L537) |
+| [RES-008](#res-008) | Lemma 2.7 | Balanced products | partly Lean | 4 | [sections/s2-flows.tex:335](../sections/s2-flows.tex#L335) |
+| [RES-009](#res-009) | Proposition 2.8 | Paths and cycles | partly Lean | 6 | [sections/s2-flows.tex:395](../sections/s2-flows.tex#L395) |
+| [RES-010](#res-010) | Lemma 2.9 | Replacing instances | by hand |  | [sections/s2-flows.tex:538](../sections/s2-flows.tex#L538) |
 | [RES-011](#res-011) | Theorem 3.1 | Composition bound | partly Lean |  | [sections/s3-composition.tex:31](../sections/s3-composition.tex#L31) |
-| [RES-012](#res-012) | Theorem 3.2 | Two compact closed subcategories | partly Lean | 2 | [sections/s3-composition.tex:100](../sections/s3-composition.tex#L100) |
-| [RES-013](#res-013) | Theorem 3.3 | The scanner | partly Lean |  | [sections/s3-composition.tex:209](../sections/s3-composition.tex#L209) |
-| [RES-014](#res-014) | Remark 3.4 | The ballast |  |  | [sections/s3-composition.tex:282](../sections/s3-composition.tex#L282) |
-| [RES-015](#res-015) | Proposition 3.5 | The scanner as a composite | partly Lean |  | [sections/s3-composition.tex:314](../sections/s3-composition.tex#L314) |
-| [RES-016](#res-016) | Lemma 3.6 | Pruning | partly Lean |  | [sections/s3-composition.tex:391](../sections/s3-composition.tex#L391) |
-| [RES-017](#res-017) | Lemma 3.7 | Maps that commute with the steps | Lean |  | [sections/s3-composition.tex:455](../sections/s3-composition.tex#L455) |
-| [RES-018](#res-018) | Theorem 3.8 | Polynomial residuals | partly Lean |  | [sections/s3-composition.tex:489](../sections/s3-composition.tex#L489) |
+| [RES-012](#res-012) | Theorem 3.2 | Two compact closed subcategories | partly Lean | 2 | [sections/s3-composition.tex:101](../sections/s3-composition.tex#L101) |
+| [RES-013](#res-013) | Theorem 3.3 | The scanner | partly Lean |  | [sections/s3-composition.tex:210](../sections/s3-composition.tex#L210) |
+| [RES-014](#res-014) | Remark 3.4 | The ballast |  |  | [sections/s3-composition.tex:284](../sections/s3-composition.tex#L284) |
+| [RES-015](#res-015) | Proposition 3.5 | The scanner as a composite | partly Lean |  | [sections/s3-composition.tex:316](../sections/s3-composition.tex#L316) |
+| [RES-016](#res-016) | Lemma 3.6 | Pruning | partly Lean |  | [sections/s3-composition.tex:393](../sections/s3-composition.tex#L393) |
+| [RES-017](#res-017) | Lemma 3.7 | Maps that commute with the steps | Lean |  | [sections/s3-composition.tex:457](../sections/s3-composition.tex#L457) |
+| [RES-018](#res-018) | Theorem 3.8 | Polynomial residuals | partly Lean |  | [sections/s3-composition.tex:491](../sections/s3-composition.tex#L491) |
 | [RES-019](#res-019) | Lemma 4.1 | Erasure | by hand |  | [sections/s4-focus.tex:72](../sections/s4-focus.tex#L72) |
 | [RES-020](#res-020) | Definition 4.2 | Finite flat points |  |  | [sections/s4-focus.tex:153](../sections/s4-focus.tex#L153) |
 | [RES-021](#res-021) | Lemma 4.3 | New symbols | partly Lean |  | [sections/s4-focus.tex:199](../sections/s4-focus.tex#L199) |
@@ -60,16 +60,16 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-044](#res-044) | Definition 5.1 | Rules and words |  |  | [sections/s5-automaton.tex:51](../sections/s5-automaton.tex#L51) |
 | [RES-045](#res-045) | Proposition 5.2 | Cycles and words | partly Lean | 8 | [sections/s5-automaton.tex:95](../sections/s5-automaton.tex#L95) |
 | [RES-046](#res-046) | Theorem 5.3 | The symbolic automaton | by hand |  | [sections/s5-automaton.tex:157](../sections/s5-automaton.tex#L157) |
-| [RES-047](#res-047) | Lemma 5.4 | A finite set of ground terms | partly Lean | 6 | [sections/s5-automaton.tex:219](../sections/s5-automaton.tex#L219) |
-| [RES-048](#res-048) | Theorem 5.5 | The bridge | partly Lean | 6 | [sections/s5-automaton.tex:281](../sections/s5-automaton.tex#L281) |
-| [RES-049](#res-049) | Theorem 5.6 | Finiteness | partly Lean | 2 | [sections/s5-automaton.tex:368](../sections/s5-automaton.tex#L368) |
-| [RES-050](#res-050) | Proposition 5.7 |  | cited |  | [sections/s5-automaton.tex:419](../sections/s5-automaton.tex#L419) |
-| [RES-051](#res-051) | Lemma 5.8 |  | by hand |  | [sections/s5-automaton.tex:496](../sections/s5-automaton.tex#L496) |
-| [RES-052](#res-052) | Theorem 5.9 | Rational values | by hand |  | [sections/s5-automaton.tex:519](../sections/s5-automaton.tex#L519) |
-| [RES-053](#res-053) | Theorem 5.10 | Comparing with one | by hand |  | [sections/s5-automaton.tex:585](../sections/s5-automaton.tex#L585) |
-| [RES-054](#res-054) | Proposition 5.11 | One stack | by hand |  | [sections/s5-automaton.tex:644](../sections/s5-automaton.tex#L644) |
-| [RES-055](#res-055) | Lemma 5.12 |  | by hand |  | [sections/s5-automaton.tex:676](../sections/s5-automaton.tex#L676) |
-| [RES-056](#res-056) | Theorem 5.13 | Outside the fragment | by hand |  | [sections/s5-automaton.tex:708](../sections/s5-automaton.tex#L708) |
+| [RES-047](#res-047) | Lemma 5.4 | A finite set of ground terms | partly Lean | 6 | [sections/s5-automaton.tex:220](../sections/s5-automaton.tex#L220) |
+| [RES-048](#res-048) | Theorem 5.5 | The bridge | partly Lean | 6 | [sections/s5-automaton.tex:282](../sections/s5-automaton.tex#L282) |
+| [RES-049](#res-049) | Theorem 5.6 | Finiteness | partly Lean | 2 | [sections/s5-automaton.tex:369](../sections/s5-automaton.tex#L369) |
+| [RES-050](#res-050) | Proposition 5.7 |  | cited |  | [sections/s5-automaton.tex:420](../sections/s5-automaton.tex#L420) |
+| [RES-051](#res-051) | Lemma 5.8 |  | by hand |  | [sections/s5-automaton.tex:497](../sections/s5-automaton.tex#L497) |
+| [RES-052](#res-052) | Theorem 5.9 | Rational values | by hand |  | [sections/s5-automaton.tex:520](../sections/s5-automaton.tex#L520) |
+| [RES-053](#res-053) | Theorem 5.10 | Comparing with one | by hand |  | [sections/s5-automaton.tex:586](../sections/s5-automaton.tex#L586) |
+| [RES-054](#res-054) | Proposition 5.11 | One stack | by hand |  | [sections/s5-automaton.tex:645](../sections/s5-automaton.tex#L645) |
+| [RES-055](#res-055) | Lemma 5.12 |  | by hand |  | [sections/s5-automaton.tex:677](../sections/s5-automaton.tex#L677) |
+| [RES-056](#res-056) | Theorem 5.13 | Outside the fragment | by hand |  | [sections/s5-automaton.tex:709](../sections/s5-automaton.tex#L709) |
 | [RES-057](#res-057) | Example 6.1 | `A cycle of $2^d$ instances` |  |  | [sections/s6-deciding.tex:19](../sections/s6-deciding.tex#L19) |
 | [RES-058](#res-058) | Definition 6.2 | The problems |  |  | [sections/s6-deciding.tex:125](../sections/s6-deciding.tex#L125) |
 | [RES-059](#res-059) | Lemma 6.3 | Supports | partly Lean | 2 | [sections/s6-deciding.tex:225](../sections/s6-deciding.tex#L225) |
@@ -141,7 +141,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 
 - Label `cost:ex-points`; [sections/s1-cost.tex:48–70](../sections/s1-cost.tex#L48); Section 1.1 (The smallest example).
 - Status: partly Lean: Contraction.QuantitativeCycle.groupoidWeight_cycle (the weight of the class of a cycle, through the rotations that fix its word) and Contraction.QuantitativeZeta.contextualScalar_reverse_probe (the outcome against a test of one flow is the execution of the probe programme), at main 603d9447; by hand: the classes and the values log 4 and infinity, proof in the paper
-- Lean: [`Contraction.QuantitativeCycle.groupoidWeight_cycle`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/ReverseProbes/Cycle.lean#L62), [`Contraction.QuantitativeZeta.contextualScalar_reverse_probe`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean#L67).
+- Lean: [`Contraction.QuantitativeCycle.groupoidWeight_cycle`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/ReverseProbes/Cycle.lean#L62), [`Contraction.QuantitativeZeta.contextualScalar_reverse_probe`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean#L69).
 - Fingerprint `5cad74be353678bb`.
 
 ```latex
@@ -309,7 +309,7 @@ a unifier, and it is then the flow
 - Label `flows:overlay`; [sections/s2-flows.tex:259–282](../sections/s2-flows.tex#L259); Section 2.3 (Composing flows).
 - Proofs: [sections/app-proofs-flows.tex:4–74](../sections/app-proofs-flows.tex#L4).
 - Status: partly Lean: ResourceOverlay.overlay_exists, ResourceOverlay.Overlay.realize and ResourceOverlay.Overlay.agrees (a structural overlay exists, is a common instance of two linear terms with no common variable, and every common instance is an instance of it) and ResourceClosure.principal_middle_linear (linearity, for every principal unifier), at main 603d9447; by hand: the addresses, the values and the height, proof in the paper
-- Lean: [`ResourceOverlay.overlay_exists`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Overlay.lean#L240), [`ResourceOverlay.Overlay.realize`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Overlay.lean#L230), [`ResourceOverlay.Overlay.agrees`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Overlay.lean#L264), [`ResourceClosure.principal_middle_linear`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L241).
+- Lean: [`ResourceOverlay.overlay_exists`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Overlay.lean#L243), [`ResourceOverlay.Overlay.realize`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Overlay.lean#L233), [`ResourceOverlay.Overlay.agrees`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Overlay.lean#L267), [`ResourceClosure.principal_middle_linear`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L241).
 - Cited by: [Lemma 2.7](#res-008), [Theorem 3.1](#res-011).
 - Fingerprint `f3e65941093a3743`, proofs `e728ec8f3f192de5`.
 
@@ -344,7 +344,7 @@ it, and $\bar t := t[\theta] = t'[\theta]$ the \emph{unified term}.
 
 - Label `flows:stages`; [sections/s2-flows.tex:311–316](../sections/s2-flows.tex#L311); Section 2.3 (Composing flows).
 - Proofs: [sections/app-proofs-flows.tex:76–114](../sections/app-proofs-flows.tex#L76).
-- Status: by hand, proof in the paper, from [I] Staged unification and Variables outside the equations
+- Status: by hand, proof in the paper, from [I] Staged unification and Variables outside the equations checked by computation: checks/composition/audit_check.py (Appendix app:checks)
 - Cites: [Definition 2.4](#res-005).
 - Cited by: [Lemma 2.7](#res-008), [Theorem 3.1](#res-011).
 - Fingerprint `684d3c07d37e4089`, proofs `be7aad2d9b76e4e8`.
@@ -360,10 +360,10 @@ of $F$ and $E_n$ is defined, and then the two products are equal.
 
 <a id="res-008"></a>
 
-- Label `flows:balanced`; [sections/s2-flows.tex:334–343](../sections/s2-flows.tex#L334); Section 2.3 (Composing flows).
+- Label `flows:balanced`; [sections/s2-flows.tex:335–344](../sections/s2-flows.tex#L335); Section 2.3 (Composing flows).
 - Proofs: [sections/app-proofs-flows.tex:116–155](../sections/app-proofs-flows.tex#L116).
 - Status: partly Lean: ResourceClosure.principal_flow_profile (two flows), ResourceClosure.path_profile (depths of the variables along a path, for every unifier), ResourcePath.Path.principal_height (the height), and ResourceClosure.principal_path_cap (balance, for flows of rank at most 2), at main 603d9447; by hand: balance at every rank and the rank for n = 2, proof in the paper
-- Lean: [`ResourceClosure.principal_flow_profile`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L258), [`ResourceClosure.path_profile`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L272), [`ResourcePath.Path.principal_height`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Height.lean#L112), [`ResourceClosure.principal_path_cap`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/PathClosure.lean#L139).
+- Lean: [`ResourceClosure.principal_flow_profile`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L258), [`ResourceClosure.path_profile`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L272), [`ResourcePath.Path.principal_height`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Height.lean#L112), [`ResourceClosure.principal_path_cap`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/PathClosure.lean#L140).
 - Cites: [Definition 2.4](#res-005), [Lemma 2.5](#res-006), [Lemma 2.6](#res-007).
 - Cited by: [Proposition 2.8](#res-009), [Theorem 3.1](#res-011), [Theorem 3.8](#res-018), [Theorem 6.14](#res-070), [Lemma A.14](#res-112).
 - Fingerprint `85b867b36fc3241f`, proofs `358281c713eab5f5`.
@@ -383,10 +383,10 @@ $t'_1$ and $t_2$.
 
 <a id="res-009"></a>
 
-- Label `prop:paths-cycles`; [sections/s2-flows.tex:394–414](../sections/s2-flows.tex#L394); Section 2.4 (Paths and cycles).
-- Proofs: [sections/s2-flows.tex:423–457](../sections/s2-flows.tex#L423).
+- Label `prop:paths-cycles`; [sections/s2-flows.tex:395–415](../sections/s2-flows.tex#L395); Section 2.4 (Paths and cycles).
+- Proofs: [sections/s2-flows.tex:424–458](../sections/s2-flows.tex#L424).
 - Status: partly Lean: ResourceInteraction.order_exists (paths and cycles), ResourceInteraction.cycle_resolventWith and ResourceInteraction.open_resolventWith_perm (the residuals), ResourceClosure.principal_path_cap, ResourceClosure.path_profile and ResourceClosure.principal_flow_profile (balance, for rank at most 2), at main 603d9447; by hand: balance and height at every rank, from Lemma flows:balanced, proof in the paper
-- Lean: [`ResourceInteraction.order_exists`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Interaction.lean#L118), [`ResourceInteraction.cycle_resolventWith`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Residual.lean#L168), [`ResourceInteraction.open_resolventWith_perm`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean#L97), [`ResourceClosure.principal_path_cap`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/PathClosure.lean#L139), [`ResourceClosure.path_profile`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L272), [`ResourceClosure.principal_flow_profile`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L258).
+- Lean: [`ResourceInteraction.order_exists`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Interaction.lean#L118), [`ResourceInteraction.cycle_resolventWith`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Residual.lean#L168), [`ResourceInteraction.open_resolventWith_perm`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean#L97), [`ResourceClosure.principal_path_cap`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/PathClosure.lean#L140), [`ResourceClosure.path_profile`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L272), [`ResourceClosure.principal_flow_profile`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L258).
 - Cites: [Definition 2.4](#res-005), [Lemma 2.7](#res-008).
 - Cited by: [Theorem 3.1](#res-011), [Theorem 3.2](#res-012), [Theorem 3.3](#res-013), [Corollary 4.24](#res-042), [Theorem 6.14](#res-070), [Lemma A.14](#res-112).
 - Fingerprint `68009db73fd7ddfe`, proofs `6474899f370ed29b`.
@@ -417,7 +417,7 @@ balanced flow, whose height is at most the largest height of these flows.
 
 <a id="res-010"></a>
 
-- Label `flows:replace`; [sections/s2-flows.tex:537–572](../sections/s2-flows.tex#L537); Section 2.4 (Paths and cycles).
+- Label `flows:replace`; [sections/s2-flows.tex:538–573](../sections/s2-flows.tex#L538); Section 2.4 (Paths and cycles).
 - Proofs: [sections/app-proofs-flows.tex:157–191](../sections/app-proofs-flows.tex#L157).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 4.9](#res-027), [Lemma 4.10](#res-028), [Lemma 4.15](#res-033).
@@ -466,7 +466,7 @@ $(\gamma'_1, s_{\gamma_1}(r_1))$ and $(\gamma'_2, s_{\gamma_2}(r_2))$.
 
 - Label `thm:composition-bound`; [sections/s3-composition.tex:31–65](../sections/s3-composition.tex#L31); Section 3.1 (The composition bound).
 - Proofs: [sections/app-proofs-composition.tex:4–62](../sections/app-proofs-composition.tex#L4).
-- Status: partly Lean: principal_flow_holes, principal_middle_holes and holes_le_bound (the bound, with occurrences of variables counted), sharp_principal and sharp_overlay (sharpness), overlay_count_le, excess_subadditive, principal_path_cap (ranks 1 and 2 along paths), path_profile (balance along paths), cap_three_counterexample (3 and 3 give 4), at main 603d9447; by hand: proof in the paper
+- Status: partly Lean: principal_flow_holes, principal_middle_holes and holes_le_bound (the bound, with occurrences of variables counted), sharp_principal and sharp_overlay (sharpness), overlay_count_le, excess_subadditive, principal_path_cap (ranks 1 and 2 along paths), path_profile (balance along paths), cap_three_counterexample (3 and 3 give 4), at main 603d9447; by hand: proof in the paper checked by computation: checks/composition/check.py (Appendix app:checks)
 - Cites: [Lemma 2.7](#res-008), [Lemma 2.5](#res-006), [Example 2.1](#res-002), [Lemma 2.6](#res-007), [Proposition 2.8](#res-009).
 - Cited by: [Theorem 3.2](#res-012), [Theorem 3.8](#res-018), [Corollary 4.24](#res-042), [Theorem 6.14](#res-070).
 - Fingerprint `6353a146157bd2f6`, proofs `66786b0774f3a928`.
@@ -511,7 +511,7 @@ of $t_1' \eqd t_2$. Their principal product is $E := [\sy a^-(t_1[\theta]),
 
 <a id="res-012"></a>
 
-- Label `thm:caps`; [sections/s3-composition.tex:100–108](../sections/s3-composition.tex#L100); Section 3.2 (Two compact closed subcategories).
+- Label `thm:caps`; [sections/s3-composition.tex:101–109](../sections/s3-composition.tex#L101); Section 3.2 (Two compact closed subcategories).
 - Proofs: [sections/app-proofs-composition.tex:64–101](../sections/app-proofs-composition.tex#L64).
 - Status: partly Lean: ResourceInteraction.accepted_capped and ResourceInteraction.execution_capped (every class of an execution of balanced flows of rank at most k, for k at most 2, has the residual [ ] or such a flow), at main 603d9447; by hand: the clauses [ ], and the compact closed structure from [III] A compact closed category, proof in the paper
 - Lean: [`ResourceInteraction.accepted_capped`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean#L154), [`ResourceInteraction.execution_capped`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean#L168).
@@ -532,9 +532,9 @@ series $\lambda \emptyconf$, for $\lambda \in [0, \infty]$.
 
 <a id="res-013"></a>
 
-- Label `thm:scanner`; [sections/s3-composition.tex:209–231](../sections/s3-composition.tex#L209); Section 3.3 (The scanner).
+- Label `thm:scanner`; [sections/s3-composition.tex:210–232](../sections/s3-composition.tex#L210); Section 3.3 (The scanner).
 - Proofs: [sections/app-proofs-composition.tex:103–319](../sections/app-proofs-composition.tex#L103).
-- Status: partly Lean: cap_three_exponential (the flows, and a class whose residual has 2^D occurrences of variables), public_word_unique and public_length (one public word, its length), template_holes and template_linear, source_conserves_nodes, source_size (a size bound 3D^2 + 20D + 20), at main 603d9447; by hand: proof in the paper, including the absence of hidden cycles, the bound 3D^2 + 7D + 9 and the bit count
+- Status: partly Lean: cap_three_exponential (the flows, and a class whose residual has 2^D occurrences of variables), public_word_unique and public_length (one public word, its length), template_holes and template_linear, source_conserves_nodes, source_size (a size bound 3D^2 + 20D + 20), at main 603d9447; by hand: proof in the paper, including the absence of hidden cycles, the bound 3D^2 + 7D + 9 and the bit count checked by computation: checks/composition/check.py (Appendix app:checks)
 - Cites: [Proposition 2.8](#res-009).
 - Cites sections: `comp:scanner`.
 - Cited by: [Remark 3.4](#res-014), [Proposition 3.5](#res-015), [Theorem 4.25](#res-043), [Theorem 6.14](#res-070).
@@ -568,7 +568,7 @@ For every $D \ge 0$, the scanner $\sigma_D$ has the following properties.
 
 <a id="res-014"></a>
 
-- Label `comp:ballast`; [sections/s3-composition.tex:282–300](../sections/s3-composition.tex#L282); Section 3.3 (The scanner).
+- Label `comp:ballast`; [sections/s3-composition.tex:284–302](../sections/s3-composition.tex#L284); Section 3.3 (The scanner).
 - Cites: [Theorem 3.3](#res-013).
 - Cites sections: `sec:deciding`.
 - Fingerprint `8cd8c6fb794e2597`.
@@ -597,8 +597,8 @@ the ballast.
 
 <a id="res-015"></a>
 
-- Label `comp:split`; [sections/s3-composition.tex:314–325](../sections/s3-composition.tex#L314); Section 3.3 (The scanner).
-- Proofs: [sections/s3-composition.tex:333–352](../sections/s3-composition.tex#L333).
+- Label `comp:split`; [sections/s3-composition.tex:316–327](../sections/s3-composition.tex#L316); Section 3.3 (The scanner).
+- Proofs: [sections/s3-composition.tex:335–354](../sections/s3-composition.tex#L335).
 - Status: partly Lean: split_scanner_weighted_unique (one class), split_scanner_enriched_principal_values (its residual), split_scanner_hiddenWeight_product (its weight), public_relation (the public relation), F_rank_bound and G_rank_bound (the ranks, as upper bounds), at main 603d9447, where the second hidden symbol is a phase symbol, not a new one; by hand: proof in the paper
 - Cites: [Theorem 3.3](#res-013).
 - Cited by: [Proposition 4.6](#res-024), [Theorem 4.25](#res-043).
@@ -621,7 +621,7 @@ product of the weights of the instances of that path, again in $(0,
 
 <a id="res-016"></a>
 
-- Label `lem:pruning`; [sections/s3-composition.tex:391–414](../sections/s3-composition.tex#L391); Section 3.4 (Pruning and polynomial residuals).
+- Label `lem:pruning`; [sections/s3-composition.tex:393–416](../sections/s3-composition.tex#L393); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:321–382](../sections/app-proofs-composition.tex#L321).
 - Status: partly Lean: prune_step (pruning defined with a flag that records a fork outside the current subtree; the flow may be nonlinear, with at most two occurrences of variables on each side and the same occurrences on both), prune_no_fork, prune_no_incomparable, at main 603d9447; by hand: proof in the paper, and part (3), with the bound (1 + m)h(h + 1)/2 + m
 - Cited by: [Theorem 3.8](#res-018), [Lemma 6.13](#res-069).
@@ -656,8 +656,8 @@ linearity and the equal sets of variables on the two sides.)
 
 <a id="res-017"></a>
 
-- Label `comp:transfer`; [sections/s3-composition.tex:455–467](../sections/s3-composition.tex#L455); Section 3.4 (Pruning and polynomial residuals).
-- Proofs: [sections/s3-composition.tex:470–483](../sections/s3-composition.tex#L470).
+- Label `comp:transfer`; [sections/s3-composition.tex:457–469](../sections/s3-composition.tex#L457); Section 3.4 (Pruning and polynomial residuals).
+- Proofs: [sections/s3-composition.tex:472–485](../sections/s3-composition.tex#L472).
 - Status: Lean principal_map, at main 603d9447
 - Cited by: [Theorem 3.8](#res-018).
 - Fingerprint `13acebb0ea853b4c`, proofs `255507a1889bf134`.
@@ -680,8 +680,8 @@ substitution $\theta'$,
 
 <a id="res-018"></a>
 
-- Label `thm:polynomial-residuals`; [sections/s3-composition.tex:489–498](../sections/s3-composition.tex#L489); Section 3.4 (Pruning and polynomial residuals).
-- Proofs: [sections/s3-composition.tex:504–518](../sections/s3-composition.tex#L504).
+- Label `thm:polynomial-residuals`; [sections/s3-composition.tex:491–500](../sections/s3-composition.tex#L491); Section 3.4 (Pruning and polynomial residuals).
+- Proofs: [sections/s3-composition.tex:506–520](../sections/s3-composition.tex#L506).
 - Status: partly Lean: principal_height (the height), execution_size, principal_size, endpoint_bound and nodes_le_polynomial (the weaker size bound (1 + 2m)(h + 1)^2 + m), at main 603d9447; by hand: proof in the paper, with the bound (1 + m)h(h + 1)/2 + m
 - Cites: [Theorem 3.1](#res-011), [Lemma 2.7](#res-008), [Lemma 3.7](#res-017), [Lemma 3.6](#res-016).
 - Cited by: [Corollary 4.24](#res-042), [Theorem 6.14](#res-070).
@@ -1434,7 +1434,7 @@ Let $P$ be a programme of rules, balanced or not, over the symbols of
 <a id="res-046"></a>
 
 - Label `thm:automaton`; [sections/s5-automaton.tex:157–188](../sections/s5-automaton.tex#L157); Section 5.2 (The symbolic automaton).
-- Status: by hand, proof in the paper
+- Status: by hand, proof in the paper checked by computation: checks/composition/audit_check.py (Appendix app:checks)
 - Fingerprint `02f41c3683777346`.
 
 ```latex
@@ -1474,7 +1474,7 @@ $\mathbb{Q}(w)$ generated by the weights.
 
 <a id="res-047"></a>
 
-- Label `lem:truncation`; [sections/s5-automaton.tex:219–232](../sections/s5-automaton.tex#L219); Section 5.3 (A finite set of ground terms).
+- Label `lem:truncation`; [sections/s5-automaton.tex:220–233](../sections/s5-automaton.tex#L220); Section 5.3 (A finite set of ground terms).
 - Status: partly Lean: (2), and the partial functions of (1), for rules whose variables each occur at one depth and whose outputs have no new variable, over any set of symbols, with K the ground terms of bounded height over an allowed set of symbols that contains a fallback symbol, the other symbols being folded into it, TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded, TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_closedPath, TranscendentalSyntax.CyclicWord.Truncation.step_functional, TranscendentalSyntax.CyclicWord.solvable_iff_local, TranscendentalSyntax.CyclicWord.accepted_iff_local, TranscendentalSyntax.CyclicWord.classified_local, at main 603d9447; by hand: that the steps from K stay in K
 - Lean: [`CyclicWord.Truncation.localSolves_iff_bounded`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Truncation.lean#L87), [`CyclicWord.Truncation.localSolves_iff_closedPath`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/States.lean#L133), [`CyclicWord.Truncation.step_functional`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/States.lean#L197), [`CyclicWord.solvable_iff_local`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L115), [`CyclicWord.accepted_iff_local`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L227), [`CyclicWord.classified_local`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L442).
 - Cited by: [Theorem 5.5](#res-048), [Theorem 5.9](#res-052), [Theorem 6.6](#res-062), [Lemma 6.8](#res-064), [Lemma 6.13](#res-069), [Fact A.2](#res-100).
@@ -1499,8 +1499,8 @@ symbols lie in $\Sym_P \cup \{\nil\}$.
 
 <a id="res-048"></a>
 
-- Label `thm:bridge`; [sections/s5-automaton.tex:281–292](../sections/s5-automaton.tex#L281); Section 5.3 (A finite set of ground terms).
-- Proofs: [sections/s5-automaton.tex:305–315](../sections/s5-automaton.tex#L305).
+- Label `thm:bridge`; [sections/s5-automaton.tex:282–293](../sections/s5-automaton.tex#L282); Section 5.3 (A finite set of ground terms).
+- Proofs: [sections/s5-automaton.tex:306–316](../sections/s5-automaton.tex#L306).
 - Status: partly Lean: for rules whose variables each occur at one depth and whose outputs have no new variable, over any set of symbols, with K the ground terms of bounded height over a finite list of symbols that contains a fallback symbol, the other symbols being folded into it, Contraction.CyclicWord.trace_groundPaths, Contraction.CyclicWord.card_pathWitness_le, Contraction.CyclicWord.card_pathWitness_pos_iff, Contraction.CyclicWord.bounded_multiplicity, Contraction.CyclicWord.tupleMass_trace_bounds, Contraction.CyclicWord.tupleMass_eq_wordSum, at main 603d9447; by hand: an arbitrary finite K that keeps every word
 - Lean: [`Contraction.CyclicWord.trace_groundPaths`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L80), [`Contraction.CyclicWord.card_pathWitness_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean#L54), [`Contraction.CyclicWord.card_pathWitness_pos_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean#L63), [`Contraction.CyclicWord.bounded_multiplicity`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean#L85), [`Contraction.CyclicWord.tupleMass_trace_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L102), [`Contraction.CyclicWord.tupleMass_eq_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L144).
 - Cites: [Lemma 5.4](#res-047), [Proposition 5.2](#res-045).
@@ -1524,8 +1524,8 @@ n \, a_n \le \trace(\Omega^n) \le |K| \, n \, a_n.
 
 <a id="res-049"></a>
 
-- Label `thm:spectral`; [sections/s5-automaton.tex:368–377](../sections/s5-automaton.tex#L368); Section 5.4 (When the scalar is finite).
-- Proofs: [sections/s5-automaton.tex:386–399](../sections/s5-automaton.tex#L386).
+- Label `thm:spectral`; [sections/s5-automaton.tex:369–378](../sections/s5-automaton.tex#L369); Section 5.4 (When the scalar is finite).
+- Proofs: [sections/s5-automaton.tex:387–400](../sections/s5-automaton.tex#L387).
 - Status: partly Lean: the equivalence, for rules whose variables each occur at one depth and whose outputs have no new variable, with degree 1 and finitely many indices, over any set of symbols, with K as in the bridge, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius, Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace, at main 603d9447; by hand: an arbitrary finite K, the bounds and the test
 - Lean: [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L264), [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L224).
 - Cites: [Theorem 5.5](#res-048).
@@ -1547,7 +1547,7 @@ rational weights, Gaussian elimination decides it.
 
 <a id="res-050"></a>
 
-- Label `auto:prop:ground`; [sections/s5-automaton.tex:419–425](../sections/s5-automaton.tex#L419); Section 5.4 (When the scalar is finite).
+- Label `auto:prop:ground`; [sections/s5-automaton.tex:420–426](../sections/s5-automaton.tex#L420); Section 5.4 (When the scalar is finite).
 - Status: cited, [II] Theorem "Determinant and execution formula" (the coefficient of the empty configuration); on weighted graphs, Bowen and Lanford, and Seiller 2024, Proposition 1.13; the short proof in the paper is by hand
 - Cited by: [Proposition A.4](#res-102).
 - Fingerprint `beb4e8f94943d594`.
@@ -1564,7 +1564,7 @@ $\mval = -\log\det(1 - \Omega)$ when $\specrad(\Omega) < 1$, and $\mval =
 
 <a id="res-051"></a>
 
-- Label `auto:lem:powers`; [sections/s5-automaton.tex:496–500](../sections/s5-automaton.tex#L496); Section 5.5 (The values).
+- Label `auto:lem:powers`; [sections/s5-automaton.tex:497–501](../sections/s5-automaton.tex#L497); Section 5.5 (The values).
 - Status: by hand, proof in the paper
 - Fingerprint `49eb60d74c450088`.
 
@@ -1578,7 +1578,7 @@ and every $d \ge 1$, $\omega$ is solvable exactly when $\omega^d$ is.
 
 <a id="res-052"></a>
 
-- Label `thm:rational`; [sections/s5-automaton.tex:519–558](../sections/s5-automaton.tex#L519); Section 5.5 (The values).
+- Label `thm:rational`; [sections/s5-automaton.tex:520–559](../sections/s5-automaton.tex#L520); Section 5.5 (The values).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.4](#res-047).
 - Cited by: [Theorem 5.10](#res-053).
@@ -1629,7 +1629,7 @@ $1 \le k \le |K|$.
 
 <a id="res-053"></a>
 
-- Label `thm:compare-one`; [sections/s5-automaton.tex:585–602](../sections/s5-automaton.tex#L585); Section 5.5 (The values).
+- Label `thm:compare-one`; [sections/s5-automaton.tex:586–603](../sections/s5-automaton.tex#L586); Section 5.5 (The values).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.9](#res-052).
 - Fingerprint `e28d704536201ab5`.
@@ -1657,7 +1657,7 @@ No bound on the complexity of these procedures is claimed.
 
 <a id="res-054"></a>
 
-- Label `auto:prop:one-stack`; [sections/s5-automaton.tex:644–657](../sections/s5-automaton.tex#L644); Section 5.6 (Beyond balance).
+- Label `auto:prop:one-stack`; [sections/s5-automaton.tex:645–658](../sections/s5-automaton.tex#L645); Section 5.6 (Beyond balance).
 - Status: by hand, proof in the paper
 - Fingerprint `1e26c9d641caa3c8`.
 
@@ -1680,7 +1680,7 @@ convergence $1$.
 
 <a id="res-055"></a>
 
-- Label `auto:lem:reset`; [sections/s5-automaton.tex:676–686](../sections/s5-automaton.tex#L676); Section 5.6 (Beyond balance).
+- Label `auto:lem:reset`; [sections/s5-automaton.tex:677–687](../sections/s5-automaton.tex#L677); Section 5.6 (Beyond balance).
 - Status: by hand, proof in the paper
 - Cited by: [Example 6.1](#res-057), [Proposition A.4](#res-102), [Lemma A.8](#res-106), [Proposition A.9](#res-107), [Proposition A.10](#res-108).
 - Fingerprint `c552bd67c03f0283`.
@@ -1701,7 +1701,7 @@ $\Xi(1) \ge 1$.
 
 <a id="res-056"></a>
 
-- Label `auto:thm:outside`; [sections/s5-automaton.tex:708–743](../sections/s5-automaton.tex#L708); Section 5.6 (Beyond balance).
+- Label `auto:thm:outside`; [sections/s5-automaton.tex:709–744](../sections/s5-automaton.tex#L709); Section 5.6 (Beyond balance).
 - Status: by hand, proof in the paper
 - Fingerprint `96be72ee0a56bf63`.
 
@@ -1919,7 +1919,7 @@ is decided in space polynomial in $n$.
 - Label `thm:table`; [sections/s6-deciding.tex:323–345](../sections/s6-deciding.tex#L323); Section 6.3 (The table).
 - Proofs: [sections/app-proofs-deciding.tex:1216–1238](../sections/app-proofs-deciding.tex#L1216).
 - Status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded, TranscendentalSyntax.ProtectedFork.prune_step, TranscendentalSyntax.ProtectedFork.prune_no_incomparable and TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, at main 603d9447, for the supports; by hand: the rest, proof in the paper checked by computation: the scripts of checks/deciding listed for this theorem in Appendix app:checks
-- Lean: [`CyclicWord.Truncation.localSolves_iff_bounded`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Truncation.lean#L87), [`ProtectedFork.prune_step`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedPruning.lean#L221), [`ProtectedFork.prune_no_incomparable`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L68), [`ProtectedFork.nodes_le_polynomial`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L225).
+- Lean: [`CyclicWord.Truncation.localSolves_iff_bounded`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Truncation.lean#L87), [`ProtectedFork.prune_step`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedPruning.lean#L221), [`ProtectedFork.prune_no_incomparable`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L69), [`ProtectedFork.nodes_le_polynomial`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L228).
 - Cites: [Proposition A.4](#res-102), [Proposition A.7](#res-105), [Proposition A.9](#res-107), [Theorem 6.9](#res-065), [Lemma 6.13](#res-069), [Lemma 6.3](#res-059), [Lemma 6.5](#res-061), [Fact A.3](#res-101), [Lemma 5.4](#res-047), [Proposition A.12](#res-110), [Proposition A.13](#res-111).
 - Cited by: [Remark 6.7](#res-063).
 - Fingerprint `d09380421e6af544`, proofs `46f8cbe7477f1d42`.
@@ -2138,7 +2138,7 @@ $w_i \in [0, \infty)$.
 - Label `lem:support`; [sections/s6-deciding.tex:724–737](../sections/s6-deciding.tex#L724); Section 6.6 (Two variables).
 - Proofs: [sections/app-proofs-deciding.tex:875–891](../sections/app-proofs-deciding.tex#L875).
 - Status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded (closed walks in K), TranscendentalSyntax.ProtectedFork.prune_step and TranscendentalSyntax.ProtectedFork.prune_no_incomparable (the pruning steps), at main 603d9447; by hand: the bound (1 + m)h(h + 1)/2 + m of Lemma Pruning(3), sharper than the (1 + 2m)(h + 1)^2 + m of TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, and the assembly for ground walks, proof in the paper checked by computation: checks/deciding/check_h4_pruning.py and ts660_s24.py (Appendix app:checks)
-- Lean: [`CyclicWord.Truncation.localSolves_iff_bounded`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Truncation.lean#L87), [`ProtectedFork.prune_step`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedPruning.lean#L221), [`ProtectedFork.prune_no_incomparable`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L68), [`ProtectedFork.nodes_le_polynomial`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L225).
+- Lean: [`CyclicWord.Truncation.localSolves_iff_bounded`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Truncation.lean#L87), [`ProtectedFork.prune_step`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedPruning.lean#L221), [`ProtectedFork.prune_no_incomparable`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L69), [`ProtectedFork.nodes_le_polynomial`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L228).
 - Cites: [Lemma 5.4](#res-047), [Proposition 5.2](#res-045), [Lemma 3.6](#res-016).
 - Cited by: [Theorem 6.6](#res-062).
 - Fingerprint `d474a3e1918523d3`, proofs `f7bcc760d1b2745a`.

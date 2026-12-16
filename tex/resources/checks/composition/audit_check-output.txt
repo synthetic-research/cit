@@ -1,0 +1,1 @@
+5919 balanced flow variants; {'words': 12000, 'open': 5905, 'closed': 482} all agree; shared-variable counterexample PASS

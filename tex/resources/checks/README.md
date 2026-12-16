@@ -1,7 +1,7 @@
 # Computed checks of Paper IV
 
-These scripts test, on finitely many cases, constructions of Sections 3, 6
-and 7 of *A Theory of Compositional Interaction IV: Resources*. The
+These scripts test, on finitely many cases, constructions of Sections 2,
+3, 5, 6 and 7 of *A Theory of Compositional Interaction IV: Resources*. The
 appendix "Checks and mechanisation" of the paper sums them up in one table,
 and the file `../record/computed-checks.md` describes each of them.
 
@@ -13,12 +13,16 @@ cases it tries; it cannot show that a statement holds for all cases.
   complexities, the one-variable compiler, the rank problems).
 - `fragments/`: twenty scripts for Section 7 (condition (H) and its
   fragments).
+- `composition/`: two scripts for Sections 2, 3 and 5 (products of flows,
+  the composition bound, the scanner, and the test of closing of the
+  symbolic automaton).
 
 ## Running them
 
 The scripts need Python 3 and its standard library only. They read and
 write no files. The runs reported below used Python 3.14.0; the times are
-wall-clock times of single runs.
+wall-clock times of single runs. The two scripts of `composition/` were
+timed in a separate run, on 2026-12-16.
 
 Run a script by its path, from any directory, for example
 
@@ -37,7 +41,7 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 33 scripts end with status 0.
+agreed. All 35 scripts end with status 0.
 
 `check_cr48_compiler.py` takes optional arguments.
 
@@ -59,6 +63,10 @@ Next to each script, `NAME-output.txt` holds its standard output.
 - For the twenty scripts in `fragments/`, the outputs are those of the runs
   for the paper. Their counts equal the counts recorded when the scripts
   were first run.
+- For the two scripts in `composition/`, `check-output.txt` is the output
+  recorded when `check.py` was first run, and the run of 2026-12-16
+  reproduces it byte for byte. `audit_check-output.txt` is the output of
+  that run; its counts equal those recorded when the script was first run.
 
 The SHA-256 of each standard output is listed below. The SHA-256 of the
 source `deciding/ts660_s25.py` itself is
@@ -248,3 +256,26 @@ programmes.
   matchings, 4,695 components (4,006 solvable; 21 of the 689 others
   rejected early, by a conflict of constants while composing tables), and
   an explicit path and cycle of 20 instances. Supports `thm:fragments`. 0.6 s. `12a398248e86705f`.
+
+## The scripts of `composition/` (Sections 2, 3 and 5)
+
+- `check.py`. Products of identity flows on the 147 linear patterns of
+  height at most 2 over two symbols: 21,609 ordered pairs, 5,771 of them
+  with a product, each balanced and within the composition bound; it
+  prints the largest ranks for (2, 2), (2, 3) and (3, 3), which are 2, 3
+  and 4. The scanner for D = 1 to 6, with a ballast of the size of bl_i
+  and without the port symbols: its flows are balanced, of rank at most 3
+  and keep the size of a term, and the product along its word of
+  5·2^D − 2 flows is E_fine, with 2^D variables. Products are computed by
+  overlay. Supports `thm:composition-bound` and `thm:scanner`
+  (Section 3). 0.5 s. `05a492f6cddb5761`.
+- `audit_check.py`. Products in stages against direct unification: 5,919
+  balanced flows of height at most 2 and rank at most 3, and 12,000 random
+  words of 1 to 7 of them. The product computed in stages, by overlay,
+  equals the product given by Robinson unification of all the link
+  equations (5,905 words solvable as paths), and closing it without
+  renaming apart agrees with the unification of the cycle (482 words
+  solvable as cycles). Control: the flow (X, a) → (b, X) does not close,
+  while closing it with its two sides renamed apart would succeed.
+  Supports `flows:stages` (Section 2) and `thm:automaton`, parts (2) and
+  (3) (Section 5). 0.9 s. `472b7693a25f8ec6`.
