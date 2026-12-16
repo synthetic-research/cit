@@ -1,4 +1,4 @@
-import Mathlib.CategoryTheory.Category.Basic
+import Mathlib.CategoryTheory.Iso
 import Mathlib.Data.Fintype.Sum
 import Contraction.Logic.Prog.Rules
 
@@ -363,6 +363,24 @@ noncomputable instance : Category (Prog Series) where
 theorem comp_def (f : R ⟶ S) (g : S ⟶ Q) : f ≫ g = comp f g := rfl
 
 theorem id_def (R : Prog Series) : 𝟙 R = id R := rfl
+
+/-- Morphisms of `Prog` are equal when their series are. -/
+@[ext] theorem hom_ext {f g : R ⟶ S} (h : f.series = g.series) : f = g := Hom.ext h
+
+theorem id_eq_wires (R : Prog Series) : 𝟙 R = (wires (Relabelling.refl R) : R ⟶ R) := rfl
+
+/-- `comp_wires` in the notation of categories. -/
+theorem comp_wires_series (f : Q ⟶ R) (e : Relabelling R S) :
+    (f ≫ (wires e : R ⟶ S)).series =
+      relabel (Embedding.sumMap (Embedding.refl _) e.toEquiv.toEmbedding) f.series :=
+  comp_wires f e
+
+/-- `wires_comp` in the notation of categories. -/
+theorem wires_comp_series (e : Relabelling R S) (f : S ⟶ Q) :
+    ((wires e : R ⟶ S) ≫ f).series =
+      relabel (Embedding.sumMap e.toEquiv.symm.toEmbedding (Embedding.refl _)) f.series :=
+  wires_comp e f
+
 
 end Prog
 

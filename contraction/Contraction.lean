@@ -46,3 +46,4 @@ import Contraction.QuantitativeZeta.ScannerTransport
 import Contraction.QuantitativeZeta.ScannerObservation
 import Contraction.Logic.Prog.Rules
 import Contraction.Logic.Prog.Category
+import Contraction.Logic.Prog.Monoidal
