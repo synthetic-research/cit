@@ -175,9 +175,30 @@
    "end_line": 317,
    "section": "2.2",
    "section_title": "Series at one",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper; the graded rules are cited from [II]: Correspondence, Presentation invariance, Staging under completeness and Independent parts",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: at 1, (X1) Contraction.AtOne.Programme.Presents.execution_eq, (X2) Contraction.AtOne.Series.execution_empty and Contraction.AtOne.Series.execution_staging, and (X3) Contraction.AtOne.Series.execution_independent, at main d26d58cd; by hand: in (X1), that execution commutes with taking values at 1, proof in the paper; the graded rules are cited from [II]: Correspondence, Presentation invariance, Staging under completeness and Independent parts",
+   "lean": [
+    {
+     "name": "Contraction.AtOne.Programme.Presents.execution_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Presentation.lean",
+     "line": 446
+    },
+    {
+     "name": "Contraction.AtOne.Series.execution_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Staging.lean",
+     "line": 256
+    },
+    {
+     "name": "Contraction.AtOne.Series.execution_staging",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Staging.lean",
+     "line": 446
+    },
+    {
+     "name": "Contraction.AtOne.Series.execution_independent",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Parts.lean",
+     "line": 38
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-interfaces.tex",
@@ -207,8 +228,8 @@
    "title": "Interfaces and the category $\\Prog$",
    "label": "def:prog",
    "file": "sections/s2-interfaces.tex",
-   "line": 358,
-   "end_line": 379,
+   "line": 363,
+   "end_line": 384,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "none",
@@ -231,18 +252,139 @@
    "title": "A compact closed category",
    "label": "thm:prog",
    "file": "sections/s2-interfaces.tex",
-   "line": 390,
-   "end_line": 398,
+   "line": 395,
+   "end_line": 403,
    "section": "2.3",
    "section_title": "Interfaces and composition",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, in place of the series at 1, the category Contraction.Logic.Prog, by Contraction.Logic.Prog.comp_assoc, Contraction.Logic.Prog.comp_id and Contraction.Logic.Prog.id_comp; its symmetric monoidal structure, by Contraction.Logic.Prog.tensorHom_comp_tensorHom, Contraction.Logic.Prog.pentagon_wires, Contraction.Logic.Prog.triangle_wires and Contraction.Logic.Prog.braiding_def; its duals, by Contraction.Logic.Prog.coevaluation_evaluation, Contraction.Logic.Prog.evaluation_coevaluation, Contraction.Logic.Prog.exactPairingDual and Contraction.Logic.Prog.exactPairingOfDual, with cup and cap the wires of the identity, Contraction.Logic.Prog.coevaluation_ofDual_series and Contraction.Logic.Prog.evaluation_ofDual_series; and its scalars, Contraction.Logic.Prog.scalarsMulEquiv, Contraction.Logic.Prog.exists_scalar_relabel, Contraction.Logic.Prog.scalar_comp_series and Contraction.Logic.Prog.id_unit_series; at 1, the steps Composition, Contraction.AtOne.Series.execution_noLiteralOn, Contraction.AtOne.Series.heads_execution and Contraction.AtOne.Series.LiesOn.execution, and Identities, Contraction.AtOne.Series.execution_add_wires and Contraction.AtOne.Series.execution_add_wires_relabel, at main d26d58cd; by hand: that the series at 1 form such a family, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.Logic.ExecutionRules",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Rules.lean",
+     "line": 81
+    },
+    {
+     "name": "Contraction.Logic.Prog",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Category.lean",
+     "line": 47
+    },
+    {
+     "name": "Contraction.Logic.Prog.comp_assoc",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Category.lean",
+     "line": 325
+    },
+    {
+     "name": "Contraction.Logic.Prog.comp_id",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Category.lean",
+     "line": 313
+    },
+    {
+     "name": "Contraction.Logic.Prog.id_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Category.lean",
+     "line": 318
+    },
+    {
+     "name": "Contraction.Logic.Prog.tensorHom_comp_tensorHom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean",
+     "line": 159
+    },
+    {
+     "name": "Contraction.Logic.Prog.pentagon_wires",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean",
+     "line": 269
+    },
+    {
+     "name": "Contraction.Logic.Prog.triangle_wires",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean",
+     "line": 278
+    },
+    {
+     "name": "Contraction.Logic.Prog.braiding_def",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean",
+     "line": 376
+    },
+    {
+     "name": "Contraction.Logic.Prog.coevaluation_evaluation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean",
+     "line": 148
+    },
+    {
+     "name": "Contraction.Logic.Prog.evaluation_coevaluation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean",
+     "line": 215
+    },
+    {
+     "name": "Contraction.Logic.Prog.exactPairingDual",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean",
+     "line": 299
+    },
+    {
+     "name": "Contraction.Logic.Prog.exactPairingOfDual",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean",
+     "line": 303
+    },
+    {
+     "name": "Contraction.Logic.Prog.coevaluation_ofDual_series",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean",
+     "line": 283
+    },
+    {
+     "name": "Contraction.Logic.Prog.evaluation_ofDual_series",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean",
+     "line": 291
+    },
+    {
+     "name": "Contraction.Logic.Prog.scalarsMulEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean",
+     "line": 122
+    },
+    {
+     "name": "Contraction.Logic.Prog.exists_scalar_relabel",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean",
+     "line": 133
+    },
+    {
+     "name": "Contraction.Logic.Prog.scalar_comp_series",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean",
+     "line": 102
+    },
+    {
+     "name": "Contraction.Logic.Prog.id_unit_series",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean",
+     "line": 150
+    },
+    {
+     "name": "Contraction.AtOne.Series.execution_noLiteralOn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Support.lean",
+     "line": 139
+    },
+    {
+     "name": "Contraction.AtOne.Series.heads_execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Support.lean",
+     "line": 145
+    },
+    {
+     "name": "Contraction.AtOne.Series.LiesOn.execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Support.lean",
+     "line": 154
+    },
+    {
+     "name": "Contraction.AtOne.Series.execution_add_wires",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Identity.lean",
+     "line": 976
+    },
+    {
+     "name": "Contraction.AtOne.Series.execution_add_wires_relabel",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Identity.lean",
+     "line": 1060
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 401,
-     "end_line": 446
+     "line": 429,
+     "end_line": 474
     }
    ],
    "cites": [
@@ -270,8 +412,8 @@
    "title": "Evaluation after coevaluation",
    "label": "rem:dimension",
    "file": "sections/s2-interfaces.tex",
-   "line": 453,
-   "end_line": 488,
+   "line": 481,
+   "end_line": 516,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "none",
@@ -299,8 +441,8 @@
    "title": "Why at one, and why signs",
    "label": "rem:why-one",
    "file": "sections/s2-interfaces.tex",
-   "line": 533,
-   "end_line": 544,
+   "line": 561,
+   "end_line": 572,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "none",
@@ -323,8 +465,8 @@
    "title": "Execution is a trace",
    "label": "prop:trace",
    "file": "sections/s2-interfaces.tex",
-   "line": 556,
-   "end_line": 579,
+   "line": 584,
+   "end_line": 607,
    "section": "2.4",
    "section_title": "Execution is a trace",
    "status_class": "by hand",
@@ -333,8 +475,8 @@
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 582,
-     "end_line": 610
+     "line": 610,
+     "end_line": 638
     }
    ],
    "cites": [
@@ -356,8 +498,8 @@
    "title": "Wires under structural maximality",
    "label": "prop:wires",
    "file": "sections/s2-interfaces.tex",
-   "line": 641,
-   "end_line": 670,
+   "line": 669,
+   "end_line": 698,
    "section": "2.5",
    "section_title": "Wires under other requirements",
    "status_class": "none",
@@ -380,18 +522,99 @@
    "title": "Scalars of $\\Prog$",
    "label": "interfaces:lem-scalars",
    "file": "sections/s2-interfaces.tex",
-   "line": 778,
-   "end_line": 804,
+   "line": 806,
+   "end_line": 832,
    "section": "2.6",
    "section_title": "Scalars",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: at 1, (1) Contraction.AtOne.Series.isScalar_zero, Contraction.AtOne.Series.IsScalar.add, Contraction.AtOne.Series.add_eq_zero_iff and Contraction.AtOne.Series.emptyConfiguration_ne_zero, (2) Contraction.AtOne.Series.add_infinity, (3) Contraction.AtOne.Series.execution_add_scalar, Contraction.AtOne.Series.compose_add_scalar_left and Contraction.AtOne.Series.compose_add_scalar_right, and (4) Contraction.AtOne.Series.execution_eq_literalFree and Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn; for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, the monoid of scalars in (1), Contraction.Logic.Prog.scalarsMulEquiv, (3) Contraction.Logic.Prog.Hom.addScalar, Contraction.Logic.Prog.addScalar_comp and Contraction.Logic.Prog.comp_addScalar, and the value of dim I in (5), Contraction.Logic.Prog.dim_unit_series, at main d26d58cd; by hand: the value of dim R for R other than I in (5), proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.AtOne.Series.isScalar_zero",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
+     "line": 175
+    },
+    {
+     "name": "Contraction.AtOne.Series.IsScalar.add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
+     "line": 178
+    },
+    {
+     "name": "Contraction.AtOne.Series.add_eq_zero_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
+     "line": 184
+    },
+    {
+     "name": "Contraction.AtOne.Series.emptyConfiguration_ne_zero",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
+     "line": 202
+    },
+    {
+     "name": "Contraction.AtOne.Series.add_infinity",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
+     "line": 215
+    },
+    {
+     "name": "Contraction.AtOne.Series.execution_add_scalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
+     "line": 229
+    },
+    {
+     "name": "Contraction.AtOne.Series.compose_add_scalar_left",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
+     "line": 235
+    },
+    {
+     "name": "Contraction.AtOne.Series.compose_add_scalar_right",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
+     "line": 241
+    },
+    {
+     "name": "Contraction.AtOne.Series.execution_eq_literalFree",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
+     "line": 249
+    },
+    {
+     "name": "Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
+     "line": 312
+    },
+    {
+     "name": "Contraction.Logic.ExecutionRules",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Rules.lean",
+     "line": 81
+    },
+    {
+     "name": "Contraction.Logic.Prog.scalarsMulEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean",
+     "line": 122
+    },
+    {
+     "name": "Contraction.Logic.Prog.Hom.addScalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean",
+     "line": 143
+    },
+    {
+     "name": "Contraction.Logic.Prog.addScalar_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean",
+     "line": 170
+    },
+    {
+     "name": "Contraction.Logic.Prog.comp_addScalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean",
+     "line": 189
+    },
+    {
+     "name": "Contraction.Logic.Prog.dim_unit_series",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean",
+     "line": 225
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 807,
-     "end_line": 821
+     "line": 850,
+     "end_line": 864
     }
    ],
    "cites": [
@@ -514,9 +737,85 @@
    "end_line": 300,
    "section": "3.3",
    "section_title": "Polars and closure",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a category with a focus in place of Prog, (1) Contraction.Logic.Focus.subset_testPolar_iff, (2) Contraction.Logic.Focus.polar_anti, Contraction.Logic.Focus.subset_closure and Contraction.Logic.Focus.polar_closure, (3) Contraction.Logic.Focus.isClosed_iff_exists and Contraction.Logic.Focus.closure_subset_iff, and (4) Contraction.Logic.Focus.closedEquiv, Contraction.Logic.Focus.extent_iInf, Contraction.Logic.Focus.extent_iSup, Contraction.Logic.Focus.iSup_ofObjects, Contraction.Logic.Focus.extent_top, Contraction.Logic.Focus.extent_bot, Contraction.Logic.Focus.polar_iUnion, Contraction.Logic.Focus.polarEquiv and Contraction.Logic.Focus.polar_iInter, at main d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog",
+   "lean": [
+    {
+     "name": "Contraction.Logic.Focus.subset_testPolar_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 111
+    },
+    {
+     "name": "Contraction.Logic.Focus.polar_anti",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 116
+    },
+    {
+     "name": "Contraction.Logic.Focus.subset_closure",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 124
+    },
+    {
+     "name": "Contraction.Logic.Focus.polar_closure",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 132
+    },
+    {
+     "name": "Contraction.Logic.Focus.isClosed_iff_exists",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 160
+    },
+    {
+     "name": "Contraction.Logic.Focus.closure_subset_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 180
+    },
+    {
+     "name": "Contraction.Logic.Focus.closedEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 235
+    },
+    {
+     "name": "Contraction.Logic.Focus.extent_iInf",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 268
+    },
+    {
+     "name": "Contraction.Logic.Focus.extent_iSup",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 273
+    },
+    {
+     "name": "Contraction.Logic.Focus.iSup_ofObjects",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 280
+    },
+    {
+     "name": "Contraction.Logic.Focus.extent_top",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 293
+    },
+    {
+     "name": "Contraction.Logic.Focus.extent_bot",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 296
+    },
+    {
+     "name": "Contraction.Logic.Focus.polar_iUnion",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 302
+    },
+    {
+     "name": "Contraction.Logic.Focus.polarEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 313
+    },
+    {
+     "name": "Contraction.Logic.Focus.polar_iInter",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 334
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
@@ -550,13 +849,44 @@
    "title": "Transfer",
    "label": "lem:transfer",
    "file": "sections/s3-observation.tex",
-   "line": 317,
-   "end_line": 329,
+   "line": 328,
+   "end_line": 340,
    "section": "3.3",
    "section_title": "Polars and closure",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a category with a focus in place of Prog, Contraction.Logic.Focus.orthogonal_comp_iff, (T) Contraction.Logic.Focus.mapsTo_testPolar_iff, (T') Contraction.Logic.Focus.mapsTo_testPolar_iff_closure and Contraction.Logic.Focus.mapsTo_testPolar_iff_testClosure, and the last sentence, Contraction.Logic.Focus.mapsTo_closure and Contraction.Logic.Focus.mapsTo_testClosure, at main d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog",
+   "lean": [
+    {
+     "name": "Contraction.Logic.Focus.orthogonal_comp_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 350
+    },
+    {
+     "name": "Contraction.Logic.Focus.mapsTo_testPolar_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 355
+    },
+    {
+     "name": "Contraction.Logic.Focus.mapsTo_testPolar_iff_closure",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 361
+    },
+    {
+     "name": "Contraction.Logic.Focus.mapsTo_testPolar_iff_testClosure",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 366
+    },
+    {
+     "name": "Contraction.Logic.Focus.mapsTo_closure",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 371
+    },
+    {
+     "name": "Contraction.Logic.Focus.mapsTo_testClosure",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean",
+     "line": 378
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
@@ -590,13 +920,79 @@
    "title": "Tensor and par of closed predicates",
    "label": "prop:lattice",
    "file": "sections/s3-observation.tex",
-   "line": 357,
-   "end_line": 373,
+   "line": 375,
+   "end_line": 391,
    "section": "3.3",
    "section_title": "Polars and closure",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a braided monoidal category with a focus in place of Prog, (1) Contraction.Logic.Focus.polar_pointSums_closure_left and Contraction.Logic.Focus.polar_pointSums_closure_right; (2) up to the structure isomorphisms, Contraction.Logic.Focus.image_tensor_associator, Contraction.Logic.Focus.closure_pointSums_closure_left, Contraction.Logic.Focus.closure_pointSums_closure_right, Contraction.Logic.Focus.image_tensor_braiding and Contraction.Logic.Focus.image_tensor_rightUnitor; (3) for the tensor, Contraction.Logic.Focus.tensor_closure_iUnion_left, Contraction.Logic.Focus.tensor_closure_iUnion_right and Contraction.Logic.Focus.tensor_mono, and that the par is monotone, Contraction.Logic.Focus.par_mono; and (4) Contraction.Logic.Focus.polar_tensor and Contraction.Logic.Focus.polar_par, at main d26d58cd; by hand: that the par preserves meets in (3), proof in the paper, and Prog at 1 as an instance, Theorem thm:prog",
+   "lean": [
+    {
+     "name": "Contraction.Logic.Focus.polar_pointSums_closure_left",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 212
+    },
+    {
+     "name": "Contraction.Logic.Focus.polar_pointSums_closure_right",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 206
+    },
+    {
+     "name": "Contraction.Logic.Focus.image_tensor_associator",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 268
+    },
+    {
+     "name": "Contraction.Logic.Focus.closure_pointSums_closure_left",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 223
+    },
+    {
+     "name": "Contraction.Logic.Focus.closure_pointSums_closure_right",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 218
+    },
+    {
+     "name": "Contraction.Logic.Focus.image_tensor_braiding",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 283
+    },
+    {
+     "name": "Contraction.Logic.Focus.image_tensor_rightUnitor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 301
+    },
+    {
+     "name": "Contraction.Logic.Focus.tensor_closure_iUnion_left",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 243
+    },
+    {
+     "name": "Contraction.Logic.Focus.tensor_closure_iUnion_right",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 249
+    },
+    {
+     "name": "Contraction.Logic.Focus.tensor_mono",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 236
+    },
+    {
+     "name": "Contraction.Logic.Focus.par_mono",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 92
+    },
+    {
+     "name": "Contraction.Logic.Focus.polar_tensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 352
+    },
+    {
+     "name": "Contraction.Logic.Focus.polar_par",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 357
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
@@ -628,8 +1024,8 @@
    "title": "Absorbed scalars",
    "label": "def:absorbed",
    "file": "sections/s3-observation.tex",
-   "line": 398,
-   "end_line": 406,
+   "line": 430,
+   "end_line": 438,
    "section": "3.4",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
@@ -655,8 +1051,8 @@
    "title": "Fatal scalars",
    "label": "def:fatal",
    "file": "sections/s3-observation.tex",
-   "line": 415,
-   "end_line": 420,
+   "line": 447,
+   "end_line": 452,
    "section": "3.4",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
@@ -679,18 +1075,54 @@
    "title": "Fatal scalars",
    "label": "prop:fatal",
    "file": "sections/s3-observation.tex",
-   "line": 436,
-   "end_line": 453,
+   "line": 468,
+   "end_line": 485,
    "section": "3.4",
    "section_title": "Absorbed and fatal scalars",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: (1) Contraction.Logic.MonoidFocus.absorbedSubmonoid and Contraction.Logic.MonoidFocus.add_mem_fatal, (2) Contraction.Logic.MonoidFocus.satisfiesU0_of_mem_fatal, (3) Contraction.Logic.MonoidFocus.zmod_two_counterexample and Contraction.Logic.MonoidFocus.nat_even_counterexample, (4) Contraction.Logic.MonoidFocus.tfae_of_absorbing, and (5) for the scalars of a category with a focus and a scalar that absorbs on both sides, in place of Prog and s_infinity, Contraction.Logic.Focus.tfae_of_absorbing, at main d26d58cd; by hand: Prog at 1 as an instance in (5), Theorem thm:prog and Lemma interfaces:lem-scalars",
+   "lean": [
+    {
+     "name": "Contraction.Logic.MonoidFocus.absorbedSubmonoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 95
+    },
+    {
+     "name": "Contraction.Logic.MonoidFocus.add_mem_fatal",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 107
+    },
+    {
+     "name": "Contraction.Logic.MonoidFocus.satisfiesU0_of_mem_fatal",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 120
+    },
+    {
+     "name": "Contraction.Logic.MonoidFocus.zmod_two_counterexample",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 125
+    },
+    {
+     "name": "Contraction.Logic.MonoidFocus.nat_even_counterexample",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 136
+    },
+    {
+     "name": "Contraction.Logic.MonoidFocus.tfae_of_absorbing",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 161
+    },
+    {
+     "name": "Contraction.Logic.Focus.tfae_of_absorbing",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 218
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 456,
-     "end_line": 469
+     "line": 497,
+     "end_line": 510
     }
    ],
    "cites": [
@@ -717,13 +1149,94 @@
    "title": "Absorbed scalars on $I$",
    "label": "observation:units",
    "file": "sections/s3-observation.tex",
-   "line": 477,
-   "end_line": 497,
+   "line": 518,
+   "end_line": 538,
    "section": "3.4",
    "section_title": "Absorbed and fatal scalars",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a category with a focus in place of Prog, with commuting scalars where (1) and (2) use them and zero-sum-free scalars in (4), (1) Contraction.Logic.Focus.polar_singleton_id, Contraction.Logic.Focus.polar_accepted, Contraction.Logic.Focus.testPolar_absorbed, Contraction.Logic.Focus.testPolar_accepted_of_comm, Contraction.Logic.Focus.polar_absorbed_of_comm, Contraction.Logic.Focus.closure_singleton_id, Contraction.Logic.Focus.isClosed_accepted and Contraction.Logic.Focus.isClosed_absorbed, (2) Contraction.Logic.Focus.mapsTo_accepted_accepted_iff, Contraction.Logic.Focus.mapsTo_absorbed_absorbed_iff, Contraction.Logic.Focus.mapsTo_absorbed_accepted_iff and Contraction.Logic.Focus.mapsTo_accepted_absorbed_iff, (3) Contraction.Logic.Focus.id_mem_polar_sums_iff and Contraction.Logic.Focus.absorbed_eq_accepted_iff, and (4) Contraction.Logic.Focus.absorbed_of_closed_under_sums and Contraction.Logic.Focus.polar_sums_eq_empty, at main d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog and Lemma interfaces:lem-scalars",
+   "lean": [
+    {
+     "name": "Contraction.Logic.Focus.polar_singleton_id",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 233
+    },
+    {
+     "name": "Contraction.Logic.Focus.polar_accepted",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 239
+    },
+    {
+     "name": "Contraction.Logic.Focus.testPolar_absorbed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 243
+    },
+    {
+     "name": "Contraction.Logic.Focus.testPolar_accepted_of_comm",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 270
+    },
+    {
+     "name": "Contraction.Logic.Focus.polar_absorbed_of_comm",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 280
+    },
+    {
+     "name": "Contraction.Logic.Focus.closure_singleton_id",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 290
+    },
+    {
+     "name": "Contraction.Logic.Focus.isClosed_accepted",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 250
+    },
+    {
+     "name": "Contraction.Logic.Focus.isClosed_absorbed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 294
+    },
+    {
+     "name": "Contraction.Logic.Focus.mapsTo_accepted_accepted_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 315
+    },
+    {
+     "name": "Contraction.Logic.Focus.mapsTo_absorbed_absorbed_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 321
+    },
+    {
+     "name": "Contraction.Logic.Focus.mapsTo_absorbed_accepted_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 328
+    },
+    {
+     "name": "Contraction.Logic.Focus.mapsTo_accepted_absorbed_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 338
+    },
+    {
+     "name": "Contraction.Logic.Focus.id_mem_polar_sums_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 348
+    },
+    {
+     "name": "Contraction.Logic.Focus.absorbed_eq_accepted_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 353
+    },
+    {
+     "name": "Contraction.Logic.Focus.absorbed_of_closed_under_sums",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 367
+    },
+    {
+     "name": "Contraction.Logic.Focus.polar_sums_eq_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 373
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
@@ -755,8 +1268,8 @@
    "title": "Bounded foci",
    "label": "observation:def-bounded",
    "file": "sections/s3-observation.tex",
-   "line": 521,
-   "end_line": 529,
+   "line": 580,
+   "end_line": 588,
    "section": "3.4",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
@@ -779,8 +1292,8 @@
    "title": "Three classes of foci",
    "label": "prop:classes",
    "file": "sections/s3-observation.tex",
-   "line": 545,
-   "end_line": 557,
+   "line": 604,
+   "end_line": 616,
    "section": "3.4",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
@@ -789,8 +1302,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 583,
-     "end_line": 591
+     "line": 642,
+     "end_line": 650
     },
     {
      "file": "sections/app-proofs-observation.tex",
@@ -820,8 +1333,8 @@
    "title": "Observational equivalence of scalars",
    "label": "prop:congruence",
    "file": "sections/s3-observation.tex",
-   "line": 601,
-   "end_line": 615,
+   "line": 660,
+   "end_line": 674,
    "section": "3.4",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
@@ -830,8 +1343,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 618,
-     "end_line": 633
+     "line": 677,
+     "end_line": 692
     }
    ],
    "cites": [
@@ -854,8 +1367,8 @@
    "title": "Closed predicates at the five foci",
    "label": "prop:closed-scalars",
    "file": "sections/s3-observation.tex",
-   "line": 638,
-   "end_line": 663,
+   "line": 697,
+   "end_line": 722,
    "section": "3.4",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
@@ -923,14 +1436,165 @@
    "end_line": 122,
    "section": "4.1",
    "section_title": "Compatible types and their maps",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a category with a focus in place of Prog, with the condition that false is closed, on the points or on the tests, in place of the rejection of s_infinity, (1) Contraction.Logic.CompatibleType.allTests_isInterval_iff, Contraction.Logic.CompatibleType.allPoints_isInterval_iff, Contraction.Logic.CompatibleType.isTight_allTests and Contraction.Logic.CompatibleType.isTight_allPoints, and, for a scalar that absorbs on both sides in place of s_infinity and an interface with a point and a test, Contraction.Logic.CompatibleType.allTests_isInterval_iff_of_absorbing and Contraction.Logic.CompatibleType.allPoints_isInterval_iff_of_absorbing, (2) Contraction.Logic.CompatibleType.isMap_allTests and Contraction.Logic.CompatibleType.isMap_allPoints, (3) Contraction.Logic.CompatibleType.allTestsAdjunction, Contraction.Logic.CompatibleType.allPointsAdjunction, Contraction.Logic.IntervalType.allTestsAdjunction, Contraction.Logic.IntervalType.allPointsAdjunction, Contraction.Logic.TightType.allTestsAdjunction, Contraction.Logic.TightType.allPointsAdjunction, Contraction.Logic.CompatibleType.forget_preservesLimits, Contraction.Logic.CompatibleType.forget_preservesColimits, Contraction.Logic.IntervalType.forget_preservesLimits, Contraction.Logic.IntervalType.forget_preservesColimits, Contraction.Logic.TightType.forget_preservesLimits and Contraction.Logic.TightType.forget_preservesColimits, and (4) Contraction.Logic.CompatibleType.isTight_closedAllTests, Contraction.Logic.CompatibleType.isTight_closedAllPoints, Contraction.Logic.CompatibleType.isMap_closedAllTests, Contraction.Logic.CompatibleType.isMap_closedAllPoints, Contraction.Logic.IntervalType.closedAllTestsAdjunction, Contraction.Logic.IntervalType.closedAllPointsAdjunction, Contraction.Logic.TightType.closedAllTestsAdjunction, Contraction.Logic.TightType.closedAllPointsAdjunction, Contraction.Logic.CompatibleType.closedAllTests_eq_allTests_iff and Contraction.Logic.CompatibleType.closedAllPoints_eq_allPoints_iff, at main d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog and Lemma interfaces:lem-scalars",
+   "lean": [
+    {
+     "name": "Contraction.Logic.CompatibleType.allTests_isInterval_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 220
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.allPoints_isInterval_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 226
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isTight_allTests",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 231
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isTight_allPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 236
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.allTests_isInterval_iff_of_absorbing",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 250
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.allPoints_isInterval_iff_of_absorbing",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 263
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_allTests",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 274
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_allPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 279
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.allTestsAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 300
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.allPointsAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 313
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.allTestsAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 512
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.allPointsAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 517
+    },
+    {
+     "name": "Contraction.Logic.TightType.allTestsAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 553
+    },
+    {
+     "name": "Contraction.Logic.TightType.allPointsAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 558
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.forget_preservesLimits",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 340
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.forget_preservesColimits",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 344
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.forget_preservesLimits",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 535
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.forget_preservesColimits",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 540
+    },
+    {
+     "name": "Contraction.Logic.TightType.forget_preservesLimits",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 573
+    },
+    {
+     "name": "Contraction.Logic.TightType.forget_preservesColimits",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 578
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isTight_closedAllTests",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 403
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isTight_closedAllPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 408
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_closedAllTests",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 415
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_closedAllPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 421
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.closedAllTestsAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 521
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.closedAllPointsAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 526
+    },
+    {
+     "name": "Contraction.Logic.TightType.closedAllTestsAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 562
+    },
+    {
+     "name": "Contraction.Logic.TightType.closedAllPointsAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 566
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.closedAllTests_eq_allTests_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 489
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.closedAllPoints_eq_allPoints_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 496
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 125,
-     "end_line": 171
+     "line": 161,
+     "end_line": 207
     }
    ],
    "cites": [
@@ -962,18 +1626,69 @@
    "title": "Interval representation",
    "label": "thm:intervals",
    "file": "sections/s4-types.tex",
-   "line": 192,
-   "end_line": 210,
+   "line": 228,
+   "end_line": 246,
    "section": "4.2",
    "section_title": "Interval types",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a category with a focus in place of Prog, with the dual type over the opposite category in (3), (1) Contraction.Logic.CompatibleType.isInterval_ival, Contraction.Logic.CompatibleType.testPolar_tests_ival, Contraction.Logic.CompatibleType.IsInterval.ival_eq and Contraction.Logic.IntervalType.equivPairs, (2) Contraction.Logic.CompatibleType.isMap_ival_iff, (3) Contraction.Logic.CompatibleType.dual_ival, and (4) Contraction.Logic.CompatibleType.isTight_ival_self, Contraction.Logic.CompatibleType.IsTight.ival_eq, Contraction.Logic.CompatibleType.mapsTo_points_iff_mapsTo_tests and Contraction.Logic.CompatibleType.isMap_iff_of_isTight, at main d26d58cd; by hand: Prog at 1 as an instance, with the dual type on R* in (3), Theorem thm:prog",
+   "lean": [
+    {
+     "name": "Contraction.Logic.CompatibleType.isInterval_ival",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 77
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.testPolar_tests_ival",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 81
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.IsInterval.ival_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 104
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.equivPairs",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 179
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_ival_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 111
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.dual_ival",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean",
+     "line": 164
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isTight_ival_self",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 129
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.IsTight.ival_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 134
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.mapsTo_points_iff_mapsTo_tests",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 150
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_iff_of_isTight",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 164
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 213,
-     "end_line": 226
+     "line": 262,
+     "end_line": 275
     }
    ],
    "cites": [
@@ -1003,8 +1718,8 @@
    "title": "An interval on one symbol",
    "label": "ex:interval",
    "file": "sections/s4-types.tex",
-   "line": 234,
-   "end_line": 244,
+   "line": 283,
+   "end_line": 293,
    "section": "4.2",
    "section_title": "Interval types",
    "status_class": "none",
@@ -1030,18 +1745,39 @@
    "title": "The arrow picture",
    "label": "prop:arrows",
    "file": "sections/s4-types.tex",
-   "line": 275,
-   "end_line": 282,
+   "line": 324,
+   "end_line": 331,
    "section": "4.2",
    "section_title": "Interval types",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a category with a focus in place of Prog, Contraction.Logic.IntervalType.toIdentitySeriesFullyFaithful and Contraction.Logic.IntervalType.toIdentitySeries_obj_bijective, with Contraction.Logic.IntervalType.toArrow and Contraction.Logic.IntervalType.toArrowFullyFaithful, at main d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog",
+   "lean": [
+    {
+     "name": "Contraction.Logic.IntervalType.toIdentitySeriesFullyFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 444
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.toIdentitySeries_obj_bijective",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 454
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.toArrow",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 359
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.toArrowFullyFaithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 422
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 285,
-     "end_line": 293
+     "line": 339,
+     "end_line": 347
     }
    ],
    "cites": [
@@ -1064,18 +1800,79 @@
    "title": "Closing one side",
    "label": "prop:closing",
    "file": "sections/s4-types.tex",
-   "line": 317,
-   "end_line": 331,
+   "line": 371,
+   "end_line": 385,
    "section": "4.3",
    "section_title": "Universal approximations",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a category with a focus in place of Prog, (1) Contraction.Logic.CompatibleType.closePoints, Contraction.Logic.CompatibleType.closePointsAdjunction, Contraction.Logic.CompatibleType.closePointsAdjunction_unit_app and Contraction.Logic.CompatibleType.isMap_closePointsObj_iff, (2) Contraction.Logic.CompatibleType.closeTests, Contraction.Logic.CompatibleType.closeTestsAdjunction, Contraction.Logic.CompatibleType.closeTestsAdjunction_counit_app and Contraction.Logic.CompatibleType.isMap_closeTestsObj_iff, and (3) Contraction.Logic.CompatibleType.isMap_id_closePointsObj_closeTestsObj_iff, Contraction.Logic.CompatibleType.isMap_closePointsObj_closeTestsObj_id_iff, Contraction.Logic.CompatibleType.closePointsIntervalAdjunction and Contraction.Logic.CompatibleType.closeTestsIntervalAdjunction, at main d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog",
+   "lean": [
+    {
+     "name": "Contraction.Logic.CompatibleType.closePoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean",
+     "line": 103
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.closePointsAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean",
+     "line": 118
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.closePointsAdjunction_unit_app",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean",
+     "line": 144
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_closePointsObj_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean",
+     "line": 87
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.closeTests",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean",
+     "line": 111
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.closeTestsAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean",
+     "line": 132
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.closeTestsAdjunction_counit_app",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean",
+     "line": 148
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_closeTestsObj_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean",
+     "line": 94
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_id_closePointsObj_closeTestsObj_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean",
+     "line": 210
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_closePointsObj_closeTestsObj_id_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean",
+     "line": 226
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.closePointsIntervalAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean",
+     "line": 170
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.closeTestsIntervalAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean",
+     "line": 186
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 334,
-     "end_line": 345
+     "line": 401,
+     "end_line": 412
     }
    ],
    "cites": [
@@ -1098,8 +1895,8 @@
    "title": "No best closing",
    "label": "thm:no-closing",
    "file": "sections/s4-types.tex",
-   "line": 351,
-   "end_line": 382,
+   "line": 418,
+   "end_line": 449,
    "section": "4.3",
    "section_title": "Universal approximations",
    "status_class": "by hand",
@@ -1126,18 +1923,49 @@
    "title": "The ends are adjoints",
    "label": "thm:ends",
    "file": "sections/s4-types.tex",
-   "line": 430,
-   "end_line": 434,
+   "line": 497,
+   "end_line": 501,
    "section": "4.3",
    "section_title": "Universal approximations",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a category with a focus in place of Prog, with the dual type over the opposite category, Contraction.Logic.IntervalType.low, Contraction.Logic.IntervalType.up, Contraction.Logic.IntervalType.upAdjunction and Contraction.Logic.IntervalType.lowAdjunction, with identities as units and counits, and the duals, Contraction.Logic.CompatibleType.low_dual and Contraction.Logic.CompatibleType.up_dual, at main d26d58cd; by hand: Prog at 1 as an instance, with the dual type on R*, Theorem thm:prog",
+   "lean": [
+    {
+     "name": "Contraction.Logic.IntervalType.low",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 275
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.up",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 281
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.upAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 309
+    },
+    {
+     "name": "Contraction.Logic.IntervalType.lowAdjunction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 295
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.low_dual",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean",
+     "line": 174
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.up_dual",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean",
+     "line": 183
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 437,
-     "end_line": 455
+     "line": 511,
+     "end_line": 529
     }
    ],
    "cites": [
@@ -1159,8 +1987,8 @@
    "title": "Tensors",
    "label": "def:tensors",
    "file": "sections/s4-types.tex",
-   "line": 479,
-   "end_line": 499,
+   "line": 553,
+   "end_line": 573,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -1191,18 +2019,59 @@
    "title": "The \\compat\\ tensor",
    "label": "prop:compatible-maps",
    "file": "sections/s4-types.tex",
-   "line": 505,
-   "end_line": 531,
+   "line": 579,
+   "end_line": 605,
    "section": "4.4",
    "section_title": "Tensor and par",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as the internal hom Contraction.Logic.CompatibleType.linearHom, (1) Contraction.Logic.CompatibleType.tensor and Contraction.Logic.CompatibleType.mem_linearHom_points, (2) currying the other factor, Contraction.Logic.CompatibleType.isMap_tensor_iff and Contraction.Logic.CompatibleType.isMap_curry_iff, (3) up to the right unitor, Contraction.Logic.CompatibleType.tensorUnitIso, and in (4) the tensor and the par of maps, Contraction.Logic.CompatibleType.IsMap.tensor and Contraction.Logic.CompatibleType.IsMap.par, at main d26d58cd; by hand: the rest of (4), proof in the paper, and Prog at 1 as an instance, Theorem thm:prog",
+   "lean": [
+    {
+     "name": "Contraction.Logic.CompatibleType.linearHom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean",
+     "line": 112
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.tensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 379
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.mem_linearHom_points",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean",
+     "line": 128
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_tensor_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean",
+     "line": 140
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_curry_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean",
+     "line": 159
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.tensorUnitIso",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 453
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.IsMap.tensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 416
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.IsMap.par",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 128
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 534,
-     "end_line": 550
+     "line": 619,
+     "end_line": 635
     }
    ],
    "cites": [
@@ -1233,13 +2102,89 @@
    "title": "Interval formulas",
    "label": "thm:interval-formulas",
    "file": "sections/s4-types.tex",
-   "line": 562,
-   "end_line": 589,
+   "line": 647,
+   "end_line": 674,
    "section": "4.4",
    "section_title": "Tensor and par",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as an internal hom, (1) Contraction.Logic.CompatibleType.tensorTests_eq, Contraction.Logic.CompatibleType.isTestClosed_tensorTests, Contraction.Logic.CompatibleType.intervalTensor_eq_ival, Contraction.Logic.CompatibleType.intervalPar_eq_ival, Contraction.Logic.CompatibleType.intervalUnit_eq_ival and Contraction.Logic.CompatibleType.parUnit_eq_ival, (2) Contraction.Logic.CompatibleType.setOf_isMap_eq, Contraction.Logic.CompatibleType.linearHom_points_eq and Contraction.Logic.CompatibleType.isInterval_intervalHom, and in (3) the tensor and the par of maps, Contraction.Logic.CompatibleType.IsMap.intervalTensor and Contraction.Logic.CompatibleType.IsMap.intervalPar, of tight types, Contraction.Logic.CompatibleType.isTight_intervalTensor and Contraction.Logic.CompatibleType.isTight_intervalPar, currying, Contraction.Logic.CompatibleType.isMap_curry_iff_intervalTensor, and its last sentence, Contraction.Logic.CompatibleType.isMap_intervalUnit_iff, at main d26d58cd; by hand: the rest of (3), proof in the paper, and Prog at 1 as an instance, Theorem thm:prog",
+   "lean": [
+    {
+     "name": "Contraction.Logic.CompatibleType.tensorTests_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 488
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isTestClosed_tensorTests",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 498
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.intervalTensor_eq_ival",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 511
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.intervalPar_eq_ival",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 191
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.intervalUnit_eq_ival",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 524
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.parUnit_eq_ival",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 694
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.setOf_isMap_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean",
+     "line": 189
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.linearHom_points_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean",
+     "line": 216
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isInterval_intervalHom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean",
+     "line": 229
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.IsMap.intervalTensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 434
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.IsMap.intervalPar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 145
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isTight_intervalTensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 631
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isTight_intervalPar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 217
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_curry_iff_intervalTensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean",
+     "line": 239
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_intervalUnit_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 537
+    }
+   ],
    "proofs": [],
    "cites": [],
    "cites_sections": [],
@@ -1271,18 +2216,54 @@
    "title": "The adjoints and the tensor",
    "label": "cor:adjoints-tensor",
    "file": "sections/s4-types.tex",
-   "line": 623,
-   "end_line": 649,
+   "line": 727,
+   "end_line": 753,
    "section": "4.4",
    "section_title": "Tensor and par",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals and with the condition that false is closed in place of the rejection of s_infinity, (2) for compatible types and, except G(R) par B, for interval types, Contraction.Logic.CompatibleType.allTests_tensor, Contraction.Logic.CompatibleType.allTests_intervalTensor, Contraction.Logic.CompatibleType.closedAllTests_intervalTensor, Contraction.Logic.CompatibleType.par_allPoints and Contraction.Logic.CompatibleType.intervalPar_closedAllPoints, and in (3) that there is no map from the unit to L(I), Contraction.Logic.CompatibleType.not_isMap_intervalUnit_allTests and Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests, at main d26d58cd; by hand: (1), in (2) G(R) par B for interval types and the equations for tight types, the rest of (3) and the closing sentence, proof in the paper, and Prog at 1 as an instance, Theorem thm:prog and Lemma interfaces:lem-scalars",
+   "lean": [
+    {
+     "name": "Contraction.Logic.CompatibleType.allTests_tensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 559
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.allTests_intervalTensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 569
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.closedAllTests_intervalTensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 586
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.par_allPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 279
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.intervalPar_closedAllPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 288
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.not_isMap_intervalUnit_allTests",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 607
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 614
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 652,
-     "end_line": 699
+     "line": 771,
+     "end_line": 818
     }
    ],
    "cites": [
@@ -1311,13 +2292,54 @@
    "title": "The ends of a tensor",
    "label": "prop:ends-tensor",
    "file": "sections/s4-types.tex",
-   "line": 709,
-   "end_line": 730,
+   "line": 828,
+   "end_line": 849,
    "section": "4.4",
    "section_title": "Tensor and par",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals, (1) without its last sentence, Contraction.Logic.CompatibleType.low_intervalTensor, Contraction.Logic.CompatibleType.up_intervalPar, Contraction.Logic.CompatibleType.low_intervalUnit, Contraction.Logic.CompatibleType.up_intervalUnit, Contraction.Logic.CompatibleType.low_parUnit, Contraction.Logic.CompatibleType.up_parUnit, Contraction.Logic.CompatibleType.isMap_up_intervalTensor and Contraction.Logic.CompatibleType.isMap_low_intervalPar, at main d26d58cd; by hand: (2) and the last sentence of (1), proof in the paper, and Prog at 1 as an instance, Theorem thm:prog",
+   "lean": [
+    {
+     "name": "Contraction.Logic.CompatibleType.low_intervalTensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 638
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.up_intervalPar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 226
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.low_intervalUnit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 255
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.up_intervalUnit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 260
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.low_parUnit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 267
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.up_parUnit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 271
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_up_intervalTensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 657
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isMap_low_intervalPar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean",
+     "line": 239
+    }
+   ],
    "proofs": [],
    "cites": [],
    "cites_sections": [],
@@ -1335,8 +2357,8 @@
    "title": "The comparisons need not be invertible",
    "label": "ex:comparisons",
    "file": "sections/s4-types.tex",
-   "line": 747,
-   "end_line": 774,
+   "line": 877,
+   "end_line": 904,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -1359,8 +2381,8 @@
    "title": "The compatible tensor does not descend",
    "label": "ex:no-descent",
    "file": "sections/s4-types.tex",
-   "line": 779,
-   "end_line": 794,
+   "line": 909,
+   "end_line": 924,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -1385,13 +2407,34 @@
    "title": "Units",
    "label": "prop:units",
    "file": "sections/s4-types.tex",
-   "line": 817,
-   "end_line": 834,
+   "line": 947,
+   "end_line": 964,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals, the first sentence, Contraction.Logic.CompatibleType.intervalUnit_eq_ival_absorbed, Contraction.Logic.CompatibleType.isTight_intervalUnit, Contraction.Logic.CompatibleType.parUnit_eq_ival and Contraction.Logic.CompatibleType.isTight_parUnit, at main d26d58cd; by hand: the rest, proof in the paper, and Prog at 1 as an instance, Theorem thm:prog",
+   "lean": [
+    {
+     "name": "Contraction.Logic.CompatibleType.intervalUnit_eq_ival_absorbed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 687
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isTight_intervalUnit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 531
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.parUnit_eq_ival",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 694
+    },
+    {
+     "name": "Contraction.Logic.CompatibleType.isTight_parUnit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 697
+    }
+   ],
    "proofs": [],
    "cites": [],
    "cites_sections": [],
@@ -1409,8 +2452,8 @@
    "title": "Not compact closed",
    "label": "prop:not-compact",
    "file": "sections/s4-types.tex",
-   "line": 847,
-   "end_line": 863,
+   "line": 983,
+   "end_line": 999,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
@@ -1433,8 +2476,8 @@
    "title": "Partitions",
    "label": "prop:partitions",
    "file": "sections/s4-types.tex",
-   "line": 890,
-   "end_line": 907,
+   "line": 1026,
+   "end_line": 1043,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
@@ -3687,8 +4730,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s8-scope.tex",
-   "line": 396,
-   "end_line": 424,
+   "line": 404,
+   "end_line": 432,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "by hand",
@@ -3713,8 +4756,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s8-scope.tex",
-   "line": 439,
-   "end_line": 461,
+   "line": 447,
+   "end_line": 469,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "cited",
@@ -4013,7 +5056,7 @@
   {
    "file": "sections/s8-scope.tex",
    "line": 144,
-   "end_line": 148,
+   "end_line": 156,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "Lean",
@@ -4040,8 +5083,8 @@
      "line": 277
     }
    ],
-   "fingerprint": "60ae23737927d730",
-   "statement": "\\paragraph{Proofs by hand.}\nLemma~\\ref{lem:free-action} and Fact~\\ref{fact:tidy} are also proved in\nLean \\cite{TSRepo}. The other results are proved by hand only, and the\ncomputed checks of Appendix~\\ref{app:checks} test some of them on\nexamples."
+   "fingerprint": "0f9322e41c4b42f2",
+   "statement": "\\paragraph{Proofs by hand and in Lean.}\nLemma~\\ref{lem:free-action} and Fact~\\ref{fact:tidy} are also proved in\nLean \\cite{TSRepo}. So are parts of Sections~\\ref{sec:interfaces}\nto~\\ref{sec:types}, in a general form: the rules of\nLemma~\\ref{lem:at-one} at~$1$; the category of Theorem~\\ref{thm:prog},\nwith its symmetric monoidal structure, its duals and its scalars, over\nevery family of series that satisfies the rules of execution; and parts of\nthe results of Sections~\\ref{sec:observation} and~\\ref{sec:types} on\npolars, closed predicates and types, for a category with a focus in place\nof $\\Prog$. That the series at~$1$ form such a family, so that $\\Prog$\nat~$1$ is an instance, is proved by hand only. The other results are\nproved by hand only, and the computed checks of\nAppendix~\\ref{app:checks} test some of them on examples."
   }
  ],
  "proofs_in_prose": []
