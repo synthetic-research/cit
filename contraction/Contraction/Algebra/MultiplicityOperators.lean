@@ -35,8 +35,8 @@ satisfy (C1) and (C4) satisfy these facts by Lemma 5.5 (ALG-046):
 The package declarations used are `LocallyNilpotent`, `locExp`, `locExp_apply_of_apply_eq_zero`,
 `locExp_apply_congr`, `locExp_comm` and `locExp_add_of_commute` (`Contraction/Exponential.lean`),
 and `seriesExp`, `seriesLog`, `constantCoeff_seriesExp`, `constantCoeff_seriesLog`,
-`seriesExp_seriesLog` and `seriesLog_seriesExp` (`Contraction/Series.lean`). No core declaration is
-used.
+`seriesExp_seriesLog` and `seriesLog_seriesExp` (`Contraction/Algebra/PowerSeries.lean`). No core
+declaration is used.
 -/
 
 namespace Contraction
