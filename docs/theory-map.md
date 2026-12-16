@@ -29,7 +29,7 @@ The map raised eight foundational questions, F1 to F8 (Section 9.1). They are be
 
 Still proposals:
 - what to do with each result: Section 6's columns for the mathematics, the Lean code and the papers;
-- names: Section 7, to be replaced by the core vocabulary in `docs/essential-vocabulary.md`; `docs/vocabulary.md` is the inventory of current usage;
+- names: Section 7. The core vocabulary in `docs/essential-vocabulary.md` was adopted provisionally for future writing by the owner on 2026-12-16, and settles the names it covers; `docs/vocabulary.md` is the inventory of current usage;
 - placement.
 
 Nothing has been renamed or moved.
@@ -1015,7 +1015,7 @@ The mathematics and the artefact are judged separately: a family can be core mat
 
 ## 7. Naming registry (provisional)
 
-The core vocabulary (`docs/essential-vocabulary.md`) settles these problems and replaces this section once the owner approves it; `docs/vocabulary.md` is the inventory of current usage. Problems and candidates only. The names stay provisional until the owner decides; nothing has been renamed. Each problem names its situation (Section 1).
+The core vocabulary (`docs/essential-vocabulary.md`), adopted provisionally for future writing by the owner on 2026-12-16, settles these problems where it covers them; its Section 7 lists the names the owner decided. `docs/vocabulary.md` is the inventory of current usage. The rest of this section lists problems and candidates only. Nothing has been renamed in the papers or in the Lean library. Each problem names its situation (Section 1).
 
 **One name, different objects (distinguish).**
 - **Programme:** the groupoid of I Def 3.4; the family of III Def 2.2; three Lean types. Candidates: "programme" for the groupoid; "weighted plain programme" for III's; one Lean `Programme`.
@@ -1025,7 +1025,7 @@ The core vocabulary (`docs/essential-vocabulary.md`) settles these problems and 
   - rename the core structure `Staging.Collapse`;
   - retitle IV Prop 7.13;
   - say "the contraction rule" in III.
-- **Fusion:** fusion is along one pair with an end in each factor; the fusion bracket is the sum over such pairs (I25). Whether either needs a name, or is better described by its defining operation, is for the vocabulary design.
+- **Fusion:** fusion is along one pair with an end in each factor; the fusion bracket is the sum over such pairs (I25). Decided (the owner, 2026-12-16): "fusion" is dropped for future writing; it is contraction across a product, and the bracket keeps its letter.
 - **Collapse:** Paper I's collapse, and III Thm 5.9 "The collapse theorem".
 - **Type:** the type of a position, and Paper III's types. Candidate: "sort" for the first.
 - **Configuration:** a configuration on S and its class. Candidate: "configuration" for the class, and "on S" for the other.
@@ -1050,9 +1050,7 @@ The core vocabulary (`docs/essential-vocabulary.md`) settles these problems and 
 - **Hidden:** IV's "hidden symbol" and #674's "hidden scalar". Candidates: "private" and "closed part".
 - **Bridge:** IV Thm 5.5's title, and the transfer of I5. Candidate: "transfer" for the latter.
 - **Prog₀** against the pattern of Prog_k. Candidate: Prog_pf.
-- **Principal product:** it is not a product. Candidates:
-  - "composite of flows", the contraction view;
-  - keep it as composition in Prog, the categorical view (I21).
+- **Principal product:** it is not a product. Decided (the owner, 2026-12-16): "the composite of a chain" of binary clauses, Paper IV's flows, for future writing. Both views give it: the contraction along the chain, and composition in Prog (I21).
 - **Shared result titles.** "Staging adds multiplicities" names two levels: I Thm 4.33 is execution, and II Thm 5.6 is operators on one configuration (I4). Twelve titles are shared across the papers in all.
 
 **Two names, one object (unify).**

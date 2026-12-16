@@ -1,6 +1,6 @@
 # Essential vocabulary
 
-**Status: a proposal for the owner, 2026-12-16, revised the same day after two external reviews (Section 8). Nothing in the papers or in the Lean library has been renamed.**
+**Status: provisionally adopted by the owner for future writing on 2026-12-16, with the names decided in Section 7. Revised the same day after three external reviews (Section 8). Nothing in the papers or in the Lean library has been renamed.**
 
 **What this note does.** On 2026-12-16 the owner said "go" to the following method:
 - a core of about thirty words, each defined from lists and substitution;
@@ -159,7 +159,10 @@ Each entry gives three things:
     - **Now:**
       - "contraction" for a pair inside one clause;
       - "fusion" for a pair that joins two clauses;
-      - "principal product" (Paper IV) for the contraction of a chain E₁⋯E_n of n ≥ 1 flows along its n − 1 middle pairs, which for n = 1 is E₁.
+      - "principal product" (Paper IV) for the contraction of a chain E₁⋯E_n of n ≥ 1 of IV's flows along its n − 1 middle pairs, which for n = 1 is E₁.
+    - **Decided for future writing** (the owner, 2026-12-16; Section 7):
+      - one word, contraction, and "fusion" is dropped;
+      - the contraction of a chain E₁⋯E_n of n ≥ 1 binary clauses (Section 4.2) along its n − 1 middle pairs is **the composite of the chain**. It is their composite as maps (entry 25; the theory map's identity I21).
     - **Source:** I Def 2.7; II Def 2.3, Prop 3.6; IV Def 2.4.
 
 ### 2.3 Programmes and execution
@@ -605,65 +608,65 @@ Throughout, programmes are plain and executed under completeness, and series are
 
 **Notation and conventions.**
 - R is the interface {a with −, b with +}.
-- A **finite point of flows** is a point of R with finitely many clauses, each [ ] or a flow (Section 4.2).
-- The **least bound at q** of a predicate U on such points is the least, over the finite points of flows v such that the closure at q of "= v" is U, of the largest number of variables of a flow of v. This is IV's "rank at a focus".
+- A **finite point of binary clauses** is a point of R with finitely many clauses, each [ ] or a binary clause (Section 4.2).
+- The **least bound at q** of a predicate U on such points is the least, over the finite points of binary clauses v such that the closure at q of "= v" is U, of the largest number of variables of a binary clause of v. This is IV's "rank at a focus".
 - "(∞)" marks a result that assumes infinitely many symbols.
 
 - **IV Thm 3.1 (RES-011), composition bound.** [checked]
-  - **Setting.** Let E₁ = [a⁻(t₁), b⁺(t′₁)] and E₂ = [b⁻(t₂), c⁺(t′₂)] be balanced flows with no common variable, with k and l variables. Suppose t′₁ ≐ t₂ is solvable.
-  - **The bound.** The contraction E of E₁·E₂ along the pair on b is a balanced flow:
+  - **Setting.** Let E₁ = [a⁻(t₁), b⁺(t′₁)] and E₂ = [b⁻(t₂), c⁺(t′₂)] be balanced binary clauses with no common variable, with k and l variables. Suppose t′₁ ≐ t₂ is solvable.
+  - **The bound.** The composite E of the chain E₁E₂, the contraction of E₁·E₂ along the pair on b, is a balanced binary clause:
     - with no variable if k = 0 or l = 0;
     - otherwise with at most max(k, l, k + l − 2) variables.
 
     These bounds are reached.
-  - **Chains.** The contraction of a chain of n ≥ 1 balanced flows along its n − 1 middle pairs, when it is defined, is a balanced flow. Its number of variables is at most 2 + Σ_j max(0, n_j − 2), where n_j is the number of variables of the j-th flow.
+  - **Chains.** The composite of a chain of n ≥ 1 balanced binary clauses, when it is defined, is a balanced binary clause. Its number of variables is at most 2 + Σ_j max(0, n_j − 2), where n_j is the number of variables of the j-th binary clause.
   - **Consequences.**
-    - Balanced flows with at most 1 variable, and those with at most 2, are closed under such contractions.
-    - Two flows with 3 variables can give one with 4.
+    - Balanced binary clauses with at most 1 variable, and those with at most 2, are closed under composites of chains.
+    - Two binary clauses with 3 variables can give one with 4.
 - **IV Thm 3.2 (RES-012), two compact closed subcategories.** [checked] (∞) Let k be 1 or 2.
-  - The maps whose clauses are all [ ] or balanced flows with at most k variables form a compact closed subcategory of the maps, with the same structure. Such maps may have any number of clauses, and weights in [0, ∞].
+  - The maps whose clauses are all [ ] or balanced binary clauses with at most k variables form a compact closed subcategory of the maps, with the same structure. Such maps may have any number of clauses, and weights in [0, ∞].
   - Its scalars are the λ[ ], for λ in [0, ∞].
 - **IV Prop 4.5 (RES-023), the ground relation.** [checked]
   1. **Ground instances.**
      - The ground instances of the clauses of σ_S are the contractions of the interactions accepted on S, over the plain programme with one clause for each ground instance of a clause of σ.
      - So "the same ground instances" is kept by sums, executions and images under maps of symbols. It is a congruence on maps.
-  2. **A test for it.** Two finite points of flows u and v have the same ground instances exactly when two conditions hold:
+  2. **A test for it.** Two finite points of binary clauses u and v have the same ground instances exactly when two conditions hold:
      - u([ ]) = 0 exactly when v([ ]) = 0;
      - for all ground terms t and t′ and a symbol c, [c] is a clause of x ∘ u exactly when it is a clause of x ∘ v, where x is the test [a⁺(t), b⁻(t′), c].
   3. **(∞) Least bound.**
-     - Every ground instance of a flow of u is one of a flow of v exactly when every flow of u is an instance of a flow of v.
-     - Among the finite points of flows with the ground instances of u, the least bound on the number of variables in a flow is the largest number of variables of a flow of u that is not a proper instance of another flow of u.
-     - It is attained by these flows with their weights, plus u([ ])[ ].
+     - Every ground instance of a binary clause of u is one of a binary clause of v exactly when every binary clause of u is an instance of a binary clause of v.
+     - Among the finite points of binary clauses with the ground instances of u, the least bound on the number of variables in a binary clause is the largest number of variables of a binary clause of u that is not a proper instance of another binary clause of u.
+     - It is attained by these binary clauses with their weights, plus u([ ])[ ].
 - **IV Prop 4.6 (RES-024), composition amplifies rank.** [checked]
   - **The maps.** For each D ≥ 1 there are maps f_D : {a with +} → S and g_D : S → {b with +} with three properties:
-    - their flows have at most 3 and at most 1 variables;
-    - g_D ∘ f_D is one flow, E_fine, with 2^D variables;
-    - (∞) every finite point of flows whose flows have the ground instances of E_fine has a flow with at least 2^D variables.
+    - their binary clauses have at most 3 and at most 1 variables;
+    - g_D ∘ f_D is one binary clause, E_fine, with 2^D variables;
+    - (∞) every finite point of binary clauses whose binary clauses have the ground instances of E_fine has a binary clause with at least 2^D variables.
   - **So** the least bound for a composite is bounded by no function of the bounds for its factors.
 - **IV Thm 4.8 (RES-026), normal form.** [checked]
-  - **Definitions.** For a finite point of flows u:
-    - ĝ_u(t, t′) is the total weight of the flows of u of which [a⁻(t), b⁺(t′)] is an instance, for ground terms t and t′;
-    - N(u)† is made of the flows of u, with their weights, that are not proper instances of a flow of u of weight ∞.
+  - **Definitions.** For a finite point of binary clauses u:
+    - ĝ_u(t, t′) is the total weight of the binary clauses of u of which [a⁻(t), b⁺(t′)] is an instance, for ground terms t and t′;
+    - N(u)† is made of the binary clauses of u, with their weights, that are not proper instances of a binary clause of u of weight ∞.
   - **Results.**
     1. ĝ_u = ĝ_{N(u)}.
     2. (∞) If ĝ_u = ĝ_v, then N(u) = N(v).
-    3. (∞) N(u) is the only finite point of flows w with ĝ_w = ĝ_u and N(w) = w.
-    4. (∞) Every such w with ĝ_w = ĝ_u contains the flows of N(u), with the same weights. So N(u) minimises every measure that does not increase when flows are deleted, such as the largest number of variables of a flow, or the number of flows.
-- **IV Thm 4.12 (RES-030), transport.** [checked] (∞) Let u and v be finite points of flows with weights in [0, ∞], and q one of the five predicates.
+    3. (∞) N(u) is the only finite point of binary clauses w with ĝ_w = ĝ_u and N(w) = w.
+    4. (∞) Every such w with ĝ_w = ĝ_u contains the binary clauses of N(u), with the same weights. So N(u) minimises every measure that does not increase when binary clauses are deleted, such as the largest number of variables of a binary clause, or the number of binary clauses.
+- **IV Thm 4.12 (RES-030), transport.** [checked] (∞) Let u and v be finite points of binary clauses with weights in [0, ∞], and q one of the five predicates.
   - **The equivalence.** These are equivalent:
     - the closures at q of "= u" and "= v" are equal;
     - u and v pass the same tests of R: all tests, with any clauses, terms and weights;
-    - N_q(u) = N_q(v)† (IV Def 4.11). That is, u([ ]) and v([ ]) lie in the same regime of q, and u and v agree on that regime's datum. The datum is nothing, or the ground instances of the flows, or N.
+    - N_q(u) = N_q(v)† (IV Def 4.11). That is, u([ ]) and v([ ]) lie in the same regime of q, and u and v agree on that regime's datum. The datum is nothing, or the ground instances of the binary clauses, or N.
   - **F_1 and F_[ ].** They give the same equivalence, but differ on single tests. Against every such u with u([ ]) = 0, the test [c] passes at F_1 and fails at F_[ ].
 - **IV Cor 4.24 (RES-042), hidden rank two.** [checked]
   - **Setting.**
-    - σ has finitely many clauses, each a balanced flow with at most 2 variables, with weights in (0, ∞].
+    - σ has finitely many clauses, each a balanced binary clause with at most 2 variables, with weights in (0, ∞].
     - S is a finite set of symbols other than a and b.
     - Every literal of σ is on S, or is a negative literal on a, or a positive literal on b.
-  - **Conclusion.** σ_S is a finite point of flows whose flows have at most 2 variables. So at each of the five predicates, the least bound of the closure of "= σ_S" is at most 2.
+  - **Conclusion.** σ_S is a finite point of binary clauses whose binary clauses have at most 2 variables. So at each of the five predicates, the least bound of the closure of "= σ_S" is at most 2.
 - **IV Thm 4.25 (RES-043), the scanner at the five predicates.** [checked] (∞)
   - **The point.** Let D ≥ 1 and w, w′ ∈ (0, ∞), and let u_D := w E_broad + w′ E_fine, where:
-    - E_broad is a flow with one variable;
+    - E_broad is a binary clause with one variable;
     - E_fine is a proper instance of E_broad, with 2^D variables.
 
     It equals w E_broad + g_D ∘ f_D for suitable weights on f_D and g_D.
@@ -671,9 +674,9 @@ Throughout, programmes are plain and executed under completeness, and series are
     - 2^D at F_fin, F_GoI, F_1 and F_[ ];
     - 1 at F_set.
   - **For u_D + [ ],** the least bound is 1 at F_1, F_[ ] and F_set, and 2^D at F_fin and F_GoI.
-  - **Ground instances.** The flows of u_D have the ground instances of E_broad alone.
+  - **Ground instances.** The binary clauses of u_D have the ground instances of E_broad alone.
 - **IV Thm 6.6 (RES-062), the cost of deciding.** [checked] (∞)
-  - **Input.** A finite plain programme P of balanced flows [a⁻(t_i), a⁺(t′_i)], each with at most k variables, where k is a whole number or ∞. The weights are nonnegative rational numbers written in binary.
+  - **Input.** A finite plain programme P of balanced binary clauses [a⁻(t_i), a⁺(t′_i)], each with at most k variables, where k is a whole number or ∞. The weights are nonnegative rational numbers written in binary.
   - **Its scalar.** Executed on {a} with no test, P gives the scalar m[ ], with m in [0, ∞].
   - **The problems.**
     - Exist_k: is some interaction accepted?
@@ -691,17 +694,17 @@ Throughout, programmes are plain and executed under completeness, and series are
 - **IV Thm 6.9 (RES-065), finiteness at one variable.** [checked] For the inputs of IV Thm 6.6 with k = 1, Fin_1 and GoI_1 are PosSLP-complete under polynomial-time many-one reductions, already for the weights 1/2 and 1.
 - **IV Thm 6.14 (RES-070), deciding the rank.** [checked] (∞)
   - **Input.**
-    - A finite plain programme P of balanced flows with at most k variables.
-    - Each flow has its negative literal on a or on a symbol of a finite set S, and its positive literal on b or on S; a and b are not in S.
-    - Each flow has the weight 1/(2|P|).
+    - A finite plain programme P of balanced binary clauses with at most k variables.
+    - Each binary clause has its negative literal on a or on a symbol of a finite set S, and its positive literal on b or on S; a and b are not in S.
+    - Each binary clause has the weight 1/(2|P|).
     - A positive integer j, written in binary.
 
     Let u := P_S.
   - **The problem.** Rank_k asks whether, at q, the least bound of the closure of "= u" is at least j. The answer is the same at F_fin, F_GoI, F_1 and F_[ ].
     - At k = 0 the answer is always no.
     - At k = 1 the problem is P-complete under logspace reductions.
-    - At k = 2 it is PSPACE-complete, already for j = 2 on a family whose points all have the same ground instances of flows.
-    - For k ≥ 3 and k = ∞ it is EXPSPACE-complete, already on a family whose points all have the same ground instances of flows, with least bound 1 or 2^D, where D grows polynomially with the input.
+    - At k = 2 it is PSPACE-complete, already for j = 2 on a family whose points all have the same ground instances of binary clauses.
+    - For k ≥ 3 and k = ∞ it is EXPSPACE-complete, already on a family whose points all have the same ground instances of binary clauses, with least bound 1 or 2^D, where D grows polynomially with the input.
   - At F_set, the least bound for these families is 1.
 - **IV Thm 8.13 (RES-098), undecidable point equality.** [checked]
   - **Setting.**
@@ -745,25 +748,31 @@ Each added word answers the four questions of Section 1.
   - **Recognition: yes.** The contraction of indices in tensor calculus, Wick's theorem, and the contraction of modular operads.
 - **Placement.** Entries 11, 12 and 17 are the instance for lists, and entry 9's labels are the system's labels.
 
-### 4.2 Flow
+### 4.2 Binary clause
 
+The owner chose the word on 2026-12-16 (Section 7). Paper IV calls the notion a flow.
 - **Definition** (IV Def 2.3; depth, IV Def 2.2):
-  - A **flow** is the class of a list of two literals of opposite signs and no term, written [c⁻(t), d⁺(t′)]; c and d may be equal.
+  - A **binary clause** is the class of a list of two literals of opposite signs and no term, written [c⁻(t), d⁺(t′)]; c and d may be equal. "Binary" alone would say only that there are two entries, so this convention is stated where the word is introduced.
+  - It is a binary clause **on a** when c = d = a.
   - Its **number of variables** is the number of distinct variables in it.
   - It is **balanced** when each of its variables occurs exactly once in t and exactly once in t′, at the same depth in both. The **depth** of an occurrence in a term is the number of steps from the root of the term, each step into one side of some (t, u), that lead to it.
-  - The number of variables of a series is the supremum over its flows of nonzero weight, and 0 if it has none.
+  - The number of variables of a series is the supremum over its binary clauses of nonzero weight, and 0 if it has none.
+- **The composite of a chain** (IV Def 2.4, where it is called the principal product).
+  - Binary clauses E₁, …, E_n, with n ≥ 1, form a **chain** when, for each j < n, the positive literal of E_j and the negative literal of E_{j+1} have the same symbol.
+  - The **composite** of the chain is the contraction of E₁⋯E_n along its n − 1 middle pairs, and E₁ when n = 1.
+  - It is the composite of the E_j read as maps {a_j⁺} → {a_{j+1}⁺} (entry 25), with Paper III's copies where symbols repeat (III Def 2.7). This is the theory map's identity I21, checked again in Section 7.
 - **The four questions:**
-  - **Independence: no.** A flow is a two-literal list, and balance is a condition on its terms.
+  - **Independence: no.** A binary clause is a two-literal list, and balance is a condition on its terms.
   - **Explanation: yes.**
-    - Flows compose by contraction along chains (IV Prop 2.8, IV Thm 3.1).
-    - The number of variables of balanced flows is the resource of Paper IV: Sections 2 and 3, and the complexity tables of Section 6.
-  - **Combination: yes.** 11 of Paper IV's 12 restatements use "flow", often several times. Spelling it out adds about ten words each time, and "balanced" about twenty.
-  - **Recognition: yes, under another name.** As syntax, a flow [c⁻(t), d⁺(t′)] is the binary Horn clause d(t′) ← c(t) of logic programming, with unary predicates. The correspondence is syntactic only: execution, requirements and weights are structure of our own, not the semantics of logic programs. IV Section 9 compares its rules with single binary Horn clauses.
-- **The flows of the literature are not IV's.** Aubert, Bagnol, Pistone and Seiller, whom Paper IV cites, define them differently ("Logic Programming and Logarithmic Space", arXiv 1406.2110v1, Defs 2 and 12):
-  - their flow t ↼ u must have Var(t) ⊆ Var(u), while IV asks nothing of a flow's variables, so that [a⁻(x), b⁺(y)] is a flow of IV and not one of theirs;
-  - their balance asks only that all occurrences of each variable have one height, while IV's asks each variable to occur once on each side.
-- **Collision.** Paper II's contraction flow (II Thm 4.12) is a flow in the standard sense of a one-parameter family: Flow_0 is the identity, and Flow_τ Flow_τ′ = Flow_{τ+τ′}.
-- **The name.** The four questions justify a word, not the word "flow". Section 7 proposes "binary clause".
+    - Binary clauses compose along chains (IV Prop 2.8, IV Thm 3.1).
+    - The number of variables of balanced binary clauses is the resource of Paper IV: Sections 2 and 3, and the complexity tables of Section 6.
+  - **Combination: yes.** 11 of Paper IV's 12 restatements use the notion, often several times. Spelling it out adds about ten words each time, and "balanced" about twenty.
+  - **Recognition: yes.** As syntax, [c⁻(t), d⁺(t′)] is the binary Horn clause d(t′) ← c(t) of logic programming, with unary predicates. The correspondence is syntactic only: execution, requirements and weights are structure of our own, not the semantics of logic programs. IV Section 9 compares its rules with single binary Horn clauses.
+- **Why not "flow".**
+  - The flows of the literature are not IV's. Aubert, Bagnol, Pistone and Seiller, whom Paper IV cites, define them differently ("Logic Programming and Logarithmic Space", arXiv 1406.2110v1, Defs 2 and 12):
+    - their flow t ↼ u must have Var(t) ⊆ Var(u), while IV asks nothing of a binary clause's variables, so that [a⁻(x), b⁺(y)] is a binary clause and not one of their flows;
+    - their balance asks only that all occurrences of each variable have one height, while IV's asks each variable to occur once on each side.
+  - Paper II's contraction flow (II Thm 4.12) is a flow in the standard sense of a one-parameter family: Flow_0 is the identity, and Flow_τ Flow_τ′ = Flow_{τ+τ′}. The word stays with it.
 
 ### 4.3 Packing, a local word
 
@@ -799,7 +808,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | configuration, for a labelled list up to variants | class of a list | I Def 3.3; II Def 2.2 |
 | juxtaposition | product of lists | I Section 2.1 |
 | fusion, fusion bracket | contraction across a product; the bracket {F, G}_B := D_B(FG) − D_B(F)G − F D_B(G), kept as a letter | II Def 3.5, Prop 3.6 |
-| principal product | contraction of a chain of flows | IV Def 2.4 |
+| principal product | the composite of a chain of binary clauses (Section 4.2) | IV Def 2.4 |
 | admissible on A | on A | I Def 2.10 |
 | free of A | no obligation is a literal on A | I Def 3.6 |
 | representation invariant | the obligations contain every label | I Def 3.4 |
@@ -817,8 +826,8 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | uniform point | a point under every interpretation | III Def 5.1 |
 | the wire is closed | the predicate satisfied by w alone is closed | III Thm 5.21 |
 | absorbs; bounded; degenerate; lossless | q(s + c) whenever q(s); a finite supremum of weights; no point or no test; no clause without literals | III Defs 3.7 and 3.11, Thm 5.9 |
-| finite flat point | finite point of flows | IV Def 4.2 |
-| ground relation, ground weight | ground instances of the flows; their total weight | IV Def 4.2 |
+| finite flat point | finite point of binary clauses | IV Def 4.2 |
+| ground relation, ground weight | ground instances of the binary clauses; their total weight | IV Def 4.2 |
 | rank (of a flow, of a series) | number of distinct variables | IV Def 2.3 |
 | rank at a focus | least bound at q | IV Def 4.22 |
 
@@ -862,10 +871,18 @@ These names are not needed: core words say them. Nothing is renamed until the ow
    - II's field of characteristic 0 (entries 13 and 21);
    - "principal product" takes a chain of n ≥ 1 flows (entry 12).
 
-## 7. For the owner
+## 7. Decisions and open questions
 
-The note proposes. It renames nothing in the papers or in the Lean library. These choices are the owner's.
-1. **"Flow".**
+**Decided by the owner on 2026-12-16.** Asked whether to adopt the following provisionally for future writing, the owner answered "yes":
+- "binary clause" for Paper IV's notion (Section 4.2);
+- "flow" kept for Paper II's contraction flow, in its standard sense;
+- "fusion" dropped: contraction across a product, with the bracket kept as a letter;
+- "the composite of a chain" in place of "principal product";
+- the core vocabulary of Section 2, with the added words of Section 4.
+
+The same answer started three pieces of work: the investigation of obligations (item 3), roles (item 4) and the test of "configuration" (item 5). Renaming in the papers and in the Lean library needs a separate word from the owner. The reasons for the decided names are kept below as they were proposed.
+
+1. **"Flow"** (decided).
    - The four questions justify a word for Paper IV's notion. They do not justify the word "flow" (the review's point, which I accept).
    - Paper II's contraction flow is a flow in the standard sense (II Thm 4.12(1)). As syntax, Paper IV's flows are binary Horn clauses, and they are not exactly the flows of the literature (Section 4.2).
    - **Recommendation, changed:** keep "flow" for Paper II, in its standard sense. Call Paper IV's notion a **binary clause**, defined where it is introduced: a clause of one negative literal, one positive literal and no term. "Binary" alone would say only that there are two entries, so the convention is stated. "Balanced binary clause" and "binary clause on a" follow. The theory map's principle 5 uses established vocabulary where the identity holds exactly, and here it holds for both.
@@ -875,6 +892,7 @@ The note proposes. It renames nothing in the papers or in the Lean library. Thes
      - So the composite of the separated clauses is their principal product, one clause of weight 1, or 0 when the equations have no unifier. Renaming b_1 and b_{n+1} back gives Paper IV's principal product.
      - Executing directly on a repeated symbol is a different operation: on one symbol it accepts only cycles, so no open chain survives.
      - "The composite of a chain" can therefore replace "principal product".
+     - This is the theory map's identity I21. There the separation is Paper III's convention that interfaces sharing symbols are replaced by copies (III Def 2.7).
    - **Candidates compared:**
      - "binary clause": two literals, as in the binary Horn clauses that IV Section 9 cites. It qualifies a core word and introduces no new one.
      - "flow" for IV: not the literature's notion exactly, and it would take the standard word from Paper II.
@@ -882,30 +900,30 @@ The note proposes. It renames nothing in the papers or in the Lean library. Thes
      - "two-literal list": plain, but long in Paper IV's statements.
      - "arc" or "dipole": pictures that no reader would recognise.
    - The first draft recommended the opposite, keeping "flow" for IV because the literature uses it. That went against the owner's rule of 2026-12-14 that a literature name is no reason to drop one of ours.
-2. **"Fusion".**
+2. **"Fusion"** (decided: dropped).
    - The test and the review both support dissolving it.
    - Paper II already defines the bracket from contraction and the product, {F, G}_B := D_B(FG) − D_B(F)G − F D_B(G) (II Def 3.5). On two classes, the bracket is the contraction of their product along the pairs with one end in each (II Prop 3.6). The bracket keeps its letter.
    - "Fusion" is current usage, not an owner decision (`docs/vocabulary.md`).
-3. **Obligations or requirements** (Section 6, finding 4). Programmes could carry their requirement in place of their obligations, in one of two ways:
+3. **Obligations or requirements** (Section 6, finding 4; under investigation). Programmes could carry their requirement in place of their obligations, in one of two ways:
    - **Minimal:** keep obligations as a presentation, which need not be finite, and let equivalence of programmes compare requirements. One definition changes (I Def 3.19).
    - **Full:** make the requirement the fourth part of a programme. In the list model, it is a set of ground literals that contains the ground instances of every literal label. Paper I's Defs 3.4, 3.6, 3.19, 3.23 and 4.30 would change, and so would the Lean library.
 
    I recommend a short investigation first: a census of the uses of equivalence and of obligations in Paper I and in Lean, with each statement that would change.
-4. **Roles.**
+4. **Roles** (under way).
    - Each core word could be marked with the weakest setting in which it is defined and its results hold, as the theory map places notions (Section 2 of the map). For example, contraction systems for contraction, and any model of the rules of execution for the laws of composition.
    - The review asks for this, so that the abstract words are not defined only from lists.
    - The definitions would stay in lists and substitution, the method the owner approved on 2026-12-16.
-5. **"Configuration".** It stays provisional. Two ways to do without a dedicated word are to be tested on Section 4.1 and on the restatements that use it:
+5. **"Configuration"** (under test). It stays provisional. Two ways to do without a dedicated word are to be tested on Section 4.1 and on the restatements that use it:
    - "an element of 𝕂[S]";
    - "a 𝕂-structure on S", the word of the theory of species. The theory map already takes Paper II's species form as the reference for positions (its identity I28), and Paper II cites the species of Joyal and of Bergeron, Labelle and Leroux.
    - **The classes need a word too.** Paper II's configuration algebra Λ(𝕂) has as basis the isomorphism classes [C] of the configurations (Paper II, Section 3, after Def 3.1).
      - In core words they are the classes of structures, as entry 10 has classes of lists, and Λ(𝕂) is the algebra of these classes.
      - "Configuration algebra", Paper II's name for Λ(𝕂), would go with the word.
-6. **The core itself.**
-   - Should these thirty words, with the added words of Section 4, become the vocabulary for future writing, provisionally?
-   - Renaming in the papers and in Lean would follow only on the owner's word, as a separate step.
+6. **The core itself** (decided).
+   - The core words, with the added words of Section 4, are the vocabulary for future writing, provisionally (the owner, 2026-12-16).
+   - Renaming in the papers and in Lean follows only on the owner's word, as a separate step.
 
-## 8. After the first review
+## 8. After the reviews
 
 An external review of this note (2026-12-16) asked for the changes below. Each was checked in the papers before it was made.
 - **Made:**
@@ -924,3 +942,7 @@ An external review of this note (2026-12-16) asked for the changes below. Each w
   - The correspondence with binary Horn clauses is syntactic only (Section 4.2).
   - Obligations are a presentation that need not be finite (Section 7). The first revision's record called it finite, which was wrong.
   - "Configuration" stays provisional, to be tested (Section 7). The first revision had rejected "object on S" because "object" is used for groupoids and categories; that reason was weak.
+- **Third review, the same day:**
+  - "The composite of a chain" was checked: once each place of a chain has its own symbol, the only accepted interaction is the chain itself. It is the theory map's identity I21 (Section 7).
+  - Dropping "configuration" needs a word for its classes too, the basis of Paper II's configuration algebra. The test covers them (Section 7, item 5).
+  - A requirement has three levels: the requirement, its ground literals, and a presentation by expressions (Section 7, item 3).
