@@ -1,5 +1,5 @@
+import TranscendentalSyntaxMathlib.Lists.Families.Links
 import TranscendentalSyntaxMathlib.Lists.Families.MatchingOn
-import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Automorphisms
 import TranscendentalSyntax.Execution.Completion
 import TranscendentalSyntax.Interactions.Transfer
 
@@ -16,12 +16,13 @@ This module compares, for one interaction `δ` of the core library
 (`TranscendentalSyntax.Interaction`), the core's definitions with the package's matchings
 (Definition 2.6 of the contraction paper), on the family of the items at the occurrences of `δ`.
 
-* **Links that match literals** (`LinksMatch`): each link joins a positive and a negative literal
-  of one symbol in `A`, and the links are disjoint. Admissible interactions satisfy it
-  (`linksMatch_of_admissible`); and an interaction whose links match literals is admissible as soon
-  as it has an instance, is connected and is solvable (`admissible_of_linksMatch`): a link of a
-  solvable interaction joins complementary literals (`complementary_of_solvable`), which is the
-  sentence of the paragraph quoted above.
+* **Links that match literals** (`LinksMatch`, with `linksMatch_of_admissible`, in
+  `TranscendentalSyntaxMathlib/Lists/Families/Links.lean`): each link joins a positive and a
+  negative literal of one symbol in `A`, and the links are disjoint. Admissible interactions
+  satisfy it; and an interaction whose links match literals is admissible as soon as it has an
+  instance, is connected and is solvable (`admissible_of_linksMatch`): a link of a solvable
+  interaction joins complementary literals (`complementary_of_solvable`), which is the sentence of
+  the paragraph quoted above.
 * **The family of the occurrences.** The item at an occurrence, renamed by its instance as in the
   resolvent (`occurrenceItem`), on the finite set of occurrences (`occurrenceSet`), with the links
   each written with its positive end first (`orientedLinks`). When the links match literals on `A`,
@@ -52,23 +53,7 @@ variable {ι : Type u} {Symbol : Type v}
 
 /-! ## Links that match literals -/
 
-/-- The links of an interaction *match literals on `A`*: each link joins a positive and a negative
-literal of one symbol in `A` (in either order), no occurrence is in two links and no link joins an
-occurrence to itself. Admissibility asks this, with arguments that have a common instance, at least
-one instance and connectedness (the first paper's Definition 2.6). -/
-structure LinksMatch (P : ι → Clause Symbol) (A : Symbol → Prop)
-    (δ : TranscendentalSyntax.Interaction ι) : Prop where
-  literals : ∀ l ∈ δ.links, ∃ a b, δ.literal P l.1 = some a ∧ δ.literal P l.2 = some b ∧
-    A a.symbol ∧ a.sign ≠ b.sign ∧ a.symbol = b.symbol
-  disjoint : δ.endpoints.Nodup
-
 variable {P : ι → Clause Symbol} {A : Symbol → Prop} {δ : TranscendentalSyntax.Interaction ι}
-
-theorem linksMatch_of_admissible (h : δ.Admissible P A) : LinksMatch P A δ where
-  literals l hl := by
-    obtain ⟨a, b, ha, hb, hA, hab⟩ := h.complementary l hl
-    exact ⟨a, b, ha, hb, hA, hab.1, hab.2.1⟩
-  disjoint := h.disjoint
 
 /-- **A link of a solvable interaction joins complementary literals**, since a unifier of its
 equation gives a common instance (the paragraph after Definition 6.2). -/
@@ -96,12 +81,6 @@ theorem admissible_of_linksMatch (h : LinksMatch P A δ) (hs : δ.Solvable P)
   connected := hc
 
 namespace LinksMatch
-
-/-- The links join instances. -/
-theorem linksAtInstances (h : LinksMatch P A δ) : LinksAtInstances δ := fun l hl => by
-  obtain ⟨a, b, ha, hb, -⟩ := h.literals l hl
-  exact ⟨TranscendentalSyntax.Interaction.inst_lt_of_literal_eq_some ha,
-    TranscendentalSyntax.Interaction.inst_lt_of_literal_eq_some hb⟩
 
 /-- Two linked occurrences hold literals of opposite signs and one symbol in `A`. -/
 theorem literals_of_linked (h : LinksMatch P A δ) {o o' : Occurrence} (hl : δ.Linked o o') :

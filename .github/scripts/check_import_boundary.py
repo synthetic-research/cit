@@ -93,7 +93,7 @@ PACKAGE_FOLDERS = {
     "Types": [],
     "Connections": ["ExecutionRules", "Types"],
     "Lists/ConfigurationAlgebra": ["Algebra", "core:Interactions"],
-    "Lists/Families": ["Lists/ConfigurationAlgebra"],
+    "Lists/Families": ["Lists/ConfigurationAlgebra", "Lists/Execution/Weighted"],
     "Lists/Execution/Weighted": ["Analysis", "core:Staging/Labelled"],
     "Lists/Execution/Symmetric": ["Lists/Execution/Weighted"],
     "Lists/AtOne": ["Lists/ConfigurationAlgebra", "Lists/Execution/Weighted", "core:Ground"],

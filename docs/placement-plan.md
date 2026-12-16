@@ -225,7 +225,7 @@ This is a graph, not an order of folders. An order would let every folder import
 | Types | Mathlib |
 | Connections | ExecutionRules, Types (for I3) |
 | Lists/ConfigurationAlgebra | Algebra; core Interactions |
-| Lists/Families | Lists/ConfigurationAlgebra |
+| Lists/Families | Lists/ConfigurationAlgebra, Lists/Execution/Weighted |
 | Lists/Execution/Weighted | Analysis; core Staging/Labelled |
 | Lists/Execution/Symmetric | Lists/Execution/Weighted |
 | Lists/AtOne | Lists/ConfigurationAlgebra, Lists/Execution/Weighted; core Ground |
@@ -236,6 +236,8 @@ This is a graph, not an order of folders. An order would let every folder import
 | Lists/Translation | Lists/Execution/Weighted, Lists/Families |
 
 The two connections into the list model, I1 and I2, add the edges Lists/ConfigurationAlgebra → ContractionSystems and Lists/AtOne → ExecutionRules when they land.
+
+The edge Lists/Families → Lists/Execution/Weighted was not computed from the imports: the owner decided it on 2026-12-16, for step 4's one type of interactions (Section 9). The theory of families is restated on the core's type of interactions, whose isomorphisms on the instances (`InstanceIso`) live in Lists/Execution/Weighted. That folder reaches only Analysis and the core, so the edge makes no cycle.
 
 What the graph guarantees, checked on the computed graph:
 - **The abstract folders never import the list model or the core's term language.**
