@@ -314,6 +314,30 @@ theorem tensorUnit_def : 𝟙_ (Prog Series) = unit := rfl
 theorem tensorHom_def' {R S R' S' : Prog Series} (f : R ⟶ S) (g : R' ⟶ S') :
     f ⊗ₘ g = tensorHom f g := rfl
 
+theorem whiskerLeft_def (X : Prog Series) {Y Z : Prog Series} (f : Y ⟶ Z) :
+    X ◁ f = tensorHom (𝟙 X) f := rfl
+
+theorem whiskerRight_def {X Y : Prog Series} (f : X ⟶ Y) (Z : Prog Series) :
+    f ▷ Z = tensorHom f (𝟙 Z) := rfl
+
+theorem associator_hom_def (X Y Z : Prog Series) :
+    (α_ X Y Z).hom = (wires (Relabelling.assoc X Y Z) : (X ⊗ Y) ⊗ Z ⟶ X ⊗ (Y ⊗ Z)) := rfl
+
+theorem associator_inv_def (X Y Z : Prog Series) :
+    (α_ X Y Z).inv = (wires (Relabelling.assoc X Y Z).symm : X ⊗ (Y ⊗ Z) ⟶ (X ⊗ Y) ⊗ Z) := rfl
+
+theorem leftUnitor_hom_def (X : Prog Series) :
+    (λ_ X).hom = (wires (Relabelling.leftUnit X) : 𝟙_ (Prog Series) ⊗ X ⟶ X) := rfl
+
+theorem leftUnitor_inv_def (X : Prog Series) :
+    (λ_ X).inv = (wires (Relabelling.leftUnit X).symm : X ⟶ 𝟙_ (Prog Series) ⊗ X) := rfl
+
+theorem rightUnitor_hom_def (X : Prog Series) :
+    (ρ_ X).hom = (wires (Relabelling.rightUnit X) : X ⊗ 𝟙_ (Prog Series) ⟶ X) := rfl
+
+theorem rightUnitor_inv_def (X : Prog Series) :
+    (ρ_ X).inv = (wires (Relabelling.rightUnit X).symm : X ⟶ X ⊗ 𝟙_ (Prog Series)) := rfl
+
 /-! ### The symmetry -/
 
 /-- The symmetry is natural. -/
