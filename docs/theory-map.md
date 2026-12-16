@@ -35,9 +35,9 @@ Still proposals:
 Nothing has been renamed or moved.
 
 **Answers entered since the approval** (each checked; the records are on #681):
-- F1, F4, F5, F6, F7, F8a and F8b are answered (Section 9.1);
+- every foundational question is answered (Section 9.1); F2 is answered in part, depending on the weights;
 - the four dashed edges of the graph are resolved. Three are now proved edges: the square from polynomials to series, models of the rules from contraction systems, and Prog as the weighted cardinality of programmes with groups. The fourth, masking at a focus, holds pointwise only (F7);
-- the entries these answers bear on point to them: I3, I5, I7, I10, I12, I13, I19, I20, I22, I26, I27, I30, 2.3, 4.2, 4.9, 4.10, 5.2, 5.3, 5.4, the mathematics and Lean columns of Section 6, and Section 9;
+- the entries these answers bear on point to them: I1, I3, I5, I7, I10, I12, I13, I19, I20, I22, I26, I27, I30, 2.3, 4.2, 4.9, 4.10, 5.1, 5.2, 5.3, 5.4, the mathematics and Lean columns of Section 6, and Section 9;
 - with F6 answered, the kind and status of I7 change, in Section 3's table and in I7 itself.
 
 The roles and significance in Section 6 are unchanged.
@@ -378,9 +378,11 @@ Each table is ordered by weakest hypotheses.
 - **Missing bridge statements:**
   - Paper II's reading of (C4) when (C1) fails;
   - (R) relative to a set of sorts, (R_L), which suffices for II Thm 5.12's necessity.
-- **Open (F2).** Which linear systems lift coherently to individual weighted outcomes? Two facts are known [hand, checked]:
-  - the parity system lifts with signed weights, and cannot lift with nonnegative ones, since C/{P_a} = [k] − [k+1] has a negative coefficient;
-  - expanding each contraction in the basis is not coherent: in the parity system, four pairs of outcomes must match C/{P_a, Q_b} = 0.
+- **Which linear systems lift coherently to individual weighted outcomes (F2)** [hand, checked].
+  - **What a lift is:** each configuration and set of pairs gets a finite set of outcomes, each with a residual and a weight, together with an action of renamings, a bijection for composing in two stages and one for products, and weighted sum of residuals C/N. Given a lift with weights in any commutative semiring, Paper I's groupoid staging theorems hold with the same proofs, and the weighted cardinality is Paper II's linear execution.
+  - **The answer depends on the weights.** A system with coefficients in ℕ, the square system (5.1), has no lift with weights in a subring of a field of characteristic other than 2 unless 1/2 is in it; it lifts with weights 1/2 and 1. So there is no lift in general over ℕ or ℤ.
+  - **Systems that lift:** monomial systems, in which every contraction is 0 or a multiple of one configuration; free atomic systems, which include the parity system, with signed weights; products of systems that lift. Over fields of characteristic 0 the general question is open.
+  - The parity system cannot lift with nonnegative weights, since C/{P_a} = [k] − [k+1] has a negative coefficient, and expanding each contraction in the basis is not coherent: four pairs of outcomes must match C/{P_a, Q_b} = 0.
 
 **I2. Programme: groupoid, presentation, value.**
 *Representation and distinction · proved · paper · keep the three notions distinct; unify the names of II's weighted plain programmes and III's programmes.*
@@ -890,6 +892,7 @@ This is I24. Observational equivalence contains the kernel of the retraction. Co
 | Paper I's five systems | various | one axiom each | I Prop 4.41 (STR-084) |
 | parity system | (C1)–(C4), (R) | (U) | hand, checked |
 | one-block system | (C1), (C2), (C4), (U), (R) | (C3) | hand, checked; the witness for the correction to II Section 3.5 at b27172f5 |
+| square system: dots, arrows and directed squares; a diagonal of a square contracts to both orientations of the other diagonal | (C1)–(C4), (R), coefficients in ℕ | (U); a lift over ℕ or ℤ | hand, checked (F2) |
 
 Not new systems:
 - reweighted systems are selections;
@@ -1111,7 +1114,7 @@ A proposal. The order follows the backbone, not the ease of porting.
 
 ### 9.1 Foundational questions
 
-Building the map raised eight questions about the foundations. Each comes from a relationship or a witness above. Answers enter the map once they are checked: all but F2 are answered below, and F2 is being researched.
+Building the map raised eight questions about the foundations. Each comes from a relationship or a witness above. Answers enter the map once they are checked: all eight are answered below, F2 in part.
 
 - **F1. What is a map between two interaction theories?** Five transfers of execution are proved separately: forgetting labels (I26), weighted cardinality (I3), counters to charged edges (I5), relational to ground contraction (I27) and grounding (I20). No notion of morphism makes "execution commutes" one theorem with these as instances.
   - **Answered** for contraction systems (record on #681, checked).
@@ -1120,6 +1123,7 @@ Building the map raised eight questions about the foundations. Each comes from a
     - Forgetting labels (I26) and relational to ground contraction (I27) are morphisms. Grounding is a morphism from the system whose contraction is rescaled by the hidden parameters (I20). Counters to charged edges is a morphism followed by the constant term, which is a reading of closed values (I5). Weighted cardinality is a map between levels, not a morphism (I3).
     - II Thm 3.10 (ALG-022), II Cor 5.15(2) (ALG-056), II Cor 4.3 (ALG-029) and II Prop 6.12(1) (ALG-083) are instances.
 - **F2. Can every linear contraction system be lifted coherently to individual outcomes?** Coherently means compatibly with staging, products and renaming. This sharpens Q1 (I1).
+  - **Answered in part** (record on #681, checked). It depends on the weights (I1). Over ℕ and ℤ: no, by the square system. With weights 1/2 and 1 that system lifts, so the obstruction is torsion. Monomial systems, free atomic systems and products lift. Over fields of characteristic 0 it is open. Given a lift, Paper I's groupoid theorems hold with the same proofs.
 - **F3. What known structure is a contraction system?** The coherence conditions of a modular operad follow from (C1) to (C4) but miss locality (C3). This refines Q16.
   - **Answered** (record on #681, checked).
     - A contraction system satisfying (C1) to (C4) is a lax symmetric monoidal functor from the category of contractions to partial maps, with product and unit everywhere defined.
@@ -1157,7 +1161,7 @@ F8a and F8b were one question in the first list, and were answered separately.
 
 ### 9.2 Questions of the first pass
 
-- **Q1.** Does every linear system satisfying (C1)–(C4) admit weighted outcomes whose values are its contractions? If so, Paper I's groupoid theorems extend to weights. Sharpened as F2.
+- **Q1.** Does every linear system satisfying (C1)–(C4) admit weighted outcomes whose values are its contractions? If so, Paper I's groupoid theorems extend to weights. Sharpened as F2, and answered in part: the question needs the weights named, and the answer is no over ℕ and ℤ, yes for monomial and free atomic systems, and open over fields of characteristic 0. The conditional clause holds as a theorem.
 - **Q2.** Answered by I5 and I6. What remains:
   - the open part in Lean;
   - whether the residual programme on the boundary, up to merging equal clauses, is a complete invariant for contexts with ground arguments.
