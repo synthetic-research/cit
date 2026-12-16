@@ -8,9 +8,9 @@ import Contraction.Series
 Paper II (Algebra) at e8453b24, Section 5.2: Theorem 5.6, *Staging adds multiplicities* (ALG-047),
 and Corollary 5.7, *Execution is an action of multiplicities* (ALG-048), proved from the operator
 facts that their proofs use (Paper II's appendix sections `composition:app-thm-multiplicities` and
-`composition:app-multiplicities`). The linear contraction systems of Definition 3.1 (ALG-013)
-satisfy these facts by Lemma 5.5 (ALG-046); `Contraction/Algebra/SelectedContractions.lean` derives
-them there.
+`composition:app-multiplicities`). The linear contraction systems of Definition 3.1 (ALG-013) that
+satisfy (C1) and (C4) satisfy these facts by Lemma 5.5 (ALG-046):
+`Contraction/Algebra/SelectedContractions.lean` derives them there (`multiplicityOperators`).
 
 * `mul_locExp_mul_mul_locExp`: the core of the proof of Theorem 5.6. If an operator `X` acts as
   `D'` on the image of `p`, and `D'` commutes with `p` and with `D`, then
@@ -26,8 +26,8 @@ them there.
 * `MultiplicityOperators.multiplicityExpectation_add` (**Theorem 5.6, in particular**):
   `E_{m',R} E_{m,R} = E_{m + m',R}` for multiplicities `m, m' : Sym → ℕ`, and `E_{0,R} = id`.
 * `MultiplicityOperators.execution_execution` (**Corollary 5.7(1)**): `(S_m)_{m'} = S_{m + m'}` and
-  `S_0 = S`, for the execution `S_m = log E_{m,R}[e^S]` on series over a commutative algebra on
-  which the operators fix `1`; `execution_stages` (**Corollary 5.7(2)**): executing in stages on
+  `S_0 = S`, for the execution `S_m = log E_{m,R}[e^S]` of a series `S` with constant coefficient
+  `0` over a commutative algebra on which the operators fix `1`; `execution_stages` (**Corollary 5.7(2)**): executing in stages on
   `A₁, …, Aₙ` is executing with `m = 1_{A₁} + ⋯ + 1_{Aₙ}`, so staging commutes
   (`execution_comm`); `execution_execution_indicator` (**Corollary 5.7(3)**):
   `(S_A)_B = log cp_{A ∪ B,R} e^{D_{A ∪ B} + D^free_{A ∩ B}} e^S`.
