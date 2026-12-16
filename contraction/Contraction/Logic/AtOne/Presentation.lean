@@ -1,5 +1,5 @@
 import Contraction.Logic.AtOne.Series
-import Contraction.QuantitativeZeta
+import Contraction.WeightedHiding.Colourings
 import TranscendentalSyntax.Execution.Reindexing
 
 /-!
