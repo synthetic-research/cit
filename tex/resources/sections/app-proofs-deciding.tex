@@ -946,7 +946,8 @@ with one rule for each letter or digit; and a write that rewrites a cell
 as itself changes only the tag.
 
 \emph{The phases.} The tags record the phase, the state, the cut of the
-head and a direction of move.
+head, a direction of move and the cut at which they act: all the rules of
+a tag read at one cut.
 \begin{itemize}
 \item At $\sy{disp}_{\vartheta, j}$, at the cut $j$, with $\vartheta$ not
   halting: scan to the right up to the cut $L_0$. Then increment the
@@ -969,15 +970,18 @@ L_0$, at which the head is on a cell of the tape, and there is no rule for
 a step of the machine to a cut $j + m$ outside this range; the machine
 never takes such a step. There are polynomially many tags, and the rules
 are computed in polynomial time. A move to the right and a write read the
-first entry of $t'$, and a move to the left the first entry of $t$. Two
-such inputs do not unify when they read in the same direction at different
-cuts, nor when one reads to the left at a cut larger than the cut at which
-the other reads to the right: a padding symbol would have to match a
-letter or a digit. Rules with different tags do not unify either. At each
-tag the rules that read to the left act at cuts larger than those of the
-rules that read to the right, since a phase turns back only at the end of
-its scan, and at one cut and in one direction they read different letters
-or digits. So no two rules have unifiable inputs.
+first entry of $t'$, and a move to the left the first entry of $t$. Rules
+with different tags do not unify. The rules of one tag read at one cut and
+in one direction, since a phase turns back only at the end of its scan,
+and there they read different letters or digits. So no two rules have
+unifiable inputs. A rule at the cut $j$ reads the cell $j$ or $j + 1$ and
+asks for a letter or a digit there, which $\sy{pad}$ does not match; so
+when the cell that the rules of a tag read holds $\sy{pad}$, no rule
+applies, and a walk stops there. This matters because such a record is
+also a record at the next cut, $\langle \sy{tag} \mid t \mid (\sy{pad},
+t'') \rangle^j = \langle \sy{tag} \mid (\sy{pad}, t) \mid t''
+\rangle^{j+1}$; were a tag to act at several cuts, a scan would step over
+such a cell, and the clock could rise by more than $1$.
 
 \emph{The data of Lemma~\ref{dec:clocked}.} Read the cells of any record
 from its two lists as above; a cell is missing when its list is too short.
