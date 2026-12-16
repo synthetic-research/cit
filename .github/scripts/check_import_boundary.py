@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""Check where the library's modules live and that the root reaches them.
+"""Check where the library's modules live, what they import, and that the root reaches them.
 
 The library `TranscendentalSyntax` is the root `TranscendentalSyntax.lean` and the
-modules in seven directories of `TranscendentalSyntax/` (docs/reconstruction.md,
-section 7): Terms, Interactions, Execution, Composition, Testing, Sources and
-Examples.
+modules in the folders of `FOLDERS` below (docs/reconstruction.md, section 7).
 
-- Every `.lean` file under `TranscendentalSyntax/` is in one of these directories,
-  at any depth. A file directly under `TranscendentalSyntax/`, or in another
-  directory, is reported, even when its name is a directory's, such as
-  `TranscendentalSyntax/Execution.lean`.
+- Every `.lean` file under `TranscendentalSyntax/` is directly in one of these
+  folders. A file directly under `TranscendentalSyntax/`, or in another folder, is
+  reported, even when its name is a folder's, such as
+  `TranscendentalSyntax/Execution.lean`, and so is a file in a folder that only
+  groups others, such as `Width/`.
+- A module imports modules of the library only from its own folder and from the
+  folders that its folder reaches by the permitted edges of `FOLDERS`. This is a
+  graph, not an order of folders: a folder reaches only what the mathematics
+  needs. An import outside it is reported, with its line. Imports from outside
+  the library are not checked here; the core's build has no dependency to take
+  them from.
 - Every module is reachable from the root, because Lake builds only what the root
   reaches. The axiom audit does not rely on reachability: `CheckAxioms.lean` finds
   every module in the source tree.
@@ -31,9 +36,46 @@ import sys
 from pathlib import Path
 
 LIBRARY = "TranscendentalSyntax"
-# The directories of the library (docs/reconstruction.md, section 7).
-DIRECTORIES = ("Terms", "Interactions", "Execution", "Composition", "Testing", "Sources",
-               "Examples")
+# The folders of the library, each with the folders it may import from directly
+# (docs/reconstruction.md, section 7). A new dependency between folders is a new edge here.
+FOLDERS = {
+    "Terms": [],
+    "Terms/Unification": ["Terms"],
+    "Terms/Unification/Fuel": ["Terms/Unification"],
+    "Interactions": ["Terms/Unification"],
+    "Execution": ["Interactions"],
+    "Execution/Labelled": ["Execution"],
+    "Staging": ["Execution"],
+    "Staging/Labelled": ["Staging", "Execution/Labelled"],
+    "Ground": ["Execution"],
+    "Width/Chains": ["Terms/Unification"],
+    "Width/BinaryClauses": ["Execution", "Width/Chains"],
+    "Width/Patterns": ["Ground", "Width/BinaryClauses"],
+    "Width/Scanner": ["Width/BinaryClauses"],
+    "Width/SplitScanner": ["Width/Scanner", "Ground"],
+    "Cycles": ["Execution"],
+    "Cycles/ReverseProbes": ["Cycles", "Width/BinaryClauses"],
+    "Cycles/Counters": ["Cycles"],
+    "Sources": ["Execution"],
+    "Sources/Tests": ["Staging"],
+    "Examples/Tools": ["Sources/Tests"],
+    "Examples/Staging": ["Examples/Tools", "Cycles"],
+    "Examples/Execution": ["Execution/Labelled"],
+    "Examples/Tests": ["Examples/Tools"],
+    "Examples/Encodings": ["Interactions"],
+    "Audit": ["Sources", "Examples/Staging", "Examples/Tests"],
+}
+
+
+def reach(folder, folders=FOLDERS):
+    """The folders that `folder` reaches by permitted edges, itself included."""
+    seen, stack = set(), [folder]
+    while stack:
+        current = stack.pop()
+        if current not in seen:
+            seen.add(current)
+            stack.extend(folders.get(current, []))
+    return seen
 
 
 class HeaderError(Exception):
@@ -92,11 +134,26 @@ def module_name(repo, path):
     return ".".join(path.relative_to(repo).with_suffix("").parts)
 
 
+def import_line(text, name):
+    """The number of the first line that imports `name`, or None."""
+    for number, line in enumerate(text.splitlines(), 1):
+        words = line.split()
+        while words and words[0] in ("public", "meta"):
+            words = words[1:]
+        if words[:1] == ["import"]:
+            words = words[1:]
+            if words[:1] == ["all"]:
+                words = words[1:]
+            if words and words[0].replace("«", "").replace("»", "") == name:
+                return number
+    return None
+
+
 def check(repo, library=LIBRARY):
     """Return the violations of the library `library` of the package rooted at `repo`."""
-    # The core library keeps its directories; another library may use any layout under its
-    # own directory.
-    directories = DIRECTORIES if library == LIBRARY else None
+    # The core library keeps its folders and their graph; another library may use any layout
+    # under its own directory.
+    folders = FOLDERS if library == LIBRARY else None
     violations = []
 
     def report(path, message):
@@ -110,23 +167,38 @@ def check(repo, library=LIBRARY):
     else:
         violations.append(f"{library}.lean: the root is missing")
     for path in sorted(directory.rglob("*.lean")) if directory.is_dir() else []:
-        parts = path.relative_to(directory).parts
-        if directories is not None and (len(parts) < 2 or parts[0] not in directories):
-            report(path, "is outside the library's directories ("
-                         + ", ".join(directories) + ")")
+        folder = "/".join(path.relative_to(directory).parts[:-1])
+        if folders is not None and folder not in folders:
+            report(path, "is outside the library's folders (FOLDERS in "
+                         "check_import_boundary.py)")
         paths[module_name(repo, path)] = path
-    if directories is None:
+    if folders is None:
         for path in sorted(repo.glob("*.lean")):
             if path != root:
                 report(path, f"is outside the library's directory {library}/")
 
     graph = {}
     for name, path in paths.items():
+        text = path.read_text(encoding="utf-8")
         try:
-            graph[name] = imports(path.read_text(encoding="utf-8"))
+            graph[name] = imports(text)
         except HeaderError as err:
             report(path, err)
             graph[name] = []
+        if folders is None or name == library:
+            continue
+        folder = "/".join(name.split(".")[1:-1])
+        allowed = reach(folder, folders)
+        for target in graph[name]:
+            if not target.startswith(library + "."):
+                continue
+            target_folder = "/".join(target.split(".")[1:-1])
+            if target_folder not in allowed:
+                number = import_line(text, target)
+                where = f"{path.relative_to(repo)}:{number}" if number else str(
+                    path.relative_to(repo))
+                violations.append(f"{where}: imports {target}, but {folder}/ does not reach "
+                                  f"{target_folder or 'the root'}/")
 
     seen, stack = set(), [library] if library in graph else []
     while stack:

@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from check_import_boundary import HeaderError, check, imports, main  # noqa: E402
+from check_import_boundary import FOLDERS, HeaderError, check, imports, main, reach  # noqa: E402
 
 
 def write_tree(test, contents):
@@ -51,43 +51,94 @@ class CheckTest(unittest.TestCase):
     def test_clean_tree(self):
         repo = write_tree(self, {
             **root("TranscendentalSyntax.Execution.Execution",
-                   "TranscendentalSyntax.Composition.Hiding.Union"),
+                   "TranscendentalSyntax.Execution.Labelled.Union"),
             "TranscendentalSyntax/Terms/Term.lean": "",
             "TranscendentalSyntax/Execution/Execution.lean":
                 "import TranscendentalSyntax.Terms.Term\nimport Lean\n",
-            # Subdirectories of the library's directories are part of it.
-            "TranscendentalSyntax/Composition/Hiding/Union.lean":
+            # A listed sub-folder of a listed folder is a folder of the library.
+            "TranscendentalSyntax/Execution/Labelled/Union.lean":
                 "import TranscendentalSyntax.Terms.Term\n",
         })
         self.assertEqual(check(repo), [])
 
-    def test_outside_the_directories(self):
+    def test_outside_the_folders(self):
         repo = write_tree(self, {
             **root("TranscendentalSyntax.Old", "TranscendentalSyntax.Execution",
-                   "TranscendentalSyntax.Other.A", "TranscendentalSyntax.Terms.Term"),
+                   "TranscendentalSyntax.Other.A", "TranscendentalSyntax.Width.A",
+                   "TranscendentalSyntax.Terms.Term"),
             "TranscendentalSyntax/Terms/Term.lean": "",
             "TranscendentalSyntax/Old.lean": "",
-            # A module named like a directory is outside it.
+            # A module named like a folder is outside it.
             "TranscendentalSyntax/Execution.lean": "",
             "TranscendentalSyntax/Other/A.lean": "",
+            # `Width/` only groups its sub-folders.
+            "TranscendentalSyntax/Width/A.lean": "",
         })
         found = check(repo)
-        self.assertEqual(len(found), 3)
-        self.assertTrue(all("outside the library's directories" in v for v in found))
+        self.assertEqual(len(found), 4)
+        self.assertTrue(all("outside the library's folders" in v for v in found))
         self.assertEqual(sorted(v.split(":")[0] for v in found),
                          ["TranscendentalSyntax/Execution.lean", "TranscendentalSyntax/Old.lean",
-                          "TranscendentalSyntax/Other/A.lean"])
+                          "TranscendentalSyntax/Other/A.lean", "TranscendentalSyntax/Width/A.lean"])
+
+    def test_imports_follow_the_graph(self):
+        modules = {
+            # Not permitted: the theory of cycles does not depend on width.
+            "Cycles/Loop": "import TranscendentalSyntax.Width.Chains.Path\n",
+            # Permitted: Cycles/ReverseProbes -> Width/BinaryClauses.
+            "Cycles/ReverseProbes/Sound": "import TranscendentalSyntax.Width.BinaryClauses.Size\n",
+            # Not permitted: against the edges.
+            "Terms/Term": "-- a comment\nimport TranscendentalSyntax.Interactions.Literals\n",
+            # Not permitted: no theory imports the audit, and the examples are not theory.
+            "Examples/Tools/Classes": "import TranscendentalSyntax.Audit.Witnesses\n",
+            # Permitted, through Examples/Staging -> Examples/Tools -> Sources/Tests -> Staging.
+            "Audit/Witnesses": "import TranscendentalSyntax.Staging.Expansion\n",
+            # Permitted: the same folder.
+            "Width/Chains/Path": "import TranscendentalSyntax.Width.Chains.Height\n",
+            "Width/Chains/Height": "",
+            "Width/BinaryClauses/Size": "",
+            "Interactions/Literals": "",
+            "Staging/Expansion": "",
+        }
+        repo = write_tree(self, {
+            **root(*(f"TranscendentalSyntax.{m.replace('/', '.')}" for m in modules)),
+            **{f"TranscendentalSyntax/{m}.lean": text for m, text in modules.items()},
+        })
+        self.assertEqual(check(repo), [
+            "TranscendentalSyntax/Cycles/Loop.lean:1: imports "
+            "TranscendentalSyntax.Width.Chains.Path, but Cycles/ does not reach Width/Chains/",
+            "TranscendentalSyntax/Examples/Tools/Classes.lean:1: imports "
+            "TranscendentalSyntax.Audit.Witnesses, but Examples/Tools/ does not reach Audit/",
+            "TranscendentalSyntax/Terms/Term.lean:2: imports "
+            "TranscendentalSyntax.Interactions.Literals, but Terms/ does not reach Interactions/",
+        ])
+
+    def test_the_graph_is_closed_and_acyclic(self):
+        for folder, targets in FOLDERS.items():
+            for target in targets:
+                with self.subTest(folder=folder, target=target):
+                    self.assertIn(target, FOLDERS)
+                    self.assertNotIn(folder, reach(target))
+
+    def test_what_the_graph_guarantees(self):
+        theory = [f for f in FOLDERS if not f.startswith(("Examples", "Audit"))]
+        for folder in theory:
+            with self.subTest(folder=folder):
+                self.assertFalse(any(f.startswith(("Examples", "Audit")) for f in reach(folder)))
+        self.assertEqual(reach("Cycles"), {"Cycles", "Execution", "Interactions",
+                                           "Terms/Unification", "Terms"})
 
     def test_reachability(self):
         repo = write_tree(self, {
             **root("TranscendentalSyntax.Terms.A"),
             "TranscendentalSyntax/Terms/A.lean": "import TranscendentalSyntax.Terms.B\n",
             "TranscendentalSyntax/Terms/B.lean": "",
-            "TranscendentalSyntax/Examples/Orphan.lean": "import TranscendentalSyntax.Terms.A\n",
+            "TranscendentalSyntax/Examples/Tools/Orphan.lean":
+                "import TranscendentalSyntax.Terms.A\n",
         })
         found = check(repo)
         self.assertEqual(len(found), 1)
-        self.assertIn("Examples/Orphan.lean", found[0])
+        self.assertIn("Examples/Tools/Orphan.lean", found[0])
         self.assertIn("not reachable", found[0])
 
     def test_missing_root(self):
@@ -154,12 +205,12 @@ class OtherLibraryTest(unittest.TestCase):
                             for v in found))
 
     def test_core_rules_unchanged(self):
-        # The core's directory rule still applies to the core, and only to it.
+        # The core's folder rule still applies to the core, and only to it.
         repo = write_tree(self, {**root(), "TranscendentalSyntax/Stray.lean": "",
                                  "Stray.lean": ""})
         self.assertEqual(check(repo), [
-            "TranscendentalSyntax/Stray.lean: is outside the library's directories (Terms, "
-            "Interactions, Execution, Composition, Testing, Sources, Examples)",
+            "TranscendentalSyntax/Stray.lean: is outside the library's folders (FOLDERS in "
+            "check_import_boundary.py)",
             "TranscendentalSyntax/Stray.lean: is not reachable from TranscendentalSyntax.lean, "
             "so Lake does not build it"])
 

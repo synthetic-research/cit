@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Check that every module is in the library's directories and reachable from the root
+      - name: Check that every module is in a listed folder, imports only along the permitted edges and is reachable from the root
         run: |
           python3 .github/scripts/test_check_import_boundary.py
           python3 .github/scripts/check_import_boundary.py
