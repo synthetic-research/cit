@@ -905,9 +905,12 @@ Why $-\log(1 - x)$? Seiller defines a measurement $\sm FG_m$ for every
 function $m \colon (0, 1] \to [0, \infty]$, and his adjunction and trefoil
 property hold for all of them \cite[Thm~15 and the remark after
 Def.~14]{Seiller2012IGM}, \cite[Prop.~12 and Cor.~13]{Seiller2016IGA}.
-He remarks that the choice of $-\log(1 - x)$ is essential to the
-invariance of the measurement under merging parallel edges (Prop.~16 and
-the remark after Def.~14). The smallest graphs on which merging acts show what
+He proves that merging parallel edges keeps the measurement for
+$-\log(1 - x)$ \cite[Prop.~16]{Seiller2012IGM}, \cite[Lemma~114]{Seiller2016IGA}
+and for the constant $\infty$ \cite[Lemma~115, where it is printed
+$-\infty$]{Seiller2016IGA}, and he remarks that the choice of
+$-\log(1 - x)$ is essential to this invariance \cite[the remark after
+Def.~14]{Seiller2012IGM}. The smallest graphs on which merging acts show what
 this invariance asks of $m$. Let $F$ have one edge, of weight $1$, from a
 vertex $v'$ to a vertex $v$, and let $G$ have two edges from $v$ to $v'$,
 of weights $a$ and $b$ in $(0, 1)$ with $a + b < 1$. An alternating cycle
@@ -922,7 +925,9 @@ merging there is one, of weight $a + b$:
   \sm F{\widehat G}_m = m(a + b).
 \end{leftdisplay}
 For $m(x) = -\log(1 - x)$ the two agree, by
-Corollary~\ref{cor:goi-merging}; exponentiated, this is the identity
+Corollary~\ref{cor:goi-merging}; exponentiated, this is Witt's identity
+in two variables \cite{Witt1937}, in the form
+\cite[(1-2)]{DaCostaZimmermann2013},
 \begin{leftdisplay}
 \prod_{i + j \ge 1} \bigl(1 - a^i b^j\bigr)^{L(i, j)} = 1 - a - b,
 \end{leftdisplay}
@@ -979,42 +984,17 @@ m(x) \le \frac{m(x_0)}{n} \le C x \qquad (0 < x \le x_0), \qquad
   C := \frac{2 \, m(x_0)}{x_0}.
 \end{leftdisplay}
 
-\emph{The derivative at $0$.} For $a, b > 0$ with $a + b \le x_0$, the
-words for $k = 2$ that use both edges have weights $a^i b^j \le x_0$, with
-$i, j \ge 1$, so by the linear bound the defect
+\emph{The derivative at $0$.} Let $c := \inf_{0 < y \le x_0} m(y)/y$, a
+number in $[0, C]$ by the linear bound. For $0 < x < y \le x_0$, the
+integer $n := \lfloor y/x \rfloor \ge 1$ satisfies $nx \le y < (n + 1)x$,
+so superadditivity and monotonicity give $n \, m(x) \le m(nx) \le m(y)$,
+and
 \begin{leftdisplay}
-\delta(a, b) := m(a + b) - m(a) - m(b)
-  = \sum_{i, j \ge 1} L(i, j) \, m\bigl(a^i b^j\bigr)
+c \le \frac{m(x)}{x} \le \frac{m(y)}{nx} \le \frac{m(y)}{y - x}.
 \end{leftdisplay}
-satisfies $0 \le \delta(a, b) \le C \sum_{i, j \ge 1} L(i, j) \, a^i b^j$.
-A primitive word of length $n$ has $n$ distinct rotations, so
-$L(i, j) \le \binom{i + j}{i} / (i + j)$; and
-$\binom{n}{i} \le n \binom{n - 2}{i - 1}$ for $1 \le i \le n - 1$, since
-$i(n - i) \ge n - 1$. Hence
-\begin{leftdisplay}
-\sum_{i, j \ge 1} L(i, j) \, a^i b^j
-  \le \sum_{n \ge 2} \frac1n \sum_{i = 1}^{n - 1} \binom{n}{i} \, a^i
-  b^{n - i}
-  \le ab \sum_{n \ge 2} (a + b)^{n - 2} \le 2ab,
-\end{leftdisplay}
-and $0 \le \delta(a, b) \le 2Cab$. This is a stability estimate for
-Cauchy's equation, and Hyers's direct method solves it
-\cite{Hyers1941}. For $0 < x \le x_0$ put $A_r(x) := 2^r m(2^{-r} x)$.
-Then $A_r(x) - A_{r + 1}(x) = 2^r \delta(2^{-r-1} x, 2^{-r-1} x)$ lies in
-$[0, 2^{-r-1} C x^2]$, so $A_r(x)$ decreases to a limit $A(x)$ with
-\begin{leftdisplay}
-A(x) \le m(x) \le A(x) + C x^2.
-\end{leftdisplay}
-For $a, b > 0$ with $a + b \le x_0$, the difference
-$A_r(a + b) - A_r(a) - A_r(b) = 2^r \delta(2^{-r} a, 2^{-r} b)$ lies in
-$[0, 2^{1 - r} C ab]$, so $A(a + b) = A(a) + A(b)$. An additive function
-$A \ge 0$ is nondecreasing, since $A(y) = A(x) + A(y - x)$, and it is
-linear: additivity gives $A(p x_0 / q) = (p/q) \, A(x_0)$ for integers
-$1 \le p \le q$, and monotonicity squeezes $A(x)$ between these values.
-With $c := A(x_0) / x_0 \ge 0$,
-\begin{leftdisplay}
-c x \le m(x) \le c x + C x^2 \qquad (0 < x \le x_0).
-\end{leftdisplay}
+As $x \to 0$ the right side tends to $m(y)/y$, so the upper limit of
+$m(x)/x$ is at most $m(y)/y$ for every $y \in (0, x_0]$, hence at most
+$c$, and $m(x)/x \to c$ as $x \to 0$.
 
 \emph{The logarithm.} Fix $x \in (0, 1)$ and give the $k$ edges of $G$
 the weight $x/k$, for $k \ge \max(2, x/x_0)$. The hypothesis reads
@@ -1032,14 +1012,15 @@ k^n - n \, k^{n/2} \le n \, M_k(n) \le k^n.
 By the linear bound, the term of $n$ is at most
 $(k^n/n) \, C (x/k)^n = C x^n/n$, which is summable over $n$ since
 $x < 1$; and as $k \to \infty$ it tends to $c x^n/n$, since
-$n M_k(n) k^{-n} \to 1$ and $m(y)/y \to c$ as $y \to 0$, by the last
-bound. Tannery's theorem, the dominated convergence theorem for series
+$n M_k(n) k^{-n} \to 1$ and $m(y)/y \to c$ as $y \to 0$, by the
+derivative at $0$. Tannery's theorem, the dominated convergence theorem for series
 \cite[Thm~1.34]{Rudin1987}, passes the limit under the sum:
 \begin{leftdisplay}
 m(x) = \sum_{n \ge 1} \frac{c \, x^n}{n} = -c \log(1 - x).
 \end{leftdisplay}
 
-\emph{Conversely}, for $-c \log(1 - x)$ this is
+\emph{Conversely}, Seiller proves both cases \cite[Lemmas~114
+and~115]{Seiller2016IGA}; here, for $-c \log(1 - x)$ this is
 Corollary~\ref{cor:goi-merging} at $z = 1$, where every circuit has a
 weight less than $1$ on both sides. For the constant $\infty$, the
 measurement is $\infty$ when $\Circ(F, G)$ is not empty and $0$ when it
@@ -1053,8 +1034,8 @@ keeps whether $\Circ$ is empty.
 The proof needs no information on where $m$ blows up: the domination in
 its last step holds at every $x < 1$, so a measurement that is finite near
 $0$ is finite everywhere. Nonnegativity is what replaces regularity: it
-makes the defect $\delta$ nonnegative, hence $m$ monotone, hence the
-additive limit $A$ linear.
+makes $m$ superadditive, hence monotone, and these two properties give
+the derivative at $0$.
 
 \paragraph{Length.} The proposition concerns measurements that read a
 circuit through its weight alone. What if a measurement may also read the
