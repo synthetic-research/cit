@@ -304,9 +304,10 @@ From this directory:
 lake exe cache get   # Mathlib's prebuilt files; never build Mathlib from source
 lake build --wfail
 lake env lean --run ../.github/scripts/CheckImports.lean --library TranscendentalSyntaxMathlib \
-  --dependency TranscendentalSyntax
+  --dependency TranscendentalSyntax --imports lean-imports.tsv
 lake env lean --run ../.github/scripts/CheckAxioms.lean --library TranscendentalSyntaxMathlib
-python3 ../.github/scripts/check_import_boundary.py --library TranscendentalSyntaxMathlib .
+python3 ../.github/scripts/check_import_boundary.py --library TranscendentalSyntaxMathlib \
+  --lean-imports lean-imports.tsv .
 ```
 
 The build also builds the core library, in the repository root's `.lake`. CI runs these steps in
@@ -317,5 +318,7 @@ the job `transcendental-syntax-mathlib` of `.github/workflows/lean.yaml`:
 - the build with warnings as errors;
 - the check that every import of a package module or of a core module is used (imports of
   Mathlib are not checked);
+- the first check again, with the imports that Lean read, which it compares with its own reading
+  of each header;
 - the audit of the axioms of every declaration of the package (only `propext`,
   `Classical.choice` and `Quot.sound`), and a self-test of the audit on planted declarations.
