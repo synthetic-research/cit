@@ -22,7 +22,8 @@ versions agree when their statements and defining values agree up to the irrelev
 
 **Names are compared as they would be after a move.**
 - A private name loses its module part, which changes with the module's path. It is marked
-  `private` instead.
+  `private` instead. So does a private name that a value spells out with `Name.mkStr` and
+  `Name.mkNum`, as the parser of a local notation spells its own name.
 - Macro scopes are erased.
 - A generated definition is named by its content where a type or a value uses it: a hash of its
   own type and value, shown in the same way. These are the matchers (`match_1`) and the
@@ -96,6 +97,23 @@ def showName (n : Name) : String :=
   | some u => s!"private {u.eraseMacroScopes}"
   | none => toString n.eraseMacroScopes
 
+/-- A natural number literal: raw, or under `OfNat.ofNat`. -/
+def natLiteral? (e : Expr) : Option Nat :=
+  match e with
+  | .lit (.natVal k) => some k
+  | _ => match e.getAppFnArgs with
+    | (``OfNat.ofNat, #[_, .lit (.natVal k), _]) => some k
+    | _ => none
+
+/-- The name that an expression spells with `Name.anonymous`, `Name.mkStr` and `Name.mkNum`, the
+form in which a value holds a name, if it is one. -/
+partial def nameLiteral? (e : Expr) : Option Name :=
+  match e.getAppFnArgs with
+  | (``Name.anonymous, #[]) => some .anonymous
+  | (``Name.mkStr, #[p, .lit (.strVal s)]) => (nameLiteral? p).map (·.str s)
+  | (``Name.mkNum, #[p, k]) => do return (← nameLiteral? p).num (← natLiteral? k)
+  | _ => none
+
 /-- The name that decides whether a name is generated: the user's name of a private one. -/
 def userName (n : Name) : Name :=
   (privateToUserName? n).getD n
@@ -129,6 +147,9 @@ partial def showExpr (hashes : Hashes) (open_ : List Name) (e : Expr) : MetaM St
   | .lit (.strVal s) => return s!"{repr s}"
   | .mdata _ b => return ← showExpr hashes open_ b
   | _ => pure ()
+  if let some n := nameLiteral? e then
+    if isPrivateName n then
+      return s!"(name {showName n})"
   if ← tryCatch (isProof e) (fun _ => pure false) then
     return proofMark
   let go := showExpr hashes open_
@@ -161,9 +182,9 @@ partial def showExpr (hashes : Hashes) (open_ : List Name) (e : Expr) : MetaM St
   | .proj s i b => return s!"({← go b}).{showName s}#{i}"
   | _ => return toString e
 
-/-- The content of a generated definition: a hash of its universe parameters, type and value, shown
-by `showExpr`. A definition that refers to one whose content is being computed shows `⟨cycle⟩` for
-it. -/
+/-- The content of a generated definition: a hash of its universe parameters, type and value,
+shown by `showExpr`. A definition that refers to one whose content is being computed shows
+`⟨cycle⟩` for it. -/
 partial def contentHash (hashes : Hashes) (open_ : List Name) (n : Name) (ci : ConstantInfo) :
     MetaM String := do
   if let some h := (← hashes.get).get? n then
