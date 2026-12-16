@@ -16,7 +16,7 @@ for power series over any commutative `ℚ`-algebra `B`.
   `e^(F + G) = e^F e^G` (`seriesExp_add`), and they commute with every ring homomorphism applied
   coefficientwise (`map_seriesExp`, `map_seriesLog`).
 
-The series of configurations of `Series.lean` are series over such an algebra.
+The series of configurations of `Lists/ConfigurationAlgebra/Series.lean` are series over such an algebra.
 -/
 
 namespace Contraction
