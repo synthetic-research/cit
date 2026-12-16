@@ -19,8 +19,15 @@ modules in the folders of `FOLDERS` below (docs/reconstruction.md, section 7).
   reaches. The axiom audit does not rely on reachability: `CheckAxioms.lean` finds
   every module in the source tree.
 
-Header parsing fails closed: an unterminated block comment, an `import` without a
-module name, or an `import` outside the module header is reported as a violation.
+Comments count as whitespace, as in Lean. Header parsing fails closed: an unterminated block
+comment, an `import` without a module name, or an `import` outside the module header is
+reported as a violation.
+
+With `--lean-imports FILE`, written by `CheckImports.lean --imports FILE` after the build, the
+check also compares its reading of each header with Lean's, for the imports of the project's
+libraries, reports every module that it reads differently, and checks the graph with the imports
+that Lean read. CI runs it after each build, so no spelling of an import that Lean accepts
+passes unchecked.
 
 With `--library NAME`, the same checks apply to another library of a package rooted at
 PACKAGE_ROOT, such as the library `TranscendentalSyntaxMathlib` of the package
@@ -29,8 +36,8 @@ reachable from the root. A `.lean` file directly in the package root, other than
 reported as a misplaced source.
 Nothing else is scanned, so dependencies in `.lake/` are not.
 
-Usage: check_import_boundary.py [REPO_ROOT]
-       check_import_boundary.py --library NAME [PACKAGE_ROOT]
+Usage: check_import_boundary.py [--lean-imports FILE] [REPO_ROOT]
+       check_import_boundary.py --library NAME [--lean-imports FILE] [PACKAGE_ROOT]
 """
 import sys
 from pathlib import Path
@@ -83,17 +90,22 @@ class HeaderError(Exception):
 
 
 def strip_comments(text):
-    """Remove Lean comments; block comments nest, line comments end at a newline."""
+    """Replace Lean comments by whitespace, as Lean reads them; block comments nest, line comments
+    end at a newline. Line breaks stay, so every token keeps its line."""
     out, i, depth = [], 0, 0
     while i < len(text):
         if text.startswith("/-", i):
             depth, i = depth + 1, i + 2
+            out.append(" ")
         elif depth and text.startswith("-/", i):
             depth, i = depth - 1, i + 2
+            out.append(" ")
         elif depth:
+            out.append("\n" if text[i] == "\n" else " ")
             i += 1
         elif text.startswith("--", i):
             end = text.find("\n", i)
+            out.append(" ")
             i = len(text) if end < 0 else end
         else:
             out.append(text[i])
@@ -103,31 +115,40 @@ def strip_comments(text):
     return "".join(out)
 
 
-def imports(text):
-    """Modules imported by a Lean file.
+def header(text):
+    """The modules imported by a Lean file, each with the line of its name.
 
-    Header grammar: [module] [prelude] {[public] [meta] import [all] Name}.
+    Header grammar: [module] [prelude] {[public] [meta] import [all] Name}. A name may be written
+    with `«»`, as in `«TranscendentalSyntax».Terms.Term`.
     """
-    tokens = strip_comments(text).split()
-    names, i = [], 0
-    while i < len(tokens) and tokens[i] in ("module", "prelude"):
+    tokens = [(word, number)
+              for number, line in enumerate(strip_comments(text).split("\n"), 1)
+              for word in line.split()]
+    words = [word for word, _ in tokens]
+    found, i = [], 0
+    while i < len(words) and words[i] in ("module", "prelude"):
         i += 1
-    while i < len(tokens):
+    while i < len(words):
         j = i
-        while j < len(tokens) and tokens[j] in ("public", "meta"):
+        while j < len(words) and words[j] in ("public", "meta"):
             j += 1
-        if j == len(tokens) or tokens[j] != "import":
+        if j == len(words) or words[j] != "import":
             break
         j += 1
-        if j < len(tokens) and tokens[j] == "all":
+        if j < len(words) and words[j] == "all":
             j += 1
-        if j == len(tokens) or tokens[j] in ("import", "public", "meta"):
+        if j == len(words) or words[j] in ("import", "public", "meta"):
             raise HeaderError("`import` without a module name")
-        names.append(tokens[j].replace("«", "").replace("»", ""))
+        found.append((words[j].replace("«", "").replace("»", ""), tokens[j][1]))
         i = j + 1
-    if "import" in tokens[i:]:
+    if "import" in words[i:]:
         raise HeaderError("`import` outside the module header")
-    return names
+    return found
+
+
+def imports(text):
+    """Modules imported by a Lean file."""
+    return [name for name, _ in header(text)]
 
 
 def module_name(repo, path):
@@ -135,26 +156,29 @@ def module_name(repo, path):
 
 
 def import_line(text, name):
-    """The number of the first line that imports `name`, or None."""
-    for number, line in enumerate(text.splitlines(), 1):
-        words = line.split()
-        while words and words[0] in ("public", "meta"):
-            words = words[1:]
-        if words[:1] == ["import"]:
-            words = words[1:]
-            if words[:1] == ["all"]:
-                words = words[1:]
-            if words and words[0].replace("«", "").replace("»", "") == name:
-                return number
-    return None
+    """The line of the first import of `name`, or None."""
+    return next((number for module, number in header(text) if module == name), None)
 
 
-def check(repo, library=LIBRARY):
-    """Return the violations of the library `library` of the package rooted at `repo`."""
+def read_lean_imports(path):
+    """The imports that Lean read, from the file of `CheckImports.lean --imports FILE`: a line for
+    each module, with its name and the modules it imports, separated by tabs."""
+    lean = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if line:
+            module, *imported = line.split("\t")
+            lean[module] = imported
+    return lean
+
+
+def check(repo, library=LIBRARY, lean_imports=None):
+    """Return the violations of the library `library` of the package rooted at `repo`; with
+    `lean_imports`, from `read_lean_imports`, also compare each header with Lean's reading."""
     # The core library keeps its folders and their graph; another library may use any layout
     # under its own directory.
     folders = FOLDERS if library == LIBRARY else None
     violations = []
+    projects = {LIBRARY, library}
 
     def report(path, message):
         violations.append(f"{path.relative_to(repo)}: {message}")
@@ -185,6 +209,13 @@ def check(repo, library=LIBRARY):
         except HeaderError as err:
             report(path, err)
             graph[name] = []
+        if lean_imports is not None and name in lean_imports:
+            ours = sorted({n for n in graph[name] if n.split(".")[0] in projects})
+            leans = sorted({n for n in lean_imports[name] if n.split(".")[0] in projects})
+            if ours != leans:
+                report(path, f"imports {', '.join(leans) or 'nothing'} of the project as Lean "
+                             f"reads it, but {', '.join(ours) or 'nothing'} as this check reads it")
+            graph[name] = lean_imports[name]
         if folders is None or name == library:
             continue
         folder = "/".join(name.split(".")[1:-1])
@@ -215,20 +246,29 @@ def check(repo, library=LIBRARY):
 
 
 def main(argv):
-    args, library = argv[1:], LIBRARY
-    if args[:1] == ["--library"]:
+    args, library, lean_imports = argv[1:], LIBRARY, None
+    while args[:1] in (["--library"], ["--lean-imports"]):
         if len(args) < 2:
-            print("--library needs a library name", file=sys.stderr)
+            print(f"{args[0]} needs a value", file=sys.stderr)
             return 2
-        library, args = args[1], args[2:]
+        if args[0] == "--library":
+            library = args[1]
+        else:
+            try:
+                lean_imports = read_lean_imports(args[1])
+            except OSError as err:
+                print(f"{args[1]}: {err.strerror}", file=sys.stderr)
+                return 2
+        args = args[2:]
     if len(args) > 1:
-        print("usage: check_import_boundary.py [--library NAME] [ROOT]", file=sys.stderr)
+        print("usage: check_import_boundary.py [--library NAME] [--lean-imports FILE] [ROOT]",
+              file=sys.stderr)
         return 2
     repo = Path(args[0]) if args else Path(".")
     if not repo.is_dir():
         print(f"{repo}: not a directory", file=sys.stderr)
         return 2
-    violations = check(repo.resolve(), library)
+    violations = check(repo.resolve(), library, lean_imports)
     for v in violations:
         print(v)
     if violations:

@@ -9,7 +9,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from check_import_boundary import FOLDERS, HeaderError, check, imports, main, reach  # noqa: E402
+from check_import_boundary import (  # noqa: E402
+    FOLDERS, HeaderError, check, header, imports, main, reach, read_lean_imports)
 
 
 def write_tree(test, contents):
@@ -45,6 +46,21 @@ class ImportsTest(unittest.TestCase):
         for text in ("/- open\nimport A\n", "import\n", "import A\ndef x := 1\nimport B\n"):
             with self.subTest(text=text), self.assertRaises(HeaderError):
                 imports(text)
+
+    def test_comments_are_whitespace(self):
+        # Lean reads each of these headers as importing the scanner: a comment separates tokens
+        # as whitespace does, so `import/- c -/Name` is an import of `Name`.
+        for text in ("import/- separator -/TranscendentalSyntax.Width.Scanner.Scanner\n",
+                     "import/- a /- nested -/ b -/«TranscendentalSyntax».Width.«Scanner».Scanner\n",
+                     "import--comment\nTranscendentalSyntax.Width.Scanner.Scanner\n"):
+            with self.subTest(text=text):
+                self.assertEqual(imports(text), ["TranscendentalSyntax.Width.Scanner.Scanner"])
+        self.assertEqual(imports("import A/- c -/import B\n"), ["A", "B"])
+
+    def test_lines(self):
+        # A comment over several lines keeps the lines of what follows it.
+        text = "-- c\nimport A\nimport/- x\n y -/B import--c\n  C\n/-! doc -/\ndef f := 1\n"
+        self.assertEqual(header(text), [("A", 2), ("B", 4), ("C", 5)])
 
 
 class CheckTest(unittest.TestCase):
@@ -113,6 +129,26 @@ class CheckTest(unittest.TestCase):
             "TranscendentalSyntax.Interactions.Literals, but Terms/ does not reach Interactions/",
         ])
 
+    def test_commented_imports_follow_the_graph(self):
+        repo = write_tree(self, {
+            **root("TranscendentalSyntax.Cycles.Loop", "TranscendentalSyntax.Cycles.Words",
+                   "TranscendentalSyntax.Width.Scanner.Scanner"),
+            # Not permitted, with a comment between the keyword and the module.
+            "TranscendentalSyntax/Cycles/Loop.lean":
+                "import TranscendentalSyntax.Execution.Execution\n"
+                "import/- separator -/TranscendentalSyntax.Width.Scanner.Scanner\n",
+            # Permitted, with a comment in the same place.
+            "TranscendentalSyntax/Cycles/Words.lean":
+                "import /- a comment -/ TranscendentalSyntax.Execution.Execution\n",
+            "TranscendentalSyntax/Execution/Execution.lean": "",
+            "TranscendentalSyntax/Width/Scanner/Scanner.lean": "",
+        })
+        self.assertEqual(check(repo), [
+            "TranscendentalSyntax/Cycles/Loop.lean:2: imports "
+            "TranscendentalSyntax.Width.Scanner.Scanner, but Cycles/ does not reach "
+            "Width/Scanner/",
+        ])
+
     def test_the_graph_is_closed_and_acyclic(self):
         for folder, targets in FOLDERS.items():
             for target in targets:
@@ -163,6 +199,63 @@ class CheckTest(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(main(["x", str(good / "missing")]), 2)
 
+
+
+class LeanImportsTest(unittest.TestCase):
+    """`--lean-imports FILE`: the imports that Lean read, from `CheckImports.lean --imports FILE`."""
+
+    def tree(self):
+        return write_tree(self, {
+            **root("TranscendentalSyntax.Cycles.Loop"),
+            "TranscendentalSyntax/Cycles/Loop.lean":
+                "import TranscendentalSyntax.Execution.Execution\n",
+            "TranscendentalSyntax/Execution/Execution.lean": "",
+        })
+
+    def lean(self, loop):
+        """Lean's reading, with its implicit `Init`, and the imports `loop` for `Cycles/Loop`."""
+        return {
+            "TranscendentalSyntax": ["Init", "TranscendentalSyntax.Cycles.Loop"],
+            "TranscendentalSyntax.Cycles.Loop": ["Init", *loop],
+            "TranscendentalSyntax.Execution.Execution": ["Init"],
+        }
+
+    def test_agreement(self):
+        lean = self.lean(["TranscendentalSyntax.Execution.Execution"])
+        self.assertEqual(check(self.tree(), lean_imports=lean), [])
+
+    def test_disagreement(self):
+        # Lean reads an import that this check's reading of the header does not show: it is
+        # reported, and the graph is checked with Lean's imports.
+        lean = self.lean(["TranscendentalSyntax.Execution.Execution",
+                          "TranscendentalSyntax.Width.Chains.Path"])
+        self.assertEqual(check(self.tree(), lean_imports=lean), [
+            "TranscendentalSyntax/Cycles/Loop.lean: imports TranscendentalSyntax.Execution."
+            "Execution, TranscendentalSyntax.Width.Chains.Path of the project as Lean reads it, "
+            "but TranscendentalSyntax.Execution.Execution as this check reads it",
+            "TranscendentalSyntax/Cycles/Loop.lean: imports TranscendentalSyntax.Width.Chains.Path, "
+            "but Cycles/ does not reach Width/Chains/",
+        ])
+
+    def test_file_and_main(self):
+        repo = self.tree()
+        good = repo / "good.tsv"
+        good.write_text("TranscendentalSyntax\tInit\tTranscendentalSyntax.Cycles.Loop\n"
+                        "TranscendentalSyntax.Cycles.Loop\tInit\t"
+                        "TranscendentalSyntax.Execution.Execution\n"
+                        "TranscendentalSyntax.Execution.Execution\tInit\n", encoding="utf-8")
+        bad = repo / "bad.tsv"
+        bad.write_text("TranscendentalSyntax.Cycles.Loop\tTranscendentalSyntax.Width.Chains.Path\n",
+                       encoding="utf-8")
+        self.assertEqual(read_lean_imports(good)["TranscendentalSyntax.Execution.Execution"],
+                         ["Init"])
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["x", "--lean-imports", str(good), str(repo)]), 0)
+            self.assertEqual(main(["x", "--lean-imports", str(bad), str(repo)]), 1)
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(main(["x", "--lean-imports", str(repo / "missing.tsv"), str(repo)]),
+                             2)
+            self.assertEqual(main(["x", "--lean-imports"]), 2)
 
 
 class OtherLibraryTest(unittest.TestCase):
