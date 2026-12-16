@@ -8,7 +8,7 @@ The move changes file paths and import lines only. Declaration names, namespaces
 - the declaration comparison also compares the defining values of definitions and instances (Section 7);
 - the namespaces stay apart until the two types of interactions are one (Section 3).
 
-The small code moves of Section 6 are #684, open, with the comparison of Section 7: the declarations of both libraries agree before and after.
+The small code moves of Section 6 are #684, open, with the comparison of Section 7: the declarations of both libraries agree before and after. The package's rename is #685, open, stacked on #684, and its declarations agree too.
 
 The full table of 315 modules is in [`placement-table.md`](placement-table.md).
 
@@ -25,7 +25,7 @@ The owner decided on 2026-12-16:
 | Folder | Holds | Change |
 | --- | --- | --- |
 | `TranscendentalSyntax/`, `TranscendentalSyntax.lean`, `lakefile.toml` | the core package | folders inside move (Section 4) |
-| second package folder, today `contraction/` | the second package | renamed (Section 3); folders inside move |
+| second package folder, today `contraction/` | the second package | renamed (Section 3; #685); folders inside move |
 | `tex/` | the four papers, Paper I's two companion documents, the ledger tool | added by its own pull request |
 | `docs/` | the theory map, the vocabulary, the results map, the source audits | paths updated |
 | `research/` | research records | unchanged |
@@ -45,7 +45,7 @@ The owner decided on 2026-12-16:
 | `CompositionalInteraction` | The subject of the series. | It suggests that the core is not about compositional interaction, and it is. |
 | `Interaction` | Short; the subject. | "Interaction" is a core word with its own meaning (a set of linked instances) and a core folder, `Interactions/`. |
 
-Decided (2026-12-16): Lake package `transcendental-syntax-mathlib`, in the folder `transcendental-syntax-mathlib/`, with module root `TranscendentalSyntaxMathlib`. The namespaces stay as they are for now (below).
+Decided (2026-12-16): Lake package `transcendental-syntax-mathlib`, in the folder `transcendental-syntax-mathlib/`, with module root `TranscendentalSyntaxMathlib`. The namespaces stay as they are for now (below). The rename is #685, open, stacked on #684.
 
 **Namespaces, later.** Both packages could share one namespace, `TranscendentalSyntax`, with sub-namespaces named by meaning. Then `open TranscendentalSyntax` reaches both, and no mathematical name carries a package name. This changes every declaration's full name in the second package, so it belongs to the renaming step.
 
@@ -343,7 +343,7 @@ The graph check lands in the same pull request as each relocation. A rule is nev
 1. **The papers onto main** (#683). Merged.
 2. **#673, then #674** (Section 8). Both merged, each after taking main in and passing CI again.
 3. **The small code moves** of Section 6, in one pull request with no statement changed. The declaration comparison of Section 7 confirms it. Open as #684: the 8551 declarations of the two libraries agree.
-4. **The second package's name** (Section 3): folder, Lake package and module root. Only paths and import lines change.
+4. **The second package's name** (Section 3): folder, Lake package and module root. Only paths and import lines change. Open as #685, stacked on #684: the 8551 declarations agree, with the same names.
 5. **The core's relocation**, by the table. It also updates:
    - the root file;
    - the check and its tests (Section 7);
