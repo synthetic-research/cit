@@ -21,7 +21,17 @@ The table in [`docs/reconstruction.md`, §3](docs/reconstruction.md#3-vocabulary
 
 ## Layout
 
-The library is the root `TranscendentalSyntax.lean` and the folders below ([`docs/reconstruction.md`, §7](docs/reconstruction.md#7-the-final-layout)):
+The repository holds two Lake packages, the papers and their documents:
+
+```
+transcendental-syntax/           the core package: the library TranscendentalSyntax, with no dependencies
+transcendental-syntax-mathlib/   the second package: the library TranscendentalSyntaxMathlib, on Mathlib and the core
+tex/                             the four papers of the series, their ledgers and their checks
+docs/                            the theory map, the vocabulary, the results map and the readings of the sources
+research/                        research records
+```
+
+The core library is `transcendental-syntax/TranscendentalSyntax.lean` and the folders below, inside `transcendental-syntax/` ([`docs/reconstruction.md`, §7](docs/reconstruction.md#7-the-final-layout)):
 
 ```
 TranscendentalSyntax/
@@ -75,23 +85,24 @@ The readings of the sources in [`docs/`](docs/README.md) link to the archive for
 
 ## Build and check
 
-Install [Lean 4](https://lean-lang.org/) with elan, which selects the toolchain pinned in `lean-toolchain` (Lean v4.37.0). Then, from the repository root, build the library:
+Install [Lean 4](https://lean-lang.org/) with elan, which selects the toolchain pinned in `transcendental-syntax/lean-toolchain` (Lean v4.37.0). Then build the core library from its folder:
 
 ```sh
+cd transcendental-syntax
 lake build --wfail
 ```
 
-With `--wfail`, any warning fails the build, including those of Lean's default linters and of its extra linter set (`linter.extra` in `lakefile.toml`). CI runs the same build on every push and pull request, and these checks:
+With `--wfail`, any warning fails the build, including those of Lean's default linters and of its extra linter set (`linter.extra` in `transcendental-syntax/lakefile.toml`). CI runs the same build on every push and pull request, and these checks, here run from `transcendental-syntax/`:
 
 ```sh
 # Every module is in a listed folder, imports only along the permitted edges, and is reachable from the root.
-python3 .github/scripts/test_check_import_boundary.py
-python3 .github/scripts/check_import_boundary.py
+python3 ../.github/scripts/test_check_import_boundary.py
+python3 ../.github/scripts/check_import_boundary.py
 # After the build: every project import is used, and the boundaries hold for the imports as Lean read them.
-lake env lean --run .github/scripts/CheckImports.lean --imports lean-imports.tsv
-python3 .github/scripts/check_import_boundary.py --lean-imports lean-imports.tsv
+lake env lean --run ../.github/scripts/CheckImports.lean --imports lean-imports.tsv
+python3 ../.github/scripts/check_import_boundary.py --lean-imports lean-imports.tsv
 # After the build: every declaration depends only on propext, Classical.choice and Quot.sound.
-lake env lean --run .github/scripts/CheckAxioms.lean
+lake env lean --run ../.github/scripts/CheckAxioms.lean
 ```
 
 The axiom audit finds the modules in the source tree, so it also audits a module that the root does not import, and it fails on `sorry`, `native_decide` or any other axiom. CI also tests the audit: it plants a `sorry`, a `native_decide`, an axiom, a use of it and a use of that use in a new module, and requires the audit to report each of them. The boundary check reads each header itself, so that it can run before the build; after the build, it compares its reading with the imports that Lean read and checks the graph with Lean's, so no spelling of an import passes unchecked. An import needed for a reason the import check cannot see, such as notation, can be kept by ending its line with `-- import-check: keep`.

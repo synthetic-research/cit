@@ -1,6 +1,6 @@
 # Placement table
 
-Every Lean module and its proposed place, generated from the inventory of 2026-12-16 (main at 603d9447 plus #677 to #680 and #674), updated for the small code moves of #684. Paths are relative to the library root: `TranscendentalSyntax/` for the core, and the second package's root, today `contraction/Contraction/` (`transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/` after #685). "#674" marks a module that only that pull request adds. Settings: [L] lists and substitution, [C] contraction systems, [X] models of the rules of execution, [F] the setting of #680's types, none for general mathematics. The plan is in `placement-plan.md`.
+Every Lean module and its proposed place, generated from the inventory of 2026-12-16 (main at 603d9447 plus #677 to #680 and #674), updated for the small code moves of #684. Paths are relative to the library root: `TranscendentalSyntax/` for the core (in `transcendental-syntax/` since 2026-12-16), and the second package's root, today `contraction/Contraction/` (`transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/` after #685). "#674" marks a module that only that pull request adds. Settings: [L] lists and substitution, [C] contraction systems, [X] models of the rules of execution, [F] the setting of #680's types, none for general mathematics. The plan is in `placement-plan.md`.
 
 ## Core library (TranscendentalSyntax)
 

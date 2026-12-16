@@ -55,9 +55,9 @@ versions agree when their statements and defining values agree up to the irrelev
 
 The modules are found as in `CheckAxioms.lean`: the root `L.lean` of the library `L` and every
 `.lean` file under `L/`, in the directory given by `--directory` (by default the current one).
-Run from the repository root after `lake build`:
+Run from the core's directory `transcendental-syntax/` after `lake build`:
 
-    lake env lean --run .github/scripts/ListDeclarations.lean --output core.tsv
+    lake env lean --run ../.github/scripts/ListDeclarations.lean --output core.tsv
 
 and, for the package `transcendental-syntax-mathlib/` (library `TranscendentalSyntaxMathlib`),
 from its directory after its build:
