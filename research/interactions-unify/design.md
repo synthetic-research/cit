@@ -217,3 +217,38 @@ New:
 - the core's `Interaction.Iso` placed exactly: a category that is not a groupoid (witness), whose
   quotient by agreement on the instances is the groupoid of `InstanceIso`, with restriction
   functorial.
+
+## 6. After the proofs: final names and two departures
+
+Everything in Section 4 is proved under the names given there, with these final names for the
+items whose names were provisional:
+
+- 12: `InstanceIso.groupoid` and `Interaction.Iso.groupoid`.
+- 13: the core's side is `SequenceInteraction P A`, an abbreviation for
+  `ObjectProperty.FullSubcategory (LinksMatch P.clause (· ∈ A))`.
+- 14: `ofSequenceFunctor_full`, `ofSequenceFunctor_faithful`, `ofSequenceFunctor_essSurj`,
+  `ofSequenceFunctor_isEquivalence`.
+- 15: `sequenceUnitIso`, `sequenceCounitIso`, `sequenceEquivalence`, with
+  `sequenceEquivalence_functor`, `sequenceEquivalence_inverse` and `sequenceEquivalence_counitIso`
+  (all `rfl`). Mathlib's `Equivalence.mk` keeps the counit and adjusts the unit
+  (`adjointifyη`), so the unit of `sequenceEquivalence` is the adjusted `sequenceUnitIso`.
+- 16: `accepted_iff_ofSequenceFunctor`, `residual_ofSequenceFunctor`, `degree_ofSequenceFunctor`,
+  `weight_ofSequenceFunctor`, `autCard_ofSequenceFunctor`.
+- 17: `acceptedOn`, `sequenceAcceptedOn`, `acceptedOn_isClosedUnderIsomorphisms`,
+  `acceptedOn_inverseImage`, `acceptedEquivalence`.
+- Helpers: `isoCongr_refl`, `isoCongr_trans`, `trans_isoCongr`, `isoCongr_trans_symm`,
+  `isoEquivToSequence_apply`, `ofSequenceFunctor_map_toSequenceFunctor_map`, `sequenceUnit`,
+  `isoOfInstanceIso_sequenceUnit`, `autMulEquiv_apply`, `quotientEquiv_mk`.
+
+Departures:
+
+1. **The core's side is a groupoid by `IsGroupoid`, not by a `Groupoid` instance.** Mathlib gives a
+   full subcategory of a groupoid only a `Category` instance. A second `Groupoid` instance would
+   be a second route to its category structure, so the module proves
+   `SequenceInteraction.isGroupoid : IsGroupoid (SequenceInteraction P A)` instead, by
+   `isGroupoid_of_reflects_iso` on the inclusion. The package's side and all of the core's
+   interactions have `Groupoid` instances as planned.
+2. **The unit is built from an isomorphism on the instances.** `sequenceUnit X` is an
+   `InstanceIso X.obj (toSequence (ofSequence X.obj X.property))`, and the unit's component at `X`
+   is the isomorphism of the full subcategory that it gives (`ObjectProperty.isoMk`). Naturality
+   is checked after applying the faithful functor, as planned.
