@@ -23,6 +23,12 @@ is needed, read as the configuration `[nil]`.
 `Weights.powFocus`; `Weights.finiteAtE` and `Weights.multiples` are Paper III's `G` and `M`, and
 `Weights.IsBounded` is Definition 3.11.
 
+**Two numbers.** None of this needs the literals or the execution of the series: the five foci,
+`F_pow`, `G` and `M` read only two numbers of a scalar `s`, the weight `s([ ])` and the total weight
+of the other configurations (`Weights.readings`, an additive map to `[0, ∞]²`,
+`Weights.readingsHom`; `Weights.foci_iff_readings`). `F_+` reads more: with a third configuration it
+tells `[nil]` from another scalar with the same two readings (`Weights.plusFocus_reads_more`).
+
 **Proposition 3.12.**
 * (1) `s_∞` (`⊤`) absorbs every scalar (`Weights.top_add`), so a focus that is not absorbing
   rejects it and satisfies (U0) (`Weights.rejects_top_of_not_isAbsorbing`).
@@ -414,6 +420,101 @@ theorem rejects_zero (e nil : W) :
   · have h' := congrFun h e
     rw [Pi.zero_apply, Pi.single_eq_same] at h'
     exact pow_ne_zero n (two_ne_zero : (2 : ℝ≥0∞) ≠ 0) h'.symm
+
+/-! ### The five foci read two numbers -/
+
+/-- The *two readings* of a scalar `s`: the weight `s([ ])` of `[ ]`, and the total weight of the
+other configurations without literals. -/
+noncomputable def readings (e : W) (s : W → ℝ≥0∞) : ℝ≥0∞ × ℝ≥0∞ :=
+  (s e, ∑' E, if E = e then 0 else s E)
+
+theorem aug_eq_readings (e : W) (s : W → ℝ≥0∞) : aug s = (readings e s).1 + (readings e s).2 := by
+  classical
+  unfold aug readings
+  convert tsum_eq_add_tsum_ite (f := s) e using 3
+  funext E
+  congr
+
+theorem readings_add (e : W) (s t : W → ℝ≥0∞) : readings e (s + t) = readings e s + readings e t := by
+  refine Prod.ext rfl ?_
+  change (∑' E, if E = e then 0 else (s E + t E)) =
+    (∑' E, if E = e then 0 else s E) + ∑' E, if E = e then 0 else t E
+  rw [← tsum_add]
+  congr 1
+  funext E
+  split_ifs <;> simp
+
+/-- The two readings form an additive map from the scalars to `[0, ∞]²`. -/
+noncomputable def readingsHom (e : W) : (W → ℝ≥0∞) →+ ℝ≥0∞ × ℝ≥0∞ where
+  toFun := readings e
+  map_zero' := by
+    refine Prod.ext rfl ?_
+    change (∑' E, if E = e then (0 : ℝ≥0∞) else 0) = 0
+    simp
+  map_add' := readings_add e
+
+theorem readings_snd_eq_zero_iff {e : W} {s : W → ℝ≥0∞} :
+    (readings e s).2 = 0 ↔ ∀ E, E ≠ e → s E = 0 := by
+  change (∑' E, if E = e then 0 else s E) = 0 ↔ _
+  rw [tsum_eq_zero_iff]
+  refine ⟨fun h E hE => by simpa [hE] using h E, fun h E => ?_⟩
+  split_ifs with hE
+  · rfl
+  · exact h E hE
+
+theorem eq_single_iff {e : W} {s : W → ℝ≥0∞} {c : ℝ≥0∞} :
+    s = Pi.single e c ↔ readings e s = (c, 0) := by
+  constructor
+  · rintro rfl
+    refine Prod.ext ?_ (readings_snd_eq_zero_iff.2 fun E hE => by rw [Pi.single_eq_of_ne hE])
+    change (Pi.single e c : W → ℝ≥0∞) e = c
+    rw [Pi.single_eq_same]
+  · intro h
+    rw [eq_single_of_forall_ne (readings_snd_eq_zero_iff.1 (congrArg Prod.snd h))]
+    rw [show s e = c from congrArg Prod.fst h]
+
+/-- **The five foci read two numbers** (Definition 3.2, LOG-015): each of the five foci, `F_pow`,
+`G` and `M` is a predicate on the two readings `readings e s = (a, b)` of a scalar: `F_fin` is
+`a + b < ∞`, `F_1` is `a + b = 1`, `F_e` is `(a, b) = (1, 0)`, `F_GoI` is `0 < a < ∞`, `F_set`
+is `0 < a` and `b = 0`, `F_pow` is `a = 2^n` and `b = 0`, `G` is `a < ∞` and `M` is `b = 0`. -/
+theorem foci_iff_readings (e : W) (s : W → ℝ≥0∞) :
+    (finFocus s ↔ (readings e s).1 + (readings e s).2 < ∞) ∧
+      (oneFocus s ↔ (readings e s).1 + (readings e s).2 = 1) ∧
+      (eFocus e s ↔ readings e s = (1, 0)) ∧
+      (goiFocus e s ↔ 0 < (readings e s).1 ∧ (readings e s).1 < ∞) ∧
+      (setFocus e s ↔ 0 < (readings e s).1 ∧ (readings e s).2 = 0) ∧
+      (powFocus e s ↔ (∃ n : ℕ, (readings e s).1 = 2 ^ n) ∧ (readings e s).2 = 0) ∧
+      (s ∈ finiteAtE e ↔ (readings e s).1 < ∞) ∧
+      (s ∈ multiples e ↔ (readings e s).2 = 0) := by
+  have hsingle : ∀ c, s = Pi.single e c ↔ (readings e s).1 = c ∧ (readings e s).2 = 0 := fun c => by
+    rw [eq_single_iff, Prod.ext_iff]
+  refine ⟨by rw [← aug_eq_readings]; rfl, by rw [← aug_eq_readings]; rfl, eq_single_iff, Iff.rfl,
+    ⟨fun ⟨c, hc, h⟩ => ?_, fun ⟨h1, h2⟩ => ⟨s e, h1, (hsingle _).2 ⟨rfl, h2⟩⟩⟩,
+    ⟨fun ⟨n, h⟩ => ⟨⟨n, ((hsingle _).1 h).1⟩, ((hsingle _).1 h).2⟩,
+      fun ⟨⟨n, h1⟩, h2⟩ => ⟨n, (hsingle _).2 ⟨h1, h2⟩⟩⟩, Iff.rfl,
+    ⟨fun ⟨c, h⟩ => ((hsingle c).1 h).2, fun h => ⟨s e, (hsingle _).2 ⟨rfl, h⟩⟩⟩⟩
+  obtain ⟨h1, h2⟩ := (hsingle c).1 h
+  exact ⟨h1 ▸ hc, h2⟩
+
+/-- `F_+` does not read two numbers: with a third configuration `nil'`, the scalars `[nil]` and
+`[nil']` have the same readings `(0, 1)`, and `F_+` accepts the first and rejects the second. -/
+theorem plusFocus_reads_more {e nil nil' : W} (hne : nil ≠ e) (hne' : nil' ≠ e)
+    (hnil : nil' ≠ nil) :
+    readings e (Pi.single nil 1) = readings e (Pi.single nil' 1) ∧ plusFocus e nil (Pi.single nil 1) ∧
+      ¬ plusFocus e nil (Pi.single nil' 1) := by
+  have hs : ∀ x : W, x ≠ e → readings e (Pi.single x 1) = (0, 1) := fun x hx => by
+    refine Prod.ext (by change (Pi.single x 1 : W → ℝ≥0∞) e = 0; rw [Pi.single_eq_of_ne hx.symm]) ?_
+    change (∑' E, if E = e then 0 else (Pi.single x 1 : W → ℝ≥0∞) E) = 1
+    rw [tsum_eq_single x fun E hE => by split_ifs <;> simp [hE]]
+    simp [hx]
+  refine ⟨by rw [hs nil hne, hs nil' hne'], Or.inr rfl, ?_⟩
+  rintro (⟨n, -, h⟩ | h)
+  · have h' := congrFun h nil'
+    rw [Pi.single_eq_same, Pi.single_eq_of_ne hne'] at h'
+    exact one_ne_zero h'
+  · have h' := congrFun h nil'
+    rw [Pi.single_eq_same, Pi.single_eq_of_ne hnil] at h'
+    exact one_ne_zero h'
 
 end Weights
 
