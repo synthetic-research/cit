@@ -8,7 +8,7 @@ The move changes file paths and import lines only. Declaration names, namespaces
 - the declaration comparison also compares the defining values of definitions and instances (Section 7);
 - the namespaces stay apart until the two types of interactions are one (Section 3).
 
-The small code moves of Section 6 are #684, open, with the comparison of Section 7: the declarations of both libraries agree before and after. The package's rename is #685, open, stacked on #684, and its declarations agree too. The core's relocation is #686, open, stacked on #685: the declarations agree, and the check of Section 7 enforces the core's graph. The second package's relocation is #687, open, stacked on #686: the declarations agree, and the check enforces the package's graph too.
+The small code moves, the package's rename and both relocations are merged (Section 10). Before each merge, the declarations of both libraries agreed before and after it, by the comparison of Section 7. On main, the check of Section 7 enforces the graphs of both libraries.
 
 The full table of 315 modules is in [`placement-table.md`](placement-table.md).
 
@@ -45,7 +45,7 @@ The owner decided on 2026-12-16:
 | `CompositionalInteraction` | The subject of the series. | It suggests that the core is not about compositional interaction, and it is. |
 | `Interaction` | Short; the subject. | "Interaction" is a core word with its own meaning (a set of linked instances) and a core folder, `Interactions/`. |
 
-Decided (2026-12-16): Lake package `transcendental-syntax-mathlib`, in the folder `transcendental-syntax-mathlib/`, with module root `TranscendentalSyntaxMathlib`. The namespaces stay as they are for now (below). The rename is #685, open, stacked on #684.
+Decided (2026-12-16): Lake package `transcendental-syntax-mathlib`, in the folder `transcendental-syntax-mathlib/`, with module root `TranscendentalSyntaxMathlib`. The namespaces stay as they are for now (below). The rename is merged, as #685.
 
 **Namespaces, later.** Both packages could share one namespace, `TranscendentalSyntax`, with sub-namespaces named by meaning. Then `open TranscendentalSyntax` reaches both, and no mathematical name carries a package name. This changes every declaration's full name in the second package, so it belongs to the renaming step.
 
@@ -342,8 +342,8 @@ The graph check lands in the same pull request as each relocation. A rule is nev
 
 1. **The papers onto main** (#683). Merged.
 2. **#673, then #674** (Section 8). Both merged, each after taking main in and passing CI again.
-3. **The small code moves** of Section 6, in one pull request with no statement changed. The declaration comparison of Section 7 confirms it. Open as #684: the 8551 declarations of the two libraries agree.
-4. **The second package's name** (Section 3): folder, Lake package and module root. Only paths and import lines change. Open as #685, stacked on #684: the 8551 declarations agree, with the same names.
+3. **The small code moves** of Section 6, in one pull request with no statement changed. The declaration comparison of Section 7 confirms it. Merged as #684 (0f97b863): the 8551 declarations of the two libraries agree.
+4. **The second package's name** (Section 3): folder, Lake package and module root. Only paths and import lines change. Merged as #685 (2eaa7e01): the 8551 declarations agree, with the same names.
 5. **The core's relocation**, by the table. It also updates:
    - the root file;
    - the check and its tests (Section 7);
@@ -351,8 +351,8 @@ The graph check lands in the same pull request as each relocation. A rule is nev
    - the four ledgers, rebuilt;
    - Paper I's Lean links, regenerated with their pin moved.
 
-   Open as #686, stacked on #685: the 8551 declarations agree. It departs from this step in one point, which it records: Paper I's Lean links stay pinned at 8438f77d, since no section of Paper I calls `\lean`, the table's only user, so the table changes nothing in the PDF.
-6. **The second package's relocation**, in the same way. Open as #687, stacked on #686: the 8551 declarations agree, also from main to #687 across the four pull requests. Paper I's Lean links stay pinned, as in #686.
+   Merged as #686 (e7b834bb): the 8551 declarations agree. It departs from this step in one point, which it records: Paper I's Lean links stay pinned at 8438f77d, since no section of Paper I calls `\lean`, the table's only user, so the table changes nothing in the PDF.
+6. **The second package's relocation**, in the same way. Merged as #687 (31bca60c): the 8551 declarations agree, also from main at 3c19cbaf to #687 across the four pull requests. Paper I's Lean links stay pinned, as in #686.
 7. **Later, each reviewed on its own:** step 4, the restructuring of the mathematics, then step 5, the names and namespaces (Section 9).
 
 Each relocation is one pull request. It is built and checked in full before review, and nothing else changes in it.

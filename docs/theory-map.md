@@ -948,7 +948,7 @@ The F7 rows are by hand, checked. An idempotent monoid is cancellative up to abs
 - **Counter programmes and the charged edge model,** a series of edges over K(x) (I5).
 - **Projects** (II Section 7).
 - **The periodic graph X × ℤ^d** [hand].
-- **Located linear programmes** (core `Composition/Locations`), which satisfy the plain staging conditions.
+- **Located linear programmes** (core `Staging/Locations`), which satisfy the plain staging conditions.
 - **ES2022's system** (`Sources/`), which models the sources.
 
 ## 6. Result families and roles
@@ -970,7 +970,7 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | weighted cardinality and the correspondence (II Section 4, I Lemma 5.16, I Thm 6.9) | bridge | core | keep | — | keep |
 | the polynomial functor (I Section 5) | representation | core, possibly principal (F4) | the square with series is proved by hand (F4, checked); whether that makes the family principal is for the owner | missing | keep; add the square |
 | programmes with groups (I Sections 3–4; #659) | foundation | core | keep; F4: at 1 they form a bicategory, whose category of 1-cells up to equivalence is compact closed and maps fully onto Prog | #659: extract and replace; it is the only Lean model of programmes with groups; F4 gives the target | — |
-| plain staging (I Section 7; core `Composition/`) | the limits of plain representations | supporting | the positive theorems become instances; the conditions, mechanisms and witnesses stay | supporting | compress to the conditions and witnesses |
+| plain staging (I Section 7; core `Staging/`) | the limits of plain representations | supporting | the positive theorems become instances; the conditions, mechanisms and witnesses stay | supporting | compress to the conditions and witnesses |
 | the rules and Prog (III Section 2; #678, #679) | structural law | principal | keep; F5: every system in the papers' form gives a model, with the wires law exactly when it has a unit series | #678: core, with an instance at 1 from #679; a model instance can follow F5's theorems | keep |
 | the flow (II Section 4.4) | special case of staging, plus the flow equation | supporting | derive from staging | — | keep as a corollary |
 | regimes, exact conditions and freezing (II Sections 5.4–5.6) | where the operators are conditional expectations | supporting | keep | #677 | keep |
@@ -1004,8 +1004,8 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | the unifier's fuel branch (7 modules) | infrastructure | retire to the archive tag |
 | interactions | foundation | core, with isomorphisms as bijections of Fin (Q17) |
 | execution and completions | foundation | core; completions as obligation sets, with "no requirement" as a selection (I14) |
-| labelled execution (`Composition/Hiding`) | foundation | core; rename (Section 7) |
-| tests (`Testing/`) | models of the sources | supporting; trefoil is fidelity to the sources |
+| labelled execution (`Execution/Labelled/`, with its staging in `Staging/Labelled/`) | foundation | core; rename (Section 7) |
+| tests (`Sources/Tests/`) | models of the sources | supporting; trefoil is fidelity to the sources |
 | the package's algebra | structural laws on values | core |
 | the translation bridge between the two interaction types | infrastructure | retire once there is one type |
 | `Quantitative*` | mixed | split: what Paper IV cites becomes supporting theory in a focus layer; tomography, log series and the duplicate fibre sum are research record |
