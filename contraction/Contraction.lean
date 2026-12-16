@@ -45,3 +45,6 @@ import Contraction.QuantitativeZeta.Focus
 import Contraction.QuantitativeZeta.ScannerTransport
 import Contraction.QuantitativeZeta.ScannerObservation
 import Contraction.Algebra.MultiplicityOperators
+import Contraction.Algebra.ContractionSystem
+import Contraction.Algebra.SelectedContractions
+import Contraction.Algebra.Classes
