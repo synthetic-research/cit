@@ -4,8 +4,9 @@ Usage: python3 -I mklinks.py LIBROOT OUT TEXFILE...
 
 LIBROOT is the root of the repository. It contains the core library,
 TranscendentalSyntax/, whose names the paper writes without the prefix
-TranscendentalSyntax., and the package contraction/Contraction/, whose names
-the paper writes with the prefix Contraction. Every .lean file in both
+TranscendentalSyntax., and the package transcendental-syntax-mathlib/
+TranscendentalSyntaxMathlib/, whose names the paper writes with the prefix
+Contraction. Every .lean file in both
 folders, subfolders included, is read. Paths are written relative to
 LIBROOT, the form that \leanurl expects.
 
@@ -15,7 +16,8 @@ and any cited name that the two folders both declare (the core one is kept).
 import os, re, sys
 
 lib, out, files = sys.argv[1], sys.argv[2], sys.argv[3:]
-TREES = [os.path.join('TranscendentalSyntax'), os.path.join('contraction', 'Contraction')]
+TREES = [os.path.join('TranscendentalSyntax'),
+         os.path.join('transcendental-syntax-mathlib', 'TranscendentalSyntaxMathlib')]
 PREFIX = 'TranscendentalSyntax.'
 decl_re = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)?'
                      r'(?:private\s+|protected\s+|noncomputable\s+|partial\s+|nonrec\s+|unsafe\s+)*'

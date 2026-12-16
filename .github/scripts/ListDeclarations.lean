@@ -48,9 +48,9 @@ Run from the repository root after `lake build`:
 
     lake env lean --run .github/scripts/ListDeclarations.lean --output core.tsv
 
-and, for the package `contraction/` (library `Contraction`), from its directory after its build:
+and, for the package `transcendental-syntax-mathlib/` (library `Contraction`), from its directory after its build:
 
-    lake env lean --run ../.github/scripts/ListDeclarations.lean --library Contraction \
+    lake env lean --run ../.github/scripts/ListDeclarations.lean --library TranscendentalSyntaxMathlib \
       --output contraction.tsv
 
 Each line of the output is a name, a field and its value, separated by tabs, sorted.
