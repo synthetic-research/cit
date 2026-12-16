@@ -64,3 +64,12 @@ import Contraction.Logic.AtOne.Parts
 import Contraction.Logic.AtOne.Relabelling
 import Contraction.Logic.AtOne.Scalars
 import Contraction.Logic.AtOne.Identity
+import Contraction.Logic.Polars
+import Contraction.Logic.Scalars
+import Contraction.Logic.Types
+import Contraction.Logic.Intervals
+import Contraction.Logic.Closing
+import Contraction.Logic.Tensor
+import Contraction.Logic.Duals
+import Contraction.Logic.Currying
+import Contraction.Logic.Par
