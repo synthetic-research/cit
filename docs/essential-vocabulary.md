@@ -869,7 +869,12 @@ The note proposes. It renames nothing in the papers or in the Lean library. Thes
    - The four questions justify a word for Paper IV's notion. They do not justify the word "flow" (the review's point, which I accept).
    - Paper II's contraction flow is a flow in the standard sense (II Thm 4.12(1)). As syntax, Paper IV's flows are binary Horn clauses, and they are not exactly the flows of the literature (Section 4.2).
    - **Recommendation, changed:** keep "flow" for Paper II, in its standard sense. Call Paper IV's notion a **binary clause**, defined where it is introduced: a clause of one negative literal, one positive literal and no term. "Binary" alone would say only that there are two entries, so the convention is stated. "Balanced binary clause" and "binary clause on a" follow. The theory map's principle 5 uses established vocabulary where the identity holds exactly, and here it holds for both.
-   - **"Composite" for the principal product** (a candidate from the second review): it reads well, but "composite" already names the composite of maps (entry 25). The two agree, by execution on the middle symbol, for a chain whose consecutive symbols differ [hand]. Paper IV's binary clauses on one symbol are maps only through copies of symbols, so the identification needs a check before the word is used.
+   - **"Composite" for the principal product** (a candidate from the second review) is an exact identification [hand, from IV Prop 2.8].
+     - Give each place of a chain E₁⋯E_n its own fresh symbol b_1, …, b_{n+1}, so that the j-th binary clause becomes a map {b_j⁺} → {b_{j+1}⁺}.
+     - Executing on b_2, …, b_n, an accepted interaction is a path or a cycle (IV Prop 2.8). No cycle closes, since each link goes from the j-th clause to the (j+1)-th, and the only path is the whole chain.
+     - So the composite of the separated clauses is their principal product, one clause of weight 1, or 0 when the equations have no unifier. Renaming b_1 and b_{n+1} back gives Paper IV's principal product.
+     - Executing directly on a repeated symbol is a different operation: on one symbol it accepts only cycles, so no open chain survives.
+     - "The composite of a chain" can therefore replace "principal product".
    - **Candidates compared:**
      - "binary clause": two literals, as in the binary Horn clauses that IV Section 9 cites. It qualifies a core word and introduces no new one.
      - "flow" for IV: not the literature's notion exactly, and it would take the standard word from Paper II.
@@ -893,6 +898,9 @@ The note proposes. It renames nothing in the papers or in the Lean library. Thes
 5. **"Configuration".** It stays provisional. Two ways to do without a dedicated word are to be tested on Section 4.1 and on the restatements that use it:
    - "an element of 𝕂[S]";
    - "a 𝕂-structure on S", the word of the theory of species. The theory map already takes Paper II's species form as the reference for positions (its identity I28), and Paper II cites the species of Joyal and of Bergeron, Labelle and Leroux.
+   - **The classes need a word too.** Paper II's configuration algebra Λ(𝕂) has as basis the isomorphism classes [C] of the configurations (Paper II, Section 3, after Def 3.1).
+     - In core words they are the classes of structures, as entry 10 has classes of lists, and Λ(𝕂) is the algebra of these classes.
+     - "Configuration algebra", Paper II's name for Λ(𝕂), would go with the word.
 6. **The core itself.**
    - Should these thirty words, with the added words of Section 4, become the vocabulary for future writing, provisionally?
    - Renaming in the papers and in Lean would follow only on the owner's word, as a separate step.
