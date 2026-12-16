@@ -105,3 +105,7 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Execution
 import TranscendentalSyntaxMathlib.Lists.Translation.Groupoids
 import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
+import TranscendentalSyntaxMathlib.Analysis.PrimitiveWords
+import TranscendentalSyntaxMathlib.Analysis.ForcedLogarithm
+import TranscendentalSyntaxMathlib.Analysis.ForcedDeterminant
+import TranscendentalSyntaxMathlib.Analysis.SignedMeasurements
