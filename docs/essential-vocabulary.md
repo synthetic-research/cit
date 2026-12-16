@@ -1,6 +1,6 @@
 # Essential vocabulary
 
-**Status: a proposal for the owner, 2026-12-16, revised the same day after an external review (Section 8). Nothing in the papers or in the Lean library has been renamed.**
+**Status: a proposal for the owner, 2026-12-16, revised the same day after two external reviews (Section 8). Nothing in the papers or in the Lean library has been renamed.**
 
 **What this note does.** On 2026-12-16 the owner said "go" to the following method:
 - a core of about thirty words, each defined from lists and substitution;
@@ -758,12 +758,12 @@ Each added word answers the four questions of Section 1.
     - Flows compose by contraction along chains (IV Prop 2.8, IV Thm 3.1).
     - The number of variables of balanced flows is the resource of Paper IV: Sections 2 and 3, and the complexity tables of Section 6.
   - **Combination: yes.** 11 of Paper IV's 12 restatements use "flow", often several times. Spelling it out adds about ten words each time, and "balanced" about twenty.
-  - **Recognition: yes, under another name.** A flow [c⁻(t), d⁺(t′)] is exactly the binary Horn clause d(t′) ← c(t) of logic programming, with unary predicates. IV Section 9 compares its rules with single binary Horn clauses.
+  - **Recognition: yes, under another name.** As syntax, a flow [c⁻(t), d⁺(t′)] is the binary Horn clause d(t′) ← c(t) of logic programming, with unary predicates. The correspondence is syntactic only: execution, requirements and weights are structure of our own, not the semantics of logic programs. IV Section 9 compares its rules with single binary Horn clauses.
 - **The flows of the literature are not IV's.** Aubert, Bagnol, Pistone and Seiller, whom Paper IV cites, define them differently ("Logic Programming and Logarithmic Space", arXiv 1406.2110v1, Defs 2 and 12):
   - their flow t ↼ u must have Var(t) ⊆ Var(u), while IV asks nothing of a flow's variables, so that [a⁻(x), b⁺(y)] is a flow of IV and not one of theirs;
   - their balance asks only that all occurrences of each variable have one height, while IV's asks each variable to occur once on each side.
 - **Collision.** Paper II's contraction flow (II Thm 4.12) is a flow in the standard sense of a one-parameter family: Flow_0 is the identity, and Flow_τ Flow_τ′ = Flow_{τ+τ′}.
-- **The name.** The four questions justify a word, not the word "flow". Section 7 proposes the adjective "binary".
+- **The name.** The four questions justify a word, not the word "flow". Section 7 proposes "binary clause".
 
 ### 4.3 Packing, a local word
 
@@ -867,10 +867,11 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 The note proposes. It renames nothing in the papers or in the Lean library. These choices are the owner's.
 1. **"Flow".**
    - The four questions justify a word for Paper IV's notion. They do not justify the word "flow" (the review's point, which I accept).
-   - Paper II's contraction flow is a flow in the standard sense (II Thm 4.12(1)). Paper IV's flows are exactly binary Horn clauses, and they are not exactly the flows of the literature (Section 4.2).
-   - **Recommendation, changed:** keep "flow" for Paper II, in its standard sense. Call a list of two literals of opposite signs and no term **binary**, so that Paper IV's flows become binary lists, or binary clauses when they are clauses of a series. Keep "balanced". The theory map's principle 5 uses established vocabulary where the identity holds exactly, and here it holds for both.
+   - Paper II's contraction flow is a flow in the standard sense (II Thm 4.12(1)). As syntax, Paper IV's flows are binary Horn clauses, and they are not exactly the flows of the literature (Section 4.2).
+   - **Recommendation, changed:** keep "flow" for Paper II, in its standard sense. Call Paper IV's notion a **binary clause**, defined where it is introduced: a clause of one negative literal, one positive literal and no term. "Binary" alone would say only that there are two entries, so the convention is stated. "Balanced binary clause" and "binary clause on a" follow. The theory map's principle 5 uses established vocabulary where the identity holds exactly, and here it holds for both.
+   - **"Composite" for the principal product** (a candidate from the second review): it reads well, but "composite" already names the composite of maps (entry 25). The two agree, by execution on the middle symbol, for a chain whose consecutive symbols differ [hand]. Paper IV's binary clauses on one symbol are maps only through copies of symbols, so the identification needs a check before the word is used.
    - **Candidates compared:**
-     - "binary": two literals, as in the binary Horn clauses that IV Section 9 cites. It is an adjective on core words, not a new word.
+     - "binary clause": two literals, as in the binary Horn clauses that IV Section 9 cites. It qualifies a core word and introduces no new one.
      - "flow" for IV: not the literature's notion exactly, and it would take the standard word from Paper II.
      - "rule": Paper IV already uses it for binary lists on one symbol (IV Def 5.1), and Paper III's "three rules" are laws of execution (III Lemma 2.6). It also suggests a direction that [a⁻(x), b⁺(y)] does not have.
      - "two-literal list": plain, but long in Paper IV's statements.
@@ -881,7 +882,7 @@ The note proposes. It renames nothing in the papers or in the Lean library. Thes
    - Paper II already defines the bracket from contraction and the product, {F, G}_B := D_B(FG) − D_B(F)G − F D_B(G) (II Def 3.5). On two classes, the bracket is the contraction of their product along the pairs with one end in each (II Prop 3.6). The bracket keeps its letter.
    - "Fusion" is current usage, not an owner decision (`docs/vocabulary.md`).
 3. **Obligations or requirements** (Section 6, finding 4). Programmes could carry their requirement in place of their obligations, in one of two ways:
-   - **Minimal:** keep obligations as a finite presentation, and let equivalence of programmes compare requirements. One definition changes (I Def 3.19).
+   - **Minimal:** keep obligations as a presentation, which need not be finite, and let equivalence of programmes compare requirements. One definition changes (I Def 3.19).
    - **Full:** make the requirement the fourth part of a programme. In the list model, it is a set of ground literals that contains the ground instances of every literal label. Paper I's Defs 3.4, 3.6, 3.19, 3.23 and 4.30 would change, and so would the Lean library.
 
    I recommend a short investigation first: a census of the uses of equivalence and of obligations in Paper I and in Lean, with each statement that would change.
@@ -889,7 +890,10 @@ The note proposes. It renames nothing in the papers or in the Lean library. Thes
    - Each core word could be marked with the weakest setting in which it is defined and its results hold, as the theory map places notions (Section 2 of the map). For example, contraction systems for contraction, and any model of the rules of execution for the laws of composition.
    - The review asks for this, so that the abstract words are not defined only from lists.
    - The definitions would stay in lists and substitution, the method the owner approved on 2026-12-16.
-5. **The core itself.**
+5. **"Configuration".** It stays provisional. Two ways to do without a dedicated word are to be tested on Section 4.1 and on the restatements that use it:
+   - "an element of 𝕂[S]";
+   - "a 𝕂-structure on S", the word of the theory of species. The theory map already takes Paper II's species form as the reference for positions (its identity I28), and Paper II cites the species of Joyal and of Bergeron, Labelle and Leroux.
+6. **The core itself.**
    - Should these thirty words, with the added words of Section 4, become the vocabulary for future writing, provisionally?
    - Renaming in the papers and in Lean would follow only on the owner's word, as a separate step.
 
@@ -907,4 +911,8 @@ An external review of this note (2026-12-16) asked for the changes below. Each w
   - The recommendation on "flow" changed (Section 7).
   - Section 1 says that thirty is not a target.
 - **Already there:** entry 14 said that the action on positions need not be faithful, and entry 23 stated the condition on W.
-- **Not taken:** "object on S" for the configurations of a contraction system. "Object" already means an object of a groupoid or of a category in this note, as for clauses and for the pairs (R, φ).
+- **Second review, the same day:**
+  - "Binary clause" is defined explicitly, since "binary" alone says only that there are two entries (Section 7).
+  - The correspondence with binary Horn clauses is syntactic only (Section 4.2).
+  - Obligations are a presentation that need not be finite (Section 7). The first revision's record called it finite, which was wrong.
+  - "Configuration" stays provisional, to be tested (Section 7). The first revision had rejected "object on S" because "object" is used for groupoids and categories; that reason was weak.
