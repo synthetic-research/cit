@@ -44,3 +44,6 @@ import Contraction.QuantitativeZeta
 import Contraction.QuantitativeZeta.Focus
 import Contraction.QuantitativeZeta.ScannerTransport
 import Contraction.QuantitativeZeta.ScannerObservation
+import Contraction.Logic.Polars
+import Contraction.Logic.Scalars
+import Contraction.Logic.Types
