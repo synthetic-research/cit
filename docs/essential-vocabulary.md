@@ -61,23 +61,35 @@ How often a word is used is no reason to name it. Thirty is not a target either:
 
 ## 2. The core
 
-Each entry gives three things:
+Each entry gives four things:
 - the word, with its definition;
+- its role mark;
 - the source in the papers;
 - where the papers now use another word, that word, as "now:".
+
+**Role marks.** Each entry is marked with the weakest setting in which its word is defined and its results hold. The settings are the theory map's starting points (its Section 2.1):
+- **[L] lists and substitution,** the unification model (I Def 2.1), where every definition of this section is given;
+- **[C] contraction systems,** structural (I Def 4.2) or linear (II Def 3.1);
+- **[X] models of the rules of execution:** Paper III's rules read as axioms (III Lemma 2.6; Lean, #678);
+- **[F] categories with a focus** (C, I, K, q), with q a predicate on the maps I → K (Lean, #680).
+
+An entry marked [C], [X] or [F] also has an **abstract definition** in that setting, which uses no lists. Its definition from lists is then the instance in [L]. Masking, the theory map's fifth starting point, needs no core word: its words are defined in place (Section 5). The owner approved these marks on 2026-12-16 (Section 7, item 4).
 
 ### 2.1 Lists and substitution
 
 1. **Symbol, variable.**
+   - **Role:** [L]. The other settings use symbols only as the elements of a set: a contraction system gives a symbol to each label that has a partner (I Def 4.2), and an interface is a finite set of signed symbols (entry 24). Variables and nil belong to [L] alone.
    - **Definition:**
      - a set of symbols, one of them designated, nil;
      - a countably infinite set of variables.
    - Sym is the set of all symbols. Papers III and IV assume infinitely many symbols, and the results that need this say so.
    - **Source:** I Def 2.1; III Def 2.7.
 2. **Term.**
+   - **Role:** [L] alone.
    - **Definition:** a variable, a symbol, or (t, u) for terms t and u. A term is ground when it has no variable.
    - **Source:** I Def 2.1.
 3. **Literal.**
+   - **Role:** [L] alone. In a contraction system, the partner relation and the symbols of labels do the work of signs and symbols (entries 8 and 9).
    - **Definition:** f^s(t), with:
      - a symbol f;
      - a sign s, + or −, whose opposite is s̄;
@@ -85,29 +97,35 @@ Each entry gives three things:
    - A literal is on A when its symbol lies in the set A.
    - **Source:** I Def 2.1.
 4. **Expression.**
+   - **Role:** [L] alone.
    - **Definition:** a term or a literal.
    - **Now:** "plain term" for an expression that is a term.
    - **Source:** I Def 2.1.
 5. **List.**
+   - **Role:** [L]. Its counterpart in a contraction system is an element of 𝕂[S], and the product of lists is the system's product (I Def 4.2(3)). The word for the counterpart is under test (Section 7, item 5).
    - **Definition:** expressions at the positions of a finite set; [e_1, …, e_n] has the positions 1, …, n.
    - The **product** K·L puts two lists side by side, with their variables renamed apart.
    - **Now:** "juxtaposition", and the product of configurations.
    - **Source:** I Def 2.1 and Section 2.1; II Def 2.1.
 6. **Substitution.**
+   - **Role:** [L] alone.
    - **Definition:** θ gives each variable a term. It acts on expressions, and on a list position by position; θσ applies θ, then σ.
    - e[θ] is an **instance** of e. It is a **proper instance** when e is not also an instance of e[θ].
    - A **renaming** sends variables one-to-one to variables.
    - Two lists are **variants** when a bijection of positions and one renaming carry one onto the other.
    - **Source:** I Def 2.1 and Section 2.1; IV Def 4.7.
 7. **Unifier.**
+   - **Role:** [L]. Its counterpart in a contraction system is the definedness of a contraction: a matching N of C is solvable when C/N is defined (I Def 4.2(4)).
    - **Definition:** a substitution that makes the two sides of each given equation t ≐ u equal. The equations are **solvable** when they have a unifier.
    - A unifier θ is **principal** when every unifier is θσ for some σ. It is unique up to renaming.
    - **Source:** I Def 2.2, Lemma 2.3.
 8. **Partner.**
+   - **Role:** [C]. **Abstract definition** (I Def 4.2(1); II Def 3.1): the labels of a contraction system carry a symmetric relation, being partners, and each label that has a partner has a symbol, the same for partners. Literals that are partners as below are the instance in [L] (I Lemma 4.5).
    - **Definition:** two literals are partners when they have one symbol and opposite signs, and their arguments have a common instance once their variables are renamed apart.
    - **Now:** "complementary".
    - **Source:** I Def 2.5.
 9. **Label, labelled list.**
+   - **Role:** [C]. **Abstract definition** (I Def 4.2(1)–(2) and Section 4.1): a contraction system has a set of labels, and each C ∈ 𝕂[S] gives each position of S a label; transport along a bijection carries the labels along it. The groupoid of the system has the pairs (S, C) as objects, and as morphisms (S, C) → (S′, C′) the bijections s with s_*C = C′. Labelled lists with the isomorphisms below are the instance in [L] (I Lemma 4.5).
    - **Definition:** in a labelled list each position has:
      - a value, an expression;
      - a label, an expression of which the value is an instance.
@@ -126,6 +144,7 @@ Each entry gives three things:
      - For Paper II's lists without labels, a literal f^s(t) has the type f^s, its label f^s(x) up to renaming, and a term has one further type.
    - **Source:** I Defs 3.1 and 3.3; I Def 4.2.
 10. **Class of a list.**
+    - **Role:** [C]. **Abstract definition** (Paper II, Section 3, after Def 3.1): the isomorphism class [C] of (S, C) in the groupoid of the system. Classes multiply by [C][C′] = [CC′], with the class of the unit as unit, and they span the algebra Λ(𝕂).
     - **Definition:** [K], the list K up to variants, labelled or not.
     - Classes multiply by [K][L] = [K·L], with the unit [ ], the class of the empty list.
     - **Three levels stay distinct:**
@@ -138,6 +157,7 @@ Each entry gives three things:
 ### 2.2 Contraction
 
 11. **Pair of positions, matching.**
+    - **Role:** [C]. **Abstract definition** (I Def 4.2(4); II Def 3.1): a pair of C ∈ 𝕂[S] is a two-element subset of S whose labels are partners, on B when their symbol lies in B, and a matching is a set of disjoint pairs. The two conditions below, with and without labels, are its instances in [L] (II Prop 3.11 for lists without labels).
     - **Definition:** two positions of a list that may be linked. The condition depends on the list:
       - **without labels,** the two positions hold literals with one symbol and opposite signs;
       - **with labels,** their labels are partners (entry 8). Their values then have one symbol and opposite signs, since each value is an instance of its label.
@@ -150,6 +170,7 @@ Each entry gives three things:
       - solvable: a condition on a whole matching, whose equations must have one unifier together (entry 12). Each pair of a matching may be solvable alone while the matching is not.
     - **Source:** I Def 2.7; II Def 2.3.
 12. **Contraction.**
+    - **Role:** [C], the primitive of the setting. **Abstract definition** (I Def 4.2(4); II Def 3.1): for a matching N of C ∈ 𝕂[S], the contraction C/N lies in 𝕂[S ∖ ∪N] and may be undefined. In a linear system it is a finite linear combination of such elements, possibly 0. The axioms (C1)–(C4) are in Section 4.1. The composite of a chain is defined in [L], and it is composition in [X] (Section 4.2).
     - **Definition:** let N be a matching of a list K, and suppose the equations t ≐ u of its pairs, f^s(t) against f^{s̄}(u), are solvable, with a principal unifier θ.
       - Then K/N is the list of the other positions.
       - Each value is under θ, and each label is unchanged.
@@ -168,11 +189,13 @@ Each entry gives three things:
 ### 2.3 Programmes and execution
 
 13. **Clause.**
+    - **Role:** [C]. **Abstract definition** (I Section 4.1): an object y of a groupoid over the groupoid of the system, which gives it an element C_y ∈ 𝕂[S_y], a weight and a degree.
     - **Definition:** an entry of a programme. It has a labelled list, a **weight** and a **degree**, a whole number at least 1.
     - Weights lie in [0, ∞] in Papers I, III and IV, and in a field 𝕜 of characteristic 0 in Paper II.
     - The clauses of a series are defined in entry 21.
     - **Source:** I Defs 2.9 and 3.4; II Def 4.4; III Def 2.2.
 14. **Programme.**
+    - **Role:** [C] for the first three parts; the obligations belong to [L]. **Abstract definition** (I Section 4.1): a groupoid with finite hom-sets, a functor to the groupoid of the system, and weights and degrees equal on isomorphic objects. The abstract execution takes its required labels from a selection, not from the programme (I Def 4.7). Whether programmes should carry a requirement in place of obligations is under investigation (Section 7, item 3).
     - **Definition:** a programme X has four parts:
       - clauses, forming a groupoid with finitely many isomorphisms between any two clauses;
       - a functor p to the groupoid of labelled lists. Each clause x has a labelled list p(x), and each isomorphism of clauses acts on positions through p.
@@ -194,6 +217,7 @@ Each entry gives three things:
     - **Now:** Paper I calls "the obligations contain every label" the "representation invariant", and a presentation with one clause per class a "skeletal presentation".
     - **Source:** I Defs 3.4, 3.5 and 3.6; II Def 4.4; III Def 2.2.
 15. **Requirement.**
+    - **Role:** [C]. **Abstract definition** (I Def 4.7; II Defs 3.3 and 5.2): any set R of labels. Obligations and Req belong to [L].
     - **Definition:** a requirement R is a set of labels: literals up to renaming, or, in a contraction system, any set of labels. A position is **required on A relative to R** when its label lies in R and is on A.
     - Obligations O give the requirement Req(O): the literals with a partner among the literals of O. "Relative to O" means relative to Req(O).
     - **Only the requirement is read.**
@@ -202,6 +226,7 @@ Each entry gives three things:
     - **Under completeness,** every literal f^s(x) is an obligation, so every literal is required.
     - **Source:** I Defs 3.2 and 3.9, Prop 3.22, Thm C.6; II Def 2.10.
 16. **Interaction.**
+    - **Role:** [C]. **Abstract definition** (I Def 4.10): a nonempty finite family (x_v)_{v∈V} of clauses, a solvable matching N of the product of their elements C_{x_v}, connected by N, and a mark on each pair, from the marks that the selection allows. Executing on A relative to R allows one mark on each pair on A and none elsewhere, and asks every position whose label lies in R and is on A to lie in a pair.
     - **Definition:** an interaction over a programme X has two parts:
       - finitely many **copies** of clauses of X, at least one, each with its variables renamed apart;
       - **links**, a matching of the copies' positions.
@@ -213,16 +238,19 @@ Each entry gives three things:
     - **Now:** "instance" for a copy; "instance" is kept for substitution instances. "Admissible on A" for "on A".
     - **Source:** I Defs 2.10 and 3.7.
 17. **The contraction of an interaction.**
+    - **Role:** [C]. **Abstract definition** (I Def 4.10(1)): the contraction C/N of the product C of the copies, on the positions outside the pairs. By (C1) it keeps the labels.
     - **Definition:** the contraction of the product of its copies along its links, with the labels kept.
     - **Now:** "residual".
       - I Section 2.4 proves that the plain residual is this contraction.
       - In a contraction system, the residual is defined as this contraction (I Def 4.10).
     - **Source:** I Defs 2.11, 3.8 and 4.10.
 18. **Isomorphism of interactions, symmetry.**
+    - **Role:** [C]. **Abstract definition** (I Def 4.10): a bijection φ of the copies, with an isomorphism x_v → x′_{φ(v)} of clauses at each copy, which carries N onto N′ and keeps the marks.
     - **Definition:** an isomorphism is a bijection of copies, with an isomorphism of clauses at each copy, that carries the links onto the links.
     - A **symmetry** is an isomorphism from an interaction to itself. |Aut Γ| counts the symmetries of Γ, including those that move no position.
     - **Source:** I Defs 3.11 and 3.12.
 19. **Execution X_A.**
+    - **Role:** [C], in a structural system, since it needs individual outcomes (the theory map, Section 2.1). **Abstract definition** (I Defs 4.7, 4.8 and 4.10): Int_σ(X) for a selection σ, which gives each two partner labels a number of marks and names a set of required labels. Executing on A relative to R is the selection (1_A, R), and a multiplicity m gives (m, R). In [L], X_A = Int_(A, Req(ob X))(X) (I Lemma 4.12).
     - **Definition:** the programme with these parts:
       - **clauses:** the interactions over X accepted on A relative to the obligations of X;
       - **isomorphisms:** those of the interactions;
@@ -236,12 +264,14 @@ Each entry gives three things:
       - Executing on A is the multiplicity 1_A, which is 1 on A and 0 elsewhere.
     - **Source:** I Prop 3.14, Defs 3.15, 4.8 and 4.10.
 20. **Sum X + Y.**
+    - **Role:** [C]. **Abstract definition** (I Section 4.1): the disjoint union of the two groupoids, with their functors, weights and degrees. In [L] the obligations are united.
     - **Definition:** the two programmes side by side, with the union of their obligations.
     - **Source:** I Def 3.6.
 
 ### 2.4 Series
 
 21. **Series.**
+    - **Role:** [C], in a linear system. **Abstract definition** (Paper II, Section 3, after Def 3.1): a formal power series over Λ(𝕂). A groupoid over the groupoid of the system has the series Σ w(x)/|Aut x| z^{n(x)} [C_x] over its classes, as in II Thm 3.10.
     - **Definition:** a formal power series Σ_n F_n zⁿ whose coefficients are finite linear combinations of classes of lists. In Paper II the scalars lie in 𝕜, and degree 0 is allowed.
     - Its **clauses** are the pairs (degree, class) with a nonzero coefficient.
     - **The series of a programme:** μ(X) = Σ_{[x]} w(x)/|Aut x| z^{n(x)} [p(x)], over the classes of clauses.
@@ -257,6 +287,7 @@ Each entry gives three things:
     - **Now:** Papers III and IV say "series" for a series at 1.
     - **Source:** II Defs 2.9 and 4.4; I Def 6.2; III Defs 2.4 and 2.5, Lemma 2.6.
 22. **The operators D_B, π_{B,R} and E_{B,R}.**
+    - **Role:** [C], in a linear system. **Abstract definition** (II Defs 3.3 and 5.2): D_B[C] := Σ_P [C/P] over the pairs P on B; π_{B,R}[C] := [C] when no label of C lies in R and is on B, and 0 otherwise; the regimes are conditions on the graph of partner labels. II Def 4.1 defines E_{B,R} := π_{B,R} e^{D_B} for lists, and the formula reads the same in any linear system.
     - **Definition:**
       - D_B[K] is the sum of [K/P] over the pairs of positions P of K on B;
       - π_{B,R}[K] is [K] if no position of K is required on B relative to R, and 0 otherwise;
@@ -272,6 +303,7 @@ Each entry gives three things:
     - **Letters only:** E has no name. Paper II's "expectation" and the inventory's "linking operator" are not needed.
     - **Source:** II Defs 2.10, 3.3, 4.1 and 5.2, Lemma 5.3.
 23. **Staging.**
+    - **Role:** [C]: (C1) and (C4), with (C2) to pass to classes (I Thms 4.13 and 4.18; II Thm 5.6; the theory map, Section 2.3). The law for programmes has a general form with requirement sets (I Thm 4.23).
     - **Definition:** executing in stages.
     - Its law for programmes:
       - (X_A + W)_B ≃ (X + W)_{A∪B} when no obligation of W is a literal on A;
@@ -283,12 +315,14 @@ Each entry gives three things:
 ### 2.5 Composition and observation
 
 24. **Interface.**
+    - **Role:** [X]. In any model of the rules of execution (III Lemma 2.6 read as axioms; Lean, #678), an interface is a finite set of signed symbols.
     - **Definition:** a finite set of symbols, each with a sign. Its dual R* has the opposite signs.
     - The tensor R ⊗ S of two interfaces with no common symbol is their union. The unit is I := ∅.
     - A **copy** R′ of R has the same signs on new symbols a′. A series is identified with its copies along the renaming of symbols.
     - The **image** ρσ of a series σ under a map ρ of symbols replaces the symbol of each literal by its image.
     - **Source:** III Def 2.7.
 25. **Map R → S.**
+    - **Role:** [X]. **Abstract definition** (III Thm 2.8; Lean, #678): in any model of the rules of execution, the maps R → S are its elements on R* ⊗ S, with the composite, identity and tensor below. They form a compact closed category.
     - **Definition:** a series at 1 that lies on R* ⊗ S: each literal has a symbol of R or of S, with the sign that R* or S gives it. Terms are allowed.
     - **Composite and identity:**
       - the composite g ∘ f := (f + g)_S executes on the middle interface;
@@ -297,6 +331,7 @@ Each entry gives three things:
     - **Now:** the category Prog, and "morphism" of Prog. The core keeps "map of types" (entry 29) distinct by its qualifier.
     - **Source:** III Def 2.7, Thm 2.8.
 26. **Point, test, scalar.**
+    - **Role:** [X] for these definitions. The words need only a monoidal category with unit I.
     - **Definition:**
       - a point of R is a map I → R;
       - a test of R is a map R → I;
@@ -305,6 +340,7 @@ Each entry gives three things:
       Scalars compose by addition, and the identity of I is the empty series 0.
     - **Source:** III Def 2.7, Thm 2.8, Lemma 2.13.
 27. **Predicate on scalars, passing.**
+    - **Role:** [F]. **Abstract definition** (Lean, #680): in a category with a focus (C, I, K, q), q is a predicate on the maps I → K, a test of R is a map R → K, and a point u passes a test x when q(x ∘ u). In Prog, K = I.
     - **Definition:** fix a predicate q on scalars. A point u passes a test x when q(x ∘ u) holds.
     - The papers' five predicates keep their symbols:
       - F_fin: the total weight is finite;
@@ -315,6 +351,7 @@ Each entry gives three things:
     - **Now:** "focus" for q, "outcome" for x ∘ u, and "orthogonal", u ⊥ x, for passing.
     - **Source:** III Def 3.2.
 28. **Polar, closure, closed.**
+    - **Role:** [F], with the same definitions.
     - **Definition:**
       - the polar of a predicate U on points is the predicate "passed by every point satisfying U" on tests, and dually for a predicate on tests;
       - the closure of U is the polar of its polar;
@@ -324,6 +361,7 @@ Each entry gives three things:
 ### 2.6 Types
 
 29. **Type.**
+    - **Role:** [F]. **Abstract definition** (Lean, #680): a type on an object R is (R, U, X), where U is a predicate on the maps I → R, X one on the maps R → K, and q(x ∘ u) holds whenever U(u) and X(x). The pairs (R, φ) are the objects of the Karoubi envelope, which every category has.
     - **Definition:** (Ψ, U, X), where:
       - Ψ is an interface R, or a pair (R, φ) of an interface and a map φ : R → R with φ ∘ φ = φ;
       - U is a predicate on the points of Ψ;
@@ -342,6 +380,7 @@ Each entry gives three things:
     - **Now:** "compatible type" for a type; "interval type" for a type with closed sides; "tight type" for a type determined by each side. The pairs (R, φ) are the objects of the Karoubi envelope of Prog.
     - **Source:** III Def 4.1, Lemma 7.3.
 30. **Tensors, pars and units.**
+    - **Role:** [F], with more structure (the theory map, Section 2.3): the tensor needs a monoidal structure with unit I; the duals need dual objects, or a closed structure with K as the dualising object; the pars, in their Lean form, need K = I (#680).
     - **Definition:** for types A = (R, U, X) and B = (S, V, Y):
       - the **sums tensor** A ⊗⁺_c B := (R ⊗ S, U + V, maps of types A → B*). U + V holds of the sums u + v with U(u) and V(v). A test of R ⊗ S is read as a map R → S*.
       - for types with closed sides, the **closed tensor** A ⊗⁺ B is A ⊗⁺_c B with its predicate on points closed;
@@ -909,7 +948,7 @@ The same answer started three pieces of work: the investigation of obligations (
    - **Full:** make the requirement the fourth part of a programme. In the list model, it is a set of ground literals that contains the ground instances of every literal label. Paper I's Defs 3.4, 3.6, 3.19, 3.23 and 4.30 would change, and so would the Lean library.
 
    I recommend a short investigation first: a census of the uses of equivalence and of obligations in Paper I and in Lean, with each statement that would change.
-4. **Roles** (under way).
+4. **Roles** (done in Section 2). Each core word carries a role mark and, where its setting is not lists, an abstract definition.
    - Each core word could be marked with the weakest setting in which it is defined and its results hold, as the theory map places notions (Section 2 of the map). For example, contraction systems for contraction, and any model of the rules of execution for the laws of composition.
    - The review asks for this, so that the abstract words are not defined only from lists.
    - The definitions would stay in lists and substitution, the method the owner approved on 2026-12-16.
