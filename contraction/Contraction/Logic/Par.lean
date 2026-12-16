@@ -24,7 +24,9 @@ LOG-040), item 1 for the par.
   `CompatibleType.intervalPar_eq_ival_of_isTight` and `CompatibleType.isTight_intervalPar`.
 * Proposition 4.13(1) for the par: `CompatibleType.up_intervalPar` (`up(A ⅋ B) = up A ⅋ up B`)
   and `CompatibleType.isMap_low_intervalPar` (the identity is a map
-  `low A ⅋ low B ⟶ low(A ⅋ B)`).
+  `low A ⅋ low B ⟶ low(A ⅋ B)`); and `low` and `up` fix the units:
+  `CompatibleType.low_intervalUnit`, `CompatibleType.up_intervalUnit`,
+  `CompatibleType.low_parUnit`, `CompatibleType.up_parUnit`.
 * Corollary 4.12(2) for the par: `CompatibleType.par_allPoints` (`G(R) ⅋c B = G(R ⊗ S)`) and
   `CompatibleType.intervalPar_closedAllPoints` (`G'(R) ⅋ B = G'(R ⊗ S)` for `B` with closed
   points).
@@ -32,8 +34,8 @@ LOG-040), item 1 for the par.
 It uses `Contraction.Logic.Focus` with its polars and closures (`Contraction.Logic.Polars`), the
 types `CompatibleType.allPoints` and `CompatibleType.closedAllPoints` of
 `Contraction.Logic.Types`, `CompatibleType.closeTestsObj` (`Contraction.Logic.Closing`),
-`CompatibleType.ival` and its lemmas (`Contraction.Logic.Intervals`), the sums of tests and the
-par of closed predicates of `Contraction.Logic.Tensor`, and no declaration of the core.
+`CompatibleType.ival` and its lemmas (`Contraction.Logic.Intervals`), the sums of tests, the par
+of closed predicates and the units of `Contraction.Logic.Tensor`, and no declaration of the core.
 -/
 
 namespace Contraction.Logic
@@ -202,6 +204,29 @@ theorem isMap_low_intervalPar {A B : CompatibleType q} (hA : IsInterval q A)
   rw [Category.comp_id]
   exact ⟨fun x hx => hp.1 x (A.tests_subset_polar hx),
     fun y hy => hp.2 y (B.tests_subset_polar hy)⟩
+
+variable (q) in
+/-- **Proposition 4.13(1)**: `low` and `up` fix the unit `1` of the tensor, which is tight. -/
+theorem low_intervalUnit :
+    ival q (intervalUnit q).points (intervalUnit q).points subset_rfl = intervalUnit q :=
+  (isTight_intervalUnit (q := q)).ival_eq
+
+variable (q) in
+theorem up_intervalUnit :
+    ival q (q.testPolar (intervalUnit q).tests) (q.testPolar (intervalUnit q).tests) subset_rfl =
+      intervalUnit q :=
+  (isTight_intervalUnit (q := q)).up_eq
+
+variable (q) in
+/-- **Proposition 4.13(1)**: `low` and `up` fix the unit `⊥` of the par, which is tight. -/
+theorem low_parUnit : ival q (parUnit q).points (parUnit q).points subset_rfl = parUnit q :=
+  (isTight_parUnit (q := q)).ival_eq
+
+variable (q) in
+theorem up_parUnit :
+    ival q (q.testPolar (parUnit q).tests) (q.testPolar (parUnit q).tests) subset_rfl =
+      parUnit q :=
+  (isTight_parUnit (q := q)).up_eq
 
 /-! ### Corollary 4.12(2) for the par -/
 

@@ -22,7 +22,8 @@ For a focus `q : Focus I K` in a category `C` (`Contraction.Logic.Polars`):
 * Theorem 4.3(2): `CompatibleType.isMap_ival_iff`, and `CompatibleType.isMap_iff_testPolar` for
   types with closed tests. Only the second interval needs closed allowed points.
 * Theorem 4.3(4): `CompatibleType.isTight_ival_self`, `CompatibleType.IsTight.ival_eq`,
-  `CompatibleType.mapsTo_points_iff_mapsTo_tests`, `CompatibleType.isMap_iff_of_isTight`.
+  `CompatibleType.IsTight.up_eq`, `CompatibleType.mapsTo_points_iff_mapsTo_tests`,
+  `CompatibleType.isMap_iff_of_isTight`.
 * The ends `IntervalType.low` (`low⟨U, U'⟩ = ⟨U, U⟩`) and `IntervalType.up`
   (`up⟨U, U'⟩ = ⟨U', U'⟩`, here `(R, pol(X), X)`, equal to it by `IntervalType.up_obj_eq_ival`)
   as functors `I ⥤ T`.
@@ -136,6 +137,12 @@ theorem IsTight.ival_eq {A : CompatibleType q} (hA : IsTight q A) :
   change (⟨R, U, q.polar U, _⟩ : CompatibleType q) = ⟨R, U, X, hc⟩
   congr
   exact hA.2.symm
+
+/-- A tight type is its upper end: `up A = ⟨pol(X), pol(X)⟩ = A`. -/
+theorem IsTight.up_eq {A : CompatibleType q} (hA : IsTight q A) :
+    ival q (q.testPolar A.tests) (q.testPolar A.tests) subset_rfl = A := by
+  rw [← hA.1]
+  exact hA.ival_eq
 
 /-- **Theorem 4.3(4)**: between tight types, a morphism meets the point condition exactly when it
 meets the test condition. Of `A`, only `X = pol(U)` is used, and of `B`, `Y = pol(V)` and `V`
