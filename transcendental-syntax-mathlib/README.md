@@ -10,8 +10,8 @@ branch `paper/contraction`, by statement number.
   the namespace `Contraction`, lives in its own Lake package, `transcendental-syntax-mathlib`, in
   this directory, with its own `lakefile.toml`, `lean-toolchain` (the core's, Lean v4.37.0) and
   `lake-manifest.json`. It requires Mathlib at the tag `v4.37.0` and the core package
-  `transcendental-syntax` by path (`..`). The core library stays free of dependencies: the root
-  `lakefile.toml` does not require Mathlib.
+  `transcendental-syntax` by path (`../transcendental-syntax`). The core library stays free of
+  dependencies: the core's `lakefile.toml` does not require Mathlib.
 - **The core's syntax.** Terms, literals, items, lists of items, substitutions, the certified
   unifier and staged unification are the core's (`TranscendentalSyntax.Terms`,
   `TranscendentalSyntax.Interactions`); this package does not redefine them.
@@ -186,7 +186,7 @@ with fallback symbol and compatible depth truncation (`Fits`), range restriction
 and a finite type of bounded ground states. Its radius is taken over the complexified
 weighted adjacency matrix. The conclusion is an equivalence of finiteness, not
 equality of the two scalar values. The core supplies the cyclic-word, bounded-state,
-and truncation results in `TranscendentalSyntax/Cycles/Words.lean`, `States.lean` and
+and truncation results in `transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean`, `States.lean` and
 `Truncation.lean`.
 
 The mathematical proof was checked at commit
@@ -202,11 +202,11 @@ unary counters with a finite control, and observe such programmes through contex
 boundary. They formalise results developed in
 [research issue #672](https://github.com/synthetic-research/transcendental-syntax/issues/672).
 The core supplies the term-level results: a word of counter rules has a closed path exactly
-when its charge is zero (`TranscendentalSyntax/Cycles/Counters/Unary.lean`, with the indexed
+when its charge is zero (`transcendental-syntax/TranscendentalSyntax/Cycles/Counters/Unary.lean`, with the indexed
 and tuple forms in `UnaryIndexed.lean` and `Tuple.lean`); and the accepted
 closed interactions of a counter programme are, up to isomorphism, those of the nonempty
 control-compatible words whose charge is zero in every counter
-(`TranscendentalSyntax/Cycles/Counters/CyclicWord.lean`).
+(`transcendental-syntax/TranscendentalSyntax/Cycles/Counters/CyclicWord.lean`).
 
 | Module | Formalised result |
 | --- | --- |
@@ -310,7 +310,7 @@ python3 ../.github/scripts/check_import_boundary.py --library TranscendentalSynt
   --lean-imports lean-imports.tsv .
 ```
 
-The build also builds the core library, in the repository root's `.lake`. CI runs these steps in
+The build also builds the core library, in the core's `../transcendental-syntax/.lake`. CI runs these steps in
 the job `transcendental-syntax-mathlib` of `.github/workflows/lean.yaml`:
 - the check that every module of the package is in a folder of the layout above, imports only
   along the permitted edges, and is reachable from `TranscendentalSyntaxMathlib.lean` (so that

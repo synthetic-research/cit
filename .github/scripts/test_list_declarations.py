@@ -3,7 +3,7 @@
 
 Builds two versions of a library `Fixture` in temporary Lake packages, lists each with
 ListDeclarations.lean and compares the lists with compare_declarations.py. Needs `lake` on the
-path; the packages use the repository's `lean-toolchain`.
+path; the packages use the core's `lean-toolchain`.
 
 Run from anywhere: python3 .github/scripts/test_list_declarations.py
 """
@@ -91,7 +91,7 @@ def build_and_list(root, modules):
     (root / "lakefile.toml").write_text(
         'name = "fixture"\ndefaultTargets = ["Fixture"]\n\n[[lean_lib]]\nname = "Fixture"\n',
         encoding="utf-8")
-    shutil.copy(REPO / "lean-toolchain", root / "lean-toolchain")
+    shutil.copy(REPO / "transcendental-syntax" / "lean-toolchain", root / "lean-toolchain")
     for module, text in modules.items():
         path = root / "Fixture" / f"{module}.lean"
         path.parent.mkdir(parents=True, exist_ok=True)

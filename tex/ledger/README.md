@@ -91,7 +91,7 @@ Its first words give `status_class`: `Lean`, `partly Lean`, `by hand`,
 proposition, lemma, corollary, fact, law, claim and conjecture needs one.
 Any dotted name that starts with a capital letter, such as
 `Staging.sameResolvents_preExecution`, is read as a Lean declaration and
-must exist in `TranscendentalSyntax/` (written without the prefix
+must exist in `transcendental-syntax/TranscendentalSyntax/` (written without the prefix
 `TranscendentalSyntax.`) or in `transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/`.
 
 ## Ids and check records
