@@ -15,6 +15,9 @@ import TranscendentalSyntax.Terms.ResourcePathClosure
 import TranscendentalSyntax.Terms.TotalExecutableUnifier
 import TranscendentalSyntax.Terms.UnificationStableStatus
 import TranscendentalSyntax.Terms.Lists
+import TranscendentalSyntax.Terms.UnaryCounter
+import TranscendentalSyntax.Terms.UnaryCounterIndexed
+import TranscendentalSyntax.Terms.CounterTuple
 import TranscendentalSyntax.Terms.StagedUnification
 import TranscendentalSyntax.Terms.PrincipalRenaming
 import TranscendentalSyntax.Interactions.Literals
