@@ -341,7 +341,7 @@ end Execution
 
 /-- A finite sum of series of one configuration of weight `1`, at `E`, counts the indices whose
 configuration is `E`. -/
-theorem Series.sum_single_apply {S T : Type u} [Fintype T] (W : T → Configuration S)
+theorem Series.sum_single_apply {S : Type u} {T : Type*} [Fintype T] (W : T → Configuration S)
     (E : Configuration S) :
     ∑ t, Series.single (W t) 1 E = ∑' _ : {t : T // W t = E}, (1 : ℝ≥0∞) := by
   classical
