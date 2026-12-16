@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Lists.Families.Classes
 import TranscendentalSyntaxMathlib.Lists.Families.Correspondence
 import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntax.Execution.Execution
@@ -31,6 +32,9 @@ The degree, the weight and the number of automorphisms of a class (`Family.class
 as for the resolvent; they do not depend on it (`Family.classDegree_mk`, `Family.classWeight_mk`,
 `Family.classAutCard_mk`). The number of automorphisms is that of the isomorphisms on the instances
 (`InstanceIso.autCard`, Definition 6.2's isomorphisms read on the first paper's interactions).
+These quantities, and the finiteness of the classes of each degree, are stated and proved on the
+core's interactions, with no translation, in
+`TranscendentalSyntaxMathlib/Lists/Families/Classes.lean`.
 
 Only closure is treated here, the completion whose classes Definition 6.3 counts. The core's
 `Completion.all` accepts the admissible solvable interactions, which are those whose translations
@@ -48,42 +52,9 @@ universe u v
 
 variable {k : Type*} {Symbol : Type u} {I : Type v}
 
-/-! ## The quantities of a class -/
-
-namespace Family
-
-variable (P : Family k Symbol I) (A : Set Symbol)
-
-/-- The degree of a class of the first paper's execution under closure: the sum of the degrees of
-the indices of the representative the execution fixes. -/
-noncomputable def classDegree (κ : Execution P.clause (· ∈ A) .closed) : ℕ :=
-  ((Execution.rep P.clause (· ∈ A) .closed κ).instances.map P.degree).sum
-
-/-- The weight of a class: the product of the weights of the indices of its representative. -/
-noncomputable def classWeight [CommMonoid k] (κ : Execution P.clause (· ∈ A) .closed) : k :=
-  ((Execution.rep P.clause (· ∈ A) .closed κ).instances.map P.weight).prod
-
-/-- The number of automorphisms of a class: that of its representative, as isomorphisms on the
-instances. -/
-noncomputable def classAutCard (κ : Execution P.clause (· ∈ A) .closed) : ℕ :=
-  InstanceIso.autCard (Execution.rep P.clause (· ∈ A) .closed κ)
-
-end Family
-
 /-! ## The classes -/
 
 variable [DecidableEq I] {P : Family k Symbol I} {A : Set Symbol}
-
-omit [DecidableEq I] in
-/-- Isomorphic interactions of the first paper whose links match literals have the same indices. -/
-theorem indices_eq_of_isomorphic {δ δ' : TranscendentalSyntax.Interaction I}
-    (h : LinksMatch P.clause (· ∈ A) δ) (h' : LinksMatch P.clause (· ∈ A) δ')
-    (hi : TranscendentalSyntax.Interaction.Isomorphic δ δ') :
-    (δ'.instances : Multiset I) = δ.instances := by
-  classical
-  obtain ⟨g⟩ := (Interaction.isomorphic_iff_ofSequence h h').1 hi
-  rw [← Interaction.indices_ofSequence h, ← Interaction.indices_ofSequence h']
-  exact g.indices_eq
 
 /-- The interaction of Definition 6.2 of an accepted interaction of the first paper. -/
 noncomputable def ofAccepted
@@ -179,61 +150,11 @@ theorem autCard_executionEquiv (κ : Execution P.clause (· ∈ A) .closed) :
   rw [executionEquiv_apply, ← f.autCard_eq]
   exact Interaction.autCard_ofSequence _
 
-/-! ## The quantities of a class do not depend on its representative -/
+/-! ## The weighted execution over the classes -/
 
 namespace Family
 
-omit [DecidableEq I] in
-theorem instances_rep_mk {δ : TranscendentalSyntax.Interaction I}
-    (h : δ.Accepted P.clause (· ∈ A) .closed) :
-    ((Execution.rep P.clause (· ∈ A) .closed
-      (Execution.mk P.clause (· ∈ A) .closed δ h)).instances : Multiset I) = δ.instances :=
-  open scoped Classical in indices_eq_of_isomorphic (linksMatch_of_admissible h.admissible)
-    (linksMatch_of_admissible (Execution.rep_accepted P.clause (· ∈ A) .closed _).admissible)
-    (Execution.isomorphic_rep P.clause (· ∈ A) .closed δ h)
-
-omit [DecidableEq I] in
-theorem classDegree_mk {δ : TranscendentalSyntax.Interaction I}
-    (h : δ.Accepted P.clause (· ∈ A) .closed) :
-    P.classDegree A (Execution.mk P.clause (· ∈ A) .closed δ h) =
-      (δ.instances.map P.degree).sum := by
-  rw [classDegree, ← Multiset.sum_coe, ← Multiset.map_coe, instances_rep_mk h, Multiset.map_coe,
-    Multiset.sum_coe]
-
-omit [DecidableEq I] in
-theorem classWeight_mk [CommMonoid k] {δ : TranscendentalSyntax.Interaction I}
-    (h : δ.Accepted P.clause (· ∈ A) .closed) :
-    P.classWeight A (Execution.mk P.clause (· ∈ A) .closed δ h) =
-      (δ.instances.map P.weight).prod := by
-  rw [classWeight, ← Multiset.prod_coe, ← Multiset.map_coe, instances_rep_mk h, Multiset.map_coe,
-    Multiset.prod_coe]
-
-omit [DecidableEq I] in
-theorem classAutCard_mk {δ : TranscendentalSyntax.Interaction I}
-    (h : δ.Accepted P.clause (· ∈ A) .closed) :
-    P.classAutCard A (Execution.mk P.clause (· ∈ A) .closed δ h) = InstanceIso.autCard δ :=
-  (InstanceIso.autCard_eq_of_isomorphic (linksMatch_of_admissible h.admissible).linksAtInstances
-    (linksMatch_of_admissible
-      (Execution.rep_accepted P.clause (· ∈ A) .closed _).admissible).linksAtInstances
-    (Execution.isomorphic_rep P.clause (· ∈ A) .closed δ h))
-
-/-! ## The weighted execution over the classes -/
-
 variable (P A)
-
-omit [DecidableEq I] in
-/-- Finitely many classes of the first paper's execution under closure have degree `d`. -/
-theorem finite_classesOfDegree (d : ℕ) :
-    {κ : Execution P.clause (· ∈ A) .closed | P.classDegree A κ = d}.Finite := by
-  classical
-  have h := (Labelled.finite_classes (P := P) (A := A) d).preimage
-    (f := fun κ : Execution P.clause (· ∈ A) .closed =>
-      (executionEquiv κ : Quotient (Interaction.isoSetoid P A)))
-    (fun κ _ κ' _ he => executionEquiv.injective (Subtype.ext he))
-  refine h.subset fun κ hκ => ?_
-  have hd : P.classDegree A κ = d := hκ
-  obtain ⟨hc, hs, hcl⟩ := (executionEquiv κ).2
-  exact ⟨hc, hs, hcl, (degree_executionEquiv κ).trans hd⟩
 
 variable [Field k] [CharZero k] [DecidableEq Symbol]
 

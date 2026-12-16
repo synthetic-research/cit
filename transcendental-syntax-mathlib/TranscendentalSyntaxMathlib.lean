@@ -53,11 +53,13 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Operator
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Series
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Staging
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Unifier
+import TranscendentalSyntaxMathlib.Lists.Families.Classes
 import TranscendentalSyntaxMathlib.Lists.Families.Components
 import TranscendentalSyntaxMathlib.Lists.Families.Copies
 import TranscendentalSyntaxMathlib.Lists.Families.Correspondence
 import TranscendentalSyntaxMathlib.Lists.Families.ExponentialFormula
 import TranscendentalSyntaxMathlib.Lists.Families.Interaction
+import TranscendentalSyntaxMathlib.Lists.Families.Links
 import TranscendentalSyntaxMathlib.Lists.Families.MatchingOn
 import TranscendentalSyntaxMathlib.Lists.Families.Measurement
 import TranscendentalSyntaxMathlib.Lists.Families.Orbits

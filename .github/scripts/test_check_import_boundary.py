@@ -256,6 +256,10 @@ class PackageTest(unittest.TestCase):
             # Permitted: the core's Cycles/Counters/ and what it reaches.
             "Lists/Cycles/Counters/Tuple": "import TranscendentalSyntax.Cycles.Counters.Tuple\n"
                                            "import TranscendentalSyntax.Execution.Execution\n",
+            # Permitted: Lists/Families -> Lists/Execution/Weighted, and through it the core's
+            # Execution/ (the owner's decision of 2026-12-16).
+            "Lists/Families/Classes": f"import {PACKAGE}.Lists.Execution.Weighted.Weights\n"
+                                      "import TranscendentalSyntax.Execution.Execution\n",
             "Lists/Families/Orbits": "",
             "Lists/Execution/Weighted/Weights": "",
             "Algebra/Matrix/Boundary/Finite": "",
