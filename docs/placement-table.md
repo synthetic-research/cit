@@ -136,7 +136,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Composition/Hiding/Objects | Execution/Labelled/Objects | [L] | core | no Staging import |
 | Composition/Hiding/Union | Execution/Labelled/Union | [L] | core | no Staging import |
 
-### Ground (15)
+### Ground (14)
 
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
@@ -151,7 +151,6 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Execution/GroundProbeContexts | Ground/ProbeContexts | [L] | supporting | cited in IV s4 (contextual_probe_full_abstraction) |
 | Execution/GroundProbeMarker | Ground/ProbeMarker | [L] | supporting |  |
 | Execution/GroundProbeScalars | Ground/ProbeScalars | [L] | supporting |  |
-| Execution/GroundProbeShape | Ground/ProbeShape | [L] | supporting | imports Width/BinaryClauses/Interaction; imported by nothing |
 | Execution/GroundRelabel | Ground/Relabel | [L] | supporting | cited in IV s4; imported by Lists/AtOne/Relabelling |
 | Execution/GroundSupport | Ground/Support | [L] | supporting | cited in IV s4 |
 | Interactions/GroundWitness | Ground/Witness | [L] | supporting | today Interactions imports Execution (Completion) |
@@ -290,7 +289,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Terms/ProtectedSize | Width/Chains/ProtectedSize | [L] | core | cited in IV s3 |
 | Terms/ResourceSharpness | Width/Chains/Sharpness | [L] | core | cited in IV s3 |
 
-### Width/Patterns (4)
+### Width/Patterns (5)
 
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
@@ -298,6 +297,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Terms/ResourceFinitePatterns | Width/Patterns/FinitePatterns | [L] | core | today Terms imports Execution (ResourceSize) |
 | Execution/ResourceFiniteShape | Width/Patterns/FiniteShape | [L] | core |  |
 | Execution/ResourceFiniteSupport | Width/Patterns/FiniteSupport | [L] | core | cited in IV s4; imports Ground/Congruence |
+| Execution/GroundProbeShape | Width/Patterns/ProbeShape | [L] | supporting | imports Width/BinaryClauses/Interaction; imported by nothing |
 
 ### Width/Scanner (13)
 

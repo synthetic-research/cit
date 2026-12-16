@@ -1,6 +1,6 @@
 # Placement plan for the Lean library
 
-This plan gives every Lean module a place, organised by what it depends on mathematically. It covers main as it stands, with #677 to #680 merged, and the open pull requests #673 and #674. The library stays in two packages, split by their software dependencies. Inside each package, folders follow the dependency graph: no folder imports a folder above it, and a check in CI enforces this.
+This plan gives every Lean module a place, organised by what it depends on mathematically. It covers main as it stands, with #677 to #680 merged, and the open pull requests #673 and #674. The library stays in two packages, split by their software dependencies. Inside each package, folders follow the dependency graph: each folder imports only the folders that an explicit graph permits (Section 5), and a check in CI enforces this.
 
 The move changes file paths and import lines only. Declaration names, namespaces and proofs stay as they are. Renaming follows later, as separate steps, each on the owner's word.
 
@@ -43,9 +43,18 @@ Recommended: Lake package `transcendental-syntax-mathlib`, in the folder `transc
 
 **Namespaces, later.** Both packages could share one namespace, `TranscendentalSyntax`, with sub-namespaces named by meaning. Then `open TranscendentalSyntax` reaches both, and no mathematical name carries a package name. This changes every declaration's full name in the second package, so it belongs to the renaming step.
 
+This is not a mechanical rename. Ten capitalised names are declared in both packages. Three of them clash outright under one namespace: `Interaction`, `Interaction.Iso` and `Interaction.Solvable`.
+- Each package has its own type of interactions, and `Lists/Translation` translates between them.
+- So one namespace needs either one type of interactions, or a sub-namespace for the list model's.
+- The other seven (Closed, Free, Full, Linked, Literal, Orthogonal, Variant) sit in different sub-namespaces. They are ambiguous only under `open`.
+
 ## 4. The target tree
 
-Counts are modules. Every folder holds between 2 and 25 modules, except the second package's `Algebra/`. That folder holds `Exponential.lean` directly, beside two sub-folders, and will gain a power-series module from the split in Section 6.
+Counts are today's modules. The moves of Section 6 add a few new ones: `Interactions/Sign`, `Algebra/PowerSeries` and `Lists/Execution/Weighted/Colourings`, and possibly modules for the class lemmas and for holes.
+
+Every folder holds between 2 and 25 modules, with two exceptions:
+- The second package's `Algebra/` holds `Exponential.lean` directly, beside two sub-folders. It gains the power-series module.
+- `Connections/` starts empty.
 
 **Core, `TranscendentalSyntax/` (204):**
 
@@ -62,7 +71,7 @@ Ground/                  15   every ground module (Execution/Ground*, GroundBasi
 Width/                        Paper IV's width, from today's Resource* modules
   Chains/                 9   paths, closure, height, overlay, sharpness; Protected*
   BinaryClauses/          6   interactions, executions and residuals of binary clauses; DirectedChain
-  Patterns/               4   finite shapes, supports, alphabets and patterns
+  Patterns/               5   finite shapes, supports, alphabets and patterns; ProbeShape, from Ground (Section 6)
   Scanner/               13   the scanner programme and its theorems
   SplitScanner/          11   the split scanner
 Cycles/                   5   cyclic words; Loop and Cycles, promoted from Examples (the theory uses them)
@@ -89,11 +98,12 @@ Analysis/                 3   FibreSum, LogSeries, Tomography: extended-real ana
 ContractionSystems/       6   #677: contraction systems and multiplicities [C]
 ExecutionRules/           5   #678: the rules of execution and Prog [X]
 Types/                    9   #680: polars, scalars, types, intervals, tensor, duals, currying, par [F]
+Connections/              0   new: modules that relate two abstract theories and import exactly those two; the first is I3 (Section 9)
 Lists/                        the list model of all the above; may import the core
   ConfigurationAlgebra/   8   the configuration algebra of lists, matching, expectation, staging, the unifier
   Families/              11
   Execution/
-    Weighted/             4   weighted execution (formerly weighted hiding) and Automorphisms
+    Weighted/             4   weighted execution (formerly weighted hiding) and Automorphisms; Colourings joins them (Section 6)
     Symmetric/            4   symmetric execution (formerly symmetric hiding)
   AtOne/                  9   #679: series at 1 [L], until the instance of the rules (Section 9)
   Observation/            5   observation by zeta functions (today's QuantitativeZeta)
@@ -136,6 +146,7 @@ flowchart BT
     ContractionSystems --> Algebra
     ExecutionRules
     Types
+    Connections
     Lists --> Algebra
     Lists --> Analysis
   end
@@ -143,17 +154,94 @@ flowchart BT
   Lists --> core
   Lists -.->|"I1"| ContractionSystems
   Lists -.->|"I2"| ExecutionRules
-  ExecutionRules -.->|"I3"| Types
+  Connections -.->|"I3"| ExecutionRules
+  Connections -.->|"I3"| Types
 ```
 
-The graph shows each folder's highest dependencies. Any folder may also import the folders below those. The rules the check enforces:
-- **Core order:** Terms < Interactions < Execution < {Staging, Ground} < Width < Cycles < Sources < Examples < Audit. A folder imports only its own folder and folders before it. Staging and Ground are independent of each other.
-- **Second package:** Algebra and Analysis import only Mathlib. ContractionSystems, ExecutionRules and Types import only Mathlib, Algebra and Analysis. The one exception is ExecutionRules, which may import the core module that will hold `Sign`. Lists may import everything, the core included.
-- **The abstract folders never import the list model or the core's term language.** So the abstract theory of contraction systems does not depend on unification. The types do not depend on the category of programmes.
+The picture shows top-level folders only. The check works on the finer graph below.
+
+**The rule.** The check holds a list of permitted edges between the folders of the tables below. A module may import:
+- modules in its own folder;
+- modules in any folder that its folder reaches through permitted edges;
+- in the second package, Mathlib.
+
+This is a graph, not an order of folders. An order would let every folder import every earlier one. The graph allows only the dependencies the mathematics has. For example, `Cycles/` may import neither `Width/` nor `Ground/`. Only its sub-folder `Cycles/ReverseProbes/` imports `Width/BinaryClauses/`, for three of Paper IV's results on binary clauses. A new dependency means adding an edge to the list, in a reviewed change.
+
+**How the tables were made.**
+- They are computed from today's imports between library modules (825 in the inventory).
+- Each module is placed by the table, and Section 6 is applied.
+- Each row lists a folder's direct imports, leaving out those implied by the others.
+- Today's imports already have no cycle between these folders. Ground and Width, and Cycles and Examples, import each other only as top-level folders.
+
+**Permitted edges, core.**
+
+| Folder | Imports directly from |
+| --- | --- |
+| Terms | nothing |
+| Terms/Unification | Terms |
+| Terms/Unification/Fuel | Terms/Unification |
+| Interactions | Terms/Unification |
+| Execution | Interactions |
+| Execution/Labelled | Execution |
+| Staging | Execution |
+| Staging/Labelled | Staging, Execution/Labelled |
+| Ground | Execution |
+| Width/Chains | Terms/Unification |
+| Width/BinaryClauses | Execution, Width/Chains |
+| Width/Patterns | Ground, Width/BinaryClauses |
+| Width/Scanner | Width/BinaryClauses |
+| Width/SplitScanner | Width/Scanner, Ground |
+| Cycles | Execution |
+| Cycles/ReverseProbes | Cycles, Width/BinaryClauses |
+| Cycles/Counters | Cycles |
+| Sources | Execution |
+| Sources/Tests | Staging |
+| Examples/Tools | Sources/Tests |
+| Examples/Staging | Examples/Tools, Cycles |
+| Examples/Execution | Execution/Labelled |
+| Examples/Tests | Examples/Tools |
+| Examples/Encodings | Interactions |
+| Audit | Sources, Examples/Staging, Examples/Tests |
+
+**Permitted edges, second package.**
+
+| Folder | Imports directly from |
+| --- | --- |
+| Algebra | Mathlib |
+| Algebra/Matrix | Mathlib |
+| Algebra/Matrix/Boundary | Algebra/Matrix |
+| Analysis | Mathlib |
+| ContractionSystems | Algebra |
+| ExecutionRules | the core module `Interactions/Sign`, and nothing else of the core |
+| Types | Mathlib |
+| Connections | ExecutionRules, Types (for I3) |
+| Lists/ConfigurationAlgebra | Algebra; core Interactions |
+| Lists/Families | Lists/ConfigurationAlgebra |
+| Lists/Execution/Weighted | Analysis; core Staging/Labelled |
+| Lists/Execution/Symmetric | Lists/Execution/Weighted |
+| Lists/AtOne | Lists/ConfigurationAlgebra, Lists/Execution/Weighted; core Ground |
+| Lists/Observation | Lists/Cycles/ReverseProbes; core Width/SplitScanner |
+| Lists/Cycles | Lists/Translation, Algebra/Matrix; core Cycles |
+| Lists/Cycles/ReverseProbes | Lists/Execution/Weighted; core Cycles/ReverseProbes |
+| Lists/Cycles/Counters | Lists/Cycles, Algebra/Matrix/Boundary; core Cycles/Counters |
+| Lists/Translation | Lists/Execution/Weighted, Lists/Families |
+
+The two connections into the list model, I1 and I2, add the edges Lists/ConfigurationAlgebra → ContractionSystems and Lists/AtOne → ExecutionRules when they land.
+
+What the graph guarantees, checked on the computed graph:
+- **The abstract folders never import the list model or the core's term language.**
+  - ContractionSystems reaches only Algebra.
+  - ExecutionRules reaches only the module holding `Sign`.
+  - Types, Algebra, Algebra/Matrix and Analysis reach nothing but Mathlib.
+  - So the abstract theory of contraction systems does not depend on unification.
+- **Neither ExecutionRules nor Types imports the other.** Their connection lives in Connections/, which imports both.
+- **No theory imports Examples or Audit.** No folder outside them reaches them.
+- **The theory of cycles does not depend on width.** `Cycles/` reaches only Execution, Interactions and Terms.
+- **Inside Lists/,** Paper III's model (`Lists/AtOne/`) does not reach Paper IV's observation.
 
 ## 6. Small code moves before the relocation
 
-A pure move cannot remove the following imports against the order. Each fix moves declarations between files and changes no statement.
+A pure move cannot remove the following imports, and each one breaks a guarantee of Section 5. Each fix moves declarations between files and changes no statement. Item 6 moves no declaration.
 
 1. **`Sign`.**
    - The rules of execution import `Interactions/Literals` only for `Sign` and `Sign.flip` (Literals lines 24–46, before `Literal` at line 49). Literals imports the term language.
@@ -162,28 +250,39 @@ A pure move cannot remove the following imports against the order. Each fix move
    - #677's multiplicity operators use six facts about exp and log of power series: `seriesExp`, `seriesLog`, their constant coefficients, and the two inverse laws. These sit in `Series.lean` (section `Exp`, lines 38–192, general over `PowerSeries B` for a commutative ℚ-algebra B), beside the list model's configuration algebra. So the abstract theory imports the core.
    - Fix: move that section to a module in `Algebra/`.
 3. **Seven general lemmas in `Examples/Classes`.**
-   - `Cycles/Cycle` imports `Examples/Classes` for them.
-   - Fix: move `Occurrence.eq_mk`, `exists_linked_of_mem_endpoints`, `Linked.eq_of_linked`, `mem_of_closed`, `listMap`, `listMap_of_lt` and `isomorphic_of_instances` into the core.
-4. **The cycle between Ground and Width.**
+   - `Cycles/Cycle` imports `Examples/Classes` for them, so a theory imports an example.
+   - Fix: move `Occurrence.eq_mk`, `exists_linked_of_mem_endpoints`, `Linked.eq_of_linked`, `mem_of_closed`, `listMap`, `listMap_of_lt` and `isomorphic_of_instances` into `Interactions/`.
+4. **Ground and Width import each other.**
    - `Ground/Basis` uses `holes` and `holes_eq_of_instances` from today's `ResourceOverlay` (lines 22 and 323). Both are facts about terms.
-   - `Ground/ProbeShape` uses only `ResourceInteraction.linked_unique`, and nothing imports it.
-   - Fix: move the two term facts to `Terms/`, and move ProbeShape to `Width/`.
+   - `Ground/ProbeShape` uses only `ResourceInteraction.linked_unique` from Width, and nothing imports it.
+   - Fix: move the two term facts to `Terms/`, and move ProbeShape to `Width/Patterns/`, beside the finite shapes.
 5. **Colourings.**
    - #679's `AtOne/Presentation` imports the observation module (today's QuantitativeZeta) for its sections Colourings (lines 576–783) and CoarseClasses (lines 788–1088). So Paper III's model depends on Paper IV's observation.
-   - Fix: move the two sections into a module of their own in `Lists/`.
-6. **The research record is used by the theory.**
+   - The two sections use weighted execution, its automorphisms, and one lemma just before them, `coloured_fibre_sum` (line 554), which rests on the fibre sum of `Analysis/`. They use none of the observation module's own definitions.
+   - Fix: move `coloured_fibre_sum` and the two sections into a module of their own, `Lists/Execution/Weighted/Colourings`.
+6. **The research record is used by the theory.** This item moves no declaration.
    - `ProbeSeries`, `LengthSum` and the observation module use six declarations from the modules that the theory map lists as a research record: `logSeries`, `logSeries_finite_iff`, `logSeries_lt_one`, `rational_threshold_ext`, `finite_offset_threshold` and `weighted_fibre_sum`.
-   - Fix: they go to `Analysis/` with their modules. The theory map's plan to keep these modules apart as a record changes accordingly.
+   - So these modules go to `Analysis/` whole. The theory map's plan to keep them apart as a record changes accordingly.
+   - Six used declarations do not show that the rest of these modules should stay as they are. The relocation moves the modules whole. Later, the useful mathematics is extracted and the rest is assessed on its own.
 
 ## 7. Automated checks
 
 `.github/scripts/check_import_boundary.py` today checks only that each core module lies in one of seven folders and is reachable from the root. It does not check the order: 39 of today's imports go against the order of its own folder list, and CI does not see them.
 
-The plan extends it:
-- **A layer table for each library**, the rules of Section 5. An import against it fails CI, with the importing line named.
-- **Tests for both libraries,** in `test_check_import_boundary.py`. Its fixture `Composition/Hiding/Union` and the expected message change with the folders.
+The plan extends it to both libraries:
+- **The graph of Section 5.** The script lists each folder's permitted edges. An import outside them fails CI, with the importing line named.
+- **A complete inventory.** Every Lean file under a library's folder must lie in a listed folder and be reachable from the library's root. So no module drops silently out of the build.
+- **Tests** in `test_check_import_boundary.py`, for both libraries. Its fixture `Composition/Hiding/Union` and the expected message change with the folders.
 
-The check lands in the same pull request as each relocation. A rule is never on in CI before the modules it constrains are in place.
+The graph check lands in the same pull request as each relocation. A rule is never on in CI before the modules it constrains are in place.
+
+**The core cannot use Mathlib; this needs no new check.** The core's lakefile requires nothing, and CI builds the core on its own, so an import of Mathlib fails that build.
+
+**Each relocation keeps the mathematics.** A successful build could still have lost a theorem that nothing uses. So each relocation pull request, and the pull request of small moves, compares the declarations before and after:
+- A script lists every declaration of both libraries, with a fingerprint of its statement.
+- Compiler-generated declarations are left out. Private names are compared without their module part, which changes with the path.
+- The lists before and after must agree, and the pull request reports the comparison.
+- The script stays in the repository for later restructurings.
 
 ## 8. The pull requests #673 and #674, and #659
 
@@ -205,7 +304,7 @@ The check lands in the same pull request as each relocation. A rule is never on 
 **Step 4 connects the abstract theory to its models.** Each connection is an explicit deliverable:
 - **I1. The list model is a contraction system.** An instance of #677's contraction systems for lists and unification, in `Lists/ConfigurationAlgebra/`. It builds on today's `Unifier` and `Matching`, which define the list model's contraction (pairs, matchings, contracting in stages).
 - **I2. Series at 1 satisfy the rules of execution.** An instance of `ExecutionRules` for #679's series. It needs head symbols separate from the symbols inside terms, because the rules relabel the symbols of literals only.
-- **I3. Prog carries types.** Prog with a chosen predicate on scalars is an instance of #680's structure. The instance lives with the rules of execution, so the types never import programmes.
+- **I3. Prog carries types.** Prog with a chosen predicate on scalars is an instance of #680's structure. The instance lives in `Connections/`, which imports both theories, so neither theory imports the other.
 - **One type for one programme.** Three Lean types present the same programme: `EnrichedObject` (`Execution/Labelled/`), `Family` (`Lists/Families/`) and #679's `Programme` (`Lists/AtOne/`). Theory map I17.
 - **#659's programmes with groups,** extracted.
 
@@ -219,9 +318,9 @@ The check lands in the same pull request as each relocation. A rule is never on 
 
 ## 10. The order of pull requests
 
-1. **The papers onto main.** This is a separate pull request, already approved.
-2. **#673 and #674,** if the owner merges them (Section 8).
-3. **The small code moves** of Section 6, in one pull request with no statement changed.
+1. **The papers onto main** (#683), a separate pull request, already approved.
+2. **#673, then #674,** if the owner merges them (Section 8). #674 takes main in after #673 lands and is checked again.
+3. **The small code moves** of Section 6, in one pull request with no statement changed. The declaration comparison of Section 7 confirms it.
 4. **The second package's name** (Section 3): folder, Lake package and module root. Only paths and import lines change.
 5. **The core's relocation**, by the table. It also updates:
    - the root file;
@@ -259,5 +358,5 @@ The relocation pull requests update all of these. The lines are from the invento
 
 These do not block the move.
 - **"Focus."** The vocabulary note keeps "category with a focus" as the name of the setting [F] (its Section 2) while its Section 5 dissolves "focus". The setting needs a name, and the folder already avoids the word.
-- **The words used for folders.** `Width/Chains` and `Width/BinaryClauses` use the adopted words: "binary clause" for Paper IV's flows, and "the composite of a chain".
+- **The words used for folders.** `Width/Chains` and `Width/BinaryClauses` use the adopted words: "binary clause" for Paper IV's flows, and "the composite of a chain". `Width` is a folder name only. It does not make "width" the word for every count of variables.
 - **Words the inventory found in many modules,** for step 5: resolvent (81 modules), instance (51), Resource (39), hiding (32), admissible (32), residual (24), complementary (22), support (20), Quantitative (20), probe (18, two senses), counter (10, three senses).
