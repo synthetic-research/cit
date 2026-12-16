@@ -1,0 +1,339 @@
+% A Theory of Compositional Interaction I: Staging, Symmetry and Information
+% Loss.
+%
+% Conventions of this source.
+% - It compiles with LuaLaTeX and BibTeX (fontspec, unicode-math, TeX Gyre
+%   Pagella and Pagella Math). The files are plain ASCII.
+% - Lean names are declarations of the library at main 8438f77d, in the
+%   namespace TranscendentalSyntax (folder TranscendentalSyntax/) or in the
+%   namespace Contraction (folder contraction/Contraction/). Appendix D
+%   numbers them F1-F50 and C1-C6 as the repository's docs/results-map.md
+%   does. Each Lean name links to its declaration at 8438f77d through
+%   lean-links.tex, which mklinks.py generates from the library; from this
+%   folder, run
+%     python3 -I mklinks.py ../.. lean-links.tex <every .tex citing Lean>
+%   Without that file the names print without links.
+% - After each theorem, proposition, lemma, corollary, fact, claim and
+%   conjecture, a comment gives its status, in one of the forms
+%     % status: Lean <declarations>, at main 8438f77d
+%     % status: by hand, proof in the paper
+%     % status: computed, <the check in the appendix>
+%     % status: partly Lean: <what>; by hand: <what>
+%     % status: conjecture
+%     % status: open
+% - The computed checks of Appendix C are in the folder checks/, with a
+%   README.md.
+% - Quotations are exact, from text extractions of the PDFs. Those
+%   extractions drop subscripts and superscripts, print the symbol \uplus
+%   as "]" (the thesis) and put the "?" of an equation to be solved on a
+%   separate line (ES2022); all of these are restored here, and line breaks
+%   and hyphenation are undone. Page numbers are printed page numbers: for
+%   ES2022 and Girard's two preprints they equal the PDF page; for the
+%   thesis and for Maestracci--Seiller 2026 they are the PDF page minus one;
+%   for Maestracci's thesis, the PDF page minus 14 (its abstract is cited as
+%   such). Quotations keep the sources' notation.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+% Palatino for text and mathematics: TeX Gyre Pagella and Pagella Math, with
+% a little more leading for their larger letters. Lean names are set in
+% Latin Modern Mono.
+\setmainfont{texgyrepagella}[Extension=.otf, UprightFont=*-regular,
+  BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmathfont{texgyrepagella-math.otf}
+\setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular,
+  BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic,
+  Scale=MatchLowercase]
+\setmonofont{lmmono10}[Extension=.otf, UprightFont=*-regular,
+  Scale=MatchLowercase]
+\linespread{1.05}
+\usepackage{microtype}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+% Figures draw a clause instance as a row of boxes, one for each item, and a
+% link as an arc marked with its symbol.
+\usepackage{tikz}
+\usetikzlibrary{shapes.multipart,positioning,fit,arrows.meta,calc}
+\usepackage{tikz-cd}
+\tikzset{
+  ts star/.style={rectangle split, rectangle split horizontal,
+    rectangle split parts=#1, draw, rounded corners=1.5pt,
+    inner xsep=3.5pt, inner ysep=3pt, font=\small},
+  ts star/.default=1,
+  ts link/.style={semithick},
+  ts colour/.style={font=\footnotesize, inner sep=1.2pt},
+  ts block/.style={draw, densely dashed, rounded corners=5pt, inner sep=5pt},
+  ts arrow/.style={-{Stealth[length=2mm]}, semithick},
+  ts note/.style={font=\footnotesize, align=left, inner sep=1pt},
+  ts row/.style={font=\footnotesize, anchor=east},
+}
+% Citations as superscripts, kept before punctuation.
+\usepackage[super,nomove]{cite}
+% Let long addresses break after hyphens too.
+\PassOptionsToPackage{hyphens}{url}
+% Links work but are not boxed or coloured.
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+% cite.sty prints a citation with a note on the line, in brackets: set it
+% as a superscript too, so that [9, p. 17] reads as a superscript 9, p. 17,
+% with the space before it removed as for a citation without a note.
+\def\@cite#1#2{\begingroup\leavevmode
+  \@if@fillglue\lastskip\relax\unskip
+  \@tempcnta\spacefactor\/%
+  \@citess{#1\if@tempswa\@safe@activesfalse\citemid{#2}\fi}%
+  \spacefactor\@tempcnta
+  \endgroup\@restore@auxhandle}
+% The list of references is numbered 1., 2., ... to match.
+\renewcommand\@biblabel[1]{#1.}
+\makeatother
+
+% Table columns: paragraphs set ragged right, of the given width.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Long tables: captions as wide as the text, as in floating tables.
+\setlength{\LTcapwidth}{\textwidth}
+% Allow a little extra stretch before a line is left overfull.
+\setlength{\emergencystretch}{2em}
+
+% ---------------------------------------------------------------------------
+% Lean declarations
+% ---------------------------------------------------------------------------
+% Appendix app:lean lists the declarations under the item numbers of the
+% repository's results map, F1-F50 and C1-C6, cited by those numbers.
+\newcommand{\leanref}[1]{\ref{lean:#1}}
+\newenvironment{leanindex}
+  {\begin{list}{}{\setlength{\leftmargin}{2.8em}\setlength{\labelwidth}{2.4em}%
+     \setlength{\labelsep}{0.4em}\setlength{\itemsep}{4pt plus 1pt}%
+     \setlength{\parsep}{0pt}}\raggedright}
+  {\end{list}}
+\makeatletter
+\newcommand{\leanitem}[3]{\item[#1]\phantomsection
+  \protected@edef\@currentlabel{#1}\label{lean:#1}#2\par\nopagebreak
+  {\small #3\par}}
+\makeatother
+% A Lean declaration name, in typewriter type, linked to its line in the
+% library at the cited commit when the table lean-links.tex knows it. Lines
+% may break after a dot or an underscore, and between a lower-case letter or
+% digit and an upper-case letter; no hyphen is added.
+\newcommand{\leanurl}{https://github.com/synthetic-research/transcendental-syntax/blob/8438f77d/}
+\newcommand{\leanbreak}{\penalty50\relax}
+\ExplSyntaxOn
+\tl_new:N \l__paper_lean_tl
+\tl_new:N \l__paper_leankey_tl
+\NewDocumentCommand{\lean}{m}
+  {
+    \tl_set:Nn \l__paper_lean_tl {#1}
+    \tl_set:Nn \l__paper_leankey_tl {#1}
+    \tl_replace_all:Nnn \l__paper_leankey_tl { \_ } { _ }
+    \regex_replace_all:nnN { \. } { . \c{leanbreak} } \l__paper_lean_tl
+    \regex_replace_all:nnN { \c{_} } { \c{_} \c{leanbreak} } \l__paper_lean_tl
+    \regex_replace_all:nnN { ([a-z0-9]) ([A-Z]) } { \1 \c{leanbreak} \2 }
+      \l__paper_lean_tl
+    \cs_if_exist:cTF { leanpath@ \tl_to_str:N \l__paper_leankey_tl }
+      {
+        \href
+          { \leanurl \use:c { leanpath@ \tl_to_str:N \l__paper_leankey_tl } }
+          { \texttt { \tl_use:N \l__paper_lean_tl } }
+      }
+      { \texttt { \tl_use:N \l__paper_lean_tl } }
+  }
+\ExplSyntaxOff
+\newcommand{\leanpath}[2]{\expandafter\def\csname leanpath@#1\endcsname{#2}}
+\InputIfFileExists{lean-links.tex}{}{}
+% Under a statement: the Lean items and declarations that prove it, and what
+% is proved by hand.
+\newenvironment{leanline}
+  {\par\smallskip\noindent\begingroup\footnotesize\raggedright
+   \textsc{lean}\enspace\ignorespaces}
+  {\par\endgroup\smallskip}
+
+\newcommand{\papertitle}{A Theory of Compositional Interaction I:
+  Structure}
+\hypersetup{pdftitle={\papertitle}, pdfauthor={Rin Arakaki}}
+
+% ---------------------------------------------------------------------------
+% Theorem-like environments
+% ---------------------------------------------------------------------------
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{law}[theorem]{Law}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------------------------------------------------------------------------
+% Notation
+% ---------------------------------------------------------------------------
+% Execution: <P>^gamma_A is the execution of P on A for the completion
+% gamma; \exb is the same with larger brackets, for an outer execution.
+\newcommand{\ex}[1]{\mathopen{\langle}#1\mathclose{\rangle}}
+\newcommand{\exb}[1]{\bigl\langle#1\bigr\rangle}
+\newcommand{\exB}[1]{\Bigl\langle#1\Bigr\rangle}
+% Concrete symbols, upright; the designated symbol nil.
+\newcommand{\sy}[1]{\mathrm{#1}}
+\newcommand{\nil}{\mathrm{nil}}
+\newcommand{\Sym}{\mathcal{S}}              % all symbols
+\newcommand{\Var}{\mathcal{V}}              % variables
+\newcommand{\dual}{\mathrel{\bowtie}}       % complementary
+\newcommand{\ndual}{\mathrel{\not\bowtie}}
+\newcommand{\hide}{\mathbin{\setminus}}     % hiding
+\newcommand{\eqd}{\doteq}                   % an equation
+\newcommand{\var}{\sim}                     % variants
+\newcommand{\opp}[1]{\overline{#1}}         % a literal with its sign changed
+\newcommand{\parr}{\mathbin{\rotatebox[origin=c]{180}{\(\&\)}}} % par
+\newcommand{\Req}{\operatorname{Req}}
+% Ground instances, most general items, and the hull and basis of a set of
+% obligations.
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\Hull}{\operatorname{Hull}}
+\newcommand{\Basis}{\operatorname{Basis}}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\occ}{\operatorname{occ}}
+\newcommand{\linked}{\operatorname{linked}}
+\newcommand{\lit}{\operatorname{lit}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\labels}{\operatorname{labels}}
+\newcommand{\ob}{\operatorname{ob}}
+\newcommand{\con}{\operatorname{con}}
+\newcommand{\Stub}{\operatorname{Stub}}
+\newcommand{\Gad}{\operatorname{Gad}}
+\newcommand{\Clauses}{\mathrm{Clauses}}
+% Completeness, the completion that requires every literal (the old
+% "closure"); the word "closure" is kept for Paper III's biorthogonal closure.
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\sm}{\mathrm{sm}}
+% Residuals, the groupoid of labelled clauses, interaction groupoids and
+% their classes, and the observations of a programme.
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Rc}{\symcal{R}}
+\newcommand{\Int}{\symcal{I}}
+\newcommand{\pz}{\pi_0}
+\newcommand{\Res}{\operatorname{Res}}
+% Expansion and collapse; the staged and direct plain executions.
+\newcommand{\Expand}{\operatorname{Expand}}
+\newcommand{\Collapse}{\operatorname{Collapse}}
+% Polynomials over groupoids: extensions, the polynomial of execution, its
+% shapes and leaves, the excess of a substitution, factorisations.
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pol}{\mathbf{P}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\Lf}{\operatorname{Lf}}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\Fact}{\operatorname{Fact}}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\Dir}{\operatorname{Dir}}
+% The companion papers, listed before the bibliography.
+\newcommand{\compII}{\hyperlink{companion:II}{[II]}}
+\newcommand{\compIII}{\hyperlink{companion:III}{[III]}}
+\newcommand{\compIV}{\hyperlink{companion:IV}{[IV]}}
+% Readings of executions and programmes.
+\newcommand{\eqs}{\simeq_{\mathrm{set}}}
+\newcommand{\eqc}{\simeq_{\#}}
+\newcommand{\neqs}{\nsime_{\mathrm{set}}}
+\newcommand{\neqc}{\nsime_{\#}}
+% Enriched objects with the same labelled clauses.
+\newcommand{\aps}{\approx_{\mathrm{set}}}
+\newcommand{\apc}{\approx_{\#}}
+\newcommand{\naps}{\not\approx_{\mathrm{set}}}
+\newcommand{\napc}{\not\approx_{\#}}
+% Contextual equivalence for the private symbols #1: one symbol for
+% equivalence, with the private symbols as a superscript.
+\newcommand{\cxs}[1]{\simeq^{#1}_{\mathrm{set}}}
+\newcommand{\cxc}[1]{\simeq^{#1}_{\#}}
+\newcommand{\ncxs}[1]{\nsime^{#1}_{\mathrm{set}}}
+\newcommand{\ncxc}[1]{\nsime^{#1}_{\#}}
+% A link drawn in words: two linked clauses joined by a dash marked with the
+% symbol of the link.
+\providecommand{\emptyconf}{[\,]}
+\providecommand{\zs}{\mathbf{0}}
+\newcommand{\lk}[1]{\mathrel{\overset{#1}{\text{---}}}}
+% Named conditions, in small capitals.
+\newcommand{\cond}[1]{\textsc{#1}}
+\newcommand{\rigpub}[2]{\text{\cond{rigid}}_{\mathrm{pub}}(#1, #2)}
+\newcommand{\rigex}{\text{\cond{rigid}}^{\mathrm{exact}}}
+% An inference rule: premises over conclusion, with an optional name.
+\newcommand{\infrule}[3][]{%
+  \dfrac{\;#2\;}{\;#3\;}\if\relax\detokenize{#1}\relax\else
+  \;\;\text{\small\cond{#1}}\fi}
+% The house display: centred, with its rows aligned at the & marks. The
+% name is historical; displays used to be set flush left.
+\newenvironment{leftdisplay}
+  {\par\vspace{0.6\abovedisplayskip}\noindent
+   \begin{minipage}{\linewidth}\centering\(\displaystyle
+   \begin{aligned}[t]}
+  {\end{aligned}\)\end{minipage}\par\vspace{0.6\belowdisplayskip}%
+   \noindent\ignorespacesafterend}
+% A row label in derivations and witnesses.
+\newcommand{\rowlabel}[1]{\text{\cond{#1}}}
+
+% ---------------------------------------------------------------------------
+% The sources' notation, for quotations and for Appendices A and B only
+% ---------------------------------------------------------------------------
+\newcommand{\Ex}{\operatorname{Ex}}
+\newcommand{\Excl}{\operatorname{Ex}^{\mathrm{cp}}}
+\newcommand{\Exsm}{\operatorname{Ex}^{\mathrm{sm}}}
+\newcommand{\Exlab}{\operatorname{Ex}^{\mathrm{lab}}}
+\newcommand{\Exh}{\widehat{\operatorname{Ex}}}
+\newcommand{\Hide}{\operatorname{hide}}
+\newcommand{\act}{{\Downarrow}}
+\newcommand{\lb}{[\![}
+\newcommand{\rb}{]\!]}
+\newcommand{\op}{\operatorname{op}}
+
+% Macros of the sections, moved here from the section files at integration.
+% Section 4: types and configurations on positions, the groupoid of
+% configurations, families, the groupoid of one configuration with a
+% matching, merging and union, selections (marks and required types),
+% requirement sets, and the free links of an interaction.
+\newcommand{\Types}{\mathbb{T}}
+\newcommand{\Confs}{\mathbb{K}}
+\newcommand{\typ}{\operatorname{typ}}
+\newcommand{\Rk}{\Rc_{\Confs}}
+\newcommand{\Fam}{\operatorname{Fam}}
+\newcommand{\Econf}{\symcal{E}}
+\newcommand{\Merge}{\operatorname{Merge}}
+\newcommand{\Union}{\operatorname{Union}}
+\newcommand{\sel}{\mathsf{s}}
+\newcommand{\selm}{\mathsf{n}}
+\newcommand{\selq}{\mathsf{Q}}
+\newcommand{\selr}{\mathsf{R}}
+\newcommand{\fr}{\operatorname{fr}}
+% Sections 5 and 6: the input, shape and output functors of a polynomial.
+\newcommand{\polin}{\operatorname{in}}
+\newcommand{\polsh}{\operatorname{sh}}
+\newcommand{\polout}{\operatorname{out}}
+% Section 6: derivation systems and masking.
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\src}{\operatorname{src}}
+\newcommand{\Mon}{\mathbb{M}}
+\newcommand{\Ord}{\mathbb{P}}
+\newcommand{\Pat}{\mathcal{P}}
+\newcommand{\pord}{\mathrel{\vartriangleleft}}
+\newcommand{\dle}{\mathrel{\preccurlyeq}}
+% Section 8: the category of programmes and their inclusions.
+\newcommand{\Progsub}{\mathbf{Prog}_{\subseteq}}
+% Appendix A: the tag of this version of the paper in the repository.
+\newcommand{\papertag}{\texttt{[tag]}}
+
+\title{\papertitle}
+\author{Rin Arakaki}
+\date{Draft of 15 December 2026}

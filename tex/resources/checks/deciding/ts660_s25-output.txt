@@ -1,0 +1,10 @@
+scan H 2 tree nodes 7 cycle steps 18 rules 16
+scan H 3 tree nodes 15 cycle steps 38 rules 26
+scan H 4 tree nodes 31 cycle steps 78 rules 38
+scan H 5 tree nodes 63 cycle steps 158 rules 52
+scan H 6 tree nodes 127 cycle steps 318 rules 68
+scan H 7 tree nodes 255 cycle steps 638 rules 86
+scan single-invalid-leaf tests: 252
+machines: 13 root fixtures: 40800 visited states: 257065 rules: 1275 accepting cycles: 4
+larger canonical machine checks: 30
+PASS

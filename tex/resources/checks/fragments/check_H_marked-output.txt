@@ -1,0 +1,2 @@
+unbounded chain: 45 states; 6 distinct one/two-port tuples; exact closed-form agreement
+substitution-induced nonlinearity: 15 states; 2 patterns; correctly detected

@@ -1,0 +1,1 @@
+100 one-hole families; 67 cyclic; 5301 pushdown transitions; 19004 weighted summaries; exact minima agree; PASS

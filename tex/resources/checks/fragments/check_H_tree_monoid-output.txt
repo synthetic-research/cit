@@ -1,0 +1,6 @@
+factorization checks: 626 trees
+partner checks: 33586 random programmes: Counter({(True, True, 'ok'): 1786, (False, False, 'cycle'): 202, (False, False, 'anchor'): 7, (False, False, 'mismatch'): 5})
+control False cycle
+control False mismatch
+control True ok
+control False anchor

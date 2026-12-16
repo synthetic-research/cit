@@ -1,0 +1,928 @@
+% Part B writes this file.
+% ===========================================================================
+\section{Types}\label{sec:types}
+% ===========================================================================
+
+How much should a type specify? At least an interface, a predicate on its
+points and a predicate on its tests, such that the chosen points pass the
+chosen tests; the connectives of linear logic should act on these
+predicates, and the proofs of a formula should become points. There are
+three natural answers: allow any such predicates; require both to be
+closed; or require each to be the polar of the other.
+
+The unit interface already tells them apart. At $\Fone$, on $I$, the point
+$\frac12 \emptyconf$ and the test $\frac12 \emptyconf$ pass each other, as
+the augmentation of their sum is $1$; but $\eqto{\frac12 \emptyconf}$ is
+not closed, as its closure is $L_{1/2}$
+(Proposition~\ref{prop:closed-scalars}). Closing both sides gives $(I,
+L_{1/2}, L_{1/2})$, whose sides are each other's polars. Closure links the
+three answers: closing both sides of an answer of the first kind gives one
+of the second, and one of the second is a pair of answers of the third
+kind, one below the other.
+
+% ---------------------------------------------------------------------------
+\subsection{Compatible types and their maps}\label{sec:compatible}\label{sec:slack}
+% ---------------------------------------------------------------------------
+
+Points, tests and a focus give a relation $u \perp x$ on each interface.
+How does such a relation give a model of linear logic? Hyland and Schalk
+answer this for every symmetric monoidal closed category with an
+\emph{orthogonality}, a relation between the points $I \to R$ and the
+tests $R \to I$ of each object $R$ \cite{HylandSchalk2003}. We cite their
+results with the numbering of their preprint of 8~February 2001, which
+differs from that of the published version.
+
+\begin{definition}[Compatible, interval and tight types]\label{def:types}
+Fix a focus.
+\begin{enumerate}
+\item A \emph{\compat\ type} $A = (R, U, X)$ is an interface $R$ with a
+  predicate $U$ on its points and a predicate $X$ on its tests such that
+  every point satisfying $U$ passes every test satisfying $X$: $U \le
+  \pol(X)$, or equivalently $X \le \pol(U)$.
+\item It is an \emph{\intv\ type} when $U$ and $X$ are closed, and a
+  \emph{\tgt\ type} when $U = \pol(X)$ and $X = \pol(U)$.
+\item A \emph{map} $A \to B = (S, V, Y)$ is a morphism $f \colon R \to S$
+  with $f \circ U \le V$ and $Y \circ f \le X$.
+\item The \emph{dual} of $A$ is $A^* := (R^*, X, U)$.
+\end{enumerate}
+We write $\CatC$, $\CatI$ and $\CatT$ for the categories of \compat,
+\intv\ and \tgt\ types with these maps, and $\CatC(A, B)$ for the
+predicate on the morphisms $R \to S$ that says that $f$ is a map.
+\end{definition}
+
+Hyland and Schalk call \compat\ types \emph{slack}; $\CatC$ and $\CatT$
+are the two orthogonality categories that they build from an orthogonality
+\cite[Def.~8]{HylandSchalk2003}. A point of $R$ that satisfies $U$ is a
+\emph{point of $A$}, and a test that satisfies $X$ a \emph{test of $A$}.
+The \emph{point condition} $f \circ U \le V$ says that $f$ sends the
+points of $A$ to points of $B$; the \emph{test condition} $Y \circ f \le
+X$ says that a test of $B$, composed with $f$, is a test of $A$. Maps
+compose, identities are maps, and a \tgt\ type has closed sides, as polars
+are closed (Lemma~\ref{lem:polars}(3)); so $\CatT \subseteq \CatI
+\subseteq \CatC$ are full subcategories. A morphism $f \colon R \to S$ is
+also a morphism $S^* \to R^*$, the same series, and it is a map $A \to B$
+exactly when it is a map $B^* \to A^*$, the two conditions being
+exchanged; so $A \mapsto A^*$ is a contravariant functor with $A^{**} =
+A$. The two conditions are independent: at $\Fe$, on $I$, the morphism
+$\mathrm{id}_I = \zs$ meets the point condition and not the test condition
+for $(I, \eqto{\zs}, \false) \to (I, \eqto{\zs}, \eqto{\emptyconf})$, and
+the test condition and not the point condition for $(I, \eqto{\zs},
+\eqto{\emptyconf}) \to (I, \false, \eqto{\emptyconf})$.
+
+\paragraph{The extreme types.}
+Which types does every interface carry, whatever the focus? The type with
+no point and every test, and the type with every point and no test:
+\begin{leftdisplay}
+&\mathrm{L}(R) := (R, \false, \true), \qquad \mathrm{G}(R) := (R, \true,
+  \false).
+\end{leftdisplay}
+Both are \compat, as compatibility asks nothing of an empty side. Whether
+their sides are closed depends on one scalar, $s_\infty$, which has the
+weight $\infty$ at every configuration without literals
+(Section~\ref{sec:interfaces}). They are the values of the two adjoints of
+the functor that forgets the predicates. Functors $F \colon \mathcal{C}
+\to \mathcal{D}$ and $H \colon \mathcal{D} \to \mathcal{C}$ are
+\emph{adjoint}, $F \dashv H$, when there are bijections $\mathcal{D}(FA,
+B) \cong \mathcal{C}(A, HB)$, natural in $A$ and $B$; the \emph{unit} $A
+\to HFA$ and the \emph{counit} $FHB \to B$ are the morphisms that
+correspond to identities. A right adjoint preserves every limit that
+exists, and a left adjoint every colimit. Let $\mathrm{U}$ send each type
+of one of the three kinds to its interface, and each map to its series.
+
+\begin{theorem}[Adjoints]\label{thm:adjoints}
+Fix a focus $\foc$ and an interface $R$.
+\begin{enumerate}
+\item $\mathrm{L}(R)$ and $\mathrm{G}(R)$ are \compat\ types. They are
+  \intv\ types exactly when $\foc$ rejects $s_\infty$, that is, when
+  $\foc$ satisfies (U0) (Proposition~\ref{prop:fatal}), and then they are
+  \tgt.
+\item For every type $B$ on an interface $S$, every morphism $R \to S$ is
+  a map $\mathrm{L}(R) \to B$, and every morphism $S \to R$ is a map $B
+  \to \mathrm{G}(R)$.
+\item Hence $\mathrm{L} \dashv \mathrm{U} \dashv \mathrm{G}$, with
+  identities of $\Prog$ as units and counits, for \compat\ types, and, if
+  $\foc$ rejects $s_\infty$, for \intv\ types and for \tgt\ types. In each
+  case $\mathrm{U}$ is faithful, and it preserves every limit and every
+  colimit that exists.
+\item At every focus, $\mathrm{U}$ also has adjoints on \intv\ types and
+  on \tgt\ types. The types
+  \begin{leftdisplay}
+  &\mathrm{L}'(R) := \ival{\cl(\false)}{\cl(\false)} = \bigl(R,
+    \cl(\false), \true\bigr),\\
+  &\mathrm{G}'(R) := \ival{\true}{\true} = \bigl(R, \true,
+    \cl(\false)\bigr)
+  \end{leftdisplay}
+  are \tgt; for every \intv\ type $B$ on an interface $S$, every morphism
+  $R \to S$ is a map $\mathrm{L}'(R) \to B$, and every morphism $S \to R$
+  is a map $B \to \mathrm{G}'(R)$. So $\mathrm{L}' \dashv \mathrm{U} \dashv
+  \mathrm{G}'$, with identities of $\Prog$ as units and counits, for \intv\
+  types and for \tgt\ types. Moreover $\mathrm{L}' = \mathrm{L}$ and
+  $\mathrm{G}' = \mathrm{G}$ exactly when $\foc$ rejects $s_\infty$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) There is nothing to check for compatibility. The predicate $\true$ is
+closed, as it is $\pol(\false)$ (Lemma~\ref{lem:polars}(3)). If $\foc$
+rejects $s_\infty$, then $\false$ is closed on the points and on the tests
+of every interface (Proposition~\ref{prop:closed-scalars}(1)); so both
+types have closed sides, and as $\pol(\true) = \cl(\false) = \false$ and
+$\pol(\false) = \true$, both are \tgt. If $\foc$ accepts $s_\infty$, the
+scalar $s_\infty$, read as a point of $R$, passes every test $x$ of $R$:
+adding a scalar to a point adds it to every outcome, and $s + s_\infty =
+s_\infty$ for every scalar $s$ (Section~\ref{sec:interfaces}), so
+\begin{leftdisplay}
+&x \circ s_\infty = x \circ \zs + s_\infty = s_\infty.
+\end{leftdisplay}
+So $\cl(\false)$ holds of $s_\infty$, and $\mathrm{L}(R)$ is not an
+\intv\ type. Read as a test, $s_\infty$ passes every point in the same way,
+and $\mathrm{G}(R)$ is not one either.
+
+(2) A morphism $f \colon R \to S$ meets the point condition of a map
+$\mathrm{L}(R) \to B$, as $\mathrm{L}(R)$ has no point, and its test
+condition, as every test of $R$ satisfies $\true$. Dually, a morphism $S
+\to R$ meets the conditions of a map $B \to \mathrm{G}(R)$.
+
+(3) In each case $\mathrm{L}(R)$ and $\mathrm{G}(R)$ are types of the kind,
+by~(1). By~(2), the maps $\mathrm{L}(R) \to B$ are the morphisms $R \to
+\mathrm{U}B$, and the maps $A \to \mathrm{G}(R)$ are the morphisms
+$\mathrm{U}A \to R$; these bijections are identities on series, so they
+are natural, and $\mathrm{L}$ and $\mathrm{G}$, acting on morphisms as the
+identity on series, are functors. A map is determined by its series, so
+$\mathrm{U}$ is faithful; it preserves limits as a right adjoint and
+colimits as a left adjoint.
+
+(4) By Lemma~\ref{lem:polars}(2), $\pol(\cl(\false)) = \pol(\false) =
+\true$, and $\cl(\false) = \pol(\pol(\false)) = \pol(\true)$, on the
+tests as on the points; so the two types are as displayed. Their ends
+$\cl(\false)$ and $\true$ are closed, so they are \tgt\
+(Theorem~\ref{thm:intervals}(4)). Let $B = \ival{V}{V'}$. A morphism $f
+\colon R \to S$ sends $\false$ into the closed predicates $V$ and $V'$, so
+it sends $\cl(\false)$ into them (Lemma~\ref{lem:transfer}), and it is a
+map $\mathrm{L}'(R) \to B$ by Theorem~\ref{thm:intervals}(2). A morphism
+$S \to R$ sends $V$ and $V'$ into $\true$, so it is a map $B \to
+\mathrm{G}'(R)$. The adjunctions follow as in~(3). Finally
+$\mathrm{L}'(R) = \mathrm{L}(R)$ exactly when $\cl(\false) = \false$ on the
+points of $R$, and $\mathrm{G}'(R) = \mathrm{G}(R)$ exactly when the same
+holds on the tests. Both hold when $\foc$ rejects $s_\infty$, by~(1), and
+both fail when $\foc$ accepts $s_\infty$, which then satisfies
+$\cl(\false)$ as a point and as a test, by the proof of~(1).
+\end{proof}
+
+So, at a focus that rejects $s_\infty$, every type $A$ on $R$, of each
+kind, lies between two types that see nothing: the identity of $R$ is a
+map $\mathrm{L}(R) \to A$ and a map $A \to \mathrm{G}(R)$. At every focus,
+by~(4), every \intv\ type on $R$ lies in the same way between
+$\mathrm{L}'(R)$ and $\mathrm{G}'(R)$. At a focus that
+accepts $s_\infty$, the computation in the proof shows more: $s_\infty$
+passes every test of $R$, so every closed predicate on the points of $R$
+holds of it, and every \intv\ type on $R$ has the point $s_\infty$.
+
+% ---------------------------------------------------------------------------
+\subsection{Interval types}\label{sec:intervals}\label{sec:closed-sides}\label{sec:tight}
+% ---------------------------------------------------------------------------
+
+Which points does a \compat\ type $(R, U, X)$ admit? It
+\emph{guarantees} the points satisfying $U$, and it \emph{allows} the
+points satisfying $\pol(X)$, which pass all its tests; $U \le \pol(X)$,
+and $\pol(X)$ is closed. When $X$ is closed, it is $\pol(\pol(X))$, so $U$
+and $\pol(X)$ determine the type.
+
+\begin{theorem}[Interval representation]\label{thm:intervals}
+Fix a focus and an interface $R$.
+\begin{enumerate}
+\item The map $(R, U, X) \mapsto (U, \pol(X))$ is a bijection from the
+  \intv\ types on $R$ to the pairs $U \le U'$ of closed predicates on the
+  points of $R$. Its inverse is
+  \begin{leftdisplay}
+  &\ival{U}{U'} := \bigl(R, U, \pol(U')\bigr),
+  \end{leftdisplay}
+  the \intv\ type with the guaranteed points $U$ and the allowed points
+  $U'$.
+\item A morphism $f \colon R \to S$ is a map $\ival{U}{U'} \to
+  \ival{V}{V'}$ exactly when $f \circ U \le V$ and $f \circ U' \le V'$.
+\item $\ival{U}{U'}^* = \ival{\pol(U')}{\pol(U)}$.
+\item The \tgt\ types are the intervals $\ival{U}{U}$. Between \tgt\
+  types, a morphism meets the point condition exactly when it meets the
+  test condition.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) If $U$ and $X$ are closed and $U \le \pol(X)$, then $U' := \pol(X)$
+is closed, $U \le U'$, and $\pol(U') = \cl(X) = X$. Conversely, for
+closed $U \le U'$, the predicate $\pol(U')$ is closed, and $\pol(\pol(U'))
+= U'$, so $U \le \pol(\pol(U'))$. (2) The point conditions agree. By
+transfer (T), the test condition $\pol(V') \circ f \le \pol(U')$ says $f
+\circ U' \le \pol(\pol(V')) = V'$ (Lemma~\ref{lem:transfer}). (3) The
+dual $(R^*, \pol(U'), U)$ has the guaranteed points $\pol(U')$, and the
+polar of its tests $U$ is $\pol(U)$. (4) A \tgt\ type $(R, U, X)$ has
+$\pol(X) = U$, so it is $\ival{U}{U}$; and $\ival{U}{U} = (R, U,
+\pol(U))$ is \tgt, as $U$ is closed. Between $\ival{U}{U}$ and
+$\ival{V}{V}$, the test condition is $f \circ U \le V$, by the proof
+of~(2).
+\end{proof}
+
+So an \intv\ type $\ival{U}{U'}$ is a pair of \tgt\ types $\ival{U}{U}$
+and $\ival{U'}{U'}$ with $U \le U'$, and its maps are the morphisms that
+are maps of \tgt\ types at both ends. At a focus that rejects $s_\infty$,
+$\mathrm{L}(R) = \ival{\false}{\false}$ and $\mathrm{G}(R) =
+\ival{\true}{\true}$.
+
+\begin{example}[An interval on one symbol]\label{ex:interval}
+At $\Fe$, the point $u = [\sy a^+(y)]$ and the test $x = [\sy a^-(y)]$ of
+Example~\ref{ex:one-symbol} pass each other. Let $U := \cl\eqto{u}$ and
+$U' := \pol\eqto{x}$; as $U'$ is closed and $U'(u)$, $U \le U'$
+(Figure~\ref{fig:interval}). The instance $u_0$ is allowed, as $x \circ
+u_0 = \emptyconf$, and not guaranteed, as the test $x_1$ passes $u$ and
+fails $u_0$. The same holds at $\Fone$. At every focus that rejects
+$s_\infty$, $(I, \false, \false) = \ival{\false}{\true}$ is an \intv\ type
+that is not \tgt, as $\false$ is then closed on the points and the tests of
+$I$ (Proposition~\ref{prop:closed-scalars}(1)), and $\false \ne \true$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[rounded corners] (-3.6, -1.75) rectangle (3.6, 1.75);
+  \node[ts label, anchor=north west] at (-3.5, 1.7) {the points of
+    $\{\sy a\}$};
+  \draw (0.2, -0.2) ellipse (3.05 and 1.4);
+  \node[ts label, anchor=west] at (0.6, 0.2) {$U' = \pol\eqto{x}$};
+  \node[ts label, anchor=west] at (0.6, -0.15) {allowed};
+  \draw (-1.05, -0.3) ellipse (1.5 and 0.9);
+  \node[ts label] at (-1.05, 0.1) {$U = \cl\eqto{u}$};
+  \node[ts label] at (-1.05, -0.25) {guaranteed};
+  \fill (-1.05, -0.8) circle (1.3pt) node[right, ts label] {$u$};
+  \fill (1.55, -0.65) circle (1.3pt) node[right, ts label] {$u_0$};
+\end{tikzpicture}
+\caption{The interval $\ival{U}{U'}$ of Example~\ref{ex:interval} at
+$\Fe$. The test $x_1$ passes $u$ and fails $u_0$, which is allowed and
+not guaranteed. The ends are the \tgt\ types $\ival{U}{U}$ and
+$\ival{U'}{U'}$.}
+\label{fig:interval}
+\end{figure}
+
+A pair of \tgt\ types with $U \le U'$ is also an arrow between them. Let
+$\CatT^{\to}$ be the arrow category of $\CatT$: its objects are the maps
+$g \colon A_0 \to A_1$ of \tgt\ types, and a morphism from $g$ to $h
+\colon B_0 \to B_1$ is a pair $(f_0, f_1)$ of maps with $f_1 \circ g = h
+\circ f_0$. Let $\CatE$ be its full subcategory on the arrows whose series
+is the identity of an interface.
+
+\begin{proposition}[The arrow picture]\label{prop:arrows}
+Sending an \intv\ type $\ival{U}{U'}$ on $R$ to the arrow $\mathrm{id}_R
+\colon \ival{U}{U} \to \ival{U'}{U'}$, and a map $f$ to $(f, f)$, is an
+isomorphism of categories
+\begin{leftdisplay}
+&\CatI \cong \CatE.
+\end{leftdisplay}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Theorem~\ref{thm:intervals}(4), $\mathrm{id}_R$ is a map $\ival{U}{U}
+\to \ival{U'}{U'}$ exactly when $U \le U'$; so the objects of $\CatE$ on
+$R$ are the intervals on $R$ (Theorem~\ref{thm:intervals}(1)). A morphism
+$(f_0, f_1) \colon \mathrm{id}_R \to \mathrm{id}_S$ has $f_1 \circ
+\mathrm{id}_R = \mathrm{id}_S \circ f_0$, so $f_0 = f_1 =: f$, a map at
+both ends; by Theorem~\ref{thm:intervals}(2) these are the maps of the
+intervals. Composition and identities agree.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsection{Universal approximations}\label{sec:closing}
+% ---------------------------------------------------------------------------
+
+A \compat\ type can be given closed sides by closing its points, its
+tests, or both. Which of these is a best approximation? Best
+approximations are adjoints. When $H \colon \mathcal{D} \to \mathcal{C}$
+is the inclusion of a full subcategory, a left adjoint $F$ of $H$ is a
+\emph{reflection}: every map from $A$ into the subcategory factors
+uniquely through the unit $A \to FA$. Dually, a right adjoint of an
+inclusion is a \emph{coreflection}. Closure is a reflection of the
+predicates on points onto the closed ones: $U \le K$ exactly when $\cl(U)
+\le K$, for closed $K$ (Lemma~\ref{lem:polars}(3)).
+
+The full subcategories of $\CatC$ on the \compat\ types with closed
+points and with closed tests are written $\CatCp$ and $\CatCt$. Put
+\begin{leftdisplay}
+&\clp(R, U, X) := (R, \cl(U), X), \qquad \clt(R, U, X) := (R, U,
+  \cl(X)),
+\end{leftdisplay}
+on objects, and let both act on maps as the identity on series.
+
+\begin{proposition}[Closing one side]\label{prop:closing}
+\leavevmode
+\begin{enumerate}
+\item $\clp$ is a functor $\CatC \to \CatCp$, left adjoint to the
+  inclusion: $\CatC(\clp A, B) = \CatC(A, B)$ for every $B$ with closed
+  points, and the unit is $\mathrm{id}_R \colon A \to \clp A$.
+\item $\clt$ is a functor $\CatC \to \CatCt$, right adjoint to the
+  inclusion: $\CatC(A, \clt B) = \CatC(A, B)$ for every $A$ with closed
+  tests, and the counit is $\mathrm{id}_S \colon \clt B \to B$.
+\item $\clp$ restricts to a reflection of $\CatCt$ onto $\CatI$, and
+  $\clt$ to a coreflection of $\CatCp$ onto $\CatI$. The identity is a map
+  $A \to \clp \clt A$ exactly when the tests of $A$ are closed, and a map
+  $\clp \clt A \to A$ exactly when its points are.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) As $U \le \pol(X)$ and $\pol(X)$ is closed, $\cl(U) \le \pol(X)$, so
+$\clp A$ is \compat. If $V$ is closed, then $f \circ U \le V$ exactly when
+$f \circ \cl(U) \le V$, by transfer (Lemma~\ref{lem:transfer}) and $U \le
+\cl(U)$, and the test conditions are the same; so $\CatC(\clp A, B) =
+\CatC(A, B)$, an identity on series, hence natural. A map $A \to B$ sends
+$U$ into $\cl(V)$, hence $\cl(U)$ into $\cl(V)$: $\clp$ is a functor.
+(2) is dual, as $(\clp A)^* = \clt(A^*)$. (3) The restrictions have the
+same proofs. The identity is a map $A \to (R, \cl(U), \cl(X))$ exactly
+when $\cl(X) \le X$, as $U \le \cl(U)$, and a map back exactly when
+$\cl(U) \le U$.
+\end{proof}
+
+Each side alone thus has a best closing. Both sides together have none, at
+any of the five foci, and in a strong sense: no functor at all is a best
+way of closing both sides.
+
+\begin{theorem}[No best closing]\label{thm:no-closing}
+Fix a focus that rejects $s_\infty$, so that $\false$ is closed on the
+points and on the tests of every interface
+(Proposition~\ref{prop:closed-scalars}(1)).
+\begin{enumerate}
+\item If a \compat\ type $(R, \false, Y)$ has a reflection into $\CatI$,
+  then there is a largest closed predicate below $Y$.
+\item If the inclusion $\CatI \to \CatC$ has a left or a right adjoint,
+  then, on every interface, ``$Y_i$ for some $i$'' is closed for every
+  family of closed predicates $Y_i$ on the tests, and likewise on the
+  points.
+\item At each of the five foci, and at every focus that rejects $\zs$ and
+  is not absorbing (Definition~\ref{def:absorbed}), some interface $R$ has
+  closed predicates $Y_0$ and $Y_1$ on its tests such that $Y :=$ ``$Y_0
+  \orp Y_1$'' is not closed. So the \compat\ type $(R, \false, Y)$ has no
+  reflection into $\CatI$, $(R^*, Y, \false)$ has no coreflection, and the
+  inclusion $\CatI \to \CatC$ has neither a left nor a right adjoint. With
+  $E^k_n$ the configuration of $n$ literals $\sy a^+(c_k)$, for $c_0 =
+  \nil$ and $c_1 = (\nil, \nil)$, one can take:
+  \begin{enumerate}
+  \item[(a)] at every focus that rejects $\zs$ and is not absorbing, as
+    $\Fe$, $\Fone$ and $\foc_+$ are (Proposition~\ref{prop:classes}), $R
+    = I$, $Y_0 = \eqto{\zs}$ and $Y_1 = \foc$;
+  \item[(b)] at $\Ffin$ and at $\FGoI$, $R = \{\sy a\}$, with the sign
+    $+$, and $Y_k = \pol(\eqto{u_k})$ for $k = 0, 1$, where $u_k :=
+    \sum_{n \ge 1} 2^{-n} \, E^k_n$;
+  \item[(c)] at $\Fset$, $R = \{\sy a\}$, $Y_0 = \pol(\eqto{u})$ and $Y_1
+    = \pol(\eqto{\zs})$, where $u := [\sy a^+(c_0)] + [\sy a^+(c_1),
+    \nil]$, whose second clause has the plain term $\nil$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{app:no-closing}) shows first that a reflection
+$\eta \colon (R, \false, Y) \to FA$ into $\CatI$ is an isomorphism of
+$\Prog$, as $FA$ can have no point; the tests of $FA$, carried back along
+$\eta$, are then the largest closed predicate below $Y$. A left adjoint of
+the inclusion would give every $(R, \false, Y)$ a reflection, and a right
+adjoint $H$ the left adjoint $A \mapsto H(A^*)^*$; and a largest closed
+predicate below ``$Y_0 \orp Y_1$'' would lie above its closure. So~(3)
+comes down to showing that $Y$ is not closed. In~(a) this is the join of
+the closed predicates $\eqto{\zs}$ and $\foc$ on $I$
+(Proposition~\ref{prop:closed-scalars}(3)); a focus that is not absorbing
+rejects $s_\infty$, as one that accepted $s_\infty$ would absorb it, so
+the standing hypothesis holds there. In~(b) and~(c) the proof exhibits a
+test that satisfies $\cl(Y)$ and neither $Y_0$ nor $Y_1$.
+
+The witnesses of~(b) and~(c) need a literal. On $I$, at $\Ffin$, $\FGoI$
+and $\Fset$, ``$Y_i$ for some $i$'' is closed for every family of closed
+predicates $Y_i$, as the closed predicates on $I$ form a chain there
+(Proposition~\ref{prop:closed-scalars}(4)); these three foci are absorbing
+(Proposition~\ref{prop:classes}), so~(a) does not apply to them. At $\Ffin$ and $\FGoI$ the obstruction is a
+convexity: the outcomes of the tests $x_{\lambda_0, \lambda_1} :=
+\lambda_0 [\sy a^-(c_0)] + \lambda_1 [\sy a^-(c_1)]$ are sums of monomials
+in $\lambda_0$ and $\lambda_1$, so by the Cauchy--Schwarz inequality a
+point that passes $x_{1,4}$ and $x_{4,1}$ passes $x_{2,2}$, which neither
+$u_0$ nor $u_1$ does. These two points have infinitely many clauses, as
+series at $1$ may. At $\Fset$ the obstruction is a plain term, and the
+points and tests of~(c) are presented by finite programmes with the
+weights $1$.
+
+Every \compat\ type $A = (R, U, X)$ lies in an interval, $\ival{\cl(U)}
+{\pol(X)}$, that of $\clp \clt A$; we call it the \emph{interval of $A$}.
+\Compat\ types with the same interval need not be isomorphic: at $\Fe$,
+$(I, \false, \eqto{2 \emptyconf})$ and $(I, \false, \eqto{3
+\emptyconf})$ both have the interval $\ival{\false}{\false}$, as no scalar
+passes their tests, and a map from the first to the second would need a
+scalar $f$ with $f + 3 \emptyconf = 2 \emptyconf$.
+
+The ends of an interval are best approximations by \tgt\ types, from below
+and from above. Let $\iota \colon \CatT \to \CatI$ be the inclusion, and
+put
+\begin{leftdisplay}
+&\lowf \ival{U}{U'} := \ival{U}{U}, \qquad \upf \ival{U}{U'} :=
+  \ival{U'}{U'},
+\end{leftdisplay}
+both acting on maps as the identity on series.
+
+\begin{theorem}[The ends are adjoints]\label{thm:ends}
+$\lowf$ and $\upf$ are functors $\CatI \to \CatT$, and $\upf \dashv \iota
+\dashv \lowf$, with identities of $\Prog$ as units and counits. Moreover
+$\lowf(A^*) = (\upf A)^*$ and $\upf(A^*) = (\lowf A)^*$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Under the isomorphism $\CatI \cong \CatE$ of
+Proposition~\ref{prop:arrows},
+$\lowf$ and $\upf$ are the domain and the codomain, and $\iota$ is $A
+\mapsto \mathrm{id}_A$. In every arrow category $\mathcal{C}^{\to}$, for
+an arrow $g \colon a \to b$ and an object $c$, a morphism $g \to
+\mathrm{id}_c$ is a pair $(f_0, f_1)$ with $f_1 \circ g = f_0$, so it is
+determined by $f_1 \in \mathcal{C}(b, c)$; and a morphism $\mathrm{id}_c
+\to g$ is a pair with $f_1 = g \circ f_0$, determined by $f_0 \in
+\mathcal{C}(c, a)$. These bijections are natural, so $\mathrm{cod} \dashv
+\mathrm{id} \dashv \mathrm{dom}$, with the units and counits $(g,
+\mathrm{id}_b)$ and $(\mathrm{id}_a, g)$. As $\CatE$ contains
+$\mathrm{id}_A$ for every \tgt\ type $A$, and the domain and codomain of
+an object of $\CatE$ are \tgt, both adjunctions restrict to $\CatE$; on $g
+= \mathrm{id}_R$ the units and counits are $\mathrm{id}_R$. Duality
+reverses arrows, so it exchanges domain and codomain: $\lowf(A^*) =
+\ival{\pol(U')}{\pol(U')} = (\upf A)^*$ by
+Theorem~\ref{thm:intervals}(3).
+\end{proof}
+
+So every map from a \tgt\ type into $A$ factors through $\lowf A$, and
+every map from $A$ into a \tgt\ type factors through $\upf A$:
+\[
+\begin{tikzcd}[column sep=small]
+  \lowf A \arrow[r, "\mathrm{id}"] & A \arrow[r, "\mathrm{id}"] & \upf A.
+\end{tikzcd}
+\]
+
+% ---------------------------------------------------------------------------
+\subsection{Tensor and par}\label{sec:tensor}
+% ---------------------------------------------------------------------------
+
+How do the connectives act on the three kinds? A \emph{$*$-autonomous}
+category models multiplicative linear logic: it has a symmetric monoidal
+product $\tp$ with a unit $\unitp$, and an involution $A \mapsto A^*$ with
+natural bijections between the maps $A \tp B \to C^*$ and the maps $A \to
+(B \tp C)^*$; the par is $A \tm B := (A^* \tp B^*)^*$, with the unit
+$\unitm := (\unitp)^*$, and the maps $A \to B$ correspond to the maps
+$\unitp \to A^* \tm B$. It is \emph{compact closed} when every object has
+a dual in the monoidal sense, as in $\Prog$ (Theorem~\ref{thm:prog}),
+which is $*$-autonomous with $\tm = \tp$.
+
+\begin{definition}[Tensors]\label{def:tensors}
+For \compat\ types $A = (R, U, X)$ and $B = (S, V, Y)$, read a test $z$ of
+$R \otimes S$ as a morphism $R \to S^*$, and a point $v$ of $S$ as a test
+of $S^*$; let
+\begin{leftdisplay}
+&A \ctp B := \bigl(R \otimes S,\ U + V,\ \CatC(A, B^*)\bigr),\\
+&\CatC(A, B^*)(z) := \bigl((u : \Point(R)) \to U(u) \to Y(z \circ
+  u)\bigr)\\
+&\hphantom{\CatC(A, B^*)(z) := {}} \text{and } \bigl((v : \Point(S)) \to
+  V(v) \to X(v \circ z)\bigr),\\
+&A \ctm B := (A^* \ctp B^*)^*, \qquad \cunitp := (I, \eqto{\zs}, \foc),
+  \qquad \cunitm := (\cunitp)^*.
+\end{leftdisplay}
+For \intv\ types $A$ and $B$, let
+\begin{leftdisplay}
+&A \tp B := \clp(A \ctp B), \qquad A \tm B := (A^* \tp B^*)^*,\\
+&\unitp := (I, \pol(\foc), \foc), \qquad \unitm := (\unitp)^*.
+\end{leftdisplay}
+Here $A \tp B$ is an \intv\ type, as the tests of $A \ctp B$ are closed
+(Theorem~\ref{thm:interval-formulas}(1)).
+\end{definition}
+
+So the points of $A \ctp B$ are the sums $u + v$ alone, and its tests are
+the maps $A \to B^*$, as $B^* = (S^*, Y, V)$. The units of the par are
+$\cunitm = (I, \foc, \eqto{\zs})$ and $\unitm = (I, \foc, \pol(\foc))$.
+
+\begin{proposition}[The \compat\ tensor]\label{prop:compatible-maps}
+Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ be \compat\
+types.
+\begin{enumerate}
+\item $A \ctp B$ is a \compat\ type, and $A^* \ctm B = (R^* \otimes S,\
+  \CatC(A, B),\ U + Y)$: its points are the maps $A \to B$.
+\item \emph{Currying.} $\CatC(A \ctp B, C) = \CatC(A, B^* \ctm C)$, as
+  predicates on the series on $R^* \otimes S^* \otimes Q$: a series $f$
+  satisfies them exactly when
+  \begin{leftdisplay}
+  &\text{(i)} && W\bigl((u + v + f)_{R \cup S}\bigr) \text{ whenever }
+    U(u) \text{ and } V(v),\\
+  &\text{(ii)} && Y\bigl((u + f + z)_{R \cup Q}\bigr) \text{ whenever }
+    U(u) \text{ and } Z(z),\\
+  &\text{(iii)} && X\bigl((v + f + z)_{S \cup Q}\bigr) \text{ whenever }
+    V(v) \text{ and } Z(z),
+  \end{leftdisplay}
+  for points $u$ of $R$ and $v$ of $S$ and tests $z$ of $Q$, each
+  condition with its own quantifiers.
+\item \emph{Unit.} $A \ctp \cunitp = A$.
+\item \emph{Structure.} $\CatC$ is $*$-autonomous, with the tensor $\ctp$,
+  the dual $A \mapsto A^*$ and the unit $\cunitp$. On maps $f \colon A \to
+  A'$ and $g \colon B \to B'$ the tensor and the par act as $f + g$, and
+  the forgetful functor to $\Prog$ preserves the structure. The internal
+  hom from $A$ to $\cunitm$ is $A^* \ctm \cunitm = A^*$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By staging (Lemma~\ref{lem:at-one}), $z \circ (u + v) = (z \circ u +
+v)_S$, the outcome of $v$ against the test $z \circ u$ of $S$; so a test
+satisfying $\CatC(A, B^*)$ passes every sum $u + v$ with $U(u)$ and
+$V(v)$, as $V \le \pol(Y)$. By definition, $A^* \ctm B = (A \ctp B^*)^*$,
+whose tests $\CatC(A, B^{**})$ become its points. (2) Both sides unfold,
+by staging, to (i), (ii) and (iii) (Appendix~\ref{app:currying}). (3) The
+points are $U + \eqto{\zs} = U$. A test $z$ satisfies $\CatC(A,
+(\cunitp)^*)$ when $z \circ U \le \foc$, that is, $\pol(U)(z)$, and $X(\zs
+\circ z)$, that is, $X(z)$; as $X \le \pol(U)$, the tests are $X$. (4) The
+tests of $(A \ctp B) \ctp C$ and of $A \ctp (B \ctp C)$ are both $\CatC(A
+\ctp B, C^*)$, by currying with $C^*$ in place of $C$, and their points
+are the sums $u + v + w$; so the associativity isomorphism of $\Prog$,
+which relabels, is a map, and so are the other structure maps. Currying
+is then the $*$-autonomous structure, and the unit law gives the internal
+hom (Appendix~\ref{app:compatible-star}).
+\end{proof}
+
+The \compat\ tensor does not suit \intv\ types, as the sums $u + v$ need
+not form a closed predicate. For \intv\ types $A$ and $B$, the types $A
+\ctp B$ and $A \tp B$ have the same tests, by definition, but not the same
+points: at $\Fe$, $A := (I, \eqto{\frac35 \emptyconf}, \eqto{\frac25
+\emptyconf})$ is \tgt, and $A \ctp A = (I, \eqto{\frac65 \emptyconf},
+\false)$ is not, while $A \tp A = (I, \true, \false)$. That $\CatC$ is
+$*$-autonomous is due to Hyland and Schalk \cite[Props~4.17
+and~5.3]{HylandSchalk2003}; the proof of~(4) gives the series of its
+structure maps.
+
+\begin{theorem}[Interval formulas]\label{thm:interval-formulas}
+Let $A = \ival{U}{U'}$ on $R$ and $B = \ival{V}{V'}$ on $S$ be \intv\
+types.
+\begin{enumerate}
+\item The tests of $A \ctp B$ are $\pol(U + V') \wedge \pol(U' + V)$, a
+  closed predicate, and
+  \begin{leftdisplay}
+  &A \tp B = \bigl\langle U \tp V,\ (U \tp V') \vee (U' \tp V)
+    \bigr\rangle,\\
+  &A \tm B = \bigl\langle (U \tm V') \wedge (U' \tm V),\ U' \tm V'
+    \bigr\rangle,\\
+  &\unitp = \ival{\pol(\foc)}{\pol(\foc)}, \qquad \unitm =
+    \ival{\foc}{\foc}.
+  \end{leftdisplay}
+\item For closed $K$ and $W$ on the points of $R$ and $S$, the points of
+  $\pol(K) \tm W$ are the morphisms $f$ with $f \circ K \le W$, the maps
+  $\ival{K}{K} \to \ival{W}{W}$. So a map $A \to B$ is a morphism that
+  is a map at both ends, $\lowf A \to \lowf B$ and $\upf A \to \upf B$,
+  and the maps $A \to B$ are the guaranteed points of $A^* \tm B$:
+  \begin{leftdisplay}
+  &\CatI(A, B) = \bigl(\pol(U) \tm V\bigr) \wedge \bigl(\pol(U') \tm
+    V'\bigr).
+  \end{leftdisplay}
+\item $\CatI$ and $\CatT$ are $*$-autonomous, with these tensors, duals
+  and units, and $\iota$ and the forgetful functors to $\Prog$ preserve the
+  structure. The maps $\unitp \to A$ are the points satisfying $U$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{app:interval-formulas}) unfolds the definitions
+by staging. For~(1), a test $z$ of $A \ctp B$, read as a morphism $R \to
+S^*$, sends $U$ to points of $B^*$, the tests $\pol(V')$ of $B$, exactly
+when $\pol(U + V')(z)$, as $(z \circ u) \circ v' = z \circ (u + v')$; and
+likewise $V \circ z \le \pol(U')$ says $\pol(U' + V)(z)$. So the tests of
+$A \ctp B$ are the polar of ``$(U + V') \orp (U' + V)$'', whose closure is
+$(U \tp V') \vee (U' \tp V)$ (Lemma~\ref{lem:polars}(4)). For~(3), with
+\intv\ types $A$, $B$ and $C$, Proposition~\ref{prop:closing} and
+currying give
+\begin{leftdisplay}
+\CatI(A \tp B, C) &= \CatC(A \ctp B, C)\\
+&= \CatC(A, B^* \ctm C)\\
+&= \CatC\bigl(A, \clt(B^* \ctm C)\bigr)\\
+&= \CatI(A, B^* \tm C):
+\end{leftdisplay}
+the first equality holds as $\clp$ is a reflection and $C$ has closed
+points, the second is currying, the third holds as $\clt$ is a
+coreflection and $A$ has closed tests, and the last as $B^* \tm C = (B
+\tp C^*)^* = \clt(B^* \ctm C)$. With $C^*$ in place of $C$, these
+identities on series give the $*$-autonomous structure; the structure maps
+are those of $\Prog$, which relabel.
+
+\paragraph{The adjoints and the tensor.}
+Kelly's doctrinal adjunction says how the adjoints of a strong monoidal
+functor meet the tensor \cite{Kelly1974}: the left adjoint is oplax
+monoidal, and the right adjoint is lax. For the ends, $\iota$ is strict
+monoidal, so $\upf$ is oplax and $\lowf$ is lax
+(Proposition~\ref{prop:ends-tensor}). For the adjoints of
+Theorem~\ref{thm:adjoints}, the forgetful functor is strict, and the types
+$\mathrm{L}(R)$ absorb every tensor.
+
+\begin{corollary}[The adjoints and the tensor]\label{cor:adjoints-tensor}
+Fix a focus and one of the three kinds; write $\otimes$ and $\parr$ for
+the tensor and the par of the kind, and $1$ for the unit of its tensor.
+\begin{enumerate}
+\item $\mathrm{U}$ is strict symmetric monoidal and commutes with the
+  duals: $\mathrm{U}(A \otimes B) = \mathrm{U}A \otimes \mathrm{U}B$,
+  $\mathrm{U}1 = I$ and $\mathrm{U}(A^*) = (\mathrm{U}A)^*$, and
+  $\mathrm{U}$ sends the structure maps of the kind to those of $\Prog$.
+\item Let the kind be \compat, or let the focus reject $s_\infty$. For
+  every type $B$ on $S$,
+  \begin{leftdisplay}
+  &\mathrm{L}(R) \otimes B = \mathrm{L}(R \otimes S), \qquad
+    \mathrm{G}(R) \parr B = \mathrm{G}(R \otimes S).
+  \end{leftdisplay}
+  For \intv\ and \tgt\ types, at every focus,
+  $\mathrm{L}'(R) \otimes B = \mathrm{L}'(R \otimes S)$ and
+  $\mathrm{G}'(R) \parr B = \mathrm{G}'(R \otimes S)$.
+\item Under the hypothesis of~(2), $\mathrm{L}$ is oplax monoidal, with
+  the identities $\mathrm{L}(R \otimes R') \to \mathrm{L}(R) \otimes
+  \mathrm{L}(R')$ as its binary comparisons and the empty series
+  $\mathrm{L}(I) \to 1$ as its unit comparison. There is no map $1 \to
+  \mathrm{L}(I)$, so the unit comparison is not invertible, and
+  $\mathrm{L}$ is not strong monoidal.
+\end{enumerate}
+A \tgt\ type with no point is $\mathrm{L}(R)$, and a \tgt\ type with no
+test is $\mathrm{G}(R)$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The interfaces of $A \otimes B$, $1$ and $A^*$ are $R \otimes S$, $I$
+and $R^*$ (Definition~\ref{def:tensors}), and the structure maps of the
+kind are those of $\Prog$ (Proposition~\ref{prop:compatible-maps}(4),
+Theorem~\ref{thm:interval-formulas}(3)).
+
+(2) For \compat\ types, the points of $\mathrm{L}(R) \ctp B$ are the sums
+of a point of $\mathrm{L}(R)$ and one of $B$, and there are none; its
+tests are the maps $\mathrm{L}(R) \to B^*$, which are all the morphisms
+(Theorem~\ref{thm:adjoints}(2)). For \intv\ and \tgt\ types,
+$\mathrm{L}(R) = \ival{\false}{\false}$, and by
+Theorem~\ref{thm:interval-formulas}(1) both ends of $\mathrm{L}(R) \tp B$
+are joins of predicates $\false \tp W = \cl(\false + W) = \cl(\false)$,
+which is $\false$ as the focus rejects $s_\infty$. For the par,
+$\mathrm{G}(R)^* = \mathrm{L}(R^*)$, so
+\begin{leftdisplay}
+&\mathrm{G}(R) \parr B = \bigl(\mathrm{L}(R^*) \otimes B^*\bigr)^* =
+  \mathrm{L}(R^* \otimes S^*)^* = \mathrm{G}(R \otimes S).
+\end{leftdisplay}
+For $\mathrm{L}'(R) = \ival{\cl(\false)}{\cl(\false)}$, both ends of
+$\mathrm{L}'(R) \tp B$ are joins of predicates $\cl(\false) \tp W =
+\cl(\cl(\false) + W)$, by Theorem~\ref{thm:interval-formulas}(1). A point
+$x$ of $R$ that satisfies $\cl(\false) = \pol(\true)$ passes every test of
+$R$. For a point $w$ of $S$ and a test $z$ of $R \otimes S$, staging gives
+$z \circ (x + w) = (z \circ w) \circ x$, the outcome of $x$ against the
+test $z \circ w$ of $R$ (Lemma~\ref{lem:at-one}), so $x + w$ passes $z$.
+So $\cl(\false) + W \le \cl(\false)$ on $R \otimes S$, and both ends are
+$\cl(\false)$, the bottom of $C(R \otimes S)$ (Lemma~\ref{lem:polars}(4)):
+$\mathrm{L}'(R) \otimes B = \mathrm{L}'(R \otimes S)$. The par follows as
+for $\mathrm{G}$, since $\mathrm{G}'(R)^* = \ival{\pol(\true)}{\pol(\true)}
+= \mathrm{L}'(R^*)$ (Theorem~\ref{thm:intervals}(3)).
+
+(3) By~(2) and Theorem~\ref{thm:adjoints}(2), the identities and the
+empty series $\zs = \mathrm{id}_I$ are maps, as they leave types
+$\mathrm{L}(\cdot)$. The laws of an oplax monoidal functor are equations
+between series, and they hold in $\Prog$, as the comparison series are
+identities; these comparisons are the transposes of $\mathrm{id}_{R
+\otimes R'}$ and $\mathrm{id}_I$, which Kelly's doctrinal adjunction gives
+the left adjoint of the strict monoidal $\mathrm{U}$. The unit $1$ has the
+point $\zs$: $\cunitp$ by definition, and $\unitp$ as $\zs + x = x$ for
+every test $x$ of $\unitp$, so that $\pol(\foc)(\zs)$; and
+$\mathrm{L}(I)$ has no point; a map $1 \to \mathrm{L}(I)$ would send $\zs$
+to a point of $\mathrm{L}(I)$.
+
+Lastly, a \tgt\ type with no point is $(R, \false, \pol(\false)) =
+\mathrm{L}(R)$, and one with no test is $(R, U, \false)$ with $U =
+\pol(\false) = \true$: $\mathrm{G}(R)$.
+\end{proof}
+
+So a tensor with a factor $\mathrm{L}(R)$ has no point and every test. In
+particular, let the focus reject $s_\infty$, and let $A$ be a \tgt\ type
+with no point or no test. One of $A$ and $A^*$ is then of the form
+$\mathrm{L}(\cdot)$, so every tensor $D$ with the factors $A$ and $A^*$ is
+$\mathrm{L}(\mathrm{U}D) = \ival{\false}{\false}$, and every morphism from
+the interface of $D$ to itself is a map $D \to D$
+(Theorem~\ref{thm:adjoints}(2)).
+
+\begin{proposition}[The ends of a tensor]\label{prop:ends-tensor}
+Let $A = \ival{U}{U'}$, $B = \ival{V}{V'}$ and $A_k = \ival{U_k}{U'_k}$,
+for $1 \le k \le n$, be \intv\ types.
+\begin{enumerate}
+\item $\lowf(A \tp B) = \lowf A \tp \lowf B$ and $\upf(A \tm B) = \upf A
+  \tm \upf B$, and $\lowf$ and $\upf$ fix the units. The identity is a map
+  $\upf(A \tp B) \to \upf A \tp \upf B$ and a map $\lowf A \tm \lowf B \to
+  \lowf(A \tm B)$. So $\lowf$ is strict for $\tp$ and lax for $\tm$, and
+  $\upf$ is strict for $\tm$ and oplax for $\tp$.
+\item For every $n \ge 0$ and every bracketing, $A_1 \tp \dots \tp A_n$
+  has the lower end $U_1 \tp \dots \tp U_n$ and the upper end
+  \begin{leftdisplay}
+  &\bigvee_{i_1 + \dots + i_n \le 1} F_{i_1}(A_1) \tp \dots \tp
+    F_{i_n}(A_n),
+  \end{leftdisplay}
+  where $F_0(A_k) := U_k$ and $F_1(A_k) := U'_k$, and the empty tensor, for $n = 0$, is $\unitp$ and $\pol(\foc)$. For
+  $n \ge 1$, the term with every $i_k = 0$ lies below the others, and the
+  upper end is the join of the $n$ tensors with one factor at its upper
+  end. For $n = 0$ that join would be empty, and the upper end is
+  $\pol(\foc)$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Both parts are read off Theorem~\ref{thm:interval-formulas}(1): (1) as
+$\tp$ and $\tm$ are monotone, and (2) by induction on the bracketing, as
+$\tp$ preserves joins in each argument (Appendix~\ref{app:ends-tensor}).
+
+So the \intv\ tensor is not the tensor of arrows taken end by end, which
+would give $\ival{U \tp V}{U' \tp V'}$; Example~\ref{ex:comparisons} shows
+the difference. Read $\ival{U}{U'}$ as a filtration with two steps, $F_0
+:= U \le F_1 := U'$. Filtrations have the tensor
+\begin{leftdisplay}
+&(F \otimes G)_n := \bigvee_{i + j \le n} F_i \tp G_j;
+\end{leftdisplay}
+the \intv\ tensor keeps its steps $0$ and $1$, and so drops the term $F_1
+\tp G_1$, which enters at step $2$.
+
+\begin{example}[The comparisons need not be invertible]\label{ex:comparisons}
+\leavevmode
+\begin{enumerate}
+\item At every focus that rejects $s_\infty$, let $A := (I, \false,
+  \false) = \ival{\false}{\true}$. As $\false \tp K = \false$, the empty
+  join, $A \tp A = \ival{\false}{\false} = (I, \false, \true)$, which is
+  $\upf(A \tp A)$; but $\upf A \tp \upf A = \ival{\true}{\true} = (I,
+  \true, \false)$, and there is no map back, as it would send the point
+  $\zs$, which satisfies $\true$, to a point satisfying $\false$. Dually,
+  $\lowf(A \tm A) = (I, \true, \false)$ and $\lowf A \tm \lowf A = (I,
+  \false, \true)$.
+\item At $\Fe$, on $\{\sy a\}$, let $u_0 := [\sy a^+(c_0)]$, $u_1 := [\sy
+  a^+(c_1)]$ and $A := \ival{\cl\eqto{u_0}}{\cl\eqto{u_0} \vee
+  \cl\eqto{u_1}}$, and let $B$ be its copy on $\{\sy b\}$, with the
+  points $v_0$ and $v_1$. By stability, the points of $\upf A \tp \upf B$
+  are the closure of the four sums $u_i + v_j$, and those of $\upf(A \tp
+  B)$ the closure of the three with $i = 0$ or $j = 0$. The test
+  \begin{leftdisplay}
+  &x_{\mathrm{sep}} := [\sy a^-(c_0), \sy b^-(y)] + [\sy a^-(c_1), \sy
+    b^-(c_0)]
+  \end{leftdisplay}
+  meets each of the three in $\emptyconf$ and $u_1 + v_1$ in $\zs$: as
+  $c_0$ and $c_1$ do not unify, its first clause finds partners for both
+  its literals in $u_i + v_j$ exactly when $i = 0$, and its second exactly
+  when $i = 1$ and $j = 0$. So the identity $\upf(A \tp B) \to \upf A \tp
+  \upf B$ is not invertible.
+\end{enumerate}
+\end{example}
+
+The \compat\ tensor does not act on intervals: \compat\ types with the
+same intervals can have tensors with different intervals.
+
+\begin{example}[The compatible tensor does not descend]\label{ex:no-descent}
+At $\Fone$, on $I$, let $A := (I, \eqto{\frac12 \emptyconf},
+\eqto{\frac12 \emptyconf})$ and $B := (I, \false, \eqto{\frac12
+[\nil]})$. No scalar $z$ has $z + \frac12 \emptyconf = \frac12 [\nil]$, so
+$A \ctp B = (I, \false, \false)$, with the interval
+$\ival{\false}{\true}$. Now $\clp \clt A = (I, L_{1/2}, L_{1/2})$ and
+$\clp \clt B = (I, \false, L_{1/2})$ have the intervals of $A$ and $B$,
+and, as $L_{1/2} \tp L_{1/2} = \Fone$,
+\begin{leftdisplay}
+&\clp \clt A \tp \clp \clt B = \ival{\false}{\Fone} = (I, \false,
+  \eqto{\zs}),
+\end{leftdisplay}
+which is also the interval of $\clp \clt A \ctp \clp \clt B$ by
+Theorem~\ref{thm:interval-formulas}(1). The two intervals differ, as $\zs$
+satisfies $\true$ and not $\Fone$.
+\end{example}
+
+% ---------------------------------------------------------------------------
+\subsection{Units, mix and partitions}\label{sec:units}
+% ---------------------------------------------------------------------------
+
+The measurement explains how the units depend on the focus. If $\sigma_1$
+and $\tau_1$ have their literals on $R_1$, and $\sigma_2$ and $\tau_2$ on
+$R_2$, and no symbol lies in both $R_1$ and $R_2$, then by independent
+parts
+\begin{leftdisplay}
+&\meas{R_1 \cup R_2}{\sigma_1 + \sigma_2}{\tau_1 + \tau_2} =
+  \meas{R_1}{\sigma_1}{\tau_1} + \meas{R_2}{\sigma_2}{\tau_2}.
+\end{leftdisplay}
+Finiteness survives placing two independent tests side by side, and
+uniqueness does not: $1 + 1 = 2$. In linear logic, placing two proofs side
+by side is the mix rule. So $\Ffin$ should allow mix and $\Fone$ should
+not. On $I$ the units are decided by the scalars: $\foc =
+\pol\eqto{\zs}$, the polar of $\foc$ is the predicate
+$\operatorname{Stab}(\foc)$ of the scalars that $\foc$ absorbs, and the
+polar of $\operatorname{Stab}(\foc)$ is $\foc$
+(Proposition~\ref{observation:units}(1)).
+
+\begin{proposition}[Units]\label{prop:units}
+At every focus $\foc$, the units of \intv\ and \tgt\ types are
+\begin{leftdisplay}
+&\unitp = \ival{\operatorname{Stab}(\foc)}{\operatorname{Stab}(\foc)},
+  \qquad \unitm = \ival{\foc}{\foc}.
+\end{leftdisplay}
+At $\Ffin$, $\Fone$, $\FGoI$, $\Fset$ and $\Fe$, the predicate
+$\operatorname{Stab}(\foc)$ is $\Ffin$, $\eqto{\zs}$, $\Gg$, $\Mm$ and
+$\eqto{\zs}$. So, among the five foci, $\unitp$ is the \compat\ unit
+$\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
+\begin{enumerate}
+\item at $\Ffin$, $\unitp = \unitm$, so the identity is a map $\unitm \to
+  \unitp$, as the mix rule asks;
+\item at $\Fone$ and at $\Fe$, there is no map $\unitm \to \unitp$;
+\item at $\FGoI$ and at $\Fset$, $\unitp \ne \unitm$, and $\mathrm{id}_I =
+  \zs$ is a map $\unitm \to \unitp$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The maps between the units are scalars, and
+Proposition~\ref{observation:units}(2)--(4) decides them: the identity is a map $\unitm
+\to \unitp$ exactly when $\foc$ accepts the sum of any two scalars that it
+accepts; and at a focus that absorbs only $\zs$ and accepts a scalar other
+than $\zs$ there is no map $\unitm \to \unitp$ at all, since weights are
+nonnegative. The proof (Appendix~\ref{app:units}) computes
+$\operatorname{Stab}(\foc)$ at the five foci and applies these facts. So
+finiteness and uniqueness differ as the measurement suggested. Neither
+makes the \tgt\ types compact closed, although $\Prog$ is.
+
+\begin{proposition}[Not compact closed]\label{prop:not-compact}
+Fix a focus $\foc$.
+\begin{enumerate}
+\item If $\foc$ rejects $\infty \cdot \emptyconf$, then for every \tgt\
+  type $A$ on a nonempty interface $R$, the wires $\mathrm{cup}_R$ are a
+  point of $A^* \tm A$ but not of $A^* \tp A$.
+\item If $\foc$ does not absorb $\infty \cdot \emptyconf$, that is, if
+  some scalar $s$ that $\foc$ accepts has $s + \infty \cdot \emptyconf$
+  rejected, then neither $\CatI$ nor $\CatT$ is compact closed.
+\item If $\unitm \tp \unitm = \unitm$, and $\unitm$ is not isomorphic to
+  $\unitp$, then neither $\CatI$ nor $\CatT$ is compact closed.
+\item The hypotheses of~(1) and~(2) hold at $\Ffin$, $\Fone$, $\FGoI$ and
+  $\Fe$, and those of~(3) at $\FGoI$ and $\Fset$. So at each of the five
+  foci, neither the \intv\ types nor the \tgt\ types form a compact closed
+  category.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The wires $\mathrm{cup}_R$ are $\mathrm{id}_R$ read as a point of $R^*
+\otimes R$; as $\mathrm{id}_R$ is a map $A \to A$, they are a point of
+$A^* \tm A$ (Theorem~\ref{thm:interval-formulas}(2)). Read as a test of
+$R^* \otimes R$, $\mathrm{id}_R$ passes every sum of a point of $A^*$ and
+a point of $A$, and it meets $\mathrm{cup}_R$ in the dimension $\dim R =
+\infty \cdot \emptyconf$ (Section~\ref{sec:interfaces}); that is~(1). In a
+compact closed category, the dimension of a type would be an endomorphism
+of the unit, that is, a scalar that $\foc$ absorbs, and the forgetful
+functor would send it to $\dim R$; that is~(2). For~(3), the internal hom
+from $\unitm$ to itself is $(\unitm)^* = \unitp$; in a compact closed
+category it is also the tensor of $\unitm$ with its dual, so $\unitm$
+would have an inverse for the tensor, and $\unitm \tp \unitm = \unitm$
+would give $\unitm \cong \unitp$. At $\FGoI$ and $\Fset$ the scalars that
+the focus accepts are exactly the sums of two of them, so $\unitm \tp
+\unitm = \unitm$; and an isomorphism $\unitp \to \unitm$ would be a scalar
+with an inverse, which can only be $\zs$, a point of $\unitp$ that the
+focus rejects (Appendix~\ref{app:not-compact}). The trace of $\Prog$ is
+total, but the focus asks whether it is finite, and the dimension of every
+nonempty interface is infinite; at $\Fset$, which absorbs $\infty \cdot
+\emptyconf$, the unit of the par is the obstruction instead.
+
+On series without variables, the measurement recovers a classical
+correctness condition. Write $\sy a^\pm$ for $\sy a^\pm(\nil)$.
+
+\begin{proposition}[Partitions]\label{prop:partitions}
+Let $R = \{\sy a_1, \dots, \sy a_n\}$, with all signs $+$. For a partition
+$p$ of $\{1, \dots, n\}$, let
+\begin{leftdisplay}
+&u_p := \sum_{b \in p} [\, \sy a_i^+ : i \in b \,], \qquad
+  x_p := \sum_{b \in p} [\, \sy a_i^- : i \in b \,],
+\end{leftdisplay}
+a point and a test of $R$. For partitions $p$ and $p'$, let $G(p, p')$ be
+the multigraph whose vertices are the blocks of $p$ and of $p'$, with an
+edge, for each $i$, between the two blocks that contain $i$. Then
+\begin{leftdisplay}
+&x_{p'} \circ u_p = c \, \emptyconf,
+\end{leftdisplay}
+where $c$ is the number of components of $G(p, p')$ if $G(p, p')$ is a
+forest, and $c = \infty$ otherwise. So $u_p \perp x_{p'}$ at $\Fone$
+exactly when $G(p, p')$ is a tree, a forest with one component, and at
+$\Ffin$ exactly when it is a forest.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{app:partitions}) is that of
+Proposition~\ref{prop:tests}: an accepted interaction is a connected
+covering of one component of $G(p, p')$; a tree component has one
+connected covering, itself, and contributes $1$; and a component with a
+cycle has connected coverings of every degree $d$, and contributes at
+least $\sum_{d \ge 1} 1/d = \infty$. The tree condition is Danos and
+Regnier's orthogonality of partitions \cite{DanosRegnier1989},
+\cite[Def.~2]{AcclavioMaieli2020}, from which the correctness criterion of
+multiplicative proof nets is built; the forest condition is acyclicity, as
+in the criterion with the mix rule \cite{FleuryRetore1994},
+\cite[Def.~3.9]{Retore1993}. Here both are conditions on one scalar, as
+the tests $\perp^1$ and $\perp^{\mathrm{fin}}$ are
+(Proposition~\ref{prop:tests}).
+
+So all three kinds of type carry the connectives of multiplicative linear
+logic with their units, and how the units behave is read off the scalars
+that the focus absorbs. A proof of a formula has a series, and the
+question of the paper becomes: which points of the types that interpret a
+formula are the series of its proofs?

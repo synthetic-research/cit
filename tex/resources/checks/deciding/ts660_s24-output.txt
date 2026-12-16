@@ -1,0 +1,4 @@
+random directed steps: 5000 with protected cuts: 684 with cuts and hole migration: 556
+largest random input: 1037 nodes; pruned: 17
+full-tree fixture: 4095 nodes -> 3 nodes; cut roots: 2
+PASS: transport, canonical cut, rewrite commutation, size bound

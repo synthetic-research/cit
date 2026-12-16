@@ -1,0 +1,1279 @@
+% ===========================================================================
+\section{Copying and discarding}\label{sec:copying}\label{sec:exponentials}
+% ===========================================================================
+
+In linear logic, only the formulas marked by an exponential modality may
+be copied or discarded, and a model of the exponential must say what
+copying and discarding are. When can a series be copied and discarded
+coherently? Copying an object $R$ is a morphism $\delta \colon R \to R
+\otimes R$, into two relabelled copies of $R$, and discarding it a
+morphism $\omega \colon R \to I$. Coherence asks that discarding either
+copy give back the original, that copying one of the two copies again give
+the same result whichever is copied, and that exchanging the copies change
+nothing:
+\begin{leftdisplay}
+&(\omega \otimes \mathrm{id}_R) \circ \delta = \mathrm{id}_R =
+  (\mathrm{id}_R \otimes \omega) \circ \delta,\\
+&(\delta \otimes \mathrm{id}_R) \circ \delta = (\mathrm{id}_R \otimes
+  \delta) \circ \delta, \qquad \swap \circ \delta = \delta,
+\end{leftdisplay}
+up to the structure isomorphisms, which in $\Prog$ relabel
+(Theorem~\ref{thm:prog}). In a symmetric monoidal category, a triple $(R,
+\omega, \delta)$ with these laws is a \emph{commutative comonoid}.
+
+On $R = \{\sy a\}$, with the sign $+$ and the relabelled copies $\sy a'$
+and $\sy a''$, the natural candidates are the sum of the wires to the two
+copies and the empty series:
+\[
+  \Delta := [\sy a^-(y), \sy a'^{\,+}(y)] + [\sy a^-(y), \sy a''^{\,+}(y)]
+  \colon \{\sy a\} \to \{\sy a'\} \otimes \{\sy a''\}, \qquad \zs \colon
+  \{\sy a\} \to I.
+\]
+They form a commutative comonoid (Lemma~\ref{lem:cartesian} below). A
+point $u$ of $\{\sy a\}$ should be copied to $u' + u''$, where $u'$ and
+$u''$ are $u$ relabelled to the two copies, and discarded to $\zs =
+\mathrm{id}_I$.
+
+\begin{example}[Copying a clause]\label{copying:ex-clause}
+With the closed terms $c_0 := \nil$ and $c_1 := (\nil, \nil)$ of
+Example~\ref{ex:one-symbol}, take the points
+\[
+  v_1 := [\sy a^+(c_0)], \qquad v_2 := [\sy a^+(c_0), \sy a^+(c_1)],
+  \qquad \emptyconf
+\]
+of $\{\sy a\}$, whose clauses have one, two and no literals. A wire has
+one literal on $\sy a$, so an accepted interaction of $\Delta \circ v =
+(v + \Delta)_{\{\sy a\}}$ is one instance of a clause of $v$ with a wire
+linked at each of its literals (Figure~\ref{copying:fig-clause}); its
+only automorphism is the identity (Lemma~\ref{lem:free-action}). Against
+$\zs$ no literal can be linked. Hence
+\begin{leftdisplay}
+&\Delta \circ v_1 = v_1' + v_1'', &&\zs \circ v_1 = \zs,\\
+&\Delta \circ v_2 = v_2' + v_2'' + [\sy a'^{\,+}(c_0), \sy
+  a''^{\,+}(c_1)] + [\sy a''^{\,+}(c_0), \sy a'^{\,+}(c_1)], &&\zs \circ
+  v_2 = \zs,\\
+&\Delta \circ \emptyconf = \emptyconf, &&\zs \circ \emptyconf =
+  \emptyconf.
+\end{leftdisplay}
+Only $v_1$ is copied and discarded. The two literals of $v_2$ choose their
+copies independently, and the clause without literals passes through
+both, once, where copying should give it twice.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % (a) the clause of v_1 and one wire
+  \node[ts clause=2] (w) at (0, -1.5) {$\sy a^-(y)$
+    \nodepart{two} $\sy a'^{\,+}(y)$};
+  \path (w.one north) ++(0, 1.1) node[ts clause=1, anchor=south] (v)
+    {$\sy a^+(c_0)$};
+  \draw[ts link] (v.south) -- node[right, ts symbol] {$y \eqd c_0$}
+    (w.one north);
+  \node[ts label] at (0, -2.4) {(a) residual $[\sy a'^{\,+}(c_0)]$};
+  % (b) the clause of v_2 and two wires
+  \begin{scope}[xshift=6.2cm]
+    \node[ts clause=2] (u) at (0, 0) {$\sy a^+(c_0)$
+      \nodepart{two} $\sy a^+(c_1)$};
+    \node[ts clause=2] (w1) at (-1.75, -1.5) {$\sy a^-(y)$
+      \nodepart{two} $\sy a'^{\,+}(y)$};
+    \node[ts clause=2] (w2) at (1.75, -1.5) {$\sy a^-(y)$
+      \nodepart{two} $\sy a''^{\,+}(y)$};
+    \draw[ts link] (u.one south) -- node[above left, ts symbol]
+      {$y \eqd c_0$} (w1.one north);
+    \draw[ts link] (u.two south) -- node[above right, ts symbol]
+      {$y \eqd c_1$} (w2.one north);
+    \node[ts label] at (0, -2.4) {(b) residual $[\sy a'^{\,+}(c_0), \sy
+      a''^{\,+}(c_1)]$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Copying with the sum $\Delta$ of two wires. (a) An accepted
+interaction of $\Delta \circ v_1$; the other one uses the wire to $\sy
+a''$. (b) One of the four accepted interactions of $\Delta \circ v_2$:
+each literal of the clause chooses its wire.}
+\label{copying:fig-clause}
+\end{figure}
+
+So a clause is copied and discarded when it has exactly one literal on
+the interface, one \emph{output} (Lemma~\ref{lem:cartesian}). A clause
+without one survives discarding, and a clause with several has its
+outputs distributed among the copies.
+
+% ---------------------------------------------------------------------------
+\subsection{No finite products}\label{copying:products}\label{def:karoubi}
+% ---------------------------------------------------------------------------
+
+Is there a better choice, perhaps on other objects? In a category with
+finite products, the diagonals and the morphisms to the terminal object
+copy and discard every morphism. The example shows the obstacle in
+$\Prog$: a composition never removes a clause without literals on the
+interface that it executes.
+
+\begin{lemma}[Surviving clauses]\label{lem:surviving}
+Let $f \colon R \to S$ and $g \colon S \to Q$ be morphisms of $\Prog$.
+\begin{enumerate}
+\item If $E$ is a clause of $f$ without literals on $S$, then $(g \circ
+  f)(E) \ge f(E)$; likewise for a clause of $g$.
+\item For the empty series $\zs \colon S \to Q$, $\zs \circ f$ is the sum
+  of the $f(E) \, E$ over the clauses $E$ of $f$ without literals on $S$;
+  likewise $g \circ \zs$, for $\zs \colon R \to S$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+One instance of such a clause $E$, without links, is an accepted
+interaction: it is connected, it has no equation to solve, and it is
+complete on $S$, where it has no literal. Its class contributes $f(E) \,
+E$, the other classes add terms in $[0, \infty]$, and against $\zs$
+nothing can be linked (Appendix~\ref{copying:app-surviving}). So the empty
+series is no zero morphism: it is $\mathrm{id}_I$
+(Theorem~\ref{thm:prog}), and composing with it keeps every clause without
+literals on the executed interface.
+
+Could products exist after adding objects? A morphism $\varphi \colon R
+\to R$ with $\varphi \circ \varphi = \varphi$, an \emph{idempotent},
+describes the part of $R$ that it fixes; in a category in which $\varphi
+= i \circ r$ for morphisms with $r \circ i = \mathrm{id}$, that part is an
+object, a retract of $R$. Adding such an object for every idempotent
+gives the \emph{Karoubi envelope} $\Kar(\mathbf{C})$ of a category
+$\mathbf{C}$. Its objects are the pairs $(R, \varphi)$ of an object $R$ of
+$\mathbf{C}$ and an idempotent $\varphi$ of $R$; its morphisms, composed
+as in $\mathbf{C}$, and its identities are
+\begin{leftdisplay}
+&f \colon (R, \varphi) \to (S, \psi), \text{ a morphism } f \colon R \to
+  S \text{ of } \mathbf{C} \text{ with } \psi \circ f = f = f \circ
+  \varphi,\\
+&\mathrm{id}_{(R, \varphi)} := \varphi.
+\end{leftdisplay}
+We identify $R$ with $(R, \mathrm{id}_R)$, so that $\mathbf{C}$ is a full
+subcategory. In $\Kar(\Prog)$ the unit is $(I, \zs)$, as $\mathrm{id}_I =
+\zs$. A \emph{point} of $(R, \varphi)$ is a morphism $(I, \zs) \to (R,
+\varphi)$, a point $u$ of $R$ with $\varphi \circ u = u$, and a
+\emph{test} is a morphism $(R, \varphi) \to (I, \zs)$, a test $x$ of $R$
+with $x \circ \varphi = x$; we write $\Point(R, \varphi)$ and $\Test(R,
+\varphi)$ for them. Every object $(R, \varphi)$ has the point $\varphi
+\circ \zs$ and the test $\zs \circ \varphi$.
+
+\begin{lemma}[Splitting keeps the structure]\label{lem:karoubi}
+\leavevmode
+\begin{enumerate}
+\item $\Kar(\Prog)$ is compact closed, with the tensor product $(R,
+  \varphi) \otimes (S, \psi) := (R \otimes S, \varphi + \psi)$, the unit
+  $(I, \zs)$ and the dual $(R, \varphi)^* := (R^*, \varphi)$, where
+  $\varphi$, a series on $R^* \otimes R$, is read as a morphism $R^* \to
+  R^*$. Its scalars are those of $\Prog$, and on the full subcategory
+  $\Prog$ its structure is that of $\Prog$.
+\item At every focus, the definitions of Sections~\ref{sec:observation}
+  and~\ref{sec:types} apply to the objects of $\Kar(\Prog)$, with these
+  points and tests, and Lemmas~\ref{lem:polars} and~\ref{lem:transfer},
+  Propositions~\ref{prop:lattice}, \ref{prop:closing}
+  and~\ref{prop:compatible-maps}, and Theorems~\ref{thm:intervals}
+  and~\ref{thm:interval-formulas} hold for them. So the \compat, \intv\
+  and \tgt\ types on the objects of $\Kar(\Prog)$ form $*$-autonomous
+  categories $\CatC(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and
+  $\CatT(\Kar(\Prog))$; the types on interfaces form full subcategories,
+  on which their structure is that of $\CatC$, $\CatI$ and $\CatT$.
+\item At every focus, the forgetful functor $\mathrm{U}$ from the types of each
+  kind has a left and a right adjoint, as in Theorem~\ref{thm:adjoints}.
+  For objects $\Psi$ of $\Kar(\Prog)$, let
+  \begin{leftdisplay}
+  &\mathrm{L}(\Psi) := (\Psi, \false, \true), &&\mathrm{G}(\Psi) := (\Psi, \true,
+    \false),\\
+  &\mathrm{L}'(\Psi) := (\Psi, \cl(\false), \true), &&\mathrm{G}'(\Psi) := (\Psi, \true,
+    \cl(\false)).
+  \end{leftdisplay}
+  On \compat\ types the adjoints are $\mathrm{L} \dashv \mathrm{U} \dashv \mathrm{G}$, and on \intv\
+  and \tgt\ types they are $\mathrm{L}' \dashv \mathrm{U} \dashv \mathrm{G}'$
+  (Theorem~\ref{thm:adjoints}(4)). These are $\mathrm{L}$ and $\mathrm{G}$ exactly when the
+  focus rejects $s_\infty$; at a focus that accepts $s_\infty$, neither
+  $\mathrm{L}(\Psi)$ nor $\mathrm{G}(\Psi)$ is an \intv\ type, for any object $\Psi$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The Karoubi envelope of a compact closed category is compact closed:
+its structure maps, composed with idempotents, serve, and the transpose
+of an idempotent is one. The proofs of Sections~\ref{sec:observation}
+and~\ref{sec:types} compose points, tests and morphisms and use the
+compact closed structure; stability holds with the morphism $u \otimes
+\psi$ in place of $u \otimes \mathrm{id}_S$, as it sends a point $v$ of
+$(S, \psi)$ to $u + v$. For \compat\ types, the maps $A \to \cunitm$, for
+$\cunitm = (I, \foc, \eqto{\zs})$, are the tests of $A$, which makes $A
+\mapsto A^*$ the duality of a $*$-autonomous category. For~(3), every
+morphism out of $\mathrm{L}(\Psi)$, and every morphism into $\mathrm{G}(\Psi)$, is a map;
+by transfer, every morphism out of $\mathrm{L}'(\Psi)$ into a type with closed
+points is a map, and dually for $\mathrm{G}'(\Psi)$. On $(R, \varphi)$, every test
+meets the point $\varphi \circ \zs + s_\infty$ in $s_\infty$, and the
+test $\zs \circ \varphi + s_\infty$ meets every point in $s_\infty$; so
+$\false$ is closed, on the points and on the tests, exactly when the focus
+rejects $s_\infty$ (Appendix~\ref{copying:app-karoubi}).
+
+\begin{proposition}[No finite products]\label{prop:no-products}
+\leavevmode
+\begin{enumerate}
+\item $\Prog$ has no terminal object, and no two interfaces have a
+  product. $\Kar(\Prog)$ has no terminal object, and its unit $(I, \zs)$
+  has no product with itself.
+\item Take the \compat, the \intv\ or the \tgt\ types, at any focus,
+  over $\Prog$ or over $\Kar(\Prog)$. Their category has no terminal
+  object. Over $\Prog$ no two types have a product in it, and over
+  $\Kar(\Prog)$ no two types on the unit have a product in it.
+\end{enumerate}
+Dually, none of these categories has an initial object, and the
+corresponding coproducts do not exist.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Adding a scalar to a morphism commutes with composition. In $\Prog$, let
+$\bar u$ and $\bar v$ be the greatest points of $R$ and $S$, with the
+weight $\infty$ at every configuration that lies on them. A product of
+$R$ and $S$ would have points with the projections $(\bar u, \zs)$ and
+$(\zs, \bar v)$, and by Lemma~\ref{lem:surviving}(1) they have no clause
+without literals. Their sum $u$ has the projections $\bar u$ and $\bar
+v$, as composition is monotone, and so has $u + \emptyconf$, as $\bar u$
+and $\bar v$ already have the weight $\infty$ at $\emptyconf$. In
+$\Kar(\Prog)$ an idempotent with the weight $\infty$ at $\emptyconf$
+absorbs the added $\emptyconf$, and the points $u + s_\infty$ serve
+instead. Part~(2)
+follows from~(1) and the adjoints of Lemma~\ref{lem:karoubi}(3): as a
+right adjoint, $\mathrm{U}$ carries a terminal type to a terminal object and a
+product of types to a product of their objects
+(Appendix~\ref{copying:app-no-products}).
+
+By~(1), neither $\Prog$ nor $\Kar(\Prog)$ has finite biproducts; in a
+compact closed category, finite products would already be biproducts
+\cite[Thm.~1]{Houston2008}. A Seely category, another standard model of the
+exponential, has finite products \cite[\S7.3, p.~145]{Mellies2009}; by~(2), no category
+of types considered here is one.
+
+Could products appear in a quotient of $\Prog$, which identifies
+morphisms and keeps the objects? A \emph{congruence} on $\Prog$ is an
+equivalence relation $\sim$ on each $\Prog(R, S)$ such that $g \circ f
+\circ h \sim g \circ f' \circ h$ whenever $f \sim f'$; the quotient
+$\Prog/{\sim}$ has the interfaces as objects and the classes $[f]$ as
+morphisms.
+
+\begin{proposition}[No products in a quotient]\label{prop:no-quotient-products}
+Let $\sim$ be a congruence on $\Prog$ such that, for all scalars $s \sim
+s'$, $\Fe(s)$ holds exactly when $\Fe(s')$ does, and $\FGoI(s)$ exactly
+when $\FGoI(s')$ does. Then $\Prog/{\sim}$ has no terminal object, and
+no two interfaces have a product in it. Dually, it has no initial
+object, and no two interfaces have a coproduct in it.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Read as a test, the scalar $\emptyconf$ meets a point $u$ in
+$\emptyconf$ plus the clauses of $u$ without literals. So $\Fe$ tells
+whether $u$ has such a clause, and $\FGoI$ whether $u(\emptyconf) =
+\infty$; equivalent points agree on both, and the argument for $\Prog$
+runs on representatives, with the empty test telling $u$ from $u +
+\emptyconf$ at $\Fe$ (Appendix~\ref{copying:app-no-quotient}). The
+proposition concerns the congruences that keep the objects of $\Prog$ and
+the verdicts of $\Fe$ and $\FGoI$ on scalars, and its proof uses points
+with the weight $\infty$; it says nothing about quotients of the
+categories of types, or about constructions that add or remove
+objects.
+
+% ---------------------------------------------------------------------------
+\subsection{Series with one output}\label{copying:one-output}
+% ---------------------------------------------------------------------------
+
+The example locates the series that can be copied and discarded.
+
+\begin{definition}[Series with one output]\label{def:one-output}
+A morphism $f \colon R \to S$ of $\Prog$ has \emph{one output} when each
+of its clauses has exactly one literal on $S$. We write $\Kc$ for the
+interfaces with these morphisms.
+\end{definition}
+
+\begin{lemma}[A cartesian category]\label{lem:cartesian}
+\leavevmode
+\begin{enumerate}
+\item $\Kc$ is a subcategory of $\Prog$ that contains the wires and the
+  sum $f + f'$ of any two of its morphisms, their tensor product. It is
+  cartesian: $I$ is terminal, and $R \otimes S$ is a product of $R$ and
+  $S$, with the wires of $R$ and of $S$ as projections and $f + g$ as the
+  pairing of $f \colon Q \to R$ and $g \colon Q \to S$. Its cartesian
+  structure is the symmetric monoidal structure of $\Prog$, restricted to
+  $\Kc$.
+\item $\Kar(\Kc)$ is cartesian, with the terminal object $(I, \zs)$ and
+  the products $(R \otimes S, \varphi + \psi)$ of $(R, \varphi)$ and $(S,
+  \psi)$, and its cartesian structure is the symmetric monoidal structure
+  of $\Kar(\Prog)$, restricted. So the inclusion $J \colon \Kar(\Kc) \to
+  \Kar(\Prog)$ is strict symmetric monoidal.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+A link on $S$ joins an instance of $f$ to one of $g$, and each instance
+of $f$ has one literal on $S$. So an accepted interaction of $g \circ f$
+links one instance of a clause of $g$ to an instance of $f$ at each of
+its literals on $S$, and keeps the one output of that clause. A morphism
+into $I$ with one output has no clause, and composing with the wires of
+$R$ keeps the clauses with their output on $R$, relabelled, and drops the
+others (Appendix~\ref{copying:app-cartesian}).
+
+In particular, the diagonal of $R$ in $\Kc$, the pairing of
+$\mathrm{id}_R$ with itself, is the sum of the wires to two copies of
+$R$, and the morphism to $I$ is $\zs$; for $R = \{\sy a\}$ they are
+$\Delta$ and $\zs$. In a cartesian category, the diagonal and the morphism
+to the terminal object make every object a commutative comonoid, which
+every morphism respects.
+
+Is there a best way to give a series one output? A best approximation by
+series with one output would be a right adjoint of the inclusion of
+$\Kc$ in $\Prog$: for each interface $R$, an interface $Q$ with a
+morphism $f \colon Q \to R$ such that $h \mapsto f \circ h$ is a
+bijection from $\Kc(S, Q)$ onto $\Prog(S, R)$ for every interface $S$.
+
+\begin{theorem}[No right adjoint without splitting]\label{thm:no-adjoint}
+The inclusion of $\Kc$ in $\Prog$ has no right adjoint.
+\end{theorem}
+% status: by hand, proof in the paper
+
+At $R = I$, such an $f$ would be a test $x$ of an interface $Q$ for which
+$h \mapsto x \circ h$ is a bijection from $\Kc(S, Q)$ onto $\Prog(S, I)$
+for every $S$. Testing the bijection on series with infinite weights and
+infinitely many clauses shows that every clause of $x$ has exactly one
+literal. At $S = I$ the bijection is then given by a matrix with entries
+in $[0, \infty]$, and such a matrix is invertible only if each column has
+exactly one nonzero entry (Lemma~\ref{lem:bijective-matrices}). But a
+clause $[\sy a^\mp(t)]$ of $x$ meets both $[\sy a^\pm(y)]$ and its ground
+instance in the scalar $\emptyconf$ (Appendix~\ref{copying:app-no-adjoint}).
+The proof uses infinite weights, infinitely many clauses and one closed
+term. Splitting idempotents changes the picture.
+
+% ---------------------------------------------------------------------------
+\subsection{Packing}\label{copying:packing}
+% ---------------------------------------------------------------------------
+
+How can a series with several outputs be given one? Its outputs can be
+packed into the argument of one literal, and a series, the decoder, can
+unpack them. A configuration does not order its expressions, so the
+packed literal must not depend on the order of the outputs on each
+symbol: packing averages over these orders. In the rest of this section,
+$R = \{\sy a_1, \dots, \sy a_k\}$ is an interface with its symbols in a
+fixed order and the signs $\pm_1, \dots, \pm_k$, and $\{\sy b\}$ is an
+interface with the sign $+$; $\sy b'$ and $\sy b''$ are relabelled copies
+of $\sy b$.
+
+\begin{definition}[Codes and packing]\label{def:bundles}
+A \emph{size list} is a list $n = (n_1, \dots, n_k)$ of natural numbers,
+and $G_n$ is the group of the families $\xi = (\xi_1, \dots, \xi_k)$ of
+permutations $\xi_i$ of $\{1, \dots, n_i\}$, of order $|G_n| = n_1!
+\cdots n_k!$. A list of terms is encoded by a term, with $\lst() := \nil$
+and $\lst(t_1, \dots, t_m) := (t_1, \lst(t_2, \dots, t_m))$. For terms $t
+= (t_{ij})$, $1 \le i \le k$, $1 \le j \le n_i$, the \emph{code} of size
+list $n$ is
+\[
+  c_n(t) := \lst\bigl(\lst(t_{11}, \dots, t_{1 n_1}), \dots, \lst(t_{k1},
+  \dots, t_{k n_k})\bigr),
+\]
+and $t\xi := (t_{i \xi_i(j)})$. With distinct variables $y = (y_{ij})$,
+the \emph{decoder} and the \emph{symmetriser} of $R$ are
+\begin{leftdisplay}
+&\dec(R) := \textstyle\sum_n \bigl[\sy b^-(c_n(y)),\ \sy
+  a_i^{\pm_i}(y_{ij}) : i \le k,\ j \le n_i\bigr] \colon \{\sy b\} \to
+  R,\\
+&\symm(R) := \textstyle\sum_n \frac{1}{|G_n|} \sum_{\xi \in G_n}
+  \bigl[\sy b^-(c_n(y)),\ \sy b'^{\,+}(c_n(y\xi))\bigr] \colon \{\sy b\}
+  \to \{\sy b\},
+\end{leftdisplay}
+summed over all size lists. A clause $E$ of a morphism into $R$ has the
+size list $n$ when it has $n_i$ literals on $\sy a_i$ for each $i$; we
+write it $[L, \sy a_i^{\pm_i}(t_{ij}) : i \le k, j \le n_i]$, with $L$
+the list of its other expressions. The \emph{packing} of $E$, and that of
+a morphism $f \colon S \to R$, are
+\begin{leftdisplay}
+&\pk_R(E) := \textstyle\frac{1}{|G_n|} \sum_{\xi \in G_n} \bigl[L,\ \sy
+  b^+(c_n(t\xi))\bigr],\\
+&\pk_R(f) := \textstyle\sum_E f(E) \, \pk_R(E) \in \Kc(S, \{\sy b\}).
+\end{leftdisplay}
+\end{definition}
+
+Another order of the literals on each $\sy a_i$ only permutes $G_n$, and
+a renaming gives variants, so $\pk_R(E)$ is well defined; and $\symm(R) =
+\pk_R(\dec(R))$. A substitution maps a pair to a pair and $\nil$ to
+$\nil$, so codes $c_n(t)$ and $c_{n'}(t')$ have a unifier only if $n =
+n'$, and then their unifiers are those of the equations $t_{ij} \eqd
+t'_{ij}$ (Figure~\ref{copying:fig-packing}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[ts clause=1] (p) at (0, 0) {$\sy b^+(c_n(t))$};
+  \node[ts clause=4] (d) at (5.6, 0) {$\sy b^-(c_n(y))$
+    \nodepart{two} $\sy a_1^+(y_{11})$
+    \nodepart{three} $\sy a_1^+(y_{12})$
+    \nodepart{four} $\sy a_2^+(y_{21})$};
+  \draw[ts link] (p.north) to[bend left=22]
+    node[above, ts symbol] {$c_n(y) \eqd c_n(t)$} (d.one north);
+\end{tikzpicture}
+\caption{Decoding a packing, for $R = \{\sy a_1, \sy a_2\}$ with the
+signs $+$ and the size list $n = (2, 1)$. The clause $[\sy b^+(c_n(t))]$
+of $\pk_R(E)$, for $E = [\sy a_1^+(t_{11}), \sy a_1^+(t_{12}), \sy
+a_2^+(t_{21})]$, is linked to the clause of $\dec(R)$ of size list $n$.
+The equation has the unifier $y_{ij} \mapsto t_{ij}$, and the residual is
+$E$; the other summand of $\pk_R(E)$ exchanges $t_{11}$ and $t_{12}$, and
+also decodes to $E$.}
+\label{copying:fig-packing}
+\end{figure}
+
+\begin{lemma}[Packing]\label{lem:packing}
+Let $f \in \Prog(S, R)$, $h \in \Kc(S, \{\sy b\})$ and $g \in \Kc(Q,
+S)$.
+\begin{enumerate}
+\item $\dec(R) \circ \pk_R(f) = f$.
+\item $\pk_R(\dec(R) \circ h) = \symm(R) \circ h$.
+\item $\symm(R) \circ \symm(R) = \symm(R)$ and $\dec(R) \circ \symm(R) =
+  \dec(R)$, and $h \mapsto \dec(R) \circ h$ is a bijection from the $h \in
+  \Kc(S, \{\sy b\})$ with $\symm(R) \circ h = h$ onto $\Prog(S, R)$, with
+  the inverse $\pk_R$.
+\item $\pk_R(f \circ g) = \pk_R(f) \circ g$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+Parts~(1) and~(2) are computations. A clause of $\pk_R(f)$, or of $h$, has
+one literal on $\sy b$, and so has a clause of $\dec(R)$ or of $\symm(R)$;
+an accepted interaction links one instance of each, and the codes unify
+only for equal size lists. Decoding $[L, \sy b^+(c_n(t\xi))]$ gives back
+$E$, once for each $\xi \in G_n$, with the weight $f(E)/|G_n|$
+(Figure~\ref{copying:fig-packing}). Parts~(3) and~(4) follow from~(1),
+(2) and associativity (Appendix~\ref{copying:app-packing}).
+
+Part~(3) says what $\Prog$ lacks. The morphisms $S \to R$ correspond to
+the morphisms with one output into $\{\sy b\}$ that the idempotent
+$\symm(R)$ fixes, and once $\symm(R)$ splits, these are the morphisms of
+$\Kar(\Kc)$ from $S$ into $(\{\sy b\}, \symm(R))$.
+
+% ---------------------------------------------------------------------------
+\subsection{An exponential after splitting}\label{copying:exponential}\label{rem:symmetrisers}
+% ---------------------------------------------------------------------------
+
+What structure must copying and discarding have to model the exponential
+of linear logic? Benton's linear categories answer it, on a symmetric
+monoidal closed category \cite[Def.~10]{Benton1994}, as $\Prog$ and
+$\Kar(\Prog)$ are (Theorem~\ref{thm:prog} and Lemma~\ref{lem:karoubi}).
+Following Hyland and Schalk \cite[Def.~2]{HylandSchalk2003}, we call the
+structure that they add a \emph{linear exponential comonad}. It consists
+of a symmetric monoidal comonad $(!, \der, \dig, m)$, that is, a counit
+$\der_\Phi \colon {!\Phi} \to \Phi$, a comultiplication $\dig_\Phi \colon
+{!\Phi} \to {!!\Phi}$ and a monoidal structure $m_I \colon I \to {!I}$,
+$m_{\Phi, \Psi} \colon {!\Phi} \otimes {!\Psi} \to {!(\Phi \otimes
+\Psi)}$, and of monoidal natural transformations $\weak_\Phi \colon
+{!\Phi} \to I$ and $\dup_\Phi \colon {!\Phi} \to {!\Phi} \otimes
+{!\Phi}$, such that:
+\begin{itemize}
+\item each $({!\Phi}, \weak_\Phi, \dup_\Phi)$ is a commutative comonoid;
+\item $\weak_\Phi$ and $\dup_\Phi$ are morphisms of coalgebras;
+\item every morphism of coalgebras between free coalgebras is a morphism
+  of comonoids.
+\end{itemize}
+Here a \emph{coalgebra} $(\Phi, \rho)$ is an object with a morphism $\rho
+\colon \Phi \to {!\Phi}$ such that $\der_\Phi \circ \rho =
+\mathrm{id}_\Phi$ and $\dig_\Phi \circ \rho = {!\rho} \circ \rho$; a
+morphism of coalgebras $f \colon (\Phi, \rho) \to (\Psi, \rho')$ has
+$\rho' \circ f = {!f} \circ \rho$; the free coalgebra on $\Phi$ is
+$({!\Phi}, \dig_\Phi)$; and the tensor product of $(\Phi, \rho)$ and
+$(\Psi, \rho')$ is $(\Phi \otimes \Psi, m_{\Phi, \Psi} \circ (\rho
+\otimes \rho'))$, with the unit $(I, m_I)$. We call $\dup$
+\emph{duplication}, since contraction here means contraction along a
+matching. As $\der$ and $\weak$ are monoidal, $\der_I \circ m_I =
+\mathrm{id}_I$ and $\weak_I \circ m_I = \mathrm{id}_I$.
+
+\begin{theorem}[An exponential after splitting]\label{thm:exponential}
+\leavevmode
+\begin{enumerate}
+\item The inclusion $J \colon \Kar(\Kc) \to \Kar(\Prog)$ has a right
+  adjoint $N$, with the counit $\der$ and the unit $\eta$ given by
+  \begin{leftdisplay}
+  &N(R, \varphi) := (\{\sy b\}, \hat\varphi), \qquad N(g) := \pk_S(g
+    \circ \dec(R)),\\
+  &\hat\varphi := \pk_R(\varphi \circ \dec(R)), \qquad \der_{(R,
+    \varphi)} := \varphi \circ \dec(R),\\
+  &\eta_{(R, \varphi)} := \pk_R(\varphi),
+  \end{leftdisplay}
+  for $g \colon (R, \varphi) \to (S, \psi)$, and for $(R, \varphi)$ in
+  $\Kar(\Kc)$ in the last formula. The adjunction sends $f \colon J(R,
+  \varphi) \to (S, \psi)$ to $\pk_S(f)$.
+\item $! := JN$ is a linear exponential comonad on $\Kar(\Prog)$, with
+  the counit $\der$ and
+  \begin{leftdisplay}
+  &\dig_{(R, \varphi)} = \pk_{\{\sy b\}}(\hat\varphi), \qquad \weak_{(R,
+    \varphi)} = \zs, \qquad \dup_{(R, \varphi)} = \hat\varphi' +
+    \hat\varphi'',\\
+  &m_I = \zs, \qquad m_{(R, \varphi), (S, \psi)} = \pk_{R \otimes
+    S}(\varphi \circ \dec(R) + \psi \circ \dec(S)),
+  \end{leftdisplay}
+  where $\hat\varphi'$ and $\hat\varphi''$ are $\hat\varphi$ with its
+  target relabelled to $\sy b'$ and to $\sy b''$, and $\dec(S)$ is read on
+  a relabelled copy of $\sy b$. For a point $u$ of $(R, \varphi)$, ${!u}
+  \circ m_I = \pk_R(u)$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Part~(1) is Lemma~\ref{lem:packing}(3) after splitting. For a morphism
+$f \colon J(R, \varphi) \to (S, \psi)$, the packing $\pk_S(f)$ is a
+morphism $(R, \varphi) \to (\{\sy b\}, \hat\psi)$ of $\Kar(\Kc)$ with
+$\der_{(S, \psi)} \circ \pk_S(f) = f$, and it is the only one, as
+$\hat\psi \circ h = \pk_S(\psi \circ \dec(S) \circ h)$ for every morphism
+$h$ with one output into $\{\sy b\}$ (Lemma~\ref{lem:packing}(4)
+and~(1)). Given~(1), part~(2) needs only that $\Kar(\Kc)$ has finite
+products and that $J$ is strict symmetric monoidal
+(Lemma~\ref{lem:cartesian}). Kelly's doctrinal adjunction makes $J \dashv
+N$ a symmetric monoidal adjunction \cite{Kelly1974},
+\cite[\S2.1]{Benton1994}; discarding and duplication are the images
+under $J$ of the cartesian structure of $\Kar(\Kc)$; and the conditions
+of a linear exponential comonad follow, as Benton shows for a cartesian
+closed category \cite[\S2.2.1 and Cor.~8]{Benton1994}
+(Appendix~\ref{copying:app-exponential}). In fact $\Kar(\Kc)$ is
+cartesian closed (Proposition~\ref{copying:lnl}(1)), so Benton's result applies as it stands.
+
+\begin{proposition}[A linear--non-linear adjunction]\label{copying:lnl}
+\leavevmode
+\begin{enumerate}
+\item $\Kar(\Kc)$ is cartesian closed.
+\item The adjunction $J \dashv N$ is a symmetric monoidal adjunction
+  between a cartesian closed category and a symmetric monoidal closed
+  category: a linear--non-linear adjunction in Benton's sense
+  \cite{Benton1994}, \cite[p.~140]{Mellies2009}.
+\item $\Kar(\Kc)$ is equivalent to the Karoubi envelope of the co-Kleisli
+  category of $!$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Exponents into the objects $N\Psi$ come from the compact closure of
+$\Kar(\Prog)$: for objects $X$ and $Y$ of $\Kar(\Kc)$,
+\begin{leftdisplay}
+&\Kar(\Kc)(X \times Y, N\Psi) \iso \Kar(\Prog)(JX \otimes JY, \Psi)\\
+&\qquad \iso \Kar(\Prog)\bigl(JX, (JY)^* \otimes \Psi\bigr) \iso
+  \Kar(\Kc)\bigl(X, N((JY)^* \otimes \Psi)\bigr),
+\end{leftdisplay}
+naturally in $X$. Every object $Z = (R, \varphi)$ of $\Kar(\Kc)$ is a
+retract of $NJZ$: the unit $\eta_Z = \pk_R(\varphi)$ has a left inverse
+that decodes the packings of size one, as each clause of $\varphi$ has
+one output; and in a category in which idempotents split, retracts
+inherit exponents (Appendix~\ref{copying:app-lnl}). So
+Theorem~\ref{thm:exponential}(2) is also an instance of the standard
+passage from a linear--non-linear adjunction to a linear exponential
+comonad \cite[p.~140]{Mellies2009}, for which Melli\`es notes that ``the
+weaker hypothesis that the category $\mathbf{M}$ is cartesian is
+sufficient'' \cite[p.~163]{Mellies2009}.
+
+At an interface $R$, ${!R} = (\{\sy b\}, \symm(R))$, as
+$\widehat{\mathrm{id}_R} = \pk_R(\dec(R)) = \symm(R)$. On the codes of size
+list $n$, $\symm(R)$ averages over the permutations of the slots of each
+block: it has the form of the symmetriser $\frac{1}{|G_n|} \sum_{\xi \in
+G_n} \xi$, which projects tensor powers onto symmetric tensors in a
+bosonic Fock space, and ${!R}$ collects its images over all size lists.
+At the unit, ${!(I, \zs)} = (\{\sy b\}, \symm(I))$, with $\symm(I) =
+[\sy b^-(\nil), \sy b'^{\,+}(\nil)]$.
+
+\begin{proposition}[No exponential with ${!I} \iso I$]\label{prop:unit-exponential}
+\leavevmode
+\begin{enumerate}
+\item Let $\mathbf{C}$ be a symmetric monoidal category. If $\mathbf{C}$
+  has a scalar other than $\mathrm{id}_I$, it has no linear exponential
+  comonad $!$ with ${!I} \iso I$. So neither $\Prog$ nor $\Kar(\Prog)$
+  has one.
+\item The idempotent $\symm(I)$ does not split in $\Prog$. So
+  $(\{\sy b\}, \symm(I))$ is isomorphic to no object of $\Prog$,
+  and the comonad of Theorem~\ref{thm:exponential} does not restrict to
+  $\Prog$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let $\zeta \colon {!I} \to I$ be an isomorphism, and take the scalars
+$d := \der_I \circ \zeta^{-1}$, $w := \weak_I \circ \zeta^{-1}$ and $k :=
+\zeta \circ m_I$. As $\der$ and $\weak$ are monoidal, $d \circ k =
+\der_I \circ m_I = \mathrm{id}_I$ and $w \circ k = \weak_I \circ m_I =
+\mathrm{id}_I$. Scalars commute in every monoidal category, as $s \circ t
+= \lambda_I \circ (s \otimes t) \circ \lambda_I^{-1} = t \circ s$; so $k
+\circ d = \mathrm{id}_I$, and $k$ is invertible, with the inverse $d = w$. Hence $\der_I = \weak_I$, and
+it is invertible. For a scalar $s$, naturality of $\der$ and of $\weak$
+gives $s \circ \der_I = \der_I \circ {!s}$ and $\weak_I \circ {!s} =
+\weak_I$; so $s \circ \der_I = \der_I$, and $s = \mathrm{id}_I$. In
+$\Prog$ and in $\Kar(\Prog)$, scalars compose by addition, and $\emptyconf
+\ne \zs = \mathrm{id}_I$ (Theorem~\ref{thm:prog} and
+Lemma~\ref{lem:karoubi}).
+
+(2) A splitting would be a pair $f \colon \{\sy b\} \to S$, $g \colon S
+\to \{\sy b\}$ with $g \circ f = \symm(I)$ and $f \circ g =
+\mathrm{id}_S$. If $S$ is empty, no clause of $g \circ f = f + g$ has
+literals on both copies of $\sy b$, as the clause of $\symm(I)$
+has. Otherwise $g = \symm(I) \circ g$ and $f = f \circ
+\symm(I)$ have only the argument $\nil$ on $\sy b$, so the links
+of $f \circ g$ bind no variable, and none of its clauses has a variable
+on both copies of $S$, as the wires of $\mathrm{id}_S$ have
+(Appendix~\ref{copying:app-unit-exponential}).
+\end{proof}
+
+The proof of~(1) uses neither $\dig$ nor $\dup$, nor the conditions on
+coalgebras, nor the symmetry, nor that weights are nonnegative. Whether
+$\Prog$ has a linear exponential comonad is open:
+Proposition~\ref{prop:unit-exponential}(1) excludes only those with ${!I}
+\iso I$, and the one of Theorem~\ref{thm:exponential} lives on
+$\Kar(\Prog)$.
+
+The exponential lifts to the three kinds of type, whose points are then
+the packings of points or are generated by them. For a predicate $U$ on
+the points of $(R, \varphi)$, write $\pk_R(U)$ for the predicate on the
+points of ${!(R, \varphi)}$ that is satisfied by the packings $\pk_R(u)$
+of the points $u$ with $U(u)$.
+
+\begin{theorem}[Exponential types]\label{thm:exponential-types}
+Fix a focus. For a type $A$ on an object $(R, \varphi)$ of
+$\Kar(\Prog)$, let ${!A}$ be the type on ${!(R, \varphi)}$
+\begin{leftdisplay}
+&{!A} := \bigl\langle \cl(\pk_R(U)), \cl(\pk_R(U)) \bigr\rangle &&\text{if
+  } A = \ival{U}{U'} \text{ is \intv\ or \tgt},\\
+&{!A} := \bigl({!(R, \varphi)}, \pk_R(U), \pol(\pk_R(U))\bigr) &&\text{if
+  } A = ((R, \varphi), U, X) \text{ is \compat}.
+\end{leftdisplay}
+With the structure maps of Theorem~\ref{thm:exponential}, $!$ is a
+linear exponential comonad on $\CatC(\Kar(\Prog))$, on
+$\CatI(\Kar(\Prog))$ and on $\CatT(\Kar(\Prog))$, and the forgetful
+functors to $\Kar(\Prog)$ preserve it. So each of these categories is a
+$*$-autonomous category with a linear exponential comonad.
+\end{theorem}
+% status: by hand, proof in the paper
+
+Packings of points are points of ${!(R, \varphi)}$, as $\hat\varphi \circ
+\pk_R(u) = \pk_R(\varphi \circ u) = \pk_R(u)$ by
+Lemma~\ref{lem:packing}(4) and~(1). The sources of the structure maps
+are types whose points are generated by such points, and a morphism out
+of one of them is a map as soon as it sends the generators to points of
+its target. For \tgt\ and \intv\ types this is transfer: a morphism from
+$\ival{\cl(W)}{\cl(W)}$ to $\ival{V}{V'}$ is a map as soon as it sends
+$W$ into $V$, and $\cl(\cl(W) + \cl(W')) = \cl(W + W')$ by staging. For
+\compat\ types, the tests of ${!A}$, of ${!A} \ctp {!B}$ and of $\cunitp$
+are all the tests that pass their points. And the structure maps send
+generators to generators: for points $u$ of $A$ and $v$ of a type on $(S,
+\psi)$, and a map $g \colon A \to A'$ to a type on $(R', \varphi')$,
+\begin{leftdisplay}
+&\der \circ \pk_R(u) = u, &&\weak \circ \pk_R(u) = \zs,\\
+&\dig \circ \pk_R(u) = \pk_{\{\sy b\}}(\pk_R(u)), &&\dup \circ \pk_R(u)
+  = \pk_R(u)' + \pk_R(u)'',\\
+&{!g} \circ \pk_R(u) = \pk_{R'}(g \circ u), &&m \circ (\pk_R(u) +
+  \pk_S(v)) = \pk_{R \otimes S}(u + v),
+\end{leftdisplay}
+and $m_I \circ \zs = \zs = \pk_I(\zs)$. The equations of a linear
+exponential comonad then hold for types because they hold in
+$\Kar(\Prog)$ and the forgetful functors are faithful
+(Appendix~\ref{copying:app-exponential-types}). The generators $\pk_R(u)
+= {!u} \circ m_I$ play the part of Hyland and Schalk's linear
+distribution \cite{HylandSchalk2003}.
+
+% ---------------------------------------------------------------------------
+\subsection{Not cofree}\label{copying:cofree}
+% ---------------------------------------------------------------------------
+
+Is this exponential the best one? It gives each ${!\Psi}$, for an object
+$\Psi$ of $\Kar(\Prog)$, a commutative comonoid with a morphism $\der_\Psi$
+to $\Psi$, and the best such comonoid would be a cofree one. In a
+symmetric monoidal category, a \emph{morphism of comonoids} $g \colon
+(\Phi, \omega, \delta) \to (\Phi', \omega', \delta')$ is a morphism $g
+\colon \Phi \to \Phi'$ with
+\[
+  \omega' \circ g = \omega, \qquad \delta' \circ g = (g \otimes g) \circ
+  \delta.
+\]
+A commutative comonoid $(\Phi, \omega, \delta)$ with a morphism $f \colon
+\Phi \to \Psi$ is \emph{cofree on $\Psi$} when, for every commutative
+comonoid $(\Phi', \omega', \delta')$ and every morphism $h \colon \Phi'
+\to \Psi$, exactly one morphism of comonoids $g \colon (\Phi', \omega',
+\delta') \to (\Phi, \omega, \delta)$ has $f \circ g = h$. A symmetric
+monoidal closed category is a \emph{Lafont category} when every object
+has a cofree commutative comonoid, that is, when the forgetful functor
+from its commutative comonoids has a right adjoint
+\cite[\S7.2]{Mellies2009}. Given a full subcategory $\mathbf{M}$ of its
+commutative comonoids that contains the unit comonoid and the tensor
+products of its objects, Melli\`es calls the category a \emph{new-Lafont
+category} when the forgetful functor from $\mathbf{M}$ has a right
+adjoint \cite[pp.~144--145]{Mellies2009}.
+
+\begin{proposition}[The exponential is not cofree]\label{prop:not-cofree}
+Let $\mathbf{C}$ be $\Prog$ or $\Kar(\Prog)$. Let $\sy a$ be a symbol
+with the sign $+$, $\sy a'$ and $\sy a''$ relabelled copies of it, and
+\begin{leftdisplay}
+&\cpy := [\sy a^-(y),\ \sy a'^{\,+}(y),\ \sy a''^{\,+}(y)] \colon \{\sy
+  a\} \to \{\sy a'\} \otimes \{\sy a''\},\\
+&\drp := [\sy a^-(y)] \colon \{\sy a\} \to I.
+\end{leftdisplay}
+\begin{enumerate}
+\item $\mathbb{A} := (\{\sy a\}, \drp, \cpy)$ is a commutative comonoid
+  of $\mathbf{C}$.
+\item Let $(\Phi, \zs, \delta)$ be a commutative comonoid of $\mathbf{C}$
+  whose counit is $\zs$, let $f \colon \Phi \to \Psi$ be a morphism, and
+  let $h \colon \{\sy a\} \to \Psi$ be a morphism without the clause
+  $[\sy a^-(y)]$. Then no morphism of comonoids $g \colon \mathbb{A} \to
+  (\Phi, \zs, \delta)$ has $f \circ g = h$. Every object $\Psi$ has such
+  a morphism $h$, so no commutative comonoid of $\mathbf{C}$ whose counit
+  is $\zs$ is cofree.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Each side of each law is a composite with $\cpy$ in which one
+instance of $\cpy$ is linked, at each of its literals on $\sy a'$ and $\sy
+a''$, to one clause, of $\drp$, of $\cpy$ or of a wire. So it is one
+clause of weight $1$, and the two sides of each law agree up to the
+relabelling of copies (Appendix~\ref{copying:app-not-cofree}).
+
+(2) Let $g$ be such a morphism of comonoids. Then $\zs \circ g = \drp$,
+so by Lemma~\ref{lem:surviving}(2) the clauses of $g$ without literals on
+the interface of $\Phi$ add up to $[\sy a^-(y)]$: it is a clause of $g$,
+of weight $1$, without literals there. By
+Lemma~\ref{lem:surviving}(1), $(f \circ g)([\sy a^-(y)]) \ge 1$, so $f
+\circ g \ne h$. For an object $\Psi = (S, \psi)$, with $\psi =
+\mathrm{id}_S$ if $\mathbf{C} = \Prog$, the morphism $h := \psi \circ \zs
+\colon \{\sy a\} \to \Psi$ is a morphism of $\mathbf{C}$, as $\psi \circ
+\psi = \psi$, and it executes the clauses of $\psi$ alone, so it has no
+literal on $\sy a$.
+\end{proof}
+
+As $\weak = \zs$, the exponential of Theorem~\ref{thm:exponential} is not
+cofree: for no object $\Psi$ of $\Kar(\Prog)$ is $({!\Psi}, \weak_\Psi,
+\dup_\Psi)$, with $\der_\Psi$, cofree on $\Psi$. It is cofree relative to
+the comonoids that come from the cartesian category $\Kar(\Kc)$.
+
+\begin{proposition}[Cofree relative to the cartesian comonoids]\label{prop:relative-cofree}
+For an object $(R, \varphi)$ of $\Kar(\Kc)$, let $\bar J(R, \varphi) :=
+((R, \varphi), \zs, \varphi' + \varphi'')$, where $\varphi' + \varphi''$
+is its diagonal in $\Kar(\Kc)$ (Lemma~\ref{lem:cartesian}), $\varphi'$
+and $\varphi''$ being $\varphi$ with its target relabelled to two copies
+of $R$; and let $\bar J(g) := g$ for morphisms $g$.
+\begin{enumerate}
+\item $\bar J$ is a full and faithful functor from $\Kar(\Kc)$ to the
+  commutative comonoids of $\Kar(\Prog)$ and their morphisms: every
+  morphism of comonoids $\bar J(R, \varphi) \to \bar J(S, \psi)$ has one
+  output.
+\item The comonoids $\bar J(R, \varphi)$ form a full subcategory
+  $\mathbf{M}$ of the commutative comonoids of $\Kar(\Prog)$, isomorphic
+  to $\Kar(\Kc)$ by $\bar J$. It contains the unit comonoid $((I, \zs),
+  \zs, \zs)$ and the tensor products of its objects.
+\item The forgetful functor from $\mathbf{M}$ to $\Kar(\Prog)$ has a right
+  adjoint, which sends $\Psi$ to $\bar J(N\Psi) = ({!\Psi}, \weak_\Psi,
+  \dup_\Psi)$, with the counit $\der$. So $\Kar(\Prog)$ is a new-Lafont
+  category for $\mathbf{M}$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Part~(1) is the heart of the matter. A morphism of comonoids $F \colon
+\bar J(R, \varphi) \to \bar J(S, \psi)$ has $\zs \circ F = \zs$, so every
+clause of $F$ has a literal on $S$ (Lemma~\ref{lem:surviving}(2)). It
+also has $\psi \circ F = F$, and composing $F$ with the diagonal $\psi' +
+\psi''$ gives two copies of $F$, side by side, with no clause on both
+copies of $S$. An accepted interaction of $\psi \circ F$ with two
+instances of clauses of $\psi$ could send them to different copies, as in
+Example~\ref{copying:ex-clause}, and give such a clause; so each has
+exactly one, and $F$ has one output (Appendix~\ref{copying:app-relative}).
+Given~(1), parts~(2) and~(3) are an instance of Melli\`es's observation
+that ``every linear-non-linear adjunction whose induced functor Comon(L,
+n) is full and faithful, defines a Lafont category in the extended
+sense'' \cite[p.~177]{Mellies2009}, where $L$ names the linear category,
+not our left adjoint: the comonoid of a product, in a
+cartesian category, is the tensor product of the comonoids of its
+factors, and part~(3) is the adjunction of
+Theorem~\ref{thm:exponential}(1), read on comonoids by~(1).
+
+The comonoids of $\mathbf{M}$ have the counit $\zs$, and by
+Proposition~\ref{prop:not-cofree} no comonoid with this counit is cofree.
+In fact no commutative comonoid of $\Prog$ or of $\Kar(\Prog)$ is cofree,
+whatever its weights, and morphisms whose weights are all $1$ show it.
+Besides $\drp$ and $\cpy$, the proof uses the test $[\sy a^-(\nil)]$ of
+$\{\sy a\}$, which, unlike $\drp$, links only to arguments that unify
+with $\nil$, and the morphism that replaces every argument by $\nil$,
+\[
+  \rst := [\sy a^-(y), \sy a'^{\,+}(\nil)] \colon \{\sy a\} \to \{\sy
+  a\},
+\]
+with its target relabelled to $\sy a'$.
+
+\begin{proposition}[No cofree comonoids]\label{prop:no-cofree}
+Let $\sy a$, $\drp$, $\cpy$ and $\mathbb{A}$ be as in
+Proposition~\ref{prop:not-cofree}.
+\begin{enumerate}
+\item For every object $\Psi$ of $\Prog$ or of $\Kar(\Prog)$, no
+  commutative comonoid with a morphism to $\Psi$ is cofree on $\Psi$: the
+  universal property already fails for the unit comonoid $((I, \zs), \zs,
+  \zs)$ and for $\mathbb{A}$. So neither $\Prog$ nor $\Kar(\Prog)$ is a
+  Lafont category.
+\item Take the \compat, the \intv\ or the \tgt\ types, at any focus, over
+  $\Prog$ or over $\Kar(\Prog)$. For every type $\Psi$, no commutative
+  comonoid with a map to $\Psi$ is cofree on $\Psi$: the universal
+  property already fails for the comonoids $(\mathrm{L}(I), \zs, \zs)$ and
+  $(\mathrm{L}(\{\sy a\}), \drp, \cpy)$, with $\mathrm{L}'$ in place of $\mathrm{L}$ for \intv\ and
+  \tgt\ types. So none of these categories is a Lafont category.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Composed with $\rst$, both $\drp$ and $[\sy a^-(\nil)]$ give $\drp$, and
+$\rst$ is a morphism of comonoids from $\mathbb{A}$ to itself. Suppose
+that $(\Phi, \omega, \delta)$, with $f \colon \Phi \to \Psi$, is cofree;
+let $v$ be a point of $\Psi$, such as $\psi \circ \zs$ for $\Psi = (S,
+\psi)$, and $u$ its lift from the unit comonoid. The lift $g'$ of $v +
+[\sy a^-(\nil)]$, composed with $\rst$, lifts $v + \drp$, so by
+uniqueness it is $u + \drp$. Tracing its clause $\drp$ back through
+$\rst$ gives $g'$ a clause $[\sy a^-(t)]$, which the counit law makes
+$\drp$; as in the proof of Proposition~\ref{prop:not-cofree}(2), this
+clause survives in $f \circ g' = v + [\sy a^-(\nil)]$, which has none.
+For~(2), the forgetful functor $\mathrm{U}$ is strict symmetric monoidal and
+faithful, every morphism out of $\mathrm{L}(\Psi)$, and every morphism out of
+$\mathrm{L}'(\Psi)$ into an \intv\ type, is a map (Lemma~\ref{lem:karoubi}(3)),
+and $\mathrm{L}(\Psi) \otimes \mathrm{L}(\Psi') = \mathrm{L}(\Psi \otimes \Psi')$, and likewise for
+$\mathrm{L}'$ (over $\Prog$ by Corollary~\ref{cor:adjoints-tensor}(2), and
+over $\Kar(\Prog)$ in Appendix~\ref{copying:app-no-cofree}). So these left adjoints carry the comonoids of the base, and the
+morphisms $\drp$ and $\rst$, to comonoids and morphisms of comonoids of
+types, and the proof of~(1) runs on the underlying series, with the map
+$\psi \circ \zs \colon \mathrm{L}(I) \to \Psi$, or $\mathrm{L}'(I) \to \Psi$, in place of
+a point (Appendix~\ref{copying:app-no-cofree}). In the language of
+doctrinal adjunction, $\mathrm{L}$ and $\mathrm{L}'$ are oplax monoidal \cite{Kelly1974},
+with identities as binary structure maps, but not strong (for $\mathrm{L}$
+over $\Prog$, Corollary~\ref{cor:adjoints-tensor}(3)): the nullary
+structure map of $\mathrm{L}$, the empty series $\mathrm{L}(I) \to \cunitp$, is not
+invertible, as $\mathrm{L}(I)$ has no point; that of $\mathrm{L}'$, the empty series
+$\mathrm{L}'(I) \to \unitp$, is invertible only if the focus accepts every scalar,
+as the point $\zs$ of $\unitp$ satisfies $\cl(\false) = \pol(\true)$
+only then.
+
+\begin{remark}[Natural lifts]\label{rem:natural-lifts}
+The proof uses uniqueness only to identify $g' \circ \rst$ with $u \circ
+\drp$. Let $(\Phi, \omega, \delta)$ be a commutative comonoid with a
+morphism $f \colon \Phi \to \Psi$, and suppose that each morphism $h$
+from the unit comonoid or from $\mathbb{A}$ to $\Psi$ is assigned a
+morphism of comonoids $\lift(h)$ into $(\Phi, \omega, \delta)$ with $f
+\circ \lift(h) = h$, such that $\lift(h \circ \drp) = \lift(h) \circ
+\drp$ for $h$ from the unit comonoid and $\lift(h \circ \rst) = \lift(h)
+\circ \rst$ for $h$ from $\mathbb{A}$. For a point $v$ of $\Psi$, let $u
+:= \lift(v)$ and $g' := \lift(v \circ [\sy a^-(\nil)])$. As $[\sy
+a^-(\nil)] \circ \rst = \drp$,
+\[
+  g' \circ \rst = \lift(v \circ [\sy a^-(\nil)] \circ \rst) = \lift(v
+  \circ \drp) = u \circ \drp,
+\]
+and the rest of the proof applies to $g'$. So no such choice of lifts
+exists, and the universal property does not fail through uniqueness
+alone.
+\end{remark}
+% status: by hand, proof in the paper
+
+Laird, Manzonetto, McCusker and Pagani build Lafont categories of
+weighted relations from countable biproducts and symmetric tensor powers
+\cite[Prop.~II.3 and Cor.~III.6]{LairdManzonettoMcCuskerPagani2013}.
+$\Prog$ has no biproducts (Proposition~\ref{prop:no-products}), and the
+symmetriser $\symm(\{\sy a\})$ collects the symmetric powers of $\{\sy
+a\}$ in one interface; the price is the splitting of idempotents, and
+comonoids that are cofree only relative to $\mathbf{M}$.
+
+% ---------------------------------------------------------------------------
+\subsection{Lifts}\label{copying:lifts}
+% ---------------------------------------------------------------------------
+
+Theorem~\ref{thm:exponential-types} chooses the points and the tests of
+${!A}$. Could another choice do better? The choice is constrained from
+both sides: the points of ${!A}$ must contain the packings of the points
+of $A$, and its tests must contain what weakening and duplication pull
+back.
+
+\begin{definition}[Lifts]\label{copying:def-lift}
+Fix a focus and a kind. A \emph{lift} of the exponential to the kind
+assigns to each type $A$ of the kind, on an object $\Psi$ of
+$\Kar(\Prog)$, a type ${!A}$ of the kind on ${!\Psi}$, such that ${!g}$
+is a map ${!A} \to {!A'}$ for every map $g \colon A \to A'$, and the
+structure maps of Theorem~\ref{thm:exponential} are maps
+\begin{leftdisplay}
+&\der \colon {!A} \to A, \quad \dig \colon {!A} \to {!!A}, \quad \weak
+  \colon {!A} \to \unitp, \quad \dup \colon {!A} \to {!A} \tp {!A},\\
+&m_I \colon \unitp \to {!\unitp}, \quad m \colon {!A} \tp {!B} \to {!(A
+  \tp B)},
+\end{leftdisplay}
+where $\tp$ and $\unitp$ are the tensor and the unit of the kind, read as
+$\ctp$ and $\cunitp$ for \compat\ types. For \compat\ types, ${!A} =
+({!\Psi}, P_A, T_A)$, and a lift chooses the predicates $P_A$ and $T_A$,
+with $P_A \le \pol(T_A)$. We write ${?A} := ({!(A^*)})^*$.
+\end{definition}
+
+The equations of a linear exponential comonad hold for every lift, as
+they hold in $\Kar(\Prog)$ and the forgetful functor is faithful; so a
+lift is a linear exponential comonad on its kind that the forgetful
+functor carries to the one of Theorem~\ref{thm:exponential}, and
+Theorem~\ref{thm:exponential-types} gives one lift for each kind. Two
+facts constrain every lift. Composing with a packing is linear and
+multiplicative, and the points are rigid.
+
+For series $\sigma$ and $\sigma'$, let
+\[
+  \sigma \cdot \sigma' := \textstyle\sum_{E, E'} \sigma(E) \, \sigma'(E')
+  \, E E',
+\]
+with the product $E E'$ of configurations, whose unit is $\emptyconf$;
+we write $\emptyconf$ also for the series with the single clause
+$\emptyconf$ of weight $1$, and $\sigma^k$ for the powers. The formula of
+Lemma~\ref{lem:stars} computes an execution against a series $\tau$ each
+of whose clauses has exactly one literal on the executed symbols, and
+possibly others off them; such an execution respects this product.
+
+\begin{lemma}[Cappings, second part]\label{lem:cappings-mult}
+Let $Q$ be a set of symbols, and $\sigma$, $\sigma'$ and $\tau$ series
+such that each clause of $\tau$ has exactly one literal on $Q$, and, for
+each symbol of $Q$, the literals of $\sigma$ and of $\sigma'$ with this
+symbol have one sign and those of $\tau$ the other. Then $(\sigma +
+\tau)_Q$ is linear in $\sigma$: it keeps sums, also infinite ones, and
+multiplication by weights in $[0, \infty]$. And it is multiplicative:
+\[
+  (\sigma \cdot \sigma' + \tau)_Q = (\sigma + \tau)_Q \cdot (\sigma' +
+  \tau)_Q, \qquad (\emptyconf + \tau)_Q = \emptyconf.
+\]
+\end{lemma}
+% status: by hand, proof in the paper
+
+A cap has one literal on $Q$, so it has one link, and a connected
+complete interaction is a capping of one clause of $\sigma$, as in
+Lemma~\ref{lem:stars}. The cappings of a clause $E E'$ of $\sigma \cdot
+\sigma'$ are the pairs of a capping of $E$ and a capping of $E'$, whose
+equations have disjoint variables; so their residuals and their weights
+multiply (Appendix~\ref{copying:app-cappings}). In $\Prog$ the condition
+on signs always holds, as each symbol of an interface has one sign. The lemma applies to composition
+with a packing, as every clause of $\pk_R(u)$ has exactly one literal on
+$\sy b$, and to composition with the idempotent $\hat\varphi$ of
+${!(R, \varphi)}$, whose clauses have one literal on their target. So
+composing with points of ${!(R, \varphi)}$ that are packings, or with
+$\hat\varphi$, is linear and multiplicative.
+
+\begin{theorem}[Point rigidity]\label{thm:point-rigidity}
+Fix a focus and a lift to \compat\ types. For every \compat\ type $A$ on
+$(R, \varphi)$, with the points $U$, the points of ${!A}$ are exactly the
+packings of the points of $A$: $P_A = \pk_R(U)$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+A point $u$ of $A$ is a map $u \colon \cunitp \to A$, so ${!u} \circ m_I$
+is a map $\cunitp \to {!A}$, a point of ${!A}$, and it is $\pk_R(u)$ by
+Theorem~\ref{thm:exponential}(2). Conversely, let $v$ be a point of
+${!A}$. As $\weak$ is a map to $\cunitp$, whose only point is $\zs$,
+$\weak \circ w = \zs$ for every point $w$ of ${!A}$. As $\dup$ is a map to
+${!A} \ctp {!A}$, whose
+points are the sums of points of the two copies, $\dup \circ v = v_1' +
+v_2''$ for points $v_1$ and $v_2$ of ${!A}$. The counit law of the
+comonoid $({!(R, \varphi)}, \weak, \dup)$ and independent parts give
+\[
+  v = (\hat\varphi \otimes \weak) \circ \dup \circ v = \hat\varphi \circ
+  v_1 + \weak \circ v_2 = v_1,
+\]
+and likewise $v = v_2$. So $\weak \circ v = \zs$ and $\dup \circ v = v'
++ v''$: $v$ is a morphism of comonoids from the unit comonoid $\bar J(I,
+\zs)$ to $\bar J(N(R, \varphi)) = ({!(R, \varphi)}, \weak, \dup)$. By
+Proposition~\ref{prop:relative-cofree}(1), $v$ has one output. Then $u
+:= \der \circ v$ is a point of $A$, as $\der$ is a map, and
+Lemma~\ref{lem:packing}(4) gives $\pk_R(u) = \pk_R(\varphi \circ \dec(R))
+\circ v = \hat\varphi \circ v = v$.
+\end{proof}
+
+The tests are not free either. A test of ${!A} \ctp {!A}$ is a series
+that meets each point of ${!A}$, on either copy, in a test of ${!A}$ on
+the other copy, and $\dup$ pulls these tests back to tests of ${!A}$.
+
+\begin{proposition}[Forced tests]\label{copying:forced}
+Fix a lift to \compat\ types, and a \compat\ type $A$ on an object
+$\Psi$.
+\begin{enumerate}
+\item \emph{Forced additions,} at every focus. Every accepted scalar
+  satisfies $T_A$. If $T_A(t)$, and $h$ and $k$ are tests of ${!\Psi}$
+  such that $h \circ p = \zs = k \circ p$ for every point $p$ of ${!A}$,
+  then $T_A(t + h \cdot k)$. If $A$ has no point, every test of ${!\Psi}$
+  satisfies $T_A$.
+\item \emph{Products,} at $\Fe$. $T_A(\emptyconf)$, and $T_A(x \cdot y)$
+  whenever $T_A(x)$ and $T_A(y)$. For \compat\ types $B$ and $C$, the
+  maps ${!B} \to {?C}$ are closed under the product.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+For~(1), the series $z := t' + h' \cdot k''$, with $t$ and $h$ on the
+first copy of ${!\Psi}$ and $k$ on the second, is a test of ${!A} \ctp
+{!A}$: by point rigidity and Lemmas~\ref{lem:stars}
+and~\ref{lem:cappings-mult}, a point $p$
+on the first copy turns it into $t \circ p + (h \circ p) \cdot k'' = t
+\circ p$, an accepted scalar, which is a test by weakening, and a point on
+the second copy turns it into $t'$. Composed with $\dup = \hat\varphi' +
+\hat\varphi''$, it gives $t + h \cdot k$. For~(2), $z := x' \cdot y''$
+serves in the same way, as $x \circ p = \emptyconf$, the unit of the
+product, for every point $p$ of ${!A}$
+(Appendix~\ref{copying:app-forced}).
+
+\begin{example}[Tests that no lift has]\label{copying:ex-generated}
+At $\Fe$, let $A := (\{\sy a\}, \eqto{\zs}, \false)$, whose only point is
+$\zs$ and which has no test. Weakening forces the test $\emptyconf$ of
+${!A}$, the only accepted scalar, and dereliction forces nothing, as $A$
+has no test. The ground code of the size list $(0)$ is $c_{(0)}() =
+\lst(\nil) = c_1$. The test $h := [\sy b^-(c_1)]$ of ${!\{\sy a\}}$ is
+fixed by $\symm(\{\sy a\})$, which on the codes of the size list $(0)$ is
+a wire, and it meets the only point $\pk(\zs) = \zs$ of ${!A}$ in $\zs$.
+By Proposition~\ref{copying:forced}(1), every lift has
+\[
+  T_A\bigl(\emptyconf + [\sy b^-(c_1), \sy b^-(c_1)]\bigr).
+\]
+So the choice $T_A := \eqto{\emptyconf}$, which contains every test that
+weakening and dereliction force, belongs to no lift.
+\end{example}
+
+% ---------------------------------------------------------------------------
+\subsection{Proofs of MELL}\label{copying:mell}
+% ---------------------------------------------------------------------------
+
+Which series are the proofs of multiplicative exponential linear logic,
+MELL? A \emph{formula} of MELL is built from atoms and their duals with
+$\tp$, $\tm$, $!$ and $?$, without units; duals are given by the De
+Morgan laws, with $({!C})^* = {?(C^*)}$, and a sequent is the par of its
+formulas. Fix a kind and a lift. An interpretation assigns a type to each
+atom, as in Definition~\ref{def:uniform}; each occurrence of $!$ or $?$
+gets its own packed symbol, a formula ${!C}$ stands for ${!A}$ and ${?C}$
+for ${?A}$, where $A$ is the type of $C$, over $\Kar(\Prog)$. The object
+of a formula does not depend on the interpretation, and a \emph{uniform
+point} of a sequent is a series on its object that is a point of its type
+in every interpretation.
+
+The series of a proof is its interpretation in $\Kar(\Prog)$, with the
+exponential of Theorem~\ref{thm:exponential}. Read in series:
+\begin{itemize}
+\item cut is execution, and an axiom is a sum of wires;
+\item promotion is packing: from a morphism $f \colon {!\Psi_1} \otimes
+  \dots \otimes {!\Psi_n} \to \Psi$, on an interface $S$, it gives
+  $\pk_S(f)$, as ${!\Psi_1} \otimes \dots \otimes {!\Psi_n}$ is
+  $J(N\Psi_1 \times \dots \times N\Psi_n)$ and the adjunction $J \dashv N$
+  sends $f$ to $\pk_S(f)$;
+\item dereliction is decoding, composition with $\der = \varphi \circ
+  \dec(R)$;
+\item contraction is composition with $\dup = \hat\varphi' +
+  \hat\varphi''$, a sum of two relabelled packings;
+\item weakening is the empty series $\weak = \zs$, which adds nothing.
+\end{itemize}
+For instance, with $\alpha$ on $\{\sy a\}$, the sequent $\vdash
+{?\alpha^*}, \alpha$ has the proof by an axiom and a dereliction, of
+series $\dec(\{\sy a\})$; $\vdash {?\alpha^*}, {!\alpha}$ adds a
+promotion, of series $\pk(\dec(\{\sy a\})) = \symm(\{\sy a\})$, the
+identity of ${!\{\sy a\}}$; and $\vdash {?\alpha^*}, {!\alpha} \tp
+{!\alpha}$ has the series $\dup = \symm' + \symm''$.
+
+\begin{theorem}[MELL is sound]\label{thm:mell-sound}
+\leavevmode
+\begin{enumerate}
+\item Fix a kind, a focus and a lift. The series of every proof of a
+  sequent of MELL is a uniform point of the sequent. The series depends
+  neither on the kind, nor on the focus, nor on the lift.
+\item Read the nullary mix rule, which proves the empty sequent, as a
+  fixed scalar $m_0$. In each kind, at a focus that accepts $m_0$,
+  and for every lift, the series of every proof of MELL with this rule is
+  a uniform point of its sequent.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The kind is a $*$-autonomous category (Lemma~\ref{lem:karoubi}(2)),
+and a lift is a linear exponential comonad on it. Such a category
+interprets each proof of a sequent by a map from the unit to the type of
+the sequent \cite[p.~36 and \S7.4]{Mellies2009}, and the series of a map from the
+unit is a point of its target, the image of the point $\zs$ of the unit. The forgetful functor to $\Kar(\Prog)$
+carries the structure of the kind, and the lift, to those of
+$\Kar(\Prog)$ and its exponential; so the series of the map is the
+interpretation of the proof in $\Kar(\Prog)$, the same in every
+interpretation of the atoms, at every focus and for every lift.
+(2) The nullary mix rule is interpreted by the map $m_0 \colon \unitp
+\to \unitm$, which it is exactly when $\foc(m_0)$. For \compat\ types,
+the points of $\cunitm = (I, \foc, \eqto{\zs})$ are the accepted
+scalars. For \intv\ and \tgt\ types, $\unitp = (I, \pol(\foc), \foc)$
+and $\unitm = (I, \foc, \pol(\foc))$, and both conditions of a map ask
+that $\foc(m_0 + s)$ whenever $\pol(\foc)(s)$; as $\pol(\foc)(\zs)$,
+this holds exactly when $\foc(m_0)$. With this map, the interpretation
+of~(1) extends to the proofs with the rule. No
+cut elimination is used.
+\end{proof}
+
+Is every uniform point the series of a proof? No, for three reasons;
+except where the theorem names one lift, each holds for every lift.
+
+\begin{theorem}[No compatible lift characterises MELL or its intuitionistic fragment]\label{thm:no-lift}
+\leavevmode
+\begin{enumerate}
+\item Fix a kind, a lift, and a focus that accepts some scalar. Every
+  accepted scalar is a uniform point of $\vdash {?\alpha}$, which has no
+  proof in MELL. With the nullary mix rule read as $m_0$, every proof of
+  $\vdash {?\alpha}$ has the series $m_0$. So, in each kind, MELL with
+  this rule is characterised only if $m_0$ is the only accepted scalar.
+\item In \compat\ types, let $d$ be the series of the proof of $\vdash
+  {?\alpha}, {?\alpha^*}$ by an axiom and two derelictions, and $d^k$ its
+  powers for the product of series. At $\Fe$ for every lift, and at every
+  focus closed under the product for the lift of
+  Theorem~\ref{thm:exponential-types}, the series $d^k$, for $k \ge 1$,
+  are pairwise distinct uniform points of $\vdash {?\alpha},
+  {?\alpha^*}$. Every proof of this sequent in MELL has the series $d$, and
+  with the nullary mix rule the series $d$ or $m_0$. So at $\Fe$ no lift
+  to \compat\ types characterises MELL, with or without this rule, and
+  with~(1), at none of the five foci does a lift to \compat\ types
+  characterise MELL with the nullary mix rule.
+\item In \compat\ types, at every focus, for every lift, the sequent
+  ${!(\alpha \tp \beta)} \vdash \alpha \tp \beta$ of intuitionistic MELL,
+  that is $\vdash {?(\alpha^* \tm \beta^*)}, \alpha \tp \beta$, has the
+  pairwise distinct uniform points
+  \[
+    \dec(\{\sy a_1, \sy a_2\}) + \lambda \, h^2, \qquad \lambda \in [0,
+    \infty),
+  \]
+  where $\sy a_1$ and $\sy a_2$ are the symbols of $\alpha$ and $\beta$,
+  $\sy b$ is the packed symbol, $c := c_{(1, 1)}(\nil, \nil)$ is the
+  ground code of the size list $(1, 1)$, and $h := [\sy b^-(c)]$. Every
+  proof of the sequent in intuitionistic MELL has the series $\dec(\{\sy
+  a_1, \sy a_2\})$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+In~(1), weakening is the empty series, so its dual, a map from the
+dual unit to ${?A}$, sends each of its points $s$, an accepted scalar, to
+the point $s$ of ${?A}$; and an axiom of a cut-free proof of $\vdash
+{?\alpha}$ would need a formula and its dual among the subformulas
+${?\alpha}$ and $\alpha$. The argument needs only that weakening is a
+map: for any linear exponential comonad on the kind that the forgetful
+functor carries to one on $\Kar(\Prog)$, with the series $w$ of
+weakening on the object of ${?\alpha}$, the series $s + w$ with
+$\foc(s)$ are uniform points of $\vdash {?\alpha}$. In~(2), the outcome
+of $d^k$ against a packed point and a packed test is, by
+Lemma~\ref{lem:cappings-mult}, the $k$-th power of the outcome of $d$,
+which is accepted; so $d^k$ is a map at a focus closed under the product,
+as the five foci are. At $\Fe$, Proposition~\ref{copying:forced}(2)
+gives this for every lift. The powers differ: with the code $c_1$ of
+Example~\ref{copying:ex-generated}, $d$ has the clause $[\sy
+b_1^-(c_1)]$, of weight $1$, and no clause with two literals with the
+argument $c_1$ or without literals, so the configuration of $k$ copies of
+$\sy b_1^-(c_1)$ has the weight $1$ in $d^k$ and $0$ in the other
+powers. So plain MELL already fails on a provable sequent, with no
+accepted scalar involved. In~(3), the code $c$ is \emph{inaccessible}:
+no packing of a point of $\alpha \tp \beta$ has it, as the packing of a
+point $u + v$, with $u$ on $\sy a_1$ and $v$ on $\sy a_2$, has codes of
+the size lists $(n, 0)$ and $(0, n)$ only. By point rigidity, $h$ meets
+every point of ${!(\alpha \tp \beta)}$ in $\zs$, so adding $\lambda h^2$
+changes no outcome against points, and forced additions keep the tests.
+The proof series come from cut elimination \cite{Girard1987}, which does
+not change the series \cite[pp.~21 and~36, and \S7.4]{Mellies2009}, and from the laws of
+the comonoids $({!\Psi}, \weak, \dup)$
+(Appendix~\ref{copying:app-no-lift}).
+
+In \compat\ types, small sequents are characterised, at every focus. The single-point
+interpretations $A_u := (\{\sy a\}, \eqto{u}, \false)$, by point
+rigidity, force a uniform point $f$ of $\vdash {?\alpha^*}, \alpha$ to
+have $f \circ \pk(u) = u$ for every point $u$ of $\{\sy a\}$, and similar
+equations hold for the other sequents. For $\sy b_1$, $\sy b_2$ the
+packed symbols of two exponentials and $\sy a_1$, $\sy a_2$ the symbols of
+two atoms, write $\dec_{ij}$ for $\dec(\{\sy a\})$ from $\sy b_i$ to $\sy
+a_j$.
+
+\begin{theorem}[Small sequents]\label{thm:small-sequents}
+Fix a focus, which may accept no scalar, and a lift to \compat\ types.
+For each of the sequents
+\begin{leftdisplay}
+&\text{(i)} \ \vdash {?\alpha^*}, \alpha, &&\text{(ii)} \ \vdash
+  {?\alpha^*}, {!\alpha},\\
+&\text{(iii)} \ \vdash {?\alpha^*}, {!\alpha} \tp {!\alpha}, &&\text{(iv)}
+  \ \vdash {?\alpha^*}, {?\alpha^*}, \alpha \tp \alpha,
+\end{leftdisplay}
+the uniform points are exactly the series of its proofs: $\dec(\{\sy
+a\})$ for~(i), $\symm(\{\sy a\})$ for~(ii), $\dup = \symm' + \symm''$
+for~(iii), and for~(iv) the four series $\dec_{g(1) 1} + \dec_{g(2) 2}$,
+one for each map $g \colon \{1, 2\} \to \{1, 2\}$, which takes the $j$-th
+atom from the $g(j)$-th exponential.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof reads off the clauses of a uniform point $f$ in five steps
+(Appendix~\ref{copying:app-small}). Every input of $f$, that is, every
+literal on the packed symbol of a formula ${?\alpha^*}$, has a code as
+its argument, as $f$ is fixed by the symmetriser. The empty point $u = \zs$ removes the clauses without
+input. Scaling $u$ by $\lambda \in (0, \infty)$ scales the contribution
+of a clause with $k$ inputs by $\lambda^k$, while the required outcome
+scales by $\lambda$; this removes the clauses with two or more inputs.
+The points $[\sy a^+(y_1), \dots, \sy a^+(y_n)]$ then fix the rest of each
+clause, and ground points, with $\nil$ for every variable, leave only the
+clauses whose input lists a permutation of the variables of their
+outputs. For~(ii) and~(iii), $f = f \circ \symm$ makes the weights of the
+permutations equal. For~(iv), a last interpretation with the two points
+$u$ and $2u$ forces each atom to take all its sizes from one exponential.
+Non-bilinearity is the tool here: composition is not linear in the point,
+and its powers of $\lambda$ count inputs.
+
+At $\Fe$, two more sequents are decided, in every kind, and they show
+that the kinds differ on the nullary mix rule.
+
+\begin{proposition}[MELL at $\Fe$]\label{copying:prop-fe}
+Take the focus $\Fe$, and any lift.
+\begin{enumerate}
+\item In each kind, the only uniform point of $\vdash {?\alpha}$ is
+  $\emptyconf$.
+\item In each kind, ${?A} \tp {?B}$ has no test, for all types $A$ and
+  $B$. In \compat\ types, the only uniform point of $\vdash {?\alpha} \tp
+  {?\beta}$ is $2 \emptyconf$; in \intv\ and \tgt\ types, every point of
+  its object is one.
+\end{enumerate}
+With the nullary mix rule read as $m_0 = \emptyconf$, every proof of
+$\vdash {?\alpha}$ has the series $\emptyconf$, and every proof of $\vdash
+{?\alpha} \tp {?\beta}$ the series $2 \emptyconf$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+So in \compat\ types at $\Fe$ the uniform points of these two sequents
+are the series of their proofs with the nullary mix rule, while plain
+MELL proves neither. In \intv\ and \tgt\ types at $\Fe$, every point
+of the object of $\vdash {?\alpha} \tp {?\beta}$, such as $\zs$, is a
+uniform point, while with $m_0 = \emptyconf$, the only
+scalar that $\Fe$ accepts, its proofs have the
+series $2 \emptyconf$. With Theorem~\ref{thm:no-lift}(1) at the other
+four foci, in no kind does a lift characterise MELL with the nullary mix
+rule at any of the five foci. For~(1), take the interpretation $\alpha \mapsto
+\mathrm{L}(\{\sy a\})$, which has no point. Its dual has every point of $\{\sy
+a\}^*$, and the packings of these points are points of ${!(\mathrm{L}(\{\sy
+a\})^*)}$, in every kind; a test of this object that meets all of them in
+$\emptyconf$ is $\emptyconf$ itself, as scaling a point by $\lambda$
+scales the contribution of a clause with $k$ literals on the packed symbol
+by $\lambda^k$. For~(2), weakening makes $\emptyconf$ a point of ${?A}$
+and of ${?B}$, so $2 \emptyconf$ is a point of ${?A} \tp {?B}$, and every
+test $x$ meets it in $2 \emptyconf + \lfree(x)$, which $\Fe$ rejects. In
+\intv\ and \tgt\ types the points form a closed predicate, which
+therefore contains $\cl\eqto{2 \emptyconf} = \pol(\false)$, every point
+(Appendix~\ref{copying:app-fe}).
+
+\paragraph{What was learned.} A series with one output is copied by the
+sum of two wires and discarded by $\zs$; a clause without output survives
+discarding, and the outputs of a clause with several are distributed
+among the copies. The series with one output form a cartesian category,
+but $\Prog$ has no finite products, nor has any quotient of it that keeps
+the verdicts of $\Fe$ and $\FGoI$ on scalars, nor have the categories of
+types, at any focus. Packing gives every series
+one output, and the symmetriser that averages over the orders of the
+outputs is an idempotent. Once it splits, packing is a right adjoint, the
+series with one output form a cartesian closed category, and the comonad
+it induces is a linear exponential comonad, on $\Kar(\Prog)$ and on its
+types of each kind at every focus. It is cofree relative to the
+comonoids of the series with one output, but no commutative comonoid of
+$\Prog$ or of $\Kar(\Prog)$ is cofree, and no type has a cofree
+commutative comonoid. MELL is sound in all three kinds, and its small
+sequents are characterised in \compat\ types. But at a focus that
+accepts some scalar, no lift of this exponential characterises
+MELL, in any kind, as every accepted scalar is a uniform point of $\vdash
+{?\alpha}$, and at the five foci none characterises MELL with the
+nullary mix rule. In \compat\ types none characterises MELL at $\Fe$
+even on a provable sequent, nor its intuitionistic fragment at any
+focus: the points of ${!A}$
+are rigid, outcomes along packings are multiplicative, and tests must
+absorb what weakening and duplication pull back.
+Section~\ref{sec:limitations} places these results among related work
+and open problems.

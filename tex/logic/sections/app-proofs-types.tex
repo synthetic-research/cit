@@ -1,0 +1,480 @@
+% Part B writes this file.
+\subsection{Proofs for Section~\ref{sec:types}}\label{app:proofs-types}
+
+\subsubsection{Proof of Theorem~\ref{thm:no-closing}}\label{app:no-closing}
+
+(1) Let $A := (R, \false, Y)$, and let $\eta \colon A \to FA = (R', U',
+X')$ be a reflection: for every \intv\ type $B$, $g \mapsto g \circ \eta$
+is a bijection from the maps $FA \to B$ onto the maps $A \to B$.
+\begin{enumerate}
+\item[(a)] \emph{$U' = \false$.} For an interface $S$, $B_S := (S,
+  \false, \false)$ is an \intv\ type, and every morphism $R \to S$, such
+  as $\zs$, is a map $A \to B_S$. So there is a map $g \colon FA \to B_S$,
+  and $g \circ U' \le \false$ forces $U' = \false$.
+\item[(b)] \emph{$\eta$ is an isomorphism of $\Prog$.} Now every morphism
+  $R' \to S$ is a map $FA \to B_S$, so $g \mapsto g \circ \eta$ is a
+  bijection from $\Prog(R', S)$ onto $\Prog(R, S)$ for every $S$. For $S
+  = R$, some $g$ has $g \circ \eta = \mathrm{id}_R$; then $\eta \circ g
+  \circ \eta = \mathrm{id}_{R'} \circ \eta$, and injectivity for $S = R'$
+  gives $\eta \circ g = \mathrm{id}_{R'}$.
+\item[(c)] \emph{Let $X'_\eta(x) := X'(x \circ \eta^{-1})$. Then $W \le
+  X'_\eta$ for every closed $W \le Y$.} Then $B := (R, \false, W)$ is an
+  \intv\ type, and $\mathrm{id}_R$ is a map $A \to B$. So $\mathrm{id}_R =
+  g \circ \eta$ for a map $g \colon FA \to B$; by~(b), $g = \eta^{-1}$,
+  and its test condition says $W \le X'_\eta$.
+\item[(d)] \emph{$X'_\eta$ is closed.} The maps $u \mapsto \eta \circ u$
+  and $x \mapsto x \circ \eta^{-1}$ are bijections on points and on tests,
+  and $(x \circ \eta^{-1}) \circ (\eta \circ u) = x \circ u$; so polars
+  correspond, and $X'_\eta$ is closed as $X'$ is.
+\item[(e)] \emph{$X'_\eta \le Y$}, by the test condition of the map
+  $\eta$.
+\end{enumerate}
+So $X'_\eta$ is the largest closed predicate below $Y$.
+
+(2) A left adjoint gives every $(R, \false, Y)$ a reflection. If $Y$ is
+``$Y_i$ for some $i$'', with each $Y_i$ closed, the largest closed
+predicate below $Y$ lies above every $Y_i$, so it is $Y$, and $Y$ is
+closed. For points, apply this to $R^*$. A right adjoint $H$ gives the
+left adjoint $A \mapsto H(A^*)^*$, as a morphism is a map $C \to C'$
+exactly when it is a map $C'^* \to C^*$.
+
+(3) A largest closed predicate below $Y$ would lie above $Y_0$ and $Y_1$,
+hence above $\cl(Y)$ (Lemma~\ref{lem:polars}(3)), and below $Y$; then $Y$
+would be closed. So if $Y$ is not closed there is none, and by~(1), $(R,
+\false, Y)$ has no reflection. A coreflection of $(R^*, Y, \false)$ would
+give, by duality, a reflection of $(R, \false, Y)$, and by~(2) neither
+adjoint exists. It remains to show that $Y$ is not closed.
+
+(a) A focus that is not absorbing rejects $s_\infty$: if it accepted
+$s_\infty$, it would absorb $s_\infty$, as $s_\infty + s = s_\infty$ for
+every scalar $s$. So the standing hypothesis holds, and $Y$ is not closed
+by Proposition~\ref{prop:closed-scalars}(3).
+
+In~(b) and~(c) we give a test that satisfies $\cl(Y)$ and neither $Y_0$
+nor $Y_1$.
+
+(b) For $\lambda_0, \lambda_1 > 0$, let
+\begin{leftdisplay}
+&x_{\lambda_0, \lambda_1} := \lambda_0 [\sy a^-(c_0)] + \lambda_1 [\sy
+  a^-(c_1)],
+\end{leftdisplay}
+a test of $R$, and let $v$ be a point of $R$. Each clause of
+$x_{\lambda_0, \lambda_1}$ has one literal, and all the literals of $v$
+have the sign $+$, so an accepted interaction of $v + x_{\lambda_0,
+\lambda_1}$ on $R$, being connected and complete on $R$, is one instance
+of a clause $E$ of $v$ with one instance of a clause of $x_{\lambda_0,
+\lambda_1}$ at each literal of $E$. Whether it is accepted does not depend
+on $\lambda_0$ and $\lambda_1$. It has one instance of the index of $E$,
+so its only automorphism is the identity (\compI, Lemma ``Free
+action''), and its class has the weight $v(E) \, \lambda_0^i
+\lambda_1^j$, where $i$ and $j$ count the literals of $E$ linked to $[\sy
+a^-(c_0)]$ and to $[\sy a^-(c_1)]$; its residual is $\emptyconf$ exactly
+when $E$ has no plain term. So the augmentation of $x_{\lambda_0,
+\lambda_1} \circ v$, and likewise its coefficient of $\emptyconf$, is a
+sum $\sum_m d_m \lambda_0^{i_m} \lambda_1^{j_m}$ with numbers $d_m$ in
+$[0, \infty]$ that do not depend on $\lambda_0$ and $\lambda_1$. As $d_m
+2^{i_m + j_m} = \sqrt{d_m 4^{j_m}} \, \sqrt{d_m 4^{i_m}}$, the
+Cauchy--Schwarz inequality bounds its value at $(2, 2)$ by those at $(1,
+4)$ and $(4, 1)$:
+\begin{leftdisplay}
+&\sum_m d_m 2^{i_m + j_m} \le \Bigl(\sum_m d_m 4^{j_m}\Bigr)^{1/2}
+  \Bigl(\sum_m d_m 4^{i_m}\Bigr)^{1/2}.
+\end{leftdisplay}
+Hence a point that passes $x_{1,4}$ and $x_{4,1}$ passes $x_{2,2}$: at
+$\Ffin$ the augmentation is finite at $(2, 2)$; at $\FGoI$ the
+coefficient of $\emptyconf$ is finite there, and it is not $0$, as some
+$d_m$ is not. As $c_0$ and $c_1$ do not unify, the literals of $E^0_n$ are
+linked only to instances of $[\sy a^-(c_0)]$, and those of $E^1_n$ only to
+instances of $[\sy a^-(c_1)]$, so
+\begin{leftdisplay}
+&x_{\lambda_0, \lambda_1} \circ u_0 = \sum_{n \ge 1} (\lambda_0/2)^n \,
+  \emptyconf, \qquad x_{\lambda_0, \lambda_1} \circ u_1 = \sum_{n \ge 1}
+  (\lambda_1/2)^n \, \emptyconf,
+\end{leftdisplay}
+which is $\emptyconf$ for the parameter $1$ and $\infty \cdot \emptyconf$
+for $2$ and $4$. So at $\Ffin$ and at $\FGoI$, $Y_0$ holds of $x_{1,4}$,
+$Y_1$ of $x_{4,1}$, and neither of $x_{2,2}$. Every point that passes all
+the tests satisfying $Y$ passes $x_{1,4}$ and $x_{4,1}$, hence $x_{2,2}$:
+$\cl(Y)$ holds of $x_{2,2}$, and $Y$ does not.
+
+(c) Let $x := [\sy a^-(c_0)]$, $z := [\sy a^-(y)]$ and $z' := z +
+\emptyconf$, and let $v$ be a point of $R$. As in~(b), an accepted
+interaction of $v + z$ on $R$ is one instance of a clause $E$ of $v$ with
+one instance of $z$ at each literal of $E$. Its equations have a unifier,
+as the variables of the instances of $z$ are distinct, so each clause $E$
+gives one class, of the weight $v(E)$, whose residual $\bar E$ is the
+configuration of the plain terms of $E$. Thus
+\begin{leftdisplay}
+&z \circ v = \sum_E v(E) \, \bar E, \qquad z' \circ v = z \circ v +
+  \emptyconf,
+\end{leftdisplay}
+as the clause $\emptyconf$ of $z'$ is linked to nothing. If $v$ passes
+$z'$, then $\bar E = \emptyconf$ for every clause $E$ of $v$. If $v$ also
+passes $x$, some class of $v + x$ has a nonzero weight; its clause $E$ of
+$v$ gives $z \circ v$ a coefficient at least $v(E) > 0$ at $\emptyconf$,
+and $v$ passes $z$. Now $x \circ u = \emptyconf$, as $c_1$ does not unify
+with $c_0$, while $z' \circ u = 2 \emptyconf + [\nil]$ and $z \circ u =
+\emptyconf + [\nil]$; and $x \circ \zs = z \circ \zs = \zs$, while $z'
+\circ \zs = \emptyconf$. So $Y_0$ holds of $x$, $Y_1$ of $z'$, and neither
+of $z$, and as in~(b), $\cl(Y)$ holds of $z$ and $Y$ does not. \qed
+
+\subsubsection{Proof of Proposition~\ref{prop:compatible-maps}(2)}\label{app:currying}
+
+Let $f$ be a series on $R^* \otimes S^* \otimes Q$. By staging, each
+scalar and series below is the execution of the sum of the series named,
+on the symbols that they share.
+
+Read as a morphism $R \otimes S \to Q$, $f$ satisfies $\CatC(A \ctp B,
+C)$ when it meets two conditions. The point condition asks $W(f \circ (u +
+v))$ whenever $U(u)$ and $V(v)$, which is~(i), as $f \circ (u + v) = (u +
+v + f)_{R \cup S}$. The test condition asks that $z \circ f$ satisfy
+$\CatC(A, B^*)$ whenever $Z(z)$: that is, $Y((z \circ f) \circ u)$
+whenever $U(u)$, and $X(v \circ (z \circ f))$ whenever $V(v)$. As $(z
+\circ f) \circ u = (u + f + z)_{R \cup Q}$ and $v \circ (z \circ f) = (v
++ f + z)_{S \cup Q}$, these are~(ii) and~(iii).
+
+By Proposition~\ref{prop:compatible-maps}(1),
+\begin{leftdisplay}
+&B^* \ctm C = (S^* \otimes Q,\ \CatC(B, C),\ V + Z).
+\end{leftdisplay}
+Read as a morphism $g \colon R \to S^* \otimes Q$, $f$ satisfies $\CatC(A,
+B^* \ctm C)$ when two conditions hold. The
+point $g \circ u = (u + f)_R$ satisfies $\CatC(B, C)$ whenever $U(u)$:
+by the point and test conditions of $\CatC(B, C)$, this is~(i) and~(ii).
+And $X((v + z) \circ g)$ whenever $V(v)$ and $Z(z)$, which is~(iii), as
+$(v + z) \circ g = (v + f + z)_{S \cup Q}$.
+
+In both readings each of (i), (ii) and (iii) comes with its own two
+quantifiers. They cannot be merged into one condition quantified over $u$,
+$v$ and $z$ together, which would hold for every $f$ when no point
+satisfies $V$. So the two predicates are the same. In $\Prog$ this
+identification is the currying of the compact closed structure, since
+composing with wires relabels; so it is natural. \qed
+
+\subsubsection{Proof of Proposition~\ref{prop:compatible-maps}(4)}\label{app:compatible-star}
+
+Let $A = (R, U, X)$, $A' = (R', U', X')$, $B = (S, V, Y)$, $B' = (S', V',
+Y')$ and $C = (Q, W, Z)$ be \compat\ types.
+
+\emph{Maps.} Let $f \colon A \to A'$ and $g \colon B \to B'$ be maps. Then
+the morphism $f + g$ is a map $A \ctp B \to A' \ctp B'$ and a map $A \ctm
+B \to A' \ctm B'$. Indeed, for points $u$ of $A$ and $v$ of $B$,
+independent parts give $(f + g) \circ (u + v) = f \circ u + g \circ v$, a
+point of $A' \ctp B'$. Let $z$ be a test of $A' \ctp B'$, a map $A' \to
+B'^*$, and read $t := z \circ (f + g)$ as a morphism $R \to S^*$. For a
+point $u$ of $A$, staging gives
+\begin{leftdisplay}
+&t \circ u = (u + f + g + z)_{R \cup R' \cup S'} = \bigl((f \circ u +
+  z)_{R'} + g\bigr)_{S'} = \bigl(z \circ (f \circ u)\bigr) \circ g,
+\end{leftdisplay}
+where $f \circ u$ is a point of $A'$, so $z \circ (f \circ u)$ is a test
+of $B'$, and its composite with $g$ is a test of $B$, as $g$ is a map.
+Likewise, for a point $v$ of $B$, $v \circ t = ((g \circ v) \circ z)
+\circ f$ is a test of $A$. So $t$ is a test of $A \ctp B$. For the par,
+$f$ and $g$ are also maps $A'^* \to A^*$ and $B'^* \to B^*$
+(Section~\ref{sec:compatible}), so $f + g$ is a map $A'^* \ctp B'^* \to
+A^* \ctp B^*$, hence a map between the duals, $A \ctm B \to A' \ctm B'$.
+As $f + g$ is the tensor of $f$ and $g$ in $\Prog$, and a map is
+determined by its series, $\ctp$ and $\ctm$ are functors, and the
+forgetful functor sends them to the tensor of $\Prog$.
+
+\emph{Objects.} By~(3), $A \ctp \cunitp = A$. The types $A \ctp B$ and $B
+\ctp A$ have the points $U + V$, and a series on $R^* \otimes S^*$ is a
+map $A \to B^*$ exactly when it is a map $B \to A^*$, the same series read
+the other way, the two conditions being exchanged; so they have the same
+tests, up to the symmetry of $\Prog$, which relabels. The types $(A \ctp
+B) \ctp C$ and $A \ctp (B \ctp C)$ have the points $U + V + W$, and their
+tests are
+\begin{leftdisplay}
+\CatC(A \ctp B, C^*) &= \CatC(A, B^* \ctm C^*)\\
+&= \CatC\bigl(A, (B \ctp C)^*\bigr),
+\end{leftdisplay}
+by currying with $C^*$ for $C$, and as $B^* \ctm C^* = (B \ctp C)^*$ by
+the definition of $\ctm$, up to the associativity of $\Prog$, which
+relabels.
+
+\emph{Structure maps.} The associativity, unit and symmetry isomorphisms
+of $\Prog$ relabel symbols, and the \compat\ types that they relate have
+the same points and tests up to this relabelling; so these isomorphisms
+and their inverses are maps. The equations of a symmetric monoidal
+category, and the naturality of these isomorphisms, hold because they hold
+in $\Prog$, and maps are equal when their series are. So $\CatC$ is
+symmetric monoidal, and the forgetful functor to $\Prog$ preserves the
+structure.
+
+\emph{Duality.} The computation of the tests of $(A \ctp B) \ctp C$ gives,
+for every $C$, the identification of the maps $A \ctp B \to C^*$ with the
+maps $A \to (B \ctp C)^*$. It is an identity on series, up to the currying
+of $\Prog$, which composes with wires and relabels; so it is natural. With
+the involution $A \mapsto A^*$, which is a contravariant functor with
+$A^{**} = A$, this makes $\CatC$ $*$-autonomous. By currying, the maps $A
+\ctp B \to C$ are the maps $A \to B^* \ctm C$, so $B^* \ctm C$ is the
+internal hom from $B$ to $C$. For $C = \cunitm$, it is
+\begin{leftdisplay}
+&B^* \ctm \cunitm = (B \ctp \cunitp)^* = B^*,
+\end{leftdisplay}
+by the definition of $\ctm$ and~(3). \qed
+
+\subsubsection{Proof of Theorem~\ref{thm:interval-formulas}}\label{app:interval-formulas}
+
+(1) Read $z$ as a morphism $R \to S^*$. The points of $B^*$ are the tests
+$\pol(V')$ of $B$, and by staging $(z \circ u) \circ v' = z \circ (u +
+v')$; so $z \circ U \le \pol(V')$ says $\pol(U + V')(z)$. Likewise $V
+\circ z \le \pol(U')$ says $\pol(U' + V)(z)$. By
+Lemma~\ref{lem:polars}(4), the meet of the two is the polar of ``$(U +
+V') \orp (U' + V)$'', so it is closed, and its polar is $\cl(U + V') \vee
+\cl(U' + V) = (U \tp V') \vee (U' \tp V)$; and $\clp$ closes the points
+$U + V$ to $U \tp V$. The dual of
+\begin{leftdisplay}
+A^* \tp B^* = \bigl\langle &\pol(U') \tp \pol(V'),\\
+&(\pol(U') \tp \pol(V)) \vee (\pol(U) \tp \pol(V')) \bigr\rangle
+\end{leftdisplay}
+is the stated par, by Theorem~\ref{thm:intervals}(3), as $\pol$ exchanges
+$\vee$ and $\wedge$ and $\tp$ and $\tm$ (Lemma~\ref{lem:polars}(4),
+Proposition~\ref{prop:lattice}(4)). Finally $\unitp = (I, \pol(\foc),
+\foc)$, where $\foc = \pol\eqto{\zs}$ is closed, and $\unitm$ is its dual.
+
+(2) By staging, $f$, read as a point of $R^* \otimes S$, meets the test $u
++ y$ in $y \circ (f \circ u)$. So it satisfies $\pol(K) \tm W = \pol(K +
+\pol(W))$ exactly when $W(f \circ u)$ whenever $K(u)$. The rest is
+Theorem~\ref{thm:intervals}(2) and~(4), and the par formula for $A^* =
+\ival{\pol(U')}{\pol(U)}$.
+
+(3) Let $A = \ival{U}{U'}$, $B = \ival{V}{V'}$ and $C = \ival{W}{W'}$ be
+\intv\ types.
+
+\emph{Maps.} Let $f \colon A \to A_1 = \ival{U_1}{U'_1}$ and $g \colon B
+\to B_1 = \ival{V_1}{V'_1}$ be maps. By independent parts, $(f + g) \circ
+(u + v) = f \circ u + g \circ v$; so, by Theorem~\ref{thm:intervals}(2),
+$f \otimes g = f + g$ sends $U + V$ into $U_1 + V_1$, and ``$(U + V')
+\orp (U' + V)$'' into ``$(U_1 + V'_1) \orp (U'_1 + V_1)$''. A morphism
+that sends $E$ into $F$ sends $\cl(E)$ into $\cl(F)$, by transfer
+(Lemma~\ref{lem:transfer}), as $\cl(F)$ is closed. By
+Lemma~\ref{lem:polars}(4), the closures of these predicates are the ends
+given by Theorem~\ref{thm:interval-formulas}(1); so, by
+Theorem~\ref{thm:intervals}(2), $f + g$ is a map $A \tp B \to A_1 \tp
+B_1$. A morphism is a map $A \to B$ exactly when it is a map $B^* \to
+A^*$, so $A \mapsto A^*$ is a contravariant functor with $A^{**} = A$, and
+$\tm$ is a functor too.
+
+\emph{Objects.} By Theorem~\ref{thm:interval-formulas}(1) and
+Proposition~\ref{prop:lattice}(2),
+\begin{leftdisplay}
+&A \tp \unitp = \bigl\langle U \tp \pol(\foc),\ (U \tp \pol(\foc)) \vee
+  (U' \tp \pol(\foc)) \bigr\rangle = \ival{U}{U'},
+\end{leftdisplay}
+and $A \tp B$ and $B \tp A$ have the same ends, as $\tp$ is symmetric on
+closed predicates. As $\tp$ is associative and preserves joins
+(Proposition~\ref{prop:lattice}(2) and~(3)), $(A \tp B) \tp C$ and $A \tp
+(B \tp C)$ both have the lower end $U \tp V \tp W$ and the upper end
+$(U' \tp V \tp W) \vee (U \tp V' \tp W) \vee (U \tp V \tp W')$, as in
+Proposition~\ref{prop:ends-tensor}(2).
+
+\emph{Structure maps.} The associativity, unit and symmetry isomorphisms
+of $\Prog$ relabel symbols, and the \intv\ types that they relate have the
+same ends up to this relabelling; so these isomorphisms and their inverses
+are maps, by Theorem~\ref{thm:intervals}(2). The equations of a symmetric
+monoidal category, and the naturality of these isomorphisms, hold because
+they hold in $\Prog$, and maps are equal when their series are. So
+$\CatI$ is symmetric monoidal, and the forgetful functor to $\Prog$
+preserves the structure.
+
+\emph{Duality.} The four equalities displayed after
+Theorem~\ref{thm:interval-formulas}, with the reasons given there, give
+natural bijections between the maps $A \tp B \to C$ and the maps $A \to
+B^* \tm C$, which are identities on series. So $\CatI$ has the internal hom $B^* \tm C$ from $B$ to $C$,
+and $\unitm$ is dualising: the internal hom from $A$ to $\unitm$ is $A^*
+\tm \unitm = (A \tp \unitp)^* = A^*$, and the canonical map from $A$ to
+$A^{**} = A$ is made of wires, as in $\Prog$, so it is an isomorphism. So
+$\CatI$ is $*$-autonomous. By~(1) with $U = U'$ and $V = V'$, the
+tensors, duals and units of \tgt\ types are \tgt, so the full subcategory
+$\CatT$ is $*$-autonomous too.
+
+\emph{Points as maps.} A map $\unitp \to A$ is a point $f$ with $f \circ
+\pol(\foc) \le U$, as $U \le U'$ (Theorem~\ref{thm:intervals}(2)); since
+$\pol(\foc)(\zs)$ and $f \circ \zs = f$, it satisfies $U$, and conversely
+$U + \pol(\foc) \le U \tp \pol(\foc) = U$. \qed
+
+\subsubsection{Proof of Proposition~\ref{prop:ends-tensor}}\label{app:ends-tensor}
+
+(1) By Theorem~\ref{thm:interval-formulas}(1), both sides of each equation
+are $\ival{U \tp V}{U \tp V}$ and $\ival{U' \tm V'}{U' \tm V'}$. As $\tp$
+and $\tm$ are monotone (Proposition~\ref{prop:lattice}(3)), $(U \tp V')
+\vee (U' \tp V) \le U' \tp V'$ and $U \tm V \le (U \tm V') \wedge (U' \tm
+V)$; between \tgt\ types the identity is a map when the points of its
+source satisfy those of its target (Theorem~\ref{thm:intervals}(4)). The
+units are \tgt, and $\lowf$ and $\upf$ fix \tgt\ types.
+
+(2) By induction on the bracketing. For $n = 0$ the formula reads
+$\pol(\foc)$, and for $n = 1$ it reads $U_1 \vee U'_1 = U'_1$. A
+bracketing with $n \ge 2$ factors is $B \tp C$, where $B$ brackets $A_1,
+\dots, A_k$ and $C$ brackets $A_{k+1}, \dots, A_n$, with $1 \le k < n$.
+By Theorem~\ref{thm:interval-formulas}(1), its upper end is $(\lowf B \tp
+\upf C) \vee (\upf B \tp \lowf C)$, the ends of $B$ and $C$ read as closed
+predicates. Insert their formulas. As $\tp$ preserves joins in each
+argument (Proposition~\ref{prop:lattice}(3)) and is associative, the first
+term is the join over the tuples with $i_1 = \dots = i_k = 0$, and the
+second over those with $i_{k+1} = \dots = i_n = 0$; together they are the
+tuples with $i_1 + \dots + i_n \le 1$. The lower end is $U_1 \tp \dots \tp
+U_n$ by~(1). Neither end depends on the bracketing. \qed
+
+\subsubsection{Proof of Proposition~\ref{prop:units}}\label{app:units}
+
+On $I$, points and tests are scalars, and $x \circ u = u + x$
+(Proposition~\ref{prop:closed-scalars}(2)). So $\foc = \pol\eqto{\zs}$,
+its polar is $\operatorname{Stab}(\foc)$, and the polar of
+$\operatorname{Stab}(\foc)$ is $\foc$
+(Proposition~\ref{observation:units}(1)).
+By Theorem~\ref{thm:intervals}(1), $(I, U, X) = \ival{U}{\pol(X)}$ for
+closed $U$ and $X$, so
+\begin{leftdisplay}
+\unitp &= \bigl(I, \operatorname{Stab}(\foc), \foc\bigr) =
+  \ival{\operatorname{Stab}(\foc)}{\operatorname{Stab}(\foc)},\\
+\unitm &= \bigl(I, \foc, \operatorname{Stab}(\foc)\bigr) =
+  \ival{\foc}{\foc}.
+\end{leftdisplay}
+
+Weights are nonnegative, so $\aug$ is additive, and $\aug(s) = 0$ only for
+$s = \zs$. At $\Ffin$, a scalar $c$ with $\aug(c + s) < \infty$ for every
+$s$ of finite augmentation has $\aug(c) < \infty$, taking $s := \zs$, and
+conversely; so $\operatorname{Stab}(\foc) = \Ffin$. At $\Fone$, $\aug(c +
+\emptyconf) = 1$ forces $\aug(c) = 0$; so $\operatorname{Stab}(\foc) =
+\eqto{\zs}$. At $\FGoI$, adding a scalar of finite coefficient of
+$\emptyconf$ to one satisfying $\FGoI$ keeps this coefficient in $(0,
+\infty)$, and adding one of infinite coefficient makes it $\infty$; so
+$\operatorname{Stab}(\foc) = \Gg$. At $\Fset$, $c + \lambda \emptyconf$
+is a nonzero multiple of $\emptyconf$ for every $\lambda$ in $(0, \infty]$
+exactly when $c$ is a multiple of $\emptyconf$; so
+$\operatorname{Stab}(\foc) = \Mm$. At $\Fe$, $c + \emptyconf = \emptyconf$
+exactly when $c = \zs$. As $\unitp = (I, \operatorname{Stab}(\foc),
+\foc)$, it is $\cunitp = (I, \eqto{\zs}, \foc)$ exactly when
+$\operatorname{Stab}(\foc) = \eqto{\zs}$, that is, among the five foci, at
+$\Fone$ and at $\Fe$.
+
+(1) At $\Ffin$, $\operatorname{Stab}(\foc) = \foc$, so $\unitm =
+\ival{\foc}{\foc} = \unitp$. (2) At $\Fone$ and at $\Fe$ the focus
+absorbs only $\zs$ and accepts $\emptyconf \ne \zs$, and weights are
+nonnegative; so there is no map $\unitm \to \unitp$
+(Proposition~\ref{observation:units}(4)). Directly: such a map would be a scalar
+$f$ with $f + s = \zs$ whenever $\foc(s)$
+(Theorem~\ref{thm:intervals}(4)), and $f + \emptyconf \ne \zs$. (3) At
+$\FGoI$ and at $\Fset$, the scalar $\zs$ satisfies
+$\operatorname{Stab}(\foc)$ and not $\foc$, so $\unitp \ne \unitm$; and
+$\foc \le \operatorname{Stab}(\foc)$, as $\FGoI \le \Gg$ and $\Fset \le
+\Mm$, so $\zs$ is a map $\unitm \to \unitp$, by
+Theorem~\ref{thm:intervals}(4). \qed
+
+\subsubsection{Proof of Proposition~\ref{prop:not-compact}}\label{app:not-compact}
+
+Let $\mathcal{K}$ be $\CatI$ or $\CatT$, with the tensor $\tp$, the unit
+$\unitp$ and the duals of Theorem~\ref{thm:interval-formulas}.
+
+(1) Let $A = \ival{U}{U}$ be a \tgt\ type on a nonempty interface $R$.
+The wires $\mathrm{cup}_R$ are $\mathrm{id}_R$ read as a point of $R^*
+\otimes R$. As $\mathrm{id}_R$ is a map $A \to A$, they are a point of
+$A^* \tm A$ (Theorem~\ref{thm:interval-formulas}(2)). The tests of $A^*
+\tp A$ are $\pol(\pol(U) + U)$, as the points of $A^*$ satisfy $\pol(U)$
+(Theorem~\ref{thm:interval-formulas}(1)). Read as a test of $R^* \otimes
+R$, $\mathrm{id}_R$ satisfies it: against $x + u$ it relabels $x$, and
+gives $x \circ u$, which $\foc$ accepts when $\pol(U)(x)$ and $U(u)$.
+Against $\mathrm{cup}_R$ it gives the dimension $\dim R = \infty \cdot
+\emptyconf$ (Section~\ref{sec:interfaces}), which $\foc$ rejects; so
+$\mathrm{cup}_R$ does not satisfy $\cl(\pol(U) + U)$, the points of $A^*
+\tp A$.
+
+(2) Suppose that $\mathcal{K}$ is compact closed. Let $R$ be a nonempty
+interface, and $A$ a \tgt\ type on $R$, for instance $\ival{\true}{\true}$,
+as $\true = \pol(\false)$ is closed; $A$ lies in $\mathcal{K}$. It has a
+dual $A^\vee$ in $\mathcal{K}$, with a unit $\eta \colon \unitp \to A^\vee
+\tp A$ and a counit $\varepsilon \colon A \tp A^\vee \to \unitp$ that
+satisfy the triangle equations, and the dimension of $A$, the composite of
+$\eta$, the symmetry $A^\vee \tp A \to A \tp A^\vee$ and $\varepsilon$, is
+a map $\unitp \to \unitp$. The forgetful functor is strict symmetric
+monoidal (Corollary~\ref{cor:adjoints-tensor}(1)), so it sends $\eta$ and
+$\varepsilon$ to the unit and counit of a duality between $R$ and the
+interface of $A^\vee$ in $\Prog$, and the dimension of $A$ to the dimension
+of $R$ computed with this duality. In a symmetric monoidal category the
+dimension of an object does not depend on the choice of its dual, so the
+series of the dimension of $A$ is $\dim R = \infty \cdot \emptyconf$. But
+the maps $\unitp \to \unitp$ are the scalars that $\foc$ absorbs
+(Proposition~\ref{observation:units}(2)), and $\foc$
+does not absorb $\infty \cdot \emptyconf$: a contradiction.
+
+(3) Suppose that $\mathcal{K}$ is compact closed, and write $X^\vee$ for a
+dual of an object $X$. Then the maps $Z \tp X \to Y$ correspond naturally
+to the maps $Z \to X^\vee \tp Y$, so $X^\vee \tp Y$ is an internal hom
+from $X$ to $Y$. By the proof of Theorem~\ref{thm:interval-formulas}(3),
+$X^* \tm Y$ is one too, and internal homs are unique up to isomorphism. So
+for $X = Y = \unitm$, as $(\unitm)^* = \unitp$ and $\unitm \tp \unitp =
+\unitm$,
+\begin{leftdisplay}
+&(\unitm)^\vee \tp \unitm \cong \unitp \tm \unitm = (\unitm \tp \unitp)^*
+  = \unitp.
+\end{leftdisplay}
+Tensoring the hypothesis $\unitm \tp \unitm = \unitm$ with $(\unitm)^\vee$
+then gives
+\begin{leftdisplay}
+\unitm &\cong \unitp \tp \unitm &&\text{unit law,}\\
+&\cong \bigl((\unitm)^\vee \tp \unitm\bigr) \tp \unitm &&\text{the
+  display above,}\\
+&\cong (\unitm)^\vee \tp (\unitm \tp \unitm) &&\text{associativity,}\\
+&= (\unitm)^\vee \tp \unitm \cong \unitp &&\text{the hypothesis and the
+  display above,}
+\end{leftdisplay}
+against the hypothesis that $\unitm$ and $\unitp$ are not isomorphic.
+
+(4) At $\Ffin$, $\Fone$, $\FGoI$ and $\Fe$, every scalar that the focus
+accepts has a finite coefficient of $\emptyconf$, and the focus accepts
+$\emptyconf$. So it rejects $\infty \cdot \emptyconf$, and it rejects
+$\emptyconf + \infty \cdot \emptyconf = \infty \cdot \emptyconf$: the
+hypotheses of~(1) and~(2) hold.
+
+At $\FGoI$ and $\Fset$, $\unitm = \ival{\foc}{\foc}$ by
+Proposition~\ref{prop:units}, so by
+Theorem~\ref{thm:interval-formulas}(1), with both factors \tgt,
+\begin{leftdisplay}
+&\unitm \tp \unitm = \ival{\foc \tp \foc}{\foc \tp \foc}, \qquad \foc
+  \tp \foc = \cl(\foc + \foc).
+\end{leftdisplay}
+We show that $\foc + \foc = \foc$, that is, that the sum of two scalars
+that $\foc$ accepts is accepted, and that every accepted scalar is such a
+sum. At $\Fset$, the accepted scalars are the $\lambda \emptyconf$ with
+$\lambda \in (0, \infty]$; the sum of two of them is another, and
+$\lambda \emptyconf = \frac{\lambda}{2} \emptyconf + \frac{\lambda}{2}
+\emptyconf$, with $\infty / 2 = \infty$. At $\FGoI$, the accepted scalars
+are the $s$ with $0 < s(\emptyconf) < \infty$; coefficients add, so the
+sum of two of them is another, and $s = \frac12 s + \frac12 s$, where
+$\frac12 s$ halves every weight. As $\foc = \pol\eqto{\zs}$ is closed,
+$\cl(\foc + \foc) = \foc$, and $\unitm \tp \unitm = \ival{\foc}{\foc} =
+\unitm$.
+
+Let $f \colon \unitp \to \unitm$ be an isomorphism of $\mathcal{K}$, with
+the inverse $g$. Both are scalars, and $g \circ f = f + g$ is
+$\mathrm{id}_I = \zs$; weights are nonnegative, so $f = \zs$. But $\zs$ is
+not a map $\unitp \to \unitm$: the point $\zs$ of $\unitp$, which
+satisfies $\operatorname{Stab}(\foc)$, would go to the point $\zs \circ
+\zs = \zs$, which would satisfy $\foc$; and both foci reject $\zs$, whose
+coefficient of $\emptyconf$ is $0$. So $\unitm$ and $\unitp$ are not
+isomorphic, and the hypotheses of~(3) hold.
+
+So~(2) applies at $\Ffin$, $\Fone$, $\FGoI$ and $\Fe$, and~(3) at $\FGoI$
+and $\Fset$. \qed
+
+\subsubsection{Proof of Proposition~\ref{prop:partitions}}\label{app:partitions}
+
+The literal $\sy a_i^+$ occurs in one clause of $u_p$, and $\sy a_i^-$ in
+one clause of $x_{p'}$. So in an accepted interaction each instance of a
+block is linked once along each of its elements, to an instance of the
+other block that contains it: with instances as vertices and links as
+edges, the interaction is a connected covering of one component of $G(p,
+p')$, its automorphisms are those of the covering, and every connected
+covering arises. The clauses have no variables, so every interaction is
+solvable, with the residual $\emptyconf$. A tree has one connected
+covering, itself, with no automorphism other than the identity, so each
+tree component contributes $1$. A component with a cycle has, for each $d
+\ge 1$, a connected covering of degree $d$: the $d$-fold cover of the
+proof of Proposition~\ref{prop:tests}, along an edge of the cycle, which
+is not a bridge. Its automorphisms act freely on the $d$ instances of one
+block (\compI, Lemma ``Free action''), so it has at most $d$ of them, and
+its class contributes at least $1/d$. So the component contributes at
+least $\sum_{d \ge 1} 1/d = \infty$. \qed

@@ -1,0 +1,2 @@
+1200 random concrete matchings; exact compressed minimum heights: {'component comparisons': 3550, 'soluble': 3143, 'max transports': 10, 'matching comparisons': 1200, 'insoluble': 407}
+order-two and infinite-order prefix-table controls passed

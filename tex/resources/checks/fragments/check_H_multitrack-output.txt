@@ -1,0 +1,3 @@
+random abstract marked trees: 1800; {'zero context': 5909, 'nonzero context': 222}
+native growth and repeated-variable turn controls passed
+positive six-core multitrack control passed
