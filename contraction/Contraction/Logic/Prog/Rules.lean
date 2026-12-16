@@ -1,6 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Logic.Embedding.Basic
-import TranscendentalSyntax.Interactions.Literals
+import TranscendentalSyntax.Interactions.Sign
 
 /-!
 # The rules of execution behind the category Prog
