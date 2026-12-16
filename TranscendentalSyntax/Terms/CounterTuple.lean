@@ -6,7 +6,8 @@ import TranscendentalSyntax.Terms.Lists
 
 A control state is a rigid symbol, and every coordinate has its own
 tail variable.  Tuple notation is the existing nonassociative Term.list.
-The local equations are those of CyclicWord.LocalSolves (#669).
+The local equations are those of `CyclicWord.LocalSolves` (in
+`TranscendentalSyntax.Execution.CyclicWord`).
 This module proves local adequacy, not interaction classification.
 -/
 

@@ -3,9 +3,10 @@ import TranscendentalSyntax.Terms.UnaryCounter
 /-!
 # Indexed local equations for unary counters
 
-The local equation in the final theorem is deliberately stated in the
-form used by CyclicWord.LocalSolves (#669), without importing that
-unmerged development. No classification of interactions is repeated here.
+The local equation in the final theorem is stated in the form of
+`CyclicWord.LocalSolves` (in `TranscendentalSyntax.Execution.CyclicWord`),
+which this module does not import. No classification of interactions is
+repeated here.
 -/
 
 namespace TranscendentalSyntax

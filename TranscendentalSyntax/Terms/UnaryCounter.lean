@@ -6,9 +6,11 @@ import TranscendentalSyntax.Terms.Term
 A counter rule removes a fixed number of copies of a distinguished
 constructor and inserts a fixed number, preserving the same tail variable.
 
-This file isolates the term-level path lemma needed for #672.  It does not
-identify finite-control words with accepted interactions; that later bridge
-should use the cyclic-word classification in #669.
+This file isolates the term-level path lemma: a word of rules has a closed
+path exactly when its charge is zero (`closed_iff_charge_zero`). It does not
+identify finite-control words with accepted interactions; that bridge needs
+the classification of cyclic interactions in
+`TranscendentalSyntax.Execution.CyclicWord`, and is not made here.
 -/
 
 namespace TranscendentalSyntax
