@@ -19,12 +19,12 @@
    "lean": [
     {
      "name": "Contraction.QuantitativeCycle.groupoidWeight_cycle",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/QuantitativeCycle.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/ReverseProbes/Cycle.lean",
      "line": 62
     },
     {
      "name": "Contraction.QuantitativeZeta.contextualScalar_reverse_probe",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/QuantitativeZeta/Focus.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean",
      "line": 67
     }
    ],
@@ -1586,17 +1586,17 @@
     },
     {
      "name": "Contraction.CyclicWord.card_rootedOrbit_mul_autCard",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWord.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Words.lean",
      "line": 223
     },
     {
      "name": "Contraction.CyclicWord.coeff_augmented_wordSum",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWordExecution.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean",
      "line": 298
     },
     {
      "name": "Contraction.CyclicWord.valueAtOne_hide_wordSum",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWordExecution.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean",
      "line": 328
     }
    ],
@@ -1723,32 +1723,32 @@
    "lean": [
     {
      "name": "Contraction.CyclicWord.trace_groundPaths",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 80
     },
     {
      "name": "Contraction.CyclicWord.card_pathWitness_le",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWordMultiplicity.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean",
      "line": 54
     },
     {
      "name": "Contraction.CyclicWord.card_pathWitness_pos_iff",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWordMultiplicity.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean",
      "line": 63
     },
     {
      "name": "Contraction.CyclicWord.bounded_multiplicity",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWordMultiplicity.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean",
      "line": 85
     },
     {
      "name": "Contraction.CyclicWord.tupleMass_trace_bounds",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 102
     },
     {
      "name": "Contraction.CyclicWord.tupleMass_eq_wordSum",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 144
     }
    ],
@@ -1789,12 +1789,12 @@
    "lean": [
     {
      "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 263
     },
     {
      "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 223
     }
    ],
@@ -2078,12 +2078,12 @@
    "lean": [
     {
      "name": "Contraction.CyclicWord.tupleMass_trace_bounds",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 102
     },
     {
      "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 263
     }
    ],

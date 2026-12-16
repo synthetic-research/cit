@@ -29,11 +29,13 @@ libraries, reports every module that it reads differently, and checks the graph 
 that Lean read. CI runs it after each build, so no spelling of an import that Lean accepts
 passes unchecked.
 
-With `--library NAME`, the same checks apply to another library of a package rooted at
-PACKAGE_ROOT, such as the library `TranscendentalSyntaxMathlib` of the package
-`transcendental-syntax-mathlib/`: the root `NAME.lean`, and modules anywhere under `NAME/`, each
-reachable from the root. A `.lean` file directly in the package root, other than the root, is
-reported as a misplaced source.
+With `--library NAME`, the checks apply to another library of a package rooted at
+PACKAGE_ROOT. For the library `TranscendentalSyntaxMathlib` of the package
+`transcendental-syntax-mathlib/`, they are those above, with the folders and edges of
+`PACKAGE_FOLDERS`: an edge `core:F` permits the core folder `F` and what it reaches, an edge
+`core:F/M` the core module `F/M` only, and Mathlib may be imported anywhere. Another library may
+put its modules anywhere under `NAME/`, each reachable from the root. In both cases a `.lean` file
+directly in the package root, other than the root, is reported as a misplaced source.
 Nothing else is scanned, so dependencies in `.lake/` are not.
 
 Usage: check_import_boundary.py [--lean-imports FILE] [REPO_ROOT]
@@ -74,6 +76,33 @@ FOLDERS = {
 }
 
 
+# The second package's library, its folders and the folders each may import from directly
+# (transcendental-syntax-mathlib/README.md, section Layout). An edge `core:F` leads to the core
+# folder `F` and what it reaches; an edge `core:F/M` to the core module `F/M` only. Mathlib may be
+# imported anywhere.
+PACKAGE = "TranscendentalSyntaxMathlib"
+PACKAGE_FOLDERS = {
+    "Algebra": [],
+    "Algebra/Matrix": [],
+    "Algebra/Matrix/Boundary": ["Algebra/Matrix"],
+    "Analysis": [],
+    "ContractionSystems": ["Algebra"],
+    "ExecutionRules": ["core:Interactions/Sign"],
+    "Types": [],
+    "Connections": ["ExecutionRules", "Types"],
+    "Lists/ConfigurationAlgebra": ["Algebra", "core:Interactions"],
+    "Lists/Families": ["Lists/ConfigurationAlgebra"],
+    "Lists/Execution/Weighted": ["Analysis", "core:Staging/Labelled"],
+    "Lists/Execution/Symmetric": ["Lists/Execution/Weighted"],
+    "Lists/AtOne": ["Lists/ConfigurationAlgebra", "Lists/Execution/Weighted", "core:Ground"],
+    "Lists/Observation": ["Lists/Cycles/ReverseProbes", "core:Width/SplitScanner"],
+    "Lists/Cycles": ["Lists/Translation", "Algebra/Matrix", "core:Cycles"],
+    "Lists/Cycles/ReverseProbes": ["Lists/Execution/Weighted", "core:Cycles/ReverseProbes"],
+    "Lists/Cycles/Counters": ["Lists/Cycles", "Algebra/Matrix/Boundary", "core:Cycles/Counters"],
+    "Lists/Translation": ["Lists/Execution/Weighted", "Lists/Families"],
+}
+
+
 def reach(folder, folders=FOLDERS):
     """The folders that `folder` reaches by permitted edges, itself included."""
     seen, stack = set(), [folder]
@@ -82,6 +111,24 @@ def reach(folder, folders=FOLDERS):
         if current not in seen:
             seen.add(current)
             stack.extend(folders.get(current, []))
+    return seen
+
+
+def package_reach(folder):
+    """What a folder of the second package reaches: its folders, and the core's folders and
+    modules, written `core:F` and `core:F/M`."""
+    seen, stack = set(), [folder]
+    while stack:
+        current = stack.pop()
+        if current in seen:
+            continue
+        seen.add(current)
+        if current.startswith("core:"):
+            target = current[len("core:"):]
+            if target in FOLDERS:
+                seen |= {f"core:{f}" for f in reach(target)}
+        else:
+            stack.extend(PACKAGE_FOLDERS.get(current, []))
     return seen
 
 
@@ -174,9 +221,9 @@ def read_lean_imports(path):
 def check(repo, library=LIBRARY, lean_imports=None):
     """Return the violations of the library `library` of the package rooted at `repo`; with
     `lean_imports`, from `read_lean_imports`, also compare each header with Lean's reading."""
-    # The core library keeps its folders and their graph; another library may use any layout
+    # The two libraries keep their folders and their graphs; another library may use any layout
     # under its own directory.
-    folders = FOLDERS if library == LIBRARY else None
+    folders = {LIBRARY: FOLDERS, PACKAGE: PACKAGE_FOLDERS}.get(library)
     violations = []
     projects = {LIBRARY, library}
 
@@ -193,10 +240,11 @@ def check(repo, library=LIBRARY, lean_imports=None):
     for path in sorted(directory.rglob("*.lean")) if directory.is_dir() else []:
         folder = "/".join(path.relative_to(directory).parts[:-1])
         if folders is not None and folder not in folders:
-            report(path, "is outside the library's folders (FOLDERS in "
+            listed = "FOLDERS" if library == LIBRARY else "PACKAGE_FOLDERS"
+            report(path, f"is outside the library's folders ({listed} in "
                          "check_import_boundary.py)")
         paths[module_name(repo, path)] = path
-    if folders is None:
+    if library != LIBRARY:
         for path in sorted(repo.glob("*.lean")):
             if path != root:
                 report(path, f"is outside the library's directory {library}/")
@@ -219,17 +267,25 @@ def check(repo, library=LIBRARY, lean_imports=None):
         if folders is None or name == library:
             continue
         folder = "/".join(name.split(".")[1:-1])
-        allowed = reach(folder, folders)
+        allowed = reach(folder) if library == LIBRARY else package_reach(folder)
         for target in graph[name]:
-            if not target.startswith(library + "."):
+            parts = target.split(".")
+            target_folder = "/".join(parts[1:-1])
+            if parts[0] == library:
+                if target_folder in allowed:
+                    continue
+                place = f"{target_folder or 'the root'}/"
+            elif library == PACKAGE and parts[0] == LIBRARY:
+                if (f"core:{target_folder}" in allowed
+                        or f"core:{'/'.join(parts[1:])}" in allowed):
+                    continue
+                place = f"the core's {target_folder or 'root'}/"
+            else:
                 continue
-            target_folder = "/".join(target.split(".")[1:-1])
-            if target_folder not in allowed:
-                number = import_line(text, target)
-                where = f"{path.relative_to(repo)}:{number}" if number else str(
-                    path.relative_to(repo))
-                violations.append(f"{where}: imports {target}, but {folder}/ does not reach "
-                                  f"{target_folder or 'the root'}/")
+            number = import_line(text, target)
+            where = f"{path.relative_to(repo)}:{number}" if number else str(
+                path.relative_to(repo))
+            violations.append(f"{where}: imports {target}, but {folder}/ does not reach {place}")
 
     seen, stack = set(), [library] if library in graph else []
     while stack:

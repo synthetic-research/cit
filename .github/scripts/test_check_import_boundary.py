@@ -10,7 +10,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from check_import_boundary import (  # noqa: E402
-    FOLDERS, HeaderError, check, header, imports, main, reach, read_lean_imports)
+    FOLDERS, PACKAGE, PACKAGE_FOLDERS, HeaderError, check, header, imports, main, package_reach,
+    reach, read_lean_imports)
 
 
 def write_tree(test, contents):
@@ -201,6 +202,106 @@ class CheckTest(unittest.TestCase):
 
 
 
+class PackageTest(unittest.TestCase):
+    """`--library TranscendentalSyntaxMathlib`: the second package, with its own folders and graph."""
+
+    def tree(self, modules):
+        """A package whose root imports `modules` (path under the library -> text)."""
+        return write_tree(self, {
+            f"{PACKAGE}.lean": "".join(f"import {PACKAGE}.{m.replace('/', '.')}\n"
+                                       for m in modules),
+            **{f"{PACKAGE}/{m}.lean": text for m, text in modules.items()},
+        })
+
+    def test_clean_package(self):
+        repo = self.tree({
+            "Algebra/Exponential": "import Mathlib.RingTheory.PowerSeries.Basic\n",
+            "ContractionSystems/Classes": f"import {PACKAGE}.Algebra.Exponential\n",
+            # The one core module that ExecutionRules/ may import.
+            "ExecutionRules/Rules": "import TranscendentalSyntax.Interactions.Sign\n",
+            # Through the core's Ground/, which reaches the core's Execution/.
+            "Lists/AtOne/Series": "import TranscendentalSyntax.Execution.Execution\n",
+        })
+        self.assertEqual(check(repo, PACKAGE), [])
+
+    def test_outside_the_folders(self):
+        repo = self.tree({
+            "Old": "",
+            # `Lists/` and `Lists/Execution/` only group their sub-folders.
+            "Lists/A": "",
+            "Lists/Execution/B": "",
+            "Other/C": "",
+        })
+        found = check(repo, PACKAGE)
+        self.assertEqual(sorted(v.split(":")[0] for v in found), [
+            f"{PACKAGE}/Lists/A.lean", f"{PACKAGE}/Lists/Execution/B.lean", f"{PACKAGE}/Old.lean",
+            f"{PACKAGE}/Other/C.lean"])
+        self.assertTrue(all("outside the library's folders (PACKAGE_FOLDERS in " in v
+                            for v in found))
+
+    def test_imports_follow_the_graph(self):
+        repo = self.tree({
+            # Not permitted: the types do not depend on the list model.
+            "Types/Types": f"import {PACKAGE}.Lists.Families.Orbits\n",
+            # Not permitted: ExecutionRules/ imports the core's signs and nothing else of it.
+            "ExecutionRules/Rules": "import TranscendentalSyntax.Interactions.Sign\n"
+                                    "import TranscendentalSyntax.Interactions.Literals\n",
+            # Not permitted: the algebra imports nothing of the core.
+            "Algebra/Exponential": "import TranscendentalSyntax.Terms.Term\n",
+            # Not permitted: Lists/AtOne/ does not reach the core's width.
+            "Lists/AtOne/Series": "import TranscendentalSyntax.Width.Chains.Path\n",
+            # Permitted, through Lists/Cycles -> Lists/Translation -> Lists/Execution/Weighted.
+            "Lists/Cycles/Counters/Unary": f"import {PACKAGE}.Lists.Execution.Weighted.Weights\n"
+                                           f"import {PACKAGE}.Algebra.Matrix.Boundary.Finite\n",
+            # Permitted: the core's Cycles/Counters/ and what it reaches.
+            "Lists/Cycles/Counters/Tuple": "import TranscendentalSyntax.Cycles.Counters.Tuple\n"
+                                           "import TranscendentalSyntax.Execution.Execution\n",
+            "Lists/Families/Orbits": "",
+            "Lists/Execution/Weighted/Weights": "",
+            "Algebra/Matrix/Boundary/Finite": "",
+        })
+        self.assertEqual(sorted(check(repo, PACKAGE)), [
+            f"{PACKAGE}/Algebra/Exponential.lean:1: imports TranscendentalSyntax.Terms.Term, but "
+            "Algebra/ does not reach the core's Terms/",
+            f"{PACKAGE}/ExecutionRules/Rules.lean:2: imports "
+            "TranscendentalSyntax.Interactions.Literals, but ExecutionRules/ does not reach the "
+            "core's Interactions/",
+            f"{PACKAGE}/Lists/AtOne/Series.lean:1: imports TranscendentalSyntax.Width.Chains.Path, "
+            "but Lists/AtOne/ does not reach the core's Width/Chains/",
+            f"{PACKAGE}/Types/Types.lean:1: imports {PACKAGE}.Lists.Families.Orbits, but Types/ "
+            "does not reach Lists/Families/",
+        ])
+
+    def test_the_graph_is_closed_and_acyclic(self):
+        for folder, targets in PACKAGE_FOLDERS.items():
+            for target in targets:
+                with self.subTest(folder=folder, target=target):
+                    if target.startswith("core:"):
+                        core = target[len("core:"):]
+                        self.assertTrue(core in FOLDERS or core.rpartition("/")[0] in FOLDERS)
+                    else:
+                        self.assertIn(target, PACKAGE_FOLDERS)
+                        self.assertNotIn(folder, package_reach(target))
+
+    def test_what_the_graph_guarantees(self):
+        # Outside Lists/, no folder reaches the list model, and the only core module reached is
+        # the one of signs, from ExecutionRules/.
+        for folder in PACKAGE_FOLDERS:
+            if folder.startswith("Lists/"):
+                continue
+            with self.subTest(folder=folder):
+                reached = package_reach(folder)
+                self.assertFalse(any(f.startswith("Lists/") for f in reached))
+                self.assertLessEqual({f for f in reached if f.startswith("core:")},
+                                     {"core:Interactions/Sign"})
+        self.assertEqual(package_reach("ExecutionRules"),
+                         {"ExecutionRules", "core:Interactions/Sign"})
+        # An edge to a core folder brings what that folder reaches in the core.
+        self.assertLessEqual({"core:Ground", "core:Execution", "core:Interactions",
+                              "core:Terms/Unification", "core:Terms"},
+                             package_reach("Lists/AtOne"))
+
+
 class LeanImportsTest(unittest.TestCase):
     """`--lean-imports FILE`: the imports that Lean read, from `CheckImports.lean --imports FILE`."""
 
@@ -259,43 +360,39 @@ class LeanImportsTest(unittest.TestCase):
 
 
 class OtherLibraryTest(unittest.TestCase):
-    """`--library NAME`: a second package's library, such as `TranscendentalSyntaxMathlib`."""
+    """`--library NAME` for a library with no folders listed: any layout under `NAME/`."""
 
     def package(self, extra):
         return write_tree(self, {
-            "TranscendentalSyntaxMathlib.lean": "import TranscendentalSyntaxMathlib.A\n",
-            "TranscendentalSyntaxMathlib/A.lean":
-                "import TranscendentalSyntaxMathlib.Sub.B\nimport Mathlib.Data.Nat.Basic\n",
+            "OtherLibrary.lean": "import OtherLibrary.A\n",
+            "OtherLibrary/A.lean": "import OtherLibrary.Sub.B\nimport Mathlib.Data.Nat.Basic\n",
             # Any layout under the library's directory.
-            "TranscendentalSyntaxMathlib/Sub/B.lean": "import TranscendentalSyntax.Terms.Term\n",
+            "OtherLibrary/Sub/B.lean": "import TranscendentalSyntax.Terms.Term\n",
             # Dependencies are not scanned.
             ".lake/packages/mathlib/Mathlib/Data/Nat/Basic.lean": "",
-            ".lake/packages/mathlib/TranscendentalSyntaxMathlib/Stray.lean": "",
+            ".lake/packages/mathlib/OtherLibrary/Stray.lean": "",
             **extra,
         })
 
     def test_clean_package(self):
-        self.assertEqual(check(self.package({}), "TranscendentalSyntaxMathlib"), [])
+        self.assertEqual(check(self.package({}), "OtherLibrary"), [])
 
     def test_missing_root_import(self):
-        repo = self.package(
-            {"TranscendentalSyntaxMathlib/Orphan.lean": "import TranscendentalSyntaxMathlib.A\n"})
-        self.assertEqual(check(repo, "TranscendentalSyntaxMathlib"), [
-            "TranscendentalSyntaxMathlib/Orphan.lean: is not reachable from "
-            "TranscendentalSyntaxMathlib.lean, so Lake does not build it"])
+        repo = self.package({"OtherLibrary/Orphan.lean": "import OtherLibrary.A\n"})
+        self.assertEqual(check(repo, "OtherLibrary"), [
+            "OtherLibrary/Orphan.lean: is not reachable from OtherLibrary.lean, so Lake does not "
+            "build it"])
 
     def test_misplaced_source(self):
         repo = self.package({"Orphan.lean": ""})
-        self.assertEqual(check(repo, "TranscendentalSyntaxMathlib"), [
-            "Orphan.lean: is outside the library's directory TranscendentalSyntaxMathlib/"])
+        self.assertEqual(check(repo, "OtherLibrary"), [
+            "Orphan.lean: is outside the library's directory OtherLibrary/"])
 
     def test_missing_root(self):
-        repo = write_tree(self, {"TranscendentalSyntaxMathlib/A.lean": ""})
-        found = check(repo, "TranscendentalSyntaxMathlib")
-        self.assertTrue(any("TranscendentalSyntaxMathlib.lean: the root is missing" in v
-                            for v in found))
-        self.assertTrue(any("TranscendentalSyntaxMathlib/A.lean" in v and "not reachable" in v
-                            for v in found))
+        repo = write_tree(self, {"OtherLibrary/A.lean": ""})
+        found = check(repo, "OtherLibrary")
+        self.assertTrue(any("OtherLibrary.lean: the root is missing" in v for v in found))
+        self.assertTrue(any("OtherLibrary/A.lean" in v and "not reachable" in v for v in found))
 
     def test_core_rules_unchanged(self):
         # The core's folder rule still applies to the core, and only to it.
@@ -309,15 +406,13 @@ class OtherLibraryTest(unittest.TestCase):
 
     def test_main_with_library(self):
         good = self.package({})
-        bad = self.package({"TranscendentalSyntaxMathlib/Orphan.lean": ""})
-        lib = "TranscendentalSyntaxMathlib"
+        bad = self.package({"OtherLibrary/Orphan.lean": ""})
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(main(["x", "--library", lib, str(good)]), 0)
-            self.assertEqual(main(["x", "--library", lib, str(bad)]), 1)
+            self.assertEqual(main(["x", "--library", "OtherLibrary", str(good)]), 0)
+            self.assertEqual(main(["x", "--library", "OtherLibrary", str(bad)]), 1)
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(main(["x", "--library"]), 2)
-            self.assertEqual(main(["x", "--library", lib, str(good), "extra"]), 2)
-
+            self.assertEqual(main(["x", "--library", "OtherLibrary", str(good), "extra"]), 2)
 
 if __name__ == "__main__":
     unittest.main()
