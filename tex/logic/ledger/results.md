@@ -53,12 +53,12 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-037](#log-037) | Proposition 4.10 | `The \compat\ tensor` | partly Lean | 8 | [sections/s4-types.tex:579](../sections/s4-types.tex#L579) |
 | [LOG-038](#log-038) | Theorem 4.11 | Interval formulas | partly Lean | 15 | [sections/s4-types.tex:647](../sections/s4-types.tex#L647) |
 | [LOG-039](#log-039) | Corollary 4.12 | The adjoints and the tensor | partly Lean | 7 | [sections/s4-types.tex:727](../sections/s4-types.tex#L727) |
-| [LOG-040](#log-040) | Proposition 4.13 | The ends of a tensor | partly Lean | 8 | [sections/s4-types.tex:826](../sections/s4-types.tex#L826) |
-| [LOG-041](#log-041) | Example 4.14 | The comparisons need not be invertible |  |  | [sections/s4-types.tex:875](../sections/s4-types.tex#L875) |
-| [LOG-042](#log-042) | Example 4.15 | The compatible tensor does not descend |  |  | [sections/s4-types.tex:907](../sections/s4-types.tex#L907) |
-| [LOG-043](#log-043) | Proposition 4.16 | Units | partly Lean | 4 | [sections/s4-types.tex:945](../sections/s4-types.tex#L945) |
-| [LOG-044](#log-044) | Proposition 4.17 | Not compact closed | by hand |  | [sections/s4-types.tex:981](../sections/s4-types.tex#L981) |
-| [LOG-045](#log-045) | Proposition 4.18 | Partitions | by hand |  | [sections/s4-types.tex:1024](../sections/s4-types.tex#L1024) |
+| [LOG-040](#log-040) | Proposition 4.13 | The ends of a tensor | partly Lean | 8 | [sections/s4-types.tex:828](../sections/s4-types.tex#L828) |
+| [LOG-041](#log-041) | Example 4.14 | The comparisons need not be invertible |  |  | [sections/s4-types.tex:877](../sections/s4-types.tex#L877) |
+| [LOG-042](#log-042) | Example 4.15 | The compatible tensor does not descend |  |  | [sections/s4-types.tex:909](../sections/s4-types.tex#L909) |
+| [LOG-043](#log-043) | Proposition 4.16 | Units | partly Lean | 4 | [sections/s4-types.tex:947](../sections/s4-types.tex#L947) |
+| [LOG-044](#log-044) | Proposition 4.17 | Not compact closed | by hand |  | [sections/s4-types.tex:983](../sections/s4-types.tex#L983) |
+| [LOG-045](#log-045) | Proposition 4.18 | Partitions | by hand |  | [sections/s4-types.tex:1026](../sections/s4-types.tex#L1026) |
 | [LOG-046](#log-046) | Definition 5.1 | Uniform points |  |  | [sections/s5-proofs.tex:105](../sections/s5-proofs.tex#L105) |
 | [LOG-047](#log-047) | Proposition 5.2 | Uniform points of intervals | by hand |  | [sections/s5-proofs.tex:116](../sections/s5-proofs.tex#L116) |
 | [LOG-048](#log-048) | Lemma 5.3 | Proof nets are uniform | by hand |  | [sections/s5-proofs.tex:147](../sections/s5-proofs.tex#L147) |
@@ -127,8 +127,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-111](#log-111) | Theorem 7.25 | No compatible lift characterises MELL or its intuitionistic fragment | by hand |  | [sections/s7-copying.tex:1106](../sections/s7-copying.tex#L1106) |
 | [LOG-112](#log-112) | Theorem 7.26 | Small sequents | by hand |  | [sections/s7-copying.tex:1181](../sections/s7-copying.tex#L1181) |
 | [LOG-113](#log-113) | Proposition 7.27 | `MELL at $\Fe$` | by hand |  | [sections/s7-copying.tex:1217](../sections/s7-copying.tex#L1217) |
-| [LOG-114](#log-114) | Proposition 8.1 | The point quotient | by hand |  | [sections/s8-scope.tex:387](../sections/s8-scope.tex#L387) |
-| [LOG-115](#log-115) | Remark 8.2 | Separated presheaves | cited |  | [sections/s8-scope.tex:430](../sections/s8-scope.tex#L430) |
+| [LOG-114](#log-114) | Proposition 8.1 | The point quotient | by hand |  | [sections/s8-scope.tex:395](../sections/s8-scope.tex#L395) |
+| [LOG-115](#log-115) | Remark 8.2 | Separated presheaves | cited |  | [sections/s8-scope.tex:438](../sections/s8-scope.tex#L438) |
 | [LOG-116](#log-116) | Lemma A.1 | Requirement rules and completeness | by hand |  | [sections/app-proofs-interfaces.tex:112](../sections/app-proofs-interfaces.tex#L112) |
 | [LOG-117](#log-117) | Lemma A.2 | Identities under a requirement rule | by hand |  | [sections/app-proofs-interfaces.tex:150](../sections/app-proofs-interfaces.tex#L150) |
 | [LOG-118](#log-118) | Lemma A.3 | Composites within the hom-sets | by hand |  | [sections/app-proofs-interfaces.tex:230](../sections/app-proofs-interfaces.tex#L230) |
@@ -1281,8 +1281,8 @@ types.
 <a id="log-039"></a>
 
 - Label `cor:adjoints-tensor`; [sections/s4-types.tex:727–753](../sections/s4-types.tex#L727); Section 4.4 (Tensor and par).
-- Proofs: [sections/s4-types.tex:769–816](../sections/s4-types.tex#L769).
-- Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals and with the condition that false is closed in place of the rejection of s_infinity, (2) Contraction.Logic.CompatibleType.allTests_tensor, Contraction.Logic.CompatibleType.allTests_intervalTensor, Contraction.Logic.CompatibleType.closedAllTests_intervalTensor, Contraction.Logic.CompatibleType.par_allPoints and Contraction.Logic.CompatibleType.intervalPar_closedAllPoints, and in (3) that there is no map from the unit to L(I), Contraction.Logic.CompatibleType.not_isMap_intervalUnit_allTests and Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests, at main d26d58cd; by hand: (1), the rest of (3) and the closing sentence, proof in the paper, and Prog at 1 as an instance, Theorem thm:prog and Lemma interfaces:lem-scalars
+- Proofs: [sections/s4-types.tex:771–818](../sections/s4-types.tex#L771).
+- Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals and with the condition that false is closed in place of the rejection of s_infinity, (2) for compatible types and, except G(R) par B, for interval types, Contraction.Logic.CompatibleType.allTests_tensor, Contraction.Logic.CompatibleType.allTests_intervalTensor, Contraction.Logic.CompatibleType.closedAllTests_intervalTensor, Contraction.Logic.CompatibleType.par_allPoints and Contraction.Logic.CompatibleType.intervalPar_closedAllPoints, and in (3) that there is no map from the unit to L(I), Contraction.Logic.CompatibleType.not_isMap_intervalUnit_allTests and Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests, at main d26d58cd; by hand: (1), in (2) G(R) par B for interval types and the equations for tight types, the rest of (3) and the closing sentence, proof in the paper, and Prog at 1 as an instance, Theorem thm:prog and Lemma interfaces:lem-scalars
 - Lean: [`Contraction.Logic.CompatibleType.allTests_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L559), [`Contraction.Logic.CompatibleType.allTests_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L569), [`Contraction.Logic.CompatibleType.closedAllTests_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L586), [`Contraction.Logic.CompatibleType.par_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L279), [`Contraction.Logic.CompatibleType.intervalPar_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L288), [`Contraction.Logic.CompatibleType.not_isMap_intervalUnit_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L607), [`Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L614).
 - Cites: [Definition 4.9](#log-036), [Proposition 4.10](#log-037), [Theorem 4.11](#log-038), [Theorem 4.2](#log-029), [Lemma 2.6](#log-006), [Lemma 3.4](#log-017), [Theorem 4.3](#log-030).
 - Cited by: [Corollary 5.11](#log-056).
@@ -1320,7 +1320,7 @@ test is $\mathrm{G}(R)$.
 
 <a id="log-040"></a>
 
-- Label `prop:ends-tensor`; [sections/s4-types.tex:826–847](../sections/s4-types.tex#L826); Section 4.4 (Tensor and par).
+- Label `prop:ends-tensor`; [sections/s4-types.tex:828–849](../sections/s4-types.tex#L828); Section 4.4 (Tensor and par).
 - Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals, (1) without its last sentence, Contraction.Logic.CompatibleType.low_intervalTensor, Contraction.Logic.CompatibleType.up_intervalPar, Contraction.Logic.CompatibleType.low_intervalUnit, Contraction.Logic.CompatibleType.up_intervalUnit, Contraction.Logic.CompatibleType.low_parUnit, Contraction.Logic.CompatibleType.up_parUnit, Contraction.Logic.CompatibleType.isMap_up_intervalTensor and Contraction.Logic.CompatibleType.isMap_low_intervalPar, at main d26d58cd; by hand: (2) and the last sentence of (1), proof in the paper, and Prog at 1 as an instance, Theorem thm:prog
 - Lean: [`Contraction.Logic.CompatibleType.low_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L638), [`Contraction.Logic.CompatibleType.up_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L226), [`Contraction.Logic.CompatibleType.low_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L255), [`Contraction.Logic.CompatibleType.up_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L260), [`Contraction.Logic.CompatibleType.low_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L267), [`Contraction.Logic.CompatibleType.up_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L271), [`Contraction.Logic.CompatibleType.isMap_up_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L657), [`Contraction.Logic.CompatibleType.isMap_low_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L239).
 - Fingerprint `675015abae2d7742`.
@@ -1352,7 +1352,7 @@ for $1 \le k \le n$, be \intv\ types.
 
 <a id="log-041"></a>
 
-- Label `ex:comparisons`; [sections/s4-types.tex:875–902](../sections/s4-types.tex#L875); Section 4.4 (Tensor and par).
+- Label `ex:comparisons`; [sections/s4-types.tex:877–904](../sections/s4-types.tex#L877); Section 4.4 (Tensor and par).
 - Fingerprint `5c37ab433ea07380`.
 
 ```latex
@@ -1388,7 +1388,7 @@ for $1 \le k \le n$, be \intv\ types.
 
 <a id="log-042"></a>
 
-- Label `ex:no-descent`; [sections/s4-types.tex:907–922](../sections/s4-types.tex#L907); Section 4.4 (Tensor and par).
+- Label `ex:no-descent`; [sections/s4-types.tex:909–924](../sections/s4-types.tex#L909); Section 4.4 (Tensor and par).
 - Cites: [Theorem 4.11](#log-038).
 - Fingerprint `c4e34d7f6ba254b7`.
 
@@ -1413,7 +1413,7 @@ satisfies $\true$ and not $\Fone$.
 
 <a id="log-043"></a>
 
-- Label `prop:units`; [sections/s4-types.tex:945–962](../sections/s4-types.tex#L945); Section 4.5 (Units, mix and partitions).
+- Label `prop:units`; [sections/s4-types.tex:947–964](../sections/s4-types.tex#L947); Section 4.5 (Units, mix and partitions).
 - Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals, the first sentence, Contraction.Logic.CompatibleType.intervalUnit_eq_ival_absorbed, Contraction.Logic.CompatibleType.isTight_intervalUnit, Contraction.Logic.CompatibleType.parUnit_eq_ival and Contraction.Logic.CompatibleType.isTight_parUnit, at main d26d58cd; by hand: the rest, proof in the paper, and Prog at 1 as an instance, Theorem thm:prog
 - Lean: [`Contraction.Logic.CompatibleType.intervalUnit_eq_ival_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L687), [`Contraction.Logic.CompatibleType.isTight_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L531), [`Contraction.Logic.CompatibleType.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L694), [`Contraction.Logic.CompatibleType.isTight_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L697).
 - Fingerprint `039d3d5a992974b8`.
@@ -1441,7 +1441,7 @@ $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
 
 <a id="log-044"></a>
 
-- Label `prop:not-compact`; [sections/s4-types.tex:981–997](../sections/s4-types.tex#L981); Section 4.5 (Units, mix and partitions).
+- Label `prop:not-compact`; [sections/s4-types.tex:983–999](../sections/s4-types.tex#L983); Section 4.5 (Units, mix and partitions).
 - Status: by hand, proof in the paper
 - Fingerprint `0f06a30ec54889c4`.
 
@@ -1467,7 +1467,7 @@ Fix a focus $\foc$.
 
 <a id="log-045"></a>
 
-- Label `prop:partitions`; [sections/s4-types.tex:1024–1041](../sections/s4-types.tex#L1024); Section 4.5 (Units, mix and partitions).
+- Label `prop:partitions`; [sections/s4-types.tex:1026–1043](../sections/s4-types.tex#L1026); Section 4.5 (Units, mix and partitions).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 5.27](#log-072).
 - Fingerprint `bd4ee92f2afb4935`.
@@ -3273,7 +3273,7 @@ $\vdash {?\alpha}$ has the series $\emptyconf$, and every proof of $\vdash
 
 <a id="log-114"></a>
 
-- Label `scope:point-quotient`; [sections/s8-scope.tex:387–415](../sections/s8-scope.tex#L387); Section 8.3 (Open problems).
+- Label `scope:point-quotient`; [sections/s8-scope.tex:395–423](../sections/s8-scope.tex#L395); Section 8.3 (Open problems).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.10](#log-037).
 - Fingerprint `f6feab612b3dcecb`.
@@ -3312,7 +3312,7 @@ Fix a focus and a lift to \compat\ types.
 
 <a id="log-115"></a>
 
-- Label `scope:separated`; [sections/s8-scope.tex:430–452](../sections/s8-scope.tex#L430); Section 8.3 (Open problems).
+- Label `scope:separated`; [sections/s8-scope.tex:438–460](../sections/s8-scope.tex#L438); Section 8.3 (Open problems).
 - Status: cited, Day's reflection theorem (Day 1972); the two facts on points by hand above; coherence of the extended exponential not claimed
 - Fingerprint `0928a5f880b836e1`.
 
@@ -3571,15 +3571,23 @@ Paragraphs that carry a status comment but are not numbered. They have no id; th
 
 ### sections/s8-scope.tex:144
 
-- [sections/s8-scope.tex:144–148](../sections/s8-scope.tex#L144); Section A (Proofs).
+- [sections/s8-scope.tex:144–156](../sections/s8-scope.tex#L144); Section A (Proofs).
 - Status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and Contraction.tidy_unique, at main 8438f77d
 - Lean: [`Contraction.Interaction.Iso.eq_refl_of_apply_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L170), [`Contraction.Interaction.autCard_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L196), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199), [`Contraction.tidy_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L277).
-- Fingerprint `60ae23737927d730`.
+- Fingerprint `0f9322e41c4b42f2`.
 
 ```latex
-\paragraph{Proofs by hand.}
+\paragraph{Proofs by hand and in Lean.}
 Lemma~\ref{lem:free-action} and Fact~\ref{fact:tidy} are also proved in
-Lean \cite{TSRepo}. The other results are proved by hand only, and the
-computed checks of Appendix~\ref{app:checks} test some of them on
-examples.
+Lean \cite{TSRepo}. So are parts of Sections~\ref{sec:interfaces}
+to~\ref{sec:types}, in a general form: the rules of
+Lemma~\ref{lem:at-one} at~$1$; the category of Theorem~\ref{thm:prog},
+with its symmetric monoidal structure, its duals and its scalars, over
+every family of series that satisfies the rules of execution; and parts of
+the results of Sections~\ref{sec:observation} and~\ref{sec:types} on
+polars, closed predicates and types, for a category with a focus in place
+of $\Prog$. That the series at~$1$ form such a family, so that $\Prog$
+at~$1$ is an instance, is proved by hand only. The other results are
+proved by hand only, and the computed checks of
+Appendix~\ref{app:checks} test some of them on examples.
 ```
