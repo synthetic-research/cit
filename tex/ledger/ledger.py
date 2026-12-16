@@ -120,6 +120,7 @@ LABEL_MACRO_DEF_RE = re.compile(
     r'\\(?:(?:re)?newcommand|providecommand|DeclareRobustCommand)\*?\s*'
     r'(?:\{\s*\\([A-Za-z@]+)\s*\}|\\([A-Za-z@]+))\s*\[1\]')
 PROOF_TITLE_RE = re.compile(r'Proof(?:[\s~]+(?:of|that|for)\b|\s*[.:(]|\s*$)')
+REF_START_RE = re.compile(r'(?:[A-Z][A-Za-z]*(?:~|\s+))?\\(?:[cC]ref|ref)\s*\{')
 NEWTHEOREM_RE = re.compile(r'\\newtheorem(\*?)\s*\{([^}]*)\}\s*'
                            r'(?:\[([^\]]*)\]\s*)?\{([^}]*)\}\s*(?:\[([^\]]*)\])?')
 
@@ -293,13 +294,15 @@ class Paper:
                 continue
             if m.group('sec') or m.group('para') or \
                     (m.group('begin') and m.group('benv').strip() == 'proof'):
-                self._close_para_proof(text, pos, line_of)
+                self._close_para_proof(text, pos, line_of, bool(m.group('begin')))
             if m.group('para'):
                 title, after = mandatory_arg(text, m.end())
-                if title and PROOF_TITLE_RE.match(title.strip()):
+                heading, by_title = self._proof_heading(title)
+                if heading:
                     st['para_proof'] = {'kind': 'proof', 'title': title, 'file': path,
                                         'line': line_of(pos), 'body_start': after,
-                                        'text': text, 'target': None, 'labels': []}
+                                        'text': text, 'target': None, 'labels': [],
+                                        'heading': heading, 'by_title': by_title}
                     self.proofs.append(st['para_proof'])
                 continue
             if m.group('sec'):
@@ -315,7 +318,27 @@ class Paper:
                 self._label(m.group('larg').strip(), path, line_of(pos))
         self._close_para_proof(text, len(text.rstrip()), line_of)
 
-    def _close_para_proof(self, text, pos, line_of):
+    def _proof_heading(self, title):
+        # Whether a \paragraph heading starts a proof, and the result it names by
+        # its title: "Proof", "Proof of ...", a heading that starts with a
+        # reference to a numbered environment, or, in an appendix, a heading
+        # equal to the title of exactly one result.
+        if not title:
+            return None, None
+        t = title.strip()
+        if PROOF_TITLE_RE.match(t):
+            return 'proof', None
+        if REF_START_RE.match(t) and any(self.labels.get(r, ('other', None))[0] == 'env'
+                                         for r in refs_in(t)):
+            return 'reference', None
+        if self.state['appendix']:
+            same = [e for e in self.envs if e['kind'] in RESULT_KINDS and e['title']
+                    and plain_title(e['title']) == plain_title(t)]
+            if len(same) == 1:
+                return 'title', same[0]
+        return None, None
+
+    def _close_para_proof(self, text, pos, line_of, by_proof=False):
         p = self.state['para_proof']
         if p is None:
             return
@@ -323,6 +346,14 @@ class Paper:
         p['end_line'] = line_of(len(text[:pos].rstrip()))
         del p['text']
         self.state['para_proof'] = None
+        if by_proof and p['heading'] != 'proof':
+            # a heading that leads into a proof environment is not a proof itself
+            self.proofs.remove(p)
+            for label in p['labels']:
+                owner = p['fallbacks'][label]
+                if owner[0] == 'section':
+                    owner[1]['labels'].append(label)
+                self.labels[label] = owner
 
     def _section(self, m, text, path, line):
         st = self.state
@@ -466,12 +497,18 @@ class Paper:
                 obj['labels'].append(label)
                 break
         else:
+            if st['sec_obj'] is not None and not st['stack']:
+                fallback = ('section', st['sec_obj'])
+            else:
+                fallback = ('other', None)
             if st.get('para_proof') is not None:
                 owner = ('proof', st['para_proof'])
                 st['para_proof']['labels'].append(label)
-            elif st['sec_obj'] is not None and not st['stack']:
-                owner = ('section', st['sec_obj'])
-                st['sec_obj']['labels'].append(label)
+                st['para_proof'].setdefault('fallbacks', {})[label] = fallback
+            else:
+                owner = fallback
+                if owner[0] == 'section':
+                    owner[1]['labels'].append(label)
         if owner[0] == 'env' and owner[1]['label'] is None and st['stack'] \
                 and st['stack'][-1][1] is owner[1]:
             owner[1]['label'] = label
@@ -614,8 +651,8 @@ def ledger(root, paper_dir, keys, lean):
             by_label[e['label']] = e
     # proofs and their targets
     for p in paper.proofs:
-        targets = []
-        if p['title']:
+        targets = [p['by_title']] if p.get('by_title') is not None else []
+        if p['title'] and not targets:
             for r in refs_in(p['title']):
                 kind, obj = paper.labels.get(r, ('other', None))
                 if kind == 'env' and obj not in targets:
@@ -770,6 +807,14 @@ def ledger(root, paper_dir, keys, lean):
                        'fingerprint': fingerprint(c['body'], paper.label_re),
                        'statement': dedent(c['body'], paper.label_re)})
     return paper, entries, claims, problems
+
+
+def plain_title(title):
+    # a title without commands, braces, a leading article or final punctuation
+    t = re.sub(r'\\[A-Za-z]+\*?', ' ', title)
+    t = re.sub(r'[${}~]', ' ', t).lower().strip().rstrip('.:;,').strip()
+    t = re.sub(r'^(?:the|a|an)\s+', '', t)
+    return ' '.join(t.split())
 
 
 def described(title):

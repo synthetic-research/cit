@@ -85,8 +85,22 @@ By Lemma~\ref{item:x}.
 % status: by hand, proof in the paper
 \paragraph{Proofs by hand.} Words.
 \paragraph{Proof nets are uniform.} More words.
+\begin{lemma}[Second step]\label{lem:second}
+Another lemma.
+\end{lemma}
+% status: by hand, proof in the paper
+\begin{lemma}[Third step]\label{lem:third}
+A third lemma.
+\end{lemma}
+% status: by hand, proof in the paper
 \appendix
 \section{Proofs}
+\paragraph{Theorem~\ref{thm:uses} in full.} The proof by reference.
+\paragraph{The second step.} The proof by title.
+\paragraph{Third step.}\label{app:third}
+\begin{proof}[Proof of Lemma~\ref{lem:third}]
+The proof environment.
+\end{proof}
 \input{app}
 \end{document}
 """
@@ -211,7 +225,11 @@ def main():
             res = {x['label']: x for x in data['results']}
             expect(res['thm:uses']['cites'] == ['lem:items'], 'cites through a label macro')
             expect('itemlabel' not in res['lem:items']['statement'], 'label macro in the statement')
-            expect(res['thm:uses']['proofs'] == [], 'a heading that starts with Proof')
+            expect([q['line'] for q in res['thm:uses']['proofs']] == [30],
+                   'a heading that starts with Proof, or a heading by reference')
+            expect([q['line'] for q in res['lem:second']['proofs']] == [31], 'a heading by title')
+            expect([q['line'] for q in res['lem:third']['proofs']] == [33],
+                   'a heading that leads into a proof environment')
             expect([(x['title'], x['file'], x['cites']) for x in data['proofs_in_prose']] ==
                    [('The axioms', 'app.tex', ['lem:items'])], 'proof of a claim in prose')
             write('tex/q/app.tex', APP_Q + '\\begin{proof}\nNo title.\n\\end{proof}\n')

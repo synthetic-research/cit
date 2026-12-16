@@ -49,9 +49,17 @@ any other kind that the preamble declares with `\newtheorem`):
 - `proofs`: every `proof` environment and every paragraph proof whose title
   cites the result, or, for a proof without such a title, the numbered
   environment just above it in the same file. A paragraph proof is a
-  `\paragraph` whose title is "Proof", or starts with "Proof of", "Proof
-  that" or "Proof for"; a heading such as "Proof nets are uniform." is not
-  one;
+  `\paragraph` whose title
+  - is "Proof", or starts with "Proof of", "Proof that" or "Proof for";
+  - starts with a reference to a numbered environment, as in
+    "Lemma~\ref{flows:overlay} (Overlay).";
+  - or, in an appendix, equals the title of exactly one result, up to a
+    leading article and final punctuation: "The flow order." proves the
+    theorem titled "The flow order".
+
+  A heading of the last two kinds that leads straight into a `proof`
+  environment is not a proof itself; the environment is. Other headings,
+  such as "Proofs by hand.", are prose;
 - `cites`: the results whose labels (or labels inside them, such as items)
   the statement or a proof cites with `\ref`, `\eqref`, `\cref` and the like.
   Labels are set by `\label`, or by a command of one argument that the
