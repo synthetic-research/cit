@@ -8,7 +8,9 @@ The move changes file paths and import lines only. Declaration names, namespaces
 - the declaration comparison also compares the defining values of definitions and instances (Section 7);
 - the namespaces stay apart until the two types of interactions are one (Section 3).
 
-The full table of 311 modules is in [`placement-table.md`](placement-table.md).
+The small code moves of Section 6 are #684, open, with the comparison of Section 7: the declarations of both libraries agree before and after.
+
+The full table of 315 modules is in [`placement-table.md`](placement-table.md).
 
 ## 1. What the plan follows
 
@@ -56,19 +58,19 @@ This is not a mechanical rename. Ten capitalised names are declared in both pack
 
 ## 4. The target tree
 
-Counts are today's modules. The moves of Section 6 add a few new ones: `Interactions/Sign`, `Algebra/PowerSeries` and `Lists/Execution/Weighted/Colourings`, and possibly modules for the class lemmas and for holes.
+Counts are today's modules, with the four that the moves of Section 6 add (#684): `Interactions/Sign`, `Terms/Size`, `Algebra/PowerSeries` and `Lists/Execution/Weighted/Colourings`. The lemmas of `Examples/Classes` go into existing modules of `Interactions/`.
 
 Every folder holds between 2 and 25 modules, with two exceptions:
-- The second package's `Algebra/` holds `Exponential.lean` directly, beside two sub-folders. It gains the power-series module.
+- The second package's `Algebra/` holds `Exponential.lean` and `PowerSeries.lean` directly, beside two sub-folders.
 - `Connections/` starts empty.
 
-**Core, `TranscendentalSyntax/` (204):**
+**Core, `TranscendentalSyntax/` (206):**
 
 ```text
-Terms/                    2   Term, Lists
+Terms/                    3   Term, Lists, Size
   Unification/           12   the certified unifier
     Fuel/                 7   the fuel branch: nothing outside it imports it; to retire (Section 9)
-Interactions/            13   as today, less GroundWitness
+Interactions/            14   as today, less GroundWitness, with Sign
 Execution/               12
   Labelled/               4   labelled execution, the four modules that do not use staging
 Staging/                 20   today's Composition/
@@ -94,10 +96,10 @@ Examples/
 Audit/                   22   the source audit, today's Sources/Audit/, above Examples
 ```
 
-**Second package (107):**
+**Second package (109):**
 
 ```text
-Algebra/                  1   Exponential (the exponential of a locally nilpotent operator); general algebra, no programmes
+Algebra/                  2   Exponential (the exponential of a locally nilpotent operator) and PowerSeries (the exponential and logarithm of power series); general algebra, no programmes
   Matrix/                14   traces, determinants, matrices of formal series; 12 from #674
     Boundary/            10   boundary elimination and its full abstraction for matrices, from #674
 Analysis/                 3   FibreSum, LogSeries, Tomography: extended-real analysis the theory uses
@@ -109,7 +111,7 @@ Lists/                        the list model of all the above; may import the co
   ConfigurationAlgebra/   8   the configuration algebra of lists, matching, expectation, staging, the unifier
   Families/              11
   Execution/
-    Weighted/             4   weighted execution (formerly weighted hiding) and Automorphisms; Colourings joins them (Section 6)
+    Weighted/             5   weighted execution (formerly weighted hiding), Automorphisms and Colourings (Section 6)
     Symmetric/            4   symmetric execution (formerly symmetric hiding)
   AtOne/                  9   #679: series at 1 [L], until the instance of the rules (Section 9)
   Observation/            5   observation by zeta functions (today's QuantitativeZeta)
@@ -250,6 +252,8 @@ What the graph guarantees, checked on the computed graph:
 
 A pure move cannot remove the following imports, and each one breaks a guarantee of Section 5. Each fix moves declarations between files and changes no statement. Item 6 moves no declaration.
 
+#684 makes items 1 to 5. What moves must take along what it uses, so it moves more than the lists below name: item 3 also moves `Reaches.closed`, which `mem_of_closed` uses, and the two simplification lemmas of the `listMap` section; item 4 moves `holes`, `nodes` and the four lemmas about them, into `Terms/Size`. The new modules are `Interactions/Sign`, `Terms/Size`, the second package's `Algebra/PowerSeries`, and `WeightedHiding/Colourings`, which the relocation moves to `Lists/Execution/Weighted/`.
+
 1. **`Sign`.**
    - The rules of execution import `Interactions/Literals` only for `Sign` and `Sign.flip` (Literals lines 24–46, before `Literal` at line 49). Literals imports the term language.
    - Fix: move `Sign` into a module of its own with no imports.
@@ -285,7 +289,7 @@ The graph check lands in the same pull request as each relocation. A rule is nev
 
 **The core cannot use Mathlib; this needs no new check.** The core's lakefile requires nothing, and CI builds the core on its own, so an import of Mathlib fails that build.
 
-**Each relocation keeps the mathematics.** A successful build could still have lost a theorem that nothing uses. A definition could also keep its name and type and change its value: `def f (n : Nat) : Nat := n + 1` and `def f (n : Nat) : Nat := n + 2` have the same name and type. So each relocation pull request, and the pull request of small moves, compares the declarations before and after. A script lists every declaration of both libraries, with fingerprints of what must be kept:
+**Each relocation keeps the mathematics.** A successful build could still have lost a theorem that nothing uses. A definition could also keep its name and type and change its value: `def f (n : Nat) : Nat := n + 1` and `def f (n : Nat) : Nat := n + 2` have the same name and type. So each relocation pull request, and the pull request of small moves, compares the declarations before and after. A script lists every declaration of both libraries, with fingerprints of what must be kept (`.github/scripts/ListDeclarations.lean` and `compare_declarations.py`, from #684):
 
 | Kind | Kept |
 | --- | --- |
@@ -338,7 +342,7 @@ The graph check lands in the same pull request as each relocation. A rule is nev
 
 1. **The papers onto main** (#683). Merged.
 2. **#673, then #674** (Section 8). Both merged, each after taking main in and passing CI again.
-3. **The small code moves** of Section 6, in one pull request with no statement changed. The declaration comparison of Section 7 confirms it.
+3. **The small code moves** of Section 6, in one pull request with no statement changed. The declaration comparison of Section 7 confirms it. Open as #684: the 8551 declarations of the two libraries agree.
 4. **The second package's name** (Section 3): folder, Lake package and module root. Only paths and import lines change.
 5. **The core's relocation**, by the table. It also updates:
    - the root file;

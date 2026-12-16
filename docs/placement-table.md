@@ -1,6 +1,6 @@
 # Placement table
 
-Every Lean module and its proposed place, generated from the inventory of 2026-12-16 (main at 603d9447 plus #677 to #680 and #674). Paths are relative to the library root: `TranscendentalSyntax/` for the core, and the second package's root, today `contraction/Contraction/`. "#674" marks a module that only that pull request adds. Settings: [L] lists and substitution, [C] contraction systems, [X] models of the rules of execution, [F] the setting of #680's types, none for general mathematics. The plan is in `placement-plan.md`.
+Every Lean module and its proposed place, generated from the inventory of 2026-12-16 (main at 603d9447 plus #677 to #680 and #674), updated for the small code moves of #684. Paths are relative to the library root: `TranscendentalSyntax/` for the core, and the second package's root, today `contraction/Contraction/`. "#674" marks a module that only that pull request adds. Settings: [L] lists and substitution, [C] contraction systems, [X] models of the rules of execution, [F] the setting of #680's types, none for general mathematics. The plan is in `placement-plan.md`.
 
 ## Core library (TranscendentalSyntax)
 
@@ -35,7 +35,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
-| Examples/Cycles | Cycles/Cycle | [L] | supporting | promoted: Cycles/Words and Cycles/ReverseProbes/Cycle use cycleAt and isomorphic_cycleAt; still imports Examples/Tools/Classes |
+| Examples/Cycles | Cycles/Cycle | [L] | supporting | promoted: Cycles/Words and Cycles/ReverseProbes/Cycle use cycleAt and isomorphic_cycleAt; no longer imports Examples/Tools/Classes (#684) |
 | Examples/Loop | Cycles/Loop | [L] | supporting | promoted: Loop.cycle and cycle_length are used by Cycles/Words, ReverseProbes/Cycle and ReverseProbes/Complete |
 | Execution/CyclicWordStates | Cycles/States | [L] | supporting | cited in IV s5 |
 | Execution/CyclicWordTruncation | Cycles/Truncation | [L] | supporting | cited in IV s5 |
@@ -106,7 +106,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
-| Examples/Classes | Examples/Tools/Classes | [L] | infrastructure | tool used by 12 modules; general interaction lemmas in it (eq_of_linked, isomorphic_of_instances, listMap, mem_of_closed) are used by Cycles/Cycle |
+| Examples/Classes | Examples/Tools/Classes | [L] | infrastructure | tool used by 11 modules; its general interaction lemmas went to Interactions/ (#684) |
 | Examples/Listing | Examples/Tools/Listing | [L] | infrastructure | tool used by 13 modules; imports Staging and Sources/Tests/Orthogonality |
 | Examples/Shapes | Examples/Tools/Shapes | [L] | infrastructure |  |
 
@@ -140,7 +140,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
-| Terms/GroundBasis | Ground/Basis | [L] | supporting | today Terms imports Interactions (Grounding); imports Width/Chains/Overlay |
+| Terms/GroundBasis | Ground/Basis | [L] | supporting | today Terms imports Interactions (Grounding); imports Terms/Size, no longer Width/Chains/Overlay (#684) |
 | Execution/GroundClasses | Ground/Classes | [L] | supporting |  |
 | Execution/GroundCongruence | Ground/Congruence | [L] | supporting | cited in IV s4 |
 | Execution/GroundFlatRank | Ground/FlatRank | [L] | supporting | cited in IV s4; imported by nothing |
@@ -155,7 +155,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Execution/GroundSupport | Ground/Support | [L] | supporting | cited in IV s4 |
 | Interactions/GroundWitness | Ground/Witness | [L] | supporting | today Interactions imports Execution (Completion) |
 
-### Interactions (13)
+### Interactions (14)
 
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
@@ -164,9 +164,10 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Interactions/Interaction | stays | [L] | core |  |
 | Interactions/Invariance | stays | [L] | core |  |
 | Interactions/Isomorphism | stays | [L] | core | theory map Q17: isomorphisms as bijections of Fin |
-| Interactions/Literals | stays | [L] | core | Sign is imported from here by Rules/Rules |
+| Interactions/Literals | stays | [L] | core | Sign went to Interactions/Sign (#684) |
 | Interactions/Occurrences | stays | [L] | core |  |
 | Interactions/Renaming | stays | [L] | core |  |
+| Interactions/Sign | stays | none | core | new in #684: Sign and flip, with no imports; the only core module that ExecutionRules imports |
 | Interactions/Slots | stays | [L] | core |  |
 | Interactions/Solvability | stays | [L] | core |  |
 | Interactions/Transfer | stays | [L] | core |  |
@@ -228,11 +229,12 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Composition/Hiding/PreExecution | Staging/Labelled/PreExecution | [L] | core | above Adequacy |
 | Composition/Hiding/Rigidity | Staging/Labelled/Rigidity | [L] | core | imports Staging/Conditions |
 
-### Terms (2)
+### Terms (3)
 
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
 | Terms/Lists | stays | [L] | core |  |
+| Terms/Size | stays | [L] | core | new in #684: holes and nodes of a term, from today's ResourceOverlay; imported by Ground/Basis, Width/Chains/Overlay and Width/Chains/ProtectedFork |
 | Terms/Term | stays | [L] | core |  |
 
 ### Terms/Unification (12)
@@ -281,7 +283,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | --- | --- | --- | --- | --- |
 | Terms/ResourceClosure | Width/Chains/Closure | [L] | core | cited in IV s2 |
 | Terms/ResourceHeight | Width/Chains/Height | [L] | core |  |
-| Terms/ResourceOverlay | Width/Chains/Overlay | [L] | core | the CR1 inequality; imported by Ground/Basis |
+| Terms/ResourceOverlay | Width/Chains/Overlay | [L] | core | the CR1 inequality; its sizes of terms went to Terms/Size (#684) |
 | Terms/ResourcePath | Width/Chains/Path | [L] | core |  |
 | Terms/ResourcePathClosure | Width/Chains/PathClosure | [L] | core | cited in IV s2, s3 |
 | Terms/ProtectedFork | Width/Chains/ProtectedFork | [L] | core |  |
@@ -335,11 +337,12 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 
 ## Second package (today contraction)
 
-### Algebra (1)
+### Algebra (2)
 
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
 | Exponential | Algebra/Exponential | none | infrastructure | no core import; used by Systems/MultiplicityOperators and Lists/Algebra/Operator |
+| Algebra/PowerSeries | Algebra/PowerSeries | none | infrastructure | new in #684: the exponential and logarithm of power series over any commutative Q-algebra, from today's Series; no core import; used by ContractionSystems/MultiplicityOperators and by Expectation, Copies and Correspondence of Lists/ |
 
 ### Algebra/Matrix (14)
 
@@ -391,7 +394,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Algebra/ContractionSystem | ContractionSystems/ContractionSystem | [C] | core | no import of the core or the list model |
 | Algebra/ExactConditions | ContractionSystems/ExactConditions | [C] | core |  |
 | Algebra/ModuleLaw | ContractionSystems/ModuleLaw | [C] | core | imported by nothing |
-| Algebra/MultiplicityOperators | ContractionSystems/MultiplicityOperators | [C] | core | imports Lists/Algebra/Series (for seriesExp, seriesLog) and Matrix/Exponential |
+| Algebra/MultiplicityOperators | ContractionSystems/MultiplicityOperators | [C] | core | imports Algebra/PowerSeries (for seriesExp, seriesLog) and Algebra/Exponential; reaches no core module (#684) |
 | Algebra/SelectedContractions | ContractionSystems/SelectedContractions | [C] | core |  |
 
 ### ExecutionRules (5)
@@ -401,7 +404,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Logic/Prog/Category | ExecutionRules/Category | [X] | core |  |
 | Logic/Prog/Duality | ExecutionRules/Duality | [X] | core |  |
 | Logic/Prog/Monoidal | ExecutionRules/Monoidal | [X] | core |  |
-| Logic/Prog/Rules | ExecutionRules/Rules | [X] | core | imports the core only for Sign (Interactions/Literals) |
+| Logic/Prog/Rules | ExecutionRules/Rules | [X] | core | imports only Interactions/Sign from the core (#684) |
 | Logic/Prog/Scalars | ExecutionRules/Scalars | [X] | core |  |
 
 ### Lists/AtOne (9)
@@ -411,7 +414,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Logic/AtOne/Completeness | Lists/AtOne/Completeness | [L] | core |  |
 | Logic/AtOne/Identity | Lists/AtOne/Identity | [L] | core |  |
 | Logic/AtOne/Parts | Lists/AtOne/Parts | [L] | core |  |
-| Logic/AtOne/Presentation | Lists/AtOne/Presentation | [L] | core | imports Lists/Observation/Zeta for its colourings |
+| Logic/AtOne/Presentation | Lists/AtOne/Presentation | [L] | core | imports Lists/Execution/Weighted/Colourings for its colourings, no longer Lists/Observation/Zeta (#684) |
 | Logic/AtOne/Relabelling | Lists/AtOne/Relabelling | [L] | core | imports Ground/Relabel |
 | Logic/AtOne/Scalars | Lists/AtOne/Scalars | [L] | core |  |
 | Logic/AtOne/Series | Lists/AtOne/Series | [L] | core | a third Lean type for the programme (theory map I17) |
@@ -427,7 +430,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Expectation | Lists/ConfigurationAlgebra/Expectation | [L] | core |  |
 | Matching | Lists/ConfigurationAlgebra/Matching | [L] | core |  |
 | Operator | Lists/ConfigurationAlgebra/Operator | [L] | core |  |
-| Series | Lists/ConfigurationAlgebra/Series | [L] | core | first half (seriesExp, seriesLog over any Q-algebra) is setting-free and is what Systems/MultiplicityOperators imports; split it |
+| Series | Lists/ConfigurationAlgebra/Series | [L] | core | its setting-free first half (seriesExp, seriesLog) went to Algebra/PowerSeries (#684) |
 | Staging | Lists/ConfigurationAlgebra/Staging | [L] | core |  |
 | Unifier | Lists/ConfigurationAlgebra/Unifier | [L] | core | tidy unifiers (III Fact, Lean twice: I16/I17 duplicates) |
 
@@ -470,12 +473,13 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | SymmetricHiding/Isomorphisms | Lists/Execution/Symmetric/Isomorphisms | [L] | core |  |
 | SymmetricHiding/Selection | Lists/Execution/Symmetric/Selection | [L] | core | imported by nothing |
 
-### Lists/Execution/Weighted (4)
+### Lists/Execution/Weighted (5)
 
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
 | WeightedHiding/Adequacy | Lists/Execution/Weighted/Adequacy | [L] | core |  |
 | Translation/Automorphisms | Lists/Execution/Weighted/Automorphisms | [L] | core | not a bridge: automorphisms of the core's interactions; Weighted/Frames and Weighted/Weights need it, so it cannot retire with the bridge |
+| WeightedHiding/Colourings | Lists/Execution/Weighted/Colourings | [L] | core | new in #684: coloured_fibre_sum and the sections Colourings and CoarseClasses of today's QuantitativeZeta; imported by Lists/AtOne/Presentation and Lists/Observation/Zeta |
 | WeightedHiding/Frames | Lists/Execution/Weighted/Frames | [L] | core |  |
 | WeightedHiding/Weights | Lists/Execution/Weighted/Weights | [L] | core |  |
 
@@ -503,7 +507,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | QuantitativeZeta/NormalForms | Lists/Observation/NormalForms | [L] | supporting | cited in IV s4 |
 | QuantitativeZeta/ScannerObservation | Lists/Observation/ScannerObservation | [L] | supporting | cited in IV s4; imported by nothing |
 | QuantitativeZeta/ScannerTransport | Lists/Observation/ScannerTransport | [L] | supporting | cited in IV s4; imports Lists/Execution/Weighted/Adequacy |
-| QuantitativeZeta | Lists/Observation/Zeta | [L] | supporting | 1749 lines; cited in IV s4; its Colourings and CoarseClasses sections are what Lists/AtOne/Presentation uses |
+| QuantitativeZeta | Lists/Observation/Zeta | [L] | supporting | 1204 lines; cited in IV s4; its Colourings and CoarseClasses sections went to Lists/Execution/Weighted/Colourings (#684) |
 
 ### Lists/Translation (3)
 
