@@ -102,7 +102,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
    - **Now:** "plain term" for an expression that is a term.
    - **Source:** I Def 2.1.
 5. **List.**
-   - **Role:** [L]. Its counterpart in a contraction system is an element of 𝕂[S], and the product of lists is the system's product (I Def 4.2(3)). The word for the counterpart is under test (Section 7, item 5).
+   - **Role:** [L]. Its counterpart in a contraction system is an element of 𝕂[S], and the product of lists is the system's product (I Def 4.2(3)). The test of Section 7, item 5 proposes "configuration" as the word for the counterpart.
    - **Definition:** expressions at the positions of a finite set; [e_1, …, e_n] has the positions 1, …, n.
    - The **product** K·L puts two lists side by side, with their variables renamed apart.
    - **Now:** "juxtaposition", and the product of configurations.
@@ -889,7 +889,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
    - Two definitions compare obligations themselves:
      - equivalence of programmes asks for equal obligations (I Def 3.19). It is used in I Thm 4.23 and I Cors 4.25 and 4.29, and it asks more than any execution or context reads;
      - the relations of I Def 4.30(2) compare obligations after inert expressions are removed. They are sufficient conditions for the contextual equivalences of I Def 4.30(1) (I Prop 4.31(2)), which are defined by observations.
-   - Comparing requirements would serve in both places. This is checked by hand, in outline, for I Lemma 3.20, I Prop 4.31(1) and sums; a census of every use is still to be done.
+   - Comparing requirements would serve in both places. The census of every use (Section 7, item 3) confirms it: equal requirements suffice wherever equal obligations are used.
    - The core keeps obligations for programmes, as the presentation of a requirement, and a general requirement R, for Paper II's operators and Paper I's general form. Section 7 asks whether programmes should carry the requirement instead.
 5. **E_{B,R} is not idempotent outside the covering regime** (the example in entry 22).
 6. **Weights.** Execution multiplies weights and does not divide them (I Prop 3.14). The series divides by the number of symmetries (II Def 4.4), and symmetries that move no position count (I Ex 6.1).
@@ -943,21 +943,32 @@ The same answer started three pieces of work: the investigation of obligations (
    - The test and the review both support dissolving it.
    - Paper II already defines the bracket from contraction and the product, {F, G}_B := D_B(FG) − D_B(F)G − F D_B(G) (II Def 3.5). On two classes, the bracket is the contraction of their product along the pairs with one end in each (II Prop 3.6). The bracket keeps its letter.
    - "Fusion" is current usage, not an owner decision (`docs/vocabulary.md`).
-3. **Obligations or requirements** (Section 6, finding 4; under investigation). Programmes could carry their requirement in place of their obligations, in one of two ways:
-   - **Minimal:** keep obligations as a presentation, which need not be finite, and let equivalence of programmes compare requirements. One definition changes (I Def 3.19).
-   - **Full:** make the requirement the fourth part of a programme. In the list model, it is a set of ground literals that contains the ground instances of every literal label. Paper I's Defs 3.4, 3.6, 3.19, 3.23 and 4.30 would change, and so would the Lean library.
-
-   I recommend a short investigation first: a census of the uses of equivalence and of obligations in Paper I and in Lean, with each statement that would change.
+3. **Obligations or requirements** (Section 6, finding 4; investigated, the recommendation awaits the owner). A census of every use in Papers I to III and in the Lean library (record on #681, 2026-12-16) found:
+   - **No result needs a requirement closed under generalisation.**
+     - Papers II and III, and the Lean library, need only a set of literals closed under renaming. Paper II already defines requirement sets that way (II Def 2.10).
+     - Paper I needs ground requirements in exactly two results: I Thm 7.15 (stubs) and I Prop A.24 (the gadget). The gadget fails beyond ground requirements, for every plain gadget.
+   - **The invariant is used only as Req(labels) ⊆ R,** and equal requirements suffice wherever equal obligations are used.
+   - **The requirements allowed for contexts change no contextual equivalence,** since I Def 4.30(1) compares labelled residuals and a context's extra requirement acts only as a filter on them.
+   - **Recommendation:** a programme carries a requirement R, a set of literals closed under renaming, with Req(labels) ⊆ R.
+     - Obligations become presentations. A requirement has one exactly when it is ground (I Thm C.6), and those are exactly the requirements that stubs encode (I Thm 7.15).
+     - The set of symbols is fixed once, with enough fresh symbols, because a requirement does not determine its extension to new symbols.
+     - This replaces the earlier "full" option, which asked for sets of ground literals: no proof needs them.
 4. **Roles** (done in Section 2). Each core word carries a role mark and, where its setting is not lists, an abstract definition.
    - Each core word could be marked with the weakest setting in which it is defined and its results hold, as the theory map places notions (Section 2 of the map). For example, contraction systems for contraction, and any model of the rules of execution for the laws of composition.
    - The review asks for this, so that the abstract words are not defined only from lists.
    - The definitions would stay in lists and substitution, the method the owner approved on 2026-12-16.
-5. **"Configuration"** (under test). It stays provisional. Two ways to do without a dedicated word are to be tested on Section 4.1 and on the restatements that use it:
-   - "an element of 𝕂[S]";
-   - "a 𝕂-structure on S", the word of the theory of species. The theory map already takes Paper II's species form as the reference for positions (its identity I28), and Paper II cites the species of Joyal and of Bergeron, Labelle and Leroux.
-   - **The classes need a word too.** Paper II's configuration algebra Λ(𝕂) has as basis the isomorphism classes [C] of the configurations (Paper II, Section 3, after Def 3.1).
-     - In core words they are the classes of structures, as entry 10 has classes of lists, and Λ(𝕂) is the algebra of these classes.
-     - "Configuration algebra", Paper II's name for Λ(𝕂), would go with the word.
+5. **"Configuration"** (tested; the proposal awaits the owner). Two ways to do without the word were tested on all 605 printed uses (record on #681, 2026-12-16):
+   - **"An element of 𝕂[S]"** works as notation but not as the word. 𝕂 occurs in neither Paper III nor Paper IV, nor in the files that hold 441 of the 605 uses. Titles, algebras and twisted configurations need a noun.
+   - **"A 𝕂-structure on S"** collides with our own words:
+     - Paper II's species structures (solvable matchings);
+     - "structural maximality";
+     - Paper I's title.
+     
+     "Labelled structure" would also invert our meaning.
+   - **Proposal:** keep "configuration" in one sense, an element of a contraction system with its positions. It is the counterpart of a list, written C ∈ 𝕂[S] where 𝕂 is in scope.
+     - Its classes span the configuration algebra Λ(𝕂), which keeps its name.
+     - A list up to variants is "the class of a list", and a clause is a clause.
+     - Machine configurations in Paper IV keep the word.
 6. **The core itself** (decided).
    - The core words, with the added words of Section 4, are the vocabulary for future writing, provisionally (the owner, 2026-12-16).
    - Renaming in the papers and in Lean follows only on the owner's word, as a separate step.
