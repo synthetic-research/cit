@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Group.PUnit
+import Mathlib.Order.CompleteLattice.Finset
 import Mathlib.CategoryTheory.Endomorphism
 import Contraction.Logic.Prog.Duality
 
@@ -23,7 +24,12 @@ composition commutes with the action, `g ∘ (f + s) = (g ∘ f) + s = (g + s) �
 (`Prog.addScalar_comp`, `Prog.comp_addScalar`), by independent parts (X3): Lemma 2.13(3).
 
 **Dimension.** `dim R = cap_R ∘ swap ∘ cup_R` (`Prog.dim`), and `dim I = 0`
-(`Prog.dim_unit_series`), the second claim of Lemma 2.13(5).
+(`Prog.dim_unit_series`), the second claim of Lemma 2.13(5). For every `R`,
+`dim R = |R| · loop` (`Prog.dim_series`), where the loop is the scalar that executing a cycle of
+two wires leaves (`Prog.loop`), whatever its sign (`Prog.cycle_eq`): by independent parts (X3)
+the dimension splits into one cycle for each port (`ExecutionRules.execute_biUnion_sum`). That
+the loop is `∞ · [ ]`, the first claim of Lemma 2.13(5), is the count of Example 2.9 (LOG-009),
+which the rules do not give.
 
 **What the rules do not give.** They hold in the one-point model, in which every series is `0`
 (`ExecutionRules.onePoint`), and there every scalar is the identity of `I`
@@ -43,6 +49,33 @@ open CategoryTheory ExecutionRules
 open scoped MonoidalCategory
 
 universe u v
+
+namespace ExecutionRules
+
+variable {Series : Type u → Type v} [∀ α, AddCommMonoid (Series α)] [ExecutionRules Series]
+variable {α : Type u}
+
+/-- **Independent parts (X3) for finitely many parts**: when no part has a literal on the set of
+another, executing the union of the sets executes each part on its own set. -/
+theorem execute_biUnion_sum {ι : Type*} (t : Finset ι) (R : ι → Set α) (σ : ι → Series α)
+    (h : ∀ i ∈ t, ∀ j ∈ t, i ≠ j → NoLiteralOn (σ i) (R j)) :
+    execute (⋃ i ∈ t, R i) (∑ i ∈ t, σ i) = ∑ i ∈ t, execute (R i) (σ i) := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => simp [execute_empty]
+  | insert a t ha ih =>
+    rw [Finset.set_biUnion_insert, Finset.sum_insert ha, Finset.sum_insert ha,
+      execute_add_execute_of_noLiteralOn, ih]
+    · exact fun i hi j hj hij =>
+        h i (Finset.mem_insert_of_mem hi) j (Finset.mem_insert_of_mem hj) hij
+    · intro x hx s hs
+      obtain ⟨j, hj, hx⟩ := Set.mem_iUnion₂.1 hx
+      exact h a (Finset.mem_insert_self a t) j (Finset.mem_insert_of_mem hj)
+        (fun e => ha (e ▸ hj)) x hx s hs
+    · exact NoLiteralOn.sum _ fun i hi => h i (Finset.mem_insert_of_mem hi) a
+        (Finset.mem_insert_self a t) (fun e => ha (e ▸ hi))
+
+end ExecutionRules
 
 namespace Prog
 
@@ -198,6 +231,77 @@ theorem dim_unit_series : (dim (unit : Prog Series)).series = 0 := by
     exact Fintype.sum_empty _
   · rw [evaluation_series]
     exact Fintype.sum_empty _
+
+/-- The cycle of two wires of the sign `s` between the two symbols of `PUnit ⊕ PUnit`. -/
+def cycle (s : Sign) : Series (PUnit.{u + 1} ⊕ PUnit.{u + 1}) :=
+  signedWire wire s (Sum.inl PUnit.unit) (Sum.inr PUnit.unit) +
+    signedWire wire s (Sum.inr PUnit.unit) (Sum.inl PUnit.unit)
+
+/-- The cycle does not depend on the sign. -/
+theorem cycle_eq (s : Sign) : (cycle s : Series _) = cycle .pos := by
+  cases s
+  · rfl
+  · show cycle Sign.pos.flip = _
+    rw [cycle, cycle, signedWire_flip, signedWire_flip, add_comm]
+
+/-- **The loop**: the scalar that executing a cycle of two wires leaves. -/
+noncomputable def loop : (unit : Prog Series) ⟶ unit where
+  series := restrict Embedding.ofIsEmpty
+    (execute Set.univ (cycle .pos : Series (PUnit.{u + 1} ⊕ PUnit.{u + 1})))
+  liesOn := fun a => isEmptyElim a
+
+theorem relabel_loop :
+    relabel Embedding.ofIsEmpty (loop : (unit : Prog Series) ⟶ unit).series =
+      execute Set.univ (cycle .pos : Series (PUnit.{u + 1} ⊕ PUnit.{u + 1})) :=
+  relabel_restrict _ fun b _ h => ((hasLiteral_execute h).1 (Set.mem_univ b)).elim
+
+/-- **`dim R = |R| · loop`**: by independent parts (X3) the dimension splits into one cycle of
+two wires for each port. -/
+theorem dim_series (R : Prog Series) :
+    (dim R).series = Fintype.card R.ports • (loop : (unit : Prog Series) ⟶ unit).series := by
+  let iR : (unit : Prog Series).ports ↪ R.ports ⊕ R.ports := Embedding.ofIsEmpty
+  let iQ : (unit : Prog Series).ports ↪ R.ports ⊕ R.ports := Embedding.ofIsEmpty
+  let iS : (tensorObj (dual R) R).ports ↪ R.ports ⊕ R.ports := Embedding.refl _
+  have hRS : ∀ a b, iR a ≠ iS b := fun a => isEmptyElim a
+  have hRQ : ∀ a b, iR a ≠ iQ b := fun a => isEmptyElim a
+  have hSQ : ∀ a b, iS a ≠ iQ b := fun _ b => isEmptyElim b
+  let k : R.ports → (PUnit.{u + 1} ⊕ PUnit.{u + 1} ↪ R.ports ⊕ R.ports) := fun a =>
+    sumElimEmbedding (Embedding.punit (Sum.inr a)) (Embedding.punit (Sum.inl a))
+      (fun _ _ h => by cases h)
+  have hk : ∀ a, (relabel (k a) (cycle (R.sign a).flip) : Series (R.ports ⊕ R.ports)) =
+      signedWire wire (R.sign a).flip (Sum.inr a) (Sum.inl a) +
+        signedWire wire (R.sign a).flip (Sum.inl a) (Sum.inr a) := fun a => by
+    rw [cycle, map_add, relabel_signedWire, relabel_signedWire]
+    rfl
+  apply relabel_injective (sumElimEmbedding iR iQ hRQ)
+  unfold dim
+  rw [comp_def, relabel_comp iR iS iQ hRS hRQ hSQ, wires_comp_series]
+  simp only [coevaluation_series, evaluation_series, map_sum, relabel_signedWire]
+  show execute (Set.range iS)
+      (∑ a, signedWire wire (R.sign a).flip (Sum.inr a) (Sum.inl a) +
+        ∑ a, signedWire wire (R.sign a).flip (Sum.inl a) (Sum.inr a)) = _
+  have hS : Set.range iS = ⋃ a ∈ (Finset.univ : Finset R.ports), Set.range (k a) := by
+    ext x
+    constructor
+    · rintro ⟨a | a, rfl⟩
+      · exact Set.mem_iUnion₂.2 ⟨a, Finset.mem_univ a, Sum.inr PUnit.unit, rfl⟩
+      · exact Set.mem_iUnion₂.2 ⟨a, Finset.mem_univ a, Sum.inl PUnit.unit, rfl⟩
+    · intro hx
+      obtain ⟨a, -, y, rfl⟩ := Set.mem_iUnion₂.1 hx
+      exact ⟨k a y, rfl⟩
+  have hterm : ∀ a, execute (Set.range (k a))
+      (relabel (k a) (cycle (R.sign a).flip) : Series (R.ports ⊕ R.ports)) =
+      relabel (sumElimEmbedding iR iQ hRQ) (loop : (unit : Prog Series) ⟶ unit).series :=
+    fun a => by
+      rw [← Set.image_univ, ← relabel_execute, cycle_eq, ← relabel_loop, relabel_relabel]
+      exact relabel_congr (fun x => isEmptyElim x) _
+  rw [← Finset.sum_add_distrib, Finset.sum_congr rfl fun a _ => (hk a).symm, hS,
+    execute_biUnion_sum, Finset.sum_congr rfl fun a _ => hterm a, Finset.sum_const,
+    Finset.card_univ, map_nsmul]
+  intro i _ j _ hij
+  refine noLiteralOn_relabel fun y _ _ hy => ?_
+  obtain ⟨z, hz⟩ := hy
+  rcases y with ⟨⟨⟩⟩ | ⟨⟨⟩⟩ <;> rcases z with ⟨⟨⟩⟩ | ⟨⟨⟩⟩ <;> cases hz <;> exact hij rfl
 
 end Prog
 
