@@ -102,7 +102,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
    - **Now:** "plain term" for an expression that is a term.
    - **Source:** I Def 2.1.
 5. **List.**
-   - **Role:** [L]. Its counterpart in a contraction system is an element of 𝕂[S], and the product of lists is the system's product (I Def 4.2(3)). The test of Section 7, item 5 proposes "configuration" as the word for the counterpart.
+   - **Role:** [L]. Its counterpart in a contraction system is an element of 𝕂[S], and the product of lists is the system's product (I Def 4.2(3)). Section 7, item 5 keeps "configuration" as the word for the counterpart (adopted provisionally, 2026-12-16).
    - **Definition:** expressions at the positions of a finite set; [e_1, …, e_n] has the positions 1, …, n.
    - The **product** K·L puts two lists side by side, with their variables renamed apart.
    - **Now:** "juxtaposition", and the product of configurations.
@@ -195,7 +195,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - The clauses of a series are defined in entry 21.
     - **Source:** I Defs 2.9 and 3.4; II Def 4.4; III Def 2.2.
 14. **Programme.**
-    - **Role:** [C] for the first three parts; the obligations belong to [L]. **Abstract definition** (I Section 4.1): a groupoid with finite hom-sets, a functor to the groupoid of the system, and weights and degrees equal on isomorphic objects. The abstract execution takes its required labels from a selection, not from the programme (I Def 4.7). Whether programmes should carry a requirement in place of obligations is under investigation (Section 7, item 3).
+    - **Role:** [C] for the first three parts; the obligations belong to [L]. **Abstract definition** (I Section 4.1): a groupoid with finite hom-sets, a functor to the groupoid of the system, and weights and degrees equal on isomorphic objects. The abstract execution takes its required labels from a selection, not from the programme (I Def 4.7). Programmes carry a requirement in place of obligations, which become presentations (Section 7, item 3; adopted provisionally, 2026-12-16).
     - **Definition:** a programme X has four parts:
       - clauses, forming a groupoid with finitely many isomorphisms between any two clauses;
       - a functor p to the groupoid of labelled lists. Each clause x has a labelled list p(x), and each isomorphism of clauses acts on positions through p.
@@ -921,6 +921,13 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 
 The same answer started three pieces of work: the investigation of obligations (item 3), roles (item 4) and the test of "configuration" (item 5). Renaming in the papers and in the Lean library needs a separate word from the owner. The reasons for the decided names are kept below as they were proposed.
 
+**Decided by the owner later on 2026-12-16,** provisionally, for future writing:
+- a programme carries its requirement R directly, with Req(labels) ⊆ R. Obligations are presentations of the requirements determined by their ground instances (item 3);
+- the set of symbols is fixed once, and every result that takes a fresh symbol states that enough exist (item 3);
+- "configuration" only for an element of a contraction system with its positions, C ∈ 𝕂[S]. It is kept apart from its class, from a list and from a clause (item 5).
+
+The same reply asked for a check: does dropping the enlargement of the set of symbols narrow any theorem? A requirement has no *unique* extension to new symbols, but an extension may still exist. The check is under way.
+
 1. **"Flow"** (decided).
    - The four questions justify a word for Paper IV's notion. They do not justify the word "flow" (the review's point, which I accept).
    - Paper II's contraction flow is a flow in the standard sense (II Thm 4.12(1)). As syntax, Paper IV's flows are binary Horn clauses, and they are not exactly the flows of the literature (Section 4.2).
@@ -943,7 +950,7 @@ The same answer started three pieces of work: the investigation of obligations (
    - The test and the review both support dissolving it.
    - Paper II already defines the bracket from contraction and the product, {F, G}_B := D_B(FG) − D_B(F)G − F D_B(G) (II Def 3.5). On two classes, the bracket is the contraction of their product along the pairs with one end in each (II Prop 3.6). The bracket keeps its letter.
    - "Fusion" is current usage, not an owner decision (`docs/vocabulary.md`).
-3. **Obligations or requirements** (Section 6, finding 4; investigated, the recommendation awaits the owner). A census of every use in Papers I to III and in the Lean library (record on #681, 2026-12-16) found:
+3. **Obligations or requirements** (Section 6, finding 4; investigated, and adopted provisionally by the owner on 2026-12-16). A census of every use in Papers I to III and in the Lean library (record on #681, 2026-12-16) found:
    - **No result needs a requirement closed under generalisation.**
      - Papers II and III, and the Lean library, need only a set of literals closed under renaming. Paper II already defines requirement sets that way (II Def 2.10).
      - Paper I needs ground requirements in exactly two results: I Thm 7.15 (stubs) and I Prop A.24 (the gadget). The gadget fails beyond ground requirements, for every plain gadget.
@@ -951,13 +958,18 @@ The same answer started three pieces of work: the investigation of obligations (
    - **The requirements allowed for contexts change no contextual equivalence,** since I Def 4.30(1) compares labelled residuals and a context's extra requirement acts only as a filter on them.
    - **Recommendation:** a programme carries a requirement R, a set of literals closed under renaming, with Req(labels) ⊆ R.
      - Obligations become presentations. A requirement has one exactly when it is ground (I Thm C.6), and those are exactly the requirements that stubs encode (I Thm 7.15).
-     - The set of symbols is fixed once, with enough fresh symbols, because a requirement does not determine its extension to new symbols.
+     - The set of symbols is fixed once, because a requirement does not determine its extension to new symbols.
      - This replaces the earlier "full" option, which asked for sets of ground literals: no proof needs them.
+   - **Fresh symbols (correction on #681, after an external review).** Fixing the set of symbols once does not give a symbol fresh for every programme.
+     - A requirement may have literals on every symbol: completeness on all symbols requires every literal.
+     - Paper I's Section 2 keeps its presupposition that enough fresh symbols exist. The symbols a programme uses now include the literals of its requirement.
+     - Its fallback, enlarging the set of symbols, is dropped.
+     - Each result that takes a fresh symbol assumes that enough exist. For example, the stub symbol g of I Thm 7.15 must be fresh for X and for S.
 4. **Roles** (done in Section 2). Each core word carries a role mark and, where its setting is not lists, an abstract definition.
    - Each core word could be marked with the weakest setting in which it is defined and its results hold, as the theory map places notions (Section 2 of the map). For example, contraction systems for contraction, and any model of the rules of execution for the laws of composition.
    - The review asks for this, so that the abstract words are not defined only from lists.
    - The definitions would stay in lists and substitution, the method the owner approved on 2026-12-16.
-5. **"Configuration"** (tested; the proposal awaits the owner). Two ways to do without the word were tested on all 605 printed uses (record on #681, 2026-12-16):
+5. **"Configuration"** (tested, and adopted provisionally by the owner on 2026-12-16). Two ways to do without the word were tested on all 605 printed uses (record on #681, 2026-12-16):
    - **"An element of 𝕂[S]"** works as notation but not as the word. 𝕂 occurs in neither Paper III nor Paper IV, nor in the files that hold 441 of the 605 uses. Titles, algebras and twisted configurations need a noun.
    - **"A 𝕂-structure on S"** collides with our own words:
      - Paper II's species structures (solvable matchings);
@@ -965,7 +977,7 @@ The same answer started three pieces of work: the investigation of obligations (
      - Paper I's title.
      
      "Labelled structure" would also invert our meaning.
-   - **Proposal:** keep "configuration" in one sense, an element of a contraction system with its positions. It is the counterpart of a list, written C ∈ 𝕂[S] where 𝕂 is in scope.
+   - **Adopted:** keep "configuration" in one sense, an element of a contraction system with its positions. It is the counterpart of a list, written C ∈ 𝕂[S] where 𝕂 is in scope.
      - Its classes span the configuration algebra Λ(𝕂), which keeps its name.
      - A list up to variants is "the class of a list", and a clause is a clause.
      - Machine configurations in Paper IV keep the word.
