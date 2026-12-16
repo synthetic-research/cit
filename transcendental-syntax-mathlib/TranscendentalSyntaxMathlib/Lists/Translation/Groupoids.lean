@@ -51,7 +51,8 @@ instance of its own, which would be a second route to its category structure.
   composites (`Interaction.isoEquivToSequence_refl`, `Interaction.isoEquivToSequence_trans`).
   With the unit `Interaction.sequenceUnitIso` and the counit `Interaction.sequenceCounitIso`,
   built from `Interaction.isoOfSequence`, the two functors form an equivalence
-  (`Interaction.sequenceEquivalence`), and `Interaction.ofSequenceFunctor` is an equivalence
+  (`Interaction.sequenceEquivalence`; Mathlib's `Equivalence.mk` keeps the counit and adjusts the
+  unit so that the triangle laws hold), and `Interaction.ofSequenceFunctor` is an equivalence
   (`Functor.IsEquivalence`).
 * **Automorphism groups** are isomorphic as groups: `Interaction.autMulEquiv h` from
   `InstanceIso δ δ` to the automorphisms of `ofSequence δ h`, and
@@ -512,6 +513,10 @@ theorem sequenceEquivalence_functor : (sequenceEquivalence P A).functor = ofSequ
   rfl
 
 theorem sequenceEquivalence_inverse : (sequenceEquivalence P A).inverse = toSequenceFunctor P A :=
+  rfl
+
+theorem sequenceEquivalence_counitIso :
+    (sequenceEquivalence P A).counitIso = sequenceCounitIso P A :=
   rfl
 
 /-! ### The quantities -/
