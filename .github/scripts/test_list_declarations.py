@@ -23,7 +23,8 @@ sys.path.insert(0, str(HERE))
 from compare_declarations import main as compare  # noqa: E402
 
 # A module that moves keeps its private declaration, its local notation, whose parser spells its
-# own private name, and its matcher.
+# own private name, and its matchers. `simp` rewrites the discriminant of the match in `unwrap`, so
+# Lean makes congruence equations for its matcher.
 MOVES = """namespace Fixture.Moves
 private def secret : Nat := 2
 local notation "Γ" => secret
@@ -31,6 +32,12 @@ def usesNotation : Nat := Γ + 1
 def byCases : Nat → Nat
   | 0 => 1
   | _ + 1 => 2
+def unwrap (o : Option Nat) : Nat :=
+  match o.map id with
+  | some n => n
+  | none => 0
+theorem unwrap_some (n : Nat) : unwrap (some n) = n := by
+  simp [unwrap]
 end Fixture.Moves
 """
 
@@ -78,7 +85,8 @@ EXPECTED = [
 
 def build_and_list(root, modules):
     """Write the library `Fixture` with `modules` in a Lake package at `root`, build it and list
-    its declarations. Returns the path of the list."""
+    its declarations, and the names left out in `excluded.tsv` beside the list. Returns the path of
+    the list."""
     root.mkdir()
     (root / "lakefile.toml").write_text(
         'name = "fixture"\ndefaultTargets = ["Fixture"]\n\n[[lean_lib]]\nname = "Fixture"\n',
@@ -94,7 +102,7 @@ def build_and_list(root, modules):
     output = root / "declarations.tsv"
     subprocess.run(
         ["lake", "env", "lean", "--run", str(HERE / "ListDeclarations.lean"),
-         "--library", "Fixture", "--output", str(output)],
+         "--library", "Fixture", "--output", str(output), "--excluded", str(root / "excluded.tsv")],
         cwd=root, check=True, capture_output=True, text=True)
     return output
 
@@ -131,6 +139,13 @@ class ListDeclarationsTest(unittest.TestCase):
         text = self.before.read_text(encoding="utf-8")
         line = next(l for l in text.splitlines() if l.startswith("Fixture.Binders.pick\tvalue"))
         self.assertIn("(λ()x@0:`Nat. (λ()x@1:`Nat. x@0))", line)
+
+    def test_congruence_equations_of_matchers_are_left_out(self):
+        # The congruence equations of the matcher of `unwrap` are generated theorems, so they are
+        # left out of the list, like equation lemmas.
+        excluded = (self.before.parent / "excluded.tsv").read_text(encoding="utf-8")
+        self.assertIn("Fixture.Moves.unwrap.match_1.congr_eq_1\tgenerated theorem", excluded)
+        self.assertNotIn(".congr_eq_", self.before.read_text(encoding="utf-8"))
 
     def test_private_uses_carry_their_content(self):
         text = self.before.read_text(encoding="utf-8")

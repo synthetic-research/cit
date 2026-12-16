@@ -44,7 +44,8 @@ versions agree when their statements and defining values agree up to the irrelev
 - recursors, and the constructions derived from an inductive type (`casesOn`, `recOn`,
   `brecOn`, `below`, `noConfusion` and others);
 - theorems with generated names: proofs that Lean abstracts (`proof_1`), equation lemmas
-  (`eq_1`) and theorems made by tactics;
+  (`eq_1`), the congruence equations that Lean makes for a matcher (`match_1.congr_eq_1`) and
+  theorems made by tactics;
 - the generated definitions above, which are compared where they are used;
 - declarations with no position in the source whose last name part is one that Lean generates,
   such as `injEq`, `sizeOf_spec`, `eq_def`, `induct` or `splitter`. Lean makes some of these
@@ -137,6 +138,14 @@ def binderMark : BinderInfo → String
 
 /-- The placeholder for a proof. -/
 def proofMark : String := "⟨proof⟩"
+
+/-- A congruence equation that Lean makes for a matcher: `f.match_1.congr_eq_1`, where
+`f.match_1` is a matcher. -/
+def isMatcherCongrEq (env : Environment) : Name → Bool
+  | .str m s =>
+    let digits := s.toList.drop "congr_eq_".length
+    s.startsWith "congr_eq_" && !digits.isEmpty && digits.all Char.isDigit && isMatcherCore env m
+  | _ => false
 
 /-- A generated definition: a matcher, or a definition with a name part starting with `_`. -/
 def isGenerated (env : Environment) (c : Name) (ci : ConstantInfo) : Bool :=
@@ -258,7 +267,8 @@ def leftOut (env : Environment) (c : Name) (ci : ConstantInfo) : MetaM (Option S
   if ci matches .recInfo _ then return some "recursor"
   if isAuxRecursor env c || isNoConfusion env c then return some "derived from an inductive type"
   if ci matches .thmInfo _ then
-    if u.isInternal || u.isInternalDetail then return some "generated theorem"
+    if u.isInternal || u.isInternalDetail || isMatcherCongrEq env c then
+      return some "generated theorem"
   if isGenerated env c ci then return some "generated definition, compared where it is used"
   if let .str _ s := u then
     if generatedParts.contains s && (← findDeclarationRangesCore? c).isNone then
