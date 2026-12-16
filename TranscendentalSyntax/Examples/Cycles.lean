@@ -1,4 +1,3 @@
-import TranscendentalSyntax.Examples.Classes
 import TranscendentalSyntax.Execution.Covers
 
 /-!

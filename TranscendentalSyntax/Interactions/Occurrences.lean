@@ -13,6 +13,8 @@ Facts about the occurrences of an interaction that later modules use:
 * counting the occurrences whose item has a property is counting, instance by instance, the
   items of the clauses with that property (`countP_occurrences`);
 * when no occurrence is in two links, the link at an occurrence is unique (`link_eq_of_mem`);
+* an end of a link is linked to some occurrence (`exists_linked_of_mem_endpoints`), and to only
+  one when no occurrence is in two links (`Linked.eq_of_linked`);
 * the links of an admissible interaction name existing instances
   (`Admissible.inst_lt_of_mem_endpoints`).
 
@@ -236,6 +238,26 @@ theorem countP_occurrences (g : Item Symbol → Bool) :
   rfl
 
 end Occurrences
+
+/-! ## Links at an occurrence -/
+
+/-- **An end of a link is linked to some occurrence.** -/
+theorem exists_linked_of_mem_endpoints {δ : Interaction ι} {o : Occurrence}
+    (h : o ∈ δ.endpoints) : ∃ o', δ.Linked o o' := by
+  obtain ⟨l, hl, rfl | rfl⟩ := mem_endpoints.1 h
+  · exact ⟨l.2, Or.inl hl⟩
+  · exact ⟨l.1, Or.inr hl⟩
+
+/-- **With disjoint links, an occurrence is linked to at most one occurrence.** -/
+theorem Linked.eq_of_linked {δ : Interaction ι} (hnd : δ.endpoints.Nodup) {o o₁ o₂ : Occurrence}
+    (h₁ : δ.Linked o o₁) (h₂ : δ.Linked o o₂) : o₁ = o₂ := by
+  rcases h₁ with h₁ | h₁ <;> rcases h₂ with h₂ | h₂
+  · exact (Prod.mk.inj (link_eq_of_mem hnd h₁ h₂ (Or.inl rfl) (Or.inl rfl))).2
+  · obtain ⟨e₁, e₂⟩ := Prod.mk.inj (link_eq_of_mem hnd h₁ h₂ (Or.inl rfl) (Or.inr rfl))
+    exact e₂.trans e₁
+  · obtain ⟨e₁, e₂⟩ := Prod.mk.inj (link_eq_of_mem hnd h₁ h₂ (Or.inr rfl) (Or.inl rfl))
+    exact e₁.trans e₂
+  · exact (Prod.mk.inj (link_eq_of_mem hnd h₁ h₂ (Or.inr rfl) (Or.inr rfl))).1
 
 end Interaction
 

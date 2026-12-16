@@ -72,6 +72,13 @@ def Occurrence.relabel (f : Nat → Nat) (o : Occurrence) : Occurrence :=
 @[simp] theorem Occurrence.relabel_pos (f : Nat → Nat) (o : Occurrence) :
     (o.relabel f).pos = o.pos := rfl
 
+theorem Occurrence.eq_mk {o : Occurrence} {n p : Nat} (h₁ : o.inst = n) (h₂ : o.pos = p) :
+    o = ⟨n, p⟩ := by
+  cases o
+  cases h₁
+  cases h₂
+  rfl
+
 /-- A link joins two occurrences. -/
 abbrev Link := Occurrence × Occurrence
 
