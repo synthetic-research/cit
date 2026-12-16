@@ -58,10 +58,11 @@ Run from the repository root after `lake build`:
 
     lake env lean --run .github/scripts/ListDeclarations.lean --output core.tsv
 
-and, for the package `transcendental-syntax-mathlib/` (library `Contraction`), from its directory after its build:
+and, for the package `transcendental-syntax-mathlib/` (library `TranscendentalSyntaxMathlib`),
+from its directory after its build:
 
-    lake env lean --run ../.github/scripts/ListDeclarations.lean --library TranscendentalSyntaxMathlib \
-      --output contraction.tsv
+    lake env lean --run ../.github/scripts/ListDeclarations.lean \
+      --library TranscendentalSyntaxMathlib --output package.tsv
 
 Each declaration is a record of lines, each a name, a field and its value, separated by tabs.
 A record starts with its `kind` line; its other lines follow, sorted, and the records are sorted.
