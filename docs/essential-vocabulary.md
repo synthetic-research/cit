@@ -1,6 +1,6 @@
 # Essential vocabulary
 
-**Status: a proposal for the owner, 2026-12-16. Nothing in the papers or in the Lean library has been renamed.**
+**Status: a proposal for the owner, 2026-12-16, revised the same day after an external review (Section 8). Nothing in the papers or in the Lean library has been renamed.**
 
 **What this note does.** On 2026-12-16 the owner said "go" to the following method:
 - a core of about thirty words, each defined from lists and substitution;
@@ -32,12 +32,13 @@
 3. **Combination.** Would saying it with core words be unnatural in the statements that use it?
 4. **Recognition.** Would a mathematician recognise the name, or learn it at once?
 
-How often a word is used is no reason to name it.
+How often a word is used is no reason to name it. Thirty is not a target either: the core has as many words as the four questions keep.
 
 **Which words.**
 - **Plain mathematical words first,** in their standard senses: predicate, isomorphism, bijection, class, operator, sum, product, matching (a set of disjoint pairs, as in graph theory).
 - **A word of our own** only where plain words fail.
 - **When our word collides with an older one,** from the thesis, the first paper or the literature, ours wins (the owner's rule of 2026-12-11). The older word is given once, where the notion is introduced.
+- **Established vocabulary** is used where the identity with the established notion holds exactly (the theory map's principle 5).
 - **Lists, not sets,** at the foundations (the owner's preference of 2026-12-09).
 
 **One sense per word.** Each word that the core defines has one sense. Standard words keep their standard senses. A qualifier is fine where it helps, as in "pair of positions" or "the contraction of an interaction".
@@ -127,14 +128,26 @@ Each entry gives three things:
 10. **Class of a list.**
     - **Definition:** [K], the list K up to variants, labelled or not.
     - Classes multiply by [K][L] = [K·L], with the unit [ ], the class of the empty list.
-    - **Now:** "configuration". Paper I's Section 4 also uses "configuration" for the objects of a contraction system (Section 4.1).
+    - **Three levels stay distinct:**
+      - a list keeps its positions;
+      - its class forgets them;
+      - a programme keeps more than the classes of its lists: each clause has its own group (entry 14), so two programmes with the same classes may differ.
+    - **Now:** "configuration", in the sense of a labelled list up to variants (I Def 3.3). Papers I and II also use "configuration" for the objects of a contraction system, which have fixed positions (Section 4.1). This note keeps the word only in that second sense.
     - **Source:** I Section 2.1, Def 3.3; II Defs 2.1 and 2.2.
 
 ### 2.2 Contraction
 
 11. **Pair of positions, matching.**
-    - **Definition:** two positions of a list that hold literals with one symbol and opposite signs. For labelled lists, the labels are read.
+    - **Definition:** two positions of a list that may be linked. The condition depends on the list:
+      - **without labels,** the two positions hold literals with one symbol and opposite signs;
+      - **with labels,** their labels are partners (entry 8). Their values then have one symbol and opposite signs, since each value is an instance of its label.
+
+      A pair is **on B** when its symbol lies in B.
     - A **matching** is a set of disjoint pairs of positions.
+    - **Three conditions stay distinct:**
+      - partners: a condition on two labels, which asks for a common instance;
+      - a pair of positions: the condition above, read on the values when there are no labels and on the labels when there are;
+      - solvable: a condition on a whole matching, whose equations must have one unifier together (entry 12). Each pair of a matching may be solvable alone while the matching is not.
     - **Source:** I Def 2.7; II Def 2.3.
 12. **Contraction.**
     - **Definition:** let N be a matching of a list K, and suppose the equations t ≐ u of its pairs, f^s(t) against f^{s̄}(u), are solvable, with a principal unifier θ.
@@ -161,12 +174,14 @@ Each entry gives three things:
       - clauses, forming a groupoid with finitely many isomorphisms between any two clauses;
       - a functor p to the groupoid of labelled lists. Each clause x has a labelled list p(x), and each isomorphism of clauses acts on positions through p.
       - weights and degrees, equal on isomorphic clauses;
-      - **obligations**, a set of expressions up to renaming that contains every label.
+      - **obligations**, a set of expressions up to renaming that contains every label. Only the requirement they give is read (entry 15).
 
       The action on positions need not be faithful. An isomorphism may move no position, and it still counts (I Ex 6.1; II Rem 4.9).
     - Every programme is equivalent to a **presentation with one clause per class**:
       - one clause for each class;
-      - a finite group acting on that clause's positions.
+      - a finite group, with a homomorphism to the automorphism group of that clause's labelled list.
+
+      The group itself is kept, not only its image. The homomorphism need not be injective (I Def 3.5, Ex 6.1), and it need not be onto: a plain programme has trivial groups even where its lists have symmetries.
     - **Plain programme:** a family of lists, read as a programme in which:
       - each list is labelled by itself;
       - the only isomorphisms are identities;
@@ -178,8 +193,11 @@ Each entry gives three things:
 15. **Requirement.**
     - **Definition:** a requirement R is a set of labels: literals up to renaming, or, in a contraction system, any set of labels. A position is **required on A relative to R** when its label lies in R and is on A.
     - Obligations O give the requirement Req(O): the literals with a partner among the literals of O. "Relative to O" means relative to Req(O).
+    - **Only the requirement is read.**
+      - Two sets of obligations act alike in every context exactly when they give the same requirement (I Prop 3.22).
+      - In the list model the requirement is determined by the ground instances of the literals of O, symbol by symbol and sign by sign (I Thm C.6). So obligations present a set of ground literals, and every set of ground literals arises, as the obligations made of its own elements.
     - **Under completeness,** every literal f^s(x) is an obligation, so every literal is required.
-    - **Source:** I Defs 3.2 and 3.9; II Def 2.10.
+    - **Source:** I Defs 3.2 and 3.9, Prop 3.22, Thm C.6; II Def 2.10.
 16. **Interaction.**
     - **Definition:** an interaction over a programme X has two parts:
       - finitely many **copies** of clauses of X, at least one, each with its variables renamed apart;
@@ -312,10 +330,12 @@ Each entry gives three things:
     - Two conditions on a type:
       - **closed sides:** U and X are closed;
       - **determined by each side:** U is the polar of X, and X the polar of U.
-    - A **map of types** (R, U, X) → (S, V, Y) is a map f : R → S with two properties:
+    - A **map of types** (Ψ, U, X) → (Ψ′, V, Y) is a map f : Ψ → Ψ′ with two properties:
       - it sends points satisfying U to points satisfying V;
       - its composites with tests satisfying Y satisfy X.
-    - The **dual** of (R, U, X) is (R*, X, U).
+
+      Between interfaces, f is a map R → S. Between pairs, a map (R, φ) → (S, ψ) is a map f : R → S with ψ ∘ f = f = f ∘ φ: it respects the idempotents, not only the two predicates (III Section 7, Lemma 7.3(2)).
+    - The **dual** of (R, U, X) is (R*, X, U), and the dual of a pair is (R, φ)* := (R*, φ) (III Lemma 7.3(1)).
     - **Now:** "compatible type" for a type; "interval type" for a type with closed sides; "tight type" for a type determined by each side. The pairs (R, φ) are the objects of the Karoubi envelope of Prog.
     - **Source:** III Def 4.1, Lemma 7.3.
 30. **Tensors, pars and units.**
@@ -700,8 +720,8 @@ Each added word answers the four questions of Section 1.
 ### 4.1 Contraction system
 
 - **Definition** (I Def 4.2; II Def 3.1):
-  - **Labels.** A set of labels, with a symmetric partner relation, and a symbol for each label that has a partner, the same for partners.
-  - **Configurations.** For each finite set S of positions, configurations on S, each giving every position a label, with reindexing along bijections of positions.
+  - **Labels.** A set of labels, with a symmetric partner relation, and a symbol for each label that has a partner, the same for partners. The labels may be elements of any set; they need not be expressions. Papers I and II call them types (I Def 4.2; II Def 3.1). In the list instance they are the expressions up to renaming (I Lemma 4.5).
+  - **Configurations.** For each finite set S of positions, configurations on S, each giving every position a label, with reindexing along bijections of positions. In the list instance a configuration on S is a labelled list with the positions S, up to the variants that fix every position (I Lemma 4.5).
   - **Product.** A product of configurations on the disjoint union of their positions, with the empty configuration as unit.
   - **Contraction.** For each matching N, a set of disjoint pairs of positions with partner labels, the contraction C/N on the other positions, which may be undefined. In a **linear** system it is a finite linear combination of configurations.
 - **Axioms** (I Section 4.1):
@@ -738,23 +758,25 @@ Each added word answers the four questions of Section 1.
     - Flows compose by contraction along chains (IV Prop 2.8, IV Thm 3.1).
     - The number of variables of balanced flows is the resource of Paper IV: Sections 2 and 3, and the complexity tables of Section 6.
   - **Combination: yes.** 11 of Paper IV's 12 restatements use "flow", often several times. Spelling it out adds about ten words each time, and "balanced" about twenty.
-  - **Recognition: yes.** Girard's flows, and the flows of Aubert, Bagnol, Pistone and Seiller.
-- **Collision.** Paper II uses "flow" for the evolution that adds one link at a time (II Section 4). Section 7 asks the owner about it.
+  - **Recognition: yes, under another name.** A flow [c⁻(t), d⁺(t′)] is exactly the binary Horn clause d(t′) ← c(t) of logic programming, with unary predicates. IV Section 9 compares its rules with single binary Horn clauses.
+- **The flows of the literature are not IV's.** Aubert, Bagnol, Pistone and Seiller, whom Paper IV cites, define them differently ("Logic Programming and Logarithmic Space", arXiv 1406.2110v1, Defs 2 and 12):
+  - their flow t ↼ u must have Var(t) ⊆ Var(u), while IV asks nothing of a flow's variables, so that [a⁻(x), b⁺(y)] is a flow of IV and not one of theirs;
+  - their balance asks only that all occurrences of each variable have one height, while IV's asks each variable to occur once on each side.
+- **Collision.** Paper II's contraction flow (II Thm 4.12) is a flow in the standard sense of a one-parameter family: Flow_0 is the identity, and Flow_τ Flow_τ′ = Flow_{τ+τ′}.
+- **The name.** The four questions justify a word, not the word "flow". Section 7 proposes the adjective "binary".
 
-### 4.3 Packing
+### 4.3 Packing, a local word
 
 - **Definition** (III Def 7.9):
   - **Code.** A list of terms is coded by a term, with lst() := nil and lst(t_1, …, t_m) := (t_1, lst(t_2, …, t_m)). The **code** c_n(t) of terms t_ij, for a size list n = (n_1, …, n_k), is the list of the lists of the t_ij, coded so.
   - **Packing a clause.** Let E be a clause with n_i literals on a_i, for the symbols a_1, …, a_k of R. Its **packing** pk_R(E) replaces those literals by the one literal b⁺(c_n(tξ)), averaged over the permutations ξ of the literals on each a_i.
   - **Packing a map.** A map is packed clause by clause.
   - **Decoder.** dec(R) is the sum over size lists n of [b⁻(c_n(y)), a_i^{±}(y_ij)].
-- **The four questions:**
-  - **Independence: yes.** It is built from codes and averaging, not from the core's operations.
-  - **Explanation: yes.**
-    - The comonad behind the exponential is built from packing (III Thm 7.11).
-    - The points of !A are exactly the packings of the points of A (III Thm 7.21).
-  - **Combination:** the packing of a point u is !u ∘ 0, so statements could avoid the word once ! is defined; but ! cannot be defined without it.
-  - **Recognition:** plain English, learned at once.
+- **Local, not added.** Packing serves one construction, the exponential of Paper III's Section 7:
+  - the comonad behind the exponential is built from packing (III Thm 7.11);
+  - the points of !A are exactly the packings of the points of A (III Thm 7.21).
+
+  No other paper uses it. It is defined where that construction is, like the words listed at the end of Section 5, and it stays out of the core (Section 8).
 
 ### 4.4 Proper instance
 
@@ -774,9 +796,9 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | instance (in an interaction) | copy | I Def 2.10 |
 | complementary | partners | I Def 2.5 |
 | type (of a position) | label | I Def 4.2, Lemma 4.5 |
-| configuration | class of a list | I Def 3.3; II Def 2.2 |
+| configuration, for a labelled list up to variants | class of a list | I Def 3.3; II Def 2.2 |
 | juxtaposition | product of lists | I Section 2.1 |
-| fusion | contraction across a product | II Prop 3.6 |
+| fusion, fusion bracket | contraction across a product; the bracket {F, G}_B := D_B(FG) − D_B(F)G − F D_B(G), kept as a letter | II Def 3.5, Prop 3.6 |
 | principal product | contraction of a chain of flows | IV Def 2.4 |
 | admissible on A | on A | I Def 2.10 |
 | free of A | no obligation is a literal on A | I Def 3.6 |
@@ -803,7 +825,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 **Defined in place, not added.** These are written out where a result needs them:
 - Paper I: expansion, collapse, shape, Pol_{m,O}, pattern, derivation, masked, locally finite, character, labels forgotten;
 - Paper II: val(Γ);
-- Paper III: lift;
+- Paper III: lift, packing (Section 4.3);
 - Paper IV: N(u), N_q(u).
 
 ## 6. What the test found
@@ -811,12 +833,16 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 **About the theory.**
 1. **The residual is the contraction.** I Section 2.4 proves it for plain programmes, and a contraction system defines it so (I Def 4.10). "Residual" can go.
 2. **Types are labels.** In Paper I's model the types of a contraction system are the labels up to renaming (I Lemma 4.5). For Paper II's lists without labels, they are the signed symbols f^s (II Prop 3.11).
-3. **The representation invariant puts programmes in the full regime.** When every label lies in O, the full regime holds for every B and Req(O) (II Lemma 5.3). This is why Paper I's staging of programmes needs no condition, while staging of series with a fixed requirement needs the covering condition (II Cor 5.14).
-4. **Obligations matter beyond Req(O) in two places.**
-   - Equivalence of programmes asks for equal obligations (I Def 3.19). This is used in I Thm 4.23 and I Cors 4.25 and 4.29.
-   - Contextual equivalence compares obligations after inert expressions are removed (I Def 4.30).
-
-   Every other use reads O only through Req(O). So the core keeps obligations, for programmes, and also a general requirement R, for Paper II's operators and Paper I's general form.
+3. **The representation invariant puts programmes in the full regime.** When every label lies in O, the full regime holds for every B and Req(O) (II Lemma 5.3).
+   - This is why staging one programme, (X_A)_B ≃ X_{A∪B}, needs no condition on A and B (I Thm 4.32(iii)), while staging a series with a fixed requirement needs the covering condition (II Cor 5.14).
+   - A programme W added between the stages still needs a condition: no obligation of W may be a literal on A (entry 23; I Thm 4.23).
+4. **Obligations are read only through their requirement.**
+   - Two sets of obligations act alike in every context exactly when they give the same requirement (I Prop 3.22). The requirement is determined by the ground instances of the literals of O (I Thm C.6).
+   - Two definitions compare obligations themselves:
+     - equivalence of programmes asks for equal obligations (I Def 3.19). It is used in I Thm 4.23 and I Cors 4.25 and 4.29, and it asks more than any execution or context reads;
+     - the relations of I Def 4.30(2) compare obligations after inert expressions are removed. They are sufficient conditions for the contextual equivalences of I Def 4.30(1) (I Prop 4.31(2)), which are defined by observations.
+   - Comparing requirements would serve in both places. This is checked by hand, in outline, for I Lemma 3.20, I Prop 4.31(1) and sums; a census of every use is still to be done.
+   - The core keeps obligations for programmes, as the presentation of a requirement, and a general requirement R, for Paper II's operators and Paper I's general form. Section 7 asks whether programmes should carry the requirement instead.
 5. **E_{B,R} is not idempotent outside the covering regime** (the example in entry 22).
 6. **Weights.** Execution multiplies weights and does not divide them (I Prop 3.14). The series divides by the number of symmetries (II Def 4.4), and symmetries that move no position count (I Ex 6.1).
 
@@ -824,7 +850,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 1. A plain programme labels each list by itself (I Def 3.6). Without this, links and requirements, which read labels, would give plain programmes no links.
 2. The isomorphisms of a programme act on positions through a functor that need not be faithful. The first draft made each one a bijection of positions.
 3. Every programme has a series in Paper I, with coefficients in [0, ∞]. The first draft gave a series only to programmes finite in each degree.
-4. Equivalence of programmes needs equal obligations.
+4. Equivalence of programmes needs equal obligations, which is more than any execution or context reads (finding 4).
 5. The fifth predicate is F_[ ], which accepts exactly [ ]. The first draft wrote F_∅.
 6. "Pair" had two senses: the term (t, u) and two positions. Entry 2 now writes (t, u), and entry 11 says "pair of positions".
 7. Further additions:
@@ -838,14 +864,47 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 
 ## 7. For the owner
 
-The note proposes. It renames nothing in the papers or in the Lean library. Three choices are the owner's.
+The note proposes. It renames nothing in the papers or in the Lean library. These choices are the owner's.
 1. **"Flow".**
-   - Paper IV's flows are the literature's: Girard's, and those of Aubert, Bagnol, Pistone and Seiller. Paper II uses the word for the evolution that adds one link at a time.
-   - Under "one sense per word", one of the two must give it up.
-   - **Recommendation:** keep "flow" for Paper IV, and describe Paper II's notion in words, as execution with parameters τ.
+   - The four questions justify a word for Paper IV's notion. They do not justify the word "flow" (the review's point, which I accept).
+   - Paper II's contraction flow is a flow in the standard sense (II Thm 4.12(1)). Paper IV's flows are exactly binary Horn clauses, and they are not exactly the flows of the literature (Section 4.2).
+   - **Recommendation, changed:** keep "flow" for Paper II, in its standard sense. Call a list of two literals of opposite signs and no term **binary**, so that Paper IV's flows become binary lists, or binary clauses when they are clauses of a series. Keep "balanced". The theory map's principle 5 uses established vocabulary where the identity holds exactly, and here it holds for both.
+   - **Candidates compared:**
+     - "binary": two literals, as in the binary Horn clauses that IV Section 9 cites. It is an adjective on core words, not a new word.
+     - "flow" for IV: not the literature's notion exactly, and it would take the standard word from Paper II.
+     - "rule": Paper IV already uses it for binary lists on one symbol (IV Def 5.1), and Paper III's "three rules" are laws of execution (III Lemma 2.6). It also suggests a direction that [a⁻(x), b⁺(y)] does not have.
+     - "two-literal list": plain, but long in Paper IV's statements.
+     - "arc" or "dipole": pictures that no reader would recognise.
+   - The first draft recommended the opposite, keeping "flow" for IV because the literature uses it. That went against the owner's rule of 2026-12-14 that a literature name is no reason to drop one of ours.
 2. **"Fusion".**
-   - The test supports dissolving it into "contraction across a product", with the bracket kept as a letter.
-   - "Fusion" is current usage, not an owner decision (`docs/vocabulary.md`). The owner's rule of 2026-12-11, that our names win over older ones, does not choose between two of our own names.
-3. **The core itself.**
-   - Should these thirty words, with the four additions of Section 4, become the vocabulary for future writing?
+   - The test and the review both support dissolving it.
+   - Paper II already defines the bracket from contraction and the product, {F, G}_B := D_B(FG) − D_B(F)G − F D_B(G) (II Def 3.5). On two classes, the bracket is the contraction of their product along the pairs with one end in each (II Prop 3.6). The bracket keeps its letter.
+   - "Fusion" is current usage, not an owner decision (`docs/vocabulary.md`).
+3. **Obligations or requirements** (Section 6, finding 4). Programmes could carry their requirement in place of their obligations, in one of two ways:
+   - **Minimal:** keep obligations as a finite presentation, and let equivalence of programmes compare requirements. One definition changes (I Def 3.19).
+   - **Full:** make the requirement the fourth part of a programme. In the list model, it is a set of ground literals that contains the ground instances of every literal label. Paper I's Defs 3.4, 3.6, 3.19, 3.23 and 4.30 would change, and so would the Lean library.
+
+   I recommend a short investigation first: a census of the uses of equivalence and of obligations in Paper I and in Lean, with each statement that would change.
+4. **Roles.**
+   - Each core word could be marked with the weakest setting in which it is defined and its results hold, as the theory map places notions (Section 2 of the map). For example, contraction systems for contraction, and any model of the rules of execution for the laws of composition.
+   - The review asks for this, so that the abstract words are not defined only from lists.
+   - The definitions would stay in lists and substitution, the method the owner approved on 2026-12-16.
+5. **The core itself.**
+   - Should these thirty words, with the added words of Section 4, become the vocabulary for future writing, provisionally?
    - Renaming in the papers and in Lean would follow only on the owner's word, as a separate step.
+
+## 8. After the first review
+
+An external review of this note (2026-12-16) asked for the changes below. Each was checked in the papers before it was made.
+- **Made:**
+  - Entry 11 separates the pairing conditions, with and without labels, from partners and from solvability (II Def 2.3).
+  - Entry 14 keeps the groups of a presentation, not only their images (I Def 3.5).
+  - Entries 14 and 15, and Section 6, say that obligations are read only through their requirement (I Prop 3.22, Thm C.6). Finding 4 no longer says that they matter beyond it.
+  - Section 6, finding 3, states the condition on a programme added between stages.
+  - Entry 29 asks a map between pairs to respect their idempotents (III Lemma 7.3).
+  - Section 4.1 says that the labels of a contraction system may be elements of any set. It keeps "configuration" in one sense, and entry 10 separates lists, classes and programmes.
+  - Packing is a local word (Section 4.3).
+  - The recommendation on "flow" changed (Section 7).
+  - Section 1 says that thirty is not a target.
+- **Already there:** entry 14 said that the action on positions need not be faithful, and entry 23 stated the condition on W.
+- **Not taken:** "object on S" for the configurations of a contraction system. "Object" already means an object of a groupoid or of a category in this note, as for clauses and for the pairs (R, φ).
