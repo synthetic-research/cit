@@ -339,6 +339,20 @@ theorem Series.pushforward_single {S S' : Type u} (F : Configuration S → Confi
 
 end Execution
 
+/-- A finite sum of series of one configuration of weight `1`, at `E`, counts the indices whose
+configuration is `E`. -/
+theorem Series.sum_single_apply {S T : Type u} [Fintype T] (W : T → Configuration S)
+    (E : Configuration S) :
+    ∑ t, Series.single (W t) 1 E = ∑' _ : {t : T // W t = E}, (1 : ℝ≥0∞) := by
+  classical
+  rw [show (∑' _ : {t : T // W t = E}, (1 : ℝ≥0∞)) =
+      ∑' t, ({t | W t = E} : Set T).indicator (fun _ => 1) t from
+    tsum_subtype {t | W t = E} (fun _ => (1 : ℝ≥0∞)), tsum_fintype]
+  refine Finset.sum_congr rfl fun t _ => ?_
+  by_cases h : W t = E
+  · simp [Series.single, Set.indicator, h]
+  · simp [Series.single, Set.indicator, h, Ne.symm h]
+
 /-! ## Sorted series -/
 
 variable (Γ : Type u) in
@@ -637,18 +651,6 @@ theorem signedWire_val (s : T → Sign) (t : T) :
     show Series.single (wireConfiguration _ _) 1 = _
     rw [wireConfiguration, mk_eq_mk_of_perm (List.Perm.swap _ _ [])]
     rfl
-
-theorem Series.sum_single_apply {S : Type u} [Fintype T] (W : T → Configuration S)
-    (E : Configuration S) :
-    ∑ t, Series.single (W t) 1 E = ∑' _ : {t : T // W t = E}, (1 : ℝ≥0∞) := by
-  classical
-  rw [show (∑' _ : {t : T // W t = E}, (1 : ℝ≥0∞)) =
-      ∑' t, ({t | W t = E} : Set T).indicator (fun _ => 1) t from
-    tsum_subtype {t | W t = E} (fun _ => (1 : ℝ≥0∞)), tsum_fintype]
-  refine Finset.sum_congr rfl fun t _ => ?_
-  by_cases h : W t = E
-  · simp [Series.single, Set.indicator, h]
-  · simp [Series.single, Set.indicator, h, Ne.symm h]
 
 /-- The wires of the class's identity law are the package's wires of the first copy. -/
 theorem sum_signedWire_val [Fintype T] (s : T → Sign) :

@@ -114,7 +114,7 @@ Lists/                        the list model of all the above; may import the co
     Weighted/             5   weighted execution (formerly weighted hiding), Automorphisms and Colourings (Section 6)
     Symmetric/            4   symmetric execution (formerly symmetric hiding)
   AtOne/                  9   #679: series at 1 [L], until the instance of the rules (Section 9)
-    Prog/                 3   the instance of the rules for the series at 1, and their Prog (I2)
+    Prog/                 4   the instance of the rules for the series at 1, their Prog, and its trace (I2)
   Observation/            5   observation by zeta functions (today's QuantitativeZeta)
   Cycles/                 5   cyclic words over the list model
     ReverseProbes/        4

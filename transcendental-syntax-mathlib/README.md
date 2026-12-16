@@ -44,7 +44,7 @@ TranscendentalSyntaxMathlib/
       Weighted/               weighted execution
       Symmetric/              symmetric execution
     AtOne/                    series at 1
-      Prog/                   the series at 1 as a model of the rules of execution, and their Prog
+      Prog/                   the series at 1 as a model of the rules of execution, their Prog and its trace
     Observation/              observation by zeta functions
     Cycles/                   cyclic words over the list model
       ReverseProbes/          the reverse-probe series, by cyclic words and their rotation orbits
@@ -126,6 +126,7 @@ I2 of `docs/placement-plan.md`, so that `ExecutionRules/` builds their Prog.
 | `TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Symbols.lean` | Paper III (Logic) at bf83d994, the paragraph on relabelling after Lemma 2.6 (LOG-006), strengthened: execution at 1 commutes with injective maps of the symbols of literals and, apart, of the symbols inside terms, between any two types of symbols (`Series.execution_mapSymbols`, `Programme.execution_mapSymbols`); a principal unifier takes its symbols from its equations (`within_of_principal`) and goes along injective maps (`principal_mapSymbols`) |
 | `TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean` | Paper III at bf83d994, Lemma 2.6 (LOG-006) with the paragraph on relabelling after it, and the steps *Composition* and *Identities* of the proof of Theorem 2.8 (LOG-008): the sorted series at 1 (`SortedSeries Γ α`: the symbols of literals in `α`, those inside terms in a fixed `Γ`), with relabelling of heads along any map (`SortedSeries.mapHeads`), are an instance of the rules of execution (`SortedSeries.executionRules`); execution keeps series sorted (`Series.sorted_execution`) |
 | `TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean` | Paper III at bf83d994, Definition 2.7 (LOG-007) and Theorem 2.8 (LOG-008) for the series at 1: Prog of the calculus (`CalculusProg Γ`) is symmetric monoidal and compact closed (`CalculusProg.symmetricCategory`, `CalculusProg.rigidCategory`), and its composite is execution at 1 (`CalculusProg.relabel_inl_comp_val`); Paper III's series in one set of symbols are the sorted series, with execution and relabelling along any map (`sortSeries`, `sortSeries_execution`, `sortSeries_map`); for interfaces placed in that set, the morphisms are the series that lie on `R* ⊗ S` (`CalculusProg.homEquiv`), and the composite is `(f + g)_S` (`CalculusProg.toSym_comp`) |
+| `TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Trace.lean` | Paper III at bf83d994, Proposition 2.11 (LOG-011), (1), the formula of the trace: for every family of series that satisfies the rules of execution, the canonical trace of `f : R ⊗ Q → S ⊗ Q` (`Prog.trace`) is the execution, on both copies of `Q`, of `f` beside one wire from each output to its input (`Prog.relabel_inl_trace`); for the series at 1, where the identity law holds along any map (`SortedSeries.execute_add_wires_merge`), it is `(ρf)_Q`, with `ρ` merging the output `Q` into the input `Q`, for every interface `Q` (`CalculusProg.mapHeads_inl_trace`). The trace axioms, (2) and (3) are not proved |
 
 The modules in `TranscendentalSyntaxMathlib/ContractionSystems/` formalise Paper II
 (*Algebra*) at e8453b24 and cite it by statement number and ledger id. They state the theory of
