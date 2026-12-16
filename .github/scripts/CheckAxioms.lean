@@ -21,9 +21,9 @@ is in the set of each declaration that uses it directly. Since every project
 declaration is audited, a `sorry`, `native_decide` or `axiom` in the project is
 reported, though not necessarily at every declaration that depends on it.
 
-Run from the repository root after `lake build`:
+Run from the core's directory `transcendental-syntax/` after `lake build`:
 
-    lake env lean --run .github/scripts/CheckAxioms.lean
+    lake env lean --run ../.github/scripts/CheckAxioms.lean
 
 and, for the package `transcendental-syntax-mathlib/` (library `TranscendentalSyntaxMathlib`),
 from its directory after its build:

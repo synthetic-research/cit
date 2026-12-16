@@ -2333,7 +2333,7 @@
    "lean": [
     {
      "name": "EnrichedObject.hide_union_hide_sameClauses",
-     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 211
     },
     {
