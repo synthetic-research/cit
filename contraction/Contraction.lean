@@ -49,3 +49,4 @@ import Contraction.Logic.Scalars
 import Contraction.Logic.Types
 import Contraction.Logic.Intervals
 import Contraction.Logic.Closing
+import Contraction.Logic.Tensor

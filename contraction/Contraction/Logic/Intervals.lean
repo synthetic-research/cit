@@ -82,6 +82,14 @@ theorem testPolar_tests_ival (hU' : q.IsClosed U') : q.testPolar (ival q U U' h)
 
 end ival
 
+/-- Two intervals are equal when their guaranteed points are, and the polars of their allowed
+points. -/
+theorem ival_congr {R : C} {U U' V V' : Set (I ⟶ R)} {h : U ⊆ U'} {h' : V ⊆ V'} (hUV : U = V)
+    (hpol : q.polar U' = q.polar V') : ival q U U' h = ival q V V' h' := by
+  subst hUV
+  change (⟨R, U, q.polar U', _⟩ : CompatibleType q) = ⟨R, U, q.polar V', _⟩
+  congr 1
+
 /-- A compatible type with closed tests `X` is the interval of its points `U` and its allowed
 points `pol(X)`. -/
 theorem ival_eq_of_isTestClosed {A : CompatibleType q} (hX : q.IsTestClosed A.tests) :

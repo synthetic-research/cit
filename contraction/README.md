@@ -63,6 +63,7 @@ branch `paper/contraction`, by statement number.
 | `Contraction/Logic/Types.lean` | Paper III at 964c2c6a: Definition 4.1 (LOG-028), items 1–3: the categories of compatible, interval and tight types, with faithful forgetful functors; Theorem 4.2 (adjoints, LOG-029): `L(R)` and `G(R)` are interval types exactly when `false` is closed on the points, respectively the tests, of `R` (for a scalar that absorbs on both sides, exactly when `q` rejects it), and then tight; `L ⊣ U ⊣ G` with identities as units and counits, on compatible types and on interval and tight types when `false` is closed on every object; `L' ⊣ U ⊣ G'` on interval and tight types at every focus; the forgetful functors preserve every limit and colimit |
 | `Contraction/Logic/Intervals.lean` | Paper III at 964c2c6a: Theorem 4.3 (interval representation, LOG-030), items 1, 2 and 4: the interval types on `R` are the intervals `⟨U, U'⟩` of pairs `U ≤ U'` of closed predicates (`IntervalType.equivPairs`), equivalently the intervals `c ≤ d` of the lattice of formal concepts (`IntervalType.equivConcepts`), whose elements are the tight types (`TightType.equivConcepts`); the maps between intervals, and between tight types; Proposition 4.5 (the arrow picture, LOG-032): a fully faithful functor, bijective on objects, onto the arrows of tight types whose series is an identity; Theorem 4.8 (the ends are adjoints, LOG-035) without its sentence on duals: `up ⊣ ι ⊣ low`, with identities as units and counits |
 | `Contraction/Logic/Closing.lean` | Paper III at 964c2c6a: Proposition 4.6 (closing one side, LOG-033): `clp` is left adjoint to the inclusion of the types with closed points and `clt` right adjoint to the inclusion of the types with closed tests; they restrict to a reflection and a coreflection onto interval types; the identity is a map `A ⟶ clp clt A` exactly when the tests of `A` are closed, and a map back exactly when its points are |
+| `Contraction/Logic/Tensor.lean` | Paper III at 964c2c6a, in a monoidal category with its unit object as `I`: the endomorphisms of the unit object commute (`unit_scalars_commute`); Proposition 3.6 (LOG-019), items 1–3 for the tensor `cl(U + V)` of closed predicates (stability, associativity, commutativity and the unit up to the structure isomorphisms, joins); Definition 4.9 (LOG-036): the compatible and the interval tensor and their units, with the tests of `A ⊗c B` written by partial evaluation, so that no dual object is needed; Proposition 4.10 (LOG-037), items 1 and 3 and the tensor of maps; Theorem 4.11 (LOG-038), item 1 for the tensor and its unit, the tensor of maps and of tight types, and the maps `1 ⟶ A`; Corollary 4.12 (LOG-039), item 2 for the tensor and the missing map `1 ⟶ L(I)`; Proposition 4.13 (LOG-040), item 1 for the tensor; Proposition 4.16 (LOG-043): `1 = ⟨Stab(q), Stab(q)⟩` and `⊥ = ⟨q, q⟩` |
 
 Definition 2.3, Lemma 2.4 and Proposition 3.2 (components, factorisation and the polynomial
 algebra), Definition 4.3 (the fusion bracket) and Propositions 4.4 and 4.5 are not formalised:
@@ -98,7 +99,10 @@ the paper's category `Prog` of interfaces and series; their comments cite that p
 ledger ids (LOG-…). The statements about `Prog` itself are not formalised: Proposition 3.3,
 Propositions 3.12–3.14, Example 4.4, Theorem 4.7, Examples 4.14 and 4.15, and Propositions 4.17
 and 4.18. Where Theorem 4.2 uses Proposition 3.14(1), the condition that it gives (`false` is
-closed on the points and the tests of every object) is a hypothesis.
+closed on the points and the tests of every object) is a hypothesis. The dual type of Definition
+4.1(4) and the par are not formalised yet, nor what depends on them: Theorem 4.3(3), the sentence
+on duals of Theorem 4.8, Proposition 3.6(4), Proposition 4.10(2) and (4), Theorem 4.11(2) and the
+`*`-autonomy of Theorem 4.11(3), Corollary 4.12(1), and Proposition 4.13(2).
 
 ## Balanced cyclic-word measurement
 
