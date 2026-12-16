@@ -99,6 +99,6 @@
    "inputRev": "v4.35.0",
    "inherited": true,
    "configFile": "lakefile.toml"}],
- "name": "transcendental-syntax-mathlib",
+ "name": "«transcendental-syntax-mathlib»",
  "lakeDir": ".lake",
  "fixedToolchain": false}
