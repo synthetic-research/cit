@@ -161,17 +161,17 @@
     {
      "name": "ResourceOverlay.overlay_exists",
      "path": "TranscendentalSyntax/Terms/ResourceOverlay.lean",
-     "line": 245
+     "line": 240
     },
     {
      "name": "ResourceOverlay.Overlay.realize",
      "path": "TranscendentalSyntax/Terms/ResourceOverlay.lean",
-     "line": 235
+     "line": 230
     },
     {
      "name": "ResourceOverlay.Overlay.agrees",
      "path": "TranscendentalSyntax/Terms/ResourceOverlay.lean",
-     "line": 269
+     "line": 264
     },
     {
      "name": "ResourceClosure.principal_middle_linear",
@@ -2199,7 +2199,7 @@
     {
      "name": "ProtectedFork.prune_step",
      "path": "TranscendentalSyntax/Terms/ProtectedPruning.lean",
-     "line": 220
+     "line": 221
     },
     {
      "name": "ProtectedFork.prune_no_incomparable",
@@ -2476,7 +2476,7 @@
     {
      "name": "ProtectedFork.prune_step",
      "path": "TranscendentalSyntax/Terms/ProtectedPruning.lean",
-     "line": 220
+     "line": 221
     },
     {
      "name": "ProtectedFork.prune_no_incomparable",

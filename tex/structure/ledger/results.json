@@ -447,7 +447,7 @@
     {
      "name": "Literal.Complementary.of_subst",
      "path": "TranscendentalSyntax/Interactions/Literals.lean",
-     "line": 117
+     "line": 93
     }
    ],
    "proofs": [],

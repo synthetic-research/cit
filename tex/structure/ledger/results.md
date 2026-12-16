@@ -530,7 +530,7 @@ A \emph{partner} of a literal is a literal complementary to it.
 
 - Label `fact:descent`; [sections/s2-calculus.tex:230–235](../sections/s2-calculus.tex#L230); Section 2.3 (Links and contraction).
 - Status: Lean Literal.Complementary.of_subst, at main 8438f77d
-- Lean: [`Literal.Complementary.of_subst`](../../../TranscendentalSyntax/Interactions/Literals.lean#L117).
+- Lean: [`Literal.Complementary.of_subst`](../../../TranscendentalSyntax/Interactions/Literals.lean#L93).
 - Cited by: [Corollary 3.18](#str-035), [Proposition 3.22](#str-039), [Theorem 6.8](#str-108), [Proposition 7.5](#str-139), [Lemma 7.8](#str-142), [Theorem 7.19](#str-153), [Theorem 7.21](#str-155), [Lemma A.10](#str-187), [Lemma A.11](#str-188), [Example A.16](#str-193), [Proposition A.21](#str-198), [Remark A.22](#str-199), [Proposition A.23](#str-200), [Lemma A.26](#str-203), [Theorem A.27](#str-204), [Theorem A.29](#str-206), [Theorem C.4](#str-226).
 - Fingerprint `6f6ba10fc68d1a73`.
 
