@@ -105,3 +105,6 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Execution
 import TranscendentalSyntaxMathlib.Lists.Translation.Groupoids
 import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
