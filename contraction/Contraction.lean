@@ -55,3 +55,12 @@ import Contraction.Logic.Prog.Category
 import Contraction.Logic.Prog.Monoidal
 import Contraction.Logic.Prog.Duality
 import Contraction.Logic.Prog.Scalars
+import Contraction.Logic.AtOne.Completeness
+import Contraction.Logic.AtOne.Series
+import Contraction.Logic.AtOne.Presentation
+import Contraction.Logic.AtOne.Support
+import Contraction.Logic.AtOne.Staging
+import Contraction.Logic.AtOne.Parts
+import Contraction.Logic.AtOne.Relabelling
+import Contraction.Logic.AtOne.Scalars
+import Contraction.Logic.AtOne.Identity
