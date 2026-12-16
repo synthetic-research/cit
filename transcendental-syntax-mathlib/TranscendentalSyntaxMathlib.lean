@@ -108,3 +108,4 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
 import TranscendentalSyntaxMathlib.Connections.ProgTypes
 import TranscendentalSyntaxMathlib.Connections.Observation
 import TranscendentalSyntaxMathlib.Connections.NoBestClosing
+import TranscendentalSyntaxMathlib.Connections.FiveFoci
