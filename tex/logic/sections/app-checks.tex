@@ -1,0 +1,63 @@
+% Part D writes this file.
+% ===========================================================================
+\section{Computed checks}\label{app:checks}
+% ===========================================================================
+
+The results of this paper are proved by hand. As a check on the proofs of
+Theorem~\ref{thm:prog} and Propositions~\ref{prop:trace}
+and~\ref{prop:partitions}, and on our reading of the definitions, a
+reference implementation computes both sides of their identities on
+examples and on random series, exactly, with rational coefficients, up to
+a fixed degree in $z$. One side computes with the operators of
+Definition~\ref{def:execution}; the other enumerates the interactions of
+Definition~\ref{def:interaction}, sorts them into isomorphism classes and
+counts their automorphisms, and never multiplies configurations or takes
+an exponential. They share only the code for terms: Robinson's unification
+algorithm, whose unifiers are tidy (Fact~\ref{fact:tidy}), and a canonical
+form of configurations. Both compute with the grading, so they compare
+each identity with the degree of each clause raised by the number of wires
+it meets (Remark~\ref{rem:why-one}), or take values at $1$.
+Table~\ref{tab:checks} lists the checks; all pass.
+
+The scripts use Python~3 and its standard library only. The repository
+holds them in the folder \texttt{tex/logic/checks}, with how to run them,
+and in the folder \texttt{tex/logic/record} the inventory of the checks,
+with the cases, a recorded run and what each side computes, and the list
+of the Lean declarations of Lemma~\ref{lem:free-action} and
+Fact~\ref{fact:tidy}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l X r@{}}
+\toprule
+Check & Claim and cases & Degree\\
+\midrule
+C9 & Theorem~\ref{thm:prog} and Proposition~\ref{prop:trace}: the identity
+  laws, with $(F + \mathrm{id}_Y)_Y$ equal on both sides to the morphism
+  relabelled (60 random morphisms with variables, function symbols and
+  plain terms); execution of one symbol as the composite of a cap with the
+  series split on that symbol (40 series with both signs on one symbol);
+  the zigzag identities; the dimension $\sum_m z^{2m}/m$
+  (Example~\ref{rem:dimension}); associativity (150 random triples, and 60
+  with mostly unifiable arguments); and the tensor product (25 quadruples).
+  & 4--10\\
+C10 & Proposition~\ref{prop:partitions} on all 30 pairs of partitions of
+  up to three elements, 11 of them with a cycle; and, at $z = 1$, the maps
+  of the example ``Constructors and addresses'' of the companion note
+  \cite{SourcesNote}. & 6\\
+\bottomrule
+\end{tabularx}
+\caption{The computed checks. The degree is the largest power of $z$
+compared.}
+\label{tab:checks}
+\end{table}
+
+The checks are evidence on examples, not proofs. An error in the shared
+code can make both sides agree on a wrong answer, and the checks cannot
+rule out a misreading of a definition that both sides share. The series
+are small, the weights rational and the degrees at most $10$; comparing
+truncated series, the checks cannot see a value at $z = 1$ that is an
+infinite sum, nor the weight $\infty$. Of the results of
+Sections~\ref{sec:observation} to~\ref{sec:limitations}, they test only
+Proposition~\ref{prop:partitions}.

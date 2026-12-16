@@ -1,0 +1,378 @@
+# Permanent ids of the numbered environments of this paper, for the results
+# ledger (tex/ledger/README.md). `ledger.py build` appends an entry for each
+# new label. Change an entry's label when the label changes, and add
+# retired = "<why>" when the result is removed; never renumber or reuse an id.
+# Check records and notes are kept here by hand.
+prefix = "LOG"
+
+[LOG-001]
+label = "fact:tidy"
+
+[LOG-002]
+label = "def:interaction"
+
+[LOG-003]
+label = "lem:free-action"
+
+[LOG-004]
+label = "def:execution"
+
+[LOG-005]
+label = "def:at-one"
+
+[LOG-006]
+label = "interfaces:rules"
+
+[LOG-007]
+label = "def:prog"
+
+[LOG-008]
+label = "thm:prog"
+
+[LOG-009]
+label = "rem:dimension"
+
+[LOG-010]
+label = "rem:why-one"
+
+[LOG-011]
+label = "prop:trace"
+
+[LOG-012]
+label = "prop:wires"
+
+[LOG-013]
+label = "interfaces:lem-scalars"
+
+[LOG-014]
+label = "ex:one-symbol"
+
+[LOG-015]
+label = "def:focus"
+
+[LOG-016]
+label = "prop:tests"
+
+[LOG-017]
+label = "lem:polars"
+
+[LOG-018]
+label = "lem:transfer"
+
+[LOG-019]
+label = "prop:lattice"
+
+[LOG-020]
+label = "def:absorbed"
+
+[LOG-021]
+label = "def:fatal"
+
+[LOG-022]
+label = "prop:fatal"
+
+[LOG-023]
+label = "observation:units"
+
+[LOG-024]
+label = "observation:def-bounded"
+
+[LOG-025]
+label = "prop:classes"
+
+[LOG-026]
+label = "prop:congruence"
+
+[LOG-027]
+label = "prop:closed-scalars"
+
+[LOG-028]
+label = "def:types"
+
+[LOG-029]
+label = "thm:adjoints"
+
+[LOG-030]
+label = "thm:intervals"
+
+[LOG-031]
+label = "ex:interval"
+
+[LOG-032]
+label = "prop:arrows"
+
+[LOG-033]
+label = "prop:closing"
+
+[LOG-034]
+label = "thm:no-closing"
+
+[LOG-035]
+label = "thm:ends"
+
+[LOG-036]
+label = "def:tensors"
+
+[LOG-037]
+label = "prop:compatible-maps"
+
+[LOG-038]
+label = "thm:interval-formulas"
+
+[LOG-039]
+label = "cor:adjoints-tensor"
+
+[LOG-040]
+label = "prop:ends-tensor"
+
+[LOG-041]
+label = "ex:comparisons"
+
+[LOG-042]
+label = "ex:no-descent"
+
+[LOG-043]
+label = "prop:units"
+
+[LOG-044]
+label = "prop:not-compact"
+
+[LOG-045]
+label = "prop:partitions"
+
+[LOG-046]
+label = "def:uniform"
+
+[LOG-047]
+label = "prop:uniform"
+
+[LOG-048]
+label = "lem:nets-uniform"
+
+[LOG-049]
+label = "prop:absorbed-act"
+
+[LOG-050]
+label = "thm:plain-terms"
+
+[LOG-051]
+label = "prop:beyond-linkings"
+
+[LOG-052]
+label = "thm:later"
+
+[LOG-053]
+label = "proofs:prop:empty-focus"
+
+[LOG-054]
+label = "thm:collapse"
+
+[LOG-055]
+label = "proofs:lem:shifted"
+
+[LOG-056]
+label = "cor:compare"
+
+[LOG-057]
+label = "lem:stars"
+
+[LOG-058]
+label = "proofs:prop:lowering"
+
+[LOG-059]
+label = "lem:block-tests"
+
+[LOG-060]
+label = "rem:slack-closed"
+
+[LOG-061]
+label = "rem:slack"
+
+[LOG-062]
+label = "proofs:prop:wire"
+
+[LOG-063]
+label = "proofs:lem:star-probes"
+
+[LOG-064]
+label = "proofs:lem:cut-out"
+
+[LOG-065]
+label = "lem:closed-block-tests"
+
+[LOG-066]
+label = "thm:closed-wire"
+
+[LOG-067]
+label = "proofs:thm:plain-free"
+
+[LOG-068]
+label = "proofs:cor:erasure"
+
+[LOG-069]
+label = "proofs:prop:q-plus"
+
+[LOG-070]
+label = "proofs:thm:factorisation"
+
+[LOG-071]
+label = "lem:caps"
+
+[LOG-072]
+label = "lem:switching-tests"
+
+[LOG-073]
+label = "prop:finite-tests"
+
+[LOG-074]
+label = "cor:exact-focus"
+
+[LOG-075]
+label = "decide:ex-one-clause"
+
+[LOG-076]
+label = "decide:ex-counter"
+
+[LOG-077]
+label = "lem:balance"
+
+[LOG-078]
+label = "prop:values"
+
+[LOG-079]
+label = "decide:ex-two-loops"
+
+[LOG-080]
+label = "lem:numbered"
+
+[LOG-081]
+label = "lem:upper-bound"
+
+[LOG-082]
+label = "lem:covers"
+
+[LOG-083]
+label = "thm:growth"
+
+[LOG-084]
+label = "cor:decide"
+
+[LOG-085]
+label = "prop:runs"
+
+[LOG-086]
+label = "prop:undecidable"
+
+[LOG-087]
+label = "copying:ex-clause"
+
+[LOG-088]
+label = "lem:surviving"
+
+[LOG-089]
+label = "lem:karoubi"
+
+[LOG-090]
+label = "prop:no-products"
+
+[LOG-091]
+label = "prop:no-quotient-products"
+
+[LOG-092]
+label = "def:one-output"
+
+[LOG-093]
+label = "lem:cartesian"
+
+[LOG-094]
+label = "thm:no-adjoint"
+
+[LOG-095]
+label = "def:bundles"
+
+[LOG-096]
+label = "lem:packing"
+
+[LOG-097]
+label = "thm:exponential"
+
+[LOG-098]
+label = "copying:lnl"
+
+[LOG-099]
+label = "prop:unit-exponential"
+
+[LOG-100]
+label = "thm:exponential-types"
+
+[LOG-101]
+label = "prop:not-cofree"
+
+[LOG-102]
+label = "prop:relative-cofree"
+
+[LOG-103]
+label = "prop:no-cofree"
+
+[LOG-104]
+label = "rem:natural-lifts"
+
+[LOG-105]
+label = "copying:def-lift"
+
+[LOG-106]
+label = "lem:cappings-mult"
+
+[LOG-107]
+label = "thm:point-rigidity"
+
+[LOG-108]
+label = "copying:forced"
+
+[LOG-109]
+label = "copying:ex-generated"
+
+[LOG-110]
+label = "thm:mell-sound"
+
+[LOG-111]
+label = "thm:no-lift"
+
+[LOG-112]
+label = "thm:small-sequents"
+
+[LOG-113]
+label = "copying:prop-fe"
+
+[LOG-114]
+label = "scope:point-quotient"
+
+[LOG-115]
+label = "scope:separated"
+
+[LOG-116]
+label = "lem:choices"
+
+[LOG-117]
+label = "prop:choice-identities"
+
+[LOG-118]
+label = "prop:typed-choices"
+
+[LOG-119]
+label = "lem:trees-cycles"
+
+[LOG-120]
+label = "lem:nonnegative-matrices"
+
+[LOG-121]
+label = "lem:below-one"
+
+[LOG-122]
+label = "def:clocked"
+
+[LOG-123]
+label = "lem:determinism"
+
+[LOG-124]
+label = "lem:bijective-matrices"

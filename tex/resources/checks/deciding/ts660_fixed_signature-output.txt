@@ -1,0 +1,1 @@
+8 compilers; 1182 rules; 838 guard checks; 11820 decoding equations; 5910 arbitrary-substitution matches; 191 canonical simulation steps; PASS

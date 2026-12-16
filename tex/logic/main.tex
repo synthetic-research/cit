@@ -1,0 +1,60 @@
+% A Theory of Compositional Interaction III: Logic.
+% Rewritten from architecture outline version 2 and the contract of the
+% rewrite. The notation, the preamble and the conventions are those of the
+% previous version of this paper (folder tex/logic-of-execution at 56d58fe9), with the
+% changes the contract lists.
+%
+% Conventions.
+% - It compiles with LuaLaTeX and BibTeX (fontspec, unicode-math, TeX Gyre
+%   Pagella and Pagella Math). The files are plain ASCII.
+% - After each theorem, proposition, lemma, corollary and fact, a comment
+%   gives its status, in one of these forms:
+%     % status: Lean <declarations>, at main <commit>
+%     % status: by hand, proof in the paper
+%     % status: cited, <the source and its result>
+%     % status: computed, <the check>
+%     % status: partly Lean: <what>; by hand: <what>
+%     % status: conjecture
+%     % status: open
+% - The companion papers are cited as [I], [II] and [IV], by the names of their
+%   results.
+
+\input{preamble}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+
+\tableofcontents
+
+\input{sections/s1-question}
+\input{sections/s2-interfaces}
+\input{sections/s3-observation}
+\input{sections/s4-types}
+\input{sections/s5-proofs}
+\input{sections/s6-decide}
+\input{sections/s7-copying}
+\input{sections/s8-scope}
+\input{sections/acknowledgements}
+
+\nocite{PaperI,PaperII,PaperIV}
+% The bibliography is set ragged right: its long addresses leave justified
+% lines too loose.
+\begingroup
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references,refs-a,refs-b,refs-c,refs-d}
+\endgroup
+
+\appendix
+\section{Proofs}\label{app:proofs}
+\input{sections/app-proofs-interfaces}
+\input{sections/app-proofs-observation}
+\input{sections/app-proofs-types}
+\input{sections/app-proofs-proofs}
+\input{sections/app-proofs-decide}
+\input{sections/app-proofs-copying}
+\input{sections/app-checks}
+\input{sections/app-notation}
+\end{document}

@@ -1,0 +1,806 @@
+% Part C writes this file.
+% ===========================================================================
+\section{Execution that remembers}\label{sec:remember}
+% ===========================================================================
+
+What must the first stage keep, so that executing in stages gives what
+executing at once gives? Of the examples of Section~\ref{sec:problem},
+competition and stranding lose the partners that a literal has in the rest.
+They are repaired by a condition on the rest, privacy, rather than by
+information that the first stage keeps. Lost eligibility loses
+requirements, and witness
+symmetry loses symmetries. These are losses of information, and this
+section keeps it. Which information is needed depends on the completion. We
+begin with completeness, where less is lost.
+
+\subsection{Under completeness, the symmetries}\label{remember:symmetries}
+
+Under completeness, whether an occurrence must be linked depends only on
+the symbol of its expression, and a substitution never changes the symbol
+of a literal. So the second stage of plain staging requires exactly what
+executing at once requires of the same literals, and no requirement is
+lost. Plain staging keeps the sets of plain residuals, by symbols for every
+plain programme, and by parts when no literal of the rest has a symbol
+executed first (Theorem~\ref{thm:closure}). Without that condition,
+competition and stranding remain, and keeping more of the first stage does
+not remove them: in Example~\ref{ex:competition}(2), under completeness on
+$\{\sy c\}$, the residual programme of $P$ (Section~\ref{sec:execution}) is
+$[(\sy d \mid \sy d)]$, and beside $T$ it gives the plain residuals
+$[\sy d]$ and $[\sy a]$, against four at once. Privacy is a condition on
+the composition; for programmes it suffices that the rest be free of the
+symbols executed first (Section~\ref{sec:staging}).
+
+With privacy, what plain staging still loses under completeness is counts.
+In Example~\ref{ex:symmetry}, the classes of
+$P = [\sy b^+, \sy b^-, \sy e^+]$ on $\sy b$ are the directed cycles
+$\delta_k$ of $k \ge 1$ instances, with the plain residuals $E_k$. Rotating
+the instances of $\delta_k$ is an isomorphism of $\delta_k$ onto itself,
+and for $k \ge 2$ it moves the unlinked occurrences of $\sy e^+$
+(Figure~\ref{remember:fig-cycle}). So the two ways of attaching $\sy a$ and
+$\sy d$ to $\delta_2$ form one class, while the plain clause $E_2$, whose
+positions are fixed, gives two.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\node[ts star=3, anchor=west] (u) at (0,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\node[ts star=3, anchor=west] (w) at (30mm,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\draw[ts link] (u.one north) to[bend left=35]
+  node[ts colour, above] {$\sy b$} (w.two north);
+\draw[ts link] (w.one south) to[bend left=35]
+  node[ts colour, below] {$\sy b$} (u.two south);
+\draw[ts arrow] ($(w.east)+(5mm,0)$) --
+  node[ts colour, above] {on $\sy b$} ++(14mm,0) coordinate (out);
+\node[ts star=2, anchor=west] (E) at ($(out)+(4mm,0)$)
+  {$\sy e^+$\nodepart{two}$\sy e^+$};
+\draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, semithick]
+  (E.one north) to[bend left=70] node[ts note, above] {$\mathbb{Z}/2$}
+  (E.two north);
+\end{tikzpicture}
+\caption{The $2$-cycle $\delta_2$ of Example~\ref{ex:symmetry}: two
+instances of $[\sy b^+, \sy b^-, \sy e^+]$, each $\sy b^+$ linked to the
+other's $\sy b^-$. Exchanging the two instances is an automorphism of
+$\delta_2$, and it exchanges the two unlinked occurrences of $\sy e^+$. The
+execution keeps it as the group $\mathbb{Z}/2$ acting on the two positions
+of the residual $[\sy e^+, \sy e^+]$; the plain residual forgets it.}
+\label{remember:fig-cycle}
+\end{figure}
+
+So the first stage must keep, for each class, its automorphisms, acting on
+the positions of its residual. The accepted interactions and their
+isomorphisms form a groupoid, and the execution keeps it whole
+(Definitions~\ref{def:groupoid} and~\ref{def:execution}). The second stage
+then counts the interactions over a residual up to its group, and finds one
+class over $[\sy a, \sy d]$, as at once (Example~\ref{ex:executing-twice}).
+The groups can be arbitrarily large: the cycles $\delta_k$ are the covers
+of the loop $\delta_1$, an instance whose $\sy b^+$ is linked to its own
+$\sy b^-$, and over a plain programme an accepted interaction with a cycle
+always gives infinitely many accepted classes (Fact~\ref{fact:covers}).
+
+Under completeness, then, the symmetries must be kept for counts, while the
+sets of plain residuals need no labels; and in the weighted setting of
+\compII, execution under completeness commutes with forgetting the labels
+(\compII, Corollary \emph{Completeness forgets labels}). How much of the
+groups an observation needs is the subject of Section~\ref{sec:context}:
+the weights need only their orders, and the counts only their characters.
+
+\subsection{Under structural maximality, labels and obligations}%
+\label{remember:obligations}
+
+The completion of the sources requires fewer literals. Under
+\emph{structural maximality}, a literal of a plain programme $P$ on a set
+of symbols $A$ must be linked exactly when it has a partner in $P$; it is
+ES2022's saturation (Fact~\ref{fact:maximality}). On all symbols it keeps
+the class of $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ that
+completeness discards (Section~\ref{calculus:completeness-section}). But
+the requirement now depends on the partners, and a plain residual does not
+record them.
+
+\paragraph{Labels.}
+In the instantiation example (Example~\ref{ex:eligibility}(3)), the first
+stage turns the expression $\sy e^+(x)$ into the value $\sy e^+(\sy a)$.
+The expression has the partner $\sy e^-(\sy b)$ in the rest, and the value
+has none. Whether a literal must still be linked is read from its original
+pattern, which the first stage's substitution hides; so the first stage
+keeps the pattern beside the value, as its label.
+
+\begin{definition}[Labelled expressions]\label{def:labelled}
+A \emph{labelled expression} $(e \mid e')$ is a pair of expressions, its
+\emph{value} $e$ and its \emph{label} $e'$, such that
+\begin{leftdisplay}
+&e \text{ is an instance of } e'. && \textup{(W1)}
+\end{leftdisplay}
+A \emph{labelled list} $K = (K_r)_r$ is a family of labelled expressions
+indexed by a finite set of positions, usually written
+$[(e_1 \mid e'_1), \dots, (e_n \mid e'_n)]$. Its values share the variables
+of the list; each label has variables of its own and is taken up to
+renaming on its own. We write $\labels(K)$ for the set of its labels. A
+list $[e_1, \dots, e_n]$ is \emph{labelled by itself} as
+$[(e_1 \mid e_1), \dots, (e_n \mid e_n)]$.
+\end{definition}
+
+By \textup{(W1)}, the value and the label of a labelled expression are both
+plain terms, or both literals with the same sign and symbol, since a
+substitution changes neither.
+
+\paragraph{Obligations.}
+In the drop-out example (Example~\ref{ex:eligibility}(2)), the clause $K$
+lies in no class of the first stage, so no residual carries its literal
+$\sy e^+$; yet it is that $\sy e^+$ which requires the $\sy e^-$ of the
+rest. So the first stage also keeps the expressions that require, its
+\emph{obligations}, whether or not a residual carries them. A literal is
+required when it has a partner among the obligations.
+
+\begin{definition}[Requirement]\label{def:requirement}
+For a set $O$ of expressions and a set $A$ of symbols, the \emph{required}
+literals are
+\begin{leftdisplay}
+\Req(O) &:= \{ \ell : \ell \dual o \text{ for some literal } o \in O \},\\
+\Req_A(O) &:= \{ \ell \in \Req(O) : \sym(\ell) \in A \}.
+\end{leftdisplay}
+\end{definition}
+
+Three properties are used throughout. The requirement of a union is the
+union of the requirements,
+\begin{leftdisplay}
+\Req(O \cup O') = \Req(O) \cup \Req(O'),
+\end{leftdisplay}
+which is what composition needs: beside a context, a programme requires
+what its own obligations require and what the context's require, and
+nothing else. A renaming of a required literal is required. And a literal
+of which an instance is required is required: if $\ell[\theta] \dual o$,
+then $\ell \dual o$ (Fact~\ref{fact:descent}). For a plain programme the
+obligations are its expressions, so structural maximality on $A$ requires
+exactly the literals on $A$ with a partner in the programme.
+Example~\ref{ex:labels-at-work} shows the labels and the obligations
+repairing the two examples.
+
+\subsection{Programmes}\label{sec:programmes}
+
+A programme keeps, beside the values it computes with, a label for each
+value, a weight and a group of symmetries for each clause, and a set of
+obligations. How are the symmetries of clauses kept, so that two labelled
+lists that differ by a renaming and a permutation are compared by the
+bijections that carry one onto the other? By a \emph{groupoid}, a category
+in which every morphism is invertible. Functors and natural isomorphisms
+between groupoids are those of categories, and a functor is an
+\emph{equivalence} of groupoids when it is bijective on hom-sets and meets
+every isomorphism class; it then induces a bijection between the sets of
+classes, and isomorphisms between the automorphism groups of corresponding
+objects.
+
+\begin{definition}[The groupoid $\Rc$]\label{def:R}
+The objects of $\Rc$ are the labelled lists. A morphism $s \colon K \to K'$
+is a bijection from the positions of $K$ to those of $K'$ such that $K'$
+read through $s$, the labelled list $(K'_{s(r)})_r$, is a variant of $K$:
+one renaming of the variables carries the value of $K_r$ to the value of
+$K'_{s(r)}$ for every $r$, and the label of $K'_{s(r)}$ is a renaming of
+the label of $K_r$, for each $r$ separately. Morphisms compose as
+bijections. $K$ and $K'$ are \emph{variants}, $K \var K'$, when there is a
+morphism $K \to K'$, and a \emph{labelled configuration} is a labelled list
+up to variants.
+\end{definition}
+
+Being a morphism is a property of the bijection $s$: the renaming of the
+values is forced on the variables that occur in them, by comparing the
+value at $r$ with the value at $s(r)$. Inverses and composites of morphisms
+are morphisms, with the inverse and composite renamings, so $\Rc$ is a
+groupoid. Its automorphism group $\Aut_{\Rc}(K)$ consists of the
+permutations of positions that carry $K$ onto a variant of itself.
+
+\begin{definition}[Programmes]\label{def:programme}
+A \emph{programme} $X$ consists of
+\begin{enumerate}
+\item a groupoid, also written $X$, whose hom-sets are finite;
+\item a functor $p \colon X \to \Rc$, which gives each object $x$ a labelled
+  list $p(x)$ and each morphism $g \colon x \to x'$ a bijection
+  $p(g) \colon p(x) \to p(x')$ of positions;
+\item a \emph{weight} $w(x)$, a nonnegative real number or $\infty$, and a
+  \emph{degree} $n(x) \in \{1, 2, \dots\}$ for each object $x$, equal on
+  isomorphic objects;
+\item a set $\ob(X)$ of expressions, taken up to renaming, its
+  \emph{obligations}, which contains every label of every $p(x)$.
+\end{enumerate}
+The last condition is the \emph{representation invariant}. The
+\emph{support} of $X$ is the set of its obligations that are not labels of
+any $p(x)$.
+\end{definition}
+
+The degrees serve only to grade the weights and counts of
+Section~\ref{sec:context}, and may be ignored until then. The obligations
+are part of the
+data, not computed from the clauses: after an execution, a programme keeps
+as obligations the expressions of clauses that took part in no class
+(Example~\ref{ex:labels-at-work}(2)).
+
+\begin{definition}[Presentations]\label{def:presentation}
+A \emph{skeletal presentation} $X = (L, O, w, G)$ consists of labelled lists
+$L = (L_j)_{j \in J}$, indexed by any set $J$; a set $O$ of expressions
+containing $\labels(L_j)$ for every $j$; weights $w_j$ and degrees $n_j$;
+and finite groups $G_j$ with homomorphisms
+$p_j \colon G_j \to \Aut_{\Rc}(L_j)$. It is the programme whose objects are
+the indices $j$, with $\mathrm{Hom}(j, j) = G_j$ and no morphism between
+distinct indices, and with $p(j) = L_j$ and $p(g) = p_j(g)$. Every programme
+has one: choose an object $j$ in each isomorphism class, and take
+$L_j = p(j)$ and $G_j = \Aut(j)$.
+\end{definition}
+
+The homomorphisms $p_j$ need not be injective. An element of the kernel
+acts trivially on positions, yet it counts in every automorphism group
+below, and the kernels are kept (Example~\ref{ex:abstract-group}).
+
+\begin{definition}[Plain programmes as programmes, sums]\label{def:clauses}
+A plain programme $P$ (Definition~\ref{calculus:plain}) is read as the
+programme whose objects are its indices, with identity morphisms only,
+where the clause $P(i)$ at the index $i$ is labelled by itself, every
+weight and degree is $1$, and the obligations are the expressions of $P$,
+up to renaming. The \emph{sum} $X + Y$ of two programmes is their disjoint
+union, with $p$, weights and degrees taken from each, and
+$\ob(X + Y) := \ob(X) \cup \ob(Y)$. The empty programme $\zs$ has no object
+and no obligation. A programme $X$ is \emph{free of} a set of symbols $A$
+when no obligation of $X$ is a literal with its symbol in $A$.
+\end{definition}
+
+For plain programmes this is the sum of Definition~\ref{calculus:plain},
+and for all programmes the canonical bijections of objects give
+\begin{leftdisplay}
+X + \zs \cong X, \qquad X + Y \cong Y + X, \qquad
+(X + Y) + W \cong X + (Y + W),
+\end{leftdisplay}
+isomorphisms of groupoids that commute with $p$ and keep weights, degrees
+and obligations. If $X$ is free of $A$, then by the representation
+invariant and \textup{(W1)} no label and no value of $X$ is a literal on
+$A$.
+
+\begin{definition}[Interactions over programmes]\label{def:interaction}
+Let $X$ be a programme. An \emph{interaction} $\Gamma$ over $X$ is defined
+as over a plain programme (Definition~\ref{calculus:interaction}), with an
+object $x_v$ of $X$ at each instance $v$ in place of an index. An
+occurrence $o = (v, r)$ is a position $r$ of $p(x_v)$; its \emph{value}
+$e_o$ is the value of $p(x_v)$ at $r$ with the variables renamed apart,
+$y \mapsto y_v$, and its \emph{label} $\ell_o$ is the label of $p(x_v)$ at
+$r$. Links and their equations are as before, the equations read on
+values, and admissibility reads labels: a link $o \lk{} o'$ is admissible
+on $A$ when $\ell_o \dual \ell_{o'}$ and $\sym(\ell_o) \in A$. For a set of
+expressions $O$, an occurrence $o$ is \emph{required} on $A$ relative to
+$O$ when $\ell_o \in \Req_A(O)$, and $\Gamma$ is \emph{complete} on $A$
+relative to $O$ when every occurrence required on $A$ relative to $O$ is
+linked. It is \emph{accepted} on $A$ relative to $O$ when it is admissible
+on $A$, connected, solvable, and complete on $A$ relative to $O$.
+\end{definition}
+
+By \textup{(W1)}, each admissible link joins two literals as values, and
+gives an equation. Admissibility could as well read values: complementary
+values have complementary labels (Fact~\ref{fact:descent}), and a link
+between complementary labels whose values are not complementary gives an
+equation with no solution.
+
+\begin{definition}[Residuals]\label{def:solvable}
+Let $\Gamma$ be solvable, and fix a principal unifier $\theta_\Gamma$ of
+$E(\Gamma)$. The \emph{residual} of $\Gamma$ is the labelled list of its
+unlinked occurrences, each value under $\theta_\Gamma$ and each label
+unchanged, and its \emph{plain residual} $r(\Gamma)$ is the list of these
+values:
+\begin{leftdisplay}
+\res(\Gamma) &:= \bigl(\, (e_o[\theta_\Gamma] \mid \ell_o) \,\bigr)_{o \in
+  \occ(\Gamma) \setminus \linked(\Gamma)},\\
+r(\Gamma) &:= \bigl(\, e_o[\theta_\Gamma] \,\bigr)_{o \in \occ(\Gamma)
+  \setminus \linked(\Gamma)}.
+\end{leftdisplay}
+\end{definition}
+
+The residual satisfies \textup{(W1)}, since an instance of a value is still
+an instance of its label, and another choice of $\theta_\Gamma$ changes it
+into a variant (Lemma~\ref{lem:principal-unique}). Over a plain programme,
+$r(\Gamma)$ is the plain residual of Definition~\ref{calculus:residual}.
+Execution never changes a label: each unlinked occurrence keeps the label
+it had. In the structural layer of Section~\ref{sec:staging}, this is the
+first contraction axiom, (C1) \emph{types are kept}, for stellar resolution
+(Lemma~\ref{lem:stellar-system}).
+
+\begin{definition}[The two completions]\label{def:completion}
+Executing a programme $X$ on $A$ under \emph{structural maximality} accepts
+interactions relative to $\ob(X)$. Under \emph{completeness} it accepts
+them relative to the obligations of
+\begin{leftdisplay}
+X^{\cp} := X \text{ with the obligations }
+\ob(X) \cup \{ f^s(x) : f \in \Sym,\ s \in \{+, -\} \}.
+\end{leftdisplay}
+We call the two \emph{completions}, write $X^{\sm} := X$, and for a
+completion $\gamma$ we say that an interaction is accepted on $A$ for
+$\gamma$ when it is accepted on $A$ relative to $\ob(X^\gamma)$.
+\end{definition}
+
+Every literal $f^s(t)$ has the partner $f^{\bar s}(x)$, so under
+completeness every literal on $A$ is required, and for a plain programme
+this is the completeness of Definition~\ref{calculus:completeness}. Under
+structural maximality a literal on $A$ is required exactly when it has a
+partner among the obligations; for a plain programme $P$,
+\begin{leftdisplay}
+\Req_A(\ob(P^{\cp})) &= \{ \ell : \sym(\ell) \in A \},\\
+\Req_A(\ob(P)) &= \{ \ell : \sym(\ell) \in A,\ \ell \dual P \}.
+\end{leftdisplay}
+So every interaction accepted under completeness is accepted under
+structural maximality. The requirement of completeness depends only on
+symbols, and that of structural maximality on the whole programme.
+
+\begin{proposition}\label{prop:embedding}
+For a plain programme $P$ and a set of symbols $A$, the interactions
+accepted on $A$ relative to $\ob(P)$ are the admissible, connected and
+solvable interactions over $P$ that link every occurrence of a literal on
+$A$ with a partner in $P$. The label at each unlinked occurrence of a
+residual is the expression of $P$ there, and the plain residual is the list
+of the values.
+\end{proposition}
+% status: partly Lean: the agreement with the library's execution of plain
+% programmes, EnrichedObject.embedding, EnrichedObject.embedding_union,
+% EnrichedObject.accepted_embed, EnrichedObject.complete_embed,
+% EnrichedObject.embedClass, EnrichedObject.embedClassInv,
+% EnrichedObject.resolvent_embedClass, EnrichedObject.residual_embed_values,
+% EnrichedObject.residual_embed_labels, at main 8438f77d; by hand: the
+% statement, which restates the definitions, proof in the paper
+
+\begin{proof}
+This restates Definitions~\ref{def:interaction} and~\ref{def:completion}
+for a plain programme: links compare labels, which are the expressions of
+$P$; equations compare values, which are the same expressions; and the
+obligations are the expressions of $P$.
+\end{proof}
+
+The Lean library defines the execution of plain programmes separately, with
+the completion as a parameter, and proves that it agrees with this one,
+class by class.
+
+\begin{definition}[Isomorphisms]\label{def:iso}
+An \emph{isomorphism} $(\phi, g) \colon \Gamma \to \Gamma'$ of interactions
+over $X$ is a bijection $\phi$ from the instances of $\Gamma$ to those of
+$\Gamma'$ with a morphism $g_v \colon x_v \to x'_{\phi(v)}$ of $X$ at each
+instance $v$, such that the \emph{occurrence map}
+\begin{leftdisplay}
+(v, r) \longmapsto (\phi(v), p(g_v)(r))
+\end{leftdisplay}
+carries the links of $\Gamma$ onto those of $\Gamma'$. Isomorphisms compose
+by $(\phi', g') \circ (\phi, g) := (\phi' \phi, (g'_{\phi(v)} g_v)_v)$. A
+\emph{class} is an isomorphism class of interactions.
+\end{definition}
+
+The occurrence map of a composite is the composite of the occurrence maps,
+since $p$ is a functor. For a plain programme every $g_v$ is an identity,
+and this is Definition~\ref{calculus:iso}: an isomorphism keeps the index
+of each instance and the positions of its expressions. With nontrivial
+groups, an isomorphism may also move positions, through the groups.
+
+\subsection{Execution is a programme}\label{sec:execution}
+
+Can an execution be executed again, with its symmetries? It can, because
+the accepted interactions, with their isomorphisms, form a programme.
+
+\begin{definition}[The interaction groupoid]\label{def:groupoid}
+Let $X$ be a programme, $A$ a set of symbols and $O$ a set of expressions.
+The \emph{interaction groupoid} $\Int_{A,O}(X)$ has as objects the
+interactions over $X$ accepted on $A$ relative to $O$, and as morphisms
+their isomorphisms. We write
+\begin{leftdisplay}
+\Int_A(X) := \Int_{A, \ob(X)}(X), \qquad
+\Int^\gamma_A(X) := \Int_A(X^\gamma)
+\end{leftdisplay}
+for a completion $\gamma$, and $\pz \Int_A(X)$ for the set of its classes.
+$\Aut(\Gamma)$ is the group of isomorphisms of $\Gamma$ onto itself. We
+leave out $A$ when it is $\Sym$, and a single symbol $f$ stands for the set
+$\{f\}$ where a set of symbols is expected.
+\end{definition}
+
+The next lemma is the one place where the equations of an interaction meet
+its symmetries. A morphism of $\Rc$ renames the values of a list jointly,
+and principal unifiers are unique up to renaming, so renaming the instances
+of an interaction changes its residual into a variant.
+
+\begin{lemma}[Transport]\label{lem:transport}
+Let $\Gamma$ be an interaction over a programme $X$ and $\Gamma'$ one over
+a programme $X'$. Let $\phi$ be a bijection from the instances of $\Gamma$
+to those of $\Gamma'$, and $s_v \colon p(x_v) \to p'(x'_{\phi(v)})$ a
+morphism of $\Rc$ for each instance $v$, such that the map
+$\hat s \colon (v, r) \mapsto (\phi(v), s_v(r))$ carries the links of
+$\Gamma$ onto those of $\Gamma'$. Then, for every set of symbols $A$ and set
+of expressions $O$:
+\begin{enumerate}
+\item $\Gamma$ is admissible on $A$, connected, solvable, or complete on $A$
+  relative to $O$ exactly when $\Gamma'$ is;
+\item if $\Gamma$ is solvable, $\hat s$ restricted to the unlinked
+  occurrences is a morphism $\res(\Gamma) \to \res(\Gamma')$ of $\Rc$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The renamings of the instances combine into one renaming $\rho$ of the
+variables of $\Gamma$, which carries $E(\Gamma)$ onto $E(\Gamma')$; so the
+two sets of equations are solvable together, and $\rho$ followed by a
+principal unifier of $E(\Gamma')$ factors through one of $E(\Gamma)$ by a
+renaming, as in Lemma~\ref{lem:principal-unique}. The proof is in
+Appendix~\ref{proofs-calculus:transport}. In the structural layer, the
+lemma is the second contraction axiom, (C2) \emph{naturality}, for stellar
+resolution (Lemma~\ref{lem:stellar-system}): contracting commutes with
+renaming the positions.
+
+\begin{proposition}[The residual functor]\label{prop:groupoid}
+Let $X$ be a programme, $A$ a set of symbols and $O$ a set of expressions.
+\begin{enumerate}
+\item $\Int_{A,O}(X)$ is a groupoid with finite hom-sets. An interaction
+  isomorphic to an accepted one is accepted.
+\item The residual is a functor $\res \colon \Int_{A,O}(X) \to \Rc$. It
+  sends $\Gamma$ to $\res(\Gamma)$, whose positions are the unlinked
+  occurrences of $\Gamma$, and an isomorphism to the restriction of its
+  occurrence map.
+\item An interaction has the \emph{weight} and the \emph{degree}
+  \begin{leftdisplay}
+  w(\Gamma) := \prod_v w(x_v), \qquad
+  n(\Gamma) := \sum_v n(x_v),
+  \end{leftdisplay}
+  with $0 \cdot \infty = 0$. Both are constant on classes, and isomorphic
+  interactions have residuals and plain residuals that are variants.
+\end{enumerate}
+\end{proposition}
+% status: partly Lean: for plain programmes, the plain residuals of
+% isomorphic interactions are variants (Interaction.Iso.resolvent_variant),
+% at main 8438f77d; by hand: the rest, proof in the paper
+
+Isomorphisms compose componentwise, and their occurrence maps compose, as
+$p$ is a functor. The key step is Lemma~\ref{lem:transport} with
+$s_v := p(g_v)$: an isomorphism carries accepted interactions to accepted
+ones, and the restriction of its occurrence map is a morphism of residuals.
+The proof is in Appendix~\ref{proofs-calculus:groupoid}. For plain
+programmes, Lean proves that the plain residuals of isomorphic interactions
+are variants.
+
+\begin{definition}[Execution]\label{def:execution}
+The \emph{execution} of a programme $X$ on a set of symbols $A$ is the
+programme
+\begin{leftdisplay}
+X_A := \Int_A(X),
+\end{leftdisplay}
+with the functor $\res$, the weights and degrees of
+Proposition~\ref{prop:groupoid}(3), and the obligations $\ob(X)$. For a
+completion $\gamma$, $X^\gamma_A := (X^\gamma)_A$. A skeletal presentation
+of $X_A$ chooses one interaction $\delta_\kappa$ in each class $\kappa$; it
+has one labelled list $\res(\delta_\kappa)$ for each class, with the weight
+$w(\delta_\kappa)$, the degree $n(\delta_\kappa)$, and the group
+$\Aut(\delta_\kappa)$ acting on positions through $\res$. We call it the
+\emph{residual programme}. Execution binds more tightly than sum, so
+$X_A + Y$ is $(X_A) + Y$.
+\end{definition}
+
+\begin{proposition}\label{prop:execution-programme}
+$X_A$ is a programme, with $\ob(X_A) = \ob(X)$, and every label of $X_A$ is
+a label of $X$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Proposition~\ref{prop:groupoid} gives the groupoid with finite hom-sets,
+the functor $\res$, and weights and degrees constant on classes. The labels
+of $\res(\Gamma)$ are labels of the lists $p(x_v)$, unchanged by
+unification, so they lie in $\ob(X)$, which is $\ob(X_A)$.
+\end{proof}
+
+So execution keeps the obligations and the representation invariant. The
+objects of $X_A$ are the accepted interactions themselves, and no
+representative is chosen. The groups of the residual programme are data
+that its residuals do not determine (Example~\ref{ex:symmetry}). Executing
+$X$ and $Y$ together on $A$ is $(X + Y)_A$, so composition needs no
+notation of its own.
+
+Execution does not eliminate $A$. Under structural maximality an
+occurrence on $A$ with no partner among the obligations survives in a
+residual; under completeness none does, since every occurrence on $A$ is
+required. In both cases the obligations on $A$ stay in $\ob(X_A)$. The
+execution of a plain programme has infinitely many classes as soon as one
+accepted interaction has a link on a cycle:
+
+\begin{fact}[Covers]\label{fact:covers}
+Let $P$ be a plain programme, $A$ a set of symbols and $\gamma$ a
+completion. If an interaction accepted on $A$ for $\gamma$ has a link on a
+cycle, then infinitely many classes of interactions are accepted on $A$ for
+$\gamma$. Hence, when finitely many are, every accepted interaction is a
+tree: it has no cycle, no loop and no parallel links.
+\end{fact}
+% status: Lean Execution.not_finiteClasses_of_not_isBridge,
+% Execution.isTree_of_finiteClasses, Interaction.IsTree.not_loop,
+% Interaction.IsTree.not_parallel, at main 8438f77d
+
+Lean proves the fact: the accepted covers of a cycle, one for each degree,
+are pairwise not isomorphic. Without finiteness, accepted interactions need
+not be trees: the cycles $\delta_k$ of Section~\ref{remember:symmetries}
+are accepted.
+
+\begin{corollary}[Residuals never link]\label{cor:exposed}
+Let $X$ be a programme, $A$ a set of symbols, $O$ a set of expressions
+containing $\ob(X)$, and $\Gamma$, $\Gamma'$ interactions over $X$
+accepted on $A$ relative to $O$,
+with an unlinked occurrence $o$ of $\Gamma$ and an unlinked occurrence $o'$
+of $\Gamma'$ whose values are literals. Then
+\begin{leftdisplay}
+\infrule{e_o[\theta_\Gamma] \dual e_{o'}[\theta_{\Gamma'}]}{\sym(e_o)
+\notin A}
+\end{leftdisplay}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Suppose $e_o[\theta_\Gamma] \dual e_{o'}[\theta_{\Gamma'}]$ and
+$\sym(e_o) \in A$. By Fact~\ref{fact:descent}, $e_o \dual e_{o'}$. By
+\textup{(W1)}, $e_o$ and $e_{o'}$ are instances of the labels $\ell_o$ and
+$\ell_{o'}$, so $\ell_o \dual \ell_{o'}$, again by Fact~\ref{fact:descent}.
+The label $\ell_{o'}$ lies in $\ob(X) \subseteq O$ by the representation
+invariant. So $\ell_o \in \Req_A(O)$, and $o$ is required; yet it is
+unlinked in the complete interaction $\Gamma$.
+\end{proof}
+
+The last two steps of the proof show the same for the labels: no two
+unlinked occurrences on $A$ of such interactions have complementary labels.
+So the residuals of the interactions accepted on $A$ cannot be linked to
+each other on $A$; under completeness they contain no literal on $A$ at
+all. Section~\ref{sec:staging} sharpens this: beside a context free of
+$A$, no later execution links on $A$ what the first left unlinked.
+
+Programmes are compared up to equivalence, which keeps everything that an
+execution reads.
+
+\begin{definition}[Equivalence over $\Rc$]\label{def:equivalence}
+An \emph{equivalence over $\Rc$}, $(G, a) \colon X \to Y$, is an
+equivalence of groupoids $G \colon X \to Y$ with a natural isomorphism
+$a \colon p_X \Rightarrow p_Y \circ G$, such that $G$ keeps weights and
+degrees and $\ob(X) = \ob(Y)$. We write $X \simeq Y$ when there is one.
+\end{definition}
+
+A programme is equivalent over $\Rc$ to each of its skeletal presentations:
+the inclusion of the chosen objects is an equivalence, with $a$ the
+identity. Two skeletal presentations are equivalent over $\Rc$ exactly when
+a bijection of their indices carries each labelled list to a variant, by a
+morphism $a_j$ of $\Rc$, and keeps weights, degrees, and groups with their
+actions up to conjugation by $a_j$, and the obligations are equal. Sums
+respect $\simeq$: if $X \simeq X'$, then $X + Y \simeq X' + Y$.
+
+\begin{lemma}[Execution respects equivalence]\label{lem:A2}
+Let $(G, a) \colon X \to Y$ be an equivalence over $\Rc$. For every set of
+symbols $A$ and set of expressions $O$, $G$ induces an equivalence
+$G_* \colon \Int_{A,O}(X) \to \Int_{A,O}(Y)$ over $\Rc$, through $\res$,
+that keeps weights and degrees. In particular $X_A \simeq Y_A$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The functor $G_*$ keeps the instances, applies $G$ to the object at each of
+them, and moves the links along the components of $a$, by
+$(v, r) \mapsto (v, a_{x_v}(r))$; on isomorphisms,
+$G_*(\phi, g) := (\phi, (G g_v)_v)$. Lemma~\ref{lem:transport} shows that
+acceptance and residuals follow, and $G_*$ is fully faithful and
+essentially surjective because $G$ is. The proof is in
+Appendix~\ref{proofs-calculus:A2}. In the structural layer, the lemma is
+the stellar case of the fact that executions carry equivalences over $\Rc$
+to equivalences (Lemma~\ref{staging:lem:maps}(3)). So execution is defined on programmes
+up to equivalence over $\Rc$, and a skeletal presentation may be used at
+every stage. In particular, replacing a clause of a plain programme by
+another list of the same configuration changes no execution, up to
+equivalence over $\Rc$.
+
+\begin{definition}[Forgetting]\label{def:forget}
+For a programme $X$ with a skeletal presentation $(L, O, w, G)$,
+\begin{enumerate}
+\item $X^\flat$ is $X$ with its groups forgotten: the skeletal presentation
+  $(L, O, w, 1)$, with trivial groups;
+\item $r(X)$ is the plain programme of its values: the list of the values
+  of $L_j$, for each index $j$.
+\end{enumerate}
+\end{definition}
+
+Up to $\simeq$ and reindexing, neither depends on the presentation. So
+$(X_A)^\flat$ has one labelled list $\res(\delta_\kappa)$ for each class,
+with its weight and the trivial group, and $r(X_A)$ is the plain programme
+of the plain residuals of the classes, one clause for each class; for a
+plain programme under completeness, it is $r(P^{\cp}_A)$ of
+Definition~\ref{calculus:completeness}. Feeding back $r(X_A)$ forgets
+labels, obligations, weights and groups at once.
+
+\subsection{Obligations after execution}\label{remember:after}
+
+Obligations decide the requirement of every label, including the labels
+that a context brings. So two sets of obligations behave alike in every
+context exactly when they require the same literals, among all literals and
+not only among the labels present.
+
+\begin{proposition}[Equivalent obligations]%
+\label{prop:obligations-equivalent}
+Let $O$ and $O'$ be sets of expressions and $A$ a set of symbols. The
+following are equivalent.
+\begin{enumerate}
+\item $\Req_A(O) = \Req_A(O')$: the same literals on $A$ have a partner in
+  $O$ as in $O'$.
+\item For every set of expressions $O''$, every programme $Y$ and every
+  interaction $\Gamma$ over $Y$, $\Gamma$ is accepted on $A$ relative to
+  $O \cup O''$ exactly when it is accepted on $A$ relative to
+  $O' \cup O''$.
+\item For every literal $\ell$ on $A$, the interaction with one instance of
+  the list $[\ell]$, labelled by itself, and no link is accepted on $A$
+  relative to $O \cup \{\ell\}$ exactly when it is accepted relative to
+  $O' \cup \{\ell\}$.
+\end{enumerate}
+Moreover, adding to $O$ an instance of one of its elements does not change
+$\Req_A(O)$, and replacing an element by a more general one, of which it is
+an instance, can only add required literals.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) implies (2): only completeness depends on the obligations, and
+$\Req_A(O \cup O'') = \Req_A(O) \cup \Req_A(O'')$, which is
+$\Req_A(O' \cup O'')$ by (1). (2) implies (3), taking $Y = [\ell]$ and
+$O'' = \{\ell\}$. (3) implies (1): no literal is complementary to itself,
+so $\ell \in \Req_A(O \cup \{\ell\})$ exactly when $\ell \in \Req_A(O)$;
+and the interaction of (3), with its one unlinked occurrence of label
+$\ell$, is accepted exactly when $\ell$ is not required. For the last
+sentence: if $\ell \dual o_0[\theta]$, then $\ell \dual o_0$ by
+Fact~\ref{fact:descent}, so every partner of an instance of $o_0$ is a
+partner of $o_0$.
+\end{proof}
+
+In particular, on every set of symbols $A$, the obligations
+$\{ f^s(x) : f \in \Sym,\ s \in \{+, -\} \}$ of completeness are equivalent
+to the set of all literals, and to $\{ f^+(x), f^-(x) : f \in A \}$: every
+literal $f^s(t)$ with $f \in A$ has the partner $f^{\bar s}(x)$, which lies
+in each of the three sets, so each requires every literal on $A$. So a
+programme carries obligations, which fix the requirement in every
+extension, and not a set of required labels; a comparison of the labels
+present does not give this equivalence (Appendix~\ref{app:obligations},
+which also describes its classes by normal forms and decides it over a
+finite set of symbols).
+
+The support grows: a sum unites the obligations, and an execution keeps
+them while its residuals may lose labels. Part of what accumulates can
+never act again, and may be removed.
+
+\begin{definition}[Inert obligations]\label{def:inert}
+Let $H'$ be a set of symbols. An expression $e$ of the support of a
+programme $X$ is \emph{inert} in $X$ for $H'$ when it is a plain term, or a
+literal whose symbol is in $H'$ and to which no label of $X$ is
+complementary.
+\end{definition}
+
+\begin{lemma}[Pruning]\label{lem:pruning}
+Removing from $X$ expressions of its support that are inert for $H'$
+changes no interaction groupoid $\Int_B(X + W)$ with $W$ free of $H'$, nor
+any programme obtained from $X$ by sums with such programmes and by
+executions, up to the same removal.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Obligations act only through complementarity with labels; the labels that
+can occur later are those of $X$ and of programmes free of $H'$, and an
+inert expression is complementary to none of them. The proof is in
+Appendix~\ref{proofs-calculus:after}.
+
+\begin{proposition}[Executing private symbols]\label{prop:private-execution}
+Let $P$ be a plain programme and $H$ a set of symbols. The labelled lists
+of $P_H$ are the residuals of the classes of $P$ on $H$, each unlinked
+occurrence carrying its value under the principal unifier and, as its
+label, the expression of $P$ at that occurrence; its obligations are the
+expressions of $P$; and every expression of $P$ that is a plain term, or a
+literal on $H$, is a label of $P_H$ or inert in $P_H$ for $H$. So, by
+Lemma~\ref{lem:pruning}, the obligations may be pruned to the labels of
+$P_H$ and the literals of $P$ whose symbol is not in $H$,
+$\lit_{\Sym \setminus H}(P)$.
+\end{proposition}
+% status: partly Lean: the labelled lists (EnrichedObject.embedding and
+% the declarations of Proposition prop:embedding), at main 8438f77d; by
+% hand: the obligations and their inertness, proof in the paper
+
+A label of $P_H$ on $H$ sits at an unlinked occurrence of an interaction
+complete relative to the expressions of $P$, so it is complementary to none
+of them; this is the whole argument, given in
+Appendix~\ref{proofs-calculus:after}, which also shows that later
+executions add to the support only what is inert
+(Lemma~\ref{lem:support-after-execution}). Lean defines this pruned
+programme, with the groups forgotten, as the execution of a plain programme
+on its private symbols, and does not state its identification with
+$(P_H)^\flat$. The example below shows the labels and the obligations
+restoring what plain staging lost in the lost-eligibility examples of
+Section~\ref{sec:problem}.
+
+\begin{example}[Labels and obligations at work]\label{ex:labels-at-work}
+\leavevmode
+\begin{enumerate}
+\item \emph{Labels.} Take the instantiation example,
+  Example~\ref{ex:eligibility}(3):
+  \begin{leftdisplay}
+  P = [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)], \qquad
+  T = [\sy e^-(\sy b)] + [\sy d].
+  \end{leftdisplay}
+  The execution on $\sy c$ has the class
+  $[\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]$, so $P_{\sy c}$
+  has the one labelled list $[(\sy e^+(\sy a) \mid \sy e^+(x))]$, and its
+  obligations are the expressions of $P$,
+  \begin{leftdisplay}
+  \{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a)\},
+  \end{leftdisplay}
+  whose literals $\sy c^-(x)$ and $\sy c^+(\sy a)$ form the support and are
+  inert for $\sy c$, since no label is complementary to them; pruned, the
+  obligations are $\{\sy e^+(x)\}$. Against $T$, the label $\sy e^+(x)$ is
+  complementary to $\sy e^-(\sy b)$, so neither that list nor
+  $[\sy e^-(\sy b)]$ is complete alone, and the interaction linking them is
+  not solvable, since the values $\sy e^+(\sy a)$ and $\sy e^-(\sy b)$ have
+  the arguments $\sy a$ and $\sy b$, which do not unify. Only $[\sy d]$
+  remains (Figure~\ref{fig:labels}):
+  \begin{leftdisplay}
+  r\bigl((P_{\sy c} + T)_{\Sym}\bigr) = [\sy d] = r\bigl((P +
+  T)_{\Sym}\bigr),
+  \end{leftdisplay}
+  whereas feeding back the plain residual $[\sy e^+(\sy a)]$, as a plain
+  programme, gives $[\sy e^+(\sy a)] + [\sy e^-(\sy b)] + [\sy d]$.
+\item \emph{Support.} Take the drop-out example,
+  Example~\ref{ex:eligibility}(2): $P = K + G$ and $T = [\sy e^-]$. The
+  execution on $\sy c$ drops $K$, so $P_{\sy c}$ has the one clause $G$,
+  labelled by itself, and as obligations the expressions of $P$, of which
+  $\sy c^-$ and $\sy c^+$ are inert for $\sy c$; pruned, the obligations
+  are $\{\sy e^+, \sy b^+, \sy b'^+\}$. Against $T$, the literal $\sy e^-$
+  is complementary to the obligation $\sy e^+$ but to no literal of $G$, so
+  $[\sy e^-]$ is never complete, while $G$ is:
+  \begin{leftdisplay}
+  r\bigl((P_{\sy c} + T)_{\Sym}\bigr) = G = r\bigl((P + T)_{\Sym}\bigr),
+  \end{leftdisplay}
+  whereas feeding back $G$ as a plain programme gives $[\sy e^-] + G$.
+\end{enumerate}
+\end{example}
+% status: partly Lean: item 1 for the pruned form of P_c, with the
+% obligations {e^+(x)}, given as computed here by hand
+% (EnrichedLabels.hidden): [d] is the only class against T
+% (EnrichedLabels.class_eq_dClass), and r((P + T)_S) = [d]
+% (Examples.Eligibility.direct_maximal), at main 8438f77d; by hand: the
+% computation of P_c and its pruning, and item 2, proof in the paper
+
+Lean checks case~(1) for the pruned form of $P_{\sy c}$, given as computed
+here: $[\sy d]$ is the only class against $T$, on both sides.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[node distance=9mm]
+\node[ts star=2, anchor=west] (ce) at (0,0)
+  {$\sy c^-(x)$\nodepart{two}$\sy e^+(x)$};
+\node[ts star, right=of ce] (ca) {$\sy c^+(\sy a)$};
+\draw[ts link] (ce.one south) to[bend right=40]
+  node[ts colour, below] {$\sy c$} (ca.south);
+\draw[ts arrow] ($(ca.east)+(5mm,0)$) --
+  node[ts colour, above] {on $\sy c$} ++(14mm,0) coordinate (out);
+\node[ts star, anchor=west] (lab) at ($(out)+(4mm,0)$)
+  {$(\sy e^+(\sy a) \mid \sy e^+(x))$};
+\node[ts note, anchor=north west] at ($(lab.south west)+(0,-2mm)$)
+  {obligations $\{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a)\}$;\\
+  pruned, $\{\sy e^+(x)\}$};
+\node[ts star, anchor=west] (lab2) at (0,-27mm)
+  {$(\sy e^+(\sy a) \mid \sy e^+(x))$};
+\node[ts star, right=12mm of lab2] (eb) {$\sy e^-(\sy b)$};
+\node[ts star, right=7mm of eb] (d) {$\sy d$};
+\draw[ts link] (lab2.north) to[bend left=30]
+  node[ts colour, above] {$\sy e$} (eb.north);
+\node[ts note, anchor=west] at ($(d.east)+(6mm,0)$) {only class: $[\sy d]$};
+\node[ts note, anchor=north west] at ($(lab2.south west)+(0,-2.5mm)$)
+  {labels $\sy e^+(x)$ and $\sy e^-(\sy b)$ complementary: a link; values
+  $\sy e^+(\sy a)$ and $\sy e^-(\sy b)$: not solvable};
+\end{tikzpicture}
+\caption{Labels at work (Example~\ref{ex:labels-at-work}(1)). Top:
+executing $P = [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ on $\sy c$
+keeps the expression $\sy e^+(x)$ as the label of the value
+$\sy e^+(\sy a)$, and among the obligations, with the other expressions of
+$P$, which are inert. Bottom: against $[\sy e^-(\sy b)] + [\sy d]$ the label
+is still complementary to $\sy e^-(\sy b)$, so neither list is complete
+alone, and the interaction linking them is not solvable; as in the direct
+execution of Figure~\ref{fig:instantiation}, $[\sy d]$ is the only class.}
+\label{fig:labels}
+\end{figure}
+
+Execution that remembers keeps, beside the values, the labels, the
+obligations and the symmetries, and it is again a programme, so it can be
+executed again beside a context. Under completeness the sets of plain
+residuals need no labels; under structural maximality all three are needed.
+Whether they suffice is the question of Section~\ref{sec:staging}: when the
+context is free of the symbols executed first, is the staged execution
+equivalent to the direct one?

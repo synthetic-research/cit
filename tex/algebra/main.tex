@@ -1,0 +1,59 @@
+% A Theory of Compositional Interaction II: Algebra.
+% Rewritten from architecture outline version 2 and the contract of the
+% rewrite. The notation, the preamble and the conventions are those of the
+% previous version of this paper (folder tex/algebra-of-execution at 48fd5914), with the
+% changes the contract lists.
+%
+% Conventions.
+% - It compiles with LuaLaTeX and BibTeX (fontspec, unicode-math, TeX Gyre
+%   Pagella and Pagella Math). The files are plain ASCII.
+% - After each theorem, proposition, lemma, corollary and fact, a comment
+%   gives its status, in one of these forms:
+%     % status: Lean <declarations>, at main <commit>
+%     % status: by hand, proof in the paper
+%     % status: cited, <the source and its result>
+%     % status: computed, <the check>
+%     % status: partly Lean: <what>; by hand: <what>
+%     % status: conjecture
+%     % status: open
+% - The companion papers are cited as [I], [III] and [IV], by the names of their
+%   results.
+
+\input{preamble}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+
+\tableofcontents
+
+\input{sections/s1-formula}
+\input{sections/s2-configurations}
+\input{sections/s3-contraction}
+\input{sections/s4-execution}
+\input{sections/s5-composition}
+\input{sections/s6-coefficients}
+\input{sections/s7-classical}
+\input{sections/s8-related}
+\input{sections/acknowledgements}
+
+\nocite{PaperI,PaperIII,PaperIV}
+% The bibliography is set ragged right: its long addresses leave justified
+% lines too loose.
+\begingroup
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references,refs-a,refs-b,refs-c,refs-d}
+\endgroup
+
+\appendix
+\section{Proofs}\label{app:proofs}
+\input{sections/app-proofs-contraction}
+\input{sections/app-proofs-execution}
+\input{sections/app-proofs-composition}
+\input{sections/app-proofs-coefficients}
+\input{sections/app-proofs-classical}
+\input{sections/app-checks}
+\input{sections/app-notation}
+\end{document}

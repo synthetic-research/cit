@@ -1,0 +1,1401 @@
+% Part E writes this file.
+\subsection{Proofs for Section~\ref{sec:plain}}\label{app:proofs-plain}%
+\label{plain:app}
+
+This subsection proves what Section~\ref{sec:plain} states with only the
+idea of a proof, and gives the examples, remarks and further limit results
+that it cites. Its four parts follow Sections~\ref{plain:completeness}
+to~\ref{plain:limits}. A final execution is on all symbols, as in
+$X_{\Sym}$, and for an execution $Y$, $\pz Y$ is its set of classes.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Under completeness}\label{plain:app-completeness}
+% ---------------------------------------------------------------------------
+
+\paragraph{Proof of Proposition~\ref{prop:inclusion}.}
+Let $\varepsilon \in \Int^{\cp}_B(Q + r(P^{\cp}_A))$, and consider its
+expansion, as described after the proposition. Its links are on $B$, since
+those of the copies are on $A \subseteq B$. A link of $\varepsilon$ joins
+complementary values, so in the expansion it joins complementary
+expressions, since complementarity descends from instances
+(Fact~\ref{fact:descent}). The expansion is connected, since $\varepsilon$
+and each copy are. It is solved in two stages, inside each copy by a
+renaming of $\theta_\kappa$, which sends the expressions at its unlinked
+occurrences to the values of $r_\kappa$, and then by a principal unifier of
+the equations of $\varepsilon$; so it is solvable, and its plain residual is
+that of $\varepsilon$, up to renaming (Fact~\ref{fact:staged-unification}).
+An unlinked occurrence of the expansion is one of $\varepsilon$, or one of a
+copy at a position of $r_\kappa$ that $\varepsilon$ leaves unlinked; it
+holds an expression with the symbol of the value there, which is not on $B$
+since $\varepsilon$ is complete on $B$. So the expansion lies in
+$\Int^{\cp}_B(Q + P)$. An isomorphism of staged interactions keeps the
+clause of each instance and its positions, so it extends to the expansions,
+and expansion maps staged classes to direct classes, keeping plain
+residuals.
+
+\paragraph{The roots.}
+The test $\perp^{\mathrm{roots}}$ asks for exactly one class, whose plain
+residual is the roots (Definition~\ref{def:tests}).
+
+\begin{example}[$\perp^{\mathrm{roots}}$ under staging]%
+\label{ex:roots-staging}
+Under completeness, with the first stage on $\{\sy a\}$, which is private
+to $P$, the tests on all symbols, and a constant $\sy p$,
+\begin{leftdisplay}
+&\rowlabel{parts} && P = [\sy p, \sy a^+, \sy b^+] + [\sy a^-] +
+  [\sy a^-, \sy d^+], \qquad T = [\sy b^-],\\
+&\rowlabel{first stage} && r(P^{\cp}_{\sy a}) = [\sy p, \sy b^+] +
+  [\sy p, \sy b^+, \sy d^+],\\
+&\rowlabel{staged} && r\bigl((T + r(P^{\cp}_{\sy a}))^{\cp}_{\Sym}\bigr)
+  = [\sy p], \qquad \operatorname{roots}\bigl(T + r(P^{\cp}_{\sy a})\bigr)
+  = [\sy p, \sy p],\\
+&\rowlabel{direct} && r\bigl((T + P)^{\cp}_{\Sym}\bigr) = [\sy p],
+  \qquad \operatorname{roots}(T + P) = [\sy p].
+\end{leftdisplay}
+So $T \perp^{\mathrm{roots}} P$, and not $T \perp^{\mathrm{roots}}
+r(P^{\cp}_{\sy a})$, on sets and on counts. At once, the one class links
+$[\sy p, \sy a^+, \sy b^+]$ to $[\sy a^-]$ and to $[\sy b^-]$; no class
+contains $[\sy a^-, \sy d^+]$, whose literal $\sy d^+$ is required and has
+no partner. In the first stage, $[\sy p, \sy a^+, \sy b^+]$ is linked to
+$[\sy a^-]$ or to $[\sy a^-, \sy d^+]$, which gives two classes, and both
+carry the term $\sy p$. Against $T$, the staged programme has one class,
+$[\sy b^-]$ linked to $[\sy p, \sy b^+]$, but the roots of $T +
+r(P^{\cp}_{\sy a})$ hold the term $\sy p$ twice. Under structural
+maximality $\sy d^+$ has no partner and is not required, the classes with
+$[\sy a^-, \sy d^+]$ are kept, and $\perp^{\mathrm{roots}}$ fails on both
+sides.
+\end{example}
+% status: Lean Examples.RootsStaging.direct_roots,
+% Examples.RootsStaging.staged_oneClass,
+% Examples.RootsStaging.staged_not_roots,
+% Examples.RootsStaging.staged_not_rootsSets,
+% Examples.RootsStaging.Maximal.direct_not_roots,
+% Examples.RootsStaging.Maximal.staged_not_roots,
+% Examples.RootsStaging.direct_printedRoots,
+% Examples.RootsStaging.staged_not_printedRoots, at main 8438f77d
+
+\begin{remark}[Where every literal has a partner]\label{rem:mll}
+Every interaction accepted on $A$ under completeness is accepted on $A$
+under structural maximality. If every literal on $A$ of a plain programme
+$P$ has a partner in $P$, the two completions on $A$ require the same
+literals, so $\Int^{\cp}_A(P)$ and $\Int_A(P)$ have the same objects and
+isomorphisms, and $\#(r(P^{\cp}_A)) = \#(r(P_A))$. If moreover every
+literal on $A$ of a test $T$ has a partner in $T$, the same holds for $T +
+P$, and $\perp^{\mathrm{fin}}$ and $\perp^1$ give the same verdicts under
+both completions. ES2022's proof structures of multiplicative linear logic
+and their tests are of this kind; Lean proves this, but does not rebuild
+ES2022's Theorem~4.31.
+\end{remark}
+% status: Lean EveryLiteralHasPartner.complete_iff,
+% EveryLiteralHasPartner.accepted_iff,
+% EveryLiteralHasPartner.finiteClasses_iff,
+% EveryLiteralHasPartner.oneClass_iff,
+% ES2022.MLL.ProofStructure.everyLiteralHasPartner,
+% ES2022.MLL.ProofStructure.accepted_iff,
+% ES2022.MLL.ProofStructure.oneClass_iff,
+% ES2022.MLL.ProofStructure.finiteClasses_iff,
+% Interaction.accepted_maximal_of_closed, at main 8438f77d
+
+\begin{proof}
+An unlinked occurrence is required under completeness on $A$ when it holds
+a literal on $A$, and under structural maximality when it holds a literal
+on $A$ complementary to an obligation, here an expression of $P$. So every
+occurrence required under structural maximality is required under
+completeness, which gives the first statement. Under the hypothesis, every
+literal on $A$ of $P$ is complementary to an expression of $P$, and the two
+requirements agree; isomorphisms do not depend on the completion. A
+literal on $A$ of $T + P$ has a partner in $T$ or in $P$, so the second
+part follows.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Under structural maximality}\label{plain:app-maximality}
+% ---------------------------------------------------------------------------
+
+Table~\ref{tab:irredundance} gives the witnesses of
+Proposition~\ref{prop:irredundance}. The first two rows are competition,
+the third is drop-out, the next three are instantiation, and the last is
+witness symmetry.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{0.2\textwidth}L{0.22\textwidth}L{0.17\textwidth}%
+  L{0.13\textwidth}L{0.17\textwidth}@{}}
+\toprule
+Fails & $P$ & $Q$ & $\Dir$ & $\St$ \\
+\midrule
+\cond{separated}, counts & $[\sy c^+] + [\sy c^-]$ &
+  $[\sy c^-] + [\sy c^+]$ & $\emptyconf$, 4 classes &
+  $\emptyconf$, 2 classes \\
+\cond{separated}, sets & $[\sy c^+, \sy d] + [\sy c^-]$ &
+  $[\sy c^-, \sy a] + [\sy c^+]$ &
+  $\{\emptyconf, [\sy d],\allowbreak [\sy a], [\sy d, \sy a]\}$ &
+  $\{[\sy d], [\sy a]\}$ \\
+\cond{finds partners}, by drop-out & $K + G$ & $[\sy e^-]$ & $\{G\}$ &
+  $\{[\sy e^-], G\}$ \\
+\cond{keeps partners} and \cond{finds partners}, by instantiation &
+  $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ &
+  $[\sy e^-(\sy b)] + [\sy d]$ & $\{[\sy d]\}$ &
+  $\{[\sy e^+(\sy a)],\allowbreak [\sy e^-(\sy b)],\allowbreak
+  [\sy d]\}$ \\
+\cond{keeps partners} only &
+  $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)] + [\sy e^+(\sy b)]$ &
+  $[\sy e^-(\sy b)] + [\sy d]$ & $\{\emptyconf, [\sy d]\}$ &
+  $\{\emptyconf, [\sy e^+(\sy a)],\allowbreak [\sy d]\}$ \\
+\cond{finds partners} only, by instantiation &
+  $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ &
+  $[\sy e^-(\sy b)] + [\sy e^-(\sy a)] + [\sy d]$ &
+  $\{\emptyconf, [\sy d]\}$ &
+  $\{\emptyconf, [\sy e^-(\sy b)],\allowbreak [\sy d]\}$ \\
+\cond{rigid}, counts & $[\sy b^+, \sy b^-, \sy e^+]$ &
+  $[\sy e^-, \sy a] + [\sy e^-, \sy d]$ &
+  $[\sy a, \sy d]$ once, $[\sy a, \sy a, \sy d]$ once &
+  $[\sy a, \sy d]$ twice, $[\sy a, \sy a, \sy d]$ three times \\
+\bottomrule
+\end{tabular}
+\caption{An irredundant family of witnesses, under structural maximality on
+all symbols, with $K$ the stuck list of Lemma~\ref{lem:stuck} and $G$ that
+of Example~\ref{ex:tripleA}. The sets are the plain residuals,
+$\Res(\Dir)$ and $\Res(\St)$. In each row the conditions not named hold;
+in the last row \cond{finds partners} holds through the class of the loop,
+one instance whose $\sy b^+$ is linked to its own $\sy b^-$.}
+\label{tab:irredundance}
+\end{table}
+
+\paragraph{The rows of Table~\ref{tab:irredundance}.}
+We derive by hand the rows where only \cond{keeps partners} or only
+\cond{finds partners} fails, and the last row, under structural maximality
+on all symbols in both stages. In the first two the classes have trivial
+automorphism groups, so \cond{rigid} holds, and \cond{separated} holds
+because $\sy c$ occurs only in $P$ and $\sy e$ only positively in $P$.
+
+\emph{Only \cond{keeps partners} fails.} Let $P = [\sy c^-(x), \sy e^+(x)]
++ [\sy c^+(\sy a)] + [\sy e^+(\sy b)]$ and $Q = [\sy e^-(\sy b)] + [\sy d]$.
+In $P$ only the literals $\sy c^-(x)$ and $\sy c^+(\sy a)$ are required, so
+$r(P_{\Sym}) = [\sy e^+(\sy a)] + [\sy e^+(\sy b)]$, the first from the pair
+linked on $\sy c$, with $x = \sy a$. In the staged programme $[\sy e^-(\sy
+b)]$ and $[\sy e^+(\sy b)]$ are required and $[\sy e^+(\sy a)]$ is not, so
+$\Res(\St) = \{\emptyconf, [\sy e^+(\sy a)], [\sy d]\}$. At once, the first
+list of $P$ would need $x = \sy a$ for its $\sy c^-$ and $x = \sy b$ for its
+required $\sy e^+$, so no class contains it, nor $[\sy c^+(\sy a)]$, whose
+only partner is in it; so $\Res(\Dir) = \{\emptyconf, [\sy d]\}$. The value
+$\sy e^+(\sy a)$ of $\sy e^+(x)$ has lost the partner $\sy e^-(\sy b)$, so
+\cond{keeps partners} fails, and \cond{finds partners} holds through $[\sy
+e^+(\sy b)]$.
+
+\emph{Only \cond{finds partners} fails.} Let $P = [\sy c^-(x), \sy e^+(x)]
++ [\sy c^+(\sy a)]$ and $Q = [\sy e^-(\sy b)] + [\sy e^-(\sy a)] + [\sy d]$.
+Then $r(P_{\Sym}) = [\sy e^+(\sy a)]$. In the staged programme $\sy e^-(\sy
+a)$ and $\sy e^+(\sy a)$ are required and $\sy e^-(\sy b)$ is not, so
+$\Res(\St) = \{\emptyconf, [\sy e^-(\sy b)], [\sy d]\}$. At once every
+literal with symbol $\sy c$ or $\sy e$ is required; $[\sy e^-(\sy b)]$ would
+need $x = \sy b$ and $x = \sy a$, so the classes are the chain $[\sy e^-(\sy
+a)] \lk{\sy e} [\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]$ and
+$[\sy d]$, and $\Res(\Dir) = \{\emptyconf, [\sy d]\}$. The value $\sy e^+(\sy
+a)$ keeps the partner $\sy e^-(\sy a)$, so \cond{keeps partners} holds,
+and no value is a partner of $\sy e^-(\sy b)$, so \cond{finds partners}
+fails.
+
+\emph{The last row.} Let $P = [\sy b^+, \sy b^-, \sy e^+]$ and $Q = [\sy
+e^-, \sy a] + [\sy e^-, \sy d]$. The literals $\sy b^\pm$ are required, so
+the classes of $P_{\Sym}$ are the directed cycles of $k \ge 1$ instances,
+each $\sy b^+$ linked to the next instance's $\sy b^-$, with the rotations
+as automorphisms; $r(P_{\Sym})$ has, for each $k$, the list of $k$ literals
+$\sy e^+$. A staged class attaches an instance of $[\sy e^-, \sy a]$ or of
+$[\sy e^-, \sy d]$ at each position of such a list, and positions are fixed,
+so there is one staged class for each nonempty word in $\sy a$ and $\sy d$.
+A direct class attaches them to the instances of a cycle, up to rotation, so
+there is one for each necklace. The words $\sy a \sy d$ and $\sy d \sy a$
+form one necklace, and so do $\sy a \sy a \sy d$, $\sy a \sy d \sy a$ and
+$\sy d \sy a \sy a$, which gives the counts of the table. The rotation of
+the cycle of two instances moves its unlinked occurrences, so \cond{rigid}
+fails; the other three conditions hold, since $\sy b$ occurs only in $P$,
+and every value $\sy e^+$ is a partner of $\sy e^-$.
+
+\begin{remark}[Mechanisms without disagreement]\label{rem:coincidence}
+A mechanism can be present while the two sides agree. In the first row of
+Table~\ref{tab:irredundance}, competition changes counts but not plain
+residuals. Under structural maximality on all symbols, take $P = K$ and $Q
+= [\sy e^-, \sy q^+, \sy q^+, \sy q^-]$. The literal $\sy e^-$ loses its
+only partner, the $\sy e^+$ of $K$, by drop-out, and \cond{finds partners}
+fails, yet $r(P_{\Sym}) = \zs$ and $\St = \Dir = \zs$: the list of $Q$ is
+stuck too, as in Lemma~\ref{lem:stuck} with $\sy q$ in place of $\sy c$.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{lem:stuck}, $P_{\Sym}$ has no class, so $r(P_{\Sym}) = \zs$
+and the staged programme is $Q$ alone. In $Q$, and in $Q + K$, the only
+clause with a literal of symbol $\sy q$ is $[\sy e^-, \sy q^+, \sy q^+,
+\sy q^-]$, and the count in the proof of Lemma~\ref{lem:stuck} applies to
+its two literals $\sy q^+$ and its one $\sy q^-$: no accepted interaction
+contains it. By the lemma, none contains $K$ either. So both sides have no
+class. The literal $\sy e^-$ has the partner $\sy e^+$ in $P$, none in $Q$,
+and none in $r(P_{\Sym}) = \zs$.
+\end{proof}
+
+\paragraph{Competition with labels.}
+For Proposition~\ref{prop:H} without \cond{private}, let $P := [\sy b^+] +
+[\sy b^-]$ and $Q := [\sy b^-, \sy d]$, with both stages on $\{\sy b\}$.
+Then
+\begin{leftdisplay}
+&r\bigl((P + Q)_{\sy b}\bigr) = \emptyconf + [\sy d], \qquad
+  r\bigl((P_{\sy b} + Q)_{\sy b}\bigr) = \emptyconf.
+\end{leftdisplay}
+At once, the $\sy b^+$ of $P$ is linked to either $\sy b^-$, and the term
+$\sy d$ is never required. The first stage links the two lists of $P$, so
+$P_{\sy b}$ has one empty labelled list, with the obligations $\sy b^+$ and
+$\sy b^-$. Against it, the literal $\sy b^-$ of $Q$ is complementary to the
+obligation $\sy b^+$, hence required, and has no partner among the labels,
+so no accepted interaction contains $Q$.
+
+\begin{proposition}[Redundancy under the hypotheses of the Lean library]%
+\label{prop:redundancy}
+In the setting of Proposition~\ref{prop:H}, with the first stage on $A$
+and the second on $B \supseteq A$, suppose that executing $P$ on $A$ only
+renames, by a one-to-one map of variables, the unlinked literals whose
+symbol lies in $B \setminus A$ (\emph{semantic separation}), and that every
+clause of $P$ has an instance in some interaction over $P$ accepted on $A$
+(\emph{normalisation}). Each of
+\begin{leftdisplay}
+&(P_A)^\flat + Q \qquad\text{and}\qquad r(P_A) + Q
+\end{leftdisplay}
+has one labelled list for each class of $\Int_A(P)$ and one for each clause
+of $Q$, and the two have the same interactions accepted on $B$, with the
+same isomorphisms and the same plain residuals. So
+Proposition~\ref{prop:H} gives
+\begin{leftdisplay}
+&\Res\bigl(r((r(P_A) + Q)_B)\bigr) = \Res\bigl(r((P + Q)_B)\bigr),
+\end{leftdisplay}
+the conclusion of the Lean library's staging theorem.
+\end{proposition}
+% status: partly Lean: the conclusion, Staging.sameResolvents_preExecution
+% (F29), at main 8438f77d; by hand: its derivation from Proposition prop:H,
+% proof in the paper
+
+\begin{proof}
+Let $\delta_\kappa$ be the representative of a class $\kappa$ of
+$\Int_A(P)$, and consider an unlinked occurrence of $\delta_\kappa$ with
+expression $e$, the label of the corresponding position of $(P_A)^\flat$,
+and value $e[\theta_\kappa]$, the expression of $r(P_A)$ there. If $e$ is
+a literal with its symbol in $A$, then $e$ is complementary to no literal of
+$P$, by structural maximality, so by Fact~\ref{fact:descent}
+$e[\theta_\kappa]$ is complementary to no value of $r(P_A)$; and no literal
+of $Q$ has its symbol in $A$. If its symbol is in $B \setminus A$, then
+$e[\theta_\kappa]$ is a renaming of $e$, by semantic separation. Other
+occurrences are complementary to nothing with a symbol in $B$, and the
+occurrences of $Q$ have the same labels on both sides. So the same pairs of
+occurrences with a symbol in $B$ have complementary labels on both sides,
+and the two programmes have the same interactions admissible on $B$.
+Equations read values, which are the same, so solvability and plain
+residuals agree; both programmes have trivial groups and the same indices,
+so they have the same isomorphisms. The obligations are the expressions of
+$P$ and of $Q$ on the side of $(P_A)^\flat$, since execution keeps
+obligations (Proposition~\ref{prop:execution-programme}), and the values of
+$r(P_A)$ and the expressions of $Q$ on the plain side. An unlinked
+occurrence with its symbol in $A$ is required on neither side: its label is
+complementary to no obligation, as above. Every literal $\ell$ of $P$ with
+its symbol in $B \setminus A$ lies, by normalisation, at an instance of
+some $\delta_\kappa$, where its occurrence is unlinked, since every link of
+an interaction admissible on $A$ has its symbol in $A$; so a renaming of
+$\ell$ is a value of $r(P_A)$, by semantic separation. Conversely, every
+value with its symbol in $B \setminus A$ is a renaming of a literal of $P$.
+So the obligations with their symbol in $B \setminus A$ agree up to
+renaming, and an unlinked occurrence is required on one side exactly when
+it is on the other. By Proposition~\ref{prop:embedding}, the execution of
+the plain side is the plain execution of Section~\ref{sec:calculus}, the
+one that the Lean library uses.
+\end{proof}
+
+Semantic separation thus makes the labels redundant, as it rules out
+instantiation, and normalisation makes the support redundant, as it rules
+out drop-out.
+
+\begin{remark}[Staging by parts with labels]\label{rem:B2prime}
+Let the first stage execute every symbol of $P$, and let $Z := (Q +
+(P_{\Sym})^\flat)_{\Sym}$, the labelled staged execution of $Q + P$. Then
+$\Res(Z) = \Res((Q + P)_{\Sym})$ under \cond{separated} alone, and $\#(Z) =
+\#((Q + P)_{\Sym})$ under \cond{separated} and \cond{rigid}: labels and
+obligations remove lost eligibility, and competition remains.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $Y$ be a skeletal presentation of $P_{\Sym}$, with a representative
+$\delta_\kappa$ of each class $\kappa$ of $\Int_{\Sym}(P)$. Then
+$(P_{\Sym})^\flat = Y^\flat$ has the labelled list $\res(\delta_\kappa)$ for
+each $\kappa$, with the expressions of $P$ at the unlinked occurrences of
+$\delta_\kappa$ as labels, and its obligations are the expressions of $P$
+(Proposition~\ref{prop:private-execution}); and $Z = (Q +
+Y^\flat)_{\Sym}$. No link of an interaction over $Y^\flat + Q$ joins two
+residual instances, or two positions of one: their labels are expressions
+at unlinked occurrences of classes of $P$ on all symbols, which are
+complementary to no literal of $P$.
+
+\emph{Expansion.} Let $\Gamma \in \Int_{\Sym}(Y^\flat + Q)$, and replace
+each residual instance $v$ by a copy of $\delta_{\kappa(v)}$, its variables
+renamed apart, attaching each link of $\Gamma$ at a position of $v$ to the
+unlinked occurrence that the position comes from. As in the proof of
+Proposition~\ref{prop:inclusion}, the result $\Delta$ is an interaction
+over $P + Q$, connected, admissible on $\Sym$ and solvable, with a residual
+that is a variant of that of $\Gamma$
+(Fact~\ref{fact:staged-unification}). Its unlinked occurrences are those of
+$\Gamma$, with the same labels, and the obligations $\ob(Y^\flat + Q)$, the
+expressions of $P$ and of $Q$, are $\ob(P + Q)$; so $\Delta$ is complete.
+An isomorphism of interactions over $Y^\flat + Q$ keeps the index of each
+instance, since the groups are trivial, and so induces one between the
+expansions. This gives a map from the classes of $Z$ to those of $(Q +
+P)_{\Sym}$ that keeps residuals up to variants, under no hypothesis.
+
+\emph{Collapse, under \cond{separated}.} Let $\Delta \in \Int_{\Sym}(Q +
+P)$, and $b$ one of its blocks (Definition~\ref{def:blocks}, with $A :=
+\Sym$). An unlinked occurrence of $b$ is either unlinked in $\Delta$, and
+then not required relative to the expressions of $P + Q$, or linked by a
+cross link, and then its label is complementary to a literal of $Q$, hence,
+by \cond{separated}, to no literal of $P$. So $b$, with the links of
+$\Delta$ between its instances, is accepted over $P$ on $\Sym$, and lies in
+a class $\kappa$. Replacing each block by an instance of
+$\res(\delta_\kappa)$, through an isomorphism $b \to \delta_\kappa$, and
+attaching each cross link at the corresponding position gives an
+interaction $\Gamma$ over $Y^\flat + Q$ whose expansion is isomorphic to
+$\Delta$; $\Gamma$ is connected, admissible and complete since $\Delta$ is,
+and solvable, since a unifier of the equations of $\Delta$, which factors
+through the principal unifier of each block
+(Fact~\ref{fact:staged-unification}), solves the equations of $\Gamma$. So
+the map is onto, and $\Res(Z) = \Res((Q + P)_{\Sym})$.
+
+\emph{Counts, under \cond{separated} and \cond{rigid}.} Since no link joins
+two residual instances, the blocks of an expansion are the inserted copies.
+An isomorphism between two expansions keeps the index of each instance,
+hence the blocks; on each copy it is an automorphism $\alpha_v$ of
+$\delta_{\kappa(v)}$, and it induces an isomorphism onto the other
+interaction from the reattachment $\Gamma^\alpha$ of the first by these
+automorphisms (Definition~\ref{def:rigidity}). If every such automorphism
+fixes each unlinked occurrence of $\delta_{\kappa(v)}$, then $\Gamma^\alpha
+= \Gamma$, and the map is injective. \cond{rigid} gives this for every
+class whose plain residual is the list of an instance in an interaction
+accepted over $Q + r(P_{\Sym})$. That covers every residual instance of an
+interaction $\Gamma$ accepted over $Y^\flat + Q$: $\Gamma$, with values in
+place of labels, is an interaction over $Q + r(P_{\Sym})$ accepted on
+$\Sym$. Its links join values that unify, hence complementary ones; and an
+unlinked occurrence whose value were complementary to a literal of $Q$ or of
+$r(P_{\Sym})$ would, by Fact~\ref{fact:descent}, have a label complementary
+to a literal of $Q$ or of $P$, and would be required in $\Gamma$. So under
+\cond{separated} and \cond{rigid} the map is a bijection that keeps
+residuals up to variants. \cond{separated} cannot be dropped, since
+competition remains: for the triple $\mathcal{A}^*$, with $P = [\sy c^+] +
+[\sy c^-] + G$ and $Q = [\sy c^-, \sy d]$, $\Res(Z) = \Res(\emptyconf + G)$,
+since $\sy c^-$ is complementary to the obligation $\sy c^+$ and has no
+partner among the labels, while $\Res((Q + P)_{\Sym}) = \Res([\sy d] +
+\emptyconf + G)$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{The representation results}\label{app:representations}
+% ---------------------------------------------------------------------------
+
+\paragraph{Criteria.}
+A representation scheme assigns to each plain module $P$, with private
+symbols $H$, a representation $I(P)$, with a sum with contexts and an
+execution with no context. We ask of it:
+\begin{description}
+\item[Normal form:] no link remains between two private literals of
+  $I(P)$, and $I$ is idempotent up to redundant obligations;
+\item[Projection:] executing $I(P)$ with no context agrees with
+  $P_{\Sym}$;
+\item[Economy:] $I(P)$ depends only on the part of $P_{\Sym}$ with no
+  unlinked public occurrence, on the private residuals, and on data indexed
+  by unlinked public occurrences or by public literals;
+\item[Compositionality:] executing $I(P)$ against any context $T$
+  agrees with $(P + T)_{\Sym}$ in the reading stated, and the
+  representations of two modules, neither with a literal on the other's
+  private symbols, compose by sums.
+\end{description}
+Economy is informal: a theorem about it would need a definition of it
+first. The residual programme meets projection, since $(P_H)_{\Sym} \simeq
+P_{\Sym}$ (Theorem~\ref{thm:staging} with $W = \zs$), and
+compositionality, since
+$(P_H + T)_{\Sym} \simeq (P + T)_{\Sym}$ for every context $T$, and $(P +
+P')_{H \cup H'} \simeq P_H + P'_{H'}$ when neither $P$ nor $P'$ has a
+literal on the other's private symbols (Corollaries~\ref{cor:laws}
+and~\ref{cor:sets}); with the groups forgotten, it meets both on sets, and
+on counts under rigidity (Theorem~\ref{thm:forgetting}). It meets economy
+as far as that criterion goes: the private classes with no unlinked public
+occurrence are classes of $P_{\Sym}$, the others are recorded by their
+residuals, and of the obligations only the public literals act; the terms
+and the private literals that are not labels are inert and may be pruned
+(Proposition~\ref{prop:private-execution}).
+
+Taken literally, the normal form fails for the stub encodings: a stub
+contains private literals that are required. What matters about a stub is
+that it occurs in no accepted interaction. So the normal form splits into
+two forms. Its \emph{structural} form, for a programme, is that no private label is
+complementary to an obligation; it holds for $P_H$, since a label of $P_H$
+on $H$ sits at an unlinked occurrence of an interaction complete on $H$
+relative to the expressions of $P$, and so is complementary to none of
+them, and it gives idempotence,
+$(P_H)_H \simeq P_H$ (Corollary~\ref{cor:laws}). Its
+\emph{observational} form is the observational normal form of
+Section~\ref{plain:representations}: no accepted interaction over the
+representation and a context has a link on a private symbol.
+
+\paragraph{The observational normal form.}
+Let $W$ be a context for $H$. No label of $W$ is a literal on $H$, so a
+link on $H$ in an interaction over $P_H + W$ would join two positions of
+residual instances. Their labels are expressions of $P$ at unlinked
+occurrences of classes of $P$ on $H$, and such a label, a literal on $H$,
+is complementary to no expression of $P$, or its occurrence would have
+been required; so no such link exists. The same holds over $(P_H)^\flat + W$,
+which has the same labels; obligations create no link, since links read
+labels. In the two stub encodings, against a context free of $g$, no
+accepted interaction contains a stub (Theorem~\ref{thm:stubs}), so no link
+is on $g$, and the other labelled lists are those of $(P_H)^\flat$, with
+their labels or, for a ground module, with their values, which are their
+labels; the same argument applies. It applies also to the plain programme
+$P^{\mathrm{stub}}$ of Proposition~\ref{prop:plain-residuals}, whose labels
+are its values: by Fact~\ref{fact:descent}, two of its private values that
+were complementary would have complementary labels in $(P_H)^\flat$,
+which the argument above excludes. Under completeness, $r(P^{\cp}_H)$
+has no literal on $H$ at all. A class that uses a gadget contains its link
+on the private symbol $h_C$ (Proposition~\ref{prop:gadget}), so the gadget
+fails the observational normal form as soon as some class uses one.
+
+\paragraph{Proof of Theorem~\ref{thm:stubs}.}
+Let $Z := X^\circ + \Stub(S) + W$. The expressions of a stub are its
+labels, so up to renaming $\ob(Z) = \ob(X + W) \cup \{g^+, g^-\}$. Let
+$\Gamma$ be an interaction over $Z$ accepted on $B$, with $n$ instances of
+stubs. Each occurrence of $g$ is complementary to the obligation $g^+$ or
+$g^-$, so it is linked, and only to an occurrence of $g$ with the opposite
+sign, since $W$ is free of $g$. The $2n$ occurrences of $g^+$ and the $n$
+of $g^-$ are thus paired one to one, so $n = 0$. An interaction over
+$X^\circ + W$ is one over $X + W$, with the same links and equations, and
+an unlinked occurrence, whose symbol is not $g$, is required relative to
+$\ob(Z)$ exactly when it is required relative to $\ob(X + W)$. So the two
+groupoids have the same objects and isomorphisms, and the same residuals.
+
+\paragraph{Proof of Theorem~\ref{thm:B2}.}
+Let $\Lambda := \lit_{\Sym \setminus H}(P)$, so that $\Stub(P) =
+\Stub(\Lambda)$. A narrow plain context has no private literal and uses no
+fresh symbol, so it is free of $H$ and of $g$. Let $Y$ be $(P_H)^\flat$
+with its obligations pruned to its labels and $\Lambda$. By
+Proposition~\ref{prop:private-execution} the pruned expressions are inert
+for $H$, and $T$ is free of $H$, so by Lemma~\ref{lem:pruning}
+$\Int_{\Sym}(Y + T) = \Int_{\Sym}((P_H)^\flat + T)$, up to the obligations.
+The obligations of $Y$ are $\labels(Y) \cup \Lambda$, so
+Theorem~\ref{thm:stubs}, with $X := Y$, $S := \Lambda$, $W := T$ and $B :=
+\Sym$, gives $\Int_{\Sym}(P^{\mathrm{lab}} + T) = \Int_{\Sym}(Y + T)$, with
+the same residuals; note that $Y^\circ = ((P_H)^\flat)^\circ$. By
+Theorem~\ref{thm:forgetting}(1), with $X := P$, $A := H$, $B := \Sym$ and $W
+:= T$, these residuals are those of $(P + T)_{\Sym}$. If every class of
+$\Int_H(P)$ is a tree, $\rigpub{H}{\Sym}$ holds for $P$, whose groups are
+trivial (Theorem~\ref{thm:forgetting}(3)), and the counts agree as well;
+when $\Int_H(P)$ has finitely many classes, each is a tree
+(Fact~\ref{fact:covers}). If $P$ is ground, a substitution fixes every
+expression of $P$, so the value at each unlinked occurrence of a class of
+$\Int_H(P)$ is the expression of $P$ there, which is its label. So
+$P^{\mathrm{lab}}$ is the plain programme $P^{\mathrm{stub}}$, each
+expression labelled by itself, with its expressions as obligations, up to
+degrees, which residuals and counts do not read.
+
+\paragraph{Two facts.}
+For a plain module $P$ with private symbols $H$, a skeletal presentation of
+$P_H$ chooses a representative $\delta_\kappa$ of each class $\kappa$ of
+$\Int_H(P)$, and has the labelled list $\res(\delta_\kappa)$: the values at
+the unlinked occurrences of $\delta_\kappa$ under its principal unifier
+$\theta_\kappa$, labelled by the expressions of $P$ there. Its obligations
+are the expressions of $P$; those that are terms or private literals are
+labels of $P_H$ or inert in it for $H$
+(Proposition~\ref{prop:private-execution}). The programme $(P_H)^\flat$ has
+the same labelled lists and obligations, with trivial groups. Two facts
+recur. In a class of a plain programme $P$ on a set of symbols $A$, the
+expression at an unlinked occurrence, when it is a literal $\ell$ with its
+symbol in $A$, has no partner in $P$, by structural maximality. And by
+Fact~\ref{fact:descent}, if the value $e$ of a labelled expression $(e \mid
+e')$ is complementary to a literal $m$, or to the value $e_1$ of another
+labelled expression $(e_1 \mid e'_1)$, then its label $e'$ is
+complementary to $m$, or to $e'_1$.
+
+\begin{proposition}[Plain residuals]\label{prop:plain-residuals}
+Let $P$ be a plain module with private symbols $H$, and suppose that every
+value of $P_H$ that is a public literal is a renaming of its label. Let $V$
+be the programme with one labelled list for each class $\kappa$ of
+$\Int_H(P)$, the plain residual $r(\delta_\kappa)$ labelled by itself, with
+trivial groups, weights and degrees $1$, and with its expressions and the
+expressions of $P$ as obligations. Then, for every programme $W$ free of $H$
+and every set of symbols $B$, the groupoids $\Int_B(V + W)$ and
+$\Int_B((P_H)^\flat + W)$ have the same objects and the same isomorphisms,
+and each object has the same plain residual in both. Hence, for every
+programme $W$ free of $H$,
+\begin{leftdisplay}
+&\Res\bigl(r((V + W)_{\Sym})\bigr) = \Res\bigl(r((P + W)_{\Sym})\bigr),
+\end{leftdisplay}
+and the two have the same counts when $\rigpub{H}{\Sym}$ holds for $P$. The
+same holds for the execution on $\Sym$ with the plain programme
+$P^{\mathrm{stub}} = r(P_H) + \Stub(P)$ in place of $V$, for every
+programme $W$ free of $H$ and of $g$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The programmes $V$ and $(P_H)^\flat$ have the same indices, the same values
+and trivial groups; their labels differ only at positions where a value is
+not a renaming of its label, which hold private literals or terms. A private
+position of $(P_H)^\flat$, with label $e'$, is an unlinked occurrence of a
+class of $P$ on $H$, so $e'$ is complementary to no literal of $P$. The
+labels of $(P_H)^\flat$ are expressions of $P$, and those of $V$ are values,
+which are instances of expressions of $P$. Hence, by
+Fact~\ref{fact:descent}, neither $e'$ nor its value is complementary to an
+expression of $P$ or to a label of either programme; and no label or
+obligation of $W$ is a literal on $H$, since $W$ is free of $H$. So private
+positions are complementary to no label and to no obligation on either
+side, and terms never are. At a public position, label and value are
+renamings of each other, so they are complementary to the same literals.
+Hence the same pairs of occurrences have complementary labels, and the two
+programmes have the same interactions with $W$, admissible on the same sets
+of symbols. Equations read values, which are the same, so solvability and
+plain residuals agree. The obligations are
+\begin{leftdisplay}
+&\ob(P) \cup \ob(W) \qquad\text{and}\qquad \ob(P) \cup \{\text{the values of
+  } V\} \cup \ob(W),
+\end{leftdisplay}
+since the expressions of $P$ are the obligations of $P_H$
+(Proposition~\ref{prop:private-execution}). A literal complementary to a
+value is complementary to the expression of $P$ of which it is an instance,
+by Fact~\ref{fact:descent}, so the values add no required literal; labels at
+public positions agree up to renaming, and private positions are required on
+neither side. So an unlinked occurrence is required on one side exactly when
+it is on the other. Both programmes have trivial groups and the same
+indices, so an isomorphism of interactions over one is an isomorphism over
+the other, with the same action on the instances of $W$.
+
+Hence $\Res(r((V + W)_{\Sym})) = \Res(r(((P_H)^\flat + W)_{\Sym}))$, with the
+same counts. By Theorem~\ref{thm:forgetting}(1), with $X := P$, $A := H$
+and $B := \Sym$, $\Res(((P_H)^\flat + W)_{\Sym}) = \Res((P + W)_{\Sym})$, and
+forgetting the labels gives the plain residuals. When $\rigpub{H}{\Sym}$
+holds for $P$, $((P_H)^\flat + W)_{\Sym}$ and $(P + W)_{\Sym}$ have the
+same counts (Theorem~\ref{thm:forgetting}(2) and~(3)), and so do their
+plain residuals.
+
+For stubs, prune first. Let $\Lambda := \lit_{\Sym \setminus H}(P)$. An
+expression of $P$ that is a term is inert in $V$ for $H$, and so is one that
+is a private literal $o$: a value of $V$ complementary to $o$ would, by
+Fact~\ref{fact:descent}, have as its label in $(P_H)^\flat$ an expression of
+$P$, at an unlinked occurrence of a class on $H$, complementary to $o$, and
+that occurrence would be required. By Lemma~\ref{lem:pruning}, the programme
+$V'$, which is $V$ with its obligations pruned to its labels and $\Lambda$,
+has the same interaction groupoids as $V$ against every programme free of
+$H$, up to the obligations. Theorem~\ref{thm:stubs}, with $X := V'$, $S :=
+\Lambda$ and $B := \Sym$, gives $\Int_{\Sym}(V'^\circ + \Stub(\Lambda) + W)
+= \Int_{\Sym}(V' + W)$ for every $W$ free of $g$, with the same residuals.
+And $V'^\circ + \Stub(\Lambda)$ is the plain programme $r(P_H) +
+\Stub(P)$: the labelled lists of $V'^\circ$ are the plain residuals of the
+classes, each labelled by itself, and its obligations are their
+expressions.
+\end{proof}
+
+\paragraph{Labels and sharing.}
+Each label is taken up to renaming on its own, so two labels of a labelled
+list share no variable, even when the expressions of the module that they
+come from did. This loses nothing. Every operation of the calculus reads a
+label only through complementarity with a label or an obligation renamed
+apart, through its sign and symbol, by copying it, or up to its own
+renaming, as condition \textup{(W1)} and variants of residuals do; so
+labels taken independently up to renaming suffice for every operation,
+repeated execution and sums included. The sharing between the expressions of a list
+lives in its values, which every principal unifier updates. Conditions that
+inspect the variables shared inside a list, such as \cond{variables
+separated} of the supplement~\cite{MaximalitySupplement}, do not
+survive this, and must be read on values. The definitions that read labels
+are those of the requirement and of admissibility, which compare a label
+with a label or an obligation renamed apart
+(Definitions~\ref{def:requirement} and~\ref{def:interaction}), of the
+morphisms of $\Rc$, which read each label up to its own renaming
+(Definition~\ref{def:R}), of residuals, which copy labels
+(Definition~\ref{def:solvable}), and of inert obligations, which compare
+them with obligations (Definition~\ref{def:inert}).
+
+\paragraph{The gadget.}
+For a labelled list $C$ whose labels $e'_1, \ldots, e'_n$ have values $e_1,
+\ldots, e_n$, not all renamings of them, let $e''_1, \ldots, e''_n$ be the
+labels renamed apart, $\bar x$ the list of their variables, and $\sigma$ the
+substitution with $e''_i[\sigma] = e_i$ for every $i$, which exists by
+\textup{(W1)}, since the $e''_i$ share no variable. With a fresh symbol $h_C$,
+\begin{leftdisplay}
+&N_C := [e''_1, \ldots, e''_n, h_C^+(\bar x)], \qquad
+  M_C := [h_C^-(\bar x[\sigma])].
+\end{leftdisplay}
+For any other labelled list $C$, let $V_C$ be the plain list of its values.
+
+\begin{proposition}[The gadget]\label{prop:gadget}
+Let $X$ be a programme with a skeletal presentation whose groups are
+trivial, with labelled lists $L$, and $S$ its support. Let $\Gad(X)$ be the
+plain programme of $\Stub(S)$ and of the following lists: for each labelled
+list $C$ of $L$ whose values are not all renamings of their labels, $N_C$
+and $M_C$, with a fresh symbol $h_C$, different for different $C$; for
+every other labelled list $C$ of $L$, $V_C$. Then, for every programme $W$
+free of the symbols $h_C$ and $g$, there is a bijection
+\begin{leftdisplay}
+&\pz \Int_{\Sym}(X + W) \longrightarrow \pz \Int_{\Sym}(\Gad(X) + W)
+\end{leftdisplay}
+that keeps residuals up to variants. Every class that uses some $N_C$
+contains a link on $h_C$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $Y$ be the programme with the lists $N_C$, $M_C$ and $V_C$, each
+expression labelled by itself, with trivial groups and the obligations
+$\labels(Y) \cup S$. Then $Y^\circ + \Stub(S)$ is $\Gad(X)$, and by
+Theorem~\ref{thm:stubs}, applied to $Y$, $S$ and $W$ with $B := \Sym$, the
+groupoids $\Int_{\Sym}(\Gad(X) + W)$ and $\Int_{\Sym}(Y + W)$ have the same
+objects, isomorphisms and residuals; so it suffices to compare $Y + W$ with
+$X + W$.
+
+\emph{Pairing.} Let $\delta$ be an interaction over $Y + W$ accepted on
+$\Sym$. Once renamed apart, $h_C^+(\bar x)$ and $h_C^-(\bar x[\sigma])$ are
+complementary, and both are labels, hence obligations, of $Y$; so each of
+these occurrences is required and is linked in $\delta$. An occurrence with
+symbol $h_C$ can only be linked to one with the same symbol and the
+opposite sign, and, as the $h_C$ are fresh and distinct and $W$ is free of
+them, those are the occurrences of the instances of $M_C$, or of $N_C$. So
+the links on $h_C$ pair the instances of $N_C$ with those of $M_C$, one to
+one. In particular every class that uses $N_C$ contains a link on $h_C$.
+
+\emph{Merging.} Replace each pair by one instance of $C$, whose occurrences
+are those of the instance of $N_C$ other than its last, and replace each
+instance of $V_C$ by an instance of $C$. A link at position $p$ of the
+instance of $N_C$ joins an occurrence with label $e''_p$, a renaming of
+$e'_p$, so after merging it joins complementary labels; so does a link at an
+instance of $V_C$, whose labels are its values, renamings of the labels of
+$C$. Conversely, splitting each instance of $C$ into an instance of $N_C$
+linked to a new instance of $M_C$, and replacing the others by instances of
+$V_C$, inverts merging, up to the names of the new instances. Both keep
+connectedness, since an instance of $M_C$ is linked only to its partner.
+Two pairings of the same instances differ by a permutation of the
+instances of $M_C$, which are leaves with one literal, and such a
+permutation is an isomorphism. Isomorphisms keep the index of each instance
+of $X$ and of $Y$, whose groups are trivial, act alike on the instances of
+$W$, and keep the links on $h_C$; so merging and splitting are inverse on
+classes.
+
+\emph{Solvability.} Among the equations of $\delta$, the link on $h_C$ of a
+pair $(v, w)$ gives the equations $\bar x_v \eqd (\bar x[\sigma])_w$, and
+the variables $\bar x_v$ occur elsewhere only in the equations at the
+occurrences of $v$. Eliminating them replaces each $(e''_p)_v$ by
+$(e''_p[\sigma])_w = (e_p)_w$, the value $e_p$ renamed apart at $w$. What
+remains is the equations of the merged interaction, which read values, and
+the value at an unlinked occurrence $p$ of $v$ is that of the merged
+instance. At an instance of $V_C$ the expressions are the values. So the two
+sets of equations are solvable together, and the values of the residuals
+agree up to a renaming.
+
+\emph{Completeness.} Every occurrence with symbol $h_C$ is linked, so
+$\delta$ and its merge have the same unlinked occurrences, with labels
+$e''_p$ or values of a list $V_C$, which are renamings of labels of $X$, or
+labels of $W$. The obligations of $Y + W$ are those of $X + W$ up to
+renaming, together with literals with symbol $h_C$, which are complementary
+only to literals with symbol $h_C$. So an unlinked occurrence is required in
+one exactly when it is in the other. With the pairing, merging and
+solvability, this gives the bijection of classes; the residuals of
+corresponding classes are variants, since their values agree up to a
+renaming and their labels at corresponding occurrences are renamings of
+each other.
+\end{proof}
+
+\begin{corollary}[Plain contexts suffice]\label{cor:plain-contexts}
+Let $H$ be a set of symbols, and $X$ and $Y$ programmes. Suppose that for
+every context $W$ for $H$ there are symbols outside $H$ that occur in none
+of $X$, $Y$ and $W$, as many as $\Gad(W^\flat)$ needs. Then
+\begin{leftdisplay}
+&X \cxs{H} Y \iff \Res\bigl((X + T)_{\Sym}\bigr) = \Res\bigl((Y +
+  T)_{\Sym}\bigr) \text{ for every plain context } T.
+\end{leftdisplay}
+Likewise, $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have the same counts for
+every context $W$ for $H$ whose groups are trivial exactly when they have
+the same counts for every plain context $W$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Plain contexts are contexts with trivial groups, which gives one direction
+of each statement. Conversely, let $W$ be a context for $H$. Sums and
+execution respect equivalence over $\Rc$ (Lemma~\ref{lem:A2}), so we may
+take $W$ on a skeletal presentation. The programmes $X + W$ and $X +
+W^\flat$ then have the same objects and labelled lists, so the interactions over them are the same, accepted under the same
+conditions and with the same residuals; only their isomorphisms differ. So
+$\Res((X + W)_{\Sym}) = \Res((X + W^\flat)_{\Sym})$, and likewise for $Y$;
+and $W^\flat$, which has the obligations of $W$, is a context for $H$ with
+trivial groups. For counts, $W = W^\flat$ by hypothesis. Build
+$\Gad(W^\flat)$ with symbols outside $H$ that occur in none of $X$, $Y$ and
+$W$. The literals of $\Gad(W^\flat)$ are renamings of labels of $W$, values
+of $W$, which have the symbols of their labels, obligations of $W$, and
+literals with the new symbols; none of them is a literal on $H$, so
+$\Gad(W^\flat)$ is a plain context. By Proposition~\ref{prop:gadget}, with
+$W^\flat$ in the role of $X$ and $X$, then $Y$, in that of $W$, and since
+sums commute (Theorem~\ref{thm:algebra}), the classes of $(X +
+W^\flat)_{\Sym}$ and of $(X + \Gad(W^\flat))_{\Sym}$ are in a bijection that
+keeps residuals up to variants, and so are those of $(Y + W^\flat)_{\Sym}$
+and of $(Y + \Gad(W^\flat))_{\Sym}$. The hypothesis at $T :=
+\Gad(W^\flat)$ therefore gives the conclusion at $W$: on sets for every
+context, and on counts when the groups of $W$ are trivial.
+\end{proof}
+
+Whether plain contexts also decide $\cxc{H}$, whose contexts may carry
+groups, is open in general: a context with groups identifies interactions
+that its gadget, a plain programme, keeps apart.
+% status: open
+
+\paragraph{Under completeness.}\label{plain:app-representations-cp}
+We prove Theorem~\ref{thm:plain-private}. Two facts about a connected
+interaction $\Gamma$ over a plain programme recur, both proved in
+Appendix~\ref{app:one-partner}. First, \emph{an automorphism that fixes an
+instance is the identity} (Lemma~\ref{one-partner:free}). Second,
+\emph{covers}: let $\Gamma$ be accepted on $A$ for a completion, with $V$
+instances and no unlinked occurrence, and let $\lambda$ be a link whose
+removal leaves $\Gamma$ connected. For $n \ge 1$, the \emph{$n$-fold cover}
+$\Gamma_n$ of $\Gamma$ along $\lambda$ is the cyclic cover of
+Lemma~\ref{one-partner:cyclic} for the voltage with values in
+$\mathbb{Z}/n$ that is $1$ on $\lambda$ and $0$ on the other links. By that
+lemma it is connected, closed and accepted on $A$, with $nV$ instances, and
+by the first fact its group acts freely on them, so it has at most $nV$
+elements. This is the construction behind Fact~\ref{fact:covers}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:plain-private}]
+(1) An interaction accepted on $H$ under completeness links every
+occurrence of a literal on $H$, and a plain residual lists the values at
+unlinked occurrences, which have the symbols of their expressions. No label of
+a context for $H$ is a literal on $H$ either, so no interaction over $R$
+and a context has a link on $H$. (2)
+and~(3) are Theorem~\ref{thm:closure}(2) and~(3) and
+Theorem~\ref{thm:closure-counting}(3), with $Q := T$, $A := H$ and $B :=
+\Sym$; \cond{private} holds, since $T$ has no literal on $H$.
+
+(4) By the proof of Theorem~\ref{thm:closure}, under \cond{rigid},
+expansion is a bijection from the classes of $(T + R)^{\cp}_{\Sym}$ onto
+those of $(T + P)^{\cp}_{\Sym}$ that keeps plain residuals. Let $\kappa$ be
+a class of $P^{\cp}_H$ whose clause $r_\kappa$ is used by an accepted
+staged interaction and has a position. By \cond{rigid} every automorphism
+of $\delta_\kappa$ fixes the unlinked occurrence of that position, hence its
+instance, and is the identity by the first fact: $\Aut(\delta_\kappa)$ is
+trivial.
+
+Let $\varepsilon$ be an accepted staged interaction all of whose residual
+instances $v$ have trivial groups $\Aut(\delta_{\kappa(v)})$, and $\Delta$
+its expansion. Then $\Aut(\varepsilon) \cong \Aut(\Delta)$. Expansion
+carries automorphisms of $\varepsilon$ to automorphisms of $\Delta$, and an
+automorphism that becomes the identity fixes every instance of
+$\varepsilon$, so the map is injective. Conversely, let $\psi \in
+\Aut(\Delta)$. Neither $T$ nor $R$ has a literal on $H$, so the links of
+$\Delta$ on $H$ are those inside the copies of the $\delta_{\kappa(v)}$,
+each of which is connected; so the blocks of $\Delta$ on $H$ are the copies.
+$\psi$ keeps the clause of each instance and the links on $H$, so it
+carries each copy onto a copy, of the same class since representatives of
+distinct classes are not isomorphic, and by the only isomorphism between
+them, as the groups are trivial. So $\psi$ maps each unlinked occurrence of
+a copy to the corresponding occurrence of its image copy, and it is the
+expansion of the automorphism of $\varepsilon$ that permutes the residual
+instances as $\psi$ permutes the copies and acts on the instances of $T$
+as $\psi$ does.
+
+Now compare the weights over a plain residual $C$. A staged class whose
+interaction contains an instance of a clause $\emptyconf$ of $R$ is that
+instance alone, since an instance with no occurrence has no link; every
+other staged class uses only clauses with a position, whose groups are
+trivial, and has the weight of its image. So the two weights agree over
+every $C \neq \emptyconf$, and over $\emptyconf$ they agree up to the
+closed classes $\kappa$ of $P^{\cp}_H$, those with no unlinked occurrence,
+each of which contributes $1$ on the staged side and $1 /
+\lvert\Aut(\delta_\kappa)\rvert$ on the direct side. If every closed class
+has a trivial group, the weights agree. Otherwise let $\delta_\kappa$ be
+closed with a nontrivial automorphism. By Lemma~\ref{lem:rigidity} it is
+not a tree, so it has a link whose removal leaves it connected, and its
+$n$-fold covers, $n \ge 1$, are closed classes of $P^{\cp}_H$ with $n V$
+instances, $V$ those of $\delta_\kappa$, pairwise not isomorphic, each with
+at most $nV$ automorphisms. So $P^{\cp}_H$ has infinitely many closed
+classes, the staged weight over $\emptyconf$ is infinite, and the direct
+weight over $\emptyconf$ is at least $\sum_{n \ge 1} 1/(nV) = \infty$. The
+two agree in $[0, \infty]$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{The limit results}\label{app:limits}
+% ---------------------------------------------------------------------------
+
+As in Section~\ref{plain:limits}, $\Lambda$, $P^\lambda$,
+$P^{\lambda,\mathrm{stub}}$ and $P^{\lambda,\mathrm{lab}}$ are those of
+Definition~\ref{def:executed-links}, and $P^{\lambda,\cp}$ is
+$r((P^\lambda)^{\cp}_{H \cup \{h\}})$.
+
+\paragraph{Proof of Theorem~\ref{thm:C0}.}
+The probe $m'$ has partners in $P$ only among the sealed literals: a
+literal of $P$ complementary to $m'$ is complementary to $m$
+(Fact~\ref{fact:descent}), so it lies in $\Lambda$, and has the symbol $h$
+in $P^\lambda$. No literal is complementary to itself, so $m'$ has no
+partner in $P^\lambda + [m']$, and $[m']$ alone is a class there, with
+plain residual $[m']$. In $P + [m']$, the probe is complementary to $\ell$,
+hence required, so it is linked in every accepted interaction that contains
+it. An unlinked occurrence of such an interaction whose value is a renaming
+of $m'$ would hold a literal $\ell_1$ of $P$ with an instance complementary
+to $\ell$; then $\ell_1 \dual \ell$ (Fact~\ref{fact:descent}), and the
+occurrence would be required. So no plain residual of $(P + [m'])_{\Sym}$
+contains a renaming of $m'$, and $[m']$ is not one.
+
+\begin{lemma}[Probes]\label{lem:probes}
+Let $\lambda = (\ell, m)$ be a public link of $P$, $\delta$ a solvable
+interaction over $P$ that links an occurrence of $\ell$ to one of $m$, and
+$\theta$ a principal unifier of its equations. Let $\ell_\delta$ and
+$m_\delta$ be the values under $\theta$ at these two occurrences, so that
+$\ell_\delta = \opp{m_\delta}$. The \emph{probes} $m'$ and $\ell'$ are
+fresh copies of $\opp{\ell_\delta}$ and $\opp{m_\delta}$. Then:
+\begin{enumerate}
+\item $m' \dual \ell'$, $m' \dual \ell$ and $\ell' \dual m$;
+\item every literal of $P$ complementary to a probe lies in $\Lambda$; so
+  no literal of $P^\lambda$ is complementary to a probe, nor is a value at
+  an unlinked occurrence of an interaction over $P$ whose expression is
+  not in $\Lambda$, or over $P^\lambda$ whose expression does not have the
+  symbol $h$;
+\item under structural maximality, every interaction over $P$, and every
+  one over $P^\lambda$, that is accepted on $\Sym$ is still accepted on
+  $\Sym$ when probes are added to the programme; under completeness this
+  holds on every set of symbols.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Up to renaming, $m'$ is $m_\delta$ and $\ell'$ is $\ell_\delta =
+\opp{m_\delta}$, so $\opp{m'}$ and $\ell'$ coincide up to renaming; and
+$\ell$ and $\opp{m'}$, a renaming of $\ell_\delta$, have a common instance,
+since $\ell_\delta$ is an instance of $\ell$; symmetrically for $\ell'$ and
+$m$. (2) Since $m'$ is an instance of $m$ and $\ell'$ one of $\ell$, up to
+renaming, a literal complementary to a probe is complementary to $m$ or to
+$\ell$ by Fact~\ref{fact:descent}, hence lies in $\Lambda$ if it is a
+literal of $P$. In $P^\lambda$ these literals have the symbol $h$, and the
+other literals of $P^\lambda$ are those of $P$ outside $\Lambda$. A value
+complementary to a probe has an expression complementary to it, by
+Fact~\ref{fact:descent} again. (3) Under structural maximality on $\Sym$,
+every literal of $\Lambda$ has a partner in $P$, hence is required and
+linked, so the expression at an unlinked occurrence of an accepted
+interaction over $P$ is not in $\Lambda$, and over $P^\lambda$ does not
+have the symbol $h$; it is not required, and by~(2) it is complementary to
+no probe either, so the added obligations require nothing new. Under
+completeness the requirement does not depend on the programme.
+\end{proof}
+
+\begin{theorem}[Counts]\label{thm:C1}
+Under structural maximality, let $\lambda$ be a public link that is live,
+in a class $\kappa$, and suppose that $P_{\Sym}$ has finitely many classes.
+For the probes of Lemma~\ref{lem:probes} for $\delta_\kappa$ and $T := [m']
++ [\ell']$, the executions $(P^\lambda + T)_{\Sym}$ and
+$(P^{\lambda,\mathrm{stub}} + T)_{\Sym}$ have finitely many classes, and
+$(P + T)_{\Sym}$ has strictly more than each. Hence no representation
+scheme that is compositional on counts executes, with or without stubs, a
+live public link of a module whose execution has finitely many classes.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+In the sealed module the two probes can only link to each other, which adds
+one class. In the union they can do that too, but a probe can also take the
+place of one end of $\lambda$, attached to the part of $\delta_\kappa$ that
+the other end leaves behind, which adds at least one more. Let $n :=
+\lvert \pz P_{\Sym} \rvert = \lvert \pz (P^\lambda)_{\Sym} \rvert$. We show
+\begin{leftdisplay}
+&\rowlabel{sealed} && \lvert \pz (P^\lambda + T)_{\Sym} \rvert = n + 1,\\
+&\rowlabel{with stubs} && \lvert \pz (P^{\lambda,\mathrm{stub}} +
+  T)_{\Sym} \rvert = n + 1,\\
+&\rowlabel{union} && \lvert \pz (P + T)_{\Sym} \rvert \ge n + 2.
+\end{leftdisplay}
+\emph{Sealed side.} By Lemma~\ref{lem:probes}, no literal of $P^\lambda$ is
+complementary to a probe, so the accepted interactions over $P^\lambda +
+T$ are those over $P^\lambda$, which the probes leave accepted, and those
+over $T$ alone. Over $T$, each probe is required, being complementary to the
+other, and the pair of $[m']$ linked to $[\ell']$ is the only accepted
+interaction. So there are $n + 1$ classes.
+
+\emph{Side with stubs.} The literals of the lists of $r((P^\lambda)_{\Sym})$
+have no partner: they are complementary to no probe
+(Lemma~\ref{lem:probes}(2)), to no literal of these lists by
+Corollary~\ref{cor:exposed}, and to no literal of a stub. For the last, let
+$\ell_1$ be the literal of a stub, and $\ell_2$ the expression at an
+unlinked occurrence of an accepted interaction over $P^\lambda$; if the
+value there were complementary to $\ell_1$, so would $\ell_2$ be, by
+Fact~\ref{fact:descent}. If $\ell_1 \notin \Lambda$, then $\ell_1$ is a
+literal of $P^\lambda$, and $\ell_2$ would be required. If $\ell_1 \in
+\Lambda$, then $\ell_2$, which does not have the symbol $h$, is a literal
+of $P$ and a partner of $\ell_1$ in $P$, hence in $\Lambda$, and then it
+would have the symbol $h$. So each of these lists alone is a class. The
+stubs lie in no accepted interaction, since $g$ is executed
+(Theorem~\ref{thm:stubs}), and a probe is required, being complementary to
+$\ell$ or to $m$, which have stubs, so the only accepted interaction that
+contains a probe is the pair. So there are again $n + 1$ classes.
+
+\emph{Union side.} By Lemma~\ref{lem:probes}(3), the $n$ classes of
+$P_{\Sym}$ remain classes, and the probe pair is one more. By
+Fact~\ref{fact:covers}, $\delta_\kappa$ is a tree, so removing the link
+$\lambda$ splits it into two connected parts; let $\delta_\ell$ be the one
+containing the occurrence of $\ell$. Adding an instance of $[m']$ linked to
+that occurrence gives a solvable interaction, solved by $\theta_\kappa$
+extended to the variables of $m'$, and an accepted one, since its other
+unlinked occurrences are unlinked occurrences of $\delta_\kappa$, which
+Lemma~\ref{lem:probes}(3) leaves unrequired. Its class contains instances
+of clauses of $P$ and of $[m']$, so it differs from the others, and the
+union has at least $n + 2$ classes.
+\end{proof}
+
+\begin{theorem}[Plain residuals, with or without stubs]\label{thm:C1prime}
+Under structural maximality, let $\lambda$ be a public link, live in a
+class $\kappa$ in which it is a \emph{bridge}: removing it disconnects
+$\delta_\kappa$. A link that is not a bridge lies on a cycle, so for a live
+link this always holds when $P_{\Sym}$ has finitely many classes
+(Fact~\ref{fact:covers}). For the probe $m'$ of Lemma~\ref{lem:probes} for
+$\delta_\kappa$, a fresh constant $f$ and $T := [m', f]$,
+\begin{leftdisplay}
+&\rowlabel{sealed} && \Res\bigl(r((P + T)_{\Sym})\bigr) \neq
+  \Res\bigl(r((P^\lambda + T)_{\Sym})\bigr),\\
+&\rowlabel{with stubs} && \Res\bigl(r((P + T)_{\Sym})\bigr) \neq
+  \Res\bigl(r((P^{\lambda,\mathrm{stub}} + T)_{\Sym})\bigr).
+\end{leftdisplay}
+Hence no representation scheme that is compositional on sets executes,
+even with stubs, a public link that is a bridge of a class containing it.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The constant $f$ records where the probe went:
+\begin{leftdisplay}
+&\rowlabel{union} && \text{a plain residual contains } f\text{, and none a
+  renaming of } m',\\
+&\rowlabel{sealed} && \text{the only class containing } f \text{ is } [m',
+  f] \text{ alone},\\
+&\rowlabel{with stubs} && \text{no plain residual contains } f.
+\end{leftdisplay}
+\emph{Union side.} As in Theorem~\ref{thm:C1}, removing the bridge $\lambda$
+from $\delta_\kappa$ leaves a connected part $\delta_\ell$ containing the
+occurrence of $\ell$, and linking $[m', f]$ there gives an accepted
+interaction whose plain residual contains $f$. No plain residual of the
+union contains a renaming of $m'$: as in the proof of Theorem~\ref{thm:C0},
+the literal it would come from would be complementary to $\ell$, hence
+required. \emph{Sealed side, without stubs.} No literal of $P^\lambda$ is
+complementary to $m'$, so $[m', f]$ alone is a class, the only one
+containing $f$, and its plain residual contains $m'$. \emph{Sealed side,
+with stubs.} The only partners of $m'$ in $P^{\lambda,\mathrm{stub}} + T$
+are literals of stubs, which lie in no accepted interaction, and $m'$ is
+required; so no accepted interaction contains $[m', f]$, and no plain
+residual contains $f$. In both cases the plain residuals differ from the
+union's.
+\end{proof}
+
+The triple $\mathcal{A}^* = ([\sy c^-, \sy d], [\sy c^+] + [\sy c^-], G)$,
+with $G$ as in Example~\ref{ex:tripleA}, is Theorem~\ref{thm:C1prime} in
+miniature. Seal $[\sy c^+] + [\sy c^-]$ with stubs, into the
+$P^{\lambda,\mathrm{stub}}$ of Example~\ref{ex:sealing}, beside $G$, and
+test against $T := [\sy c^-, \sy d]$:
+\begin{leftdisplay}
+&\rowlabel{union} && r\bigl(([\sy c^+] + [\sy c^-] + G + T)_{\Sym}\bigr) =
+  [\sy d] + \emptyconf + G,\\
+&\rowlabel{with stubs} && r\bigl((P^{\lambda,\mathrm{stub}} + G +
+  T)_{\Sym}\bigr) = \emptyconf + G.
+\end{leftdisplay}
+In the union, $\sy c^+$ is linked to either $\sy c^-$; with stubs, the
+$\sy c^-$ of $T$ is required and has no partner outside the stubs. Keeping
+eligibility does not repair competition, even on plain residuals.
+
+\begin{theorem}[Counts without finiteness]\label{thm:C1star}
+Under structural maximality, let $\lambda = (\ell, m)$ be a public link of
+$P$ that is live, in a class $\kappa$. For the probes $m'$ and $\ell'$ of
+Lemma~\ref{lem:probes} for $\delta_\kappa$, a fresh constant $f$ and $T :=
+[m', f] + [\ell']$,
+\begin{leftdisplay}
+&\rowlabel{with stubs} && \#\bigl(r((P + T)_{\Sym})\bigr) \neq
+  \#\bigl(r((P^{\lambda,\mathrm{stub}} + T)_{\Sym})\bigr),\\
+&\rowlabel{labels and support} && \#\bigl(r((P + T)_{\Sym})\bigr) \neq
+  \#\bigl(r((P^{\lambda,\mathrm{lab}} + T)_{\Sym})\bigr).
+\end{leftdisplay}
+More precisely, at least two classes of $(P + T)_{\Sym}$ contain $f$, and
+exactly one on each executed side does, with plain residual $[f]$. If
+$\lambda$ lies on a cycle of $\delta_\kappa$ and $\delta_\kappa$ has an
+unlinked occurrence, the plain residuals differ as well. Hence no
+representation scheme that is compositional on counts executes a live
+public link, with stubs or with labels and support, and none that is
+compositional on sets does so for a link on a cycle of a class with an
+unlinked occurrence. The conclusions of Theorem~\ref{thm:C1prime} also hold
+with $P^{\lambda,\mathrm{lab}}$ in place of $P^{\lambda,\mathrm{stub}}$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $\delta_\kappa$, $\theta_\kappa$, $\ell_\kappa$ and $m_\kappa$ be as in
+Lemma~\ref{lem:probes}, so that $\ell'$ and $\opp{m'}$ are renamings of
+$\ell_\kappa$, and $m' \dual \ell'$. The probes have the symbol of $\ell$
+and $m$.
+
+\emph{The side with stubs.} The lists of $P^{\lambda,\mathrm{stub}} + T$
+are those of $r((P^\lambda)_{\Sym})$, the stubs, $[m', f]$ and $[\ell']$.
+As in the proof of Theorem~\ref{thm:C1}, each list of
+$r((P^\lambda)_{\Sym})$ alone is a class, without $f$, and no accepted
+interaction contains a stub. The probe $m'$ is complementary to $\ell$, a
+public literal of $P$, which has a stub, so $m'$ is required, and linked in
+every accepted interaction that contains it; its only partner outside the
+stubs is $\ell'$, since no literal is complementary to itself. The two probe
+lists have one literal each, so the only accepted interaction that
+contains $[m', f]$ is the pair of $[m', f]$ linked to $[\ell']$. It is
+solvable, and complete since its only unlinked expression is the term $f$.
+So exactly one class contains $f$, with the plain residual $[f]$.
+
+\emph{The side with labels and support.} The labels of
+$P^{\lambda,\mathrm{lab}}$ are expressions of $P^\lambda$, so none is
+complementary to a probe (Lemma~\ref{lem:probes}(2)), and neither is any of
+its values, an instance of its label (Fact~\ref{fact:descent}); its
+obligations contain $\ell$ and $m$. So the label of $m'$, which is $m'$
+itself, is complementary to an obligation, hence $m'$ is required, and it
+can be linked only to $\ell'$; as before, exactly one class contains $f$,
+with the plain residual $[f]$.
+
+\emph{The union.} The pair of $[m', f]$ linked to $[\ell']$ is a class of
+$P + T$. Let $\varepsilon$ be $\delta_\kappa$ without the link $\lambda$,
+with $[m', f]$ linked to the occurrence of $\ell$ and $[\ell']$ to that of
+$m$, if $\lambda$ lies on a cycle of $\delta_\kappa$; and, if $\lambda$ is
+a bridge, the part $\delta_\ell$ of $\delta_\kappa$ without $\lambda$ that
+contains the occurrence of $\ell$, with $[m', f]$ linked there. The
+interaction $\varepsilon$ is connected. It is solvable: $\theta_\kappa$,
+extended to the variables of the probes by inverting their renamings,
+solves its equations. It is complete: its unlinked occurrences are
+unlinked occurrences of $\delta_\kappa$, whose expressions are not required
+in $P$ and are complementary to no probe (Lemma~\ref{lem:probes}(3)), and
+the occurrence of the term $f$. It contains $f$ and an instance of a clause
+of $P$, so it is not the pair. So at least two classes of the union contain
+$f$:
+\begin{leftdisplay}
+&\rowlabel{executed} && \text{exactly one class contains } f\text{, with
+  the plain residual } [f],\\
+&\rowlabel{union} && \text{at least two classes contain } f\text{: the pair
+  and } \varepsilon.
+\end{leftdisplay}
+If the plain residual of $\varepsilon$ is $[f]$, then $[f]$ is the plain
+residual of at least two classes of the union and of one on each executed
+side. Otherwise the plain residual of $\varepsilon$ contains $f$ and
+another expression, and no plain residual of an executed side does, so the
+sets of plain residuals differ. When $\lambda$ lies on a cycle of
+$\delta_\kappa$ and $\delta_\kappa$ has an unlinked occurrence,
+$\varepsilon$ keeps that occurrence, so its plain residual contains $f$ and
+another expression. For Theorem~\ref{thm:C1prime} with
+$P^{\lambda,\mathrm{lab}}$, where $\lambda$ is a bridge of $\delta_\kappa$,
+take $T := [m', f]$: the union has the class of $\delta_\ell$ with $[m', f]$
+linked to it, as above, whose plain residual contains $f$, while on the
+executed side $m'$ is required, by $\ell$ among the obligations, and has no
+partner, so no plain residual contains $f$.
+\end{proof}
+
+\begin{remark}[One-sided contexts]\label{rem:C2}
+Under structural maximality the universal quantifier over contexts
+matters. If contexts are restricted to plain contexts in which $h$ does not
+occur, whose literals are negative, and in which $\sy c$ occurs only in the
+literal $\sy c^-$, sealing $[\sy c^+] + [\sy c^-]$ without stubs keeps the
+number of classes against every such context $T$, though not, in general,
+the plain residuals:
+\begin{leftdisplay}
+&\bigl\lvert \pz ([\sy c^+] + [\sy c^-] + T)_{\Sym} \bigr\rvert =
+  \bigl\lvert \pz ([h^+] + [h^-] + T)_{\Sym} \bigr\rvert.
+\end{leftdisplay}
+This is particular to the module: sealing $[\sy c^+] + [\sy c^+] + [\sy
+c^-]$ changes the number of classes already against the one-sided context
+$[\sy c^-]$, four in the union, one for each pair of a $\sy c^+$ with a $\sy
+c^-$, and three sealed, its two pairs and $[\sy c^-]$ alone. Under
+completeness the remark fails: against $[\sy c^-, \sy m]$ the union has
+two classes and the sealed module one.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+No two literals of such a $T$ are complementary, and a literal of $T$ is
+complementary to a literal of $P = [\sy c^+] + [\sy c^-]$ exactly when it
+is $\sy c^-$. In $P + T$, each literal $\sy c^-$ of an instance of a clause
+$C$ of $T$ is required, hence linked, to an instance of $[\sy c^+]$, which
+has no other occurrence; the other literals of $C$ are not required. In
+$P^\lambda = [h^+] + [h^-]$ with $T$, no literal of $T$ is required. So the
+classes are
+\begin{leftdisplay}
+&\rowlabel{union} && [\sy c^+] \lk{\sy c} [\sy c^-]\text{, and, for each
+  clause } C \text{ of } T\text{, an instance of } C\\
+& && \text{with each } \sy c^- \text{ linked to its own instance of } [\sy
+  c^+],\\
+&\rowlabel{sealed} && [h^+] \lk{h} [h^-]\text{, and each clause of } T
+  \text{ alone}.
+\end{leftdisplay}
+The numbers of classes agree, and the plain residuals differ as soon as a
+clause of $T$ has a literal $\sy c^-$. For $[\sy c^+] + [\sy c^+] + [\sy
+c^-]$, the set $\Lambda$ contains both literals $\sy c^+$ and $\sy c^-$,
+and the sealed module is $[h^+] + [h^+] + [h^-]$. Against $[\sy c^-]$, each
+of the four pairs of a $\sy c^+$ with a $\sy c^-$ is a class of the union,
+while the sealed module has its two pairs and $[\sy c^-]$ alone. Under
+completeness, against $[\sy c^-, \sy m]$, every literal is required: the
+union has the classes $[\sy c^+] \lk{\sy c} [\sy c^-]$ and $[\sy c^+]
+\lk{\sy c} [\sy c^-, \sy m]$, and no interaction links both literals $\sy
+c^-$ to the one $\sy c^+$; the sealed module has $[h^+] \lk{h} [h^-]$ only,
+since the $\sy c^-$ of the context has no partner.
+\end{proof}
+
+\paragraph{The two wires.}
+What remains on plain residuals under structural maximality is a live
+public link $\lambda$ such that every class with a link between
+occurrences of $\ell$ and $m$ has no unlinked occurrence, and every such
+link lies on a cycle. Such a link forces $P_{\Sym}$ to have infinitely many
+classes, by Fact~\ref{fact:covers}, and Theorem~\ref{thm:C1star} separates
+it on counts. On plain residuals, a plain context separates some such
+links, while others are executed invisibly against restricted contexts.
+
+\emph{The identity wire is executed invisibly on sets, with labels and
+support.} Let $P := [\sy c^+, \sy c^-]$, with $\sy c$ public, and $\lambda$
+the pair of its two literals. The classes of $P_{\Sym}$ are the cycles of
+wires, with plain residual $\emptyconf$, and $P^{\lambda,\mathrm{lab}}$ has
+an empty labelled list for each of them and the obligations $\sy c^+$ and
+$\sy c^-$. Let $T$ be a plain context in which $\sy c$ occurs only in the
+literals $\sy c^+$ and $\sy c^-$. In the union every literal of a wire is
+required, so in an accepted interaction the wires form cycles, which are
+classes by themselves, with the plain residual $\emptyconf$, or chains that
+join a literal $\sy c^-$ of the context to a literal $\sy c^+$ of the
+context. Against $P^{\lambda,\mathrm{lab}}$, the obligations $\sy c^+$ and
+$\sy c^-$ make the literals $\sy c^+$ and $\sy c^-$ of the context
+required, hence linked, and only to each other, directly. Replacing each
+chain by a direct link maps the classes of the union that contain
+instances of clauses of $T$ onto those of the other side, and every class
+of the other side is itself a class of the union, with chains of length
+zero. As every literal with the symbol $\sy c$ is $\sy c^+$ or $\sy c^-$, a
+link on $\sy c$ adds only the equation $\nil \eqd \nil$, so solvability and
+plain residuals are kept; the unlinked occurrences, all of $T$, are the
+same, and so are the requirements. The cycles of wires match the empty
+labelled lists. So
+\begin{leftdisplay}
+&\Res\bigl(r((P + T)_{\Sym})\bigr) = \Res\bigl(r((P^{\lambda,\mathrm{lab}}
+  + T)_{\Sym})\bigr).
+\end{leftdisplay}
+The restriction on contexts is needed: against $[\sy c^+(x), \sy m(x)] +
+[\sy c^-(y), \sy n(y)]$, a chain through one wire forces $x$ and $y$ to be
+$\nil$ and gives the plain residual $[\sy m(\nil), \sy n(\nil)]$, which the
+direct link, with the plain residual $[\sy m(x), \sy n(x)]$, does not give.
+
+\emph{The swap wire is separated.} Let
+\begin{leftdisplay}
+&P := [\sy c^-(x, y), \sy b^+(y, x)] + [\sy b^-(x', y'), \sy c^+(x', y')],
+\end{leftdisplay}
+with $\sy b$ private, $\sy c$ public, and $\lambda$ the link between $\sy
+c^+(x', y')$ and $\sy c^-(x, y)$; every literal of $P$ has a partner, so
+every class of $P_{\Sym}$ is a cycle with no unlinked occurrence. In the
+interaction $[\sy c^-(x, y), \sy b^+(y, x)] \lk{\sy b} [\sy b^-(x', y'), \sy
+c^+(x', y')]$, the link gives $x' = y$ and $y' = x$, so a chain of $k$
+copies of $P$ from a literal $\sy c^+(z_1, z_2)$ to a literal $\sy c^-(z_3,
+z_4)$ forces $(z_3, z_4)$ to be $(z_1, z_2)$ with its two arguments
+exchanged $k$ times. Against
+\begin{leftdisplay}
+&T := [\sy c^+(z_1, z_2), \sy m(z_1, z_2)] + [\sy c^-(z_3, z_4), \sy n(z_3,
+  z_4)],
+\end{leftdisplay}
+where $\sy m(z_1, z_2)$ and $\sy n(z_3, z_4)$ are terms, the union therefore
+has, for odd $k$, the plain residual $[\sy m(z_1, z_2), \sy n(z_2, z_1)]$.
+On the executed sides, $\Lambda$ consists of the two literals with the
+symbol $\sy c$, every class of $P^\lambda$ is a cycle and leaves an empty
+list, and the literals of $T$, required through the stubs or the
+obligations, can only be linked to each other, which gives $z_3 = z_1$ and
+$z_4 = z_2$ and the plain residual $[\sy m(z_1, z_2), \sy n(z_1, z_2)]$
+only. The two are not variants, so the swap wire cannot be executed on
+sets, with stubs or with labels and support.
+% status: by hand, proof in the paper
+
+\begin{question}\label{q:cycle}
+Let $\lambda$ be a live public link such that every class with a link
+between occurrences of $\ell$ and $m$ has no unlinked occurrence, and every
+such link lies on a cycle. When can a representation scheme that is
+compositional on sets execute $\lambda$, with stubs or with labels and
+support?
+\end{question}
+% status: open
+
+\paragraph{Proof of Theorem~\ref{thm:caps}.}
+Let $c := \sym(\lambda)$. \emph{Partners of $m'$ on the executed sides.}
+In both parts $m'$ is, up to renaming, an instance of $m$, which is all
+that the proof of Lemma~\ref{lem:probes}(2) uses. So a literal of $P$
+complementary to $m'$ is complementary to $m$ (Fact~\ref{fact:descent}),
+lies in $\Lambda$, and has the symbol $h$ in $P^\lambda$, and no literal of
+$P^\lambda$ is complementary to $m'$. A value of $P^{\lambda,\cp}$ sits at
+an unlinked occurrence of an interaction over $P^\lambda$ accepted on $H
+\cup \{h\}$ under completeness, so its expression does not have the symbol
+$h$, and it is complementary to $m'$ only if that expression is, which is
+excluded. The caps are fresh copies of opposites of values at unlinked
+occurrences of $\delta$, or of $\delta_\kappa$, other than the occurrence
+$o$ of part~(1), which is not capped; these occurrences hold no literal on
+$H \cup \{c\}$, since all the others are linked, so the caps have symbols
+other than $c$, and are not complementary to $m'$. No literal is
+complementary to itself, or to a renaming of itself. So in part~(1) the
+probe $m'$ has no partner in $P^\lambda + T$ or in $P^{\lambda,\cp} + T$,
+and in part~(2) its only partner there is $\ell'$
+(Lemma~\ref{lem:probes}(1)).
+
+\emph{Part (1).} Completeness on $\Sym$ requires $m'$, so on the executed
+sides no accepted interaction contains $[m', f]$; the constant $f$ occurs
+nowhere else, and no plain residual contains it. In the union, let
+$\delta^+$ be $\delta$ with an instance of $[m', f]$ linked at $o$ and an
+instance of each cap linked at its occurrence. It is connected. Its links
+are admissible: $m' \dual \ell_\delta$, so $m' \dual \ell$, since
+$\ell_\delta$ is an instance of $\ell$ (Fact~\ref{fact:descent}); and a
+cap $v'$, a fresh copy of $\opp{v}$, is complementary to the value $v$,
+hence to the expression there. It is solvable: let $\theta$ be a principal
+unifier of the equations of $\delta$, and $\mu$ a unifier of the arguments
+of $\ell_\delta$ and $m'$, which exists since they are complementary and
+share no variable; then $\theta\mu$, extended to the variables of each cap
+$v' = \opp{v}[\rho]$ by $\rho^{-1}\mu$, solves every equation of
+$\delta^+$. It is complete on $\Sym$: every occurrence of $\delta$ that
+holds a literal is linked in $\delta$, or is $o$, or is capped, and the
+probe and the caps are linked. So $\delta^+$ is accepted, and its plain
+residual contains $f$.
+
+\emph{Part (2).} On each executed side, an accepted interaction that
+contains $[m', f]$ links $m'$ to an instance of $[\ell']$, whose one
+literal is then used, so it is that pair; the pair is accepted, with plain
+residual $[f]$, and its group is trivial, since its two instances have
+distinct clauses. So exactly one class contains $f$. In the union the pair
+is a class as well. Let $\varepsilon$ be $\delta_\kappa$ without $\lambda$,
+with $[m', f]$ linked at the occurrence of $\ell$ and $[\ell']$ at that of
+$m$, if $\lambda$ lies on a cycle of $\delta_\kappa$; and, if $\lambda$ is
+a bridge, the part $\delta_\ell$ of $\delta_\kappa$ without $\lambda$ that
+contains the occurrence of $\ell$, with $[m', f]$ linked there; in both
+cases, link an instance of each marked cap at its occurrence, when that
+occurrence lies in $\varepsilon$. As in the proof of
+Theorem~\ref{thm:C1star}, $\varepsilon$ is connected and is solved by
+$\theta_\kappa$ extended to the fresh variables by inverting their
+renamings, and as in part~(1) its links are admissible; every literal of
+$\delta_\kappa$ on $H \cup \{c\}$ is linked in $\delta_\kappa$, the ends of
+$\lambda$ are now linked to probes, and the other literals are capped, so
+$\varepsilon$ is complete on $\Sym$. It contains $f$ and an instance of a
+clause of $P$, so it is not the pair: at least two classes of the union
+contain $f$. If the plain residual of $\varepsilon$ is $[f]$, the union
+has at least two classes over $[f]$, of total weight at least $1 + 1 /
+\lvert\Aut(\varepsilon)\rvert > 1$, against one class of weight $1$ on
+each executed side; otherwise the plain residual of $\varepsilon$ contains
+$f$ and another expression, which no plain residual of an executed side
+does, and the counts, the weights and the sets all differ there. When
+$\lambda$ lies on a cycle and $\delta_\kappa$ has an unlinked occurrence,
+$\varepsilon$ contains it, and it contributes a plain term, or the constant
+of its marked cap, to the plain residual of $\varepsilon$: the sets
+differ.
+
+\paragraph{What else survives under completeness.}
+\emph{The triple $\mathcal{A}^*$.} Under completeness $G$ lies in no class,
+its literals being required without partners. Against $T := [\sy c^-, \sy
+d]$, the union $[\sy c^+] + [\sy c^-] + G + T$ has the classes $[\sy c^+]
+\lk{\sy c} [\sy c^-]$ and $[\sy c^+] \lk{\sy c} [\sy c^-, \sy d]$, with
+plain residuals $\emptyconf$ and $[\sy d]$, while the sealed side $[h^+] +
+[h^-] + G + T$ has only $[h^+] \lk{h} [h^-]$, the $\sy c^-$ of $T$ being
+required without a partner. This is Theorem~\ref{thm:caps}(1) for the
+bridge of $[\sy c^+] \lk{\sy c} [\sy c^-]$, with $m' := \sy c^-$ and the
+constant $\sy d$.
+
+\emph{The identity wire.} Let $P := [\sy c^+, \sy c^-]$ with $H :=
+\emptyset$, so that $P^\lambda = [h^+, h^-]$ and $P^{\lambda,\cp}$ has one
+clause $\emptyconf$ for each cycle of wires. Against a plain context $T$ in
+which $\sy c$ occurs only in the literals $\sy c^+$ and $\sy c^-$, the
+argument above for the side with labels and support applies to the sealed
+module, completeness now requiring the literals of $T$ that the
+obligations required there: so the union, $P^\lambda + T$ and
+$P^{\lambda,\cp} + T$ have the same plain residuals. On counts and
+weights, the class of the loop, one wire whose $\sy c^+$ is linked to its
+own $\sy c^-$, is a class of $P^{\cp}_{\{\sy c\}}$ with no unlinked
+occurrence, so Theorem~\ref{thm:caps}(2), with $T := [\sy c^-, f] + [\sy
+c^+]$, separates the wire: against it, the union has one class over $[f]$
+for each chain of $k \ge 0$ wires, and each executed side has one. The
+context $[\sy c^+(x), \sy m(x)] + [\sy c^-(y), \sy n(y)]$ separates it on
+sets, as under structural maximality.
+
+\emph{The swap wire.} The argument above holds under completeness word for
+word, the literals of $T$ being required by completeness: the union has the
+plain residual $[\sy m(z_1, z_2), \sy n(z_2, z_1)]$, and the executed sides
+have only $[\sy m(z_1, z_2), \sy n(z_1, z_2)]$ and $\emptyconf$.
+
+\paragraph{Proof of Proposition~\ref{prop:symmetric-boundary}.}
+(1) Under either completion every literal of $P^{\mathrm{sym}} + T$ is
+required on $\Sym$: under structural maximality each has a partner among
+the expressions. So in an accepted interaction the links on $\sy b$ form a
+directed cycle of $k \ge 1$ instances of $P^{\mathrm{sym}}$, each $\sy
+e^+$ is linked to the $\sy e^-$ of an instance of a clause of $T$, and the
+plain residual lists the constants of these instances. Over $[\sy a, \sy
+d]$, $k = 2$, and the two ways of attaching the two clauses of $T$ are
+exchanged by the rotation of the cycle; so there is one class.
+
+(2) Exchange the clauses $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$ of $T$
+in every interaction over $R + T$. They have the same literal and differ in
+a plain term, which enters no equation, is required under no completion,
+and leaves the obligations of $R + T$ unchanged; so the exchange carries
+accepted interactions to accepted interactions, isomorphic ones to
+isomorphic ones, and the plain residual $[\sy a, \sy d]$ to $[\sy d, \sy
+a]$, the same configuration. It is an involution on the classes over $[\sy
+a, \sy d]$, and an odd number of them has a fixed class $[\delta]$: there
+is an isomorphism $\psi$ from $\delta$ to its exchange $\delta'$. Since $\sy
+a$ and $\sy d$ do not occur in $R$, $\delta$ has exactly one instance $v$ of
+$[\sy e^-, \sy a]$ and one $w$ of $[\sy e^-, \sy d]$; and $\psi$ keeps the
+clause of each instance (Definition~\ref{def:iso}), so it maps $v$ to $w$
+and $w$ to $v$. Replace the clauses of $v$ and $w$ by one clause $[\sy e^-,
+y]$, with a variable $y$: the interaction $\bar\delta$ that $\delta$
+becomes, with the same instances and links, is admissible, and $\psi$ is an
+automorphism of $\bar\delta$ that exchanges $v$ and $w$. By
+Lemma~\ref{lem:rigidity}, the multigraph of $\bar\delta$, which is that of
+$\delta$, is not a tree. The literal $\sy e^-$ of $v$, and that of $w$, are
+linked, since the plain residual is $[\sy a, \sy d]$, so $v$ and $w$ lie in
+one link each, on no cycle: a cycle of $\delta$ lies among instances of
+clauses of $R$. If every public literal of $R$ is $\sy e^+$, two
+complementary literals of $R$ are private, so the links of the cycle are on
+private symbols.
+
+(3) $r((P^{\mathrm{sym}})_{\Sym})$ has the list $[\sy e^+]$, from the class
+of the loop, one instance whose $\sy b^+$ is linked to its own $\sy b^-$.
+So $R_{\Sym}$ has a class with one unlinked occurrence, whose value is $\sy
+e^+$; since $\sy e$ occurs in $R$ only as $\sy e^+$ and $\sy e^-$, its
+expression is $\sy e^+$, and it is not required in $R$, so no literal of $R$
+is $\sy e^-$, and every public literal of $R$ is $\sy e^+$. By~(1) and the
+second hypothesis, $(R + T)_{\Sym}$ has exactly one class over $[\sy a, \sy
+d]$, and~(2) applies.
+
+\paragraph{Internal links.}
+\begin{proposition}\label{prop:variables}
+Let
+\begin{leftdisplay}
+&P^{\mathrm{int}} := [\sy a^+(x), \sy b^+(x)] + [\sy b^-(\sy 0)] + [\sy
+  a^-(y), \sy c^+(y)],
+\end{leftdisplay}
+with $\sy a$ and $\sy b$ private and $\sy c$ public, where $\sy 0$ and $\sy
+1$ are constants. Under structural maximality, $(P^{\mathrm{int}})_{\Sym}$
+has one class, with plain residual $[\sy c^+(\sy 0)]$, and
+$(P^{\mathrm{int}} + [\sy c^-(\sy 1)])_{\Sym}$ has no class. Let $R$ be a
+plain programme over the symbols of $P^{\mathrm{int}}$ and fresh private
+symbols such that $R_{\Sym}$ has one class, with plain residual $[\sy
+c^+(\sy 0)]$, and $(R + [\sy c^-(\sy 1)])_{\Sym}$ has no class. Then the
+class of $R_{\Sym}$ has a link: it is not a clause of $R$ alone.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Every literal of $P^{\mathrm{int}}$ with symbol $\sy a$ or $\sy b$ is
+required. In $P^{\mathrm{int}}$, the only accepted interaction links the
+three lists, with $x = \sy 0$ and $y = x$, and its plain residual is $[\sy
+c^+(\sy 0)]$; its literal $\sy c^+(y)$ is not required, having no partner.
+Against $[\sy c^-(\sy 1)]$ that literal is complementary to $\sy c^-(\sy
+1)$, so it is required and must be linked, which forces $y = \sy 1$ against
+$y = \sy 0$, and $[\sy c^-(\sy 1)]$ alone is not accepted either, its
+literal being required; so no class remains. So $C := [\sy c^+(\sy 0)]$ is
+instantiation-witnessed by $T' := [\sy c^-(\sy 1)]$, as $\sy c^-(\sy 1)$
+and $\sy c^+(\sy 0)$ are not complementary, and the hypotheses on $R$ are
+those of Proposition~\ref{prop:LB}(1), whose conclusion is that the class
+of $R_{\Sym}$ has a link.
+\end{proof}
+
+The bound of Proposition~\ref{prop:LB}(1) is not met by stubs alone. A stub
+that makes the value $\sy c^+(\sy 0)$ required, such as $[\sy c^-(z), g^+,
+g^+, g^-]$, already fails with no context: $\sy c^+(\sy 0)$ is
+complementary to the stub's $\sy c^-(z)$, hence required and never linked
+in an accepted interaction, and $[\sy c^+(\sy 0)]$ with this stub, executed
+on $\Sym$, has no class instead of one. The stub $[\sy c^+(y), g^+, g^+,
+g^-]$ of the list's own literal $\sy c^+(y)$ does not make $\sy c^+(\sy 0)$
+required, and $[\sy c^+(\sy 0)]$ is still a class against $[\sy c^-(\sy
+1)]$.
+% status: by hand, proof in the paper

@@ -1,0 +1,2 @@
+navigation starts: 48408 successful leaf returns: 16240 boundary exits: 448 stuck: 31720
+PASS: each successful NEXT/PREV leaf return changes decoded rank by exactly +/-1

@@ -1,0 +1,191 @@
+% Part A writes this file.
+\subsection{Proofs for Section~\ref{sec:flows}}\label{app:proofs-flows}
+
+\paragraph{Lemma~\ref{flows:overlay} (Overlay).}
+The proof builds one principal unifier by recursion on the two terms, reads
+the addresses off the recursion, and then passes to every principal
+unifier.
+
+\emph{Step 1 (the recursion).} Define the term $\mathrm{ov}(t, t')$ by
+recursion on $t$ and $t'$: it is $t'$ if $t$ is a variable; $t$ if $t'$ is
+a variable and $t$ is not; $t$ if both are the same symbol; and
+\begin{leftdisplay}
+&\mathrm{ov}(t, t') := (\mathrm{ov}(t_1, t'_1),\ \mathrm{ov}(t_2, t'_2))
+  && \text{if } t = (t_1, t_2) \text{ and } t' = (t'_1, t'_2).
+\end{leftdisplay}
+A substitution sends a symbol to itself and a pair to a pair, and it
+unifies two pairs exactly when it unifies their first components and their
+second components. So a unifier of $t \eqd t'$ unifies the two terms at
+every step of the recursion, and the recursion never meets a symbol
+against a pair, nor two different symbols: $\mathrm{ov}(t, t')$ is
+defined. Each component equation again has linear terms with no common
+variable.
+
+\emph{Step 2 ($\mathrm{ov}(t, t')$ has the properties~(1) and~(2)).} By
+induction on $t$ and $t'$. If $t$ is a variable, the overlay is $t'$; the
+only address of $t$ is the empty one, which $t'$ also has; and the
+comparable pairs are the pairs of the empty address with an address of
+$\operatorname{va}(t')$, whose longer members are the addresses of
+$\operatorname{va}(t')$, distinct for distinct pairs; and $t'$ is linear.
+The case where only $t'$ is a variable is the same, and two equal symbols
+have one address and no variable. For two pairs, the addresses, the
+variable addresses and the comparable pairs of $t$ and $t'$ are those of
+their components, with the letter $1$ or $2$ put in front, and an address
+that starts with $1$ is not comparable with one that starts with $2$; so
+the induction hypothesis gives~(1) and the description of the variable
+addresses in~(2). The components of the overlay are linear, by induction,
+and they share no variable, as their variables are among those of $t_1$
+and $t'_1$ and among those of $t_2$ and $t'_2$, which are disjoint because
+$t$ and $t'$ are linear and share no variable. So $\mathrm{ov}(t, t')$ is
+linear, and its distinct variable addresses hold distinct variables.
+
+\emph{Step 3 (a principal unifier).} Let $\theta_0$ send each variable $y$
+of $t$ or of $t'$, at the address $\pi$, to $\mathrm{ov}(t, t')|_\pi$, and
+fix every other variable. It is well defined, since $t$ and $t'$ are
+linear and share no variable, and $\pi$ is an address of the overlay, by
+Step~2. The same induction gives
+\begin{leftdisplay}
+&t[\theta_0] = t'[\theta_0] = \mathrm{ov}(t, t'):
+\end{leftdisplay}
+if $t$ is a variable, $\theta_0$ sends it to $t'$ and fixes every variable
+of $t'$. Let $\theta'$ be any unifier of $t \eqd t'$. By induction,
+$\mathrm{ov}(t, t')[\theta'] = t[\theta'] = t'[\theta']$. So, for a
+variable $y$ at the address $\pi$ in $t$,
+\begin{leftdisplay}
+y[\theta_0\theta'] &= \mathrm{ov}(t, t')|_\pi[\theta']
+  = \bigl(\mathrm{ov}(t, t')[\theta']\bigr)|_\pi
+  && \pi \text{ is an address of the overlay}\\
+  &= t[\theta']|_\pi = y[\theta'] && t \text{ has } y \text{ at } \pi,
+\end{leftdisplay}
+likewise for the variables of $t'$, and $\theta_0$ fixes the other
+variables. Hence $\theta' = \theta_0\theta'$, and the unifier $\theta_0$
+is principal.
+
+\emph{Step 4 (every principal unifier).} By \compI, Lemma ``Principal
+unifiers'', $\theta = \theta_0\sigma$ for a substitution $\sigma$ that
+renames the variables occurring in the terms $x[\theta_0]$, among them the
+variables of $\mathrm{ov}(t, t')$. So $\bar t = \mathrm{ov}(t,
+t')[\sigma]$ is the overlay with its variables renamed injectively: it has
+the same addresses, the same kind of node at each address, and the same
+variable addresses, and it is linear. This gives~(1) and~(2). Part~(3)
+holds for every unifier: if $y$ lies at $\pi$ in $t$, then $y[\theta] =
+t[\theta]|_\pi = \bar t|_\pi$, and likewise in $t'$. The height of a term
+is the largest length of its addresses, so~(4) follows from~(1).
+\qed
+
+\paragraph{Lemma~\ref{flows:stages} (Products in stages).}
+Let $\Phi$ be the set of the equations $t'_j \eqd t_{j+1}$ for $j < n -
+1$, $V$ the set of their variables, and $\Phi'$ the equation $t'_{n-1}
+\eqd t_n$. If the product of $E_1, \dots, E_n$ is defined, $\Phi \cup
+\Phi'$ has a unifier, which also unifies $\Phi$; so under either side of
+the claim, $\Phi$ has a unifier. Let $\theta_1$ be a principal unifier of
+$\Phi$; then
+\begin{leftdisplay}
+&F = [\sy a_1^-(t_1[\theta_1]),\ \sy a_n^+(t'_{n-1}[\theta_1])].
+\end{leftdisplay}
+
+\emph{Step 1 ($\theta_1$ renames $E_n$ apart from $F$).} The variables of
+$E_n$ lie outside $V$, since the flows share no variable. By \compI, Lemma
+``Variables outside the equations'', $\theta_1$ sends them injectively to
+variables; none of these occurs in a term $x[\theta_1]$ with $x \in V$,
+and none equals $x[\theta_1]$ for another variable $x \notin V$. Every
+variable of $F$ occurs in a term $x[\theta_1]$ for a variable $x$ of $E_1$
+or of $E_{n-1}$, so no variable of $E_n[\theta_1]$ occurs in $F$. Hence
+$E_n[\theta_1]$ is a copy of $E_n$ renamed apart from $F$, and the product
+of $F$ and $E_n$ may be computed with it. Its equation is
+$t'_{n-1}[\theta_1] \eqd t_n[\theta_1]$, which is $\Phi'[\theta_1]$; so
+that product is defined exactly when $\Phi'[\theta_1]$ has a unifier, and
+it is then
+\begin{leftdisplay}
+&[\sy a_1^-(t_1[\theta_1][\theta_2]),\ \sy a_{n+1}^+(t'_n[\theta_1]
+  [\theta_2])] && \text{for a principal unifier } \theta_2 \text{ of }
+  \Phi'[\theta_1].
+\end{leftdisplay}
+
+\emph{Step 2 (the two products agree).} By \compI, Fact ``Staged
+unification'', $\Phi \cup \Phi'$ has a unifier exactly when
+$\Phi'[\theta_1]$ has one, and then $\theta_1\theta_2$ is a principal
+unifier of $\Phi \cup \Phi'$. With it, the product of $E_1, \dots, E_n$ is
+\begin{leftdisplay}
+&[\sy a_1^-(t_1[\theta_1\theta_2]),\ \sy a_{n+1}^+(t'_n[\theta_1
+  \theta_2])],
+\end{leftdisplay}
+which is the product of $F$ and $E_n$ of Step~1.
+\qed
+
+\paragraph{Lemma~\ref{flows:balanced} (Balanced products).}
+\emph{Two flows.} Let $n = 2$. The arguments $t'_1$ and $t_2$ are linear,
+since the flows are balanced, and they share no variable. Let $\theta$ be a
+principal unifier of $t'_1 \eqd t_2$. By Lemma~\ref{flows:overlay}, the
+overlay $o := t'_1[\theta] = t_2[\theta]$ is linear, and
+\begin{leftdisplay}
+&E = [\sy a_1^-(t_1[\theta]),\ \sy a_3^+(t'_2[\theta])].
+\end{leftdisplay}
+Since $E_1$ is balanced, $t_1$ and $t'_1$ have the same variables, each
+occurring once in each, at the same depth. So the occurrences of a
+variable $z$ in $t_1[\theta]$ and in $t'_1[\theta] = o$ arise in the same
+way, from an occurrence of $z$ in some $y[\theta]$ placed at the occurrence
+of $y$, and have the same depths. As $o$ is linear, $z$ occurs exactly
+once in $t_1[\theta]$, at its depth in $o$, if it occurs in $o$, and not
+at all otherwise. The same holds for $t'_2[\theta]$ and $t_2[\theta] = o$,
+since $E_2$ is balanced. So $E$ is balanced, and its variables are those
+of $o$; this is the claim on $\rk(E)$.
+
+For the height, an occurrence in $t_1[\theta]$ is either an occurrence of
+a symbol or a pair of $t_1$, of depth at most $\hgt(t_1)$, or an
+occurrence in the copy of $y[\theta]$ placed at the occurrence of a
+variable $y$ of $t_1$, of depth $d + d'$, where $d$ is the depth of $y$ in
+$t_1$ and $d'$ the depth of the occurrence in $y[\theta]$. The variable
+$y$ also has the depth $d$ in $t'_1$, so $o = t'_1[\theta]$ has an
+occurrence of the depth $d + d'$, and $d + d' \le \hgt(o)$. Hence, by
+Lemma~\ref{comp:overlay-4},
+\begin{leftdisplay}
+\hgt(t_1[\theta]) &\le \max(\hgt(t_1), \hgt(o))\\
+  &= \max(\hgt(t_1), \hgt(t'_1), \hgt(t_2)) \le \max(\hgt(E_1),
+  \hgt(E_2)),
+\end{leftdisplay}
+and in the same way $\hgt(t'_2[\theta]) \le \max(\hgt(t'_2), \hgt(o))
+\le \max(\hgt(E_1), \hgt(E_2))$.
+
+\emph{Any number of flows.} By induction on $n$; for $n = 1$, $E = E_1$.
+For $n \ge 3$, by Lemma~\ref{flows:stages}, $E$ is the product of the
+product $F$ of $E_1, \dots, E_{n-1}$ and $E_n$; by induction $F$ is
+balanced, with $\hgt(F) \le \max_{j < n} \hgt(E_j)$, and the case of two
+flows applies to $F$ and $E_n$.
+\qed
+
+\paragraph{Lemma~\ref{flows:replace} (Replacing instances).}
+Let $\theta'$ act on the variables of each instance $\gamma'$ as
+$\rho_\gamma$ acts on the variables of the clause $P'(i'_\gamma)$, through
+the renaming of $\gamma'$, and fix every other variable. Then, for every
+occurrence $(\gamma, r)$ of $\Gamma$,
+\begin{leftdisplay}
+&(\text{the expression of } \gamma' \text{ at } s_\gamma(r))[\theta'] =
+  (\text{the expression of } \gamma \text{ at } r)[\theta].
+\end{leftdisplay}
+A substitution changes neither the sign nor the symbol of a literal, and
+never turns a plain term into a literal. So $(\gamma', s_\gamma(r))$ holds
+a literal exactly when $(\gamma, r)$ does, with the same sign and symbol.
+Each link of $\Gamma'$ therefore joins a positive and a negative literal
+with one symbol, which lies in $R$. Distinct links of $\Gamma'$ are
+disjoint, as the maps $(\gamma, r) \mapsto (\gamma', s_\gamma(r))$ are
+injective, and $\Gamma'$ is connected, as $\Gamma$ is. Every occurrence of
+$\Gamma'$ is $(\gamma', s_\gamma(r))$ for an occurrence $(\gamma, r)$ of
+$\Gamma$, so an occurrence of a literal on $R$ in $\Gamma'$ comes from one
+in $\Gamma$, which is linked, and it is linked. A link of $\Gamma$ with
+the equation $u_1 \eqd u_2$ has the equation $u'_1 \eqd u'_2$ in
+$\Gamma'$, with
+\begin{leftdisplay}
+&u'_1[\theta'] = u_1[\theta] = u_2[\theta] = u'_2[\theta'];
+\end{leftdisplay}
+so $\theta'$ unifies the equations of $\Gamma'$, and $\Gamma'$ is accepted
+on $R$. The clause of $\gamma'$ has at the position $s_\gamma(r)$ a
+literal, with the sign and the symbol of the literal of $\gamma$ at $r$,
+or a plain term, as the clause of $\gamma$ has at $r$; and the links of
+$\Gamma'$ join the corresponding occurrences. This gives the rest
+of~(1). As
+$\theta_{\Gamma'}$ is principal, $\theta' = \theta_{\Gamma'}\sigma$ for
+some substitution $\sigma$, and the display above, at the unlinked
+occurrences, is~(2). For $\theta = \theta_\Gamma$, the left-hand sides form
+$\res(\Gamma)$.
+\qed
