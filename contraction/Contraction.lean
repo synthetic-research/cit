@@ -47,3 +47,5 @@ import Contraction.QuantitativeZeta.ScannerObservation
 import Contraction.Logic.Polars
 import Contraction.Logic.Scalars
 import Contraction.Logic.Types
+import Contraction.Logic.Intervals
+import Contraction.Logic.Closing
