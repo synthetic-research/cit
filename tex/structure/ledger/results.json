@@ -2292,42 +2292,42 @@
    "lean": [
     {
      "name": "Contraction.SymmetricIso.acceptedExpansion",
-     "path": "contraction/Contraction/SymmetricHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Adequacy.lean",
      "line": 248
     },
     {
      "name": "Contraction.SymmetricIso.acceptedExpansion_refl",
-     "path": "contraction/Contraction/SymmetricHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Adequacy.lean",
      "line": 257
     },
     {
      "name": "Contraction.SymmetricIso.acceptedExpansion_trans",
-     "path": "contraction/Contraction/SymmetricHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Adequacy.lean",
      "line": 263
     },
     {
      "name": "Contraction.SymmetricIso.acceptedExpansion_bijective",
-     "path": "contraction/Contraction/SymmetricHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Adequacy.lean",
      "line": 273
     },
     {
      "name": "Contraction.SymmetricIso.residual_variant",
-     "path": "contraction/Contraction/SymmetricHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Adequacy.lean",
      "line": 282
     },
     {
      "name": "Contraction.exists_accepted_iso_expand",
-     "path": "contraction/Contraction/SymmetricHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Adequacy.lean",
      "line": 301
     },
     {
      "name": "Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids",
-     "path": "contraction/Contraction/SymmetricHiding/Selection.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Selection.lean",
      "line": 83
     },
     {
      "name": "Contraction.SymmetricClass.expansionEquivOr",
-     "path": "contraction/Contraction/SymmetricHiding/Selection.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Selection.lean",
      "line": 117
     }
    ],
@@ -2506,32 +2506,32 @@
    "lean": [
     {
      "name": "Contraction.SymmetricClass.expansionEquiv",
-     "path": "contraction/Contraction/SymmetricHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Adequacy.lean",
      "line": 389
     },
     {
      "name": "Contraction.SymmetricClass.expansionEquivOr",
-     "path": "contraction/Contraction/SymmetricHiding/Selection.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Selection.lean",
      "line": 117
     },
     {
      "name": "Contraction.SymmetricClass.residual_expansionClass",
-     "path": "contraction/Contraction/SymmetricHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Adequacy.lean",
      "line": 414
     },
     {
      "name": "Contraction.SymmetricClass.residual_expansionEquivOr",
-     "path": "contraction/Contraction/SymmetricHiding/Selection.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Selection.lean",
      "line": 137
     },
     {
      "name": "Contraction.autMulEquiv",
-     "path": "contraction/Contraction/SymmetricHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Adequacy.lean",
      "line": 439
     },
     {
      "name": "Contraction.expansionClass_eq_iff_toSymmetricClass_eq",
-     "path": "contraction/Contraction/SymmetricHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Adequacy.lean",
      "line": 488
     }
    ],
@@ -3974,22 +3974,22 @@
    "lean": [
     {
      "name": "Contraction.weightedExecution_union_hide",
-     "path": "contraction/Contraction/WeightedHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/WeightedHiding/Adequacy.lean",
      "line": 363
     },
     {
      "name": "Contraction.tsum_inv_autCard_fibre",
-     "path": "contraction/Contraction/WeightedHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/WeightedHiding/Adequacy.lean",
      "line": 272
     },
     {
      "name": "Contraction.tsum_groupoidWeight_fibre",
-     "path": "contraction/Contraction/WeightedHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/WeightedHiding/Adequacy.lean",
      "line": 305
     },
     {
      "name": "Contraction.finsum_inv_autCard_symmetricClass",
-     "path": "contraction/Contraction/SymmetricHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Adequacy.lean",
      "line": 510
     }
    ],
@@ -6911,17 +6911,17 @@
    "lean": [
     {
      "name": "Contraction.finsum_inv_autCard_symmetricClass",
-     "path": "contraction/Contraction/SymmetricHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Adequacy.lean",
      "line": 510
     },
     {
      "name": "Contraction.tsum_inv_autCard_fibre",
-     "path": "contraction/Contraction/WeightedHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/WeightedHiding/Adequacy.lean",
      "line": 272
     },
     {
      "name": "Contraction.tsum_groupoidWeight_fibre",
-     "path": "contraction/Contraction/WeightedHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/WeightedHiding/Adequacy.lean",
      "line": 305
     }
    ],
@@ -8878,7 +8878,7 @@
     },
     {
      "name": "Contraction.accepted_union_hide_or_iff",
-     "path": "contraction/Contraction/SymmetricHiding/Selection.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/SymmetricHiding/Selection.lean",
      "line": 59
     }
    ],
