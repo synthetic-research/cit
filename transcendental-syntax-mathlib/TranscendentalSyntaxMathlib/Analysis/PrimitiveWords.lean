@@ -7,6 +7,7 @@ import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Int.GCD
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.NumberTheory.Divisors
+import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
@@ -33,6 +34,10 @@ measurements merging keeps*:
   values on words of one letter, used for the defect in Paper II (Algebra), Proposition 7.17
   (ALG-122), in PR #696 at 085ecefe.
 
+As a check of the definition, Möbius inversion of `k ^ n = ∑_{d ∣ n} d M_k(d)` gives Moreau's
+formula `n M_k(n) = ∑_{d e = n} μ(d) k ^ e` (`Words.mul_cycleCount_eq_sum_moebius`), so
+`M_k(n)` is the classical number of aperiodic necklaces; for instance `M_2(6) = 9`.
+
 A word is a list, and a word up to rotation is an element of Mathlib's `Cycle`, the quotient of
 lists by `List.IsRotated`. Primitivity does not depend on the rotation, so it descends to `Cycle`
 (`Words.IsPrimitiveCycle`), and `M_k(n)` and `L(i, j)` are cardinalities of sets of cycles, not
@@ -41,7 +46,8 @@ exactly `d` rotations (`Words.card_primitive_words`), and the words of length `n
 of the primitive words of the lengths dividing `n` (`Words.card_words_eq_sum`).
 
 Mathlib only: `List.rotate`, `List.IsRotated`, `Cycle`, `Nat.divisors`, `card_vector`,
-`Fintype.card_finset_len`, `List.count_ofFn` and `Nat.exists_mul_mod_eq_gcd`. No declaration of
+`Fintype.card_finset_len`, `List.count_ofFn`, `Nat.exists_mul_mod_eq_gcd` and
+`ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq`. No declaration of
 the core is used.
 -/
 namespace Contraction
@@ -780,6 +786,42 @@ theorem primitiveCycle_singleton_ne :
   have h' := congrArg Subtype.val h
   simp only [Cycle.coe_eq_coe, List.isRotated_singleton_iff] at h'
   simp at h'
+
+
+/-! ## Moreau's formula -/
+
+section Moreau
+
+open ArithmeticFunction
+open scoped ArithmeticFunction.Moebius
+
+/-- Moreau's necklace formula: `n M_k(n) = ∑_{d e = n} μ(d) k ^ e`, by Möbius inversion of
+`k ^ n = ∑_{d ∣ n} d M_k(d)`. -/
+theorem mul_cycleCount_eq_sum_moebius (k : ℕ) {n : ℕ} (hn : 0 < n) :
+    ((n * cycleCount k n : ℕ) : ℤ) =
+      ∑ x ∈ n.divisorsAntidiagonal, (μ x.1 : ℤ) * (k : ℤ) ^ x.2 :=
+  ((sum_eq_iff_sum_mul_moebius_eq (R := ℤ)
+    (f := fun d => ((d * cycleCount k d : ℕ) : ℤ)) (g := fun n => (k : ℤ) ^ n)).mp
+    (fun m hm => by exact_mod_cast sum_divisors_mul_cycleCount k hm) n hn).symm
+
+/-- `M_2(6) = 9`: nine primitive binary words of length `6` up to rotation. -/
+example : cycleCount 2 6 = 9 := by
+  have h := mul_cycleCount_eq_sum_moebius 2 (n := 6) (by norm_num)
+  have hd : Nat.divisorsAntidiagonal 6 = {(1, 6), (2, 3), (3, 2), (6, 1)} := by decide
+  have h1 : μ 1 = 1 := moebius_apply_one
+  have h2 : μ 2 = -1 := moebius_apply_prime Nat.prime_two
+  have h3 : μ 3 = -1 := moebius_apply_prime Nat.prime_three
+  have h6 : μ 6 = 1 := by
+    rw [show (6 : ℕ) = 2 * 3 by rfl, isMultiplicative_moebius.map_mul_of_coprime (by decide),
+      h2, h3]
+    norm_num
+  rw [hd, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_singleton] at h
+  simp only [h1, h2, h3, h6] at h
+  push_cast at h
+  omega
+
+end Moreau
 
 end Words
 end Contraction
