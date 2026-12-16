@@ -13,6 +13,8 @@ jobs:
         run: |
           python3 .github/scripts/test_check_import_boundary.py
           python3 .github/scripts/check_import_boundary.py
+      - name: Test the comparison of declarations that checks moves of code
+        run: python3 .github/scripts/test_compare_declarations.py
       - uses: leanprover/lean-action@v1
         with:
           test: false
