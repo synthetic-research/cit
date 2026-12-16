@@ -5,8 +5,9 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 # Regrouping degree and charge
 
 A finitely supported joint degree-charge algebra is a polynomial
-algebra over the charge algebra. Use Mathlib's existing currying
-and polynomial equivalences, followed by polynomial inclusion.
+algebra over the charge algebra. Use Mathlib's currying equivalence,
+since a polynomial algebra is the additive monoid algebra over ℕ,
+followed by polynomial inclusion.
 Charge projection of the resulting series is additive, not in
 general multiplicative.
 -/
@@ -20,8 +21,7 @@ variable {K : Type u} {L : Type v} [Semiring K] [AddMonoid L]
 /-- Separate the nonnegative degree from the additive charge. -/
 noncomputable def polynomialEquiv :
     AddMonoidAlgebra K (Nat × L) ≃+* Polynomial (AddMonoidAlgebra K L) :=
-  AddMonoidAlgebra.curryRingEquiv.trans
-    (Polynomial.toFinsuppIso (AddMonoidAlgebra K L)).symm
+  AddMonoidAlgebra.curryRingEquiv
 
 /-- Regard a finite joint degree-charge element as a formal series
 whose coefficients are finitely supported charge polynomials. -/
@@ -40,11 +40,8 @@ theorem coeff_regroup (f : AddMonoidAlgebra K (Nat × L)) (m : Nat) (b : L) :
   change (PowerSeries.coeff m
     ((polynomialEquiv f : Polynomial (AddMonoidAlgebra K L)) :
       PowerSeries (AddMonoidAlgebra K L))).coeff b = _
-  rw [Polynomial.coeff_coe, ← Polynomial.toFinsupp_apply]
-  change (((Polynomial.toFinsuppIso (AddMonoidAlgebra K L))
-    ((Polynomial.toFinsuppIso (AddMonoidAlgebra K L)).symm
-      (AddMonoidAlgebra.curryRingEquiv f))).coeff m).coeff b = _
-  rw [RingEquiv.apply_symm_apply]; rfl
+  rw [Polynomial.coeff_coe]
+  rfl
 
 /-- A single marked edge becomes one ordinary monomial with a
 charge-algebra coefficient. -/
@@ -56,12 +53,8 @@ theorem regroup_single (m : Nat) (b : L) (c : K) :
   rw [← Polynomial.coe_monomial]
   apply congrArg (fun p : Polynomial (AddMonoidAlgebra K L) =>
     (p : PowerSeries (AddMonoidAlgebra K L)))
-  apply (Polynomial.toFinsuppIso (AddMonoidAlgebra K L)).injective
-  change (Polynomial.toFinsuppIso (AddMonoidAlgebra K L))
-    ((Polynomial.toFinsuppIso (AddMonoidAlgebra K L)).symm
-      (AddMonoidAlgebra.curryRingEquiv (AddMonoidAlgebra.single (m, b) c))) = _
-  rw [RingEquiv.apply_symm_apply, AddMonoidAlgebra.curryRingEquiv_single]
-  exact (Polynomial.toFinsupp_monomial m (AddMonoidAlgebra.single b c)).symm
+  exact (AddMonoidAlgebra.curryRingEquiv_single m b c).trans
+    (Polynomial.single_eq_monomial m (AddMonoidAlgebra.single b c))
 
 /-- Coefficientwise charge projection. In particular projection at
 zero is the formal Laurent constant-term operation. -/

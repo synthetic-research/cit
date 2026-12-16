@@ -1527,7 +1527,7 @@ n \, a_n \le \trace(\Omega^n) \le |K| \, n \, a_n.
 - Label `thm:spectral`; [sections/s5-automaton.tex:368–377](../sections/s5-automaton.tex#L368); Section 5.4 (When the scalar is finite).
 - Proofs: [sections/s5-automaton.tex:386–399](../sections/s5-automaton.tex#L386).
 - Status: partly Lean: the equivalence, for rules whose variables each occur at one depth and whose outputs have no new variable, with degree 1 and finitely many indices, over any set of symbols, with K as in the bridge, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius, Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace, at main 603d9447; by hand: an arbitrary finite K, the bounds and the test
-- Lean: [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L263), [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L223).
+- Lean: [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L264), [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L224).
 - Cites: [Theorem 5.5](#res-048).
 - Cited by: [Proposition A.4](#res-102).
 - Fingerprint `cc71032169147959`, proofs `3192cbcaad247e06`.
@@ -1851,7 +1851,7 @@ Without the bound on the rank, the problems are written with $k =
 - Label `dec:transfer`; [sections/s6-deciding.tex:225–241](../sections/s6-deciding.tex#L225); Section 6.2 (Walks and finite supports).
 - Proofs: [sections/s6-deciding.tex:244–261](../sections/s6-deciding.tex#L244).
 - Status: partly Lean: Contraction.CyclicWord.tupleMass_trace_bounds and Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius, at main 603d9447, for the set K of Lemma lem:truncation; by hand: any finite set K with partial maps, proof in the paper
-- Lean: [`Contraction.CyclicWord.tupleMass_trace_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L102), [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L263).
+- Lean: [`Contraction.CyclicWord.tupleMass_trace_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L102), [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L264).
 - Cites: [Definition 5.1](#res-044), [Proposition 5.2](#res-045).
 - Cited by: [Theorem 6.6](#res-062), [Lemma 6.8](#res-064), [Lemma A.6](#res-104).
 - Fingerprint `1227d15ce1c80114`, proofs `5fd888a424f95763`.

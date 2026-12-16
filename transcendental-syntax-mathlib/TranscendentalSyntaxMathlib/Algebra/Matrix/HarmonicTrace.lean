@@ -59,7 +59,7 @@ theorem harmonic_powerSum_finite [Fintype J] (lam : J → ℂ) (r : ℝ)
   classical
   have hgeom : Summable (fun n : ℕ => (Fintype.card J : ℝ) * r ^ n) :=
     (summable_geometric_of_lt_one hr0 hr1).mul_left _
-  refine lt_of_le_of_lt (ENNReal.tsum_le_tsum ?_) hgeom.tsum_ofReal_lt_top
+  refine lt_of_le_of_lt (tsum_le_tsum ?_) hgeom.tsum_ofReal_lt_top
   intro n
   apply ENNReal.ofReal_le_ofReal
   cases n with
@@ -396,7 +396,8 @@ theorem exists_powerTrace_spectrum_family {V : Type*} [AddCommGroup V] [Module �
     rw [he, add_sub_cancel_right]
     exact hN
   obtain ⟨s, b, lam, hlam⟩ := exists_semisimple_eigenbasis S hS
-  let : Fintype s := b.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 ℂ V)
+  have : Finite s := b.finite_index_of_rank_lt_aleph0 (Module.rank_lt_aleph0 ℂ V)
+  let : Fintype s := Fintype.ofFinite s
   let e := Fintype.equivFin s
   let b' := b.reindex e
   let lam' : Fin (Fintype.card s) → ℂ := fun j => lam (e.symm j)

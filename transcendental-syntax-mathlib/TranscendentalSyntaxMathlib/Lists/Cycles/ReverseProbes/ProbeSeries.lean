@@ -59,7 +59,7 @@ theorem scalarSum_eq_series [Fintype (Matching P s t)] (hne : a ≠ b)
   let C := ProbeClass a b P s t
   let W : C → ℝ≥0∞ := fun c => groupoidWeight (fun i => i.elim q w) (Execution.rep _ _ _ c)
   change (∑' c : C, W c) = _
-  rw [← (Equiv.sigmaFiberEquiv (grade : C → ℕ)).tsum_eq W,ENNReal.tsum_sigma']
+  rw [← (Equiv.sigmaFiberEquiv (grade : C → ℕ)).tsum_eq W,tsum_sigma']
   unfold logSeries
   apply tsum_congr
   intro k
@@ -579,7 +579,7 @@ theorem weightedExecution_embed_disjoint_union {J K : Type u}
     ⟨EnrichedObject.unionClass_injective h₁ h₂, EnrichedObject.unionClass_surjective h₁ h₂⟩
   let W := moduleTerm (Sum.elim F G) (fun z => A z ∨ B z) (Sum.elim w v) R
   change (∑' c, W c) = _
-  rw [← e.tsum_eq W, ENNReal.summable.tsum_sum ENNReal.summable]
+  rw [← e.tsum_eq W, CompleteLattice.summable.tsum_sum CompleteLattice.summable]
   congr 1
   · apply tsum_congr
     exact moduleTerm_union_inl h₁ h₂ w v R

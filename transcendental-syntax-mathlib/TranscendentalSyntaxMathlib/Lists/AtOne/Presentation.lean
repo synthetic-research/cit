@@ -72,7 +72,7 @@ theorem tsum_pi_fin_prod : ∀ (n : ℕ) (F : Fin n → Type u') (g : ∀ k, F k
   | n + 1, F, g => by
     rw [← (Fin.consEquiv F).tsum_eq]
     simp only [Fin.prod_univ_succ, Fin.consEquiv_apply, Fin.cons_zero, Fin.cons_succ]
-    rw [ENNReal.tsum_prod', ← tsum_pi_fin_prod n (fun k => F k.succ) (fun k => g k.succ),
+    rw [tsum_prod', ← tsum_pi_fin_prod n (fun k => F k.succ) (fun k => g k.succ),
       ← ENNReal.tsum_mul_right]
     refine tsum_congr fun x => ?_
     dsimp only
@@ -380,7 +380,7 @@ theorem tsum_classWeight_fibre (hw : ∀ j, Q.weight j = ∑' i : {i // e i = j}
     _ = ∑' p : (Σ c : {c : Execution P.clause (· ∈ R) .closed // coarseClass he R c = d},
           {f // g f = c}),
           interactionWeight P.weight (colourInteraction e Γ p.2.1) / InstanceIso.autCard Γ :=
-        (ENNReal.tsum_sigma fun c (f : {f // g f = c}) =>
+        (tsum_sigma fun c (f : {f // g f = c}) =>
           interactionWeight P.weight (colourInteraction e Γ f.1) / InstanceIso.autCard Γ).symm
     _ = ∑' f : Colouring e Γ,
           interactionWeight P.weight (colourInteraction e Γ f) / InstanceIso.autCard Γ :=
@@ -405,7 +405,7 @@ theorem Programme.execution_eq_of_reindex [DecidableEq Symbol]
     P.execution R = Q.execution R := by
   funext D
   rw [Programme.execution_eq_tsum, Programme.execution_eq_tsum,
-    ← (Equiv.sigmaFiberEquiv (coarseClass he R)).tsum_eq, ENNReal.tsum_sigma']
+    ← (Equiv.sigmaFiberEquiv (coarseClass he R)).tsum_eq, tsum_sigma']
   refine tsum_congr fun d => ?_
   simp only [Equiv.sigmaFiberEquiv_apply]
   by_cases hd : Q.residual R d = D
@@ -415,7 +415,7 @@ theorem Programme.execution_eq_of_reindex [DecidableEq Symbol]
     show P.residual R c.1 = D
     rw [← residual_coarseClass he R c.1, c.2, hd]
   · rw [Set.indicator_of_notMem (s := {d | Q.residual R d = D}) hd]
-    refine ENNReal.tsum_eq_zero.2 fun c => Set.indicator_of_notMem (fun hc => hd ?_) _
+    refine tsum_eq_zero_iff.2 fun c => Set.indicator_of_notMem (fun hc => hd ?_) _
     have : P.residual R c.1 = D := hc
     rw [← residual_coarseClass he R c.1, c.2] at this
     exact this

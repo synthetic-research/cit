@@ -86,7 +86,7 @@ theorem isPair_mul_iff {D G : Conf} (hd : Disjoint (K.positions D) (K.positions 
 theorem edge_mul {D G : Conf} (hd : Disjoint (K.positions D) (K.positions G)) {P : Sym2 Pos}
     (hP : ∀ p ∈ P, p ∈ K.positions D) : K.edge (K.mul D G) P = K.edge D P := by
   simp only [edge]
-  exact Sym2.map_congr fun p hp => K.typ_mul_left hd (hP p hp)
+  exact Sym2.map_congr rfl fun p hp => K.typ_mul_left hd (hP p hp)
 
 theorem kept_mul_iff {R : Set Ty} {B : Set Sym} {D G : Conf}
     (hd : Disjoint (K.positions D) (K.positions G)) :
@@ -144,7 +144,7 @@ theorem weighted_pow_mem_supported_of {S : Conf → Prop}
   induction n with
   | zero => exact hw
   | succ n ih =>
-    rw [pow_succ', Module.End.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp]
     exact K.weighted_mem_supported_of hS c ih
 
 theorem locExp_weighted_mem_supported_of {S : Conf → Prop}
@@ -178,9 +178,9 @@ theorem locExp_weighted_mulRight (h3 : K.Local) {c : Sym2 Ty → k} {G : Conf} {
     induction n with
     | zero => rfl
     | succ n ih =>
-      rw [pow_succ', Module.End.mul_apply, ih,
+      rw [pow_succ', mul_apply_eq_comp, ih,
         K.weighted_mulRight h3 hS (K.weighted_pow_mem_supported_of hclosed c n hw),
-        Module.End.mul_apply]
+        mul_apply_eq_comp]
   obtain ⟨n, hn⟩ := K.locallyNilpotent_weighted c w
   rw [locExp_apply (K.locallyNilpotent_weighted c) hn,
     locExp_apply (K.locallyNilpotent_weighted c) (n := n) (by rw [hpow, hn, map_zero]), expSum,
@@ -212,7 +212,7 @@ theorem expectation_mulRight (h3 : K.Local) {R : Set Ty} {τ : Sym → k} {B : S
     (hclosed : ∀ D, S D → ∀ P ∈ K.pairs D, ∀ D' ∈ (K.contract D {P}).support, S D')
     {w : Conf →₀ k} (hw : w ∈ Finsupp.supported k k {D | S D}) :
     K.expectation R τ B (K.mulRight G w) = K.mulRight G (K.expectation R τ B w) := by
-  rw [expectation, Module.End.mul_apply, Module.End.mul_apply, forced, free, ← weighted_add,
+  rw [expectation, mul_apply_eq_comp, mul_apply_eq_comp, forced, free, ← weighted_add,
     K.locExp_weighted_mulRight h3 hS hclosed hw]
   exact K.project_mulRight hG (fun D hD => (hS D hD).1) (K.locExp_weighted_mem_supported_of hclosed _ hw)
 
@@ -329,11 +329,11 @@ theorem expectation_single_of_two_positions {C : Conf} {p q : Pos} (hpq : p ≠ 
     dsimp only
     rw [K.weighted_single_eq_zero (by rw [hD D hD', card_empty]; omega), smul_zero]
   have hsq : (K.weighted (K.forcedWeight R B + K.freeWeight R τ) ^ 2) (Finsupp.single C 1) = 0 := by
-    rw [pow_two, Module.End.mul_apply, h1st, map_smul, h2nd, smul_zero]
-  rw [expectation, Module.End.mul_apply, forced, free, ← weighted_add,
+    rw [pow_two, mul_apply_eq_comp, h1st, map_smul, h2nd, smul_zero]
+  rw [expectation, mul_apply_eq_comp, forced, free, ← weighted_add,
     locExp_apply (K.locallyNilpotent_weighted _) hsq]
   simp only [expSum, sum_range_succ, sum_range_zero, zero_add, Nat.factorial_zero,
-    Nat.factorial_one, Nat.cast_one, inv_one, one_smul, pow_zero, pow_one, Module.End.one_apply]
+    Nat.factorial_one, Nat.cast_one, inv_one, one_smul, pow_zero, pow_one, one_apply_eq_self]
   rw [h1st, map_add, map_smul,
     K.project_eq_self fun D hD' => K.kept_of_positions_eq_empty (hD D hD') R B]
 
@@ -433,7 +433,7 @@ theorem full_of_toOrbits_expectation_mul (hprod : K.ProductsRealised) {L R : Set
   rw [← sub_smul] at hX
   exact K.toOrbits_ne_smul_single hne
     (fun D hD => K.positions_eq_empty_of_two_positions hpq hM hcM hD)
-    (by rw [hM]; exact insert_ne_empty p {q}) (β' - β) hX
+    (by rw [hM]; exact (insert_nonempty p {q}).ne_empty) (β' - β) hX
 
 /-- **Theorem 5.12(2)** (Paper II at e8453b24, ALG-053), *the module law*, for configurations: in a
 linear contraction system that satisfies (C1) and (C3) and whose products are realised,

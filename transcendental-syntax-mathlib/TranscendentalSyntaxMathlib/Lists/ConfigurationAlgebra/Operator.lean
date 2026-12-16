@@ -363,7 +363,7 @@ theorem contraction_union {A B : Set Symbol} (hAB : Disjoint A B) :
 theorem contraction_comm (A B : Set Symbol) :
     Commute (contraction k A) (contraction k B) := by
   refine End_ext_ofFamily k fun n e => ?_
-  rw [Module.End.mul_apply, Module.End.mul_apply, contraction_ofFamily, contraction_ofFamily,
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, contraction_ofFamily, contraction_ofFamily,
     pairSum, pairSum, map_sum, map_sum,
     Finset.sum_congr rfl fun Q hQ => contraction_residual k (mem_solvablePairs.1 hQ).2 A,
     Finset.sum_congr rfl fun P hP => contraction_residual k (mem_solvablePairs.1 hP).2 B]
@@ -404,7 +404,7 @@ theorem closure_comp_contraction {A B : Set Symbol} (hAB : Disjoint A B) :
       · exact fun hA => isLiteralOn_disjoint hAB hA hP.isLiteralOn_fst
       · exact fun hA => isLiteralOn_disjoint hAB hA hP.isLiteralOn_snd
     · exact h i hi
-  rw [Module.End.mul_apply, Module.End.mul_apply, contraction_ofFamily, pairSum, map_sum]
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, contraction_ofFamily, pairSum, map_sum]
   simp only [closureMap, AlgHom.toLinearMap_apply]
   by_cases hC : (ofFamily e).Free A
   · rw [closure_single_of_free hC, contraction_ofFamily, pairSum]
@@ -524,7 +524,7 @@ theorem contraction_pow_apply_eq_of_mem_free {A B : Set Symbol}
   induction n with
   | zero => exact ⟨rfl, hx⟩
   | succ n ih =>
-      rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply, ← ih.1]
+      rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_apply_eq_comp, ← ih.1]
       exact ⟨contraction_apply_eq_of_mem_free k ih.2, contraction_mem_free k ih.2⟩
 
 /-! ## Proposition 4.7: the matching identity -/
@@ -534,10 +534,10 @@ theorem contraction_pow_ofFamily (A : Set Symbol) {ι : Type*} [Fintype ι] [Dec
     (e : ι → Item Symbol) (n : ℕ) :
     (contraction k A ^ n) (single (ofFamily e) 1) = (n.factorial : k) • matchingSum k A e n := by
   induction n with
-  | zero => rw [pow_zero, Module.End.one_apply, Nat.factorial_zero, Nat.cast_one, one_smul,
+  | zero => rw [pow_zero, one_apply_eq_self, Nat.factorial_zero, Nat.cast_one, one_smul,
       matchingSum_zero]
   | succ n ih =>
-      rw [pow_succ', Module.End.mul_apply, ih, map_smul, matchingSum, map_sum,
+      rw [pow_succ', mul_apply_eq_comp, ih, map_smul, matchingSum, map_sum,
         Finset.sum_congr rfl fun M hM => contraction_residual k
           (mem_solvableMatchings.1 (Finset.mem_filter.1 hM).1).2 A]
       have := sum_sum_extensions (A := A) (e := e)

@@ -136,7 +136,7 @@ theorem kept_of_positions_eq_empty {C : Conf} (h : K.positions C = ∅) (R : Set
 theorem expectation_single_of_card_le_one {C : Conf} (h : (K.positions C).card ≤ 1) (R : Set Ty)
     (τ : Sym → k) (B : Set Sym) :
     K.expectation R τ B (Finsupp.single C 1) = K.project R B (Finsupp.single C 1) := by
-  rw [expectation, Module.End.mul_apply, forced, free, ← weighted_add,
+  rw [expectation, mul_apply_eq_comp, forced, free, ← weighted_add,
     locExp_apply_of_apply_eq_zero (K.locallyNilpotent_weighted _) (K.weighted_single_eq_zero h _)]
 
 theorem pairs_eq_singleton {C : Conf} {p q : Pos} (hpq : p ≠ q) (hC : K.positions C = {p, q})
@@ -146,7 +146,7 @@ theorem pairs_eq_singleton {C : Conf} {p q : Pos} (hpq : p ≠ q) (hC : K.positi
   constructor
   · intro hP
     induction P using Sym2.ind with
-    | h x y =>
+    | mk x y =>
       have hx : x ∈ K.positions C := hP.2.1 x (Sym2.mem_mk_left x y)
       have hy : y ∈ K.positions C := hP.2.1 y (Sym2.mem_mk_right x y)
       have hxy : x ≠ y := fun h => hP.1 (by rw [h, Sym2.mk_isDiag_iff])
@@ -201,17 +201,17 @@ theorem expectation_single_of_free_pair {C : Conf} {p q : Pos} (hpq : p ≠ q)
     dsimp only
     rw [K.weighted_single_eq_zero (by rw [hD D hD', card_empty]; omega), smul_zero]
   have hsq : (K.weighted (K.forcedWeight R B + K.freeWeight R τ) ^ 2) (Finsupp.single C 1) = 0 := by
-    rw [pow_two, Module.End.mul_apply, h1st, map_smul, h2nd, smul_zero]
+    rw [pow_two, mul_apply_eq_comp, h1st, map_smul, h2nd, smul_zero]
   have hkept : K.Kept R B C := by
     intro x hx hreq
     rw [hC, mem_insert, mem_singleton] at hx
     rcases hx with rfl | rfl
     · exact hp hreq.1
     · exact hq hreq.1
-  rw [expectation, Module.End.mul_apply, forced, free, ← weighted_add,
+  rw [expectation, mul_apply_eq_comp, forced, free, ← weighted_add,
     locExp_apply (K.locallyNilpotent_weighted _) hsq]
   simp only [expSum, sum_range_succ, sum_range_zero, zero_add, Nat.factorial_zero,
-    Nat.factorial_one, Nat.cast_one, inv_one, one_smul, pow_zero, pow_one, Module.End.one_apply]
+    Nat.factorial_one, Nat.cast_one, inv_one, one_smul, pow_zero, pow_one, one_apply_eq_self]
   rw [h1st, map_add, map_smul, K.project_single_of_kept hkept,
     K.project_eq_self fun D hD' => K.kept_of_positions_eq_empty (hD D hD') R B]
 
@@ -297,7 +297,7 @@ theorem classExpectation_mem_image (R : Set Ty) (τ : Sym → k) (B : Set Sym)
     K.classExpectation R τ B g ∈ Finsupp.supported k k {c | K.Kept R B c.out} := by
   rw [classExpectation, descend, Finsupp.linearCombination_apply, Finsupp.sum]
   refine Submodule.sum_mem _ fun c _ => Submodule.smul_mem _ _ ?_
-  rw [expectation, Module.End.mul_apply]
+  rw [expectation, mul_apply_eq_comp]
   exact toOrbits_mem_supported (fun π C => K.kept_smul_iff π C) (K.project_mem_supported R B _)
 
 /-- In the covering regime, a configuration with no position required on `B` and its types in `L`
@@ -331,14 +331,14 @@ theorem expectation_single_of_covering {L : Set Ty} {B : Set Sym} {R : Set Ty}
       obtain rfl := Option.some.inj hge
       exact hfB hg
     have hw : (K.forcedWeight R B + K.freeWeight R (B.indicator 1)) (K.edge C s(p, q)) = 0 := by
-      rw [Pi.add_apply, forcedWeight, Set.indicator_of_notMem (fun h => hnot h.2), zero_add,
+      rw [Pi.add_apply, forcedWeight, Set.indicator_of_notMem (by exact fun h => hnot h.2), zero_add,
         freeWeight]
       split_ifs
       · rw [hsym]
         exact Set.indicator_of_notMem hfB _
       · rfl
     rw [hw, zero_smul]
-  rw [expectation, Module.End.mul_apply, forced, free, ← weighted_add,
+  rw [expectation, mul_apply_eq_comp, forced, free, ← weighted_add,
     locExp_apply_of_apply_eq_zero (K.locallyNilpotent_weighted _) hzero,
     K.project_single_of_kept hk]
 
@@ -479,7 +479,7 @@ theorem weighted_pow_mem_supported (h1 : K.TypesKept) {L : Set Ty} (c : Sym2 Ty 
   induction n with
   | zero => exact hw
   | succ n ih =>
-    rw [pow_succ', Module.End.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp]
     exact K.weighted_mem_supported h1 c ih
 
 theorem locExp_weighted_mem_supported (h1 : K.TypesKept) {L : Set Ty} (c : Sym2 Ty → k)
@@ -505,7 +505,7 @@ theorem weighted_pow_eq_of_mem_supported (h1 : K.TypesKept) {L : Set Ty} {c c' :
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [pow_succ', Module.End.mul_apply, pow_succ', Module.End.mul_apply, ih]
+    rw [pow_succ', mul_apply_eq_comp, pow_succ', mul_apply_eq_comp, ih]
     exact K.weighted_eq_of_mem_supported h (K.weighted_pow_mem_supported h1 c' n hw)
 
 theorem project_eq_of_mem_supported {L R : Set Ty} {B B' : Set Sym}
@@ -535,7 +535,7 @@ theorem expectation_eq_of_mem_supported (h1 : K.TypesKept) {L R : Set Ty} {τ τ
   have hD' : K.forced R B' + K.free R τ' =
       K.weighted (K.forcedWeight R B' + K.freeWeight R τ') := by
     rw [forced, free, weighted_add]
-  rw [expectation, expectation, Module.End.mul_apply, Module.End.mul_apply, hD, hD',
+  rw [expectation, expectation, mul_apply_eq_comp, mul_apply_eq_comp, hD, hD',
     locExp_apply_congr (K.locallyNilpotent_weighted _) (K.locallyNilpotent_weighted _)
       fun n => K.weighted_pow_eq_of_mem_supported h1 hc n hw]
   exact K.project_eq_of_mem_supported hk (K.locExp_weighted_mem_supported h1 _ hw)
@@ -754,7 +754,7 @@ theorem classExpectation_tower [CharZero k] (h1 : K.TypesKept) (h2 : K.Natural) 
     (hg : g ∈ Finsupp.supported k k {c : Orbits (Equiv.Perm Pos) Conf | K.TypesIn L c.out}) :
     K.classExpectation R (B'.indicator 1) B' (K.classExpectation R (B.indicator 1) B g) =
       K.classExpectation R ((B ∪ B').indicator 1) (B ∪ B') g := by
-  rw [← Module.End.mul_apply, K.classExpectation_mul_classExpectation h1 h2 h4,
+  rw [← mul_apply_eq_comp, K.classExpectation_mul_classExpectation h1 h2 h4,
     ← classMultiplicityExpectation_indicator_add, ← classMultiplicityExpectation_indicator]
   refine K.classMultiplicityExpectation_eq_of h1 (fun f hf => ?_)
     (fun f _ => indicator_add_eq_zero_iff B B' f) hg
@@ -779,7 +779,7 @@ theorem classExpectation_tower_iff [CharZero k] (h1 : K.TypesKept) (h2 : K.Natur
         K.classMultiplicityExpectation R (MultiplicityOperators.indicator (B ∪ B')) g := by
     intro g hg
     rw [classMultiplicityExpectation_indicator_add, classMultiplicityExpectation_indicator,
-      ← K.classExpectation_mul_classExpectation h1 h2 h4, Module.End.mul_apply]
+      ← K.classExpectation_mul_classExpectation h1 h2 h4, mul_apply_eq_comp]
     exact h g hg
   exact (indicator_add_eq_iff B B' f).1 ((K.eq_of_classMultiplicityExpectation_eq h2 hR h').1 f hf)
     hfB

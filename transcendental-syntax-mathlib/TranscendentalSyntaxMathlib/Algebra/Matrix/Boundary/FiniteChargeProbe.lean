@@ -51,7 +51,7 @@ theorem coeff_eq_of_finite_log_probes
     ∀ m ≤ N, f.coeff m = g.coeff m := by
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     intro hm
     apply AddMonoidAlgebra.coeff_injective
     apply Finsupp.ext
@@ -75,7 +75,7 @@ theorem coeff_eq_of_finite_log_probes
       have he := h b hb m hm
       simp only [coeff_chargeProjection] at he
       have hc := congrArg (fun x : AddMonoidAlgebra K L => x.coeff 0) hd
-      simp only [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply,
+      simp only [AddMonoidAlgebra.coeff_sub, sub_apply,
         coeff_probeScalar_mul_chargeZero] at hc
       rw [he, sub_self] at hc
       exact sub_eq_zero.mp hc.symm

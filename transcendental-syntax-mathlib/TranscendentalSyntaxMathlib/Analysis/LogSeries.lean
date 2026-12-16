@@ -41,7 +41,7 @@ theorem logSeries_one : logSeries 1 = ∞ := by
 
 theorem logSeries_mono : Monotone logSeries := by
   intro x y h
-  exact ENNReal.tsum_le_tsum (fun n => ENNReal.div_le_div_right (pow_le_pow_left' h _) _)
+  exact tsum_le_tsum (fun n => ENNReal.div_le_div_right (pow_le_pow_left h _) _)
 
 theorem logSeries_ge_one {x : ℝ≥0∞} (hx : 1 ≤ x) :
     logSeries x = ∞ := by

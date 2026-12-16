@@ -55,7 +55,7 @@ theorem locallyNilpotent_zero : LocallyNilpotent (0 : Module.End k V) :=
 /-- `e^0 = 1`. -/
 theorem locExp_zero : locExp (0 : Module.End k V) = 1 := by
   ext x
-  rw [Module.End.one_apply]
+  rw [one_apply_eq_self]
   exact locExp_apply_of_apply_eq_zero locallyNilpotent_zero (LinearMap.zero_apply x)
 
 /-- If `X` acts as `D` on the image of `p`, and `D` commutes with `p`, then so do their powers. -/
@@ -75,9 +75,9 @@ theorem locExp_mul_eq_of_mul_eq {X D p : Module.End k V} (hX : LocallyNilpotent 
     (hD : LocallyNilpotent D) (h : X * p = D * p) (hc : Commute D p) :
     locExp X * p = locExp D * p := by
   ext x
-  rw [Module.End.mul_apply, Module.End.mul_apply]
+  rw [mul_apply_eq_comp, mul_apply_eq_comp]
   refine locExp_apply_congr hX hD fun n => ?_
-  rw [← Module.End.mul_apply, pow_mul_eq_of_mul_eq h hc n, Module.End.mul_apply]
+  rw [← mul_apply_eq_comp, pow_mul_eq_of_mul_eq h hc n, mul_apply_eq_comp]
 
 /-- **The core of the proof of Theorem 5.6** (Paper II at e8453b24, ALG-047, steps 3 and 4 of its
 proof). Let `X` act as `D'` on the image of `p`, where `D'` commutes with `p` and with `D`. Then
@@ -285,7 +285,7 @@ theorem expectation_apply_one (hforced : ∀ B, O.forced B 1 = 0) (hfree : ∀ �
     O.expectation τ B 1 = 1 := by
   have h : O.operator τ B 1 = 0 := by
     rw [operator, LinearMap.add_apply, hforced, hfree, add_zero]
-  rw [expectation, Module.End.mul_apply,
+  rw [expectation, mul_apply_eq_comp,
     locExp_apply_of_apply_eq_zero (O.locallyNilpotent_operator τ B) h, hproject]
 
 variable [Algebra ℚ A]

@@ -75,7 +75,7 @@ theorem sym_eq_of_edgeSymbol_eq_some {e : Sym2 Ty} {f : Sym} (h : K.edgeSymbol e
     {a : Ty} (ha : a ∈ e) : K.sym a = some f := by
   classical
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     simp only [edgeSymbol, Sym2.lift_mk] at h
     split_ifs at h with hxy
     rcases Sym2.mem_iff.1 ha with rfl | rfl
@@ -151,7 +151,7 @@ theorem edge_of_mem_support (h1 : K.TypesKept) {C D : Conf} {P Q : Sym2 Pos}
   have htyp := h1 (K.isMatching_singleton hP) D hD
   have hmem := ((K.mem_pairs).1 hQ).2.1
   simp only [edge]
-  exact Sym2.map_congr fun q hq => htyp q (hmem q hq)
+  exact Sym2.map_congr rfl fun q hq => htyp q (hmem q hq)
 
 /-! ## The operators -/
 
@@ -353,7 +353,7 @@ theorem kept_empty (R : Set Ty) (C : Conf) : K.Kept R ∅ C := by
 theorem project_mul_project (R : Set Ty) (B B' : Set Sym) :
     K.project R B' * K.project R B = K.project R (B ∪ B') := by
   refine linearMap_ext_single fun C => ?_
-  rw [Module.End.mul_apply]
+  rw [mul_apply_eq_comp]
   by_cases hB : K.Kept R B C
   · rw [K.project_single_of_kept hB]
     by_cases hB' : K.Kept R B' C
@@ -382,7 +382,7 @@ theorem weighted_pow_single_eq_zero (c : Sym2 Ty → k) :
     ∀ n (C : Conf), (K.positions C).card < 2 * n → (K.weighted c ^ n) (Finsupp.single C 1) = 0
   | 0, C, h => absurd h (Nat.not_lt_zero _)
   | n + 1, C, h => by
-    rw [pow_succ, Module.End.mul_apply, weighted_single, map_sum]
+    rw [pow_succ, mul_apply_eq_comp, weighted_single, map_sum]
     refine sum_eq_zero fun P hP => ?_
     rw [map_smul, linearMap_apply_eq_sum]
     have hP' := (K.mem_pairs).1 hP
@@ -473,7 +473,7 @@ in particular `D_Φ D_{Φ'} = D_{Φ'} D_Φ` for all sets of edges `Φ` and `Φ'`
 theorem weighted_comm (h1 : K.TypesKept) (h4 : K.Staged) (c c' : Sym2 Ty → k) :
     Commute (K.weighted c) (K.weighted c') := by
   refine linearMap_ext_single fun C => ?_
-  rw [Module.End.mul_apply, Module.End.mul_apply, K.weighted_weighted_single h1 h4,
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, K.weighted_weighted_single h1 h4,
     K.weighted_weighted_single h1 h4, sum_comm]
   refine sum_congr rfl fun P _ => sum_congr rfl fun Q _ => ?_
   by_cases hd : Disjoint P.toFinset Q.toFinset
@@ -515,7 +515,7 @@ theorem project_weighted_comm (h1 : K.TypesKept) {R : Set Ty} {B : Set Sym} {c :
     (hc : ∀ e, c e ≠ 0 → ∀ a ∈ e, a ∈ R → a ∉ K.typesOn B) :
     Commute (K.project R B) (K.weighted c) := by
   refine linearMap_ext_single fun C => ?_
-  rw [Module.End.mul_apply, Module.End.mul_apply]
+  rw [mul_apply_eq_comp, mul_apply_eq_comp]
   by_cases hC : K.Kept R B C
   · rw [K.project_single_of_kept hC, weighted_single, map_sum]
     refine sum_congr rfl fun P hP => ?_
@@ -561,7 +561,7 @@ image of `cp_{B,R}` for `B' ⊆ B` (step 1 of the proof of Theorem 5.6, ALG-047)
 theorem forced_mul_project {R : Set Ty} {B B' : Set Sym} (h : B' ⊆ B) :
     K.forced R B' * K.project R B = 0 := by
   refine linearMap_ext_single fun C => ?_
-  rw [Module.End.mul_apply, LinearMap.zero_apply]
+  rw [mul_apply_eq_comp, LinearMap.zero_apply]
   by_cases hC : K.Kept R B C
   · rw [K.project_single_of_kept hC, forced, weighted_single]
     refine sum_eq_zero fun P hP => ?_

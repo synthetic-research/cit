@@ -37,8 +37,8 @@ theorem tsum_eq_of_masked_differences {K : Type*} (f g : K → ℝ≥0∞)
   · obtain ⟨k,hk⟩ := h
     obtain ⟨j,hj⟩ := hmask k hk
     have hf : f j = ∞ := top_unique (hj ▸ hle j)
-    rw [ENNReal.tsum_eq_top_of_eq_top ⟨j,hf⟩,
-      ENNReal.tsum_eq_top_of_eq_top ⟨j,hj⟩]
+    rw [tsum_eq_top_of_eq_top ⟨j,hf⟩,
+      tsum_eq_top_of_eq_top ⟨j,hj⟩]
   · apply tsum_congr
     intro k
     by_contra hk

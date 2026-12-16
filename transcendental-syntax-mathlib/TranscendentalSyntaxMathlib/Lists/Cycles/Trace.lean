@@ -196,7 +196,7 @@ theorem harmonic_finite_iff_of_bounds (a b : Nat → ℝ) (C : ℝ)
       (∑' n : Nat, ENNReal.ofReal (b n / (n : ℝ))) < ⊤ := by
   have hl : (∑' n : Nat, ENNReal.ofReal (a n / (n : ℝ))) ≤
       ∑' n : Nat, ENNReal.ofReal (b n / (n : ℝ)) := by
-    apply ENNReal.tsum_le_tsum
+    apply tsum_le_tsum
     intro n
     cases n with
     | zero => simp
@@ -206,11 +206,12 @@ theorem harmonic_finite_iff_of_bounds (a b : Nat → ℝ) (C : ℝ)
   have hh : (∑' n : Nat, ENNReal.ofReal (b n / (n : ℝ))) ≤
       ENNReal.ofReal C * (∑' n : Nat, ENNReal.ofReal (a n / (n : ℝ))) := by
     rw [← ENNReal.tsum_mul_left]
-    apply ENNReal.tsum_le_tsum
+    apply tsum_le_tsum
     intro n
     cases n with
     | zero => simp
     | succ n =>
+      beta_reduce
       rw [← ENNReal.ofReal_mul hC, ← mul_div_assoc]
       exact ENNReal.ofReal_le_ofReal
         (div_le_div_of_nonneg_right (hhi _ (Nat.succ_pos n)) (Nat.cast_nonneg _))

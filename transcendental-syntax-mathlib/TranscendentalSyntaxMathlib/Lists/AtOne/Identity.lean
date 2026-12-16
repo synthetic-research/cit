@@ -383,7 +383,7 @@ theorem resolventWith_wiredInteraction_perm :
   rw [List.filterMap_append, List.filterMap_map, List.filterMap_map]
   congr 1
   · rw [← filterMap_range_getElem?]
-    refine List.filterMap_congr fun k _ => ?_
+    refine List.filterMap_congr rfl fun k _ => ?_
     simp only [Function.comp_apply, item_wiredInteraction_add]
     cases (B i)[k]? with
     | none => rfl
@@ -391,7 +391,7 @@ theorem resolventWith_wiredInteraction_perm :
       simp only [Option.map_some]
       exact congrArg some (item_rename_slot_zero_subst_wiredUnifier i x)
   · rw [← filterMap_range_getElem?]
-    refine List.filterMap_congr fun j hj => ?_
+    refine List.filterMap_congr rfl fun j hj => ?_
     rw [List.mem_range] at hj
     simp only [Function.comp_apply, item_wiredInteraction_wire i hj, List.getElem?_eq_getElem hj,
       wire, List.getElem?_cons_succ, List.getElem?_cons_zero, Option.map_some]
@@ -1137,7 +1137,7 @@ theorem staging_needs_condition_on_inter {a b : Symbol} (hab : b ≠ a) (t : Ter
     Series.map_zero] at h
   have hD : (σ.map fun _ => b) (Configuration.mk [.literal ⟨.pos, b, t⟩]) ≠ 0 := by
     have hle : σ E₀ ≤ (σ.map fun _ => b) (Configuration.mk [.literal ⟨.pos, b, t⟩]) :=
-      ENNReal.le_tsum (f := fun E : {E : Configuration Symbol //
+      le_tsum (f := fun E : {E : Configuration Symbol //
         E.relabel (fun _ => b) = Configuration.mk [.literal ⟨.pos, b, t⟩]} => σ E.1) ⟨E₀, rfl⟩
     have h1 : σ E₀ = 1 := by simp [σ, Series.single]
     rw [h1] at hle

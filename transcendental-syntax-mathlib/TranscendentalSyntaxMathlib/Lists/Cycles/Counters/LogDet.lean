@@ -56,7 +56,7 @@ theorem coeff_projected_harmonic
     (chargeProjection b (MatrixSeries.harmonic (A.map regroup))).coeff m =
       ∑ k ∈ Finset.range (m + 1), (A ^ k).trace.coeff (m, b) / (k : K) := by
   rw [coeff_chargeProjection, MatrixSeries.harmonic, FormalSeries.localSum,
-    PowerSeries.coeff_mk, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+    PowerSeries.coeff_mk, AddMonoidAlgebra.coeff_sum, sum_apply]
   apply Finset.sum_congr rfl
   intro k _
   rw [← coeff_chargeProjection]

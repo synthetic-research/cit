@@ -278,7 +278,7 @@ theorem series_sumIndex (P : Programme Symbol (I ⊕ J)) :
       ∑' j, {j | Configuration.mk (P.clause (Sum.inr j)) = E}.indicator
         (P.weight ∘ Sum.inr) j :=
     tsum_subtype {j | Configuration.mk (P.clause (Sum.inr j)) = E} (P.weight ∘ Sum.inr)
-  rw [Pi.add_apply, h₁, h₂, h₃, Summable.tsum_sum ENNReal.summable ENNReal.summable]
+  rw [Pi.add_apply, h₁, h₂, h₃, Summable.tsum_sum CompleteLattice.summable CompleteLattice.summable]
   rfl
 
 end Programme
@@ -356,7 +356,7 @@ theorem tsum_resolvent_union_hide (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
     (fun d => groupoidWeight (Sum.elim wW wX) (EnrichedExecution.rep _ B d))
   refine e₁.trans (Eq.trans ?_ e₂.symm)
   rw [← (Equiv.sigmaFiberEquiv (EnrichedObject.expansionClass X A W B hAB)).tsum_eq,
-    ENNReal.tsum_sigma']
+    tsum_sigma']
   refine tsum_congr fun d => ?_
   simp only [Equiv.sigmaFiberEquiv_apply]
   obtain ⟨c₀, hc₀⟩ := EnrichedObject.expansionClass_surjective hAB hW d
@@ -370,7 +370,7 @@ theorem tsum_resolvent_union_hide (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
     exact h1.symm.trans hd
   · rw [Set.indicator_of_notMem (s := {d : EnrichedExecution (W.union X) B |
       Configuration.mk (EnrichedExecution.resolvent _ B d) = D}) hd]
-    refine ENNReal.tsum_eq_zero.2 fun c => Set.indicator_of_notMem (fun hc => hd ?_) _
+    refine tsum_eq_zero_iff.2 fun c => Set.indicator_of_notMem (fun hc => hd ?_) _
     have h1 := mk_eq_mk_of_clauseVariant (EnrichedObject.resolvent_expansionClass hAB c.1)
     rw [c.2] at h1
     exact h1.trans hc

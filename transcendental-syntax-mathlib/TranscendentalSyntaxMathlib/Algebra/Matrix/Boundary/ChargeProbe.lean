@@ -55,7 +55,7 @@ theorem eq_of_projected_log_probes
   apply PowerSeries.ext
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     apply AddMonoidAlgebra.coeff_injective
     apply Finsupp.ext
     intro b
@@ -76,7 +76,7 @@ theorem eq_of_projected_log_probes
     have he := congrArg (PowerSeries.coeff (m + 1)) (h b)
     simp only [coeff_chargeProjection] at he
     have hc := congrArg (fun x : AddMonoidAlgebra K L => x.coeff 0) hd
-    simp only [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply,
+    simp only [AddMonoidAlgebra.coeff_sub, sub_apply,
       coeff_probeScalar_mul_chargeZero] at hc
     rw [he, sub_self] at hc
     exact sub_eq_zero.mp hc.symm

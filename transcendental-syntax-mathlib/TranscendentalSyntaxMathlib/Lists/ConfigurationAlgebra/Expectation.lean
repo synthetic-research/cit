@@ -53,7 +53,7 @@ theorem one_mem_freeSubmodule (A : Set Symbol) :
 /-- **Theorem 5.3(1)**, on the configuration algebra: `E_A` fixes `A`-free elements. -/
 theorem expectationMap_of_mem_free {A : Set Symbol} {x : ConfigurationAlgebra k Symbol}
     (hx : x ∈ freeSubmodule k A) : expectationMap k A x = x := by
-  rw [expectationMap, Module.End.mul_apply, locExp_apply_of_apply_eq_zero
+  rw [expectationMap, mul_apply_eq_comp, locExp_apply_of_apply_eq_zero
     (locallyNilpotent_contraction k A) (contraction_eq_zero_of_mem_free k hx)]
   exact closure_eq_self_iff.2 hx
 
@@ -61,7 +61,7 @@ theorem expectationMap_of_mem_free {A : Set Symbol} {x : ConfigurationAlgebra k 
 elements. -/
 theorem expectationMap_mem_free (A : Set Symbol) (x : ConfigurationAlgebra k Symbol) :
     expectationMap k A x ∈ freeSubmodule k A := by
-  rw [expectationMap, Module.End.mul_apply]
+  rw [expectationMap, mul_apply_eq_comp]
   exact closure_mem_free A _
 
 /-- **Theorem 5.3(2)**, on the configuration algebra: `E_A (x g) = E_A(x) g` for `A`-free `g`. -/
@@ -70,11 +70,11 @@ theorem expectationMap_mul_of_mem_free {A : Set Symbol} (x : ConfigurationAlgebr
     expectationMap k A (x * g) = expectationMap k A x * g := by
   have hcomm : Commute (LinearMap.mulRight k g) (contraction k A) := by
     refine LinearMap.ext fun y => ?_
-    simp only [Module.End.mul_apply, LinearMap.mulRight_apply]
+    simp only [mul_apply_eq_comp, LinearMap.mulRight_apply]
     exact (contraction_mul_of_mem_free k y hg).symm
   have h : locExp (contraction k A) (x * g) = locExp (contraction k A) x * g :=
     (LinearMap.congr_fun (locExp_comm (locallyNilpotent_contraction k A) hcomm) x).symm
-  rw [expectationMap, Module.End.mul_apply, Module.End.mul_apply, h]
+  rw [expectationMap, mul_apply_eq_comp, mul_apply_eq_comp, h]
   simp only [closureMap, AlgHom.toLinearMap_apply, map_mul, closure_eq_self_iff.2 hg]
 
 theorem isLiteralOn_diff {A B : Set Symbol} {x : Item Symbol} :
@@ -122,7 +122,7 @@ theorem locExp_contraction_mem_free {A B : Set Symbol} {x : ConfigurationAlgebra
 /-- On `A`-free elements, `E_B` acts as `E_{B \ A}`. -/
 theorem expectationMap_apply_eq_of_mem_free {A B : Set Symbol} {x : ConfigurationAlgebra k Symbol}
     (hx : x ∈ freeSubmodule k A) : expectationMap k B x = expectationMap k (B \ A) x := by
-  rw [expectationMap, expectationMap, Module.End.mul_apply, Module.End.mul_apply,
+  rw [expectationMap, expectationMap, mul_apply_eq_comp, mul_apply_eq_comp,
     locExp_contraction_apply_eq_of_mem_free hx]
   exact closure_apply_eq_of_mem_free (locExp_contraction_mem_free hx)
 
@@ -138,7 +138,7 @@ theorem expectationMap_comp_of_disjoint [CharZero k] {A B : Set Symbol} (hAB : D
       (locallyNilpotent_contraction k B) (locallyNilpotent_contraction k A) (contraction_comm k B A)]
   have hcl : closureMap k B * closureMap k A = closureMap k (Symbol := Symbol) (A ∪ B) := by
     refine LinearMap.ext fun x => ?_
-    rw [Module.End.mul_apply, Set.union_comm]
+    rw [mul_apply_eq_comp, Set.union_comm]
     simp only [closureMap, AlgHom.toLinearMap_apply]
     rw [← AlgHom.comp_apply, closure_comp_closure]
   calc expectationMap k B * expectationMap k A
@@ -157,8 +157,8 @@ theorem expectationMap_comp_of_disjoint [CharZero k] {A B : Set Symbol} (hAB : D
 theorem expectationMap_comp [CharZero k] (A B : Set Symbol) :
     expectationMap k B * expectationMap k A = expectationMap k (Symbol := Symbol) (A ∪ B) := by
   refine LinearMap.ext fun x => ?_
-  rw [Module.End.mul_apply, expectationMap_apply_eq_of_mem_free (expectationMap_mem_free A x),
-    ← Module.End.mul_apply, expectationMap_comp_of_disjoint Set.disjoint_sdiff_right,
+  rw [mul_apply_eq_comp, expectationMap_apply_eq_of_mem_free (expectationMap_mem_free A x),
+    ← mul_apply_eq_comp, expectationMap_comp_of_disjoint Set.disjoint_sdiff_right,
     Set.union_sdiff_self]
 
 open Classical in
@@ -167,7 +167,7 @@ theorem expectationMap_ofFamily [CharZero k] (A : Set Symbol) {ι : Type*} [Fint
     [DecidableEq ι] (e : ι → Item Symbol) :
     expectationMap k A (single (ofFamily e) 1) =
       ∑ M ∈ solvableMatchings A e with IsClosed A e M, single (residual e M) 1 := by
-  rw [expectationMap, Module.End.mul_apply, locExp_contraction_ofFamily, map_sum,
+  rw [expectationMap, mul_apply_eq_comp, locExp_contraction_ofFamily, map_sum,
     Finset.sum_filter]
   refine Finset.sum_congr rfl fun M _ => ?_
   simp only [closureMap, AlgHom.toLinearMap_apply]

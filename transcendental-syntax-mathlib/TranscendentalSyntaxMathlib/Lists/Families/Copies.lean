@@ -135,7 +135,7 @@ noncomputable def programmeOn (J : Finset I) : PowerSeries (ConfigurationAlgebra
 
 theorem trunc_programme (d : ℕ) :
     trunc (d + 1) P.programme = trunc (d + 1) (P.programmeOn (P.upTo d)) := by
-  refine Polynomial.ext fun n => ?_
+  refine AddMonoidAlgebra.ext (Finsupp.ext fun n => ?_)
   rw [coeff_trunc, coeff_trunc]
   split_ifs with hn
   · rw [programme, coeff_mk, programmeOn, map_sum]
@@ -155,7 +155,7 @@ theorem coeff_pow_programme (d j : ℕ) :
     coeff d (P.programme ^ j) = coeff d (P.programmeOn (P.upTo d) ^ j) := by
   have key : trunc (d + 1) (P.programme ^ j) = trunc (d + 1) (P.programmeOn (P.upTo d) ^ j) := by
     rw [← trunc_trunc_pow, trunc_programme, trunc_trunc_pow]
-  have := congrArg (fun p => Polynomial.coeff p d) key
+  have := congrArg (fun p => p.coeff d) key
   simpa [coeff_trunc] using this
 
 end Family

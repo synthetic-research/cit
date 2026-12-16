@@ -63,7 +63,7 @@ theorem trace_counter_degree_wordSum [Fintype X] [DecidableEq X] [Fintype ι]
       ((Matrix.trace (Trace.chargeAdjacency src dst marked (counterCharge d r) ^
         (n + 1))).coeff 0).coeff m := by
     rw [Trace.trace_charge_coeff, Trace.trace_charge_coeff]
-    simp only [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+    simp only [AddMonoidAlgebra.coeff_sum, sum_apply]
     apply Finset.sum_congr rfl
     intro w _
     have hj :
@@ -82,12 +82,12 @@ theorem trace_counter_degree_wordSum [Fintype X] [DecidableEq X] [Fintype ι]
     · rw [ite_eq_right h, ite_eq_right (fun hz => h (hj.mp hz).1)]
       rfl
   rw [htrace, hword]
-  simp only [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_filter]
+  simp only [AddMonoidAlgebra.coeff_sum, sum_apply, Finset.sum_filter]
   apply Finset.sum_congr rfl
   intro w _
   change ((w.val.map (fun i => AddMonoidAlgebra.single (degree i) (weight i))).prod).coeff m = _
-  rw [list_prod_marked]
-  exact Finsupp.single_apply
+  rw [list_prod_marked, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 /-- Exact coefficient of the repository's augmented execution for
 positive, not necessarily unit, source degrees. The zero-length term

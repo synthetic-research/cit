@@ -33,7 +33,7 @@ def LocallyNilpotent (D : Module.End k V) : Prop := ∀ x, ∃ n, (D ^ n) x = 0
 theorem pow_apply_eq_zero_of_le {D : Module.End k V} {x : V} {n m : ℕ} (h : (D ^ n) x = 0)
     (hnm : n ≤ m) : (D ^ m) x = 0 := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hnm
-  rw [add_comm, pow_add, Module.End.mul_apply, h, map_zero]
+  rw [add_comm, pow_add, mul_apply_eq_comp, h, map_zero]
 
 /-- The exponential series of `D` at `x`, up to degree `N`. -/
 noncomputable def expSum (D : Module.End k V) (N : ℕ) (x : V) : V :=
@@ -100,11 +100,11 @@ theorem locExp_apply_congr {D D' : Module.End k V} (hD : LocallyNilpotent D)
 
 theorem commute_pow_apply {D D' : Module.End k V} (h : Commute D D') (i j : ℕ) (x : V) :
     (D ^ i) ((D' ^ j) x) = (D' ^ j) ((D ^ i) x) := by
-  rw [← Module.End.mul_apply, ← Module.End.mul_apply, (h.pow_pow i j).eq]
+  rw [← mul_apply_eq_comp, ← mul_apply_eq_comp, (h.pow_pow i j).eq]
 
 theorem commute_apply_pow {D T : Module.End k V} (h : Commute T D) (i : ℕ) (x : V) :
     (D ^ i) (T x) = T ((D ^ i) x) := by
-  rw [← Module.End.mul_apply, ← Module.End.mul_apply, (h.symm.pow_left i).eq]
+  rw [← mul_apply_eq_comp, ← mul_apply_eq_comp, (h.symm.pow_left i).eq]
 
 /-- An operator commuting with `D` commutes with `e^D`. -/
 theorem locExp_comm {D : Module.End k V} (hD : LocallyNilpotent D) {T : Module.End k V}
@@ -113,7 +113,7 @@ theorem locExp_comm {D : Module.End k V} (hD : LocallyNilpotent D) {T : Module.E
   obtain ⟨n, hn⟩ := hD x
   have hn' : (D ^ n) (T x) = 0 := by
     rw [commute_apply_pow hT, hn, map_zero]
-  rw [Module.End.mul_apply, Module.End.mul_apply, locExp_apply hD hn, locExp_apply hD hn',
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, locExp_apply hD hn, locExp_apply hD hn',
     expSum, expSum, map_sum]
   refine sum_congr rfl fun i _ => ?_
   rw [map_smul, commute_apply_pow hT]
@@ -128,7 +128,7 @@ theorem LocallyNilpotent.add {D D' : Module.End k V} (hD : LocallyNilpotent D)
   rw [h.add_pow', LinearMap.sum_apply]
   refine sum_eq_zero fun m hm => ?_
   rw [mem_antidiagonal] at hm
-  rw [LinearMap.smul_apply, Module.End.mul_apply]
+  rw [LinearMap.smul_apply, mul_apply_eq_comp]
   rcases le_or_gt b m.2 with hm2 | hm2
   · rw [pow_apply_eq_zero_of_le hb hm2, map_zero, smul_zero]
   · rw [commute_pow_apply h, pow_apply_eq_zero_of_le ha (by omega : a ≤ m.1), map_zero, smul_zero]
@@ -160,7 +160,7 @@ theorem expSum_add_of_commute [CharZero k] {D D' : Module.End k V} (h : Commute 
     have h₁ : (m.1.factorial : k) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
     have h₂ : (m.2.factorial : k) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
     have h₃ : ((n.choose m.1 : ℕ) : k) ≠ 0 := Nat.cast_ne_zero.2 (Nat.choose_pos (by omega)).ne'
-    simp only [g, LinearMap.smul_apply, Module.End.mul_apply]
+    simp only [g, LinearMap.smul_apply, mul_apply_eq_comp]
     rw [← Nat.cast_smul_eq_nsmul k, smul_smul]
     congr 1
     rw [← hc]
@@ -185,7 +185,7 @@ theorem locExp_add_of_commute [CharZero k] {D D' : Module.End k V} (hD : Locally
     rw [h.add_pow', LinearMap.sum_apply]
     refine sum_eq_zero fun m hm => ?_
     rw [mem_antidiagonal] at hm
-    rw [LinearMap.smul_apply, Module.End.mul_apply]
+    rw [LinearMap.smul_apply, mul_apply_eq_comp]
     rcases le_or_gt b m.2 with hm2 | hm2
     · rw [pow_apply_eq_zero_of_le hb hm2, map_zero, smul_zero]
     · rw [commute_pow_apply h, pow_apply_eq_zero_of_le ha (by omega : a ≤ m.1), map_zero,
@@ -193,7 +193,7 @@ theorem locExp_add_of_commute [CharZero k] {D D' : Module.End k V} (hD : Locally
   have ha' : (D ^ a) (expSum D' b x) = 0 := by
     simp only [expSum, map_sum, map_smul, commute_pow_apply h, ha, map_zero, smul_zero,
       sum_const_zero]
-  rw [Module.End.mul_apply, locExp_apply (hD.add hD' h) hab, locExp_apply hD' hb,
+  rw [mul_apply_eq_comp, locExp_apply (hD.add hD' h) hab, locExp_apply hD' hb,
     locExp_apply hD ha', expSum_add_of_commute h ha hb]
 
 end Contraction

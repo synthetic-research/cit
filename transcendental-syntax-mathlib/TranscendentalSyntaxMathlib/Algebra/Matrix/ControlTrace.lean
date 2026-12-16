@@ -90,13 +90,13 @@ theorem trace_charge_coeff [Fintype X] [DecidableEq X] [Fintype I]
   classical
   unfold chargeAdjacency
   rw [trace_control]
-  simp only [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  simp only [AddMonoidAlgebra.coeff_sum, sum_apply]
   apply Finset.sum_congr rfl
   intro w _
   by_cases hc : controlCloses src dst w
   · simp only [hc, true_and, AddMonoidAlgebra.prod_single]
     change (Finsupp.single (∑ j, charge (w j)) (∏ j, weight (w j))) b = _
-    simp only [Finsupp.single_apply]
+    simp only [Finsupp.single_apply, @eq_comm _ b]
   · simp [hc]
 
 end Trace

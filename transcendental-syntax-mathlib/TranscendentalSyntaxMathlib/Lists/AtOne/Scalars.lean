@@ -283,7 +283,7 @@ theorem execution_eq_literalFree {x : Series Symbol} {R : Set Symbol}
   simp only [literalFree]
   by_cases hD : x D = 0
   · rw [hD, ite_self]
-    refine ENNReal.tsum_eq_zero.2 fun i => ?_
+    refine tsum_eq_zero_iff.2 fun i => ?_
     have : i.1.1 = D := (Configuration.mk_out i.1.1).symm.trans i.2.2
     exact absurd (this ▸ i.1.2) (not_not.2 hD)
   · by_cases hDf : D.Free Set.univ
@@ -296,7 +296,7 @@ theorem execution_eq_literalFree {x : Series Symbol} {R : Set Symbol}
         ((Configuration.mk_out i.1.1).symm.trans i.2.2)))).elim]
       rfl
     · simp only [hDf, ↓reduceIte]
-      refine ENNReal.tsum_eq_zero.2 fun i => absurd ((hfree i.1).1 i.2.1) ?_
+      refine tsum_eq_zero_iff.2 fun i => absurd ((hfree i.1).1 i.2.1) ?_
       rw [show i.1.1 = D from (Configuration.mk_out i.1.1).symm.trans i.2.2]
       exact hDf
 

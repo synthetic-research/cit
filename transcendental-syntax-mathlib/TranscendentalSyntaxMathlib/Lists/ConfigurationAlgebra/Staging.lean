@@ -66,7 +66,7 @@ theorem closure_mem_free_of_mem_free {A : Set Symbol} (B : Set Symbol)
 theorem expectationMap_mem_free_of_mem_free {A : Set Symbol} (B : Set Symbol)
     {x : ConfigurationAlgebra k Symbol} (hx : x ∈ freeSubmodule k A) :
     expectationMap k B x ∈ freeSubmodule k A := by
-  rw [expectationMap, Module.End.mul_apply]
+  rw [expectationMap, mul_apply_eq_comp]
   exact closure_mem_free_of_mem_free B (locExp_contraction_mem_free hx)
 
 /-- `E_B` keeps `A`-free series `A`-free. -/

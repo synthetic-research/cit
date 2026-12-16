@@ -93,7 +93,7 @@ theorem descend_toOrbits {T : Module.End k (X →₀ k)} (hT : Equivariant G T) 
     Finsupp.linearCombination_single]
   obtain ⟨g, hg⟩ : ∃ g : G, g • x = (Quotient.mk'' x : Orbits G X).out :=
     MulAction.orbitRel_apply.1 (Quotient.mk_out' x)
-  rw [← hg, ← transport_single, ← Module.End.mul_apply, (hT g).eq, Module.End.mul_apply,
+  rw [← hg, ← transport_single, ← mul_apply_eq_comp, (hT g).eq, mul_apply_eq_comp,
     toOrbits_transport, ← map_smul, ← map_smul, Finsupp.smul_single_one]
 
 theorem descend_eq_of_toOrbits {T : Module.End k (X →₀ k)} {S : Module.End k (Orbits G X →₀ k)}
@@ -111,7 +111,7 @@ theorem descend_zero : descend G (0 : Module.End k (X →₀ k)) = 0 :=
 
 theorem descend_one : descend G (1 : Module.End k (X →₀ k)) = 1 := by
   refine Finsupp.lhom_ext fun c a => ?_
-  rw [descend, Finsupp.linearCombination_single, Module.End.one_apply, toOrbits_single,
+  rw [descend, Finsupp.linearCombination_single, one_apply_eq_self, toOrbits_single,
     Quotient.out_eq', Finsupp.smul_single_one]
   rfl
 
@@ -128,7 +128,7 @@ theorem equivariant_locExp {T : Module.End k (X →₀ k)} (hT : Equivariant G T
 theorem descend_mul {T S : Module.End k (X →₀ k)} (hT : Equivariant G T)
     (hS : Equivariant G S) : descend G (T * S) = descend G T * descend G S :=
   descend_eq_of_toOrbits (fun w => by
-    rw [Module.End.mul_apply, descend_toOrbits hS, descend_toOrbits hT, Module.End.mul_apply])
+    rw [mul_apply_eq_comp, descend_toOrbits hS, descend_toOrbits hT, mul_apply_eq_comp])
     (hT.mul hS)
 
 theorem descend_pow_toOrbits {T : Module.End k (X →₀ k)} (hT : Equivariant G T) (n : ℕ)
@@ -136,8 +136,8 @@ theorem descend_pow_toOrbits {T : Module.End k (X →₀ k)} (hT : Equivariant G
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [pow_succ', Module.End.mul_apply, ih, descend_toOrbits hT, pow_succ',
-      Module.End.mul_apply]
+    rw [pow_succ', mul_apply_eq_comp, ih, descend_toOrbits hT, pow_succ',
+      mul_apply_eq_comp]
 
 theorem commute_descend {T S : Module.End k (X →₀ k)} (hT : Equivariant G T)
     (hS : Equivariant G S) (h : Commute T S) : Commute (descend G T) (descend G S) := by
@@ -264,7 +264,7 @@ theorem weighted_equivariant (h2 : K.Natural) (c : Sym2 Ty → k) :
     Equivariant (Equiv.Perm Pos) (K.weighted c) := by
   intro π
   refine linearMap_ext_single fun C => ?_
-  rw [Module.End.mul_apply, Module.End.mul_apply, transport_single, weighted_single,
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, transport_single, weighted_single,
     weighted_single, K.pairs_smul, sum_image fun P _ Q _ h => Sym2.map.injective π.injective h,
     map_sum]
   refine sum_congr rfl fun P hP => ?_
@@ -292,7 +292,7 @@ theorem project_equivariant (R : Set Ty) (B : Set Sym) :
     Equivariant (Equiv.Perm Pos) (K.project R B) := by
   intro π
   refine linearMap_ext_single fun C => ?_
-  rw [Module.End.mul_apply, Module.End.mul_apply, transport_single]
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, transport_single]
   by_cases h : K.Kept R B C
   · rw [K.project_single_of_kept ((K.kept_smul_iff π C).2 h), K.project_single_of_kept h,
       transport_single]
