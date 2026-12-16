@@ -1,5 +1,5 @@
 import TranscendentalSyntax.Interactions.Interaction
-import TranscendentalSyntax.Terms.TotalExecutableUnifier
+import TranscendentalSyntax.Terms.Unification.TotalExecutableUnifier
 
 /-!
 # Solvability and resolvents

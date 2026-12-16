@@ -6,9 +6,9 @@ A programme is a family of clauses. Clauses interact by linking complementary li
 
 The library studies when execution can be divided into stages and what information is lost in doing so.
 
-Stellar resolution (Eng and Seiller, 2022) serves as a reference calculus. Its definitions and their relationship to the library are studied in `Sources/`.
+Stellar resolution (Eng and Seiller, 2022) serves as a reference calculus. Its definitions and their relationship to the library are studied in `Sources/`, and the statements of the sources that fail in `Audit/`.
 
-The library is written in plain mathematical language. Its core definitions can be read without knowing transcendental syntax: terms and substitution, literals and clauses, interactions between clauses, which interactions are complete, execution, and composition. The vocabulary of Girard and of Eng and Seiller appears only in `Sources/`, which states the sources' definitions in their own words. The calculus is general: any symbols, any terms, and programmes indexed by any type. Its correspondence target is the objective fragment of Eng and Seiller's 2022 paper (ES2022: *Multiplicative linear logic from a resolution-based tile system*, arXiv:2207.08465v1), where a ray is uncoloured, or a colour applied to uncoloured terms. The library depends on nothing beyond Lean itself. The design, its vocabulary and the decisions it records are in [`docs/reconstruction.md`](docs/reconstruction.md); [its §1](docs/reconstruction.md#1-aim-and-scope) records that transcendental syntax is the programme and stellar resolution its reference calculus, not its boundary.
+The library is written in plain mathematical language. Its core definitions can be read without knowing transcendental syntax: terms and substitution, literals and clauses, interactions between clauses, which interactions are complete, execution, and composition. The vocabulary of Girard and of Eng and Seiller appears only in `Sources/`, which states the sources' definitions in their own words, and in `Audit/`, which checks their statements. The calculus is general: any symbols, any terms, and programmes indexed by any type. Its correspondence target is the objective fragment of Eng and Seiller's 2022 paper (ES2022: *Multiplicative linear logic from a resolution-based tile system*, arXiv:2207.08465v1), where a ray is uncoloured, or a colour applied to uncoloured terms. The library depends on nothing beyond Lean itself. The design, its vocabulary and the decisions it records are in [`docs/reconstruction.md`](docs/reconstruction.md); [its §1](docs/reconstruction.md#1-aim-and-scope) records that transcendental syntax is the programme and stellar resolution its reference calculus, not its boundary.
 
 ## The objects
 
@@ -21,25 +21,45 @@ The table in [`docs/reconstruction.md`, §3](docs/reconstruction.md#3-vocabulary
 
 ## Layout
 
-The library is the root `TranscendentalSyntax.lean` and seven directories ([`docs/reconstruction.md`, §7](docs/reconstruction.md#7-the-final-layout)):
+The library is the root `TranscendentalSyntax.lean` and the folders below ([`docs/reconstruction.md`, §7](docs/reconstruction.md#7-the-final-layout)):
 
 ```
 TranscendentalSyntax/
-  Terms/          terms, substitution, the certified unifier
-  Interactions/   literals, clauses, interactions, isomorphism, resolvents
-  Execution/      completion, execution, observations
-  Composition/    expansion, contraction, staging, rigidity, hiding
-  Testing/        orthogonality and tests
-  Sources/        ES2022 and Eng's thesis in their own words, the term bridge, and the audit
-  Examples/       counterexamples and the list encoding
+  Terms/                 terms, lists as nested pairs, size
+    Unification/         substitution, unification and the certified unifier
+      Fuel/              the unifier with fuel, and the fuel it needs
+  Interactions/          signs, literals, clauses, interactions, isomorphism, resolvents
+  Execution/             completion, execution, observations, rigidity
+    Labelled/            clauses with labelled items, and their execution
+  Staging/               expansion, contraction, staging, and their counts
+    Labelled/            staging labelled execution: adequacy, coherence, fibres, rigidity
+  Ground/                ground probes, fresh constants and ground witnesses
+  Width/
+    Chains/              paths of clause copies, their closure, height and pruning
+    BinaryClauses/       interactions, executions and residuals of binary clauses
+    Patterns/            finite shapes, supports, alphabets and patterns
+    Scanner/             the scanner programme and its theorems
+    SplitScanner/        the split scanner programme and its theorems
+  Cycles/                cyclic words and the loop
+    ReverseProbes/       reverse ground probes and the cyclic words they read
+    Counters/            counters on cyclic words
+  Sources/               ES2022 in its own words, its MLL vehicles, the term bridge, the correspondence
+    Tests/               ES2022's tests: orthogonality, ⊥fin, ⊥1, ⊥R, covers, the trefoil
+  Examples/
+    Tools/               tools that compute the executions of small programmes
+    Staging/             counterexamples about staging
+    Execution/           examples of labelled execution and instantiation
+    Tests/               examples about tests and presentations
+    Encodings/           the list encoding
+  Audit/                 the statements of ES2022 and of Eng's thesis that fail, with their witnesses
 ```
 
-Each module's header states what it proves and under which hypotheses. `Terms/` holds the certified unifier: `TotalExecutableUnifier.solve` returns, with no fuel, either a principal unifier with its certificate or a proof that there is none. `Sources/` relates ES2022's terms, diagrams and execution to the library's, and states ES2022's proof-structures, vehicles and tests for multiplicative linear logic.
+A module may import modules of its own folder and of the folders its folder reaches by the permitted edges, which `.github/scripts/check_import_boundary.py` lists and CI checks. So no theory imports `Examples/` or `Audit/`, and `Cycles/` does not depend on `Width/`. Each module's header states what it proves and under which hypotheses. `Terms/Unification/` holds the certified unifier: `TotalExecutableUnifier.solve` returns, with no fuel, either a principal unifier with its certificate or a proof that there is none. `Sources/` relates ES2022's terms, diagrams and execution to the library's, and states ES2022's proof-structures, vehicles and tests for multiplicative linear logic.
 
 ## Where the results are
 
-- **The paper's results.** The paper *Compositionality and Information Loss in Transcendental Syntax*, on the branch `paper/compositionality`, cites the library's declarations at `b95839e9` as items F1–F50 and C1–C6 of its Appendix D, numbered as in the results map below. Its version at `347cc8c3`, titled *Compositionality and Information Loss in Stellar Resolution*, cited 50 declarations of the old library, F1–F50, by their names at the archive tag below; the results map and the scope audit compare the library with that version. [`docs/reconstruction.md`, §4.1](docs/reconstruction.md#41-the-papers-results) groups them and names the directory where each group's statements are proved again. What is rebuilt is their statements, not the declarations: one general theorem may replace several of them. The statements of ES2022 and Eng's thesis that fail belong to `Sources/`. Where a comment in the Lean files cites the paper by number, such as "Definition 4.3", or by label, such as `def:conditions`, it means the version at `347cc8c3`: the rewrite renumbered the paper and removed some of those labels.
-- **The closure results.** [`docs/reconstruction.md`, §4.2](docs/reconstruction.md#42-the-closure-results) lists six results about closure: structural maximality as closure on the required literals, staging under closure, counting under closure, the failure of ⊥R under staging, witness symmetry under closure, and the agreement of closure and structural maximality on ES2022's MLL vehicles and tests. They belong to `Execution/`, `Composition/` and `Testing/`, and the design records the failure of ⊥R in `Sources/` (§6, decision 4).
+- **The paper's results.** The paper *Compositionality and Information Loss in Transcendental Syntax*, on the branch `paper/compositionality`, cites the library's declarations at `b95839e9` as items F1–F50 and C1–C6 of its Appendix D, numbered as in the results map below. Its version at `347cc8c3`, titled *Compositionality and Information Loss in Stellar Resolution*, cited 50 declarations of the old library, F1–F50, by their names at the archive tag below; the results map and the scope audit compare the library with that version. [`docs/reconstruction.md`, §4.1](docs/reconstruction.md#41-the-papers-results) groups them and names the directory where each group's statements are proved again. What is rebuilt is their statements, not the declarations: one general theorem may replace several of them. The statements of ES2022 and Eng's thesis that fail belong to `Audit/`. Where a comment in the Lean files cites the paper by number, such as "Definition 4.3", or by label, such as `def:conditions`, it means the version at `347cc8c3`: the rewrite renumbered the paper and removed some of those labels.
+- **The closure results.** [`docs/reconstruction.md`, §4.2](docs/reconstruction.md#42-the-closure-results) lists six results about closure: structural maximality as closure on the required literals, staging under closure, counting under closure, the failure of ⊥R under staging, witness symmetry under closure, and the agreement of closure and structural maximality on ES2022's MLL vehicles and tests. They belong to `Execution/`, `Staging/` and `Sources/Tests/`, and the design records the failure of ⊥R, now in `Audit/RootsStaging` (§6, decision 4).
 - **The results map.** Every item F1–F50 and every closure result is proved. [`docs/results-map.md`](docs/results-map.md) has a row for each: the paper's statement, the modules that prove it, and their main declarations. [`docs/reconstruction.md`, §4.5](docs/reconstruction.md#45-beyond-the-appendix-and-what-is-not-proved) lists what is proved beyond the paper's appendix and what is not proved.
 
 ## The archive
@@ -64,18 +84,19 @@ lake build --wfail
 With `--wfail`, any warning fails the build, including those of Lean's default linters and of its extra linter set (`linter.extra` in `lakefile.toml`). CI runs the same build on every push and pull request, and these checks:
 
 ```sh
-# Every module is in one of the seven directories and reachable from the root.
+# Every module is in a listed folder, imports only along the permitted edges, and is reachable from the root.
 python3 .github/scripts/test_check_import_boundary.py
 python3 .github/scripts/check_import_boundary.py
-# After the build: every project import is used.
-lake env lean --run .github/scripts/CheckImports.lean
+# After the build: every project import is used, and the boundaries hold for the imports as Lean read them.
+lake env lean --run .github/scripts/CheckImports.lean --imports lean-imports.tsv
+python3 .github/scripts/check_import_boundary.py --lean-imports lean-imports.tsv
 # After the build: every declaration depends only on propext, Classical.choice and Quot.sound.
 lake env lean --run .github/scripts/CheckAxioms.lean
 ```
 
-The axiom audit finds the modules in the source tree, so it also audits a module that the root does not import, and it fails on `sorry`, `native_decide` or any other axiom. CI also tests the audit: it plants a `sorry`, a `native_decide`, an axiom, a use of it and a use of that use in a new module, and requires the audit to report each of them. An import needed for a reason the import check cannot see, such as notation, can be kept by ending its line with `-- import-check: keep`.
+The axiom audit finds the modules in the source tree, so it also audits a module that the root does not import, and it fails on `sorry`, `native_decide` or any other axiom. CI also tests the audit: it plants a `sorry`, a `native_decide`, an axiom, a use of it and a use of that use in a new module, and requires the audit to report each of them. The boundary check reads each header itself, so that it can run before the build; after the build, it compares its reading with the imports that Lean read and checks the graph with Lean's, so no spelling of an import passes unchecked. An import needed for a reason the import check cannot see, such as notation, can be kept by ending its line with `-- import-check: keep`.
 
-The directory [`contraction/`](contraction/README.md) is a second Lake package, the library `Contraction`, which formalises the paper *Execution in Transcendental Syntax as an Algebra of Contraction*. It depends on Mathlib and on this library; this library does not depend on it. CI builds and checks it in a job of its own, with the same scripts pointed at it.
+The directory [`transcendental-syntax-mathlib/`](transcendental-syntax-mathlib/README.md) is a second Lake package, `transcendental-syntax-mathlib`, with the library `TranscendentalSyntaxMathlib` (namespace `Contraction`), which formalises the paper *Execution in Transcendental Syntax as an Algebra of Contraction*. It depends on Mathlib and on this library; this library does not depend on it. CI builds and checks it in a job of its own, with the same scripts pointed at it. Its README shows its folders and how they may import from each other and from this library.
 
 ## Language convention
 

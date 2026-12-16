@@ -1,0 +1,365 @@
+import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Algebra
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Matching
+import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Weights
+import TranscendentalSyntax.Execution.Invariance
+
+/-!
+# Series at 1 and their execution
+
+Paper III at 964c2c6a, Definition 2.2 (LOG-002, programmes and interactions) and Definition 2.5
+(LOG-005, series at 1), read on the core's interactions and executions.
+
+* **Configurations** are the package's (`Contraction.Configuration`): lists of items up to a
+  renaming of the variables by a bijection and a permutation of the positions, Paper III's
+  configurations. The core compares lists as *variants* instead (`Clause.Variant`: each is, up to
+  order, an instance of the other). The two relations agree (`variant_iff_clauseVariant`), so a
+  configuration is also a class of lists under the core's variants
+  (`mk_eq_mk_iff_clauseVariant`).
+* **Heads.** The signs and symbols of the literals of a configuration (`Configuration.heads`),
+  which variants keep. A configuration has no literal on `R` when it is `R`-free, the package's
+  `Configuration.Free R` (Paper II's Definition "A-free").
+* **Series at 1** (`Series`): a weight in `[0, ∞]` for each configuration, with the sum, the
+  multiplication by numbers and the empty series `0` of functions, configuration by
+  configuration (in `ℝ≥0∞`, `0 · ∞ = 0`). The *augmentation* (`Series.augmentation`) is the
+  sum of the weights, a *scalar* (`Series.IsScalar`) a series without literals. A series *has
+  no literal on `R`* (`Series.NoLiteralOn`) when its clauses, the configurations of nonzero
+  weight, are `R`-free, and it *lies on* a set of signed symbols (`Series.LiesOn`) when the
+  heads of its clauses lie in it.
+* **Programmes at 1** (`Programme`): a list and a weight in `[0, ∞]` for each index, of any type.
+  Degrees play no part at 1 and are left out. A programme *presents* the series whose weight at
+  `E` is the sum of the weights of the indices whose list is a list of `E`
+  (`Programme.series`, `Programme.Presents`).
+* **Execution** (`Programme.execution`). The classes are those of the core's execution under
+  closure, `Execution P.clause (· ∈ R) .closed` (Paper III's accepted interactions; see
+  `TranscendentalSyntaxMathlib.Lists.AtOne.Completeness` for their reading as enriched executions). A class has
+  the configuration of its resolvent (`Programme.residual`) and the weight
+  `w(Γ)/|Aut Γ|` (`Programme.classWeight`, the package's `groupoidWeight`, with `|Aut Γ|` counted
+  on the instances, `InstanceIso.autCard`). The execution sums, at each configuration `D`, the
+  weights of the classes with the residual `D`, a sum in `[0, ∞]` that always has a value.
+* **The programme of a series** (`Series.programme`): one index for each configuration `E`, with a
+  fixed list of it and the weight `σ(E)`. Paper III's Definition 2.5 takes one index for each
+  clause; the configurations of weight `0` add classes of weight `0` only, and the two
+  programmes present the same series (`Series.programme_presents`,
+  `Series.clauseProgramme_presents`),
+  so they execute alike by (X1) (`TranscendentalSyntaxMathlib.Lists.AtOne.Presentation`). The *execution* of a
+  series (`Series.execution`, Paper III's `σ_R`) is the execution of its programme.
+* **Classes do not depend on representatives.** The residual and the weight of the class of an
+  accepted interaction are its own (`Programme.residual_mk`, `Programme.classWeight_mk`).
+
+Core declarations used: `Execution`, `Execution.rep`, `Execution.resolvent`,
+`Execution.resolvent_mk_variant`, `Execution.isomorphic_rep`, `Clause.renamed_of_perm`. Package
+declarations used: `Configuration`, `Configuration.Free`, `Item.head`, `exists_perm_extend`,
+`groupoidWeight`, `groupoidWeight_eq_of_isomorphic`, `linksAtInstances_of_admissible`.
+-/
+
+namespace Contraction
+
+open TranscendentalSyntax
+open scoped ENNReal
+
+universe u v
+
+/-! ## Configurations and the core's variants -/
+
+section Configurations
+
+variable {Symbol : Type u}
+
+/-- The core's variants are variants: two lists that are, up to order, instances of each other
+differ by a bijection of the variables and a permutation. -/
+theorem variant_of_clauseVariant {L L' : Clause Symbol} (h : Clause.Variant L L') :
+    Variant L L' := by
+  classical
+  obtain ⟨⟨ρ, hρ⟩, ⟨σ, hσ⟩⟩ := h
+  have hθ : (L.subst fun y => (ρ y).subst σ).Perm L := by
+    rw [← Clause.subst_subst]
+    exact (hρ.map (Item.subst σ)).trans hσ
+  obtain ⟨hvar, hinj⟩ := Clause.renamed_of_perm hθ
+  have hρvar : ∀ x ∈ L.vars, ∃ y, ρ x = .var y := by
+    intro x hx
+    obtain ⟨y, hy⟩ := hvar x hx
+    cases hρx : ρ x with
+    | var z => exact ⟨z, rfl⟩
+    | symbol s => simp [hρx] at hy
+    | pair a b => simp [hρx] at hy
+  let g : ℕ → ℕ := fun x => match ρ x with
+    | .var y => y
+    | _ => 0
+  have hg : ∀ x ∈ L.vars, ρ x = .var (g x) := by
+    intro x hx
+    obtain ⟨y, hy⟩ := hρvar x hx
+    simp [g, hy]
+  have hginj : Set.InjOn g (L.vars.toFinset : Set ℕ) := by
+    intro x hx x' hx' he
+    simp only [Finset.mem_coe, List.mem_toFinset] at hx hx'
+    exact hinj x hx x' hx' (by simp [hg x hx, hg x' hx', he])
+  obtain ⟨π, hπ, -⟩ := exists_perm_extend (S := L.vars.toFinset)
+    (V := L.vars.toFinset ∪ L.vars.toFinset.image g) (f := g) Finset.subset_union_left
+    (fun x hx => Finset.mem_union_right _ (Finset.mem_image_of_mem g hx)) hginj
+  refine ⟨π, ?_⟩
+  have hmap : L.map (Item.rename π) = L.subst ρ := by
+    refine List.map_congr_left fun x hx => ?_
+    refine Item.subst_congr fun y hy => ?_
+    have hyL : y ∈ L.vars := Clause.mem_vars.2 ⟨x, hx, hy⟩
+    rw [hπ y (List.mem_toFinset.2 hyL), hg y hyL]
+  rw [hmap]
+  exact hρ
+
+/-- **Configurations are the core's variant classes.** Two lists are variants in the package's
+sense (a bijection of the variables and a permutation) exactly when they are variants in the
+core's sense (instances of each other up to order). -/
+theorem variant_iff_clauseVariant {L L' : Clause Symbol} : Variant L L' ↔ Clause.Variant L L' :=
+  ⟨Variant.clauseVariant, variant_of_clauseVariant⟩
+
+theorem mk_eq_mk_iff_clauseVariant {L L' : Clause Symbol} :
+    Configuration.mk L = Configuration.mk L' ↔ Clause.Variant L L' :=
+  Configuration.mk_eq_mk.trans variant_iff_clauseVariant
+
+theorem mk_eq_mk_of_clauseVariant {L L' : Clause Symbol} (h : Clause.Variant L L') :
+    Configuration.mk L = Configuration.mk L' :=
+  mk_eq_mk_iff_clauseVariant.2 h
+
+/-- A fixed list of a configuration. -/
+noncomputable def Configuration.out (E : Configuration Symbol) : Clause Symbol :=
+  Quotient.out E
+
+@[simp] theorem Configuration.mk_out (E : Configuration Symbol) :
+    Configuration.mk (Configuration.out E) = E :=
+  Quotient.out_eq E
+
+/-- The fixed list of the configuration of a list is a variant of it. -/
+theorem clauseVariant_out_mk (L : Clause Symbol) :
+    Clause.Variant L (Configuration.out (Configuration.mk L)) :=
+  mk_eq_mk_iff_clauseVariant.1 (Configuration.mk_out _).symm
+
+/-! ## Heads -/
+
+/-- The signs and symbols of the literals of a list. -/
+def listHeads (L : Clause Symbol) : Set (Sign × Symbol) :=
+  {p | ∃ x ∈ L, Item.head x = some p}
+
+theorem listHeads_of_variant {L L' : Clause Symbol} (h : Variant L L') :
+    listHeads L = listHeads L' := by
+  obtain ⟨σ, hσ⟩ := h
+  ext p
+  show (∃ x ∈ L, Item.head x = some p) ↔ ∃ x ∈ L', Item.head x = some p
+  constructor
+  · rintro ⟨x, hx, hp⟩
+    exact ⟨x.rename σ, hσ.subset (List.mem_map_of_mem hx), by rw [Item.head_rename, hp]⟩
+  · rintro ⟨y, hy, hp⟩
+    obtain ⟨x, hx, rfl⟩ := List.mem_map.1 (hσ.symm.subset hy)
+    exact ⟨x, hx, by rw [← Item.head_rename, hp]⟩
+
+/-- The *heads* of a configuration: the signs and symbols of its literals. -/
+def Configuration.heads (E : Configuration Symbol) : Set (Sign × Symbol) :=
+  Quotient.liftOn E listHeads fun _ _ h => listHeads_of_variant h
+
+@[simp] theorem Configuration.heads_mk (L : Clause Symbol) :
+    Configuration.heads (Configuration.mk L) = listHeads L :=
+  rfl
+
+/-- A configuration is `R`-free exactly when none of its heads has a symbol in `R`. -/
+theorem Configuration.free_iff_heads {R : Set Symbol} {E : Configuration Symbol} :
+    E.Free R ↔ ∀ p ∈ E.heads, p.2 ∉ R := by
+  induction E using Configuration.ind with | h L => ?_
+  rw [Configuration.free_mk, Configuration.heads_mk]
+  show ListFree R L ↔ ∀ p : Sign × Symbol, (∃ x ∈ L, Item.head x = some p) → p.2 ∉ R
+  constructor
+  · rintro hL ⟨s, f⟩ ⟨x, hx, hp⟩ hf
+    exact hL x hx (isLiteralOn_iff_head.2 ⟨s, f, hp, hf⟩)
+  · intro h x hx hl
+    obtain ⟨s, f, hp, hf⟩ := isLiteralOn_iff_head.1 hl
+    exact h (s, f) ⟨x, hx, hp⟩ hf
+
+end Configurations
+
+end Contraction
+
+namespace Contraction.AtOne
+
+open TranscendentalSyntax
+open scoped ENNReal
+
+universe u v
+
+/-! ## Series at 1 -/
+
+/-- **Series at 1** (Paper III at 964c2c6a, Definition 2.5 (LOG-005)): a weight in `[0, ∞]` for
+each configuration. They add, and are multiplied by numbers in `[0, ∞]`, configuration by
+configuration; the empty series is `0`. -/
+abbrev Series (Symbol : Type u) : Type u := Configuration Symbol → ℝ≥0∞
+
+namespace Series
+
+variable {Symbol : Type u}
+
+/-- The *augmentation* of a series: the sum of its weights. -/
+noncomputable def augmentation (σ : Series Symbol) : ℝ≥0∞ := ∑' E, σ E
+
+/-- A series *has no literal on `R`* when its clauses, the configurations of nonzero weight, are
+`R`-free. -/
+def NoLiteralOn (σ : Series Symbol) (R : Set Symbol) : Prop :=
+  ∀ E, σ E ≠ 0 → E.Free R
+
+/-- A *scalar*: a series without literals. -/
+def IsScalar (σ : Series Symbol) : Prop := σ.NoLiteralOn Set.univ
+
+/-- A series *lies on* a set of signed symbols when the heads of its clauses lie in it. An
+interface `R` of Paper III, with its signs, is such a set; a morphism `R → S` of `Prog` lies on
+the set of `R*` and `S`. -/
+def LiesOn (σ : Series Symbol) (H : Set (Sign × Symbol)) : Prop :=
+  ∀ E, σ E ≠ 0 → E.heads ⊆ H
+
+theorem NoLiteralOn.add {σ τ : Series Symbol} {R : Set Symbol} (hσ : σ.NoLiteralOn R)
+    (hτ : τ.NoLiteralOn R) : (σ + τ).NoLiteralOn R := by
+  intro E hE
+  by_cases h : σ E = 0
+  · exact hτ E fun h' => hE (by simp [h, h'])
+  · exact hσ E h
+
+theorem NoLiteralOn.mono {σ : Series Symbol} {R R' : Set Symbol} (h : σ.NoLiteralOn R)
+    (hR : R' ⊆ R) : σ.NoLiteralOn R' := by
+  intro E hE
+  have := h E hE
+  rw [Configuration.free_iff_heads] at this ⊢
+  exact fun p hp hR' => this p hp (hR hR')
+
+theorem IsScalar.noLiteralOn {σ : Series Symbol} (h : σ.IsScalar) (R : Set Symbol) :
+    σ.NoLiteralOn R :=
+  NoLiteralOn.mono h (Set.subset_univ R)
+
+end Series
+
+/-! ## Programmes at 1 -/
+
+/-- **A programme at 1** (Paper III at 964c2c6a, Definition 2.2 (LOG-002)): a list and a weight in
+`[0, ∞]` for each index, of any type. The degrees of Paper III's programmes play no part at 1. -/
+structure Programme (Symbol : Type v) (I : Type u) where
+  /-- The fixed list of the configuration of each index. -/
+  clause : I → Clause Symbol
+  /-- The weight of each index. -/
+  weight : I → ℝ≥0∞
+
+namespace Programme
+
+variable {Symbol : Type v} {I : Type u} (P : Programme Symbol I)
+
+/-- The series at 1 that a programme presents: at `E`, the sum of the weights of the indices
+whose list is a list of `E` (Paper III at 964c2c6a, Definition 2.5 (LOG-005)). -/
+noncomputable def series : Series Symbol :=
+  fun E => ∑' i : {i // Configuration.mk (P.clause i) = E}, P.weight i
+
+/-- A programme *presents* a series when its weights add up to those of the series. -/
+def Presents (σ : Series Symbol) : Prop := P.series = σ
+
+/-- The sum of two programmes: the indices of both, kept apart. -/
+def sum {J : Type u} (Q : Programme Symbol J) : Programme Symbol (I ⊕ J) where
+  clause := Sum.elim P.clause Q.clause
+  weight := Sum.elim P.weight Q.weight
+
+variable [DecidableEq Symbol]
+
+/-- The configuration of the residual of a class: that of the resolvent of its representative. -/
+noncomputable def residual (R : Set Symbol) (κ : Execution P.clause (· ∈ R) .closed) :
+    Configuration Symbol :=
+  Configuration.mk (Execution.resolvent P.clause (· ∈ R) .closed κ)
+
+/-- The weight of a class, `w(Γ)/|Aut Γ|` at its representative. -/
+noncomputable def classWeight (R : Set Symbol) (κ : Execution P.clause (· ∈ R) .closed) :
+    ℝ≥0∞ :=
+  groupoidWeight P.weight (Execution.rep P.clause (· ∈ R) .closed κ)
+
+/-- **The execution at 1** of a programme on `R` (Paper III at 964c2c6a, Definition 2.2 (LOG-002),
+item 5, and Definition 2.5 (LOG-005)): at each configuration `D`, the sum in `[0, ∞]` of the
+weights `w(Γ)/|Aut Γ|` of the classes of accepted interactions on `R` with the residual `D`. -/
+noncomputable def execution (R : Set Symbol) : Series Symbol :=
+  fun D => ∑' κ : {κ : Execution P.clause (· ∈ R) .closed // P.residual R κ = D},
+    P.classWeight R κ
+
+theorem execution_apply (R : Set Symbol) (D : Configuration Symbol) :
+    P.execution R D = ∑' κ : {κ : Execution P.clause (· ∈ R) .closed // P.residual R κ = D},
+      P.classWeight R κ :=
+  rfl
+
+/-- The execution as a sum over all classes, of the indicator of those with the residual `D`. -/
+theorem execution_eq_tsum (R : Set Symbol) (D : Configuration Symbol) :
+    P.execution R D = ∑' κ, {κ | P.residual R κ = D}.indicator (P.classWeight R) κ :=
+  tsum_subtype {κ | P.residual R κ = D} (P.classWeight R)
+
+variable {P}
+
+/-- The residual of the class of an accepted interaction is the configuration of its
+resolvent. -/
+theorem residual_mk {R : Set Symbol} {δ : Interaction I}
+    (h : δ.Accepted P.clause (· ∈ R) .closed) :
+    P.residual R (Execution.mk P.clause (· ∈ R) .closed δ h) =
+      Configuration.mk (δ.resolvent P.clause) :=
+  mk_eq_mk_of_clauseVariant (Execution.resolvent_mk_variant h)
+
+omit [DecidableEq Symbol] in
+/-- The weight of the class of an accepted interaction is its own weight `w(Γ)/|Aut Γ|`. -/
+theorem classWeight_mk {R : Set Symbol} {δ : Interaction I}
+    (h : δ.Accepted P.clause (· ∈ R) .closed) :
+    P.classWeight R (Execution.mk P.clause (· ∈ R) .closed δ h) = groupoidWeight P.weight δ :=
+  groupoidWeight_eq_of_isomorphic (linksAtInstances_of_admissible h.admissible)
+    (linksAtInstances_of_admissible
+      (Execution.rep_accepted P.clause (· ∈ R) .closed _).admissible)
+    (Execution.isomorphic_rep P.clause (· ∈ R) .closed δ h)
+
+end Programme
+
+/-! ## The programme of a series and its execution -/
+
+namespace Series
+
+variable {Symbol : Type u}
+
+/-- **The programme of a series**: one index for each configuration, with a fixed list of it and
+its weight. The configurations of weight `0` add classes of weight `0` only. -/
+noncomputable def programme (σ : Series Symbol) : Programme Symbol (Configuration Symbol) where
+  clause := Configuration.out
+  weight := σ
+
+/-- The programme of the clauses of a series, Paper III's: one index for each clause, the
+configurations of nonzero weight. -/
+noncomputable def clauseProgramme (σ : Series Symbol) :
+    Programme Symbol {E : Configuration Symbol // σ E ≠ 0} where
+  clause E := Configuration.out E.1
+  weight E := σ E.1
+
+/-- The programme of a series presents it. -/
+theorem programme_presents (σ : Series Symbol) : σ.programme.Presents σ := by
+  funext E
+  show ∑' i : {E' : Configuration Symbol // Configuration.mk (Configuration.out E') = E},
+    σ i = σ E
+  let i₀ : {E' : Configuration Symbol // Configuration.mk (Configuration.out E') = E} :=
+    ⟨E, Configuration.mk_out E⟩
+  rw [tsum_eq_single i₀ fun i hi => absurd (Subtype.ext
+    ((Configuration.mk_out i.1).symm.trans i.2)) hi]
+
+/-- The programme of the clauses of a series presents it. -/
+theorem clauseProgramme_presents (σ : Series Symbol) : σ.clauseProgramme.Presents σ := by
+  funext E
+  show ∑' i : {i : {E : Configuration Symbol // σ E ≠ 0} //
+    Configuration.mk (Configuration.out i.1) = E}, σ i.1.1 = σ E
+  by_cases hE : σ E = 0
+  · rw [hE]
+    refine ENNReal.tsum_eq_zero.2 fun i => ?_
+    have : i.1.1 = E := (Configuration.mk_out _).symm.trans i.2
+    rw [this, hE]
+  · let i₀ : {i : {E : Configuration Symbol // σ E ≠ 0} //
+        Configuration.mk (Configuration.out i.1) = E} := ⟨⟨E, hE⟩, Configuration.mk_out E⟩
+    rw [tsum_eq_single i₀ fun i hi => absurd (Subtype.ext (Subtype.ext
+      ((Configuration.mk_out _).symm.trans i.2))) hi]
+
+variable [DecidableEq Symbol]
+
+/-- **The execution of a series at 1** on `R` (Paper III at 964c2c6a, Definition 2.5 (LOG-005)):
+`σ_R`, the execution of its programme. -/
+noncomputable def execution (σ : Series Symbol) (R : Set Symbol) : Series Symbol :=
+  σ.programme.execution R
+
+end Series
+
+end Contraction.AtOne

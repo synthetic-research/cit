@@ -19,12 +19,12 @@
    "lean": [
     {
      "name": "Contraction.QuantitativeCycle.groupoidWeight_cycle",
-     "path": "contraction/Contraction/QuantitativeCycle.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/ReverseProbes/Cycle.lean",
      "line": 62
     },
     {
      "name": "Contraction.QuantitativeZeta.contextualScalar_reverse_probe",
-     "path": "contraction/Contraction/QuantitativeZeta/Focus.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean",
      "line": 67
     }
    ],
@@ -160,22 +160,22 @@
    "lean": [
     {
      "name": "ResourceOverlay.overlay_exists",
-     "path": "TranscendentalSyntax/Terms/ResourceOverlay.lean",
-     "line": 245
+     "path": "TranscendentalSyntax/Width/Chains/Overlay.lean",
+     "line": 240
     },
     {
      "name": "ResourceOverlay.Overlay.realize",
-     "path": "TranscendentalSyntax/Terms/ResourceOverlay.lean",
-     "line": 235
+     "path": "TranscendentalSyntax/Width/Chains/Overlay.lean",
+     "line": 230
     },
     {
      "name": "ResourceOverlay.Overlay.agrees",
-     "path": "TranscendentalSyntax/Terms/ResourceOverlay.lean",
-     "line": 269
+     "path": "TranscendentalSyntax/Width/Chains/Overlay.lean",
+     "line": 264
     },
     {
      "name": "ResourceClosure.principal_middle_linear",
-     "path": "TranscendentalSyntax/Terms/ResourceClosure.lean",
+     "path": "TranscendentalSyntax/Width/Chains/Closure.lean",
      "line": 241
     }
    ],
@@ -249,22 +249,22 @@
    "lean": [
     {
      "name": "ResourceClosure.principal_flow_profile",
-     "path": "TranscendentalSyntax/Terms/ResourceClosure.lean",
+     "path": "TranscendentalSyntax/Width/Chains/Closure.lean",
      "line": 258
     },
     {
      "name": "ResourceClosure.path_profile",
-     "path": "TranscendentalSyntax/Terms/ResourceClosure.lean",
+     "path": "TranscendentalSyntax/Width/Chains/Closure.lean",
      "line": 272
     },
     {
      "name": "ResourcePath.Path.principal_height",
-     "path": "TranscendentalSyntax/Terms/ResourceHeight.lean",
+     "path": "TranscendentalSyntax/Width/Chains/Height.lean",
      "line": 112
     },
     {
      "name": "ResourceClosure.principal_path_cap",
-     "path": "TranscendentalSyntax/Terms/ResourcePathClosure.lean",
+     "path": "TranscendentalSyntax/Width/Chains/PathClosure.lean",
      "line": 139
     }
    ],
@@ -310,32 +310,32 @@
    "lean": [
     {
      "name": "ResourceInteraction.order_exists",
-     "path": "TranscendentalSyntax/Execution/ResourceInteraction.lean",
+     "path": "TranscendentalSyntax/Width/BinaryClauses/Interaction.lean",
      "line": 118
     },
     {
      "name": "ResourceInteraction.cycle_resolventWith",
-     "path": "TranscendentalSyntax/Execution/ResourceResidual.lean",
+     "path": "TranscendentalSyntax/Width/BinaryClauses/Residual.lean",
      "line": 168
     },
     {
      "name": "ResourceInteraction.open_resolventWith_perm",
-     "path": "TranscendentalSyntax/Execution/ResourceExecution.lean",
+     "path": "TranscendentalSyntax/Width/BinaryClauses/Execution.lean",
      "line": 97
     },
     {
      "name": "ResourceClosure.principal_path_cap",
-     "path": "TranscendentalSyntax/Terms/ResourcePathClosure.lean",
+     "path": "TranscendentalSyntax/Width/Chains/PathClosure.lean",
      "line": 139
     },
     {
      "name": "ResourceClosure.path_profile",
-     "path": "TranscendentalSyntax/Terms/ResourceClosure.lean",
+     "path": "TranscendentalSyntax/Width/Chains/Closure.lean",
      "line": 272
     },
     {
      "name": "ResourceClosure.principal_flow_profile",
-     "path": "TranscendentalSyntax/Terms/ResourceClosure.lean",
+     "path": "TranscendentalSyntax/Width/Chains/Closure.lean",
      "line": 258
     }
    ],
@@ -456,12 +456,12 @@
    "lean": [
     {
      "name": "ResourceInteraction.accepted_capped",
-     "path": "TranscendentalSyntax/Execution/ResourceExecution.lean",
+     "path": "TranscendentalSyntax/Width/BinaryClauses/Execution.lean",
      "line": 154
     },
     {
      "name": "ResourceInteraction.execution_capped",
-     "path": "TranscendentalSyntax/Execution/ResourceExecution.lean",
+     "path": "TranscendentalSyntax/Width/BinaryClauses/Execution.lean",
      "line": 168
     }
    ],
@@ -1561,43 +1561,43 @@
    "lean": [
     {
      "name": "CyclicWord.solvable_iff_local",
-     "path": "TranscendentalSyntax/Execution/CyclicWord.lean",
+     "path": "TranscendentalSyntax/Cycles/Words.lean",
      "line": 115
     },
     {
      "name": "CyclicWord.accepted_iff_local",
-     "path": "TranscendentalSyntax/Execution/CyclicWord.lean",
+     "path": "TranscendentalSyntax/Cycles/Words.lean",
      "line": 227
     },
     {
      "name": "CyclicWord.classified_local",
-     "path": "TranscendentalSyntax/Execution/CyclicWord.lean",
+     "path": "TranscendentalSyntax/Cycles/Words.lean",
      "line": 442
     },
     {
      "name": "CyclicWord.isomorphic_iff_rotation",
-     "path": "TranscendentalSyntax/Execution/CyclicWord.lean",
+     "path": "TranscendentalSyntax/Cycles/Words.lean",
      "line": 552
     },
     {
      "name": "CyclicWord.automorphism_rotation",
-     "path": "TranscendentalSyntax/Execution/CyclicWord.lean",
+     "path": "TranscendentalSyntax/Cycles/Words.lean",
      "line": 569
     },
     {
      "name": "Contraction.CyclicWord.card_rootedOrbit_mul_autCard",
-     "path": "contraction/Contraction/Translation/CyclicWord.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Words.lean",
      "line": 223
     },
     {
      "name": "Contraction.CyclicWord.coeff_augmented_wordSum",
-     "path": "contraction/Contraction/Translation/CyclicWordExecution.lean",
-     "line": 297
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean",
+     "line": 298
     },
     {
      "name": "Contraction.CyclicWord.valueAtOne_hide_wordSum",
-     "path": "contraction/Contraction/Translation/CyclicWordExecution.lean",
-     "line": 327
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean",
+     "line": 328
     }
    ],
    "proofs": [],
@@ -1661,32 +1661,32 @@
    "lean": [
     {
      "name": "CyclicWord.Truncation.localSolves_iff_bounded",
-     "path": "TranscendentalSyntax/Execution/CyclicWordTruncation.lean",
+     "path": "TranscendentalSyntax/Cycles/Truncation.lean",
      "line": 87
     },
     {
      "name": "CyclicWord.Truncation.localSolves_iff_closedPath",
-     "path": "TranscendentalSyntax/Execution/CyclicWordStates.lean",
+     "path": "TranscendentalSyntax/Cycles/States.lean",
      "line": 133
     },
     {
      "name": "CyclicWord.Truncation.step_functional",
-     "path": "TranscendentalSyntax/Execution/CyclicWordStates.lean",
+     "path": "TranscendentalSyntax/Cycles/States.lean",
      "line": 197
     },
     {
      "name": "CyclicWord.solvable_iff_local",
-     "path": "TranscendentalSyntax/Execution/CyclicWord.lean",
+     "path": "TranscendentalSyntax/Cycles/Words.lean",
      "line": 115
     },
     {
      "name": "CyclicWord.accepted_iff_local",
-     "path": "TranscendentalSyntax/Execution/CyclicWord.lean",
+     "path": "TranscendentalSyntax/Cycles/Words.lean",
      "line": 227
     },
     {
      "name": "CyclicWord.classified_local",
-     "path": "TranscendentalSyntax/Execution/CyclicWord.lean",
+     "path": "TranscendentalSyntax/Cycles/Words.lean",
      "line": 442
     }
    ],
@@ -1723,32 +1723,32 @@
    "lean": [
     {
      "name": "Contraction.CyclicWord.trace_groundPaths",
-     "path": "contraction/Contraction/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 80
     },
     {
      "name": "Contraction.CyclicWord.card_pathWitness_le",
-     "path": "contraction/Contraction/Translation/CyclicWordMultiplicity.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean",
      "line": 54
     },
     {
      "name": "Contraction.CyclicWord.card_pathWitness_pos_iff",
-     "path": "contraction/Contraction/Translation/CyclicWordMultiplicity.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean",
      "line": 63
     },
     {
      "name": "Contraction.CyclicWord.bounded_multiplicity",
-     "path": "contraction/Contraction/Translation/CyclicWordMultiplicity.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Multiplicity.lean",
      "line": 85
     },
     {
      "name": "Contraction.CyclicWord.tupleMass_trace_bounds",
-     "path": "contraction/Contraction/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 102
     },
     {
      "name": "Contraction.CyclicWord.tupleMass_eq_wordSum",
-     "path": "contraction/Contraction/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 144
     }
    ],
@@ -1789,12 +1789,12 @@
    "lean": [
     {
      "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius",
-     "path": "contraction/Contraction/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 263
     },
     {
      "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace",
-     "path": "contraction/Contraction/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 223
     }
    ],
@@ -2078,12 +2078,12 @@
    "lean": [
     {
      "name": "Contraction.CyclicWord.tupleMass_trace_bounds",
-     "path": "contraction/Contraction/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 102
     },
     {
      "name": "Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius",
-     "path": "contraction/Contraction/Translation/CyclicWordTrace.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean",
      "line": 263
     }
    ],
@@ -2193,22 +2193,22 @@
    "lean": [
     {
      "name": "CyclicWord.Truncation.localSolves_iff_bounded",
-     "path": "TranscendentalSyntax/Execution/CyclicWordTruncation.lean",
+     "path": "TranscendentalSyntax/Cycles/Truncation.lean",
      "line": 87
     },
     {
      "name": "ProtectedFork.prune_step",
-     "path": "TranscendentalSyntax/Terms/ProtectedPruning.lean",
-     "line": 220
+     "path": "TranscendentalSyntax/Width/Chains/ProtectedPruning.lean",
+     "line": 221
     },
     {
      "name": "ProtectedFork.prune_no_incomparable",
-     "path": "TranscendentalSyntax/Terms/ProtectedSize.lean",
+     "path": "TranscendentalSyntax/Width/Chains/ProtectedSize.lean",
      "line": 68
     },
     {
      "name": "ProtectedFork.nodes_le_polynomial",
-     "path": "TranscendentalSyntax/Terms/ProtectedSize.lean",
+     "path": "TranscendentalSyntax/Width/Chains/ProtectedSize.lean",
      "line": 225
     }
    ],
@@ -2470,22 +2470,22 @@
    "lean": [
     {
      "name": "CyclicWord.Truncation.localSolves_iff_bounded",
-     "path": "TranscendentalSyntax/Execution/CyclicWordTruncation.lean",
+     "path": "TranscendentalSyntax/Cycles/Truncation.lean",
      "line": 87
     },
     {
      "name": "ProtectedFork.prune_step",
-     "path": "TranscendentalSyntax/Terms/ProtectedPruning.lean",
-     "line": 220
+     "path": "TranscendentalSyntax/Width/Chains/ProtectedPruning.lean",
+     "line": 221
     },
     {
      "name": "ProtectedFork.prune_no_incomparable",
-     "path": "TranscendentalSyntax/Terms/ProtectedSize.lean",
+     "path": "TranscendentalSyntax/Width/Chains/ProtectedSize.lean",
      "line": 68
     },
     {
      "name": "ProtectedFork.nodes_le_polynomial",
-     "path": "TranscendentalSyntax/Terms/ProtectedSize.lean",
+     "path": "TranscendentalSyntax/Width/Chains/ProtectedSize.lean",
      "line": 225
     }
    ],

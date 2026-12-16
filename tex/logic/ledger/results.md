@@ -148,7 +148,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 - Label `fact:tidy`; [sections/s2-interfaces.tex:97–108](../sections/s2-interfaces.tex#L97); Section 2.1 (Configurations, series and execution).
 - Proofs: [sections/app-proofs-interfaces.tex:16–51](../sections/app-proofs-interfaces.tex#L16).
 - Status: (1) cited, (2) by hand, proof in the paper; also Lean Contraction.exists_tidy_principal (1) and Contraction.tidy_unique (2), at main 8438f77d
-- Lean: [`Contraction.exists_tidy_principal`](../../../contraction/Contraction/Unifier.lean#L199), [`Contraction.tidy_unique`](../../../contraction/Contraction/Unifier.lean#L277).
+- Lean: [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199), [`Contraction.tidy_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L277).
 - Cited by: [Theorem 5.7](#log-052).
 - Fingerprint `c57fcf77091bd7eb`, proofs `89bab5213a1148ad`.
 
@@ -222,7 +222,7 @@ of $T$, kept apart.
 
 - Label `lem:free-action`; [sections/s2-interfaces.tex:191–195](../sections/s2-interfaces.tex#L191); Section 2.1 (Configurations, series and execution).
 - Status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, at main 8438f77d
-- Lean: [`Contraction.Interaction.Iso.eq_refl_of_apply_eq`](../../../contraction/Contraction/Measurement.lean#L170), [`Contraction.Interaction.autCard_le`](../../../contraction/Contraction/Measurement.lean#L196).
+- Lean: [`Contraction.Interaction.Iso.eq_refl_of_apply_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L170), [`Contraction.Interaction.autCard_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L196).
 - Cited by: [Theorem 2.8](#log-008), [Example 2.9](#log-009), [Proposition 3.3](#log-016), [Theorem 5.7](#log-052), [Lemma 5.12](#log-057), [Lemma 5.19](#log-064), [Proposition 5.28](#log-073), [Example 7.1](#log-087).
 - Fingerprint `97816b75e94231fd`.
 
@@ -3555,7 +3555,7 @@ Paragraphs that carry a status comment but are not numbered. They have no id; th
 
 - [sections/s8-scope.tex:144–148](../sections/s8-scope.tex#L144); Section A (Proofs).
 - Status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and Contraction.tidy_unique, at main 8438f77d
-- Lean: [`Contraction.Interaction.Iso.eq_refl_of_apply_eq`](../../../contraction/Contraction/Measurement.lean#L170), [`Contraction.Interaction.autCard_le`](../../../contraction/Contraction/Measurement.lean#L196), [`Contraction.exists_tidy_principal`](../../../contraction/Contraction/Unifier.lean#L199), [`Contraction.tidy_unique`](../../../contraction/Contraction/Unifier.lean#L277).
+- Lean: [`Contraction.Interaction.Iso.eq_refl_of_apply_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L170), [`Contraction.Interaction.autCard_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L196), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199), [`Contraction.tidy_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L277).
 - Fingerprint `60ae23737927d730`.
 
 ```latex

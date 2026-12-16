@@ -316,17 +316,17 @@
    "lean": [
     {
      "name": "Contraction.closure_idem",
-     "path": "contraction/Contraction/Algebra.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean",
      "line": 186
     },
     {
      "name": "Contraction.closure_comp_closure",
-     "path": "contraction/Contraction/Algebra.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean",
      "line": 194
     },
     {
      "name": "Contraction.isCompl_free_ideal",
-     "path": "contraction/Contraction/Algebra.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean",
      "line": 306
     }
    ],
@@ -565,17 +565,17 @@
    "lean": [
     {
      "name": "Contraction.contraction_comm",
-     "path": "contraction/Contraction/Operator.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
      "line": 363
     },
     {
      "name": "Contraction.closure_comp_contraction",
-     "path": "contraction/Contraction/Operator.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
      "line": 394
     },
     {
      "name": "Contraction.contraction_mul_of_mem_free",
-     "path": "contraction/Contraction/Operator.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
      "line": 468
     }
    ],
@@ -613,12 +613,12 @@
    "lean": [
     {
      "name": "Contraction.contraction_pow_ofFamily",
-     "path": "contraction/Contraction/Operator.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
      "line": 533
     },
     {
      "name": "Contraction.locExp_contraction_ofFamily",
-     "path": "contraction/Contraction/Operator.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
      "line": 567
     }
    ],
@@ -853,28 +853,28 @@
    "lean": [
     {
      "name": "Contraction.expectationMap_ofFamily",
-     "path": "contraction/Contraction/Expectation.lean",
-     "line": 165
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean",
+     "line": 166
     },
     {
      "name": "Contraction.coeff_expectation",
-     "path": "contraction/Contraction/Expectation.lean",
-     "line": 200
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean",
+     "line": 201
     },
     {
      "name": "Contraction.expectation_map_mul",
-     "path": "contraction/Contraction/Expectation.lean",
-     "line": 205
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean",
+     "line": 206
     },
     {
      "name": "Contraction.expectation_one",
-     "path": "contraction/Contraction/Expectation.lean",
-     "line": 215
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean",
+     "line": 216
     },
     {
      "name": "Contraction.isFreeSeries_hide",
-     "path": "contraction/Contraction/Expectation.lean",
-     "line": 276
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean",
+     "line": 277
     }
    ],
    "proofs": [
@@ -1062,8 +1062,8 @@
    "lean": [
     {
      "name": "Contraction.Family.hide_programme",
-     "path": "contraction/Contraction/Correspondence.lean",
-     "line": 62
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Correspondence.lean",
+     "line": 63
     }
    ],
    "proofs": [
@@ -1113,8 +1113,8 @@
    "lean": [
     {
      "name": "Contraction.Family.weightedExecution_eq_of_programme_eq",
-     "path": "contraction/Contraction/Correspondence.lean",
-     "line": 68
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Correspondence.lean",
+     "line": 69
     }
    ],
    "proofs": [
@@ -1746,23 +1746,23 @@
    "lean": [
     {
      "name": "Contraction.expectation_of_isFreeSeries",
-     "path": "contraction/Contraction/Expectation.lean",
-     "line": 235
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean",
+     "line": 236
     },
     {
      "name": "Contraction.isFreeSeries_expectation",
-     "path": "contraction/Contraction/Expectation.lean",
-     "line": 241
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean",
+     "line": 242
     },
     {
      "name": "Contraction.expectation_mul_of_isFreeSeries",
-     "path": "contraction/Contraction/Expectation.lean",
-     "line": 247
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean",
+     "line": 248
     },
     {
      "name": "Contraction.expectation_expectation",
-     "path": "contraction/Contraction/Expectation.lean",
-     "line": 255
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean",
+     "line": 256
     }
    ],
    "proofs": [
@@ -1845,17 +1845,17 @@
    "lean": [
     {
      "name": "Contraction.hide_empty",
-     "path": "contraction/Contraction/Staging.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
      "line": 130
     },
     {
      "name": "Contraction.hide_add_of_isFreeSeries",
-     "path": "contraction/Contraction/Staging.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
      "line": 138
     },
     {
      "name": "Contraction.hide_union_add",
-     "path": "contraction/Contraction/Staging.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
      "line": 148
     }
    ],
@@ -1898,12 +1898,12 @@
    "lean": [
     {
      "name": "Contraction.hide_hide_add",
-     "path": "contraction/Contraction/Staging.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
      "line": 115
     },
     {
      "name": "Contraction.hide_hide",
-     "path": "contraction/Contraction/Staging.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
      "line": 125
     }
    ],
@@ -1945,12 +1945,12 @@
    "lean": [
     {
      "name": "Contraction.hide_empty",
-     "path": "contraction/Contraction/Staging.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
      "line": 130
     },
     {
      "name": "Contraction.hide_hide",
-     "path": "contraction/Contraction/Staging.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
      "line": 125
     }
    ],
@@ -2108,12 +2108,12 @@
    "lean": [
     {
      "name": "Contraction.Family.weightedExecution_staged_sum",
-     "path": "contraction/Contraction/StagedFamily.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagedFamily.lean",
      "line": 137
     },
     {
      "name": "Contraction.Family.weightedExecution_staged",
-     "path": "contraction/Contraction/StagedFamily.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagedFamily.lean",
      "line": 130
     }
    ],
@@ -2252,7 +2252,7 @@
    "lean": [
     {
      "name": "Contraction.weightedExecution_union_hide",
-     "path": "contraction/Contraction/WeightedHiding/Adequacy.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Adequacy.lean",
      "line": 363
     }
    ],
@@ -2290,12 +2290,12 @@
    "lean": [
     {
      "name": "Contraction.Family.weightedExecution_staged_sum",
-     "path": "contraction/Contraction/StagedFamily.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagedFamily.lean",
      "line": 137
     },
     {
      "name": "Contraction.Family.weightedExecution_staged",
-     "path": "contraction/Contraction/StagedFamily.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagedFamily.lean",
      "line": 130
     }
    ],
@@ -2333,22 +2333,22 @@
    "lean": [
     {
      "name": "EnrichedObject.hide_union_hide_sameClauses",
-     "path": "TranscendentalSyntax/Composition/Hiding/Coherence.lean",
+     "path": "TranscendentalSyntax/Staging/Labelled/Coherence.lean",
      "line": 211
     },
     {
      "name": "Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff",
-     "path": "contraction/Contraction/StagingOnSets.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagingOnSets.lean",
      "line": 164
     },
     {
      "name": "Contraction.Family.residuals_staged",
-     "path": "contraction/Contraction/StagingOnSets.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagingOnSets.lean",
      "line": 226
     },
     {
      "name": "Contraction.Family.residuals_staged_sum",
-     "path": "contraction/Contraction/StagingOnSets.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagingOnSets.lean",
      "line": 243
     }
    ],
@@ -4089,7 +4089,7 @@
    "lean": [
     {
      "name": "Contraction.Family.weightedExecution_staged",
-     "path": "contraction/Contraction/StagedFamily.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagedFamily.lean",
      "line": 130
     }
    ],

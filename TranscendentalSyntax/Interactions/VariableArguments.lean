@@ -22,7 +22,7 @@ For interactions: when the argument of every literal of a programme is a variabl
 argument (`Interaction.resolvent_varArgs`).
 
 No source statement is proved here. These lemmas serve examples with variables, such as
-`Examples/WitnessSymmetryBySymbols.lean`.
+`Examples/Staging/WitnessSymmetryBySymbols.lean`.
 -/
 
 namespace TranscendentalSyntax

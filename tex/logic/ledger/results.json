@@ -19,12 +19,12 @@
    "lean": [
     {
      "name": "Contraction.exists_tidy_principal",
-     "path": "contraction/Contraction/Unifier.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean",
      "line": 199
     },
     {
      "name": "Contraction.tidy_unique",
-     "path": "contraction/Contraction/Unifier.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean",
      "line": 277
     }
    ],
@@ -86,12 +86,12 @@
    "lean": [
     {
      "name": "Contraction.Interaction.Iso.eq_refl_of_apply_eq",
-     "path": "contraction/Contraction/Measurement.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean",
      "line": 170
     },
     {
      "name": "Contraction.Interaction.autCard_le",
-     "path": "contraction/Contraction/Measurement.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean",
      "line": 196
     }
    ],
@@ -4019,22 +4019,22 @@
    "lean": [
     {
      "name": "Contraction.Interaction.Iso.eq_refl_of_apply_eq",
-     "path": "contraction/Contraction/Measurement.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean",
      "line": 170
     },
     {
      "name": "Contraction.Interaction.autCard_le",
-     "path": "contraction/Contraction/Measurement.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean",
      "line": 196
     },
     {
      "name": "Contraction.exists_tidy_principal",
-     "path": "contraction/Contraction/Unifier.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean",
      "line": 199
     },
     {
      "name": "Contraction.tidy_unique",
-     "path": "contraction/Contraction/Unifier.lean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean",
      "line": 277
     }
    ],

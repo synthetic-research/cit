@@ -25,9 +25,10 @@ Run from the repository root after `lake build`:
 
     lake env lean --run .github/scripts/CheckAxioms.lean
 
-and, for the package `contraction/` (library `Contraction`), from its directory after its build:
+and, for the package `transcendental-syntax-mathlib/` (library `TranscendentalSyntaxMathlib`),
+from its directory after its build:
 
-    lake env lean --run ../.github/scripts/CheckAxioms.lean --library Contraction
+    lake env lean --run ../.github/scripts/CheckAxioms.lean --library TranscendentalSyntaxMathlib
 
 Other arguments are module names, imported and audited too. CI checks that the audit, run as
 above, reports a `sorry`, a `native_decide`, a project `axiom`, a use of it and a use of that use,

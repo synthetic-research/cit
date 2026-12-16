@@ -15,14 +15,19 @@ Run from the repository root after `lake build`, which builds the library:
 
     lake env lean --run .github/scripts/CheckImports.lean
 
-and, for the package `contraction/`, whose modules import the core library and Mathlib, from its
-directory after its build; imports of Mathlib are not checked:
+and, for the package `transcendental-syntax-mathlib/`, whose modules import the core library and
+Mathlib, from its directory after its build; imports of Mathlib are not checked:
 
-    lake env lean --run ../.github/scripts/CheckImports.lean --library Contraction \
+    lake env lean --run ../.github/scripts/CheckImports.lean --library TranscendentalSyntaxMathlib \
       --dependency TranscendentalSyntax
 
 An import needed for a reason this check cannot see, such as notation, can be
 kept by ending its line with `-- import-check: keep`.
+
+With `--imports FILE`, the script also writes the imports that Lean read for every module of
+the checked library, its root included: a line for each module, with its name and the modules
+it imports, separated by tabs. `check_import_boundary.py --lean-imports FILE` compares them with
+its own reading of the headers.
 -/
 
 open Lean
@@ -31,12 +36,15 @@ open Lean
 structure ImportOptions where
   library : Name := `TranscendentalSyntax
   dependencies : List Name := []
+  /-- Where to write the imports that Lean read, if anywhere. -/
+  importsFile : Option System.FilePath := none
 
-/-- Read `--library L` and `--dependency D` (repeatable). -/
+/-- Read `--library L`, `--dependency D` (repeatable) and `--imports FILE`. -/
 def parseArgs : List String → ImportOptions → Except String ImportOptions
   | "--library" :: lib :: rest, o => parseArgs rest { o with library := lib.toName }
   | "--dependency" :: dep :: rest, o =>
     parseArgs rest { o with dependencies := o.dependencies ++ [dep.toName] }
+  | "--imports" :: file :: rest, o => parseArgs rest { o with importsFile := some file }
   | arg :: _, _ => .error s!"unknown or incomplete option {arg}"
   | [], o => .ok o
 
@@ -71,6 +79,15 @@ def main (args : List String) : IO UInt32 := do
   let o ← IO.ofExcept (parseArgs args {})
   let env ← importModules #[{ module := o.library }] {} 0
   let names := env.header.moduleNames
+  if let some file := o.importsFile then
+    let mut lines := ""
+    for i in [0:names.size] do
+      let m := names[i]!
+      unless o.library.isPrefixOf m do continue
+      let imported := env.header.moduleData[i]!.imports.toList.map
+        (·.module.toString (escape := false))
+      lines := lines ++ "\t".intercalate (m.toString (escape := false) :: imported) ++ "\n"
+    IO.FS.writeFile file lines
   let mut failures := 0
   for i in [0:names.size] do
     let m := names[i]!
