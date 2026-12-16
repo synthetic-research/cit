@@ -255,8 +255,8 @@ Each table is ordered by weakest hypotheses.
 
 ### 2.5 Syntax: the unification model
 
-- Symbols, terms and literals with a sign: I Defs 2.1 and 2.2 (STR-005, STR-006).
-- Complementary literals and principal unifiers, I Def 2.5 (STR-009) and I Lemma 2.3. Unification is staged: I Fact 2.4 (STR-008) is the source of the staging axiom (C4).
+- Symbols, terms and literals with a sign, substitutions and lists: I Def 2.1 (STR-005).
+- Complementary literals, I Def 2.5 (STR-009); unifiers and principal unifiers, I Def 2.2 (STR-006), unique up to renaming by I Lemma 2.3 (STR-007). Unification is staged: I Fact 2.4 (STR-008) is the source of the staging axiom (C4).
 - Labelled expressions (value | label), where the value is an instance of the label: I Def 3.1 (STR-018), II Def 2.2 (ALG-003).
 - Term geometry (size, height, address): IV Def 2.2 (RES-003) and I Appendix C, under different names (Section 7).
 - The unification systems, labelled, plain and ground, are contraction systems (Section 5.1). Forgetting labels joins the first two (I26).
@@ -1015,7 +1015,7 @@ The mathematics and the artefact are judged separately: a family can be core mat
 
 ## 7. Naming registry (provisional)
 
-Problems and candidates only. The names stay provisional until the owner decides; nothing has been renamed. Each problem names its situation (Section 1).
+The vocabulary proposal (`docs/vocabulary.md`, 2026-12-16) settles these problems and replaces this section once the owner approves it. Problems and candidates only. The names stay provisional until the owner decides; nothing has been renamed. Each problem names its situation (Section 1).
 
 **One name, different objects (distinguish).**
 - **Programme:** the groupoid of I Def 3.4; the family of III Def 2.2; three Lean types. Candidates: "programme" for the groupoid; "weighted plain programme" for III's; one Lean `Programme`.
