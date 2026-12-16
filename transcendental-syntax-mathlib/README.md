@@ -151,7 +151,8 @@ with fallback symbol and compatible depth truncation (`Fits`), range restriction
 and a finite type of bounded ground states. Its radius is taken over the complexified
 weighted adjacency matrix. The conclusion is an equivalence of finiteness, not
 equality of the two scalar values. The core supplies the cyclic-word, bounded-state,
-and truncation results in `TranscendentalSyntax/Execution/CyclicWord*.lean`.
+and truncation results in `TranscendentalSyntax/Cycles/Words.lean`, `States.lean` and
+`Truncation.lean`.
 
 The mathematical proof was checked at commit
 [`a92169f`](https://github.com/synthetic-research/transcendental-syntax/commit/a92169fe8e958fe22146df3cb85e9dc1de55a42d)
@@ -166,11 +167,11 @@ unary counters with a finite control, and observe such programmes through contex
 boundary. They formalise results developed in
 [research issue #672](https://github.com/synthetic-research/transcendental-syntax/issues/672).
 The core supplies the term-level results: a word of counter rules has a closed path exactly
-when its charge is zero (`TranscendentalSyntax/Terms/UnaryCounter.lean`, with the indexed
-and tuple forms in `UnaryCounterIndexed.lean` and `CounterTuple.lean`); and the accepted
+when its charge is zero (`TranscendentalSyntax/Cycles/Counters/Unary.lean`, with the indexed
+and tuple forms in `UnaryIndexed.lean` and `Tuple.lean`); and the accepted
 closed interactions of a counter programme are, up to isomorphism, those of the nonempty
 control-compatible words whose charge is zero in every counter
-(`TranscendentalSyntax/Execution/CounterCyclicWord.lean`).
+(`TranscendentalSyntax/Cycles/Counters/CyclicWord.lean`).
 
 | Module | Formalised result |
 | --- | --- |
