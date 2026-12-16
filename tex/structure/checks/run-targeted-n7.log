@@ -1,0 +1,3 @@
+{'run': 138, 'A not in B': 91, 'staged classes': 4853, 'three-stage classes': 3430, 'genuinely staged classes': 1560, 'genuinely staged, |Aut| > 1': 468, 'genuinely staged, instance of X_A with a group': 1162, 'skipped: group too large': 12}
+failures 0
+exit 0 seconds 202

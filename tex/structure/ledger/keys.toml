@@ -1,0 +1,720 @@
+# Permanent ids of the numbered environments of this paper, for the results
+# ledger (tex/ledger/README.md). `ledger.py build` appends an entry for each
+# new label. Change an entry's label when the label changes, and add
+# retired = "<why>" when the result is removed; never renumber or reuse an id.
+# Check records and notes are kept here by hand.
+prefix = "STR"
+
+[STR-001]
+label = "ex:competition"
+
+[STR-002]
+label = "ex:stranding"
+
+[STR-003]
+label = "ex:eligibility"
+
+[STR-004]
+label = "ex:symmetry"
+
+[STR-005]
+label = "def:terms"
+
+[STR-006]
+label = "def:unifiers"
+
+[STR-007]
+label = "lem:principal-unique"
+
+[STR-008]
+label = "fact:staged-unification"
+
+[STR-009]
+label = "def:complementary"
+
+[STR-010]
+label = "fact:descent"
+
+[STR-011]
+label = "calculus:contraction"
+
+[STR-012]
+label = "lem:locality"
+
+[STR-013]
+label = "calculus:plain"
+
+[STR-014]
+label = "calculus:interaction"
+
+[STR-015]
+label = "calculus:residual"
+
+[STR-016]
+label = "calculus:iso"
+
+[STR-017]
+label = "calculus:completeness"
+
+[STR-018]
+label = "def:labelled"
+
+[STR-019]
+label = "def:requirement"
+
+[STR-020]
+label = "def:R"
+
+[STR-021]
+label = "def:programme"
+
+[STR-022]
+label = "def:presentation"
+
+[STR-023]
+label = "def:clauses"
+
+[STR-024]
+label = "def:interaction"
+
+[STR-025]
+label = "def:solvable"
+
+[STR-026]
+label = "def:completion"
+
+[STR-027]
+label = "prop:embedding"
+
+[STR-028]
+label = "def:iso"
+
+[STR-029]
+label = "def:groupoid"
+
+[STR-030]
+label = "lem:transport"
+
+[STR-031]
+label = "prop:groupoid"
+
+[STR-032]
+label = "def:execution"
+
+[STR-033]
+label = "prop:execution-programme"
+
+[STR-034]
+label = "fact:covers"
+
+[STR-035]
+label = "cor:exposed"
+
+[STR-036]
+label = "def:equivalence"
+
+[STR-037]
+label = "lem:A2"
+
+[STR-038]
+label = "def:forget"
+
+[STR-039]
+label = "prop:obligations-equivalent"
+
+[STR-040]
+label = "def:inert"
+
+[STR-041]
+label = "lem:pruning"
+
+[STR-042]
+label = "prop:private-execution"
+
+[STR-043]
+label = "ex:labels-at-work"
+
+[STR-044]
+label = "staging:ex:context"
+
+[STR-045]
+label = "def:contraction-system"
+
+[STR-046]
+label = "staging:lem:products"
+
+[STR-047]
+label = "def:realisation"
+
+[STR-048]
+label = "lem:stellar-system"
+
+[STR-049]
+label = "staging:rem:pairs"
+
+[STR-050]
+label = "def:selection"
+
+[STR-051]
+label = "def:multiplicities"
+
+[STR-052]
+label = "lem:selection-monoid"
+
+[STR-053]
+label = "def:two-groupoids"
+
+[STR-054]
+label = "staging:lem:maps"
+
+[STR-055]
+label = "staging:lem:stellar-reading"
+
+[STR-056]
+label = "thm:one-configuration"
+
+[STR-057]
+label = "thm:families"
+
+[STR-058]
+label = "def:gluing"
+
+[STR-059]
+label = "lem:stages"
+
+[STR-060]
+label = "def:expand"
+
+[STR-061]
+label = "thm:marked-stage"
+
+[STR-062]
+label = "staging:lem:lone"
+
+[STR-063]
+label = "def:contexts"
+
+[STR-064]
+label = "lem:inert"
+
+[STR-065]
+label = "cor:sums"
+
+[STR-066]
+label = "thm:staging"
+
+[STR-067]
+label = "prop:privacy"
+
+[STR-068]
+label = "cor:laws"
+
+[STR-069]
+label = "prop:coherence"
+
+[STR-070]
+label = "cor:one-execution"
+
+[STR-071]
+label = "ex:executing-twice"
+
+[STR-072]
+label = "cor:sets"
+
+[STR-073]
+label = "def:ctx-equiv"
+
+[STR-074]
+label = "prop:same-clauses"
+
+[STR-075]
+label = "thm:algebra"
+
+[STR-076]
+label = "thm:multiplicities"
+
+[STR-077]
+label = "cor:forgetting-colours"
+
+[STR-078]
+label = "cor:counting-stages"
+
+[STR-079]
+label = "cor:two-stages"
+
+[STR-080]
+label = "thm:exactness"
+
+[STR-081]
+label = "cor:factorisation"
+
+[STR-082]
+label = "thm:idempotence"
+
+[STR-083]
+label = "rem:multiplicity-scope"
+
+[STR-084]
+label = "prop:staging-witnesses"
+
+[STR-085]
+label = "ex:fixed-obligations"
+
+[STR-086]
+label = "def:over"
+
+[STR-087]
+label = "def:polynomial"
+
+[STR-088]
+label = "def:extension"
+
+[STR-089]
+label = "lem:extension"
+
+[STR-090]
+label = "def:substitution"
+
+[STR-091]
+label = "lem:substitution"
+
+[STR-092]
+label = "def:cartesian"
+
+[STR-093]
+label = "lem:cartesian"
+
+[STR-094]
+label = "def:polynomial-execution"
+
+[STR-095]
+label = "thm:representation"
+
+[STR-096]
+label = "cor:executions"
+
+[STR-097]
+label = "prop:sums"
+
+[STR-098]
+label = "def:expansion-morphism"
+
+[STR-099]
+label = "thm:substitution"
+
+[STR-100]
+label = "lem:fibred-cardinality"
+
+[STR-101]
+label = "ex:abstract-group"
+
+[STR-102]
+label = "def:readings"
+
+[STR-103]
+label = "ex:readings"
+
+[STR-104]
+label = "rem:finite"
+
+[STR-105]
+label = "prop:hierarchy"
+
+[STR-106]
+label = "ex:forgetting-twice"
+
+[STR-107]
+label = "def:rigidity"
+
+[STR-108]
+label = "thm:forgetting"
+
+[STR-109]
+label = "thm:weights"
+
+[STR-110]
+label = "prop:weights-forced"
+
+[STR-111]
+label = "def:tests"
+
+[STR-112]
+label = "cor:tests"
+
+[STR-113]
+label = "context:ex-masked"
+
+[STR-114]
+label = "def:masked"
+
+[STR-115]
+label = "thm:masking-linear"
+
+[STR-116]
+label = "context:def-derivations"
+
+[STR-117]
+label = "lem:rerouting"
+
+[STR-118]
+label = "thm:masking"
+
+[STR-119]
+label = "context:def-patterns"
+
+[STR-120]
+label = "thm:full-weights"
+
+[STR-121]
+label = "cor:weights-one-sided"
+
+[STR-122]
+label = "cor:weights-finite"
+
+[STR-123]
+label = "context:ex-one-degree"
+
+[STR-124]
+label = "context:prop-sm-weights"
+
+[STR-125]
+label = "def:character"
+
+[STR-126]
+label = "lem:cosets"
+
+[STR-127]
+label = "thm:counts-compose"
+
+[STR-128]
+label = "cor:factoring"
+
+[STR-129]
+label = "prop:cycle-types"
+
+[STR-130]
+label = "thm:gassmann"
+
+[STR-131]
+label = "ex:sixteen"
+
+[STR-132]
+label = "thm:wheels"
+
+[STR-133]
+label = "thm:full-counts"
+
+[STR-134]
+label = "cor:counts-weights"
+
+[STR-135]
+label = "ex:tripleA"
+
+[STR-136]
+label = "def:staging"
+
+[STR-137]
+label = "lem:stuck"
+
+[STR-138]
+label = "def:conditions"
+
+[STR-139]
+label = "prop:inclusion"
+
+[STR-140]
+label = "def:blocks"
+
+[STR-141]
+label = "ex:blocks"
+
+[STR-142]
+label = "plain:values-decide"
+
+[STR-143]
+label = "thm:closure"
+
+[STR-144]
+label = "thm:closure-counting"
+
+[STR-145]
+label = "cor:closure-tests"
+
+[STR-146]
+label = "prop:irredundance"
+
+[STR-147]
+label = "prop:H"
+
+[STR-148]
+label = "thm:plain-private"
+
+[STR-149]
+label = "thm:stubs"
+
+[STR-150]
+label = "thm:B2"
+
+[STR-151]
+label = "def:executed-links"
+
+[STR-152]
+label = "ex:sealing"
+
+[STR-153]
+label = "thm:C0"
+
+[STR-154]
+label = "prop:LB"
+
+[STR-155]
+label = "thm:caps"
+
+[STR-156]
+label = "prop:symmetric-boundary"
+
+[STR-157]
+label = "prop:weights-need-cycles"
+
+[STR-158]
+label = "sources:partner-arrives"
+
+[STR-159]
+label = "fact:maximality"
+
+[STR-160]
+label = "thm:not-functor"
+
+[STR-161]
+label = "def:expansion"
+
+[STR-162]
+label = "thm:surjection"
+
+[STR-163]
+label = "cor:surjection"
+
+[STR-164]
+label = "prop:split"
+
+[STR-165]
+label = "cor:inclusions"
+
+[STR-166]
+label = "prop:rig-finite"
+
+[STR-167]
+label = "cor:finite"
+
+[STR-168]
+label = "cor:ground"
+
+[STR-169]
+label = "prop:classification"
+
+[STR-170]
+label = "prop:symbols"
+
+[STR-171]
+label = "conclusion:p-subgroups"
+
+[STR-172]
+label = "conclusion:four-ports"
+
+[STR-173]
+label = "conclusion:finitely-many-degrees"
+
+[STR-174]
+label = "q:closed"
+
+[STR-175]
+label = "conclusion:rings"
+
+[STR-176]
+label = "q:closed-finite"
+
+[STR-177]
+label = "q:groups-plain"
+
+[STR-178]
+label = "proofs-calculus:outside"
+
+[STR-179]
+label = "lem:support-after-execution"
+
+[STR-180]
+label = "lem:rigidity"
+
+[STR-181]
+label = "rem:rig-not-necessary"
+
+[STR-182]
+label = "rem:counting-obstruction"
+
+[STR-183]
+label = "cor:modules-counts"
+
+[STR-184]
+label = "cor:forgetting-laws"
+
+[STR-185]
+label = "lem:orbit-stabiliser"
+
+[STR-186]
+label = "cor:weighted-laws"
+
+[STR-187]
+label = "context:lem-labels"
+
+[STR-188]
+label = "context:lem-gluing"
+
+[STR-189]
+label = "lem:inertia"
+
+[STR-190]
+label = "lem:character-invariance"
+
+[STR-191]
+label = "cor:characters-executions"
+
+[STR-192]
+label = "rem:terms"
+
+[STR-193]
+label = "ex:invisible-label"
+
+[STR-194]
+label = "ex:redistributed-weights"
+
+[STR-195]
+label = "ex:roots-staging"
+
+[STR-196]
+label = "rem:mll"
+
+[STR-197]
+label = "rem:coincidence"
+
+[STR-198]
+label = "prop:redundancy"
+
+[STR-199]
+label = "rem:B2prime"
+
+[STR-200]
+label = "prop:plain-residuals"
+
+[STR-201]
+label = "prop:gadget"
+
+[STR-202]
+label = "cor:plain-contexts"
+
+[STR-203]
+label = "lem:probes"
+
+[STR-204]
+label = "thm:C1"
+
+[STR-205]
+label = "thm:C1prime"
+
+[STR-206]
+label = "thm:C1star"
+
+[STR-207]
+label = "rem:C2"
+
+[STR-208]
+label = "q:cycle"
+
+[STR-209]
+label = "prop:variables"
+
+[STR-210]
+label = "prop:explicit-forms"
+
+[STR-211]
+label = "def:one-partner"
+
+[STR-212]
+label = "prop:covers"
+
+[STR-213]
+label = "lem:capping"
+
+[STR-214]
+label = "thm:one-partner"
+
+[STR-215]
+label = "one-partner:free"
+
+[STR-216]
+label = "one-partner:quotient"
+
+[STR-217]
+label = "one-partner:cyclic"
+
+[STR-218]
+label = "prop:closed-classes"
+
+[STR-219]
+label = "prop:weights-decide"
+
+[STR-220]
+label = "one-partner:rings"
+
+[STR-221]
+label = "one-partner:infinite-weights"
+
+[STR-222]
+label = "one-partner:finite-programmes"
+
+[STR-223]
+label = "def:instances"
+
+[STR-224]
+label = "lem:generalisations"
+
+[STR-225]
+label = "def:fresh-symbols"
+
+[STR-226]
+label = "thm:inclusion"
+
+[STR-227]
+label = "thm:most-general"
+
+[STR-228]
+label = "thm:ground-instances"
+
+[STR-229]
+label = "def:hull"
+
+[STR-230]
+label = "prop:hull"
+
+[STR-231]
+label = "cor:basis"
+
+[STR-232]
+label = "ex:fresh-needed"
+
+[STR-233]
+label = "thm:deciding-hull"
+
+[STR-234]
+label = "cor:deciding-equivalence"
+
+[STR-235]
+label = "prop:linear"
+
+[STR-236]
+label = "ex:infinite-basis"
+
+[STR-237]
+label = "prop:basis-membership"
+
+[STR-238]
+label = "lem:separating"

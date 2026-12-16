@@ -1,0 +1,360 @@
+# Permanent ids of the numbered environments of this paper, for the results
+# ledger (tex/ledger/README.md). `ledger.py build` appends an entry for each
+# new label. Change an entry's label when the label changes, and add
+# retired = "<why>" when the result is removed; never renumber or reuse an id.
+# Check records and notes are kept here by hand.
+prefix = "RES"
+
+[RES-001]
+label = "cost:ex-points"
+
+[RES-002]
+label = "flows:ex-four"
+
+[RES-003]
+label = "def:terms"
+
+[RES-004]
+label = "def:flows"
+
+[RES-005]
+label = "flows:product"
+
+[RES-006]
+label = "flows:overlay"
+
+[RES-007]
+label = "flows:stages"
+
+[RES-008]
+label = "flows:balanced"
+
+[RES-009]
+label = "prop:paths-cycles"
+
+[RES-010]
+label = "flows:replace"
+
+[RES-011]
+label = "thm:composition-bound"
+
+[RES-012]
+label = "thm:caps"
+
+[RES-013]
+label = "thm:scanner"
+
+[RES-014]
+label = "comp:ballast"
+
+[RES-015]
+label = "comp:split"
+
+[RES-016]
+label = "lem:pruning"
+
+[RES-017]
+label = "comp:transfer"
+
+[RES-018]
+label = "thm:polynomial-residuals"
+
+[RES-019]
+label = "lem:erasure"
+
+[RES-020]
+label = "def:flat-point"
+
+[RES-021]
+label = "focus:fresh"
+
+[RES-022]
+label = "focus:reverse-probe"
+
+[RES-023]
+label = "focus:ground"
+
+[RES-024]
+label = "focus:amplification"
+
+[RES-025]
+label = "def:normal-form"
+
+[RES-026]
+label = "thm:normal-form"
+
+[RES-027]
+label = "focus:rerouting"
+
+[RES-028]
+label = "focus:marked-support"
+
+[RES-029]
+label = "def:normal-at-focus"
+
+[RES-030]
+label = "thm:transport"
+
+[RES-031]
+label = "focus:support"
+
+[RES-032]
+label = "focus:def-flow-order"
+
+[RES-033]
+label = "focus:replacement"
+
+[RES-034]
+label = "focus:padding"
+
+[RES-035]
+label = "thm:order"
+
+[RES-036]
+label = "focus:rectangle-probe"
+
+[RES-037]
+label = "focus:flow-chain"
+
+[RES-038]
+label = "focus:constant-factor"
+
+[RES-039]
+label = "focus:flow-special"
+
+[RES-040]
+label = "def:rank-focus"
+
+[RES-041]
+label = "thm:rank-focus"
+
+[RES-042]
+label = "focus:rank-two"
+
+[RES-043]
+label = "thm:scanner-closures"
+
+[RES-044]
+label = "def:rules"
+
+[RES-045]
+label = "auto:prop:words"
+
+[RES-046]
+label = "thm:automaton"
+
+[RES-047]
+label = "lem:truncation"
+
+[RES-048]
+label = "thm:bridge"
+
+[RES-049]
+label = "thm:spectral"
+
+[RES-050]
+label = "auto:prop:ground"
+
+[RES-051]
+label = "auto:lem:powers"
+
+[RES-052]
+label = "thm:rational"
+
+[RES-053]
+label = "thm:compare-one"
+
+[RES-054]
+label = "auto:prop:one-stack"
+
+[RES-055]
+label = "auto:lem:reset"
+
+[RES-056]
+label = "auto:thm:outside"
+
+[RES-057]
+label = "dec:ex-doubling"
+
+[RES-058]
+label = "def:problems"
+
+[RES-059]
+label = "dec:transfer"
+
+[RES-060]
+label = "dec:det-test"
+
+[RES-061]
+label = "dec:succinct"
+
+[RES-062]
+label = "thm:table"
+
+[RES-063]
+label = "dec:rem-order"
+
+[RES-064]
+label = "dec:compiler"
+
+[RES-065]
+label = "thm:posslp"
+
+[RES-066]
+label = "dec:pivots"
+
+[RES-067]
+label = "dec:sign-filter"
+
+[RES-068]
+label = "dec:one-weight"
+
+[RES-069]
+label = "lem:support"
+
+[RES-070]
+label = "thm:rank-complexity"
+
+[RES-071]
+label = "frag:lem-cells"
+
+[RES-072]
+label = "def:height-bound"
+
+[RES-073]
+label = "frag:ex-growth"
+
+[RES-074]
+label = "frag:prop-low-rank"
+
+[RES-075]
+label = "frag:prop-fixed-height"
+
+[RES-076]
+label = "frag:def-automaton"
+
+[RES-077]
+label = "frag:lem-pumping"
+
+[RES-078]
+label = "frag:lem-folding"
+
+[RES-079]
+label = "frag:prop-certificates"
+
+[RES-080]
+label = "frag:lem-marked"
+
+[RES-081]
+label = "frag:lem-codings"
+
+[RES-082]
+label = "thm:fragments"
+
+[RES-083]
+label = "frag:prop-contraction"
+
+[RES-084]
+label = "frag:prop-rounds"
+
+[RES-085]
+label = "frag:thm-limits"
+
+[RES-086]
+label = "def:test-number"
+
+[RES-087]
+label = "types:lem-coordinates"
+
+[RES-088]
+label = "types:lem-detect"
+
+[RES-089]
+label = "thm:infinite-bases"
+
+[RES-090]
+label = "types:prop-tensor"
+
+[RES-091]
+label = "thm:finite-presentations"
+
+[RES-092]
+label = "types:lem-balancing"
+
+[RES-093]
+label = "types:lem-verdict"
+
+[RES-094]
+label = "types:order-fset"
+
+[RES-095]
+label = "types:lem-pairwise"
+
+[RES-096]
+label = "types:thm-bases-fset"
+
+[RES-097]
+label = "types:prop-operations"
+
+[RES-098]
+label = "types:undecidable-equality"
+
+[RES-099]
+label = "auto:lem:value-at-one"
+
+[RES-100]
+label = "dec:nilpotent"
+
+[RES-101]
+label = "dec:reductions"
+
+[RES-102]
+label = "dec:rank-zero"
+
+[RES-103]
+label = "dec:rotation"
+
+[RES-104]
+label = "dec:micro"
+
+[RES-105]
+label = "dec:exist-one"
+
+[RES-106]
+label = "dec:gates"
+
+[RES-107]
+label = "dec:p-hard"
+
+[RES-108]
+label = "dec:posslp-hard"
+
+[RES-109]
+label = "dec:clocked"
+
+[RES-110]
+label = "dec:two-stack"
+
+[RES-111]
+label = "dec:zipper"
+
+[RES-112]
+label = "dec:rank-points"
+
+[RES-113]
+label = "frag:lem-walks"
+
+[RES-114]
+label = "frag:lem-forced"
+
+[RES-115]
+label = "frag:lem-paths"
+
+[RES-116]
+label = "frag:lem-right-factors"
+
+[RES-117]
+label = "frag:lem-stack-rounds"
+
+[RES-118]
+label = "types:lem-extension"

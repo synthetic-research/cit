@@ -1,0 +1,177 @@
+% Part D writes this file.
+% ===========================================================================
+\section{Computed checks}\label{app:checks}
+% ===========================================================================
+% The numbers below are those of the runs recorded in checks/README.md.
+
+The identities of this paper are proved by hand, and some of them also in
+Lean. As a check on the proofs, and on our reading of the definitions, we
+computed both sides of the main identities on examples and on random
+programmes, exactly, with rational coefficients, up to a fixed degree in
+$z$. Tables~\ref{tab:checks}, \ref{tab:labchecks}
+and~\ref{tab:countchecks} list the checks;
+every identity holds, and every control, an identity with a hypothesis
+removed, fails, as it should. The scripts use Python~3 and its standard
+library only. They are in the folder \texttt{tex/algebra/checks} of the
+repository \cite{TSRepo}, whose file \texttt{README.md} records the runs,
+and the record in the folder \texttt{tex/algebra/record} describes each
+check, its random programmes, its controls and its limits.
+
+In the checks C0 to C9 and L0 to L7, an \emph{algebra side} computes with
+the operators: products, $\D_B$, the projections, exponentials and
+logarithms of truncated series. An \emph{enumeration side} lists the
+interactions of a programme with trivial groups, sorts them into classes
+and counts their automorphisms; it never multiplies configurations,
+applies $\D_B$, or takes an exponential or a logarithm. The two sides share
+only the code for terms, unification and canonical forms, which C0 and L0
+test against brute force. The checks M1 to M4 and Z1 have code of their
+own. The checks cannot rule out a misreading of a definition that both
+sides share, and only Z1 handles groups, on ground lists. They are evidence
+on examples, not proofs.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Check & Result & What is computed, and the outcome \\
+\midrule
+C0 & the shared code &
+  the canonical form against its definition by brute force, on 400 lists
+  of up to $6$ expressions and all $13{,}418$ pairs of them, and on 300
+  longer lists; the unifier against a second algorithm, on 3000 lists of
+  equations: agreement \\
+C1 & Theorem~\ref{thm:correspondence} &
+  6 small executions against values computed by hand, among them the loop
+  $[\sy b^+(x), \sy b^-(x)]$, executed to $-\log(1 - z) \, \emptyconf$;
+  to $z^6$: agreement \\
+C2 & Example~\ref{ex:witness} &
+  one stage against two, in both orders, and the closed form, without and
+  with the clause $\frac13 z \, [\sy b^+, \sy b^-]$, to $z^{10}$; the five
+  executions by enumeration, to $z^8$: agreement \\
+C3 & Theorem~\ref{thm:correspondence} under completeness &
+  12 programmes chosen by hand and 750 random ones, 183 of them with a
+  class with a nontrivial group, to $z^6$: agreement \\
+C4 & Corollary~\ref{cor:staging} &
+  $(S_A)_B = S_{A \cup B}$ and $(S_A + T)_B = (S + T)_{A \cup B}$, for $T$
+  with no literal on $A$, on 294 random series each, over all pairs of
+  sets of three symbols, to $z^5$: agreement; control, $T$ with a literal
+  on $A$: fails in 15 of 37 \\
+C5 & Propositions~\ref{prop:order-two} and~\ref{prop:laws}, on $\Alg$ &
+  commutation of contraction operators, of $\D_B$ and the projection on
+  disjoint sets, locality, the identity of order two and the derivation
+  rule of fusion, each on 150 random elements: agreement \\
+C6 & Theorem~\ref{thm:flow} and Corollary~\ref{cor:recursion} &
+  the flow summed and projected against the execution, on 162 series, 130
+  with a nonzero fusion bracket, to $z^5$: agreement \\
+C7 & Theorems~\ref{thm:goi-det}, \ref{thm:goi-execution}
+  and~\ref{thm:goi-trefoil}, Corollary~\ref{cor:goi-det} &
+  two graphs: the determinant and the alternating paths, computed without
+  configurations; three graphs with loops at a shared vertex: two orders
+  of staging and all cuts at once; to $z^6$: agreement \\
+C8 & Corollary~\ref{cor:presentation} &
+  a clause listed under two indices against the clause listed once with
+  the sum of the weights, 62 cases, to $z^5$: agreement; control, each
+  class counted once: fails in 11 of 60 \\
+C9 & Lemma~\ref{lem:two-clauses} and Theorem~\ref{thm:complexity} &
+  the coefficient of $z^2 \, \emptyconf$ for two clauses on $\sy c$, by
+  both sides, by counting solvable permutations and by the closed forms:
+  200 ground cases, 120 matrices of $0$ and $1$ of size at most $6$, 40
+  graphs with two colours; count and closed form alone on 51 larger
+  graphs, and with three colours on the paths of one and two edges, the
+  triangle and $K_4$, $720$, $172{,}800$, $10{,}368{,}000$ and $0$:
+  agreement \\
+--- & the checks C0 to C8 &
+  twelve errors put into the code under completeness, one at a time, each
+  rerun on shortened checks: every error is noticed \\
+\bottomrule
+\end{tabularx}
+\caption{The checks under completeness, on weighted plain programmes. The
+degree is the largest power of $z$ compared.}
+\label{tab:checks}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Check & Result & What is computed, and the outcome \\
+\midrule
+L0 & the shared labelled code &
+  the labelled canonical form against brute force, on 550 lists and all
+  $30{,}160$ pairs of equal length, and 955 longer or changed lists;
+  complementarity and requirement against the second unification
+  algorithm, on 3000 pairs and 1000 tests: agreement \\
+L1 & Proposition~\ref{prop:expectation} &
+  $\E_{B,O}[K]$ against the sum over matchings by brute force, on 4000
+  configurations with labels in $O$ and 4000 with labels not all in $O$:
+  agreement \\
+L2 & Theorem~\ref{thm:classification}(1) and~(2) &
+  for labels in $O$, on 2000 random cases: agreement; control, labels
+  outside $O$: the module law fails in 172 of 2000 \\
+L3 & Corollary~\ref{cor:staging-monoid}(3) &
+  $\E_{B'} \E_B = \E_{B \cup B'}$ for labels in $O$, on 980 cases, 552
+  with contractions at both stages: agreement; control, labels outside
+  $O$: fails in 6 of 111 \\
+L4 & Theorem~\ref{thm:correspondence} &
+  9 labelled programmes chosen by hand and three sets of 300 random ones,
+  with $O = \ob(X)$, $O \supsetneq \ob(X)$ and any $O$, to $z^5$:
+  agreement \\
+L5 & Theorem~\ref{thm:weighted-staging} &
+  $\mu((X_A + Y)_B) = \mu((X + Y)_B) = (\mu(X)_A + \mu(Y))_B$ for
+  $A \subseteq B$ and $Y$ free of $A$, on 600 random pairs to $z^5$ and
+  150 to $z^6$: agreement \\
+L6 & Proposition~\ref{prop:uncolouring} &
+  freezing against $\D_B$, the projection and the expectation, on 2000
+  elements: agreement; control, values that violate (W1): fails \\
+L7 & controls of L5 &
+  the support of $X_A$ dropped, or a literal of $Y$ on $A$ complementary
+  to a label of $X$: the smallest failures found by search are examples
+  of Section~\ref{sec:composition}; fails in 9 and 51 of 150 random cases
+  \\
+T & Theorem~\ref{thm:classification}, Corollaries~\ref{cor:staging-monoid}(3)
+  and~\ref{cor:series-laws}(1) &
+  the exact conditions on random pools of labels not all in $O$, seeds
+  2001 to 2003: every identity holds, for instance 1259 of 1259 towers in
+  the covering regime; every witness of necessity fails, 221 of 221 and
+  355 of 355 \\
+\bottomrule
+\end{tabularx}
+\caption{The checks relative to obligations, on labelled programmes.}
+\label{tab:labchecks}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Check & Result & What is computed, and the outcome \\
+\midrule
+M1 & Example~\ref{ex:wire} &
+  the wire executed in $n = 1$, $2$ and $3$ stages: the coefficients of
+  $-\log(1 - n z)$, to $z^5$ \\
+M2 & Corollary~\ref{cor:free-links} &
+  every interaction accepted on $A \cup B$ is the union of exactly $2^k$
+  stagings, with $k$ its number of free links on $A \cap B$: 197 and 628
+  interactions \\
+M3 & Corollaries~\ref{cor:free-links} and~\ref{cor:multiplicities}(2) &
+  two and three stages against the prediction, 60 and 240 comparisons:
+  agreement \\
+M4 & Corollary~\ref{cor:multiplicities}(2) &
+  staging commutes, and the prediction holds, in 240 cases, half of them
+  with forced links on $\sy c$; controls, the factor on every link and
+  one stage: fail \\
+Z1 & Corollary~\ref{thm:cycle-index} and
+  Proposition~\ref{prop:ground-cycle-index} &
+  the cycle index of the execution against $\Log$, the pairing, the
+  projection and $\Exp$, on ground programmes with groups and kernels: 460
+  random cases, $8134$ classes, to degree $5$: agreement; controls,
+  without the factor $l$ and with $\exp$ and $\log$: fail in 104 and 88 \\
+\bottomrule
+\end{tabularx}
+\caption{The checks of multiplicities and of counts. In M1 to M4 the
+obligations are fixed in every stage; in Z1 the lists are ground.}
+\label{tab:countchecks}
+\end{table}

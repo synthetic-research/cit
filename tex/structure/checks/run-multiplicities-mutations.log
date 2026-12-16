@@ -1,0 +1,8 @@
+seed 5, 120 trials, degree <= 3
+comm_bad 0
+pred_bad 0
+m1_caught 1
+m2_caught 26
+defect 26
+cases 120
+exit 0 seconds 3

@@ -1,0 +1,369 @@
+# Permanent ids of the numbered environments of this paper, for the results
+# ledger (tex/ledger/README.md). `ledger.py build` appends an entry for each
+# new label. Change an entry's label when the label changes, and add
+# retired = "<why>" when the result is removed; never renumber or reuse an id.
+# Check records and notes are kept here by hand.
+prefix = "ALG"
+
+[ALG-001]
+label = "formula:cycle"
+
+[ALG-002]
+label = "def:configuration"
+
+[ALG-003]
+label = "def:labelled"
+
+[ALG-004]
+label = "def:matching"
+
+[ALG-005]
+label = "lem:descent"
+
+[ALG-006]
+label = "ex:each-not-both"
+
+[ALG-007]
+label = "lem:labels-values"
+
+[ALG-008]
+label = "def:algebra"
+
+[ALG-009]
+label = "prop:polynomial"
+
+[ALG-010]
+label = "def:series"
+
+[ALG-011]
+label = "def:requirement"
+
+[ALG-012]
+label = "prop:closure"
+
+[ALG-013]
+label = "def:contraction-system-linear"
+
+[ALG-014]
+label = "lem:contraction-pairs"
+
+[ALG-015]
+label = "def:contraction"
+
+[ALG-016]
+label = "ex:contractions"
+
+[ALG-017]
+label = "def:fusion"
+
+[ALG-018]
+label = "prop:fusion"
+
+[ALG-019]
+label = "prop:order-two"
+
+[ALG-020]
+label = "prop:laws"
+
+[ALG-021]
+label = "prop:matching"
+
+[ALG-022]
+label = "thm:contraction-correspondence"
+
+[ALG-023]
+label = "prop:contraction-stellar"
+
+[ALG-024]
+label = "prop:forget"
+
+[ALG-025]
+label = "ex:contraction-relational"
+
+[ALG-026]
+label = "prop:contraction-commutative"
+
+[ALG-027]
+label = "def:execution"
+
+[ALG-028]
+label = "prop:expectation"
+
+[ALG-029]
+label = "cor:closure-forgets"
+
+[ALG-030]
+label = "def:programme"
+
+[ALG-031]
+label = "def:interaction"
+
+[ALG-032]
+label = "lem:valuation"
+
+[ALG-033]
+label = "thm:correspondence"
+
+[ALG-034]
+label = "cor:presentation"
+
+[ALG-035]
+label = "rem:kernels"
+
+[ALG-036]
+label = "rem:flattening"
+
+[ALG-037]
+label = "rem:infinite"
+
+[ALG-038]
+label = "thm:flow"
+
+[ALG-039]
+label = "cor:recursion"
+
+[ALG-040]
+label = "ex:cycle"
+
+[ALG-041]
+label = "prop:flow-interactions"
+
+[ALG-042]
+label = "composition:twice"
+
+[ALG-043]
+label = "def:graph"
+
+[ALG-044]
+label = "lem:regimes-source"
+
+[ALG-045]
+label = "def:multiplicity"
+
+[ALG-046]
+label = "lem:selected"
+
+[ALG-047]
+label = "thm:multiplicities"
+
+[ALG-048]
+label = "cor:multiplicities"
+
+[ALG-049]
+label = "cor:staging-monoid"
+
+[ALG-050]
+label = "prop:matching-multiplicities"
+
+[ALG-051]
+label = "cor:free-links"
+
+[ALG-052]
+label = "ex:wire"
+
+[ALG-053]
+label = "thm:classification"
+
+[ALG-054]
+label = "thm:tower"
+
+[ALG-055]
+label = "cor:series-laws"
+
+[ALG-056]
+label = "cor:independent"
+
+[ALG-057]
+label = "cor:staging"
+
+[ALG-058]
+label = "prop:action"
+
+[ALG-059]
+label = "def:uncolouring"
+
+[ALG-060]
+label = "prop:uncolouring"
+
+[ALG-061]
+label = "cor:structural-closure"
+
+[ALG-062]
+label = "def:privacy"
+
+[ALG-063]
+label = "thm:weighted-staging"
+
+[ALG-064]
+label = "cor:filter"
+
+[ALG-065]
+label = "cor:privacy-sharp"
+
+[ALG-066]
+label = "ex:privacy"
+
+[ALG-067]
+label = "cor:at-one"
+
+[ALG-068]
+label = "cor:closure-staging"
+
+[ALG-069]
+label = "cor:staging-sets"
+
+[ALG-070]
+label = "ex:witness"
+
+[ALG-071]
+label = "prop:forced"
+
+[ALG-072]
+label = "lem:two-clauses"
+
+[ALG-073]
+label = "lem:colouring-lists"
+
+[ALG-074]
+label = "thm:complexity"
+
+[ALG-075]
+label = "cor:has-class"
+
+[ALG-076]
+label = "cor:has-class-undecidable"
+
+[ALG-077]
+label = "def:grounding"
+
+[ALG-078]
+label = "thm:grounding"
+
+[ALG-079]
+label = "prop:hidden"
+
+[ALG-080]
+label = "cor:grounding-counts"
+
+[ALG-081]
+label = "ex:ground-labels"
+
+[ALG-082]
+label = "ex:hidden"
+
+[ALG-083]
+label = "coefficients:finite-universe"
+
+[ALG-084]
+label = "coefficients:ex-same-hid"
+
+[ALG-085]
+label = "coefficients:rem-truncations"
+
+[ALG-086]
+label = "def:twisted"
+
+[ALG-087]
+label = "def:cycle-index"
+
+[ALG-088]
+label = "coefficients:keeps"
+
+[ALG-089]
+label = "def:twisted-expectation"
+
+[ALG-090]
+label = "lem:twisted-valuation"
+
+[ALG-091]
+label = "thm:cycle-index"
+
+[ALG-092]
+label = "coefficients:ground-cycle-index"
+
+[ALG-093]
+label = "prop:ground-cycle-index"
+
+[ALG-094]
+label = "ex:cycle-index"
+
+[ALG-095]
+label = "coefficients:after-stage"
+
+[ALG-096]
+label = "prop:goi-ground"
+
+[ALG-097]
+label = "thm:goi-wick"
+
+[ALG-098]
+label = "def:goi-edges"
+
+[ALG-099]
+label = "thm:goi-det"
+
+[ALG-100]
+label = "lem:goi-cycles-paths"
+
+[ALG-101]
+label = "ex:goi-loop"
+
+[ALG-102]
+label = "def:goi-seiller"
+
+[ALG-103]
+label = "def:goi-graded"
+
+[ALG-104]
+label = "def:goi-encoding"
+
+[ALG-105]
+label = "lem:goi-junctions"
+
+[ALG-106]
+label = "thm:goi-execution"
+
+[ALG-107]
+label = "cor:goi-merging"
+
+[ALG-108]
+label = "thm:goi-trefoil"
+
+[ALG-109]
+label = "cor:goi-adjunction"
+
+[ALG-110]
+label = "cor:goi-det"
+
+[ALG-111]
+label = "prop:goi-forced"
+
+[ALG-112]
+label = "lem:classical-trace"
+
+[ALG-113]
+label = "prop:classical-spectral"
+
+[ALG-114]
+label = "def:loop-graded"
+
+[ALG-115]
+label = "prop:loop-expansion"
+
+[ALG-116]
+label = "lem:rescaling"
+
+[ALG-117]
+label = "cor:loop-staging"
+
+[ALG-118]
+label = "cor:goi-loops"
+
+[ALG-119]
+label = "lem:zring"
+
+[ALG-120]
+label = "lem:goi-graded"
+
+[ALG-121]
+label = "lem:goi-inherited"

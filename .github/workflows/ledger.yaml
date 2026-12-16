@@ -1,0 +1,21 @@
+name: Results ledger
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the ledger script
+        run: python3 -I tex/ledger/test_ledger.py
+      - name: Check the ledger of every paper that has one
+        run: |
+          status=0
+          for keys in tex/*/ledger/keys.toml; do
+            [ -e "$keys" ] || continue
+            python3 -I tex/ledger/ledger.py check "${keys%/ledger/keys.toml}" || status=1
+          done
+          exit "$status"

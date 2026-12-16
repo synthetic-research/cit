@@ -1,0 +1,243 @@
+% Where the Sources' Statements Fail: a companion note to
+% A Theory of Compositional Interaction I: Structure.
+%
+% This preamble is a copy of Paper I's, with its own title, without the
+% machinery that links Lean names to the library, and with the macros of
+% the note added.
+%
+% Conventions of this source.
+% - It compiles with LuaLaTeX and BibTeX (fontspec, unicode-math, TeX Gyre
+%   Pagella and Pagella Math). The files are plain ASCII.
+% - After each theorem, proposition, lemma, corollary and fact, a comment
+%   gives its status, in the forms of Paper I:
+%     % status: Lean <declarations>, at main 8438f77d
+%     % status: by hand, proof in the note
+%     % status: partly Lean: <what>; by hand: <what>
+%   The Lean declarations are those of the library that Paper I cites.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+% Palatino for text and mathematics: TeX Gyre Pagella and Pagella Math, with
+% a little more leading for their larger letters. Lean names are set in
+% Latin Modern Mono.
+\setmainfont{texgyrepagella}[Extension=.otf, UprightFont=*-regular,
+  BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmathfont{texgyrepagella-math.otf}
+\setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular,
+  BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic,
+  Scale=MatchLowercase]
+\setmonofont{lmmono10}[Extension=.otf, UprightFont=*-regular,
+  Scale=MatchLowercase]
+\linespread{1.05}
+\usepackage{microtype}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+% Figures draw a clause instance as a row of boxes, one for each item, and a
+% link as an arc marked with its symbol.
+\usepackage{tikz}
+\usetikzlibrary{shapes.multipart,positioning,fit,arrows.meta,calc}
+\usepackage{tikz-cd}
+\tikzset{
+  ts star/.style={rectangle split, rectangle split horizontal,
+    rectangle split parts=#1, draw, rounded corners=1.5pt,
+    inner xsep=3.5pt, inner ysep=3pt, font=\small},
+  ts star/.default=1,
+  ts link/.style={semithick},
+  ts colour/.style={font=\footnotesize, inner sep=1.2pt},
+  ts block/.style={draw, densely dashed, rounded corners=5pt, inner sep=5pt},
+  ts arrow/.style={-{Stealth[length=2mm]}, semithick},
+  ts note/.style={font=\footnotesize, align=left, inner sep=1pt},
+  ts row/.style={font=\footnotesize, anchor=east},
+}
+% Citations as superscripts, kept before punctuation.
+\usepackage[super,nomove]{cite}
+% Let long addresses break after hyphens too.
+\PassOptionsToPackage{hyphens}{url}
+% Links work but are not boxed or coloured.
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+% cite.sty prints a citation with a note on the line, in brackets: set it
+% as a superscript too, so that [9, p. 17] reads as a superscript 9, p. 17,
+% with the space before it removed as for a citation without a note.
+\def\@cite#1#2{\begingroup\leavevmode
+  \@if@fillglue\lastskip\relax\unskip
+  \@tempcnta\spacefactor\/%
+  \@citess{#1\if@tempswa\@safe@activesfalse\citemid{#2}\fi}%
+  \spacefactor\@tempcnta
+  \endgroup\@restore@auxhandle}
+% The list of references is numbered 1., 2., ... to match.
+\renewcommand\@biblabel[1]{#1.}
+\makeatother
+
+% Table columns: paragraphs set ragged right, of the given width.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Long tables: captions as wide as the text, as in floating tables.
+\setlength{\LTcapwidth}{\textwidth}
+% Allow a little extra stretch before a line is left overfull.
+\setlength{\emergencystretch}{2em}
+
+% ---------------------------------------------------------------------------
+% Lean items
+% ---------------------------------------------------------------------------
+% The items F1-F50 and C1-C6 of the declaration list of Paper I, cited by
+% their numbers.
+\newcommand{\leanref}[1]{#1}
+
+\newcommand{\papertitle}{Where the Sources' Statements Fail}
+\hypersetup{pdftitle={\papertitle}, pdfauthor={Rin Arakaki}}
+
+% ---------------------------------------------------------------------------
+% Theorem-like environments
+% ---------------------------------------------------------------------------
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{law}[theorem]{Law}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------------------------------------------------------------------------
+% Notation
+% ---------------------------------------------------------------------------
+% Execution: <P>^gamma_A is the execution of P on A for the completion
+% gamma; \exb is the same with larger brackets, for an outer execution.
+\newcommand{\ex}[1]{\mathopen{\langle}#1\mathclose{\rangle}}
+\newcommand{\exb}[1]{\bigl\langle#1\bigr\rangle}
+\newcommand{\exB}[1]{\Bigl\langle#1\Bigr\rangle}
+% Concrete symbols, upright; the designated symbol nil.
+\newcommand{\sy}[1]{\mathrm{#1}}
+\newcommand{\nil}{\mathrm{nil}}
+\newcommand{\Sym}{\mathcal{S}}              % all symbols
+\newcommand{\Var}{\mathcal{V}}              % variables
+\newcommand{\dual}{\mathrel{\bowtie}}       % complementary
+\newcommand{\ndual}{\mathrel{\not\bowtie}}
+\newcommand{\hide}{\mathbin{\setminus}}     % hiding
+\newcommand{\eqd}{\doteq}                   % an equation
+\newcommand{\var}{\sim}                     % variants
+\newcommand{\opp}[1]{\overline{#1}}         % a literal with its sign changed
+\newcommand{\parr}{\mathbin{\rotatebox[origin=c]{180}{\(\&\)}}} % par
+\newcommand{\Req}{\operatorname{Req}}
+% Ground instances, most general items, and the hull and basis of a set of
+% obligations.
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\Hull}{\operatorname{Hull}}
+\newcommand{\Basis}{\operatorname{Basis}}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\occ}{\operatorname{occ}}
+\newcommand{\linked}{\operatorname{linked}}
+\newcommand{\lit}{\operatorname{lit}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\labels}{\operatorname{labels}}
+\newcommand{\ob}{\operatorname{ob}}
+\newcommand{\con}{\operatorname{con}}
+\newcommand{\Stub}{\operatorname{Stub}}
+\newcommand{\Gad}{\operatorname{Gad}}
+\newcommand{\Clauses}{\mathrm{Clauses}}
+% Completeness, the completion that requires every literal (the old
+% "closure"); the word "closure" is kept for Paper III's biorthogonal closure.
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\sm}{\mathrm{sm}}
+% Residuals, the groupoid of labelled clauses, interaction groupoids and
+% their classes, and the observations of a programme.
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Rc}{\symcal{R}}
+\newcommand{\Int}{\symcal{I}}
+\newcommand{\pz}{\pi_0}
+\newcommand{\Res}{\operatorname{Res}}
+% Expansion and collapse; the staged and direct plain executions.
+\newcommand{\Expand}{\operatorname{Expand}}
+\newcommand{\Collapse}{\operatorname{Collapse}}
+% Polynomials over groupoids: extensions, the polynomial of execution, its
+% shapes and leaves, the excess of a substitution, factorisations.
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Pol}{\mathbf{P}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\Lf}{\operatorname{Lf}}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\Fact}{\operatorname{Fact}}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\Dir}{\operatorname{Dir}}
+% Papers I and III, listed before the bibliography and cited as [I] and
+% [III] with the names of their results. Robust, since they may occur in
+% headings.
+\DeclareRobustCommand{\compI}{\hyperlink{companion:I}{[I]}}
+\DeclareRobustCommand{\compIII}{\hyperlink{companion:III}{[III]}}
+% Readings of executions and programmes.
+\newcommand{\eqs}{\simeq_{\mathrm{set}}}
+\newcommand{\eqc}{\simeq_{\#}}
+\newcommand{\neqs}{\nsime_{\mathrm{set}}}
+\newcommand{\neqc}{\nsime_{\#}}
+% Enriched objects with the same labelled clauses.
+\newcommand{\aps}{\approx_{\mathrm{set}}}
+\newcommand{\apc}{\approx_{\#}}
+\newcommand{\naps}{\not\approx_{\mathrm{set}}}
+\newcommand{\napc}{\not\approx_{\#}}
+% Contextual equivalence for the private symbols #1: one symbol for
+% equivalence, with the private symbols as a superscript.
+\newcommand{\cxs}[1]{\simeq^{#1}_{\mathrm{set}}}
+\newcommand{\cxc}[1]{\simeq^{#1}_{\#}}
+\newcommand{\ncxs}[1]{\nsime^{#1}_{\mathrm{set}}}
+\newcommand{\ncxc}[1]{\nsime^{#1}_{\#}}
+% A link drawn in words: two linked clauses joined by a dash marked with the
+% symbol of the link.
+\providecommand{\emptyconf}{[\,]}
+\providecommand{\zs}{\mathbf{0}}
+\newcommand{\lk}[1]{\mathrel{\overset{#1}{\text{---}}}}
+% Named conditions, in small capitals.
+\newcommand{\cond}[1]{\textsc{#1}}
+\newcommand{\rigpub}[2]{\text{\cond{rigid}}_{\mathrm{pub}}(#1, #2)}
+\newcommand{\rigex}{\text{\cond{rigid}}^{\mathrm{exact}}}
+% An inference rule: premises over conclusion, with an optional name.
+\newcommand{\infrule}[3][]{%
+  \dfrac{\;#2\;}{\;#3\;}\if\relax\detokenize{#1}\relax\else
+  \;\;\text{\small\cond{#1}}\fi}
+% The house display: centred, with its rows aligned at the & marks. The
+% name is historical; displays used to be set flush left.
+\newenvironment{leftdisplay}
+  {\par\vspace{0.6\abovedisplayskip}\noindent
+   \begin{minipage}{\linewidth}\centering\(\displaystyle
+   \begin{aligned}[t]}
+  {\end{aligned}\)\end{minipage}\par\vspace{0.6\belowdisplayskip}%
+   \noindent\ignorespacesafterend}
+% A row label in derivations and witnesses.
+\newcommand{\rowlabel}[1]{\text{\cond{#1}}}
+
+% ---------------------------------------------------------------------------
+% The sources' notation, for quotations and for the sources' statements
+% ---------------------------------------------------------------------------
+\newcommand{\Ex}{\operatorname{Ex}}
+\newcommand{\Excl}{\operatorname{Ex}^{\mathrm{cp}}}
+\newcommand{\Exsm}{\operatorname{Ex}^{\mathrm{sm}}}
+\newcommand{\Exlab}{\operatorname{Ex}^{\mathrm{lab}}}
+\newcommand{\Exh}{\widehat{\operatorname{Ex}}}
+\newcommand{\Hide}{\operatorname{hide}}
+\newcommand{\act}{{\Downarrow}}
+\newcommand{\lb}{[\![}
+\newcommand{\rb}{]\!]}
+\newcommand{\op}{\operatorname{op}}
+
+\title{\papertitle\\[1ex]
+  \large A companion note to \emph{A Theory of Compositional Interaction},
+  \emph{I: Structure} and \emph{III: Logic}}
+\author{Rin Arakaki}
+\date{Draft of 15 December 2026}

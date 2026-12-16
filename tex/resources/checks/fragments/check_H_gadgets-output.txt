@@ -1,0 +1,4 @@
+3000 concrete matchings, no discrepancies: [(('internal failure', False), 21), (('linear boundary', False), 82), (('linear boundary', True), 1593), (('nonlinear boundary', False), 150), (('nonlinear boundary', True), 1154)]
+Both explicit controls passed.
+Nonlinear programme: enumerated 6 rooted gadget variants; all boundaries linear.
+Internal self-cycle correctly rejected by bounded-component test.

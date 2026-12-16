@@ -1,0 +1,5 @@
+160 circuits; 88720 quotient states; 43592 edges; 943 rules; 73 true outputs; PASS
+shared AND DAG m=2: 3 expansion steps, 4 cycle steps
+shared AND DAG m=5: 31 expansion steps, 32 cycle steps
+shared AND DAG m=10: 1023 expansion steps, 1024 cycle steps
+shared AND DAG m=15: 32767 expansion steps, 32768 cycle steps

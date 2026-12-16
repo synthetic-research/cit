@@ -1,0 +1,317 @@
+% Part F writes this file.
+\subsection{Proofs for Section~\ref{sec:sources}}\label{app:proofs-sources}
+
+As in Section~\ref{sec:maximality}, both stages of a staging by parts are
+under structural maximality on one set of symbols $A$, with $P$ executed
+first and $Q$ the rest, and $\delta_\kappa$, $\theta_\kappa$ and
+$r_\kappa$ are the representative, the principal unifier and the plain
+residual of a class $\kappa$ of $P_A$.
+
+\paragraph{Proof of Fact~\ref{fact:maximality}.}
+Identify $\delta$ with the part of an extension that the removal leaves.
+Suppose that $\delta'$ is connected, admissible on $A$, and extends
+$\delta$ strictly, so that it has an instance or a link that $\delta$ has
+not. If a link of $\delta'$ that is not a link of $\delta$ joins two
+instances of $\delta$, call it $L$. Otherwise $\delta'$ has an instance $v$
+that is not an instance of $\delta$. As $\delta$, like every interaction,
+has an instance, and $\delta'$ is connected, a path of links of $\delta'$
+joins an instance of $\delta$ to $v$; the links of $\delta$ join instances
+of $\delta$, so the first link on that path that is not a link of $\delta$
+meets an instance of $\delta$; call it $L$. In both cases $L$ meets an
+occurrence $o$ of an instance of $\delta$, and $o$ is unlinked in $\delta$,
+since a link of $\delta$ at $o$ would be a second link of $\delta'$ at $o$,
+and distinct links are disjoint. As $\delta'$ is admissible on $A$, the
+literal at $o$ has its symbol in $A$ and is complementary to the
+expression of $P$ at the other end of $L$. So it is required on $A$
+relative to $\ob(P)$, and $\delta$ is not complete.
+
+Conversely, suppose that $\delta$ is not complete: an unlinked occurrence
+$o$ of $\delta$ holds a literal with its symbol in $A$ that is
+complementary to a literal of $P$, at a position $q$ of a clause $C$ of
+$P$. Add to $\delta$ a new instance $w$ of $C$ and the link between $o$ and
+the occurrence $(w, q)$. The result is an interaction over $P$, since $o$
+was unlinked and $(w, q)$ is new; it is admissible on $A$, since its new
+link joins complementary literals with a symbol in $A$; it is connected,
+since $\delta$ is and $w$ is linked to it; and it extends $\delta$
+strictly. \qed
+
+Both directions need connectedness. Without it on the extensions, adding
+an instance with no link would extend every interaction strictly: in
+$[\sy c^+] + [\sy c^-]$ on $\{\sy c\}$, the complete interaction
+$[\sy c^+] \lk{\sy c} [\sy c^-]$ is extended strictly by an instance of
+$[\sy c^+]$ with no link. Without it on $\delta$, the converse fails: in
+$[\sy a^+] + [\sy c^+] + [\sy c^-]$ on $\{\sy a, \sy c\}$, one instance of
+$[\sy a^+]$ and one of $[\sy c^+]$, with no link, are not complete, since
+$\sy c^+$ has a partner, and no connected interaction extends them, since
+$\sy a^+$ has none.
+% status: by hand: the two examples, proof in the paper
+
+\paragraph{Proof of Corollary~\ref{cor:inclusions}.}
+Expansion, under \cond{keeps partners} and \cond{finds partners}, gives
+$\Res(\St) \subseteq \Res(\Dir)$, and collapse, under \cond{separated},
+gives $\Res(\Dir) \subseteq \Res(\St)$ \cite[\S4]{MaximalitySupplement}.
+\qed
+
+\paragraph{Proof of Proposition~\ref{prop:rig-finite}.}
+(1) By Fact~\ref{fact:covers}, every interaction in $\Int_A(P)$ is a tree,
+and the rigidity lemma (Lemma~\ref{lem:rigidity}) applies to each
+$\delta_\kappa$: an automorphism of an admissible tree over a plain
+programme is the identity. (2) If $r_\kappa$ is the clause of an instance
+of an accepted interaction $\varepsilon$ over $Q + r(P_A)$, then
+$\Expand(\varepsilon)$ is accepted, by plain expansion
+\cite[\S4]{MaximalitySupplement}, hence a tree by Fact~\ref{fact:covers};
+the copy of $\delta_\kappa$ in it is a connected part of a tree, hence a
+tree, and the rigidity lemma applies. \qed
+
+\paragraph{Proof of Corollary~\ref{cor:ground}.}
+Let $P$ have no variables, and assume \cond{separated} and \cond{in
+pieces}. The plan is to derive \cond{keeps partners} and \cond{finds
+partners}, and then to apply Corollaries~\ref{cor:surjection}
+and~\ref{cor:finite}.
+
+\emph{Step 1 (\cond{keeps partners}).} The expressions of $P$ have no
+variables, so a substitution fixes them: $e_o[\theta_\kappa] = e_o$ for
+every class $\kappa$ and every occurrence $o$ of $\delta_\kappa$. So
+\cond{keeps partners} holds.
+
+\emph{Step 2 (\cond{finds partners}).} Let $m$ be a literal of $Q$ with its
+symbol in $A$ that has a partner in $P$ and none in $Q$, let $\ell$ be a
+partner of $m$ in $P$, and let $C$ be the clause of $P$ that holds $\ell$.
+Complementary literals have the same symbol, so $\ell$ is on $A$, and by
+\cond{separated} it has no partner in $P$, since it has one in $Q$. So its
+occurrence is unlinked in every admissible interaction over $P$, whose
+links join complementary expressions of $P$. By \cond{in pieces}, $C$ is
+the clause of an instance of an accepted interaction over $P$, hence of an
+instance of some representative $\delta_\kappa$, where the occurrence of
+$\ell$ is unlinked. Its value $\ell[\theta_\kappa] = \ell$ is then a
+literal of $r(P_A)$, complementary to $m$. So \cond{finds partners} holds.
+
+\emph{Step 3 (sets and counts).} Corollary~\ref{cor:surjection}(1) gives
+$\Res(\Dir) = \Res(\St)$, and Corollary~\ref{cor:finite} gives
+$\#(\Dir) = \#(\St)$ when $P_A$ or $(Q + P)_A$ has finitely many classes.
+
+\emph{Step 4 (the triple).} The staging that executes $Q + R$ first, with
+$P$ as the rest, and the staging that executes $P + Q$ first, with $R$ as
+the rest, have first parts without variables, and both have the direct
+execution $r((P + Q + R)_A)$, up to the order of the sum, which changes no
+count. By Steps~1 to~3 for each of them, both staged executions have the
+counts of $r((P + Q + R)_A)$. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:classification}.}
+The first claim is Corollary~\ref{cor:surjection}(1), read
+contrapositively.
+
+(1) If \cond{separated} fails at a literal $\ell$ of $P$ on $A$, then
+$\ell$ has a partner in $P$ and one in $Q$, by
+Definition~\ref{def:conditions}.
+
+(2) Let \cond{finds partners} fail at a literal $m$ of $Q$ on $A$: $m$ has
+a partner in $P$, none in $Q$ and none in $r(P_A)$. Let $\ell$ be a
+partner of $m$ in $P$, at a position of a clause $C$; then $\ell$ is on
+$A$. If $\ell$ has a partner in $P$, it is required on $A$ relative to the
+expressions of $P$, so every accepted interaction over $P$ links its
+occurrence at every instance of $C$; and $\ell$ has partners in $P$ and in
+$Q$, so \cond{separated} fails at $\ell$: consumption. Otherwise the
+occurrence of $\ell$ is unlinked in every admissible interaction over $P$.
+Either $C$ is the clause of no instance of an accepted interaction over
+$P$: drop-out; or it is the clause of an instance of some
+accepted interaction, hence of an instance of some representative
+$\delta_\kappa$, where the occurrence of $\ell$ is unlinked. Then
+$\ell[\theta_\kappa]$ is a literal of $r(P_A)$, and since $m$ has no
+partner there, $\ell[\theta_\kappa] \ndual m$: instantiation. So the
+three cases are exhaustive, in the order stated.
+
+(3) If \cond{keeps partners} fails, some class $\kappa$ and some unlinked
+occurrence $o$ of $\delta_\kappa$, holding a literal $\ell = e_o$ on $A$,
+have $\ell$ complementary to a literal of $Q$ and $\ell[\theta_\kappa]$
+complementary to none, by Definition~\ref{def:conditions}.
+
+For the counts, Corollary~\ref{cor:surjection}(3) shows that \cond{rigid}
+fails, which is the failure displayed. The automorphism of $\delta_\kappa$
+that moves an unlinked occurrence is not the identity, so the admissible
+interaction $\delta_\kappa$ is not a tree, by the rigidity lemma
+(Lemma~\ref{lem:rigidity}), and $P_A$ has infinitely many classes, by
+Fact~\ref{fact:covers}. Let $\varepsilon$ be an accepted interaction over
+$Q + r(P_A)$ with an instance of $r_\kappa$. By plain expansion
+\cite[\S4]{MaximalitySupplement}, which uses \cond{keeps partners} and
+\cond{finds partners}, $\Expand(\varepsilon)$ is an accepted interaction
+over $Q + P$. It contains a copy of $\delta_\kappa$ with its links, so it
+is not a tree either, and $(Q + P)_A$ has infinitely many classes, by
+Fact~\ref{fact:covers}. \qed
+
+\paragraph{Explicit forms.}
+We prove here the claims of Section~\ref{sec:explicit-forms} about
+Girard's explicit forms transplanted to our calculus. In this paragraph
+every programme is plain, and we write the completion of every execution.
+Fix a fresh constant $\sy k$, which occurs in none of the programmes below
+and is used only as a term. The \emph{catch-alls} on a set of symbols $A$
+are the plain programme
+\begin{leftdisplay}
+\mathrm{CA}_A := \bigl( [f^s(x), \sy k] \bigr)_{f \in A \setminus
+  \{\sy k\},\ s \in \{+, -\}}.
+\end{leftdisplay}
+Since $f^s(x)$ is complementary to every literal $f^{\bar s}(t)$, every
+literal whose symbol lies in $A$ and is not $\sy k$ has a partner in
+$\mathrm{CA}_A$. The \emph{projection} $\mathrm{pr}$ keeps, of the plain
+residuals $r(Z_A)$ of an execution, the clauses that do not contain
+$\sy k$, one for each class whose plain residual does not contain $\sy k$.
+The \emph{explicit form} on $A$ of a plain programme $X$ in which $\sy k$
+does not occur is the plain programme
+\begin{leftdisplay}
+\mathrm{ef}_A(X) := \mathrm{pr}\, r\bigl((X + \mathrm{CA}_A)^{\sm}_A\bigr),
+\end{leftdisplay}
+indexed by the classes that it keeps.
+
+Let $X$ be a plain programme in which $\sy k$ does not occur, and $Z$ a
+plain programme of clauses $[e, \sy k]$, each with a literal $e$ in which
+$\sy k$ does not occur, such as $\mathrm{CA}_A$. An admissible solvable
+interaction over $X + Z$ has an instance of a clause of $Z$ exactly when
+its plain residual contains $\sy k$. If it has one, the term $\sy k$ of
+that instance is unlinked, since admissible links join literals, and its
+value is $\sy k$. If it has none, its equations do not
+contain $\sy k$, and neither do the values of their principal unifier
+$\theta$: otherwise, replacing $\sy k$ by a fresh variable in the values of
+$\theta$ would give another unifier, since the equations do not contain
+$\sy k$, and it would not factor through $\theta$, since a substitution
+leaves $\sy k$ in place. Its plain residual then does not contain $\sy k$,
+since the expressions of $X$ do not. In particular, $\sy k$ occurs in no
+execution of a plain programme in which it does not occur.
+
+\begin{proposition}[Explicit forms]\label{prop:explicit-forms}
+Let $P$, $Q$ and $X$ be plain programmes in which $\sy k$ does not occur,
+and $A$ and $B$ sets of symbols.
+\begin{enumerate}
+\item \emph{Complete part.} The explicit form of $X$ on $A$ is indexed by
+  the classes of $X^{\cp}_A$, with their plain residuals:
+  $\#(\mathrm{ef}_A(X)) = \#(r(X^{\cp}_A))$. On all symbols, an admissible
+  solvable interaction is complete exactly when its plain residual has no
+  literal, so the classes of $X^{\cp}_{\Sym}$ are the classes of
+  $X^{\sm}_{\Sym}$ whose plain residual has no literal.
+\item \emph{Staging by symbols.} With explicit forms at each stage,
+  \begin{leftdisplay}
+    \Res\bigl(\mathrm{ef}_B(\mathrm{ef}_A(P))\bigr)
+    = \Res\bigl(\mathrm{ef}_{A \cup B}(P)\bigr),
+  \end{leftdisplay}
+  and the counts agree under the condition of Theorem~\ref{thm:closure}(3)
+  for staging by symbols.
+\item \emph{Staging by parts.} If no literal of $P$ has partners both in
+  $P$ and in $Q$, that is, under \cond{separated} on all symbols, then
+  \begin{leftdisplay}
+    \Res\bigl(\mathrm{ef}_{\Sym}(Q + r(P^{\sm}_{\Sym}))\bigr)
+    = \Res\bigl(\mathrm{ef}_{\Sym}(Q + P)\bigr).
+  \end{leftdisplay}
+\item \emph{Stubs.} Let $\Lambda$ be a set of literals and $g \in B$, let
+  neither $\sy k$ nor $g$ occur in $X$ or in $\Lambda$, and let
+  $\mathrm{CA}_\Lambda := ([e, \sy k])_{e \in \Lambda}$. The classes of
+  $(X + \mathrm{CA}_\Lambda)^{\sm}_B$ that $\mathrm{pr}$ keeps and the
+  classes of $(X + \Stub(\Lambda))^{\sm}_B$ are the same, with the same
+  plain residuals: the classes of the interactions over $X$, connected,
+  admissible on $B$ and solvable, that link every occurrence of a literal
+  whose symbol lies in $B$ and that has a partner in $X$ or in $\Lambda$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper; item (2) rests on Theorem
+% thm:closure and item (3) on plain expansion and collapse, which Lean
+% proves
+
+\begin{proof}
+(1) Every literal of $X + \mathrm{CA}_A$ whose symbol lies in $A$ has a
+partner there, so on $A$ structural maximality requires exactly the
+literals that completeness requires. By the remark above, the classes whose
+plain residual does not contain $\sy k$ are those with no instance of a
+catch-all: the classes of the interactions over $X$ that are connected,
+admissible on $A$ and solvable, and that link every occurrence of a literal
+whose symbol lies in $A$. An isomorphism of interactions over a plain
+programme keeps the index of each instance, so these are the classes of
+$X^{\cp}_A$, with the same plain residuals. On all symbols, completeness
+requires every literal, and a substitution keeps the sign and the symbol of
+a literal and never turns a term into one; so an admissible solvable
+interaction links every literal exactly when its plain residual has no
+literal. Every interaction accepted under completeness is accepted under
+structural maximality, since $\ob(X^{\cp})$ contains $\ob(X)$
+(Definition~\ref{def:completion}), and the last claim follows.
+
+(2) By~(1), $\mathrm{ef}_A(P)$ has, up to reindexing and variants, the
+clauses of $r(P^{\cp}_A)$, in which $\sy k$ does not occur, and two plain
+programmes related so have the same executions, up to variants of the
+plain residuals (Lemma~\ref{lem:A2} and Definition~\ref{def:equivalence}).
+Applying~(1) to $X := r(P^{\cp}_A)$ on $B$, and to $X := P$ on $A \cup B$,
+the two sides have the counts of $r((r(P^{\cp}_A))^{\cp}_B)$ and of
+$r(P^{\cp}_{A \cup B})$, which Theorem~\ref{thm:closure}(1) compares on
+sets, and Theorem~\ref{thm:closure}(3) on counts under its condition.
+
+(3) The constant $\sy k$ does not occur in $r(P^{\sm}_{\Sym})$, so by~(1)
+the two sides have the counts of $r((Q + r(P^{\sm}_{\Sym}))^{\cp}_{\Sym})$
+and of $r((Q + P)^{\cp}_{\Sym})$. Let $\varepsilon$ be an interaction over
+$Q + r(P^{\sm}_{\Sym})$ accepted on $\Sym$ under completeness. By plain
+expansion \cite[\S4]{MaximalitySupplement}, whose first part needs no
+condition, $\Expand(\varepsilon)$ is an admissible solvable interaction
+over $Q + P$ whose plain residual is a variant of that of $\varepsilon$,
+and so has no literal; it is connected, since $\varepsilon$ and the copies
+that it inserts are; by the second claim of~(1), it is accepted under
+completeness. Conversely, let $\delta$ be an interaction over $Q + P$
+accepted on $\Sym$ under completeness, hence under structural maximality.
+By plain collapse \cite[\S4]{MaximalitySupplement}, which uses
+\cond{separated}, $\delta$ has a collapse $\Collapse(\delta)$, an
+interaction over $Q + r(P^{\sm}_{\Sym})$ accepted on $\Sym$ under
+structural maximality, with a plain residual that is a variant of that of
+$\delta$, and so has no literal; by the second claim of~(1), it is accepted
+under completeness. So the two executions under completeness have the same
+plain residuals, up to variants.
+
+(4) The literals of $\mathrm{CA}_\Lambda$ are the elements of $\Lambda$,
+and $\sy k$ occurs only in its clauses. As in~(1), the classes that
+$\mathrm{pr}$ keeps are those of the interactions over $X$, connected,
+admissible on $B$ and solvable, that link every occurrence of a literal
+whose symbol lies in $B$ and that has a partner in
+$X + \mathrm{CA}_\Lambda$, that is, in $X$ or in $\Lambda$. On the other
+side, let $Y$ be the programme $X$ with the obligations
+$\labels(X) \cup \Lambda$, the expressions of $X$ together with $\Lambda$.
+Theorem~\ref{thm:stubs}, applied to $Y$ with $S := \Lambda$, $W := \zs$ and
+the same $B$, says that the plain programme $X + \Stub(\Lambda)$, which is
+$Y$ with its obligations cut down to its labels and the stubs of $\Lambda$
+added, has on $B$ the same accepted interactions, isomorphisms and
+residuals as $Y$: the interactions over $X$, accepted on $B$ relative to
+$\ob(Y)$. A term is complementary to nothing, so completeness relative to
+$\ob(Y)$ is the condition above. So these are the classes of
+$(X + \Stub(\Lambda))^{\sm}_B$, with their plain residuals.
+\end{proof}
+
+So stubs are catch-alls restricted to the literals of $\Lambda$, with the
+projection replaced by structural maximality, which keeps every stub out of
+every class. On counts, staging by parts can still differ:
+Example~\ref{ex:symmetry} satisfies \cond{separated}, and none of its plain
+residuals has a literal, so by~(1) the two sides of~(3) have the classes
+and plain residuals of its staged and direct executions, which differ on
+counts.
+
+\paragraph{A drop-out under Girard's restrictions.}
+Under structural maximality, let
+\begin{leftdisplay}
+P := [\sy c^+(x), \sy d^+(x), \sy e^+(x)] + [\sy c^-(\sy a)] +
+  [\sy d^-(\sy b)] + [\sy e^-(y), \sy n(y)],
+\end{leftdisplay}
+where $\sy n(y)$ is a term. Executing $\{\sy c, \sy d\}$ first and then
+$\{\sy e\}$ on the plain residuals leaves $[\sy e^-(y), \sy n(y)]$, while
+executing $\{\sy c, \sy d, \sy e\}$ at once gives no class. In the first
+stage, $\sy c^+(x)$ and $\sy d^+(x)$ are required, and linking both needs
+$x \mapsto \sy a$ and $x \mapsto \sy b$, while $[\sy c^-(\sy a)]$ and
+$[\sy d^-(\sy b)]$ have their only partners in the first clause; so the
+one class is the lone instance of $[\sy e^-(y), \sy n(y)]$, whose literal
+has no partner in what the first stage hands on. At once, $\sy e^-(y)$ is
+required too, and its only partner lies in the first clause, which no
+class contains. The programme meets Girard's restrictions
+\cite[pp.~5--6]{Girard2024Wo}: no two of its expressions have a common
+instance once renamed apart, the expressions of each clause have the same
+variables, and its admissible solvable interactions are trees, finitely
+many up to isomorphism, each with an unlinked occurrence. Staging adds the
+plain residual $[\sy e^-(y), \sy n(y)]$, which has a literal, so Girard's
+normal forms, which keep only the uncoloured residual stars
+\cite[p.~8]{Girard2017TS1}, discard it.
+% status: by hand, proof in the paper
+% Quoted: the restrictions (Wo pp. 5-6: stars of pairwise disjoint rays
+% with the same variables, constellations of pairwise disjoint rays,
+% diagrams that are trees, finitely many correct diagrams, non-empty
+% residuals) and the normal form as the uncoloured residual stars (TS I
+% p. 8). By hand: the executions and the census of the restrictions, with
+% disjointness read over the whole programme.

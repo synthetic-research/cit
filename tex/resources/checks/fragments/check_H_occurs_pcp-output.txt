@@ -1,0 +1,2 @@
+[(('closed prefix growth', False), 5724), (('closed prefix growth', True), 279), (('relay cycle', False), 6003), (('tree finite', False), 279), (('tree finite', True), 23733)]
+total 36018

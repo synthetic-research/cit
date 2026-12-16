@@ -1,0 +1,1 @@
+{'terminal path': 6030, 'max round': 21, 'open path': 6030, 'cycle': 6030}

@@ -1,0 +1,2 @@
+patterns 150 pair classifications {'free': 550, 'fixed': 804, 'no': 21146} primes 112 distinct-prime overlaps 1155 K 33 forest samples 2028
+exceptional intersection and common-base shortening controls passed
