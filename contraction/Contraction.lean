@@ -44,3 +44,5 @@ import Contraction.QuantitativeZeta
 import Contraction.QuantitativeZeta.Focus
 import Contraction.QuantitativeZeta.ScannerTransport
 import Contraction.QuantitativeZeta.ScannerObservation
+import Contraction.Logic.Prog.Rules
+import Contraction.Logic.Prog.Category
