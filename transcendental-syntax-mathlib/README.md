@@ -37,6 +37,7 @@ TranscendentalSyntaxMathlib/
   ContractionSystems/         contraction systems and their multiplicities
   ExecutionRules/             the rules of execution and the category of programmes
   Types/                      polars, scalars, types, intervals, tensor, duals, currying, par
+  Connections/                modules that relate two of the theories above: Prog carries types
   Lists/                      the list model of the folders above; it may import the core
     ConfigurationAlgebra/     the configuration algebra: matching, expectation, staging, the unifier
     Families/                 families, their interactions, the exponential formula, weighted staging
@@ -57,7 +58,8 @@ lists and CI checks. An edge may lead to a folder of the core, with what that fo
 there. So the folders outside `Lists/` do not depend on the list model: of the core, only
 `ExecutionRules/` imports anything, its module of signs, which imports nothing. The graph also
 lists `Connections/`, for modules that relate two of the theories above and import exactly those
-two; it has no module yet. Inside `Lists/`, `Families/` reaches `Execution/Weighted/` (an edge the
+two; its modules make `Prog`, over any model of the rules, with a focus on its scalars, an
+instance of the types of `Types/`. Inside `Lists/`, `Families/` reaches `Execution/Weighted/` (an edge the
 owner decided on 2026-12-16), so that the theory of families can be stated on the core's
 interactions and their isomorphisms on the instances.
 
