@@ -9,7 +9,7 @@ import Mathlib.Data.Set.Lattice.Image
 # Tensors of closed predicates and of types
 
 Paper III (Logic) at 964c2c6a: Proposition 3.6 (tensor and par of closed predicates, LOG-019),
-items 1–3 for the tensor; Definition 4.9 (tensors, LOG-036) for the compatible and the interval
+items 1–3 for the tensor and item 4; Definition 4.9 (tensors, LOG-036) for the compatible and the interval
 tensor and their units, and the unit of the par on `I`; Proposition 4.10 (the compatible tensor,
 LOG-037), items 1 and 3 and, from item 4, the action of the tensor on maps; Theorem 4.11 (interval
 formulas, LOG-038), item 1 for the tensor and its unit, and from item 3 the action on maps, the
@@ -31,12 +31,15 @@ braiding for `Focus.image_tensor_braiding`.
   `evalRight_tensorHom`; the laws `sumOfPoints_assoc`, `sumOfPoints_rightUnitor`,
   `sumOfPoints_braiding` and `sumOfPoints_tensorHom`.
 * `pointSums E F`, the predicate `E + F` of the sums; `Focus.tensor q U V := cl(U + V)`.
+* `sumOfTests x y` and `testSums X Y`, sums of tests into the unit object; the par
+  `Focus.par q U V := pol(pol(U) + pol(V))`, and `Focus.testTensor`, `Focus.testPar` on tests.
 * Proposition 3.6: (1) stability, `Focus.polar_pointSums_closure_left`,
   `Focus.polar_pointSums_closure_right`; (2) `Focus.image_tensor_associator`,
   `Focus.image_tensor_braiding` and the unit law `Focus.image_tensor_rightUnitor`, up to the
   structure isomorphisms of `C`, which `Focus.image_closure_of_iso` carries closures along;
   (3) `Focus.tensor_closure_iUnion_left`, `Focus.tensor_closure_iUnion_right`,
-  `Focus.tensor_mono`.
+  `Focus.tensor_mono`, for the tensor; (4) `Focus.polar_tensor` and `Focus.polar_par`, for
+  `K = I`. That the par preserves meets is not formalised.
 * Definition 4.9: `CompatibleType.tensor A B := (R ⊗ S, U + V, C(A, B*))`, its tests
   `CompatibleType.tensorTests A B` written with partial evaluations, so that no dual object is
   needed; `CompatibleType.tensorUnit q := (I, {ζ}, q)`; `CompatibleType.intervalTensor A B :=
@@ -309,6 +312,55 @@ theorem image_tensor_rightUnitor {U : Set (𝟙_ C ⟶ R)} (hU : q.IsClosed U) :
     image_closure_of_iso _ (ρ_ R), hsums, hU]
 
 end Focus
+
+/-! ### Proposition 3.6(4): the par of closed predicates, for `K = I` -/
+
+section Par
+
+variable {R S : C}
+
+/-- The sum `x + y` of a test `x` of `R` and a test `y` of `S`, a test of `R ⊗ S`, when the tests
+are morphisms into the unit object (Section 3.3). -/
+def sumOfTests (x : R ⟶ 𝟙_ C) (y : S ⟶ 𝟙_ C) : R ⊗ S ⟶ 𝟙_ C :=
+  (x ⊗ₘ y) ≫ (λ_ (𝟙_ C)).hom
+
+/-- The predicate `X + Y` on the tests of `R ⊗ S`: the sums `x + y` with `X(x)` and `Y(y)`. -/
+def testSums (X : Set (R ⟶ 𝟙_ C)) (Y : Set (S ⟶ 𝟙_ C)) : Set (R ⊗ S ⟶ 𝟙_ C) :=
+  image2 sumOfTests X Y
+
+namespace Focus
+
+variable (q : Focus (𝟙_ C) (𝟙_ C))
+
+/-- The par `U ⅋ V := pol(pol(U) + pol(V))` of predicates on points (Section 3.3): the points
+that pass every sum of a test of `pol(U)` and one of `pol(V)`. -/
+def par (U : Set (𝟙_ C ⟶ R)) (V : Set (𝟙_ C ⟶ S)) : Set (𝟙_ C ⟶ R ⊗ S) :=
+  q.testPolar (testSums (q.polar U) (q.polar V))
+
+/-- The tensor `X ⊗ Y := cl(X + Y)` of predicates on tests, the tensor on the points of the dual
+interfaces. -/
+def testTensor (X : Set (R ⟶ 𝟙_ C)) (Y : Set (S ⟶ 𝟙_ C)) : Set (R ⊗ S ⟶ 𝟙_ C) :=
+  q.testClosure (testSums X Y)
+
+/-- The par `X ⅋ Y := pol(pol(X) + pol(Y))` of predicates on tests, the par on the points of the
+dual interfaces. -/
+def testPar (X : Set (R ⟶ 𝟙_ C)) (Y : Set (S ⟶ 𝟙_ C)) : Set (R ⊗ S ⟶ 𝟙_ C) :=
+  q.polar (pointSums (q.testPolar X) (q.testPolar Y))
+
+/-- **Proposition 3.6(4)** (Paper III at 964c2c6a, LOG-019): `pol(U ⊗ V) = pol(U) ⅋ pol(V)` for
+closed `U` and `V`. -/
+theorem polar_tensor {U : Set (𝟙_ C ⟶ R)} {V : Set (𝟙_ C ⟶ S)} (hU : q.IsClosed U)
+    (hV : q.IsClosed V) : q.polar (q.tensor U V) = q.testPar (q.polar U) (q.polar V) := by
+  rw [tensor, polar_closure, testPar, ← closure_eq_testPolar, ← closure_eq_testPolar, hU, hV]
+
+/-- **Proposition 3.6(4)**: `pol(U ⅋ V) = pol(U) ⊗ pol(V)`. -/
+theorem polar_par (U : Set (𝟙_ C ⟶ R)) (V : Set (𝟙_ C ⟶ S)) :
+    q.polar (q.par U V) = q.testTensor (q.polar U) (q.polar V) :=
+  rfl
+
+end Focus
+
+end Par
 
 /-! ## Definition 4.9: tensors of types -/
 
