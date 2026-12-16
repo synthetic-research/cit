@@ -8,7 +8,7 @@ The move changes file paths and import lines only. Declaration names, namespaces
 - the declaration comparison also compares the defining values of definitions and instances (Section 7);
 - the namespaces stay apart until the two types of interactions are one (Section 3).
 
-The small code moves of Section 6 are #684, open, with the comparison of Section 7: the declarations of both libraries agree before and after. The package's rename is #685, open, stacked on #684, and its declarations agree too.
+The small code moves of Section 6 are #684, open, with the comparison of Section 7: the declarations of both libraries agree before and after. The package's rename is #685, open, stacked on #684, and its declarations agree too. The core's relocation is #686, open, stacked on #685: the declarations agree, and the check of Section 7 enforces the core's graph.
 
 The full table of 315 modules is in [`placement-table.md`](placement-table.md).
 
@@ -350,6 +350,8 @@ The graph check lands in the same pull request as each relocation. A rule is nev
    - the paths in the docs;
    - the four ledgers, rebuilt;
    - Paper I's Lean links, regenerated with their pin moved.
+
+   Open as #686, stacked on #685: the 8551 declarations agree. It departs from this step in one point, which it records: Paper I's Lean links stay pinned at 8438f77d, since no section of Paper I calls `\lean`, the table's only user, so the table changes nothing in the PDF.
 6. **The second package's relocation**, in the same way.
 7. **Later, each reviewed on its own:** step 4, the restructuring of the mathematics, then step 5, the names and namespaces (Section 9).
 
@@ -366,10 +368,10 @@ The relocation pull requests update all of these. The lines are from the invento
   - `docs/reconstruction.md`, Section 7 among others, which the check cites;
   - `docs/results-map.md` (32 lines);
   - `docs/scope-audit.md` (11 lines);
-  - `docs/theory-map.md` and `docs/vocabulary.md` (a few lines each);
+  - `docs/theory-map.md` and `docs/vocabulary.md` (a few lines each). Both are on #682, not on main. The map's six mentions of moved modules change when #682 takes in the merged relocations. The vocabulary is an inventory dated 2026-12-16 and keeps its paths;
   - the second package's README.
 - **Ledgers.** `ledger.py` reads both libraries. With the papers on main, CI checks the ledgers against the moved modules, so each relocation rebuilds them.
-- **Paper I's `lean-links.tex`.** Its links are pinned at 8438f77d and stay valid until regenerated. It is regenerated with the pin moved.
+- **Paper I's `lean-links.tex`.** Its links are pinned at 8438f77d and stay valid until regenerated. It is regenerated with the pin moved. #686 leaves it pinned instead (Section 10): no section of Paper I calls `\lean`.
 - **Unchanged:**
   - pinned records (Paper IV's `record/lean-declarations.md` at 603d9447, Paper III's `record/mechanisation.md` at 8438f77d);
   - the paper sections, which cite declaration names only;
