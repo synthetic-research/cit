@@ -1,6 +1,6 @@
 import Mathlib.Algebra.Group.Indicator
 import Contraction.Exponential
-import Contraction.Series
+import Contraction.Algebra.PowerSeries
 
 /-!
 # Staging adds multiplicities: the operator form
