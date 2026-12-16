@@ -1,7 +1,11 @@
 import TranscendentalSyntax.Terms.Size
 
 /-!
-# Protected forks: local obstruction and pruning (CR1.C)
+# Protected forks: local obstruction and pruning
+
+Paper IV (Resources) at e2082f50, the proof of Lemma 3.6, *Pruning*
+(RES-016): a protected fork is never an explicit pair of a flow of rank at
+most 2.
 
 The size bound M is a bound on the explicit pattern, not on its
 substitution instances. All sizes include both pair and leaf nodes.

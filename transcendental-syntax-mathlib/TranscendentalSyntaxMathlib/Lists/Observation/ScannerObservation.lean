@@ -16,7 +16,7 @@ open scoped BigOperators ENNReal NNReal
 universe v w
 variable {Symbol : Type v} {M : Type w}
 
-/-! ## CR3.Z: canonical weighted public presentation and rank -/
+/-! ## The scanner at F_fin, F_GoI and F_1 (Theorem 4.25, RES-043) -/
 section ScannerCanonical
 open ResourceInteraction ResourceScanner ResourceScanner.Split
 variable {K : Type}
@@ -115,7 +115,7 @@ theorem scanner_hidden_presentation_rank_lower_bound {J : Type} [Fintype J]
 end ScannerCanonical
 
 
-/-! ## CR3.AA: exact index comparison with the two original operands -/
+/-! ## The weighted operands `f_D` and `g_D` (Proposition 3.5, RES-015) give the point `u_D` of Theorem 4.25 (RES-043) -/
 section ScannerOperands
 open ResourceInteraction ResourceScanner ResourceScanner.Split
 

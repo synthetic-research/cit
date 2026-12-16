@@ -11,9 +11,11 @@ subsumers, including sharing between endpoints of a packed pair.
 On a finite family with one representative per mutual-instantiation
 class, the resulting triangular sums determine cancellative weights.
 
-This is the finite-coefficient part of CR3.B. It makes no claim about
-cancellation at infinity, effective choice of fresh constants, or
-arbitrary-test adequacy.
+Paper IV (Resources) at e2082f50: Lemma 4.3(1), *New symbols* (RES-021),
+and, with the mask of Definition 4.7 (RES-025), Theorem 4.8(1) and (2)
+(RES-026) as one equivalence (`indexed_normal_iff`). It makes no claim
+about the effective choice of new symbols, or about all tests (for those,
+`contextual_normal_adequacy`, Lemma 4.9, RES-027).
 -/
 namespace Contraction
 namespace QuantitativeZeta

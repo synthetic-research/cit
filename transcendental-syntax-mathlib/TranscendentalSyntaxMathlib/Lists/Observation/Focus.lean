@@ -17,11 +17,13 @@ open scoped BigOperators ENNReal NNReal
 universe v w
 variable {Symbol : Type v} {M : Type w}
 
-/-! ## CR3.H: actual scalar observations and finite focus
+/-! ## Scalar observations at F_fin, F_GoI, and F_1 below one
 
-The source empty-clause contribution is additive, even for an
-arbitrary clause context. We first classify the finite-offset
-finiteness observation; other scalar regimes are separate gates.
+Paper IV (Resources) at e2082f50, Theorem 4.12, *Transport* (RES-030),
+against clause contexts: at F_fin, at F_GoI, and at F_1 for offsets below
+one. The complete classification at F_1 is the next section. The source
+empty-clause contribution is additive, even for an arbitrary clause
+context.
 -/
 
 section Focus
@@ -695,7 +697,7 @@ theorem unit_focus_all_iff [Fintype I] [Fintype J]
 end Focus
 
 
-/-! ## CR3.L: intrinsic finite-presentation rank
+/-! ## Least rank of a finite flat point (Theorem 4.23(1)–(2), RES-041; Theorem 4.8(4), RES-026)
 
 Rank uses the maximum of a variant-invariant resource measure.
 The nonzero canonical representatives are necessary in every
@@ -895,7 +897,7 @@ theorem supportRank_attained
 end IntrinsicRank
 
 
-/-! ## CR3.M: observational rank in every focus regime -/
+/-! ## Rank at a focus in every regime (Definition 4.22, RES-040; Theorem 4.23, RES-041) -/
 
 inductive ScalarFocus
   | finite
@@ -1085,7 +1087,7 @@ theorem focusRank_attained
 end FocusRank
 
 
-/-! ## CR3.N: identify the saturated support with CR2 maxima -/
+/-! ## In the regimes with the Booleans, the rank is that of the maximal flows (Theorem 4.23(2), RES-041; Proposition 4.5(3), RES-023) -/
 
 section PositiveBasis
 universe u
@@ -1151,8 +1153,9 @@ theorem aggregate_inflate_zero (P : I → Term Symbol) (w : I → ℝ≥0∞)
   by_contra hn
   exact hs ((mem_positiveRepresentatives P w s).mpr ⟨i,hn,(Finset.mem_filter.mp hi).2⟩)
 
-/-- Exact identification: the nonzero inflated normal support is
-the CR2 maximal basis of the positive representative family. -/
+/-- Exact identification: the nonzero inflated normal support is the set
+of maximal flows of the positive representative family, the canonical
+basis of Proposition 4.5(3) (RES-023). -/
 theorem inflated_normalSupport_maximal (P : I → Term Symbol) (w : I → ℝ≥0∞)
     (s : Term Symbol) :
     s ∈ normalSupport P (supportInflate ∘ w) ↔
@@ -1230,8 +1233,9 @@ theorem supportRank_positive_representatives (measure : Term Symbol → Nat)
     exact Finset.le_sup (f := measure)
       ((inflated_normalSupport_maximal P w s).mpr ((mem_maxima _ s).mp hs))
 
-/-- The saturated rank is precisely CR2's maximal positive-basis
-rank on the original patterns, for every variant-invariant measure. -/
+/-- The saturated rank is precisely the least rank of Proposition 4.5(3)
+(RES-023), the largest rank of a maximal flow of the original patterns,
+for every variant-invariant measure. -/
 theorem supportRank_positive_basis (fresh : FreshSupply Symbol)
     (measure : Term Symbol → Nat)
     (hinv : ∀ s t, Variant s t → measure s = measure t)

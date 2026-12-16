@@ -3,10 +3,11 @@ import TranscendentalSyntax.Terms.Unification.PrincipalRenaming
 import Lean.Elab.Tactic.Omega
 
 /-!
-# The combinatorial resource inequality for tree overlays (CR1)
+# The composition bound for tree overlays
 
-Research verification module. This uses the existing binary term syntax.
-An overlay is a structural operation. The later section connects it to
+Paper IV (Resources) at e2082f50, Lemma 2.5, *Overlay* (RES-006), and
+Theorem 3.1, *Composition bound* (RES-011), on the existing binary term
+syntax. An overlay is a structural operation. The later section connects it to
 the existing principal-unifier predicate on fresh linear middle terms.
 Transfer to outer flow endpoints is separate. Counts are variable
 *occurrence* counts.
@@ -105,11 +106,13 @@ theorem overlay_bounds {a b c : Term Symbol} (h : Overlay a b c) :
   | symbol _ => exact bounds_symbol
   | pair _ _ ih₁ ih₂ => exact bounds_pair ih₁ ih₂
 
-/-- CR1's piecewise upper bound. -/
+/-- The bound of Theorem 3.1(1) (RES-011): `0` when `m` or `n` is `0`, and
+`max(m, n, m + n - 2)` otherwise. -/
 def resourceBound (m n : Nat) : Nat :=
   if m = 0 ∨ n = 0 then 0 else max (max m n) (m + n - 2)
 
-/-- The CR1 combinatorial upper bound (the unifier bridge is not asserted). -/
+/-- **Theorem 3.1(1)** (RES-011), the bound, for overlays (the unifier
+bridge is not asserted). -/
 theorem holes_le_bound {a b c : Term Symbol} (h : Overlay a b c) :
     holes c ≤ resourceBound (holes a) (holes b) := by
   have hh := overlay_bounds h
