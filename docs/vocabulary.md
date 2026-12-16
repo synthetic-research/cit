@@ -25,11 +25,8 @@ Otherwise it is described where it is used. A device used inside one proof is no
   - plain words, not the jargon of older sources;
   - lists, not sets, at the foundations;
   - every word on the owner's list of unclear words (2026-12-13) is either replaced or kept with a plain gloss for its first use (Section 5);
-  - the recorded decisions:
-    - execution, written X_A;
-    - compatible types;
-    - contraction for one pair inside a configuration, and fusion for joining two configurations;
-    - the notation +, ×, ⊗⁺ and ⊗⁻.
+  - the owner's decisions on record: hiding is renamed (2026-12-12), and the specification the owner approved writes execution X_A; the notation +, ×, ⊗⁺ and ⊗⁻ (2026-12-13).
+- **Not decided by the owner** (corrected 2026-12-16). "Configuration", "contraction" for a pair inside one configuration, "fusion" for joining two, and "compatible type" are current usage, not decisions. The owner's rule of 2026-12-11, that new names win when they collide with older ones, does not choose them, and "compatible type" was recorded only as a candidate.
 - **The map's:**
   - one word, one sense, across the four papers and Lean;
   - two names for one object are unified; one name for different objects is split;
@@ -102,7 +99,7 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | side by side | **product**, **configuration algebra**, **the empty configuration**; **connected**, always with its object named | | |
 | two positions with complementary sorts | **pair**; a **cross pair** has one end in each factor | "admissible pair" | |
 | a set of pairs, no two sharing a position | **linking**; its pairs are **links**; **complete linking**, **solvable linking** | "matching"; "pairing" in Wick's sense and in I's introduction | III's linking of a formula is a complete linking. Lean `IsLinking`; `IsCompleteLinking` for main's `IsClosed` and `IsClosedOn`. |
-| joining pairs, K/M and C/N | **contraction** (decided), **the contraction of K along M**, **averaged contraction** | K/M called "residual" (II Def 2.3 and four other places); "averaged value"; "global contraction" and "pair contraction", described | Lean main `Matching.residual` becomes `contract`. |
+| joining pairs, K/M and C/N | **contraction** (current usage), **the contraction of K along M**, **averaged contraction** | K/M called "residual" (II Def 2.3 and four other places); "averaged value"; "global contraction" and "pair contraction", described | Lean main `Matching.residual` becomes `contract`. |
 | the data and laws of contraction | **contraction system**, structural or linear | | Circuit algebras, Feynman categories and wheeled PROPs are named once [recalled]. |
 | the category of contractions of F3 | **the contraction category** Ctr(𝕋) (P) | | Named only if the F3 theorem enters a paper. |
 | the axioms | (C1) **sorts kept**, (C2) **naturality**, (C3) **locality**, (C4) **staging**, (U) **unitarity**, (R) **realisation** | "products realised" and "realisation by fusion", two names for one condition, become **realisation by fusion** | Lean `RealisedByFusion`. |
@@ -111,7 +108,7 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | combining two systems | **disjoint product** ⊠, **pointwise product** × | | Subordinate. The species names (Cauchy, Hadamard) are given once. |
 | systems whose sorts carry signs but no symbols (F5) | described: **a system without symbols**; **𝔉 with symbols in α**, 𝔉[α] (P) | "frame", "symbol extension" | Lean `WithSymbols`. |
 | two-position configurations acting as an identity (F5) | **identity series** (P) | "symmetric unit series"; "D8 unit" becomes "identity configuration" | The **wire** is the identity series with symbols on its ends (2.3). "Hub" is a proof device. |
-| contraction of a product along one cross pair | **fusion** (decided) | | A subordinate instance of contraction. |
+| contraction of a product along one cross pair | **fusion** (current usage) | | A subordinate instance of contraction. |
 | D_B | **contraction operator** | | Lean `contraction` becomes `contractionOperator`. |
 | {F, G}_B, II Def 3.5 (ALG-017) | **fusion bracket** | | ½{F, G}_B is exactly the carré du champ of D_B (Section 9), which is named once. |
 | selections | **selection**, **multiplicity**, **support** \|m\|, **marks**, **parameter vector**, **edge weight** | free and forced pairs and links become **optional** and **forced**; "forced support" becomes **the executed symbols** | Always "edge weight", never "weight" alone. |
@@ -149,7 +146,7 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | admissible on A | dropped: say "an interaction on A", as Paper III does | | |
 | connected, solvable | kept | | |
 | correct | dropped, except when quoting Eng and Seiller once | | |
-| execution X_A | **execution** (decided), at every level | Lean `hide` and `hiding` (about 80 names); `Composition/Hiding/` becomes `Composition/Execution/`; `EnrichedExecution` becomes `Execution` | |
+| execution X_A | **execution** (Section 1), at every level | Lean `hide` and `hiding` (about 80 names); `Composition/Hiding/` becomes `Composition/Execution/`; `EnrichedExecution` becomes `Execution` | |
 | the staging law | **staging**: Paper III's (X2), which is Paper I's "(3) Contextual staging" | "contextual" | Paper I's "(L1) Staging" is its case without a context (Section 9). |
 | stage, staged | kept, with the gloss (question 3) | Lean `Staging.Contraction`, which is Paper I's collapse, becomes `Staging.Collapse` | |
 | independent parts (X3) | described, as a corollary | | #678's class field `execute_union` is derivable and can go. |
@@ -203,7 +200,7 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | indistinguishability | **observational equivalence**, qualified by the reading and the contexts | "contextual equivalence", I Def 4.30 (STR-073); Lean `FocusEquivalent` | Lean `ObservationallyEquivalent`. The syntactic congruence is named once. |
 | keeping part of an outcome | **reading**: on sets, on counts, on weights, by a pole, by erasure; **observation** = reading after outcome; **measurement**; **augmentation** | I Def 6.2 (STR-102) "Observations" becomes "Readings"; II's "Observation" environment becomes "Finding"; I Lemma 4.12 (STR-055) "The stellar reading" becomes **the stellar translation** | |
 | readings that commute with execution | **weighted cardinality** μ, **cycle index**, **character**, **ground weight**; **valuation** and **the valuation law** | | "Valuation" in F6's wide sense: any V the observation factors through. |
-| (R, U, X) with U ⊥ X | **compatible type** (decided); **map** of types | "slack" | Hyland and Schalk's "slack", "double glueing" and Wille's "preconcept" [recalled] are named once. |
+| (R, U, X) with U ⊥ X | **compatible type** (current usage); **map** of types | "slack" | Hyland and Schalk's "slack", "double glueing" and Wille's "preconcept" [recalled] are named once. |
 | both sides closed | **interval type** ⟨U, U′⟩; **guarantees**, **allows**; **lower and upper endpoints** | "ends" of an interval | |
 | each side forced by the other | **tight type** | | "Formal concept" is named once, at the Lean identity. |
 | swapping points and tests | **dual** | | |
@@ -298,7 +295,7 @@ Each word keeps one sense. The table says which, and what the other senses becom
 | bridge | retired as a word of the theory; it stays a role label of the map | IV Thm 5.5: "Walks bound words" |
 | principal | principal unifier | IV's principal product: **composite**; the principal closed predicate: **the closure of u**; Paper I's principal residual: **residual** |
 | collapse | Paper I's collapse | III Thm 5.9: **the degeneration theorem**; Lean `Staging.Contraction`: `Staging.Collapse` |
-| contraction | the decided sense: joining pairs | IV Prop 7.13: "Bounded components"; Lean's collapse functions: collapse; Lean `contraction A`: `contractionOperator`. The contraction rule of logic is a fixed phrase |
+| contraction | the current sense: joining pairs | IV Prop 7.13: "Bounded components"; Lean's collapse functions: collapse; Lean `contraction A`: `contractionOperator`. The contraction rule of logic is a fixed phrase |
 | lift | the standard sense: a lift along a functor, or along a covering | IV Section 8's lift series: **region series** |
 | rigid | Paper I Def 6.7 (STR-107) and Paper II | III Thm 7.21: "rigid" dropped |
 | probe | a context chosen to read one coefficient | III's maps R → R_w: "tests into the wire's interface" |
@@ -348,7 +345,7 @@ The owner's list of unclear words, with the decision and the gloss for the first
 - **pair, pairing.** "A pair is two positions of one configuration whose sorts are complementary: two places that contraction may join." "Pairing" is replaced by **complete linking**.
 - **configuration.** Kept. "A configuration is what contraction works on. It is a finite list of expressions, whose places are called positions, taken up to renaming its variables and renumbering its positions. In a general contraction system it is any object with a finite set of positions, each carrying a sort."
 - **closure.** Kept, in the Galois sense only. "The closure of a predicate U on the points of R is satisfied by the points that pass every test that all the points of U pass. U is closed when its closure is U itself, that is, when tests alone decide which points satisfy U."
-- **tight, slack.** **Tight type** is kept: "A type is tight when neither list can grow: its points are all the points that pass its tests, and its tests are all the tests that its points pass." "Slack" is replaced by **compatible type** (decided): "a list of guaranteed points and a list of tests to be passed, every guaranteed point passing every listed test".
+- **tight, slack.** **Tight type** is kept: "A type is tight when neither list can grow: its points are all the points that pass its tests, and its tests are all the tests that its points pass." "Slack" is replaced by **compatible type** (current usage, not an owner decision): "a list of guaranteed points and a list of tests to be passed, every guaranteed point passing every listed test".
 - **points.** Kept. "A point of an interface R is a programme on R that only gives out: every literal lies on R, with the sign R gives it. A test of R is a programme on R with the opposite signs." For readers of category theory: the points are the maps I → R.
 - **stage.** Kept (question 3). "Staging is executing in stages: first on A, then, after adding programmes with no literal on A, on B. The staging law says that this gives what executing everything on A ∪ B at once gives. A stage is one of these successive executions."
 - **grade.** Replaced by **degree** and **series in z**. "A series in z gives each configuration a whole number, its degree, recorded as the power of z it multiplies; degrees add when configurations multiply. Setting z = 1 forgets the degrees and gives the series at 1."
