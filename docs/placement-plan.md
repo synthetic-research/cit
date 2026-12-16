@@ -8,7 +8,7 @@ The move changes file paths and import lines only. Declaration names, namespaces
 - the declaration comparison also compares the defining values of definitions and instances (Section 7);
 - the namespaces stay apart until the two types of interactions are one (Section 3).
 
-The small code moves of Section 6 are #684, open, with the comparison of Section 7: the declarations of both libraries agree before and after. The package's rename is #685, open, stacked on #684, and its declarations agree too. The core's relocation is #686, open, stacked on #685: the declarations agree, and the check of Section 7 enforces the core's graph.
+The small code moves of Section 6 are #684, open, with the comparison of Section 7: the declarations of both libraries agree before and after. The package's rename is #685, open, stacked on #684, and its declarations agree too. The core's relocation is #686, open, stacked on #685: the declarations agree, and the check of Section 7 enforces the core's graph. The second package's relocation is #687, open, stacked on #686: the declarations agree, and the check enforces the package's graph too.
 
 The full table of 315 modules is in [`placement-table.md`](placement-table.md).
 
@@ -352,7 +352,7 @@ The graph check lands in the same pull request as each relocation. A rule is nev
    - Paper I's Lean links, regenerated with their pin moved.
 
    Open as #686, stacked on #685: the 8551 declarations agree. It departs from this step in one point, which it records: Paper I's Lean links stay pinned at 8438f77d, since no section of Paper I calls `\lean`, the table's only user, so the table changes nothing in the PDF.
-6. **The second package's relocation**, in the same way.
+6. **The second package's relocation**, in the same way. Open as #687, stacked on #686: the 8551 declarations agree, also from main to #687 across the four pull requests. Paper I's Lean links stay pinned, as in #686.
 7. **Later, each reviewed on its own:** step 4, the restructuring of the mathematics, then step 5, the names and namespaces (Section 9).
 
 Each relocation is one pull request. It is built and checked in full before review, and nothing else changes in it.
