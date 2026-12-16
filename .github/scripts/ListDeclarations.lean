@@ -24,12 +24,21 @@ versions agree when their statements and defining values agree up to the irrelev
 - A private name loses its module part, which changes with the module's path. It is marked
   `private` instead. So does a private name that a value spells out with `Name.mkStr` and
   `Name.mkNum`, as the parser of a local notation spells its own name.
-- Macro scopes are erased.
+- Where a type or a value uses a private declaration, its name is followed by a hash of its
+  content. Two modules may each have a private declaration of one name, so a declaration that
+  moves from one to the other and keeps its text may use another one.
+- Macro scopes are erased. A bound variable is shown with its name and its depth, the number of
+  binders around it, so two binders whose names agree once macro scopes are erased stay apart.
 - A generated definition is named by its content where a type or a value uses it: a hash of its
   own type and value, shown in the same way. These are the matchers (`match_1`) and the
   definitions with a name part starting with `_`, such as the functionals of recursive
   definitions. Lean shares a matcher between the declarations of one module that need the same
   one, so a declaration that moves may use a matcher of another name with the same content.
+- The content of a declaration is its universe parameters, type and value, and for an inductive
+  type its constructors with their types. A use of a declaration whose content is being computed
+  shows `⟨cycle k⟩`, where `k` counts the declarations opened since. A hash that met such a
+  use of a declaration other than its own is computed again wherever it is needed, so that it
+  does not depend on the order in which the declarations are listed.
 
 **Declarations that Lean generates are left out of the list:**
 - recursors, and the constructions derived from an inductive type (`casesOn`, `recOn`,
@@ -54,7 +63,8 @@ and, for the package `transcendental-syntax-mathlib/` (library `Contraction`), f
     lake env lean --run ../.github/scripts/ListDeclarations.lean --library TranscendentalSyntaxMathlib \
       --output contraction.tsv
 
-Each line of the output is a name, a field and its value, separated by tabs, sorted.
+Each declaration is a record of lines, each a name, a field and its value, separated by tabs.
+A record starts with its `kind` line; its other lines follow, sorted, and the records are sorted.
 `compare_declarations.py` compares the lists of two versions.
 -/
 
@@ -132,14 +142,23 @@ def isGenerated (env : Environment) (c : Name) (ci : ConstantInfo) : Bool :=
   (ci matches .defnInfo _ || ci matches .opaqueInfo _) &&
     (isMatcherCore env c || (userName c).isInternal)
 
-/-- The content hashes of the generated definitions met so far. -/
-abbrev Hashes := IO.Ref (Std.HashMap Name String)
+/-- The content hashes computed so far that may be used again, and the declarations whose
+content is being computed that the current computation has met (`⟨cycle k⟩`). -/
+structure Hashes where
+  done : IO.Ref (Std.HashMap Name String)
+  met : IO.Ref (List Name)
+
+/-- A local of the context as text: its name, without macro scopes, and its depth. -/
+def showLocal (x : Expr) : MetaM String := do
+  let d ← x.fvarId!.getDecl
+  return s!"{d.userName.eraseMacroScopes}@{d.index}"
 
 mutual
 
-/-- An expression as text, with each proof replaced by `proofMark` and each generated definition
-by its content. Binder names and binder kinds, universe levels, literals and projections are
-kept. `open_` holds the generated definitions whose content is being computed. -/
+/-- An expression as text, with each proof replaced by `proofMark`, each generated definition by
+its content, and each private declaration by its name and its content. Binder names, depths and
+kinds, universe levels, literals and projections are kept. `open_` holds the declarations whose
+content is being computed, the last opened first. -/
 partial def showExpr (hashes : Hashes) (open_ : List Name) (e : Expr) : MetaM String := do
   match e with
   | .sort u => return s!"Sort({u})"
@@ -155,7 +174,7 @@ partial def showExpr (hashes : Hashes) (open_ : List Name) (e : Expr) : MetaM St
   let go := showExpr hashes open_
   match e with
   | .bvar i => return s!"#{i}"
-  | .fvar f => return s!"{(← f.getDecl).userName.eraseMacroScopes}"
+  | .fvar _ => showLocal e
   | .mvar m => return s!"?{m.name}"
   | .const n us =>
     let levels := if us.isEmpty then "" else s!".{us}"
@@ -163,41 +182,63 @@ partial def showExpr (hashes : Hashes) (open_ : List Name) (e : Expr) : MetaM St
     if let some ci := env.find? n then
       if isGenerated env n ci then
         return s!"⟨generated {← contentHash hashes open_ n ci}⟩{levels}"
-    return s!"`{showName n}{levels}"
+    return s!"`{← showConst hashes open_ n}{levels}"
   | .app f a => return s!"({← go f} {← go a})"
   | .lam n t b bi =>
     let ts ← go t
     withLocalDecl n bi t fun x => do
-      return s!"(λ{binderMark bi}{n.eraseMacroScopes}:{ts}. {← go (b.instantiate1 x)})"
+      return s!"(λ{binderMark bi}{← showLocal x}:{ts}. {← go (b.instantiate1 x)})"
   | .forallE n t b bi =>
     let ts ← go t
     withLocalDecl n bi t fun x => do
-      return s!"(∀{binderMark bi}{n.eraseMacroScopes}:{ts}. {← go (b.instantiate1 x)})"
+      return s!"(∀{binderMark bi}{← showLocal x}:{ts}. {← go (b.instantiate1 x)})"
   | .letE n t v b nd =>
     let ts ← go t
     let vs ← go v
     withLetDecl n t v fun x => do
-      return s!"(let{if nd then "!" else ""} {n.eraseMacroScopes}:{ts} := {vs}; " ++
+      return s!"(let{if nd then "!" else ""} {← showLocal x}:{ts} := {vs}; " ++
         s!"{← go (b.instantiate1 x)})"
-  | .proj s i b => return s!"({← go b}).{showName s}#{i}"
+  | .proj s i b => return s!"({← go b}).{← showConst hashes open_ s}#{i}"
   | _ => return toString e
 
-/-- The content of a generated definition: a hash of its universe parameters, type and value,
-shown by `showExpr`. A definition that refers to one whose content is being computed shows
-`⟨cycle⟩` for it. -/
+/-- A declaration that a type or a value uses, other than a generated definition: its name, and
+for a private declaration a hash of its content. -/
+partial def showConst (hashes : Hashes) (open_ : List Name) (n : Name) : MetaM String := do
+  if isPrivateName n then
+    if let some ci := (← getEnv).find? n then
+      return s!"{showName n}⟨{← contentHash hashes open_ n ci}⟩"
+  return showName n
+
+/-- A hash of the content of a declaration: its universe parameters, type and value, and for an
+inductive type its constructors with their types, shown by `showExpr` with no local in context.
+A use of a declaration whose content is being computed shows `⟨cycle k⟩`, with `k` its place in
+`open_`. A hash that met such a use of another declaration is not kept, since it depends on
+where the computation started. -/
 partial def contentHash (hashes : Hashes) (open_ : List Name) (n : Name) (ci : ConstantInfo) :
     MetaM String := do
-  if let some h := (← hashes.get).get? n then
+  if let some h := (← hashes.done.get).get? n then
     return h
-  if open_.contains n then
-    return "⟨cycle⟩"
+  if let some k := open_.idxOf? n then
+    hashes.met.modify (n :: ·)
+    return s!"⟨cycle {k}⟩"
+  let outer ← hashes.met.get
+  hashes.met.set []
   let inner := showExpr hashes (n :: open_)
-  let value ← match ci.value? (allowOpaque := true) with
-    | some v => inner v
-    | none => pure ""
-  let text := s!"{ci.levelParams}\n{← inner ci.type}\n{value}"
+  let text ← withLCtx {} {} do
+    let value ← match ci.value? (allowOpaque := true) with
+      | some v => inner v
+      | none => pure ""
+    let mut ctors := #[]
+    if let .inductInfo i := ci then
+      for c in i.ctors do
+        if let some cc := (← getEnv).find? c then
+          ctors := ctors.push s!"{showName c} : {← inner cc.type}"
+    return s!"{ci.levelParams}\n{← inner ci.type}\n{value}\n{ctors}"
   let h := toString (hash text)
-  hashes.modify (·.insert n h)
+  let met := (← hashes.met.get).filter (· != n)
+  hashes.met.set (outer ++ met)
+  if met.isEmpty then
+    hashes.done.modify (·.insert n h)
   return h
 
 end
@@ -228,7 +269,7 @@ def safetyText : DefinitionSafety → String
   | .unsafe => "unsafe"
   | .partial => "partial"
 
-/-- The lines of one declaration. -/
+/-- The record of one declaration: its `kind` line, then its other lines, sorted. -/
 def linesOf (hashes : Hashes) (env : Environment) (c : Name) (ci : ConstantInfo) :
     MetaM (Array String) := do
   let n := showName c
@@ -242,7 +283,7 @@ def linesOf (hashes : Hashes) (env : Environment) (c : Name) (ci : ConstantInfo)
     | .ctorInfo _ => "constructor"
     | .recInfo _ => "recursor"
     | .quotInfo _ => "quotient"
-  let mut out := #[line "kind" kind, line "universes" (toString ci.levelParams),
+  let mut out := #[line "universes" (toString ci.levelParams),
     line "type" (← showExpr hashes [] ci.type)]
   match ci with
   | .defnInfo d =>
@@ -277,20 +318,20 @@ def linesOf (hashes : Hashes) (env : Environment) (c : Name) (ci : ConstantInfo)
     for (i, prio) in insts do
       if i == c then
         out := out.push (line "default instance" s!"of {showName cls}, priority {prio}")
-  return out
+  return #[line "kind" kind] ++ out.qsort (· < ·)
 
-/-- The lines of every declaration, and the names left out with the reason. -/
+/-- The record of every declaration, and the names left out with the reason. -/
 def listAll (hashes : Hashes) (env : Environment) (decls : Array Name) :
-    MetaM (Array String × Array String) := do
-  let mut lines := #[]
+    MetaM (Array (Array String) × Array String) := do
+  let mut records := #[]
   let mut excluded := #[]
   for c in decls do
     let some ci := env.find? c | continue
     if let some why ← leftOut env c ci then
       excluded := excluded.push s!"{showName c}\t{why}"
     else
-      lines := lines ++ (← linesOf hashes env c ci)
-  return (lines, excluded)
+      records := records.push (← linesOf hashes env c ci)
+  return (records, excluded)
 
 -- `unsafe` for `enableInitializersExecution`: the instances, positions and reducibility are
 -- environment-extension data, which `importModules` loads only after it.
@@ -315,12 +356,13 @@ unsafe def main (args : List String) : IO UInt32 := do
     fileName := "<ListDeclarations>"
     fileMap := default
     maxHeartbeats := 0 }
-  let hashes ← IO.mkRef {}
-  let ((lines, excluded), _) ← ((listAll hashes env decls).run' {} {}).toIO ctx { env }
-  let sorted := lines.qsort (· < ·)
+  let hashes : Hashes := { done := ← IO.mkRef {}, met := ← IO.mkRef [] }
+  let ((records, excluded), _) ← ((listAll hashes env decls).run' {} {}).toIO ctx { env }
+  let sorted := (records.map fun r => String.intercalate "\n" r.toList).qsort (· < ·)
+  let lineCount := records.foldl (· + ·.size) 0
   IO.FS.writeFile output (String.intercalate "\n" sorted.toList ++ "\n")
   if let some file := opts.excluded then
     IO.FS.writeFile file (String.intercalate "\n" (excluded.qsort (· < ·)).toList ++ "\n")
   IO.println s!"Listed {decls.size - excluded.size} declarations of {listed} modules \
-    ({sorted.size} lines); left out {excluded.size} that Lean generates."
+    ({lineCount} lines); left out {excluded.size} that Lean generates."
   return 0
