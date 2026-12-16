@@ -1,0 +1,1428 @@
+% Part D writes this file.
+% ===========================================================================
+\section{Classical cases}\label{sec:classical}\label{sec:goi}
+% ===========================================================================
+
+What does execution compute when unification does nothing? Execute the
+series $S := z \, [\sy b^+, \sy b^-]$ on $\{\sy b\}$ under completeness, as
+in the opening example of Section~\ref{sec:execution}. Its classes of
+accepted interactions are the $k$-cycles, $k \ge 1$: $k$ instances, the
+$\sy b^+$ of each linked to the $\sy b^-$ of the next, with the empty
+residual and the $k$ rotations as automorphisms. So
+\begin{leftdisplay}
+S_{\sy b} = \sum_{k \ge 1} \frac{z^k}{k} \, \emptyconf
+  = -\log(1 - z) \, \emptyconf.
+\end{leftdisplay}
+Two other computations give the same series. Without variables,
+$[\sy b^+, \sy b^-]$ is the product of $\phi := [\sy b^+]$ and
+$\bar\phi := [\sy b^-]$, and contraction on $\sy b$ removes one $\phi$ and
+one $\bar\phi$ in every possible way: it is
+$\partial^2 / \partial\phi \, \partial\bar\phi$. So
+$\E_{\sy b}[\phi^k \bar\phi^k] = k!$, the number of ways of linking $k$
+occurrences of $\sy b^+$ to $k$ occurrences of $\sy b^-$, and
+\begin{leftdisplay}
+\E_{\sy b}\bigl[e^{z \phi\bar\phi}\bigr]
+  = \sum_{k \ge 0} \frac{z^k}{k!} \, k! = \frac{1}{1 - z},
+\end{leftdisplay}
+whose logarithm is $S_{\sy b}$. The number $k!$ is also the moment
+$\int \lvert\phi\rvert^{2k} \, d\mathcal{N}_1(\phi)$ of a standard complex
+Gaussian variable, so the expectation is, coefficient by coefficient, the
+Gaussian integral of $e^{z \lvert\phi\rvert^2}$. And
+$-\log(1 - z) = -\log\det(1 - (z))$ for the $1 \times 1$ matrix $(z)$, the
+weight of the one edge, a loop. So one series is a sum over symmetric
+diagrams, a Gaussian integral and a determinant. Do the three agree beyond
+the loop, and why this determinant?
+
+We work under completeness on the configuration algebra $\Alg$, where
+$\E_A = \cp_A e^{\D_A}$ and $S_A = \log \E_A[e^S]$
+(Definition~\ref{def:execution}), except in
+Section~\ref{sec:goi-loops}. A series $S \in z\series{\Alg}$ is executed as
+its weighted plain programme under completeness, with one index for each
+clause $(n, K)$ of $S$: a representative of $K$ labelled by itself, the
+degree $n$, and as weight the coefficient of $z^n K$ in $S$
+(Section~\ref{sec:execution}). By Theorem~\ref{thm:correspondence} and
+Corollary~\ref{cor:closure-forgets},
+\begin{leftdisplay}
+S_A = \sum_{[\Gamma]} \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \,
+  z^{n(\Gamma)} \, r(\Gamma),
+\end{leftdisplay}
+summed over the classes of the accepted interactions of this programme on
+$A$: the connected and solvable interactions that are complete on $A$, in
+which every occurrence of a literal on $A$ is linked. Here $r(\Gamma)$ is
+the plain residual, the residual with its labels forgotten.
+
+% ---------------------------------------------------------------------------
+\subsection{Ground configurations: Wick's theorem}\label{sec:goi-wick}
+% ---------------------------------------------------------------------------
+
+How does one integrate a polynomial against a Gaussian measure? Let $\phi$
+be a standard complex Gaussian variable, with law $\mathcal{N}_1$: its real
+and imaginary parts are independent, of mean $0$ and variance $1/2$. Then
+$\lvert\phi\rvert^2$ has the standard exponential law, of mean $1$, and
+$\phi / \lvert\phi\rvert$ is uniform on the unit circle and independent of
+$\lvert\phi\rvert$. So a moment
+$\int \phi^a \bar\phi^{\bar a} \, d\mathcal{N}_1$ vanishes unless
+$a = \bar a$, and then it is the moment of order $a$ of the standard
+exponential law, which is $a!$:
+\begin{leftdisplay}
+\int_{\mathbb{C}} \phi^a \bar\phi^{\bar a} \, d\mathcal{N}_1(\phi)
+  = \delta_{a \bar a} \, a!.
+\end{leftdisplay}
+The number $a!$ counts the ways of pairing $a$ factors $\phi$ with $a$
+factors $\bar\phi$. Wick's theorem says that every Gaussian integral of a
+polynomial is such a count, a sum over the pairings of its factors
+\cite{Wick1950}; Polyak states it for real Gaussian integrals
+\cite[Sec.~2.3, Thms~2.7 and~2.8]{Polyak2005}, and Bauerschmidt, Brydges
+and Slade give it the form of the exponential of a Laplacian, applied and
+then evaluated at zero \cite[Prop.~2.1.6]{BauerschmidtBrydgesSlade2019}.
+The logarithm of the integral keeps the connected pairings, the connected
+Feynman graphs, each weighted by the inverse order of its group of
+automorphisms \cite[Sec.~2.10, Prop.~2.20 and Ex.~2.21]{Polyak2005}.
+
+Which configurations are there when no expression has a variable, and what
+does contraction do to them? A term, an expression or a configuration is
+\emph{ground} when it has no variable, and $\Alg_\gr$ is the span of the
+ground configurations. A ground literal is determined by its sign and by
+the pair of its symbol and its argument, its \emph{location}:
+\begin{leftdisplay}
+&\text{locations} && \lambda, \lambda' ::= (f, t)
+  && (f \in \Sym,\ t \text{ a ground term})\\
+&\text{literals} && \lambda^s := f^s(t) && (\lambda = (f, t),\
+  s = +, -)\\
+&\text{indeterminates} && \phi_\lambda := [\lambda^+], \quad
+  \bar\phi_\lambda := [\lambda^-]
+\end{leftdisplay}
+A location is \emph{on} $A$ when its symbol is in $A$. The bar is part of
+a name: $\phi_\lambda$ and $\bar\phi_\lambda$ are independent
+indeterminates.\label{def:goi-ground}
+
+\begin{proposition}\label{prop:goi-ground}
+\leavevmode
+\begin{enumerate}
+\item $\Alg_\gr$ is a subalgebra of $\Alg$, the polynomial algebra on the
+  configurations $[e]$ of one ground expression: $[e_1, \dots, e_n] =
+  [e_1] \cdots [e_n]$. Its indeterminates are the $\phi_\lambda$, the
+  $\bar\phi_\lambda$ and the $[t]$, for the locations $\lambda$ and the
+  ground terms $t$.
+\item $\D_A$ and $\cp_A$ map $\Alg_\gr$ into itself. On $\Alg_\gr$,
+  $\cp_A$ is the evaluation at $\phi_\lambda = \bar\phi_\lambda = 0$ for
+  the locations $\lambda$ on $A$, and
+  \begin{leftdisplay}
+  \D_A = \sum_{\lambda \text{ on } A}
+    \frac{\partial^2}{\partial\phi_\lambda \, \partial\bar\phi_\lambda}.
+  \end{leftdisplay}
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The product of configurations concatenates lists renamed apart
+(Section~\ref{sec:configurations}); a ground expression has no variable to
+rename, so $[e_1, \dots, e_n] = [e_1] \cdots [e_n]$, each $[e]$ is
+connected, and products of ground configurations are ground. Apply
+Proposition~\ref{prop:polynomial}. (2) A pair on $A$ of a ground
+configuration $K$ joins $f^+(t)$ to $f^-(t')$ with $f \in A$, and its
+equation $t \eqd t'$ is solvable exactly when $t = t'$, with the identity
+as principal unifier. So if $K$ has $a_\lambda$ occurrences of
+$\lambda^+$ and $\bar a_\lambda$ of $\lambda^-$, it has
+$a_\lambda \bar a_\lambda$ solvable pairs at each location $\lambda$ on
+$A$, and contracting each removes one $\lambda^+$ and one $\lambda^-$ and
+changes nothing else: this is
+$\partial^2 K / \partial\phi_\lambda \partial\bar\phi_\lambda$. And $K$
+has no literal on $A$ exactly when no $\phi_\lambda$ or
+$\bar\phi_\lambda$ with $\lambda$ on $A$ divides it.
+\end{proof}
+
+\begin{theorem}[Wick]\label{thm:goi-wick}
+On $\series{\Alg_\gr}$, the expectation is the formal Gaussian expectation
+\begin{leftdisplay}
+\E_A[S] = \Bigl(\exp\Bigl(\sum_{\lambda \text{ on } A}
+  \frac{\partial^2}{\partial\phi_\lambda \, \partial\bar\phi_\lambda}
+  \Bigr) S\Bigr)
+  \Big|_{\phi_\lambda = \bar\phi_\lambda = 0 \ (\lambda \text{ on } A)}.
+\end{leftdisplay}
+For a finite set $U$ of locations on $A$ and a ground configuration $K$
+with no literal on $A$,
+\begin{leftdisplay}
+\E_A\Bigl[K \prod_{\lambda \in U} \phi_\lambda^{a_\lambda}
+  \bar\phi_\lambda^{\bar a_\lambda}\Bigr]
+  = K \prod_{\lambda \in U} \delta_{a_\lambda \bar a_\lambda} \,
+  a_\lambda!.
+\end{leftdisplay}
+If $\field \subseteq \mathbb{C}$, then for $S \in \Alg_\gr$ whose
+locations on $A$ lie in $U$, integrating coefficientwise in the other
+indeterminates,
+\begin{leftdisplay}
+\E_A[S] = \int_{\mathbb{C}^U} S \big|_{\bar\phi_\lambda =
+  \overline{\phi_\lambda}\ (\lambda \in U)} \; d\mathcal{N}_U(\phi),
+\end{leftdisplay}
+where under $\mathcal{N}_U$ the $\phi_\lambda$ are independent standard
+complex Gaussian variables: $\int \phi_\lambda \overline{\phi_{\lambda'}}
+\, d\mathcal{N}_U = \delta_{\lambda\lambda'}$ and $\int \phi_\lambda
+\phi_{\lambda'} \, d\mathcal{N}_U = 0$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The first formula is Definition~\ref{def:execution} with
+Proposition~\ref{prop:goi-ground}(2). By
+Proposition~\ref{prop:expectation}, $\E_A$ of the configuration on the left
+of the second is the sum of its contractions along the solvable matchings
+on $A$ that cover every occurrence of a literal on $A$. By the proof of
+Proposition~\ref{prop:goi-ground}, these join, at each $\lambda \in U$, the
+$a_\lambda$ occurrences of $\lambda^+$ bijectively to the $\bar a_\lambda$
+occurrences of $\lambda^-$, and each leaves the residual $K$; there are
+$\prod_\lambda \delta_{a_\lambda \bar a_\lambda} a_\lambda!$ of them. For
+the integral, by linearity and Fubini's theorem it suffices that
+$\int \phi^a \bar\phi^{\bar a} \, d\mathcal{N}_1 =
+\delta_{a \bar a} \, a!$, the moment computed above.
+\end{proof}
+
+Theorem~\ref{thm:goi-wick} is Wick's theorem for complex pairs. So, on
+ground configurations, execution under completeness is the logarithm of a
+Gaussian integral, which physicists call the free energy, and
+Theorem~\ref{thm:correspondence} is its expansion over the connected
+Feynman graphs, each weighted by the inverse order of its group of
+automorphisms: instances are the vertices, links the propagators and the
+expressions of the residual the external legs, and
+$1 / \lvert\Aut\Gamma\rvert$ is the contribution of $\Gamma$ to the
+cardinality of a groupoid (Section~\ref{sec:groupoids}). Staging is Fubini's
+theorem: for disjoint $A$ and $B$, Corollary~\ref{thm:tower}(3) integrates
+over the locations on $A$ and then over those on $B$. With variables, a
+matching no longer contributes a product over its pairs, since two
+solvable pairs can form an unsolvable matching (\compI, Remark ``Pair by
+pair''), and the proof of Theorem~\ref{thm:goi-wick}, which multiplies the
+counts at the locations, does not extend.
+
+Table~\ref{classical:tab-physics} lists what corresponds to what. In its
+first group of rows the correspondence is a theorem of this paper, for
+ground configurations under completeness: Theorem~\ref{thm:goi-wick}
+identifies the expectation with a Gaussian integral,
+Theorem~\ref{thm:correspondence} the terms of the execution with the
+weighted connected diagrams, and Proposition~\ref{prop:loop-expansion} the
+power of $\hbar$ with the number of loops. The second group are readings
+of the physics literature, which we do not prove; the flow is discussed
+after Corollary~\ref{cor:recursion}. The last group has no counterpart.
+Substitution by unification has none in Wick's formalism: the
+identification of indices in matrix and tensor models may be a partial
+one, and function symbols go beyond it.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{@{}L{0.4\linewidth}L{0.56\linewidth}@{}}
+\toprule
+here & physics\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Theorems, for ground configurations under
+  completeness}}\\
+clause & vertex\\
+weight of a clause & coupling constant\\
+occurrence & half-edge\\
+link & propagator line, a Wick contraction\\
+accepted interaction & connected Feynman diagram\\
+residual & external legs\\
+$1 / \lvert\Aut\Gamma\rvert$ & symmetry factor\\
+logarithm & sum over connected diagrams\\
+$\E_A$ & Gaussian integral\\
+cycle rank, the power of $\hbar$ in $S^\hbar_A$
+  (Section~\ref{sec:goi-loops}) & number of loops\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Readings of the physics literature, not proved
+  here}}\\
+$S_A$ & effective action in Wilson's sense: the fields on $A$ integrated
+  out, up to sign conventions\\
+staging & integrating out in stages\\
+the flow $\Flow_\tau$ & Polchinski's equation, for constant coefficients;
+  an analogy beyond\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{No counterpart}}\\
+obligations, partial requirement & --\\
+substitution by unification & --\\
+\bottomrule
+\end{tabular}
+\caption{Execution and perturbative quantum field theory.}
+\label{classical:tab-physics}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\subsection{Edges: determinants}\label{sec:goi-det}
+% ---------------------------------------------------------------------------
+
+What does execution compute on edges, configurations of two ground
+literals of opposite signs? For the loop at the start of this section, a
+single edge, the answer was minus the logarithm of a determinant. Why
+should a determinant appear? For a square matrix $M$ with entries in
+$z\field[\![z]\!]$, the trace of $M^k$ is the sum, over the closed walks of
+length $k$ through the indices, of the products of the entries along the
+walk, and the classical expansion
+\begin{leftdisplay}
+-\log\det(1 - M) = \sum_{k \ge 1} \frac{\trace(M^k)}{k}
+\end{leftdisplay}
+weights each closed walk of length $k$ by $1/k$. Both sides vanish at
+$z = 0$, and both have the derivative $\trace((1 - M)^{-1} M')$: the left
+by Jacobi's formula $d \log\det N = \trace(N^{-1} \, dN)$, the right by
+the cyclicity of the trace. The closed walks fall into orbits under
+rotation. A walk that goes $d$ times around a primitive walk has only
+$k/d$ distinct rotations, so its orbit, weighted by $1/k$ for each walk,
+contributes $1/d$: the inverse of the number of rotations that fix the
+walk. So the determinant is a sum over cycles, each weighted by the
+inverse order of its group of rotations, as for the loop.
+
+\begin{definition}[Edges]\label{def:goi-edges}
+The \emph{edge} from a location $\lambda$ to a location $\lambda'$ is
+$[\lambda^-, \lambda'^+] = \bar\phi_\lambda \phi_{\lambda'}$; its
+\emph{tail} is the occurrence of $\lambda^-$, its \emph{head} that of
+$\lambda'^+$, and it is a \emph{loop} when $\lambda = \lambda'$. A
+\emph{series of edges} on a finite set $U$ of locations is
+\begin{leftdisplay}
+S = \sum_{\lambda, \lambda' \in U} \Omega_{\lambda\lambda'} \,
+  [\lambda^-, \lambda'^+], \qquad \Omega \in
+  \Mat_U\bigl(z\field[\![z]\!]\bigr).
+\end{leftdisplay}
+Rows are tails and columns heads: $\Omega_{\lambda\lambda'}$ is the weight
+of the edge from $\lambda$ to $\lambda'$. For a set of symbols $A$, let
+$U_A$ be the set of the locations of $U$ on $A$ and $U_\partial$ the set
+of the others, and write $\Omega_{AA}$, $\Omega_{A\partial}$,
+$\Omega_{\partial A}$ and $\Omega_{\partial\partial}$ for the blocks of
+$\Omega$, with rows and columns in these sets. A \emph{finite} series of
+edges $\sum_{\lambda, \lambda'} \omega_{\lambda\lambda'} \, z \,
+[\lambda^-, \lambda'^+]$ has $\Omega = z \omega$.
+\end{definition}
+
+The edge $[\lambda^-, \lambda'^+]$ determines $\lambda$ and $\lambda'$, so
+$S$ determines $\Omega$. The entries of $\Omega$ lie in
+$z\field[\![z]\!]$, so $(1 - \Omega_{AA})^{-1} = \sum_{m \ge 0}
+\Omega_{AA}^m$ and $\log\det(1 - \Omega_{AA})$ are well defined.
+
+\begin{theorem}[Determinant and execution formula]\label{thm:goi-det}
+For a series of edges $S$ (Definition~\ref{def:goi-edges}) and a set of
+symbols $A$,
+\begin{leftdisplay}
+S_A &= -\log\det(1 - \Omega_{AA}) \, \emptyconf
+  + \sum_{\lambda, \lambda' \in U_\partial} \Omega^\partial_{\lambda
+  \lambda'} \, [\lambda^-, \lambda'^+],\\
+\Omega^\partial &:= \Omega_{\partial\partial}
+  + \Omega_{\partial A} (1 - \Omega_{AA})^{-1} \Omega_{A\partial}.
+\end{leftdisplay}
+For a finite series of edges, $\Omega = z\omega$ gives $-\log\det(1 -
+z\omega_{AA})$ and $\Omega^\partial = z\omega_{\partial\partial} + z^2
+\omega_{\partial A}(1 - z\omega_{AA})^{-1}\omega_{A\partial}$.
+\end{theorem}
+% status: by hand, proof in the paper; computed, check C7 of the computed
+% checks (Appendix app:checks)
+
+We read the matrix $\Omega^\partial$ as the execution formula of the
+geometry of interaction: it has the form of the solution of the feedback
+equation that Seiller computes for operator graphs
+\cite[Prop.~63]{Seiller2012IGM}. The proof sorts the accepted interactions
+into two kinds. A finite sequence is \emph{primitive} when it is not
+$\nu^d$, the concatenation of $d \ge 2$ copies of a sequence $\nu$.
+
+\begin{lemma}\label{lem:goi-cycles-paths}
+An accepted interaction $\Gamma$ on $A$ of a series of edges is of one of
+the following two kinds: its instances can be numbered $v_1, \dots, v_k$,
+with clauses $c_1, \dots, c_k$, so that its links, all at locations on
+$A$, are
+\begin{leftdisplay}
+&\text{a cycle:} && \{\text{head of } v_j,\ \text{tail of }
+  v_{j+1}\} \quad (j \in \mathbb{Z}/k), && r(\Gamma) = \emptyconf,\\
+&\text{a path:} && \{\text{head of } v_j,\ \text{tail of }
+  v_{j+1}\} \quad (1 \le j < k), && r(\Gamma) = [\lambda^-,
+  \lambda'^+],
+\end{leftdisplay}
+where for a path $\lambda \in U_\partial$ is the location of the tail of
+$v_1$, and $\lambda' \in U_\partial$ that of the head of $v_k$. A path has
+no automorphism but the identity. The automorphisms of a cycle are the
+rotations $v_j \mapsto v_{j + q}$ with $c_{j + q} = c_j$ for all $j$; if
+$(c_1, \dots, c_k) = \nu^d$ with $\nu$ primitive, there are exactly $d$ of
+them. Two such interactions are isomorphic exactly when they are of the
+same kind and their sequences of clauses are equal, for paths, or equal up
+to rotation, for cycles.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Linking the head of one instance to the tail of another is a partial
+injection on the instances, so a connected interaction runs along one
+cycle or one chain; an automorphism preserves this order, so it is a
+rotation of a cycle that keeps its sequence of clauses, and the rotations
+that do form a cyclic group of order $d$, as for the walks above. So the
+classes of cycles with $k$ instances are the orbits of the rotations on
+the closed sequences of $k$ clauses through $U_A$, the groupoid weight of
+a class is $1/k$ times the sum of the weights of its sequences, and the
+cycles contribute $\trace(\Omega_{AA}^k)/k$ times $\emptyconf$. The paths
+from $\lambda$ to $\lambda'$ with $k \ge 2$ instances contribute the entry
+of $\Omega_{\partial A} \Omega_{AA}^{k-2} \Omega_{A\partial}$ at
+$(\lambda, \lambda')$, times $[\lambda^-, \lambda'^+]$. The proofs are in
+Appendix~\ref{app:proofs-classical}.
+
+\begin{example}[A two-cycle]\label{ex:goi-loop}
+For $A = \{\sy a, \sy b\}$ and
+\begin{leftdisplay}
+S = z \bigl(w_1 [\sy a^-, \sy b^+] + w_2 [\sy b^-, \sy a^+]
+  + w_3 [\sy c^-, \sy a^+] + w_4 [\sy b^-, \sy d^+]\bigr),
+\end{leftdisplay}
+the executed block is $\Omega_{AA} = z \bigl(\begin{smallmatrix} 0 & w_1\\
+w_2 & 0 \end{smallmatrix}\bigr)$, and
+\begin{leftdisplay}
+S_A = -\log\bigl(1 - z^2 w_1 w_2\bigr) \, \emptyconf
+  + \frac{z^3 \, w_3 w_1 w_4}{1 - z^2 w_1 w_2} \, [\sy c^-, \sy d^+].
+\end{leftdisplay}
+The cycle that goes $n$ times around $\sy a$ and $\sy b$ has $n$
+automorphisms, and a path from $\sy c$ to $\sy d$ may go around $n$ times
+before it leaves, with the weight $z^{3 + 2n} w_3 w_1 (w_2 w_1)^n w_4$
+(Figure~\ref{classical:fig-two-cycle}).
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\node[ts row] at (-1mm,0) {path};
+\node[ts star=2, anchor=west] (p1) at (0,0)
+  {$\sy c^-$\nodepart{two}$\sy a^+$};
+\node[ts star=2, anchor=west] (p2) at (17mm,0)
+  {$\sy a^-$\nodepart{two}$\sy b^+$};
+\node[ts star=2, anchor=west] (p3) at (34mm,0)
+  {$\sy b^-$\nodepart{two}$\sy d^+$};
+\draw[ts link] (p1.two north) to[bend left=50]
+  node[ts colour, above] {$\sy a$} (p2.one north);
+\draw[ts link] (p2.two north) to[bend left=50]
+  node[ts colour, above] {$\sy b$} (p3.one north);
+\draw[ts arrow] ($(p3.east)+(5mm,0)$) --
+  node[ts colour, above] {on $\{\sy a, \sy b\}$} ++(16mm,0)
+  coordinate (out1);
+\node[ts star=2, anchor=west] (r1) at ($(out1)+(3mm,0)$)
+  {$\sy c^-$\nodepart{two}$\sy d^+$};
+\node[ts note, anchor=west] at ($(r1.east)+(3mm,0)$)
+  {weight $z^3 w_3 w_1 w_4$};
+\node[ts row] at (-1mm,-16mm) {cycle};
+\node[ts star=2, anchor=west] (c1) at (0,-16mm)
+  {$\sy a^-$\nodepart{two}$\sy b^+$};
+\node[ts star=2, anchor=west] (c2) at (17mm,-16mm)
+  {$\sy b^-$\nodepart{two}$\sy a^+$};
+\draw[ts link] (c1.two north) to[bend left=50]
+  node[ts colour, above] {$\sy b$} (c2.one north);
+\draw[ts link] (c2.two south) to[bend left=30]
+  node[ts colour, below] {$\sy a$} (c1.one south);
+\draw[ts arrow] ($(c2.east)+(22mm,0)$) --
+  node[ts colour, above] {on $\{\sy a, \sy b\}$} ++(16mm,0)
+  coordinate (out2);
+\node[anchor=west] (r2) at ($(out2)+(3mm,0)$) {$\emptyconf$};
+\node[ts note, anchor=west] at ($(r2.east)+(3mm,0)$)
+  {weight $z^2 w_1 w_2$};
+\end{tikzpicture}
+\caption{The two kinds of accepted interaction in
+Example~\ref{ex:goi-loop}. A path leaves the tail of its first instance
+and the head of its last unlinked; a cycle links every occurrence.}
+\label{classical:fig-two-cycle}
+\end{figure}
+
+\paragraph{Variables.} Edges are ground. \compIV\ carries the determinant
+to clauses of two literals on one symbol whose arguments have variables,
+when each variable occurs once in each argument and at the same depth. For
+finitely many such clauses, with weights in $[0, \infty)$ and $z = 1$,
+every cycle can be followed in a finite set $K$ of ground terms
+(\compIV, Lemma ``A finite set of ground terms''). With the matrix
+$\Omega$ of the weighted steps on $K$, the coefficient of $\emptyconf$ is
+finite exactly when the spectral radius of $\Omega$ is less than $1$, and
+it then lies between $-\log\det(1 - \Omega)/|K|$ and
+$-\log\det(1 - \Omega)$ (\compIV, Theorems ``The bridge'' and
+``Finiteness'').
+
+\paragraph{Counts, not sets.} The determinant counts closed walks, and it
+needs counts. Contraction need not substitute terms at all: relational
+contraction, the join and projection of conjunctive queries, is a
+contraction system without terms
+(Example~\ref{ex:contraction-relational}), and its values may be sets or
+counts. In its example on $X_{\sy a} = \{0, 1\}$,
+the two configurations are the swap $\mathrm{N}$ and the identity
+$\mathrm{Q}$ of $X_{\sy a}$, and the classes of execution on $\sy a$ are
+again the cycles of $k$ instances, whose value is read on the composite
+relation around the cycle. Counted, over $\mathbb{N}$, this value is its
+trace, a configuration on no position, and the total mass $\nu$ of the
+series is a determinant,
+\begin{leftdisplay}
+\sum_{k \ge 1} \frac{z^k}{k} \trace\bigl((\mathrm{N} + \mathrm{Q})^k\bigr)
+  = -\log\det\bigl(1 - z (\mathrm{N} + \mathrm{Q})\bigr)
+  = -\log(1 - 2z).
+\end{leftdisplay}
+On sets, over $\mathbb{B}$, the value only says whether the composite has a fixed point,
+which it has exactly when the cycle passes an even number of swaps; so
+$2^{k - 1}$ of the $2^k$ sequences of $k$ clauses count, and the series is
+$-\frac12 \log(1 - 2z) \, \emptyconf$. This is
+$-\log\det(1 - zM) \, \emptyconf$ for no matrix $M$, since $(1 - 2z)^{1/2}$ is not a polynomial. The same split
+separates sets from counts in grounding: on sets execution commutes with
+grounding, on counts only up to the factor
+$\lvert\Herb\rvert^{\operatorname{hid}(\Gamma)}$ of each class
+(Corollary~\ref{cor:grounding-counts}).
+
+% ---------------------------------------------------------------------------
+\subsection{Interaction graphs}\label{sec:goi-ig}
+% ---------------------------------------------------------------------------
+
+How do two graphs interact? Girard's geometry of interaction represents
+proofs by operators, composes two of them by solving a feedback equation,
+and measures their interaction by a determinant \cite{Girard2011GoI5}.
+Seiller's interaction graphs do the same with weighted directed graphs
+\cite{Seiller2012IGM}. Two graphs interact along the vertices they share.
+Their graph execution keeps the alternating paths, which go back and forth
+between the two graphs through shared vertices and start and end at the
+others; their measurement adds $-\log(1 - \omega)$ over the alternating
+cycles, each counted once up to rotation and taken without repetition,
+with $\omega$ the product of the weights along the cycle. Since
+$-\log(1 - \omega) = \sum_{d \ge 1} \omega^d / d$, this is the weight
+$1/d$ of a cycle that goes $d$ times around, as in
+Theorem~\ref{thm:goi-det}. Is Seiller's interaction an execution?
+
+In this subsection and the next, a number such as (Def.~14) refers to
+Seiller's \emph{Interaction graphs: multiplicatives}
+\cite{Seiller2012IGM}, numbered as in its only arXiv version,
+1205.6558v1; his \emph{Interaction graphs: additives}
+\cite{Seiller2016IGA} is cited with the numbering of arXiv:1205.6557v5.
+The letters $F$, $G$ and $H$, with indices, denote graphs, not series;
+$e$ denotes edges, $v$ and $v'$ vertices and $\xi$ paths, and weights are
+real. Seiller calls his operation on graphs execution; we call it
+\emph{graph execution}, to keep execution for $S_A$.
+
+\begin{definition}[Interaction graphs]\label{def:goi-seiller}
+Following Seiller:
+\begin{enumerate}
+\item A \emph{graph} $G$ has a finite set of vertices $V(G)$, a finite or
+  countable set of edges $E(G)$, each with a source and a target in
+  $V(G)$, and weights $\omega_G \colon E(G) \to (0, 1]$ (Def.~1); loops
+  and parallel edges are allowed. The \emph{merged} graph $\widehat G$ has
+  one edge from $v$ to $v'$, of weight
+  $\sum_{e \in E(v, v')} \omega_G(e) \in (0, \infty]$, when the set
+  $E(v, v')$ of the edges of $G$ from $v$ to $v'$ is not empty (Def.~3).
+\item A \emph{path} $(e_0, \dots, e_n)$, $n \ge 0$, has each edge ending
+  where the next starts; it is a \emph{cycle} when $e_n$ ends where $e_0$
+  starts, and a \emph{$k$-cycle} when $k$ is the greatest integer such
+  that it is the concatenation of $k$ copies of a cycle (Def.~6). A
+  \emph{circuit} is a cycle up to cyclic permutation, and a $k$-cycle of
+  length $n$ has $n/k$ cyclic permutations (Prop.~7). The weight
+  $\omega(\xi)$ of a path $\xi$ is the product of the weights of its
+  edges (Def.~10).
+\item A path in the union of $F$ and $G$ is \emph{alternating} when
+  consecutive edges come from different graphs; an alternating cycle also
+  has its last and first edges in different graphs (Defs.~5 and~8).
+  $\Circ(F, G)$, written $C(F, G)$ in Def.~9, is ``the quotient of the set
+  of alternating 1-cycles by cyclic permutations''.
+\item The \emph{graph execution} $F \exe G$, called reduction in Def.~11
+  and execution in \cite[Def.~9]{Seiller2016IGA}, has the vertices
+  $V(F) \symd V(G)$, and as edges from $v$ to $v'$ the alternating paths
+  from $v$ to $v'$, with their weights (Def.~11).
+\item The \emph{measurement} is
+  $\sm FG := \sum_{\xi \in \Circ(F, G)} -\log(1 - \omega(\xi)) \in
+  [0, \infty]$, ``taking $\log(0) = -\infty$'' (Def.~14); for
+  $m \colon (0, 1] \to [0, \infty]$,
+  $\sm FG_m := \sum_{\xi} m(\omega(\xi))$ (remark after Def.~14). For
+  weights above $1$, as in merged graphs,
+  $\sm FG := \sum_{\xi} \sum_{k \ge 1} \omega(\xi)^k / k$ (before
+  Prop.~16).
+\item A \emph{project} $\proj f = (a, F)$ is a \emph{wager} $a \ge 0$ with
+  a graph $F$ (Def.~18). For $\proj g = (b, G)$,
+  $\sm{\proj f}{\proj g} := a + b + \sm FG$ (Def.~19); projects with the
+  same vertices are \emph{orthogonal} when
+  $\sm{\proj f}{\proj g} \notin \{0, \infty\}$ (Def.~20); and if
+  $\sm{\proj f}{\proj g} \ne \infty$ the \emph{cut} is
+  $\proj f \exe \proj g := (\sm{\proj f}{\proj g}, F \exe G)$ (Def.~24).
+\end{enumerate}
+\end{definition}
+
+Seiller speaks of ``contracting all the edges with same source and
+target'' (proof of Prop.~16); merging is not our contraction.
+
+To compare formal series with numbers, we grade the graphs. The
+\emph{order} of a nonzero series is its least degree with a nonzero
+coefficient; the order of $0$ is $\infty$.
+
+\begin{definition}[Graded graphs]\label{def:goi-graded}
+A \emph{graded graph} is a graph as in
+Definition~\ref{def:goi-seiller}(1) with weights in $z\field[\![z]\!]$
+instead, only finitely many of them of order at most $n$, for each $n$. A
+finite graph with weights $\omega_G(e)$ in $\field$ is read with the
+weights $\omega_G(e) \, z$: then $z$ counts edges. Paths, circuits,
+$F \exe G$ and $\widehat G$ are defined by Seiller's words, with weights in
+$\field[\![z]\!]$; the \emph{total weight} from $v$ to $v'$ is the sum of
+the weights of the edges from $v$ to $v'$. The \emph{graded measurement}
+is $\sm FG_z := \sum_{\xi \in \Circ(F, G)} -\log(1 - \omega(\xi)) \in
+z\field[\![z]\!]$.
+\end{definition}
+
+A series with nonnegative real coefficients has a \emph{value at $1$}, the
+sum of its coefficients, in $[0, \infty]$.
+
+Graph execution and merging take graded graphs to graded graphs, and the
+graded measurement converges, since a path of order at most $n$ has at
+most $n$ edges, each of order at most $n$. When the weights are nonzero
+series with nonnegative coefficients, taking values at $1$ commutes with
+graph execution and merging and turns the graded measurement into
+Seiller's (Lemma~\ref{lem:goi-graded} in
+Appendix~\ref{app:proofs-classical}). Every graph in Seiller's sense is
+the value at $1$ of a graded graph, with the weights $\omega(e_i) z^i$ for
+a numbering $e_1, e_2, \dots$ of its edges, or $\omega(e) z$ if it is
+finite; so the statements at $z = 1$ below hold for all of Seiller's
+graphs.
+
+How can a graph become a series of edges? Each edge must become a
+configuration with a tail and a head, and an edge of one graph must link
+to an edge of the other exactly where Seiller's alternating paths pass
+from one graph to the other. So each shared vertex needs one symbol for
+each direction of passage.
+
+\begin{definition}[Encoding]\label{def:goi-encoding}
+A finite set $\mathfrak{D}$ of graded graphs
+(Definition~\ref{def:goi-graded}) with disjoint sets of edges is
+\emph{without triple vertices} when no vertex lies in three of its graphs.
+The \emph{sides} of a vertex $v$ are the graphs of $\mathfrak{D}$ that
+contain it, and the \emph{outside} $\outside$ when there is only one:
+every vertex has two sides, and $G^v$ is the side of $v$ other than $G$.
+An \emph{encoding} of $\mathfrak{D}$ gives each vertex $v$ and ordered
+pair $(G, H)$ of its sides a symbol $v_{GH}$, read ``at $v$, from $G$ to
+$H$'', distinct triples $(v, G, H)$ receiving distinct symbols; all
+arguments are $\nil$, and $v_{GH}^s := v_{GH}^s(\nil)$ (\compI, Definition
+``Syntax'').
+\begin{leftdisplay}
+&\text{edge } e \in E(G) \text{ from } v \text{ to } v'
+  && \langle e \rangle := [\, v_{G^v G}^-,\ {v'}_{G G^{v'}}^+ \,]\\
+&\text{graph } G \in \mathfrak{D}
+  && \enc G := \textstyle\sum_{e \in E(G)} \omega_G(e) \, \langle e
+  \rangle\\
+&\text{cut of } G \ne H
+  && A_{GH} := \{ v_{GH},\ v_{HG} : v \in V(G) \cap V(H) \}
+\end{leftdisplay}
+For $G \ne H$ in $\mathfrak{D}$, the set $\mathfrak{D}_{GH} :=
+(\mathfrak{D} \setminus \{G, H\}) \cup \{G \exe H\}$ is again without
+triple vertices, and it \emph{inherits} the encoding: a vertex $v$ of
+$G \exe H$ lies in exactly one graph $h(v) \in \{G, H\}$, its sides are
+$G \exe H$ and the side $\bar h(v)$ of $v$ other than $h(v)$, and
+\begin{leftdisplay}
+v_{(G \exe H) \bar h(v)} := v_{h(v) \bar h(v)}, \qquad
+  v_{\bar h(v) (G \exe H)} := v_{\bar h(v) h(v)},
+\end{leftdisplay}
+with the symbols of $\mathfrak{D}$ at the other vertices.
+\end{definition}
+
+A vertex $v$ of $G \exe H$ lies in $h(v)$ and in at most one other graph
+of $\mathfrak{D}$; its inherited symbols are old symbols at $v$, and
+distinct triples still receive distinct symbols, so they form an encoding
+of $\mathfrak{D}_{GH}$. The weights of parallel edges add up in a series,
+so $\enc G = \enc \widehat G$. Figure~\ref{classical:fig-encoding} shows
+an edge of $F$ meeting an edge of $G$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\node[circle, fill, inner sep=1.4pt] (u) at (0,0) {};
+\node[circle, fill, inner sep=1.4pt] (v) at (22mm,0) {};
+\node[circle, fill, inner sep=1.4pt] (w) at (44mm,0) {};
+\node[ts note, below=1mm of u] {$u$};
+\node[ts note, below=1mm of v] {$v$};
+\node[ts note, below=1mm of w] {$v'$};
+\draw[ts arrow] (u) -- node[ts colour, above] {$e$} (v);
+\draw[ts arrow] (v) -- node[ts colour, above] {$e'$} (w);
+\node[ts block, fit=(u) (v), inner sep=3.5mm,
+  label={[ts note]above left:$F$}] {};
+\node[ts block, fit=(v) (w), inner sep=5mm,
+  label={[ts note]above right:$G$}] {};
+\node[ts star=2, anchor=west] (e1) at (-3mm,-19mm)
+  {$u_{\outside F}^-$\nodepart{two}$v_{FG}^+$};
+\node[ts star=2, anchor=west] (e2) at ($(e1.east)+(7mm,0)$)
+  {$v_{FG}^-$\nodepart{two}${v'}_{G \outside}^+$};
+\node[ts note, below=1mm of e1] {$\langle e \rangle$};
+\node[ts note, below=1mm of e2] {$\langle e' \rangle$};
+\draw[ts link] (e1.two north) to[bend left=45]
+  node[ts colour, above] {$v_{FG}$} (e2.one north);
+\draw[ts arrow] ($(e2.east)+(4mm,0)$) --
+  node[ts colour, above] {on $A_{FG}$} ++(14mm,0) coordinate (out);
+\node[ts star=2, anchor=west] (r) at ($(out)+(3mm,0)$)
+  {$u_{\outside F}^-$\nodepart{two}${v'}_{G \outside}^+$};
+\node[ts note, below=1mm of r] {$\langle (e, e') \rangle$};
+\end{tikzpicture}
+\caption{The encoding of $\{F, G\}$ at a shared vertex $v$. The head of
+the edge $e$ of $F$ and the tail of the edge $e'$ of $G$ both carry the
+symbol $v_{FG}$, ``at $v$, from $F$ to $G$''; linking them on the cut
+$A_{FG}$ leaves the encoding of the alternating path $(e, e')$, an edge of
+$F \exe G$ from $u$ to $v'$.}
+\label{classical:fig-encoding}
+\end{figure}
+
+\begin{lemma}\label{lem:goi-junctions}
+For an encoding of a set $\mathfrak{D}$ without triple vertices, edges $e$
+of $G_1 \in \mathfrak{D}$ and $e'$ of $G_2 \in \mathfrak{D}$, and
+$G \ne H$ in $\mathfrak{D}$:
+\begin{enumerate}
+\item the head symbol of $\langle e \rangle$ is the tail symbol of
+  $\langle e' \rangle$ exactly when $e$ ends where $e'$ starts and
+  $G_1 \ne G_2$; it is then in $A_{GH}$ exactly when
+  $\{G_1, G_2\} = \{G, H\}$;
+\item if $G_1 \in \{G, H\}$, the tail symbol of $\langle e \rangle$ is in
+  $A_{GH}$ exactly when $e$ starts in $V(G) \cap V(H)$, and its head
+  symbol exactly when $e$ ends there;
+\item the two literals of $\langle e \rangle$ never form a pair.
+\end{enumerate}
+So the pairs on $A_{GH}$ join the head of an edge of $G$ to the tail of an
+edge of $H$, or the head of an edge of $H$ to the tail of an edge of $G$,
+at a shared vertex.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Each claim compares two symbols, which are equal exactly when their
+vertices and their ordered pairs of sides are; the proof is in
+Appendix~\ref{app:proofs-classical}. With the lemma,
+Theorem~\ref{thm:goi-det} reads off Seiller's two operations.
+
+\begin{theorem}[Graph execution and measurement]\label{thm:goi-execution}
+For an encoding of a set $\mathfrak{D}$ of graded graphs without triple
+vertices, and $G \ne H$ in $\mathfrak{D}$,
+\begin{leftdisplay}
+\bigl(\enc G + \enc H\bigr)_{A_{GH}} = \sm GH_z \, \emptyconf
+  + \enc(G \exe H),
+\end{leftdisplay}
+with $G \exe H$ encoded by the inherited symbols. An edge $\xi$ of
+$G \exe H$ is then $\langle \xi \rangle = [f_\xi^-, g_\xi^+]$, with
+$f_\xi$ the tail symbol of the first edge of $\xi$ and $g_\xi$ the head
+symbol of its last edge.
+\end{theorem}
+% status: by hand, proof in the paper; computed, check C7 of the computed
+% checks (Appendix app:checks)
+
+The proof, in Appendix~\ref{app:proofs-classical}, applies
+Theorem~\ref{thm:goi-det} to $\enc G + \enc H$ on $A_{GH}$. By
+Lemma~\ref{lem:goi-junctions}, the closed walks through the cut are the
+alternating cycles, and the walks through it that start and end outside
+are the alternating paths that start and end in $V(G) \symd V(H)$, the
+edges of $G \exe H$. The closed walks that go $d$ times around the circuit
+of a 1-cycle $\nu$ of length $\lvert\nu\rvert$ are the $\lvert\nu\rvert$
+rotations of $\nu^d$, each weighted $1/(d\lvert\nu\rvert)$; so the
+circuit contributes $\sum_d \omega(\nu)^d / d = -\log(1 - \omega(\nu))$,
+and the determinant is the measurement.
+
+\paragraph{Projects.}\label{cor:goi-projects}
+A wager is a clause $\emptyconf$ of degree one, which execution lets
+through. Encode a project $\proj f = (a, F)$ as
+$\enc \proj f := a z \, \emptyconf + \enc F$. For projects
+$\proj f = (a, F)$ and $\proj g = (b, G)$ with graded graphs, and an
+encoding of $\{F, G\}$,
+\begin{leftdisplay}
+\bigl(\enc \proj f + \enc \proj g\bigr)_{A_{FG}}
+  = \bigl((a + b) \, z + \sm FG_z\bigr) \, \emptyconf + \enc(F \exe G),
+\end{leftdisplay}
+by Corollary~\ref{cor:independent}(3), since the clause
+$(a + b) z \, \emptyconf$ has no literal, and
+Theorem~\ref{thm:goi-execution}. For graphs in Seiller's sense, graded as
+above, the coefficient of $\emptyconf$ has the value
+$\sm{\proj f}{\proj g}$ at $1$, and the coefficient of the edge from $v$
+to $v'$ has as value the weight of that edge in the merged graph of
+$F \exe G$ (Lemma~\ref{lem:goi-graded}, Defs.~3, 19 and~24): when
+$\sm{\proj f}{\proj g} < \infty$, execution gives the cut
+$\proj f \exe \proj g$ with its parallel edges merged. If
+$V(F) = V(G)$, then $F \exe G$ has no vertex, only the empty
+configuration remains, the augmentation
+$\aug\bigl((\enc \proj f + \enc \proj g)_{A_{FG}}\bigr)$ has the value
+$\sm{\proj f}{\proj g}$ at $1$ (Definition~\ref{def:series}), and
+$\proj f$ and $\proj g$ are orthogonal exactly when this value is neither
+$0$ nor $\infty$ (Def.~20).
+
+\begin{corollary}[Merging]\label{cor:goi-merging}
+For graded graphs $G \ne H$ in a set without triple vertices,
+$\sm GH_z = \sm G{\widehat H}_z$, and $G \exe H$ and $G \exe \widehat H$
+have the same total weight from $v$ to $v'$, for all vertices $v$ and
+$v'$. For graphs in Seiller's sense, at $z = 1$, the identity is his
+Proposition~16.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+$\widehat H$ has the vertices of $H$, so it takes the place of $H$ in the
+set and the encoding, and $\enc \widehat H = \enc H$;
+Theorem~\ref{thm:goi-execution} gives the same execution for both.
+Compare the coefficients, and apply Lemma~\ref{lem:goi-graded} at $1$,
+where the merged weights may exceed $1$.
+\end{proof}
+
+With three graphs, staging gives Seiller's associativity and his trefoil
+property. The cuts of the second stage are those of the first, regrouped:
+after the graph execution of $F$ and $G$, the cut of $F \exe G$ with $H$
+is $A_{FH} \cup A_{GH}$, and the encoding of $H$ does not change
+(Lemma~\ref{lem:goi-inherited} in Appendix~\ref{app:proofs-classical}).
+
+\begin{theorem}[Trefoil and associativity]\label{thm:goi-trefoil}
+For distinct graded graphs $F$, $G$ and $H$ with
+$V(F) \cap V(G) \cap V(H) = \emptyset$, an encoding of $\{F, G, H\}$,
+$S := \enc F + \enc G + \enc H$ and
+$A := A_{FG} \cup A_{GH} \cup A_{HF}$,
+\begin{leftdisplay}
+S_A
+  &= \bigl(\sm FG_z + \sm{F \exe G}{H}_z\bigr) \, \emptyconf
+     + \enc\bigl((F \exe G) \exe H\bigr)\\
+  &= \bigl(\sm GH_z + \sm{G \exe H}{F}_z\bigr) \, \emptyconf
+     + \enc\bigl((G \exe H) \exe F\bigr)\\
+  &= \bigl(\sm HF_z + \sm{H \exe F}{G}_z\bigr) \, \emptyconf
+     + \enc\bigl((H \exe F) \exe G\bigr),
+\end{leftdisplay}
+with the inherited symbols. Hence the \emph{trefoil identity}
+\begin{leftdisplay}
+\sm FG_z + \sm{F \exe G}{H}_z
+  &= \sm GH_z + \sm{G \exe H}{F}_z\\
+  &= \sm HF_z + \sm{H \exe F}{G}_z,
+\end{leftdisplay}
+and the three iterated graph executions have the same total weights. For
+graphs in Seiller's sense the identity holds at $z = 1$, in
+$[0, \infty]$.
+\end{theorem}
+% status: by hand, proof in the paper; computed, check C7 of the computed
+% checks (Appendix app:checks)
+
+\begin{proof}
+No vertex of $H$ is in $V(F) \cap V(G)$, so $\enc H$ has no literal on
+$A_{FG}$. By Corollary~\ref{cor:staging},
+Theorem~\ref{thm:goi-execution}, Corollary~\ref{cor:independent}(3) and
+Lemma~\ref{lem:goi-inherited},
+\begin{leftdisplay}
+S_A
+  &= \bigl((\enc F + \enc G)_{A_{FG}} + \enc H\bigr)_{A_{FH} \cup
+     A_{GH}}\\
+  &= \sm FG_z \, \emptyconf
+     + \bigl(\enc(F \exe G) + \enc H\bigr)_{A_{(F \exe G) H}},
+\end{leftdisplay}
+and Theorem~\ref{thm:goi-execution} in $\mathfrak{D}_{FG}$ gives the first
+line. Staging in the other two orders gives the others. In each iterated
+graph execution a vertex $v$ lies in exactly one graph $h(v)$ of
+$\{F, G, H\}$, and its inherited symbols are $v_{\outside\, h(v)}$ for
+tails and $v_{h(v) \outside}$ for heads, whatever the order. So the three
+encodings use the same symbols, and none contains $\emptyconf$; compare
+the coefficients. At $z = 1$ all coefficients are nonnegative, and
+Lemma~\ref{lem:goi-graded} applies.
+\end{proof}
+
+Only the sums agree: if $G$ has a loop at a vertex it shares with $H$, the
+loop is also an edge of $F \exe G$, and the alternating circuits through
+it and $H$ count in $\sm{F \exe G}{H}_z$ on the left and in $\sm GH_z$ on
+the right. Seiller's associativity is an equality of graphs (Prop.~12);
+here the three iterated graph executions agree up to merging parallel
+edges. When $V(G) \cap V(H) = \emptyset$, the set $\Circ(G, H)$ is empty
+and $G \exe H$ is the union $G \cup H$ (remark after Def.~11), and the
+trefoil identity becomes an adjunction.
+
+\begin{corollary}[Adjunction]\label{cor:goi-adjunction}
+For graded graphs $F$, $G$ and $H$ with $V(G) \cap V(H) = \emptyset$,
+\begin{leftdisplay}
+\sm{F}{G \cup H}_z = \sm FG_z + \sm{F \exe G}{H}_z.
+\end{leftdisplay}
+For graphs in Seiller's sense, at $z = 1$, this is his Theorem~15,
+without its hypothesis $V(G) \cup V(H) \subseteq V(F)$, as in
+\cite[Cor.~15]{Seiller2016IGA}.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Taking copies of the graphs with pairwise disjoint sets of edges changes
+neither side, and the three graphs have no common vertex. If two of the
+copies are equal, they have no edge, and both sides are $0$. Otherwise
+apply the first two lines of Theorem~\ref{thm:goi-trefoil}, with
+$\sm GH_z = 0$, $G \exe H = G \cup H$, and the symmetry of the
+measurement.
+\end{proof}
+
+The determinant is Seiller's Corollary~61.1, which he proves for operator
+graphs, ``simple symmetric weighted'' graphs whose matrix has norm at most
+$1$ (Def.~59, Prop.~60); through his Theorem~73 it is Girard's measurement
+\cite{Girard2011GoI5}, a Fuglede--Kadison determinant. Here it holds for
+all finite graphs, as an identity of formal series. For finite graphs $F$
+and $G$, write $\omega_{\widehat F}$ for the weights of $\widehat F$ as a
+matrix on $V(F) \cup V(G)$, with $0$ where there is no edge and sources in
+the rows; likewise $\omega_{\widehat G}$.
+
+\begin{corollary}[The determinant]\label{cor:goi-det}
+For finite graphs $F$ and $G$,
+\begin{leftdisplay}
+\sm FG_z = -\log\det\bigl(1 - z^2 \omega_{\widehat F}
+  \omega_{\widehat G}\bigr)
+  = \sum_{k \ge 1} \frac{z^{2k}}{k} \trace\bigl((\omega_{\widehat F}
+  \omega_{\widehat G})^k\bigr).
+\end{leftdisplay}
+If the weights lie in $(0, 1]$, or are positive with the measurement
+extended as before Prop.~16, and the spectral radius of
+$\omega_{\widehat F} \omega_{\widehat G}$ is less than $1$, then
+$\sm FG = -\log\det(1 - \omega_{\widehat F} \omega_{\widehat G})$.
+\end{corollary}
+% status: by hand, proof in the paper; computed, check C7 of the computed
+% checks (Appendix app:checks)
+
+Encoded, the block of $\enc F + \enc G$ on the cut has the two blocks
+$z \omega_{\widehat F}$ and $z \omega_{\widehat G}$, restricted to the
+shared vertices, off the diagonal; a Schur complement and
+$\det(1 - M N) = \det(1 - N M)$ turn Theorem~\ref{thm:goi-execution} into
+the formula (Appendix~\ref{app:proofs-classical}).
+Table~\ref{classical:tab-goi} collects the dictionary.
+
+\begin{table}[tbp]
+\centering
+\begin{tabular}{@{}L{0.33\linewidth}L{0.44\linewidth}L{0.15\linewidth}@{}}
+\toprule
+interaction graphs & execution & where\\
+\midrule
+graph $G$ & series of edges $\enc G$, one clause for each edge &
+  Def.~\ref{def:goi-encoding}\\
+vertex shared by $G$ and $H$ & two symbols, $v_{GH}$ and $v_{HG}$, in the
+  cut $A_{GH}$ & Def.~\ref{def:goi-encoding}\\
+merging parallel edges & adding the weights of equal clauses,
+  $\enc G = \enc \widehat G$ & Def.~\ref{def:goi-encoding}\\
+alternating path & path (Lemma~\ref{lem:goi-cycles-paths}) &
+  Thm~\ref{thm:goi-execution}\\
+alternating 1-circuit $\nu$, with its powers $\nu^d$ & classes of cycles,
+  with $d$ automorphisms & Thm~\ref{thm:goi-execution}\\
+graph execution $G \exe H$ & boundary part of
+  $(\enc G + \enc H)_{A_{GH}}$ & Thm~\ref{thm:goi-execution}\\
+measurement $\sm GH$ & coefficient of $\emptyconf$, at $z = 1$ &
+  Thm~\ref{thm:goi-execution}\\
+wager; cut of projects & the clause $\emptyconf$ of degree $1$; execution
+  on $A_{FG}$ & Sec.~\ref{sec:goi-ig}\\
+orthogonality & augmentation neither $0$ nor $\infty$ at $z = 1$ &
+  Sec.~\ref{sec:goi-ig}\\
+associativity, trefoil property & staging & Thm~\ref{thm:goi-trefoil}\\
+adjunction & staging, with $V(G) \cap V(H) = \emptyset$ &
+  Cor.~\ref{cor:goi-adjunction}\\
+$-\log\det(1 - \omega_{\widehat F} \omega_{\widehat G})$, for operator
+  graphs & $-\log\det(1 - \Omega_{AA})$, for all finite graphs &
+  Cor.~\ref{cor:goi-det}\\
+the choice of $-\log(1 - x)$ & forced by merging, with no regularity &
+  Prop.~\ref{prop:goi-forced}\\
+\bottomrule
+\end{tabular}
+\caption{Seiller's interaction graphs and execution. Each row is proved in
+this section: for graded graphs, and at $z = 1$ for graphs in Seiller's
+sense, except the last two rows: the determinant is proved for finite
+graphs, and the forcing needs only finite graphs.}
+\label{classical:tab-goi}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\subsection{Which measurements merging keeps}\label{sec:classical-forced}
+% ---------------------------------------------------------------------------
+
+Why $-\log(1 - x)$? Seiller defines a measurement $\sm FG_m$ for every
+function $m \colon (0, 1] \to [0, \infty]$, and his adjunction and trefoil
+property hold for all of them \cite[Thm~15 and the remark after
+Def.~14]{Seiller2012IGM}, \cite[Prop.~12 and Cor.~13]{Seiller2016IGA}.
+He remarks that the choice of $-\log(1 - x)$ is essential to the
+invariance of the measurement under merging parallel edges (Prop.~16 and
+the remark after Def.~14). The smallest graphs on which merging acts show what
+this invariance asks of $m$. Let $F$ have one edge, of weight $1$, from a
+vertex $v'$ to a vertex $v$, and let $G$ have two edges from $v$ to $v'$,
+of weights $a$ and $b$ in $(0, 1)$ with $a + b < 1$. An alternating cycle
+takes an edge of $G$ and the edge of $F$ in turn, so it is determined by
+its word in the two edges of $G$, and it is a 1-cycle exactly when this
+word is primitive, as in Lemma~\ref{lem:goi-cycles-paths}. Let $L(i, j)$
+be the number of primitive words with $i$ letters $a$ and $j$ letters $b$,
+up to rotation. Before merging, the 1-circuits are these words; after
+merging there is one, of weight $a + b$:
+\begin{leftdisplay}
+\sm FG_m = \sum_{i + j \ge 1} L(i, j) \, m\bigl(a^i b^j\bigr), \qquad
+  \sm F{\widehat G}_m = m(a + b).
+\end{leftdisplay}
+For $m(x) = -\log(1 - x)$ the two agree, by
+Corollary~\ref{cor:goi-merging}; exponentiated, this is the identity
+\begin{leftdisplay}
+\prod_{i + j \ge 1} \bigl(1 - a^i b^j\bigr)^{L(i, j)} = 1 - a - b,
+\end{leftdisplay}
+whose case $a = b$ is the cyclotomic identity of Metropolis and Rota
+\cite{MetropolisRota1983}. For $m(x) = x$ they differ: the word $ab$ gives
+the term $ab$ on the left, and the right is $a + b$. Which functions pass
+this test? Every term is nonnegative, so the test makes $m$
+superadditive, and the proof below turns superadditivity into the
+logarithm, with no regularity assumed.
+
+\begin{proposition}[The determinant is forced]\label{prop:goi-forced}
+Let $m \colon (0, 1) \to [0, \infty]$ be any function. Suppose that
+merging does not change $\sm FG_m$ when $F$ has one edge, of weight $1$,
+from a vertex $v'$ to a vertex $v$, and $G$ has $k$ edges from $v$ to
+$v'$, for every $k \ge 2$ and all weights in $(0, 1)$ with a sum less
+than $1$. Then either
+$m(x) = \infty$ for every $x \in (0, 1)$, or there is $c \in [0, \infty)$
+with
+\begin{leftdisplay}
+m(x) = -c \log(1 - x) \qquad (0 < x < 1).
+\end{leftdisplay}
+Conversely, merging changes neither of these measurements, for all graphs
+$F$ and $G$ whose alternating 1-circuits have weights in $(0, 1)$ before
+and after merging.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let the edges of $G$ be $1, \dots, k$, of weights $w_1, \dots, w_k$, and
+let $M_k(n)$ be the number of primitive words of length $n$ over
+$\{1, \dots, k\}$, up to rotation. As above, the 1-circuits of $F$ and $G$
+are these words, a word $i_1 \cdots i_n$ with the weight
+$w_{i_1} \cdots w_{i_n}$, and after merging there is one circuit, of
+weight $w_1 + \dots + w_k$. So the hypothesis is the identity
+\begin{leftdisplay}
+m(w_1 + \dots + w_k) = \sum_{n \ge 1} \, \sum_{[i_1 \cdots i_n]}
+  m(w_{i_1} \cdots w_{i_n}),
+\end{leftdisplay}
+the inner sum over the primitive words of length $n$ up to rotation.
+
+\emph{Monotonicity.} For $k = 2$ and the weights $a$ and $b$, the words
+$1$ and $2$ give the terms $m(a)$ and $m(b)$, and every other term is
+nonnegative, so $m(a + b) \ge m(a) + m(b)$ whenever $a, b > 0$ and
+$a + b < 1$. Hence $m$ is nondecreasing: $m(y) \ge m(x) + m(y - x) \ge
+m(x)$ for $0 < x < y < 1$. If $m(x) = \infty$ for every $x$, we are done.
+Otherwise $m$ is finite near $0$, and we fix $x_0 \in (0, \frac12]$ with
+$m(x_0) < \infty$.
+
+\emph{A linear bound.} Superadditivity gives $n \, m(x) \le m(nx)$ when
+$nx < 1$. For $0 < x \le x_0$, the integer $n := \lfloor x_0/x \rfloor$
+satisfies $nx \le x_0$ and $n \ge x_0/(2x)$, so
+\begin{leftdisplay}
+m(x) \le \frac{m(x_0)}{n} \le C x \qquad (0 < x \le x_0), \qquad
+  C := \frac{2 \, m(x_0)}{x_0}.
+\end{leftdisplay}
+
+\emph{The derivative at $0$.} For $a, b > 0$ with $a + b \le x_0$, the
+words for $k = 2$ that use both edges have weights $a^i b^j \le x_0$, with
+$i, j \ge 1$, so by the linear bound the defect
+\begin{leftdisplay}
+\delta(a, b) := m(a + b) - m(a) - m(b)
+  = \sum_{i, j \ge 1} L(i, j) \, m\bigl(a^i b^j\bigr)
+\end{leftdisplay}
+satisfies $0 \le \delta(a, b) \le C \sum_{i, j \ge 1} L(i, j) \, a^i b^j$.
+A primitive word of length $n$ has $n$ distinct rotations, so
+$L(i, j) \le \binom{i + j}{i} / (i + j)$; and
+$\binom{n}{i} \le n \binom{n - 2}{i - 1}$ for $1 \le i \le n - 1$, since
+$i(n - i) \ge n - 1$. Hence
+\begin{leftdisplay}
+\sum_{i, j \ge 1} L(i, j) \, a^i b^j
+  \le \sum_{n \ge 2} \frac1n \sum_{i = 1}^{n - 1} \binom{n}{i} \, a^i
+  b^{n - i}
+  \le ab \sum_{n \ge 2} (a + b)^{n - 2} \le 2ab,
+\end{leftdisplay}
+and $0 \le \delta(a, b) \le 2Cab$. This is a stability estimate for
+Cauchy's equation, and Hyers's direct method solves it
+\cite{Hyers1941}. For $0 < x \le x_0$ put $A_r(x) := 2^r m(2^{-r} x)$.
+Then $A_r(x) - A_{r + 1}(x) = 2^r \delta(2^{-r-1} x, 2^{-r-1} x)$ lies in
+$[0, 2^{-r-1} C x^2]$, so $A_r(x)$ decreases to a limit $A(x)$ with
+\begin{leftdisplay}
+A(x) \le m(x) \le A(x) + C x^2.
+\end{leftdisplay}
+For $a, b > 0$ with $a + b \le x_0$, the difference
+$A_r(a + b) - A_r(a) - A_r(b) = 2^r \delta(2^{-r} a, 2^{-r} b)$ lies in
+$[0, 2^{1 - r} C ab]$, so $A(a + b) = A(a) + A(b)$. An additive function
+$A \ge 0$ is nondecreasing, since $A(y) = A(x) + A(y - x)$, and it is
+linear: additivity gives $A(p x_0 / q) = (p/q) \, A(x_0)$ for integers
+$1 \le p \le q$, and monotonicity squeezes $A(x)$ between these values.
+With $c := A(x_0) / x_0 \ge 0$,
+\begin{leftdisplay}
+c x \le m(x) \le c x + C x^2 \qquad (0 < x \le x_0).
+\end{leftdisplay}
+
+\emph{The logarithm.} Fix $x \in (0, 1)$ and give the $k$ edges of $G$
+the weight $x/k$, for $k \ge \max(2, x/x_0)$. The hypothesis reads
+\begin{leftdisplay}
+m(x) = \sum_{n \ge 1} M_k(n) \, m\bigl((x/k)^n\bigr).
+\end{leftdisplay}
+Every word is $\nu^d$ for exactly one primitive word $\nu$, as in the
+proof of Lemma~\ref{lem:goi-cycles-paths}, and a primitive word of length
+$d$ has $d$ distinct rotations, so $k^n = \sum_{d \mid n} d \, M_k(d)$.
+A proper divisor of $n$ is at most $n/2$, and $n$ has fewer than $n$ of
+them, so
+\begin{leftdisplay}
+k^n - n \, k^{n/2} \le n \, M_k(n) \le k^n.
+\end{leftdisplay}
+By the linear bound, the term of $n$ is at most
+$(k^n/n) \, C (x/k)^n = C x^n/n$, which is summable over $n$ since
+$x < 1$; and as $k \to \infty$ it tends to $c x^n/n$, since
+$n M_k(n) k^{-n} \to 1$ and $m(y)/y \to c$ as $y \to 0$, by the last
+bound. Tannery's theorem, the dominated convergence theorem for series
+\cite[Thm~1.34]{Rudin1987}, passes the limit under the sum:
+\begin{leftdisplay}
+m(x) = \sum_{n \ge 1} \frac{c \, x^n}{n} = -c \log(1 - x).
+\end{leftdisplay}
+
+\emph{Conversely}, for $-c \log(1 - x)$ this is
+Corollary~\ref{cor:goi-merging} at $z = 1$, where every circuit has a
+weight less than $1$ on both sides. For the constant $\infty$, the
+measurement is $\infty$ when $\Circ(F, G)$ is not empty and $0$ when it
+is. Replacing each edge of $G$ by the edge of $\widehat G$ with the same
+ends maps the alternating cycles of $F$ and $G$ onto those of $F$ and
+$\widehat G$, and a graph has an alternating cycle exactly when it has an
+alternating 1-cycle, as every cycle is a power of a 1-cycle. So merging
+keeps whether $\Circ$ is empty.
+\end{proof}
+
+The proof needs no information on where $m$ blows up: the domination in
+its last step holds at every $x < 1$, so a measurement that is finite near
+$0$ is finite everywhere. Nonnegativity is what replaces regularity: it
+makes the defect $\delta$ nonnegative, hence $m$ monotone, hence the
+additive limit $A$ linear.
+
+\paragraph{Length.} The proposition concerns measurements that read a
+circuit through its weight alone. What if a measurement may also read the
+length of the circuit? An alternating circuit takes edges of $F$ and of
+$G$ in turn, so its length is even. A \emph{length-graded measurement} is
+a sequence $m = (m_n)_{n \ge 1}$ of series
+\begin{leftdisplay}
+m_n(x) = \sum_{d \ge 1} c_{d,n} \, x^d \in x\field[\![x]\!],
+\end{leftdisplay}
+which gives a circuit of length $2n$ the value of $m_n$ at its weight: for
+graded graphs $F$ and $G$,
+\begin{leftdisplay}
+\sm FG_m := \sum_{\nu \in \Circ(F, G)} m_{\lvert\nu\rvert/2}\bigl(
+  \omega(\nu)\bigr) \in z\field[\![z]\!],
+\end{leftdisplay}
+which converges as the graded measurement does
+(Lemma~\ref{lem:goi-graded}). It is \emph{merging-invariant} when
+$\sm FG_m = \sm F{\widehat G}_m$ for all graded graphs $F$ and $G$, and
+\emph{spectral} when there is a series
+$f(t) = \sum_{N \ge 1} b_N t^N$ in $t\field[\![t]\!]$ with
+\begin{leftdisplay}
+c_{d,n} = n \, b_{nd} \qquad (d, n \ge 1).
+\end{leftdisplay}
+The graded measurement is the case $m_n = -\log(1 - x)$ for all $n$; it is
+spectral, with $b_N = 1/N$ and $f(t) = -\log(1 - t)$. Spectral
+measurements are traces. Let $\omega_{\widehat F}$ and
+$\omega_{\widehat G}$ be the matrices of the total weights on
+$V(F) \cup V(G)$, sources in the rows, as in
+Corollary~\ref{cor:goi-det}. The trace of the $N$-th power of their
+product sums the weights of the closed alternating walks of $2N$ edges
+that start with an edge of $F$, and these walks are the powers of the
+1-cycles.
+
+\begin{lemma}[Traces and circuits]\label{lem:classical-trace}
+For graded graphs $F$ and $G$, the matrix
+$P := \omega_{\widehat F} \omega_{\widehat G}$ and $N \ge 1$,
+\begin{leftdisplay}
+\trace\bigl(P^N\bigr) = \sum_{n \mid N} n
+  \sum_{\nu \in \Circ(F, G),\ \lvert\nu\rvert = 2n}
+  \omega(\nu)^{N/n}.
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+A 1-circuit of length $2n$ has $2n$ cyclic permutations, $n$ of which
+start with an edge of $F$, and the $d$-th power of each is a closed walk of
+$2nd$ edges; the proof is in Appendix~\ref{app:proofs-classical}. Summed
+against the coefficients of $f$, the lemma regroups
+$\trace f(P)$ by circuits; and merging invariance on two parallel edges
+already forces this form.
+
+\begin{proposition}[Spectral measurements]\label{prop:classical-spectral}
+Let $m$ be a length-graded measurement.
+\begin{enumerate}
+\item If $m$ is spectral, with the series $f$, then for all graded graphs
+  $F$ and $G$
+  \begin{leftdisplay}
+  \sm FG_m = \trace f\bigl(\omega_{\widehat F} \omega_{\widehat G}\bigr),
+  \end{leftdisplay}
+  and $m$ is merging-invariant.
+\item Conversely, if merging does not change $\sm FG_m$ when $F$ has one
+  edge, of weight $z$, from a vertex $v'$ to a vertex $v$, and $G$ has two
+  edges from $v$ to $v'$, of weights $az$ and $bz$, for all nonzero
+  $a, b \in \field$, then $m$ is spectral, with $b_N = c_{N,1}$:
+  \label{prop:classical-spectral-converse}
+  \begin{leftdisplay}
+  c_{d,n} = n \, c_{nd,1} \qquad (d, n \ge 1).
+  \end{leftdisplay}
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+For~(1), Lemma~\ref{lem:classical-trace} gives, with $N = nd$,
+\begin{leftdisplay}
+\trace f(P) = \sum_{N \ge 1} b_N \trace\bigl(P^N\bigr)
+  = \sum_{\nu \in \Circ(F, G)} \sum_{d \ge 1} \frac{\lvert\nu\rvert}{2}
+  \, b_{\lvert\nu\rvert d/2} \, \omega(\nu)^d = \sm FG_m,
+\end{leftdisplay}
+and the matrices of total weights of $\widehat G$ and of $G$ are equal.
+For~(2), the two sides of the hypothesis are series in $z$ whose
+coefficients are polynomials in $a$ and $b$; comparing the coefficients of
+$a^d b^{(n - 1)d} z^{2nd}$, where the single primitive word with one edge
+of weight $az$ and $n - 1$ of weight $bz$ contributes $c_{d,n}$, expresses
+$c_{d,n}$ through $c_{nd,1}$ and coefficients $c_{e,n'}$ with $e < d$. So
+the coefficients $c_{N,1}$ determine all the others, and the spectral
+measurement with $b_N := c_{N,1}$, which satisfies the hypothesis by~(1),
+is $m$. The details are in Appendix~\ref{app:proofs-classical}.
+
+Merging invariance thus fixes a length-graded measurement from its values
+on the circuits of length $2$, which are free. A measurement that does not
+read the length, $m_n = m_1$ for all $n$, is spectral exactly when
+$c_{d,1} = n \, c_{nd,1}$ for all $d$ and $n$, that is, when
+$c_{n,1} = c_{1,1}/n$ for all $n$: then $m_1 = -c_{1,1} \log(1 - x)$. This
+is the conclusion of Proposition~\ref{prop:goi-forced} again, for formal
+series of any sign.
+
+\paragraph{What the class leaves out.}
+Proposition~\ref{prop:goi-forced} concerns measurements that read a
+circuit through its weight alone, and two kinds of measurement fall
+outside it. The first is the graded measurement itself, read at a real
+$z$. For finite graphs with weights in $(0, 1]$, read with the weights
+$\omega(e) \, z$, a circuit $\nu$ of length $2n$ has the weight
+$z^{2n} \omega(\nu)$, so at a real $z \in (0, 1)$ the graded measurement
+gives it $-\log(1 - z^{2n} \omega(\nu))$, which depends on $n$. Merging
+does not change it: its value, in $[0, \infty]$, is Seiller's measurement
+of the graphs with every weight multiplied by $z$
+(Lemma~\ref{lem:goi-graded}), which merging keeps
+(Corollary~\ref{cor:goi-merging}). As a
+length-graded measurement of the weights $\omega$, with
+$c_{d,n} = z^{2nd}/d$, it is spectral, with $f(t) = -\log(1 - z^2 t)$;
+Proposition~\ref{prop:goi-forced} recovers it only at $z = 1$. The second
+kind are Seiller's other measurements, such as $m(x) = x$ and
+$m(x) = x/(1 - x)$, for which the adjunction and the trefoil property hold,
+as they hold for every $m$. Merging changes them, by
+Proposition~\ref{prop:goi-forced}, since neither is $\infty$ or a multiple
+of $-\log(1 - x)$. On the two edges of weights $a$ and $b$ above, the word
+$ab$ gives the term $ab$ before merging; after merging, $m(a + b)$ is
+$a + b$ for $m(x) = x$, and for $m(x) = x/(1 - x) = \sum_{d \ge 1} x^d$ it
+has the term $2ab$, one for each of the words $ab$ and $ba$, which before
+merging are one circuit.
+
+So merging forces the determinant among the measurements that read the
+weight alone, and the traces of power series in
+$\omega_{\widehat F} \omega_{\widehat G}$ among those that also read the
+length. What singles out the determinant among the traces is that it reads
+the weight alone.
+
+% ---------------------------------------------------------------------------
+\subsection{The loop expansion}\label{sec:goi-loops}
+% ---------------------------------------------------------------------------
+
+What does the parameter that execution sets to $1$ count? Costello
+defines, for an operator $\partial_\Phi$ of order two
+\cite[Def.~6.6.1]{Costello2007},
+\begin{leftdisplay}
+\Gamma(\Phi, S) := \hbar \log\bigl(\exp(\hbar\partial_\Phi)
+  \exp(S/\hbar)\bigr),
+\end{leftdisplay}
+and by Theorem~\ref{thm:goi-wick}, execution under completeness without
+variables has this form at $\hbar = 1$, with
+$\sum_\lambda \partial^2 / \partial\phi_\lambda \partial\bar\phi_\lambda$
+as $\partial_\Phi$, followed by evaluation at zero. He expands it over
+connected graphs, and the power of $\hbar$ of a graph is the sum of the
+powers carried by its vertices and of its first Betti number, its number
+of independent loops \cite[\S15.4]{Costello2007}. Restoring the parameter
+grades execution in the same way. In this subsection programmes and
+requirement sets are arbitrary, except in Corollary~\ref{cor:goi-loops},
+which is under completeness on $\Alg$ as the rest of the section. We take
+the weights in the field $\field(\!(\hbar)\!)$ of formal Laurent series
+over $\field$, which has characteristic $0$, so
+Sections~\ref{sec:configurations} to~\ref{sec:composition} apply over it.
+
+\begin{definition}[Loop-graded execution]\label{def:loop-graded}
+For a set of symbols $B$, a requirement set $R$ and $S \in z\series{\Lam}$,
+write $S_{B,R} := \log \E_{B,R}[e^S]$, and
+\begin{leftdisplay}
+\E^\hbar_{B,R} := \cp_{B,R} \, e^{\hbar \D_B}, \qquad
+  S^\hbar_{B,R} := \hbar \log \E^\hbar_{B,R}\bigl[e^{S/\hbar}\bigr],
+\end{leftdisplay}
+with $S^\hbar_{B,O} := S^\hbar_{B,\Req(O)}$ for a set of expressions $O$;
+under completeness on $\Alg$,
+$S^\hbar_B := \hbar \log \cp_B e^{\hbar \D_B} e^{S/\hbar}$. The
+\emph{cycle rank} of an interaction $\Gamma$ is its number of links minus
+its number of instances, plus one:
+\begin{leftdisplay}
+b(\Gamma) := \lvert M_\Gamma \rvert - \lvert V_\Gamma \rvert + 1.
+\end{leftdisplay}
+For a programme $X$ and a set of symbols $B$, the programme $X^\hbar_B$ is
+the execution $X_B$ with the weight of each interaction $\Gamma$
+multiplied by $\hbar^{b(\Gamma)}$.
+\end{definition}
+
+The operator $e^{\hbar\D_B}$ keeps the degree in $z$, since $\D_B$ does,
+and fixes $1$, since $\D_B 1 = 0$; so
+$\E^\hbar_{B,R}[e^{S/\hbar}] \in 1 + z\series{\Lam}$, and $S^\hbar_{B,R}$
+is defined. When $\Gamma$ is connected, $b(\Gamma)$ is the first Betti
+number of its link graph, which has the instances as vertices and one edge
+for each link; so $b(\Gamma) \ge 0$, since a connected graph with $m$
+vertices has at least $m - 1$ edges. Isomorphisms keep instances and
+links, hence the cycle rank, so the new weights are equal on isomorphic
+interactions, and $X^\hbar_B$ is a programme as $X_B$ is. Dividing $S$ by
+$\hbar$ gives each instance the factor $\hbar^{-1}$, whatever its degree;
+replacing $z$ by $z/\hbar$ would do the same only when every degree is
+$1$.
+
+\begin{proposition}[Loop expansion]\label{prop:loop-expansion}
+Let $X$ be a programme finite in each degree, $B$ a set of symbols and $O$
+a set of expressions. Then
+\begin{leftdisplay}
+\mu(X)^\hbar_{B,O} = \sum_{[\Gamma]} \hbar^{b(\Gamma)} \,
+  \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
+  \res(\Gamma),
+\end{leftdisplay}
+summed over the classes of $\Igr_{B,O}(X)$. So
+$\mu(X)^\hbar_{B,\ob(X)} = \mu(X^\hbar_B)$. If the weights of $X$ lie in
+$\field[\hbar]$, so do the coefficients of $\mu(X)^\hbar_{B,O}$, and at
+$\hbar = 1$ the identity is Theorem~\ref{thm:correspondence}; if they lie
+in $\field$, the coefficient of $\hbar^b$ sums the classes of cycle rank
+$b$, and those of cycle rank $0$ are the classes whose link graph is a
+tree.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-classical}, reads the flow of
+Proposition~\ref{prop:flow-interactions} at $\tau := \hbar$. Dividing the
+weights by $\hbar$ gives an interaction $\Gamma$ the factor
+$\hbar^{-\lvert V_\Gamma\rvert}$, the flow gives it
+$\hbar^{\lvert M_\Gamma\rvert}$, one for each link, and the factor $\hbar$
+in front of the logarithm completes the cycle rank:
+$\hbar^{\lvert M_\Gamma\rvert - \lvert V_\Gamma\rvert + 1} =
+\hbar^{b(\Gamma)}$.
+
+In Figure~\ref{classical:fig-two-cycle}, the path has three instances and
+two links, so cycle rank $0$, and the cycle has two instances and two
+links, so cycle rank $1$: a tree contributes at order $\hbar^0$, and each
+independent loop adds one power of $\hbar$.
+Figure~\ref{classical:fig-loops} shows two classes of cycle rank $2$. The
+grading is conjugate to execution by a rescaling, which carries the laws
+of composition over to it.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\node[ts star=4, anchor=west] (q) at (0,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy b^+$%
+  \nodepart{four}$\sy b^-$};
+\draw[ts link] (q.one north) to[bend left=60]
+  node[ts colour, above] {$\sy b$} (q.two north);
+\draw[ts link] (q.three north) to[bend left=60]
+  node[ts colour, above] {$\sy b$} (q.four north);
+\node[ts star=4, anchor=west] (r) at (36mm,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy b^+$%
+  \nodepart{four}$\sy b^-$};
+\draw[ts link] (r.one north) to[bend left=40]
+  node[ts colour, above] {$\sy b$} (r.four north);
+\draw[ts link] (r.three south) to[bend left=60]
+  node[ts colour, below] {$\sy b$} (r.two south);
+\node[ts note, anchor=west] at (72mm,0)
+  {each: $1$ instance, $2$ links,\\ $b = 2$, factor $\hbar^2$};
+\end{tikzpicture}
+\caption{The two accepted interactions on $\{\sy b\}$ of one instance of
+$[\sy b^+, \sy b^-, \sy b^+, \sy b^-]$: each $\sy b^+$ is linked to the
+$\sy b^-$ beside it, or to the other one. Each has one instance and two
+links, so cycle rank $2$, and the clause has a trivial group; for
+$S = wz \, [\sy b^+, \sy b^-, \sy b^+, \sy b^-]$ they contribute
+$2 w \hbar^2 z \, \emptyconf$ to $S^\hbar_{\sy b}$.}
+\label{classical:fig-loops}
+\end{figure}
+
+\begin{lemma}\label{lem:rescaling}
+For a labelled configuration $K$, let $\npos{K}$ be the number of its
+positions whose label is a positive literal, and let $\Theta$ be the
+$\field(\!(\hbar)\!)$-linear map of $\series{\Lam}$, applied
+coefficientwise, with $\Theta(K) := \hbar^{\npos{K} - 1} K$. Then for
+every set of symbols $B$, requirement set $R$ and $S \in z\series{\Lam}$,
+\begin{leftdisplay}
+\Theta\bigl(S^\hbar_{B,R}\bigr) = (\Theta S)_{B,R}.
+\end{leftdisplay}
+The same holds under completeness on $\Alg$, with $\npos{K}$ the number of
+positive literals of $K$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The map $\hbar\Theta$ multiplies each $K$ by $\hbar^{\npos{K}}$. It is an
+algebra automorphism, and contraction along a pair removes one positive
+label, so $\D_B (\hbar\Theta) = \hbar \, (\hbar\Theta) \D_B$: the
+automorphism $\hbar\Theta$ conjugates $e^{\D_B}$ into $e^{\hbar\D_B}$, and
+the lemma follows by taking logarithms
+(Appendix~\ref{app:proofs-classical}).
+
+\begin{corollary}[The loop grading stages]\label{cor:loop-staging}
+\leavevmode
+\begin{enumerate}
+\item Corollaries~\ref{cor:series-laws}(1) and~(2),
+  \ref{cor:independent} and~\ref{cor:staging} hold for the loop-graded
+  execution (Definition~\ref{def:loop-graded}), under the same
+  hypotheses.
+\item Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$
+  sets of symbols, and let $Y$ satisfy (P1) and (P2) relative to $X$ and
+  $A$ (Definition~\ref{def:privacy}). Then
+  \begin{leftdisplay}
+  \mu\bigl((X^\hbar_A + Y)^\hbar_B\bigr)
+    = \mu\bigl((X + Y)^\hbar_{A \cup B}\bigr).
+  \end{leftdisplay}
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+The map $\Theta$ multiplies each configuration by a nonzero scalar, so it
+keeps the configurations, labels and occurrences of a series, and with
+them the hypotheses of each law; by Lemma~\ref{lem:rescaling} each law for
+the loop-graded execution is $\Theta^{-1}$ applied to the same law for the
+rescaled series. In part~(2), $\Theta$ rescales the weight of each clause
+of $X$ and of $Y$, which keeps their clauses, labels and obligations, and
+Theorem~\ref{thm:weighted-staging} applies to the rescaled programmes
+(Appendix~\ref{app:proofs-classical}).
+
+\paragraph{Genus.}\label{rem:genus}
+Getzler and Kapranov keep the same parameter, in their (2.9) and in the
+proof of their Theorem~8.13 \cite{GetzlerKapranov1998}. There a vertex of
+genus $g$ carries $\hbar^{g-1}$, each edge introduced by the exponential
+of their operator $\Delta$ carries $\hbar$, and after their logarithm a
+connected graph $G$ carries the power $\hbar^{g(G) - 1}$, where
+\begin{leftdisplay}
+g(G) = \sum_v g(v) + b_1(G) = \sum_v \bigl(g(v) - 1\bigr)
+  + \lvert\operatorname{Edge}(G)\rvert + 1.
+\end{leftdisplay}
+The proof of Proposition~\ref{prop:loop-expansion} is this count for
+interactions, up to the factor $\hbar$ in front of the logarithm: dividing
+by $\hbar$ gives each instance the factor $\hbar^{-1}$, each link carries
+$\hbar$, and an instance whose weight carries $\hbar^g$ counts as a vertex
+of genus $g$; with weights in $\field$ every vertex has genus $0$, and the
+power is the cycle rank. Corollary~\ref{cor:loop-staging}(2) has the
+bookkeeping of their morphisms of labelled graphs, which give each vertex
+the genus of its inverse image \cite[(2.13)]{GetzlerKapranov1998}: the
+programme $X^\hbar_A$ gives each interaction $\delta$ the factor
+$\hbar^{b(\delta)}$, and cycle ranks add up as genera do. The expansion of
+\compI\ (its Definition ``Expansion and collapse'') replaces each instance
+$v$ of an interaction $\Delta$ over $X_A + Y$ whose object is an
+interaction $\delta_v$ of $X_A$ by a copy of $\delta_v$, so the link graph
+of $\Delta$ is that of the expansion $\Expand(\Delta)$ with each of these
+copies replaced by one vertex, and
+$b(\Expand(\Delta)) = b(\Delta) + \sum_v b(\delta_v)$, over these
+instances $v$, since links and instances add up. What unification adds is
+solvability, which is not a product over the links (\compI, Remark ``Pair
+by pair''), and the staging of the grading through it.
+% status: by hand, the count in the paper
+
+For series of edges, the grading separates the two parts of
+Theorem~\ref{thm:goi-det}.
+
+\begin{corollary}[Tree level and one loop]\label{cor:goi-loops}
+Under completeness, for a series of edges $S$ and a set of symbols $A$,
+\begin{leftdisplay}
+S^\hbar_A = \sum_{\lambda, \lambda' \in U_\partial}
+  \Omega^\partial_{\lambda\lambda'} \, [\lambda^-, \lambda'^+]
+  + \hbar \, \bigl(-\log\det(1 - \Omega_{AA})\bigr) \, \emptyconf.
+\end{leftdisplay}
+In the terms of perturbation theory, the execution formula of the
+geometry of interaction is the tree level of the execution and the
+determinant its one-loop part, and there is no higher loop: the paths of
+Lemma~\ref{lem:goi-cycles-paths} have cycle rank $0$, and the cycles have
+cycle rank $1$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+An edge $[\lambda^-, \lambda'^+]$ has one positive literal, so $\Theta$
+fixes it and fixes $S$, while $\Theta^{-1}(\emptyconf) = \hbar \,
+\emptyconf$. By Lemma~\ref{lem:rescaling} on $\Alg$,
+$S^\hbar_A = \Theta^{-1}(S_A)$, and Theorem~\ref{thm:goi-det} gives the
+formula. A path of $k$ instances has $k - 1$ links, and a cycle of $k$
+instances has $k$ links, so their cycle ranks are $0$ and $1$, as
+Proposition~\ref{prop:loop-expansion} requires.
+\end{proof}
+
+In Example~\ref{ex:goi-loop}, the paths from $\sy c$ to $\sy d$ are tree
+level and the cycles around $\sy a$ and $\sy b$ one loop
+(Figure~\ref{classical:fig-two-cycle}).
+
+Without variables, then, execution is Gaussian integration: contraction is
+a Laplacian, the completeness projection evaluates at zero, and the
+correspondence is the expansion over Feynman graphs. On edges, ground
+configurations of two literals of opposite signs, it computes the
+determinant and the execution formula of the geometry of interaction, and
+Seiller's associativity, trefoil property and adjunction are instances of
+staging; merging parallel edges forces the determinant, with no
+regularity assumed, and the loop grading separates the execution formula,
+at tree level, from the determinant, at one loop. What unification adds to
+these classical identities is solvability, and staging through it. The
+next section places these results among the sources.

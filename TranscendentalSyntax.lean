@@ -1,3 +1,17 @@
+import TranscendentalSyntax.Execution.QuantitativeWordClasses
+import TranscendentalSyntax.Execution.ResourceFiniteSupport
+import TranscendentalSyntax.Execution.ResourceSplitFull
+import TranscendentalSyntax.Execution.ResourceSplitIntrinsic
+import TranscendentalSyntax.Execution.GroundFlatRank
+import TranscendentalSyntax.Execution.GroundProbeContexts
+import TranscendentalSyntax.Execution.GroundProbeShape
+import TranscendentalSyntax.Execution.GroundRelabel
+import TranscendentalSyntax.Execution.ResourceSize
+import TranscendentalSyntax.Execution.ResourceScannerExecution
+import TranscendentalSyntax.Execution.ResourceRepresentation
+import TranscendentalSyntax.Execution.ResourceScannerConservation
+import TranscendentalSyntax.Execution.ResourceScannerObservational
+import TranscendentalSyntax.Terms.ResourcePathClosure
 import TranscendentalSyntax.Terms.TotalExecutableUnifier
 import TranscendentalSyntax.Terms.UnificationStableStatus
 import TranscendentalSyntax.Terms.Lists
@@ -18,6 +32,9 @@ import TranscendentalSyntax.Interactions.Invariance
 import TranscendentalSyntax.Interactions.Transfer
 import TranscendentalSyntax.Interactions.VariableArguments
 import TranscendentalSyntax.Execution.Completion
+import TranscendentalSyntax.Execution.CyclicWord
+import TranscendentalSyntax.Execution.CyclicWordTruncation
+import TranscendentalSyntax.Execution.CyclicWordStates
 import TranscendentalSyntax.Execution.Execution
 import TranscendentalSyntax.Execution.Invariance
 import TranscendentalSyntax.Interactions.Renaming

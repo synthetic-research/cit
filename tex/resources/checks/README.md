@@ -1,0 +1,250 @@
+# Computed checks of Paper IV
+
+These scripts test, on finitely many cases, constructions of Sections 3, 6
+and 7 of *A Theory of Compositional Interaction IV: Resources*. The
+appendix "Checks and mechanisation" of the paper sums them up in one table,
+and the file `../record/computed-checks.md` describes each of them.
+
+They are bounded checks. They support the proofs of the paper and replace
+none of them. A check that passes shows that two computations agree on the
+cases it tries; it cannot show that a statement holds for all cases.
+
+- `deciding/`: thirteen scripts for Sections 3 and 6 (pruning, the table of
+  complexities, the one-variable compiler, the rank problems).
+- `fragments/`: twenty scripts for Section 7 (condition (H) and its
+  fragments).
+
+## Running them
+
+The scripts need Python 3 and its standard library only. They read and
+write no files. The runs reported below used Python 3.14.0; the times are
+wall-clock times of single runs.
+
+Run a script by its path, from any directory, for example
+
+    python3 -I -B checks/deciding/check_h4_pruning.py
+
+Four scripts import a script that lies beside them:
+`ts660_s25_navigation.py`, `ts660_phase_audit.py` and
+`ts660_fixed_signature.py` import `ts660_s25.py` (and
+`ts660_fixed_signature.py` also imports `ts660_phase_audit.py`), and
+`ts660_s27.py` imports `ts660_s23.py`. With `-I`, Python does not put the
+folder of the script on its module path, so a plain run of these four stops
+with `ModuleNotFoundError`. Run them with that folder added to the path,
+from the folder that contains `checks/`:
+
+    python3 -I -B -c "import runpy, sys; sys.path.insert(0, 'checks/deciding'); runpy.run_path('checks/deciding/ts660_s27.py', run_name='__main__')"
+
+A failed comparison stops a script with an exception and a nonzero exit
+status, so a run that ends with status 0 is one in which every comparison
+agreed. All 33 scripts end with status 0.
+
+`check_cr48_compiler.py` takes optional arguments.
+
+- `none 8` is the run recorded in `check_cr48_compiler-output.txt` (98 s).
+- Without arguments it runs a smaller sample (360 systems, 9 s).
+- `noG`, `nocollapse`, `nobasepop` and `schur_noexcl` are negative
+  controls. Each removes one ingredient of the compiler: the sibling pairs
+  of the dictionary, the collapse to the base, the pops at the base, or the
+  exclusion of the base in the Schur elimination. A run with one of them
+  must stop with an `AssertionError`, and each does.
+
+## Recorded outputs
+
+Next to each script, `NAME-output.txt` holds its standard output.
+
+- For the thirteen scripts in `deciding/`, these are the outputs recorded
+  when the scripts were first run. The runs for the paper reproduce every
+  one of them byte for byte.
+- For the twenty scripts in `fragments/`, the outputs are those of the runs
+  for the paper. Their counts equal the counts recorded when the scripts
+  were first run.
+
+The SHA-256 of each standard output is listed below. The SHA-256 of the
+source `deciding/ts660_s25.py` itself is
+`8e01808061d2a6c94d675ccf2700d8a1be01482fffec526fb3b2eb26e400b556`; that of
+its output is `9c23a288...`, as listed. The scripts keep the names under
+which they were written.
+
+## The scripts of `deciding/` (Sections 3 and 6)
+
+Each entry gives what the script checks, the statement it supports (by its
+label in the source of the paper), its counts, its run time, and the first
+16 hex digits of the SHA-256 of its output.
+
+- `check_h4_pruning.py`. Pruning commutes with each step of a rule with at
+  most two variables, and pruned terms obey the size bound; with three
+  variables commutation fails. Supports `lem:pruning`,
+  `thm:polynomial-residuals` (Section 3) and `lem:support` (Section 6).
+  72,000 steps, in 11,034 of which pruning changes the term; 4,000 terms
+  for the size bound;
+  negative control: 12,698 failures of commutation with three variables.
+  10.5 s. `d574ccb95770d073`.
+- `ts660_s24.py`. Pruning of protected forks with two variables:
+  transport, canonical cut, commutation with rewriting, size bound.
+  Supports `lem:pruning` and `lem:support`. 5,000 random steps, 684 with
+  protected cuts and 556 with cuts and moving holes; the largest input, of
+  1,037 nodes, prunes to 17; a full tree of 4,095 nodes prunes to 3.
+  0.6 s. `274642d19ba11251`.
+- `check_cr48_compiler.py none 8`. The compiler of rules with at most one
+  variable into a weighted stack system. On 2,880 random systems (sides of
+  height at most 2 over two or three constants, or at most 3 over one
+  constant), symbolic unification, the truncated ground support and the closed
+  macro paths agree on all 474,165 cyclic words (39,980 solvable); 374,902
+  runs on canonical stacks give the canonical form of the result; 490,854
+  completed runs on arbitrary stacks denote actual steps; 1,073,414
+  comparisons of micro and macro steps. Finiteness: the exact ground test
+  and the Schur pivots agree in 4,774 comparisons, with the weights scaled
+  to 0.1 per cent below and above the threshold, 2,250 of them also against
+  a floating-point bracket of the spectral radius. Supports `thm:posslp` (the upper bound). 98.2 s.
+  `14f6451f3558a5f0`.
+- `check_cr48_bounds.py`. The sign filter (400 random conjunctions with
+  1,219 values, and 200 conjunctions of outputs of straight-line programs),
+  the normalisation of straight-line programs and the nonnegative circuit
+  of the result (120 cases each), and the lower bound: in the 97 instances
+  whose circuit has at most 70 gates (46 of them with a positive output),
+  the exact weight of the ground paths from the reset back to the empty
+  stack equals the value of the circuit.
+  Supports `thm:posslp`. 33.6 s. `005fb631163f8e14`.
+- `cr5_public_compiler.py`. The compiler of the rank problems: 38 compiled
+  fixtures (D = 1 to 4, with ranks at most 2 and at most 3), every accepted
+  residual rechecked by direct joint unification; 57 malformed ground
+  cases; 3,900 comparisons of disjoint guards; compiled sizes up to D = 32.
+  Supports `thm:rank-complexity`. 15.7 s. `a05962e1bbdfbb2c` (equal to the
+  recorded hash).
+- `ts660_s23.py`. One variable: the frame semantics of rules with one
+  hole (220 families, 146 of them cyclic, 14,856 representations, 57,958
+  checks of frame macros). Two variables: the two-field compiler (14
+  machines, 709,400 quotient states, 1,153 rules, 4 accepting cycles).
+  Supports `thm:table` (the upper bound with one variable, the lower bound
+  with two). 5.3 s. `491bfec91a73b30a`.
+- `ts660_s26.py`. One variable: the reduction from monotone circuit values
+  (160 circuits, 88,720 quotient states, 43,592 edges, 943 rules, 73 true
+  outputs); circuits of depth m = 2, 5, 10, 15 that share their AND gates
+  expand in 2^m - 1 steps. Supports `thm:table` (the lower bound with one
+  variable). 1.8 s.
+  `2a0d5f5f5ab79276`.
+- `ts660_s27.py` (run with the folder on the path). One variable with
+  weights: the least weights of cycles, by saturation of a weighted
+  pushdown system, agree with a search of the ground graph (100 families,
+  67 of them cyclic, 5,301 transitions, 19,004 weighted summaries).
+  Supports the encoding of one-variable rules by pushdown systems behind
+  `thm:table`. 0.1 s. `50d763e95c54c780`.
+- `ts660_s25.py`. Three variables: the zipper compiler (scans for heights
+  2 to 7, 252 tests with one invalid leaf, 13 machines, 40,800 root
+  fixtures, 257,065 visited states, 1,275 rules, 4 accepting cycles, 30
+  larger canonical checks). Supports `thm:table` (the lower bound with
+  three variables). 6.5 s. `9c23a28837609c4c`.
+- `ts660_s25_navigation.py` (run with the folder on the path). Navigation
+  of the zipper from arbitrary states: 48,408 starts; each of the 16,240
+  successful returns to a leaf changes the decoded rank by exactly 1; 448
+  exits at the boundary, 31,720 stuck. Supports `thm:table`. 2.0 s.
+  `9b52f5e2876adb9d`.
+- `ts660_phase_audit.py` (run with the folder on the path). The phases of
+  the three-variable compiler: 39 compilers, 3,985 phase tags, 210
+  recurrent scan components, 3,558 checks of pairs of guards; 119,589
+  starts from all phase tags, 363,385 visited states, 6 accepting cycles.
+  Supports `thm:table`. 11.6 s. `fff4716b096bc36b`.
+- `ts660_fixed_signature.py` (run with the folder on the path). The
+  three-variable compiler over one constant and binary pairs: 8 compilers,
+  1,182 rules, 838 checks of guards, 11,820 decoding equations, 5,910
+  matches under arbitrary substitutions, 191 canonical simulation steps.
+  Supports `thm:table` (a fixed signature). 4.7 s. `a7b4483f028aaa7a`.
+- `check_invariants.py`. The invariants of the three-variable soundness
+  proof: the projection of the clock (583 inputs, 276 strict increments),
+  the reset scan (87,036 inputs, 80 canonical exits), and navigation from
+  malformed states (60,000 inputs, 19,108 exact changes of rank). Supports
+  `thm:table`. 0.6 s. `906321deeb930d64`.
+
+## The scripts of `fragments/` (Section 7)
+
+Each compares a decision procedure of Section 7, or a construction, with
+direct unification of the matchings it concerns, on random and explicit
+programmes.
+
+- `check_flat_H.py`. Arguments that are variables or ground terms: bounded
+  enumeration of matchings against the finite alternating graph. 3,000
+  random cases (2 violations), 4,096 exhaustive cases (48 violations), and a
+  chain family of 6 lengths, in which deleting any clause removes every
+  violation. Supports `thm:fragments`. 0.7 s. `b7198b5922063613`.
+- `check_unary_H.py`. One unary constructor: the weighted position graph
+  against concrete unification. 3,000 random cases (65 and 2,935 of the two
+  answers). Supports `thm:fragments`. 0.3 s. `cfdd88ba742c78a5`.
+- `check_multi_unary_H.py`. Several unary constructors: the counter
+  criterion against bounded enumeration. 5,000 random cases (202 and
+  4,798), and explicit controls. Supports `thm:fragments`. 0.4 s.
+  `cbbd2beba25a74b8`.
+- `check_flat_branching_H.py`. Flat-decomposable branching arguments: tree
+  saturation against bounded concrete unification. 1,500 random cases (23
+  and 1,477), 1,036 linear cases also against a graph criterion, and a
+  programme with a repeated variable, in which the trees find a violation
+  that the graph criterion misses. Supports
+  `thm:fragments`. 0.4 s. `57a35e29db2d9a7c`.
+- `check_H_cover.py`. Witnesses of cycle rank 0 or 1 for a failure of (H).
+  2,500 random matchings: 1,874 solvable; 422 fail by a clash, each with a
+  witness of cycle rank 0; 204 fail the occurs check, 2 with a witness of
+  cycle rank 0 and 202 with one of cycle rank 1; every witness has at most
+  7 vertices. Also explicit cases. Supports the reduction of failures of
+  (H) to matchings of cycle rank 0 or 1 (Section 7). 0.4 s. `b5735d64e6b08412`.
+- `check_uniform_height_H.py`. Saturation at a fixed height against a
+  bounded search of assignments, for H_0 and H_1: 600 comparisons. Supports
+  the decidability of each H_d (Section 7, `def:height-bound`). 0.1 s.
+  `d9dfe087a43076a4`.
+- `check_H_pcp.py`. The coding of Post's correspondence problem against
+  direct unification of path and cycle components: 30,010 component checks.
+  Supports the undecidability of the tree and rational-tree variants of
+  (H) (Section 7). 2.9 s. `7ba65bc931cedb7d`.
+- `check_linear_address_H.py`. Linear arguments: reachability of addresses
+  against unification in the quotient. 500 random programmes: 451 satisfy
+  (H), and every matching tried on them has a solution of height at most
+  4, within the bound; 46 fail by pumping and 3 by a clash. Also two
+  controls. Supports `thm:fragments`. 0.1 s.
+  `2742678304c9048e`.
+- `check_H_gadgets.py`. Contraction of bounded internal components: 3,000
+  matchings keep their answer, and explicit controls. Supports the
+  reductions of Section 7. 0.4 s. `bc28a76c2b323a19`.
+- `check_H_marked.py`. Saturation of finite marked trees for unbounded
+  components: a chain with 45 states and 6 tuples, and a nonlinearity
+  caused by substitution, detected (15 states, 2 patterns). Supports the
+  reductions of Section 7. Under 0.1 s. `ddf00aee693b24dd`.
+- `check_H_folding.py`. Folding against exhaustive partitions: 3,000
+  comparisons, a failed growing loop and 10 relay controls, and 2,044
+  subsets of exposed constraints. Supports the folding of Section 7. 0.2 s.
+  `7cf5471508b6a301`.
+- `check_H_trace_languages.py`. The traces of one programme of four
+  clauses: 9,281 folding checks and 345 exhaustive partitions. Supports
+  folding under constraints (Section 7). 0.2 s. `e22fca460707ea07`.
+- `check_H_occurs_pcp.py`. Failures of the occurs check that code Post's
+  correspondence problem, with pairs and variables only: 36,018
+  comparisons. Supports the undecidability of the tree variant of (H)
+  without constants (Section 7). 0.6 s.
+  `40596a60fc818da6`.
+- `check_H_tree_monoid.py`. Arguments whose leaves are all one variable:
+  626 factorisations, and 2,000 random programmes with 33,586 checks of
+  partners. Supports `thm:fragments`. 0.6 s. `87d034bd937c7206`.
+- `check_H_onevar.py`. One variable per argument, with ground subterms: 150
+  patterns, 22,500 classifications of pairs, 1,155 overlaps of distinct
+  primes, 2,028 samples of forests. Supports `thm:fragments`. 0.5 s.
+  `156fa726b2c5fc86`.
+- `check_H_multitrack.py`. Unifiers that bind variables to ground terms or
+  to terms with one variable: closure of marked contexts on 1,800 random
+  marked trees (6,131 contexts), and controls. Supports `thm:fragments`.
+  0.8 s. `d18fad6fc49c5cdf`.
+- `check_H_decomposition.py`. Decomposition rounds against walks of bounded
+  addresses: 400 matchings, 1,600 comparisons, ladders of 5 lengths, and
+  56 closures of rank one rejected by ordinary unification. Supports
+  `thm:fragments` (stabilisation after a given number of rounds). 0.2 s.
+  `e1a3d41eaa817bc7`.
+- `check_H_stabilization.py`. Rounds of two-track relay programmes: 18,090
+  components (6,030 each of terminal paths, open paths and cycles). On a
+  terminal path, the number of rounds equals the length of the common
+  prefix of the two tracks plus 1 or 2, and reaches 21; each cycle fails
+  unification. Supports the undecidability of uniform
+  stabilisation (Section 7). 2.6 s. `19ffcb0edf4acaa6`.
+- `check_H_balanced_transport.py`. The same leaves in every argument: 1,200
+  matchings, 3,550 components (3,143 solvable), and controls. Supports
+  `thm:fragments`. 0.4 s. `6873338746c79e0f`.
+- `check_H_copy_transport.py`. The same variables in every argument: 1,500
+  matchings, 4,695 components (4,006 solvable; 21 of the 689 others
+  rejected early, by a conflict of constants while composing tables), and
+  an explicit path and cycle of 20 instances. Supports `thm:fragments`. 0.6 s. `12a398248e86705f`.

@@ -1,0 +1,105 @@
+% Part D writes this file.
+% ===========================================================================
+\section{Checks and mechanisation}\label{app:checks}
+% ===========================================================================
+
+Which results are proved in Lean, which are supported by computed checks,
+and which rest on proofs by hand alone? Table~\ref{checks:tab} answers
+section by section; the status line of each result, where it appears, is
+the authority. Two folders accompany the source of this paper. The folder
+\texttt{record} lists the Lean declarations that the status lines name,
+at commit \texttt{603d9447} of the main branch of the Lean library of
+this series: $52$ of them with what each states in the terms of this
+paper and where its scope differs from the statement of the paper, and
+the $37$ others with their places; it also describes each computed
+check, with its counts and the time of one run. The folder
+\texttt{checks} holds the $33$ scripts of the checks and their recorded
+outputs, and its file \texttt{README.md} gives the commands.
+
+The scripts use Python~3 and its standard library only, and read and
+write no files. Each compares a construction with a direct computation
+that does not use it, such as the unification of the cyclic words or of
+the matchings that the construction concerns, and stops with an error
+when the two disagree. Some comparisons are made with one ingredient of a
+construction removed, and must then fail. Run with Python~3.14.0, all
+$33$ scripts end with status~$0$; the four mutated compilers stop with an
+error, and pruning with three variables fails to commute with the steps,
+as they must. The checks are bounded: they see whether two computations
+agree on the cases that they try, and an error or a misreading of a
+definition that both sides share escapes them. They support some of the
+proofs of this paper and replace none of them. One observation of
+Section~\ref{rel:open}, on the size of residuals at rank~$2$, rests on a
+random search that is not among these checks.
+
+{\small\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}
+  >{\raggedright\arraybackslash}p{0.29\textwidth}
+  >{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+\caption{Checks and mechanisation, section by section. \emph{Lean}: the
+  declarations at commit \texttt{603d9447}, with their number, listed in
+  the folder \texttt{record}. \emph{Computed}: the scripts of the folder
+  \texttt{checks}. \emph{By hand}: what the proofs of the paper do
+  without either.}
+\label{checks:tab}\\
+\toprule
+Lean & Computed & By hand\\
+\midrule
+\endfirsthead
+\toprule
+Lean & Computed & By hand\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:cost}, \nameref{sec:cost}}}\\*[2pt]
+  The value of a test of one clause against weighted flows ($1$).
+  & None.
+  & The two values of the opening example.\\[4pt]
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:flows}, \nameref{sec:flows}}}\\*[2pt]
+  Balanced flows of rank at most $1$, and at most $2$, are closed
+  under paths and execution; depths along paths ($4$).
+  & None.
+  & The identities and the compact structure of
+  Theorem~\ref{thm:caps}; paths and cycles
+  (Proposition~\ref{prop:paths-cycles}); balance at every rank.\\[4pt]
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:composition}, \nameref{sec:composition}}}\\*[2pt]
+  The composition bound and its attainment; the flows, sizes and
+  residual of the scanner; the size of residuals and of pruned terms;
+  pruning commutes with steps ($9$).
+  & Pruning and the size bound $(1 + 2m)(h + 1)^2 + m$, with a negative
+  control at three variables ($2$ scripts).
+  & The size of the scanner in bits; the count $(1 + m)h(h + 1)/2 + m$ of
+  Lemma~\ref{lem:pruning}(3).\\[4pt]
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:focus}, \nameref{sec:focus}}}\\*[2pt]
+  Ground relations and their congruences; canonical bases and least
+  ranks of finite flat points; the normal form; the observations of the
+  library at $\Ffin$, $\FGoI$ and $\Fone$; the scanner at these foci
+  ($28$).
+  & None.
+  & Erasure; the transport to all the tests of \compIII; the foci $\Fe$
+  and $\Fset$; the order at a focus and the flow order.\\[4pt]
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:automaton}, \nameref{sec:automaton}}}\\*[2pt]
+  Cyclic words and their local equations; a finite set of ground
+  terms; closed paths; the bridge; finiteness through the spectral radius
+  ($10$).
+  & None.
+  & The symbolic automaton; the rationality of the zeta function; the
+  comparison with $1$.\\[4pt]
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:deciding}, \nameref{sec:deciding}}}\\*[2pt]
+  Only through the truncation of Section~\ref{sec:automaton} and the
+  pruning of Section~\ref{sec:composition}.
+  & The compilers of rules with one, two and three variables, the sign
+  filter and the rank problems, with four negative controls ($11$ more
+  scripts).
+  & Every theorem of the section.\\[4pt]
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:fragments}, \nameref{sec:fragments}}}\\*[2pt]
+  None.
+  & The decision procedures for (H) on the fragments, the codings of
+  Post's correspondence problem, folding and rounds ($20$ scripts).
+  & Every theorem of the section.\\[4pt]
+\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:types}, \nameref{sec:types}}}\\*[2pt]
+  None.
+  & None.
+  & Every result of the section.\\
+\end{longtable}
+}

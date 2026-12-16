@@ -1,0 +1,2 @@
+5000 random cases: Counter({(False, False): 4798, (True, True): 202})
+Explicit equal-depth prefix clash and positive control passed

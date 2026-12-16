@@ -322,7 +322,7 @@ variable {ι₁ ι₂ : Type u} {Ψ₁ : ι₁ → Clause Symbol} {Ψ₂ : ι₂
   {P₁ P₂ : Symbol → Prop}
 
 /-- The interactions of the first module are those of the union that lie in it. -/
-private theorem accepted_union_inl (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
+theorem accepted_union_inl (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
     (h₂ : ∀ j a, Item.literal a ∈ Ψ₂ j → ¬ P₁ a.symbol) {δ : Interaction ι₁} :
     (δ.reindex Sum.inl).Accepted (Sum.elim Ψ₁ Ψ₂) (fun s => P₁ s ∨ P₂ s) .maximal ↔
       δ.Accepted Ψ₁ P₁ .maximal := by
@@ -334,7 +334,7 @@ private theorem accepted_union_inl (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i �
     | inr j => exact absurd (hba ▸ hB) (h₂ j b hb)
 
 /-- The interactions of the second module are those of the union that lie in it. -/
-private theorem accepted_union_inr (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
+theorem accepted_union_inr (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
     (h₂ : ∀ j a, Item.literal a ∈ Ψ₂ j → ¬ P₁ a.symbol) {δ : Interaction ι₂} :
     (δ.reindex Sum.inr).Accepted (Sum.elim Ψ₁ Ψ₂) (fun s => P₁ s ∨ P₂ s) .maximal ↔
       δ.Accepted Ψ₂ P₂ .maximal := by
@@ -466,7 +466,7 @@ def unionClass (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
         Quotient.sound (show Interaction.Isomorphic _ _ from
           h.elim fun e => ⟨e.reindex (Sum.inr : ι₂ → ι₁ ⊕ ι₂)⟩)) c
 
-private theorem unionClass_inl
+theorem unionClass_inl
     (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
     (h₂ : ∀ j a, Item.literal a ∈ Ψ₂ j → ¬ P₁ a.symbol) {δ : Interaction ι₁}
     (h : δ.Accepted Ψ₁ P₁ .maximal) :
@@ -474,7 +474,7 @@ private theorem unionClass_inl
       Execution.mk _ _ _ (δ.reindex Sum.inl) ((accepted_union_inl h₁ h₂).mpr h) :=
   rfl
 
-private theorem unionClass_inr
+theorem unionClass_inr
     (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
     (h₂ : ∀ j a, Item.literal a ∈ Ψ₂ j → ¬ P₁ a.symbol) {δ : Interaction ι₂}
     (h : δ.Accepted Ψ₂ P₂ .maximal) :

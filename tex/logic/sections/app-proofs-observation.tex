@@ -1,0 +1,287 @@
+\subsection{Proofs for Section~\ref{sec:observation}}\label{app:proofs-observation}%
+\label{observation:app-proofs}
+
+The proofs of Section~\ref{sec:observation} that are not in its body are
+of three kinds: graphs and their covers, for the measurement; the facts of
+a Galois connection, for polars; and computations with scalars, for the
+foci.
+
+\paragraph{Counts and the measurement.}\label{app:tests}
+The weights of $P + T$ are $1$, so the class of an accepted interaction
+$\Gamma$ has the weight $1/|\Aut\Gamma|$. The graph of $\Gamma$ has its
+instances as vertices and an edge for each link, between the instances of
+its two literals, a loop when they coincide.
+
+\begin{proof}[Proof of Proposition~\textup{\ref{prop:tests}}]
+\emph{Step 1 (trees are rigid).} Let $\alpha$ be an automorphism of an
+accepted interaction $\Gamma$ that is a tree. It induces an automorphism
+of the graph, a finite tree, which fixes its centre, a vertex or an edge.
+No automorphism of $\Gamma$ exchanges the two ends of a link (\compI,
+Lemma ``Free action''), and a tree has no parallel links; so $\alpha$
+fixes an instance, and it is the identity
+(Lemma~\ref{lem:free-action}). So the class of a tree has the weight $1$.
+
+\emph{Step 2 (covers).} Let $\ell$ be a link of $\Gamma$ that is not a
+bridge, let $k$ be the number of instances of $\Gamma$, and let $d \ge 1$.
+The \emph{$d$-fold cover} $\Gamma_d$ of $\Gamma$ along $\ell$ is the
+cyclic cover of \compI\ (Lemma ``Cyclic covers'') for the voltage in
+$\mathbb{Z}/d$ that is $1$ on $\ell$ and $0$ on the other links. It has
+the instances $(\gamma, i)$, for $\gamma$ an instance of $\Gamma$ and $i
+\in \mathbb{Z}/d$, each with the index of $\gamma$; and, for each link of
+$\Gamma$ between $(\gamma, j)$ and $(\gamma', j')$ and each $i$, a link
+between $((\gamma, i), j)$ and $((\gamma', i + 1), j')$ if it is $\ell$,
+and between $((\gamma, i), j)$ and $((\gamma', i), j')$ otherwise. By that
+lemma, $\Gamma_d$ is accepted on $R$, since removing $\ell$ leaves
+$\Gamma$ connected, and it has $dk$ instances. So covers of different $d$
+lie in different classes, and $\Gamma_d$ has at most $dk$ automorphisms
+(Lemma~\ref{lem:free-action}): its class has a weight of at least
+$1/(dk)$.
+
+\emph{Step 3 (the tests).} If $(P + T)_R$ has finitely many classes, then
+every class is a tree, since a class with a link that is not a bridge
+would have covers in infinitely many classes (\compI, Fact ``Covers'');
+so every class has the weight $1$, and $\mval$ is the number of classes.
+If it has infinitely many classes, then either every class is a tree, and
+each of infinitely many classes contributes $1$; or a class $\Gamma$ has
+a link that is not a bridge, and its covers contribute at least $\sum_{d
+\ge 1} 1/(dk) = \infty$. Either way $\mval = \infty$. This proves the
+first equivalence. For the second: if there is one class, it is a tree,
+so $\mval = 1$; conversely, $\mval = 1$ is finite, so the classes are
+finitely many trees of weight $1$, and there is one. For the third: if
+$(\mu(P) + \mu(T))_R(1)$ is the roots, with the weight $1$, then $\mval =
+1$, so there is one class, and its residual is the roots; the converse is
+clear. Finally, if $\mu(P)$ lies on $R$ and $\mu(T)$ on $R^*$, then $u :=
+\mu(P)(1)$ is a point and $x := \mu(T)(1)$ a test of $R$, and $\mval =
+\aug\bigl((u + x)_R\bigr) = \aug(x \circ u)$, since execution commutes
+with taking values at $1$ (Lemma~\ref{interfaces:rules}, (X1)); the
+first two equivalences then read $u \perp x$ at $\Ffin$ and at $\Fone$.
+\end{proof}
+
+\paragraph{Polars.}\label{app:polars}
+\begin{proof}[Proof of Lemma~\textup{\ref{lem:polars}}]
+(1) Both say that every point satisfying $U$ passes every test satisfying
+$X$. (2) The first claim is clear. Then (1) with $X := \pol(U)$ gives $U
+\le \cl(U)$; the same for the predicate $\pol(U)$ on tests gives $\pol(U)
+\le \pol(\cl(U))$, and the first claim applied to $U \le \cl(U)$ gives the
+converse. (3) By~(2) for tests, $\pol(\cl(X)) = \pol(X)$, that is,
+$\cl(\pol(X)) = \pol(X)$: a polar is closed. A closed $U$ is the polar of
+$\pol(U)$. If $K$ is closed and $U \le K$, then $\cl(U) \le \cl(K) = K$,
+by~(2) applied twice. (4) A test passes every point that satisfies some
+$U_i$ exactly when, for each $i$, it passes every point that satisfies
+$U_i$. So a meet $\bigwedge_i \pol(X_i)$ of closed predicates is the polar
+of ``$X_i$ for some $i$''; it is closed by~(3), so it is their greatest
+lower bound in $C(R)$. By~(3), $\cl(U_i \text{ for some } i)$ is the least
+closed predicate above every $U_i$, so it is their join. The top $\true =
+\pol(\false)$ is closed, and $\cl(\false)$ is below every closed
+predicate. For predicates $E_i$, a closed predicate is above every
+$\cl(E_i)$ exactly when it is above every $E_i$, by~(3); so the join of
+the $\cl(E_i)$ and $\cl(E_i \text{ for some } i)$ are the least closed
+predicate above every $E_i$. Finally, $\pol$ sends closed predicates on
+the points to closed predicates on the tests, by~(3), and back; it
+reverses the order, by~(2); and $\pol(\pol(U)) = U$ for closed $U$, and
+likewise for tests. So it is a bijection with the inverse $\pol$, and an
+order-reversing bijection between complete lattices exchanges joins and
+meets.
+\end{proof}
+
+\paragraph{Transfer.}\label{app:transfer}
+\begin{proof}[Proof of Lemma~\textup{\ref{lem:transfer}}]
+The identity is associativity in $\Prog$. Both sides of (T) say that $u
+\perp y \circ f$ for every point $u$ satisfying $U$ and every test $y$
+satisfying $Y$. In (T$'$), the second condition implies the first, as $U
+\le \cl(U)$. Conversely, the first gives $Y \circ f \le \pol(U) =
+\pol(\cl(U))$, by (T) and Lemma~\ref{lem:polars}(2), and then $f \circ
+\cl(U) \le \pol(Y)$, by (T) for $\cl(U)$. The third condition is
+equivalent to the first by (T) for $\cl(Y)$, as $\pol(\cl(Y)) =
+\pol(Y)$. For the last sentence, a closed $V$ is $\pol(\pol(V))$, and
+(T$'$) with $Y := \pol(V)$ applies; a closed $X$ is $\pol(U)$ for $U :=
+\pol(X)$, and then $Y \circ f \le X$ says $f \circ U \le \pol(Y)$, by (T),
+which (T$'$) turns into $\cl(Y) \circ f \le X$.
+\end{proof}
+
+\paragraph{Tensor and par.}\label{app:lattice}
+\begin{proof}[Proof of Proposition~\textup{\ref{prop:lattice}}]
+(1) For a point $u$ of $R$, the morphism $u \otimes \mathrm{id}_S \colon S
+\to R \otimes S$ sends a point $v$ of $S$ to $u + v$, by independent parts
+and the identity law. So a test $z$ of $R \otimes S$ satisfies $\pol(E +
+F)$ exactly when $(u \otimes \mathrm{id}_S) \circ F \le \pol\eqto{z}$ for
+every point $u$ satisfying $E$. By (T$'$), this holds exactly when $(u
+\otimes \mathrm{id}_S) \circ \cl(F) \le \pol\eqto{z}$ for every such $u$,
+that is, when $z$ satisfies $\pol(E + \cl(F))$. The other equality is
+symmetric.
+
+(2) Taking polars twice in~(1) gives $\cl(\cl(E) + F) = \cl(E + F) =
+\cl(E + \cl(F))$. So $(U \tp V) \tp W = \cl(\cl(U + V) + W) = \cl(U + V +
+W)$, and likewise $U \tp (V \tp W) = \cl(U + V + W)$, since the sum of
+series is associative. The sum is also commutative, and $R \otimes S = S
+\otimes R$, so $U \tp V = V \tp U$. On $I$, $x \circ \zs = x$, so
+$\pol\eqto{\zs} = \foc$ and $\cl\eqto{\zs} = \pol(\foc)$, which is closed.
+As $\pol(\foc)$ is satisfied by $\zs$ and $u + \zs = u$, every point
+satisfying $U$ satisfies $U + \pol(\foc)$, so $U = \cl(U) \le U \tp
+\pol(\foc)$. Conversely, let $U(u)$, $\pol(\foc)(s)$ and $\pol(U)(x)$.
+Then $x \circ (u + s) = x \circ u + s$
+(Lemma~\ref{interfaces:action}); $\foc(x \circ u)$ holds, so $\foc(x
+\circ u + s)$ does, by the definition of $\pol(\foc)$. So $U + \pol(\foc)
+\le \pol(\pol(U)) = U$, and $U \tp \pol(\foc) \le U$.
+
+(4) As $U$ and $V$ are closed, $\pol(U \tp V) = \pol(\cl(U + V)) = \pol(U
++ V) = \pol\bigl(\pol(\pol(U)) + \pol(\pol(V))\bigr) = \pol(U) \tm
+\pol(V)$; and $\pol(U \tm V) = \cl(\pol(U) + \pol(V)) = \pol(U) \tp
+\pol(V)$.
+
+(3) Let $E$ be the predicate ``$U_i$ for some $i$''. By~(1) and
+Lemma~\ref{lem:polars}(4),
+\begin{leftdisplay}
+\Bigl(\bigvee_i U_i\Bigr) \tp V &= \cl(\cl(E) + V) = \cl(E + V)\\
+&= \cl(U_i + V \text{ for some } i) = \bigvee_i \cl(U_i + V) = \bigvee_i
+  (U_i \tp V).
+\end{leftdisplay}
+With no $i$, $E$ is $\false$, and this reads $\cl(\false) \tp V =
+\cl(\false)$. The second argument follows by commutativity. For the par,
+$U \tm V = \pol(\pol(U) \tp \pol(V))$ by~(4), as $U \tm V$ is a polar,
+hence closed; and $\pol$ exchanges joins and meets
+(Lemma~\ref{lem:polars}(4)), so the preservation of joins by $\tp$ gives
+that of meets by $\tm$. A map that preserves binary joins, or binary
+meets, is monotone.
+\end{proof}
+
+\paragraph{Absorbed scalars on $I$.}\label{observation:app-units}
+On $I$, points and tests are scalars and $x \circ u = u + x$, so $\pol(K)(t)$
+says that $\foc(k + t)$ for every $k$ with $K(k)$.
+
+\begin{proof}[Proof of Proposition~\textup{\ref{observation:units}}]
+(1) $\pol\eqto{\zs}(x)$ is $\foc(\zs + x) = \foc(x)$. $\pol(\foc)(c)$
+says that $\foc(s + c)$ for every accepted $s$, which is
+$\operatorname{Stab}(\foc)(c)$. A scalar $t$ satisfies
+$\pol(\operatorname{Stab}(\foc))$ when $\foc(t + c)$ for every absorbed
+$c$; this gives $\foc(t)$, for $c := \zs$, and conversely $\foc(t)$ gives
+$\foc(t + c)$ for every absorbed $c$. Polars are closed
+(Lemma~\ref{lem:polars}(3)), and $\cl\eqto{\zs} = \pol(\foc)$.
+
+(2) For $K = K' = \foc$ this is Definition~\ref{def:absorbed}. For $K =
+K' = \operatorname{Stab}(\foc)$: $c = c + \zs$ is absorbed, and sums of
+absorbed scalars are absorbed (Proposition~\ref{prop:fatal}(1)). For $K =
+\operatorname{Stab}(\foc)$ and $K' = \foc$: $\foc(c + \zs)$, and
+$\foc(c)$ gives $\foc(c + d)$ for every absorbed $d$. For $K = \foc$ and
+$K' = \operatorname{Stab}(\foc)$: $c + a$ is absorbed for every accepted
+$a$ exactly when $\foc(c + a + b)$ for all accepted $a$ and $b$, that is,
+when $c$ satisfies $\pol(\foc + \foc)$.
+
+(3) The first claim is the definition of $\pol(\foc + \foc)$ at $\zs$. If
+$\operatorname{Stab}(\foc) = \foc$, then $\foc(\zs)$, and accepted $a$ and
+$b$ give $\foc(a + b)$, as $a$ is absorbed. Conversely, if $\foc(\zs)$ and
+$\foc$ is closed under sums, an accepted scalar is absorbed, and an
+absorbed $c$ is accepted, as $\foc(\zs + c)$.
+
+(4) The first claim is closure under sums. For the second, let $c$
+satisfy $\pol(\foc + \foc)$, and let $a \ne \zs$ be accepted. By~(2), $c
++ a$ is absorbed, so $c + a = \zs$, and then $a = \zs$, as $\Prog$ is
+zero-sum-free (Lemma~\ref{interfaces:zero-sum-free}): a contradiction.
+\end{proof}
+
+\paragraph{Seven foci.}\label{observation:app-classes}
+Weights are nonnegative, so $\aug(s + c) = \aug(s) + \aug(c)$, and
+$\aug(c) = 0$ only for $c = \zs$; and a sum of scalars has a clause
+exactly when a summand has it.
+
+\begin{proof}[Proof of Proposition~\textup{\ref{prop:classes}(3)}]
+\emph{The absorbed scalars.} At $\Fe$, $\emptyconf + c = \emptyconf$
+only for $c = \zs$. At $\Fone$, $\aug(\emptyconf + c) = 1 + \aug(c)$,
+which is $1$ only for $c = \zs$. At $\Ffin$, a scalar $c$ with $\aug(c) <
+\infty$ keeps every augmentation finite, and one with $\aug(c) = \infty$
+turns the accepted $\zs$ into $c$, which is rejected. At $\FGoI$, $(s +
+c)(\emptyconf) = s(\emptyconf) + c(\emptyconf)$ lies in $(0, \infty)$
+whenever $s(\emptyconf)$ does if $c(\emptyconf) < \infty$, and is $\infty$
+for $s = \emptyconf$ if $c(\emptyconf) = \infty$. At $\Fset$,
+$\emptyconf + c$ is accepted only if $c$ has no clause other than
+$\emptyconf$, that is, $c = m \emptyconf$ with $m \in [0, \infty]$; and
+then $\lambda \emptyconf + c = (\lambda + m) \emptyconf$ with $\lambda + m
+\in (0, \infty]$ for every $\lambda \in (0, \infty]$. At $\foc_+$, the
+only accepted scalar with the clause $[\nil]$ is $[\nil]$, so $[\nil] + c$
+is accepted only for $c = \zs$. At $\Fpow$, an
+absorbed $c$ has $\emptyconf + c$ accepted, so $c = m \emptyconf$ with $m
+\in [0, \infty]$; $m \ne \infty$, as $\infty \cdot \emptyconf$ is
+rejected; and if $0 < m < \infty$, an integer $n$ with $2^n > m$ gives
+$2^n < 2^n + m < 2^{n + 1}$, so $2^n \emptyconf + c$ is rejected. So $c =
+\zs$.
+
+\emph{The classes.} Every scalar $t$ accepted by $\Fe$ or $\Fone$ has
+$t(E) \le \aug(t) = 1$ for every $E$, so these foci are bounded; they
+absorb only $\zs$. The foci $\Ffin$, $\FGoI$ and $\Fset$ absorb
+$\emptyconf$, so they are absorbing, and not bounded, by~(2). The foci
+$\foc_+$ and $\Fpow$ absorb only $\zs$, and they
+accept $n \emptyconf$ for arbitrarily large integers $n$, so
+$M_{\emptyconf} = \infty$: they are neither.
+\end{proof}
+
+\paragraph{Closed predicates at the five foci.}\label{app:closed-scalars}
+\begin{proof}[Proof of Proposition~\textup{\ref{prop:closed-scalars}}]
+(1) As $\pol(\false) = \true$, the predicate $\false$ on the points of $R$
+is closed exactly when $\pol(\true) = \false$, that is, when no point of
+$R$ passes every test. A scalar $s$ lies on every interface, so it is a
+point and a test of every $R$; as $s = \zs + s$, Lemma
+\ref{interfaces:lem-scalars}(3) and~(4) give, for a point $u$ and a test
+$x$ of $R$,
+\begin{leftdisplay}
+s \circ u = \lfree(u) + s, \qquad x \circ s = \lfree(x) + s.
+\end{leftdisplay}
+If $\foc$ accepts $s_\infty$, then the point $s_\infty$ passes every test
+$x$ of every interface, as $\lfree(x) + s_\infty = s_\infty$, and the test
+$s_\infty$ passes every point; so $\false$ is closed on the points of no
+interface, nor on its tests. If $\foc$ rejects $s_\infty$, it satisfies
+(U0) (Proposition~\ref{prop:fatal}(5)), and a point $u$ of $R$ that
+passed every test would give $\foc(\lfree(u) + s)$ for every scalar $s$,
+against (U0); likewise for a test. So $\false$ is closed on the points and
+on the tests of every interface, and it is then $\cl(\false)$, the bottom
+of $C(R)$. The five foci reject $s_\infty$: $\aug(s_\infty) = \infty$,
+$s_\infty(\emptyconf) = \infty$, and $s_\infty$ has the clause $[\nil]$,
+so it is no $\lambda \emptyconf$.
+
+(2) On $I$, $x \circ u = u + x$, which is symmetric, so the closed
+predicates on the points and on the tests are the same. They are the
+polars (Lemma~\ref{lem:polars}(3)), and the polar of a predicate $U$ is
+the meet of the polars $\pol\eqto{u}$ of the scalars $u$ that satisfy
+$U$ (Lemma~\ref{lem:polars}(4)), which is $\true$ when no scalar
+satisfies $U$. Two scalars lie in one class exactly when their polars
+agree, so it remains to compute $\pol\eqto{u}$ for every scalar $u$.
+\begin{itemize}
+\item At $\Fe$, $u + x = \emptyconf$ exactly when $u = \lambda \emptyconf$
+  and $x = (1 - \lambda) \emptyconf$ with $0 \le \lambda \le 1$. So
+  $\pol\eqto{\lambda \emptyconf} = \eqto{(1 - \lambda) \emptyconf}$ for
+  these $\lambda$, and $\pol\eqto{u} = \false$ for every other $u$.
+\item At $\Fone$, $u \perp x$ exactly when $\aug(u) + \aug(x) = 1$. So
+  $\pol\eqto{u} = L_{1 - \lambda}$ if $\aug(u) = \lambda \le 1$, and
+  $\pol\eqto{u} = \false$ if $\aug(u) > 1$.
+\item At $\Ffin$, $\pol\eqto{u} = \Ffin$ if $\aug(u) < \infty$, and
+  $\pol\eqto{u} = \false$ otherwise.
+\item At $\FGoI$, $(u + x)(\emptyconf) = u(\emptyconf) + x(\emptyconf)$.
+  So $\pol\eqto{u}$ is $\FGoI$ if $u(\emptyconf) = 0$, $\Gg$ if $0 <
+  u(\emptyconf) < \infty$, and $\false$ if $u(\emptyconf) = \infty$.
+\item At $\Fset$, $\pol\eqto{u} = \false$ if $u$ has a clause other than
+  $\emptyconf$. Otherwise $u = \lambda \emptyconf$ with $\lambda \in [0,
+  \infty]$, and $\pol\eqto{u}$ is $\Fset$ if $\lambda = 0$, and $\Mm$ if
+  $\lambda > 0$.
+\end{itemize}
+This gives the classes and the polars of
+Table~\ref{observation:table-closed}, the fatal class being the one with
+the polar $\false$. Their meets are as listed there: at $\Fe$ and at
+$\Fone$, two different polars meet in $\false$, as no scalar is $\mu
+\emptyconf$, or has the augmentation $\mu$, for two values of $\mu$; at
+$\FGoI$, $\FGoI \le \Gg$; and at $\Fset$, $\Fset \le \Mm$.
+
+(3) By Proposition~\ref{observation:units}(1), $\eqto{\zs} =
+\operatorname{Stab}(\foc) = \cl\eqto{\zs}$ and $\foc = \pol\eqto{\zs}$ are
+closed. The polar of ``$\eqto{\zs} \orp \foc$'' is $\pol\eqto{\zs} \wedge
+\pol(\foc) = \foc \wedge \eqto{\zs}$ (Lemma~\ref{lem:polars}(4)), which
+is $\false$, as $\foc$ rejects $\zs$; so their join is $\pol(\false) =
+\true$. Some scalar is neither $\zs$ nor accepted: otherwise $\foc$ would
+accept every scalar other than $\zs$, and then every scalar $d$ would be
+absorbed, as $s \ne \zs$ gives $s + d \ne \zs$
+(Lemma~\ref{interfaces:zero-sum-free}); but $\foc$ absorbs only $\zs$,
+and $\emptyconf \ne \zs$. So ``$\eqto{\zs} \orp \foc$'' is not $\true$,
+and it is not closed.
+
+(4) For a nonempty family of members of a finite chain, ``$U_i$ for some
+$i$'' is the largest $U_i$; for the empty family it is $\false$, which is
+closed by~(1).
+\end{proof}

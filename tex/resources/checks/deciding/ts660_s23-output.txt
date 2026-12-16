@@ -1,0 +1,2 @@
+one-hole: 220 families; 146 cyclic; 14856 representations; 57958 frame macro checks; PASS
+two-hole: 14 machines; 709400 quotient states; 1153 rules; 4 accepting cycles; PASS

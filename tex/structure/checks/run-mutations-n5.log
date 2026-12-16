@@ -1,0 +1,2 @@
+{'run': 400, 'theorem holds': 400, 'staged classes': 1504, 'staged classes with |Aut| > 1': 961, 'groups forgotten: differs': 252, 'kernels dropped: differs': 229, 'residual clauses with kernels': 234, 'A not in B': 179, 'A not in B, direct on B instead of A u B: differs': 35, 'staged classes, 2+ instances, one of 2+ leaves': 27}
+exit 0 seconds 2

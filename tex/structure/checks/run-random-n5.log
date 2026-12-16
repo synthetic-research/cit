@@ -1,0 +1,11 @@
+HAND ('two stages, A={b}, B={b,e}', None, None, 5)
+HAND ('two stages, A={b}, B={e} (A not in B)', None, None, 5)
+HAND ('two stages with [b+, b-], A={b}, B={e}', None, None, 20)
+HAND ('three stages b, e, c', None, None, 4)
+HAND ('[c+,c+,e+] with C2 x C2, A={c}, B={e}', None, None, 1)
+HAND ('weights on [c+,c+,e+] with C2 x C2', None, None, None)
+HAND ('P1 only, A={c}, B={c,e}', None, None, 1)
+HAND ('P1 only, A={c}, B={e} (A not in B: expected to differ)', ((('a', 'c+'), ('p', 'y')), [1], None), None, 2)
+RANDOM {'run': 400, 'classes': 1413, 'classes3': 909, 'A not in B': 185, 'nontrivial groups': 314, 'kernels': 292, 'classes P1': 1411, 'P1 with obligations on A': 351}
+failures 0
+exit 0 seconds 5

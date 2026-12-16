@@ -1,0 +1,3 @@
+clock projection: 583 inputs; 276 successful strict increments
+reset scan: 87036 inputs; 80 canonical exits
+malformed navigation: 60000 inputs; 19108 exact rank changes; PASS

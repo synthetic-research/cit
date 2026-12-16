@@ -1,0 +1,817 @@
+% ===========================================================================
+\section{Contraction}\label{sec:contraction}
+% ===========================================================================
+% Notation of this section, shared with [I]: the types and configurations of
+% a contraction system, their types, their groupoid, the averaged value, and
+% the family groupoid. Observations print computed results.
+\providecommand{\Types}{\mathbb{T}}
+\providecommand{\Confs}{\mathbb{K}}
+\providecommand{\typ}{\operatorname{typ}}
+\providecommand{\Rk}{\Rcat_{\Confs}}
+\providecommand{\val}{\operatorname{val}}
+\providecommand{\Fam}{\operatorname{Fam}}
+\ifcsname observation\endcsname\else
+  \theoremstyle{plain}\newtheorem{observation}[theorem]{Observation}%
+  \theoremstyle{remark}
+\fi
+
+Which properties of contraction does the execution formula use? The
+configuration $K := [\sy b^+, \sy b^-, \sy e^+]$ has one pair on $\sy b$,
+and linking it leaves $[\sy e^+]$. Two copies,
+$K^2 = [\sy b^+, \sy b^-, \sy e^+, \sy b^+, \sy b^-, \sy e^+]$, have four
+pairs on $\sy b$: one inside each copy, and two that join the copies. Each
+leaves $[\sy b^+, \sy b^-, \sy e^+, \sy e^+]$
+(Figure~\ref{contraction:fig-pair}). Removing one pair, applying its
+principal unifier, and summing over all the pairs is a linear operator, and
+its exponential makes every set of links at once. We call it contraction,
+as in tensor calculus and in Wick's theorem, where two indices or two
+fields are paired and removed; it is not the structural rule of linear
+logic that bears the same name. \compI\ isolates four properties of
+contraction from which its staging theorems follow. Taken up for
+contraction valued in finite formal combinations, they sort the results of
+this paper: each result uses some of them, and instances that keep the
+others and break one show which.
+
+% ---------------------------------------------------------------------------
+\subsection{Linear contraction systems}\label{contraction:systems}
+% ---------------------------------------------------------------------------
+
+\begin{definition}[Linear contraction systems]%
+\label{def:contraction-system-linear}
+A \emph{linear contraction system} has the data of a contraction system of
+\compI\ (Definition ``Contraction systems''): a set $\Types$ of
+\emph{types}, with a symmetric relation $\dual$ of
+\emph{complementarity} and a partial map $\sym$ to the symbols, defined at
+every type complementary to some type and equal on complementary types,
+with $\Types_B$ the set of the types whose symbol lies in $B$; for each
+finite set $S$, a set $\Confs[S]$ of \emph{configurations on the positions}
+$S$, each with its types $\typ(C) \colon S \to \Types$; transports
+$s_* \colon \Confs[S] \to \Confs[S']$ along bijections; and a product
+$C C' \in \Confs[S \sqcup S']$ with unit $\emptyconf \in
+\Confs[\emptyset]$, natural, with the types of the factors, and
+associative, commutative and unital up to the bijections that move the
+tags. A \emph{matching} of $C \in \Confs[S]$ is a set $N$ of pairwise
+disjoint two-element subsets of $S$, its \emph{pairs}, each made of two
+positions with complementary types; it is \emph{on} $B$ when the symbols
+of its pairs lie in $B$. The difference is the value of contraction: for a
+matching $N$ of $C$, the \emph{contraction} is a finite formal combination
+\begin{leftdisplay}
+\ctr{C}{N} \in \field\Confs[S \setminus \textstyle\bigcup N]
+\end{leftdisplay}
+of configurations, with coefficients in $\field$, possibly $\zs$.
+Transport, product and contraction extend linearly. The \emph{contraction
+axioms} are those of \compI, read in these spaces:
+\begin{description}
+\item[\textup{(C1)}] \emph{Types are kept}: every configuration of
+  $\ctr{C}{N}$ has the types of $C$ on $S \setminus \bigcup N$.
+\item[\textup{(C2)}] \emph{Naturality}:
+  $\ctr{(s_* C)}{(sN)} = (s|)_*(\ctr{C}{N})$ for every bijection $s$ of
+  positions, with $s|$ its restriction to $S \setminus \bigcup N$.
+\item[\textup{(C3)}] \emph{Locality}: $\ctr{(C C')}{N} = (\ctr{C}{N}) \, C'$
+  for every matching $N$ of $C$.
+\item[\textup{(C4)}] \emph{Staging}: $\ctr{C}{\emptyset} = C$, and
+  $\ctr{C}{(N \cup N')} = \ctr{(\ctr{C}{N})}{N'}$ for every matching
+  $N \cup N'$ of $C$ that is the union of disjoint sets of pairs $N$ and
+  $N'$.
+\end{description}
+Two further conditions are optional: \textup{(U)} \emph{unitarity}, every
+$\ctr{C}{N}$ is $\zs$ or one configuration; and \textup{(R)}
+\emph{realisation}, every type is the type of a configuration on one
+position, and every two complementary types are the types of a
+configuration $C$ on two positions with $\ctr{C}{P} \ne \zs$ for its pair
+$P$.
+\end{definition}
+
+The contraction systems of \compI\ are the unitary ones, with $\zs$ for
+``undefined'': its axioms are equalities of partial maps, and they read the
+same with $\zs$ in place of an undefined value. A combination is the new
+case: a contraction can have several outcomes, or one outcome with a
+coefficient. In (C4) the right-hand side contracts each configuration of
+$\ctr{C}{N}$ along $N'$, which is a matching of it by (C1). Given (C1),
+pairs can be contracted one at a time: for an ordering
+$\sigma = (P_1, \dots, P_k)$ of a matching $N$ of $C$, the \emph{iterated
+contraction}
+\begin{leftdisplay}
+\ctr{C}{\sigma} := \ctr{\bigl(\cdots \ctr{(\ctr{C}{P_1})}{P_2}
+  \cdots\bigr)}{P_k} \in \field\Confs[S \setminus \textstyle\bigcup N],
+\qquad \ctr{C}{P} := \ctr{C}{\{P\}},
+\end{leftdisplay}
+is defined, since by (C1) each $P_j$ is a pair of every configuration
+reached before it. Axiom (C4) says that these \emph{pair contractions}
+determine everything.
+
+\begin{lemma}[Pair by pair]\label{lem:contraction-pairs}
+In a linear contraction system that satisfies \textup{(C1)}, axiom
+\textup{(C4)} holds exactly when $\ctr{C}{\emptyset} = C$ and
+$\ctr{C}{\sigma} = \ctr{C}{N}$ for every configuration $C$, every matching
+$N$ of $C$ and every ordering $\sigma$ of $N$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+If (C4) holds, $\ctr{C}{(P_1, \dots, P_k)} = \ctr{C}{\{P_1, \dots,
+P_k\}}$ by induction on $k$, splitting off the last pair. Conversely, let
+$N$ and $N'$ be disjoint, with orderings $\sigma$ and $\sigma'$, and write
+$\ctr{C}{N} = \ctr{C}{\sigma} = \sum_j a_j C_j$. Each $C_j$ has the
+matching $N'$, by (C1), and $\ctr{C_j}{N'} = \ctr{C_j}{\sigma'}$, so
+$\ctr{(\ctr{C}{N})}{N'} = \sum_j a_j \, \ctr{C_j}{\sigma'} =
+\ctr{C}{\sigma\sigma'} = \ctr{C}{(N \cup N')}$, where $\sigma\sigma'$ is
+$\sigma$ followed by $\sigma'$.
+\end{proof}
+
+So, given (C1), (C4) says that disjoint pair contractions commute and that
+$\ctr{C}{N}$ is their composite, in any order; this is the linear form of
+\compI's remark ``Pair by pair''. Configurations and the bijections of
+their positions form \compI's groupoid $\Rk$, whose objects are the pairs
+$(S, C)$ with $C \in \Confs[S]$ and whose morphisms $(S, C) \to (S', C')$
+are the bijections $s$ with $s_* C = C'$. The \emph{configuration algebra}
+$\Lam(\Confs)$ of the system is the vector space over $\field$ with basis
+the isomorphism classes $[C]$ of $\Rk$, with the product $[C] \, [C'] :=
+[C C']$ and the unit $[\emptyconf]$; the class map extends linearly to
+$\field\Confs[S]$. The product is natural and associative, commutative and
+unital up to transport, so $\Lam(\Confs)$ is a commutative
+$\field$-algebra, and its series $\series{\Lam(\Confs)}$ are as in
+Definition~\ref{def:series}.
+
+Stellar resolution is the leading instance. By \compI's Lemma ``Stellar
+resolution is a contraction system'', the labelled lists, with the labels
+as types and the contraction of Definition~\ref{def:matching}, satisfy
+(C1)--(C4) and (R), and (U) since a contraction is one labelled
+configuration or undefined; the classes of $\Rk$ are the labelled
+configurations, so $\Lam(\Confs) = \Lam$
+(Proposition~\ref{prop:contraction-stellar}). Throughout this section a
+linear contraction system satisfies (C2), which the operators need to be
+defined on classes; the statements name the other axioms they use.
+
+% ---------------------------------------------------------------------------
+\subsection{Contraction and fusion}\label{contraction:operators}
+% ---------------------------------------------------------------------------
+
+\begin{definition}[Contraction operator]\label{def:contraction}
+Let $\Confs$ be a linear contraction system, $B$ a set of symbols and $R$ a
+set of types. For a configuration $C$, the \emph{contraction operator} and
+the \emph{requirement projection} are
+\begin{leftdisplay}
+\D_B [C] := \sum_{P} [\ctr{C}{P}], \qquad
+\cp_{B,R} [C] := \begin{cases}
+  [C] & \text{if no type of } C \text{ lies in } R \cap \Types_B,\\
+  \zs & \text{otherwise},
+\end{cases}
+\end{leftdisplay}
+the sum running over the pairs $P$ on $B$ of $C$.
+Both extend linearly to $\Lam(\Confs)$ and coefficientwise to
+$\series{\Lam(\Confs)}$.
+\end{definition}
+
+An isomorphism $s \colon C \to C'$ carries the pairs on $B$ of $C$ to those
+of $C'$, and $[\ctr{C'}{sP}] = [(s|)_*(\ctr{C}{P})] = [\ctr{C}{P}]$ by
+(C2); so $\D_B$ is well defined, and so is $\cp_{B,R}$, since transport
+keeps types. In stellar resolution, a pair on $B$ is a pair admissible on
+$B$, its contraction is $\zs$ when it is not solvable, and $\cp_{B,R}$ is
+the requirement projection of Definition~\ref{def:requirement}. Every pair
+has one symbol, so
+\begin{leftdisplay}
+&\D_B \emptyconf = \zs, \qquad \D_\emptyset = 0, \qquad
+  \D_{B \cup B'} = \D_B + \D_{B'} \quad (B \cap B' = \emptyset),
+\end{leftdisplay}
+and $\D_B [C] = \zs$ when no position of $C$ has its type in $\Types_B$.
+Each contraction removes two positions, so $\D_B^k [C] = \zs$ once $2k$
+exceeds the number of positions of $C$: the operator is locally nilpotent,
+with no axiom, and $e^{\D_B} := \sum_k \D_B^k / k!$ is defined on
+$\series{\Lam(\Confs)}$. The types of a product are those of its factors,
+so the proof of Proposition~\ref{prop:closure}(1) applies word for word:
+$\cp_{B,R}$ is an idempotent algebra homomorphism, and
+$\cp_{B,R} \, \cp_{B',R} = \cp_{B \cup B',R}$.
+
+\begin{example}[Contractions]\label{ex:contractions}
+In stellar resolution, with $\sy d(x, y)$ and $\sy f(x)$ terms and
+configurations without labels contracted in $\Alg$:
+\begin{leftdisplay}
+\D_{\sy b} [\sy b^+, \sy b^-, \sy e^+] &= [\sy e^+],\\
+\D_{\sy b} [\sy b^+(x), \sy b^-(y), \sy d(x, y)] &= [\sy d(x, x)]
+  \qquad \text{by } y \mapsto x,\\
+\D_{\sy c} [\sy c^+(x), \sy c^-(\sy f(x))] &= \zs
+  \qquad \text{since } x \eqd \sy f(x) \text{ has no unifier},\\
+\D_{\sy c} \bigl([\sy c^+(x)] \, [\sy c^-(\sy f(x))]\bigr) &= \emptyconf
+  \qquad \text{by } x \mapsto \sy f(y).
+\end{leftdisplay}
+In $\Lam$ the labels stay as they were written while the
+values are instantiated, as in Figure~\ref{configurations:fig-labelled}:
+\begin{leftdisplay}
+\D_{\sy c} \, [\lab{\sy c^-(x)}{\sy c^-(x)}, \lab{\sy e^+(x)}{\sy e^+(x)},
+  \lab{\sy c^+(\sy a)}{\sy c^+(\sy a)}]
+  = [\lab{\sy e^+(\sy a)}{\sy e^+(x)}].
+\end{leftdisplay}
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+% (a) the four pairs of K^2 on b
+\node[ts note, anchor=east] at (-3mm, 0) {(a)};
+\node[ts star=3, anchor=west] (k1) at (0, 0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\node[ts star=3, anchor=west] (k2) at (24mm, 0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\draw[ts link] (k1.one north) to[bend left=70]
+  node[ts colour, above] {$\sy b$} (k1.two north);
+\draw[ts link] (k2.one north) to[bend left=70]
+  node[ts colour, above] {$\sy b$} (k2.two north);
+\draw[ts link] (k1.one south) to[bend right=40]
+  node[ts colour, below] {$\sy b$} (k2.two south);
+\draw[ts link] (k2.one south) to[bend left=40] (k1.two south);
+\draw[ts arrow] ($(k2.east) + (4mm, 0)$) --
+  node[ts colour, above] {$\D_{\sy b}$} ++(10mm, 0) coordinate (o1);
+\node[ts note, anchor=west] at ($(o1) + (2mm, 0)$)
+  {$2 \, [\sy e^+] \, K + 2 \, [\sy b^+, \sy b^-, \sy e^+, \sy e^+]$\\[2pt]
+   $= 4 \, [\sy b^+, \sy b^-, \sy e^+, \sy e^+]$};
+% (b) a fusion is a resolution step
+\begin{scope}[yshift=-25mm]
+\node[ts note, anchor=east] at (-3mm, 0) {(b)};
+\node[ts star=2, anchor=west] (f) at (0, 0)
+  {$\sy c^+(x)$\nodepart{two}$\sy d(x)$};
+\node[ts star=1, anchor=west] (g) at (30mm, 0) {$\sy c^-(\sy a)$};
+\node[ts block, fit=(f)] {};
+\node[ts block, fit=(g)] {};
+\draw[ts link] (f.one north) to[bend left=30]
+  node[ts colour, above] {$\sy c$} (g.north);
+\draw[ts arrow] ($(g.east) + (5mm, 0)$) --
+  node[ts colour, above=1pt] {fusion on $\sy c$} ++(22mm, 0)
+  coordinate (o2);
+\node[ts star=1, anchor=west] at ($(o2) + (3mm, 0)$) {$\sy d(\sy a)$};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Contracting a pair: the four pairs on $\sy b$ of $K^2$, where
+$K = [\sy b^+, \sy b^-, \sy e^+]$. Each arc is one term of
+$\D_{\sy b}(K^2)$. The two arcs above lie inside a copy and give
+$2 \, \D_{\sy b}(K) \, K$; the two below join the copies and give the
+fusion bracket (Definition~\ref{def:fusion})
+$\fus{K}{K}_{\sy b} = 2 \, [\sy b^+, \sy b^-, \sy e^+, \sy e^+]$. (b) The
+fusion bracket of $[\sy c^+(x), \sy d(x)]$ and $[\sy c^-(\sy a)]$ (dashed)
+has the one term that links them, $[\sy d(\sy a)]$: the resolvent of the
+two clauses on $\sy c$.}
+\label{contraction:fig-pair}
+\end{figure}
+
+A pair inside one factor of a product contracts that factor; a pair whose
+ends lie in two factors joins them. The second kind is measured by the
+failure of $\D_B$ to be a derivation.
+
+\begin{definition}[Fusion bracket]\label{def:fusion}
+The \emph{fusion bracket} of $F, G \in \series{\Lam(\Confs)}$ is
+\begin{leftdisplay}
+\fus{F}{G}_B := \D_B(F G) - \D_B(F) \, G - F \, \D_B(G).
+\end{leftdisplay}
+\end{definition}
+
+\begin{proposition}[Fusion is binary resolution]\label{prop:fusion}
+Let $\Confs$ satisfy \textup{(C3)}. For configurations $C_1$ and $C_2$,
+$\fus{[C_1]}{[C_2]}_B$ is the sum of $[\ctr{(C_1 C_2)}{P}]$ over the pairs
+$P$ on $B$ of $C_1 C_2$ with one end in each factor. In stellar resolution
+without labels, each term is obtained from $C_1$ and $C_2$ by binary
+resolution without factoring, the case of Robinson's resolution principle
+with one literal from each clause \cite{Robinson1965}.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+A pair on $B$ of $C_1 C_2$ lies in $C_1$, in $C_2$, or across. For $P$ in
+$C_1$, $\ctr{(C_1 C_2)}{P} = (\ctr{C_1}{P}) \, C_2$ by (C3); for $P$ in
+$C_2$, $\ctr{(C_1 C_2)}{P} = C_1 \, (\ctr{C_2}{P})$ by (C3), with (C2) and
+the commutativity of the product. These terms make $\D_B(C_1) \, C_2 +
+C_1 \, \D_B(C_2)$. Resolution on the literals $f^+(t)$ of $C_1$ and
+$f^-(u)$ of $C_2$, renamed apart, removes them and applies a principal
+unifier of $t \eqd u$ to the rest \cite{Robinson1965}.
+\end{proof}
+
+How far is $\D_B$ from a derivation? Its bracket measures the failure, and
+the bracket is itself a derivation in each argument. A linear operator $\D$
+with $\D(1) = 0$ whose bracket is a derivation in each argument is what
+Grothendieck calls a differential operator of order at most two
+\cite[\S16.8]{EGAIV4}, like the Laplacian; a derivation is one of order at
+most one.
+
+\begin{proposition}[Contraction is of order two]\label{prop:order-two}
+Let $\Confs$ satisfy \textup{(C3)}.
+\begin{enumerate}
+\item For configurations $C_1$, $C_2$ and $C_3$, the pairs of
+  $C_1 C_2 C_3$ lie inside one factor or join two, and
+  \begin{leftdisplay}
+  \D_B(C_1 C_2 C_3) &= \D_B(C_1) C_2 C_3 + C_1 \D_B(C_2) C_3
+    + C_1 C_2 \D_B(C_3)\\
+  &\quad + \fus{C_1}{C_2}_B C_3 + \fus{C_1}{C_3}_B C_2
+    + \fus{C_2}{C_3}_B C_1,
+  \end{leftdisplay}
+  writing $C$ for $[C]$.
+\item The fusion bracket is symmetric and a derivation in each argument:
+  for $F, G, H \in \series{\Lam(\Confs)}$,
+  \begin{leftdisplay}
+  \fus{F}{G}_B = \fus{G}{F}_B, \qquad
+  \fus{F}{G H}_B = \fus{F}{G}_B H + G \fus{F}{H}_B.
+  \end{leftdisplay}
+\end{enumerate}
+So $\D_B$ is a differential operator of order at most two in
+Grothendieck's sense, with $\D_B(1) = \zs$.
+\end{proposition}
+% status: by hand, proof in the paper; computed, check C5 of the checks
+% appendix, for stellar configurations without labels
+
+The pairs of a product lie inside one factor or join two, and (C3)
+contracts inside a factor, which gives~(1); expanding the bracket with~(1)
+gives~(2) (Appendix~\ref{app:proofs-contraction}).
+
+Contraction keeps types, commutes with itself, and leaves alone what has
+nothing on the contracted symbols; each law uses its own axioms.
+
+\begin{proposition}[Laws of contraction]\label{prop:laws}
+For sets of symbols $B$ and $B'$, a set of types $R$, and
+$F, G \in \series{\Lam(\Confs)}$:
+\begin{leftdisplay}
+&\textup{(1)} && \D_B \D_{B'} = \D_{B'} \D_B
+  && \text{under (C1) and (C4)},\\
+&\textup{(2)} && \cp_{B,R} \, \D_{B'} = \D_{B'} \, \cp_{B,R}
+  && \text{under (C1), if } B \cap B' = \emptyset,\\
+&\textup{(3)} && \D_B(F G) = \D_B(F) \, G, \quad \fus{F}{G}_B = \zs
+  && \text{under (C3), if } G \text{ is off } B,
+\end{leftdisplay}
+where $G$ is \emph{off} $B$ when no configuration of $G$ has a position
+whose type lies in $\Types_B$. In stellar resolution without labels, (2) holds with the
+completeness projection, and~(3) for $G \in \series{\Free{B}}$.
+\end{proposition}
+% status: partly Lean: stellar resolution without labels,
+% Contraction.contraction_comm (1), Contraction.closure_comp_contraction (2,
+% completeness) and Contraction.contraction_mul_of_mem_free (3, the first
+% identity), at main 5614c167; by hand: the rest, proof in the paper;
+% computed, check C5 of the checks appendix, without labels
+
+Under (C1) the pairs of a contraction are the pairs of the configuration
+disjoint from the contracted one, and (C4) makes the two orders agree,
+which gives~(1); a pair on $B'$ has no position on $B$, and (C1) keeps the
+other types, which gives~(2); and~(3) is (C3) (Appendix~\ref{app:proofs-contraction}).
+
+What does the exponential of $\D_B$ count? Its factorials count the orders
+in which the pairs of a matching are contracted. For a configuration $C$
+and a matching $N$ of $C$ with $k$ pairs, the \emph{averaged value} of $N$
+is, under (C1),
+\begin{leftdisplay}
+\val(C, N) := \frac{1}{k!} \sum_{\sigma} [\ctr{C}{\sigma}] \in
+  \Lam(\Confs),
+\end{leftdisplay}
+summed over the $k!$ orderings $\sigma$ of $N$. By (C2),
+$\val(s_* C, sN) = \val(C, N)$ for every bijection $s$, and by
+Lemma~\ref{lem:contraction-pairs}, $\val(C, N) = [\ctr{C}{N}]$ under (C4).
+
+\begin{proposition}[Matching identity]\label{prop:matching}
+Let $\Confs$ satisfy \textup{(C1)}. For a configuration $C$ and $k \ge 0$,
+and hence in total,
+\begin{leftdisplay}
+\frac{\D_B^k}{k!} [C] = \sum_{\substack{N \text{ matching on } B\\
+  |N| = k}} \val(C, N), \qquad
+e^{\D_B} [C] = \sum_{N \text{ matching on } B} \val(C, N).
+\end{leftdisplay}
+Under \textup{(C4)}, $\val(C, N) = [\ctr{C}{N}]$. In stellar resolution,
+for every labelled configuration $K$,
+\begin{leftdisplay}
+e^{\D_B} K = \sum_{M \text{ solvable matching on } B} \ctr{K}{M},
+\end{leftdisplay}
+and the same holds in $\Alg$.
+\end{proposition}
+% status: partly Lean: stellar resolution without labels,
+% Contraction.contraction_pow_ofFamily and
+% Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: the
+% rest, proof in the paper; computed indirectly, through checks C1 to C3 and
+% L1 of the checks appendix
+
+\begin{proof}
+By induction on $k$, $\D_B^k [C]$ is the sum of $[\ctr{C}{(P_1, \dots,
+P_k)}]$ over the sequences of pairwise disjoint pairs on $B$ of $C$: by
+(C1), the pairs on $B$ of a configuration of
+$\ctr{C}{(P_1, \dots, P_{j-1})}$ are the pairs on $B$ of $C$ disjoint from
+$P_1, \dots, P_{j-1}$. A matching with $k$ pairs arises from each of its
+$k!$ orderings. Under (C4), Lemma~\ref{lem:contraction-pairs} gives
+$\val(C, N) = [\ctr{C}{N}]$; in stellar resolution $\ctr{K}{M}$ is $\zs$
+when $M$ is not solvable.
+\end{proof}
+
+For $K^2$ above, the matching identity gives
+$\D_{\sy b}^2(K^2)/2 = 2 \, [\sy e^+, \sy e^+]$: the two matchings that
+link every literal on $\sy b$, two loops or one cycle. A matching does not
+factor into its pairs, since its solvability is decided neither by its
+pairs nor by its pairs of pairs (Example~\ref{ex:each-not-both}). This is
+where execution with variables departs from the ground case of
+Section~\ref{sec:classical}, where each pair contributes on its own.
+
+% ---------------------------------------------------------------------------
+\subsection{The correspondence and the axioms}\label{contraction:correspondence}
+% ---------------------------------------------------------------------------
+
+What does the formula compute in a linear contraction system? It takes
+copies, contracts them in every way, keeps the complete outcomes and then
+the connected ones; each of these steps uses one axiom. A \emph{groupoid
+over} $\Rk$ (\compI, Section ``Contraction systems'') is a groupoid $X$
+with finite hom-sets and a functor $p \colon X \to \Rk$, written
+$p(x) = (S_x, C_x)$, with a weight $w(x)$ and a degree $n(x)$ for each
+object, equal on isomorphic objects; here the weights lie in $\field$ and
+the degrees are at least $1$. Its \emph{series} is
+\begin{leftdisplay}
+\mu(X) := \sum_{[x]} \frac{w(x)}{\lvert\Aut x\rvert} \, z^{n(x)} \, [C_x],
+\end{leftdisplay}
+summed over the classes of objects, a series when $X$ has finitely many
+classes in each degree. The groupoid $\Fam(X)$ of \compI\ has as objects
+the finite families $F = (x_v)_{v \in V}$ of objects, over the product
+$C_F := \prod_v C_{x_v}$ on the positions $(v, r)$, with the weight
+$\prod_v w(x_v)$ and the degree $\sum_v n(x_v)$; a morphism $(\phi, g)$ is
+a bijection $\phi$ of the index sets with morphisms
+$g_v \colon x_v \to x'_{\phi(v)}$, acting on positions by
+$(v, r) \mapsto (\phi(v), p(g_v)(r))$. An \emph{interaction} of $X$ on $B$
+is a pair $\Gamma = (F, N)$ of a family and a matching $N$ on $B$ of
+$C_F$, and an isomorphism $(F, N) \to (F', N')$ is a morphism of $\Fam(X)$
+whose bijection of positions carries $N$ onto $N'$. The interaction is
+\emph{connected} when $V$ is nonempty and every two of its instances are
+joined by a path of pairs of $N$, and \emph{complete} for $R$ when every
+position of $C_F$ whose type lies in $R \cap \Types_B$ is in a pair of $N$.
+It has the weight $w(\Gamma)$ and the degree $n(\Gamma)$ of $F$, and the
+value $\val(\Gamma) := \val(C_F, N)$.
+
+\begin{theorem}[Contraction correspondence]%
+\label{thm:contraction-correspondence}
+Let $\Confs$ be a linear contraction system that satisfies
+\textup{(C1)}--\textup{(C3)}, $B$ a set of symbols and $R$ a set of types,
+and let $X$ be a groupoid over $\Rk$ with weights in $\field$, degrees at
+least $1$ and finitely many classes in each degree. Then
+\begin{leftdisplay}
+\log \cp_{B,R} \, e^{\D_B} e^{\mu(X)} = \sum_{[\Gamma]}
+  \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
+  \val(\Gamma),
+\end{leftdisplay}
+summed over the classes of the connected interactions of $X$ on $B$ that
+are complete for $R$, a finite sum in each degree. Under \textup{(C4)},
+$\val(\Gamma) = [\ctr{C_F}{N}]$, the class of the global contraction.
+Under \textup{(C4)} and \textup{(U)}, the classes with
+$\val(\Gamma) \ne \zs$ are those of \compI's execution
+$\Int_{(B,R)}(X)$, and $\val(\Gamma)$ is the class of the residual.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+In degree $n$ an interaction has at most $n$ instances, each of degree at
+most $n$, and finitely many matchings, so the sum is finite in each degree;
+$\cp_{B,R} \, e^{\D_B}$ fixes the term $1$ of degree $0$, so the logarithm
+is defined.
+
+\emph{Copies.} Let $\kappa$ run over the classes of objects of $X$, with
+representatives $x_\kappa$, and let $a_\kappa := w(x_\kappa) \,
+z^{n(x_\kappa)} [C_{x_\kappa}] / \lvert\Aut x_\kappa\rvert$, so that
+$\mu(X) = \sum_\kappa a_\kappa$. A class of families is given by the
+number $m_\kappa$ of its members in each class $\kappa$, and is
+represented by the family $F_m$ with $m_\kappa$ copies of $x_\kappa$. An
+automorphism of $F_m$ permutes the copies of each $x_\kappa$ and has a
+component in $\Aut x_\kappa$ at each copy, so $\lvert\Aut F_m\rvert =
+\prod_\kappa m_\kappa! \, \lvert\Aut x_\kappa\rvert^{m_\kappa}$. As
+$[C_{F_m}] = \prod_\kappa [C_{x_\kappa}]^{m_\kappa}$, with weights
+multiplied and degrees added,
+\begin{leftdisplay}
+\sum_{[F]} \frac{w(F)}{\lvert\Aut F\rvert} \, z^{n(F)} [C_F]
+  = \sum_m \prod_\kappa \frac{a_\kappa^{m_\kappa}}{m_\kappa!}
+  = \prod_\kappa e^{a_\kappa} = e^{\mu(X)},
+\end{leftdisplay}
+where the product converges because finitely many $\kappa$ have degree at
+most $n$, for each $n$.
+
+\emph{Matchings and projection.} By Proposition~\ref{prop:matching},
+$e^{\D_B} [C_F] = \sum_N \val(C_F, N)$ over the matchings $N$ on $B$ of
+$C_F$. By (C1), every configuration of $\ctr{C_F}{\sigma}$ has the types of
+$C_F$ outside $\bigcup N$, so $\cp_{B,R} \val(C_F, N)$ is
+$\val(C_F, N)$ when $(F, N)$ is complete for $R$, and $\zs$ otherwise.
+
+\emph{Orbits.} The group $\Aut F$ acts on the complete matchings on $B$ of
+$C_F$ through its bijections of positions, which carry $C_F$ to itself, so
+$\val(C_F, gN) = \val(C_F, N)$ by (C2). The interactions $(F, N)$ and
+$(F, N')$ are isomorphic exactly when $N' = gN$ for some $g \in \Aut F$,
+and the stabiliser of $N$ is $\Aut(F, N)$. Summing over orbits,
+\begin{leftdisplay}
+\cp_{B,R} \, e^{\D_B} e^{\mu(X)} = \sum_{[\Gamma]}
+  \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
+  \val(\Gamma),
+\end{leftdisplay}
+over the classes of all interactions on $B$ complete for $R$, connected or
+not, the empty one included.
+
+\emph{Components.} The pairs of $N$ make a graph on the instances, and
+$\Gamma$ is the union of the connected interactions $\Gamma_1, \dots,
+\Gamma_l$ on its components; $\Gamma$ is complete exactly when each
+$\Gamma_j$ is, weights multiply and degrees add. An isomorphism carries
+components onto components, so, as for families of objects, the classes of
+interactions correspond to the finite multisets of classes of connected
+interactions, and $\lvert\Aut\Gamma\rvert = \prod_\lambda m_\lambda! \,
+\lvert\Aut\Gamma_\lambda\rvert^{m_\lambda}$ when $\Gamma$ has $m_\lambda$
+components in the class $\lambda$. It remains to show
+$\val(\Gamma) = \prod_j \val(\Gamma_j)$: then the last sum is the
+exponential of the sum of the theorem, as in the first step, and taking
+logarithms proves the theorem. Up to the transport that groups the
+positions by components, which (C2) carries through contractions,
+$C_F = D_1 \cdots D_l$, where $D_j$ is the product over the instances of
+$\Gamma_j$, and $N = N_1 \sqcup \dots \sqcup N_l$. By (C3), with (C2) and
+commutativity, contracting a pair of $N_j$ contracts the factor $D_j$ and
+keeps the others, and by (C1) the other pairs remain pairs; so
+$\ctr{C_F}{\sigma} = \prod_j \ctr{D_j}{\sigma_j}$ for every ordering
+$\sigma$ of $N$, where $\sigma_j$ is the ordering of $N_j$ that $\sigma$
+induces. Each family $(\sigma_j)_j$ of orderings is induced by
+$\lvert N\rvert! / \prod_j \lvert N_j\rvert!$ orderings of $N$, the
+shuffles, so
+\begin{leftdisplay}
+\val(C_F, N) = \frac{1}{\lvert N\rvert!} \sum_\sigma \prod_j
+  [\ctr{D_j}{\sigma_j}]
+  = \prod_j \frac{1}{\lvert N_j\rvert!} \sum_{\sigma_j}
+  [\ctr{D_j}{\sigma_j}] = \prod_j \val(\Gamma_j).
+\end{leftdisplay}
+
+\emph{Under (C4) and (U).} By Lemma~\ref{lem:contraction-pairs},
+$\val(\Gamma) = [\ctr{C_F}{N}]$. Under (U) this is $\zs$ or the class of
+one configuration, and it is nonzero exactly when $N$ is solvable in the
+sense of \compI. The selection $(B, R)$ of \compI\ puts one mark on every
+pair on $B$ and requires the types in $R \cap \Types_B$, so the connected
+complete interactions with a solvable matching are the objects of
+$\Int_{(B,R)}(X)$, with the residual $\ctr{C_F}{N}$.
+\end{proof}
+
+So (C1) makes the averaged value meaningful and lets the projection read
+completeness, (C2) lets symmetries act, and (C3) splits values over
+components, which is what the logarithm needs. Axiom (C4) is exactly what
+makes the averaged value the global contraction: given (C1), it holds
+exactly when every ordering of every matching contracts to the global
+contraction (Lemma~\ref{lem:contraction-pairs}). Table~\ref{tab:axioms}
+lists, beside the standing axiom (C2), the axioms that each result on the
+operator uses; the flow, the staging law and the exact conditions use them
+through the propositions of this section. The flow equation needs only the order two of
+$\D_B$, while the law $\Flow_\tau \Flow_{\tau'} = \Flow_{\tau + \tau'}$ for
+parameter vectors, which mixes several symbols, uses
+Proposition~\ref{prop:laws}(1); for multiples of one set of symbols it
+needs nothing.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+result & & axioms used\\
+\midrule
+fusion, order two & Props.~\ref{prop:fusion}, \ref{prop:order-two}
+  & (C3)\\
+laws (1), (2), (3) & Prop.~\ref{prop:laws}
+  & (C1) and (C4); (C1); (C3)\\
+matching identity & Prop.~\ref{prop:matching} & (C1)\\
+correspondence & Thm.~\ref{thm:contraction-correspondence}
+  & (C1), (C3)\\
+\quad with global contractions & & (C1), (C3), (C4)\\
+flow equation & Thm.~\ref{thm:flow} & (C3)\\
+\quad its semigroup law & & (C1), (C4)\\
+staging adds multiplicities & Thm.~\ref{thm:multiplicities}
+  & (C1), (C4)\\
+necessity of the exact conditions & Thm.~\ref{thm:classification}
+  & (R)\\
+\quad for the module law & & products realised\\
+\bottomrule
+\end{tabular}
+\caption{The axioms that each result uses, beside (C2), which every result
+uses since the operators need it. (U) is used only to read the sums
+through the groupoids of \protect\compI. Products are realised when every
+two complementary types are the types of two configurations on one
+position each whose product contracts along its pair to a nonzero
+combination.}
+\label{tab:axioms}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\subsection{Instances}\label{contraction:instances}
+% ---------------------------------------------------------------------------
+
+Which systems satisfy the axioms? Stellar resolution does, with and without
+labels, and so does a system with no terms at all.
+
+\begin{proposition}[Stellar resolution]\label{prop:contraction-stellar}
+\leavevmode
+\begin{enumerate}
+\item Labelled configurations form a linear contraction system that
+  satisfies \textup{(C1)}--\textup{(C4)}, \textup{(U)} and \textup{(R)}:
+  the types are the expressions up to renaming, with complementarity of
+  literals, the configurations on $S$ are the labelled lists on $S$ up to
+  variants fixing positions, and contraction is that of
+  Definition~\ref{def:matching}. Its algebra is $\Lam$, and
+  $\D_B$ and $\cp_{B,R}$ are the operators on $\Lam$ given by
+  Definition~\ref{def:contraction}.
+\item Configurations without labels form a linear contraction system with
+  the same properties: the types are the signed symbols $f^s$, with
+  $f^s \dual f^{\bar s}$, and one more type, complementary to none, for
+  the plain terms; the configurations on $S$ are the lists on $S$ up to
+  variants fixing positions, and contraction is \compI's Definition
+  ``Contraction along a matching''. Its algebra is $\Alg$, and
+  $\cp_{B,\Types}$ is the completeness projection $\cp_B$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper; (1) cites [I] Lemma "Stellar
+% resolution is a contraction system"
+
+Part~(1) is \compI's lemma, with (U) since a contraction is one labelled
+configuration or undefined; part~(2) follows in the same way from the
+results of \compI\ on lists (Appendix~\ref{app:proofs-contraction}).
+
+The labelled and unlabelled operators agree once the labels are forgotten,
+because each value is an instance of its label.
+
+\begin{proposition}[Forgetting the labels]\label{prop:forget}
+For every set of symbols $B$, and with no condition on any obligations,
+\begin{leftdisplay}
+\Forget \circ \D_B = \D_B \circ \Forget, \qquad
+\Forget \fus{G}{H}_B = \fus{\Forget G}{\Forget H}_B
+  \qquad (G, H \in \series{\Lam}).
+\end{leftdisplay}
+\end{proposition}
+% status: by hand, proof in the paper; computed, check L6 of the checks
+% appendix (with freezing)
+
+\begin{proof}
+By Lemma~\ref{lem:labels-values}, the pairs of a labelled configuration $K$
+that are admissible on $B$ and solvable are the solvable pairs on $B$ of
+$\Forget(K)$, with $\Forget(\ctr{K}{P}) = \ctr{\Forget(K)}{P}$. The bracket
+follows, since $\Forget$ is an algebra homomorphism
+(Proposition~\ref{prop:polynomial}).
+\end{proof}
+
+Here (W1) is used, through Lemma~\ref{lem:labels-values}: without it,
+$\D_{\sy c}$ would give $\zs$ on $[\lab{\sy c^+}{\sy c^+},
+\lab{\sy c^-}{\sy c^+}]$, whose values $[\sy c^+, \sy c^-]$ contract to
+$\emptyconf$. The axioms cannot decide such questions: labels, (W1) and
+descent are specific to the calculus.
+
+What, in stellar resolution, does unification contribute? Exactly (C4) and
+(U). Axiom (C1) holds because a residual keeps its labels, (C2) because
+renumbering positions changes no equation, and (C3) because a principal
+unifier maps the variables outside its equations injectively to fresh
+variables (\compI, Lemma ``Locality''). Axiom (C4) is \compI's Fact
+``Staged unification'': if $\theta$ is a principal unifier of $E_1$ and
+$\rho$ a principal unifier of $E_2[\theta]$, then
+\begin{leftdisplay}
+\theta\rho \text{ is a principal unifier of } E_1 \cup E_2,
+\end{leftdisplay}
+and (U) is the existence of principal unifiers. The proof of that fact
+uses only that unifiers compose and that principal ones exist, so it holds
+verbatim for unification modulo any equational theory in which every
+solvable finite set of equations has a principal unifier, a \emph{unitary}
+theory \cite{BaaderSnyder2001}. Contraction does not need terms at all.
+
+\begin{example}[Relational contraction]\label{ex:contraction-relational}
+Let $\mathbb{S}$ be a commutative semiring without zero divisors, such as
+the Booleans $\mathbb{B}$, the natural numbers $\mathbb{N}$ or a field,
+and fix a nonempty finite set $X_a$ for each symbol $a$. The types are the
+signed symbols $a^s$, with $a^s \dual a^{\bar s}$. A configuration on $S$
+with the types $(a_r^{s_r})_{r \in S}$ is a nonzero function
+$T \colon \prod_{r \in S} X_{a_r} \to \mathbb{S}$, a tensor with one index
+for each position; transport renumbers the indices, and the product is the
+tensor product, $(T T')(i, i') := T(i) \, T'(i')$, which is nonzero since
+$\mathbb{S}$ has no zero divisors. Contraction along a
+matching $N$ sums over the indices of each pair set equal,
+\begin{leftdisplay}
+(\ctr{T}{N})(i) := \sum_{j} T(i, j),
+\end{leftdisplay}
+over the assignments $j$ of the positions of $\bigcup N$ that agree on
+each pair, and gives this function if it is nonzero and $\zs$ otherwise.
+This is the join-project step of conjunctive queries and of constraint
+satisfaction over $\mathbb{B}$, counting over $\mathbb{N}$, and the
+contraction of tensor networks over a field. The system satisfies
+(C1)--(C4), (U) and (R). Types are kept, and renumbering commutes with the
+sums. As functions $\ctr{(T T')}{N} = (\ctr{T}{N}) \, T'$, and a product of
+nonzero tensors is nonzero: this is (C3). Axiom (C4) is the exchange of
+finite sums. For (R), the tensor on one position that is $1$ everywhere has
+any given type, and the tensor on two positions that is $1$ at one point
+$(x, x)$ and $0$ elsewhere has the contraction $1$.
+
+On $X_a = \{0, 1\}$, let $\mathrm{N}$ and $\mathrm{Q}$ be the
+configurations on two positions with the types $a^+$ and $a^-$ given by the
+swap and the identity: $\mathrm{N}(x, y) = 1$ when $y = 1 - x$,
+$\mathrm{Q}(x, y) = 1$ when $y = x$, and $0$ otherwise. The programme
+$\mathrm{N} + \mathrm{Q}$, with trivial groups and with weights and degrees
+$1$, has the series $z [\mathrm{N}] + z [\mathrm{Q}]$; execute it on $a$
+under completeness, $R = \Types$. A connected complete interaction is a
+cycle of $k$ instances, each linking its $a^+$ to the $a^-$ of the next,
+and its contraction is the trace of the product of its matrices: $2$, or
+$1$ over $\mathbb{B}$, when the number of $\mathrm{N}$ is even, and $0$
+when it is odd. Of the $2^k$ words of length $k$ in $\mathrm{N}$ and
+$\mathrm{Q}$, $2^{k-1}$ have an even number of $\mathrm{N}$; a class of
+cycles whose word has the least period $d$ is read as $d$ of the words and
+has $k/d$ automorphisms, the rotations that keep its word. So
+Theorem~\ref{thm:contraction-correspondence} gives, over $\mathbb{B}$ and
+over $\mathbb{N}$,
+\begin{leftdisplay}
+\sum_{k \ge 1} \frac{2^{k-1}}{k} \, z^k \, \emptyconf
+  = -\tfrac12 \log(1 - 2z) \, \emptyconf, \qquad
+\sum_{k \ge 1} \frac{2^{k-1}}{k} \, z^k \, [2].
+\end{leftdisplay}
+Over $\mathbb{N}$ the configurations on no position are the nonzero
+numbers, and $[2] \ne 2 \, \emptyconf$. The total mass $\nu[T] :=
+\sum_i T(i)$ is an algebra homomorphism to $\field$, and it sends the
+second series to
+\begin{leftdisplay}
+\sum_{k \ge 1} \frac{2^k}{k} \, z^k = -\log(1 - 2z)
+  = -\log \det\bigl(1 - z(\mathrm{N} + \mathrm{Q})\bigr),
+\end{leftdisplay}
+since $\mathrm{N} + \mathrm{Q}$ has the eigenvalues $2$ and $0$. The
+logarithm of a determinant comes with counts, not with sets.
+\end{example}
+
+% ---------------------------------------------------------------------------
+\subsection{Separating instances}\label{contraction:separating}
+% ---------------------------------------------------------------------------
+
+Are the axioms independent where the results use them? Unification modulo
+commutativity, which is not unitary, keeps (C1)--(C3) and loses (C4). Let $\sy f$ be a binary symbol, \emph{commutative}:
+$\sy f(t, t') = \sy f(t', t)$ for all terms $t$ and $t'$. Unification modulo commutativity
+is finitary: every finite set of equations has a finite minimal complete
+set of unifiers, unique up to equivalence \cite{BaaderSnyder2001}. In
+\emph{commutative contraction}, configurations are as in
+Proposition~\ref{prop:contraction-stellar}(2), with terms taken modulo
+commutativity, and $\ctr{C}{N}$ is the sum, over a minimal complete set of
+unifiers of $E(N)$, of the contractions that they give. Axioms (C1) and
+(C2) hold as for syntactic unification, and so does (C3). For a matching
+$N$ of $C$, the equations $E(N)$ have no variable of $C'$, so a minimal
+complete set of unifiers of $E(N)$ can be chosen to fix the variables of
+$C'$ and to introduce none of them; each such unifier then contracts
+$C C'$ to its contraction of $C$ times $C'$, and summing over the set
+gives $\ctr{(C C')}{N} = (\ctr{C}{N}) \, C'$.
+
+\begin{proposition}[Commutative unification fails staging]%
+\label{prop:contraction-commutative}
+In commutative contraction, with $\sy g$ not commutative, let
+\begin{leftdisplay}
+C := [\sy a^+(\sy f(x, y)), \sy r^+(\sy g(x, y))] \,
+  [\sy a^-(\sy f(u, v)), \sy b^+(u), \sy b^-(v)],
+\end{leftdisplay}
+with its pair $P$ on $\sy a$ and its pair $Q$ on $\sy b$. Then
+\begin{leftdisplay}
+\ctr{(\ctr{C}{P})}{Q} = 2 \, [\sy r^+(\sy g(u, u))], \qquad
+\ctr{(\ctr{C}{Q})}{P} = \ctr{C}{\{P, Q\}} = [\sy r^+(\sy g(u, u))].
+\end{leftdisplay}
+So \textup{(C4)} fails, $\D_{\sy a} \D_{\sy b} [C] \ne \D_{\sy b}
+\D_{\sy a} [C]$ and $\val(C, \{P, Q\}) = \frac32 [\sy r^+(\sy g(u, u))]$.
+Let $K_1$ and $K_2$ be the two factors of $C$, $S := z [K_1] + z [K_2]$,
+and $S_B := \log \cp_B \, e^{\D_B} e^S$, with the completeness projection
+$\cp_B := \cp_{B,\Types}$. The coefficients of $z^2 [\sy r^+(\sy g(u, u))]$
+in $(S_{\sy a})_{\sy b}$, in $(S_{\sy b})_{\sy a}$ and in
+$S_{\{\sy a, \sy b\}}$ are $2$, $1$ and $\frac32$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The equation $\sy f(x, y) \eqd \sy f(u, v)$ has two minimal unifiers,
+$\{x \mapsto u, y \mapsto v\}$ and $\{x \mapsto v, y \mapsto u\}$, and
+contracting the pair on $\sy b$ afterwards identifies their results; if
+the pair on $\sy b$ is contracted first, the equation becomes
+$\sy f(x, y) \eqd \sy f(v, v)$, which has one (Appendix~\ref{app:proofs-contraction}).
+
+So staging, the residual form of the correspondence and the first law of
+contraction need (C4), while the correspondence with averaged values holds
+without it. \compI\ gives a system without terms that satisfies
+(C1)--(C3) and (R) and fails (C4): only matchings of at most one pair
+contract there (Proposition ``Each property is needed'' in \compI). The
+other separations are computed, by brute force against the operator on
+small configurations.
+
+\begin{observation}[Further separating instances]%
+\label{obs:contraction-separating}
+\leavevmode
+\begin{enumerate}
+\item Unification with a bound on the depth of terms, in which a
+  contraction that would create a term deeper than the bound is $0$,
+  satisfies \textup{(C1)}--\textup{(C3)} and fails \textup{(C4)}.
+\item Unification with rigid variables, which are never renamed apart, so
+  that the product juxtaposes lists as they are and a contraction applies
+  its unifier to the whole list, satisfies \textup{(C1)}, \textup{(C2)} and
+  \textup{(C4)} and fails \textup{(C3)}. So staging adds multiplicities
+  there (Theorem~\ref{thm:multiplicities}), while the correspondence fails
+  in degree $3$.
+\end{enumerate}
+\end{observation}
+% status: computed, brute force against the operator on small
+% configurations; not among the checks of the checks appendix
+
+The axioms have a precedent. Getzler and Kapranov present a modular operad
+by compositions, which join two operations along a leg of each, and
+contractions, which join two legs of one operation, subject to coherence
+conditions \cite[Thm~3.7]{GetzlerKapranov1998}. Writing the composition
+of $a$ and $b$ along $p$ and $q$ as the contraction of the pair $\{p, q\}$
+of their product, $a \circ_{pq} b := \ctr{(a b)}{\{p, q\}}$, these
+conditions follow from (C1)--(C4). They do not give locality (C3), which
+is about the product of configurations that are not linked: what a
+modular operad does not have is that product itself, types that decide
+which pairs may be linked, and the projection $\cp_{B,R}$. On cycle indices the
+execution formula takes the shape of their formula for the characteristic
+of a free modular operad \cite[(8.11) and Thm~8.13]{GetzlerKapranov1998},
+with the requirement projection inserted
+(Corollary~\ref{thm:cycle-index}).
+
+So the formula needs (C1)--(C3), staging needs (C1) and (C4), and the
+necessity of the exact conditions needs realisation, and, for the module
+law, a realisation of products; stellar resolution has
+them all, and (C4) and (U) are what its staged unification contributes.
+On programmes, where
+(C4) makes each coefficient a sum of residuals, the formula becomes the
+execution of the next section.
