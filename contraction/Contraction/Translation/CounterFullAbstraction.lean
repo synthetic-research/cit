@@ -6,7 +6,7 @@ import Contraction.Matrix.BoundaryFullAbstraction
 
 The observation is actual augmented weighted execution after indexed
 gluing. A context uses only the named boundary states. No statement
-about arbitrary CIT compositions is made here.
+about arbitrary compositions is made here.
 -/
 
 namespace Contraction

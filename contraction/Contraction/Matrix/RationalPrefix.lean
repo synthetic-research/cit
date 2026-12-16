@@ -48,8 +48,9 @@ theorem eq_zero_of_polynomial_mul_prefix
     _ = geometric (1 - q) * (q * f) := by rw [← mul_assoc, hi]
     _ = 0 := by rw [h, hp0, mul_zero]
 
-/-- Equality through a certified bound on the cross-multiplied
-numerator implies exact equality of rational formal series. -/
+/-- Equality of coefficients up to a bound on the degree of the
+cross-multiplied numerator implies exact equality of rational formal
+series. -/
 theorem eq_of_rational_prefix_bound
     (f g : PowerSeries R) (p₁ p₂ q₁ q₂ : Polynomial R) (N : Nat)
     (hq₁ : q₁.coeff 0 = 1) (hq₂ : q₂.coeff 0 = 1)

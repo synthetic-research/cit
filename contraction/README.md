@@ -118,6 +118,61 @@ The mathematical proof was checked at commit
 The independent matrix modules are kept outside the first-paper translation directory;
 their declaration names are unchanged.
 
+## Independent counters and boundary observation
+
+The following modules extend the cyclic-word measurement to programmes of independent
+unary counters with a finite control, and observe such programmes through contexts on a
+boundary. They formalise results developed in
+[research issue #672](https://github.com/synthetic-research/transcendental-syntax/issues/672).
+The core supplies the term-level results: a word of counter rules has a closed path exactly
+when its charge is zero (`TranscendentalSyntax/Terms/UnaryCounter.lean`, with the indexed
+and tuple forms in `UnaryCounterIndexed.lean` and `CounterTuple.lean`); and the accepted
+closed interactions of a counter programme are, up to isomorphism, those of the nonempty
+control-compatible words whose charge is zero in every counter
+(`TranscendentalSyntax/Execution/CounterCyclicWord.lean`).
+
+| Module | Formalised result |
+| --- | --- |
+| `Contraction/Matrix/SeriesEquiv.lean` | Formal power series of matrices and matrices of formal power series are isomorphic as rings (`coefficientEquiv`); traces and constant coefficients are read coefficientwise. |
+| `Contraction/Matrix/FormalGeometric.lean` | Coefficientwise sums of series of increasing order, and the geometric series of a formal power series with zero constant coefficient: a two-sided inverse of `1 - a` over any ring. |
+| `Contraction/Matrix/SeriesGeometric.lean` | The geometric inverse of a matrix of formal power series whose entries have zero constant coefficient: a two-sided inverse of `1 - A`, each coefficient a finite partial sum of powers. |
+| `Contraction/Matrix/TraceDerivative.lean` | Derivations act entrywise on matrices: Leibniz's rule for products, commutation with the trace, and `D tr(M^(b+1)) = (b+1) tr(M^b D(M))` (`derivation_trace_pow_succ`). |
+| `Contraction/Matrix/FirstVariation.lean` | Jacobi's formula in factored form: if `D(A) = A C` entrywise then `D(det A) = det A · tr C`, with no inverse in the base ring (`derivation_det_factored`). |
+| `Contraction/Matrix/FormalHarmonic.lean` | The harmonic trace `Σ_{k≥1} tr(A^k)/k` of a matrix of formal power series with zero constant coefficients over a commutative ℚ-algebra, and its derivative `tr((1 - A)⁻¹ A')` (`derivative_harmonic`). |
+| `Contraction/Matrix/FormalLogDet.lean` | The formal series `-log(1 - a)`, and the trace–log identity: the harmonic trace is `-log det(1 - A)` (`harmonic_eq_negLogDet`). |
+| `Contraction/Matrix/ControlTrace.lean` | Adjacency matrices of indexed control edges with additive charges: the charge-`b` coefficient of `tr(A^(n+1))` is the total weight of the closed control-compatible indexed words of charge `b` (`trace_charge_coeff`). |
+| `Contraction/Matrix/DegreeCharge.lean` | A joint degree–charge algebra regrouped as formal power series with charge-polynomial coefficients (`regroup`, injective), and the projection onto one charge (`chargeProjection`), at zero the Laurent constant term. |
+| `Contraction/Matrix/BoundaryElimination.lean` | Eliminating hidden states: the effective boundary matrix `A + U (1 - D)⁻¹ V`, and `det(1 - M) = det(1 - D) · det(1 - A - U (1 - D)⁻¹ V)` for the block matrix `M` (`det_one_sub_fromBlocks`). |
+| `Contraction/Matrix/BoundaryHarmonic.lean` | Formal logarithms of products add (`negLogOneSub_one_sub_mul`), so the harmonic trace of a block matrix is that of the hidden block plus that of the effective boundary matrix (`harmonic_fromBlocks`). |
+| `Contraction/Matrix/BoundaryResponse.lean` | The boundary block of the geometric inverse of a block matrix is the geometric inverse of its effective boundary matrix. |
+| `Contraction/Matrix/BoundaryContext.lean` | The measurement of a matrix, the charge-zero part of its harmonic trace; a boundary context changes only the boundary block, so a closed measurement is the hidden measurement plus that of the effective boundary with the context (`measurement_add_context`). |
+| `Contraction/Matrix/EdgeProbe.lean` | One-edge probes: an edge of weight `t` from `j` to `i` multiplies `det(1 - E)` by `1 - t (1 - E)⁻¹_{ij}` and adds `-log(1 - t (1 - E)⁻¹_{ij})` to the harmonic trace. |
+| `Contraction/Matrix/ChargeProbe.lean` | Degree-one, unit-weight probes of opposite charge: the charge-zero parts of `-log(1 - probe_b · f)` over all charges `b` determine `f` (`eq_of_projected_log_probes`). |
+| `Contraction/Matrix/BoundaryFullAbstraction.lean` | Full abstraction for boundary pairs, an effective matrix and a hidden scalar: two pairs are equal iff every boundary context gives equal closed measurements, and the empty context with the one-edge probes already decides (`boundary_pair_eq_iff_contexts`, `boundary_pair_eq_iff_probes`). |
+| `Contraction/Matrix/BlockFullAbstraction.lean` | The same for open block systems whose hidden index types may differ: equal effective boundary matrices and hidden measurements iff equal closed measurements in every boundary context (`block_contexts_iff_boundary`). |
+| `Contraction/Matrix/RationalPrefix.lean` | Two rational formal power series whose denominators have constant coefficient one are equal iff their coefficients agree up to a bound computed from the degrees of the four polynomials (`rational_eq_iff_prefix`). |
+| `Contraction/Matrix/PolynomialResponse.lean` | Degree bounds for determinants and adjugates of polynomial matrices; each entry of `(1 - A)⁻¹` is the adjugate entry over `det(1 - A)` (`polynomial_geometric_numerator`). |
+| `Contraction/Matrix/FiniteBoundary.lean` | Effective boundaries of polynomial block systems with entry degrees at most `ell` are equal iff their boundary responses agree through degree `(\|B ⊕ H₁\| + \|B ⊕ H₂\| - 1) · ell` (`polynomial_effective_eq_iff_prefix`). |
+| `Contraction/Matrix/LogLeadingCoefficient.lean` | At the first degree where two series with zero constant coefficient can differ, their formal `-log(1 - ·)` differ by exactly the difference of the series (`coeff_negLogOneSub_sub_eq`). |
+| `Contraction/Matrix/FiniteChargeProbe.lean` | Finitely many charge probes recover a prefix: through degree `N`, probing the charges in the supports of the two series determines their coefficients (`coeff_eq_of_prefixCharges_log_probes`). |
+| `Contraction/Translation/CyclicWordGrading.lean` | With positive source degrees, the accepted rooted words of each total degree form a finite set, and each coefficient of the augmented weighted execution of a two-literal programme is a finite sum over them, each word's weight divided by its length (`coeff_augmented_wordSum_positive`). |
+| `Contraction/Translation/CounterCyclicWordTrace.lean` | For counter programmes with injective control tags: an indexed word solves its local equations iff it is control compatible with total charge zero (`control_charge_iff_local`); the charge-zero coefficient of `tr(A^(n+1))` is the weight of the accepted rooted words of length `n + 1` (`trace_counter_wordSum`); with unit degrees, the coefficients of the augmented execution are these divided by the length (`coeff_augmented_counterTrace`). |
+| `Contraction/Translation/CounterCyclicWordGrading.lean` | The same with positive degrees, through a joint degree–charge adjacency (`coeff_augmented_gradedCounterTrace`). |
+| `Contraction/Translation/CounterLogDet.lean` | The augmented weighted execution of a counter programme is the charge-zero part of the harmonic trace of its degree–charge adjacency `A`, hence of `-log det(1 - A)` (`augmented_eq_projected_harmonic`, `augmented_eq_projected_negLogDet`). |
+| `Contraction/Translation/CounterContexts.lean` | The disjoint union of two rule families adds their adjacencies (`counterSeriesAdjacency_sum`); one rule realises any vector of displacements, so the opposite-charge unit probe is the adjacency of an actual one-rule family (`counterSeriesAdjacency_probe`). |
+| `Contraction/Translation/CounterGluing.lean` | The weighted source family of a finite counter system, whose augmented execution is the measurement of its adjacency (`counterFamily_measurement`); after gluing two systems it is the measurement of the sum (`gluedCounterFamily_measurement`), and after gluing a boundary-only context it splits into a hidden scalar and an effective boundary measurement (`gluedCounterFamily_boundary_measurement`). |
+| `Contraction/Translation/CounterFullAbstraction.lean` | Contextual full abstraction for finite counter sources with hidden states: two sources give the same augmented execution in every finite boundary-only counter context iff their effective boundary matrices and hidden scalars are equal (`source_boundary_eq_iff_contexts`). |
+
+The execution theorems assume a finite indexed programme of the two-literal form
+`CyclicWord.programme`, counter patterns with injective control tags, positive source
+degrees (unit degrees in `coeff_augmented_counterTrace`) and weights in a field of
+characteristic zero. The series are formal: a measurement is the charge-zero part, the
+Laurent constant term, of a formal power series, and `-log det` is the formal series of
+`FormalLogDet.lean`, not an analytic value. Contexts are boundary-only counter programmes
+whose index types lie in `Type`. A finite form of the last theorem, comparing counter
+sources through a bounded prefix, is not included: its module does not compile yet and
+is kept on the branch `research/672-counter-finite-boundary`.
+
 ## Quantitative contextual observation
 
 The quantitative research formalisation extends the existing weighted execution,

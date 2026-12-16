@@ -45,7 +45,7 @@ def gluedCounterFamily [Finite ι] [Finite κ]
       | inr i => exact h₂ i)
 
 /-- Actual augmented execution of the canonical family is the
-certified arithmetic measurement of its indexed adjacency. -/
+arithmetic measurement of its indexed adjacency. -/
 theorem counterFamily_measurement [Fintype ι] [DecidableEq ι]
     [Fintype X] [DecidableEq X] [Field K] [CharZero K]
     (A : Set Symbol) (p c nil base : Symbol) (d : Nat)

@@ -5,8 +5,8 @@ import Contraction.Translation.CounterCyclicWordGrading
 /-!
 # Arithmetic realization of graded counter execution
 
-Regroup the certified joint degree-charge traces, take the harmonic
-series, then extract zero charge. The scalar denominator is occurrence
+The joint degree-charge traces are regrouped, summed into the harmonic
+series, and projected onto zero charge. The scalar denominator is occurrence
 count, not total degree. Charge extraction is only additive.
 -/
 
@@ -19,8 +19,8 @@ variable [Field K] [CharZero K] [AddCommMonoid L]
 variable [Fintype X] [DecidableEq X]
 
 /-- Extracting a charge coefficient commutes with division by a positive
-natural scalar. Prove this using additive scalar cancellation, not a
-multiplicative property of charge projection. -/
+natural scalar. The proof uses additive cancellation of the scalar, not
+a multiplicative property of charge projection. -/
 theorem coeff_projected_harmonicTerm
     (A : Matrix X X (AddMonoidAlgebra K (Nat × L))) (k m : Nat) (b : L) :
     (chargeProjection b (MatrixSeries.harmonicTerm (A.map regroup) k)).coeff m =
@@ -133,8 +133,8 @@ theorem augmented_eq_projected_harmonic [Fintype X] [DecidableEq X] [Fintype ι]
   exact (DegreeCharge.coeff_projected_harmonic
     (Trace.chargeAdjacency src dst P.weight (gradedCounterCharge P.degree d r)) m 0).symm
 
-/-- Formal arithmetic log-determinant realization of actual CIT
-weighted execution in the independent-counter fragment. The
+/-- Formal log-determinant form of the actual weighted execution in
+the independent-counter fragment. The
 negative logarithm is the formal series of FormalLogDet, with
 zero constant coefficient, not an analytic branch. -/
 theorem augmented_eq_projected_negLogDet [Fintype X] [DecidableEq X] [Fintype ι]

@@ -53,7 +53,8 @@ theorem mem_wordsOfDegree [Finite ι] (P : Family k Symbol ι) (A : Set Symbol)
 
 open scoped Classical in
 /-- Degree slices contain complete rooted fibres of the existing
-execution quotient. The fibre size is the already certified one. -/
+execution quotient. The fibre size is the one of
+`Contraction/Translation/CyclicWordExecution.lean`. -/
 theorem degreewise_weight_positive [Finite ι] [Field k] [CharZero k]
     (P : Family k Symbol ι) (A : Set Symbol) (hd : ∀ i, 0 < P.degree i)
     (hs : Function.Surjective (wordClass P.clause (· ∈ A))) (m : Nat) :

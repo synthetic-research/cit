@@ -16,8 +16,9 @@ variable {B : Type u} {H : Type v} {R : Type w}
 variable [CommRing R] [Fintype B] [DecidableEq B] [Fintype H] [DecidableEq H]
 
 /-- The boundary block of the full response equals the response of
-the eliminated system. Derive the two block equations from the
-certified inverse, solve the lower one, then use inverse uniqueness. -/
+the eliminated system. The proof derives the two block equations from
+the two-sided geometric inverse, solves the lower one, and uses
+uniqueness of inverses. -/
 theorem geometric_fromBlocks_toBlocks₁₁
     (A : Matrix B B (PowerSeries R)) (U : Matrix B H (PowerSeries R))
     (V : Matrix H B (PowerSeries R)) (D : Matrix H H (PowerSeries R))

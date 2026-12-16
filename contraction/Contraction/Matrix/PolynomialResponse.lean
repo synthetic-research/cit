@@ -6,8 +6,8 @@ import Mathlib.Algebra.Polynomial.BigOperators
 # Polynomial numerators and denominators of geometric responses
 
 Work over a commutative coefficient ring, including Laurent charge
-algebras. The adjugate identity uses the certified two-sided formal
-geometric inverse, not division in the coefficient ring.
+algebras. The adjugate identity uses the two-sided formal geometric
+inverse, not division in the coefficient ring.
 -/
 
 namespace Contraction
