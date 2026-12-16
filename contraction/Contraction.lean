@@ -44,3 +44,4 @@ import Contraction.QuantitativeZeta
 import Contraction.QuantitativeZeta.Focus
 import Contraction.QuantitativeZeta.ScannerTransport
 import Contraction.QuantitativeZeta.ScannerObservation
+import Contraction.Algebra.MultiplicityOperators

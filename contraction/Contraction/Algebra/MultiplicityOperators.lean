@@ -1,0 +1,371 @@
+import Mathlib.Algebra.Group.Indicator
+import Contraction.Exponential
+import Contraction.Series
+
+/-!
+# Staging adds multiplicities: the operator form
+
+Paper II (Algebra) at e8453b24, Section 5.2: Theorem 5.6, *Staging adds multiplicities* (ALG-047),
+and Corollary 5.7, *Execution is an action of multiplicities* (ALG-048), proved from the operator
+facts that their proofs use (Paper II's appendix sections `composition:app-thm-multiplicities` and
+`composition:app-multiplicities`). The linear contraction systems of Definition 3.1 (ALG-013)
+satisfy these facts by Lemma 5.5 (ALG-046); `Contraction/Algebra/SelectedContractions.lean` derives
+them there.
+
+* `mul_locExp_mul_mul_locExp`: the core of the proof of Theorem 5.6. If an operator `X` acts as
+  `D'` on the image of `p`, and `D'` commutes with `p` and with `D`, then
+  `(p' e^X) (p e^D) = (p' p) e^{D' + D}`.
+* `MultiplicityOperators`: the forced part `D^forced_B`, the free part `D^free_τ` (additive in the
+  parameter `τ`) and the requirement projection `cp_{B,R}` of Definition 5.4 (ALG-045), with the
+  facts that the proof of Theorem 5.6 uses: Lemma 5.5(1) and (2) for the operators it meets, that
+  forced pairs on `B` vanish on the image of `cp_{B,R}`, and `cp_{B',R} cp_{B,R} = cp_{B ∪ B',R}`.
+  The parameters lie in any additive monoid `M`; the paper's are the parameter vectors `k^Sym`.
+* `MultiplicityOperators.expectation_mul_expectation` (**Theorem 5.6**):
+  `E_{(τ',B'),R} E_{(τ,B),R} = E_{(τ + τ', B ∪ B'),R}`, and `expectation_zero_empty`:
+  `E_{(0,∅),R} = id`.
+* `MultiplicityOperators.multiplicityExpectation_add` (**Theorem 5.6, in particular**):
+  `E_{m',R} E_{m,R} = E_{m + m',R}` for multiplicities `m, m' : Sym → ℕ`, and `E_{0,R} = id`.
+* `MultiplicityOperators.execution_execution` (**Corollary 5.7(1)**): `(S_m)_{m'} = S_{m + m'}` and
+  `S_0 = S`, for the execution `S_m = log E_{m,R}[e^S]` on series over a commutative algebra on
+  which the operators fix `1`; `execution_stages` (**Corollary 5.7(2)**): executing in stages on
+  `A₁, …, Aₙ` is executing with `m = 1_{A₁} + ⋯ + 1_{Aₙ}`, so staging commutes
+  (`execution_comm`); `execution_execution_indicator` (**Corollary 5.7(3)**):
+  `(S_A)_B = log cp_{A ∪ B,R} e^{D_{A ∪ B} + D^free_{A ∩ B}} e^S`.
+
+The package declarations used are `LocallyNilpotent`, `locExp`, `locExp_apply_of_apply_eq_zero`,
+`locExp_apply_congr`, `locExp_comm` and `locExp_add_of_commute` (`Contraction/Exponential.lean`),
+and `seriesExp`, `seriesLog`, `constantCoeff_seriesExp`, `constantCoeff_seriesLog`,
+`seriesExp_seriesLog` and `seriesLog_seriesExp` (`Contraction/Series.lean`). No core declaration is
+used.
+-/
+
+namespace Contraction
+
+open PowerSeries
+
+/-! ## Exponentials on the image of a projection -/
+
+section Exponential
+
+variable {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V]
+
+theorem locallyNilpotent_zero : LocallyNilpotent (0 : Module.End k V) :=
+  fun _ => ⟨1, by simp⟩
+
+/-- `e^0 = 1`. -/
+theorem locExp_zero : locExp (0 : Module.End k V) = 1 := by
+  ext x
+  rw [Module.End.one_apply]
+  exact locExp_apply_of_apply_eq_zero locallyNilpotent_zero (LinearMap.zero_apply x)
+
+/-- If `X` acts as `D` on the image of `p`, and `D` commutes with `p`, then so do their powers. -/
+theorem pow_mul_eq_of_mul_eq {X D p : Module.End k V} (h : X * p = D * p) (hc : Commute D p)
+    (n : ℕ) : X ^ n * p = D ^ n * p := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    calc X ^ (n + 1) * p = X * (X ^ n * p) := by rw [pow_succ', mul_assoc]
+      _ = X * p * D ^ n := by rw [ih, (hc.pow_left n).eq, mul_assoc]
+      _ = D ^ (n + 1) * p := by
+        rw [h, mul_assoc, ← (hc.pow_left n).eq, ← mul_assoc, ← pow_succ']
+
+/-- If `X` acts as `D` on the image of `p`, and `D` commutes with `p`, then `e^X` acts as `e^D`
+there. -/
+theorem locExp_mul_eq_of_mul_eq {X D p : Module.End k V} (hX : LocallyNilpotent X)
+    (hD : LocallyNilpotent D) (h : X * p = D * p) (hc : Commute D p) :
+    locExp X * p = locExp D * p := by
+  ext x
+  rw [Module.End.mul_apply, Module.End.mul_apply]
+  refine locExp_apply_congr hX hD fun n => ?_
+  rw [← Module.End.mul_apply, pow_mul_eq_of_mul_eq h hc n, Module.End.mul_apply]
+
+/-- **The core of the proof of Theorem 5.6** (Paper II at e8453b24, ALG-047, steps 3 and 4 of its
+proof). Let `X` act as `D'` on the image of `p`, where `D'` commutes with `p` and with `D`. Then
+`(p' e^X) (p e^D) = (p' p) e^{D' + D}`: on the image of the first projection the second stage acts
+as `D'`, which moves past the first projection and adds to the first contraction operator. -/
+theorem mul_locExp_mul_mul_locExp [CharZero k] {X D D' p p' : Module.End k V}
+    (hX : LocallyNilpotent X) (hD : LocallyNilpotent D) (hD' : LocallyNilpotent D')
+    (hXp : X * p = D' * p) (hpD' : Commute D' p) (hDD' : Commute D' D) :
+    p' * locExp X * (p * locExp D) = p' * p * locExp (D' + D) := by
+  rw [locExp_add_of_commute hD' hD hDD']
+  calc p' * locExp X * (p * locExp D) = p' * (locExp X * p) * locExp D := by
+        simp only [mul_assoc]
+    _ = p' * (locExp D' * p) * locExp D := by rw [locExp_mul_eq_of_mul_eq hX hD' hXp hpD']
+    _ = p' * (p * locExp D') * locExp D := by rw [locExp_comm hD' hpD'.symm]
+    _ = p' * p * (locExp D' * locExp D) := by simp only [mul_assoc]
+
+end Exponential
+
+/-! ## The operators of multiplicities -/
+
+/-- **The operators of multiplicities** (Paper II at e8453b24, Definition 5.4 (ALG-045) and the
+facts of Lemma 5.5 (ALG-046) that the proof of Theorem 5.6 (ALG-047) uses), on a vector space `V`
+over `k`, for a fixed requirement set:
+
+* `forced B` is `D^forced_B`, which contracts the forced pairs on the symbols of `B`;
+* `free τ` is `D^free_τ`, which contracts each free pair with the parameter of its symbol; it is
+  additive in the parameter `τ ∈ M` (in the paper `M = k^Sym` and `D^free_τ = ∑_f τ_f D^free_{f}`);
+* `project B` is the requirement projection `cp_{B,R}`.
+
+The fields are the facts that the proof of Theorem 5.6 uses: `D^forced` is additive on disjoint
+sets of symbols; a forced pair on a symbol of `B` has an end required on `B`, so `D^forced_{B'}`
+vanishes on the image of `cp_{B,R}` for `B' ⊆ B`; `cp_{B',R} cp_{B,R} = cp_{B ∪ B',R}` and
+`cp_{∅,R} = id`; the contraction operators commute (Lemma 5.5(1)); `cp_{B,R}` commutes with the
+operators whose pairs are free or off `B` (Lemma 5.5(2)); and every `D^forced_B + D^free_τ` is
+locally nilpotent. -/
+structure MultiplicityOperators (k : Type*) [Field k] (V : Type*) [AddCommGroup V] [Module k V]
+    (Sym : Type*) (M : Type*) [AddMonoid M] where
+  /-- `D^forced_B`: contraction of the forced pairs on `B`. -/
+  forced : Set Sym → Module.End k V
+  /-- `D^free_τ`: contraction of the free pairs, each with the parameter of its symbol. -/
+  free : M →+ Module.End k V
+  /-- `cp_{B,R}`: the requirement projection on `B`. -/
+  project : Set Sym → Module.End k V
+  forced_union {B B' : Set Sym} : Disjoint B B' → forced (B ∪ B') = forced B + forced B'
+  forced_mul_project {B B' : Set Sym} : B' ⊆ B → forced B' * project B = 0
+  project_mul_project (B B' : Set Sym) : project B' * project B = project (B ∪ B')
+  project_empty : project ∅ = 1
+  commute_forced (B B' : Set Sym) : Commute (forced B) (forced B')
+  commute_forced_free (B : Set Sym) (τ : M) : Commute (forced B) (free τ)
+  commute_free (τ τ' : M) : Commute (free τ) (free τ')
+  commute_project_forced {B B' : Set Sym} : Disjoint B B' → Commute (project B) (forced B')
+  commute_project_free (B : Set Sym) (τ : M) : Commute (project B) (free τ)
+  locallyNilpotent (B : Set Sym) (τ : M) : LocallyNilpotent (forced B + free τ)
+
+namespace MultiplicityOperators
+
+variable {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V] {Sym M : Type*}
+  [AddMonoid M] (O : MultiplicityOperators k V Sym M)
+
+/-- `D_{(τ,B),R} = D^forced_B + D^free_τ`: contraction with the forced support `B` and the
+parameter `τ` (Definition 5.4(4), ALG-045). -/
+def operator (τ : M) (B : Set Sym) : Module.End k V := O.forced B + O.free τ
+
+/-- `E_{(τ,B),R} = cp_{B,R} e^{D_{(τ,B),R}}` (Definition 5.4(4), ALG-045). -/
+noncomputable def expectation (τ : M) (B : Set Sym) : Module.End k V :=
+  O.project B * locExp (O.operator τ B)
+
+theorem locallyNilpotent_operator (τ : M) (B : Set Sym) : LocallyNilpotent (O.operator τ B) :=
+  O.locallyNilpotent B τ
+
+theorem forced_empty : O.forced ∅ = 0 := by
+  have h := O.forced_union (Set.disjoint_empty (∅ : Set Sym))
+  rw [Set.union_empty] at h
+  simpa using h
+
+/-- **Theorem 5.6** (Paper II at e8453b24, ALG-047), the identity: `E_{(0,∅),R} = id`. -/
+theorem expectation_zero_empty : O.expectation 0 ∅ = 1 := by
+  rw [expectation, operator, O.forced_empty, map_zero, add_zero, locExp_zero, O.project_empty,
+    one_mul]
+
+/-- **Theorem 5.6** (Paper II at e8453b24, ALG-047), *Staging adds multiplicities*:
+`E_{(τ',B'),R} E_{(τ,B),R} = E_{(τ + τ', B ∪ B'),R}`. The proof is the paper's: on the image of
+`cp_{B,R}` the second stage acts as `D' = D^forced_{B' ∖ B} + D^free_{τ'}`, which commutes with
+`cp_{B,R}` and with `D_{(τ,B),R}`, and `D' + D_{(τ,B),R} = D_{(τ + τ', B ∪ B'),R}`. -/
+theorem expectation_mul_expectation [CharZero k] (τ τ' : M) (B B' : Set Sym) :
+    O.expectation τ' B' * O.expectation τ B = O.expectation (τ + τ') (B ∪ B') := by
+  have hB' : O.forced B' = O.forced (B' ∩ B) + O.forced (B' \ B) := by
+    rw [← O.forced_union (Set.disjoint_sdiff_inter.symm), Set.inter_union_sdiff]
+  have hXp : O.operator τ' B' * O.project B = O.operator τ' (B' \ B) * O.project B := by
+    rw [operator, operator, hB', add_mul, add_mul, add_mul,
+      O.forced_mul_project Set.inter_subset_right, zero_add]
+  have hpD' : Commute (O.operator τ' (B' \ B)) (O.project B) :=
+    ((O.commute_project_forced Set.disjoint_sdiff_right).symm).add_left
+      (O.commute_project_free B τ').symm
+  have hDD' : Commute (O.operator τ' (B' \ B)) (O.operator τ B) :=
+    ((O.commute_forced _ _).add_right (O.commute_forced_free _ _)).add_left
+      ((O.commute_forced_free B τ').symm.add_right (O.commute_free τ' τ))
+  have hsum : O.operator τ' (B' \ B) + O.operator τ B = O.operator (τ + τ') (B ∪ B') := by
+    rw [operator, operator, operator, map_add, ← Set.union_sdiff_self,
+      O.forced_union Set.disjoint_sdiff_right]
+    abel
+  rw [expectation, expectation, expectation, ← O.project_mul_project B B', ← hsum]
+  exact mul_locExp_mul_mul_locExp (O.locallyNilpotent_operator _ _)
+    (O.locallyNilpotent_operator _ _) (O.locallyNilpotent_operator _ _) hXp hpD' hDD'
+
+/-- **Theorem 5.6** (ALG-047): the expectations commute. -/
+theorem expectation_commute [CharZero k] {M' : Type*} [AddCommMonoid M']
+    (O : MultiplicityOperators k V Sym M') (τ τ' : M') (B B' : Set Sym) :
+    Commute (O.expectation τ B) (O.expectation τ' B') := by
+  rw [Commute, SemiconjBy, O.expectation_mul_expectation, O.expectation_mul_expectation, add_comm,
+    Set.union_comm]
+
+/-! ## Multiplicities -/
+
+section Multiplicities
+
+variable (O : MultiplicityOperators k V Sym (Sym → k))
+
+/-- The support of a sum of multiplicities is the union of their supports, since natural numbers
+do not cancel (the end of the proof of Theorem 5.6, ALG-047). -/
+theorem support_add_nat (m m' : Sym → ℕ) :
+    Function.support (m + m') = Function.support m ∪ Function.support m' := by
+  ext f
+  simp only [Function.mem_support, Pi.add_apply, Set.mem_union, ne_eq, Nat.add_eq_zero_iff,
+    not_and_or]
+
+/-- `E_{m,R} = E_{(m,|m|),R}` for a multiplicity `m : Sym → ℕ` (Definition 5.4(4), ALG-045): the
+parameter vector is `m` read in `k`, and the forced support is the support `|m|`. -/
+noncomputable def multiplicityExpectation (m : Sym → ℕ) : Module.End k V :=
+  O.expectation (fun f => (m f : k)) (Function.support m)
+
+/-- **Theorem 5.6, in particular** (Paper II at e8453b24, ALG-047):
+`E_{m',R} E_{m,R} = E_{m + m',R}` for all multiplicities `m` and `m'`. -/
+theorem multiplicityExpectation_add [CharZero k] (m m' : Sym → ℕ) :
+    O.multiplicityExpectation m' * O.multiplicityExpectation m =
+      O.multiplicityExpectation (m + m') := by
+  rw [multiplicityExpectation, multiplicityExpectation, O.expectation_mul_expectation,
+    multiplicityExpectation, support_add_nat]
+  congr 1
+  ext f
+  simp
+
+/-- **Theorem 5.6, in particular** (ALG-047): `E_{0,R}` is the identity. -/
+theorem multiplicityExpectation_zero : O.multiplicityExpectation 0 = 1 := by
+  have h : (fun f => (((0 : Sym → ℕ) f : ℕ) : k)) = 0 := by
+    ext f
+    simp
+  rw [multiplicityExpectation, h, Function.support_zero, O.expectation_zero_empty]
+
+/-- The multiplicity `1_B` of a set of symbols `B`: `1` on `B` and `0` elsewhere (Definition
+5.4(3), ALG-045). -/
+noncomputable def indicator (B : Set Sym) : Sym → ℕ := B.indicator 1
+
+theorem support_indicator (B : Set Sym) : Function.support (indicator B) = B := by
+  ext f
+  by_cases hf : f ∈ B <;> simp [indicator, hf]
+
+theorem cast_indicator (B : Set Sym) :
+    (fun f => ((indicator B f : ℕ) : k)) = B.indicator 1 := by
+  ext f
+  by_cases hf : f ∈ B <;> simp [indicator, hf]
+
+/-- `E_{1_B,R} = cp_{B,R} e^{D^forced_B + D^free_{1_B}}`: a set of symbols is the multiplicity
+`1_B` (the paragraph after Definition 5.4, ALG-045). -/
+theorem multiplicityExpectation_indicator (B : Set Sym) :
+    O.multiplicityExpectation (indicator B) = O.expectation (B.indicator 1) B := by
+  rw [multiplicityExpectation, cast_indicator, support_indicator]
+
+end Multiplicities
+
+/-! ## Execution on series -/
+
+section Series
+
+variable {A : Type*} [CommRing A] [Module k A]
+
+/-- A linear operator applied coefficientwise to series. -/
+noncomputable def coefficientwise (T : Module.End k A) (F : PowerSeries A) : PowerSeries A :=
+  PowerSeries.mk fun n => T (coeff n F)
+
+@[simp] theorem coeff_coefficientwise (T : Module.End k A) (F : PowerSeries A) (n : ℕ) :
+    coeff n (coefficientwise T F) = T (coeff n F) := by
+  simp [coefficientwise]
+
+theorem constantCoeff_coefficientwise (T : Module.End k A) (F : PowerSeries A) :
+    constantCoeff (coefficientwise T F) = T (constantCoeff F) := by
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_coefficientwise,
+    coeff_zero_eq_constantCoeff_apply]
+
+theorem coefficientwise_mul (T T' : Module.End k A) (F : PowerSeries A) :
+    coefficientwise (T' * T) F = coefficientwise T' (coefficientwise T F) := by
+  ext n
+  simp
+
+theorem coefficientwise_one (F : PowerSeries A) : coefficientwise (1 : Module.End k A) F = F := by
+  ext n
+  simp
+
+variable (O : MultiplicityOperators k A Sym (Sym → k))
+
+/-- The expectations fix `1` when the contraction operators kill it and the projections keep it,
+as in a configuration algebra, where `1` is the configuration on no position. -/
+theorem expectation_apply_one (hforced : ∀ B, O.forced B 1 = 0) (hfree : ∀ τ, O.free τ 1 = 0)
+    (hproject : ∀ B, O.project B 1 = 1) (τ : Sym → k) (B : Set Sym) :
+    O.expectation τ B 1 = 1 := by
+  have h : O.operator τ B 1 = 0 := by
+    rw [operator, LinearMap.add_apply, hforced, hfree, add_zero]
+  rw [expectation, Module.End.mul_apply,
+    locExp_apply_of_apply_eq_zero (O.locallyNilpotent_operator τ B) h, hproject]
+
+variable [Algebra ℚ A]
+
+/-- The execution `S_m = log E_{m,R}[e^S]` of a series `S` with the multiplicity `m`
+(Definition 5.4(4), ALG-045). -/
+noncomputable def execution (m : Sym → ℕ) (S : PowerSeries A) : PowerSeries A :=
+  seriesLog (coefficientwise (O.multiplicityExpectation m) (seriesExp S))
+
+theorem constantCoeff_execution (m : Sym → ℕ) {S : PowerSeries A} (hS : constantCoeff S = 0)
+    (hone : O.multiplicityExpectation m 1 = 1) : constantCoeff (O.execution m S) = 0 := by
+  rw [execution, constantCoeff_seriesLog]
+  rw [constantCoeff_coefficientwise, constantCoeff_seriesExp hS, hone]
+
+/-- **Corollary 5.7(1)** (ALG-048): `S_0 = S` for a series `S` of positive degree. -/
+theorem execution_zero {S : PowerSeries A} (hS : constantCoeff S = 0) : O.execution 0 S = S := by
+  rw [execution, O.multiplicityExpectation_zero, coefficientwise_one, seriesLog_seriesExp hS]
+
+variable [CharZero k]
+
+/-- **Corollary 5.7(1)** (Paper II at e8453b24, ALG-048), *Execution is an action of
+multiplicities*: `(S_m)_{m'} = S_{m + m'}` for a series `S` of positive degree, when the
+expectations fix `1`. -/
+theorem execution_execution (hone : ∀ m, O.multiplicityExpectation m 1 = 1) (m m' : Sym → ℕ)
+    {S : PowerSeries A} (hS : constantCoeff S = 0) :
+    O.execution m' (O.execution m S) = O.execution (m + m') S := by
+  have h : constantCoeff (coefficientwise (O.multiplicityExpectation m) (seriesExp S)) = 1 := by
+    rw [constantCoeff_coefficientwise, constantCoeff_seriesExp hS, hone]
+  rw [execution, execution, seriesExp_seriesLog h, ← coefficientwise_mul,
+    O.multiplicityExpectation_add, execution]
+
+/-- **Corollary 5.7(2)** (Paper II at e8453b24, ALG-048): executing in stages on `A₁, …, Aₙ`,
+after a first execution with the multiplicity `m`, is executing with
+`m + 1_{A₁} + ⋯ + 1_{Aₙ}`. -/
+theorem foldl_execution (hone : ∀ m, O.multiplicityExpectation m 1 = 1) (As : List (Set Sym))
+    (m : Sym → ℕ) {S : PowerSeries A} (hS : constantCoeff S = 0) :
+    As.foldl (fun T B => O.execution (indicator B) T) (O.execution m S) =
+      O.execution (m + (As.map indicator).sum) S := by
+  induction As generalizing m with
+  | nil => simp
+  | cons B As ih =>
+    rw [List.foldl_cons, O.execution_execution hone m _ hS, ih, List.map_cons, List.sum_cons,
+      add_assoc]
+
+/-- **Corollary 5.7(2)** (Paper II at e8453b24, ALG-048): executing in stages on `A₁, …, Aₙ` is
+executing with the number of stages on each symbol, `m = 1_{A₁} + ⋯ + 1_{Aₙ}`. -/
+theorem execution_stages (hone : ∀ m, O.multiplicityExpectation m 1 = 1) (As : List (Set Sym))
+    {S : PowerSeries A} (hS : constantCoeff S = 0) :
+    As.foldl (fun T B => O.execution (indicator B) T) S = O.execution (As.map indicator).sum S := by
+  have h := O.foldl_execution hone As 0 hS
+  rwa [O.execution_zero hS, zero_add] at h
+
+/-- **Corollary 5.7(2), in particular** (ALG-048): staging commutes, in every regime:
+`(S_A)_B = (S_B)_A`. -/
+theorem execution_comm (hone : ∀ m, O.multiplicityExpectation m 1 = 1) (B B' : Set Sym)
+    {S : PowerSeries A} (hS : constantCoeff S = 0) :
+    O.execution (indicator B') (O.execution (indicator B) S) =
+      O.execution (indicator B) (O.execution (indicator B') S) := by
+  rw [O.execution_execution hone _ _ hS, O.execution_execution hone _ _ hS, add_comm]
+
+/-- **Corollary 5.7(3)** (Paper II at e8453b24, ALG-048):
+`(S_A)_B = log cp_{A ∪ B,R} e^{D_{A ∪ B} + D^free_{A ∩ B}} e^S`, where
+`D_{A ∪ B} = D^forced_{A ∪ B} + D^free_{1_{A ∪ B}}`. -/
+theorem execution_execution_indicator (hone : ∀ m, O.multiplicityExpectation m 1 = 1)
+    (B B' : Set Sym) {S : PowerSeries A} (hS : constantCoeff S = 0) :
+    O.execution (indicator B') (O.execution (indicator B) S) =
+      seriesLog (coefficientwise (O.project (B ∪ B') *
+        locExp (O.operator ((B ∪ B').indicator 1) (B ∪ B') + O.free ((B ∩ B').indicator 1)))
+        (seriesExp S)) := by
+  have hτ : (fun f => (((indicator B + indicator B') f : ℕ) : k)) =
+      (B ∪ B').indicator 1 + (B ∩ B').indicator 1 := by
+    rw [Set.indicator_union_add_inter]
+    ext f
+    by_cases hB : f ∈ B <;> by_cases hB' : f ∈ B' <;>
+      simp [indicator, hB, hB', one_add_one_eq_two]
+  rw [O.execution_execution hone _ _ hS, execution, multiplicityExpectation, support_add_nat,
+    support_indicator, support_indicator, expectation, operator, operator, hτ, map_add, add_assoc]
+
+end Series
+
+end MultiplicityOperators
+
+end Contraction
