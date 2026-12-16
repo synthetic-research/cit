@@ -34,7 +34,7 @@ import tomllib
 NORMALISER = 1          # version of fingerprint(); raise it when it changes
 RESULT_KINDS = {'theorem', 'proposition', 'lemma', 'corollary', 'fact',
                 'law', 'claim', 'conjecture'}
-LEAN_TREES = [('TranscendentalSyntax', 'TranscendentalSyntax.'),
+LEAN_TREES = [(os.path.join('transcendental-syntax', 'TranscendentalSyntax'), 'TranscendentalSyntax.'),
               (os.path.join('transcendental-syntax-mathlib', 'TranscendentalSyntaxMathlib'),
                '')]
 

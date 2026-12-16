@@ -11,9 +11,9 @@ An import kept only for what it brings in transitively is reported,
 so the import graph keeps reflecting real dependencies instead of the order
 in which modules were written.
 
-Run from the repository root after `lake build`, which builds the library:
+Run from the core's directory `transcendental-syntax/` after `lake build`, which builds the library:
 
-    lake env lean --run .github/scripts/CheckImports.lean
+    lake env lean --run ../.github/scripts/CheckImports.lean
 
 and, for the package `transcendental-syntax-mathlib/`, whose modules import the core library and
 Mathlib, from its directory after its build; imports of Mathlib are not checked:

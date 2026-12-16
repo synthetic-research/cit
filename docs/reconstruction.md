@@ -284,6 +284,8 @@ This was settled after the review of the reconstruction, on 10 December 2026:
 
 ## 7. The final layout
 
+The core's modules, in the folder `transcendental-syntax/` since 2026-12-16:
+
 ```
 TranscendentalSyntax/
   Terms/                 terms, lists as nested pairs, size
