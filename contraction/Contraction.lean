@@ -52,3 +52,4 @@ import Contraction.Logic.Closing
 import Contraction.Logic.Tensor
 import Contraction.Logic.Duals
 import Contraction.Logic.Currying
+import Contraction.Logic.Par
