@@ -50,6 +50,11 @@ import Contraction.Algebra.SelectedContractions
 import Contraction.Algebra.Classes
 import Contraction.Algebra.ExactConditions
 import Contraction.Algebra.ModuleLaw
+import Contraction.Logic.Prog.Rules
+import Contraction.Logic.Prog.Category
+import Contraction.Logic.Prog.Monoidal
+import Contraction.Logic.Prog.Duality
+import Contraction.Logic.Prog.Scalars
 import Contraction.Logic.Polars
 import Contraction.Logic.Scalars
 import Contraction.Logic.Types
