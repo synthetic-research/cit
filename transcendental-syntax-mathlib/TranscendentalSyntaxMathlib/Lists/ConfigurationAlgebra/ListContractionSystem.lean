@@ -34,7 +34,9 @@ The consequences of the abstract theory, for the list model:
   Theorem 5.12(2) (ALG-053), the module law.
 
 Positions are taken in one fixed type `Pos`, as in `LinearContractionSystem`, and the configuration
-algebra is that of the classes of configurations under the permutations of `Pos`.
+algebra is that of the classes of configurations under the permutations of `Pos`. When `Pos` is
+infinite it is the configuration algebra of the list model
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean`).
 
 The package declarations used are `LinearContractionSystem`, `IsMatching`, `TypesKept`, `Natural`,
 `Local`, `Staged`, `Unitary`, `Realised` and `mem_pairSupport`

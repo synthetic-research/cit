@@ -125,13 +125,15 @@ system and the theorems on contraction systems hold for it.
 | `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean` | Paper II at bf83d994, Proposition 3.11(2) (ALG-023), the configurations of the list model as a linear contraction system (Definition 3.1, ALG-013): the lists on positions in a fixed type up to variants fixing positions (`PlacedConfiguration`), their positions and types, the action of the permutations of the positions, and the product, side by side after renaming apart, associative on all configurations and commutative on disjoint positions |
 | `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean` | Paper II at bf83d994, Proposition 3.11(2) (ALG-023): contraction of configurations on positions along a set of pairs, independent of the principal unifier and of the representing list (`PlacedConfiguration.contract`), and the laws (C1)–(C4) for it, which need neither complementary types nor disjoint pairs (`typ_of_contract_eq_some`, `contract_smul`, `contract_mul`, `contract_empty`, `contract_union`) |
 | `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListContractionSystem.lean` | Paper II at bf83d994, Proposition 3.11(2) (ALG-023): the list model is a linear contraction system (`listSystem`) that satisfies (C1)–(C4), (U) and (R), and its products are realised, the closing sentence of Theorem 5.12 (ALG-053) (`listSystem_axioms`); for it, Theorem 5.6 (ALG-047), Corollary 5.8(1) and (3) (ALG-049), with the tower unconditional at the requirement set of all types, and Theorem 5.12(1) and (2) (ALG-053) |
+| `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean` | Paper II at bf83d994, Proposition 3.11(2) (ALG-023): with infinitely many positions, the algebra of the list model as a linear contraction system is its configuration algebra (`classLinearEquiv`, with `forget_mul` and `forget_one`), and at the requirement set of all types `cp_{B,Types}` is the closure `π_B`, `D_B` is the contraction operator and `E_{(τ,B),Types}` is the expectation `E_B` of the list model (`forgetLinear_project_univ`, `forgetLinear_contraction`, `classLinearEquiv_classExpectation_univ`); from the theory of contraction systems, the contraction paper at a38b294d, Theorem 5.3(3) by Theorem 5.6 (ALG-047), Proposition 4.6(1) and (2), and the local nilpotence of `D_A` |
 
 The modules in `TranscendentalSyntaxMathlib/ContractionSystems/` formalise Paper II
 (*Algebra*) at e8453b24 and cite it by statement number and ledger id. They state the theory of
 multiplicities of its Section 5 for operators and for the linear contraction systems of its
 Definition 3.1, not only for stellar resolution. That the list model is one of these systems,
 Proposition 3.11(2) at bf83d994, is proved in `Lists/ConfigurationAlgebra/` by
-`PlacedConfiguration`, `PlacedContraction` and `ListContractionSystem`.
+`PlacedConfiguration`, `PlacedContraction` and `ListContractionSystem`, and `ForgetPositions`
+identifies its algebra and operators with those of the list model.
 
 Definition 2.3, Lemma 2.4 and Proposition 3.2 (components, factorisation and the polynomial
 algebra), Definition 4.3 (the fusion bracket) and Propositions 4.4 and 4.5 are not formalised:
