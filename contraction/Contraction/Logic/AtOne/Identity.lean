@@ -1,4 +1,5 @@
 import Contraction.Logic.AtOne.Relabelling
+import Contraction.Logic.AtOne.Scalars
 import Contraction.Logic.AtOne.Staging
 
 /-!
@@ -35,6 +36,12 @@ with the same weights, infinite ones included; in the same way `f ∘ id_R = f`.
 
 The lists of a series are first put in this form, their literals on `S` first
 (`literalsOn`, `map_literalsOn`), which keeps their configurations.
+
+* **Staging needs its whole condition** (`staging_needs_condition_on_inter`). Rule (X2) of
+  Lemma 2.6 (LOG-006) asks `τ` to have no literal on `R`; it cannot ask only for none on
+  `R \ S`. With `R = S = {a}`, `σ = [a⁺(t)]` and `τ` the wire `[a⁻(y), b⁺(y)]`, the identity
+  law gives `(σ + τ)_{R ∪ S} = [b⁺(t)]`, while `σ_R = 0` (the vacuum,
+  `Series.execution_eq_literalFree`) and `τ_S = 0`, so `(σ_R + τ)_S = 0`.
 
 Core declarations used: `Interaction.Accepted`, `Interaction.Admissible`, `Interaction.Reaches`,
 `Interaction.Linked`, `Interaction.endpoints`, `Interaction.mem_endpoints`,
@@ -1058,5 +1065,85 @@ theorem Series.execution_add_wires_relabel (e : Symbol ≃ Symbol) (σ : Series 
   rw [Series.execution_add_wires σ hS hfix hρ, Series.map_equiv]
 
 end Identity
+
+section Condition
+
+variable {Symbol : Type u} [DecidableEq Symbol]
+
+omit [DecidableEq Symbol] in
+theorem mem_heads_mk_literal {x : Literal Symbol} {p : Sign × Symbol} :
+    p ∈ (Configuration.mk [.literal x]).heads ↔ p = (x.sign, x.symbol) := by
+  rw [Configuration.heads_mk]
+  constructor
+  · rintro ⟨y, hy, hp⟩
+    rw [List.mem_singleton] at hy
+    subst hy
+    exact (Option.some.inj hp).symm
+  · rintro rfl
+    exact ⟨_, List.mem_singleton_self _, rfl⟩
+
+omit [DecidableEq Symbol] in
+theorem Series.single_apply_ne_zero_iff {E D : Configuration Symbol} {w : ℝ≥0∞} (hw : w ≠ 0) :
+    Series.single E w D ≠ 0 ↔ D = E := by
+  classical
+  unfold Series.single
+  by_cases h : D = E <;> simp [h, hw]
+
+omit [DecidableEq Symbol] in
+/-- The image of the zero series is zero. -/
+theorem Series.map_zero (ρ : Symbol → Symbol) : (0 : Series Symbol).map ρ = 0 := by
+  funext D
+  exact tsum_zero
+
+/-- **Staging needs its condition on `R ∩ S` as well** (Paper III at 964c2c6a, Lemma 2.6
+(LOG-006), rule (X2)): the condition cannot be weakened to "`τ` has no literal on `R \ S`".
+Take `R = S = {a}`, `σ = [a⁺(t)]` and `τ` the wire `[a⁻(y), b⁺(y)]`, which has no literal on
+`R \ S = ∅`. Then `(σ_R + τ)_S = 0`, while `(σ + τ)_{R ∪ S}` is `σ` relabelled, `[b⁺(t)]`, by
+the identity law. -/
+theorem staging_needs_condition_on_inter {a b : Symbol} (hab : b ≠ a) (t : Term Symbol) :
+    ((Series.single (Configuration.mk [.literal ⟨.pos, a, t⟩]) 1).execution {a} +
+        Series.wires {a} (fun _ => .pos) (fun _ => b)).execution {a} ≠
+      (Series.single (Configuration.mk [.literal ⟨.pos, a, t⟩]) 1 +
+        Series.wires {a} (fun _ => .pos) (fun _ => b)).execution ({a} ∪ {a}) := by
+  set E₀ : Configuration Symbol := Configuration.mk [.literal ⟨.pos, a, t⟩]
+  set σ : Series Symbol := Series.single E₀ 1
+  have hσ : ∀ E, σ E ≠ 0 → E = E₀ := fun E h => (Series.single_apply_ne_zero_iff one_ne_zero).1 h
+  have hhead : ∀ E, σ E ≠ 0 → ∀ p ∈ E.heads, p = (.pos, a) := by
+    intro E hE p hp
+    rw [hσ E hE] at hp
+    exact mem_heads_mk_literal.1 hp
+  have hρ : ∀ x ∈ ({a} : Set Symbol), (fun _ => b) x ∉ ({a} : Set Symbol) :=
+    fun _ _ h => hab h
+  have hwires : ∀ τ : Series Symbol,
+      (∀ E, τ E ≠ 0 → ∀ p ∈ E.heads, p = (.pos, a)) →
+        (τ + Series.wires {a} (fun _ => .pos) (fun _ => b)).execution {a} =
+          τ.map fun _ => b := by
+    intro τ hτ
+    refine Series.execution_add_wires τ (fun E hE p hp _ => ?_) (fun E hE p hp hn => ?_) hρ
+    · rw [hτ E hE p hp]
+    · exact (hn (by rw [hτ E hE p hp]; rfl)).elim
+  have hzero : σ.execution {a} = 0 := by
+    rw [Series.execution_eq_literalFree (fun E hE p hp => by rw [hhead E hE p hp]; rfl)
+      (fun E E' hE hE' p hp p' hp' _ => by rw [hhead E hE p hp, hhead E' hE' p' hp'])]
+    funext E
+    by_cases hE : σ E = 0
+    · simp [Series.literalFree, hE]
+    · have hnf : ¬ E.Free Set.univ := fun h =>
+        Configuration.free_iff_heads.1 h (.pos, a)
+          (by rw [hσ E hE]; exact mem_heads_mk_literal.2 rfl) (Set.mem_univ a)
+      simp [Series.literalFree, hnf]
+  intro h
+  rw [hzero, Set.union_self, hwires 0 (fun E hE => (hE rfl).elim), hwires σ hhead,
+    Series.map_zero] at h
+  have hD : (σ.map fun _ => b) (Configuration.mk [.literal ⟨.pos, b, t⟩]) ≠ 0 := by
+    have hle : σ E₀ ≤ (σ.map fun _ => b) (Configuration.mk [.literal ⟨.pos, b, t⟩]) :=
+      ENNReal.le_tsum (f := fun E : {E : Configuration Symbol //
+        E.relabel (fun _ => b) = Configuration.mk [.literal ⟨.pos, b, t⟩]} => σ E.1) ⟨E₀, rfl⟩
+    have h1 : σ E₀ = 1 := by simp [σ, Series.single]
+    rw [h1] at hle
+    exact (lt_of_lt_of_le zero_lt_one hle).ne'
+  exact hD (congrFun h _).symm
+
+end Condition
 
 end Contraction.AtOne
