@@ -116,17 +116,35 @@ REF_RE = re.compile(r'\\(?:[cC]ref|ref|eqref|autoref|nameref|pageref|vref)'
 LEANREF_RE = re.compile(r'\\leanref\s*\{([^}]*)\}')
 LEAN_MACRO_RE = re.compile(r'\\lean\s*\{([^}]*)\}')
 LABEL_RE = re.compile(r'\\label\s*\{([^}]*)\}')
+LABEL_MACRO_DEF_RE = re.compile(
+    r'\\(?:(?:re)?newcommand|providecommand|DeclareRobustCommand)\*?\s*'
+    r'(?:\{\s*\\([A-Za-z@]+)\s*\}|\\([A-Za-z@]+))\s*\[1\]')
+PROOF_TITLE_RE = re.compile(r'Proof(?:[\s~]+(?:of|that|for)\b|\s*[.:(]|\s*$)')
 NEWTHEOREM_RE = re.compile(r'\\newtheorem(\*?)\s*\{([^}]*)\}\s*'
                            r'(?:\[([^\]]*)\]\s*)?\{([^}]*)\}\s*(?:\[([^\]]*)\])?')
-EVENT_RE = re.compile(r'''\\(?:
+
+
+def label_pattern(macros=()):
+    return '|'.join(['label'] + [re.escape(m) for m in macros])
+
+
+def event_re(macros=()):
+    return re.compile(r'''\\(?:
     (?P<input>input|include)(?![A-Za-z])\s*\{(?P<inarg>[^}]*)\}
   | (?P<sec>section|subsection)(?![A-Za-z])(?P<star>\*?)
   | (?P<para>paragraph)(?![A-Za-z])\*?
   | (?P<appendix>appendix)(?![A-Za-z])
   | (?P<begin>begin)\s*\{(?P<benv>[^}]*)\}
   | (?P<end>end)\s*\{(?P<eenv>[^}]*)\}
-  | (?P<label>label)\s*\{(?P<larg>[^}]*)\}
+  | (?P<label>''' + label_pattern(macros) + r''')(?![A-Za-z@])\s*\{(?P<larg>[^}]*)\}
 )''', re.X)
+
+
+def label_re(macros=()):
+    return re.compile(r'\\(?:' + label_pattern(macros) + r')(?![A-Za-z@])\s*\{([^}]*)\}')
+
+
+EVENT_RE = event_re()
 
 
 def refs_in(text):
@@ -147,9 +165,22 @@ def lean_macro_names(text):
     return names
 
 
-def fingerprint(body):
+def label_macros(paths):
+    r"""Commands of one argument whose definition sets \label{#1}."""
+    found = []
+    for path in paths:
+        text = strip_comments(open(path, encoding='utf-8').read())
+        for m in LABEL_MACRO_DEF_RE.finditer(text):
+            body, _ = mandatory_arg(text, m.end())
+            name = m.group(1) or m.group(2)
+            if body and re.search(r'\\label\s*\{\s*#1\s*\}', body) and name not in found:
+                found.append(name)
+    return found
+
+
+def fingerprint(body, labels=LABEL_RE):
     """A hash of a statement that ignores comments, labels and spacing."""
-    text = LABEL_RE.sub('', strip_comments(body))
+    text = labels.sub('', strip_comments(body))
     return hashlib.sha256(' '.join(text.split()).encode()).hexdigest()[:16]
 
 
@@ -176,6 +207,13 @@ class Paper:
         self.labels = {}      # label -> ('env', env) | ('proof', proof) | ('section', sec) | ('other', None)
         self.duplicates = []
         self.status_lines = {}   # (file, line) of every '% status:' line
+        tex = []
+        for d, _, names in os.walk(os.path.join(root, paper_dir)):
+            tex.extend(os.path.join(d, n) for n in names if n.endswith('.tex'))
+        self.label_macros = label_macros(sorted(tex))
+        self.event_re = event_re(self.label_macros)
+        self.label_re = label_re(self.label_macros)
+        self.proofs_in_prose = []
         self._read()
 
     # paths -------------------------------------------------------------
@@ -239,7 +277,7 @@ class Paper:
                     self.kinds[env] = (counter, w, True, name)
                 else:
                     self.kinds[env] = (env, within or None, True, name)
-        for m in EVENT_RE.finditer(text):
+        for m in self.event_re.finditer(text):
             pos = m.start()
             if m.group('input'):
                 self._file(self._tex_path(m.group('inarg').strip()))
@@ -258,7 +296,7 @@ class Paper:
                 self._close_para_proof(text, pos, line_of)
             if m.group('para'):
                 title, after = mandatory_arg(text, m.end())
-                if title and title.lstrip().startswith('Proof'):
+                if title and PROOF_TITLE_RE.match(title.strip()):
                     st['para_proof'] = {'kind': 'proof', 'title': title, 'file': path,
                                         'line': line_of(pos), 'body_start': after,
                                         'text': text, 'target': None, 'labels': []}
@@ -591,7 +629,13 @@ def ledger(root, paper_dir, keys, lean):
         for t in targets:
             t['proofs'].append(p)
         if not targets:
-            problems.append(f'{paper.rel(p["file"])}:{p["line"]}: proof of nothing')
+            if described(p['title']):
+                paper.proofs_in_prose.append({
+                    'title': ' '.join(p['title'].split()), 'file': paper.rel(p['file']),
+                    'line': p['line'], 'end_line': p.get('end_line'),
+                    'cites': sorted(set(refs_in(p['title']) + refs_in(p['body'])))})
+            else:
+                problems.append(f'{paper.rel(p["file"])}:{p["line"]}: proof of nothing')
     # status lines that belong to no environment
     taken = set()
     for e in paper.envs:
@@ -684,10 +728,11 @@ def ledger(root, paper_dir, keys, lean):
             'cites': cites,
             'cites_sections': sections,
             'cited_by': [],
-            'fingerprint': fingerprint(e['body']),
-            'proof_fingerprint': fingerprint('\n'.join(p['body'] for p in e['proofs']))
+            'fingerprint': fingerprint(e['body'], paper.label_re),
+            'proof_fingerprint': fingerprint('\n'.join(p['body'] for p in e['proofs']),
+                                             paper.label_re)
             if e['proofs'] else None,
-            'statement': dedent(e['body']),
+            'statement': dedent(e['body'], paper.label_re),
         }
         if e['kind'] in RESULT_KINDS and e['status'] is None:
             problems.append(f'{paper.rel(e["file"])}:{e["end_line"]}: {e["name"]} '
@@ -722,13 +767,21 @@ def ledger(root, paper_dir, keys, lean):
                        'section_title': c['section_title'],
                        'status_class': status_class(c['status']),
                        'status': c['status'], 'lean': found,
-                       'fingerprint': fingerprint(c['body']),
-                       'statement': dedent(c['body'])})
+                       'fingerprint': fingerprint(c['body'], paper.label_re),
+                       'statement': dedent(c['body'], paper.label_re)})
     return paper, entries, claims, problems
 
 
-def dedent(body):
-    lines = LABEL_RE.sub('', strip_comments(body)).split('\n')
+def described(title):
+    # whether a proof's title says what it proves, beyond the word Proof
+    if not title:
+        return False
+    rest = re.sub(r'^\s*Proof\b', '', title)
+    return bool(re.sub(r'[\s.:~,;()]', '', rest))
+
+
+def dedent(body, labels=LABEL_RE):
+    lines = labels.sub('', strip_comments(body)).split('\n')
     while lines and not lines[0].strip():
         lines.pop(0)
     while lines and not lines[-1].strip():
@@ -743,11 +796,13 @@ def dedent(body):
 # --------------------------------------------------------------------------
 # Output
 
-def to_json(paper_dir, entries, claims):
+def to_json(paper_dir, entries, claims, prose_proofs=()):
     return json.dumps({'paper': paper_dir.replace(os.sep, '/'),
                        'normaliser': NORMALISER,
                        'results': entries,
-                       'claims_in_prose': claims}, ensure_ascii=False, indent=1) + '\n'
+                       'claims_in_prose': claims,
+                       'proofs_in_prose': list(prose_proofs)},
+                      ensure_ascii=False, indent=1) + '\n'
 
 
 def md_text(s):
@@ -757,7 +812,7 @@ def md_text(s):
     return f'`{s}`' if ('$' in s or '\\' in s) else s
 
 
-def to_md(paper_dir, entries, claims):
+def to_md(paper_dir, entries, claims, prose_proofs=()):
     """The ledger as Markdown; links are relative to PAPER/ledger/."""
     depth = len(paper_dir.replace(os.sep, '/').strip('/').split('/')) + 1
     up = '../' * depth
@@ -862,6 +917,15 @@ def to_md(paper_dir, entries, claims):
             out.append(c['statement'].replace('```', '` ` `'))
             out.append('```')
             out.append('')
+    if prose_proofs:
+        out += ['## Proofs of claims in prose', '',
+                'Proofs whose title says what they prove, of a claim that is not a '
+                'numbered environment.', '']
+        for p in prose_proofs:
+            cites = ', '.join(f'`{c}`' for c in p['cites'])
+            out.append(f"- {md_text(p['title'])}: {where(p['file'], p['line'], p['end_line'])}"
+                       + (f'; cites {cites}' if cites else '') + '.')
+        out.append('')
     return '\n'.join(out)
 
 
@@ -889,9 +953,9 @@ def build(root, paper_dir):
         keys_path, keys, paper, entries, claims, problems, lean = generate(root, paper_dir)
     out_dir = os.path.join(root, paper_dir, 'ledger')
     with open(os.path.join(out_dir, 'results.json'), 'w', encoding='utf-8') as fh:
-        fh.write(to_json(paper_dir, entries, claims))
+        fh.write(to_json(paper_dir, entries, claims, paper.proofs_in_prose))
     with open(os.path.join(out_dir, 'results.md'), 'w', encoding='utf-8') as fh:
-        fh.write(to_md(paper_dir, entries, claims))
+        fh.write(to_md(paper_dir, entries, claims, paper.proofs_in_prose))
     print(f'{len(entries)} entries, {len(claims)} claims in prose; '
           f'{len(new)} new ids; {len(problems)} problems')
     for p in problems:
@@ -905,8 +969,8 @@ def check(root, paper_dir):
     for x in entries:
         if x['label'] and x['id'] is None:
             problems.append(f"{x['name']} {x['number']} ({x['label']}) has no id: run build")
-    for name, text in (('results.json', to_json(paper_dir, entries, claims)),
-                       ('results.md', to_md(paper_dir, entries, claims))):
+    for name, text in (('results.json', to_json(paper_dir, entries, claims, paper.proofs_in_prose)),
+                       ('results.md', to_md(paper_dir, entries, claims, paper.proofs_in_prose))):
         p = os.path.join(out_dir, name)
         if not os.path.isfile(p) or open(p, encoding='utf-8').read() != text:
             problems.append(f'{paper_dir}/ledger/{name} is not what build writes: run build')

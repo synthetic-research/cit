@@ -65,6 +65,37 @@ Rests on the lemma.
 \begin{note}Not numbered.\end{note}
 """
 
+# label macros, proof headings and proofs of claims in prose
+MAIN_Q = r"""\documentclass{article}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\itemlabel}[1]{%
+  \label{#1}}
+\begin{document}
+\section{Two}
+\begin{lemma}\label{lem:items}
+\begin{enumerate}
+\item \itemlabel{item:x}First.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+\begin{theorem}\label{thm:uses}
+By Lemma~\ref{item:x}.
+\end{theorem}
+% status: by hand, proof in the paper
+\paragraph{Proofs by hand.} Words.
+\paragraph{Proof nets are uniform.} More words.
+\appendix
+\section{Proofs}
+\input{app}
+\end{document}
+"""
+
+APP_Q = r"""\begin{proof}[The axioms]
+They hold by Lemma~\ref{lem:items}.
+\end{proof}
+"""
+
 LEAN = """namespace TranscendentalSyntax
 namespace Foo
 theorem bar : True := trivial
@@ -168,6 +199,24 @@ def main():
             write('tex/p/main.tex', MAIN.replace('Foo.baz', 'Foo.missing'))
             code, out = run('build', 'tex/p')
             expect(code == 1 and 'Foo.missing' in out, 'undeclared Lean name passes')
+
+            # a label macro defines labels; headings that start with Proof are not
+            # proofs; a titled proof of a claim in prose is listed
+            write('tex/q/main.tex', MAIN_Q)
+            write('tex/q/app.tex', APP_Q)
+            write('tex/q/ledger/keys.toml', 'prefix = "Q"\n')
+            code, out = run('build', 'tex/q')
+            expect(code == 0, f'build of the second paper fails: {out}')
+            data = json.load(open('tex/q/ledger/results.json', encoding='utf-8'))
+            res = {x['label']: x for x in data['results']}
+            expect(res['thm:uses']['cites'] == ['lem:items'], 'cites through a label macro')
+            expect('itemlabel' not in res['lem:items']['statement'], 'label macro in the statement')
+            expect(res['thm:uses']['proofs'] == [], 'a heading that starts with Proof')
+            expect([(x['title'], x['file'], x['cites']) for x in data['proofs_in_prose']] ==
+                   [('The axioms', 'app.tex', ['lem:items'])], 'proof of a claim in prose')
+            write('tex/q/app.tex', APP_Q + '\\begin{proof}\nNo title.\n\\end{proof}\n')
+            code, out = run('build', 'tex/q')
+            expect(code == 1 and 'app.tex:4: proof of nothing' in out, f'untitled proof: {out}')
 
             # a result without a status comment fails
             write('tex/p/main.tex', MAIN)

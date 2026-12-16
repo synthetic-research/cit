@@ -46,18 +46,26 @@ any other kind that the preamble declares with `\newtheorem`):
 - `lean`: the Lean declarations that the status comment names, or that the
   statement or a proof names with `\lean{...}`, each with its file and line
   in this checkout;
-- `proofs`: every `proof` environment and every `\paragraph{Proof of ...}`
-  whose title cites the result, or, for a proof without such a title, the
-  numbered environment just above it in the same file;
+- `proofs`: every `proof` environment and every paragraph proof whose title
+  cites the result, or, for a proof without such a title, the numbered
+  environment just above it in the same file. A paragraph proof is a
+  `\paragraph` whose title is "Proof", or starts with "Proof of", "Proof
+  that" or "Proof for"; a heading such as "Proof nets are uniform." is not
+  one;
 - `cites`: the results whose labels (or labels inside them, such as items)
-  the statement or a proof cites with `\ref`, `\eqref`, `\cref` and the like;
+  the statement or a proof cites with `\ref`, `\eqref`, `\cref` and the like.
+  Labels are set by `\label`, or by a command of one argument that the
+  paper defines with `\label{#1}` in its body, such as an item label;
   `cites_sections`, the sections cited; `cited_by`, the converse of `cites`;
 - `fingerprint` and `proof_fingerprint`: hashes of the statement and of its
   proofs, with comments, labels and spacing removed (normaliser version 1);
 - `checks` and `notes`, from `keys.toml`.
 
 Paragraphs that carry a status comment without being numbered are listed
-apart, as claims in prose, with no id.
+apart, as claims in prose, with no id. Proofs that belong to no numbered
+environment, but whose title says what they prove (such as "Proof that the
+functor is faithful"), are listed as proofs of claims in prose, with their
+place and citations.
 
 ## Status comments
 
@@ -114,7 +122,8 @@ notes = "Free text."
 - a status comment follows neither a numbered environment nor a paragraph;
 - a Lean name in a status comment or in `\lean{...}` is not declared;
 - a numbered environment cites a label that the paper does not define;
-- a proof follows no numbered environment and its title cites none;
+- a proof follows no numbered environment in its file, and its title neither
+  cites one nor says what it proves;
 - an id of `keys.toml` names a label that no numbered environment has, or
   two ids name one label;
 

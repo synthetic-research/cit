@@ -9158,5 +9158,6 @@
    "fingerprint": "cdc73383599a67f8",
    "statement": "where $\\sy n(y)$ is a term. Executing $\\{\\sy c, \\sy d\\}$ first and then\n$\\{\\sy e\\}$ on the plain residuals leaves $[\\sy e^-(y), \\sy n(y)]$, while\nexecuting $\\{\\sy c, \\sy d, \\sy e\\}$ at once gives no class. In the first\nstage, $\\sy c^+(x)$ and $\\sy d^+(x)$ are required, and linking both needs\n$x \\mapsto \\sy a$ and $x \\mapsto \\sy b$, while $[\\sy c^-(\\sy a)]$ and\n$[\\sy d^-(\\sy b)]$ have their only partners in the first clause; so the\none class is the lone instance of $[\\sy e^-(y), \\sy n(y)]$, whose literal\nhas no partner in what the first stage hands on. At once, $\\sy e^-(y)$ is\nrequired too, and its only partner lies in the first clause, which no\nclass contains. The programme meets Girard's restrictions\n\\cite[pp.~5--6]{Girard2024Wo}: no two of its expressions have a common\ninstance once renamed apart, the expressions of each clause have the same\nvariables, and its admissible solvable interactions are trees, finitely\nmany up to isomorphism, each with an unlinked occurrence. Staging adds the\nplain residual $[\\sy e^-(y), \\sy n(y)]$, which has a literal, so Girard's\nnormal forms, which keep only the uncoloured residual stars\n\\cite[p.~8]{Girard2017TS1}, discard it."
   }
- ]
+ ],
+ "proofs_in_prose": []
 }
