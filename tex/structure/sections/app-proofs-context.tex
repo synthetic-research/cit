@@ -1,0 +1,1945 @@
+% Part D writes this file.
+\subsection{Proofs for Section~\ref{sec:context}}\label{app:proofs-context}
+% The old label of this appendix, kept for citations carried from the
+% previous version of the paper.
+\label{context:app}
+
+Where the setting of the forgetting of the groups is used
+(Section~\ref{sec:forgetting}), $X$ and $W$ are programmes, $W$ free of
+$A$, $B$ is a set of symbols, $Y$ is a skeletal presentation of $X_A$,
+with representatives $\delta_\kappa$ of the classes $\kappa$ of
+$\Int_A(X)$, and $\mathcal{E} \colon \Int_B(Y + W) \to \Int_{A \cup B}(X +
+W)$ is the equivalence over $\Rc$ given by the staging theorem and
+Lemma~\ref{lem:A2}, expansion, which replaces each residual instance $v$ by
+a copy of $\delta_{\kappa(v)}$. Three consequences are used throughout.
+\begin{enumerate}
+\item[(E1)] Every class of $\Int_{A \cup B}(X + W)$ is the class of some
+  $\mathcal{E}(\Gamma)$, with $\Gamma$ over $Y + W$ accepted on $B$, and
+  the residual of $\mathcal{E}(\Gamma)$ is a variant of that of $\Gamma$;
+  $\mathcal{E}$ keeps weights and degrees.
+\item[(E2)] If $\mathcal{E}(\Gamma) \cong \mathcal{E}(\Gamma')$, then
+  $\Gamma \cong \Gamma'$ over $Y + W$, since $\mathcal{E}$ is fully
+  faithful; and $\Aut(\mathcal{E}(\Gamma)) \cong \Aut(\Gamma)$.
+\item[(E3)] Each class of $\Int_B(Y^\flat + W)$ lies in one class of
+  $\Int_B(Y + W)$, with the same interactions and residuals, since the
+  two programmes have the same objects, labelled lists and obligations,
+  and an isomorphism over $Y^\flat + W$ is one over $Y + W$.
+\end{enumerate}
+We also use that \emph{residuals never link on $A$}: at a residual instance
+of an interaction over $Y + W$ admissible on $B$, every link lies at a
+position whose label is a literal with its symbol in $B \setminus A$.
+Indeed the label $\ell$ at that position is the label of $X$ at an unlinked
+occurrence of some $\delta_\kappa$, and admissibility makes it a literal on
+$B$ complementary to the label $\ell'$ at the other end. If the symbol of
+$\ell$ were in $A$, then $\ell'$ would not be a label of $W$, which is free
+of $A$, so it would be a label of $X$, hence an obligation of $X$; so
+$\ell$ would be required on $A$ relative to $\ob(X)$, yet it is unlinked
+in the accepted interaction $\delta_\kappa$. This is the argument of
+Corollary~\ref{cor:exposed}, read on labels.
+
+\subsubsection{Counts and weights are independent}%
+\label{context:app-hierarchy}
+
+\begin{proof}[Proof of Proposition~\ref{prop:hierarchy}]
+(1) Both literals on $\sy b$ of $[\sy b^+, \sy b^-, \sy e^+]$ have a
+partner among its expressions, so they are required on $\sy b$ under either
+completion, and its $\sy e^+$ is not on $\sy b$. As in
+Example~\ref{ex:abstract-group}, an accepted interaction is a cycle of
+$k \ge 1$ instances, the cycle $\delta_k$ of Example~\ref{ex:symmetry},
+with the $k$ rotations as automorphisms, weight $1$, and the residual $E_k$
+of its unlinked occurrences of $\sy e^+$, labelled by itself; any two
+cycles of $k$ instances are isomorphic. The clauses $E_k$ have nothing on
+$\sy b$, so each class of $(\sum_k E_k)_{\sy b}$ is one instance with no
+link, with the residual $E_k$, the weight $1$ and the trivial group.
+
+(2) The classes of $X_{\sy b}$ are those of the cycles $\delta_k$ of
+$[\sy b^+, \sy b^-, \sy e^+]$, $k \ge 1$, with the residual $E_k$ and the
+cyclic group of order $k$ rotating its positions (part~(1)), and the single
+instances of $[\sy e^-, \sy a]$ and of $[\sy e^-, \sy d]$, which have no
+literal on $\sy b$. So $Y'$ has the clauses $E_k$, of weights $1/k$, and the
+clauses $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$, of weight $1$, all with
+trivial groups and the obligations $\ob(X)$. Both $\sy e^+$ and $\sy e^-$
+are obligations, so every literal on $\sy e$ is required. In an interaction
+over $Y'$ accepted on $\sy e$ with the plain residual $[\sy a, \sy d]$, the
+unlinked occurrences are those of $\sy a$ and of $\sy d$. So it has one
+instance of each of $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$, and its
+instances of the clauses $E_k$ carry two occurrences of $\sy e^+$ in all,
+linked to the two occurrences of $\sy e^-$. Two instances of $E_1$ would
+leave it disconnected; so it has one instance $u$ of $E_2$, whose two
+positions are linked to the two caps, in one of two ways. These two
+interactions are not isomorphic over $Y'$: an isomorphism fixes $u$, the
+only instance of $E_2$, with the identity of its trivial group, so it keeps
+the positions of $u$, and it fixes each cap, as the two caps are distinct
+indices. For the same reason the identity is the only automorphism of each.
+Each has the weight $\frac12 \cdot 1 \cdot 1$, hence the groupoid weight
+$1/2$.
+
+On $\{\sy b, \sy e\}$ every literal of $X$ is required. An interaction over
+$X$ accepted there with the plain residual $[\sy a, \sy d]$ has one instance
+of each cap, as before, and so exactly two occurrences of $\sy e^+$, those
+of two instances of $[\sy b^+, \sy b^-, \sy e^+]$. Their literals on
+$\sy b$ are linked to each other, and the interaction is connected, so they
+form a cycle of two instances on $\sy b$, whose occurrences of $\sy e^+$ are
+linked to the two caps in one of two ways. Exchanging the two instances of
+the cycle carries one way to the other, so there is one class. An
+automorphism fixes the instances of the two distinct caps, so it is the
+identity, by the first step of the proof of Lemma~\ref{lem:rigidity}. The
+weight is $1$, and so is the groupoid weight. On both sides the residual is
+$[\sy a, \sy d]$, labelled by itself, up to the order of its positions.
+\end{proof}
+
+\subsubsection{Rigidity}\label{context:app-rigidity}
+
+\begin{lemma}\label{lem:rigidity}
+Let $\Gamma$ be an interaction over a programme whose groups are trivial,
+such as a plain programme. If $\Gamma$ is admissible on a set of symbols and
+its multigraph is a tree, then its only automorphism is the identity.
+\end{lemma}
+% status: partly Lean: for plain programmes,
+% Interaction.Iso.toFun_eq_self_of_isTree,
+% Interaction.Iso.exists_fixed_of_isTree, at main 8438f77d; by hand:
+% programmes whose groups are trivial, proof in the paper
+
+\begin{proof}
+\emph{Step 1 (in a connected interaction, an automorphism
+$\alpha = (\phi, g)$ that fixes an instance $v$ is the identity).} The
+morphism $g_v$ is an automorphism of $x_v$, hence the identity, so the
+occurrence map fixes each occurrence $(v, r)$. Links are disjoint, so at
+most one link meets $(v, r)$, and the occurrence map carries it onto the
+link that meets the image $(v, r)$: onto itself. So it fixes the other end
+$(w, r')$ of that link, $\phi(w) = w$, and $g_w$ is the identity in turn.
+By connectedness $\phi$ fixes every instance, and every $g_u$ is an
+identity.
+
+\emph{Step 2 (in a tree, every automorphism $\alpha = (\phi, g)$ fixes an
+instance).} The centre of a finite tree, an instance or a link, is fixed by
+every automorphism of the tree, and $\alpha$ induces one of the multigraph
+of $\Gamma$. If the centre is an instance, we are done. Let it be the link
+$(v, r) \lk{} (w, r')$, and suppose that $\phi$ does not fix $v$. Then
+$\phi$ exchanges $v$ and $w$, and the image of this link is a link between
+$v$ and $w$, hence the link itself, as a tree has no parallel links. So the
+occurrence map sends $(v, r)$ to $(w, r')$: the bijection $p(g_v)$ sends
+the position $r$ of $x_v$ to the position $r'$ of $x_w$. As $p(g_v)$ is a
+morphism of $\Rc$, the label at $(w, r')$ is a renaming of the label $\ell$
+at $(v, r)$. So the link joins $\ell$ to a renaming of itself, and
+admissibility would need $\ell$ to be complementary to a renaming of
+itself, which is impossible, as complementary literals have opposite signs
+(Definition~\ref{def:complementary}).
+\end{proof}
+
+The lemma assumes neither solvability nor a completion. The hypothesis on
+the groups is needed: an
+interaction with one instance of an object $x$ and no link is a tree, and
+its automorphisms are those of $x$. The argument for the central link is
+close to one of Girard's: in a tree, an automorphism that exchanges two
+unlinked occurrences reverses the path between them, so that either the
+middle link of the path would join two equal literals, which
+complementarity forbids, or its middle clause would have two equal
+expressions \cite[p.~8]{Girard2017TS1}.
+
+\subsubsection{Forgetting the groups}\label{context:app-forgetting}
+
+\begin{proof}[Proof of Theorem~\ref{thm:forgetting}]
+(1) By (E3), each class of $\Int_B(Y^\flat + W)$ lies in one class of
+$\Int_B(Y + W)$, with the same interactions and residuals. By (E1), every
+class of $\Int_{A \cup B}(X + W)$ is the class of some
+$\mathcal{E}(\Gamma)$, with $\Gamma$ over $Y + W$, whose residual is a
+variant of that of $\Gamma$. So $q$ is onto and keeps residuals up to
+variants, and it maps $\St(K)$ onto $\Dir(K)$.
+
+(2) Let $\Gamma'$ be over $Y^\flat + W$ with
+$\mathcal{E}(\Gamma') \cong \mathcal{E}(\Gamma)$. By (E2), $\Gamma'$ and
+$\Gamma$ are isomorphic over $Y + W$, by some $(\phi, g)$. Let $\alpha$ be
+$g$ at the residual instances, and $g^W$ be $g$ at the instances of $W$,
+with identities elsewhere. Then
+$(\phi, g) = (\phi, g^W) \circ (\mathrm{id}, \alpha)$, since $\alpha$ is
+the identity at the instances of $W$ and $g^W$ at the residual instances.
+So $(\phi, g^W)$ is an isomorphism from $\Gamma^\alpha$ onto $\Gamma'$
+whose morphisms at the residual instances are identities, an isomorphism
+over $Y^\flat + W$, and $\Gamma'$ and $\Gamma^\alpha$ are isomorphic over
+$Y^\flat + W$. Conversely, $(\mathrm{id}, \alpha)$ is an isomorphism over
+$Y + W$, so $\Gamma^\alpha$ is accepted (Lemma~\ref{lem:transport}) and
+$\mathcal{E}(\Gamma^\alpha) \cong \mathcal{E}(\Gamma)$, as $\mathcal{E}$ is
+a functor. The choices $\alpha$ are finitely many, since an interaction has
+finitely many instances and the groups are finite. This gives the fibre,
+and the statement on injectivity is the definition of $\rigex$.
+
+By (1), $q$ maps $\St(K)$ onto $\Dir(K)$, with finite fibres. If $\Dir(K)$
+is finite, so is $\St(K)$, and $|\St(K)| \ge |\Dir(K)|$, with equality
+exactly when $q$ is injective over $K$. If $\Dir(K)$ is infinite, then, by
+cardinal arithmetic with the axiom of choice,
+\begin{leftdisplay}
+  |\Dir(K)| \le |\St(K)| \le |\Dir(K)| \cdot \aleph_0 = |\Dir(K)|,
+\end{leftdisplay}
+so the two have the same cardinal whether $q$ is injective over $K$ or not.
+The counts are these cardinals, one for each $K$ up to variants.
+
+(3) At a residual instance of an interaction over $Y^\flat + W$ accepted on
+$B$, every link lies at a position whose label is a literal with its symbol
+in $B \setminus A$, since residuals never link on $A$. If $\rigpub{A}{B}$
+holds, every $\res(\alpha_v)$ fixes these positions, so
+$\Gamma^\alpha = \Gamma$, and $q$ is injective by (2). Conversely, suppose
+that an automorphism $g$ of some $\delta_\kappa$ moves a position $r$ of
+$\res(\delta_\kappa)$ whose label is a literal with its symbol in
+$B \setminus A$. Let the \emph{probe} $W^\kappa$ be the plain programme
+with one clause $[\opp{e_t}]$ for each such position $t$, where $e_t$ is
+the value at $t$ and $\opp{e_t}$ is $e_t$ with its sign changed and its
+variables renamed to fresh ones. Its literals have their symbols in
+$B \setminus A$, so it is free of $A$. By \textup{(W1)} of
+Definition~\ref{def:labelled}, $e_t$ is an instance of the label $\ell_t$
+at $t$, so $\opp{e_t} \dual \ell_t$ (Fact~\ref{fact:descent}). Let
+$\Gamma$ have one residual instance $u$ of $\kappa$ and one instance of
+each clause of $W^\kappa$, linked at its position $t$. It is connected and
+admissible on $B$. It is solvable, by the substitution that sends the
+fresh variables of each probe to the corresponding variables of $e_t$. It
+is complete on $B$ relative to $\ob(X) \cup \ob(W^\kappa)$: its unlinked
+occurrences carry terms, literals not on $B$, or literals on $A$; a label
+on $A$ at an unlinked occurrence of the accepted $\delta_\kappa$ is
+required relative to no element of $\ob(X)$, and no element of
+$\ob(W^\kappa)$ is on $A$. The reattachment by $g$ at $u$ links the probe
+of $r$ at $\res(g)(r) \ne r$. An isomorphism over $Y^\flat + W^\kappa$
+fixes $u$ and each probe, since distinct indices of a plain programme are
+not isomorphic, and keeps positions, since all its morphisms are
+identities; so it would carry the links of $\Gamma$ to themselves, and
+$\Gamma^g \not\cong \Gamma$ over $Y^\flat + W^\kappa$. So $q$ is not
+injective at the class of $\Gamma$.
+
+If the groups of $X$ are trivial and $\delta_\kappa$ is a tree, its only
+automorphism is the identity, by Lemma~\ref{lem:rigidity}. If
+$\Int_A(X)$ has finitely many classes, every accepted interaction is a
+tree, by the argument of Fact~\ref{fact:covers} read on labelled
+interactions: a cover of an interaction with a cycle is solved by copying
+its principal unifier to each sheet, and keeps its unlinked labels.
+\end{proof}
+
+\subsubsection{When forgetting the groups changes counts}%
+\label{context:app-rig-not-necessary}
+
+\begin{remark}\label{rem:rig-not-necessary}
+Let $X$ be the plain programme
+$[\sy b^+, \sy b^-, \sy e^+] + [\sy b^+, \sy b^-]$, with $A = \{\sy b\}$
+and $B = \Sym$. The cycle of two instances of $[\sy b^+, \sy b^-, \sy e^+]$
+is a class of $\Int_{\sy b}(X)$, and its rotation exchanges its two
+unlinked occurrences of $\sy e^+$, so $\rigpub{A}{B}$ fails. Yet the counts
+agree beside every $W$ free of $A$. Let $K$ be a labelled configuration
+with $\Dir(K)$ finite. Every literal on $\sy b$ is required, and is linked
+only to a clause of $X$, since $W$ is free of $\sy b$; so a class in
+$\Dir(K)$ that met a clause of $X$ would contain a cycle of links on
+$\sy b$. Putting a new instance of $[\sy b^+, \sy b^-]$ in the middle of
+one of its links keeps it connected, solvable, since the clauses of $X$
+are ground, and complete, and keeps its residual; doing so any number of
+times would give infinitely many classes in $\Dir(K)$. So no class in
+$\Dir(K)$ meets a clause of $X$, and no class in $\St(K)$ has a residual
+instance, since its image under $\mathcal{E}$ would meet one. On
+interactions over $W$ alone, $q$ is injective, and
+Theorem~\ref{thm:forgetting}(2) applies.
+\end{remark}
+
+\begin{remark}\label{rem:counting-obstruction}
+The two classes of $(Y^\flat)_{\sy e}$ over $[\sy a, \sy d]$ in
+Example~\ref{ex:forgetting-twice} differ only in which position of
+$[\sy e^+, \sy e^+]$ each cap is linked to. The labels and the obligations
+are the same at both positions, and they decide which interactions are
+accepted, not which are isomorphic; so no change to labels or obligations
+identifies the two classes. The group of the class does: with it, the two
+are one (Theorem~\ref{thm:forgetting}(2)). By
+Theorem~\ref{thm:forgetting}(2), forgetting the groups adds classes only
+through automorphisms of classes of $\Int_A(X)$ that move occurrences
+linked in the second stage, the witness symmetry of
+Example~\ref{ex:symmetry}, and it changes the count over a residual exactly
+when the residual has finitely many direct classes and one of its staged
+interactions has a reattachment that is not isomorphic to it. So witness
+symmetry is necessary for forgetting the groups to change counts, but not
+sufficient (Remark~\ref{rem:rig-not-necessary}). For plain staging it is
+one of the mechanisms that a failure on counts can exhibit, competition
+being another (Proposition~\ref{prop:classification}).
+\end{remark}
+
+The criterion of Theorem~\ref{thm:forgetting}(2) reads only the residuals
+with finitely many direct classes, and it must. Add the clause
+$[\sy b^+, \sy b^-]$ to the programme $X$ of
+Example~\ref{ex:forgetting-twice}, keeping the names $X$ and $Y$. Among the
+classes over $[\sy a, \sy d]$ with $k$ instances of $[\sy b^+, \sy b^-]$, a
+direct class is a cycle of the two instances of
+$[\sy b^+, \sy b^-, \sy e^+]$ and the $k$ others, capped; it is fixed by the
+number $i$ of instances of $[\sy b^+, \sy b^-]$ that follow the instance
+capped by $\sy a$ before the other: $k + 1$ classes. A class of
+$\Int_{\sy b}(X)$ with two unlinked occurrences of $\sy e^+$ and $k$
+instances of $[\sy b^+, \sy b^-]$ is fixed by the unordered pair
+$\{i, k - i\}$, and its group is trivial, unless $i = k - i$, when it has
+order~$2$ and exchanges the two positions. So $(Y^\flat)_{\sy e}$ has
+$2(\lfloor k/2 \rfloor + 1)$ classes over $[\sy a, \sy d]$ with $k$ such
+instances, one more than the $k + 1$ direct classes when $k$ is even.
+Summed over $k$, both sides have infinitely many classes over every
+residual that occurs, and countably many, so the counts agree, and the two
+programmes of Corollary~\ref{cor:forgetting-laws}(i) are related by
+$\apc$; yet $q$ is not injective.
+
+In weight the two sides agree, as Theorem~\ref{thm:weights}(3) says. With
+the weight of the clause of each class of $\Int_{\sy b}(X)$ divided by the
+order of its group, the weight over $[\sy a, \sy d]$ with $k$ instances of
+$[\sy b^+, \sy b^-]$ is $k + 1$ on both sides: the two cappings of a class
+with $i \ne k - i$ weigh $1$ each, and those of the class with $i = k - i$
+weigh $1/2$ each. With the groups kept, $Y_{\sy e}$ has $k + 1$ classes
+over $[\sy a, \sy d]$ with $k$ such instances, as the direct side does: the
+two cappings of the class with $i = k - i$ are isomorphic over $Y$, through
+the half rotation.
+
+\subsubsection{Modules, and the laws with the groups forgotten}%
+\label{context:app-forgetting-laws}
+
+For a plain module, Theorem~\ref{thm:forgetting} reads as follows.
+
+\begin{corollary}\label{cor:modules-counts}
+Let $P$ be a plain module with private symbols $H$, $Y$ a skeletal
+presentation of $P_H$, and $T$ a plain context.
+\begin{enumerate}
+\item The comparison $q$ is injective for every plain context exactly when
+  $\rigpub{H}{\Sym}$ holds for $P$: every automorphism of every class of
+  $\Int_H(P)$ fixes its unlinked occurrences whose labels are public
+  literals. Then $\#((Y^\flat + T)_{\Sym}) = \#((P + T)_{\Sym})$ for every
+  $T$, in particular when $\Int_H(P)$ has finitely many classes.
+\item At a given $T$, the counts agree exactly when $q$ is injective over
+  every residual with finitely many classes in $(P + T)_{\Sym}$; otherwise
+  the side with the groups forgotten has more classes over some such
+  residual.
+\item \emph{Recovery.} $\#((Y^\flat)_{\Sym}) = \#(P_{\Sym})$ when $\rigex$
+  holds at every interaction over $Y^\flat$ accepted on $\Sym$.
+\end{enumerate}
+\end{corollary}
+% status: partly Lean: for plain contexts on counts under rigid_pub(H, S),
+% EnrichedObject.hiding_sameCounts_of_rigidPub,
+% EnrichedObject.injectiveOn_of_countsAgree, with
+% EnrichedObject.embedding_union, at main 8438f77d; by hand: the rest, proof
+% in the paper
+
+\begin{proof}
+This is Theorem~\ref{thm:forgetting} with $X = P$, $A = H$, $B = \Sym$ and
+$W = T$, which is free of $H$. The public symbols are those of
+$\Sym \setminus H$, and the probe of its proof is a plain context. For (3),
+take $T = \zs$; by (2) of the theorem, $q$ is then a bijection that keeps
+residuals.
+\end{proof}
+
+With the groups forgotten, the laws of Corollary~\ref{cor:laws} hold on
+sets, and on counts under rigidity. For programmes whose groups are
+trivial, $\aps$ and $\apc$ compare their skeletal presentations
+(Definition~\ref{def:ctx-equiv}).
+
+\begin{corollary}\label{cor:forgetting-laws}
+Let $X$, $Z$ and $V$ be programmes and $A$, $B$, $H$ sets of symbols.
+\begin{enumerate}
+\item[\textup{(i)}] \emph{Staging.}
+  $(((X_A)^\flat)_B)^\flat \aps (X_{A \cup B})^\flat$, and both have the
+  obligations $\ob(X)$. They are related by $\apc$ exactly when $q$, with
+  $W = \zs$, is injective over every labelled configuration with finitely
+  many classes in $X_{A \cup B}$; in particular when $\rigpub{A}{B}$ holds
+  for $X$.
+\item[\textup{(ii)}] \emph{Congruence.} If $X \cxs{H} Z$, then
+  $(X_A)^\flat \cxs{H \cup A} (Z_A)^\flat$. If $X \cxc{H} Z$ and
+  $\rigpub{A}{\Sym}$ holds for $X$ and for $Z$, then
+  $(X_A)^\flat \cxc{H \cup A} (Z_A)^\flat$.
+\item[\textup{(iii)}] \emph{Associativity.} If $V$ is free of $A$ and $X$
+  is free of $B$, the programmes $((((X + Z)_A)^\flat + V)_B)^\flat$ and
+  $((X + ((Z + V)_B)^\flat)_A)^\flat$ are related by $\aps$, and by $\apc$
+  when $\rigpub{A}{B}$ holds for $X + Z$ and $\rigpub{B}{A}$ for $Z + V$.
+\item[\textup{(iv)}] \emph{Idempotence.}
+  $(((X_A)^\flat)_A)^\flat \apc (X_A)^\flat$.
+\end{enumerate}
+\end{corollary}
+% status: partly Lean: for programmes whose clauses carry no groups,
+% EnrichedObject.hide_hide_sameClauses,
+% EnrichedObject.hide_or_sameClauses_hide_hide,
+% EnrichedObject.hide_hide_sameCounts,
+% EnrichedObject.compose_assoc_sameClauses,
+% EnrichedObject.compose_assoc_sameCounts, EnrichedObject.hide_hide_self; for
+% the contextual equivalences read on plain residuals, which forget the labels
+% and are coarser than those of the corollary,
+% EnrichedObject.ContextEquivE.hide_symbol,
+% EnrichedObject.ContextEquivN.hide_symbol; at main 8438f77d; by hand: the
+% general case, the contextual equivalences with labels kept, and the
+% criterion in (i), proof in the paper
+
+\begin{proof}
+(i) By Theorem~\ref{thm:forgetting}(1) with $W = \zs$, the two programmes
+have the same labelled lists up to variants, and both have the obligations
+$\ob(X)$ (Proposition~\ref{prop:execution-programme}). They are related by
+$\apc$ exactly when the counts agree, which is (2) of the theorem; (3)
+gives the case $\rigpub{A}{B}$.
+
+(ii) For $W$ free of $H \cup A$, Theorem~\ref{thm:forgetting}(1) with
+$B = \Sym$, the hypothesis, and the theorem again give
+\begin{leftdisplay}
+  \Res\bigl(((X_A)^\flat + W)_{\Sym}\bigr)
+  &= \Res\bigl((X + W)_{\Sym}\bigr)
+  = \Res\bigl((Z + W)_{\Sym}\bigr)\\
+  &= \Res\bigl(((Z_A)^\flat + W)_{\Sym}\bigr);
+\end{leftdisplay}
+under the rigidity hypotheses, (3) of the theorem gives the same chain for
+counts.
+
+(iii) The first programme is $(X + Z + V)_{A \cup B}$ with the groups
+forgotten, on sets, by the theorem with $V$ as the context; the second is
+$(Z + V + X)_{B \cup A}$, with $X$ as the context; and these two agree
+(Lemma~\ref{lem:A2}). Under the rigidity hypotheses, (3) of the theorem
+makes both comparisons injective.
+
+(iv) Residuals never link on $A$, so, with $W = \zs$, an interaction over
+$(X_A)^\flat$ accepted on $A$ has no link, hence one instance. Every lone
+instance is accepted: an unlinked label on $A$ of a residual is required
+relative to no element of $\ob(X)$, being unlinked in an accepted
+interaction over $X$. Its only automorphism is the identity, and its
+residual is the labelled list of that instance, by the identity on
+positions.
+\end{proof}
+
+\subsubsection{Orbits and stabilisers}\label{context:app-orbit-stabiliser}
+
+\begin{lemma}\label{lem:orbit-stabiliser}
+Let $Z$ be a programme with a skeletal presentation $(L, O, w, G)$, and $J'$
+a set of its indices. Let $Z^{J'}$ be $Z$ with the groups $G_j$, $j \in J'$,
+made trivial and their weights divided by $|G_j|$. For every set of symbols
+$B$, the interactions over $Z$ and over $Z^{J'}$ are the same, accepted
+under the same conditions, with the same residuals, and every class of
+$\Int_B(Z^{J'})$ lies in one class of $\Int_B(Z)$. For each
+$\Gamma \in \Int_B(Z)$, with the index counts $t = (t_j)_j$,
+\begin{leftdisplay}
+  \sum_{\Delta} \frac{1}{|\Aut_{Z^{J'}}(\Delta)|}
+  = \frac{\prod_{j \in J'} |G_j|^{t_j}}{|\Aut_Z(\Gamma)|},
+  \qquad
+  \sum_{\Delta} \frac{w_{Z^{J'}}(\Delta)}{|\Aut_{Z^{J'}}(\Delta)|}
+  = \frac{w_Z(\Gamma)}{|\Aut_Z(\Gamma)|},
+\end{leftdisplay}
+the sums running over one interaction $\Delta$ in each class of
+$\Int_B(Z^{J'})$ contained in the class of $\Gamma$. Hence $\mu(Z^{J'}_B) =
+\mu(Z_B)$.
+\end{lemma}
+% status: partly Lean: for Z the sum of a residual programme and a programme
+% whose clauses carry no groups, with J' the indices of the residual
+% programme and A in B, Contraction.finsum_inv_autCard_symmetricClass,
+% Contraction.tsum_inv_autCard_fibre, Contraction.tsum_groupoidWeight_fibre,
+% at main 8438f77d; by hand: the general statement, proof in the paper
+
+\begin{proof}
+An interaction assigns an index to each instance, and its acceptance and
+residual read only the labelled lists and the obligations, which $Z$ and
+$Z^{J'}$ share. An isomorphism $(\phi, g)$ between interactions over $Z$
+keeps the index of each instance, since distinct indices of a skeletal
+presentation are not isomorphic, and has $g_v \in G_{j(v)}$; over $Z^{J'}$
+it has, in addition, $g_v = 1$ whenever $j(v) \in J'$. So each class of
+$\Int_B(Z^{J'})$ lies in one class of $\Int_B(Z)$, and the index counts are
+constant on classes.
+
+Fix the index counts $t$ of $\Gamma$, a set $I$ of $\sum_j t_j$ instances
+with $t_j$ of them assigned the index $j$, and the set $S$ of the
+interactions in $\Int_B(Z)$ with these instances. It is finite, since an
+interaction in $S$ is fixed by its links, a set of pairs of the finitely
+many occurrences. The group
+\begin{leftdisplay}
+  \Pi := \prod_j \bigl(G_j \wr \mathfrak{S}_{t_j}\bigr)
+\end{leftdisplay}
+of the pairs $(\phi, g)$ of a permutation $\phi$ of $I$ that keeps indices
+and elements $g_v \in G_{j(v)}$, composed as isomorphisms are, acts on $S$:
+$(\phi, g)$ sends $\Delta$ to its image under the isomorphism $(\phi, g)$,
+which is accepted (Lemma~\ref{lem:transport}). Every interaction with the
+index counts $t$ is isomorphic to one in $S$, by renaming its instances, so
+we may take $\Gamma \in S$, and the isomorphisms between interactions in
+$S$ are exactly the elements of $\Pi$. So the classes of $\Int_B(Z)$ with
+the index counts $t$ are the orbits of $\Pi$ on $S$, and $\Aut_Z(\Delta)$
+is the stabiliser of $\Delta$. In the same way, the classes of
+$\Int_B(Z^{J'})$ with the index counts $t$ are the orbits on $S$ of the
+subgroup $\Pi'$ of the $(\phi, g)$ with $g_v = 1$ whenever $j(v) \in J'$,
+with the stabilisers in $\Pi'$ as automorphism groups. By the
+orbit--stabiliser theorem, for the orbit $\mathcal{O}$ of $\Gamma$ under
+$\Pi$,
+\begin{leftdisplay}
+  \sum_{\mathcal{O}' \subseteq \mathcal{O}}
+    \frac{1}{|\mathrm{Stab}_{\Pi'}(\mathcal{O}')|}
+  = \sum_{\mathcal{O}' \subseteq \mathcal{O}} \frac{|\mathcal{O}'|}{|\Pi'|}
+  = \frac{|\mathcal{O}|}{|\Pi'|}
+  = \frac{|\Pi|}{|\Pi'|} \cdot \frac{1}{|\mathrm{Stab}_\Pi(\Gamma)|},
+\end{leftdisplay}
+the sums running over the orbits $\mathcal{O}'$ of $\Pi'$ contained in
+$\mathcal{O}$, and $|\Pi| / |\Pi'| = \prod_{j \in J'} |G_j|^{t_j}$. This is
+the first identity. Every interaction with the index counts $t$ has the
+weight $w_Z = \prod_j w_j^{t_j}$ over $Z$, and
+$w_Z / \prod_{j \in J'} |G_j|^{t_j}$ over $Z^{J'}$; among the nonnegative
+real numbers and $\infty$, with $0 \cdot \infty = 0$, dividing by a
+positive integer commutes with these products. Multiplying the first
+identity by the weight over $Z^{J'}$ gives the second. The classes of
+$\Int_B(Z^{J'})$ are partitioned by the classes of $\Int_B(Z)$ that contain
+them, with the same residuals and degrees, and sums of nonnegative real
+numbers and $\infty$ may be regrouped; so $\mu(Z^{J'}_B) = \mu(Z_B)$.
+\end{proof}
+
+\subsubsection{Weights of presentations}\label{context:app-weights}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weights}(2)]
+By Lemma~\ref{lem:pruning}, we may remove the inert expressions, so that
+$Z^{(1)}$ and $Z^{(2)}$ have the same obligations, and by
+Lemma~\ref{lem:A2} we may take $W$ to be a skeletal presentation. By
+Lemma~\ref{lem:orbit-stabiliser}, with $J'$ the indices of $Z^{(i)}$ in
+$Z^{(i)} + W$, replacing $Z^{(i)}$ by the programme $(Z^{(i)})'$ of
+Theorem~\ref{thm:weights}(1), which has trivial groups and the same series,
+changes no weight of $(Z^{(i)} + W)_B$; so we may assume that the groups of
+$Z^{(1)}$ and $Z^{(2)}$ are trivial. An interaction with an instance of
+weight $0$ has weight $0$, and removing the indices of weight $0$, with the
+obligations kept, changes no other interaction or its acceptance; so we may
+assume that no weight of $Z^{(1)}$ or $Z^{(2)}$ is $0$. Let $\bar Z$ be
+$\mu(Z^{(i)})$ read as a programme, the same for $i = 1, 2$. We show that
+$\mu((Z^{(1)} + W)_B) = \mu((\bar Z + W)_B)$.
+
+For each index $j$ of $Z^{(1)}$, fix the index $\bar\jmath$ of $\bar Z$
+with the same degree and a variant labelled list, and a morphism $s_j$ of
+$\Rc$ from the list of $j$ to that of $\bar\jmath$. Replacing the index $j$
+of each instance by $\bar\jmath$, and moving its links along $s_j$, maps an
+interaction over $Z^{(1)} + W$ to one over $\bar Z + W$: labels and values
+are kept up to renaming, so acceptance is kept, with a variant residual
+(Lemma~\ref{lem:transport}), and so is the degree. Fix $\bar\Gamma$ over
+$\bar Z + W$. The interactions above it are given by a choice of an index
+$j_v$ with $\bar\jmath_v = \bar\jmath(v)$ at each of its instances $v$ of
+$\bar Z$. Since the groups of $Z^{(1)}$ and $\bar Z$ are trivial, an
+isomorphism between two interactions above $\bar\Gamma$ keeps indices and
+positions at these instances, and is an automorphism of $\bar\Gamma$
+carrying the first choice to the second; conversely, every automorphism of
+$\bar\Gamma$ carries a choice to a choice. So the classes above the class
+of $\bar\Gamma$ are the orbits of $\Aut(\bar\Gamma)$ on the choices, with
+the stabilisers as automorphism groups. By the orbit--stabiliser theorem
+and the distributivity of finite products over sums of nonnegative real
+numbers and $\infty$, the groupoid weights of these classes add up to
+\begin{leftdisplay}
+  \frac{1}{|\Aut(\bar\Gamma)|} \sum_{(j_v)_v} \prod_v w_{j_v} \cdot w_W
+  = \frac{\prod_v \bar w_{\bar\jmath(v)} \cdot w_W}{|\Aut(\bar\Gamma)|},
+\end{leftdisplay}
+the groupoid weight of $\bar\Gamma$, where $w_W$ is the product of the
+weights of the instances of $W$, and $\bar w_{\bar\jmath}$ is the sum of
+the weights of the indices $j$ with $\bar\jmath$ as their image, by the
+definition of $\mu(Z^{(1)})$. Regrouping the sums gives the claim, and
+likewise for $Z^{(2)}$. The last sentence of (2) is the case
+$Z^{(1)} := \mu(Z)$, $Z^{(2)} := Z$ and $H := \emptyset$, since $\mu(Z)$
+read as a programme has the series $\mu(Z)$ and the obligations $\ob(Z)$.
+\end{proof}
+
+This is the count of Lemma~\ref{lem:fibred-cardinality}, with discrete
+fibres, the choices, and each class counted with its weight.
+
+\subsubsection{The weighted laws}\label{context:app-weighted-laws}
+
+\begin{corollary}\label{cor:weighted-laws}
+Let $X$, $Z$ and $V$ be programmes, and $A$, $B$ and $H$ sets of symbols.
+\begin{enumerate}
+\item[\textup{(i)}] \emph{Congruence.} If $X \simeq^H_\mu Z$, then
+  $X + V \simeq^H_\mu Z + V$ for $V$ free of $H$, and
+  $(X_A)' \simeq^{H \cup A}_\mu (Z_A)'$, the primes taken on skeletal
+  presentations.
+\item[\textup{(ii)}] \emph{Staging.}
+  $\mu(((X_A)')_B) = \mu(X_{A \cup B}) = \mu(((X_B)')_A)$.
+\item[\textup{(iii)}] \emph{Associativity.} If $V$ is free of $A$ and $X$
+  is free of $B$,
+  $\mu((((X + Z)_A)' + V)_B) = \mu((X + ((Z + V)_B)')_A)$.
+\item[\textup{(iv)}] \emph{Idempotence.} $\mu(((X_A)')_A) = \mu(X_A)$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(i) The first statement holds since $V + W$ is free of $H$ when $V$ and $W$
+are. For $W$ free of $H \cup A$, Theorem~\ref{thm:weights}(3) with
+$B = \Sym$, the hypothesis, and the theorem again give the same weights to
+$((X_A)' + W)_{\Sym}$, $(X + W)_{\Sym}$, $(Z + W)_{\Sym}$ and
+$((Z_A)' + W)_{\Sym}$. (ii), (iii) and (iv) are
+Theorem~\ref{thm:weights}(3) with $W = \zs$, or with $V$ and $X$ as the
+contexts, followed by Corollary~\ref{cor:laws} and Lemma~\ref{lem:A2}.
+\end{proof}
+
+\subsubsection{The weights are forced}\label{context:app-weights-forced}
+
+\begin{proof}[Proof of Proposition~\ref{prop:weights-forced}]
+Let $X := [\sy b^+, \sy b^-, \sy e^+]$ with weight $1$,
+$A := \{\sy b\}$, $B := \{\sy b, \sy e\}$, and let $W$ consist of the
+clauses $[\sy e^-, \sy a_i]$ for $1 \le i \le m$, with distinct constants
+$\sy a_i$ and weight $1$. The classes of $\Int_{\sy b}(X)$ are those of the
+cycles $\delta_k$, with $|\Aut(\delta_k)| = k$
+(Proposition~\ref{prop:hierarchy}). Every literal on $B$ is required. So,
+over the plain residual $[\sy a_1, \dots, \sy a_m]$, the classes of
+$(X + W)_B$ are the cycles $\delta_m$ with each occurrence of $\sy e^+$
+capped by a distinct $[\sy e^-, \sy a_i]$, up to rotation. The rotations
+act freely on the $m!$ cappings, so there are $m!/m = (m - 1)!$ classes,
+each with a trivial group and weight $1$, hence of groupoid weight $1$. In
+the second stage, on $B$, an interaction is connected, so it has one
+instance of a class of the first stage, and the residual
+$[\sy a_1, \dots, \sy a_m]$ makes it an instance of the class of
+$\delta_m$ with its $m$ positions capped. Its classes over that residual
+are therefore the $m!$ cappings of the clause $[\sy e^+, \dots, \sy e^+]$
+of $\delta_m$, with trivial groups, each weighing $\varpi(\delta_m)$, the
+weight of that clause. So $m!\, \varpi(\delta_m) = (m - 1)!$, that is,
+$\varpi(\delta_m) = 1/m$, while $w(\delta_m) = 1$ and
+$|\Aut(\delta_m)| = m$. When $\varpi(\delta) = w(\delta)\,
+f(|\Aut(\delta)|)$, this is $f(m) = 1/m$.
+\end{proof}
+
+\subsubsection{Tests under execution}\label{context:app-tests}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tests}]
+Two facts hold for every programme $Z$ with trivial groups. First, if
+$\Int_B(Z)$ has finitely many classes, every accepted interaction is a tree,
+and a tree has no automorphism but the identity (the proof of
+Theorem~\ref{thm:forgetting}(3)). Second, an automorphism of an interaction
+over $Z$ that fixes an instance is the identity, by Step~1 of the proof of
+Lemma~\ref{lem:rigidity}, which does not use trees; so the automorphisms
+act freely on the instances, and an interaction with $n$ instances has at
+most $n$ automorphisms.
+
+(1) By Theorem~\ref{thm:forgetting}, $q$ is onto, with finite fibres; so
+the two sides have the same infinite cardinal when either is infinite, by
+cardinal arithmetic. Let the direct side be finite, and $\Gamma$ over
+$Y^\flat + W$ accepted on $B$. Then $\mathcal{E}(\Gamma)$ is a tree, by the
+first fact, and each $\delta_{\kappa(v)}$ is a tree: each residual instance $v$ of $\Gamma$ is replaced, in
+$\mathcal{E}(\Gamma)$, by a copy of $\delta_{\kappa(v)}$, a connected part
+of that tree. So each $\delta_{\kappa(v)}$ has no automorphism but the
+identity, every reattachment of $\Gamma$ is $\Gamma$, and $q$ is
+injective at the class of $\Gamma$ (Theorem~\ref{thm:forgetting}(2)). So
+$q$ is a bijection.
+
+(2) By Theorem~\ref{thm:weights}(3), the total weight is
+$\sum 1/|\Aut(\Delta)|$ over the classes of $\Int_{A \cup B}(X + W)$. If
+there are finitely many, every term is $1$, by the first fact, and the sum
+is their number. If there are infinitely many and every class is a tree,
+the sum has infinitely many terms $1$. Otherwise some accepted $\Delta$,
+with $n$ instances, has a link on a cycle; its covers of each degree
+$d \ge 1$ are accepted and pairwise non-isomorphic (Fact~\ref{fact:covers},
+read on labelled interactions), with $dn$ instances, hence with at most
+$dn$ automorphisms, by the second fact, and the sum is at least
+$\sum_{d \ge 1} 1/(dn) = \infty$.
+\end{proof}
+
+\subsubsection{Masking over derivation systems}\label{context:app-masking}
+
+Throughout, $u$ and $v$ are functions from the patterns of a derivation
+system to $[0, \infty]$, and products and sums are taken in $[0, \infty]$
+with $0 \cdot \infty = 0$. A finite product is positive exactly when no
+factor is $0$, and $\infty$ exactly when moreover some factor is $\infty$.
+So a derivation $d$ has $w_u(d) > 0$ exactly when $u$ is positive at each
+of its sources, and then $w_u(d) = \infty$ exactly when $u$ is $\infty$ at
+one of them, as $c(d)$ is positive and finite. We call $d$
+\emph{$u$-positive} when $w_u(d) > 0$.
+
+\emph{Repeated substitution.} Let $d_0$ be a derivation of $p$, and
+$d_{i+1} := d_i \circ_{q_i} e_i$ for $i < k$, with $q_i$ a source of $d_i$
+and $e_i$ a derivation of $q_i$. Then the multisets
+$\src(d_0), \dots, \src(d_k)$ are pairwise distinct, and so are
+$d_0, \dots, d_k$. Indeed, suppose that $\src(d_i) = \src(d_j)$ with
+$i < j$, and let $q^*$ be maximal for $\pord$ among $q_i, \dots, q_{j-1}$,
+a finite set. The step from $d_l$ to $d_{l+1}$ removes one copy of $q_l$
+and adds sources $\pord q_l$; none of them is $q^*$, since $q^* \pord q_l$
+would contradict the maximality of $q^*$. So the multiplicity of $q^*$
+decreases strictly from $\src(d_i)$ to $\src(d_j)$, a contradiction.
+
+\begin{proof}[Proof of Lemma~\ref{lem:rerouting}]
+(1) Let $p$ be masked in $u$, and $d$ a derivation of $p$ with
+$w_u(d) = \infty$. If a source $q$ of $d$ is masked, it has a derivation
+$e$ with $w_u(e) = \infty$, and $d \circ_q e$ has positive values of $u$
+at all its sources and the value $\infty$ at one of them, one of $e$; so
+$w_u(d \circ_q e) = \infty$. Repeat with $d \circ_q e$ in place of $d$. By
+repeated substitution the derivations so obtained are pairwise distinct;
+each has the weight $\infty$, and only finitely many derivations of $p$ are
+$u$-positive. So the process stops, at a derivation of weight $\infty$ with
+no masked source.
+
+(2) As $N(u) \le u$ pointwise, $\Phi(N(u)) \le \Phi(u)$. If no monomial
+$\alpha$ with a positive term $c(\alpha) \prod_{q \in \src(\alpha)} u(q)$
+has a masked pattern, the two sums agree term by term, since $N(u) = u$
+off the masked patterns. Otherwise let $\alpha$ be such a monomial with a
+masked pattern. Replace each copy of a masked pattern of $\alpha$, one at a
+time, by the sources of a derivation given by (1). By closure under
+substitution, this gives a monomial $\alpha'$ whose patterns are unmasked,
+with positive values of $u$, one of them $\infty$: a source of a derivation
+of weight $\infty$. Its term is the same under $N(u)$ as under $u$, and it
+is $\infty$, as $c(\alpha') > 0$. So $\Phi(N(u)) = \infty = \Phi(u)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:masking}]
+(1) As $N(u) \le u$, $w_{N(u)} \le w_u$, so $N(u)$ is locally finite, and
+a pattern masked in $N(u)$ is masked in $u$. Conversely, a pattern masked
+in $u$ has a derivation $d$ of weight $\infty$ with no masked source
+(Lemma~\ref{lem:rerouting}(1)), and $w_{N(u)}(d) = w_u(d) = \infty$. For
+each pattern $p$, the transform $\hat u(p)$ is the observable whose
+monomials are the derivations of $p$, with their sources and coefficients,
+and one more monomial with the single pattern $p$ and the coefficient $1$;
+it is closed under substitution, since substituting a derivation $e$ of
+$p$ in the last monomial gives $e$. Lemma~\ref{lem:rerouting}(2) gives
+$\widehat{N(u)}(p) = \hat u(p)$.
+
+(2) If $N(u) = N(v)$, then $\hat u = \widehat{N(u)} = \widehat{N(v)} =
+\hat v$ by (1). Conversely, let $\hat u = \hat v$, and write $u' := N(u)$
+and $v' := N(v)$. By (1), $u'$ and $v'$ are locally finite, with the
+masked patterns of $u$ and $v$, at which they are $0$, and
+$\hat u' = \hat v'$. Let $D$ be the set of the patterns at which $u'$ and
+$v'$ differ, and suppose that $D$ is not empty. For $x$ one of $u'$ and
+$v'$, write $y$ for the other. Three facts hold.
+\begin{enumerate}
+\item[(F1)] \emph{Each $p \in D$ has a derivation that is $u'$-positive or
+  $v'$-positive and has a source in $D$.} Otherwise, at each derivation $d$
+  of $p$ that is positive on one side, $u'$ and $v'$ agree at all the
+  sources, so $w_{u'}(d) = w_{v'}(d)$; and both weights are $0$ at the
+  other derivations. So $p$ is masked in $u'$ exactly when it is masked in
+  $v'$. If it is masked in both, $u'(p) = 0 = v'(p)$. If in neither, the
+  sum $\sigma$ of the weights of the derivations of $p$, the same on both
+  sides, is a sum of finitely many finite numbers, by local finiteness, and
+  $u'(p) + \sigma = \hat u'(p) = \hat v'(p) = v'(p) + \sigma$ gives
+  $u'(p) = v'(p)$. Either way $p \notin D$.
+\item[(F2)] \emph{If $r \in D$ and $x(r) = 0$, then $r$ has an
+  $x$-positive derivation.} Indeed $y(r) > 0$, so
+  $0 < \hat y(r) = \hat x(r) = \sum_{d \in \Der(r)} w_x(d)$.
+\item[(F3)] \emph{If $d$ is $x$-positive and $e$ is an $x$-positive
+  derivation of a source $q$ of $d$, then $d \circ_q e$ is
+  $x$-positive}, since each of its sources is one of $d$ or of $e$.
+\end{enumerate}
+By (F1) and dependent choice there are patterns $r_0, r_1, \ldots$ in $D$
+and derivations $d_i$ of $r_i$, each positive on one side, with $r_{i+1}$
+among the sources of $d_i$. Then $r_{i+1} \pord r_i$, so the $r_i$ are
+pairwise distinct. We show, by induction on $k - i$:
+\begin{enumerate}
+\item[(C)] \emph{for $i < k$ and each side $x$ with $x(r_k) > 0$, $r_i$ has
+  an $x$-positive derivation with $r_k$ among its sources.}
+\end{enumerate}
+Let $k = i + 1$. If $d_i$ is $x$-positive, it serves. Otherwise it is
+$y$-positive. Replace each copy of a source $q$ of $d_i$ with $x(q) = 0$,
+one at a time, by the sources of an $x$-positive derivation of $q$: such a
+$q$ has $y(q) > 0 = x(q)$, so it lies in $D$, and (F2) applies. No copy of
+$r_{i+1}$ is replaced, as $x(r_{i+1}) > 0$, and the result is
+$x$-positive. Let $k > i + 1$, and let $e$ be an $x$-positive derivation of
+$r_{i+1}$ with $r_k$ among its sources, by induction. If
+$x(r_{i+1}) > 0$, the case $k = i + 1$ gives an $x$-positive derivation
+$d$ of $r_i$ with the source $r_{i+1}$, and $d \circ_{r_{i+1}} e$ serves,
+by (F3). If $x(r_{i+1}) = 0$, then $y(r_{i+1}) > 0$, and the case
+$k = i + 1$ for $y$ gives a $y$-positive derivation $d$ of $r_i$ with the
+source $r_{i+1}$. In $d$, replace each copy of a source $q$ with
+$x(q) = 0$ but one copy of $r_{i+1}$ by the sources of an $x$-positive
+derivation of $q$, as above, and substitute $e$ in the remaining copy of
+$r_{i+1}$. The result is $x$-positive, with $r_k$ among its sources.
+
+Each $r_k$ lies in $D$, so some side is positive at it, and infinitely
+many $k \ge 1$ share a side $x$. For each of them, (C) gives an
+$x$-positive derivation of $r_0$ with $r_k$ among its sources. A derivation
+has finitely many sources, and the $r_k$ are distinct; so these are
+infinitely many $x$-positive derivations of $r_0$, against the local
+finiteness of $x$. So $D$ is empty, and $N(u) = N(v)$.
+
+(3) If $\hat v = \hat u$, then $N(u) = N(v)$ by (2), and $N(v)(p)$ is $0$
+or $v(p)$ for every $p$. In $[0, \infty]$, $w \dle v$ implies
+$w \le v$.
+\end{proof}
+
+\subsubsection{Full abstraction for weights}\label{context:app-full-weights}
+
+Two lemmas carry the proof: the labels drop out under completeness, and
+derivations can be glued into instances.
+
+\begin{lemma}[Labels under completeness]\label{context:lem-labels}
+Let $U$ be a programme whose values are literals, and $W$ a programme.
+Then $(U + W)^{\cp}_{\Sym}$ and $(U^{\mathrm{v}} + W)^{\cp}_{\Sym}$ have the
+same accepted interactions, with the same isomorphisms, residuals, weights
+and degrees.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The programmes $U$ and $U^{\mathrm{v}}$ have the same groupoid, weights and
+degrees, so the interactions over $U + W$ and over $U^{\mathrm{v}} + W$ are
+the same, with the same isomorphisms and values, hence the same equations.
+Under completeness on $\Sym$ an occurrence is required exactly when its
+label is a literal (Definition~\ref{def:completion}); by \textup{(W1)} the
+labels of $U$ and of $U^{\mathrm{v}}$ are literals, so every occurrence of
+$U$ is required in both readings, and the occurrences of $W$ are required
+alike. In either reading a link between complementary labels joins two
+values with one symbol and opposite signs, by \textup{(W1)}. In a solvable
+interaction the equation of such a link has a solution, so its values are
+complementary, and so, by Fact~\ref{fact:descent}, are its labels in both
+readings, as each value is an instance of its label. So the same
+interactions are accepted. Every occurrence of $U$ is linked in them, so
+their residuals consist of occurrences of $W$, with the same values and
+labels.
+\end{proof}
+
+\begin{lemma}[Gluing]\label{context:lem-gluing}
+Let $u$ be a function on patterns, $W$ a programme, $\Gamma$ an
+interaction over $\Pat_u + W$ that is admissible on $\Sym$, connected and
+solvable, $v$ an instance of $\Gamma$ at a pattern $q = (m, L)$, and
+$\Delta$ an interaction over $\Pat_u$ that is admissible on $\Sym$,
+connected and solvable, of degree $m$, with a variant
+$s \colon r(\Delta) \to L$ of its plain residual. Let $\Gamma[v := \Delta]$
+be $\Gamma$ with $v$ replaced by a copy of $\Delta$, with its own instances
+and links, each link of $\Gamma$ at a position $r$ of $v$ moved to the
+unlinked occurrence $s^{-1}(r)$ of the copy. Then $\Gamma[v := \Delta]$ is
+admissible on $\Sym$, connected and solvable, has the degree and the
+instances of $W$ of $\Gamma$, and its plain residual is a variant of that
+of $\Gamma$. If $\Gamma$ links every occurrence of $v$, its residual is a
+variant of that of $\Gamma$, and it is accepted under completeness when
+$\Gamma$ is.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The degree is $n(\Gamma) - m + n(\Delta) = n(\Gamma)$. The copy of
+$\Delta$ is connected, and every instance of $\Gamma$ linked to $v$ is
+linked to it, so $\Gamma[v := \Delta]$ is connected. Its links are those
+of $\Gamma$ not at $v$, those of $\Delta$, and the moved links. The first
+two kinds keep their labels. A moved link joins $o := s^{-1}(r)$ to an
+occurrence $o'$ with $L_r \dual \ell_{o'}$, as $\Gamma$ is admissible, and
+$L_r$ is an instance of the value of $o$ in $r(\Delta)$, itself an
+instance of the label $\ell_o$; so $\ell_o \dual \ell_{o'}$, by
+Fact~\ref{fact:descent}, and the link is admissible on $\Sym$.
+
+The plain residual of an admissible interaction is the contraction of the
+juxtaposition of its instances, renamed apart, along its links
+(Section~\ref{sec:calculus}). Contract first along the links of $\Delta$:
+by Lemma~\ref{lem:locality}, this gives $r(\Delta)$ juxtaposed with the
+other instances of $\Gamma$, renamed apart from it, and by
+Fact~\ref{fact:staged-unification} the whole contraction is defined exactly
+when the rest, along the other links, is. Through $s$, the list $r(\Delta)$
+is a variant of $L$, and the other instances are renamed by a renaming of
+their own variables; together these form one renaming, carrying the list
+at hand onto the juxtaposition of the instances of $\Gamma$, with $v$
+renamed, under which the remaining links are those of $\Gamma$. As
+contraction is a partial function on lists up to variants, the rest is
+defined, since $\Gamma$ is solvable, and its result is a variant of
+$r(\Gamma)$, positions corresponding through $s$. So
+$\Gamma[v := \Delta]$ is solvable, with a plain residual that is a variant
+of $r(\Gamma)$. If $\Gamma$ links every occurrence of $v$, the unlinked
+occurrences of $\Gamma[v := \Delta]$ are those of $\Gamma$, with their
+labels, so the residual is a variant of $\res(\Gamma)$. If moreover
+$\Gamma$ is accepted under completeness, every occurrence of
+$\Gamma[v := \Delta]$ is linked except those of $\Gamma$ that are not, so
+it is complete, hence accepted.
+\end{proof}
+
+So substitution in the derivation system of
+Definition~\ref{context:def-patterns} is gluing, with one choice of the
+variant $s$ for each derivation: if $\Gamma$ is a derivation of a pattern
+$p$ and $\Delta$ one of the pattern $q$ of an instance $v$ of $\Gamma$, then
+$\Gamma[v := \Delta]$ has a link, and is a derivation of $p$ with the
+sources $\src(\Gamma) - q + \src(\Delta)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:full-weights}]
+\emph{The weights through patterns.} Let $W$ be free of $H$. As
+$(X + W)^{\cp} = X^{\cp} + W$, the staging theorem and
+Lemma~\ref{lem:A2} give the weights of $(X + W)^{\cp}_{\Sym}$ as those of
+$(Z + W)_{\Sym}$, whose obligations contain those of the completion. By
+Lemma~\ref{context:lem-labels} these are the weights of
+$(Z^{\mathrm{v}} + W)^{\cp}_{\Sym}$, and by Theorem~\ref{thm:weights}(2)
+those of $(\bar Z + W)^{\cp}_{\Sym}$, with $\bar Z := \mu(Z^{\mathrm{v}})$
+read as a programme. The programme $\Pat_{u_Z}$ is $\bar Z$ with indices of
+weight $0$ added and every literal as an obligation. Under completeness
+every literal is required either way, and an interaction with an instance
+of weight $0$ has the weight $0$; so the weights of $(X + W)^{\cp}_{\Sym}$
+are those of $(\Pat_{u_Z} + W)^{\cp}_{\Sym}$.
+
+\emph{Soundness.} Fix a degree $n$ and a labelled configuration $K$. The
+classes of interactions over $\Pat_u + W$, and their automorphism groups,
+do not depend on $u$. Let $\mathcal{A}$ be the set of the classes $[\Gamma]$
+of interactions over $\Pat + W$, accepted on $\Sym$ under completeness, of
+degree $n$, with a residual that is a variant of $K$, whose instances of
+$W$ have weights with a positive product $w_W(\Gamma)$; each has the
+patterns of its instances of $\Pat$ as its multiset, and the coefficient
+$w_W(\Gamma)/|\Aut(\Gamma)| \in (0, \infty]$. Then the coefficient of
+$\mu((\Pat_u + W)^{\cp}_{\Sym})$ at $z^n K$ is the observable
+\begin{leftdisplay}
+  \Phi(u) = \sum_{[\Gamma] \in \mathcal{A}}
+    \frac{w_W(\Gamma)}{|\Aut(\Gamma)|} \prod_{v} u(q_v),
+\end{leftdisplay}
+the product over the instances $v$ of $\Pat$, at the patterns $q_v$; the
+other classes have the weight $0$. Under completeness $\Gamma$ links every
+literal, in particular every occurrence of an instance of $\Pat$, so by
+Lemma~\ref{context:lem-gluing} gluing a derivation into an instance gives a
+class in $\mathcal{A}$: $\mathcal{A}$ is closed under substitution. As $u_Z$
+is locally finite, Lemma~\ref{lem:rerouting}(2) gives
+$\Phi(u_Z) = \Phi(N(u_Z))$, and likewise for $V$. So, if
+$N(u_Z) = N(u_V)$, the weights of $(X + W)^{\cp}_{\Sym}$ and of
+$(Y + W)^{\cp}_{\Sym}$ agree for every $W$ free of $H$.
+
+\emph{Realisation.} Let $K = [f_1^{s_1}(t_1), \dots, f_k^{s_k}(t_k)]$ be
+a nonempty list of literals not on $H$, and $n \ge 1$. The probe $W_K$ is a
+plain programme free of $H$. We show that, for every function $u$ on
+patterns,
+\begin{leftdisplay}
+  [z^{n+k} M(K)]\, \mu\bigl((\Pat_u + W_K)^{\cp}_{\Sym}\bigr)
+  = \hat u(n, K).
+\end{leftdisplay}
+Let $\Gamma$ be accepted, under completeness on $\Sym$, over
+$\Pat_u + W_K$. Every literal of $\Gamma$ is linked. An instance of $W_K$,
+a \emph{cap}, has one literal and one marker, a plain term, so the residual
+of $\Gamma$ consists of the markers of its caps. If a cap is linked to a
+cap, the two form $\Gamma$, by connectedness, with the degree $2$ and a
+residual of length $2$; if that length is $k$, then $n + k \ge 3 > 2$, so
+such a $\Gamma$ does not count here. Otherwise every cap is linked to an instance of $\Pat$. Removing the
+caps leaves an interaction $\Delta$ over $\Pat_u$, admissible, connected,
+since each cap has one link, and solvable, whose unlinked occurrences are
+exactly those linked to caps. Each cap adds a fresh variable $x$ and the
+equation between $x$ and the argument of the occurrence it caps; so the
+principal unifier of $\Delta$, extended by these values of the variables of
+the caps, is one of $\Gamma$ (Fact~\ref{fact:staged-unification}), and
+$\res(\Gamma)$ is $M(r(\Delta))$, with one cap for each unlinked occurrence
+of $\Delta$. A marker $m_{f,s}(t)$ determines $f$, $s$ and $t$, and its
+label $m_{f,s}(x)$ is determined by $f$ and $s$, so $M(K') \var M(K)$
+exactly when $K' \var K$. Hence $\Gamma$ has the degree $n + k$ and a
+residual that is a variant of $M(K)$ exactly when $\Delta$ has the degree
+$n$ and a plain residual that is a variant of $K$. Conversely, every such
+$\Delta$, capped at each unlinked occurrence by the clause of $W_K$ of its
+symbol and sign, gives such a $\Gamma$, accepted: a cap $f^{\bar s}(x)$ is
+complementary to every literal $f^s(t)$. An isomorphism between two such
+interactions keeps indices, so it maps caps to caps and restricts to an
+isomorphism of the $\Delta$; conversely an isomorphism of the $\Delta$
+extends uniquely, each cap following the occurrence it caps. So the classes
+of these $\Gamma$ are those of the $\Delta$, with isomorphic automorphism
+groups and the same weights, as caps weigh $1$. The $\Delta$ without a link
+is a single instance of the pattern $(n, K)$, of groupoid weight
+$u(n, K)$, and those with a link are the derivations of $(n, K)$. The sum
+is $\hat u(n, K)$. In the same way, for $K$ empty, the accepted
+interactions over $\Pat_u$ of degree $n$ with an empty residual are the
+single instance of $(n, \emptyconf)$ and the derivations of
+$(n, \emptyconf)$, so the coefficient of $\mu((\Pat_u)^{\cp}_{\Sym})$ at
+$z^n \emptyconf$ is $\hat u(n, \emptyconf)$.
+
+\emph{The converse.} Let $X \simeq^{H,\cp}_\mu Y$. By the first step, with
+$W := W_K$ and $W := \zs$, $\hat u_Z(n, K) = \hat u_V(n, K)$ for every
+pattern $(n, K)$ with no literal on $H$. If $K$ has a literal on $H$, then
+$u_Z(n, K) = 0$, since no value of $Z$ is a literal on $H$; and a
+derivation of $(n, K)$ of positive weight would have only instances of
+patterns of positive value, lists of values of $Z$, so a plain residual
+made of instances of these values, with no literal on $H$. So
+$\hat u_Z(n, K) = 0 = \hat u_V(n, K)$. Hence $\hat u_Z = \hat u_V$, and
+Theorem~\ref{thm:masking}(2) gives $N(u_Z) = N(u_V)$.
+\end{proof}
+
+The corollaries are proved after them in the text. In
+Example~\ref{context:ex-one-degree}, an automorphism of a rerouted
+interaction keeps indices, so it maps the instances of the clauses with
+$\sy c_i$, which come in pairs linked on $\sy h$, to such instances, pair
+to pair; collapsing each pair back to an instance of $E$ gives an
+automorphism of $\Gamma$, and this is a bijection. Two rerouted
+interactions with different $i$ are not isomorphic, since they have
+different numbers of instances of the clause
+$[\sy f^+(\sy a), \sy h^+(\sy c_i)]$.
+
+\subsubsection{Weights under structural maximality}%
+\label{context:app-sm-weights}
+
+In the setting of Proposition~\ref{context:prop-sm-weights}, let $W$ be free
+of $H$, and consider interactions over $Z + W$ accepted on $\Sym$ under
+structural maximality, that is, relative to $\ob(X) \cup \ob(W)$, since
+$\ob(Z) = \ob(X)$ (Proposition~\ref{prop:execution-programme}). Five facts
+hold.
+\begin{enumerate}
+\item[(i)] A starred position is always required, as its label lies in
+  $R_X \subseteq \Req(\ob(X))$.
+\item[(ii)] An occurrence, of $Z$ or of $W$, whose label is a literal
+  $\ell$ not on $H$ is required exactly when
+  $\ell \in R_X \cup \Req(\ob(W))$, since the requirement of a union is the
+  union of the requirements.
+\item[(iii)] An occurrence of $Z$ whose label $\ell$ is a literal on $H$ is
+  neither required nor linked. Indeed the position survived in an accepted
+  interaction of $X_H$, so $\ell \notin \Req(\ob(X))$; no obligation of
+  $W$, which is free of $H$, is on $H$; and a link at the occurrence would
+  join it to a label complementary to $\ell$, on $H$, so to a label of $Z$,
+  hence an obligation of $X$, which would make $\ell$ required. No label
+  of $W$ is on $H$.
+\item[(iv)] An occurrence whose label is a plain term is neither required
+  nor linked.
+\item[(v)] A solvable interaction is admissible on $\Sym$ exactly when each
+  link joins two values with one symbol and opposite signs: the equation
+  of such a link has a solution, so the values are complementary, and so
+  are the labels (Fact~\ref{fact:descent}).
+\end{enumerate}
+So acceptance reads the values, which positions are starred, and the
+labels at the other positions; and a residual shows no starred position,
+since an accepted interaction links it. By the last sentence of
+Theorem~\ref{thm:weights}(2), replacing $Z$ by $\mu(Z)$ read as a
+programme, with trivial groups, positive weights and the obligations
+$\ob(X)$, changes no weight beside $W$; so we may assume that $Z$ and $V$
+are of this form, with the same labels as before.
+
+\begin{proof}[Proof of Proposition~\ref{context:prop-sm-weights}]
+(1) Let $R := R_X = R_Y$. For each class $\bar\kappa$ of $R$-equivalence,
+with a degree, whose coefficient $c_{\bar\kappa}$ in
+$\mu_\star(Z) = \mu_\star(V)$ is positive, fix an index of $Z$ and one of
+$V$ in that class. Let $Q_X$ be the programme with one index for each such
+$\bar\kappa$, with the labelled list of the chosen index of $Z$, its
+degree, the weight $c_{\bar\kappa}$, the trivial group and the obligations
+$\ob(X)$; define $Q_Y$ in the same way from $V$, with $\ob(Y)$. For each
+index $j$ of $Z$, in the class $\bar\kappa$, fix an $R$-equivalence $s_j$
+from its list to that of $\bar\kappa$ in $Q_X$. Replacing the index $j$ of
+each instance by $\bar\kappa$, and moving its links along $s_j$, maps the
+interactions over $Z + W$ to those over $Q_X + W$. It keeps the values up
+to a renaming at each instance, so the equations, solvability,
+connectedness and, by (v), admissibility; it carries starred positions to
+starred positions, and each other label to a renaming of it, so by
+(i)--(iv), which hold for $Q_X$ as for $Z$, it keeps requirements, hence
+acceptance, and the residual up to a variant. The proof of
+Theorem~\ref{thm:weights}(2) then applies word for word: the classes above
+the class of an interaction $\bar\Gamma$ over $Q_X + W$ are the orbits of
+$\Aut(\bar\Gamma)$ on the choices of an index in the class of each
+instance, and their groupoid weights add up to that of $\bar\Gamma$, as
+$c_{\bar\kappa}$ is the sum of the weights of the indices of $Z$ in
+$\bar\kappa$. So $\mu((Z + W)_{\Sym}) = \mu((Q_X + W)_{\Sym})$, and
+likewise for $V$ and $Q_Y$. Finally $Q_X$ and $Q_Y$ have the same indices,
+weights and degrees, and $R$-equivalent lists; moving links along fixed
+$R$-equivalences is a bijection between the interactions over $Q_X + W$
+and over $Q_Y + W$. It keeps acceptance: by (i)--(iv), read once relative
+to $\ob(X) \cup \ob(W)$ and once relative to $\ob(Y) \cup \ob(W)$, starred
+positions are required on both sides, as $R_X = R_Y$; the other labels
+that are literals not on $H$ are renamed, and are required exactly when
+they lie in $\Req(\ob(W))$; the labels on $H$ of $Q_X$ and $Q_Y$, which
+are labels of $Z$ and of $V$, and the plain terms, are never required; and
+the occurrences of $W$ are required alike. It keeps isomorphisms, weights,
+degrees and residuals up to variants. By staging, $X \simeq^H_\mu Y$.
+
+(2) Let $\sy u$ be a symbol outside $H$ that occurs in neither $X$ nor
+$Y$; then it occurs in no value, label or obligation of $Z$ or $V$. A
+literal on $\sy u$ lies in neither $R_X$ nor $R_Y$. Let $m$ be a literal
+on another symbol, not on $H$, and $W := [m, \sy u^+]$, a plain clause free
+of $H$. By staging, the weights of $(X + W)_{\Sym}$ are those of
+$(Z + W)_{\Sym}$. An interaction of degree $1$ has one instance; no list of
+$Z$ contains $\sy u$, so the only class of degree $1$ whose residual is a
+variant of $[m, \sy u^+]$, labelled by itself, is the instance of $W$
+alone. It is accepted exactly when neither of its literals is required.
+The literal $\sy u^+$ is not, as no obligation of $X$ or $W$ is
+complementary to it; and $m$ is required exactly when $m \in R_X$, as $m$
+is complementary neither to itself nor to $\sy u^+$. So the coefficient at
+$z\, [m, \sy u^+]$ is $1$ if $m \notin R_X$ and $0$ otherwise, and
+$X \simeq^H_\mu Y$ gives $R_X = R_Y$.
+
+Let now no two values of $Z$ be complementary, nor two of $V$. For a
+labelled list $K$, with $p$ public positions, let
+\begin{leftdisplay}
+  W_K := \sum_{(f, s)} \bigl[f^{\bar s}(x), m'_{f,s}(x)\bigr],
+  \qquad m'_{f,s}(t) := \sy u(f, \varepsilon_s, t),
+\end{leftdisplay}
+the sum over the symbols and signs of the public positions of $K$, a plain
+programme free of $H$; and let $M'(K)$ be $K$ with each public position
+$(f^s(t) \mid \ell)$ replaced by $(m'_{f,s}(t) \mid m'_{f,s}(x))$. We
+show that the coefficient of $\mu((Z + W_K)_{\Sym})$ at $z^{n + p} M'(K)$
+is that of $\mu(Z^{\mathrm{pv}})$ at $z^n K^{\mathrm{pv}}$, where
+$K^{\mathrm{pv}}$ is $K$ with each public label replaced by its value. Let
+$\Gamma$ be accepted over $Z + W_K$ with a residual that is a variant of
+$M'(K)$. No link joins two instances of $Z$, nor two positions of one,
+since their values would be complementary. A cap, an instance of $W_K$,
+has one literal, so one link at most. If $\Gamma$ has no instance of $Z$,
+it is one cap, whose residual has a literal not on $H$, unlike $M'(K)$, or
+two caps linked to each other, of degree $2 < n + p$ if their two markers
+are all of $M'(K)$. Otherwise, by connectedness, $\Gamma$ is one instance
+of $Z$, at an index with a list $K'$, with caps. Its private positions and
+plain terms are unlinked, by (iii) and (iv); its public positions are
+linked, since $M'(K)$ shows none; and its residual is $M'(K')$, the
+variables of the caps taking the arguments they are linked to. The markers
+contain $\sy u$ and the values of $Z$ do not, so a variant of $M'(K')$ onto
+$M'(K)$ maps markers to markers; as a marker determines $f$, $s$ and $t$,
+$M'(K') \var M'(K)$ exactly when $K'^{\mathrm{pv}} \var K^{\mathrm{pv}}$,
+and then the index has the degree $n$. Conversely, an instance of such an
+index, with a cap at each public position, is accepted: its public
+positions are required, by the obligations of $W_K$, and capped; its
+private positions and plain terms are not required; and the literals of
+the caps are linked. Such a $\Gamma$ has a trivial automorphism group,
+since an automorphism fixes the positions of the instance of $Z$ and each
+cap follows the position it caps, and the weight of the index; any two of
+them at one index are isomorphic, by exchanging caps. So the coefficient
+is the sum of the weights of the indices of $Z$ of degree $n$ whose lists,
+with public labels replaced by values, are variants of $K^{\mathrm{pv}}$:
+the coefficient of $\mu(Z^{\mathrm{pv}})$ at $z^n K^{\mathrm{pv}}$. Taking
+$K$ among the lists of $Z$ and of $V$, $X \simeq^H_\mu Y$ gives
+$\mu(Z^{\mathrm{pv}}) = \mu(V^{\mathrm{pv}})$.
+
+(3) If $X \simeq^H_\mu Y$, then (2) gives $R_X = R_Y =: R$ and
+$\mu(Z^{\mathrm{pv}}) = \mu(V^{\mathrm{pv}})$. For saturated lists, $K$
+and $K'$ are $R$-equivalent exactly when
+$K^{\mathrm{pv}} \var K'^{\mathrm{pv}}$: in both, the values are carried
+by one renaming, the labels at private positions and plain terms to
+renamings, and public positions to public positions, whose labels lie in
+$R$ on both sides and are replaced by the values. So the classes of
+$R$-equivalence of the lists of $Z$ and $V$ correspond to the variant
+classes of their forms with public labels replaced by values, with the same
+coefficients, and $\mu_\star(Z) = \mu_\star(V)$. The converse is (1).
+\end{proof}
+
+\emph{The witnesses of Section~\ref{sec:full-weights}.} In the first, the
+executions on $H$ link the literals on $\sy h$ in pairs, and accept no
+interaction with the last two clauses of $Y$. Their literals on $\sy g$
+are required, so they would all be linked, in pairs of opposite signs. An
+instance of $[\sy g^+(z), \sy f^+(x, \sy b)]$ has a literal $\sy g^+$ and
+none $\sy g^-$, and an instance of $[\sy g^-(x), \sy g^+(\sy s(x))]$ one of
+each; so there would be no instance of the first, and the instances of the
+second would form cycles, each giving an equation $x \eqd \sy s^k(x)$ with
+$k \ge 1$, which has no solution. So, with weights $1$ and trivial
+groups,
+\begin{leftdisplay}
+  \mu(Z) &= z^2\, [(\sy f^+(\sy a, \sy b) \mid \sy f^+(\sy a, y)),
+    (\sy f^+(\sy a, \sy b) \mid \sy f^+(x, \sy b))]
+    + z\, [\sy f^-(\sy a, \sy c)],\\
+  \mu(V) &= z^2\, [(\sy f^+(\sy a, \sy b) \mid \sy f^+(\sy a, y)),
+    (\sy f^+(\sy a, \sy b) \mid \sy f^+(\sy a, \sy b))]
+    + z\, [\sy f^-(\sy a, \sy c)].
+\end{leftdisplay}
+Both $\ob(X)$ and $\ob(Y)$ require, among the literals not on $H$, exactly
+the $\sy f^-(t)$ with $t$ unifiable, once renamed apart, with
+$(\sy a, y)$ or $(x, \sy b)$, and the $\sy f^+(t)$ with $t$ unifiable
+with $(\sy a, \sy c)$; so $R_X = R_Y$, the label $\sy f^+(\sy a, y)$ is
+starred, and $\sy f^+(x, \sy b)$ and $\sy f^+(\sy a, \sy b)$ are not,
+which gives $\mu_\star(Z) \ne \mu_\star(V)$. Match the classes of $Z$ and
+$V$ in order. Beside $W$ free of $H$, by (i)--(v), the interactions over
+$Z + W$ and over $V + W$ are the same, with the same requirements, except
+at the second position of the first class, whose label
+$\sy f^+(x, \sy b)$, respectively $\sy f^+(\sy a, \sy b)$, is required
+exactly when it lies in $\Req(\ob(W))$. In an accepted interaction on
+either side, the first, starred, position of an instance of that class is
+linked: not to the first class, whose values have the same sign, nor to
+the second, whose value $\sy f^-(\sy a, \sy c)$ is not complementary to
+$\sy f^+(\sy a, \sy b)$, so to an occurrence of $W$ whose label $\ell'$,
+an obligation of $W$, is complementary to $\sy f^+(\sy a, \sy b)$, by (v),
+hence to its generalisation $\sy f^+(x, \sy b)$
+(Fact~\ref{fact:descent}). So both labels of the second position are then
+required, and the two sides accept the same interactions, with the same
+isomorphisms, residuals, weights and degrees: they have the same counts and
+weights. In the second witness the residual programmes have the series
+$z^2\, [(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$ and
+$z^2\, [(\sy f^+(\sy a) \mid \sy f^+(x))]$; both $R$ consist of all the
+literals $\sy f^-(t)$, as $\sy f^+(x)$ is an obligation on both sides;
+and the series with public labels replaced by values agree. Beside the
+empty context the literal $\sy f^+(\sy a)$ is neither required nor
+linkable, as no obligation and no value is complementary to it, so the two
+executions on $\Sym$ have these two series, which differ.
+
+\subsubsection{Cosets}\label{context:app-cosets}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cosets}]
+A pair $(x, \psi)$ with $x$ in the class $\kappa$ lies in the class of the
+pair $(x_\kappa, p(h)\psi)$, for an isomorphism $h \colon x \to x_\kappa$,
+and pairs whose objects lie in distinct classes lie in distinct classes.
+The frames of $x_\kappa$ by $K$ are the $\psi_\kappa a$ for
+$a \in \Aut_{\Rc}(K)$, and $(x_\kappa, \psi_\kappa a)$ and
+$(x_\kappa, \psi_\kappa a')$ lie in one class exactly when
+$\psi_\kappa a' = p(h)\, \psi_\kappa a$ for some $h \in \Aut(x_\kappa)$,
+that is, when $a' a^{-1} \in H_\kappa$. So the classes over $\kappa$ are the
+cosets $H_\kappa a$, on which $y$ acts by
+$H_\kappa a \mapsto H_\kappa a y^{-1}$, and
+$H_\kappa a \mapsto a^{-1} H_\kappa$ carries this action to multiplication
+on the left. A coset $a H$ of a subgroup $H$ is fixed by $y$ exactly when
+$a^{-1} y a \in H$. Each element of $H \cap y^{\Aut_{\Rc}(K)}$ is
+$a^{-1} y a$ for exactly $|C(y)|$ elements $a$, and these elements $a$
+form cosets $aH$; so $y$ fixes $|C(y)|\, |H \cap y^{\Aut_{\Rc}(K)}| / |H|$
+cosets of $H$.
+\end{proof}
+
+\subsubsection{Twisted inertia}\label{context:app-inertia}
+
+Let $X$ be as in Definition~\ref{def:character}, $K$ a labelled list and
+$y \in \Aut_{\Rc}(K)$. The \emph{twisted inertia groupoid}
+$\Lambda_{K,y}(X)$ has as objects the triples $(x, \psi, g)$ of an object
+$x$, a frame $\psi$ of $x$ by $K$ and an automorphism $g$ of $x$ with
+$p(g)\, \psi = \psi y$, as morphisms
+$h \colon (x, \psi, g) \to (x', \psi', g')$ the morphisms
+$h \colon x \to x'$ with $p(h)\, \psi = \psi'$ and $h g = g' h$, and gives
+$(x, \psi, g)$ the degree of $x$. Its cardinality is that of
+Section~\ref{sec:polynomial}.
+
+\begin{lemma}\label{lem:inertia}
+Let $X$ be as in Definition~\ref{def:character}, and
+$y \in \Aut_{\Rc}(K)$. For an object $x$, let $\Theta_y(x)$ be the set of
+the pairs $(\psi, g)$ of a frame $\psi$ of $x$ by $K$ and an automorphism
+$g$ of $x$ with $p(g)\, \psi = \psi y$. Then $\Lambda_{K,y}(X)$ is finite
+in each degree, and
+\begin{leftdisplay}
+  \chi_X(n, K; y) = \sum_x \frac{|\Theta_y(x)|}{|\Aut(x)|},
+  \qquad
+  |\Lambda_{K,y}(X)| = \chi_X(K; y),
+\end{leftdisplay}
+the sum running over one object $x$ in each class of degree $n$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Fix $x$, with $G := \Aut(x)$ and $N$ the kernel of $p$ on $G$. By the proof
+of Lemma~\ref{lem:cosets}, the elements of the framed fibre with the object
+$x$ are the orbits of $G$ on the frames of $x$ by $K$, acting by
+$g \cdot \psi := p(g)\, \psi$, and each orbit has $|G|/|N|$ frames, since
+$p(g)\, \psi = \psi$ only for $g \in N$. The orbit of $\psi$ is fixed by $y$
+exactly when $\psi y^{-1} = p(g)\, \psi$ for some $g$, that is, when
+$p(g)\, \psi = \psi y$ for some $g$, and then for exactly the $|N|$ elements
+$g$ of a coset of $N$. This condition holds for all the frames of the
+orbit, or for none, since $p(g)\, \psi = \psi y$ gives
+$p(h g h^{-1})\, p(h) \psi = p(h) \psi\, y$. So an orbit fixed by $y$
+contributes $(|G|/|N|) \cdot |N| = |G|$ elements to $\Theta_y(x)$, and the
+others none. Summing over the classes of degree $n$ gives the first
+identity.
+
+For the second, the full subgroupoid of $\Lambda_{K,y}(X)$ on the triples
+with the object $x$ is the groupoid of the action
+$h \cdot (\psi, g) := (p(h)\, \psi, h g h^{-1})$ of $G$ on $\Theta_y(x)$,
+which this action preserves. Every triple $(x', \psi', g')$ with
+$x' \cong x$ is isomorphic to one of them: for an isomorphism
+$h \colon x' \to x$, the triple $(x, p(h)\, \psi', h g' h^{-1})$ satisfies
+$p(h g' h^{-1})\, p(h)\, \psi' = p(h)\, \psi'\, y$, and $h$ is a morphism
+onto it. So the part of $\Lambda_{K,y}(X)$ over the class of $x$ is
+equivalent to that action groupoid, a finite one, whose cardinality is
+$z^{n(x)}\, |\Theta_y(x)|/|G|$ by the orbit--stabiliser theorem; and an
+equivalence that keeps degrees keeps cardinalities. Summing over the
+classes and over $n$ gives the finiteness and
+$|\Lambda_{K,y}(X)| = \chi_X(K; y)$.
+\end{proof}
+
+\subsubsection{Invariance and sums}\label{context:app-invariance}
+
+\begin{lemma}\label{lem:character-invariance}
+Let $X$ and $W$ be groupoids over $\Rc$ with degrees, finite in each
+degree.
+\begin{enumerate}
+\item If $(G, a) \colon X \to X'$ is an equivalence over $\Rc$ that keeps
+  degrees, then $\chi_X = \chi_{X'}$. In particular, programmes equivalent
+  over $\Rc$ have the same character.
+\item $\chi_{X + W} = \chi_X + \chi_W$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The map from $F_X(n, K)$ to $F_{X'}(n, K)$ that sends the class of
+$(x, \psi)$ to the class of $(G x, a_x \psi)$ is well defined, since
+$a_{x'}\, p(h)\, \psi = p(G h)\, a_x \psi$ by naturality, and it
+commutes with the actions. It is injective, since $G$ is full: if
+$a_{x'} \psi' = p(k)\, a_x \psi$ for a morphism
+$k \colon G x \to G x'$, then $k = G h$ for a morphism $h \colon x \to x'$,
+and $\psi' = p(h)\, \psi$. It is onto, since $G$ is essentially surjective:
+a pair $(x'', \psi'')$ with an isomorphism $k \colon G x \to x''$ lies in
+the class of $(G x, p(k)^{-1} \psi'')$, the image of the class of
+$(x, a_x^{-1} p(k)^{-1} \psi'')$. Programmes equivalent over $\Rc$ are
+related by such an equivalence (Definition~\ref{def:equivalence}).
+(2) The framed fibre of $X + W$ is the disjoint union of those of
+$X$ and of $W$, with the same actions.
+\end{proof}
+
+\subsubsection{Counts compose}\label{context:app-counts-compose}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counts-compose}]
+Write $Z := \Ext_F(X)$.
+
+\emph{Finiteness.} An object $(b, x)$ of $Z$ of degree $m$ has at most $m$
+leaves, each carrying an object of degree at most $m$, since degrees are at
+least $1$. Up to variants, the objects of $X$ of degree at most $m$ have
+finitely many labelled lists, and the input of each leaf is a variant of
+the list of its object, through its frame; so the shapes of such objects lie
+in finitely many classes. Every object over a shape isomorphic to $b_0$ is
+isomorphic to one over $b_0$, by lifting (Section~\ref{sec:polynomial}),
+and by a morphism $(\mathrm{id}_{b_0}, (h_u)_u)$, with isomorphisms $h_u$ of
+$X$, to one whose leaves carry chosen objects of the classes of $X$, each
+with one of finitely many frames. So $Z$ has finitely many classes of each
+degree. An automorphism $(\beta, \xi)$ of $(b, x)$ is an automorphism of
+$b$ with morphisms between isomorphic objects of $X$, finitely many. So
+$Z$ is finite in each degree, and, by Lemma~\ref{lem:inertia},
+$\chi_Z(K; y) = |\Lambda_{K,y}(Z)|$, with $\Lambda_{K,y}(Z)$ finite in each
+degree.
+
+\emph{Step 1: shapes.} Read $\Sh$ as a groupoid over $\Rc$ by $\polout$, and
+let $\Lambda_{K,y}(\Sh)$, with the objects $(b, \psi, \beta)$, be defined as
+for $X$, without degrees; its objects have finitely many automorphisms, as
+shapes do. Sending $((b, x), \psi, (\beta, \xi))$ to $(b, \psi, \beta)$,
+and $(\alpha, \zeta)$ to $\alpha$, is a functor
+$\pi \colon \Lambda_{K,y}(Z) \to \Lambda_{K,y}(\Sh)$, since $Z$ lies over
+$\Rc$ by $(b, x) \mapsto \polout(b)$ and $(\alpha, \zeta) \mapsto
+\polout(\alpha)$. Every morphism $\alpha \colon (b, \psi, \beta) \to (b',
+\psi', \beta')$ lifts to every object $a = ((b, x), \psi, (\beta, \xi))$ over
+its source. Let $x = (x_u, \omega_u)_u$, and put
+\begin{leftdisplay}
+  x'_{\alpha_* u} := x_u, \qquad
+  \omega'_{\alpha_* u} := \omega_u\, \polin(\alpha_u)^{-1}, \qquad
+  \xi'_{\alpha_* u} := \xi_u .
+\end{leftdisplay}
+This indexes $x'$ by $\Lf_{b'}$, and $\xi'_{\alpha_* u}$ goes to
+$x'_{\alpha_* \beta_* u} = x'_{\beta'_* \alpha_* u}$, since
+$\alpha\beta = \beta'\alpha$. Condition $(\dagger)$ for $(\beta', \xi')$ at
+$\alpha_* u$, which reads
+\begin{leftdisplay}
+  p(\xi_u)\, \omega_u\, \polin(\alpha_u)^{-1}
+  = \omega_{\beta_* u}\, \polin(\alpha_{\beta_* u})^{-1}\,
+    \polin(\beta'_{\alpha_* u}),
+\end{leftdisplay}
+is $(\dagger)$ for $(\beta, \xi)$ at $u$, since
+$\alpha_{\beta_* u}\, \beta_u = (\alpha\beta)_u = (\beta'\alpha)_u =
+\beta'_{\alpha_* u}\, \alpha_u$. So
+$a' := ((b', x'), \psi', (\beta', \xi'))$ is an object of
+$\Lambda_{K,y}(Z)$, and $(\alpha, (\mathrm{id}_{x_u})_u) \colon a \to a'$ is
+a morphism over $\alpha$: it satisfies $(\dagger)$ by the definition of
+$\omega'$, and both of its composites with the automorphisms are
+$(\alpha\beta, (\xi_u)_u)$.
+
+\emph{Step 2: fibred cardinality.} By Step 1,
+Lemma~\ref{lem:fibred-cardinality} applies to $\pi$:
+\begin{leftdisplay}
+  |\Lambda_{K,y}(Z)| = \sum_c \frac{|\pi^{-1}(c)|}{|\Aut(c)|},
+\end{leftdisplay}
+the sum running over one object $c$ in each class of
+$\Lambda_{K,y}(\Sh)$.
+
+\emph{Step 3: the fibres.} The fibre of $\pi$ over $(b, \psi, \beta)$ has as
+objects the families $(x_u, \omega_u, \xi_u)_{u \in \Lf_b}$ of objects of
+$X$, frames and morphisms $\xi_u \colon x_u \to x_{\beta_* u}$ that satisfy
+$(\dagger)$, and as morphisms to $(x'_u, \omega'_u, \xi'_u)_u$ the families
+of morphisms $\zeta_u \colon x_u \to x'_u$ with
+$p(\zeta_u)\, \omega_u = \omega'_u$ and
+$\zeta_{\beta_* u}\, \xi_u = \xi'_u\, \zeta_u$. These conditions relate only
+the leaves of one cycle of $\beta$, so the fibre is the product, over the
+cycles $c$ of $\beta$, of the groupoids $\mathfrak{F}_c$ of the same data
+indexed by the leaves of $c$, with degrees added. Let
+$c = (u_1, \ldots, u_l)$, and $u_{l+1} := u_1$. By $(\dagger)$,
+$p(\xi_{u_i})\, \omega_{u_i} = \omega_{u_{i+1}}\, \polin(\beta_{u_i})$, so
+$g := \xi_{u_l} \cdots \xi_{u_1} \in \Aut(x_{u_1})$ satisfies
+\begin{leftdisplay}
+  p(g)\, \omega_{u_1} = \omega_{u_1}\, \mathrm{hol}_c(\beta),
+\end{leftdisplay}
+and sending $(x_{u_i}, \omega_{u_i}, \xi_{u_i})_i$ to
+$(x_{u_1}, \omega_{u_1}, g)$, and $\zeta$ to $\zeta_{u_1}$, is a functor from
+$\mathfrak{F}_c$ to $\Lambda_{\polin(u_1), \mathrm{hol}_c(\beta)}(X)$. It is
+an equivalence. A morphism $\zeta$ is determined by $\zeta_{u_1}$, as
+$\zeta_{u_{i+1}} = \xi'_{u_i}\, \zeta_{u_i}\, \xi_{u_i}^{-1}$ for $i < l$.
+Conversely, for a morphism $h$ between two images, these formulas with
+$\zeta_{u_1} := h$ satisfy the conditions on frames, by $(\dagger)$ and
+induction on $i$, and the last condition,
+$\zeta_{u_1}\, \xi_{u_l} = \xi'_{u_l}\, \zeta_{u_l}$, is $h g = g' h$. And
+an object $(x, \omega, g)$ is the image of the family with $x_{u_i} := x$,
+$\omega_{u_1} := \omega$,
+$\omega_{u_{i+1}} := \omega_{u_i}\, \polin(\beta_{u_i})^{-1}$ and
+$\xi_{u_i} := \mathrm{id}$ for $i < l$, and $\xi_{u_l} := g$, which
+satisfies $(\dagger)$ at $u_l$ since
+$p(g)\, \omega = \omega\, \mathrm{hol}_c(\beta)$. The objects $x_{u_i}$ are
+isomorphic, so an object of $\mathfrak{F}_c$ has $l$ times the degree of
+its image, and $|\mathfrak{F}_c|$ is
+$|\Lambda_{\polin(u_1), \mathrm{hol}_c(\beta)}(X)|$ with $z^l$ in place of
+$z$. The cardinality of a finite product of groupoids, with degrees added,
+is the product of their cardinalities. So, by Lemma~\ref{lem:inertia} for
+$X$,
+\begin{leftdisplay}
+  |\pi^{-1}(b, \psi, \beta)| = \prod_c
+  \chi_X\bigl(\polin(u_c); \mathrm{hol}_c(\beta)\bigr)(z^{|c|}).
+\end{leftdisplay}
+
+\emph{Step 4: assembly.} Over the class of a shape $b$,
+$\Lambda_{K,y}(\Sh)$ is equivalent to the groupoid of the action
+$\alpha \cdot (\psi, \beta) := (\polout(\alpha)\, \psi,
+\alpha\beta\alpha^{-1})$ of $\Aut(b)$ on the pairs $(\psi, \beta)$ with
+$\polout(\beta)\, \psi = \psi y$. The cycles of $\alpha\beta\alpha^{-1}$ are
+the images under $\alpha_*$ of those of $\beta$, with the holonomies
+$\polin(\alpha_{u_1})\, \mathrm{hol}_c(\beta)\, \polin(\alpha_{u_1})^{-1}$,
+so the cardinality of Step~3 is constant on orbits. By Steps 2 and 3 and
+the orbit--stabiliser theorem,
+\begin{leftdisplay}
+  \chi_Z(K; y) = \sum_b \frac{1}{|\Aut(b)|} \sum_{\beta \in \Aut(b)}
+  N(\beta) \prod_c
+  \chi_X\bigl(\polin(u_c); \mathrm{hol}_c(\beta)\bigr)(z^{|c|}),
+\end{leftdisplay}
+the sum running over one shape $b$ in each class, where $N(\beta)$ is the
+number of the morphisms $\psi \colon K \to \polout(b)$ with $\psi^{-1}\,
+\polout(\beta)\, \psi = y$. It is $0$ unless $\polout(b) \var K$ and $\beta$
+lies over the class of $y$; then, for one such $\psi_0$, the others are the
+$\psi_0 a$ with $a \in C(y)$, and $N(\beta) = |C(y)|$. In degree $m$ only the
+shapes with at most $m$ leaves, whose inputs are variants of lists of
+objects of $X$ of degree at most $m$, contribute; by local finiteness the
+sums are finite.
+\end{proof}
+
+\subsubsection{Characters of executions}%
+\label{context:app-characters-executions}
+
+\begin{corollary}[Characters of executions]\label{cor:characters-executions}
+Let $X$ be a groupoid over $\Rc$ with degrees, finite in each degree, $A$
+a set of symbols and $O$ a set of expressions, and give an interaction over
+$X$ the degree $\sum_v n(x_v)$. Then $\Int_{A,O}(X)$ is finite in each
+degree, and
+\begin{leftdisplay}
+  \chi_{\Int_{A,O}(X)}(K; y) = |C(y)| \sum_{\Gamma}
+  \frac{1}{|\Aut(\Gamma)|} \sum_{(\phi, g)}
+  \prod_{(v_1 \cdots v_l)} \chi_X(K_{v_1}; g_{v_l} \cdots g_{v_1})(z^l),
+\end{leftdisplay}
+where $\Gamma$ runs over one interaction in each class of $\Sh_{A,O}$ with
+$\res(\Gamma) \var K$, $(\phi, g)$ over the automorphisms of $\Gamma$ that
+lie over the class of $y$, $(v_1 \cdots v_l)$ over the cycles of $\phi$,
+with $\phi(v_i) = v_{i+1}$, and $K_{v_1}$ is the labelled list of the
+instance $v_1$. For a programme $X$ finite in each degree, the character of
+$X_A$ is the case $O = \ob(X)$, and that of $X^{\cp}_A$ the case
+$O = O_{\cp}$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The polynomial $\Pol_{A,O}$ is locally finite. A shape has finitely many
+instances, at least one, and finitely many automorphisms, as in the proof
+of Proposition~\ref{prop:groupoid}(1), since the hom-sets of $\Rc$ are
+finite. A shape whose instances carry, through a bijection, variants of the
+lists of a family $(L_1, \ldots, L_m)$ is isomorphic, by renaming its
+instances and by Lemma~\ref{lem:transport}, to one with the instances
+$1, \ldots, m$ carrying the lists $L_i$, which is determined by its links,
+a set of pairs of its finitely many occurrences. The leaves of a shape are
+its instances, with $\polin((\phi, g)_v) = g_v$, and $(\phi, g)_*$ is $\phi$,
+so the holonomy of $(\phi, g)$ around a cycle $(v_1 \cdots v_l)$ of $\phi$
+is $g_{v_l} \cdots g_{v_1}$. Theorem~\ref{thm:counts-compose} gives the
+formula for $\Pol_{A,O}(X)$, and Theorem~\ref{thm:representation} and
+Lemma~\ref{lem:character-invariance}(1) carry it to $\Int_{A,O}(X)$, since
+the equivalence of Theorem~\ref{thm:representation} keeps the degrees. The
+last statement is Corollary~\ref{cor:executions}.
+\end{proof}
+
+\subsubsection{Framed fibres compose}\label{context:app-framed}
+
+Let $F$ be a polynomial from $\Rc$ to $\Rc$ and $X$ a groupoid over $\Rc$
+with degrees, finite in each degree, and write $F_X(L)$ for the union of
+the $F_X(n, L)$ over $n$, graded by $n$. A morphism $k \colon L \to L'$ of
+$\Rc$ gives the bijection $k_\sharp \colon F_X(L) \to F_X(L')$ of
+Section~\ref{sec:characters}, the class of $(x, \omega)$ going to that of
+$(x, \omega k^{-1})$. An object $(b, (x_u, \omega_u)_u)$ of $\Ext_F(X)$
+carries at each leaf $u$ a frame $\omega_u$ of $x_u$ by $\polin(u)$, so an
+element $e_u := [(x_u, \omega_u)]$ of $F_X(\polin(u))$; and a morphism
+$(\beta, \xi)$ to $(b', (x'_u, \omega'_u)_u)$ satisfies $(\dagger)$ exactly
+when $p(\xi_u)\, \omega_u\, \polin(\beta_u)^{-1} = \omega'_{\beta_* u}$
+for every $u$. So, for a given $\beta$, morphisms $\xi$ exist exactly when
+$e'_{\beta_* u} = \polin(\beta_u)_\sharp\, e_u$ for every leaf $u$, a
+condition on each leaf separately. Each object is isomorphic, by lifting a
+morphism of shapes (Section~\ref{sec:polynomial}), to one over a chosen
+shape $b$ in each class. Hence the classes of the pairs of an object of
+$\Ext_F(X)$ and a frame $\psi$ of it by $K$ are, over the chosen shape $b$,
+the orbits of $\Aut(b)$ on $\Rc(K, \polout(b)) \times \prod_u
+F_X(\polin(u))$, with $\beta$ sending $(\psi, (e_u)_u)$ to
+$(\polout(\beta)\, \psi, (\polin(\beta_u)_\sharp\, e_u)_{\beta_* u})$, and
+$\Aut_{\Rc}(K)$ acts through $\psi$. This is the formula of
+Section~\ref{sec:characters}. It involves $X$ only through the sets
+$F_X(L)$, their gradings and the bijections $k_\sharp$, which are
+determined, up to isomorphism, by one $\Aut_{\Rc}(L)$-set $F_X(L)$ for each
+class of variants $L$.
+
+\subsubsection{Factoring}\label{context:app-factoring}
+
+\begin{proof}[Proof of Corollary~\ref{cor:factoring}]
+(1) By Definition~\ref{def:completion} and
+Proposition~\ref{prop:execution-programme},
+$Y^{(k)} = \Int_{A_k, O_k}(Y^{(k-1)} + W^{(k)})$ and $\ob(Y^{(k)}) = O_k$,
+with $O_k := \ob(Y^{(k-1)}) \cup \ob(W^{(k)})$ under structural maximality
+and $O_k := \ob(Y^{(k-1)}) \cup \ob(W^{(k)}) \cup O_{\cp}$ under
+completeness; under completeness $Y^{(k)}$ is also
+$\Int_{A_k, O_{\cp}}(Y^{(k-1)} + W^{(k)})$, as in the proof of
+Corollary~\ref{cor:executions}(2). Induction on $k$, with
+Lemma~\ref{lem:character-invariance}(2) and
+Corollary~\ref{cor:characters-executions}, gives the first statement. By
+Lemma~\ref{lem:cosets}, each class of degree $n$ over $K$ gives one orbit
+of $\Aut_{\Rc}(K)$ on $F_{Y^{(k)}}(n, K)$, and distinct classes give
+distinct orbits; Burnside's lemma gives their number. The residuals are the
+labelled configurations with a nonzero count.
+
+(2) For a set $S$ of classes of $W$, let $W|_S$ be the full subgroupoid of
+$W$ on the objects in the classes of $S$, with the weights, degrees and
+obligations of $W$, a programme. An isomorphism of interactions carries
+each instance to one whose object is isomorphic, so isomorphic interactions
+meet the same classes of $W$, finitely many. The interactions over
+$X + W|_S$ are those over $X + W$ that meet only classes in $S$, accepted
+under the same conditions, as the obligations are the same, with the same
+residuals, degrees and isomorphisms. So, for finite $S$, the number $N_S$
+of the classes of $(X + W|_S)^\gamma_B$ of degree $n$ over $K$ is the sum
+of the numbers $c_{S'}$, for $S' \subseteq S$, of the classes of
+$(X + W)^\gamma_B$ of degree $n$ over $K$ that meet exactly the classes
+$S'$ of $W$, and by inclusion and exclusion
+\begin{leftdisplay}
+  c_S = \sum_{S' \subseteq S} (-1)^{|S \setminus S'|}\, N_{S'}.
+\end{leftdisplay}
+By (1), with the single context $W|_{S'}$, which has finitely many classes
+and so is finite in each degree, each $N_{S'}$ is finite and the same for
+$X$ and $X'$. So is each $c_S$, and so is their sum over the finite sets
+$S$, which is the number of classes of $(X + W)^\gamma_B$ of degree $n$
+over $K$.
+\end{proof}
+
+\subsubsection{Cycle types do not suffice}\label{context:app-cycle-types}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cycle-types}]
+(1) An interaction with two instances or more is connected only through
+links, and a link joins complementary literals; the literals of $K$ are all
+positive. So the interactions accepted over $Z^{(i)}$ are lone instances.
+Under structural maximality a lone instance is accepted on every set of
+symbols, as no obligation of $Z^{(i)}$ is complementary to a literal of
+$K$; under completeness it is accepted on $B$ exactly when
+$\sy c \notin B$. So each execution has no class, or one class over $K$
+whose group is $H_i$, of order $2$, with the series $0$ or
+$\frac12 z K$, for both $i$.
+
+(2) Conjugating by $(2\,3)$ carries $(1\,2)(3\,4)$ to $(1\,3)(2\,4)$. In
+$\Aut_{\Rc}(K)$, which $(1\,2)$ and $(1\,3)(2\,4)$ generate,
+$(1\,2)(3\,4)$ commutes with both generators, while conjugating
+$(1\,3)(2\,4)$ by $(1\,2)$ gives $(1\,4)(2\,3)$.
+
+(3) By (2), the conjugacy classes of $\Aut_{\Rc}(K)$ that meet $H_1$ or
+$H_2$ are $\{1\}$ and $\{(1\,2)(3\,4)\}$, with centralisers of order $8$,
+and $\{(1\,3)(2\,4), (1\,4)(2\,3)\}$, with centralisers of order $4$.
+Lemma~\ref{lem:cosets}, with the frame $\mathrm{id}_K$, gives the values.
+
+(4) Every degree is $1$, so the degree of an interaction is its number of
+instances. Under completeness on $\{\sy c\}$ every literal on $\sy c$ must
+be linked, and a link joins a positive literal to a negative one; an
+instance of $Z^{(i)}$ has four positive ones and an instance of $T$ two
+negative ones. So an accepted interaction has twice as many instances of
+$T$ as of $Z^{(i)}$, and one of degree $3$ has one instance $z$ of
+$Z^{(i)}$ and two, $t_1$ and $t_2$, of $T$, and links the four literals of
+$z$ bijectively to the four occurrences of $\sy c^-(u)$ in $t_1$ and
+$t_2$. Each of these $24$ linkings is solvable, and the residual is
+$[\sy m(u_1), \sy m(u_2)]$, where $u_k$ is unified with the variables of
+the positions of $z$ linked to $t_k$. In $16$ linkings each $t_k$ takes one
+position of each block, $x$ and $y$ are unified, and the residual is a
+variant of $[\sy m(x), \sy m(x)]$; in the other $8$, $t_1$ and $t_2$ take
+one block each, and the residual is a variant of $[\sy m(x), \sy m(y)]$.
+By the proof of Lemma~\ref{lem:orbit-stabiliser}, the classes are the
+orbits on these linkings of the group of order $4$ of the pairs of an
+element $h$ of $H_i$, moving the positions of $z$, and a permutation of
+$\{t_1, t_2\}$. The identity fixes every linking. A pair with $h \ne 1$
+and the identity of $\{t_1, t_2\}$, or with $h = 1$ and the exchange,
+fixes none, as it moves a position of $z$ or the occurrences of $t_1$ and
+$t_2$. The pair of $h \ne 1$ and the exchange fixes a linking exactly when
+the positions $r$ and $h(r)$ are linked to the occurrences at the same
+place of $t_1$ and of $t_2$, for every $r$. For $h = (1\,2)(3\,4)$, the
+positions $1$ and $2$ go to the same place of the two instances, $4$
+choices, and so do $3$ and $4$, $2$ choices: $8$ linkings, in each of which
+every $t_k$ takes one position of each block. For $h = (1\,3)(2\,4)$, the
+positions $1$ and $3$ go to the same place of the two instances, $4$
+choices, and so do $2$ and $4$, $2$ choices: $8$ linkings, in $4$ of which
+each $t_k$ takes a block, and in the other $4$ one position of each block.
+Burnside's lemma gives $(16 + 8)/4 = 6$ and $(8 + 0)/4 = 2$ for
+$Z^{(1)}$, and $(16 + 4)/4 = 5$ and $(8 + 4)/4 = 3$ for $Z^{(2)}$.
+
+(5) In the first interaction, write $x_1$ and $x_2$ for the variables of
+the two instances. The literals $\sy b^\pm$ have no variables, so the
+residual is $[\sy c^+(x_1), \sy c^+(x_1), \sy c^+(x_2), \sy c^+(x_2)]$, a
+variant of $K$, with the labels $\sy c^+(x)$. The instances carry objects
+of a plain programme, which have only identities, so the automorphisms are
+the identity and the exchange of the two instances, which carries each
+link to the other. Read through the frame that sends $1, 2$ to the
+positions of $\sy c^+(x_1)$ and $3, 4$ to those of $\sy c^+(x_2)$, in
+order, the exchange is $(1\,3)(2\,4)$. In the second interaction the links
+unify the variables $x$, and the variables $y$, of the two instances, and
+the residual is $[\sy c^+(x), \sy c^+(y), \sy c^+(x), \sy c^+(y)]$; through
+the frame that sends $1, 2$ to the positions of $\sy c^+(x)$ and $3, 4$ to
+those of $\sy c^+(y)$, each in the order of the instances, the exchange is
+$(1\,2)(3\,4)$.
+\end{proof}
+
+\subsubsection{The Gassmann obstruction}\label{context:app-gassmann}
+
+\begin{proof}[Proof of Corollary~\ref{thm:gassmann}]
+A programme is equivalent over $\Rc$ to its skeletal presentations, sums
+respect $\simeq$, and so do executions (Lemma~\ref{lem:A2}); an
+equivalence over $\Rc$ induces a bijection of classes that carries each
+residual to a variant and keeps weights, degrees and automorphism groups up
+to isomorphism. So we may take $W$ to be a skeletal presentation, and then
+$X + W$ and $X' + W$ are skeletal presentations with the same indices.
+
+(1) By Lemma~\ref{lem:orbit-stabiliser}, the interactions over $X + W$ and
+$X' + W$ are those over these presentations with all groups made trivial,
+which have the same indices, labelled lists and obligations; so they are
+the same, accepted on $B$ under the same conditions, with the same
+residuals.
+
+(2) Let $U$ and $U'$ be the presentations of the index $j_0$ alone in $X$
+and in $X'$, and $V$ that of the other indices, all with the obligations of
+$X$, so that $X = U + V$ and $X' = U' + V$. By Lemma~\ref{lem:cosets}, with
+the frame $\mathrm{id}_L$, the framed images of their groups are $\rho(G)$
+and $\rho'(G')$, which are Gassmann equivalent; so $U$ and $U'$ have the
+same character over $L$ and, by the remarks after
+Definition~\ref{def:character}, over its variants, and both characters are
+$0$ elsewhere. They are finite in each degree, with the same obligations,
+and Corollary~\ref{cor:factoring}(2), with the context $V + W$, gives
+(2).
+
+(3) The series $\sum_j (w_j / |G_j|)\, z^{n_j} L_j$ of $X$ and $X'$ are
+equal, and Theorem~\ref{thm:weights}(2) gives (3); with faithful actions,
+$|G| = |\rho(G)| = |\rho'(G')| = |G'|$, as Gassmann equivalent subgroups
+have the same order.
+
+Under completeness, $(X + W)^{\cp} = X^{\cp} + W$, and $X^{\cp}$ and
+$X'^{\cp}$ again differ only at $j_0$. The contextual equivalences are the
+case $B = \Sym$, with $W$ free of $H$.
+\end{proof}
+
+\subsubsection{Wheels}\label{context:app-wheels}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wheels}]
+The relation $\cxs{H}$, and (1) implies (2), are
+Corollary~\ref{thm:gassmann}(1) and~(2); (2) implies (3), since plain
+contexts are contexts, and (3) implies (4), since each $W^\lambda$ is a
+plain context for $H$, there being at least $2d$ symbols outside
+$H \cup \{\sy e\}$. If $|G| = |G'|$, Corollary~\ref{thm:gassmann}(3) gives
+$X^\rho \simeq^H_\mu X^{\rho'}$; conversely, the empty context gives
+$X^\rho$ the series $(1/|G|)\, z\, L_d$ (Example~\ref{ex:sixteen}).
+
+(4) implies (1). Fix $\lambda$. In $X^\rho + W^\lambda$, whose obligations
+are $\sy e^+(\sy a)$ and the expressions of $W^\lambda$, the literals
+$\sy e^+(\sy a)$, $\sy e^-(\sy a)$, $\sy b_l^+(x)$ and $\sy b_l^-(x)$ are
+required; no expression is complementary to $\sy c_l^+(x)$, so the
+occurrences of the literals $\sy c_l^+(x)$ are neither required nor linked.
+The links join $\sy e^+(\sy a)$ to $\sy e^-(\sy a)$, with a trivial
+equation, and $\sy b_l^+(x)$ to $\sy b_l^-(x)$. Let $\Gamma$ be accepted on
+$\Sym$, with a residual that is a variant of $R_\lambda$. Its unlinked
+occurrences are its occurrences of the literals $\sy c_l^+(x)$, one at each
+instance of a clause $M_l$, so for each $l$ with $a_l > 0$ it has exactly
+$l$ instances of $M_l$. Sending each of them to the one whose
+$\sy b_l^-(x)$ is linked to its $\sy b_l^+(x)$ is a permutation $\beta_l$
+of them, and the principal unifier identifies the variables $x$ of two
+instances of $M_l$ exactly when they lie on one cycle of $\beta_l$; as the
+$l$ positions $\sy c_l^+(y_l)$ of $R_\lambda$ share one variable,
+$\beta_l$ is one cycle. The $\sum_l l\, a_l = d$ occurrences of
+$\sy e^-(\sy a)$ are linked one to one to occurrences of $\sy e^+(\sy a)$,
+all of which are linked; so $\Gamma$ has exactly one instance $u$ of $L_d$.
+Conversely, every interaction of this form, with any bijection between the
+$d$ positions of $u$ and the $d$ occurrences of $\sy e^-(\sy a)$, is
+connected through $u$, solvable and complete, with a residual that is a
+variant of $R_\lambda$.
+
+Name the instances of $M_l$ as $v_{l, i}$, for $i \in \mathbb{Z}/l$, with
+$\beta_l(v_{l, i}) = v_{l, i + 1}$; renaming instances, every such $\Gamma$
+is isomorphic to one of this form, given by a bijection $\varepsilon$ from
+the positions of $L_d$ to the set $\mathcal{E}$ of the occurrences of
+$\sy e^-(\sy a)$. An isomorphism $(\phi, g)$ between two of these fixes
+$u$, has identities at the other instances, and commutes with the
+$\beta_l$, so it rotates each cycle, $\phi(v_{l, i}) = v_{l, i + j_l}$;
+with $y$ the induced permutation of $\mathcal{E}$, it carries
+$\varepsilon$ to $y \circ \varepsilon \circ \rho(g_u)^{-1}$, and every
+$g_u \in G$ and rotations $(j_l)_l$ give one. Identify $\mathcal{E}$ with
+the positions of $L_d$ by a bijection, and let
+$\mathrm{Rot}_\lambda \le \mathfrak{S}_d$ be the group of the permutations
+$y$; it is isomorphic to $\prod_{a_l > 0} \mathbb{Z}/l$, since each
+instance of $M_l$ carries $a_l \ge 1$ literals $\sy e^-(\sy a)$. With
+$\bar G := \rho(G)$, the classes over $R_\lambda$ are then the double
+cosets of $\mathrm{Rot}_\lambda$ and $\bar G$ in $\mathfrak{S}_d$, which
+are the orbits of $\mathrm{Rot}_\lambda$ on the left cosets of $\bar G$. By
+Burnside's lemma their number is
+\begin{leftdisplay}
+  D_\lambda(\rho) = \frac{1}{|\mathrm{Rot}_\lambda|}
+  \sum_{y \in \mathrm{Rot}_\lambda} \chi_\rho(y),
+\end{leftdisplay}
+where $\chi_\rho(y)$ is the number of the left cosets of $\bar G$ that
+$y$ fixes, which is $\chi_{X^\rho}(1, L_d; y)$, by
+Lemma~\ref{lem:cosets} with the frame $\mathrm{id}_{L_d}$:
+\begin{leftdisplay}
+  \chi_\rho(y)
+  = \frac{|C(y)|\, |\bar G \cap y^{\mathfrak{S}_d}|}{|\bar G|},
+\end{leftdisplay}
+with $C(y)$ the centraliser of $y$ in $\mathfrak{S}_d$ and
+$y^{\mathfrak{S}_d}$ its conjugacy class. So $\chi_\rho(y)$ depends
+only on the cycle type of $y$, a partition of $d$, and for a partition
+$\lambda'$ of $d$ we write $\chi_\rho(\lambda')$ for its value at the
+permutations of cycle type $\lambda'$.
+
+For each $l$ with $a_l > 0$ and each of the $a_l$ literals
+$\sy e^-(\sy a)$ of $M_l$, the $l$ occurrences of that literal form
+$\gcd(j_l, l)$ cycles of $y$, with $\gcd(0, l) = l$. So $y$ has
+$\sum_l a_l \gcd(j_l, l)$ cycles, at least the number $\sum_l a_l$ of
+parts of $\lambda$, with equality exactly when every $j_l$ is prime to
+$l$; then $y$ has the cycle type $\lambda$, and there are
+$e_\lambda \ge 1$ such elements $y$. Hence
+\begin{leftdisplay}
+  |\mathrm{Rot}_\lambda|\, D_\lambda(\rho) = e_\lambda\, \chi_\rho(\lambda)
+  + \sum_y \chi_\rho(y),
+\end{leftdisplay}
+the sum running over the $y \in \mathrm{Rot}_\lambda$ with more cycles
+than $\lambda$ has parts. If (4) holds, then
+$D_\lambda(\rho) = D_\lambda(\rho')$ for every $\lambda$, and by induction
+on $d$ minus the number of parts of $\lambda$, starting at
+$\lambda = 1^d$, where $\mathrm{Rot}_\lambda$ is trivial,
+$\chi_\rho(\lambda) = \chi_{\rho'}(\lambda)$ for every $\lambda$. Then,
+with $\bar G' := \rho'(G')$, $|\bar G| = d!/\chi_\rho(1^d) = |\bar G'|$,
+and the formula for $\chi_\rho$ gives
+$|\bar G \cap \mathcal{C}| = |\bar G' \cap \mathcal{C}|$ for every
+conjugacy class $\mathcal{C}$ of $\mathfrak{S}_d$, which is (1).
+\end{proof}
+
+\subsubsection{Full abstraction for counts}\label{context:app-full-counts}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full-counts}]
+Write $Z := X^{\cp}_H$ and $V := Y^{\cp}_H$. Under completeness on $H$
+every occurrence on $H$ is required, so none survives in a residual, and no
+value of $Z$ or of $V$ is a literal on $H$. For $W$ free of $H$,
+$(X + W)^{\cp} = X^{\cp} + W$, and Corollary~\ref{cor:laws}(3), for
+$X^{\cp}$, $H$ and $\Sym$, gives $(X + W)^{\cp}_{\Sym} \simeq
+(Z + W)_{\Sym}$, which is $(Z + W)^{\cp}_{\Sym}$, since
+$\ob(Z) = \ob(X^{\cp})$ contains $O_{\cp}$
+(Proposition~\ref{prop:execution-programme}). Likewise for $Y$ and $V$. By
+Lemma~\ref{context:lem-labels}, $(Z + W)^{\cp}_{\Sym}$ and
+$(Z^{\mathrm{v}} + W)^{\cp}_{\Sym}$ have the same classes, residuals and
+degrees, for every programme $W$.
+
+(1) If $\chi_{Z^{\mathrm{v}}} = \chi_{V^{\mathrm{v}}}$,
+Corollary~\ref{cor:factoring}(2), under completeness, gives the same
+counts, refined by degree, to $(Z^{\mathrm{v}} + W)^{\cp}_{\Sym}$ and
+$(V^{\mathrm{v}} + W)^{\cp}_{\Sym}$ for every programme $W$, hence to
+$(X + W)^{\cp}_{\Sym}$ and $(Y + W)^{\cp}_{\Sym}$ for $W$ free of $H$.
+
+Conversely, let the counts agree for every programme free of $H$. Then
+$(Z^{\mathrm{v}} + W)^{\cp}_{\Sym}$ and $(V^{\mathrm{v}} + W)^{\cp}_{\Sym}$
+have the same counts, refined by degree, for every $W$ free of $H$. In
+these executions every occurrence of a literal is linked, and by
+one-sidedness no two labels of $Z^{\mathrm{v}}$, nor two of
+$V^{\mathrm{v}}$, are complementary. So beside the empty programme $\zs$
+the accepted interactions are the lone instances of the objects with the
+list $\emptyconf$, and their numbers of classes of degree $n$, which agree,
+are $\chi_{Z^{\mathrm{v}}}(n, \emptyconf; 1)$ and
+$\chi_{V^{\mathrm{v}}}(n, \emptyconf; 1)$.
+
+For the other lists we use probes. Let $K$ be the labelled list of an
+object of $Z^{\mathrm{v}}$ or of $V^{\mathrm{v}}$, with at least one
+position; its values, which are its labels, are literals
+$f_r^{s_r}(t_r)$ on symbols outside $H$, at its positions $r$. Fix a
+symbol $\sy m$, let $T_K$ be the list with, for each position $r$, the two
+expressions $f_r^{\bar s_r}(t_r)$ and $\sy m(t_r)$, labelled by itself, and
+let $K^{\mathrm{m}}$ be the list of the expressions $\sy m(t_r)$, labelled
+by itself. An automorphism $y$ of $K$ in $\Rc$ carries the value at $r$ to
+the value at $y(r)$ by one renaming, so it gives the automorphism of $T_K$
+that sends the two expressions of $r$ to those of $y(r)$. For a cyclic
+subgroup $C$ of $\Aut_{\Rc}(K)$, the \emph{probe} $T^{K,C}$ is the
+programme with one object, the labelled list $T_K$, weight and degree $1$,
+its expressions as obligations, and the group $C$ acting so. It is free of
+$H$, and by one-sidedness no two of its literals are complementary.
+
+Let $n \ge 1$, and let $\Gamma$ be an interaction of degree $n + 1$ over
+$Z^{\mathrm{v}} + T^{K,C}$, accepted under completeness on $\Sym$, whose
+residual is a variant of $K^{\mathrm{m}}$. Its links join literals of
+$Z^{\mathrm{v}}$ to literals of $T_K$, and its unlinked occurrences are its
+occurrences of the terms $\sy m(t_r)$. As $K^{\mathrm{m}}$ has as many
+positions as $K$, at least one, $\Gamma$ has exactly one instance $u$ of
+$T_K$, whose literals are linked one to one to those of its instances of
+$Z^{\mathrm{v}}$. These have total degree $n$: either $\Gamma$ has one
+instance $x$ of $Z^{\mathrm{v}}$, of degree $n$, or several, of degrees
+less than $n$. In the first case, let $K'$ be the list of $x$, with the
+arguments $t'_q$ at its positions $q$, and $\varepsilon$ the bijection from
+its positions to those of $K$ that the links give. The equations are
+$t'_q \eqd t_{\varepsilon(q)}$, with the variables of $x$ and of $u$
+renamed apart, and the residual is the image of $K^{\mathrm{m}}$, with the
+variables of $u$, under a principal unifier $\theta$ of them. Such an image
+is a variant of $K^{\mathrm{m}}$, through some bijection of positions,
+exactly when $\theta$ maps the variables of $u$ injectively to variables.
+Otherwise some variable of $u$ goes to a pair, and the image has more
+occurrences of symbols, variables and pairs in all; or one goes to a
+constant, and the image has fewer occurrences of variables; or two go to
+one variable, and the image has fewer distinct variables. Variants have as
+many occurrences of symbols, variables and pairs, as many occurrences of
+variables and as many distinct variables. And $\theta$ maps
+the variables of $u$ injectively to variables exactly when some
+substitution carries each $t'_q$ to $t_{\varepsilon(q)}$, that is, when
+$K$, read through $\varepsilon$, is an instance of $K'$: such a
+substitution, with the identity on the variables of $u$, is a unifier, so
+it is $\theta\sigma$, $\theta$ and then $\sigma$, for some $\sigma$, and
+$\theta\sigma$ fixes the variables of $u$; conversely, $\theta$ followed by
+the inverse of its renaming of the variables of $u$ is such a substitution.
+If $K'$ is a variant of $K$, the same three numbers show that this
+substitution renames the variables of $K'$, so that $\varepsilon$ is a
+morphism $K' \to K$ of $\Rc$ and $\psi := \varepsilon^{-1}$ is a frame of
+$x$ by $K$.
+
+So the classes of these $\Gamma$ fall into three parts. For a set $S$ of
+classes of $Z^{\mathrm{v}}$, let $Z^{\mathrm{v}}|_S$ be the full
+subgroupoid on the objects in the classes of $S$, with the weights,
+degrees and obligations of $Z^{\mathrm{v}}$, as in the proof of
+Corollary~\ref{cor:factoring}(2); the interactions over
+$Z^{\mathrm{v}}|_S + T^{K,C}$ are those over $Z^{\mathrm{v}} + T^{K,C}$
+whose instances of $Z^{\mathrm{v}}$ lie in the classes of $S$, accepted
+under the same conditions, with the same residuals, degrees and
+isomorphisms. The classes with several instances of $Z^{\mathrm{v}}$ are
+those of degree $n + 1$ over $K^{\mathrm{m}}$ of
+$(Z^{\mathrm{v}}|_{<n} + T^{K,C})^{\cp}_{\Sym}$, where
+$Z^{\mathrm{v}}|_{<n}$ takes for $S$ the classes of degree less than $n$.
+Those whose instance $x$ has a list that is not a variant of $K$ are, for
+each class of variants $K'$ of such lists, those of degree $n + 1$ over
+$K^{\mathrm{m}}$ of $(Z^{\mathrm{v}}|_{n,K'} + T^{K,C})^{\cp}_{\Sym}$, where
+$Z^{\mathrm{v}}|_{n,K'}$ takes for $S$ the classes of degree $n$ over
+variants of $K'$; there are none unless $K$, read through some bijection,
+is a strictly less general instance of $K'$. By
+Corollary~\ref{cor:factoring}(1), with the single context $T^{K,C}$, the
+numbers of these classes are determined by the characters of
+$Z^{\mathrm{v}}|_{<n}$ and of $Z^{\mathrm{v}}|_{n,K'}$, which are the parts
+of $\chi_{Z^{\mathrm{v}}}$ in degrees less than $n$, and at $n$ over
+variants of $K'$. The classes of the third part, with $x$ over a variant
+of $K$, are given by the frames $\psi$; and every frame $\psi$ of an object
+$x$ of degree $n$ by $K$ gives one, with the links from the position
+$\psi(r)$ of $x$ to the literal of $r$ in $u$, which is accepted, with a
+residual that is a variant of $K^{\mathrm{m}}$. An isomorphism between two
+of them carries $u$ to the instance of $T_K$ of the other, with some
+$y \in C$, and $x$ to the instance $x'$ of the other, with a morphism
+$g \colon x \to x'$; it carries $\varepsilon$ to
+$y\, \varepsilon\, p(g)^{-1}$, so $\psi$ to $p(g)\, \psi\, y^{-1}$, and
+every such pair $(g, y)$ gives one. These classes are therefore the orbits
+of $C$ on $F_{Z^{\mathrm{v}}}(n, K)$, and by Burnside's lemma their number
+is $\frac{1}{|C|} \sum_{y \in C} \chi_{Z^{\mathrm{v}}}(n, K; y)$.
+
+Now let $\chi_{Z^{\mathrm{v}}}$ and $\chi_{V^{\mathrm{v}}}$ agree in
+degrees less than $n$. The lists of the objects of degree $n$ of
+$Z^{\mathrm{v}}$ and of $V^{\mathrm{v}}$ lie in finitely many classes of
+variants; take them in an order in which each comes after those that are
+strictly more general, and let the two characters agree at $n$ over every
+list before $K$. Beside $T^{K,C}$ the counts over $K^{\mathrm{m}}$ in
+degree $n + 1$ agree, and so do the first two parts; hence
+$\sum_{y \in C} \chi_{Z^{\mathrm{v}}}(n, K; y) =
+\sum_{y \in C} \chi_{V^{\mathrm{v}}}(n, K; y)$ for every cyclic subgroup
+$C$ of $\Aut_{\Rc}(K)$. A permutation fixes exactly what the group it
+generates fixes, so $\chi_{Z^{\mathrm{v}}}(n, K; y)$ is the number
+$|F_{Z^{\mathrm{v}}}(n, K)^{\langle y \rangle}|$ of the elements of
+$F_{Z^{\mathrm{v}}}(n, K)$ that $\langle y \rangle$ fixes. Grouping the
+elements of $C$ by the subgroups that they generate, the sum over $C$ is
+$|F_{Z^{\mathrm{v}}}(n, K)^C|$ times the number of generators of $C$,
+which is at least $1$, plus the same numbers for the proper subgroups of
+$C$, which are cyclic, each times its number of generators. By induction
+on $|C|$ these sums determine the numbers
+$|F_{Z^{\mathrm{v}}}(n, K)^D|$ for the cyclic subgroups $D$, and so
+$\chi_{Z^{\mathrm{v}}}(n, K; y) = \chi_{V^{\mathrm{v}}}(n, K; y)$ for every
+$y$. Over the lists of no object of degree $n$ both are $0$.
+
+(2) Plain contexts are programmes free of $H$, so by (1) equal characters
+give equal counts beside them. Conversely, let the counts agree for every
+plain context. The empty context is plain, and gives the list
+$\emptyconf$ as in (1). A labelled list $K$ of an object of
+$Z^{\mathrm{v}}$ or of $V^{\mathrm{v}}$, with at least one position, is,
+up to the order of its positions, the distinct ground literals $\ell_i$,
+$i \in I$, with multiplicities $d_i$, labelled by themselves, and
+$\Aut_{\Rc}(K) = \prod_i \mathfrak{S}_{d_i}$, whose conjugacy classes are
+the families $\lambda = (\lambda_i)_i$ of partitions $\lambda_i$ of $d_i$.
+For such a $\lambda$, let $a_{l,i}$ be the number of parts of $\lambda_i$
+equal to $l$. Choose distinct symbols $\sy b_l$ and $\sy c_l$, for each
+$l$ with some $a_{l,i} > 0$, outside $H$ and occurring in no list of $Z$
+or of $V$. Let $W^\lambda$ be the plain context with, for each such $l$,
+the clause $M_l$ of the literals $\opp{\ell_i}$, which are the $\ell_i$
+with their signs changed, $a_{l,i}$ times for each $i$, and of the
+expressions $\sy b_l^+(x)$, $\sy b_l^-(x)$ and $\sy c_l(x)$; and let
+$R_\lambda$ be the labelled list with, for each such $l$, $l$ positions
+carrying $(\sy c_l(y_l) \mid \sy c_l(x))$, the variables $y_l$ being
+distinct. As in the proof of Theorem~\ref{thm:wheels}, now with every
+literal required and the expressions $\sy c_l(x)$ unlinked terms, an
+accepted interaction over $Z^{\mathrm{v}} + W^\lambda$ whose residual is a
+variant of $R_\lambda$ has, for each such $l$, exactly $l$ instances of
+$M_l$, whose links on $\sy b_l$ form one cycle. Its occurrences of the
+$\opp{\ell_i}$, $d_i$ of each, are linked one to one to the literals of its
+instances of $Z^{\mathrm{v}}$, which are therefore $d_i$ copies of each
+$\ell_i$, as all of them are ground. In degree $n + \sum_l l$, the sum
+running over these $l$, these instances have total degree $n$. Several of
+them, of degrees less than $n$, give a number of classes determined by the
+characters in degrees less than $n$, as in (1). One of them, of degree $n$,
+has a labelled list that is a variant of $K$. Name the instances of the
+$M_l$ as in the proof of Theorem~\ref{thm:wheels}, identify the occurrences
+of the $\opp{\ell_i}$ in them with the positions of $K$ that carry
+$\ell_i$, and let $\mathrm{Rot}_\lambda \le \Aut_{\Rc}(K)$ be the group of
+the permutations of these occurrences induced by rotations of the cycles,
+of order the product of these $l$. As in (1), these classes are the orbits
+of $\mathrm{Rot}_\lambda$ on $F_{Z^{\mathrm{v}}}(n, K)$, and their number
+is $\frac{1}{|\mathrm{Rot}_\lambda|} \sum_{y \in \mathrm{Rot}_\lambda}
+\chi_{Z^{\mathrm{v}}}(n, K; y)$. An element $y$ that rotates the cycle of
+length $l$ by $j_l$ has $\sum_{l, i} a_{l,i} \gcd(j_l, l)$ cycles on the
+positions of $K$, at least the number of parts of $\lambda$, with equality
+exactly when every $j_l$ is prime to $l$, and then $y$ lies in the class
+$\lambda$. By induction on the number of positions of $K$ minus the number
+of parts of $\lambda$, as in that proof, these numbers, for all $\lambda$,
+determine the values $\chi_{Z^{\mathrm{v}}}(n, K; y)$, given the characters
+in degrees less than $n$.
+\end{proof}
+
+\subsubsection{What contexts do not see}%
+\label{context:app-identifications}
+
+\begin{remark}\label{rem:terms}
+Let $K_{\mathrm{t}} := [\sy d(x), \sy d(x), \sy d(y), \sy d(y)]$, labelled
+by itself, a list of plain terms whose automorphism group in $\Rc$ is the
+dihedral group of Proposition~\ref{prop:cycle-types}, and let $Z^{(3)}$
+and $Z^{(4)}$ be the programmes $Z^{(1)}$ and $Z^{(2)}$ of that proposition
+with $K_{\mathrm{t}}$ in place of $K$ and the obligations $\{\sy d(x)\}$.
+An instance of $K_{\mathrm{t}}$ has no literal, so it takes part in no link
+and has no required occurrence. Beside any programme $W$, on any set of
+symbols and under either completion, an interaction that contains one is
+therefore that instance alone, accepted, with the residual $K_{\mathrm{t}}$
+and the group $H_i$; the other classes are those of $W$ alone, accepted
+under the same conditions, since the obligation $\sy d(x)$ is
+complementary to nothing. So $Z^{(3)}$ and $Z^{(4)}$, as modules with any
+private symbols, have the same residuals, counts and weights in every
+context, while their characters, which are those of their executions,
+differ as in Proposition~\ref{prop:cycle-types}(3), with labels forgotten
+or not.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{example}[An invisible label]\label{ex:invisible-label}
+Let $H := \{\sy h, \sy g\}$, let $\sy f$ be a symbol outside $H$, $\sy s$ a
+symbol used in terms and $\sy a$ a constant, and
+\begin{leftdisplay}
+  X &:= [\sy h^+(\sy a)] + [\sy h^-(x), \sy f^+(x)] + [\sy f^-(y)],\\
+  X' &:= [\sy h^+(\sy a), \sy f^+(\sy a)] + [\sy h^-(\sy a)] +
+    [\sy f^-(y)]\\
+  &\phantom{:=}\quad + [\sy g^+(y), \sy f^+(x)] +
+    [\sy g^-(x), \sy g^+(\sy s(x))].
+\end{leftdisplay}
+Each of $X_H$ and $X'_H$ has two classes, with trivial groups:
+$[\sy h^+(\sy a)] \lk{\sy h} [\sy h^-(x), \sy f^+(x)]$, with the residual
+$[(\sy f^+(\sy a) \mid \sy f^+(x))]$, and $[\sy f^-(y)]$ alone, for $X$;
+$[\sy h^+(\sy a), \sy f^+(\sy a)] \lk{\sy h} [\sy h^-(\sy a)]$, with the
+residual $[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$, and $[\sy f^-(y)]$
+alone, for $X'$. The residual programmes differ in one label,
+$\sy f^+(x)$ against $\sy f^+(\sy a)$, and in their obligations. Once the
+expressions inert for $H$ are pruned (Lemma~\ref{lem:pruning}), these are
+$\{\sy f^+(x), \sy f^-(y)\}$ and
+$\{\sy f^+(\sy a), \sy f^-(y), \sy f^+(x)\}$, which require the same
+literals, since every partner of $\sy f^+(\sy a)$ is a partner of
+$\sy f^+(x)$ (Fact~\ref{fact:descent}). The labels $\sy f^+(x)$ and
+$\sy f^+(\sy a)$ have the partner $\sy f^-(y)$, an obligation of both, so
+every context requires the positions that carry them. So $X$ and $X'$
+have the same residuals, counts and weights in every context, as we verify
+below, while $X_H \not\simeq X'_H$, whatever their obligations, since the
+labelled lists $[(\sy f^+(\sy a) \mid \sy f^+(x))]$ and
+$[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$ are not variants.
+\end{example}
+
+\begin{proof}[Verification of Example~\ref{ex:invisible-label}]
+In $X$, the literals $\sy h^+(\sy a)$ and $\sy h^-(x)$ are required on
+$H$, and each clause has at most one literal on $H$; so $X$ has the two
+classes above on $H$. In $X'$, every literal on $H$ is required. An
+accepted interaction with $t$ instances of $[\sy g^+(y), \sy f^+(x)]$ and
+$t'$ of $[\sy g^-(x), \sy g^+(\sy s(x))]$ links its $t + t'$ literals
+$\sy g^+$ one to one to its $t'$ literals $\sy g^-$, so $t = 0$; and if
+$t' > 0$, the links on $\sy g$ between the instances of the last clause
+contain a cycle, whose equations $x_2 \eqd \sy s(x_1), \ldots,
+x_1 \eqd \sy s(x_k)$ have no solution, since a solution would make $x_1$
+equal to $\sy s^k(x_1)$. So $X'$ also has the two classes above on $H$.
+The four classes have trivial groups and weight $1$, and the degrees are
+$2$ and $1$ on both sides. The clause $[\sy g^+(y), \sy f^+(x)]$ of $X'$,
+which takes part in no class, is what puts $\sy f^+(x)$ among the
+obligations of $X'$.
+
+Let $W$ be free of $H$, and let $Z$ and $V$ be the skeletal presentations
+of $X_H$ and $X'_H$ with the classes above; by Corollary~\ref{cor:laws}(3)
+and Lemma~\ref{lem:A2}, $(Z + W)_{\Sym}$ and $(V + W)_{\Sym}$ are
+equivalent over $\Rc$ to $(X + W)_{\Sym}$ and $(X' + W)_{\Sym}$. Pair the
+interactions over $Z + W$ and $V + W$ that have the same instances and
+links, the two clauses of $Z$ standing for those of $V$. The positions of
+these clauses are required on both sides, as $\sy f^-(y)$ is an obligation
+of both and $\sy f^+(x)$ one of both. An occurrence of $W$ is required
+relative to $\ob(X) \cup \ob(W)$ exactly when it is relative to
+$\ob(X') \cup \ob(W)$: its label is not on $H$, and every partner of
+$\sy f^+(\sy a)$ is a partner of $\sy f^+(x)$ (Fact~\ref{fact:descent}). A
+link at the position $\sy f^+$ is admissible beside $V$ only if it is
+beside $Z$, by Fact~\ref{fact:descent} again; if it is admissible beside
+$Z$ only, its equation $\sy a \eqd u$, with $\sy f^-(u)$ the value at its
+other end, has no solution, since a solution would make $\sy f^+(\sy a)$
+complementary to that value, hence to its label. The values, and so the
+equations, are the same on both sides. Hence an interaction is accepted
+beside $Z$ exactly when its pair is accepted beside $V$, with the same
+residual, since the positions whose labels differ are linked; isomorphisms,
+weights and degrees are the same.
+\end{proof}
+
+\begin{example}[Redistributed weights]\label{ex:redistributed-weights}
+Let $X$ have two indices with the labelled list $[\sy a]$, of weights $1$
+and $3$, and $X'$ two with weights $2$ and $2$, with trivial groups,
+degrees $1$ and the obligations $\{\sy a\}$. Their series are
+$4z\, [\sy a]$ on both sides, so Theorem~\ref{thm:weights}(2) gives
+$(X + W)_B$ and $(X' + W)_B$ the same weights, for every programme $W$ and
+set of symbols $B$. Their characters are $2$ at the identity over
+$[\sy a]$ in degree $1$, and $0$ elsewhere, and both programmes are finite
+in each degree with equal obligations, so Corollary~\ref{cor:factoring}(2)
+gives them the same counts, refined by degree, and so the same residuals.
+Yet $X \not\simeq X'$, since an equivalence over $\Rc$ keeps the weights
+of the classes. Each is equivalent to its own residual programme, as in
+Example~\ref{ex:sixteen}.
+\end{example}

@@ -1,0 +1,382 @@
+% Part A writes this file.
+\subsection{Proofs for Section~\ref{sec:composition}}\label{app:proofs-composition}
+
+\paragraph{Theorem~\ref{thm:composition-bound} (Composition bound).}
+(1) By Lemma~\ref{flows:balanced}, $E$ is balanced, and $\rk E$ is the
+number of variables of the overlay $t_1'[\theta] = t_2[\theta]$. By
+Lemma~\ref{comp:overlay-2}, these variables correspond one to one to the
+edges of the \emph{comparability graph}, whose vertices are the $k$
+addresses of $\operatorname{va}(t_1')$ and the $l$ addresses of
+$\operatorname{va}(t_2)$, kept apart when an address lies in both, and
+whose edges join the comparable pairs. Each connected component of this
+graph is a single vertex or a \emph{star}: one vertex joined to one or more
+others. Indeed, let $\pi \in \operatorname{va}(t_1')$ have two neighbours
+$\pi_1', \pi_2' \in \operatorname{va}(t_2)$. They are not comparable, so at
+most one of them is a prefix of $\pi$, since any two prefixes of $\pi$ are
+comparable. If $\pi_1'$ were a prefix of $\pi$, then $\pi_2'$, comparable
+with $\pi$ but not a prefix of it, would extend $\pi$ and hence $\pi_1'$,
+which is impossible. So every neighbour of $\pi$ extends $\pi$. Such a
+neighbour $\pi'$ has no other neighbour $\pi_2 \in \operatorname{va}(t_1')$:
+$\pi_2$ cannot be a prefix of $\pi'$, as $\pi$ and $\pi_2$ would then be
+comparable, and cannot extend $\pi'$, as it would then extend $\pi$. The
+same holds with the two terms exchanged. So the neighbours of a vertex of
+degree at least $2$ have degree $1$, and every component is a single
+vertex, or a star. A star has one vertex more than it has edges, so
+\begin{leftdisplay}
+\rk E = \#\text{edges} = \#\text{vertices in stars} - \#\text{stars}.
+\end{leftdisplay}
+With two stars or more this is at most $k + l - 2$. With one star it is
+the number of the vertices other than its centre, which lie in one
+antichain, so at most $\max(k, l)$. With none it is $0$, and there is none
+when $k = 0$ or $l = 0$.
+
+(2) If $k = 0$, let $t$ be any linear term with $l$ variables, $t_0$ the
+ground term obtained from $t$ by putting $\nil$ at each of its variables,
+and take $E_1 := [\sy a^-(t_0), \sy b^+(t_0)]$ and $E_2 := [\sy b^-(t),
+\sy c^+(t)]$; the product is $[\sy a^-(t_0), \sy c^+(t_0)]$, of rank $0$.
+Symmetrically if $l = 0$. If $k = 1$ and $l \ge 1$, take $E_1 := [\sy
+a^-(y), \sy b^+(y)]$; with $E_2$ as before the product is $[\sy a^-(t),
+\sy c^+(t)]$, of rank $l = \max(1, l, l - 1)$. Symmetrically if $l = 1$.
+If $k, l \ge 2$, let $t$ be a linear term with $k - 1$ variables and $t'$
+one with $l - 1$ other variables, and take
+\begin{leftdisplay}
+E_1 &:= [\sy a^-((y, t)), \sy b^+((y, t))], &
+E_2 &:= [\sy b^-((t', y')), \sy c^+((t', y'))],
+\end{leftdisplay}
+with new variables $y$ and $y'$. The principal unifier sends $y$ to $t'$
+and $y'$ to $t$, and the product is $[\sy a^-((t', t)), \sy c^+((t',
+t))]$, of rank $k + l - 2 = \max(k, l, k + l - 2)$.
+Example~\ref{flows:ex-four} is the case $k = l = 3$.
+
+(3) If $\rk E \le 2$ there is nothing to show; otherwise, by~(1),
+\begin{leftdisplay}
+\rk E - 2 &\le \max(k - 2, l - 2, k + l - 4)\\
+  &\le \max(0, k - 2) + \max(0, l - 2).
+\end{leftdisplay}
+For $n$ flows, induction on $n$: by Lemma~\ref{flows:stages}, the product
+of $E_1, \dots, E_n$ is the product of the product of $E_1, \dots,
+E_{n-1}$, which is balanced by Lemma~\ref{flows:balanced}, with $E_n$.
+This gives the balance and the bound. If $k, l \le 1$ then $\max(k, l, k
++ l - 2) \le 1$, and if $k, l \le 2$ it is at most $2$; this gives the
+closure, and Proposition~\ref{prop:paths-cycles} gives it for paths.
+\qed
+
+\paragraph{Theorem~\ref{thm:caps} (Two compact closed subcategories).}
+By \compIII, Theorem ``A compact closed category'', $\Prog$ is compact
+closed, with the tensor product $f \otimes g := f + g$, the unit $I$ and
+the dual $R^*$; its identities, the units $\mathrm{cup}_R$ and counits
+$\mathrm{cap}_R$ of the duality, and its associativity, unit and symmetry
+isomorphisms are sums of wires between relabelled copies. It suffices to
+show that $\Prog_k$ contains these morphisms and is closed under
+composition and tensor products: the equations of a compact closed
+category then hold in $\Prog_k$, since they hold in $\Prog$.
+
+\emph{The structure.} A wire $[\sy a^{\mp}(y), \sy a'^{\pm}(y)]$ is a
+balanced flow of rank $1 \le k$, and $\mathrm{id}_I$ is the empty series
+$\zs$. So $\Prog_k$ contains the structure morphisms.
+
+\emph{Tensor products.} The clauses of $f + g$ are clauses of $f$ or of
+$g$.
+
+\emph{Composition.} Let $f \colon R \to S$ and $g \colon S \to Q$ be
+morphisms of $\Prog_k$. By \compIII, Definition ``Series at $1$'', $g
+\circ f = (f + g)_S$ is the sum, over the classes of the interactions
+accepted on $S$ of the programme of the clauses of $f + g$, of their
+weights times their residuals, and it is a morphism $R \to Q$ of $\Prog$.
+Let $\Gamma$ be such an interaction. If $\Gamma$ has an instance of
+$\emptyconf$, that instance has no literal and no link, so, $\Gamma$ being
+connected, it is the only instance, and $\res(\Gamma) = \emptyconf$.
+Otherwise $\Gamma$ is an interaction of the programme of the flows among
+these clauses, which are balanced of rank at most $k$. By
+Proposition~\ref{prop:paths-cycles}, $\res(\Gamma)$ is $\emptyconf$ or the
+residual of a path, which is a balanced flow of rank at most $k$ by
+Theorem~\ref{thm:composition-bound}(3). So every clause of $g \circ f$ is
+$\emptyconf$ or a balanced flow of rank at most $k$.
+
+\emph{Scalars.} A morphism $I \to I$ of $\Prog_k$ lies on $I$, so it has
+no literal. Its clauses are $\emptyconf$ or flows, and a flow has
+literals, so its only possible clause is $\emptyconf$, and it is $\lambda
+\emptyconf$ for some $\lambda \in [0, \infty]$; each such series is a
+morphism of $\Prog_k$.
+\qed
+
+\paragraph{Theorem~\ref{thm:scanner} (The scanner).}
+We use the notation of Section~\ref{comp:scanner}. The proof counts the
+nodes of the records, shows that ground runs are determined and walk the
+tree depth first, rules out cycles with a potential that drops at every
+step, and reads the residual off ground solutions.
+
+\emph{Sizes and depths.} In each of the records $\mathrm{enter}_i(t, t')$,
+$\mathrm{turn}_i(t, t')$ and $\mathrm{done}_i(t, t')$, the current subtree
+$t$ lies at the depth $2D + i + 3$ and the context $t'$ at the depth $2D -
+2i + 3$. The exponent $(D - i)(3D + 3i - 1)/2$ in $\mathrm{bl}_i$ is a
+whole number, since $D - i$ and $3D + 3i - 1$ do not have the same
+parity. A term $\sy{pad}^n(t)$ has $2n + \size{t}$ nodes. So a record has,
+besides its current subtree and its context, three pairs, its phase
+symbol, the $(D - i)(3D + 3i - 1) + 1$ nodes of $\mathrm{bl}_i$, and $2(2D
++ i) + 2(2D - 2i)$ nodes of padding:
+\begin{leftdisplay}
+\size{\mathrm{enter}_i(t, t')} &= \xi_i + \size{t} + \size{t'}, &
+\xi_i &:= 3D^2 - 3i^2 + 7D - i + 5,
+\end{leftdisplay}
+and the same for the other two phases. In a frame $\mathrm{lf}_i(t, t')$,
+the outer context $t'$ lies at the depth $2$ and the subtree $t$ at the
+depth $3i + 3$, and the frame has $6i + 5 + \size{t} + \size{t'}$ nodes;
+the same holds for $\mathrm{rf}_i$.
+
+\emph{Part (1).} The flow down left at the level $i < D$ has the arguments
+$\mathrm{enter}_i((y_0, y_1), y_2)$ and $\mathrm{enter}_{i+1}(y_0,
+\mathrm{lf}_i(y_1, y_2))$. In both, $y_0$ and $y_1$ lie at the depth $2D +
+i + 4$ and $y_2$ at the depth $2D - 2i + 3$. Indeed, on the right the
+context $\mathrm{lf}_i(y_1, y_2)$ lies at the depth $2D - 2(i + 1) + 3 =
+2D - 2i + 1$, so $y_2$ lies at $2D - 2i + 3$ and $y_1$ at $2D - 2i + 1 +
+3i + 3$. The two arguments have $\xi_i + 4$ and $\xi_{i+1} + 1 + (6i + 7)$
+nodes, which are equal, since $\xi_{i+1} = \xi_i - 6i - 4$. The flows up
+left, down right and up right have arguments of the same shapes: other
+phase symbols, the frame $\mathrm{rf}_i$ in place of $\mathrm{lf}_i$, or
+$y_0$ and $y_1$ exchanged. The leaf, the entry and the exit have the same
+record shape on both sides. So all the flows are balanced and
+size-preserving, with the ranks stated. The arguments of the flows down
+and up at the level $0$ have $\xi_0 + 4 = 3D^2 + 7D + 9$ nodes, the most;
+those of the leaf have $\xi_D + 2 = 6D + 7$, and those of the entry and of
+the exit $\xi_0 + 2$.
+
+\emph{Ground runs.} A \emph{step} is a pair of ground terms that is a
+ground instance of the pair of arguments of one of the $4D + 1$ flows down,
+up and leaf. A \emph{run} is a sequence of ground terms in which each two
+consecutive terms form a step. Every ground term is the first term of at
+most one step. Indeed, its phase symbol, with its level, selects the flow:
+$\sy{enter}_i$ selects the flow down left if $i < D$ and the leaf if $i =
+D$; $\sy{turn}_i$ selects the flow down right; and $\sy{done}_{i+1}$
+selects the flow up left or up right, according to the symbol $\sy{left}$
+or $\sy{right}$ at the head of the context. Each flow is balanced, so its
+left argument fixes the values of all its variables. No left argument of a
+flow down, up or leaf has the phase symbol $\sy{done}_0$, which is that of
+the left argument $\mathrm{done}_0(y_0, \sy{stop})$ of the exit. Let
+\begin{leftdisplay}
+&\kappa_n := 5 \cdot 2^n - 4, && \text{so that } \kappa_0 = 1 \text{ and
+  } \kappa_{n+1} = 2\kappa_n + 4.
+\end{leftdisplay}
+A ground term is \emph{full to depth} $n$ when it has a pair at each of its
+addresses of length less than $n$.
+
+\emph{Claim.} Let $i \le D$, and let $T$ and $C$ be ground terms.
+\begin{enumerate}
+\item[(a)] If $T$ is full to depth $D - i$, the run from
+  $\mathrm{enter}_i(T, C)$ reaches $\mathrm{done}_i(T, C)$ after exactly
+  $\kappa_{D-i}$ steps, and each term strictly between is a record at a
+  level above $i$ or the record $\mathrm{turn}_i(T, C)$.
+\item[(b)] If not, each term of the run from $\mathrm{enter}_i(T, C)$ after
+  the first is a record at a level above $i$ or $\mathrm{turn}_i(T, C)$.
+\end{enumerate}
+The flows that the run of~(a) uses, in their order, depend only on $D$ and
+$i$, not on $T$ and $C$.
+
+\emph{Proof of the claim,} by induction on $D - i$. At $i = D$, the leaf
+gives the step to $\mathrm{done}_D(T, C)$, and $\kappa_0 = 1$; and every
+term is full to depth $0$. Let $i < D$. If $T$ is not a pair, no flow
+applies to $\mathrm{enter}_i(T, C)$. Let $T = (T_0, T_1)$. The flow down
+left gives the step to $\mathrm{enter}_{i+1}(T_0, \mathrm{lf}_i(T_1, C))$.
+If $T_0$ is not full to depth $D - i - 1$, the induction ends the
+argument. Otherwise, after $\kappa_{D-i-1}$ steps through records at
+levels above $i$, the run reaches $\mathrm{done}_{i+1}(T_0,
+\mathrm{lf}_i(T_1, C))$. The flow up left gives the step to
+$\mathrm{turn}_i(T, C)$, and the flow down right the step to
+$\mathrm{enter}_{i+1}(T_1, \mathrm{rf}_i(T_0, C))$. If $T_1$ is not full
+to depth $D - i - 1$, the induction ends the argument. Otherwise, after
+$\kappa_{D-i-1}$ more steps, the run reaches $\mathrm{done}_{i+1}(T_1,
+\mathrm{rf}_i(T_0, C))$, and the flow up right gives the step to
+$\mathrm{done}_i(T, C)$: in all, $2\kappa_{D-i-1} + 4 = \kappa_{D-i}$
+steps, by flows that depend only on $D$ and $i$.
+
+\emph{No run returns to its first term.} For a level $i$ and a ground
+term $C$, let the \emph{pending work} $\operatorname{pend}_i(C)$ be $0$ if
+$i = 0$, and for $i \ge 1$
+\begin{leftdisplay}
+\operatorname{pend}_i(C) := \begin{cases}
+\kappa_{D-i} + 3 + \operatorname{pend}_{i-1}(C') & \text{if } C =
+  \mathrm{lf}_{i-1}(T, C'),\\
+1 + \operatorname{pend}_{i-1}(C') & \text{if } C = \mathrm{rf}_{i-1}(T,
+  C'),\\
+0 & \text{otherwise,}
+\end{cases}
+\end{leftdisplay}
+where the ground terms $T$ and $C'$ are determined by $C$. The
+\emph{potential} of a record adds its own work to the pending work of its
+context:
+\begin{leftdisplay}
+\operatorname{pot}(\mathrm{enter}_i(T, C)) &:= \kappa_{D-i} +
+  \operatorname{pend}_i(C), \\
+\operatorname{pot}(\mathrm{turn}_i(T, C)) &:= \kappa_{D-i-1} + 2 +
+  \operatorname{pend}_i(C) \qquad (i < D), \\
+\operatorname{pot}(\mathrm{done}_i(T, C)) &:= \operatorname{pend}_i(C).
+\end{leftdisplay}
+Every step lowers the potential by exactly $1$, whatever the terms in it:
+\begin{leftdisplay}
+&\text{down left:} && \kappa_{D-i} + \operatorname{pend}_i(C) &&\to\
+  2\kappa_{D-i-1} + 3 + \operatorname{pend}_i(C),\\
+&\text{up left:} && \kappa_{D-i-1} + 3 + \operatorname{pend}_i(C) &&\to\
+  \kappa_{D-i-1} + 2 + \operatorname{pend}_i(C),\\
+&\text{down right:} && \kappa_{D-i-1} + 2 + \operatorname{pend}_i(C) &&\to\
+  \kappa_{D-i-1} + 1 + \operatorname{pend}_i(C),\\
+&\text{up right:} && 1 + \operatorname{pend}_i(C) &&\to\
+  \operatorname{pend}_i(C),\\
+&\text{leaf:} && 1 + \operatorname{pend}_D(C) &&\to\
+  \operatorname{pend}_D(C).
+\end{leftdisplay}
+Potentials are natural numbers, so every run is finite, and no run of one
+step or more returns to its first term.
+
+\emph{Part (2): the class.} By Proposition~\ref{prop:paths-cycles}, an
+accepted interaction of $\sigma_D$ on $\{\sy e\}$ is a path or a cycle. A
+cycle links all its literals, so it uses only the flows down, up and leaf,
+whose literals are on $\sy e$. A unifier of its equations, followed by the
+substitution of $\nil$ for every variable, would turn it into a run that
+returns to its first term, and there is no such run. A path leaves one
+negative and one positive literal unlinked, and these are not on $\sy e$.
+So it starts with an instance of the entry, ends with one of the exit, and
+the instances between are of flows down, up and leaf. Ground its equations
+in the same way. The entry gives a term $\mathrm{enter}_0(T, \sy{stop})$,
+the instances between give a run from it, and the last term of the run is
+the left argument of the exit, a record $\mathrm{done}_0(T', \sy{stop})$,
+which is not the first term. By the claim, (b), $T$ is full to depth
+$D$; by (a), the run reaches $\mathrm{done}_0(T, \sy{stop})$ after
+$\kappa_D$ steps, and no term before is a record with the phase symbol
+$\sy{done}_0$; and no step leaves that record. So the path has $\kappa_D + 2 = 5 \cdot 2^D - 2$ instances, and
+the sequence of its flows is the one of the claim, which is the same for
+every $T$ full to depth $D$. So all accepted paths are isomorphic.
+Conversely, for a ground term $T$ full to depth $D$, such as the complete
+binary tree of depth $D$ with $\nil$ at its leaves, the run of the claim
+solves the equations of this path, so the path is accepted. There is
+exactly one class. A path has no automorphism but the identity, since an
+automorphism fixes the entry, the only instance with an unlinked literal
+$\sy a^-$, and then each next instance. So its weight is $1$, and
+$(\sigma_D)_{\{\sy e\}}$ is its residual.
+
+\emph{Part (2): the residual.} Let $\theta$ be a principal unifier of the
+equations of the path, and let its residual be
+\begin{leftdisplay}
+[\sy a^-(\mathrm{enter}_0(t, \sy{stop})),\ \sy b^+(\mathrm{done}_0(t',
+  \sy{stop}))].
+\end{leftdisplay}
+It is balanced, as the residual of a path of balanced flows
+(Proposition~\ref{prop:paths-cycles}). The records hold no variable outside
+$t$ and $t'$, which lie at the same depth $2D + 3$; so $t$ and $t'$ are
+linear, with the same variables, each at the same depth in both.
+
+\emph{Step 1 ($t$ has pairs at all addresses of length less than $D$).}
+Grounding the path with $\theta$ followed by $\nil$ for every variable
+gives the entry term $\mathrm{enter}_0(t[\nil], \sy{stop})$, where
+$t[\nil]$ is $t$ with $\nil$ at its variables; as shown above, $t[\nil]$
+is full to depth $D$. A variable or a symbol of $t$ at an address of
+length less than $D$ would put a symbol there in $t[\nil]$.
+
+\emph{Step 2 ($t$ has distinct variables at its $2^D$ addresses of length
+$D$).} For every ground term $T$ full to depth $D$, the run of the claim
+from $\mathrm{enter}_0(T, \sy{stop})$ uses the flows of the path in their
+order, so it gives a ground solution of the equations of the path with $T$
+at the entry. That solution is $\theta$ followed by some substitution, as
+$\theta$ is principal, so $T$ is an instance of $t$. Take for $T$ the term
+full to depth $D$ with $\nil$ at each address of length $D$, and then the
+one with $(\nil, \nil)$ there. At an address of length $D$, $t$ has a
+subterm whose instances include $\nil$ and $(\nil, \nil)$, so a variable.
+These variables are distinct, as $t$ is linear: $t$ is $\mathrm{tree}_D$,
+up to the names of its variables.
+
+\emph{Step 3 ($t' = t$).} Number the $2^D$ variables of $t$ as $z_0,
+\dots, z_{2^D - 1}$, and let $\rho$ send $z_j$ to the ground term
+$\sy{pad}^j(\nil)$ and every other variable to $\nil$. Then $\theta\rho$
+is a ground solution of the equations of the path. Its run starts at
+$\mathrm{enter}_0(t[\rho], \sy{stop})$, with $t[\rho]$ full to depth $D$,
+and ends at the left argument $\mathrm{done}_0(t'[\rho], \sy{stop})$ of
+the exit, after $\kappa_D$ steps; by the claim, (a), it ends at
+$\mathrm{done}_0(t[\rho], \sy{stop})$, so
+\begin{leftdisplay}
+&t'[\rho] = t[\rho].
+\end{leftdisplay}
+By balance, $t'$ has the $2^D$ variables of $t$, each once, at the depth
+$D$. A term has at most $2^D$ addresses of length $D$, and has $2^D$ of
+them only if it has pairs at all its shorter addresses; so $t'$ has the
+shape of $t$, with a variable at each address $\pi$ of length $D$. There
+$t'|_\pi[\rho] = t[\rho]|_\pi = t|_\pi[\rho]$, and $\rho$ sends the
+variables of $t$ to distinct terms, so $t'|_\pi = t|_\pi$. Hence $t' =
+t$, and the residual is $E_{\mathrm{fine}}$, a balanced flow of rank
+$2^D$. For $D = 0$ the path is the entry, the leaf and the exit.
+
+The proof uses the symbols of the scanner, $\nil$, and nothing else.
+
+\emph{Part (3).} The flows down and up at the level $i$ have arguments of
+$\xi_i + 4 = 3D^2 - 3i^2 + 7D - i + 9$ nodes, at most $3D^2 + 7D + 9$, and
+at least $\frac{9}{4} D^2$ when $i \le D/2$. So the $4D + 3$ flows have
+$\Theta(D^3)$ nodes in all. At least half the nodes of a term are leaves,
+and an argument has at most three variables, so $\Theta(D^3)$ of the nodes
+are occurrences of the $3D + 9$ symbols. Identifiers of a fixed width need
+$\Theta(\log D)$ bits each, so the scanner has $n_D = \Theta(D^3 \log D)$
+bits. Then $\log n_D = \Theta(\log D)$, so $D^3 = \Theta(n_D / \log n_D)$,
+and the rank $2^D$ is $2^{\Theta((n_D / \log n_D)^{1/3})}$. As
+$(n_D/\log n_D)^{1/3} / \log n_D$ tends to infinity, $2^D$ eventually
+exceeds every power of $n_D$.
+\qed
+
+\paragraph{Lemma~\ref{lem:pruning} (Pruning).}
+(1) A fork of $t[\theta]$ at the address of a pair of $t$ is
+\emph{explicit}. Each of its two components is large, while $t$ has at
+most $m$ nodes, so each component contains a variable of $t$. If such a
+fork were protected, a fork not comparable with it would be explicit or
+lie inside some $y[\theta]$. In the first case a variable address below
+that fork, and in the second the address of $y$, would be a third
+variable address of $t$, not comparable with the protected fork. But $t$
+has at most two variable addresses. So every protected fork of $t[\theta]$
+lies at an address $\pi_y \pi$, with $\pi_y$ the address of a variable $y$
+in $t$ and $\pi$ an address of $y[\theta]$; the same holds in $t'[\theta]$,
+with the address $\pi'_y$ of $y$ in $t'$.
+
+Whether $\pi_y \pi$ is a fork depends only on $y[\theta]$ and $\pi$.
+Whether it is protected depends only on $\theta$, $y$ and $\pi$: a witness
+cannot be explicit, as it would then be a protected explicit fork, so it
+is a fork $\pi_y \pi''$ with $\pi''$ not comparable with $\pi$, or, if the
+flow has a second variable $y'$, any fork inside $y'[\theta]$, whose
+address is not comparable with $\pi_y$ because both are variable
+addresses. The flow has
+the same variables on both sides, each once, so $\pi_y \pi$ is a protected
+fork of $t[\theta]$ exactly when $\pi'_y \pi$ is one of $t'[\theta]$, and
+likewise for the protected forks that have no protected fork as a proper
+prefix. Let $\theta'$ send $y$ to $y[\theta]$ with $\nil$ in place of the
+subterm at each such $\pi$, and agree with $\theta$ elsewhere. Both
+prunings make the same cuts inside each $y[\theta]$ and none elsewhere,
+which gives~(1).
+
+(2) Pruning puts a single node in place of a subterm, so each subterm of
+$\operatorname{pr}_m(s)$ at an address that was not cut has at most as
+many nodes as the subterm of $s$ at the same address. A fork of
+$\operatorname{pr}_m(s)$ is therefore a fork of $s$ that was neither cut
+nor below a cut. Two forks of $\operatorname{pr}_m(s)$ that were not
+comparable would be protected forks of $s$, and each would have been cut
+or lie below a cut.
+
+(3) If no subterm of $s$ is large, $\size{s} \le m$. Otherwise let the
+\emph{skeleton} $\operatorname{sk}(s)$ be the set of the addresses of the
+large subterms. It contains the root and every prefix of its addresses.
+Its addresses hold pairs, as a term of more than $m \ge 1$ nodes is a
+pair, so they have length at most $h - 1$; and its forks are its addresses
+whose two components lie in $\operatorname{sk}(s)$. From one length to the
+next, the number of addresses of $\operatorname{sk}(s)$ grows at most by
+the number of its forks of that length. The forks lie on one chain, so
+they have distinct lengths, and at most $d$ of them have a length less
+than $d$. So $\operatorname{sk}(s)$ has at most $1 + d$ addresses of
+length $d$, and
+\begin{leftdisplay}
+|\operatorname{sk}(s)| \le \sum_{d=0}^{h-1} (1 + d) = \frac{h(h + 1)}{2}.
+\end{leftdisplay}
+Every other address of $s$ lies in a subterm at a component of an address
+of $\operatorname{sk}(s)$ that is not itself in $\operatorname{sk}(s)$.
+There are $|\operatorname{sk}(s)| + 1$ such components, as the
+$|\operatorname{sk}(s)|$ pairs have $2|\operatorname{sk}(s)|$ components,
+of which $|\operatorname{sk}(s)| - 1$, all but the root, lie in
+$\operatorname{sk}(s)$; and each of these subterms has at most $m$ nodes.
+So
+\begin{leftdisplay}
+\size{s} &\le |\operatorname{sk}(s)| + (|\operatorname{sk}(s)| + 1)\, m\\
+  &\le (1 + m)\, \frac{h(h + 1)}{2} + m.
+\end{leftdisplay}
+\qed

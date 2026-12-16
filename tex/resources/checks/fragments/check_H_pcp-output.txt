@@ -1,0 +1,2 @@
+[(('cycle', False), 6002), (('path', False), 323), (('path', True), 23685)]
+Total component checks: 30010 ; no discrepancies
