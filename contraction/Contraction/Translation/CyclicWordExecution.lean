@@ -1,5 +1,6 @@
 import Contraction.Translation.CyclicWord
 import Contraction.Translation.Execution
+import TranscendentalSyntax.Execution.Invariance
 
 /-!
 # Rooted words in the existing execution

@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Terms.ResourceOverlay
+import TranscendentalSyntax.Terms.Size
 
 /-!
 # Protected forks: local obstruction and pruning (CR1.C)

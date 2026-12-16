@@ -33,13 +33,8 @@ given resolvent and identify them up to isomorphism.
 * **Items of a resolvent.** Each item of a resolvent is shown by an unlinked occurrence
   (`Interaction.mem_resolventWith`), and an occurrence holding a term is never linked in an
   admissible interaction (`Interaction.Admissible.not_mem_endpoints_of_term`).
-* **Links.** An occurrence that is an end of a link is linked to some occurrence
-  (`Interaction.exists_linked_of_mem_endpoints`), and with disjoint links to only one
-  (`Interaction.Linked.eq_of_linked`). Under a solution, linked arguments are equal
-  (`Interaction.Linked.subst_eq`).
-* **Closed sets of instances.** A set of instances that each link enters exactly when it leaves
-  contains every instance of a connected interaction once it contains one
-  (`Interaction.mem_of_closed`). An interaction without links has one instance
+* **Links.** Under a solution, linked arguments are equal (`Interaction.Linked.subst_eq`).
+* **Closed sets of instances.** An interaction without links has one instance
   (`Interaction.length_eq_one_of_links_nil`), and an interaction isomorphic to one instance is that
   instance (`Interaction.eq_single_of_isomorphic`).
 * **Two terms** (`Clause.TwoTerms F G`): a clause that is, up to order, a term satisfying `F` and
@@ -48,10 +43,11 @@ given resolvent and identify them up to isomorphism.
   is linked and every term sits at position `1` of an instance of `sf`, satisfying `F`, or of `sg`,
   satisfying `G`, and no term satisfies both, then a resolvent of two such terms comes from
   exactly one instance of `sf` and one of `sg`.
-* **Isomorphisms from a list of instances** (`Interaction.isomorphic_of_instances`): to show that
-  an interaction `δ₀` with `k` instances is isomorphic to `δ`, it suffices to list `k` distinct
-  instances of `δ` that cover it, with the labels of those of `δ₀`, such that the links of `δ₀`
-  go to links of `δ` and every link of `δ` comes from one of `δ₀`.
+
+The general facts about interactions that these tools use are in `Interactions/`: links at an
+occurrence (`Interactions/Occurrences.lean`), closed sets of instances
+(`Interactions/Connectivity.lean`) and isomorphisms from a list of instances
+(`Interactions/Isomorphism.lean`).
 
 No source statement is proved here.
 -/
@@ -73,15 +69,6 @@ theorem List.eq_or_eq_of_length_eq_two {α : Type _} {l : List α} (hl : l.lengt
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hx hy hz
     rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> rcases hz with rfl | rfl <;>
       simp_all
-
-/-! ## Occurrences -/
-
-theorem Occurrence.eq_mk {o : Occurrence} {n p : Nat} (h₁ : o.inst = n) (h₂ : o.pos = p) :
-    o = ⟨n, p⟩ := by
-  cases o
-  cases h₁
-  cases h₂
-  rfl
 
 /-! ## Ground clauses and clauses without literals -/
 
@@ -416,24 +403,6 @@ theorem unlinked_congr {P P' : ι → Clause Symbol} {δ : Interaction ι}
 
 /-! ### Links -/
 
-/-- **An end of a link is linked to some occurrence.** -/
-theorem exists_linked_of_mem_endpoints {δ : Interaction ι} {o : Occurrence}
-    (h : o ∈ δ.endpoints) : ∃ o', δ.Linked o o' := by
-  obtain ⟨l, hl, rfl | rfl⟩ := mem_endpoints.1 h
-  · exact ⟨l.2, Or.inl hl⟩
-  · exact ⟨l.1, Or.inr hl⟩
-
-/-- **With disjoint links, an occurrence is linked to at most one occurrence.** -/
-theorem Linked.eq_of_linked {δ : Interaction ι} (hnd : δ.endpoints.Nodup) {o o₁ o₂ : Occurrence}
-    (h₁ : δ.Linked o o₁) (h₂ : δ.Linked o o₂) : o₁ = o₂ := by
-  rcases h₁ with h₁ | h₁ <;> rcases h₂ with h₂ | h₂
-  · exact (Prod.mk.inj (link_eq_of_mem hnd h₁ h₂ (Or.inl rfl) (Or.inl rfl))).2
-  · obtain ⟨e₁, e₂⟩ := Prod.mk.inj (link_eq_of_mem hnd h₁ h₂ (Or.inl rfl) (Or.inr rfl))
-    exact e₂.trans e₁
-  · obtain ⟨e₁, e₂⟩ := Prod.mk.inj (link_eq_of_mem hnd h₁ h₂ (Or.inr rfl) (Or.inl rfl))
-    exact e₁.trans e₂
-  · exact (Prod.mk.inj (link_eq_of_mem hnd h₁ h₂ (Or.inr rfl) (Or.inr rfl))).1
-
 /-- **A link with an end at a linked pair is that pair**, in one order or the other. -/
 theorem eq_of_linked_of_mem {δ : Interaction ι} (hnd : δ.endpoints.Nodup) {l : Link}
     (hl : l ∈ δ.links) {o o' : Occurrence} (h : δ.Linked o o') (ho : o = l.1 ∨ o = l.2) :
@@ -456,27 +425,6 @@ theorem Linked.subst_eq {P : ι → Clause Symbol} {δ : Interaction ι} {o o' :
   · exact (hρ _ (mem_equations_of_mem_links hl ht hs)).symm
 
 /-! ### Closed sets of instances -/
-
-/-- **Reachability stays in a set of instances that each link enters exactly when it leaves.** -/
-theorem Reaches.closed {δ : Interaction ι} {S : Nat → Prop}
-    (hS : ∀ l ∈ δ.links, S l.1.inst ↔ S l.2.inst) {n m : Nat} (h : δ.Reaches n m) :
-    S n → S m := by
-  induction h with
-  | refl => exact id
-  | tail _ hadj ih =>
-    intro hn
-    obtain ⟨l, hl, h | h⟩ := hadj
-    · rw [← h.2]
-      exact (hS l hl).1 (h.1 ▸ ih hn)
-    · rw [← h.1]
-      exact (hS l hl).2 (h.2 ▸ ih hn)
-
-/-- **A closed set of instances that contains one instance of a connected interaction contains
-them all.** -/
-theorem mem_of_closed {δ : Interaction ι} (hc : ∀ m < δ.instances.length, δ.Reaches 0 m)
-    {S : Nat → Prop} (hS : ∀ l ∈ δ.links, S l.1.inst ↔ S l.2.inst) {a : Nat}
-    (ha : a < δ.instances.length) (hSa : S a) {m : Nat} (hm : m < δ.instances.length) : S m :=
-  Reaches.closed hS ((hc a ha).symm.trans (hc m hm)) hSa
 
 /-- A set of instances is closed when every occurrence linked to one of its instances is at one
 of its instances. -/
@@ -568,74 +516,6 @@ theorem Admissible.links_eq_nil {P : ι → Clause Symbol} {A : Symbol → Prop}
   obtain ⟨i, -, hi⟩ := item_eq_some.1 (literal_eq_some.1 ha)
   obtain ⟨j, -, hj⟩ := item_eq_some.1 (literal_eq_some.1 hb)
   exact hP _ _ _ _ _ _ hi hj hA hab
-
-/-! ### Isomorphisms from a list of instances -/
-
-/-- The map of instance numbers given by a list: `i` goes to the `i`-th element of the list. -/
-def listMap (xs : List Nat) (i : Nat) : Nat :=
-  (xs[i]?).getD 0
-
-theorem listMap_of_lt {xs : List Nat} {i : Nat} (h : i < xs.length) : listMap xs i = xs[i] := by
-  simp [listMap, List.getElem?_eq_getElem h]
-
-@[simp] theorem listMap_cons_zero (a : Nat) (xs : List Nat) : listMap (a :: xs) 0 = a := rfl
-
-@[simp] theorem listMap_cons_succ (a : Nat) (xs : List Nat) (i : Nat) :
-    listMap (a :: xs) (i + 1) = listMap xs i := rfl
-
-/-- **An isomorphism from a list of instances.** If the distinct instances `xs` of `δ` cover it and
-have, in order, the labels of the instances of `δ₀`, the links of `δ₀` go to links of `δ`, and
-every link of `δ` is the image of a link of `δ₀`, in one order or the other, then `δ₀` is
-isomorphic to `δ`. -/
-theorem isomorphic_of_instances {δ₀ δ : Interaction ι} (xs : List Nat)
-    (hlen : xs.length = δ₀.instances.length) (hnd : xs.Nodup)
-    (hcover : ∀ m < δ.instances.length, m ∈ xs)
-    (hlabel : ∀ i < xs.length, δ.instances[listMap xs i]? = δ₀.instances[i]?)
-    (hin : ∀ l ∈ δ₀.links, l.1.inst < xs.length ∧ l.2.inst < xs.length)
-    (hfwd : ∀ l ∈ δ₀.links, δ.Linked (l.1.relabel (listMap xs)) (l.2.relabel (listMap xs)))
-    (hbwd : ∀ l ∈ δ.links, ∃ l₀ ∈ δ₀.links,
-      (l.1 = l₀.1.relabel (listMap xs) ∧ l.2 = l₀.2.relabel (listMap xs)) ∨
-      (l.1 = l₀.2.relabel (listMap xs) ∧ l.2 = l₀.1.relabel (listMap xs))) :
-    Isomorphic δ₀ δ := by
-  have hlt : ∀ i < xs.length, listMap xs i < δ.instances.length := by
-    intro i hi
-    have h := hlabel i hi
-    rw [List.getElem?_eq_getElem (by omega : i < δ₀.instances.length)] at h
-    exact (List.getElem?_eq_some_iff.1 h).1
-  have hleft : ∀ i < xs.length, xs.idxOf (listMap xs i) = i := by
-    intro i hi
-    rw [listMap_of_lt hi]
-    exact hnd.idxOf_getElem i hi
-  have hright : ∀ m < δ.instances.length, listMap xs (xs.idxOf m) = m := by
-    intro m hm
-    have h := List.idxOf_lt_length_iff.2 (hcover m hm)
-    rw [listMap_of_lt h]
-    exact List.getElem_idxOf h
-  have back : ∀ o : Occurrence, o.inst < xs.length →
-      (o.relabel (listMap xs)).relabel xs.idxOf = o := by
-    intro o ho
-    cases o
-    simp only [Occurrence.relabel, hleft _ ho]
-  refine ⟨⟨listMap xs, xs.idxOf, ?_, ?_, ?_, hright, ?_, hfwd, ?_⟩⟩
-  · intro i hi
-    exact hlt i (by omega)
-  · intro m hm
-    have := List.idxOf_lt_length_iff.2 (hcover m hm)
-    omega
-  · intro i hi
-    exact hleft i (by omega)
-  · intro i hi
-    exact hlabel i (by omega)
-  · intro l hl
-    obtain ⟨l₀, hl₀, h⟩ := hbwd l hl
-    have hb := hin l₀ hl₀
-    rcases h with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
-    · left
-      rw [h₁, h₂, back _ hb.1, back _ hb.2]
-      exact hl₀
-    · right
-      rw [h₁, h₂, back _ hb.1, back _ hb.2]
-      exact hl₀
 
 /-! ### Interactions determined by a few links -/
 

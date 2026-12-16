@@ -1,5 +1,5 @@
 import Contraction.Logic.AtOne.Series
-import Contraction.QuantitativeZeta
+import Contraction.WeightedHiding.Colourings
 import TranscendentalSyntax.Execution.Reindexing
 
 /-!
@@ -47,7 +47,7 @@ Core declarations used: `Interaction.movePositions`, `Interaction.Iso.movePositi
 `Interaction.Isomorphic.reindex`, `Execution.mk_eq_mk_iff`. Package declarations used:
 `InstanceIso`, `InstanceIso.autCard`, `InstanceIso.toIso`, `InstanceIso.ofIso`,
 `isomorphic_iff_nonempty_instanceIso`, `interactionWeight`, `groupoidWeight`, and from
-`Contraction.QuantitativeZeta` the colourings `Colouring`, `colourInteraction`,
+`Contraction.WeightedHiding.Colourings` the colourings `Colouring`, `colourInteraction`,
 `colour_reindex`, `colour_orbit_iff`, `colour_orbit_card`, `exists_colour_of_reindex_iso`,
 `colour_index_symm`, `colourPos`.
 -/

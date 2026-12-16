@@ -7,6 +7,9 @@ Reachability along links is an equivalence on instance numbers (`Reaches.trans`,
 `Reaches.symm`). It is carried along any map of instance numbers that carries adjacency
 (`Reaches.map`), in particular from an interaction to one with more links (`Reaches.mono`).
 A path from a set of instances to its outside crosses it by a link (`Reaches.exists_crossing`).
+A set of instances that each link enters exactly when it leaves is closed under reachability
+(`Reaches.closed`), so it contains every instance of a connected interaction once it contains one
+(`mem_of_closed`).
 
 No source statement is proved here.
 -/
@@ -61,6 +64,29 @@ theorem Reaches.exists_crossing {S : Nat → Prop} (h : δ.Reaches n m) (hn : S 
         · exact Or.inl ⟨h₁ ▸ ha, h₂ ▸ hm⟩
         · exact Or.inr ⟨h₂ ▸ ha, h₁ ▸ hm⟩
       · exact ih ha
+
+/-! ## Closed sets of instances -/
+
+/-- **Reachability stays in a set of instances that each link enters exactly when it leaves.** -/
+theorem Reaches.closed {δ : Interaction ι} {S : Nat → Prop}
+    (hS : ∀ l ∈ δ.links, S l.1.inst ↔ S l.2.inst) {n m : Nat} (h : δ.Reaches n m) :
+    S n → S m := by
+  induction h with
+  | refl => exact id
+  | tail _ hadj ih =>
+    intro hn
+    obtain ⟨l, hl, h | h⟩ := hadj
+    · rw [← h.2]
+      exact (hS l hl).1 (h.1 ▸ ih hn)
+    · rw [← h.1]
+      exact (hS l hl).2 (h.2 ▸ ih hn)
+
+/-- **A closed set of instances that contains one instance of a connected interaction contains
+them all.** -/
+theorem mem_of_closed {δ : Interaction ι} (hc : ∀ m < δ.instances.length, δ.Reaches 0 m)
+    {S : Nat → Prop} (hS : ∀ l ∈ δ.links, S l.1.inst ↔ S l.2.inst) {a : Nat}
+    (ha : a < δ.instances.length) (hSa : S a) {m : Nat} (hm : m < δ.instances.length) : S m :=
+  Reaches.closed hS ((hc a ha).symm.trans (hc m hm)) hSa
 
 end Interaction
 

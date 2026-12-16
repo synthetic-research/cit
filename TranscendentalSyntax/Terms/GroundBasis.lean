@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Terms.ResourceOverlay
+import TranscendentalSyntax.Terms.Size
 import TranscendentalSyntax.Interactions.Grounding
 
 /-!

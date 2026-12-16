@@ -854,27 +854,27 @@
     {
      "name": "Contraction.expectationMap_ofFamily",
      "path": "contraction/Contraction/Expectation.lean",
-     "line": 165
+     "line": 166
     },
     {
      "name": "Contraction.coeff_expectation",
      "path": "contraction/Contraction/Expectation.lean",
-     "line": 200
+     "line": 201
     },
     {
      "name": "Contraction.expectation_map_mul",
      "path": "contraction/Contraction/Expectation.lean",
-     "line": 205
+     "line": 206
     },
     {
      "name": "Contraction.expectation_one",
      "path": "contraction/Contraction/Expectation.lean",
-     "line": 215
+     "line": 216
     },
     {
      "name": "Contraction.isFreeSeries_hide",
      "path": "contraction/Contraction/Expectation.lean",
-     "line": 276
+     "line": 277
     }
    ],
    "proofs": [
@@ -1063,7 +1063,7 @@
     {
      "name": "Contraction.Family.hide_programme",
      "path": "contraction/Contraction/Correspondence.lean",
-     "line": 62
+     "line": 63
     }
    ],
    "proofs": [
@@ -1114,7 +1114,7 @@
     {
      "name": "Contraction.Family.weightedExecution_eq_of_programme_eq",
      "path": "contraction/Contraction/Correspondence.lean",
-     "line": 68
+     "line": 69
     }
    ],
    "proofs": [
@@ -1747,22 +1747,22 @@
     {
      "name": "Contraction.expectation_of_isFreeSeries",
      "path": "contraction/Contraction/Expectation.lean",
-     "line": 235
+     "line": 236
     },
     {
      "name": "Contraction.isFreeSeries_expectation",
      "path": "contraction/Contraction/Expectation.lean",
-     "line": 241
+     "line": 242
     },
     {
      "name": "Contraction.expectation_mul_of_isFreeSeries",
      "path": "contraction/Contraction/Expectation.lean",
-     "line": 247
+     "line": 248
     },
     {
      "name": "Contraction.expectation_expectation",
      "path": "contraction/Contraction/Expectation.lean",
-     "line": 255
+     "line": 256
     }
    ],
    "proofs": [

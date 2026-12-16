@@ -1,3 +1,4 @@
+import Contraction.Algebra.PowerSeries
 import Contraction.Operator
 import Contraction.Series
 

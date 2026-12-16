@@ -925,7 +925,7 @@ Algebraic programmes add by $(S, O) + (T, O') := (S + T, O \cup O')$.
 - Label `prop:expectation`; [sections/s4-execution.tex:139–152](../sections/s4-execution.tex#L139); Section 4.1 (Expectation and execution).
 - Proofs: [sections/s4-execution.tex:160–175](../sections/s4-execution.tex#L160).
 - Status: partly Lean: under completeness on the unlabelled algebra, Contraction.expectationMap_ofFamily, Contraction.coeff_expectation, Contraction.expectation_map_mul, Contraction.expectation_one and Contraction.isFreeSeries_hide, at main 5614c167; by hand: the labelled form for every requirement set, proof in the paper; computed, check L1 of Appendix app:checks
-- Lean: [`Contraction.expectationMap_ofFamily`](../../../contraction/Contraction/Expectation.lean#L165), [`Contraction.coeff_expectation`](../../../contraction/Contraction/Expectation.lean#L200), [`Contraction.expectation_map_mul`](../../../contraction/Contraction/Expectation.lean#L205), [`Contraction.expectation_one`](../../../contraction/Contraction/Expectation.lean#L215), [`Contraction.isFreeSeries_hide`](../../../contraction/Contraction/Expectation.lean#L276).
+- Lean: [`Contraction.expectationMap_ofFamily`](../../../contraction/Contraction/Expectation.lean#L166), [`Contraction.coeff_expectation`](../../../contraction/Contraction/Expectation.lean#L201), [`Contraction.expectation_map_mul`](../../../contraction/Contraction/Expectation.lean#L206), [`Contraction.expectation_one`](../../../contraction/Contraction/Expectation.lean#L216), [`Contraction.isFreeSeries_hide`](../../../contraction/Contraction/Expectation.lean#L277).
 - Cites: [Proposition 3.9](#alg-021), [Proposition 2.11](#alg-012).
 - Cited by: [Corollary 5.24](#alg-065), [Theorem 7.2](#alg-097).
 - Fingerprint `804859b766ee57a5`, proofs `3811504bf95a8f80`.
@@ -1091,7 +1091,7 @@ degrees at least $1$, finite in each degree.
 - Label `thm:correspondence`; [sections/s4-execution.tex:488–507](../sections/s4-execution.tex#L488); Section 4.3 (Each coefficient counts interactions).
 - Proofs: [sections/s4-execution.tex:515–526](../sections/s4-execution.tex#L515).
 - Status: partly Lean: under completeness, for unlabelled programmes with trivial groups and their own clauses as labels, Contraction.Family.hide_programme, at main 5614c167, by the labelled exponential formula in place of the count of components; by hand: labelled programmes with groups and every set of obligations, proof in the paper; computed, checks C1 to C3, C7, C8 and L4 of Appendix app:checks
-- Lean: [`Contraction.Family.hide_programme`](../../../contraction/Contraction/Correspondence.lean#L62).
+- Lean: [`Contraction.Family.hide_programme`](../../../contraction/Contraction/Correspondence.lean#L63).
 - Cites: [Lemma 4.6](#alg-032).
 - Cited by: [Corollary 4.8](#alg-034), [Corollary 5.20](#alg-061), [Theorem 5.22](#alg-063), [Corollary 5.23](#alg-064), [Corollary 5.24](#alg-065), [Corollary 5.28](#alg-069), [Lemma 6.1](#alg-072), [Corollary 6.4](#alg-075), [Corollary 6.5](#alg-076), [Corollary 6.9](#alg-080), [Proposition 7.20](#alg-115), [Corollary 7.22](#alg-117).
 - Fingerprint `b49f68039fd2e645`, proofs `2d334e19070edeae`.
@@ -1124,7 +1124,7 @@ commutes: the series of the execution is the execution of the series.
 - Label `cor:presentation`; [sections/s4-execution.tex:536–544](../sections/s4-execution.tex#L536); Section 4.3 (Each coefficient counts interactions).
 - Proofs: [sections/s4-execution.tex:549–553](../sections/s4-execution.tex#L549).
 - Status: partly Lean: under completeness, for unlabelled programmes with trivial groups, Contraction.Family.weightedExecution_eq_of_programme_eq, at main 5614c167; by hand: the rest, from Theorem thm:correspondence
-- Lean: [`Contraction.Family.weightedExecution_eq_of_programme_eq`](../../../contraction/Contraction/Correspondence.lean#L68).
+- Lean: [`Contraction.Family.weightedExecution_eq_of_programme_eq`](../../../contraction/Contraction/Correspondence.lean#L69).
 - Cites: [Theorem 4.7](#alg-033).
 - Cited by: [Corollary 5.23](#alg-064), [Example 5.29](#alg-070).
 - Fingerprint `d5410e0f27e1347e`, proofs `673671d648d0e5d5`.
@@ -1683,7 +1683,7 @@ realised.
 - Label `thm:tower`; [sections/s5-composition.tex:652–665](../sections/s5-composition.tex#L652); Section 5.3 (The laws and their exact conditions).
 - Proofs: [sections/s5-composition.tex:674–682](../sections/s5-composition.tex#L674).
 - Status: partly Lean: on the unlabelled algebra, Contraction.expectation_of_isFreeSeries and Contraction.isFreeSeries_expectation (1), Contraction.expectation_mul_of_isFreeSeries (2) and Contraction.expectation_expectation (3), at main 5614c167; by hand: the labelled form, proof in the paper; computed, checks L2 and L3 of Appendix app:checks
-- Lean: [`Contraction.expectation_of_isFreeSeries`](../../../contraction/Contraction/Expectation.lean#L235), [`Contraction.isFreeSeries_expectation`](../../../contraction/Contraction/Expectation.lean#L241), [`Contraction.expectation_mul_of_isFreeSeries`](../../../contraction/Contraction/Expectation.lean#L247), [`Contraction.expectation_expectation`](../../../contraction/Contraction/Expectation.lean#L255).
+- Lean: [`Contraction.expectation_of_isFreeSeries`](../../../contraction/Contraction/Expectation.lean#L236), [`Contraction.isFreeSeries_expectation`](../../../contraction/Contraction/Expectation.lean#L242), [`Contraction.expectation_mul_of_isFreeSeries`](../../../contraction/Contraction/Expectation.lean#L248), [`Contraction.expectation_expectation`](../../../contraction/Contraction/Expectation.lean#L256).
 - Cites: [Theorem 5.12](#alg-053), [Corollary 5.8](#alg-049), [Corollary 4.3](#alg-029).
 - Fingerprint `5674eefc15c4ad1a`, proofs `cfeec79744fc7f2e`.
 

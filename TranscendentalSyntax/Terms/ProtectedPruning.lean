@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Terms.ProtectedFork
+import TranscendentalSyntax.Terms.ResourceOverlay
 
 /-!
 # Protected-fork pruning commutes with cap-two substitution

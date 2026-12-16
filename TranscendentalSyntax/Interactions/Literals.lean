@@ -1,3 +1,4 @@
+import TranscendentalSyntax.Interactions.Sign
 import TranscendentalSyntax.Terms.Term
 
 /-!
@@ -9,7 +10,7 @@ is a list of *items*, each a term or a literal. Two literals are
 arguments have a common instance once their variables are renamed apart.
 
 Signs occur only at the head of a literal, by construction, so substitution
-never turns a term into a literal.
+never turns a term into a literal. They are defined in `Interactions/Sign.lean`.
 
 In Eng and Seiller's 2022 paper (ES2022) a literal is a coloured ray: its colour
 `+f` is a signed symbol (Definition 2.1), and complementarity is its duality
@@ -19,31 +20,6 @@ In Eng and Seiller's 2022 paper (ES2022) a literal is a coloured ray: its colour
 namespace TranscendentalSyntax
 
 universe u
-
-/-- The sign of a literal. -/
-inductive Sign where
-  | pos
-  | neg
-  deriving DecidableEq, Repr
-
-namespace Sign
-
-/-- The opposite sign. -/
-def flip : Sign → Sign
-  | pos => neg
-  | neg => pos
-
-@[simp] theorem flip_flip (s : Sign) : s.flip.flip = s := by
-  cases s <;> rfl
-
-theorem flip_ne (s : Sign) : s.flip ≠ s := by
-  cases s <;> decide
-
-/-- Two signs differ exactly when one is the other's flip. -/
-theorem ne_iff_eq_flip {s s' : Sign} : s ≠ s' ↔ s' = s.flip := by
-  cases s <;> cases s' <;> decide
-
-end Sign
 
 /-- A literal `±f(t)`: a sign and a symbol applied to a term. -/
 structure Literal (Symbol : Type u) where

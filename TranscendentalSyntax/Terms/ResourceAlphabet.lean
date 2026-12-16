@@ -1,3 +1,4 @@
+import TranscendentalSyntax.Terms.FiniteUnification
 import TranscendentalSyntax.Terms.GroundBasis
 
 /-!
