@@ -59,7 +59,9 @@ there. So the folders outside `Lists/` do not depend on the list model: of the c
 lists `Connections/`, for modules that relate two of the theories above and import exactly those
 two; it has no module yet. Inside `Lists/`, `Families/` reaches `Execution/Weighted/` (an edge the
 owner decided on 2026-12-16), so that the theory of families can be stated on the core's
-interactions and their isomorphisms on the instances.
+interactions and their isomorphisms on the instances. `ConfigurationAlgebra/` reaches
+`ContractionSystems/`, and `Algebra/` through it, so that the list model is a linear contraction
+system and the theorems on contraction systems hold for it.
 
 ## What is formalised
 
