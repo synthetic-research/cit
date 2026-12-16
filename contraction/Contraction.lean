@@ -49,3 +49,4 @@ import Contraction.Algebra.ContractionSystem
 import Contraction.Algebra.SelectedContractions
 import Contraction.Algebra.Classes
 import Contraction.Algebra.ExactConditions
+import Contraction.Algebra.ModuleLaw
