@@ -1161,9 +1161,9 @@ theorem contextual_normal_support
   rw [hv] at h
   exact h
 
-/-- CR3 contextual sufficiency: equality of the finite symbolic
-normal forms implies equality of actual scalar observations for
-every unchanged arbitrary clause context and every selection. -/
+/-- **Lemma 4.9** (Paper IV at e2082f50, RES-027), *Rerouting for tests*,
+for finite families of flows: equal normal forms give equal coefficients
+of `[ ]` in every unchanged clause context and on every selection. -/
 theorem contextual_normal_adequacy
     {J : Type u} [Fintype J]
     (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (Q : J → GroundProbe.Pair Symbol)

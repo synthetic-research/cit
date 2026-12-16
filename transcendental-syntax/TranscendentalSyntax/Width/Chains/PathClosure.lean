@@ -134,8 +134,9 @@ theorem capped_of_principal {k : Nat} {eqs : List (Equation Symbol)}
     hp, by rw [← holes_eq_of_instances θ σ ha h'a]; exact h.2.2.2.1,
     by rw [← holes_eq_of_instances θ' σ' hb h'b]; exact h.2.2.2.2⟩
 
-/-- CR1.A/B at the arbitrary scoped word level: every principal
-endpoint pair is again linear, balanced and within the same cap <=2. -/
+/-- **Theorem 3.1(3)** (Paper IV at e2082f50, RES-011) with Lemma 2.7
+(RES-008), along a path of any length: every principal endpoint pair is
+again linear, balanced and of rank at most `k`, for `k ≤ 2`. -/
 theorem principal_path_cap {k : Nat} (hk : k ≤ 2) (p : Path Symbol)
     (hs : p.freshScopes) (hp : p.allRules (cappedRule k))
     {μ : Nat → Term Symbol} (hm : Principal p.equations μ) :

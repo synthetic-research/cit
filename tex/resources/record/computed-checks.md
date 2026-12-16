@@ -2,7 +2,7 @@
 
 This inventory belongs to *A Theory of Compositional Interaction IV: Resources*. The appendix "Checks and mechanisation" of the paper sums it up in one table, and the folder `checks` holds the scripts, their recorded outputs and a `README.md` with the commands.
 
-The results of the paper are proved by hand or in Lean (see `lean-declarations.md`). As a check on some of the proofs, and on our reading of the constructions, thirty-three scripts run the constructions of Sections 3, 6 and 7 on finitely many cases. They use Python 3 and its standard library only, read and write no files, and accompany the source of the paper, in the folder `checks`, whose file `README.md` gives the commands. The command `python3 -I -B`, followed by the path of a script, runs it. Four scripts, marked (*) in the first list below, import a script beside them; under `-I`, Python does not look for it there, so they are run with their folder added to the module path.
+The results of the paper are proved by hand or in Lean (see `lean-declarations.md`). As a check on some of the proofs, and on our reading of the constructions, thirty-five scripts run the constructions of Sections 2, 3, 5, 6 and 7 on finitely many cases. They use Python 3 and its standard library only, read and write no files, and accompany the source of the paper, in the folder `checks`, whose file `README.md` gives the commands. The command `python3 -I -B`, followed by the path of a script, runs it. Four scripts, marked (*) in the first list below, import a script beside them; under `-I`, Python does not look for it there, so they are run with their folder added to the module path.
 
 ## The comparisons
 
@@ -11,9 +11,10 @@ Each script compares a construction with a direct computation that does not use 
 - *Pruning* (Sections 3 and 6). A term and its pruned form take the same steps side by side; pruning must commute with every step, and the pruned terms must obey the bound on their size.
 - *The compilers of Section 6* turn a programme of rules into a weighted stack system or a machine. The scripts compare what the compiled system accepts with the unification of the cyclic words, or of the residuals, computed directly; and the exact test of finiteness with the pivots of the compiled system.
 - *The decision procedures of Section 7* are compared with the unification of the matchings that they concern, enumerated up to a bound, or with an exhaustive search of partitions.
-- *Negative controls.* Some comparisons are made with one ingredient of a construction removed, and must then fail: pruning with three variables, and four mutations of the compiler of rules with one variable.
+- *Products of flows* (Sections 2, 3 and 5). Products computed in stages, by the overlay of Lemma "Overlay", are compared with the Robinson unification of all the link equations of a word, and with the bound of Theorem "Composition bound"; the product along the word of the scanner is compared with E_fine, written directly.
+- *Negative controls.* Some comparisons are made with one ingredient of a construction removed, and must then fail: pruning with three variables, four mutations of the compiler of rules with one variable, and closing a word with the two sides of its product renamed apart, which accepts a word that has no solution.
 
-A failed comparison stops a script with an exception and a nonzero exit status. Run with Python 3.14.0, all thirty-three end with status 0, and the four mutated compilers stop with an assertion error, as they must. The standard output of each script is stored beside it. For the scripts of the first list below, the runs reproduce the outputs recorded when the scripts were first run, byte for byte; for those of the second list below, they reproduce the recorded counts. The two lists below give the scripts, what each checks, with its counts, the statement it supports, and the time of one run in seconds.
+A failed comparison stops a script with an exception and a nonzero exit status. Run with Python 3.14.0, all thirty-five end with status 0, and the four mutated compilers stop with an assertion error, as they must. The standard output of each script is stored beside it. For the scripts of the first list below, the runs reproduce the outputs recorded when the scripts were first run, byte for byte; for those of the second list below, they reproduce the recorded counts; of the third list, `check.py` reproduces its recorded output byte for byte, and `audit_check.py` the counts recorded when it was first run. The three lists below give the scripts, what each checks, with its counts, the statement it supports, and the time of one run in seconds.
 
 ## The checks of Sections 3 and 6, in the folder `checks/deciding`
 
@@ -58,6 +59,13 @@ Most compare a procedure with the direct unification of the matchings that it co
 - `check_H_pcp.py`. The coding of Post's correspondence problem: 30,010 components of paths and cycles. Supports: Section 7, tree and rational-tree variants. Time: 2.9 s.
 - `check_H_occurs_pcp.py`. The coding with pairs and variables only, by failures of the occurs check: 36,018 comparisons. Supports: Section 7, tree variant without constants. Time: 0.6 s.
 - `check_H_stabilization.py`. Rounds of programmes with two tracks: 18,090 components; on a terminal path the number of rounds is the length of the common prefix of the tracks plus 1 or 2, up to 21, and each cycle fails. Supports: Section 7, uniform stabilisation. Time: 2.6 s.
+
+## The checks of Sections 2, 3 and 5, in the folder `checks/composition`
+
+They compare products of flows computed in stages with products computed directly.
+
+- `check.py`. The composition bound on the 21,609 ordered pairs of the 147 linear patterns of height at most 2 over two symbols (5,771 products), with the largest ranks 2, 3 and 4 for (2, 2), (2, 3) and (3, 3); the scanner for D = 1 to 6, whose product along its word is E_fine, without the port symbols. Supports: Theorem "Composition bound" and Theorem "The scanner". Time: 0.5 s.
+- `audit_check.py`. Products in stages against the Robinson unification of all the links, on 12,000 random words of 5,919 balanced flows (5,905 solvable as paths, 482 as cycles). Control: a word closed with the two sides of its product renamed apart. Supports: Lemma "Products in stages" and Theorem "The symbolic automaton", parts (2) and (3). Time: 0.9 s.
 
 ## What the checks can and cannot see
 

@@ -5,7 +5,9 @@ import TranscendentalSyntax.Width.SplitScanner.Scalar
 
 Every accepted interaction is open. Thus all ground results are
 public pairs, up to permutation, not just those selected by the
-pair observation. This closes the scalar caveat of CR2.D.
+pair observation. So the composite of Proposition 3.5 (Paper IV at
+e2082f50, RES-015) has no clause `[ ]`, as Proposition 4.6 (RES-024)
+uses.
 -/
 namespace TranscendentalSyntax
 namespace ResourceScanner

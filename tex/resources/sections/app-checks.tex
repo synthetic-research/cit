@@ -13,7 +13,7 @@ this series: $52$ of them with what each states in the terms of this
 paper and where its scope differs from the statement of the paper, and
 the $37$ others with their places; it also describes each computed
 check, with its counts and the time of one run. The folder
-\texttt{checks} holds the $33$ scripts of the checks and their recorded
+\texttt{checks} holds the $35$ scripts of the checks and their recorded
 outputs, and its file \texttt{README.md} gives the commands.
 
 The scripts use Python~3 and its standard library only, and read and
@@ -22,10 +22,11 @@ that does not use it, such as the unification of the cyclic words or of
 the matchings that the construction concerns, and stops with an error
 when the two disagree. Some comparisons are made with one ingredient of a
 construction removed, and must then fail. Run with Python~3.14.0, all
-$33$ scripts end with status~$0$; the four mutated compilers stop with an
-error, and pruning with three variables fails to commute with the steps,
-as they must. The checks are bounded: they see whether two computations
-agree on the cases that they try, and an error or a misreading of a
+$35$ scripts end with status~$0$; the four mutated compilers stop with an
+error, pruning with three variables fails to commute with the steps, and
+closing a word with the two sides of its product renamed apart accepts a
+word that has no solution, as they must. The checks are bounded: they see
+whether two computations agree on the cases that they try, and an error or a misreading of a
 definition that both sides share escapes them. They support some of the
 proofs of this paper and replace none of them. One observation of
 Section~\ref{rel:open}, on the size of residuals at rank~$2$, rests on a
@@ -58,7 +59,8 @@ Lean & Computed & By hand\\
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:flows}, \nameref{sec:flows}}}\\*[2pt]
   Balanced flows of rank at most $1$, and at most $2$, are closed
   under paths and execution; depths along paths ($4$).
-  & None.
+  & Products in stages against the unification of all the links of a
+  word, with a negative control for closing ($1$ script).
   & The identities and the compact structure of
   Theorem~\ref{thm:caps}; paths and cycles
   (Proposition~\ref{prop:paths-cycles}); balance at every rank.\\[4pt]
@@ -67,7 +69,8 @@ Lean & Computed & By hand\\
   residual of the scanner; the size of residuals and of pruned terms;
   pruning commutes with steps ($9$).
   & Pruning and the size bound $(1 + 2m)(h + 1)^2 + m$, with a negative
-  control at three variables ($2$ scripts).
+  control at three variables ($2$ scripts); the composition bound on
+  small patterns, and the scanner for $D \le 6$ ($1$ more script).
   & The size of the scanner in bits; the count $(1 + m)h(h + 1)/2 + m$ of
   Lemma~\ref{lem:pruning}(3).\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:focus}, \nameref{sec:focus}}}\\*[2pt]
@@ -82,7 +85,9 @@ Lean & Computed & By hand\\
   Cyclic words and their local equations; a finite set of ground
   terms; closed paths; the bridge; finiteness through the spectral radius
   ($10$).
-  & None.
+  & Parts (2) and (3) of Theorem~\ref{thm:automaton} on random words,
+  against the unification of their paths and cycles (the script of
+  Section~\ref{sec:flows}).
   & The symbolic automaton; the rationality of the zeta function; the
   comparison with $1$.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:deciding}, \nameref{sec:deciding}}}\\*[2pt]

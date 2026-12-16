@@ -123,8 +123,11 @@ theorem principal_height (p : Path Symbol) (hs : p.freshScopes)
     rw [hl] at h
     exact Nat.le_trans (height_le_subst θ _) h
 
-/-- CR1.C: the explicit size of both principal endpoints is polynomial
-in the maximal source size and height, independent of word length. -/
+/-- **Theorem 3.8** (Paper IV at e2082f50, RES-018), *Polynomial residuals*,
+with the weaker bound `(1 + 2m)(h + 1)^2 + m` (Paper IV's
+`(1 + m)h(h + 1)/2 + m` is proved by hand): the explicit size of both
+principal endpoints is polynomial in the largest size and height of the
+rules, independent of word length. -/
 theorem principal_size (p : Path Symbol) (hs : p.freshScopes)
     (M H : Nat)
     (hp : p.allRules (fun a b => capTwoRule M a b ∧ balancedRule H a b))

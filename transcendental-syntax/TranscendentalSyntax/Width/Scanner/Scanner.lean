@@ -2,11 +2,14 @@ import TranscendentalSyntax.Width.BinaryClauses.Interaction
 import TranscendentalSyntax.Width.Chains.PathClosure
 
 /-!
-# The compensated scanner of CR1.D
+# The scanner
 
-The local scanner rules are actual two-literal flows. The depth
-compensation is independent of the phase tags and ballast. The
-ballast here uses the original CR1 odd-size formula.
+Paper IV (Resources) at e2082f50, Section 3.3: the scanner `σ_D` of
+Theorem 3.3 (RES-013). The local scanner rules are actual two-literal
+flows. The depth compensation is independent of the phase tags and
+ballast. The ballast is Paper IV's
+`bl_i = pad^((D - i)(3D + 3i - 1)/2)(pad)`, with
+`1 + 3D^2 - D - 3i^2 + i` nodes.
 -/
 namespace TranscendentalSyntax
 namespace ResourceScanner

@@ -18,11 +18,11 @@ open scoped BigOperators ENNReal NNReal
 universe v w
 variable {Symbol : Type v} {M : Type w}
 
-/-! ## CR3.P: concrete scanner-template residual rank gap
+/-! ## Ranks of `w E_broad + w' E_fine` (Theorem 4.25, RES-043)
 
 This is a statement about the two public patterns as a finite
-weighted presentation, not yet a statement about their coefficients
-after actual weighted hiding of the scanner source.
+weighted presentation. The coefficients that weighted execution of the
+scanner gives them are computed below.
 -/
 section ScannerResidual
 open ResourceScanner ResourceOverlay ResourceClosure
@@ -121,7 +121,7 @@ theorem scanner_residual_focus_ranks (D : Nat) (w : Bool → ℝ≥0∞)
 end ScannerResidual
 
 
-/-! ## CR3.Q: automorphism weight of actual scanner paths -/
+/-! ## Accepted interactions of the split scanner: one automorphism each, all isomorphic (Proposition 3.5, RES-015) -/
 
 section ScannerAutomorphisms
 open ResourceInteraction ResourceScanner
@@ -398,7 +398,7 @@ theorem split_scanner_enriched_subsingleton (D : Nat)
     ((EnrichedExecution.mk_eq_mk X A).mpr hi |>.trans (EnrichedExecution.mk_rep X A c'))
 
 
-/-! ## CR3.T: discharge the maximal-completion partner condition -/
+/-! ## Exactly one class under completeness, and its weight (Proposition 3.5, RES-015) -/
 
 open ResourceScanner.Split in
 private theorem split_partner_var (s : ResourceScanner.Sym) (t : ResourceScanner.T)
@@ -582,7 +582,7 @@ theorem split_scanner_hiddenWeight_product (D : Nat)
   exact split_scanner_groupoidWeight D δ ha w
 
 
-/-! ## CR3.V: principal ordinary residual of the unique hidden class -/
+/-! ## The residual of that class is `E_fine` (Proposition 3.5, RES-015) -/
 
 open ResourceScanner.Split in
 /-- The public symbolic witness and principal factorization identify
@@ -666,7 +666,10 @@ theorem split_scanner_enriched_principal_values (D : Nat)
 end ScannerAutomorphisms
 
 
-/-! ## CR3.W: scalar-only erasure of enriched labels and obligations
+/-! ## Labels and obligations do not change the coefficient of `[ ]`
+
+Library infrastructure, used for Theorem 4.25 (RES-043). It is not
+Lemma 4.1, *Erasure*, of Paper IV, which erases plain terms.
 
 This deliberately does not assert equivalence of nonempty labelled
 residuals. An empty residual forces every occurrence to be linked,
@@ -772,7 +775,7 @@ theorem scalar_weightedExecution_erase (w : H → ℝ≥0∞) :
 end ScalarErasure
 
 
-/-! ## CR3.X: two indexed public residuals of actual weighted hiding -/
+/-! ## Weighted execution of the scanner gives `w E_broad + w' E_fine` (Theorem 4.25, RES-043; Proposition 3.5, RES-015) -/
 
 section ScannerPublic
 open ResourceInteraction ResourceScanner ResourceScanner.Split
@@ -958,7 +961,9 @@ theorem scanner_source_scalar_exact {L : Type} (D : Nat)
 end ScannerPublic
 
 
-/-! ## CR3.Y: weighted transport along clause variants
+/-! ## Weighted execution along variants of clauses
+
+Used for Theorem 4.25 (RES-043).
 
 Use the core's certified clause-renaming correspondence, which
 moves literal positions and variables together. The additional

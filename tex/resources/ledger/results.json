@@ -25,7 +25,7 @@
     {
      "name": "Contraction.QuantitativeZeta.contextualScalar_reverse_probe",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/Focus.lean",
-     "line": 67
+     "line": 69
     }
    ],
    "proofs": [],
@@ -161,17 +161,17 @@
     {
      "name": "ResourceOverlay.overlay_exists",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Overlay.lean",
-     "line": 240
+     "line": 243
     },
     {
      "name": "ResourceOverlay.Overlay.realize",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Overlay.lean",
-     "line": 230
+     "line": 233
     },
     {
      "name": "ResourceOverlay.Overlay.agrees",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Overlay.lean",
-     "line": 264
+     "line": 267
     },
     {
      "name": "ResourceClosure.principal_middle_linear",
@@ -210,7 +210,7 @@
    "section": "2.3",
    "section_title": "Composing flows",
    "status_class": "by hand",
-   "status": "by hand, proof in the paper, from [I] Staged unification and Variables outside the equations",
+   "status": "by hand, proof in the paper, from [I] Staged unification and Variables outside the equations checked by computation: checks/composition/audit_check.py (Appendix app:checks)",
    "lean": [],
    "proofs": [
     {
@@ -240,8 +240,8 @@
    "title": "Balanced products",
    "label": "flows:balanced",
    "file": "sections/s2-flows.tex",
-   "line": 334,
-   "end_line": 343,
+   "line": 335,
+   "end_line": 344,
    "section": "2.3",
    "section_title": "Composing flows",
    "status_class": "partly Lean",
@@ -265,7 +265,7 @@
     {
      "name": "ResourceClosure.principal_path_cap",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/PathClosure.lean",
-     "line": 139
+     "line": 140
     }
    ],
    "proofs": [
@@ -301,8 +301,8 @@
    "title": "Paths and cycles",
    "label": "prop:paths-cycles",
    "file": "sections/s2-flows.tex",
-   "line": 394,
-   "end_line": 414,
+   "line": 395,
+   "end_line": 415,
    "section": "2.4",
    "section_title": "Paths and cycles",
    "status_class": "partly Lean",
@@ -326,7 +326,7 @@
     {
      "name": "ResourceClosure.principal_path_cap",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/PathClosure.lean",
-     "line": 139
+     "line": 140
     },
     {
      "name": "ResourceClosure.path_profile",
@@ -342,8 +342,8 @@
    "proofs": [
     {
      "file": "sections/s2-flows.tex",
-     "line": 423,
-     "end_line": 457
+     "line": 424,
+     "end_line": 458
     }
    ],
    "cites": [
@@ -372,8 +372,8 @@
    "title": "Replacing instances",
    "label": "flows:replace",
    "file": "sections/s2-flows.tex",
-   "line": 537,
-   "end_line": 572,
+   "line": 538,
+   "end_line": 573,
    "section": "2.4",
    "section_title": "Paths and cycles",
    "status_class": "by hand",
@@ -411,7 +411,7 @@
    "section": "3.1",
    "section_title": "The composition bound",
    "status_class": "partly Lean",
-   "status": "partly Lean: principal_flow_holes, principal_middle_holes and holes_le_bound (the bound, with occurrences of variables counted), sharp_principal and sharp_overlay (sharpness), overlay_count_le, excess_subadditive, principal_path_cap (ranks 1 and 2 along paths), path_profile (balance along paths), cap_three_counterexample (3 and 3 give 4), at main 603d9447; by hand: proof in the paper",
+   "status": "partly Lean: principal_flow_holes, principal_middle_holes and holes_le_bound (the bound, with occurrences of variables counted), sharp_principal and sharp_overlay (sharpness), overlay_count_le, excess_subadditive, principal_path_cap (ranks 1 and 2 along paths), path_profile (balance along paths), cap_three_counterexample (3 and 3 give 4), at main 603d9447; by hand: proof in the paper checked by computation: checks/composition/check.py (Appendix app:checks)",
    "lean": [],
    "proofs": [
     {
@@ -447,8 +447,8 @@
    "title": "Two compact closed subcategories",
    "label": "thm:caps",
    "file": "sections/s3-composition.tex",
-   "line": 100,
-   "end_line": 108,
+   "line": 101,
+   "end_line": 109,
    "section": "3.2",
    "section_title": "Two compact closed subcategories",
    "status_class": "partly Lean",
@@ -491,12 +491,12 @@
    "title": "The scanner",
    "label": "thm:scanner",
    "file": "sections/s3-composition.tex",
-   "line": 209,
-   "end_line": 231,
+   "line": 210,
+   "end_line": 232,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "partly Lean",
-   "status": "partly Lean: cap_three_exponential (the flows, and a class whose residual has 2^D occurrences of variables), public_word_unique and public_length (one public word, its length), template_holes and template_linear, source_conserves_nodes, source_size (a size bound 3D^2 + 20D + 20), at main 603d9447; by hand: proof in the paper, including the absence of hidden cycles, the bound 3D^2 + 7D + 9 and the bit count",
+   "status": "partly Lean: cap_three_exponential (the flows, and a class whose residual has 2^D occurrences of variables), public_word_unique and public_length (one public word, its length), template_holes and template_linear, source_conserves_nodes, source_size (a size bound 3D^2 + 20D + 20), at main 603d9447; by hand: proof in the paper, including the absence of hidden cycles, the bound 3D^2 + 7D + 9 and the bit count checked by computation: checks/composition/check.py (Appendix app:checks)",
    "lean": [],
    "proofs": [
     {
@@ -530,8 +530,8 @@
    "title": "The ballast",
    "label": "comp:ballast",
    "file": "sections/s3-composition.tex",
-   "line": 282,
-   "end_line": 300,
+   "line": 284,
+   "end_line": 302,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "none",
@@ -558,8 +558,8 @@
    "title": "The scanner as a composite",
    "label": "comp:split",
    "file": "sections/s3-composition.tex",
-   "line": 314,
-   "end_line": 325,
+   "line": 316,
+   "end_line": 327,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "partly Lean",
@@ -568,8 +568,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 333,
-     "end_line": 352
+     "line": 335,
+     "end_line": 354
     }
    ],
    "cites": [
@@ -593,8 +593,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-composition.tex",
-   "line": 391,
-   "end_line": 414,
+   "line": 393,
+   "end_line": 416,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -626,8 +626,8 @@
    "title": "Maps that commute with the steps",
    "label": "comp:transfer",
    "file": "sections/s3-composition.tex",
-   "line": 455,
-   "end_line": 467,
+   "line": 457,
+   "end_line": 469,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -636,8 +636,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 470,
-     "end_line": 483
+     "line": 472,
+     "end_line": 485
     }
    ],
    "cites": [],
@@ -658,8 +658,8 @@
    "title": "Polynomial residuals",
    "label": "thm:polynomial-residuals",
    "file": "sections/s3-composition.tex",
-   "line": 489,
-   "end_line": 498,
+   "line": 491,
+   "end_line": 500,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -668,8 +668,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 504,
-     "end_line": 518
+     "line": 506,
+     "end_line": 520
     }
    ],
    "cites": [
@@ -1633,7 +1633,7 @@
    "section": "5.2",
    "section_title": "The symbolic automaton",
    "status_class": "by hand",
-   "status": "by hand, proof in the paper",
+   "status": "by hand, proof in the paper checked by computation: checks/composition/audit_check.py (Appendix app:checks)",
    "lean": [],
    "proofs": [],
    "cites": [],
@@ -1652,8 +1652,8 @@
    "title": "A finite set of ground terms",
    "label": "lem:truncation",
    "file": "sections/s5-automaton.tex",
-   "line": 219,
-   "end_line": 232,
+   "line": 220,
+   "end_line": 233,
    "section": "5.3",
    "section_title": "A finite set of ground terms",
    "status_class": "partly Lean",
@@ -1714,8 +1714,8 @@
    "title": "The bridge",
    "label": "thm:bridge",
    "file": "sections/s5-automaton.tex",
-   "line": 281,
-   "end_line": 292,
+   "line": 282,
+   "end_line": 293,
    "section": "5.3",
    "section_title": "A finite set of ground terms",
    "status_class": "partly Lean",
@@ -1755,8 +1755,8 @@
    "proofs": [
     {
      "file": "sections/s5-automaton.tex",
-     "line": 305,
-     "end_line": 315
+     "line": 306,
+     "end_line": 316
     }
    ],
    "cites": [
@@ -1780,8 +1780,8 @@
    "title": "Finiteness",
    "label": "thm:spectral",
    "file": "sections/s5-automaton.tex",
-   "line": 368,
-   "end_line": 377,
+   "line": 369,
+   "end_line": 378,
    "section": "5.4",
    "section_title": "When the scalar is finite",
    "status_class": "partly Lean",
@@ -1801,8 +1801,8 @@
    "proofs": [
     {
      "file": "sections/s5-automaton.tex",
-     "line": 386,
-     "end_line": 399
+     "line": 387,
+     "end_line": 400
     }
    ],
    "cites": [
@@ -1825,8 +1825,8 @@
    "title": null,
    "label": "auto:prop:ground",
    "file": "sections/s5-automaton.tex",
-   "line": 419,
-   "end_line": 425,
+   "line": 420,
+   "end_line": 426,
    "section": "5.4",
    "section_title": "When the scalar is finite",
    "status_class": "cited",
@@ -1851,8 +1851,8 @@
    "title": null,
    "label": "auto:lem:powers",
    "file": "sections/s5-automaton.tex",
-   "line": 496,
-   "end_line": 500,
+   "line": 497,
+   "end_line": 501,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -1875,8 +1875,8 @@
    "title": "Rational values",
    "label": "thm:rational",
    "file": "sections/s5-automaton.tex",
-   "line": 519,
-   "end_line": 558,
+   "line": 520,
+   "end_line": 559,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -1903,8 +1903,8 @@
    "title": "Comparing with one",
    "label": "thm:compare-one",
    "file": "sections/s5-automaton.tex",
-   "line": 585,
-   "end_line": 602,
+   "line": 586,
+   "end_line": 603,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -1929,8 +1929,8 @@
    "title": "One stack",
    "label": "auto:prop:one-stack",
    "file": "sections/s5-automaton.tex",
-   "line": 644,
-   "end_line": 657,
+   "line": 645,
+   "end_line": 658,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -1953,8 +1953,8 @@
    "title": null,
    "label": "auto:lem:reset",
    "file": "sections/s5-automaton.tex",
-   "line": 676,
-   "end_line": 686,
+   "line": 677,
+   "end_line": 687,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -1983,8 +1983,8 @@
    "title": "Outside the fragment",
    "label": "auto:thm:outside",
    "file": "sections/s5-automaton.tex",
-   "line": 708,
-   "end_line": 743,
+   "line": 709,
+   "end_line": 744,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -2204,12 +2204,12 @@
     {
      "name": "ProtectedFork.prune_no_incomparable",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean",
-     "line": 68
+     "line": 69
     },
     {
      "name": "ProtectedFork.nodes_le_polynomial",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean",
-     "line": 225
+     "line": 228
     }
    ],
    "proofs": [
@@ -2481,12 +2481,12 @@
     {
      "name": "ProtectedFork.prune_no_incomparable",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean",
-     "line": 68
+     "line": 69
     },
     {
      "name": "ProtectedFork.nodes_le_polynomial",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean",
-     "line": 225
+     "line": 228
     }
    ],
    "proofs": [

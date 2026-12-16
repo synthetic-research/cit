@@ -28,7 +28,6 @@ transcendental-syntax/           the core package: the library TranscendentalSyn
 transcendental-syntax-mathlib/   the second package: the library TranscendentalSyntaxMathlib, on Mathlib and the core
 tex/                             the four papers of the series, their ledgers and their checks
 docs/                            the theory map, the vocabulary, the results map and the readings of the sources
-research/                        research records
 ```
 
 The core library is `transcendental-syntax/TranscendentalSyntax.lean` and the folders below, inside `transcendental-syntax/` ([`docs/reconstruction.md`, §7](docs/reconstruction.md#7-the-final-layout)):

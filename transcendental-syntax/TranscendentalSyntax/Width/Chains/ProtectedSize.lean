@@ -4,8 +4,9 @@ import TranscendentalSyntax.Width.Chains.ProtectedPruning
 # Polynomial size of trees without incomparable forks
 
 The count of large nodes is linear in height for fork-free trees, and
-quadratic when all forks lie on a chain. This is the geometric part
-of CR1.C, stated on the existing term syntax.
+quadratic when all forks lie on a chain. This is Lemma 3.6(2) and (3)
+of Paper IV (Resources) at e2082f50 (RES-016), with the weaker bound
+`(1 + 2m)(h + 1)^2 + m`, on the existing term syntax.
 -/
 
 namespace TranscendentalSyntax
@@ -221,7 +222,9 @@ theorem largeCount_square (M H : Nat) (t : Term Symbol)
           have h₂ := largeCount_chain M b hc
           omega
 
-/-- CR1's geometric polynomial bound on explicit nodes. -/
+/-- **Lemma 3.6(3)** (RES-016), with the weaker bound
+`(1 + 2m)(h + 1)^2 + m`: the size of a term of height at most `h` whose
+forks lie on one chain. -/
 theorem nodes_le_polynomial (M H : Nat) (t : Term Symbol)
     (hh : height t ≤ H) (hf : NoIncomparable M t) :
     nodes t ≤ (1 + 2 * M) * ((H + 1) * (H + 1)) + M := by
@@ -263,7 +266,8 @@ theorem prune_ground_fixed (M : Nat) (c d : Symbol) (e : Bool) (t : Term Symbol)
       simp only [Term.pair.injEq] at h ⊢
       exact ⟨ih₁ _ h.1, ih₂ _ h.2⟩
 
-/-- The endpoint part of CR1.C: once principal factorization provides
+/-- The endpoint step of the proof of **Theorem 3.8** (RES-018): once
+principal factorization (Lemma 3.7, RES-017) provides
 a substitution witnessing the pruned endpoint, the polynomial bound
 follows without reasoning about individual tree addresses. -/
 theorem endpoint_bound (M H : Nat) (c d : Symbol) (t : Term Symbol)
