@@ -53,7 +53,6 @@ import Contraction.Translation.CounterLogDet
 import Contraction.Translation.CounterContexts
 import Contraction.Translation.CounterGluing
 import Contraction.Translation.CounterFullAbstraction
-import Contraction.Translation.CounterFiniteBoundary
 import Contraction.Matrix.HarmonicTrace
 import Contraction.Translation.Occurrences
 import Contraction.Translation.Interactions
