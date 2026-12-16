@@ -44,6 +44,7 @@ TranscendentalSyntaxMathlib/
       Weighted/               weighted execution
       Symmetric/              symmetric execution
     AtOne/                    series at 1
+      Prog/                   the series at 1 as a model of the rules of execution, and their Prog
     Observation/              observation by zeta functions
     Cycles/                   cyclic words over the list model
       ReverseProbes/          the reverse-probe series, by cyclic words and their rotation orbits
@@ -59,7 +60,9 @@ there. So the folders outside `Lists/` do not depend on the list model: of the c
 lists `Connections/`, for modules that relate two of the theories above and import exactly those
 two; it has no module yet. Inside `Lists/`, `Families/` reaches `Execution/Weighted/` (an edge the
 owner decided on 2026-12-16), so that the theory of families can be stated on the core's
-interactions and their isomorphisms on the instances.
+interactions and their isomorphisms on the instances. `AtOne/Prog/` reaches `AtOne/` and
+`ExecutionRules/`: it makes the series at 1 an instance of the rules of execution, the connection
+I2 of `docs/placement-plan.md`, so that `ExecutionRules/` builds their Prog.
 
 ## What is formalised
 
