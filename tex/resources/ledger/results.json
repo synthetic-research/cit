@@ -1587,7 +1587,7 @@
     {
      "file": "sections/app-proofs-focus.tex",
      "line": 727,
-     "end_line": 767
+     "end_line": 766
     }
    ],
    "cites": [
@@ -1622,8 +1622,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 769,
-     "end_line": 804
+     "line": 768,
+     "end_line": 803
     }
    ],
    "cites": [
@@ -1655,8 +1655,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 806,
-     "end_line": 832
+     "line": 805,
+     "end_line": 831
     }
    ],
    "cites": [],
@@ -1685,8 +1685,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 834,
-     "end_line": 877
+     "line": 833,
+     "end_line": 876
     }
    ],
    "cites": [
@@ -1720,8 +1720,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 879,
-     "end_line": 1046
+     "line": 878,
+     "end_line": 1045
     }
    ],
    "cites": [
@@ -1757,8 +1757,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1048,
-     "end_line": 1169
+     "line": 1047,
+     "end_line": 1168
     }
    ],
    "cites": [
@@ -1771,7 +1771,7 @@
     "focus:few-slots"
    ],
    "fingerprint": "93c2963e581f2a2f",
-   "proof_fingerprint": "b2f04210a2966707",
+   "proof_fingerprint": "e5c761de1fd5ad64",
    "statement": "For $a, b \\in [0, \\infty)$ with $a + b > 0$ and $g, e \\in (0, \\infty)$\nlet\n\\begin{leftdisplay}\nu := a\\, ((y, \\sy c), (y, \\sy c)) + b\\, ((y, \\sy d), (y, \\sy d)), \\qquad\n  v := g\\, (y, y) + e\\, ((y, y'), y'),\n\\end{leftdisplay}\nso that $a = b = g = e = 1$ gives the points of\nProposition~\\ref{focus:tape}.\n\\begin{enumerate}\n\\item Condition (4) of Theorem~\\ref{focus:flow-chain} holds exactly when\n  $\\max(a, b) \\le g$ and $a + b \\le g + e$.\n\n\\item Conditions (1), (2) and (3) of Theorem~\\ref{focus:flow-chain}, $u\n  \\sqsubseteq_{\\mathbb{Q}} v$, and the domination of $u$ by $v$ with some\n  constant are each equivalent to $a + b \\le g$; and then $\\#_u(S) \\le\n  \\#_v(S)$ for every skeleton $S$ of every test of $R$ without plain\n  terms.\n\n\\item Let $k \\ge 1$ and $\\lambda, \\mu \\in (0, \\infty)$, and let $x :=\n  \\lambda X^+ + \\mu B_k$, $t := \\lambda^k \\mu$ and $\\beta_k :=\n  k^k/(k + 1)^{k+1}$. Then\n  \\begin{leftdisplay}\n  \\Phi_x(v) = \\sum_{N \\ge 1} \\binom{(k + 1)N}{N} \\frac{(t\n    g^{k+1})^N}{(k + 1)N},\n  \\end{leftdisplay}\n  which is at most $-\\log(1 - t g^{k+1}/\\beta_k)/(k + 1)$ for $t g^{k+1}\n  < \\beta_k$, and $\\Phi_x(u) = \\infty$ for $t a (a + b)^k \\ge 1$.\n\n\\item Let $a \\ge b$ and $a + b > g$. Then $(a + b)^k a \\beta_k >\n  g^{k+1}$ for all large $k$, and then every test $X^+ + \\mu B_k$ with\n  $1/((a + b)^k a) \\le \\mu < \\beta_k/g^{k+1}$, rational ones among them,\n  shows that $u \\not\\sqsubseteq v$. For $b > a$ the same holds with $\\sy d$\n  in the place of $\\sy c$ in $B_k$, and $a$ and $b$ exchanged.\n\n\\end{enumerate}",
    "checks": []
   },
@@ -1831,8 +1831,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1171,
-     "end_line": 1236
+     "line": 1170,
+     "end_line": 1235
     }
    ],
    "cites": [
@@ -1856,7 +1856,7 @@
    "label": "focus:separation",
    "file": "sections/s4-focus.tex",
    "line": 1968,
-   "end_line": 1989,
+   "end_line": 1990,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -1865,8 +1865,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1291,
-     "end_line": 1339
+     "line": 1289,
+     "end_line": 1337
     }
    ],
    "cites": [
@@ -1878,9 +1878,9 @@
     "focus:deciding",
     "focus:linear-positives"
    ],
-   "fingerprint": "aefe8997c4521495",
+   "fingerprint": "fb032db1ff7f45b3",
    "proof_fingerprint": "32641ab55e0a7c4d",
-   "statement": "Let $k \\ge 1$, with the infinite set of symbols of \\compIII.\n\\begin{enumerate}\n\\item The term separation problem for $t_1, \\dots, t_k$ and $r_1, \\dots,\n  r_l$ has a solution exactly when the rectangle separation problem for\n  the flows $(t_i, y)$ and $(r_j, y)$ has one, with a variable $y$ that\n  occurs in no $t_i$ and no $r_j$.\n\n\\item If $k = 1$, the rectangle separation problem has a solution exactly\n  when $F_1$ is an instance of no $G_j$, and the term separation problem\n  exactly when $t_1$ is an instance of no $r_j$.\n\n\\item If every flow $G_j$ is linear, and the rectangle separation problem\n  has a solution, then it has one whose terms have heights at most $D +\n  1$, where $D$ is the largest height of an argument of a $G_j$, and whose\n  symbols are those of the flows $F_i$ and $G_j$ and one more.\n\n\\end{enumerate}\nSo the rectangle separation problem is decidable when $k = 1$ or when every\n$G_j$ is linear, and the term separation problem when $k = 1$ or when every\n$r_j$ is linear.",
+   "statement": "Let $k \\ge 1$, with the infinite set of symbols of \\compIII.\n\\begin{enumerate}\n\\item The term separation problem for $t_1, \\dots, t_k$ and $r_1, \\dots,\n  r_l$ has a solution exactly when the rectangle separation problem for\n  the flows $(t_i, y)$ and $(r_j, y)$ has one, with a variable $y$ that\n  occurs in no $t_i$ and no $r_j$.\n\n\\item If $k = 1$, the rectangle separation problem has a solution exactly\n  when $F_1$ is an instance of no $G_j$, and the term separation problem\n  exactly when $t_1$ is an instance of no $r_j$.\n\n\\item If every flow $G_j$ is linear, and the rectangle separation problem\n  has a solution, then it has one whose terms have heights at most $D +\n  1$, where $D$ is the largest height of an argument of a $G_j$, or $0$ if\n  there is none, and whose symbols are those of the flows $F_i$ and $G_j$\n  and one more.\n\n\\end{enumerate}\nSo the rectangle separation problem is decidable when $k = 1$ or when every\n$G_j$ is linear, and the term separation problem when $k = 1$ or when every\n$r_j$ is linear.",
    "checks": []
   },
   {
@@ -1891,8 +1891,8 @@
    "title": "Deciding the flow order",
    "label": "focus:deciding",
    "file": "sections/s4-focus.tex",
-   "line": 1992,
-   "end_line": 2031,
+   "line": 1993,
+   "end_line": 2032,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -1901,8 +1901,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1341,
-     "end_line": 1396
+     "line": 1339,
+     "end_line": 1394
     }
    ],
    "cites": [
@@ -1926,8 +1926,8 @@
    "title": "Linear terms to meet",
    "label": "focus:linear-positives",
    "file": "sections/s4-focus.tex",
-   "line": 2064,
-   "end_line": 2108,
+   "line": 2065,
+   "end_line": 2109,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -1936,8 +1936,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1398,
-     "end_line": 1491
+     "line": 1396,
+     "end_line": 1489
     }
    ],
    "cites": [
@@ -1959,8 +1959,8 @@
    "title": "Avoiding together",
    "label": "focus:avoid-together",
    "file": "sections/s4-focus.tex",
-   "line": 2117,
-   "end_line": 2127,
+   "line": 2118,
+   "end_line": 2128,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -1969,8 +1969,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1493,
-     "end_line": 1514
+     "line": 1491,
+     "end_line": 1512
     }
    ],
    "cites": [
@@ -1991,8 +1991,8 @@
    "title": "Rank at a focus",
    "label": "def:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 2146,
-   "end_line": 2155,
+   "line": 2147,
+   "end_line": 2156,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "none",
@@ -2015,8 +2015,8 @@
    "title": "Rank at a focus",
    "label": "thm:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 2162,
-   "end_line": 2184,
+   "line": 2163,
+   "end_line": 2185,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2025,8 +2025,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2193,
-     "end_line": 2206
+     "line": 2194,
+     "end_line": 2207
     }
    ],
    "cites": [
@@ -2052,8 +2052,8 @@
    "title": "Hidden rank two",
    "label": "focus:rank-two",
    "file": "sections/s4-focus.tex",
-   "line": 2210,
-   "end_line": 2218,
+   "line": 2211,
+   "end_line": 2219,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2062,8 +2062,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2224,
-     "end_line": 2237
+     "line": 2225,
+     "end_line": 2238
     }
    ],
    "cites": [
@@ -2086,8 +2086,8 @@
    "title": "The scanner at the five foci",
    "label": "thm:scanner-closures",
    "file": "sections/s4-focus.tex",
-   "line": 2250,
-   "end_line": 2272,
+   "line": 2251,
+   "end_line": 2273,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2096,8 +2096,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2282,
-     "end_line": 2293
+     "line": 2283,
+     "end_line": 2294
     }
    ],
    "cites": [
@@ -4531,8 +4531,8 @@
    "title": "Meeting a linear term",
    "label": "focus:linear-meet",
    "file": "sections/app-proofs-focus.tex",
-   "line": 1242,
-   "end_line": 1247,
+   "line": 1241,
+   "end_line": 1246,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -4541,8 +4541,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1250,
-     "end_line": 1289
+     "line": 1249,
+     "end_line": 1287
     }
    ],
    "cites": [],

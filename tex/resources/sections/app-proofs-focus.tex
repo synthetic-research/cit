@@ -743,8 +743,7 @@ every flow $F$ of $N(u)$ is an instance of a flow $G$ of $N(v)$, and
 $N(u)(F)$ is finite, as the weights of $N(v)$ are. If $N(v)$ has no flow,
 neither has $N(u)$, and all the counts are $0$. Otherwise, a common
 instance of $F$ and a pattern is one of $G$ and the pattern, so a pattern
-$Q$ with
-$\gw{u}(Q) > 0$ has $\gw{v}(Q) \ge w$, the least weight of a flow of
+$Q$ with $\gw{u}(Q) > 0$ has $\gw{v}(Q) \ge w$, the least weight of a flow of
 $N(v)$, while $\gw{u}(Q) \le W_u$, the total weight of $N(u)$. Hence $\rho
 \le W_u/w < \infty$, and $\gw{u}(Q) \le \rho\, \gw{v}(Q)$ for every
 pattern $Q$.
@@ -1064,8 +1063,8 @@ with every flow, and asks $a + b \le g + e$.
 (2) Let $a + b \le g$. Sending $A_{\sy c}$ and $A_{\sy d}$ to $(y, y)$ with
 their weights is a transport plan, which gives (1). A filling by $u$ with
 solvable equations remains solvable when every slot holds $(y, y)$
-instead, as in the proof of Lemma~\ref{focus:one-slot}, and the $2^n$
-fillings by $u$ of a skeleton $S$ with $n$ slots weigh $(a + b)^n$ in all;
+instead, as in the proof of Lemma~\ref{focus:one-slot}, and the fillings
+by $u$ of a skeleton $S$ with $n$ slots weigh $(a + b)^n$ in all;
 so $\#_u(S) \le (a + b)^n \le g^n \le \#_v(S)$ if some of them is
 solvable, and $\#_u(S) = 0$ otherwise. By the count, this gives (2) and the
 domination with the constant $1$, and then (3) and $u
@@ -1269,8 +1268,7 @@ of the first and of the second components of the members that are pairs,
 each of these members with the union of the substitutions for its two
 components, which act on disjoint variables as the members are linear. In
 each case, a member that is a variable is sent to $U$. Let $U_y$ be this
-term, and $U_y := y$ if the
-family is empty. Let $\sigma$ send each variable $y$ of $\tau$ to $U_y$,
+term, and $U_y := y$ if the family is empty. Let $\sigma$ send each variable $y$ of $\tau$ to $U_y$,
 and $\sigma'$ send each variable $\xi$ of $s$, at its address $b$ in $s$,
 to $\xi[\rho_\pi]$ if an address $\pi$ of a variable of $\tau$ is a prefix
 of $b$, which is then unique. Otherwise $b$ is an address of $\tau$, as

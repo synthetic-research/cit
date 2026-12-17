@@ -66,13 +66,13 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-165](#res-165) | Corollary 4.32 | Few slots | by hand |  | [sections/s4-focus.tex:1824](../sections/s4-focus.tex#L1824) |
 | [RES-166](#res-166) | Proposition 4.33 | One clause | by hand |  | [sections/s4-focus.tex:1919](../sections/s4-focus.tex#L1919) |
 | [RES-167](#res-167) | Proposition 4.34 | Separation problems | by hand |  | [sections/s4-focus.tex:1968](../sections/s4-focus.tex#L1968) |
-| [RES-168](#res-168) | Theorem 4.35 | Deciding the flow order | by hand |  | [sections/s4-focus.tex:1992](../sections/s4-focus.tex#L1992) |
-| [RES-172](#res-172) | Theorem 4.36 | Linear terms to meet | by hand |  | [sections/s4-focus.tex:2064](../sections/s4-focus.tex#L2064) |
-| [RES-173](#res-173) | Proposition 4.37 | Avoiding together | by hand |  | [sections/s4-focus.tex:2117](../sections/s4-focus.tex#L2117) |
-| [RES-040](#res-040) | Definition 4.38 | Rank at a focus |  |  | [sections/s4-focus.tex:2146](../sections/s4-focus.tex#L2146) |
-| [RES-041](#res-041) | Theorem 4.39 | Rank at a focus | partly Lean |  | [sections/s4-focus.tex:2162](../sections/s4-focus.tex#L2162) |
-| [RES-042](#res-042) | Corollary 4.40 | Hidden rank two | partly Lean |  | [sections/s4-focus.tex:2210](../sections/s4-focus.tex#L2210) |
-| [RES-043](#res-043) | Theorem 4.41 | The scanner at the five foci | partly Lean |  | [sections/s4-focus.tex:2250](../sections/s4-focus.tex#L2250) |
+| [RES-168](#res-168) | Theorem 4.35 | Deciding the flow order | by hand |  | [sections/s4-focus.tex:1993](../sections/s4-focus.tex#L1993) |
+| [RES-172](#res-172) | Theorem 4.36 | Linear terms to meet | by hand |  | [sections/s4-focus.tex:2065](../sections/s4-focus.tex#L2065) |
+| [RES-173](#res-173) | Proposition 4.37 | Avoiding together | by hand |  | [sections/s4-focus.tex:2118](../sections/s4-focus.tex#L2118) |
+| [RES-040](#res-040) | Definition 4.38 | Rank at a focus |  |  | [sections/s4-focus.tex:2147](../sections/s4-focus.tex#L2147) |
+| [RES-041](#res-041) | Theorem 4.39 | Rank at a focus | partly Lean |  | [sections/s4-focus.tex:2163](../sections/s4-focus.tex#L2163) |
+| [RES-042](#res-042) | Corollary 4.40 | Hidden rank two | partly Lean |  | [sections/s4-focus.tex:2211](../sections/s4-focus.tex#L2211) |
+| [RES-043](#res-043) | Theorem 4.41 | The scanner at the five foci | partly Lean |  | [sections/s4-focus.tex:2251](../sections/s4-focus.tex#L2251) |
 | [RES-044](#res-044) | Definition 5.1 | Rules and words |  |  | [sections/s5-automaton.tex:51](../sections/s5-automaton.tex#L51) |
 | [RES-045](#res-045) | Proposition 5.2 | Cycles and words | partly Lean | 8 | [sections/s5-automaton.tex:95](../sections/s5-automaton.tex#L95) |
 | [RES-046](#res-046) | Theorem 5.3 | The symbolic automaton | by hand |  | [sections/s5-automaton.tex:157](../sections/s5-automaton.tex#L157) |
@@ -136,7 +136,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-127](#res-127) | Lemma A.3 | Trees | by hand |  | [sections/app-proofs-focus.tex:548](../sections/app-proofs-focus.tex#L548) |
 | [RES-128](#res-128) | Lemma A.4 | One slot | by hand |  | [sections/app-proofs-focus.tex:562](../sections/app-proofs-focus.tex#L562) |
 | [RES-129](#res-129) | Lemma A.5 | `What a finite $\Phi_x(v)$ leaves` | by hand |  | [sections/app-proofs-focus.tex:580](../sections/app-proofs-focus.tex#L580) |
-| [RES-169](#res-169) | Lemma A.6 | Meeting a linear term | by hand |  | [sections/app-proofs-focus.tex:1242](../sections/app-proofs-focus.tex#L1242) |
+| [RES-169](#res-169) | Lemma A.6 | Meeting a linear term | by hand |  | [sections/app-proofs-focus.tex:1241](../sections/app-proofs-focus.tex#L1241) |
 | [RES-099](#res-099) | Lemma A.7 |  | by hand |  | [sections/app-proofs-automaton.tex:258](../sections/app-proofs-automaton.tex#L258) |
 | [RES-100](#res-100) | Fact A.8 |  | by hand |  | [sections/app-proofs-deciding.tex:24](../sections/app-proofs-deciding.tex#L24) |
 | [RES-101](#res-101) | Fact A.9 |  | by hand |  | [sections/app-proofs-deciding.tex:41](../sections/app-proofs-deciding.tex#L41) |
@@ -1380,7 +1380,7 @@ $N(u)(U_2) \le w_2$.
 <a id="res-162"></a>
 
 - Label `focus:least-constant`; [sections/s4-focus.tex:1496–1514](../sections/s4-focus.tex#L1496); Section 4.8 (The flow order).
-- Proofs: [sections/app-proofs-focus.tex:727–767](../sections/app-proofs-focus.tex#L727).
+- Proofs: [sections/app-proofs-focus.tex:727–766](../sections/app-proofs-focus.tex#L727).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.21](#res-161), [Proposition 4.19](#res-160), [Lemma A.5](#res-129), [Lemma A.2](#res-126).
 - Fingerprint `38bc8b5098119ea1`, proofs `c36ee892dfc5172d`.
@@ -1410,7 +1410,7 @@ and let $\rho$ be their pattern ratio.
 <a id="res-163"></a>
 
 - Label `focus:scaled`; [sections/s4-focus.tex:1543–1557](../sections/s4-focus.tex#L1543); Section 4.8 (The flow order).
-- Proofs: [sections/app-proofs-focus.tex:769–804](../sections/app-proofs-focus.tex#L769).
+- Proofs: [sections/app-proofs-focus.tex:768–803](../sections/app-proofs-focus.tex#L768).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.5](#res-129), [Lemma A.4](#res-128).
 - Fingerprint `5b2a556c187672de`, proofs `be0a52a43fa6b80f`.
@@ -1436,7 +1436,7 @@ f_v(\lambda)$ for all $\lambda \in (0, \Lambda]$. If $0 < \lambda_v <
 <a id="res-171"></a>
 
 - Label `focus:rational-tests`; [sections/s4-focus.tex:1579–1593](../sections/s4-focus.tex#L1579); Section 4.8 (The flow order).
-- Proofs: [sections/app-proofs-focus.tex:806–832](../sections/app-proofs-focus.tex#L806).
+- Proofs: [sections/app-proofs-focus.tex:805–831](../sections/app-proofs-focus.tex#L805).
 - Status: by hand, proof in the paper
 - Fingerprint `74a8d753815907e8`, proofs `276ba992f5f792dc`.
 
@@ -1461,7 +1461,7 @@ terms with $\Phi_x(v) < \infty$ and $\Phi_x(u) = \infty$. Then
 <a id="res-039"></a>
 
 - Label `focus:flow-special`; [sections/s4-focus.tex:1616–1636](../sections/s4-focus.tex#L1616); Section 4.8 (The flow order).
-- Proofs: [sections/app-proofs-focus.tex:834–877](../sections/app-proofs-focus.tex#L834).
+- Proofs: [sections/app-proofs-focus.tex:833–876](../sections/app-proofs-focus.tex#L833).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.8](#res-026), [Lemma 4.3](#res-021), [Theorem 4.21](#res-161).
 - Fingerprint `4fd19378ff552bcf`, proofs `4b35791759b8a71b`.
@@ -1493,7 +1493,7 @@ symbols of \compIII.
 <a id="res-124"></a>
 
 - Label `focus:tape`; [sections/s4-focus.tex:1665–1689](../sections/s4-focus.tex#L1665); Section 4.8 (The flow order).
-- Proofs: [sections/app-proofs-focus.tex:879–1046](../sections/app-proofs-focus.tex#L879).
+- Proofs: [sections/app-proofs-focus.tex:878–1045](../sections/app-proofs-focus.tex#L878).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Proposition 4.4](#res-022).
 - Cited by: [Theorem 4.20](#res-037), [Theorem 4.31](#res-164), [Proposition 4.33](#res-166).
@@ -1530,11 +1530,11 @@ shows that $u \not\sqsubseteq v$: condition (4) holds, and (3) fails.
 <a id="res-164"></a>
 
 - Label `focus:bulk`; [sections/s4-focus.tex:1756–1792](../sections/s4-focus.tex#L1756); Section 4.8 (The flow order).
-- Proofs: [sections/app-proofs-focus.tex:1048–1169](../sections/app-proofs-focus.tex#L1048).
+- Proofs: [sections/app-proofs-focus.tex:1047–1168](../sections/app-proofs-focus.tex#L1047).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.30](#res-124), [Theorem 4.20](#res-037), [Lemma A.4](#res-128).
 - Cited by: [Corollary 4.32](#res-165).
-- Fingerprint `93c2963e581f2a2f`, proofs `b2f04210a2966707`.
+- Fingerprint `93c2963e581f2a2f`, proofs `e5c761de1fd5ad64`.
 
 ```latex
 For $a, b \in [0, \infty)$ with $a + b > 0$ and $g, e \in (0, \infty)$
@@ -1615,7 +1615,7 @@ weights.
 <a id="res-166"></a>
 
 - Label `focus:one-clause`; [sections/s4-focus.tex:1919–1935](../sections/s4-focus.tex#L1919); Section 4.8 (The flow order).
-- Proofs: [sections/app-proofs-focus.tex:1171–1236](../sections/app-proofs-focus.tex#L1171).
+- Proofs: [sections/app-proofs-focus.tex:1170–1235](../sections/app-proofs-focus.tex#L1170).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Proposition 4.19](#res-160), [Proposition 4.30](#res-124).
 - Fingerprint `1823dcf76aad4b32`, proofs `0d2721c970cb781e`.
@@ -1642,12 +1642,12 @@ shows that $u \not\sqsubseteq v$.
 
 <a id="res-167"></a>
 
-- Label `focus:separation`; [sections/s4-focus.tex:1968–1989](../sections/s4-focus.tex#L1968); Section 4.9 (Deciding the flow order).
-- Proofs: [sections/app-proofs-focus.tex:1291–1339](../sections/app-proofs-focus.tex#L1291).
+- Label `focus:separation`; [sections/s4-focus.tex:1968–1990](../sections/s4-focus.tex#L1968); Section 4.9 (Deciding the flow order).
+- Proofs: [sections/app-proofs-focus.tex:1289–1337](../sections/app-proofs-focus.tex#L1289).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.3](#res-021), [Lemma A.6](#res-169).
 - Cited by: [Theorem 4.35](#res-168), [Theorem 4.36](#res-172).
-- Fingerprint `aefe8997c4521495`, proofs `32641ab55e0a7c4d`.
+- Fingerprint `fb032db1ff7f45b3`, proofs `32641ab55e0a7c4d`.
 
 ```latex
 Let $k \ge 1$, with the infinite set of symbols of \compIII.
@@ -1663,8 +1663,9 @@ Let $k \ge 1$, with the infinite set of symbols of \compIII.
 
 \item If every flow $G_j$ is linear, and the rectangle separation problem
   has a solution, then it has one whose terms have heights at most $D +
-  1$, where $D$ is the largest height of an argument of a $G_j$, and whose
-  symbols are those of the flows $F_i$ and $G_j$ and one more.
+  1$, where $D$ is the largest height of an argument of a $G_j$, or $0$ if
+  there is none, and whose symbols are those of the flows $F_i$ and $G_j$
+  and one more.
 
 \end{enumerate}
 So the rectangle separation problem is decidable when $k = 1$ or when every
@@ -1676,8 +1677,8 @@ $r_j$ is linear.
 
 <a id="res-168"></a>
 
-- Label `focus:deciding`; [sections/s4-focus.tex:1992–2031](../sections/s4-focus.tex#L1992); Section 4.9 (Deciding the flow order).
-- Proofs: [sections/app-proofs-focus.tex:1341–1396](../sections/app-proofs-focus.tex#L1341).
+- Label `focus:deciding`; [sections/s4-focus.tex:1993–2032](../sections/s4-focus.tex#L1993); Section 4.9 (Deciding the flow order).
+- Proofs: [sections/app-proofs-focus.tex:1339–1394](../sections/app-proofs-focus.tex#L1339).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Corollary 4.24](#res-123), [Theorem 4.21](#res-161), [Proposition 4.34](#res-167).
 - Fingerprint `ebbf74722e2a77ec`, proofs `ca394b085139e19c`.
@@ -1727,8 +1728,8 @@ $\infty$.
 
 <a id="res-172"></a>
 
-- Label `focus:linear-positives`; [sections/s4-focus.tex:2064–2108](../sections/s4-focus.tex#L2064); Section 4.9 (Deciding the flow order).
-- Proofs: [sections/app-proofs-focus.tex:1398–1491](../sections/app-proofs-focus.tex#L1398).
+- Label `focus:linear-positives`; [sections/s4-focus.tex:2065–2109](../sections/s4-focus.tex#L2065); Section 4.9 (Deciding the flow order).
+- Proofs: [sections/app-proofs-focus.tex:1396–1489](../sections/app-proofs-focus.tex#L1396).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.6](#res-169), [Proposition 4.34](#res-167).
 - Fingerprint `94ad84bf3bbef542`, proofs `3039ccbd6de331fd`.
@@ -1783,8 +1784,8 @@ Let $t_1, \dots, t_k$ be linear terms of height at most $D$, with $k \ge
 
 <a id="res-173"></a>
 
-- Label `focus:avoid-together`; [sections/s4-focus.tex:2117–2127](../sections/s4-focus.tex#L2117); Section 4.9 (Deciding the flow order).
-- Proofs: [sections/app-proofs-focus.tex:1493–1514](../sections/app-proofs-focus.tex#L1493).
+- Label `focus:avoid-together`; [sections/s4-focus.tex:2118–2128](../sections/s4-focus.tex#L2118); Section 4.9 (Deciding the flow order).
+- Proofs: [sections/app-proofs-focus.tex:1491–1512](../sections/app-proofs-focus.tex#L1491).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.6](#res-169).
 - Fingerprint `cac52f47ae2400a9`, proofs `149d52351a9b8f4d`.
@@ -1805,7 +1806,7 @@ $t_2$ and none with $r_1$ and $r_2$.
 
 <a id="res-040"></a>
 
-- Label `def:rank-focus`; [sections/s4-focus.tex:2146–2155](../sections/s4-focus.tex#L2146); Section 4.10 (Rank at a focus).
+- Label `def:rank-focus`; [sections/s4-focus.tex:2147–2156](../sections/s4-focus.tex#L2147); Section 4.10 (Rank at a focus).
 - Fingerprint `b19238d2834552b6`.
 
 ```latex
@@ -1823,8 +1824,8 @@ Nothing is claimed about presentations of $U$ by other points.
 
 <a id="res-041"></a>
 
-- Label `thm:rank-focus`; [sections/s4-focus.tex:2162–2184](../sections/s4-focus.tex#L2162); Section 4.10 (Rank at a focus).
-- Proofs: [sections/s4-focus.tex:2193–2206](../sections/s4-focus.tex#L2193).
+- Label `thm:rank-focus`; [sections/s4-focus.tex:2163–2185](../sections/s4-focus.tex#L2163); Section 4.10 (Rank at a focus).
+- Proofs: [sections/s4-focus.tex:2194–2207](../sections/s4-focus.tex#L2194).
 - Status: partly Lean: normalRank_minimal, normalRank_attained, focusRank_minimal, focusRank_attained, supportRank_minimal and supportRank_attained (for the largest value, over the flows, of a function invariant under variants, at F_fin, F_GoI and F_1, with an explicit supply of new symbols), at main 603d9447; by hand: the transport to F_[ ] and F_set, the measures of sets of flows in (4), and the proof in the paper
 - Cites: [Theorem 4.12](#res-030), [Proposition 4.5](#res-023).
 - Cited by: [Theorem 4.41](#res-043), [Theorem 6.14](#res-070), [Lemma A.20](#res-112).
@@ -1858,8 +1859,8 @@ and $U := \cl_\foc\eqto{u}$.
 
 <a id="res-042"></a>
 
-- Label `focus:rank-two`; [sections/s4-focus.tex:2210–2218](../sections/s4-focus.tex#L2210); Section 4.10 (Rank at a focus).
-- Proofs: [sections/s4-focus.tex:2224–2237](../sections/s4-focus.tex#L2224).
+- Label `focus:rank-two`; [sections/s4-focus.tex:2211–2219](../sections/s4-focus.tex#L2211); Section 4.10 (Rank at a focus).
+- Proofs: [sections/s4-focus.tex:2225–2238](../sections/s4-focus.tex#L2225).
 - Status: partly Lean: finite_capped_support (a finite list of residuals with the same ground instances as all the residuals, at rank at most 2 with bounds on size and height), at main 603d9447; by hand: proof in the paper
 - Cites: [Proposition 2.8](#res-009), [Theorem 3.1](#res-011), [Theorem 3.8](#res-018).
 - Fingerprint `943ef32e80addf43`, proofs `bac410a8b3740e30`.
@@ -1878,8 +1879,8 @@ foci.
 
 <a id="res-043"></a>
 
-- Label `thm:scanner-closures`; [sections/s4-focus.tex:2250–2272](../sections/s4-focus.tex#L2250); Section 4.10 (Rank at a focus).
-- Proofs: [sections/s4-focus.tex:2282–2293](../sections/s4-focus.tex#L2282).
+- Label `thm:scanner-closures`; [sections/s4-focus.tex:2251–2273](../sections/s4-focus.tex#L2251); Section 4.10 (Rank at a focus).
+- Proofs: [sections/s4-focus.tex:2283–2294](../sections/s4-focus.tex#L2283).
 - Status: partly Lean: scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), split_scanner_weighted_unique and split_scanner_enriched_principal_values (the hidden split scanner is a multiple of E_fine), template_linear and template_holes (E_fine has 2^D distinct variables), at main 603d9447; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables
 - Cites: [Proposition 3.5](#res-015), [Theorem 3.3](#res-013), [Theorem 4.39](#res-041).
 - Fingerprint `98e7f4c011c092ca`, proofs `9b1348b13bb2fa3b`.
@@ -3695,8 +3696,8 @@ set of symbols of \compIII.
 
 <a id="res-169"></a>
 
-- Label `focus:linear-meet`; [sections/app-proofs-focus.tex:1242–1247](../sections/app-proofs-focus.tex#L1242); Section A.3 (Proofs for Section~\ref{sec:focus}).
-- Proofs: [sections/app-proofs-focus.tex:1250–1289](../sections/app-proofs-focus.tex#L1250).
+- Label `focus:linear-meet`; [sections/app-proofs-focus.tex:1241–1246](../sections/app-proofs-focus.tex#L1241); Section A.3 (Proofs for Section~\ref{sec:focus}).
+- Proofs: [sections/app-proofs-focus.tex:1249–1287](../sections/app-proofs-focus.tex#L1249).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition 4.34](#res-167), [Theorem 4.36](#res-172), [Proposition 4.37](#res-173).
 - Fingerprint `413ef5492efb3f56`, proofs `6a9103aadf88b766`.

@@ -1287,7 +1287,7 @@ probe $\frac34\, [\sy a^+(y), \sy b^-(\sy k)]$ has a finite outcome against
 $v$ and an infinite one against $u$. Witness (v) is separated by a test
 with two clauses, which moves along a tape (Proposition~\ref{focus:tape}),
 and it stays separated when the weights of $u$ are lowered to any $\alpha
-> \frac12$ (Proposition~\ref{focus:bulk}).
+> \frac12$ (Theorem~\ref{focus:bulk}).
 
 Conditions (4) and (5) compare the weights of $u$ and $v$ in one slot, on
 rectangles and on ground pairs. So does condition (2), on all patterns.
@@ -1490,8 +1490,8 @@ fails, and for the last one (2) holds.
 In the first two cases of Corollary~\ref{focus:rectangular-cases}, the
 least constant is read off one slot. For finite flat points $u$ and $v$,
 the \emph{pattern ratio} $\rho$ is the supremum of $\gw{u}(t, t')/\gw{v}(t,
-t')$ over the patterns
-$(t, t')$ with $\gw{v}(t, t') > 0$, and $0$ if there is none.
+t')$ over the patterns $(t, t')$ with $\gw{v}(t, t') > 0$, and $0$ if there
+is none.
 
 \begin{theorem}[The least constant]\label{focus:least-constant}
 Let $u$ and $v$ be finite flat points of $R$, with the infinite set of
@@ -1979,8 +1979,9 @@ Let $k \ge 1$, with the infinite set of symbols of \compIII.
   \proofsitemlabel{focus:separation-2}
 \item If every flow $G_j$ is linear, and the rectangle separation problem
   has a solution, then it has one whose terms have heights at most $D +
-  1$, where $D$ is the largest height of an argument of a $G_j$, and whose
-  symbols are those of the flows $F_i$ and $G_j$ and one more.
+  1$, where $D$ is the largest height of an argument of a $G_j$, or $0$ if
+  there is none, and whose symbols are those of the flows $F_i$ and $G_j$
+  and one more.
   \proofsitemlabel{focus:separation-3}
 \end{enumerate}
 So the rectangle separation problem is decidable when $k = 1$ or when every
