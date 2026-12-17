@@ -61,9 +61,14 @@ test of `S' ⊗ R` (`foldMap`); in any monoidal category the folded pair meets i
 zigzag identity (`foldTest_tensor_comp`, `foldPoint_comp_foldMap`). So when roots multiply along
 the folding, the three-party test is the test of the folded pair (`RootsData.orth_fold_iff`), and
 an encoding that commutes with folding decides it at its focus by (E3)
-(`RootsData.focus_comp_comp_iff_of_fold`). That (E1) and (E2) make the encoding commute with
-folding is `foldPoint_comp_foldMap` in the host; it needs the encoding to be strict on objects,
-`ι(R ⊗ S) = ι(R) ⊗ ι(S)`, which (E1) presupposes, and it is not formalised here.
+(`RootsData.focus_comp_comp_iff_of_fold`). (E1) as stated, `ι(f + g) = ι(f) ⊗ ι(g)`, is an
+equation only when the encoding is strict on objects, `ι(R ⊗ S) = ι(R) ⊗ ι(S)`; here (E1) and (E2)
+are taken up to comparison isomorphisms `μ` and `ε₀`, identities in the strict case
+(`Realisation.RespectsTensor`). They make the encoding commute with folding, by
+`foldPoint_comp_foldMap` in the host (`Realisation.RespectsTensor.map_foldPoint_comp_map_foldMap`),
+which gives Theorem D(2) (`RootsData.focus_comp_comp_iff`): when the duality maps of `S` are wires
+that go to duality maps and roots multiply along the folding, the host decides three-party tests
+as `Prog^rt` does.
 
 It uses `OneObject`, `OneObject.toElem`, `OneObject.ofElem` and the product monoidal structure
 (`TranscendentalSyntaxMathlib/Connections/RecordedProg.lean`), and no declaration of the core.
@@ -154,6 +159,7 @@ def foldMap {R S : C} (S' : C) [ExactPairing S S'] (f : R ⟶ S) : S' ⊗ R ⟶ 
   S' ◁ f ≫ ε_ S S'
 
 /-- The folded test of `y` against a point `v` of `S` is `y ∘ v`: the zigzag identity. -/
+@[reassoc]
 theorem foldTest_tensor_comp {S S' : C} [ExactPairing S S'] (v : 𝟙_ C ⟶ S) (y : S ⟶ 𝟙_ C) :
     (λ_ (𝟙_ C)).inv ≫ (foldTest S' y ⊗ₘ v) ≫ ε_ S S' = v ≫ y := by
   have h : (y ▷ S') ▷ S ≫ (λ_ S').hom ▷ S ≫ ε_ S S' =
@@ -349,8 +355,8 @@ theorem orth_fold_iff {R S S' : P} [ExactPairing S S'] (u : 𝟙_ P ⟶ R) (f : 
 
 /-- **Theorem D(2)** (being placed in Paper III (Logic) Section 3.3), for an encoding that
 commutes with folding: such a host decides three-party tests exactly as `Prog^rt` does, from (E3)
-alone. That an encoding with (E1) and (E2) commutes with folding is `foldPoint_comp_foldMap` in
-the host when the encoding is strict on objects; that step is not formalised here. -/
+alone. An encoding with (E1) and (E2) commutes with folding
+(`Realisation.RespectsTensor.map_foldPoint_comp_map_foldMap`). -/
 theorem focus_comp_comp_iff_of_fold {C : Type u₂} [Category.{v₂} C]
     (ι : Realisation (𝟙_ P) r.Genuine r.Orth C) {R S S' : P} [ExactPairing S S']
     (u : 𝟙_ P ⟶ R) (f : R ⟶ S) (y : S ⟶ 𝟙_ P) (hp : r.Genuine (foldPoint S' u y))
@@ -362,5 +368,124 @@ theorem focus_comp_comp_iff_of_fold {C : Type u₂} [Category.{v₂} C]
   rw [← hfold, ι.realises _ _ hp hq, r.orth_fold_iff u f y hroots]
 
 end RootsData
+
+/-! ### Hosts that respect sums and wires -/
+
+section RespectsTensor
+
+variable {P : Type u₁} [Category.{v₁} P] [MonoidalCategory P]
+variable {Genuine : ∀ {R S : P}, (R ⟶ S) → Prop}
+variable {orth : ∀ {R : P}, (𝟙_ P ⟶ R) → (R ⟶ 𝟙_ P) → Prop}
+variable {C : Type u₂} [Category.{v₂} C] [MonoidalCategory C]
+
+/-- **An encoding that respects sums and wires**, conditions (E1) and (E2) of Theorem D (being
+placed in Paper III (Logic) Section 3.3), up to comparison isomorphisms `μ` and `ε₀`. (E1) as
+stated, `ι(f + g) = ι(f) ⊗ ι(g)`, is an equation only when the encoding is strict on objects,
+`ι(R ⊗ S) = ι(R) ⊗ ι(S)`; then `μ` and `ε₀` are identities. The wires are the structure maps of
+`P`, among them the identities and the unitors; the duality maps of an object are wires too, and
+are asked for where they are used. -/
+structure Realisation.RespectsTensor (ι : Realisation (𝟙_ P) Genuine orth C) where
+  /-- The wires of `P`. -/
+  IsWire : ∀ {X Y : P}, (X ⟶ Y) → Prop
+  isWire_id : ∀ X : P, IsWire (𝟙 X)
+  isWire_leftUnitor_hom : ∀ X : P, IsWire (λ_ X).hom
+  isWire_leftUnitor_inv : ∀ X : P, IsWire (λ_ X).inv
+  /-- The comparison of the image of a tensor with the tensor of the images. -/
+  μ : ∀ X Y : P, ι.obj X ⊗ ι.obj Y ≅ ι.obj (X ⊗ Y)
+  /-- The comparison of the unit with the image of the unit. -/
+  ε₀ : 𝟙_ C ≅ ι.obj (𝟙_ P)
+  /-- (E1): the image of a tensor is the tensor of the images. -/
+  map_tensorHom : ∀ {X Y X' Y' : P} (f : X ⟶ Y) (g : X' ⟶ Y'),
+    ι.map (f ⊗ₘ g) = (μ X X').inv ≫ (ι.map f ⊗ₘ ι.map g) ≫ (μ Y Y').hom
+  /-- (E2): identities go to identities. -/
+  map_id : ∀ X : P, ι.map (𝟙 X) = 𝟙 (ι.obj X)
+  /-- (E2): the left unitors go to the left unitors. -/
+  map_leftUnitor_hom : ∀ X : P,
+    ι.map (λ_ X).hom = (μ (𝟙_ P) X).inv ≫ ε₀.inv ▷ ι.obj X ≫ (λ_ (ι.obj X)).hom
+  map_leftUnitor_inv : ∀ X : P,
+    ι.map (λ_ X).inv = (λ_ (ι.obj X)).inv ≫ ε₀.hom ▷ ι.obj X ≫ (μ (𝟙_ P) X).hom
+  /-- (E2): `ι(w ∘ f ∘ w') = ι(w) ∘ ι(f) ∘ ι(w')` for wires `w` and `w'`. -/
+  map_wire_comp_wire : ∀ {W X Y Z : P} (w : W ⟶ X) (g : X ⟶ Y) (w' : Y ⟶ Z), IsWire w →
+    IsWire w' → ι.map (w ≫ g ≫ w') = ι.map w ≫ ι.map g ≫ ι.map w'
+
+namespace Realisation.RespectsTensor
+
+variable {ι : Realisation (𝟙_ P) Genuine orth C} (E : ι.RespectsTensor)
+include E
+
+theorem map_wire_comp {X Y Z : P} (w : X ⟶ Y) (g : Y ⟶ Z) (hw : E.IsWire w) :
+    ι.map (w ≫ g) = ι.map w ≫ ι.map g := by
+  have h := E.map_wire_comp_wire w g (𝟙 Z) hw (E.isWire_id Z)
+  rwa [Category.comp_id, E.map_id, Category.comp_id] at h
+
+theorem map_comp_wire {X Y Z : P} (g : X ⟶ Y) (w : Y ⟶ Z) (hw : E.IsWire w) :
+    ι.map (g ≫ w) = ι.map g ≫ ι.map w := by
+  have h := E.map_wire_comp_wire (𝟙 X) g w (E.isWire_id X) hw
+  rwa [Category.id_comp, E.map_id, Category.id_comp] at h
+
+theorem map_whiskerLeft (X : P) {Y Z : P} (f : Y ⟶ Z) :
+    ι.map (X ◁ f) = (E.μ X Y).inv ≫ ι.obj X ◁ ι.map f ≫ (E.μ X Z).hom := by
+  rw [← id_tensorHom, E.map_tensorHom, E.map_id, id_tensorHom]
+
+theorem map_whiskerRight {X Y : P} (f : X ⟶ Y) (Z : P) :
+    ι.map (f ▷ Z) = (E.μ X Z).inv ≫ ι.map f ▷ ι.obj Z ≫ (E.μ Y Z).hom := by
+  rw [← tensorHom_id, E.map_tensorHom, E.map_id, tensorHom_id]
+
+/-- The image of a folded test is the folded test of the image, up to `ε₀`. -/
+theorem map_foldTest {S S' : P} [ExactPairing S S'] [ExactPairing (ι.obj S) (ι.obj S')]
+    (hwη : E.IsWire (η_ S S'))
+    (hη : ι.map (η_ S S') = E.ε₀.inv ≫ η_ (ι.obj S) (ι.obj S') ≫ (E.μ S S').hom)
+    (y : S ⟶ 𝟙_ P) :
+    ι.map (foldTest S' y) = E.ε₀.inv ≫ foldTest (ι.obj S') (ι.map y ≫ E.ε₀.inv) := by
+  rw [foldTest, E.map_wire_comp _ _ hwη, E.map_comp_wire _ _ (E.isWire_leftUnitor_hom S'), hη,
+    E.map_whiskerRight, E.map_leftUnitor_hom, foldTest, comp_whiskerRight]
+  simp only [Category.assoc, Iso.hom_inv_id_assoc]
+
+/-- **(E1) and (E2) make an encoding commute with folding** (Theorem D(2), being placed in
+Paper III (Logic) Section 3.3, the step "functoriality of the tensor"): when the duality maps of
+`S` are wires that go to duality maps of the images, the image of the folded point meets the image
+of the folded map in `ι(y) ∘ ι(f) ∘ ι(u)`. -/
+theorem map_foldPoint_comp_map_foldMap {R S S' : P} [ExactPairing S S']
+    [ExactPairing (ι.obj S) (ι.obj S')] (hwη : E.IsWire (η_ S S')) (hwε : E.IsWire (ε_ S S'))
+    (hη : ι.map (η_ S S') = E.ε₀.inv ≫ η_ (ι.obj S) (ι.obj S') ≫ (E.μ S S').hom)
+    (hε : ι.map (ε_ S S') = (E.μ S' S).inv ≫ ε_ (ι.obj S) (ι.obj S') ≫ E.ε₀.hom)
+    (u : 𝟙_ P ⟶ R) (f : R ⟶ S) (y : S ⟶ 𝟙_ P) :
+    ι.map (foldPoint S' u y) ≫ ι.map (foldMap S' f) = ι.map u ≫ ι.map f ≫ ι.map y := by
+  have hL' : ∀ {X Z : C} (F : 𝟙_ C ⟶ ι.obj S') (g : ι.obj (𝟙_ P) ⟶ X)
+      (h : ι.obj S' ⊗ X ⟶ Z),
+      (λ_ (ι.obj (𝟙_ P))).inv ≫ (F ⊗ₘ g) ≫ h =
+        E.ε₀.inv ≫ (λ_ (𝟙_ C)).inv ≫ (F ⊗ₘ (E.ε₀.hom ≫ g)) ≫ h := by
+    intro X Z F g h
+    rw [← whiskerLeft_comp_tensorHom_assoc, ← leftUnitor_inv_naturality_assoc,
+      Iso.inv_hom_id_assoc]
+  rw [foldPoint, foldMap, E.map_wire_comp _ _ (E.isWire_leftUnitor_inv _),
+    E.map_comp_wire _ _ hwε, E.map_leftUnitor_inv, E.map_tensorHom, E.map_whiskerLeft, hε,
+    E.map_foldTest hwη hη y]
+  simp only [Category.assoc, Iso.hom_inv_id_assoc, whiskerRight_comp_tensorHom_assoc,
+    tensorHom_comp_whiskerLeft_assoc]
+  rw [hL', foldTest_tensor_comp_assoc]
+  simp
+
+end Realisation.RespectsTensor
+
+/-- **Theorem D(2)** (being placed in Paper III (Logic) Section 3.3): a host with an encoding that
+respects sums and wires ((E1) and (E2), up to comparison isomorphisms) and realises `⊥^rts` at a
+focus (E3) decides three-party tests exactly as `Prog^rt` does, when the duality maps of `S` are
+wires that go to duality maps and roots multiply along the folding. -/
+theorem RootsData.focus_comp_comp_iff {M : Type w} [CommMonoid M] (r : RootsData P (𝟙_ P) M)
+    {ι : Realisation (𝟙_ P) r.Genuine r.Orth C} (E : ι.RespectsTensor) {R S S' : P}
+    [ExactPairing S S'] [ExactPairing (ι.obj S) (ι.obj S')] (hwη : E.IsWire (η_ S S'))
+    (hwε : E.IsWire (ε_ S S'))
+    (hη : ι.map (η_ S S') = E.ε₀.inv ≫ η_ (ι.obj S) (ι.obj S') ≫ (E.μ S S').hom)
+    (hε : ι.map (ε_ S S') = (E.μ S' S).inv ≫ ε_ (ι.obj S) (ι.obj S') ≫ E.ε₀.hom)
+    (u : 𝟙_ P ⟶ R) (f : R ⟶ S) (y : S ⟶ 𝟙_ P) (hp : r.Genuine (foldPoint S' u y))
+    (hq : r.Genuine (foldMap S' f))
+    (hroots : r.roots (foldPoint S' u y) * r.roots (foldMap S' f) =
+      r.roots u * r.roots f * r.roots y) :
+    ι.focus (ι.map u ≫ ι.map f ≫ ι.map y) ↔ r.Orth3 u f y :=
+  r.focus_comp_comp_iff_of_fold ι u f y hp hq hroots
+    (E.map_foldPoint_comp_map_foldMap hwη hwε hη hε u f y)
+
+end RespectsTensor
 
 end Contraction.Logic
