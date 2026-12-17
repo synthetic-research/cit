@@ -41,9 +41,9 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-025](#alg-025) | Example 3.13 | Relational contraction |  |  | [sections/s3-contraction.tex:666](../sections/s3-contraction.tex#L666) |
 | [ALG-026](#alg-026) | Proposition 3.14 | Commutative unification fails staging | by hand |  | [sections/s3-contraction.tex:748](../sections/s3-contraction.tex#L748) |
 | [ALG-124](#alg-124) | Remark 3.15 | No staged contraction on lists | by hand |  | [sections/s3-contraction.tex:786](../sections/s3-contraction.tex#L786) |
-| [ALG-125](#alg-125) | Definition 3.16 | Witnessed contraction |  |  | [sections/s3-contraction.tex:882](../sections/s3-contraction.tex#L882) |
-| [ALG-126](#alg-126) | Proposition 3.17 | Witnessed contraction is staged | by hand |  | [sections/s3-contraction.tex:938](../sections/s3-contraction.tex#L938) |
-| [ALG-127](#alg-127) | Proposition 3.18 | Witnessed contraction averages orientations | by hand |  | [sections/s3-contraction.tex:980](../sections/s3-contraction.tex#L980) |
+| [ALG-125](#alg-125) | Definition 3.16 | Witnessed contraction |  |  | [sections/s3-contraction.tex:884](../sections/s3-contraction.tex#L884) |
+| [ALG-126](#alg-126) | Proposition 3.17 | Witnessed contraction is staged | by hand |  | [sections/s3-contraction.tex:940](../sections/s3-contraction.tex#L940) |
+| [ALG-127](#alg-127) | Proposition 3.18 | Witnessed contraction averages orientations | by hand |  | [sections/s3-contraction.tex:982](../sections/s3-contraction.tex#L982) |
 | [ALG-027](#alg-027) | Definition 4.1 | Expectation and execution |  |  | [sections/s4-execution.tex:99](../sections/s4-execution.tex#L99) |
 | [ALG-028](#alg-028) | Proposition 4.2 | Expectation of a configuration | partly Lean | 5 | [sections/s4-execution.tex:139](../sections/s4-execution.tex#L139) |
 | [ALG-029](#alg-029) | Corollary 4.3 | Completeness forgets labels | by hand |  | [sections/s4-execution.tex:181](../sections/s4-execution.tex#L181) |
@@ -905,9 +905,9 @@ $S_{\{\sy a, \sy b\}}$ are $2$, $1$ and $\frac32$.
 
 <a id="alg-124"></a>
 
-- Label `rem:contraction-lists`; [sections/s3-contraction.tex:786–835](../sections/s3-contraction.tex#L786); Section 3.5 (Separating instances).
+- Label `rem:contraction-lists`; [sections/s3-contraction.tex:786–836](../sections/s3-contraction.tex#L786); Section 3.5 (Separating instances).
 - Status: by hand, proof in the remark
-- Fingerprint `9779cd53e8627e76`.
+- Fingerprint `9f76e16f23e998dc`.
 
 ```latex
 Take a linear contraction system with the types, configurations,
@@ -942,21 +942,22 @@ then $[\sy r^+(\sy g(u, v))]$, by (H1). By (C4) the two orders agree, so
 $C_0$ contracts along its pair to $[\sy r^+(\sy g(u, v))]$. In $C_2$,
 contracting the pairs on $\sy b$ and $\sy c$ gives $C_0$, by (H1) twice,
 and then $[\sy r^+(\sy g(u, v))]$. Contracting the pair on $\sy a$ first
-gives $\alpha \, [T_1] + \beta \, [T_2]$, by (H3), where
+gives $\alpha \, T_1 + \beta \, T_2$, by (H3), where
 \begin{leftdisplay}
 T_1 &:= [\sy b^+(u), \sy b^-(u), \sy c^+(v), \sy c^-(v),
   \sy r^+(\sy g(u, v))],\\
 T_2 &:= [\sy b^+(v), \sy b^-(u), \sy c^+(u), \sy c^-(v),
-  \sy r^+(\sy g(u, v))],
+  \sy r^+(\sy g(u, v))];
 \end{leftdisplay}
-and the pairs on $\sy b$ and $\sy c$ then contract $T_1$ to
+the pairs on $\sy b$ and $\sy c$ then contract $T_1$ to
 $[\sy r^+(\sy g(u, v))]$, by (H2) twice, and $T_2$ to
-$[\sy r^+(\sy g(u, u))]$, by (H1) and (H2). These two configurations
-differ, so (C4) forces $\alpha = 1$ and $\beta = 0$. But $C_2$ is also the
-configuration of the list with $\sy f(y, x)$ in place of $\sy f(x, y)$,
-for which (H3) exchanges $\theta_1$ and $\theta_2$ and gives
-$\alpha \, [T_2] + \beta \, [T_1]$. As $T_1 \ne T_2$, since the pair on
-$\sy b$ has one variable in $T_1$ and two in $T_2$, this forces
+$[\sy r^+(\sy g(u, u))]$, by (H1) and (H2), so this order gives
+$\alpha \, [\sy r^+(\sy g(u, v))] + \beta \, [\sy r^+(\sy g(u, u))]$. As
+these two configurations differ, (C4) forces $\alpha = 1$ and $\beta = 0$.
+But $C_2$ is also the configuration of the list with $\sy f(y, x)$ in
+place of $\sy f(x, y)$, for which (H3) exchanges $\theta_1$ and $\theta_2$
+and gives $\alpha \, T_2 + \beta \, T_1$. As $T_1 \ne T_2$, since the pair
+on $\sy b$ has one variable in $T_1$ and two in $T_2$, this forces
 $\alpha = \beta$, a contradiction.
 ```
 
@@ -964,7 +965,7 @@ $\alpha = \beta$, a contradiction.
 
 <a id="alg-125"></a>
 
-- Label `def:contraction-witnessed`; [sections/s3-contraction.tex:882–919](../sections/s3-contraction.tex#L882); Section 3.5 (Separating instances).
+- Label `def:contraction-witnessed`; [sections/s3-contraction.tex:884–921](../sections/s3-contraction.tex#L884); Section 3.5 (Separating instances).
 - Fingerprint `924dc65ec4f2f441`.
 
 ```latex
@@ -1010,12 +1011,12 @@ $0^0 := 1$.
 
 <a id="alg-126"></a>
 
-- Label `prop:contraction-witnessed`; [sections/s3-contraction.tex:938–946](../sections/s3-contraction.tex#L938); Section 3.5 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:302–436](../sections/app-proofs-contraction.tex#L302).
+- Label `prop:contraction-witnessed`; [sections/s3-contraction.tex:940–948](../sections/s3-contraction.tex#L940); Section 3.5 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:302–439](../sections/app-proofs-contraction.tex#L302).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.2](#alg-129), [Lemma A.1](#alg-128), [Lemma A.3](#alg-130).
 - Cited by: [Proposition 3.18](#alg-127).
-- Fingerprint `fee421d206900189`, proofs `2b323a95b146b2fb`.
+- Fingerprint `fee421d206900189`, proofs `bfe2e6083f82e55c`.
 
 ```latex
 For every permutation theory and all weights, term-graph configurations
@@ -1030,11 +1031,11 @@ other symbols and $\nu_f = 1$ for all.
 
 <a id="alg-127"></a>
 
-- Label `prop:contraction-averages`; [sections/s3-contraction.tex:980–1002](../sections/s3-contraction.tex#L980); Section 3.5 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:438–524](../sections/app-proofs-contraction.tex#L438).
+- Label `prop:contraction-averages`; [sections/s3-contraction.tex:982–1004](../sections/s3-contraction.tex#L982); Section 3.5 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:441–527](../sections/app-proofs-contraction.tex#L441).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.11](#alg-023), [Proposition 3.17](#alg-126).
-- Fingerprint `de2a156fe12292c8`, proofs `72ee832be896d68a`.
+- Fingerprint `de2a156fe12292c8`, proofs `e6d98b13f30870a0`.
 
 ```latex
 Take the weights $\lambda_f := 1/\lvert G_f\rvert$ and $\nu_f := 1$, and,
@@ -3933,9 +3934,9 @@ $\enc H$ is the same in both encodings.
 
 Paragraphs that carry a status comment but are not numbered. They have no id; their place is the paragraph above the comment.
 
-### sections/s3-contraction.tex:1037
+### sections/s3-contraction.tex:1041
 
-- [sections/s3-contraction.tex:1037–1036](../sections/s3-contraction.tex#L1037); Section A (Proofs).
+- [sections/s3-contraction.tex:1041–1040](../sections/s3-contraction.tex#L1041); Section A (Proofs).
 - Status: computed, brute force against the operator on small configurations; not among the checks of the checks appendix; the failures of (C4) in (1) and of (C3) in (2) by hand, in the text
 - Fingerprint `e3b0c44298fc1c14`.
 

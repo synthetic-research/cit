@@ -780,8 +780,8 @@ without it. \compI\ gives a system without terms that satisfies
 contract there (Proposition ``Each property is needed'' in \compI).
 
 Is commutativity to blame, or lists? Lists: no contraction of lists modulo
-commutativity is staged once it treats three simple kinds of pair as
-unification does.
+commutativity is staged once it agrees with unification, up to weights, on
+three simple kinds of pair.
 
 \begin{remark}[No staged contraction on lists]\label{rem:contraction-lists}
 Take a linear contraction system with the types, configurations,
@@ -816,21 +816,22 @@ then $[\sy r^+(\sy g(u, v))]$, by (H1). By (C4) the two orders agree, so
 $C_0$ contracts along its pair to $[\sy r^+(\sy g(u, v))]$. In $C_2$,
 contracting the pairs on $\sy b$ and $\sy c$ gives $C_0$, by (H1) twice,
 and then $[\sy r^+(\sy g(u, v))]$. Contracting the pair on $\sy a$ first
-gives $\alpha \, [T_1] + \beta \, [T_2]$, by (H3), where
+gives $\alpha \, T_1 + \beta \, T_2$, by (H3), where
 \begin{leftdisplay}
 T_1 &:= [\sy b^+(u), \sy b^-(u), \sy c^+(v), \sy c^-(v),
   \sy r^+(\sy g(u, v))],\\
 T_2 &:= [\sy b^+(v), \sy b^-(u), \sy c^+(u), \sy c^-(v),
-  \sy r^+(\sy g(u, v))],
+  \sy r^+(\sy g(u, v))];
 \end{leftdisplay}
-and the pairs on $\sy b$ and $\sy c$ then contract $T_1$ to
+the pairs on $\sy b$ and $\sy c$ then contract $T_1$ to
 $[\sy r^+(\sy g(u, v))]$, by (H2) twice, and $T_2$ to
-$[\sy r^+(\sy g(u, u))]$, by (H1) and (H2). These two configurations
-differ, so (C4) forces $\alpha = 1$ and $\beta = 0$. But $C_2$ is also the
-configuration of the list with $\sy f(y, x)$ in place of $\sy f(x, y)$,
-for which (H3) exchanges $\theta_1$ and $\theta_2$ and gives
-$\alpha \, [T_2] + \beta \, [T_1]$. As $T_1 \ne T_2$, since the pair on
-$\sy b$ has one variable in $T_1$ and two in $T_2$, this forces
+$[\sy r^+(\sy g(u, u))]$, by (H1) and (H2), so this order gives
+$\alpha \, [\sy r^+(\sy g(u, v))] + \beta \, [\sy r^+(\sy g(u, u))]$. As
+these two configurations differ, (C4) forces $\alpha = 1$ and $\beta = 0$.
+But $C_2$ is also the configuration of the list with $\sy f(y, x)$ in
+place of $\sy f(x, y)$, for which (H3) exchanges $\theta_1$ and $\theta_2$
+and gives $\alpha \, T_2 + \beta \, T_1$. As $T_1 \ne T_2$, since the pair
+on $\sy b$ has one variable in $T_1$ and two in $T_2$, this forces
 $\alpha = \beta$, a contradiction.
 \end{remark}
 % status: by hand, proof in the remark
@@ -849,9 +850,10 @@ that substitution creates.
 
 Fix a \emph{permutation theory}: each symbol $f$ has an arity
 $k_f \ge 0$ and a group $G_f$ of permutations of $\{1, \dots, k_f\}$, the
-terms are the variables and the $f(t_1, \dots, t_{k_f})$, and terms are
-taken modulo the equations that permute the arguments of $f$ by the
-elements of $G_f$. Two terms are then equal exactly when they are the same
+terms are the variables and the $f(t_1, \dots, t_{k_f})$, tuples as in
+Section~\ref{configurations:configurations}, and terms are taken modulo
+the equations that permute the arguments of $f$ by the elements of
+$G_f$. Two terms are then equal exactly when they are the same
 variable, or have the same symbol $f$ and arguments that are equal in an
 order that $G_f$ allows: this relation follows from the equations, and it
 is a congruence that contains them, since $G_f$ is a group. Commutativity
@@ -1002,9 +1004,11 @@ U \Avg(S_B) = (U \Avg S)_B \in \series{\Alg}.
 \end{proposition}
 % status: by hand, proof in the paper
 
-With these weights, then, execution modulo a permutation theory is the
-ordinary execution of the averaged programme, which replaces each list by
-its average (Appendix~\ref{app:proofs-contraction}). Read on term graphs,
+With these weights, then, execution modulo a permutation theory, averaged
+and unfolded, is the ordinary execution of the averaged programme, which
+replaces each list by its average. The proof counts, for each minimal
+oriented congruence, the orientations whose free reading it solves
+(Appendix~\ref{app:proofs-contraction}). Read on term graphs,
 the configuration $C$ of Proposition~\ref{prop:contraction-commutative}
 contracts to $2 \lambda_{\sy f} \nu_{\sy f} \, [\sy r^+(\sy g(u, u))]$
 along $\{P, Q\}$ and in both orders: both identifications of
@@ -1044,10 +1048,12 @@ result is small. Let $\sy h$ be unary, take the bound to be the depth of
 $\sy h(x)$, and let $C := [\sy a^+(x), \sy a^-(\sy h(y)),
 \sy b^+(\sy h(x)), \sy b^-(u)]$. Contracting the pair on $\sy a$ first
 turns $\sy b^+(\sy h(x))$ into $\sy b^+(\sy h(\sy h(y)))$, beyond the
-bound, and gives $\zs$; contracting the pair on $\sy b$ first gives
-$[\sy a^+(x), \sy a^-(\sy h(y))]$ and then $\emptyconf$. So (C4) fails, by
-Lemma~\ref{lem:contraction-pairs}, whether the bound applies to the terms
-of each result or to those of each unifier. With rigid variables, a
+bound, and this order gives $\zs$: at its first step if the bound applies
+to the terms of each result, and at its second, with the unifier
+$u \mapsto \sy h(\sy h(y))$, if it applies to those of each unifier.
+Contracting the pair on $\sy b$ first gives
+$[\sy a^+(x), \sy a^-(\sy h(y))]$ and then $\emptyconf$, under both
+readings. So (C4) fails, by Lemma~\ref{lem:contraction-pairs}. With rigid variables, a
 contraction that binds a variable binds it in every factor:
 $[\sy a^+(x), \sy a^-(\sy c)] \, [\sy r^+(x)] = [\sy a^+(x),
 \sy a^-(\sy c), \sy r^+(x)]$ contracts along its pair to

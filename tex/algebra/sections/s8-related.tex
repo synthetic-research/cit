@@ -341,18 +341,19 @@ Several questions remain open.
   (Proposition~\ref{prop:contraction-witnessed}), and staged unification
   holds verbatim modulo every unitary theory
   (Section~\ref{contraction:instances}). Other theories are open. For an
-  associative symbol written $\cdot$, the configuration
+  associative symbol written $\cdot$, the pair of
   $[\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot x), \sy r^+(x)]$ has the
-  unifiers $x \mapsto \sy c^n$ for $n \ge 1$, since the words that commute
-  with $\sy c$ are its powers; no two are instances of each other, so no
-  finite combination of residuals sums over a complete set. Under
-  associativity and commutativity, with or without a unit, the equation
-  $x + y \eqd u + v$ has the unifier $\{x \mapsto x_1 + x_2,
-  y \mapsto x_3 + x_4, u \mapsto x_1 + x_3, v \mapsto x_2 + x_4\}$, which
-  is an instance of no unifier that maps $x$, $y$, $u$ and $v$ to
-  variables, so complete sets need new variables, which identifications
-  of nodes do not create. Whether these theories have a staged
-  contraction, and on which configurations, is open.
+  equation $x \cdot \sy c \eqd \sy c \cdot x$, whose unifiers are
+  $x \mapsto \sy c^n$ for $n \ge 1$, since the words that commute with
+  $\sy c$ are its powers; no two are instances of each other, so no finite
+  combination of residuals sums over a complete set of unifiers. Under
+  associativity and commutativity, with or without a unit, unifiers split
+  variables into sums: $x + y \eqd u + v$ has the unifier
+  $\{x \mapsto x_1 + x_2, y \mapsto x_3 + x_4, u \mapsto x_1 + x_3,
+  v \mapsto x_2 + x_4\}$, which is an instance of no unifier that maps
+  $x$, $y$, $u$ and $v$ to variables, so every complete set of unifiers
+  has one that maps a variable to a sum. Whether these theories have a
+  staged contraction, and on which configurations, is open.
 \item \emph{Literature.} The dictionary with perturbative quantum field
   theory (Table~\ref{classical:tab-physics}) is a theorem in its first
   rows and a reading in the others. We have not compared the algebra with

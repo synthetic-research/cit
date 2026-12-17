@@ -827,7 +827,7 @@
    "label": "rem:contraction-lists",
    "file": "sections/s3-contraction.tex",
    "line": 786,
-   "end_line": 835,
+   "end_line": 836,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -837,9 +837,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "9779cd53e8627e76",
+   "fingerprint": "9f76e16f23e998dc",
    "proof_fingerprint": null,
-   "statement": "Take a linear contraction system with the types, configurations,\ntransports and products of commutative contraction, and suppose that the\nconfiguration of a list contracts along a pair of it, with the list $L$\nof the other positions,\n\\begin{description}\n\\item[\\textup{(H1)}] to $[L\\{x \\mapsto t\\}]$ when the literals of the pair\n  have the arguments $x$ and $t$, a variable and a term without $x$;\n\\item[\\textup{(H2)}] to $[L]$ when both have the argument $x$;\n\\item[\\textup{(H3)}] to $\\alpha \\, [L\\theta_1] + \\beta \\, [L\\theta_2]$\n  when they have the arguments $\\sy f(x, y)$ and $\\sy f(u, v)$, with four\n  distinct variables, where $\\theta_1 := \\{x \\mapsto u, y \\mapsto v\\}$,\n  $\\theta_2 := \\{x \\mapsto v, y \\mapsto u\\}$, and $\\alpha, \\beta \\in\n  \\field$ are constants.\n\\end{description}\nThen \\textup{(C4)} fails. Commutative contraction satisfies (H1)--(H3)\nwith $\\alpha = \\beta = 1$, and so does the mean over its unifiers, with\n$\\alpha = \\beta = \\frac12$. For the proof, let\n\\begin{leftdisplay}\nC_0 &:= [\\sy a^+(\\sy f(u, v)), \\sy a^-(\\sy f(u, v)),\n  \\sy r^+(\\sy g(u, v))],\\\\\nC_1 &:= [\\sy e^+(x), \\sy e^-(\\sy f(u, v)), \\sy a^+(x), \\sy a^-(x),\n  \\sy r^+(\\sy g(u, v))],\\\\\nC_2 &:= [\\sy a^+(\\sy f(x, y)), \\sy a^-(\\sy f(u, v)), \\sy b^+(x),\n  \\sy b^-(u), \\sy c^+(y), \\sy c^-(v), \\sy r^+(\\sy g(u, v))],\n\\end{leftdisplay}\nand suppose (C4). In $C_1$, contracting the pair on $\\sy e$ gives $C_0$,\nby (H1); contracting the pair on $\\sy a$ first gives\n$[\\sy e^+(x), \\sy e^-(\\sy f(u, v)), \\sy r^+(\\sy g(u, v))]$, by (H2), and\nthen $[\\sy r^+(\\sy g(u, v))]$, by (H1). By (C4) the two orders agree, so\n$C_0$ contracts along its pair to $[\\sy r^+(\\sy g(u, v))]$. In $C_2$,\ncontracting the pairs on $\\sy b$ and $\\sy c$ gives $C_0$, by (H1) twice,\nand then $[\\sy r^+(\\sy g(u, v))]$. Contracting the pair on $\\sy a$ first\ngives $\\alpha \\, [T_1] + \\beta \\, [T_2]$, by (H3), where\n\\begin{leftdisplay}\nT_1 &:= [\\sy b^+(u), \\sy b^-(u), \\sy c^+(v), \\sy c^-(v),\n  \\sy r^+(\\sy g(u, v))],\\\\\nT_2 &:= [\\sy b^+(v), \\sy b^-(u), \\sy c^+(u), \\sy c^-(v),\n  \\sy r^+(\\sy g(u, v))],\n\\end{leftdisplay}\nand the pairs on $\\sy b$ and $\\sy c$ then contract $T_1$ to\n$[\\sy r^+(\\sy g(u, v))]$, by (H2) twice, and $T_2$ to\n$[\\sy r^+(\\sy g(u, u))]$, by (H1) and (H2). These two configurations\ndiffer, so (C4) forces $\\alpha = 1$ and $\\beta = 0$. But $C_2$ is also the\nconfiguration of the list with $\\sy f(y, x)$ in place of $\\sy f(x, y)$,\nfor which (H3) exchanges $\\theta_1$ and $\\theta_2$ and gives\n$\\alpha \\, [T_2] + \\beta \\, [T_1]$. As $T_1 \\ne T_2$, since the pair on\n$\\sy b$ has one variable in $T_1$ and two in $T_2$, this forces\n$\\alpha = \\beta$, a contradiction.",
+   "statement": "Take a linear contraction system with the types, configurations,\ntransports and products of commutative contraction, and suppose that the\nconfiguration of a list contracts along a pair of it, with the list $L$\nof the other positions,\n\\begin{description}\n\\item[\\textup{(H1)}] to $[L\\{x \\mapsto t\\}]$ when the literals of the pair\n  have the arguments $x$ and $t$, a variable and a term without $x$;\n\\item[\\textup{(H2)}] to $[L]$ when both have the argument $x$;\n\\item[\\textup{(H3)}] to $\\alpha \\, [L\\theta_1] + \\beta \\, [L\\theta_2]$\n  when they have the arguments $\\sy f(x, y)$ and $\\sy f(u, v)$, with four\n  distinct variables, where $\\theta_1 := \\{x \\mapsto u, y \\mapsto v\\}$,\n  $\\theta_2 := \\{x \\mapsto v, y \\mapsto u\\}$, and $\\alpha, \\beta \\in\n  \\field$ are constants.\n\\end{description}\nThen \\textup{(C4)} fails. Commutative contraction satisfies (H1)--(H3)\nwith $\\alpha = \\beta = 1$, and so does the mean over its unifiers, with\n$\\alpha = \\beta = \\frac12$. For the proof, let\n\\begin{leftdisplay}\nC_0 &:= [\\sy a^+(\\sy f(u, v)), \\sy a^-(\\sy f(u, v)),\n  \\sy r^+(\\sy g(u, v))],\\\\\nC_1 &:= [\\sy e^+(x), \\sy e^-(\\sy f(u, v)), \\sy a^+(x), \\sy a^-(x),\n  \\sy r^+(\\sy g(u, v))],\\\\\nC_2 &:= [\\sy a^+(\\sy f(x, y)), \\sy a^-(\\sy f(u, v)), \\sy b^+(x),\n  \\sy b^-(u), \\sy c^+(y), \\sy c^-(v), \\sy r^+(\\sy g(u, v))],\n\\end{leftdisplay}\nand suppose (C4). In $C_1$, contracting the pair on $\\sy e$ gives $C_0$,\nby (H1); contracting the pair on $\\sy a$ first gives\n$[\\sy e^+(x), \\sy e^-(\\sy f(u, v)), \\sy r^+(\\sy g(u, v))]$, by (H2), and\nthen $[\\sy r^+(\\sy g(u, v))]$, by (H1). By (C4) the two orders agree, so\n$C_0$ contracts along its pair to $[\\sy r^+(\\sy g(u, v))]$. In $C_2$,\ncontracting the pairs on $\\sy b$ and $\\sy c$ gives $C_0$, by (H1) twice,\nand then $[\\sy r^+(\\sy g(u, v))]$. Contracting the pair on $\\sy a$ first\ngives $\\alpha \\, T_1 + \\beta \\, T_2$, by (H3), where\n\\begin{leftdisplay}\nT_1 &:= [\\sy b^+(u), \\sy b^-(u), \\sy c^+(v), \\sy c^-(v),\n  \\sy r^+(\\sy g(u, v))],\\\\\nT_2 &:= [\\sy b^+(v), \\sy b^-(u), \\sy c^+(u), \\sy c^-(v),\n  \\sy r^+(\\sy g(u, v))];\n\\end{leftdisplay}\nthe pairs on $\\sy b$ and $\\sy c$ then contract $T_1$ to\n$[\\sy r^+(\\sy g(u, v))]$, by (H2) twice, and $T_2$ to\n$[\\sy r^+(\\sy g(u, u))]$, by (H1) and (H2), so this order gives\n$\\alpha \\, [\\sy r^+(\\sy g(u, v))] + \\beta \\, [\\sy r^+(\\sy g(u, u))]$. As\nthese two configurations differ, (C4) forces $\\alpha = 1$ and $\\beta = 0$.\nBut $C_2$ is also the configuration of the list with $\\sy f(y, x)$ in\nplace of $\\sy f(x, y)$, for which (H3) exchanges $\\theta_1$ and $\\theta_2$\nand gives $\\alpha \\, T_2 + \\beta \\, T_1$. As $T_1 \\ne T_2$, since the pair\non $\\sy b$ has one variable in $T_1$ and two in $T_2$, this forces\n$\\alpha = \\beta$, a contradiction.",
    "checks": []
   },
   {
@@ -850,8 +850,8 @@
    "title": "Witnessed contraction",
    "label": "def:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 882,
-   "end_line": 919,
+   "line": 884,
+   "end_line": 921,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -874,8 +874,8 @@
    "title": "Witnessed contraction is staged",
    "label": "prop:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 938,
-   "end_line": 946,
+   "line": 940,
+   "end_line": 948,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -885,7 +885,7 @@
     {
      "file": "sections/app-proofs-contraction.tex",
      "line": 302,
-     "end_line": 436
+     "end_line": 439
     }
    ],
    "cites": [
@@ -898,7 +898,7 @@
     "prop:contraction-averages"
    ],
    "fingerprint": "fee421d206900189",
-   "proof_fingerprint": "2b323a95b146b2fb",
+   "proof_fingerprint": "bfe2e6083f82e55c",
    "statement": "For every permutation theory and all weights, term-graph configurations\nwith witnessed contraction form a linear contraction system that\nsatisfies \\textup{(C1)}--\\textup{(C4)} and \\textup{(R)}. It satisfies\n\\textup{(U)} only if $\\lambda_f = 0$ for every symbol $f$ whose group\n$G_f$ is not trivial, and it does if, moreover, $\\lambda_f = 1$ for the\nother symbols and $\\nu_f = 1$ for all.",
    "checks": []
   },
@@ -910,8 +910,8 @@
    "title": "Witnessed contraction averages orientations",
    "label": "prop:contraction-averages",
    "file": "sections/s3-contraction.tex",
-   "line": 980,
-   "end_line": 1002,
+   "line": 982,
+   "end_line": 1004,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -920,8 +920,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 438,
-     "end_line": 524
+     "line": 441,
+     "end_line": 527
     }
    ],
    "cites": [
@@ -931,7 +931,7 @@
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "de2a156fe12292c8",
-   "proof_fingerprint": "72ee832be896d68a",
+   "proof_fingerprint": "e6d98b13f30870a0",
    "statement": "Take the weights $\\lambda_f := 1/\\lvert G_f\\rvert$ and $\\nu_f := 1$, and,\nin the free theory, the weights $1$.\n\\begin{enumerate}\n\\item $\\Avg(\\ctr{C}{N}) = \\ctr{\\Avg(C)}{N}$ for every term graph $C$ and\n  every matching $N$ of $C$, and $\\Avg$ is an injective algebra\n  homomorphism of the configuration algebras that keeps positions and\n  types.\n\\item In the free theory, witnessed contraction is unitary, and the\n  unfolding $U$, which spells out the root of each position as a term,\n  is an algebra homomorphism from term-graph configurations to $\\Alg$\n  that keeps positions and types and carries witnessed contraction to the\n  contraction of Proposition~\\ref{prop:contraction-stellar}(2):\n  $U(\\ctr{C}{N}) = \\ctr{U(C)}{N}$.\n\\end{enumerate}\nSo, for every series $S$ of term-graph configurations, every set of\nsymbols $B$ and every set of types $R$, with\n$S_B := \\log \\cp_{B,R} \\, e^{\\D_B} e^S$ in each system,\n\\begin{leftdisplay}\nU \\Avg(S_B) = (U \\Avg S)_B \\in \\series{\\Alg}.\n\\end{leftdisplay}",
    "checks": []
   },
@@ -4503,8 +4503,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s3-contraction.tex",
-   "line": 1037,
-   "end_line": 1036,
+   "line": 1041,
+   "end_line": 1040,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",
