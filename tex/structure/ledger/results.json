@@ -6389,8 +6389,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1623,
-     "end_line": 1691
+     "line": 1625,
+     "end_line": 1693
     }
    ],
    "cites": [
@@ -6428,8 +6428,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1693,
-     "end_line": 1706
+     "line": 1695,
+     "end_line": 1708
     }
    ],
    "cites": [
@@ -6461,8 +6461,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1708,
-     "end_line": 1715
+     "line": 1710,
+     "end_line": 1717
     }
    ],
    "cites": [
@@ -8372,7 +8372,7 @@
     {
      "file": "sections/app-one-partner.tex",
      "line": 1331,
-     "end_line": 1614
+     "end_line": 1616
     }
    ],
    "cites": [
@@ -8387,7 +8387,7 @@
     "one-partner:finite-programmes"
    ],
    "fingerprint": "400d2fde938e4e4b",
-   "proof_fingerprint": "876041765207ad2d",
+   "proof_fingerprint": "0980d54be45038fe",
    "statement": "Let $\\gamma$ be a completion, $H$ a set of symbols, and $X$ and $Y$ ground\nplain programmes with finitely many clauses, both in one of the following\nclasses.\n\\begin{enumerate}\n\\item For an atom $a$ on $H$, each clause of the programme lists $a^+$ and\n  $a^-$, each $j$ times for some $j \\geq 0$.\n\\item For two distinct atoms $a$ and $b$ on $H$, each clause of the\n  programme is empty, or lists two literals $u^-$ and $v^+$ of atoms $u$\n  and $v$ on $H$, or lists the four literals $a^+$, $a^-$, $b^+$ and\n  $b^-$.\n\\end{enumerate}\nIf the closed classes of $X^\\gamma_H$ and $Y^\\gamma_H$ have the same\nweights in each degree, they are equivalent as groupoids over $\\Rc$ with\nweights and degrees. In the first class, $X$ and $Y$ then have, for each\n$j$, the same number of clauses with $2j$ literals.",
    "checks": []
   },
