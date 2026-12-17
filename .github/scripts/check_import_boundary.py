@@ -97,6 +97,7 @@ PACKAGE_FOLDERS = {
     "Lists/Execution/Weighted": ["Analysis", "core:Staging/Labelled"],
     "Lists/Execution/Symmetric": ["Lists/Execution/Weighted"],
     "Lists/AtOne": ["Lists/ConfigurationAlgebra", "Lists/Execution/Weighted", "core:Ground"],
+    "Lists/AtOne/Prog": ["Lists/AtOne", "ExecutionRules"],
     "Lists/Observation": ["Lists/Cycles/ReverseProbes", "core:Width/SplitScanner"],
     "Lists/Cycles": ["Lists/Translation", "Algebra/Matrix", "core:Cycles"],
     "Lists/Cycles/ReverseProbes": ["Lists/Execution/Weighted", "core:Cycles/ReverseProbes"],

@@ -113,3 +113,8 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.PlacedConfiguratio
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.PlacedContraction
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ListContractionSystem
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ForgetPositions
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
