@@ -13,9 +13,10 @@ Proposition 3.12 (LOG-025) and Table 1.
 
 **Records** (`Weights.Recording`). The scalars are `W → ℝ≥0∞`, with `W` read as the configurations
 without literals. A record is a configuration without literals and without the record symbol `⋆`;
-by Theorem C(1) the records are the free commutative monoid on the connected ones, so a record is
-taken here as a multiset `K` of connected configurations, its components, and `conf K` is the
-configuration that is their product, with `conf 0 = [ ]`. A connected configuration
+by Theorem C(1), which is the case without literals of Paper II (Algebra) at main 1bc4e5e9,
+Proposition 2.8 (ALG-009), the records are the free commutative monoid on the connected ones. So a
+record is taken here as a multiset `K` of connected configurations, its components, and `conf K` is
+the configuration that is their product, with `conf 0 = [ ]`. A connected configuration
 `c = [t₁, …, tₙ]` has the *record clause* `c^⋆ = [⋆(t₁), …, ⋆(tₙ)]`. The data asks that `conf`
 and `c ↦ c^⋆` be injective and that no record be a record clause: records do not contain `⋆`,
 record clauses do.
@@ -55,8 +56,9 @@ series over no symbols to `W → ℝ≥0∞`, the records go to the scalars of `
   has the closure `true` and is not closed, and the inclusion of the interval types into the
   compatible types has no adjoint (Proposition 3.14(3) and Theorem 4.7(3)(a), LOG-034).
 
-Not formalised here: Theorem C(1), the freeness of the configurations without literals, which is
-about configurations and is a hypothesis here (records are multisets of components); that the
+Not formalised here: Theorem C(1), the freeness of the configurations without literals (Paper II
+Proposition 2.8, ALG-009), which is about configurations and is a hypothesis here (records are
+multisets of components); that the
 roots of genuine series and the outcomes of genuine pairs have no record clause, which holds as
 genuine series do not use `⋆`; and faithfulness of `E` beyond scalars.
 
