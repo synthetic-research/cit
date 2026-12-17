@@ -288,8 +288,14 @@ them, and its staged unification contributes exactly (C4) and
 unitarity; a
 relational system, the join-project step of conjunctive queries and tensor
 networks, is an instance without terms (Example~\ref{ex:contraction-relational});
-and unification modulo commutativity keeps (C1)--(C3) and fails (C4)
-(Proposition~\ref{prop:contraction-commutative}).
+and unification modulo commutativity keeps (C1)--(C3) and fails (C4) on
+lists, as does every contraction of lists that treats three simple kinds
+of pair as unification does
+(Proposition~\ref{prop:contraction-commutative} and
+Remark~\ref{rem:contraction-lists}). On term graphs that record which
+occurrences a contraction identifies, and by which permutation of their
+arguments, it keeps (C1)--(C4) and (R), for every permutation theory, and
+loses only unitarity (Proposition~\ref{prop:contraction-witnessed}).
 
 \paragraph{The execution formula (Section~\ref{sec:execution}).}
 For every programme $X$ finite in each degree, that is, with finitely many

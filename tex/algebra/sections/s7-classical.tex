@@ -1149,7 +1149,21 @@ $\lvert c \rvert$. The proof uses only two edges of any weights and $k$
 edges of equal weights, and it holds as it stands for functions with
 values in a real Banach space, with the norm in place of the absolute
 value; the conclusion is then $m(x) = -\log(1 - x) \, v$ for a vector $v$.
-Some regularity is needed, under the axiom of choice.
+Neither this proposition nor Proposition~\ref{prop:goi-forced} holds if
+the test is asked only of edges of equal weights, even for $m \ge 0$ with
+a linear bound: with $c(x) := 1$ for algebraic $x$ and $c(x) := 2$ for
+transcendental $x$, the function $m(x) := -c(x) \log(1 - x)$, which is
+not of the form $-c \log(1 - x)$ and satisfies $0 \le m(x) \le 4x$ for
+$x \le \frac12$, passes the test on $k$ edges of equal weights for every
+$k \ge 2$, as $x/k$ and its powers are algebraic exactly when $x$ is, so
+that this test is $c(x)$ times the test for $-\log(1 - x)$; but it fails
+the test on two edges of the transcendental weights $t$ and
+$\frac1{10} - t$, for $0 < t < \frac1{10}$, which would give
+$m(\frac1{10}) \ge m(t) +
+m(\frac1{10} - t)$, as in the proof of Proposition~\ref{prop:goi-forced},
+while $m(t) + m(\frac1{10} - t) \ge 2t + 2(\frac1{10} - t) = \frac15$ and
+$m(\frac1{10}) = -\log \frac9{10} \le \frac19$. Some regularity is needed,
+under the axiom of choice.
 
 \begin{remark}[Derivations]\label{rem:classical-derivation}
 A \emph{derivation} of $\mathbb{R}$ is a function

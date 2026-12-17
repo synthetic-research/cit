@@ -6,6 +6,7 @@
 \providecommand{\typ}{\operatorname{typ}}
 \providecommand{\Rk}{\Rcat_{\Confs}}
 \providecommand{\val}{\operatorname{val}}
+\providecommand{\Avg}{\operatorname{Avg}}
 
 These proofs use only the definitions and the facts cited in Sections~\ref{sec:configurations} and~\ref{sec:contraction}.
 
@@ -164,4 +165,360 @@ $e^{S_{\sy b}}$ has the term $z^2 [K_1] [A]$, whose one pair on $\sy a$
 contracts to $[\sy r^+(\sy g(u, u))]$, beside $\frac12 z^2 [K_1]^2$ and
 $\frac12 z^2 [A]^2$, which have no pair on $\sy a$. So
 $(S_{\sy b})_{\sy a}$ has $z^2 [\sy r^+(\sy g(u, u))]$.
+\end{proof}
+
+The proofs of Propositions~\ref{prop:contraction-witnessed}
+and~\ref{prop:contraction-averages} rest on three lemmas about the
+oriented congruences of a term graph $C$. We write $[n]$ for the class of
+a node $n$, and use one fact throughout, \emph{coarsening}: if every class
+of an equivalence relation $\equiv_Z$ on the nodes lies in a class of
+$\equiv_Y$, then sending each class of $Z$ to the class of $Y$ that holds
+it sends the class of a child of an $f$-node $n$ to the class of the same
+child, so a cycle of classes of $Z$ goes to a closed walk of the same
+positive length among the classes of $Y$, which contains a cycle; hence
+(O4) for $Y$ gives (O4) for $Z$.
+
+\begin{lemma}[Meets]\label{lem:contraction-meets}
+Let $Y$ be an oriented congruence of $C$ that solves a matching $N$. The
+oriented congruences $Z \le Y$ that solve $N$ have a least element, which
+is minimal for $N$ and is the only oriented congruence below $Y$ minimal
+for $N$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For two such $Z$ and $Z'$, let $Z \wedge Z'$ be the relation
+${\equiv_Z} \cap {\equiv_{Z'}}$ with the witnesses of $Y$, which are those
+of $Z$ and of $Z'$. It satisfies (O1) and (O2), since $Y$ does; (O3),
+since $n \equiv_Z n'$ and $n \equiv_{Z'} n'$ give
+$n_i \equiv_Z n'_{\omega_{nn'}(i)}$ and
+$n_i \equiv_{Z'} n'_{\omega_{nn'}(i)}$ with the same witness; and (O4), by
+coarsening. It solves $N$ and lies below $Z$ and $Z'$. The oriented
+congruences below $Y$ that solve $N$ are finitely many, and $Y$ is one of
+them, so their intersection $Z_0$, with the witnesses of $Y$, is one of
+them, the least. It is minimal for $N$, since an oriented congruence below
+$Z_0$ that solves $N$ lies below $Y$, hence above $Z_0$; and an oriented
+congruence below $Y$ that is minimal for $N$ lies above $Z_0$, hence equals
+it.
+\end{proof}
+
+\begin{lemma}[Discreteness]\label{lem:contraction-discrete}
+Let $Y$ be an oriented congruence of $C$ minimal for a matching $N$, and
+let $M$ be a set of nodes that holds the roots of the pairs of $N$ and the
+children of its $f$-nodes. Then every node outside $M$ is alone in its
+class.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $Y_M$ relate two nodes when they are equal, or lie in $M$ and are
+related by $Y$, with the witnesses of $Y$. It satisfies (O1) and (O2),
+since $Y$ does, and (O3), since the children of the nodes of $M$ lie in
+$M$; (O4) holds by coarsening. It lies below $Y$ and solves $N$, so
+$Y_M = Y$.
+\end{proof}
+
+\begin{lemma}[Above a quotient]\label{lem:contraction-quotient}
+Let $Y_1$ be an oriented congruence of $C$. Fix an $f$-node $n_A$ in each
+$f$-class $A$ of $Y_1$, so that the children of $A$ in $C_{Y_1}$ are the
+classes $A_i := [(n_A)_i]$, and let $\rho_n := \omega_{n n_A}$, a witness
+of $Y_1$, for each $f$-node $n$ of $A$. For an oriented congruence
+$Y \ge Y_1$, let $\bar Y$ relate two classes of $Y_1$ when their nodes are
+related by $Y$, with the witness $\omega^Y_{n_A n_B}$ for two $f$-classes
+$A$ and $B$. For an oriented congruence $Z$ of $C_{Y_1}$, let $\check Z$
+relate two nodes $n$ and $n'$ of $C$ when $[n] \equiv_Z [n']$, with the
+witness $\rho_{n'}^{-1} \, \omega^Z_{[n][n']} \, \rho_n$ for two
+$f$-nodes. Then $Y \mapsto \bar Y$ and $Z \mapsto \check Z$ are inverse
+bijections between the oriented congruences $Y \ge Y_1$ of $C$ and the
+oriented congruences of $C_{Y_1}$, and both keep the order. Moreover, $Y$
+solves a matching $N$ exactly when $\bar Y$ does, and taking unions of
+classes is an isomorphism from $(C_{Y_1})_{\bar Y}$ to $C_Y$ that carries
+the $f$-classes of $\bar Y$ to those of $Y$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For an $f$-node $n$ of an $f$-class $A$ of $Y_1$, (O3) for $Y_1$ gives
+$n_i \equiv_{Y_1} (n_A)_{\rho_n(i)}$, that is,
+\begin{leftdisplay}
+[n_i] = A_{\rho_n(i)} \qquad (1 \le i \le k_f).
+\end{leftdisplay}
+
+\emph{The relation $\bar Y$.} Since $Y \ge Y_1$, each class of $Y$ is a
+union of classes of $Y_1$; so $\bar Y$ is an equivalence relation, taking
+unions is a bijection from its classes to those of $Y$, and a class of
+$\bar Y$ holds an $f$-class exactly when its union holds an $f$-node.
+(O1) and (O2) hold since they hold for $Y$. For (O3), let
+$A \equiv_{\bar Y} B$ be $f$-classes and $\omega := \omega^Y_{n_A n_B}$;
+then $(n_A)_i \equiv_Y (n_B)_{\omega(i)}$, by (O3) for $Y$, that is,
+$A_i \equiv_{\bar Y} B_{\omega(i)}$. Taking unions carries children to
+children, in order: the children of a class of $\bar Y$ are the classes
+of the $A_i$ for its $f$-classes $A$, and by the display the class in $Y$
+of the child $n_i$ of an $f$-node $n \in A$ is the union of the class of
+$A_{\rho_n(i)}$; for $n := n_A$ the two lists of children agree. So
+taking unions is an isomorphism from $(C_{Y_1})_{\bar Y}$ to $C_Y$, roots
+included, and (O4) for $Y$ gives (O4) for $\bar Y$.
+
+\emph{The relation $\check Z$.} It is an equivalence relation, and (O1)
+holds, since related $f$-nodes lie in related $f$-classes of $C_{Y_1}$,
+which have one symbol. For (O2), $\omega^{\check Z}_{nn} =
+\rho_n^{-1} \rho_n$ is the identity, and
+\begin{leftdisplay}
+\omega^{\check Z}_{n'n''} \, \omega^{\check Z}_{nn'}
+  = \rho_{n''}^{-1} \, \omega^Z_{[n'][n'']} \, \omega^Z_{[n][n']} \,
+    \rho_n
+  = \omega^{\check Z}_{nn''},
+\end{leftdisplay}
+by (O2) for $Z$. For (O3), let $n \equiv_{\check Z} n'$ be $f$-nodes in
+the classes $A$ and $B$ of $Y_1$, and $\omega := \omega^Z_{AB}$; by the
+display, $[n_i] = A_{\rho_n(i)}$ and
+$[n'_{\rho_{n'}^{-1} \omega \rho_n(i)}] = B_{\omega \rho_n(i)}$, and these
+are related by (O3) for $Z$. Taking classes in $Y_1$ is a bijection from
+the classes of $\check Z$ to those of $Z$ that, by the display, carries
+children to children, so a cycle of classes of $\check Z$ would give one
+of $Z$; this is (O4). Finally, $\check Z \ge Y_1$: if $n \equiv_{Y_1} n'$,
+then $[n] = [n']$, so $n \equiv_{\check Z} n'$, with the witness
+$\rho_{n'}^{-1} \rho_n = \omega_{n_A n'} \, \omega_{n n_A} =
+\omega_{nn'}$ of $Y_1$, by (O2) for $Y_1$.
+
+\emph{Inverse bijections.} The relation $\bar{\check Z}$ relates two
+classes $A$ and $B$ when $A \equiv_Z B$, with the witness
+$\rho_{n_B}^{-1} \, \omega^Z_{AB} \, \rho_{n_A} = \omega^Z_{AB}$, as
+$\rho_{n_A} = \omega_{n_A n_A}$ is the identity. The relation
+$\check{\bar Y}$ relates $n$ and $n'$ when $n \equiv_Y n'$, as the classes
+of $Y$ are unions of classes of $Y_1$, with the witness
+\begin{leftdisplay}
+\rho_{n'}^{-1} \, \omega^Y_{n_A n_B} \, \rho_n
+  = \omega^Y_{n_B n'} \, \omega^Y_{n_A n_B} \, \omega^Y_{n n_A}
+  = \omega^Y_{nn'}
+\end{leftdisplay}
+for $f$-nodes $n \in A$ and $n' \in B$, since $Y \ge Y_1$ has the
+witnesses of $Y_1$, and by (O2) for $Y$. Both maps keep inclusions and
+witnesses, hence the order. Finally, $Y$ solves $N$ when it relates the
+roots of each pair, that is, when $\bar Y$ relates their classes, which
+are the roots of $C_{Y_1}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:contraction-witnessed} (Witnessed contraction is staged)]
+Write $w(Y) := \prod_f \lambda_f^{m_f(Y)} \nu_f^{d_f(Y)}$, so that
+$\ctr{C}{N} = \sum_Y w(Y) \, \res_Y$ over the oriented congruences $Y$
+minimal for $N$.
+
+\emph{Configurations, (C1) and (C2).} An isomorphism $(\phi, \delta)$ from
+$C$ to $C'$ carries an oriented congruence $Y$ of $C$ to the one of $C'$
+that relates $\phi(n)$ and $\phi(n')$ when $n \equiv_Y n'$, with the
+witness $\delta_{n'} \, \omega_{nn'} \, \delta_n^{-1}$: (O1) and (O2) are
+carried over, (O3) holds since $\phi(n)_j = \phi(n_{\delta_n^{-1}(j)})$,
+and $\phi$ carries classes and their children to classes and their
+children. This is a bijection that keeps the order and the matchings
+solved, and $\phi$ induces isomorphisms of the quotients and of the
+residuals, with the same merges and discarded classes. So $\ctr{C}{N}$
+depends only on the configuration of $C$, and transport, which renames
+positions and keeps nodes, gives (C2). Every residual has the types of $C$
+on $S \setminus \bigcup N$, which is (C1).
+
+\emph{Locality (C3).} Let $N$ be a matching of $C$ and $C'$ another term
+graph. By Lemma~\ref{lem:contraction-discrete}, with $M$ the nodes of $C$,
+an oriented congruence of $C C'$ minimal for $N$ leaves every node of $C'$
+alone, so it is $Y \sqcup 1$: its part $Y$ on $C$, which is an oriented
+congruence of $C$ since $C$ holds the children of its nodes, together
+with the identity on $C'$. This $Y$ is minimal for $N$, since $Y' \le Y$
+solving $N$ gives $Y' \sqcup 1 \le Y \sqcup 1$. Conversely, if $Y$ is
+minimal for $N$, then $Y \sqcup 1$ is an oriented congruence of $C C'$,
+with the quotient $C_Y C'$, and it is minimal for $N$: an oriented
+congruence below it leaves the nodes of $C'$ alone, and its part on $C$
+lies below $Y$ and solves $N$. The nodes of $C'$ stay classes on their
+own, reachable from the roots of $C'$, so $Y$ and $Y \sqcup 1$ have the
+same merges and discarded classes, and $\res_{Y \sqcup 1} = \res_Y \, C'$.
+Hence $\ctr{(C C')}{N} = (\ctr{C}{N}) \, C'$.
+
+\emph{Staging (C4).} The identity relation, with identity witnesses, lies
+below every oriented congruence and solves $\emptyset$; it merges and
+discards nothing, and its quotient is $C$, so $\ctr{C}{\emptyset} = C$.
+Let $N = N_1 \cup N_2$ be a matching of $C$ with $N_1 \cap N_2 =
+\emptyset$. For $Y$ minimal for $N$, let $Y_1$ be the least oriented
+congruence below $Y$ that solves $N_1$, which is minimal for $N_1$
+(Lemma~\ref{lem:contraction-meets}). By
+Lemma~\ref{lem:contraction-quotient}, $\bar Y$ is an oriented congruence
+of $C_{Y_1}$ that solves $N$, hence $N_2$, and it is minimal for $N_2$:
+if $Z \le \bar Y$ solves $N_2$, then $\check Z \le Y$ solves $N_1$, being
+above $Y_1$, and $N_2$, so $\check Z = Y$ and $Z = \bar Y$. The nodes of
+$\res_{Y_1}$ hold the roots of the pairs of $N_2$ and the children of
+their $f$-nodes, so by Lemma~\ref{lem:contraction-discrete} $\bar Y$
+leaves the other nodes of $C_{Y_1}$ alone: $\bar Y = Y_2 \sqcup 1$, where
+$Y_2$, the part of $\bar Y$ on $\res_{Y_1}$, is an oriented congruence of
+$\res_{Y_1}$ that solves $N_2$.
+
+Conversely, for every oriented congruence $Y_2$ of $\res_{Y_1}$,
+$Y_2 \sqcup 1$ is an oriented congruence of $C_{Y_1}$: a cycle of its
+classes through a class of $\res_{Y_1}$ stays in $\res_{Y_1}$, which holds
+the children of its nodes, and the other nodes form no cycle. An oriented
+congruence below $Y_2 \sqcup 1$ leaves the other nodes alone, and its
+part on $\res_{Y_1}$ lies below $Y_2$; so $Y_2 \sqcup 1$ is minimal for
+$N_2$ exactly when $Y_2$ is. In particular the $Y_2$ above is minimal for
+$N_2$. Now let $Y_1$ be minimal for $N_1$, $Y_2$ an oriented congruence
+of $\res_{Y_1}$ minimal for $N_2$, and $Y$ the oriented congruence of $C$
+above $Y_1$ with $\bar Y = Y_2 \sqcup 1$
+(Lemma~\ref{lem:contraction-quotient}). It solves $N$, and it is minimal
+for $N$: by Lemma~\ref{lem:contraction-meets}, $Y_1$ is the least
+oriented congruence below $Y$ that solves $N_1$, so an oriented
+congruence $Y' \le Y$ that solves $N$ lies above $Y_1$, and then
+$\bar{Y'} \le Y_2 \sqcup 1$ solves $N_2$, so $\bar{Y'} = Y_2 \sqcup 1$
+and $Y' = Y$. By Lemma~\ref{lem:contraction-quotient} the two
+constructions are inverse: $Y \mapsto (Y_1, Y_2)$ is a bijection from the
+oriented congruences minimal for $N$ to the pairs of an oriented
+congruence $Y_1$ minimal for $N_1$ and an oriented congruence $Y_2$ of
+$\res_{Y_1}$ minimal for $N_2$.
+
+The $f$-nodes of $C_{Y_1}$ are the $f$-classes of $Y_1$, the $f$-classes
+of $\bar Y$ correspond to those of $Y$
+(Lemma~\ref{lem:contraction-quotient}), and $\bar Y = Y_2 \sqcup 1$
+merges no node outside $\res_{Y_1}$, so
+\begin{leftdisplay}
+m_f(Y) = m_f(Y_1) + m_f(\bar Y) = m_f(Y_1) + m_f(Y_2).
+\end{leftdisplay}
+Under the isomorphism from $(C_{Y_1})_{\bar Y}$ to $C_Y$, the classes
+reachable from the roots of $S \setminus \bigcup N$, which lie in
+$\res_{Y_1}$, are the classes of $Y_2$ reachable from them in
+$\res_{Y_1}$. So $\res_Y$ is isomorphic to $\res_{Y_2}$, and the
+$f$-classes outside $\res_Y$ are the $f$-nodes of $C_{Y_1}$ outside
+$\res_{Y_1}$ and the $f$-classes of $Y_2$ outside $\res_{Y_2}$:
+\begin{leftdisplay}
+d_f(Y) = d_f(Y_1) + d_f(Y_2).
+\end{leftdisplay}
+So $w(Y) = w(Y_1) \, w(Y_2)$, with $0^0 = 1$, and
+\begin{leftdisplay}
+\ctr{C}{N} = \sum_{Y_1} w(Y_1) \sum_{Y_2} w(Y_2) \, \res_{Y_2}
+  = \sum_{Y_1} w(Y_1) \, \ctr{\res_{Y_1}}{N_2}
+  = \ctr{(\ctr{C}{N_1})}{N_2}.
+\end{leftdisplay}
+
+\emph{Realisation (R).} The configurations $[\sy a^s(x)]$, on one
+variable node, and $[x]$, a plain term, have each type, and
+$[\sy a^+(x), \sy a^-(y)]$ contracts along its pair to $\emptyconf$, by
+the one oriented congruence minimal for it, which relates $x$ and $y$ and
+merges and discards no $f$-node.
+
+\emph{Unitarity (U).} Let $G_f$ be nontrivial, so that $k := k_f \ge 2$.
+Let $C$ have the variable nodes $x_1, \dots, x_k, y_1, \dots, y_k$ and
+the $f$-nodes $n := f(x_1, \dots, x_k)$ and $n' := f(y_1, \dots, y_k)$,
+with a position on $\sy a^+$ and a plain position with the root $n$, a
+position on $\sy a^-$ with the root $n'$, and plain positions with the
+roots $x_i$ and $y_i$, for each $i$. An oriented congruence solves the
+pair $P$ on $\sy a$ when it relates $n$ and $n'$, with some witness
+$\omega \in G_f$, and then it relates $x_i$ and $y_{\omega(i)}$ for each
+$i$, by (O3). For each $\omega$, the relation $Y_\omega$ with the classes
+$\{n, n'\}$ and $\{x_i, y_{\omega(i)}\}$, and the witness $\omega$, is an
+oriented congruence; so the $Y_\omega$ are the oriented congruences
+minimal for $P$. Each merges one $f$-node and discards nothing, as the
+plain position on $n$ keeps $\{n, n'\}$. In its residual $R_\omega$, the
+plain positions on $x_1, \dots, x_k$ have distinct roots, and the one on
+$y_j$ has the root of the one on $x_{\omega^{-1}(j)}$; an isomorphism keeps
+roots, so the $R_\omega$ are pairwise not isomorphic, and
+\begin{leftdisplay}
+\ctr{C}{P} = \lambda_f \sum_{\omega \in G_f} R_\omega
+\end{leftdisplay}
+is $\zs$ or one configuration only if $\lambda_f = 0$. Conversely, let
+$\lambda_f = 0$ when $G_f$ is not trivial, $\lambda_f = 1$ otherwise, and
+$\nu_f = 1$ for all $f$. Let $L$ be the least equivalence relation that
+relates the roots of each pair of $N$ and relates $n_i$ to $n'_i$, for
+every $i$, whenever it relates two $f$-nodes $n$ and $n'$ of the same
+symbol. An oriented congruence with identity witnesses that solves $N$
+contains $L$, by (O1) and (O3); if there is one, $L$ with identity
+witnesses satisfies (O1), as it lies in that one, (O2) and (O3), by its
+definition, and (O4), by coarsening. So $L$ is the least such oriented
+congruence; it is minimal for $N$, since an oriented congruence below it
+has identity witnesses, and it is the only such oriented congruence
+minimal for $N$. An oriented congruence $Y$
+minimal for $N$ with $w(Y) \ne 0$ merges no two nodes of a symbol with a
+nontrivial group, so all its witnesses are identities, and $Y = L$.
+Hence $\ctr{C}{N}$ is $\zs$ or $w(L) \res_L$, and $w(L)$ is $0$ or $1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:contraction-averages} (Witnessed contraction averages orientations)]
+\emph{The average.} An isomorphism $(\phi, \delta)$ from $C$ to $C'$ is
+one of the free theory from $C^\gamma$ to $C'^{\gamma'}$, where
+$\gamma'_{\phi(n)} := \delta_n \gamma_n$, and $\gamma \mapsto \gamma'$ is a
+bijection; so $\Avg(C)$ depends only on the configuration of $C$. The
+orientations of $C C'$ are the pairs of orientations of $C$ and $C'$, so
+$\Avg(C C') = \Avg(C) \, \Avg(C')$, and positions and types are kept. The
+identity of nodes, with $\delta_n := \gamma_n^{-1}$, is an isomorphism
+from $C$ to $C^\gamma$ read in the theory; so the configurations of
+$\Avg(C)$ and of $\Avg(C')$ are disjoint when $C$ and $C'$ are not
+isomorphic, and their coefficients are positive. Hence $\Avg$ is an
+injective algebra homomorphism.
+
+\emph{Compatible orientations.} The free theory has identity witnesses,
+so an oriented congruence of $C^\gamma$ is an equivalence relation with
+(O1), (O4) and $n_{\gamma_n(j)} \equiv n'_{\gamma_{n'}(j)}$ for related
+$f$-nodes; with $i := \gamma_n(j)$, these are the oriented congruences of
+$C$ with the witnesses $\omega_{nn'} = \gamma_{n'} \gamma_n^{-1}$, which
+we call \emph{compatible} with $\gamma$. They have the same classes in
+both, and an oriented congruence of $C$ below a compatible one is
+compatible. So a compatible oriented congruence is minimal for $N$ in $C$
+exactly when it is minimal for $N$ in $C^\gamma$. By the proof of
+Proposition~\ref{prop:contraction-witnessed}, at most one oriented
+congruence of $C^\gamma$ is minimal for $N$, so $\ctr{C^\gamma}{N}$ is the
+residual in $C^\gamma$ of the oriented congruence of $C$ minimal for $N$
+and compatible with $\gamma$, if there is one, and $\zs$ otherwise.
+
+\emph{Counting.} Let $Y$ be minimal for $N$, with an $f$-node $n_A$ fixed
+in each $f$-class $A$. An orientation $\gamma$ is compatible with $Y$
+exactly when $\gamma_n = \omega_{n_A n} \gamma_{n_A}$ for every $f$-node
+$n$ of every $f$-class $A$, by (O2); so these orientations correspond to
+the orientations $\beta$ of $C_Y$, with $\beta_A := \gamma_{n_A}$, and the
+quotient of $C^\gamma$ is $(C_Y)^\beta$, since the children of $A$ in it
+are the classes $[(n_A)_{\beta_A(i)}]$. The residual of $Y$ in $C^\gamma$
+is therefore $(\res_Y)^{\beta'}$, for the restriction $\beta'$ of $\beta$
+to $\res_Y$, and each orientation of $\res_Y$ is the restriction of
+$\prod_f \lvert G_f\rvert^{d_f(Y)}$ orientations of $C_Y$. As $C$ has
+$m_f(Y) + d_f(Y)$ more $f$-nodes than $\res_Y$,
+$\lvert G_C\rvert = \lvert G_{\res_Y}\rvert \prod_f
+\lvert G_f\rvert^{m_f(Y) + d_f(Y)}$, and
+\begin{leftdisplay}
+\ctr{\Avg(C)}{N}
+  &= \frac{1}{\lvert G_C\rvert} \sum_\gamma \ctr{C^\gamma}{N}
+  = \sum_Y \frac{\prod_f \lvert G_f\rvert^{d_f(Y)}}{\lvert G_C\rvert}
+    \sum_{\beta'} (\res_Y)^{\beta'}\\
+  &= \sum_Y \prod_f \lvert G_f\rvert^{-m_f(Y)} \, \Avg(\res_Y)
+  = \Avg(\ctr{C}{N}),
+\end{leftdisplay}
+for $\lambda_f = 1/\lvert G_f\rvert$ and $\nu_f = 1$.
+
+\emph{Operators.} $\Avg$ keeps positions and types and carries
+contraction to contraction, so it carries $\D_B$ and $\cp_{B,R}$ to
+$\D_B$ and $\cp_{B,R}$; extended coefficientwise to series, it is
+multiplicative, so it commutes with exponentials and logarithms, and
+$\Avg(S_B) = (\Avg S)_B$.
+
+\emph{Unfolding.} For a term graph $C$ of the free theory, let $t_n$
+unfold the node $n$ into a term, with a variable $x_v$ for each variable
+node $v$, distinct for distinct nodes; at each position $r$, $U(C)$ holds
+the literal of the type $\typ(r)$ with the argument
+$t_{\operatorname{root}(r)}$, or the plain term
+$t_{\operatorname{root}(r)}$. It depends only on the configuration of $C$,
+keeps positions and types, and is multiplicative. By the proof of
+Proposition~\ref{prop:contraction-witnessed}, $\ctr{C}{N}$ is $\res_L$ for
+the least oriented congruence $L$ that solves $N$, if there is one, and
+$\zs$ otherwise. If $L$ exists, choose a variable node $v_A$ in each
+variable class $A$ of $C_L$, let $u_A$ unfold the class $A$ of $C_L$,
+with the variable $x_{v_A}$ for each variable class $A$, and let
+$\theta := \{x_v \mapsto u_{[v]}\}$. By induction on nodes,
+$t_n \theta = u_{[n]}$, as the children of $[n]$ are
+$[n_1], \dots, [n_k]$; so $\theta$ unifies the equations
+$t_{\operatorname{root}(r)} \eqd t_{\operatorname{root}(r')}$ of the pairs
+of $N$. If $\theta'$ unifies them, the relation
+$t_n \theta' = t_{n'} \theta'$ is an oriented congruence that solves $N$:
+equal terms $f(\dots)$ and $g(\dots)$ have $f = g$ and equal arguments,
+and a cycle of classes would make a term a proper subterm of itself. So
+it holds $L$, and $u_A \theta' = t_n \theta'$ for every node $n$ of a
+class $A$, by induction on classes. Hence $x_v \theta \theta' =
+u_{[v]} \theta' = x_v \theta'$, while $\theta$ fixes the other variables,
+so $\theta' = \theta \theta'$: $\theta$ is a principal unifier. When $L$
+does not exist there is no unifier. In both cases
+$\ctr{U(C)}{N} = U(\ctr{C}{N})$, as the remaining terms
+$t_{\operatorname{root}(r)} \theta = u_{[\operatorname{root}(r)]}$ are
+those of $U(\res_L)$. As for $\Avg$, $U$ commutes with $\D_B$,
+$\cp_{B,R}$, exponentials and logarithms, which gives the last display of
+the proposition.
 \end{proof}
