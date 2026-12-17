@@ -1362,15 +1362,15 @@ $P = 0$, then $b'_1(1) = b_1(1) = 0$, while $b'_1(1) = \sum_j j!\, k'_j$;
 so $P' = 0$, and likewise if $P' = 0$. Otherwise let $D$ and $k_D$ be the
 degree and the leading coefficient of $P$, and write $P(x) = k_D x^D \hat
 P(x)$, with $\hat P(x) = 1 + \sum_{s = 1}^D p_s x^{-s}$ and $p_s :=
-k_{D-s}/k_D \geq 0$. For a function $F$ on $(0, \infty)$, a set $I
+k_{D-s}/k_D \geq 0$. For a function $F$ on $(0, \infty)$, a set $R
 \subseteq (0, \infty)$ and an integer $m \geq 0$, let
 \begin{leftdisplay}
-&\langle F; I \rangle_m := \frac{1}{m!} \int_I F(x)\, x^m e^{-x}\, dx,
+&\langle F; R \rangle_m := \frac{1}{m!} \int_R F(x)\, x^m e^{-x}\, dx,
 \end{leftdisplay}
 and $\langle F \rangle_m := \langle F; (0, \infty) \rangle_m$. As
 $\langle 1 \rangle_m = 1$, $\langle x \rangle_m = m + 1$ and $\langle (x -
-m - 1)^2 \rangle_m = m + 1$, the set $I$ of the $x$ with $|x - m - 1| \geq
-\nu$, for $\nu > 0$, has $\langle 1; I \rangle_m \leq (m + 1)/\nu^2$. Now
+m - 1)^2 \rangle_m = m + 1$, the set $R$ of the $x$ with $|x - m - 1| \geq
+\nu$, for $\nu > 0$, has $\langle 1; R \rangle_m \leq (m + 1)/\nu^2$. Now
 $b_n(1) = k_D^n\, (Dn)!\, \vartheta_n$, with $\vartheta_n := \langle \hat
 P^n \rangle_{Dn}$; if $D = 0$, $\vartheta_n = 1$.
 
@@ -1390,9 +1390,9 @@ P^n \rangle_{Dn}$; if $D = 0$, $\vartheta_n = 1$.
   and continuous at $D$, then $\langle F(x/n); [\varepsilon n, \infty)
   \rangle_{Dn} \to F(D)$. Indeed, given $\mu > 0$ and $\nu \in (0, D -
   \varepsilon]$ with $|F(u) - F(D)| \leq \mu$ for $|u - D| \leq \nu$, the
-  difference is at most $\mu$ plus a bounded multiple of $\langle 1; I
-  \rangle_{Dn}$, for the set $I$ of the $x$ with $|x - Dn - 1| \geq \nu n -
-  1$, which contains $(0, \varepsilon n)$; and $\langle 1; I \rangle_{Dn}
+  difference is at most $\mu$ plus a bounded multiple of $\langle 1; R
+  \rangle_{Dn}$, for the set $R$ of the $x$ with $|x - Dn - 1| \geq \nu n -
+  1$, which contains $(0, \varepsilon n)$; and $\langle 1; R \rangle_{Dn}
   \leq (Dn + 1)/(\nu n - 1)^2$ once $\nu n > 1$.
 \end{itemize}
 With $F(u) := e^{p_1/u}$, these give $\vartheta_n \to e^{p_1/D}$.

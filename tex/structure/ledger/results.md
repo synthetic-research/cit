@@ -6621,7 +6621,7 @@ interactions (Proposition~\ref{one-partner:two-classes}).
 - Status: by hand, proof in the paper
 - Cites: [Proposition B.8](#str-218), [Remark B.9](#str-239), [Proposition B.11](#str-219), [Lemma B.16](#str-242), [Lemma B.17](#str-243).
 - Cited by: [Remark B.14](#str-222).
-- Fingerprint `400d2fde938e4e4b`, proofs `1f9b26cdfb08bb6e`.
+- Fingerprint `400d2fde938e4e4b`, proofs `876041765207ad2d`.
 
 ```latex
 Let $\gamma$ be a completion, $H$ a set of symbols, and $X$ and $Y$ ground
