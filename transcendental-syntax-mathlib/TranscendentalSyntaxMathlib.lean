@@ -122,3 +122,5 @@ import TranscendentalSyntaxMathlib.Analysis.PrimitiveWords
 import TranscendentalSyntaxMathlib.Analysis.ForcedLogarithm
 import TranscendentalSyntaxMathlib.Analysis.ForcedDeterminant
 import TranscendentalSyntaxMathlib.Analysis.SignedMeasurements
+import TranscendentalSyntaxMathlib.ContractionSystems.TypedSets
+import TranscendentalSyntaxMathlib.ContractionSystems.Independence
