@@ -5301,7 +5301,7 @@ occurrences, then
 <a id="str-171"></a>
 
 - Label `conclusion:p-subgroups`; [sections/s9-conclusion.tex:167–178](../sections/s9-conclusion.tex#L167); Section 9.2 (Minimality and full abstraction).
-- Proofs: [sections/app-one-partner.tex:2262–2330](../sections/app-one-partner.tex#L2262).
+- Proofs: [sections/app-one-partner.tex:2263–2331](../sections/app-one-partner.tex#L2263).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.3](#str-180), [Lemma B.7](#str-217), [Lemma B.6](#str-216), [Lemma B.5](#str-215), [Lemma 2.3](#str-007).
 - Cited by: [Corollary 9.2](#str-172), [Corollary 9.3](#str-173).
@@ -5324,7 +5324,7 @@ of degree $n$.
 <a id="str-172"></a>
 
 - Label `conclusion:four-ports`; [sections/s9-conclusion.tex:194–202](../sections/s9-conclusion.tex#L194); Section 9.2 (Minimality and full abstraction).
-- Proofs: [sections/app-one-partner.tex:2332–2345](../sections/app-one-partner.tex#L2332).
+- Proofs: [sections/app-one-partner.tex:2333–2346](../sections/app-one-partner.tex#L2333).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 9.1](#str-171), [Lemma B.5](#str-215).
 - Fingerprint `5b9fe204d29219f7`, proofs `c26fd5433a4103ab`.
@@ -5344,7 +5344,7 @@ as $C_2$, $C_2$ and $C_2$, all six of one degree.
 <a id="str-173"></a>
 
 - Label `conclusion:finitely-many-degrees`; [sections/s9-conclusion.tex:215–224](../sections/s9-conclusion.tex#L215); Section 9.2 (Minimality and full abstraction).
-- Proofs: [sections/app-one-partner.tex:2347–2354](../sections/app-one-partner.tex#L2347).
+- Proofs: [sections/app-one-partner.tex:2348–2355](../sections/app-one-partner.tex#L2348).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 9.1](#str-171).
 - Fingerprint `b95da2f9e52d5024`, proofs `4c879ed357d5d2c1`.
@@ -7183,11 +7183,11 @@ counts the minimal interactions over $Q + W + W$ accepted on $H$.
 <a id="str-241"></a>
 
 - Label `one-partner:two-classes`; [sections/app-one-partner.tex:1605–1624](../sections/app-one-partner.tex#L1605); Section B.4 (When weights decide).
-- Proofs: [sections/app-one-partner.tex:1902–2253](../sections/app-one-partner.tex#L1902).
+- Proofs: [sections/app-one-partner.tex:1902–2254](../sections/app-one-partner.tex#L1902).
 - Status: by hand, proof in the paper
 - Cites: [Remark B.12](#str-301), [Remark B.10](#str-239), [Lemma B.24](#str-306), [Proposition B.13](#str-219), [Lemma B.22](#str-242), [Lemma B.23](#str-243).
 - Cited by: [Remark B.18](#str-222), [Lemma B.24](#str-306).
-- Fingerprint `513bf1c3500c9635`, proofs `d1c2ca97a3429d64`.
+- Fingerprint `513bf1c3500c9635`, proofs `41f944749b20e586`.
 
 ```latex
 Let $\gamma$ be a completion, $H$ a set of symbols, and $X$ and $Y$ ground
