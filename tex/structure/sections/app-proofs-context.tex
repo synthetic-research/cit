@@ -2231,6 +2231,633 @@ the lone instance of $[\lambda]$ is accepted, with the residual
 $[\lambda]$.
 \end{proof}
 
+The counts beside a context can also be read with the whole framed fibres,
+infinite ones included. For a groupoid $Z$ over $\Rc$ with degrees, finite
+in each degree, and a labelled list $L$, write, as in
+Appendix~\ref{context:app-framed}, $F_Z(L)$ for the union of the framed
+fibres $F_Z(n, L)$ over $n$, and $k_\sharp \colon F_Z(L) \to F_Z(L')$ for
+the bijection given by a morphism $k \colon L \to L'$ of $\Rc$, which
+sends the class of $(x, \psi)$ to that of $(x, \psi k^{-1})$; and write
+$\chi_Z(L; y)(1)$ for the number of the elements of $F_Z(L)$ that
+$y \in \Aut_{\Rc}(L)$ fixes, finite or not. For a programme $W$ and a set of
+expressions $O$, a \emph{shape beside $W$} is an interaction over
+$\Rc + W$, accepted on $\Sym$ relative to $O$, in which no link joins two
+instances of $\Rc$; these instances are its \emph{slots}, and the slot $v$
+carries a labelled list $L_v$.
+
+\begin{lemma}[Shapes beside a context]\label{context:lem-shapes}
+Let $Z$ be a groupoid over $\Rc$ with degrees, finite in each degree, $W$
+a programme, $O$ a set of expressions, $K'$ a labelled list, and
+$\mathcal{S}$ a finite set of classes of $W$. Consider the interactions
+over $Z + W$ with no link between two instances of $Z$, accepted on $\Sym$ relative to $O$, whose
+residuals are variants of $K'$ and whose instances of $W$ carry objects of
+exactly the classes $\mathcal{S}$. Their classes are at most countably
+many, and their number is
+\begin{leftdisplay}
+  \sum_{b} \Bigl|\, \prod_v F_Z(L_v) \Big/ \Aut(b) \Bigr|,
+\end{leftdisplay}
+where $b$ runs over one shape beside $W$ in each class of those whose
+residuals are variants of $K'$ and whose instances of $W$ carry objects of
+exactly the classes $\mathcal{S}$, the product runs over the slots of $b$,
+and an automorphism $(\phi, g)$ of $b$ sends a family $(f_v)_v$ to the
+family whose term at $\phi(v)$ is $(g_v)_\sharp f_v$. The term of $b$ is
+$0$ if some $F_Z(L_v)$ is empty, infinite if none is empty and one is
+infinite, and otherwise
+\begin{leftdisplay}
+  \frac{1}{|\Aut(b)|} \sum_{(\phi, g) \in \Aut(b)}\
+  \prod_{(v_1 \cdots v_l)} \chi_Z(L_{v_1};\, g_{v_l} \cdots g_{v_1})(1),
+\end{leftdisplay}
+the product running over the cycles of $\phi$ on the slots, with
+$\phi(v_i) = v_{i+1}$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The shapes beside $W$, their isomorphisms, their slots as leaves, the lists
+of the slots as inputs and the residuals as outputs form a polynomial from
+$\Rc$ to $\Rc$, as in Definition~\ref{def:polynomial-execution}, with the
+instances of $W$ kept inside the shapes. The proof of
+Theorem~\ref{thm:representation} uses only Lemma~\ref{lem:transport}, and
+it shows that sending $(b, (x_v, \omega_v)_v)$ to the interaction over
+$Z + W$ with the objects $x_v$ at the slots, the instances of $W$ unchanged
+and the links at the slots moved by $(v, r) \mapsto (v, \omega_v(r))$ is an
+equivalence from the extension of this polynomial at $Z$ onto the groupoid
+of the interactions over $Z + W$ with no link between two instances of $Z$,
+accepted on $\Sym$ relative to $O$, keeping the residuals up to variants
+and the classes of $W$ that are met: an interaction is the image of the
+shape made by putting the list $p(x_v)$ in place of each object $x_v$ of
+$Z$, with identity frames. Over
+one shape $b$, the objects of the extension up to the morphisms over the
+identity of $b$ are the families of $\prod_v F_Z(L_v)$, and, by
+$(\dagger)$ of Definition~\ref{def:extension}, a morphism over an
+automorphism $(\phi, g)$ of $b$ carries the family $([x_v, \omega_v])_v$ to
+$([x_v, \omega_v g_v^{-1}])_{\phi(v)}$. So the classes are the orbits of
+the groups $\Aut(b)$ on these products, over the classes of shapes.
+
+A shape whose term is not $0$ is determined, up to isomorphism, by
+finitely many instances, each carrying a variant of the list of an object
+of $Z$, which has countably many classes, or one of the finitely many
+objects of the classes $\mathcal{S}$ in a skeletal presentation of $W$,
+and by finitely many links; so there are countably many classes of such
+shapes, and each $F_Z(L_v)$ is countable, as $Z$ is finite in each degree.
+The group
+$\Aut(b)$ is finite, as the hom-sets of $\Rc$ and of $W$ are. A finite group
+has infinitely many orbits on an infinite set, and, on a finite one,
+Burnside's lemma counts them as the average number of fixed points. A
+family is fixed by $(\phi, g)$ when $f_{\phi(v)} = (g_v)_\sharp f_v$ for
+every slot $v$; along a cycle $(v_1 \cdots v_l)$ it is then determined by
+$f_{v_1}$, which must be fixed by $(g_{v_l} \cdots g_{v_1})_\sharp$, the
+action of the holonomy on $F_Z(L_{v_1})$ of
+Definition~\ref{def:character}; this gives the product.
+\end{proof}
+
+With $Z := X_H$, Corollary~\ref{cor:laws}(3) and
+Lemma~\ref{context:lem-closure}(1) turn this into the counts of
+$(X + W)_{\Sym}$, for $W$ free of $H$ and $O := \ob(X) \cup \ob(W)$: the
+number of its classes over $K'$ is the sum, over the finite sets
+$\mathcal{S}$, of the numbers of the lemma for $Z^*$, each at most
+countable. The proof of Theorem~\ref{context:thm-sm-counts}(1) reads the
+finite terms through the characters at the linked positions; the lemma
+reads them through the whole characters, and it shows which terms are
+infinite. When two modules $X$ and $Y$ have $Q_X = Q_Y$, a shape beside $W$
+whose slots carry lists of objects of $Z^*$ and of $V^*$ is accepted
+relative to $O$ exactly when it is relative to $O' := \ob(Y) \cup \ob(W)$:
+by the proof of Lemma~\ref{context:lem-closure}(2), a label of $Z^*$ or of
+$V^*$ lies in $\Req(O)$, or in $\Req(O')$, exactly when it is a public
+literal in $Q_X \cup \Req(\Omega)$, and a label of $W$, which is public,
+lies in $\Req(O)$ exactly when it lies in $Q_X \cup \Req(\ob(W))$, that is,
+in $\Req(O')$.
+
+\subsubsection{Infinite totals}\label{context:app-infinite-totals}
+
+Here $X$ and $Y$ are modules with private symbols $H$ such that $Z := X_H$
+and $V := Y_H$ are finite in each degree; for a programme $W$ free of $H$,
+$\Omega$ is the set of its literal obligations, $O := \ob(X) \cup \ob(W)$
+and $O' := \ob(Y) \cup \ob(W)$. To show $X \cxc{H} Y$ it suffices, by the
+remark after Lemma~\ref{context:lem-shapes}, to show that for every such
+$W$, every finite set $\mathcal{S}$ of classes of $W$ and every list $K'$,
+the numbers of that lemma for $Z^*$ relative to $O$ and for $V^*$ relative
+to $O'$ agree. An infinite term masks the other factors of its shape, and
+the results below make this exact in three cases.
+
+A labelled list $K$ is \emph{split} into two parts $K_1$ and $K_2$, its
+sublists on a partition of its positions into two nonempty sets, when the
+parts share no variable and every automorphism of $K$ maps the positions of
+$K_1$ onto themselves. An automorphism then restricts to automorphisms of
+the parts, and a pair of automorphisms of the parts, whose renamings act on
+disjoint sets of variables, is an automorphism of $K$; so
+$\Aut_{\Rc}(K) = G_1 \times G_2$ with $G_i := \Aut_{\Rc}(K_i)$, and we
+write $\langle a, b \rangle$ for its elements. For a function $\chi$ on
+$G_1 \times G_2$ let
+\begin{leftdisplay}
+  \tilde\chi(\langle a, b \rangle) := \frac{1}{\varphi(N)^2}
+    \sum_{k, l} \chi(\langle a^k, b^l \rangle),
+\end{leftdisplay}
+the sum running over the pairs of integers $k, l$ between $1$ and
+$N := |G_1 \times G_2|$ that are prime to $N$, and $\varphi(N)$ being their
+number. It averages $\chi$ over the pairs of generators of the cyclic
+subgroups generated by $a$ and by $b$, each pair as often as the others.
+A function $m$ on a group is \emph{rational} when $m(c^k) = m(c)$ for
+every $c$ and every $k$ prime to the order of $c$; a permutation character
+is rational, as an element and the group it generates fix the same points.
+
+\begin{lemma}[Branch sums are rational]\label{context:lem-rational}
+Let $A$ be a finite group acting on a finite set, $G$ a group and
+$\mathrm{rot} \colon A \to G$ a homomorphism. For $c \in G$, let $m(c)$ be
+the sum, over the elements $\sigma \in A$ with $\mathrm{rot}(\sigma) = c$,
+of the numbers of points that $\sigma$ fixes. Then $m$ is rational.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $c$ have the order $d$, and let $k$ be prime to $d$. If $c$ is not in
+the image of $\mathrm{rot}$, neither is $c^k$, of which $c$ is a power, and
+both sums vanish. Otherwise $d$ divides $|A|$. By the Chinese remainder
+theorem there is an integer $k' \equiv k \pmod d$ with $k' \equiv 1$ modulo
+every prime that divides $|A|$ and not $d$; it is prime to $|A|$, as $k$ is
+prime to the primes that divide $d$. So $\sigma \mapsto \sigma^{k'}$ is a
+bijection of $A$, whose inverse is $\sigma \mapsto \sigma^{k''}$ for
+$k' k'' \equiv 1 \pmod{|A|}$. It maps the $\sigma$ with
+$\mathrm{rot}(\sigma) = c$ to elements with $\mathrm{rot} = c^{k'} = c^k$,
+and its inverse maps these back, as $c^{k k''} = c^{k' k''} = c$. As $k'$
+is prime to the order of $\sigma$, $\sigma^{k'}$ and $\sigma$ generate one
+group, and fix the same points. So $m(c^k) = m(c)$.
+\end{proof}
+
+\begin{theorem}[Split lists]\label{context:thm-split-lists}
+Let $Q_X = Q_Y$, and let $K$ be a list split into two parts $K_1$ and
+$K_2$ whose groups $G_1$ and $G_2$ are abelian. Suppose that, over $\Rc$
+and keeping degrees, $Z^* \simeq Z_0 + A$ and $V^* \simeq Z_0 + B$, where
+$A$ and $B$ have finitely many classes, all over $K$, and $Z_0$ has classes
+over $K_1$ and over $K_2$, infinitely many over one of them at least. If
+$\tilde\chi_A = \tilde\chi_B$, for $\chi_A := \chi_A(K; \cdot)(1)$ and
+$\chi_B := \chi_B(K; \cdot)(1)$, then $X \cxc{H} Y$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Fix $W$, $\mathcal{S}$ and $K'$ as above. Framed fibres add over sums and
+are kept by equivalences, so $F_{Z^*}(L) = F_{Z_0}(L) \sqcup F_A(L)$ and
+$F_{V^*}(L) = F_{Z_0}(L) \sqcup F_B(L)$; $A$ and $B$ add only at the
+variants of $K$, where $|F_A(K)| = \chi_A(1) = \tilde\chi_A(1) =
+\tilde\chi_B(1) = |F_B(K)|$. So the lists that carry objects of $Z^*$ are
+those that carry objects of $V^*$, and by the remark after
+Lemma~\ref{context:lem-shapes} the shapes with a term that is not $0$ are
+the same on both sides. Fix one, $b$, chosen by Lemma~\ref{lem:transport}
+so that each slot whose list is a variant of $K$ carries $K$ itself; call
+these slots \emph{$K$-slots}. Its fibres agree on both sides, except at the
+$K$-slots, where they have the same size.
+
+(i) If some fibre of $b$ is infinite, its term is infinite on both sides.
+
+(ii) Suppose that a $K$-slot $v$ is linked at a position of $K_1$ and at
+one of $K_2$, and that $b$ stays connected when $v$ is cut into two slots,
+carrying $K_1$ and $K_2$, each with the links at its positions. As $K_1$
+and $K_2$ share no variable, the cut has the equations of $b$ up to
+renaming, the labels and links of $b$, and its residual; no link joins two
+of its slots. So it is a shape beside $W$ of the same kind, and its fibres
+are those of $b$ except at the two new slots, where they are
+$F_{Z_0}(K_1)$ and $F_{Z_0}(K_2)$, as $A$ and $B$ have no object over a
+part, which has fewer positions than $K$. These are nonempty, and one is
+infinite; so its term is infinite on both sides.
+
+If some shape is in case (i) or (ii), both numbers are infinite, and they
+are equal, as both are countable. Otherwise every fibre of every shape is
+finite, and every $K$-slot linked on both parts disconnects its shape when
+it is cut alone. We show that then the term of $b$ depends on
+$\chi_{Z^*}(K; \cdot)(1) = \chi_{Z_0}(K; \cdot)(1) + \chi_A$ only through
+$\tilde\chi_{Z_0} + \tilde\chi_A$ and on the fibres of $Z_0$ at the other
+slots; this gives equal terms, hence equal numbers.
+
+\emph{The tree.} Cut all the $K$-slots of $b$ that are linked on both
+parts, and call the connected components of the result \emph{blobs}. Let
+$\mathcal{T}$ be the graph whose vertices are the blobs and whose edges are
+these $K$-slots, each joining the blob of its half on $K_1$ to that of its
+half on $K_2$. As $b$ is connected, so is $\mathcal{T}$; an edge that
+closed a cycle, or joined a blob to itself, could be cut alone without
+disconnecting $b$; so $\mathcal{T}$ is a tree. An automorphism
+$(\phi, g)$ of $b$ maps $K$-slots to $K$-slots, with
+$g_v \in G_1 \times G_2$, which maps the positions of $K_1$ onto themselves
+and keeps the linked ones; so it acts on $\mathcal{T}$, mapping the end on
+$K_1$ of each edge to the end on $K_1$ of its image. Hence it fixes the
+centre of $\mathcal{T}$, a vertex or an edge, and exchanges the ends of no
+edge.
+
+\emph{Branches.} Root $\mathcal{T}$ at its centre. For an edge $e$ other than the
+centre, let $j(e) \in \{1, 2\}$ be the part whose half lies at the end of
+$e$ away from the centre. The \emph{branch} $B_e$ is the interaction over
+$\Rc + W$ made of that half, its \emph{stub}, a slot carrying $K_{j(e)}$,
+and of the instances of the blobs beyond it, with the edges among them as
+whole $K$-slots, and all their links. Let $A_e$ be the group of the
+automorphisms of $B_e$ that fix the stub, $\mathrm{rot}(\sigma) \in
+G_{j(e)}$ the element by which $\sigma \in A_e$ acts on the stub,
+$\mathrm{fix}(\sigma)$ the number of the families over the slots of $B_e$
+other than the stub, in the fibres of $Z^*$, that $\sigma$ fixes, and
+\begin{leftdisplay}
+  m_e(c) := \sum_{\sigma \in A_e,\ \mathrm{rot}(\sigma) = c}
+    \mathrm{fix}(\sigma) \qquad (c \in G_{j(e)}),
+\end{leftdisplay}
+the \emph{branch sum}, rational by Lemma~\ref{context:lem-rational}. At a
+centre edge $e_0$, both halves are stubs of branches, $B^1$ and $B^2$, with
+the branch sums $m^1$ and $m^2$.
+
+\emph{Recursion.} Let $\beta$ be the blob at the end of $e$ away from the
+centre, or the centre blob. An automorphism of $B_e$ that fixes the stub,
+or of $b$, maps $\beta$ onto itself and permutes the edges below $\beta$.
+It is given by its action on $\beta$, an automorphism of the interaction
+$\beta$, whose instances include the halves in $\beta$ of these edges, and,
+for each edge $e'$ below $\beta$, by the isomorphism that it induces from
+$B_{e'}$ onto $B_{e''}$, $e''$ the image of $e'$, whose action on the stub
+is its action on the half of $e'$ beyond $\beta$. Conversely, as
+$\Aut_{\Rc}(K) = G_1 \times G_2$ and the blobs meet only at the edges, an
+automorphism of $\beta$ that permutes the halves of these edges, with such
+isomorphisms of branches, makes an automorphism. Fix an automorphism of
+$\beta$ that extends; then the branches of the edges of each of its cycles
+are isomorphic. For a cycle $(e'_1 \cdots e'_l)$ of the edges below
+$\beta$, let $j := j(e'_1)$ and $\rho \in G_{3-j}$ the product, around the
+cycle, of the actions on the halves in $\beta$. The isomorphisms from
+$B_{e'_t}$ onto $B_{e'_{t+1}}$ for $t < l$ may be chosen freely, each in a
+set of $|A_{e'_1}|$ elements, and then the last isomorphism is determined
+by the composite $\tau \in A_{e'_1}$ around the cycle, which may be any
+element. As in Lemma~\ref{context:lem-shapes}, the families on these
+$K$-slots and their branches that the automorphism fixes are determined by
+those on $e'_1$ and $B_{e'_1}$ that the holonomy fixes, whose number is
+$\chi_{Z^*}(K; h)(1)\, \mathrm{fix}(\tau)$, where $h$ has the components
+$\rho$ and $\mathrm{rot}(\tau)$. Summed over the choices, the cycle
+contributes $|A_{e'_1}|^{l - 1}\, M_{e'_1}(\rho)$, where $M_{e'}(\rho)$ is
+the sum of $\chi_{Z^*}(K; h_{\rho, c})(1)\, m_{e'}(c)$ over $c \in G_j$,
+$h_{\rho, c}$ having the components $\rho$ and $c$. At the slots of $\beta$
+that are not halves of edges, the factors are those of
+Lemma~\ref{context:lem-shapes}. So $m_e(c)$, or $|\Aut(b)|$ times the term
+of a shape with a centre blob, is the sum, over the automorphisms of
+$\beta$ that extend, and act on the stub as $c$ for $m_e(c)$, of the
+products of these factors; with a centre edge, $|\Aut(b)|$ times the term
+is $\sum_{a, b} \chi_{Z^*}(K; \langle a, b \rangle)(1)\, m^1(a)\, m^2(b)$.
+
+\emph{Averaging.} Let $k$ and $l$ be prime to $|G_1 \times G_2|$; then
+$x \mapsto x^k$ is a bijection of each $G_i$, and $\langle a, b \rangle^k =
+\langle a^k, b^k \rangle$. Substituting $c^k$ for $c$, and using that
+$m_{e'}$ and $\chi_{Z^*}(K; \cdot)(1)$ are rational, gives
+$M_{e'}(\rho^k) = M_{e'}(\rho)$; substituting $c^l$ for $c$ gives
+$\sum_c \chi_{Z^*}(K; h_{\rho^k, c^l})(1)\, m_{e'}(c) = M_{e'}(\rho^k)$.
+Averaging over $k$ and $l$, $M_{e'}(\rho)$ is the sum of
+$\tilde\chi_{Z^*}(h_{\rho, c})\, m_{e'}(c)$ over $c$. The same
+substitutions put $\tilde\chi_{Z^*}$ in place of
+$\chi_{Z^*}(K; \cdot)(1)$ in the sum at a centre edge. At a $K$-slot of
+$\beta$ linked only at positions of $K_1$, the component of the action in
+$G_2$ is free, as these positions are unlinked: on a cycle of $l$ such
+slots, summing over these components, the holonomy has each component in
+$G_2$ for $|G_2|^{l-1}$ choices, and the cycle contributes
+$|G_2|^{l-1} \sum_{b} \chi_{Z^*}(K; \langle a, b \rangle)(1)$, with $a$
+the component of the holonomy in $G_1$; and
+$\sum_b \chi(\langle a^k, b^l \rangle) = \sum_b \chi(\langle a^k, b^k
+\rangle) = \sum_b \chi(\langle a, b \rangle)$ for a rational $\chi$, so
+this sum is $\sum_b \tilde\chi_{Z^*}(\langle a, b \rangle)$. Likewise on
+$K_2$; and a $K$-slot linked nowhere is a whole shape, with the term
+$\frac{1}{|G_1 \times G_2|} \sum_h \tilde\chi_{Z^*}(h)$.
+
+By induction from the leaves of $\mathcal{T}$, every branch sum, and the
+term of $b$,
+are given by expressions in $\tilde\chi_{Z^*} = \tilde\chi_{Z_0} +
+\tilde\chi_A$ and in the characters of $Z_0$ at the other slots, the same
+for $V^*$ with $\tilde\chi_B$ in place of $\tilde\chi_A$. As
+$\tilde\chi_A = \tilde\chi_B$, the terms agree.
+\end{proof}
+
+So, when a part has infinitely many classes beside it, contexts see the
+objects over $K$ only through $\tilde\chi_A$, and the condition of
+Theorem~\ref{context:thm-sm-counts}(1), which asks for the whole character
+at the set of all positions of $K$, is sufficient but not necessary. On two
+triangles the two differ.
+
+\emph{Block contexts.} The contexts that read these averages are plain.
+Let $K$ be a list, labelled by itself, whose values are literals of one
+sign whose arguments are variables, $P$ a subgroup of $\Aut_{\Rc}(K)$, and
+$\mathfrak{B}$ a partition of the positions of $K$ into \emph{blocks} such
+that every element of $P$ maps each block onto a block and fixes pointwise
+each block that it maps onto itself, and every automorphism of $K$ that
+agrees on each block with some element of $P$, possibly a different one on
+each block, lies in $P$.
+For each orbit $o$ of $P$ on the blocks, choose a block $B_o$ in it, a
+marker symbol $\sy m_o$, distinct for distinct orbits, and the tuple $V_o$
+of the variables of the values at $B_o$. The \emph{block context}
+$Q_{P,\mathfrak{B}}$ is the plain programme with one clause for each orbit,
+the values at $B_o$ with their signs changed and the term
+$\sy m_o(V_o)$; its \emph{target} $T_{P,\mathfrak{B}}$ is the list,
+labelled by itself, of the terms $\sy m_o(V_o[\nu_g])$, one for each block
+$g(B_o)$, $g \in P$, where $\nu_g$ is the renaming of $g$. If $g(B_o) =
+g'(B_o)$, then $g^{-1} g'$ fixes $B_o$ pointwise, and its renaming fixes
+$V_o$; so the term of a block does not depend on $g$.
+
+\begin{lemma}[Block contexts]\label{context:lem-block-contexts}
+Let $K$, $P$ and $\mathfrak{B}$ be as above, $U$ a groupoid over $\Rc$
+with degrees, finite in each degree, and $O$ a set of expressions, the
+symbols $\sy m_o$ occurring in no list of $U$. The classes of the
+interactions over $U + Q_{P,\mathfrak{B}}$, accepted on $\Sym$ relative to
+$O$ with no link between two instances of $U$, whose residuals are
+variants of $T_{P,\mathfrak{B}}$ and which have an instance of $U$ carrying
+an object over $K$, correspond one to one to the orbits of $P$ on
+$F_U(K)$. So they are
+$\frac{1}{|P|} \sum_{h \in P} \chi_U(K; h)(1)$ in number when $F_U(K)$ is
+finite.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For $[x, \psi] \in F_U(K)$, let $I(x, \psi)$ be the interaction with one
+instance $u$ carrying $x$ and, for each block $g(B_o)$, one instance of
+the clause of $o$, whose literal at $r \in B_o$ is linked to the occurrence
+of $u$ at $\psi(g(r))$; this does not depend on the choice of $g$, as $g$
+is determined on $B_o$ by the block $g(B_o)$. The labels joined are
+complementary, as $K$ is labelled by itself. The equations bind the
+variables of each instance of a clause to the variables of $u$ that $\psi$
+makes correspond to $V_o[\nu_g]$, and identify no two variables of $u$; so
+$I(x, \psi)$ is solvable, connected, admissible and complete, every literal
+being linked and a plain term being never required, and its residual is
+$T_{P,\mathfrak{B}}$ read through the renaming of $\psi$. For $a \in P$,
+$I(x, \psi a^{-1})$ is $I(x, \psi)$ with the instance of the clause of the
+block $B$ renamed as that of the block $a(B)$. By the argument of
+Theorem~\ref{thm:representation}, an isomorphism from $I(x, \psi)$ to
+$I(x', \psi')$ is a morphism $h \colon x \to x'$ with a bijection of the
+instances of each clause that keeps the links; if it maps the instance of
+the block $g(B_o)$ to that of the block $g'(B_o)$, then
+$a := \psi'^{-1} p(h) \psi$ agrees with $g' g^{-1} \in P$ on $g(B_o)$. So
+$a \in P$, and $[x', \psi'] = [x, \psi a^{-1}]$. Hence the classes of the
+$I(x, \psi)$ are the orbits of $P$ on $F_U(K)$.
+
+Conversely, let $\Gamma$ be such an interaction, with an instance $u$
+carrying an object $x$ over $K$. Its residual has no literal, so every
+literal is linked; the literals of the clauses all have the sign opposite
+to that of the values of $K$, so they are linked to literals of $U$, and
+those of $U$ to literals of the clauses. The residual has one marker for
+each block, so $\Gamma$ has one instance of a clause for each block, and
+the literals of these instances are as many as the positions of $K$, as
+many as those of $u$; so $u$ is the only instance of $U$, and the links are
+a bijection between the literals of the clauses and the occurrences of $u$.
+Each equation binds a variable of an instance of a clause to a variable of
+$u$, as the arguments are variables, and each variable of an instance of a
+clause occurs in one of its literals; so a principal unifier $\theta$ may
+be taken to map the former to the latter. Every variable of $u$ is then
+carried by $\theta$ into a marker, and $T_{P,\mathfrak{B}}$ has as many
+distinct variables as $K$, hence as $u$; so $\theta$ is injective on the
+variables of $u$.
+The renaming of the variant carries the marker of each instance of the
+clause of $o$ to the term of a block $g(B_o)$, and so carries the value of
+$u$ at the occurrence linked to its literal at $r \in B_o$ to the value of
+$K$ at $g(r)$, as the values of $K$ at $B_o$, renamed by $\nu_g$, are those
+at $g(B_o)$. So the map sending that occurrence to $g(r)$ carries the
+values of $u$ to those of $K$ by one renaming; it carries the labels of $u$
+to variants, as both are variants of values that are variants of each
+other and $K$ is labelled by itself. It is the inverse of a frame $\psi$ of
+$x$ by $K$, and $\Gamma$ is $I(x, \psi)$, up to the names of the
+instances. The last statement is Burnside's lemma.
+\end{proof}
+
+On two directed triangles the block contexts with one block or three on
+each triangle realise the four products of the groups $1$ and
+$\mathbb{Z}/3$, and they decide.
+
+\begin{corollary}[Two triangles]\label{context:cor-two-triangles}
+Let $\sy p$ and $\sy q$ be distinct public symbols, $K_{\sy p}$ the list,
+labelled by itself, of the literals $\sy p^+(x_i, x_{i+1})$, $K_{\sy q}$
+that of the literals $\sy q^+(w_i, w_{i+1})$, $i \in \mathbb{Z}/3$, and
+$K := K_{\sy p} + K_{\sy q}$, so that
+$\Aut_{\Rc}(K) = \mathbb{Z}/3 \times \mathbb{Z}/3$, rotating the two
+triangles. Let $Z_0$ be the programme with, for each $n \ge 1$, an object
+of degree $n$ over $K_{\sy p}$ and one over $K_{\sy q}$, all with the
+trivial group, and, for $i = 1, 2$, let $X_i$ be $Z_0$ with one
+more object, of degree $1$ over $K$, with the group generated by
+$\langle 1, i \rangle$ acting through the inclusion, both with the
+obligations $\sy p^+(x, y)$ and $\sy q^+(x, y)$. Then
+$X_1 \cxc{\emptyset} X_2$; but, with $S$ the set of all the positions of
+$K$, $\Phi_{X_1^*}(K, S; \langle 1, 1 \rangle) = 3$ and
+$\Phi_{X_2^*}(K, S; \langle 1, 1 \rangle) = 0$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+No two labels are complementary and $H = \emptyset$, so
+$Z_i^* \simeq Z_i \simeq X_i$, with $Z_i := (X_i)_{\emptyset}$. The list
+$K$ is split into $K_{\sy p}$ and $K_{\sy q}$, as an
+automorphism keeps the symbols, and its parts have the abelian groups
+$\mathbb{Z}/3$. The two objects over $K$ have the characters
+$3\,[h \in \langle\langle 1, i \rangle\rangle]$, where
+$\langle\langle 1, i \rangle\rangle$ is the subgroup generated by
+$\langle 1, i \rangle$ (Lemma~\ref{lem:cosets}). The integers prime to $9$
+act on $\mathbb{Z}/3$ as $\pm 1$, so $\tilde\chi(\langle a, b \rangle)$ is
+the average of $\chi$ over the four elements $\langle \pm a, \pm b
+\rangle$: it is $3$ at $\langle 0, 0 \rangle$, $\frac32$ at the four
+elements with both components nonzero, and $0$ elsewhere, for both. So
+Theorem~\ref{context:thm-split-lists} applies. With $S$ all the
+positions, $N_S$ is trivial and $\Phi_{X_i^*}(K, S; y)$ is the value of
+the character at $y$.
+\end{proof}
+
+So the totals of the linked closures may differ at finite values, at a
+pair $(K, S)$ that every automorphism maps onto itself, while no context
+tells the modules apart. In this class the average is exactly what
+contexts see.
+
+\begin{theorem}[Two triangles]\label{context:thm-two-triangles}
+Let $K = K_{\sy p} + K_{\sy q}$ be as in
+Corollary~\ref{context:cor-two-triangles}, with $\sy p, \sy q \notin H$.
+Suppose that $Z^* \simeq Z_0 + A$ and $V^* \simeq Z_0 + B$ as in
+Theorem~\ref{context:thm-split-lists}, where the objects of $Z_0$ lie over
+$K_{\sy p}$ or over $K_{\sy q}$, but for finitely many classes, over lists
+whose values are a variant of those of $K$. For a function $\chi$ on
+$\mathbb{Z}/3 \times \mathbb{Z}/3$, let $\bar\chi(\langle a, b \rangle)
+:= \frac12 (\chi(\langle a, b \rangle) + \chi(\langle a, -b \rangle))$.
+The following are equivalent:
+\begin{enumerate}
+\item $X \cxc{H} Y$;
+\item $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have the same counts when $W$
+  is the context $[\lambda]$ of Lemma~\ref{context:lem-obligations-seen}
+  for a public literal $\lambda$ with a partner among the obligations of
+  $X$ or of $Y$, and when $W$ is one of the four block contexts of $K$
+  with one block or three on each triangle, with marker symbols outside
+  $H$ that occur in no list of $Z$ or of $V$;
+\item $Q_X = Q_Y$ and $\bar\chi_A = \bar\chi_B$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+On $\mathbb{Z}/3 \times \mathbb{Z}/3$ the integers prime to $9$ act as
+$\pm 1$, and a character takes one value at an element and at its inverse,
+so $\tilde\chi = \bar\chi$ for characters. So (3) implies (1) by
+Theorem~\ref{context:thm-split-lists}, and (1) implies (2), as these
+contexts are free of $H$. Let (2) hold. Then $Q_X = Q_Y$ by
+Lemma~\ref{context:lem-obligations-seen}. Let $Q$ be one of the four block
+contexts, with the group $P$ and the target $T$. The four satisfy the
+conditions on blocks: with one block on a triangle, $P$ fixes its positions
+and so does every automorphism that agrees with an element of $P$ there;
+with three, $P$ contains the rotations of that triangle. By
+Corollary~\ref{cor:laws}(3) and Lemma~\ref{context:lem-closure}(1), the
+classes of $(X + Q)_{\Sym}$ over $T$ are those of the interactions over
+$Z^* + Q$ with no link between instances of $Z^*$, accepted relative to
+$\ob(X) \cup \ob(Q)$, with residuals variants of $T$. Every literal of
+such an interaction is linked, as $T$ has none; the instances of the
+clauses, one for each block, carry three literals on $\sy p$ and three on
+$\sy q$, all negative, so the instances of $Z^*$ carry three positions on
+$\sy p$ and three on $\sy q$ in all, and no other, as the marker symbols
+occur in no list of $Z$. The lists of the objects of $Z^*$ have three
+positions on $\sy p$, or three on $\sy q$, or the values of $K$ up to
+variants; and an instance over $K_{\sy p}$ and one over $K_{\sy q}$ would
+not be connected, as each clause of $Q$ has literals on one symbol only.
+So there is one instance, over a list whose values are a variant of those
+of $K$. By Lemma~\ref{context:lem-block-contexts}, the classes with an
+object of $A$ are $\frac{1}{|P|} \sum_{h \in P} \chi_A(h)$ in number; the
+others come from the finitely many classes of $Z_0$ over such lists, and
+they are the same for $Y$, as acceptance relative to $\ob(X) \cup \ob(Q)$
+and to $\ob(Y) \cup \ob(Q)$ agree (the remark after
+Lemma~\ref{context:lem-shapes}). So the four sums agree for $A$ and $B$.
+They give $\chi(\langle 0, 0 \rangle)$, $\chi(\langle 1, 0 \rangle)$,
+$\chi(\langle 0, 1 \rangle)$ and $\chi(\langle 1, 1 \rangle) +
+\chi(\langle 1, 2 \rangle)$, as a character takes one value at $h$ and
+$h^{-1}$; and these determine $\bar\chi$.
+\end{proof}
+
+So on this class, which is not ground and whose totals are infinite, plain
+contexts see what all contexts see.
+
+\paragraph{Relays.}
+Let $\sy f$ be a public symbol. The \emph{relay} on $\sy f$ is the clause
+$[\sy f^+(x), \sy f^-(x)]$, labelled by itself. Suppose that $Z$ has an
+object over it. Its labels are obligations of $X$, so every literal on
+$\sy f$ lies in $Q_X$. Let $Z^{\mathrm{m}}$ be the full subgroupoid of
+$Z^*$ on the objects with a \emph{position on $\sy f$}, one whose label is
+a literal on $\sy f$, or with a link between two literals on $\sy f$, and
+$Z^0$ that on the others. For a list $L$, let $Q(L)$ be the set of its
+positions whose labels lie in $Q_X$. Two lists $L$ and $L'$ \emph{agree
+outside $Q_X$} when a bijection of their positions maps $Q(L)$ onto
+$Q(L')$, one renaming carries the value at each position of $L$ to the
+value at its image, and the label at each position outside $Q(L)$ is a
+renaming of the label at its image.
+
+\begin{lemma}[Attaching relays]\label{context:lem-relay-attach}
+Let $Z$ have an object over the relay on $\sy f$, and let $b$ be a shape
+beside $W$, relative to $O$, whose slots carry lists of objects of $Z^*$,
+one of which has a position on $\sy f$. Then the number of
+Lemma~\ref{context:lem-shapes} for $Z^*$, at the classes of $W$ and the
+residual of $b$, is infinite.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $v$ be that slot, $L$ its list, and $R \ne \emptyset$ the set of its
+positions on $\sy f$. Their labels lie in $Q_X \subseteq \Req(O)$, so
+their occurrences are linked, to occurrences of $W$. Let $L^\natural$ be
+$L$ with the label at each $r \in R$, a literal $\sy f^{s_r}(t_r)$,
+replaced by $\sy f^{s_r}(x)$; the value at $r$ is still an instance of its
+label. Let $b^\natural$ be $b$ with $L^\natural$ at $v$. It has the links,
+values and equations of $b$, so it is solvable and connected, with the
+residual of $b$, as the positions of $R$ are linked; its labels at $R$ lie
+in $Q_X$, so it requires what $b$ requires; and a label of $W$
+complementary to $\sy f^{s_r}(t_r)$ is complementary to
+$\sy f^{s_r}(x)$, of which $\sy f^{s_r}(t_r)$ is an instance
+(Fact~\ref{fact:descent}). So $b^\natural$ is a shape beside $W$ of the
+same kind. Let $\delta$ be an object of $Z^*$ over $L$, and, for $k \ge 1$,
+$\delta_k$ the interaction over $Z$ made of $\delta$ and, at the occurrence
+of each $r \in R$, a chain of $k$ instances of the relay: the first linked
+by its literal of the sign $\bar s_r$ to that occurrence, each next one by
+its literal of the sign $\bar s_r$ to the literal of the sign $s_r$ of the
+one before. These links join labels on $\sy f$ of opposite signs, which
+are complementary as those of the relay have a variable argument; their
+equations bind the variable of each relay to the argument at $r$; so
+$\delta_k$ is admissible, connected and solvable, an object of $Z^*$. Its
+residual is $L^\natural$, up to variants: at $r$ stands the free literal of
+the last relay, with the value of $L$ at $r$ and the label
+$\sy f^{s_r}(x)$. The degrees of the $\delta_k$ grow with $k$, so they lie
+in distinct classes, and $F_{Z^*}(L^\natural)$ is infinite. By
+Lemma~\ref{context:lem-shapes}, the term of $b^\natural$ is infinite.
+\end{proof}
+
+\begin{lemma}[Subdividing links]\label{context:lem-relay-subdivide}
+Let $Z$ have an object over the relay on $\sy f$, and $\delta$ an object of
+$Z^*$ with a link between two literals on $\sy f$. Then infinitely many
+classes of objects of $Z^*$ have the list of $\delta$, up to variants.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Replace that link, between occurrences with the values $\sy f^+(t_1)$ and
+$\sy f^-(t_2)$, by an instance of the relay, its literal $\sy f^-(x)$
+linked to the first and its literal $\sy f^+(x)$ to the second. The new
+equations $x \eqd t_1$ and $x \eqd t_2$ have, on the other variables, the
+solutions of $t_1 \eqd t_2$, so the principal unifier is the old one with
+$x$ bound to $t_1$, and the residual, with its labels, is the same; the
+labels joined are complementary, and the interaction stays connected.
+Repeating this $k$ times gives objects of $Z^*$ over the same list whose
+degrees grow with $k$.
+\end{proof}
+
+\begin{theorem}[Relays]\label{context:thm-relays}
+Let $\sy f$ be a public symbol such that $Z$ and $V$ have objects over the
+relay on $\sy f$, and let $Q_X = Q_Y$. Suppose that every list that
+carries an object of $Z^{\mathrm{m}}$ agrees outside $Q_X$ with a list that
+carries an object of $V^{\mathrm{m}}$, and conversely, and that $Z^0$ and
+$V^0$ are $\Phi$-equivalent at every pair $(K, S)$. Then $X \cxc{H} Y$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Fix $W$, $\mathcal{S}$ and $K'$. Call a shape beside $W$ of the kind
+counted a \emph{$Z$-shape} when its slots carry lists of objects of
+$Z^*$, and \emph{touched} when one of these lists carries an object of
+$Z^{\mathrm{m}}$; likewise for $V$. Let $b$ be a touched $Z$-shape, with a
+slot whose list carries an object of $Z^{\mathrm{m}}$. If that list has a
+position on $\sy f$, the number for $Z^*$ is infinite by
+Lemma~\ref{context:lem-relay-attach}; otherwise the object has a link
+between two literals on $\sy f$, the fibre of its list is infinite by
+Lemma~\ref{context:lem-relay-subdivide}, and so is the term of $b$. Let $b'$ be $b$ with each list $L$ that carries an object of
+$Z^{\mathrm{m}}$ replaced by a list $L'$ that agrees with it outside $Q_X$
+and carries an object of $V^{\mathrm{m}}$, the links moved along the
+bijection; the other lists carry objects of $Z^0$, hence of $V^0$, by
+$\Phi$-equivalence. The positions of $Q(L)$ are linked in $b$, and their
+labels and those of $Q(L')$ lie in $Q_X = Q_Y$; at the other positions the
+labels are renamings of each other, and the values are variants. So, by
+the remark after Lemma~\ref{context:lem-shapes} and as in the proof of
+Lemma~\ref{context:lem-required-labels}, $b'$ is accepted relative to $O'$,
+with a residual that is a variant of that of $b$, and it is a touched
+$V$-shape; so the number for $V^*$ is infinite too. Both are countable, so
+they are equal. Exchanging $X$ and $Y$ treats a touched $V$-shape.
+
+Otherwise no $Z$-shape and no $V$-shape is touched. The slots of a
+$Z$-shape then carry lists of objects of $Z^0$ only, which carry objects
+of $V^0$, by $\Phi$-equivalence, and none of $V^{\mathrm{m}}$, as the shape
+would be a touched $V$-shape; and conversely. So the $Z$-shapes are the
+$V$-shapes, with the fibres of $Z^0$ and of $V^0$ at their slots.
+$\Phi$-equivalence at a pair $(L, S)$ with $S$ the set of all the positions
+of $L$, where $N_S$ is trivial, gives fibres of one size, and, when they
+are finite, equal characters; so the terms of
+Lemma~\ref{context:lem-shapes} agree.
+\end{proof}
+
+The converse holds only in part. Let $X \cxc{H} Y$. Then $Q_X = Q_Y$, by
+Lemma~\ref{context:lem-obligations-seen}. Suppose that every object of
+$Z^{\mathrm{m}}$ or of $V^{\mathrm{m}}$ with no position on $\sy f$ has
+the empty list, and that the hypotheses of
+Theorem~\ref{context:thm-sm-counts}(4) hold with $Z^0$ and $V^0$ in place
+of $Z^*$ and $V^*$. Then the induction of its proof, run over the lists
+with no position on $\sy f$, which are all the lists of $Z^0$ and of $V^0$,
+gives $\Phi_{Z^0}(K, S; \cdot) = \Phi_{V^0}(K, S; \cdot)$ at the pairs
+$(K, S)$ of (4): a wheel for such a list
+has no literal on $\sy f$, so no slot beside it has a position on $\sy f$,
+which would need a partner in the wheel, and no slot carries the empty
+list, which nothing could link. And when $Z^0$ and $V^0$ have finitely
+many classes over each list, the lists that carry objects of
+$Z^{\mathrm{m}}$ and of $V^{\mathrm{m}}$ have the same values, up to
+variants: for a list $L$, the context with one clause for each position,
+made of the value there with its sign changed and a term on a fresh marker
+symbol with the variables of that value, has infinitely many classes beside
+$X$ exactly when the list of an object of $Z^{\mathrm{m}}$ has the values
+of $L$, up to variants. Whether the lists must also agree outside $Q_X$,
+labels included, is open; so is the converse when an object of
+$Z^{\mathrm{m}}$ with no position on $\sy f$ has a nonempty list, as such
+objects can mask a list: $[\sy f^+(\sy a), \sy g^+(\sy b)]$, linked
+through $k$ relays to $[\sy f^-(\sy a), \sy h^+(\sy c)]$, gives infinitely
+many classes over $[\sy g^+(\sy b), \sy h^+(\sy c)]$.
+
 \subsubsection{Framed fibres compose}\label{context:app-framed}
 
 Let $F$ be a polynomial from $\Rc$ to $\Rc$ and $X$ a groupoid over $\Rc$
@@ -3081,6 +3708,27 @@ for $Z_2$, and using $\chi_{Z_2}(1, K; \tau^\kappa_l(h_c)) =
 \chi_{Z_1}(1, K; h_c)$, gives $(\ast)$ for $Z_1$. So $P_1 = P_2$.
 \end{proof}
 
+\begin{proof}[Proof of Proposition~\ref{context:prop-twist-condition}]
+Let $h = (a_i)_i$, with $d_i := \mathrm{ord}(a_i)$, and
+$k_i := k_{l d_i}$, which is prime to $d_i$, so that
+$\tau^\kappa_l(h) = (a_i^{k_i})_i$. An integer $k$ with $k \equiv k_i$
+modulo $d_i$ for every $i$ gives $h^k = \tau^\kappa_l(h)$. By the Chinese
+remainder theorem for moduli that need not be coprime, such a $k$ exists
+when $k_i \equiv k_j$ modulo the greatest common divisor of $d_i$ and
+$d_j$ for all $i$ and $j$. If $d_i = d_j$, then $k_i = k_j$. Otherwise the
+greatest common divisor is $1$ or $2$, and in the latter case $k_i$ and
+$k_j$ are odd, being prime to even numbers. A prime that divides the order
+of $h$ divides some $d_i$, and $k \equiv k_i \not\equiv 0$ modulo it; so
+$k$ is prime to the order of $h$. Then $h^k$ and $h$ generate one group,
+so they fix the same points of every framed fibre.
+
+Conversely, let $a_i$ and $a_j$ have the distinct orders $d_i$ and $d_j$,
+whose greatest common divisor $g$ is at least $3$, and let $\kappa$ have
+$k_{d_i} := 1$, $k_{d_j} := -1$ and $k_e := 1$ otherwise. If
+$\tau^\kappa_1(h) = h^k$, then $k \equiv 1$ modulo $d_i$ and
+$k \equiv -1$ modulo $d_j$, so $2 \equiv 0$ modulo $g$, which is false.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{context:thm-groups-see-more}]
 An automorphism of $K$ keeps the symbols, so it maps the triangle onto
 itself and the hexagon onto itself; its renaming maps each argument
@@ -3430,10 +4078,11 @@ If $D$ is not empty or $k \ge 2$, each $x_i$ has fewer positions than $K$.
 If $D$ is empty and $k = 1$, the list $K'$ of $x_1$, read through the
 bijection, has $K$ as an instance: either $K'$ is strictly more general
 than $K$, or the bijection carries one renaming of its values to those of
-$K$. In the latter case it is an isomorphism $f \colon K' \to K$: the label
-at an occurrence linked to $\opp{v_r}$ has $v_r$, up to renaming, as an
-instance, as $\ell_r$ does, and both are labels of $Z$ or of $V$, so they
-are variants, by the condition on labels. By
+$K$. In the latter case it is an isomorphism $f \colon K' \to K$: an
+occurrence linked to $\opp{v_r}$ and the position $r$ of $K$ are public
+literal positions of lists of objects of $Z^*$ or of $V^*$, as $K$ is
+relevant, and their values are variants, so their labels are variants, as
+the labels of $Z^*$ and of $V^*$ follow their values. By
 Lemma~\ref{context:lem-closed-sets}(2), with a set $R$ of representatives
 of the orbits of $\langle y \rangle$ on $C$, the occurrences that $x_1$
 must link are those of $f^{-1}(C)$. Conversely, for an object $x$ of $Z^*$

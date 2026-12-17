@@ -814,3 +814,51 @@ label = "context:prop-rigid-both"
 
 [STR-276]
 label = "context:prop-forgetting-stage"
+
+[STR-277]
+label = "context:prop-twist-condition"
+
+[STR-278]
+label = "context:lem-required-labels"
+
+[STR-279]
+label = "context:ex-labels-values"
+
+[STR-280]
+label = "context:lem-shapes"
+
+[STR-281]
+label = "context:lem-rational"
+
+[STR-282]
+label = "context:thm-split-lists"
+
+[STR-283]
+label = "context:lem-block-contexts"
+
+[STR-284]
+label = "context:cor-two-triangles"
+
+[STR-285]
+label = "context:thm-two-triangles"
+
+[STR-286]
+label = "context:lem-relay-attach"
+
+[STR-287]
+label = "context:lem-relay-subdivide"
+
+[STR-288]
+label = "context:thm-relays"
+
+[STR-289]
+label = "plain:lem-readings-hexagon"
+
+[STR-290]
+label = "plain:thm-twists-generate"
+
+[STR-291]
+label = "plain:ex-one-instance"
+
+[STR-292]
+label = "plain:cor-twists-decide"

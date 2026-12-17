@@ -350,8 +350,12 @@ every context with trivial groups and the same weights beside every
 context, under either completion, and a context whose group fixes some
 positions of its list separates them. Their characters differ by a twist
 by units, which no context with trivial groups sees
-(Proposition~\ref{context:prop-twists}). What remains open is what the
-contexts with trivial groups see.
+(Proposition~\ref{context:prop-twists}). For programmes with finitely many
+classes, all over their list and of degree $1$, the twists are all that
+contexts with trivial groups miss, and eleven plain contexts see all that
+these contexts see, one of them meeting two instances of the module
+(Theorem~\ref{plain:thm-twists-generate}). What remains open is what the
+contexts with trivial groups see in general.
 
 \begin{question}\label{q:groups-plain}
 Let $H$ be a set of symbols with infinitely many symbols outside it. On
@@ -374,18 +378,62 @@ Theorem~\ref{context:thm-groups-see-more} shows is not needed, and, on
 one-sided literal families, the equality of the characters at the
 elements that generate semiregular subgroups
 (Proposition~\ref{context:prop-semiregular-part}), which
-Example~\ref{context:ex-semiregular-part} shows is not enough. Under
-structural maximality, plain contexts see what all contexts see of the
-counts on ground public labels, whatever the groups and the totals, and
-on semiregular framed images when the linked closures have finitely many
-classes over each list (Theorem~\ref{context:thm-sm-counts}(2)--(4)), as
-well as on the programmes $X^\rho$ of Example~\ref{ex:sixteen}
-(Theorem~\ref{thm:wheels} and Corollary~\ref{thm:gassmann}); what they see
-when the framed images are not semiregular, or when a total of a linked
-closure is infinite outside these cases, is open. Of the weights, plain
-contexts see what all contexts see in the scopes of
-Theorems~\ref{thm:full-weights} and~\ref{context:thm-sm-weights}(2), and
-beyond these it is open whether they do.
+Example~\ref{context:ex-semiregular-part} shows is not enough. On the
+triangle and hexagon of Theorem~\ref{context:thm-groups-see-more}, for
+modules with finitely many classes, all over that list and of degree $1$,
+the answer to the second part is yes
+(Theorem~\ref{plain:thm-twists-generate}), and the counts beside plain
+contexts determine the character of such a module exactly when it lies
+outside an explicit arithmetic set; on that set the relation is coarser
+than the equality of the characters
+(Corollary~\ref{plain:cor-twists-decide}(3)). Under structural
+maximality, plain contexts see what all contexts see of the counts on
+ground public labels, whatever the groups and the totals; on semiregular
+framed images when the labels of the linked closures follow their values
+and the linked closures have finitely many classes over each list
+(Theorem~\ref{context:thm-sm-counts}(2)--(4)); on the programmes $X^\rho$
+of Example~\ref{ex:sixteen} (Theorem~\ref{thm:wheels} and
+Corollary~\ref{thm:gassmann}); and on two directed triangles with infinite
+totals, a class that is not ground, where they see the character of the
+objects over both triangles only through the average of its values at
+$\langle a, b \rangle$ and $\langle a, -b \rangle$, and the totals of the
+linked closures need not agree (Theorem~\ref{context:thm-two-triangles}
+and Corollary~\ref{context:cor-two-triangles}). More generally, on a list
+split into two parts with abelian groups, when the linked closures differ
+only in finitely many objects over the list and have, besides, objects
+over each part, infinitely many over one, the counts see the objects over
+the list only through the average of their character over the generators
+of the cyclic subgroups that its two components generate
+(Theorem~\ref{context:thm-split-lists}). And when the residual programmes
+have objects over a clause $[\sy f^+(x), \sy f^-(x)]$, every term in which an
+object with a position on $\sy f$, or with a link between two literals on
+$\sy f$, takes part is infinite, so that the counts see these objects only
+through their lists, up to the labels in $Q_X$; this gives a sufficient
+condition and part of its converse (Theorem~\ref{context:thm-relays}).
+Open are: Theorem~\ref{context:thm-sm-counts}(4) without the condition
+that labels follow values, where contexts do not see the labels at the
+positions that they require (Lemma~\ref{context:lem-required-labels}): the
+wheels then read totals with these labels forgotten, at closed sets, and
+what is missing is that such totals at the linked sets that are not closed
+are determined by those at closed sets, as
+Lemma~\ref{context:lem-averaging} gives when the labels are kept; the
+exact invariant with infinite totals when the automorphisms of a list are
+not the products of those of two parts, when the parts share variables, or
+when only unions of parts have infinite fibres; whether the equality of
+the averages is necessary on split lists in general; for residual
+programmes with objects over a clause $[\sy f^+(x), \sy f^-(x)]$, whether
+the lists
+of the objects with a position on $\sy f$ must agree with their labels
+kept outside $Q_X$, and the converse when objects with a link between two
+literals on $\sy f$ have nonempty lists; whether the twists generate on
+other lists, a first case being two copies of the triangle and hexagon,
+with two classes of the groups $C \times 1$ and $1 \times C$ against two
+of the groups $C \times 1$ and $1 \times C^*$; and whether, under the
+condition of Proposition~\ref{context:prop-twist-condition}, plain
+contexts see what all contexts see. Of the weights, plain contexts see what all contexts see in
+the scopes of Theorems~\ref{thm:full-weights}
+and~\ref{context:thm-sm-weights}(2), and beyond these it is open whether
+they do.
 
 % ---------------------------------------------------------------------------
 \subsection{Other problems}\label{sec:other-problems}
@@ -396,11 +444,44 @@ Beyond Theorems~\ref{thm:wheels}, \ref{thm:full-counts}
 and~\ref{context:thm-sm-counts}, what contexts see of the counts is open:
 under completeness, for values that are plain terms when the framed images
 are not semiregular; under structural maximality, for labels that are not
-ground when a total of a linked closure is infinite, as for a clause
-$[\sy f^+(x), \sy f^-(x)]$, and when the framed images are not
-semiregular. When the totals of the linked closures are finite, it is
-also open whether those of the residual programmes must agree; when they
-are infinite they need not (Example~\ref{context:ex-linked-closure}). With
+ground when a total of a linked closure is infinite, and when the framed
+images are not semiregular. With infinite totals the mechanism is
+masking: an infinite fibre at one slot of a shape makes its term infinite
+whatever the fibres at the other slots are, unless one is empty
+(Lemma~\ref{context:lem-shapes}), so contexts see less than the totals.
+On split lists they see the objects over the whole list only through an
+average of their character (Theorem~\ref{context:thm-split-lists}), and on
+two triangles exactly through it
+(Theorem~\ref{context:thm-two-triangles}); when the residual programmes
+have objects over a clause $[\sy f^+(x), \sy f^-(x)]$, they see the
+objects with a position on $\sy f$ only through their lists, up to the
+labels in $Q_X$ (Theorem~\ref{context:thm-relays}). The
+totals of the residual programmes need not agree, even when they are
+finite, because labels at positions that are always required are not seen
+(Example~\ref{context:ex-labels-values}); when the labels follow the values
+and the totals are finite, it is open whether they must; when the totals
+are infinite they need not (Example~\ref{context:ex-linked-closure}).
+
+Contexts with trivial groups do not see twists by units, and on the
+triangle and hexagon of Theorem~\ref{context:thm-groups-see-more} they see
+nothing else; eleven plain contexts see as much there, and the ten of them
+that meet one instance of the module do not suffice without the eleventh,
+which meets two (Theorem~\ref{plain:thm-twists-generate} and
+Example~\ref{plain:ex-one-instance}). When no element of the group has two
+components of distinct orders with a common divisor of at least $3$,
+twists change no character, and when one has, some twist moves it out of
+the subgroup that it generates
+(Proposition~\ref{context:prop-twist-condition}); under that condition,
+contexts with trivial groups would see the whole character if the twists
+generated what they see. In general the counts beside contexts with
+trivial groups are polynomials in the values of the character at the
+holonomies of their shapes, which twists do not change
+(Proposition~\ref{context:prop-twists}). That the polynomials realised by
+plain contexts separate the characters that no twist relates is a
+hypothesis under which the twists generate; it is proved only on the
+triangle and hexagon.
+
+With
 the groups kept, counts compose with no hypothesis, and $\cxc{H}$ is a
 congruence for execution (Theorems~\ref{thm:staging}
 and~\ref{thm:algebra}). With the groups forgotten, the congruence holds

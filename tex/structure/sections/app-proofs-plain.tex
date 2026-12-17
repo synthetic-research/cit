@@ -898,10 +898,335 @@ with trivial groups, and, under structural maximality, than plain contexts.
 Contexts with other groups can see more: in
 Theorem~\ref{context:thm-groups-see-more} a context whose group fixes some
 positions of its list separates two modules that all contexts with trivial
-groups confuse. Plain contexts decide $\cxc{H}$, or its counterpart under
-completeness, in the scopes of Theorem~\ref{thm:full-counts}(2), (3) and
-Theorem~\ref{context:thm-sm-counts}(2), (4); whether they decide it in
-general is open.
+groups confuse. On the list of that theorem we can say exactly what
+contexts with trivial groups see.
+
+\paragraph{A triangle and a hexagon.}\label{plain:app-twists}
+Let $K$, $G = \mathbb{Z}/3 \times \mathbb{Z}/6$, $C$, $C^*$, $D$ and $D^*$
+be as in Theorem~\ref{context:thm-groups-see-more}, let $t_i$ be the
+position of $\sy p^+(x_i, x_{i+1})$ and $s_j$ that of
+$\sy q^+(w_j, w_{j+1})$, and let $N_9 := \mathbb{Z}/3 \times \langle 2
+\rangle$, of order $9$. Call \emph{critical} the four elements $(1, 1)$,
+$(2, 5)$, $(1, 5)$ and $(2, 1)$, whose components have the orders $3$ and
+$6$; the first two generate $C$, the last two $C^*$. In this paragraph $X$
+and $Y$ are programmes with the same obligations and finitely many classes,
+all over $K$ and of degree $1$, and $\chi_X := \chi_X(1, K; \cdot)$. A
+permutation character takes one value at the elements that generate one
+subgroup, so $\chi_X$ is known on the critical elements from
+$\chi_X(1, 1)$ and $\chi_X(1, 5)$.
+
+The \emph{eleven contexts} are plain. Ten are block contexts
+(Appendix~\ref{context:app-infinite-totals}), with fresh marker symbols:
+for $P_T \le \mathbb{Z}/3$ and $P_H \le \mathbb{Z}/6$, the block context of
+$P_T \times P_H$ has on the triangle the one block
+$\{t_0, t_1, t_2\}$ if $P_T = 1$, and the three blocks $\{t_i\}$ if
+$P_T = \mathbb{Z}/3$; and on the hexagon the one block of all six
+positions, the two blocks $\{s_0, s_1, s_2\}$ and $\{s_3, s_4, s_5\}$, the
+three blocks $\{s_{2k}, s_{2k+1}\}$, or the six blocks $\{s_j\}$, as $P_H$
+is $1$, $\langle 3 \rangle$, $\langle 2 \rangle$ or $\mathbb{Z}/6$; the
+block context of $D$ has the blocks $\{t_i, s_{2i}, s_{2i+1}\}$, and that of
+$D^*$ the blocks $\{t_i, s_{4i}, s_{4i+1}\}$. These are the subgroups of $G$
+other than $C$ and $C^*$, as $\mathbb{Z}/3 \times \langle 3 \rangle =
+\langle (1, 3) \rangle$, and each partition satisfies the conditions on
+blocks. Each element of $P$ maps each block onto a block, and fixes
+pointwise each block that it maps onto itself. An automorphism $(a, b)$
+that agrees on each block with an element of $P$ lies in $P$: for a
+product, the blocks on the triangle force $a \in P_T$, and those on the
+hexagon $b \in P_H$; for $D$ and $D^*$, it is the element of $P$ with
+which it agrees on the block that contains $t_0$. The eleventh, the
+\emph{parallel
+context}, is the plain programme $[\sy p^-(x, y), \sy p^-(x, y),
+\sy m(x, y)] + [\sy q^-(x, y), \sy q^-(x, y), \sy n(x, y)]$, with fresh
+symbols $\sy m$ and $\sy n$; its target $T_\parallel$ is the list, labelled
+by itself, of the terms $\sy m(x_i, x_{i+1})$ and $\sy n(w_j, w_{j+1})$.
+For $h \in G$, let $c(h)$ be the number of the orbits of $h$ on the nine
+positions of $K$.
+
+\begin{lemma}[Readings on a triangle and a hexagon]%
+\label{plain:lem-readings-hexagon}
+Let $X$ be as above and $\gamma$ a completion.
+\begin{enumerate}
+\item For the block context $Q$ of a subgroup $P$, $(X + Q)^\gamma_{\Sym}$
+  has $\frac{1}{|P|} \sum_{h \in P} \chi_X(h)$ classes over its target.
+\item For the parallel context $Q$, $(X + Q)^\gamma_{\Sym}$ has
+  \begin{leftdisplay}
+    \frac{1}{36} \sum_{h \in G} 2^{c(h)}\, \chi_X(h)^2
+  \end{leftdisplay}
+  classes over $T_\parallel$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+In both cases the target has no literal, so every literal of an
+interaction over it is linked; the literals of the context are negative,
+and those of $X$ positive, so each link joins a literal of the context to
+one of $X$, and all the links are admissible, the labels of $X$ being
+those of $K$ up to renaming. Completeness then holds relative to every set
+of expressions, so the classes are the same for both completions.
+
+(1) An interaction over the target has an instance of $X$, as the
+literals of the clauses are linked, and that instance carries an object
+over $K$; no link joins two instances of $X$. So
+Lemma~\ref{context:lem-block-contexts}, with $U := X$, counts the classes.
+
+(2) Let $W$ be the parallel context. By Lemma~\ref{context:lem-shapes},
+with $Z := X$, the number of classes is the sum, over the classes of the
+shapes $b$ beside $W$ whose residuals are variants of $T_\parallel$, of
+the number of orbits of $\Aut(b)$ on $\prod_v F_X(L_v)$; every
+interaction over $T_\parallel$ meets both classes of $W$, and none links
+two instances of $X$, whose literals are positive. The term of $b$ is $0$
+unless every slot carries a variant of $K$, as the objects of $X$ lie over
+$K$, and we may take it to carry $K$ itself; as the classes of $X$ have
+degree $1$, $F_X(K)$ is finite and $\chi_X(K; h)(1) = \chi_X(h)$. Let $b$
+be such a shape. Its residual has three markers on $\sy m$ and six on
+$\sy n$, so $b$ has three instances of the first clause and six of the
+second, with eighteen literals, all linked, as the residual has no
+literal; they are linked to the literals of the slots, nine for each slot,
+so $b$ has two slots $u$ and $v$. Let $\theta$ be a principal unifier.
+The marker of an instance of the second clause is $\sy n(w, w')[\theta]$
+for the arguments $(w, w')$ of the values that it links. So $\theta$
+carries the six values of $u$ on $\sy q$, a directed hexagon of edges
+$(w_j, w_{j+1})$, to the markers on $\sy n$, which form a directed hexagon
+of six distinct variables, as in a variant of $T_\parallel$; a map of
+directed cycles of one length is a rotation, so the six values of $u$ on
+$\sy q$ go to six distinct instances of the clause, and so do those of
+$v$. Likewise on the triangle. So each instance of a clause links a
+position of $u$ and one of $v$, and the pairing of the positions is a
+rotation, an element of $G$.
+
+So $b$ is, up to the names of its instances, one of the shapes
+$b(\pi, \epsilon)$, for $\pi \in G$ and
+$\epsilon \colon \{t_i, s_j\} \to \{1, 2\}$: two slots $1$ and $2$
+carrying $K$, and, for each position $r$, an instance of the clause of its
+symbol whose literal $\epsilon(r)$ is linked to the position $r$ of the
+slot $1$ and whose other literal to the position $\pi(r)$ of the slot $2$.
+Each of these is a shape beside $W$ whose residual is a variant of
+$T_\parallel$, as $\pi$ rotates the triangle and the hexagon. An
+isomorphism of such shapes is given by its action on the slots, as the
+clauses have trivial groups: without exchange, by elements $g_1$ and $g_2$
+of $G$ acting on the slots $1$ and $2$, and it maps $b(\pi, \epsilon)$ onto
+$b(\pi', \epsilon')$ exactly when $g_2 \pi = \pi' g_1$ and
+$\epsilon' \circ g_1 = \epsilon$; with exchange, by $g_1$ from the slot $1$
+to the slot $2$ and $g_2$ from the slot $2$ to the slot $1$, and then
+$\pi' g_2 \pi = g_1$ and $\epsilon'(g_2 \pi r) = 3 - \epsilon(r)$. Each
+pair $(g_1, g_2)$, with or without exchange, maps each $b(\pi, \epsilon)$
+onto exactly one shape $b(\pi', \epsilon')$, and these pairs form a group
+$\Gamma$ of order $2 \cdot 18^2 = 648$. So the classes counted are the
+orbits of $\Gamma$ on the pairs of a shape $b(\pi, \epsilon)$ and a family
+in $F_X(K)^2$, and, by Burnside's lemma, their number is $\frac{1}{648}$
+times the sum, over the elements $\gamma$ of $\Gamma$ and the shapes that
+$\gamma$ fixes, of the number of the families that $\gamma$ fixes. As $G$
+is abelian, an element without exchange fixes $b(\pi, \epsilon)$ exactly
+when $g_1 = g_2 =: g$ and $\epsilon$ is constant on the orbits of $g$: it
+fixes $18 \cdot 2^{c(g)}$ shapes, and $\chi_X(g)^2$ families. An element
+with exchange would need $\epsilon \circ h = 3 - \epsilon$ for
+$h := g_2 \pi$, which no $\epsilon$ satisfies, as $h$ has orbits of odd
+length on the triangle. Dividing by $648$ gives the formula.
+\end{proof}
+
+\begin{theorem}[Twists generate on a triangle and a hexagon]%
+\label{plain:thm-twists-generate}
+Let $X$ and $Y$ be as above, and $\gamma$ a completion. The following are
+equivalent:
+\begin{enumerate}
+\item for every programme $W$ whose objects have trivial groups and every
+  set of symbols $B$, $(X + W)^\gamma_B$ and $(Y + W)^\gamma_B$ have the
+  same counts, refined by degree;
+\item $(X + W)^\gamma_{\Sym}$ and $(Y + W)^\gamma_{\Sym}$ have the same
+  counts for each of the eleven contexts $W$;
+\item $\chi_X$ and $\chi_Y$ agree at the elements that are not critical,
+  and the pairs $(\chi_X(1, 1), \chi_X(1, 5))$ and
+  $(\chi_Y(1, 1), \chi_Y(1, 5))$ are equal up to order;
+\item there is a unit family $\kappa$ with
+  $\chi_Y(\tau^\kappa_l(h)) = \chi_X(h)$ for every $l \ge 1$ and $h \in G$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(4) implies (1) by Proposition~\ref{context:prop-twists}, and (1) implies
+(2), as the eleven contexts are plain.
+
+(2) implies (3). By Lemma~\ref{plain:lem-readings-hexagon}(1), the ten
+block contexts give $\sum_{h \in P} \chi(h)$ for the ten subgroups $P$ of
+$G$ other than $C$ and $C^*$, alike for $X$ and $Y$. Among them are the
+eight cyclic subgroups that contain no critical element, and their
+subgroups are again among them. For such a cyclic $P$,
+$\sum_{h \in P} \chi(h)$ is the sum, over the subgroups $P'$ of $P$, of
+$\varphi(|P'|)$ times the value of $\chi$ at a generator of $P'$; by
+induction on $|P|$, these sums give $\chi$ at the generators of the eight
+subgroups, that is, at every element that is not critical. The sum over
+$G$, which contains the four critical elements, two generating $C$ and two
+generating $C^*$, then gives $\chi(1, 1) + \chi(1, 5)$. By
+Lemma~\ref{plain:lem-readings-hexagon}(2),
+as $c(h) = 2$ at the critical elements, the parallel context gives
+$\frac{2}{9} (\chi(1, 1)^2 + \chi(1, 5)^2)$ plus terms in the values of
+$\chi$ at the other elements. A sum and a sum of squares determine a pair
+of numbers up to order.
+
+(3) implies (4). If $\chi_X = \chi_Y$, take $k_e := 1$ for every $e$.
+Otherwise, by (3), $\chi_Y(1, 1) = \chi_X(1, 5)$ and
+$\chi_Y(1, 5) = \chi_X(1, 1)$. Take $k_e := -1$ when the exponent of $2$
+in $e$ is odd and $k_e := 1$ otherwise, and let $h = (a, b)$, so that
+$\tau^\kappa_l(h) = (\varepsilon_1 a, \varepsilon_2 b)$ with
+$\varepsilon_1 := k_{l \cdot \mathrm{ord}(a)}$ and
+$\varepsilon_2 := k_{l \cdot \mathrm{ord}(b)}$. At a critical element the
+exponents of $2$ in $3l$ and $6l$ differ by $1$, so
+$\varepsilon_1 = -\varepsilon_2$ and $\tau^\kappa_l(h) =
+\varepsilon_1 (a, -b)$, which generates the other one of $C$ and $C^*$;
+so $\chi_Y(\tau^\kappa_l(h)) = \chi_X(h)$. At an element that is not
+critical, $\tau^\kappa_l(h)$ is $h$ or $-h$: this is clear if $a = 0$ or
+$b = 0$; if $b = 3$, then $\varepsilon_2 b = b = \varepsilon_1 b$; and if
+$a$ and $b$ both have the order $3$, then $\varepsilon_1 = \varepsilon_2$.
+There $\chi_Y(\tau^\kappa_l(h)) = \chi_Y(h) = \chi_X(h)$, as a character
+takes one value at $h$ and at $-h$.
+\end{proof}
+
+So, for these programmes, the twists are all that contexts with trivial
+groups miss; and the parallel context, which meets two instances of the
+module, cannot be dropped from the eleven.
+
+\begin{example}[One instance does not suffice]\label{plain:ex-one-instance}
+Let $Z_3$ have four classes over $K$, of degree $1$, with the groups $D$,
+$C$, $C$ and $C$ acting through the inclusion, and $Z_4$ likewise with
+$D^*$, $C$, $C^*$ and $C^*$, both with the obligations $\sy p^+(x, y)$ and
+$\sy q^+(x, y)$. An object with the group $S$ contributes $18/|S|$ at the
+elements of $S$ (Lemma~\ref{lem:cosets}), so both characters are $15$ at
+$(0, 0)$, $9$ at $(2, 2)$, $(1, 4)$ and $(0, 3)$, $6$ at $(1, 2)$ and
+$(2, 4)$, and $0$ at the other elements that are not critical; at
+$(1, 1)$ and $(1, 5)$, $\chi_{Z_3}$ is $9$ and $0$, and $\chi_{Z_4}$ is $3$
+and $6$. The sums at the critical elements agree, so $Z_3$ and $Z_4$ have
+the same counts beside the ten block contexts. Beside the parallel
+context, Lemma~\ref{plain:lem-readings-hexagon}(2), with $c(h) = 9$ at
+$(0, 0)$, $6$ at $(0, 3)$, $3$ at $(2, 2)$, $(1, 4)$, $(1, 2)$ and
+$(2, 4)$, and $2$ at the critical elements, has the sum
+\begin{leftdisplay}
+  s := 2^9 \cdot 15^2 + 2^6 \cdot 9^2 + 2 \cdot 2^3 \cdot 9^2 + 2 \cdot 2^3
+  \cdot 6^2 = 122256
+\end{leftdisplay}
+of the terms at the elements that are not critical, for both, and gives
+\begin{leftdisplay}
+  \tfrac{1}{36} \bigl(s + 2^2 \cdot 2 \cdot (9^2 + 0^2)\bigr) &= 3414,\\
+  \tfrac{1}{36} \bigl(s + 2^2 \cdot 2 \cdot (3^2 + 6^2)\bigr) &= 3406
+\end{leftdisplay}
+classes over $T_\parallel$, for $Z_3$ and for $Z_4$.
+\end{example}
+% status: by hand, proof in the paper
+
+Which modules do plain contexts decide on this list? Write $n_S(X)$ for
+the number of the classes of $X$ whose framed image is $S$, and
+$\mathrm{ch}_S := \frac{18}{|S|}\, [\,\cdot \in S]$ for the character of
+one of them, so that $\chi_X = \sum_S n_S(X)\, \mathrm{ch}_S$.
+
+\begin{corollary}[What plain contexts decide on a triangle and a hexagon]%
+\label{plain:cor-twists-decide}
+Let $X$ and $Y$ be as above.
+\begin{enumerate}
+\item $X \cxc{\emptyset} Y$ if and only if $\chi_X = \chi_Y$.
+\item $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have the same counts for every
+  plain context $W$ if and only if $X$ and $Y$ satisfy the conditions~(3)
+  and~(4) of Theorem~\ref{plain:thm-twists-generate}.
+\item Let $m := n_C(X) - n_{C^*}(X)$, and $D_m := D$ if $m > 0$ and
+  $D_m := D^*$ if $m < 0$. Some $Y$ with $\chi_Y \ne \chi_X$ has the same
+  counts as $X$ beside every plain context if and only if $m$ is even and
+  not $0$, and
+  \begin{leftdisplay}
+    \tfrac{|m|}{2} - n_{D_m}(X) \le \min\bigl(\lfloor n_{N_9}(X)/3
+    \rfloor,\ n_1(X)\bigr).
+  \end{leftdisplay}
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Equal characters and equal obligations give equal counts beside every
+context (Corollary~\ref{cor:factoring}(2)). Conversely, let $P$ be a
+cyclic subgroup of $G$. Beside the probe $T^{K,P}$ of
+Lemma~\ref{context:lem-readings}(1), the classes over $K^{\mathrm{m}}$
+number $\frac{1}{|P|} \sum_{c \in P} \chi_X(c)$ under completeness, as in
+the proof of Theorem~\ref{context:thm-groups-see-more}(3), with $X$ in
+place of $Z_i$ and $P$ in place of $C$; and under structural maximality
+too, as $K^{\mathrm{m}}$ has no literal, so that every literal of an
+interaction over it is linked, and completeness holds relative to every
+set of expressions. By induction on $|P|$, as in the proof of
+Theorem~\ref{plain:thm-twists-generate}, these numbers give $\chi_X$ at
+the generators of every cyclic subgroup, that is, everywhere.
+
+(2) Plain contexts are programmes with trivial groups, and the eleven
+contexts are plain, so this is Theorem~\ref{plain:thm-twists-generate}.
+
+(3) The character $\mathrm{ch}_S$ is nonzero at $(1, 1)$ exactly when $S$ is
+$C$ or $G$, and at $(1, 5)$ exactly when $S$ is $C^*$ or $G$; so
+$\chi_X(1, 1) - \chi_X(1, 5) = 3m$. By (2) and
+Theorem~\ref{plain:thm-twists-generate}(3), a $Y$ as in the statement has
+the character $\chi_Y = \chi_X - m\, \delta$, where $\delta$ is $3$ at
+$(1, 1)$ and $(2, 5)$, $-3$ at $(1, 5)$ and $(2, 1)$, and $0$ elsewhere;
+such a $Y$ exists exactly when $m \ne 0$ and $\chi_X - m\, \delta$ is
+$\sum_S n_S\, \mathrm{ch}_S$ for integers $n_S \ge 0$, as an object with any
+group $S \le G$ acting through the inclusion has the character
+$\mathrm{ch}_S$. Comparing values at the eighteen elements gives
+\begin{leftdisplay}
+  \delta = \mathrm{ch}_C - \mathrm{ch}_{C^*} - \tfrac12 \bigl(
+  \mathrm{ch}_{D^*} - \mathrm{ch}_D \bigr).
+\end{leftdisplay}
+The characters of the ten cyclic subgroups are linearly independent:
+ordered by their orders, the matrix of the values of $\mathrm{ch}_P$ at
+the generators of the cyclic subgroups $P'$ is triangular with a nonzero
+diagonal, as $\mathrm{ch}_P$ vanishes at the generators of $P'$ unless
+$P' \le P$. The twelve characters take their values in the functions that
+are constant on the generators of each cyclic subgroup, a space of
+dimension $10$. So the rational vectors $(n_S)$ with
+$\sum_S n_S\, \mathrm{ch}_S = 0$ form a space of dimension $2$, spanned by
+\begin{leftdisplay}
+  R_1 &:= \mathrm{ch}_{\langle (1, 0) \rangle} + \mathrm{ch}_{\langle (0, 2)
+  \rangle} + \mathrm{ch}_D + \mathrm{ch}_{D^*} - 3\, \mathrm{ch}_{N_9} -
+  \mathrm{ch}_1,\\
+  R_2 &:= \mathrm{ch}_C + \mathrm{ch}_{C^*} + \mathrm{ch}_{\langle (1, 3)
+  \rangle} + \mathrm{ch}_{\langle (0, 1) \rangle} - 3\, \mathrm{ch}_G -
+  \mathrm{ch}_{\langle (0, 3) \rangle},
+\end{leftdisplay}
+read as vectors of coefficients: they vanish at every element, and they
+are independent, as they involve disjoint sets of subgroups. The rational
+solutions of $\sum_S n_S\, \mathrm{ch}_S = \chi_X - m\, \delta$ are
+therefore the vectors
+\begin{leftdisplay}
+  n(X) - m\, e_C + m\, e_{C^*} - \tfrac{m}{2}\, e_D +
+  \tfrac{m}{2}\, e_{D^*} + t_1 R_1 + t_2 R_2 \qquad (t_1, t_2 \in
+  \mathbb{Q}),
+\end{leftdisplay}
+where $n(X) := (n_S(X))_S$ and $e_S$ is the vector with the coefficient
+$1$ at $S$. Their coefficients at the subgroups $1$ and
+$\langle (0, 3) \rangle$ are $n_1(X) - t_1$ and
+$n_{\langle (0, 3) \rangle}(X) - t_2$, so an integer solution has integers
+$t_1$ and $t_2$, and then its coefficient at $D$ is an integer exactly
+when $m$ is even. Its coefficients at the subgroups of $R_2$ are
+nonnegative for $t_2 = 0$, as those at $C$ and $C^*$ become
+$n_{C^*}(X)$ and $n_C(X)$, and they do not involve $t_1$. At the
+subgroups of $R_1$ they are $n_1(X) - t_1$, $n_{N_9}(X) - 3 t_1$,
+$n_{\langle (1, 0) \rangle}(X) + t_1$,
+$n_{\langle (0, 2) \rangle}(X) + t_1$, $n_D(X) - \frac{m}{2} + t_1$ and
+$n_{D^*}(X) + \frac{m}{2} + t_1$; an integer $t_1$ makes them all
+nonnegative exactly when the inequality of the statement holds, the other
+lower bounds on $t_1$ being at most $0$.
+\end{proof}
+
+Call $X$ \emph{decided} when no programme $Y$ as above with
+$\chi_Y \ne \chi_X$ has the same counts as $X$ beside every plain context.
+So $X$ with one class, with the group $C$, is decided, although
+$\chi_X(1, 1) = 3$ and $\chi_X(1, 5) = 0$, and so is $X$ with two such
+classes; the module $Z_1$ of Theorem~\ref{context:thm-groups-see-more},
+with $m = 2$ and $n_D = 1$, is not, its partner being $Z_2$; and $Z_3$ of
+Example~\ref{plain:ex-one-instance}, with $m = 3$, is decided. Whether a
+module is decided depends on how many of its classes have each framed
+image, not only on which framed images occur. Plain contexts decide
+$\cxc{H}$, or its counterpart under completeness, in the scopes of
+Theorem~\ref{thm:full-counts}(2), (3),
+Theorem~\ref{context:thm-sm-counts}(2), (4) and
+Theorem~\ref{context:thm-two-triangles}, and on the list of
+Theorem~\ref{context:thm-groups-see-more} exactly for the decided modules;
+whether they decide it in general is open
+(Question~\ref{q:groups-plain}).
 % status: open
 
 \paragraph{Under completeness.}\label{plain:app-representations-cp}

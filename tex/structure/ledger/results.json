@@ -462,6 +462,7 @@
     "prop:obligations-equivalent",
     "thm:forgetting",
     "context:prop-sm-limits",
+    "context:lem-required-labels",
     "prop:inclusion",
     "plain:values-decide",
     "thm:C0",
@@ -471,6 +472,7 @@
     "context:lem-sparse",
     "context:lem-forced",
     "context:lem-obligations-seen",
+    "context:lem-relay-attach",
     "ex:invisible-label",
     "prop:redundancy",
     "rem:B2prime",
@@ -1090,7 +1092,9 @@
     "thm:weights",
     "context:prop-twists",
     "lem:orbit-stabiliser",
-    "cor:characters-executions"
+    "cor:characters-executions",
+    "context:lem-shapes",
+    "context:thm-split-lists"
    ],
    "fingerprint": "d1649e1e91ec79c1",
    "proof_fingerprint": "2c94495137161106",
@@ -2460,6 +2464,7 @@
     "context:thm-sm-counts",
     "context:prop-forgetting-stage",
     "cor:weighted-laws",
+    "context:thm-two-triangles",
     "ex:invisible-label",
     "thm:one-partner"
    ],
@@ -3262,7 +3267,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "context:lem-shapes"
+   ],
    "fingerprint": "48f0a7654a61a640",
    "proof_fingerprint": null,
    "statement": "Let $F$ be a polynomial from $I$ to $J$ and $X$ a groupoid over $I$. The\n\\emph{extension} $\\Ext_F(X)$ is the groupoid whose objects are the pairs\n$(b, x)$ of a shape $b$ and a family $x = (x_u, \\omega_u)_{u \\in \\Lf_b}$ of\nobjects $x_u$ of $X$ with isomorphisms\n$\\omega_u \\colon \\polin(u) \\to p(x_u)$ of $I$, the \\emph{frames} of $x$. A\nmorphism $(\\beta, \\xi) \\colon (b, x) \\to (b', x')$ is a morphism\n$\\beta \\colon b \\to b'$ of $\\Sh$ with morphisms\n$\\xi_u \\colon x_u \\to x'_{\\beta_* u}$ of $X$ such that\n\\begin{leftdisplay}\np(\\xi_u) \\circ \\omega_u = \\omega'_{\\beta_* u} \\circ \\polin(\\beta_u)\n  \\qquad (u \\in \\Lf_b), \\qquad \\textup{($\\dagger$)}\n\\end{leftdisplay}\nand morphisms compose by $(\\beta', \\xi') \\circ (\\beta, \\xi) :=\n(\\beta'\\beta, (\\xi'_{\\beta_* u}\\, \\xi_u)_u)$. It is a groupoid over $J$ by\n$(b, x) \\mapsto \\polout(b)$ and $(\\beta, \\xi) \\mapsto \\polout(\\beta)$. A\nmap $(G, a) \\colon X \\to Y$ over $I$ has the extension\n\\begin{leftdisplay}\n\\Ext_F(G, a)(b, x) &:= \\bigl(b, (G x_u,\\ a_{x_u}\\, \\omega_u)_u\\bigr),\\\\\n\\Ext_F(G, a)(\\beta, \\xi) &:= \\bigl(\\beta, (G \\xi_u)_u\\bigr),\n\\end{leftdisplay}\na map over $J$ with the identity natural isomorphism.",
@@ -3434,7 +3441,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "context:lem-shapes"
+   ],
    "fingerprint": "1c8dff495ffaf65d",
    "proof_fingerprint": null,
    "statement": "Let $m$ be a multiplicity function and $O$ a set of expressions.\n\\begin{enumerate}\n\\item The groupoid of \\emph{shapes} is $\\Sh_{m,O} := \\Int_{m,O}(\\Rc)$: the\n  interactions over the generic programme accepted on $|m|$ relative to\n  $O$, with their stage marks.\n\\item The groupoid $\\Lf_{m,O}$ of \\emph{leaves} has as objects the pairs\n  $(\\Gamma, v)$ of a shape and one of its instances, and one morphism\n  $(\\phi, g)_v \\colon (\\Gamma, v) \\to (\\Gamma', \\phi(v))$ for each\n  isomorphism $(\\phi, g) \\colon \\Gamma \\to \\Gamma'$ of shapes and instance\n  $v$, composed as the isomorphisms are.\n\\item The \\emph{polynomial of execution} with the multiplicity $m$ relative\n  to $O$ is\n  \\begin{leftdisplay}\n  \\Pol_{m,O} := \\bigl( \\Rc \\xleftarrow{\\;\\polin\\;} \\Lf_{m,O}\n    \\xrightarrow{\\;\\polsh\\;} \\Sh_{m,O} \\xrightarrow{\\;\\res\\;} \\Rc \\bigr),\n  \\end{leftdisplay}\n  where $\\polsh$ forgets the instance, $\\polin(\\Gamma, v) := K_v$ and\n  $\\polin((\\phi, g)_v) := g_v$. We write $\\Pol_{m,O}(X)$ for its extension\n  $\\Ext_{\\Pol_{m,O}}(X)$.\n\\item For a set of symbols $A$, $\\Pol_{A,O} := \\Pol_{1_A,O}$ and\n  $\\Sh_{A,O} := \\Sh_{1_A,O}$, where $1_A$ is $1$ on $A$ and $0$ elsewhere.\n\\item When $X$ has weights and degrees, an object\n  $(\\Gamma, (x_v, \\omega_v)_v)$ of $\\Pol_{m,O}(X)$ has the weight\n  $\\prod_v w(x_v)$ and the degree $\\sum_v n(x_v)$.\n\\item Under completeness, $\\Pol^{\\cp}_A := \\Pol_{A, O_{\\cp}}$, where\n  $O_{\\cp}$ is the set of the literals $f^+(x)$ and $f^-(x)$, for all\n  symbols $f$ and a variable $x$.\n\\end{enumerate}",
@@ -3471,7 +3480,9 @@
     "cor:executions",
     "prop:sums",
     "thm:substitution",
-    "cor:characters-executions"
+    "cor:characters-executions",
+    "context:lem-shapes",
+    "context:lem-block-contexts"
    ],
    "fingerprint": "f6af2f1a96679bf9",
    "proof_fingerprint": "f623f5bd2f2d8a00",
@@ -4673,7 +4684,8 @@
    "cited_by": [
     "lem:cosets",
     "thm:gassmann",
-    "lem:inertia"
+    "lem:inertia",
+    "context:lem-shapes"
    ],
    "fingerprint": "ca50df28b0f4dd91",
    "proof_fingerprint": null,
@@ -4714,7 +4726,9 @@
     "context:prop-twists",
     "context:prop-forgetting-stage",
     "lem:inertia",
-    "context:lem-linked"
+    "context:lem-linked",
+    "context:cor-two-triangles",
+    "plain:ex-one-instance"
    ],
    "fingerprint": "bb55471553a3e144",
    "proof_fingerprint": "18a5782f35f1849b",
@@ -4776,8 +4790,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2263,
-     "end_line": 2299
+     "line": 2890,
+     "end_line": 2926
     }
    ],
    "cites": [
@@ -4795,7 +4809,8 @@
     "context:prop-twists",
     "context:prop-forgetting-stage",
     "context:lem-readings",
-    "ex:redistributed-weights"
+    "ex:redistributed-weights",
+    "plain:cor-twists-decide"
    ],
    "fingerprint": "819abe0d41d9a3af",
    "proof_fingerprint": "7f7d42170bb687f7",
@@ -4820,8 +4835,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2303,
-     "end_line": 2370
+     "line": 2930,
+     "end_line": 2997
     }
    ],
    "cites": [
@@ -4855,8 +4870,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2374,
-     "end_line": 2407
+     "line": 3001,
+     "end_line": 3034
     }
    ],
    "cites": [
@@ -4924,8 +4939,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2411,
-     "end_line": 2499
+     "line": 3038,
+     "end_line": 3126
     }
    ],
    "cites": [
@@ -4961,8 +4976,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2826,
-     "end_line": 2924
+     "line": 3453,
+     "end_line": 3551
     }
    ],
    "cites": [
@@ -5009,8 +5024,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2956,
-     "end_line": 3082
+     "line": 3583,
+     "end_line": 3709
     }
    ],
    "cites": [
@@ -5021,8 +5036,10 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "context:prop-twist-condition",
     "context:thm-groups-see-more",
-    "q:groups-plain"
+    "q:groups-plain",
+    "plain:thm-twists-generate"
    ],
    "fingerprint": "5dc59a61843f849b",
    "proof_fingerprint": "51a6b3b1065eae42",
@@ -5030,15 +5047,15 @@
    "checks": []
   },
   {
-   "id": "STR-268",
-   "kind": "theorem",
-   "name": "Theorem",
+   "id": "STR-277",
+   "kind": "proposition",
+   "name": "Proposition",
    "number": "6.40",
-   "title": "Contexts with groups see more",
-   "label": "context:thm-groups-see-more",
+   "title": "When twists change nothing",
+   "label": "context:prop-twist-condition",
    "file": "sections/s6-context.tex",
-   "line": 1946,
-   "end_line": 1972,
+   "line": 1949,
+   "end_line": 1962,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5047,8 +5064,40 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3084,
-     "end_line": 3146
+     "line": 3711,
+     "end_line": 3730
+    }
+   ],
+   "cites": [
+    "context:prop-twists"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "adfd2e9d8e0c6a89",
+   "proof_fingerprint": "ee597085c16d358f",
+   "statement": "Suppose that no element of $G$ has two components $a_i$ and $a_j$ of\ndistinct orders whose greatest common divisor is at least $3$. Then, for\nevery unit family $\\kappa$, every $l \\ge 1$ and every $h \\in G$,\n$\\tau^\\kappa_l(h) = h^k$ for an integer $k$ prime to the order of $h$; so\nthe character of every programme over $K$ takes the same value at\n$\\tau^\\kappa_l(h)$ as at $h$, and the programmes $Z_1$ and $Z_2$ of\nProposition~\\ref{context:prop-twists} have the same character.\nConversely, if an element $h$ of $G$ has two components of distinct\norders whose greatest common divisor is at least $3$, then\n$\\tau^\\kappa_1(h)$ does not lie in the subgroup generated by $h$ for some\nunit family $\\kappa$.",
+   "checks": []
+  },
+  {
+   "id": "STR-268",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "6.41",
+   "title": "Contexts with groups see more",
+   "label": "context:thm-groups-see-more",
+   "file": "sections/s6-context.tex",
+   "line": 1974,
+   "end_line": 2000,
+   "section": "6.4",
+   "section_title": "Counts",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 3732,
+     "end_line": 3794
     }
    ],
    "cites": [
@@ -5058,7 +5107,9 @@
     "context:lem-readings"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "plain:cor-twists-decide"
+   ],
    "fingerprint": "635159045190f7c9",
    "proof_fingerprint": "8de26567f4f53ca9",
    "statement": "Let $K$ be the list, labelled by itself, of the literals\n$\\sy p^+(x_i, x_{i+1})$, $i \\in \\mathbb{Z}/3$, and\n$\\sy q^+(w_j, w_{j+1})$, $j \\in \\mathbb{Z}/6$: a directed triangle and a\ndirected hexagon with no common variable. Its automorphisms are the pairs\n$(a, b) \\in \\mathbb{Z}/3 \\times \\mathbb{Z}/6$, renaming $x_i$ to\n$x_{i+a}$ and $w_j$ to $w_{j+b}$. Let $C := \\langle (1, 1) \\rangle$,\n$D := \\langle (1, 2) \\rangle$, $C^* := \\langle (1, 5) \\rangle$ and\n$D^* := \\langle (1, 4) \\rangle$. Let $Z_1$ be the programme with the\nskeletal presentation with three indices, each with the list $K$, weight\nand degree $1$, and the groups $C$, $C$ and $D$, acting through the\ninclusion, and $Z_2$ likewise with $C^*$, $C^*$ and $D^*$, both with the\nobligations $\\sy p^+(x, y)$ and $\\sy q^+(x, y)$.\nLet $B$ be a set of symbols and $\\gamma$ a completion.\n\\begin{enumerate}\n\\item For every programme $W$ whose objects have trivial groups, in\n  particular every plain programme, $(Z_1 + W)^\\gamma_B$ and\n  $(Z_2 + W)^\\gamma_B$ have the same counts, refined by degree.\n\\item For every programme $W$, $(Z_1 + W)^\\gamma_B$ and\n  $(Z_2 + W)^\\gamma_B$ have the same weights.\n\\item Beside the probe $T^{K,C}$ of the proof of\n  Theorem~\\ref{thm:full-counts}, whose object carries the group $C$,\n  $(Z_1 + T^{K,C})^\\gamma_{\\Sym}$ has $7$ classes over $K^{\\mathrm{m}}$\n  and $(Z_2 + T^{K,C})^\\gamma_{\\Sym}$ has $5$, all of degree $2$.\n\\end{enumerate}",
@@ -5068,12 +5119,12 @@
    "id": "STR-270",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "6.41",
+   "number": "6.42",
    "title": "Plain contexts see the semiregular part",
    "label": "context:prop-semiregular-part",
    "file": "sections/s6-context.tex",
-   "line": 1997,
-   "end_line": 2010,
+   "line": 2031,
+   "end_line": 2044,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5082,8 +5133,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3148,
-     "end_line": 3236
+     "line": 3796,
+     "end_line": 3884
     }
    ],
    "cites": [
@@ -5103,12 +5154,12 @@
    "id": "STR-271",
    "kind": "example",
    "name": "Example",
-   "number": "6.42",
+   "number": "6.43",
    "title": "Plain contexts see more than the semiregular part",
    "label": "context:ex-semiregular-part",
    "file": "sections/s6-context.tex",
-   "line": 2023,
-   "end_line": 2048,
+   "line": 2057,
+   "end_line": 2082,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -5127,12 +5178,12 @@
    "id": "STR-260",
    "kind": "definition",
    "name": "Definition",
-   "number": "6.43",
+   "number": "6.44",
    "title": "Linked closure",
    "label": "context:def-linked-closure",
    "file": "sections/s6-context.tex",
-   "line": 2085,
-   "end_line": 2091,
+   "line": 2119,
+   "end_line": 2125,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -5151,12 +5202,12 @@
    "id": "STR-261",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "6.44",
+   "number": "6.45",
    "title": "Counts under structural maximality",
    "label": "context:thm-sm-counts",
    "file": "sections/s6-context.tex",
-   "line": 2102,
-   "end_line": 2132,
+   "line": 2136,
+   "end_line": 2169,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5165,8 +5216,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3248,
-     "end_line": 3485
+     "line": 3896,
+     "end_line": 4134
     }
    ],
    "cites": [
@@ -5187,21 +5238,21 @@
     "context:ex-linked-closure",
     "context:prop-narrow"
    ],
-   "fingerprint": "d65f458340f0cda2",
-   "proof_fingerprint": "3f90a3e941540bc6",
-   "statement": "Let $X$, $Y$, $Z$ and $V$ be as above.\n\\begin{enumerate}\n\\item If $Q_X = Q_Y$, and $Z^*$ and $V^*$ are $\\Phi$-equivalent at\n  $(K, S_\\Omega(K))$ for every list $K$ and every set $\\Omega$ of public\n  literals, then $X \\cxc{H} Y$.\n\\item Suppose that two public labels of $Z$ or of $V$ with a common\n  instance are variants; that, for every $K$ and $\\Omega$ at which\n  $\\Phi_{Z^*}(K, S_\\Omega(K); 1)$ is finite and not $0$, the group\n  $H_{S_\\Omega(K)}$ consists of the permutations that map each block of\n  some partition of $S_\\Omega(K)$ onto itself; and that infinitely many\n  symbols outside $H$ occur in no list of $Z$ or of $V$. Then\n  $X \\cxc{H} Y$ if and only if $(X + T)_{\\Sym}$ and $(Y + T)_{\\Sym}$ have\n  the same counts for every plain context $T$ for $H$ whose literals have\n  the symbols of literals among the obligations of $X$ or of $Y$, and if\n  and only if the condition of (1) holds.\n\\item The first two hypotheses of (2) hold when every public literal\n  position of every list of $Z$ and of $V$ has a ground label, whatever\n  the groups and the totals.\n\\item Suppose that two public labels of $Z$ or of $V$ with a common\n  instance are variants, that $Z$ and $V$ have semiregular framed images,\n  that $Z^*$ and $V^*$ have finitely many classes over each list, and that\n  a symbol $\\sy b$ outside $H$ and a symbol $\\sy c$ occur in no list of $Z$\n  or of $V$. Then $X \\cxc{H} Y$ if and only if the counts agree beside\n  every plain context for $H$, and if and only if $Q_X = Q_Y$ and\n  $\\Phi_{Z^*}(K, S; \\cdot) = \\Phi_{V^*}(K, S; \\cdot)$ for every $K$ and\n  every set $S$ of public literal positions of $K$ that every automorphism\n  of $K$ maps onto itself.\n\\end{enumerate}",
+   "fingerprint": "5b8ac6d330712a04",
+   "proof_fingerprint": "4c936a5810e32558",
+   "statement": "Let $X$, $Y$, $Z$ and $V$ be as above.\n\\begin{enumerate}\n\\item If $Q_X = Q_Y$, and $Z^*$ and $V^*$ are $\\Phi$-equivalent at\n  $(K, S_\\Omega(K))$ for every list $K$ and every set $\\Omega$ of public\n  literals, then $X \\cxc{H} Y$.\n\\item Suppose that two public labels of $Z$ or of $V$ with a common\n  instance are variants; that, for every $K$ and $\\Omega$ at which\n  $\\Phi_{Z^*}(K, S_\\Omega(K); 1)$ is finite and not $0$, the group\n  $H_{S_\\Omega(K)}$ consists of the permutations that map each block of\n  some partition of $S_\\Omega(K)$ onto itself; and that infinitely many\n  symbols outside $H$ occur in no list of $Z$ or of $V$. Then\n  $X \\cxc{H} Y$ if and only if $(X + T)_{\\Sym}$ and $(Y + T)_{\\Sym}$ have\n  the same counts for every plain context $T$ for $H$ whose literals have\n  the symbols of literals among the obligations of $X$ or of $Y$, and if\n  and only if the condition of (1) holds.\n\\item The first two hypotheses of (2) hold when every public literal\n  position of every list of $Z$ and of $V$ has a ground label, whatever\n  the groups and the totals.\n\\item Suppose that the labels of $Z^*$ and of $V^*$ follow their values:\n  any two public literal positions, each in the list of an object of\n  $Z^*$ or of $V^*$, whose values are variants have labels that are\n  variants. Suppose also\n  that $Z$ and $V$ have semiregular framed images, that $Z^*$ and $V^*$\n  have finitely many classes over each list, and that a symbol $\\sy b$\n  outside $H$ and a symbol $\\sy c$ occur in no list of $Z$ or of $V$.\n  Then $X \\cxc{H} Y$ if and only if the counts agree beside\n  every plain context for $H$, and if and only if $Q_X = Q_Y$ and\n  $\\Phi_{Z^*}(K, S; \\cdot) = \\Phi_{V^*}(K, S; \\cdot)$ for every $K$ and\n  every set $S$ of public literal positions of $K$ that every automorphism\n  of $K$ maps onto itself.\n\\end{enumerate}",
    "checks": []
   },
   {
    "id": "STR-262",
    "kind": "example",
    "name": "Example",
-   "number": "6.45",
+   "number": "6.46",
    "title": "A linked closure",
    "label": "context:ex-linked-closure",
    "file": "sections/s6-context.tex",
-   "line": 2156,
-   "end_line": 2172,
+   "line": 2195,
+   "end_line": 2211,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -5219,15 +5270,76 @@
    "checks": []
   },
   {
+   "id": "STR-278",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "6.47",
+   "title": "Labels at required positions",
+   "label": "context:lem-required-labels",
+   "file": "sections/s6-context.tex",
+   "line": 2234,
+   "end_line": 2242,
+   "section": "6.4",
+   "section_title": "Counts",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s6-context.tex",
+     "line": 2245,
+     "end_line": 2258
+    }
+   ],
+   "cites": [
+    "fact:descent"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "context:ex-labels-values",
+    "context:thm-relays"
+   ],
+   "fingerprint": "f6966e0264e8998d",
+   "proof_fingerprint": "e7d4143cb1fe5b62",
+   "statement": "Let $A$ be a set of symbols, $O$ a set of expressions, and $\\Gamma$ and\n$\\Gamma'$ interactions, over two programmes, with the same instances,\noccurrences, links and values, whose labels differ only at occurrences\nwhose labels in $\\Gamma$ and in $\\Gamma'$ both lie in $\\Req_A(O)$. Then\n$\\Gamma$ is accepted on $A$ relative to $O$ exactly when $\\Gamma'$ is, and\nthen the two have the same residual, up to variants.",
+   "checks": []
+  },
+  {
+   "id": "STR-279",
+   "kind": "example",
+   "name": "Example",
+   "number": "6.48",
+   "title": "Labels that do not follow values",
+   "label": "context:ex-labels-values",
+   "file": "sections/s6-context.tex",
+   "line": 2264,
+   "end_line": 2300,
+   "section": "6.4",
+   "section_title": "Counts",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "context:lem-required-labels"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "dcc6c36ad5e0f227",
+   "proof_fingerprint": null,
+   "statement": "Let $H := \\emptyset$, and let $X$ and $Y$ have the obligations\n$\\sy f^+(\\sy a)$, $\\sy f^+(x)$ and $\\sy f^-(\\sy a)$, and one object each, of\ndegree $1$ and with a trivial group, $X$ over $L_1$ and $Y$ over $L_2$,\nwhere\n\\begin{leftdisplay}\n  L_1 &:= [(\\sy f^+(\\sy a) \\mid \\sy f^+(\\sy a)),\\\n    (\\sy f^+(\\sy a) \\mid \\sy f^+(\\sy a))],\\\\\n  L_2 &:= [(\\sy f^+(\\sy a) \\mid \\sy f^+(\\sy a)),\\\n    (\\sy f^+(\\sy a) \\mid \\sy f^+(x))].\n\\end{leftdisplay}\nExecuting on no symbol changes nothing, and no two labels are\ncomplementary, so $Z^* \\simeq Z \\simeq X$ and $V^* \\simeq V \\simeq Y$; the\ngroups are trivial, the totals finite, and the hypotheses of (4) other than\nthe condition on labels hold. That condition fails in $Y$ alone: the two\npositions of $L_2$ carry one value under two labels that are not variants.\nBeside a programme $W$, let $O := \\ob(X) \\cup \\ob(W)$. All the labels of\n$X$ and of $Y$ have the partner $\\sy f^-(\\sy a)$ in $O$, so they lie in\n$\\Req(O)$; and the interactions over $X + W$ and over $Y + W$ that have the\nsame instances, links and values differ in their labels only at the\nsecond position of an instance of $X$ or of $Y$. By\nLemma~\\ref{context:lem-required-labels}, they are accepted on $\\Sym$\ntogether, with the same residuals, and their isomorphisms are the same. So\n$X \\cxc{\\emptyset} Y$, and the counts agree beside every plain context. Yet\n$\\Aut_{\\Rc}(L_1)$ exchanges the two positions, and $L_2$ is not a variant of\n$L_1$, so, with $S$ the set of both positions,\n\\begin{leftdisplay}\n  \\Phi_{Z^*}(L_1, S; 1) = 2 \\neq 0 = \\Phi_{V^*}(L_1, S; 1).\n\\end{leftdisplay}\nWith the same obligations and one position, $X$ over\n$[(\\sy f^+(\\sy a) \\mid \\sy f^+(\\sy a))]$ and $Y$ over\n$[(\\sy f^+(\\sy a) \\mid \\sy f^+(x))]$, the labels follow the values in each\nmodule but not in the two together, $X \\cxc{\\emptyset} Y$ again, and the\ntotals over the first list are $1$ and $0$: the condition of (4) is one on\n$Z^*$ and $V^*$ together.",
+   "checks": []
+  },
+  {
    "id": "STR-272",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "6.46",
+   "number": "6.49",
    "title": "Narrow contexts",
    "label": "context:prop-narrow",
    "file": "sections/s6-context.tex",
-   "line": 2213,
-   "end_line": 2228,
+   "line": 2335,
+   "end_line": 2350,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5236,8 +5348,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3487,
-     "end_line": 3558
+     "line": 4136,
+     "end_line": 4207
     }
    ],
    "cites": [
@@ -5256,12 +5368,12 @@
    "id": "STR-134",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "6.47",
+   "number": "6.50",
    "title": "Counts and weights together",
    "label": "cor:counts-weights",
    "file": "sections/s6-context.tex",
-   "line": 2249,
-   "end_line": 2256,
+   "line": 2371,
+   "end_line": 2378,
    "section": "6.5",
    "section_title": "Counts and weights together",
    "status_class": "by hand",
@@ -5270,8 +5382,8 @@
    "proofs": [
     {
      "file": "sections/s6-context.tex",
-     "line": 2259,
-     "end_line": 2267
+     "line": 2381,
+     "end_line": 2389
     }
    ],
    "cites": [
@@ -5881,8 +5993,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 922,
-     "end_line": 977
+     "line": 1247,
+     "end_line": 1302
     }
    ],
    "cites": [
@@ -6035,8 +6147,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 988,
-     "end_line": 1021
+     "line": 1313,
+     "end_line": 1346
     }
    ],
    "cites": [
@@ -6101,8 +6213,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1373,
-     "end_line": 1439
+     "line": 1698,
+     "end_line": 1764
     }
    ],
    "cites": [
@@ -6141,8 +6253,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1473,
-     "end_line": 1514
+     "line": 1798,
+     "end_line": 1839
     }
    ],
    "cites": [
@@ -7030,8 +7142,8 @@
    "title": null,
    "label": "q:groups-plain",
    "file": "sections/s9-conclusion.tex",
-   "line": 356,
-   "end_line": 365,
+   "line": 360,
+   "end_line": 369,
    "section": "9.2",
    "section_title": "Minimality and full abstraction",
    "status_class": "open",
@@ -7842,7 +7954,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "context:thm-sm-counts"
+    "context:thm-sm-counts",
+    "context:thm-two-triangles"
    ],
    "fingerprint": "a682fb9ab9e62c43",
    "proof_fingerprint": "0427a294ee6fa6f6",
@@ -7943,7 +8056,8 @@
    "cites_sections": [],
    "cited_by": [
     "context:thm-sm-counts",
-    "context:prop-narrow"
+    "context:prop-narrow",
+    "context:thm-two-triangles"
    ],
    "fingerprint": "c36468882c5b8a2e",
    "proof_fingerprint": "1e940a5dfabc0e4e",
@@ -7951,15 +8065,15 @@
    "checks": []
   },
   {
-   "id": "STR-258",
+   "id": "STR-280",
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.24",
-   "title": "Contracted fibres",
-   "label": "context:lem-contracted",
+   "title": "Shapes beside a context",
+   "label": "context:lem-shapes",
    "file": "sections/app-proofs-context.tex",
-   "line": 2561,
-   "end_line": 2585,
+   "line": 2248,
+   "end_line": 2272,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7968,8 +8082,329 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2588,
-     "end_line": 2644
+     "line": 2275,
+     "end_line": 2312
+    }
+   ],
+   "cites": [
+    "def:polynomial-execution",
+    "thm:representation",
+    "lem:transport",
+    "def:extension",
+    "def:character"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "context:thm-split-lists",
+    "context:thm-two-triangles",
+    "context:lem-relay-attach",
+    "context:thm-relays",
+    "plain:lem-readings-hexagon"
+   ],
+   "fingerprint": "0f493de3f8277861",
+   "proof_fingerprint": "381c9d12183e9c51",
+   "statement": "Let $Z$ be a groupoid over $\\Rc$ with degrees, finite in each degree, $W$\na programme, $O$ a set of expressions, $K'$ a labelled list, and\n$\\mathcal{S}$ a finite set of classes of $W$. Consider the interactions\nover $Z + W$ with no link between two instances of $Z$, accepted on $\\Sym$ relative to $O$, whose\nresiduals are variants of $K'$ and whose instances of $W$ carry objects of\nexactly the classes $\\mathcal{S}$. Their classes are at most countably\nmany, and their number is\n\\begin{leftdisplay}\n  \\sum_{b} \\Bigl|\\, \\prod_v F_Z(L_v) \\Big/ \\Aut(b) \\Bigr|,\n\\end{leftdisplay}\nwhere $b$ runs over one shape beside $W$ in each class of those whose\nresiduals are variants of $K'$ and whose instances of $W$ carry objects of\nexactly the classes $\\mathcal{S}$, the product runs over the slots of $b$,\nand an automorphism $(\\phi, g)$ of $b$ sends a family $(f_v)_v$ to the\nfamily whose term at $\\phi(v)$ is $(g_v)_\\sharp f_v$. The term of $b$ is\n$0$ if some $F_Z(L_v)$ is empty, infinite if none is empty and one is\ninfinite, and otherwise\n\\begin{leftdisplay}\n  \\frac{1}{|\\Aut(b)|} \\sum_{(\\phi, g) \\in \\Aut(b)}\\\n  \\prod_{(v_1 \\cdots v_l)} \\chi_Z(L_{v_1};\\, g_{v_l} \\cdots g_{v_1})(1),\n\\end{leftdisplay}\nthe product running over the cycles of $\\phi$ on the slots, with\n$\\phi(v_i) = v_{i+1}$.",
+   "checks": []
+  },
+  {
+   "id": "STR-281",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.25",
+   "title": "Branch sums are rational",
+   "label": "context:lem-rational",
+   "file": "sections/app-proofs-context.tex",
+   "line": 2364,
+   "end_line": 2369,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 2372,
+     "end_line": 2385
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "context:thm-split-lists"
+   ],
+   "fingerprint": "e5dd950a3337d621",
+   "proof_fingerprint": "a003c21e94d8393f",
+   "statement": "Let $A$ be a finite group acting on a finite set, $G$ a group and\n$\\mathrm{rot} \\colon A \\to G$ a homomorphism. For $c \\in G$, let $m(c)$ be\nthe sum, over the elements $\\sigma \\in A$ with $\\mathrm{rot}(\\sigma) = c$,\nof the numbers of points that $\\sigma$ fixes. Then $m$ is rational.",
+   "checks": []
+  },
+  {
+   "id": "STR-282",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "A.26",
+   "title": "Split lists",
+   "label": "context:thm-split-lists",
+   "file": "sections/app-proofs-context.tex",
+   "line": 2387,
+   "end_line": 2395,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 2398,
+     "end_line": 2525
+    }
+   ],
+   "cites": [
+    "context:lem-shapes",
+    "lem:transport",
+    "context:lem-rational"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "context:cor-two-triangles",
+    "context:thm-two-triangles"
+   ],
+   "fingerprint": "23e83e8a5d90a1ca",
+   "proof_fingerprint": "4b2d6434358af949",
+   "statement": "Let $Q_X = Q_Y$, and let $K$ be a list split into two parts $K_1$ and\n$K_2$ whose groups $G_1$ and $G_2$ are abelian. Suppose that, over $\\Rc$\nand keeping degrees, $Z^* \\simeq Z_0 + A$ and $V^* \\simeq Z_0 + B$, where\n$A$ and $B$ have finitely many classes, all over $K$, and $Z_0$ has classes\nover $K_1$ and over $K_2$, infinitely many over one of them at least. If\n$\\tilde\\chi_A = \\tilde\\chi_B$, for $\\chi_A := \\chi_A(K; \\cdot)(1)$ and\n$\\chi_B := \\chi_B(K; \\cdot)(1)$, then $X \\cxc{H} Y$.",
+   "checks": []
+  },
+  {
+   "id": "STR-283",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.27",
+   "title": "Block contexts",
+   "label": "context:lem-block-contexts",
+   "file": "sections/app-proofs-context.tex",
+   "line": 2552,
+   "end_line": 2563,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 2566,
+     "end_line": 2614
+    }
+   ],
+   "cites": [
+    "thm:representation"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "context:thm-two-triangles",
+    "plain:lem-readings-hexagon"
+   ],
+   "fingerprint": "c78b9d364c4e0abd",
+   "proof_fingerprint": "c897da50659e1c40",
+   "statement": "Let $K$, $P$ and $\\mathfrak{B}$ be as above, $U$ a groupoid over $\\Rc$\nwith degrees, finite in each degree, and $O$ a set of expressions, the\nsymbols $\\sy m_o$ occurring in no list of $U$. The classes of the\ninteractions over $U + Q_{P,\\mathfrak{B}}$, accepted on $\\Sym$ relative to\n$O$ with no link between two instances of $U$, whose residuals are\nvariants of $T_{P,\\mathfrak{B}}$ and which have an instance of $U$ carrying\nan object over $K$, correspond one to one to the orbits of $P$ on\n$F_U(K)$. So they are\n$\\frac{1}{|P|} \\sum_{h \\in P} \\chi_U(K; h)(1)$ in number when $F_U(K)$ is\nfinite.",
+   "checks": []
+  },
+  {
+   "id": "STR-284",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "A.28",
+   "title": "Two triangles",
+   "label": "context:cor-two-triangles",
+   "file": "sections/app-proofs-context.tex",
+   "line": 2620,
+   "end_line": 2635,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 2638,
+     "end_line": 2654
+    }
+   ],
+   "cites": [
+    "lem:cosets",
+    "context:thm-split-lists"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "context:thm-two-triangles"
+   ],
+   "fingerprint": "7b922d1d629101fd",
+   "proof_fingerprint": "4df3a3e99a8ff263",
+   "statement": "Let $\\sy p$ and $\\sy q$ be distinct public symbols, $K_{\\sy p}$ the list,\nlabelled by itself, of the literals $\\sy p^+(x_i, x_{i+1})$, $K_{\\sy q}$\nthat of the literals $\\sy q^+(w_i, w_{i+1})$, $i \\in \\mathbb{Z}/3$, and\n$K := K_{\\sy p} + K_{\\sy q}$, so that\n$\\Aut_{\\Rc}(K) = \\mathbb{Z}/3 \\times \\mathbb{Z}/3$, rotating the two\ntriangles. Let $Z_0$ be the programme with, for each $n \\ge 1$, an object\nof degree $n$ over $K_{\\sy p}$ and one over $K_{\\sy q}$, all with the\ntrivial group, and, for $i = 1, 2$, let $X_i$ be $Z_0$ with one\nmore object, of degree $1$ over $K$, with the group generated by\n$\\langle 1, i \\rangle$ acting through the inclusion, both with the\nobligations $\\sy p^+(x, y)$ and $\\sy q^+(x, y)$. Then\n$X_1 \\cxc{\\emptyset} X_2$; but, with $S$ the set of all the positions of\n$K$, $\\Phi_{X_1^*}(K, S; \\langle 1, 1 \\rangle) = 3$ and\n$\\Phi_{X_2^*}(K, S; \\langle 1, 1 \\rangle) = 0$.",
+   "checks": []
+  },
+  {
+   "id": "STR-285",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "A.29",
+   "title": "Two triangles",
+   "label": "context:thm-two-triangles",
+   "file": "sections/app-proofs-context.tex",
+   "line": 2661,
+   "end_line": 2681,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 2684,
+     "end_line": 2718
+    }
+   ],
+   "cites": [
+    "context:cor-two-triangles",
+    "context:thm-split-lists",
+    "context:lem-obligations-seen",
+    "cor:laws",
+    "context:lem-closure",
+    "context:lem-block-contexts",
+    "context:lem-shapes"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "32e98a1217a81452",
+   "proof_fingerprint": "2d7022f65bc446f2",
+   "statement": "Let $K = K_{\\sy p} + K_{\\sy q}$ be as in\nCorollary~\\ref{context:cor-two-triangles}, with $\\sy p, \\sy q \\notin H$.\nSuppose that $Z^* \\simeq Z_0 + A$ and $V^* \\simeq Z_0 + B$ as in\nTheorem~\\ref{context:thm-split-lists}, where the objects of $Z_0$ lie over\n$K_{\\sy p}$ or over $K_{\\sy q}$, but for finitely many classes, over lists\nwhose values are a variant of those of $K$. For a function $\\chi$ on\n$\\mathbb{Z}/3 \\times \\mathbb{Z}/3$, let $\\bar\\chi(\\langle a, b \\rangle)\n:= \\frac12 (\\chi(\\langle a, b \\rangle) + \\chi(\\langle a, -b \\rangle))$.\nThe following are equivalent:\n\\begin{enumerate}\n\\item $X \\cxc{H} Y$;\n\\item $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same counts when $W$\n  is the context $[\\lambda]$ of Lemma~\\ref{context:lem-obligations-seen}\n  for a public literal $\\lambda$ with a partner among the obligations of\n  $X$ or of $Y$, and when $W$ is one of the four block contexts of $K$\n  with one block or three on each triangle, with marker symbols outside\n  $H$ that occur in no list of $Z$ or of $V$;\n\\item $Q_X = Q_Y$ and $\\bar\\chi_A = \\bar\\chi_B$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-286",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.30",
+   "title": "Attaching relays",
+   "label": "context:lem-relay-attach",
+   "file": "sections/app-proofs-context.tex",
+   "line": 2737,
+   "end_line": 2743,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 2746,
+     "end_line": 2773
+    }
+   ],
+   "cites": [
+    "context:lem-shapes",
+    "fact:descent"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "context:thm-relays"
+   ],
+   "fingerprint": "c40af7bb60ace2c4",
+   "proof_fingerprint": "df0a141a9b024fd9",
+   "statement": "Let $Z$ have an object over the relay on $\\sy f$, and let $b$ be a shape\nbeside $W$, relative to $O$, whose slots carry lists of objects of $Z^*$,\none of which has a position on $\\sy f$. Then the number of\nLemma~\\ref{context:lem-shapes} for $Z^*$, at the classes of $W$ and the\nresidual of $b$, is infinite.",
+   "checks": []
+  },
+  {
+   "id": "STR-287",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.31",
+   "title": "Subdividing links",
+   "label": "context:lem-relay-subdivide",
+   "file": "sections/app-proofs-context.tex",
+   "line": 2775,
+   "end_line": 2779,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 2782,
+     "end_line": 2792
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "context:thm-relays"
+   ],
+   "fingerprint": "20c172ae13bbd471",
+   "proof_fingerprint": "245ece642f25078a",
+   "statement": "Let $Z$ have an object over the relay on $\\sy f$, and $\\delta$ an object of\n$Z^*$ with a link between two literals on $\\sy f$. Then infinitely many\nclasses of objects of $Z^*$ have the list of $\\delta$, up to variants.",
+   "checks": []
+  },
+  {
+   "id": "STR-288",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "A.32",
+   "title": "Relays",
+   "label": "context:thm-relays",
+   "file": "sections/app-proofs-context.tex",
+   "line": 2794,
+   "end_line": 2800,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 2803,
+     "end_line": 2834
+    }
+   ],
+   "cites": [
+    "context:lem-relay-attach",
+    "context:lem-relay-subdivide",
+    "context:lem-shapes",
+    "context:lem-required-labels"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "f2256323a76f697e",
+   "proof_fingerprint": "62aa202a145c32cd",
+   "statement": "Let $\\sy f$ be a public symbol such that $Z$ and $V$ have objects over the\nrelay on $\\sy f$, and let $Q_X = Q_Y$. Suppose that every list that\ncarries an object of $Z^{\\mathrm{m}}$ agrees outside $Q_X$ with a list that\ncarries an object of $V^{\\mathrm{m}}$, and conversely, and that $Z^0$ and\n$V^0$ are $\\Phi$-equivalent at every pair $(K, S)$. Then $X \\cxc{H} Y$.",
+   "checks": []
+  },
+  {
+   "id": "STR-258",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.33",
+   "title": "Contracted fibres",
+   "label": "context:lem-contracted",
+   "file": "sections/app-proofs-context.tex",
+   "line": 3188,
+   "end_line": 3212,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 3215,
+     "end_line": 3271
     }
    ],
    "cites": [],
@@ -7987,12 +8422,12 @@
    "id": "STR-259",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.25",
+   "number": "A.34",
    "title": "Readings",
    "label": "context:lem-readings",
    "file": "sections/app-proofs-context.tex",
-   "line": 2701,
-   "end_line": 2725,
+   "line": 3328,
+   "end_line": 3352,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8001,8 +8436,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2728,
-     "end_line": 2824
+     "line": 3355,
+     "end_line": 3451
     }
    ],
    "cites": [
@@ -8014,7 +8449,8 @@
     "thm:full-counts",
     "context:thm-groups-see-more",
     "context:prop-semiregular-part",
-    "context:thm-sm-counts"
+    "context:thm-sm-counts",
+    "plain:cor-twists-decide"
    ],
    "fingerprint": "03d6189d616f60b2",
    "proof_fingerprint": "856f8eaa48cc0a8b",
@@ -8025,12 +8461,12 @@
    "id": "STR-269",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.26",
+   "number": "A.35",
    "title": "Orbit lengths",
    "label": "context:lem-orbit-lengths",
    "file": "sections/app-proofs-context.tex",
-   "line": 2931,
-   "end_line": 2941,
+   "line": 3558,
+   "end_line": 3568,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8039,8 +8475,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2944,
-     "end_line": 2954
+     "line": 3571,
+     "end_line": 3581
     }
    ],
    "cites": [],
@@ -8057,12 +8493,12 @@
    "id": "STR-192",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.27",
+   "number": "A.36",
    "title": null,
    "label": "rem:terms",
    "file": "sections/app-proofs-context.tex",
-   "line": 3563,
-   "end_line": 3580,
+   "line": 4212,
+   "end_line": 4229,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8083,12 +8519,12 @@
    "id": "STR-193",
    "kind": "example",
    "name": "Example",
-   "number": "A.28",
+   "number": "A.37",
    "title": "An invisible label",
    "label": "ex:invisible-label",
    "file": "sections/app-proofs-context.tex",
-   "line": 3583,
-   "end_line": 3615,
+   "line": 4232,
+   "end_line": 4264,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -8097,8 +8533,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3617,
-     "end_line": 3653
+     "line": 4266,
+     "end_line": 4302
     }
    ],
    "cites": [
@@ -8120,12 +8556,12 @@
    "id": "STR-194",
    "kind": "example",
    "name": "Example",
-   "number": "A.29",
+   "number": "A.38",
    "title": "Redistributed weights",
    "label": "ex:redistributed-weights",
    "file": "sections/app-proofs-context.tex",
-   "line": 3655,
-   "end_line": 3668,
+   "line": 4304,
+   "end_line": 4317,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -8148,7 +8584,7 @@
    "id": "STR-195",
    "kind": "example",
    "name": "Example",
-   "number": "A.30",
+   "number": "A.39",
    "title": "$\\perp^{\\mathrm{roots}}$ under staging",
    "label": "ex:roots-staging",
    "file": "sections/app-proofs-plain.tex",
@@ -8213,7 +8649,7 @@
    "id": "STR-196",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.31",
+   "number": "A.40",
    "title": "Where every literal has a partner",
    "label": "rem:mll",
    "file": "sections/app-proofs-plain.tex",
@@ -8289,7 +8725,7 @@
    "id": "STR-197",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.32",
+   "number": "A.41",
    "title": "Mechanisms without disagreement",
    "label": "rem:coincidence",
    "file": "sections/app-proofs-plain.tex",
@@ -8321,7 +8757,7 @@
    "id": "STR-198",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.33",
+   "number": "A.42",
    "title": "Redundancy under the hypotheses of the Lean library",
    "label": "prop:redundancy",
    "file": "sections/app-proofs-plain.tex",
@@ -8364,7 +8800,7 @@
    "id": "STR-199",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.34",
+   "number": "A.43",
    "title": "Staging by parts with labels",
    "label": "rem:B2prime",
    "file": "sections/app-proofs-plain.tex",
@@ -8401,7 +8837,7 @@
    "id": "STR-200",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.35",
+   "number": "A.44",
    "title": "Plain residuals",
    "label": "prop:plain-residuals",
    "file": "sections/app-proofs-plain.tex",
@@ -8437,7 +8873,7 @@
    "id": "STR-201",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.36",
+   "number": "A.45",
    "title": "The gadget",
    "label": "prop:gadget",
    "file": "sections/app-proofs-plain.tex",
@@ -8471,7 +8907,7 @@
    "id": "STR-202",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "A.37",
+   "number": "A.46",
    "title": "Plain contexts suffice",
    "label": "cor:plain-contexts",
    "file": "sections/app-proofs-plain.tex",
@@ -8507,7 +8943,7 @@
    "id": "STR-273",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.38",
+   "number": "A.47",
    "title": "Unfolding free groups",
    "label": "plain:prop-semiregular-contexts",
    "file": "sections/app-proofs-plain.tex",
@@ -8539,7 +8975,7 @@
    "id": "STR-274",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "A.39",
+   "number": "A.48",
    "title": "Contexts with free groups",
    "label": "plain:cor-semiregular-contexts",
    "file": "sections/app-proofs-plain.tex",
@@ -8570,15 +9006,15 @@
    "checks": []
   },
   {
-   "id": "STR-203",
+   "id": "STR-289",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.40",
-   "title": "Probes",
-   "label": "lem:probes",
+   "number": "A.49",
+   "title": "Readings on a triangle and a hexagon",
+   "label": "plain:lem-readings-hexagon",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1002,
-   "end_line": 1021,
+   "line": 945,
+   "end_line": 957,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8587,8 +9023,141 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1024,
-     "end_line": 1042
+     "line": 960,
+     "end_line": 1026
+    }
+   ],
+   "cites": [
+    "context:lem-block-contexts",
+    "context:lem-shapes"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "plain:thm-twists-generate",
+    "plain:ex-one-instance"
+   ],
+   "fingerprint": "770a10f3797407c2",
+   "proof_fingerprint": "c791fc78cd568e02",
+   "statement": "Let $X$ be as above and $\\gamma$ a completion.\n\\begin{enumerate}\n\\item For the block context $Q$ of a subgroup $P$, $(X + Q)^\\gamma_{\\Sym}$\n  has $\\frac{1}{|P|} \\sum_{h \\in P} \\chi_X(h)$ classes over its target.\n\\item For the parallel context $Q$, $(X + Q)^\\gamma_{\\Sym}$ has\n  \\begin{leftdisplay}\n    \\frac{1}{36} \\sum_{h \\in G} 2^{c(h)}\\, \\chi_X(h)^2\n  \\end{leftdisplay}\n  classes over $T_\\parallel$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-290",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "A.50",
+   "title": "Twists generate on a triangle and a hexagon",
+   "label": "plain:thm-twists-generate",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1028,
+   "end_line": 1044,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1047,
+     "end_line": 1084
+    }
+   ],
+   "cites": [
+    "context:prop-twists",
+    "plain:lem-readings-hexagon"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "plain:cor-twists-decide"
+   ],
+   "fingerprint": "7adc27ff24c1757b",
+   "proof_fingerprint": "eb9f39b9cdecfade",
+   "statement": "Let $X$ and $Y$ be as above, and $\\gamma$ a completion. The following are\nequivalent:\n\\begin{enumerate}\n\\item for every programme $W$ whose objects have trivial groups and every\n  set of symbols $B$, $(X + W)^\\gamma_B$ and $(Y + W)^\\gamma_B$ have the\n  same counts, refined by degree;\n\\item $(X + W)^\\gamma_{\\Sym}$ and $(Y + W)^\\gamma_{\\Sym}$ have the same\n  counts for each of the eleven contexts $W$;\n\\item $\\chi_X$ and $\\chi_Y$ agree at the elements that are not critical,\n  and the pairs $(\\chi_X(1, 1), \\chi_X(1, 5))$ and\n  $(\\chi_Y(1, 1), \\chi_Y(1, 5))$ are equal up to order;\n\\item there is a unit family $\\kappa$ with\n  $\\chi_Y(\\tau^\\kappa_l(h)) = \\chi_X(h)$ for every $l \\ge 1$ and $h \\in G$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-291",
+   "kind": "example",
+   "name": "Example",
+   "number": "A.51",
+   "title": "One instance does not suffice",
+   "label": "plain:ex-one-instance",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1090,
+   "end_line": 1114,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "lem:cosets",
+    "plain:lem-readings-hexagon"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "e91b8056010598fa",
+   "proof_fingerprint": null,
+   "statement": "Let $Z_3$ have four classes over $K$, of degree $1$, with the groups $D$,\n$C$, $C$ and $C$ acting through the inclusion, and $Z_4$ likewise with\n$D^*$, $C$, $C^*$ and $C^*$, both with the obligations $\\sy p^+(x, y)$ and\n$\\sy q^+(x, y)$. An object with the group $S$ contributes $18/|S|$ at the\nelements of $S$ (Lemma~\\ref{lem:cosets}), so both characters are $15$ at\n$(0, 0)$, $9$ at $(2, 2)$, $(1, 4)$ and $(0, 3)$, $6$ at $(1, 2)$ and\n$(2, 4)$, and $0$ at the other elements that are not critical; at\n$(1, 1)$ and $(1, 5)$, $\\chi_{Z_3}$ is $9$ and $0$, and $\\chi_{Z_4}$ is $3$\nand $6$. The sums at the critical elements agree, so $Z_3$ and $Z_4$ have\nthe same counts beside the ten block contexts. Beside the parallel\ncontext, Lemma~\\ref{plain:lem-readings-hexagon}(2), with $c(h) = 9$ at\n$(0, 0)$, $6$ at $(0, 3)$, $3$ at $(2, 2)$, $(1, 4)$, $(1, 2)$ and\n$(2, 4)$, and $2$ at the critical elements, has the sum\n\\begin{leftdisplay}\n  s := 2^9 \\cdot 15^2 + 2^6 \\cdot 9^2 + 2 \\cdot 2^3 \\cdot 9^2 + 2 \\cdot 2^3\n  \\cdot 6^2 = 122256\n\\end{leftdisplay}\nof the terms at the elements that are not critical, for both, and gives\n\\begin{leftdisplay}\n  \\tfrac{1}{36} \\bigl(s + 2^2 \\cdot 2 \\cdot (9^2 + 0^2)\\bigr) &= 3414,\\\\\n  \\tfrac{1}{36} \\bigl(s + 2^2 \\cdot 2 \\cdot (3^2 + 6^2)\\bigr) &= 3406\n\\end{leftdisplay}\nclasses over $T_\\parallel$, for $Z_3$ and for $Z_4$.",
+   "checks": []
+  },
+  {
+   "id": "STR-292",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "A.52",
+   "title": "What plain contexts decide on a triangle and a hexagon",
+   "label": "plain:cor-twists-decide",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1122,
+   "end_line": 1139,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1142,
+     "end_line": 1212
+    }
+   ],
+   "cites": [
+    "plain:thm-twists-generate",
+    "cor:factoring",
+    "context:lem-readings",
+    "context:thm-groups-see-more"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "8da3b5c49c6aef8b",
+   "proof_fingerprint": "b5bc1b402e9da3e5",
+   "statement": "Let $X$ and $Y$ be as above.\n\\begin{enumerate}\n\\item $X \\cxc{\\emptyset} Y$ if and only if $\\chi_X = \\chi_Y$.\n\\item $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same counts for every\n  plain context $W$ if and only if $X$ and $Y$ satisfy the conditions~(3)\n  and~(4) of Theorem~\\ref{plain:thm-twists-generate}.\n\\item Let $m := n_C(X) - n_{C^*}(X)$, and $D_m := D$ if $m > 0$ and\n  $D_m := D^*$ if $m < 0$. Some $Y$ with $\\chi_Y \\ne \\chi_X$ has the same\n  counts as $X$ beside every plain context if and only if $m$ is even and\n  not $0$, and\n  \\begin{leftdisplay}\n    \\tfrac{|m|}{2} - n_{D_m}(X) \\le \\min\\bigl(\\lfloor n_{N_9}(X)/3\n    \\rfloor,\\ n_1(X)\\bigr).\n  \\end{leftdisplay}\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-203",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.53",
+   "title": "Probes",
+   "label": "lem:probes",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1327,
+   "end_line": 1346,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1349,
+     "end_line": 1367
     }
    ],
    "cites": [
@@ -8610,12 +9179,12 @@
    "id": "STR-204",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "A.41",
+   "number": "A.54",
    "title": "Counts",
    "label": "thm:C1",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1044,
-   "end_line": 1053,
+   "line": 1369,
+   "end_line": 1378,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8624,8 +9193,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1056,
-     "end_line": 1103
+     "line": 1381,
+     "end_line": 1428
     }
    ],
    "cites": [
@@ -8649,12 +9218,12 @@
    "id": "STR-205",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "A.42",
+   "number": "A.55",
    "title": "Plain residuals, with or without stubs",
    "label": "thm:C1prime",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1105,
-   "end_line": 1120,
+   "line": 1430,
+   "end_line": 1445,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8663,8 +9232,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1123,
-     "end_line": 1146
+     "line": 1448,
+     "end_line": 1471
     }
    ],
    "cites": [
@@ -8686,12 +9255,12 @@
    "id": "STR-206",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "A.43",
+   "number": "A.56",
    "title": "Counts without finiteness",
    "label": "thm:C1star",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1163,
-   "end_line": 1183,
+   "line": 1488,
+   "end_line": 1508,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8700,8 +9269,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1186,
-     "end_line": 1247
+     "line": 1511,
+     "end_line": 1572
     }
    ],
    "cites": [
@@ -8723,12 +9292,12 @@
    "id": "STR-207",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.44",
+   "number": "A.57",
    "title": "One-sided contexts",
    "label": "rem:C2",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1249,
-   "end_line": 1266,
+   "line": 1574,
+   "end_line": 1591,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8737,8 +9306,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1269,
-     "end_line": 1296
+     "line": 1594,
+     "end_line": 1621
     }
    ],
    "cites": [],
@@ -8753,12 +9322,12 @@
    "id": "STR-208",
    "kind": "question",
    "name": "Question",
-   "number": "A.45",
+   "number": "A.58",
    "title": null,
    "label": "q:cycle",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1364,
-   "end_line": 1370,
+   "line": 1689,
+   "end_line": 1695,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "open",
@@ -8777,12 +9346,12 @@
    "id": "STR-209",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.46",
+   "number": "A.59",
    "title": null,
    "label": "prop:variables",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1517,
-   "end_line": 1531,
+   "line": 1842,
+   "end_line": 1856,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8791,8 +9360,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1534,
-     "end_line": 1547
+     "line": 1859,
+     "end_line": 1872
     }
    ],
    "cites": [
@@ -8809,7 +9378,7 @@
    "id": "STR-210",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.47",
+   "number": "A.60",
    "title": "Explicit forms",
    "label": "prop:explicit-forms",
    "file": "sections/app-proofs-sources.tex",
@@ -10232,20 +10801,20 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 896,
-   "end_line": 904,
+   "line": 1214,
+   "end_line": 1229,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "open",
    "status": "open",
    "lean": [],
-   "fingerprint": "de1d8657d9f2b3d4",
-   "statement": "So contexts whose framed images are semiregular see no more than contexts\nwith trivial groups, and, under structural maximality, than plain contexts.\nContexts with other groups can see more: in\nTheorem~\\ref{context:thm-groups-see-more} a context whose group fixes some\npositions of its list separates two modules that all contexts with trivial\ngroups confuse. Plain contexts decide $\\cxc{H}$, or its counterpart under\ncompleteness, in the scopes of Theorem~\\ref{thm:full-counts}(2), (3) and\nTheorem~\\ref{context:thm-sm-counts}(2), (4); whether they decide it in\ngeneral is open."
+   "fingerprint": "fd628f8a0a998f4e",
+   "statement": "Call $X$ \\emph{decided} when no programme $Y$ as above with\n$\\chi_Y \\ne \\chi_X$ has the same counts as $X$ beside every plain context.\nSo $X$ with one class, with the group $C$, is decided, although\n$\\chi_X(1, 1) = 3$ and $\\chi_X(1, 5) = 0$, and so is $X$ with two such\nclasses; the module $Z_1$ of Theorem~\\ref{context:thm-groups-see-more},\nwith $m = 2$ and $n_D = 1$, is not, its partner being $Z_2$; and $Z_3$ of\nExample~\\ref{plain:ex-one-instance}, with $m = 3$, is decided. Whether a\nmodule is decided depends on how many of its classes have each framed\nimage, not only on which framed images occur. Plain contexts decide\n$\\cxc{H}$, or its counterpart under completeness, in the scopes of\nTheorem~\\ref{thm:full-counts}(2), (3),\nTheorem~\\ref{context:thm-sm-counts}(2), (4) and\nTheorem~\\ref{context:thm-two-triangles}, and on the list of\nTheorem~\\ref{context:thm-groups-see-more} exactly for the decided modules;\nwhether they decide it in general is open\n(Question~\\ref{q:groups-plain})."
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 1353,
-   "end_line": 1361,
+   "line": 1678,
+   "end_line": 1686,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10256,8 +10825,8 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 1549,
-   "end_line": 1557,
+   "line": 1874,
+   "end_line": 1882,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
