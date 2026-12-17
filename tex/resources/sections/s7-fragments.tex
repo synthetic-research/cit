@@ -217,8 +217,8 @@ So the question splits. Whether (H) implies $\UH$ is open. Where a bound
 $d$ with (H) $\iff \Hd{d}$ can be computed from $P$, (H) is decidable. The
 fragments of Theorem~\ref{thm:fragments} are classes of programmes where
 it can. Their proofs draw on the small witnesses above, on three
-mechanisms, one in each of the next three subsections, and, for rows $5$
-and $6$, on a lemma on right factors (Appendix~\ref{frag:app-factor}); a
+mechanisms, one in each of the next three subsections, and, for rows $5$,
+$6$ and $7$, on a lemma on right factors (Appendix~\ref{frag:app-factor}); a
 fourth construction, which lets a programme compare two words, gives the
 limits of recognition (Theorem~\ref{frag:thm-limits}).
 
@@ -681,14 +681,33 @@ $R$:
 \item each has at most one variable, which may occur several times;
 \item for each pair of partners, a principal unifier of $t_r \eqd t_{r'}$,
   renamed apart, in solved form (no variable that it binds occurs in its
-  values) binds each such variable to a ground term or to a pure term;
-  this does not depend on the unifier chosen, as two principal unifiers
-  differ by a renaming (\compI, Lemma ``Principal unifiers'');
+  values) binds each such variable to a ground term or to a term with
+  exactly one variable, and no two different \emph{letters}, the
+  irreducible factors of the latter terms written in one variable $y$
+  (Appendix~\ref{frag:app-factor}), have a common value: $\varphi[g/y] \ne
+  \varphi'[g'/y]$ for all letters $\varphi \ne \varphi'$ and ground terms
+  $g$ and $g'$; this does not depend on the unifier chosen, as two
+  principal unifiers differ by a renaming (\compI, Lemma ``Principal
+  unifiers''), and it holds when all these terms are pure;
 \item $P$ is stable after $k$ rounds, for a given $k$;
 \item within each index, the arguments on $R$ have the same set of
   variables;
 \item each index has at most two positions on $R$, and two different
-  cycles of the step graph of $P$, defined below, share no step.
+  cycles of the step graph of $P$, defined below, share no step;
+\item the positions on $R$ can be marked \emph{in} or \emph{out}, with
+  opposite marks on any two partners, so that no variable has two places
+  among the arguments of the out positions of its index;
+\item each index with two or more positions on $R$ has a \emph{dominant}
+  one, and each other index at most one, such that the argument of a
+  dominant position contains every variable of the arguments on $R$ of its
+  index, and every pair of partners joins a dominant position to one that
+  is not dominant;
+\item each index with a position on $R$ has exactly two, the negative and
+  the positive literal of one symbol $\sy b$, the same for all indices, and
+  each argument on $R$ is a variable, a ground term, or a pair of two terms
+  that are each a variable or a ground term;
+\item within each index, all the places of each variable among the
+  arguments on $R$ have one depth; we call such a programme \emph{graded}.
 \end{enumerate}
 
 For row $10$, a \emph{step} is a pair $(r, r')$ of different positions on
@@ -724,13 +743,17 @@ partners.
 8 & stable after $k$ rounds & $d_8(P, k)$ & decidable\\
 9 & same variables & $d_9(P)$ & decidable\\
 10 & disjoint cycles of steps & $d_{10}(P)$ & decidable\\
+11 & one-sided sharing & $4\size{P} - 1$ & decidable\\
+12 & dominant positions & $d_{12}(P)$ & decidable\\
+13 & shallow arguments & $h$ & polynomial time\\
+14 & graded & $h$ & decidable\\
 \bottomrule
 \end{tabular}
 \caption{The decidable fragments of Theorem~\ref{thm:fragments}, with $h
 := \hgt(P)$. Row 1 counts operations once equal ground terms are
 identified. Row 2 is the case of row 4 in which every argument is ground
-or unary, and takes its bound. The bounds of rows 6 to 10 are explicit
-functions of $P$, and of $k$, given with their proofs.}
+or unary, and takes its bound. The bounds of rows 6 to 10 and 12 are
+explicit functions of $P$, and of $k$, given with their proofs.}
 \label{frag:tab-fragments}
 \end{table}
 
@@ -741,7 +764,7 @@ lies in one of the fragments of Table~\ref{frag:tab-fragments}. Then $P$
 satisfies \textup{(H)} on $R$ exactly when it satisfies $\Hd{d}$ for the
 $d$ of its row, and whether it does is decided within the cost of its row,
 measured in the size of $P$. Whether $P$ lies in one of the rows $1$ to
-$7$, $9$ and $10$ is decidable, and so is whether it is stable after $k$
+$7$ and $9$ to $14$ is decidable, and so is whether it is stable after $k$
 rounds, for each given $k$.
 \end{theorem}
 % status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py
@@ -764,10 +787,12 @@ applied to a ground term that admits none; replacing the factors by new
 unary symbols turns $P$ into a programme of row 2 whose matchings are
 solvable exactly when those of $P$ are. Row 6 runs address pumping on
 words of such factors, and bounds the values that two different factors
-can share. Rows 7 and 8 rest on marked contexts: in row 7 heights add up
-along the equations that the unifiers leave, and in row 8 the rounds bound
-the addresses that a walk through the cells needs, so that each such walk
-is marked in a tree and shortened. Row 9 rests on address pumping again:
+can share. Rows 7 and 8 rest on marked contexts: in row 7 the value of
+each bound variable is a word of letters in one way only, as no two letters
+share a value, and the lengths of these words, their \emph{levels}, add up
+along the equations that the unifiers leave, as heights do when the letters
+are pure; in row 8 the rounds bound the addresses that a walk through the
+cells needs, so that each such walk is marked in a tree and shortened. Row 9 rests on address pumping again:
 the arguments at one position of an index are read off those at another,
 and under (H) with addresses of bounded length, so that the equations of
 every matching fall into one finite set, which bounds their least
@@ -776,10 +801,29 @@ there the closed walk of each matching whose graph is a cycle goes some
 number of times around one cycle of the step graph, and a solution of the
 matching of that cycle, repeated, solves it; so the finitely many cycles
 of the step graph bound the least heights of the connected matchings of
-cycle rank $1$, and these bound those of the tree matchings.
+cycle rank $1$, and these bound those of the tree matchings. Row 11 rests on
+address pumping once more: a run to a forced label crosses first from out
+positions, then from in positions, and switches inside one argument at most
+once, where it turns; so it splits into two runs without internal
+switches, and the forced labels lie at depth at most $4\size{P} - 2$. Row
+12 rests on the proof of row 9: each link meets exactly one dominant
+occurrence, so every instance of a connected matching is reached from a
+single instance along links that enter each instance at its dominant
+occurrence,
+and the turns on the way, each from a dominant position to another
+position, are read off the dominant argument; no turn is needed in the
+other direction. Row 13 rests on a direct look at the equations: in a flow
+that closes, no variable of one side sits strictly inside itself on the
+other side (Lemma~\ref{frag:lem-no-nesting}), and so, under (H), the
+principal unifiers of paths and cycles keep every argument a variable, an
+argument of $P$, or a pair of variables and ground subterms of arguments.
+Row 14 rests on depths: unification relates only nodes of one depth, so
+each edge of a cell graph goes one level deeper, and a matching is solvable
+exactly when it has no clash, within height $h$.
 
-The bounds of rows 1 to 5 are polynomial in the size of $P$; for rows 6
-to 10 the bounds are explicit, and we claim no complexity bound. In row 8,
+The bounds of rows 1 to 5, 11, 13 and 14 are polynomial in the size of
+$P$, and those of rows 6 to 10 and 12 are explicit; for deciding (H) in
+rows 6 to 12 and 14 we claim no complexity bound. In row 8,
 being stable after $k$ rounds is a property of all tree matchings, decided
 by translating it into monadic second-order logic on finite trees
 (Appendix~\ref{frag:app-rounds}). The procedures of this section were also
@@ -810,15 +854,16 @@ b\}$, the clause
 \begin{leftdisplay}
 M := [\sy b^-((y, y)), \sy b^+((y, (y', y'')))]
 \end{leftdisplay}
-is such a programme, and it lies in none of the rows $1$ to $7$ and $9$.
-Its arguments are neither variables nor ground terms, $(y, y)$ is not
-linear, and $(y, (y', y''))$ has three variables and is not pure. Renamed
+is such a programme, and it lies in none of the rows $1$ to $7$, $9$ and
+$13$. Its arguments are neither variables nor ground terms, $(y, y)$ is not
+linear, and $(y, (y', y''))$ has three variables, is not pure, and is not a
+pair of variables and ground terms. Renamed
 apart, the two arguments give the equation $(y, y) \eqd (y_1, (y'_1,
 y''_1))$, which decomposes into $y \eqd y_1$ and $y \eqd (y'_1, y''_1)$, an
 equation between a variable and a term that is not ground; its principal
 unifiers in solved form bind $y$ to a pair of two different variables,
-which is neither ground nor pure; and the two arguments have different sets
-of variables. The substitution that sends every copy of $y$ to $(\nil,
+which is neither ground nor a term with exactly one variable; and the two
+arguments have different sets of variables. The substitution that sends every copy of $y$ to $(\nil,
 \nil)$, and every copy of $y'$ and of $y''$ to $\nil$, turns both arguments
 of every instance into $((\nil, \nil), (\nil, \nil))$, so it solves every
 matching within height $2$; as $(y, (y', y''))$ has height $2$, $M$
@@ -830,6 +875,73 @@ a^-(t_n)]$ on $\{\sy a\}$ has no step, so it lies in row $10$. In the
 tree matching of one link between instances of its two clauses, the two
 copies of $y$, at the depth $n$, are related by $\equiv_n$ and not by
 $\equiv_{n-1}$; so this programme is not stable after $n - 1$ rounds.
+
+Rows 11 to 14 reach $M$ and go further. Row 11 puts no condition on the
+shapes of the arguments, on the unifiers of partners or on the sets of
+variables; it asks only that the sharing of variables be one-sided. Marking
+all the negative positions in, or all the positive ones, gives its two
+simplest cases: within each index, no variable has two places among the
+positive arguments, or among the negative ones. The clause $M$ is of the
+first case. Rows 4 and 11 are incomparable: $M$ is not linear, while on
+$\{\sy a, \sy b\}$ the programme
+\begin{leftdisplay}
+[\sy a^+(y), \sy b^+(y)] + [\sy a^-(z), \sy b^-(z)] + [\sy a^+(u), \sy
+  b^-(u)] + [\sy a^-(w), \sy b^+(w)]
+\end{leftdisplay}
+has only variables as arguments and no marking. Any two of its positions
+with one symbol and opposite signs are partners, so a marking makes out
+either the positive or the negative positions of $\sy a$, and likewise of
+$\sy b$; each of the four choices makes out the two places of the variable
+of one clause. Its first two clauses alone are marked with the positions of
+$\sy a^+$ and $\sy b^-$ out, though neither simplest case holds for them.
+Row 12 lets the arguments of an index have different sets of variables,
+provided one of them holds all the variables of the others; in $M$ the
+positive argument does. Each link then meets exactly one dominant
+occurrence, and each instance has at most one, so every connected matching
+has at most as many links as instances, and cycle rank at most $1$. For two
+clauses $[\sy b^-(t_1), \sy b^+(t'_1)] + [\sy b^-(t_2), \sy b^+(t'_2)]$ in
+which every negative position is a partner of every positive one, row 12
+asks that $t'_i$ hold all the variables of $t_i$ for $i = 1, 2$, or that
+$t_i$ hold all those of $t'_i$ for $i = 1, 2$; a choice of each kind would
+make two dominant positions partners. Row 13 contains, within its shape of
+clauses, the case of row 1, and its bound $h$ cannot be lowered, as an
+argument of height $h$ counts in a matching of one instance;
+Example~\ref{frag:ex-tall-rings} below shows that the bound $h$ fails once
+variables sit at depth $2$. Row 14 contains row 1, whose variables sit at
+depth $0$, the programmes of balanced flows of Definition~\ref{def:flows},
+and $M$, whose variable $y$ sits at depth $1$ in both arguments. Rows 13 and 14 are
+incomparable: $[\sy b^-((y, \sy c)), \sy b^+(y)]$ lies in row 13 and not in
+row 14, and $[\sy b^-(((y, y'), \sy c)), \sy b^+(((y', y), \sy c))]$ lies in
+row 14 and not in row 13. We call a flow \emph{graded} when all the places
+of each of its variables in its two arguments have one depth.
+
+\begin{proposition}[Graded clauses]\label{frag:prop-graded}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, and $R$ a set of symbols such that $P$ is
+graded, and let $h := \hgt(P)$.
+\begin{enumerate}
+\item In every matching of $P$, any two related nodes have one depth, and
+  $\equiv_j$ and $\sim$ agree on the nodes of depth at most $j$, for every
+  $j \ge 0$. So $P$ is stable after $h$ rounds, and lies in row $8$ with $k
+  = h$.
+\item The principal product of two graded flows, when it is defined, is a
+  graded flow whose height is at most the larger of their heights. So the
+  principal products of any number of flows taken from a finite set of
+  graded flows are finitely many, up to renaming.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Both parts count depths. The pairs of linked arguments lie at depth $0$,
+and the children of related pairs one level below them, so each cell has
+one depth, each edge of a cell graph goes one level deeper, and $\equiv_j$
+reaches depth $j$ after $j$ rounds and does not change there afterwards.
+In a principal product, unifying the two inner arguments also relates
+only places of one depth, so a variable at depth $j$ receives a value of
+height at most $m - j$, where $m$ is the larger height of the two flows,
+and the product is graded again (Appendix~\ref{frag:app-graded}). So row 14 lowers the bound of row 8 to
+$h$ on graded programmes, and decides their membership by reading the
+arguments.
 
 % ---------------------------------------------------------------------------
 \subsection{Reductions}\label{frag:sec-reductions}
@@ -998,6 +1110,308 @@ least heights (Proposition~\ref{frag:prop-cycle-rank}), but no context,
 repeated between fixed ends, makes its heights grow.
 
 % ---------------------------------------------------------------------------
+\subsection{Two positions per index}\label{frag:sec-two-positions}
+% ---------------------------------------------------------------------------
+
+What is left of the question when each index has at most two positions on
+$R$? Under (H), the uniform height then depends only on the matchings whose
+graphs are cycles (Proposition~\ref{frag:prop-cycle-rank}(3)), the matchings
+of the closed walks of steps (Section~\ref{frag:sec-table}). Such a walk
+passes each instance from one of its positions to the other, as a flow
+passes a term from its negative literal to its positive one
+(Section~\ref{sec:flows}); so these matchings are read on principal products
+of flows.
+
+Let each index have at most two positions on $R$, and fix a symbol $\sy a$.
+The \emph{flow} of a step $s = (r, r')$ is $E_s := [\sy a^-(t_r), \sy
+a^+(t_{r'})]$, whose two arguments keep the variables that they share in
+the index. A \emph{route} is a walk $\rho = s_1 \cdots s_n$ of the step
+graph, with $n \ge 1$, and it is \emph{closed} when the step graph also has
+an edge from $s_n$ to $s_1$; a closed route is then a closed walk, and its
+\emph{matching} is that of the walk (Section~\ref{frag:sec-table}). The
+\emph{path} of a route is the matching of $n$ instances, one
+of the index of each step, with a link from each instance to the next at
+the positions that the steps give, and the \emph{flow} $E_\rho$ of the route
+is the principal product of $E_{s_1}, \dots, E_{s_n}$
+(Definition~\ref{flows:product}), when it is defined. The equations of the
+path are those of this product, each instance carrying one renamed flow; so
+the path is solvable exactly when $E_\rho$ is defined, and $E_\rho$ then
+holds the arguments of the first and of the last free occurrence under a
+principal unifier. A flow $[\sy a^-(u), \sy a^+(u')]$ \emph{closes} when
+the equation $u \eqd u'$, with the variables shared as they are, has a
+unifier. The matching of a closed route adds to its path the link from the
+last instance to the first, whose equation, under a principal unifier of
+the path, is that of the two arguments of $E_\rho$; so, by staged
+unification (\compI, Fact ``Staged unification''), it is solvable exactly
+when $E_\rho$ is defined and closes. In the same way, the flow of a route
+$\rho\rho'$, made of two routes one after the other, is defined exactly when
+$E_\rho$, $E_{\rho'}$ and their principal product are, and it is then that
+product, as in Lemma~\ref{flows:stages}.
+
+We call $P$ a \emph{one-symbol} programme on $R$ when, as in row 13, each
+index with a position on $R$ has exactly two, the negative and the positive
+literal of one symbol $\sy b$, the same for all indices; we then take $\sy
+a := \sy b$, and write the flow of the index $j$, read from its negative
+position to its positive one, as $E_j = [\sy b^-(t_j), \sy b^+(t'_j)]$. A
+\emph{word} is a sequence $j_1 \cdots j_n$ of such indices, $n \ge 1$, read
+as the route of the steps from the negative position to the positive one,
+when it is a route; its flow is the principal product of $E_{j_1}, \dots,
+E_{j_n}$. When every negative position is a partner of every positive one,
+every word is a closed route, and the flows of the words form a semigroup
+under principal products.
+
+\begin{proposition}[Route flows]\label{frag:prop-route-flows}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, and $R$ a set of symbols such that each
+index has at most two positions on $R$.
+\begin{enumerate}
+\item Let $P$ satisfy \textup{(H)} on $R$. Then it satisfies $\UH$ on $R$
+  exactly when the flows of its closed routes are finitely many, up to
+  renaming. If their arguments have size at most $m$, every matching whose
+  graph is a cycle has a ground unifier within height $2m - 1$.
+\item Let $P$ satisfy \textup{(H)} on $R$, and let $\rho$ be a closed route.
+  Then the flows of the routes $\rho^n := \rho \cdots \rho$, of $n \ge 1$
+  copies of $\rho$, are finitely many, up to renaming.
+\item Let $P$ be a one-symbol programme on $R$ in which every negative
+  position is a partner of every positive one. Then $P$ satisfies
+  \textup{(H)} on $R$ exactly when the flow of every word is defined and
+  closes.
+\item Let $\sy b$ be a symbol. If \textup{(H)} implies $\UH$ on $\{\sy b\}$
+  for every finite one-symbol programme on $\{\sy b\}$ in which every
+  negative position is a partner of every positive one, then \textup{(H)}
+  implies $\UH$ on $R$ for every finite programme $P$ and every set $R$
+  such that each index has at most two positions on $R$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{frag:app-two-positions}. For (1), a uniform
+height bounds the arguments of every principal unifier, and so of every
+route flow; conversely, each argument of a solvable matching of a closed
+route is, under a principal unifier, the common value of the two arguments
+of the flow of one of its rotations, which closes, and a unification of two
+terms of sizes at most $m$ has a value of height less than $2m$. For (2), a
+ground unifier of the matching of $\rho$, given to every copy of $\rho$,
+solves the path of $\rho^n$, as in the proof of
+Proposition~\ref{frag:prop-repeat}, and so bounds the heights of its flow.
+Part (3) is Proposition~\ref{frag:prop-low-rank} read on these programmes,
+whose connected matchings are paths and cycles. Part (4) is an induction
+on a set $X$ of steps, as in Kleene's theorem: a route through $X$ that
+uses a step $s \in X$ returns to $s$ along routes through $X \setminus
+\{s\}$, and the flows of these returns, read as clauses on $\sy b$, form a
+one-symbol programme in which every negative position is a partner of
+every positive one, and which satisfies (H), since its words are closed
+routes of $P$; it is the argument of Le Sa\"ec, Pin and Weil on categories
+whose monoids of endomorphisms are locally finite
+\cite[Lemma~2]{Steinberg2008}, read on flows.
+
+So a programme that satisfies (H) and violates $\UH$ has closed routes with
+infinitely many flows, while each closed route, repeated, has finitely
+many. For a one-symbol programme in which every negative position is a
+partner of every positive one, the closed routes are its words and their
+reversals, whose flows are those of the words with their two arguments
+exchanged; so, under (H), $\UH$ holds exactly when the semigroup of the
+flows of its words is finite, up to renaming, and by (2) each element of
+this semigroup has finitely many powers. Under (H), $\UH$ also holds
+exactly when, in every infinite sequence of indices, the matchings of the
+finite factors have bounded least heights: a sequence that lists words of
+growing least heights one after the other has unbounded factors. No
+eventually periodic sequence $w w' w' w' \cdots$ has
+unbounded factors under (H): each factor is a factor of $w w'$
+or a word $w_1 w'^n w_2$, with $w_1$ and $w_2$
+among finitely many words, possibly empty, and each rotation of
+$w_1 w'^n w_2$ has a flow among finitely many products of
+the flows of fixed words and of the flows of the powers of $w'$,
+which (2) bounds; so their matchings have ground unifiers of bounded
+height, as in the proof of (1).
+
+Which two-clause programmes does row 10 leave? For $[\sy b^-(t_1), \sy
+b^+(t'_1)] + [\sy b^-(t_2), \sy b^+(t'_2)]$, the steps from a negative
+position to a positive one form a graph with an edge from the step of $i$
+to that of $l$ exactly when $t'_i$ and $t_l$, renamed apart, unify; the
+other steps form its mirror image, and no edge joins the two. Two different
+cycles of it share a step exactly when the cycle through the two steps
+exists together with a loop. So the programme lies outside row 10 exactly
+when $t'_1$ unifies with $t_2$ and $t'_2$ with $t_1$, and $t'_i$ with $t_i$
+for some $i$: when every negative position is a partner of every positive
+one, or when exactly one of the two loops is missing.
+% status: by hand, proof in the paper
+
+Two clauses suffice for the whole question. For terms $u_1, \dots, u_k$,
+with $k \ge 1$, write $(u_1, \dots, u_k) := (u_1, (u_2, \dots, u_k))$, with
+$(u_1) := u_1$; and for flows $F_j = [\sy b^-(u_j), \sy b^+(u'_j)]$,
+renamed apart, write
+\begin{leftdisplay}
+F_1 \times \cdots \times F_k := [\sy b^-((u_1, \dots, u_k)),\ \sy
+  b^+((u'_1, \dots, u'_k))],
+\end{leftdisplay}
+which runs them side by side, in $k$ \emph{slots}. Let $P$ be a finite
+one-symbol programme on $R$, on the symbol $\sy b$, in which every negative
+position is a partner of every positive one, and let $E_1, \dots, E_k$ be
+the flows of its indices with positions on $R$. The \emph{parallel clause}
+and the \emph{rotation} are
+\begin{leftdisplay}
+G := E_1 \times \cdots \times E_k, \qquad C_k := [\sy b^-((y_1, y_2, \dots,
+  y_k)),\ \sy b^+((y_2, \dots, y_k, y_1))],
+\end{leftdisplay}
+for different variables $y_1, \dots, y_k$, and $Q := G + C_k$. The
+rotation moves the content of each slot to the slot before it, and of the
+first slot to the last. For $k = 2$ it is the \emph{swap} $S := [\sy
+b^-((y, y')), \sy b^+((y', y))]$.
+
+\begin{theorem}[Two clauses suffice]\label{frag:thm-two-clauses}
+Let $P$, $Q$ and $k$ be as above.
+\begin{enumerate}
+\item $Q$ is a one-symbol programme on $R$ in which every negative position
+  is a partner of every positive one, and $\hgt(Q) \le \hgt(P) + k - 1$.
+\item $P$ satisfies \textup{(H)} on $R$ exactly when $Q$ does.
+\item If they do, $P$ satisfies $\UH$ on $R$ exactly when $Q$ does. If the
+  flows of the words of $P$ are $N$ in number, up to renaming, those of
+  $Q$ are at least $N$ and at most $k(N + 1)^k$ in number.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Writing a principal product of flows as their juxtaposition, each
+defined flow of a word of $Q$ is, up to renaming, a product $(F_1 \times \cdots \times F_k)\,
+C_k^e$, with $0 \le e < k$, where each $F_j$ is the flow of a word of $P$ or
+the flow $[\sy b^-(y), \sy b^+(y)]$, which changes nothing; this follows
+from $C_k\, (F_1 \times \cdots \times F_k) = (F_k \times F_1 \times \cdots
+\times F_{k-1})\, C_k$, which holds for any flows. Such a product closes
+exactly when, for each cycle $j, j - e, j - 2e, \dots$ of slots, taken
+modulo $k$, the product $F_j F_{j - e} F_{j - 2e} \cdots$ of the flows met
+along it closes; and the product $C_k^{k + 1 - i}\, G\, C_k^{i - 1}$ runs
+$E_i$ in the first slot.
+Applying the theorem to $Q$ itself, with $k = 2$, gives two clauses of which
+one is the swap; together with Proposition~\ref{frag:prop-route-flows}(4),
+this gives the following form of the question.
+
+\begin{corollary}[One flow and the swap]\label{frag:cor-swap}
+Let $\sy b$ be a symbol and $S$ the swap. Then \textup{(H)} implies $\UH$ on
+$R$ for every finite programme $P$ and every set $R$ such that each index
+has at most two positions on $R$ exactly when the following holds for
+every flow $f = [\sy b^-(t), \sy b^+(t')]$ such that, in $f + S$, every
+negative position is a partner of every positive one: if $f + S$ satisfies
+\textup{(H)} on $\{\sy b\}$, the flows of its words are finitely many, up
+to renaming. It suffices that this hold when $t$ and $t'$ are both
+nonlinear and neither of their sets of variables contains the other.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The flows that the last sentence leaves aside give programmes $f + S$ of
+row 11 or of row 12: when $t'$ is linear, all the positive arguments of $f
++ S$ are, and when the variables of $t$ are among those of $t'$, the
+positive positions can be dominant; and symmetrically for $t$. Rows 13 and
+14 settle more of them: when the arguments of $f$ are variables, ground
+terms or pairs of such terms, $f + S$ lies in row 13; and when $f$ is
+graded, so is $f + S$, and by Proposition~\ref{frag:prop-graded}(2) the
+flows of its words are finitely many whether or not it satisfies (H).
+
+Under (H), the question also needs only one side of the flows.
+
+\begin{proposition}[One orbit]\label{frag:prop-one-orbit}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, and $R$ a set of symbols such that each
+index has at most two positions on $R$, and let $P$ satisfy \textup{(H)}
+on $R$.
+\begin{enumerate}
+\item The right argument of the flow of a route $\rho s$, with its last
+  step $s$, depends only on the right argument of the flow of $\rho$ and on
+  $s$. The programme $P$ satisfies $\UH$ on $R$ exactly when the pairs of
+  the right argument of the flow of a route and of its last step are
+  finitely many, up to renaming.
+\item If $P$ is a one-symbol programme in which every negative position is
+  a partner of every positive one, it satisfies $\UH$ on $R$ exactly when
+  the right arguments of the flows of its words are finitely many, up to
+  renaming.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Part (1) holds as a route read backwards is a route, whose flow has the
+two arguments exchanged; so finitely many right arguments give finitely
+many left ones too, and finitely many route flows. In (2) the words read
+backwards are not words, and the proof follows instead the depths at which
+the variables that the two arguments share sit in the left argument: a
+step that deepens them for ever would give a closed route whose powers
+have infinitely many flows, against
+Proposition~\ref{frag:prop-route-flows}(2). Without (H), finitely many
+right arguments do not give finitely many flows: the words of the clause
+$[\sy b^-((y, y')), \sy b^+(y)]$ have flows whose right argument is a
+variable, and infinitely many flows, while its loop asks for $(y, y') \eqd
+y$. With Corollary~\ref{frag:cor-swap}, the question of this section
+becomes one about a single orbit of terms: when $f = [\sy b^-(t), \sy
+b^+(t')]$ is such that $f + S$ satisfies (H), are the terms obtained from
+$t'$ and $(y, y')$ by the two maps $u \mapsto t'[\theta]$, for a principal
+unifier $\theta$ of $u \eqd t$ renamed apart, and the swap of the two sides
+of a pair, finitely many, up to renaming?
+
+How tall must the cycles be? For $h, v \ge 0$, let $\mathcal{C}(h, v)$ be
+the set of the one-symbol programmes $[\sy b^-(t_1), \sy b^+(t'_1)] + [\sy
+b^-(t_2), \sy b^+(t'_2)]$ on $\{\sy b\}$ whose arguments have height at
+most $h$ and whose clauses have at most $v$ variables each, and let
+$D(h, v) \in \{0, 1, 2, \dots\} \cup \{\infty\}$ be the least upper
+bound of the least heights of the matchings whose graphs are cycles, over
+the programmes of $\mathcal{C}(h, v)$ that satisfy (H) on $\{\sy b\}$, and
+$0$ when there are none.
+
+\begin{proposition}[Ring heights of two clauses]\label{frag:prop-ring-heights}
+Let $h, v \ge 0$.
+\begin{enumerate}
+\item $D(h, v)$ is finite exactly when \textup{(H)} implies $\UH$ on
+  $\{\sy b\}$ for every programme of $\mathcal{C}(h, v)$, and one
+  procedure computes $D(h, v)$ from $h$ and $v$ whenever it is finite.
+\item $D(h, v)$ is finite for all $h$ and $v$ exactly when
+  \textup{(H)} implies $\UH$ on $R$ for every finite programme $P$ and
+  every set $R$ such that each index has at most two positions on $R$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Up to renamings of variables and bijective renamings of symbols, which
+keep (H), $\UH$ and least heights, $\mathcal{C}(h, v)$ is finite, as each
+clause has at most $2^{h+1}$ leaves; so (1) follows from
+Propositions~\ref{frag:prop-fixed-height}(3),
+\ref{frag:prop-cycle-rank}(2) and~(3) and~\ref{frag:prop-route-flows}(1),
+run on one programme of each class, and (2) from (1) and
+Corollary~\ref{frag:cor-swap}. Rows 13 and 14 bound the
+matchings of their programmes by $h$; the next example shows that no such
+bound holds for all of $\mathcal{C}(h, h + 1)$.
+
+\begin{example}[Heights above the programme]\label{frag:ex-tall-rings}
+Let $k \ge 0$ and $h := k + 2$. Let $Y := (y_1, (y_2, \dots, (y_k, w)))$,
+with $Y := w$ when $k = 0$, and
+\begin{leftdisplay}
+f_h := [\sy b^-(((x, Y), w)),\ \sy b^+(((x, x), z))].
+\end{leftdisplay}
+The programme $f_h + S$ lies in $\mathcal{C}(h, h + 1)$, every negative
+position in it is a partner of every positive one, and it satisfies (H) on
+$\{\sy b\}$. The flow of its word $f_h f_h S$ is, with two copies $Y_1$ and
+$Y_2$ of $Y$, on $w_1$ and $w_2$, and the variable $z_2$ of the second
+copy of $f_h$,
+\begin{leftdisplay}
+[\sy b^-(((Y_2, Y_1), w_1)),\ \sy b^+((z_2, (Y_2, Y_2)))].
+\end{leftdisplay}
+It closes: the equation of its two arguments asks for $z_2 \eqd (Y_2,
+Y_1)$ and $w_1 \eqd (Y_2, Y_2)$, and the first argument becomes $((Y_2,
+Y'_1), (Y_2, Y_2))$, of height $2h - 1$, where $Y'_1$ is $Y_1$ with $(Y_2,
+Y_2)$ in place of $w_1$. So the matching of this word has least
+height at least $2h - 1$, and $D(h, h + 1) \ge 2h - 1$.
+\end{example}
+
+In $f_h$ the variable $w$ sits at depth $1$ and at depth $h$, and pairs sit
+inside pairs, so $f_h + S$ lies in neither row 13 nor row 14; it lies in
+neither row 11 nor row 12 either, as both arguments of $f_h$ are nonlinear,
+with sets of variables of which neither contains the other. That it
+satisfies (H) is shown in Appendix~\ref{frag:app-two-positions}: the
+variable $z$ occurs once, so the link into an instance of $f_h$ from the
+instance of $f_h$ before it, across an even or an odd number of swaps,
+asks, besides an equation that only binds the variable $z$ of the instance
+before, for $x \eqd x'$ and $Y \eqd x'$, or for $w \eqd (x', x')$, where
+$x'$ is the variable $x$ of the instance before; and these equations never
+put a variable inside itself.
+
+% ---------------------------------------------------------------------------
 \subsection{Limits}\label{frag:sec-limits}
 % ---------------------------------------------------------------------------
 
@@ -1086,10 +1500,11 @@ folding turns a run into a matching, or shows that none exists; marked
 contexts cut a tree of instances where two instances look alike, and
 Proposition~\ref{frag:prop-cycle-rank} makes the same cut with principal
 unifiers in place of gains. In each fragment of
-Theorem~\ref{thm:fragments}, these mechanisms, helped in rows 5 and 6 by
-the factorisation into right factors, or in rows 1 and 3 a direct look at
-the equations, bound the height of the solutions by a number $d$ computed
-from the programme, and from $k$ in row 8; there (H) becomes $\Hd{d}$.
+Theorem~\ref{thm:fragments}, these mechanisms, helped in rows 5 to 7 by
+the factorisation into right factors, or in rows 1, 3, 13 and 14 a direct
+look at the equations or at their depths, bound the height of the
+solutions by a number $d$ computed from the programme, and from $k$ in row
+8; there (H) becomes $\Hd{d}$.
 
 One obstacle is whether (H) implies $\UH$; by
 Proposition~\ref{frag:prop-fixed-height} a proof would decide (H) for
@@ -1101,16 +1516,31 @@ connected matchings of cycle rank $1$: under (H), $\UH$ holds exactly when
 their least heights are bounded, and when each index has at most two
 positions on $R$, they are the matchings whose graphs are cycles. By
 Proposition~\ref{frag:prop-repeat}, under (H) no context repeated between
-fixed ends makes the heights grow. The other obstacle is the reach of the
-mechanisms. Marked contexts handle partner unifiers that
-bind variables to ground terms or to terms with all their leaves on one
-variable (row 7), and reading the arguments of an index off one another
-handles indices whose arguments have the same variables (row 9); unifiers
-that bind a variable to any other term, with one variable and symbols
-among its leaves or with several variables, and arguments of one index
-with different sets of variables, are beyond these proofs, except in row
-10, which puts no condition on the shapes of the arguments, but allows an
-index at most two positions on $R$ and keeps the cycles of steps apart.
+fixed ends makes the heights grow. Section~\ref{frag:sec-two-positions}
+reduces the case of at most two positions per index to the flows of closed
+routes, then to one symbol, and then to two clauses, one of which is the
+swap (Corollary~\ref{frag:cor-swap}); under (H), only one orbit of terms
+counts (Proposition~\ref{frag:prop-one-orbit}). On the two-clause
+programmes of bounded height and number of variables, the least heights of
+the matchings whose graphs are cycles are bounded exactly when (H) implies
+$\UH$ there (Proposition~\ref{frag:prop-ring-heights}), and they can exceed
+the height of the programme (Example~\ref{frag:ex-tall-rings}).
+
+The other obstacle is the reach of the mechanisms. Marked contexts handle
+partner unifiers that bind variables to ground terms or to terms with one
+variable whose letters share no value (row 7). Reading the arguments of an
+index off one another handles indices whose arguments have the same
+variables (row 9), and indices in which one argument holds the variables
+of all the others (row 12). Address pumping handles any unifiers and any
+sets of variables when the sharing of variables is one-sided (row 11), and
+a direct look handles shallow and graded arguments (rows 13 and 14). Beyond
+these proofs lie unifiers that bind a variable to a term with several
+variables, or to terms with one variable whose letters share a value, and
+indices whose arguments have different sets of variables, none of which
+holds the others, when the sharing is two-sided and the arguments are
+neither shallow nor graded; except in row 10, which puts no condition on
+the shapes of the arguments, but allows an index at most two positions on
+$R$ and keeps the cycles of steps apart.
 
 Sections~\ref{sec:deciding} and~\ref{sec:fragments} priced single verdicts
 and the hypothesis under which they are computed. A type is fixed by many

@@ -422,7 +422,8 @@ the equation renamed apart is solvable.
 \end{proof}
 
 % ---------------------------------------------------------------------------
-\subsubsection{Linear arguments: rows 2 and 4}\label{frag:app-linear}
+\subsubsection{Linear arguments and one-sided sharing: rows 2, 4 and
+11}\label{frag:app-linear}
 % ---------------------------------------------------------------------------
 
 Let every argument on $R$ be linear. Then the address automaton has no
@@ -471,8 +472,47 @@ is decided in polynomial time.
 Row 2 is a case of row 4: an argument $\sy a_1(\cdots \sy a_n(y))$ has one
 occurrence of its variable, and a ground argument none.
 
+In row 11 internal switches occur, but at most one in each run that
+matters.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 11]
+Fix a marking as in row 11. Call a crossing \emph{forward} when it leaves
+an out position and \emph{backward} when it leaves an in position; as
+partners have opposite marks, a forward crossing enters an in position and
+a backward one an out position. Consider a run that starts in a state
+$\frup$, as those of Lemma~\ref{frag:lem-paths} do. Its first visit only
+ascends, so every visit that holds a switch is entered by a crossing; and a
+visit between two crossings holds exactly one switch, between a place of
+the position at which it enters and a place of the position from which it
+leaves, both of one variable (proof of
+Lemma~\ref{frag:lem-pumping}(2)). A visit entered by a backward crossing
+and left by a forward one would switch between two places of one variable
+among the arguments of the out positions of its index, which row 11
+forbids. So once a crossing of the run is backward, all the later ones are.
+An internal switch joins two places of one variable in one argument, so its
+position $r$ is in; its visit is entered at $r$, by a forward crossing, and
+if it is left by a crossing, it is left from $r$, by a backward one. Two
+internal switches would thus put a backward crossing before a forward one:
+the run holds at most one.
+
+Assume (H) and let $\Gamma$ be a matching; it is solvable. Let a label be
+forced at a site $(\gamma, r, \omega)$. By Lemma~\ref{frag:lem-paths},
+$\Gamma$ realises a run from a situation $((r_0, \omega_0, \frup),
+\frempty)$ to the situation $((r, \frempty, \cdot), \omega)$. Cut it at its
+internal switch, if it has one, which keeps the stack: the two pieces are
+runs without internal switches. By Lemma~\ref{frag:lem-pumping}(3), within
+each piece the stack never grows by $2\size{P}$ or more from one situation
+to a later one; so the stack at the switch is shorter than $2\size{P}$, and
+$\omega$ has length at most $4\size{P} - 2$. By
+Lemma~\ref{frag:lem-forced}, $\Gamma$ has a ground unifier within height
+$4\size{P} - 1$. So (H) implies $\Hd{4\size{P} - 1}$, the converse holds by
+definition, and $\Hd{4\size{P} - 1}$ is decided by
+Proposition~\ref{frag:prop-fixed-height}(2).
+\end{proof}
+
 % ---------------------------------------------------------------------------
-\subsubsection{Rows 1 and 3: flat equations}\label{frag:app-flat}
+\subsubsection{Rows 1, 3 and 13: flat and shallow
+equations}\label{frag:app-flat}
 % ---------------------------------------------------------------------------
 
 \begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 1]
@@ -528,6 +568,178 @@ the ground terms. There are at most exponentially many summaries, each
 computed in polynomial time, so the saturation runs in exponential time,
 and (H) holds exactly when it reaches no failure. When the arguments are
 also linear, row 4 applies and gives polynomial time.
+\end{proof}
+
+Row 13 rests on one observation about a single equation.
+
+\begin{lemma}[No nesting]\label{frag:lem-no-nesting}
+Let $u$ and $u'$ be terms, which may share variables, such that the
+equation $u \eqd u'$ has a unifier. Then no variable occurs in $u$ at an
+address $\pi$ and in $u'$ at an address $\pi\pi'$ with $\pi' \ne
+\frempty$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $\theta$ be a unifier, and let the variable $x$ occur in $u$ at $\pi$
+and in $u'$ at $\pi\pi'$. Then $x[\theta] = u[\theta]|_\pi$, and, as
+$u[\theta] = u'[\theta]$, also $x[\theta] = u[\theta]|_{\pi\pi'} =
+x[\theta]|_{\pi'}$: a term equal to one of its proper subterms, which is
+impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 13]
+Let $G_1$ be the set of the ground terms that are proper subterms of
+arguments on $R$, $G_0$ that of the ground arguments on $R$, and
+$\mathcal{A}$ the set of the variables and of the terms of $G_1$. Call a
+term \emph{shallow} when it lies in $\mathcal{A}$ or in $G_0$, or is a pair
+of two terms of $\mathcal{A}$. Every argument on $R$ is shallow; the sides
+of a pair in $G_0$ or in $G_1$ lie in $G_1$; and a substitution that sends
+variables to terms of $\mathcal{A}$ keeps terms shallow. A shallow term
+whose variables are sent to $\nil$ has height at most $h$: the terms of
+$G_1$ have height at most $h - 1$, those of $G_0$ at most $h$, and a pair
+arises only when some argument is a pair, so that $h \ge 1$.
+
+The connected matchings are paths and cycles, as each instance has one
+negative and one positive occurrence on $R$; with the routes, paths and
+words of Section~\ref{frag:sec-two-positions}, a path is the path of the
+word of its indices, and a cycle the matching of a closed route. We show
+that, under (H), the flow of every route has shallow arguments, and that
+every argument of a path or of a cycle has, under a principal unifier, a
+shallow value.
+
+\emph{Flows of routes.} The flow of one step has shallow arguments. Let
+$E_\rho = [\sy b^-(A), \sy b^+(B)]$ have shallow arguments, let the step of
+an index $j$ follow $\rho$, let $C := t_j$ and $D := t'_j$, renamed apart,
+and let $\sigma$ be a principal unifier of $B \eqd C$, which exists under
+(H). The flow of the longer route is $[\sy b^-(A[\sigma]), \sy
+b^+(D[\sigma])]$.
+\begin{itemize}
+\item If $B$ is a variable $x$, the right argument of the last index of
+  $\rho$, of which $B$ is an instance, is a variable too; it is then a
+  partner of the left argument of the first index, and $\rho$ is closed.
+  Under (H) its matching is solvable, so $E_\rho$ closes, and by
+  Lemma~\ref{frag:lem-no-nesting}, $A = x$ or $x$ does not occur in $A$.
+  With $\sigma := \{x \mapsto C\}$, $A[\sigma]$ is $C$ or $A$, and
+  $D[\sigma] = D$.
+\item If $C$ is a variable $y$ and $B$ is not, the right argument of $j$ is
+  a partner of its left argument, and the matching of the step of $j$
+  alone, one instance with a link between its two occurrences, is solvable
+  under (H); so $[\sy b^-(y), \sy b^+(D)]$ closes, and by
+  Lemma~\ref{frag:lem-no-nesting}, $D = y$ or $y$ does not occur in $D$.
+  With $\sigma := \{y \mapsto B\}$, $D[\sigma]$ is $B$ or $D$, and
+  $A[\sigma] = A$.
+\item Otherwise $B$ and $C$ are ground or pairs. If both are ground, $B =
+  C$. If one is ground and the other a pair that is not, the ground one is
+  a pair too, whose sides lie in $G_1$, and $\sigma$ binds the variables of
+  the other to them. If both are pairs, their sides lie in $\mathcal{A}$,
+  and $\sigma$ solves equations between variables and terms of $G_1$, so it
+  binds variables to variables and to terms of $G_1$. In each case $\sigma$
+  sends variables to $\mathcal{A}$, and $A[\sigma]$ and $D[\sigma]$ are
+  shallow.
+\end{itemize}
+
+\emph{Values.} Let a route $\rho$ be cut into two routes, $\rho_1$ and
+$\rho_2$, with flows $[\sy b^-(A_1), \sy b^+(B_1)]$ and $[\sy b^-(A_2), \sy
+b^+(B_2)]$ on different variables. Under a principal unifier of the path of
+$\rho$, the two arguments of the link between the two parts take the value
+$B_1[\sigma]$, for a principal unifier $\sigma$ of $B_1 \eqd A_2$, by staged
+unification. This value is $A_2$ when $B_1$ is a variable, $B_1$ when $A_2$
+is one, and otherwise shallow as in the third case above. In the matching of
+a closed route, each argument takes, under a principal unifier, the common
+value of the two arguments of the flow of a rotation of the route, which
+closes (proof of Proposition~\ref{frag:prop-route-flows}(1)): when one of
+them is a variable $x$, the other is $x$ or does not contain $x$, by
+Lemma~\ref{frag:lem-no-nesting}, and the value is the other one; otherwise
+the value is shallow as in the third case.
+
+So, under (H), every matching has a principal unifier under which all the
+arguments of its instances on $R$ are shallow, and sending its remaining
+variables to $\nil$ gives a ground unifier within height $h$. So (H)
+implies $\Hd{h}$; the converse holds by definition; and no smaller bound
+can serve, as an argument of height $h$ counts in a matching of one
+instance.
+
+To decide (H), compute the triples of the first step, the flow and the
+last step of the routes, up to renaming: start with the steps, and extend
+each triple by each step that may follow its last step. Stop with ``(H)
+fails'' when a product is not defined, or when a triple of a closed route,
+one whose last step is followed by its first, has a flow that does not
+close; otherwise stop when no new triple appears, with ``(H) holds''. The
+triple of a route determines those of its extensions, so the triples
+produced are those of all routes; and as the connected matchings are the
+paths of routes and the matchings of closed routes, the answer is right,
+by Proposition~\ref{frag:prop-low-rank}. While no test has failed, the
+argument above, which used (H) only for the products and the closings
+already tested, shows that every flow produced has shallow arguments. A
+shallow term has at most two variables, and the shallow terms, up to
+renaming, are polynomially many in the size of $P$, as $G_0$ and $G_1$
+have at most $\size{P}$ terms; so the triples are polynomially many, each
+step of the procedure is a unification of terms of polynomial size, and
+(H) is decided in polynomial time.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Graded clauses: row 14}\label{frag:app-graded}
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 14, and of
+Proposition~\ref{frag:prop-graded}(1)]
+Let $\Gamma$ be a matching of a graded programme. Give each node the depth
+of its place, or, for the node of a variable $y_\gamma$, the common depth
+of its places, which have one depth since the programme is graded. Having
+one depth is an equivalence on the nodes; it relates the arguments of the
+two occurrences of each link, both at depth $0$, and the left children,
+and the right children, of any two pairs that it relates. So it contains
+$\sim$, and each cell has one depth. An edge of the cell graph goes from the
+cell of a pair to the cell of one of its children, one level below; so a
+walk of $e$ edges goes $e$ levels down, the cell graph has no cycle, and,
+as no node lies below depth $h$, no walk of $h + 1$ edges. By
+Lemma~\ref{frag:lem-cells}, $\Gamma$ is solvable exactly when it has no
+clash, and then it has a ground unifier under which every argument on $R$
+has height at most $h$. So (H) implies $\Hd{h}$, the converse holds by
+definition, and $\Hd{h}$ is decided by
+Proposition~\ref{frag:prop-fixed-height}(2).
+
+The generators of $\equiv_0$, the pairs of linked arguments, lie at depth
+$0$, and those that $\equiv_{j+1}$ adds, the children of
+$\equiv_j$-related pairs, one level below these pairs; so each $\equiv_j$
+relates only nodes of one depth, and on the nodes of depth $m$ it is the
+equivalence generated by its generators of depth $m$. On depth $0$ these
+are the pairs of linked arguments, for every $j$. On depth $m \ge 1$, for
+$j \ge m$, they are the children of the pairs of depth $m - 1$ related by
+$\equiv_{j-1}$, which by induction on $m$ agrees there with
+$\equiv_{m-1}$. So $\equiv_j$ agrees with $\equiv_m$ on depth $m$ for $j
+\ge m$; as $\sim$ is the union of the $\equiv_j$, $\equiv_j$ and $\sim$
+agree on the nodes of depth at most $j$. No node lies below depth $h$, so
+$\equiv_h = \equiv_{h+1}$ on every matching, and $P$ is stable after $h$
+rounds.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-graded}(2)]
+Take two graded flows on different variables, $E = [\sy c^-(t_1), \sy
+d^+(t'_1)]$ and $E' = [\sy d^-(t_2), \sy e^+(t'_2)]$; let $m$ be the larger
+of their heights, and let $\sigma$ be a principal unifier of $t'_1 \eqd
+t_2$, so that $E E' = [\sy c^-(t_1[\sigma]), \sy e^+(t'_2[\sigma])]$. Read
+the equation as a matching of one instance of each flow with one link, and
+take the nodes of the four arguments, with the places of one variable
+merged into one node; each has one depth, as $E$ and $E'$ are graded. As
+above, each cell has one depth, each edge of the cell graph goes one level
+down, and no node lies below depth $m$. By the proof of
+Lemma~\ref{frag:lem-cells}, read with one variable for each cell of
+variables in place of $\nil$, a principal unifier gives each node the
+value of its cell, of height the length of the longest walk from that
+cell, at most $m - j$ for a cell at depth $j$. So a variable at depth $j$
+of $t_1$ or of $t'_2$ receives a term of height at most $m - j$, and $E E'$
+has height at most $m$. A variable $z$ of $E E'$ is the variable of a cell
+of variables at some depth $j'$, or a variable of $t_1$ or of $t'_2$ in no
+equation, which keeps its places; in the value of a cell at depth $j$, $z$
+sits at the depth $j' - j$, so each of its places in $t_1[\sigma]$ and
+$t'_2[\sigma]$ has depth $j'$. So $E E'$ is graded. By
+Lemma~\ref{flows:stages} and induction, a principal product of flows from
+a finite set of graded flows is a graded flow of height at most the
+largest of their heights, whose symbols occur in them; and there are
+finitely many such flows, up to renaming.
 \end{proof}
 
 % ---------------------------------------------------------------------------
@@ -743,60 +955,83 @@ Proposition~\ref{frag:prop-fixed-height}(2).
 For each pair of partners $(r, r')$, the chosen unifier of $t_r \eqd
 t_{r'}$, read on the variables of a link, is equivalent to the equation of
 the link, also when the link joins two occurrences of one instance and the
-variables of its two sides are identified. Two principal unifiers
-$\theta$ and $\theta'$ satisfy $\theta' = \theta\sigma$, where $\sigma$
-renames the variables of the terms $x[\theta]$ (\compI, Lemma ``Principal
-unifiers''). So each term $x[\theta']$ is $x[\theta]$ renamed, where
-$x[\theta]$ is a value of $\theta$ or the variable $x$, and a renaming
-keeps ground terms ground and pure terms pure. So the condition of row 7
-does not depend on the choice. The bindings are \emph{fixed},
-$y = g$ with $g$ ground, or \emph{free}, $y = t$ with $t$ a pure term in a
-variable $y'$. Every solution satisfies $\hgt(y) = \hgt(y') + \hgt(t)$
-along a free binding, since every leaf of $t$ is $y'$. Let $n_{rr'}$ be the
-number of free bindings of the pair, $\eta_7$ the largest sum of the
-heights of the terms $t$ of the free bindings of one pair, and $h_7$ the
-largest height of a ground term $g$ of a fixed binding.
+variables of its two sides are identified. Its bindings are \emph{fixed},
+$y = g$ with $g$ ground, or \emph{free}, $y = t$ with $t$ a one-variable
+term in a variable $y'$; written in $y$, $t$ is a product $\varphi_1 \cdots
+\varphi_m$ of letters, with $m \ge 0$, and $m$ is the \emph{level} of $t$.
+A letter is a one-variable term other than $y$, so it has height at least
+$1$.
 
-Take the marking scheme whose local vertices are the variables of the
-arguments on $R$ of an index, with no local edges, and whose link edges,
-on a pair $(r, r')$, are its free bindings, each allowed in both
-directions, with the gain $\hgt(t)$ from $y'$ to $y$ and $-\hgt(t)$ back;
-both ends may lie on one side of the link. In a matching, consider the
-graph whose vertices are the variables of its instances and whose edges
-are the free bindings of its links. A path without repeated vertices in
-this graph is a marking with one source and one sink, whose gain, in every
-solution, is the height of the value at its sink minus that at its
-source. Its links, followed along the path in the tree covering, give a
-tree matching with the same marked path: a binding between two variables
-of one side stays in one copy, and the lift visits no vertex twice, as
-its projection does not. Under (H), every matching $\Gamma^\circ$ of
-Lemma~\ref{frag:lem-marked} is solvable, and its chosen edges form closed
-walks, along which the heights of a solution return to their start; so
-its gain is $0$. By Lemma~\ref{frag:lem-marked}(4), the path has the gain
-of a marked tree matching with at most $1 + \delta + \dots +
-\delta^{n_7}$ instances, where $n_7 := 4\sum_{(r, r')} 3^{n_{rr'}}$ bounds the number of
-profiles, as a record chooses for each free binding of its pair whether it
-is chosen and in which direction. Each instance other than the root
-contributes at most $\eta_7$, through the link to its parent, so the gain
-of the path is at most $\Delta_7 := \eta_7 (1 + \delta + \dots +
-\delta^{n_7})$ in absolute value.
+\emph{Levels of ground terms.} Every ground term $g$ is, in one way only,
+$\varphi_1 \cdots \varphi_n[g_0/y]$ for letters $\varphi_i$ and a ground
+term $g_0$, its \emph{base}, that is not $\varphi[g'/y]$ for any letter
+$\varphi$ and ground $g'$; we call $n$ its level. Indeed, if $g =
+\varphi[g'/y] = \varphi'[g''/y]$ for letters $\varphi$ and $\varphi'$,
+then $\varphi = \varphi'$, as no two letters have a common value, and $g' =
+g''$, as both are the subterm of $g$ at a place of $y$ in $\varphi$; and
+$g'$ is a proper subterm of $g$. So the letters can be removed from the top
+of $g$ in one way only, until none can. Each letter adds at most its
+height, so a ground term of level $n$ and base $g_0$ has height at most $n
+h_\Phi + \hgt(g_0)$, where $h_\Phi$ is the largest height of a letter; and
+a ground term of height $h'$ has level at most $h'$. Along a free binding
+$y = t$, with $t = \varphi_1 \cdots \varphi_m$ written in $y'$, a ground
+unifier gives $y$ the word of letters $\varphi_1 \cdots \varphi_m$
+followed by the word of $y'$, and the base of $y'$: the letters of the
+binding can be removed first. So
+levels add along free bindings, and the base does not change.
 
-Now let $\Gamma$ be solvable, with a ground unifier. In a component of the
-graph of free bindings with a variable that a fixed binding fixes, a path
-from that variable bounds every height by $h_7 + \Delta_7$. In a component
-without one, factor each value as a word of irreducible pure terms applied
-to a tail (Section~\ref{frag:app-factor}); along a free binding $y = t$,
-the word of $y$ is that of $t$ followed by that of $y'$, and the tails
-agree. Let a vertex have a word of least length. Its word ends every word
-of the component: along a path from it, each step adds the word of a term
-$t$ in front or removes it, and no word is shorter. Remove this common end
-from every word and replace the common tail by $\nil$. Every free binding
-still holds, and each value now has, as its height, its height minus that
-of the chosen vertex, which is the gain of a path, at most $\Delta_7$.
-Variables on no free binding keep their fixed value, or take $\nil$. So
-every argument has height at most $d_7(P) := h + h_7 + \Delta_7$, (H)
-implies $\Hd{d_7(P)}$, and this is decided by
-Proposition~\ref{frag:prop-fixed-height}(2).
+When the terms of the free bindings are pure, so are their letters, and no
+two different letters $\varphi$ and $\varphi'$ have a common value: if
+$\varphi[g/y] = \varphi'[g'/y]$ with $\size{g} \le \size{g'}$,
+Lemma~\ref{frag:lem-right-factors} gives $\varphi = \varphi' \chi$ for a
+pure $\chi$, and $\chi = y$ as $\varphi$ is irreducible; so $\varphi =
+\varphi'$.
+
+\emph{Gains.} Let $n_{rr'}$ be the number of free bindings of the pair
+$(r, r')$, $\eta_7$ the largest sum of the levels of the terms $t$ of the
+free bindings of one pair, and $h_7$ the largest height of a ground term
+$g$ of a fixed binding. Take the marking scheme whose local vertices are
+the variables of the arguments on $R$ of an index, with no local edges,
+and whose link edges, on a pair $(r, r')$, are its free bindings, each
+allowed in both directions, with the gain the level of $t$ from $y'$ to
+$y$ and minus that level back; both ends may lie on one side of the link.
+In a matching, consider the graph whose vertices are the variables of its
+instances and whose edges are the free bindings of its links. A path
+without repeated vertices in this graph is a marking with one source and
+one sink, whose gain, in every solution, is the level of the value at its
+sink minus that at its source. Its links, followed along the path in the
+tree covering, give a tree matching with the same marked path: a binding
+between two variables of one side stays in one copy, and the lift visits
+no vertex twice, as its projection does not. Under (H), every matching
+$\Gamma^\circ$ of Lemma~\ref{frag:lem-marked} is solvable, and its chosen
+edges form closed walks, along which the levels of a solution return to
+their start; so its gain is $0$. By Lemma~\ref{frag:lem-marked}(4), the
+path has the gain of a marked tree matching with at most $1 + \delta +
+\dots + \delta^{n_7}$ instances, where $n_7 := 4\sum_{(r, r')}
+3^{n_{rr'}}$ bounds the number of profiles, as a record chooses for each
+free binding of its pair whether it is chosen and in which direction. Each
+instance other than the root contributes at most $\eta_7$, through the
+link to its parent, so the gain of the path is at most $\Delta_7 := \eta_7
+(1 + \delta + \dots + \delta^{n_7})$ in absolute value.
+
+\emph{Heights.} Let $\Gamma$ be solvable, with a ground unifier. In a
+component of the graph of free bindings with a variable that a fixed
+binding fixes to $g$, every variable has the base of $g$ and a level at
+most $h_7 + \Delta_7$, the level of $g$ plus the gain of a path, so a value
+of height at most $h_7 + (h_7 + \Delta_7) h_\Phi$. In a component without
+one, let a vertex have a word of least length. Its word ends every word of
+the component, by induction along a path from it: a step that adds the
+word of a term $t$ in front keeps this end, and a step that removes such a
+word leads to a final segment of a word that ends with the word of least
+length, and is no shorter than it. Remove this
+common end from every word, apply what is left to $\nil$, and give the
+results as the new values. Every free binding still holds, since its two
+sides keep their words up to the common end, and each new value is a word
+of at most $\Delta_7$ letters, the gain of a path, applied to $\nil$, of
+height at most $\Delta_7 h_\Phi$. Variables on no free binding keep their
+fixed value, or take $\nil$. So every argument has height at most $d_7(P)
+:= h + h_7 + (h_7 + \Delta_7) h_\Phi$, (H) implies $\Hd{d_7(P)}$, and this
+is decided by Proposition~\ref{frag:prop-fixed-height}(2).
 \end{proof}
 
 For row 8, rounds are read on addresses of bounded length. Let $\Gamma$ be
@@ -893,7 +1128,7 @@ which is decidable \cite{ThatcherWright1968,Doner1970}.
 \end{proof}
 
 % ---------------------------------------------------------------------------
-\subsubsection{Row 9: the same variables}\label{frag:app-tables}
+\subsubsection{Rows 9 and 12: transfers}\label{frag:app-tables}
 % ---------------------------------------------------------------------------
 
 \begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 9]
@@ -1002,14 +1237,67 @@ all walks lie in a finite set. This is the finiteness that the proof of
 row 9 obtains directly, from address pumping; that proof does not use
 R\"over's theorem.
 
+In row 12 the transfers run in one direction only, away from the
+dominant positions, and that is all the proof of row 9 needs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 12]
+Fix the dominant positions. For a dominant position $r$ and another
+position $r'$ of its index, the transfer from $r$ to $r'$ is defined as in
+the proof of row 9, since $t_r$ holds every variable of $t_{r'}$. Read each
+link from its occurrence that is not dominant to its dominant one, which it
+\emph{enters}. Let $\Gamma$ be a connected matching. Each link meets
+exactly one dominant occurrence, and each instance has at most one, so each
+instance is entered by at most one link. If some instance is entered by
+none, $\Gamma$ has at most as many links as instances less one, so, being
+connected, it is a tree with exactly one such instance, its \emph{root},
+and every instance is reached from the root along links read in their
+direction, as following entering links backwards from any instance ends
+at the root. Otherwise every instance is entered once,
+$\Gamma$ has as many links as instances, so it has cycle rank $1$, and
+each instance of its cycle is entered along the cycle, so the cycle is
+read in one direction and every instance is reached from any instance of
+the cycle. Start at the dominant occurrence of the root, or at its only
+occurrence on $R$ if it has no dominant one, or at the dominant occurrence
+of an instance of the cycle. Each occurrence is reached from the start
+along one route that alternates turns, from the dominant occurrence of an
+instance to another of its occurrences, and links, read in their
+direction; every link lies on such a route, except, when $\Gamma$ has a
+cycle, the one link that enters the start.
+
+Under (H), the part \emph{Bounded transfers} of the proof of row 9 applies
+unchanged to these routes, as their turns are turns of row 9 between two
+positions of one index; so their composite transfers lie in a finite set
+$\mathcal{T}'$, with addresses shorter than $2\size{P}$ and symbols of $P$.
+The part \emph{Compression} applies with these routes in place of shortest
+routes, one copy of the variables of an index for each different pair of an
+index and the transfers at its occurrences, which the transfer at its
+dominant occurrence determines, and the equation of the one link that
+enters the start, if $\Gamma$ has a cycle; the other links lie on the
+routes, and their equations hold as the transfers at their two ends agree.
+So, under (H), the equations of all the solvable matchings belong to one
+finite set, fixed once with one name for each transfer of $\mathcal{T}'$,
+entry, and pair of an index and transfer. Let $d_{12}(P)$ be one more
+than the number of nodes of this set of equations. As in the proof of row
+9, every solvable matching, taken component by component, has a ground
+unifier within height $d_{12}(P)$; (H) implies $\Hd{d_{12}(P)}$, which is
+decided by Proposition~\ref{frag:prop-fixed-height}(2).
+\end{proof}
+
 \begin{proof}[Proof of the last sentence of Theorem~\ref{thm:fragments}]
-Rows 1, 2, 4, 5, 6 and 9 are conditions on the arguments, checked by
-reading them; rows 3 and 7 ask for a decomposition and for a principal
-unifier of each pair of partners, both computed by unification. Stability
-after $k$ rounds is decided in the proof of row 8. Row 10 counts the
-positions on $R$ of each index, and builds the step graph from the
+Rows 1, 2, 4, 5, 6, 9, 13 and 14 are conditions on the arguments and on
+the positions, checked by reading them. Rows 3 and 7 ask for a
+decomposition and for a principal unifier of each pair of partners, both
+computed by unification; in row 7, the letters are found among the
+finitely many factorisations of each term of a free binding, and two
+letters $\varphi$ and $\varphi'$ have a common value exactly when
+$\varphi$ and $\varphi'$, with their variables renamed apart, unify, as
+sending the variables that a unifier leaves to $\nil$ gives ground terms.
+Stability after $k$ rounds is decided in the proof of row 8. Row 10 counts
+the positions on $R$ of each index, and builds the step graph from the
 partners, which unification finds; its cycles are finitely many, and are
-listed from it.
+listed from it. Rows 11 and 12 ask for one of finitely many markings, or
+choices of dominant positions, each checked by reading the arguments and
+the partners.
 \end{proof}
 
 % ---------------------------------------------------------------------------
@@ -1380,6 +1668,295 @@ instance lies on at most two links; so
 Proposition~\ref{frag:prop-low-rank} also shows that $P$ satisfies (H)
 exactly when the matchings of the cycles of the step graph, and all the
 matchings whose graphs are paths, are solvable.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Two positions per index}\label{frag:app-two-positions}
+% ---------------------------------------------------------------------------
+
+Write $1 := [\sy b^-(y), \sy b^+(y)]$ for the flow that changes nothing,
+and products of flows one after the other, $E E'$ for the principal
+product of $E$ and $E'$, renamed apart.
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-route-flows}]
+(1) Let $P$ satisfy $\Hd{d}$. The path of a closed route is a tree
+matching, so it has a ground unifier within height $d$, which is an
+instance of a principal unifier; under the latter, the arguments of its
+first and last free occurrences are those of the flow of the route. So
+these arguments have height at most $d$. Terms of height at most $d$ with
+the symbols of $P$ are finitely many, up to renaming, and so are the flows
+whose two arguments are such terms; so the flows of the closed routes are
+finitely many.
+
+Conversely, let the arguments of the flows of the closed routes have size
+at most $m$, and let $\Gamma$ be the matching of a closed route $s_1 \cdots
+s_n$, solvable under (H), with a principal unifier $\theta$. For each $i$,
+the rotation $s_i \cdots s_n s_1 \cdots s_{i-1}$ is a closed route with the
+matching $\Gamma$, whose path is $\Gamma$ without the link that enters the
+instance of $s_i$. By staged unification, $\theta$ is, up to renaming, a
+principal unifier of that path followed by one of the equation $u \eqd
+u'$ of the two arguments of the flow $[\sy a^-(u), \sy a^+(u')]$ of the
+rotation, and the argument of the instance of $s_i$ at its first position
+takes the common value of $u$ and $u'$. The equation $u \eqd u'$ has at
+most $2m$ nodes, hence at most $2m$ cells and no cycle, and by the proof of
+Lemma~\ref{frag:lem-cells} this value, with its variables sent to $\nil$,
+has height at most $2m - 1$. Every argument on $R$ of an instance of
+$\Gamma$ is at the first position of its step, or is linked to the
+argument at the first position of the next step, with the same value. So
+$\theta$, followed by $\nil$ for every variable, is a ground unifier of
+$\Gamma$ within height $2m - 1$, and $P$ satisfies $\UH$ by
+Proposition~\ref{frag:prop-cycle-rank}(2) and~(3).
+
+(2) Under (H) the matching of $\rho$ has a ground unifier $\vartheta$. The
+path of $\rho^n$ is $n$ copies of the path of $\rho$, each linked to the
+next as the last instance of $\rho$ is linked to the first in the
+matching of $\rho$; so giving every copy the values of $\vartheta$ solves
+it. The flow of $\rho^n$ holds the arguments of the first and last free
+occurrences under a principal unifier, of which this ground unifier is an
+instance; so its arguments are no higher than the values of $\vartheta$
+at these two occurrences, whatever $n$, and the flows of the $\rho^n$ are
+finitely many, up to renaming.
+
+(3) Each index with a position on $R$ has two, so the connected matchings
+of cycle rank at most $1$ are paths and cycles. A link joins a negative
+occurrence to a positive one; so a path, read from one end, enters each
+instance at its negative occurrence and leaves at its positive one, or the
+other way round, and it is the path of a word, or of a word read
+backwards, which is the same matching. Likewise a cycle is the matching of
+a word. The path of a word is solvable exactly when the flow of the word is
+defined, and the matching of the word exactly when that flow is defined
+and closes, by staged unification; every word is a closed route, as every
+negative position is a partner of every positive one. So the statement is
+Proposition~\ref{frag:prop-low-rank} for these programmes.
+
+(4) Let $P$ satisfy (H), and take $\sy a := \sy b$. For steps $s$ and $s'$
+and a set $X$ of steps, let $\mathcal{F}_X(s, s')$ be the set of the flows of the
+routes $s_1 \cdots s_n$ with $s_1 = s$, $s_n = s'$ and $s_2, \dots,
+s_{n-1}$ in $X$; all are defined under (H). We show by induction on $X$
+that each $\mathcal{F}_X(s, s')$ is finite, up to renaming; for $X$ the set of all
+steps, this makes the flows of the closed routes finitely many, and (1)
+gives $\UH$. For $X$ empty, the routes are $s$, when $s = s'$, and $s s'$, when $s'$
+may follow $s$.
+Let $x \notin X$. A route from $s$ to $s'$ with its inner steps in $X \cup
+\{x\}$ either has none equal to $x$, or is $\rho_{\mathrm{in}} \rho_1 \cdots \rho_q
+\rho_{\mathrm{out}}$, where $\rho_{\mathrm{in}}$ runs from $s$ to the first inner $x$, each
+$\rho_l$ from the step after an inner $x$ to the next inner $x$, and
+$\rho_{\mathrm{out}}$ from the step after the last inner $x$ to $s'$. The flows of
+$\rho_{\mathrm{in}}$ lie in $\mathcal{F}_X(s, x)$, those of $\rho_{\mathrm{out}}$ in the sets $\mathcal{F}_X(t, s')$,
+for $t \in X$, or are $E_{s'}$; and those of the $\rho_l$, the
+\emph{returns}, lie in a finite set $B$: the sets $\mathcal{F}_X(t, x)$ for the steps
+$t \in X$ that may follow $x$, with $E_x$ if $x$ may follow itself. Read
+one flow of each class of $B$ as a clause on $\sy b$; let $P_B$ be the
+programme of these clauses. The flow of a word of $P_B$ is, up to renaming, the flow of a route
+$\rho_1 \cdots \rho_q$ of returns, which is a closed route of $P$, as
+each return ends at $x$ and begins with a step that may follow $x$.
+Under (H) for $P$, the path of two returns one after the other is solvable,
+so in $P_B$ every negative position is a partner of every positive one;
+and the flow of each word of $P_B$ is defined and closes, as the matching
+of the closed route $\rho_1 \cdots \rho_q$ is solvable, so $P_B$
+satisfies (H), by (3). By hypothesis $P_B$ satisfies $\UH$, so by (1) the
+flows of its words are finitely many. The flow of the route is $E_{\rho_{\mathrm{in}}}
+E_{\rho_1 \cdots \rho_q} E_{\rho_{\mathrm{out}}}$, without its middle
+factor when $q = 0$, a product of flows from finite sets, as in Lemma~\ref{flows:stages}; so $\mathcal{F}_{X \cup \{x\}}(s, s')$ is
+finite, up to renaming.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-two-clauses}]
+(1) Unifying $(u_1, \dots, u_k)$ with $(u''_1, \dots, u''_k)$ amounts to
+unifying $u_j$ with $u''_j$ for each $j$. In the arguments of $Q$ the
+slots have different variables, so a negative argument of $Q$ unifies with
+a positive one, renamed apart, when each slot does: $t_j$ with $t'_j$, as
+in $P$ every negative position is a partner of every positive one, and any
+term with a variable. A term $(u_1, \dots, u_k)$ holds each $u_j$ at depth
+at most $k - 1$.
+
+(2) For flows $F_j$ and $F'_j$, $(F_1 \times \cdots \times F_k)(F'_1 \times
+\cdots \times F'_k)$ is defined exactly when each $F_j F'_j$ is, and is
+then $F_1 F'_1 \times \cdots \times F_k F'_k$, as the equation of the
+product splits into those of the slots, on different variables. Both $C_k
+(F_1 \times \cdots \times F_k)$ and $(F_k \times F_1 \times \cdots \times
+F_{k-1}) C_k$ are $[\sy b^-((u_k, u_1, \dots, u_{k-1})), \sy b^+((u'_1,
+\dots, u'_k))]$, for $F_j = [\sy b^-(u_j), \sy b^+(u'_j)]$; and $C_k^k = 1
+\times \cdots \times 1$. Moving each $C_k$ of a word of $Q$ to the end, by
+induction on the word, its flow, when defined, is $(F_1 \times \cdots
+\times F_k) C_k^e$ with $0 \le e < k$, where each $F_j$ is a product of
+flows $E_i$, the flow of a word of $P$, or $1$; it is defined exactly when
+these products are. Its two arguments are $(u_1, \dots, u_k)$ and
+$(u'_{1+e}, \dots, u'_{k+e})$, indices modulo $k$, so it closes exactly
+when $u_j \eqd u'_{j+e}$ for every $j$, with the variables shared. These
+equations split along the cycles of $j \mapsto j - e$: on the cycle $j, j
+- e, \dots, j - (\ell - 1)e$ they are the equations of the product $F_j
+F_{j - e} \cdots F_{j - (\ell - 1)e}$ and the equation of its two
+arguments, so, by
+staged unification, they are solvable exactly when this product is defined
+and closes.
+
+If $P$ satisfies (H), the flow of every word of $P$ is defined and closes,
+by Proposition~\ref{frag:prop-route-flows}(3); so is $1$; so every word of
+$Q$ has a defined flow, whose cycles of slots carry products that are
+flows of words of $P$, or $1$, and close; and $Q$ satisfies (H). If $Q$
+does, let $i_1 \cdots i_n$ be a word of $P$. Since $C_k^{k + 1 - i}\, G\,
+C_k^{i - 1} = (E_i \times E_{i+1} \times \cdots \times E_{i-1})\, C_k^k$,
+indices modulo $k$, the word of $Q$ that runs these products for $i = i_1,
+\dots, i_n$ has the flow $E_{i_1} \cdots E_{i_n}$ in its first slot, with
+$e = 0$; as that flow is defined and closes, so does $E_{i_1} \cdots
+E_{i_n}$, and $P$ satisfies (H).
+
+(3) Under (H), the closed routes of each programme are its words and the
+words read backwards, whose flows have the two arguments exchanged; so, by
+Proposition~\ref{frag:prop-route-flows}(1), each programme satisfies $\UH$
+exactly when the flows of its words are finitely many, up to renaming. The
+flows of the words of $Q$ are the products $(F_1 \times \cdots \times F_k)
+C_k^e$ above, at most $k(N + 1)^k$ in number; and the flow of a word $i_1
+\cdots i_n$ of $P$ is read off the first slot of the flow of the word of
+$Q$ built in (2), so they are at least $N$ in number.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{frag:cor-swap}]
+If (H) implies $\UH$ for all such programmes, it does for $f + S$ on
+$\{\sy b\}$, and $\UH$ makes the flows of the words finitely many, by
+Proposition~\ref{frag:prop-route-flows}(1). Conversely, by
+Proposition~\ref{frag:prop-route-flows}(4) it suffices that (H) imply
+$\UH$ for every finite one-symbol programme $P$ on $\{\sy b\}$ in which
+every negative position is a partner of every positive one. Theorem~\ref{frag:thm-two-clauses}
+gives $Q$, with the same properties, and applied to $Q$ with its two
+indices it gives $f + S$, with $f := G \times C_k$, again with them; (H)
+holds for all three or for none, and then $\UH$ too. If (H) holds, the
+flows of the words of $f + S$ are finitely many, by assumption, so it
+satisfies $\UH$, by the proof of Theorem~\ref{frag:thm-two-clauses}(3), and
+so does $P$. For the last sentence: when $t'$ is linear, marking the
+positive positions of $f + S$ out and the negative ones in puts it in row
+11; when the variables of $t$ are among those of $t'$, the positive
+positions of $f + S$ are dominant in the sense of row 12; and symmetrically
+when $t$ is linear or holds the variables of $t'$. In each case (H) implies
+$\UH$ by Theorem~\ref{thm:fragments}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-one-orbit}]
+(1) For $s = (r, r')$, the flow of $\rho s$ is $E_\rho E_s$, whose right
+argument is $t_{r'}[\sigma]$ for a principal unifier $\sigma$ of the right
+argument of $E_\rho$ with $t_r$, renamed apart. Under $\UH$ the flows of
+the routes are finitely many, as in the proof of
+Proposition~\ref{frag:prop-route-flows}(1), since the path of every route
+is a tree matching. Conversely, let the right arguments be finitely many.
+A route $s_1 \cdots s_n$ read backwards, $\bar s_n \cdots \bar s_1$ with
+$\bar s := (r', r)$ for $s = (r, r')$, is a route, whose flow is that of
+$s_1 \cdots s_n$ with its two arguments exchanged, as for principal
+products of flows read backwards. So the left arguments are finitely many
+too, the arguments of the route flows have bounded size, and these flows
+are finitely many, up to renaming; Proposition~\ref{frag:prop-route-flows}(1)
+gives $\UH$.
+
+(2) Write $E_w = [\sy b^-(L_w), \sy b^+(R_w)]$ for the flow of a word $w$,
+and let the $R_w$ be finitely many, up to renaming. Call a variable of
+$R_w$ \emph{shared} when it also occurs in $L_w$, and let $p_w$ be the
+largest depth of a place of a shared variable in $L_w$, or $0$. For a word
+$w j$, with a principal unifier $\sigma$ of $R_w \eqd t_j$, renamed apart,
+$L_{wj} = L_w[\sigma]$ and $R_{wj} = t'_j[\sigma]$. The unifier changes in
+$L_w$ only the shared variables $z$, each into a term $z[\sigma]$ of height
+at most $B$, the largest such height over the finitely many pairs of an
+$R_w$, up to renaming, and an index $j$; and the variables of
+$t'_j[\sigma]$ that occur in $L_w[\sigma]$ are those that occur in the
+terms $z[\sigma]$ of the shared $z$. So $\hgt(L_{wj}) \le \max(\hgt(L_w),
+p_w + B)$, and a shared variable $z'$ of $w j$ has, as its largest depth
+in $L_{wj}$, the largest sum of the largest depth of a shared $z$ in $L_w$
+and the largest depth of $z'$ in $z[\sigma]$.
+
+Call the \emph{state} of $w$ the term $R_w$ with its shared variables
+marked, up to renaming; the states are finitely many, and the state of $w
+j$ depends only on that of $w$ and on $j$. Let the \emph{depth graph} have
+the pairs of a state and one of its marked variables as vertices, and, for
+each index $j$, an edge from $(\text{state of } w, z)$ to $(\text{state of
+} w j, z')$ when $z'$ occurs in $z[\sigma]$, of weight the largest depth
+of $z'$ in $z[\sigma]$. By the above, the largest depth of a shared
+variable in $L_w$ lies between the largest weight of a path of the depth
+graph that follows the indices of $w$ after the first, and that weight
+plus $h$. If the
+$p_w$ were unbounded, so would be the weights of such paths; as weights are
+at most $B$, some path would hold more edges of positive weight than the
+graph has vertices, and so a closed walk of positive weight: words $w_0$ and
+$w_1$ such that $w_0 w_1$ has the state of $w_0$, and $w_1$ leads a marked
+variable of this state back to itself with positive weight. Then $L_{w_0
+w_1^n}$ would have a shared variable at depth at least $n$, for every $n$.
+But $E_{w_0 w_1^n} = E_{w_0} E_{w_1^n}$, and the flows $E_{w_1^n}$ are
+finitely many by Proposition~\ref{frag:prop-route-flows}(2), as $w_1$ is a
+closed route; so the $E_{w_0 w_1^n}$ are finitely many, up to renaming, a
+contradiction. So the
+$p_w$ have a bound $p$, every $L_w$ has height at most $\max(h, p + B)$,
+by induction on $w$, and the flows of the words are finitely many, up to
+renaming. By the proof of Theorem~\ref{frag:thm-two-clauses}(3), $P$
+satisfies $\UH$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-ring-heights}]
+(1) Each programme of $\mathcal{C}(h, v)$ has at most two positions on
+$\{\sy b\}$ for each index. If $D(h, v)$ is finite, the least heights
+of the matchings whose graphs are cycles are bounded on each programme of
+$\mathcal{C}(h, v)$ that satisfies (H), which then satisfies $\UH$ by
+Proposition~\ref{frag:prop-cycle-rank}(2) and~(3). Conversely, if (H)
+implies $\UH$ on $\mathcal{C}(h, v)$, each of the finitely many classes of
+programmes that satisfy (H) has a uniform height, and their largest bounds
+$D(h, v)$. The procedure lists one programme of each class, and
+decides (H) for each by Proposition~\ref{frag:prop-fixed-height}(3), as
+each satisfies $\UH$ or violates (H). For each programme that satisfies
+(H), it computes the flows of the words, closing the two flows of its
+clauses under principal products until no new flow appears, which happens
+by Proposition~\ref{frag:prop-route-flows}(1). By the proof of that
+proposition, the argument at the first position of each instance of the
+matching of a word takes, under a principal unifier, the common value of
+the two arguments of the flow of a rotation of the word, which is again a
+word; sending the variables to $\nil$ gives the least height of each
+argument, as every ground unifier is an instance of the principal one. So
+the largest height of these common values, over the flows computed, is the
+least upper bound for that programme, and $D(h, v)$ is the largest of
+these bounds, or $0$.
+
+(2) If (H) implies $\UH$ on every such programme, it does on
+$\mathcal{C}(h, v)$, and $D(h, v)$ is finite by (1). Conversely, if
+every $D(h, v)$ is finite, (H) implies $\UH$ on every programme $f +
+S$ of Corollary~\ref{frag:cor-swap}, which lies in $\mathcal{C}(h, v)$ for
+large enough $h$ and $v$, by (1); so the flows of its words are finitely
+many when it satisfies (H), and the corollary concludes.
+\end{proof}
+
+\begin{proof}[Proof of the claims of Example~\ref{frag:ex-tall-rings}]
+The arguments of $f_h$ have heights $h$ and $2$, those of $S$ height $1$;
+$f_h$ has the $h + 1$ variables $x, y_1, \dots, y_k, w, z$, and $S$ two.
+The negative argument of $f_h$ unifies with its positive one, renamed
+apart as $((x', x'), z')$, by $x' := x$, $x := Y$ and $z' := w$, and every
+other pair of a negative and a positive argument is a pair of pairs, one
+of them of two variables. So $f_h + S$ lies in $\mathcal{C}(h, h + 1)$,
+and every negative position is a partner of every positive one.
+
+For (H), by Proposition~\ref{frag:prop-route-flows}(3) and staged
+unification, it suffices that the matching of every word be solvable. The
+matching of a word $S^m$ asks only for equations between pairs of
+variables, solved by $\nil$ everywhere. Any other word has a rotation $f_h
+S^{e_1} f_h S^{e_2} \cdots f_h S^{e_n}$, with $n \ge 1$ and $e_i \ge 0$,
+whose matching is the same. Let $x_i$, $w_i$, $z_i$ and $Y_i$ be the
+variables and the term $Y$ of the $i$-th instance of $f_h$, indices modulo
+$n$. Solving the instances of $S$ between the $i$-th and the next instance
+of $f_h$ leaves the equation of $((x_{i+1}, Y_{i+1}), w_{i+1})$ with
+$((x_i, x_i), z_i)$ when $e_i$ is even, and with $(z_i, (x_i, x_i))$ when
+$e_i$ is odd. The variable $z_i$ occurs in no other equation, and only as
+a whole side of the equation $z_i \eqd w_{i+1}$, or $z_i \eqd (x_{i+1},
+Y_{i+1})$; binding it last solves that equation. What remains is $x_{i+1}
+\eqd x_i$ and $Y_{i+1} \eqd x_i$ when $e_i$ is even, and $w_{i+1} \eqd
+(x_i, x_i)$ when $e_i$ is odd.
+
+If every $e_i$ is even, binding every $x_i$ to $Y_1$, and the variables of
+every $Y_i$ to those of $Y_1$, solves these equations. Otherwise cut the
+cycle of instances into \emph{runs} $a, a + 1, \dots, b$, in which $e_{a -
+1}$ is odd and $e_a, \dots, e_{b-1}$ are even. For each run with $b > a$,
+bind $x_a, \dots, x_b$ to $Y_{a+1}$, and the variables of $Y_{a+2}, \dots,
+Y_b$ to those of $Y_{a+1}$; for each run, bind $w_a$ to $(u, u)$, where $u$ is
+the term to which $x_{a-1}$, of the run before, is bound, or $x_{a-1}$
+itself when that run has one instance. Every equation then holds, and
+every bound variable receives a term whose variables are bound nowhere:
+the variables of the terms $Y_{a+1}$ of the runs with $b > a$, among them
+$w_{a+1}$, which is not the first $w$ of a run, and the $x_a$ of the runs
+with one instance. So no variable is bound to a term that contains it, and
+the matching is solvable.
 \end{proof}
 
 % ---------------------------------------------------------------------------

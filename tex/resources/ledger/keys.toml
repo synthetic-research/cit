@@ -391,3 +391,27 @@ label = "focus:one-slot"
 
 [RES-129]
 label = "focus:finite-leaves"
+
+[RES-130]
+label = "frag:prop-route-flows"
+
+[RES-131]
+label = "frag:thm-two-clauses"
+
+[RES-132]
+label = "frag:prop-one-orbit"
+
+[RES-133]
+label = "frag:ex-tall-rings"
+
+[RES-134]
+label = "frag:lem-no-nesting"
+
+[RES-135]
+label = "frag:prop-graded"
+
+[RES-136]
+label = "frag:prop-ring-heights"
+
+[RES-137]
+label = "frag:cor-swap"

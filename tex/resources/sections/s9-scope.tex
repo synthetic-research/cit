@@ -225,7 +225,15 @@ emptiness with a linear goal or a linear fact
 \cite[Thm~7.2]{DevienneLebegueParrainRoutierWurtz1996}; the undecidable
 case for clauses linear on both sides
 \cite[Thm~7.4]{DevienneLebegueParrainRoutierWurtz1996} is proved with a
-clause that is not balanced. As we read them, none of these works counts
+clause that is not balanced. Read as flows on one symbol, W\"urtz's
+unifying cycles are the clauses whose loop, one instance with a link
+between its two literals, is solvable \cite[p.~14]{Wurtz1992}; and the
+right-linear clauses on which Devienne, Leb\`egue, Parrain, Routier and
+W\"urtz build their undecidable cases put the body argument strictly
+inside a head argument
+\cite[Prop.~5.1 and Remark~5.1]{DevienneLebegueParrainRoutierWurtz1996},
+so their loops ask for a term to equal a term that strictly contains it,
+are not solvable, and violate (H). As we read them, none of these works counts
 variables, treats balanced rules, uses weights, asks for closed cycles of
 instances without a goal and a fact, or gives complexity bounds.
 
@@ -507,29 +515,69 @@ narrows.
   solvability of cyclic matchings (Section~\ref{sec:fragments}); and under
   (H) no context repeated between fixed ends makes the heights grow
   (Proposition~\ref{frag:prop-repeat}). When each index has at most two
-  positions on $R$, the question is whether, under (H), the least heights
-  of the matchings whose graphs are cycles are bounded, and only the
-  matchings of the closed walks of steps that are not several copies of a
-  shorter one count; a yes would decide (H) for all these programmes. Row 10 of
-  Table~\ref{frag:tab-fragments} answers it when different cycles of steps
-  share no step. The smallest such programmes outside row 10 have two
-  clauses, each with two literals on $R$, all four on one symbol.
-\item \emph{Bindings beyond pure terms.} One fragment of
+  positions on $R$, Section~\ref{frag:sec-two-positions} narrows the
+  question further. Under (H), a bound exists exactly when the flows of the
+  closed routes are finitely many (Proposition~\ref{frag:prop-route-flows}),
+  and the question for all these programmes is the question for two
+  clauses, a flow $f$ and the swap $S$: are the flows of the words of $f +
+  S$ finitely many whenever $f + S$ satisfies (H)
+  (Corollary~\ref{frag:cor-swap})? Under (H), only one orbit of terms
+  counts (Proposition~\ref{frag:prop-one-orbit}). The question is of
+  Burnside type: the flows of the words of $f + S$ form a finitely
+  generated semigroup in which every element has finitely many powers
+  (Proposition~\ref{frag:prop-route-flows}(2)); must it be finite? For
+  semigroups in general the answer is no: some semigroups with a zero and
+  three generators, in which the square of every element is the zero, are
+  infinite \cite[p.~3]{BirgetGolanOlshanskiiVolkov2024}. For semigroups of
+  matrices over a field it is yes, by the theorem of McNaughton and
+  Zalcstein \cite[Theorem~6]{Steinberg2008}; but that theorem does not
+  reach all flows. With $p := [\sy b^-((y, \sy c)), \sy b^+(y)]$ and $q :=
+  [\sy b^-(y), \sy b^+((y, \sy c))]$, the product $q p$ is $[\sy b^-(y),
+  \sy b^+(y)]$, a unit for the flows on $\sy b$, and $p q$ is not, while in
+  a monoid of square matrices over a field a product $AB$ equal to the unit
+  has $BA$ equal to it too; so the flows on $\sy b$, with a zero for the
+  products that are not defined, form no such monoid. The answer is yes when
+  $f + S$ lies in one of the rows $10$ to $14$ of
+  Table~\ref{frag:tab-fragments}; the flows left open have two nonlinear
+  arguments, neither of whose sets of variables contains the other, and are
+  neither shallow nor graded. On the two-clause programmes of height at most
+  $h$ with at most $v$ variables in each clause, the least heights of the
+  matchings whose graphs are cycles are bounded exactly when (H) implies
+  $\UH$ there, the bound is then computed, and these bounds are finite for
+  all $h$ and $v$ exactly when (H) implies $\UH$ whenever each index has at
+  most two positions on $R$ (Proposition~\ref{frag:prop-ring-heights}). In
+  rows $13$ and $14$ the bound is $h$; with $h + 1$ variables in each
+  clause it is at least $2h - 1$ (Example~\ref{frag:ex-tall-rings}).
+\item \emph{Bindings beyond pure terms.} Row 7 of
   Theorem~\ref{thm:fragments} asks that the unifiers of partners bind each
-  variable to a ground term or to a pure term, whose leaves are all one
-  variable. Its next cases let a unifier bind a variable to a term with one
-  variable and symbols among its leaves, or with several variables. Is
-  there then still a computable $d$ such that (H) holds exactly when $\Hd{d}$
-  does? Row 10 gives such a $d$ whatever the unifiers, when each index has
-  at most two positions on $R$ and different cycles of steps share no step;
-  outside row 10 the question is open.
-\item \emph{Arguments with different sets of variables.} Another fragment
-  asks that the arguments on $R$ of each clause have the same set of
-  variables, and leaves their shapes, multiplicities and constants free.
-  Its next case lets the arguments of a clause have different sets of
-  variables. Is there then still such a computable $d$? Row 10 gives one
-  whatever the variables, under its own conditions; outside row 10 the
+  variable to a ground term or to a term with one variable, and that no two
+  different letters of these terms have a common value, which holds when
+  the terms are pure. Is there still a computable $d$ such that (H) holds
+  exactly when $\Hd{d}$ does, when two letters have a common value, or when
+  a unifier binds a variable to a term with several variables? On any class
+  of programmes such a $d$ exists exactly when (H) implies $\UH$ on the
+  class: the implication lets the search of
+  Proposition~\ref{frag:prop-fixed-height}(3) decide (H), and then the
+  least $d$ is found by testing $\Hd{0}, \Hd{1}, \dots$, while $(\mathrm{H})
+  \iff \Hd{d}$ gives the implication. A common value loses the levels of
+  the proof of row 7: for the letters $(y, \sy c)$ and $((y, \sy c), y)$,
+  the ground term $((\sy c, \sy c), \sy c)$ is a word of two letters and a
+  word of one letter on the same base $\sy c$. Whatever the unifiers, rows
+  $10$ to $14$ give such a $d$ under their own conditions: at most two
+  positions per index with cycles of steps apart, one-sided sharing,
+  dominant positions, shallow arguments, and graded clauses. Elsewhere the
   question is open.
+\item \emph{Arguments with different sets of variables.} Row 9 asks that
+  the arguments on $R$ of each index have the same set of variables, and
+  leaves their shapes, multiplicities and constants free. When they have
+  different sets of variables, is there still such a computable $d$? Rows
+  $11$ to $14$ give one when the sharing of variables is one-sided, when one
+  argument of each index holds the variables of the others, when the
+  arguments are shallow, and when every variable of an index sits at one
+  depth; row 10 gives one whatever the variables, under its own
+  conditions. The programmes $f_h + S$ of Example~\ref{frag:ex-tall-rings}
+  lie in none of these rows. Elsewhere the question is open; as above, it
+  asks whether (H) implies $\UH$ on the class.
 \end{itemize}
 
 \paragraph{The resources of a type.} The question of \compIII\ on finite
