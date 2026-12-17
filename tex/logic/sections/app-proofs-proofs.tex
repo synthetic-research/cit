@@ -205,10 +205,213 @@ $A$ has a clause with a plain term, the same argument, with the roles of
 $u$ and $x$ exchanged, shows that $u^\circ + \emptyconf$ passes every test
 of $A$; so it satisfies $\pol(\pol(U)) = U$, and $U$ is twinned. \qed
 
+\paragraph{Proof of Proposition~\ref{proofs:prop:not-nil-free}.}
+Write $Q := [\sy a^+(t)]$ and $Q' := [\sy a^+(t), \nil]$, so that $G =
+\{Q, Q', Q + \emptyconf\}$, and call a clause with literals \emph{visible}
+when one substitution turns the arguments of all its literals into $t$.
+As the two types are \tgt, their tests are the series that satisfy
+$\pol(G)$ and $\pol(H)$ (Lemma~\ref{lem:polars}(2)), and their points
+those that satisfy $\cl(G)$ and $\cl(H)$.
+
+\emph{Step 1 (the tests of $A_\nil$).} Let $x$ be a series whose
+literals are negative literals on $\sy a$, and write $x(E)$ for the weight
+of a clause $E$ in $x$. In the programme of $x$ and $Q$ (rule~(X1)), each
+literal of an instance of a clause of $x$ is linked to its own instance of
+$Q$, which has one literal. So an accepted interaction is either a clause
+of $x$ without literals, alone, or one instance of a clause $E$ of $x$
+with literals together with one instance of $Q$ for each of its $k_E$
+literals. The latter is solvable exactly when $E$ is visible, and its only
+automorphism is the identity, as it has one instance of the index of $E$
+(Lemma~\ref{lem:free-action}). With $[p_E]$ the clause of the plain terms
+of $E$ under the substitution,
+\begin{leftdisplay}
+x \circ Q &= \lfree(x) + \textstyle\sum_E x(E) \, [p_E],\\
+x \circ Q' &= \lfree(x) + \textstyle\sum_E x(E) \, [p_E, \nil, \dots,
+  \nil],
+\end{leftdisplay}
+with $k_E$ copies of $\nil$, the sums running over the visible clauses
+$E$ of $x$; and $x \circ (Q + \emptyconf) = x \circ Q + \emptyconf$
+(Lemma~\ref{interfaces:lem-scalars}). Let $x$ be a test. As $\foc_+$
+accepts $x \circ Q$ and $x \circ Q + \emptyconf$, but not $[\nil] +
+\emptyconf$, $x \circ Q = n \emptyconf$ for an integer $n \ge 1$. So
+$\lfree(x) = \ell \emptyconf$ for some $\ell \ge 0$, and no visible clause
+of $x$ with a positive weight has a plain term; then $x \circ Q' = \ell
+\emptyconf + \sum_E x(E) \, [\nil, \dots, \nil]$. If some visible clause
+has a positive weight, this scalar has a clause other than $\emptyconf$
+with a positive coefficient, so it is $[\nil]$: then $\ell = 0$, every
+visible clause with a positive weight has one literal, and their weights
+add up to $1$. Otherwise $x \circ Q' = \ell \emptyconf = x \circ Q$, and
+$\ell = n$. So every test $x$ of $A_\nil$ is of one of two kinds:
+\begin{itemize}
+\item[(S)] $\lfree(x) = \zs$, and the visible clauses of $x$ with a
+  positive weight have one literal and no plain term, and their weights
+  add up to $1$;
+\item[(N)] $\lfree(x) = m \emptyconf$ for an integer $m \ge 1$, and no
+  visible clause of $x$ has a positive weight.
+\end{itemize}
+Conversely, by the formulas above, a series of kind~(S) meets $Q$, $Q'$
+and $Q + \emptyconf$ in $\emptyconf$, $[\nil]$ and $2 \emptyconf$, and
+one of kind~(N) meets them in $m \emptyconf$, $m \emptyconf$ and $(m + 1)
+\emptyconf$; so both kinds are tests. In particular $x_\nil$ is a test of
+kind~(S), and the scalar $\emptyconf$ is a test of kind~(N).
+
+\emph{Step 2 (the leaves $1$ and~$2$).} Write $z_\nil = K + J$, where $K$
+is the first clause of $z_\nil$ and $J = J_1 + J_2 + J_3$ is the sum of
+the other three, in their order, and let
+\begin{leftdisplay}
+&S := [\sy a_3^-(t_0), \sy a_4^+(t_1)], \qquad S' := [\sy a_3^-(t_0),
+  \sy a_4^+(t_1), \nil].
+\end{leftdisplay}
+For $g \in G$ and a test $x$ of $A_\nil$, relabelled to the leaves $1$
+and~$2$, let $Z := (z_\nil + g + x)_{\{\sy a_1, \sy a_2\}}$. The clauses
+of $J$, and those of $g$ and $x$ without literals, have no literal on
+$\{\sy a_1, \sy a_2\}$, so each of them is an accepted interaction by
+itself. Every other accepted interaction contains an instance of $K$, as
+the literals of $g$ are positive on $\sy a_1$ and those of $x$ negative on
+$\sy a_2$. The literal $\sy a_1^-(t)$ of each instance of $K$ is linked to
+an instance of the one clause of $g$ with a literal, which has one
+literal, and its literal $\sy a_2^+(t)$ to a literal of an instance of a
+clause $E$ of $x$, whose other literals are linked to other instances of
+$K$ in the same way. So the interaction has one instance of a clause $E$
+of $x$, $k_E$ instances of $K$, and one instance of the clause of $g$ for
+each of them. It is solvable exactly when $E$ is visible, its weight is
+$x(E)$, and its only automorphism is the identity; its residual has the
+literals $\sy a_3^-(t_0)$ and $\sy a_4^+(t_1)$ of each instance of $K$,
+the plain terms of $E$, and a $\nil$ for each instance of $Q'$. So, by
+Step~1, if $x$ is of kind~(S), then $Z$ is $J + S$, $J + S'$ or $J + S +
+\emptyconf$ for $g = Q$, $Q'$ or $Q + \emptyconf$; and if $x$ is of
+kind~(N), then $Z$ is $J + m \emptyconf$ for $g = Q$ and for $g = Q'$, and
+$J + (m + 1) \emptyconf$ for $g = Q + \emptyconf$. Let $k_Z$ be the
+coefficient of $\emptyconf$ in $Z$, which is $0$, $0$, $1$, $m$ or $m +
+1$.
+
+\emph{Step 3 (the leaf $3$).} For a point $h \in H$, relabelled to the
+leaf~$3$, let $Z \circ h := (Z + h)_{\{\sy a_3\}}$, read on the leaf~$4$
+and relabelled to $\{\sy a\}$. Every clause with literals of $Z$ and of
+$h$ has exactly one literal on $\sy a_3$, so an accepted interaction is a
+clause without literals on $\sy a_3$, alone, or a pair of instances of a
+clause of $Z$ and a clause of $h$, with the product of their weights and
+the identity as its only automorphism. The literal $\sy a_3^+(t_0)$ meets
+$J_1$ and $S$, or $S'$, and leaves $[\sy a^+(t_2)]$ and $[\sy a^+(t_1)]$,
+or $[\sy a^+(t_1), \nil]$; the literal $\sy a_3^+(t_2)$ meets $J_2$ and
+$J_3$ and leaves $[\sy a^+(t_2)]$ and $[\sy a^+(t_1)]$; and the literal
+$\sy a_3^+(t_1)$ meets no clause of $Z$. So $Z \circ [\sy a^+(t_0)]$ is
+\begin{leftdisplay}
+&[\sy a^+(t_2)] + [\sy a^+(t_1)], \qquad [\sy a^+(t_2)] + [\sy a^+(t_1),
+  \nil] \qquad \text{or}\\
+&[\sy a^+(t_2)] + [\sy a^+(t_1)] + \emptyconf
+\end{leftdisplay}
+if $x$ is of kind~(S), and $[\sy a^+(t_2)] + m \emptyconf$ or $[\sy
+a^+(t_2)] + (m + 1) \emptyconf$ if $x$ is of kind~(N). Every other point
+of $H$ is $h = [\sy a^+(t_2)] + h' + j \emptyconf$, where $h'$ is $[\sy
+a^+(t_1), \nil]$, $[\sy a^+(t_1)]$ or $\zs$ and $j \ge 0$ is an integer,
+and then $Z \circ h = [\sy a^+(t_2)] + [\sy a^+(t_1)] + (j + k_Z)
+\emptyconf$. All these series lie in $H$.
+
+\emph{Step 4 ($z_\nil$ is a test).} As in the proof of
+Lemma~\ref{proofs:lem:shifted}, the points of $D$ are the closure of the
+sums $u + x + v + y$ of points and tests of the two atoms, so its tests
+are the series that meet each such sum in an accepted scalar; by
+stability (Proposition~\ref{prop:lattice}(1)), applied to $\cl(G)$ and
+$\cl(H)$, it suffices to take $u = g \in G$ and $v = h \in H$. By staging
+(rule~(X2)), applied first to the leaves $1$ and~$2$, on which $h + y$ has
+no literal, and then to the leaf~$3$, on which $y$ has none,
+\begin{leftdisplay}
+&z_\nil \circ (g + x + h + y) = y \circ (Z \circ h).
+\end{leftdisplay}
+By Step~3, $Z \circ h$ lies in $H$, so $\foc_+$ accepts $y \circ (Z \circ
+h)$, and $z_\nil$ is a test of $D$.
+
+\emph{Step 5 (the nil).} The series $u_\nil = Q'$ lies in $G$, and
+$v_\nil$ in $H$. Each clause of $y_\nil$ has one literal, and it meets the
+clause of a point of $H$ with the same argument, if there is one, in a
+pair; so $y_\nil$ meets the points of $H$ in $\emptyconf$, $[\nil]$, $m
+\emptyconf$ and $(k + 1) \emptyconf$, in the order of the statement, and
+it is a test of $B_\nil$. By Step~1, $x_\nil$ is a test of $A_\nil$. By
+Steps~2 to~4, with $Z = J + S'$, the test $z_\nil$ meets $u_\nil + x_\nil
++ v_\nil + y_\nil$ in
+\begin{leftdisplay}
+&y_\nil \circ \bigl([\sy a^+(t_2)] + [\sy a^+(t_1), \nil]\bigr) =
+  [\nil].
+\end{leftdisplay}
+So $D$ is not nil-free, and $\pi + n \emptyconf$ is not a uniform point
+for any $n \ge 1$ (Proposition~\ref{proofs:prop:nil-free}(1)). This
+proves~(1).
+
+\emph{Step 6 (lossy and not degenerate).} Both types have points, in $G$
+and in $H$, and tests, $x_\nil$ and $y_\nil$. The scalar $\emptyconf$,
+read as a morphism $\{\sy a\} \to \{\sy a\}$, sends a point $u$ to
+$\lfree(u) + \emptyconf$, as the clauses of $u$ with literals have no
+partner; so it sends $Q$ and $Q'$ to $\emptyconf$ and $Q + \emptyconf$ to
+$2 \emptyconf$, which every test of kind~(S) or~(N) meets in $n
+\emptyconf$ for some $n \ge 1$. So it sends $G$ into $\cl(G)$, hence
+$\cl(G)$ into $\cl(G)$ (Lemma~\ref{lem:transfer}), and it is a lossy map
+$A_\nil \to A_\nil$. The series $J + \emptyconf$, with the leaves $3$
+and~$4$ relabelled to the two sides of $\{\sy a\}$, is the series $Z$ of
+Step~3 for a test of kind~(N) with $m = 1$ and $g = Q$; so it sends $[\sy
+a^+(t_0)]$ to $[\sy a^+(t_2)] + \emptyconf$, and every other point of $H$
+to a point $[\sy a^+(t_2)] + [\sy a^+(t_1)] + (j + 1) \emptyconf$ of $H$.
+So it sends $H$ into $H$, hence $\cl(H)$ into $\cl(H)$, and it is a lossy
+map $B_\nil \to B_\nil$.
+
+\emph{Step 7 (twinned predicates).} The series $x_\nil$, $v_\nil$ and
+$y_\nil$ have no plain terms, so they are their own $e^\circ$. But
+$x_\nil + \emptyconf$ meets $Q'$ in $[\nil] + \emptyconf$. The series
+\begin{leftdisplay}
+&W := [\sy a^-(t_2)] + [\sy a^-(t_0), \nil]
+\end{leftdisplay}
+meets the points of $H$, in the order of the statement, in $[\nil]$,
+$\emptyconf$, $(m + 1) \emptyconf$ and $(k + 1) \emptyconf$, so it is a
+test of $B_\nil$, and it meets $v_\nil + \emptyconf$ in $[\nil] +
+\emptyconf$. And $y_\nil + \emptyconf$ meets $[\sy a^+(t_2)] + [\sy
+a^+(t_1), \nil]$ in $[\nil] + \emptyconf$. So $\pol(G)$, $\cl(H)$ and
+$\pol(H)$ are not twinned.
+
+Now let $u$ be a point of $A_\nil$. The test $\emptyconf$ meets it in
+$\lfree(u) + \emptyconf$, so $\lfree(u) = \ell \emptyconf$ for an integer
+$\ell \ge 0$. Let $E$ be a clause of $u$ with a positive weight $u(E)$
+and with a literal $\sy a^+(s)$, where $s \ne t$. Choose a ground term
+$d$ that does not occur in $t$, and let $\bar E$ be $E$ with its literals
+made negative, its plain terms removed and its variables replaced by $d$.
+The literal $\sy a^+(s)$ becomes $\sy a^-(s')$ with $s' \ne t$, as $s' =
+t$ would force $s = t$; so $\bar E$ is not visible, and $\emptyconf + w
+\bar E$ is a test of kind~(N) for every $w \ge 0$. It meets $u$ in
+\begin{leftdisplay}
+&(\ell + 1) \emptyconf + \textstyle\sum_{j \ge 1} w^j c_j,
+\end{leftdisplay}
+where $c_j$ collects the classes with $j$ instances of $\bar E$, as the
+clauses of $u$ with literals take part in no interaction without $\bar
+E$. One instance of $E$ and one of $\bar E$, with the literals of $E$
+linked to those of $\bar E$ in their order, form an accepted interaction,
+solved by replacing the variables of $E$ by $d$, with the weight $u(E) \,
+w$ and one automorphism; so $c_1$ has a positive coefficient. If $\foc_+$
+accepted these scalars for all $w \in (0, 1]$, each would be $n_w
+\emptyconf$ for an integer $n_w$, so every $c_j$ would be $\gamma_j
+\emptyconf$ for some $\gamma_j \ge 0$, with $\gamma_1 > 0$. The power
+series $\phi(w) := \sum_j \gamma_j w^j = n_w - \ell - 1$ would be finite
+at $w = 1$, hence continuous on $[0, 1]$, with $\phi(0) = 0$ and $\phi(w)
+> 0$ for $w > 0$; so $0 < \phi(w) < 1$ for some $w$, which is not an
+integer. So every literal of a clause of $u$ with a positive weight is
+$\sy a^+(t)$.
+
+The interactions of $u$ with a test $x$ of kind~(S) are therefore the
+clauses without literals, alone, and the instances of a clause $E$ of $u$
+with literals, each with an instance of a visible clause of $x$ at each
+literal; only the clauses of $x$ with one literal and a positive weight
+contribute, and their weights add up to $1$ at each literal. So, with
+$[p_E]$ the clause of the plain terms of $E$, every test of kind~(S) meets
+$u$ in the same scalar $s_u := \ell \emptyconf + \sum_E u(E) \, [p_E]$,
+and every test of kind~(N) meets it in $(\ell + m) \emptyconf$. If $s_u =
+n \emptyconf$, no clause of $u$ with a positive weight has a plain term,
+so $u^\circ = u$, and $u + \emptyconf$ meets the tests in $(n + 1)
+\emptyconf$ and $(\ell + m + 1) \emptyconf$. If $s_u = [\nil]$, then
+$\ell = 0$ and every clause of $u$ with a positive weight has a plain
+term, so $u^\circ = \zs$, and $\emptyconf$ meets the tests in
+$\emptyconf$ and $(m + 1) \emptyconf$. Either way $u^\circ + \emptyconf$
+is a point of $A_\nil$, and $\cl(G)$ is twinned. \qed
+
 \paragraph{Proof of Proposition~\ref{proofs:prop:scaled}.}
-The series $\pi$ is the series of the proof net of $D^* \tm D$, so it is a
-uniform point (Lemma~\ref{lem:nets-uniform}); the claim on $\pi + n
-\emptyconf$ is Proposition~\ref{proofs:prop:nil-free}(1). Now let $\sigma
+Let $\sigma
 := \lambda_1 w_1 + \dots + \lambda_4 w_4 + c$ be a uniform point. Fix a
 ground term $t$, let $G$ be the set of the points $[\sy a^+(t)] + n
 \emptyconf$ of $\{\sy a\}$, for the integers $n \ge 0$, and interpret both
@@ -393,6 +596,163 @@ x'') = 3 \cdot 2^{r(x)} \emptyconf$, which meets the point $\zs$ in a
 scalar that $\Fpow$ rejects. If $b_0 = 0$, the same argument, with points
 and tests exchanged and $m = \zs$, gives a point that meets the test $\zs$
 in a rejected scalar. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:pow-atoms}.}
+Two facts are used throughout. A test $x$ meets a series $\sigma$ in a
+scalar at least $\lfree(\sigma) + \lfree(x)$, coefficient by coefficient,
+as each clause without literals is an accepted interaction by itself. And
+for integers $q > p \ge 0$, the sum $2^p + 2^q$ is not a power of $2$,
+while the difference $2^q - 2^p$ determines $p$ and $q$, as $2^p$ is the
+largest power of $2$ that divides it.
+
+(1) $\Fpow$ absorbs no scalar other than $\zs$ and accepts $\emptyconf$
+(Proposition~\ref{prop:classes}), so by Theorem~\ref{thm:collapse}(1)
+neither $A$ nor $B$ is degenerate or lossless. Let $f \colon A \to A$ be a
+lossy map, and $u$ a point and $x$ a test of $A$. Then $\Fpow$ accepts $x
+\circ (f \circ u)$, which is at least $\lfree(f \circ u)$, hence at least
+$\lfree(f)$, as the clauses of $f$ without literals are accepted
+interactions of $f + u$ by themselves; so $\lfree(f) = \mu \emptyconf$
+with $\mu > 0$. In the same way $\lfree(f \circ w) \ge \lfree(f) +
+\lfree(w)$ for every point $w$, so the points $f^n \circ u$, where $f^n$
+is the composite of $n$ copies of $f$, have literal-free parts at least $n
+\mu \emptyconf$. For a test $x$, the series $x \circ f$ meets each point
+$w$ in $x \circ (f \circ w)$ (Lemma~\ref{lem:transfer}), which $\Fpow$
+accepts; so it is a test, with $\lfree(x \circ f) \ge \lfree(x) + \mu
+\emptyconf$, and the tests $x \circ f^n$ have literal-free parts at least
+$n \mu \emptyconf$. The same holds for $B$.
+
+Let $e$ satisfy $U$ and have a constant outcome, which $\Fpow$ accepts, so
+that it is $2^\alpha \emptyconf$ for an integer $\alpha \ge 0$. By
+Lemma~\ref{interfaces:lem-scalars}, $e + 2^\alpha \emptyconf$ meets every
+test of $A$ in $2^{\alpha + 1} \emptyconf$, so it satisfies $U$. Let $z$
+be a test of $D(A, B)$. For a test $x$ of $A$ and a point $v$ and a test
+$y$ of $B$, the series $e + x + v + y$ and $e + 2^\alpha \emptyconf + x +
+v + y$ are points of $D(A, B)$, which $z$ meets in $2^p \emptyconf$ for
+some $p$ and, by Lemma~\ref{interfaces:lem-scalars}, in $(2^p + 2^\alpha)
+\emptyconf$; so $p = \alpha$. But $z$ meets $e + x + v + y$ in a scalar at
+least $\lfree(x)$, and some test $x$ of $A$ has $\lfree(x) \ge 2^{\alpha +
+1} \emptyconf$, a contradiction. The same argument, with a summand of
+large literal-free part at another leaf, excludes a constant outcome from
+the other three predicates.
+
+If $e$ and $e + s$ satisfy $U$, for a scalar $s \ne \zs$, then every test
+$x$ meets them in scalars $2^p \emptyconf$ and $2^p \emptyconf + s$ that
+$\Fpow$ accepts; so $s = (2^q - 2^p) \emptyconf$ with $q > p$. The
+difference $2^q - 2^p$ does not depend on $x$, and it determines $p$; so
+$e$ has the constant outcome $2^p \emptyconf$, which is excluded. If two
+scalars $s \ne s'$ satisfy $U$, every test $x$ meets them in $s +
+\lfree(x)$ and $s' + \lfree(x)$ (Lemma~\ref{interfaces:lem-scalars}), so
+$s = \sigma \emptyconf$, $s' = \sigma' \emptyconf$ and $\lfree(x) =
+\lambda_x \emptyconf$, with $\sigma + \lambda_x$ and $\sigma' + \lambda_x$
+powers of $2$. As the literal-free parts of the tests are unbounded, two
+tests $x$ and $x'$ have $\lambda_x \ne \lambda_{x'}$. The two differences
+$(\sigma + \lambda_x) - (\sigma' + \lambda_x)$ and $(\sigma +
+\lambda_{x'}) - (\sigma' + \lambda_{x'})$ are both $\sigma - \sigma' \ne
+0$, so they determine the same powers of $2$, and $\sigma + \lambda_x =
+\sigma + \lambda_{x'}$, a contradiction. The same holds for the other
+three predicates.
+
+(2) Write $\beta_k := 2^k - 1$, so that $u_k = (1 + \beta_k) \emptyconf +
+\beta_k [\sy a^+(t)]$. The weights of $x_{r, m}$ are nonnegative. In $x_{r,
+m} + u_k$, an accepted interaction is a clause without literals, alone, or
+an instance of $[\sy a^-(t)^j]$ with an instance of $[\sy a^+(t)]$ at
+each of its $j$ literals, whose only automorphism is the identity
+(Lemma~\ref{lem:free-action}). So
+\begin{leftdisplay}
+x_{r, m} \circ u_k &= \bigl(2^r - 1 + 1 + \beta_k + (2^r m - 1) \beta_k +
+  \textstyle\sum_{j = 2}^m 2^r \binom{m}{j} \beta_k^j\bigr) \emptyconf\\
+&= 2^r (1 + \beta_k)^m \emptyconf = 2^{r + k m} \emptyconf,
+\end{leftdisplay}
+and every $x_{r, m}$ is a test of $A_{\mathrm{bin}}$
+(Lemma~\ref{lem:polars}(2)); so $A_{\mathrm{bin}}$ is not degenerate. For
+$j \ge 1$, the morphism
+\begin{leftdisplay}
+&f_j := (2^j - 1) \bigl(\emptyconf + [\sy a_1^-(t)] + [\sy a_2^+(t)]\bigr) +
+  2^j [\sy a_1^-(t), \sy a_2^+(t)]
+\end{leftdisplay}
+sends $u_k$, at the leaf $1$, to $u_{j + k}$: its clauses without
+literals on $\sy a_1$ and the scalar of $u_k$ give $(2^j - 1 + 2^k)
+\emptyconf + (2^j - 1) [\sy a_2^+(t)]$, and the instances of $[\sy
+a_1^+(t)]$ meet $[\sy a_1^-(t)]$ and $[\sy a_1^-(t), \sy a_2^+(t)]$ in
+pairs, which give $(2^j - 1) \beta_k \emptyconf$ and $2^j \beta_k [\sy
+a_2^+(t)]$; the coefficients add up to $2^{j + k}$ and $2^{j + k} - 1$. By
+Lemma~\ref{lem:transfer}, $f_j$ is a map $A_{\mathrm{bin}} \to
+A_{\mathrm{bin}}$, with $\lfree(f_j) = (2^j - 1) \emptyconf$. The points
+$u_k$ and the tests $x_{r, 1}$ have unbounded literal-free parts. A point
+$e$ meets $x_{r, 1}$ in a scalar at least $(2^r - 1) \emptyconf$, for
+every $r$, and a test $x$ meets $u_k$ in one at least $2^k \emptyconf$;
+so no series of either predicate has a constant outcome. The other
+conditions of~(1) follow from these, as there.
+
+Suppose now that $z$ is a test of $D(A_{\mathrm{bin}},
+A_{\mathrm{bin}})$. For integers $k, k', r, r' \ge 0$ and $m, m' \ge 1$,
+the sum
+\begin{leftdisplay}
+&p := u_k + x_{r, m} + u_{k'} + x_{r', m'},
+\end{leftdisplay}
+relabelled to the leaves $1$ to~$4$ of $D$, is a point of $D$, and all its
+literals have the argument $t$. Call a clause of $z$ \emph{active} when
+one substitution turns the arguments of all its literals into $t$; the
+other clauses with literals take part in no accepted interaction with
+$p$. By the first fact above, $\lfree(z) = \kappa \emptyconf$ for some
+$\kappa \ge 0$. Let $E$ be an active clause of $z$ with a positive weight
+$z(E)$, and $n_i$ the number of its literals on the leaf~$i$.
+
+\emph{Step 1 (no plain term).} Take $k = k' = r = r' = m = m' = 1$, so
+that $u_1 = 2 \emptyconf + [\sy a^+(t)]$ and $x_{1, 1} = \emptyconf +
+[\sy a^-(t)]$. One instance of $E$, with an instance of the clause with a
+literal of $p$ at its leaf for each of its literals, is an accepted
+interaction, with the weight $z(E)$ and the plain terms of $E$ as its
+residual. As $\Fpow$ accepts only multiples of $\emptyconf$, $E$ has no
+plain term.
+
+\emph{Step 2 ($n_2 + n_4 \le 1$).} Let $n_2 \ge 2$, and take $k = k' =
+1$, $m = m' = 2$, $r' = 0$ and $r$ with $2^r z(E) \ge 1$. The test $x_{r,
+2}$ has the clause $[\sy a^-(t)^2]$ with the weight $2^r$, and the
+clauses of $p$ with one literal have weights at least $1$. Choose two
+literals of $E$ on the leaf~$2$, a first and a second. For $d \ge 1$,
+take $d$ instances $E_1, \dots, E_d$ of $E$; for each $i$, link the
+second chosen literal of $E_i$ and the first of $E_{i + 1}$, where $E_{d +
+1} := E_1$, to the two literals of an instance of $[\sy a_2^-(t)^2]$; and
+link every other literal to its own instance of the clause with one
+literal of $p$ at its leaf. This interaction is accepted, its residual is
+$\emptyconf$ by Step~1, its weight is at least $(2^r z(E))^d$, and it has
+at most $d$ automorphisms (Lemma~\ref{lem:free-action}), as it has $d$
+instances of the index of $E$. Interactions with different $d$ lie in
+different classes, so the coefficient of $\emptyconf$ in $z \circ p$ is at
+least $\sum_{d \ge 1} 1/d = \infty$, which $\Fpow$ rejects. The same holds
+when $n_4 \ge 2$, with $r$ and $r'$ exchanged. If $n_2 = n_4 = 1$, take
+$r' = 0$ and $r$ with $2^r z(E)^2 \ge 1$: a cycle of $2d$ instances of
+$E$, linked alternately on the leaf~$2$ by instances of $[\sy
+a_2^-(t)^2]$ and on the leaf~$4$ by instances of $[\sy a_4^-(t)^2]$, has a
+weight at least $(2^r z(E)^2)^d$ and at most $2d$ automorphisms, with the
+same conclusion.
+
+\emph{Step 3 (the contradiction).} Take $k = k' = 1$, $m = m' = 1$ and
+$r, r' \ge 1$. Every clause of $p$ has at most one literal, so an accepted
+interaction is a clause without literals, alone, or one instance of an
+active clause with an instance of the clause with one literal of $p$ at
+its leaf for each of its literals, whose only automorphism is the
+identity. These clauses of $p$ have the weights $1$ at the leaves $1$
+and~$3$, and $2^r - 1$ and $2^{r'} - 1$ at the leaves $2$ and~$4$. So, by
+Step~2,
+\begin{leftdisplay}
+z \circ p &= \bigl(\kappa + 2 + (2^r - 1) + 2 + (2^{r'} - 1)\\
+&\qquad {} + e_0 + (2^r - 1) e_2 + (2^{r'} - 1) e_4\bigr) \emptyconf,
+\end{leftdisplay}
+where $e_2$ and $e_4$ are the sums of the weights of the active clauses
+with a literal on the leaf~$2$, and on the leaf~$4$, and $e_0$ that of the
+other active clauses; they are finite, as $\Fpow$ accepts $z \circ p$. So
+$z \circ p = (2^r \gamma_1 + 2^{r'} \gamma_2 + \gamma_0) \emptyconf$, with
+$\gamma_1 = 1 + e_2 \ge 1$, $\gamma_2 = 1 + e_4 \ge 1$, and $\gamma_0$
+independent of $r$ and $r'$. Fix $r'$. For each $r \ge 1$, $2^r \gamma_1
++ 2^{r'} \gamma_2 + \gamma_0 = 2^{q_r}$ for an integer $q_r$, so $2^{q_r -
+r} = \gamma_1 + (2^{r'} \gamma_2 + \gamma_0) \, 2^{-r}$ tends to $\gamma_1
+\ge 1$ as $r$ grows. The powers of $2$ accumulate only at $0$, so $2^{q_r
+- r} = \gamma_1$ for all large $r$, and then $2^{r'} \gamma_2 + \gamma_0 =
+0$. As this holds for $r' = 1$ and for $r' = 2$, $\gamma_2 = 0$, a
+contradiction. So $D(A_{\mathrm{bin}}, A_{\mathrm{bin}})$ has no test.
+\qed
 
 \paragraph{Proof of Corollary~\ref{cor:compare}(4).}
 Let $\foc$ be bounded and accept a scalar other than $\zs$. It absorbs no

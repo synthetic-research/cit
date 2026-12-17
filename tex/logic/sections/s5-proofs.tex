@@ -485,11 +485,69 @@ that $e$ carries, so the total weight that $e$ carries is $1$ if $e^\circ
 + \emptyconf$ satisfies the predicate of $e$; and the four total weights
 add up to at most $1$.
 
+Without two twinned predicates, $D$ need not be nil-free. In the next
+interpretation, a nil on a point of the first atom passes through a test
+of $D$ to a point of the second, where a test meets it. Let $\sy a_1,
+\dots, \sy a_4$ be the symbols of the leaves of $D$, in the order
+$\alpha$, $\alpha^*$, $\beta$, $\beta^*$.
+
+\begin{proposition}[An interpretation that is not nil-free]\label{proofs:prop:not-nil-free}
+At $\foc_+$, let $t$ be a ground term and $t_0$, $t_1$, $t_2$ distinct
+ground terms. Let $A_\nil := \ival{\cl(G)}{\cl(G)}$ and $B_\nil :=
+\ival{\cl(H)}{\cl(H)}$, where $G$ is the set of the three points
+\begin{leftdisplay}
+&[\sy a^+(t)], \qquad [\sy a^+(t), \nil], \qquad [\sy a^+(t)] +
+  \emptyconf,
+\end{leftdisplay}
+and $H$ is the set of the points
+\begin{leftdisplay}
+&[\sy a^+(t_0)], \qquad [\sy a^+(t_2)] + [\sy a^+(t_1), \nil],\\
+&[\sy a^+(t_2)] + m \emptyconf, \qquad [\sy a^+(t_2)] + [\sy a^+(t_1)] + k
+  \emptyconf \qquad (m \ge 1, \ k \ge 0),
+\end{leftdisplay}
+for the integers $m$ and $k$. Interpret $\alpha$ by $A_\nil$ and $\beta$
+by $B_\nil$.
+\begin{enumerate}
+\item The series
+  \begin{leftdisplay}
+  z_\nil &:= [\sy a_1^-(t), \sy a_2^+(t), \sy a_3^-(t_0), \sy a_4^+(t_1)] +
+    [\sy a_3^-(t_0), \sy a_4^+(t_2)]\\
+  &\qquad {} + [\sy a_3^-(t_2), \sy a_4^+(t_2)] + [\sy a_3^-(t_2), \sy
+    a_4^+(t_1)]
+  \end{leftdisplay}
+  is a test of $D$. The series $u_\nil := [\sy a^+(t), \nil]$ is a point
+  and $x_\nil := [\sy a^-(t)]$ a test of $A_\nil$, $v_\nil := [\sy
+  a^+(t_0)]$ is a point and $y_\nil := [\sy a^-(t_0)] + [\sy a^-(t_1)]$ a
+  test of $B_\nil$, and $z_\nil$ meets the sum $u_\nil + x_\nil + v_\nil +
+  y_\nil$, relabelled to the leaves of $D$, in $[\nil]$. So $D$ is not
+  nil-free, and for no integer $n \ge 1$ is $\pi + n \emptyconf$ a uniform
+  point of $D^* \tm D$.
+\item Both types are lossy and not degenerate. Of the four predicates
+  $\cl(G)$, $\pol(G)$, $\cl(H)$ and $\pol(H)$, only $\cl(G)$ is twinned.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+By~(2), the two twinned predicates of
+Proposition~\ref{proofs:prop:nil-free}(2) cannot be replaced by one. The
+proof (Appendix~\ref{proofs:app-opening}) first finds all the tests of
+$A_\nil$. A test meets $[\sy a^+(t)]$ in $n \emptyconf$, as it meets
+$[\sy a^+(t)] + \emptyconf$ as well; so either it meets the three points
+of $G$ in $\emptyconf$, $[\nil]$ and $2 \emptyconf$, through clauses with
+one literal and total weight $1$, or, through its clauses without literals
+alone, in $m \emptyconf$, $m \emptyconf$ and $(m + 1) \emptyconf$. Executing
+$z_\nil$ with a point in $G$ and a test of $A_\nil$ at the leaves $1$
+and~$2$ leaves its last three clauses and either $[\sy a_3^-(t_0), \sy
+a_4^+(t_1)]$, with or without $\nil$, or a scalar. This series, executed
+with a point in $H$ at the leaf~$3$, gives a point in $H$ at the
+leaf~$4$, which every test of $B_\nil$ accepts; and the nil of $u_\nil$
+arrives in the point $[\sy a^+(t_2)] + [\sy a^+(t_1), \nil]$, which
+$y_\nil$ meets in $[\nil]$.
+
 Which series of the family of $\pi$ are uniform points at $\foc_+$? Write
 $\pi = w_1 + w_2 + w_3 + w_4$, where $w_j$ is the wire of $\pi$ that ends
-at the $j$-th leaf of $D$, in the order $\alpha$, $\alpha^*$, $\beta$,
-$\beta^*$, and let $\sy a_1, \dots, \sy a_4$ be the symbols of these
-leaves. One interpretation excludes every other weight on the wires.
+at the leaf of $D$ with the symbol $\sy a_j$. One interpretation excludes
+every other weight on the wires.
 
 \begin{proposition}[Scaled identities at $\foc_+$]\label{proofs:prop:scaled}
 At $\foc_+$, with \tgt\ types, let $\lambda_1, \dots, \lambda_4 \in [0,
@@ -499,8 +557,7 @@ At $\foc_+$, with \tgt\ types, let $\lambda_1, \dots, \lambda_4 \in [0,
 \end{leftdisplay}
 is a uniform point of $D^* \tm D$, then $\lambda_1 = \lambda_2 =
 \lambda_3 = \lambda_4 = 1$ and $c = n \emptyconf$ for an integer $n \ge
-0$. Conversely, $\pi$ is a uniform point, and for $n \ge 1$ so is $\pi +
-n \emptyconf$ exactly when $D$ is nil-free in every \tgt\ interpretation.
+0$.
 \end{proposition}
 % status: by hand, proof in the paper
 
@@ -521,7 +578,32 @@ in $x \circ u + y \circ v$, and so does $[\sy a_2^+(t)] + [\sy
 a_4^+(t)]$. On a
 point of $D$ with $x_k$ at one of its leaves, these two tests see each
 weight $\lambda_j$ in a term $(\lambda - 1)/k$, which must be an integer
-for every $k$.
+for every $k$. With Proposition~\ref{proofs:prop:not-nil-free}, only $\pi$
+is left.
+
+\begin{corollary}[The identity alone]\label{proofs:cor:identity-alone}
+At $\foc_+$, with \tgt\ types, let $\lambda_1, \dots, \lambda_4 \in [0,
+\infty]$ and let $c$ be a scalar. Then $\lambda_1 w_1 + \lambda_2 w_2 +
+\lambda_3 w_3 + \lambda_4 w_4 + c$ is a uniform point of $D^* \tm D$
+exactly when $\lambda_1 = \lambda_2 = \lambda_3 = \lambda_4 = 1$ and $c =
+\zs$. In particular, $\pi + c$ is a uniform point exactly when $c = \zs$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The series $\pi$ is the series of a proof net, so it is a uniform point
+(Lemma~\ref{lem:nets-uniform}). Conversely, let $\sigma := \lambda_1 w_1 +
+\dots + \lambda_4 w_4 + c$ be a uniform point. By
+Proposition~\ref{proofs:prop:scaled}, $\lambda_1 = \dots = \lambda_4 = 1$,
+so $\sigma = \pi + c$. In the interpretation of
+Proposition~\ref{proofs:prop:not-nil-free}, $\sigma$ is a point of $D^*
+\tm D$, and the test $z_\nil$ of $D$ meets the sum $u_\nil + x_\nil +
+v_\nil + y_\nil$ in $[\nil]$; so $\foc_+$ accepts $[\nil] + c$
+(Lemma~\ref{proofs:lem:shifted}). The scalars that $\foc_+$ accepts are
+the scalars $n \emptyconf$, for the integers $n \ge 1$, and $[\nil]$. The
+scalar $[\nil] + c$ has the clause $[\nil]$ with a coefficient at least
+$1$, so it is $[\nil]$, and $c = \zs$.
+\end{proof}
 
 The interpretations that Theorem~\ref{thm:collapse} leaves open must make
 the type of $D$ itself nondegenerate, and some interpretation does so
@@ -561,6 +643,55 @@ test $n \circ (x + x')$ on the point $m \circ (u + u')$. At $\Fpow$, maps that a
 points $p_k$ and tests $q_j$ with $p_{k + 1} = m + 2 p_k$ and $q_{j + 1}
 = n + 2 q_j$, and every sum $p_k + q_j$ would be a power of $2$ times
 $\emptyconf$.
+
+At $\Fpow$, the atoms of an interpretation in which $D$ is not degenerate
+must meet further conditions, and these conditions do not suffice. Say
+that a series of a
+predicate $K$ has a \emph{constant outcome} when it meets every series of
+$\pol(K)$ in the same scalar.
+
+\begin{proposition}[Tight types at $\Fpow$]\label{proofs:prop:pow-atoms}
+At $\Fpow$, consider \tgt\ types.
+\begin{enumerate}
+\item Let $A = \ival{U}{U}$ and $B = \ival{V}{V}$, and let $D(A, B)$ be
+  not degenerate. Then $A$ and $B$ are not degenerate, and each has a
+  lossy map $f$ to itself with $\lfree(f) = \mu \emptyconf$ for some $\mu
+  > 0$. Each of the four predicates $U$, $\pol(U)$, $V$ and $\pol(V)$ has,
+  for every $n$, a series $e$ with $\lfree(e) \ge n \emptyconf$, and none
+  has a series with a constant outcome. So none has two series $e$ and $e
+  + s$ for a scalar $s \ne \zs$, nor two different scalars.
+\item For a ground term $t$, let $u_k := 2^k \emptyconf + (2^k - 1) [\sy
+  a^+(t)]$ for the integers $k \ge 0$, and let $A_{\mathrm{bin}} :=
+  \ival{\cl\{u_k : k \ge 0\}}{\cl\{u_k : k \ge 0\}}$. Then
+  $A_{\mathrm{bin}}$ meets all the conditions of~(1) on $A$, but
+  $D(A_{\mathrm{bin}}, A_{\mathrm{bin}})$ has no test.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+By Theorem~\ref{thm:collapse}(1), both atoms are lossy and not
+degenerate. The proof (Appendix~\ref{proofs:app-opening}) of the rest
+of~(1) uses that a lossy map adds its literal-free part at each step, and
+that a series $e$ with the constant outcome $2^\alpha \emptyconf$ would
+make $e + 2^\alpha \emptyconf$ a series of the same predicate. Every
+test of $D$ would then meet the points of $D$ with the summand $e$ in
+$2^\alpha \emptyconf$, however large the literal-free parts of their other
+three summands. In~(2), the tests
+\begin{leftdisplay}
+&x_{r, m} := (2^r - 1) \emptyconf + (2^r m - 1) [\sy a^-(t)] +
+  \textstyle\sum_{j = 2}^m 2^r \binom{m}{j} [\sy a^-(t)^j],
+\end{leftdisplay}
+for the integers $r \ge 0$ and $m \ge 1$, where $[\sy a^-(t)^j]$ is the
+clause with $j$ literals $\sy a^-(t)$, meet
+$u_k$ in $2^{r + k m} \emptyconf$. A test of $D(A_{\mathrm{bin}},
+A_{\mathrm{bin}})$ can give no positive weight to a clause with two
+literals on the leaves $2$ and~$4$ together whose arguments one
+substitution turns into $t$: with the clauses $[\sy a^-(t)^2]$ of $x_{r, 2}$, of weight
+$2^r$, these clauses close cycles of every length, whose weights add up
+to $\infty$. With $x_{r, 1}$ and $x_{r', 1}$ at the leaves $2$ and~$4$,
+it would then meet the sums in $(2^r \gamma_1 + 2^{r'} \gamma_2 +
+\gamma_0) \emptyconf$, with $\gamma_1, \gamma_2 \ge 1$, for all $r, r'
+\ge 1$, and not all of these are powers of $2$.
 
 \paragraph{Comparing the kinds.}
 Interval types escape the collapse at $\Fe$ (Theorem~\ref{thm:later}(4)).

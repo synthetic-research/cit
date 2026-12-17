@@ -433,3 +433,12 @@ label = "proofs:rem:pow-bases"
 
 [LOG-178]
 label = "proofs:cor:third-class"
+
+[LOG-179]
+label = "proofs:prop:not-nil-free"
+
+[LOG-180]
+label = "proofs:cor:identity-alone"
+
+[LOG-181]
+label = "proofs:prop:pow-atoms"
