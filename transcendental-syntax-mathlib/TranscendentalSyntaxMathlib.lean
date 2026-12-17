@@ -127,3 +127,4 @@ import TranscendentalSyntaxMathlib.Width.Potential
 import TranscendentalSyntaxMathlib.Width.PathReversal
 import TranscendentalSyntaxMathlib.Width.LargestResiduals
 import TranscendentalSyntaxMathlib.Width.ResidualWitness
+import TranscendentalSyntaxMathlib.Width.ClosedForms

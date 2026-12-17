@@ -1,5 +1,6 @@
 import TranscendentalSyntaxMathlib.Width.Potential
 import TranscendentalSyntaxMathlib.Width.PathReversal
+import TranscendentalSyntaxMathlib.Width.ClosedForms
 import TranscendentalSyntax.Width.Chains.PathClosure
 
 /-!
@@ -24,14 +25,19 @@ follows by reversing the path (`Width/PathReversal.lean`). The proof uses neithe
 `m ≥ 2h + 1`: the bound holds for all `m` and `h`, and is weaker than `M(m, ⌊(m - 1)/2⌋)` when
 `m < 2h + 1` (see the remark after the theorem in the paper).
 
+With `M(m, h) ≤ (1 + m) h(h + 1)/2 + m` (`largestResidual_le_polynomial`), the size bound of
+Theorem 3.8 "Polynomial residuals" (RES-018) follows as printed, for balanced flows of rank at
+most `2` (`residual_nodes_le_polynomial`); the core proves the weaker `(1 + 2m)(h + 1)² + m`, by
+pruning, for flows that need not be linear.
+
 Uses, from the core: `ResourcePath.Path`, `Path.allRules_mono`; `ResourceClosure.cappedRule`,
 `principal_path_cap` (Theorem 3.1(3), RES-011, with Lemma 2.7, RES-008), `path_profile`,
 `principal_exists`, `principal_mutual`, `independent_head`, `independent_head_linear`,
 `independent_head_disjoint`, `Profile.symm`, `Profile.subst`; `FiniteUnification.Principal`,
 `solves_cons_iff`, `principal_empty`, `principal_congr_mem`, `Principal.compose_append`,
 `FactorsThrough.subst_eq`, `compose`, `transform`; `ResourceOverlay.nodes`, `Linear`, `Disjoint`;
-`ProtectedFork.height`. From this package: `Width/ResidualCounts.lean`, `Width/Potential.lean`
-and `Width/PathReversal.lean`.
+`ProtectedFork.height`. From this package: `Width/ResidualCounts.lean`, `Width/Potential.lean`,
+`Width/PathReversal.lean` and `Width/ClosedForms.lean`.
 -/
 
 namespace Contraction
@@ -145,6 +151,22 @@ theorem residual_nodes_le (p : Path Symbol) (hs : p.freshScopes)
     ((principal_reverse_iff p μ).mpr hm)
   rw [last_reverse] at hfirst
   omega
+
+/-- **Theorem 3.8** "Polynomial residuals" (Paper IV (Resources) at main 1bc4e5e9, RES-018), the
+size bound as printed, for balanced flows of rank at most `2`: both arguments of the residual
+have at most `(1 + m) h(h + 1)/2 + m` nodes. It follows from Theorem "Largest residuals" (being
+placed in Paper IV Section 3.4) and `M(m, h) ≤ (1 + m) h(h + 1)/2 + m`. -/
+theorem residual_nodes_le_polynomial (p : Path Symbol) (hs : p.freshScopes)
+    (hp : p.allRules (rankTwoFlow m h)) {μ : ℕ → Term Symbol} (hm : Principal p.equations μ) :
+    nodes (p.first.subst μ) ≤ (1 + m) * (h * (h + 1) / 2) + m ∧
+      nodes (p.last.subst μ) ≤ (1 + m) * (h * (h + 1) / 2) + m := by
+  have h1 : 1 ≤ m := by
+    cases p with
+    | one a _ => exact (nodes_pos a).trans_le hp.2.1
+    | cons a _ _ => exact (nodes_pos a).trans_le hp.1.2.1
+  obtain ⟨b1, b2⟩ := residual_nodes_le p hs hp hm
+  have hB := largestResidual_le_polynomial h1 h
+  exact ⟨b1.trans hB, b2.trans hB⟩
 
 end Residuals
 end Contraction
