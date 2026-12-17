@@ -799,3 +799,18 @@ label = "context:prop-semiregular-part"
 
 [STR-271]
 label = "context:ex-semiregular-part"
+
+[STR-272]
+label = "context:prop-narrow"
+
+[STR-273]
+label = "plain:prop-semiregular-contexts"
+
+[STR-274]
+label = "plain:cor-semiregular-contexts"
+
+[STR-275]
+label = "context:prop-rigid-both"
+
+[STR-276]
+label = "context:prop-forgetting-stage"

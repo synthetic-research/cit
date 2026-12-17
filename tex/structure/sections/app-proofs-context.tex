@@ -393,6 +393,191 @@ residual is the labelled list of that instance, by the identity on
 positions.
 \end{proof}
 
+In (ii), on counts, rigidity is needed for both programmes: it may hold for
+one of two equivalent programmes and fail for the other, and then forgetting
+the groups after a stage separates them. For $i, j \ge 0$, write
+$[\sy a^i, \sy d^j]$ for the list of $i$ copies of $\sy a$ followed by $j$
+copies of $\sy d$, labelled by itself.
+
+\begin{proposition}[Rigidity on both sides]\label{context:prop-rigid-both}
+Let $H := \{\sy b, \sy c, \sy e\}$, $A := \{\sy b\}$, and let $X$ and $Z$
+be the plain programmes
+\begin{leftdisplay}
+  X &:= [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-, \sy d],\\
+  Z &:= [\sy c^+, \sy c^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-, \sy d].
+\end{leftdisplay}
+\begin{enumerate}
+\item For every programme $W$ free of $H$, renaming $\sy b$ to $\sy c$ in
+  the instances of the first clause is a bijection from the interactions
+  over $X + W$ accepted on $\Sym$ onto those over $Z + W$, which keeps
+  residuals, isomorphisms, weights and degrees. In particular
+  $X \cxc{H} Z$.
+\item $\rigpub{A}{\Sym}$ holds for $Z$ and fails for $X$.
+\item For $i + j \ge 1$, $((X_A)^\flat)_{\Sym}$ has $\binom{i+j}{i}$
+  classes over $[\sy a^i, \sy d^j]$, and $((Z_A)^\flat)_{\Sym}$ has as many
+  as there are ways of placing $i$ copies of $\sy a$ and $j$ of $\sy d$
+  around a directed cycle of $i + j$ places, up to rotation, all of degree
+  $2(i + j)$. Over $[\sy a, \sy d]$ these numbers are $2$ and $1$, so
+  $(X_A)^\flat$ and $(Z_A)^\flat$ are not related by $\cxc{H \cup A}$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) As $W$ is free of $H$, no label or value of $W$ is a literal on
+$\sy b$, $\sy c$ or $\sy e$. The literals $\sy b^\pm$ of $X$ are therefore
+linked only to each other, and likewise $\sy c^\pm$ in $Z$; their equations
+are trivial, as their arguments are $\nil$. They are required, each having
+its partner among the obligations, and so are the other occurrences
+exactly alike in $X + W$ and $Z + W$, as $\ob(X + W)$ and $\ob(Z + W)$
+differ only by $\sy b^\pm$ against $\sy c^\pm$, which are complementary to
+no label of $W$ or of the other clauses. So renaming keeps admissibility,
+solvability, connectedness and completeness, every occurrence on $\sy b$
+or $\sy c$ is linked, and the residuals agree; isomorphisms of interactions
+over plain programmes keep the clause of each instance, and correspond.
+
+(2) In an interaction over $X$ accepted on $A$, every literal $\sy b^\pm$
+is required, hence linked, and only to a literal on $\sy b$ of an instance
+of the first clause; each instance has one of each, so the links form a
+permutation of these instances, one cycle by connectedness, and the other
+clauses stand alone. The class $\delta_k$ of the cycle of $k \ge 1$
+instances has the residual $[\sy e^+, \ldots, \sy e^+]$, of $k$ positions,
+and its automorphisms are the rotations of the cycle. For $k = 2$ the
+rotation exchanges the two positions, whose label $\sy e^+$ has its symbol
+in $\Sym \setminus A$; so $\rigpub{A}{\Sym}$ fails for $X$. $Z$ has no
+literal on $A$, so the classes of $Z_A$ are its clauses alone, with trivial
+groups, and $\rigpub{A}{\Sym}$ holds.
+
+(3) $(X_A)^\flat$ has, for each $k \ge 1$, an index with the residual
+$[\sy e^+, \ldots, \sy e^+]$ of $\delta_k$, of $k$ positions, the trivial
+group and the degree $k$, and the lone clauses $[\sy e^-, \sy a]$ and
+$[\sy e^-, \sy d]$, of degree $1$; its obligations are $\ob(X)$, under
+which every literal on $\sy e$ is required. An interaction over it with a
+residual that is a variant of
+$[\sy a^i, \sy d^j]$ has $i$ instances of $[\sy e^-, \sy a]$ and $j$ of
+$[\sy e^-, \sy d]$, as only these carry $\sy a$ and $\sy d$; each of their
+literals is linked to a literal $\sy e^+$ of an instance of some
+$\delta_k$, and every such literal is linked to one of them. These
+instances meet only through the others, which have one literal each, so by
+connectedness there is one instance of an index of the first kind, with
+$i + j$ positions, linked one to one to the $i + j$ others. Its group is
+trivial, and the isomorphisms permute the instances of each clause; so the
+classes are the choices of the $i$ positions linked to
+$[\sy e^-, \sy a]$, and their degree is $(i + j) + (i + j)$. As $Z$ has no
+literal on $A$, the interactions over $Z$ accepted on $A$ are its lone
+instances, so $(Z_A)^\flat \simeq Z_A \simeq Z$, and
+$((Z_A)^\flat)_{\Sym} \simeq Z_{\Sym}$ (Lemma~\ref{lem:A2}). In an interaction
+over $Z$ with a residual that is a variant of $[\sy a^i, \sy d^j]$, the
+literals $\sy c^\pm$ link the instances of the first clause into cycles,
+each instance carries one $\sy e^+$, linked to one of the $i + j$ other
+instances, and these have one literal each; so by connectedness there is
+one cycle, of $i + j$ instances. Its isomorphisms are the rotations of the
+cycle, with the instances attached to it, so the classes are the
+placements of $i$ copies of $\sy a$ and $j$ of $\sy d$ around the cycle up
+to rotation. Over $[\sy a, \sy d]$ there are $\binom{2}{1} = 2$ placements
+of the first kind and $1$ of the second; beside the empty context, which is
+free of $H \cup A$, the counts differ.
+\end{proof}
+
+Rigidity is not the only way. Forgetting the groups after a stage is
+harmless when the stage already has the same counts, and under
+completeness, with literal values, whenever the stage contains the private
+symbols.
+
+\begin{proposition}[Forgetting the groups after a stage]%
+\label{context:prop-forgetting-stage}
+Let $X$ and $Z$ be programmes, $A$ a set of symbols and $\gamma$ a
+completion.
+\begin{enumerate}
+\item Suppose that $X^\gamma_A$ and $Z^\gamma_A$ are finite in each degree
+  and have the same counts, refined by degree, and, under structural
+  maximality, that $\ob(X) = \ob(Z)$. Then, for every programme $W$ and
+  every set of symbols $B$, $((X^\gamma_A)^\flat + W)^\gamma_B$ and
+  $((Z^\gamma_A)^\flat + W)^\gamma_B$ have the same counts, refined by
+  degree. This is so when $X$ and $Z$ are finite in each degree and have
+  the same character, and, under structural maximality, the same
+  obligations.
+\item Let $H$ be a set of symbols, and suppose that $X^{\cp}_A$ and
+  $Z^{\cp}_A$ are finite in each degree and that their values are
+  literals. Then $(X^{\cp}_A)^\flat \simeq^{H \cup A, \cp}_\#
+  (Z^{\cp}_A)^\flat$ if and only if $((X^{\cp}_A)^\flat)^{\cp}_{H \cup A}$
+  and $((Z^{\cp}_A)^\flat)^{\cp}_{H \cup A}$ have the same character with
+  labels forgotten. It holds when $(X^{\cp}_A)^{\mathrm{v}}$ and
+  $(Z^{\cp}_A)^{\mathrm{v}}$ have the same counts, refined by degree, and,
+  if $X$ and $Z$ are modules with private symbols $H \subseteq A$ and
+  $X \simeq^{H,\cp}_\# Z$, it always holds.
+\item The counts at the stage need not agree. Let $H := \{\sy h\}$,
+  $A := \emptyset$, and let $X := [\sy h^+, \sy f^+] + [\sy h^-, \sy g^+]$
+  and $Z := [\sy h^+, \sy f^+, \sy g^+] + [\sy h^-]$ be plain modules.
+  Then $(X_A)^\flat \cxc{H} (Z_A)^\flat$ and
+  $(X^{\cp}_A)^\flat \simeq^{H,\cp}_\# (Z^{\cp}_A)^\flat$, while
+  $X^\gamma_A$ and $Z^\gamma_A$ have their classes over different lists,
+  with the labels kept or forgotten.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) With trivial groups, the framed fibre of a programme over $K$ is the
+union of one copy of $\Aut_{\Rc}(K)$ for each class over $K$, on which
+$\Aut_{\Rc}(K)$ acts freely, so
+$\chi_{Y^\flat}(n, K; y) = [y = 1]\, |\Aut_{\Rc}(K)|\, c_Y(n, K)$, with
+$c_Y(n, K)$ the number of classes of $Y$ of degree $n$ over $K$
+(Lemma~\ref{lem:cosets}). So $(X^\gamma_A)^\flat$ and $(Z^\gamma_A)^\flat$
+have the same character. They are finite in each degree, and, under
+structural maximality, their obligations are $\ob(X)$ and $\ob(Z)$
+(Proposition~\ref{prop:execution-programme}). Corollary~\ref{cor:factoring}(2)
+gives the conclusion. If $X$ and $Z$ have the same character, and the same
+obligations under structural maximality, the same corollary with
+$W := \zs$ and $B := A$ gives $X^\gamma_A$ and $Z^\gamma_A$ the same counts,
+refined by degree, and Corollary~\ref{cor:characters-executions} makes them
+finite in each degree.
+
+(2) Let $M_1 := (X^{\cp}_A)^\flat$ and $M_2 := (Z^{\cp}_A)^\flat$, modules
+with private symbols $H \cup A$. Their executions on $H \cup A$ are finite
+in each degree (Corollary~\ref{cor:characters-executions}), and their
+values, instances of the values of $M_1$ and $M_2$, are literals; so the
+first claim is Theorem~\ref{thm:full-counts}(1). If
+$(X^{\cp}_A)^{\mathrm{v}}$ and $(Z^{\cp}_A)^{\mathrm{v}}$ have the same
+counts, refined by degree, then, by the formula of (1),
+$M_1^{\mathrm{v}}$ and $M_2^{\mathrm{v}}$ have the same character, as
+forgetting the labels and forgetting the groups commute; and the
+sufficiency in the proof of Theorem~\ref{thm:full-counts}, with $M_1$ and
+$M_2$ in place of $Z$ and $V$, gives $(M_1 + W)^{\cp}_{\Sym}$ and
+$(M_2 + W)^{\cp}_{\Sym}$ the same counts, refined by degree, for every
+programme $W$. Now let $X$ and $Z$ be modules with private symbols
+$H \subseteq A$ and $X \simeq^{H,\cp}_\# Z$. For $W$ free of $A$, hence of
+$H$, $(X + W)^{\cp} = X^{\cp} + W$, and Corollary~\ref{cor:laws}(3) for
+$X^{\cp}$ gives $(X + W)^{\cp}_{\Sym} \simeq (X^{\cp}_A + W)_{\Sym}$, which
+is $(X^{\cp}_A + W)^{\cp}_{\Sym}$, since $\ob(X^{\cp}_A)$ contains
+$O_{\cp}$ (Proposition~\ref{prop:execution-programme}); likewise for $Z$.
+So $X^{\cp}_A \simeq^{A,\cp}_\# Z^{\cp}_A$. For the same reason
+$(X^{\cp}_A)^{\cp}_A = (X^{\cp}_A)_A \simeq X^{\cp}_A$
+(Corollary~\ref{cor:laws}(5)), and likewise for $Z$. So
+Theorem~\ref{thm:full-counts}(1), for the modules $X^{\cp}_A$ and
+$Z^{\cp}_A$ with private symbols $A$, gives $(X^{\cp}_A)^{\mathrm{v}}$ and
+$(Z^{\cp}_A)^{\mathrm{v}}$ the same character, hence the same counts,
+refined by degree (Corollary~\ref{cor:factoring}(1)), and the previous
+case applies, with $H \cup A = A$.
+
+(3) Under either completion, every literal on $\sy h$ is required beside a
+context free of $H$, as $\sy h^+$ and $\sy h^-$ are obligations of both
+modules. An interaction over $X$ accepted on $H$ links the two clauses of
+$X$ by their literals on $\sy h$, as each instance has one literal on
+$\sy h$ and the two literals on $\sy h$ of one clause are not
+complementary; likewise over $Z$. So each execution has one class, of
+degree $2$, with the residual $[\sy f^+, \sy g^+]$, labelled by itself, and
+the trivial group; and $X^\gamma_H \simeq Z^\gamma_H$, with the same
+obligations. By Corollary~\ref{cor:laws}(3) and Lemma~\ref{lem:A2},
+$X \cxc{H} Z$ and $X \simeq^{H,\cp}_\# Z$. With $A = \emptyset$ nothing is
+linked, so $X^\gamma_A \simeq X^\gamma$ and $Z^\gamma_A \simeq Z^\gamma$
+(Corollary~\ref{cor:laws}(L1)), whose groups are trivial; forgetting them
+changes nothing, and the obligations $O_{\cp}$ of $X^{\cp}$ and $Z^{\cp}$
+change nothing under completeness. The classes of $X^\gamma_A$ are over
+$[\sy h^+, \sy f^+]$ and $[\sy h^-, \sy g^+]$, and those of $Z^\gamma_A$
+over $[\sy h^+, \sy f^+, \sy g^+]$ and $[\sy h^-]$.
+\end{proof}
+
 \subsubsection{Orbits and stabilisers}\label{context:app-orbit-stabiliser}
 
 \begin{lemma}\label{lem:orbit-stabiliser}
@@ -3299,6 +3484,79 @@ the totals at $S$ from those at $C(S)$. At the other lists both vanish. So
 the last condition of (4) holds.
 \end{proof}
 
+\begin{proof}[Proof of Proposition~\ref{context:prop-narrow}]
+Narrow plain contexts are plain contexts for $H$, as their literals are
+public. Conversely, the proofs of necessity of
+Theorems~\ref{thm:full-counts}(2), (3) and~\ref{context:thm-sm-counts}(4)
+read the counts beside three kinds of plain contexts: the empty one; the
+contexts $[\lambda]$ of Lemma~\ref{context:lem-obligations-seen}, whose
+literal has a partner among the obligations of $X$ or of $Y$, hence the
+symbol of one of them, and which are narrow; and the wheels $W^\lambda_L$
+and $W^{L,y}$. The literals of a wheel are the duals of values of $Z$ or of
+$V$ (or of $Z^*$ or $V^*$), which have the symbols of labels of $X$ or of
+$Y$, as every value is an instance of a label and execution keeps the
+labels, and the spokes on $\sy b$ or $\sy b_l$, whose arguments are terms.
+If no obligation of $X$ or of $Y$ is a public literal, the values of $Z$
+and $V$ are not literals, and in (1), where they are, the lists of $Z$ and
+$V$ are empty and the empty context suffices. Otherwise let $f$ be the
+symbol of such a literal, the one of (2) in (2), and \emph{code} each wheel:
+replace each spoke $\sy b^s(t)$ by $f^s((\sy b, t))$, and $\sy b_l^s(t)$ by
+$f^s((\sy b_l, t))$, the symbols $\sy b$ and $\sy b_l$ becoming constants.
+The coded wheel is narrow. It suffices to show that, over each target, the
+interactions over $U + Q$ and over $U + Q'$ that the proofs count, with $Q$
+a wheel, $Q'$ its coding, and $U$ the programme of the proof, correspond,
+with the same residuals, degrees and isomorphisms, for then the coded
+wheels read what the wheels read. Two coded spokes are complementary
+exactly when the spokes are, since $(\sy b, t)$ and $(\sy b, t')$ have a
+common instance exactly when $t$ and $t'$ have one, and their equations
+are equivalent. So renaming the coded spokes back is the correspondence, as
+soon as, in the counted interactions, no coded spoke is linked to another
+literal, and the coded spokes, as obligations, require no other occurrence
+than those the spokes require.
+
+\emph{Ground values.} In Theorem~\ref{thm:full-counts}(2) the values of $Z$
+and $V$ are ground and do not contain the constants $\sy b_l$, which occur
+in no list of $Z$ or $V$; so a coded spoke on $\sy b_l$ has no common
+instance with a value of $U$, with a dual of one, or with a coded spoke on
+another $\sy b_{l'}$. Under completeness the obligations do not matter.
+
+\emph{One-sided literal families.} In Theorem~\ref{thm:full-counts}(3),
+let the lists of $U$ and of $U'$ form one-sided literal families, and let
+$\Gamma$ be an interaction over $U + Q'$, accepted under completeness on
+$\Sym$, with a residual that is a variant of the target, whose markers are
+tuples of variables containing every variable of the instance of $M$ that
+carries them. Every literal is linked. The literals of $U$ on $f$ have one
+sign, say $+$ (the other case is alike), and the duals of the values of the
+list $L$ of the wheel on $f$ have one sign. If that sign is $+$, every
+literal on $f$ with the sign $+$ links to a coded spoke $f^-$, and the
+coded spokes $f^+$ and $f^-$ are equally many, so all of them link to
+each other. Otherwise, let $A$ be the number of the links between a coded
+spoke $f^-$ and a literal of $U$, and $B$ that between a coded spoke $f^+$
+and a dual; counting the coded spokes $f^-$ and $f^+$, which are equally
+many, gives $A = B$. A link between a coded spoke
+$f^+((\sy b, (V_u, z_u)))$ and a dual $f^-(t)$ at an instance $u'$ of $M$
+gives the equation $(\sy b, (V_u, z_u)) \eqd t$, with $t$ renamed for
+$u'$. If $t$ is a variable, it is bound to a pair; if $t$ is a pair whose
+first component is a variable, that variable is bound to the constant
+$\sy b$; otherwise $t$ is a constant or a pair whose first component is a
+constant or a pair, not $\sy b$, which occurs in no list of $Z$ or $V$,
+and the equation has no solution. In the first two cases a variable of the dual,
+which occurs in the marker of $u'$, is bound to a constant or a pair, so the
+residual is not a variant of the target. So $B = 0$, hence $A = 0$, and the
+coded spokes link only to each other.
+
+\emph{The condition on $f$.} In (2), no obligation of $X$ or $Y$ on $f$ has
+an argument that is a variable or a pair whose first component is a
+variable; nor has any label of $U$, $U'$, $Z^*$ or $V^*$, which are labels
+of $X$ or $Y$, any value, which is an instance of a label, or any dual of a
+value. An argument $(\sy b, t)$ has a common instance with such an
+argument $u$ only if $u$ is a pair whose first component is $\sy b$, and
+$\sy b$ occurs in no list of $Z$ or $V$. So a coded spoke is complementary
+to no label of $U$, and to no literal of the wheel but the coded spokes; it
+links only to coded spokes, and as an obligation it requires only coded
+spokes, which are required in any case, by each other.
+\end{proof}
+
 \subsubsection{What contexts do not see}%
 \label{context:app-identifications}
 
@@ -3349,7 +3607,11 @@ every context requires the positions that carry them. So $X$ and $X'$
 have the same residuals, counts and weights in every context, as we verify
 below, while $X_H \not\simeq X'_H$, whatever their obligations, since the
 labelled lists $[(\sy f^+(\sy a) \mid \sy f^+(x))]$ and
-$[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$ are not variants.
+$[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$ are not variants. Every public
+position here is starred, so the label that differs sits at a forced
+position, which forced equivalence does not read
+(Definition~\ref{context:def-forced}); on the weights,
+Theorem~\ref{context:thm-sm-weights}(1) gives the conclusion at once.
 \end{example}
 
 \begin{proof}[Verification of Example~\ref{ex:invisible-label}]

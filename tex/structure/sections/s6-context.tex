@@ -2053,7 +2053,12 @@ Theorem~\ref{context:thm-groups-see-more} shows is not necessary, and
 equality at the elements that generate semiregular subgroups, which this
 example shows is not sufficient. Here the values are ground, so
 Theorem~\ref{thm:full-counts}(2) already says that plain contexts see the
-whole character.
+whole character. Contexts whose framed images are semiregular see no more
+than contexts with trivial groups: such a context unfolds into one with
+trivial groups, each instance becoming a copy of its group whose shape the
+residual records (Corollary~\ref{plain:cor-semiregular-contexts}). The
+group $C$ of the probe of Theorem~\ref{context:thm-groups-see-more} is
+not semiregular.
 
 \paragraph{Counts under structural maximality.}
 Under structural maximality the requirement depends on the context, and a
@@ -2193,6 +2198,47 @@ two lists are not variants, so the totals of $Z^*$ and $V^*$ over the
 first are $1$ and $0$. Whether plain contexts see everything that contexts
 see here is open.
 
+\paragraph{Narrow contexts.}
+The wheels of the proofs of Theorems~\ref{thm:full-counts}
+and~\ref{context:thm-sm-counts} carry literals on symbols that occur
+nowhere else, the spokes $\sy b$ and $\sy b_l$. A plain context is narrow
+for a plain module when its literals use only public symbols of literals of
+the module (Definition~\ref{def:contexts}). For modules $X$ and $Y$, call a
+plain context \emph{narrow} when each of its literals has the symbol of a
+literal among the obligations of $X$ or of $Y$, a public symbol; its plain
+terms, and the constants inside its literals, are free. A spoke can then be
+coded by such a symbol $f$, with the spoke's own symbol as a constant:
+$\sy b^s(t)$ becomes $f^s((\sy b, t))$.
+
+\begin{proposition}[Narrow contexts]\label{context:prop-narrow}
+Let $X$ and $Y$ be modules with private symbols $H$.
+\begin{enumerate}
+\item Theorem~\ref{thm:full-counts}(2) holds with narrow plain contexts in
+  place of plain contexts, and so does Theorem~\ref{thm:full-counts}(3)
+  when the labelled lists of $Z$, and those of $V$, with $Z$ and $V$ as
+  there, form one-sided literal families.
+\item Suppose that some public symbol $f$ is the symbol of a literal among
+  the obligations of $X$ or of $Y$, and that no obligation of $X$ or of
+  $Y$ with the symbol $f$ has an argument that is a variable, or a pair
+  whose first component is a variable. Then
+  Theorem~\ref{thm:full-counts}(3) and
+  Theorem~\ref{context:thm-sm-counts}(4) hold with narrow plain contexts in
+  place of plain contexts.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The condition on $f$ in (2) keeps the coded spokes away from the labels: a
+label $f^-((y, w))$, with $y$ a variable, is complementary to the coded
+spoke $f^+((\sy b, t))$, through $y \mapsto \sy b$ and $w \mapsto t$,
+although its argument is not a variable; an instance of the module could
+then link to the wheel's spokes, and under structural maximality the spokes
+would require it. In (1) no condition is needed: ground values cannot meet
+the constant $\sy b_l$, and on one-sided literal families a spoke linked to
+a literal of the module forces another spoke to be linked to a literal of
+the wheel, which spoils the residual. The proof is in
+Appendix~\ref{context:app-sm-counts}.
+
 % ---------------------------------------------------------------------------
 \subsection{Counts and weights together}\label{sec:needs}
 % ---------------------------------------------------------------------------
@@ -2201,15 +2247,18 @@ What do counts and weights see together? Under completeness, on one-sided
 literal families, the two full abstraction theorems combine.
 
 \begin{corollary}[Counts and weights together]\label{cor:counts-weights}
-Let $X$ and $Y$ be as in Theorem~\ref{thm:full-counts}. Then
-$X \simeq^{H,\cp}_\# Y$ and $X \simeq^{H,\cp}_\mu Y$ hold together if and
-only if $(X^{\cp}_H)^{\mathrm{v}}$ and $(Y^{\cp}_H)^{\mathrm{v}}$ have the
-same character and the same weight series.
+Let $X$ and $Y$ be as in Theorem~\ref{thm:full-counts}, and let the
+labelled lists of $X^{\cp}_H$, and those of $Y^{\cp}_H$, form one-sided
+literal families. Then $X \simeq^{H,\cp}_\# Y$ and
+$X \simeq^{H,\cp}_\mu Y$ hold together if and only if
+$(X^{\cp}_H)^{\mathrm{v}}$ and $(Y^{\cp}_H)^{\mathrm{v}}$ have the same
+character and the same weight series.
 \end{corollary}
 % status: by hand, proof in the paper
 
 \begin{proof}
-The counts are Theorem~\ref{thm:full-counts}(1). In a one-sided literal
+The counts are Theorem~\ref{thm:full-counts}(1), as the values are
+literals. In a one-sided literal
 family the values are literals and no two of them are complementary, as
 complementary literals have one symbol and opposite signs; so
 Corollary~\ref{cor:weights-one-sided} applies to skeletal presentations of
@@ -2237,7 +2286,10 @@ symbols are pruned (Example~\ref{ex:invisible-label}); redistributed
 weights (Example~\ref{ex:redistributed-weights}), both in
 Appendix~\ref{context:app-identifications}; and Gassmann equivalent groups
 (Example~\ref{ex:sixteen}). Section~\ref{sec:full-weights} adds one more,
-a label at an unstarred position. The problem is to find an
+a label at an unstarred position, and
+Example~\ref{context:ex-linked-closure} another, residual programmes with
+different totals whose linked closures have the same. The problem is to
+find an
 equivalence $\approx$ of programmes, read on the programmes themselves,
 such that for all modules $X$ and $Y$ with private symbols $H$ the
 relations $X \cxc{H} Y$ and $X \simeq^H_\mu Y$ hold together exactly when
@@ -2245,7 +2297,10 @@ $X_H \approx Y_H$. Under completeness, on one-sided literal families,
 Corollary~\ref{cor:counts-weights} solves its counterpart, with counts
 refined by degree: $\approx$ is the equality of the characters and of the
 weight series with labels forgotten. On one clause with interchangeable positions,
-Theorem~\ref{thm:wheels} says exactly what the counts see. On ground plain
+Theorem~\ref{thm:wheels} says exactly what the counts see. Under structural
+maximality, Theorem~\ref{context:thm-sm-counts} says what the counts see,
+under its hypotheses: the set $Q_X$, and the totals of the linked closure
+at the sets of positions that contexts can make required. On ground plain
 programmes with finitely many clauses in which every private literal has
 exactly one partner, given enough symbols outside $H$, the weights in one
 plain context determine the residual programme up to its obligations
@@ -2278,8 +2333,11 @@ counts over each residual & the character $\chi_{X_A}$, and the
   obligations under structural maximality, for $X$ finite in each degree &
   valuation: the weights, the kernels of the actions, and the framed
   images beyond the sum of their permutation characters; observation: the
-  labels, exactly, under completeness on one-sided literal families &
-  Corollary~\ref{cor:factoring}, Theorem~\ref{thm:full-counts} \\
+  labels, exactly, under completeness with literal values; under
+  structural maximality, all but $Q_X$ and the totals of the linked
+  closure, in the scopes of Theorem~\ref{context:thm-sm-counts}(2), (4) &
+  Corollary~\ref{cor:factoring}, Theorems~\ref{thm:full-counts}
+  and~\ref{context:thm-sm-counts} \\
  & or the groups, with their action on positions: $X_A$ & &
   Theorem~\ref{thm:staging} \\
 the same, groups forgotten & $(X_A)^\flat$: exact if $\rigex$ holds at

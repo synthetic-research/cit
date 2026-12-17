@@ -1201,6 +1201,7 @@
     "thm:closure",
     "lem:support-after-execution",
     "cor:forgetting-laws",
+    "context:prop-forgetting-stage",
     "context:lem-closure",
     "prop:redundancy"
    ],
@@ -1361,9 +1362,12 @@
     "thm:full-weights",
     "thm:gassmann",
     "cor:forgetting-laws",
+    "context:prop-rigid-both",
+    "context:prop-forgetting-stage",
     "cor:weighted-laws",
     "ex:invisible-label",
     "cor:plain-contexts",
+    "plain:cor-semiregular-contexts",
     "prop:explicit-forms",
     "thm:one-partner"
    ],
@@ -2454,6 +2458,7 @@
     "thm:algebra",
     "thm:full-counts",
     "context:thm-sm-counts",
+    "context:prop-forgetting-stage",
     "cor:weighted-laws",
     "ex:invisible-label",
     "thm:one-partner"
@@ -4014,8 +4019,8 @@
     },
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 477,
-     "end_line": 521
+     "line": 662,
+     "end_line": 706
     }
    ],
    "cites": [
@@ -4062,8 +4067,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 557,
-     "end_line": 579
+     "line": 742,
+     "end_line": 764
     }
    ],
    "cites": [
@@ -4120,8 +4125,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 583,
-     "end_line": 614
+     "line": 768,
+     "end_line": 799
     }
    ],
    "cites": [
@@ -4261,8 +4266,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 638,
-     "end_line": 659
+     "line": 823,
+     "end_line": 844
     }
    ],
    "cites": [],
@@ -4293,8 +4298,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 661,
-     "end_line": 732
+     "line": 846,
+     "end_line": 917
     }
    ],
    "cites": [
@@ -4352,8 +4357,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 927,
-     "end_line": 1003
+     "line": 1112,
+     "end_line": 1188
     }
    ],
    "cites": [
@@ -4498,8 +4503,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1052,
-     "end_line": 1152
+     "line": 1237,
+     "end_line": 1337
     }
    ],
    "cites": [
@@ -4532,7 +4537,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "ex:invisible-label"
+   ],
    "fingerprint": "380f5166f444af07",
    "proof_fingerprint": null,
    "statement": "In this setting, let $K$ be a labelled list of $Z$, or the residual of an\ninteraction over $Z$, whose positions are then public or starred as the\npositions of $Z$ they come from; let $v_r$ be the value and $\\ell_r$ the\nlabel at each position $r$. A public position $r$ is\n\\emph{justified} by a position $s$ when $\\ell_r$ generalises $v_s$. The\n\\emph{forced set} $F_K$ is the least set of positions of $K$ that contains\nthe starred positions and every public position justified by one of its\nmembers. The other positions, which are the public positions outside\n$F_K$, the positions labelled on $H$ and the plain terms, are \\emph{free}.\nTwo labelled lists $K$ and $K'$ are \\emph{forced-equivalent} when a\nbijection of their positions carries the values by one renaming, $F_K$\nonto $F_{K'}$, and the label at each free position to a renaming of the\nlabel at its image. Let $\\mu^F(Z)$ be $\\mu(Z)$ with each labelled\nconfiguration replaced by its class, degrees kept. For $V$, starred\npositions and forced sets are read with $R_Y$.",
@@ -4556,8 +4563,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1266,
-     "end_line": 1292
+     "line": 1451,
+     "end_line": 1477
     }
    ],
    "cites": [
@@ -4590,8 +4597,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1298,
-     "end_line": 1474
+     "line": 1483,
+     "end_line": 1659
     }
    ],
    "cites": [
@@ -4603,7 +4610,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "context:prop-sm-limits"
+    "context:prop-sm-limits",
+    "ex:invisible-label"
    ],
    "fingerprint": "adadb0bd051f3a1d",
    "proof_fingerprint": "e61170c45a6c9283",
@@ -4628,8 +4636,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1476,
-     "end_line": 1522
+     "line": 1661,
+     "end_line": 1707
     }
    ],
    "cites": [
@@ -4690,8 +4698,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1526,
-     "end_line": 1543
+     "line": 1711,
+     "end_line": 1728
     }
    ],
    "cites": [
@@ -4704,6 +4712,7 @@
     "thm:gassmann",
     "thm:wheels",
     "context:prop-twists",
+    "context:prop-forgetting-stage",
     "lem:inertia",
     "context:lem-linked"
    ],
@@ -4730,8 +4739,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1634,
-     "end_line": 1758
+     "line": 1819,
+     "end_line": 1943
     }
    ],
    "cites": [
@@ -4767,8 +4776,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2078,
-     "end_line": 2114
+     "line": 2263,
+     "end_line": 2299
     }
    ],
    "cites": [
@@ -4784,6 +4793,7 @@
     "thm:gassmann",
     "thm:full-counts",
     "context:prop-twists",
+    "context:prop-forgetting-stage",
     "context:lem-readings",
     "ex:redistributed-weights"
    ],
@@ -4810,8 +4820,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2118,
-     "end_line": 2185
+     "line": 2303,
+     "end_line": 2370
     }
    ],
    "cites": [
@@ -4845,8 +4855,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2189,
-     "end_line": 2222
+     "line": 2374,
+     "end_line": 2407
     }
    ],
    "cites": [
@@ -4914,8 +4924,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2226,
-     "end_line": 2314
+     "line": 2411,
+     "end_line": 2499
     }
    ],
    "cites": [
@@ -4951,8 +4961,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2641,
-     "end_line": 2739
+     "line": 2826,
+     "end_line": 2924
     }
    ],
    "cites": [
@@ -4972,7 +4982,9 @@
     "context:thm-groups-see-more",
     "context:prop-semiregular-part",
     "context:thm-sm-counts",
-    "cor:counts-weights"
+    "context:prop-narrow",
+    "cor:counts-weights",
+    "context:prop-forgetting-stage"
    ],
    "fingerprint": "908a65c708d7cb85",
    "proof_fingerprint": "e99a7eecf4e218bf",
@@ -4997,8 +5009,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2771,
-     "end_line": 2897
+     "line": 2956,
+     "end_line": 3082
     }
    ],
    "cites": [
@@ -5009,7 +5021,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "context:thm-groups-see-more"
+    "context:thm-groups-see-more",
+    "q:groups-plain"
    ],
    "fingerprint": "5dc59a61843f849b",
    "proof_fingerprint": "51a6b3b1065eae42",
@@ -5034,8 +5047,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2899,
-     "end_line": 2961
+     "line": 3084,
+     "end_line": 3146
     }
    ],
    "cites": [
@@ -5069,8 +5082,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2963,
-     "end_line": 3051
+     "line": 3148,
+     "end_line": 3236
     }
    ],
    "cites": [
@@ -5118,8 +5131,8 @@
    "title": "Linked closure",
    "label": "context:def-linked-closure",
    "file": "sections/s6-context.tex",
-   "line": 2080,
-   "end_line": 2086,
+   "line": 2085,
+   "end_line": 2091,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -5142,8 +5155,8 @@
    "title": "Counts under structural maximality",
    "label": "context:thm-sm-counts",
    "file": "sections/s6-context.tex",
-   "line": 2097,
-   "end_line": 2127,
+   "line": 2102,
+   "end_line": 2132,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5152,8 +5165,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3063,
-     "end_line": 3300
+     "line": 3248,
+     "end_line": 3485
     }
    ],
    "cites": [
@@ -5171,7 +5184,8 @@
     "context:app-full-counts"
    ],
    "cited_by": [
-    "context:ex-linked-closure"
+    "context:ex-linked-closure",
+    "context:prop-narrow"
    ],
    "fingerprint": "d65f458340f0cda2",
    "proof_fingerprint": "3f90a3e941540bc6",
@@ -5186,8 +5200,8 @@
    "title": "A linked closure",
    "label": "context:ex-linked-closure",
    "file": "sections/s6-context.tex",
-   "line": 2151,
-   "end_line": 2167,
+   "line": 2156,
+   "end_line": 2172,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -5205,15 +5219,49 @@
    "checks": []
   },
   {
+   "id": "STR-272",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "6.46",
+   "title": "Narrow contexts",
+   "label": "context:prop-narrow",
+   "file": "sections/s6-context.tex",
+   "line": 2213,
+   "end_line": 2228,
+   "section": "6.4",
+   "section_title": "Counts",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 3487,
+     "end_line": 3558
+    }
+   ],
+   "cites": [
+    "thm:full-counts",
+    "context:thm-sm-counts",
+    "context:lem-obligations-seen"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "408e6d7fb2a159a0",
+   "proof_fingerprint": "013a17ca5d3461a9",
+   "statement": "Let $X$ and $Y$ be modules with private symbols $H$.\n\\begin{enumerate}\n\\item Theorem~\\ref{thm:full-counts}(2) holds with narrow plain contexts in\n  place of plain contexts, and so does Theorem~\\ref{thm:full-counts}(3)\n  when the labelled lists of $Z$, and those of $V$, with $Z$ and $V$ as\n  there, form one-sided literal families.\n\\item Suppose that some public symbol $f$ is the symbol of a literal among\n  the obligations of $X$ or of $Y$, and that no obligation of $X$ or of\n  $Y$ with the symbol $f$ has an argument that is a variable, or a pair\n  whose first component is a variable. Then\n  Theorem~\\ref{thm:full-counts}(3) and\n  Theorem~\\ref{context:thm-sm-counts}(4) hold with narrow plain contexts in\n  place of plain contexts.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "STR-134",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "6.46",
+   "number": "6.47",
    "title": "Counts and weights together",
    "label": "cor:counts-weights",
    "file": "sections/s6-context.tex",
-   "line": 2203,
-   "end_line": 2208,
+   "line": 2249,
+   "end_line": 2256,
    "section": "6.5",
    "section_title": "Counts and weights together",
    "status_class": "by hand",
@@ -5222,8 +5270,8 @@
    "proofs": [
     {
      "file": "sections/s6-context.tex",
-     "line": 2211,
-     "end_line": 2218
+     "line": 2259,
+     "end_line": 2267
     }
    ],
    "cites": [
@@ -5232,9 +5280,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "61ff8ef9a7c38d07",
-   "proof_fingerprint": "369671ea8acce8d3",
-   "statement": "Let $X$ and $Y$ be as in Theorem~\\ref{thm:full-counts}. Then\n$X \\simeq^{H,\\cp}_\\# Y$ and $X \\simeq^{H,\\cp}_\\mu Y$ hold together if and\nonly if $(X^{\\cp}_H)^{\\mathrm{v}}$ and $(Y^{\\cp}_H)^{\\mathrm{v}}$ have the\nsame character and the same weight series.",
+   "fingerprint": "1a9bfc3225c30120",
+   "proof_fingerprint": "abea4ab6ce1a5d81",
+   "statement": "Let $X$ and $Y$ be as in Theorem~\\ref{thm:full-counts}, and let the\nlabelled lists of $X^{\\cp}_H$, and those of $Y^{\\cp}_H$, form one-sided\nliteral families. Then $X \\simeq^{H,\\cp}_\\# Y$ and\n$X \\simeq^{H,\\cp}_\\mu Y$ hold together if and only if\n$(X^{\\cp}_H)^{\\mathrm{v}}$ and $(Y^{\\cp}_H)^{\\mathrm{v}}$ have the same\ncharacter and the same weight series.",
    "checks": []
   },
   {
@@ -5833,8 +5881,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 765,
-     "end_line": 820
+     "line": 922,
+     "end_line": 977
     }
    ],
    "cites": [
@@ -5987,8 +6035,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 831,
-     "end_line": 864
+     "line": 988,
+     "end_line": 1021
     }
    ],
    "cites": [
@@ -6053,8 +6101,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1216,
-     "end_line": 1282
+     "line": 1373,
+     "end_line": 1439
     }
    ],
    "cites": [
@@ -6093,8 +6141,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1316,
-     "end_line": 1357
+     "line": 1473,
+     "end_line": 1514
     }
    ],
    "cites": [
@@ -6795,8 +6843,8 @@
    "title": "Subgroups of prime-power order",
    "label": "conclusion:p-subgroups",
    "file": "sections/s9-conclusion.tex",
-   "line": 167,
-   "end_line": 178,
+   "line": 178,
+   "end_line": 189,
    "section": "9.2",
    "section_title": "Minimality and full abstraction",
    "status_class": "by hand",
@@ -6834,8 +6882,8 @@
    "title": "Four ports",
    "label": "conclusion:four-ports",
    "file": "sections/s9-conclusion.tex",
-   "line": 194,
-   "end_line": 202,
+   "line": 205,
+   "end_line": 213,
    "section": "9.2",
    "section_title": "Minimality and full abstraction",
    "status_class": "by hand",
@@ -6867,8 +6915,8 @@
    "title": "Finitely many degrees",
    "label": "conclusion:finitely-many-degrees",
    "file": "sections/s9-conclusion.tex",
-   "line": 215,
-   "end_line": 224,
+   "line": 226,
+   "end_line": 235,
    "section": "9.2",
    "section_title": "Minimality and full abstraction",
    "status_class": "by hand",
@@ -6899,8 +6947,8 @@
    "title": null,
    "label": "q:closed",
    "file": "sections/s9-conclusion.tex",
-   "line": 242,
-   "end_line": 248,
+   "line": 253,
+   "end_line": 259,
    "section": "9.2",
    "section_title": "Minimality and full abstraction",
    "status_class": "other",
@@ -6925,8 +6973,8 @@
    "title": "Rings",
    "label": "conclusion:rings",
    "file": "sections/s9-conclusion.tex",
-   "line": 255,
-   "end_line": 260,
+   "line": 266,
+   "end_line": 271,
    "section": "9.2",
    "section_title": "Minimality and full abstraction",
    "status_class": "by hand",
@@ -6935,8 +6983,8 @@
    "proofs": [
     {
      "file": "sections/s9-conclusion.tex",
-     "line": 263,
-     "end_line": 270
+     "line": 274,
+     "end_line": 281
     }
    ],
    "cites": [
@@ -6958,8 +7006,8 @@
    "title": null,
    "label": "q:closed-finite",
    "file": "sections/s9-conclusion.tex",
-   "line": 282,
-   "end_line": 284,
+   "line": 293,
+   "end_line": 295,
    "section": "9.2",
    "section_title": "Minimality and full abstraction",
    "status_class": "open",
@@ -6982,20 +7030,22 @@
    "title": null,
    "label": "q:groups-plain",
    "file": "sections/s9-conclusion.tex",
-   "line": 332,
-   "end_line": 338,
+   "line": 356,
+   "end_line": 365,
    "section": "9.2",
    "section_title": "Minimality and full abstraction",
    "status_class": "open",
    "status": "open",
    "lean": [],
    "proofs": [],
-   "cites": [],
+   "cites": [
+    "context:prop-twists"
+   ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "0b8f1f56b3f1cec2",
+   "fingerprint": "a38c45887c0968f8",
    "proof_fingerprint": null,
-   "statement": "Let $H$ be a set of symbols with infinitely many symbols outside it, and\n$X$ and $Y$ programmes such that $(X + T)_{\\Sym}$ and $(Y + T)_{\\Sym}$\nhave the same counts and the same weights for every plain context $T$ for\n$H$. Do $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same counts and the\nsame weights for every context $W$ for $H$?",
+   "statement": "Let $H$ be a set of symbols with infinitely many symbols outside it. On\nmodules with private symbols $H$ whose residual programmes under\ncompleteness are finite in each degree and have literal values, which\nrelation between the characters of these residual programmes, with labels\nforgotten, do the counts, refined by degree, beside the contexts for $H$\nwith trivial groups decide? When the lists are made of blocks as in\nProposition~\\ref{context:prop-twists}, is it the equivalence generated by\nthe twists by units?",
    "checks": []
   },
   {
@@ -7311,15 +7361,85 @@
    "checks": []
   },
   {
+   "id": "STR-275",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "A.8",
+   "title": "Rigidity on both sides",
+   "label": "context:prop-rigid-both",
+   "file": "sections/app-proofs-context.tex",
+   "line": 402,
+   "end_line": 423,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 426,
+     "end_line": 480
+    }
+   ],
+   "cites": [
+    "lem:A2"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "93a42d3346787882",
+   "proof_fingerprint": "abf723131a881e1e",
+   "statement": "Let $H := \\{\\sy b, \\sy c, \\sy e\\}$, $A := \\{\\sy b\\}$, and let $X$ and $Z$\nbe the plain programmes\n\\begin{leftdisplay}\n  X &:= [\\sy b^+, \\sy b^-, \\sy e^+] + [\\sy e^-, \\sy a] + [\\sy e^-, \\sy d],\\\\\n  Z &:= [\\sy c^+, \\sy c^-, \\sy e^+] + [\\sy e^-, \\sy a] + [\\sy e^-, \\sy d].\n\\end{leftdisplay}\n\\begin{enumerate}\n\\item For every programme $W$ free of $H$, renaming $\\sy b$ to $\\sy c$ in\n  the instances of the first clause is a bijection from the interactions\n  over $X + W$ accepted on $\\Sym$ onto those over $Z + W$, which keeps\n  residuals, isomorphisms, weights and degrees. In particular\n  $X \\cxc{H} Z$.\n\\item $\\rigpub{A}{\\Sym}$ holds for $Z$ and fails for $X$.\n\\item For $i + j \\ge 1$, $((X_A)^\\flat)_{\\Sym}$ has $\\binom{i+j}{i}$\n  classes over $[\\sy a^i, \\sy d^j]$, and $((Z_A)^\\flat)_{\\Sym}$ has as many\n  as there are ways of placing $i$ copies of $\\sy a$ and $j$ of $\\sy d$\n  around a directed cycle of $i + j$ places, up to rotation, all of degree\n  $2(i + j)$. Over $[\\sy a, \\sy d]$ these numbers are $2$ and $1$, so\n  $(X_A)^\\flat$ and $(Z_A)^\\flat$ are not related by $\\cxc{H \\cup A}$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-276",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "A.9",
+   "title": "Forgetting the groups after a stage",
+   "label": "context:prop-forgetting-stage",
+   "file": "sections/app-proofs-context.tex",
+   "line": 487,
+   "end_line": 517,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 520,
+     "end_line": 579
+    }
+   ],
+   "cites": [
+    "lem:cosets",
+    "prop:execution-programme",
+    "cor:factoring",
+    "cor:characters-executions",
+    "thm:full-counts",
+    "cor:laws",
+    "lem:A2"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "5adebef1bcd80093",
+   "proof_fingerprint": "88297665896f3521",
+   "statement": "Let $X$ and $Z$ be programmes, $A$ a set of symbols and $\\gamma$ a\ncompletion.\n\\begin{enumerate}\n\\item Suppose that $X^\\gamma_A$ and $Z^\\gamma_A$ are finite in each degree\n  and have the same counts, refined by degree, and, under structural\n  maximality, that $\\ob(X) = \\ob(Z)$. Then, for every programme $W$ and\n  every set of symbols $B$, $((X^\\gamma_A)^\\flat + W)^\\gamma_B$ and\n  $((Z^\\gamma_A)^\\flat + W)^\\gamma_B$ have the same counts, refined by\n  degree. This is so when $X$ and $Z$ are finite in each degree and have\n  the same character, and, under structural maximality, the same\n  obligations.\n\\item Let $H$ be a set of symbols, and suppose that $X^{\\cp}_A$ and\n  $Z^{\\cp}_A$ are finite in each degree and that their values are\n  literals. Then $(X^{\\cp}_A)^\\flat \\simeq^{H \\cup A, \\cp}_\\#\n  (Z^{\\cp}_A)^\\flat$ if and only if $((X^{\\cp}_A)^\\flat)^{\\cp}_{H \\cup A}$\n  and $((Z^{\\cp}_A)^\\flat)^{\\cp}_{H \\cup A}$ have the same character with\n  labels forgotten. It holds when $(X^{\\cp}_A)^{\\mathrm{v}}$ and\n  $(Z^{\\cp}_A)^{\\mathrm{v}}$ have the same counts, refined by degree, and,\n  if $X$ and $Z$ are modules with private symbols $H \\subseteq A$ and\n  $X \\simeq^{H,\\cp}_\\# Z$, it always holds.\n\\item The counts at the stage need not agree. Let $H := \\{\\sy h\\}$,\n  $A := \\emptyset$, and let $X := [\\sy h^+, \\sy f^+] + [\\sy h^-, \\sy g^+]$\n  and $Z := [\\sy h^+, \\sy f^+, \\sy g^+] + [\\sy h^-]$ be plain modules.\n  Then $(X_A)^\\flat \\cxc{H} (Z_A)^\\flat$ and\n  $(X^{\\cp}_A)^\\flat \\simeq^{H,\\cp}_\\# (Z^{\\cp}_A)^\\flat$, while\n  $X^\\gamma_A$ and $Z^\\gamma_A$ have their classes over different lists,\n  with the labels kept or forgotten.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "STR-185",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.8",
+   "number": "A.10",
    "title": null,
    "label": "lem:orbit-stabiliser",
    "file": "sections/app-proofs-context.tex",
-   "line": 398,
-   "end_line": 416,
+   "line": 583,
+   "end_line": 601,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "partly Lean",
@@ -7344,8 +7464,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 423,
-     "end_line": 473
+     "line": 608,
+     "end_line": 658
     }
    ],
    "cites": [
@@ -7366,12 +7486,12 @@
    "id": "STR-186",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "A.9",
+   "number": "A.11",
    "title": null,
    "label": "cor:weighted-laws",
    "file": "sections/app-proofs-context.tex",
-   "line": 528,
-   "end_line": 542,
+   "line": 713,
+   "end_line": 727,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7380,8 +7500,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 545,
-     "end_line": 553
+     "line": 730,
+     "end_line": 738
     }
    ],
    "cites": [
@@ -7400,12 +7520,12 @@
    "id": "STR-187",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.10",
+   "number": "A.12",
    "title": "Labels under completeness",
    "label": "context:lem-labels",
    "file": "sections/app-proofs-context.tex",
-   "line": 739,
-   "end_line": 744,
+   "line": 924,
+   "end_line": 929,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7414,8 +7534,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 747,
-     "end_line": 763
+     "line": 932,
+     "end_line": 948
     }
    ],
    "cites": [
@@ -7436,12 +7556,12 @@
    "id": "STR-188",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.11",
+   "number": "A.13",
    "title": "Gluing",
    "label": "context:lem-gluing",
    "file": "sections/app-proofs-context.tex",
-   "line": 765,
-   "end_line": 780,
+   "line": 950,
+   "end_line": 965,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7450,8 +7570,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 783,
-     "end_line": 815
+     "line": 968,
+     "end_line": 1000
     }
    ],
    "cites": [
@@ -7474,12 +7594,12 @@
    "id": "STR-255",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.12",
+   "number": "A.14",
    "title": "Sparse decomposition",
    "label": "context:lem-sparse",
    "file": "sections/app-proofs-context.tex",
-   "line": 829,
-   "end_line": 842,
+   "line": 1014,
+   "end_line": 1027,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7488,8 +7608,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 845,
-     "end_line": 925
+     "line": 1030,
+     "end_line": 1110
     }
    ],
    "cites": [
@@ -7512,12 +7632,12 @@
    "id": "STR-256",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.13",
+   "number": "A.15",
    "title": "Forced positions",
    "label": "context:lem-forced",
    "file": "sections/app-proofs-context.tex",
-   "line": 1206,
-   "end_line": 1222,
+   "line": 1391,
+   "end_line": 1407,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7526,8 +7646,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1225,
-     "end_line": 1260
+     "line": 1410,
+     "end_line": 1445
     }
    ],
    "cites": [
@@ -7547,12 +7667,12 @@
    "id": "STR-189",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.14",
+   "number": "A.16",
    "title": null,
    "label": "lem:inertia",
    "file": "sections/app-proofs-context.tex",
-   "line": 1557,
-   "end_line": 1569,
+   "line": 1742,
+   "end_line": 1754,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7561,8 +7681,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1572,
-     "end_line": 1600
+     "line": 1757,
+     "end_line": 1785
     }
    ],
    "cites": [
@@ -7582,12 +7702,12 @@
    "id": "STR-190",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.15",
+   "number": "A.17",
    "title": null,
    "label": "lem:character-invariance",
    "file": "sections/app-proofs-context.tex",
-   "line": 1604,
-   "end_line": 1613,
+   "line": 1789,
+   "end_line": 1798,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7596,8 +7716,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1616,
-     "end_line": 1630
+     "line": 1801,
+     "end_line": 1815
     }
    ],
    "cites": [
@@ -7618,12 +7738,12 @@
    "id": "STR-191",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "A.16",
+   "number": "A.18",
    "title": "Characters of executions",
    "label": "cor:characters-executions",
    "file": "sections/app-proofs-context.tex",
-   "line": 1763,
-   "end_line": 1780,
+   "line": 1948,
+   "end_line": 1965,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7632,8 +7752,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1783,
-     "end_line": 1799
+     "line": 1968,
+     "end_line": 1984
     }
    ],
    "cites": [
@@ -7648,6 +7768,7 @@
    "cited_by": [
     "cor:factoring",
     "thm:full-counts",
+    "context:prop-forgetting-stage",
     "context:lem-linked"
    ],
    "fingerprint": "de5322a034a48c4b",
@@ -7659,12 +7780,12 @@
    "id": "STR-257",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.17",
+   "number": "A.19",
    "title": "Linked positions",
    "label": "context:lem-linked",
    "file": "sections/app-proofs-context.tex",
-   "line": 1804,
-   "end_line": 1824,
+   "line": 1989,
+   "end_line": 2009,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7673,8 +7794,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1827,
-     "end_line": 1852
+     "line": 2012,
+     "end_line": 2037
     }
    ],
    "cites": [
@@ -7697,12 +7818,12 @@
    "id": "STR-263",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.18",
+   "number": "A.20",
    "title": "Linked closures",
    "label": "context:lem-closure",
    "file": "sections/app-proofs-context.tex",
-   "line": 1884,
-   "end_line": 1904,
+   "line": 2069,
+   "end_line": 2089,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7711,8 +7832,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1907,
-     "end_line": 1962
+     "line": 2092,
+     "end_line": 2147
     }
    ],
    "cites": [
@@ -7732,12 +7853,12 @@
    "id": "STR-264",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.19",
+   "number": "A.21",
    "title": "Closed sets",
    "label": "context:lem-closed-sets",
    "file": "sections/app-proofs-context.tex",
-   "line": 1972,
-   "end_line": 1983,
+   "line": 2157,
+   "end_line": 2168,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7746,8 +7867,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1986,
-     "end_line": 2004
+     "line": 2171,
+     "end_line": 2189
     }
    ],
    "cites": [
@@ -7766,12 +7887,12 @@
    "id": "STR-265",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.20",
+   "number": "A.22",
    "title": "Averaging",
    "label": "context:lem-averaging",
    "file": "sections/app-proofs-context.tex",
-   "line": 2006,
-   "end_line": 2018,
+   "line": 2191,
+   "end_line": 2203,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7780,8 +7901,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2021,
-     "end_line": 2027
+     "line": 2206,
+     "end_line": 2212
     }
    ],
    "cites": [],
@@ -7798,12 +7919,12 @@
    "id": "STR-266",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.21",
+   "number": "A.23",
    "title": "Obligations are seen",
    "label": "context:lem-obligations-seen",
    "file": "sections/app-proofs-context.tex",
-   "line": 2029,
-   "end_line": 2034,
+   "line": 2214,
+   "end_line": 2219,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7812,8 +7933,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2037,
-     "end_line": 2047
+     "line": 2222,
+     "end_line": 2232
     }
    ],
    "cites": [
@@ -7821,7 +7942,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "context:thm-sm-counts"
+    "context:thm-sm-counts",
+    "context:prop-narrow"
    ],
    "fingerprint": "c36468882c5b8a2e",
    "proof_fingerprint": "1e940a5dfabc0e4e",
@@ -7832,12 +7954,12 @@
    "id": "STR-258",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.22",
+   "number": "A.24",
    "title": "Contracted fibres",
    "label": "context:lem-contracted",
    "file": "sections/app-proofs-context.tex",
-   "line": 2376,
-   "end_line": 2400,
+   "line": 2561,
+   "end_line": 2585,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7846,8 +7968,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2403,
-     "end_line": 2459
+     "line": 2588,
+     "end_line": 2644
     }
    ],
    "cites": [],
@@ -7865,12 +7987,12 @@
    "id": "STR-259",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.23",
+   "number": "A.25",
    "title": "Readings",
    "label": "context:lem-readings",
    "file": "sections/app-proofs-context.tex",
-   "line": 2516,
-   "end_line": 2540,
+   "line": 2701,
+   "end_line": 2725,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7879,8 +8001,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2543,
-     "end_line": 2639
+     "line": 2728,
+     "end_line": 2824
     }
    ],
    "cites": [
@@ -7903,12 +8025,12 @@
    "id": "STR-269",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.24",
+   "number": "A.26",
    "title": "Orbit lengths",
    "label": "context:lem-orbit-lengths",
    "file": "sections/app-proofs-context.tex",
-   "line": 2746,
-   "end_line": 2756,
+   "line": 2931,
+   "end_line": 2941,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7917,8 +8039,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2759,
-     "end_line": 2769
+     "line": 2944,
+     "end_line": 2954
     }
    ],
    "cites": [],
@@ -7935,12 +8057,12 @@
    "id": "STR-192",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.25",
+   "number": "A.27",
    "title": null,
    "label": "rem:terms",
    "file": "sections/app-proofs-context.tex",
-   "line": 3305,
-   "end_line": 3322,
+   "line": 3563,
+   "end_line": 3580,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7961,12 +8083,12 @@
    "id": "STR-193",
    "kind": "example",
    "name": "Example",
-   "number": "A.26",
+   "number": "A.28",
    "title": "An invisible label",
    "label": "ex:invisible-label",
    "file": "sections/app-proofs-context.tex",
-   "line": 3325,
-   "end_line": 3353,
+   "line": 3583,
+   "end_line": 3615,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -7975,33 +8097,35 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3355,
-     "end_line": 3391
+     "line": 3617,
+     "end_line": 3653
     }
    ],
    "cites": [
     "lem:pruning",
     "fact:descent",
+    "context:def-forced",
+    "context:thm-sm-weights",
     "cor:laws",
     "lem:A2"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "44470b29c80bb1e7",
+   "fingerprint": "00d8d173e9d4598d",
    "proof_fingerprint": "b9abf0cf9f6f9fb6",
-   "statement": "Let $H := \\{\\sy h, \\sy g\\}$, let $\\sy f$ be a symbol outside $H$, $\\sy s$ a\nsymbol used in terms and $\\sy a$ a constant, and\n\\begin{leftdisplay}\n  X &:= [\\sy h^+(\\sy a)] + [\\sy h^-(x), \\sy f^+(x)] + [\\sy f^-(y)],\\\\\n  X' &:= [\\sy h^+(\\sy a), \\sy f^+(\\sy a)] + [\\sy h^-(\\sy a)] +\n    [\\sy f^-(y)]\\\\\n  &\\phantom{:=}\\quad + [\\sy g^+(y), \\sy f^+(x)] +\n    [\\sy g^-(x), \\sy g^+(\\sy s(x))].\n\\end{leftdisplay}\nEach of $X_H$ and $X'_H$ has two classes, with trivial groups:\n$[\\sy h^+(\\sy a)] \\lk{\\sy h} [\\sy h^-(x), \\sy f^+(x)]$, with the residual\n$[(\\sy f^+(\\sy a) \\mid \\sy f^+(x))]$, and $[\\sy f^-(y)]$ alone, for $X$;\n$[\\sy h^+(\\sy a), \\sy f^+(\\sy a)] \\lk{\\sy h} [\\sy h^-(\\sy a)]$, with the\nresidual $[(\\sy f^+(\\sy a) \\mid \\sy f^+(\\sy a))]$, and $[\\sy f^-(y)]$\nalone, for $X'$. The residual programmes differ in one label,\n$\\sy f^+(x)$ against $\\sy f^+(\\sy a)$, and in their obligations. Once the\nexpressions inert for $H$ are pruned (Lemma~\\ref{lem:pruning}), these are\n$\\{\\sy f^+(x), \\sy f^-(y)\\}$ and\n$\\{\\sy f^+(\\sy a), \\sy f^-(y), \\sy f^+(x)\\}$, which require the same\nliterals, since every partner of $\\sy f^+(\\sy a)$ is a partner of\n$\\sy f^+(x)$ (Fact~\\ref{fact:descent}). The labels $\\sy f^+(x)$ and\n$\\sy f^+(\\sy a)$ have the partner $\\sy f^-(y)$, an obligation of both, so\nevery context requires the positions that carry them. So $X$ and $X'$\nhave the same residuals, counts and weights in every context, as we verify\nbelow, while $X_H \\not\\simeq X'_H$, whatever their obligations, since the\nlabelled lists $[(\\sy f^+(\\sy a) \\mid \\sy f^+(x))]$ and\n$[(\\sy f^+(\\sy a) \\mid \\sy f^+(\\sy a))]$ are not variants.",
+   "statement": "Let $H := \\{\\sy h, \\sy g\\}$, let $\\sy f$ be a symbol outside $H$, $\\sy s$ a\nsymbol used in terms and $\\sy a$ a constant, and\n\\begin{leftdisplay}\n  X &:= [\\sy h^+(\\sy a)] + [\\sy h^-(x), \\sy f^+(x)] + [\\sy f^-(y)],\\\\\n  X' &:= [\\sy h^+(\\sy a), \\sy f^+(\\sy a)] + [\\sy h^-(\\sy a)] +\n    [\\sy f^-(y)]\\\\\n  &\\phantom{:=}\\quad + [\\sy g^+(y), \\sy f^+(x)] +\n    [\\sy g^-(x), \\sy g^+(\\sy s(x))].\n\\end{leftdisplay}\nEach of $X_H$ and $X'_H$ has two classes, with trivial groups:\n$[\\sy h^+(\\sy a)] \\lk{\\sy h} [\\sy h^-(x), \\sy f^+(x)]$, with the residual\n$[(\\sy f^+(\\sy a) \\mid \\sy f^+(x))]$, and $[\\sy f^-(y)]$ alone, for $X$;\n$[\\sy h^+(\\sy a), \\sy f^+(\\sy a)] \\lk{\\sy h} [\\sy h^-(\\sy a)]$, with the\nresidual $[(\\sy f^+(\\sy a) \\mid \\sy f^+(\\sy a))]$, and $[\\sy f^-(y)]$\nalone, for $X'$. The residual programmes differ in one label,\n$\\sy f^+(x)$ against $\\sy f^+(\\sy a)$, and in their obligations. Once the\nexpressions inert for $H$ are pruned (Lemma~\\ref{lem:pruning}), these are\n$\\{\\sy f^+(x), \\sy f^-(y)\\}$ and\n$\\{\\sy f^+(\\sy a), \\sy f^-(y), \\sy f^+(x)\\}$, which require the same\nliterals, since every partner of $\\sy f^+(\\sy a)$ is a partner of\n$\\sy f^+(x)$ (Fact~\\ref{fact:descent}). The labels $\\sy f^+(x)$ and\n$\\sy f^+(\\sy a)$ have the partner $\\sy f^-(y)$, an obligation of both, so\nevery context requires the positions that carry them. So $X$ and $X'$\nhave the same residuals, counts and weights in every context, as we verify\nbelow, while $X_H \\not\\simeq X'_H$, whatever their obligations, since the\nlabelled lists $[(\\sy f^+(\\sy a) \\mid \\sy f^+(x))]$ and\n$[(\\sy f^+(\\sy a) \\mid \\sy f^+(\\sy a))]$ are not variants. Every public\nposition here is starred, so the label that differs sits at a forced\nposition, which forced equivalence does not read\n(Definition~\\ref{context:def-forced}); on the weights,\nTheorem~\\ref{context:thm-sm-weights}(1) gives the conclusion at once.",
    "checks": []
   },
   {
    "id": "STR-194",
    "kind": "example",
    "name": "Example",
-   "number": "A.27",
+   "number": "A.29",
    "title": "Redistributed weights",
    "label": "ex:redistributed-weights",
    "file": "sections/app-proofs-context.tex",
-   "line": 3393,
-   "end_line": 3406,
+   "line": 3655,
+   "end_line": 3668,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -8024,7 +8148,7 @@
    "id": "STR-195",
    "kind": "example",
    "name": "Example",
-   "number": "A.28",
+   "number": "A.30",
    "title": "$\\perp^{\\mathrm{roots}}$ under staging",
    "label": "ex:roots-staging",
    "file": "sections/app-proofs-plain.tex",
@@ -8089,7 +8213,7 @@
    "id": "STR-196",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.29",
+   "number": "A.31",
    "title": "Where every literal has a partner",
    "label": "rem:mll",
    "file": "sections/app-proofs-plain.tex",
@@ -8165,7 +8289,7 @@
    "id": "STR-197",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.30",
+   "number": "A.32",
    "title": "Mechanisms without disagreement",
    "label": "rem:coincidence",
    "file": "sections/app-proofs-plain.tex",
@@ -8197,7 +8321,7 @@
    "id": "STR-198",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.31",
+   "number": "A.33",
    "title": "Redundancy under the hypotheses of the Lean library",
    "label": "prop:redundancy",
    "file": "sections/app-proofs-plain.tex",
@@ -8240,7 +8364,7 @@
    "id": "STR-199",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.32",
+   "number": "A.34",
    "title": "Staging by parts with labels",
    "label": "rem:B2prime",
    "file": "sections/app-proofs-plain.tex",
@@ -8277,7 +8401,7 @@
    "id": "STR-200",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.33",
+   "number": "A.35",
    "title": "Plain residuals",
    "label": "prop:plain-residuals",
    "file": "sections/app-proofs-plain.tex",
@@ -8313,7 +8437,7 @@
    "id": "STR-201",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.34",
+   "number": "A.36",
    "title": "The gadget",
    "label": "prop:gadget",
    "file": "sections/app-proofs-plain.tex",
@@ -8347,7 +8471,7 @@
    "id": "STR-202",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "A.35",
+   "number": "A.37",
    "title": "Plain contexts suffice",
    "label": "cor:plain-contexts",
    "file": "sections/app-proofs-plain.tex",
@@ -8371,22 +8495,24 @@
     "thm:algebra"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "plain:cor-semiregular-contexts"
+   ],
    "fingerprint": "a7e6a3d7a45ad824",
    "proof_fingerprint": "cf61c0b88dc3a745",
    "statement": "Let $H$ be a set of symbols, and $X$ and $Y$ programmes. Suppose that for\nevery context $W$ for $H$ there are symbols outside $H$ that occur in none\nof $X$, $Y$ and $W$, as many as $\\Gad(W^\\flat)$ needs. Then\n\\begin{leftdisplay}\n&X \\cxs{H} Y \\iff \\Res\\bigl((X + T)_{\\Sym}\\bigr) = \\Res\\bigl((Y +\n  T)_{\\Sym}\\bigr) \\text{ for every plain context } T.\n\\end{leftdisplay}\nLikewise, $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same counts for\nevery context $W$ for $H$ whose groups are trivial exactly when they have\nthe same counts for every plain context $W$.",
    "checks": []
   },
   {
-   "id": "STR-203",
-   "kind": "lemma",
-   "name": "Lemma",
-   "number": "A.36",
-   "title": "Probes",
-   "label": "lem:probes",
+   "id": "STR-273",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "A.38",
+   "title": "Unfolding free groups",
+   "label": "plain:prop-semiregular-contexts",
    "file": "sections/app-proofs-plain.tex",
-   "line": 845,
-   "end_line": 864,
+   "line": 770,
+   "end_line": 785,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8395,8 +8521,74 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 867,
-     "end_line": 885
+     "line": 788,
+     "end_line": 858
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "plain:cor-semiregular-contexts"
+   ],
+   "fingerprint": "9f7d40a14551d088",
+   "proof_fingerprint": "773adf1a4580851e",
+   "statement": "Let $W$ be a programme with a skeletal presentation, and $J$ a set of its\nindices, the group of each $j \\in J$ acting on the positions of its list\n$L_j$ through a semiregular subgroup $G_j$ of $\\Aut_{\\Rc}(L_j)$. Let $W'$\nhave the same presentation, except that each $j \\in J$ carries the block\ngadget of $(L_j, G_j)$, with symbols of its own that occur in no other\nlist, the trivial group, and the weight and degree $1$; its obligations are\nthose of $W$ and the labels of the gadgets. Let $X$ be a programme, $\\gamma$\na completion, and $R$ a labelled list, none of which contains these\nsymbols. For each family $(n_j)_{j \\in J}$ with finitely many nonzero\nterms, the classes of $(X + W)^\\gamma_{\\Sym}$ over $R$ with exactly $n_j$\ninstances of $j$ for each $j$ correspond one to one to the classes of\n$(X + W')^\\gamma_{\\Sym}$ over the list $R$ followed by $n_j$ copies of\n$B_{L_j, G_j}$ for each $j$, renamed apart.",
+   "checks": []
+  },
+  {
+   "id": "STR-274",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "A.39",
+   "title": "Contexts with free groups",
+   "label": "plain:cor-semiregular-contexts",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 860,
+   "end_line": 872,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 875,
+     "end_line": 894
+    }
+   ],
+   "cites": [
+    "cor:plain-contexts",
+    "lem:A2",
+    "plain:prop-semiregular-contexts"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "1b6a100b29e343a6",
+   "proof_fingerprint": "e05607305a7eabfb",
+   "statement": "Let $H$ be a set of symbols, $X$ and $Y$ programmes, and $\\gamma$ a\ncompletion. Let $W$ be a context for $H$ whose framed images are\nsemiregular, and suppose that there are symbols outside $H$ that occur in\nnone of $X$, $Y$ and $W$, as many as the block gadgets of $W$ need. If\n$(X + T)^\\gamma_{\\Sym}$ and $(Y + T)^\\gamma_{\\Sym}$ have the same counts for\nevery context $T$ for $H$ whose groups are trivial, then so do\n$(X + W)^\\gamma_{\\Sym}$ and $(Y + W)^\\gamma_{\\Sym}$. Under structural\nmaximality, with enough fresh symbols for Corollary~\\ref{cor:plain-contexts}\nas well, plain contexts $T$ suffice; under completeness they suffice when\nthe lists of $W$ are labelled by themselves.",
+   "checks": []
+  },
+  {
+   "id": "STR-203",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.40",
+   "title": "Probes",
+   "label": "lem:probes",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1002,
+   "end_line": 1021,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1024,
+     "end_line": 1042
     }
    ],
    "cites": [
@@ -8418,12 +8610,12 @@
    "id": "STR-204",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "A.37",
+   "number": "A.41",
    "title": "Counts",
    "label": "thm:C1",
    "file": "sections/app-proofs-plain.tex",
-   "line": 887,
-   "end_line": 896,
+   "line": 1044,
+   "end_line": 1053,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8432,8 +8624,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 899,
-     "end_line": 946
+     "line": 1056,
+     "end_line": 1103
     }
    ],
    "cites": [
@@ -8457,12 +8649,12 @@
    "id": "STR-205",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "A.38",
+   "number": "A.42",
    "title": "Plain residuals, with or without stubs",
    "label": "thm:C1prime",
    "file": "sections/app-proofs-plain.tex",
-   "line": 948,
-   "end_line": 963,
+   "line": 1105,
+   "end_line": 1120,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8471,8 +8663,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 966,
-     "end_line": 989
+     "line": 1123,
+     "end_line": 1146
     }
    ],
    "cites": [
@@ -8494,12 +8686,12 @@
    "id": "STR-206",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "A.39",
+   "number": "A.43",
    "title": "Counts without finiteness",
    "label": "thm:C1star",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1006,
-   "end_line": 1026,
+   "line": 1163,
+   "end_line": 1183,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8508,8 +8700,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1029,
-     "end_line": 1090
+     "line": 1186,
+     "end_line": 1247
     }
    ],
    "cites": [
@@ -8531,12 +8723,12 @@
    "id": "STR-207",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.40",
+   "number": "A.44",
    "title": "One-sided contexts",
    "label": "rem:C2",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1092,
-   "end_line": 1109,
+   "line": 1249,
+   "end_line": 1266,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8545,8 +8737,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1112,
-     "end_line": 1139
+     "line": 1269,
+     "end_line": 1296
     }
    ],
    "cites": [],
@@ -8561,12 +8753,12 @@
    "id": "STR-208",
    "kind": "question",
    "name": "Question",
-   "number": "A.41",
+   "number": "A.45",
    "title": null,
    "label": "q:cycle",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1207,
-   "end_line": 1213,
+   "line": 1364,
+   "end_line": 1370,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "open",
@@ -8585,12 +8777,12 @@
    "id": "STR-209",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.42",
+   "number": "A.46",
    "title": null,
    "label": "prop:variables",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1360,
-   "end_line": 1374,
+   "line": 1517,
+   "end_line": 1531,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8599,8 +8791,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1377,
-     "end_line": 1390
+     "line": 1534,
+     "end_line": 1547
     }
    ],
    "cites": [
@@ -8617,7 +8809,7 @@
    "id": "STR-210",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.43",
+   "number": "A.47",
    "title": "Explicit forms",
    "label": "prop:explicit-forms",
    "file": "sections/app-proofs-sources.tex",
@@ -9875,8 +10067,8 @@
   },
   {
    "file": "sections/s7-plain.tex",
-   "line": 1170,
-   "end_line": 1177,
+   "line": 1172,
+   "end_line": 1179,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "open",
@@ -10040,20 +10232,20 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 745,
-   "end_line": 747,
+   "line": 896,
+   "end_line": 904,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "open",
    "status": "open",
    "lean": [],
-   "fingerprint": "bb769d46d22825d2",
-   "statement": "Whether plain contexts also decide $\\cxc{H}$, whose contexts may carry\ngroups, is open in general: a context with groups identifies interactions\nthat its gadget, a plain programme, keeps apart."
+   "fingerprint": "de1d8657d9f2b3d4",
+   "statement": "So contexts whose framed images are semiregular see no more than contexts\nwith trivial groups, and, under structural maximality, than plain contexts.\nContexts with other groups can see more: in\nTheorem~\\ref{context:thm-groups-see-more} a context whose group fixes some\npositions of its list separates two modules that all contexts with trivial\ngroups confuse. Plain contexts decide $\\cxc{H}$, or its counterpart under\ncompleteness, in the scopes of Theorem~\\ref{thm:full-counts}(2), (3) and\nTheorem~\\ref{context:thm-sm-counts}(2), (4); whether they decide it in\ngeneral is open."
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 1196,
-   "end_line": 1204,
+   "line": 1353,
+   "end_line": 1361,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10064,8 +10256,8 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 1392,
-   "end_line": 1400,
+   "line": 1549,
+   "end_line": 1557,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",

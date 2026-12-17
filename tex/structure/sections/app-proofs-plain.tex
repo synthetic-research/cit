@@ -742,9 +742,166 @@ and of $(Y + \Gad(W^\flat))_{\Sym}$. The hypothesis at $T :=
 context, and on counts when the groups of $W$ are trivial.
 \end{proof}
 
-Whether plain contexts also decide $\cxc{H}$, whose contexts may carry
-groups, is open in general: a context with groups identifies interactions
-that its gadget, a plain programme, keeps apart.
+A context with groups identifies interactions that its gadget, a plain
+programme, keeps apart. When the groups act freely on the positions, a
+second gadget unfolds each instance into one instance of a list with the
+trivial group for each element of the group, linked in the shape of the
+group, and the residual records that shape in a block of markers. Let $L$
+be a labelled list and $G$
+a semiregular subgroup of $\Aut_{\Rc}(L)$. For $g \in G$ write $g(r)$ for
+the image of a position $r$, and $\nu_g$ for the renaming of the variables
+of the values of $L$ with $L_{g(r)} = L_r[\nu_g]$ as values for every
+$r$, which $g$ determines; then $\nu_{gh} = \nu_h \nu_g$. Choose
+generators $g_1, \ldots, g_k$ of $G$, representatives $o_1, \ldots, o_m$
+of the orbits of $G$ on the positions, symbols $\sy b_1, \ldots, \sy b_k$
+and $\sy c$, the tuple $V$ of the variables of the values of $L$, a
+variable $z$, and a \emph{register} $\Xi = (\xi_a)_{a \in G}$ of distinct
+new variables, with $g \star \Xi := (\xi_{ga})_{a \in G}$. The \emph{block
+gadget} of $(L, G)$ is the list
+\begin{leftdisplay}
+  M_{L,G} := [L_{o_1}, \ldots, L_{o_m},\ \sy b_i^+(V, \Xi, z),\
+    \sy b_i^-(V[\nu_{g_i}^{-1}],\, g_i^{-1} \star \Xi,\, z)\
+    (i \le k),\ \sy c(\Xi, z)],
+\end{leftdisplay}
+with the label of $L$ at each $o_l$ and every other expression labelled by
+itself, and the \emph{block} $B_{L,G}$ is the list of the $|G|$ terms
+$\sy c(g \star \Xi, z)$, $g \in G$, labelled by themselves.
+
+\begin{proposition}[Unfolding free groups]%
+\label{plain:prop-semiregular-contexts}
+Let $W$ be a programme with a skeletal presentation, and $J$ a set of its
+indices, the group of each $j \in J$ acting on the positions of its list
+$L_j$ through a semiregular subgroup $G_j$ of $\Aut_{\Rc}(L_j)$. Let $W'$
+have the same presentation, except that each $j \in J$ carries the block
+gadget of $(L_j, G_j)$, with symbols of its own that occur in no other
+list, the trivial group, and the weight and degree $1$; its obligations are
+those of $W$ and the labels of the gadgets. Let $X$ be a programme, $\gamma$
+a completion, and $R$ a labelled list, none of which contains these
+symbols. For each family $(n_j)_{j \in J}$ with finitely many nonzero
+terms, the classes of $(X + W)^\gamma_{\Sym}$ over $R$ with exactly $n_j$
+instances of $j$ for each $j$ correspond one to one to the classes of
+$(X + W')^\gamma_{\Sym}$ over the list $R$ followed by $n_j$ copies of
+$B_{L_j, G_j}$ for each $j$, renamed apart.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $\delta$ be an interaction over $X + W'$, accepted on $\Sym$ for
+$\gamma$, whose residual is a variant of the list $R'$ of the statement.
+Fix $j \in J$ and write $L$, $G$, $M$ for $L_j$, $G_j$ and its gadget.
+Every literal on a $\sy b_i$ is required: under completeness every literal
+is, and under structural maximality $\sy b_i^+(V, \Xi, z)$ and
+$\sy b_i^-(V[\nu_{g_i}^{-1}], g_i^{-1} \star \Xi, z)$ are complementary
+obligations of $W'$. Only the instances of $M$ carry these literals, so the
+links on the $\sy b_i$ join each $\sy b_i^+$ of an instance of $M$ to a
+$\sy b_i^-$ of an instance of $M$. Call a connected component of the graph
+of these links a \emph{cluster}. A link from the $\sy b_i^+$ of $u$ to the
+$\sy b_i^-$ of $u'$ gives the equations $v_u \eqd (v[\nu_{g_i}^{-1}])_{u'}$
+for the variables $v$ of $L$, $\xi_{u,a} \eqd \xi_{u', g_i^{-1} a}$ for
+$a \in G$, and $z_u \eqd z_{u'}$. Along a walk from $u$ to $u'$ that
+crosses such links forwards, through $g_i$, or backwards, through
+$g_i^{-1}$, with the product $x$ of these elements in the order of the
+walk, they give $\xi_{u', a} \eqd \xi_{u, xa}$ and
+$v_{u'} \eqd (v[\nu_x])_u$, as $\nu_{gh} = \nu_h \nu_g$.
+
+The terms on $\sy c$ in the residual are the markers $\sy c(\Xi_u, z_u)$ of
+the instances of $M$, as $\sy c$ occurs nowhere else, and they are
+unlinked. In $R'$ the markers of a block have pairwise distinct registers
+of distinct variables, and markers of distinct blocks have distinct last
+variables. A closed walk with $x \ne 1$ would give
+$\xi_{u, a} \eqd \xi_{u, xa}$ with $xa \ne a$, two variables of one marker
+identified by a principal unifier, and the residual would not be a variant
+of $R'$. So, fixing an instance $u_0$ in a cluster, the product $a_u$ of a
+walk from $u_0$ to $u$ depends only on $u$, and the marker of $u$ becomes
+$\sy c(a_u \star \Xi_{u_0}, z_{u_0})$. The variable $z$ occurs only in the
+markers and on the $\sy b_i$, so the markers of a cluster share their last
+variable and those of distinct clusters do not; hence the markers of a
+cluster form one block, which has $|G|$ distinct markers, and
+$u \mapsto a_u$ is a bijection from the cluster onto $G$. Each $\sy b_i^+$
+of $u$ is linked to the $\sy b_i^-$ of the instance $u'$ with
+$a_{u'} = a_u g_i$, so a cluster is a copy of the graph of $G$ with an edge
+from $a$ to $a g_i$ for each $a$ and $i$.
+
+\emph{Merging.} Replace each cluster by one instance of $j$ whose
+occurrence at the position $a(o_l)$ is the occurrence of $L_{o_l}$ at the
+instance $u$ with $a_u = a$; as $G$ acts freely, these are all the
+positions of $L$, once each. Through the equations above, the value there
+is $L_{o_l}[\nu_a] = L_{a(o_l)}$ with the variables of $u_0$, the value of
+an instance of $j$ at $a(o_l)$; and its label, the label of $L$ at $o_l$,
+is a renaming of that at $a(o_l)$, as $a \in \Aut_{\Rc}(L)$. The other
+links are kept. Admissibility and requirement read the labels, which are
+kept up to renaming; the obligations of $W'$ beyond those of $W$ are the
+labels of the gadgets, whose literals on the $\sy b_i$ are complementary
+only to literals on the $\sy b_i$, and whose other labels are labels of
+$W$. Eliminating the variables of the instances of $M$ other than $u_0$
+through the equations on the $\sy b_i$ leaves the equations of the merged
+interaction, so the two are solvable together, and the residual of $\delta$
+is that of the merged interaction followed by the blocks, as the markers
+carry no variable of $L$. A cluster is connected, so connectedness is
+kept. Conversely, unfolding an instance of $j$ into a copy of the graph of
+$G$, the instance with the label $a$ carrying the literals at the positions
+$a(o_l)$ and the links there, with $v_u \mapsto (v[\nu_{a_u}])_{u_0}$,
+$\xi_{u,a} \mapsto \xi_{u_0, a_u a}$ and $z_u \mapsto z_{u_0}$, inverts
+merging. The degree changes by $|G| - n(j)$ for each instance of $j$.
+
+\emph{Isomorphisms.} A gadget has the trivial group, so an isomorphism of
+interactions over $X + W'$ maps clusters onto clusters and keeps the links
+on each $\sy b_i$ with their directions; on the labels $a_u$ it is
+$a \mapsto ga$ for one $g \in G$, as a map of the graph of $G$ that keeps
+the edges $a \to a g_i$ is a left translation. It then carries the
+occurrence at the position $a(o_l)$ of the merged instance to that at
+$ga(o_l)$: it acts on the merged instance as $g$, which the group of $j$
+induces. Conversely, an isomorphism that acts on an instance of $j$ through
+an element of its group with the image $g$ unfolds into the left
+translation by $g$. Elements of the kernel act trivially on the positions
+and change no class. So merging is a bijection on classes.
+\end{proof}
+
+\begin{corollary}[Contexts with free groups]%
+\label{plain:cor-semiregular-contexts}
+Let $H$ be a set of symbols, $X$ and $Y$ programmes, and $\gamma$ a
+completion. Let $W$ be a context for $H$ whose framed images are
+semiregular, and suppose that there are symbols outside $H$ that occur in
+none of $X$, $Y$ and $W$, as many as the block gadgets of $W$ need. If
+$(X + T)^\gamma_{\Sym}$ and $(Y + T)^\gamma_{\Sym}$ have the same counts for
+every context $T$ for $H$ whose groups are trivial, then so do
+$(X + W)^\gamma_{\Sym}$ and $(Y + W)^\gamma_{\Sym}$. Under structural
+maximality, with enough fresh symbols for Corollary~\ref{cor:plain-contexts}
+as well, plain contexts $T$ suffice; under completeness they suffice when
+the lists of $W$ are labelled by themselves.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Take $W$ on a skeletal presentation (Lemma~\ref{lem:A2}). The kernels of
+the actions on the positions change no class, so we may take trivial the
+groups of the indices whose framed image is trivial, and let $J$ be the
+set of the others. The programme $W'$ of
+Proposition~\ref{plain:prop-semiregular-contexts}, built with symbols
+outside $H$ that occur in none of $X$, $Y$ and $W$, has trivial groups, and
+it is a context for $H$, as its new literals are on these symbols. A
+residual of $X + W$ or of $Y + W$ contains none of them, so, by the
+proposition, the number of classes of $(X + W)^\gamma_{\Sym}$ over a list
+$R$ is the sum, over the families $(n_j)_j$, of the numbers of classes of
+$(X + W')^\gamma_{\Sym}$ over $R$ followed by the blocks, and likewise for
+$Y$; the terms agree by hypothesis, hence the sums. Under structural
+maximality, Corollary~\ref{cor:plain-contexts} gives the hypothesis from
+plain contexts. Under completeness every literal is required, whatever the
+obligations, and the counts do not read weights or degrees; when the lists
+of $W$ are labelled by themselves, so are those of $W'$, which then has the
+accepted interactions, isomorphisms and residuals of the plain programme
+of its lists.
+\end{proof}
+
+So contexts whose framed images are semiregular see no more than contexts
+with trivial groups, and, under structural maximality, than plain contexts.
+Contexts with other groups can see more: in
+Theorem~\ref{context:thm-groups-see-more} a context whose group fixes some
+positions of its list separates two modules that all contexts with trivial
+groups confuse. Plain contexts decide $\cxc{H}$, or its counterpart under
+completeness, in the scopes of Theorem~\ref{thm:full-counts}(2), (3) and
+Theorem~\ref{context:thm-sm-counts}(2), (4); whether they decide it in
+general is open.
 % status: open
 
 \paragraph{Under completeness.}\label{plain:app-representations-cp}
