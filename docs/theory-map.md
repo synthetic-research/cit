@@ -175,7 +175,7 @@ flowchart TD
   FA -->|"depends on: IV Thms 4.8, 4.12"| MSK
   RES -->|depends on| UNI
   RES -->|depends on| PFOC
-  RES -->|"derived from: IV Thm 4.23"| MSK
+  RES -->|"derived from: IV Thm 4.26"| MSK
   POL -->|"represented by: the square, F4"| SER
   CS -->|"gives a model at 1, given a unit series: F5"| RU
   OML -->|"pointwise: absorption at a one-point focus, F7"| CF
@@ -323,7 +323,7 @@ Each table is ordered by weakest hypotheses.
 
 - **Flows** (IV Def 2.3, RES-004).
   - The width of a flow is its number of distinct variables. The width of a series is the supremum of the widths of its flows of nonzero weight. Paper IV calls both "rank".
-  - The rank at a focus of a closed predicate is the least width of a finite flat point that presents it (IV Def 4.22, RES-040).
+  - The rank at a focus of a closed predicate is the least width of a finite flat point that presents it (IV Def 4.25, RES-040).
   - Cycle rank is a different notion (I11).
   - The principal product is composition in Prog (I21).
 - **Normal forms at a focus and regimes:** IV Defs 4.7 and 4.11 (RES-025, RES-029).
@@ -374,7 +374,7 @@ Each table is ordered by weakest hypotheses.
 - **Equivalence.** Paper I's contraction systems (I Def 4.2, STR-045) are Paper II's unitary linear contraction systems (II Def 3.1, ALG-013), with 0 for "undefined". Paper II states this after Def 3.1 [paper]. The axiom-by-axiom check is [hand].
 - **Specialisation.** The unitary systems are a proper subclass. The parity system satisfies (C1) to (C4) and (R) and is not unitary [hand, checked]. In it the support of contraction does not compose as a relation: C/{P_a} and C/{Q_b} are nonzero, but C/{P_a, Q_b} = 0.
 - **Why the structural form is primary for groupoids.** It needs no field, since Paper I's weights are in [0, ∞]. And groupoid execution (I Def 4.10) needs individual outcomes, which a linear contraction does not provide.
-- **Other systems that are not unitary.** Commutative unification fails (C4) [paper: II Prop 3.14, ALG-026]. Paper II's field parameters are weighted marks on unitary systems [hand].
+- **Other systems that are not unitary.** Commutative unification fails (C4) on ranked lists, whose terms give each symbol a fixed number of arguments [paper: II Prop 3.14, ALG-026], and so does every contraction of ranked lists that agrees with unification, up to weights, on three kinds of pair [paper: II Rem 3.15, ALG-124]. On term graphs, witnessed contraction keeps (C1) to (C4) and (R) for every permutation theory; it satisfies (U) only if λ_f = 0 for every symbol with a nontrivial group, and it does when moreover λ_f = 1 for the other symbols and ν_f = 1 [paper: II Prop 3.17, ALG-126]. In the free theory, ranked lists are exactly the term graphs whose shared nodes are variable nodes, with the same contraction [paper: II Prop 3.18(2), ALG-127]; lists of pairs that are not ranked, such as those with an argument (u, v), are outside the comparison [paper: II Rem 3.19, ALG-131]. Paper II's field parameters are weighted marks on unitary systems [hand].
 - **Missing bridge statements:**
   - Paper II's reading of (C4) when (C1) fails;
   - (R) relative to a set of sorts, (R_L), which suffices for II Thm 5.12's necessity.
@@ -563,7 +563,8 @@ flowchart LR
 - **Witnesses** [paper]:
   - the ground rule [a⁻(nil), a⁺(nil)] has width 0, and its cycles have cycle rank 1;
   - IV's scanner gives width 2^D from one class of accepted interactions, a path, of cycle rank 0 (IV Thm 3.3, RES-013; as a composite, IV Prop 3.5, RES-015).
-- **Width at three levels:** the flow, the series (a supremum over flows of nonzero weight), and the closed predicate. The rank at a focus is the width of the normal form (IV Thm 4.23, RES-041) [paper; Lean in part].
+- **Width at three levels:** the flow, the series (a supremum over flows of nonzero weight), and the closed predicate. The rank at a focus is the width of the normal form (IV Thm 4.26, RES-041) [paper; Lean in part].
+- **Cycle rank 1 and heights:** given (H), uniform height holds exactly when the least heights of the connected matchings of cycle rank 1 are bounded (IV Prop 7.15, RES-120) [paper].
 
 **I12. The covering law and the zeta formula.**
 *Identity with Hall's count, and specialisation · proved · paper, hand (checked), Lean · cite Hall; derive the instances.*
@@ -802,7 +803,7 @@ II Thm 3.10 (ALG-022) needs (C1) and (C3), with (C4) for global contractions and
 - II Thm 4.7;
 - II Prop 4.15.
 
-**Witness that the correspondence needs (C3).** With rigid variables, which satisfy (C1), (C2) and (C4) but not (C3), staging still holds but the correspondence fails in degree 3 [paper: II Obs 3.15(2)].
+**Witness that the correspondence needs (C3).** With rigid variables, which satisfy (C1), (C2) and (C4) but not (C3), staging still holds but the correspondence fails in degree 3 [paper: II Obs 3.20(2)].
 
 ### 4.6 Presentation invariance
 
@@ -860,7 +861,7 @@ The F8a rows are by hand, checked. When acceptance factors through ℤ the zeta 
 Width at most 2 is closed under composition and execution, and width 3 is not. The same line appears at four levels [paper]:
 - flows: IV Thm 3.1 and Prop 3.5;
 - categories: IV Thm 3.2;
-- observation: IV Cor 4.24, Prop 4.6 and Thm 4.25;
+- observation: IV Cor 4.27, Prop 4.6 and Thm 4.28;
 - decision: IV Thms 6.6 and 6.14.
 
 IV claims no theorem linking the lines, and there is none (F8b, answered in Section 9.1) [hand, checked]:
@@ -873,7 +874,7 @@ IV claims no theorem linking the lines, and there is none (F8b, answered in Sect
 This is I24. Observational equivalence contains the kernel of the retraction. Consequences:
 - III Thm 5.5;
 - IV Prop 4.13;
-- the cone description at F_set (IV Thm 8.9).
+- the cone description at F_set (IV Thm 8.10).
 
 ## 5. Model map
 
@@ -886,9 +887,10 @@ This is I24. Observational equivalence contains the kernel of the retraction. Co
 | ground unification | all of the above; a polynomial algebra, Wick's theorem, the determinant formula | — | II Section 7 |
 | relational contraction | (C1)–(C4), (U), (R) | — | II Ex 3.13 (ALG-025) |
 | blocks system | unitary, (C1)–(C4), (R) | realisation by fusion | II's appendix |
-| commutative unification | (C1)–(C3) | (C4), (U) | II Prop 3.14 (ALG-026) |
-| depth bound | (C1)–(C3) | (C4) | II Obs 3.15(1) |
-| rigid variables | (C1), (C2), (C4) | (C3) | II Obs 3.15(2) |
+| commutative unification, on ranked lists | (C1)–(C3) | (C4), (U) | II Prop 3.14 (ALG-026); no list rule that agrees with unification on (H1)–(H3) is staged, on ranked lists, II Rem 3.15 (ALG-124); lists that are not ranked are outside, II Rem 3.19 (ALG-131) |
+| witnessed contraction on term graphs, any permutation theory | (C1)–(C4), (R) | (U): it holds only if λ_f = 0 for every symbol with a nontrivial group, and holds when moreover λ_f = 1 for the other symbols and ν_f = 1 | II Prop 3.17 (ALG-126); averaged, it is ordinary contraction on ranked lists, II Prop 3.18 (ALG-127) |
+| depth bound | (C1)–(C3) | (C4) | II Obs 3.20(1) |
+| rigid variables | (C1), (C2), (C4) | (C3) | II Obs 3.20(2) |
 | Paper I's five systems | various | one axiom each | I Prop 4.41 (STR-084) |
 | parity system | (C1)–(C4), (R) | (U) | hand, checked |
 | one-block system | (C1), (C2), (C4), (U), (R) | (C3) | hand, checked; the witness for the correction to II Section 3.5 at b27172f5 |
@@ -965,7 +967,7 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | Family | Role | Significance | Mathematics | Lean | Papers (proposal) |
 | --- | --- | --- | --- | --- | --- |
 | contraction systems (I 4.2–4.6, II 3.1–3.5) | foundation | core | one definition: structural primary for groupoids, linear the generalisation (I1) | #677: core, once it has the unification instance | state once, with Paper I's systems as the unitary case |
-| systems that separate the axioms (I Prop 4.41, II Prop 3.14, Obs 3.15; parity, one-block) | obstruction | supporting | one table of systems against axioms, with witnesses (5.1) | examples | one table |
+| systems that separate the axioms (I Prop 4.41, II Prop 3.14, Rem 3.15, Prop 3.17, Obs 3.20; parity, one-block) | obstruction | supporting | one table of systems against axioms, with witnesses (5.1) | examples | one table |
 | staging (I Section 4, II Sections 5.2–5.3, III (X2)) | structural law | principal | two proofs, the groupoid and the operator form; the rest derived (4.1) | groupoid staging core, extended to programmes with groups; weighted staging derived | one law, with the levels as corollaries |
 | weighted cardinality and the correspondence (II Section 4, I Lemma 5.16, I Thm 6.9) | bridge | core | keep | — | keep |
 | the polynomial functor (I Section 5) | representation | core, possibly principal (F4) | the square with series is proved by hand (F4, checked); whether that makes the family principal is for the owner | missing | keep; add the square |
@@ -984,15 +986,15 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | III Section 5's non-closure results | examples | supporting | examples under III Thm 5.21 | — | examples |
 | configurations composed whole, and the additives (III Section 7; III Thm 7.30, LOG-127; III Thm 7.32, LOG-129; III Thm 7.35, LOG-132) | construction and obstruction | core | keep: configurations composed whole form a compact closed category Cfg, and the exponential is a strict symmetric monoidal functor from Prog to it; no two interfaces have a product in Cfg (III Prop 7.31, LOG-128), while Kar(Cfg) has biproducts, whose additives on types need not coincide: at a focus that rejects the empty series, A & B ≠ A ⊕ B whenever A has a point and B a test, though not for every pair (III Prop 7.33(2), LOG-130); Kar(Cfg) is a Lafont category, Cfg is not (III Prop 7.36, LOG-133), and the dimensions of Cfg force infinite weights (III Prop 7.37, LOG-134) | — | keep |
 | exponentials and their limits (III Section 7; III Thm 7.21, LOG-107; III Thm 7.25, LOG-111) | construction and obstruction | principal | keep: the exponentials; point rigidity, the points of !A are the packings of the points of A; no compatible lift characterises MELL or its intuitionistic fragment | — | keep |
-| width (IV Sections 2 and 3, Prop 4.6, Cor 4.24, Thm 4.25) | resource law | principal | keep; F8b: the width line and the complexity line are not one theorem, and share only their trigger | `Resource*`, reorganised by Paper IV's concepts | keep |
+| width (IV Sections 2 and 3, Prop 4.6, Cor 4.27, Thm 4.28) | resource law | principal | keep; F8b: the width line and the complexity line are not one theorem, and share only their trigger | `Resource*`, reorganised by Paper IV's concepts | keep |
 | covering and zeta (I Appendix B, III Section 6, IV Section 5, II Section 7) | counting law | core | keep; cite Hall (I12); add the trace over a group (F8a) | cyclic words and matrices: supporting, below the model | keep |
 | complexity (IV Section 6) | decision procedures | principal | keep | — | keep, as a principal result of Paper IV |
-| fragments (IV Section 7) | decision procedures | supporting | keep | — | keep |
-| observational order (IV Thm 4.17, RES-035; IV Prop 4.18; IV Thm 4.19, RES-037) | characterisation | core | keep: the order at each focus on finite flat points, and the chain of flow orders with witnesses that the converses fail | — | keep |
-| finite presentations under tensor (IV Thm 8.6, RES-091) | presentation resources | core | keep: at F_set the finitely presented tight types form a \*-autonomous full subcategory; at the other four foci a tensor of two of them can fail to be finitely based | — | keep |
-| the order at F_set (IV Thm 8.9, RES-094) | characterisation | core | keep: the order is read from count cones | — | keep |
-| test bases at F_set (IV Thm 8.11, RES-096) | presentation resources | core | keep: with no weight at [ ], a point's closed predicate is finitely based exactly when its rank at F_set is 0; with a positive weight there, the rank does not decide | — | keep |
-| undecidable point equality (IV Thm 8.13, RES-098) | obstruction | principal | keep: point equality of maps given by finite programmes with weights 1 is undecidable, through two-counter machines | — | keep |
+| fragments (IV Section 7) | decision procedures | supporting | keep; uniform height holds exactly when (H) holds and the least heights of the connected matchings of cycle rank 1 are bounded (IV Prop 7.15, RES-120), and one repeated context has eventually periodic solvability with bounded heights (IV Prop 7.16, RES-121) | — | keep |
+| observational order (IV Thm 4.17, RES-035; IV Prop 4.18; IV Thm 4.19, RES-037) | characterisation | core | keep: the order at each focus on finite flat points, and the chain of flow orders with witnesses that the converses fail; rectangle weights (4) do not give the order (3), since a tape test separates a pair that satisfies (4) (IV Prop 4.24, RES-124), and (3) and (4) agree in the rectangular cases (IV Cor 4.22, RES-123), through rectangular anchors (IV Thm 4.21, RES-122) | — | keep |
+| finite presentations under tensor (IV Thm 8.6, RES-091) | presentation resources | core | keep: at F_set the finitely presented tight types form a \*-autonomous full subcategory, and a tensor of types with test numbers m and n needs at most mn + m + n tests, a bound that is attained; finite bases alone are not closed under duals, since a formula stands for a finitely based type under every interpretation of its atoms by finitely based tight types exactly when no atom occurs dualised in it (IV Prop 8.9, RES-119); at the other four foci a tensor of two of them can fail to be finitely based | — | keep |
+| the order at F_set (IV Thm 8.10, RES-094) | characterisation | core | keep: the order is read from count cones | — | keep |
+| test bases at F_set (IV Thm 8.12, RES-096) | presentation resources | core | keep: with no weight at [ ], a point's closed predicate is finitely based exactly when its rank at F_set is 0; with a positive weight there, the rank does not decide | — | keep |
+| undecidable point equality (IV Thm 8.14, RES-098) | obstruction | principal | keep: point equality of maps given by finite programmes with weights 1 is undecidable, through two-counter machines | — | keep |
 | the rest of IV Section 8 (test bases) | presentation resources | core | keep | — | keep |
 | the counter transfer and boundary full abstraction (#673, #674) | bridge and characterisation | core | results to keep (I5, I7) | extract: the matrix modules are general and are the missing Lean half of II Thm 7.4; the counter results follow | IV Section 5.6, or I Section 6 |
 | one obstruction (I Thm 8.3, III Ex 2.12, II Ex 5.25) | obstruction | supporting | one family, explained by II Cor 5.20 | — | one family |
@@ -1038,7 +1040,7 @@ The core vocabulary (`docs/essential-vocabulary.md`), adopted provisionally for 
 - **Free:** four senses. Candidate: "with no literal on B" for II Def 2.10's B-free configurations.
 - **Rank:** width, rank at a focus, cycle rank and matrix rank. Candidates:
   - "width" for flows and series: width(f) := |Var(f)|, and width(σ) := the supremum of the widths of the flows of nonzero weight in σ, 0 when there is none, and possibly ∞ (IV Def 2.3, RES-004);
-  - "rank at a focus" for closed predicates: rank_φ(U) := the least width of a finite flat point v with cl_φ(=v) = U, defined only when there is one (IV Def 4.22, RES-040). The least exists, since widths are whole numbers;
+  - "rank at a focus" for closed predicates: rank_φ(U) := the least width of a finite flat point v with cl_φ(=v) = U, defined only when there is one (IV Def 4.25, RES-040). The least exists, since widths are whole numbers;
   - "cycle rank" and "matrix rank" for the other two.
 - **Excess:** III's (b − 1)/|V|, IV Thm 3.1(3)'s excess over 2, and a word excess in IV's automaton proofs.
 - **Normal form:** the masking normal forms, and Paper I Section 7's "observational normal form". Candidates:

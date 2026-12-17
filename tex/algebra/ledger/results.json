@@ -179,8 +179,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 12,
-     "end_line": 24
+     "line": 13,
+     "end_line": 25
     }
    ],
    "cites": [],
@@ -235,8 +235,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 26,
-     "end_line": 41
+     "line": 27,
+     "end_line": 42
     }
    ],
    "cites": [],
@@ -333,8 +333,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 43,
-     "end_line": 57
+     "line": 44,
+     "end_line": 58
     }
    ],
    "cites": [],
@@ -360,8 +360,8 @@
    "title": "Linear contraction systems",
    "label": "def:contraction-system-linear",
    "file": "sections/s3-contraction.tex",
-   "line": 39,
-   "end_line": 83,
+   "line": 41,
+   "end_line": 85,
    "section": "3.1",
    "section_title": "Linear contraction systems",
    "status_class": "none",
@@ -384,8 +384,8 @@
    "title": "Pair by pair",
    "label": "lem:contraction-pairs",
    "file": "sections/s3-contraction.tex",
-   "line": 103,
-   "end_line": 108,
+   "line": 105,
+   "end_line": 110,
    "section": "3.1",
    "section_title": "Linear contraction systems",
    "status_class": "Lean",
@@ -400,8 +400,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 112,
-     "end_line": 121
+     "line": 114,
+     "end_line": 123
     }
    ],
    "cites": [],
@@ -424,8 +424,8 @@
    "title": "Contraction operator",
    "label": "def:contraction",
    "file": "sections/s3-contraction.tex",
-   "line": 151,
-   "end_line": 165,
+   "line": 153,
+   "end_line": 167,
    "section": "3.2",
    "section_title": "Contraction and fusion",
    "status_class": "none",
@@ -450,8 +450,8 @@
    "title": "Contractions",
    "label": "ex:contractions",
    "file": "sections/s3-contraction.tex",
-   "line": 187,
-   "end_line": 206,
+   "line": 189,
+   "end_line": 208,
    "section": "3.2",
    "section_title": "Contraction and fusion",
    "status_class": "none",
@@ -474,8 +474,8 @@
    "title": "Fusion bracket",
    "label": "def:fusion",
    "file": "sections/s3-contraction.tex",
-   "line": 261,
-   "end_line": 266,
+   "line": 263,
+   "end_line": 268,
    "section": "3.2",
    "section_title": "Contraction and fusion",
    "status_class": "none",
@@ -498,8 +498,8 @@
    "title": "Fusion is binary resolution",
    "label": "prop:fusion",
    "file": "sections/s3-contraction.tex",
-   "line": 268,
-   "end_line": 275,
+   "line": 270,
+   "end_line": 277,
    "section": "3.2",
    "section_title": "Contraction and fusion",
    "status_class": "by hand",
@@ -508,8 +508,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 278,
-     "end_line": 286
+     "line": 280,
+     "end_line": 288
     }
    ],
    "cites": [],
@@ -530,8 +530,8 @@
    "title": "Contraction is of order two",
    "label": "prop:order-two",
    "file": "sections/s3-contraction.tex",
-   "line": 295,
-   "end_line": 316,
+   "line": 297,
+   "end_line": 318,
    "section": "3.2",
    "section_title": "Contraction and fusion",
    "status_class": "by hand",
@@ -540,8 +540,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 59,
-     "end_line": 87
+     "line": 60,
+     "end_line": 88
     }
    ],
    "cites": [
@@ -562,8 +562,8 @@
    "title": "Laws of contraction",
    "label": "prop:laws",
    "file": "sections/s3-contraction.tex",
-   "line": 327,
-   "end_line": 341,
+   "line": 329,
+   "end_line": 343,
    "section": "3.2",
    "section_title": "Contraction and fusion",
    "status_class": "partly Lean",
@@ -588,8 +588,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 89,
-     "end_line": 103
+     "line": 90,
+     "end_line": 104
     }
    ],
    "cites": [],
@@ -610,8 +610,8 @@
    "title": "Matching identity",
    "label": "prop:matching",
    "file": "sections/s3-contraction.tex",
-   "line": 365,
-   "end_line": 379,
+   "line": 367,
+   "end_line": 381,
    "section": "3.2",
    "section_title": "Contraction and fusion",
    "status_class": "partly Lean",
@@ -631,8 +631,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 386,
-     "end_line": 395
+     "line": 388,
+     "end_line": 397
     }
    ],
    "cites": [
@@ -658,8 +658,8 @@
    "title": "Contraction correspondence",
    "label": "thm:contraction-correspondence",
    "file": "sections/s3-contraction.tex",
-   "line": 437,
-   "end_line": 454,
+   "line": 439,
+   "end_line": 456,
    "section": "3.3",
    "section_title": "The correspondence and the axioms",
    "status_class": "by hand",
@@ -668,8 +668,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 457,
-     "end_line": 537
+     "line": 459,
+     "end_line": 539
     }
    ],
    "cites": [
@@ -694,8 +694,8 @@
    "title": "Stellar resolution",
    "label": "prop:contraction-stellar",
    "file": "sections/s3-contraction.tex",
-   "line": 593,
-   "end_line": 612,
+   "line": 595,
+   "end_line": 614,
    "section": "3.4",
    "section_title": "Instances",
    "status_class": "by hand",
@@ -704,8 +704,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 105,
-     "end_line": 118
+     "line": 106,
+     "end_line": 119
     }
    ],
    "cites": [
@@ -714,7 +714,9 @@
     "def:labelled"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "prop:contraction-averages"
+   ],
    "fingerprint": "d9756302b77bcfb4",
    "proof_fingerprint": "ec47bbf6a9650a9d",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Labelled configurations form a linear contraction system that\n  satisfies \\textup{(C1)}--\\textup{(C4)}, \\textup{(U)} and \\textup{(R)}:\n  the types are the expressions up to renaming, with complementarity of\n  literals, the configurations on $S$ are the labelled lists on $S$ up to\n  variants fixing positions, and contraction is that of\n  Definition~\\ref{def:matching}. Its algebra is $\\Lam$, and\n  $\\D_B$ and $\\cp_{B,R}$ are the operators on $\\Lam$ given by\n  Definition~\\ref{def:contraction}.\n\\item Configurations without labels form a linear contraction system with\n  the same properties: the types are the signed symbols $f^s$, with\n  $f^s \\dual f^{\\bar s}$, and one more type, complementary to none, for\n  the plain terms; the configurations on $S$ are the lists on $S$ up to\n  variants fixing positions, and contraction is \\compI's Definition\n  ``Contraction along a matching''. Its algebra is $\\Alg$, and\n  $\\cp_{B,\\Types}$ is the completeness projection $\\cp_B$.\n\\end{enumerate}",
@@ -728,8 +730,8 @@
    "title": "Forgetting the labels",
    "label": "prop:forget",
    "file": "sections/s3-contraction.tex",
-   "line": 623,
-   "end_line": 630,
+   "line": 625,
+   "end_line": 632,
    "section": "3.4",
    "section_title": "Instances",
    "status_class": "by hand",
@@ -738,8 +740,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 634,
-     "end_line": 640
+     "line": 636,
+     "end_line": 642
     }
    ],
    "cites": [
@@ -764,8 +766,8 @@
    "title": "Relational contraction",
    "label": "ex:contraction-relational",
    "file": "sections/s3-contraction.tex",
-   "line": 664,
-   "end_line": 721,
+   "line": 666,
+   "end_line": 723,
    "section": "3.4",
    "section_title": "Instances",
    "status_class": "none",
@@ -790,8 +792,8 @@
    "title": "Commutative unification fails staging",
    "label": "prop:contraction-commutative",
    "file": "sections/s3-contraction.tex",
-   "line": 743,
-   "end_line": 762,
+   "line": 781,
+   "end_line": 800,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -800,8 +802,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 120,
-     "end_line": 167
+     "line": 121,
+     "end_line": 168
     }
    ],
    "cites": [
@@ -810,10 +812,163 @@
     "thm:contraction-correspondence"
    ],
    "cites_sections": [],
-   "cited_by": [],
-   "fingerprint": "b46887105472d75c",
+   "cited_by": [
+    "rem:contraction-ranked"
+   ],
+   "fingerprint": "f3d5a560acf1b8a4",
    "proof_fingerprint": "7c6bcab426db85ec",
-   "statement": "In commutative contraction, with $\\sy g$ not commutative, let\n\\begin{leftdisplay}\nC := [\\sy a^+(\\sy f(x, y)), \\sy r^+(\\sy g(x, y))] \\,\n  [\\sy a^-(\\sy f(u, v)), \\sy b^+(u), \\sy b^-(v)],\n\\end{leftdisplay}\nwith its pair $P$ on $\\sy a$ and its pair $Q$ on $\\sy b$. Then\n\\begin{leftdisplay}\n\\ctr{(\\ctr{C}{P})}{Q} = 2 \\, [\\sy r^+(\\sy g(u, u))], \\qquad\n\\ctr{(\\ctr{C}{Q})}{P} = \\ctr{C}{\\{P, Q\\}} = [\\sy r^+(\\sy g(u, u))].\n\\end{leftdisplay}\nSo \\textup{(C4)} fails, $\\D_{\\sy a} \\D_{\\sy b} [C] \\ne \\D_{\\sy b}\n\\D_{\\sy a} [C]$ and $\\val(C, \\{P, Q\\}) = \\frac32 [\\sy r^+(\\sy g(u, u))]$.\nLet $K_1$ and $K_2$ be the two factors of $C$, $S := z [K_1] + z [K_2]$,\nand $S_B := \\log \\cp_B \\, e^{\\D_B} e^S$, with the completeness projection\n$\\cp_B := \\cp_{B,\\Types}$. The coefficients of $z^2 [\\sy r^+(\\sy g(u, u))]$\nin $(S_{\\sy a})_{\\sy b}$, in $(S_{\\sy b})_{\\sy a}$ and in\n$S_{\\{\\sy a, \\sy b\\}}$ are $2$, $1$ and $\\frac32$.",
+   "statement": "In commutative contraction, with $\\sy g$ binary and not commutative, let\n\\begin{leftdisplay}\nC := [\\sy a^+(\\sy f(x, y)), \\sy r^+(\\sy g(x, y))] \\,\n  [\\sy a^-(\\sy f(u, v)), \\sy b^+(u), \\sy b^-(v)],\n\\end{leftdisplay}\nwith its pair $P$ on $\\sy a$ and its pair $Q$ on $\\sy b$. Then\n\\begin{leftdisplay}\n\\ctr{(\\ctr{C}{P})}{Q} = 2 \\, [\\sy r^+(\\sy g(u, u))], \\qquad\n\\ctr{(\\ctr{C}{Q})}{P} = \\ctr{C}{\\{P, Q\\}} = [\\sy r^+(\\sy g(u, u))].\n\\end{leftdisplay}\nSo \\textup{(C4)} fails, $\\D_{\\sy a} \\D_{\\sy b} [C] \\ne \\D_{\\sy b}\n\\D_{\\sy a} [C]$ and $\\val(C, \\{P, Q\\}) = \\frac32 [\\sy r^+(\\sy g(u, u))]$.\nLet $K_1$ and $K_2$ be the two factors of $C$, $S := z [K_1] + z [K_2]$,\nand $S_B := \\log \\cp_B \\, e^{\\D_B} e^S$, with the completeness projection\n$\\cp_B := \\cp_{B,\\Types}$. The coefficients of $z^2 [\\sy r^+(\\sy g(u, u))]$\nin $(S_{\\sy a})_{\\sy b}$, in $(S_{\\sy b})_{\\sy a}$ and in\n$S_{\\{\\sy a, \\sy b\\}}$ are $2$, $1$ and $\\frac32$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-124",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "3.15",
+   "title": "No staged contraction on lists",
+   "label": "rem:contraction-lists",
+   "file": "sections/s3-contraction.tex",
+   "line": 819,
+   "end_line": 870,
+   "section": "3.5",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the remark",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "rem:contraction-ranked"
+   ],
+   "fingerprint": "f0c13230454a6bc7",
+   "proof_fingerprint": null,
+   "statement": "Take a linear contraction system with the types, configurations,\ntransports and products of commutative contraction, and suppose that the\nconfiguration of a ranked list contracts along a pair of it, with the\nlist $L$ of the other positions,\n\\begin{description}\n\\item[\\textup{(H1)}] to $[L\\{x \\mapsto t\\}]$ when the literals of the pair\n  have the arguments $x$ and $t$, a variable and a ranked term without\n  $x$;\n\\item[\\textup{(H2)}] to $[L]$ when both have the argument $x$;\n\\item[\\textup{(H3)}] to $\\alpha \\, [L\\theta_1] + \\beta \\, [L\\theta_2]$\n  when they have the arguments $\\sy f(x, y)$ and $\\sy f(u, v)$, with four\n  distinct variables, where $\\theta_1 := \\{x \\mapsto u, y \\mapsto v\\}$,\n  $\\theta_2 := \\{x \\mapsto v, y \\mapsto u\\}$, and $\\alpha, \\beta \\in\n  \\field$ are constants.\n\\end{description}\nThen \\textup{(C4)} fails. Commutative contraction satisfies (H1)--(H3)\nwith $\\alpha = \\beta = 1$, and so does the mean over its unifiers, with\n$\\alpha = \\beta = \\frac12$. For the proof, let\n\\begin{leftdisplay}\nC_0 &:= [\\sy a^+(\\sy f(u, v)), \\sy a^-(\\sy f(u, v)),\n  \\sy r^+(\\sy g(u, v))],\\\\\nC_1 &:= [\\sy e^+(x), \\sy e^-(\\sy f(u, v)), \\sy a^+(x), \\sy a^-(x),\n  \\sy r^+(\\sy g(u, v))],\\\\\nC_2 &:= [\\sy a^+(\\sy f(x, y)), \\sy a^-(\\sy f(u, v)), \\sy b^+(x),\n  \\sy b^-(u), \\sy c^+(y), \\sy c^-(v), \\sy r^+(\\sy g(u, v))],\n\\end{leftdisplay}\nand suppose (C4). In $C_1$, contracting the pair on $\\sy e$ gives $C_0$,\nby (H1); contracting the pair on $\\sy a$ first gives\n$[\\sy e^+(x), \\sy e^-(\\sy f(u, v)), \\sy r^+(\\sy g(u, v))]$, by (H2), and\nthen $[\\sy r^+(\\sy g(u, v))]$, by (H1). By (C4) the two orders agree, so\n$C_0$ contracts along its pair to $[\\sy r^+(\\sy g(u, v))]$. In $C_2$,\ncontracting the pairs on $\\sy b$ and $\\sy c$ gives $C_0$, by (H1) twice,\nand then $[\\sy r^+(\\sy g(u, v))]$. Contracting the pair on $\\sy a$ first\ngives $\\alpha \\, T_1 + \\beta \\, T_2$, by (H3), where\n\\begin{leftdisplay}\nT_1 &:= [\\sy b^+(u), \\sy b^-(u), \\sy c^+(v), \\sy c^-(v),\n  \\sy r^+(\\sy g(u, v))],\\\\\nT_2 &:= [\\sy b^+(v), \\sy b^-(u), \\sy c^+(u), \\sy c^-(v),\n  \\sy r^+(\\sy g(u, v))];\n\\end{leftdisplay}\nthe pairs on $\\sy b$ and $\\sy c$ then contract $T_1$ to\n$[\\sy r^+(\\sy g(u, v))]$, by (H2) twice, and $T_2$ to\n$[\\sy r^+(\\sy g(u, u))]$, by (H1) and (H2), so this order gives\n$\\alpha \\, [\\sy r^+(\\sy g(u, v))] + \\beta \\, [\\sy r^+(\\sy g(u, u))]$. As\nthese two configurations differ, (C4) forces $\\alpha = 1$ and $\\beta = 0$.\nBut $C_2$ is also the configuration of the list with $\\sy f(y, x)$ in\nplace of $\\sy f(x, y)$, for which (H3) exchanges $\\theta_1$ and $\\theta_2$\nand gives $\\alpha \\, T_2 + \\beta \\, T_1$. As $T_1 \\ne T_2$, since the pair\non $\\sy b$ has one variable in $T_1$ and two in $T_2$, this forces\n$\\alpha = \\beta$, a contradiction.",
+   "checks": []
+  },
+  {
+   "id": "ALG-125",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "3.16",
+   "title": "Witnessed contraction",
+   "label": "def:contraction-witnessed",
+   "file": "sections/s3-contraction.tex",
+   "line": 920,
+   "end_line": 957,
+   "section": "3.5",
+   "section_title": "Separating instances",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "924dc65ec4f2f441",
+   "proof_fingerprint": null,
+   "statement": "Let $C$ be a term graph on $S$. An \\emph{oriented congruence} $Y$ of $C$\nis an equivalence relation $\\equiv_Y$ on its nodes with a \\emph{witness}\n$\\omega_{nn'} \\in G_f$ for every two $f$-nodes $n \\equiv_Y n'$, such that\n\\begin{description}\n\\item[\\textup{(O1)}] the $f$-nodes of a class all have the same symbol\n  $f$;\n\\item[\\textup{(O2)}] $\\omega_{nn}$ is the identity, and\n  $\\omega_{nn''} = \\omega_{n'n''} \\, \\omega_{nn'}$ when\n  $n \\equiv_Y n' \\equiv_Y n''$;\n\\item[\\textup{(O3)}] $n_i \\equiv_Y n'_{\\omega_{nn'}(i)}$ for every $i$,\n  when $n \\equiv_Y n'$;\n\\item[\\textup{(O4)}] no class is its own descendant, where the\n  \\emph{children} of a class are the classes of the children of its\n  $f$-nodes.\n\\end{description}\nThe \\emph{quotient} $C_Y$ is the term graph on $S$ whose nodes are the\nclasses $[n]$, with the roots $[\\operatorname{root}(r)]$: a class with an\n$f$-node $n$, an \\emph{$f$-class}, is an $f$-node with the children\n$[n_1], \\dots, [n_{k_f}]$, and the other classes are variable nodes. Write\n$Y \\le Y'$ when ${\\equiv_Y} \\subseteq {\\equiv_{Y'}}$ with the same\nwitnesses. For a matching $N$ of $C$, $Y$ \\emph{solves} $N$ when\n$\\operatorname{root}(r) \\equiv_Y \\operatorname{root}(r')$ for each pair\n$\\{r, r'\\}$ of $N$, and is \\emph{minimal} for $N$ when it solves $N$ and\nno other oriented congruence $Y' \\le Y$ does. Its \\emph{residual}\n$\\res_Y$ is the part of $C_Y$ on the positions $S \\setminus \\bigcup N$,\nwith the classes that are reachable from their roots. For each symbol\n$f$, $Y$ \\emph{merges} $m_f(Y)$, the number of $f$-nodes of $C$ less the\nnumber of $f$-classes, and \\emph{discards} $d_f(Y)$, the number of\n$f$-classes outside $\\res_Y$. For weights $\\lambda_f, \\nu_f \\in \\field$,\none of each for each symbol $f$, \\emph{witnessed contraction} is\n\\begin{leftdisplay}\n\\ctr{C}{N} := \\sum_Y \\prod_f \\lambda_f^{m_f(Y)} \\, \\nu_f^{d_f(Y)} \\,\n  \\res_Y,\n\\end{leftdisplay}\nsummed over the oriented congruences $Y$ minimal for $N$, with\n$0^0 := 1$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-126",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.17",
+   "title": "Witnessed contraction is staged",
+   "label": "prop:contraction-witnessed",
+   "file": "sections/s3-contraction.tex",
+   "line": 976,
+   "end_line": 984,
+   "section": "3.5",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 302,
+     "end_line": 439
+    }
+   ],
+   "cites": [
+    "lem:contraction-discrete",
+    "lem:contraction-meets",
+    "lem:contraction-quotient"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "prop:contraction-averages"
+   ],
+   "fingerprint": "fee421d206900189",
+   "proof_fingerprint": "bfe2e6083f82e55c",
+   "statement": "For every permutation theory and all weights, term-graph configurations\nwith witnessed contraction form a linear contraction system that\nsatisfies \\textup{(C1)}--\\textup{(C4)} and \\textup{(R)}. It satisfies\n\\textup{(U)} only if $\\lambda_f = 0$ for every symbol $f$ whose group\n$G_f$ is not trivial, and it does if, moreover, $\\lambda_f = 1$ for the\nother symbols and $\\nu_f = 1$ for all.",
+   "checks": []
+  },
+  {
+   "id": "ALG-127",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.18",
+   "title": "Witnessed contraction averages orientations",
+   "label": "prop:contraction-averages",
+   "file": "sections/s3-contraction.tex",
+   "line": 1018,
+   "end_line": 1043,
+   "section": "3.5",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 441,
+     "end_line": 540
+    }
+   ],
+   "cites": [
+    "prop:contraction-stellar",
+    "prop:contraction-witnessed"
+   ],
+   "cites_sections": [
+    "contraction:separating"
+   ],
+   "cited_by": [
+    "rem:contraction-ranked"
+   ],
+   "fingerprint": "82ab4551a42b51a2",
+   "proof_fingerprint": "25ba947fa0173290",
+   "statement": "Take the weights $\\lambda_f := 1/\\lvert G_f\\rvert$ and $\\nu_f := 1$, and,\nin the free theory, the weights $1$.\n\\begin{enumerate}\n\\item $\\Avg(\\ctr{C}{N}) = \\ctr{\\Avg(C)}{N}$ for every term graph $C$ and\n  every matching $N$ of $C$, and $\\Avg$ is an injective algebra\n  homomorphism of the configuration algebras that keeps positions and\n  types.\n\\item In the free theory, witnessed contraction is unitary, and the\n  unfolding $U$, which spells out the root of each position as a ranked\n  term, is an algebra homomorphism from term-graph configurations to\n  $\\Alg$ that keeps positions and types and carries witnessed contraction\n  to the contraction of Proposition~\\ref{prop:contraction-stellar}(2):\n  $U(\\ctr{C}{N}) = \\ctr{U(C)}{N}$. It sends every term-graph\n  configuration to the configuration of a ranked list, and it is a\n  bijection from the term-graph configurations whose shared nodes are\n  variable nodes onto the configurations of ranked lists.\n\\end{enumerate}\nSo, for every series $S$ of term-graph configurations, every set of\nsymbols $B$ and every set of types $R$, with\n$S_B := \\log \\cp_{B,R} \\, e^{\\D_B} e^S$ in each system,\n\\begin{leftdisplay}\nU \\Avg(S_B) = (U \\Avg S)_B \\in \\series{\\Alg}.\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
+   "id": "ALG-131",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "3.19",
+   "title": "Ranked lists and pairs",
+   "label": "rem:contraction-ranked",
+   "file": "sections/s3-contraction.tex",
+   "line": 1061,
+   "end_line": 1091,
+   "section": "3.5",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the remark",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "prop:contraction-averages",
+    "prop:contraction-commutative",
+    "rem:contraction-lists"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "e8e20762ce80a8f6",
+   "proof_fingerprint": null,
+   "statement": "Lists are compared with term graphs only when they are ranked. In the\ncalculus of pairs, the list\n\\begin{leftdisplay}\n[\\sy a^+(\\sy f(x, y)), \\sy a^-((u, v)), \\sy r^+(u)]\n\\end{leftdisplay}\ncontracts along its pair on $\\sy a$ to $[\\sy r^+(\\sy f)]$, with the\nprincipal unifier $\\{u \\mapsto \\sy f, v \\mapsto (x, (y, \\nil))\\}$. It is\nranked over no signature: its argument $(u, v)$ is a pair whose first\ncomponent is a variable, while a ranked term that is a pair has a symbol\nthere. Over a ranked signature in which $\\sy f$ is binary, with pairs\nread as the nodes of one more binary symbol $\\sy p$, the list becomes\nthe ranked list $[\\sy a^+(\\sy f(x, y)), \\sy a^-(\\sy p(u, v)),\n\\sy r^+(u)]$, whose term graph has an $\\sy f$-node and a $\\sy p$-node as\nthe roots of the pair on $\\sy a$. Since (O1) lets no oriented congruence\nidentify them, the witnessed contraction of that term graph along the\npair is $\\zs$, and so is the contraction of the ranked list. The calculus\nof pairs is itself a free theory, over the signature with the symbols as\nconstants and one more binary symbol for the pair: read with a node for\neach variable and one for each occurrence of a constant or of a pair, its\nlists are exactly the term graphs of that theory whose shared nodes are\nvariable nodes, unification is the same on both sides, and the proof of\nProposition~\\ref{prop:contraction-averages}(2) applies to this reading\ntoo, with pair nodes unfolded to pairs. There, however, $\\sy f(t, t')$\nis the tuple $(\\sy f, (t, (t', \\nil)))$, made of three pair nodes, and\ncommutativity exchanges children of two different nodes instead of\npermuting the children of one: it is not a permutation theory over that\nsignature. So Proposition~\\ref{prop:contraction-commutative},\nRemark~\\ref{rem:contraction-lists} and their comparison with witnessed\ncontraction are statements about ranked lists.",
    "checks": []
   },
   {
@@ -3918,8 +4073,8 @@
    "title": "Derivations",
    "label": "rem:classical-derivation",
    "file": "sections/s7-classical.tex",
-   "line": 1154,
-   "end_line": 1194,
+   "line": 1168,
+   "end_line": 1208,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -3945,8 +4100,8 @@
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 1229,
-   "end_line": 1237,
+   "line": 1243,
+   "end_line": 1251,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -3979,8 +4134,8 @@
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 1247,
-   "end_line": 1265,
+   "line": 1261,
+   "end_line": 1279,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -4012,8 +4167,8 @@
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 1348,
-   "end_line": 1366,
+   "line": 1362,
+   "end_line": 1380,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -4039,8 +4194,8 @@
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 1381,
-   "end_line": 1396,
+   "line": 1395,
+   "end_line": 1410,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -4078,8 +4233,8 @@
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 1445,
-   "end_line": 1456,
+   "line": 1459,
+   "end_line": 1470,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -4111,8 +4266,8 @@
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 1466,
-   "end_line": 1481,
+   "line": 1480,
+   "end_line": 1495,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -4152,8 +4307,8 @@
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 1527,
-   "end_line": 1539,
+   "line": 1541,
+   "end_line": 1553,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -4162,8 +4317,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1542,
-     "end_line": 1550
+     "line": 1556,
+     "end_line": 1564
     }
    ],
    "cites": [
@@ -4180,10 +4335,106 @@
    "checks": []
   },
   {
-   "id": "ALG-119",
+   "id": "ALG-128",
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.1",
+   "title": "Meets",
+   "label": "lem:contraction-meets",
+   "file": "sections/app-proofs-contraction.tex",
+   "line": 181,
+   "end_line": 186,
+   "section": "A.1",
+   "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 189,
+     "end_line": 203
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "prop:contraction-witnessed"
+   ],
+   "fingerprint": "701ab49755c9f163",
+   "proof_fingerprint": "64ddc4c99a4cb9a4",
+   "statement": "Let $Y$ be an oriented congruence of $C$ that solves a matching $N$. The\noriented congruences $Z \\le Y$ that solve $N$ have a least element, which\nis minimal for $N$ and is the only oriented congruence below $Y$ minimal\nfor $N$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-129",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.2",
+   "title": "Discreteness",
+   "label": "lem:contraction-discrete",
+   "file": "sections/app-proofs-contraction.tex",
+   "line": 205,
+   "end_line": 210,
+   "section": "A.1",
+   "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 213,
+     "end_line": 219
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "prop:contraction-witnessed"
+   ],
+   "fingerprint": "8039f3db031662e5",
+   "proof_fingerprint": "b78e6906afc945b3",
+   "statement": "Let $Y$ be an oriented congruence of $C$ minimal for a matching $N$, and\nlet $M$ be a set of nodes that holds the roots of the pairs of $N$ and the\nchildren of its $f$-nodes. Then every node outside $M$ is alone in its\nclass.",
+   "checks": []
+  },
+  {
+   "id": "ALG-130",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.3",
+   "title": "Above a quotient",
+   "label": "lem:contraction-quotient",
+   "file": "sections/app-proofs-contraction.tex",
+   "line": 221,
+   "end_line": 237,
+   "section": "A.1",
+   "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 240,
+     "end_line": 300
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "prop:contraction-witnessed"
+   ],
+   "fingerprint": "0e58b74144593dba",
+   "proof_fingerprint": "079561d796539180",
+   "statement": "Let $Y_1$ be an oriented congruence of $C$. Fix an $f$-node $n_A$ in each\n$f$-class $A$ of $Y_1$, so that the children of $A$ in $C_{Y_1}$ are the\nclasses $A_i := [(n_A)_i]$, and let $\\rho_n := \\omega_{n n_A}$, a witness\nof $Y_1$, for each $f$-node $n$ of $A$. For an oriented congruence\n$Y \\ge Y_1$, let $\\bar Y$ relate two classes of $Y_1$ when their nodes are\nrelated by $Y$, with the witness $\\omega^Y_{n_A n_B}$ for two $f$-classes\n$A$ and $B$. For an oriented congruence $Z$ of $C_{Y_1}$, let $\\check Z$\nrelate two nodes $n$ and $n'$ of $C$ when $[n] \\equiv_Z [n']$, with the\nwitness $\\rho_{n'}^{-1} \\, \\omega^Z_{[n][n']} \\, \\rho_n$ for two\n$f$-nodes. Then $Y \\mapsto \\bar Y$ and $Z \\mapsto \\check Z$ are inverse\nbijections between the oriented congruences $Y \\ge Y_1$ of $C$ and the\noriented congruences of $C_{Y_1}$, and both keep the order. Moreover, $Y$\nsolves a matching $N$ exactly when $\\bar Y$ does, and taking unions of\nclasses is an isomorphism from $(C_{Y_1})_{\\bar Y}$ to $C_Y$ that carries\nthe $f$-classes of $\\bar Y$ to those of $Y$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-119",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.4",
    "title": "The cycle-index ring",
    "label": "lem:zring",
    "file": "sections/app-proofs-coefficients.tex",
@@ -4221,7 +4472,7 @@
    "id": "ALG-120",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.2",
+   "number": "A.5",
    "title": null,
    "label": "lem:goi-graded",
    "file": "sections/app-proofs-classical.tex",
@@ -4256,7 +4507,7 @@
    "id": "ALG-121",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.3",
+   "number": "A.6",
    "title": null,
    "label": "lem:goi-inherited",
    "file": "sections/app-proofs-classical.tex",
@@ -4288,12 +4539,12 @@
  "claims_in_prose": [
   {
    "file": "sections/s3-contraction.tex",
-   "line": 794,
-   "end_line": 793,
+   "line": 1113,
+   "end_line": 1112,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",
-   "status": "computed, brute force against the operator on small configurations; not among the checks of the checks appendix",
+   "status": "computed, brute force against the operator on small configurations; not among the checks of the checks appendix; the failures of (C4) in (1) and of (C3) in (2) by hand, in the text",
    "lean": [],
    "fingerprint": "e3b0c44298fc1c14",
    "statement": ""
@@ -4330,8 +4581,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 1503,
-   "end_line": 1521,
+   "line": 1517,
+   "end_line": 1535,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",

@@ -89,7 +89,10 @@ That a principal unifier of a union of two sets of equations can be found
 in stages, first for one set and then for the image of the other, is
 elementary (\compI, Fact ``Staged unification''); it is what gives the
 axiom (C4), and unification modulo commutativity, where an equation can
-need several most general unifiers \cite{BaaderSnyder2001}, loses it
+need several most general unifiers \cite{BaaderSnyder2001}, loses it on
+lists of terms with fixed arities, while on term graphs that record which
+occurrences are identified, and by which permutation, it keeps it at the
+cost of unitarity
 (Section~\ref{contraction:separating}). Stochastic logic
 programs put probabilities on refutations \cite{Cussens2001}, and
 Mjolsness gives rule-based systems an operator semantics with
@@ -225,7 +228,11 @@ interaction. What is new is narrower.
   (C1), is what staging needs: staging needs neither locality nor
   unitarity
   (Theorem~\ref{thm:multiplicities}). Unification
-  modulo commutativity keeps (C1)--(C3) and loses (C4), and relational
+  modulo commutativity keeps (C1)--(C3) and loses (C4) on ranked lists,
+  and on term graphs with witnessed identifications it keeps (C4) and
+  loses only (U), as soon as the identifications of a symbol with a
+  nontrivial group have a nonzero weight
+  (Proposition~\ref{prop:contraction-witnessed}); relational
   contraction, the join and projection of conjunctive queries over a
   semiring, satisfies the axioms with no terms
   (Section~\ref{contraction:separating} and
@@ -332,6 +339,24 @@ Several questions remain open.
   condition is enough, such as a bound near $0$ that does not decay, or
   measurability, is open: the proof uses the power to bound the defect
   $m(a + b) - m(a) - m(b)$.
+\item \emph{Theories beyond permutations.} Witnessed contraction is staged
+  modulo every permutation theory
+  (Proposition~\ref{prop:contraction-witnessed}), and staged unification
+  holds verbatim modulo every unitary theory
+  (Section~\ref{contraction:instances}). Other theories are open. For an
+  associative symbol written $\cdot$, the pair of
+  $[\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot x), \sy r^+(x)]$ has the
+  equation $x \cdot \sy c \eqd \sy c \cdot x$, whose unifiers are
+  $x \mapsto \sy c^n$ for $n \ge 1$, since the words that commute with
+  $\sy c$ are its powers; no two are instances of each other, so no finite
+  combination of residuals sums over a complete set of unifiers. Under
+  associativity and commutativity, with or without a unit, unifiers split
+  variables into sums: $x + y \eqd u + v$ has the unifier
+  $\{x \mapsto x_1 + x_2, y \mapsto x_3 + x_4, u \mapsto x_1 + x_3,
+  v \mapsto x_2 + x_4\}$, which is an instance of no unifier that maps
+  $x$, $y$, $u$ and $v$ to variables, so every complete set of unifiers
+  has one that maps a variable to a sum. Whether these theories have a
+  staged contraction, and on which configurations, is open.
 \item \emph{Literature.} The dictionary with perturbative quantum field
   theory (Table~\ref{classical:tab-physics}) is a theorem in its first
   rows and a reading in the others. We have not compared the algebra with

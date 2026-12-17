@@ -137,8 +137,8 @@ Section~\ref{sec:deciding} uses the truncation of
 Lemma~\ref{lem:truncation} and the pruning of Lemma~\ref{lem:pruning},
 which are partly in Lean. The computed checks of Appendix~\ref{app:checks}
 run the constructions of Sections~\ref{sec:flows},
-\ref{sec:composition}, \ref{sec:automaton}, \ref{sec:deciding}
-and~\ref{sec:fragments} on finitely many cases. They
+\ref{sec:composition}, \ref{sec:focus}, \ref{sec:automaton},
+\ref{sec:deciding} and~\ref{sec:fragments} on finitely many cases. They
 support the proofs and replace none of them. One statement rests on
 computation alone, a random search on the size of residuals at rank~$2$,
 and Section~\ref{rel:open} prints it as an observation.
@@ -454,13 +454,21 @@ what an observation of \compIII\ sees.
 
 \paragraph{What a focus sees.}
 \begin{itemize}
-\item \emph{The rectangle order.} At $\Ffin$ and $\FGoI$ the order of
-  Theorem~\ref{thm:order} reads the flow order $\sqsubseteq$ of
+\item \emph{Which order is the flow order?} At $\Ffin$ and $\FGoI$ the
+  order of Theorem~\ref{thm:order} reads the flow order $\sqsubseteq$ of
   Section~\ref{sec:focus}. That section places $\sqsubseteq$ in a chain of
   implications, from transport dominance down to pointwise ground weights,
-  and its witnesses show every implication of the chain strict except the
-  one from $\sqsubseteq$ to the rectangle order. Are these two orders
-  equal?
+  and its witnesses show every implication of the chain strict; in
+  particular, the weights on rectangles do not decide $\sqsubseteq$
+  (Proposition~\ref{focus:tape}). If $v$ dominates $u$ with a constant,
+  then $u \sqsubseteq v$, and Theorem~\ref{focus:anchors} gives such a
+  constant on a class of pairs. Does the converse hold: if $u \sqsubseteq
+  v$, does $v$ dominate $u$ with some constant $K$? A positive answer
+  would characterise $\sqsubseteq$. The question is open also for the
+  stronger domination that the proofs of Section~\ref{sec:focus} give, in
+  which the count of Appendix~\ref{app:proofs-focus} is bounded skeleton
+  by skeleton: $\#_u(S) \le K\, \#_v(S)$ for every skeleton $S$ of every
+  test $x$ without plain terms with $\Phi_x(v) < \infty$.
 \item \emph{Deciding the flow order.} Is $\sqsubseteq$ decidable? At
   $\Fset$, $\Fone$ and $\Fe$ the order of Theorem~\ref{thm:order} is read
   from the ground relations, the normal forms and the weights at
@@ -491,22 +499,37 @@ narrows.
   matching that is not solvable, so a search for a failure of (H), run
   while $\Hd{0}, \Hd{1}, \dots$ are tested, decides (H) on every programme
   exactly when the implication holds. Under (H), a bound $d$ exists exactly
-  when the programme stabilises after some number of decomposition rounds.
-  No computable function bounds that number, but the programmes that show
-  this violate (H), so a proof of the implication must use the
-  solvability of cyclic matchings (Section~\ref{sec:fragments}).
+  when the programme stabilises after some number of decomposition rounds,
+  and exactly when the least heights of its connected matchings of cycle
+  rank $1$ are bounded (Proposition~\ref{frag:prop-cycle-rank}). No
+  computable function bounds the number of rounds, but the programmes that
+  show this violate (H), so a proof of the implication must use the
+  solvability of cyclic matchings (Section~\ref{sec:fragments}); and under
+  (H) no context repeated between fixed ends makes the heights grow
+  (Proposition~\ref{frag:prop-repeat}). When each index has at most two
+  positions on $R$, the question is whether, under (H), the least heights
+  of the matchings whose graphs are cycles are bounded, and only the
+  matchings of the closed walks of steps that are not several copies of a
+  shorter one count; a yes would decide (H) for all these programmes. Row 10 of
+  Table~\ref{frag:tab-fragments} answers it when different cycles of steps
+  share no step. The smallest such programmes outside row 10 have two
+  clauses, each with two literals on $R$, all four on one symbol.
 \item \emph{Bindings beyond pure terms.} One fragment of
   Theorem~\ref{thm:fragments} asks that the unifiers of partners bind each
   variable to a ground term or to a pure term, whose leaves are all one
   variable. Its next cases let a unifier bind a variable to a term with one
   variable and symbols among its leaves, or with several variables. Is
   there then still a computable $d$ such that (H) holds exactly when $\Hd{d}$
-  does?
+  does? Row 10 gives such a $d$ whatever the unifiers, when each index has
+  at most two positions on $R$ and different cycles of steps share no step;
+  outside row 10 the question is open.
 \item \emph{Arguments with different sets of variables.} Another fragment
   asks that the arguments on $R$ of each clause have the same set of
   variables, and leaves their shapes, multiplicities and constants free.
   Its next case lets the arguments of a clause have different sets of
-  variables. Is there then still such a computable $d$?
+  variables. Is there then still such a computable $d$? Row 10 gives one
+  whatever the variables, under its own conditions; outside row 10 the
+  question is open.
 \end{itemize}
 
 \paragraph{The resources of a type.} The question of \compIII\ on finite
@@ -535,16 +558,21 @@ and no at the other four foci. These problems remain.
   the lifts at $\Fset$, and one of the tests that define the first type
   at $\Fone$ and $\Fe$. Does the theorem hold for presentations by finite
   programmes?
-\item \emph{The bound $mn + 2m + 2n$.} Is the bound of
-  Theorem~\ref{thm:finite-presentations}(1) optimal?
-\item \emph{One-sided presentations at $\Fset$.} Interpret the atoms by
-  finitely based \tgt\ types that need not be finitely generated. At
-  $\Fset$ a formula in which no atom occurs dualised then stands for a
-  finitely based type, as the tensor and the par keep finite test bases
-  (Sections~\ref{types:sec-tensors} and~\ref{types:sec-presentations}),
-  while a dual atom alone need not (Section~\ref{types:sec-presentations}).
-  Which formulas with dual atoms stand for finitely based types under such
-  interpretations?
+\item \emph{One-sided presentations with units at $\Fset$.} Interpret the
+  atoms by finitely based \tgt\ types that need not be finitely
+  generated. For the formulas of \compIII, which have no units,
+  Proposition~\ref{types:prop-dual-atoms} answers which formulas stand
+  for finitely based types under every such interpretation: those in
+  which no atom occurs dualised. Add the units $\unitp$ and $\unitm$ as
+  leaves. They are finitely based, so a formula with units in which no
+  atom occurs dualised still stands for a finitely based type. Which
+  formulas with units in which an atom occurs dualised do? The proof of
+  the proposition uses, at each tensor between a dualised atom and the
+  root, a scalar-free point of the other factor, and at each par a
+  scalar-free test. The points of $\unitp$ include $\zs$, but its tests
+  are the scalars $\lambda \emptyconf$ with $\lambda > 0$, none of them
+  scalar-free; for $\unitm$ it is the other way round. The smallest open
+  cases are $\alpha^* \tm \unitp$ and $\alpha^* \tp \unitm$.
 \item \emph{Literals on both atoms.} At $\Fone$ and $\Fe$ the second type
   in Theorem~\ref{thm:finite-presentations}(2) has only points without
   literals. Is there a tensor of two finitely presented \tgt\ types whose

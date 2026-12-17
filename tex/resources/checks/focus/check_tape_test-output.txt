@@ -1,0 +1,32 @@
+Words of the tape test, every word of each length:
+  n = 1: 4 words each; W_n(u) = 0, W_n(v) = 0
+  n = 2: 16 words each; W_n(u) = 4, W_n(v) = 2
+  n = 3: 64 words each; W_n(u) = 0, W_n(v) = 0
+  n = 4: 256 words each; W_n(u) = 20, W_n(v) = 6
+  n = 5: 1024 words each; W_n(u) = 0, W_n(v) = 0
+  n = 6: 4096 words each; W_n(u) = 100, W_n(v) = 20
+  n = 7: 16384 words each; W_n(u) = 0, W_n(v) = 0
+  n = 8: 65536 words each; W_n(u) = 500, W_n(v) = 70
+Words of the probe [a+(y), b-(y)]:
+  n = 1: u 2, v 1
+  n = 2: u 2, v 1
+  n = 3: u 2, v 1
+  n = 4: u 2, v 1
+  n = 5: u 2, v 1
+  n = 6: u 2, v 1
+Reflection and the lower bound:
+  closed walks of length n <= 12 reaching h: C(n, n/2 + h), all agree
+  t = 1: W_6(u) = 100 >= 2^t C(6t, 2t) = 30 >= (729/8)^t/(6t + 1) = 729/56
+  t = 2: W_12(u) = 12260 >= 2^t C(6t, 2t) = 1980 >= (729/8)^t/(6t + 1) = 531441/832
+  t = 3: W_18(u) = 1425124 >= 2^t C(6t, 2t) = 148512 >= (729/8)^t/(6t + 1) = 387420489/9728
+Condition (4) on rectangles (t, t'):
+  10 explicit rectangles: all agree
+  40000 random rectangles, seed 2026, depth at most 4; (weight of u, weight of v): count
+    (0, 0): 21957
+    (0, 1): 5538
+    (0, 2): 8927
+    (1, 1): 88
+    (1, 2): 705
+    (2, 2): 2785
+  no rectangle with a larger weight in u
+All comparisons agree.
