@@ -96,17 +96,17 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-145](#log-145) | Theorem 5.30 | `The wire at $\Frec$` | by hand |  | [sections/s5-proofs.tex:1748](../sections/s5-proofs.tex#L1748) |
 | [LOG-146](#log-146) | Proposition 5.31 | The wire among genuine series | by hand |  | [sections/s5-proofs.tex:1773](../sections/s5-proofs.tex#L1773) |
 | [LOG-147](#log-147) | Corollary 5.32 | `Proofs at $\Frec$` | by hand |  | [sections/s5-proofs.tex:1807](../sections/s5-proofs.tex#L1807) |
-| [LOG-152](#log-152) | Lemma 5.33 | Records count instances | by hand |  | [sections/s5-proofs.tex:1890](../sections/s5-proofs.tex#L1890) |
-| [LOG-148](#log-148) | Proposition 5.34 | `A lossy atom at $\Frec$` | by hand |  | [sections/s5-proofs.tex:1928](../sections/s5-proofs.tex#L1928) |
-| [LOG-153](#log-153) | Lemma 5.35 | Recorded block tests | by hand |  | [sections/s5-proofs.tex:1991](../sections/s5-proofs.tex#L1991) |
-| [LOG-154](#log-154) | Theorem 5.36 | `\Tgt\ types at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2014](../sections/s5-proofs.tex#L2014) |
-| [LOG-155](#log-155) | Corollary 5.37 | Six interpretations | by hand |  | [sections/s5-proofs.tex:2044](../sections/s5-proofs.tex#L2044) |
-| [LOG-149](#log-149) | Corollary 5.38 | `Two formulas at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2063](../sections/s5-proofs.tex#L2063) |
-| [LOG-150](#log-150) | Remark 5.39 | Why the counting atom | by hand |  | [sections/s5-proofs.tex:2074](../sections/s5-proofs.tex#L2074) |
-| [LOG-156](#log-156) | Proposition 5.40 | `The constants at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2098](../sections/s5-proofs.tex#L2098) |
-| [LOG-157](#log-157) | Corollary 5.41 | `Unit laws at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2120](../sections/s5-proofs.tex#L2120) |
-| [LOG-151](#log-151) | Corollary 5.42 | `Units, mix and exponentials at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2130](../sections/s5-proofs.tex#L2130) |
-| [LOG-158](#log-158) | Remark 5.43 | Other record foci | by hand |  | [sections/s5-proofs.tex:2168](../sections/s5-proofs.tex#L2168) |
+| [LOG-152](#log-152) | Lemma 5.33 | Records count instances | by hand |  | [sections/s5-proofs.tex:1891](../sections/s5-proofs.tex#L1891) |
+| [LOG-148](#log-148) | Proposition 5.34 | `A lossy atom at $\Frec$` | by hand |  | [sections/s5-proofs.tex:1929](../sections/s5-proofs.tex#L1929) |
+| [LOG-153](#log-153) | Lemma 5.35 | Recorded block tests | by hand |  | [sections/s5-proofs.tex:1992](../sections/s5-proofs.tex#L1992) |
+| [LOG-154](#log-154) | Theorem 5.36 | `\Tgt\ types at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2015](../sections/s5-proofs.tex#L2015) |
+| [LOG-155](#log-155) | Corollary 5.37 | Six interpretations | by hand |  | [sections/s5-proofs.tex:2045](../sections/s5-proofs.tex#L2045) |
+| [LOG-149](#log-149) | Corollary 5.38 | `Two formulas at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2064](../sections/s5-proofs.tex#L2064) |
+| [LOG-150](#log-150) | Remark 5.39 | Why the counting atom | by hand |  | [sections/s5-proofs.tex:2075](../sections/s5-proofs.tex#L2075) |
+| [LOG-156](#log-156) | Proposition 5.40 | `The constants at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2099](../sections/s5-proofs.tex#L2099) |
+| [LOG-157](#log-157) | Corollary 5.41 | `Unit laws at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2121](../sections/s5-proofs.tex#L2121) |
+| [LOG-151](#log-151) | Corollary 5.42 | `Units, mix and exponentials at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2131](../sections/s5-proofs.tex#L2131) |
+| [LOG-158](#log-158) | Remark 5.43 | Other record foci | by hand |  | [sections/s5-proofs.tex:2169](../sections/s5-proofs.tex#L2169) |
 | [LOG-075](#log-075) | Example 6.1 | One clause |  |  | [sections/s6-decide.tex:20](../sections/s6-decide.tex#L20) |
 | [LOG-076](#log-076) | Example 6.2 | A counter |  |  | [sections/s6-decide.tex:121](../sections/s6-decide.tex#L121) |
 | [LOG-077](#log-077) | Lemma 6.3 | Balance | by hand |  | [sections/s6-decide.tex:215](../sections/s6-decide.tex#L215) |
@@ -2471,20 +2471,21 @@ the predicate $\eqto{w}$ is closed.
 
 <a id="log-147"></a>
 
-- Label `proofs:cor:rec`; [sections/s5-proofs.tex:1807–1818](../sections/s5-proofs.tex#L1807); Section 5.6 (The focus $\Frec$).
-- Proofs: [sections/s5-proofs.tex:1821–1828](../sections/s5-proofs.tex#L1821).
+- Label `proofs:cor:rec`; [sections/s5-proofs.tex:1807–1819](../sections/s5-proofs.tex#L1807); Section 5.6 (The focus $\Frec$).
+- Proofs: [sections/s5-proofs.tex:1822–1829](../sections/s5-proofs.tex#L1822).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.15](#log-060), [Theorem 5.7](#log-052), [Theorem 5.21](#log-066), [Theorem 5.30](#log-145).
-- Fingerprint `f1f53e8ce2fddf26`, proofs `31f99aa36d8943d1`.
+- Fingerprint `48cddd4abf917caa`, proofs `31f99aa36d8943d1`.
 
 ```latex
 At $\Frec$:
 \begin{enumerate}
 \item with \compat\ types and with \intv\ types, the uniform points of every
-  formula are exactly the series of its proof nets; the finitely many
-  interpretations of Corollary~\ref{rem:slack-closed} are by \intv\ types,
-  and in them a series is a point of the formula exactly when it is the
-  series of a proof net;
+  formula are exactly the series of its proof nets; for a formula with $k$
+  different atoms, the $8 + \lceil \log_2 k \rceil$ interpretations of
+  Corollary~\ref{rem:slack-closed} are by \intv\ types, and in them a
+  series is a point of the formula exactly when it is the series of a
+  proof net;
 \item the series of a proof net is genuine and record-free, and it is its
   own recorded series.
 \end{enumerate}
@@ -2494,7 +2495,7 @@ At $\Frec$:
 
 <a id="log-152"></a>
 
-- Label `proofs:lem:rec-count`; [sections/s5-proofs.tex:1890–1917](../sections/s5-proofs.tex#L1890); Section 5.6 (The focus $\Frec$).
+- Label `proofs:lem:rec-count`; [sections/s5-proofs.tex:1891–1918](../sections/s5-proofs.tex#L1891); Section 5.6 (The focus $\Frec$).
 - Proofs: [sections/app-proofs-proofs.tex:1434–1487](../sections/app-proofs-proofs.tex#L1434).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 5.35](#log-153), [Theorem 5.36](#log-154), [Remark 5.39](#log-150), [Remark 5.43](#log-158).
@@ -2533,7 +2534,7 @@ interactions of $\rho + \sum_j \tau_j$ on $R$.
 
 <a id="log-148"></a>
 
-- Label `proofs:prop:rec-atom`; [sections/s5-proofs.tex:1928–1944](../sections/s5-proofs.tex#L1928); Section 5.6 (The focus $\Frec$).
+- Label `proofs:prop:rec-atom`; [sections/s5-proofs.tex:1929–1945](../sections/s5-proofs.tex#L1929); Section 5.6 (The focus $\Frec$).
 - Proofs: [sections/app-proofs-proofs.tex:1357–1432](../sections/app-proofs-proofs.tex#L1357).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.9](#log-054), [Lemma 2.13](#log-013), [Lemma 5.12](#log-057), [Theorem 3.8](#log-144), [Theorem 4.3](#log-030), [Proposition 3.11](#log-019), [Lemma 5.10](#log-055), [Theorem 5.30](#log-145), [Theorem 4.11](#log-038).
@@ -2562,7 +2563,7 @@ At $\Frec$:
 
 <a id="log-153"></a>
 
-- Label `proofs:lem:rec-blocks`; [sections/s5-proofs.tex:1991–2000](../sections/s5-proofs.tex#L1991); Section 5.6 (The focus $\Frec$).
+- Label `proofs:lem:rec-blocks`; [sections/s5-proofs.tex:1992–2001](../sections/s5-proofs.tex#L1992); Section 5.6 (The focus $\Frec$).
 - Proofs: [sections/app-proofs-proofs.tex:1489–1578](../sections/app-proofs-proofs.tex#L1489).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.11](#log-019), [Lemma 5.33](#log-152), [Lemma 5.12](#log-057), [Lemma 2.6](#log-006), [Lemma 5.20](#log-065), [Definition 4.9](#log-036), [Lemma 3.10](#log-018).
@@ -2585,7 +2586,7 @@ types of the leaves of a block $b$.
 
 <a id="log-154"></a>
 
-- Label `proofs:thm:rec-tight`; [sections/s5-proofs.tex:2014–2017](../sections/s5-proofs.tex#L2014); Section 5.6 (The focus $\Frec$).
+- Label `proofs:thm:rec-tight`; [sections/s5-proofs.tex:2015–2018](../sections/s5-proofs.tex#L2015); Section 5.6 (The focus $\Frec$).
 - Proofs: [sections/app-proofs-proofs.tex:1580–1735](../sections/app-proofs-proofs.tex#L1580).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.3](#log-048), [Theorem 5.7](#log-052), [Lemma 5.35](#log-153), [Lemma 5.33](#log-152), [Lemma 2.3](#log-003), [Lemma 5.12](#log-057), [Lemma 3.10](#log-018), [Theorem 4.3](#log-030), [Theorem 4.11](#log-038).
@@ -2602,8 +2603,8 @@ of every sequent, are exactly the series of its proof nets.
 
 <a id="log-155"></a>
 
-- Label `proofs:cor:rec-count`; [sections/s5-proofs.tex:2044–2051](../sections/s5-proofs.tex#L2044); Section 5.6 (The focus $\Frec$).
-- Proofs: [sections/s5-proofs.tex:2054–2061](../sections/s5-proofs.tex#L2054).
+- Label `proofs:cor:rec-count`; [sections/s5-proofs.tex:2045–2052](../sections/s5-proofs.tex#L2045); Section 5.6 (The focus $\Frec$).
+- Proofs: [sections/s5-proofs.tex:2055–2062](../sections/s5-proofs.tex#L2055).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.3](#log-048), [Theorem 5.36](#log-154).
 - Cites sections: `proofs:app-rec`.
@@ -2623,8 +2624,8 @@ first five suffice.
 
 <a id="log-149"></a>
 
-- Label `proofs:thm:rec-d`; [sections/s5-proofs.tex:2063–2066](../sections/s5-proofs.tex#L2063); Section 5.6 (The focus $\Frec$).
-- Proofs: [sections/s5-proofs.tex:2069–2072](../sections/s5-proofs.tex#L2069).
+- Label `proofs:thm:rec-d`; [sections/s5-proofs.tex:2064–2067](../sections/s5-proofs.tex#L2064); Section 5.6 (The focus $\Frec$).
+- Proofs: [sections/s5-proofs.tex:2070–2073](../sections/s5-proofs.tex#L2070).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.36](#log-154).
 - Fingerprint `9835cd8d71fa2993`, proofs `b1123b15a6c77ed7`.
@@ -2638,7 +2639,7 @@ are exactly $w$, and those of $D^* \tm D$ are exactly $\pi$.
 
 <a id="log-150"></a>
 
-- Label `proofs:rem:gauge`; [sections/s5-proofs.tex:2074–2091](../sections/s5-proofs.tex#L2074); Section 5.6 (The focus $\Frec$).
+- Label `proofs:rem:gauge`; [sections/s5-proofs.tex:2075–2092](../sections/s5-proofs.tex#L2075); Section 5.6 (The focus $\Frec$).
 - Proofs: [sections/app-proofs-proofs.tex:1737–1757](../sections/app-proofs-proofs.tex#L1737).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.34](#log-148), [Theorem 5.36](#log-154), [Lemma 5.33](#log-152), [Lemma 5.12](#log-057), [Proposition 3.11](#log-019), [Lemma 3.10](#log-018), [Theorem 4.3](#log-030), [Theorem 4.11](#log-038).
@@ -2667,7 +2668,7 @@ $\alpha^*$ of $D^*$, the outcome has the weight $\lambda^2 \lambda^{-1} =
 
 <a id="log-156"></a>
 
-- Label `proofs:prop:rec-constants`; [sections/s5-proofs.tex:2098–2117](../sections/s5-proofs.tex#L2098); Section 5.6 (The focus $\Frec$).
+- Label `proofs:prop:rec-constants`; [sections/s5-proofs.tex:2099–2118](../sections/s5-proofs.tex#L2099); Section 5.6 (The focus $\Frec$).
 - Proofs: [sections/app-proofs-proofs.tex:1759–1794](../sections/app-proofs-proofs.tex#L1759).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#log-025), [Proposition 4.16](#log-043), [Proposition 3.15](#log-023), [Lemma 5.35](#log-153).
@@ -2699,7 +2700,7 @@ At $\Frec$, with \intv\ and with \tgt\ types:
 
 <a id="log-157"></a>
 
-- Label `proofs:cor:rec-unit-laws`; [sections/s5-proofs.tex:2120–2127](../sections/s5-proofs.tex#L2120); Section 5.6 (The focus $\Frec$).
+- Label `proofs:cor:rec-unit-laws`; [sections/s5-proofs.tex:2121–2128](../sections/s5-proofs.tex#L2121); Section 5.6 (The focus $\Frec$).
 - Proofs: [sections/app-proofs-proofs.tex:1796–1811](../sections/app-proofs-proofs.tex#L1796).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.40](#log-156), [Theorem 5.36](#log-154), [Theorem 7.24](#log-110).
@@ -2718,8 +2719,8 @@ units.
 
 <a id="log-151"></a>
 
-- Label `proofs:cor:rec-units`; [sections/s5-proofs.tex:2130–2145](../sections/s5-proofs.tex#L2130); Section 5.6 (The focus $\Frec$).
-- Proofs: [sections/s5-proofs.tex:2148–2163](../sections/s5-proofs.tex#L2148).
+- Label `proofs:cor:rec-units`; [sections/s5-proofs.tex:2131–2146](../sections/s5-proofs.tex#L2131); Section 5.6 (The focus $\Frec$).
+- Proofs: [sections/s5-proofs.tex:2149–2164](../sections/s5-proofs.tex#L2149).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.24](#log-110), [Proposition 3.15](#log-023), [Proposition 5.40](#log-156), [Proposition 4.17](#log-044), [Theorem 7.25](#log-111).
 - Fingerprint `5830ccda8a69a4d8`, proofs `fd3de3600cfb61b5`.
@@ -2745,7 +2746,7 @@ At $\Frec$:
 
 <a id="log-158"></a>
 
-- Label `proofs:rem:record-foci`; [sections/s5-proofs.tex:2168–2181](../sections/s5-proofs.tex#L2168); Section 5.6 (The focus $\Frec$).
+- Label `proofs:rem:record-foci`; [sections/s5-proofs.tex:2169–2182](../sections/s5-proofs.tex#L2169); Section 5.6 (The focus $\Frec$).
 - Proofs: [sections/app-proofs-proofs.tex:1813–1824](../sections/app-proofs-proofs.tex#L1813).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.36](#log-154), [Corollary 5.37](#log-155), [Lemma 5.33](#log-152), [Lemma 5.35](#log-153).
