@@ -10,7 +10,9 @@ after Theorem 3.8 (RES-018) at main 1bc4e5e9: for `h ≥ 1` and `m ≥ 2h + 1`, 
 most `h` and with one symbol `c` besides their variables, whose residual has a left argument of
 exactly `M(m, h)` nodes (`residual_witness`); the reversed path reaches it in the right argument
 (`residual_witness_reversed`). With `residual_nodes_le`, `M(m, h)` is the largest size
-(`largest_residuals`).
+(`largest_residuals`). With the remark after the theorem, for all `m ≥ 1` and `h`, the largest
+size is `M(m, min(h, ⌊(m - 1)/2⌋))` (`largest_residuals_cap`): the witness at the height
+`min(h, ⌊(m - 1)/2⌋)` when it is at least `1`, and the flow `[c, c]` otherwise.
 
 The flows are the paper's: with `P_k(z)` (`atDepth`), which puts `z` at the depth `k`,
 `F_k` (`openFlow`), `C_{k,d}` (`hangFlow`, with `d = k + 1 + e`), `J_k` (`closeFlow`) and `Z`
@@ -636,6 +638,35 @@ theorem largest_residuals (c : Symbol) (hh : 1 ≤ h) (hm : 2 * h + 1 ≤ m) :
   obtain ⟨hs, hp, -, hex, hall⟩ := residual_witness c hh hm
   exact ⟨fun p hs hp μ hμ => residual_nodes_le p hs hp hμ,
     witnessPath c m h, hs, hp, hex, fun μ hμ => (hall μ hμ).2⟩
+
+/-- **Theorem "Largest residuals"** with the remark after it (being placed in Paper IV (Resources)
+Section 3.4 after Theorem 3.8 (RES-018) at main 1bc4e5e9), for all `m ≥ 1` and `h`: the largest
+number of nodes of an argument of a residual is `M(m, min(h, ⌊(m - 1)/2⌋))`; so it is
+`M(m, ⌊(m - 1)/2⌋)` for `3 ≤ m < 2h + 1`, and `1` for `m ≤ 2`. Below the height `1` the flow
+`[c, c]` alone reaches it. -/
+theorem largest_residuals_cap (c : Symbol) (hm : 1 ≤ m) :
+    (∀ p : Path Symbol, p.freshScopes → p.allRules (rankTwoFlow m h) →
+      ∀ μ, Principal p.equations μ →
+        nodes (p.first.subst μ) ≤ largestResidual m (min h ((m - 1) / 2)) ∧
+          nodes (p.last.subst μ) ≤ largestResidual m (min h ((m - 1) / 2))) ∧
+    ∃ p : Path Symbol, p.freshScopes ∧ p.allRules (rankTwoFlow m h) ∧
+      (∃ μ, Principal p.equations μ) ∧
+      ∀ μ, Principal p.equations μ →
+        nodes (p.first.subst μ) = largestResidual m (min h ((m - 1) / 2)) := by
+  refine ⟨fun p hs hp μ hμ => residual_nodes_le_cap p hs hp hμ, ?_⟩
+  by_cases hk : 1 ≤ min h ((m - 1) / 2)
+  · obtain ⟨hs, hp, -, hex, hall⟩ := residual_witness c (m := m) hk (by omega)
+    refine ⟨witnessPath c m (min h ((m - 1) / 2)), hs,
+      (witnessPath c m _).allRules_mono (fun a b hr => ?_) hp, hex, fun μ hμ => (hall μ hμ).2⟩
+    have h1 := hr.2.2.2.1
+    have h2 := hr.2.2.2.2
+    exact ⟨hr.1, hr.2.1, hr.2.2.1, by omega, by omega⟩
+  · rw [show min h ((m - 1) / 2) = 0 by omega]
+    refine ⟨.one (.symbol c) (.symbol c), trivial,
+      ⟨⟨trivial, trivial, fun _ => rfl, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩,
+      ⟨Term.var, principal_empty⟩, fun μ _ => ?_⟩
+    all_goals simp [largestResidual, holes, nodes, height, Path.first]
+    all_goals omega
 
 end Residuals
 end Contraction

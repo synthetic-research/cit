@@ -22,8 +22,11 @@ the residual and the room of its left argument `A` satisfy `|B| + room(A) ≤ 1 
 (`residual_last_room`), because each new flow adds to `B` what its regions add to `A`
 (`Profile.nodes_subst`) and no more than the room it uses (`overlay_room_le`). The left argument
 follows by reversing the path (`Width/PathReversal.lean`). The proof uses neither `h ≥ 1` nor
-`m ≥ 2h + 1`: the bound holds for all `m` and `h`, and is weaker than `M(m, ⌊(m - 1)/2⌋)` when
-`m < 2h + 1` (see the remark after the theorem in the paper).
+`m ≥ 2h + 1`: the bound holds for all `m` and `h`. The remark after the theorem sharpens it when
+`m < 2h + 1`: an argument of height `k` has at least `2k + 1` nodes
+(`two_mul_height_add_one_le`), so the arguments have height at most `⌊(m - 1)/2⌋`
+(`rankTwoFlow_cap`), and both arguments of the residual have at most
+`M(m, min(h, ⌊(m - 1)/2⌋))` nodes (`residual_nodes_le_cap`).
 
 With `M(m, h) ≤ (1 + m) h(h + 1)/2 + m` (`largestResidual_le_polynomial`), the size bound of
 Theorem 3.8 "Polynomial residuals" (RES-018) follows as printed, for balanced flows of rank at
@@ -167,6 +170,34 @@ theorem residual_nodes_le_polynomial (p : Path Symbol) (hs : p.freshScopes)
   obtain ⟨b1, b2⟩ := residual_nodes_le p hs hp hm
   have hB := largestResidual_le_polynomial h1 h
   exact ⟨b1.trans hB, b2.trans hB⟩
+
+/-- A term of height `k` has at least `2k + 1` nodes. -/
+theorem two_mul_height_add_one_le : ∀ t : Term Symbol, 2 * height t + 1 ≤ nodes t
+  | .var _ => by simp [height, nodes]
+  | .symbol _ => by simp [height, nodes]
+  | .pair a b => by
+    have ha := two_mul_height_add_one_le a
+    have hb := two_mul_height_add_one_le b
+    simp only [height, nodes]
+    omega
+
+/-- Arguments of at most `m` nodes have height at most `⌊(m - 1)/2⌋`. -/
+theorem rankTwoFlow_cap {a b : Term Symbol} (hr : rankTwoFlow m h a b) :
+    rankTwoFlow m (min h ((m - 1) / 2)) a b := by
+  have ha := two_mul_height_add_one_le a
+  have hb := two_mul_height_add_one_le b
+  obtain ⟨hc, hna, hnb, hha, hhb⟩ := hr
+  refine ⟨hc, hna, hnb, ?_, ?_⟩ <;> omega
+
+/-- The remark after Theorem "Largest residuals" (being placed in Paper IV (Resources) Section 3.4
+after Theorem 3.8 (RES-018) at main 1bc4e5e9), the upper bound: as an argument of height `k` has
+at least `2k + 1` nodes, both arguments of the residual have at most `M(m, min(h, ⌊(m - 1)/2⌋))`
+nodes, for all `m` and `h`. -/
+theorem residual_nodes_le_cap (p : Path Symbol) (hs : p.freshScopes)
+    (hp : p.allRules (rankTwoFlow m h)) {μ : ℕ → Term Symbol} (hm : Principal p.equations μ) :
+    nodes (p.first.subst μ) ≤ largestResidual m (min h ((m - 1) / 2)) ∧
+      nodes (p.last.subst μ) ≤ largestResidual m (min h ((m - 1) / 2)) :=
+  residual_nodes_le p hs (p.allRules_mono (fun _ _ hr => rankTwoFlow_cap hr) hp) hm
 
 end Residuals
 end Contraction
