@@ -3368,8 +3368,8 @@
    "title": "The order at $\\Fset$",
    "label": "types:order-fset",
    "file": "sections/s8-types.tex",
-   "line": 747,
-   "end_line": 766,
+   "line": 748,
+   "end_line": 767,
    "section": "8.5",
    "section_title": "The order at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3398,8 +3398,8 @@
    "title": null,
    "label": "types:lem-pairwise",
    "file": "sections/s8-types.tex",
-   "line": 803,
-   "end_line": 808,
+   "line": 804,
+   "end_line": 809,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3408,8 +3408,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 811,
-     "end_line": 822
+     "line": 812,
+     "end_line": 823
     }
    ],
    "cites": [
@@ -3431,8 +3431,8 @@
    "title": "Test bases at $\\Fset$",
    "label": "types:thm-bases-fset",
    "file": "sections/s8-types.tex",
-   "line": 824,
-   "end_line": 843,
+   "line": 825,
+   "end_line": 844,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3441,8 +3441,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 846,
-     "end_line": 864
+     "line": 847,
+     "end_line": 865
     }
    ],
    "cites": [
@@ -3467,8 +3467,8 @@
    "title": "Operations on principal predicates",
    "label": "types:prop-operations",
    "file": "sections/s8-types.tex",
-   "line": 888,
-   "end_line": 917,
+   "line": 889,
+   "end_line": 918,
    "section": "8.7",
    "section_title": "Operations on principal predicates",
    "status_class": "by hand",
@@ -3477,8 +3477,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 920,
-     "end_line": 944
+     "line": 921,
+     "end_line": 945
     }
    ],
    "cites": [
@@ -3503,8 +3503,8 @@
    "title": "Undecidable point equality",
    "label": "types:undecidable-equality",
    "file": "sections/s8-types.tex",
-   "line": 1058,
-   "end_line": 1079,
+   "line": 1059,
+   "end_line": 1080,
    "section": "8.9",
    "section_title": "Undecidable point equality",
    "status_class": "by hand",

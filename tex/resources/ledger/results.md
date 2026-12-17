@@ -108,11 +108,11 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-092](#res-092) | Lemma 8.7 | Balancing | by hand |  | [sections/s8-types.tex:471](../sections/s8-types.tex#L471) |
 | [RES-093](#res-093) | Lemma 8.8 |  | by hand |  | [sections/s8-types.tex:515](../sections/s8-types.tex#L515) |
 | [RES-119](#res-119) | Proposition 8.9 | Dual atoms | by hand |  | [sections/s8-types.tex:671](../sections/s8-types.tex#L671) |
-| [RES-094](#res-094) | Theorem 8.10 | `The order at $\Fset$` | by hand |  | [sections/s8-types.tex:747](../sections/s8-types.tex#L747) |
-| [RES-095](#res-095) | Lemma 8.11 |  | by hand |  | [sections/s8-types.tex:803](../sections/s8-types.tex#L803) |
-| [RES-096](#res-096) | Theorem 8.12 | `Test bases at $\Fset$` | by hand |  | [sections/s8-types.tex:824](../sections/s8-types.tex#L824) |
-| [RES-097](#res-097) | Proposition 8.13 | Operations on principal predicates | by hand |  | [sections/s8-types.tex:888](../sections/s8-types.tex#L888) |
-| [RES-098](#res-098) | Theorem 8.14 | Undecidable point equality | by hand |  | [sections/s8-types.tex:1058](../sections/s8-types.tex#L1058) |
+| [RES-094](#res-094) | Theorem 8.10 | `The order at $\Fset$` | by hand |  | [sections/s8-types.tex:748](../sections/s8-types.tex#L748) |
+| [RES-095](#res-095) | Lemma 8.11 |  | by hand |  | [sections/s8-types.tex:804](../sections/s8-types.tex#L804) |
+| [RES-096](#res-096) | Theorem 8.12 | `Test bases at $\Fset$` | by hand |  | [sections/s8-types.tex:825](../sections/s8-types.tex#L825) |
+| [RES-097](#res-097) | Proposition 8.13 | Operations on principal predicates | by hand |  | [sections/s8-types.tex:889](../sections/s8-types.tex#L889) |
+| [RES-098](#res-098) | Theorem 8.14 | Undecidable point equality | by hand |  | [sections/s8-types.tex:1059](../sections/s8-types.tex#L1059) |
 | [RES-099](#res-099) | Lemma A.1 |  | by hand |  | [sections/app-proofs-automaton.tex:258](../sections/app-proofs-automaton.tex#L258) |
 | [RES-100](#res-100) | Fact A.2 |  | by hand |  | [sections/app-proofs-deciding.tex:24](../sections/app-proofs-deciding.tex#L24) |
 | [RES-101](#res-101) | Fact A.3 |  | by hand |  | [sections/app-proofs-deciding.tex:41](../sections/app-proofs-deciding.tex#L41) |
@@ -2807,7 +2807,7 @@ exactly when no atom occurs dualised in it.
 
 <a id="res-094"></a>
 
-- Label `types:order-fset`; [sections/s8-types.tex:747–766](../sections/s8-types.tex#L747); Section 8.5 (The order at \texorpdfstring{$\Fset$}{F\_set}).
+- Label `types:order-fset`; [sections/s8-types.tex:748–767](../sections/s8-types.tex#L748); Section 8.5 (The order at \texorpdfstring{$\Fset$}{F\_set}).
 - Status: by hand, proof in the paper
 - Cites sections: `sec:focus`.
 - Cited by: [Lemma 8.11](#res-095), [Theorem 8.12](#res-096), [Proposition 8.13](#res-097).
@@ -2838,8 +2838,8 @@ C(u) &\subseteq C(v), \qquad D(u) \subseteq D(v), \qquad \text{and either
 
 <a id="res-095"></a>
 
-- Label `types:lem-pairwise`; [sections/s8-types.tex:803–808](../sections/s8-types.tex#L803); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
-- Proofs: [sections/s8-types.tex:811–822](../sections/s8-types.tex#L811).
+- Label `types:lem-pairwise`; [sections/s8-types.tex:804–809](../sections/s8-types.tex#L804); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
+- Proofs: [sections/s8-types.tex:812–823](../sections/s8-types.tex#L812).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.10](#res-094), [Lemma 8.8](#res-093).
 - Fingerprint `a0d28349501503ad`, proofs `a0731f69cebd7bc8`.
@@ -2855,8 +2855,8 @@ $\tn_{\Fset}(\cl\eqto{v}) \ge m$.
 
 <a id="res-096"></a>
 
-- Label `types:thm-bases-fset`; [sections/s8-types.tex:824–843](../sections/s8-types.tex#L824); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
-- Proofs: [sections/s8-types.tex:846–864](../sections/s8-types.tex#L846).
+- Label `types:thm-bases-fset`; [sections/s8-types.tex:825–844](../sections/s8-types.tex#L825); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
+- Proofs: [sections/s8-types.tex:847–865](../sections/s8-types.tex#L847).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.8](#res-093), [Lemma 8.7](#res-092), [Theorem 8.10](#res-094).
 - Cites sections: `sec:focus`.
@@ -2887,8 +2887,8 @@ Section~\ref{sec:focus}.
 
 <a id="res-097"></a>
 
-- Label `types:prop-operations`; [sections/s8-types.tex:888–917](../sections/s8-types.tex#L888); Section 8.7 (Operations on principal predicates).
-- Proofs: [sections/s8-types.tex:920–944](../sections/s8-types.tex#L920).
+- Label `types:prop-operations`; [sections/s8-types.tex:889–918](../sections/s8-types.tex#L889); Section 8.7 (Operations on principal predicates).
+- Proofs: [sections/s8-types.tex:921–945](../sections/s8-types.tex#L921).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.10](#res-094), [Lemma 8.8](#res-093).
 - Cites sections: `sec:focus`, `types:app-operations`.
@@ -2928,7 +2928,7 @@ Fix one of the five foci.
 
 <a id="res-098"></a>
 
-- Label `types:undecidable-equality`; [sections/s8-types.tex:1058–1079](../sections/s8-types.tex#L1058); Section 8.9 (Undecidable point equality).
+- Label `types:undecidable-equality`; [sections/s8-types.tex:1059–1080](../sections/s8-types.tex#L1059); Section 8.9 (Undecidable point equality).
 - Status: by hand, proof in the paper
 - Fingerprint `97d9d280f6dac78a`.
 
