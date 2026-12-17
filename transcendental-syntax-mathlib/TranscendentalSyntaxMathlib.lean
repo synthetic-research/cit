@@ -148,3 +148,6 @@ import TranscendentalSyntaxMathlib.Width.Matchings
 import TranscendentalSyntaxMathlib.Width.Rounds
 import TranscendentalSyntaxMathlib.Width.GradedRounds
 import TranscendentalSyntaxMathlib.Width.GradedMatchings
+import TranscendentalSyntaxMathlib.Width.MatchingComponents
+import TranscendentalSyntaxMathlib.Width.WordMatchings
+import TranscendentalSyntaxMathlib.Width.RouteFlows
