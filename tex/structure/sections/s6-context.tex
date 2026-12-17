@@ -1906,6 +1906,293 @@ Appendix~\ref{context:app-identifications}), and, by (3), exactly its
 average over the automorphisms that fix the literal positions when the
 framed images are semiregular.
 
+\paragraph{Contexts with groups.}
+In Theorem~\ref{thm:full-counts}, plain contexts see everything that
+contexts see on ground values, in (2), and for semiregular framed images,
+in (3). Without either, contexts whose objects carry groups can see more,
+and contexts with trivial groups cannot tell a character from its twists
+by units. Let $K$ be a labelled list whose positions split into blocks
+$B_1, \ldots, B_s$ that share no variable, such that
+$G := \Aut_{\Rc}(K)$ is abelian and is the product of subgroups $G_i$,
+where $G_i$ fixes every position outside $B_i$ and acts semiregularly on
+$B_i$; we write $h = (a_i)_i$ for the elements of $G$, with $a_i \in G_i$,
+and $\mathrm{ord}(a)$ for the order of $a$. A \emph{unit family}
+$\kappa = (k_e)_{e \ge 1}$ gives each $e$ an integer $k_e$ prime to $e$,
+and the \emph{twist} of $h$ at a length $l \ge 1$ is
+\begin{leftdisplay}
+  \tau^\kappa_l(h) := \bigl(a_i^{k_{l \cdot \mathrm{ord}(a_i)}}\bigr)_i.
+\end{leftdisplay}
+
+\begin{proposition}[Unit twists]\label{context:prop-twists}
+Let $Z_1$ and $Z_2$ be programmes with the same obligations, finite in each
+degree, whose objects lie over $K$ and have degree $1$, and let $\kappa$ be
+a unit family with
+\begin{leftdisplay}
+  \chi_{Z_2}(1, K; \tau^\kappa_l(h)) = \chi_{Z_1}(1, K; h)
+  \quad \text{for every } l \ge 1 \text{ and } h \in G.
+\end{leftdisplay}
+Let $W$ be a programme whose objects have trivial groups, $B$ a set of
+symbols, and $O$ a set of expressions. Then the interactions over
+$Z_1 + W$ and over $Z_2 + W$ accepted on $B$ relative to $O$ have, in each
+degree, equally many classes over each list. In particular
+$(Z_1 + W)^\gamma_B$ and $(Z_2 + W)^\gamma_B$ have the same counts,
+refined by degree, for either completion $\gamma$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+With one block a twist changes no character, as $a$ and $a^k$ generate one
+subgroup when $k$ is prime to the order of $a$. With two it can.
+
+\begin{theorem}[Contexts with groups see more]%
+\label{context:thm-groups-see-more}
+Let $K$ be the list, labelled by itself, of the literals
+$\sy p^+(x_i, x_{i+1})$, $i \in \mathbb{Z}/3$, and
+$\sy q^+(w_j, w_{j+1})$, $j \in \mathbb{Z}/6$: a directed triangle and a
+directed hexagon with no common variable. Its automorphisms are the pairs
+$(a, b) \in \mathbb{Z}/3 \times \mathbb{Z}/6$, renaming $x_i$ to
+$x_{i+a}$ and $w_j$ to $w_{j+b}$. Let $C := \langle (1, 1) \rangle$,
+$D := \langle (1, 2) \rangle$, $C^* := \langle (1, 5) \rangle$ and
+$D^* := \langle (1, 4) \rangle$. Let $Z_1$ be the programme with the
+skeletal presentation with three indices, each with the list $K$, weight
+and degree $1$, and the groups $C$, $C$ and $D$, acting through the
+inclusion, and $Z_2$ likewise with $C^*$, $C^*$ and $D^*$, both with the
+obligations $\sy p^+(x, y)$ and $\sy q^+(x, y)$.
+Let $B$ be a set of symbols and $\gamma$ a completion.
+\begin{enumerate}
+\item For every programme $W$ whose objects have trivial groups, in
+  particular every plain programme, $(Z_1 + W)^\gamma_B$ and
+  $(Z_2 + W)^\gamma_B$ have the same counts, refined by degree.
+\item For every programme $W$, $(Z_1 + W)^\gamma_B$ and
+  $(Z_2 + W)^\gamma_B$ have the same weights.
+\item Beside the probe $T^{K,C}$ of the proof of
+  Theorem~\ref{thm:full-counts}, whose object carries the group $C$,
+  $(Z_1 + T^{K,C})^\gamma_{\Sym}$ has $7$ classes over $K^{\mathrm{m}}$
+  and $(Z_2 + T^{K,C})^\gamma_{\Sym}$ has $5$, all of degree $2$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Read $Z_1$ and $Z_2$ as modules with no private symbol, $H := \emptyset$.
+Every programme is then a context for them, and the programmes
+$(Z_i)^{\cp}_{\emptyset}$ of Theorem~\ref{thm:full-counts} are the $Z_i$
+with the obligations of $Z_i^{\cp}$, as no link is admissible on
+$\emptyset$. So $Z_1$ and $Z_2$ have the same counts and weights beside
+every plain context, under either completion, and different counts beside
+a context whose object carries a group. Their values are literals that are
+not ground, and the element
+$(0, 3)$ of $C$ fixes the positions of the triangle; so the groundness in
+Theorem~\ref{thm:full-counts}(2) and the semiregularity in (3) cannot be
+dropped. The character $\chi_{Z_1}(1, K; h)$ is $6$ times the number of
+the groups $C$ and $D$ that contain $h$, and
+$\chi_{Z_2}(1, K; a, b) = \chi_{Z_1}(1, K; a, -b)$; the two differ exactly
+at the four elements $(a, b)$ in which $a$ has order $3$ and $b$ order $6$,
+and the twist of the unit family with $k_e := -1$ when the largest power of
+$2$ dividing $e$ has an odd exponent, and $k_e := 1$ otherwise, carries one
+to the other (Appendix~\ref{context:app-groups}).
+
+Whatever the framed images, plain contexts still see the character at the
+elements that generate semiregular subgroups, when the values form
+one-sided literal families.
+
+\begin{proposition}[Plain contexts see the semiregular part]%
+\label{context:prop-semiregular-part}
+Let $X$ and $Y$ be modules with private symbols $H$ such that
+$Z := X^{\cp}_H$ and $V := Y^{\cp}_H$ are finite in each degree, the
+labelled lists of $Z$, and those of $V$, form one-sided literal families,
+and a symbol $\sy b$ outside $H$ occurs in no labelled list of $Z$ or $V$.
+If $(X + T)^{\cp}_{\Sym}$ and $(Y + T)^{\cp}_{\Sym}$ have the same counts,
+refined by degree, for every plain context $T$ for $H$, then
+\begin{leftdisplay}
+  \chi_{Z^{\mathrm{v}}}(n, K; y) = \chi_{V^{\mathrm{v}}}(n, K; y)
+\end{leftdisplay}
+for every $n$, every $K$ and every $y \in \Aut_{\Rc}(K)$ that generates a
+semiregular subgroup.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{context:app-groups}) runs the wheels of
+Theorem~\ref{thm:full-counts}(3). An automorphism of an interaction with a
+wheel turns the wheel; an instance of $Z$ that it maps to itself after $l$
+steps, all of whose positions are linked to the wheel, has its positions
+moved by an element that fixes none of them, or by the identity when the
+wheel has come back. So the wheels read the character only at the elements
+that generate semiregular subgroups, and the hypothesis on the framed
+images is not needed for these values. It is needed for the others, which
+plain contexts may or may not see.
+
+\begin{example}[Plain contexts see more than the semiregular part]%
+\label{context:ex-semiregular-part}
+Let $K := [\sy f^+(\sy a), \sy g^+(\sy a), \sy g^+(\sy a)]$, labelled by
+itself. $\Aut_{\Rc}(K) = \{1, s\}$, where $s$ exchanges the last two
+positions and fixes the first, so only $1$ generates a semiregular
+subgroup. Let $Z$ have the skeletal presentation with two indices, each
+with the list $K$, weight and degree $1$, and the group $\{1, s\}$, and $V$
+the one with one index, with the list $K$, weight and degree $1$, and the
+trivial group, both with the obligations $\sy f^+(\sy a)$ and
+$\sy g^+(\sy a)$; read them as modules with $H := \emptyset$. The framed
+fibre of an index with the group $\{1, s\}$ has one element, and that of
+an index with the trivial group two, which $s$ exchanges; so
+$\chi_Z(1, K; \cdot)$ is $2$ at $1$ and at $s$, and $\chi_V(1, K; \cdot)$ is
+$2$ at $1$ and $0$ at $s$. Let $T$ be the plain context with the clauses
+$[\sy f^-(\sy a), \sy m]$ and $[\sy g^-(\sy a)]$, with $\sy m$ a plain
+term. Under completeness on $\Sym$, an interaction over $Z + T$ whose
+residual is a variant of $[\sy m]$ has one instance of the first clause, by
+its term $\sy m$. Every instance of $Z$ needs a partner for its literal
+$\sy f^+(\sy a)$, and only that instance has one; so there is exactly one
+instance of $Z$, linked to it, and its other two positions link to two
+instances of $[\sy g^-(\sy a)]$, whose literals have no other partner.
+Exchanging these two instances is an isomorphism between the two ways of
+linking them. So there is one class for each index, of degree $4$, and
+likewise for $V$: $(Z + T)^{\cp}_{\Sym}$ has $2$ classes over $[\sy m]$
+and $(V + T)^{\cp}_{\Sym}$ has $1$.
+\end{example}
+
+So, on one-sided literal families, equality beside plain contexts lies
+strictly between equality of the characters with labels forgotten, which
+Theorem~\ref{context:thm-groups-see-more} shows is not necessary, and
+equality at the elements that generate semiregular subgroups, which this
+example shows is not sufficient. Here the values are ground, so
+Theorem~\ref{thm:full-counts}(2) already says that plain contexts see the
+whole character.
+
+\paragraph{Counts under structural maximality.}
+Under structural maximality the requirement depends on the context, and a
+residual programme may keep complementary labels, which a context can then
+link. Let $X$ and $Y$ be modules with private symbols $H$ such that
+$Z := X_H$ and $V := Y_H$ are finite in each degree. Let $Q_X$ be the set of
+the public literals with a partner among the obligations of $X$, and, for a
+labelled list $K$ and a set $\Omega$ of public literals, let
+$S_\Omega(K)$ be the set of the positions of $K$ whose labels lie in
+$Q_X \cup \Req(\Omega)$: beside a context whose literal obligations are
+$\Omega$, these are the positions of an instance over $K$ that must be
+linked, and every automorphism of $K$ maps them onto themselves. Counts may
+be infinite here, and we sum over the degrees: the \emph{total}
+\begin{leftdisplay}
+  \Phi_Z(K, S; y) := \sum_{n \ge 1} \chi N_Z(n, K, S; y) \in [0, \infty]
+\end{leftdisplay}
+is the number of the orbits of $N_S$ on the framed fibres of all degrees
+that $y \in H_S$ fixes. We say that $Z$ and $V$ are
+\emph{$\Phi$-equivalent} at $(K, S)$ when $\Phi_Z(K, S; 1) =
+\Phi_V(K, S; 1)$ and, if this is finite, $\Phi_Z(K, S; y) =
+\Phi_V(K, S; y)$ for every $y \in H_S$. A context sees more than $Z$: it
+sees what $Z$ forms with itself.
+
+\begin{definition}[Linked closure]\label{context:def-linked-closure}
+The \emph{linked closure} of a programme $Z$ is the programme
+$Z^* := \Int_{\Sym, \emptyset}(Z)$, the execution of $Z$ on all symbols
+relative to no obligation, with the obligations of $Z$. Its objects are the
+interactions over $Z$ that are admissible on $\Sym$, connected and
+solvable, with their residuals, degrees and isomorphisms.
+\end{definition}
+
+Each instance of $Z$ alone is an object of $Z^*$, and $Z^* \simeq Z$ when no
+two labels of $Z$ are complementary; $Z^*$ is finite in each degree when $Z$
+is (Corollary~\ref{cor:characters-executions}). Beside a context $W$,
+every accepted interaction over $Z + W$ splits, along its links between
+instances of $Z$, into objects of $Z^*$ joined through $W$ alone, and
+conversely
+(Lemma~\ref{context:lem-closure}); so, beside every context, $Z$ counts as
+$Z^*$ with no link inside it.
+
+\begin{theorem}[Counts under structural maximality]%
+\label{context:thm-sm-counts}
+Let $X$, $Y$, $Z$ and $V$ be as above.
+\begin{enumerate}
+\item If $Q_X = Q_Y$, and $Z^*$ and $V^*$ are $\Phi$-equivalent at
+  $(K, S_\Omega(K))$ for every list $K$ and every set $\Omega$ of public
+  literals, then $X \cxc{H} Y$.
+\item Suppose that two public labels of $Z$ or of $V$ with a common
+  instance are variants; that, for every $K$ and $\Omega$ at which
+  $\Phi_{Z^*}(K, S_\Omega(K); 1)$ is finite and not $0$, the group
+  $H_{S_\Omega(K)}$ consists of the permutations that map each block of
+  some partition of $S_\Omega(K)$ onto itself; and that infinitely many
+  symbols outside $H$ occur in no list of $Z$ or of $V$. Then
+  $X \cxc{H} Y$ if and only if $(X + T)_{\Sym}$ and $(Y + T)_{\Sym}$ have
+  the same counts for every plain context $T$ for $H$ whose literals have
+  the symbols of literals among the obligations of $X$ or of $Y$, and if
+  and only if the condition of (1) holds.
+\item The first two hypotheses of (2) hold when every public literal
+  position of every list of $Z$ and of $V$ has a ground label, whatever
+  the groups and the totals.
+\item Suppose that two public labels of $Z$ or of $V$ with a common
+  instance are variants, that $Z$ and $V$ have semiregular framed images,
+  that $Z^*$ and $V^*$ have finitely many classes over each list, and that
+  a symbol $\sy b$ outside $H$ and a symbol $\sy c$ occur in no list of $Z$
+  or of $V$. Then $X \cxc{H} Y$ if and only if the counts agree beside
+  every plain context for $H$, and if and only if $Q_X = Q_Y$ and
+  $\Phi_{Z^*}(K, S; \cdot) = \Phi_{V^*}(K, S; \cdot)$ for every $K$ and
+  every set $S$ of public literal positions of $K$ that every automorphism
+  of $K$ maps onto itself.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+In (1), the linked positions of an instance of $Z^*$ over $K$ beside a
+context with the literal obligations $\Omega$ are exactly $S_\Omega(K)$,
+and Lemma~\ref{context:lem-linked}, shape by shape and summed over degrees,
+gives the counts from the totals at these sets. In (2), let $\kappa$ map
+$S_\Omega(K)$ to a set of types, giving one type only to positions with
+variant labels. The \emph{recording probe} of $\kappa$ has, for each type
+$j$, the clause $[\opp{\ell_j}, \sy m_j(U_j)]$, with $\ell_j$ the label of
+the positions of type $j$, $U_j$ its variables and a marker symbol
+$\sy m_j$. It records the values of the one instance of $Z^*$ that it
+meets, and its count is the number of the orbits, on the framed fibre
+modulo $N_{S_\Omega(K)}$, of the elements of $H_{S_\Omega(K)}$ that keep
+$\kappa$. These numbers determine the total when the group is a product of
+symmetric groups, by the triangularity that Theorem~\ref{thm:wheels}
+uses. In (4), the wheels of the proof of Theorem~\ref{thm:full-counts}(3)
+read the totals of $Z^*$ on the sets of positions that are required beside
+them, by induction on the lists; the semiregularity of the framed images
+passes from $Z$ to $Z^*$, and the condition on labels makes the labels at
+the linked positions follow from the values
+(Appendix~\ref{context:app-sm-counts}). The totals of $Z$ itself would not
+do.
+
+\begin{example}[A linked closure]\label{context:ex-linked-closure}
+Let $H := \emptyset$, let $X_1$ be the plain programme
+$[\sy f^+(\sy a), \sy f^-(\sy a)]$, and $X_2$ the plain programme with two
+copies of this clause; executing on no symbol changes nothing, so
+$Z_i \simeq X_i$. The objects of $Z_i^*$ are the paths of $k \ge 1$
+instances, each linked by its $\sy f^+(\sy a)$ to the $\sy f^-(\sy a)$ of
+the next, with the residual $[\sy f^+(\sy a), \sy f^-(\sy a)]$, and the
+cycles of instances, with the residual $\emptyconf$: a connected graph in
+which every instance has at most two links is a path or a cycle. Both
+closures have infinitely many classes over these two lists and none over
+any other, and $Q_{X_1} = Q_{X_2}$, so $X_1 \cxc{\emptyset} X_2$ by
+Theorem~\ref{context:thm-sm-counts}(1). Yet over
+$K := [\sy f^+(\sy a), \sy f^-(\sy a)]$, whose automorphism group is
+trivial, $Z_1$ has one class and $Z_2$ two: $\Phi_{Z_1}(K, S; 1) = 1$ and
+$\Phi_{Z_2}(K, S; 1) = 2$ for every $S$. So the totals of $Z^*$, not
+those of $Z$, are what contexts see.
+\end{example}
+
+The hypotheses of (4) are those of Theorem~\ref{thm:full-counts}(3), with
+structural maximality in place of completeness, the condition on labels of
+(2), and finitely many classes of $Z^*$ over each list. Plain modules have
+semiregular framed images (Lemma~\ref{lem:rigidity}, Step~1), so (4) covers
+the plain modules that satisfy the two other conditions, with no condition
+on the signs of their literals. The proof uses the finiteness: the clause
+$[\sy f^+(x), \sy f^-(x)]$ alone has infinitely many classes of its linked
+closure over $[\sy f^+(x), \sy f^-(x)]$, and a wheel then meets infinitely
+many classes with several instances of the module. On ground public labels,
+(3) needs no finiteness.
+
+Without the condition on labels, the last condition of (4) is not
+necessary, as contexts do not see the label at a position that is always
+required. Let $H := \emptyset$, and let $X$ and $Y$ have the same
+obligations $\sy f^+(\sy a)$, $\sy f^+(x)$ and $\sy f^-(x)$, and one object
+each, of degree $1$ and with a trivial group, over
+$[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$ and over
+$[(\sy f^+(\sy a) \mid \sy f^+(x))]$. Both labels have the partner
+$\sy f^-(x)$ among the obligations, so beside every programme $W$ the
+position is required, hence linked; a link that joins complementary values
+joins complementary labels (Fact~\ref{fact:descent}), whatever they are;
+and the obligations agree. So $X + W$ and $Y + W$ have the same accepted
+interactions with the same residuals, and $X \cxc{\emptyset} Y$; but the
+two lists are not variants, so the totals of $Z^*$ and $V^*$ over the
+first are $1$ and $0$. Whether plain contexts see everything that contexts
+see here is open.
+
 % ---------------------------------------------------------------------------
 \subsection{Counts and weights together}\label{sec:needs}
 % ---------------------------------------------------------------------------
