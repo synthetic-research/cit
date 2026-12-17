@@ -538,3 +538,497 @@ those of $U(\res_L)$. As for $\Avg$, $U$ commutes with $\D_B$,
 $\cp_{B,R}$, exponentials and logarithms, which gives the last display of
 the proposition.
 \end{proof}
+
+The results on substitution rules, from
+Definition~\ref{def:contraction-substitution} on, rest on three lemmas.
+Throughout, $E$ is an equational theory over a ranked signature, and
+substitutions have their values modulo $E$. A substitution on a finite set
+$V$ of variables is a unifier on $V$ of the empty set of equations, so its
+new variables and its counts are defined. For a substitution $\theta$ on
+$V$ and a ground substitution $\eta$ on $V$, a \emph{factorisation} of
+$\eta$ through $\theta$ is a ground substitution $\gamma$ of the new
+variables of $\theta$ with $\theta\gamma =_E \eta$ on $V$; there are
+$\chi_\theta(\eta)$ of them. We write $\mathbf 1_X$ for the indicator
+function of a set $X$, and $\mathbf 1[P]$ for $1$ if $P$ holds and $0$
+otherwise.
+
+\begin{lemma}[Cone counts are independent]\label{lem:contraction-cones}
+Let $E$ satisfy \textup{(A1)}--\textup{(A4)}, and let $R$ be a finite
+combination of substitutions on a finite set $V$ of variables, up to
+renaming. If $\chi_R(\eta) = 0$ for every ground substitution $\eta$ on
+$V$, then $R = 0$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Suppose not, and let $\theta_1, \dots, \theta_n$ be the renaming classes
+with a nonzero coefficient in $R$, pairwise different. By (A4), two of them
+that are instances of each other are equal, so being an instance is a
+partial order on them; let $\theta_i$ be an instance of no other
+$\theta_j$. By (A1), choose distinct constants $\sy k_z$, one for each new
+variable $z$ of $\theta_i$, that occur in no axiom of $E$ and in no term
+$x\theta_j$, and let $\kappa := \{z \mapsto \sy k_z\}$ and
+$\eta := \theta_i\kappa$. Then $\chi_{\theta_i}(\eta) \ge 1$, as $\kappa$
+is a factorisation. Let $\gamma$ be a factorisation of $\eta$ through some
+$\theta_j$, and let $\zeta$ replace each constant $\sy k_z$ by $z$. As
+these constants occur in no axiom, $\zeta$ carries each instance of an
+axiom to an instance of the same axiom, and it commutes with the symbols,
+so $t =_E t'$ gives $\zeta(t) =_E \zeta(t')$. As they occur in no term
+$x\theta_j$ or $x\theta_i$, $\zeta$ carries $x\theta_j\gamma$ to
+$x\theta_j(\gamma\zeta)$ and $x\theta_i\kappa$ to $x\theta_i$. So
+$\theta_j(\gamma\zeta) =_E \theta_i$ on $V$: $\theta_i$ is an instance of
+$\theta_j$, and $j = i$. Hence $0 = \chi_R(\eta) =
+R(\theta_i) \, \chi_{\theta_i}(\eta)$, and $R(\theta_i) = 0$, as $\field$
+has characteristic $0$: a contradiction.
+\end{proof}
+
+\begin{lemma}[Composition]\label{lem:contraction-compose}
+Let $E$ satisfy \textup{(A2)} and \textup{(A3)}, let $\rho$ be a
+substitution on a finite set $V$ of variables, and $\sigma$ a substitution
+on the set of the new variables of $\rho$. Then $\rho\sigma$ has the new
+variables of $\sigma$, and, for every ground substitution $\eta$ on $V$,
+\begin{leftdisplay}
+\chi_{\rho\sigma}(\eta) = \sum_\gamma \chi_\sigma(\gamma),
+\end{leftdisplay}
+over the factorisations $\gamma$ of $\eta$ through $\rho$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By (A2), the variables of a term are the same modulo $E$. Those of
+$x\rho\sigma$ are those of the terms $z\sigma$ for the variables $z$ of
+$x\rho$, and every new variable of $\rho$ is a variable of some $x\rho$;
+so $\rho\sigma$ and $\sigma$ have the same new variables. A factorisation
+$\delta$ of $\eta$ through $\rho\sigma$ gives the factorisation
+$\gamma := \sigma\delta$ of $\eta$ through $\rho$, of which $\delta$ is a
+factorisation through $\sigma$; conversely, a factorisation through
+$\sigma$ of a factorisation of $\eta$ through $\rho$ is a factorisation of
+$\eta$ through $\rho\sigma$. Sorting the factorisations of $\eta$ through
+$\rho\sigma$ by $\gamma$ gives the formula, a finite sum by (A3).
+\end{proof}
+
+\begin{lemma}[Pinning]\label{lem:contraction-pinning}
+Let $E$ satisfy \textup{(A2)} and \textup{(A3)}, and let a staged
+substitution rule modulo $E$ satisfy \textup{(H1)} and \textup{(H2)}. Take
+a ranked list, a pair of it whose literals have the arguments $s$ and $g$,
+with $g$ ground, and the list $L$ of its other positions. Then the rule
+contracts the configuration of the list along the pair to
+\begin{leftdisplay}
+\sum_\gamma \, [L\gamma],
+\end{leftdisplay}
+over the ground substitutions $\gamma$ of the variables of $s$ with
+$s\gamma =_E g$. In particular, if $s$ is ground too, it contracts it to
+$[L]$ when $s =_E g$, and to $\zs$ otherwise.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $W$ be the set of the variables of $s$. By (A2), $s\theta =_E g$
+makes $s\theta$ ground, so the unifiers of $s \eqd g$ on $W$ are the
+ground substitutions $\gamma$ of $W$ with $s\gamma =_E g$, each alone in
+its renaming class, finitely many by (A3), and
+$R^W_{s,g} = \sum_\gamma c_\gamma [\gamma]$ over them, for some
+$c_\gamma \in \field$. As the rule is independent of the rest, it
+contracts the configuration of the list along the pair to
+$\sum_\gamma c_\gamma [L\gamma]$, and it remains to show that
+$c_\gamma = 1$ for every such $\gamma$.
+
+First let $s$ be ground, so that $W$ is empty and its only substitution is
+the empty one, $\varepsilon$. If $s \ne_E g$, there is no unifier, and the
+contraction is $\zs$. If $s =_E g$, then $R^\emptyset_{s,g} =
+R^\emptyset_{g,g} = c_g [\varepsilon]$ for some $c_g \in \field$, as the
+rule depends on its arguments only modulo $E$. In
+$[\sy e^+(z), \sy e^-(g), \sy a^+(z), \sy a^-(z)]$, contracting the pair
+on $\sy a$ first gives $[\sy e^+(z), \sy e^-(g)]$, by (H2), and then
+$\emptyconf$, by (H1); contracting the pair on $\sy e$ first gives
+$[\sy a^+(g), \sy a^-(g)]$, by (H1), and then $c_g \, \emptyconf$. Staging
+gives $c_g = 1$.
+
+In general, fix a ground substitution $\gamma_0$ of $W$ with
+$s\gamma_0 =_E g$, and take the list $K$ made of the pair
+$[\sy b^+(s), \sy b^-(g)]$ and of the \emph{pins}
+$[\sy p_w^+(w), \sy p_w^-(w\gamma_0)]$, one for each $w \in W$, on
+further symbols $\sy p_w$. Contracting the pins first substitutes
+$w\gamma_0$ for each $w$, by (H1), and leaves
+$[\sy b^+(s\gamma_0), \sy b^-(g)]$, which contracts to $\emptyconf$ by the
+ground case. Contracting the pair on $\sy b$ first gives
+$\sum_\gamma c_\gamma [K_\gamma]$, where $K_\gamma$ is the list of the
+pins $[\sy p_w^+(w\gamma), \sy p_w^-(w\gamma_0)]$; by the ground case,
+these pins contract $K_\gamma$ to $\emptyconf$ if $w\gamma =_E w\gamma_0$
+for every $w$, that is, if $\gamma = \gamma_0$, and to $\zs$ otherwise.
+Staging gives $c_{\gamma_0} = 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:contraction-indicator} (The indicator rule)]
+(1) Let the variables of $s \eqd t$ lie in $V$, let $\eta$ be a ground
+substitution on $V$, and take the list $K$ made of the pair
+$[\sy a^+(s), \sy a^-(t)]$ and of the pins
+$[\sy p_x^+(x), \sy p_x^-(x\eta)]$, one for each $x \in V$. Contracting
+the pins first substitutes $x\eta$ for each $x$, by (H1), and leaves
+$[\sy a^+(s\eta), \sy a^-(t\eta)]$, which contracts to $\emptyconf$ if
+$\eta$ solves $s \eqd t$ and to $\zs$ otherwise, by
+Lemma~\ref{lem:contraction-pinning}. Contracting the pair on $\sy a$ first
+gives $\sum_\theta R^V_{s,t}(\theta) \, [K_\theta]$, where $K_\theta$ is
+the list of the pins $[\sy p_x^+(x\theta), \sy p_x^-(x\eta)]$. Contract
+the pins of $K_\theta$ one at a time, in an order $x_1, \dots, x_n$ of
+$V$. By Lemma~\ref{lem:contraction-pinning}, the $i$-th sums over the
+ground values of the variables of $x_i\theta$ not yet given one that make
+$x_i\theta$ equal to $x_i\eta$ modulo $E$; as every new variable of
+$\theta$ occurs in some $x_i\theta$, these choices together are the
+factorisations of $\eta$ through $\theta$, and $K_\theta$ contracts to
+$\chi_\theta(\eta) \, \emptyconf$. Staging gives
+$\chi_{R^V_{s,t}}(\eta) = 1$ if $\eta$ solves $s \eqd t$, and $0$
+otherwise.
+
+(2) Let $E$ also satisfy (A1) and (A4). If a staged substitution rule
+satisfies (H1) and (H2), then by (1) $E$ has property~(F), and by
+Lemma~\ref{lem:contraction-cones} each $R^V_{s,t}$ is the only
+combination, up to renaming, whose count is the indicator function of
+$\Sol^V(s \eqd t)$: the rule is the indicator rule.
+
+Conversely, let $E$ have property~(F); by
+Lemma~\ref{lem:contraction-cones}, the indicator rule $I$ is well
+defined. It is a substitution rule. It depends on $s$ and $t$ only modulo
+$E$, and it is invariant under renaming and symmetric, as
+$\Sol^V(s \eqd t)$ is. It is independent of the rest: the extension of a
+unifier $\theta$ on $V$ by the identity on $W$ has the count
+$\chi_\theta(\eta|_V)$ at a ground $\eta$ on $V \cup W$, since a
+factorisation agrees with $\eta$ on $W$, and $\eta$ solves $s \eqd t$
+exactly when $\eta|_V$ does. It satisfies (H1), since $\eta$ has one
+factorisation through $\{x \mapsto t\}$, its restriction to
+$V \setminus \{x\}$, if $x\eta =_E t\eta$, and none otherwise; and (H2),
+since $\chi_{\mathrm{id}} = 1$.
+
+It is staged. Let $(P_1, \dots, P_k)$ be an ordering of a matching $N$ of
+a ranked list with its variables in $V$, $L$ the list of the positions
+outside $N$, and $E_j$ the set of the equations of $P_1, \dots, P_j$. We
+show that contracting $P_1, \dots, P_j$ one at a time gives
+$\sum_\theta T_j(\theta) \, [L_j\theta]$, where $L_j$ is the list of the
+positions outside $P_1, \dots, P_j$ and $T_j$ is a finite combination of
+unifiers of $E_j$ on $V$ whose count is the indicator function of
+$\Sol^V(E_j)$. For $j = 0$, $T_0 := [\mathrm{id}]$. If it holds for $j$,
+and $P_{j+1}$ has the arguments $s$ and $t$, contracting $P_{j+1}$ gives
+the same with
+\begin{leftdisplay}
+T_{j+1} := \sum_\theta T_j(\theta) \sum_\sigma
+  I_{s\theta, t\theta}(\sigma) \, [\theta\sigma],
+\end{leftdisplay}
+where $I_{s\theta, t\theta}$ is the indicator rule of
+$s\theta \eqd t\theta$ on the new variables of $\theta$; and by
+Lemma~\ref{lem:contraction-compose}, with $\gamma$ over the factorisations
+of $\eta$ through $\theta$, for which $s\theta\gamma =_E s\eta$ and
+$t\theta\gamma =_E t\eta$,
+\begin{leftdisplay}
+\chi_{T_{j+1}}(\eta) = \sum_\theta T_j(\theta) \sum_\gamma
+  \chi_{I_{s\theta,t\theta}}(\gamma) = \mathbf 1[s\eta =_E t\eta] \,
+  \chi_{T_j}(\eta),
+\end{leftdisplay}
+the indicator function of $\Sol^V(E_{j+1})$. By
+Lemma~\ref{lem:contraction-cones}, $T_k$ is then the same for every
+ordering of $N$, and so is the contraction. Substitution keeps the symbol
+and the sign of each literal, so (C1) holds, and
+Lemma~\ref{lem:contraction-pairs} gives (C4). Naturality (C2) holds, as
+the rule sees only the arguments of a pair; locality (C3) holds, as a
+product renames the variables of its factors apart and the rule is
+independent of the rest; and (R) holds, as every type is that of a list
+with one position and $[\sy a^+(x), \sy a^-(x)]$ contracts to
+$\emptyconf$, by (H2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:contraction-permutation-lists} (Lists modulo a permutation theory)]
+Modulo the theory, a term keeps its \emph{size}, the number of occurrences
+of symbols and variables in it, and the multiset of the variables that
+occur in it, since the axioms only permute arguments. No constant occurs
+in an axiom, which gives (A1), and each axiom has the same variables on
+both sides, which is (A2). For (A3), two terms are equal exactly when they
+are the same variable, or have the same symbol and arguments that are
+equal in an order that its group allows; so if $t_i\gamma =_E g_i$, each
+occurrence of a variable in $t_i$ has a counterpart in $g_i$, whose
+subterm equals the value of the variable, and $g_i$ has finitely many
+subterms. For (A4), let $\theta' =_E \theta\gamma$ and
+$\theta =_E \theta'\gamma'$ on $V$, so that
+$\theta =_E \theta\gamma\gamma'$. Comparing sizes, $z\gamma\gamma'$ has
+size $1$ for every new variable $z$ of $\theta$. Comparing the multisets
+of the variables of the terms $x\theta$, it is a variable, not a constant,
+and $\gamma\gamma'$ maps the finite set of the new variables of $\theta$
+onto itself, so it permutes it. Hence $z\gamma$ is a variable too, and
+$\gamma$ is injective on the new variables of $\theta$: $\theta'$ is a
+renaming of $\theta$.
+
+For property~(F) we show more: for every finite set $S$ of equations with
+its variables in $V$, the indicator function of the set $\Sol^V(S)$ of its
+ground unifiers on $V$ is $\chi_R$ for a finite combination $R$ of
+unifiers of $S$ on $V$ with integer coefficients and new variables in $V$.
+The proof is by induction on the number of variables of $V$, then on the
+largest size $M$ of an equation of $S$, the size of $s \eqd t$ being that
+of $s$ plus that of $t$, and then on the number of equations of size $M$.
+If $S$ is empty, $R := [\mathrm{id}]$. Otherwise let $s \eqd t$ be an
+equation of $S$ of size $M$, and $S'$ the others.
+\begin{itemize}
+\item If $s =_E t$, then $S'$ has the same unifiers, and the induction
+  hypothesis applies to it.
+\item If $s$ and $t$ are not variables and have different symbols, there
+  is no unifier, and $R := 0$.
+\item If $s$ is a variable $x$ and $t \ne_E x$, or the same with $s$ and
+  $t$ exchanged, and $x$ occurs in $t$, then $t$ is larger than $x$ under
+  every substitution, there is no unifier, and $R := 0$. If $x$ does not
+  occur in $t$, a ground $\eta$ solves $S$ exactly when $x\eta =_E t\eta$
+  and $\eta|_{V \setminus \{x\}}$ solves $S'\{x \mapsto t\}$, whose
+  variables lie in $V \setminus \{x\}$. Let $R'$ be given for it by the
+  induction hypothesis, and $R := \sum_\rho R'(\rho) \,
+  [\{x \mapsto t\}\rho]$. The factorisations of $\eta$ through
+  $\{x \mapsto t\}$ are $\eta|_{V \setminus \{x\}}$ if $x\eta =_E t\eta$,
+  and none otherwise, so by Lemma~\ref{lem:contraction-compose}
+  $\chi_R(\eta) = \mathbf 1[x\eta =_E t\eta] \,
+  \chi_{R'}(\eta|_{V \setminus \{x\}})$, as required; and the new
+  variables of $\{x \mapsto t\}\rho$ are those of $\rho$.
+\item If $s = f(s_1, \dots, s_k)$ and $t = f(t_1, \dots, t_k)$, a ground
+  $\eta$ solves $s \eqd t$ exactly when it solves
+  $S_\pi := \{s_i \eqd t_{\pi(i)} : 1 \le i \le k\}$ for some
+  $\pi \in G_f$, and by inclusion--exclusion
+  \begin{leftdisplay}
+  \mathbf 1_{\Sol^V(S)} = \sum_{\emptyset \ne T \subseteq G_f}
+    (-1)^{\lvert T\rvert + 1} \, \mathbf 1_{\Sol^V(S' \cup
+    \bigcup_{\pi \in T} S_\pi)}.
+  \end{leftdisplay}
+  Each set on the right replaces $s \eqd t$ by smaller equations, so the
+  induction hypothesis applies to it, and the signed sum of the
+  combinations it gives is $R$.
+\end{itemize}
+By Theorem~\ref{thm:contraction-indicator}(2), the indicator rule is then
+the only staged substitution rule with (H1) and (H2), and it satisfies
+(C1)--(C4) and (R). For a commutative $\sy f$, the sets
+$\{x \eqd u, y \eqd v\}$ and $\{x \eqd v, y \eqd u\}$ of the two
+permutations have the combinations $[\theta_1]$ and $[\theta_2]$, and their
+union has $[\theta_{12}]$, by the variable case, which gives the display
+of the theorem.
+
+If every group is trivial, the theory is free, and a solvable equation
+has a principal unifier $\theta$ with new variables in $V$; every unifier
+$\theta'$ factors through it, in one way, since $x\theta\gamma = x\theta'$
+fixes $\gamma$ at every variable of $x\theta$. So $\chi_\theta$ is the
+indicator function, the indicator rule is $[\theta]$ or $\zs$, and (U)
+holds. If $G_f$ is not trivial, with $k := k_f$, contract the list
+\begin{leftdisplay}
+[\sy a^+(f(x_1, \dots, x_k)), \sy a^-(f(y_1, \dots, y_k)), x_1, \dots,
+  x_k, y_1, \dots, y_k],
+\end{leftdisplay}
+with distinct variables and plain terms $x_i$ and $y_i$, along its pair.
+By the induction above, the indicator rule of its equation is a signed sum
+of principal unifiers $\theta_T$ of the sets
+$\bigcup_{\pi \in T} S_\pi$, with the coefficient $1$ for
+$T = \{\pi\}$; and $\theta_{\{\pi\}}$ substitutes $x_i$ for $y_{\pi(i)}$,
+while for two elements $\pi \ne \pi'$ of $T$, with
+$\pi(i) \ne \pi'(i)$, $\theta_T$ identifies $x_i$ with
+$x_{\pi^{-1}(\pi'(i))} \ne x_i$. So the configurations
+$[x_1, \dots, x_k, y_1\theta_{\{\pi\}}, \dots, y_k\theta_{\{\pi\}}]$ for
+$\pi \in G_f$ are pairwise different, differ from those of the other
+$\theta_T$, whose first $k$ plain terms are not distinct, and each has the
+coefficient $1$: the contraction has at least two configurations, and (U)
+fails.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:contraction-associative} (Associativity)]
+Terms are words, and equality modulo associativity is equality of words.
+
+(1) If $w \cdot \sy c = \sy c \cdot w$ for a nonempty word $w$, then $w$
+begins with $\sy c$, and $w = \sy c$ or $w = \sy c \cdot w'$ with
+$w' \cdot \sy c = \sy c \cdot w'$; so $w = \sy c^n$, by induction on the
+length. Each unifier on $\{x\}$ is ground, its count is the indicator
+function of one point, and a finite combination of them counts finitely
+many points, while $x \cdot \sy c \eqd \sy c \cdot x$ has infinitely many
+ground unifiers. So property~(F) fails, and by
+Theorem~\ref{thm:contraction-indicator}(1), whose (A2) and (A3) hold here,
+no staged rule satisfies (H1) and (H2). On $D_m$, contracting the pair on
+$\sy b$ first gives $[\sy a^+(\sy c^{m+1}), \sy a^-(\sy c^{m+1})]$, by
+(H1), and then $\emptyconf$, by Lemma~\ref{lem:contraction-pinning};
+contracting the pair on $\sy a$ first gives $\sum_n r_n
+[\sy b^+(\sy c^n), \sy b^-(\sy c^m)]$, where $r_n$ is the weight of
+$\{x \mapsto \sy c^n\}$, and then $r_m \, \emptyconf$.
+
+(2) For a finite set $S$ of equations with variables in $V$, build a tree
+whose nodes are pairs $(\sigma, S_\sigma)$ of a substitution $\sigma$ on
+$V$ and a finite list $S_\sigma$ of equations between words over the new
+variables of $\sigma$, from the root $(\mathrm{id}, S)$. A node with
+$S_\sigma$ empty is a \emph{success}. Otherwise take the first equation of
+$S_\sigma$. If its sides are equal, the one child removes it. If they
+begin with the same letter, the one child removes that letter from both
+sides when both remain nonempty, and there is no child when exactly one
+becomes empty; nor is there one when they begin with different constants.
+If they begin with a variable $x$ and a constant $\sy c$, the children
+apply $\{x \mapsto \sy c\}$ and $\{x \mapsto \sy c \cdot x'\}$, for a new
+variable $x'$, to $S_\sigma$ and compose them with $\sigma$; if they begin
+with different variables $x$ and $y$, the children apply
+$\{x \mapsto y\}$, $\{x \mapsto y \cdot x'\}$ and
+$\{y \mapsto x \cdot y'\}$.
+
+Let $\theta'$ unify $S$, and let $\theta' = \sigma\gamma$ at a node, with
+$\gamma$ a unifier of $S_\sigma$; at the root, $\gamma = \theta'$. A
+removal keeps $\gamma$. At a substitution, exactly one child has
+$\gamma = \sigma'\gamma'$ for its substitution $\sigma'$: the one that
+$x\gamma$ and $\sy c$, or the lengths of $x\gamma$ and $y\gamma$, two
+prefixes of one word, select; and then $\gamma'$ is unique, by
+cancellation of words. So $\theta'$ descends along one path, with one
+factor at each node. The sum of the lengths of the left sides of the
+equations of $S_\sigma\gamma$ drops at each removal, does not change at a
+substitution, and a removal follows each substitution; so the path is
+finite, and it ends at a success. Conversely, if $\theta' = \sigma\delta$
+at a success, $\theta'$ meets the condition of each substitution on the
+way to it, so this success ends the path of $\theta'$, and $\delta$ is its
+factor there. So the substitutions of the successes form a complete set
+$U$ through which every unifier factors in exactly one way. No element of
+$U$ is an instance of another, or that one would factor through two; so
+$U$ is minimal. If $U'$ is another such set, each $\theta \in U$ is
+$\theta'\gamma'$ with $\theta' \in U'$, and $\theta'$ is
+$\theta''\gamma''$ with $\theta'' \in U$; then
+$\theta = \theta''\gamma''\gamma'$ gives $\theta'' = \theta$, and
+$\theta$ and $\theta'$ are instances of each other. Comparing lengths and
+multisets of variables, as for permutation theories, makes them
+renamings of each other. So each element of $U$ is a renaming of an
+element of $U'$, and symmetrically; and $U'$ is $U$ up to renaming.
+
+Now let $e_1$ and $e_2$ be the equations of two pairs of a matching.
+Contracting the first gives $\sum_{\rho \in U(e_1)} [L\rho]$, and then the
+second gives $\sum_\rho \sum_{\sigma \in U(e_2\rho)} [L\rho\sigma]$, where
+$L$ is the list of the other positions. Every unifier of
+$\{e_1, e_2\}$ is $\rho\gamma$ in exactly one way, and $\gamma$, a unifier
+of $e_2\rho$, is $\sigma\delta$ in exactly one way; so the composites
+$\rho\sigma$ form a complete set for $\{e_1, e_2\}$ through which every
+unifier factors in exactly one way, which is $U(\{e_1, e_2\})$ up to
+renaming, whichever pair comes first; by induction, the same holds for
+every ordering of a matching. If the list separates substitutions,
+$[L\theta] = [L\theta']$ makes $\theta'$ a renaming of $\theta$, so the
+terms of these sums have pairwise different configurations, which makes
+them formal sums with the coefficients $0$ and $1$; and $L\rho$ separates
+substitutions again, as $\rho\sigma = \rho\sigma'$ gives
+$\sigma = \sigma'$.
+
+(3) Contracting the pair on $\sy e$ first gives
+$[\sy a^+(y \cdot \sy c), \sy a^-(\sy c \cdot y)]$, as the tree of
+$x \eqd y$ has the one success $\{x \mapsto y\}$, and then
+$w_0 \, \emptyconf$. The tree of $x \cdot \sy c \eqd \sy c \cdot y$ has
+the two successes $\{x \mapsto \sy c, y \mapsto \sy c\}$ and
+$\{x \mapsto \sy c \cdot w, y \mapsto w \cdot \sy c\}$, so contracting the
+pair on $\sy a$ first gives $[\sy e^+(\sy c), \sy e^-(\sy c)] +
+[\sy e^+(\sy c \cdot w), \sy e^-(w \cdot \sy c)]$, and then
+$\emptyconf + w_0 \, \emptyconf$. As $w_0 \ne 1 + w_0$, the two orders
+differ.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:contraction-ac} (Associativity and commutativity)]
+Let $K$ be the set of the constants other than the unit. Modulo either
+theory, a term is a finite multiset of variables and elements of $K$,
+nonempty when there is no unit, and a ground term is one of elements of
+$K$. For a ground substitution $\eta$ on $V$ and $\sy k \in K$, let
+$e_{\sy k}(\eta) \in \mathbb{N}^4$ count the occurrences of $\sy k$ in
+$x\eta$, $y\eta$, $u\eta$ and $v\eta$; then $\eta$ solves
+$x + y \eqd u + v$ exactly when $e_{\sy k}(\eta) \in H$ for every
+$\sy k$. For a substitution $\theta$ on $V$ with the new variables
+$z_1, \dots, z_m$, let $A_\theta \colon \mathbb{N}^m \to \mathbb{N}^4$
+send $n$ to $\sum_j n_j a_j$, where $a_j$ counts the occurrences of $z_j$
+in $x\theta$, $y\theta$, $u\theta$ and $v\theta$; it keeps sums, and
+$A_\theta n = 0$ only for $n = 0$, as every new variable occurs. If no
+element of $K$ occurs in the terms $x\theta$, a ground $\gamma$ is a
+factorisation of $\eta$ through $\theta$ exactly when
+$A_\theta n_{\sy k}(\gamma) = e_{\sy k}(\eta)$ for every $\sy k \in K$,
+where $n_{\sy k}(\gamma)$ counts the occurrences of $\sy k$ in
+$z_1\gamma, \dots, z_m\gamma$. If an element of $K$ occurs in them, no
+ground substitution in which it does not occur factors through $\theta$.
+
+Let $R = \sum_i r_i [\theta_i]$ have $\chi_R$ equal to the indicator
+function of $\Sol^V(x + y \eqd u + v)$. For $L \ge 1$, take distinct
+$\sy k_0, \dots, \sy k_L \in K$ that occur in no $\theta_i$, and, for
+$e_1, \dots, e_L \in \mathbb{N}^4$, the ground substitution $\eta$ with
+$e_{\sy k_0}(\eta) = (1, 1, 1, 1)$, $e_{\sy k_l}(\eta) = e_l$ and no other
+constant: it is one in both theories, and it solves the equation exactly
+when every $e_l$ lies in $H$. For $\theta$ without elements of $K$ and a
+set $J$ of indices $j$, let $p_{\theta,J}(e)$ be the number of $n \in
+\mathbb{N}^m$ with $n_j = 0$ for $j \in J$ and $A_\theta n = e$, which is
+finite. With a unit, a factorisation of $\eta$ through $\theta$ chooses
+$n_{\sy k_l}$ for each $l$ independently, so
+\begin{leftdisplay}
+\chi_\theta(\eta) = p_{\theta,\emptyset}(1, 1, 1, 1) \prod_{l=1}^L
+  p_{\theta,\emptyset}(e_l);
+\end{leftdisplay}
+without a unit, every $z_j\gamma$ must also be nonempty, and
+inclusion--exclusion over the set $J$ of the $j$ with $z_j\gamma$ empty
+gives
+\begin{leftdisplay}
+\chi_\theta(\eta) = \sum_J (-1)^{\lvert J\rvert} \,
+  p_{\theta,J}(1, 1, 1, 1) \prod_{l=1}^L p_{\theta,J}(e_l).
+\end{leftdisplay}
+In both cases, collecting equal functions,
+\begin{leftdisplay}
+\prod_{l=1}^L \mathbf 1_H(e_l) = \sum_t s_t \prod_{l=1}^L \phi_t(e_l)
+  \qquad (\ast)
+\end{leftdisplay}
+for all $e_1, \dots, e_L$, with finitely many pairwise different functions
+$\phi_t$, each some $p_{\theta_i,J}$, and coefficients $s_t \in \field$
+that do not depend on $L$.
+
+Suppose that $\mathbf 1_H$ is none of the $\phi_t$. Choose a finite set
+$Q \subseteq \mathbb{N}^4$ that contains $0$ and on which $\mathbf 1_H$
+and the $\phi_t$ are pairwise different, and, as $\field$ is infinite, a
+map $\lambda \colon Q \to \field$ such that
+$a := \sum_{e \in Q} \lambda(e) \mathbf 1_H(e)$ and the
+$b_t := \sum_{e \in Q} \lambda(e) \phi_t(e)$ are pairwise different and
+$a \ne 0$. Multiplying $(\ast)$ by $\lambda(e_1) \cdots \lambda(e_L)$ and
+summing over $Q^L$ gives $a^L = \sum_t s_t b_t^L$ for every $L \ge 1$,
+which the Vandermonde determinant of $a$ and the nonzero $b_t$ excludes.
+So $\mathbf 1_H = p_{\theta,J}$ for some $\theta$ and $J$: the
+restriction of $A_\theta$ to the $n$ with $n_j = 0$ for $j \in J$, a map
+from some $\mathbb{N}^{m'}$ to $\mathbb{N}^4$ that keeps sums, takes every
+value in $H$ once and no other value. It is then an isomorphism of
+$\mathbb{N}^{m'}$ onto $H$ that keeps sums. In $\mathbb{N}^{m'}$, every
+element is in one way a sum of elements that are not sums of two nonzero
+ones, the unit vectors. In $H$, every nonzero element has coordinates that
+add up to at least $2$, so $(1, 0, 1, 0)$, $(0, 1, 0, 1)$, $(1, 0, 0, 1)$
+and $(0, 1, 1, 0)$ are not sums of two nonzero elements, and
+\begin{leftdisplay}
+(1, 0, 1, 0) + (0, 1, 0, 1) = (1, 0, 0, 1) + (0, 1, 1, 0):
+\end{leftdisplay}
+a contradiction. The rest follows from
+Theorem~\ref{thm:contraction-indicator}(1), as both theories satisfy (A2)
+and (A3).
+\end{proof}
+
+For the comparison after Corollary~\ref{cor:contraction-property-f}: if
+multisets satisfy $X + Y = U + V$, let $A$ take, for each element, the
+smaller of its multiplicities in $X$ and $U$, and let $B := X - A$,
+$C := U - A$ and $D := V - B$. Then $B$ and $C$ share no element and
+$B + Y = C + V$, so $D$ is a multiset, and $X = A + B$, $Y = C + D$,
+$U = A + C$ and $V = B + D$. Applied to the values of a unifier of
+$x + y \eqd u + v$, with the parts $A$, $B$, $C$ and $D$ as the values of
+$w_1$, $w_2$, $w_3$ and $w_4$, this makes it an instance of the unifier of
+the display, when there is a unit, which is then principal; and the
+ground substitution with $x$, $y$, $u$ and $v$ all equal to one constant
+$\sy k$ factors through it exactly with the parts
+$(\sy k, \sy o, \sy o, \sy k)$ and $(\sy o, \sy k, \sy k, \sy o)$. Without a unit, each part must be
+nonempty or left out: the parts kept must include one of $A$ and $B$, one
+of $C$ and $D$, one of $A$ and $C$, and one of $B$ and $D$, so they
+include $\{A, D\}$ or $\{B, C\}$, and the seven such sets of parts give
+seven unifiers that form a complete set.
+
+\begin{proof}[Proof of Corollary~\ref{cor:contraction-property-f} (Property (F) and the kinds of unification)]
+(1) Let $R$ be the indicator rule of $s \eqd t$ on $V$, and $\theta'$ a
+unifier of $s \eqd t$ on $V$. With distinct constants $\sy k_z$ for the
+new variables $z$ of $\theta'$, in no axiom and in no term $x\theta'$ or
+$x\theta$ for a $\theta$ with $R(\theta) \ne 0$, the ground substitution
+$\eta := \theta'\{z \mapsto \sy k_z\}$ solves the equation, so
+$\chi_\theta(\eta) \ne 0$ for some $\theta$ with $R(\theta) \ne 0$, and
+replacing each $\sy k_z$ by $z$ in a factorisation of $\eta$ through
+$\theta$ shows, as there, that $\theta'$ is an instance of $\theta$.
+
+(2) If every unifier factors in exactly one way through a set $U$ of
+unifiers, then $\sum_{\theta \in U} \chi_\theta(\eta)$ counts the pairs of
+an element of $U$ and a factorisation of $\eta$ through it: $1$ if $\eta$
+solves the equation, and $0$ otherwise. So
+$\sum_{\theta \in U} [\theta]$ is the indicator rule, by
+Lemma~\ref{lem:contraction-cones}. In the free theory, every unifier
+$\theta'$ of a solvable equation factors through a principal unifier
+$\theta$, and in one way, since $x\theta\gamma = x\theta'$ fixes $\gamma$
+at every variable of $x\theta$. So the indicator rule contracts each pair
+along a principal unifier of its equation, and, staged, a matching along a
+principal unifier of its equations, as the contraction of
+Proposition~\ref{prop:contraction-stellar}(2) does on ranked lists.
+\end{proof}

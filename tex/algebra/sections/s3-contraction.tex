@@ -806,15 +806,25 @@ contracting the pair on $\sy b$ afterwards identifies their results; if
 the pair on $\sy b$ is contracted first, the equation becomes
 $\sy f(x, y) \eqd \sy f(v, v)$, which has one (Appendix~\ref{app:proofs-contraction}).
 
+The failure is one of functoriality alone. Given (C1), axioms (C2) and
+(C4) say together that contraction, followed by transport, is a functor to
+vector spaces from the category whose objects are the finite sets of
+positions with their types, and whose morphisms are a matching followed by
+a bijection of the remaining positions that keeps types, composed by
+taking the union of the matchings; the functor sends a set of positions to
+the span of its configurations with those types. Commutative contraction
+keeps (C1)--(C3), so it is this functor that it fails to be.
+
 So staging, the residual form of the correspondence and the first law of
 contraction need (C4), while the correspondence with averaged values holds
 without it. \compI\ gives a system without terms that satisfies
 (C1)--(C3) and (R) and fails (C4): only matchings of at most one pair
 contract there (Proposition ``Each property is needed'' in \compI).
 
-Is commutativity to blame, or lists? Lists: no contraction of ranked lists
-modulo commutativity is staged once it agrees with unification, up to
-weights, on three simple kinds of pair.
+Is commutativity to blame, or lists? Lists, as long as a contraction
+weights only the minimal unifiers: no contraction of ranked lists modulo
+commutativity is staged once it agrees with unification on three simple
+kinds of pair, the third up to weights on its two minimal unifiers.
 
 \begin{remark}[No staged contraction on lists]\label{rem:contraction-lists}
 Take a linear contraction system with the types, configurations,
@@ -869,6 +879,11 @@ on $\sy b$ has one variable in $T_1$ and two in $T_2$, this forces
 $\alpha = \beta$, a contradiction.
 \end{remark}
 % status: by hand, proof in the remark
+
+The remark leaves two ways out. One records which occurrences a
+contraction identifies, on term graphs; the other stays with lists and
+gives a weight to a third unifier of $\sy f(x, y) \eqd \sy f(u, v)$, which
+is not minimal (Theorem~\ref{thm:contraction-permutation-lists} below).
 
 What do lists forget? Suppose that each identification of two occurrences
 of $\sy f$ records the order in which it matches their arguments. Then
@@ -1091,6 +1106,318 @@ contraction are statements about ranked lists.
 \end{remark}
 % status: by hand, proof in the remark
 
+Can lists keep (C4) after all, by weighting more unifiers than the minimal
+ones, and modulo which theories? An \emph{equational theory} $E$ over a
+ranked signature is a set of equations between ranked terms, its
+\emph{axioms}, with the least congruence $=_E$ on ranked terms that holds
+every instance of an axiom under a substitution. A permutation theory is
+one, with the axioms $f(x_1, \dots, x_k) = f(x_{\pi(1)}, \dots,
+x_{\pi(k)})$ for $\pi \in G_f$; so is \emph{associativity} of a binary
+symbol $\cdot$, with the axiom $(x \cdot y) \cdot z = x \cdot (y \cdot z)$,
+under which a term is a word; and so are its extensions by commutativity
+and by a unit. Configurations are ranked lists up to variants modulo $E$,
+with positions fixed, as in commutative contraction. For a finite set $V$
+of variables, a \emph{unifier on $V$} of equations whose variables lie in
+$V$ is a substitution $\theta$ of ranked terms for the variables of $V$,
+with values taken modulo $E$, such that $s\theta =_E t\theta$ for each of
+the equations $s \eqd t$; its
+\emph{new variables} are those of the terms $x\theta$ for $x \in V$. The
+unifiers $\theta$ and $\theta\pi$, for an injective map $\pi$ from the new
+variables of $\theta$ to variables, are \emph{renamings} of each other. A
+unifier $\theta'$ is an \emph{instance} of $\theta$ when
+$\theta' =_E \theta\gamma$ on $V$ for a substitution $\gamma$, and the two
+are \emph{equivalent} when each is an instance of the other. A term is
+\emph{ground} when it has no variable, and $\Sol^V(s \eqd t)$ is the set
+of the ground unifiers of $s \eqd t$ on $V$, with values modulo $E$. For a
+unifier $\theta$ on $V$ and a ground substitution $\eta$ on $V$, let
+\begin{leftdisplay}
+\chi_\theta(\eta) := \bigl\lvert\{\gamma : \theta\gamma =_E \eta
+  \text{ on } V\}\bigr\rvert,
+\end{leftdisplay}
+over the ground substitutions $\gamma$ of the new variables of $\theta$,
+with values modulo $E$: the number of ways in which $\eta$ factors through
+$\theta$. Four conditions on $E$ make these counts behave:
+\begin{description}
+\item[\textup{(A1)}] infinitely many constants occur in no axiom;
+\item[\textup{(A2)}] $E$ is \emph{regular}: the two sides of each axiom
+  have the same variables;
+\item[\textup{(A3)}] ground matching is finite: for ranked terms
+  $t_1, \dots, t_n$ and ground terms $g_1, \dots, g_n$, finitely many
+  ground substitutions $\gamma$ of the variables of $t_1, \dots, t_n$,
+  with values modulo $E$, have $t_i\gamma =_E g_i$ for every $i$;
+\item[\textup{(A4)}] equivalent unifiers are renamings of each other.
+\end{description}
+By (A3), $\chi_\theta(\eta)$ is finite. Renamings have the same counts,
+and give the same configuration $[L\theta]$ for a list $L$ with its
+variables in $V$. Permutation theories satisfy (A2)--(A4), and (A1) when
+the signature has infinitely many constants
+(Appendix~\ref{app:proofs-contraction}). Associativity, alone, with
+commutativity, and with commutativity and a unit, satisfies (A2), as each
+axiom has the same variables on both sides, and (A3), as $t_i\gamma =_E
+g_i$ makes the value of each variable of $t_i$ a part of $g_i$, of which
+there are finitely many: a subword, or a submultiset.
+
+\begin{definition}[Substitution rules]\label{def:contraction-substitution}
+A \emph{substitution rule} modulo $E$ gives each equation $s \eqd t$
+between ranked terms, and each finite set $V$ of variables that holds
+their variables, a finite combination
+\begin{leftdisplay}
+R^V_{s,t} = \sum_\theta R^V_{s,t}(\theta) \, [\theta]
+\end{leftdisplay}
+of unifiers of $s \eqd t$ on $V$, up to renaming, with coefficients in
+$\field$, which depends on $s$ and $t$ only modulo $E$. It is invariant
+under renaming the variables of $V$, symmetric in $s$ and $t$, and
+\emph{independent of the rest}: for a set $W$ of variables disjoint from
+$V$, $R^{V \cup W}_{s,t}$ is $R^V_{s,t}$ with each unifier, its new
+variables taken outside $W$, extended by the identity on $W$. It contracts
+the configuration of a ranked list with its variables in $V$ along a pair
+whose literals have the arguments $s$ and $t$, with the list $L$ of the
+other positions, to
+\begin{leftdisplay}
+\sum_\theta R^V_{s,t}(\theta) \, [L\theta].
+\end{leftdisplay}
+The rule is \emph{staged} when, for every ranked list and every matching
+of it, contracting the pairs one at a time gives the same in every order;
+this common value is then the contraction along the matching, and (C4)
+holds, by Lemma~\ref{lem:contraction-pairs}. It satisfies (H1) and (H2)
+of Remark~\ref{rem:contraction-lists} when $R^V_{x,t} = [\{x \mapsto
+t\}]$, for a variable $x$ and a ranked term $t$ without $x$, and
+$R^V_{x,x} = [\mathrm{id}]$. For a finite combination $R$ of unifiers on
+$V$, let $\chi_R := \sum_\theta R(\theta) \, \chi_\theta$. The theory $E$
+has \emph{property~\textup{(F)}} when, for every equation $s \eqd t$ and
+every $V$, the indicator function of $\Sol^V(s \eqd t)$ is $\chi_R$ for a
+finite combination $R$ of unifiers of $s \eqd t$ on $V$; when this $R$ is
+unique up to renaming, the \emph{indicator rule} takes it for
+$R^V_{s,t}$.
+\end{definition}
+
+Without (H1) and (H2) the question would be empty: the rule
+$R^V_{s,t} := [\mathrm{id}]$ when $s =_E t$, and $\zs$ otherwise, contracts
+a matching to the configuration of the rest when the arguments of each
+pair are equal modulo $E$, and to $\zs$ otherwise, and it satisfies
+(C1)--(C4), (U) and (R) for every theory. Remark~\ref{rem:contraction-lists}
+asks less of a contraction elsewhere, and more on the pair of (H3), whose
+weights it allows on the two minimal unifiers only.
+
+\begin{theorem}[The indicator rule]\label{thm:contraction-indicator}
+Let $E$ satisfy \textup{(A2)} and \textup{(A3)}.
+\begin{enumerate}
+\item If a substitution rule modulo $E$ is staged and satisfies
+  \textup{(H1)} and \textup{(H2)}, then $\chi_{R^V_{s,t}}$ is the
+  indicator function of $\Sol^V(s \eqd t)$, for every equation $s \eqd t$
+  and every $V$; so $E$ has property~\textup{(F)}.
+\item If $E$ also satisfies \textup{(A1)} and \textup{(A4)}, a staged
+  substitution rule with \textup{(H1)} and \textup{(H2)} exists exactly
+  when $E$ has property~\textup{(F)}. It is then unique, it is the
+  indicator rule, and it satisfies \textup{(C1)}--\textup{(C4)} and
+  \textup{(R)}.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+A rule is read through \emph{pins}: a pair $[\sy b^+(x), \sy b^-(g)]$, with
+a ground term $g$, substitutes $g$ for $x$ by (H1). Pin each variable of
+$V$ to its value under a ground substitution $\eta$, next to a pair with
+the arguments $s$ and $t$. Contracting the pins first leaves a pair of
+ground terms, which contracts to $\emptyconf$ or to $\zs$ as $\eta$ solves
+the equation or not; contracting the pair first gives each unifier
+$\theta$ the weight $R^V_{s,t}(\theta)$, and the pins then count the ways
+in which $\eta$ factors through $\theta$. Staging equates the two,
+which is~(1). Fresh constants make the counts $\chi_\theta$ linearly
+independent, so (1) determines the rule; and the count of a composite of
+two unifiers adds up the counts of the second over the factorisations
+through the first, so the indicator rule is staged. The proofs are in
+Appendix~\ref{app:proofs-contraction}.
+
+\begin{theorem}[Lists modulo a permutation theory]%
+\label{thm:contraction-permutation-lists}
+Fix a permutation theory over a ranked signature with infinitely many
+constants. It satisfies \textup{(A1)}--\textup{(A4)}, and it has
+property~\textup{(F)}, with combinations that have integer coefficients
+and unifiers on $V$ whose new variables lie in $V$. So ranked lists modulo
+the theory have
+exactly one staged substitution rule with \textup{(H1)} and
+\textup{(H2)}, the indicator rule; it satisfies
+\textup{(C1)}--\textup{(C4)} and \textup{(R)}, and it satisfies
+\textup{(U)} exactly when every group $G_f$ is trivial. For a commutative
+$\sy f$ and four distinct variables, it contracts a pair with the
+arguments $\sy f(x, y)$ and $\sy f(u, v)$, with the list $L$ of the other
+positions, to
+\begin{leftdisplay}
+[L\theta_1] + [L\theta_2] - [L\theta_{12}], \qquad
+  \theta_{12} := \{x \mapsto u, y \mapsto u, v \mapsto u\},
+\end{leftdisplay}
+with $\theta_1$ and $\theta_2$ as in Remark~\ref{rem:contraction-lists}.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The weights are those of inclusion--exclusion. A ground substitution
+solves $\sy f(x, y) \eqd \sy f(u, v)$ when it solves $x \eqd u$ and
+$y \eqd v$, through $\theta_1$, or $x \eqd v$ and $y \eqd u$, through
+$\theta_2$; the solutions of both systems are counted twice, and
+$\theta_{12}$, a principal unifier of all four equations, takes one count
+away; in general,
+an equation $f(s_1, \dots, s_k) \eqd f(t_1, \dots, t_k)$ splits into one
+system $s_i \eqd t_{\pi(i)}$ for each $\pi \in G_f$, and inclusion--exclusion
+over the sets of these systems, by induction, gives the rule
+(Appendix~\ref{app:proofs-contraction}). On the configuration $C$ of
+Proposition~\ref{prop:contraction-commutative}, contracting $P$ first gives
+\begin{leftdisplay}
+&[\sy r^+(\sy g(u, v)), \sy b^+(u), \sy b^-(v)]
+  + [\sy r^+(\sy g(v, u)), \sy b^+(u), \sy b^-(v)]\\
+&\qquad - [\sy r^+(\sy g(u, u)), \sy b^+(u), \sy b^-(u)],
+\end{leftdisplay}
+and $Q$ then contracts each term to $[\sy r^+(\sy g(u, u))]$, which leaves
+$[\sy r^+(\sy g(u, u))]$; contracting $Q$ first gives
+$\sy f(x, y) \eqd \sy f(u, u)$, whose rule is $[\{x \mapsto u, y \mapsto
+u\}]$, and again $[\sy r^+(\sy g(u, u))]$. On $C_2$ of
+Remark~\ref{rem:contraction-lists}, contracting the pair on $\sy a$ first
+gives $T_1 + T_2 - T_{12}$ with $T_{12} := [\sy b^+(u), \sy b^-(u),
+\sy c^+(u), \sy c^-(u), \sy r^+(\sy g(u, u))]$, which contracts to
+$[\sy r^+(\sy g(u, u))]$ and cancels the contribution of $T_2$: what is left
+is $[\sy r^+(\sy g(u, v))]$, the value of the other order. So the indicator
+rule escapes Remark~\ref{rem:contraction-lists} only through (H3), by
+weighting $\theta_{12}$, which is not minimal, with $-1$. It is the
+counterpart on lists of witnessed contraction: both are staged modulo every
+permutation theory, witnessed contraction on term graphs, with weights that
+may all be positive, and the indicator rule on lists, with integer weights
+such as the weight $-1$ of $\theta_{12}$, and without (U) as soon as a
+group is not trivial. With
+it, the correspondence of
+Theorem~\ref{thm:contraction-correspondence} holds with global
+contractions, and staging adds multiplicities
+(Theorem~\ref{thm:multiplicities}), on lists modulo every permutation
+theory.
+
+Associativity, with or without commutativity, fails property~(F), for two
+different reasons. Write $\sy c^n$ for the word of $n$ letters $\sy c$.
+
+\begin{proposition}[Associativity]\label{prop:contraction-associative}
+Let the ranked signature have an associative binary symbol $\cdot$ and
+otherwise only constants, so that terms modulo associativity are the
+nonempty words over variables and constants.
+\begin{enumerate}
+\item For a constant $\sy c$, the unifiers of $x \cdot \sy c \eqd \sy c
+  \cdot x$ on $\{x\}$ are the ground substitutions
+  $\{x \mapsto \sy c^n\}$ for $n \ge 1$. So associativity does not have
+  property~\textup{(F)}, and no staged substitution rule satisfies
+  \textup{(H1)} and \textup{(H2)}: on the lists
+  $D_m := [\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot x), \sy b^+(x),
+  \sy b^-(\sy c^m)]$, staging, \textup{(H1)} and \textup{(H2)} would give
+  $\{x \mapsto \sy c^m\}$ the weight $1$ in the rule of the pair on
+  $\sy a$, for every $m \ge 1$.
+\item Every finite set of equations has a complete set of unifiers,
+  possibly infinite, through which every unifier factors in exactly one
+  way: through exactly one of its elements, with exactly one substitution.
+  This set is minimal, and unique up to renaming. So, on the ranked lists
+  that \emph{separate} substitutions, those on which two substitutions of
+  the variables that give all plain terms equal values are equal,
+  contracting the pairs of a matching $N$ one at a time, each to the sum
+  over this set for its equation, gives in every order the sum over this
+  set for $E(N)$, in which every configuration has the coefficient $0$
+  or~$1$.
+\item On $G := [\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot y),
+  \sy e^+(x), \sy e^-(y)]$, in which every variable occurs twice, no
+  staged rule contracts each pair whose two arguments share no variable
+  to the sum over the minimal complete set of unifiers of its equation,
+  and each pair with the arguments $z \cdot \sy c$ and $\sy c \cdot z$,
+  the other positions free of $z$, to $w_0$ times the configuration of
+  the other positions, for one $w_0 \in \field$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The first reason is infinitely many ground solutions: a finite
+combination of ground unifiers counts finitely many points. The sum over
+the minimal complete sets survives as a formal infinite sum on lists that
+separate substitutions, such as those in which every variable is a plain
+term; elsewhere it can give one configuration infinitely often, as
+$[\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot x)]$ does. On lists in which
+every variable occurs at most once among the arguments of literals, the
+minimal complete sets are finite, and their sum is staged, but there no
+two pairs share a variable. In~(3) the pair on $\sy e$ first gives $w_0$,
+and the pair on $\sy a$ first gives $1 + w_0$, as
+$x \cdot \sy c \eqd \sy c \cdot y$ has the two minimal unifiers
+$\{x \mapsto \sy c, y \mapsto \sy c\}$ and $\{x \mapsto \sy c \cdot w,
+y \mapsto w \cdot \sy c\}$; with weights $\alpha$ and $\beta$ on them, the
+two orders give $w_0$ and $\alpha + \beta w_0$, which can agree.
+
+\begin{proposition}[Associativity and commutativity]%
+\label{prop:contraction-ac}
+Let the ranked signature have an associative and commutative binary
+symbol $+$ and otherwise infinitely many constants, with or without a
+unit, a constant $\sy o$ with $x + \sy o = x$. No finite combination $R$
+of unifiers of $x + y \eqd u + v$ on $V := \{x, y, u, v\}$ has $\chi_R$
+equal to the indicator function of $\Sol^V(x + y \eqd u + v)$. So neither
+theory has property~\textup{(F)}, and modulo neither theory does a staged
+substitution rule satisfy \textup{(H1)} and \textup{(H2)}.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Here the reason is the shape of the solutions. Modulo these theories a
+ground term counts the occurrences of each constant, and a ground $\eta$
+solves $x + y \eqd u + v$ exactly when, for each constant, its four counts
+$(X, Y, U, V)$ lie in $H := \{X + Y = U + V\} \subseteq \mathbb{N}^4$; a
+unifier counts its factorisations constant by constant, through a map
+$\mathbb{N}^k \to \mathbb{N}^4$ given by its new variables. On many fresh
+constants, an argument with powers and a Vandermonde determinant forces
+$H$ to be the image of a single such map, bijectively, so that $H$ would be
+free; it is not, as $(1, 0, 1, 0) + (0, 1, 0, 1) = (1, 0, 0, 1) +
+(0, 1, 1, 0)$ in $H$ (Appendix~\ref{app:proofs-contraction}). Nor do
+identifications alone suffice, as they did on term graphs for permutation
+theories: on
+\begin{leftdisplay}
+&[\sy a^+(x + y), \sy a^-(u + v), \sy b_1^+(x), \sy b_1^-(\sy k_1 +
+  \sy k_2), \sy b_2^+(y), \sy b_2^-(\sy k_3),\\
+&\qquad \sy b_3^+(u), \sy b_3^-(\sy k_1), \sy b_4^+(v),
+  \sy b_4^-(\sy k_2 + \sy k_3)],
+\end{leftdisplay}
+with constants $\sy k_1$, $\sy k_2$ and $\sy k_3$, the pins first give
+$\emptyconf$, by (H1), (H2) and staging, as in the proof of
+Theorem~\ref{thm:contraction-indicator}, while contracting the pair on
+$\sy a$ first by identifying $x$ with $u$ or with $v$, and $y$ with the
+other, makes a pin fail, and gives $\zs$ whatever the weights: the
+solution splits $x$ and $v$.
+
+\begin{corollary}[Property (F) and the kinds of unification]%
+\label{cor:contraction-property-f}
+Let $E$ satisfy \textup{(A1)}--\textup{(A4)}.
+\begin{enumerate}
+\item If $E$ has property~\textup{(F)}, every equation has a finite
+  complete set of unifiers: those with a nonzero weight in its indicator
+  rule.
+\item If every equation has a finite complete set of unifiers through
+  which every unifier factors in exactly one way, $E$ has
+  property~\textup{(F)}, and its indicator rule is the sum over that set.
+  In the free theory, the set of one principal unifier gives, on ranked
+  lists, the contraction of Proposition~\ref{prop:contraction-stellar}(2).
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+So property~(F) lies between finite complete sets that factor every
+unifier in one way and finite complete sets, and the examples above
+separate it from both. Permutation theories have it, although no complete
+set of unifiers of $\sy f(x, y) \eqd \sy f(u, v)$ factors every unifier in
+one way: such a set holds unifiers equivalent to $\theta_1$ and to
+$\theta_2$, and the ground substitution with $x$, $y$, $u$ and $v$ all
+equal factors through both. Modulo associativity and commutativity,
+$x + y \eqd u + v$ has finite complete sets: with a unit, the single
+principal unifier
+\begin{leftdisplay}
+\{x \mapsto w_1 + w_2, \; y \mapsto w_3 + w_4, \; u \mapsto w_1 + w_3, \;
+  v \mapsto w_2 + w_4\},
+\end{leftdisplay}
+through which the ground substitution with $x$, $y$, $u$ and $v$ all equal
+to one constant factors in two ways; without a unit, seven unifiers
+(Appendix~\ref{app:proofs-contraction}). Yet no finite combination of its
+unifiers has the indicator count, by
+Proposition~\ref{prop:contraction-ac}. Associativity factors every unifier
+in one way, but through infinite sets. So neither a single principal
+unifier nor finite complete sets decide whether lists have a staged
+substitution rule with (H1) and (H2); under (A1)--(A4), property~(F)
+does.
+
 The two remaining separations are computed, by brute force against the
 operator on small configurations; each failure has a simple reason, given
 after the observation.
@@ -1152,10 +1479,13 @@ So the formula needs (C1)--(C3), staging needs (C1) and (C4), and the
 necessity of the exact conditions needs realisation, and, for the module
 law, a realisation of products; stellar resolution has
 them all, and (C4) and (U) are what its staged unification contributes.
-Modulo commutativity, ranked lists lose (C4); term graphs with witnessed
-contraction keep (C1)--(C4) and (R) modulo every permutation theory, and
-lose (U) as soon as $\lambda_f \ne 0$ for some symbol $f$ with a
-nontrivial group.
+Modulo commutativity, ranked lists lose (C4) when a contraction weights
+only the minimal unifiers, and keep it under the indicator rule, which has
+integer weights and loses (U); term graphs with witnessed contraction keep
+(C1)--(C4) and (R) modulo every permutation theory, and lose (U) as soon
+as $\lambda_f \ne 0$ for some symbol $f$ with a nontrivial group; and
+modulo associativity, with or without commutativity, no staged
+substitution rule agrees with unification on the pairs of (H1) and (H2).
 On programmes, where
 (C4) makes each coefficient a sum of residuals, the formula becomes the
 execution of the next section.

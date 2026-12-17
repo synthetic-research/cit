@@ -190,6 +190,426 @@ $\sum_\zeta -\log(1 - \zeta) = -\log\det(1 - \omega_{\widehat F}
 \omega_{\widehat G})$, which is $\sm FG$ by Lemma~\ref{lem:goi-graded}.
 \end{proof}
 
+The proofs of Theorems~\ref{thm:classical-general}
+and~\ref{thm:classical-logarithmic} rest on three lemmas. We use the words
+and weights of Section~\ref{sec:classical-forced}: for positive weights
+$w_1, \dots, w_k$, a word $u$ over $\{1, \dots, k\}$ has the length
+$\lvert u\rvert$ and the weight $w_u$, and $u^d$ is the concatenation of
+$d$ copies of $u$. As in the proof of Proposition~\ref{prop:goi-forced},
+every word of length $N$ is $\nu^n$ for exactly one primitive word $\nu$,
+of length $N/n$, and a primitive word of length $\ell$ has $\ell$ distinct
+rotations. So, for a function $f$ on $(0, 1)$,
+\begin{leftdisplay}
+\sum_{\lvert u\rvert = N} f(w_u) = \sum_{n \mid N} \frac{N}{n}
+  \sum_{\lvert\nu\rvert = N/n} f\bigl(w_\nu^n\bigr),
+\end{leftdisplay}
+where $\nu$ runs over the circuits, the primitive words up to rotation, of
+the length shown. Dividing by $N$ and summing over $N$ gives the
+\emph{regrouping}
+\begin{leftdisplay}
+\sum_{N \ge 1} \frac{1}{N} \sum_{\lvert u\rvert = N} f(w_u)
+  = \sum_\nu \sum_{n \ge 1} \frac{f(w_\nu^n)}{n},
+\end{leftdisplay}
+over all circuits $\nu$: for $f \ge 0$ always, and for every $f$ when the
+left side converges absolutely, as a double series.
+
+\begin{lemma}[Doubling]\label{lem:classical-doubling}
+Let $m$ pass the test, and let $w_1, \dots, w_k$ be positive weights,
+$k \ge 1$, with $2(w_1 + \dots + w_k) < 1$. Then
+\begin{leftdisplay}
+\sum_{N \ge 1} \frac{2^{N - 1}}{N} \sum_{\lvert u\rvert = N}
+  \lvert m(w_u)\rvert < \infty.
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Double each edge: take the $2k$ edges $(j, \varepsilon)$, for
+$j \le k$ and $\varepsilon \in \{0, 1\}$, the edge $(j, \varepsilon)$ of
+weight $w_j$. There are at least two of them, and their weights add up to
+less than $1$, so the test applies to them: the sum of
+$\lvert m(w_{\nu'})\rvert$ over their circuits $\nu'$ is finite. A circuit
+of length $N$ is the class of $N$ primitive words, its rotations, so the
+sum of $\lvert m(w_{u'})\rvert/N$ over the primitive words $u'$ in the
+$2k$ letters, of every length $N$, is finite. Forgetting $\varepsilon$
+maps the words of length $N$ in the $2k$ letters onto the words of length
+$N$ over $\{1, \dots, k\}$, keeping weights, and $2^N$ words lie above
+each word $u$. One of them that is not primitive is $v'^d$ for a divisor
+$d \ge 2$ of $N$, and the word $v'$, of length $N/d$, lies above the
+prefix of $u$ of that length, so for each $d$ there are at most $2^{N/d}$
+of them. As $N/d$ takes distinct values in $\{1, \dots, \lfloor N/2
+\rfloor\}$, at most $2^{\lfloor N/2\rfloor + 1} - 2 \le 2^{N - 1}$ of the
+words above $u$ are not primitive, and at least $2^{N - 1}$ are primitive,
+each of weight $w_u$. Summing over $u$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Exponential decay]\label{lem:classical-decay}
+Let $m$ pass the test, and let $w_1, \dots, w_k$ be positive weights,
+$k \ge 1$, with a sum $S < 1$. There is $\rho > 1$ with
+\begin{leftdisplay}
+\sum_{M \ge 1} \rho^M \sum_{\lvert u\rvert = M} \lvert m(w_u)\rvert
+  < \infty.
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Fix $d_0 \ge 1$ with $2(S^{d_0} + S^{d_0 + 1}) < 1$, and let $B$ be the
+family of the weights $w_\beta$ of the words $\beta$ of length $d_0$ and
+of length $d_0 + 1$, one for each such word. Its sum is
+$S^{d_0} + S^{d_0 + 1}$, and a word over $B$ is a sequence of such words,
+with the product of their weights. By Lemma~\ref{lem:classical-doubling}
+for $B$, the sum of $2^{N - 1} \lvert m(w)\rvert / N$ over the words over
+$B$, with $N$ their length and $w$ their weight, is finite.
+
+Let $M \ge d_0^2$, let $j$ be the remainder of $M$ modulo $d_0$, and let
+$i := (M - (d_0 + 1) j)/d_0$, an integer, which is at least $0$ as
+$(d_0 + 1) j \le d_0^2 - 1$. Cutting a word $u$ of length $M$ into $i$
+blocks of length $d_0$ followed by $j$ blocks of length $d_0 + 1$ gives a
+word over $B$ of length $N := i + j$ and of weight $w_u$, and
+concatenation recovers $u$, so different words $u$, of any lengths
+$M \ge d_0^2$, give different words over $B$. As
+$M/(d_0 + 1) \le N \le M$, the factor $2^{N - 1}/N$ is at least
+$2^{M/(d_0 + 1)}/(2M)$. So
+\begin{leftdisplay}
+\sum_{M \ge d_0^2} \frac{2^{M/(d_0 + 1)}}{2M} \sum_{\lvert u\rvert = M}
+  \lvert m(w_u)\rvert < \infty,
+\end{leftdisplay}
+and $\rho := 2^{1/(2(d_0 + 1))}$ will do, since $\rho^M \le C \,
+2^{M/(d_0 + 1)}/(2M)$ for a constant $C$, as $\rho^M/(2M) \to \infty$; the
+lengths $M < d_0^2$ add finitely many terms.
+\end{proof}
+
+\begin{lemma}[Inversion]\label{lem:classical-inversion}
+Let $m$ pass the test.
+\begin{enumerate}
+\item For every $y \in (0, 1)$, the series that defines $A_m(y)$ converges
+  absolutely, and $m(y) = \sum_{n \ge 1} A_m(y^n)/n$, with absolute
+  convergence.
+\item For all positive weights $w_1, \dots, w_k$, $k \ge 1$, with a sum
+  less than $1$, there is $\rho' > 1$ with
+  $\sum_{M \ge 1} \rho'^M \sum_{\lvert u\rvert = M} \lvert A_m(w_u)\rvert
+  < \infty$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By Lemma~\ref{lem:classical-decay} for the single weight $y$,
+$\sum_N \lvert m(y^N)\rvert < \infty$, so $A_m(y)$ converges absolutely.
+As $N$ has at most $N$ divisors,
+$\sum_{n, d \ge 1} \lvert m(y^{nd})\rvert/(nd) \le \sum_N
+\lvert m(y^N)\rvert < \infty$, so the double series may be summed in any
+order, and
+\begin{leftdisplay}
+\sum_{n \ge 1} \frac{A_m(y^n)}{n}
+  = \sum_{n, d \ge 1} \frac{\mob(d)}{nd} \, m\bigl(y^{nd}\bigr)
+  = \sum_{N \ge 1} \frac{m(y^N)}{N} \sum_{d \mid N} \mob(d) = m(y).
+\end{leftdisplay}
+
+(2) Let $\rho$ be as in Lemma~\ref{lem:classical-decay} for the weights
+$w_1, \dots, w_k$, and $1 < \rho' < \rho$. By definition,
+$\lvert A_m(w_u)\rvert \le \sum_d \lvert m(w_{u^d})\rvert/d$, as
+$w_{u^d} = w_u^d$. A word $u'$ of length $M'$ is $u^d$ for at most one
+word $u$ for each divisor $d$ of $M'$, its prefix of length $M'/d$, and
+$\rho'^{M'/d} \le \rho'^{M'}$. So the sum in~(2) is at most
+\begin{leftdisplay}
+\sum_{M' \ge 1} M' \rho'^{M'} \sum_{\lvert u'\rvert = M'}
+  \lvert m(w_{u'})\rvert,
+\end{leftdisplay}
+which is finite, as $M' \rho'^{M'} \le C \rho^{M'}$ for a constant $C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classical-general}]
+(1) Let $m$ pass the test, and write $A := A_m$, a function on $(0, 1)$
+by Lemma~\ref{lem:classical-inversion}(1). Fix positive weights
+$w_1, \dots, w_k$, $k \ge 1$, with a sum $S < 1$, and let
+\begin{leftdisplay}
+\Psi(N) := A(S^N) - \sum_{\lvert u\rvert = N} A(w_u) \qquad (N \ge 1).
+\end{leftdisplay}
+By Lemma~\ref{lem:classical-inversion}(2), for these weights and for the
+single weight $S$, $\sum_N \lvert\Psi(N)\rvert < \infty$.
+
+\emph{First}, $\sum_N \Psi(N)/N = 0$. For $k = 1$ every $\Psi(N)$ is $0$.
+For $k \ge 2$, the test, Lemma~\ref{lem:classical-inversion}(1) and the
+regrouping give
+\begin{leftdisplay}
+m(S) = \sum_\nu m(w_\nu) = \sum_\nu \sum_{n \ge 1} \frac{A(w_\nu^n)}{n}
+  = \sum_{N \ge 1} \frac1N \sum_{\lvert u\rvert = N} A(w_u),
+\end{leftdisplay}
+where the regrouping applies as
+$\sum_N \sum_{\lvert u\rvert = N} \lvert A(w_u)\rvert < \infty$, by
+Lemma~\ref{lem:classical-inversion}(2). By
+Lemma~\ref{lem:classical-inversion}(1) again, $m(S)$ is also
+$\sum_N A(S^N)/N$, and the difference of the two series is
+$\sum_N \Psi(N)/N = 0$.
+
+\emph{Second}, for $d \ge 1$, the weights $w_u$ of the $k^d$ words $u$ of
+length $d$ have the sum $S^d < 1$, and their words of length $N$ are the
+words of length $dN$ over $\{1, \dots, k\}$, cut into $N$ blocks, with the
+same weights. So the first step for them reads
+$\sum_N \Psi(dN)/N = 0$.
+
+\emph{Third}, the double series
+$\sum_{e, N \ge 1} \mob(e) \Psi(eN)/(eN)$ converges absolutely, since
+$\sum_{e, N} \lvert\Psi(eN)\rvert/(eN) \le \sum_M \lvert\Psi(M)\rvert$, as
+$M$ has at most $M$ divisors. Summed over $N$ first, it is $0$, by the
+second step; summed over $M = eN$ first, it is
+$\sum_M (\Psi(M)/M) \sum_{e \mid M} \mob(e) = \Psi(1)$. So $\Psi(1) = 0$,
+that is, $A(S) = A(w_1) + \dots + A(w_k)$. For $k = 2$:
+$A(a + b) = A(a) + A(b)$ whenever $a, b > 0$ and $a + b < 1$.
+
+\emph{Extension.} By induction, $A(ny) = n A(y)$ when $n \ge 1$ and
+$ny < 1$. For $x > 0$ and integers $n > x$, the number $n A(x/n)$ does not
+depend on $n$: for two such integers $n$ and $n'$, both $n A(x/n)$ and
+$n' A(x/n')$ equal $n n' A(x/(n n'))$. Call it $\tilde A(x)$. Then
+$\tilde A = A$ on $(0, 1)$, taking $n = 1$; $\tilde A$ is additive on
+$(0, \infty)$, taking $n > x + x'$; and its odd extension, with
+$\tilde A(0) := 0$, is additive on $\mathbb{R}$. Every additive extension
+$B$ of $A$ has $B(x) = n B(x/n) = \tilde A(x)$ for $x > 0$, and is odd, so
+the extension is unique. Lemma~\ref{lem:classical-inversion}(1) gives
+$m = m_{\tilde A}$, and Lemma~\ref{lem:classical-inversion}(2) gives
+$\sum_N (1/N) \sum_{\lvert u\rvert = N} \lvert A(w_u)\rvert < \infty$ for
+all weights: $\tilde A$ is summable.
+
+(2) Let $A$ be summable, and let $w_1, \dots, w_k$ be weights in $(0, 1)$
+with $k \ge 2$ and a sum $S < 1$. Summability for the single weight $x$
+shows that $m_A(x)$ converges absolutely, for every $x \in (0, 1)$. As $A$
+is additive and $S^N = \sum_{\lvert u\rvert = N} w_u$,
+\begin{leftdisplay}
+m_A(S) = \sum_{N \ge 1} \frac{A(S^N)}{N}
+  = \sum_{N \ge 1} \frac1N \sum_{\lvert u\rvert = N} A(w_u)
+  = \sum_\nu \sum_{n \ge 1} \frac{A(w_\nu^n)}{n} = \sum_\nu m_A(w_\nu),
+\end{leftdisplay}
+by the regrouping, which applies by summability; and
+$\sum_\nu \lvert m_A(w_\nu)\rvert$ is at most the left side of the
+regrouping for $f = \lvert A\rvert$, which is finite. So $m_A$ passes the
+test.
+
+For $A_{m_A} = A$, let $y \in (0, 1)$. In both cases of~(2),
+$\sum_n \lvert A(y^n)\rvert < \infty$. If $A$ is summable, take a rational
+$q$ with $1 < q < 1/y$: as $A$ is linear over $\mathbb{Q}$, summability for
+the single weight $qy$ gives $\sum_n q^n \lvert A(y^n)\rvert/n < \infty$,
+and $q^n/n \ge 1$ for large $n$. If $m_A(x)$ converges for every
+$x \in (0, 1)$, then the series $m_A(qy) = \sum_n q^n A(y^n)/n$ converges
+for every rational $q$ with $0 < q < 1/y$, so the power series
+$\sum_n A(y^n) t^n/n$ has a radius of convergence at least $1/y > 1$; it
+converges absolutely at some $t > 1$, and $t^n/n \ge 1$ for large $n$.
+Then, as in
+Lemma~\ref{lem:classical-inversion}(1),
+\begin{leftdisplay}
+A_{m_A}(y) = \sum_{d \ge 1} \frac{\mob(d)}{d} \sum_{n \ge 1}
+  \frac{A(y^{dn})}{n}
+  = \sum_{N \ge 1} \frac{A(y^N)}{N} \sum_{d \mid N} \mob(d) = A(y),
+\end{leftdisplay}
+the double series converging absolutely. So $A_{m_A}$ and $A$ agree on
+$(0, 1)$, and they are additive, so they are equal. In the second case
+$m_A$ passes the test, so $A = A_{m_A}$ is summable, by~(1).
+
+The last sentence of the theorem follows: by~(1) and~(2), $m \mapsto A_m$
+and $A \mapsto m_A$ are inverse to each other, and $A \mapsto m_A$ is
+linear.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classical-logarithmic}]
+Let $a, b \in (0, 1)$, and put $c := b(1 - a)$, so that
+$a + c = a + b - ab < 1$.
+
+\emph{The first letter removed.} The test on the two weights $a$ and $c$,
+the letters $1$ and $2$, gives $m(a + c) = \sum_\nu m(w_\nu)$, with
+absolute convergence. The circuit of the word $1$ gives the term $m(a)$.
+Every other circuit contains the letter $2$; read from a letter $2$, it
+cuts in exactly one way into blocks $\gamma_j := 2\,1^j$, for $j \ge 0$,
+of weight $c a^j$. This is a bijection onto the circuits in the infinite
+alphabet $\{\gamma_0, \gamma_1, \dots\}$, which keeps weights, and keeps
+primitivity: a word that starts with $2$ is $v^d$ exactly when its word of
+blocks is the $d$-th power of the word of blocks of $v$. For $J \ge 1$, the
+$J + 1$ weights $c, ca, \dots, ca^J$ have the sum
+$b_J := b(1 - a^{J + 1}) < 1$, and the test on them gives $m(b_J)$ as the
+sum over the circuits that use only $\gamma_0, \dots, \gamma_J$. These
+sets of circuits increase to all circuits in the blocks, so, by absolute
+convergence, $m(b_J) \to m(a + c) - m(a)$ as $J \to \infty$.
+
+\emph{The limit is $m(b)$.} Let $A := A_m$, so that $m = m_A$ by
+Theorem~\ref{thm:classical-general}. As $A$ is additive and odd,
+\begin{leftdisplay}
+m\bigl(b(1 - a^J)\bigr) - m(b) = \sum_{n \ge 1} \frac1n \sum_{i = 1}^n
+  \binom{n}{i} (-1)^i A\bigl(b^n a^{iJ}\bigr),
+\end{leftdisplay}
+both series $m(b(1 - a^J))$ and $m(b)$ converging absolutely. Fix $p \ge 1$
+with $b + a^p + a^{p + 1} < 1$; by Lemma~\ref{lem:classical-inversion}(2)
+for the three weights $b$, $a^p$ and $a^{p + 1}$, the sum of
+$\lvert A(w_v)\rvert$ over all words $v$ in these three letters is finite.
+Let $J \ge p^2 + 1$. Every integer at least $p^2 - p$ is
+$p \alpha + (p + 1) \beta$ with integers $\alpha, \beta \ge 0$ (write it
+as $pq + r$ with $0 \le r < p$; then $q \ge r$, and take $\beta := r$ and
+$\alpha := q - r$); so for $1 \le i \le n$ we can fix such a pair with
+$iJ = p\alpha + (p + 1)\beta$, and then
+$\alpha + \beta \ge iJ/(p + 1) \ge i$. The words with $n$ letters $b$,
+$\alpha$ letters $a^p$ and $\beta$ letters $a^{p + 1}$ all have the weight
+$b^n a^{iJ}$, and there are
+\begin{leftdisplay}
+\frac{(n + \alpha + \beta)!}{n! \, \alpha! \, \beta!}
+  \ge \binom{n + \alpha + \beta}{n} \ge \binom{n + i}{n} \ge \binom{n}{i}
+\end{leftdisplay}
+of them. Choose $\binom ni$ of them. Different pairs $(n, i)$ give
+disjoint sets of words, since a word determines its number $n$ of letters
+$b$ and the exponent $iJ$ of its weight in $a$; and all these words have
+the length $n + \alpha + \beta \ge J/(p + 1)$. So
+$\lvert m(b(1 - a^J)) - m(b)\rvert$ is at most the sum of
+$\lvert A(w_v)\rvert$ over the words $v$ of length at least $J/(p + 1)$,
+which tends to $0$ as $J \to \infty$.
+
+So $m(a + b - ab) - m(a) = \lim_J m(b_J) = m(b)$. For $s, t > 0$, with
+$a := 1 - e^{-s}$ and $b := 1 - e^{-t}$, this reads
+$\Lambda(s + t) = \Lambda(s) + \Lambda(t)$ for
+$\Lambda(s) := m(1 - e^{-s})$; so $\Lambda$ is additive on
+$(0, \infty)$, and its odd extension is the only additive function on
+$\mathbb{R}$ with $m(x) = \Lambda(-\log(1 - x))$. Conversely, such a
+$\Lambda$ gives the law, as $-\log(1 - (a + b - ab)) = -\log(1 - a)
+- \log(1 - b)$.
+\end{proof}
+
+The second proof of Corollary~\ref{prop:classical-signed} uses neither the
+theorems of Section~\ref{sec:classical-forced} nor the test on more than
+two edges of different weights: only two edges whose weights add up to at
+most some $x_1 > 0$, and $k$ edges of equal weights. It holds as it stands
+for functions with values in a real Banach space, with the norm in place
+of the absolute value, and the conclusion is then
+$m(x) = -\log(1 - x) \, v$ for a vector $v$.
+
+\begin{proof}[Second proof of Corollary~\ref{prop:classical-signed}]
+Since $x^\alpha \le x^{\min(\alpha, 1)}$ for $x \le 1$, we may assume
+$\alpha \le 1$. We fix $x_1 \in (0, \frac12]$ with $x_1 \le x_0$ and
+$x_1^\alpha \le \frac14$.
+
+\emph{The defect.} For $a, b > 0$ with $a + b < 1$, the hypothesis for two
+edges reads $m(a + b) = \sum_{i + j \ge 1} L(i, j) \, m(a^i b^j)$, as
+in Section~\ref{sec:classical-forced}. The words $a$ and $b$ give the terms $m(a)$ and $m(b)$, and no
+other word in one letter is primitive, so the \emph{defect} of $m$ is
+\begin{leftdisplay}
+\delta(a, b) := m(a + b) - m(a) - m(b)
+  = \sum_{i, j \ge 1} L(i, j) \, m\bigl(a^i b^j\bigr).
+\end{leftdisplay}
+A primitive word of length $n$ has $n$ distinct rotations, and
+$\binom{n}{i}$ words have $i$ letters $a$ and $n - i$ letters $b$, so
+$n \, L(i, n - i) \le \binom{n}{i}$; and
+$\binom{n}{i} \le n \binom{n - 2}{i - 1}$ for $1 \le i \le n - 1$, since
+$i(n - i) \ge n - 1$. Suppose now that $\lvert m(y) \rvert \le K y^\beta$
+for $0 < y \le x_1$, with $K \ge 0$ and $\alpha \le \beta \le 1$. When
+$a + b \le x_1$, every $a^i b^j$ with $i, j \ge 1$ is at most $x_1$, and
+$a^\beta + b^\beta \le 2 x_1^\alpha \le \frac12$, so
+\begin{leftdisplay}
+\lvert \delta(a, b) \rvert
+  \le K \sum_{i, j \ge 1} \binom{i + j - 2}{i - 1} a^{\beta i} b^{\beta j}
+  = \frac{K (ab)^\beta}{1 - a^\beta - b^\beta}
+  \le 2K (ab)^\beta.
+\end{leftdisplay}
+
+\emph{Raising the exponent.} Under the same assumption, let
+$x \in (0, x_1]$, and let $r \ge 0$ be the integer with
+$x_1/2 < 2^r x \le x_1$. Since $m(2y) = 2m(y) + \delta(y, y)$ when
+$2y \le x_1$,
+\begin{leftdisplay}
+m(x) = 2^{-r} m(2^r x) - \sum_{s = 0}^{r - 1} 2^{-s - 1}
+  \delta(2^s x, 2^s x).
+\end{leftdisplay}
+The first term is at most $2^{-r} K x_1^\beta \le 2K x_1^{\beta - 1} x$ in
+absolute value, as $2^{-r} < 2x/x_1$, and the sum is at most
+$K x^{2\beta} \sum_{s < r} 2^{(2\beta - 1)s}$. If $2\beta < 1$, the last
+sum is bounded, and $\lvert m(x) \rvert \le K' x^{2\beta}$ for
+$0 < x \le x_1$, with a constant $K'$. If $2\beta = 1$, it is
+$r \le \log_2(x_1/x)$, and $\lvert m(x) \rvert \le K' x^{3/4}$. If
+$2\beta > 1$, it is at most $2^{(2\beta - 1)r}/(2^{2\beta - 1} - 1)$, with
+$2^r \le x_1/x$, and $\lvert m(x) \rvert \le K' x$. Starting from
+$\beta = \alpha$ and $K = C$, finitely many steps give a constant $K$ with
+$\lvert m(x) \rvert \le K x$ for $0 < x \le x_1$.
+
+\emph{The derivative at $0$.} By the bound on the defect with $\beta = 1$,
+$\lvert \delta(a, b) \rvert \le 2K ab$ when $a + b \le x_1$. As in the
+proof of Proposition~\ref{prop:goi-forced}, we compare $m(y')$ with
+$m(y)$ through multiples of $y'$. For $0 < y' < y \le x_1$, let
+$n := \lfloor y/y' \rfloor$ and $r := y - n y'$, so that $0 \le r < y'$.
+Adding $y'$ to itself $n$ times, and then $r$, gives
+\begin{leftdisplay}
+m(y) = n \, m(y') + \sum_{1 \le j < n} \delta(j y', y')
+  + m(r) + \delta(n y', r),
+\end{leftdisplay}
+where the last two terms are read as $0$ when $r = 0$. Since
+$\lvert \delta(j y', y') \rvert \le 2K j y'^2$, $\lvert m(r) \rvert \le K y'$
+and $\lvert \delta(n y', r) \rvert \le 2K y y'$, this gives
+$\lvert m(y) - n \, m(y') \rvert \le K y^2 + K y' + 2K y y'$; and
+$\lvert n/y - 1/y' \rvert = r/(y y') < 1/y$, so
+\begin{leftdisplay}
+\Bigl\lvert \frac{m(y)}{y} - \frac{m(y')}{y'} \Bigr\rvert
+  \le \frac{\lvert m(y) - n \, m(y') \rvert}{y}
+  + \lvert m(y') \rvert \Bigl\lvert \frac{n}{y} - \frac{1}{y'} \Bigr\rvert
+  \le K y + 2K y' + \frac{2K y'}{y}.
+\end{leftdisplay}
+Given $\varepsilon > 0$, fix $y$ with $K y < \varepsilon$: then $m(y')/y'$
+lies within $2\varepsilon$ of $m(y)/y$ for all small enough $y'$. So
+$m(y)/y$ satisfies Cauchy's criterion as $y \to 0$, and tends to a limit
+$c$.
+
+\emph{The logarithm.} This is the last step of the proof of
+Proposition~\ref{prop:goi-forced}, with absolute values. For
+$x \in (0, 1)$ and $k \ge \max(2, x/x_1)$, the hypothesis on $k$ edges of
+weight $x/k$ reads $m(x) = \sum_{n \ge 1} M_k(n) \, m((x/k)^n)$. The term
+of $n$ is at most $K x^n/n$ in absolute value, as $(x/k)^n \le x_1$ and
+$n M_k(n) \le k^n$, and it tends to $c x^n/n$ as $k \to \infty$, as
+$n M_k(n) k^{-n} \to 1$ and $m(y)/y \to c$. Tannery's theorem gives
+$m(x) = \sum_{n \ge 1} c x^n/n = -c \log(1 - x)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:classical-algebraic}]
+Let $A := A_m$, additive and summable by
+Theorem~\ref{thm:classical-general}, with $m = m_A$. Let $x \in (0, 1)$ be
+algebraic, and let $K \subseteq \mathbb{R}$ be the field $\mathbb{Q}(x)$,
+of degree $r$ over $\mathbb{Q}$, with its $r$ embeddings
+$\sigma \colon K \to \mathbb{C}$, among them the inclusion $\iota$. The
+restriction of $A$ to $K$ is linear over $\mathbb{Q}$. The maps from $K$
+to $\mathbb{C}$ that are linear over $\mathbb{Q}$ form a complex vector
+space of dimension $r$, in which the embeddings are linearly independent,
+by Dedekind's independence of characters; so
+$A = \sum_\sigma c_\sigma \sigma$ on $K$, with complex $c_\sigma$.
+
+Let $y \in K$ with $0 < y < 1$. As in the proof of
+Theorem~\ref{thm:classical-general}(2), summability for the weight $qy$,
+for rationals $q < 1/y$, makes the power series
+$\sum_n A(y^n) t^n$ converge for $\lvert t\rvert < 1/y$. For small
+$\lvert t\rvert$ it is
+\begin{leftdisplay}
+\sum_{n \ge 1} A(y^n) t^n = \sum_\sigma c_\sigma
+  \frac{\sigma(y) t}{1 - \sigma(y) t}.
+\end{leftdisplay}
+If $y$ generates $K$, the numbers $\sigma(y)$ are distinct and nonzero, so
+the right side has a pole at $1/\sigma(y)$ exactly when $c_\sigma \ne 0$,
+and the left side has no pole in $\lvert t\rvert < 1/y$; so
+$c_\sigma \ne 0$ gives $\lvert\sigma(y)\rvert \le y$.
+
+Now let $\sigma \ne \iota$. The map $y \mapsto (\sigma'(y))_{\sigma'}$,
+with one coordinate for each real embedding and one for each pair of
+complex conjugate ones, is linear over $\mathbb{Q}$, from $K$ to
+$\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}$, where $r_1 + 2r_2 = r$. It
+maps a basis $(b_j)$ of $K$ over $\mathbb{Q}$ to a basis of this real
+space of dimension $r$, since the determinant of the matrix
+$(\sigma'(b_j))$ over all $r$ embeddings is not zero, its square being
+the discriminant of the basis; so the image of $K$, the rational span of
+a real basis, is dense. The
+elements of $K$ that do not generate it lie in the finitely many proper
+subfields of $K$, whose closures are proper real subspaces. The set of
+points whose coordinate at $\iota$ lies in $(0, \frac12)$ and whose
+coordinate at $\sigma$ has modulus greater than $1$ is open and not empty,
+as these are different coordinates; minus the finitely many proper
+subspaces it is still open and not empty, so it holds an element $y$ of
+$K$ that generates $K$, with $0 < y < \frac12$ and
+$\lvert\sigma(y)\rvert > 1 > y$. Hence $c_\sigma = 0$.
+
+So $A = c_\iota \, \iota$ on $K$, and $c_\iota = A(1) = c$. Then
+$m(x) = \sum_n A(x^n)/n = \sum_n c \, x^n/n = -c \log(1 - x)$, and at
+$x = \frac12$ this gives $c = m(\frac12)/\log 2$.
+\end{proof}
+
 \begin{proof}[Proof of Lemma~\ref{lem:classical-trace}]
 Expanding the products of the matrices, and each total weight into the
 weights of the parallel edges it adds up, which is a convergent sum,
