@@ -33,21 +33,26 @@ that reach each factor: `m` factors, and `m / m! = 1 / (m - 1)!`. Here that coun
 rule for the derivation `⟨C, ·⟩_r`, and part (2) for a series is part (2) for one element of
 `Λ(𝕂)`, read at the coefficients of `e^S`.
 
-The package declarations used are `LinearContractionSystem` with `TypesKept`, `Natural`, `Local`,
-`Staged`, `IsPair`, `isMatching_singleton`, `positions_contract`, `positions_mul`,
-`mul_assoc_of_disjoint` and `mul_comm_of_disjoint`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `toOrbits`,
-`toOrbits_transport`, `transport`, `descend_toOrbits`, `isPair_smul_map` and `classExpectation`
-(`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `Required`, `expectation` and
-`project` (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`);
+The package declarations used are `LinearContractionSystem` with its fields `contract`,
+`positions_contract`, `positions_smul`, `smul_eq_self`, `positions_mul`, `smul_mul`,
+`mul_assoc_of_disjoint` and `mul_comm_of_disjoint`, and with `TypesKept`, `Natural`, `Local`,
+`Staged`, `IsPair` and `isMatching_singleton`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `locExp`
+(`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`); `toOrbits`, `toOrbits_transport`,
+`transport`, `descend_toOrbits`, `isPair_smul_map` and `classExpectation`
+(`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `Required`, `contraction`,
+`expectation` and `project`
+(`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`);
 `expectation_equivariant` and `expectation_indicator`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `mulRight` and
-`isPair_mul_iff` (`TranscendentalSyntaxMathlib/ContractionSystems/ModuleLaw.lean`); `fusionAt` and
+(`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `mulRight`,
+`mem_positions_mul_left`, `mem_positions_mul_right` and `isPair_mul_iff`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ModuleLaw.lean`); `fusionAt` and
 `project_locExp_contraction_mul_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPosition.lean`); `Classes`, `classOf`,
-`rep`, `apart`, `exists_classOf_eq`, `classOf_eq_classOf_iff`, `classOf_mul_classOf`,
-`exists_perm_eqOn_eqOn`, `smul_eq_smul_of_eqOn`, `ClassAlgebra`, `toClassAlgebra` and
-`toClassAlgebra_single` (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`);
+`rep`, `classOf_rep`, `apart`, `disjoint_apart`, `classOf_apart`, `exists_classOf_eq`,
+`classOf_eq_classOf_iff`, `classOf_mul_classOf`, `exists_perm_eqOn_eqOn`, `smul_eq_smul_of_eqOn`,
+`ClassAlgebra`, `toClassAlgebra` and `toClassAlgebra_single`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`);
 `MultiplicityOperators.coefficientwise` with `coeff_coefficientwise` and
 `constantCoeff_coefficientwise`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`); and `seriesExp`,
