@@ -374,7 +374,7 @@ Each table is ordered by weakest hypotheses.
 - **Equivalence.** Paper I's contraction systems (I Def 4.2, STR-045) are Paper II's unitary linear contraction systems (II Def 3.1, ALG-013), with 0 for "undefined". Paper II states this after Def 3.1 [paper]. The axiom-by-axiom check is [hand].
 - **Specialisation.** The unitary systems are a proper subclass. The parity system satisfies (C1) to (C4) and (R) and is not unitary [hand, checked]. In it the support of contraction does not compose as a relation: C/{P_a} and C/{Q_b} are nonzero, but C/{P_a, Q_b} = 0.
 - **Why the structural form is primary for groupoids.** It needs no field, since Paper I's weights are in [0, ∞]. And groupoid execution (I Def 4.10) needs individual outcomes, which a linear contraction does not provide.
-- **Other systems that are not unitary.** Commutative unification fails (C4) [paper: II Prop 3.14, ALG-026]. Paper II's field parameters are weighted marks on unitary systems [hand].
+- **Other systems that are not unitary.** Commutative unification fails (C4) on lists [paper: II Prop 3.14, ALG-026], and so does every contraction of lists that agrees with unification, up to weights, on three kinds of pair [paper: II Rem 3.15, ALG-124]. On term graphs, witnessed contraction keeps (C1) to (C4) and (R) for every permutation theory and loses (U) [paper: II Prop 3.17, ALG-126]. Paper II's field parameters are weighted marks on unitary systems [hand].
 - **Missing bridge statements:**
   - Paper II's reading of (C4) when (C1) fails;
   - (R) relative to a set of sorts, (R_L), which suffices for II Thm 5.12's necessity.
@@ -802,7 +802,7 @@ II Thm 3.10 (ALG-022) needs (C1) and (C3), with (C4) for global contractions and
 - II Thm 4.7;
 - II Prop 4.15.
 
-**Witness that the correspondence needs (C3).** With rigid variables, which satisfy (C1), (C2) and (C4) but not (C3), staging still holds but the correspondence fails in degree 3 [paper: II Obs 3.15(2)].
+**Witness that the correspondence needs (C3).** With rigid variables, which satisfy (C1), (C2) and (C4) but not (C3), staging still holds but the correspondence fails in degree 3 [paper: II Obs 3.19(2)].
 
 ### 4.6 Presentation invariance
 
@@ -886,9 +886,10 @@ This is I24. Observational equivalence contains the kernel of the retraction. Co
 | ground unification | all of the above; a polynomial algebra, Wick's theorem, the determinant formula | — | II Section 7 |
 | relational contraction | (C1)–(C4), (U), (R) | — | II Ex 3.13 (ALG-025) |
 | blocks system | unitary, (C1)–(C4), (R) | realisation by fusion | II's appendix |
-| commutative unification | (C1)–(C3) | (C4), (U) | II Prop 3.14 (ALG-026) |
-| depth bound | (C1)–(C3) | (C4) | II Obs 3.15(1) |
-| rigid variables | (C1), (C2), (C4) | (C3) | II Obs 3.15(2) |
+| commutative unification, on lists | (C1)–(C3) | (C4), (U) | II Prop 3.14 (ALG-026); no list rule is staged, II Rem 3.15 (ALG-124) |
+| witnessed contraction on term graphs, any permutation theory | (C1)–(C4), (R) | (U), unless λ_f = 0 for every symbol with a nontrivial group | II Prop 3.17 (ALG-126); averaged, it is ordinary contraction, II Prop 3.18 (ALG-127) |
+| depth bound | (C1)–(C3) | (C4) | II Obs 3.19(1) |
+| rigid variables | (C1), (C2), (C4) | (C3) | II Obs 3.19(2) |
 | Paper I's five systems | various | one axiom each | I Prop 4.41 (STR-084) |
 | parity system | (C1)–(C4), (R) | (U) | hand, checked |
 | one-block system | (C1), (C2), (C4), (U), (R) | (C3) | hand, checked; the witness for the correction to II Section 3.5 at b27172f5 |
@@ -965,7 +966,7 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | Family | Role | Significance | Mathematics | Lean | Papers (proposal) |
 | --- | --- | --- | --- | --- | --- |
 | contraction systems (I 4.2–4.6, II 3.1–3.5) | foundation | core | one definition: structural primary for groupoids, linear the generalisation (I1) | #677: core, once it has the unification instance | state once, with Paper I's systems as the unitary case |
-| systems that separate the axioms (I Prop 4.41, II Prop 3.14, Obs 3.15; parity, one-block) | obstruction | supporting | one table of systems against axioms, with witnesses (5.1) | examples | one table |
+| systems that separate the axioms (I Prop 4.41, II Prop 3.14, Rem 3.15, Prop 3.17, Obs 3.19; parity, one-block) | obstruction | supporting | one table of systems against axioms, with witnesses (5.1) | examples | one table |
 | staging (I Section 4, II Sections 5.2–5.3, III (X2)) | structural law | principal | two proofs, the groupoid and the operator form; the rest derived (4.1) | groupoid staging core, extended to programmes with groups; weighted staging derived | one law, with the levels as corollaries |
 | weighted cardinality and the correspondence (II Section 4, I Lemma 5.16, I Thm 6.9) | bridge | core | keep | — | keep |
 | the polynomial functor (I Section 5) | representation | core, possibly principal (F4) | the square with series is proved by hand (F4, checked); whether that makes the family principal is for the owner | missing | keep; add the square |
