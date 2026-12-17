@@ -2966,8 +2966,8 @@
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1343,
-     "end_line": 1380
+     "line": 1345,
+     "end_line": 1382
     }
    ],
    "cites": [
@@ -3090,7 +3090,7 @@
     "thm:fragments"
    ],
    "fingerprint": "8c665b5cb3a29241",
-   "proof_fingerprint": "8329c2abfb737254",
+   "proof_fingerprint": "2ec2dbebca893dfb",
    "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols.\n\\begin{enumerate}\n\\item Let $P$ satisfy \\textup{(H)} on $R$, and let $D \\ge 0$ be such that\n  every connected matching of cycle rank $1$ has a ground unifier within\n  height $D$. Then $P$ satisfies $\\Hd{d}$ on $R$ for a $d$ computed from\n  $P$ and $D$.\n\\item So $P$ satisfies $\\UH$ on $R$ exactly when it satisfies\n  \\textup{(H)} on $R$ and the least heights of its connected matchings of\n  cycle rank $1$ are bounded.\n\\item If each index has at most two positions on $R$, the connected\n  matchings of cycle rank $1$ are the matchings whose graphs are cycles.\n  In (1) and (2) it then suffices to consider the matchings of the closed\n  walks of steps that are not several copies of a shorter closed walk: a\n  solution of the matching of the shorter walk, repeated, solves that of\n  the longer one within the same height.\n\\end{enumerate}",
    "checks": []
   },
@@ -3102,8 +3102,8 @@
    "title": "Repeating one context",
    "label": "frag:prop-repeat",
    "file": "sections/s7-fragments.tex",
-   "line": 963,
-   "end_line": 970,
+   "line": 964,
+   "end_line": 971,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3113,15 +3113,15 @@
     {
      "file": "sections/app-proofs-fragments.tex",
      "line": 1276,
-     "end_line": 1341
+     "end_line": 1343
     }
    ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "4b5de2c3370a1a0a",
-   "proof_fingerprint": "8fded596ae3e51f6",
-   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, $R$ a set of symbols, $C$ a context whose\nclosing is solvable, and $A$, $B$ and $G_n$ as above. There are $t \\ge 1$\nand $p \\ge 1$ such that, for $n \\ge t$, $G_{n+p}$ is solvable exactly when\n$G_n$ is; and the least heights of the solvable $G_n$ are bounded. Such\n$t$ and $p$, and such a bound, are computed from $A$, $B$ and $C$.",
+   "fingerprint": "dfba399d0a3a0458",
+   "proof_fingerprint": "32caa3263b969ec6",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, $R$ a set of symbols, $C$ a context whose\nclosing is solvable, and $A$, $B$ and $G_n$ as above. There are $n_0 \\ge\n1$ and $p \\ge 1$ such that, for $n \\ge n_0$, $G_{n+p}$ is solvable exactly\nwhen $G_n$ is; and the least heights of the solvable $G_n$ are bounded.\nSuch $n_0$ and $p$, and such a bound, are computed from $A$, $B$ and $C$.",
    "checks": []
   },
   {
@@ -3132,8 +3132,8 @@
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 1009,
-   "end_line": 1036,
+   "line": 1010,
+   "end_line": 1037,
    "section": "7.9",
    "section_title": "Limits",
    "status_class": "by hand",
@@ -3142,23 +3142,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1386,
-     "end_line": 1421
+     "line": 1388,
+     "end_line": 1423
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1423,
-     "end_line": 1442
+     "line": 1425,
+     "end_line": 1444
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1444,
-     "end_line": 1482
+     "line": 1446,
+     "end_line": 1484
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1484,
-     "end_line": 1512
+     "line": 1486,
+     "end_line": 1514
     }
    ],
    "cites": [

@@ -1151,7 +1151,7 @@ has no cycle, and it gives each variable of $\Sigma$ a ground value whose
 height is the number of edges of a walk through different cells, fewer
 than the nodes of $\Sigma$, of which there are at most $\size{\Sigma}$;
 the heights under $\sigma$ are at most those under any ground unifier, as
-in the first paragraph; and $\sigma$ fixes the other variables. Each
+in the first fact; and $\sigma$ fixes the other variables. Each
 occurrence in $t[\sigma]$ lies in $t$, or in a value $y[\sigma]$ placed at
 a variable of $t$, which gives the second bound.
 
@@ -1181,7 +1181,7 @@ links of $T$ between them. It is a tree matching, solvable by (H), in
 which the occurrence of $\gamma$ at its key is free. Let $\theta_\gamma$
 be a tidy principal unifier of $T_\gamma$, $E_\gamma$ the argument of
 that occurrence under $\theta_\gamma$, and $c_\gamma$ the least height of
-$T_\gamma$: by the first paragraph, the largest height of an argument of
+$T_\gamma$: by the first fact, the largest height of an argument of
 $T_\gamma$ under $\theta_\gamma$, so that $\hgt(E_\gamma) \le c_\gamma$.
 Let $e_0 := 0$, and for $k \ge 1$
 \begin{leftdisplay}
@@ -1203,18 +1203,18 @@ and a term of height at most $e$ has at most $2^{e+1} - 1$ nodes. Under
 the principal unifier that cutting gives, an argument of $\gamma$ becomes
 $t_r^\gamma[\sigma]$, of height at most $h + \size{\Sigma}$, and an
 argument $t$ of $T_{\gamma_i}$ becomes $t[\theta_{\gamma_i}][\sigma]$, of
-height at most $e + \size{\Sigma}$, by the third paragraph. As $h \le
+height at most $e + \size{\Sigma}$, by the third fact. As $h \le
 \size{P}$, all these heights are at most $e + 2\size{P} + \delta\,
-2^{e+1}$, and the first paragraph concludes.
+2^{e+1}$, and the first fact concludes.
 
 (b) \emph{The claim:} if the instances of $T_\gamma$ have at most $k$
 different keys, then $c_\gamma \le e_k$. We argue by induction on $k \ge
-1$. Let $\kappa$ be the key of $\gamma$, and choose an instance $\gamma'$
-of $T_\gamma$ with the key $\kappa$ and none strictly below it, for
+1$. Let $\hat r$ be the key of $\gamma$, and choose an instance $\gamma'$
+of $T_\gamma$ with the key $\hat r$ and none strictly below it, for
 instance one at the greatest depth; possibly $\gamma' = \gamma$. The
 subtrees of the children of $\gamma'$ hold no instance with the key
-$\kappa$, so their instances have at most $k - 1$ keys, and when $k = 1$
-there are no such children, as every key is then $\kappa$. By induction
+$\hat r$, so their instances have at most $k - 1$ keys, and when $k = 1$
+there are no such children, as every key is then $\hat r$. By induction
 their least heights are at most $e_{k-1}$, and by (a), $c_{\gamma'} \le
 e'_k$. If $\gamma' = \gamma$, then $c_\gamma \le e'_k \le e_k$.
 
@@ -1222,16 +1222,16 @@ Otherwise, let $\gamma_0$ be the parent of $\gamma'$, $r_0$ the position
 of $\gamma_0$ linked to $\gamma'$, and $C$ the matching $T_\gamma$ without
 $T_{\gamma'}$: the instances of $T_\gamma$ outside $T_{\gamma'}$, with the
 links of $T_\gamma$ between them. It is a tree matching, in which the
-occurrences $(\gamma, \kappa)$ and $(\gamma_0, r_0)$ are free. They are
+occurrences $(\gamma, \hat r)$ and $(\gamma_0, r_0)$ are free. They are
 different, as they lie on two different links of $T$, to the parent of
-$\gamma$ and to $\gamma'$; and $r_0 \dual \kappa$, since the link from
+$\gamma$ and to $\gamma'$; and $r_0 \dual \hat r$, since the link from
 $\gamma_0$ to $\gamma'$ joins $r_0$ to the key of $\gamma'$, which is
-$\kappa$. So $C$ is a context, with the top occurrence $(\gamma, \kappa)$
+$\hat r$. So $C$ is a context, with the top occurrence $(\gamma, \hat r)$
 and the bottom occurrence $(\gamma_0, r_0)$; when $\gamma_0 = \gamma$, its
 closing links two occurrences of $\gamma$. The closing is a connected
 matching of cycle rank $1$, so it has a ground unifier within height $D$,
 which is one of $C$ too; so, under a tidy principal unifier $\theta_C$ of
-$C$, every argument of $C$ has height at most $D$, by the first paragraph.
+$C$, every argument of $C$ has height at most $D$, by the first fact.
 Now cut the link between $\gamma_0$ and $\gamma'$. Its equation, between
 the argument of $(\gamma_0, r_0)$ under $\theta_C$ and $E_{\gamma'}$, of
 heights at most $D$ and $c_{\gamma'} \le e'_k$, forms a set $\Sigma'$
@@ -1275,52 +1275,54 @@ one bound those of all the matchings whose graphs are cycles.
 
 \begin{proof}[Proof of Proposition~\ref{frag:prop-repeat}]
 Let $h_0$ be the least height of the closing of $C$, and, for $i \ge 1$,
-let $C^i$ be as in the fourth paragraph; it is solvable, and under a
+let $C^i$ be as in the fourth fact; it is solvable, and under a
 principal unifier its arguments have height at most $h_0$, with their
-symbols among those of the arguments of $C$. Let $\pi_i$ be the pair of
+symbols among those of the arguments of $C$. Let $\mu_i$ be the pair of
 the arguments of $\tau$ in $C_1$ and of $\beta$ in $C_i$ under a tidy
 principal unifier of $C^i$, up to a renaming of its variables; another
 such unifier changes it by a renaming (\compIII, Fact ``Tidy unifiers'').
-So $\pi_i$ lies in the finite set $\Pi$ of the pairs, up to renaming, of
-terms of height at most $h_0$ whose symbols occur in the arguments of $C$.
+So $\mu_i$ lies in the finite set of the pairs, up to renaming, of terms
+of height at most $h_0$ whose symbols occur in the arguments of $C$; let
+$N$ be its number of elements.
 
-\emph{Periodicity.} Write $\pi_i = (s_i, s'_i)$, and let $(s, s')$ be a
-copy of $\pi_1$ with variables apart from those of $\pi_i$. Cutting
-$C^{i+1}$ at the link from $C_i$ to $C_{i+1}$ gives $\pi_{i+1} =
+\emph{Periodicity.} Write $\mu_i = (s_i, s'_i)$, and let $(s, s')$ be a
+copy of $\mu_1$ with variables apart from those of $\mu_i$. Cutting
+$C^{i+1}$ at the link from $C_i$ to $C_{i+1}$ gives $\mu_{i+1} =
 (s_i[\sigma], s'[\sigma])$, for a tidy principal unifier $\sigma$ of $s'_i
 \eqd s$; another choice of $\sigma$, or of the copies, changes it by a
-renaming. So $\pi_{i+1}$ is computed from $\pi_i$ alone, by a rule given
-by $\pi_1$ that does not depend on $i$. Among $\pi_1, \dots,
-\pi_{\lvert\Pi\rvert + 1}$, two are equal, say $\pi_t = \pi_{t+p}$ with
-$p \ge 1$, and then $\pi_{n+p} = \pi_n$ for every $n \ge t$, by induction
-on $n$. Such $t$ and $p$ are found by computing $\pi_1, \pi_2, \dots$ until
+renaming. So $\mu_{i+1}$ is computed from $\mu_i$ alone, by a rule given
+by $\mu_1$ that does not depend on $i$. Among $\mu_1, \dots,
+\mu_{N + 1}$, two are equal, say $\mu_{n_0} = \mu_{n_0+p}$ with $p \ge
+1$, and then $\mu_{n+p} = \mu_n$ for every $n \ge n_0$, by induction on
+$n$. Such $n_0$ and $p$ are found by computing $\mu_1, \mu_2, \dots$ until
 a pair repeats, up to renaming.
 
 \emph{Solvability.} Let $a$ be the argument of $\alpha$ under a tidy
 principal unifier of $A$, and $b$ that of $\beta'$ under one of $B$, with
-variables apart from each other and from a copy $(s_n, s'_n)$ of $\pi_n$;
+variables apart from each other and from a copy $(s_n, s'_n)$ of $\mu_n$;
 if $A$ is not solvable, or $B$ is not, no $G_n$ is. Cutting the links
 from $C^n$ to $A$ and to $B$ shows that $G_n$ is solvable exactly when the
 equations $s_n \eqd a$ and $s'_n \eqd b$ have a common unifier, the first
 left out when $A$ is empty, and the second when $B$ is. This depends on
-$n$ only through $\pi_n$; so, for $n \ge t$, $G_{n+p}$ is solvable exactly
+$n$ only through $\mu_n$; so, for $n \ge n_0$, $G_{n+p}$ is solvable exactly
 when $G_n$ is.
 
 \emph{Heights.} Let $\lambda_0 := a$, or a new variable when $A$ is
 empty. For $j \ge 1$, let $\lambda_j := s'_j[\sigma]$, for a copy $(s_j,
-s'_j)$ of $\pi_j$ with variables apart from $\lambda_0$ and a tidy
+s'_j)$ of $\mu_j$ with variables apart from $\lambda_0$ and a tidy
 principal unifier $\sigma$ of $s_j \eqd \lambda_0$, when there is one.
 When $A$ is not empty, cutting the link from $C^j$ to $A$ shows that
 $\lambda_j$ is, up to renaming, the argument of $\beta$ in $C_j$ under a
 principal unifier of the matching of $A$ and $C_1, \dots, C_j$ with their
 links; when $A$ is empty, $\lambda_j$ is $s'_j$, up to renaming, which is
-that argument too. As $\lambda_j$ is computed from $\pi_j$, the
-$\lambda_j$ form, up to renaming, a finite set, computed from $\pi_1,
-\dots, \pi_{t+p-1}$ and $\lambda_0$. Define $\rho_j$ in the same way, from
+that argument too. As $\lambda_j$ is computed from $\mu_j$, the
+$\lambda_j$ form, up to renaming, a finite set, computed from $\mu_1,
+\dots, \mu_{n_0+p-1}$ and $\lambda_0$. Define $\rho_j$ in the same way, from
 $\rho_0 := b$, or a new variable when $B$ is empty, and from $j$ copies of
 $C$ before $B$, as the argument of $\tau$ in the first of them; they form
-a finite set too. Let $G_n$ be solvable, and $1 \le i \le n$. Cutting the two links of $C_i$ to the
-matching before it, of $A$ and $C_1, \dots, C_{i-1}$, and to the matching
+a finite set too. Let $G_n$ be solvable, and $1 \le i \le n$. Cutting the
+two links of $C_i$ to the matching before it, of $A$ and $C_1, \dots,
+C_{i-1}$, and to the matching
 after it, of $C_{i+1}, \dots, C_n$ and $B$, shows that under a principal
 unifier of $G_n$ the arguments of $C_i$ are, up to renaming, those of $C$
 under a principal unifier of its equations together with the equations
@@ -1329,7 +1331,7 @@ $\lambda_{i-1}$ and of $\rho_{n-i}$; when $A$ or $B$ is empty and $i = 1$
 or $i = n$, the corresponding equation is left out. In the same way the
 arguments of $A$ are those of $A$ under its equations together with one
 that makes the argument of $\alpha$ equal to a copy of $\rho_n$, and those
-of $B$ are given by $\lambda_n$. By the first paragraph, the least height
+of $B$ are given by $\lambda_n$. By the first fact, the least height
 of $G_n$ is the largest height of its arguments under a principal
 unifier. So it is at most the largest height of an argument under a
 principal unifier of one of finitely many solvable sets of equations: those

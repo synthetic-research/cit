@@ -99,8 +99,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-083](#res-083) | Proposition 7.13 | Contraction | by hand |  | [sections/s7-fragments.tex:850](../sections/s7-fragments.tex#L850) |
 | [RES-084](#res-084) | Proposition 7.14 | Rounds | by hand |  | [sections/s7-fragments.tex:885](../sections/s7-fragments.tex#L885) |
 | [RES-119](#res-119) | Proposition 7.15 | Cycle rank one | by hand |  | [sections/s7-fragments.tex:914](../sections/s7-fragments.tex#L914) |
-| [RES-120](#res-120) | Proposition 7.16 | Repeating one context | by hand |  | [sections/s7-fragments.tex:963](../sections/s7-fragments.tex#L963) |
-| [RES-085](#res-085) | Theorem 7.17 | Limits of recognition | by hand |  | [sections/s7-fragments.tex:1009](../sections/s7-fragments.tex#L1009) |
+| [RES-120](#res-120) | Proposition 7.16 | Repeating one context | by hand |  | [sections/s7-fragments.tex:964](../sections/s7-fragments.tex#L964) |
+| [RES-085](#res-085) | Theorem 7.17 | Limits of recognition | by hand |  | [sections/s7-fragments.tex:1010](../sections/s7-fragments.tex#L1010) |
 | [RES-086](#res-086) | Definition 8.1 | Test bases |  |  | [sections/s8-types.tex:58](../sections/s8-types.tex#L58) |
 | [RES-087](#res-087) | Lemma 8.2 |  | by hand |  | [sections/s8-types.tex:100](../sections/s8-types.tex#L100) |
 | [RES-088](#res-088) | Lemma 8.3 |  | by hand |  | [sections/s8-types.tex:135](../sections/s8-types.tex#L135) |
@@ -2492,7 +2492,7 @@ the fresh variables of the contexts.
 <a id="res-082"></a>
 
 - Label `thm:fragments`; [sections/s7-fragments.tex:737–746](../sections/s7-fragments.tex#L737); Section 7.7 (The decidable fragments).
-- Proofs: [sections/app-proofs-fragments.tex:433–469](../sections/app-proofs-fragments.tex#L433), [sections/app-proofs-fragments.tex:478–502](../sections/app-proofs-fragments.tex#L478), [sections/app-proofs-fragments.tex:504–531](../sections/app-proofs-fragments.tex#L504), [sections/app-proofs-fragments.tex:614–653](../sections/app-proofs-fragments.tex#L614), [sections/app-proofs-fragments.tex:659–736](../sections/app-proofs-fragments.tex#L659), [sections/app-proofs-fragments.tex:742–800](../sections/app-proofs-fragments.tex#L742), [sections/app-proofs-fragments.tex:845–893](../sections/app-proofs-fragments.tex#L845), [sections/app-proofs-fragments.tex:899–980](../sections/app-proofs-fragments.tex#L899), [sections/app-proofs-fragments.tex:1005–1013](../sections/app-proofs-fragments.tex#L1005), [sections/app-proofs-fragments.tex:1343–1380](../sections/app-proofs-fragments.tex#L1343).
+- Proofs: [sections/app-proofs-fragments.tex:433–469](../sections/app-proofs-fragments.tex#L433), [sections/app-proofs-fragments.tex:478–502](../sections/app-proofs-fragments.tex#L478), [sections/app-proofs-fragments.tex:504–531](../sections/app-proofs-fragments.tex#L504), [sections/app-proofs-fragments.tex:614–653](../sections/app-proofs-fragments.tex#L614), [sections/app-proofs-fragments.tex:659–736](../sections/app-proofs-fragments.tex#L659), [sections/app-proofs-fragments.tex:742–800](../sections/app-proofs-fragments.tex#L742), [sections/app-proofs-fragments.tex:845–893](../sections/app-proofs-fragments.tex#L845), [sections/app-proofs-fragments.tex:899–980](../sections/app-proofs-fragments.tex#L899), [sections/app-proofs-fragments.tex:1005–1013](../sections/app-proofs-fragments.tex#L1005), [sections/app-proofs-fragments.tex:1345–1382](../sections/app-proofs-fragments.tex#L1345).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py
 - Cites: [Lemma A.17](#res-115), [Lemma 7.7](#res-077), [Lemma A.16](#res-114), [Proposition 7.9](#res-079), [Proposition 7.4](#res-074), [Proposition 7.5](#res-075), [Lemma A.18](#res-116), [Lemma 7.10](#res-080), [Lemma 7.1](#res-071), [Lemma A.19](#res-117), [Proposition 7.15](#res-119).
 - Cites sections: `frag:app-factor`.
@@ -2571,7 +2571,7 @@ some number of rounds.
 - Cites: [Proposition 7.5](#res-075).
 - Cites sections: `frag:sec-table`.
 - Cited by: [Theorem 7.12](#res-082).
-- Fingerprint `8c665b5cb3a29241`, proofs `8329c2abfb737254`.
+- Fingerprint `8c665b5cb3a29241`, proofs `2ec2dbebca893dfb`.
 
 ```latex
 Let $P$ be a finite programme over the infinite set of symbols of
@@ -2597,26 +2597,26 @@ Let $P$ be a finite programme over the infinite set of symbols of
 
 <a id="res-120"></a>
 
-- Label `frag:prop-repeat`; [sections/s7-fragments.tex:963–970](../sections/s7-fragments.tex#L963); Section 7.8 (Reductions).
-- Proofs: [sections/app-proofs-fragments.tex:1276–1341](../sections/app-proofs-fragments.tex#L1276).
+- Label `frag:prop-repeat`; [sections/s7-fragments.tex:964–971](../sections/s7-fragments.tex#L964); Section 7.8 (Reductions).
+- Proofs: [sections/app-proofs-fragments.tex:1276–1343](../sections/app-proofs-fragments.tex#L1276).
 - Status: by hand, proof in the paper
-- Fingerprint `4b5de2c3370a1a0a`, proofs `8fded596ae3e51f6`.
+- Fingerprint `dfba399d0a3a0458`, proofs `32caa3263b969ec6`.
 
 ```latex
 Let $P$ be a finite programme over the infinite set of symbols of
 \compIII, whatever its weights, $R$ a set of symbols, $C$ a context whose
-closing is solvable, and $A$, $B$ and $G_n$ as above. There are $t \ge 1$
-and $p \ge 1$ such that, for $n \ge t$, $G_{n+p}$ is solvable exactly when
-$G_n$ is; and the least heights of the solvable $G_n$ are bounded. Such
-$t$ and $p$, and such a bound, are computed from $A$, $B$ and $C$.
+closing is solvable, and $A$, $B$ and $G_n$ as above. There are $n_0 \ge
+1$ and $p \ge 1$ such that, for $n \ge n_0$, $G_{n+p}$ is solvable exactly
+when $G_n$ is; and the least heights of the solvable $G_n$ are bounded.
+Such $n_0$ and $p$, and such a bound, are computed from $A$, $B$ and $C$.
 ```
 
 ### RES-085: Theorem 7.17 (Limits of recognition)
 
 <a id="res-085"></a>
 
-- Label `frag:thm-limits`; [sections/s7-fragments.tex:1009–1036](../sections/s7-fragments.tex#L1009); Section 7.9 (Limits).
-- Proofs: [sections/app-proofs-fragments.tex:1386–1421](../sections/app-proofs-fragments.tex#L1386), [sections/app-proofs-fragments.tex:1423–1442](../sections/app-proofs-fragments.tex#L1423), [sections/app-proofs-fragments.tex:1444–1482](../sections/app-proofs-fragments.tex#L1444), [sections/app-proofs-fragments.tex:1484–1512](../sections/app-proofs-fragments.tex#L1484).
+- Label `frag:thm-limits`; [sections/s7-fragments.tex:1010–1037](../sections/s7-fragments.tex#L1010); Section 7.9 (Limits).
+- Proofs: [sections/app-proofs-fragments.tex:1388–1423](../sections/app-proofs-fragments.tex#L1388), [sections/app-proofs-fragments.tex:1425–1444](../sections/app-proofs-fragments.tex#L1425), [sections/app-proofs-fragments.tex:1446–1484](../sections/app-proofs-fragments.tex#L1446), [sections/app-proofs-fragments.tex:1486–1514](../sections/app-proofs-fragments.tex#L1486).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_pcp.py, check_H_occurs_pcp.py, check_H_trace_languages.py, check_H_stabilization.py
 - Cites: [Lemma 7.11](#res-081), [Lemma 7.8](#res-078), [Proposition 7.4](#res-074).
 - Fingerprint `af4c9a6a870e0ea6`, proofs `3a6980f9a69b6e36`.
