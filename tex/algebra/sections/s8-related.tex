@@ -90,8 +90,9 @@ in stages, first for one set and then for the image of the other, is
 elementary (\compI, Fact ``Staged unification''); it is what gives the
 axiom (C4), and unification modulo commutativity, where an equation can
 need several most general unifiers \cite{BaaderSnyder2001}, loses it on
-lists, while on term graphs that record which occurrences are identified,
-and by which permutation, it keeps it at the cost of unitarity
+lists of terms with fixed arities, while on term graphs that record which
+occurrences are identified, and by which permutation, it keeps it at the
+cost of unitarity
 (Section~\ref{contraction:separating}). Stochastic logic
 programs put probabilities on refutations \cite{Cussens2001}, and
 Mjolsness gives rule-based systems an operator semantics with
@@ -227,9 +228,11 @@ interaction. What is new is narrower.
   (C1), is what staging needs: staging needs neither locality nor
   unitarity
   (Theorem~\ref{thm:multiplicities}). Unification
-  modulo commutativity keeps (C1)--(C3) and loses (C4) on lists, and on
-  term graphs with witnessed identifications it keeps (C4) and loses only
-  (U) (Proposition~\ref{prop:contraction-witnessed}); relational
+  modulo commutativity keeps (C1)--(C3) and loses (C4) on ranked lists,
+  and on term graphs with witnessed identifications it keeps (C4) and
+  loses only (U), as soon as the identifications of a symbol with a
+  nontrivial group have a nonzero weight
+  (Proposition~\ref{prop:contraction-witnessed}); relational
   contraction, the join and projection of conjunctive queries over a
   semiring, satisfies the axioms with no terms
   (Section~\ref{contraction:separating} and

@@ -394,3 +394,6 @@ label = "lem:contraction-discrete"
 
 [ALG-130]
 label = "lem:contraction-quotient"
+
+[ALG-131]
+label = "rem:contraction-ranked"

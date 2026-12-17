@@ -495,12 +495,22 @@ multiplicative, so it commutes with exponentials and logarithms, and
 $\Avg(S_B) = (\Avg S)_B$.
 
 \emph{Unfolding.} For a term graph $C$ of the free theory, let $t_n$
-unfold the node $n$ into a term, with a variable $x_v$ for each variable
-node $v$, distinct for distinct nodes; at each position $r$, $U(C)$ holds
+unfold the node $n$ into a ranked term: a variable $x_v$ for each
+variable node $v$, distinct for distinct nodes, the constant $f$ for an
+$f$-node with $k_f = 0$, and the application $f(t_{n_1}, \dots, t_{n_k})$
+for an $f$-node $n$ with $k = k_f \ge 1$. At each position $r$, $U(C)$ holds
 the literal of the type $\typ(r)$ with the argument
 $t_{\operatorname{root}(r)}$, or the plain term
-$t_{\operatorname{root}(r)}$. It depends only on the configuration of $C$,
-keeps positions and types, and is multiplicative. By the proof of
+$t_{\operatorname{root}(r)}$, so $U(C)$ is a ranked list. It depends only
+on the configuration of $C$, keeps positions and types, and is
+multiplicative. A ranked list is $U$ of its term graph
+(Section~\ref{contraction:separating}), whose shared nodes are variable
+nodes; and if the shared nodes of $C$ are variable nodes, then $C$ is
+isomorphic to the term graph of $U(C)$, by the map that sends each node
+$n$ to the node of the occurrence of $t_n$ that it unfolds to, since a
+ranked term determines its symbol and its arguments. So $U$ is a
+bijection from the term-graph configurations whose shared nodes are
+variable nodes onto the configurations of ranked lists. By the proof of
 Proposition~\ref{prop:contraction-witnessed}, $\ctr{C}{N}$ is $\res_L$ for
 the least oriented congruence $L$ that solves $N$, if there is one, and
 $\zs$ otherwise. If $L$ exists, choose a variable node $v_A$ in each
@@ -513,7 +523,10 @@ $t_{\operatorname{root}(r)} \eqd t_{\operatorname{root}(r')}$ of the pairs
 of $N$. If $\theta'$ unifies them, the relation
 $t_n \theta' = t_{n'} \theta'$ is an oriented congruence that solves $N$:
 equal terms $f(\dots)$ and $g(\dots)$ have $f = g$ and equal arguments,
-and a cycle of classes would make a term a proper subterm of itself. So
+whatever their arguments, since the symbol in the first component fixes,
+through its arity, how the rest is read, and a constant equals no
+application; and a cycle of classes would make a term a proper subterm of
+itself. So
 it holds $L$, and $u_A \theta' = t_n \theta'$ for every node $n$ of a
 class $A$, by induction on classes. Hence $x_v \theta \theta' =
 u_{[v]} \theta' = x_v \theta'$, while $\theta$ fixes the other variables,
