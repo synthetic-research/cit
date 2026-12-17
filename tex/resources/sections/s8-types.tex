@@ -573,32 +573,31 @@ clause of that lift then makes $w$ fail the lift.
 
 \paragraph{Three merges.} The cones of a sum of two tests are read from
 those of its terms: $C(z + z') = C(z) + C(z')$, and $D(z + z')$ is the
-union of $D(z) + C(z')$ and $C(z) + D(z')$, where $K + K'$ is the set of
-the sums of a vector of $K$ and one of $K'$. Let $L_i$ be the marked lift
-of $x_i$, and $M_{ij}$ the lift of $x_i$ and $y_j$ without plain terms.
-As $D(x_i) + C(x_i) = D(x_i)$, the sum $L_i + M_{ij}$ has the cone $D$ of
-$L_i$ and the union of their cones $C$; so, by
-Lemma~\ref{types:lem-verdict}, it passes exactly the points that pass
-$L_i$ and $M_{ij}$, and likewise for the marked lift of $y_j$ and
-$M_{ij}$. A test $x_i$ with a positive weight at $\emptyconf$ passes
+union of $D(z) + C(z')$ and $C(z) + D(z')$, where the sum of two sets of
+vectors is the set of the sums of a vector of the first and one of the
+second. Let $L_i$ be the marked lift of $x_i$, and $M_{ij}$ the lift of
+$x_i$ and $y_j$ without plain terms. As $D(x_i) + C(x_i) = D(x_i)$, the
+sum $L_i + M_{ij}$ has the cone $D$ of $L_i$ and the union of their cones
+$C$; so, by Lemma~\ref{types:lem-verdict}, it passes exactly the points
+that pass $L_i$ and $M_{ij}$, and likewise for the marked lift of $y_j$
+and $M_{ij}$. A test $x_i$ with a positive weight at $\emptyconf$ passes
 every point that passes $L_i$ and some $M_{ij}$, as the cone $D$ of $L_i$
-and the cone $C$ of $M_{ij}$ contain those of $x_i$. And when $x_i$ has
-no weight at $\emptyconf$, the
-sum of $x_i$ and of $L_i$ without its $\emptyconf$ passes exactly the
-points that pass $x_i$ and $L_i$. So, for $m, n \ge 2$, the marked lift
-of each $x_i$ is added to a test $M_{ij}$ and that of each $y_j$ to a test
-$M_{ij}$, all distinct, and the tests $x_i$ and $y_j$ with a weight at
-$\emptyconf$ are dropped; for $m = 1$, the marked lift of each $y_j$ is
-added to $M_{1j}$, the tests $y_j$ with a weight at $\emptyconf$ are
-dropped, and $x_1$ is dropped or added to $L_1$ without its
-$\emptyconf$. In both cases at most $mn + m + n$ tests remain
-(Appendix~\ref{types:app-presentations}).
+and the cone $C$ of $M_{ij}$ contain those of $x_i$. And when $x_i$ has no
+weight at $\emptyconf$, the sum of $x_i$ and of $L_i$ without its
+$\emptyconf$ passes exactly the points that pass $x_i$ and $L_i$. So, for
+$m, n \ge 2$, the marked lift of each $x_i$ is added to a test $M_{ij}$
+and that of each $y_j$ to a test $M_{ij}$, all distinct, and the tests
+$x_i$ and $y_j$ with a weight at $\emptyconf$ are dropped; for $m = 1$,
+the marked lift of each $y_j$ is added to $M_{1j}$, the tests $y_j$ with a
+weight at $\emptyconf$ are dropped, and $x_1$ is dropped or added to $L_1$
+without its $\emptyconf$; likewise for $n = 1$. In each case at most $mn +
+m + n$ tests remain (Appendix~\ref{types:app-presentations}).
 
 \paragraph{The bound is attained.} Let $R := \{\sy a\}$ and $S := \{\sy
 b\}$, with the sign $+$, let $c_1, \dots, c_m$ and $d_1, \dots, d_n$ be
 distinct ground terms, and take the tests $x_i := [\sy a^-(c_i)]$ and
 $y_j := [\sy b^-(d_j)]$, with nothing at $\emptyconf$. Their marked lifts
-are $\emptyconf$ alone, which adds nothing to the tests $x_i$, so the
+are $\emptyconf$ alone, which every point that passes $x_1$ passes, so the
 $mn + m + n$ tests $x_i$, $y_j$ and $M_{ij}$ define the tensor. Write
 $e_i$ and $f_j$ for the unit vectors at the coordinates $(\sy a, c_i)$
 and $(\sy b, d_j)$, and $K_{ij}$ for the cone of the vectors $\lambda e_i
@@ -610,10 +609,11 @@ the cones $K_{ij}$: a vector $\zeta$ of $C$ outside them would make the
 test fail the point made of $\emptyconf$ and one marked clause with the
 count vector $\zeta$, which passes every $x_i$, $y_j$ and $M_{ij}$. So
 $C$ lies in one cone $K_{ij}$, as a sum of two vectors with nonzero
-entries at two coordinates $(\sy a, c_i)$, or at two coordinates $(\sy b,
-d_j)$, lies in none of them. The points $\emptyconf + [\sy a^+(c_i), \sy
-b^+(d_j), \nil]$ lie outside the tensor, and a test of the tensor fails
-one of them only if its cone $C$ contains $e_i + f_j$; so it fails at
+entries at two different coordinates $(\sy a, c_i)$, or at two different
+coordinates $(\sy b, d_j)$, lies in none of them. The points $\emptyconf
++ [\sy a^+(c_i), \sy b^+(d_j), \nil]$ lie outside the tensor, and a test
+of the tensor fails one of them only if its cone $C$ contains $e_i +
+f_j$; so it fails at
 most one, and this takes $mn$ tests. For each $i$, the points
 \begin{leftdisplay}
 \sum_{k \ne i} [\sy a^+(c_k)] + \sum_j [\sy b^+(d_j)] + \sum_j [\sy
@@ -688,22 +688,22 @@ Theorem~\ref{types:thm-bases-fset}(2) below. Take finitely many of them
 and, for each that has no weight at $\emptyconf$, one ground instance of a
 clause of it with a literal and a nonzero weight. These instances have
 finitely many ground terms as arguments, and the sum of the tests $[\sy
-a^-(s)]$ over these terms
-$s$ passes all the points taken, but fails $[\sy a^+(s')]$ for every
-other ground term $s'$. So the dual $A^*$, for which a leaf $\alpha^*$
-stands, is not finitely based (Section~\ref{types:sec-bases}). The
-connectives carry this to the root. Call a series \emph{scalar-free} when
-its literal-free part is $\zs$, and a \tgt\ type \emph{scalar-free on
-both sides} when one of its points and one of its tests are scalar-free.
-The types $A$ and $A^*$ are scalar-free on both sides, with the point
-$[\sy a^+(s)]$ and the test $t$, or the other way round, and so are the
-tensor and the par of two such types, by independent parts. Such a
-factor is transparent: the morphism that adds one of its scalar-free
-points, in a tensor, or the
-zero series, in a par, sends exactly the points of the other factor to
-points of the compound, and so pulls a test basis of the compound back to
-one of that factor, as in Proposition~\ref{types:prop-tensor}. So the test
-number does not decrease on the way from a leaf $\alpha^*$ to the root.
+a^-(s)]$ over these terms $s$ passes all the points taken, but fails $[\sy
+a^+(s')]$ for every other ground term $s'$. So the dual $A^*$, for which a
+leaf $\alpha^*$ stands, is not finitely based
+(Section~\ref{types:sec-bases}). The connectives carry this to the root.
+Call a series \emph{scalar-free} when its literal-free part is $\zs$, and
+a \tgt\ type \emph{scalar-free on both sides} when one of its points and
+one of its tests are scalar-free. The types $A$ and $A^*$ are scalar-free
+on both sides, with the point $[\sy a^+(s)]$ and the test $t$, or the
+other way round, and so are the tensor and the par of two such types, by
+independent parts. Such a factor is transparent: the morphism that adds
+one of its scalar-free points, in a tensor, or the zero series, in a par,
+sends exactly the points of the other factor to points of the compound,
+and so pulls a test basis of the compound back to one of that factor, as
+in Proposition~\ref{types:prop-tensor}. So the test number does not
+decrease on the way from a leaf $\alpha^*$ to the root. For formulas with
+the units as leaves the question is open (Section~\ref{rel:open}).
 
 \emph{The second atom.} At $\Fone$ and $\Fe$, the second type of~(2) has
 only points without literals, like the type $V$ of

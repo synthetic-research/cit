@@ -446,10 +446,10 @@ clauses of $z$, or its part on those of $z'$, does. So
 C(z + z') &= C(z) + C(z'),\\
 D(z + z') &= \bigl(D(z) + C(z')\bigr) \cup \bigl(C(z) + D(z')\bigr),
 \end{leftdisplay}
-where $K + K'$ is the set of the sums $\kappa + \kappa'$ with $\kappa \in
-K$ and $\kappa' \in K'$. For points $u$ of $R$ and $v$ of $S$, read on $R
-\otimes S$, the coordinates of $R$ and of $S$ are disjoint, and this
-reads
+where the sum of two sets of vectors is the set of the sums of a vector
+of the first and one of the second. For points $u$ of $R$ and $v$ of $S$,
+read on $R \otimes S$, the coordinates of $R$ and of $S$ are disjoint,
+and this reads
 \begin{leftdisplay}
 C(u + v) &= C(u) \oplus C(v),\\
 D(u + v) &= \bigl(D(u) \oplus C(v)\bigr) \cup \bigl(C(u) \oplus
@@ -604,10 +604,9 @@ the cone $C$ of the same series, so that $D(x_i) + C(x_i) = D(x_i)$.
   Lemma~\ref{types:lem-verdict}, a point passes $L_i + M_{ij}$ exactly
   when it passes $L_i$ and $M_{ij}$. The same holds for $L'_j + M_{ij}$.
 \item[(M2)] If $x_i(\emptyconf) > 0$, a point $w$ that passes $L_i$ and
-  some $M_{ij}$ passes $x_i$, by Lemma~\ref{types:lem-verdict}: $w$ is
-  not impossible, nor is $x_i$, which passes the points of $U$; $C(w)$
-  misses $D(L_i)$, which contains $D(x_i) \oplus
-  0$; $D(w)$ misses $C(M_{ij})$, which contains $C(x_i) \oplus 0$; and
+  some $M_{ij}$ passes $x_i$, by Lemma~\ref{types:lem-verdict}: neither $w$
+  nor $x_i$ is impossible; $C(w)$ misses $D(L_i)$, which contains $D(x_i)
+  \oplus 0$; $D(w)$ misses $C(M_{ij})$, which contains $C(x_i) \oplus 0$; and
   $x_i(\emptyconf) > 0$. The same holds for $y_j$.
 \item[(M3)] If $x_i(\emptyconf) = 0$, let $L^\circ_i$ be $L_i$ without
   its clause $\emptyconf$; it has the cones of $L_i$. By the cones of
@@ -656,12 +655,11 @@ and $f_j$ and the cones $K_{ij}$ be as in
 Section~\ref{types:sec-presentations}; let $K$ be the union of the cones
 $K_{ij}$. The cone $C(x_i)$ is the half-line of $e_i$, and $C(y_j)$ that
 of $f_j$; their cones $D$ are empty, and they have no weight at
-$\emptyconf$. The main case holds, as $\emptyconf$ satisfies $U$ and
-$V$, and $x_1$ and $y_1$ satisfy $\pol(U)$ and $\pol(V)$. The marked
-lifts are $\emptyconf$ alone, which every point that passes $x_1$ passes,
-as it is not impossible; and $C(M_{ij}) = K_{ij}$. So the $mn + m + n$
-tests $x_i$, $y_j$ and $M_{ij}$ form a test basis of $W$. The point
-$\emptyconf$ passes
+$\emptyconf$. The main case holds, as $\emptyconf$ satisfies $U$ and $V$,
+and $x_1$ and $y_1$ satisfy $\pol(U)$ and $\pol(V)$. The marked lifts are
+$\emptyconf$ alone, which every point that passes $x_1$ passes, as it is
+not impossible; and $C(M_{ij}) = K_{ij}$. So the $mn + m + n$ tests $x_i$,
+$y_j$ and $M_{ij}$ form a test basis of $W$. The point $\emptyconf$ passes
 them, by Lemma~\ref{types:lem-verdict}, and so satisfies $W$; so a test of
 $W$, one that satisfies $\pol(W)$, is not impossible. Let $B$ be a finite
 test basis of $W$; its tests are tests of $W$ (\compIII, Lemma
@@ -720,9 +718,8 @@ Lemma~\ref{types:lem-verdict}, so $z$ passes it; as $z(\emptyconf) = 0$,
 this gives $C(z) \ne \{0\}$. By Step~1, $C(z) \subseteq K_{kl}$ for some
 $k$ and $l$. If $k \ne i$, then $K_{kl}$ lies in $C(w^N)$, which
 contains $e_k$ and $f_l$, and $C(z) \cap C(w^N) = C(z) \ne \{0\}$; so
-$C(z) \subseteq K_{il}$. A
-combination of the generators of $C(w^N)$ that lies in $K_{il}$ uses
-only $f_l$ and $N e_i + f_l$, so
+$C(z) \subseteq K_{il}$. A combination of the generators of $C(w^N)$
+that lies in $K_{il}$ uses only $f_l$ and $N e_i + f_l$, so
 \begin{leftdisplay}
 C(w^N) \cap K_{il} &= \{\lambda e_i + \mu f_l : \lambda \ge 0,\ \mu \ge
   \lambda / N\}.
