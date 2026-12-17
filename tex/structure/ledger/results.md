@@ -190,7 +190,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-174](#str-174) | Question 9.4 |  | other |  | [sections/s9-conclusion.tex:242](../sections/s9-conclusion.tex#L242) |
 | [STR-175](#str-175) | Proposition 9.5 | Rings | by hand |  | [sections/s9-conclusion.tex:255](../sections/s9-conclusion.tex#L255) |
 | [STR-176](#str-176) | Question 9.6 |  | open |  | [sections/s9-conclusion.tex:282](../sections/s9-conclusion.tex#L282) |
-| [STR-177](#str-177) | Question 9.7 |  | open |  | [sections/s9-conclusion.tex:330](../sections/s9-conclusion.tex#L330) |
+| [STR-177](#str-177) | Question 9.7 |  | open |  | [sections/s9-conclusion.tex:332](../sections/s9-conclusion.tex#L332) |
 | [STR-178](#str-178) | Lemma A.1 | Variables outside the equations | partly Lean | 2 | [sections/app-proofs-calculus.tex:110](../sections/app-proofs-calculus.tex#L110) |
 | [STR-179](#str-179) | Lemma A.2 | The support after execution | by hand |  | [sections/app-proofs-remember.tex:156](../sections/app-proofs-remember.tex#L156) |
 | [STR-180](#str-180) | Lemma A.3 |  | partly Lean | 2 | [sections/app-proofs-context.tex:93](../sections/app-proofs-context.tex#L93) |
@@ -5279,7 +5279,7 @@ Are there such programmes with finitely many clauses?
 
 <a id="str-177"></a>
 
-- Label `q:groups-plain`; [sections/s9-conclusion.tex:330–336](../sections/s9-conclusion.tex#L330); Section 9.2 (Minimality and full abstraction).
+- Label `q:groups-plain`; [sections/s9-conclusion.tex:332–338](../sections/s9-conclusion.tex#L332); Section 9.2 (Minimality and full abstraction).
 - Status: open
 - Fingerprint `0b8f1f56b3f1cec2`.
 
