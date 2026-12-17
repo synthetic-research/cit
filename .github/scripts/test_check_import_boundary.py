@@ -304,6 +304,10 @@ class PackageTest(unittest.TestCase):
         self.assertLessEqual({"core:Ground", "core:Execution", "core:Interactions",
                               "core:Terms/Unification", "core:Terms"},
                              package_reach("Lists/AtOne"))
+        # The connection I2: the series at 1 are a model of the rules of execution, in
+        # Lists/AtOne/Prog/, which reaches both; Lists/AtOne/ itself does not reach the rules.
+        self.assertLessEqual({"Lists/AtOne", "ExecutionRules"}, package_reach("Lists/AtOne/Prog"))
+        self.assertNotIn("ExecutionRules", package_reach("Lists/AtOne"))
 
 
 class LeanImportsTest(unittest.TestCase):
