@@ -44,7 +44,8 @@ normal form is taken as the definition here; the three-party test is
 * **Theorem D(3)** (`RootsData.not_realised_by_functor`): in particular, no functor from `P`
   realises `⊥^rts` at any focus; with the identity functor this is Paper III's sentence "no focus
   gives it" (`RootsData.not_realised_by_focus`).
-* **Theorem D(4): the canonical host** (`RootsData.canonical`). In `P × BM`, with
+* **Theorem D(4): the canonical host** (`RootsData.canonical`, and with (E1) and (E2) as a
+  structure, `RootsData.canonicalRespectsTensor`). In `P × BM`, with
   `ι(f) := (f, ρ(f))` and the focus `F_rts(s, K) := (s = δ_K)`, (E3) holds for every pair
   (`RootsData.canonical_realises`); (E2 at `I`) holds exactly when `ρ(ζ) = 1`. (E1) holds exactly
   when the roots of a tensor product are the product of the roots
@@ -485,6 +486,56 @@ theorem RootsData.focus_comp_comp_iff {M : Type w} [CommMonoid M] (r : RootsData
     ι.focus (ι.map u ≫ ι.map f ≫ ι.map y) ↔ r.Orth3 u f y :=
   r.focus_comp_comp_iff_of_fold ι u f y hp hq hroots
     (E.map_foldPoint_comp_map_foldMap hwη hwε hη hε u f y)
+
+/-- **Theorem D(4): `Prog^rt` respects sums and wires** (Theorem D, being placed in Paper III
+(Logic) Section 3.3): the canonical encoding `ι(f) = (f, ρ(f))` into `P × BM` satisfies (E1) and
+(E2) with identity comparisons, when roots multiply on tensors and wires have the roots `1` and
+leave the roots of what they wire unchanged. -/
+def RootsData.canonicalRespectsTensor {M : Type w} [CommMonoid M] (r : RootsData P (𝟙_ P) M)
+    (hid : r.roots (𝟙 (𝟙_ P)) = 1) (IsWire : ∀ {X Y : P}, (X ⟶ Y) → Prop)
+    (isWire_id : ∀ X : P, IsWire (𝟙 X)) (isWire_leftUnitor_hom : ∀ X : P, IsWire (λ_ X).hom)
+    (isWire_leftUnitor_inv : ∀ X : P, IsWire (λ_ X).inv)
+    (roots_wire : ∀ {X Y : P} (w : X ⟶ Y), IsWire w → r.roots w = 1)
+    (roots_wire_comp_wire : ∀ {W X Y Z : P} (w : W ⟶ X) (g : X ⟶ Y) (w' : Y ⟶ Z), IsWire w →
+      IsWire w' → r.roots (w ≫ g ≫ w') = r.roots g)
+    (roots_tensorHom : ∀ {X Y X' Y' : P} (f : X ⟶ Y) (g : X' ⟶ Y'),
+      r.roots (f ⊗ₘ g) = r.roots f * r.roots g) :
+    (r.canonical hid).RespectsTensor where
+  IsWire := IsWire
+  isWire_id := isWire_id
+  isWire_leftUnitor_hom := isWire_leftUnitor_hom
+  isWire_leftUnitor_inv := isWire_leftUnitor_inv
+  μ _ _ := Iso.refl _
+  ε₀ := Iso.refl _
+  map_tensorHom f g := by
+    refine ((r.canonical_map_tensorHom_iff hid f g).2 (roots_tensorHom f g)).trans ?_
+    exact ((Category.id_comp _).trans (Category.comp_id _)).symm
+  map_id X := Prod.hom_ext rfl (OneObject.hom_ext (roots_wire _ (isWire_id X)))
+  map_leftUnitor_hom X := by
+    apply Prod.hom_ext
+    · show (λ_ X).hom = 𝟙 (𝟙_ P ⊗ X) ≫ 𝟙 (𝟙_ P) ▷ X ≫ (λ_ X).hom
+      simp
+    · apply OneObject.hom_ext
+      show r.roots (λ_ X).hom = OneObject.toElem (𝟙 (OneObject.star M) ≫
+        𝟙 (OneObject.star M) ▷ OneObject.star M ≫ (λ_ (OneObject.star M)).hom)
+      simp [roots_wire _ (isWire_leftUnitor_hom X)]
+  map_leftUnitor_inv X := by
+    apply Prod.hom_ext
+    · show (λ_ X).inv = (λ_ X).inv ≫ 𝟙 (𝟙_ P) ▷ X ≫ 𝟙 (𝟙_ P ⊗ X)
+      simp
+    · apply OneObject.hom_ext
+      show r.roots (λ_ X).inv = OneObject.toElem ((λ_ (OneObject.star M)).inv ≫
+        𝟙 (OneObject.star M) ▷ OneObject.star M ≫ 𝟙 (OneObject.star M))
+      simp [roots_wire _ (isWire_leftUnitor_inv X)]
+  map_wire_comp_wire w g w' hw hw' := by
+    have h2 : r.roots (g ≫ w') = r.roots g * r.roots w' := by
+      have h := roots_wire_comp_wire (𝟙 _) g w' (isWire_id _) hw'
+      rw [Category.id_comp] at h
+      rw [h, roots_wire w' hw', mul_one]
+    have h1 : r.roots (w ≫ g ≫ w') = r.roots w * r.roots (g ≫ w') := by
+      rw [roots_wire_comp_wire w g w' hw hw', roots_wire w hw, one_mul, h2,
+        roots_wire w' hw', mul_one]
+    rw [(r.canonical_map_comp_iff hid w (g ≫ w')).2 h1, (r.canonical_map_comp_iff hid g w').2 h2]
 
 end RespectsTensor
 
