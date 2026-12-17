@@ -1267,3 +1267,558 @@ meets $f \circ v$ in a series whose coefficient at the configuration of the
 plain terms of $E$ is at least $f(E) \, m^{-k} > 0$, where $k$ is the
 number of literals of $\mathrm{out}(E)$. As this configuration is not
 $\emptyconf$, this contradicts~$(\dagger)$. \qed
+
+\subsubsection{The proofs of Section~\ref{proofs:sec:rec}}\label{proofs:app-rec}
+
+At $\Frec$ the accepted scalars are the series $a_K = K + \rec(K)$, for the
+record-free configurations $K$ without literals. The clauses of $a_K$
+without $\ksym$ are $K$ alone, with the weight $1$, and every term of its
+other clauses has the form $\ksym(t)$; so a \emph{mixed} configuration, one
+that has a term containing $\ksym$ and a term not of the form $\ksym(t)$,
+has the weight $0$ in every accepted scalar. As weights are positive, when
+the outcome of an execution is accepted, none of its accepted interactions
+has a mixed residual. The clauses with $\ksym$ of $a_K$ form $\rec(K)$,
+which fixes $K$ (Theorem~\ref{observation:thm-rec}(1)), and $\Lz$ is
+cancellative, as a free commutative monoid. We use the covers of
+Section~\ref{sec:measurement}: if an accepted interaction has a link that
+is not a bridge, its $d$-fold covers are accepted interactions with $d$
+times as many instances of each clause; when every clause has the weight
+$1$, their classes have an infinite total weight.
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:rec-wire}.} The tests
+$x^{l,m}$, $x_{c_0}$, $x_{c_1}$ and $x_*$ of
+Proposition~\ref{proofs:prop:wire} meet $w$ in $\emptyconf = a_{\emptyconf}$,
+so they pass $w$, and a point $r$ in the closure of $\eqto{w}$ meets each
+of them in an accepted scalar, whose weights are integers. By the
+computation in the proof of Proposition~\ref{proofs:prop:wire}(1),
+$x^{l,m} \circ r = (1 - lm) \emptyconf + \sum_E r(E) \, l^{i_E} m^{j_E} \,
+[P_E]$. For a configuration $P$ without literals, let $f_P(l, m)$ be the
+weight of $x^{l,m} \circ r$ at $P$. Its value at $l = m = 1$, the total
+weight of the clauses $E$ with $[P_E] = P$, is an integer, so the series
+converges uniformly on $[0, 1]^2$, and $f_P$ is continuous there. On the
+connected set $(0, 1]^2$ it takes integer values, so it is constant, equal
+to its value at $l = m = 0$, the weight of $\emptyconf + \lfree(r)$ at $P$.
+Hence $x^{l,m} \circ r = \emptyconf + \lfree(r) = a_K$ for some $K$. Its
+weight at the record-free configuration $\emptyconf$ is at least $1$, so $K
+= \emptyconf$, $a_K = \emptyconf$, $\lfree(r) = \zs$ and $x^{l,m} \circ r =
+\emptyconf$ for all $l$ and $m$. The proof of
+Proposition~\ref{proofs:prop:wire}(1) then shows that $r$ has no plain
+terms and that $x_{c}$ and $x_*$ meet $r$ in multiples $\lambda \emptyconf$,
+which $\Frec$ accepts only for $\lambda = 1$. So $r$ meets the four kinds
+of tests in $\emptyconf$, and the rest of that proof gives $r = w$. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:genuine-wire}.} By
+Lemma~\ref{observation:lem-roots}, a genuine test $T$ passes a genuine
+point $r$ exactly when $T \circ r = \rts(r) \, \rts(T)$, one configuration
+with the weight $1$; the tests $T_i$ have no plain terms, so this asks
+$T_i \circ r = \rts(r)$. The clause $\emptyconf$ of $T_1$ and of $T_4$
+adds itself to an outcome (Lemma~\ref{interfaces:lem-scalars}(3)), and the
+other clauses of $T_1, \dots, T_4$ have one literal each, so these tests
+meet a point clause by clause (Lemma~\ref{lem:stars}).
+
+\emph{The tests pass $w$.} $T_1$ meets $w$ in $\emptyconf$, as no clause
+of $T_1$ caps the literal $\sy a_2^+(y)$ of $w$; $T_2$ and $T_3^c$ meet it
+in one solvable capping, with the residual $\emptyconf$; and $T_4$ in
+$\emptyconf$, as the capping of $w$ asks $y \eqd c_0$ and $y \eqd c_1$. Let
+$C := [\sy a_1^+(y), \sy a_1^+(y')]$. In an accepted interaction of $T_5$
+and $w$, each instance of $w$ is linked on $\sy a_2$ to an instance of
+$[\sy a_2^-(y)]$ and on $\sy a_1$ to an instance of $C$, and both literals
+of that instance are linked to instances of $w$; so the interaction is one
+instance of $C$, two of $w$ and two caps, a tree, solvable, with the
+residual $\emptyconf$ and no automorphism but the identity. So $T_5 \circ w
+= \emptyconf$, and likewise $T_6 \circ w = \emptyconf$. As $\rts(w) =
+\emptyconf$, the seven tests pass $w$.
+
+\emph{A genuine point $r$ that passes them is $w$.} (1) $T_1 \circ r$ has
+a weight at least $1$ at $\emptyconf$, so $\rts(r) = \emptyconf$: $r$ has
+no plain terms, and a clause of $r$ without literals would be
+$\emptyconf$, raising this weight above $1$. (2) $T_2$ meets each clause
+of $r$ in one capping, solvable as the arguments of the caps are variables
+of their own, with the residual $\emptyconf$; so $T_2 \circ r = (\sum_E
+r(E)) \, \emptyconf$, and as the weights are integers, $r$ is one clause
+$E$ with the weight $1$. (3) $T_3^c \circ E$ is $\emptyconf$ if the
+arguments of $E$ unify with $c$ at once, and $\zs$ otherwise; so every
+argument unifies with $c_0$ and with $c_1$, and it is a variable. (4) $T_4
+\circ E = 2 \emptyconf$ if the capping that sets the arguments on $\sy
+a_1$ to $c_0$ and those on $\sy a_2$ to $c_1$ is solvable; so some
+variable of $E$ occurs at a literal on $\sy a_1$ and at one on $\sy a_2$.
+(5) Let $E$ have $p$ literals on $\sy a_1$, and take an accepted
+interaction of $T_5$ and $E$. Its instances of $[\sy a_2^-(y)]$ are
+leaves; without them it has $n_E$ instances of $E$ and $n_C$ of $C$,
+joined by $p n_E = 2 n_C$ links. If it is a tree, $p n_E = n_E + n_C - 1$,
+so $n_E (2 - p) = 2$, which fails for $p \ge 2$. So, for $p \ge 2$, either
+there is no accepted interaction, and $T_5 \circ E = \zs$, or one has a
+link that is not a bridge, and its covers, with the residual $\emptyconf$,
+give $T_5 \circ E$ an infinite weight at $\emptyconf$. Neither is
+$\emptyconf$, so $p = 1$; and $T_6$, with $\sy a_2$ for $\sy a_1$, leaves
+one literal on $\sy a_2$. By~(3) and~(4), $E = [\sy a_1^-(y), \sy a_2^+(y)]
+= w$. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:rec-atom}.} Write $u_n :=
+p_{[\nil]^n}$ and $Q_M := [\sy a^+(y)] \, M$, so that $p_M = Q_M +
+\rec(M)$. By Lemmas~\ref{interfaces:lem-scalars}(3) and~\ref{lem:stars},
+whose last sentence applies as $y$ occurs once in $Q_M$, a test $x$ meets
+$p_M$ in
+\begin{leftdisplay}
+&x \circ p_M = \textstyle\sum_F x(F) \, \pt(F) \, M^{k_F} + \rec(M),
+\end{leftdisplay}
+over the clauses $F$ of $x$, where $k_F$ is the number of literals of $F$;
+a clause without literals gives itself.
+
+(1) \emph{Tests.} Let $x$ pass every $u_n$, with $x \circ u_n = a_{K_n}$.
+For $n \ge 1$ and a clause $F$ with literals, $\pt(F) \, [\nil]^{n k_F}$
+contains $\nil$, so $\pt(F)$ is record-free. So the clauses with $\ksym$ of
+$x \circ u_n$ are those of $\lfree(x)$ and $n [\ksym(\nil)] =
+\rec([\nil]^n)$; with $n = 0$ the former are $\rec(K_0)$, so $\rec(K_n) =
+\rec(K_0 [\nil]^n)$ and $K_n = K_0 [\nil]^n$. The record-free part of $x
+\circ u_n$ is therefore $K_0 [\nil]^n$, with the weight $1$:
+\begin{leftdisplay}
+&L + \textstyle\sum_F x(F) \, \pt(F) \, [\nil]^{n k_F} = K_0 [\nil]^n
+  \qquad (n \ge 0),
+\end{leftdisplay}
+where $L$ is the record-free part of $\lfree(x)$ and $F$ runs over the
+clauses with literals. As $K_0 \ne K_0 [\nil]$, the cases $n = 0$ and $n =
+1$ give $L = \zs$; then $n = 0$ gives $\pt(F) \simeq K_0$ for every $F$
+and $\sum_F x(F) = 1$, and $n = 1$ gives $k_F = 1$. So $x = \sum_F x(F) \,
+F + \rec(K_0)$ lies in $\mathcal P$. Conversely, a series of $\mathcal P$
+meets $u_n$ in $K [\nil]^n + \rec(K) + \rec([\nil]^n) = a_{K [\nil]^n}$.
+So the polar of the $u_n$ is $\mathcal P$.
+
+\emph{Points.} A series of $\mathcal P$ meets $p_M$ in $K M + \rec(K) +
+\rec(M) = a_{K M}$. So $\mathcal P$, the polar of the $u_n$, is also the
+polar of all the $p_M$, the tests of $A$, and each $p_M$ is a point.
+Conversely, let $r$ pass
+every test in $\mathcal P$. By Lemma~\ref{lem:stars}, the test $[\sy
+a^-(y)] \, K + \rec(K)$ meets $r$ in $\sum_G r(G) \, \pt(G) \, K^{k_G} +
+\lfree(r) + \rec(K)$, over the clauses $G$ of $r$ with literals. With $K =
+\emptyconf$ and $K = [\nil]$, the argument above gives $\lfree(r) =
+\rec(M_0)$ for a record-free $M_0$, $k_G = 1$, $\pt(G) \simeq M_0$ and
+$\sum_G r(G) = 1$. Let $G = [\sy a^+(t_G)] \, \pt(G)$. The test $[\sy
+a^-(c)]$, in $\mathcal P$, meets $r$ in $\rec(M_0)$ plus the sum of $r(G)
+\, \pt(G)[\theta_G]$ over the clauses $G$ whose argument unifies with $c$,
+with the unifier $\theta_G$; accepted, it is $a_{M_0}$. So every $t_G$
+unifies with $c_0$ and with $c_1$, and is a variable, and $\pt(G)$ with $c$
+put for $t_G$ is a variant of $M_0 \simeq \pt(G)$; as putting a ground term
+for a variable that occurs lowers the number of variables, $t_G$ does not
+occur in $\pt(G)$. So every $G$ is a variant of $Q_{M_0}$, and $r =
+p_{M_0}$.
+
+(2) By Lemma~\ref{lem:stars}, $g \circ p_M = [\sy a'^+(y), \nil] \, M +
+\rec(M)$, from one capping, so $\hat g \circ p_M = [\sy a'^+(y)] \, M
+[\nil] + \rec(M) + \rec([\nil]) = p_{M [\nil]}$, relabelled to $\sy a'$
+(Theorem~\ref{observation:thm-rec}(1)). So $\hat g$ sends the points of $A$
+to points of $A$, and it is a map $A \to A$
+(Theorem~\ref{thm:intervals}(4)), with $\lfree(\hat g) = [\ksym(\nil)] \ne
+\zs$. And $A$ has the point $p_\emptyconf$ and the test $[\sy a^-(y)]$.
+
+(3) By stability (Proposition~\ref{prop:lattice}(1)) and~(1), the tests of
+$D$ are the series that meet in accepted scalars all the sums $u + x + v +
+y$, read on $\sy o_1, \dots, \sy o_4$, of points $u = p_M$ and $v = p_{M'}$
+and tests $x$ and $y$ in $\mathcal P$, with the records $\rec(K)$ and
+$\rec(K')$. By Lemma~\ref{lem:stars}, $h$ meets such a sum in the cappings
+of its clause by $Q_M$, a clause $F$ of $x$, $Q_{M'}$ and a clause $G$ of
+$y$. Their equations bind the four variables $y_j$ of $h$, one each, so
+they are solvable, with the residuals $M \, \pt(F) \, M' \, \pt(G) \simeq
+M K M' K'$ and the weights $x(F) \, y(G)$, which add up to $1$. So $h$
+meets the sum in $M K M' K' + \rec(M) + \rec(K) + \rec(M') + \rec(K') =
+a_{M K M' K'}$, and it is a test of $D$. With $M = M' = K = K' =
+\emptyconf$, the sum $g_0$ meets $h$ in $\emptyconf$, so, by
+Lemma~\ref{proofs:lem:shifted}, $\pi + c$ is a point only if $\Frec$
+accepts $\emptyconf + c$, which forces $c = \zs$, as in the proof of
+Theorem~\ref{proofs:thm:rec-wire}. By Lemma~\ref{lem:stars}, $\lambda \pi$
+sends $g_0$ to $\lambda g_0$, read on $\sy o_1, \dots, \sy o_4$, which $h$
+meets in $\lambda^4 \emptyconf$, rejected for $\lambda \ne 1$; so $\lambda
+\pi$ is not a map $D \to D$, nor a point of $D^* \tm D$
+(Theorem~\ref{thm:interval-formulas}(2)). \qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:rec-count}.} We label each
+instance by the series, $\rho$ or some $\tau_j$, that it comes from; the
+weight of a class, a product of sums of weights, is the sum of the weights
+of its labelled classes, by the orbit--stabiliser count. For each $j$, let
+$M_j$ be $\emptyconf$ or $[\nil]$, and write $\vec M$ for the family. The
+$M_j$ are ground and have no literals, so the accepted interactions of
+$\rho + \sum_j \tau_j M_j$ on $R$ are those of $\rho + \sum_j \tau_j$,
+with the same weights and automorphisms, and one with $n_{\Gamma, j}$
+instances from $\tau_j$ and the residual $R_\Gamma$ gets the residual
+$R_\Gamma \prod_j M_j^{n_{\Gamma, j}}$; the clauses of the $\rec(M_j)$
+have no literals, and each is an accepted interaction alone. Let $n_\Gamma
+:= \sum_j n_{\Gamma, j}$.
+
+With every $M_j = [\nil]$, the residual of an accepted $\Gamma$ with
+$n_\Gamma \ge 1$ has the term $\nil$, and it is not mixed; so $R_\Gamma$ is
+record-free. Let $Z$ and $P$ be the contributions to the outcome of the
+accepted $\Gamma$ with $n_\Gamma = 0$ whose residuals are record-free and
+contain $\ksym$, respectively, and $N_{\vec M}$ that of those with
+$n_\Gamma \ge 1$. The outcome $Z + P + N_{\vec M} + \sum_j \rec(M_j)$ is
+accepted, so it is $a_{K(\vec M)}$ for a record-free $K(\vec M)$, and its
+clauses with $\ksym$ give
+\begin{leftdisplay}
+&\rec\bigl(K(\vec M)\bigr) = P + \textstyle\sum_j \rec(M_j).
+\end{leftdisplay}
+With every $M_j = \emptyconf$ this is $P = \rec(K_0)$, where $K_0$ is
+$K(\vec M)$ for this family. So $\rec(K(\vec M)) = \rec(K_0 \prod_j M_j)$,
+as $\rec$ is a monoid map, and $K(\vec M) = K_0 \prod_j M_j$, as it is
+injective. The record-free part of the outcome is then $Z + N_{\vec M} =
+K_0 \prod_j M_j$, with the weight $1$. As $Z$ does not depend on $\vec M$,
+it lies at $K_0$ and at $K_0 [\nil]^m$, which differ as $m \ge 1$; so $Z =
+\zs$, which proves~(2). With every $M_j = \emptyconf$, $N_{\vec M} = K_0$:
+the residuals of the $\Gamma$ with $n_\Gamma \ge 1$ are variants of $K_0$,
+and their weights add up to $1$. With $M_j = [\nil]$ for one $j$ and
+$\emptyconf$ for the others, the residual $R_\Gamma [\nil]^{n_{\Gamma,
+j}}$ of each such $\Gamma$, a variant of $K_0 [\nil]^{n_{\Gamma, j}}$, is
+a variant of $K_0 [\nil]$; so $n_{\Gamma, j} = 1$. If such a $\Gamma$ had
+a link that is not a bridge, its $2$-fold cover would be an accepted
+interaction with two instances from each $\tau_j$; so $\Gamma$ is a tree.
+This proves~(1).
+
+(3) As $x$ is a test of $A[\mathcal Q]$, $\Frec$ accepts $(x + Q M +
+\rec(M))_{\{\sy a\}}$ for $M = \emptyconf$ and $M = [\nil]$, so~(1)
+and~(2) apply, with $\rho := x$ and $\tau_1 := Q$. The clauses of $x$ have
+the sign $-$ on $\sy a$, so they cannot be linked to each other, and an
+accepted interaction without an instance of $Q$ is a clause of $\lfree(x)$
+alone; by~(2), $\lfree(x) = \rec(K_0)$, and we let $L_x := K_0$. An
+accepted interaction with an instance of $Q$ has one, by~(1), and is a
+tree; its other instances, of clauses of $x$, are linked only to it, so
+each has one link and, being complete, one literal. For $E$ as in~(3),
+$E$ takes no part in the equations, so the accepted interactions of $x +
+Q E$ are those of $x + Q$, with the residual multiplied by $E$ when they
+have an instance of $Q$; by~(1), $(x + Q E)_{\{\sy a\}} = E \, L_x +
+\rec(L_x)$. With the signs exchanged, the same holds for a point of
+$A^{[\mathcal Q]}$ and $Q^- E$. \qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:rec-blocks}.} For a leaf $i$,
+let $V_i$ be the generators of its points if $i$ is generated, and all its
+points if it is polar, so that its points form $\cl(V_i)$. For a set $b$
+of leaves, let $V_b$ be the predicate of the sums $\sum_{i \in b} v^i$
+with $v^i$ in $V_i$; by stability (Proposition~\ref{prop:lattice}(1)), the
+points of $T_b$ form $\cl(V_b)$, on the interface $R_b$ of the leaves of
+$b$. Two facts at one leaf $i$ replace the computation $(*)$ of
+Appendix~\ref{proofs:app-compatible}:
+\begin{enumerate}
+\item[(L1)] for a record-free $M$ without literals, $\mu^i M + \aux^i +
+  \rec(M)$ is a test of $i$;
+\item[(L2)] for $v$ in $V_i$ and a configuration $E$ without literals at
+  $i$, with variables apart from $\mu^i$, executing $i$ in $v + \mu^i E +
+  \aux^i$ gives $E \, M_v + \rec(M_v)$, for a record-free $M_v$ that
+  depends on $v$ alone.
+\end{enumerate}
+At a polar leaf, $\mu^i$ is a shape $Q$ of the atom, relabelled to $i$
+with the sign of the tests of $i$, $\aux^i = \zs$, and $v$ is a test of
+$A[\mathcal Q]$ or a point of $A^{[\mathcal Q]}$, as the atom is the one or
+the other; so~(L2) is Lemma~\ref{proofs:lem:rec-count}(3), with $M_v :=
+L_v$, and~(L1) holds as $\mu^i M + \rec(M)$ is a generator of the tests
+of $i$. At a generated leaf, $v = Q M + \rec(M)$, relabelled, for a shape
+$Q$ of the atom, and we let $M_v := M$. Each clause of $\mu^i E + \aux^i$
+has one literal at $i$, so Lemma~\ref{lem:stars} applies. For $A_t$ and
+$A^t$, the clause $Q M$ has one literal, with the argument $t$, which
+unifies with that of $\mu^i$; the one capping is solvable, and its
+principal unifier binds no variable of $M$ or of $E$. For a counting atom,
+$Q$ is some $q_n$, and the only solvable choice of caps puts $\mu^i E$ at
+the literal with $c_0$ and $\aux^i$ at the $n - 1$ literals with $c_1$.
+Either way the outcome is $E \, M + \rec(M)$. Hence the series of~(L1),
+for a configuration $M'$, meets each generator $v$ of the points of $i$ in
+$M' M + \rec(M) + \rec(M') = a_{M' M}$, so it lies in the polar of the
+generators, the predicate of the tests of $i$.
+
+Executing the leaves of a block $b$ one after another, (L2), staging and
+independent parts (Lemma~\ref{interfaces:rules}) give $(**)$: for $v^i$
+in $V_i$ and a configuration $E$ without literals at the leaves of $b$,
+executing these leaves in $\sum_{i \in b} v^i + (\prod_{i \in b} \mu^i)
+E + \sum_{i \in b} \aux^i$ gives $E \, M_V + \rec(M_V)$, where $M_V :=
+\prod_{i \in b} M_{v^i}$, as $\rec$ is a monoid map.
+
+We prove (1) and~(2) by induction on $F$, as in the proof of
+Lemma~\ref{lem:closed-block-tests}, with $(**)$ in place of $(*)$. For
+\tgt\ types $G = (R, U_G, X_G)$ and $H = (S, U_H, X_H)$, $G \tp H$ has the
+points $\cl(U_G + U_H)$ and as tests the maps $G \to H^*$
+(Definition~\ref{def:tensors}), which, by staging, form $\pol(U_G + U_H)$,
+as $X_H = \pol(U_H)$ and $X_G = \pol(U_G)$; dually, $G \tm H$ has the
+points $\pol(X_G + X_H)$ and the tests $\cl(X_G + X_H)$. For a leaf, (1)
+is~(L1), and~(2) is clear.
+
+Let $F = G \tm H$. Its blocks are those of $G$ and those of $H$, so by~(1)
+for $G$ and $H$ the sum of the $\theta^b$ is a test of $G$ plus a test of
+$H$, a test of $F$. For~(2), let $b$ be a block of $G$, say. As $u$
+satisfies $\pol(X_G + X_H)$ and $\pol(X_G) = U_G$, executing the leaves of
+$H$ in $u$ and a test of $H$ gives a point of $G$, by staging. With the
+sum of the $\theta^{b'}$ of the blocks of $H$, a test of $H$ by~(1), this
+and~(2) for $G$ give~(2) for $F$.
+
+Let $F = G \tp H$, with the root blocks $b_G$ and $b_H$; the root block of
+$F$ is $b_G \cup b_H$, with a shift $M$, and its other blocks are those of
+$G$ and of $H$. For~(1), let $u^G$ be a point of $G$. By staging,
+executing the leaves of $G$ in $u^G + \sum_b \theta^b$ executes first
+those outside $b_G$, which gives a point $r$ of $T_{b_G}$, by~(2) for $G$,
+and then those of $b_G$, in $r$ and the morphism $\psi$ formed by
+$\theta^{b_G \cup b_H}$ and the $\theta^{b'}$ of the blocks of $H$ other
+than $b_H$. By~$(**)$, with $E := (\prod_{i \in b_H} \mu^i) M$, $\psi$
+sends each sum in $V_{b_G}$ to the sum of the $\theta^{b'}$ of the blocks
+of $H$, with the shift $M M_V$ at $b_H$, a test of $H$ by~(1) for $H$. The
+tests of $H$ form a closed predicate, so by transfer
+(Lemma~\ref{lem:transfer}) $\psi$ sends $r$ to a test of $H$. So $\sum_b
+\theta^b$ meets each $u^G + u^H$ in an accepted scalar, and lies in
+$\pol(U_G + U_H)$, the tests of $F$.
+
+For~(2), fix a block $b$, and let $h$ be the morphism from the interface
+of $F$ to $R_b$ that executes the leaves outside $b$ against the other
+$\theta^{b'}$. The points of $F$ form $\cl(U_G + U_H)$, so by transfer it
+suffices that $h$ sends each $u^G + u^H$ into the closed predicate
+$\cl(V_b)$. If $b$ is the root block, independent parts give $h \circ (u^G
++ u^H) = r^G + r^H$, where $r^G$ and $r^H$ satisfy $\cl(V_{b_G})$ and
+$\cl(V_{b_H})$, by~(2) for $G$ and $H$; and $\cl(V_{b_G}) + \cl(V_{b_H})
+\le \cl(V_{b_G} + V_{b_H}) = \cl(V_b)$, by stability. Otherwise $b$ is a
+block of $G$, say. Executing first the leaves of $H$ outside $b_H$ gives a
+point $r^H$ that satisfies $\cl(V_{b_H})$, by~(2) for $H$. The rest is a
+morphism $\Psi$ formed by $u^G$, the $\theta^{b'}$ of the blocks of $G$
+other than $b$ and $b_G$, and $\theta^{b_G \cup b_H}$. By~$(**)$, with $E
+:= (\prod_{i \in b_G} \mu^i) M$, and staging, $\Psi$ sends each sum in
+$V_{b_H}$ to the result of executing the leaves of $G$ outside $b$ in
+$u^G$ and the $\theta^{b'}$ of the blocks of $G$ other than $b$, with the
+shift $M M_V$ at $b_G$, which satisfies $\cl(V_b)$ by~(2) for $G$. By
+transfer, $\Psi$ sends $r^H$ into $\cl(V_b)$ too. \qed
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:rec-tight}.} Proof nets give
+uniform points (Lemma~\ref{lem:nets-uniform}). Conversely, let $u$ be a
+uniform point of a formula $F$. We follow steps (a) to~(e) of the proof of
+Theorem~\ref{thm:later}(3) (Appendix~\ref{proofs:app-compatible}), with
+recorded block tests in place of block tests. In each interpretation of
+Lemma~\ref{proofs:lem:rec-blocks}, the links of an interaction of $u +
+\sum_b \theta^b$ join instances of clauses of $u$ to instances of clauses
+of the $\theta^b$, as their signs at a leaf are opposite. The \emph{free
+interpretation} gives every atom $A_y$, with the single leaf parts $[\sy
+a_i^\mp(y_i)]$ and the shifts $\emptyconf$; its recorded block tests are
+the block tests of the free interpretation of
+Section~\ref{sec:slack-proofs}.
+
+(a) \emph{Records.} Fix an interpretation, a switching and leaf parts. By
+Lemma~\ref{proofs:lem:rec-blocks}(1), $\Frec$ accepts the outcome of $u$
+and the recorded block tests, for all shifts. So
+Lemma~\ref{proofs:lem:rec-count} applies, with $\rho$ the sum of $u$ and
+of the auxiliary clauses, the main clauses as the $\tau_j$, and the shifts
+as the $M_j$: an accepted interaction with an instance of a main clause
+has one instance of each, is a tree, and has a record-free residual; the
+residuals of these are variants of one record-free $K_0$, and their
+weights add up to $1$, so there is one; and the other accepted
+interactions have residuals that contain $\ksym$, and give $\rec(K_0)$.
+When the leaf parts are single, $\rho = u$, whose clauses cannot be linked
+to each other; so these others are the clauses of $\lfree(u)$ alone, and
+$\lfree(u) = \rec(K_0)$. And an accepted interaction with a main clause
+then has one link at each leaf, as each main clause has one literal at
+each leaf of its block, and the literals of $u$ at that leaf can be linked
+only to it.
+
+(b) \emph{In the free interpretation, the sets of leaves of the clauses of
+$u$ with literals form a partition of the leaves of $F$, and such a clause
+has one literal at each of its leaves.} This is step~(b) of that proof,
+with~(a) in place of its step~(a), for the clauses with literals: the
+interaction that links copies of the parts $\Gamma_i$ to the literals of a
+clause is accepted, as each new equation binds a variable of a block test
+that occurs once, so it has one instance of each block test, by~(a). Its
+residual
+need not be $\emptyconf$, and the plain terms are left to~(f).
+
+(c) \emph{Let $\omega_J$ be the total weight of the clauses of $u$ whose
+set of leaves is $J$, for each $J$ in the partition. Then $\prod_J \omega_J
+= 1$; with single leaf parts, in every interpretation, any choice of one
+clause for each $J$, with the main clauses, is an accepted interaction;
+and the plain terms of the clauses of $u$ with literals are record-free.}
+By (a) and~(b), with single leaf parts, an accepted interaction with a
+main clause is such a choice, with its links determined, and its only
+automorphism is the identity (Lemma~\ref{lem:free-action}). In the free
+interpretation all choices are accepted, as in step~(c) of that proof, and
+their weights add up to $\prod_J \omega_J$, which is therefore $1$,
+by~(a). So, in every interpretation with single leaf parts, the accepted
+choices and all the choices have the same total weight $1$, and all
+choices are accepted. Every clause of $u$ with literals lies in one, whose
+residual is record-free, by~(a), and contains its plain terms.
+
+(d) \emph{Every clause of $u$ with literals is a product of wires, each
+between a leaf $\alpha$ and a leaf $\alpha^*$ of the same atom, and of half
+wires, times record-free plain terms.} We apply~(c), and recall that only
+variables unify with both $c_0 = \nil$ and $c_1 = (\nil, \nil)$, and that
+different ground terms do not unify. A choice is solvable, so the
+arguments of a clause unify, all together, with those of the leaf parts at
+its leaves.
+\begin{itemize}
+\item In the free interpretation, with the leaf parts $[\sy a_i^-(c_0)]$
+  at all leaves $\alpha$, and then with $[\sy a_i^-(c_1)]$, every argument
+  of $u$ at a leaf $\alpha$ unifies with $c_0$ and with $c_1$, so it is a
+  variable. With $A^y$ for every atom, and $[\sy a_j^+(c_0)]$, then $[\sy
+  a_j^+(c_1)]$, at all leaves $\alpha^*$, so is every argument at a leaf
+  $\alpha^*$.
+\item Let the atoms stand for $A_t$, for different ground terms $t$
+  without $\ksym$, with the leaf part $[\sy a_i^-(t)]$ at a leaf $\alpha$
+  and the shape $[\sy a_i^+(t)]$ at a leaf $\alpha^*$. As the terms of
+  different atoms differ, a variable of a clause occurs only at leaves of
+  one atom.
+\item In the free interpretation, with the leaf parts $[\sy a_i^-(c_0)]$
+  and $[\sy a_{i'}^-(c_1)]$ at two leaves $\alpha$ of a clause, a variable
+  of the clause occurs at one of them at most. With $A^y$ for every atom,
+  and the leaf parts $[\sy a_j^+(c_0)]$ and $[\sy a_{j'}^+(c_1)]$ at two
+  leaves $\alpha^*$, it occurs at one leaf $\alpha^*$ at most.
+\end{itemize}
+So a variable at a literal of a clause occurs at no other literal of it,
+or at one more, at a leaf of the same atom with the other sign.
+
+(e) \emph{Every clause of $u$ with literals is one wire or one half wire,
+times record-free plain terms.} Let $F'$ be $F$ with each atom $\alpha$
+replaced by $\alpha_0 \tp \alpha_1$, and so $\alpha^*$ by $\alpha_0^* \tm
+\alpha_1^*$, and let $B$ be the \tgt\ tensor of two copies of $A_y$, on
+$\sy d_0$ and $\sy d_1$; by stability its points are the closure of the
+sums $p_M + p_{M'}$, on $\sy d_0$ and $\sy d_1$. Let
+\begin{leftdisplay}
+&f := [\sy a^-(c_0), \sy d_0^+(y)] + [\sy a^-(c_1), \sy d_1^+(y)],\\
+&g := [\sy d_0^-(y), \sy a^+(c_0)] + [\sy d_1^-(y), \sy a^+(c_1)].
+\end{leftdisplay}
+By Lemma~\ref{lem:stars}, $f$ sends each generator $[\sy a^+(c_0)] \, M +
+[\sy a^+(c_1)] \, M' + \rec(M M')$ of $A_{01}$ to $[\sy d_0^+(y)] \, M +
+\rec(M) + [\sy d_1^+(y)] \, M' + \rec(M')$, as $\rec(M M') = \rec(M) +
+\rec(M')$, and $g$ sends this back. By transfer
+(Lemma~\ref{lem:transfer}), $f$ sends the points of $A_{01}$ to points of
+$B$, and $g$ those of $B$ to points of $A_{01}$; so $f \colon A_{01} \to B$
+and $g \colon B \to A_{01}$ are maps (Theorem~\ref{thm:intervals}(4)).
+Interpret every atom of $F$ by $A_{01}$, and compose $u$ with a copy of $f$
+at each leaf $\alpha$ and of $g$, as a map $A_{01}^* \to B^*$, at each
+leaf $\alpha^*$. The connectives are functors
+(Theorem~\ref{thm:interval-formulas}(3)), so this gives a point $u'$ of
+$F'$ in the free interpretation, to which~(b) applies. Let a clause of $u$
+with literals have $k$ wires and half wires, which have distinct
+variables. By Lemma~\ref{lem:stars}, the copies of $f$ and $g$ cap it in
+$2^k$ solvable ways, one choice of $c_0$ or $c_1$ for each wire or half
+wire, and each gives a clause of $u'$ with a positive weight, which has
+one literal at each of the chosen new leaves. If $k \ge 2$, two choices
+that differ for one wire or half wire give two clauses of $u'$ whose sets
+of leaves meet without being equal, against~(b) for $u'$.
+
+(f) \emph{Every clause of $u$ with literals is one wire, of the weight $1$
+and without plain terms, and $\lfree(u) = \zs$.} Let every atom stand for
+$A_\#$, with the leaf parts of Section~\ref{proofs:sec:rec}: at a leaf
+$\alpha$, $\mu^i = [\sy a_i^-(c_0)]$ and $\aux^i = [\sy a_i^-(c_1)]$; at a
+leaf $\alpha^*$, a shape $q_n$. A half wire $[\sy a_i^+(z)] \, P$ at a
+leaf $\alpha$ and an instance of $\aux^i$ form an accepted interaction
+without a main clause, whose residual $P[z := c_1]$ is record-free,
+by~(c); this contradicts~(a). With $A^\#$ for every atom, the same holds
+at the leaves $\alpha^*$. So, by~(b) and~(e), the partition pairs each
+leaf $\alpha$ with a leaf $\alpha^*$ of the same atom, and every clause of
+$u$ with literals is the wire $w_J := [\sy a_i^+(z), \sy a_j^-(z)]$ of its
+pair $J = \{i, j\}$, times record-free plain terms.
+
+Now give the leaf $\alpha^*$ of each pair $J$ the shape $q_{n_J}$, with
+$n_J \in \{1, 2\}$. The literal of a clause of $u$ at this leaf can be
+linked only to the main clause that contains $q_{n_J}$, so every accepted
+interaction with a literal has a main clause, and one instance of each,
+by~(a); the others are the clauses of $\lfree(u)$ alone, so $\lfree(u) =
+\rec(K_0)$. Such an interaction assigns to each of the $n_J$ literals of
+$q_{n_J}$ an instance of a clause of $u$ with the leaves $J$, whose
+variable is set to $c_0$ at the first literal and to $c_1$ at the others;
+at the leaf $\alpha$ of $J$, this instance meets the main clause in the
+first case, and an instance of the auxiliary clause in the others.
+Conversely, every such assignment is complete and solvable, and it is
+connected: leaving out the instances at the other literals and their
+auxiliary clauses, which hang on the main clauses, leaves the graph of the
+blocks and the pairs, as in an accepted interaction, one of which exists
+by~(a). By Lemma~\ref{lem:free-action} it has no automorphism but the
+identity. So,
+by~(a), the assignments have the total weight $\prod_J \omega_J^{n_J} =
+1$, for every choice of the $n_J$, and every $\omega_J = 1$. Again by~(a),
+the residual of an assignment, the product of the plain terms of its
+instances, is a variant of $K_0$, which $\rec(K_0) = \lfree(u)$ fixes,
+whatever the $n_J$. Raising one $n_J$ from $1$ to $2$ adds the plain terms
+of one more instance, of any clause with the leaves $J$; so these are
+empty. Hence $K_0 = \emptyconf$, $\lfree(u) = \rec(\emptyconf) = \zs$, and
+$u = \sum_J w_J$.
+
+So $u$ is the series of a linking of $F$, with the weight $1$ on each
+wire. In the free interpretation, by~(a), an accepted interaction is a
+tree with one instance of each block test and of each wire, joined at the
+leaves; so the pairs and the blocks of any switching form a tree, and the
+linking is a proof net. \qed
+
+\paragraph{Proof of Remark~\ref{proofs:rem:gauge}.} Let $\alpha$ and
+$\beta$ both stand for $A$, let $z$ be a test of $D$, and let $g = u + x +
+v + y$ with $u = p_M$, $v = p_{M'}$ and $x$ and $y$ in $\mathcal P$.
+Multiplying the clauses with literals of an input by $\emptyconf$ or
+$[\nil]$ and adding the record of that factor gives a point or a test of
+$A$ again (Proposition~\ref{proofs:prop:rec-atom}(1)), so $z$ passes the
+result. So Lemma~\ref{proofs:lem:rec-count} applies, with $\rho$ the sum
+of $z$ and of the clauses without literals of the inputs, and the clauses
+with literals of the four inputs as the $\tau_j$: every accepted
+interaction of $z + g$ on the leaves of $D$ with a literal has exactly one
+instance of a clause with literals of each input, and each such clause has
+one literal. By Lemma~\ref{lem:stars}, $\pi_\lambda \circ g$ is $g$, read
+on $\sy o_1, \dots, \sy o_4$, with the clauses with literals of $u$
+multiplied by $\lambda$ and those of $x$ by $\lambda^{-1}$. So each
+accepted interaction of $z$ and $\pi_\lambda \circ g$ has the weight that
+it has with $g$, and $z \circ \pi_\lambda \circ g = z \circ g$, which
+$\Frec$ accepts. So $\pi_\lambda$ sends the sums $g$ to points of $D$, and
+by stability and transfer (Proposition~\ref{prop:lattice}(1),
+Lemma~\ref{lem:transfer}) every point of $D$; it is a map $D \to D$
+(Theorem~\ref{thm:intervals}(4)), that is, a point of $D^* \tm D$
+(Theorem~\ref{thm:interval-formulas}(2)). \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:rec-constants}.} (1)
+$\Frec$ absorbs only $\zs$ (Proposition~\ref{prop:classes}), so
+$\operatorname{Stab}(\Frec) = \eqto{\zs}$, and
+Propositions~\ref{prop:units} and~\ref{observation:units}(1) give $\unitp =
+(I, \eqto{\zs}, \Frec)$, which is $\cunitp$, and $\unitm = (I, \Frec,
+\eqto{\zs})$. On $I$, a test $t$ passes a point $s$ when $\Frec$ accepts
+$s + t$. The units are \tgt\ types, and, for \tgt\ types, the tensor and
+the par of \intv\ types are those of the proof of
+Lemma~\ref{proofs:lem:rec-blocks}: $G \tp H$ has the points $\cl(U_G +
+U_H)$ and the tests $\pol(U_G + U_H)$, and $G \tm H = (G^* \tp H^*)^*$. As
+$\Frec$ absorbs only $\zs$ and accepts $\emptyconf \ne \zs$, no scalar
+satisfies $\pol(\Frec + \Frec)$ (Proposition~\ref{observation:units}(4)).
+So $\unitm \tp \unitm$ has no test and all scalars as points, and $\unitp
+\tm \unitp = (\unitm \tp \unitm)^*$ is $0'$.
+
+(2) No scalar $s$ passes every scalar, as $\Frec$ rejects $s + 2
+\emptyconf$, whose weight at the record-free $\emptyconf$ is at least $2$;
+so $\pol(\true) = \false$. As $U_{\unitp} = \eqto{\zs}$, $\unitp \tp H$
+has the points $\cl(U_H) = U_H$ and the tests $\pol(U_H)$: it is $H$. As
+$U_{0'} = \false$, $0' \tp H$ has the tests $\pol(\false) = \true$ and the
+points $\pol(\true) = \false$: it is $0'$. Otherwise $G$ and $H$ are among
+$\unitm$ and $\top'$, whose points include $\Frec$; then $\pol(U_G + U_H)
+\le \pol(\Frec + \Frec) = \false$, and $G \tp H = \top'$. The par is dual,
+as $^*$ exchanges $\unitp$ with $\unitm$ and $\top'$ with $0'$.
+
+(3) A formula built from $\unitp$ and $\unitm$ alone has no atom, so it
+stands for the same type in every interpretation, one of the four by~(2),
+and its uniform points are the points of that type. A cut-free proof of it
+uses only the rules for $\unitp$, $\unitm$, $\tp$ and $\tm$, all on the
+object $I$; so its series is built from $\mathrm{id}_I = \zs$
+(Proposition~\ref{prop:units}) by composition and tensor, that is,
+execution and sum, which keep $\zs$. The values of $\unitm$, of the empty
+sequent, of $\unitm \tp \unitm$ and of $(\unitm \tp \unitm) \tm (\unitp
+\tm \unitp)$ are $\unitm$, $\unitm$, $\top'$ and $\top' \tm 0' = \top'$.
+The first three have no proof; the last is proved by a tensor of two
+proofs of $\vdash \unitm, \unitp$, followed by two pars. \qed
+
+\paragraph{Proof of Corollary~\ref{proofs:cor:rec-unit-laws}.} By
+Proposition~\ref{proofs:prop:rec-constants}(1), the tests of $\unitm$ and
+the points of $\unitp$ form $\eqto{\zs}$. So, for a \tgt\ type $G$, $G \tm
+\unitm$ has the tests $\cl(X_G + \eqto{\zs}) = X_G$, and $G \tp \unitp$
+the points $\cl(U_G + \eqto{\zs}) = U_G$; both are $G$, on the interface
+of $G$, and so are $\unitm \tm G$ and $\unitp \tp G$. By induction, $F'$
+stands for the type of $F$ in every interpretation, so the two have the
+same uniform points: by Theorem~\ref{proofs:thm:rec-tight}, the series of
+the proof nets of $F$. Each of these is the series of a proof of $F'$: in
+a cut-free proof of $F$, follow the rule that introduces each replaced
+subformula $G$ by the rule for $\unitm$ and a par, or by a tensor with the
+proof of $\vdash \unitp$, which add nothing to the series. Conversely, the
+proof of Theorem~\ref{thm:mell-sound}(1) applies to multiplicative linear
+logic with units, which a $*$-autonomous category interprets, the
+constants by its units; so the series of every proof of $F'$ is a uniform
+point of $F'$. \qed
+
+\paragraph{Proof of Remark~\ref{proofs:rem:record-foci}.} The proofs of
+Lemmas~\ref{proofs:lem:rec-count} and~\ref{proofs:lem:rec-blocks},
+Theorem~\ref{proofs:thm:rec-tight} and
+Corollary~\ref{proofs:cor:rec-count} use $\Frec$ and $\rec$ only through
+these facts: a mixed configuration has the weight $0$ in every accepted
+scalar; the clauses with $\ksym$ of $a_K$ form $\rec(K)$; $\rec$ is a
+monoid map, in the cappings of the generators and the shifts; and it is
+injective, in Lemma~\ref{proofs:lem:rec-count} and in~(f). With $r$ in
+place of $\rec$, a mixed configuration still has the weight $0$ in every
+accepted scalar, as the configurations of the values of $r$ have only terms
+of the form $\ksym(t)$, and the clauses with $\ksym$ of $K + r(K)$ form
+$r(K)$, as these configurations are nonempty. \qed

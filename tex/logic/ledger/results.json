@@ -106,10 +106,12 @@
     "thm:prog",
     "rem:dimension",
     "prop:tests",
+    "observation:prop-direct",
     "thm:later",
     "lem:stars",
     "proofs:lem:cut-out",
     "prop:finite-tests",
+    "proofs:thm:rec-tight",
     "copying:ex-clause",
     "thm:no-adjoint",
     "lem:packing",
@@ -219,10 +221,13 @@
    "cites_sections": [],
    "cited_by": [
     "prop:tests",
+    "observation:lem-roots",
+    "observation:thm-forced",
     "prop:compatible-maps",
     "cor:adjoints-tensor",
     "thm:plain-terms",
-    "lem:stars"
+    "lem:stars",
+    "proofs:lem:rec-blocks"
    ],
    "fingerprint": "beff06f12078802a",
    "proof_fingerprint": "ec54d712d25503fd",
@@ -404,6 +409,8 @@
    "cited_by": [
     "prop:trace",
     "interfaces:lem-scalars",
+    "observation:thm-recording",
+    "observation:thm-rec",
     "proofs:thm:factorisation",
     "lem:karoubi",
     "lem:cartesian",
@@ -638,6 +645,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "observation:thm-rec",
     "prop:lattice",
     "prop:fatal",
     "observation:units",
@@ -646,6 +654,8 @@
     "proofs:prop:lowering",
     "proofs:prop:wire",
     "proofs:prop:q-plus",
+    "proofs:prop:genuine-wire",
+    "proofs:prop:rec-atom",
     "copying:prop-infinite"
    ],
    "fingerprint": "5a00b7683c758b5e",
@@ -732,6 +742,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "observation:lem-roots",
     "prop:partitions",
     "cor:decide",
     "prop:undecidable"
@@ -742,16 +753,198 @@
    "checks": []
   },
   {
-   "id": "LOG-017",
+   "id": "LOG-140",
    "kind": "lemma",
    "name": "Lemma",
    "number": "3.4",
+   "title": "The third test on series",
+   "label": "observation:lem-roots",
+   "file": "sections/s3-observation.tex",
+   "line": 299,
+   "end_line": 304,
+   "section": "3.3",
+   "section_title": "Recording the roots",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s3-observation.tex",
+     "line": 307,
+     "end_line": 315
+    }
+   ],
+   "cites": [
+    "prop:tests",
+    "interfaces:rules"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "observation:prop-direct",
+    "observation:thm-recording",
+    "observation:thm-forced",
+    "proofs:prop:genuine-wire"
+   ],
+   "fingerprint": "0a8a93c44fa4756a",
+   "proof_fingerprint": "629004f233e3dadf",
+   "statement": "For a genuine point $u$ and a genuine test $x$ of $R$,\n\\begin{leftdisplay}\nx \\perp^{\\rts} u \\iff x \\circ u = \\rts(u) \\, \\rts(x).\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
+   "id": "LOG-141",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.5",
+   "title": "The third test does not move along morphisms",
+   "label": "observation:prop-direct",
+   "file": "sections/s3-observation.tex",
+   "line": 335,
+   "end_line": 344,
+   "section": "3.3",
+   "section_title": "Recording the roots",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s3-observation.tex",
+     "line": 347,
+     "end_line": 359
+    }
+   ],
+   "cites": [
+    "lem:free-action",
+    "observation:lem-roots"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "065ccb86eabfbd76",
+   "proof_fingerprint": "4eb018505b453966",
+   "statement": "Let $R := \\{\\sy a\\}$ and $S := \\{\\sy b\\}$, with the sign $+$, and let\n\\begin{leftdisplay}\nu := [\\sy a^+(c_0)], \\qquad v := [\\sy b^+(c_0)], \\qquad z := [\\sy a^-(y),\n  \\sy b^-(y), \\sy r(y)],\n\\end{leftdisplay}\nso that $z$ is a test of $R \\otimes S$. Then the test $(u + z)_R$ of $S$\npasses $v$, and the test $(v + z)_S$ of $R$ passes $u$, for\n$\\perp^{\\rts}$; but $z \\perp^{\\rts} u + v$ fails.",
+   "checks": []
+  },
+  {
+   "id": "LOG-142",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.6",
+   "title": "The recording category",
+   "label": "observation:thm-recording",
+   "file": "sections/s3-observation.tex",
+   "line": 386,
+   "end_line": 407,
+   "section": "3.3",
+   "section_title": "Recording the roots",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-observation.tex",
+     "line": 65,
+     "end_line": 95
+    }
+   ],
+   "cites": [
+    "thm:prog",
+    "observation:lem-roots",
+    "lem:stars"
+   ],
+   "cites_sections": [
+    "sec:measurement"
+   ],
+   "cited_by": [
+    "observation:thm-forced",
+    "observation:thm-rec"
+   ],
+   "fingerprint": "9b021405040cf237",
+   "proof_fingerprint": "e988aff6cdca8bd4",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item $\\Progr$ is a compact closed category, and its projections to\n  $\\Prog$ and to $\\mathbf{B}\\Lz$ are strict symmetric monoidal functors\n  that preserve duals.\n\\item For a genuine point $u$ and a genuine test $x$ of $R$, $\\iota(x)\n  \\circ \\iota(u) = \\bigl(x \\circ u,\\ \\rts(u) \\, \\rts(x)\\bigr)$; so $x\n  \\perp^{\\rts} u$ exactly when $\\Frts\\bigl(\\iota(x) \\circ\n  \\iota(u)\\bigr)$.\n\\item $\\iota$ preserves sums and structure maps: $\\iota(f + g) = \\iota(f)\n  \\otimes \\iota(g)$ for $f$ and $g$ on disjoint interfaces, $\\iota(w) =\n  (w, \\emptyconf)$, and $\\iota(w \\circ f \\circ w') = \\iota(w) \\circ\n  \\iota(f) \\circ \\iota(w')$ for structure maps $w$ and $w'$. It does not\n  preserve composition: for the point $u = [\\sy a^+(y), \\sy r(y)]$ and the\n  test $x = [\\sy a^-(c_0)]$ of Section~\\ref{sec:measurement},\n  \\begin{leftdisplay}\n  \\iota(x) \\circ \\iota(u) = \\bigl([\\sy r(c_0)],\\ [\\sy r(y)]\\bigr) \\ne\n    \\bigl([\\sy r(c_0)],\\ [\\sy r(c_0)]\\bigr) = \\iota(x \\circ u).\n  \\end{leftdisplay}\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-143",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.7",
+   "title": "Recording is forced",
+   "label": "observation:thm-forced",
+   "file": "sections/s3-observation.tex",
+   "line": 439,
+   "end_line": 452,
+   "section": "3.3",
+   "section_title": "Recording the roots",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-observation.tex",
+     "line": 97,
+     "end_line": 140
+    }
+   ],
+   "cites": [
+    "observation:thm-recording",
+    "observation:lem-roots",
+    "interfaces:rules"
+   ],
+   "cites_sections": [
+    "sec:measurement"
+   ],
+   "cited_by": [],
+   "fingerprint": "666836d6d4022444",
+   "proof_fingerprint": "5f372136afd5bc17",
+   "statement": "Under \\textup{(E1)}--\\textup{(E3)}:\n\\begin{enumerate}\n\\item $\\iota$ does not preserve composition: for the point $u$ and the\n  test $x$ of Section~\\ref{sec:measurement}, $\\iota(x) \\circ \\iota(u) \\ne\n  \\iota(x \\circ u)$, although $x \\circ u$ is genuine;\n\\item for genuine $u \\colon I \\to R$, $f \\colon R \\to S$ and $y \\colon S\n  \\to I$,\n  \\begin{leftdisplay}\n  F\\bigl(\\iota(y) \\circ \\iota(f) \\circ \\iota(u)\\bigr) \\iff y \\circ f\n    \\circ u = \\rts(u) \\, \\rts(f) \\, \\rts(y).\n  \\end{leftdisplay}\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-144",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.8",
+   "title": "Recording inside $\\Prog$",
+   "label": "observation:thm-rec",
+   "file": "sections/s3-observation.tex",
+   "line": 495,
+   "end_line": 514,
+   "section": "3.3",
+   "section_title": "Recording the roots",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-observation.tex",
+     "line": 142,
+     "end_line": 197
+    }
+   ],
+   "cites": [
+    "observation:thm-recording",
+    "interfaces:lem-scalars",
+    "thm:prog"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:prop:rec-atom"
+   ],
+   "fingerprint": "cb6991f413ca6c15",
+   "proof_fingerprint": "09665c1792997a90",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Execution keeps series record-free, so $\\Progr_0$ is a compact\n  closed subcategory of $\\Progr$; and $\\rec$ is an injective monoid map\n  from the record-free configurations in $\\Lz$, under the product, to the\n  scalars, under the sum.\n\\item $\\mathrm{Rec}(f, K) := f + \\rec(K)$ is a faithful strict symmetric\n  monoidal functor $\\Progr_0 \\to \\Prog$, from record-free morphisms to\n  series that may contain $\\ksym$, that sends structure maps to\n  structure maps, and $\\Frts(s, K) \\iff \\Frec\\bigl(\\mathrm{Rec}(s,\n  K)\\bigr)$ for the scalars $(s, K)$ of $\\Progr_0$.\n\\item For a genuine record-free point $u$ and test $x$ of $R$,\n  \\begin{leftdisplay}\n  \\hat x \\circ \\hat u = x \\circ u + \\rec\\bigl(\\rts(u) \\, \\rts(x)\\bigr),\n    \\qquad x \\perp^{\\rts} u \\iff \\Frec(\\hat x \\circ \\hat u).\n  \\end{leftdisplay}\n\\item On record-free scalars, $\\Frec$ is $\\Fe$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-017",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "3.9",
    "title": "Polars",
    "label": "lem:polars",
    "file": "sections/s3-observation.tex",
-   "line": 282,
-   "end_line": 300,
-   "section": "3.3",
+   "line": 558,
+   "end_line": 576,
+   "section": "3.4",
    "section_title": "Polars and closure",
    "status_class": "partly Lean",
    "status": "partly Lean: for a category with a focus in place of Prog, (1) Contraction.Logic.Focus.subset_testPolar_iff, (2) Contraction.Logic.Focus.polar_anti, Contraction.Logic.Focus.subset_closure and Contraction.Logic.Focus.polar_closure, (3) Contraction.Logic.Focus.isClosed_iff_exists and Contraction.Logic.Focus.closure_subset_iff, and (4) Contraction.Logic.Focus.closedEquiv, Contraction.Logic.Focus.extent_iInf, Contraction.Logic.Focus.extent_iSup, Contraction.Logic.Focus.iSup_ofObjects, Contraction.Logic.Focus.extent_top, Contraction.Logic.Focus.extent_bot, Contraction.Logic.Focus.polar_iUnion, Contraction.Logic.Focus.polarEquiv and Contraction.Logic.Focus.polar_iInter, at main d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog",
@@ -835,8 +1028,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 61,
-     "end_line": 85
+     "line": 200,
+     "end_line": 224
     }
    ],
    "cites": [],
@@ -864,13 +1057,13 @@
    "id": "LOG-018",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "3.5",
+   "number": "3.10",
    "title": "Transfer",
    "label": "lem:transfer",
    "file": "sections/s3-observation.tex",
-   "line": 328,
-   "end_line": 340,
-   "section": "3.3",
+   "line": 604,
+   "end_line": 616,
+   "section": "3.4",
    "section_title": "Polars and closure",
    "status_class": "partly Lean",
    "status": "partly Lean: for a category with a focus in place of Prog, Contraction.Logic.Focus.orthogonal_comp_iff, (T) Contraction.Logic.Focus.mapsTo_testPolar_iff, (T') Contraction.Logic.Focus.mapsTo_testPolar_iff_closure and Contraction.Logic.Focus.mapsTo_testPolar_iff_testClosure, and the last sentence, Contraction.Logic.Focus.mapsTo_closure and Contraction.Logic.Focus.mapsTo_testClosure, at main d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog",
@@ -909,8 +1102,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 88,
-     "end_line": 100
+     "line": 227,
+     "end_line": 239
     }
    ],
    "cites": [
@@ -925,6 +1118,9 @@
     "thm:interval-formulas",
     "proofs:lem:shifted",
     "lem:closed-block-tests",
+    "proofs:lem:rec-blocks",
+    "proofs:thm:rec-tight",
+    "proofs:rem:gauge",
     "lem:karoubi",
     "thm:exponential-types",
     "copying:prop-additives"
@@ -938,13 +1134,13 @@
    "id": "LOG-019",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.6",
+   "number": "3.11",
    "title": "Tensor and par of closed predicates",
    "label": "prop:lattice",
    "file": "sections/s3-observation.tex",
-   "line": 375,
-   "end_line": 391,
-   "section": "3.3",
+   "line": 651,
+   "end_line": 667,
+   "section": "3.4",
    "section_title": "Polars and closure",
    "status_class": "partly Lean",
    "status": "partly Lean: for a braided monoidal category with a focus in place of Prog, (1) Contraction.Logic.Focus.polar_pointSums_closure_left and Contraction.Logic.Focus.polar_pointSums_closure_right; (2) up to the structure isomorphisms, Contraction.Logic.Focus.image_tensor_associator, Contraction.Logic.Focus.closure_pointSums_closure_left, Contraction.Logic.Focus.closure_pointSums_closure_right, Contraction.Logic.Focus.image_tensor_braiding and Contraction.Logic.Focus.image_tensor_rightUnitor; (3) for the tensor, Contraction.Logic.Focus.tensor_closure_iUnion_left, Contraction.Logic.Focus.tensor_closure_iUnion_right and Contraction.Logic.Focus.tensor_mono, and that the par is monotone, Contraction.Logic.Focus.par_mono; and (4) Contraction.Logic.Focus.polar_tensor and Contraction.Logic.Focus.polar_par, at main d26d58cd; by hand: that the par preserves meets in (3), proof in the paper, and Prog at 1 as an instance, Theorem thm:prog",
@@ -1018,8 +1214,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 103,
-     "end_line": 146
+     "line": 242,
+     "end_line": 285
     }
    ],
    "cites": [
@@ -1033,6 +1229,9 @@
     "thm:later",
     "proofs:lem:shifted",
     "lem:closed-block-tests",
+    "proofs:prop:rec-atom",
+    "proofs:lem:rec-blocks",
+    "proofs:rem:gauge",
     "lem:karoubi",
     "thm:exponential-types"
    ],
@@ -1045,13 +1244,13 @@
    "id": "LOG-020",
    "kind": "definition",
    "name": "Definition",
-   "number": "3.7",
+   "number": "3.12",
    "title": "Absorbed scalars",
    "label": "def:absorbed",
    "file": "sections/s3-observation.tex",
-   "line": 430,
-   "end_line": 438,
-   "section": "3.4",
+   "line": 706,
+   "end_line": 714,
+   "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
    "status": null,
@@ -1072,13 +1271,13 @@
    "id": "LOG-021",
    "kind": "definition",
    "name": "Definition",
-   "number": "3.8",
+   "number": "3.13",
    "title": "Fatal scalars",
    "label": "def:fatal",
    "file": "sections/s3-observation.tex",
-   "line": 447,
-   "end_line": 452,
-   "section": "3.4",
+   "line": 723,
+   "end_line": 728,
+   "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
    "status": null,
@@ -1096,13 +1295,13 @@
    "id": "LOG-022",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.9",
+   "number": "3.14",
    "title": "Fatal scalars",
    "label": "prop:fatal",
    "file": "sections/s3-observation.tex",
-   "line": 468,
-   "end_line": 485,
-   "section": "3.4",
+   "line": 744,
+   "end_line": 761,
+   "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "partly Lean",
    "status": "partly Lean: (1) Contraction.Logic.MonoidFocus.absorbedSubmonoid and Contraction.Logic.MonoidFocus.add_mem_fatal, (2) Contraction.Logic.MonoidFocus.satisfiesU0_of_mem_fatal, (3) Contraction.Logic.MonoidFocus.zmod_two_counterexample and Contraction.Logic.MonoidFocus.nat_even_counterexample, (4) Contraction.Logic.MonoidFocus.tfae_of_absorbing, and (5) for the scalars of a category with a focus and a scalar that absorbs on both sides, in place of Prog and s_infinity, Contraction.Logic.Focus.tfae_of_absorbing, at main d26d58cd; by hand: Prog at 1 as an instance in (5), Theorem thm:prog and Lemma interfaces:lem-scalars",
@@ -1146,8 +1345,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 497,
-     "end_line": 510
+     "line": 773,
+     "end_line": 786
     }
    ],
    "cites": [
@@ -1170,13 +1369,13 @@
    "id": "LOG-023",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.10",
+   "number": "3.15",
    "title": "Absorbed scalars on $I$",
    "label": "observation:units",
    "file": "sections/s3-observation.tex",
-   "line": 518,
-   "end_line": 538,
-   "section": "3.4",
+   "line": 794,
+   "end_line": 814,
+   "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "partly Lean",
    "status": "partly Lean: for a category with a focus in place of Prog, with commuting scalars where (1) and (2) use them and zero-sum-free scalars in (4), (1) Contraction.Logic.Focus.polar_singleton_id, Contraction.Logic.Focus.polar_accepted, Contraction.Logic.Focus.testPolar_absorbed, Contraction.Logic.Focus.testPolar_accepted_of_comm, Contraction.Logic.Focus.polar_absorbed_of_comm, Contraction.Logic.Focus.closure_singleton_id, Contraction.Logic.Focus.isClosed_accepted and Contraction.Logic.Focus.isClosed_absorbed, (2) Contraction.Logic.Focus.mapsTo_accepted_accepted_iff, Contraction.Logic.Focus.mapsTo_absorbed_absorbed_iff, Contraction.Logic.Focus.mapsTo_absorbed_accepted_iff and Contraction.Logic.Focus.mapsTo_accepted_absorbed_iff, (3) Contraction.Logic.Focus.id_mem_polar_sums_iff and Contraction.Logic.Focus.absorbed_eq_accepted_iff, and (4) Contraction.Logic.Focus.absorbed_of_closed_under_sums and Contraction.Logic.Focus.polar_sums_eq_empty, at main d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog and Lemma interfaces:lem-scalars",
@@ -1265,8 +1464,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 152,
-     "end_line": 180
+     "line": 291,
+     "end_line": 319
     }
    ],
    "cites": [
@@ -1280,7 +1479,9 @@
     "prop:closed-scalars",
     "prop:units",
     "prop:not-compact",
-    "cor:compare"
+    "cor:compare",
+    "proofs:prop:rec-constants",
+    "proofs:cor:rec-units"
    ],
    "fingerprint": "ee5c70318a5f3896",
    "proof_fingerprint": "3ad51dcaf0822f25",
@@ -1291,13 +1492,13 @@
    "id": "LOG-024",
    "kind": "definition",
    "name": "Definition",
-   "number": "3.11",
+   "number": "3.16",
    "title": "Bounded foci",
    "label": "observation:def-bounded",
    "file": "sections/s3-observation.tex",
-   "line": 580,
-   "end_line": 588,
-   "section": "3.4",
+   "line": 856,
+   "end_line": 864,
+   "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
    "status": null,
@@ -1315,13 +1516,13 @@
    "id": "LOG-025",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.12",
+   "number": "3.17",
    "title": "Three classes of foci",
    "label": "prop:classes",
    "file": "sections/s3-observation.tex",
-   "line": 604,
-   "end_line": 616,
-   "section": "3.4",
+   "line": 881,
+   "end_line": 893,
+   "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -1329,13 +1530,13 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 642,
-     "end_line": 650
+     "line": 922,
+     "end_line": 930
     },
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 187,
-     "end_line": 215
+     "line": 326,
+     "end_line": 363
     }
    ],
    "cites": [
@@ -1345,24 +1546,25 @@
    "cited_by": [
     "thm:no-closing",
     "cor:compare",
-    "rem:slack"
+    "rem:slack",
+    "proofs:prop:rec-constants"
    ],
-   "fingerprint": "cea577fe160a96f0",
-   "proof_fingerprint": "923e2ad4e53d7434",
-   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item A focus that accepts $s_\\infty$ absorbs it. So a focus that is not\n  absorbing rejects $s_\\infty$, and satisfies \\textup{(U0)}.\n\\item No focus that accepts some scalar is both bounded and absorbing; the\n  empty focus $\\false$, which accepts none, is both. So the foci that\n  accept some scalar fall into three disjoint classes: the \\emph{bounded}\n  foci, the \\emph{absorbing} foci, and those that are neither.\n\\item The five foci, $\\foc_+$ and $\\Fpow$ absorb the\n  scalars, and lie in the classes, of Table~\\ref{observation:table}.\n\\end{enumerate}",
+   "fingerprint": "1def54dd8baae880",
+   "proof_fingerprint": "eef473197fd6b3dc",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item A focus that accepts $s_\\infty$ absorbs it. So a focus that is not\n  absorbing rejects $s_\\infty$, and satisfies \\textup{(U0)}.\n\\item No focus that accepts some scalar is both bounded and absorbing; the\n  empty focus $\\false$, which accepts none, is both. So the foci that\n  accept some scalar fall into three disjoint classes: the \\emph{bounded}\n  foci, the \\emph{absorbing} foci, and those that are neither.\n\\item The five foci, $\\foc_+$, $\\Fpow$ and $\\Frec$ absorb the\n  scalars, and lie in the classes, of Table~\\ref{observation:table}.\n\\end{enumerate}",
    "checks": []
   },
   {
    "id": "LOG-026",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.13",
+   "number": "3.18",
    "title": "Observational equivalence of scalars",
    "label": "prop:congruence",
    "file": "sections/s3-observation.tex",
-   "line": 660,
-   "end_line": 674,
-   "section": "3.4",
+   "line": 940,
+   "end_line": 954,
+   "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -1370,8 +1572,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 677,
-     "end_line": 692
+     "line": 957,
+     "end_line": 972
     }
    ],
    "cites": [
@@ -1390,13 +1592,13 @@
    "id": "LOG-027",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.14",
+   "number": "3.19",
    "title": "Closed predicates at the five foci",
    "label": "prop:closed-scalars",
    "file": "sections/s3-observation.tex",
-   "line": 697,
-   "end_line": 722,
-   "section": "3.4",
+   "line": 977,
+   "end_line": 1002,
+   "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -1404,8 +1606,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 218,
-     "end_line": 287
+     "line": 366,
+     "end_line": 435
     }
    ],
    "cites": [
@@ -1423,9 +1625,9 @@
     "proofs:prop:empty-focus",
     "thm:collapse"
    ],
-   "fingerprint": "459c282aa6100d94",
+   "fingerprint": "3f8de880fd399ab6",
    "proof_fingerprint": "8a427098dbcdc0b5",
-   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item For every focus $\\foc$, these are equivalent: $\\foc$ rejects\n  $s_\\infty$; $\\false$ is a closed predicate on the points of some\n  interface; $\\false$ is closed on the points, and on the tests, of every\n  interface. Then $\\false$ is the bottom of $C(R)$, and $\\pol(\\true) =\n  \\false$. The five foci reject $s_\\infty$.\n\\item The points and the tests of $I$ are the scalars, and $x \\circ u = u\n  + x$; so the closed predicates on the points of $I$ and on its tests are\n  the same. At the five foci, the classes of observational equivalence\n  and their polars, and the closed predicates on $I$, are those of\n  Table~\\ref{observation:table-closed}, where $L_\\lambda(s) :=\n  \\bigl(\\aug(s) = \\lambda\\bigr)$; besides these classes, each focus has\n  the fatal class, with the polar $\\false$. The closed predicates are\n  $\\true$ and the meets of the polars of the classes.\n\\item At every focus that rejects $\\zs$ and absorbs no scalar other than\n  $\\zs$, such as $\\Fe$, $\\Fone$, $\\foc_+$ and\n  $\\Fpow$, the closed predicates $\\eqto{\\zs}$ and\n  $\\foc$ on $I$ have the join $\\true$, and ``$\\eqto{\\zs} \\orp \\foc$'' is\n  not closed.\n\\item At $\\Ffin$, $\\FGoI$ and $\\Fset$, the closed predicates on $I$ form a\n  finite chain, so ``$U_i$ for some $i$'' is closed for every family of\n  closed predicates $U_i$ on $I$.\n\\end{enumerate}",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item For every focus $\\foc$, these are equivalent: $\\foc$ rejects\n  $s_\\infty$; $\\false$ is a closed predicate on the points of some\n  interface; $\\false$ is closed on the points, and on the tests, of every\n  interface. Then $\\false$ is the bottom of $C(R)$, and $\\pol(\\true) =\n  \\false$. The five foci reject $s_\\infty$.\n\\item The points and the tests of $I$ are the scalars, and $x \\circ u = u\n  + x$; so the closed predicates on the points of $I$ and on its tests are\n  the same. At the five foci, the classes of observational equivalence\n  and their polars, and the closed predicates on $I$, are those of\n  Table~\\ref{observation:table-closed}, where $L_\\lambda(s) :=\n  \\bigl(\\aug(s) = \\lambda\\bigr)$; besides these classes, each focus has\n  the fatal class, with the polar $\\false$. The closed predicates are\n  $\\true$ and the meets of the polars of the classes.\n\\item At every focus that rejects $\\zs$ and absorbs no scalar other than\n  $\\zs$, such as $\\Fe$, $\\Fone$, $\\foc_+$, $\\Fpow$ and $\\Frec$, the\n  closed predicates $\\eqto{\\zs}$ and\n  $\\foc$ on $I$ have the join $\\true$, and ``$\\eqto{\\zs} \\orp \\foc$'' is\n  not closed.\n\\item At $\\Ffin$, $\\FGoI$ and $\\Fset$, the closed predicates on $I$ form a\n  finite chain, so ``$U_i$ for some $i$'' is closed for every family of\n  closed predicates $U_i$ on $I$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -1739,6 +1941,9 @@
     "thm:collapse",
     "proofs:lem:shifted",
     "cor:compare",
+    "proofs:prop:rec-atom",
+    "proofs:thm:rec-tight",
+    "proofs:rem:gauge",
     "lem:karoubi",
     "prop:no-products"
    ],
@@ -2049,6 +2254,7 @@
     "lem:block-tests",
     "lem:closed-block-tests",
     "thm:closed-wire",
+    "proofs:lem:rec-blocks",
     "copying:forced",
     "thm:no-lift",
     "copying:prop-additives",
@@ -2277,6 +2483,9 @@
     "thm:closed-wire",
     "proofs:thm:plain-free",
     "proofs:prop:q-plus",
+    "proofs:prop:rec-atom",
+    "proofs:thm:rec-tight",
+    "proofs:rem:gauge",
     "lem:karoubi",
     "thm:exponential-types",
     "prop:no-cofree"
@@ -2540,7 +2749,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "prop:not-compact"
+    "prop:not-compact",
+    "proofs:prop:rec-constants"
    ],
    "fingerprint": "039d3d5a992974b8",
    "proof_fingerprint": "98c4db1df6045d99",
@@ -2578,7 +2788,9 @@
    "cites_sections": [
     "sec:interfaces"
    ],
-   "cited_by": [],
+   "cited_by": [
+    "proofs:cor:rec-units"
+   ],
    "fingerprint": "0f06a30ec54889c4",
    "proof_fingerprint": "68846f98eca101c8",
    "statement": "Fix a focus $\\foc$.\n\\begin{enumerate}\n\\item If $\\foc$ rejects $\\infty \\cdot \\emptyconf$, then for every \\tgt\\\n  type $A$ on a nonempty interface $R$, the wires $\\mathrm{cup}_R$ are a\n  point of $A^* \\tm A$ but not of $A^* \\tp A$.\n\\item If $\\foc$ does not absorb $\\infty \\cdot \\emptyconf$, that is, if\n  some scalar $s$ that $\\foc$ accepts has $s + \\infty \\cdot \\emptyconf$\n  rejected, then neither $\\CatI$ nor $\\CatT$ is compact closed.\n\\item If $\\unitm \\tp \\unitm = \\unitm$, and $\\unitm$ is not isomorphic to\n  $\\unitp$, then neither $\\CatI$ nor $\\CatT$ is compact closed.\n\\item The hypotheses of~(1) and~(2) hold at $\\Ffin$, $\\Fone$, $\\FGoI$ and\n  $\\Fe$, and those of~(3) at $\\FGoI$ and $\\Fset$. So at each of the five\n  foci, neither the \\intv\\ types nor the \\tgt\\ types form a compact closed\n  category.\n\\end{enumerate}",
@@ -2728,7 +2940,9 @@
     "cor:compare",
     "thm:closed-wire",
     "proofs:thm:plain-free",
-    "proofs:prop:q-plus"
+    "proofs:prop:q-plus",
+    "proofs:thm:rec-tight",
+    "proofs:cor:rec-count"
    ],
    "fingerprint": "71478ef80cf1ab6d",
    "proof_fingerprint": "77ae0d41b8ea338b",
@@ -2918,7 +3132,9 @@
     "thm:closed-wire",
     "proofs:thm:plain-free",
     "proofs:cor:erasure",
-    "proofs:thm:factorisation"
+    "proofs:thm:factorisation",
+    "proofs:cor:rec",
+    "proofs:thm:rec-tight"
    ],
    "fingerprint": "7953d70351a3773b",
    "proof_fingerprint": "660526c8a91a073a",
@@ -2995,7 +3211,8 @@
    "cited_by": [
     "thm:later",
     "cor:compare",
-    "rem:slack"
+    "rem:slack",
+    "proofs:prop:rec-atom"
    ],
    "fingerprint": "f8225ea0c0fc691f",
    "proof_fingerprint": "0c8775658e23037c",
@@ -3031,7 +3248,9 @@
     "lem:transfer"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "proofs:prop:rec-atom"
+   ],
    "fingerprint": "a95f4a6b0fc29ce8",
    "proof_fingerprint": "4da9a51d53d07524",
    "statement": "Fix a focus and an interpretation of $\\alpha$ and $\\beta$ by \\tgt\\ types\n$A$ and $B$, and let $\\pi$ be the series of the proof net of $D^* \\tm D$\nthat pairs each leaf of $D^*$ with the leaf of $D$ that it dualises. For\na scalar $c$, the series $\\pi + c$ is a point of $D^* \\tm D$ exactly when\n\\begin{leftdisplay}\n&\\foc\\bigl(z \\circ (u + x + v + y) + c\\bigr)\n\\end{leftdisplay}\nfor every test $z$ of $D$, all points $u$ of $A$ and $v$ of $B$, and all\ntests $x$ of $A$ and $y$ of $B$, relabelled to the leaves of $D$.",
@@ -3113,6 +3332,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "observation:thm-recording",
     "thm:later",
     "lem:block-tests",
     "proofs:prop:wire",
@@ -3121,6 +3341,11 @@
     "proofs:prop:q-plus",
     "lem:caps",
     "cor:exact-focus",
+    "proofs:prop:genuine-wire",
+    "proofs:prop:rec-atom",
+    "proofs:lem:rec-blocks",
+    "proofs:thm:rec-tight",
+    "proofs:rem:gauge",
     "lem:cappings-mult",
     "copying:forced",
     "thm:small-sequents",
@@ -3234,7 +3459,8 @@
    "cites_sections": [],
    "cited_by": [
     "thm:closed-wire",
-    "proofs:thm:factorisation"
+    "proofs:thm:factorisation",
+    "proofs:cor:rec"
    ],
    "fingerprint": "36cf8b1bde38361a",
    "proof_fingerprint": "093445adb32940f6",
@@ -3310,7 +3536,8 @@
    "cites_sections": [],
    "cited_by": [
     "thm:later",
-    "proofs:thm:plain-free"
+    "proofs:thm:plain-free",
+    "proofs:thm:rec-wire"
    ],
    "fingerprint": "069e7fa52282ac72",
    "proof_fingerprint": "464d008008f4d7cd",
@@ -3424,7 +3651,8 @@
    ],
    "cited_by": [
     "thm:closed-wire",
-    "proofs:thm:plain-free"
+    "proofs:thm:plain-free",
+    "proofs:lem:rec-blocks"
    ],
    "fingerprint": "a49548322703181c",
    "proof_fingerprint": "dd1efd5a9c72bad1",
@@ -3475,7 +3703,8 @@
    "cited_by": [
     "thm:later",
     "rem:slack",
-    "proofs:prop:q-plus"
+    "proofs:prop:q-plus",
+    "proofs:cor:rec"
    ],
    "fingerprint": "e6cf8e0b1ba7ebaf",
    "proof_fingerprint": "deb30d3f5810a51b",
@@ -3772,6 +4001,532 @@
    "fingerprint": "8c6710e592254210",
    "proof_fingerprint": "60413fa48a613928",
    "statement": "At $\\Fe$, let $\\Gamma$, $n$, $R$ and $\\mathcal{T}_\\Gamma$ be as in\nProposition~\\ref{prop:finite-tests}.\n\\begin{enumerate}\n\\item A point $u$ of $R$, plain terms allowed, passes the tests of\n  $\\mathcal{T}_\\Gamma$ and the switching tests of all switchings of\n  $\\Gamma$ exactly when $u$ is the series of a proof net of $\\Gamma$.\n\\item So, if $X$ is the predicate satisfied by these tests, at most $3n + 9\n  + 2^p$ of them when $\\Gamma$ has $p$ pars, the series of the proof nets\n  of $\\Gamma$ are the points of the \\tgt\\ type $\\ival{\\pol(X)}{\\pol(X)} =\n  (R, \\pol(X), \\cl(X))$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-145",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "5.30",
+   "title": "The wire at $\\Frec$",
+   "label": "proofs:thm:rec-wire",
+   "file": "sections/s5-proofs.tex",
+   "line": 1748,
+   "end_line": 1751,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1288,
+     "end_line": 1308
+    }
+   ],
+   "cites": [
+    "proofs:prop:wire"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:cor:rec",
+    "proofs:prop:rec-atom"
+   ],
+   "fingerprint": "b7b9ed2d60f747d3",
+   "proof_fingerprint": "5434bfb14d094f3e",
+   "statement": "The wire is closed at $\\Frec$: a point of $R_w$ that passes every test that\n$w$ passes is $w$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-146",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.31",
+   "title": "The wire among genuine series",
+   "label": "proofs:prop:genuine-wire",
+   "file": "sections/s5-proofs.tex",
+   "line": 1773,
+   "end_line": 1787,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1310,
+     "end_line": 1355
+    }
+   ],
+   "cites": [
+    "observation:lem-roots",
+    "interfaces:lem-scalars",
+    "lem:stars"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "aa85c561301355f5",
+   "proof_fingerprint": "a7733c41cc96097c",
+   "statement": "On $R_w$, let\n\\begin{leftdisplay}\n&T_1 := \\emptyconf + [\\sy a_1^+(c_0)], \\qquad T_2 := [\\sy a_1^+(y)] + [\\sy\n  a_2^-(y)],\\\\\n&T_3^c := [\\sy a_1^+(c)] + [\\sy a_2^-(c)], \\qquad T_4 := \\emptyconf + [\\sy\n  a_1^+(c_0)] + [\\sy a_2^-(c_1)],\\\\\n&T_5 := [\\sy a_1^+(y), \\sy a_1^+(y')] + [\\sy a_2^-(y)], \\qquad T_6 := [\\sy\n  a_1^+(y)] + [\\sy a_2^-(y), \\sy a_2^-(y')],\n\\end{leftdisplay}\nfor $c$ either of $c_0$ and $c_1$. These seven genuine tests pass $w$ for\n$\\perp^{\\rts}$, and a genuine point of $R_w$ that passes all seven is $w$.\nSo, with polars and closure taken for $\\perp^{\\rts}$ among genuine series,\nthe predicate $\\eqto{w}$ is closed.",
+   "checks": []
+  },
+  {
+   "id": "LOG-147",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "5.32",
+   "title": "Proofs at $\\Frec$",
+   "label": "proofs:cor:rec",
+   "file": "sections/s5-proofs.tex",
+   "line": 1807,
+   "end_line": 1818,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s5-proofs.tex",
+     "line": 1821,
+     "end_line": 1828
+    }
+   ],
+   "cites": [
+    "rem:slack-closed",
+    "thm:later",
+    "thm:closed-wire",
+    "proofs:thm:rec-wire"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "f1f53e8ce2fddf26",
+   "proof_fingerprint": "31f99aa36d8943d1",
+   "statement": "At $\\Frec$:\n\\begin{enumerate}\n\\item with \\compat\\ types and with \\intv\\ types, the uniform points of every\n  formula are exactly the series of its proof nets; the finitely many\n  interpretations of Corollary~\\ref{rem:slack-closed} are by \\intv\\ types,\n  and in them a series is a point of the formula exactly when it is the\n  series of a proof net;\n\\item the series of a proof net is genuine and record-free, and it is its\n  own recorded series.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-152",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "5.33",
+   "title": "Records count instances",
+   "label": "proofs:lem:rec-count",
+   "file": "sections/s5-proofs.tex",
+   "line": 1890,
+   "end_line": 1917,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1434,
+     "end_line": 1487
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:lem:rec-blocks",
+    "proofs:thm:rec-tight",
+    "proofs:rem:gauge",
+    "proofs:rem:record-foci"
+   ],
+   "fingerprint": "5dc776ca2e5f1a53",
+   "proof_fingerprint": "054bdf6db4f04f4f",
+   "statement": "Let $\\rho$ be a series on an interface $R$, and $\\tau_1, \\dots, \\tau_m$,\nwith $m \\ge 1$, series on $R$ whose clauses have literals. Suppose that\n$\\Frec$ accepts\n\\begin{leftdisplay}\n&\\Bigl(\\rho + \\textstyle\\sum_j \\bigl(\\tau_j M_j + \\rec(M_j)\\bigr)\\Bigr)_R\n\\end{leftdisplay}\nwhenever each $M_j$ is $\\emptyconf$ or $[\\nil]$. Consider the accepted\ninteractions of $\\rho + \\sum_j \\tau_j$ on $R$.\n\\begin{enumerate}\n\\item Each one with an instance of a clause of some $\\tau_j$ has a\n  record-free residual and exactly one instance of a clause of each\n  $\\tau_j$, and it is a tree. The residuals of these are variants of one\n  record-free configuration $K_0$, and their weights add up to $1$.\n\\item The others, made of clauses of $\\rho$ alone, have residuals that\n  contain $\\ksym$, and together they give $\\rec(K_0)$.\n\\item In particular, let $x$ be a test of $A[\\mathcal Q]$, $Q$ a shape in\n  $\\mathcal Q$, and $E$ a configuration without literals on $\\sy a$, with\n  variables apart from $Q$. Then $\\lfree(x) = \\rec(L_x)$ for a record-free\n  $L_x$; each accepted interaction of $x + Q E$ on $\\{\\sy a\\}$, other than\n  a clause of $\\lfree(x)$ alone, is a capping of one instance of $Q E$ by\n  clauses of $x$ with one literal; and\n  \\begin{leftdisplay}\n  &(x + Q E)_{\\{\\sy a\\}} = E \\, L_x + \\rec(L_x).\n  \\end{leftdisplay}\n  The same holds for the points of $A^{[\\mathcal Q]}$, with $Q^-$ for $Q$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-148",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.34",
+   "title": "A lossy atom at $\\Frec$",
+   "label": "proofs:prop:rec-atom",
+   "file": "sections/s5-proofs.tex",
+   "line": 1928,
+   "end_line": 1944,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1357,
+     "end_line": 1432
+    }
+   ],
+   "cites": [
+    "thm:collapse",
+    "interfaces:lem-scalars",
+    "lem:stars",
+    "observation:thm-rec",
+    "thm:intervals",
+    "prop:lattice",
+    "proofs:lem:shifted",
+    "proofs:thm:rec-wire",
+    "thm:interval-formulas"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:rem:gauge"
+   ],
+   "fingerprint": "5b4c7d9750bfe895",
+   "proof_fingerprint": "6de9e26c3f68b6d9",
+   "statement": "At $\\Frec$:\n\\begin{enumerate}\n\\item the points of $A$ are the series $p_M$, for the record-free\n  configurations $M$ without literals, and its tests are the series in\n  $\\mathcal P$;\n\\item the recorded series $\\hat g = [\\sy a^-(y), \\sy a'^+(y), \\nil] +\n  [\\ksym(\\nil)]$ of the wire $g$ with the plain term $\\nil$ sends each\n  $p_M$ to $p_{M [\\nil]}$; it is a lossy map $A \\to A$, and $A$ is not\n  degenerate, so the conclusion of Theorem~\\ref{thm:collapse}(2) fails at\n  $\\Frec$;\n\\item if $\\alpha$ and $\\beta$ both stand for $A$, then $h := [\\sy\n  o_1^-(y_1), \\sy o_2^+(y_2), \\sy o_3^-(y_3), \\sy o_4^+(y_4)]$ is a test of\n  $D$; and for every scalar $c \\ne \\zs$ and every $\\lambda \\ne 1$ in $[0,\n  \\infty]$, neither $\\pi + c$ nor $\\lambda \\pi$ is a point of $D^* \\tm D$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-153",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "5.35",
+   "title": "Recorded block tests",
+   "label": "proofs:lem:rec-blocks",
+   "file": "sections/s5-proofs.tex",
+   "line": 1991,
+   "end_line": 2000,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1489,
+     "end_line": 1578
+    }
+   ],
+   "cites": [
+    "prop:lattice",
+    "proofs:lem:rec-count",
+    "lem:stars",
+    "interfaces:rules",
+    "lem:closed-block-tests",
+    "def:tensors",
+    "lem:transfer"
+   ],
+   "cites_sections": [
+    "proofs:app-compatible"
+   ],
+   "cited_by": [
+    "proofs:thm:rec-tight",
+    "proofs:prop:rec-constants",
+    "proofs:rem:record-foci"
+   ],
+   "fingerprint": "eb4941f8c1ffea1c",
+   "proof_fingerprint": "934471778df38847",
+   "statement": "In such an interpretation, fix a switching of $F$, a leaf part at each\nleaf, and a shift for each block, and let $T_b$ be the \\tgt\\ tensor of the\ntypes of the leaves of a block $b$.\n\\begin{enumerate}\n\\item $\\sum_b \\theta^b$ is a test of $F$.\n\\item For each block $b$ and each point $u$ of $F$, executing the leaves\n  outside $b$ in $u + \\sum_{b' \\ne b} \\theta^{b'}$ gives a point of $T_b$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-154",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "5.36",
+   "title": "\\Tgt\\ types at $\\Frec$",
+   "label": "proofs:thm:rec-tight",
+   "file": "sections/s5-proofs.tex",
+   "line": 2014,
+   "end_line": 2017,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1580,
+     "end_line": 1735
+    }
+   ],
+   "cites": [
+    "lem:nets-uniform",
+    "thm:later",
+    "proofs:lem:rec-blocks",
+    "proofs:lem:rec-count",
+    "lem:free-action",
+    "lem:stars",
+    "lem:transfer",
+    "thm:intervals",
+    "thm:interval-formulas"
+   ],
+   "cites_sections": [
+    "proofs:app-compatible",
+    "sec:slack-proofs",
+    "proofs:sec:rec"
+   ],
+   "cited_by": [
+    "proofs:cor:rec-count",
+    "proofs:thm:rec-d",
+    "proofs:rem:gauge",
+    "proofs:cor:rec-unit-laws",
+    "proofs:rem:record-foci"
+   ],
+   "fingerprint": "524198d75cb77fcd",
+   "proof_fingerprint": "5125112dff88a264",
+   "statement": "At $\\Frec$, with \\tgt\\ types, the uniform points of every formula, and so\nof every sequent, are exactly the series of its proof nets.",
+   "checks": []
+  },
+  {
+   "id": "LOG-155",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "5.37",
+   "title": "Six interpretations",
+   "label": "proofs:cor:rec-count",
+   "file": "sections/s5-proofs.tex",
+   "line": 2044,
+   "end_line": 2051,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s5-proofs.tex",
+     "line": 2054,
+     "end_line": 2061
+    }
+   ],
+   "cites": [
+    "lem:nets-uniform",
+    "proofs:thm:rec-tight"
+   ],
+   "cites_sections": [
+    "proofs:app-rec"
+   ],
+   "cited_by": [
+    "proofs:rem:record-foci"
+   ],
+   "fingerprint": "8004b8e905160580",
+   "proof_fingerprint": "c8662e4328f87b36",
+   "statement": "Let $F$ be a formula, and give its different atoms different ground terms\nwithout $\\ksym$. At $\\Frec$, a series is the series of a proof net of $F$\nexactly when it is a point of $F$ in the following six interpretations by\n\\tgt\\ types: every atom by $A_y$; by $A^y$; by $A_{01}$; by $A_\\#$; by\n$A^\\#$; and each atom by $A_t$, for its term $t$. If $F$ has one atom, the\nfirst five suffice.",
+   "checks": []
+  },
+  {
+   "id": "LOG-149",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "5.38",
+   "title": "Two formulas at $\\Frec$",
+   "label": "proofs:thm:rec-d",
+   "file": "sections/s5-proofs.tex",
+   "line": 2063,
+   "end_line": 2066,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s5-proofs.tex",
+     "line": 2069,
+     "end_line": 2072
+    }
+   ],
+   "cites": [
+    "proofs:thm:rec-tight"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "9835cd8d71fa2993",
+   "proof_fingerprint": "b1123b15a6c77ed7",
+   "statement": "At $\\Frec$, with \\tgt\\ types, the uniform points of $\\alpha^* \\tm \\alpha$\nare exactly $w$, and those of $D^* \\tm D$ are exactly $\\pi$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-150",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "5.39",
+   "title": "Why the counting atom",
+   "label": "proofs:rem:gauge",
+   "file": "sections/s5-proofs.tex",
+   "line": 2074,
+   "end_line": 2091,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1737,
+     "end_line": 1757
+    }
+   ],
+   "cites": [
+    "proofs:prop:rec-atom",
+    "proofs:thm:rec-tight",
+    "proofs:lem:rec-count",
+    "lem:stars",
+    "prop:lattice",
+    "lem:transfer",
+    "thm:intervals",
+    "thm:interval-formulas"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "9dc4fe387a3d45b0",
+   "proof_fingerprint": "5afdc8b939268091",
+   "statement": "For $\\lambda \\in (0, \\infty)$, the series\n\\begin{leftdisplay}\n\\pi_\\lambda := \\lambda [\\sy i_1^-(y), \\sy o_1^+(y)] + \\lambda^{-1} [\\sy\n  i_2^+(y), \\sy o_2^-(y)] + [\\sy i_3^-(y), \\sy o_3^+(y)] + [\\sy i_4^+(y),\n  \\sy o_4^-(y)]\n\\end{leftdisplay}\nis a point of $D^* \\tm D$ when $\\alpha$ and $\\beta$ both stand for $A$. So\nthe interpretation of Proposition~\\ref{proofs:prop:rec-atom}(3), which\nexcludes $\\pi + c$ and $\\lambda \\pi$, does not exclude $\\pi_\\lambda$: in it,\nevery accepted interaction of a test of $D$ and a sum of points and tests\nof $A$ has one instance from each of the four, with one literal, so\n$\\pi_\\lambda$ changes its weight by the factor $\\lambda \\lambda^{-1} = 1$.\nThe counting atom $A_\\#$ excludes $\\pi_\\lambda$, as in the proof of\nTheorem~\\ref{proofs:thm:rec-tight}: with the shape $q_2$ at the leaf\n$\\alpha^*$ of $D^*$, the outcome has the weight $\\lambda^2 \\lambda^{-1} =\n\\lambda$ at its record-free configuration.",
+   "checks": []
+  },
+  {
+   "id": "LOG-156",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.40",
+   "title": "The constants at $\\Frec$",
+   "label": "proofs:prop:rec-constants",
+   "file": "sections/s5-proofs.tex",
+   "line": 2098,
+   "end_line": 2117,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1759,
+     "end_line": 1794
+    }
+   ],
+   "cites": [
+    "prop:classes",
+    "prop:units",
+    "observation:units",
+    "proofs:lem:rec-blocks"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:cor:rec-unit-laws",
+    "proofs:cor:rec-units"
+   ],
+   "fingerprint": "bca4f913ee93df8c",
+   "proof_fingerprint": "7f9455e90bfc5f15",
+   "statement": "At $\\Frec$, with \\intv\\ and with \\tgt\\ types:\n\\begin{enumerate}\n\\item $\\unitp = (I, \\eqto{\\zs}, \\Frec)$, the \\compat\\ unit $\\cunitp$, and\n  $\\unitm = (I, \\Frec, \\eqto{\\zs})$; and $\\unitm \\tp \\unitm = \\top' := (I,\n  \\true, \\false)$ and $\\unitp \\tm \\unitp = 0' := (I, \\false, \\true)$;\n\\item on these four types, $\\tp$ has the unit $\\unitp$ and the absorbing\n  element $0'$ and is $\\top'$ otherwise, and $\\tm$ has the unit $\\unitm$\n  and the absorbing element $\\top'$ and is $0'$ otherwise;\n\\item a formula built from $\\unitp$ and $\\unitm$ alone stands for one of\n  the four in every interpretation, so its uniform points are $\\zs$, the\n  accepted scalars $a_K$, all scalars, or none; and every cut-free proof of\n  such a formula in multiplicative linear logic with units has the series\n  $\\zs$. So the uniform points of $\\unitm$, and of the empty sequent, read\n  as $\\unitm$, are the $a_K$, and those of $\\unitm \\tp \\unitm$ are all\n  scalars, although none of the three has a proof; and the provable formula\n  $(\\unitm \\tp \\unitm) \\tm (\\unitp \\tm \\unitp)$ has all scalars as uniform\n  points.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-157",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "5.41",
+   "title": "Unit laws at $\\Frec$",
+   "label": "proofs:cor:rec-unit-laws",
+   "file": "sections/s5-proofs.tex",
+   "line": 2120,
+   "end_line": 2127,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1796,
+     "end_line": 1811
+    }
+   ],
+   "cites": [
+    "proofs:prop:rec-constants",
+    "proofs:thm:rec-tight",
+    "thm:mell-sound"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "20836837b57654e0",
+   "proof_fingerprint": "596fe195c7e6aa8b",
+   "statement": "At $\\Frec$, with \\tgt\\ types, let $F'$ be obtained from a formula $F$ by\nreplacing subformulas $G$ with $G \\tm \\unitm$, $\\unitm \\tm G$, $G \\tp\n\\unitp$ or $\\unitp \\tp G$, any number of times. Then $F'$ stands for the\ntype of $F$ in every interpretation, and the uniform points of $F'$ are\nexactly the series of its proofs in multiplicative linear logic with\nunits.",
+   "checks": []
+  },
+  {
+   "id": "LOG-151",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "5.42",
+   "title": "Units, mix and exponentials at $\\Frec$",
+   "label": "proofs:cor:rec-units",
+   "file": "sections/s5-proofs.tex",
+   "line": 2130,
+   "end_line": 2145,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s5-proofs.tex",
+     "line": 2148,
+     "end_line": 2163
+    }
+   ],
+   "cites": [
+    "thm:mell-sound",
+    "observation:units",
+    "proofs:prop:rec-constants",
+    "prop:not-compact",
+    "thm:no-lift"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "5830ccda8a69a4d8",
+   "proof_fingerprint": "fd3de3600cfb61b5",
+   "statement": "At $\\Frec$:\n\\begin{enumerate}\n\\item with \\intv\\ and with \\tgt\\ types, $\\emptyconf$ is a map $\\unitp \\to\n  \\unitm$, so the nullary mix rule, read as $\\emptyconf$, is sound; but\n  there is no map $\\unitm \\to \\unitp$, and $\\unitp \\tm \\unitp$ has no\n  point, so the mix rule, which proves $\\vdash \\unitp, \\unitp$, is not;\n\\item neither the \\intv\\ types nor the \\tgt\\ types form a compact closed\n  category;\n\\item in each kind and for every lift, the series of every proof of MELL,\n  and of MELL with the nullary mix rule read as $\\emptyconf$, is a uniform\n  point of its sequent; but no kind characterises either, as each of the\n  infinitely many accepted scalars $a_K$ is a uniform point of $\\vdash\n  {?\\alpha}$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-158",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "5.43",
+   "title": "Other record foci",
+   "label": "proofs:rem:record-foci",
+   "file": "sections/s5-proofs.tex",
+   "line": 2168,
+   "end_line": 2181,
+   "section": "5.6",
+   "section_title": "The focus $\\Frec$",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1813,
+     "end_line": 1824
+    }
+   ],
+   "cites": [
+    "proofs:thm:rec-tight",
+    "proofs:cor:rec-count",
+    "proofs:lem:rec-count",
+    "proofs:lem:rec-blocks"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "26b5853f6c49b37a",
+   "proof_fingerprint": "f58d2458e3b4ae44",
+   "statement": "The proofs of Theorem~\\ref{proofs:thm:rec-tight} and\nCorollary~\\ref{proofs:cor:rec-count} use only that $\\Frec$ accepts exactly\nthe scalars $K + \\rec(K)$, for the record-free $K$; that $\\rec$ is an\ninjective monoid map; and that the configurations of its values are\nnonempty and have only terms of the form $\\ksym(t)$, so that a\nconfiguration with such a term and the term $\\nil$ has the weight $0$ in\nevery accepted scalar. So they hold at every focus that accepts exactly\nthe scalars $K + r(K)$, for the record-free $K$ in $\\Lz$, where $r$ is an\ninjective monoid map from the record-free configurations in $\\Lz$, under\nthe product, into the scalars whose configurations are nonempty and have\nonly terms of the form $\\ksym(t)$, under the sum, with the atoms generated\nby the series $Q M + r(M)$.",
    "checks": []
   },
   {
@@ -5033,6 +5788,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "proofs:cor:rec-unit-laws",
+    "proofs:cor:rec-units",
     "thm:no-lift",
     "thm:small-sequents"
    ],
@@ -5074,6 +5831,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "proofs:cor:rec-units",
     "copying:prop-fe",
     "scope:point-quotient"
    ],
@@ -5503,8 +6261,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s8-scope.tex",
-   "line": 426,
-   "end_line": 454,
+   "line": 460,
+   "end_line": 488,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "by hand",
@@ -5544,8 +6302,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s8-scope.tex",
-   "line": 469,
-   "end_line": 491,
+   "line": 503,
+   "end_line": 525,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "cited",

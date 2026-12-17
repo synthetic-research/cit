@@ -1723,3 +1723,465 @@ connectives and characterise the proofs (Theorem~\ref{thm:later}(4));
 whether, in the interpretations of Corollary~\ref{rem:slack-closed}, their
 points are the polar of finitely many tests is open
 (Section~\ref{sec:open}).
+
+% ---------------------------------------------------------------------------
+\subsection{The focus $\Frec$}\label{proofs:sec:rec}
+% ---------------------------------------------------------------------------
+
+Section~\ref{observation:recording} gave the third test of
+Section~\ref{sec:measurement} by a focus: for genuine record-free series,
+$x \perp^{\rts} u$ exactly when $\Frec$ accepts $\hat x \circ \hat u$, where
+$\hat\sigma = \sigma + \rec(\rts(\sigma))$ is the recorded series
+(Theorem~\ref{observation:thm-rec}). The series of a proof net, a sum of
+wires, is its own recorded series. $\Frec$ accepts $\emptyconf =
+a_{\emptyconf}$, and it lies in the third class of foci, neither bounded nor
+absorbing (Proposition~\ref{prop:classes}); so the results of this section
+for the foci that accept $\emptyconf$ apply to it, and the collapse of
+Theorem~\ref{thm:collapse}(2) does not. At each of the five foci, \tgt\
+types fail on $\alpha^* \tm \alpha$ or on $D^* \tm D$
+(Proposition~\ref{prop:beyond-linkings}, Theorems~\ref{thm:plain-terms}
+and~\ref{thm:later}(2)). At $\Frec$ all three kinds characterise the
+proofs of every formula, and for \tgt\ types six interpretations suffice
+for every formula; the units do not survive. The proofs are in
+Appendix~\ref{proofs:app-rec}.
+
+\begin{theorem}[The wire at $\Frec$]\label{proofs:thm:rec-wire}
+The wire is closed at $\Frec$: a point of $R_w$ that passes every test that
+$w$ passes is $w$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The tests of Proposition~\ref{proofs:prop:wire} meet $w$ in $\emptyconf$,
+which $\Frec$ accepts, so a point $r$ in the closure of $\eqto{w}$ meets
+each of them in a scalar $a_K$, whose weights are integers. At each
+configuration without literals, the weight of $x^{l,m} \circ r$ is a power
+series in $l$ and $m$ with nonnegative coefficients and a finite value at
+$l = m = 1$, plus $1 - lm$ at $\emptyconf$. It is continuous on $(0,
+1]^2$, with integer values, hence constant, and its limit at $l = m = 0$
+gives $x^{l,m} \circ r = \emptyconf + \lfree(r)$. As $\Frec$ accepts
+$\emptyconf + c$ only for $c = \zs$, and $\lambda \emptyconf$ only for
+$\lambda = 1$, $r$ meets the four kinds of tests of
+Proposition~\ref{proofs:prop:wire} in $\emptyconf$, and the computation in
+its proof, which does not depend on the focus, gives $r = w$.
+
+Read directly on genuine series, without records, the third test does not
+move along morphisms (Proposition~\ref{observation:prop-direct}), and the
+constructions of Section~\ref{sec:types} do not apply to it. Polars and
+closure can still be taken for it among genuine series, and the wire is
+closed there too.
+
+\begin{proposition}[The wire among genuine series]\label{proofs:prop:genuine-wire}
+On $R_w$, let
+\begin{leftdisplay}
+&T_1 := \emptyconf + [\sy a_1^+(c_0)], \qquad T_2 := [\sy a_1^+(y)] + [\sy
+  a_2^-(y)],\\
+&T_3^c := [\sy a_1^+(c)] + [\sy a_2^-(c)], \qquad T_4 := \emptyconf + [\sy
+  a_1^+(c_0)] + [\sy a_2^-(c_1)],\\
+&T_5 := [\sy a_1^+(y), \sy a_1^+(y')] + [\sy a_2^-(y)], \qquad T_6 := [\sy
+  a_1^+(y)] + [\sy a_2^-(y), \sy a_2^-(y')],
+\end{leftdisplay}
+for $c$ either of $c_0$ and $c_1$. These seven genuine tests pass $w$ for
+$\perp^{\rts}$, and a genuine point of $R_w$ that passes all seven is $w$.
+So, with polars and closure taken for $\perp^{\rts}$ among genuine series,
+the predicate $\eqto{w}$ is closed.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The tests have no plain terms, and each meets $w$ in $\emptyconf$: for
+$T_5$, the only accepted interactions join an instance of its first clause
+to two instances of $w$, each capped by $[\sy a_2^-(y)]$. A genuine point
+$r$ that passes them is read off one test at a time, with
+Lemma~\ref{observation:lem-roots}. The clause $\emptyconf$ of $T_1$ adds
+itself to the outcome, which must be the configuration $\rts(r)$ with the
+weight $1$; so $r$ has no plain terms and no clause without literals.
+$T_2$ meets each clause of $r$ in one capping, so $r$ is one clause $E$
+with the weight $1$. $T_3^{c_0}$ and $T_3^{c_1}$ make the arguments of $E$
+variables, and $T_4$ makes one variable occur at a literal on $\sy a_1$
+and at one on $\sy a_2$. If $E$ had $p \ge 2$ literals on $\sy a_1$, no
+accepted interaction of $T_5$ and $E$ would be a tree, by a count of
+instances and links; so the outcome would be $\zs$, or would have an
+infinite weight at $\emptyconf$ from covers
+(Section~\ref{sec:measurement}), and not $\emptyconf$. So $p = 1$, and
+likewise $T_6$ leaves one literal on $\sy a_2$: $E = w$.
+
+\begin{corollary}[Proofs at $\Frec$]\label{proofs:cor:rec}
+At $\Frec$:
+\begin{enumerate}
+\item with \compat\ types and with \intv\ types, the uniform points of every
+  formula are exactly the series of its proof nets; the finitely many
+  interpretations of Corollary~\ref{rem:slack-closed} are by \intv\ types,
+  and in them a series is a point of the formula exactly when it is the
+  series of a proof net;
+\item the series of a proof net is genuine and record-free, and it is its
+  own recorded series.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+$\Frec$ accepts $\emptyconf$. So~(1) for \compat\ types is
+Theorem~\ref{thm:later}(3); and Theorem~\ref{thm:closed-wire}, whose
+condition~(iii) holds by Theorem~\ref{proofs:thm:rec-wire}, gives~(1) for
+\intv\ types, by~(i) and its last sentence. (2) The series $\pi$ of a
+proof net is a sum of wires with the weight $1$; so $\rts(\pi) =
+\emptyconf$, and $\hat\pi = \pi + \rec(\emptyconf) = \pi$.
+\end{proof}
+
+By~(v) of Theorem~\ref{thm:closed-wire}, \tgt\ types characterise the
+proofs of $\alpha^* \tm \alpha$ at $\Frec$ as well. The rest of this
+section shows that they characterise those of every formula.
+
+\paragraph{Atoms generated by shapes.} At a bounded focus that accepts a
+scalar other than $\zs$, \tgt\ types collapse $D^* \tm D$, as every \tgt\
+type is degenerate or lossless (Theorem~\ref{thm:collapse}(2)). At $\Frec$
+the records count instances, and \tgt\ types generated by recorded
+clauses escape this. A \emph{shape} is a record-free clause with at least
+one literal and no plain term, whose literals are on $\sy a$ with the sign
+$+$. For a set $\mathcal Q$ of shapes, $A[\mathcal Q]$ is the \tgt\ type on
+$\{\sy a\}$ whose points are the closure of the series
+\begin{leftdisplay}
+&Q \, M + \rec(M), \qquad Q \in \mathcal Q,
+\end{leftdisplay}
+for the record-free configurations $M$ without literals, with variables
+apart from $Q$, its \emph{generators}; and $A^{[\mathcal Q]}$ is the \tgt\
+type on $\{\sy a\}$ whose tests are the closure of the series $Q^- \, K +
+\rec(K)$, where $Q^-$ is $Q$ with the sign $-$. For a term $t$ without
+$\ksym$ that is a variable $y$ or ground, let $A_t := A[\{[\sy a^+(t)]\}]$
+and $A^t := A^{[\{[\sy a^+(t)]\}]}$. The \emph{counting atoms} are $A_\# :=
+A[\{q_n : n \ge 1\}]$ and $A^\# := A^{[\{q_n : n \ge 1\}]}$, where
+\begin{leftdisplay}
+&q_n := [\sy a^+(c_0), \underbrace{\sy a^+(c_1), \dots, \sy
+  a^+(c_1)}_{n - 1}],
+\end{leftdisplay}
+and $A_{01}$ is the \tgt\ type on $\{\sy a\}$ whose points are the
+closure of the series $[\sy a^+(c_0)] \, M + [\sy a^+(c_1)] \, M' +
+\rec(M M')$. Let $A := A_y$, generated by the points
+\begin{leftdisplay}
+&p_M := [\sy a^+(y)] \, M + \rec(M);
+\end{leftdisplay}
+its points are the closure of the $p_{[\nil]^n}$ alone, for $n \ge 0$,
+where $[\nil]^n$ has $n$ terms $\nil$, as these have the same polar
+(Proposition~\ref{proofs:prop:rec-atom}(1)). Let $\mathcal P$ be the set of
+the tests
+\begin{leftdisplay}
+\textstyle\sum_F \lambda_F F + \rec(K), \qquad \lambda_F \ge 0, \qquad
+  \sum_F \lambda_F = 1,
+\end{leftdisplay}
+for a record-free configuration $K$ without literals, where each clause
+$F$ has one literal, $\sy a^-(t_F)$, and plain terms that form a variant
+of $K$, with which $t_F$ may share variables. Give the leaves $\alpha$,
+$\alpha^*$, $\beta$ and $\beta^*$ of $D$ the symbols $\sy o_1$, $\sy o_2$,
+$\sy o_3$ and $\sy o_4$, with the signs $+$, $-$, $+$ and $-$ of the points
+of $D$, and call their copies in $D^*$, with the opposite signs, $\sy i_1,
+\dots, \sy i_4$. The series of the only proof net of $D^* \tm D$ is then
+\begin{leftdisplay}
+\pi := [\sy i_1^-(y), \sy o_1^+(y)] + [\sy i_2^+(y), \sy o_2^-(y)] + [\sy
+  i_3^-(y), \sy o_3^+(y)] + [\sy i_4^+(y), \sy o_4^-(y)],
+\end{leftdisplay}
+the identity of $D$ (Lemma~\ref{proofs:lem:shifted}).
+
+One lemma carries the computations at $\Frec$. Multiplying the clauses of
+one input by $[\nil]$ and adding the record $[\ksym(\nil)]$ adds $[\nil]$
+to the residual of an interaction once for each instance of a clause of
+that input, while the record of the outcome grows by $[\ksym(\nil)]$ once.
+For a series $\tau$ and a configuration $M$ without literals, $\tau M$
+multiplies each clause of $\tau$ by $M$, renamed apart.
+
+\begin{lemma}[Records count instances]\label{proofs:lem:rec-count}
+Let $\rho$ be a series on an interface $R$, and $\tau_1, \dots, \tau_m$,
+with $m \ge 1$, series on $R$ whose clauses have literals. Suppose that
+$\Frec$ accepts
+\begin{leftdisplay}
+&\Bigl(\rho + \textstyle\sum_j \bigl(\tau_j M_j + \rec(M_j)\bigr)\Bigr)_R
+\end{leftdisplay}
+whenever each $M_j$ is $\emptyconf$ or $[\nil]$. Consider the accepted
+interactions of $\rho + \sum_j \tau_j$ on $R$.
+\begin{enumerate}
+\item Each one with an instance of a clause of some $\tau_j$ has a
+  record-free residual and exactly one instance of a clause of each
+  $\tau_j$, and it is a tree. The residuals of these are variants of one
+  record-free configuration $K_0$, and their weights add up to $1$.
+\item The others, made of clauses of $\rho$ alone, have residuals that
+  contain $\ksym$, and together they give $\rec(K_0)$.
+\item In particular, let $x$ be a test of $A[\mathcal Q]$, $Q$ a shape in
+  $\mathcal Q$, and $E$ a configuration without literals on $\sy a$, with
+  variables apart from $Q$. Then $\lfree(x) = \rec(L_x)$ for a record-free
+  $L_x$; each accepted interaction of $x + Q E$ on $\{\sy a\}$, other than
+  a clause of $\lfree(x)$ alone, is a capping of one instance of $Q E$ by
+  clauses of $x$ with one literal; and
+  \begin{leftdisplay}
+  &(x + Q E)_{\{\sy a\}} = E \, L_x + \rec(L_x).
+  \end{leftdisplay}
+  The same holds for the points of $A^{[\mathcal Q]}$, with $Q^-$ for $Q$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+In~(1), with $\emptyconf$ in place of a shift the residuals are variants
+of $K_0$, and with $[\nil]$ for one $\tau_j$ they must be variants of $K_0
+[\nil]$, as the records fix the outcome; so each has one instance from
+$\tau_j$. A link that is not a bridge would give a $2$-fold cover
+(Section~\ref{sec:measurement}) with two such instances. In~(3), the
+clauses of a test cannot be linked to each other, and in a tree with one
+instance of $Q E$ every other instance has one link.
+
+\begin{proposition}[A lossy atom at $\Frec$]\label{proofs:prop:rec-atom}
+At $\Frec$:
+\begin{enumerate}
+\item the points of $A$ are the series $p_M$, for the record-free
+  configurations $M$ without literals, and its tests are the series in
+  $\mathcal P$;
+\item the recorded series $\hat g = [\sy a^-(y), \sy a'^+(y), \nil] +
+  [\ksym(\nil)]$ of the wire $g$ with the plain term $\nil$ sends each
+  $p_M$ to $p_{M [\nil]}$; it is a lossy map $A \to A$, and $A$ is not
+  degenerate, so the conclusion of Theorem~\ref{thm:collapse}(2) fails at
+  $\Frec$;
+\item if $\alpha$ and $\beta$ both stand for $A$, then $h := [\sy
+  o_1^-(y_1), \sy o_2^+(y_2), \sy o_3^-(y_3), \sy o_4^+(y_4)]$ is a test of
+  $D$; and for every scalar $c \ne \zs$ and every $\lambda \ne 1$ in $[0,
+  \infty]$, neither $\pi + c$ nor $\lambda \pi$ is a point of $D^* \tm D$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+By Lemma~\ref{proofs:lem:rec-count}, applied to a test $x$ and the clause
+of the $p_{[\nil]^n}$, $x$ consists of the record $\rec(K_0)$ and of
+clauses with one literal each, whose plain terms are variants of $K_0$
+and whose weights add up to $1$. This is $\mathcal P$. The tests $[\sy
+a^-(c_0)]$ and $[\sy a^-(c_1)]$ in $\mathcal P$ then make the argument of
+every clause of a point a variable that does not occur in its plain terms. In~(3), $h$ meets a sum of points
+and tests of $A$ in cappings whose weights add up to $1$, with the record
+of their plain terms. It meets $g_0 := [\sy a^+(y)] + [\sy a^-(y)] + [\sy
+a^+(y)] + [\sy a^-(y)]$, read on the leaves of $D$, in $\emptyconf$, which
+excludes $\pi + c$ by Lemma~\ref{proofs:lem:shifted}; and $\lambda \pi$
+sends $g_0$ to $\lambda g_0$, which $h$ meets in $\lambda^4 \emptyconf$.
+
+\paragraph{Recorded block tests.} Let each atom of a formula $F$ stand for
+one of $A_t$, $A^t$, $A_\#$ and $A^\#$. A leaf is \emph{generated} when its
+points are generated by recorded series: a leaf $\alpha$ when $\alpha$
+stands for $A_t$ or $A_\#$, and a leaf $\alpha^*$ when it stands for $A^t$
+or $A^\#$. The other leaves are \emph{polar}: their points are the polar
+of generated tests. A \emph{leaf part} at a leaf $i$ is a clause $\mu^i$ of
+literals at $i$, with the sign of the tests of the leaf, together with a
+series $\aux^i$ of \emph{auxiliary} clauses, each with one literal at $i$:
+\begin{itemize}
+\item at a generated leaf of $A_t$ or $A^t$, $\mu^i$ is one literal, whose
+  argument is any term if $t$ is a variable, and $t$ or a variable
+  otherwise, and $\aux^i = \zs$;
+\item at a generated leaf of $A_\#$ or $A^\#$, $\mu^i$ is the literal with
+  the argument $c_0$, and $\aux^i$ the clause of the literal with the
+  argument $c_1$;
+\item at a polar leaf, $\mu^i$ is a shape of the atom, $[\sy a^+(t)]$ or
+  some $q_n$, relabelled to $i$ with the sign of the tests of the leaf,
+  and $\aux^i = \zs$.
+\end{itemize}
+A leaf part is \emph{single} when $\mu^i$ is one literal and $\aux^i =
+\zs$. Fix a switching. The \emph{main clause} of a block $b$ is the product
+of the $\mu^i$, for $i \in b$, renamed apart, and for a record-free
+configuration $M_b$ without literals, the \emph{shift}, the \emph{recorded
+block test} of $b$ is
+\begin{leftdisplay}
+&\theta^b := \Bigl(\prod_{i \in b} \mu^i\Bigr) M_b + \sum_{i \in b}
+  \aux^i + \rec(M_b).
+\end{leftdisplay}
+With $A_y$ for every atom, the single leaf parts $[\sy a_i^\mp(y)]$ and
+the shifts $\emptyconf$, these are the block tests of the free
+interpretation (Section~\ref{sec:slack-proofs}).
+
+\begin{lemma}[Recorded block tests]\label{proofs:lem:rec-blocks}
+In such an interpretation, fix a switching of $F$, a leaf part at each
+leaf, and a shift for each block, and let $T_b$ be the \tgt\ tensor of the
+types of the leaves of a block $b$.
+\begin{enumerate}
+\item $\sum_b \theta^b$ is a test of $F$.
+\item For each block $b$ and each point $u$ of $F$, executing the leaves
+  outside $b$ in $u + \sum_{b' \ne b} \theta^{b'}$ gives a point of $T_b$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-rec}) is that of
+Lemma~\ref{lem:closed-block-tests}, with two facts at one leaf $i$ in place
+of its computation: $\mu^i M + \aux^i + \rec(M)$ is a test of the leaf;
+and for a generator $v$ of the points of the leaf, or any point if the
+leaf is polar, and a configuration $E$ without literals at $i$, executing
+$i$ in $v + \mu^i E + \aux^i$ gives $E \, M_v + \rec(M_v)$ for a
+record-free $M_v$. At a generated leaf this is a capping
+(Lemma~\ref{lem:stars}); at a polar leaf it is
+Lemma~\ref{proofs:lem:rec-count}(3). The shifts multiply along the
+induction, as $\rec$ is a monoid map.
+
+\begin{theorem}[\Tgt\ types at $\Frec$]\label{proofs:thm:rec-tight}
+At $\Frec$, with \tgt\ types, the uniform points of every formula, and so
+of every sequent, are exactly the series of its proof nets.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-rec}) is that of
+Theorem~\ref{thm:later}(3), with recorded block tests in place of block
+tests and records in place of its step~(a). Let $u$ be a uniform point. By
+Lemma~\ref{proofs:lem:rec-blocks}(1), $\Frec$ accepts $u$ executed with
+the recorded block tests for all shifts, so
+Lemma~\ref{proofs:lem:rec-count} applies, with the main clauses as the
+$\tau_j$: an accepted interaction with a main clause has one instance of
+each and is a tree. Steps (b) to~(e) of that proof, without the last part
+of~(d), then run in the interpretations by $A_y$, by $A^y$, by $A_t$ for
+ground terms $t$, and by $A_{01}$. They show that each clause of $u$ with
+literals is one wire, between a leaf $\alpha$ and a leaf $\alpha^*$, or one
+\emph{half wire}, a literal whose variable occurs at no other literal of
+its clause, times record-free plain terms, and that the total weights of
+the clauses with a given set of leaves have the product $1$. The counting
+atoms do the rest. With $A_\#$, a half wire at a leaf $\alpha$ and an
+auxiliary clause form an accepted interaction without a main clause and
+with a record-free residual, which Lemma~\ref{proofs:lem:rec-count}(2)
+excludes; $A^\#$ does the same at the leaves $\alpha^*$. When the shape at
+each leaf $\alpha^*$ has $n_J \in \{1, 2\}$ literals, where $J$ is the pair
+of the leaf, the weights $\omega_J$ of the clauses with the leaves $J$
+satisfy $\prod_J \omega_J^{n_J} = 1$, so each is $1$; and each extra
+literal adds the plain terms of a clause to a residual that the records
+fix, so there are none.
+
+\begin{corollary}[Six interpretations]\label{proofs:cor:rec-count}
+Let $F$ be a formula, and give its different atoms different ground terms
+without $\ksym$. At $\Frec$, a series is the series of a proof net of $F$
+exactly when it is a point of $F$ in the following six interpretations by
+\tgt\ types: every atom by $A_y$; by $A^y$; by $A_{01}$; by $A_\#$; by
+$A^\#$; and each atom by $A_t$, for its term $t$. If $F$ has one atom, the
+first five suffice.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Proof nets are uniform points (Lemma~\ref{lem:nets-uniform}). The proof of
+Theorem~\ref{proofs:thm:rec-tight} (Appendix~\ref{proofs:app-rec}) uses
+$A_y$ in~(b), (c), the first and third parts of~(d) and its last
+paragraph; $A^y$ in the first and third parts of~(d); the terms of the
+atoms in the second part of~(d), which says nothing when $F$ has one atom;
+$A_{01}$ in~(e); and $A_\#$ and $A^\#$ in~(f).
+\end{proof}
+
+\begin{corollary}[Two formulas at $\Frec$]\label{proofs:thm:rec-d}
+At $\Frec$, with \tgt\ types, the uniform points of $\alpha^* \tm \alpha$
+are exactly $w$, and those of $D^* \tm D$ are exactly $\pi$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Each of the two formulas has one proof net, with the series $w$ and $\pi$;
+Theorem~\ref{proofs:thm:rec-tight} applies.
+\end{proof}
+
+\begin{remark}[Why the counting atom]\label{proofs:rem:gauge}
+For $\lambda \in (0, \infty)$, the series
+\begin{leftdisplay}
+\pi_\lambda := \lambda [\sy i_1^-(y), \sy o_1^+(y)] + \lambda^{-1} [\sy
+  i_2^+(y), \sy o_2^-(y)] + [\sy i_3^-(y), \sy o_3^+(y)] + [\sy i_4^+(y),
+  \sy o_4^-(y)]
+\end{leftdisplay}
+is a point of $D^* \tm D$ when $\alpha$ and $\beta$ both stand for $A$. So
+the interpretation of Proposition~\ref{proofs:prop:rec-atom}(3), which
+excludes $\pi + c$ and $\lambda \pi$, does not exclude $\pi_\lambda$: in it,
+every accepted interaction of a test of $D$ and a sum of points and tests
+of $A$ has one instance from each of the four, with one literal, so
+$\pi_\lambda$ changes its weight by the factor $\lambda \lambda^{-1} = 1$.
+The counting atom $A_\#$ excludes $\pi_\lambda$, as in the proof of
+Theorem~\ref{proofs:thm:rec-tight}: with the shape $q_2$ at the leaf
+$\alpha^*$ of $D^*$, the outcome has the weight $\lambda^2 \lambda^{-1} =
+\lambda$ at its record-free configuration.
+\end{remark}
+% status: by hand, proof in the paper
+
+The constants, the mix rules and the exponentials at $\Frec$ are read off
+the results of Sections~\ref{sec:types} and~\ref{sec:copying}. The units
+do not survive, except through the unit laws.
+
+\begin{proposition}[The constants at $\Frec$]\label{proofs:prop:rec-constants}
+At $\Frec$, with \intv\ and with \tgt\ types:
+\begin{enumerate}
+\item $\unitp = (I, \eqto{\zs}, \Frec)$, the \compat\ unit $\cunitp$, and
+  $\unitm = (I, \Frec, \eqto{\zs})$; and $\unitm \tp \unitm = \top' := (I,
+  \true, \false)$ and $\unitp \tm \unitp = 0' := (I, \false, \true)$;
+\item on these four types, $\tp$ has the unit $\unitp$ and the absorbing
+  element $0'$ and is $\top'$ otherwise, and $\tm$ has the unit $\unitm$
+  and the absorbing element $\top'$ and is $0'$ otherwise;
+\item a formula built from $\unitp$ and $\unitm$ alone stands for one of
+  the four in every interpretation, so its uniform points are $\zs$, the
+  accepted scalars $a_K$, all scalars, or none; and every cut-free proof of
+  such a formula in multiplicative linear logic with units has the series
+  $\zs$. So the uniform points of $\unitm$, and of the empty sequent, read
+  as $\unitm$, are the $a_K$, and those of $\unitm \tp \unitm$ are all
+  scalars, although none of the three has a proof; and the provable formula
+  $(\unitm \tp \unitm) \tm (\unitp \tm \unitp)$ has all scalars as uniform
+  points.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{corollary}[Unit laws at $\Frec$]\label{proofs:cor:rec-unit-laws}
+At $\Frec$, with \tgt\ types, let $F'$ be obtained from a formula $F$ by
+replacing subformulas $G$ with $G \tm \unitm$, $\unitm \tm G$, $G \tp
+\unitp$ or $\unitp \tp G$, any number of times. Then $F'$ stands for the
+type of $F$ in every interpretation, and the uniform points of $F'$ are
+exactly the series of its proofs in multiplicative linear logic with
+units.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{corollary}[Units, mix and exponentials at $\Frec$]\label{proofs:cor:rec-units}
+At $\Frec$:
+\begin{enumerate}
+\item with \intv\ and with \tgt\ types, $\emptyconf$ is a map $\unitp \to
+  \unitm$, so the nullary mix rule, read as $\emptyconf$, is sound; but
+  there is no map $\unitm \to \unitp$, and $\unitp \tm \unitp$ has no
+  point, so the mix rule, which proves $\vdash \unitp, \unitp$, is not;
+\item neither the \intv\ types nor the \tgt\ types form a compact closed
+  category;
+\item in each kind and for every lift, the series of every proof of MELL,
+  and of MELL with the nullary mix rule read as $\emptyconf$, is a uniform
+  point of its sequent; but no kind characterises either, as each of the
+  infinitely many accepted scalars $a_K$ is a uniform point of $\vdash
+  {?\alpha}$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) That $\emptyconf$ is a map $\unitp \to \unitm$ is the case $m_0 =
+\emptyconf$ of the proof of Theorem~\ref{thm:mell-sound}(2), as $\Frec$
+accepts $\emptyconf$. A map $\unitm \to \unitp$ is a scalar $c$ with $c +
+s$ absorbed for every accepted $s$, that is, one that satisfies
+$\pol(\Frec + \Frec)$ (Proposition~\ref{observation:units}(2)), and there
+is none (Proposition~\ref{observation:units}(4)); and $\unitp \tm \unitp =
+0'$ has no point (Proposition~\ref{proofs:prop:rec-constants}(1)), while
+the mix rule gives $\vdash \unitp, \unitp$ the series $\zs$. (2) $\Frec$
+rejects $\infty \cdot \emptyconf$, whose weight is not an integer, and does
+not absorb it, as it accepts $\emptyconf$;
+Proposition~\ref{prop:not-compact}(1) and~(2) apply.
+(3) is Theorems~\ref{thm:mell-sound} and~\ref{thm:no-lift}(1), as $\Frec$
+accepts the scalars $a_K$, one for each record-free configuration $K$
+without literals.
+\end{proof}
+
+The proofs use little of $\rec$, so they hold at other foci built in the
+same way.
+
+\begin{remark}[Other record foci]\label{proofs:rem:record-foci}
+The proofs of Theorem~\ref{proofs:thm:rec-tight} and
+Corollary~\ref{proofs:cor:rec-count} use only that $\Frec$ accepts exactly
+the scalars $K + \rec(K)$, for the record-free $K$; that $\rec$ is an
+injective monoid map; and that the configurations of its values are
+nonempty and have only terms of the form $\ksym(t)$, so that a
+configuration with such a term and the term $\nil$ has the weight $0$ in
+every accepted scalar. So they hold at every focus that accepts exactly
+the scalars $K + r(K)$, for the record-free $K$ in $\Lz$, where $r$ is an
+injective monoid map from the record-free configurations in $\Lz$, under
+the product, into the scalars whose configurations are nonempty and have
+only terms of the form $\ksym(t)$, under the sum, with the atoms generated
+by the series $Q M + r(M)$.
+\end{remark}
+% status: by hand, proof in the paper
+
+So $\Frec$ is a focus of the third class at which \tgt\ types
+characterise the proofs of every formula. How few interpretations suffice,
+and which other foci of the third class do the same, is open
+(Section~\ref{sec:open}).

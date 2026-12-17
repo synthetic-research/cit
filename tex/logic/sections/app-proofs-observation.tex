@@ -57,6 +57,145 @@ with taking values at $1$ (Lemma~\ref{interfaces:rules}, (X1)); the
 first two equivalences then read $u \perp x$ at $\Ffin$ and at $\Fone$.
 \end{proof}
 
+\paragraph{Recording the roots.}\label{observation:app-recording}
+Composing with wires relabels a series, with the same weights and the
+same plain terms (proof of Theorem~\ref{thm:prog}), and a series is
+identified with its relabellings (Definition~\ref{def:prog}).
+
+\begin{proof}[Proof of Theorem~\textup{\ref{observation:thm-recording}}]
+(1) In $\mathbf{B}\Lz$, composition and tensor are both the product, so
+the interchange law $(K L)(K' L') = (K K')(L L')$ and the naturality of
+the symmetry $\emptyconf$, which reads $K L = L K$, hold because $\Lz$ is
+associative and commutative. With its one object as its own dual and the
+cup and the cap $\emptyconf$, the zigzag equations read $\emptyconf \,
+\emptyconf = \emptyconf$. So $\mathbf{B}\Lz$ is a strict symmetric
+monoidal category, and compact closed. $\Prog$ is compact closed
+(Theorem~\ref{thm:prog}). Every axiom of a compact closed category is an
+equation between composites and tensors of structure maps and given
+morphisms, so it holds in the product of two compact closed categories,
+with the structure taken in each factor, and the two projections preserve
+the structure. $\Progr$ is this product, with the one object of
+$\mathbf{B}\Lz$ paired with each interface.
+
+(2) By the definition of composition in $\Progr$, $\iota(x) \circ \iota(u)
+= (x \circ u, \rts(u) \, \rts(x))$, and $\Frts$ accepts it exactly when
+$x \circ u = \rts(u) \, \rts(x)$, that is, when $x \perp^{\rts} u$
+(Lemma~\ref{observation:lem-roots}).
+
+(3) The clauses of $f + g$ are those of $f$ and those of $g$, with their
+weights added where they coincide, so $\rts(f + g) = \rts(f) \,
+\rts(g)$. A sum of wires has no plain term, so $\rts(w) = \emptyconf$.
+Composing with structure maps, which are sums of wires, relabels $f$ and
+keeps its plain terms and weights, so $\rts(w \circ f \circ w') =
+\rts(f)$. For the example, $x$ meets $u$ in one capping
+(Lemma~\ref{lem:stars}), with the unifier $y \mapsto c_0$, the residual
+$[\sy r(c_0)]$ and the weight $1$; so $x \circ u = [\sy r(c_0)]$ and
+$\rts(x \circ u) = [\sy r(c_0)]$, while $\rts(u) \, \rts(x) = [\sy
+r(y)]$, which has a variable and is not a variant of $[\sy r(c_0)]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{observation:thm-forced}}]
+(1) Let $u$ and $x$ be the point and the test of
+Section~\ref{sec:measurement}, and $v := x \circ u = [\sy r(c_0)]$, a
+genuine point of $I$ (Theorem~\ref{observation:thm-recording}(3)). On
+$I$, the test $\zs$ passes $v$, as $\zs \circ v = v = \rts(v) \,
+\rts(\zs)$ (Lemma~\ref{observation:lem-roots}); so, by (E2) and (E3),
+$F(\iota(v)) = F(\iota(\zs) \circ \iota(v))$ holds. But $x \perp^{\rts}
+u$ fails (Section~\ref{sec:measurement}), so $F(\iota(x) \circ \iota(u))$
+fails, by (E3); hence $\iota(x) \circ \iota(u) \ne \iota(v) = \iota(x
+\circ u)$.
+
+(2) The morphisms $S \to I$ and the points of $S^*$ are the series on
+$S^*$, and the morphisms $R \to S$ and the tests of $R \otimes S^*$ are
+the series on $R^* \otimes S$. So $y$ is also a point $y'$ of $S^*$, and
+$f$ a test $X$ of $R \otimes S^*$, the same series. Then $U := u + y'$
+is a genuine point of $R \otimes S^*$, with $\rts(U) \, \rts(X) = \rts(u)
+\, \rts(f) \, \rts(y)$, and by staging (Lemma~\ref{interfaces:rules},
+(X2)), as $y$ has no literal on $R$,
+\begin{leftdisplay}
+X \circ U = (u + f + y)_{R \cup S} = \bigl((u + f)_R + y\bigr)_S = y
+  \circ f \circ u.
+\end{leftdisplay}
+So, by (E3) and Lemma~\ref{observation:lem-roots}, $F(\iota(X) \circ
+\iota(U))$ holds exactly when $y \circ f \circ u = \rts(u) \, \rts(f) \,
+\rts(y)$, and it remains to show that $\iota(X) \circ \iota(U) = \iota(y)
+\circ \iota(f) \circ \iota(u)$. As composing with wires relabels, $X =
+\mathrm{cap}_S \circ (f + \mathrm{id}_{S^*})$ and $y = \mathrm{cap}_S
+\circ (\mathrm{id}_S + y')$, where $f + \mathrm{id}_{S^*} = f \otimes
+\mathrm{id}_{S^*}$ and $\mathrm{id}_S + y' = \mathrm{id}_S \otimes y'$.
+By (E1) and (E2), with the cap and the identities of $C$ on $\widetilde
+S$ and $\widetilde S^*$,
+\begin{leftdisplay}
+&\iota(X) = \mathrm{cap} \circ (\iota(f) \otimes \mathrm{id}), \qquad
+  \iota(U) = \iota(u) \otimes \iota(y'),\\
+&\iota(y) = \mathrm{cap} \circ (\mathrm{id} \otimes \iota(y')).
+\end{leftdisplay}
+By the functoriality of the tensor of $C$, whose unit is strict,
+\begin{leftdisplay}
+\iota(X) \circ \iota(U) = \mathrm{cap} \circ \bigl((\iota(f) \circ
+  \iota(u)) \otimes \iota(y')\bigr) = \mathrm{cap} \circ (\mathrm{id}
+  \otimes \iota(y')) \circ \iota(f) \circ \iota(u),
+\end{leftdisplay}
+which is $\iota(y) \circ \iota(f) \circ \iota(u)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{observation:thm-rec}}]
+(1) Let a finite set of record-free equations have a principal unifier
+$\theta$, and for a term $s$ let $h(s)$ be $s$ with each outermost
+subterm of the form $\ksym(s')$ replaced by $\nil$, so that $h(s)$ does not
+contain $\ksym$. For a record-free term $t$, these subterms of
+$t[\theta]$ lie inside the terms $y[\theta]$, so $h(t[\theta])$ is $t$
+with each variable $y$ replaced by $h(y[\theta])$; so the substitution
+$\theta_h \colon y \mapsto h(y[\theta])$ is a
+unifier of the equations, and $\theta_h = \theta\theta'$ for some
+substitution $\theta'$. If some $y[\theta]$ contained $\ksym$, then so
+would $y[\theta\theta'] = (y[\theta])[\theta']$, as a substitution
+replaces only variables; but $y[\theta_h] = h(y[\theta])$ does not. So no
+value of $\theta$ contains $\ksym$. The residual of an accepted
+interaction of record-free clauses consists of their expressions under
+such a unifier, so it is record-free; hence the executions, and the
+composites, of record-free series are record-free. The wires are
+record-free, and so are sums of record-free series; so $\Progr_0$ is
+closed under composition and tensor and contains the structure maps of
+$\Progr$, and it is a compact closed subcategory
+(Theorem~\ref{observation:thm-recording}(1)). The components of a product
+$K L$ are those of $K$ and those of $L$, as the two factors share no
+variable; so $\rec(K L) = \rec(K) + \rec(L)$, and $\rec(\emptyconf) =
+\zs$. A connected $c$ is read back from $c^{\ksym}$ by removing
+$\ksym$, so $\rec(K)$ gives, for each connected $c$, the number of
+components of $K$ that are variants of $c$; as $\Lz$ is free on the
+connected configurations (\compII, Proposition ``Polynomial algebras''),
+these determine $K$.
+
+(2) By Lemma~\ref{interfaces:lem-scalars}(3), applied twice, $(g + \rec(L))
+\circ (f + \rec(K)) = g \circ f + \rec(K) + \rec(L) = g \circ f + \rec(K
+L)$, so $\mathrm{Rec}$ preserves composition. It sends $(\mathrm{id}_R,
+\emptyconf)$ to $\mathrm{id}_R$ and each structure map $(w, \emptyconf)$
+to $w$. The tensor of $\Prog$ is the sum of series
+(Theorem~\ref{thm:prog}), so $(f + s) \otimes (g + t) = (f \otimes g) + (s
++ t)$ for scalars $s$ and $t$, and $\mathrm{Rec}\bigl((f, K) \otimes (g,
+L)\bigr) = f + g + \rec(K) + \rec(L) = \mathrm{Rec}(f, K) \otimes
+\mathrm{Rec}(g, L)$. It is faithful: the clauses of $\rec(K)$ contain
+$\ksym$ and those of the record-free $f$ do not, so $f + \rec(K)$
+determines $f$ and $\rec(K)$, and so $K$, by~(1). On all of $\Progr$ it
+would not be: $(f + \rec(K), \emptyconf)$ and $(f, K)$ have the same
+image.
+For record-free $s$ and $K$, if $s + \rec(K) = M + \rec(M)$ for a
+record-free $M$, comparing the clauses without $\ksym$ and those with it
+gives $s = M$ and $\rec(K) = \rec(M)$, so $M = K$; hence $\Frec(s +
+\rec(K))$ holds exactly when $s = K$, that is, when $\Frts(s, K)$.
+
+(3) $\hat\sigma = \mathrm{Rec}(\iota(\sigma))$, and $\iota(x) \circ
+\iota(u) = (x \circ u, \rts(u) \, \rts(x))$ lies in $\Progr_0$, by~(1)
+and Theorem~\ref{observation:thm-recording}(2). So, by~(2), $\hat x \circ
+\hat u = \mathrm{Rec}(\iota(x) \circ \iota(u)) = x \circ u +
+\rec(\rts(u) \, \rts(x))$, and $\Frec(\hat x \circ \hat u)$ holds exactly
+when $\Frts(\iota(x) \circ \iota(u))$, that is, when $x \perp^{\rts} u$.
+
+(4) A record-free scalar $s = K + \rec(K)$ has $\rec(K) = \zs$, so $K =
+\emptyconf$ and $s = \emptyconf$.
+\end{proof}
+
 \paragraph{Polars.}\label{app:polars}
 \begin{proof}[Proof of Lemma~\textup{\ref{lem:polars}}]
 (1) Both say that every point satisfying $U$ passes every test satisfying
@@ -179,7 +318,7 @@ satisfy $\pol(\foc + \foc)$, and let $a \ne \zs$ be accepted. By~(2), $c
 zero-sum-free (Lemma~\ref{interfaces:zero-sum-free}): a contradiction.
 \end{proof}
 
-\paragraph{Seven foci.}\label{observation:app-classes}
+\paragraph{Eight foci.}\label{observation:app-classes}
 Weights are nonnegative, so $\aug(s + c) = \aug(s) + \aug(c)$, and
 $\aug(c) = 0$ only for $c = \zs$; and a sum of scalars has a clause
 exactly when a summand has it.
@@ -203,7 +342,12 @@ absorbed $c$ has $\emptyconf + c$ accepted, so $c = m \emptyconf$ with $m
 \in [0, \infty]$; $m \ne \infty$, as $\infty \cdot \emptyconf$ is
 rejected; and if $0 < m < \infty$, an integer $n$ with $2^n > m$ gives
 $2^n < 2^n + m < 2^{n + 1}$, so $2^n \emptyconf + c$ is rejected. So $c =
-\zs$.
+\zs$. At $\Frec$, which accepts $\emptyconf = a_{\emptyconf}$, an
+absorbed scalar $c$ has $\emptyconf + c = a_M$ for a record-free $M$ in
+$\Lz$. The clauses without the record symbol $\ksym$ of $\emptyconf + c$
+include $\emptyconf$, and those of $a_M$ are $M$ alone, with the weight
+$1$; so $M = \emptyconf$, $\emptyconf + c = \emptyconf$, and $c = \zs$. So
+$\Frec$ absorbs only $\zs$.
 
 \emph{The classes.} Every scalar $t$ accepted by $\Fe$ or $\Fone$ has
 $t(E) \le \aug(t) = 1$ for every $E$, so these foci are bounded; they
@@ -211,7 +355,11 @@ absorb only $\zs$. The foci $\Ffin$, $\FGoI$ and $\Fset$ absorb
 $\emptyconf$, so they are absorbing, and not bounded, by~(2). The foci
 $\foc_+$ and $\Fpow$ absorb only $\zs$, and they
 accept $n \emptyconf$ for arbitrarily large integers $n$, so
-$M_{\emptyconf} = \infty$: they are neither.
+$M_{\emptyconf} = \infty$: they are neither. So is $\Frec$: it absorbs only
+$\zs$, and for every integer $n \ge 1$ it accepts $a_K$ for the
+configuration $K = [\nil, \dots, \nil]$ of $n$ terms $\nil$, which has
+$n$ components $[\nil]$, so that $a_K$ has the weight $n$ at
+$[\ksym(\nil)]$; so $M_{[\ksym(\nil)]} = \infty$.
 \end{proof}
 
 \paragraph{Closed predicates at the five foci.}\label{app:closed-scalars}
