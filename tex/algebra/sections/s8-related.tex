@@ -184,7 +184,10 @@ $[0, \infty)$ that passes the test, with no regularity assumed. We have not
 found this statement earlier, in the work on interaction graphs or in the
 literature on Witt's identity, necklaces and zeta functions of graphs that
 we searched. For power series it follows by comparing coefficients, so
-its content is that no regularity is assumed. Among the measurements that
+its content is that no regularity is assumed. For functions of any sign, a
+power bound at $0$ is enough (Proposition~\ref{prop:classical-signed}),
+and the axiom of choice gives other solutions without any bound
+(Remark~\ref{rem:classical-derivation}). Among the measurements that
 also read the length of a circuit, merging keeps exactly the traces of
 power series in $\omega_{\widehat F} \omega_{\widehat G}$
 (Proposition~\ref{prop:classical-spectral}). On parallel edges, the
@@ -251,8 +254,10 @@ interaction. What is new is narrower.
   formal series.
 \item \emph{The determinant without analyticity}: merging parallel edges
   alone forces $-\log(1 - x)$, up to a constant factor, or the constant
-  measurement $\infty$ (Proposition~\ref{prop:goi-forced}), and the traces
-  of power series among the measurements that read the length
+  measurement $\infty$ (Proposition~\ref{prop:goi-forced}); among
+  functions of any sign, it forces $-\log(1 - x)$ under a power bound
+  at $0$ (Proposition~\ref{prop:classical-signed}); and it forces the
+  traces of power series among the measurements that read the length
   (Proposition~\ref{prop:classical-spectral}).
 \end{enumerate}
 
@@ -320,12 +325,13 @@ Several questions remain open.
   with variables, is finite (its Theorems ``The bridge'' and
   ``Finiteness''). Identities that apply the exponential or the logarithm
   to numbers beyond these remain open.
-\item \emph{Signed measurements.} Proposition~\ref{prop:goi-forced}
-  concerns functions into $[0, \infty]$, and
-  Proposition~\ref{prop:classical-spectral} formal series of any sign.
-  Whether merging forces the logarithm among real functions of any sign,
-  with no regularity, is open: the proof uses nonnegativity to make the
-  measurement superadditive, hence monotone.
+\item \emph{Signed measurements.} Among real functions of any sign,
+  merging forces the logarithm under a power bound at $0$
+  (Proposition~\ref{prop:classical-signed}), and not without any
+  regularity (Remark~\ref{rem:classical-derivation}). Whether a weaker
+  condition is enough, such as a bound near $0$ that does not decay, or
+  measurability, is open: the proof uses the power to bound the defect
+  $m(a + b) - m(a) - m(b)$.
 \item \emph{Literature.} The dictionary with perturbative quantum field
   theory (Table~\ref{classical:tab-physics}) is a theorem in its first
   rows and a reading in the others. We have not compared the algebra with

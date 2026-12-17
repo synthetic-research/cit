@@ -367,3 +367,9 @@ label = "lem:goi-graded"
 
 [ALG-121]
 label = "lem:goi-inherited"
+
+[ALG-122]
+label = "prop:classical-signed"
+
+[ALG-123]
+label = "rem:classical-derivation"
