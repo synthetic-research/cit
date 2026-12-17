@@ -603,13 +603,15 @@ $mn + m + n$ tests $x_i$, $y_j$ and $M_{ij}$ define the tensor. Write
 $e_i$ and $f_j$ for the unit vectors at the coordinates $(\sy a, c_i)$
 and $(\sy b, d_j)$, and $K_{ij}$ for the cone of the vectors $\lambda e_i
 + \mu f_j$ with $\lambda, \mu \ge 0$, which is $C(M_{ij})$. Every test of
-the tensor has an empty cone $D$: a vector of it would make the test fail
-a sum of a point of $U$ and a point of $V$, each made of $\emptyconf$ and
-at most one clause without plain terms. Its cone $C$ lies in the union of
-the cones $K_{ij}$: a vector $\zeta$ of $C$ outside them, which a
-positive integral multiple makes integral, still in $C$ and outside the
-cones $K_{ij}$, would make the test fail the point made of $\emptyconf$
-and one marked clause with the count vector $\zeta$, which passes every $x_i$, $y_j$ and $M_{ij}$. So
+the tensor has an empty cone $D$: a vector of it has a positive multiple
+in it that is integral, which would make the test fail a sum of a point
+of $U$ and a point of $V$, each made of $\emptyconf$ and at most one
+clause without plain terms. Its cone $C$ lies in the union of the cones
+$K_{ij}$: a vector of $C$ outside them has a positive multiple $\zeta$
+that is integral, and is still in $C$ and outside the cones $K_{ij}$, as
+these are cones; $\zeta$ would make the test fail the point made of
+$\emptyconf$ and one marked clause with the count vector $\zeta$, which
+passes every $x_i$, $y_j$ and $M_{ij}$. So
 $C$ lies in one cone $K_{ij}$, as a sum of two vectors with nonzero
 entries at two different coordinates $(\sy a, c_i)$, or at two different
 coordinates $(\sy b, d_j)$, lies in none of them. The points $\emptyconf

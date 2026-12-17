@@ -3536,8 +3536,8 @@
    "title": "Dual atoms",
    "label": "types:prop-dual-atoms",
    "file": "sections/s8-types.tex",
-   "line": 673,
-   "end_line": 681,
+   "line": 675,
+   "end_line": 683,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -3560,8 +3560,8 @@
    "title": "The order at $\\Fset$",
    "label": "types:order-fset",
    "file": "sections/s8-types.tex",
-   "line": 750,
-   "end_line": 769,
+   "line": 752,
+   "end_line": 771,
    "section": "8.5",
    "section_title": "The order at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3590,8 +3590,8 @@
    "title": null,
    "label": "types:lem-pairwise",
    "file": "sections/s8-types.tex",
-   "line": 806,
-   "end_line": 811,
+   "line": 808,
+   "end_line": 813,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3600,8 +3600,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 814,
-     "end_line": 825
+     "line": 816,
+     "end_line": 827
     }
    ],
    "cites": [
@@ -3623,8 +3623,8 @@
    "title": "Test bases at $\\Fset$",
    "label": "types:thm-bases-fset",
    "file": "sections/s8-types.tex",
-   "line": 827,
-   "end_line": 846,
+   "line": 829,
+   "end_line": 848,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3633,8 +3633,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 849,
-     "end_line": 867
+     "line": 851,
+     "end_line": 869
     }
    ],
    "cites": [
@@ -3659,8 +3659,8 @@
    "title": "Operations on principal predicates",
    "label": "types:prop-operations",
    "file": "sections/s8-types.tex",
-   "line": 891,
-   "end_line": 920,
+   "line": 893,
+   "end_line": 922,
    "section": "8.7",
    "section_title": "Operations on principal predicates",
    "status_class": "by hand",
@@ -3669,8 +3669,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 923,
-     "end_line": 947
+     "line": 925,
+     "end_line": 949
     }
    ],
    "cites": [
@@ -3695,8 +3695,8 @@
    "title": "Undecidable point equality",
    "label": "types:undecidable-equality",
    "file": "sections/s8-types.tex",
-   "line": 1061,
-   "end_line": 1082,
+   "line": 1063,
+   "end_line": 1084,
    "section": "8.9",
    "section_title": "Undecidable point equality",
    "status_class": "by hand",

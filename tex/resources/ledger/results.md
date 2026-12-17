@@ -112,12 +112,12 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-091](#res-091) | Theorem 8.6 | Finite presentations under tensor | by hand |  | [sections/s8-types.tex:421](../sections/s8-types.tex#L421) |
 | [RES-092](#res-092) | Lemma 8.7 | Balancing | by hand |  | [sections/s8-types.tex:472](../sections/s8-types.tex#L472) |
 | [RES-093](#res-093) | Lemma 8.8 |  | by hand |  | [sections/s8-types.tex:516](../sections/s8-types.tex#L516) |
-| [RES-119](#res-119) | Proposition 8.9 | Dual atoms | by hand |  | [sections/s8-types.tex:673](../sections/s8-types.tex#L673) |
-| [RES-094](#res-094) | Theorem 8.10 | `The order at $\Fset$` | by hand |  | [sections/s8-types.tex:750](../sections/s8-types.tex#L750) |
-| [RES-095](#res-095) | Lemma 8.11 |  | by hand |  | [sections/s8-types.tex:806](../sections/s8-types.tex#L806) |
-| [RES-096](#res-096) | Theorem 8.12 | `Test bases at $\Fset$` | by hand |  | [sections/s8-types.tex:827](../sections/s8-types.tex#L827) |
-| [RES-097](#res-097) | Proposition 8.13 | Operations on principal predicates | by hand |  | [sections/s8-types.tex:891](../sections/s8-types.tex#L891) |
-| [RES-098](#res-098) | Theorem 8.14 | Undecidable point equality | by hand |  | [sections/s8-types.tex:1061](../sections/s8-types.tex#L1061) |
+| [RES-119](#res-119) | Proposition 8.9 | Dual atoms | by hand |  | [sections/s8-types.tex:675](../sections/s8-types.tex#L675) |
+| [RES-094](#res-094) | Theorem 8.10 | `The order at $\Fset$` | by hand |  | [sections/s8-types.tex:752](../sections/s8-types.tex#L752) |
+| [RES-095](#res-095) | Lemma 8.11 |  | by hand |  | [sections/s8-types.tex:808](../sections/s8-types.tex#L808) |
+| [RES-096](#res-096) | Theorem 8.12 | `Test bases at $\Fset$` | by hand |  | [sections/s8-types.tex:829](../sections/s8-types.tex#L829) |
+| [RES-097](#res-097) | Proposition 8.13 | Operations on principal predicates | by hand |  | [sections/s8-types.tex:893](../sections/s8-types.tex#L893) |
+| [RES-098](#res-098) | Theorem 8.14 | Undecidable point equality | by hand |  | [sections/s8-types.tex:1063](../sections/s8-types.tex#L1063) |
 | [RES-125](#res-125) | Lemma A.1 | Cut | by hand |  | [sections/app-proofs-focus.tex:461](../sections/app-proofs-focus.tex#L461) |
 | [RES-126](#res-126) | Lemma A.2 | Swap | by hand |  | [sections/app-proofs-focus.tex:508](../sections/app-proofs-focus.tex#L508) |
 | [RES-127](#res-127) | Lemma A.3 | Trees | by hand |  | [sections/app-proofs-focus.tex:528](../sections/app-proofs-focus.tex#L528) |
@@ -2940,7 +2940,7 @@ $p(\emptyconf) > 0$, or $x(\emptyconf) > 0$, or $C(p) \cap C(x) \ne
 
 <a id="res-119"></a>
 
-- Label `types:prop-dual-atoms`; [sections/s8-types.tex:673–681](../sections/s8-types.tex#L673); Section 8.4 (Finite presentations under tensor).
+- Label `types:prop-dual-atoms`; [sections/s8-types.tex:675–683](../sections/s8-types.tex#L675); Section 8.4 (Finite presentations under tensor).
 - Status: by hand, proof in the paper
 - Fingerprint `8f7e547ce8ee6c97`.
 
@@ -2958,7 +2958,7 @@ exactly when no atom occurs dualised in it.
 
 <a id="res-094"></a>
 
-- Label `types:order-fset`; [sections/s8-types.tex:750–769](../sections/s8-types.tex#L750); Section 8.5 (The order at \texorpdfstring{$\Fset$}{F\_set}).
+- Label `types:order-fset`; [sections/s8-types.tex:752–771](../sections/s8-types.tex#L752); Section 8.5 (The order at \texorpdfstring{$\Fset$}{F\_set}).
 - Status: by hand, proof in the paper
 - Cites sections: `sec:focus`.
 - Cited by: [Lemma 8.11](#res-095), [Theorem 8.12](#res-096), [Proposition 8.13](#res-097).
@@ -2989,8 +2989,8 @@ C(u) &\subseteq C(v), \qquad D(u) \subseteq D(v), \qquad \text{and either
 
 <a id="res-095"></a>
 
-- Label `types:lem-pairwise`; [sections/s8-types.tex:806–811](../sections/s8-types.tex#L806); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
-- Proofs: [sections/s8-types.tex:814–825](../sections/s8-types.tex#L814).
+- Label `types:lem-pairwise`; [sections/s8-types.tex:808–813](../sections/s8-types.tex#L808); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
+- Proofs: [sections/s8-types.tex:816–827](../sections/s8-types.tex#L816).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.10](#res-094), [Lemma 8.8](#res-093).
 - Fingerprint `a0d28349501503ad`, proofs `a0731f69cebd7bc8`.
@@ -3006,8 +3006,8 @@ $\tn_{\Fset}(\cl\eqto{v}) \ge m$.
 
 <a id="res-096"></a>
 
-- Label `types:thm-bases-fset`; [sections/s8-types.tex:827–846](../sections/s8-types.tex#L827); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
-- Proofs: [sections/s8-types.tex:849–867](../sections/s8-types.tex#L849).
+- Label `types:thm-bases-fset`; [sections/s8-types.tex:829–848](../sections/s8-types.tex#L829); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
+- Proofs: [sections/s8-types.tex:851–869](../sections/s8-types.tex#L851).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.8](#res-093), [Lemma 8.7](#res-092), [Theorem 8.10](#res-094).
 - Cites sections: `sec:focus`.
@@ -3038,8 +3038,8 @@ Section~\ref{sec:focus}.
 
 <a id="res-097"></a>
 
-- Label `types:prop-operations`; [sections/s8-types.tex:891–920](../sections/s8-types.tex#L891); Section 8.7 (Operations on principal predicates).
-- Proofs: [sections/s8-types.tex:923–947](../sections/s8-types.tex#L923).
+- Label `types:prop-operations`; [sections/s8-types.tex:893–922](../sections/s8-types.tex#L893); Section 8.7 (Operations on principal predicates).
+- Proofs: [sections/s8-types.tex:925–949](../sections/s8-types.tex#L925).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.10](#res-094), [Lemma 8.8](#res-093).
 - Cites sections: `sec:focus`, `types:app-operations`.
@@ -3079,7 +3079,7 @@ Fix one of the five foci.
 
 <a id="res-098"></a>
 
-- Label `types:undecidable-equality`; [sections/s8-types.tex:1061–1082](../sections/s8-types.tex#L1061); Section 8.9 (Undecidable point equality).
+- Label `types:undecidable-equality`; [sections/s8-types.tex:1063–1084](../sections/s8-types.tex#L1063); Section 8.9 (Undecidable point equality).
 - Status: by hand, proof in the paper
 - Fingerprint `97d9d280f6dac78a`.
 
