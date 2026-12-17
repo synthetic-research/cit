@@ -125,3 +125,4 @@ import TranscendentalSyntaxMathlib.Analysis.SignedMeasurements
 import TranscendentalSyntaxMathlib.Analysis.MeasurementWords
 import TranscendentalSyntaxMathlib.Analysis.MeasurementGenerator
 import TranscendentalSyntaxMathlib.Analysis.LogarithmicLaw
+import TranscendentalSyntaxMathlib.Analysis.MeasurementRegularity
