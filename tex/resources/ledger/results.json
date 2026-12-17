@@ -3249,7 +3249,7 @@
    "label": "thm:finite-presentations",
    "file": "sections/s8-types.tex",
    "line": 421,
-   "end_line": 441,
+   "end_line": 443,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -3261,9 +3261,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "ebc2bc6fb9e5804c",
+   "fingerprint": "d46cc3e89f050a77",
    "proof_fingerprint": null,
-   "statement": "Work as in Theorem~\\ref{thm:infinite-bases}, and let $R$ and $S$ be\ndisjoint interfaces.\n\\begin{enumerate}\n\\item At $\\Fset$, let $U$ and $V$ be closed predicates on the points of\n  $R$ and of $S$ with finite test numbers $m$ and $n$. Then\n  \\begin{leftdisplay}\n  \\tn_{\\Fset}(U \\tp V) &\\le mn + 2m + 2n.\n  \\end{leftdisplay}\n  So the finitely presented \\tgt\\ types form a full subcategory of\n  $\\Tight$ that contains the units and is closed under the tensor, the\n  dual and the par; it is $*$-autonomous, with the structure of $\\Tight$.\n\\item At each of $\\Ffin$, $\\FGoI$, $\\Fone$ and $\\Fe$, there are finitely\n  presented \\tgt\\ types $\\ival{U}{U}$ on $\\{\\sy a\\}$ and $\\ival{V}{V}$ on\n  $\\{\\sy b\\}$, with $\\sy a \\ne \\sy b$, both with the sign $+$, such that\n  $U \\tp V$ is not finitely based. At $\\Ffin$ and $\\FGoI$, the points of\n  both types have literals; at $\\Fone$ and $\\Fe$, those of the second\n  have none.\n\\end{enumerate}",
+   "statement": "Work as in Theorem~\\ref{thm:infinite-bases}, and let $R$ and $S$ be\ndisjoint interfaces.\n\\begin{enumerate}\n\\item At $\\Fset$, let $U$ and $V$ be closed predicates on the points of\n  $R$ and of $S$ with finite test numbers $m$ and $n$. Then\n  \\begin{leftdisplay}\n  \\tn_{\\Fset}(U \\tp V) &\\le mn + m + n,\n  \\end{leftdisplay}\n  and for all $m, n \\ge 1$ some such $U$ and $V$ have $\\tn_{\\Fset}(U \\tp\n  V) = mn + m + n$. So the finitely presented \\tgt\\ types form a full\n  subcategory of $\\Tight$ that contains the units and is closed under the\n  tensor, the dual and the par; it is $*$-autonomous, with the structure\n  of $\\Tight$.\n\\item At each of $\\Ffin$, $\\FGoI$, $\\Fone$ and $\\Fe$, there are finitely\n  presented \\tgt\\ types $\\ival{U}{U}$ on $\\{\\sy a\\}$ and $\\ival{V}{V}$ on\n  $\\{\\sy b\\}$, with $\\sy a \\ne \\sy b$, both with the sign $+$, such that\n  $U \\tp V$ is not finitely based. At $\\Ffin$ and $\\FGoI$, the points of\n  both types have literals; at $\\Fone$ and $\\Fe$, those of the second\n  have none.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -3274,8 +3274,8 @@
    "title": "Balancing",
    "label": "types:lem-balancing",
    "file": "sections/s8-types.tex",
-   "line": 469,
-   "end_line": 477,
+   "line": 471,
+   "end_line": 479,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -3284,8 +3284,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 480,
-     "end_line": 507
+     "line": 482,
+     "end_line": 509
     }
    ],
    "cites": [],
@@ -3307,8 +3307,8 @@
    "title": null,
    "label": "types:lem-verdict",
    "file": "sections/s8-types.tex",
-   "line": 513,
-   "end_line": 518,
+   "line": 515,
+   "end_line": 520,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -3317,8 +3317,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 521,
-     "end_line": 531
+     "line": 523,
+     "end_line": 533
     }
    ],
    "cites": [
@@ -3337,15 +3337,39 @@
    "checks": []
   },
   {
+   "id": "RES-119",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.9",
+   "title": "Dual atoms",
+   "label": "types:prop-dual-atoms",
+   "file": "sections/s8-types.tex",
+   "line": 671,
+   "end_line": 679,
+   "section": "8.4",
+   "section_title": "Finite presentations under tensor",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "8f7e547ce8ee6c97",
+   "proof_fingerprint": null,
+   "statement": "At $\\Fset$, let $t := [\\sy a^-(y)]$, a test of $\\{\\sy a\\}$ with the sign\n$+$, and interpret every atom by the \\tgt\\ type $A :=\n\\ival{\\pol\\eqto{t}}{\\pol\\eqto{t}}$, which has the test basis $\\{t\\}$.\nThen a formula stands for a finitely based type exactly when no atom\noccurs dualised in it. So a formula stands for a finitely based type\nunder every interpretation of its atoms by finitely based \\tgt\\ types\nexactly when no atom occurs dualised in it.",
+   "checks": []
+  },
+  {
    "id": "RES-094",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.9",
+   "number": "8.10",
    "title": "The order at $\\Fset$",
    "label": "types:order-fset",
    "file": "sections/s8-types.tex",
-   "line": 654,
-   "end_line": 673,
+   "line": 748,
+   "end_line": 767,
    "section": "8.5",
    "section_title": "The order at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3370,12 +3394,12 @@
    "id": "RES-095",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.10",
+   "number": "8.11",
    "title": null,
    "label": "types:lem-pairwise",
    "file": "sections/s8-types.tex",
-   "line": 710,
-   "end_line": 715,
+   "line": 804,
+   "end_line": 809,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3384,8 +3408,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 718,
-     "end_line": 729
+     "line": 812,
+     "end_line": 823
     }
    ],
    "cites": [
@@ -3403,12 +3427,12 @@
    "id": "RES-096",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.11",
+   "number": "8.12",
    "title": "Test bases at $\\Fset$",
    "label": "types:thm-bases-fset",
    "file": "sections/s8-types.tex",
-   "line": 731,
-   "end_line": 750,
+   "line": 825,
+   "end_line": 844,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3417,8 +3441,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 753,
-     "end_line": 771
+     "line": 847,
+     "end_line": 865
     }
    ],
    "cites": [
@@ -3439,12 +3463,12 @@
    "id": "RES-097",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.12",
+   "number": "8.13",
    "title": "Operations on principal predicates",
    "label": "types:prop-operations",
    "file": "sections/s8-types.tex",
-   "line": 795,
-   "end_line": 824,
+   "line": 889,
+   "end_line": 918,
    "section": "8.7",
    "section_title": "Operations on principal predicates",
    "status_class": "by hand",
@@ -3453,8 +3477,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 827,
-     "end_line": 851
+     "line": 921,
+     "end_line": 945
     }
    ],
    "cites": [
@@ -3475,12 +3499,12 @@
    "id": "RES-098",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.13",
+   "number": "8.14",
    "title": "Undecidable point equality",
    "label": "types:undecidable-equality",
    "file": "sections/s8-types.tex",
-   "line": 965,
-   "end_line": 986,
+   "line": 1059,
+   "end_line": 1080,
    "section": "8.9",
    "section_title": "Undecidable point equality",
    "status_class": "by hand",
@@ -4177,8 +4201,8 @@
    "title": "Extension",
    "label": "types:lem-extension",
    "file": "sections/app-proofs-types.tex",
-   "line": 493,
-   "end_line": 504,
+   "line": 505,
+   "end_line": 516,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -4187,8 +4211,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 507,
-     "end_line": 519
+     "line": 519,
+     "end_line": 531
     }
    ],
    "cites": [

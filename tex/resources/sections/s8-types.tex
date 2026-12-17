@@ -426,11 +426,13 @@ disjoint interfaces.
 \item At $\Fset$, let $U$ and $V$ be closed predicates on the points of
   $R$ and of $S$ with finite test numbers $m$ and $n$. Then
   \begin{leftdisplay}
-  \tn_{\Fset}(U \tp V) &\le mn + 2m + 2n.
+  \tn_{\Fset}(U \tp V) &\le mn + m + n,
   \end{leftdisplay}
-  So the finitely presented \tgt\ types form a full subcategory of
-  $\Tight$ that contains the units and is closed under the tensor, the
-  dual and the par; it is $*$-autonomous, with the structure of $\Tight$.
+  and for all $m, n \ge 1$ some such $U$ and $V$ have $\tn_{\Fset}(U \tp
+  V) = mn + m + n$. So the finitely presented \tgt\ types form a full
+  subcategory of $\Tight$ that contains the units and is closed under the
+  tensor, the dual and the par; it is $*$-autonomous, with the structure
+  of $\Tight$.
 \item At each of $\Ffin$, $\FGoI$, $\Fone$ and $\Fe$, there are finitely
   presented \tgt\ types $\ival{U}{U}$ on $\{\sy a\}$ and $\ival{V}{V}$ on
   $\{\sy b\}$, with $\sy a \ne \sy b$, both with the sign $+$, such that
@@ -549,7 +551,8 @@ integral vectors $(\gamma, \eta) \ne (0, 0)$ in a region:
   over } (\gamma, \eta) \in C(x_i) \times C(y_j).
 \end{leftdisplay}
 With the tests $x_i$ and $y_j$, read on $R \otimes S$, these are at most
-$mn + 2m + 2n$ tests. When one of $U$, $V$, $\pol(U)$ and $\pol(V)$ is
+$mn + 2m + 2n$ tests, and three merges below bring them down to $mn + m +
+n$. When one of $U$, $V$, $\pol(U)$ and $\pol(V)$ is
 false, the tensor is true or false, and the appendix checks the bound
 directly. Otherwise each of these tests passes the sums $u + v$ of points
 of $U$ and of $V$, by Lemma~\ref{types:lem-verdict}: a marked lift of the
@@ -567,6 +570,60 @@ moves the count vector of that interaction, after adding vectors of the
 pure parts of $w$, into the region of one lift. A star of $N$ copies of
 its instances of clauses of $w$, of background clauses of $w$, and of one
 clause of that lift then makes $w$ fail the lift.
+
+\paragraph{Three merges.} The cones of a sum of two tests are read from
+those of its terms: $C(z + z') = C(z) + C(z')$, and $D(z + z')$ is the
+union of $D(z) + C(z')$ and $C(z) + D(z')$, where the sum of two sets of
+vectors is the set of the sums of a vector of the first and one of the
+second. Let $L_i$ be the marked lift of $x_i$, and $M_{ij}$ the lift of
+$x_i$ and $y_j$ without plain terms. As $D(x_i) + C(x_i) = D(x_i)$, the
+sum $L_i + M_{ij}$ has the cone $D$ of $L_i$ and the union of their cones
+$C$; so, by Lemma~\ref{types:lem-verdict}, it passes exactly the points
+that pass $L_i$ and $M_{ij}$, and likewise for the marked lift of $y_j$
+and $M_{ij}$. A test $x_i$ with a positive weight at $\emptyconf$ passes
+every point that passes $L_i$ and some $M_{ij}$, as the cone $D$ of $L_i$
+and the cone $C$ of $M_{ij}$ contain those of $x_i$. And when $x_i$ has no
+weight at $\emptyconf$, the sum of $x_i$ and of $L_i$ without its
+$\emptyconf$ passes exactly the points that pass $x_i$ and $L_i$. So, for
+$m, n \ge 2$, the marked lift of each $x_i$ is added to a test $M_{ij}$
+and that of each $y_j$ to a test $M_{ij}$, all distinct, and the tests
+$x_i$ and $y_j$ with a weight at $\emptyconf$ are dropped; for $m = 1$,
+the marked lift of each $y_j$ is added to $M_{1j}$, the tests $y_j$ with a
+weight at $\emptyconf$ are dropped, and $x_1$ is dropped or added to $L_1$
+without its $\emptyconf$; likewise for $n = 1$. In each case at most $mn +
+m + n$ tests remain (Appendix~\ref{types:app-presentations}).
+
+\paragraph{The bound is attained.} Let $R := \{\sy a\}$ and $S := \{\sy
+b\}$, with the sign $+$, let $c_1, \dots, c_m$ and $d_1, \dots, d_n$ be
+distinct ground terms, and take the tests $x_i := [\sy a^-(c_i)]$ and
+$y_j := [\sy b^-(d_j)]$, with nothing at $\emptyconf$. Their marked lifts
+are $\emptyconf$ alone, which every point that passes $x_1$ passes, so the
+$mn + m + n$ tests $x_i$, $y_j$ and $M_{ij}$ define the tensor. Write
+$e_i$ and $f_j$ for the unit vectors at the coordinates $(\sy a, c_i)$
+and $(\sy b, d_j)$, and $K_{ij}$ for the cone of the vectors $\lambda e_i
++ \mu f_j$ with $\lambda, \mu \ge 0$, which is $C(M_{ij})$. Every test of
+the tensor has an empty cone $D$: a vector of it would make the test fail
+a sum of a point of $U$ and a point of $V$, each made of $\emptyconf$ and
+at most one clause without plain terms. Its cone $C$ lies in the union of
+the cones $K_{ij}$: a vector $\zeta$ of $C$ outside them would make the
+test fail the point made of $\emptyconf$ and one marked clause with the
+count vector $\zeta$, which passes every $x_i$, $y_j$ and $M_{ij}$. So
+$C$ lies in one cone $K_{ij}$, as a sum of two vectors with nonzero
+entries at two different coordinates $(\sy a, c_i)$, or at two different
+coordinates $(\sy b, d_j)$, lies in none of them. The points $\emptyconf
++ [\sy a^+(c_i), \sy b^+(d_j), \nil]$ lie outside the tensor, and a test
+of the tensor fails one of them only if its cone $C$ contains $e_i +
+f_j$; so it fails at
+most one, and this takes $mn$ tests. For each $i$, the points
+\begin{leftdisplay}
+\sum_{k \ne i} [\sy a^+(c_k)] + \sum_j [\sy b^+(d_j)] + \sum_j [\sy
+  a^+(c_i)^N, \sy b^+(d_j)],
+\end{leftdisplay}
+with $N$ literals $\sy a^+(c_i)$ in each clause of the last sum, fail
+$x_i$, and a test of the tensor fails them for infinitely many $N$ only if
+it has no weight at $\emptyconf$ and its cone $C$ is the half-line of
+$e_i$. A finite test basis needs one such test for each $i$, and likewise
+one for each $j$: $m + n$ more.
 
 \paragraph{Exact identities.} At $\Fone$ and $\Fe$ a test must meet exact
 values. Let $c_0$, $c_1$ and $c_2$ be the ground terms of the opening of
@@ -598,19 +655,56 @@ that vanishes at all of them and not everywhere can be added to $F$
 without leaving the tests. That point is not in the tensor.
 
 \paragraph{What the hypotheses do.} \emph{Two-sided is the right
-hypothesis.} Finite test bases alone are not kept by the dual: at $\Fset$,
-the point $v := [\sy a^-(y), \sy b^+(y)]$ of the interface of
-Section~\ref{sec:focus} has a closed predicate $\cl\eqto{v}$ that is not
-finitely based (Theorem~\ref{types:thm-bases-fset}(2) below). Read on the
-dual interface, the \tgt\ type $\ival{\pol\eqto{v}}{\pol\eqto{v}}$ has the
-one test $v$, and its points are not finitely generated, as a finite set
-$G$ with $\cl(G) = \pol\eqto{v}$ would be a finite test basis of
-$\cl\eqto{v}$. So the formulas built from atoms and their duals need both
-sides finite. At $\Fset$ the tensor keeps finite test bases, as the bound
-of~(1) uses only the test bases of the factors; the par keeps them at
-every focus (Section~\ref{types:sec-tensors}). Which of these formulas stand for finitely based types when
-the atoms are interpreted by finitely based types that are not finitely
-generated is open (Section~\ref{rel:open}).
+hypothesis.} At $\Fset$ the tensor keeps finite test bases, as the bound
+of~(1) uses only the test bases of the factors, and the par keeps them at
+every focus (Section~\ref{types:sec-tensors}). Recall that a formula of
+\compIII\ is built from atoms and their duals with $\tp$ and $\tm$,
+without units, and that an interpretation gives each atom a type on
+$\{\sy a\}$ with the sign $+$; a leaf $\alpha^*$ then stands for the dual
+of the type of $\alpha$, and the formula for the type that the
+connectives build (\compIII, Definition ``Uniform points''). So, at
+$\Fset$, a formula in which no atom occurs dualised stands for a
+finitely based type whenever the atoms are interpreted by finitely based
+\tgt\ types, finitely generated or not. The dual does not keep finite
+test bases, and one dualised atom is enough to lose them.
+
+\begin{proposition}[Dual atoms]\label{types:prop-dual-atoms}
+At $\Fset$, let $t := [\sy a^-(y)]$, a test of $\{\sy a\}$ with the sign
+$+$, and interpret every atom by the \tgt\ type $A :=
+\ival{\pol\eqto{t}}{\pol\eqto{t}}$, which has the test basis $\{t\}$.
+Then a formula stands for a finitely based type exactly when no atom
+occurs dualised in it. So a formula stands for a finitely based type
+under every interpretation of its atoms by finitely based \tgt\ types
+exactly when no atom occurs dualised in it.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{types:app-dual-atoms}. By
+Lemma~\ref{types:lem-verdict}, a point satisfies $\pol\eqto{t}$ exactly
+when it is not $\zs$, is not impossible, and has no marked clause with a
+literal and a nonzero weight; so $[\sy a^+(s)]$ does, for every ground
+term $s$. The points of $A$ are not finitely generated, much as in
+Theorem~\ref{types:thm-bases-fset}(2) below. Take finitely many of them
+and, for each that has no weight at $\emptyconf$, one ground instance of a
+clause of it with a literal and a nonzero weight. These instances have
+finitely many ground terms as arguments, and the sum of the tests $[\sy
+a^-(s)]$ over these terms $s$ passes all the points taken, but fails $[\sy
+a^+(s')]$ for every other ground term $s'$. So the dual $A^*$, for which a
+leaf $\alpha^*$ stands, is not finitely based
+(Section~\ref{types:sec-bases}). The connectives carry this to the root.
+Call a series \emph{scalar-free} when its literal-free part is $\zs$, and
+a \tgt\ type \emph{scalar-free on both sides} when one of its points and
+one of its tests are scalar-free. The types $A$ and $A^*$ are scalar-free
+on both sides, with the point $[\sy a^+(s)]$ and the test $t$, or the
+other way round, and so are the tensor and the par of two such types, by
+independent parts. Such a factor is transparent: the morphism that adds
+one of its scalar-free points, in a tensor, or the zero series, in a par,
+sends exactly the points of the other factor to points of the compound,
+and so pulls a test basis of the compound back to one of that factor, as
+in Proposition~\ref{types:prop-tensor}. So the test number does not
+decrease on the way from a leaf $\alpha^*$ to the root. Which formulas
+with the units as leaves stand for finitely based types under every such
+interpretation is open (Section~\ref{rel:open}).
 
 \emph{The second atom.} At $\Fone$ and $\Fe$, the second type of~(2) has
 only points without literals, like the type $V$ of
@@ -1011,8 +1105,10 @@ weights of the point, and a test of a tensor can sit at the critical
 point of a branching process, for one point at a time. At $\Fone$ and
 $\Fe$ a test must meet exact identities, which finitely many tests leave
 room to perturb. At $\Fset$ the verdict reads only supports, through two
-cones and two bits; there the tensor keeps finite test bases, the order
-of principal predicates is read from the cones, and the principal
+cones and two bits; there the tensor keeps finite test bases, with at
+most $mn + m + n$ tests, a bound that is attained, and so do the formulas
+in which no atom occurs dualised, while one dualised atom can lose them;
+the order of principal predicates is read from the cones, and the principal
 predicate of a finite flat point with no weight at $\emptyconf$ has a
 finite test basis exactly when its rank is $0$. Where the wire is closed,
 the tests that single out the proofs factor through it, even at $\Fe$,
