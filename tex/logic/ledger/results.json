@@ -222,7 +222,9 @@
     "prop:compatible-maps",
     "cor:adjoints-tensor",
     "thm:plain-terms",
-    "lem:stars"
+    "lem:stars",
+    "copying:lem-selection",
+    "copying:lem-proof-selection"
    ],
    "fingerprint": "beff06f12078802a",
    "proof_fingerprint": "ec54d712d25503fd",
@@ -1447,7 +1449,8 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "prop:no-products"
+    "prop:no-products",
+    "copying:thm-lift-bounds"
    ],
    "fingerprint": "d895b171a0c4f9b7",
    "proof_fingerprint": null,
@@ -2053,6 +2056,7 @@
     "thm:no-lift",
     "copying:prop-closed-lift",
     "scope:point-quotient",
+    "copying:lem-positive-points",
     "copying:prop-additives"
    ],
    "fingerprint": "e22e73555b7d3541",
@@ -4277,7 +4281,8 @@
     "prop:no-cofree",
     "copying:lem-depth-two",
     "thm:small-sequents",
-    "scope:point-quotient"
+    "scope:point-quotient",
+    "copying:prop-balanced"
    ],
    "fingerprint": "6b5856b7848dbfff",
    "proof_fingerprint": "ef372ab4ff25a86b",
@@ -4470,6 +4475,7 @@
     "copying:lnl",
     "thm:exponential-types",
     "prop:relative-cofree",
+    "copying:thm-jqn",
     "copying:rem-second-exponential",
     "copying:thm-lafont"
    ],
@@ -4575,7 +4581,9 @@
     "thm:no-lift",
     "copying:prop-closed-lift",
     "scope:point-quotient",
+    "copying:lem-proof-selection",
     "copying:prop-not-complete",
+    "copying:thm-other-packings",
     "copying:thm-lafont"
    ],
    "fingerprint": "5258bfa2091b0b61",
@@ -4616,11 +4624,14 @@
     "prop:unit-exponential",
     "thm:exponential-types",
     "prop:relative-cofree",
+    "copying:thm-terminal",
+    "copying:thm-jqn",
     "copying:rem-second-exponential",
     "copying:def-lift",
     "thm:point-rigidity",
     "copying:lem-depth-two",
     "copying:prop-fe",
+    "copying:thm-other-packings",
     "copying:thm-lafont"
    ],
    "fingerprint": "0e7002f9ebe069af",
@@ -4659,6 +4670,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "copying:thm-jqn",
     "copying:rem-second-exponential"
    ],
    "fingerprint": "d68b8d2008bc01cc",
@@ -4767,8 +4779,11 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "copying:thm-lift-bounds",
     "thm:no-lift",
     "copying:prop-closed-lift",
+    "copying:lem-proof-selection",
+    "copying:thm-positive-classes",
     "copying:prop-not-complete"
    ],
    "fingerprint": "8f56751105cee09b",
@@ -4850,6 +4865,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "copying:thm-terminal",
+    "copying:thm-jqn",
     "copying:rem-second-exponential",
     "thm:point-rigidity"
    ],
@@ -4859,15 +4876,123 @@
    "checks": []
   },
   {
+   "id": "LOG-218",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.18",
+   "title": "The exponential is terminal",
+   "label": "copying:thm-terminal",
+   "file": "sections/s7-copying.tex",
+   "line": 852,
+   "end_line": 858,
+   "section": "7.5",
+   "section_title": "Not cofree",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-copying.tex",
+     "line": 861,
+     "end_line": 886
+    }
+   ],
+   "cites": [
+    "thm:exponential",
+    "prop:relative-cofree"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "copying:prop-retract"
+   ],
+   "fingerprint": "496553c3b7706e3d",
+   "proof_fingerprint": "5ade275f36f68137",
+   "statement": "The comonad $!$ of Theorem~\\ref{thm:exponential} is terminal in\n$\\mathbf{LEC}_{\\mathbf{M}}$: for every $L$ there, exactly one morphism\n$\\theta \\colon L \\Rightarrow {!}$ exists, and $\\theta_\\Psi$ is the\nmorphism of comonoids $(L\\Psi, \\weak^L_\\Psi, \\dup^L_\\Psi) \\to ({!\\Psi},\n\\weak_\\Psi, \\dup_\\Psi)$ with $\\der_\\Psi \\circ \\theta_\\Psi = \\der^L_\\Psi$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-219",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.19",
+   "title": "Comonads from the cartesian side",
+   "label": "copying:thm-jqn",
+   "file": "sections/s7-copying.tex",
+   "line": 888,
+   "end_line": 897,
+   "section": "7.5",
+   "section_title": "Not cofree",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; (1) uses the passage from a linear--non-linear adjunction to a linear exponential comonad (cited: Benton 1994, Mellies 2009 pp. 140 and 163)",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 847,
+     "end_line": 946
+    }
+   ],
+   "cites": [
+    "lem:cartesian",
+    "thm:exponential",
+    "prop:relative-cofree",
+    "copying:lnl"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "copying:prop-retract",
+    "copying:rem-second-exponential"
+   ],
+   "fingerprint": "8de25cb7322feb15",
+   "proof_fingerprint": "f5b1bf0d092e9741",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item For every comonad $Q$ on $\\Kar(\\Kc)$ that preserves finite\n  products, $JQN$ is a linear exponential comonad in\n  $\\mathbf{LEC}_{\\mathbf{M}}$, whose comonoids are the $\\bar J(QN\\Psi)$.\n\\item Every $L$ in $\\mathbf{LEC}_{\\mathbf{M}}$ is isomorphic, as a comonad,\n  to $JQN$ for some comonad $Q$ on $\\Kar(\\Kc)$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-220",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.20",
+   "title": "A retract of every exponential by a monoid",
+   "label": "copying:prop-retract",
+   "file": "sections/s7-copying.tex",
+   "line": 919,
+   "end_line": 933,
+   "section": "7.5",
+   "section_title": "Not cofree",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-copying.tex",
+     "line": 936,
+     "end_line": 959
+    }
+   ],
+   "cites": [
+    "copying:thm-terminal",
+    "copying:thm-jqn"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "copying:rem-second-exponential"
+   ],
+   "fingerprint": "aadde22ac7901836",
+   "proof_fingerprint": "36424838a3507691",
+   "statement": "Let $(M, \\mu_M, e_M)$ be a monoid of $\\Kar(\\Kc)$ for its product. Let $Q_M\n:= (-)^M$, with the counit $\\mathrm{ev}$, evaluation at $e_M$, and the\ncomultiplication given by precomposition with $\\mu_M$, and ${!_M} :=\nJQ_MN$. Then ${!_M}$ is in $\\mathbf{LEC}_{\\mathbf{M}}$; with\n$\\mathrm{const} \\colon X \\to X^M$ the constant maps, the transformations\n\\begin{leftdisplay}\n&J\\,\\mathrm{const}\\,N \\colon {!} \\Rightarrow {!_M}, \\qquad\n  J\\,\\mathrm{ev}\\,N \\colon {!_M} \\Rightarrow {!}\n\\end{leftdisplay}\nare morphisms of linear exponential comonads with $J\\,\\mathrm{ev}\\,N \\circ\nJ\\,\\mathrm{const}\\,N = \\mathrm{id}$; and $J\\,\\mathrm{ev}\\,N$ is the\nmorphism $\\theta$ of Theorem~\\ref{copying:thm-terminal}. For the terminal\nmonoid $(I, \\zs)$, ${!_M} \\iso {!}$.",
+   "checks": []
+  },
+  {
    "id": "LOG-202",
    "kind": "remark",
    "name": "Remark",
-   "number": "7.18",
+   "number": "7.21",
    "title": "A second linear exponential comonad",
    "label": "copying:rem-second-exponential",
    "file": "sections/s7-copying.tex",
-   "line": 835,
-   "end_line": 855,
+   "line": 964,
+   "end_line": 980,
    "section": "7.5",
    "section_title": "Not cofree",
    "status_class": "by hand",
@@ -4876,35 +5001,37 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 847,
-     "end_line": 934
+     "line": 949,
+     "end_line": 1006
     }
    ],
    "cites": [
     "copying:lnl",
+    "copying:prop-retract",
     "thm:exponential",
     "lem:cartesian",
+    "copying:thm-jqn",
     "prop:relative-cofree",
     "lem:surviving",
     "prop:unit-exponential"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "d1a308f6f004d612",
-   "proof_fingerprint": "9c450bc4416b74ba",
-   "statement": "Let $M := N(I, \\zs) = (\\{\\sy b\\}, \\symm(I))$. As $J \\dashv N$ is a\nsymmetric monoidal adjunction (Proposition~\\ref{copying:lnl}(2)), $N$ is\nlax symmetric monoidal, and $M$ is a commutative monoid for the product\nof $\\Kar(\\Kc)$, whose unit $e_M \\colon (I, \\zs) \\to M$ has $J(e_M) = m_I\n= \\zs$. Exponentiation by $M$, $Q := (-)^M$, is a comonad on the cartesian\nclosed category $\\Kar(\\Kc)$ (Proposition~\\ref{copying:lnl}(1)), with the\ncounit given by evaluation at $e_M$ and the comultiplication by the\nmultiplication of $M$, and it preserves finite products. So\n\\begin{leftdisplay}\n&{!_M} := J Q N, \\qquad {!_M \\Psi} = J\\bigl((N\\Psi)^M\\bigr) \\iso\n  {!\\bigl(({!I})^* \\otimes \\Psi\\bigr)},\n\\end{leftdisplay}\nis a linear exponential comonad on $\\Kar(\\Prog)$, and its comonoids\n$({!_M \\Psi}, \\weak^M_\\Psi, \\dup^M_\\Psi) = \\bar J(QN\\Psi)$ lie in\n$\\mathbf{M}$. No isomorphism of comonoids $\\theta \\colon ({!I}, \\weak_I,\n\\dup_I) \\to ({!_M I}, \\weak^M_I, \\dup^M_I)$ has $\\der^M_I \\circ \\theta =\n\\der_I$. So ${!_M}$ is not isomorphic to the comonad of\nTheorem~\\ref{thm:exponential}, and the linear exponential comonads on\n$\\Kar(\\Prog)$ are not unique up to isomorphism.",
+   "fingerprint": "cbb679840e5e3f71",
+   "proof_fingerprint": "31d8f8d1e1a1a56c",
+   "statement": "Let $M := N(I, \\zs) = (\\{\\sy b\\}, \\symm(I))$. As $J \\dashv N$ is a\nsymmetric monoidal adjunction (Proposition~\\ref{copying:lnl}(2)), $N$ is\nlax symmetric monoidal, and $M$ is a commutative monoid for the product\nof $\\Kar(\\Kc)$, whose unit $e_M \\colon (I, \\zs) \\to M$ has $J(e_M) = m_I\n= \\zs$. By Proposition~\\ref{copying:prop-retract},\n\\begin{leftdisplay}\n&{!_M} = J Q_M N, \\qquad {!_M \\Psi} = J\\bigl((N\\Psi)^M\\bigr) \\iso\n  {!\\bigl(({!I})^* \\otimes \\Psi\\bigr)},\n\\end{leftdisplay}\nis in $\\mathbf{LEC}_{\\mathbf{M}}$, and $!$ is a retract of it. No\nisomorphism of comonoids $\\zeta \\colon ({!I}, \\weak_I, \\dup_I) \\to ({!_M\nI}, \\weak^M_I, \\dup^M_I)$ has $\\der^M_I \\circ \\zeta = \\der_I$. So ${!_M}$\nis not isomorphic to the comonad of Theorem~\\ref{thm:exponential}, and the\nlinear exponential comonads on $\\Kar(\\Prog)$, even those in\n$\\mathbf{LEC}_{\\mathbf{M}}$, are not unique up to isomorphism.",
    "checks": []
   },
   {
    "id": "LOG-103",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.19",
+   "number": "7.22",
    "title": "No cofree comonoids",
    "label": "prop:no-cofree",
    "file": "sections/s7-copying.tex",
-   "line": 898,
-   "end_line": 914,
+   "line": 1020,
+   "end_line": 1036,
    "section": "7.5",
    "section_title": "Not cofree",
    "status_class": "by hand",
@@ -4913,8 +5040,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 937,
-     "end_line": 1035
+     "line": 1009,
+     "end_line": 1107
     }
    ],
    "cites": [
@@ -4936,12 +5063,12 @@
    "id": "LOG-104",
    "kind": "remark",
    "name": "Remark",
-   "number": "7.20",
+   "number": "7.23",
    "title": "Natural lifts",
    "label": "rem:natural-lifts",
    "file": "sections/s7-copying.tex",
-   "line": 946,
-   "end_line": 964,
+   "line": 1068,
+   "end_line": 1086,
    "section": "7.5",
    "section_title": "Not cofree",
    "status_class": "by hand",
@@ -4960,12 +5087,12 @@
    "id": "LOG-105",
    "kind": "definition",
    "name": "Definition",
-   "number": "7.21",
+   "number": "7.24",
    "title": "Lifts",
    "label": "copying:def-lift",
    "file": "sections/s7-copying.tex",
-   "line": 985,
-   "end_line": 1001,
+   "line": 1107,
+   "end_line": 1123,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "none",
@@ -4976,7 +5103,9 @@
     "thm:exponential"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "copying:thm-lift-bounds"
+   ],
    "fingerprint": "a945587c87007c62",
    "proof_fingerprint": null,
    "statement": "Fix a focus and a kind. A \\emph{lift} of the exponential to the kind\nassigns to each type $A$ of the kind, on an object $\\Psi$ of\n$\\Kar(\\Prog)$, a type ${!A}$ of the kind on ${!\\Psi}$, such that ${!g}$\nis a map ${!A} \\to {!A'}$ for every map $g \\colon A \\to A'$, and the\nstructure maps of Theorem~\\ref{thm:exponential} are maps\n\\begin{leftdisplay}\n&\\der \\colon {!A} \\to A, \\quad \\dig \\colon {!A} \\to {!!A}, \\quad \\weak\n  \\colon {!A} \\to \\unitp, \\quad \\dup \\colon {!A} \\to {!A} \\tp {!A},\\\\\n&m_I \\colon \\unitp \\to {!\\unitp}, \\quad m \\colon {!A} \\tp {!B} \\to {!(A\n  \\tp B)},\n\\end{leftdisplay}\nwhere $\\tp$ and $\\unitp$ are the tensor and the unit of the kind, read as\n$\\ctp$ and $\\cunitp$ for \\compat\\ types. For \\compat\\ types, ${!A} =\n({!\\Psi}, P_A, T_A)$, and a lift chooses the predicates $P_A$ and $T_A$,\nwith $P_A \\le \\pol(T_A)$. We write ${?A} := ({!(A^*)})^*$.",
@@ -4986,12 +5115,12 @@
    "id": "LOG-106",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.22",
+   "number": "7.25",
    "title": "Cappings, second part",
    "label": "lem:cappings-mult",
    "file": "sections/s7-copying.tex",
-   "line": 1023,
-   "end_line": 1034,
+   "line": 1145,
+   "end_line": 1156,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -5000,8 +5129,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1038,
-     "end_line": 1078
+     "line": 1110,
+     "end_line": 1150
     }
    ],
    "cites": [
@@ -5026,12 +5155,12 @@
    "id": "LOG-107",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.23",
+   "number": "7.26",
    "title": "Point rigidity",
    "label": "thm:point-rigidity",
    "file": "sections/s7-copying.tex",
-   "line": 1050,
-   "end_line": 1054,
+   "line": 1172,
+   "end_line": 1176,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -5040,8 +5169,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1057,
-     "end_line": 1078
+     "line": 1179,
+     "end_line": 1200
     }
    ],
    "cites": [
@@ -5051,7 +5180,10 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "scope:point-quotient"
+    "copying:thm-lift-bounds",
+    "scope:point-quotient",
+    "copying:lem-positive-points",
+    "copying:cor-other-packings"
    ],
    "fingerprint": "1544d893d9563817",
    "proof_fingerprint": "7ee9a7f4c0a1380b",
@@ -5062,12 +5194,12 @@
    "id": "LOG-108",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.24",
+   "number": "7.27",
    "title": "Forced tests",
    "label": "copying:forced",
    "file": "sections/s7-copying.tex",
-   "line": 1084,
-   "end_line": 1097,
+   "line": 1206,
+   "end_line": 1219,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -5076,8 +5208,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1081,
-     "end_line": 1171
+     "line": 1153,
+     "end_line": 1243
     }
    ],
    "cites": [
@@ -5088,7 +5220,9 @@
    "cites_sections": [],
    "cited_by": [
     "copying:ex-generated",
-    "thm:no-lift"
+    "copying:thm-lift-bounds",
+    "thm:no-lift",
+    "copying:cor-other-packings"
    ],
    "fingerprint": "985d09868b75e4a9",
    "proof_fingerprint": "c3fb1121c34eb597",
@@ -5099,12 +5233,12 @@
    "id": "LOG-109",
    "kind": "example",
    "name": "Example",
-   "number": "7.25",
+   "number": "7.28",
    "title": "Tests that no lift has",
    "label": "copying:ex-generated",
    "file": "sections/s7-copying.tex",
-   "line": 1112,
-   "end_line": 1126,
+   "line": 1234,
+   "end_line": 1248,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "none",
@@ -5122,15 +5256,51 @@
    "checks": []
   },
   {
+   "id": "LOG-217",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.29",
+   "title": "Least and greatest lifts",
+   "label": "copying:thm-lift-bounds",
+   "file": "sections/s7-copying.tex",
+   "line": 1254,
+   "end_line": 1266,
+   "section": "7.6",
+   "section_title": "Lifts",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-copying.tex",
+     "line": 1269,
+     "end_line": 1309
+    }
+   ],
+   "cites": [
+    "thm:exponential-types",
+    "def:types",
+    "copying:def-lift",
+    "thm:point-rigidity",
+    "copying:forced"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "2d339b70e48c97ad",
+   "proof_fingerprint": "f04d9ae4eac15699",
+   "statement": "Fix a focus, and consider the lifts to \\compat\\ types.\n\\begin{enumerate}\n\\item Every lift is monotone in the tests: for \\compat\\ types $A = (\\Psi,\n  U, X)$ and $A' = (\\Psi, U, X')$ with $X \\le X'$, $T_A \\le T_{A'}$.\n\\item For every nonempty family of lifts, giving each ${!A}$ the tests\n  that satisfy $T_A$ for every lift of the family gives a lift, their\n  \\emph{meet}. So the meet of all lifts is the least lift.\n\\item The lift of Theorem~\\ref{thm:exponential-types} is the greatest:\n  every lift has $T_A \\le \\pol(\\pk_R(U))$, for $A$ on $(R, \\varphi)$.\n\\item At the empty focus it is the only lift.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "LOG-110",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.26",
+   "number": "7.30",
    "title": "MELL is sound",
    "label": "thm:mell-sound",
    "file": "sections/s7-copying.tex",
-   "line": 1166,
-   "end_line": 1177,
+   "line": 1354,
+   "end_line": 1365,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -5139,8 +5309,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1180,
-     "end_line": 1199
+     "line": 1368,
+     "end_line": 1387
     }
    ],
    "cites": [
@@ -5149,7 +5319,8 @@
    "cites_sections": [],
    "cited_by": [
     "thm:no-lift",
-    "thm:small-sequents"
+    "thm:small-sequents",
+    "copying:thm-positive-classes"
    ],
    "fingerprint": "8ef88989b2a9b148",
    "proof_fingerprint": "7020c245c6d52d5b",
@@ -5160,12 +5331,12 @@
    "id": "LOG-203",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.27",
+   "number": "7.31",
    "title": "Proofs of ${!!\\alpha} \\vdash \\alpha$",
    "label": "copying:lem-depth-two",
    "file": "sections/s7-copying.tex",
-   "line": 1207,
-   "end_line": 1221,
+   "line": 1395,
+   "end_line": 1409,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -5174,8 +5345,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1174,
-     "end_line": 1230
+     "line": 1246,
+     "end_line": 1302
     }
    ],
    "cites": [
@@ -5202,12 +5373,12 @@
    "id": "LOG-111",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.28",
+   "number": "7.32",
    "title": "No compatible lift characterises MELL or its intuitionistic fragment",
    "label": "thm:no-lift",
    "file": "sections/s7-copying.tex",
-   "line": 1240,
-   "end_line": 1284,
+   "line": 1428,
+   "end_line": 1472,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -5216,8 +5387,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1233,
-     "end_line": 1449
+     "line": 1305,
+     "end_line": 1521
     }
    ],
    "cites": [
@@ -5234,7 +5405,8 @@
    "cited_by": [
     "copying:prop-fe",
     "scope:point-quotient",
-    "copying:prop-not-complete"
+    "copying:prop-not-complete",
+    "copying:cor-other-packings"
    ],
    "fingerprint": "4c6f8fee5b212c00",
    "proof_fingerprint": "5680d7c0b0148b97",
@@ -5245,12 +5417,12 @@
    "id": "LOG-204",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.29",
+   "number": "7.33",
    "title": "Extraction",
    "label": "copying:prop-closed-lift",
    "file": "sections/s7-copying.tex",
-   "line": 1349,
-   "end_line": 1367,
+   "line": 1537,
+   "end_line": 1555,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -5259,8 +5431,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1452,
-     "end_line": 1564
+     "line": 1524,
+     "end_line": 1636
     }
    ],
    "cites": [
@@ -5273,7 +5445,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "copying:prop-not-complete"
+    "copying:prop-not-complete",
+    "copying:cor-other-packings"
    ],
    "fingerprint": "1679b8809e26e5c5",
    "proof_fingerprint": "8a91522056790733",
@@ -5284,12 +5457,12 @@
    "id": "LOG-112",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.30",
+   "number": "7.34",
    "title": "Small sequents",
    "label": "thm:small-sequents",
    "file": "sections/s7-copying.tex",
-   "line": 1408,
-   "end_line": 1428,
+   "line": 1596,
+   "end_line": 1616,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -5298,8 +5471,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1567,
-     "end_line": 1790
+     "line": 1639,
+     "end_line": 1862
     }
    ],
    "cites": [
@@ -5322,12 +5495,12 @@
    "id": "LOG-113",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.31",
+   "number": "7.35",
    "title": "MELL at $\\Fe$",
    "label": "copying:prop-fe",
    "file": "sections/s7-copying.tex",
-   "line": 1456,
-   "end_line": 1469,
+   "line": 1644,
+   "end_line": 1657,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -5336,8 +5509,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1793,
-     "end_line": 1850
+     "line": 1865,
+     "end_line": 1922
     }
    ],
    "cites": [
@@ -5357,12 +5530,12 @@
    "id": "LOG-114",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.32",
+   "number": "7.36",
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s7-copying.tex",
-   "line": 1516,
-   "end_line": 1547,
+   "line": 1704,
+   "end_line": 1735,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -5371,8 +5544,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1853,
-     "end_line": 2008
+     "line": 1925,
+     "end_line": 2080
     }
    ],
    "cites": [
@@ -5398,12 +5571,12 @@
    "id": "LOG-115",
    "kind": "remark",
    "name": "Remark",
-   "number": "7.33",
+   "number": "7.37",
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s7-copying.tex",
-   "line": 1565,
-   "end_line": 1587,
+   "line": 1753,
+   "end_line": 1775,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "cited",
@@ -5424,12 +5597,12 @@
    "id": "LOG-205",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.34",
+   "number": "7.38",
    "title": "Exponentials determined by points",
    "label": "copying:thm-point-determined",
    "file": "sections/s7-copying.tex",
-   "line": 1598,
-   "end_line": 1618,
+   "line": 1786,
+   "end_line": 1806,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -5438,8 +5611,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1621,
-     "end_line": 1641
+     "line": 1809,
+     "end_line": 1829
     }
    ],
    "cites": [],
@@ -5454,12 +5627,12 @@
    "id": "LOG-206",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.35",
+   "number": "7.39",
    "title": "The point quotient is not faithful",
    "label": "copying:cor-point-quotient",
    "file": "sections/s7-copying.tex",
-   "line": 1646,
-   "end_line": 1656,
+   "line": 1834,
+   "end_line": 1844,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -5477,25 +5650,340 @@
    "checks": []
   },
   {
-   "id": "LOG-207",
-   "kind": "proposition",
-   "name": "Proposition",
-   "number": "7.36",
-   "title": "The point quotient is not complete",
-   "label": "copying:prop-not-complete",
+   "id": "LOG-208",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "7.40",
+   "title": "Positive sequents and selections",
+   "label": "copying:def-positive",
    "file": "sections/s7-copying.tex",
-   "line": 1683,
-   "end_line": 1718,
-   "section": "7.8",
-   "section_title": "Maps that agree on points",
+   "line": 1889,
+   "end_line": 1927,
+   "section": "7.9",
+   "section_title": "Positive sequents",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "3af5d55920e4ee18",
+   "proof_fingerprint": null,
+   "statement": "Let $\\Gamma \\vdash C$ be a positive sequent.\n\\begin{enumerate}\n\\item An occurrence of $!$ is a \\emph{box}. For a leaf or a box $x$,\n  $\\mathrm{box}(x)$ is the innermost box that strictly contains $x$, or\n  $\\mathrm{top}$ if there is none. The \\emph{block} of a box $K$, or of\n  $\\mathrm{top}$, is the set of the leaves $o$ with $\\mathrm{box}(o) = K$.\n  A box $K$ of $\\Gamma$ is \\emph{mixed} when its block is nonempty and\n  $\\mathrm{box}(K') = K$ for some box $K'$. The boxes of $C$, and\n  $\\mathrm{top}$, are its \\emph{levels}, with $\\ell \\le \\ell'$ when $\\ell'$\n  lies in $\\ell$ or equals it, and $\\mathrm{top}$ the least; the level of a\n  leaf $j$ of $C$ is $\\mathrm{level}(j) := \\mathrm{box}(j)$.\n\\item A \\emph{family} $u = (u_o)$ gives each leaf $o$ of $\\Gamma$ a series\n  $u_o$ on $\\{\\sy a\\}$. Its \\emph{point} $\\Gamma[u]$ is the sum of the\n  $D[u]$ over the formulas $D$ of $\\Gamma$, where $\\alpha[u]$ is $u_o$\n  relabelled to the symbol of the leaf $o$ of this occurrence of $\\alpha$,\n  $(D \\tp D')[u] := D[u] + D'[u]$, and $({!D})[u] := \\pk(D[u])$. Likewise\n  $C[v]$ for a family $v$ on the leaves of $C$.\n\\item A \\emph{selection} $\\chi$ sends each leaf $j$ of $C$ to a leaf\n  $\\chi(j)$ of $\\Gamma$ of the same atom, and $u \\circ \\chi :=\n  (u_{\\chi(j)})_j$. For a level $\\ell$ and a leaf $o$ of $\\Gamma$,\n  $\\#_\\ell(o)$ is the number of the leaves $j$ of level $\\ell$ with\n  $\\chi(j) = o$.\n\\item $\\chi$ is \\emph{balanced} when (B1) $\\#_{\\mathrm{top}}(o) = 1$, and\n  $\\#_\\ell(o) = 0$ for $\\ell \\ne \\mathrm{top}$, for every leaf $o$ of the\n  block of $\\mathrm{top}$ in $\\Gamma$; and (B2) for every box $K$ of\n  $\\Gamma$ and every level $\\ell$, $\\#_\\ell(o)$ is the same for all the\n  leaves $o$ of the block of $K$.\n\\item $\\chi$ has \\emph{access} when, for every leaf $j$ of $C$ and every\n  box $K$ of $\\Gamma$ with a nonempty block that strictly contains\n  $\\mathrm{box}(\\chi(j))$, some leaf $j'$ with $\\mathrm{level}(j') \\le\n  \\mathrm{level}(j)$ has $\\chi(j')$ in the block of $K$. It has\n  \\emph{chain access} when, for every leaf $j$ such that $\\chi(j)$ lies in\n  boxes $K_1 \\supsetneq \\dots \\supsetneq K_r$, $r \\ge 1$, and in no other,\n  there are levels $\\ell_1 \\le \\dots \\le \\ell_r = \\mathrm{level}(j)$ such\n  that, for each $i$ for which the block of $K_i$ is nonempty, $\\chi$ sends\n  some leaf of level $\\ell_i$ into this block.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-209",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.41",
+   "title": "Points of positive formulas",
+   "label": "copying:lem-positive-points",
+   "file": "sections/s7-copying.tex",
+   "line": 1933,
+   "end_line": 1944,
+   "section": "7.9",
+   "section_title": "Positive sequents",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-copying.tex",
+     "line": 1947,
+     "end_line": 1961
+    }
+   ],
+   "cites": [
+    "def:tensors",
+    "thm:point-rigidity"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "copying:lem-selection",
+    "copying:prop-balanced",
+    "copying:thm-unmixed",
+    "copying:thm-positive-classes"
+   ],
+   "fingerprint": "5deab0184e6d74bb",
+   "proof_fingerprint": "462743224eb1dfad",
+   "statement": "Let $D$ be a positive formula.\n\\begin{enumerate}\n\\item In every interpretation, the points of $D$ are the $D[u]$ for the\n  families $u$ such that each $u_o$ is a point of the type of the atom of\n  $o$.\n\\item For a leaf $x$ of $D$ and a ground term $m$, let $D[x{:}m]$ be $D[u]$\n  for the family with $u_x = [\\sy a^+(m)]$ and $u_o = \\zs$ for $o \\ne x$.\n  Then $D[x{:}m]$ is one ground clause of weight $1$ with one literal, and\n  $D[x{:}m] = D[x'{:}m']$ only if $x = x'$ and $m = m'$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-210",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.42",
+   "title": "Uniform maps select",
+   "label": "copying:lem-selection",
+   "file": "sections/s7-copying.tex",
+   "line": 1963,
+   "end_line": 1973,
+   "section": "7.9",
+   "section_title": "Positive sequents",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2011,
-     "end_line": 2101
+     "line": 2083,
+     "end_line": 2174
+    }
+   ],
+   "cites": [
+    "copying:lem-positive-points",
+    "interfaces:rules"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "copying:prop-balanced",
+    "copying:thm-unmixed",
+    "copying:thm-positive-classes"
+   ],
+   "fingerprint": "23845bd2aff748fd",
+   "proof_fingerprint": "60e4e2914ac84097",
+   "statement": "Let $\\Gamma \\vdash C$ be a positive sequent, and $f \\colon \\Gamma \\to C$ a\nmorphism of $\\Kar(\\Prog)$ between their objects that sends points to\npoints in every interpretation by \\compat\\ types without tests. Then\nexactly one selection $\\chi$ has\n\\[\n  f \\circ \\Gamma[u] = C[u \\circ \\chi] \\qquad \\text{for every family } u.\n\\]\nIn particular every uniform map of $\\Gamma \\vdash C$ has one, its\n\\emph{selection}.",
+   "checks": []
+  },
+  {
+   "id": "LOG-211",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.43",
+   "title": "Balanced selections",
+   "label": "copying:prop-balanced",
+   "file": "sections/s7-copying.tex",
+   "line": 1991,
+   "end_line": 1995,
+   "section": "7.9",
+   "section_title": "Positive sequents",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-copying.tex",
+     "line": 1998,
+     "end_line": 2025
+    }
+   ],
+   "cites": [
+    "copying:lem-selection",
+    "lem:surviving",
+    "copying:lem-positive-points"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "copying:thm-unmixed",
+    "copying:thm-positive-classes"
+   ],
+   "fingerprint": "5f58dd0e5684e856",
+   "proof_fingerprint": "2aa83ad924e793b5",
+   "statement": "Let $f$ and $\\chi$ be as in Lemma~\\ref{copying:lem-selection}. Every\nclause of $f$ has a literal on the object of $\\Gamma$, and $\\chi$ is\nbalanced.",
+   "checks": []
+  },
+  {
+   "id": "LOG-212",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.44",
+   "title": "Proofs act by their axioms",
+   "label": "copying:lem-proof-selection",
+   "file": "sections/s7-copying.tex",
+   "line": 2033,
+   "end_line": 2038,
+   "section": "7.9",
+   "section_title": "Positive sequents",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-copying.tex",
+     "line": 2041,
+     "end_line": 2064
+    }
+   ],
+   "cites": [
+    "thm:exponential-types",
+    "interfaces:rules",
+    "lem:packing"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "copying:thm-unmixed",
+    "copying:thm-positive-classes"
+   ],
+   "fingerprint": "1429060d1fa964fa",
+   "proof_fingerprint": "e248735275534de3",
+   "statement": "For every cut-free proof $\\pi$ of a positive sequent $\\Gamma \\vdash C$ in\nMELL, with or without the nullary mix rule, and every family $u$, $\\mathrm{ser}(\\pi) \\circ \\Gamma[u] = C[u \\circ\n\\chi_\\pi]$. So the series of every proof of $\\Gamma \\vdash C$ in MELL acts\non points by the axiom selection of a cut-free proof.",
+   "checks": []
+  },
+  {
+   "id": "LOG-213",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.45",
+   "title": "Access",
+   "label": "copying:prop-access",
+   "file": "sections/s7-copying.tex",
+   "line": 2072,
+   "end_line": 2082,
+   "section": "7.9",
+   "section_title": "Positive sequents",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 2177,
+     "end_line": 2288
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "copying:thm-unmixed",
+    "copying:thm-positive-classes",
+    "copying:ex-positive"
+   ],
+   "fingerprint": "cc71b45be41cf594",
+   "proof_fingerprint": "bb8f484fb3f7d3cb",
+   "statement": "Let $\\Gamma \\vdash C$ be a positive sequent.\n\\begin{enumerate}\n\\item A selection has access if and only if it has chain access.\n\\item The axiom selection of every cut-free proof of $\\Gamma \\vdash C$, in\n  MELL or in MELL with the binary and the nullary mix rules, is balanced\n  and has access.\n\\item Every balanced selection with access is the axiom selection of a\n  cut-free proof of $\\Gamma \\vdash C$ in MELL, without mix.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-214",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.46",
+   "title": "Sequents without mixed boxes",
+   "label": "copying:thm-unmixed",
+   "file": "sections/s7-copying.tex",
+   "line": 2100,
+   "end_line": 2105,
+   "section": "7.9",
+   "section_title": "Positive sequents",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-copying.tex",
+     "line": 2108,
+     "end_line": 2119
+    }
+   ],
+   "cites": [
+    "copying:lem-selection",
+    "copying:prop-balanced",
+    "copying:prop-access",
+    "copying:lem-proof-selection",
+    "copying:lem-positive-points"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "copying:thm-positive-classes",
+    "copying:cor-other-packings"
+   ],
+   "fingerprint": "0074ad632a3094db",
+   "proof_fingerprint": "6a19662cf35dbfcd",
+   "statement": "If no box of $\\Gamma$ is mixed, every uniform map of $\\Gamma \\vdash C$ is\npoint-equal, in every interpretation, to the series of a cut-free proof\nof $\\Gamma \\vdash C$ in MELL. So the point quotient characterises\n$\\Gamma \\vdash C$, at every focus and for every lift.",
+   "checks": []
+  },
+  {
+   "id": "LOG-215",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.47",
+   "title": "The uniform classes of a positive sequent",
+   "label": "copying:thm-positive-classes",
+   "file": "sections/s7-copying.tex",
+   "line": 2130,
+   "end_line": 2142,
+   "section": "7.9",
+   "section_title": "Positive sequents",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-copying.tex",
+     "line": 2145,
+     "end_line": 2190
+    }
+   ],
+   "cites": [
+    "copying:lem-selection",
+    "copying:prop-balanced",
+    "copying:lem-positive-points",
+    "thm:exponential-types",
+    "copying:thm-unmixed",
+    "thm:mell-sound",
+    "copying:lem-proof-selection",
+    "copying:prop-access"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "copying:ex-positive",
+    "copying:cor-other-packings"
+   ],
+   "fingerprint": "6aed94f11afc0cfb",
+   "proof_fingerprint": "e160793d66fb03c3",
+   "statement": "Suppose that the lift has extraction maps, and let $\\Gamma \\vdash C$ be a\npositive sequent. Call two of its uniform maps equivalent when they are\npoint-equal in every interpretation.\n\\begin{enumerate}\n\\item Sending a uniform map to its selection gives a bijection from the\n  classes of uniform maps onto the balanced selections.\n\\item The class of a balanced selection contains the series of a proof of\n  MELL if and only if the selection has access.\n\\item So the point quotient characterises $\\Gamma \\vdash C$ if and only if\n  every balanced selection has access.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-216",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.48",
+   "title": "Three positive sequents",
+   "label": "copying:ex-positive",
+   "file": "sections/s7-copying.tex",
+   "line": 2192,
+   "end_line": 2214,
+   "section": "7.9",
+   "section_title": "Positive sequents",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "copying:prop-access",
+    "copying:thm-positive-classes"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "18530b46a7b812bb",
+   "proof_fingerprint": null,
+   "statement": "Take a lift with extraction maps.\n\\begin{enumerate}\n\\item ${!(\\alpha \\tp {!\\alpha})} \\vdash \\alpha$ has two uniform classes.\n  Selecting the outer $\\alpha$ is the axiom selection of the proof by a\n  dereliction and a weakening. Selecting the inner one is the selection\n  of $\\der_{\\{\\sy a\\}} \\circ \\mathrm{ex}$, and it lacks access, as the\n  outer box has a nonempty block that no leaf of the conclusion selects;\n  so its class contains no proof.\n\\item ${!(\\alpha \\tp {!\\beta})} \\vdash \\beta$ and ${!(\\alpha \\tp\n  {!\\beta})} \\vdash {!\\beta}$ have one uniform class each, those of $\\der\n  \\circ \\mathrm{ex}$ and of $\\mathrm{ex}$. Their only selection lacks\n  access, so they have no cut-free proof in MELL, nor with the binary and\n  the nullary mix rules (Proposition~\\ref{copying:prop-access}(2)), and by\n  cut elimination no proof in MELL.\n\\item ${!(\\alpha \\tp {!(\\beta \\tp {!\\gamma})})} \\vdash \\gamma$ has one\n  uniform class, whose selection lacks access at the two outer boxes. The\n  proof of Theorem~\\ref{copying:thm-positive-classes} splits the middle\n  box into ${!\\beta} \\tp {!\\gamma}$ and then the outer one, which gives\n  ${!\\alpha} \\tp {!\\beta} \\tp {!\\gamma} \\vdash \\gamma$, a sequent with a\n  proof.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-207",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.49",
+   "title": "The point quotient is not complete",
+   "label": "copying:prop-not-complete",
+   "file": "sections/s7-copying.tex",
+   "line": 2220,
+   "end_line": 2257,
+   "section": "7.9",
+   "section_title": "Positive sequents",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 2291,
+     "end_line": 2387
     }
    ],
    "cites": [
@@ -5510,23 +5998,99 @@
    "cites_sections": [
     "scope:app-point-quotient"
    ],
+   "cited_by": [
+    "copying:cor-other-packings"
+   ],
+   "fingerprint": "6ae7a46af018a8ba",
+   "proof_fingerprint": "e0e898830acccd51",
+   "statement": "Fix a focus and a lift to \\compat\\ types.\n\\begin{enumerate}\n\\item The sequent $\\vdash {!({?(\\alpha^* \\tm \\beta^*)} \\tm (\\alpha \\tp\n  \\beta))}$ of intuitionistic MELL has the uniform points $\\pk(\\dec(R) +\n  \\lambda h^2)$, $\\lambda \\in [0, \\infty)$, with $R$ and $h$ as in\n  Theorem~\\ref{thm:no-lift}(3). They are pairwise distinct, also in\n  $\\CatC_{\\mathrm{pt}}$, while every proof of the sequent has the series\n  $\\pk(\\dec(R))$. Likewise, $\\vdash {!({??\\alpha^*} \\tm \\alpha)}$ has the\n  uniform points $\\pk(\\der^{(2)} + \\lambda h_2^2)$, with $\\der^{(2)}$ and\n  $h_2$ as in Theorem~\\ref{thm:no-lift}(4), and its proofs in MELL, with\n  or without the nullary mix rule, have the series $\\pk(\\der^{(2)} + k\n  [\\sy b^-(c_1)])$, $k \\in \\mathbb{N}$.\n\\item For \\compat\\ types $X$ and $Y$, the map\n  \\begin{leftdisplay}\n  &\\mathrm{back} := m \\circ (\\mathrm{id}_{!X} \\otimes \\dig_Y) \\colon {!X}\n    \\ctp {!Y} \\to {!(X \\ctp {!Y})}\n  \\end{leftdisplay}\n  is an isomorphism in $\\CatC_{\\mathrm{pt}}$ if and only if some map $f\n  \\colon {!(X \\ctp {!Y})} \\to {!Y}$ acts on points as the extraction, $f\n  \\circ \\pk(u + \\pk(v)) = \\pk(v)$ for all points $u$ of $X$ and $v$ of\n  $Y$; the inverse is then $\\mathrm{forth} := \\bigl({!(\\mathrm{id}_X\n  \\otimes \\weak_Y)} \\otimes f\\bigr) \\circ \\dup$. For the lift of\n  Theorem~\\ref{thm:exponential-types}, and $X$ and $Y$ as in\n  Proposition~\\ref{copying:prop-closed-lift}(1), $\\mathrm{ex}$ is such a\n  map $f$, while ${!(\\alpha \\tp {!\\beta})} \\vdash {!\\alpha} \\tp {!\\beta}$ has\n  no proof in MELL, with or without the nullary mix rule.\n\\item If the lift has extraction maps, the uniform map $\\der_{\\{\\sy a\\}}\n  \\circ \\mathrm{ex}$ of the positive sequent ${!(\\alpha \\tp {!\\alpha})}\n  \\vdash \\alpha$ is point-equal to the series of no proof in MELL, with or\n  without the nullary mix rule, when $\\alpha$ is interpreted by the\n  \\compat\\ type without tests on $\\{\\sy a\\}$, with the sign $+$, whose\n  points are $\\zs$ and $[\\sy a^+(\\nil)]$.\n\\item The separated presheaves over $\\CatC_{\\mathrm{pt}}$, which interpret\n  positive formulas by representable presheaves, characterise a positive\n  sequent if and only if $\\CatC_{\\mathrm{pt}}$ does.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-221",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.50",
+   "title": "Other packings",
+   "label": "copying:thm-other-packings",
+   "file": "sections/s7-copying.tex",
+   "line": 2304,
+   "end_line": 2333,
+   "section": "7.10",
+   "section_title": "Other packings",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-copying.tex",
+     "line": 2336,
+     "end_line": 2364
+    }
+   ],
+   "cites": [
+    "thm:exponential",
+    "lem:packing"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "copying:cor-other-packings"
+   ],
+   "fingerprint": "88b1aac037de25dc",
+   "proof_fingerprint": "9501e37c5edda4a0",
+   "statement": "For each interface $R$, with its symbols in a fixed order, let $\\{\\sy d\\}$\nbe an interface with the sign $+$, $\\dec^\\flat(R) \\colon \\{\\sy d\\} \\to R$\na morphism of $\\Prog$, and $\\pk^\\flat_R$ a map from $\\Prog(S, R)$ to\n$\\Kc(S, \\{\\sy d\\})$, for every $S$, such that\n\\begin{leftdisplay}\n&\\dec^\\flat(R) \\circ \\pk^\\flat_R(f) = f, \\qquad \\pk^\\flat_R(f \\circ g)\n  = \\pk^\\flat_R(f) \\circ g\n\\end{leftdisplay}\nfor all $f \\in \\Prog(S, R)$ and $g \\in \\Kc(Q, S)$.\n\\begin{enumerate}\n\\item $N^\\flat(R, \\varphi) := \\bigl(\\{\\sy d\\}, \\pk^\\flat_R(\\varphi\n  \\circ \\dec^\\flat(R))\\bigr)$ extends to a right adjoint $N^\\flat$ of\n  $J$, with the counit $\\der^\\flat_{(R, \\varphi)} := \\varphi \\circ\n  \\dec^\\flat(R)$; the adjunction sends $f \\colon J(R, \\varphi) \\to (S,\n  \\psi)$ to $\\pk^\\flat_S(f)$.\n\\item Exactly one natural isomorphism $\\iota \\colon N^\\flat \\Rightarrow\n  N$ has $\\der \\circ J\\iota = \\der^\\flat$. It is an isomorphism of linear\n  exponential comonads from ${!^\\flat} := JN^\\flat$, with the structure\n  that $J \\dashv N^\\flat$ induces as in\n  Theorem~\\ref{thm:exponential}(2), to $!$, and $\\iota \\circ\n  \\pk^\\flat_R(u) = \\pk_R(u)$ for every point $u$ of $(R, \\varphi)$.\n\\item In each kind, $\\iota$ gives a bijection between the lifts of\n  ${!^\\flat}$ and those of $!$: ${!^\\flat A}$ is the type on\n  ${!^\\flat\\Psi}$ that makes $\\iota$ an isomorphism ${!^\\flat A} \\to\n  {!A}$; for \\compat\\ types, its points are the $\\iota^{-1} \\circ p$ and\n  its tests the $x \\circ \\iota$, for the points $p$ and the tests $x$ of\n  ${!A}$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-222",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.51",
+   "title": "What a change of packing keeps",
+   "label": "copying:cor-other-packings",
+   "file": "sections/s7-copying.tex",
+   "line": 2366,
+   "end_line": 2380,
+   "section": "7.10",
+   "section_title": "Other packings",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-copying.tex",
+     "line": 2383,
+     "end_line": 2393
+    }
+   ],
+   "cites": [
+    "copying:thm-other-packings",
+    "thm:point-rigidity",
+    "thm:no-lift",
+    "copying:thm-unmixed",
+    "copying:thm-positive-classes",
+    "copying:forced",
+    "copying:prop-closed-lift",
+    "copying:prop-not-complete"
+   ],
+   "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "93a32227a59662d7",
-   "proof_fingerprint": "212c77f7f0a2e780",
-   "statement": "Fix a focus and a lift to \\compat\\ types.\n\\begin{enumerate}\n\\item The sequent $\\vdash {!({?(\\alpha^* \\tm \\beta^*)} \\tm (\\alpha \\tp\n  \\beta))}$ of intuitionistic MELL has the uniform points $\\pk(\\dec(R) +\n  \\lambda h^2)$, $\\lambda \\in [0, \\infty)$, with $R$ and $h$ as in\n  Theorem~\\ref{thm:no-lift}(3). They are pairwise distinct, also in\n  $\\CatC_{\\mathrm{pt}}$, while every proof of the sequent has the series\n  $\\pk(\\dec(R))$. Likewise, $\\vdash {!({??\\alpha^*} \\tm \\alpha)}$ has the\n  uniform points $\\pk(\\der^{(2)} + \\lambda h_2^2)$, with $\\der^{(2)}$ and\n  $h_2$ as in Theorem~\\ref{thm:no-lift}(4), and its proofs in MELL, with\n  or without the nullary mix rule, have the series $\\pk(\\der^{(2)} + k\n  [\\sy b^-(c_1)])$, $k \\in \\mathbb{N}$.\n\\item For the lift of Theorem~\\ref{thm:exponential-types}, the sequent\n  ${!(\\alpha \\tp {!\\alpha})} \\vdash \\alpha$ of intuitionistic MELL, whose\n  formulas are positive, has the uniform point $\\der_{\\{\\sy a\\}} \\circ\n  \\mathrm{ex}$, which is point-equal to the series of no proof in MELL,\n  with or without the nullary mix rule, when $\\alpha$ is interpreted by\n  the \\compat\\ type without tests on $\\{\\sy a\\}$, with the sign $+$, whose\n  points are $\\zs$ and $[\\sy a^+(\\nil)]$. The same holds in the separated\n  presheaves over $\\CatC_{\\mathrm{pt}}$, which interpret positive formulas\n  by representable presheaves.\n\\item For the lift of Theorem~\\ref{thm:exponential-types}, and $X$ and\n  $Y$ as in Proposition~\\ref{copying:prop-closed-lift}(1), the maps\n  \\begin{leftdisplay}\n  &\\mathrm{forth} := \\bigl({!(\\mathrm{id}_X \\otimes \\weak_Y)} \\otimes\n    \\mathrm{ex}\\bigr) \\circ \\dup \\colon {!(X \\ctp {!Y})} \\to {!X} \\ctp\n    {!Y},\\\\\n  &\\mathrm{back} := m \\circ (\\mathrm{id}_{!X} \\otimes \\dig_Y) \\colon\n    {!X} \\ctp {!Y} \\to {!(X \\ctp {!Y})}\n  \\end{leftdisplay}\n  are inverse isomorphisms in $\\CatC_{\\mathrm{pt}}$, while ${!(\\alpha\n  \\tp {!\\beta})} \\vdash {!\\alpha} \\tp {!\\beta}$ has no proof in MELL, with\n  or without the nullary mix rule.\n\\end{enumerate}",
+   "fingerprint": "e297d16f5bb40385",
+   "proof_fingerprint": "ee791e2da7a496f7",
+   "statement": "For a packing as in Theorem~\\ref{copying:thm-other-packings}, and lifts of\n${!^\\flat}$ and of $!$ that correspond,\nTheorems~\\ref{thm:point-rigidity}, \\ref{thm:no-lift},\n\\ref{copying:thm-unmixed} and~\\ref{copying:thm-positive-classes}, and\nPropositions~\\ref{copying:forced}, \\ref{copying:prop-closed-lift}\nand~\\ref{copying:prop-not-complete}, hold for ${!^\\flat}$, with\n$\\pk^\\flat$ in place of $\\pk$ and the series out of the objects of\n${!^\\flat}$ composed with the isomorphisms that $\\iota$ gives. For\ninstance, the series $(\\dec(R) + \\lambda h^2) \\circ \\iota$, $\\lambda \\in\n[0, \\infty)$, are pairwise distinct uniform points of $\\vdash {?(\\alpha^*\n\\tm \\beta^*)}, \\alpha \\tp \\beta$ for ${!^\\flat}$, while every proof has\nthe series $\\der^\\flat$; and the test $h \\circ \\iota$ meets every point\nof ${!^\\flat(A \\ctp B)}$ in $\\zs$, whatever codes $\\pk^\\flat$ uses.",
    "checks": []
   },
   {
    "id": "LOG-125",
    "kind": "definition",
    "name": "Definition",
-   "number": "7.37",
+   "number": "7.52",
    "title": "Composing configurations whole",
    "label": "copying:def-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 1796,
-   "end_line": 1806,
-   "section": "7.9",
+   "line": 2450,
+   "end_line": 2460,
+   "section": "7.11",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "none",
    "status": null,
@@ -5544,13 +6108,13 @@
    "id": "LOG-126",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.38",
+   "number": "7.53",
    "title": "The exponential formula at $1$",
    "label": "copying:lem-exp-formula",
    "file": "sections/s7-copying.tex",
-   "line": 1820,
-   "end_line": 1825,
-   "section": "7.9",
+   "line": 2474,
+   "end_line": 2479,
+   "section": "7.11",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5558,8 +6122,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2104,
-     "end_line": 2179
+     "line": 2390,
+     "end_line": 2465
     }
    ],
    "cites": [
@@ -5581,13 +6145,13 @@
    "id": "LOG-127",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.39",
+   "number": "7.54",
    "title": "Configurations form a compact closed category",
    "label": "copying:thm-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 1842,
-   "end_line": 1866,
-   "section": "7.9",
+   "line": 2496,
+   "end_line": 2520,
+   "section": "7.11",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5595,8 +6159,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2182,
-     "end_line": 2322
+     "line": 2468,
+     "end_line": 2608
     }
    ],
    "cites": [
@@ -5620,13 +6184,13 @@
    "id": "LOG-128",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.40",
+   "number": "7.55",
    "title": "No products of interfaces",
    "label": "copying:prop-cfg-products",
    "file": "sections/s7-copying.tex",
-   "line": 1913,
-   "end_line": 1924,
-   "section": "7.9",
+   "line": 2567,
+   "end_line": 2578,
+   "section": "7.11",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5634,8 +6198,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2325,
-     "end_line": 2391
+     "line": 2611,
+     "end_line": 2677
     }
    ],
    "cites": [
@@ -5655,13 +6219,13 @@
    "id": "LOG-129",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.41",
+   "number": "7.56",
    "title": "Biproducts after splitting",
    "label": "copying:thm-biproducts",
    "file": "sections/s7-copying.tex",
-   "line": 1954,
-   "end_line": 1976,
-   "section": "7.9",
+   "line": 2608,
+   "end_line": 2630,
+   "section": "7.11",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5669,8 +6233,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2394,
-     "end_line": 2439
+     "line": 2680,
+     "end_line": 2725
     }
    ],
    "cites": [
@@ -5689,13 +6253,13 @@
    "id": "LOG-130",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.42",
+   "number": "7.57",
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s7-copying.tex",
-   "line": 2008,
-   "end_line": 2039,
-   "section": "7.9",
+   "line": 2662,
+   "end_line": 2693,
+   "section": "7.11",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5703,8 +6267,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2442,
-     "end_line": 2550
+     "line": 2728,
+     "end_line": 2836
     }
    ],
    "cites": [
@@ -5726,13 +6290,13 @@
    "id": "LOG-131",
    "kind": "remark",
    "name": "Remark",
-   "number": "7.43",
+   "number": "7.58",
    "title": "The foci along the exponential",
    "label": "copying:rem-foci",
    "file": "sections/s7-copying.tex",
-   "line": 2060,
-   "end_line": 2086,
-   "section": "7.9",
+   "line": 2714,
+   "end_line": 2740,
+   "section": "7.11",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5754,13 +6318,13 @@
    "id": "LOG-132",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.44",
+   "number": "7.59",
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 2147,
-   "end_line": 2181,
-   "section": "7.9",
+   "line": 2801,
+   "end_line": 2835,
+   "section": "7.11",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5768,8 +6332,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2553,
-     "end_line": 2776
+     "line": 2839,
+     "end_line": 3062
     }
    ],
    "cites": [
@@ -5793,13 +6357,13 @@
    "id": "LOG-133",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.45",
+   "number": "7.60",
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 2220,
-   "end_line": 2224,
-   "section": "7.9",
+   "line": 2874,
+   "end_line": 2878,
+   "section": "7.11",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5807,8 +6371,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2779,
-     "end_line": 2846
+     "line": 3065,
+     "end_line": 3132
     }
    ],
    "cites": [
@@ -5826,13 +6390,13 @@
    "id": "LOG-134",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.46",
+   "number": "7.61",
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s7-copying.tex",
-   "line": 2254,
-   "end_line": 2269,
-   "section": "7.9",
+   "line": 2908,
+   "end_line": 2923,
+   "section": "7.11",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5840,8 +6404,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2272,
-     "end_line": 2294
+     "line": 2926,
+     "end_line": 2948
     }
    ],
    "cites": [
@@ -6149,8 +6713,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s8-scope.tex",
-   "line": 156,
-   "end_line": 168,
+   "line": 170,
+   "end_line": 182,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "Lean",

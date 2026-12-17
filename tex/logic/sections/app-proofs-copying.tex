@@ -844,6 +844,108 @@ a right adjoint with the counit $\der$. And $\Kar(\Prog)$ is symmetric
 monoidal closed, as it is compact closed (Lemma~\ref{lem:karoubi}). \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{copying:thm-jqn}}\label{copying:app-jqn}
+% ---------------------------------------------------------------------------
+
+Write $1 := (I, \zs)$ for the terminal object of $\Kar(\Kc)$ and $\times$
+for its product (Lemma~\ref{lem:cartesian}(2)).
+
+(1) Let $Q$ be a comonad on $\Kar(\Kc)$, with the counit $\varepsilon$
+and the comultiplication $\delta$, that preserves finite products. Let
+$\mathbf{K}_Q$ be its co-Kleisli category, with the objects of
+$\Kar(\Kc)$, the morphisms $\mathbf{K}_Q(X, Y) := \Kar(\Kc)(QX, Y)$, and
+the composite $g \circ Qf \circ \delta$ of $f$ and $g$. It has finite
+products, those of $\Kar(\Kc)$, as $\mathbf{K}_Q(Z, X \times Y) \iso
+\mathbf{K}_Q(Z, X) \times \mathbf{K}_Q(Z, Y)$. The functor $L_Q \colon
+\mathbf{K}_Q \to \Kar(\Kc)$, $X \mapsto QX$, $f \mapsto Qf \circ \delta$,
+is left adjoint to $R_Q \colon Y \mapsto Y$, $g \mapsto g \circ
+\varepsilon$, with $L_Q R_Q = Q$ and the counit $\varepsilon$. It preserves
+finite products: it sends the projection $\pi \circ \varepsilon$ of $X
+\times Y$ to $Q\pi \circ Q\varepsilon \circ \delta = Q\pi$, and $Q(X
+\times Y)$, with these projections, is a product, as is $Q1 \iso 1$,
+because $Q$ preserves finite products. So $L_Q$ is strong symmetric
+monoidal for the products, and so is $J L_Q$, from $(\mathbf{K}_Q, \times,
+1)$ to $(\Kar(\Prog), \otimes, I)$, as $J$ is. Its right adjoint is $R_Q
+N$, and by doctrinal adjunction \cite{Kelly1974} $J L_Q \dashv R_Q N$ is
+a symmetric monoidal adjunction between a cartesian category and a
+symmetric monoidal closed category. As for
+Theorem~\ref{thm:exponential}(2), its comonad $J L_Q R_Q N = JQN$ is a linear
+exponential comonad \cite{Benton1994}, \cite[pp.~140 and~163]{Mellies2009}.
+Its counit is $\der_\Psi \circ J(\varepsilon_{N\Psi})$, its
+comultiplication $J(Q\eta_{QN\Psi} \circ \delta_{N\Psi})$, with $\eta$
+the unit of $J \dashv N$, and its comonoid on $JQN\Psi$ is the image under
+$J L_Q$ of the cartesian comonoid of $N\Psi$ in $\mathbf{K}_Q$: $J L_Q$ sends the
+diagonal $\Delta \circ \varepsilon$ of $N\Psi$ to $J(Q\Delta \circ
+Q\varepsilon \circ \delta) = J(Q\Delta)$, which is $J$ of the diagonal of
+$QN\Psi$, as $Q$ preserves products, and the terminal morphism to $\zs$.
+So the comonoid is $\bar J(QN\Psi)$, an object of $\mathbf{M}$.
+
+(2) Let $L$ be in $\mathbf{LEC}_{\mathbf{M}}$, and write $U^L$ for
+the forgetful functor from its coalgebras to $\Kar(\Prog)$ and
+$F^L$ for its right adjoint $\Psi \mapsto (L\Psi, \dig^L_\Psi)$,
+the cofree coalgebras. A coalgebra $(\Phi, \rho)$ has the \emph{induced}
+pair
+\[
+  \omega_\rho := \weak^L_\Phi \circ \rho, \qquad \delta_\rho :=
+  (\der^L_\Phi \otimes \der^L_\Phi) \circ \dup^L_\Phi \circ \rho.
+\]
+A morphism of coalgebras $f \colon (\Phi, \rho) \to (\Phi', \rho')$
+preserves it: $\omega_{\rho'} \circ f = \weak^L \circ Lf \circ \rho =
+\omega_\rho$ and $\delta_{\rho'} \circ f = (\der^L \otimes \der^L) \circ
+(Lf \otimes Lf) \circ \dup^L \circ \rho = (f \otimes f) \circ
+\delta_\rho$, by the naturality of $\weak^L$, $\dup^L$ and $\der^L$. For a
+cofree coalgebra the induced pair is the comonoid $(L\Psi, \weak^L_\Psi,
+\dup^L_\Psi)$, as $\dig^L_\Psi$ is a morphism of coalgebras between free
+coalgebras, hence of comonoids, and $\der^L \circ \dig^L = \mathrm{id}$.
+Let $\mathbf{D}_L$ be the full subcategory of the coalgebras of $L$ on
+those that are retracts, as coalgebras, of cofree ones, and whose induced
+pair is a comonoid of $\mathbf{M}$. The cofree coalgebras are in
+$\mathbf{D}_L$, as $L$ is in $\mathbf{LEC}_{\mathbf{M}}$.
+
+\emph{One output.} A morphism of $\mathbf{D}_L$ is a morphism of comonoids
+between objects of $\mathbf{M}$, so it has one output
+(Proposition~\ref{prop:relative-cofree}(1)): it is a morphism of
+$\Kar(\Kc)$ between the objects $X$ with $\bar JX$ the induced comonoids.
+This gives a functor $\Theta \colon \mathbf{D}_L \to \Kar(\Kc)$ with $J
+\Theta = U^L$ on $\mathbf{D}_L$.
+
+\emph{Split idempotents.} Let $e$ be an idempotent of $\mathbf{D}_L$ on
+$(\Phi, \rho)$, with the induced comonoid $\bar J(S, \varphi)$. It has one
+output, so $(S, e)$ is an object of $\Kar(\Kc)$, and $e$, read as $(S, e)
+\to \Phi$ and as $\Phi \to (S, e)$, splits it in $\Kar(\Prog)$. With
+$L(e) \circ \rho \circ e$, the object $(S, e)$ is a coalgebra and both
+readings of $e$ are morphisms of coalgebras, as $\rho \circ e = Le \circ
+\rho$; so it is a retract of $(\Phi, \rho)$, hence of a cofree coalgebra.
+Its induced pair is $(\zs \circ e, (e \otimes e) \circ (\varphi' +
+\varphi'') \circ e) = (\zs, e' + e'')$, as $e$ has one output and
+$\varphi' + \varphi''$ is the diagonal of $(S, \varphi)$ in the cartesian
+category $\Kar(\Kc)$; this is $\bar J(S, e)$. So idempotents split in
+$\mathbf{D}_L$.
+
+\emph{A right adjoint.} For $\Psi$ in $\Kar(\Prog)$, naturally in $A$ in
+$\mathbf{D}_L$,
+\[
+  \Kar(\Kc)(\Theta A, N\Psi) \iso \Kar(\Prog)(U^L A, \Psi) \iso
+  \mathbf{D}_L(A, F^L\Psi).
+\]
+Every object $X$ of $\Kar(\Kc)$ is a retract of $NJX$ (after
+Proposition~\ref{copying:lnl}), so $\Kar(\Kc)(\Theta -, X)$ is a retract
+of $\mathbf{D}_L(-, F^L JX)$. By the Yoneda lemma, the idempotent of
+this representable functor is composition with an idempotent of
+$F^L JX$, which splits in $\mathbf{D}_L$, and its splitting
+represents $\Kar(\Kc)(\Theta -, X)$. So $\Theta$ has a right adjoint
+$\Xi$.
+
+\emph{The comonad.} Composing $\Theta \dashv \Xi$ with $J \dashv N$ gives
+$J\Theta \dashv \Xi N$, and $J\Theta = U^L$ on $\mathbf{D}_L$,
+which also has the right adjoint $F^L$, as $\mathbf{D}_L$ is full
+and contains the cofree coalgebras. Right adjoints are unique up to an
+isomorphism compatible with the counits, so $F^L \iso \Xi N$, and
+the comonads $U^L F^L = L$ and $J\Theta\Xi N$ of these two
+adjunctions are isomorphic as comonads. With $Q := \Theta\Xi$, the comonad
+of $\Theta \dashv \Xi$, the second is $JQN$. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of the claims of Remark~\ref{copying:rem-second-exponential}}\label{copying:app-second-exponential}
 % ---------------------------------------------------------------------------
 
@@ -855,43 +957,13 @@ $\Kar(\Prog)$ to a commutative monoid $(M, \mu_M, e_M)$ of $\Kar(\Kc)$,
 and $J(e_M) = m_I = \zs$ is the monoidal unit of $!$
 (Theorem~\ref{thm:exponential}).
 
-\emph{The comonad.} In the cartesian closed category $\Kar(\Kc)$
-(Proposition~\ref{copying:lnl}(1)), $(-) \times M$ is a monad, with the
-unit and the multiplication given by $e_M$ and $\mu_M$, and its right
-adjoint $Q := (-)^M$ is a comonad: its counit $\mathrm{ev}_X \colon X^M
-\to X$ is evaluation at $e_M$, and its comultiplication $\delta_X \colon
-X^M \to (X^M)^M \iso X^{M \times M}$ is precomposition with $\mu_M$. As a right
-adjoint, $Q$ preserves finite products. Let $\mathbf{K}_Q$ be its
-co-Kleisli category, with the objects of $\Kar(\Kc)$, the morphisms
-$\mathbf{K}_Q(X, Y) := \Kar(\Kc)(QX, Y)$, and the composite $g \circ Qf
-\circ \delta$ of $f$ and $g$. It has finite products, those of
-$\Kar(\Kc)$, as $\mathbf{K}_Q(Z, X \times Y) \iso \mathbf{K}_Q(Z, X)
-\times \mathbf{K}_Q(Z, Y)$. The functor $L_Q \colon \mathbf{K}_Q \to
-\Kar(\Kc)$, $X \mapsto QX$, $f \mapsto Qf \circ \delta$, is left adjoint
-to $R_Q \colon Y \mapsto Y$, $g \mapsto g \circ \mathrm{ev}$, with $L_Q
-R_Q = Q$ and the counit $\mathrm{ev}$. It preserves finite products: it
-sends the projection $\pi \circ \mathrm{ev}$ of $X \times Y$ to $Q\pi
-\circ Q\mathrm{ev} \circ \delta = Q\pi$, and $Q(X \times Y)$, with these
-projections, is a product, as is $Q1 \iso 1$. So $L_Q$ is strong
-symmetric monoidal for the products, and so is $F := J L_Q$, from
-$(\mathbf{K}_Q, \times, 1)$ to $(\Kar(\Prog), \otimes, I)$, as $J$ is.
-Its right adjoint is $G := R_Q N$, and by doctrinal adjunction
-\cite{Kelly1974} $F \dashv G$ is a symmetric monoidal adjunction between
-a cartesian category and a symmetric monoidal closed category. As for
-Theorem~\ref{thm:exponential}(2), its comonad $FG = JQN = {!_M}$ is a
-linear exponential comonad \cite[pp.~140 and~163]{Mellies2009}. Its counit
-is $\der^M_\Psi = \der_\Psi \circ J(\mathrm{ev}_{N\Psi})$, and its
-comonoid on ${!_M \Psi}$ is the image under $F$ of the cartesian comonoid
-of $G\Psi$ in $\mathbf{K}_Q$: $F$ sends the diagonal $\Delta \circ
-\mathrm{ev}$ of $N\Psi$ to $J(Q\Delta \circ Q\mathrm{ev} \circ \delta) =
-J(Q\Delta)$, which is $J$ of the diagonal of $QN\Psi$, and the terminal
-morphism to $\zs$. So $({!_M \Psi}, \weak^M_\Psi, \dup^M_\Psi) = \bar
-J(QN\Psi)$, an object of $\mathbf{M}$. By the exponent formula after
+\emph{The comonad.} By Proposition~\ref{copying:prop-retract} and the
+proof of Theorem~\ref{copying:thm-jqn}(1), with $Q := Q_M$, the counit of
+${!_M}$ is $\der^M_\Psi = \der_\Psi \circ J(\mathrm{ev}_{N\Psi})$, and its
+comonoid on ${!_M \Psi}$ is $\bar J(QN\Psi)$. By the exponent formula after
 Proposition~\ref{copying:lnl}, with $Y := M$, $(N\Psi)^M \iso N((JM)^*
 \otimes \Psi)$, and $JM = JN(I, \zs) = {!I}$; so ${!_M \Psi} \iso
-{!(({!I})^* \otimes \Psi)}$. The construction uses only that $M$ is a
-commutative monoid of $\Kar(\Kc)$; for the terminal monoid $1$, $Q$ is
-the identity and $FG = {!}$.
+{!(({!I})^* \otimes \Psi)}$.
 
 \emph{Not isomorphic.} Let $\bar J(1)$ be the unit comonoid. By
 Proposition~\ref{prop:relative-cofree}(3), the map $\kappa
@@ -912,10 +984,10 @@ and $g \mapsto x$ is a bijection. By Lemma~\ref{lem:surviving}(2), $x
 \circ \zs$ is the sum of the clauses of $x$ without literals on $\sy b$;
 for $x = \weak_I = \zs$ and for $x = \der_I = \dec(I) = [\sy b^-(\nil)]$
 it is $\zs$. So $\kappa^M$ is not injective. An isomorphism of comonoids
-$\theta \colon ({!I}, \weak_I, \dup_I) \to ({!_M I}, \weak^M_I,
-\dup^M_I)$ with $\der^M_I \circ \theta = \der_I$ would give $\kappa^M(\theta
-\circ g) = \kappa(g)$ for every $g$, and as $g \mapsto \theta \circ g$ is
-a bijection, $\kappa^M$ would be one. So there is no such $\theta$, and no
+$\zeta \colon ({!I}, \weak_I, \dup_I) \to ({!_M I}, \weak^M_I,
+\dup^M_I)$ with $\der^M_I \circ \zeta = \der_I$ would give $\kappa^M(\zeta
+\circ g) = \kappa(g)$ for every $g$, and as $g \mapsto \zeta \circ g$ is
+a bijection, $\kappa^M$ would be one. So there is no such $\zeta$, and no
 isomorphism between the two comonads that respects their counits and
 comonoids, as it would give one at $I$.
 
@@ -2008,6 +2080,214 @@ packing of a point of $B$ is $c_{(1)}(t_4)$, which differs from
 $c_{(1)}(t_3)$ as $t_3 \ne t_4$. \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{copying:lem-selection}}\label{copying:app-selection}
+% ---------------------------------------------------------------------------
+
+For a family $u$, write $\mathrm{I}_u$ for the interpretation that sends
+each atom $\alpha$ to the \compat\ type on $\{\sy a\}$ without tests whose
+points are the $u_o$ for the leaves $o$ of $\alpha$; it is a \compat\
+type at every focus, as $\pol(\false)$ holds of every point. For a series
+$\sigma$ and a configuration $E$, $\sigma(E)$ is the weight of $E$ in
+$\sigma$.
+
+\emph{Step 1: a selection for each family.} By
+Lemma~\ref{copying:lem-positive-points}(1), $\Gamma[u]$ is a point in
+$\mathrm{I}_u$, so $f \circ \Gamma[u]$ is a point of $C$ there, that is,
+$C[v]$ for a family $v$ with each $v_j$ equal to $u_o$ for some leaf $o$
+of the atom of $j$. Choosing such an $o$ for each $j$ gives a selection
+$\chi_u$ with $f \circ \Gamma[u] = C[u \circ \chi_u]$.
+
+\emph{Step 2: finite families.} Let $u$ have finitely many clauses, of
+finite weights. Then each $C[u \circ \chi']$, for a selection $\chi'$, has
+finitely many clauses, of finite weights. By
+Lemma~\ref{copying:lem-positive-points}(2), we may choose pairwise
+distinct ground terms $m_o$, one for each leaf $o$ of $\Gamma$, such that
+no clause $C[j{:}m_o]$ is a configuration of any $C[u \circ \chi']$; we
+say that $m$ is \emph{fresh} for $u$. For $\lambda = (\lambda_o) \in (0,
+\infty)^n$, $n$ the number of leaves of $\Gamma$, let $u^\lambda_o := u_o
++ \lambda_o [\sy a^+(m_o)]$. By linearity, $\Gamma[u^\lambda] = \Gamma[u]
++ \sum_o \lambda_o \Gamma[o{:}m_o]$. Compute $F_\lambda := f \circ
+\Gamma[u^\lambda]$ by Lemma~\ref{lem:at-one}(X1), with the programme that
+has one index for each clause of $\Gamma[u]$ and of $f$, with its weight,
+and one \emph{marker} index for each leaf $o$, with the configuration
+$\Gamma[o{:}m_o]$ and the weight $\lambda_o$. The weight of an
+interaction is the product of the weights of its instances, and whether
+it is accepted does not depend on the weights; so grouping the classes of
+accepted interactions by the vector $k \in \mathbb{N}^n$ of the numbers of
+instances of the marker indices gives
+\[
+  F_\lambda(E) = \sum_{k} \lambda^k H_k(E), \qquad \lambda^k :=
+  \textstyle\prod_o \lambda_o^{k_o},
+\]
+with $H_k(E) \in [0, \infty]$ independent of $\lambda$, and $H_0 = f \circ
+\Gamma[u]$, as the classes without marker instances are those of the
+programme of $\Gamma[u]$ and $f$. By Step~1 for $u^\lambda$, and by
+linearity,
+\[
+  F_\lambda = C[u \circ \chi'_\lambda] + \textstyle\sum_j
+  \lambda_{\chi'_\lambda(j)} \, C[j{:}m_{\chi'_\lambda(j)}]
+\]
+for a selection $\chi'_\lambda$. At a \emph{marker clause} $E = C[j{:}m_o]$,
+freshness and Lemma~\ref{copying:lem-positive-points}(2) give $F_\lambda(E)
+= \lambda_o$ if $\chi'_\lambda(j) = o$, and $F_\lambda(E) = 0$ otherwise.
+If $H_0(E) > 0$, then $F_\lambda(E) \ge H_0(E) > 0$ for all $\lambda$, so
+$F_\lambda(E) = \lambda_o \ge H_0(E)$ for all $\lambda_o > 0$, which is
+absurd; so $H_0(E) = 0$. If $H_k(E) > 0$ for some $k \ne 0$, then
+$F_\lambda(E) > 0$ and $\chi'_\lambda(j) = o$ for every $\lambda$;
+otherwise $F_\lambda(E) = 0$ and $\chi'_\lambda(j) \ne o$ for every
+$\lambda$. So $\chi'_\lambda =: \chi_{u, m}$ does not depend on $\lambda$.
+At every other configuration $E$, $F_\lambda(E) = C[u \circ
+\chi_{u,m}](E) =: c < \infty$ for every $\lambda$. Take $\lambda_o := t$
+for all $o$: then $g(t) := \sum_{k \ne 0} t^{|k|} H_k(E) = c - H_0(E)$ is
+finite and does not depend on $t$, where $|k| := \sum_o k_o$; as $g(t)
+\le t \, g(1)$ for $t \le 1$, $g = 0$, and $H_0(E) = c$. So $f \circ
+\Gamma[u] = H_0 = C[u \circ \chi_{u,m}]$, both sides being $0$ at the
+marker clauses.
+
+\emph{Step 3: one selection.} For the empty family $u = \zs$, every choice
+of pairwise distinct markers is fresh. If $\chi_{\zs, m}(j) = o$, then
+$H^{\zs}_k(C[j{:}m_o]) > 0$ for some $k \ne 0$, by Step~2. The classes of
+the programme for $\zs$ are classes of the programme for $u$, with the
+same weights, so $H^u_k \ge H^{\zs}_k$, and $\chi_{u, m}(j) = o$. So
+$\chi_{u, m} = \chi_{\zs, m}$ whenever $m$ is fresh for $u$. Now let $m$
+and $m'$ be choices of markers with no term in common, and let $u'$ be
+the family $[\sy a^+(m'_o)]$. Then $m$ is fresh for $u'$, by
+Lemma~\ref{copying:lem-positive-points}(2), so $f \circ \Gamma[u'] = C[u'
+\circ \chi_{\zs, m}]$; and Step~2 for the empty family, with the markers
+$m'$ and $\lambda_o = 1$, gives $f \circ \Gamma[u'] = C[u' \circ
+\chi_{\zs, m'}]$. As $C[u' \circ \chi] = \sum_j C[j{:}m'_{\chi(j)}]$
+determines $\chi$, $\chi_{\zs, m} = \chi_{\zs, m'}$. Any two choices are
+compared through a third with no term in common with either, so $\chi :=
+\chi_{\zs, m}$ does not depend on $m$, and $f \circ \Gamma[u] = C[u \circ
+\chi]$ for every finite family $u$.
+
+\emph{Step 4: all families.} Every family $u$ is the directed supremum of
+its truncations, with finitely many of its clauses and their weights
+capped at some $N \in \mathbb{N}$. Both sides of the equation are
+monotone in $u$ and commute with directed suprema: $\Gamma[-]$ and
+$C[-]$ are linear, and the weight of each class of accepted interactions
+is a finite product of weights of instances, summed with terms in $[0,
+\infty]$. So $f \circ \Gamma[u] = C[u \circ \chi]$ for every family.
+
+\emph{Uniqueness.} Two selections with the property give the same series
+at the family $[\sy a^+(m_o)]$, for pairwise distinct ground terms $m_o$,
+and $C[u \circ \chi]$ determines $\chi$ there. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{copying:prop-access}}\label{copying:app-access}
+% ---------------------------------------------------------------------------
+
+For a box $K = {!D_K}$ of $\Gamma$, the formula ${?D_K^*}$ is its dual in
+$\Gamma^*$.
+
+(1) If $\chi$ has chain access, a box $K$ with a nonempty block that
+strictly contains $\mathrm{box}(\chi(j))$ is a $K_i$ with $i < r$, and
+some leaf of level $\ell_i \le \ell_r = \mathrm{level}(j)$ is sent into
+its block. Conversely, let $\chi$ have access, and let $\chi(j)$ lie in
+the boxes $K_1 \supsetneq \dots \supsetneq K_r$; we find the levels by
+induction on $r$. If no $K_i$ with $i < r$ has a nonempty block, take
+$\ell_i := \mathrm{top}$ for $i < r$ and $\ell_r := \mathrm{level}(j)$.
+Otherwise let $q < r$ be the largest index for which the block of $K_q$
+is nonempty. Access gives a leaf $j'$ with $\mathrm{level}(j') \le
+\mathrm{level}(j)$ and $\chi(j')$ in the block of $K_q$, so in the boxes
+$K_1, \dots, K_q$ only, and the induction gives levels $\ell_1 \le \dots
+\le \ell_q = \mathrm{level}(j')$ for $j'$. Take $\ell_i :=
+\mathrm{level}(j')$ for $q < i < r$, whose blocks are empty, and $\ell_r
+:= \mathrm{level}(j)$; the block of $K_r$ contains $\chi(j)$.
+
+(2) Let $\pi$ be a cut-free proof of $\vdash \Gamma^*, C$, possibly with
+the binary and the nullary mix rules. Call a formula \emph{erasable} when
+it is a formula ${?G}$ or a par of erasable formulas. An all-negative
+sequent, made of duals of positive formulas, has a cut-free proof with
+these rules only if all its formulas are erasable, by induction on the
+proof: its last rule is not an axiom, a tensor rule or a promotion, which
+conclude a positive formula, so its premises are all-negative, and the
+other rules keep erasability. An erasable formula has no atom outside a
+${?}$.
+
+Going up from the conclusion, each sequent has at most one positive
+formula, and the sequents with one form a subtree that contains every
+axiom: the tensor rule splits the positive formula, a mix rule sends it to
+one premise, and above an all-negative sequent all sequents are
+all-negative. The \emph{level} of a sequent with the positive formula $D$
+is the level of $C$ that contains this occurrence of $D$ most closely; going
+up, a promotion moves to the next level inside, and the other rules keep
+the level.
+
+\emph{Atoms stay at their level.} In a sequent with a positive formula, a
+formula with an atom outside a ${?}$ is not erasable, so it is never
+weakened or contracted, never sent to the all-negative premise of a mix
+rule, and it blocks every promotion, whose context is made of formulas
+${?G}$. So it stays, going up, in sequents of the same level, until the
+par rule splits it, and each of its atoms meets its axiom at this level,
+with a leaf $j$ of $C$ of this level.
+
+\emph{Releasing a block.} A copy of a leaf $o$ with $\mathrm{box}(o) = K$
+appears, going up, only above a dereliction of a copy of ${?D_K^*}$. If
+the block of $K$ is nonempty, $D_K^*$ has an atom outside a ${?}$, so the
+dereliction lies in a sequent with a positive formula, at some level
+$\ell$, and each leaf of the block is released once there and consumed at
+$\ell$. The top leaves of $\Gamma$ are in the conclusion, at the level
+$\mathrm{top}$, and each is consumed there once. So $\#_\ell(o)$ is the
+number of derelictions of copies of $\mathrm{box}(o)$ at the level $\ell$
+when $o$ lies in a box, which gives (B2), and $\#_{\mathrm{top}}(o) = 1$
+and $\#_\ell(o) = 0$ for $\ell \ne \mathrm{top}$ for the top leaves, which
+is (B1).
+
+\emph{The chain.} Let $\chi_\pi(j) = o$, in the boxes $K_1 \supsetneq
+\dots \supsetneq K_r$. Trace the copy of $o$ that the axiom of $j$ links
+down the proof. It was released by a dereliction of a copy of
+${?D_{K_r}^*}$, at the level $\ell_r := \mathrm{level}(j)$. That copy
+appears only above a dereliction of a copy of ${?D_{K_{r - 1}}^*}$, lower
+on the same branch, which lies in a sequent with a positive formula, as
+the axiom of $j$ is above it, at a level $\ell_{r - 1} \le \ell_r$, as
+levels decrease going down; and so on, down to $K_1$. A dereliction of a
+$K_i$ with a nonempty block, at $\ell_i$, releases this block at $\ell_i$,
+where its leaves are consumed by leaves of level $\ell_i$. So $\chi_\pi$
+has chain access, hence access by~(1).
+
+(3) Let $\chi$ be balanced with access, hence with chain access, and fix
+the levels of a chain for each leaf $j$ of $C$. For a box $K$ of $\Gamma$
+and a level $\ell$, let $n(K, \ell)$ be the common value of $\#_\ell(o)$
+for the leaves $o$ of the block of $K$, if it is nonempty (B2); if it is
+empty, let $n(K, \ell) := 1$ when $K$ and $\ell$ are a $K_i$ and its
+$\ell_i$ in one of the fixed chains, and $0$ otherwise. If $n(K, \ell) >
+0$ and $K$ lies in a box, then $n(\mathrm{box}(K), \ell') > 0$ for some
+$\ell' \le \ell$: if the block of $K$ is nonempty, some leaf $j$ of level
+$\ell$ is sent into it, and the chain of $j$ gives the level $\ell'$ of
+$\mathrm{box}(K)$, which comes just before $K$ in it; if it is empty, the
+chain in which $K$ and $\ell$ occur gives $\ell'$ in the same way.
+
+The proof is built level by level, from $\mathrm{top}$ inwards. After par
+rules that split the formulas of $\Gamma^*$, the sequent at a level $\ell$
+is $\vdash \Theta, D$, where $D$ is $C$ at $\mathrm{top}$, and $D'$ at a
+box ${!D'}$ of $C$; $\Theta$ holds the formulas ${?D_K^*}$ of the boxes
+$K$ that are \emph{open} at $\ell$, which are the top boxes of $\Gamma$
+and the boxes whose box is derelicted at a level $\le \ell$, and at
+$\mathrm{top}$ also the duals of the top leaves. At $\ell$:
+\begin{enumerate}
+\item[(a)] for each box $K$ with $n(K, \ell) > 0$, boxes before the boxes
+  inside them, contract ${?D_K^*}$ and derelict $n(K, \ell)$ copies,
+  splitting each $D_K^*$ by par rules; this releases $n(K, \ell)$ copies
+  of each leaf of the block of $K$, and opens the boxes $K'$ with
+  $\mathrm{box}(K') = K$;
+\item[(b)] by (B1) and (B2), the released atoms, with the top leaves at
+  $\mathrm{top}$, correspond one to one to the leaves $j$ of level
+  $\ell$, a copy of $o$ going to a $j$ with $\chi(j) = o$;
+\item[(c)] split $D$ by tensor rules into its leaves and its boxes,
+  sending each released atom to its leaf, and a copy, made by
+  contraction, of each formula ${?D_K^*}$ of $\Theta$ to every part;
+\item[(d)] close each leaf $j$ by weakenings of the formulas ${?D_K^*}$
+  and an axiom with its atom;
+\item[(e)] promote each box ${!D'}$ of $C$, whose context is now made of
+  formulas ${?D_K^*}$, and continue at its level.
+\end{enumerate}
+Each dereliction in (a) is possible, as $K$ is open at $\ell$: it is a top
+box, or $n(\mathrm{box}(K), \ell') > 0$ for some $\ell' \le \ell$, and
+$\mathrm{box}(K)$ was derelicted at $\ell'$ before. The proof uses neither
+cut nor mix, and its axiom selection is $\chi$. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{copying:prop-not-complete}}\label{copying:app-not-complete}
 % ---------------------------------------------------------------------------
 
@@ -2039,66 +2319,72 @@ series are given by Lemma~\ref{copying:lem-depth-two}; and $\pk(\der^{(2)}
 point rigidity, different from these packings for $\lambda > 0$, as
 packing is injective.
 
-(2) Let $A$ be the \compat\ type of the statement, and take the lift of
-Theorem~\ref{thm:exponential-types}. By
-Proposition~\ref{copying:prop-closed-lift}(1), with $X := A$ and $Y :=
-A$, $\mathrm{ex}$ is a map, and so is $\der_{\{\sy a\}} \circ \mathrm{ex}
-\colon {!(A \ctp {!A})} \to A$; the same holds at every interpretation of
-$\alpha$, so it is a uniform point of $\vdash {?(\alpha^* \tm
-{?\alpha^*})}, \alpha$. It sends the point $\pk(u + \pk(v))$ to $\der
-\circ \pk(v) = v$.
+(2) Let $f$ be a map that acts on points as the extraction. The map
+$\mathrm{forth}$ is a composite and tensor product of structure maps, of
+${!(\mathrm{id}_X \otimes \weak_Y)}$ and of $f$, so it is a map, and so is
+$\mathrm{back}$. By point rigidity, the points of ${!(X \ctp {!Y})}$ are
+the $\pk(u + \pk(v))$, and those of ${!X} \ctp {!Y}$ the sums $\pk(u) +
+\pk(v)$, for points $u$ of $X$ and $v$ of $Y$. By the generator
+identities after Theorem~\ref{thm:exponential-types}, and as tensor
+products of maps act on sums of points factor by factor
+(Appendix~\ref{scope:app-point-quotient}), with $w := u + \pk(v)$,
+\begin{leftdisplay}
+&\mathrm{forth} \circ \pk(w) = \pk(u + \weak \circ \pk(v)) + f \circ
+  \pk(w) = \pk(u) + \pk(v),\\
+&\mathrm{back} \circ (\pk(u) + \pk(v)) = m \circ (\pk(u) + \pk(\pk(v))) =
+  \pk(w).
+\end{leftdisplay}
+So both composites agree with the identities on all points, and they are
+the identities in $\CatC_{\mathrm{pt}}$. Conversely, let the class of a
+map $g$ be inverse to that of $\mathrm{back}$. Then $g \circ \pk(w) = g
+\circ \mathrm{back} \circ (\pk(u) + \pk(v)) = \pk(u) + \pk(v)$, and $(\weak_X
+\otimes \mathrm{id}_{!Y}) \circ g$, up to the unitor, is a map that sends
+$\pk(w)$ to $\weak \circ \pk(u) + \pk(v) = \pk(v)$. For the lift of
+Theorem~\ref{thm:exponential-types}, $\mathrm{ex}$ is a map by
+Proposition~\ref{copying:prop-closed-lift}(1). If ${!(\alpha \tp
+{!\beta})} \vdash {!\alpha} \tp {!\beta}$ had a proof in MELL, with or
+without the nullary mix rule, a cut with the proof of ${!\alpha} \tp
+{!\beta} \vdash {!\beta}$ by a left tensor rule, a weakening of
+${!\alpha}$ and an axiom would give one of ${!(\alpha \tp {!\beta})}
+\vdash {!\beta}$, against Proposition~\ref{copying:prop-closed-lift}(2).
+
+(3) Let $A$ be the \compat\ type of the statement. As the lift has
+extraction maps, $\mathrm{ex}$ is a map ${!(A \ctp {!A})} \to {!A}$, and
+so is $\der_{\{\sy a\}} \circ \mathrm{ex} \colon {!(A \ctp {!A})} \to A$;
+the same holds at every interpretation of $\alpha$, so it is a uniform
+point of $\vdash {?(\alpha^* \tm {?\alpha^*})}, \alpha$. It sends the
+point $\pk(u + \pk(v))$ to $\der \circ \pk(v) = v$.
 
 Take the axioms atomic. The subformulas of this sequent include no
 tensor, so a cut-free proof of it in MELL, with or without the nullary mix
-rule, is a single branch, and its leaf is an axiom $\vdash \alpha^*, \alpha$, as the $\alpha$ of the
-conclusion enters only through an axiom; so there is exactly one axiom,
-and the mix rule does not occur. The $\alpha^*$ of the axiom reaches the
-conclusion only inside $\alpha^* \tm {?\alpha^*}$, made by the par rule
-from it and an occurrence of ${?\alpha^*}$; as there is no other
-$\alpha^*$, that occurrence is introduced by weakenings. A dereliction
-then makes ${?(\alpha^* \tm {?\alpha^*})}$, and every other occurrence of
-this formula is introduced by a weakening, as it would otherwise need
-another $\alpha^*$. By naturality and the laws of the comonoids, every
-proof has the series $(\mathrm{id} \otimes \weak) \circ \der$, up to the
-unitor, which sends $\pk(u + \pk(v))$ to $u + \weak \circ \pk(v) = u$.
-At the point $\pk(\zs + \pk(v))$, with $v := [\sy a^+(\nil)]$, the proofs
-give $\zs$ and $\der \circ \mathrm{ex}$ gives $v \ne \zs$; so $\der \circ
-\mathrm{ex}$ is point-equal to the series of no proof.
+rule, is a single branch, and its leaf is an axiom $\vdash \alpha^*,
+\alpha$, as the $\alpha$ of the conclusion enters only through an axiom;
+so there is exactly one axiom, and the mix rule does not occur. The
+$\alpha^*$ of the axiom reaches the conclusion only inside $\alpha^* \tm
+{?\alpha^*}$, made by the par rule from it and an occurrence of
+${?\alpha^*}$; as there is no other $\alpha^*$, that occurrence is
+introduced by weakenings. A dereliction then makes ${?(\alpha^* \tm
+{?\alpha^*})}$, and every other occurrence of this formula is introduced
+by a weakening, as it would otherwise need another $\alpha^*$. By
+naturality and the laws of the comonoids, every proof has the series
+$(\mathrm{id} \otimes \weak) \circ \der$, up to the unitor, which sends
+$\pk(u + \pk(v))$ to $u + \weak \circ \pk(v) = u$. At the point $\pk(\zs
++ \pk(v))$, with $v := [\sy a^+(\nil)]$, the proofs give $\zs$ and $\der
+\circ \mathrm{ex}$ gives $v \ne \zs$; so $\der \circ \mathrm{ex}$ is
+point-equal to the series of no proof.
 
-In the separated presheaves of Remark~\ref{scope:separated}, the Yoneda
-embedding $y$ is full and faithful and strong monoidal, so the Day
+(4) In the separated presheaves of Remark~\ref{scope:separated}, the
+Yoneda embedding $y$ is full and faithful and strong monoidal, so the Day
 convolution of representables is representable, $y(A) \star y(B) \iso y(A
 \ctp B)$. As $y$ is full and faithful, the left Kan extension of $y \circ
 {!}$ along $y$ restricts to $y \circ {!}$ on representables, with the
 images under $y$ of the structure maps of $\CatC_{\mathrm{pt}}$. So the
 positive formulas, built from atoms by the tensor and the exponential, are
-interpreted by representables; the proofs of the sequent are interpreted
-by the images of their classes, and $y(\der \circ \mathrm{ex})$ differs
-from all of them, as $y$ is faithful.
-
-(3) The maps $\mathrm{forth}$ and $\mathrm{back}$ are composites and
-tensor products of structure maps, of ${!(\mathrm{id}_X \otimes
-\weak_Y)}$ and of $\mathrm{ex}$, so they are maps. By point rigidity, the
-points of ${!(X \ctp {!Y})}$ are the $\pk(u + \pk(v))$, and those of
-${!X} \ctp {!Y}$ the sums $\pk(u) + \pk(v)$, for points $u$ of $X$ and
-$v$ of $Y$. By the generator identities after
-Theorem~\ref{thm:exponential-types}, and as tensor products of maps act
-on sums of points factor by factor
-(Appendix~\ref{scope:app-point-quotient}),
-with $w := u + \pk(v)$,
-\begin{leftdisplay}
-&\mathrm{forth} \circ \pk(w) = \pk(u + \weak \circ \pk(v)) + \mathrm{ex}
-  \circ \pk(w) = \pk(u) + \pk(v),\\
-&\mathrm{back} \circ (\pk(u) + \pk(v)) = m \circ (\pk(u) + \pk(\pk(v)))
-  = \pk(w).
-\end{leftdisplay}
-So both composites agree with the identities on all points, and they are
-the identities in $\CatC_{\mathrm{pt}}$. If ${!(\alpha \tp {!\beta})}
-\vdash {!\alpha} \tp {!\beta}$ had a proof in MELL, with or without the
-nullary mix rule, a cut with the proof of ${!\alpha} \tp {!\beta} \vdash
-{!\beta}$ by a left tensor rule, a weakening of ${!\alpha}$ and an axiom
-would give one of ${!(\alpha \tp {!\beta})} \vdash {!\beta}$, against
-Proposition~\ref{copying:prop-closed-lift}(2). \qed
+interpreted by representables, the maps between them are the images under
+$y$ of the classes of maps of $\CatC_{\mathrm{pt}}$, and the proofs are
+interpreted by the images of their classes. As $y$ is full and faithful, a
+positive sequent is characterised in the separated presheaves exactly when
+it is characterised in $\CatC_{\mathrm{pt}}$. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{copying:lem-exp-formula}}\label{copying:app-exp-formula}

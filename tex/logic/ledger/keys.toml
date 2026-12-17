@@ -430,3 +430,48 @@ label = "copying:cor-point-quotient"
 
 [LOG-207]
 label = "copying:prop-not-complete"
+
+[LOG-208]
+label = "copying:def-positive"
+
+[LOG-209]
+label = "copying:lem-positive-points"
+
+[LOG-210]
+label = "copying:lem-selection"
+
+[LOG-211]
+label = "copying:prop-balanced"
+
+[LOG-212]
+label = "copying:lem-proof-selection"
+
+[LOG-213]
+label = "copying:prop-access"
+
+[LOG-214]
+label = "copying:thm-unmixed"
+
+[LOG-215]
+label = "copying:thm-positive-classes"
+
+[LOG-216]
+label = "copying:ex-positive"
+
+[LOG-217]
+label = "copying:thm-lift-bounds"
+
+[LOG-218]
+label = "copying:thm-terminal"
+
+[LOG-219]
+label = "copying:thm-jqn"
+
+[LOG-220]
+label = "copying:prop-retract"
+
+[LOG-221]
+label = "copying:thm-other-packings"
+
+[LOG-222]
+label = "copying:cor-other-packings"

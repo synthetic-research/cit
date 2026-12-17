@@ -828,59 +828,181 @@ cartesian category, is the tensor product of the comonoids of its
 factors, and part~(3) is the adjunction of
 Theorem~\ref{thm:exponential}(1), read on comonoids by~(1).
 
-Does the structure of $\Kar(\Prog)$ determine its exponential? Not up to
-isomorphism: a commutative monoid of $\Kar(\Kc)$ changes the cartesian
-side of the adjunction, and with it the comonad.
+Does the structure of $\Kar(\Prog)$ determine its exponential? Among the
+linear exponential comonads whose comonoids are those of $\mathbf{M}$, it
+is the terminal one, and each of them comes from a comonad on the
+cartesian side. A \emph{morphism} $\theta \colon L \Rightarrow L'$ of
+linear exponential comonads on a symmetric monoidal category is a natural
+transformation that preserves the counits, the comultiplications and the
+monoidal structures,
+\begin{leftdisplay}
+&\der' \circ \theta = \der^L, \qquad \dig' \circ \theta = L'\theta \circ
+  \theta_L \circ \dig^L,\\
+&m' \circ (\theta \otimes \theta) = \theta \circ m^L, \qquad m'_I =
+  \theta_I \circ m^L_I,
+\end{leftdisplay}
+and whose components are morphisms of comonoids $(L\Psi, \weak^L_\Psi,
+\dup^L_\Psi) \to (L'\Psi, \weak'_\Psi, \dup'_\Psi)$, where $\der^L$,
+$\dig^L$, $m^L$, $\weak^L$ and $\dup^L$ are the structure maps of $L$, and
+likewise for $L'$. We write $\mathbf{LEC}_{\mathbf{M}}$ for the linear
+exponential comonads $L$ on $\Kar(\Prog)$ whose comonoids $(L\Psi,
+\weak^L_\Psi, \dup^L_\Psi)$ are objects of $\mathbf{M}$, with these
+morphisms.
+
+\begin{theorem}[The exponential is terminal]\label{copying:thm-terminal}
+The comonad $!$ of Theorem~\ref{thm:exponential} is terminal in
+$\mathbf{LEC}_{\mathbf{M}}$: for every $L$ there, exactly one morphism
+$\theta \colon L \Rightarrow {!}$ exists, and $\theta_\Psi$ is the
+morphism of comonoids $(L\Psi, \weak^L_\Psi, \dup^L_\Psi) \to ({!\Psi},
+\weak_\Psi, \dup_\Psi)$ with $\der_\Psi \circ \theta_\Psi = \der^L_\Psi$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Proposition~\ref{prop:relative-cofree}(2) and~(3), $!$ is in
+$\mathbf{LEC}_{\mathbf{M}}$, and for every object $(\Phi, \omega,
+\delta)$ of $\mathbf{M}$ and every morphism $g \colon \Phi \to \Psi$,
+exactly one morphism of comonoids from $(\Phi, \omega, \delta)$ to
+$({!\Psi}, \weak_\Psi, \dup_\Psi)$ has the composite $g$ with $\der_\Psi$.
+So $\theta_\Psi$ exists and is unique, and each equation below holds
+because both sides are morphisms of comonoids out of an object of
+$\mathbf{M}$ with the same composite with $\der$. In a linear exponential
+comonad, the images of morphisms, the comultiplication and the monoidal
+structure are morphisms of comonoids: the first by the naturality of
+discarding and duplication, the second as it is a morphism of coalgebras
+between free coalgebras, and the third as discarding and duplication are
+monoidal. Naturality: ${!f} \circ \theta_\Psi$ and $\theta_{\Psi'} \circ
+Lf$ both give $f \circ \der^L_\Psi$. Comultiplication: $\dig_\Psi \circ
+\theta_\Psi$ and ${!\theta_\Psi} \circ \theta_{L\Psi} \circ \dig^L_\Psi$
+both give $\theta_\Psi$ after $\der_{!\Psi}$, by the counit laws and the
+naturality of $\der$. Monoidal structure: the tensor product of the
+comonoids of $L\Psi$ and $L\Psi'$ is in $\mathbf{M}$
+(Proposition~\ref{prop:relative-cofree}(2)), and $m \circ (\theta \otimes
+\theta)$ and $\theta \circ m^L$ both give $\der^L \otimes \der^L$, as
+$\der$ and $\der^L$ are monoidal; likewise $m_I$ and $\theta_I \circ
+m^L_I$ both give $\mathrm{id}_I$. Last, the components $\theta'_\Psi$ of
+every morphism $\theta' \colon L \Rightarrow {!}$ are morphisms of
+comonoids with $\der \circ \theta' = \der^L$, so $\theta' = \theta$.
+\end{proof}
+
+\begin{theorem}[Comonads from the cartesian side]\label{copying:thm-jqn}
+\leavevmode
+\begin{enumerate}
+\item For every comonad $Q$ on $\Kar(\Kc)$ that preserves finite
+  products, $JQN$ is a linear exponential comonad in
+  $\mathbf{LEC}_{\mathbf{M}}$, whose comonoids are the $\bar J(QN\Psi)$.
+\item Every $L$ in $\mathbf{LEC}_{\mathbf{M}}$ is isomorphic, as a comonad,
+  to $JQN$ for some comonad $Q$ on $\Kar(\Kc)$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper; (1) uses the passage from a
+% linear--non-linear adjunction to a linear exponential comonad (cited:
+% Benton 1994, Mellies 2009 pp. 140 and 163)
+
+In~(1), the co-Kleisli category of $Q$ is cartesian, $J$ composed with the
+left adjoint $X \mapsto QX$ of its co-Kleisli adjunction is strong
+monoidal, and composing that adjunction with $J \dashv N$ gives a
+linear--non-linear adjunction whose comonad is $JQN$, as for
+Theorem~\ref{thm:exponential}(2) \cite{Benton1994}, \cite[pp.~140
+and~163]{Mellies2009}. For~(2), the coalgebras of $L$ that are retracts of
+cofree ones and whose comonoids lie in $\mathbf{M}$ form a category whose
+morphisms have one output, by Proposition~\ref{prop:relative-cofree}(1);
+it maps to $\Kar(\Kc)$, and this functor has a right adjoint, as every
+object of $\Kar(\Kc)$ is a retract of one of the form $N\Psi$. Composed
+with $J \dashv N$, it gives an adjunction with the same left adjoint as
+the cofree coalgebras of $L$, and $Q$ is its comonad on $\Kar(\Kc)$
+(Appendix~\ref{copying:app-jqn}). We do not claim that $Q$ can be chosen
+to preserve finite products, which would follow if the tensor product of
+coalgebras of $L$ were their product, nor that the isomorphism is
+monoidal.
+
+\begin{proposition}[A retract of every exponential by a monoid]\label{copying:prop-retract}
+Let $(M, \mu_M, e_M)$ be a monoid of $\Kar(\Kc)$ for its product. Let $Q_M
+:= (-)^M$, with the counit $\mathrm{ev}$, evaluation at $e_M$, and the
+comultiplication given by precomposition with $\mu_M$, and ${!_M} :=
+JQ_MN$. Then ${!_M}$ is in $\mathbf{LEC}_{\mathbf{M}}$; with
+$\mathrm{const} \colon X \to X^M$ the constant maps, the transformations
+\begin{leftdisplay}
+&J\,\mathrm{const}\,N \colon {!} \Rightarrow {!_M}, \qquad
+  J\,\mathrm{ev}\,N \colon {!_M} \Rightarrow {!}
+\end{leftdisplay}
+are morphisms of linear exponential comonads with $J\,\mathrm{ev}\,N \circ
+J\,\mathrm{const}\,N = \mathrm{id}$; and $J\,\mathrm{ev}\,N$ is the
+morphism $\theta$ of Theorem~\ref{copying:thm-terminal}. For the terminal
+monoid $(I, \zs)$, ${!_M} \iso {!}$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+As $(-) \times M$ is a monad, with the unit and the multiplication given
+by $e_M$ and $\mu_M$, its right adjoint $Q_M$ is a comonad, and it
+preserves finite products; so ${!_M}$ is in $\mathbf{LEC}_{\mathbf{M}}$ by
+Theorem~\ref{copying:thm-jqn}(1). The constant maps and $\mathrm{ev}$ are
+morphisms of comonads $\mathrm{Id} \Rightarrow Q_M \Rightarrow
+\mathrm{Id}$: $\mathrm{ev} \circ \mathrm{const} = \mathrm{id}$; the
+comultiplication sends a constant map to the constant map whose value is
+the constant map, which is what $\mathrm{const}$ applied twice gives; and
+$\mathrm{ev} \circ Q_M(\mathrm{ev})$, after the comultiplication, sends
+$f$ to $f(e_M \cdot e_M) = f(e_M)$. For an adjunction $F \dashv G$ and a
+morphism of comonads $k \colon Q' \Rightarrow Q$ on the domain of $F$,
+$FkG$ is a morphism between the comonads $FQ'G$ and $FQG$ of the composite
+adjunctions, whose comultiplications are $FQ\eta QG \circ F\delta G$, with
+$\eta$ the unit of $F \dashv G$ and $\delta$ that of the comonad; this
+follows from the naturality of $k$ and of $\eta$. So $J\,\mathrm{const}\,N$
+and $J\,\mathrm{ev}\,N$ are morphisms of comonads; they are monoidal, as
+$\mathrm{const}$ and $\mathrm{ev}$ are natural transformations between
+functors that preserve finite products; and their components are the
+images under $J$ of morphisms of $\Kar(\Kc)$, so morphisms of comonoids
+between objects of $\mathbf{M}$. The last claims are the uniqueness in
+Theorem~\ref{copying:thm-terminal}, and $Q_M \iso \mathrm{Id}$ for the
+terminal monoid.
+\end{proof}
+
+So $!$ is a retract of each ${!_M}$, by the unique morphism into it. It is
+not isomorphic to all of them.
 
 \begin{remark}[A second linear exponential comonad]\label{copying:rem-second-exponential}
 Let $M := N(I, \zs) = (\{\sy b\}, \symm(I))$. As $J \dashv N$ is a
 symmetric monoidal adjunction (Proposition~\ref{copying:lnl}(2)), $N$ is
 lax symmetric monoidal, and $M$ is a commutative monoid for the product
 of $\Kar(\Kc)$, whose unit $e_M \colon (I, \zs) \to M$ has $J(e_M) = m_I
-= \zs$. Exponentiation by $M$, $Q := (-)^M$, is a comonad on the cartesian
-closed category $\Kar(\Kc)$ (Proposition~\ref{copying:lnl}(1)), with the
-counit given by evaluation at $e_M$ and the comultiplication by the
-multiplication of $M$, and it preserves finite products. So
+= \zs$. By Proposition~\ref{copying:prop-retract},
 \begin{leftdisplay}
-&{!_M} := J Q N, \qquad {!_M \Psi} = J\bigl((N\Psi)^M\bigr) \iso
+&{!_M} = J Q_M N, \qquad {!_M \Psi} = J\bigl((N\Psi)^M\bigr) \iso
   {!\bigl(({!I})^* \otimes \Psi\bigr)},
 \end{leftdisplay}
-is a linear exponential comonad on $\Kar(\Prog)$, and its comonoids
-$({!_M \Psi}, \weak^M_\Psi, \dup^M_\Psi) = \bar J(QN\Psi)$ lie in
-$\mathbf{M}$. No isomorphism of comonoids $\theta \colon ({!I}, \weak_I,
-\dup_I) \to ({!_M I}, \weak^M_I, \dup^M_I)$ has $\der^M_I \circ \theta =
-\der_I$. So ${!_M}$ is not isomorphic to the comonad of
-Theorem~\ref{thm:exponential}, and the linear exponential comonads on
-$\Kar(\Prog)$ are not unique up to isomorphism.
+is in $\mathbf{LEC}_{\mathbf{M}}$, and $!$ is a retract of it. No
+isomorphism of comonoids $\zeta \colon ({!I}, \weak_I, \dup_I) \to ({!_M
+I}, \weak^M_I, \dup^M_I)$ has $\der^M_I \circ \zeta = \der_I$. So ${!_M}$
+is not isomorphic to the comonad of Theorem~\ref{thm:exponential}, and the
+linear exponential comonads on $\Kar(\Prog)$, even those in
+$\mathbf{LEC}_{\mathbf{M}}$, are not unique up to isomorphism.
 \end{remark}
 % status: by hand, proof in the paper
 
-The co-Kleisli category of $Q$ is cartesian, $J$ composed with the left
-adjoint $X \mapsto QX$ of its co-Kleisli adjunction is strong monoidal,
-and composing that adjunction with $J \dashv N$ gives a linear--non-linear
-adjunction whose comonad is $JQN$, as for Theorem~\ref{thm:exponential}(2)
-\cite[pp.~140 and~163]{Mellies2009}; the second formula is the exponent
-formula after Proposition~\ref{copying:lnl}, with $JM = {!I}$. The two
-comonads are told apart by the map $g \mapsto \der \circ g$ from the
-morphisms of comonoids out of the unit comonoid to the points of the
-underlying object. For $!$, it is a bijection, by
-Proposition~\ref{prop:relative-cofree}(3), as the unit comonoid lies in
-$\mathbf{M}$. For ${!_M}$ at $I$,
+The second formula is the exponent formula after
+Proposition~\ref{copying:lnl}, with $JM = {!I}$. The two comonads are told
+apart by the map $g \mapsto \der \circ g$ from the morphisms of comonoids
+out of the unit comonoid to the points of the underlying object. For $!$,
+it is a bijection, by Proposition~\ref{prop:relative-cofree}(3), as the
+unit comonoid lies in $\mathbf{M}$. For ${!_M}$ at $I$,
 Proposition~\ref{prop:relative-cofree}(1), currying and the adjunction $J
 \dashv N$ turn it into the map $x \mapsto x \circ m_I = x \circ \zs$ on the
 morphisms $x \colon {!I} \to I$, and the distinct morphisms $\weak_I =
 \zs$ and $\der_I = \dec(I) = [\sy b^-(\nil)]$ both give $\zs =
-\mathrm{id}_I$ (Lemma~\ref{lem:surviving}(2)); an isomorphism $\theta$ as
+\mathrm{id}_I$ (Lemma~\ref{lem:surviving}(2)); an isomorphism $\zeta$ as
 above would make this map a bijection too
-(Appendix~\ref{copying:app-second-exponential}). Every commutative monoid
-of $\Kar(\Kc)$ gives such a comonad, and the terminal object $(I, \zs)$
-gives back that of Theorem~\ref{thm:exponential}. A linear exponential
-comonad on $\Prog$ would extend to $\Kar(\Prog)$, its structure maps
-composed with the idempotents, and its value at $(I, \zs)$ would be an
-object of $\Prog$; by Proposition~\ref{prop:unit-exponential}(2), it would
-not be isomorphic to the comonad of Theorem~\ref{thm:exponential} either.
-As these comonads are not unique, uniqueness cannot decide whether
-$\Prog$ has one.
+(Appendix~\ref{copying:app-second-exponential}). So the morphism $\theta
+\colon {!_M} \Rightarrow {!}$ has a section and no inverse. A linear
+exponential comonad on $\Prog$ would extend to $\Kar(\Prog)$, its
+structure maps composed with the idempotents, and its value at $(I, \zs)$
+would be an object of $\Prog$; by
+Proposition~\ref{prop:unit-exponential}(2), it would not be isomorphic to
+the comonad of Theorem~\ref{thm:exponential} either. If its comonoids lay
+in $\mathbf{M}$, it would be of the form $JQN$, as a comonad, with a unique
+morphism to $!$ (Theorems~\ref{copying:thm-jqn}
+and~\ref{copying:thm-terminal}). As these comonads are not unique,
+uniqueness cannot decide whether $\Prog$ has one.
 
 The comonoids of $\mathbf{M}$ have the counit $\zs$, and by
 Proposition~\ref{prop:not-cofree} no comonoid with this counit is cofree.
@@ -1124,6 +1246,72 @@ By Proposition~\ref{copying:forced}(1), every lift has
 So the choice $T_A := \eqto{\emptyconf}$, which contains every test that
 weakening and dereliction force, belongs to no lift.
 \end{example}
+
+How far apart can two lifts be? Their points agree, by point rigidity, and
+their tests lie between those that weakening, duplication and dereliction
+force and those that pass the points.
+
+\begin{theorem}[Least and greatest lifts]\label{copying:thm-lift-bounds}
+Fix a focus, and consider the lifts to \compat\ types.
+\begin{enumerate}
+\item Every lift is monotone in the tests: for \compat\ types $A = (\Psi,
+  U, X)$ and $A' = (\Psi, U, X')$ with $X \le X'$, $T_A \le T_{A'}$.
+\item For every nonempty family of lifts, giving each ${!A}$ the tests
+  that satisfy $T_A$ for every lift of the family gives a lift, their
+  \emph{meet}. So the meet of all lifts is the least lift.
+\item The lift of Theorem~\ref{thm:exponential-types} is the greatest:
+  every lift has $T_A \le \pol(\pk_R(U))$, for $A$ on $(R, \varphi)$.
+\item At the empty focus it is the only lift.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The identity of $\Psi$ is a map $A' \to A$
+(Definition~\ref{def:types}(3)), so ${!\mathrm{id}_\Psi} =
+\mathrm{id}_{!\Psi}$ is a map ${!A'} \to {!A}$, and its test condition is
+$T_A \le T_{A'}$.
+
+(2) By point rigidity, all lifts give ${!A}$ the points $\pk_R(U)$; let
+$T_A$ be the meet of the $T^i_A$ of the family. As $\pk_R(U) \le
+\pol(T^i_A) \le \pol(T_A)$, each ${!A}$ is a \compat\ type. The point
+conditions of the maps in Definition~\ref{copying:def-lift} do not depend
+on the lift, as the structure maps and the ${!g}$ send packings of points
+to packings of points, or to their sums. Each test condition says that a
+test of the target, composed with the map, is a test of the source. When
+the source is ${!A}$, a test of the target for the meet is one for each
+lift of the family: this is clear for $\der$ and $\weak$, whose targets do
+not depend on the lift, and for ${!g}$; the tests of ${!A} \ctp {!A}$ are
+the series that meet each point of ${!A}$, on either copy, in a test of
+${!A}$ on the other, so the meet has fewer of them; and for $\dig$, a test
+of ${!!A}$ for the meet satisfies $T^i_{!A}$, for the type ${!A}$ of the
+meet, and $T^i_{!A} \le T^i_{!^i A}$ by~(1), where ${!^i A}$ is the type
+${!A}$ of the $i$-th lift, as both have the points $\pk_R(U)$ and the
+first has fewer tests. So the composite with the map is a test of ${!A}$
+for each lift, hence for the meet. For $m_I$ and $m$, whose sources are
+$\cunitp$ and ${!A} \ctp {!B}$, a test of the target for the meet is one
+for each lift, so its composite with the map is a test of $\cunitp$, or a
+test of ${!A} \ctp {!B}$ for each lift; and a test of ${!A} \ctp {!B}$
+for each lift is one for the meet, as the points do not depend on the
+lift. The lift of
+Theorem~\ref{thm:exponential-types} makes the family of all lifts
+nonempty.
+
+(3) $T_A \le \pol(P_A)$ by Definition~\ref{copying:def-lift}, and $P_A =
+\pk_R(U)$ by Theorem~\ref{thm:point-rigidity}; the lift of
+Theorem~\ref{thm:exponential-types} has $T_A = \pol(\pk_R(U))$.
+
+(4) The empty focus accepts no scalar, so the polar of a nonempty predicate
+is $\false$. If $A$ has a point, $T_A \le \pol(\pk_R(U)) = \false$; if it
+has none, every test of ${!\Psi}$ satisfies $T_A$
+(Proposition~\ref{copying:forced}(1)), and $\pol(\pk_R(U))$ is true. In
+both cases $T_A = \pol(\pk_R(U))$.
+\end{proof}
+
+At the empty focus, then, extraction is a map for every lift, the least
+one included. Elsewhere we do not know whether the least lift is that of
+Theorem~\ref{thm:exponential-types}; Section~\ref{copying:positive} reduces
+the question to one sequent.
 
 % ---------------------------------------------------------------------------
 \subsection{Proofs of MELL}\label{copying:mell}
@@ -1678,7 +1866,356 @@ and $[\sy b^-(c_1)] \circ p_{!A} = \zs$.
 
 Identifying more maps cannot remove a spurious point that is itself a
 point, nor a uniform point that differs from the series of proofs on some
-point.
+point. Which uniform points does the quotient keep? On the sequents built
+from atoms by the tensor and the exponential, they can be counted.
+
+% ---------------------------------------------------------------------------
+\subsection{Positive sequents}\label{copying:positive}
+% ---------------------------------------------------------------------------
+
+A \emph{positive formula} is built from atoms by $\tp$ and $!$, and a
+\emph{positive sequent} $\Gamma \vdash C$ has a list $\Gamma$ of positive
+formulas, read as their tensor, and a positive formula $C$; it stands for
+the sequent $\vdash \Gamma^*, C$ of intuitionistic MELL. A \emph{uniform
+map} of $\Gamma \vdash C$ is a uniform point of $\vdash \Gamma^*, C$, that
+is, a series that is a map $\Gamma \to C$ in every interpretation
+(Proposition~\ref{prop:compatible-maps}(1)). The point quotient
+\emph{characterises} $\Gamma \vdash C$ when every uniform map is
+point-equal, in every interpretation, to the series of a proof. On points,
+a uniform map acts by a choice: each atom of $C$ takes its point from an
+atom of $\Gamma$, and the proofs are the choices that derelictions can
+reach. In this subsection we fix a focus and a lift to \compat\ types.
+
+\begin{definition}[Positive sequents and selections]\label{copying:def-positive}
+Let $\Gamma \vdash C$ be a positive sequent.
+\begin{enumerate}
+\item An occurrence of $!$ is a \emph{box}. For a leaf or a box $x$,
+  $\mathrm{box}(x)$ is the innermost box that strictly contains $x$, or
+  $\mathrm{top}$ if there is none. The \emph{block} of a box $K$, or of
+  $\mathrm{top}$, is the set of the leaves $o$ with $\mathrm{box}(o) = K$.
+  A box $K$ of $\Gamma$ is \emph{mixed} when its block is nonempty and
+  $\mathrm{box}(K') = K$ for some box $K'$. The boxes of $C$, and
+  $\mathrm{top}$, are its \emph{levels}, with $\ell \le \ell'$ when $\ell'$
+  lies in $\ell$ or equals it, and $\mathrm{top}$ the least; the level of a
+  leaf $j$ of $C$ is $\mathrm{level}(j) := \mathrm{box}(j)$.
+\item A \emph{family} $u = (u_o)$ gives each leaf $o$ of $\Gamma$ a series
+  $u_o$ on $\{\sy a\}$. Its \emph{point} $\Gamma[u]$ is the sum of the
+  $D[u]$ over the formulas $D$ of $\Gamma$, where $\alpha[u]$ is $u_o$
+  relabelled to the symbol of the leaf $o$ of this occurrence of $\alpha$,
+  $(D \tp D')[u] := D[u] + D'[u]$, and $({!D})[u] := \pk(D[u])$. Likewise
+  $C[v]$ for a family $v$ on the leaves of $C$.
+\item A \emph{selection} $\chi$ sends each leaf $j$ of $C$ to a leaf
+  $\chi(j)$ of $\Gamma$ of the same atom, and $u \circ \chi :=
+  (u_{\chi(j)})_j$. For a level $\ell$ and a leaf $o$ of $\Gamma$,
+  $\#_\ell(o)$ is the number of the leaves $j$ of level $\ell$ with
+  $\chi(j) = o$.
+\item $\chi$ is \emph{balanced} when (B1) $\#_{\mathrm{top}}(o) = 1$, and
+  $\#_\ell(o) = 0$ for $\ell \ne \mathrm{top}$, for every leaf $o$ of the
+  block of $\mathrm{top}$ in $\Gamma$; and (B2) for every box $K$ of
+  $\Gamma$ and every level $\ell$, $\#_\ell(o)$ is the same for all the
+  leaves $o$ of the block of $K$.
+\item $\chi$ has \emph{access} when, for every leaf $j$ of $C$ and every
+  box $K$ of $\Gamma$ with a nonempty block that strictly contains
+  $\mathrm{box}(\chi(j))$, some leaf $j'$ with $\mathrm{level}(j') \le
+  \mathrm{level}(j)$ has $\chi(j')$ in the block of $K$. It has
+  \emph{chain access} when, for every leaf $j$ such that $\chi(j)$ lies in
+  boxes $K_1 \supsetneq \dots \supsetneq K_r$, $r \ge 1$, and in no other,
+  there are levels $\ell_1 \le \dots \le \ell_r = \mathrm{level}(j)$ such
+  that, for each $i$ for which the block of $K_i$ is nonempty, $\chi$ sends
+  some leaf of level $\ell_i$ into this block.
+\end{enumerate}
+\end{definition}
+
+So $\Gamma[u]$ relabels the series of the family to the symbols of their
+leaves, and packs them at each box, from the inside out; it is linear in
+$u$, also for infinite sums and weights in $[0, \infty]$, as packing is.
+
+\begin{lemma}[Points of positive formulas]\label{copying:lem-positive-points}
+Let $D$ be a positive formula.
+\begin{enumerate}
+\item In every interpretation, the points of $D$ are the $D[u]$ for the
+  families $u$ such that each $u_o$ is a point of the type of the atom of
+  $o$.
+\item For a leaf $x$ of $D$ and a ground term $m$, let $D[x{:}m]$ be $D[u]$
+  for the family with $u_x = [\sy a^+(m)]$ and $u_o = \zs$ for $o \ne x$.
+  Then $D[x{:}m]$ is one ground clause of weight $1$ with one literal, and
+  $D[x{:}m] = D[x'{:}m']$ only if $x = x'$ and $m = m'$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By induction on $D$: the points of $D \ctp D'$ are the sums of points
+of $D$ and of $D'$ (Definition~\ref{def:tensors}), and those of ${!D}$ are
+the packings of the points of $D$, for every lift
+(Theorem~\ref{thm:point-rigidity}). (2) For a clause with one literal,
+$\pk_R([\sy a_i^+(t)]) = [\sy b^+(c_{e_i}(t))]$, where $e_i$ is the size
+list with the entry $1$ at $i$ and $0$ elsewhere, as $|G_{e_i}| = 1$. By
+induction on the boxes that contain $x$, $D[x{:}m]$ is one ground clause
+$[\sy s^+(t)]$, where $\sy s$ is the symbol of the outermost box that
+contains $x$, or of $x$ if there is none, and $t$ nests the codes
+$c_{e_i}$ along these boxes. As the encoding of lists by pairs and $\nil$
+is injective on ground terms, $c_n(t) = c_{n'}(t')$ only if $n = n'$ and
+$t = t'$; so $t$ determines the positions along the path to $x$, hence
+$x$, and $m$.
+\end{proof}
+
+\begin{lemma}[Uniform maps select]\label{copying:lem-selection}
+Let $\Gamma \vdash C$ be a positive sequent, and $f \colon \Gamma \to C$ a
+morphism of $\Kar(\Prog)$ between their objects that sends points to
+points in every interpretation by \compat\ types without tests. Then
+exactly one selection $\chi$ has
+\[
+  f \circ \Gamma[u] = C[u \circ \chi] \qquad \text{for every family } u.
+\]
+In particular every uniform map of $\Gamma \vdash C$ has one, its
+\emph{selection}.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The interpretation without tests whose points are the $u_o$ shows, by
+Lemma~\ref{copying:lem-positive-points}(1), that $f \circ \Gamma[u] = C[u
+\circ \chi_u]$ for some selection $\chi_u$; the difficulty is that
+$\chi_u$ might depend on $u$, as distinct leaves may carry equal series.
+Markers remove it. Add $\lambda_o [\sy a^+(m_o)]$ to each $u_o$, with
+pairwise distinct ground terms $m_o$ that occur in no $C[u \circ \chi']$,
+and expand $f \circ \Gamma[\dots]$ in powers of the weights $\lambda_o$ by
+a programme with one index for each marker
+(Lemma~\ref{lem:at-one}(X1)). The coefficient of each marker clause
+$C[j{:}m_o]$ can then only be $\lambda_o$ or $0$, which makes the
+selection the same for all $\lambda$, and the same as for the empty
+family; letting the $\lambda_o$ tend to $0$ gives $f \circ \Gamma[u] = C[u
+\circ \chi]$ (Appendix~\ref{copying:app-selection}). No analytic step is
+needed beyond this limit.
+
+\begin{proposition}[Balanced selections]\label{copying:prop-balanced}
+Let $f$ and $\chi$ be as in Lemma~\ref{copying:lem-selection}. Every
+clause of $f$ has a literal on the object of $\Gamma$, and $\chi$ is
+balanced.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The family of empty series has the point $\zs$, so $f \circ \zs = C[\zs]
+= \zs$, and by Lemma~\ref{lem:surviving}(2) $f$ has no clause without
+literals on the object of $\Gamma$. For a level $\ell$ of $C$, let $Y_\ell
+:= C[v]$ for the family $v$ with $v_j = \emptyconf$ at one leaf $j$ of
+level $\ell$ and $\zs$ elsewhere. It does not depend on $j$, as packing
+$\emptyconf$ gives the code of the size list $(0, \dots, 0)$; and
+$Y_{\mathrm{top}} = \emptyconf$, while for $\ell \ne \mathrm{top}$,
+$Y_\ell$ is one ground clause with one literal, and distinct levels give
+distinct clauses, as in Lemma~\ref{copying:lem-positive-points}(2). Define
+$Y^\Gamma_K$ likewise for the boxes $K$ of $\Gamma$.
+
+For (B1), let $u_o := \emptyconf$ at a leaf $o$ of the block of
+$\mathrm{top}$, and $u_{o'} := \zs$ for $o' \ne o$. Then $\Gamma[u] =
+\emptyconf$, and $f \circ \emptyconf = \emptyconf$: one instance of
+$\emptyconf$, without links, is an accepted interaction, while no
+interaction with a clause of $f$ is complete, as the literals of $f$ on
+the object of $\Gamma$ carry the signs opposite to its own, and
+$\emptyconf$ has no literal. On the other side, $C[u \circ \chi] =
+\sum_\ell \#_\ell(o) \, Y_\ell$, and comparing the coefficients of
+$\emptyconf$ and of the $Y_\ell$ gives (B1). For (B2), let $u_o := \nu_o
+\emptyconf$ for the leaves $o$ of the block of $K$, with $\nu_o \in [0,
+\infty)$, and $\zs$ elsewhere. Then $\Gamma[u] = (\sum_o \nu_o)
+Y^\Gamma_K$, so $f \circ \Gamma[u]$ depends only on $\sum_o \nu_o$, while
+$C[u \circ \chi] = \sum_\ell (\sum_o \#_\ell(o) \, \nu_o) Y_\ell$. Taking
+$\nu$ with the single entry $1$ at $o$, and then at $o'$, gives
+$\#_\ell(o) = \#_\ell(o')$.
+\end{proof}
+
+Proofs act on points in the same way. In a cut-free proof $\pi$ of
+$\Gamma \vdash C$, each leaf $j$ of $C$ meets exactly one axiom, whose
+other atom is a copy of a leaf $\chi_\pi(j)$ of $\Gamma$; $\chi_\pi$ is
+the \emph{axiom selection} of $\pi$. We write $\mathrm{ser}(\pi)$ for the
+series of $\pi$.
+
+\begin{lemma}[Proofs act by their axioms]\label{copying:lem-proof-selection}
+For every cut-free proof $\pi$ of a positive sequent $\Gamma \vdash C$ in
+MELL, with or without the nullary mix rule, and every family $u$, $\mathrm{ser}(\pi) \circ \Gamma[u] = C[u \circ
+\chi_\pi]$. So the series of every proof of $\Gamma \vdash C$ in MELL acts
+on points by the axiom selection of a cut-free proof.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Every sequent of $\pi$ has the form $\vdash \Delta^*, D$, with $\Delta$ a
+list of positive formulas and $D$ positive: going up, the par rule splits
+the dual of a tensor of $\Delta$, the tensor rule splits $D$, a promotion
+of $D = {!D'}$ needs $\Delta$ made of boxes, a dereliction, a weakening or
+a contraction acts on the dual of a box of $\Delta$, and the nullary mix
+rule cannot occur, as no rule above it could restore a positive formula.
+We show $\mathrm{ser}(\pi) \circ \Delta[u] = D[u \circ \chi_\pi]$ by
+induction on $\pi$, with the generator identities after
+Theorem~\ref{thm:exponential-types}. An axiom is a wire, which relabels;
+the par rule keeps the series; the tensor rule adds the series of its two
+premises, which act on the two parts of the point independently
+(Lemma~\ref{lem:at-one}(X3)). A dereliction composes with $\der$, and
+$\der \circ \pk(D'[u]) = D'[u]$, as $D'[u]$ is a point of the object of
+$D'$, by induction on $D'$. A weakening composes with $\weak$, and $\weak
+\circ \pk(D'[u]) = \zs$ drops the leaves of the box. A contraction
+composes with $\dup$, and $\dup \circ \pk(D'[u]) = \pk(D'[u])' +
+\pk(D'[u])''$ gives the two copies the same family. A promotion packs,
+and $\pk(g) \circ \Delta[u] = \pk(g \circ \Delta[u])$ by
+Lemma~\ref{lem:packing}(4), as each clause of $\Delta[u]$ has one literal.
+A proof with cuts has the series of its cut-free form, as cut elimination
+\cite{Girard1987} does not change the series \cite[pp.~21 and~36, and
+\S7.4]{Mellies2009}.
+\end{proof}
+
+Which selections are axiom selections? A dereliction of a box releases
+its block at the level where it happens, and the atoms it releases cannot
+cross a promotion; so a leaf inside a box can be reached only through
+derelictions of the boxes around it, at levels that do not decrease
+inwards.
+
+\begin{proposition}[Access]\label{copying:prop-access}
+Let $\Gamma \vdash C$ be a positive sequent.
+\begin{enumerate}
+\item A selection has access if and only if it has chain access.
+\item The axiom selection of every cut-free proof of $\Gamma \vdash C$, in
+  MELL or in MELL with the binary and the nullary mix rules, is balanced
+  and has access.
+\item Every balanced selection with access is the axiom selection of a
+  cut-free proof of $\Gamma \vdash C$ in MELL, without mix.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+For~(2), an atom of $\Gamma^*$ outside a ${?}$ is never weakened,
+contracted, moved through a promotion or discarded by a mix rule, as an
+all-negative sequent has a cut-free proof, even with the mix rules, only
+if all its formulas are built by the par from formulas ${?G}$. So every
+leaf released by a dereliction of a copy of a box $K$ at a level $\ell$ is
+consumed at $\ell$: the number $\#_\ell(o)$ counts these derelictions,
+for each leaf $o$ of the block of $K$, which gives (B2), and tracing the
+copy of $\chi_\pi(j)$ down to the conclusion gives the chain. For~(3), the
+proof derelicts $\#_\ell(o)$ copies of each box $K$ with a nonempty block
+at each level $\ell$, $o$ in the block of $K$, and the boxes of the
+chains with empty blocks at the levels of the chains, parents first;
+then it splits the formula of each level by the tensor rule, sending each
+released atom to the leaf that selects it
+(Appendix~\ref{copying:app-access}).
+
+\begin{theorem}[Sequents without mixed boxes]\label{copying:thm-unmixed}
+If no box of $\Gamma$ is mixed, every uniform map of $\Gamma \vdash C$ is
+point-equal, in every interpretation, to the series of a cut-free proof
+of $\Gamma \vdash C$ in MELL. So the point quotient characterises
+$\Gamma \vdash C$, at every focus and for every lift.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $f$ be a uniform map. Its selection $\chi$ is balanced
+(Lemma~\ref{copying:lem-selection} and
+Proposition~\ref{copying:prop-balanced}), and it has access: a box that
+strictly contains the box of a leaf contains another box directly, so its
+block is empty. By Proposition~\ref{copying:prop-access}(3), $\chi =
+\chi_\pi$ for a cut-free proof $\pi$, and by
+Lemma~\ref{copying:lem-proof-selection}, $\mathrm{ser}(\pi) \circ
+\Gamma[u] = C[u \circ \chi] = f \circ \Gamma[u]$ for every family $u$. By
+Lemma~\ref{copying:lem-positive-points}(1), these are all the points of
+$\Gamma$, in every interpretation.
+\end{proof}
+
+Mixed boxes are where extraction enters. The extraction $\mathrm{ex}$
+defined before Proposition~\ref{copying:prop-closed-lift} is a series that
+depends only on the objects. We say that a lift \emph{has extraction maps}
+when, for all \compat\ types $X$ and $Y$ on the objects of positive
+formulas, $\mathrm{ex}$ is a map ${!(X \ctp {!Y})} \to {!Y}$. The lift of
+Theorem~\ref{thm:exponential-types} has them
+(Proposition~\ref{copying:prop-closed-lift}(1)), and at the empty focus
+every lift is this one (Theorem~\ref{copying:thm-lift-bounds}(4)).
+
+\begin{theorem}[The uniform classes of a positive sequent]\label{copying:thm-positive-classes}
+Suppose that the lift has extraction maps, and let $\Gamma \vdash C$ be a
+positive sequent. Call two of its uniform maps equivalent when they are
+point-equal in every interpretation.
+\begin{enumerate}
+\item Sending a uniform map to its selection gives a bijection from the
+  classes of uniform maps onto the balanced selections.
+\item The class of a balanced selection contains the series of a proof of
+  MELL if and only if the selection has access.
+\item So the point quotient characterises $\Gamma \vdash C$ if and only if
+  every balanced selection has access.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By Lemma~\ref{copying:lem-selection} and
+Proposition~\ref{copying:prop-balanced}, every uniform map has a balanced
+selection, and two uniform maps with one selection are point-equal in
+every interpretation, by Lemma~\ref{copying:lem-positive-points}(1). Two
+with distinct selections $\chi$ and $\chi'$ differ at the point $\Gamma[u]$,
+$u_o := [\sy a^+(m_o)]$, of the interpretation without tests whose points
+are these series, for pairwise distinct ground terms $m_o$: $C[u \circ
+\chi] = \sum_j C[j{:}m_{\chi(j)}]$ determines $\chi$, by
+Lemma~\ref{copying:lem-positive-points}(2). For the converse, write a
+mixed box $K$ of $\Gamma$ as ${!(G \tp {!D_1} \tp \dots \tp {!D_k})}$, up
+to the symmetry and the associativity of the tensor, which are wires, with
+$G$ the tensor of the leaves of its block, and let
+\begin{leftdisplay}
+&h_K := (\mathrm{pr} \otimes \mathrm{ex}_1 \otimes \dots \otimes
+  \mathrm{ex}_k) \circ \dup^{(k + 1)} \colon K \to {!G} \tp {!D_1} \tp
+  \dots \tp {!D_k},
+\end{leftdisplay}
+where $\dup^{(k + 1)}$ is the $k$-fold duplication, $\mathrm{pr} :=
+{!(\mathrm{id}_G \otimes \weak \otimes \dots \otimes \weak)}$, up to the
+unitors, and $\mathrm{ex}_i$ is the extraction with $Y := D_i$ and $X$ the
+tensor of $G$ and the ${!D_{i'}}$, $i' \ne i$. It is a composite of maps,
+and by the generator identities after
+Theorem~\ref{thm:exponential-types} it sends $\pk(v + \sum_i \pk(v_i))$ to
+$\pk(v) + \sum_i \pk(v_i)$. Replacing $K$ by ${!G} \tp {!D_1} \tp \dots
+\tp {!D_k}$, inside the boxes that contain $K$ by the functoriality of
+the lift, gives a positive formula with the same leaves, the same top
+block and the same blocks, and one mixed box less. Repeating, we get a
+uniform map $h \colon \Gamma \to \Gamma''$ with no mixed box in
+$\Gamma''$ and $h \circ \Gamma[u] = \Gamma''[u]$ for every family $u$. A
+balanced selection $\chi$ of $\Gamma \vdash C$ is a balanced selection of
+$\Gamma'' \vdash C$, and it has access there, as in the proof of
+Theorem~\ref{copying:thm-unmixed}; so $\chi = \chi_\pi$ for a cut-free
+proof $\pi$ of $\Gamma'' \vdash C$, and $\mathrm{ser}(\pi) \circ h$ is a
+uniform map of $\Gamma \vdash C$ with $\mathrm{ser}(\pi) \circ h \circ
+\Gamma[u] = C[u \circ \chi]$, by Theorem~\ref{thm:mell-sound}(1) and
+Lemma~\ref{copying:lem-proof-selection}.
+
+(2) The series of a proof of MELL acts by the axiom selection of a
+cut-free proof (Lemma~\ref{copying:lem-proof-selection}), which has
+access (Proposition~\ref{copying:prop-access}(2)). Conversely, a balanced
+selection with access is the axiom selection of a cut-free proof
+(Proposition~\ref{copying:prop-access}(3)), whose series lies in its
+class, by Lemma~\ref{copying:lem-proof-selection}. (3) follows from~(1)
+and~(2).
+\end{proof}
+
+\begin{example}[Three positive sequents]\label{copying:ex-positive}
+Take a lift with extraction maps.
+\begin{enumerate}
+\item ${!(\alpha \tp {!\alpha})} \vdash \alpha$ has two uniform classes.
+  Selecting the outer $\alpha$ is the axiom selection of the proof by a
+  dereliction and a weakening. Selecting the inner one is the selection
+  of $\der_{\{\sy a\}} \circ \mathrm{ex}$, and it lacks access, as the
+  outer box has a nonempty block that no leaf of the conclusion selects;
+  so its class contains no proof.
+\item ${!(\alpha \tp {!\beta})} \vdash \beta$ and ${!(\alpha \tp
+  {!\beta})} \vdash {!\beta}$ have one uniform class each, those of $\der
+  \circ \mathrm{ex}$ and of $\mathrm{ex}$. Their only selection lacks
+  access, so they have no cut-free proof in MELL, nor with the binary and
+  the nullary mix rules (Proposition~\ref{copying:prop-access}(2)), and by
+  cut elimination no proof in MELL.
+\item ${!(\alpha \tp {!(\beta \tp {!\gamma})})} \vdash \gamma$ has one
+  uniform class, whose selection lacks access at the two outer boxes. The
+  proof of Theorem~\ref{copying:thm-positive-classes} splits the middle
+  box into ${!\beta} \tp {!\gamma}$ and then the outer one, which gives
+  ${!\alpha} \tp {!\beta} \tp {!\gamma} \vdash \gamma$, a sequent with a
+  proof.
+\end{enumerate}
+\end{example}
+
+So the series of proofs fill exactly the classes with access, and
+extraction fills the others. Extraction also decides whether the quotient
+splits the exponential of a tensor.
 
 \begin{proposition}[The point quotient is not complete]\label{copying:prop-not-complete}
 Fix a focus and a lift to \compat\ types.
@@ -1693,27 +2230,29 @@ Fix a focus and a lift to \compat\ types.
   $h_2$ as in Theorem~\ref{thm:no-lift}(4), and its proofs in MELL, with
   or without the nullary mix rule, have the series $\pk(\der^{(2)} + k
   [\sy b^-(c_1)])$, $k \in \mathbb{N}$.
-\item For the lift of Theorem~\ref{thm:exponential-types}, the sequent
-  ${!(\alpha \tp {!\alpha})} \vdash \alpha$ of intuitionistic MELL, whose
-  formulas are positive, has the uniform point $\der_{\{\sy a\}} \circ
-  \mathrm{ex}$, which is point-equal to the series of no proof in MELL,
-  with or without the nullary mix rule, when $\alpha$ is interpreted by
-  the \compat\ type without tests on $\{\sy a\}$, with the sign $+$, whose
-  points are $\zs$ and $[\sy a^+(\nil)]$. The same holds in the separated
-  presheaves over $\CatC_{\mathrm{pt}}$, which interpret positive formulas
-  by representable presheaves.
-\item For the lift of Theorem~\ref{thm:exponential-types}, and $X$ and
-  $Y$ as in Proposition~\ref{copying:prop-closed-lift}(1), the maps
+\item For \compat\ types $X$ and $Y$, the map
   \begin{leftdisplay}
-  &\mathrm{forth} := \bigl({!(\mathrm{id}_X \otimes \weak_Y)} \otimes
-    \mathrm{ex}\bigr) \circ \dup \colon {!(X \ctp {!Y})} \to {!X} \ctp
-    {!Y},\\
-  &\mathrm{back} := m \circ (\mathrm{id}_{!X} \otimes \dig_Y) \colon
-    {!X} \ctp {!Y} \to {!(X \ctp {!Y})}
+  &\mathrm{back} := m \circ (\mathrm{id}_{!X} \otimes \dig_Y) \colon {!X}
+    \ctp {!Y} \to {!(X \ctp {!Y})}
   \end{leftdisplay}
-  are inverse isomorphisms in $\CatC_{\mathrm{pt}}$, while ${!(\alpha
-  \tp {!\beta})} \vdash {!\alpha} \tp {!\beta}$ has no proof in MELL, with
-  or without the nullary mix rule.
+  is an isomorphism in $\CatC_{\mathrm{pt}}$ if and only if some map $f
+  \colon {!(X \ctp {!Y})} \to {!Y}$ acts on points as the extraction, $f
+  \circ \pk(u + \pk(v)) = \pk(v)$ for all points $u$ of $X$ and $v$ of
+  $Y$; the inverse is then $\mathrm{forth} := \bigl({!(\mathrm{id}_X
+  \otimes \weak_Y)} \otimes f\bigr) \circ \dup$. For the lift of
+  Theorem~\ref{thm:exponential-types}, and $X$ and $Y$ as in
+  Proposition~\ref{copying:prop-closed-lift}(1), $\mathrm{ex}$ is such a
+  map $f$, while ${!(\alpha \tp {!\beta})} \vdash {!\alpha} \tp {!\beta}$ has
+  no proof in MELL, with or without the nullary mix rule.
+\item If the lift has extraction maps, the uniform map $\der_{\{\sy a\}}
+  \circ \mathrm{ex}$ of the positive sequent ${!(\alpha \tp {!\alpha})}
+  \vdash \alpha$ is point-equal to the series of no proof in MELL, with or
+  without the nullary mix rule, when $\alpha$ is interpreted by the
+  \compat\ type without tests on $\{\sy a\}$, with the sign $+$, whose
+  points are $\zs$ and $[\sy a^+(\nil)]$.
+\item The separated presheaves over $\CatC_{\mathrm{pt}}$, which interpret
+  positive formulas by representable presheaves, characterise a positive
+  sequent if and only if $\CatC_{\mathrm{pt}}$ does.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
@@ -1722,29 +2261,144 @@ The sequents of~(1) are those of Theorem~\ref{thm:no-lift}(3) and~(4)
 after currying and promotion: by point rigidity at the type of the
 promoted formula, the packings of uniform points are uniform points, and
 packing is injective (Lemma~\ref{lem:packing}). Their points are maps
-from $\cunitp$, which the quotient does not identify. In~(2), every proof
+from $\cunitp$, which the quotient does not identify. In~(2), both
+composites fix every point: $\mathrm{forth}$ sends $\pk(u + \pk(v))$ to
+$\pk(u) + \pk(v)$, and $\mathrm{back}$ sends it back; conversely, if
+$\mathrm{back}$ has an inverse $g$ in $\CatC_{\mathrm{pt}}$, then $(\weak_X
+\otimes \mathrm{id}_{!Y}) \circ g$ acts as the extraction. A proof of the
+last sequent would give one of ${!(\alpha \tp {!\beta})} \vdash {!\beta}$,
+by a weakening of ${!\alpha}$, against
+Proposition~\ref{copying:prop-closed-lift}(2). In~(3), every proof
 derelicts the formula on the left once and weakens its inner ${!\alpha}$,
 so on the points $\pk(u + \pk(v))$ it acts as $u$, while $\der \circ
 \mathrm{ex}$ acts as $v$; the point with $u = \zs$ and $v = [\sy
-a^+(\nil)]$ tells them apart. In the separated presheaves, the Yoneda
-embedding is full and faithful, preserves the tensor, and carries the
-exponential of $\CatC_{\mathrm{pt}}$ to its extension, so the same maps
-compare there. In~(3), both composites fix every point: $\mathrm{forth}$
-sends $\pk(u + \pk(v))$ to $\pk(u) + \pk(v)$, and $\mathrm{back}$ sends it
-back; a proof of the last sequent would give one of ${!(\alpha \tp
-{!\beta})} \vdash {!\beta}$, by a weakening of ${!\alpha}$, against
-Proposition~\ref{copying:prop-closed-lift}(2)
-(Appendix~\ref{copying:app-not-complete}). We do not claim that these
-isomorphisms are natural.
+a^+(\nil)]$ tells them apart, in this single interpretation. In~(4), the
+Yoneda embedding is full and faithful, preserves the tensor, and carries
+the exponential of $\CatC_{\mathrm{pt}}$ to its extension, so the same
+maps compare there (Appendix~\ref{copying:app-not-complete}). We do not
+claim that the isomorphisms of~(2) are natural.
 
-So the quotient is neither faithful nor complete: it identifies the
-series of distinct proofs, keeps the spurious points that are points of
-${!}$-formulas, and for the lift of Theorem~\ref{thm:exponential-types}
-keeps extraction, on positive sequents too. Point equality is undecidable
-at fixed types: for \compat\ types on fixed interfaces, point equality of
-finite programmes with weights $1$, in one set of maps, is co-r.e.-hard
-(\compIV, Theorem ``Undecidable point equality''). What stays open is
-listed in Section~\ref{sec:open}.
+So the quotient is neither faithful nor complete: at every focus and for
+every lift, it identifies the series of distinct proofs and keeps the
+spurious points that are points of ${!}$-formulas. On positive sequents it
+characterises those without mixed boxes, for every lift
+(Theorem~\ref{copying:thm-unmixed}); for the lifts with extraction maps,
+which include that of Theorem~\ref{thm:exponential-types} and every lift
+at the empty focus, it characterises exactly those whose balanced
+selections have access (Theorem~\ref{copying:thm-positive-classes}), and
+neither it nor the separated presheaves over it are complete on positive
+sequents. Point equality is undecidable at fixed types: for \compat\ types
+on fixed interfaces, point equality of finite programmes with weights $1$,
+in one set of maps, is co-r.e.-hard (\compIV, Theorem ``Undecidable point
+equality''). What stays open is listed in Section~\ref{sec:open}.
+
+% ---------------------------------------------------------------------------
+\subsection{Other packings}\label{copying:other-packings}
+% ---------------------------------------------------------------------------
+
+Could another packing do better, for instance one whose objects have no
+inaccessible code? The exponential uses packing only through
+Lemma~\ref{lem:packing}, and only through its parts~(1) and~(4); every
+packing that keeps them gives the same exponential, up to isomorphism.
+
+\begin{theorem}[Other packings]\label{copying:thm-other-packings}
+For each interface $R$, with its symbols in a fixed order, let $\{\sy d\}$
+be an interface with the sign $+$, $\dec^\flat(R) \colon \{\sy d\} \to R$
+a morphism of $\Prog$, and $\pk^\flat_R$ a map from $\Prog(S, R)$ to
+$\Kc(S, \{\sy d\})$, for every $S$, such that
+\begin{leftdisplay}
+&\dec^\flat(R) \circ \pk^\flat_R(f) = f, \qquad \pk^\flat_R(f \circ g)
+  = \pk^\flat_R(f) \circ g
+\end{leftdisplay}
+for all $f \in \Prog(S, R)$ and $g \in \Kc(Q, S)$.
+\begin{enumerate}
+\item $N^\flat(R, \varphi) := \bigl(\{\sy d\}, \pk^\flat_R(\varphi
+  \circ \dec^\flat(R))\bigr)$ extends to a right adjoint $N^\flat$ of
+  $J$, with the counit $\der^\flat_{(R, \varphi)} := \varphi \circ
+  \dec^\flat(R)$; the adjunction sends $f \colon J(R, \varphi) \to (S,
+  \psi)$ to $\pk^\flat_S(f)$.
+\item Exactly one natural isomorphism $\iota \colon N^\flat \Rightarrow
+  N$ has $\der \circ J\iota = \der^\flat$. It is an isomorphism of linear
+  exponential comonads from ${!^\flat} := JN^\flat$, with the structure
+  that $J \dashv N^\flat$ induces as in
+  Theorem~\ref{thm:exponential}(2), to $!$, and $\iota \circ
+  \pk^\flat_R(u) = \pk_R(u)$ for every point $u$ of $(R, \varphi)$.
+\item In each kind, $\iota$ gives a bijection between the lifts of
+  ${!^\flat}$ and those of $!$: ${!^\flat A}$ is the type on
+  ${!^\flat\Psi}$ that makes $\iota$ an isomorphism ${!^\flat A} \to
+  {!A}$; for \compat\ types, its points are the $\iota^{-1} \circ p$ and
+  its tests the $x \circ \iota$, for the points $p$ and the tests $x$ of
+  ${!A}$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Write $\hat\varphi^\flat := \pk^\flat_R(\varphi \circ
+\dec^\flat(R))$; by the two equations, $\hat\varphi^\flat \circ
+\pk^\flat_R(f) = \pk^\flat_R(\varphi \circ f)$ for every $f \colon S \to
+R$, so $\hat\varphi^\flat$ is idempotent. For $X = (S, \xi)$ in
+$\Kar(\Kc)$ and a morphism $f \colon JX \to (R, \varphi)$, the series
+$\pk^\flat_R(f)$ is a morphism $X \to N^\flat(R, \varphi)$, as
+$\hat\varphi^\flat \circ \pk^\flat_R(f) = \pk^\flat_R(\varphi \circ f)
+= \pk^\flat_R(f)$ and $\pk^\flat_R(f) \circ \xi = \pk^\flat_R(f \circ
+\xi) = \pk^\flat_R(f)$; it has $\der^\flat \circ \pk^\flat_R(f) =
+\varphi \circ f = f$; and every $h \colon X \to N^\flat(R, \varphi)$ with
+$\der^\flat \circ h = f$ is $h = \hat\varphi^\flat \circ h =
+\pk^\flat_R(\varphi \circ \dec^\flat(R) \circ h) = \pk^\flat_R(f)$.
+This is the argument for Theorem~\ref{thm:exponential}(1), which uses
+Lemma~\ref{lem:packing} only through these two equations. (2) Right
+adjoints of $J$ are unique up to exactly one isomorphism compatible with
+the counits, and the structure that Theorem~\ref{thm:exponential}(2)
+derives from the adjunction is carried along: the comultiplication is made
+of the unit, the monoidal structure of the right adjoint is determined by
+doctrinal adjunction \cite{Kelly1974}, and discarding and duplication are
+the images under $J$ of the cartesian structure of $\Kar(\Kc)$, which
+$\iota$, a morphism of $\Kar(\Kc)$, preserves. The transposes of a point
+$u \colon J(I, \zs) \to (R, \varphi)$ are $\pk^\flat_R(u)$ and
+$\pk_R(u)$, and $\iota$ carries the first to the second. (3) The
+conditions of a lift say that the structure maps and the images of maps
+are maps; $\iota$ is a natural isomorphism that carries the structure
+maps of ${!^\flat}$ to those of $!$, so transporting the types along it
+carries the lifts of one to the lifts of the other.
+\end{proof}
+
+\begin{corollary}[What a change of packing keeps]\label{copying:cor-other-packings}
+For a packing as in Theorem~\ref{copying:thm-other-packings}, and lifts of
+${!^\flat}$ and of $!$ that correspond,
+Theorems~\ref{thm:point-rigidity}, \ref{thm:no-lift},
+\ref{copying:thm-unmixed} and~\ref{copying:thm-positive-classes}, and
+Propositions~\ref{copying:forced}, \ref{copying:prop-closed-lift}
+and~\ref{copying:prop-not-complete}, hold for ${!^\flat}$, with
+$\pk^\flat$ in place of $\pk$ and the series out of the objects of
+${!^\flat}$ composed with the isomorphisms that $\iota$ gives. For
+instance, the series $(\dec(R) + \lambda h^2) \circ \iota$, $\lambda \in
+[0, \infty)$, are pairwise distinct uniform points of $\vdash {?(\alpha^*
+\tm \beta^*)}, \alpha \tp \beta$ for ${!^\flat}$, while every proof has
+the series $\der^\flat$; and the test $h \circ \iota$ meets every point
+of ${!^\flat(A \ctp B)}$ in $\zs$, whatever codes $\pk^\flat$ uses.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Each of these statements is about the types that the tensor and the
+exponential build from the atoms, the structure maps, the series of
+proofs, and points and point equality. By
+Theorem~\ref{copying:thm-other-packings}, $\iota$ and the correspondence
+of lifts give, for each such type built with ${!^\flat}$, an isomorphism
+of types onto the type built with $!$; these isomorphisms commute with the
+structure maps, carry packings by $\pk^\flat$ to packings by $\pk$, and
+carry the series of each proof for ${!^\flat}$ to its series for $!$. So
+maps, points, point equality and the series of proofs correspond.
+\end{proof}
+
+So removing the inaccessible codes, or recoding the packed points in any
+way that keeps parts~(1) and~(4) of Lemma~\ref{lem:packing}, changes
+nothing up to isomorphism: the test $h \circ \iota$ still meets every
+point in $\zs$, and extraction still splits the exponential of a tensor in
+the point quotient. A repair would need a packing outside this class, such
+as one that binds the clauses of a point together, or a new tensor of
+points.
 
 % ---------------------------------------------------------------------------
 \subsection{Products and cofree comonoids after exponentiation}\label{copying:configurations}
@@ -2312,7 +2966,9 @@ types of each kind at every focus. It is cofree relative to the
 comonoids of the series with one output, but no commutative comonoid of
 $\Prog$ or of $\Kar(\Prog)$ is cofree, and no type over them has a
 cofree commutative comonoid; nor is it the only linear exponential
-comonad on $\Kar(\Prog)$. MELL is sound in all three kinds, and its small
+comonad on $\Kar(\Prog)$, but among those whose comonoids are those of
+the series with one output it is the terminal one, and each of them comes,
+as a comonad, from a comonad on the series with one output. MELL is sound in all three kinds, and its small
 sequents are characterised in \compat\ types. But at a focus that
 accepts some scalar, no lift of this exponential characterises
 MELL, in any kind, as every accepted scalar is a uniform point of $\vdash
@@ -2322,11 +2978,18 @@ even on a provable sequent, nor its intuitionistic fragment at any
 focus, nor ${!!\alpha} \vdash \alpha$, whose proofs already have
 infinitely many series: the points of ${!A}$
 are rigid, outcomes along packings are multiplicative, and tests must
-absorb what weakening and duplication pull back. For the lift whose tests
-are all those that pass the points, extraction gives an unprovable
-sequent a uniform point without any clause free of literals. Identifying
-the maps that agree on points makes the exponential idempotent; it
-identifies the series of distinct proofs, and it is not complete. Composing the
+absorb what weakening and duplication pull back. The lifts lie between a
+least one and the lift whose tests are all those that pass the points,
+which is the only one at the empty focus. For that lift, extraction gives
+an unprovable sequent a uniform point without any clause free of
+literals. Identifying the maps that agree on points makes the exponential
+idempotent; it identifies the series of distinct proofs, and it is not
+complete. On the sequents built from atoms by the tensor and the
+exponential, every uniform map acts on points by a balanced selection of
+atoms, the series of proofs are those whose selections reach their atoms
+through the boxes, and the sequents whose boxes never mix atoms with
+boxes are characterised, for every lift. Every packing that keeps the two
+equations used gives an isomorphic exponential with the same lifts. Composing the
 configurations of two series whole, connected or not, gives a compact
 closed category $\Cfg$ on the same series, into which the exponential
 of series carries $\Prog$; there the empty series is a zero morphism.

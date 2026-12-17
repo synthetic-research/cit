@@ -24,8 +24,8 @@ $f$, $g$, $h$, $i$, $k$, $m$, $n$, $p$, $q$, $r$, $s$, $t$, $w$, $y$, $z$,
 $\ell$, $A$, $B$, $C$, $D$, $E$, $F$, $G$, $H$, $J$, $K$, $L$, $M$, $N$,
 $P$, $Q$, $T$, $U$, $V$, $W$, $X$, $Y$, $Z$, $\alpha$, $\Gamma$, $\delta$,
 $\Delta$,
-$\varepsilon$, $\zeta$, $\eta$, $\Theta$, $\iota$, $\kappa$, $\Lambda$,
-$\mu$, $\nu$, $\xi$, $\pi$, $\rho$, $\Sigma$, $\varphi$, $\Phi$, $\chi$,
+$\varepsilon$, $\zeta$, $\eta$, $\theta$, $\Theta$, $\iota$, $\kappa$, $\Lambda$,
+$\mu$, $\nu$, $\xi$, $\Xi$, $\pi$, $\rho$, $\Sigma$, $\varphi$, $\Phi$, $\chi$,
 $\psi$ and $\omega$; the table lists each role in the group where it is
 introduced. The notation of the sources, which quotations and comparisons
 keep, is marked as theirs.
@@ -521,8 +521,18 @@ $\bar J$; $\rst$; $\lift(h)$ & the comonoids $((R, \varphi), \zs,
   \varphi' + \varphi'')$; $[\sy a^-(y), \sy a'^{\,+}(\nil)]$; a lift of $h$
   to a morphism of comonoids & Prop.~\ref{prop:relative-cofree},
   Rem.~\ref{rem:natural-lifts} \\
-$M$; $e_M$; $Q$; ${!_M}$ & $N(I, \zs)$; its unit; $(-)^M$; $JQN$ &
-  Rem.~\ref{copying:rem-second-exponential} \\
+$\theta$; $\mathbf{LEC}_{\mathbf{M}}$; $L$ & a morphism of linear
+  exponential comonads, and the one into $!$; the linear exponential
+  comonads on $\Kar(\Prog)$ whose comonoids lie in $\mathbf{M}$; one of
+  them, with the structure maps $\der^L$, $\dig^L$, $m^L$, $\weak^L$,
+  $\dup^L$ & Sec.~\ref{copying:cofree}, Thm.~\ref{copying:thm-terminal} \\
+$Q$; $JQN$ & a comonad on $\Kar(\Kc)$; the comonad that it induces on
+  $\Kar(\Prog)$ & Thm.~\ref{copying:thm-jqn} \\
+$(M, \mu_M, e_M)$; $Q_M$, ${!_M}$; $\mathrm{const}$, $\mathrm{ev}$ & a
+  monoid of $\Kar(\Kc)$ for its product, $N(I, \zs)$ in
+  Rem.~\ref{copying:rem-second-exponential}; $(-)^M$ and $JQ_MN$; the
+  constant maps and evaluation at $e_M$ &
+  Prop.~\ref{copying:prop-retract} \\
 $P_A$, $T_A$; ${?A}$ & the points and the tests of ${!A}$ under a
   \emph{lift}; $({!(A^*)})^*$ & Def.~\ref{copying:def-lift} \\
 $\sigma \cdot \sigma'$; $\sigma^k$ & the product of series; its powers &
@@ -552,8 +562,33 @@ $\CatC_{\mathrm{pt}}$ & the point quotient, by the \emph{point-equal}
   maps & Prop.~\ref{scope:point-quotient} \\
 $P(C)$; $P \star Q$; $[P, Q]$ & a separated presheaf at $C$; the Day
   convolution; the internal hom & Rem.~\ref{scope:separated} \\
-$\mathrm{forth}$, $\mathrm{back}$ & inverse isomorphisms in
-  $\CatC_{\mathrm{pt}}$ & Prop.~\ref{copying:prop-not-complete} \\
+$\Gamma \vdash C$; $\mathrm{box}(x)$, $\mathrm{top}$; $\ell$,
+  $\mathrm{level}(j)$ & a positive sequent; the innermost box that strictly
+  contains $x$, or none; a level, which is a box of $C$ or $\mathrm{top}$,
+  and $\mathrm{box}(j)$ for a leaf $j$ of $C$ &
+  Def.~\ref{copying:def-positive} \\
+$u = (u_o)$; $\Gamma[u]$, $C[v]$; $D[x{:}m]$ & a family of series on the
+  leaves; the points that it gives; the point with $[\sy a^+(m)]$ at the
+  leaf $x$ and $\zs$ elsewhere & Def.~\ref{copying:def-positive},
+  Lem.~\ref{copying:lem-positive-points} \\
+$\chi$; $u \circ \chi$; $\#_\ell(o)$ & a selection; $(u_{\chi(j)})_j$;
+  the number of the leaves of level $\ell$ that $\chi$ sends to $o$ &
+  Def.~\ref{copying:def-positive} \\
+$Y_\ell$, $Y^\Gamma_K$; $\nu_o$ & the points with $\emptyconf$ at one
+  leaf of level $\ell$, or of the block of $K$; weights &
+  Prop.~\ref{copying:prop-balanced} \\
+$\chi_\pi$; $\mathrm{ser}(\pi)$ & the axiom selection of a cut-free
+  proof; the series of a proof & Sec.~\ref{copying:positive} \\
+$h_K$; $\mathrm{pr}$, $\mathrm{ex}_i$ & the map that splits a mixed box
+  $K$; its factors & Thm.~\ref{copying:thm-positive-classes} \\
+$\mathrm{forth}$, $\mathrm{back}$; $f$ & maps between ${!(X \ctp
+  {!Y})}$ and ${!X} \ctp {!Y}$, inverse in $\CatC_{\mathrm{pt}}$ when
+  some map $f$ acts on points as the extraction &
+  Prop.~\ref{copying:prop-not-complete} \\
+$\{\sy d\}$; $\pk^\flat_R$, $\dec^\flat(R)$; $N^\flat$, ${!^\flat}$,
+  $\der^\flat$; $\iota$ & the interface, the packing and the decoder of
+  another packing; its right adjoint, comonad and counit; the isomorphism
+  $N^\flat \Rightarrow N$ & Thm.~\ref{copying:thm-other-packings} \\
 $\Cfg$; $\E_S[Z]$ & the category of series composed whole; the sum of the
   contractions along the complete solvable matchings on $S$ &
   Def.~\ref{copying:def-cfg}, Sec.~\ref{copying:configurations} \\
@@ -653,11 +688,19 @@ $\mathbf{L}$; $\Phi \times \Phi'$; $\omega_\Phi$, $\Delta_\Phi$; $\nu_0$,
 $Z$; $e_i$; $r_0$; $s$, $r$ & $(R, \varphi)$; the size list with $1$ at
   $i$; a part of $\dec(R)$; $\eta_Z$ and $\varphi \circ r_0 \circ
   \hat\varphi$ & App.~\ref{copying:app-lnl} \\
-$\mu_M$; $\mathrm{ev}$, $\delta$; $\mathbf{K}_Q$; $L_Q$, $R_Q$; $F$,
-  $G$; $\kappa$, $\kappa^M$ & the multiplication of $M$; the counit and
-  the comultiplication of $Q$; its co-Kleisli category and adjunction;
-  $J L_Q$ and $R_Q N$; $g \mapsto \der \circ g$ and $g \mapsto \der^M
-  \circ g$ & App.~\ref{copying:app-second-exponential} \\
+$\varepsilon$, $\delta$; $\mathbf{K}_Q$; $L_Q$, $R_Q$ & the counit and
+  the comultiplication of $Q$; its co-Kleisli category and adjunction &
+  App.~\ref{copying:app-jqn} \\
+$U^L$, $F^L$; $\omega_\rho$, $\delta_\rho$; $\mathbf{D}_L$; $\Theta$,
+  $\Xi$ & the forgetful functor and the cofree coalgebras of $L$; the
+  pair induced on a coalgebra $(\Phi, \rho)$; the coalgebras that are
+  retracts of cofree ones and induce comonoids of $\mathbf{M}$; the
+  functor to $\Kar(\Kc)$ and its right adjoint &
+  App.~\ref{copying:app-jqn} \\
+$\kappa$, $\kappa^M$; $g'$, $\hat g$; $\zeta$ & $g \mapsto \der \circ g$
+  and $g \mapsto \der^M \circ g$; a morphism $1 \to M^M$ and its
+  transpose; an isomorphism of comonoids that does not exist &
+  App.~\ref{copying:app-second-exponential} \\
 $\varphi_2$ & the idempotent of ${!!\{\sy a\}}$, also used in
   App.~\ref{copying:app-no-lift} & App.~\ref{copying:app-depth-two} \\
 $\Phi$; $E_e$; $g_\lambda$ & $\varphi + \hat\psi$; the decoder clause of
@@ -671,6 +714,13 @@ $Q$; $\mathrm{out}(E)$; $\pi_u$, $\rho_u$ & the packed symbols of the
 $D_n$, $W^n_{\sy e, \xi}$, $V^n_\xi$, $D^n_{ij}$; $w^n_{ij}$, $w_i$ &
   the clauses of $\dec$, of $\symm$, of $\dig$ and of $\dec_{ij}$; their
   weights & App.~\ref{copying:app-small} \\
+$\mathrm{I}_u$; $m$, $m'$; $u^\lambda$; $F_\lambda$, $H_k$; $\chi'_\lambda$,
+  $\chi_{u, m}$ & the interpretation whose points are the $u_o$; choices
+  of markers; $u$ with the markers added, with the weights $\lambda_o$;
+  its image under $f$ and the terms of its expansion; the selections
+  found & App.~\ref{copying:app-selection} \\
+$n(K, \ell)$ & the number of copies of the box $K$ derelicted at the
+  level $\ell$ & App.~\ref{copying:app-access} \\
 $F$; $Y$ & in $(F + \mathrm{id}_Y)_Y$, a morphism and an interface &
   App.~\ref{app:checks} \\
 \end{longtable}
