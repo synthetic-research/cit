@@ -925,7 +925,96 @@ has a positive coefficient in $F_N(X + Y)$, so $F := F_N(X + Y) +
 point $w(F, H_N(X + Y))$ meets each $T_i$ in $\emptyconf$, and the test $x
 X + y Y + (1 - x - y) Z^4$ of $W$ in $(1 + \epsilon J(x, y))
 \emptyconf$, which fails. So $\pol(\{T_1, \dots, T_p\}) \ne W$. This
-covers $p = 0$, with $J = (X + Y)^{N + 1}$. \qed
+covers $p = 0$, with $J = (X + Y)^{N + 1}$.
+
+\emph{Literals on both atoms.} The points of $V$ have no literals. The
+argument runs again with a literal on $\sy b$, in Steps~2$'$ to~6$'$. Let
+$c$ be a ground term and
+\begin{leftdisplay}
+q &:= \tfrac14\, \emptyconf + [\sy b^+(c)],
+\end{leftdisplay}
+a point of $S = \{\sy b\}$. For $0 < \mu \le \frac34$, let $y_\mu :=
+(\frac34 - \mu)\, \emptyconf + \mu\, [\sy b^-(c)]$; let $y_0 :=
+\frac34\, \emptyconf$, and let $y_\infty$ be $\frac34\, \emptyconf$ plus
+the weight $\infty$ at every ground clause whose literals are $\sy b^-$
+and one of whose arguments is not $c$.
+
+\emph{Step 2$'$: the second type.} Let $V' := \cl\eqto{q}$, and fix $0 <
+\mu_1 < \mu_2 \le \frac34$. The four tests $y_0$, $y_\infty$, $y_{\mu_1}$
+and $y_{\mu_2}$ pass $q$: the clause $[\sy b^+(c)]$ meets no clause of
+$y_\infty$, as each of these has a literal with a ground argument other
+than $c$, and against $y_\mu$ it is linked to one instance of $[\sy
+b^-(c)]$, which gives the reading $\frac34 - \mu + \frac14 + \mu = 1$. Let
+a point $u$ pass the four tests. By $y_0$, its clauses without literals
+have the total weight $\frac14$, and at $\Fe$ they are $\frac14
+\emptyconf$. A clause of $u$ with literals and a nonzero weight has all
+its arguments equal to $c$: otherwise one of its ground instances has an
+argument other than $c$, and linked literal by literal to the clause of
+$y_\infty$ with the same arguments in the same order, it gives a class of
+the weight $\infty$. At $\Fe$ a marked clause of this kind would leave a
+residual other than $\emptyconf$ against $y_\mu$; at $\Fone$ we erase.
+Let $W_m$ be the total weight of the clauses $[\sy b^+(c)^m]$ of $u$, or
+of its erasure. Against $y_\mu$, the classes with literals are one such
+clause with an instance of $[\sy b^-(c)]$ at each of its $m$ literals,
+with trivial groups, so the reading is $\frac34 - \mu + \frac14 + \sum_m
+W_m \mu^m$. It is $1$ at $\mu_1$ and at $\mu_2$, so $g(\mu) := \sum_m W_m
+\mu^{m-1}$ takes the value $1$ twice; as $g$ is strictly increasing on
+$(0, \frac34]$ when some $W_m$ with $m \ge 2$ is positive, $W_m = 0$ for
+$m \ge 2$ and $W_1 = 1$. So $u = q$ at $\Fe$, and the erasure of $u$ is
+$q$ at $\Fone$; every such point passes every test that $q$ passes, by
+Lemma~\ref{lem:erasure}(3). So $V'$ is the polar of the four tests,
+$\ival{V'}{V'}$ is finitely presented, and every point of $V'$ has a
+literal, as every point of $U$ has.
+
+\emph{Step 3$'$: the tests of the tensor.} Let $W' := U \tp V'$, so that
+$\pol(W') = \pol(\{p_j + q : j = 0, 1, 2\})$. Replace a test by the sum
+of the ground clauses of its assignments, as in Step~3, where a literal on
+$\sy b$ is now given the term $c$; at $\Fe$ a marked clause with an
+assignment meets $p_j + q$, all of whose coordinates have positive
+weights, in a class with a plain term in its residual. So a test $T$ of
+$W'$ acts on the points used below as a polynomial $\tilde Q_T$ in $X$,
+$Y$, $Z$ and a fourth variable $B$, for the literal $\sy b^-(c)$, with a
+constant term $\kappa_T$. Against $p_j + q$ each class with literals has
+one instance of a clause of $T$, every other instance being linked to
+it, with the clauses $[\sy b^+(c)]$ of the weight $1$ at its literals
+$B$, so $\tilde Q_T(g_j, 1) = t_j$. The monomial $X^i Y^k
+Z^l B^m$ takes at the three points the column $\lambda^\epsilon
+v(16^\epsilon)$, with $\epsilon = i + k + l/4$ as before, and the
+functional $\Lambda$ of Step~3 removes every monomial with $\epsilon \ne
+1$, among them $\kappa_T$ and the powers of $B$. So
+\begin{leftdisplay}
+\tilde Q_T &= \sum_{m \ge 0} (x_m X + y_m Y + z_m Z^4) B^m,
+\end{leftdisplay}
+and the totals $\tilde x := \sum_m x_m$, $\tilde y$ and $\tilde z$
+satisfy $\tilde x + \tilde y + \tilde z = 1$. Conversely, the test $x X
++ y Y + (1 - x - y) Z^4$ of Step~3, for $x, y \ge 0$ with $x + y \le 1$,
+meets $p_j + q$ in $s_j + \frac14 + t_j = 1$, so it is a test of $W'$.
+
+\emph{Step 4$'$: readings.} Against $w(F, H) + q$, the classes are the
+trees of Step~4, with a clause $[\sy b^+(c)]$ of the weight $1$ at each
+literal $B$, and trivial groups. The leaves at the literals $\sy
+a^+(c_0)$ of a clause of the point add up to $\tilde x$ each, those at
+$\sy a^+(c_1)$ to $\tilde y$, and a clause $Z^4 B^m$ with its four
+clauses of $H$ to $z_m H(\tilde x, \tilde y)^4$. So $T$ meets $w(F, H) +
+q$ in
+\begin{leftdisplay}
+\bigl(\tfrac14 + F(\tilde x, \tilde y) + \tilde z\, H(\tilde x, \tilde
+  y)^4\bigr) \emptyconf.
+\end{leftdisplay}
+
+\emph{Step 5$'$: a point of the tensor.} With $t := \tilde x + \tilde y$,
+the point $w(\frac34 F_N(X + Y), (\frac34)^{1/4} H_N(X + Y)) + q$ meets
+every test of $W'$ in $(\frac14 + \frac34 (F_N(t) + (1 - t) H_N(t)^4))
+\emptyconf = \emptyconf$, so it satisfies $W'$.
+
+\emph{Step 6$'$: no finite test basis.} Given tests $T_1, \dots, T_p$ of
+$W'$, take $J$ as in Step~6 for the pairs $(\tilde x_i, \tilde y_i)$, and
+$F := \frac34 F_N(X + Y) + \epsilon J$ with a small $\epsilon > 0$. The
+point $w(F, (\frac34)^{1/4} H_N(X + Y)) + q$ meets each $T_i$ in
+$\emptyconf$, and the test $x X + y Y + (1 - x - y) Z^4$ of $W'$ in $(1 +
+\epsilon J(x, y)) \emptyconf$, which fails where $J(x, y) > 0$. So $W'$
+has no finite test basis, while every point of $U$ and of $V'$ has a
+literal. \qed
 
 \subsubsection{Proof of Proposition~\ref{types:prop-dual-atoms}}%
 \label{types:app-dual-atoms}
@@ -1057,6 +1146,110 @@ $\psi_{l+1}$, gives $\tn_{\Fset}(Y_{\psi_l}) \le
 \tn_{\Fset}(Y_o)$, which is infinite by Step~1. The last sentence of the
 proposition follows, as $A$ is a finitely based \tgt\ type. \qed
 
+\subsubsection{Proof of Proposition~\ref{types:prop-units}}%
+\label{types:app-units}
+
+We work at $\Fset$, with the conventions of
+Appendix~\ref{types:app-dual-atoms}. Call a closed predicate $Z$ on the
+points of an interface \emph{proper} when some point satisfies $Z$ and
+some test satisfies $\pol(Z)$. Then no point that satisfies $Z$ and no
+test that satisfies $\pol(Z)$ is impossible, as each passes something,
+and their literal-free parts are multiples of $\emptyconf$. As in the
+proof of Lemma~\ref{types:lem-pairwise}, for an integral vector $\gamma
+\ne 0$ let $q_\gamma$ be the point made of $\emptyconf$ and one ground
+clause with the count vector $\gamma$, both of the weight $1$.
+
+\emph{Step 1: the cones of the tests.} Let $Z$ be proper, and $\gamma \ne
+0$ integral. Then $\gamma \notin \mathcal{C}(Z)$ exactly when $\gamma \in
+D(x)$ for some test $x$ that satisfies $\pol(Z)$. If $\gamma \in D(x)$,
+then $x$ passes every point $u$ of $Z$, so $D(x) \cap C(u) = \emptyset$
+by Lemma~\ref{types:lem-verdict}, and $\gamma \notin C(u)$. Conversely,
+if $\gamma \notin \mathcal{C}(Z)$, then $q_\gamma$ does not satisfy $Z$,
+as $\gamma \in C(q_\gamma)$; as $Z = \pol(\pol(Z))$, some $x$ that
+satisfies $\pol(Z)$ fails $q_\gamma$; and as neither is impossible,
+$D(q_\gamma)$ is empty and $q_\gamma(\emptyconf) > 0$,
+Lemma~\ref{types:lem-verdict} leaves only that $C(q_\gamma)$, the set of
+the multiples of $\gamma$, meets $D(x)$. So $\gamma \in D(x)$.
+
+\begin{lemma}[Propagation]\label{types:lem-propagation}
+At $\Fset$, let $X$ and $Y$ be proper closed predicates on the points of
+disjoint interfaces $S$ and $S'$, where $S'$ may be empty, and read vectors
+on the coordinates of $S$ as vectors on those of $S \otimes S'$ that
+vanish on the coordinates of $S'$. Then $X \tp Y$ and $X \tm Y$ are
+proper, and $\mathcal{C}(X \tp Y)$ and $\mathcal{C}(X \tm Y)$ contain the
+same vectors on the coordinates of $S$ as $\mathcal{C}(X)$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $u$ satisfy $X$ and $x$ satisfy $\pol(X)$, and let $w$ satisfy $Y$
+and $y$ satisfy $\pol(Y)$. By independent parts,
+\begin{leftdisplay}
+(x + y) \circ (u + w) &= x \circ u + y \circ w, \\ (x + y) \circ u &= x
+  \circ u + \lfree(y), \\ x \circ (u + w) &= x \circ u + \lfree(w),
+\end{leftdisplay}
+and all three are accepted. So $u + w$ satisfies $X \tp Y = \cl(X + Y)$
+and $X \tm Y = \pol(\pol(X) + \pol(Y))$, and $u$, read on $S \otimes
+S'$, satisfies $X \tm Y$; the test $x + y$ satisfies $\pol(X + Y) =
+\pol(X \tp Y)$ and $\cl(\pol(X) + \pol(Y)) = \pol(X \tm Y)$; and $x$,
+read on $S \otimes S'$, satisfies $\pol(X \tp Y)$. So both predicates
+are proper, and, as $C(u + w)$ and the cone of $u$ read on $S \otimes S'$
+contain $C(u)$, the vectors of $\mathcal{C}(X)$ lie in $\mathcal{C}(X \tp
+Y)$ and in $\mathcal{C}(X \tm Y)$. As all these sets are closed under
+positive rational multiples, it remains to take an integral $\gamma \ne
+0$ on $S$ outside $\mathcal{C}(X)$. By Step~1, $\gamma \in D(x)$ for some
+$x$ that satisfies $\pol(X)$. Read on $S \otimes S'$, this test passes
+every point $z$ of $X \tp Y$, and its cone $D$ contains $\gamma$; so
+$\gamma \notin C(z)$, by Lemma~\ref{types:lem-verdict}. The test $x + y$
+passes every point $z$ of $X \tm Y$, and its cone $D$ contains $D(x)$;
+so again $\gamma \notin C(z)$.
+\end{proof}
+
+\emph{Step 2: the dual leaf.} The test $\tau = [\sy a^-(y), \sy a^-(\sy
+f(y))]$, read as a point of the dual interface, is not impossible, so
+every point that satisfies $\cl\eqto{\tau}$ has its cone $C$ inside
+$C(\tau)$, by Theorem~\ref{types:order-fset}, and
+$\mathcal{C}(\cl\eqto{\tau}) = C(\tau)$. Write $e_t$ for the unit vector at the
+coordinate $(\sy a, t)$. The cone $C(\tau)$ is generated by the vectors
+$e_t + e_{\sy f(t)}$, for the ground terms $t$. For $L \ge 3$, a ground
+term $c$ and $n = 0, \dots, L$, let $t_n := \sy f^n(c)$, distinct ground
+terms, and $\varepsilon_n := e_{t_{n-1}} + e_{t_n}$ for $n = 1, \dots,
+L$. A vector of $C(\tau)$ whose nonzero entries lie at the coordinates of
+the terms $t_n$ is a combination of the vectors $\varepsilon_n$ alone, with
+nonnegative coefficients, as each generator in it has both of its
+coordinates among these; and the vectors $\varepsilon_n$ are linearly
+independent, so the combination is unique. For $2 \le k \le L - 1$, let
+\begin{leftdisplay}
+\gamma^k &:= \sum_{n=1}^{L} \varepsilon_n - 2\, \varepsilon_k,
+\end{leftdisplay}
+an integral vector with the entries $1$ at $t_0$ and at $t_L$, $0$ at
+$t_{k-1}$ and at $t_k$, and $2$ at the other terms $t_n$. Its coefficient
+$-1$ at $\varepsilon_k$ puts it outside $C(\tau)$, while $\gamma^k +
+\gamma^{k'}$, for $k \ne k'$, has the coefficients $2$, except $0$ at $k$
+and at $k'$, and lies in $C(\tau)$. So the vectors $\gamma^k$ form a
+pairwise family of $L - 2$ integral vectors for $\mathcal{C}(\cl\eqto{\tau})$.
+
+\emph{Step 3: the formula.} The units are finitely based, with the test
+bases $\{\emptyconf\}$ and $\{\zs\}$, so if no atom occurs dualised in a
+formula with units and the atoms stand for finitely based \tgt\ types,
+the induction of Step~4 of Appendix~\ref{types:app-dual-atoms} shows that
+the formula stands for a finitely based type. Now interpret every atom by
+$\ival{\pol\eqto{\tau}}{\pol\eqto{\tau}}$, and let the formula $\varphi$
+have a leaf $o$ that is the dual $\alpha^*$ of an atom. Every leaf stands
+for a proper closed predicate: $\pol\eqto{\tau}$ has the point
+$\emptyconf$ and the test $\tau$, its dual $\cl\eqto{\tau}$ has the point
+$\tau$ and the test $\emptyconf$, the points of $\unitp$ include $\zs$ and
+its tests $\emptyconf$, and the points of $\unitm$ include $\emptyconf$
+and its tests $\zs$. By the lemma, every subformula $\psi$ stands for a
+proper $Y_\psi$. Let $\psi_0 := o, \psi_1, \dots, \psi_k := \varphi$ be
+the subformulas that contain $o$, each a factor of the next. By Step~2
+and the lemma, applied along this chain, the vectors $\gamma^k$ on the
+coordinates of $o$ form a pairwise family for $\mathcal{C}(Y_\varphi)$, for
+every $L$. By Lemma~\ref{types:lem-pairwise}, $Y_\varphi$ is not finitely
+based. The last sentence of the proposition follows, as
+$\ival{\pol\eqto{\tau}}{\pol\eqto{\tau}}$ is a finitely based \tgt\ type.
+\qed
+
 \subsubsection{Proof of Theorem~\ref{types:order-fset}}%
 \label{types:app-order}
 
@@ -1143,16 +1336,22 @@ the set of the vectors $d \ne 0$ with finitely many nonzero entries whose
 first nonzero entry is positive, and $\Omega^- := -\Omega^+$; each is
 closed under sums, and $\Omega^+$, $\Omega^-$ and $\{0\}$ partition these
 vectors. Let $K_\pm$ be the set of the integral $\gamma$ with
-$\delta(\gamma) \in \Omega^\pm$. The four tests
+$\delta(\gamma) \in \Omega^\pm$. The two tests
 \begin{leftdisplay}
-\zs, \qquad T_D, \qquad T^{\nil}_{K_+}, \qquad T^{\nil}_{K_-}
+x_+ &:= T^{\nil}_{K_+} + \sum_{\gamma} [\gamma], & x_- &:= T^{\nil}_{K_-}
+  - \emptyconf,
 \end{leftdisplay}
-pass $v_1$, as $v_1(\emptyconf) > 0$ and $\delta$ vanishes on $C(v_1)$. A
-point $u$ that passes them is not impossible, has $u(\emptyconf) > 0$ and
-$D(u) = \emptyset$, and an integral vector of $C(u)$ outside $C(v_1)$
-would lie in $K_+$ or $K_-$; so $u \le v_1$ by
-Theorem~\ref{types:order-fset}, and $\tn_{\Fset}(\cl\eqto{v_1}) \le 4$.
-The vectors $e_{\sy a, c}$ and $e_{\sy b, c}$ lie outside $C(v_1)$, and
+the sum over the integral $\gamma \ne 0$ in $C(v_1)$, meet the conditions
+(R0) to (R3) of Lemma~\ref{types:lem-covering}: neither is impossible;
+their cones $D$ consist of vectors $\gamma$ with $\delta(\gamma)$ in
+$\Omega^+$ or in $\Omega^-$, so they miss $C(v_1)$, on which $\delta$
+vanishes; an integral vector outside $C(v_1)$ has $\delta(\gamma) \ne 0$,
+so it lies in $K_+$ or in $K_-$; $x_-$ has nothing at $\emptyconf$, and
+its cone $C$ meets $C(v_1)$ only in $0$; and the cone $C$ of $x_+$
+contains $C(v_1)$. So $\tn_{\Fset}(\cl\eqto{v_1}) \le 2$, which is also
+Theorem~\ref{types:thm-weight-at-empty}(2), as the components of
+$G(v_1)$ are the single edges between $(\sy a, t)$ and $(\sy b, t)$. The
+vectors $e_{\sy a, c}$ and $e_{\sy b, c}$ lie outside $C(v_1)$, and
 their sum inside, so $\tn_{\Fset}(\cl\eqto{v_1}) \ge 2$ by
 Lemma~\ref{types:lem-pairwise}.
 
@@ -1182,7 +1381,1209 @@ Lemma~\ref{types:lem-pairwise}, $\tn_{\Fset}(\cl\eqto{v_2}) \ge m$ for
 every $m$. When the set of symbols is countable, so is the set of the
 integral vectors; the zero series, $T_D$ and the tests $\emptyconf +
 [\gamma, \nil]$, for the integral $\gamma \notin C(v_2)$, then form a
-countable test basis, by the argument for $v_1$. \qed
+countable test basis: they pass $v_2$, and a point that passes them is
+not impossible, has $u(\emptyconf) > 0$ and $D(u) = \emptyset$, and has
+no integral vector outside $C(v_2)$ in $C(u)$, so $u \le v_2$ by
+Theorem~\ref{types:order-fset}. \qed
+
+\subsubsection{Proofs of Theorem~\ref{types:thm-weight-at-empty} and
+Proposition~\ref{types:prop-condition-f}}\label{types:app-weight-at-empty}
+
+We work at $\Fset$, on the interface $R$ of Section~\ref{sec:focus}. For
+a series $x$, let $N_x$ and $M_x$ be the sets of the count vectors of the
+ground instances of its unmarked and of its marked clauses with literals
+and nonzero weights. Then $C(x)$ is the cone generated by $N_x \cup M_x$,
+and $D(x)$ is the set of the sums of a vector of $C(x)$ and a nonzero
+vector of the cone generated by $M_x$. For integral $\gamma \ne 0$, write
+$[\gamma]$ and $[\gamma, \nil]$ for the ground clauses of the tests with
+the count vector $\gamma$, without and with the plain term $\nil$, and
+$q_\gamma$ and $m_\gamma$ for the points made of $\emptyconf$ and the
+ground point clause with the count vector $\gamma$, without and with the
+plain term $\nil$, all of the weight $1$.
+
+\begin{lemma}[Covering conditions]\label{types:lem-covering}
+Let $v$ be a finite flat point with $v(\emptyconf) > 0$, and $K := C(v)$.
+A set $X$ of tests has $\pol(X) = \cl\eqto{v}$ exactly when:
+\begin{enumerate}
+\item[(R0)] no test of $X$ is impossible, and $D(x) \cap K = \emptyset$
+  for each $x \in X$;
+\item[(R1)] each integral vector outside $K$ lies in $D(x)$ for some $x
+  \in X$;
+\item[(R2)] some $x \in X$ has $x(\emptyconf) = 0$ and $C(x) \cap K =
+  \{0\}$;
+\item[(R3)] each integral vector of $K$ other than $0$ lies in $C(x)$ for
+  some $x \in X$.
+\end{enumerate}
+If moreover $X$ is finite, some $x^+ \in X$ has $D(x^+)$ disjoint from
+the linear span of $K$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Theorem~\ref{types:order-fset}, $\cl\eqto{v}$ is the set of the points
+$u$ that are not impossible and have $u(\emptyconf) > 0$, $D(u) =
+\emptyset$ and $C(u) \subseteq K$; and, by
+Lemma~\ref{types:lem-verdict}, a test passes $v$ exactly when it is not
+impossible and its cone $D$ misses $K$. Let $\pol(X) = \cl\eqto{v}$. The
+tests of $X$ pass $v$, which is~(R0). For integral $\gamma \notin K$, the
+point $q_\gamma$ is not in $\cl\eqto{v}$, so a test $x \in X$ fails it;
+as $q_\gamma$ is not impossible, $D(q_\gamma)$ is empty and
+$q_\gamma(\emptyconf) > 0$, Lemma~\ref{types:lem-verdict} gives $\gamma
+\in D(x)$, which is~(R1). The flow part $v_{\fl}$ is not in
+$\cl\eqto{v}$, so some $x \in X$ fails it; as $D(v_{\fl})$ is empty and
+$C(v_{\fl}) \cap D(x) = K \cap D(x) = \emptyset$, the failure is that
+$x(\emptyconf) = 0$ and $C(x) \cap K = \{0\}$, which is~(R2). For
+integral $\gamma \in K$ other than $0$, the point $m_\gamma$ is not in
+$\cl\eqto{v}$, so some $x \in X$ fails it; as $C(m_\gamma) \cap D(x)
+\subseteq K \cap D(x) = \emptyset$, the failure is that $D(m_\gamma)$,
+the positive multiples of $\gamma$, meets $C(x)$, which is~(R3).
+
+Conversely, let $X$ satisfy (R0) to (R3). Its tests pass $v$, so they
+pass every point of $\cl\eqto{v}$. Let $u \notin \cl\eqto{v}$ be not
+impossible. If $C(u)$ has a vector outside $K$, a multiple of it is
+integral and lies in some $D(x)$, by~(R1), and $u$ fails $x$. If $C(u)
+\subseteq K$ and $D(u)$ has a vector, a multiple of it is integral, other
+than $0$ and in $K$, so it lies in some $C(x)$, by~(R3), and $u$ fails
+$x$. Otherwise $u(\emptyconf) = 0$, and $u$ fails the test of~(R2), as
+$C(u) \cap C(x) \subseteq K \cap C(x) = \{0\}$.
+
+Let $X$ be finite. For a finite set $W$ of coordinates, let $K_W$ be the
+set of the vectors of $K$ with their nonzero entries in $W$; it is the
+cone of the edges of $G(v)$ with both ends in $W$, as a sum of
+nonnegative vectors has its summands inside its support. By~(R0), $C(x)
+\cap K$ is the intersection of $K$ with the cone generated by $N_x$;
+by~(R3), the rational vectors of $K_W$ lie in the union of the finitely
+many subspaces spanned by these intersections with $K_W$, for $x \in X$.
+Finitely many proper subspaces of the span of $K_W$ do not cover the
+rational vectors of $K_W$: with a basis $b_1, \dots, b_d$ of edge vectors
+in $K_W$, the vectors $\sum_i s_i b_i$ with rationals $s_i > 0$ lie in
+$K_W$, and each proper subspace makes a nonzero linear form in $s$
+vanish, while a product of nonzero linear forms does not vanish on all of
+these $s$. So for some $x_W \in X$, the cone generated by $N_{x_W}$ meets
+$K_W$ in a cone that spans the span of $K_W$; it has a nonempty interior
+there, and so contains a vector $k_W$ in the interior of $K_W$ relative to
+its span. If $\delta \in D(x_W)$ lay in the span of $K_W$, then $\delta +
+s k_W$ would lie in $K_W$ for a large rational $s$, and in $D(x_W)$, which
+is closed under adding vectors of $C(x_W)$, against~(R0). Let
+$\mathcal{W}_x$ be the set of the finite $W$ for which $D(x)$ misses the
+span of $K_W$; it is closed under subsets, and each finite $W$ lies in
+some $\mathcal{W}_x$. If no $\mathcal{W}_x$ held every finite $W$, choose
+$W^x \notin \mathcal{W}_x$ for each $x \in X$; the finite union $W^*$ of
+these sets lies in some $\mathcal{W}_{x'}$, and then so does $W^{x'}$, a
+contradiction. So some $x^+$ has $D(x^+)$ disjoint from the span of every
+$K_W$, and so from the span of $K$.
+\end{proof}
+
+\begin{lemma}[Transport cones]\label{types:lem-transport}
+Let $F$ be a finite connected bipartite graph with an edge, with the
+sides $A$ and $B$, and write $N(S)$ for the set of the neighbours of a set
+$S$ of vertices.
+\begin{enumerate}
+\item $K_F$ is the set of the nonnegative rational vectors $y$ on the
+  vertices of $F$ with $y(A) = y(B)$ and $y(N(S)) \ge y(S)$ for every $S
+  \subseteq A$; so every facet of $K_F$ is a coordinate facet or of the
+  form $K_F \cap \{y \mid y(N(S)) = y(S)\}$.
+\item Every vertex of $F$ lies on an edge whose vector lies in a given
+  facet that is not a coordinate facet.
+\item If the facets that are not coordinate facets are given by the sets
+  $S_1, \dots, S_r \subseteq A$, as in~(1), then $N(a) = \bigcap_{q
+  \colon a \in S_q} N(S_q)$ for every $a \in A$, where an empty
+  intersection is $B$. So $A$, and likewise $B$, has at most $2^{r(F)}$
+  classes of twins.
+\item Let $G$ be a finite bipartite graph whose components $F_1, \dots,
+  F_k$ all have edges. Then $K_G$ has a pairwise family of $r(F_1) +
+  \dots + r(F_k)$ integral vectors in its span.
+\item Let $C$ be a component of $G(v)$ with finitely many classes of
+  twins, and $\mathrm{agg}$ the map that adds the entries of a vector over
+  each class. A nonnegative vector $\gamma$ on the vertices of $C$ lies in
+  $K_C$ exactly when $\mathrm{agg}(\gamma)$ lies in $K_{Q(C)}$; and one
+  vertex from each class gives an induced copy of $Q(C)$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Each edge leaving $S$ ends in $N(S)$, so the edge vectors meet the
+inequalities. Conversely, scale $y$ to an integral vector and replace
+each vertex $w$ by $y(w)$ copies, joining the copies of adjacent
+vertices. A set of copies of the vertices of a set $S \subseteq A$ has at
+most the copies of $N(S)$ as neighbours, so the inequalities give Hall's
+condition, and $y(A) = y(B)$ makes the matching perfect; its edges write
+$y$ as a sum of edge vectors. The edge vectors of a spanning tree are
+independent, so $K_F$ spans the vectors $y$ with $y(A) = y(B)$, and its
+facets lie among the faces cut out by the inequalities.
+
+(2) Otherwise the facet would lie in the face $K_F \cap \{y \mid y(w) =
+0\}$ of the vertex $w$, which is proper, as $w$ has an edge; by
+maximality, the facet would be this coordinate facet.
+
+(3) If $a \in S_q$, then $N(a) \subseteq N(S_q)$. Let $b \in B$ be no
+neighbour of $a$. The vector $e_a + e_b$ is nonnegative, with equal sums
+on the two sides, and not in $K_F$, as no edge joins $a$ and $b$; so it
+fails the inequality of some facet that is not a coordinate facet:
+$a \in S_q$ and $b \notin N(S_q)$.
+
+(4) For a facet $\varphi$ of $K_{F_i}$ that is not a coordinate facet,
+choose a linear form $h_\varphi$ that is nonnegative on $K_{F_i}$ and
+vanishes there exactly on $\varphi$; let $p_\varphi$ be the sum of the
+edge vectors in $\varphi$, which lies in the relative interior of
+$\varphi$ and is at least $1$ at each vertex of $F_i$, by~(2); and let
+$n_\varphi$ be an edge vector of $F_i$ outside $\varphi$. Let $P_l$ be the
+sum of the edge vectors of $F_l$, and, for a small rational $\epsilon >
+0$,
+\begin{leftdisplay}
+\gamma_\varphi &:= p_\varphi - \epsilon\, n_\varphi + \sum_{l \ne i}
+  P_l,
+\end{leftdisplay}
+a nonnegative vector, as $n_\varphi$ is at most $1$ at each vertex. Its
+part on $F_i$ has $h_\varphi(p_\varphi - \epsilon n_\varphi) < 0$, so it
+lies outside $K_{F_i}$, and $\gamma_\varphi \notin K_G$, as $K_G$ is the
+direct sum of the cones of the components. For two such facets $\varphi
+\ne \varphi'$ of the same $F_i$, every facet form of $K_{F_i}$ that is not
+a coordinate form is positive at $p_\varphi + p_{\varphi'}$, as a face
+that contains a point of the relative interior of a facet contains the
+facet, so the form vanishes on at most one of $\varphi$ and $\varphi'$;
+and $p_\varphi + p_{\varphi'}$ is at least $2$ at every vertex; for $\epsilon$ small, $p_\varphi +
+p_{\varphi'} - \epsilon (n_\varphi + n_{\varphi'})$ therefore meets all
+the facet inequalities, and lies in $K_{F_i}$, while the other parts of
+$\gamma_\varphi + \gamma_{\varphi'}$ are $2 P_l$. For facets $\varphi$ of
+$F_i$ and $\psi$ of $F_{l}$ with $l \ne i$, the part of $\gamma_\varphi +
+\gamma_\psi$ on $F_i$ is $p_\varphi + (1 - \epsilon) n_\varphi + (P_i -
+n_\varphi)$, a nonnegative combination of edge vectors, and likewise on
+$F_l$. Scaling all the vectors $\gamma_\varphi$ by one positive integer
+makes them integral.
+
+(5) An edge between two vertices maps to the edge between their classes.
+Conversely, let $\mathrm{agg}(\gamma) = \sum \mu_{\alpha\beta} (e_\alpha
++ e_\beta)$, over the edges $\alpha\beta$ of $Q(C)$, and $m_\alpha :=
+\mathrm{agg}(\gamma)(\alpha)$. Adjacent classes are completely joined,
+as twins have the same neighbours. For $a$ in a class $\alpha$ and $b$ in
+a class $\beta$ with $m_\alpha, m_\beta > 0$, let $\lambda_{ab} :=
+\gamma(a) \gamma(b) \mu_{\alpha\beta} / (m_\alpha m_\beta)$; then
+$\sum_b \lambda_{ab} = \gamma(a)$ and $\sum_a \lambda_{ab} = \gamma(b)$,
+so $\gamma = \sum \lambda_{ab} (e_a + e_b)$. Representatives of distinct
+classes are adjacent exactly when their classes are.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{types:thm-weight-at-empty}.} Let $K := C(v)$.
+
+(1) Here $K = \{0\}$, and the test $\sum_\gamma [\gamma, \nil]$, over
+the integral $\gamma \ne 0$, meets (R0) to (R3). One test is needed, as
+$\zs$ is not in $\cl\eqto{v}$.
+
+(2) Let $C_1, \dots, C_n$ be the components of $G(v)$ that are not
+complete, $Q_k := Q(C_k)$, $\mathrm{agg}_k$ as in
+Lemma~\ref{types:lem-transport}(5), and $h_{k,1}, h_{k,2}, \dots$ the
+linear forms of the facets of $K_{Q_k}$ that are not coordinate facets.
+Number the forms $\gamma \mapsto h_{k,q}(\mathrm{agg}_k(\gamma))$ as
+$g_1, \dots, g_R$, with $R = R(v)$. Let $J$ be the set of the coordinates
+on no edge and of the components, and $L(\gamma)$ the vector on $J$ with
+the entry $\gamma(w)$ at a coordinate $w$ on no edge and the difference
+of the sums of $\gamma$ on the two sides of each component. By
+Lemma~\ref{types:lem-transport}(1) and~(5), and as the cone of a complete
+component is the set of its nonnegative vectors with equal sums on the
+two sides,
+\begin{leftdisplay}
+K &= \{\gamma \ge 0 \mid L(\gamma) = 0,\ g_1(\gamma) \ge 0, \dots,
+  g_R(\gamma) \ge 0\}.
+\end{leftdisplay}
+Order $J$ totally, and let $\Lambda_+$ and $\Lambda_-$ be the sets of the
+integral $\gamma$ with $L(\gamma) \ne 0$ for which the first nonzero entry
+of $L(\gamma)$ is positive, respectively negative. Each is closed under sums and under
+adding integral vectors $\delta$ with $L(\delta) = 0$, and misses $K$. Let
+\begin{leftdisplay}
+x_+ &:= \emptyconf + \sum_{\Lambda_+} [\gamma, \nil] + \sum_{K \setminus
+  0} [\gamma], \qquad x_1 := \sum_{\Lambda_- \cup \{L = 0,\ g_1 < 0\}}
+  [\gamma, \nil],\\
+x_q &:= \emptyconf + \sum_{\{L = 0,\ g_q < 0\}} [\gamma, \nil] \quad (2
+  \le q \le R),
+\end{leftdisplay}
+the sums over integral vectors, with $x_1 := \sum_{\Lambda_-} [\gamma,
+\nil]$ if $R = 0$. Their cones $D$ are the positive rational multiples of
+the vectors of these sets, as $\Lambda_+$ absorbs $K$, so they miss $K$; they cover the
+integral vectors outside $K$; $x_1$ has nothing at $\emptyconf$ and $C(x_1)
+\cap K = \{0\}$; and $C(x_+)$ contains $K$. By
+Lemma~\ref{types:lem-covering}, these $\max(2, R + 1)$ tests form a test
+basis. Conversely, an edge $xy$ of $G(v)$ gives the pairwise family $e_x$,
+$e_y$, so two tests are needed, by Lemma~\ref{types:lem-pairwise}. Let
+$W$ consist of one vertex from each class of twins of each $C_k$. By
+Lemma~\ref{types:lem-transport}(5), the graph induced on $W$ is the
+disjoint union of copies of the graphs $Q_k$, and by~(4) of that lemma,
+$K \cap V_W$, its cone, has a pairwise family of $R$ integral vectors in
+its span. Let $X$ be a finite test basis. Each vector of the family lies
+in $D(x)$ for some $x \in X$, by~(R1); no two lie in the same $D(x)$, which
+is closed under sums and misses $K$; and none lies in $D(x^+)$, by
+Lemma~\ref{types:lem-covering}. So $|X| \ge R + 1$.
+
+(3) By Lemma~\ref{types:lem-transport}(4) and
+Lemma~\ref{types:lem-pairwise}, it suffices to find, for every $m$, a
+finite set $W$ of vertices such that the graph $G(v)[W]$ that $G(v)$
+induces on $W$ has components with edges and $r(G(v)[W]) \ge m$. If
+infinitely many components are not complete, each has an induced path
+with four vertices $b_0, a_0, b_1, a_1$ (Proposition~\ref{types:prop-condition-f}(1)),
+whose cone is simplicial with three facets, of which only the one without
+the edge $a_0 b_1$ is not a coordinate facet; take $m$ of these paths in
+distinct components. Otherwise some component $C$ that is not complete
+has infinitely many classes of twins, say on the side of $\sy a$. Choose
+pairwise non-twins $a_1, \dots, a_n$ in $C$, for each $i < j$ a vertex
+$b_{ij}$ adjacent to exactly one of $a_i$ and $a_j$, and finite paths in
+$C$ joining all these vertices, and let $W$ be the set of the vertices
+chosen. In the connected graph $G(v)[W]$ the vertices $a_i$ are still
+pairwise non-twins, so $2^{r(G(v)[W])} \ge n$, by
+Lemma~\ref{types:lem-transport}(3). When the set of symbols is countable,
+the tests $\emptyconf + [\gamma, \nil]$, for the integral $\gamma \notin K$,
+with $\emptyconf + \sum_{K \setminus 0} [\gamma]$ and one test $[\gamma_0,
+\nil]$ with $\gamma_0 \notin K$, meet (R0) to (R3) and form a countable
+test basis. \qed
+
+\emph{Covering numbers.} The same cones give the covering number of
+$K = C(v)$, for any finite flat point $v$: $\kappa(K) = 1$ if $v$ has no
+flow, $\kappa(K) = \max(2, R(v))$ if $v$ has a flow and satisfies~(F), and
+$\kappa(K) = \infty$ otherwise. A pairwise family of $m$ vectors gives
+$\kappa(K) \ge m$, which gives the lower bounds, by the families above.
+For the upper bound under~(F), the cones of $x_+$, $x_1, \dots, x_R$
+cover the integral vectors outside $K$, and, when $R \ge 2$, the union of
+the cones of $x_+$ and $x_2$ is again a convex cone that misses $K$, as
+$\Lambda_+$ absorbs the vectors with $L = 0$; this leaves $\max(2, R)$
+cones.
+
+\emph{Proof of Proposition~\ref{types:prop-condition-f}.} Write $A$ and $B$
+for the two sides of a component. (1) In a complete component every path
+$a - b - a' - b'$ has the chord $a b'$. Conversely, if $a$ and $b$ are on
+opposite sides and not adjacent, the first four vertices of a shortest
+path between them form an induced path. Let $x$ be a vertex of a
+component that is not complete, say $x \in A$. If $x$ has a non-neighbour
+$b' \in B$, a shortest path from $x$ to $b'$ starts with an induced path
+with four vertices. Otherwise choose $a' \in A$ and $b \in B$ that are
+not adjacent, and a neighbour $b''$ of $a'$; then $b, x, b'', a'$ is an
+induced path. Twins with an edge lie in one component, and complete
+components have no induced path with four vertices; so~(F) says that the
+vertices on such paths fall into finitely many classes.
+
+(2) The pair $(t, t')$ is an instance of the flow exactly when one
+substitution sends $s$ to $t$ and $s'$ to $t'$, that is, when the
+substitutions that $t$ and $t'$ determine on the variables of $s$ and of
+$s'$ agree on the common ones. So the components are the complete graphs
+between the vertices $(\sy a, s[\theta])$ and $(\sy b, s'[\theta'])$ with
+$\theta$ and $\theta'$ equal to a given ground substitution on the common
+variables, and~(F) holds with $R(v) = 0$.
+
+(3) Let the flows be $[\sy a^-(s_i), \sy b^+(s'_i)]$ for $i = 1, \dots,
+n$. As $s_i$ and $s'_i$ have no common variable, $(t, t') \in \gr(v)$
+exactly when $t$ is an instance of $s_i$ and $t'$ one of $s'_i$ for some
+$i$. So the neighbours of $(\sy a, t)$ depend only on the set $I(t)$ of
+the indices $i$ with $t$ an instance of $s_i$, and likewise on the other
+side: each side has at most $2^n$ classes of twins, and~(F) holds. A set
+$I$ of indices is $I(t)$ for some ground $t$ exactly when the terms $s_i$
+with $i \in I$, renamed apart, have a common instance $m_I$, and the most
+general one is an instance of no $s_i$ with $i \notin I$: for the
+converse, put distinct new symbols into $m_I$, and use
+Lemma~\ref{focus:fresh}(1), whose proof applies to single terms. Two such
+sets on opposite sides give adjacent vertices exactly when they meet. This
+finite graph, with its classes of equal neighbourhoods merged, gives the
+graphs $Q(C)$, and $R(v)$ is computed from their facets.
+
+(4) Let $\theta_1, \theta_2, \dots$ substitute distinct new symbols, with
+pairwise disjoint sets of symbols, for the variables of $p$ and of $p'$,
+all outside the symbols of $v$, $p$ and $p'$. A permutation of the
+symbols that fixes those of $v$ maps $G(v)$ onto itself, so each vertex
+$(\sy a, p[\theta_l])$ lies on an induced path with four vertices, as
+$(\sy a, p[\theta])$ does. The pair $(p[\theta_l], p'[\theta_l])$ is an
+instance of $(p, p')$, so it lies in $\gr(v)$; for $l \ne l'$, the pair
+$(p[\theta_{l'}], p'[\theta_l])$ is an instance of $(p, p'[\rho])$ by
+distinct new symbols, so, by Lemma~\ref{focus:fresh}(1), it is an
+instance of no flow of $v$. So $(\sy b, p'[\theta_l])$ is adjacent to $(\sy
+a, p[\theta_l])$ and not to $(\sy a, p[\theta_{l'}])$: the vertices $(\sy
+a, p[\theta_l])$ are pairwise non-twins, and~(F) fails, by~(1). \qed
+
+\subsubsection{Proofs for Section~\ref{types:sec-bases-other}}%
+\label{types:app-bases-other}
+
+We work on the interface $R$ of Section~\ref{sec:focus}, whose points have
+the literals $\sy a^-$ and $\sy b^+$ and whose tests have $\sy a^+$ and
+$\sy b^-$, with the notation of Appendix~\ref{types:app-weight-at-empty};
+$e_{\sy a, t}$ and $e_{\sy b, t}$ are the count vectors of one literal at
+the coordinates $(\sy a, t)$ and $(\sy b, t)$. Erasure keeps the cones
+$C$, as count vectors count literals only. Every link joins an instance of
+a clause of the point to one of a clause of the test, as their literals
+have opposite signs. For a point $u$ and a test $x$, let $L_x(u)$ and
+$L^0_x(u)$ be the total weights of the classes with literals of $\er\, u
++ \er\, x$ and of $\pf\, u + \pf\, x$ on $R$. These series have no plain
+terms, so their classes have the residual $\emptyconf$, and those without
+literals are single instances of $\emptyconf$; so
+Lemma~\ref{lem:erasure}(3) gives
+\begin{leftdisplay}
+\aug(x \circ u) &= \aug\bigl(\lfree(x)\bigr) + \aug\bigl(\lfree(u)\bigr)
+  + L_x(u), \\
+(x \circ u)(\emptyconf) &= x(\emptyconf) + u(\emptyconf) + L^0_x(u).
+\end{leftdisplay}
+
+\emph{Halves.} Several bases below cut the integral vectors outside a cone
+into two parts closed under sums. Let $L$ be a linear map from the
+rational vectors on the coordinates with finitely many nonzero entries to
+those on a set $J$, let $W$ be its kernel, and $K'$ the set of the
+nonnegative vectors of $W$. Order $J$ totally, and let $\Lambda_+$ and
+$\Lambda_-$ be the sets of the integral $\gamma$ with $L(\gamma) \ne 0$
+for which the first nonzero entry of $L(\gamma)$ is positive, respectively
+negative. They are closed under sums, and they divide the integral vectors
+outside $K'$; a sum of vectors of $K' \cup \Lambda_+$ is never in
+$\Lambda_-$, and a sum of vectors of $K' \cup \Lambda_-$ never in
+$\Lambda_+$. Let $x_\pm := \sum_{\gamma \in \Lambda_\pm} \infty\,
+[\gamma]$. If a point $u$ has $C(u) \subseteq K'$, and a series $y$ of
+ground test clauses has its count vectors in $K'$, then no class of $u +
+x_\pm + y$ has an instance of a clause of $x_\pm$: once grounded, the
+count vectors of its instances of clauses of $x_\pm$ add up to the sum
+over its instances of clauses of $u$ minus the sum over those of $y$,
+which lies in $W$, and to a vector of $\Lambda_\pm$. Conversely, a point
+$u$ fails $x_+$ at $\Ffin$, $\Fone$ and $\Fe$ as soon as a clause $E$ of
+$\er\, u$ with a literal and a nonzero weight has a ground instance with
+its count vector $\gamma$ in $\Lambda_+$: $E$ and $[\gamma]$, linked by a
+bijection of their literals that keeps the coordinates of the ground
+instance, form an accepted interaction of the weight $\infty$. At $\FGoI$
+the same holds with $\pf\, u$, and all of this holds for $\Lambda_-$.
+
+\emph{Proof of Proposition~\ref{types:prop-exact-foci}.} (1) Each clause of
+$v$ without literals is a class of its own, so every test $x$ has $\aug(x
+\circ v) \ge (x \circ v)(\emptyconf) \ge v(\emptyconf)$. If $v(\emptyconf)
+> 1$, every test fails $v$; then $\cl\eqto{v}$ holds every point, and the
+empty set is a test basis.
+
+Let $v(\emptyconf) = 1$, and $K := C(v)$. A test $x$ passes $v$ at
+$\Fone$ exactly when $\aug(\lfree(x)) = 0$ and $L_x(v) = 0$, and then $x
+\circ v = \emptyconf$; so the tests that pass $v$ are the same at the two
+foci, and by Lemma~\ref{types:lem-balancing}(1) they are the tests $x$
+with $\aug(\lfree(x)) = 0$ and $C(x) \cap K = \{0\}$. Let $u$ be a point
+with $C(u) \subseteq K$. Against such a test, $u + x$ has no class with
+literals and a nonzero weight, by the same lemma, so $x$ meets $u$ in
+$\lfree(u)$, up to clauses of the weight $0$; and $x$ passes $u$ exactly
+when the clauses of $u$ without literals have the total weight $1$, at
+$\Fone$, or are $\emptyconf$ alone, with the weight $1$, at $\Fe$.
+Conversely, let $u \in \cl\eqto{v}$. For a ground term $t$, the test
+$\infty\, [\sy a^+(t)]$ passes $v$, as its cone, the multiples of $e_{\sy
+a, t}$, meets $K$ only in $0$, every nonzero vector of $K$ having an
+entry at a coordinate of $\sy b$. It meets $u$ in $\lfree(u)$ plus classes
+of the weight $\infty$, so the clauses of $u$ without literals are as
+stated. Let $\gamma$ be the count vector of a ground instance of a clause
+$E$ of $u$ with a literal and $u(E) > 0$. If $\gamma \notin K$, the test
+$\infty\, [\gamma]$ passes $v$, as its cone, the multiples of $\gamma$,
+meets the cone $K$ only in $0$; and it fails $u$, as $E$ and $[\gamma]$
+form an accepted interaction of the weight $\infty$. So $C(u) \subseteq
+K$, and $\cl\eqto{v}$ is as stated.
+
+If the integral vectors other than $0$ outside $K$ lie in convex cones
+$K_1, \dots, K_n$ of rational vectors that meet $K$ only in $0$, let $T_j
+:= \sum_\gamma \infty\, [\gamma]$, over the integral $\gamma \ne 0$ in
+$K_j$. Then $C(T_j) \subseteq K_j$, so $T_j$ passes $v$; and $n \ge 1$, as
+$e_{\sy a, t} \notin K$. A point that passes $T_1, \dots, T_n$ has the
+clauses without literals stated, from $T_1$, and its cone in $K$, as
+above; so $\{T_1, \dots, T_n\}$ is a test basis, and
+$\tn_\foc(\cl\eqto{v}) \le \kappa(K)$. Conversely, let $X$ be a finite
+test basis, and let $\gamma \notin K$ be integral. The point $q_\gamma$ is
+not in $\cl\eqto{v}$, as $\gamma \in C(q_\gamma)$, so some $x \in X$
+fails it. As $x$ passes $v$, its clauses without literals have the weight
+$0$, so $q_\gamma + x$ has a class with literals and a nonzero weight, and
+$\gamma \in C(x)$, by Lemma~\ref{types:lem-balancing}(1), as
+$C(q_\gamma)$ consists of the multiples of $\gamma$. So the cones $C(x)$,
+for $x \in X$, which are convex and meet $K$ only in $0$, give $\kappa(K)
+\le |X|$; and if $\kappa(K)$ is infinite, there is no finite test basis.
+The values of $\kappa(K)$ are those of the paragraph ``Covering numbers''
+of Appendix~\ref{types:app-weight-at-empty}.
+
+If $v = s \emptyconf$ with $s < 1$, then $v + x$ has no class with
+literals, so $x$ passes $v$ exactly when $\aug(\lfree(x)) = 1 - s$, at
+$\Fone$, or $\lfree(x) = (1 - s) \emptyconf$ up to clauses of the weight
+$0$, at $\Fe$. The test $x_s := (1 - s) \emptyconf + \sum_\gamma \infty\,
+[\gamma]$, over all integral $\gamma \ne 0$, passes $v$; a point passes
+it exactly when its clauses with literals have the weight $0$ and those
+without literals have the total weight $s$, at $\Fone$, or are $s
+\emptyconf$, at $\Fe$; and such a point $u$ meets every test $x$ that
+passes $v$ in $\lfree(x) + \lfree(u)$, which passes. So $\{x_s\}$ is a
+test basis, and the empty set is not, as $\emptyconf$ fails $x_s$.
+
+(2) If $s = \infty$, every test fails $v$, and the empty set is a test
+basis. Let $s < \infty$, and $x_\infty := \sum_\gamma \infty\, [\gamma]$,
+over all integral $\gamma \ne 0$. At $\Ffin$, a test $x$ passes $v$
+exactly when $\aug(\lfree(x)) < \infty$. So $x_\infty$ passes $v$; a point
+$u$ passes $x_\infty$ exactly when $\aug(\lfree(u)) < \infty$ and its
+clauses with literals have the weight $0$; and then $u$ meets every test
+$x$ that passes $v$ in the augmentation $\aug(\lfree(x)) +
+\aug(\lfree(u)) < \infty$. At $\FGoI$, a test $x$ passes $v$ exactly when
+$x(\emptyconf) < \infty$ and $x(\emptyconf) + s > 0$. Let $y :=
+x_\infty$ if $s > 0$ and $y := \emptyconf + x_\infty$ if $s = 0$. Then $y$
+passes $v$; a point $u$ passes $y$ exactly when $u(\emptyconf) < \infty$,
+$u(\emptyconf) > 0$ if $s > 0$, and the clauses with literals of $\pf\,
+u$ have the weight $0$; and such a point meets every test $x$ that passes
+$v$ in an outcome of the weight $x(\emptyconf) + u(\emptyconf) \in (0,
+\infty)$ at $\emptyconf$. At both foci $\infty\, \emptyconf$ fails the one
+test, so the test number is $1$. \qed
+
+\emph{Proof of Lemma~\ref{types:lem-pairing}.} By the display above it
+suffices to show $L_x(u) = \log Z(P(\er\, u), T_K(\er\, x))$; the formula
+with $\pf$ is proved in the same way. Let $u'$ and $x'$ consist of the
+clauses with literals of $\er\, u$ and of $\er\, x$, with their weights.
+Let $\Gamma$ be an accepted interaction of $u' + x'$ on $R$. Its point
+instances are ground, with coordinates in $K$, and each literal of a test
+instance is linked to one of them; as every variable of a clause of $x'$
+occurs in a literal, a unifier of the equations of $\Gamma$ restricts, on
+each test instance, to a ground instance on $K$ of its clause, and this
+ground instance does not depend on the unifier. Let $x'_K$ be the
+programme with one index for each pair of a clause $E$ of $x'$ and a
+ground instance $g$ of $E$ on $K$, with the clause $E[g]$ and the weight
+$x'(E)$. Replacing each test instance of $\Gamma$ by an instance of the
+index of its ground instance, with the same links, gives an accepted
+interaction of $u' + x'_K$ (Lemma~\ref{flows:replace}), and every accepted
+interaction with literals of $u' + x'_K$ arises once in this way. The
+replacement keeps the weights, and it keeps the automorphisms, as an
+automorphism maps a test instance to one that is linked, at each
+position, to an instance of the same ground clause, and so to one with the
+same ground instance. So $L_x(u)$ is the total weight of the classes of
+$u' + x'_K$.
+
+All the clauses of $u' + x'_K$ are ground on $K$. Fix numbers $n_E$ of
+instances of the clauses $E$ of $u'$ and $k_G$ of instances of the
+indices $G$ of $x'_K$, all numbered, such that the literals of the point
+instances and those of the test instances have the same count vector
+$M$. A link structure on them is a choice, at each coordinate $\kappa$,
+of a bijection between the $M_\kappa$ literals of the point instances at
+$\kappa$ and those of the test instances; there are $M!$ of them, all
+solvable, as linked literals are equal, and each is a disjoint union of
+accepted interactions. The automorphisms act freely on the $\prod_E n_E!
+\prod_G k_G!$ numberings (\compIII, Lemma ``Free action''), so the classes
+of the structures, connected or not, with these numbers of instances have
+the total weight
+\begin{leftdisplay}
+M!\, \prod_E \frac{u'(E)^{n_E}}{n_E!}\, \prod_G \frac{x'_K(G)^{k_G}}{k_G!},
+\end{leftdisplay}
+and the sum over all the numbers is
+\begin{leftdisplay}
+Z &:= Z\bigl(P(\er\, u), T_K(\er\, x)\bigr),
+\end{leftdisplay}
+as $[m^M]\, e^{P(\er\, u)}$ is the sum of $\prod_E u'(E)^{n_E}/n_E!$ over
+the numbers $n$ with the count vector $M$, and likewise for $T_K(\er\,
+x)$. A structure with $j_c$ components in the class $c$, for each class
+$c$, has the weight $\prod_c w(c)^{j_c}$ and $\prod_c |\Aut c|^{j_c}\,
+j_c!$ automorphisms; so the total weight of the classes of structures is
+$\prod_c \sum_j (w(c)/|\Aut c|)^j / j! = e^{L_x(u)}$, which is the
+exponential formula. So $Z = e^{L_x(u)}$. With infinite weights all the
+terms lie in $[0, \infty]$, and both sides are increasing limits of the
+same identities for finite weights. \qed
+
+The test numbers rest on five properties of these weights.
+
+\begin{lemma}[Weights]\label{types:lem-weights}
+Let $x$ be a test of $R$.
+\begin{enumerate}
+\item \emph{Monotonicity.} Let $u$ and $v$ be points without plain terms
+  whose clauses with literals are flows, and write $u = u(\emptyconf)\,
+  \emptyconf + \sum_{i=1}^k u_i E_i$ with flows $E_i$ that need not be
+  distinct. If each $E_i$ is an instance of a flow $F_i$ of $v$, and for
+  each flow $F$ of $v$ the weights $u_i$ with $F_i = F$ add up to at most
+  $v(F)$, then $L_x(u) \le L_x(v)$ and $L^0_x(u) \le L^0_x(v)$.
+\end{enumerate}
+In (2) and (3), $(c, d)$ is a ground pair, $\alpha$ and $\beta$ are the
+variables of $(\sy a, c)$ and $(\sy b, d)$, $T := T_{\{(\sy a, c), (\sy b,
+d)\}}(\er\, x) = \sum_{k, l} \rho_{kl}\, \alpha^k \beta^l$, and $w \in (0,
+\infty)$.
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item \emph{Killers.} The test $x$ fails $t\, [\sy a^-(c)]$ at $\Ffin$
+  exactly when $\aug(\lfree(x)) = \infty$ or $\sum_k \rho_{k0}\, t^k =
+  \infty$. Let $x$ pass at $\Ffin$ a point $\sum_{q \in Q} w_q f_q$, for a
+  finite set $Q$ of ground pairs and weights $w_q \in (0, \infty)$, and
+  fail $t\, [\sy a^-(c)]$ for every $t > 0$. Then no clause $E$ of $\er\,
+  x$ with $x(E) > 0$ has a ground instance whose count vector $\gamma$ has
+  $j \ge 1$ more literals of $\sy b$ than of $\sy a$ and makes $\gamma + j\,
+  e_{\sy a, c}$ a sum of count vectors of pairs of $Q$.
+\item \emph{One ground pair.} If $x$ passes $w f_{cd}$ at $\Ffin$ and
+  $\rho_{kl} = 0$ whenever $l > k$, then $\rho_{kk} = 0$ for $k \ge 2$,
+  $r_x(N) = \rho_{11}^N$, $\rho_{11} w < 1$, and $x$ passes $w' f_{cd}$
+  for every $w' < 1/\rho_{11}$. No test that passes $w f_{cd}$ at
+  $\Ffin$ fails both $t\, [\sy a^-(c)]$ and $t\, [\sy b^+(d)]$ for every
+  $t > 0$.
+\item \emph{Many literals.} Let $P$ and $T'$ be power series as in
+  Lemma~\ref{types:lem-pairing}, and $\gamma$ the count vector of a ground
+  clause with $k \ge 2$ literals of $\sy a$ and $k$ of $\sy b$ that is the
+  sum of the count vectors of $k$ ground pairs. If $P$ has a coefficient
+  $\tau > 0$ at $m^\gamma$, and $T'$ a coefficient at least $\varphi > 0$
+  at the monomial of each of these pairs, then $Z(P, T') = Z(T', P) =
+  \infty$.
+\item \emph{Supermultiplicativity.} For every $T'$ as in
+  Lemma~\ref{types:lem-pairing} and all vectors $M$ and $M'$ of natural
+  numbers, $[m^{M + M'}]\, e^{T'} \ge 2^{-|M + M'|}\, [m^M]\, e^{T'}\,
+  [m^{M'}]\, e^{T'}$, where $|M|$ is the sum of the entries of $M$, and the
+  factor $2^{-|M + M'|}$ can be dropped when $M$ and $M'$ have disjoint
+  supports. So $r_x(N + N') \ge 4^{-N - N'}\, r_x(N)\, r_x(N')$.
+\end{enumerate}
+Parts (2) and (3) also hold with the roles of $(\sy a, c)$ and $(\sy b,
+d)$ exchanged, and at $\FGoI$ with $\pf$ for $\er$, $x(\emptyconf)$ for
+$\aug(\lfree(x))$, and the points $\emptyconf + t\, [\sy a^-(c)]$,
+$\emptyconf + t\, [\sy b^+(d)]$, $\emptyconf + \sum_q w_q f_q$ and
+$\emptyconf + w f_{cd}$, at which the weight at $\emptyconf$ is positive.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let $P_u$ be the programme whose indices are the clauses of $\er\, x$,
+with their weights, and $1, \dots, k$, with the clauses $E_i$ and the
+weights $u_i$; and let $P'$ be the same with the clauses $F_i$. They
+present $\er\, x + \sum_i u_i E_i$ and $\er\, x + u'$, where $u'$ gives
+each flow $F$ of $v$ the sum of the $u_i$ with $F_i = F$, so they compute
+their outcomes (\compIII, Lemma ``Three rules'', (X1)). Replacing each
+instance of an index $i$ in an accepted interaction of $P_u$ by an
+instance of $i$ in $P'$, with the same links, gives an accepted
+interaction of $P'$, by Lemma~\ref{flows:replace}, as $E_i$ is an
+instance of $F_i$. Isomorphisms and automorphisms consist of the same data
+before and after, so the replacement maps the classes of $P_u$ injectively
+to classes of $P'$, with the same weights and groups; so $L_x(u) \le
+L_x(u')$. The weight of a class is a product of weights of indices, and
+$u'(F) \le v(F)$ for each flow $F$ of $v$, so $L_x(u') \le L_x(v)$. The
+same argument with $\pf\, x$ gives $L^0_x(u) \le L^0_x(v)$.
+
+(2) For $K := \{(\sy a, c)\}$, $T_K(\er\, x) = \rho_0(\alpha) := \sum_k
+\rho_{k0}\, \alpha^k$, and Lemma~\ref{types:lem-pairing} gives $Z(t \alpha,
+\rho_0) = \sum_A A!\, \frac{t^A}{A!}\, [\alpha^A]\, e^{\rho_0} =
+e^{\rho_0(t)}$; so $x$ meets $t\, [\sy a^-(c)]$ in the augmentation
+$\aug(\lfree(x)) + \rho_0(t)$. For the second statement, let $E$ be such
+a clause, $\sigma := x(E)$, $l$ the number of literals of $\sy b$ in
+$\gamma$, and $\gamma + j\, e_{\sy a, c} = \sum_q n_q \delta_q$, with the
+count vectors $\delta_q$ of the pairs $q$ and $\sum_q n_q = l$. As $x$
+passes $v_Q := \sum_q w_q f_q$, $\aug(\lfree(x)) < \infty$, so $\sum_K
+\rho_{K0}\, t^K = \infty$ for every $t > 0$, by the first statement. For
+$K \ge 1$ let $M := K(\gamma + j\, e_{\sy a, c})$, which has $L := Kl$
+literals of $\sy b$, and let $T_Q$ be $T$ on the coordinates of $Q$. From
+$K$ instances of the ground instance of $E$ and $j$ instances of clauses
+with the count vector $K e_{\sy a, c}$, $[m^M]\, e^{T_Q} \ge (\sigma^K /
+K!)(\rho_{K0}^j / j!)$; and $[m^M]\, e^{P(v_Q)} \ge \prod_q w^{K n_q} /
+(K n_q)!$, with $w := \min_q w_q$. The product $\prod_q (K n_q)!$ is at
+most the product of the factorials of the entries of $M$ at the
+coordinates of $\sy a$, and the product of the factorials of those at the
+coordinates of $\sy b$ is at least $L!/s^L$, with $s$ the number of these
+coordinates. So, as $L! \ge K!$,
+\begin{leftdisplay}
+M!\, [m^M]\, e^{P(v_Q)}\, [m^M]\, e^{T_Q} &\ge \Bigl(\frac{w}{s}\Bigr)^{L}
+  \frac{L!}{K!}\, \frac{\sigma^K \rho_{K0}^j}{j!} \ge \frac{1}{j!}
+  \Bigl(\Bigl(\frac{w}{s}\Bigr)^{l} \sigma\, \rho_{K0}^{j/K}\Bigr)^K.
+\end{leftdisplay}
+As some $\rho_{K0}$ is infinite or $\rho_{K0}^{1/K}$ is unbounded, $Z(P(v_Q),
+T_Q) = \infty$, and $x$ fails $v_Q$ by Lemma~\ref{types:lem-pairing}, a
+contradiction.
+
+(3) If $\rho_{kk} > 0$ for some $k \ge 2$, then $Z(w\, \alpha \beta, T) =
+\infty$ by~(4), as $k (e_{\sy a, c} + e_{\sy b, d})$ is the sum of $k$
+count vectors of $(c, d)$, and $x$ fails $w f_{cd}$. No monomial of $T$
+has more $\beta$ than $\alpha$, so a product of them has as many of each
+only when all its factors do; so $[\alpha^N \beta^N]\, e^T =
+\rho_{11}^N/N!$ and $r_x(N) = \rho_{11}^N$. So $x$ meets $w' f_{cd}$ in
+$\aug(\lfree(x)) + \log \sum_N (w' \rho_{11})^N$, which is finite at $w' =
+w$, so that $w \rho_{11} < 1$, and for every $w' < 1/\rho_{11}$. Finally,
+let $x$ pass $w f_{cd}$ and fail every $t\, [\sy a^-(c)]$ and every $t\,
+[\sy b^+(d)]$. By~(2) with $Q = \{(c, d)\}$, $\rho_{kl} = 0$ whenever $l >
+k$, as $\gamma + (l - k)\, e_{\sy a, c} = l\, (e_{\sy a, c} + e_{\sy b,
+d})$ for $\gamma := k\, e_{\sy a, c} + l\, e_{\sy b, d}$; and by the first
+statement of~(2) with $\sy a$ and $\sy b$ exchanged, $\sum_l \rho_{0l}\,
+t^l = \infty$, so $\rho_{0l} > 0$ for some $l \ge 1$, a contradiction.
+
+(4) Let $\gamma = \sum_q n_q \delta_q$, over distinct ground pairs $q$
+with the count vectors $\delta_q$ and $\sum_q n_q = k$, and let $N \ge 1$
+and $M := N\gamma$. Then $[m^M]\, e^P \ge \tau^N/N!$ and $[m^M]\, e^{T'}
+\ge \prod_q \varphi^{N n_q}/(N n_q)!$. As above, $M!$ is at least $\prod_q
+(N n_q)!$ times $(kN)!/s^{kN}$, with $s$ the number of coordinates of
+$\sy b$ in $\gamma$; so the term of $M$ in $Z(P, T')$ is at least
+$\frac{(kN)!}{N!}\, (\tau \varphi^k s^{-k})^N$. As $k \ge 2$, $(kN)!/N!
+\ge N!$, which grows faster than every exponential, so $Z(P, T') =
+\infty$; and $Z$ is symmetric in its two arguments.
+
+(5) Write $e^{T'} = \prod_\delta e^{\tau_\delta m^\delta}$, over the
+monomials $m^\delta$ of $T'$ with their coefficients $\tau_\delta$, so
+that $[m^M]\, e^{T'} = \sum_k \prod_\delta \tau_\delta^{k_\delta} /
+k_\delta!$, over the families $k$ of natural numbers with $\sum_\delta
+k_\delta \delta = M$. The product $[m^M]\, e^{T'}\, [m^{M'}]\, e^{T'}$ is
+the sum, over the families $k''$ with $\sum_\delta k''_\delta \delta = M
++ M'$, of $\prod_\delta \tau_\delta^{k''_\delta}/k''_\delta!$ times the
+sum of $\prod_\delta \binom{k''_\delta}{k_\delta}$ over the ways to write
+$k'' = k + k'$ with $\sum_\delta k_\delta \delta = M$. That sum is at most
+$2^{\sum_\delta k''_\delta} \le 2^{|M + M'|}$, as every $\delta$ has an
+entry at least $1$; and when $M$ and $M'$ have disjoint supports, a
+$\delta$ with $k''_\delta > 0$ lies under one of them only, so there is at
+most one way, with binomials $1$. For the corner series, with $M := N
+(e_{\sy a, c} + e_{\sy b, d})$ and $M' := N' (e_{\sy a, c} + e_{\sy b,
+d})$, $r_x(N + N') \ge (N + N')!\, 4^{-N - N'}\, \frac{r_x(N)}{N!}\,
+\frac{r_x(N')}{N'!} \ge 4^{-N - N'}\, r_x(N)\, r_x(N')$.
+
+At $\FGoI$ the same computations apply to $L^0_x$, which is $\log Z$ with
+$\pf$ for $\er$; a test passes one of the points listed, all of which
+have a positive weight at $\emptyconf$, exactly when its weight at
+$\emptyconf$ and $L^0_x$ of the point are finite.
+\end{proof}
+
+Critical tests are rare: their corner series grow at an exact rate, and
+the transports of $v$ multiply these rates.
+
+\begin{lemma}[Critical tests]\label{types:lem-critical}
+Let $v$ be a ground finite flat point with $v(\emptyconf) < \infty$, and
+$x$ a test that passes $v$ at $\Ffin$.
+\begin{enumerate}
+\item If $x$ is critical at $(c, d)$, with $w := \gw{v}(c, d)$, the
+  numbers $N \ge 1$ with $r_x(N) > 0$ form a set $S$, closed under sums,
+  that contains every large multiple of its greatest common divisor, and
+  $r_x(N)^{1/N} \to 1/w$ as $N \to \infty$ in $S$.
+\item $x$ is not critical at two ground pairs $(c, d)$ and $(c', d')$ with
+  $c \ne c'$ and $d \ne d'$ for which $(c, d')$ and $(c', d)$ lie in
+  $\gr(v)$.
+\item $x$ is not critical at three ground pairs $(c_1, d_1)$, $(c_2,
+  d_2)$ and $(c_3, d_3)$, with distinct $c_k$ and distinct $d_k$, for
+  which $(c_2, d_1)$, $(c_3, d_2)$ and $(c_1, d_3)$ lie in $\gr(v)$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By Lemma~\ref{types:lem-weights}(5), $S$ is closed under sums, and it
+is not empty, as $x$ fails $(w + \epsilon) f_{cd}$. A set of positive
+integers closed under sums contains every large multiple of its greatest
+common divisor $g$, as finitely many of its elements already have the
+greatest common divisor $g$, and every large multiple of $g$ is a sum of
+them; say every $jg$ with $j \ge j_0$. The values $r_x(N)$ are
+finite, as $x$ passes $w f_{cd}$, so $a(N) := \log r_x(N) - N \log 4$ is
+finite on $S$, with $a(N + N') \ge a(N) + a(N')$. Fix $n \in S$. Every
+$N \in S$ with $N \ge j_0 g + n$ is $qn + r'$ with $q \ge 1$ and $r'$
+among the $n/g$ numbers $j_0 g, \dots, j_0 g + n - g$ of $S$; so $a(N) \ge
+q\, a(n) + a(r')$, and $\liminf a(N)/N \ge a(n)/n$ in $S$. So $a(N)/N$
+converges in $S$ to $\sup_{n \in S} a(n)/n$, which is Fekete's lemma, and
+so does $r_x(N)^{1/N} = 4\, e^{a(N)/N}$. As $\sum_N r_x(N)\, w^N$ is
+finite, $r_x(N)\, w^N \to 0$, and the limit is at most $1/w$; as $\sum_N
+r_x(N)\, (w + \epsilon)^N$ is infinite for every $\epsilon > 0$, and
+$r_x$ vanishes outside $S$, the limit is at least $1/(w + \epsilon)$.
+
+(2) Let $w_1$ and $w_2$ be the ground weights of $v$ at $(c, d)$ and
+$(c', d')$, and $b_1$ and $b_2$ the minima of $1$ and those at $(c, d')$
+and $(c', d)$. As $v$ is ground, its flows are its ground pairs with
+their ground weights, so the point $v' := w_1 f_{cd} + w_2 f_{c'd'} + b_1
+f_{cd'} + b_2 f_{c'd}$ has $L_x(v') \le L_x(v) < \infty$, by
+Lemma~\ref{types:lem-weights}(1). Let $K'$ be its four coordinates, $N
+\ge 1$, and $M := N (e_{\sy a, c} + e_{\sy a, c'} + e_{\sy b, d} + e_{\sy
+b, d'})$. The families of instances of the four flows with the count
+vector $M$ have $p$ instances of each of the first two flows and $N - p$
+of each of the others, for $0 \le p \le N$, so
+\begin{leftdisplay}
+M!\, [m^M]\, e^{P(v')} &= (N!)^4 \sum_p \frac{a^p\, b^{N - p}}{(p!\, (N -
+  p)!)^2} = (N!)^2 \sum_p \binom{N}{p}^2 a^p\, b^{N - p},
+\end{leftdisplay}
+with $a := w_1 w_2$ and $b := b_1 b_2 > 0$. By
+Lemma~\ref{types:lem-weights}(5) for disjoint supports, $[m^M]\,
+e^{T_{K'}(\er\, x)} \ge r_1(N)\, r_2(N)/(N!)^2$, with the corner series
+$r_1$ and $r_2$ of $x$ at $(c, d)$ and $(c', d')$. So, by
+Lemma~\ref{types:lem-pairing},
+\begin{leftdisplay}
+L_x(v') &\ge \log \sum_N r_1(N)\, w_1^N\, r_2(N)\, w_2^N \sum_p
+  \binom{N}{p}^2 \Bigl(\frac{b}{a}\Bigr)^{N - p}.
+\end{leftdisplay}
+If $x$ were critical at both pairs, then by~(1) the product $r_1(N)\,
+w_1^N\, r_2(N)\, w_2^N$ would be $e^{o(N)}$ along the large common
+multiples of the two divisors; and by the Cauchy--Schwarz inequality the
+inner sum is at least
+\begin{leftdisplay}
+\frac{1}{N + 1} \Bigl(\sum_p \binom{N}{p} (b/a)^{(N - p)/2}\Bigr)^2 &=
+  \frac{(1 + \sqrt{b/a})^{2N}}{N + 1},
+\end{leftdisplay}
+which grows exponentially.
+So $L_x(v') = \infty$, a contradiction.
+
+(3) In the same way, with the six coordinates of the six pairs, the
+weights $w_k$ of $v$ at $(c_k, d_k)$, the minima of $1$ and the weights at
+the other three pairs, $a := w_1 w_2 w_3$, $b$ the product of those
+minima, and $M := N \sum_k (e_{\sy a, c_k} + e_{\sy b, d_k})$: the
+families of instances with the count vector $M$ have $p$ instances of
+each $f_{c_k d_k}$ and $N - p$ of each of the other three flows, and
+\begin{leftdisplay}
+L_x(v') &\ge \log \sum_N \prod_{k=1}^3 r_k(N)\, w_k^N \sum_p
+  \binom{N}{p}^3 \Bigl(\frac{b}{a}\Bigr)^{N - p}.
+\end{leftdisplay}
+By H\"older's inequality the inner sum is at least $(1 +
+(b/a)^{1/3})^{3N}/(N + 1)^2$, which again grows exponentially.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{types:thm-bases-fin}.} (1) We argue at
+$\Ffin$; at $\FGoI$ the argument is the same, with the changes listed in
+Lemma~\ref{types:lem-weights}, the tests $\emptyconf + \infty\, [\sy
+a^+(c)]$, $\emptyconf + \infty\, [\sy b^-(d)]$ and $\emptyconf + \lambda\,
+[\sy a^+(c), \sy b^-(d)]$, and the points $\emptyconf + t\, [\sy a^-(c)]$,
+$\emptyconf + t\, [\sy b^+(d)]$ and $\emptyconf + w' f_{cd}$. Let $(c, d)$
+have the ground weight $w \in (0, \infty)$, and let $X$ be a test basis of
+$\cl\eqto{v}$ with at most two tests. The test $\infty\, [\sy a^+(c)]$
+passes $v$, as no flow instance can have its literal $\sy b^+$ linked, so
+that $v$ meets it in the augmentation $v(\emptyconf)$; and it fails $t\,
+[\sy a^-(c)]$ for every $t > 0$. So for each $t > 0$ some test of $X$
+fails $t\, [\sy a^-(c)]$. By Lemma~\ref{types:lem-weights}(2) the $t$ at
+which a test fails form an up-set, so, $X$ being finite, some $S \in X$
+fails $t\, [\sy a^-(c)]$ for every $t > 0$; likewise some $S' \in X$ fails
+$t\, [\sy b^+(d)]$ for every $t > 0$. Every test that passes $v$ passes $w
+f_{cd}$, by Lemma~\ref{types:lem-weights}(1), with $w f_{cd}$ written as
+$\sum_F v(F) f_{cd}$ over the flows $F$ of $v$ of which $(c, d)$ is an
+instance; so $S \ne S'$, by Lemma~\ref{types:lem-weights}(3), and $X =
+\{S, S'\}$. By Lemma~\ref{types:lem-weights}(2), with $Q = \{(c, d)\}$, no
+clause of $\er\, S$ with a nonzero weight has a ground instance on the two
+coordinates with more literals of $\sy b$ than of $\sy a$; so, by
+Lemma~\ref{types:lem-weights}(3), $S$ passes $w' f_{cd}$ for every $w' <
+1/\rho_{11}$, where $w \rho_{11} < 1$; and so does $S'$, with $\sy a$ and
+$\sy b$ exchanged. So both pass $w' f_{cd}$ for some $w' > w$, and $w'
+f_{cd} \in \pol(X) = \cl\eqto{v}$. But the reverse probe $\lambda\, [\sy
+a^+(c), \sy b^-(d)]$ with $\lambda w < 1 \le \lambda w'$ passes $v$ and
+fails $w' f_{cd}$ (Proposition~\ref{focus:reverse-probe}).
+
+(2) Let $F = [\sy a^-(p), \sy b^+(p')]$, and $V$ the set of the variables
+of both $p$ and $p'$. A ground pair $(t, t')$ is an instance of $F$
+exactly when $t = p[\sigma]$ and $t' = p'[\sigma']$ with $\sigma$ and
+$\sigma'$ equal on $V$. So $\gr(F)$ is the union, over the ground
+substitutions $\kappa$ on $V$, of the products $A_\kappa \times B_\kappa$
+of the sets of the instances of $p$ and of $p'$ by substitutions that
+extend $\kappa$; the sets $A_\kappa$ are pairwise disjoint, and so are the
+$B_\kappa$, as an instance of a term determines the substitution on its
+variables. As each product is a complete bipartite graph, $C(F)$ is the
+set of the nonnegative rational vectors that vanish outside the
+coordinates $(\sy a, t)$, $t \in A_\kappa$, and $(\sy b, t')$, $t' \in
+B_\kappa$, and have the same sum over $A_\kappa$ and over $B_\kappa$ for
+each $\kappa$. This is the cone $K'$ of the halves for the map $L$ that
+records the entries at the other coordinates and, for each $\kappa$, the
+difference of the two sums. Let $x_\pm$ be the tests of these halves, and
+\begin{leftdisplay}
+x_{\mathrm{mass}} &:= [\sy a^+(y)] + \sum_{l \ge 1} l^{-2} w_0^{-l}\,
+  [\sy b^-(y_1), \dots, \sy b^-(y_l)],
+\end{leftdisplay}
+with distinct variables. Against a point $u$ without plain terms whose
+clauses with literals are flows, of the total weight $T_u$, the classes
+with literals of $u + x_{\mathrm{mass}}$ are \emph{fans}: one instance of
+a clause $[\sy b^-(y_1), \dots, \sy b^-(y_l)]$, $l$ flow instances linked
+to it, and $l$ instances of $[\sy a^+(y)]$ linked to these, as each flow
+has one literal of each symbol and $[\sy a^+(y)]$ has one literal. They
+are solvable, as every variable of a test instance is bound once, and
+their automorphisms fix the positions of the one clause with $l$
+literals, so they are trivial. So the classes with $l$ flows correspond
+to the sequences of $l$ flows of $u$, and
+\begin{leftdisplay}
+L_{x_{\mathrm{mass}}}(u) &= \sum_{l \ge 1} l^{-2} \Bigl(\frac{T_u}{w_0}
+  \Bigr)^l,
+\end{leftdisplay}
+which is finite exactly when $T_u \le w_0$, and is $\pi^2/6$ at $v$. If
+$\er\, u$ has a clause $E$ with $k \ge 2$ literals of $\sy a$, $k$ of $\sy
+b$ and a nonzero weight, then $N$ instances of $E$, one instance of the
+clause of $x_{\mathrm{mass}}$ with $kN$ literals and $kN$ instances of
+$[\sy a^+(y)]$, linked in any way that respects the symbols, form accepted
+interactions; from the $(kN)!^2$ link structures on numbered instances and
+the $N!\, (kN)!$ numberings, their classes have the total weight $(kN)!\,
+(kN)^{-2} w_0^{-kN}\, \sigma^N / N!$, with $\sigma$ the weight of $E$ in
+$\er\, u$, which is unbounded in $N$; so
+$u$ fails $x_{\mathrm{mass}}$, and likewise with $\pf\, u$ at $\FGoI$.
+
+At $\Ffin$, the three tests pass $v$: $x_\pm$ have no class with literals
+against $v$, by the halves, as $C(v) = C(F)$, and $x_{\mathrm{mass}}$
+meets $v$ in the augmentation $s + \pi^2/6$. Every point $u$ of the set
+$Y_F$ of the theorem is in $\cl\eqto{v}$: a test $x$ that passes $v$ has
+$\aug(\lfree(x)) + L_x(v) < \infty$, and $L_x(u) \le L_x(v)$ by
+Lemma~\ref{types:lem-weights}(1), with every flow of $\er\, u$ given to
+$F$. Conversely, let $u$ pass the three tests. Then $\aug(\lfree(u)) <
+\infty$, and, by the halves, every ground instance of a clause of $\er\,
+u$ with literals and a nonzero weight has its count vector in $C(F)$. As
+these vectors have as many literals of $\sy a$ as of $\sy b$, such a
+clause has $k$ literals of each symbol. For $k = 1$ it is a flow whose
+ground instances are instances of $F$, so it is an instance of $F$
+(Lemma~\ref{focus:fresh}(2)); $k \ge 2$ is excluded by
+$x_{\mathrm{mass}}$, which then bounds the total weight by $w_0$. So
+$\pol(\{x_+, x_-, x_{\mathrm{mass}}\}) = Y_F = \cl\eqto{v}$, and, with~(1),
+the test number is $3$.
+
+At $\FGoI$, let $0 < s < \infty$. The same three tests pass $v$, with the
+weights $s$, $s$ and $s + \pi^2/6$ at $\emptyconf$. A point $u$ that
+passes them has $0 < u(\emptyconf) < \infty$, from $x_+$, and, as above
+with $\pf\, u$, the clauses with literals and nonzero weights of $\pf\,
+u$ are flows that are instances of $F$, of the total weight at most $w_0$.
+Such a point meets every test $x$ that passes $v$ with the weight
+$x(\emptyconf) + u(\emptyconf) + L^0_x(u) \le x(\emptyconf) +
+u(\emptyconf) + L^0_x(v) < \infty$ at $\emptyconf$, by
+Lemma~\ref{types:lem-weights}(1), and this weight is positive. Let now $s
+= 0$ and $F = f_{cd}$ be ground. The tests $\emptyconf + x_+$,
+$\emptyconf + x_-$ and $x_{\mathrm{mass}}$ pass $v$, with the weights
+$1$, $1$ and $\pi^2/6$ at $\emptyconf$. A point $u$ that passes them has
+$u(\emptyconf) < \infty$ and $\pf\, u = u(\emptyconf)\, \emptyconf + T
+f_{cd}$ with $T \le w_0$, up to clauses of the weight $0$, as the only
+flow that is an instance of $f_{cd}$ is $f_{cd}$; and, from
+$x_{\mathrm{mass}}$, $u(\emptyconf) > 0$ or $T > 0$. Let $x$ pass $v$, so
+that $x(\emptyconf) + L^0_x(v) \in (0, \infty)$. Then $x$ meets $u$ with
+the weight $x(\emptyconf) + u(\emptyconf) + L^0_x(T f_{cd})$ at
+$\emptyconf$, which is finite by Lemma~\ref{types:lem-weights}(1), and
+positive: $u(\emptyconf) > 0$, or $x(\emptyconf) > 0$, or a class of $v
++ \pf\, x$ with literals has a positive weight, and the same class with
+$T f_{cd}$ in place of $w_0 f_{cd}$ has its weight multiplied by a power
+of $T/w_0 > 0$. In both cases the three tests form a test basis, and,
+with~(1), the test number is $3$. When $s = 0$ and $F$ is not ground, its
+ground instances, all of the ground weight $w_0$, are infinitely many,
+and~(4) applies.
+
+(3) Let $K$ be the set of the coordinates $(\sy a, c_i)$ and $(\sy b,
+d_j)$. As every pair $(c_i, d_j)$ is a flow of $v$, $C(v)$ is the set of
+the nonnegative rational vectors on $K$ with the same sum at the
+coordinates of $\sy a$ and of $\sy b$, as such an integral vector is a sum
+of count vectors of pairs, matching its literals one by one. This is the
+cone $K'$ of the halves for the map $L$ that records the entries outside
+$K$ and the difference of the two sums. Let $\varphi > 0$ with $\varphi
+\sum_{i, j} w_{ij} < 1$, assume $m \le n$, the other case being the same
+with columns for rows, and let
+\begin{leftdisplay}
+x_\pm &:= \sum_{\gamma \in \Lambda_\pm} \infty\, [\gamma] + \varphi
+  \sum_{i, j} [\sy a^+(c_i), \sy b^-(d_j)], \\
+y_i &:= [\sy a^+(c_i)] + \sum_j \sum_{l \ge 1} l^{-2} w_{ij}^{-l}\, [\sy
+  b^-(d_j)^l] \qquad (i \le m),
+\end{leftdisplay}
+where $[\sy b^-(d)^l]$ has $l$ literals $\sy b^-(d)$. By the halves, the
+clauses of the weight $\infty$ do not enter the classes of $v + x_\pm$,
+as the probes have their count vectors in $C(v)$. By
+Lemma~\ref{types:lem-pairing}, $L_{x_\pm}(v) = \log Z(P, \varphi A B)$,
+where $P := \sum_{i, j} w_{ij}\, \alpha_i \beta_j$, $A := \sum_i \alpha_i$
+and $B := \sum_j \beta_j$, for the variables $\alpha_i$ and $\beta_j$ of
+the coordinates. For $M$ with $n'$ literals of each symbol, $M!\, [m^M]\,
+e^{\varphi A B} = \varphi^{n'} n'!$, and the sum of $[m^M]\, e^P$ over
+these $M$ is $(\sum_{i, j} w_{ij})^{n'}/n'!$; so $Z(P, \varphi AB) =
+\sum_{n'} (\varphi \sum_{i, j} w_{ij})^{n'}$, which is finite. Against a
+point $u'$ without plain terms whose clauses with literals are flows
+$f_{c_i d_j}$ of the weights $w'_{ij}$, the classes with literals of $u' +
+y_i$ are fans, as for $x_{\mathrm{mass}}$, with one clause $[\sy
+b^-(d_j)^l]$ and $l$ flows from $c_i$, the only flows whose literal $\sy
+a^-$ finds a partner; so
+\begin{leftdisplay}
+L_{y_i}(u') &= \sum_j \sum_{l \ge 1} l^{-2} \Bigl(\frac{w'_{ij}}{w_{ij}}
+  \Bigr)^l,
+\end{leftdisplay}
+which is finite exactly when $w'_{ij} \le w_{ij}$ for every $j$, and is
+$n \pi^2/6$ at $v$. So the $m + 2$ tests pass $v$. Every point of the set
+$Y$ of the theorem is in $\cl\eqto{v}$, by
+Lemma~\ref{types:lem-weights}(1), as in~(2). Conversely, let $u$ pass the
+$m + 2$ tests. Then $\aug(\lfree(u)) < \infty$, and, by the halves, every
+ground instance of a clause $E$ of $\er\, u$ with literals and a nonzero
+weight has its count vector in $C(v)$, and so its coordinates in the
+finite set $K$; so $E$ is ground, as a variable in a literal would give
+infinitely many ground instances, and $E$ has $k$ literals $\sy a^-(c_i)$
+and $k$ literals $\sy b^+(d_j)$. Its count vector is a sum of $k$ count
+vectors of pairs, so for $k \ge 2$ Lemma~\ref{types:lem-weights}(4), with
+the probes of $x_+$, gives $L_{x_+}(u) = \infty$. So the clauses with
+literals of $\er\, u$ are flows $f_{c_i d_j}$, and the tests $y_i$ bound
+their weights by $w_{ij}$: $u \in Y$. So the $\min(m, n) + 2$ tests form
+a test basis, and $\cl\eqto{v} = Y$.
+
+For the lower bound, let $X$ be a finite test basis. As in~(1), some $S
+\in X$ fails $t\, [\sy a^-(c_1)]$ for every $t > 0$, some $S' \in X$ fails
+$t\, [\sy b^+(d_1)]$ for every $t > 0$, and $S \ne S'$. If a clause of
+$\er\, S$ with a nonzero weight had a ground instance on $K$ with $j \ge
+1$ more literals of $\sy b$ than of $\sy a$, with the count vector
+$\gamma$, then $\gamma + j\, e_{\sy a, c_1}$ would be a nonnegative vector
+on $K$ with equal sums, so a sum of count vectors of pairs, against
+Lemma~\ref{types:lem-weights}(2), with $Q$ the set of the $mn$ pairs. So,
+by Lemma~\ref{types:lem-weights}(3) at each pair $(c_i, d_j)$, $S$ passes
+$(w_{ij} + \epsilon) f_{c_i d_j}$ for some $\epsilon > 0$, and it is
+critical nowhere; and likewise $S'$. For each pair, the reverse probe
+$\lambda\, [\sy a^+(c_i), \sy b^-(d_j)]$ with $\lambda w_{ij} < 1 \le
+\lambda (w_{ij} + \epsilon)$ passes $v$ and fails $(w_{ij} + \epsilon)
+f_{c_i d_j}$, so some test of $X$ fails this point. The $\epsilon$ at
+which a test fails form an up-set, by Lemma~\ref{types:lem-weights}(1),
+so some test $x_{ij} \in X$ fails it for every $\epsilon > 0$; as $x_{ij}$
+passes $w_{ij} f_{c_i d_j}$, by the same lemma, it is critical at $(c_i,
+d_j)$, and $x_{ij} \notin \{S, S'\}$. By
+Lemma~\ref{types:lem-critical}(2), as all the pairs lie in $\gr(v)$, no
+two pairs at which one test is critical lie in different rows and
+different columns; so these pairs lie in one row or in one column, since
+if two of them share a row, a third shares a row or a column with each of
+them, and so the row. Fewer than $\min(m, n)$ rows and columns leave out
+some row $i$ and some column $j$, and then no test is critical at $(c_i,
+d_j)$. So $|X| \ge \min(m, n) + 2$.
+
+(4) Let $X$ be a finite test basis, and $w_{\min}$ the least weight of a
+flow of $v$. For each $x \in X$ with $x(\emptyconf) = 0$, $L^0_x(v) > 0$,
+as $x$ passes $v$; so $\pf\, x + v$ has an accepted interaction
+$\Gamma_x$ with literals and a nonzero weight. Compose a unifier of its
+equations with a substitution that sends the remaining variables to ground
+terms, and let $Q_x$ be the set of the ground pairs that its flow
+instances then get. Let $Q$ be the union of these finite sets, and $u :=
+\sum_{q \in Q} \epsilon f_q$ with $\epsilon := w_{\min}/|Q|$, or $u := 0$
+if $Q$ is empty. Give each $q \in Q$ a flow of $v$ of which it is an
+instance; each flow gets weights of the total at most $w_{\min}$, so
+$L^0_x(u) \le L^0_x(v) < \infty$ for every $x \in X$, by
+Lemma~\ref{types:lem-weights}(1), and $x$ meets $u$ with the finite weight
+$x(\emptyconf) + L^0_x(u)$ at $\emptyconf$. This weight is positive: if
+$x(\emptyconf) = 0$, replacing each flow instance of $\Gamma_x$ by an
+instance of the flow $f_q$ of $u$ with its ground pair $q$ gives an
+accepted interaction of $\pf\, x + u$ with literals and a nonzero weight
+(Lemma~\ref{flows:replace}). So $u \in \pol(X) = \cl\eqto{v}$. But
+$u(\emptyconf) = 0$, and the finite set $\gr(u) = Q$ misses a ground pair
+with a ground weight in $(0, \infty)$ in $v$; so $u \notin \cl\eqto{v}$,
+by Theorem~\ref{thm:order}(2), a contradiction.
+
+(5) If $v(\emptyconf) = \infty$, every test meets $v$ in an outcome with
+the weight $\infty$ at $\emptyconf$, and so fails $v$ at both foci; the
+empty set is a test basis. Let $v = s\emptyconf + \infty\, F$ with $s <
+\infty$, and $x_\pm$ the tests of~(2). As every class of $v + \er\, x$
+with literals and a nonzero weight has the weight $\infty$, a test $x$
+passes $v$ exactly when $\aug(\lfree(x)) < \infty$ and $C(x) \cap C(F) =
+\{0\}$ (Lemma~\ref{types:lem-balancing}(1)). So the points $u$ with
+$\aug(\lfree(u)) < \infty$ and $C(u) \subseteq C(F)$ are in
+$\cl\eqto{v}$, and by the halves they are the points that pass $x_+$ and
+$x_-$, which pass $v$. One test $x$ does not suffice, nor does the empty
+set: for a ground instance $(c, d)$ of $F$, the tests $\infty\, [\sy
+a^+(c)]$ and $\infty\, [\sy b^-(d)]$ pass $v$, so the points $t\, [\sy
+a^-(c)]$ and $t\, [\sy b^+(d)]$, for $t > 0$, are not in $\cl\eqto{v}$,
+and $x$ would fail them all; by Lemma~\ref{types:lem-weights}(2), as
+$\aug(\lfree(x)) < \infty$, some clauses of $\er\, x$ with nonzero weights
+would have ground instances with the count vectors $k\, e_{\sy a, c}$
+and $l\, e_{\sy b, d}$, and then $kl\, (e_{\sy a, c} + e_{\sy b, d})$
+would be a nonzero vector of $C(x) \cap C(F)$. \qed
+
+\emph{The paragraph ``Conflicts''.} Let $v$ be ground with
+$v(\emptyconf) < \infty$, and $X$ a finite test basis. As in the lower
+bound of~(3), each pair $(c, d)$ with $\gw{v}(c, d) \in (0, \infty)$ has a
+test of $X$ that is critical there, and by Lemma~\ref{types:lem-critical}
+no test is critical at the two pairs of a rectangle conflict, nor at the
+three pairs $(c_k, d_k)$ of the cycle. If $\gr(v)$ is the cycle, the pairs
+$(c_1, d_2)$, $(c_2, d_3)$ and $(c_3, d_1)$ are not in it, so no two of
+the three pairs form a rectangle conflict; with finite weights at all six
+pairs, $\gr(v)$ has no rectangle conflict at all, while two critical tests
+are needed. If the four pairs $(c, d)$, $(c', d')$, $(c, d')$ and $(c',
+d)$ of a rectangle conflict have ground weights in $(0, \infty)$, let $S$
+and $S'$ be tests of $X$ that fail $t\, [\sy a^-(c)]$ and $t\, [\sy
+b^+(d)]$ for every $t > 0$, as in~(1). A ground instance, on the two
+coordinates of one of the four pairs $(c'', d'')$, with $k$ literals of
+$\sy a$ and $k + j$ of $\sy b$, $j \ge 1$, has a count vector $\gamma$ for
+which $\gamma + j\, e_{\sy a, c}$ is the sum of $k$ count vectors of
+$(c'', d'')$ and $j$ of $(c, d'')$, two pairs of the rectangle; so, by
+Lemma~\ref{types:lem-weights}(2) with $Q$ the four pairs, and~(3), $S$ is
+critical at none of the four pairs, and likewise $S'$. With the two
+distinct tests that are critical at $(c, d)$ and at $(c', d')$, $X$ has at
+least four tests. \qed
+
+\emph{Proof of Theorem~\ref{types:thm-bases-one}.} (1) Let $x$ be a test
+that passes $v$, and for $\rho \in (0, 1]$ let $L(\rho)$ be the total
+weight of the classes with literals of $x + \rho\, v_{\fl}$. These are the
+classes of $x + v_{\fl}$, with their weights multiplied by powers of
+$\rho$, so $L$ is nondecreasing, and $L(1) < \infty$ as $x$ passes $v$.
+The point $u_\rho := (s + L(1) - L(\rho))\, \emptyconf + \rho\, v_{\fl}$
+is a finite flat point, and $x$ meets it in $\lfree(x) + (s + L(1) -
+L(\rho))\, \emptyconf$ plus the classes with literals of $x + \rho\,
+v_{\fl}$, whose residuals are those of the classes of $x + v_{\fl}$ with
+nonzero weights. At $\Fone$ the augmentation is that of $x \circ v$,
+which is $1$. At $\Fe$, $x \circ v = \emptyconf$ forces these residuals to
+be $\emptyconf$ and $\lfree(x)$ to be $x(\emptyconf)\, \emptyconf$, up to
+clauses of the weight $0$, so $x \circ u_\rho = x \circ v = \emptyconf$.
+So $x$ passes every $u_\rho$. For $\rho < 1$, the ground weight of
+$u_\rho$ at a ground pair with $\gw{v}(c, d) \in (0, \infty)$ is $\rho\,
+\gw{v}(c, d)$, so $u_\rho \notin \cl\eqto{v}$, by
+Theorem~\ref{thm:order}(3). So neither one test nor the empty set is a
+test basis.
+
+(2) Let $\ell$ be the set of the nonnegative multiples of $e_{\sy a, c} +
+e_{\sy b, d}$: the cone $K'$ of the halves for the map $L$ that records the
+entries at the other coordinates and the difference of the entries at
+$(\sy a, c)$ and $(\sy b, d)$. Let $\mu \in (0, 1/w_0)$ with $-\log(1 -
+\mu w_0) = 1 - s$, and
+\begin{leftdisplay}
+B &:= (1 - s)\, \emptyconf + \sum_{\gamma \in \Lambda_-} \infty\,
+  [\gamma], &
+C &:= \mu\, [\sy a^+(c), \sy b^-(d)] + \sum_{\gamma \in \Lambda_+}
+  \infty\, [\gamma].
+\end{leftdisplay}
+By the halves and Proposition~\ref{focus:reverse-probe}, $v$ meets $B$
+and $C$ in $\emptyconf$, so both pass $v$ at both foci. Let $u$ pass them
+at $\Fone$. By the halves, no ground instance of a clause of $\er\, u$
+with literals and a nonzero weight has its count vector in $\Lambda_-
+\cup \Lambda_+$; so all these count vectors lie in $\ell$, and these
+clauses are ground, with $k$ literals $\sy a^-(c)$ and $k$ literals $\sy
+b^+(d)$. For $k \ge 2$, Lemma~\ref{types:lem-weights}(4), with the probe
+of $C$, gives $L_C(u) = \infty$. So $\er\, u = \aug(\lfree(u))\,
+\emptyconf + w' f_{cd}$, up to clauses of the weight $0$, and $B$ and
+$C$ meet $u$ in the augmentations $1 - s + \aug(\lfree(u))$ and
+$\aug(\lfree(u)) - \log(1 - \mu w')$, the latter $\infty$ if $\mu w' \ge
+1$ (Proposition~\ref{focus:reverse-probe}). Both are $1$ exactly when
+$\aug(\lfree(u)) = s$ and $w' = w_0$, that is, when $\er\, u = v$. As the
+verdict of $\Fone$ depends only on $\er\, u$ (Lemma~\ref{lem:erasure}(3)),
+$\pol(\{B, C\}) = \{u \mid \er\, u = v\} = \cl_{\Fone}\eqto{v}$. At $\Fe$,
+a point $u$ that passes $B$ and $C$ passes them at $\Fone$, so $\er\, u =
+v$. A clause of $u$ without literals other than $\emptyconf$, with a
+nonzero weight, would be a class of its own in $B \circ u$; and a clause
+with literals and a plain term, with a nonzero weight, would leave its
+plain terms in the residual of the class of one of its instances and one
+instance of the probe of $C$. So $u$ has no plain terms, and $u = \er\,
+u = v$. With~(1), the test number is $2$ at both foci.
+
+(3) Let $\Lambda_\pm$, $\varphi$ and the probes be as in
+Theorem~\ref{types:thm-bases-fin}(3), with $\varphi$ so small that $P :=
+-\log(1 - \varphi \sum_{i, j} w_{ij}) < 1 - s$; let $m \le n$, the other
+case being the same with columns, $c > 0$ with $c n \pi^2/6 < 1 - s$, and
+\begin{leftdisplay}
+x'_- &:= (1 - s)\, \emptyconf + \sum_{\gamma \in \Lambda_-} \infty\,
+  [\gamma], \\
+x'_+ &:= (1 - s - P)\, \emptyconf + \sum_{\gamma \in \Lambda_+}
+  \infty\, [\gamma] + \varphi \sum_{i, j} [\sy a^+(c_i), \sy b^-(d_j)],
+  \\
+y'_i &:= \Bigl(1 - s - \frac{c n \pi^2}{6}\Bigr)\, \emptyconf + [\sy
+  a^+(c_i)] + c \sum_j \sum_{l \ge 1} l^{-2} w_{ij}^{-l}\, [\sy
+  b^-(d_j)^l] \qquad (i \le m).
+\end{leftdisplay}
+By the computations of Theorem~\ref{types:thm-bases-fin}(3), they meet
+$v$ in the augmentation $1$. Let $u$ pass them at $\Fone$. By the halves,
+the count vectors of the ground instances of the clauses of $\er\, u$
+with literals and nonzero weights are not in $\Lambda_-$, so no class of
+$u + x'_-$ has an instance of a clause of the weight $\infty$, and
+$x'_-$ gives $\aug(\lfree(u)) = s$. As in
+Theorem~\ref{types:thm-bases-fin}(3), $x'_+$ leaves only clauses $f_{c_i
+d_j}$, with weights $w'_{ij}$. Then $y'_i$ meets $u$ in the augmentation
+$1 - c n \pi^2/6 + c \sum_j g(w'_{ij}/w_{ij})$, where $g(r) := \sum_{l
+\ge 1} l^{-2} r^l$ is finite exactly for $r \le 1$, and strictly
+increasing there, with $g(1) = \pi^2/6$. So $\sum_j g(w'_{ij}/w_{ij}) = n
+g(1)$ forces $w'_{ij} = w_{ij}$ for every $j$. So $\er\, u = v$, and the
+$\min(m, n) + 2$ tests form a test basis of $\cl_{\Fone}\eqto{v} = \{u
+\mid \er\, u = v\}$.
+
+(4) Let $F = [\sy a^-(p), \sy b^+(p')]$, and $\Lambda_\pm$ the halves of
+$C(F)$ of Theorem~\ref{types:thm-bases-fin}(2). Choose two substitutions
+$\sigma_1$ and $\sigma_2$ that put symbols for the variables of $F$, each
+injective, with $\sigma_1(y) \ne \sigma_2(y)$ for every variable $y$, and
+let $(t_j, t'_j) := (p[\sigma_j], p'[\sigma_j])$ be the ground pairs of
+$F[\sigma_1]$ and $F[\sigma_2]$. For a point $u$ without plain terms whose
+clauses with literals are flows, let $G_u$ be the $2 \times 2$ matrix
+whose entry $(j, l)$ is the sum of the weights of the flows of $u$ of
+which $(t_j, t'_l)$ is an instance. The test $\pi := \mu\, [\sy a^+(t_1),
+\sy b^-(t'_1)] + \mu\, [\sy a^+(t_2), \sy b^-(t'_2)]$, with $\mu > 0$,
+meets such a point in classes of cycles in which $n$ flow instances
+alternate with $n$ probe instances, as in
+Proposition~\ref{focus:reverse-probe}; a flow instance between two probe
+instances with the indices $j$ and $l$ meets $t_j$ and $t'_l$, and the
+equations of different flow instances share no variable. So the classes
+of cycles with $n$ flow instances have the total weight $\mathrm{tr}((\mu
+G_u)^n)/n$, and
+\begin{leftdisplay}
+L_\pi(u) &= \Phi(G_u) := \sum_{n \ge 1} \frac{\mathrm{tr}\bigl((\mu
+  G_u)^n\bigr)}{n}.
+\end{leftdisplay}
+The entries of $G_v$ are at most $w_0$, so $\Phi(G_v) \le -\log(1 - 2\mu
+w_0)$; choose $\mu$ with $\Phi(G_v) < 1 - s$, $c > 0$ with $c \pi^2/6 <
+1 - s$, and let
+\begin{leftdisplay}
+x'_- &:= (1 - s)\, \emptyconf + \sum_{\gamma \in \Lambda_-} \infty\,
+  [\gamma], \\
+x'_+ &:= \bigl(1 - s - \Phi(G_v)\bigr)\, \emptyconf + \sum_{\gamma \in
+  \Lambda_+} \infty\, [\gamma] + \pi, \\
+x'_{\mathrm{mass}} &:= \Bigl(1 - s - \frac{c \pi^2}{6}\Bigr)\,
+  \emptyconf + [\sy a^+(y)] + c \sum_{l \ge 1} l^{-2} w_0^{-l}\, [\sy
+  b^-(y_1), \dots, \sy b^-(y_l)].
+\end{leftdisplay}
+By the halves, as the probes have their count vectors in $C(F)$, and by
+the fans of Theorem~\ref{types:thm-bases-fin}(2), they meet $v$ in the
+augmentation $1$. Let $u$ pass them at $\Fone$. As in~(3) and in
+Theorem~\ref{types:thm-bases-fin}(2), $\aug(\lfree(u)) = s$, and the
+clauses with literals and nonzero weights of $\er\, u$ are flows that are
+instances of $F$, of a total weight $T$ with $c \sum_l l^{-2}
+(T/w_0)^l = c \pi^2/6$, so $T = w_0$; and $x'_+$ then gives $\Phi(G_{\er\,
+u}) = \Phi(G_v)$. A pair $(t_j, t'_l)$ that is not an instance of $F$ has
+the weight $0$ in $\er\, u$ and in $v$, and the others have $w_0$ in $v$
+and at most $T = w_0$ in $\er\, u$; so $G_{\er\, u} \le G_v$ entry by
+entry. As $\Phi$ is nondecreasing in each entry, and its first term is
+$\mu\, \mathrm{tr}\, G$, $\Phi(G_v) - \Phi(G_{\er\, u}) \ge \mu\,
+(\mathrm{tr}\, G_v - \mathrm{tr}\, G_{\er\, u})$; so $\mathrm{tr}\,
+G_{\er\, u} = 2 w_0$, and every flow $E$ of $\er\, u$ with a nonzero
+weight has both $(t_1, t'_1)$ and $(t_2, t'_2)$ among its instances. Let
+$E = F[\tau]$. For each variable $y$ of $F$, the term $y[\tau]$ has the
+two distinct symbols $\sigma_1(y)$ and $\sigma_2(y)$ among its instances,
+so it is a variable; and distinct variables $y$ and $y'$ give distinct
+variables, as $\sigma_1(y) \ne \sigma_1(y')$. So $E$ is a variant of $F$,
+that is, $F$; so $\er\, u = v$, and as in~(2) the three tests form a test
+basis of $\cl_{\Fone}\eqto{v}$. \qed
+
+\emph{Proof of Proposition~\ref{types:prop-constants}.} We work at $\Fe$.
+Write $U := \pol(G)$ and $u_{\sy e} := [\sy e^+(c_0)]$; recall $c_0 = \nil$
+and $c_1 = (\nil, \nil)$.
+
+\emph{The tests $X_{\sy e}$.} They pass $u_{\sy e}$, and a point $r$ of
+$\{\sy e\}$ that passes them is $u_{\sy e}$. By the proof of
+Proposition~\ref{types:prop-one-variable}, the first test gives $r =
+\delta\, \emptyconf + \sum_s \rho_s [\sy e^+(s)]$ with $\delta + p S^3 =
+p$, where $S := \sum_s \rho_s$. The other two give $\delta + A_0 = 1$ and
+$A_1 = 0$, with $A_i$ the sum of the $\rho_s$ over the terms $s$ that
+unify with $c_i$. So no $s$ with $\rho_s > 0$ is a variable, and those
+that unify with $\nil$ are $\nil$. As $A_0 \le S$, $\delta \ge 1 - S$, and,
+as in that proof, $S = 1$, $\delta = 0$ and $A_0 = 1$; so $r = u_{\sy
+e}$.
+
+\emph{Staging.} For $z \in \{z_0, z_=, h\}$, $x \in X_{\sy c}$, $x' \in
+X_{\sy a} \cup X_{\sy b} \cup \{z_{\ne}\}$ and a point $q$ of $\{\sy a,
+\sy b, \sy c\}$, staging (\compIII, Lemma ``Three rules'', (X2)) gives
+\begin{leftdisplay}
+(z + x) \circ q &= x \circ (z + q)_{\{\sy a, \sy b\}}, &
+(x' + [\sy c^-(c_0)]) \circ q &= x' \circ ([\sy c^-(c_0)] + q)_{\{\sy
+  c\}},
+\end{leftdisplay}
+as $x$ has no literal on $\{\sy a, \sy b\}$ and $x'$ none on $\{\sy c\}$.
+
+\emph{The point $g$ is in $U$.} Each clause of $z$ has one literal of $\sy
+a$ and one of $\sy b$, and in $g$ only $[\sy a^+(c_0), \sy c^+(c_0)]$ has
+a literal of $\sy a$ and only $[\sy b^+(c_0)]$ one of $\sy b$. So the
+accepted interactions of $z + g$ on $\{\sy a, \sy b\}$ consist of a clause
+$[\sy a^-(s), \sy b^-(s')]$ of $z$ and one instance of each clause of $g$,
+and they are solvable exactly when $s$ and $s'$ unify with $c_0$
+together, which holds for $z_0$ and $z_=$ and fails for the clauses of
+$J$. So $(z + g)_{\{\sy a, \sy b\}} = u_{\sy c}$ for the three $z$, as
+$h$ gives $\frac12 + \frac12$, and $(z + x) \circ g = x \circ u_{\sy c} =
+\emptyconf$. Likewise $([\sy c^-(c_0)] + g)_{\{\sy c\}} = u_{\sy a} +
+u_{\sy b}$; a test of $X_{\sy a}$ meets it in its outcome against $u_{\sy
+a}$, as $u_{\sy b}$ has a literal that the test cannot link, which is
+$\emptyconf$, and so for $X_{\sy b}$; and $z_{\ne}$ meets $u_{\sy a} +
+u_{\sy b}$ in one class of the weight $1$ and the residual $\emptyconf$.
+
+\emph{A point outside $U$.} Let $k \ne k'$ be symbols other than $\nil$,
+and $E := [\sy a^+(k), \sy b^+(k'), \sy c^+(k)]$. The terms $k$ and $k'$
+are bad, so $[\sy a^-(k), \sy b^-(k')]$ is a clause of $J$, and with an
+instance of $E$ it forms an accepted interaction of $h + g + E$ on $\{\sy
+a, \sy b\}$ with the residual $[\sy c^+(k)]$ and the weight $1$. So
+$(h + g + E)_{\{\sy a, \sy b\}}$ has a weight at least $1$ at $u_{\sy c}$,
+from $g$, and at $[\sy c^+(k)]$. Against the first test of $X_{\sy c}$,
+its clause with three literals forms classes with the residual
+$\emptyconf$ with three instances of $u_{\sy c}$, of a weight at least
+$p$, and with two instances of $u_{\sy c}$ and one of $[\sy c^+(k)]$, of a
+weight at least $p$; with the weight $1 - p$ of $\emptyconf$, the outcome
+has a weight above $1$ at $\emptyconf$. So $g + E$ fails a test of $G$.
+
+\emph{A point in $U$.} Let $J_{\sy a} := [\sy a^+(k), \sy c^+(k)]$. In an
+accepted interaction of $z + g + J_{\sy a}$ on $\{\sy a, \sy b\}$, the
+literal $\sy a^+(k)$ of an instance of $J_{\sy a}$ is linked to a clause
+$[\sy a^-(s), \sy b^-(s')]$ of $z$ whose literal of $\sy b$ is linked to
+$[\sy b^+(c_0)]$, the only clause with a literal of $\sy b$; so $s$
+unifies with $k$ and $s'$ with $c_0$, together, which fails for $z_0$, for
+$z_=$, as $k \ne \nil$, and for the clauses of $J$, as $s'$ is bad.
+Likewise $\sy c^+(k)$ does not unify with $\sy c^-(c_0)$. So $J_{\sy a}$
+enters no class in the computations for $g$, and $g + J_{\sy a} \in U$.
+
+\emph{Tests without $k'$.} Let $t$ be a test of $\pol(U)$ in which $k'$
+does not occur, and suppose that $t + g + E$ has an accepted interaction
+$D$ with an instance of $E$ and a nonzero weight; let $\theta$ be a
+unifier of its equations. Replace each instance of $E$ by an instance of
+$J_{\sy a}$, with the links of its literals of $\sy a$ and $\sy c$, and
+link the literal of $t$ that was linked to its literal $\sy b^+(k')$ to a
+new instance of $[\sy b^+(c_0)]$. Let $\theta'$ be $\theta$ followed by
+the replacement of the symbol $k'$ by $c_0$ in all terms. The equations
+that do not come from the literals $\sy b^+(k')$ are between terms
+without $k'$, so $\theta'$ solves them; and a literal $\sy b^-(r)$ of $t$
+that was linked to $\sy b^+(k')$ has $r[\theta] = k'$, with no $k'$ in
+$r$, so $r[\theta'] = c_0$, which solves its new equation. So the
+component of an instance of $J_{\sy a}$ in the new interaction is an
+accepted interaction of $t + g + J_{\sy a}$ with an instance of $J_{\sy
+a}$ and a nonzero weight. The classes of $t + g + J_{\sy a}$ without
+$J_{\sy a}$ are those of $t + g$, whose outcome is $\emptyconf$, as $g
+\in U$; so this class makes $t \circ (g + J_{\sy a}) \ne \emptyconf$,
+against $t \in \pol(U)$ and $g + J_{\sy a} \in U$. So there is no such
+$D$, and $t \circ (g + E) = t \circ g = \emptyconf$.
+
+\emph{Conclusion.} Let $X$ be a finite test basis of $U$ whose tests have
+finitely many symbols each, and choose the symbols $k \ne k'$, other than
+$\nil$, outside these symbols. The tests of $X$ lie in $\pol(U)$, so they
+pass $g + E$; then $g + E \in
+\pol(X) = U$, a contradiction. So some test of $X$ has infinitely many
+symbols, and so infinitely many clauses, as a clause has finitely many
+symbols. \qed
 
 \subsubsection{Joins at \texorpdfstring{$\Ffin$, $\FGoI$, $\Fone$ and
 $\Fe$}{F\_fin, F\_GoI, F\_1 and F\_[ ]}}\label{types:app-operations}

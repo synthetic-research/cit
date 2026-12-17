@@ -391,3 +391,51 @@ label = "focus:one-slot"
 
 [RES-129]
 label = "focus:finite-leaves"
+
+[RES-180]
+label = "types:prop-units"
+
+[RES-181]
+label = "types:lem-sums"
+
+[RES-182]
+label = "types:def-graph"
+
+[RES-183]
+label = "types:thm-weight-at-empty"
+
+[RES-184]
+label = "types:prop-condition-f"
+
+[RES-185]
+label = "types:prop-exact-foci"
+
+[RES-186]
+label = "types:lem-pairing"
+
+[RES-187]
+label = "types:thm-bases-fin"
+
+[RES-188]
+label = "types:thm-bases-one"
+
+[RES-189]
+label = "types:prop-one-variable"
+
+[RES-190]
+label = "types:prop-constants"
+
+[RES-191]
+label = "types:lem-propagation"
+
+[RES-192]
+label = "types:lem-covering"
+
+[RES-193]
+label = "types:lem-transport"
+
+[RES-194]
+label = "types:lem-weights"
+
+[RES-195]
+label = "types:lem-critical"
