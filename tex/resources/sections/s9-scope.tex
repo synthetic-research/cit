@@ -491,22 +491,37 @@ narrows.
   matching that is not solvable, so a search for a failure of (H), run
   while $\Hd{0}, \Hd{1}, \dots$ are tested, decides (H) on every programme
   exactly when the implication holds. Under (H), a bound $d$ exists exactly
-  when the programme stabilises after some number of decomposition rounds.
-  No computable function bounds that number, but the programmes that show
-  this violate (H), so a proof of the implication must use the
-  solvability of cyclic matchings (Section~\ref{sec:fragments}).
+  when the programme stabilises after some number of decomposition rounds,
+  and exactly when the least heights of its connected matchings of cycle
+  rank $1$ are bounded (Proposition~\ref{frag:prop-cycle-rank}). No
+  computable function bounds the number of rounds, but the programmes that
+  show this violate (H), so a proof of the implication must use the
+  solvability of cyclic matchings (Section~\ref{sec:fragments}); and under
+  (H) no context repeated between fixed ends makes the heights grow
+  (Proposition~\ref{frag:prop-repeat}). When each index has at most two
+  positions on $R$, the question is whether, under (H), the least heights
+  of the matchings whose graphs are cycles are bounded, and only the
+  cycles whose closed walks of steps are not several copies of a shorter
+  one count; a yes would decide (H) for all these programmes. Row 10 of
+  Table~\ref{frag:tab-fragments} answers it when different cycles of steps
+  share no step. The smallest such programmes outside row 10 have two
+  clauses, each with two literals of opposite signs on one symbol.
 \item \emph{Bindings beyond pure terms.} One fragment of
   Theorem~\ref{thm:fragments} asks that the unifiers of partners bind each
   variable to a ground term or to a pure term, whose leaves are all one
   variable. Its next cases let a unifier bind a variable to a term with one
   variable and symbols among its leaves, or with several variables. Is
   there then still a computable $d$ such that (H) holds exactly when $\Hd{d}$
-  does?
+  does? Row 10 gives such a $d$ whatever the unifiers, when each index has
+  at most two positions on $R$ and different cycles of steps share no step;
+  outside row 10 the question is open.
 \item \emph{Arguments with different sets of variables.} Another fragment
   asks that the arguments on $R$ of each clause have the same set of
   variables, and leaves their shapes, multiplicities and constants free.
   Its next case lets the arguments of a clause have different sets of
-  variables. Is there then still such a computable $d$?
+  variables. Is there then still such a computable $d$? Row 10 gives one
+  whatever the variables, under its own conditions; outside row 10 the
+  question is open.
 \end{itemize}
 
 \paragraph{The resources of a type.} The question of \compIII\ on finite

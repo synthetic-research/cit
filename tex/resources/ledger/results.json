@@ -2704,7 +2704,8 @@
    "cites_sections": [],
    "cited_by": [
     "thm:fragments",
-    "frag:prop-contraction"
+    "frag:prop-contraction",
+    "frag:prop-cycle-rank"
    ],
    "fingerprint": "a3caba0a99f9d1d6",
    "proof_fingerprint": "af85cada0478aabd",
@@ -2910,8 +2911,8 @@
    "title": "Decidable fragments",
    "label": "thm:fragments",
    "file": "sections/s7-fragments.tex",
-   "line": 719,
-   "end_line": 728,
+   "line": 737,
+   "end_line": 746,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -2961,7 +2962,12 @@
     {
      "file": "sections/app-proofs-fragments.tex",
      "line": 1005,
-     "end_line": 1010
+     "end_line": 1013
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1343,
+     "end_line": 1380
     }
    ],
    "cites": [
@@ -2974,15 +2980,16 @@
     "frag:lem-right-factors",
     "frag:lem-marked",
     "frag:lem-cells",
-    "frag:lem-stack-rounds"
+    "frag:lem-stack-rounds",
+    "frag:prop-cycle-rank"
    ],
    "cites_sections": [
     "frag:app-factor"
    ],
    "cited_by": [],
-   "fingerprint": "f9a65e7b956d4d2d",
-   "proof_fingerprint": "c3d7a30852e9a044",
-   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to\n$7$ and $9$ is decidable, and so is whether it is stable after $k$ rounds,\nfor each given $k$.",
+   "fingerprint": "3bb54bb13377f06d",
+   "proof_fingerprint": "b9040d239bfb512a",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to\n$7$, $9$ and $10$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
    "checks": []
   },
   {
@@ -2993,8 +3000,8 @@
    "title": "Contraction",
    "label": "frag:prop-contraction",
    "file": "sections/s7-fragments.tex",
-   "line": 795,
-   "end_line": 816,
+   "line": 850,
+   "end_line": 871,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3003,8 +3010,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1016,
-     "end_line": 1083
+     "line": 1019,
+     "end_line": 1086
     }
    ],
    "cites": [
@@ -3027,8 +3034,8 @@
    "title": "Rounds",
    "label": "frag:prop-rounds",
    "file": "sections/s7-fragments.tex",
-   "line": 830,
-   "end_line": 837,
+   "line": 885,
+   "end_line": 892,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3037,8 +3044,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1085,
-     "end_line": 1100
+     "line": 1088,
+     "end_line": 1103
     }
    ],
    "cites": [
@@ -3052,15 +3059,81 @@
    "checks": []
   },
   {
+   "id": "RES-119",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.15",
+   "title": "Cycle rank one",
+   "label": "frag:prop-cycle-rank",
+   "file": "sections/s7-fragments.tex",
+   "line": 914,
+   "end_line": 932,
+   "section": "7.8",
+   "section_title": "Reductions",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1174,
+     "end_line": 1274
+    }
+   ],
+   "cites": [
+    "frag:prop-fixed-height"
+   ],
+   "cites_sections": [
+    "frag:sec-table"
+   ],
+   "cited_by": [
+    "thm:fragments"
+   ],
+   "fingerprint": "8c665b5cb3a29241",
+   "proof_fingerprint": "8329c2abfb737254",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols.\n\\begin{enumerate}\n\\item Let $P$ satisfy \\textup{(H)} on $R$, and let $D \\ge 0$ be such that\n  every connected matching of cycle rank $1$ has a ground unifier within\n  height $D$. Then $P$ satisfies $\\Hd{d}$ on $R$ for a $d$ computed from\n  $P$ and $D$.\n\\item So $P$ satisfies $\\UH$ on $R$ exactly when it satisfies\n  \\textup{(H)} on $R$ and the least heights of its connected matchings of\n  cycle rank $1$ are bounded.\n\\item If each index has at most two positions on $R$, the connected\n  matchings of cycle rank $1$ are the matchings whose graphs are cycles.\n  In (1) and (2) it then suffices to consider the matchings of the closed\n  walks of steps that are not several copies of a shorter closed walk: a\n  solution of the matching of the shorter walk, repeated, solves that of\n  the longer one within the same height.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-120",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.16",
+   "title": "Repeating one context",
+   "label": "frag:prop-repeat",
+   "file": "sections/s7-fragments.tex",
+   "line": 963,
+   "end_line": 970,
+   "section": "7.8",
+   "section_title": "Reductions",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1276,
+     "end_line": 1341
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "4b5de2c3370a1a0a",
+   "proof_fingerprint": "8fded596ae3e51f6",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, $R$ a set of symbols, $C$ a context whose\nclosing is solvable, and $A$, $B$ and $G_n$ as above. There are $t \\ge 1$\nand $p \\ge 1$ such that, for $n \\ge t$, $G_{n+p}$ is solvable exactly when\n$G_n$ is; and the least heights of the solvable $G_n$ are bounded. Such\n$t$ and $p$, and such a bound, are computed from $A$, $B$ and $C$.",
+   "checks": []
+  },
+  {
    "id": "RES-085",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.15",
+   "number": "7.17",
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 872,
-   "end_line": 899,
+   "line": 1009,
+   "end_line": 1036,
    "section": "7.9",
    "section_title": "Limits",
    "status_class": "by hand",
@@ -3069,23 +3142,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1106,
-     "end_line": 1141
+     "line": 1386,
+     "end_line": 1421
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1143,
-     "end_line": 1162
+     "line": 1423,
+     "end_line": 1442
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1164,
-     "end_line": 1202
+     "line": 1444,
+     "end_line": 1482
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1204,
-     "end_line": 1232
+     "line": 1484,
+     "end_line": 1512
     }
    ],
    "cites": [

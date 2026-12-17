@@ -358,3 +358,9 @@ label = "frag:lem-stack-rounds"
 
 [RES-118]
 label = "types:lem-extension"
+
+[RES-119]
+label = "frag:prop-cycle-rank"
+
+[RES-120]
+label = "frag:prop-repeat"
