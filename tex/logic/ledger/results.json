@@ -5852,7 +5852,7 @@
     "copying:ex-positive"
    ],
    "fingerprint": "cc71b45be41cf594",
-   "proof_fingerprint": "bb8f484fb3f7d3cb",
+   "proof_fingerprint": "68b56f70d5e8a42c",
    "statement": "Let $\\Gamma \\vdash C$ be a positive sequent.\n\\begin{enumerate}\n\\item A selection has access if and only if it has chain access.\n\\item The axiom selection of every cut-free proof of $\\Gamma \\vdash C$, in\n  MELL or in MELL with the binary and the nullary mix rules, is balanced\n  and has access.\n\\item Every balanced selection with access is the axiom selection of a\n  cut-free proof of $\\Gamma \\vdash C$ in MELL, without mix.\n\\end{enumerate}",
    "checks": []
   },

@@ -3894,7 +3894,7 @@ on points by the axiom selection of a cut-free proof.
 - Proofs: [sections/app-proofs-copying.tex:2177–2288](../sections/app-proofs-copying.tex#L2177).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 7.46](#log-214), [Theorem 7.47](#log-215), [Example 7.48](#log-216).
-- Fingerprint `cc71b45be41cf594`, proofs `bb8f484fb3f7d3cb`.
+- Fingerprint `cc71b45be41cf594`, proofs `68b56f70d5e8a42c`.
 
 ```latex
 Let $\Gamma \vdash C$ be a positive sequent.
