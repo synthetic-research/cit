@@ -574,6 +574,7 @@ flowchart LR
   - a bound for balanced rules with variables [paper: IV Thms 5.5 and 5.6];
   - exact through exterior powers [paper: IV Thm 5.9].
 - **Cycle rank at least 2** gives factorial growth [paper: III Lemma 6.8, Thm 6.9].
+- **Weights refined by cycle rank** (I Rem B.9, STR-239) determine, for each V and r, the number of minimal interactions with V instances and cycle rank r, and so decide when the closed classes of two plain programmes, finite in each degree, are equivalent. Tag splits read them off the weights alone: the closed classes of two plain programmes, finite in each degree, are equivalent exactly when every tag split of the two has the same weights in each degree (I Cor B.10, STR-240). On two classes of ground plain programmes the weights decide without splitting (I Prop B.15, STR-241) [paper].
 - **Lean:**
   - the matrix law Σ tr(Ωᵏ)/k = −log det(1 − Ω) is in #674;
   - only finiteness is on main.
