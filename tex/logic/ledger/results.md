@@ -95,11 +95,11 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-068](#log-068) | Corollary 5.34 | Uniform points up to erasure | by hand |  | [sections/s5-proofs.tex:1849](../sections/s5-proofs.tex#L1849) |
 | [LOG-069](#log-069) | Proposition 5.35 | `The wire at $\foc_+$` | by hand |  | [sections/s5-proofs.tex:1881](../sections/s5-proofs.tex#L1881) |
 | [LOG-178](#log-178) | Corollary 5.36 | Tight types in the third class | by hand |  | [sections/s5-proofs.tex:1906](../sections/s5-proofs.tex#L1906) |
-| [LOG-070](#log-070) | Theorem 5.37 | Factorisation of proof tests | by hand |  | [sections/s5-proofs.tex:2077](../sections/s5-proofs.tex#L2077) |
-| [LOG-071](#log-071) | Lemma 5.38 |  | by hand |  | [sections/s5-proofs.tex:2122](../sections/s5-proofs.tex#L2122) |
-| [LOG-072](#log-072) | Lemma 5.39 |  | by hand |  | [sections/s5-proofs.tex:2157](../sections/s5-proofs.tex#L2157) |
-| [LOG-073](#log-073) | Proposition 5.40 | Finite tests for proof nets | by hand |  | [sections/s5-proofs.tex:2172](../sections/s5-proofs.tex#L2172) |
-| [LOG-074](#log-074) | Corollary 5.41 | `Finite tests at $\Fe$` | by hand |  | [sections/s5-proofs.tex:2266](../sections/s5-proofs.tex#L2266) |
+| [LOG-070](#log-070) | Theorem 5.37 | Factorisation of proof tests | by hand |  | [sections/s5-proofs.tex:2078](../sections/s5-proofs.tex#L2078) |
+| [LOG-071](#log-071) | Lemma 5.38 |  | by hand |  | [sections/s5-proofs.tex:2123](../sections/s5-proofs.tex#L2123) |
+| [LOG-072](#log-072) | Lemma 5.39 |  | by hand |  | [sections/s5-proofs.tex:2158](../sections/s5-proofs.tex#L2158) |
+| [LOG-073](#log-073) | Proposition 5.40 | Finite tests for proof nets | by hand |  | [sections/s5-proofs.tex:2173](../sections/s5-proofs.tex#L2173) |
+| [LOG-074](#log-074) | Corollary 5.41 | `Finite tests at $\Fe$` | by hand |  | [sections/s5-proofs.tex:2267](../sections/s5-proofs.tex#L2267) |
 | [LOG-075](#log-075) | Example 6.1 | One clause |  |  | [sections/s6-decide.tex:20](../sections/s6-decide.tex#L20) |
 | [LOG-076](#log-076) | Example 6.2 | A counter |  |  | [sections/s6-decide.tex:121](../sections/s6-decide.tex#L121) |
 | [LOG-077](#log-077) | Lemma 6.3 | Balance | by hand |  | [sections/s6-decide.tex:215](../sections/s6-decide.tex#L215) |
@@ -2543,7 +2543,7 @@ its proof nets.
 
 <a id="log-070"></a>
 
-- Label `proofs:thm:factorisation`; [sections/s5-proofs.tex:2077–2087](../sections/s5-proofs.tex#L2077); Section 5.5 (Finitely many tests).
+- Label `proofs:thm:factorisation`; [sections/s5-proofs.tex:2078–2088](../sections/s5-proofs.tex#L2078); Section 5.5 (Finitely many tests).
 - Proofs: [sections/app-proofs-proofs.tex:2084–2126](../sections/app-proofs-proofs.tex#L2084).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 2.8](#log-008), [Theorem 5.7](#log-052), [Lemma 5.20](#log-059), [Corollary 5.21](#log-060).
@@ -2566,7 +2566,7 @@ Let $F$ be a formula.
 
 <a id="log-071"></a>
 
-- Label `lem:caps`; [sections/s5-proofs.tex:2122–2136](../sections/s5-proofs.tex#L2122); Section 5.5 (Finitely many tests).
+- Label `lem:caps`; [sections/s5-proofs.tex:2123–2137](../sections/s5-proofs.tex#L2123); Section 5.5 (Finitely many tests).
 - Proofs: [sections/app-proofs-proofs.tex:2128–2149](../sections/app-proofs-proofs.tex#L2128).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.18](#log-057).
@@ -2593,7 +2593,7 @@ Let $u$ be a point of $R$, and $s$ a scalar.
 
 <a id="log-072"></a>
 
-- Label `lem:switching-tests`; [sections/s5-proofs.tex:2157–2164](../sections/s5-proofs.tex#L2157); Section 5.5 (Finitely many tests).
+- Label `lem:switching-tests`; [sections/s5-proofs.tex:2158–2165](../sections/s5-proofs.tex#L2158); Section 5.5 (Finitely many tests).
 - Proofs: [sections/app-proofs-proofs.tex:2151–2169](../sections/app-proofs-proofs.tex#L2151).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.18](#log-045).
@@ -2614,7 +2614,7 @@ when the linking is a proof net.
 
 <a id="log-073"></a>
 
-- Label `prop:finite-tests`; [sections/s5-proofs.tex:2172–2179](../sections/s5-proofs.tex#L2172); Section 5.5 (Finitely many tests).
+- Label `prop:finite-tests`; [sections/s5-proofs.tex:2173–2180](../sections/s5-proofs.tex#L2173); Section 5.5 (Finitely many tests).
 - Proofs: [sections/app-proofs-proofs.tex:2171–2223](../sections/app-proofs-proofs.tex#L2171).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.38](#log-071), [Lemma 5.39](#log-072), [Lemma 2.3](#log-003).
@@ -2634,7 +2634,7 @@ $\Gamma$ exactly when $u$ is the series of a proof net of $\Gamma$.
 
 <a id="log-074"></a>
 
-- Label `cor:exact-focus`; [sections/s5-proofs.tex:2266–2278](../sections/s5-proofs.tex#L2266); Section 5.5 (Finitely many tests).
+- Label `cor:exact-focus`; [sections/s5-proofs.tex:2267–2279](../sections/s5-proofs.tex#L2267); Section 5.5 (Finitely many tests).
 - Proofs: [sections/app-proofs-proofs.tex:2363–2385](../sections/app-proofs-proofs.tex#L2363).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.40](#log-073), [Lemma 5.18](#log-057).
