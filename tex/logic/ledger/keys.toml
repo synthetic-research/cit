@@ -442,3 +442,18 @@ label = "proofs:cor:identity-alone"
 
 [LOG-181]
 label = "proofs:prop:pow-atoms"
+
+[LOG-182]
+label = "proofs:prop:orbit-design"
+
+[LOG-183]
+label = "proofs:lem:reach"
+
+[LOG-184]
+label = "proofs:thm:heavy-loops"
+
+[LOG-185]
+label = "proofs:thm:d-uniform"
+
+[LOG-186]
+label = "proofs:rem:family-foci"

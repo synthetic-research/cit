@@ -485,16 +485,66 @@ that $e$ carries, so the total weight that $e$ carries is $1$ if $e^\circ
 + \emptyconf$ satisfies the predicate of $e$; and the four total weights
 add up to at most $1$.
 
-Without two twinned predicates, $D$ need not be nil-free. In the next
-interpretation, a nil on a point of the first atom passes through a test
-of $D$ to a point of the second, where a test meets it. Let $\sy a_1,
-\dots, \sy a_4$ be the symbols of the leaves of $D$, in the order
-$\alpha$, $\alpha^*$, $\beta$, $\beta^*$.
+Without two twinned predicates, $D$ need not be nil-free. One design
+carries outcomes of an atom to outcomes of $D$, and a nil is one of them.
+Call the scalars $z \circ (u + x + v + y)$, for a test $z$ of $D$, points
+$u$ of $A$ and $v$ of $B$, and tests $x$ of $A$ and $y$ of $B$, relabelled
+to the leaves of $D$, the \emph{outcomes of $D$} in the interpretation.
+By Lemma~\ref{proofs:lem:shifted}, $\pi + c$ is a uniform point exactly
+when $\foc$ accepts $s + c$ for every outcome $s$ of $D$ in every \tgt\
+interpretation. Let $\sy a_1, \dots, \sy a_4$ be the symbols of the leaves
+of $D$, in the order $\alpha$, $\alpha^*$, $\beta$, $\beta^*$, and let the
+atoms have the interface $\{\sy a\}$. Fix a ground term $t$, three
+distinct ground terms $t_0$, $t_1$ and $t_2$, the \emph{states} of the
+design, and a number $\rho \ge 0$, and let
+\begin{leftdisplay}
+z &:= [\sy a_1^-(t), \sy a_2^+(t), \sy a_3^-(t_0), \sy a_4^+(t_1)] + [\sy
+  a_3^-(t_0), \sy a_4^+(t_2)]\\
+&\qquad {} + [\sy a_3^-(t_2), \sy a_4^+(t_2)] + \rho [\sy a_3^-(t_2), \sy
+  a_4^+(t_1)].
+\end{leftdisplay}
+For a point $g$ and a test $x$ of $\{\sy a\}$, relabelled to the leaves
+$1$ and~$2$, the series $z_{g, x} := (z + g + x)_{\{\sy a_1, \sy a_2\}}$
+is a morphism from the leaf~$3$ to the leaf~$4$; with both leaves
+relabelled to $\sy a$, it sends points of $\{\sy a\}$ to points.
+
+\begin{proposition}[The orbit design]\label{proofs:prop:orbit-design}
+Let $G$ be a set of points of $\{\sy a\}$ whose literals all have the
+argument $t$, let $A := \ival{\cl(G)}{\cl(G)}$, and let $\sigma_0 \ge 0$
+be a number such that $\foc$ accepts $\sigma_0 \emptyconf$ and the
+scalars
+\begin{leftdisplay}
+&\rho \emptyconf + \textstyle\sum_{i = 1}^r \bigl(\lfree(g_i) +
+  \lfree(x_i)\bigr) \qquad (r \ge 2,\ g_i \in G,\ x_i \text{ a test of }
+  A).
+\end{leftdisplay}
+Let $O$ be the least set of points of $\{\sy a\}$ that contains $v := [\sy
+a^+(t_0)]$ and, with each point $e$, the points $z_{g, x} \circ e$ for $g
+\in G$ and the tests $x$ of $A$, and let $B := \ival{\cl(O)}{\cl(O)}$.
+Then $y := \sigma_0 [\sy a^-(t_0)] + [\sy a^-(t_1)]$ is a test of $B$.
+When $\alpha$ and $\beta$ stand for $A$ and $B$, $z$ is a test of $D$, and
+it meets $g + x + v + y$ in $x \circ g$, for each $g \in G$ and each test
+$x$ of $A$. So these outcomes $x \circ g$ of $A$ are outcomes of $D$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-opening}) executes $z$ one leaf at a
+time. On the leaves $1$ and~$2$, each instance of the first clause of $z$
+joins an instance of a clause of $g$ to one of $x$, as a link of $x \circ
+g$ would, and leaves the literals $\sy a_3^-(t_0)$ and $\sy a_4^+(t_1)$.
+So $z_{g, x}$ sends $v$ to $[\sy a^+(t_2)]$ plus the outcome $x \circ g$
+with one literal $\sy a^+(t_1)$ added for each link. From there on only
+the states $t_2$ and $t_1$ are left, and every further image is $[\sy
+a^+(t_2)] + \rho [\sy a^+(t_1)]$ plus the literal-free parts gathered on
+the way. The test $y$ meets $v$ in $\sigma_0 \emptyconf$, the first images
+in the outcomes $x \circ g$, and the later ones in the scalars of the
+hypothesis. At $\foc_+$, a nil on a point of the first atom passes in
+this way to a point of the second, where a test meets it.
 
 \begin{proposition}[An interpretation that is not nil-free]\label{proofs:prop:not-nil-free}
-At $\foc_+$, let $t$ be a ground term and $t_0$, $t_1$, $t_2$ distinct
-ground terms. Let $A_\nil := \ival{\cl(G)}{\cl(G)}$ and $B_\nil :=
-\ival{\cl(H)}{\cl(H)}$, where $G$ is the set of the three points
+At $\foc_+$, with the ground terms $t$, $t_0$, $t_1$ and $t_2$ above, let
+$A_\nil := \ival{\cl(G)}{\cl(G)}$ and $B_\nil := \ival{\cl(H)}{\cl(H)}$,
+where $G$ is the set of the three points
 \begin{leftdisplay}
 &[\sy a^+(t)], \qquad [\sy a^+(t), \nil], \qquad [\sy a^+(t)] +
   \emptyconf,
@@ -508,41 +558,70 @@ and $H$ is the set of the points
 for the integers $m$ and $k$. Interpret $\alpha$ by $A_\nil$ and $\beta$
 by $B_\nil$.
 \begin{enumerate}
-\item The series
-  \begin{leftdisplay}
-  z_\nil &:= [\sy a_1^-(t), \sy a_2^+(t), \sy a_3^-(t_0), \sy a_4^+(t_1)] +
-    [\sy a_3^-(t_0), \sy a_4^+(t_2)]\\
-  &\qquad {} + [\sy a_3^-(t_2), \sy a_4^+(t_2)] + [\sy a_3^-(t_2), \sy
-    a_4^+(t_1)]
-  \end{leftdisplay}
-  is a test of $D$. The series $u_\nil := [\sy a^+(t), \nil]$ is a point
-  and $x_\nil := [\sy a^-(t)]$ a test of $A_\nil$, $v_\nil := [\sy
-  a^+(t_0)]$ is a point and $y_\nil := [\sy a^-(t_0)] + [\sy a^-(t_1)]$ a
-  test of $B_\nil$, and $z_\nil$ meets the sum $u_\nil + x_\nil + v_\nil +
-  y_\nil$, relabelled to the leaves of $D$, in $[\nil]$. So $D$ is not
-  nil-free, and for no integer $n \ge 1$ is $\pi + n \emptyconf$ a uniform
-  point of $D^* \tm D$.
+\item The series $z_\nil$, which is $z$ with $\rho = 1$, is a test of
+  $D$. The series $u_\nil := [\sy a^+(t), \nil]$ is a point and $x_\nil :=
+  [\sy a^-(t)]$ a test of $A_\nil$, $v_\nil := [\sy a^+(t_0)]$ is a point
+  and $y_\nil := [\sy a^-(t_0)] + [\sy a^-(t_1)]$ a test of $B_\nil$, and
+  $z_\nil$ meets the sum $u_\nil + x_\nil + v_\nil + y_\nil$, relabelled
+  to the leaves of $D$, in $[\nil]$. So $D$ is not nil-free, and for no
+  integer $n \ge 1$ is $\pi + n \emptyconf$ a uniform point of $D^* \tm
+  D$.
 \item Both types are lossy and not degenerate. Of the four predicates
   $\cl(G)$, $\pol(G)$, $\cl(H)$ and $\pol(H)$, only $\cl(G)$ is twinned.
+\item Five points of $H$ generate $B_\nil$: it is $\ival{\cl(H_5)}{\cl(H_5)}$,
+  where $H_5$ is the set of the points $[\sy a^+(t_0)]$, $[\sy a^+(t_2)]
+  + [\sy a^+(t_1)]$, $[\sy a^+(t_2)] + [\sy a^+(t_1), \nil]$, $[\sy
+  a^+(t_2)] + [\sy a^+(t_1)] + \emptyconf$ and $[\sy a^+(t_2)] +
+  \emptyconf$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
 
 By~(2), the two twinned predicates of
-Proposition~\ref{proofs:prop:nil-free}(2) cannot be replaced by one. The
-proof (Appendix~\ref{proofs:app-opening}) first finds all the tests of
-$A_\nil$. A test meets $[\sy a^+(t)]$ in $n \emptyconf$, as it meets
-$[\sy a^+(t)] + \emptyconf$ as well; so either it meets the three points
-of $G$ in $\emptyconf$, $[\nil]$ and $2 \emptyconf$, through clauses with
-one literal and total weight $1$, or, through its clauses without literals
-alone, in $m \emptyconf$, $m \emptyconf$ and $(m + 1) \emptyconf$. Executing
-$z_\nil$ with a point in $G$ and a test of $A_\nil$ at the leaves $1$
-and~$2$ leaves its last three clauses and either $[\sy a_3^-(t_0), \sy
-a_4^+(t_1)]$, with or without $\nil$, or a scalar. This series, executed
-with a point in $H$ at the leaf~$3$, gives a point in $H$ at the
-leaf~$4$, which every test of $B_\nil$ accepts; and the nil of $u_\nil$
-arrives in the point $[\sy a^+(t_2)] + [\sy a^+(t_1), \nil]$, which
-$y_\nil$ meets in $[\nil]$.
+Proposition~\ref{proofs:prop:nil-free}(2) cannot be replaced by one. Part
+(1) is the case $\sigma_0 = \rho = 1$ of
+Proposition~\ref{proofs:prop:orbit-design}, whose orbit is $H$. The proof
+(Appendix~\ref{proofs:app-opening}) first finds all the tests of $A_\nil$.
+A test meets $[\sy a^+(t)]$ in $n \emptyconf$, as it meets $[\sy a^+(t)] +
+\emptyconf$ as well; so either it meets the three points of $G$ in
+$\emptyconf$, $[\nil]$ and $2 \emptyconf$, through clauses with one
+literal and total weight $1$, or, through its clauses without literals
+alone, in $m \emptyconf$, $m \emptyconf$ and $(m + 1) \emptyconf$. So the
+literal-free parts that the design gathers are multiples of $\emptyconf$
+by integers, and the nil of $u_\nil$ arrives in the point $[\sy a^+(t_2)]
++ [\sy a^+(t_1), \nil]$, which $y_\nil$ meets in $[\nil]$. For~(3), a test
+of the five points meets $[\sy a^+(t_2)] + \emptyconf$ in a multiple of
+$\emptyconf$, and so it meets every $[\sy a^+(t_2)] + m \emptyconf$ in an
+accepted scalar.
+
+The design reaches every accepted scalar at many foci. A \emph{shift set}
+of a focus $\foc$ is a nonempty set $\Theta$ of numbers with $\Theta +
+\Theta \subseteq \Theta$ such that $\foc$ accepts $j \emptyconf$ for every
+$j \in \Theta$. A scalar $l$ is \emph{tolerated} by $\Theta$ when $\foc$
+accepts $l + j \emptyconf$ for every $j \in \Theta$, and $L_\Theta$ is the
+set of these scalars. The focus \emph{stacks} on $\Theta$ when it accepts
+$j \emptyconf + l_1 + \dots + l_r$ for all $j \in \Theta$, $r \ge 0$ and
+$l_1, \dots, l_r \in L_\Theta$, and it \emph{stacks pairs} on $\Theta$
+when this holds for $r \le 2$. For instance, let $\foc$ accept $\lambda
+\emptyconf$ exactly for the integers $\lambda \ge 1$, and let each scalar
+that it accepts with a positive weight on $\emptyconf$ be such a multiple
+of $\emptyconf$, as at $\foc_+$. Then $\{1, 2, \dots\}$ is a shift set,
+it tolerates the scalars $n \emptyconf$ for the integers $n \ge 0$ and no
+others, and $\foc$ stacks on it.
+
+\begin{lemma}[Reach]\label{proofs:lem:reach}
+Let $\foc$ stack on a shift set, and consider \tgt\ types. Every scalar
+that $\foc$ accepts is an outcome of $D$ in some interpretation. So $\pi +
+r$ is a uniform point of $D^* \tm D$ exactly when $\foc$ absorbs $r$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+For an accepted scalar $s$, the proof (Appendix~\ref{proofs:app-opening})
+applies Proposition~\ref{proofs:prop:orbit-design} to the points $\sum_E
+s(E) \, [\sy a^+(t), E]$, which the test $[\sy a^-(t)]$ meets in $s$, and
+$j \emptyconf$ for $j$ in the shift set. Stacking is what the hypothesis
+of the design asks for, as the literal-free parts of the tests lie in
+$L_\Theta$.
 
 Which series of the family of $\pi$ are uniform points at $\foc_+$? Write
 $\pi = w_1 + w_2 + w_3 + w_4$, where $w_j$ is the wire of $\pi$ that ends
@@ -578,32 +657,10 @@ in $x \circ u + y \circ v$, and so does $[\sy a_2^+(t)] + [\sy
 a_4^+(t)]$. On a
 point of $D$ with $x_k$ at one of its leaves, these two tests see each
 weight $\lambda_j$ in a term $(\lambda - 1)/k$, which must be an integer
-for every $k$. With Proposition~\ref{proofs:prop:not-nil-free}, only $\pi$
-is left.
-
-\begin{corollary}[The identity alone]\label{proofs:cor:identity-alone}
-At $\foc_+$, with \tgt\ types, let $\lambda_1, \dots, \lambda_4 \in [0,
-\infty]$ and let $c$ be a scalar. Then $\lambda_1 w_1 + \lambda_2 w_2 +
-\lambda_3 w_3 + \lambda_4 w_4 + c$ is a uniform point of $D^* \tm D$
-exactly when $\lambda_1 = \lambda_2 = \lambda_3 = \lambda_4 = 1$ and $c =
-\zs$. In particular, $\pi + c$ is a uniform point exactly when $c = \zs$.
-\end{corollary}
-% status: by hand, proof in the paper
-
-\begin{proof}
-The series $\pi$ is the series of a proof net, so it is a uniform point
-(Lemma~\ref{lem:nets-uniform}). Conversely, let $\sigma := \lambda_1 w_1 +
-\dots + \lambda_4 w_4 + c$ be a uniform point. By
-Proposition~\ref{proofs:prop:scaled}, $\lambda_1 = \dots = \lambda_4 = 1$,
-so $\sigma = \pi + c$. In the interpretation of
-Proposition~\ref{proofs:prop:not-nil-free}, $\sigma$ is a point of $D^*
-\tm D$, and the test $z_\nil$ of $D$ meets the sum $u_\nil + x_\nil +
-v_\nil + y_\nil$ in $[\nil]$; so $\foc_+$ accepts $[\nil] + c$
-(Lemma~\ref{proofs:lem:shifted}). The scalars that $\foc_+$ accepts are
-the scalars $n \emptyconf$, for the integers $n \ge 1$, and $[\nil]$. The
-scalar $[\nil] + c$ has the clause $[\nil]$ with a coefficient at least
-$1$, so it is $[\nil]$, and $c = \zs$.
-\end{proof}
+for every $k$. Proposition~\ref{proofs:prop:not-nil-free} excludes the
+series $\pi + n \emptyconf$ with $n \ge 1$, and
+Corollary~\ref{proofs:cor:identity-alone} below shows that $\pi$ is the
+only uniform point of $D^* \tm D$ at $\foc_+$.
 
 The interpretations that Theorem~\ref{thm:collapse} leaves open must make
 the type of $D$ itself nondegenerate, and some interpretation does so
@@ -621,6 +678,8 @@ for the type of $D$ when $\alpha$ and $\beta$ stand for $A$ and $B$.
   \item[(iii)] Some \tgt\ type $A$ that is not degenerate has maps $m
     \colon A \tp A \to A$ and $n \colon A^* \tp A^* \to A^*$.
   \end{enumerate}
+  More precisely, if $D(A, B)$ is not degenerate, then neither are $D(B,
+  A)$, $D(A, A)$ and $D(B, B)$.
 \item If they fail, every series on the interface of $D^* \tm D$ is a
   uniform point. So \tgt\ types single out the proofs of $D^* \tm D$ only
   if they hold.
@@ -683,15 +742,68 @@ three summands. In~(2), the tests
 \end{leftdisplay}
 for the integers $r \ge 0$ and $m \ge 1$, where $[\sy a^-(t)^j]$ is the
 clause with $j$ literals $\sy a^-(t)$, meet
-$u_k$ in $2^{r + k m} \emptyconf$. A test of $D(A_{\mathrm{bin}},
-A_{\mathrm{bin}})$ can give no positive weight to a clause with two
-literals on the leaves $2$ and~$4$ together whose arguments one
-substitution turns into $t$: with the clauses $[\sy a^-(t)^2]$ of $x_{r, 2}$, of weight
-$2^r$, these clauses close cycles of every length, whose weights add up
-to $\infty$. With $x_{r, 1}$ and $x_{r', 1}$ at the leaves $2$ and~$4$,
-it would then meet the sums in $(2^r \gamma_1 + 2^{r'} \gamma_2 +
-\gamma_0) \emptyconf$, with $\gamma_1, \gamma_2 \ge 1$, for all $r, r'
-\ge 1$, and not all of these are powers of $2$.
+$u_k$ in $2^{r + k m} \emptyconf$. Their literal-free parts are as large
+as we like, and the clauses $[\sy a^-(t)^2]$ of the tests $x_{r, 2}$ have
+the weight $2^r$. Such clauses close cycles of every length in the
+interactions of a test of $D$, and they leave $D$ no test, whatever the
+other atom.
+
+Let $A$ be a \tgt\ type on the interface of an atom, with the symbol $\sy
+a$, so that the points of $A$ have only literals $\sy a^+$ and its tests
+only literals $\sy a^-$. A set $S$ of points of $A$, or of tests,
+\emph{sees} a ground term $t$ when $t$ is an instance of the argument of
+a literal of a series in $S$. We say that $S$ has \emph{heavy loops} when,
+for every finite set $T$ of ground terms that $S$ sees and every number
+$M$, some series in $S$ has, for each $t$ in $T$, the clause $[\sy
+a^\pm(t)^2]$ with two literals $\sy a^\pm(t)$ and a weight at least $M$,
+where $\pm$ is the sign of the literals of $S$; and that $S$ has
+\emph{unbounded literal-free parts} when, for every $n$, some series $e$
+in $S$ has $\lfree(e) \ge n \emptyconf$.
+
+\begin{theorem}[Heavy loops at $\Fpow$]\label{proofs:thm:heavy-loops}
+At $\Fpow$, consider \tgt\ types.
+\begin{enumerate}
+\item Let some set of points of $A$, or of tests, have heavy loops and
+  unbounded literal-free parts. Then $D(A, B)$ and $D(B, A)$ are
+  degenerate for every \tgt\ type $B$. So $A$ is not a type as in
+  Proposition~\ref{proofs:prop:products}(1)(iii).
+\item The tests of $A_{\mathrm{bin}}$ satisfy the hypothesis of~(1).
+\item For distinct ground terms $c_1$, $c_2$ and $c_3$, write
+  \begin{leftdisplay}
+  &(g; p_1, p_2, p_3) := g \emptyconf + \textstyle\sum_i p_i [\sy
+    a^+(c_i)],\\
+  &(\lambda; x_1, x_2, x_3) := \lambda \emptyconf + \textstyle\sum_i
+    x_i [\sy a^-(c_i)].
+  \end{leftdisplay}
+  Let $G_1$ be the set of the points $(p_3; p_1, p_1 - 1, p_3)$ with
+  $p_1 \ge 1$, $p_3 \ge 0$ and $p_1 + p_3$ a power of $2$, and $F_1$ the
+  set of the tests $(x_2; x_1, x_2, x_1 + x_2 - 1)$ with $x_1, x_2 \ge 0$
+  and $x_1 + x_2$ a power of $2$. Let $A_1$ be the \tgt\ type with the
+  points $\cl(G_1)$, and $A_2$ the one with the points $\pol(F_1)$. Then
+  $A_1$ has a map $A_1 \tp A_1 \to A_1$, and $A_2$ a map $A_2^* \tp A_2^*
+  \to A_2^*$. The tests of $A_1$ and the points of $A_2$ satisfy the
+  hypothesis of~(1), so $A_1$ has no map $A_1^* \tp A_1^* \to A_1^*$, and
+  $A_2$ no map $A_2 \tp A_2 \to A_2$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-opening}) works in $D(A, A)$, which
+is not degenerate when $D(A, B)$ or $D(B, A)$ is
+(Proposition~\ref{proofs:prop:products}(1)). Let the set be one of tests,
+fix two points $u$ and $u'$ of $A$, and let $x$ and $x'$ run over the set
+at the leaves $2$ and~$4$. Call an instance of a clause of $x$ or of $x'$
+\emph{rich}. Two rich instances are never linked, as their literals have
+one sign, and removing them cuts an accepted interaction into parts. A
+part linked to rich instances at two of its literals gives, with the heavy
+loops, cycles of $d$ copies of the part for every even $d$, whose weights
+add up to $\infty$. So each class has at most one rich instance, and a
+test of $D(A, A)$ meets $u + x + u' + x'$ in $(c + a(x) + b(x'))
+\emptyconf$, where $a(x)$ is at least the weight of $\emptyconf$ in $x$,
+and $b(x')$ likewise. A positive difference of two powers of $2$
+determines both, so $b$ would be constant, though it is unbounded. In~(3),
+the points in $G_1$ meet the tests in $F_1$ in powers of $2$, and the
+maps and the loops are written out in the proof.
 
 \paragraph{Comparing the kinds.}
 Interval types escape the collapse at $\Fe$ (Theorem~\ref{thm:later}(4)).
@@ -1256,7 +1368,9 @@ So \tgt\ types can characterise the proofs only at a focus of the third
 class, neither bounded nor absorbing, such as $\foc_+$ and $\Fpow$.
 Within this class they need more: the wire must be closed and the atoms
 must carry products, and at some foci of the class the wire is open
-(Corollary~\ref{proofs:cor:third-class}).
+(Corollary~\ref{proofs:cor:third-class}). For $D^* \tm D$ alone, the
+third class is enough at a wide family of foci
+(Theorem~\ref{proofs:thm:d-uniform}).
 
 \Intv\ types escape the collapse: they characterise the proofs at
 the bounded focus $\Fe$ (Theorem~\ref{thm:later}(4)), and
@@ -1955,16 +2069,153 @@ Proposition~\ref{proofs:prop:wire}(2), and (N2) is
 Proposition~\ref{prop:classes}(3).
 \end{proof}
 
-At $\foc_+$, among the series $\lambda_1 w_1 + \dots + \lambda_4 w_4 + c$
-only $\pi$ is a uniform point of $D^* \tm D$
-(Corollary~\ref{proofs:cor:identity-alone}), and the question for $D^*
-\tm D$ is whether some other series is one. At $\Fpow$ it is whether some
-atom carries products on its points and on its tests; the conditions of
+Over a wide family of foci, the third class decides $D^* \tm D$. For a
+focus $\foc$, let $S_\foc$ be the set of the numbers $\lambda$ with
+$\foc(\lambda \emptyconf)$, and $N_\foc$ the set of the accepted scalars
+with the weight $0$ on $\emptyconf$. We say that $\foc$ \emph{isolates}
+$\emptyconf$ when every scalar that it accepts with a positive weight on
+$\emptyconf$ is a multiple of $\emptyconf$; that it is \emph{integral}
+when moreover $S_\foc$ is the set of the integers $\lambda \ge 1$; and
+that it is \emph{gapped above} a number $T \ge 0$ when, for every
+configuration $E$ without literals, the weights $s(E)$ of the accepted
+scalars $s$ with $s(\emptyconf) > T$ are finite and include no interval
+of positive length. An integral focus is gapped above $0$, and it stacks
+on the shift set $\{1, 2, \dots\}$, which tolerates the scalars $n
+\emptyconf$ for the integers $n \ge 0$, as noted before
+Lemma~\ref{proofs:lem:reach}.
+The focus $\foc_+$ is integral, with $N_{\foc_+} = \{[\nil]\}$. Let
+$\foc_{1/2}$ accept exactly the scalars $\frac12 \emptyconf$ and $n
+\emptyconf$ for the integers $n \ge 1$. It isolates $\emptyconf$, it is
+gapped above $0$, and it stacks on $\{1, 2, \dots\}$, which tolerates the
+same scalars $n \emptyconf$, as $\frac32 \emptyconf$ is rejected.
+
+\begin{theorem}[The uniform points of $D^* \tm D$]\label{proofs:thm:d-uniform}
+Let $\foc$ be gapped above a number $T \ge 0$, let $\Theta \subseteq [T +
+1, \infty)$ be a shift set of $\foc$, and consider \tgt\ types.
+\begin{enumerate}
+\item If $\foc$ stacks pairs on $\Theta$, every uniform point of $D^* \tm
+  D$ is $\pi + r$ for a scalar $r$, and $r = c \emptyconf$ for a number
+  $c \ge 0$ if $\foc$ isolates $\emptyconf$.
+\item If $\foc$ stacks on $\Theta$, the uniform points of $D^* \tm D$ are
+  the series $\pi + r$ for the scalars $r$ that $\foc$ absorbs. So $\pi$
+  is the only one exactly when $\foc$ lies in the third class of
+  Proposition~\ref{prop:classes}.
+\item If, in~(2), $\foc$ isolates $\emptyconf$, then it absorbs $c
+  \emptyconf$, for a number $c > 0$, exactly when $S_\foc + c \subseteq
+  S_\foc$, $N_\foc \subseteq \{\zs\}$, and $c \in S_\foc$ in case $\foc$
+  accepts $\zs$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof of~(1) (Appendix~\ref{proofs:app-closed-wire}) interprets the
+atoms by \emph{fractional} types, generated by the series $(j - \tau)
+\emptyconf + \tau [\sy a^\pm(s)]$ for $j \in \Theta$ and $0 < \tau \le
+1$. As $\tau$ varies, a weight of an outcome varies continuously, and a
+gapped focus makes it constant. Interpretations in which different leaves
+carry such fractions show, in turn, that the clauses of a uniform point
+with literals have no plain term; that each of them, with one variable,
+is a wire of $\pi$ or joins the two leaves of one atom, in $D^*$ (a
+\emph{cap}) or in $D$ (a \emph{cup}); and that the clauses at each leaf
+have the total weight $1$. So the point is $\pi + r$, except that a
+weight $\mu$ may move from the wires of an atom to its cap and its cup. A
+test of $D$ with a free weight $w$ closes cycles of cups and of its own
+clauses, whose total weight, unless $\mu = 0$, is infinite or increases
+continuously with $w$. Part~(2) adds Lemma~\ref{proofs:lem:reach},
+and~(3) compares the accepted scalars.
+
+\begin{corollary}[The identity alone]\label{proofs:cor:identity-alone}
+Consider \tgt\ types.
+\begin{enumerate}
+\item At an integral focus $\foc$, $\pi$ is the only uniform point of $D^*
+  \tm D$ exactly when $N_\foc$ is not empty, that is, when $\foc$ lies in
+  the third class; otherwise the uniform points are the series $\pi + n
+  \emptyconf$ for the integers $n \ge 0$.
+\item At $\foc_+$ and at $\foc_{1/2}$, $\pi$ is the only uniform point of
+  $D^* \tm D$.
+\item At $\foc_+$, let $\lambda_1, \dots, \lambda_4 \in [0, \infty]$ and
+  let $c$ be a scalar. Then $\lambda_1 w_1 + \lambda_2 w_2 + \lambda_3 w_3
+  + \lambda_4 w_4 + c$ is a uniform point of $D^* \tm D$ exactly when
+  $\lambda_1 = \lambda_2 = \lambda_3 = \lambda_4 = 1$ and $c = \zs$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) An integral focus $\foc$ satisfies the hypotheses of
+Theorem~\ref{proofs:thm:d-uniform}(2) and~(3), with $T = 0$ and $\Theta =
+\{1, 2, \dots\}$, and it does not accept $\zs$, as $0 \notin S_\foc$. A
+scalar $r$ that it absorbs is a multiple of $\emptyconf$, as $\emptyconf
++ r$ is accepted. If $N_\foc$ is not empty, it holds a scalar other than
+$\zs$, and by Theorem~\ref{proofs:thm:d-uniform}(3) only $\zs$ is
+absorbed. Otherwise, by the same part, $\lambda \emptyconf$ with $\lambda
+> 0$ is absorbed exactly when $\{1, 2, \dots\} + \lambda \subseteq \{1, 2,
+\dots\}$, that is, when $\lambda$ is an integer.
+Theorem~\ref{proofs:thm:d-uniform}(2) gives the rest.
+
+(2) At $\foc_+$, $N_{\foc_+} = \{[\nil]\}$, and (1) applies. At
+$\foc_{1/2}$, Theorem~\ref{proofs:thm:d-uniform}(2) and~(3) apply with $T
+= 0$ and $\Theta = \{1, 2, \dots\}$, and $N_{\foc_{1/2}}$ is empty. An
+absorbed scalar is a multiple $\lambda \emptyconf$, as in~(1). If
+$\{\frac12, 1, 2, \dots\} + \lambda$ lay in $\{\frac12, 1, 2, \dots\}$
+for some $\lambda > 0$, then $1 + \lambda$ would make $\lambda$ an
+integer, and $\frac12 + \lambda$ would not be accepted. So only $\zs$ is
+absorbed.
+
+(3) The series $\pi$ is the series of a proof net, so it is a uniform
+point (Lemma~\ref{lem:nets-uniform}). Conversely, a uniform point $\sigma
+:= \lambda_1 w_1 + \dots + \lambda_4 w_4 + c$ is $\pi$, by~(2); so
+$\lambda_1 = \dots = \lambda_4 = 1$ and $c = \zs$, as the four wires are
+different clauses with literals and $c$ has none.
+\end{proof}
+
+Part~(3) also follows from Propositions~\ref{proofs:prop:scaled}
+and~\ref{proofs:prop:not-nil-free}, and Theorem~\ref{proofs:thm:d-uniform}
+carries Proposition~\ref{proofs:prop:scaled} to every focus of its
+family. This family is wider than the integral foci.
+
+\begin{remark}[Foci of the family]\label{proofs:rem:family-foci}
+Let $\foc$ isolate $\emptyconf$, unless stated otherwise.
+\begin{enumerate}
+\item Let $N_\foc$ be empty. For $S_\foc = \{\frac12, 2, 3, \dots\}$,
+  with $T = 0$ and $\Theta = \{2, 3, \dots\}$, and for $S_\foc = [1, 2]
+  \cup \{3, 4, \dots\}$, with $T = 2$ and $\Theta = \{3, 4, \dots\}$,
+  where $S_\foc$ contains an interval, $\foc$ is gapped above $T$, stacks
+  on $\Theta$ and absorbs only $\zs$; so $\pi$ is the only uniform point
+  of $D^* \tm D$.
+\item Let $S_\foc + S_\foc \subseteq S_\foc$, and let $\foc$ be gapped
+  above $T$ and accept some $\lambda \emptyconf$ with $\lambda > 0$. Then
+  $\foc$ stacks on $\Theta := S_\foc \cap [T + 1, \infty)$, and $\pi$ is
+  the only uniform point exactly when $N_\foc$ holds a scalar other than
+  $\zs$. For $S_\foc$ the set of the positive rational numbers and
+  $N_\foc$ empty, the uniform points are the series $\pi + c \emptyconf$
+  for the rational numbers $c \ge 0$.
+\item The choice of $\Theta$ matters. Let $S_\foc$ be the set of the
+  numbers $n + m\sqrt2$ with integers $n, m \ge 0$, not both $0$. The
+  shift set $\{1, 2, \dots\}$ tolerates $(\sqrt2 - 1) \emptyconf$, but
+  $\foc$ rejects $(1 + 2(\sqrt2 - 1)) \emptyconf$; so $\foc$ does not
+  stack pairs on $\{1, 2, \dots\}$, though it stacks on $S_\foc \cap [1,
+  \infty)$, by~(2).
+\item The focus that accepts exactly the scalars $n \emptyconf$, for the
+  integers $n \ge 1$, and $\emptyconf + [\nil]$ does not isolate
+  $\emptyconf$. It is gapped above $0$, it stacks on $\{1, 2, \dots\}$,
+  which tolerates only the scalars $n \emptyconf$, and it absorbs only
+  $\zs$; so $\pi$ is the only uniform point.
+\end{enumerate}
+\end{remark}
+% status: by hand, proof in the paper
+
+The checks are in Appendix~\ref{proofs:app-closed-wire}. So at $\foc_+$
+\tgt\ types characterise the proofs of $\alpha^* \tm \alpha$
+(Proposition~\ref{proofs:prop:q-plus}) and those of $D^* \tm D$. At $\Fpow$ the question for $D^* \tm D$ is
+whether some atom carries products on its points and on its tests
+(Proposition~\ref{proofs:prop:products}); the conditions of
 Proposition~\ref{proofs:prop:pow-atoms}(1) are necessary for this, and
-they do not suffice. Whether \tgt\ types
-characterise the proofs of every formula at $\Fpow$ or at $\foc_+$, and
-whether (N1) to~(N3) suffice for this at every focus, is open
-(Section~\ref{sec:open}).
+Theorem~\ref{proofs:thm:heavy-loops} excludes every atom with a set of
+points, or of tests, that has heavy loops and unbounded literal-free
+parts. Whether \tgt\ types characterise the proofs of every formula at
+$\Fpow$ or at $\foc_+$, and whether (N1) to~(N3) suffice for this at
+every focus, is open (Section~\ref{sec:open}).
 
 \paragraph{What each kind recovers.}\label{sec:recovers}
 Table~\ref{tab:recovers} reads the results of this section at the five
@@ -1997,7 +2248,9 @@ without plain terms.
 \caption{What each kind of type recovers of the proofs of multiplicative
 linear logic, at the five foci. At $\Fpow$ and $\foc_+$, \intv\ types
 recover the proof nets (\ref{thm:closed-wire}, \ref{proofs:prop:wire}(2),
-\ref{proofs:prop:q-plus}).}
+\ref{proofs:prop:q-plus}), and at $\foc_+$ \tgt\ types recover those of
+$\alpha^* \tm \alpha$ and of $D^* \tm D$ (\ref{proofs:prop:q-plus},
+\ref{proofs:cor:identity-alone}).}
 \label{tab:recovers}
 \end{table}
 
