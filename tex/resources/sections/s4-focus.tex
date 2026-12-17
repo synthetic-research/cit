@@ -1387,19 +1387,25 @@ of Theorem~\ref{focus:flow-chain}, with the infinite set of symbols of
 rectangular and lie above no rectangular flow of $N(u)$ of finite weight,
 and let
 \begin{leftdisplay}
-K := \max\Bigl(1, \frac{W_1}{w_1} + \frac{W_2}{w_2}\Bigr),
+C := \frac{W_1}{w_1} + \frac{W_2}{w_2},
 \end{leftdisplay}
 where $W_1$ is the total weight of the rectangular flows of $N(u)$ of
 finite weight, $W_2$ that of its other flows of finite weight that are
 not unanchored, $w_1$ the least of $1$ and the weights of the flows of
 $N(v)$ outside $V$, and $w_2$ the least of $1$ and the weights of the
-rectangular flows of $N(v)$.
+rectangular flows of $N(v)$. For $\kappa \in [0, 1)$, a
+\emph{$\kappa$-plan} is a transport plan $\pi$ from the unanchored flows
+of $N(u)$ into the flows of $N(v)$ whose loads $\sum_F \pi(F, G)$ are at
+most $N(v)(G)$ for $G$ in $V$ and at most $\kappa\, N(v)(G)$ for the
+other flows $G$, with $0 \cdot \infty = 0$; a $0$-plan is a transport
+plan into $V$.
 \begin{enumerate}
-\item If the unanchored flows of $N(u)$ have a transport plan into $V$,
-  then $v$ dominates $u$ with the constant $K$, and $u \sqsubseteq v$.
+\item If the unanchored flows of $N(u)$ have a $\kappa$-plan for some
+  $\kappa \in [0, 1)$, then $v$ dominates $u$ with the constant $\max(1,
+  C/(1 - \kappa))$, and $u \sqsubseteq v$.
   \proofsitemlabel{focus:anchors-1}
 \item In particular, if no flow of $N(u)$ is unanchored, then $v$
-  dominates $u$ with the constant $K$, and $u \sqsubseteq v$.
+  dominates $u$ with the constant $\max(1, C)$, and $u \sqsubseteq v$.
   \proofsitemlabel{focus:anchors-2}
 \end{enumerate}
 \end{theorem}
@@ -1414,9 +1420,14 @@ $N(v)$ one slot at a time. On a skeleton with one cycle, the slots of the
 cycle are taken in turn up to the first one whose flow is not
 unanchored: the unanchored flows before it move by the plan, and the flow
 in it is rectangular, or is replaced by a rectangular flow of $N(v)$
-above it, at the cost of the constant; then it cuts the cycle. For
-witness (iv), both flows of $u$ are rectangular, $V$ consists of $(y,
-y)$, and $K = 2$: the theorem gives the bound of
+above it, at the cost of the factor $C$; then it cuts the cycle. A
+$\kappa$-plan also moves unanchored flows onto flows outside $V$, at the
+fraction $\kappa$ of their weights. A filling by $N(v)$ whose cycle holds
+$n$ flows outside $V$ then collects at most $\kappa^n + C\, (1 + \kappa +
+\dots + \kappa^{n-1})$ times its weight from the fillings by $u$, and
+this number lies between $1$ and $C/(1 - \kappa)$. For witness (iv), both
+flows of $u$ are rectangular, $V$ consists of $(y, y)$, and the constant
+$\max(1, C)$ is $2$: the theorem gives the bound of
 Proposition~\ref{focus:constant-factor}, whose test $x_\lambda$ has
 \begin{leftdisplay}
 \frac{\Phi_{x_\lambda}(u)}{\Phi_{x_\lambda}(v)} = \frac{\log(1 -
@@ -1425,7 +1436,7 @@ Proposition~\ref{focus:constant-factor}, whose test $x_\lambda$ has
 \end{leftdisplay}
 so that no smaller constant serves. As (3) implies (4), the theorem makes
 (3) and (4) equivalent for the pairs whose unanchored flows have a
-transport plan into $V$, and in particular in three cases.
+$\kappa$-plan for some $\kappa < 1$, and in particular in three cases.
 
 \begin{corollary}[Rectangular cases]\label{focus:rectangular-cases}
 Let $u$ and $v$ be finite flat points of $R$, with the infinite set of
@@ -1478,14 +1489,87 @@ $G_A$ is rectangular, no flow of $N(u)$ is unanchored, and
 Theorem~\ref{focus:anchors}(2) gives domination. If $F_1$ and $F_2$ are
 rectangular, Corollary~\ref{focus:rectangular-cases} gives (3). In the
 remaining shape, $G_A$ is not rectangular and some $F_i$ is not, so $F_i$
-is unanchored. The set $V$ of Theorem~\ref{focus:anchors} is then empty or
-$\{G_A\}$ if $G_B$ is rectangular, and $\{G_B\}$ or $\{G_A, G_B\}$ if not;
-in each case the unanchored flows, which lie below $G_A$ only, have no
-transport plan into $V$, and the theorem does not apply. Witness (v) lies
-in this shape, with $G_B$ not rectangular, and so do the pairs of
-Theorem~\ref{focus:bulk} below that satisfy (4) and not (1), and the
-example after Proposition~\ref{focus:flow-special}; for the first two (3)
-fails, and for the last one (2) holds.
+is unanchored, as $G_A$ is the only flow of $N(v)$ above it. If neither
+is rectangular, both are unanchored, and $G_A$ lies in the set $V$ of
+Theorem~\ref{focus:anchors}, as no flow of $N(u)$ is rectangular; so they
+have no $\kappa$-plan for any $\kappa$, as their weights add up to more
+than $w_A$. If $F_1$ is rectangular and $F_2$ is not, $G_A$ lies above
+$F_1$, so outside $V$, and $N(u)(F_2) \le w_A$; the unanchored flow $F_2$
+then has a $\kappa$-plan for some $\kappa < 1$ exactly when $N(u)(F_2) <
+w_A$, and the next corollary sharpens the constant of the theorem.
+Witness (v) has two unanchored flows, with $G_B$ not rectangular, and so
+have the pairs of Theorem~\ref{focus:bulk} below that satisfy (4) and not
+(1), and the example after Proposition~\ref{focus:flow-special}; for the
+first two (3) fails, and for the last one (2) holds.
+
+\begin{corollary}[One unanchored flow]\label{focus:one-unanchored}
+Let $u$ and $v$ be finite flat points of $R$ that satisfy condition (4)
+of Theorem~\ref{focus:flow-chain}, with the infinite set of symbols of
+\compIII, and let $N(u) = f_1\, F_1 + f_2\, F_2$ and $N(v) = w_A\, G_A +
+w_B\, G_B$ for flows $F_1$, $F_2$, $G_A$ and $G_B$ and weights $f_1,
+f_2, w_A, w_B \in (0, \infty)$. Let $F_1$ and $F_2$ be instances of $G_A$
+and not of $G_B$, let $F_1$ be rectangular, and let $F_2$ and $G_A$ not
+be rectangular. If $f_2 < w_A$, then $v$ dominates $u$ with the constant
+$\max(1, f_1/(w_A - f_2))$, and $u \sqsubseteq v$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-focus}, is that of
+Theorem~\ref{focus:anchors} with the $\kappa$-plan that sends $F_2$ to
+$G_A$, for $\kappa = f_2/w_A$, and with $F_1$ replaced by $G_A$ alone at
+the factor $f_1/w_A$; like it, it bounds the count of each skeleton. The
+constant exceeds $1$ exactly when $f_1 + f_2 > w_A$, that is, when there
+is no transport plan. Condition (2) may fail all the same.
+
+\begin{example}[A half-ground pair]\label{focus:half-ground}
+With the infinite set of symbols of \compIII, let
+\begin{leftdisplay}
+u := \tfrac34\, (\sy c, \sy c) + \tfrac34\, ((y, \sy d), (y, \sy d)),
+  \qquad v := (y, y) + (y, \sy f(y)).
+\end{leftdisplay}
+The flows of $u$ are instances of $(y, y)$ and not of $(y, \sy f(y))$,
+and only the first of them is rectangular. The points satisfy condition
+(4) of Theorem~\ref{focus:flow-chain} and not (2); $v$ dominates $u$ with
+the constant $3$, by Corollary~\ref{focus:one-unanchored}, so $u
+\sqsubseteq v$, and with no constant less than $\frac32$. The unanchored
+flow of $u$ has no transport plan into $V$, which consists of $(y, \sy
+f(y))$, and neither Corollary~\ref{focus:rectangular-cases} nor
+Proposition~\ref{focus:flow-special} applies.
+\end{example}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:proofs-focus}; the pattern $(y, y)$
+gives the lower bound, through Theorem~\ref{focus:least-constant}(1)
+below. When $F_2$ has the weight $w_A$, as when the weight $\frac34$ of
+$((y, \sy d), (y, \sy d))$ is raised to $1$, there is no $\kappa$-plan,
+but the counts of $u$ still exceed those of $v$ at most in proportion to
+the number of slots.
+
+\begin{proposition}[A linear bound]\label{focus:linear-bound}
+Let $u$ and $v$ be as in Corollary~\ref{focus:one-unanchored}, without
+the assumption $f_2 < w_A$.
+\begin{enumerate}
+\item Every skeleton $S$ with $m$ slots of every test $x$ of $R$ without
+  plain terms with $\Phi_x(v) < \infty$ has
+  \begin{leftdisplay}
+  \#_u(S) \le \Bigl(1 + \frac{m f_1}{w_A}\Bigr)\, \#_v(S).
+  \end{leftdisplay}
+  \proofsitemlabel{focus:linear-bound-1}
+\item If a test $x$ of $R$ without plain terms has $\Phi_{\lambda
+  x}(v) < \infty$ for some $\lambda > 1$, where the test $\lambda x$
+  multiplies the weights of $x$ by $\lambda$, then $\Phi_x(u) < \infty$.
+  \proofsitemlabel{focus:linear-bound-2}
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-focus}, runs that of
+Corollary~\ref{focus:one-unanchored} with $\kappa = f_2/w_A$, which may
+now be $1$, and uses, for
+(2), that a skeleton with at most one cycle has at most as many slots as
+test instances. So for such a pair, a test $x$ that shows $u
+\not\sqsubseteq v$ has a finite outcome against $v$, and an infinite one
+for every multiple $\lambda x$ with $\lambda > 1$.
 
 In the first two cases of Corollary~\ref{focus:rectangular-cases}, the
 least constant is read off one slot. For finite flat points $u$ and $v$,
@@ -1606,10 +1690,12 @@ orders agree.
 Three more cases are explicit. In the first two the conditions even give a
 transport plan. The first lies in the second case of
 Corollary~\ref{focus:rectangular-cases}, as a ground flow is rectangular.
-The second can lie outside the class of Theorem~\ref{focus:anchors}: for
+In the second, Theorem~\ref{focus:anchors} may need $\kappa > 0$: for
 $u := (\sy c, \sy c) + (\sy h(y), \sy h(y))$ and $v := 2\, (y, y)$, the
 flow $(\sy h(y), \sy h(y))$ is unanchored, and $V$ is empty, as $(y, y)$
-lies above the rectangular flow $(\sy c, \sy c)$. In the third, all the
+lies above the rectangular flow $(\sy c, \sy c)$; so there is no
+transport plan into $V$, and sending $(\sy h(y), \sy h(y))$ to $(y, y)$
+is a $\kappa$-plan for $\kappa = \frac12$. In the third, all the
 flows are instances of one flow, one of whose arguments holds all its
 variables, such as the flows $(t, t)$ below $(y, y)$.
 
@@ -1722,7 +1808,8 @@ Both flows of $u$ are unanchored, as they are not rectangular and $v$ has
 no rectangular flow, and the only flow of $v$ above them is $(y, y)$, of
 weight $1 < 2$: they are not
 instances of $((y, y'), y')$, which would make $\sy c$, or $\sy d$, equal
-to a pair. So they have no transport plan into $V$, and the hypothesis of
+to a pair. So they have no transport plan into $V$, nor a $\kappa$-plan,
+as both flows of $v$ lie in $V$; the hypothesis of
 Theorem~\ref{focus:anchors}(1) fails, as it must. Two flows on each side
 are the fewest possible. If $N(u)$ has no flow, (1) holds. If it has one
 flow $F$, condition (5) already gives (1): with new symbols outside the
@@ -1736,7 +1823,9 @@ Proposition~\ref{focus:flow-special}(2), and if it has none, (5) leaves
 $N(u)$ without flows. As (1) implies (3), a pair that satisfies (4) and
 not (3) has at least two flows in $N(u)$ and two in $N(v)$; with exactly
 two on each side, and finite weights in $N(v)$, it has the last shape
-described after Proposition~\ref{focus:two-flows}, as witness (v) does.
+described after Proposition~\ref{focus:two-flows}, with two unanchored
+flows, as witness (v) does, or with one, whose weight is that of the
+only flow of $N(v)$ above it (Corollary~\ref{focus:one-unanchored}).
 
 The test $x'_\lambda$ moves one cell at a time, in both directions. A
 clause that moves $k$ cells back at once, and shows a symbol instead of a
@@ -2112,8 +2201,56 @@ Let $t_1, \dots, t_k$ be linear terms of height at most $D$, with $k \ge
 With one term to avoid, the three cases of (3) are a clash, a variable
 at two places, and a cycle through a fixed variable, and in each case a
 tuple whose components have height at most $1$ avoids the pair. With
-several terms to avoid, the pairs interact, and one cannot avoid them one
-at a time.
+several pairs, cycles through all the fixed variables at once can force
+solutions to be deep. The term $A_{l, p}$ below has a pair at every
+address of length less than $l$, a variable $y_0$ other than the fixed
+variables below at the address $p$, of length $l$, and distinct new
+variables at the other addresses of length $l$.
+
+\begin{proposition}[Heights with fixed variables]\label{focus:sep-heights}
+Let $q \ge 1$ and $L \ge 0$, and for $1 \le i \le q$ let $B_i$ be the
+list of $q$ terms with the variable $y_0$ in the place $i$ and distinct new
+variables in the other places. Consider the separation problem with the
+fixed variables $z_1, \dots, z_q$, with $M = 1$, and the pairs $(A_{l,
+p}, B_i)$, for $0 \le l \le L$, the addresses $p$ of length $l$ and $1
+\le i \le q$.
+\begin{enumerate}
+\item A term $U$ is a solution exactly when it has a pair at every
+  address of length less than $L$, and every $U|_p$ with $|p| = L$ is a
+  pair in which every $z_i$ occurs.
+  \proofsitemlabel{focus:sep-heights-1}
+\item So the least height of a solution is $L + \max(1, \lceil \log_2 q
+  \rceil)$, while the terms $A_{l, p}$ and the terms of the lists $B_i$
+  have heights at most $L$, and the terms $(A_{l, p}, (B_{i1}, \dots,
+  B_{iq}))$ heights at most $\max(L, q - 1) + 1$.
+  \proofsitemlabel{focus:sep-heights-2}
+\end{enumerate}
+So no bound $N + c$, for a constant $c$, holds for the least height of a
+solution, where $N$ is the largest height of the $A_j$ and of the terms
+of the $B_j$, nor where $N$ is the largest height of the terms $(A_j,
+(B_{j1}, \dots, B_{jq}))$ of Theorem~\ref{focus:linear-positives}(2).
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-focus}, goes down the levels: a
+solution avoids the pairs of the level $l$ exactly when every subterm at
+the depth $l$ contains every $z_i$ below its root, and these subterms
+then contain $q$ leaves. Under the reduction of
+Theorem~\ref{focus:linear-positives}(2), with $M = 1$, these problems
+become term separation problems with the linear terms $(Y, \Gamma)$ and
+$(Y', \Gamma')$ to meet and the terms $(A_{l, p}, (B_{i1}, \dots,
+B_{iq}))$ to avoid, which do have shallow solutions. With a variable $W$
+and a symbol $\sy e$, let $\tau$ have a pair at every address of length
+less than $L$, and the term $(W, \sy e)$ at every address of length $L$.
+Then $(\tau, W)$ has a common instance with $(Y, \Gamma)$ and with $(Y',
+\Gamma')$, with $W$ set to $\Gamma$ or $\Gamma'$, and none with a term to
+avoid, as unifying it with one would make $W$ contain $y_0$, and $y_0$ equal
+a term in which $W$ occurs below the root. Its height $L + 2$ is at most
+$D + 1$, where $D$ is the largest height of the terms to meet and to
+avoid. So these problems leave open a bound on the heights of solutions
+in terms of $D$ for the term separation problem with linear terms to
+meet (Section~\ref{sec:scope}). With several terms to avoid, the pairs
+interact, and one cannot avoid them one at a time.
 
 \begin{proposition}[Avoiding together]\label{focus:avoid-together}
 Let

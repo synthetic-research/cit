@@ -449,15 +449,15 @@ over the fillings $\alpha$ such that $\alpha(i)$ is a flow of $p_i$ for
 each $i$. So $\#_w(S) = \#_S(N(w), \dots, N(w))$, and $\#_S$ adds up when
 one of the parts is split into two parts without a common flow. Given
 parts for the slots other than $k$, the part $p$ \emph{can be replaced} by
-the part $q$ in the slot $k$ at the factor $\kappa \in [0, \infty)$ when,
+the part $q$ in the slot $k$ at the factor $\gamma \in [0, \infty)$ when,
 for every choice of a flow of its part in each other slot,
 \begin{leftdisplay}
-\sum_F p(F)\, [F \text{ works at } k] \le \kappa \sum_G q(G)\, [G
+\sum_F p(F)\, [F \text{ works at } k] \le \gamma \sum_G q(G)\, [G
   \text{ works at } k],
 \end{leftdisplay}
 the sums running over the flows $F$ of $p$ and $G$ of $q$. Then,
 multiplying by the weights in the other slots and adding up, with $0
-\cdot \infty = 0$, $\#_S$ with $p$ in the slot $k$ is at most $\kappa$
+\cdot \infty = 0$, $\#_S$ with $p$ in the slot $k$ is at most $\gamma$
 times $\#_S$ with $q$ there, the other parts being the same.
 
 \begin{lemma}[Cut]\label{focus:cut}
@@ -519,9 +519,9 @@ side; so $Q$ is a rectangle.
 Let parts of $N(u)$ or of $N(v)$ be given in the slots other than a slot
 $k$.
 \begin{enumerate}
-\item If $\kappa \in [0, \infty)$ and $\gw{u}(Q) \le \kappa\, \gw{v}(Q)$
+\item If $\gamma \in [0, \infty)$ and $\gw{u}(Q) \le \gamma\, \gw{v}(Q)$
   for every pattern $Q$, then every part of $N(u)$ can be replaced by
-  $N(v)$ in the slot $k$ at the factor $\kappa$.
+  $N(v)$ in the slot $k$ at the factor $\gamma$.
   \proofsitemlabel{focus:swap-1}
 \item Assume condition (4) of Theorem~\ref{focus:flow-chain}, and that $k$
   is a bridge, or that $S$ has cycle rank $1$, $k$ is on the cycle of
@@ -616,7 +616,7 @@ Proposition~\ref{focus:constant-factor}.
 
 \paragraph{Patterns.}
 We prove Theorem~\ref{focus:patterns}. (1) By Lemma~\ref{focus:swap}(1)
-with $\kappa = 1$, $N(u)$ can be replaced by $N(v)$ in the slot $1$ at the
+with $\gamma = 1$, $N(u)$ can be replaced by $N(v)$ in the slot $1$ at the
 factor $1$; then in the slot $2$, the slot $1$ now holding $N(v)$; and so
 on up to the slot $n$. This gives $\#_u(S) \le \#_v(S)$, and the count
 gives $\Phi_x(u) \le \Phi_x(v)$.
@@ -635,13 +635,16 @@ t') \le \gw{v}(t, t')$, as $(-\log(1 - \lambda W) - \lambda W)/\lambda$
 tends to $0$.
 
 \paragraph{Rectangular anchors.}
-We prove Theorem~\ref{focus:anchors}. Part (2) is the case of (1) without
-unanchored flows, with the empty plan. For (1), let $\pi$ be a transport
-plan from the unanchored flows into $V$, and let $\Phi_x(v) < \infty$, so
-that $x(\emptyconf) < \infty$. By the count, it is enough to show that
-$\#_u(S) \le K\, \#_v(S)$ for every skeleton $S$ of $x$ with $c(S) > 0$:
-adding up gives the bound of the theorem, and $u \sqsubseteq v$ follows,
-as noted before it. Let $\#_u(S) > 0$. Condition (4) implies (5), so, by
+We prove Theorem~\ref{focus:anchors}. Part (2) is the case $\kappa = 0$
+of (1), with the empty plan. For (1), let $\pi$ be a $\kappa$-plan for the
+unanchored flows, let $K := \max(1, C/(1 - \kappa))$, and let $\Phi_x(v)
+< \infty$, so that $x(\emptyconf) < \infty$. By the count, it is enough
+to show that $\#_u(S) \le K\, \#_v(S)$ for every skeleton $S$ of $x$ with
+$c(S) > 0$: adding up gives the bound of the theorem, and $u \sqsubseteq
+v$ follows, as noted before it. Then $c(S)\, \#_v(S) \le \Phi_x(v) -
+x(\emptyconf)$, so $\#_v(S)$ is finite, and so is the weight $w(\beta) :=
+\prod_i N(v)(\beta(i))$ of every filling $\beta$ of $S$ by $N(v)$ with
+$S_\beta$ solvable. Let $\#_u(S) > 0$. Condition (4) implies (5), so, by
 Lemma~\ref{focus:finite-leaves}(2), $S$ has cycle rank at most $1$, and
 $\#_u(S) = \#_S(u_{<\infty}, \dots, u_{<\infty})$, where $u_{<\infty}$ is
 the part of $N(u)$ made of its flows of finite weight. If $S$ has cycle
@@ -655,8 +658,13 @@ $N(v)$; the total weight of $u_1$ is $W_1$, and that of $u_2$ is $W_2$.
 Split $N(v)$ into its parts $v_V$, made of the flows of $V$, and $v_{\bar
 V}$, made of the others, and let $v_1$ be the part made of the rectangular
 flows of $N(v)$; it is a part of $v_{\bar V}$, as the flows of $V$ are not
-rectangular. Splitting each filling by $u_{<\infty}$ at the first slot of
-the cycle that does not hold a flow of $u_0$, if there is one,
+rectangular. Let $v^\kappa$ give each flow $G$ of $N(v)$ the weight
+$N(v)(G)$ if $G$ is in $V$, and $\kappa\, N(v)(G)$ otherwise. The
+definitions of $\#_S$ and of a replacement in a slot, and the remark after
+them, hold with $v^\kappa$ in some slots, as they only multiply and add the
+weights of the flows in the slots. Splitting each filling by
+$u_{<\infty}$ at the first slot of the cycle that does not hold a flow of
+$u_0$, if there is one,
 \begin{leftdisplay}
 \#_S(u_{<\infty}, \dots, u_{<\infty}) = P_0 + \sum_{j=1}^{m} \bigl(P_j^1 +
   P_j^2\bigr),
@@ -664,44 +672,74 @@ the cycle that does not hold a flow of $u_0$, if there is one,
 where $P_0$ is $\#_S$ with $u_0$ in every slot of the cycle and
 $u_{<\infty}$ in the other slots, and $P_j^\iota$ is $\#_S$ with $u_0$ in
 the slots $c_1, \dots, c_{j-1}$, $u_\iota$ in the slot $c_j$, and
-$u_{<\infty}$ in the other slots. In the same way, $\#_v(S) = Q_0 +
-\sum_{j=1}^{m} Q_j$, where $Q_0$ is $\#_S$ with $v_V$ in every slot of the
-cycle and $N(v)$ in the other slots, and $Q_j$ is $\#_S$ with $v_V$ in the
-slots $c_1, \dots, c_{j-1}$, $v_{\bar V}$ in the slot $c_j$, and $N(v)$ in
-the other slots.
+$u_{<\infty}$ in the other slots. Let $Q_0$ be $\#_S$ with $v^\kappa$ in
+every slot of the cycle and $N(v)$ in the other slots, and $Q_j$ be
+$\#_S$ with $v^\kappa$ in the slots $c_1, \dots, c_{j-1}$, $v_{\bar V}$ in
+the slot $c_j$, and $N(v)$ in the other slots.
 
-The plan replaces $u_0$ by $v_V$ in any slot at the factor $1$: given
-flows in the other slots,
+The plan replaces $u_0$ by $v^\kappa$ in any slot at the factor $1$,
+whatever the flows in the other slots:
 \begin{leftdisplay}
 \sum_F N(u)(F)\, [F \text{ works}] &= \sum_{F, G} \pi(F, G)\, [F \text{
   works}] \le \sum_{F, G} \pi(F, G)\, [G \text{ works}]\\
-&\le \sum_G N(v)(G)\, [G \text{ works}],
+&\le \sum_G v^\kappa(G)\, [G \text{ works}],
 \end{leftdisplay}
-over the flows $F$ of $u_0$ and $G$ of $v_V$, since $F \preceq G$ when
+over the flows $F$ of $u_0$ and $G$ of $N(v)$, since $F \preceq G$ when
 $\pi(F, G)$ is defined, and then $G$ works if $F$ does, as in the proof of
-Lemma~\ref{focus:one-slot}. Now:
+Lemma~\ref{focus:one-slot}, and since the load of each $G$ is at most
+$v^\kappa(G)$. The three bounds below use Lemmas~\ref{focus:swap}
+and~\ref{focus:one-slot} while the other slots hold parts of $N(u)$ or of
+$N(v)$, and the plan last.
 \begin{itemize}
-\item $P_0 \le Q_0$: replace $u_0$ by $v_V$ in the slots of the cycle by
-  the plan, one after the other, and then $u_{<\infty}$ by $N(v)$ in the
-  bridges by Lemma~\ref{focus:swap}(2).
-\item $P_j^1 \le (W_1/w_1)\, Q_j$: replace $u_0$ by $v_V$ in the slots
-  $c_1, \dots, c_{j-1}$ by the plan. As the flows of $u_1$, in the slot
-  $c_j$, are rectangular, Lemma~\ref{focus:swap}(2) then replaces
-  $u_{<\infty}$ by $N(v)$ in all the other slots. Last,
-  Lemma~\ref{focus:one-slot} replaces $u_1$ by $v_{\bar V}$ in the slot
-  $c_j$ at the factor $W_1/w_1$: by
+\item $P_0 \le Q_0$: replace $u_{<\infty}$ by $N(v)$ in the bridges by
+  Lemma~\ref{focus:swap}(2), one after the other, and then $u_0$ by
+  $v^\kappa$ in the slots of the cycle by the plan.
+\item $P_j^1 \le (W_1/w_1)\, Q_j$: as the flows of $u_1$, in the slot
+  $c_j$, are rectangular, Lemma~\ref{focus:swap}(2) replaces
+  $u_{<\infty}$ by $N(v)$ in all the slots other than $c_1, \dots, c_j$.
+  Then Lemma~\ref{focus:one-slot} replaces $u_1$ by $v_{\bar V}$ in the
+  slot $c_j$ at the factor $W_1/w_1$: by
   Lemma~\ref{focus:finite-leaves}(1), every flow of $u_1$ is an instance
   of a flow of $N(v)$, which is not in $V$, as the flows of $V$ lie above
-  no rectangular flow of $N(u)$ of finite weight.
-\item $P_j^2 \le (W_2/w_2)\, Q_j$: replace $u_0$ by $v_V$ in the slots
-  $c_1, \dots, c_{j-1}$ by the plan, and then $u_2$ by $v_1$ in the slot
-  $c_j$ at the factor $W_2/w_2$, by Lemma~\ref{focus:one-slot}. As the
-  flows of $v_1$ are rectangular, Lemma~\ref{focus:swap}(2) then replaces
-  $u_{<\infty}$ by $N(v)$ in all the other slots; and $v_1$ is a part of
-  $v_{\bar V}$.
+  no rectangular flow of $N(u)$ of finite weight. Last, the plan replaces
+  $u_0$ by $v^\kappa$ in the slots $c_1, \dots, c_{j-1}$.
+\item $P_j^2 \le (W_2/w_2)\, Q_j$: Lemma~\ref{focus:one-slot} replaces
+  $u_2$ by $v_1$ in the slot $c_j$ at the factor $W_2/w_2$. As the flows of
+  $v_1$ are rectangular, Lemma~\ref{focus:swap}(2) then replaces
+  $u_{<\infty}$ by $N(v)$ in all the slots other than $c_1, \dots, c_j$,
+  and the plan replaces $u_0$ by $v^\kappa$ in the slots $c_1, \dots,
+  c_{j-1}$; and $v_1$ is a part of $v_{\bar V}$.
 \end{itemize}
-Adding up, $\#_u(S) \le Q_0 + (W_1/w_1 + W_2/w_2) \sum_j Q_j \le K\,
-\#_v(S)$.
+So $P_j^1 + P_j^2 \le C\, Q_j$ for every $j$.
+
+It remains to compare $Q_0$ and the $Q_j$ with $\#_v(S)$. We do it for any
+$C' \in [0, \infty)$ with $P_j^1 + P_j^2 \le C'\, Q_j$ for every $j$, and
+any $\kappa \in [0, 1]$: the steps above use only the bounds on the loads
+of $\pi$, and hold for $\kappa = 1$ as well. For a filling $\beta$ of $S$
+by $N(v)$, let $n(\beta)$ be the number of the slots $c_i$ with
+$\beta(c_i)$ outside $V$, and $n_j(\beta)$ the number of those with $i <
+j$. As $w(\beta)$ is finite when $S_\beta$ is solvable, with $\kappa^0 =
+1$,
+\begin{leftdisplay}
+Q_0 &= \sum_\beta w(\beta)\, [S_\beta \text{ solvable}]\,
+  \kappa^{n(\beta)},\\
+Q_j &= \sum_\beta w(\beta)\, [S_\beta \text{ solvable}]\, [\beta(c_j)
+  \notin V]\, \kappa^{n_j(\beta)}.
+\end{leftdisplay}
+If the slots $c_j$ with $\beta(c_j)$ outside $V$ are $c_{j_1}, \dots,
+c_{j_n}$, with $j_1 < \dots < j_n$, then $n_{j_t}(\beta) = t - 1$, so that
+$\sum_j [\beta(c_j) \notin V]\, \kappa^{n_j(\beta)} = 1 + \kappa + \dots
++ \kappa^{n-1}$. Hence
+\begin{leftdisplay}
+&\#_u(S) \le Q_0 + C' \sum_{j=1}^{m} Q_j = \sum_\beta w(\beta)\,
+  [S_\beta \text{ solvable}]\, b\bigl(n(\beta)\bigr),\\
+&b(n) := \kappa^n + C'\, (1 + \kappa + \dots + \kappa^{n-1}).
+\end{leftdisplay}
+For $\kappa < 1$, $b(n) = \kappa^n \cdot 1 + (1 - \kappa^n) \cdot C'/(1 -
+\kappa)$ is a convex combination of $1$ and $C'/(1 - \kappa)$, so
+$\#_u(S) \le \max(1, C'/(1 - \kappa))\, \#_v(S)$; with $C' = C$, this is
+$\#_u(S) \le K\, \#_v(S)$. For $\kappa \le 1$, $b(n) \le 1 + C' n \le 1 +
+C' m$, so $\#_u(S) \le (1 + C' m)\, \#_v(S)$.
 
 \paragraph{Two flows above.}
 We prove Proposition~\ref{focus:two-flows}. Condition (4) implies (5), so,
@@ -713,16 +751,123 @@ some $A$. Otherwise, let $r_A := w_A - N(u)(U_A) \ge 0$. The rectangle
 $(y, y')$ has a common instance with every flow, so (4) there gives
 $N(u)(U_1) + N(u)(U_2) + N(u)(U_{12}) \le w_1 + w_2$, that is,
 $N(u)(U_{12}) \le r_1 + r_2$. If $N(u)(U_{12}) = 0$, send each flow of
-$U_A$ to $G_A$. Otherwise let $\kappa := \min(1, r_1/N(u)(U_{12}))$, and
+$U_A$ to $G_A$. Otherwise let $s := \min(1, r_1/N(u)(U_{12}))$, and
 \begin{leftdisplay}
 \pi(F, G_A) &:= N(u)(F) && \text{for } F \in U_A,\\
-\pi(F, G_1) &:= \kappa\, N(u)(F), \quad \pi(F, G_2) := (1 - \kappa)\,
+\pi(F, G_1) &:= s\, N(u)(F), \quad \pi(F, G_2) := (1 - s)\,
   N(u)(F) && \text{for } F \in U_{12}.
 \end{leftdisplay}
 The row sums are the weights of $N(u)$. The column of $G_1$ adds up to
 $N(u)(U_1) + \min(N(u)(U_{12}), r_1) \le w_1$, and that of $G_2$ to
 $N(u)(U_2) + \max(0, N(u)(U_{12}) - r_1) \le N(u)(U_2) + r_2 = w_2$. So
 $\pi$ is a transport plan.
+
+\paragraph{One unanchored flow.}
+We prove Corollary~\ref{focus:one-unanchored}. The flow $F_2$ is
+unanchored: it is not rectangular, its weight is finite, and $G_A$, the
+only flow of $N(v)$ above it, is not rectangular. So, in the notation of
+the proof of Theorem~\ref{focus:anchors}, $u_0$ consists of $F_2$ and
+$u_1$ of $F_1$, and $u_2$ is empty. The flow $G_A$ lies above the
+rectangular flow $F_1$ of finite weight, so it is not in $V$, and
+$\pi(F_2, G_A) := f_2$ is a $\kappa$-plan for $\kappa := f_2/w_A < 1$. Run
+that proof with this plan, with one change in the bound for $P_j^1$: given
+flows in the other slots,
+\begin{leftdisplay}
+f_1\, [F_1 \text{ works}] \le \frac{f_1}{w_A}\, w_A\, [G_A \text{
+  works}],
+\end{leftdisplay}
+as $G_A$ works where its instance $F_1$ does. So $u_1$ can be replaced in
+the slot $c_j$ by the part of $N(v)$ made of $G_A$ at the factor
+$f_1/w_A$, in the place of Lemma~\ref{focus:one-slot}, and then by
+$v_{\bar V}$, which contains $G_A$, as this only adds fillings. Then
+$P_j^1 \le (f_1/w_A)\, Q_j$, and $P_j^2 = 0$. The end of that proof, with
+$C' = f_1/w_A$, gives
+\begin{leftdisplay}
+\#_u(S) \le \max\Bigl(1, \frac{f_1/w_A}{1 - f_2/w_A}\Bigr)\, \#_v(S) =
+  \max\Bigl(1, \frac{f_1}{w_A - f_2}\Bigr)\, \#_v(S)
+\end{leftdisplay}
+for every skeleton $S$ with $c(S) > 0$ of every test $x$ of $R$ without
+plain terms with $\Phi_x(v) < \infty$, and adding up gives the domination.
+
+\paragraph{Example~\ref{focus:half-ground} (A half-ground pair).}
+We prove the claims of Example~\ref{focus:half-ground}. Let $F_1 := (\sy
+c, \sy c)$, $F_2 := ((y, \sy d), (y, \sy d))$, $G_A := (y, y)$ and $G_B :=
+(y, \sy f(y))$. These flows are distinct and have finite weights, so
+$N(u) = u$ and $N(v) = v$. The flows $F_1$ and $F_2$ are instances of
+$G_A$, with $y$ set to $\sy c$ and to $(y, \sy d)$. Neither has a common
+instance with $G_B$: for $F_1$, the symbol $\sy c$ would equal the pair
+$\sy f(y)$; for $F_2$, the pair $(y, \sy d)$ would equal $(\sy f, (y, \sy
+d))$, and so the symbol $\sy d$ the pair $(y, \sy d)$. The flow $F_1$ is
+ground, so rectangular, and $F_2$ and $G_A$ are not, as $y$ occurs on both
+sides.
+
+Condition (4): let $(t, t')$ be a rectangle. If $F_1$ or $F_2$ has a
+common instance with it, so has $G_A$, of which they are instances; so if
+one of them has, $u$ weighs at most $\frac34$ on it and $v$ at least $1$.
+If both have, then $t$ has the instance $\sy c$, so is $\sy c$ or a
+variable, and a common instance with $(y, \sy d)$, so is not $\sy c$; so
+$t$ is a variable, and so is $t'$, another one, as $(t, t')$ is a
+rectangle. Then all four flows have a common instance with $(t, t')$, and
+$u$ weighs $\frac32$ on it and $v$ weighs $2$.
+
+The other claims. The pattern $(y, y)$ has a common instance with $F_1$,
+$F_2$ and $G_A$, and none with $G_B$, which would ask a term to equal
+$\sy f$ applied to itself. So $\gw{u}(y, y) = \frac32 > 1 = \gw{v}(y, y)$,
+and (2) fails, by Theorem~\ref{focus:patterns}(2), as the flows of $v$
+have finite weights. Corollary~\ref{focus:one-unanchored} applies with
+$f_1 = f_2 = \frac34$ and $w_A = w_B = 1$, and gives the constant $\max(1,
+\frac34/\frac14) = 3$. The pattern ratio is at least $\frac32$, at $(y,
+y)$, so by Theorem~\ref{focus:least-constant}(1) no constant less than
+$\frac32$ serves. The flow $G_A$ lies above the rectangular flow $F_1$, so
+it is not in $V$, while $G_B$ is not rectangular and lies above no flow of
+$u$; so $V$ consists of $G_B$, and the unanchored flow $F_2$, which is not
+an instance of $G_B$, has no transport plan into $V$.
+Corollary~\ref{focus:rectangular-cases} does not apply: $F_2$ is not
+rectangular, no flow of $v$ is, and $(y, y')$ is not a flow of $v$. Nor
+does Proposition~\ref{focus:flow-special}: the flows of $v$ are not
+ground, $v$ has two flows, and a flow $(r, r')$ of which $(y, y)$ and $(y,
+\sy f(y))$ are instances has variables for $r$ and $r'$, as $y$ is an
+instance of both, and distinct ones, as $y$ and $\sy f(y)$ differ; so
+neither of $r$ and $r'$ holds the variable of the other.
+
+\paragraph{A linear bound.}
+We prove Proposition~\ref{focus:linear-bound}. (1) As in the proof of
+Corollary~\ref{focus:one-unanchored}, $u_0$ consists of $F_2$ and $u_1$ of
+$F_1$, $u_2$ is empty, and $G_A$ is not in $V$. Condition (4) implies (5),
+which, at the ground pair of $F_2^\sharp$, gives $f_2 \le w_A$, by
+Theorem~\ref{thm:normal-form}(1) and Lemma~\ref{focus:fresh}(1), as $G_A$
+is the only flow of $N(v)$ above $F_2$. So $\pi(F_2, G_A) := f_2$ loads
+$G_A$ with $\kappa\, w_A$ for $\kappa := f_2/w_A \le 1$. Every skeleton
+$S$ of $x$ has $c(S) > 0$, as the clauses of $x$ have nonzero weights. If
+$\#_u(S) > 0$, $S$ has cycle rank at most $1$, by
+Lemma~\ref{focus:finite-leaves}(2); for cycle rank $0$,
+Lemma~\ref{focus:trees} gives $\#_u(S) \le \#_v(S)$; and for cycle rank
+$1$, the steps of the proof of Theorem~\ref{focus:anchors}, with the
+change of the proof of Corollary~\ref{focus:one-unanchored} and $C' =
+f_1/w_A$, give $\#_u(S) \le (1 + m' f_1/w_A)\, \#_v(S)$, where $m' \le m$
+is the number of the slots of the cycle.
+
+(2) Let $\lambda > 1$ with $\Phi_{\lambda x}(v) < \infty$. Then $\lambda\,
+x(\emptyconf) \le \Phi_{\lambda x}(v)$ is finite, and so is $\Phi_x(v)$, as
+an outcome does not decrease when the weights of the test grow. A skeleton
+$S$ of $x$ with $N_S$ test instances is a skeleton of $\lambda x$, with
+the coefficient $\lambda^{N_S}\, c(S)$, as in the proof of
+Proposition~\ref{focus:scaled}. If $\#_u(S) > 0$, $S$ has cycle rank at
+most $1$, and its cycle rank is $m - N_S + 1$, as it has $2m$ links, so
+$m \le N_S$. With $k_\lambda := \sup_{n \ge 1} n \lambda^{-n}$, which is
+finite, (1) then gives
+\begin{leftdisplay}
+\#_u(S) \le \Bigl(1 + \frac{N_S f_1}{w_A}\Bigr)\, \#_v(S) \le \Bigl(1 +
+  \frac{k_\lambda f_1}{w_A}\Bigr)\, \lambda^{N_S}\, \#_v(S).
+\end{leftdisplay}
+By the count, adding up,
+\begin{leftdisplay}
+\Phi_x(u) - x(\emptyconf) &\le \Bigl(1 + \frac{k_\lambda f_1}{w_A}\Bigr)
+  \sum_S \lambda^{N_S} c(S)\, \#_v(S)\\
+&= \Bigl(1 + \frac{k_\lambda f_1}{w_A}\Bigr) \bigl(\Phi_{\lambda x}(v)
+  - \lambda\, x(\emptyconf)\bigr),
+\end{leftdisplay}
+which is finite.
 
 \paragraph{The least constant.}
 We prove Theorem~\ref{focus:least-constant}. (1) Let $(t, t')$ be a
@@ -1487,6 +1632,58 @@ most $D + 2$ has at most $2^{D+2}$ leaves, and a bijection of the symbols
 that fixes those of the $t_i$ and $r_1$ keeps solutions; so it is enough to
 try the finitely many terms of height at most $D + 2$ over these symbols
 and $2^{D+2}$ others, up to renaming of variables.
+
+\paragraph{Heights with fixed variables.}
+We prove Proposition~\ref{focus:sep-heights}. For $1 \le i \le q$, let
+$\sigma_i := [z_1 := B_{i1}, \dots, z_q := B_{iq}]$, so that $z_i[\sigma_i]
+= y_0$, and let the variables of a term $U$ other than $z_1, \dots, z_q$
+be renamed apart from the pairs. For a term $V$ written with these
+variables, the equation $V[\sigma_i] \eqd y_0$ has no solution exactly
+when $z_i$ occurs in $V$ and $V \ne z_i$. Indeed, if $z_i$ does not occur
+in $V$, neither does $y_0$ in $V[\sigma_i]$, and $y_0 := V[\sigma_i]$ is a
+solution; if $V = z_i$, the equation reads $y_0 \eqd y_0$; otherwise
+$y_0$ occurs in $V[\sigma_i]$ at an address of positive length, and a
+solution would send $y_0$ to a term that occurs in itself at an address of
+positive length.
+
+Let $l \le L$, let $p$ have the length $l$, and let $U$ have a pair at
+every address of length less than $l$. So has $A_{l, p}$, so the equation
+$U[\sigma_i] \eqd A_{l, p}$ has a solution exactly when the equations
+$U|_{p'}[\sigma_i] \eqd A_{l, p}|_{p'}$, for the addresses $p'$ of length
+$l$, have one together. For $p' \ne p$ the right side is a new variable
+that occurs in no other equation, so a solution of the equation for $p$
+extends to all of them. So $U$ avoids the pair $(A_{l, p}, B_i)$ exactly
+when $z_i$ occurs in $U|_p$ and $U|_p \ne z_i$.
+
+(1) Let $U$ be a solution. By induction on $l \le L$, $U$ has a pair at
+every address of length less than $l$, and, for every address $p$ of
+length $l$ and every $i$, $z_i$ occurs in $U|_p$ and $U|_p \ne z_i$: for
+$l = 0$ this is the above with the pairs $(A_{0, p}, B_i) = (y_0, B_i)$;
+for $0 < l \le L$, the terms $U|_{p''}$ with $|p''| = l - 1$ contain $z_1$
+and are not variables, by the induction hypothesis, so they are pairs,
+and the above applies to the pairs of the level $l$. A term that contains
+a variable and is not a variable is a pair, so this is the condition of
+(1) at $l = L$. Conversely, let $U$ satisfy that condition, and let $l
+\le L$ and $|p| = l$. Then $U$ has a pair at every address of length less
+than $l$, and $U|_p$ contains the terms $U|_{p p''}$ with $|p p''| = L$,
+which are pairs in which every $z_i$ occurs; so every $z_i$ occurs in
+$U|_p$ at an address of positive length, and $U|_p \ne z_i$. By the
+above, $U$ avoids every pair.
+
+(2) A term of height $h$ has at most $2^h$ leaves, so a pair in which $q$
+distinct variables occur has a height of at least $1$ and at least
+$\lceil \log_2 q \rceil$. So a solution has a height of at least $L +
+\max(1, \lceil \log_2 q \rceil)$; and the term with a pair at every
+address of length less than $L$ and, at every address of length $L$, a
+term of height $\max(1, \lceil \log_2 q \rceil)$ whose leaves are $z_1,
+\dots, z_q$, some of them repeated, is a solution of this height. The term
+$A_{l, p}$ has the height $l \le L$, the terms of $B_i$ are variables, and
+the tuple $(B_{i1}, \dots, B_{iq})$ has the height $q - 1$. So the least
+height of a solution exceeds the largest height of the $A_{l, p}$ and the
+terms of the $B_i$ by $\max(1, \lceil \log_2 q \rceil)$, and, for $L = q
+- 1$, the largest height of the terms $(A_{l, p}, (B_{i1}, \dots,
+B_{iq}))$, which is $q$, by $\max(1, \lceil \log_2 q \rceil) - 1$; both
+grow without bound with $q$.
 
 \paragraph{Avoiding together.}
 We prove Proposition~\ref{focus:avoid-together}. The term $(y, (y, \sy

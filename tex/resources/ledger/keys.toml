@@ -433,3 +433,15 @@ label = "focus:linear-positives"
 
 [RES-173]
 label = "focus:avoid-together"
+
+[RES-174]
+label = "focus:one-unanchored"
+
+[RES-175]
+label = "focus:half-ground"
+
+[RES-176]
+label = "focus:linear-bound"
+
+[RES-177]
+label = "focus:sep-heights"

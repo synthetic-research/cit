@@ -471,17 +471,38 @@ what an observation of \compIII\ sees.
   converse hold: if $u \sqsubseteq v$, does $v$ dominate $u$ with some
   constant $K$? A positive answer would characterise $\sqsubseteq$. The
   question is open also for the stronger domination in which the count of
-  Appendix~\ref{app:proofs-focus} is bounded skeleton by skeleton. Two
+  Appendix~\ref{app:proofs-focus} is bounded skeleton by skeleton, the
+  form in which Theorem~\ref{focus:anchors} and
+  Corollary~\ref{focus:one-unanchored} give it. Two
   reductions narrow it: when $\Phi_x(v)$ is finite, only the skeletons
   with at most one cycle count (Lemma~\ref{focus:finite-leaves}(2)); and a
   pair with $u \sqsubseteq v$ and no constant has ratios of outcomes that
   grow without bound along infinitely many tests that are not multiples of
   one another, or along the multiples of one test up to the edge of the
-  domain of $v$ (Proposition~\ref{focus:scaled}). The smallest open case
-  has two flows on each side, in the last shape described after
-  Proposition~\ref{focus:two-flows}: there, if condition (2) fails, does
-  condition (3) fail too, as it does for witness (v) and for the pairs of
-  Theorem~\ref{focus:bulk}?
+  domain of $v$ (Proposition~\ref{focus:scaled}). For two flows on each
+  side, and finite weights in $N(v)$, condition (3) is settled except in
+  two shapes, both described after Proposition~\ref{focus:two-flows}: the
+  flows $F_1$ and $F_2$ of $N(u)$ lie below one flow $G_A$ of $N(v)$ only,
+  which is not rectangular, and outweigh it, and either $F_1$ is
+  rectangular and the unanchored flow $F_2$ has the weight $w_A$ of $G_A$,
+  or both are unanchored. In the first shape, the count of $u$ on a
+  skeleton with $m$ slots is at most $1 + m\, N(u)(F_1)/w_A$ times that of
+  $v$ (Proposition~\ref{focus:linear-bound}), so (3) can fail only at a test
+  on the edge of the domain of $v$; and $G_B$ is forced where $F_1$ fills
+  two slots of a cycle: if, with the same flows in the bridges, one
+  filling with $F_1$ in a slot of the cycle and $F_2$ in its other slots,
+  and one with $F_1$ in that slot and a second one and $G_A$ in the rest of
+  the cycle, are solvable, then so is the filling with $G_B$ in the second
+  slot and $G_A$ in the rest of the cycle, by condition (4) at the
+  rectangle that the second slot sees. The smallest test case is
+  Example~\ref{focus:half-ground} with the weight $1$ for $((y, \sy d), (y,
+  \sy d))$. In the second shape, a pattern on which $u$ weighs more than
+  $v$ has common instances with $F_1$ and $F_2$ and none with $G_B$, and,
+  by (4), replacing its common variables by ground terms leaves it
+  without a common instance with $F_1$ or with $F_2$; (3) fails for
+  witness (v) and for the pairs of Theorem~\ref{focus:bulk} in this shape.
+  Does (3) hold throughout the first shape, and fail throughout the
+  second?
 \item \emph{Rational tests.} Do $\sqsubseteq$ and $\sqsubseteq_{\mathbb{Q}}$
   agree? By Proposition~\ref{focus:rational-tests}, a pair with $u
   \sqsubseteq_{\mathbb{Q}} v$ and $u \not\sqsubseteq v$ is dominated with no
@@ -496,6 +517,21 @@ what an observation of \compIII\ sees.
   Corollary~\ref{focus:few-slots}, it is neither a bound on the counts of
   the skeletons with at most $m$ slots, nor condition (4) together with
   the comparison on the patterns that no rectangular flow of $N(v)$ meets.
+  A candidate remains: condition (4) together with $\gw{u_0}(t, t') \le
+  \gw{v}(t, t')$ for every pattern $(t, t')$, where $u_0$ is the part of
+  $N(u)$ made of its unanchored flows. It lies between (2) and (4). It
+  holds whenever Theorem~\ref{focus:anchors}(1) applies, as a
+  $\kappa$-plan moves the weight of $u_0$ on a pattern to flows of $N(v)$
+  that have a common instance with it. It agrees with (3) on the witnesses
+  of Table~\ref{focus:tab-witnesses}, in the three cases of
+  Proposition~\ref{focus:flow-special}, on the pairs of
+  Corollary~\ref{focus:few-slots}(4), Proposition~\ref{focus:one-clause}
+  and Theorem~\ref{focus:bulk}, and on the pairs with two flows on each
+  side and finite weights in $N(v)$ outside the two shapes left open
+  above; it holds in the first of these shapes and fails in the second.
+  Does it characterise $\sqsubseteq$ when the flows of $N(v)$ have finite
+  weights? Then (3) would hold throughout the first shape and fail
+  throughout the second.
 \item \emph{One clause.} Does a test with one clause separate the pair of
   Proposition~\ref{focus:tape}? The probe $\lambda\, [\sy a^+(y), \sy
   b^-(y)]$ does not, and Proposition~\ref{focus:one-clause} needs the tape
@@ -517,13 +553,27 @@ what an observation of \compIII\ sees.
   term separation problem and the separation problem with fixed variables
   reduce to each other (Theorem~\ref{focus:linear-positives}), and the
   terms to avoid cannot be taken one at a time
-  (Proposition~\ref{focus:avoid-together}): is there a bound on the
-  heights of a solution of the separation problem with fixed variables in
-  terms of the heights of the $A_j$ and $B_j$? Is the term separation
+  (Proposition~\ref{focus:avoid-together}). For the separation problem
+  with $q \ge 1$ fixed variables, no bound $N + c$ on the least height of
+  a solution holds, for a constant $c$, where $N$ is the largest height of
+  the $A_j$ and of the terms of the $B_j$
+  (Proposition~\ref{focus:sep-heights}): does a problem with a solution
+  have one of height at most $N + 1 + \lceil \log_2 q \rceil$? This bound
+  would be tight up to $1$ on the problems of that proposition. Does
+  the term separation problem with linear terms to meet have a solution of
+  height at most $D + 2$, where $D$ is the largest height of its terms to
+  meet and to avoid, whenever it has one? Is the term separation
   problem decidable with terms to meet that are not linear, already with
   the single term $(y, y)$ to avoid? And is condition (3) decidable, or are
   the pairs that satisfy it, or those that fail it, recursively
-  enumerable?
+  enumerable? Restricted to the rational tests with finitely many clauses,
+  (3) is a $\Pi^0_3$ property of the pairs with rational weights, as an
+  outcome is then the sum of a computable series of rational numbers and
+  $\infty$; and if the candidate above characterises $\sqsubseteq$ when
+  the flows of $N(v)$ have finite weights, the pairs of this kind with
+  rational weights that fail (3) form a recursively enumerable set, as
+  $u_0$ is computable and the failures of (4) and of the comparison on
+  patterns of $u_0$ are recursively enumerable.
 \end{itemize}
 
 \paragraph{The cost of deciding.} \emph{The complexity of
