@@ -3605,8 +3605,8 @@
    "end_line": 1400,
    "section": "7.9",
    "section_title": "Two positions per index",
-   "status_class": "none",
-   "status": null,
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
@@ -3633,8 +3633,8 @@
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 1436,
-   "end_line": 1463,
+   "line": 1437,
+   "end_line": 1464,
    "section": "7.10",
    "section_title": "Limits",
    "status_class": "by hand",

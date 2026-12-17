@@ -815,8 +815,8 @@ position, are read off the dominant argument; no turn is needed in the
 other direction. Row 13 rests on a direct look at the equations: in a flow
 that closes, no variable of one side sits strictly inside itself on the
 other side (Lemma~\ref{frag:lem-no-nesting}), and so, under (H), the
-principal unifiers of paths and cycles keep every argument a variable, an
-argument of $P$, or a pair of variables and ground subterms of arguments.
+principal unifiers of paths and cycles keep every argument a variable, a
+ground subterm of an argument of $P$, or a pair of two such terms.
 Row 14 rests on depths: unification relates only nodes of one depth, so
 each edge of a cell graph goes one level deeper, and a matching is solvable
 exactly when it has no clash, within height $h$.
@@ -876,7 +876,7 @@ tree matching of one link between instances of its two clauses, the two
 copies of $y$, at the depth $n$, are related by $\equiv_n$ and not by
 $\equiv_{n-1}$; so this programme is not stable after $n - 1$ rounds.
 
-Rows 11 to 14 reach $M$ and go further. Row 11 puts no condition on the
+Rows 11, 12 and 14 contain $M$, and rows 11 to 14 go further. Row 11 puts no condition on the
 shapes of the arguments, on the unifiers of partners or on the sets of
 variables; it asks only that the sharing of variables be one-sided. Marking
 all the negative positions in, or all the positive ones, gives its two
@@ -1398,6 +1398,7 @@ Y'_1), (Y_2, Y_2))$, of height $2h - 1$, where $Y'_1$ is $Y_1$ with $(Y_2,
 Y_2)$ in place of $w_1$. So the matching of this word has least
 height at least $2h - 1$, and $D(h, h + 1) \ge 2h - 1$.
 \end{example}
+% status: by hand, proof in the paper
 
 In $f_h$ the variable $w$ sits at depth $1$ and at depth $h$, and pairs sit
 inside pairs, so $f_h + S$ lies in neither row 13 nor row 14; it lies in

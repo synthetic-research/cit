@@ -109,8 +109,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-137](#res-137) | Corollary 7.20 | One flow and the swap | by hand |  | [sections/s7-fragments.tex:1289](../sections/s7-fragments.tex#L1289) |
 | [RES-132](#res-132) | Proposition 7.21 | One orbit | by hand |  | [sections/s7-fragments.tex:1312](../sections/s7-fragments.tex#L1312) |
 | [RES-136](#res-136) | Proposition 7.22 | Ring heights of two clauses | by hand |  | [sections/s7-fragments.tex:1358](../sections/s7-fragments.tex#L1358) |
-| [RES-133](#res-133) | Example 7.23 | Heights above the programme |  |  | [sections/s7-fragments.tex:1381](../sections/s7-fragments.tex#L1381) |
-| [RES-085](#res-085) | Theorem 7.24 | Limits of recognition | by hand |  | [sections/s7-fragments.tex:1436](../sections/s7-fragments.tex#L1436) |
+| [RES-133](#res-133) | Example 7.23 | Heights above the programme | by hand |  | [sections/s7-fragments.tex:1381](../sections/s7-fragments.tex#L1381) |
+| [RES-085](#res-085) | Theorem 7.24 | Limits of recognition | by hand |  | [sections/s7-fragments.tex:1437](../sections/s7-fragments.tex#L1437) |
 | [RES-086](#res-086) | Definition 8.1 | Test bases |  |  | [sections/s8-types.tex:58](../sections/s8-types.tex#L58) |
 | [RES-087](#res-087) | Lemma 8.2 |  | by hand |  | [sections/s8-types.tex:100](../sections/s8-types.tex#L100) |
 | [RES-088](#res-088) | Lemma 8.3 |  | by hand |  | [sections/s8-types.tex:135](../sections/s8-types.tex#L135) |
@@ -2899,6 +2899,7 @@ Let $h, v \ge 0$.
 
 - Label `frag:ex-tall-rings`; [sections/s7-fragments.tex:1381–1400](../sections/s7-fragments.tex#L1381); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:1922–1960](../sections/app-proofs-fragments.tex#L1922).
+- Status: by hand, proof in the paper
 - Cites: [Proposition 7.18](#res-130).
 - Fingerprint `c488e1f793f20d92`, proofs `b8856bb5fbcf195f`.
 
@@ -2927,7 +2928,7 @@ height at least $2h - 1$, and $D(h, h + 1) \ge 2h - 1$.
 
 <a id="res-085"></a>
 
-- Label `frag:thm-limits`; [sections/s7-fragments.tex:1436–1463](../sections/s7-fragments.tex#L1436); Section 7.10 (Limits).
+- Label `frag:thm-limits`; [sections/s7-fragments.tex:1437–1464](../sections/s7-fragments.tex#L1437); Section 7.10 (Limits).
 - Proofs: [sections/app-proofs-fragments.tex:1966–2001](../sections/app-proofs-fragments.tex#L1966), [sections/app-proofs-fragments.tex:2003–2022](../sections/app-proofs-fragments.tex#L2003), [sections/app-proofs-fragments.tex:2024–2062](../sections/app-proofs-fragments.tex#L2024), [sections/app-proofs-fragments.tex:2064–2092](../sections/app-proofs-fragments.tex#L2064).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_pcp.py, check_H_occurs_pcp.py, check_H_trace_languages.py, check_H_stabilization.py
 - Cites: [Lemma 7.11](#res-081), [Lemma 7.8](#res-078), [Proposition 7.4](#res-074).
