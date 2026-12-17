@@ -373,3 +373,27 @@ label = "prop:classical-signed"
 
 [ALG-123]
 label = "rem:classical-derivation"
+
+[ALG-124]
+label = "rem:contraction-lists"
+
+[ALG-125]
+label = "def:contraction-witnessed"
+
+[ALG-126]
+label = "prop:contraction-witnessed"
+
+[ALG-127]
+label = "prop:contraction-averages"
+
+[ALG-128]
+label = "lem:contraction-meets"
+
+[ALG-129]
+label = "lem:contraction-discrete"
+
+[ALG-130]
+label = "lem:contraction-quotient"
+
+[ALG-131]
+label = "rem:contraction-ranked"
