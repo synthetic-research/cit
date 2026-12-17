@@ -114,6 +114,7 @@ Lists/                        the list model of all the above; may import the co
     Weighted/             5   weighted execution (formerly weighted hiding), Automorphisms and Colourings (Section 6)
     Symmetric/            4   symmetric execution (formerly symmetric hiding)
   AtOne/                  9   #679: series at 1 [L], until the instance of the rules (Section 9)
+    Prog/                 5   the instance of the rules for the series at 1, their Prog, its trace and dimensions (I2)
   Observation/            5   observation by zeta functions (today's QuantitativeZeta)
   Cycles/                 5   cyclic words over the list model
     ReverseProbes/        4
@@ -131,7 +132,7 @@ One placement is the owner's choice. The scanner and the split scanner (24 modul
 
 ## 5. The import graph
 
-An arrow A → B means that modules in A import modules in B. Dashed arrows are the three connections still to be formalised (Section 9).
+An arrow A → B means that modules in A import modules in B. Dashed arrows are connections still to be formalised (Section 9); the arrows labelled I1 and I2 are formalised.
 
 ```mermaid
 flowchart BT
@@ -161,8 +162,8 @@ flowchart BT
   end
   ExecutionRules -->|"Sign only"| Interactions
   Lists --> core
-  Lists -.->|"I1"| ContractionSystems
-  Lists -.->|"I2"| ExecutionRules
+  Lists -->|"I1"| ContractionSystems
+  Lists -->|"I2, AtOne/Prog only"| ExecutionRules
   Connections -.->|"I3"| ExecutionRules
   Connections -.->|"I3"| Types
 ```
@@ -224,18 +225,19 @@ This is a graph, not an order of folders. An order would let every folder import
 | ExecutionRules | the core module `Interactions/Sign`, and nothing else of the core |
 | Types | Mathlib |
 | Connections | ExecutionRules, Types (for I3) |
-| Lists/ConfigurationAlgebra | Algebra; core Interactions |
+| Lists/ConfigurationAlgebra | ContractionSystems; core Interactions |
 | Lists/Families | Lists/ConfigurationAlgebra, Lists/Execution/Weighted |
 | Lists/Execution/Weighted | Analysis; core Staging/Labelled |
 | Lists/Execution/Symmetric | Lists/Execution/Weighted |
 | Lists/AtOne | Lists/ConfigurationAlgebra, Lists/Execution/Weighted; core Ground |
+| Lists/AtOne/Prog | Lists/AtOne, ExecutionRules (I2) |
 | Lists/Observation | Lists/Cycles/ReverseProbes; core Width/SplitScanner |
 | Lists/Cycles | Lists/Translation, Algebra/Matrix; core Cycles |
 | Lists/Cycles/ReverseProbes | Lists/Execution/Weighted; core Cycles/ReverseProbes |
 | Lists/Cycles/Counters | Lists/Cycles, Algebra/Matrix/Boundary; core Cycles/Counters |
 | Lists/Translation | Lists/Execution/Weighted, Lists/Families |
 
-The two connections into the list model, I1 and I2, add the edges Lists/ConfigurationAlgebra → ContractionSystems and Lists/AtOne → ExecutionRules when they land.
+The connection I1 added the edge Lists/ConfigurationAlgebra → ContractionSystems, through which the folder also reaches Algebra, so its row no longer lists Algebra. The connection I2 added the folder Lists/AtOne/Prog, with the edges Lists/AtOne/Prog → Lists/AtOne and Lists/AtOne/Prog → ExecutionRules, in place of the planned edge Lists/AtOne → ExecutionRules: the instance and its Prog need more than two modules, and Lists/AtOne itself keeps not reaching the abstract rules.
 
 The edge Lists/Families → Lists/Execution/Weighted was not computed from the imports: the owner decided it on 2026-12-16, for step 4's one type of interactions (Section 9). The theory of families is restated on the core's type of interactions, whose isomorphisms on the instances (`InstanceIso`) live in Lists/Execution/Weighted. That folder reaches only Analysis and the core, so the edge makes no cycle.
 
