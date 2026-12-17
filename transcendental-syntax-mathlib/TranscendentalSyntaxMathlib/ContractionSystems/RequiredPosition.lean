@@ -42,8 +42,9 @@ commute, by the argument of Lemma 5.5(1) (ALG-046), so `e^{D_B} = e^{D_{B,∖r}}
   with the fusion bracket at `r`, `⟨C, G⟩_r = ∑_{r''} (C G)/{r, r''}` over the partners `r''` of
   `r` in `G` (`fusionAt`). This is the coefficient of `z` in part (2) for `S = z [G]`: part (1)
   for `C G`, with (C3) for the pairs inside `C`. Part (2) itself, for a series `S` and its
-  exponential `e^S`, is not formalised: the package has no product on the classes of
-  configurations of a linear contraction system, nor their series.
+  exponential `e^S`, is in
+  `TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`, on the
+  configuration algebra of `TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`.
 
 The package declarations used are `LinearContractionSystem` with `TypesKept`, `Natural`, `Staged`,
 `IsPair`, `IsMatching`, `isMatching_singleton` and `linearMap_apply_eq_sum`
