@@ -4877,7 +4877,7 @@
     {
      "file": "sections/app-proofs-copying.tex",
      "line": 847,
-     "end_line": 932
+     "end_line": 934
     }
    ],
    "cites": [
@@ -4891,7 +4891,7 @@
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "d1a308f6f004d612",
-   "proof_fingerprint": "639f77bab1dbd2ed",
+   "proof_fingerprint": "9c450bc4416b74ba",
    "statement": "Let $M := N(I, \\zs) = (\\{\\sy b\\}, \\symm(I))$. As $J \\dashv N$ is a\nsymmetric monoidal adjunction (Proposition~\\ref{copying:lnl}(2)), $N$ is\nlax symmetric monoidal, and $M$ is a commutative monoid for the product\nof $\\Kar(\\Kc)$, whose unit $e_M \\colon (I, \\zs) \\to M$ has $J(e_M) = m_I\n= \\zs$. Exponentiation by $M$, $Q := (-)^M$, is a comonad on the cartesian\nclosed category $\\Kar(\\Kc)$ (Proposition~\\ref{copying:lnl}(1)), with the\ncounit given by evaluation at $e_M$ and the comultiplication by the\nmultiplication of $M$, and it preserves finite products. So\n\\begin{leftdisplay}\n&{!_M} := J Q N, \\qquad {!_M \\Psi} = J\\bigl((N\\Psi)^M\\bigr) \\iso\n  {!\\bigl(({!I})^* \\otimes \\Psi\\bigr)},\n\\end{leftdisplay}\nis a linear exponential comonad on $\\Kar(\\Prog)$, and its comonoids\n$({!_M \\Psi}, \\weak^M_\\Psi, \\dup^M_\\Psi) = \\bar J(QN\\Psi)$ lie in\n$\\mathbf{M}$. No isomorphism of comonoids $\\theta \\colon ({!I}, \\weak_I,\n\\dup_I) \\to ({!_M I}, \\weak^M_I, \\dup^M_I)$ has $\\der^M_I \\circ \\theta =\n\\der_I$. So ${!_M}$ is not isomorphic to the comonad of\nTheorem~\\ref{thm:exponential}, and the linear exponential comonads on\n$\\Kar(\\Prog)$ are not unique up to isomorphism.",
    "checks": []
   },
@@ -4913,8 +4913,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 935,
-     "end_line": 1033
+     "line": 937,
+     "end_line": 1035
     }
    ],
    "cites": [
@@ -5000,8 +5000,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1036,
-     "end_line": 1076
+     "line": 1038,
+     "end_line": 1078
     }
    ],
    "cites": [
@@ -5076,8 +5076,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1079,
-     "end_line": 1169
+     "line": 1081,
+     "end_line": 1171
     }
    ],
    "cites": [
@@ -5174,8 +5174,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1172,
-     "end_line": 1228
+     "line": 1174,
+     "end_line": 1230
     }
    ],
    "cites": [
@@ -5216,8 +5216,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1231,
-     "end_line": 1446
+     "line": 1233,
+     "end_line": 1449
     }
    ],
    "cites": [
@@ -5237,7 +5237,7 @@
     "copying:prop-not-complete"
    ],
    "fingerprint": "4c6f8fee5b212c00",
-   "proof_fingerprint": "2676d7d0d66080c2",
+   "proof_fingerprint": "5680d7c0b0148b97",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Fix a kind, a lift, and a focus that accepts some scalar. Every\n  accepted scalar is a uniform point of $\\vdash {?\\alpha}$, which has no\n  proof in MELL. With the nullary mix rule read as $m_0$, every proof of\n  $\\vdash {?\\alpha}$ has the series $m_0$. So, in each kind, MELL with\n  this rule is characterised only if $m_0$ is the only accepted scalar.\n\\item In \\compat\\ types, let $d$ be the series of the proof of $\\vdash\n  {?\\alpha}, {?\\alpha^*}$ by an axiom and two derelictions, and $d^k$ its\n  powers for the product of series. At $\\Fe$ for every lift, and at every\n  focus closed under the product for the lift of\n  Theorem~\\ref{thm:exponential-types}, the series $d^k$, for $k \\ge 1$,\n  are pairwise distinct uniform points of $\\vdash {?\\alpha},\n  {?\\alpha^*}$. Every proof of this sequent in MELL has the series $d$, and\n  with the nullary mix rule the series $d$ or $m_0$. So at $\\Fe$ no lift\n  to \\compat\\ types characterises MELL, with or without this rule, and\n  with~(1), at none of the five foci does a lift to \\compat\\ types\n  characterise MELL with the nullary mix rule.\n\\item In \\compat\\ types, at every focus, for every lift, the sequent\n  ${!(\\alpha \\tp \\beta)} \\vdash \\alpha \\tp \\beta$ of intuitionistic MELL,\n  that is $\\vdash {?(\\alpha^* \\tm \\beta^*)}, \\alpha \\tp \\beta$, has the\n  pairwise distinct uniform points\n  \\[\n    \\dec(\\{\\sy a_1, \\sy a_2\\}) + \\lambda \\, h^2, \\qquad \\lambda \\in [0,\n    \\infty),\n  \\]\n  where $\\sy a_1$ and $\\sy a_2$ are the symbols of $\\alpha$ and $\\beta$,\n  $\\sy b$ is the packed symbol, $c := c_{(1, 1)}(\\nil, \\nil)$ is the\n  ground code of the size list $(1, 1)$, and $h := [\\sy b^-(c)]$. Every\n  proof of the sequent in intuitionistic MELL has the series $\\dec(\\{\\sy\n  a_1, \\sy a_2\\})$.\n\\item In \\compat\\ types, at every focus, for every lift, with $\\sy b$ and\n  $\\der^{(2)}$ as in Lemma~\\ref{copying:lem-depth-two} and $h_2 := [\\sy\n  b^-(c_{(2)}(c_1, c_1))]$, the series\n  \\[\n    \\der^{(2)} + \\lambda \\, h_2^2, \\qquad \\lambda \\in [0, \\infty),\n  \\]\n  are pairwise distinct uniform points of ${!!\\alpha} \\vdash \\alpha$,\n  that is $\\vdash {??\\alpha^*}, \\alpha$; and $\\der_{!\\{\\sy a\\}} + \\lambda\n  h_2^2$ and ${!\\der_{\\{\\sy a\\}}} + \\lambda h_2^2$ are uniform points of\n  ${!!\\alpha} \\vdash {!\\alpha}$. For $\\lambda > 0$, none of these series\n  is the series of a proof in MELL, with or without the nullary mix rule.\n\\end{enumerate}",
    "checks": []
   },
@@ -5259,8 +5259,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1449,
-     "end_line": 1561
+     "line": 1452,
+     "end_line": 1564
     }
    ],
    "cites": [
@@ -5288,8 +5288,8 @@
    "title": "Small sequents",
    "label": "thm:small-sequents",
    "file": "sections/s7-copying.tex",
-   "line": 1407,
-   "end_line": 1427,
+   "line": 1408,
+   "end_line": 1428,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -5298,8 +5298,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1564,
-     "end_line": 1786
+     "line": 1567,
+     "end_line": 1790
     }
    ],
    "cites": [
@@ -5326,8 +5326,8 @@
    "title": "MELL at $\\Fe$",
    "label": "copying:prop-fe",
    "file": "sections/s7-copying.tex",
-   "line": 1455,
-   "end_line": 1468,
+   "line": 1456,
+   "end_line": 1469,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -5336,8 +5336,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1789,
-     "end_line": 1846
+     "line": 1793,
+     "end_line": 1850
     }
    ],
    "cites": [
@@ -5361,8 +5361,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s7-copying.tex",
-   "line": 1515,
-   "end_line": 1546,
+   "line": 1516,
+   "end_line": 1547,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -5371,8 +5371,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1849,
-     "end_line": 2004
+     "line": 1853,
+     "end_line": 2008
     }
    ],
    "cites": [
@@ -5402,8 +5402,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s7-copying.tex",
-   "line": 1564,
-   "end_line": 1586,
+   "line": 1565,
+   "end_line": 1587,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "cited",
@@ -5428,8 +5428,8 @@
    "title": "Exponentials determined by points",
    "label": "copying:thm-point-determined",
    "file": "sections/s7-copying.tex",
-   "line": 1597,
-   "end_line": 1617,
+   "line": 1598,
+   "end_line": 1618,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -5438,8 +5438,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1620,
-     "end_line": 1640
+     "line": 1621,
+     "end_line": 1641
     }
    ],
    "cites": [],
@@ -5458,8 +5458,8 @@
    "title": "The point quotient is not faithful",
    "label": "copying:cor-point-quotient",
    "file": "sections/s7-copying.tex",
-   "line": 1645,
-   "end_line": 1655,
+   "line": 1646,
+   "end_line": 1656,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -5484,8 +5484,8 @@
    "title": "The point quotient is not complete",
    "label": "copying:prop-not-complete",
    "file": "sections/s7-copying.tex",
-   "line": 1682,
-   "end_line": 1717,
+   "line": 1683,
+   "end_line": 1718,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -5494,8 +5494,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2007,
-     "end_line": 2097
+     "line": 2011,
+     "end_line": 2101
     }
    ],
    "cites": [
@@ -5524,8 +5524,8 @@
    "title": "Composing configurations whole",
    "label": "copying:def-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 1795,
-   "end_line": 1805,
+   "line": 1796,
+   "end_line": 1806,
    "section": "7.9",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "none",
@@ -5548,8 +5548,8 @@
    "title": "The exponential formula at $1$",
    "label": "copying:lem-exp-formula",
    "file": "sections/s7-copying.tex",
-   "line": 1819,
-   "end_line": 1824,
+   "line": 1820,
+   "end_line": 1825,
    "section": "7.9",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -5558,8 +5558,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2100,
-     "end_line": 2175
+     "line": 2104,
+     "end_line": 2179
     }
    ],
    "cites": [
@@ -5585,8 +5585,8 @@
    "title": "Configurations form a compact closed category",
    "label": "copying:thm-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 1841,
-   "end_line": 1865,
+   "line": 1842,
+   "end_line": 1866,
    "section": "7.9",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -5595,8 +5595,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2178,
-     "end_line": 2318
+     "line": 2182,
+     "end_line": 2322
     }
    ],
    "cites": [
@@ -5624,8 +5624,8 @@
    "title": "No products of interfaces",
    "label": "copying:prop-cfg-products",
    "file": "sections/s7-copying.tex",
-   "line": 1912,
-   "end_line": 1923,
+   "line": 1913,
+   "end_line": 1924,
    "section": "7.9",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -5634,8 +5634,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2321,
-     "end_line": 2387
+     "line": 2325,
+     "end_line": 2391
     }
    ],
    "cites": [
@@ -5659,8 +5659,8 @@
    "title": "Biproducts after splitting",
    "label": "copying:thm-biproducts",
    "file": "sections/s7-copying.tex",
-   "line": 1953,
-   "end_line": 1975,
+   "line": 1954,
+   "end_line": 1976,
    "section": "7.9",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -5669,8 +5669,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2390,
-     "end_line": 2435
+     "line": 2394,
+     "end_line": 2439
     }
    ],
    "cites": [
@@ -5693,8 +5693,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s7-copying.tex",
-   "line": 2007,
-   "end_line": 2038,
+   "line": 2008,
+   "end_line": 2039,
    "section": "7.9",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -5703,8 +5703,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2438,
-     "end_line": 2546
+     "line": 2442,
+     "end_line": 2550
     }
    ],
    "cites": [
@@ -5730,8 +5730,8 @@
    "title": "The foci along the exponential",
    "label": "copying:rem-foci",
    "file": "sections/s7-copying.tex",
-   "line": 2059,
-   "end_line": 2085,
+   "line": 2060,
+   "end_line": 2086,
    "section": "7.9",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -5758,8 +5758,8 @@
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 2146,
-   "end_line": 2180,
+   "line": 2147,
+   "end_line": 2181,
    "section": "7.9",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -5768,8 +5768,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2549,
-     "end_line": 2772
+     "line": 2553,
+     "end_line": 2776
     }
    ],
    "cites": [
@@ -5797,8 +5797,8 @@
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 2219,
-   "end_line": 2223,
+   "line": 2220,
+   "end_line": 2224,
    "section": "7.9",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -5807,8 +5807,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2775,
-     "end_line": 2842
+     "line": 2779,
+     "end_line": 2846
     }
    ],
    "cites": [
@@ -5830,8 +5830,8 @@
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s7-copying.tex",
-   "line": 2253,
-   "end_line": 2268,
+   "line": 2254,
+   "end_line": 2269,
    "section": "7.9",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -5840,8 +5840,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2271,
-     "end_line": 2293
+     "line": 2272,
+     "end_line": 2294
     }
    ],
    "cites": [

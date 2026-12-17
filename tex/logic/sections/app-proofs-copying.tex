@@ -889,10 +889,12 @@ morphism to $\zs$. So $({!_M \Psi}, \weak^M_\Psi, \dup^M_\Psi) = \bar
 J(QN\Psi)$, an object of $\mathbf{M}$. By the exponent formula after
 Proposition~\ref{copying:lnl}, with $Y := M$, $(N\Psi)^M \iso N((JM)^*
 \otimes \Psi)$, and $JM = JN(I, \zs) = {!I}$; so ${!_M \Psi} \iso
-{!(({!I})^* \otimes \Psi)}$. For $M = 1$, $Q$ is the identity and
-${!_M} = {!}$.
+{!(({!I})^* \otimes \Psi)}$. The construction uses only that $M$ is a
+commutative monoid of $\Kar(\Kc)$; for the terminal monoid $1$, $Q$ is
+the identity and $FG = {!}$.
 
-\emph{Not isomorphic.} Let $\bar J(1)$ be the unit comonoid. By Proposition~\ref{prop:relative-cofree}(3), the map $\kappa
+\emph{Not isomorphic.} Let $\bar J(1)$ be the unit comonoid. By
+Proposition~\ref{prop:relative-cofree}(3), the map $\kappa
 \colon g \mapsto \der_I \circ g$, from the morphisms of comonoids
 $\bar J(1) \to ({!I}, \weak_I, \dup_I) = \bar J(NI)$ to
 $\Kar(\Prog)(I, I)$, is a bijection. Let $\kappa^M \colon g \mapsto
@@ -1416,7 +1418,8 @@ and by Lemma~\ref{lem:cappings-mult}, $h_2^2 \circ \varphi_2 = h_2^2$ and
 $h_2^2 \circ p = (h_2 \circ p)^2 = \zs$.
 
 \emph{The maps.} By Lemma~\ref{lem:cappings-mult}, $(g + \lambda h_2^2)
-\circ \varphi_2 = g + \lambda h_2^2$, so $g + \lambda h_2^2$ is a
+\circ \varphi_2 = g + \lambda h_2^2$; the idempotent of the target fixes
+$g$, and $h_2^2$, which has no literal there. So $g + \lambda h_2^2$ is a
 morphism, and $(g + \lambda h_2^2) \circ p = g \circ p$, a point of the
 target. For a test $x$ of the target, the clause of $h_2^2$ has no
 literal on the target, so $x \circ (g + \lambda h_2^2) = x \circ g +
@@ -1425,8 +1428,8 @@ Proposition~\ref{copying:forced}(1), applied to the type ${!A}$ on the
 object ${!\{\sy a\}}$, with $h := h_2$ and $k := \lambda h_2$, so is $x
 \circ g + \lambda h_2^2$. So $g + \lambda h_2^2$ is a map in every
 interpretation, a uniform point. Each clause of $g$ has exactly one
-literal on $\sy b$, so the weight of $h_2^2$ in $\der^{(2)} + \lambda
-h_2^2$ is $\lambda$, and these series are pairwise distinct.
+literal on $\sy b$, so the weight of $h_2^2$ in $g + \lambda h_2^2$ is
+$\lambda$, and for each $g$ these series are pairwise distinct.
 
 \emph{The proofs.} By Lemma~\ref{copying:lem-depth-two}, every proof of
 ${!!\alpha} \vdash \alpha$ in MELL, with or without the nullary mix rule,
@@ -1731,8 +1734,8 @@ for every $\zeta$, and $f$ is $\symm(\{\sy a\})$ in~(ii) and $\symm' +
 \dig$ in~(v). In~(vii), $\rho_u$ has the weight $1$ at $[\sy a_j^+(y_1),
 \dots, \sy a_j^+(y_n)]$ for $n \ge 1$, and the weight $2$ at
 $\emptyconf$, so Step~3 gives $f(D^n_{1j}) = 1$ for $n \ge 1$ and $f([\sy
-b_1^-(c_1)]) = 2$, and $f = \dec_{11} + \dec_{12}$. In~(iv), write $w^n_{ij} := f(D^n_{ij})$ for $n
-\ge 1$ and $w_i := f([\sy b_i^-(c_1)])$. As $\rho_u$ in Step~3 has the
+b_1^-(c_1)]) = 2$, and $f = \dec_{11} + \dec_{12}$. In~(iv), write $w^n_{ij} := f(D^n_{ij})$ for $n \ge 1$
+and $w_i := f([\sy b_i^-(c_1)])$. As $\rho_u$ in Step~3 has the
 weight $1$ at $[\sy a_j^+(y_1), \dots, \sy a_j^+(y_n)]$ for $n \ge 1$, and
 the weight $2$ at $\emptyconf$,
 \[
@@ -1754,6 +1757,7 @@ $w^n_{1j} + 2 w^n_{2j} = \gamma_j$ for every $n \ge 1$, and $w_1 + 2 w_2
 Let $g(j) := \gamma_j$. Then $w^n_{g(j) j} = 1$ and the other weight is
 $0$, and $w_i$ is the number of $j$ with $g(j) = i$; so $f =
 \dec_{g(1) 1} + \dec_{g(2) 2}$.
+
 \emph{The sequent~(vi).} A uniform point $f$ is a map ${!A} \ctp B \to B$
 at every interpretation $\alpha \mapsto A$, $\beta \mapsto B$
 (Proposition~\ref{prop:compatible-maps}(1)). Call its literals on $\sy b$
