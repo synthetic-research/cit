@@ -133,3 +133,4 @@ import TranscendentalSyntaxMathlib.Width.GradedFlows
 import TranscendentalSyntaxMathlib.Width.GradedFiniteness
 import TranscendentalSyntaxMathlib.Width.BalancedProducts
 import TranscendentalSyntaxMathlib.Width.ProductsInStages
+import TranscendentalSyntaxMathlib.Width.RegionsEveryRank
