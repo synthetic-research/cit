@@ -132,7 +132,8 @@ theorem constantCoeff_flowAt (hT : LocallyNilpotent T) (h1 : T 1 = 0) {S : Power
 
 /-- `e^{Φ_T(S)} = e^T e^S`. -/
 theorem seriesExp_flowAt (hT : LocallyNilpotent T) (h1 : T 1 = 0) {S : PowerSeries A}
-    (hS : constantCoeff S = 0) : seriesExp (flowAt T S) = coefficientwise (locExp T) (seriesExp S) :=
+    (hS : constantCoeff S = 0) :
+    seriesExp (flowAt T S) = coefficientwise (locExp T) (seriesExp S) :=
   seriesExp_seriesLog (constantCoeff_coefficientwise_locExp hT h1 (constantCoeff_seriesExp hS))
 
 /-- **Theorem 4.12(1)** (Paper II at main 1bc4e5e9, ALG-038), the first identity: `Φ_0(S) = S`. -/
@@ -297,7 +298,8 @@ theorem OrderAtMostTwo.paramCoeff_succ_flow (h : OrderAtMostTwo T) {S : PowerSer
             (paramCoeff p.2 (flow T S)) := by
   have e := congrArg (paramCoeff j) (h.flow_equation hS)
   rwa [paramCoeff_coefficientwise_paramDerivative, paramCoeff_add,
-    paramCoeff_coefficientwise_coefficientwiseLinear, paramCoeff_smul, paramCoeff_fusionBracket] at e
+    paramCoeff_coefficientwise_coefficientwiseLinear, paramCoeff_smul,
+    paramCoeff_fusionBracket] at e
 
 end FlowCoefficients
 
@@ -318,8 +320,8 @@ theorem exists_polynomial_heatFlow (hT : LocallyNilpotent T) (G : PowerSeries A)
   refine ⟨PowerSeries.mk fun n => ∑ j ∈ range (N n),
     Polynomial.monomial j ((1 / j.factorial : ℚ) • (T ^ j) (coeff n G)), ?_, ?_⟩
   · ext n j
-    rw [coeff_map, coeff_mk, heatFlow, coeff_mk, coeff_mk, Polynomial.coeToPowerSeries.ringHom_apply,
-      Polynomial.coeff_coe, Polynomial.finsetSum_coeff]
+    rw [coeff_map, coeff_mk, heatFlow, coeff_mk, coeff_mk,
+      Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coeff_coe, Polynomial.finsetSum_coeff]
     simp only [Polynomial.coeff_monomial, Finsupp.single_apply]
     rw [sum_ite_eq (range (N n)) j]
     split_ifs with hj
