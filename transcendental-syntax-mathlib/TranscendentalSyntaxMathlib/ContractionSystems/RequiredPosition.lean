@@ -4,10 +4,11 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ModuleLaw
 /-!
 # One required position at a time
 
-The Proposition "One required position at a time", being placed in Paper II Section 4, part (1),
-in a linear contraction system (Paper II (Algebra) at main 1bc4e5e9, Definition 3.1, ALG-013) that
-satisfies (C1) and (C4): for a configuration `C` with a position `r` whose type lies in `R ∩ 𝕋_B`,
-and summing over the positions `r'` of `C` such that `{r, r'}` is a pair on `B`,
+The Proposition "One required position at a time", being placed in Paper II Section 4: part (1),
+and part (2) for one configuration in place of `e^S`. Part (1), in a linear contraction system
+(Paper II (Algebra) at main 1bc4e5e9, Definition 3.1, ALG-013) that satisfies (C1) and (C4): for a
+configuration `C` with a position `r` whose type lies in `R ∩ 𝕋_B`, and summing over the positions
+`r'` of `C` such that `{r, r'}` is a pair on `B`,
 `cp_{B,R} e^{D_B} [C] = ∑_{r'} cp_{B,R} e^{D_B} [C/{r, r'}]`. A required position must be linked
 to one of its partners, and what remains is again an expectation: the Schwinger–Dyson, or Tutte,
 recursion. Here `cp_{B,R}` and `D_B` are the requirement projection and the contraction operator of
