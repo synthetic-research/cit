@@ -279,7 +279,11 @@ leaf of the tree, and the residual keeps one variable for each leaf. Nor
 does the size of a residual stay polynomial at rank $3$: the arguments of
 the scanner have $O(D^2)$ nodes and height $O(D^2)$, while those of its
 residual have at least $2^{D+1}$ nodes. This is the contrast with
-Theorem~\ref{thm:polynomial-residuals} below.
+Theorem~\ref{thm:polynomial-residuals} below. Nor is the rate of~(3) the
+fastest: its factor $\log n_D$ pays for the names of the $3D + 9$ phase
+symbols, ground terms over three more symbols can name the phases
+instead, and the rank then grows as $2^{\Theta(\sqrt{n})}$ in the size $n$
+of the flows (Corollary~\ref{comp:growth}).
 
 \begin{remark}[The ballast]\label{comp:ballast}
 The ballast serves size preservation alone. Put the symbol $\sy{pad}$ in
@@ -300,6 +304,149 @@ of the residual is $2^{\Theta((n / \log n)^{1/2})}$.
 Section~\ref{sec:deciding} needs flows that preserve size, and so keeps
 the ballast.
 \end{remark}
+
+\paragraph{How fast the rank grows.}
+For $n \ge 1$, let $R(n)$ be the largest rank of a principal product of
+flows of $P$, repetitions allowed, over the finite programmes $P$ of
+balanced flows of rank at most $3$, with the weight $1$, whose size,
+counted as in Definition~\ref{def:problems}, is at most $n$, or $0$ if
+there is none; and let $R_{\mathrm{sp}}(n)$ be the same over the
+programmes of size-preserving flows. (The largest rank exists, by
+Theorem~\ref{comp:branching} below.)
+Theorem~\ref{thm:scanner} gives $R_{\mathrm{sp}}(n) \ge 2^D$ at $n =
+\Theta(D^3 \log D)$, and Remark~\ref{comp:ballast} gives $R(n) \ge 2^D$ at
+$n = \Theta(D^2 \log D)$. The factor $\log D$ comes from the names of the
+$3D + 9$ phase symbols alone, which identifiers of a fixed width must tell
+apart. Ground terms can tell the phases apart instead, with a fixed set of
+symbols.
+
+\begin{theorem}[Ground codes]\label{comp:codes}
+Let $D \ge 1$, and let $\sy{enter}$, $\sy{turn}$ and $\sy{done}$ be three
+more symbols. In each flow of the scanner $\sigma_D$, put in place of each
+phase symbol $\sy{enter}_i$, $\sy{turn}_i$ or $\sy{done}_i$ its
+\emph{code}, the ground term
+\begin{leftdisplay}
+&(\sy{enter}, \sy{pad}^i(\sy{stop})), && (\sy{turn},
+  \sy{pad}^i(\sy{stop})) && \text{or} && (\sy{done},
+  \sy{pad}^i(\sy{stop})),
+\end{leftdisplay}
+and in place of each ballast $\mathrm{bl}_i$ the ground term $\beta_i$,
+where either
+\begin{leftdisplay}
+&\text{(a)}\ \ \beta_i := \sy{pad}, && \text{or} && \text{(b)}\ \
+  \beta_i := \sy{pad}^{(D - i)(3D + 3i + 1)/2}(\sy{pad}).
+\end{leftdisplay}
+\begin{enumerate}
+\item The $4D + 3$ new flows are written with ten symbols and three
+  variables. They are balanced, with the ranks of
+  Theorem~\ref{thm:scanner}(1), and in case~(b) they are size-preserving.
+\item Executed on $\{\sy e\}$, under completeness, they have exactly one
+  class of accepted interactions. That class is a path through $5 \cdot
+  2^D - 2$ instances, and its residual is $E_{\mathrm{fine}}$ with the
+  same replacements in its two records: a balanced flow of rank $2^D$,
+  with the weight $1$.
+\item In case~(a) the flows have $76D^2 + 140D + 54$ nodes in all, and
+  each argument has at most $14D + 9$ nodes; in case~(b) they have $16D^3
+  + 92D^2 + 140D + 54$ nodes in all, and each argument has at most $3D^2 +
+  9D + 11$ nodes. With identifiers of four bits for the ten symbols and
+  the three variables, and one bit for each weight, their size as in
+  Definition~\ref{def:problems} is at most
+  \begin{leftdisplay}
+  &\text{(a)}\ \ 228D^2 + 472D + 201, && \text{(b)}\ \ 48D^3 + 276D^2 +
+    472D + 201.
+  \end{leftdisplay}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The exponent in~(b) is an integer, since one of $D - i$ and $3D + 3i +
+1$ is even. The proof (Appendix~\ref{app:proofs-composition}) compares
+unifiers. Every argument of a flow of the scanner is a record, and two
+records unify under a substitution exactly when they have the same phase
+symbol and their parts after the ballast unify under it. The same holds
+for the new records, since the codes and the ballasts are ground, and
+distinct phases or levels have distinct codes. So the new flows have the
+interactions of the scanner, with the same equations up to the
+replacements and the same unifiers, and Theorem~\ref{thm:scanner}(2)
+gives~(2). Part~(3) is a count. A record of a state $(t, t')$ at the level
+$i$ has $8D + 7 + \size{t} + \size{t'}$ nodes in case~(a), and $Q_i +
+\size{t} + \size{t'}$ nodes in case~(b), where $Q_i := 8D + 7 + (D -
+i)(3D + 3i + 1)$. From the level $i$ to the level $i + 1$, $Q_i$ drops by
+$6i + 4$, which is what the frame $\mathrm{lf}_i$ or $\mathrm{rf}_i$
+adds; so each flow of~(b) has arguments of equal size.
+
+Where do the variables of a residual come from? Compute the principal
+product one flow at a time (Lemma~\ref{flows:stages}). At each step the
+overlay (Lemma~\ref{flows:overlay}) puts into the left argument computed
+so far, in place of some of its variables, copies of subterms of the left
+argument of the next flow, each at the depth that it has in that argument.
+We call these subterms \emph{regions}; with the left argument of the
+first flow, they tile the left argument of the residual
+(Lemma~\ref{comp:regions}, in Appendix~\ref{app:proofs-composition}). A
+pair of a term is \emph{branching} when each of its two components
+contains a variable, and $\operatorname{br}(t)$ is the set of the depths of the branching
+pairs of a term $t$. A branching pair of the residual is a branching pair
+of the region that holds it, so its depth is the depth of a branching pair
+of the left argument of some flow. A term with $v \ge 1$ occurrences of
+variables has $v - 1$ branching pairs, and a branching pair at the depth
+$\delta$ needs $2\delta + 3$ nodes. So flows of small size offer few
+depths, and few depths allow few variables.
+
+\begin{theorem}[Branching depths]\label{comp:branching}
+Let $E_1, \dots, E_n$ be balanced flows as in
+Definition~\ref{flows:product}, $E_j = [\sy a_j^-(t_j), \sy
+a_{j+1}^+(t'_j)]$, whose principal product $[\sy a_1^-(t), \sy
+a_{n+1}^+(t')]$ is defined.
+\begin{enumerate}
+\item $\operatorname{br}(t) \subseteq \operatorname{br}(t_1) \cup \dots
+  \cup \operatorname{br}(t_n)$ and $\operatorname{br}(t') \subseteq
+  \operatorname{br}(t'_1) \cup \dots \cup \operatorname{br}(t'_n)$.
+\item Every term $s$ has at most $2^{|\operatorname{br}(s)|}$ occurrences of variables.
+\item Let the flows have rank at most $k \ge 1$, and let $L$ and $L'$ be
+  the numbers of nodes of the left and of the right arguments of the flows
+  among $E_1, \dots, E_n$, where flows that differ only by a renaming
+  count once. Then the rank $r$ of the product is at most $2^b$ for a
+  number $b \ge 0$ with $b(b + 2) \le (k - 1) \min(L, L')$, so
+  \begin{leftdisplay}
+  r \le 2^{\sqrt{(k - 1) \min(L, L') + 1} - 1}.
+  \end{leftdisplay}
+  In particular, for $k = 3$, $r \le 2^{\sqrt{N + 1} - 1}$, where $N = L +
+  L'$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:proofs-composition}. Part~(1) follows
+the regions, and the reversed path, which takes the flows $[\sy
+a_{j+1}^-(t'_j), \sy a_j^+(t_j)]$ in the opposite order, gives the right
+argument. Part~(2) is an induction on $s$. For~(3), each depth of $\operatorname{br}(t)$
+is the depth of a branching pair of some left argument, each left argument
+has at most $k - 1$ branching pairs, and $b$ distinct depths need at least
+$\sum_{\delta < b} (2\delta + 3) = b(b + 2)$ nodes in all.
+
+\begin{corollary}[How fast the rank grows]\label{comp:growth}
+\begin{enumerate}
+\item For $n \ge 901$, $\sqrt{n/228} - 2.04 < \log_2 R(n) \le \sqrt{n + 1}
+  - 1$.
+\item For $n \ge 997$, $(n/48)^{1/3} - 2.92 < \log_2 R_{\mathrm{sp}}(n) \le
+  \sqrt{n + 1} - 1$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{app:proofs-composition}) takes the largest $D$
+for which the flows of Theorem~\ref{comp:codes} have size at most $n$, and
+Theorem~\ref{comp:branching}(3) for the upper bounds, as the size of a
+programme counts its nodes. So at rank $3$ the rank of a residual grows as
+$2^{\Theta(\sqrt n)}$ in
+the size $n$ of the programme, and as $2^{\Theta(\sqrt N)}$ in its number
+$N$ of nodes, since Theorem~\ref{comp:branching} counts nodes only and the
+flows of Theorem~\ref{comp:codes}(a) have $76D^2 + 140D + 54$ nodes. These
+flows reach the lower bounds by execution, and every flow of an execution
+is a principal product (Proposition~\ref{prop:paths-cycles}); so the same
+bounds hold for the largest rank of an execution. For size-preserving
+flows the exponent lies between $1/3$ and $1/2$. Which it is, and the
+constants, are open (Section~\ref{rel:open}).
 
 \paragraph{The scanner as a composite.}
 Executing the scanner on its hidden symbol takes a trace, not a composite
@@ -519,11 +666,122 @@ as $t$, so Lemma~\ref{lem:pruning}(3) bounds $\size{t}$. The same argument
 at the other end bounds $\size{t'}$.
 \end{proof}
 
-The bound is quadratic in $h$ and linear in $m$; how tight it is, we do
-not know (Section~\ref{sec:scope}). At rank at most $2$, then, execution
-keeps both rank and size under control: residuals of balanced flows have
-rank at most $2$, height at most that of the arguments, and polynomially
-many nodes. At rank $3$ the rank of a residual is unbounded. But the rank
+The bound is quadratic in $h$ and linear in $m$. The exact largest size
+comes from the regions of Section~\ref{comp:scanner}. At rank at most $2$
+a region has at most two variables, its \emph{holes}, and the regions with
+two holes lie on one chain, each below the one before
+(Lemma~\ref{comp:two-holes}): this is the counterpart of
+Lemma~\ref{lem:pruning}(2). A region at the depth $d$ has at most $m - 2d$
+nodes and height at most $h - d$, and each step adds the nodes of its
+regions, less one for each region (Lemma~\ref{comp:regions}). Let $m_o$ be
+the largest odd number at most $m$, and for $0 \le d \le h - 1$ let
+\begin{leftdisplay}
+a(d) := \min(m_o - 1 - 2d,\ 2^{h - d}).
+\end{leftdisplay}
+
+\begin{theorem}[Largest residuals]\label{comp:residual-size}
+Let $h \ge 1$ and $m \ge 2h + 1$. Among the residuals of the paths of
+balanced flows of rank at most $2$ whose arguments have at most $m$ nodes
+and height at most $h$, and whose principal product is defined, the
+largest number of nodes of an argument is
+\begin{leftdisplay}
+M(m, h) := 2h + 1 + \sum_{d = 1}^{h - 1} d \, a(d).
+\end{leftdisplay}
+A path of $h(h + 1)/2$ distinct flows $[\sy a^-(t), \sy a^+(t')]$, with
+one more symbol $\sy c$ in their arguments, reaches it in the left
+argument of its residual, and the reversed path reaches it in the right
+argument.
+\end{theorem}
+% status: by hand, proof in the paper
+% checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)
+
+The \emph{reversed} path takes the flows $[\sy a^-(t'), \sy a^+(t)]$ in
+the opposite order; it has the same equations, and its residual has the
+two arguments swapped. Smaller $m$ add nothing new: an argument of height
+$h'$ has at least $2h' + 1$ nodes, so for $3 \le m < 2h + 1$ the arguments
+have height at most $\lfloor (m - 1)/2 \rfloor$ and the largest size is
+$M(m, \lfloor (m - 1)/2 \rfloor)$, while for $m \le 2$ it is $1$.
+
+For the witness, put $P_0(z) := z$ and $P_{k + 1}(z) := (P_k(z), \sy c)$,
+which puts $z$ at the depth $k$, and for $1 \le d \le h - 2$ let $X_d$ be a
+ground term of height at most $h - d - 1$ with $a(d) - 1$ nodes; as $a(d)$
+is even and at most $2^{h - d}$, there is one. For $0 \le k \le h - 2$ and
+$k < d \le h - 2$, the flows are
+\begin{leftdisplay}
+F_k &:= [\sy a^-(P_k((y_0, y_1))),\ \sy a^+(P_k((y_1, y_0)))],\\
+C_{k, d} &:= [\sy a^-(P_k((y_0, P_{d - k - 1}((y_1, X_d))))),\
+  \sy a^+(P_k((y_0, P_{d - k}(y_1))))],\\
+J_k &:= [\sy a^-(P_k((y_0, P_{h - k - 2}((\sy c, \sy c))))),\
+  \sy a^+(P_{k + 1}(y_0))],\\
+Z &:= [\sy a^-(P_{h - 1}((\sy c, \sy c))),\ \sy a^+(\sy c)],
+\end{leftdisplay}
+taken in the order
+\begin{leftdisplay}
+F_0, C_{0, 1}, \dots, C_{0, h - 2}, J_0,\ F_1, C_{1, 2}, \dots, C_{1, h -
+  2}, J_1,\ \dots,\ F_{h - 2}, J_{h - 2},\ Z.
+\end{leftdisplay}
+They are balanced, of rank at most $2$ and height at most $h$, and their
+arguments have at most $m$ nodes: $C_{k, d}$ has $2d + a(d) + 1 \le m_o$
+nodes on the left and $2d + 3$ on the right, and $F_k$, $J_k$ and $Z$ have
+at most $2h + 1$ on each side.
+The proof is in Appendix~\ref{app:proofs-composition}. Along the witness,
+the left argument gains $2$ nodes at each $F_k$, each $J_k$ and $Z$, and
+$a(d)$ nodes at each $C_{k, d}$: $F_k$ opens a pair at the depth $k$, the
+flows $C_{k, d}$ hang the terms $X_d$ along a chain below its first
+component, $J_k$ closes that chain with $(\sy c, \sy c)$ at the depth $h -
+1$, and the second component waits for $F_{k + 1}$. For the upper bound,
+let $c(d) := a(d) + \dots + a(h - 1)$, $f(h) := 0$ and $f(d) := 2 + c(d +
+1) + f(d + 1)$ for $d < h$, so that $1 + f(0) = M(m, h)$. An induction
+over the tree of the regions shows that a region at the depth $d$ adds, with
+all the regions below it, at most $c(d)$ nodes when none of them has two
+holes, and at most $f(d)$ otherwise.
+
+\begin{corollary}[Two closed forms]\label{comp:closed-forms}
+\begin{enumerate}
+\item For every $h \ge 1$, $M(2h + 1, h) = (h^3 + 5h + 3)/3$.
+\item For $h \ge 2$ and $m \ge 2h + 1$, $M(m, h) = 2^{h + 1} - 1$, the
+  number of nodes of the complete tree of height $h$, exactly when $m \ge
+  2^{h - 1} + 3$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+So $M(2h + 1, h) = 3, 7, 15, 29, 51, 83, 127, 185$ for $h = 1, \dots, 8$.
+At $m = 15$ and $h = 4$ the largest residual is the complete tree of $31$
+nodes, reached from $m = 11$ on, while
+Theorem~\ref{thm:polynomial-residuals} allows $175$. Write
+\begin{leftdisplay}
+B := (1 + m)\, \frac{h(h + 1)}{2} + m
+\end{leftdisplay}
+for the bound of Theorem~\ref{thm:polynomial-residuals}. It is tight to
+first order only when $m$ is large against $h$ and $\log m$ is small
+against $h$.
+
+\begin{corollary}[How tight the polynomial bound is]\label{comp:tightness}
+Let $h \ge 1$, $m \ge 2h + 1$ and $h' := \max(0, h - \log_2 m)$. Then
+\begin{leftdisplay}
+\frac{M(m, h)}{B} = \Bigl(\frac{h'}{h}\Bigr)^2 \Bigl(1 -
+  \frac{4h'}{3m}\Bigr) + \frac{14\vartheta}{h}
+\end{leftdisplay}
+for some $\vartheta$ with $|\vartheta| \le 1$. So, along a sequence of
+pairs $(m, h)$ with $h \to \infty$, the ratio $M(m, h)/B$ tends to $1$
+exactly when $h/m \to 0$ and $(\log m)/h \to 0$. It tends to $1 -
+4/(3\gamma)$ when $m/h \to \gamma \ge 2$, so to $1/3$ at $m = 2h + 1$, and
+to $(1 - \alpha)^2$ at $m = 2^{\alpha h}$ with $0 < \alpha < 1$. For fixed
+$h$ it tends to $0$ as $m \to \infty$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The main term is $g(h')/(mh^2/2)$ for $g(x) := mx^2/2 - 2x^3/3$, which
+approximates the sum of $d(m - 2d)$ over the depths $d < h'$, where $a(d) =
+m_o - 1 - 2d$. From the depth $h'$ on, the terms $2^{h - d}$ take over, and
+they contribute $O(hm)$ in all (Appendix~\ref{app:proofs-composition}).
+
+At rank at most $2$, then, execution keeps both rank and size under
+control: residuals of balanced flows have rank at most $2$, height at most
+that of the arguments, and at most $M(m, h) \le B$ nodes. At rank $3$
+the rank of a residual is unbounded, and grows as $2^{\Theta(\sqrt n)}$ in
+the size $n$ of the flows (Corollary~\ref{comp:growth}). But the rank
 of a residual is a property of one presentation. Does an observation of
 the result need those variables, or can another presentation of what it
 sees do with fewer? That depends on the focus, and it is the subject of

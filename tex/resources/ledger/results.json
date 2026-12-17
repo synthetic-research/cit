@@ -137,6 +137,7 @@
     "flows:stages",
     "flows:balanced",
     "prop:paths-cycles",
+    "comp:branching",
     "thm:automaton"
    ],
    "fingerprint": "b066c1057731c378",
@@ -191,7 +192,8 @@
    "cites_sections": [],
    "cited_by": [
     "flows:balanced",
-    "thm:composition-bound"
+    "thm:composition-bound",
+    "comp:regions"
    ],
    "fingerprint": "f3e65941093a3743",
    "proof_fingerprint": "e728ec8f3f192de5",
@@ -226,7 +228,8 @@
    "cites_sections": [],
    "cited_by": [
     "flows:balanced",
-    "thm:composition-bound"
+    "thm:composition-bound",
+    "comp:residual-size"
    ],
    "fingerprint": "684d3c07d37e4089",
    "proof_fingerprint": "be7aad2d9b76e4e8",
@@ -357,6 +360,7 @@
     "thm:composition-bound",
     "thm:caps",
     "thm:scanner",
+    "comp:growth",
     "focus:rank-two",
     "auto:prop:words",
     "thm:rational",
@@ -517,6 +521,7 @@
    ],
    "cited_by": [
     "comp:ballast",
+    "comp:codes",
     "comp:split",
     "thm:scanner-closures",
     "thm:rank-complexity"
@@ -534,8 +539,8 @@
    "title": "The ballast",
    "label": "comp:ballast",
    "file": "sections/s3-composition.tex",
-   "line": 284,
-   "end_line": 302,
+   "line": 288,
+   "end_line": 306,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "none",
@@ -555,15 +560,119 @@
    "checks": []
   },
   {
+   "id": "RES-210",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.5",
+   "title": "Ground codes",
+   "label": "comp:codes",
+   "file": "sections/s3-composition.tex",
+   "line": 323,
+   "end_line": 359,
+   "section": "3.3",
+   "section_title": "The scanner",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-composition.tex",
+     "line": 422,
+     "end_line": 493
+    }
+   ],
+   "cites": [
+    "thm:scanner",
+    "def:problems"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "comp:growth"
+   ],
+   "fingerprint": "45b04e1f15f3cefe",
+   "proof_fingerprint": "8012f3de188c4865",
+   "statement": "Let $D \\ge 1$, and let $\\sy{enter}$, $\\sy{turn}$ and $\\sy{done}$ be three\nmore symbols. In each flow of the scanner $\\sigma_D$, put in place of each\nphase symbol $\\sy{enter}_i$, $\\sy{turn}_i$ or $\\sy{done}_i$ its\n\\emph{code}, the ground term\n\\begin{leftdisplay}\n&(\\sy{enter}, \\sy{pad}^i(\\sy{stop})), && (\\sy{turn},\n  \\sy{pad}^i(\\sy{stop})) && \\text{or} && (\\sy{done},\n  \\sy{pad}^i(\\sy{stop})),\n\\end{leftdisplay}\nand in place of each ballast $\\mathrm{bl}_i$ the ground term $\\beta_i$,\nwhere either\n\\begin{leftdisplay}\n&\\text{(a)}\\ \\ \\beta_i := \\sy{pad}, && \\text{or} && \\text{(b)}\\ \\\n  \\beta_i := \\sy{pad}^{(D - i)(3D + 3i + 1)/2}(\\sy{pad}).\n\\end{leftdisplay}\n\\begin{enumerate}\n\\item The $4D + 3$ new flows are written with ten symbols and three\n  variables. They are balanced, with the ranks of\n  Theorem~\\ref{thm:scanner}(1), and in case~(b) they are size-preserving.\n\\item Executed on $\\{\\sy e\\}$, under completeness, they have exactly one\n  class of accepted interactions. That class is a path through $5 \\cdot\n  2^D - 2$ instances, and its residual is $E_{\\mathrm{fine}}$ with the\n  same replacements in its two records: a balanced flow of rank $2^D$,\n  with the weight $1$.\n\\item In case~(a) the flows have $76D^2 + 140D + 54$ nodes in all, and\n  each argument has at most $14D + 9$ nodes; in case~(b) they have $16D^3\n  + 92D^2 + 140D + 54$ nodes in all, and each argument has at most $3D^2 +\n  9D + 11$ nodes. With identifiers of four bits for the ten symbols and\n  the three variables, and one bit for each weight, their size as in\n  Definition~\\ref{def:problems} is at most\n  \\begin{leftdisplay}\n  &\\text{(a)}\\ \\ 228D^2 + 472D + 201, && \\text{(b)}\\ \\ 48D^3 + 276D^2 +\n    472D + 201.\n  \\end{leftdisplay}\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-211",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.6",
+   "title": "Branching depths",
+   "label": "comp:branching",
+   "file": "sections/s3-composition.tex",
+   "line": 395,
+   "end_line": 416,
+   "section": "3.3",
+   "section_title": "The scanner",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-composition.tex",
+     "line": 495,
+     "end_line": 539
+    }
+   ],
+   "cites": [
+    "flows:product",
+    "comp:regions"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "comp:growth"
+   ],
+   "fingerprint": "35fe91121ff68fc2",
+   "proof_fingerprint": "d71f9731699e5e4b",
+   "statement": "Let $E_1, \\dots, E_n$ be balanced flows as in\nDefinition~\\ref{flows:product}, $E_j = [\\sy a_j^-(t_j), \\sy\na_{j+1}^+(t'_j)]$, whose principal product $[\\sy a_1^-(t), \\sy\na_{n+1}^+(t')]$ is defined.\n\\begin{enumerate}\n\\item $\\operatorname{br}(t) \\subseteq \\operatorname{br}(t_1) \\cup \\dots\n  \\cup \\operatorname{br}(t_n)$ and $\\operatorname{br}(t') \\subseteq\n  \\operatorname{br}(t'_1) \\cup \\dots \\cup \\operatorname{br}(t'_n)$.\n\\item Every term $s$ has at most $2^{|\\operatorname{br}(s)|}$ occurrences of variables.\n\\item Let the flows have rank at most $k \\ge 1$, and let $L$ and $L'$ be\n  the numbers of nodes of the left and of the right arguments of the flows\n  among $E_1, \\dots, E_n$, where flows that differ only by a renaming\n  count once. Then the rank $r$ of the product is at most $2^b$ for a\n  number $b \\ge 0$ with $b(b + 2) \\le (k - 1) \\min(L, L')$, so\n  \\begin{leftdisplay}\n  r \\le 2^{\\sqrt{(k - 1) \\min(L, L') + 1} - 1}.\n  \\end{leftdisplay}\n  In particular, for $k = 3$, $r \\le 2^{\\sqrt{N + 1} - 1}$, where $N = L +\n  L'$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-212",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "3.7",
+   "title": "How fast the rank grows",
+   "label": "comp:growth",
+   "file": "sections/s3-composition.tex",
+   "line": 427,
+   "end_line": 434,
+   "section": "3.3",
+   "section_title": "The scanner",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-composition.tex",
+     "line": 541,
+     "end_line": 565
+    }
+   ],
+   "cites": [
+    "comp:branching",
+    "comp:codes",
+    "prop:paths-cycles"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "582986caffc83164",
+   "proof_fingerprint": "734a7cca4ac61de5",
+   "statement": "\\begin{enumerate}\n\\item For $n \\ge 901$, $\\sqrt{n/228} - 2.04 < \\log_2 R(n) \\le \\sqrt{n + 1}\n  - 1$.\n\\item For $n \\ge 997$, $(n/48)^{1/3} - 2.92 < \\log_2 R_{\\mathrm{sp}}(n) \\le\n  \\sqrt{n + 1} - 1$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "RES-015",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.5",
+   "number": "3.8",
    "title": "The scanner as a composite",
    "label": "comp:split",
    "file": "sections/s3-composition.tex",
-   "line": 316,
-   "end_line": 327,
+   "line": 463,
+   "end_line": 474,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "partly Lean",
@@ -572,8 +681,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 335,
-     "end_line": 354
+     "line": 482,
+     "end_line": 501
     }
    ],
    "cites": [
@@ -593,12 +702,12 @@
    "id": "RES-016",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "3.6",
+   "number": "3.9",
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-composition.tex",
-   "line": 393,
-   "end_line": 416,
+   "line": 540,
+   "end_line": 563,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -607,8 +716,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 321,
-     "end_line": 382
+     "line": 567,
+     "end_line": 628
     }
    ],
    "cites": [],
@@ -626,12 +735,12 @@
    "id": "RES-017",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "3.7",
+   "number": "3.10",
    "title": "Maps that commute with the steps",
    "label": "comp:transfer",
    "file": "sections/s3-composition.tex",
-   "line": 457,
-   "end_line": 469,
+   "line": 604,
+   "end_line": 616,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -640,8 +749,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 472,
-     "end_line": 485
+     "line": 619,
+     "end_line": 632
     }
    ],
    "cites": [],
@@ -658,12 +767,12 @@
    "id": "RES-018",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "3.8",
+   "number": "3.11",
    "title": "Polynomial residuals",
    "label": "thm:polynomial-residuals",
    "file": "sections/s3-composition.tex",
-   "line": 491,
-   "end_line": 500,
+   "line": 638,
+   "end_line": 647,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -672,8 +781,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 506,
-     "end_line": 520
+     "line": 653,
+     "end_line": 667
     }
    ],
    "cites": [
@@ -690,6 +799,102 @@
    "fingerprint": "16f6dedc3a4b8c3a",
    "proof_fingerprint": "0994a5fbdfd257f1",
    "statement": "Let $E_1, \\dots, E_n$ be a path of balanced flows of rank at most $2$\nwhose arguments have at most $m$ nodes and height at most $h$, and whose\nprincipal product is defined. Its residual $[\\sy a_1^-(t), \\sy\na_{n+1}^+(t')]$ is a balanced flow of rank at most $2$, and\n\\begin{leftdisplay}\n\\hgt(t), \\hgt(t') &\\le h, &\n\\size{t}, \\size{t'} &\\le (1 + m)\\, \\frac{h(h + 1)}{2} + m.\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
+   "id": "RES-213",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.12",
+   "title": "Largest residuals",
+   "label": "comp:residual-size",
+   "file": "sections/s3-composition.tex",
+   "line": 682,
+   "end_line": 694,
+   "section": "3.4",
+   "section_title": "Pruning and polynomial residuals",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-composition.tex",
+     "line": 748,
+     "end_line": 841
+    }
+   ],
+   "cites": [
+    "comp:regions",
+    "comp:two-holes",
+    "comp:c-f",
+    "comp:one-hole",
+    "flows:stages"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "3682888781a41251",
+   "proof_fingerprint": "78b282c1bbbec20c",
+   "statement": "Let $h \\ge 1$ and $m \\ge 2h + 1$. Among the residuals of the paths of\nbalanced flows of rank at most $2$ whose arguments have at most $m$ nodes\nand height at most $h$, and whose principal product is defined, the\nlargest number of nodes of an argument is\n\\begin{leftdisplay}\nM(m, h) := 2h + 1 + \\sum_{d = 1}^{h - 1} d \\, a(d).\n\\end{leftdisplay}\nA path of $h(h + 1)/2$ distinct flows $[\\sy a^-(t), \\sy a^+(t')]$, with\none more symbol $\\sy c$ in their arguments, reaches it in the left\nargument of its residual, and the reversed path reaches it in the right\nargument.",
+   "checks": []
+  },
+  {
+   "id": "RES-214",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "3.13",
+   "title": "Two closed forms",
+   "label": "comp:closed-forms",
+   "file": "sections/s3-composition.tex",
+   "line": 739,
+   "end_line": 746,
+   "section": "3.4",
+   "section_title": "Pruning and polynomial residuals",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-composition.tex",
+     "line": 843,
+     "end_line": 858
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "625f200c356461d2",
+   "proof_fingerprint": "131d6a1f8b0cff53",
+   "statement": "\\begin{enumerate}\n\\item For every $h \\ge 1$, $M(2h + 1, h) = (h^3 + 5h + 3)/3$.\n\\item For $h \\ge 2$ and $m \\ge 2h + 1$, $M(m, h) = 2^{h + 1} - 1$, the\n  number of nodes of the complete tree of height $h$, exactly when $m \\ge\n  2^{h - 1} + 3$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-215",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "3.14",
+   "title": "How tight the polynomial bound is",
+   "label": "comp:tightness",
+   "file": "sections/s3-composition.tex",
+   "line": 760,
+   "end_line": 772,
+   "section": "3.4",
+   "section_title": "Pruning and polynomial residuals",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-composition.tex",
+     "line": 860,
+     "end_line": 897
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "551f7b4d762c4eeb",
+   "proof_fingerprint": "ccb5da04bd9d5039",
+   "statement": "Let $h \\ge 1$, $m \\ge 2h + 1$ and $h' := \\max(0, h - \\log_2 m)$. Then\n\\begin{leftdisplay}\n\\frac{M(m, h)}{B} = \\Bigl(\\frac{h'}{h}\\Bigr)^2 \\Bigl(1 -\n  \\frac{4h'}{3m}\\Bigr) + \\frac{14\\vartheta}{h}\n\\end{leftdisplay}\nfor some $\\vartheta$ with $|\\vartheta| \\le 1$. So, along a sequence of\npairs $(m, h)$ with $h \\to \\infty$, the ratio $M(m, h)/B$ tends to $1$\nexactly when $h/m \\to 0$ and $(\\log m)/h \\to 0$. It tends to $1 -\n4/(3\\gamma)$ when $m/h \\to \\gamma \\ge 2$, so to $1/3$ at $m = 2h + 1$, and\nto $(1 - \\alpha)^2$ at $m = 2^{\\alpha h}$ with $0 < \\alpha < 1$. For fixed\n$h$ it tends to $0$ as $m \\to \\infty$.",
    "checks": []
   },
   {
@@ -1661,6 +1866,7 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
+    "auto:rem:signed",
     "def:problems",
     "dec:transfer"
    ],
@@ -1742,6 +1948,7 @@
     "thm:bridge",
     "auto:lem:powers",
     "thm:rational",
+    "auto:rem:signed",
     "thm:compare-one",
     "auto:prop:one-stack",
     "def:problems",
@@ -1856,6 +2063,7 @@
    "cited_by": [
     "thm:bridge",
     "thm:rational",
+    "auto:rem:signed",
     "thm:table",
     "dec:compiler",
     "lem:support",
@@ -1970,6 +2178,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "auto:rem:signed",
     "thm:compare-one",
     "dec:rank-zero"
    ],
@@ -2031,7 +2240,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "thm:rational"
+    "thm:rational",
+    "auto:rem:signed"
    ],
    "fingerprint": "49eb60d74c450088",
    "proof_fingerprint": "253c9aabd0e4579a",
@@ -2070,6 +2280,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "auto:rem:signed",
     "thm:compare-one"
    ],
    "fingerprint": "ec4188b08c3f4060",
@@ -2078,15 +2289,46 @@
    "checks": []
   },
   {
+   "id": "RES-222",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "5.10",
+   "title": "Signed weights",
+   "label": "auto:rem:signed",
+   "file": "sections/s5-automaton.tex",
+   "line": 582,
+   "end_line": 607,
+   "section": "5.5",
+   "section_title": "The values",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "def:rules",
+    "thm:rational",
+    "auto:prop:words",
+    "lem:truncation",
+    "auto:lem:powers",
+    "thm:spectral"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "4979400f8865ed7f",
+   "proof_fingerprint": null,
+   "statement": "Definition~\\ref{def:rules} asks for weights in $[0, \\infty)$. With real\nweights of any sign, define $\\mval(z)$ by the same sum, as a formal power\nseries. Part~(1) of Theorem~\\ref{thm:rational} still holds: its proof uses\nProposition~\\ref{auto:prop:words}(3) and\nLemmas~\\ref{lem:truncation}(2) and~\\ref{auto:lem:powers}, whose proofs do\nnot use the signs of the weights. The values need the signs. Take the\nrules $[\\sy a^-(y), \\sy a^+(y)]$, $[\\sy a^-(\\nil), \\sy a^+(\\nil)]$ and\n$[\\sy a^-(\\sy c), \\sy a^+(\\sy c)]$, with the weights $1$, $-\\frac12$ and\n$-\\frac12$. A word is solvable exactly when it does not use both the\nsecond and the third rule, so $n \\, a_n = 2 \\cdot 2^{-n} - 1$, and\n\\begin{leftdisplay}\n\\mval(z) = \\log(1 - z) - 2\\log\\Bigl(1 - \\frac{z}{2}\\Bigr), \\qquad\n  \\zeta(z) = \\frac{1 - z}{(1 - z/2)^2},\n\\end{leftdisplay}\nas Theorem~\\ref{thm:rational}(1) gives with $K = \\{\\nil, \\sy c\\}$:\n$\\Omega_1$ is half the identity of a space of dimension $2$, and $\\Omega_2\n= 1$. So $\\specrad(\\Omega_1) = \\frac12$, while $\\mval(z)$ has the radius\nof convergence $1$ and its partial sums at $z = 1$ tend to $-\\infty$: the\ntest of Theorem~\\ref{thm:spectral} and the bound $1/\\specrad(\\Omega)$ on\nthe radius fail. The zeta function has the radius $2$ and vanishes at $1$,\ninside its disc. For $1 < x < 2$, the continuation of $\\mval(z)$ along a\npath from $0$ to $x$ that passes above $1$ ends at $\\log|\\zeta(x)| -\ni\\pi$, and along one that passes below $1$ at $\\log|\\zeta(x)| + i\\pi$,\nwith the real logarithm $\\log|\\zeta(x)|$ and $i^2 = -1$.",
+   "checks": []
+  },
+  {
    "id": "RES-053",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.10",
+   "number": "5.11",
    "title": "Comparing with one",
    "label": "thm:compare-one",
    "file": "sections/s5-automaton.tex",
-   "line": 586,
-   "end_line": 603,
+   "line": 613,
+   "end_line": 630,
    "section": "5.5",
    "section_title": "The values",
    "status_class": "by hand",
@@ -2117,12 +2359,12 @@
    "id": "RES-054",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.11",
+   "number": "5.12",
    "title": "One stack",
    "label": "auto:prop:one-stack",
    "file": "sections/s5-automaton.tex",
-   "line": 645,
-   "end_line": 658,
+   "line": 672,
+   "end_line": 685,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -2149,12 +2391,12 @@
    "id": "RES-055",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.12",
+   "number": "5.13",
    "title": null,
    "label": "auto:lem:reset",
    "file": "sections/s5-automaton.tex",
-   "line": 677,
-   "end_line": 687,
+   "line": 704,
+   "end_line": 714,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -2186,12 +2428,12 @@
    "id": "RES-056",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.13",
+   "number": "5.14",
    "title": "Outside the fragment",
    "label": "auto:thm:outside",
    "file": "sections/s5-automaton.tex",
-   "line": 709,
-   "end_line": 744,
+   "line": 736,
+   "end_line": 771,
    "section": "5.6",
    "section_title": "Beyond balance",
    "status_class": "by hand",
@@ -2268,6 +2510,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "comp:codes",
     "thm:rank-complexity",
     "dec:rank-points"
    ],
@@ -3870,10 +4113,214 @@
    "checks": []
   },
   {
-   "id": "RES-125",
+   "id": "RES-216",
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.1",
+   "title": "Regions",
+   "label": "comp:regions",
+   "file": "sections/app-proofs-composition.tex",
+   "line": 345,
+   "end_line": 375,
+   "section": "A.2",
+   "section_title": "Proofs for Section~\\ref{sec:composition}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-composition.tex",
+     "line": 378,
+     "end_line": 420
+    }
+   ],
+   "cites": [
+    "flows:overlay"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "comp:branching",
+    "comp:residual-size",
+    "comp:two-holes"
+   ],
+   "fingerprint": "5fa6e0cf7947e8d1",
+   "proof_fingerprint": "6dc0dfc4b8ee62ef",
+   "statement": "In this setting, let $j < n$.\n\\begin{enumerate}\n\\item If a variable $y$ of $u'_j$ is not read at the step $j + 1$, then\n  $t_{j+1}$ has a variable at a prefix of $\\pi_y$.\n\\item The substitution $\\eta_j$ sends each variable $y$ read at the step\n  $j + 1$ to a copy of its region with its variables renamed, and each\n  other variable of $u'_j$ to a variable; all these variables are\n  distinct. The address of $y$ in $u_j$ has the depth $|\\pi_y|$, and\n  \\begin{leftdisplay}\n  \\size{u_{j+1}} = \\size{u_j} + \\sum_y \\bigl(\\size{t_{j+1}|_{\\pi_y}} -\n    1\\bigr),\n  \\end{leftdisplay}\n  over the variables $y$ read at the step $j + 1$.\n\\item A region $s$ at the depth $d$, of the step $j + 1$, has $\\hgt(s) \\le\n  \\hgt(t_{j+1}) - d$ and $2d + \\size{s} \\le \\size{t_{j+1}}$.\n\\item Every variable of $u_j$ belongs to exactly one region. Make the\n  region of a variable $y$ read at a step a \\emph{child} of the region\n  that $y$ belongs to: the regions form a tree, the \\emph{tree of\n  regions}, with the first region at its root, and each hole of a region\n  has at most one child. If a region $s$ of the step $j'$ lies at the\n  address $q$ of $u_{j'}$, then the left argument $t := u_n$ of the\n  product has $t|_q = s[\\sigma]$ for a substitution $\\sigma$; every pair or\n  symbol of $t$ is a pair or a symbol of exactly one region, in this way;\n  and\n  \\begin{leftdisplay}\n  \\size{t} = 1 + \\sum_s (\\size{s} - 1),\n  \\end{leftdisplay}\n  over all the regions $s$, the first one included.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-217",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.2",
+   "title": "Regions with two holes",
+   "label": "comp:two-holes",
+   "file": "sections/app-proofs-composition.tex",
+   "line": 647,
+   "end_line": 651,
+   "section": "A.2",
+   "section_title": "Proofs for Section~\\ref{sec:composition}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-composition.tex",
+     "line": 654,
+     "end_line": 678
+    }
+   ],
+   "cites": [
+    "comp:regions"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "comp:residual-size"
+   ],
+   "fingerprint": "6ef96677317d4f98",
+   "proof_fingerprint": "dd3b3fca73a392fb",
+   "statement": "In the setting of Lemma~\\ref{comp:regions}, let the flows have rank at most\n$2$. Then every region has at most two holes, and of any two regions with\ntwo holes, one lies below the other in the tree of regions.",
+   "checks": []
+  },
+  {
+   "id": "RES-218",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.3",
+   "title": "Room below a height",
+   "label": "comp:cap",
+   "file": "sections/app-proofs-composition.tex",
+   "line": 680,
+   "end_line": 683,
+   "section": "A.2",
+   "section_title": "Proofs for Section~\\ref{sec:composition}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-composition.tex",
+     "line": 686,
+     "end_line": 691
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "comp:one-hole"
+   ],
+   "fingerprint": "0cb6e7d8b802b747",
+   "proof_fingerprint": "9db4f619d8b8fc46",
+   "statement": "A term of height at most $H$ has at most $2^{H+1} - 1$ nodes, and if it\nhas a variable at the depth $e \\le H$, at most $2^{H+1} - 2^{H-e+1} + 1$.",
+   "checks": []
+  },
+  {
+   "id": "RES-219",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.4",
+   "title": "A sum of minima",
+   "label": "comp:sum-of-minima",
+   "file": "sections/app-proofs-composition.tex",
+   "line": 693,
+   "end_line": 700,
+   "section": "A.2",
+   "section_title": "Proofs for Section~\\ref{sec:composition}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-composition.tex",
+     "line": 703,
+     "end_line": 711
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "comp:one-hole",
+    "comp:c-f"
+   ],
+   "fingerprint": "bef8357e4c6b102b",
+   "proof_fingerprint": "386a44a956ebfd0f",
+   "statement": "Let $1 \\le e \\le H$, $a_k := 2^{H-k}$ for $k \\ge 0$, and $x \\ge 2e + 1$.\nThen\n\\begin{leftdisplay}\n\\min\\Bigl(x - 1,\\ \\sum_{k < e} a_k\\Bigr) \\le \\sum_{k < e} \\min(x - 1 - 2k,\\\n  a_k).\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
+   "id": "RES-220",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.5",
+   "title": "Regions with at most one hole",
+   "label": "comp:one-hole",
+   "file": "sections/app-proofs-composition.tex",
+   "line": 713,
+   "end_line": 717,
+   "section": "A.2",
+   "section_title": "Proofs for Section~\\ref{sec:composition}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-composition.tex",
+     "line": 720,
+     "end_line": 730
+    }
+   ],
+   "cites": [
+    "comp:cap",
+    "comp:sum-of-minima"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "comp:residual-size"
+   ],
+   "fingerprint": "3b1be76b3ca694a6",
+   "proof_fingerprint": "0299aae40fb3bae0",
+   "statement": "Let $0 \\le d \\le h$, and let $s$ be a term of height at most $h - d$ with\nat most $\\ell_d$ nodes. Then $\\size{s} - 1 \\le c(d)$, and if $s$ has a\nvariable at the depth $e$, then $\\size{s} - 1 \\le c(d) - c(d + e)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-221",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.6",
+   "title": "Comparing the two sums",
+   "label": "comp:c-f",
+   "file": "sections/app-proofs-composition.tex",
+   "line": 732,
+   "end_line": 734,
+   "section": "A.2",
+   "section_title": "Proofs for Section~\\ref{sec:composition}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-composition.tex",
+     "line": 737,
+     "end_line": 746
+    }
+   ],
+   "cites": [
+    "comp:sum-of-minima"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "comp:residual-size"
+   ],
+   "fingerprint": "2ca3c3eb1d8585bf",
+   "proof_fingerprint": "28fdb1840e26d2c7",
+   "statement": "For $0 \\le x \\le y \\le h$, $c(x) - c(y) \\le f(x) - f(y)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-125",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.7",
    "title": "Cut",
    "label": "focus:cut",
    "file": "sections/app-proofs-focus.tex",
@@ -3905,7 +4352,7 @@
    "id": "RES-126",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.2",
+   "number": "A.8",
    "title": "Swap",
    "label": "focus:swap",
    "file": "sections/app-proofs-focus.tex",
@@ -3942,7 +4389,7 @@
    "id": "RES-127",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.3",
+   "number": "A.9",
    "title": "Trees",
    "label": "focus:trees",
    "file": "sections/app-proofs-focus.tex",
@@ -3977,7 +4424,7 @@
    "id": "RES-128",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.4",
+   "number": "A.10",
    "title": "One slot",
    "label": "focus:one-slot",
    "file": "sections/app-proofs-focus.tex",
@@ -4010,7 +4457,7 @@
    "id": "RES-129",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.5",
+   "number": "A.11",
    "title": "What a finite $\\Phi_x(v)$ leaves",
    "label": "focus:finite-leaves",
    "file": "sections/app-proofs-focus.tex",
@@ -4049,7 +4496,7 @@
    "id": "RES-099",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.6",
+   "number": "A.12",
    "title": null,
    "label": "auto:lem:value-at-one",
    "file": "sections/app-proofs-automaton.tex",
@@ -4082,7 +4529,7 @@
    "id": "RES-100",
    "kind": "fact",
    "name": "Fact",
-   "number": "A.7",
+   "number": "A.13",
    "title": null,
    "label": "dec:nilpotent",
    "file": "sections/app-proofs-deciding.tex",
@@ -4117,7 +4564,7 @@
    "id": "RES-101",
    "kind": "fact",
    "name": "Fact",
-   "number": "A.8",
+   "number": "A.14",
    "title": null,
    "label": "dec:reductions",
    "file": "sections/app-proofs-deciding.tex",
@@ -4156,7 +4603,7 @@
    "id": "RES-102",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.9",
+   "number": "A.15",
    "title": null,
    "label": "dec:rank-zero",
    "file": "sections/app-proofs-deciding.tex",
@@ -4195,7 +4642,7 @@
    "id": "RES-103",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.10",
+   "number": "A.16",
    "title": null,
    "label": "dec:rotation",
    "file": "sections/app-proofs-deciding.tex",
@@ -4227,7 +4674,7 @@
    "id": "RES-104",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.11",
+   "number": "A.17",
    "title": null,
    "label": "dec:micro",
    "file": "sections/app-proofs-deciding.tex",
@@ -4264,7 +4711,7 @@
    "id": "RES-105",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.12",
+   "number": "A.18",
    "title": null,
    "label": "dec:exist-one",
    "file": "sections/app-proofs-deciding.tex",
@@ -4299,7 +4746,7 @@
    "id": "RES-106",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.13",
+   "number": "A.19",
    "title": null,
    "label": "dec:gates",
    "file": "sections/app-proofs-deciding.tex",
@@ -4336,7 +4783,7 @@
    "id": "RES-107",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.14",
+   "number": "A.20",
    "title": null,
    "label": "dec:p-hard",
    "file": "sections/app-proofs-deciding.tex",
@@ -4373,7 +4820,7 @@
    "id": "RES-108",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.15",
+   "number": "A.21",
    "title": null,
    "label": "dec:posslp-hard",
    "file": "sections/app-proofs-deciding.tex",
@@ -4411,7 +4858,7 @@
    "id": "RES-109",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.16",
+   "number": "A.22",
    "title": "Clocked simulation",
    "label": "dec:clocked",
    "file": "sections/app-proofs-deciding.tex",
@@ -4446,7 +4893,7 @@
    "id": "RES-110",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.17",
+   "number": "A.23",
    "title": null,
    "label": "dec:two-stack",
    "file": "sections/app-proofs-deciding.tex",
@@ -4482,7 +4929,7 @@
    "id": "RES-111",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.18",
+   "number": "A.24",
    "title": null,
    "label": "dec:zipper",
    "file": "sections/app-proofs-deciding.tex",
@@ -4521,7 +4968,7 @@
    "id": "RES-112",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.19",
+   "number": "A.25",
    "title": null,
    "label": "dec:rank-points",
    "file": "sections/app-proofs-deciding.tex",
@@ -4560,7 +5007,7 @@
    "id": "RES-113",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.20",
+   "number": "A.26",
    "title": "Copies along walks",
    "label": "frag:lem-walks",
    "file": "sections/app-proofs-fragments.tex",
@@ -4593,7 +5040,7 @@
    "id": "RES-114",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.21",
+   "number": "A.27",
    "title": "Forced labels",
    "label": "frag:lem-forced",
    "file": "sections/app-proofs-fragments.tex",
@@ -4627,7 +5074,7 @@
    "id": "RES-115",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.22",
+   "number": "A.28",
    "title": "Paths and runs",
    "label": "frag:lem-paths",
    "file": "sections/app-proofs-fragments.tex",
@@ -4661,7 +5108,7 @@
    "id": "RES-116",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.23",
+   "number": "A.29",
    "title": "Right factors",
    "label": "frag:lem-right-factors",
    "file": "sections/app-proofs-fragments.tex",
@@ -4693,7 +5140,7 @@
    "id": "RES-117",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.24",
+   "number": "A.30",
    "title": "Rounds as stacks",
    "label": "frag:lem-stack-rounds",
    "file": "sections/app-proofs-fragments.tex",
@@ -4726,7 +5173,7 @@
    "id": "RES-118",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.25",
+   "number": "A.31",
    "title": "Extension",
    "label": "types:lem-extension",
    "file": "sections/app-proofs-types.tex",

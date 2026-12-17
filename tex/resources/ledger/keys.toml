@@ -391,3 +391,42 @@ label = "focus:one-slot"
 
 [RES-129]
 label = "focus:finite-leaves"
+
+[RES-210]
+label = "comp:codes"
+
+[RES-211]
+label = "comp:branching"
+
+[RES-212]
+label = "comp:growth"
+
+[RES-213]
+label = "comp:residual-size"
+
+[RES-214]
+label = "comp:closed-forms"
+
+[RES-215]
+label = "comp:tightness"
+
+[RES-216]
+label = "comp:regions"
+
+[RES-217]
+label = "comp:two-holes"
+
+[RES-218]
+label = "comp:cap"
+
+[RES-219]
+label = "comp:sum-of-minima"
+
+[RES-220]
+label = "comp:one-hole"
+
+[RES-221]
+label = "comp:c-f"
+
+[RES-222]
+label = "auto:rem:signed"
