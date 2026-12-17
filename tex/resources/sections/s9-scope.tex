@@ -137,8 +137,8 @@ Section~\ref{sec:deciding} uses the truncation of
 Lemma~\ref{lem:truncation} and the pruning of Lemma~\ref{lem:pruning},
 which are partly in Lean. The computed checks of Appendix~\ref{app:checks}
 run the constructions of Sections~\ref{sec:flows},
-\ref{sec:composition}, \ref{sec:automaton}, \ref{sec:deciding}
-and~\ref{sec:fragments} on finitely many cases. They
+\ref{sec:composition}, \ref{sec:focus}, \ref{sec:automaton},
+\ref{sec:deciding} and~\ref{sec:fragments} on finitely many cases. They
 support the proofs and replace none of them. One statement rests on
 computation alone, a random search on the size of residuals at rank~$2$,
 and Section~\ref{rel:open} prints it as an observation.
@@ -454,13 +454,21 @@ what an observation of \compIII\ sees.
 
 \paragraph{What a focus sees.}
 \begin{itemize}
-\item \emph{The rectangle order.} At $\Ffin$ and $\FGoI$ the order of
-  Theorem~\ref{thm:order} reads the flow order $\sqsubseteq$ of
+\item \emph{Which order is the flow order?} At $\Ffin$ and $\FGoI$ the
+  order of Theorem~\ref{thm:order} reads the flow order $\sqsubseteq$ of
   Section~\ref{sec:focus}. That section places $\sqsubseteq$ in a chain of
   implications, from transport dominance down to pointwise ground weights,
-  and its witnesses show every implication of the chain strict except the
-  one from $\sqsubseteq$ to the rectangle order. Are these two orders
-  equal?
+  and its witnesses show every implication of the chain strict; in
+  particular, the weights on rectangles do not decide $\sqsubseteq$
+  (Proposition~\ref{focus:tape}). If $v$ dominates $u$ with a constant,
+  then $u \sqsubseteq v$, and Theorem~\ref{focus:anchors} gives such a
+  constant on a class of pairs. Does the converse hold: if $u \sqsubseteq
+  v$, does $v$ dominate $u$ with some constant $K$? A positive answer
+  would characterise $\sqsubseteq$. The question is open also for the
+  stronger domination that the proofs of Section~\ref{sec:focus} give, in
+  which the count of Appendix~\ref{app:proofs-focus} is bounded skeleton
+  by skeleton: $\#_u(S) \le K\, \#_v(S)$ for every skeleton $S$ of every
+  test $x$ without plain terms with $\Phi_x(v) < \infty$.
 \item \emph{Deciding the flow order.} Is $\sqsubseteq$ decidable? At
   $\Fset$, $\Fone$ and $\Fe$ the order of Theorem~\ref{thm:order} is read
   from the ground relations, the normal forms and the weights at

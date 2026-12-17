@@ -772,7 +772,8 @@
    "cites_sections": [],
    "cited_by": [
     "focus:ground",
-    "focus:flow-special"
+    "focus:flow-special",
+    "focus:finite-leaves"
    ],
    "fingerprint": "6a1981c4c27ea25d",
    "proof_fingerprint": "0736d339640a0f00",
@@ -809,7 +810,8 @@
     "focus:support",
     "thm:order",
     "focus:rectangle-probe",
-    "focus:constant-factor"
+    "focus:constant-factor",
+    "focus:tape"
    ],
    "fingerprint": "e18d6964212da2de",
    "proof_fingerprint": "93173958f8cd1e4c",
@@ -943,7 +945,8 @@
     "thm:transport",
     "thm:order",
     "focus:flow-special",
-    "dec:rem-order"
+    "dec:rem-order",
+    "focus:finite-leaves"
    ],
    "fingerprint": "1670c6cd7137fbee",
    "proof_fingerprint": "019e1f691760cba7",
@@ -1277,7 +1280,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "focus:flow-chain"
+    "focus:flow-chain",
+    "focus:swap"
    ],
    "fingerprint": "32ea2ff579a3348a",
    "proof_fingerprint": "20a2f3bb98b36523",
@@ -1302,22 +1306,29 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 259,
-     "end_line": 343
+     "line": 261,
+     "end_line": 348
     }
    ],
    "cites": [
     "focus:rerouting",
     "focus:rectangle-probe",
-    "focus:constant-factor"
+    "focus:constant-factor",
+    "focus:tape"
    ],
    "cites_sections": [],
    "cited_by": [
-    "focus:flow-special"
+    "focus:anchors",
+    "focus:rectangular-cases",
+    "focus:flow-special",
+    "focus:tape",
+    "focus:swap",
+    "focus:trees",
+    "focus:finite-leaves"
    ],
-   "fingerprint": "ac4a95f58702a87e",
-   "proof_fingerprint": "200462c02386e943",
-   "statement": "Let $u$ and $v$ be finite flat points of $R$, and consider the conditions:\n\\begin{enumerate}\n\\item there is a transport plan from $u$ to $v$;\n\\item $\\Phi_x(u) \\le \\Phi_x(v)$ for every test $x$ of $R$ without plain\n  terms;\n\\item $u \\sqsubseteq v$;\n\\item $\\gw{u}(t, t') \\le \\gw{v}(t, t')$ for every rectangle $(t, t')$;\n\\item $\\gw{u}(t, t') \\le \\gw{v}(t, t')$ for every ground pair $(t, t')$.\n\\end{enumerate}\nThen (1) implies (2), (2) implies (3), (3) implies (4), and (4)\nimplies (5). The converses of the first, the second and the fourth\nimplication fail, by the witnesses of Table~\\ref{focus:tab-witnesses}. The\nflow order is not a function of the weighted instance order: in the\nwitnesses (ii) and (iii), the flows of $N(u)$ and $N(v)$, ordered by\n$\\preceq$, are isomorphic by a map that keeps the weights and sends the\nflows of $u$ to those of $u$, and $u \\sqsubseteq v$ holds for (ii) and\nfails for (iii).",
+   "fingerprint": "6e5979dfb979e172",
+   "proof_fingerprint": "1f05203fc7524167",
+   "statement": "Let $u$ and $v$ be finite flat points of $R$, and consider the conditions:\n\\begin{enumerate}\n\\item there is a transport plan from $u$ to $v$;\n\\item $\\Phi_x(u) \\le \\Phi_x(v)$ for every test $x$ of $R$ without plain\n  terms;\n\\item $u \\sqsubseteq v$;\n\\item $\\gw{u}(t, t') \\le \\gw{v}(t, t')$ for every rectangle $(t, t')$;\n\\item $\\gw{u}(t, t') \\le \\gw{v}(t, t')$ for every ground pair $(t, t')$.\n\\end{enumerate}\nThen (1) implies (2), (2) implies (3), (3) implies (4), and (4)\nimplies (5). The converses of all four implications fail, by the\nwitnesses of Table~\\ref{focus:tab-witnesses}. The\nflow order is not a function of the weighted instance order: in the\nwitnesses (ii) and (iii), the flows of $N(u)$ and $N(v)$, ordered by\n$\\preceq$, are isomorphic by a map that keeps the weights and sends the\nflows of $u$ to those of $u$, and $u \\sqsubseteq v$ holds for (ii) and\nfails for (iii).",
    "checks": []
   },
   {
@@ -1328,8 +1339,8 @@
    "title": "A constant factor",
    "label": "focus:constant-factor",
    "file": "sections/s4-focus.tex",
-   "line": 1254,
-   "end_line": 1266,
+   "line": 1258,
+   "end_line": 1270,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1338,8 +1349,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 345,
-     "end_line": 418
+     "line": 350,
+     "end_line": 423
     }
    ],
    "cites": [
@@ -1347,7 +1358,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "focus:flow-chain"
+    "focus:flow-chain",
+    "focus:finite-leaves"
    ],
    "fingerprint": "d9540e7003800791",
    "proof_fingerprint": "518a8b368f8a40e7",
@@ -1355,15 +1367,15 @@
    "checks": []
   },
   {
-   "id": "RES-039",
-   "kind": "proposition",
-   "name": "Proposition",
+   "id": "RES-122",
+   "kind": "theorem",
+   "name": "Theorem",
    "number": "4.21",
-   "title": "Special cases",
-   "label": "focus:flow-special",
+   "title": "Rectangular anchors",
+   "label": "focus:anchors",
    "file": "sections/s4-focus.tex",
-   "line": 1281,
-   "end_line": 1295,
+   "line": 1308,
+   "end_line": 1330,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1372,8 +1384,80 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 420,
-     "end_line": 439
+     "line": 597,
+     "end_line": 664
+    }
+   ],
+   "cites": [
+    "focus:flow-chain",
+    "focus:finite-leaves",
+    "focus:trees",
+    "focus:one-slot",
+    "focus:swap"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:rectangular-cases"
+   ],
+   "fingerprint": "1c57360398e05eca",
+   "proof_fingerprint": "69b1d167b5694aca",
+   "statement": "Let $u$ and $v$ be finite flat points of $R$ that satisfy condition (4)\nof Theorem~\\ref{focus:flow-chain}, with the infinite set of symbols of\n\\compIII. Let $V$ be the set of the flows of $N(v)$ that are not\nrectangular and lie above no rectangular flow of $N(u)$ of finite weight,\nand let\n\\begin{leftdisplay}\nK := \\max\\Bigl(1, \\frac{W_1}{w_1} + \\frac{W_2}{w_2}\\Bigr),\n\\end{leftdisplay}\nwhere $W_1$ is the total weight of the rectangular flows of $N(u)$ of\nfinite weight, $W_2$ that of its other flows of finite weight that are\nnot unanchored, $w_1$ the least of $1$ and the weights of the flows of\n$N(v)$ outside $V$, and $w_2$ the least of $1$ and the weights of the\nrectangular flows of $N(v)$.\n\\begin{enumerate}\n\\item If the unanchored flows of $N(u)$ have a transport plan into $V$,\n  then $v$ dominates $u$ with the constant $K$, and $u \\sqsubseteq v$.\n\n\\item In particular, if no flow of $N(u)$ is unanchored, then $v$\n  dominates $u$ with the constant $K$, and $u \\sqsubseteq v$.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-123",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "4.22",
+   "title": "Rectangular cases",
+   "label": "focus:rectangular-cases",
+   "file": "sections/s4-focus.tex",
+   "line": 1355,
+   "end_line": 1361,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s4-focus.tex",
+     "line": 1364,
+     "end_line": 1373
+    }
+   ],
+   "cites": [
+    "focus:flow-chain",
+    "focus:anchors",
+    "focus:finite-leaves"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "4cca7144d20b3e88",
+   "proof_fingerprint": "97987d73d23ef539",
+   "statement": "Let $u$ and $v$ be finite flat points of $R$, with the infinite set of\nsymbols of \\compIII. Conditions (3) and (4) of\nTheorem~\\ref{focus:flow-chain} are equivalent when every flow of $N(u)$ is\nrectangular, when every flow of $N(v)$ is rectangular, and when $(y, y')$\nis a flow of $N(v)$, with any weight.",
+   "checks": []
+  },
+  {
+   "id": "RES-039",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.23",
+   "title": "Special cases",
+   "label": "focus:flow-special",
+   "file": "sections/s4-focus.tex",
+   "line": 1383,
+   "end_line": 1397,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 666,
+     "end_line": 685
     }
    ],
    "cites": [
@@ -1389,15 +1473,50 @@
    "checks": []
   },
   {
+   "id": "RES-124",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.24",
+   "title": "A tape test",
+   "label": "focus:tape",
+   "file": "sections/s4-focus.tex",
+   "line": 1405,
+   "end_line": 1429,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 687,
+     "end_line": 854
+    }
+   ],
+   "cites": [
+    "focus:flow-chain",
+    "focus:reverse-probe"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:flow-chain"
+   ],
+   "fingerprint": "75d25b8051dcbea0",
+   "proof_fingerprint": "794fb55c2be121e2",
+   "statement": "Let\n\\begin{leftdisplay}\nu := ((y, \\sy c), (y, \\sy c)) + ((y, \\sy d), (y, \\sy d)), \\qquad v := (y,\n  y) + ((y, y'), y'),\n\\end{leftdisplay}\nand, for $\\lambda \\in (0, \\infty)$, let $x'_\\lambda$ be the test\n\\begin{leftdisplay}\n&\\lambda\\, [\\sy a^+((((\\sy k(y), y_0), y_1), y)),\\ \\sy b^-(((y_0, (\\sy\n  k(y), y_1)), y'))]\\\\\n&\\quad {}+ \\lambda\\, [\\sy a^+(((y_0, (\\sy k(y), y_1)), y)),\\ \\sy\n  b^-((((\\sy k(y), y_0), y_1), y'))].\n\\end{leftdisplay}\nThen $u$ and $v$ satisfy condition (4) of Theorem~\\ref{focus:flow-chain},\nand\n\\begin{leftdisplay}\n\\Phi_{x'_\\lambda}(v) &= \\log \\frac{2}{1 + \\sqrt{1 - 4\\lambda^2}} &&\n  \\text{for } 0 < \\lambda \\le \\tfrac12,\\\\\n\\Phi_{x'_\\lambda}(u) &= \\infty && \\text{for } \\lambda >\n  \\tfrac{\\sqrt2}{3}.\n\\end{leftdisplay}\nSo for $\\frac{\\sqrt2}{3} < \\lambda \\le \\frac12$, for instance for $\\lambda\n= \\frac12$, where $\\Phi_{x'_\\lambda}(v) = \\log 2$, the test $x'_\\lambda$\nshows that $u \\not\\sqsubseteq v$: condition (4) holds, and (3) fails.",
+   "checks": []
+  },
+  {
    "id": "RES-040",
    "kind": "definition",
    "name": "Definition",
-   "number": "4.22",
+   "number": "4.25",
    "title": "Rank at a focus",
    "label": "def:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 1309,
-   "end_line": 1318,
+   "line": 1487,
+   "end_line": 1496,
    "section": "4.9",
    "section_title": "Rank at a focus",
    "status_class": "none",
@@ -1416,12 +1535,12 @@
    "id": "RES-041",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.23",
+   "number": "4.26",
    "title": "Rank at a focus",
    "label": "thm:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 1325,
-   "end_line": 1347,
+   "line": 1503,
+   "end_line": 1525,
    "section": "4.9",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -1430,8 +1549,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1356,
-     "end_line": 1369
+     "line": 1534,
+     "end_line": 1547
     }
    ],
    "cites": [
@@ -1453,12 +1572,12 @@
    "id": "RES-042",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.24",
+   "number": "4.27",
    "title": "Hidden rank two",
    "label": "focus:rank-two",
    "file": "sections/s4-focus.tex",
-   "line": 1373,
-   "end_line": 1381,
+   "line": 1551,
+   "end_line": 1559,
    "section": "4.9",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -1467,8 +1586,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1387,
-     "end_line": 1400
+     "line": 1565,
+     "end_line": 1578
     }
    ],
    "cites": [
@@ -1487,12 +1606,12 @@
    "id": "RES-043",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.25",
+   "number": "4.28",
    "title": "The scanner at the five foci",
    "label": "thm:scanner-closures",
    "file": "sections/s4-focus.tex",
-   "line": 1413,
-   "end_line": 1435,
+   "line": 1591,
+   "end_line": 1613,
    "section": "4.9",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -1501,8 +1620,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1445,
-     "end_line": 1456
+     "line": 1623,
+     "end_line": 1634
     }
    ],
    "cites": [
@@ -3593,10 +3712,186 @@
    "checks": []
   },
   {
-   "id": "RES-099",
+   "id": "RES-125",
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.1",
+   "title": "Cut",
+   "label": "focus:cut",
+   "file": "sections/app-proofs-focus.tex",
+   "line": 461,
+   "end_line": 467,
+   "section": "A.3",
+   "section_title": "Proofs for Section~\\ref{sec:focus}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 470,
+     "end_line": 506
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:swap"
+   ],
+   "fingerprint": "a7c3e5b2dbbbac98",
+   "proof_fingerprint": "c10699b137718d6d",
+   "statement": "Let $k$ be a slot of $S$, and let flows be given in the other slots.\nAssume that $k$ is a bridge, or that $S$ has cycle rank $1$, $k$ is on the\ncycle of $H(S)$, and another slot of the cycle holds a rectangular flow.\nThen no flow works at $k$, or there is a rectangle $Q$ such that a flow\nworks at $k$ exactly when it has a common instance with $Q$.",
+   "checks": []
+  },
+  {
+   "id": "RES-126",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.2",
+   "title": "Swap",
+   "label": "focus:swap",
+   "file": "sections/app-proofs-focus.tex",
+   "line": 508,
+   "end_line": 515,
+   "section": "A.3",
+   "section_title": "Proofs for Section~\\ref{sec:focus}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 518,
+     "end_line": 526
+    }
+   ],
+   "cites": [
+    "focus:flow-chain",
+    "focus:cut",
+    "focus:rectangle-probe"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:anchors",
+    "focus:trees"
+   ],
+   "fingerprint": "58c36e26505bac33",
+   "proof_fingerprint": "04811a4e92f971a0",
+   "statement": "Assume condition (4) of Theorem~\\ref{focus:flow-chain}, and let parts of\n$N(u)$ or of $N(v)$ be given in the slots other than a slot $k$. Assume\nthat $k$ is a bridge, or that $S$ has cycle rank $1$, $k$ is on the cycle\nof $H(S)$, and another slot of the cycle has a part whose flows are all\nrectangular. Then every part of $N(u)$ can be replaced by $N(v)$ in the\nslot $k$ at the factor $1$.",
+   "checks": []
+  },
+  {
+   "id": "RES-127",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.3",
+   "title": "Trees",
+   "label": "focus:trees",
+   "file": "sections/app-proofs-focus.tex",
+   "line": 528,
+   "end_line": 532,
+   "section": "A.3",
+   "section_title": "Proofs for Section~\\ref{sec:focus}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 535,
+     "end_line": 540
+    }
+   ],
+   "cites": [
+    "focus:flow-chain",
+    "focus:swap"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:anchors"
+   ],
+   "fingerprint": "e6fe47a314b61f87",
+   "proof_fingerprint": "650579a1bd45442b",
+   "statement": "Assume condition (4) of Theorem~\\ref{focus:flow-chain}, and let $S$ have\ncycle rank $0$. Then $\\#_S(p_1, \\dots, p_n) \\le \\#_v(S)$ for all parts\n$p_1, \\dots, p_n$ of $N(u)$; in particular, $\\#_u(S) \\le \\#_v(S)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-128",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.4",
+   "title": "One slot",
+   "label": "focus:one-slot",
+   "file": "sections/app-proofs-focus.tex",
+   "line": 542,
+   "end_line": 548,
+   "section": "A.3",
+   "section_title": "Proofs for Section~\\ref{sec:focus}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 551,
+     "end_line": 558
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:anchors",
+    "focus:finite-leaves"
+   ],
+   "fingerprint": "15e871e458bc53fd",
+   "proof_fingerprint": "f39a46ac83b3b9f6",
+   "statement": "Let $u'$ be a part of $N(u)$ of finite total weight $W'$, and $v'$ a part\nof $N(v)$ such that every flow of $u'$ is an instance of a flow of $v'$.\nLet $w'$ be the least of $1$ and the weights of the flows of $v'$. Then,\nwhatever the parts in the other slots, $u'$ can be replaced by $v'$ in\nany slot at the factor $W'/w'$.",
+   "checks": []
+  },
+  {
+   "id": "RES-129",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.5",
+   "title": "What a finite $\\Phi_x(v)$ leaves",
+   "label": "focus:finite-leaves",
+   "file": "sections/app-proofs-focus.tex",
+   "line": 560,
+   "end_line": 572,
+   "section": "A.3",
+   "section_title": "Proofs for Section~\\ref{sec:focus}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 575,
+     "end_line": 595
+    }
+   ],
+   "cites": [
+    "focus:flow-chain",
+    "thm:normal-form",
+    "focus:fresh",
+    "focus:one-slot",
+    "focus:constant-factor"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:anchors",
+    "focus:rectangular-cases"
+   ],
+   "fingerprint": "618a771ec24f5893",
+   "proof_fingerprint": "c035795d26265149",
+   "statement": "Assume condition (5) of Theorem~\\ref{focus:flow-chain}, with the infinite\nset of symbols of \\compIII.\n\\begin{enumerate}\n\\item Every flow $F$ of $N(u)$ is an instance of a flow of $N(v)$, and of\n  one of weight $\\infty$ if $N(u)(F) = \\infty$.\n\n\\item Let $\\Phi_x(v) < \\infty$, and let $S$ have $c(S) > 0$ and a filling\n  $\\alpha$ by $N(u)$ with $S_\\alpha$ solvable. Then $S$ has cycle rank at\n  most $1$, and the flows $\\alpha(i)$ have finite weights.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-099",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.6",
    "title": null,
    "label": "auto:lem:value-at-one",
    "file": "sections/app-proofs-automaton.tex",
@@ -3626,7 +3921,7 @@
    "id": "RES-100",
    "kind": "fact",
    "name": "Fact",
-   "number": "A.2",
+   "number": "A.7",
    "title": null,
    "label": "dec:nilpotent",
    "file": "sections/app-proofs-deciding.tex",
@@ -3661,7 +3956,7 @@
    "id": "RES-101",
    "kind": "fact",
    "name": "Fact",
-   "number": "A.3",
+   "number": "A.8",
    "title": null,
    "label": "dec:reductions",
    "file": "sections/app-proofs-deciding.tex",
@@ -3700,7 +3995,7 @@
    "id": "RES-102",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.4",
+   "number": "A.9",
    "title": null,
    "label": "dec:rank-zero",
    "file": "sections/app-proofs-deciding.tex",
@@ -3739,7 +4034,7 @@
    "id": "RES-103",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.5",
+   "number": "A.10",
    "title": null,
    "label": "dec:rotation",
    "file": "sections/app-proofs-deciding.tex",
@@ -3771,7 +4066,7 @@
    "id": "RES-104",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.6",
+   "number": "A.11",
    "title": null,
    "label": "dec:micro",
    "file": "sections/app-proofs-deciding.tex",
@@ -3808,7 +4103,7 @@
    "id": "RES-105",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.7",
+   "number": "A.12",
    "title": null,
    "label": "dec:exist-one",
    "file": "sections/app-proofs-deciding.tex",
@@ -3843,7 +4138,7 @@
    "id": "RES-106",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.8",
+   "number": "A.13",
    "title": null,
    "label": "dec:gates",
    "file": "sections/app-proofs-deciding.tex",
@@ -3880,7 +4175,7 @@
    "id": "RES-107",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.9",
+   "number": "A.14",
    "title": null,
    "label": "dec:p-hard",
    "file": "sections/app-proofs-deciding.tex",
@@ -3917,7 +4212,7 @@
    "id": "RES-108",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.10",
+   "number": "A.15",
    "title": null,
    "label": "dec:posslp-hard",
    "file": "sections/app-proofs-deciding.tex",
@@ -3955,7 +4250,7 @@
    "id": "RES-109",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.11",
+   "number": "A.16",
    "title": "Clocked simulation",
    "label": "dec:clocked",
    "file": "sections/app-proofs-deciding.tex",
@@ -3990,7 +4285,7 @@
    "id": "RES-110",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.12",
+   "number": "A.17",
    "title": null,
    "label": "dec:two-stack",
    "file": "sections/app-proofs-deciding.tex",
@@ -4026,7 +4321,7 @@
    "id": "RES-111",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.13",
+   "number": "A.18",
    "title": null,
    "label": "dec:zipper",
    "file": "sections/app-proofs-deciding.tex",
@@ -4065,7 +4360,7 @@
    "id": "RES-112",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.14",
+   "number": "A.19",
    "title": null,
    "label": "dec:rank-points",
    "file": "sections/app-proofs-deciding.tex",
@@ -4104,7 +4399,7 @@
    "id": "RES-113",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.15",
+   "number": "A.20",
    "title": "Copies along walks",
    "label": "frag:lem-walks",
    "file": "sections/app-proofs-fragments.tex",
@@ -4137,7 +4432,7 @@
    "id": "RES-114",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.16",
+   "number": "A.21",
    "title": "Forced labels",
    "label": "frag:lem-forced",
    "file": "sections/app-proofs-fragments.tex",
@@ -4171,7 +4466,7 @@
    "id": "RES-115",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.17",
+   "number": "A.22",
    "title": "Paths and runs",
    "label": "frag:lem-paths",
    "file": "sections/app-proofs-fragments.tex",
@@ -4205,7 +4500,7 @@
    "id": "RES-116",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.18",
+   "number": "A.23",
    "title": "Right factors",
    "label": "frag:lem-right-factors",
    "file": "sections/app-proofs-fragments.tex",
@@ -4237,7 +4532,7 @@
    "id": "RES-117",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.19",
+   "number": "A.24",
    "title": "Rounds as stacks",
    "label": "frag:lem-stack-rounds",
    "file": "sections/app-proofs-fragments.tex",
@@ -4270,7 +4565,7 @@
    "id": "RES-118",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.20",
+   "number": "A.25",
    "title": "Extension",
    "label": "types:lem-extension",
    "file": "sections/app-proofs-types.tex",

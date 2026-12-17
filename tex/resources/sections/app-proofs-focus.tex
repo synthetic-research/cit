@@ -253,8 +253,10 @@ of $\Gamma$, and only the identity fixes every number. So the class of
 $\Gamma$ gives $n!\, \prod_X m_X! / |\Aut\Gamma|$ pairs, each of the weight
 $w(\Gamma) = \prod_X x(X)^{m_X} \prod_i w(\alpha(i))$, which is the formula.
 By Lemma~\ref{focus:masking} the fillings may be taken by $N(w)$ instead of
-$w$. For a point all of whose flows have the weight $1$, the inner sum is
-the number $\#_w(S)$ of the fillings $\alpha$ with $S_\alpha$ solvable.
+$w$. We write $\#_w(S)$ for the inner sum, with the fillings by $N(w)$, so
+that $\Phi_x(w) = x(\emptyconf) + \sum_S c(S)\, \#_w(S)$. For a point all
+of whose flows have the weight $1$, $\#_w(S)$ is the number of the fillings
+$\alpha$ with $S_\alpha$ solvable.
 
 \paragraph{The flow order.}
 We prove Theorem~\ref{focus:flow-chain}.
@@ -342,6 +344,9 @@ in $t'$. So $\gw{u}(t, t') \le \gw{v}(t, t')$, as $(y, y')$ always counts:
 (4) holds. Proposition~\ref{focus:constant-factor} gives (3) and the
 failure of (2).
 
+\emph{Witness (v)} is Proposition~\ref{focus:tape}, which gives (4) and
+the failure of (3).
+
 \paragraph{A constant factor.}
 We prove Proposition~\ref{focus:constant-factor}. Against $x_\lambda$, the
 accepted interactions are the cycles of
@@ -417,6 +422,247 @@ are distinct, so $\#_v(S) \ge 2^k - 2^{k-1} = \#_u(S)/2$.
   \#_v(S) = 2\, \bigl(\Phi_x(v) - x(\emptyconf)\bigr).
 \end{leftdisplay}
 
+\paragraph{Slot by slot.}
+Five lemmas prepare the proof of Theorem~\ref{focus:anchors}. In this
+paragraph and the next, $u$ and $v$ are finite flat points of $R$, $x$ is
+a test of $R$ without plain terms, and $S$ is a skeleton of $x$ with $n$
+slots. As in the proof of Proposition~\ref{focus:constant-factor}, $H(S)$
+is the multigraph whose vertices are the test instances of $S$ and whose
+edges are its slots, each joining the instance that it meets at $\sy a^+$
+to the one that it meets at $\sy b^-$; it is connected, and its cycle
+rank is that of $S$. A slot is a \emph{bridge} when removing it from
+$H(S)$ leaves
+two components. If $S$ has cycle rank $0$, every slot is a bridge; if it
+has cycle rank $1$, $H(S)$ has exactly one cycle, and the bridges are the
+slots outside it. Given flows in the slots other than a slot $k$, a flow
+$F$ \emph{works} at $k$ when the equations of $S$ with these flows and
+$F$ in the slot $k$, each slot holding a new instance of its flow, are
+solvable.
+
+A \emph{part} of $N(w)$ is a finite flat point made of some of the flows
+of $N(w)$, with their weights in $N(w)$. For parts $p_1, \dots, p_n$ of
+$N(u)$ or of $N(v)$, one for each slot, let $\#_S(p_1, \dots, p_n)$ be the
+sum of the products $\prod_i p_i(\alpha(i))\, [S_\alpha \text{ solvable}]$
+over the fillings $\alpha$ such that $\alpha(i)$ is a flow of $p_i$ for
+each $i$. So $\#_w(S) = \#_S(N(w), \dots, N(w))$, and $\#_S$ adds up when
+one of the parts is split into two parts without a common flow. Given
+parts for the slots other than $k$, the part $p$ \emph{can be replaced} by
+the part $q$ in the slot $k$ at the factor $\kappa \in [0, \infty)$ when,
+for every choice of a flow of its part in each other slot,
+\begin{leftdisplay}
+\sum_F p(F)\, [F \text{ works at } k] \le \kappa \sum_G q(G)\, [G
+  \text{ works at } k],
+\end{leftdisplay}
+the sums running over the flows $F$ of $p$ and $G$ of $q$. Then,
+multiplying by the weights in the other slots and adding up, with $0
+\cdot \infty = 0$, $\#_S$ with $p$ in the slot $k$ is at most $\kappa$
+times $\#_S$ with $q$ there, the other parts being the same.
+
+\begin{lemma}[Cut]\label{focus:cut}
+Let $k$ be a slot of $S$, and let flows be given in the other slots.
+Assume that $k$ is a bridge, or that $S$ has cycle rank $1$, $k$ is on the
+cycle of $H(S)$, and another slot of the cycle holds a rectangular flow.
+Then no flow works at $k$, or there is a rectangle $Q$ such that a flow
+works at $k$ exactly when it has a common instance with $Q$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $X$ be the test instance that the slot $k$ meets at $\sy a^+$, and $Y$
+the one that it meets at $\sy b^-$. If $k$ is a bridge, removing it leaves
+two components, one containing $X$ and the other $Y$. Otherwise, let $c$
+be the other slot of the cycle, with the rectangular flow; removing $k$
+leaves a tree, in which the path from $X$ to $Y$ is the rest of the cycle
+and passes through $c$, so removing $c$ as well leaves two components, one
+containing $X$ and the other $Y$. Call them $C_1$ and $C_2$, with $X$ in
+$C_1$. Let $E$ be the equations of the slots other than $k$, each slot
+holding a new instance of its flow. Put into $E_1$ the equations of the
+slots with both ends in $C_1$, and into $E_2$ those of the slots with both
+ends in $C_2$. In the second case, the slot $c$ holds an instance $(r,
+r')$ of its flow, and has one end in each component; put its equation
+with the argument of its end in $C_1$ into $E_1$, and the other into
+$E_2$. The variables of a test instance of $C_1$ occur only in $E_1$ and
+in the equations of the slot $k$, and likewise for $C_2$ and $E_2$; those
+of a flow instance occur only in the equations of its slot; and $r$ and
+$r'$ have no variable in common. So,
+calling the variables of $E_1$ and of $X$ those of the first side, and the
+variables of $E_2$ and of $Y$ those of the second, the two sides share no
+variable.
+
+If $E_1$ or $E_2$ has no solution, no flow works at $k$. Otherwise let
+$\theta_1$ and $\theta_2$ be idempotent most general unifiers of $E_1$ and
+of $E_2$, each moving and introducing only variables of its own equations.
+Then $\theta := \theta_1 \cup \theta_2$ is a most general unifier of $E$,
+and the solutions of $E$ are the substitutions $\theta$ followed by any
+substitution. Let $F$ be a flow, and $(t, t')$ a new instance of it. With
+$F$ in the slot $k$, the equations are those of $E$ and $t \eqd s_k$, $t'
+\eqd s'_k$, where $s_k$ is an argument of $X$ and $s'_k$ one of $Y$. As
+$\theta$ moves no variable of $t$ and $t'$, they are solvable exactly when
+$t \eqd s_k \theta_1$ and $t' \eqd s'_k \theta_2$ are. The terms $s_k
+\theta_1$ and $s'_k \theta_2$ have their variables on the first and on the
+second side, so $Q := (s_k \theta_1, s'_k \theta_2)$ is a rectangle, and
+these two equations are solvable exactly when $F$ and $Q$ have a common
+instance.
+\end{proof}
+
+\begin{lemma}[Swap]\label{focus:swap}
+Assume condition (4) of Theorem~\ref{focus:flow-chain}, and let parts of
+$N(u)$ or of $N(v)$ be given in the slots other than a slot $k$. Assume
+that $k$ is a bridge, or that $S$ has cycle rank $1$, $k$ is on the cycle
+of $H(S)$, and another slot of the cycle has a part whose flows are all
+rectangular. Then every part of $N(u)$ can be replaced by $N(v)$ in the
+slot $k$ at the factor $1$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Choose a flow of its part in each other slot. If no flow works at $k$,
+both sides are $0$. Otherwise, let $Q$ be the rectangle of
+Lemma~\ref{focus:cut}. The left side is at most the total weight of the
+flows of $N(u)$ that have a common instance with $Q$, which is
+$\gw{N(u)}(Q) = \gw{u}(Q)$, and the right side is $\gw{N(v)}(Q) =
+\gw{v}(Q)$, by the remark before Proposition~\ref{focus:rectangle-probe}.
+Condition (4) compares them.
+\end{proof}
+
+\begin{lemma}[Trees]\label{focus:trees}
+Assume condition (4) of Theorem~\ref{focus:flow-chain}, and let $S$ have
+cycle rank $0$. Then $\#_S(p_1, \dots, p_n) \le \#_v(S)$ for all parts
+$p_1, \dots, p_n$ of $N(u)$; in particular, $\#_u(S) \le \#_v(S)$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Every slot is a bridge. So, by Lemma~\ref{focus:swap}, $p_1$ can be
+replaced by $N(v)$ in the slot $1$ at the factor $1$; then $p_2$ in the
+slot $2$, the slot $1$ now holding $N(v)$; and so on up to the slot $n$,
+which gives $\#_S(N(v), \dots, N(v)) = \#_v(S)$.
+\end{proof}
+
+\begin{lemma}[One slot]\label{focus:one-slot}
+Let $u'$ be a part of $N(u)$ of finite total weight $W'$, and $v'$ a part
+of $N(v)$ such that every flow of $u'$ is an instance of a flow of $v'$.
+Let $w'$ be the least of $1$ and the weights of the flows of $v'$. Then,
+whatever the parts in the other slots, $u'$ can be replaced by $v'$ in
+any slot at the factor $W'/w'$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Choose a flow in each other slot. If no flow of $u'$ works at the slot,
+the left side is $0$. Otherwise it is at most $W'$, and some flow $F$ of
+$u'$ works. It is an instance of a flow $G$ of $v'$, which works as well:
+a solution with $F$ in the slot, composed on the instance of $G$ with a
+substitution that takes $G$ to $F$, is one with $G$. So the right side is
+at least $(W'/w')\, v'(G) \ge W'$.
+\end{proof}
+
+\begin{lemma}[What a finite $\Phi_x(v)$ leaves]\label{focus:finite-leaves}
+Assume condition (5) of Theorem~\ref{focus:flow-chain}, with the infinite
+set of symbols of \compIII.
+\begin{enumerate}
+\item Every flow $F$ of $N(u)$ is an instance of a flow of $N(v)$, and of
+  one of weight $\infty$ if $N(u)(F) = \infty$.
+  \proofsitemlabel{focus:finite-leaves-1}
+\item Let $\Phi_x(v) < \infty$, and let $S$ have $c(S) > 0$ and a filling
+  $\alpha$ by $N(u)$ with $S_\alpha$ solvable. Then $S$ has cycle rank at
+  most $1$, and the flows $\alpha(i)$ have finite weights.
+  \proofsitemlabel{focus:finite-leaves-2}
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let the symbols of $F^\sharp$ occur neither in $F$ nor in the flows
+of $N(v)$. By Theorem~\ref{thm:normal-form}(1) and condition (5),
+$\gw{N(v)}(F^\sharp)
+= \gw{v}(F^\sharp) \ge \gw{u}(F^\sharp) = \gw{N(u)}(F^\sharp) \ge N(u)(F) >
+0$. By Lemma~\ref{focus:fresh}(1), $\gw{N(v)}(F^\sharp)$ is the total
+weight of the flows of $N(v)$ of which $F$ is an instance; so there is
+one, and one of weight $\infty$ if $N(u)(F) = \infty$, as the flows are
+finitely many.
+
+(2) By (1), let $\beta(i)$ be a flow of $N(v)$ of which $\alpha(i)$ is an
+instance, of weight $\infty$ if $\alpha(i)$ has the weight $\infty$. Then
+$S_\beta$ is solvable, as in the proof of Lemma~\ref{focus:one-slot}, and
+the filling $\beta$ adds $c(S) \prod_i N(v)(\beta(i)) > 0$ to
+$\Phi_x(v)$, by the count. This is $\infty$ if some $\alpha(i)$ has the
+weight $\infty$. If $S$ had cycle rank at least $2$, $S_\beta$ would be an
+accepted interaction of $v_{\fl} + x$ of nonzero weight and of cycle rank
+at least $2$, with the residual $\emptyconf$, and $\Phi_x(v)$ would be
+infinite, as in Step 1 of the proof of
+Proposition~\ref{focus:constant-factor}.
+\end{proof}
+
+\paragraph{Rectangular anchors.}
+We prove Theorem~\ref{focus:anchors}. Part (2) is the case of (1) without
+unanchored flows, with the empty plan. For (1), let $\pi$ be a transport
+plan from the unanchored flows into $V$, and let $\Phi_x(v) < \infty$, so
+that $x(\emptyconf) < \infty$. By the count, it is enough to show that
+$\#_u(S) \le K\, \#_v(S)$ for every skeleton $S$ of $x$ with $c(S) > 0$:
+adding up gives the bound of the theorem, and $u \sqsubseteq v$ follows,
+as noted before it. Let $\#_u(S) > 0$. Condition (4) implies (5), so, by
+Lemma~\ref{focus:finite-leaves}(2), $S$ has cycle rank at most $1$, and
+$\#_u(S) = \#_S(u_{<\infty}, \dots, u_{<\infty})$, where $u_{<\infty}$ is
+the part of $N(u)$ made of its flows of finite weight. If $S$ has cycle
+rank $0$, Lemma~\ref{focus:trees} gives $\#_u(S) \le \#_v(S)$.
+
+Let $S$ have cycle rank $1$, and let $c_1, \dots, c_m$ be the slots of the
+cycle of $H(S)$, in any order. Split $u_{<\infty}$ into its parts $u_0$,
+made of the unanchored flows, $u_1$, made of the rectangular flows, and
+$u_2$, made of the others, which are instances of rectangular flows of
+$N(v)$; the total weight of $u_1$ is $W_1$, and that of $u_2$ is $W_2$.
+Split $N(v)$ into its parts $v_V$, made of the flows of $V$, and $v_{\bar
+V}$, made of the others, and let $v_1$ be the part made of the rectangular
+flows of $N(v)$; it is a part of $v_{\bar V}$, as the flows of $V$ are not
+rectangular. Splitting each filling by $u_{<\infty}$ at the first slot of
+the cycle that does not hold a flow of $u_0$, if there is one,
+\begin{leftdisplay}
+\#_S(u_{<\infty}, \dots, u_{<\infty}) = P_0 + \sum_{j=1}^{m} \bigl(P_j^1 +
+  P_j^2\bigr),
+\end{leftdisplay}
+where $P_0$ is $\#_S$ with $u_0$ in every slot of the cycle and
+$u_{<\infty}$ in the other slots, and $P_j^\iota$ is $\#_S$ with $u_0$ in
+the slots $c_1, \dots, c_{j-1}$, $u_\iota$ in the slot $c_j$, and
+$u_{<\infty}$ in the other slots. In the same way, $\#_v(S) = Q_0 +
+\sum_{j=1}^{m} Q_j$, where $Q_0$ is $\#_S$ with $v_V$ in every slot of the
+cycle and $N(v)$ in the other slots, and $Q_j$ is $\#_S$ with $v_V$ in the
+slots $c_1, \dots, c_{j-1}$, $v_{\bar V}$ in the slot $c_j$, and $N(v)$ in
+the other slots.
+
+The plan replaces $u_0$ by $v_V$ in any slot at the factor $1$: given
+flows in the other slots,
+\begin{leftdisplay}
+\sum_F N(u)(F)\, [F \text{ works}] &= \sum_{F, G} \pi(F, G)\, [F \text{
+  works}] \le \sum_{F, G} \pi(F, G)\, [G \text{ works}]\\
+&\le \sum_G N(v)(G)\, [G \text{ works}],
+\end{leftdisplay}
+over the flows $F$ of $u_0$ and $G$ of $v_V$, since $F \preceq G$ when
+$\pi(F, G)$ is defined, and then $G$ works if $F$ does, as in the proof of
+Lemma~\ref{focus:one-slot}. Now:
+\begin{itemize}
+\item $P_0 \le Q_0$: replace $u_0$ by $v_V$ in the slots of the cycle by
+  the plan, one after the other, and then $u_{<\infty}$ by $N(v)$ in the
+  bridges by Lemma~\ref{focus:swap}.
+\item $P_j^1 \le (W_1/w_1)\, Q_j$: replace $u_0$ by $v_V$ in the slots
+  $c_1, \dots, c_{j-1}$ by the plan. As the flows of $u_1$, in the slot
+  $c_j$, are rectangular, Lemma~\ref{focus:swap} then replaces
+  $u_{<\infty}$ by $N(v)$ in all the other slots. Last,
+  Lemma~\ref{focus:one-slot} replaces $u_1$ by $v_{\bar V}$ in the slot
+  $c_j$ at the factor $W_1/w_1$: by
+  Lemma~\ref{focus:finite-leaves}(1), every flow of $u_1$ is an instance
+  of a flow of $N(v)$, which is not in $V$, as the flows of $V$ lie above
+  no rectangular flow of $N(u)$ of finite weight.
+\item $P_j^2 \le (W_2/w_2)\, Q_j$: replace $u_0$ by $v_V$ in the slots
+  $c_1, \dots, c_{j-1}$ by the plan, and then $u_2$ by $v_1$ in the slot
+  $c_j$ at the factor $W_2/w_2$, by Lemma~\ref{focus:one-slot}. As the
+  flows of $v_1$ are rectangular, Lemma~\ref{focus:swap} then replaces
+  $u_{<\infty}$ by $N(v)$ in all the other slots; and $v_1$ is a part of
+  $v_{\bar V}$.
+\end{itemize}
+Adding up, $\#_u(S) \le Q_0 + (W_1/w_1 + W_2/w_2) \sum_j Q_j \le K\,
+\#_v(S)$.
+
 \paragraph{Special cases.}
 We prove Proposition~\ref{focus:flow-special}. In both parts (1) implies
 (2), (3) and (4) by Theorem~\ref{focus:flow-chain}, and (4) implies (5).
@@ -437,3 +683,172 @@ flow has a common instance with the rectangle $(y, y')$, so its weights are
 the total weights of the flows of $N(u)$ and of $N(v)$, which (4) compares.
 Conversely, if every flow of $N(u)$ is an instance of $G$, with a total
 weight of at most $w$, the plan that sends all of $N(u)$ to $G$ gives (1).
+
+\paragraph{A tape test.}
+We prove Proposition~\ref{focus:tape}. Write $X^+$ and $X^-$ for the first
+and the second clause of $x'_\lambda$, and let $w$ be $u$ or $v$.
+
+\emph{Cycles and words.} Each clause of $x'_\lambda$ has one literal $\sy
+a^+$ and one literal $\sy b^-$, and each flow one literal $\sy a^-$ and one
+literal $\sy b^+$. So, as in the proof of
+Proposition~\ref{focus:reverse-probe}, an accepted interaction of
+$w_{\fl}$ and $x'_\lambda$ is a cycle $X_1 F_1 X_2 F_2 \cdots X_n F_n$ of
+$n \ge 1$ test instances $X_j$ and $n$ flow instances $F_j$, in which $F_j$
+meets the output of $X_j$ and the input of $X_{j+1}$, indices modulo $n$,
+with solvable equations. Its class corresponds to its word $(X_1, F_1)
+\cdots (X_n, F_n)$ of pairs of a clause and a flow, up to rotation, and
+its automorphisms to the rotations that fix the word. All the flows have
+the weight $1$ and $x'_\lambda(\emptyconf) = 0$, so, by the
+orbit-stabiliser theorem,
+\begin{leftdisplay}
+\Phi_{x'_\lambda}(w) = \sum_{n \ge 1} \frac{\lambda^n}{n}\, W_n(w),
+\end{leftdisplay}
+where $W_n(w)$ is the number of the words of length $n$ whose cycle has
+solvable equations. Write $\mathrm{in}_j$ and $\mathrm{out}_j$ for the
+input and the output of $X_j$, in its own variables, and call the second
+component of $\mathrm{out}_j$ the letter that $X_j$ shows; it is the
+content of the cell that $X_j$ moves. Eliminating the variables of the
+new flow instance, the slot $F_j$ asks:
+\begin{itemize}
+\item $\mathrm{out}_j \eqd \mathrm{in}_{j+1}$, if its flow is $(y, y)$;
+\item $\mathrm{out}_j \eqd \mathrm{in}_{j+1}$, and that $X_j$ shows
+  $\ell$, if its flow is $((y, \ell), (y, \ell))$ with $\ell$ one of $\sy
+  c$ and $\sy d$, as $\mathrm{out}_j$ is a pair;
+\item that $\mathrm{in}_{j+1}$ is the letter that $X_j$ shows, if its flow
+  is $((y, y'), y')$.
+\end{itemize}
+
+\emph{Walks.} Read $X^+$ as the step $+1$ and $X^-$ as the step $-1$. The
+clauses of a word then form a walk on the integers, whose $j$-th step goes
+from the position $h_{j-1}$ to $h_j$, with $h_0 = 0$; the walk is closed
+when $h_n = 0$, and each step crosses an edge $\{h - 1, h\}$. Consider the
+equations $\mathrm{out}_j \eqd \mathrm{in}_{j+1}$, for all $j$.
+
+(a) If the walk is closed, these equations have a solution in which the
+steps that cross the edge $\{h - 1, h\}$ show a variable $z_h$, distinct
+for distinct edges. Let the walk stay in the interval $[m, M]$, take new
+variables $p$, $q$ and $z_h$ for $m < h \le M$, and let $P_m := p$ and
+$P_h := (\sy k(z_h), P_{h-1})$, and $Q_M := q$ and $Q_{h-1} := (\sy k(z_h),
+Q_h)$, for $m < h \le M$: the left stack $P_h$ holds the cells of the
+edges below $h$, and the right stack $Q_h$ those of the edges above. Let
+$g_j$ be the upper end of the edge that the $j$-th step crosses, and put
+\begin{leftdisplay}
+\mathrm{in}_j := ((P_{h_{j-1}}, Q_{h_{j-1}}), z_{g_{j-1}}), \qquad
+  \mathrm{out}_j := ((P_{h_j}, Q_{h_j}), z_{g_j}),
+\end{leftdisplay}
+indices modulo $n$, which is possible as $h_n = h_0$. These are the input
+and the output of an instance of $X^+$ when the step goes up, with
+$P_{h_{j-1}}$, $z_{h_j}$, $Q_{h_j}$ and $z_{g_{j-1}}$ for $y_0$, $y$,
+$y_1$ and $y'$, and of an instance of $X^-$ when it goes down, with
+$P_{h_j}$, $z_{h_{j-1}}$, $Q_{h_{j-1}}$ and $z_{g_{j-1}}$. So
+$\mathrm{out}_j = \mathrm{in}_{j+1}$ for all $j$, and the $j$-th step shows
+$z_{g_j}$.
+
+(b) If the walk is not closed, these equations have no solution. Let
+$h_n = \delta > 0$, and let $j_0$ be the last $j$ in $[0, n - 1]$ at which
+$h_j$ is the least of $h_0, \dots, h_{n-1}$. Rotating the word gives the
+same cycle, and starting it with the step $j_0 + 1$ gives the positions
+$h_j - h_{j_0} \ge 1$ for $j_0 < j < n$, then $\delta - h_{j_0} \ge
+\delta$, and then $\delta - h_{j_0} + h_j \ge \delta$ for $0 < j \le j_0$.
+So we may assume that $h_j \ge 1$ for $0 < j \le n$. In a solution, let
+$A_j$ be the left stack of $\mathrm{in}_{j+1}$, so that $A_n = A_0$. A step
+$X^+$ puts a cell on top of the left stack, and a step $X^-$ takes the top
+cell off, as its input has the left stack $(\sy k(y), y_0)$ and its output
+the left stack $y_0$. Pairs are equal only when their components are, so
+induction on $j$ shows that $A_j$ is $A_0$ with $h_j$ cells on top: a step
+$X^-$ from $h_j$ to $h_{j+1} \ge 1$ has $h_j \ge 2$, and takes off one of
+these cells. Then $A_0 = A_n$ is $A_0$ with $\delta \ge 1$ cells on top, a
+proper subterm of itself, which no term is. If $\delta < 0$, the same
+argument applies to the right stacks, with the roles of $X^+$ and $X^-$
+exchanged.
+
+(c) In a solution, all the steps that cross one edge show the same term.
+By (b), the walk is closed. A step $X^+$ from $h - 1$ to $h$ takes a cell
+$\sy k(z)$ off the right stack, puts it on top of the left stack $A$, and
+shows $z$. Until the walk next crosses the edge $\{h - 1, h\}$, which it
+does, being closed, it stays at $h$ or above, and, as in (b), the left
+stack is $(\sy k(z), A)$ with as many cells on top as the position minus
+$h$. So that next crossing, a step $X^-$ from $h$ to $h - 1$, takes the
+cell $\sy k(z)$ off the left stack and shows $z$. In the same way, after a
+step $X^-$ from $h$ to $h - 1$, the next crossing of the edge takes off the
+right stack the cell that this step put there, and shows its content. So
+consecutive crossings of an edge, cyclically, show the same term.
+
+\emph{The point $v$.} By (a) and (b), a word whose flows are all $(y, y)$
+is solvable exactly when its walk is closed. A word that uses $((y, y'),
+y')$ is not solvable. Indeed, in a solution, let $T_j$ be the tape of
+$\mathrm{in}_j$, its first component. At a slot with the flow $(y, y)$,
+$T_{j+1}$ is the tape of $\mathrm{out}_j$, which has the size of $T_j$, as
+$X_j$ only moves a cell from one stack to the other. At a slot with the
+flow $((y, y'), y')$, $\mathrm{in}_{j+1}$ is the letter that $X_j$ shows,
+the content of a cell of $T_j$; so $T_{j+1}$, a component of
+$\mathrm{in}_{j+1}$, is a proper subterm of $T_j$, and is smaller. Going
+round the cycle, $T_1$ would be smaller than itself. Hence $W_n(v)$ is the
+number of the closed walks of $n$ steps, $\binom{n}{n/2}$ for even $n$ and
+$0$ for odd $n$, and for $0 < \lambda \le \frac12$
+\begin{leftdisplay}
+\Phi_{x'_\lambda}(v) = \sum_{h \ge 1} \binom{2h}{h} \frac{\lambda^{2h}}{2h}
+  = \log \frac{2}{1 + \sqrt{1 - 4\lambda^2}}.
+\end{leftdisplay}
+For $\lambda < \frac12$, both sides vanish at $\lambda = 0$, and both
+have the derivative
+\begin{leftdisplay}
+\sum_{h \ge 1} \binom{2h}{h} \lambda^{2h-1} = \frac{(1 - 4\lambda^2)^{-1/2}
+  - 1}{\lambda} = \frac{4\lambda}{\sqrt{1 - 4\lambda^2}\, \bigl(1 + \sqrt{1
+  - 4\lambda^2}\bigr)},
+\end{leftdisplay}
+by the binomial series $(1 - 4\lambda^2)^{-1/2} = \sum_{h \ge 0}
+\binom{2h}{h} \lambda^{2h}$. At $\lambda = \frac12$ the equality follows by
+monotone convergence and continuity.
+
+\emph{The point $u$.} A word with flows of $u$ has the equations
+$\mathrm{out}_j \eqd \mathrm{in}_{j+1}$, and asks $X_j$ to show $\ell_j$,
+where $F_j$ is $((y, \ell_j), (y, \ell_j))$. If it is solvable, its walk is
+closed, by (b), and $\ell_j$ depends only on the edge that $X_j$ crosses,
+by (c). Conversely, if so, putting for each $z_h$ in the solution of (a)
+the letter of the steps that cross the edge $\{h - 1, h\}$ gives a
+solution. So $W_n(u)$ is the sum of $2^{e(\omega)}$ over the closed walks
+$\omega$ of $n$ steps, where $e(\omega)$ is the number of the edges that
+$\omega$ crosses. A closed walk that reaches the position $h \ge 1$
+crosses the $h$ edges between $0$ and $h$; reflecting its part after its
+first visit to $h$ maps these walks one to one onto the walks of $n$
+steps from $0$ to $2h$, which number $\binom{n}{n/2 + h}$. For $n = 6\tau$
+and $h = \tau$, this gives
+\begin{leftdisplay}
+W_{6\tau}(u) \ge 2^\tau \binom{6\tau}{4\tau} = 2^\tau \binom{6\tau}{2\tau}
+  \ge \frac{(729/8)^\tau}{6\tau + 1}:
+\end{leftdisplay}
+the $6\tau + 1$ terms $\binom{6\tau}{i} 2^{6\tau - i}/3^{6\tau}$ add up to
+$1$, and the largest is the one with $i = 2\tau$, as the ratio of the
+terms $i + 1$ and $i$, which is $(6\tau - i)/(2(i + 1))$, is at least $1$
+exactly when $i < 2\tau$; so $\binom{6\tau}{2\tau} 2^{4\tau}/3^{6\tau} \ge
+1/(6\tau + 1)$. Hence
+\begin{leftdisplay}
+\Phi_{x'_\lambda}(u) \ge \sum_{\tau \ge 1} \frac{(729 \lambda^6/8)^\tau}{6\tau
+  (6\tau + 1)} = \infty \qquad \text{for } \lambda^6 > \tfrac{8}{729},
+  \text{ that is, for } \lambda > \tfrac{\sqrt2}{3}.
+\end{leftdisplay}
+
+\emph{Condition (4).} Let $(t, t')$ be a rectangle. If a flow of $u$ has a
+common instance with it, so has $(y, y)$, of which the flows of $u$ are
+instances. If both flows of $u$ have one, $t$ has an instance whose second
+component is $\sy c$ and one whose second component is $\sy d$; so $t$ is
+a variable, or a pair $(t_1, t_2)$ whose component $t_2$ is a variable. If
+$t$ is a variable, which does not occur in $t'$, the rectangle and $((y,
+y'), y')$ have the common instance $((y, t'), t')$, with $y$ new. If $t =
+(t_1, t_2)$, let $\theta$ put $t'$ for $t_2$, which does not occur in
+$t'$; then $(t\theta, t'\theta) = ((t_1\theta, t'), t')$, an instance of
+$((y, y'), y')$, also when $t_2$ occurs in $t_1$. So the weight of $v$ on
+the rectangle is at least that of $u$, which is at most $2$.
+
+\emph{A probe with one clause.} Against $\lambda\, [\sy a^+(y), \sy
+b^-(y)]$, the slot between the probe instances of variables $y_j$ and
+$y_{j+1}$ asks $y_j \eqd y_{j+1}$ for $(y, y)$; the same, and that $y_j$
+be a pair with the second component $\sy c$, or $\sy d$, for the flows of
+$u$; and $y_j \eqd (y'', y_{j+1})$, with $y''$ new, for $((y, y'), y')$.
+So the solvable words are the two constant words for $u$, and the word of
+$(y, y)$ alone for $v$, as $((y, y'), y')$ makes $y_{j+1}$ smaller than
+$y_j$. Hence, for $0 < \lambda < 1$, the outcomes are $-2 \log(1 - \lambda)$
+against $u$ and $-\log(1 - \lambda)$ against $v$: this test shows that (2)
+fails, by a factor $2$, but its outcomes are finite for the same
+$\lambda$.

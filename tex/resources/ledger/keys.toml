@@ -367,3 +367,27 @@ label = "frag:prop-cycle-rank"
 
 [RES-121]
 label = "frag:prop-repeat"
+
+[RES-122]
+label = "focus:anchors"
+
+[RES-123]
+label = "focus:rectangular-cases"
+
+[RES-124]
+label = "focus:tape"
+
+[RES-125]
+label = "focus:cut"
+
+[RES-126]
+label = "focus:swap"
+
+[RES-127]
+label = "focus:trees"
+
+[RES-128]
+label = "focus:one-slot"
+
+[RES-129]
+label = "focus:finite-leaves"
