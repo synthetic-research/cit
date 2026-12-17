@@ -1,32 +1,44 @@
 """One flow and the swap: an open case (Section 9.3).
 
-For f = [b-((((y, y), y'), (y'', x))), b+(((y'', x), (z, (y, z))))], written
-below with the variables V0 = y, V1 = y', V2 = y'', V3 = x and V4 = z, and
+For f = [b-(((((y, y'), y), z), (u, x))), b+(((u, v), (x, x)))], written
+below with the variables Y = y, Y1 = y', Z = z, U = u, X = x and V = v, and
 the swap S = [b-((Y1, Y2)), b+((Y2, Y1))], the script checks:
 
 - the shape: no symbols, both arguments pairs and nonlinear, neither set of
-  variables containing the other, and a variable at two depths inside the
-  positive argument;
+  variables containing the other, and a variable at two depths inside one
+  argument (here y, in the negative argument);
 - (H): the flows of the words of f + S, closed under right products with
-  f and with S, are all defined and all close, and there are 17 of them,
+  f and with S, are all defined and all close, and there are 34 of them,
   up to renaming. In f + S every negative position is a partner of every
   positive one, so Proposition "Route flows"(3) gives (H);
-- Proposition "Disjoint flows"(3) holds at no N: there are products
-  f S^e1 f ... S^e(N-1) f, defined and not disjoint, for every N;
-- the rows: neither f + S nor, for any of the six orders of the three
-  common variables of f, the programme of the two shared-value flows of
-  Lemma "Shared values" lies in one of the rows 1 to 7 and 9 to 15 of
-  Table 5, nor in row 15 with weighted depths. The rows are tested on their
-  definitions, for programmes without symbols in which every negative
-  position is a partner of every positive one, row 10 on the step graph;
-  row 8 is not a condition on the arguments.
+- the shared-value flows of Lemma "Shared values": in the order (u, x) of
+  the common variables, K_0 = [b-((((a, b), a), c)), b+((c, c))] and
+  K_1 = [b-((a, ((b, c), b))), b+((a, d))], up to renaming;
+- the rows: neither f + S nor, for either order of the common variables,
+  K_0 + K_1 lies in one of the rows 1 to 7 and 9 to 15 of Table 5, nor in
+  row 15 with weighted depths. The rows are tested on their definitions,
+  for programmes without symbols in which every negative position is a
+  partner of every positive one, row 10 on the step graph; row 8 is not a
+  condition on the arguments;
+- Proposition "Disjoint flows"(3) holds at no N, for f + S and for K_0 +
+  K_1 in either order, with either of the two flows as g and the other as
+  B. For each choice the products over B are computed, finitely many, and
+  then the sets L_j of the flows, up to renaming, of the products g G_1 g
+  ... G_{j-1} g, with each G_i a product over B or left out, that are
+  defined and not disjoint; L_{j+1} is the set of the defined products
+  p g and p G g, for p in L_j and G a product over B, that are not
+  disjoint, as a disjoint product stays disjoint. The sets repeat, so none
+  is empty.
 
-Controls: for [b-((((y, y), y'), (y'', x))), b+((((y', y'), z), (y'', x)))],
-with 17 flows of words too, the row tests find that the two shared-value
-flows, with the common variables in the order y'', y', x, lie in rows 14
-and 15; and for
-[b-((y, (y', y'))), b+((y', (y, (y'', y''))))] with the swap, the flow of a
-word does not close, so (H) fails.
+Controls:
+- for [b-((((y, y), y'), (y'', x))), b+((((y', y'), z), (y'', x)))], with
+  17 flows of words, the two shared-value flows in the order y'', y', x
+  lie in rows 14 and 15;
+- for [b-((((y, y), y'), (y'', x))), b+(((y'', x), (z, (y, z))))], with 17
+  flows of words, the shared-value flows in the order y, y'', x satisfy
+  (3) with g = K_0 and B = {K_1} at N = 3;
+- [b-((y, (y', y'))), b+((y', (y, (y'', y''))))] with the swap: the flow
+  of a word does not close, so (H) fails.
 
 Standard library only; exact arithmetic; a mismatch raises an exception.
 """
@@ -35,7 +47,11 @@ import itertools
 from fractions import Fraction
 
 LIMIT = 5000
-EXAMPLE = ('(((V0,V0),V1),(V2,V3))', '((V2,V3),(V4,(V0,V4)))', 17)
+EXAMPLE = ('((((Y,Y1),Y),Z),(U,X))', '((U,V),(X,X))', 34)
+K_STATED = (('(((A,B),A),C)', '(C,C)'), ('(A,((B,C),B))', '(A,D)'))
+CONTROL_ROWS = ('(((Y,Y),Y1),(Y2,X))', '(((Y1,Y1),Z),(Y2,X))', ['Y2', 'Y1', 'X'])
+CONTROL_CERT = ('(((Y,Y),Y1),(Y2,X))', '((Y2,X),(Z,(Y,Z)))', ['Y', 'Y2', 'X'])
+CONTROL_BAD = ('(Y,(Y1,Y1))', '(Y1,(Y,(Y2,Y2)))')
 
 
 def parse(s):
@@ -370,35 +386,65 @@ def disjoint(flow):
     return not set(variables(flow[0], [])) & set(variables(flow[1], []))
 
 
-def certificate_levels(f):
-    """Proposition "Disjoint flows"(3), with B = {S}, asks that every product
-    f G_1 f ... G_{N-1} f, with each G_i a power of S or left out, be
-    undefined or disjoint; as S S changes no flow between pairs, G_i is S or
-    left out. Let L_j be the set of the flows, up to renaming, of these
-    products with j letters f that are defined and not disjoint; then
-    L_{j+1} is the set of the defined products p f and p S f, for p in L_j,
-    that are not disjoint. Returns (i, j) with i < j and L_i = L_j, both
-    nonempty, so that L_n is nonempty for every n and (3) holds at no N; or
-    raises if some L_j is empty."""
-    f, s = canon(f), canon(SWAP)
-    level = frozenset() if disjoint(f) else frozenset([f])
+def products_over(flows):
+    """The defined products of one or more of the given flows, up to
+    renaming; they must be finitely many."""
+    flows = [canon(e) for e in flows]
+    seen = set(flows)
+    queue = list(flows)
+    i = 0
+    while i < len(queue):
+        p = queue[i]
+        i += 1
+        for e in flows:
+            q = product(p, e)
+            if q is not None and q not in seen:
+                seen.add(q)
+                queue.append(q)
+                if len(queue) > LIMIT:
+                    raise AssertionError('products over B: no saturation')
+    return queue
+
+
+def certificate(g, others):
+    """Proposition "Disjoint flows"(3) with this g and B = others: returns
+    ('holds', N) for the least N at which every product g G_1 g ... g with
+    N letters g is undefined or disjoint, or ('no N', i, j) when L_i = L_j
+    for some i < j, so that every L_n is nonempty."""
+    g = canon(g)
+    between = products_over(others)
+    level = frozenset() if disjoint(g) else frozenset([g])
     seen = {}
     j = 1
-    while level:
+    while True:
+        if not level:
+            return ('holds', j)
         if level in seen:
-            return seen[level], j
+            return ('no N', seen[level], j)
         seen[level] = j
         nxt = set()
         for p in level:
-            ps = product(p, s)
-            for q in (product(p, f), None if ps is None else product(ps, f)):
+            candidates = [product(p, g)]
+            for h in between:
+                ph = product(p, h)
+                if ph is not None:
+                    candidates.append(product(ph, g))
+            for q in candidates:
                 if q is not None and not disjoint(q):
                     nxt.add(q)
         level = frozenset(nxt)
         j += 1
         if j > LIMIT:
             raise AssertionError('no repetition within the limit')
-    raise AssertionError('L_%d is empty: (3) holds at N = %d' % (j, j))
+
+
+def two_depths(t):
+    return sorted(v for v, addrs in places(t).items()
+                  if len({len(a) for a in addrs}) > 1)
+
+
+def show(t):
+    return '(%s,%s)' % (show(t[1]), show(t[2])) if t[0] == 'p' else t[1]
 
 
 def main():
@@ -411,46 +457,81 @@ def main():
     vl, vr = set(variables(f[0], [])), set(variables(f[1], []))
     if vl <= vr or vr <= vl:
         raise AssertionError('one set of variables contains the other')
-    if not any(len({len(a) for a in addrs}) > 1 for addrs in places(f[1]).values()):
-        raise AssertionError('no variable at two depths in the positive argument')
+    neg, pos = two_depths(f[0]), two_depths(f[1])
+    if neg != ['Y'] or pos != []:
+        raise AssertionError('variables at two depths: %r, %r' % (neg, pos))
+    print('f = [b-(%s), b+(%s)]: no symbols, both arguments nonlinear pairs, '
+          'incomparable sets of variables; at two depths inside the negative '
+          'argument: %s' % (h, r, ', '.join(neg)))
     n = saturate(f)
     if n != size:
         raise AssertionError('%d flows of words, expected %d' % (n, size))
-    print('f = [b-(%s), b+(%s)]: f + S satisfies (H), with %d flows of words'
-          % (h, r, n))
+    print('(H): the flows of the words of f + S are all defined and close; '
+          '%d of them' % n)
+
+    common = [v for v in variables(f[0], []) if v in variables(f[1], [])]
+    if common != ['U', 'X']:
+        raise AssertionError('common variables %r' % common)
+    stated = [canon((parse(a), parse(b))) for a, b in K_STATED]
+    if shared_value_flows(f, ['U', 'X']) != stated:
+        raise AssertionError('the shared-value flows differ from the stated ones')
+    print('shared-value flows, order (U, X): K_0 = [b-(%s), b+(%s)], '
+          'K_1 = [b-(%s), b+(%s)]' % tuple(show(t) for k in stated for t in k))
+
     found = rows([f, SWAP])
     if found:
         raise AssertionError('f + S lies in the rows %r' % sorted(found, key=str))
-    common = [v for v in variables(f[0], []) if v in variables(f[1], [])]
-    orders = 0
+    kprogs = []
     for order in itertools.permutations(common):
-        found = rows(shared_value_flows(f, list(order)))
+        ks = shared_value_flows(f, list(order))
+        found = rows(ks)
         if found:
             raise AssertionError('order %r: rows %r' % (order, sorted(found, key=str)))
-        orders += 1
-    i, j = certificate_levels(f)
-    print('certificate: the sets L_n of the defined products f S^e1 f ... f with n '
-          'letters f that are not disjoint repeat, L_%d = L_%d, so none is empty '
-          'and (3) holds at no N' % (i, j))
-    print('rows: f + S, and for each of the %d orders of the %d common variables '
-          'the programme of the two shared-value flows, lie in none of the rows '
-          '1 to 7 and 9 to 15, nor in row 15 with weights' % (orders, len(common)))
-    other = (parse('(((V0,V0),V1),(V2,V3))'), parse('(((V1,V1),V4),(V2,V3))'))
-    if saturate(other) != 17:
-        raise AssertionError('control flow: wrong number of flows')
-    found = rows(shared_value_flows(other, ['V2', 'V1', 'V3']))
+        kprogs.append((order, ks))
+    print('rows: f + S, and K_0 + K_1 in each of the %d orders of the common '
+          'variables, lie in none of the rows 1 to 7 and 9 to 15, nor in row '
+          '15 with weights' % len(kprogs))
+
+    tests = [('f + S, g = f, B = {S}', f, [SWAP]),
+             ('f + S, g = S, B = {f}', SWAP, [f])]
+    for order, (k0, k1) in kprogs:
+        name = 'K_0 + K_1 in the order (%s), ' % ', '.join(order)
+        tests.append((name + 'g = K_0, B = {K_1}', k0, [k1]))
+        tests.append((name + 'g = K_1, B = {K_0}', k1, [k0]))
+    for name, g, others in tests:
+        res = certificate(g, others)
+        if res[0] != 'no N':
+            raise AssertionError('%s: (3) holds at N = %d' % (name, res[1]))
+        m = len(products_over(others))
+        print('(3), %s: %d product%s over B; L_%d = L_%d, so (3) holds at no N'
+              % (name, m, '' if m == 1 else 's', res[1], res[2]))
+
+    c = (parse(CONTROL_ROWS[0]), parse(CONTROL_ROWS[1]))
+    if saturate(c) != 17:
+        raise AssertionError('control: wrong number of flows')
+    found = rows(shared_value_flows(c, CONTROL_ROWS[2]))
     if not {14, 15} <= found or 13 in found:
-        raise AssertionError('control flow: rows %r' % sorted(found, key=str))
-    print('control: for [b-((((V0,V0),V1),(V2,V3))), b+((((V1,V1),V4),(V2,V3)))], '
-          'with the common variables in the order V2, V1, V3, the two '
-          'shared-value flows lie in rows %s' % ', '.join(
-              str(x) for x in sorted(found, key=str)))
-    bad = (parse('(V0,(V1,V1))'), parse('(V1,(V0,(V2,V2)))'))
+        raise AssertionError('control: rows %r' % sorted(found, key=str))
+    print('control: [b-(%s), b+(%s)], 17 flows of words; in the order (%s) its '
+          'shared-value flows lie in rows %s' % (
+              CONTROL_ROWS[0], CONTROL_ROWS[1], ', '.join(CONTROL_ROWS[2]),
+              ', '.join(str(x) for x in sorted(found, key=str))))
+    c = (parse(CONTROL_CERT[0]), parse(CONTROL_CERT[1]))
+    if saturate(c) != 17:
+        raise AssertionError('control: wrong number of flows')
+    k0, k1 = shared_value_flows(c, CONTROL_CERT[2])
+    res = certificate(k0, [k1])
+    if res != ('holds', 3):
+        raise AssertionError('control: certificate %r' % (res,))
+    print('control: [b-(%s), b+(%s)], 17 flows of words; in the order (%s), '
+          '(3) with g = K_0 and B = {K_1} holds at N = %d' % (
+              CONTROL_CERT[0], CONTROL_CERT[1], ', '.join(CONTROL_CERT[2]), res[1]))
+    bad = (parse(CONTROL_BAD[0]), parse(CONTROL_BAD[1]))
     try:
         saturate(bad)
     except AssertionError as err:
-        print('control: [b-((V0,(V1,V1))), b+((V1,(V0,(V2,V2))))] with the swap '
-              'is rejected (%s)' % err)
+        print('control: [b-(%s), b+(%s)] with the swap is rejected (%s)'
+              % (CONTROL_BAD[0], CONTROL_BAD[1], err))
     else:
         raise AssertionError('the control that violates (H) was accepted')
     print('all checks agree')

@@ -99,23 +99,23 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-080](#res-080) | Lemma 7.10 | Marked contexts | by hand |  | [sections/s7-fragments.tex:513](../sections/s7-fragments.tex#L513) |
 | [RES-081](#res-081) | Lemma 7.11 | Codings | by hand |  | [sections/s7-fragments.tex:623](../sections/s7-fragments.tex#L623) |
 | [RES-082](#res-082) | Theorem 7.12 | Decidable fragments | by hand |  | [sections/s7-fragments.tex:770](../sections/s7-fragments.tex#L770) |
-| [RES-135](#res-135) | Proposition 7.13 | Graded clauses | by hand |  | [sections/s7-fragments.tex:942](../sections/s7-fragments.tex#L942) |
-| [RES-140](#res-140) | Theorem 7.14 | Deciding (H) on graded clauses | by hand |  | [sections/s7-fragments.tex:975](../sections/s7-fragments.tex#L975) |
-| [RES-083](#res-083) | Proposition 7.15 | Contraction | by hand |  | [sections/s7-fragments.tex:1032](../sections/s7-fragments.tex#L1032) |
-| [RES-084](#res-084) | Proposition 7.16 | Rounds | by hand |  | [sections/s7-fragments.tex:1067](../sections/s7-fragments.tex#L1067) |
-| [RES-120](#res-120) | Proposition 7.17 | Cycle rank one | by hand |  | [sections/s7-fragments.tex:1096](../sections/s7-fragments.tex#L1096) |
-| [RES-121](#res-121) | Proposition 7.18 | Repeating one context | by hand |  | [sections/s7-fragments.tex:1148](../sections/s7-fragments.tex#L1148) |
-| [RES-130](#res-130) | Proposition 7.19 | Route flows | by hand |  | [sections/s7-fragments.tex:1227](../sections/s7-fragments.tex#L1227) |
-| [RES-131](#res-131) | Theorem 7.20 | Two clauses suffice | by hand |  | [sections/s7-fragments.tex:1326](../sections/s7-fragments.tex#L1326) |
-| [RES-137](#res-137) | Corollary 7.21 | One flow and the swap | by hand |  | [sections/s7-fragments.tex:1353](../sections/s7-fragments.tex#L1353) |
-| [RES-141](#res-141) | Lemma 7.22 | Shared values | by hand |  | [sections/s7-fragments.tex:1395](../sections/s7-fragments.tex#L1395) |
-| [RES-142](#res-142) | Proposition 7.23 | Disjoint flows | by hand |  | [sections/s7-fragments.tex:1440](../sections/s7-fragments.tex#L1440) |
-| [RES-132](#res-132) | Proposition 7.24 | One orbit | by hand |  | [sections/s7-fragments.tex:1477](../sections/s7-fragments.tex#L1477) |
-| [RES-138](#res-138) | Lemma 7.25 | Shift-graded products | by hand |  | [sections/s7-fragments.tex:1529](../sections/s7-fragments.tex#L1529) |
-| [RES-139](#res-139) | Theorem 7.26 | Shift-graded clauses | by hand |  | [sections/s7-fragments.tex:1558](../sections/s7-fragments.tex#L1558) |
-| [RES-136](#res-136) | Proposition 7.27 | Ring heights of two clauses | by hand |  | [sections/s7-fragments.tex:1631](../sections/s7-fragments.tex#L1631) |
-| [RES-133](#res-133) | Example 7.28 | Heights above the programme | by hand |  | [sections/s7-fragments.tex:1691](../sections/s7-fragments.tex#L1691) |
-| [RES-085](#res-085) | Theorem 7.29 | Limits of recognition | by hand |  | [sections/s7-fragments.tex:1747](../sections/s7-fragments.tex#L1747) |
+| [RES-135](#res-135) | Proposition 7.13 | Graded clauses | by hand |  | [sections/s7-fragments.tex:943](../sections/s7-fragments.tex#L943) |
+| [RES-140](#res-140) | Theorem 7.14 | Deciding (H) on graded clauses | by hand |  | [sections/s7-fragments.tex:976](../sections/s7-fragments.tex#L976) |
+| [RES-083](#res-083) | Proposition 7.15 | Contraction | by hand |  | [sections/s7-fragments.tex:1033](../sections/s7-fragments.tex#L1033) |
+| [RES-084](#res-084) | Proposition 7.16 | Rounds | by hand |  | [sections/s7-fragments.tex:1068](../sections/s7-fragments.tex#L1068) |
+| [RES-120](#res-120) | Proposition 7.17 | Cycle rank one | by hand |  | [sections/s7-fragments.tex:1097](../sections/s7-fragments.tex#L1097) |
+| [RES-121](#res-121) | Proposition 7.18 | Repeating one context | by hand |  | [sections/s7-fragments.tex:1149](../sections/s7-fragments.tex#L1149) |
+| [RES-130](#res-130) | Proposition 7.19 | Route flows | by hand |  | [sections/s7-fragments.tex:1228](../sections/s7-fragments.tex#L1228) |
+| [RES-131](#res-131) | Theorem 7.20 | Two clauses suffice | by hand |  | [sections/s7-fragments.tex:1327](../sections/s7-fragments.tex#L1327) |
+| [RES-137](#res-137) | Corollary 7.21 | One flow and the swap | by hand |  | [sections/s7-fragments.tex:1354](../sections/s7-fragments.tex#L1354) |
+| [RES-141](#res-141) | Lemma 7.22 | Shared values | by hand |  | [sections/s7-fragments.tex:1396](../sections/s7-fragments.tex#L1396) |
+| [RES-142](#res-142) | Proposition 7.23 | Disjoint flows | by hand |  | [sections/s7-fragments.tex:1441](../sections/s7-fragments.tex#L1441) |
+| [RES-132](#res-132) | Proposition 7.24 | One orbit | by hand |  | [sections/s7-fragments.tex:1478](../sections/s7-fragments.tex#L1478) |
+| [RES-138](#res-138) | Lemma 7.25 | Shift-graded products | by hand |  | [sections/s7-fragments.tex:1530](../sections/s7-fragments.tex#L1530) |
+| [RES-139](#res-139) | Theorem 7.26 | Shift-graded clauses | by hand |  | [sections/s7-fragments.tex:1559](../sections/s7-fragments.tex#L1559) |
+| [RES-136](#res-136) | Proposition 7.27 | Ring heights of two clauses | by hand |  | [sections/s7-fragments.tex:1632](../sections/s7-fragments.tex#L1632) |
+| [RES-133](#res-133) | Example 7.28 | Heights above the programme | by hand |  | [sections/s7-fragments.tex:1692](../sections/s7-fragments.tex#L1692) |
+| [RES-085](#res-085) | Theorem 7.29 | Limits of recognition | by hand |  | [sections/s7-fragments.tex:1748](../sections/s7-fragments.tex#L1748) |
 | [RES-086](#res-086) | Definition 8.1 | Test bases |  |  | [sections/s8-types.tex:58](../sections/s8-types.tex#L58) |
 | [RES-087](#res-087) | Lemma 8.2 |  | by hand |  | [sections/s8-types.tex:100](../sections/s8-types.tex#L100) |
 | [RES-088](#res-088) | Lemma 8.3 |  | by hand |  | [sections/s8-types.tex:135](../sections/s8-types.tex#L135) |
@@ -2644,7 +2644,7 @@ rounds, for each given $k$.
 
 <a id="res-135"></a>
 
-- Label `frag:prop-graded`; [sections/s7-fragments.tex:942–956](../sections/s7-fragments.tex#L942); Section 7.7 (The decidable fragments).
+- Label `frag:prop-graded`; [sections/s7-fragments.tex:943–957](../sections/s7-fragments.tex#L943); Section 7.7 (The decidable fragments).
 - Proofs: [sections/app-proofs-fragments.tex:686–717](../sections/app-proofs-fragments.tex#L686), [sections/app-proofs-fragments.tex:810–821](../sections/app-proofs-fragments.tex#L810).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.1](#res-071), [Proposition 7.5](#res-075), [Lemma 7.25](#res-138), [Lemma 2.6](#res-007).
@@ -2671,7 +2671,7 @@ graded, and let $h := \hgt(P)$.
 
 <a id="res-140"></a>
 
-- Label `frag:thm-graded-cost`; [sections/s7-fragments.tex:975–990](../sections/s7-fragments.tex#L975); Section 7.7 (The decidable fragments).
+- Label `frag:thm-graded-cost`; [sections/s7-fragments.tex:976–991](../sections/s7-fragments.tex#L976); Section 7.7 (The decidable fragments).
 - Proofs: [sections/app-proofs-fragments.tex:823–932](../sections/app-proofs-fragments.tex#L823).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.1](#res-071), [Proposition 7.4](#res-074), [Lemma 2.6](#res-007), [Proposition 7.13](#res-135).
@@ -2700,7 +2700,7 @@ graded, and let $h := \hgt(P)$.
 
 <a id="res-083"></a>
 
-- Label `frag:prop-contraction`; [sections/s7-fragments.tex:1032–1053](../sections/s7-fragments.tex#L1032); Section 7.8 (Reductions).
+- Label `frag:prop-contraction`; [sections/s7-fragments.tex:1033–1054](../sections/s7-fragments.tex#L1033); Section 7.8 (Reductions).
 - Proofs: [sections/app-proofs-fragments.tex:1627–1694](../sections/app-proofs-fragments.tex#L1627).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_gadgets.py, check_H_marked.py
 - Cites: [Proposition 7.5](#res-075), [Lemma A.21](#res-114), [Lemma A.22](#res-115).
@@ -2733,7 +2733,7 @@ an inner partner set.
 
 <a id="res-084"></a>
 
-- Label `frag:prop-rounds`; [sections/s7-fragments.tex:1067–1074](../sections/s7-fragments.tex#L1067); Section 7.8 (Reductions).
+- Label `frag:prop-rounds`; [sections/s7-fragments.tex:1068–1075](../sections/s7-fragments.tex#L1068); Section 7.8 (Reductions).
 - Proofs: [sections/app-proofs-fragments.tex:1696–1711](../sections/app-proofs-fragments.tex#L1696).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.25](#res-117).
@@ -2752,7 +2752,7 @@ some number of rounds.
 
 <a id="res-120"></a>
 
-- Label `frag:prop-cycle-rank`; [sections/s7-fragments.tex:1096–1114](../sections/s7-fragments.tex#L1096); Section 7.8 (Reductions).
+- Label `frag:prop-cycle-rank`; [sections/s7-fragments.tex:1097–1115](../sections/s7-fragments.tex#L1097); Section 7.8 (Reductions).
 - Proofs: [sections/app-proofs-fragments.tex:1782–1882](../sections/app-proofs-fragments.tex#L1782).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.5](#res-075).
@@ -2784,7 +2784,7 @@ Let $P$ be a finite programme over the infinite set of symbols of
 
 <a id="res-121"></a>
 
-- Label `frag:prop-repeat`; [sections/s7-fragments.tex:1148–1155](../sections/s7-fragments.tex#L1148); Section 7.8 (Reductions).
+- Label `frag:prop-repeat`; [sections/s7-fragments.tex:1149–1156](../sections/s7-fragments.tex#L1149); Section 7.8 (Reductions).
 - Proofs: [sections/app-proofs-fragments.tex:1884–1951](../sections/app-proofs-fragments.tex#L1884).
 - Status: by hand, proof in the paper
 - Fingerprint `dfba399d0a3a0458`, proofs `32caa3263b969ec6`.
@@ -2802,7 +2802,7 @@ Such $n_0$ and $p$, and such a bound, are computed from $A$, $B$ and $C$.
 
 <a id="res-130"></a>
 
-- Label `frag:prop-route-flows`; [sections/s7-fragments.tex:1227–1249](../sections/s7-fragments.tex#L1227); Section 7.9 (Two positions per index).
+- Label `frag:prop-route-flows`; [sections/s7-fragments.tex:1228–1250](../sections/s7-fragments.tex#L1228); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:2001–2082](../sections/app-proofs-fragments.tex#L2001).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.1](#res-071), [Proposition 7.17](#res-120), [Proposition 7.4](#res-074), [Lemma 2.6](#res-007).
@@ -2837,7 +2837,7 @@ index has at most two positions on $R$.
 
 <a id="res-131"></a>
 
-- Label `frag:thm-two-clauses`; [sections/s7-fragments.tex:1326–1336](../sections/s7-fragments.tex#L1326); Section 7.9 (Two positions per index).
+- Label `frag:thm-two-clauses`; [sections/s7-fragments.tex:1327–1337](../sections/s7-fragments.tex#L1327); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:2084–2133](../sections/app-proofs-fragments.tex#L2084).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.19](#res-130).
@@ -2860,7 +2860,7 @@ Let $P$, $Q$ and $k$ be as above.
 
 <a id="res-137"></a>
 
-- Label `frag:cor-swap`; [sections/s7-fragments.tex:1353–1362](../sections/s7-fragments.tex#L1353); Section 7.9 (Two positions per index).
+- Label `frag:cor-swap`; [sections/s7-fragments.tex:1354–1363](../sections/s7-fragments.tex#L1354); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:2135–2153](../sections/app-proofs-fragments.tex#L2135).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.19](#res-130), [Theorem 7.20](#res-131), [Theorem 7.12](#res-082).
@@ -2882,7 +2882,7 @@ nonlinear and neither of their sets of variables contains the other.
 
 <a id="res-141"></a>
 
-- Label `frag:lem-shared-values`; [sections/s7-fragments.tex:1395–1419](../sections/s7-fragments.tex#L1395); Section 7.9 (Two positions per index).
+- Label `frag:lem-shared-values`; [sections/s7-fragments.tex:1396–1420](../sections/s7-fragments.tex#L1396); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:2155–2209](../sections/app-proofs-fragments.tex#L2155).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.6](#res-007), [Proposition 7.19](#res-130).
@@ -2918,7 +2918,7 @@ C_k$, on $\{\sy b\}$.
 
 <a id="res-142"></a>
 
-- Label `frag:prop-disjoint`; [sections/s7-fragments.tex:1440–1457](../sections/s7-fragments.tex#L1440); Section 7.9 (Two positions per index).
+- Label `frag:prop-disjoint`; [sections/s7-fragments.tex:1441–1458](../sections/s7-fragments.tex#L1441); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:2211–2244](../sections/app-proofs-fragments.tex#L2211).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.6](#res-007).
@@ -2948,7 +2948,7 @@ Let $A$ be a finite set of flows on one symbol $\sy b$.
 
 <a id="res-132"></a>
 
-- Label `frag:prop-one-orbit`; [sections/s7-fragments.tex:1477–1493](../sections/s7-fragments.tex#L1477); Section 7.9 (Two positions per index).
+- Label `frag:prop-one-orbit`; [sections/s7-fragments.tex:1478–1494](../sections/s7-fragments.tex#L1478); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:2246–2300](../sections/app-proofs-fragments.tex#L2246).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.19](#res-130), [Theorem 7.20](#res-131).
@@ -2976,7 +2976,7 @@ on $R$.
 
 <a id="res-138"></a>
 
-- Label `frag:lem-shift-graded`; [sections/s7-fragments.tex:1529–1543](../sections/s7-fragments.tex#L1529); Section 7.9 (Two positions per index).
+- Label `frag:lem-shift-graded`; [sections/s7-fragments.tex:1530–1544](../sections/s7-fragments.tex#L1530); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:719–808](../sections/app-proofs-fragments.tex#L719).
 - Status: by hand, proof in the paper
 - Cites: [Definition 2.4](#res-005), [Lemma 7.1](#res-071), [Proposition 7.23](#res-142).
@@ -3004,7 +3004,7 @@ $F_{\ge i}$ be the principal products of $E_1, \dots, E_i$ and of $E_i,
 
 <a id="res-139"></a>
 
-- Label `frag:thm-shift-graded`; [sections/s7-fragments.tex:1558–1576](../sections/s7-fragments.tex#L1558); Section 7.9 (Two positions per index).
+- Label `frag:thm-shift-graded`; [sections/s7-fragments.tex:1559–1577](../sections/s7-fragments.tex#L1559); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:934–1034](../sections/app-proofs-fragments.tex#L934), [sections/app-proofs-fragments.tex:1036–1063](../sections/app-proofs-fragments.tex#L1036).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.6](#res-007), [Proposition 7.23](#res-142), [Lemma 7.25](#res-138), [Proposition 7.19](#res-130), [Theorem 7.14](#res-140), [Proposition 7.5](#res-075), [Theorem 7.12](#res-082).
@@ -3034,7 +3034,7 @@ $j$ with a position on $R$, counted up to renamings of the variables.
 
 <a id="res-136"></a>
 
-- Label `frag:prop-ring-heights`; [sections/s7-fragments.tex:1631–1646](../sections/s7-fragments.tex#L1631); Section 7.9 (Two positions per index).
+- Label `frag:prop-ring-heights`; [sections/s7-fragments.tex:1632–1647](../sections/s7-fragments.tex#L1632); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:2302–2376](../sections/app-proofs-fragments.tex#L2302).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.17](#res-120), [Proposition 7.5](#res-075), [Proposition 7.19](#res-130), [Corollary 7.21](#res-137), [Theorem 7.12](#res-082).
@@ -3061,7 +3061,7 @@ Let $h, v \ge 0$.
 
 <a id="res-133"></a>
 
-- Label `frag:ex-tall-rings`; [sections/s7-fragments.tex:1691–1710](../sections/s7-fragments.tex#L1691); Section 7.9 (Two positions per index).
+- Label `frag:ex-tall-rings`; [sections/s7-fragments.tex:1692–1711](../sections/s7-fragments.tex#L1692); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:2403–2441](../sections/app-proofs-fragments.tex#L2403).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.19](#res-130).
@@ -3092,7 +3092,7 @@ height at least $2h - 1$, and $D(h, h + 1) \ge 2h - 1$.
 
 <a id="res-085"></a>
 
-- Label `frag:thm-limits`; [sections/s7-fragments.tex:1747–1774](../sections/s7-fragments.tex#L1747); Section 7.10 (Limits).
+- Label `frag:thm-limits`; [sections/s7-fragments.tex:1748–1775](../sections/s7-fragments.tex#L1748); Section 7.10 (Limits).
 - Proofs: [sections/app-proofs-fragments.tex:2447–2482](../sections/app-proofs-fragments.tex#L2447), [sections/app-proofs-fragments.tex:2484–2503](../sections/app-proofs-fragments.tex#L2484), [sections/app-proofs-fragments.tex:2505–2543](../sections/app-proofs-fragments.tex#L2505), [sections/app-proofs-fragments.tex:2545–2573](../sections/app-proofs-fragments.tex#L2545).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_pcp.py, check_H_occurs_pcp.py, check_H_trace_languages.py, check_H_stabilization.py
 - Cites: [Lemma 7.11](#res-081), [Lemma 7.8](#res-078), [Proposition 7.4](#res-074).
@@ -4024,9 +4024,9 @@ tests $y_j$.
 
 Paragraphs that carry a status comment but are not numbered. They have no id; their place is the paragraph above the comment.
 
-### sections/s7-fragments.tex:1292
+### sections/s7-fragments.tex:1293
 
-- [sections/s7-fragments.tex:1292–1301](../sections/s7-fragments.tex#L1292); Section A (Proofs).
+- [sections/s7-fragments.tex:1293–1302](../sections/s7-fragments.tex#L1293); Section A (Proofs).
 - Status: by hand, proof in the paper
 - Fingerprint `086f746258f87be9`.
 
@@ -4043,9 +4043,9 @@ for some $i$: when every negative position is a partner of every positive
 one, or when exactly one of the two loops is missing.
 ```
 
-### sections/s7-fragments.tex:1602
+### sections/s7-fragments.tex:1603
 
-- [sections/s7-fragments.tex:1602–1619](../sections/s7-fragments.tex#L1602); Section A (Proofs).
+- [sections/s7-fragments.tex:1603–1620](../sections/s7-fragments.tex#L1603); Section A (Proofs).
 - Status: by hand, proof in the paper
 - Fingerprint `e85357c4c5e9b8fc`.
 
@@ -4070,9 +4070,9 @@ satisfy (H), to which Theorem~\ref{frag:thm-shift-graded} applies. No
 value of $d$ comes out of this argument.
 ```
 
-### sections/s7-fragments.tex:1680
+### sections/s7-fragments.tex:1681
 
-- [sections/s7-fragments.tex:1680–1688](../sections/s7-fragments.tex#L1680); Section A (Proofs).
+- [sections/s7-fragments.tex:1681–1689](../sections/s7-fragments.tex#L1681); Section A (Proofs).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_ring_witnesses.py
 - Fingerprint `90d4415dc80ffa7a`.
 

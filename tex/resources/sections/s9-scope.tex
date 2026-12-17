@@ -504,7 +504,8 @@ narrows.
   variants of (H) are undecidable. Condition (H) itself is open. Where it
   is decidable, what does it cost? On graded programmes in which every
   index with a position on $R$ has exactly two, the negative and the
-  positive literal of one symbol $\sy b$, deciding (H) is PSPACE-hard and takes space exponential in the
+  positive literal of one symbol $\sy b$, the same for all indices,
+  deciding (H) is PSPACE-hard and takes space exponential in the
   height alone, so it lies in EXPSPACE, and it is PSPACE-complete when the
   height is logarithmic in the size (Theorem~\ref{frag:thm-graded-cost}).
   Is it in PSPACE at every height, or EXPSPACE-hard?
@@ -544,22 +545,34 @@ narrows.
   has $BA$ equal to it too; so the flows on $\sy b$, with a zero for the
   products that are not defined, form no such monoid. The answer is yes when
   $f + S$ lies in one of the rows $10$ to $15$ of
-  Table~\ref{frag:tab-fragments}, and when the two shared-value flows of
-  $f$ are shift-graded (Lemma~\ref{frag:lem-shared-values} and
-  Theorem~\ref{frag:thm-shift-graded}); and (H) implies $\UH$ whenever
+  Table~\ref{frag:tab-fragments}; when, for some order of the common
+  variables of $f$, its two shared-value flows are shift-graded
+  (Lemma~\ref{frag:lem-shared-values} and
+  Theorem~\ref{frag:thm-shift-graded}); and when
+  Proposition~\ref{frag:prop-disjoint}(3) applies to $f + S$, or to the
+  sum of the two shared-value flows, with
+  Lemma~\ref{frag:lem-shared-values}(3). And (H) implies $\UH$ whenever
   each index has at most two positions on $R$ and the flows of the steps
   are shift-graded (the remark after
-  Theorem~\ref{frag:thm-shift-graded}). The flows left open have two nonlinear arguments,
-  neither of whose sets of variables contains the other, and are neither
-  shallow nor shift-graded. Among them are flows with a variable at two depths
-  inside one argument: for $f := [\sy b^-((((y, y), y'), (y'', x))),
-  \sy b^+(((y'', x), (z, (y, z))))]$, a computation shows that $f + S$
-  satisfies (H) and has $17$ flows of words, that neither $f + S$ nor,
-  for any order of the common variables of $f$, the sum of its two
-  shared-value flows lies in one of the rows 1 to 7 and 9 to 15, even with
-  weighted depths, and that Proposition~\ref{frag:prop-disjoint}(3) holds
-  at no $N$; so the results of this section do not show that these flows
-  are finitely many. Is there a
+  Theorem~\ref{frag:thm-shift-graded}). The flows left open have two
+  nonlinear arguments, neither of whose sets of variables contains the
+  other, and are neither shallow nor shift-graded. Among them are flows
+  with a variable at two depths inside one argument, such as
+\begin{leftdisplay}
+f := [\sy b^-(((((y, y'), y), z), (u, x))),\ \sy b^+(((u, v), (x, x)))],
+\end{leftdisplay}
+  whose common variables are $u$ and $x$. A computation shows that $f +
+  S$ satisfies (H) and has $34$ flows of words, and that $f$ fails all
+  these tests. In the order $(u, x)$, its shared-value flows are, up to
+  renaming,
+\begin{leftdisplay}
+K_0 &= [\sy b^-((((y_1, y_2), y_1), y_3)),\ \sy b^+((y_3, y_3))],\\
+K_1 &= [\sy b^-((y_1, ((y_2, y_3), y_2))),\ \sy b^+((y_1, y_4))].
+\end{leftdisplay}
+  Neither $f + S$ nor $K_0 + K_1$, in either order, lies in one
+  of the rows 1 to 7 and 9 to 15, even with weighted depths, and
+  Proposition~\ref{frag:prop-disjoint}(3) applies to neither, at any $N$
+  and with either of the two flows as $g$. Is there a
   bound $d$ polynomial in the height and the number of variables for
   shift-graded programmes, and a computable one for the programmes with at
   most two positions per index whose steps have shift-graded flows? On the

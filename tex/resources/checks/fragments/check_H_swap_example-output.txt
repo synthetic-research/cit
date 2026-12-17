@@ -1,6 +1,14 @@
-f = [b-((((V0,V0),V1),(V2,V3))), b+(((V2,V3),(V4,(V0,V4))))]: f + S satisfies (H), with 17 flows of words
-certificate: the sets L_n of the defined products f S^e1 f ... f with n letters f that are not disjoint repeat, L_3 = L_4, so none is empty and (3) holds at no N
-rows: f + S, and for each of the 6 orders of the 3 common variables the programme of the two shared-value flows, lie in none of the rows 1 to 7 and 9 to 15, nor in row 15 with weights
-control: for [b-((((V0,V0),V1),(V2,V3))), b+((((V1,V1),V4),(V2,V3)))], with the common variables in the order V2, V1, V3, the two shared-value flows lie in rows 14, 15, 15w, 7
-control: [b-((V0,(V1,V1))), b+((V1,(V0,(V2,V2))))] with the swap is rejected (a flow that does not close: (H) fails)
+f = [b-(((((Y,Y1),Y),Z),(U,X))), b+(((U,V),(X,X)))]: no symbols, both arguments nonlinear pairs, incomparable sets of variables; at two depths inside the negative argument: Y
+(H): the flows of the words of f + S are all defined and close; 34 of them
+shared-value flows, order (U, X): K_0 = [b-((((V0,V1),V0),V2)), b+((V2,V2))], K_1 = [b-((V0,((V1,V2),V1))), b+((V0,V3))]
+rows: f + S, and K_0 + K_1 in each of the 2 orders of the common variables, lie in none of the rows 1 to 7 and 9 to 15, nor in row 15 with weights
+(3), f + S, g = f, B = {S}: 2 products over B; L_3 = L_4, so (3) holds at no N
+(3), f + S, g = S, B = {f}: 3 products over B; L_5 = L_7, so (3) holds at no N
+(3), K_0 + K_1 in the order (U, X), g = K_0, B = {K_1}: 1 product over B; L_2 = L_3, so (3) holds at no N
+(3), K_0 + K_1 in the order (U, X), g = K_1, B = {K_0}: 2 products over B; L_1 = L_2, so (3) holds at no N
+(3), K_0 + K_1 in the order (X, U), g = K_0, B = {K_1}: 1 product over B; L_2 = L_3, so (3) holds at no N
+(3), K_0 + K_1 in the order (X, U), g = K_1, B = {K_0}: 2 products over B; L_1 = L_2, so (3) holds at no N
+control: [b-((((Y,Y),Y1),(Y2,X))), b+((((Y1,Y1),Z),(Y2,X)))], 17 flows of words; in the order (Y2, Y1, X) its shared-value flows lie in rows 14, 15, 15w, 7
+control: [b-((((Y,Y),Y1),(Y2,X))), b+(((Y2,X),(Z,(Y,Z))))], 17 flows of words; in the order (Y, Y2, X), (3) with g = K_0 and B = {K_1} holds at N = 3
+control: [b-((Y,(Y1,Y1))), b+((Y1,(Y,(Y2,Y2))))] with the swap is rejected (a flow that does not close: (H) fails)
 all checks agree

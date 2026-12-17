@@ -842,7 +842,8 @@ The bounds of rows 1 to 5, 11, 13 and 14 are polynomial in the size of
 $P$, and those of rows 6 to 10, 12 and 15 are explicit. Deciding (H) in
 rows 14 and 15 is PSPACE-hard, and on the graded programmes in which every index with a position on
 $R$ has exactly two, the negative and the positive literal of one symbol
-$\sy b$, it takes space exponential in $h$ only
+$\sy b$, the same for all indices, it takes space exponential in $h$
+only
 (Theorem~\ref{frag:thm-graded-cost}); for deciding (H) in rows 6 to 12 we
 claim no complexity bound. In row 8,
 being stable after $k$ rounds is a property of all tree matchings, decided
@@ -969,8 +970,8 @@ arguments.
 
 What does deciding (H) cost there? On graded programmes only clashes can
 fail, and on those in which every index with a position on $R$ has exactly
-two, the negative and the positive literal of one symbol $\sy b$, they
-are found in a space that grows exponentially with the height alone.
+two, the negative and the positive literal of one symbol $\sy b$, the same
+for all indices, they are found in a space that grows exponentially with the height alone.
 
 \begin{theorem}[Deciding (H) on graded clauses]\label{frag:thm-graded-cost}
 Let $P$ be a finite programme over the infinite set of symbols of

@@ -273,19 +273,23 @@ programmes.
   swap is rejected. Supports the computation after
   `frag:prop-ring-heights`. 0.8 s. `7541042253c2ccf2`. Its output is that
   of its first run, reproduced byte for byte.
-- `check_H_swap_example.py`. The flow f = [b-((((y, y), y'), (y'', x))),
-  b+(((y'', x), (z, (y, z))))] with the swap S: the flows of the words of
-  f + S saturate at 17 classes, all defined, and they close, so (H) holds;
-  the sets of the defined products f S^e1 f ... f that are not disjoint
-  repeat (the third equals the fourth), so Proposition "Disjoint
-  flows"(3) holds at no N; and neither f + S nor, for any of the 6 orders
-  of the common variables of f, the sum of the two shared-value flows lies
-  in the rows 1 to 7 and 9 to 15, nor in row 15 with weighted depths.
-  Controls: for [b-((((y, y), y'), (y'', x))), b+((((y', y'), z), (y'',
-  x)))], the two shared-value flows in the order y'', y', x lie in rows 14
-  and 15; and [b-((y, (y', y'))), b+((y', (y, (y'', y''))))] with the swap
-  is rejected. Supports the example of Section 9.3, item "(H) and a uniform
-  height". 0.03 s. `e54b82abad5ffa77`. Its output is that of its first
+- `check_H_swap_example.py`. The flow f = [b-(((((y, y'), y), z), (u,
+  x))), b+(((u, v), (x, x)))] with the swap S: the flows of the words of
+  f + S saturate at 34 classes, all defined, and they close, so (H) holds;
+  its shared-value flows in the order (u, x) are, up to renaming,
+  K_0 = [b-((((a, b), a), c)), b+((c, c))] and
+  K_1 = [b-((a, ((b, c), b))), b+((a, d))]; neither f + S nor, in either
+  order, K_0 + K_1 lies in the rows 1 to 7 and 9 to 15, nor in row 15
+  with weighted depths; and Proposition "Disjoint flows"(3) applies at no
+  N to f + S or to K_0 + K_1, with either flow as g, as the sets of the
+  defined products that are not disjoint repeat. Controls: for
+  [b-((((y, y), y'), (y'', x))), b+((((y', y'), z), (y'', x)))], the
+  shared-value flows in the order y'', y', x lie in rows 14 and 15; for
+  [b-((((y, y), y'), (y'', x))), b+(((y'', x), (z, (y, z))))], those in
+  the order y, y'', x satisfy (3) with g = K_0 at N = 3; and
+  [b-((y, (y', y'))), b+((y', (y, (y'', y''))))] with the swap is
+  rejected. Supports the example of Section 9.3, item "(H) and a uniform
+  height". 0.04 s. `16ab3769bf1c5712`. Its output is that of its first
   run, reproduced byte for byte.
 
 ## The scripts of `composition/` (Sections 2, 3 and 5)
