@@ -316,8 +316,8 @@ Theorem~\ref{comp:branching} below.)
 Theorem~\ref{thm:scanner} gives $R_{\mathrm{sp}}(n) \ge 2^D$ at $n =
 \Theta(D^3 \log D)$, and Remark~\ref{comp:ballast} gives $R(n) \ge 2^D$ at
 $n = \Theta(D^2 \log D)$. The factor $\log D$ comes from the names of the
-$3D + 9$ phase symbols alone, which identifiers of a fixed width must tell
-apart. Ground terms can tell the phases apart instead, with a fixed set of
+$3D + 9$ phase symbols alone, whose identifiers take $\Theta(\log D)$ bits
+each. Ground terms can tell the phases apart instead, with a fixed set of
 symbols.
 
 \begin{theorem}[Ground codes]\label{comp:codes}
@@ -437,10 +437,9 @@ $\sum_{\delta < b} (2\delta + 3) = b(b + 2)$ nodes in all.
 The proof (Appendix~\ref{app:proofs-composition}) takes the largest $D$
 for which the flows of Theorem~\ref{comp:codes} have size at most $n$, and
 Theorem~\ref{comp:branching}(3) for the upper bounds, as the size of a
-programme counts its nodes. So at rank $3$ the rank of a residual grows as
-$2^{\Theta(\sqrt n)}$ in
-the size $n$ of the programme, and as $2^{\Theta(\sqrt N)}$ in its number
-$N$ of nodes, since Theorem~\ref{comp:branching} counts nodes only and the
+programme counts its nodes. So at rank $3$ the largest rank of a residual
+grows as $2^{\Theta(\sqrt n)}$ in the size $n$ of the programme, and as
+$2^{\Theta(\sqrt N)}$ in its number $N$ of nodes, since Theorem~\ref{comp:branching} counts nodes only and the
 flows of Theorem~\ref{comp:codes}(a) have $76D^2 + 140D + 54$ nodes. These
 flows reach the lower bounds by execution, and every flow of an execution
 is a principal product (Proposition~\ref{prop:paths-cycles}); so the same

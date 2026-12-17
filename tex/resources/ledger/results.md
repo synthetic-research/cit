@@ -31,13 +31,13 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-210](#res-210) | Theorem 3.5 | Ground codes | by hand |  | [sections/s3-composition.tex:323](../sections/s3-composition.tex#L323) |
 | [RES-211](#res-211) | Theorem 3.6 | Branching depths | by hand |  | [sections/s3-composition.tex:395](../sections/s3-composition.tex#L395) |
 | [RES-212](#res-212) | Corollary 3.7 | How fast the rank grows | by hand |  | [sections/s3-composition.tex:427](../sections/s3-composition.tex#L427) |
-| [RES-015](#res-015) | Proposition 3.8 | The scanner as a composite | partly Lean |  | [sections/s3-composition.tex:463](../sections/s3-composition.tex#L463) |
-| [RES-016](#res-016) | Lemma 3.9 | Pruning | partly Lean |  | [sections/s3-composition.tex:540](../sections/s3-composition.tex#L540) |
-| [RES-017](#res-017) | Lemma 3.10 | Maps that commute with the steps | Lean |  | [sections/s3-composition.tex:604](../sections/s3-composition.tex#L604) |
-| [RES-018](#res-018) | Theorem 3.11 | Polynomial residuals | partly Lean |  | [sections/s3-composition.tex:638](../sections/s3-composition.tex#L638) |
-| [RES-213](#res-213) | Theorem 3.12 | Largest residuals | by hand |  | [sections/s3-composition.tex:682](../sections/s3-composition.tex#L682) |
-| [RES-214](#res-214) | Corollary 3.13 | Two closed forms | by hand |  | [sections/s3-composition.tex:739](../sections/s3-composition.tex#L739) |
-| [RES-215](#res-215) | Corollary 3.14 | How tight the polynomial bound is | by hand |  | [sections/s3-composition.tex:760](../sections/s3-composition.tex#L760) |
+| [RES-015](#res-015) | Proposition 3.8 | The scanner as a composite | partly Lean |  | [sections/s3-composition.tex:462](../sections/s3-composition.tex#L462) |
+| [RES-016](#res-016) | Lemma 3.9 | Pruning | partly Lean |  | [sections/s3-composition.tex:539](../sections/s3-composition.tex#L539) |
+| [RES-017](#res-017) | Lemma 3.10 | Maps that commute with the steps | Lean |  | [sections/s3-composition.tex:603](../sections/s3-composition.tex#L603) |
+| [RES-018](#res-018) | Theorem 3.11 | Polynomial residuals | partly Lean |  | [sections/s3-composition.tex:637](../sections/s3-composition.tex#L637) |
+| [RES-213](#res-213) | Theorem 3.12 | Largest residuals | by hand |  | [sections/s3-composition.tex:681](../sections/s3-composition.tex#L681) |
+| [RES-214](#res-214) | Corollary 3.13 | Two closed forms | by hand |  | [sections/s3-composition.tex:738](../sections/s3-composition.tex#L738) |
+| [RES-215](#res-215) | Corollary 3.14 | How tight the polynomial bound is | by hand |  | [sections/s3-composition.tex:759](../sections/s3-composition.tex#L759) |
 | [RES-019](#res-019) | Lemma 4.1 | Erasure | by hand |  | [sections/s4-focus.tex:72](../sections/s4-focus.tex#L72) |
 | [RES-020](#res-020) | Definition 4.2 | Finite flat points |  |  | [sections/s4-focus.tex:153](../sections/s4-focus.tex#L153) |
 | [RES-021](#res-021) | Lemma 4.3 | New symbols | partly Lean |  | [sections/s4-focus.tex:199](../sections/s4-focus.tex#L199) |
@@ -723,8 +723,8 @@ a_{n+1}^+(t')]$ is defined.
 
 <a id="res-015"></a>
 
-- Label `comp:split`; [sections/s3-composition.tex:463–474](../sections/s3-composition.tex#L463); Section 3.3 (The scanner).
-- Proofs: [sections/s3-composition.tex:482–501](../sections/s3-composition.tex#L482).
+- Label `comp:split`; [sections/s3-composition.tex:462–473](../sections/s3-composition.tex#L462); Section 3.3 (The scanner).
+- Proofs: [sections/s3-composition.tex:481–500](../sections/s3-composition.tex#L481).
 - Status: partly Lean: split_scanner_weighted_unique (one class), split_scanner_enriched_principal_values (its residual), split_scanner_hiddenWeight_product (its weight), public_relation (the public relation), F_rank_bound and G_rank_bound (the ranks, as upper bounds), at main 603d9447, where the second hidden symbol is a phase symbol, not a new one; by hand: proof in the paper
 - Cites: [Theorem 3.3](#res-013).
 - Cited by: [Proposition 4.6](#res-024), [Theorem 4.28](#res-043).
@@ -747,7 +747,7 @@ product of the weights of the instances of that path, again in $(0,
 
 <a id="res-016"></a>
 
-- Label `lem:pruning`; [sections/s3-composition.tex:540–563](../sections/s3-composition.tex#L540); Section 3.4 (Pruning and polynomial residuals).
+- Label `lem:pruning`; [sections/s3-composition.tex:539–562](../sections/s3-composition.tex#L539); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:567–628](../sections/app-proofs-composition.tex#L567).
 - Status: partly Lean: prune_step (pruning defined with a flag that records a fork outside the current subtree; the flow may be nonlinear, with at most two occurrences of variables on each side and the same occurrences on both), prune_no_fork, prune_no_incomparable, at main 603d9447; by hand: proof in the paper, and part (3), with the bound (1 + m)h(h + 1)/2 + m
 - Cited by: [Theorem 3.11](#res-018), [Lemma 6.13](#res-069).
@@ -782,8 +782,8 @@ linearity and the equal sets of variables on the two sides.)
 
 <a id="res-017"></a>
 
-- Label `comp:transfer`; [sections/s3-composition.tex:604–616](../sections/s3-composition.tex#L604); Section 3.4 (Pruning and polynomial residuals).
-- Proofs: [sections/s3-composition.tex:619–632](../sections/s3-composition.tex#L619).
+- Label `comp:transfer`; [sections/s3-composition.tex:603–615](../sections/s3-composition.tex#L603); Section 3.4 (Pruning and polynomial residuals).
+- Proofs: [sections/s3-composition.tex:618–631](../sections/s3-composition.tex#L618).
 - Status: Lean principal_map, at main 603d9447
 - Cited by: [Theorem 3.11](#res-018).
 - Fingerprint `13acebb0ea853b4c`, proofs `255507a1889bf134`.
@@ -806,8 +806,8 @@ substitution $\theta'$,
 
 <a id="res-018"></a>
 
-- Label `thm:polynomial-residuals`; [sections/s3-composition.tex:638–647](../sections/s3-composition.tex#L638); Section 3.4 (Pruning and polynomial residuals).
-- Proofs: [sections/s3-composition.tex:653–667](../sections/s3-composition.tex#L653).
+- Label `thm:polynomial-residuals`; [sections/s3-composition.tex:637–646](../sections/s3-composition.tex#L637); Section 3.4 (Pruning and polynomial residuals).
+- Proofs: [sections/s3-composition.tex:652–666](../sections/s3-composition.tex#L652).
 - Status: partly Lean: principal_height (the height), execution_size, principal_size, endpoint_bound and nodes_le_polynomial (the weaker size bound (1 + 2m)(h + 1)^2 + m), at main 603d9447; by hand: proof in the paper, with the bound (1 + m)h(h + 1)/2 + m
 - Cites: [Theorem 3.1](#res-011), [Lemma 2.7](#res-008), [Lemma 3.10](#res-017), [Lemma 3.9](#res-016).
 - Cited by: [Corollary 4.27](#res-042), [Theorem 6.14](#res-070).
@@ -828,7 +828,7 @@ a_{n+1}^+(t')]$ is a balanced flow of rank at most $2$, and
 
 <a id="res-213"></a>
 
-- Label `comp:residual-size`; [sections/s3-composition.tex:682–694](../sections/s3-composition.tex#L682); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:residual-size`; [sections/s3-composition.tex:681–693](../sections/s3-composition.tex#L681); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:748–841](../sections/app-proofs-composition.tex#L748).
 - Status: by hand, proof in the paper checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)
 - Cites: [Lemma A.1](#res-216), [Lemma A.2](#res-217), [Lemma A.6](#res-221), [Lemma A.5](#res-220), [Lemma 2.6](#res-007).
@@ -852,7 +852,7 @@ argument.
 
 <a id="res-214"></a>
 
-- Label `comp:closed-forms`; [sections/s3-composition.tex:739–746](../sections/s3-composition.tex#L739); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:closed-forms`; [sections/s3-composition.tex:738–745](../sections/s3-composition.tex#L738); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:843–858](../sections/app-proofs-composition.tex#L843).
 - Status: by hand, proof in the paper
 - Fingerprint `625f200c356461d2`, proofs `131d6a1f8b0cff53`.
@@ -870,7 +870,7 @@ argument.
 
 <a id="res-215"></a>
 
-- Label `comp:tightness`; [sections/s3-composition.tex:760–772](../sections/s3-composition.tex#L760); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:tightness`; [sections/s3-composition.tex:759–771](../sections/s3-composition.tex#L759); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:860–897](../sections/app-proofs-composition.tex#L860).
 - Status: by hand, proof in the paper
 - Fingerprint `551f7b4d762c4eeb`, proofs `ccb5da04bd9d5039`.
@@ -3358,7 +3358,7 @@ f_M \circ u &= \begin{cases} e & \text{if } M \text{ halts},\\
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.5](#res-006).
 - Cited by: [Theorem 3.6](#res-211), [Theorem 3.12](#res-213), [Lemma A.2](#res-217).
-- Fingerprint `5fa6e0cf7947e8d1`, proofs `6dc0dfc4b8ee62ef`.
+- Fingerprint `b73b1084be777cfe`, proofs `6dc0dfc4b8ee62ef`.
 
 ```latex
 In this setting, let $j < n$.
@@ -3380,7 +3380,7 @@ In this setting, let $j < n$.
   region of a variable $y$ read at a step a \emph{child} of the region
   that $y$ belongs to: the regions form a tree, the \emph{tree of
   regions}, with the first region at its root, and each hole of a region
-  has at most one child. If a region $s$ of the step $j'$ lies at the
+  has at most one child. If a region $s$ of a step $j' \le n$ lies at the
   address $q$ of $u_{j'}$, then the left argument $t := u_n$ of the
   product has $t|_q = s[\sigma]$ for a substitution $\sigma$; every pair or
   symbol of $t$ is a pair or a symbol of exactly one region, in this way;

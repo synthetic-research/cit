@@ -671,8 +671,8 @@
    "title": "The scanner as a composite",
    "label": "comp:split",
    "file": "sections/s3-composition.tex",
-   "line": 463,
-   "end_line": 474,
+   "line": 462,
+   "end_line": 473,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "partly Lean",
@@ -681,8 +681,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 482,
-     "end_line": 501
+     "line": 481,
+     "end_line": 500
     }
    ],
    "cites": [
@@ -706,8 +706,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-composition.tex",
-   "line": 540,
-   "end_line": 563,
+   "line": 539,
+   "end_line": 562,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -739,8 +739,8 @@
    "title": "Maps that commute with the steps",
    "label": "comp:transfer",
    "file": "sections/s3-composition.tex",
-   "line": 604,
-   "end_line": 616,
+   "line": 603,
+   "end_line": 615,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -749,8 +749,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 619,
-     "end_line": 632
+     "line": 618,
+     "end_line": 631
     }
    ],
    "cites": [],
@@ -771,8 +771,8 @@
    "title": "Polynomial residuals",
    "label": "thm:polynomial-residuals",
    "file": "sections/s3-composition.tex",
-   "line": 638,
-   "end_line": 647,
+   "line": 637,
+   "end_line": 646,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -781,8 +781,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 653,
-     "end_line": 667
+     "line": 652,
+     "end_line": 666
     }
    ],
    "cites": [
@@ -809,8 +809,8 @@
    "title": "Largest residuals",
    "label": "comp:residual-size",
    "file": "sections/s3-composition.tex",
-   "line": 682,
-   "end_line": 694,
+   "line": 681,
+   "end_line": 693,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -845,8 +845,8 @@
    "title": "Two closed forms",
    "label": "comp:closed-forms",
    "file": "sections/s3-composition.tex",
-   "line": 739,
-   "end_line": 746,
+   "line": 738,
+   "end_line": 745,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -875,8 +875,8 @@
    "title": "How tight the polynomial bound is",
    "label": "comp:tightness",
    "file": "sections/s3-composition.tex",
-   "line": 760,
-   "end_line": 772,
+   "line": 759,
+   "end_line": 771,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -4143,9 +4143,9 @@
     "comp:residual-size",
     "comp:two-holes"
    ],
-   "fingerprint": "5fa6e0cf7947e8d1",
+   "fingerprint": "b73b1084be777cfe",
    "proof_fingerprint": "6dc0dfc4b8ee62ef",
-   "statement": "In this setting, let $j < n$.\n\\begin{enumerate}\n\\item If a variable $y$ of $u'_j$ is not read at the step $j + 1$, then\n  $t_{j+1}$ has a variable at a prefix of $\\pi_y$.\n\\item The substitution $\\eta_j$ sends each variable $y$ read at the step\n  $j + 1$ to a copy of its region with its variables renamed, and each\n  other variable of $u'_j$ to a variable; all these variables are\n  distinct. The address of $y$ in $u_j$ has the depth $|\\pi_y|$, and\n  \\begin{leftdisplay}\n  \\size{u_{j+1}} = \\size{u_j} + \\sum_y \\bigl(\\size{t_{j+1}|_{\\pi_y}} -\n    1\\bigr),\n  \\end{leftdisplay}\n  over the variables $y$ read at the step $j + 1$.\n\\item A region $s$ at the depth $d$, of the step $j + 1$, has $\\hgt(s) \\le\n  \\hgt(t_{j+1}) - d$ and $2d + \\size{s} \\le \\size{t_{j+1}}$.\n\\item Every variable of $u_j$ belongs to exactly one region. Make the\n  region of a variable $y$ read at a step a \\emph{child} of the region\n  that $y$ belongs to: the regions form a tree, the \\emph{tree of\n  regions}, with the first region at its root, and each hole of a region\n  has at most one child. If a region $s$ of the step $j'$ lies at the\n  address $q$ of $u_{j'}$, then the left argument $t := u_n$ of the\n  product has $t|_q = s[\\sigma]$ for a substitution $\\sigma$; every pair or\n  symbol of $t$ is a pair or a symbol of exactly one region, in this way;\n  and\n  \\begin{leftdisplay}\n  \\size{t} = 1 + \\sum_s (\\size{s} - 1),\n  \\end{leftdisplay}\n  over all the regions $s$, the first one included.\n\\end{enumerate}",
+   "statement": "In this setting, let $j < n$.\n\\begin{enumerate}\n\\item If a variable $y$ of $u'_j$ is not read at the step $j + 1$, then\n  $t_{j+1}$ has a variable at a prefix of $\\pi_y$.\n\\item The substitution $\\eta_j$ sends each variable $y$ read at the step\n  $j + 1$ to a copy of its region with its variables renamed, and each\n  other variable of $u'_j$ to a variable; all these variables are\n  distinct. The address of $y$ in $u_j$ has the depth $|\\pi_y|$, and\n  \\begin{leftdisplay}\n  \\size{u_{j+1}} = \\size{u_j} + \\sum_y \\bigl(\\size{t_{j+1}|_{\\pi_y}} -\n    1\\bigr),\n  \\end{leftdisplay}\n  over the variables $y$ read at the step $j + 1$.\n\\item A region $s$ at the depth $d$, of the step $j + 1$, has $\\hgt(s) \\le\n  \\hgt(t_{j+1}) - d$ and $2d + \\size{s} \\le \\size{t_{j+1}}$.\n\\item Every variable of $u_j$ belongs to exactly one region. Make the\n  region of a variable $y$ read at a step a \\emph{child} of the region\n  that $y$ belongs to: the regions form a tree, the \\emph{tree of\n  regions}, with the first region at its root, and each hole of a region\n  has at most one child. If a region $s$ of a step $j' \\le n$ lies at the\n  address $q$ of $u_{j'}$, then the left argument $t := u_n$ of the\n  product has $t|_q = s[\\sigma]$ for a substitution $\\sigma$; every pair or\n  symbol of $t$ is a pair or a symbol of exactly one region, in this way;\n  and\n  \\begin{leftdisplay}\n  \\size{t} = 1 + \\sum_s (\\size{s} - 1),\n  \\end{leftdisplay}\n  over all the regions $s$, the first one included.\n\\end{enumerate}",
    "checks": []
   },
   {
