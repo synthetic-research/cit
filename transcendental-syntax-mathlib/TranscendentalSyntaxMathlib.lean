@@ -123,3 +123,4 @@ import TranscendentalSyntaxMathlib.Analysis.ForcedLogarithm
 import TranscendentalSyntaxMathlib.Analysis.ForcedDeterminant
 import TranscendentalSyntaxMathlib.Analysis.SignedMeasurements
 import TranscendentalSyntaxMathlib.Connections.RecordedProg
+import TranscendentalSyntaxMathlib.Connections.RootsTest
