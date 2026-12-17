@@ -1515,8 +1515,8 @@
    "title": "Rank at a focus",
    "label": "def:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 1486,
-   "end_line": 1495,
+   "line": 1487,
+   "end_line": 1496,
    "section": "4.9",
    "section_title": "Rank at a focus",
    "status_class": "none",
@@ -1539,8 +1539,8 @@
    "title": "Rank at a focus",
    "label": "thm:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 1502,
-   "end_line": 1524,
+   "line": 1503,
+   "end_line": 1525,
    "section": "4.9",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -1549,8 +1549,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1533,
-     "end_line": 1546
+     "line": 1534,
+     "end_line": 1547
     }
    ],
    "cites": [
@@ -1576,8 +1576,8 @@
    "title": "Hidden rank two",
    "label": "focus:rank-two",
    "file": "sections/s4-focus.tex",
-   "line": 1550,
-   "end_line": 1558,
+   "line": 1551,
+   "end_line": 1559,
    "section": "4.9",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -1586,8 +1586,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1564,
-     "end_line": 1577
+     "line": 1565,
+     "end_line": 1578
     }
    ],
    "cites": [
@@ -1610,8 +1610,8 @@
    "title": "The scanner at the five foci",
    "label": "thm:scanner-closures",
    "file": "sections/s4-focus.tex",
-   "line": 1590,
-   "end_line": 1612,
+   "line": 1591,
+   "end_line": 1613,
    "section": "4.9",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -1620,8 +1620,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1622,
-     "end_line": 1633
+     "line": 1623,
+     "end_line": 1634
     }
    ],
    "cites": [

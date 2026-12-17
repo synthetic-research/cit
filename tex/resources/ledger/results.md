@@ -56,10 +56,10 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-120](#res-120) | Corollary 4.22 | Rectangular cases | by hand |  | [sections/s4-focus.tex:1355](../sections/s4-focus.tex#L1355) |
 | [RES-039](#res-039) | Proposition 4.23 | Special cases | by hand |  | [sections/s4-focus.tex:1383](../sections/s4-focus.tex#L1383) |
 | [RES-121](#res-121) | Proposition 4.24 | A tape test | by hand |  | [sections/s4-focus.tex:1405](../sections/s4-focus.tex#L1405) |
-| [RES-040](#res-040) | Definition 4.25 | Rank at a focus |  |  | [sections/s4-focus.tex:1486](../sections/s4-focus.tex#L1486) |
-| [RES-041](#res-041) | Theorem 4.26 | Rank at a focus | partly Lean |  | [sections/s4-focus.tex:1502](../sections/s4-focus.tex#L1502) |
-| [RES-042](#res-042) | Corollary 4.27 | Hidden rank two | partly Lean |  | [sections/s4-focus.tex:1550](../sections/s4-focus.tex#L1550) |
-| [RES-043](#res-043) | Theorem 4.28 | The scanner at the five foci | partly Lean |  | [sections/s4-focus.tex:1590](../sections/s4-focus.tex#L1590) |
+| [RES-040](#res-040) | Definition 4.25 | Rank at a focus |  |  | [sections/s4-focus.tex:1487](../sections/s4-focus.tex#L1487) |
+| [RES-041](#res-041) | Theorem 4.26 | Rank at a focus | partly Lean |  | [sections/s4-focus.tex:1503](../sections/s4-focus.tex#L1503) |
+| [RES-042](#res-042) | Corollary 4.27 | Hidden rank two | partly Lean |  | [sections/s4-focus.tex:1551](../sections/s4-focus.tex#L1551) |
+| [RES-043](#res-043) | Theorem 4.28 | The scanner at the five foci | partly Lean |  | [sections/s4-focus.tex:1591](../sections/s4-focus.tex#L1591) |
 | [RES-044](#res-044) | Definition 5.1 | Rules and words |  |  | [sections/s5-automaton.tex:51](../sections/s5-automaton.tex#L51) |
 | [RES-045](#res-045) | Proposition 5.2 | Cycles and words | partly Lean | 8 | [sections/s5-automaton.tex:95](../sections/s5-automaton.tex#L95) |
 | [RES-046](#res-046) | Theorem 5.3 | The symbolic automaton | by hand |  | [sections/s5-automaton.tex:157](../sections/s5-automaton.tex#L157) |
@@ -1355,7 +1355,7 @@ shows that $u \not\sqsubseteq v$: condition (4) holds, and (3) fails.
 
 <a id="res-040"></a>
 
-- Label `def:rank-focus`; [sections/s4-focus.tex:1486–1495](../sections/s4-focus.tex#L1486); Section 4.9 (Rank at a focus).
+- Label `def:rank-focus`; [sections/s4-focus.tex:1487–1496](../sections/s4-focus.tex#L1487); Section 4.9 (Rank at a focus).
 - Fingerprint `b19238d2834552b6`.
 
 ```latex
@@ -1373,8 +1373,8 @@ Nothing is claimed about presentations of $U$ by other points.
 
 <a id="res-041"></a>
 
-- Label `thm:rank-focus`; [sections/s4-focus.tex:1502–1524](../sections/s4-focus.tex#L1502); Section 4.9 (Rank at a focus).
-- Proofs: [sections/s4-focus.tex:1533–1546](../sections/s4-focus.tex#L1533).
+- Label `thm:rank-focus`; [sections/s4-focus.tex:1503–1525](../sections/s4-focus.tex#L1503); Section 4.9 (Rank at a focus).
+- Proofs: [sections/s4-focus.tex:1534–1547](../sections/s4-focus.tex#L1534).
 - Status: partly Lean: normalRank_minimal, normalRank_attained, focusRank_minimal, focusRank_attained, supportRank_minimal and supportRank_attained (for the largest value, over the flows, of a function invariant under variants, at F_fin, F_GoI and F_1, with an explicit supply of new symbols), at main 603d9447; by hand: the transport to F_[ ] and F_set, the measures of sets of flows in (4), and the proof in the paper
 - Cites: [Theorem 4.12](#res-030), [Proposition 4.5](#res-023).
 - Cited by: [Theorem 4.28](#res-043), [Theorem 6.14](#res-070), [Lemma A.19](#res-112).
@@ -1408,8 +1408,8 @@ and $U := \cl_\foc\eqto{u}$.
 
 <a id="res-042"></a>
 
-- Label `focus:rank-two`; [sections/s4-focus.tex:1550–1558](../sections/s4-focus.tex#L1550); Section 4.9 (Rank at a focus).
-- Proofs: [sections/s4-focus.tex:1564–1577](../sections/s4-focus.tex#L1564).
+- Label `focus:rank-two`; [sections/s4-focus.tex:1551–1559](../sections/s4-focus.tex#L1551); Section 4.9 (Rank at a focus).
+- Proofs: [sections/s4-focus.tex:1565–1578](../sections/s4-focus.tex#L1565).
 - Status: partly Lean: finite_capped_support (a finite list of residuals with the same ground instances as all the residuals, at rank at most 2 with bounds on size and height), at main 603d9447; by hand: proof in the paper
 - Cites: [Proposition 2.8](#res-009), [Theorem 3.1](#res-011), [Theorem 3.8](#res-018).
 - Fingerprint `943ef32e80addf43`, proofs `bac410a8b3740e30`.
@@ -1428,8 +1428,8 @@ foci.
 
 <a id="res-043"></a>
 
-- Label `thm:scanner-closures`; [sections/s4-focus.tex:1590–1612](../sections/s4-focus.tex#L1590); Section 4.9 (Rank at a focus).
-- Proofs: [sections/s4-focus.tex:1622–1633](../sections/s4-focus.tex#L1622).
+- Label `thm:scanner-closures`; [sections/s4-focus.tex:1591–1613](../sections/s4-focus.tex#L1591); Section 4.9 (Rank at a focus).
+- Proofs: [sections/s4-focus.tex:1623–1634](../sections/s4-focus.tex#L1623).
 - Status: partly Lean: scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), split_scanner_weighted_unique and split_scanner_enriched_principal_values (the hidden split scanner is a multiple of E_fine), template_linear and template_holes (E_fine has 2^D distinct variables), at main 603d9447; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables
 - Cites: [Proposition 3.5](#res-015), [Theorem 3.3](#res-013), [Theorem 4.26](#res-041).
 - Fingerprint `98e7f4c011c092ca`, proofs `9b1348b13bb2fa3b`.
