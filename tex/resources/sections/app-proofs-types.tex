@@ -5,7 +5,8 @@ This subsection proves Lemmas~\ref{types:lem-coordinates}
 and~\ref{types:lem-detect}, computes the outcomes that the proof of
 Theorem~\ref{thm:infinite-bases} uses, and proves
 Proposition~\ref{types:prop-tensor},
-Theorem~\ref{thm:finite-presentations}, Theorem~\ref{types:order-fset},
+Theorem~\ref{thm:finite-presentations},
+Proposition~\ref{types:prop-dual-atoms}, Theorem~\ref{types:order-fset},
 Theorem~\ref{types:thm-bases-fset}, item~(3) of
 Proposition~\ref{types:prop-operations} at the foci other than $\Fset$,
 and Theorem~\ref{types:undecidable-equality}. In the first three parts, as
@@ -429,15 +430,26 @@ in every outcome.
 \emph{The empty cases.} If $U$ or $V$ is false, so is $U + V$; then
 $\pol(W)$ is true, and $W$ is false, which is the polar of the impossible
 test $[\nil]$ alone; and as $\pol(\emptyset)$ is true, $m \ge 1$ or $n
-\ge 1$, so $1 \le mn + 2m + 2n$. If $U$ and $V$ hold of some points, but
+\ge 1$, so $1 \le mn + m + n$. If $U$ and $V$ hold of some points, but
 $\pol(U)$ or $\pol(V)$ is false, then $U$ or $V$ is true and holds of an
 impossible point; so $\pol(U + V)$ is false, $W$ is true, and the empty
 set is a test basis. From now on, $U$, $V$, $\pol(U)$ and $\pol(V)$ all
 hold of something, so that no point of $U$ or of $V$ and no test in $X$
 or $Y$ is impossible.
 
-\emph{Cones of sums.} For points $u$ of $R$ and $v$ of $S$, the
-coordinates of $R$ and of $S$ are disjoint, and
+\emph{Cones of sums.} For series $z$ and $z'$ on one interface, the
+clauses of $z + z'$ with a nonzero weight are those of $z$ and of $z'$,
+and a combination of the count vectors of their ground instances puts a
+positive coefficient on a marked clause exactly when its part on the
+clauses of $z$, or its part on those of $z'$, does. So
+\begin{leftdisplay}
+C(z + z') &= C(z) + C(z'),\\
+D(z + z') &= \bigl(D(z) + C(z')\bigr) \cup \bigl(C(z) + D(z')\bigr),
+\end{leftdisplay}
+where $K + K'$ is the set of the sums $\kappa + \kappa'$ with $\kappa \in
+K$ and $\kappa' \in K'$. For points $u$ of $R$ and $v$ of $S$, read on $R
+\otimes S$, the coordinates of $R$ and of $S$ are disjoint, and this
+reads
 \begin{leftdisplay}
 C(u + v) &= C(u) \oplus C(v),\\
 D(u + v) &= \bigl(D(u) \oplus C(v)\bigr) \cup \bigl(C(u) \oplus
@@ -568,6 +580,162 @@ the lift in Case~I, and the plain term of a marked instance of a clause
 of $w$ in Case~II. So $w$ fails the lift, against the choice of $w$.
 Hence $w$ passes every test of $\pol(W)$, and $W(w)$: the at most $mn +
 2m + 2n$ tests form a test basis of $W$.
+
+\emph{Three merges.} In the main case $m, n \ge 1$, as an empty $X$
+would make $U$ true and so $\pol(U)$ false, since an impossible point
+passes no test. Let $L_i$ and $L'_j$ be the marked lifts of $x_i$ and of
+$y_j$, and $M_{ij}$ the lift of $x_i$ and $y_j$ without plain terms. As
+in admissibility,
+\begin{leftdisplay}
+&D(L_i) = D(x_i) \oplus C_S, \qquad C(L_i) = D(L_i) \cup \{0\},\\
+&D(M_{ij}) = \emptyset, \qquad C(M_{ij}) = C(x_i) \oplus C(y_j),
+\end{leftdisplay}
+and likewise for $L'_j$; these tests are not impossible and have the
+weight $1$ at $\emptyconf$. Read on $R \otimes S$, the test $x_i$ has the
+cones $C(x_i) \oplus 0$ and $D(x_i) \oplus 0$, where $0$ is the zero
+vector on $S$. Recall that a cone $D$ is closed under adding vectors of
+the cone $C$ of the same series, so that $D(x_i) + C(x_i) = D(x_i)$.
+\begin{enumerate}
+\item[(M1)] By the cones of sums, $D(L_i + M_{ij}) = D(L_i) + C(M_{ij}) =
+  (D(x_i) + C(x_i)) \oplus (C_S + C(y_j)) = D(L_i)$, and $C(L_i +
+  M_{ij}) = C(L_i) \cup C(M_{ij})$, as $C(L_i) + C(M_{ij})$ is the union
+  of $C(M_{ij})$ and $D(L_i) + C(M_{ij}) = D(L_i)$. The sum is not
+  impossible and has the weight $2$ at $\emptyconf$. So, by
+  Lemma~\ref{types:lem-verdict}, a point passes $L_i + M_{ij}$ exactly
+  when it passes $L_i$ and $M_{ij}$. The same holds for $L'_j + M_{ij}$.
+\item[(M2)] If $x_i(\emptyconf) > 0$, a point $w$ that passes $L_i$ and
+  some $M_{ij}$ passes $x_i$, by Lemma~\ref{types:lem-verdict}: $w$ is
+  not impossible, nor is $x_i$, which passes the points of $U$; $C(w)$
+  misses $D(L_i)$, which contains $D(x_i) \oplus
+  0$; $D(w)$ misses $C(M_{ij})$, which contains $C(x_i) \oplus 0$; and
+  $x_i(\emptyconf) > 0$. The same holds for $y_j$.
+\item[(M3)] If $x_i(\emptyconf) = 0$, let $L^\circ_i$ be $L_i$ without
+  its clause $\emptyconf$; it has the cones of $L_i$. By the cones of
+  sums, as $D(x_i) \oplus 0 \subseteq D(L_i)$ and $C(x_i) + D(x_i) =
+  D(x_i)$, the test $x_i + L^\circ_i$ has
+  \begin{leftdisplay}
+  D(x_i + L^\circ_i) &= D(L_i), & C(x_i + L^\circ_i) &= \bigl(C(x_i)
+    \oplus 0\bigr) \cup D(L_i),
+  \end{leftdisplay}
+  and no weight at $\emptyconf$. By Lemma~\ref{types:lem-verdict}, to
+  pass $x_i + L^\circ_i$, and to pass both $x_i$ and $L_i$, a point $w$
+  must not be impossible and must have a cone $C(w)$ that misses
+  $D(L_i)$, and so $D(x_i) \oplus 0$. Under these conditions, $D(w)$
+  misses $C(x_i + L^\circ_i)$ exactly when it misses $C(x_i) \oplus 0$
+  and $C(L_i)$, and $C(w)$ meets $C(x_i + L^\circ_i)$ outside $0$
+  exactly when it meets $C(x_i) \oplus 0$ there. So a point passes $x_i
+  + L^\circ_i$ exactly when it passes $x_i$ and $L_i$. The same holds
+  for $y_j$.
+\end{enumerate}
+
+\emph{Counting.} Each step below keeps the polar of the set of tests.
+For $m, n \ge 2$, replace by its sum each of the pairs
+\begin{leftdisplay}
+&L_1 \text{ and } M_{12}, \qquad L_i \text{ and } M_{i1} \text{ for } 2
+  \le i \le m,\\
+&L'_1 \text{ and } M_{11}, \qquad L'_j \text{ and } M_{2j} \text{ for } 2
+  \le j \le n,
+\end{leftdisplay}
+by~(M1); these $m + n$ tests $M_{ij}$ are distinct. Then drop each $x_i$
+and each $y_j$ with a positive weight at $\emptyconf$, by~(M2), as a
+point that passes the remaining tests passes $L_i$ and $M_{i1}$, and
+$L'_j$ and $M_{1j}$, by~(M1). What remains is $mn$ tests, the $M_{ij}$
+with or without a marked lift added, and at most $m + n$ tests $x_i$ and
+$y_j$. For $m = 1$, replace $L'_j$ and $M_{1j}$ by their sum for each
+$j$, and drop each $y_j$ with a positive weight at $\emptyconf$, as
+before; then drop $x_1$ by~(M2) if $x_1(\emptyconf) > 0$, and otherwise
+replace $x_1$ and $L_1$ by $x_1 + L^\circ_1$, by~(M3). What remains is
+$n$ sums, one test for $x_1$ and $L_1$, and at most $n$ tests $y_j$, so
+at most $2n + 1 = mn + m + n$ tests. The case $n = 1$ is the same, with
+the roles of $R$ and $S$ exchanged. Hence $\tn_{\Fset}(W) \le mn + m +
+n$.
+
+\emph{The bound is attained.} Let $m, n \ge 1$, and let $R$, $S$, the
+ground terms $c_i$ and $d_j$, the tests $x_i$ and $y_j$, the vectors $e_i$
+and $f_j$ and the cones $K_{ij}$ be as in
+Section~\ref{types:sec-presentations}; let $K$ be the union of the cones
+$K_{ij}$. The cone $C(x_i)$ is the half-line of $e_i$, and $C(y_j)$ that
+of $f_j$; their cones $D$ are empty, and they have no weight at
+$\emptyconf$. The main case holds, as $\emptyconf$ satisfies $U$ and
+$V$, and $x_1$ and $y_1$ satisfy $\pol(U)$ and $\pol(V)$. The marked
+lifts are $\emptyconf$ alone, which every point that passes $x_1$ passes,
+as it is not impossible; and $C(M_{ij}) = K_{ij}$. So the $mn + m + n$
+tests $x_i$, $y_j$ and $M_{ij}$ form a test basis of $W$. The point
+$\emptyconf$ passes
+them, by Lemma~\ref{types:lem-verdict}, and so satisfies $W$; so a test of
+$W$, one that satisfies $\pol(W)$, is not impossible. Let $B$ be a finite
+test basis of $W$; its tests are tests of $W$ (\compIII, Lemma
+``Polars''(1)).
+
+\emph{Step 1: every test $z$ of $W$ has $D(z) = \emptyset$, and $C(z)
+\subseteq K_{ij}$ for some $i$ and $j$.} Let $(\gamma, \eta)$ be a vector
+of $D(z)$; as $D(z)$ is closed under positive rational multiples, we may
+take it integral. With the points $P_\gamma$ and $P'_\eta$ of the
+centres, $\emptyconf + P_\gamma$ and $\emptyconf + P'_\eta$ satisfy $U$
+and $V$, by Lemma~\ref{types:lem-verdict}: they are not impossible, they
+have the empty cone $D$ and the weight $1$ at $\emptyconf$, and the tests
+$x_i$ and $y_j$ have empty cones $D$. Their sum satisfies $W$, and $z$
+fails it, as $(\gamma, \eta)$ lies in its cone $C$ and in $D(z)$. Next
+let $\zeta$ be a vector of $C(z)$ outside $K$, integral as before, and
+$w$ the point of $R \otimes S$ made of $\emptyconf$ and one marked ground
+clause with the count vector $\zeta$, both of the weight $1$. Its cone
+$D$, the set of the positive multiples of $\zeta$, misses $K$, and so
+the cones $C$ of all the tests $x_i$, $y_j$ and $M_{ij}$; their cones $D$
+are empty, and $w(\emptyconf) > 0$. So $w$ satisfies $W$, by
+Lemma~\ref{types:lem-verdict}, and $z$ fails it, as $\zeta \in C(z)
+\cap D(w)$. Hence $C(z) \subseteq K$. A vector of $K$ has a nonzero
+entry at one coordinate $(\sy a, c_i)$ at most, at one coordinate $(\sy
+b, d_j)$ at most, and at no other coordinate. If two vectors of $C(z)$
+had nonzero entries at two different coordinates $(\sy a, c_i)$ and
+$(\sy a, c_{i'})$, their sum, which lies in $C(z)$, would not lie in $K$;
+likewise on $\sy b$. So $C(z) \subseteq K_{ij}$ for some $i$ and $j$.
+
+\emph{Step 2: $mn$ tests.} The point $w_{ij} := \emptyconf + [\sy
+a^+(c_i), \sy b^+(d_j), \nil]$ does not satisfy $W$: the test $M_{ij}$
+fails it, as $e_i + f_j$ lies in $D(w_{ij})$ and in $C(M_{ij}) =
+K_{ij}$. So some test $z_{ij}$ in $B$ fails it. As $D(z_{ij})$ is empty
+and $w_{ij}(\emptyconf) > 0$, Lemma~\ref{types:lem-verdict} leaves one way
+to fail: $D(w_{ij})$ meets $C(z_{ij})$, that is, $e_i + f_j \in
+C(z_{ij})$. By Step~1, $C(z_{ij})$ lies in a cone $K_{kl}$, which contains
+$e_i + f_j$ only if $(k, l) = (i, j)$. So $C(z_{ij}) \subseteq K_{ij}$,
+and the $mn$ tests $z_{ij}$ are distinct.
+
+\emph{Step 3: $m + n$ more tests.} Fix $i$, and for $N \ge 1$ let
+\begin{leftdisplay}
+w^N &:= \sum_{k \ne i} [\sy a^+(c_k)] + \sum_j [\sy b^+(d_j)] + \sum_j
+  [\sy a^+(c_i)^N, \sy b^+(d_j)],
+\end{leftdisplay}
+each clause of the weight $1$, where $[\sy a^+(c_i)^N, \sy b^+(d_j)]$
+has $N$ literals $\sy a^+(c_i)$ and one literal $\sy b^+(d_j)$. Its cone
+$D$ is empty, it has no weight at $\emptyconf$, and its cone $C$ is
+generated by the vectors $e_k$ for $k \ne i$, $f_j$ for all $j$, and $N
+e_i + f_j$ for all $j$. It does not satisfy $W$: $x_i$ fails it, as
+neither has a weight at $\emptyconf$ and $e_i \notin C(w^N)$, since each
+generator with a nonzero entry at $(\sy a, c_i)$ has one at a coordinate
+$(\sy b, d_j)$ too. Let $z$ be a test of $W$ that fails $w^N$. Both
+cones $D$ are empty, so, by Lemma~\ref{types:lem-verdict}, $z(\emptyconf)
+= 0$ and $C(z) \cap C(w^N) = \{0\}$. The point $\sum_k [\sy a^+(c_k)] +
+\sum_j [\sy b^+(d_j)]$ is the sum of a point of $U$ and one of $V$, by
+Lemma~\ref{types:lem-verdict}, so $z$ passes it; as $z(\emptyconf) = 0$,
+this gives $C(z) \ne \{0\}$. By Step~1, $C(z) \subseteq K_{kl}$ for some
+$k$ and $l$. If $k \ne i$, then $K_{kl}$ lies in $C(w^N)$, which
+contains $e_k$ and $f_l$, and $C(z) \cap C(w^N) = C(z) \ne \{0\}$; so
+$C(z) \subseteq K_{il}$. A
+combination of the generators of $C(w^N)$ that lies in $K_{il}$ uses
+only $f_l$ and $N e_i + f_l$, so
+\begin{leftdisplay}
+C(w^N) \cap K_{il} &= \{\lambda e_i + \mu f_l : \lambda \ge 0,\ \mu \ge
+  \lambda / N\}.
+\end{leftdisplay}
+As $B$ is finite, some $z_i \in B$ fails $w^N$ for infinitely many $N$.
+A vector $\lambda e_i + \mu f_l$ of $C(z_i)$ with $\mu > 0$ would lie in
+$C(w^N)$ for every $N \ge \lambda / \mu$; so $C(z_i)$ is the half-line of
+$e_i$, and $z_i(\emptyconf) = 0$. In the same way, for each $j$, some
+$z'_j \in B$ has the half-line of $f_j$ as its cone $C$. The cones $C$ of
+the tests $z_i$, $z'_j$ and $z_{ij}$ are pairwise different, so $B$ has
+at least $mn + m + n$ tests. With the bound above, $\tn_{\Fset}(W) = mn
++ m + n$; and $\tn_{\Fset}(U) = m$ and $\tn_{\Fset}(V) = n$, as smaller
+test numbers would give a smaller bound.
 
 \emph{The subcategory.} The dual of a finitely presented \tgt\ type
 exchanges $T$ and $G$. The tensor of two of them is generated by $G + H$,
@@ -761,6 +929,136 @@ point $w(F, H_N(X + Y))$ meets each $T_i$ in $\emptyconf$, and the test $x
 X + y Y + (1 - x - y) Z^4$ of $W$ in $(1 + \epsilon J(x, y))
 \emptyconf$, which fails. So $\pol(\{T_1, \dots, T_p\}) \ne W$. This
 covers $p = 0$, with $J = (X + Y)^{N + 1}$. \qed
+
+\subsubsection{Proof of Proposition~\ref{types:prop-dual-atoms}}%
+\label{types:app-dual-atoms}
+
+We work at $\Fset$. A point or a test that passes something is not
+impossible, and the literal-free part of a point or a test $p$ that is
+not impossible is $p(\emptyconf)\, \emptyconf$. Adding such a scalar to an
+outcome that $\Fset$ accepts gives one that it accepts, as $\lambda
+\emptyconf + \lambda' \emptyconf = (\lambda + \lambda') \emptyconf$ with
+$\lambda + \lambda' \in (0, \infty]$ when $\lambda \in (0, \infty]$; and
+so does adding two accepted outcomes. For points $u_1$ and $u_2$ and
+tests $x_1$ and $x_2$ of disjoint interfaces $R_1$ and $R_2$, read on
+$R_1 \otimes R_2$, independent parts~(X3) give, as in
+Appendix~\ref{types:app-tensor},
+\begin{leftdisplay}
+(x_1 + x_2) \circ (u_1 + u_2) &= (u_1 + x_1)_{R_1} + (u_2 + x_2)_{R_2} =
+  x_1 \circ u_1 + x_2 \circ u_2,
+\end{leftdisplay}
+and $x_2 \circ \zs = \lfree(x_2)$ and $\zs \circ u_2 = \lfree(u_2)$
+(\compIII, Lemma ``Scalars of $\Prog$''(4)).
+
+\emph{Step 1: the type $A$.} The cone $C(t)$ contains every vector on the
+coordinates of $\{\sy a\}$, and $D(t)$ is empty. So, by
+Lemma~\ref{types:lem-verdict}, a point $u$ passes $t$ exactly when it is
+not impossible, $D(u)$ is empty, and $u(\emptyconf) > 0$ or $C(u) \ne
+\{0\}$; for $u$ not impossible, the last condition says that $u \ne \zs$.
+The polar $\pol\eqto{t}$ is closed, so $A$ is \tgt, with the test basis
+$\{t\}$, and its dual is the \tgt\ type $A^* =
+\ival{\cl\eqto{t}}{\cl\eqto{t}}$ (\compIII, Lemma ``Polars''(3) and
+Theorem ``Interval representation''(3) and~(4)). Let $G$ be a finite set
+of points that satisfy $\pol\eqto{t}$. For each $g \in G$ with
+$g(\emptyconf) = 0$, choose a ground instance of a clause of $g$ with a
+literal and a nonzero weight, which exists as $C(g) \ne \{0\}$, and let
+$S$ be the finite set of the arguments of the literals of the chosen
+instances. The test
+\begin{leftdisplay}
+x &:= \sum_{s \in S} [\sy a^-(s)],
+\end{leftdisplay}
+which is $\zs$ when $S$ is empty, is not impossible, its cone $D$ is
+empty, and its cone $C$ contains the count vectors of the chosen
+instances. So, by Lemma~\ref{types:lem-verdict}, $x$ passes every point
+of $G$, and hence every point of $\cl(G)$ (\compIII, Lemma
+``Polars''(2)). For a ground term $s' \notin S$, the point $[\sy
+a^+(s')]$ satisfies $\pol\eqto{t}$, and $x$ fails it, as neither has a
+weight at $\emptyconf$ and their cones $C$ meet only in $0$. So $\cl(G)
+\ne \pol\eqto{t}$: the points of $A$ are not finitely generated, and
+$A^*$ is not finitely based (Section~\ref{types:sec-bases}).
+
+\emph{Step 2: types scalar-free on both sides.} Say that a closed
+predicate $Y$ on the points of an interface is \emph{scalar-free on both
+sides} when the \tgt\ type $\ival{Y}{Y}$ is: when a scalar-free point
+satisfies $Y$ and a scalar-free test satisfies $\pol(Y)$. Then no point
+satisfying $Y$ is impossible, as each passes that test, and no test
+satisfying $\pol(Y)$ is impossible, as each passes that point. The points
+$\pol\eqto{t}$ of $A$ are scalar-free on both sides, with the point $[\sy
+a^+(s)]$, for a ground term $s$, and the test $t$. So are the points
+$\cl\eqto{t}$ of $A^*$, with the point $t$ of the dual interface and the
+test $[\sy a^+(s)]$, as $\pol(\cl\eqto{t}) = \pol\eqto{t}$. Relabelling
+a symbol keeps this. Now let $Y_1$ and $Y_2$ be scalar-free on both
+sides, on disjoint interfaces $R_1$ and $R_2$, with scalar-free points
+$p_l$ that satisfy $Y_l$ and scalar-free tests $s_l$ that satisfy
+$\pol(Y_l)$, for $l = 1, 2$. Then:
+\begin{itemize}
+\item $p_1 + p_2$ satisfies $Y_1 + Y_2$, and so $Y_1 \tp Y_2 = \cl(Y_1 +
+  Y_2)$;
+\item $s_1 + s_2$ satisfies $\pol(Y_1 + Y_2) = \pol(Y_1 \tp Y_2)$, as it
+  meets a sum $u_1 + u_2$ of points that satisfy $Y_1$ and $Y_2$ in $s_1
+  \circ u_1 + s_2 \circ u_2$, by independent parts, a sum of two accepted
+  outcomes;
+\item $p_1 + p_2$ satisfies $Y_1 \tm Y_2 = \pol(\pol(Y_1) + \pol(Y_2))$,
+  in the same way;
+\item $s_1 + s_2$ satisfies $\pol(Y_1) + \pol(Y_2)$, and so $\pol(Y_1)
+  \tp \pol(Y_2)$, which is $\pol(Y_1 \tm Y_2)$ (\compIII, Proposition
+  ``Tensor and par of closed predicates''(4)).
+\end{itemize}
+As $\lfree(p_1 + p_2) = \lfree(p_1) + \lfree(p_2) = \zs$, and likewise
+for $s_1 + s_2$, the predicates $Y_1 \tp Y_2$ and $Y_1 \tm Y_2$ are
+scalar-free on both sides.
+
+\emph{Step 3: transparent factors.} Let $X$ and $Y$ be closed predicates
+on the points of disjoint interfaces $R$ and $S$, with $Y$ scalar-free on
+both sides, and let $Z$ be $X \tp Y$ or $X \tm Y$. We find a morphism $f
+\colon R \to R \otimes S$ such that a point $u$ of $R$ satisfies $X$
+exactly when $f \circ u$ satisfies $Z$. Then, for a test basis $B$ of
+$Z$, the tests $z \circ f$, for $z \in B$, form a test basis of $X$, by
+transfer, as in Step~4 of Appendix~\ref{types:app-tensor}; so
+$\tn_{\Fset}(X) \le \tn_{\Fset}(Z)$.
+
+For $Z = X \tp Y$, let $p$ be a scalar-free point that satisfies $Y$, and
+$f := \mathrm{id}_R \otimes p$, which sends a point $u$ to $u + p$
+(\compIII, Section ``Polars and closure''). If $X(u)$, then $u + p$
+satisfies $X + Y$, and so $Z$. If not, some test $x$ with $\pol(X)(x)$
+fails $u$, as $X = \pol(\pol(X))$. Read $x$ as a test of $R \otimes S$,
+its sum with the zero test of $S$. It meets a sum $u' + q$, with $X(u')$
+and $Y(q)$, in $x \circ u' + \lfree(q)$, which is accepted, as
+$\lfree(q)$ is a multiple of $\emptyconf$; so $x$ satisfies $\pol(X + Y)
+= \pol(Z)$. It meets $u + p$ in $x \circ u + \lfree(p) = x \circ u$,
+which fails; so $u + p$ does not satisfy $Z$.
+
+For $Z = X \tm Y$, let $s$ be a scalar-free test that satisfies
+$\pol(Y)$, and $f := \mathrm{id}_R \otimes \zs$, which sends $u$ to $u$,
+read as a point of $R \otimes S$. The points of $Z$ are those that pass
+every sum $x + y$ with $\pol(X)(x)$ and $\pol(Y)(y)$, and such a sum
+meets $u$ in $x \circ u + \lfree(y)$. If $X(u)$, this is accepted, as
+$\lfree(y)$ is a multiple of $\emptyconf$. If not, some $x$ with
+$\pol(X)(x)$ fails $u$, and $x + s$ meets $u$ in $x \circ u$, which
+fails; so $u$ does not satisfy $Z$.
+
+\emph{Step 4: the formula.} In an interpretation by \tgt\ types, every
+subformula $\psi$ stands for a \tgt\ type $\ival{Y_\psi}{Y_\psi}$ on the
+interface of its leaves, with $Y_{\psi \tp \chi} = Y_\psi \tp Y_\chi$ and
+$Y_{\psi \tm \chi} = Y_\psi \tm Y_\chi$ (\compIII, Theorem ``Interval
+formulas''(1) and~(3)); a leaf stands for a relabelled copy of the type
+of its atom, or of its dual, with the same test number. If no atom occurs
+dualised in a formula and the atoms stand for finitely based types,
+induction on the formula, with Theorem~\ref{thm:finite-presentations}(1)
+for the tensor and the bound $\tn_{\Fset}(U \tm V) \le \tn_{\Fset}(U)\,
+\tn_{\Fset}(V)$ of Section~\ref{types:sec-tensors} for the par, shows
+that it stands for a finitely based type; this holds in particular when
+every atom stands for $A$. Now interpret every atom by $A$, and let the
+formula $\varphi$ have a leaf $o$ that is the dual $\alpha^*$ of an
+atom. By Steps~1 and~2 and induction on subformulas, every $Y_\psi$ is
+scalar-free on both sides. Let $\psi_0 := o, \psi_1, \dots, \psi_k :=
+\varphi$ be the subformulas that contain $o$, each a factor of the next.
+As $\tp$ and $\tm$ do not depend on the order of their factors, Step~3,
+with $X := Y_{\psi_l}$ and $Y$ the predicate of the other factor of
+$\psi_{l+1}$, gives $\tn_{\Fset}(Y_{\psi_l}) \le
+\tn_{\Fset}(Y_{\psi_{l+1}})$. So $\tn_{\Fset}(Y_\varphi) \ge
+\tn_{\Fset}(Y_o)$, which is infinite by Step~1. The last sentence of the
+proposition follows, as $A$ is a finitely based \tgt\ type. \qed
 
 \subsubsection{Proof of Theorem~\ref{types:order-fset}}%
 \label{types:app-order}
