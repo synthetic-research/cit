@@ -118,3 +118,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
+import TranscendentalSyntaxMathlib.Analysis.PrimitiveWords
+import TranscendentalSyntaxMathlib.Analysis.ForcedLogarithm
+import TranscendentalSyntaxMathlib.Analysis.ForcedDeterminant
+import TranscendentalSyntaxMathlib.Analysis.SignedMeasurements
