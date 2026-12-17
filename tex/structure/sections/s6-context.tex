@@ -1012,17 +1012,23 @@ programme is locally finite when it has finitely many classes of positive
 weight in each degree, since an interaction of degree $n$ has at most $n$
 instances, each with finitely many positions; and when no two of its
 values are complementary, since then no link joins two positions of
-instances of positive weight.
+instances of positive weight. We write $\hat u_Z$ for the transform of
+$u_Z$ in this derivation system: at a pattern $p$, the weight of $p$ in the
+residual series plus the weights of all its derivations.
 
 \begin{theorem}[Full abstraction for weights]\label{thm:full-weights}
 Let $X$ and $Y$ be modules with private symbols $H$ whose residual
-programmes $Z$ and $V$ under completeness have literal values and are
-locally finite. Then
-\begin{leftdisplay}
-  X \simeq^{H,\cp}_\mu Y \iff N(u_Z) = N(u_V).
-\end{leftdisplay}
-So the contexts free of $H$ see, of the weights, exactly the weight series
-of the residual programme with labels forgotten, up to masking. Plain
+programmes $Z$ and $V$ under completeness have literal values.
+\begin{enumerate}
+\item $X \simeq^{H,\cp}_\mu Y$ if and only if $\hat u_Z = \hat u_V$.
+\item If $Z$ and $V$ are locally finite, then
+  \begin{leftdisplay}
+    X \simeq^{H,\cp}_\mu Y \iff N(u_Z) = N(u_V).
+  \end{leftdisplay}
+\end{enumerate}
+So the contexts free of $H$ see, of the weights, exactly the transform of
+the weight series of the residual programme with labels forgotten, and,
+when that series is locally finite, the series itself up to masking. Plain
 contexts suffice: the empty programme, and one plain programme $W_K$ for
 each nonempty configuration $K$ of literals not on $H$.
 \end{theorem}
@@ -1030,13 +1036,18 @@ each nonempty configuration $K$ of literals not on $H$.
 
 The proof (Appendix~\ref{context:app-full-weights}) has two halves. By
 staging, the labels, and Theorem~\ref{thm:weights}(2), the weights of
-$(X + W)^{\cp}_{\Sym}$ are those of $(\Pat_{u_Z} + W)^{\cp}_{\Sym}$. Each
-coefficient of this series is an observable of $u_Z$ in the sense of
-Lemma~\ref{lem:rerouting}: its monomials are the classes of accepted
-interactions over $\Pat + W$, with the patterns of their instances as
-sources, and gluing a derivation into an instance keeps acceptance, degree
-and residual, so the monomials are closed under substitution. Hence the
-weights depend only on $N(u_Z)$. Conversely, the probe
+$(X + W)^{\cp}_{\Sym}$ are those of $(\Pat_{u_Z} + W)^{\cp}_{\Sym}$. In an
+accepted interaction over $\Pat + W$, the links between instances of
+$\Pat$ group these instances into components. Each component, with its own
+links, is a single instance or a derivation of the pattern of its plain
+residual; contracting it to one instance of that pattern leaves a
+\emph{sparse} interaction, in which no link joins two instances of $\Pat$,
+and every sparse interaction comes back by gluing derivations into its
+instances (Lemma~\ref{context:lem-gluing}). So each coefficient of the
+weights is a sum over the classes of sparse interactions, in which each
+instance of $\Pat$ counts with $\hat u_Z$ at its pattern
+(Lemma~\ref{context:lem-sparse}): the weights depend only on $\hat u_Z$.
+Conversely, the probe
 \begin{leftdisplay}
   W_K &:= \sum_{(f, s)} \bigl[f^{\bar s}(x), m_{f,s}(x)\bigr],\\
   m_{f,s}(t) &:= f(\varepsilon_s, t),
@@ -1051,7 +1062,8 @@ list of the $(m_{f_i,s_i}(t_i) \mid m_{f_i,s_i}(x))$. The coefficient of
 the weights of $(X + W_K)^{\cp}_{\Sym}$ at $z^{n+k} M(K)$ is then
 $\hat u_Z(n, K)$, and that of $X^{\cp}_{\Sym}$ at $z^n \emptyconf$ is
 $\hat u_Z(n, \emptyconf)$; patterns with a literal on $H$ have
-$\hat u_Z = 0$. Theorem~\ref{thm:masking}(2) concludes.
+$\hat u_Z = 0$. This gives (1), with no finiteness, and
+Theorem~\ref{thm:masking}(2) turns it into (2).
 
 Two cases need no masking: when no pattern has a derivation of positive
 weight, and when none has one of weight $\infty$. Then $N(u_Z) = u_Z$, and
@@ -1116,8 +1128,50 @@ group isomorphic to $\Aut(\Gamma)$; these are pairwise not isomorphic. So
 the coefficient to which $\Gamma$ contributes is $\infty$ on both sides,
 and $X \simeq^{H,\cp}_\mu Y$, although the series differ at $z^2 E$. Here
 the pattern $(2, E)$ has infinitely many derivations of weight $1$, and
-the residual programmes are not locally finite.
+the residual programmes are not locally finite; their transforms agree,
+as Theorem~\ref{thm:full-weights}(1) requires, both being $\infty$ at
+$(2, E)$.
 \end{example}
+
+Without local finiteness the normal form also fails the other way: equal
+normal forms need not give equal weights, and a transform need not have a
+least function below it.
+
+\begin{example}[A chain]\label{context:ex-chain}
+Let $H := \emptyset$, and for $k \ge 1$ let $L_k$ be the list of $k$
+literals $\sy h^+(\sy c)$ followed by $k$ literals $\sy h^-(\sy c)$. For a
+set $S$ of positive integers, let $X_S$ be the programme with one index for
+each $k \in S$, with the list $L_k$ labelled by itself, the weight
+$\infty$, the degree $1$ and the trivial group, and with its expressions as
+obligations. Nothing links on $\emptyset$, so $X_S$ is its own residual
+programme, with $u_{X_S}(1, L_k) = \infty$ for $k \in S$ and the value $0$
+at every other pattern. A link joins an $\sy h^+(\sy c)$ to an
+$\sy h^-(\sy c)$, so the plain residuals of the interactions over
+$\Pat_{u_{X_S}}$ of positive weight are the lists $L_m$, $m \ge 0$, with
+$L_0 := \emptyconf$. Let $S$ be infinite, $n \ge 1$ and $m \ge 0$, and
+take $k \in S$ with $k > m + n$: $n$ instances of $(1, L_k)$, with
+$nk - m$ links of which $n - 1$ join them in a path, form a derivation of
+$(n, L_m)$ of weight $\infty$. So $\hat u_{X_S}$ is $\infty$ at the
+patterns $(n, L_m)$ and $0$ elsewhere, whatever the infinite set $S$, and by
+Theorem~\ref{thm:full-weights}(1) all these $X_S$ have the same weights
+beside every context.
+\begin{enumerate}
+\item Let $S$ be the set of all positive integers. Each pattern
+  $(1, L_k)$ has a derivation of weight $\infty$, one instance of
+  $(1, L_{k+1})$ with one link, so it is masked, and
+  $N(u_{X_S}) = 0$, the normal form of the empty programme. Yet the
+  empty context reads $\hat u_{X_S}(1, \emptyconf) = \infty$ for $X_S$ and
+  $0$ for the empty programme.
+\item No function $w$ with the transform $\hat u_{X_S}$ lies below all
+  the others. If $w \dle u_{X_{S'}}$ for every infinite $S'$, then $w$
+  vanishes at each $(1, L_k)$, taking $S'$ without $k$, so $w = 0$, whose
+  transform is $0$.
+\end{enumerate}
+So Theorem~\ref{thm:masking}(3) has no counterpart without local
+finiteness, and the transform, not a normal form, is the invariant of
+Theorem~\ref{thm:full-weights}(1).
+\end{example}
+% status: by hand, proof in the paper
 
 \paragraph{Under structural maximality.}
 Without completeness the labels no longer drop out, since a context
@@ -1186,8 +1240,127 @@ $[\sy h^+(\sy a)] + [\sy h^-(x), \sy f^+(x)]$ have the same $R$ and the
 same series with public labels replaced by values, and the empty context
 separates them (Appendix~\ref{context:app-sm-weights}). The last two
 clauses of $Y$, and those of $G$, take part in no accepted interaction:
-they only add obligations. The exact invariant under structural
-maximality is open.
+they only add obligations.
+
+The first witness shows what decides. Its unstarred label
+$\sy f^+(x, \sy b)$ generalises the value $\sy f^+(\sy a, \sy b)$ of the
+starred position. That position is always linked, to an occurrence of the
+context whose label, an obligation of the context, is complementary to
+$\sy f^+(\sy a, \sy b)$, hence to $\sy f^+(x, \sy b)$; so the unstarred
+position is then required too, and linked, and its label never shows. In
+the second witness no position is starred, and nothing forces the label
+$\sy f^+(x)$ to be linked.
+
+\begin{definition}[Forced positions]\label{context:def-forced}
+In this setting, let $K$ be a labelled list of $Z$, or the residual of an
+interaction over $Z$, whose positions are then public or starred as the
+positions of $Z$ they come from; let $v_r$ be the value and $\ell_r$ the
+label at each position $r$. A public position $r$ is
+\emph{justified} by a position $s$ when $\ell_r$ generalises $v_s$. The
+\emph{forced set} $F_K$ is the least set of positions of $K$ that contains
+the starred positions and every public position justified by one of its
+members. The other positions, which are the public positions outside
+$F_K$, the positions labelled on $H$ and the plain terms, are \emph{free}.
+Two labelled lists $K$ and $K'$ are \emph{forced-equivalent} when a
+bijection of their positions carries the values by one renaming, $F_K$
+onto $F_{K'}$, and the label at each free position to a renaming of the
+label at its image. Let $\mu^F(Z)$ be $\mu(Z)$ with each labelled
+configuration replaced by its class, degrees kept. For $V$, starred
+positions and forced sets are read with $R_Y$.
+\end{definition}
+
+A morphism of $\Rc$ is a forced equivalence, since renamings keep
+generalisation and $R_X$ is closed under renaming; so $\mu^F(Z)$ is well
+defined. An $R_X$-equivalence is one too, since it carries starred
+positions to starred positions and renames the other labels; and on
+saturated lists the two notions agree, every public position being then
+starred. So, when $R_X = R_Y$, $\mu_\star(Z) = \mu_\star(V)$ gives
+$\mu^F(Z) = \mu^F(V)$. The forced positions are those that a context
+cannot leave unlinked.
+
+\begin{proposition}[Forced positions are always linked]%
+\label{context:prop-forced}
+In this setting, let $W$ be a context for $H$.
+\begin{enumerate}
+\item Every interaction over $Z + W$ accepted on $\Sym$ links, at each of
+  its instances of $Z$, every position in the forced set of its list.
+\item If infinitely many symbols outside $H$ occur in no value and no
+  label of $Z$, then, for every object $x$ of $Z$ and every free public
+  position $r$ of its list, some plain context $T$ for $H$ and some
+  interaction over $Z + T$ accepted on $\Sym$, whose only instance of $Z$
+  is an instance of $x$, leave $r$ unlinked.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{theorem}[Weights under structural maximality]%
+\label{context:thm-sm-weights}
+In this setting:
+\begin{enumerate}
+\item If $R_X = R_Y$ and $\mu^F(Z) = \mu^F(V)$, then $X \simeq^H_\mu Y$.
+\item Suppose that infinitely many symbols outside $H$ occur in neither
+  $X$ nor $Y$, and that $Z$ and $V$ have finite weights and finitely many
+  classes in each degree. Then $X \simeq^H_\mu Y$ if and only if
+  $R_X = R_Y$ and $\mu^F(Z) = \mu^F(V)$; and both hold as soon as
+  $(X + T)_{\Sym}$ and $(Y + T)_{\Sym}$ have the same weights for every
+  plain context $T$ for $H$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Part (1) contains Proposition~\ref{context:prop-sm-weights}(1), and it
+reads the first witness: there both residual lists of degree $2$ have
+both positions forced, and the same values, so $\mu^F(Z) = \mu^F(V)$. Part
+(2) needs no hypothesis on complementary values, unlike
+Proposition~\ref{context:prop-sm-weights}(2). The proofs are in
+Appendix~\ref{context:app-sm-weights}. For (1), forced positions are linked
+on both sides, by Proposition~\ref{context:prop-forced}(1), and for
+solvable interactions admissibility reads only the values; so moving the
+links along forced equivalences keeps acceptance, and the orbit counting
+of Theorem~\ref{thm:weights}(2) applies. For (2), the plain probe of a
+forced form caps the forced positions of one instance by ground literals,
+complementary to its values with their variables replaced by distinct
+unused symbols, each with a marker. Beside it, the weight over the markers
+and the free positions is a sum over the forced forms of the residuals of
+connected interactions over $Z$, each at least as general as the probed
+form, with a positive coefficient at that form itself; inverting this
+triangular system in each degree, and then the classes with links by
+induction on the degree, gives $\mu^F(Z)$. Distinct unused symbols are
+needed here, and not distinct terms built on one of them, since a label
+can generalise a ground instance of a value without generalising the
+value: $\sy f^+((x, y))$ generalises $\sy f^+(\sy u(\nil))$, which is
+$\sy f^+((\sy u, \nil))$, but not $\sy f^+(x)$. Both finiteness
+hypotheses are needed, by every invariant of this kind.
+
+\begin{proposition}[Finiteness is needed]\label{context:prop-sm-limits}
+Let $\Sym$ be infinite. For each set of literals $R$ and each degree $n$,
+let $\sim_{R,n}$ be an equivalence relation on labelled configurations,
+and let $\mu(Z)/{\sim}$ be the family of the sums of the coefficients of
+$\mu(Z)$ at the $z^n K$ over the classes of $\sim_{R_X,n}$. Then the pair
+$(R_X, \mu(Z)/{\sim})$ does not decide $\simeq^H_\mu$, neither on the
+modules that satisfy the hypotheses of
+Theorem~\ref{context:thm-sm-weights}(2) except that their weights may be
+$\infty$, nor on those that satisfy them except that a degree may have
+infinitely many classes: each of these two classes contains modules with
+the same pair that are not equivalent, or equivalent modules with
+different pairs.
+\end{proposition}
+% status: by hand, proof in the paper
+
+For the first class, take $H := \emptyset$, the obligations
+$\sy f^+(\sy a, y)$, $\sy f^+(x, \sy b)$ and $\sy f^-(\sy a, \sy c)$
+throughout, and the programmes $T$ and $K$ with one index of weight $1$,
+over $[(\sy f^+(\sy a, \sy b) \mid \sy f^+(\sy a, y))]$, whose position is
+starred, and over $[(\sy f^+(\sy a, \sy b) \mid \sy f^+(x, \sy b))]$,
+whose position is free; let $\infty K$ be $K$ with the weight $\infty$.
+Then $T + \infty K \simeq^{\emptyset}_\mu \infty K$, since an instance of
+$T$ can always be replaced by one of $K$, while the empty context
+separates $T$ from $K$. For the second, the programmes of
+Example~\ref{context:ex-one-degree} serve under structural maximality. So, under structural maximality, the weights are known exactly
+when the residual programmes have finite weights and finitely many classes
+in each degree, given infinitely many unused symbols. Beyond these, the
+exact invariant is open, and it is not of this kind; whether fewer unused
+symbols suffice is open too.
 
 % ---------------------------------------------------------------------------
 \subsection{Counts}\label{sec:characters}
@@ -1623,8 +1796,8 @@ cycle type $\lambda$, or more cycles than $\lambda$ has parts; so, by
 induction on $d$ minus the number of parts of $\lambda$, these numbers
 determine the character, and with it the Gassmann class.
 
-Under completeness, on clauses of literals with one sign for each symbol,
-contexts see exactly the character, once labels are forgotten. We write
+Under completeness, on clauses of literals, contexts see exactly the
+character, once labels are forgotten. We write
 $X \simeq^{H,\cp}_\# Y$ when $(X + W)^{\cp}_{\Sym}$ and
 $(Y + W)^{\cp}_{\Sym}$ have the same counts, refined by degree, for every
 programme $W$ free of $H$. With $K^{\mathrm{v}}$ and $Z^{\mathrm{v}}$ as in
@@ -1636,35 +1809,88 @@ value is an instance of its label (\textup{(W1)} of
 Definition~\ref{def:labelled}), its labels are then literals with the same
 symbols and signs.
 
+Plain contexts have no groups, and when values may be plain terms,
+contexts see less than the character. A subgroup of $\Aut_{\Rc}(K)$ is
+\emph{semiregular} when only its identity fixes a position of $K$; we say
+that a programme has semiregular framed images when all the framed images
+of its classes (Lemma~\ref{lem:cosets}) are semiregular. For a labelled
+list $K$, let $K^\ell$ be the set of its positions whose values are
+literals. For a set $S$ of positions of $K$, let $\Aut_{\Rc}(K)_S$ be the
+group of the automorphisms of $K$ that map $S$ onto itself, $N_S$ its
+normal subgroup of those that fix every position of $S$, and
+$H_S := \Aut_{\Rc}(K)_S/N_S$, which acts on $S$. When every automorphism
+maps $S$ onto itself, as for $K^\ell$, $\Aut_{\Rc}(K)_S = \Aut_{\Rc}(K)$.
+The \emph{character at $S$} is
+\begin{leftdisplay}
+  \chi N_X(n, K, S; y) := \frac{1}{|N_S|} \sum_{u \in N_S}
+    \chi_X(n, K; \hat y u),
+\end{leftdisplay}
+for $y \in H_S$ with a representative $\hat y$: the number of orbits of
+$N_S$ on the framed fibre that $y$ fixes. At the set of all positions it is
+$\chi_X$; at the empty set, the number of classes of degree $n$ over $K$.
+For a programme $Z$, let $Z'$ be $Z$ with the label of each position whose
+value is a literal replaced by that value, and these values added to its
+obligations; when all the values are literals, $Z' = Z^{\mathrm{v}}$.
+
 \begin{theorem}[Full abstraction for counts]\label{thm:full-counts}
-Let $X$ and $Y$ be modules with private symbols $H$ such that $X^{\cp}_H$
-and $Y^{\cp}_H$ are finite in each degree, as they are when $X$ and $Y$ are
-(Corollary~\ref{cor:characters-executions}), and the labelled lists of
-$X^{\cp}_H$ and $Y^{\cp}_H$ together form a one-sided literal family.
+Let $X$ and $Y$ be modules with private symbols $H$ such that
+$Z := X^{\cp}_H$ and $V := Y^{\cp}_H$ are finite in each degree, as they
+are when $X$ and $Y$ are (Corollary~\ref{cor:characters-executions}).
 \begin{enumerate}
-\item $X \simeq^{H,\cp}_\# Y$ if and only if $X^{\cp}_H$ and $Y^{\cp}_H$
-  have the same character with labels forgotten.
-\item If the values of these labelled lists are moreover ground, and
-  infinitely many symbols outside $H$ occur in none of them, the same holds
-  with plain contexts in place of programmes free of $H$.
+\item If the values of $Z$ and $V$ are literals, then
+  $X \simeq^{H,\cp}_\# Y$ if and only if $Z$ and $V$ have the same
+  character with labels forgotten.
+\item If these values are moreover ground, and infinitely many symbols
+  outside $H$ occur in no labelled list of $Z$ or $V$, the same holds with
+  plain contexts in place of programmes free of $H$.
+\item Suppose that the values of $Z$ and $V$ are literals or plain terms,
+  that $Z$ and $V$ have semiregular framed images, and that two symbols
+  $\sy b$ and $\sy c$ outside $H$ occur in no labelled list of $Z$ or $V$.
+  Then the following are equivalent: $X \simeq^{H,\cp}_\# Y$;
+  $(X + T)^{\cp}_{\Sym}$ and $(Y + T)^{\cp}_{\Sym}$ have the same counts,
+  refined by degree, for every plain context $T$ for $H$; and
+  $\chi N_{Z'}(n, K, K^\ell; y) = \chi N_{V'}(n, K, K^\ell; y)$ for all
+  $n$, $K$ and $y$. When the values are literals, the symbol $\sy c$ is
+  not needed, and the last condition says that $Z$ and $V$ have the same
+  character with labels forgotten.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
 
-The proof (Appendix~\ref{context:app-full-counts}) has three steps. Under
-completeness the labels decide nothing once the values are literals
-(Lemma~\ref{context:lem-labels}), so the residual programmes may be read
-with labels forgotten. Equal characters then give equal counts, by
-Corollary~\ref{cor:factoring}(2). Conversely, the classes beside a
-\emph{probe} read the character. The probe $T^{K,C}$ has one clause, made
-of the literals of $K$ with their signs changed and a term $\sy m(t)$
-beside each, with a cyclic group $C$ of automorphisms of $K$. Beside an
-object of degree $n$ over $K$, its classes over the terms are the orbits
-of $C$ on the framed fibre, and the other classes over the terms are fixed
-by the character in lower degrees or over more general lists; so it reads
-the sum $\sum_{y \in C} \chi(y)$, and these sums, for all cyclic subgroups
-$C$, determine $\chi$ by induction on $|C|$. For (2), the wheels of
-Theorem~\ref{thm:wheels} play the part of the probes.
+Plain modules have semiregular framed images: an automorphism of a class
+of their execution that fixes a position of its residual fixes the instance
+of that position, hence is the identity (Lemma~\ref{lem:rigidity},
+Step~1). So, for plain modules under completeness whose residual values are
+literals, plain contexts see everything that contexts see of the counts, as
+soon as one public symbol occurs in no residual.
+
+The proof (Appendix~\ref{context:app-full-counts}) follows one plan for
+the three parts. Under completeness the labels at literal positions decide
+nothing (Lemma~\ref{context:lem-labels}), and equal characters give equal
+counts (Corollary~\ref{cor:factoring}(2)). Conversely, a \emph{probe} reads
+the character. The probe $T^{K,C}$ has one clause, made of the literals of
+$K$ with their signs changed and a term $\sy m(t)$ beside each, with a
+cyclic group $C$ of automorphisms of $K$; for (2) and (3), where contexts
+are plain, wheels as in Theorem~\ref{thm:wheels} replace it. Two kinds of
+links blur the reading: two literals of the probe may link to each other,
+when $K$ has a \emph{cancelling} pair $f^+(t), f^-(t)$, and an instance of
+the module may link to itself. The \emph{contracted fibre} $E_Z(n, L)$
+counts both: its elements are the classes of the objects $x$ of degree $n$
+with a set of links between positions of their own lists and a bijection
+from the other positions onto those of $L$, under which the literals of $L$
+are an instance of those of the list of $x$ contracted along the links, and
+its plain terms are those of $x$, up to renaming. Beside the probe, the
+classes over the terms count the orbits of $C$ on the contracted fibres of
+$K$ and of $K$ without cancelling pairs, up to the classes with several
+instances of the module, which lower degrees determine; so an induction
+upwards on the number of literal positions of $L$ recovers the characters
+of the contracted fibres. A contracted fibre is the framed fibre
+of $L$ together with framed fibres of longer or more general lists, read
+through their contractions, so an induction downwards recovers $\chi$. In
+(3), wheels read only the elements whose groups are semiregular, at which
+alone the character can be nonzero; and plain terms are never linked, so
+the counts see frames only on the literal positions
+(Lemma~\ref{context:lem-linked}).
 
 The labels must be forgotten. With $H := \{\sy h\}$, the residual
 programmes under completeness of $[\sy h^+(\sy a)] + [\sy h^-(x),
@@ -1673,10 +1899,12 @@ have one class each, of degree $2$ with a trivial group, over
 $[(\sy f^+(\sy a) \mid \sy f^+(x))]$ and over
 $[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$. These lists are not variants, so
 the characters differ; with labels forgotten they agree, and the theorem
-gives the two modules the same counts beside every context. The values must
-be literals: with plain terms as values, contexts see less than the
-character (Remark~\ref{rem:terms}, in
-Appendix~\ref{context:app-identifications}).
+gives the two modules the same counts beside every context. In (1) the
+values must be literals: with plain terms as values, contexts see less than
+the character (Remark~\ref{rem:terms}, in
+Appendix~\ref{context:app-identifications}), and, by (3), exactly its
+average over the automorphisms that fix the literal positions when the
+framed images are semiregular.
 
 % ---------------------------------------------------------------------------
 \subsection{Counts and weights together}\label{sec:needs}

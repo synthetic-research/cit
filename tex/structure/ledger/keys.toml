@@ -733,3 +733,33 @@ label = "one-partner:exp-small"
 
 [STR-243]
 label = "one-partner:rigid"
+
+[STR-250]
+label = "context:ex-chain"
+
+[STR-251]
+label = "context:def-forced"
+
+[STR-252]
+label = "context:prop-forced"
+
+[STR-253]
+label = "context:thm-sm-weights"
+
+[STR-254]
+label = "context:prop-sm-limits"
+
+[STR-255]
+label = "context:lem-sparse"
+
+[STR-256]
+label = "context:lem-forced"
+
+[STR-257]
+label = "context:lem-linked"
+
+[STR-258]
+label = "context:lem-contracted"
+
+[STR-259]
+label = "context:lem-readings"

@@ -393,8 +393,10 @@
     "lem:stellar-system",
     "prop:staging-witnesses",
     "thm:full-weights",
+    "context:thm-sm-weights",
     "prop:inclusion",
     "context:lem-gluing",
+    "context:lem-sparse",
     "rem:B2prime"
    ],
    "fingerprint": "f59393e81228f830",
@@ -457,12 +459,15 @@
     "cor:exposed",
     "prop:obligations-equivalent",
     "thm:forgetting",
+    "context:prop-sm-limits",
     "prop:inclusion",
     "plain:values-decide",
     "thm:C0",
     "thm:caps",
     "context:lem-labels",
     "context:lem-gluing",
+    "context:lem-sparse",
+    "context:lem-forced",
     "ex:invisible-label",
     "prop:redundancy",
     "rem:B2prime",
@@ -536,7 +541,8 @@
    "cited_by": [
     "lem:stellar-system",
     "staging:rem:pairs",
-    "context:lem-gluing"
+    "context:lem-gluing",
+    "context:lem-sparse"
    ],
    "fingerprint": "62917c6891473134",
    "proof_fingerprint": "91d0449414fcba36",
@@ -3626,7 +3632,8 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "thm:counts-compose"
+    "thm:counts-compose",
+    "context:lem-sparse"
    ],
    "fingerprint": "b68c5774d314f330",
    "proof_fingerprint": "88c138db47abd565",
@@ -4019,6 +4026,7 @@
     "cor:tests",
     "thm:full-weights",
     "context:prop-sm-weights",
+    "context:thm-sm-weights",
     "thm:gassmann",
     "cor:weighted-laws",
     "ex:redistributed-weights",
@@ -4253,8 +4261,7 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "thm:masking",
-    "thm:full-weights"
+    "thm:masking"
    ],
    "fingerprint": "e9ea402b97210d63",
    "proof_fingerprint": "53e35cb873bc5cd2",
@@ -4288,7 +4295,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "thm:full-weights"
+    "thm:full-weights",
+    "context:ex-chain"
    ],
    "fingerprint": "6de652b1e2514e17",
    "proof_fingerprint": "f6074eaf7aa00a6b",
@@ -4327,8 +4335,8 @@
    "title": "Full abstraction for weights",
    "label": "thm:full-weights",
    "file": "sections/s6-context.tex",
-   "line": 1017,
-   "end_line": 1028,
+   "line": 1019,
+   "end_line": 1034,
    "section": "6.3",
    "section_title": "Full abstraction for weights",
    "status_class": "by hand",
@@ -4337,24 +4345,26 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 824,
-     "end_line": 913
+     "line": 927,
+     "end_line": 1003
     }
    ],
    "cites": [
     "lem:A2",
     "context:lem-labels",
     "thm:weights",
-    "context:lem-gluing",
-    "lem:rerouting",
+    "context:lem-sparse",
     "fact:staged-unification",
     "thm:masking"
    ],
    "cites_sections": [],
-   "cited_by": [],
-   "fingerprint": "879b06841ffce5b8",
-   "proof_fingerprint": "7a74724d97f9c933",
-   "statement": "Let $X$ and $Y$ be modules with private symbols $H$ whose residual\nprogrammes $Z$ and $V$ under completeness have literal values and are\nlocally finite. Then\n\\begin{leftdisplay}\n  X \\simeq^{H,\\cp}_\\mu Y \\iff N(u_Z) = N(u_V).\n\\end{leftdisplay}\nSo the contexts free of $H$ see, of the weights, exactly the weight series\nof the residual programme with labels forgotten, up to masking. Plain\ncontexts suffice: the empty programme, and one plain programme $W_K$ for\neach nonempty configuration $K$ of literals not on $H$.",
+   "cited_by": [
+    "context:ex-one-degree",
+    "context:ex-chain"
+   ],
+   "fingerprint": "d3b68540691958ad",
+   "proof_fingerprint": "12146f64c600e498",
+   "statement": "Let $X$ and $Y$ be modules with private symbols $H$ whose residual\nprogrammes $Z$ and $V$ under completeness have literal values.\n\\begin{enumerate}\n\\item $X \\simeq^{H,\\cp}_\\mu Y$ if and only if $\\hat u_Z = \\hat u_V$.\n\\item If $Z$ and $V$ are locally finite, then\n  \\begin{leftdisplay}\n    X \\simeq^{H,\\cp}_\\mu Y \\iff N(u_Z) = N(u_V).\n  \\end{leftdisplay}\n\\end{enumerate}\nSo the contexts free of $H$ see, of the weights, exactly the transform of\nthe weight series of the residual programme with labels forgotten, and,\nwhen that series is locally finite, the series itself up to masking. Plain\ncontexts suffice: the empty programme, and one plain programme $W_K$ for\neach nonempty configuration $K$ of literals not on $H$.",
    "checks": []
   },
   {
@@ -4365,8 +4375,8 @@
    "title": "One-sided values",
    "label": "cor:weights-one-sided",
    "file": "sections/s6-context.tex",
-   "line": 1060,
-   "end_line": 1067,
+   "line": 1072,
+   "end_line": 1079,
    "section": "6.3",
    "section_title": "Full abstraction for weights",
    "status_class": "by hand",
@@ -4391,8 +4401,8 @@
    "title": "Finite weights",
    "label": "cor:weights-finite",
    "file": "sections/s6-context.tex",
-   "line": 1070,
-   "end_line": 1075,
+   "line": 1082,
+   "end_line": 1087,
    "section": "6.3",
    "section_title": "Full abstraction for weights",
    "status_class": "by hand",
@@ -4415,8 +4425,8 @@
    "title": "Infinitely many classes in one degree",
    "label": "context:ex-one-degree",
    "file": "sections/s6-context.tex",
-   "line": 1096,
-   "end_line": 1120,
+   "line": 1108,
+   "end_line": 1134,
    "section": "6.3",
    "section_title": "Full abstraction for weights",
    "status_class": "none",
@@ -4424,25 +4434,55 @@
    "lean": [],
    "proofs": [],
    "cites": [
-    "context:ex-masked"
+    "context:ex-masked",
+    "thm:full-weights"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "context:prop-sm-limits"
+   ],
+   "fingerprint": "8e34779609f4243c",
+   "proof_fingerprint": null,
+   "statement": "With $H := \\{\\sy k\\}$ and distinct constants $\\sy c_i$, let\n\\begin{leftdisplay}\n  X &:= \\sum_{i \\in \\mathbb{N}} \\bigl([\\sy f^+(\\sy a), \\sy h^+(\\sy c_i)]\n    + [\\sy h^-(\\sy c_i), \\sy g^+(\\sy b)]\\bigr),\\\\\n  Y &:= X + [\\sy f^+(\\sy a), \\sy k^+] + [\\sy k^-, \\sy g^+(\\sy b)],\n\\end{leftdisplay}\nall of weight $1$. As in Example~\\ref{context:ex-masked}, the residual\nprogramme of $Y$ is that of $X$ with one more class, over\n$E = [\\sy f^+(\\sy a), \\sy g^+(\\sy b)]$, of degree $2$ and weight $1$; all\nweights are finite. Beside a context $W$ free of $\\sy k$, let $\\Gamma$ be\nan accepted interaction over the residual programme of $Y$ and $W$, of\npositive weight, that uses $E$. For each of the infinitely many $i$ such\nthat no instance of $\\Gamma$ comes from a clause of $X$ with $\\sy c_i$,\nreplacing each instance of $E$ by the two clauses with $\\sy c_i$, linked\non $\\sy h$, gives an\naccepted interaction over the residual programme of $X$ and $W$, with the\ndegree, the residual and the weight of $\\Gamma$, and with an automorphism\ngroup isomorphic to $\\Aut(\\Gamma)$; these are pairwise not isomorphic. So\nthe coefficient to which $\\Gamma$ contributes is $\\infty$ on both sides,\nand $X \\simeq^{H,\\cp}_\\mu Y$, although the series differ at $z^2 E$. Here\nthe pattern $(2, E)$ has infinitely many derivations of weight $1$, and\nthe residual programmes are not locally finite; their transforms agree,\nas Theorem~\\ref{thm:full-weights}(1) requires, both being $\\infty$ at\n$(2, E)$.",
+   "checks": []
+  },
+  {
+   "id": "STR-250",
+   "kind": "example",
+   "name": "Example",
+   "number": "6.24",
+   "title": "A chain",
+   "label": "context:ex-chain",
+   "file": "sections/s6-context.tex",
+   "line": 1140,
+   "end_line": 1173,
+   "section": "6.3",
+   "section_title": "Full abstraction for weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "thm:full-weights",
+    "thm:masking"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "808864688eb7ca1e",
+   "fingerprint": "6c3d5b26a50bc17a",
    "proof_fingerprint": null,
-   "statement": "With $H := \\{\\sy k\\}$ and distinct constants $\\sy c_i$, let\n\\begin{leftdisplay}\n  X &:= \\sum_{i \\in \\mathbb{N}} \\bigl([\\sy f^+(\\sy a), \\sy h^+(\\sy c_i)]\n    + [\\sy h^-(\\sy c_i), \\sy g^+(\\sy b)]\\bigr),\\\\\n  Y &:= X + [\\sy f^+(\\sy a), \\sy k^+] + [\\sy k^-, \\sy g^+(\\sy b)],\n\\end{leftdisplay}\nall of weight $1$. As in Example~\\ref{context:ex-masked}, the residual\nprogramme of $Y$ is that of $X$ with one more class, over\n$E = [\\sy f^+(\\sy a), \\sy g^+(\\sy b)]$, of degree $2$ and weight $1$; all\nweights are finite. Beside a context $W$ free of $\\sy k$, let $\\Gamma$ be\nan accepted interaction over the residual programme of $Y$ and $W$, of\npositive weight, that uses $E$. For each of the infinitely many $i$ such\nthat no instance of $\\Gamma$ comes from a clause of $X$ with $\\sy c_i$,\nreplacing each instance of $E$ by the two clauses with $\\sy c_i$, linked\non $\\sy h$, gives an\naccepted interaction over the residual programme of $X$ and $W$, with the\ndegree, the residual and the weight of $\\Gamma$, and with an automorphism\ngroup isomorphic to $\\Aut(\\Gamma)$; these are pairwise not isomorphic. So\nthe coefficient to which $\\Gamma$ contributes is $\\infty$ on both sides,\nand $X \\simeq^{H,\\cp}_\\mu Y$, although the series differ at $z^2 E$. Here\nthe pattern $(2, E)$ has infinitely many derivations of weight $1$, and\nthe residual programmes are not locally finite.",
+   "statement": "Let $H := \\emptyset$, and for $k \\ge 1$ let $L_k$ be the list of $k$\nliterals $\\sy h^+(\\sy c)$ followed by $k$ literals $\\sy h^-(\\sy c)$. For a\nset $S$ of positive integers, let $X_S$ be the programme with one index for\neach $k \\in S$, with the list $L_k$ labelled by itself, the weight\n$\\infty$, the degree $1$ and the trivial group, and with its expressions as\nobligations. Nothing links on $\\emptyset$, so $X_S$ is its own residual\nprogramme, with $u_{X_S}(1, L_k) = \\infty$ for $k \\in S$ and the value $0$\nat every other pattern. A link joins an $\\sy h^+(\\sy c)$ to an\n$\\sy h^-(\\sy c)$, so the plain residuals of the interactions over\n$\\Pat_{u_{X_S}}$ of positive weight are the lists $L_m$, $m \\ge 0$, with\n$L_0 := \\emptyconf$. Let $S$ be infinite, $n \\ge 1$ and $m \\ge 0$, and\ntake $k \\in S$ with $k > m + n$: $n$ instances of $(1, L_k)$, with\n$nk - m$ links of which $n - 1$ join them in a path, form a derivation of\n$(n, L_m)$ of weight $\\infty$. So $\\hat u_{X_S}$ is $\\infty$ at the\npatterns $(n, L_m)$ and $0$ elsewhere, whatever the infinite set $S$, and by\nTheorem~\\ref{thm:full-weights}(1) all these $X_S$ have the same weights\nbeside every context.\n\\begin{enumerate}\n\\item Let $S$ be the set of all positive integers. Each pattern\n  $(1, L_k)$ has a derivation of weight $\\infty$, one instance of\n  $(1, L_{k+1})$ with one link, so it is masked, and\n  $N(u_{X_S}) = 0$, the normal form of the empty programme. Yet the\n  empty context reads $\\hat u_{X_S}(1, \\emptyconf) = \\infty$ for $X_S$ and\n  $0$ for the empty programme.\n\\item No function $w$ with the transform $\\hat u_{X_S}$ lies below all\n  the others. If $w \\dle u_{X_{S'}}$ for every infinite $S'$, then $w$\n  vanishes at each $(1, L_k)$, taking $S'$ without $k$, so $w = 0$, whose\n  transform is $0$.\n\\end{enumerate}\nSo Theorem~\\ref{thm:masking}(3) has no counterpart without local\nfiniteness, and the transform, not a normal form, is the invariant of\nTheorem~\\ref{thm:full-weights}(1).",
    "checks": []
   },
   {
    "id": "STR-124",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "6.24",
+   "number": "6.25",
    "title": "Weights under structural maximality",
    "label": "context:prop-sm-weights",
    "file": "sections/s6-context.tex",
-   "line": 1141,
-   "end_line": 1155,
+   "line": 1195,
+   "end_line": 1209,
    "section": "6.3",
    "section_title": "Full abstraction for weights",
    "status_class": "by hand",
@@ -4451,30 +4491,162 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 962,
-     "end_line": 1062
+     "line": 1052,
+     "end_line": 1152
     }
    ],
    "cites": [
     "thm:weights"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "context:thm-sm-weights"
+   ],
    "fingerprint": "80d0248fcf4009cc",
    "proof_fingerprint": "f5f1863797cde507",
    "statement": "In this setting:\n\\begin{enumerate}\n\\item If $R_X = R_Y$ and $\\mu_\\star(Z) = \\mu_\\star(V)$, then\n  $X \\simeq^H_\\mu Y$.\n\\item Suppose that $X \\simeq^H_\\mu Y$, and that some symbol outside $H$\n  occurs in neither $X$ nor $Y$. Then $R_X = R_Y$; and if no two values of\n  $Z$ are complementary, nor two of $V$, then $\\mu(Z^{\\mathrm{pv}}) =\n  \\mu(V^{\\mathrm{pv}})$.\n\\item Under the hypotheses of (2) on symbols and values, if $Z$ and $V$ are\n  saturated, then $X \\simeq^H_\\mu Y$ if and only if $R_X = R_Y$ and\n  $\\mu_\\star(Z) = \\mu_\\star(V)$.\n\\end{enumerate}",
    "checks": []
   },
   {
+   "id": "STR-251",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "6.26",
+   "title": "Forced positions",
+   "label": "context:def-forced",
+   "file": "sections/s6-context.tex",
+   "line": 1254,
+   "end_line": 1270,
+   "section": "6.3",
+   "section_title": "Full abstraction for weights",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "380f5166f444af07",
+   "proof_fingerprint": null,
+   "statement": "In this setting, let $K$ be a labelled list of $Z$, or the residual of an\ninteraction over $Z$, whose positions are then public or starred as the\npositions of $Z$ they come from; let $v_r$ be the value and $\\ell_r$ the\nlabel at each position $r$. A public position $r$ is\n\\emph{justified} by a position $s$ when $\\ell_r$ generalises $v_s$. The\n\\emph{forced set} $F_K$ is the least set of positions of $K$ that contains\nthe starred positions and every public position justified by one of its\nmembers. The other positions, which are the public positions outside\n$F_K$, the positions labelled on $H$ and the plain terms, are \\emph{free}.\nTwo labelled lists $K$ and $K'$ are \\emph{forced-equivalent} when a\nbijection of their positions carries the values by one renaming, $F_K$\nonto $F_{K'}$, and the label at each free position to a renaming of the\nlabel at its image. Let $\\mu^F(Z)$ be $\\mu(Z)$ with each labelled\nconfiguration replaced by its class, degrees kept. For $V$, starred\npositions and forced sets are read with $R_Y$.",
+   "checks": []
+  },
+  {
+   "id": "STR-252",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "6.27",
+   "title": "Forced positions are always linked",
+   "label": "context:prop-forced",
+   "file": "sections/s6-context.tex",
+   "line": 1281,
+   "end_line": 1293,
+   "section": "6.3",
+   "section_title": "Full abstraction for weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 1266,
+     "end_line": 1292
+    }
+   ],
+   "cites": [
+    "context:lem-forced"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "context:thm-sm-weights"
+   ],
+   "fingerprint": "420dd30a7a998841",
+   "proof_fingerprint": "cd1aafc2d9ebfb82",
+   "statement": "In this setting, let $W$ be a context for $H$.\n\\begin{enumerate}\n\\item Every interaction over $Z + W$ accepted on $\\Sym$ links, at each of\n  its instances of $Z$, every position in the forced set of its list.\n\\item If infinitely many symbols outside $H$ occur in no value and no\n  label of $Z$, then, for every object $x$ of $Z$ and every free public\n  position $r$ of its list, some plain context $T$ for $H$ and some\n  interaction over $Z + T$ accepted on $\\Sym$, whose only instance of $Z$\n  is an instance of $x$, leave $r$ unlinked.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-253",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "6.28",
+   "title": "Weights under structural maximality",
+   "label": "context:thm-sm-weights",
+   "file": "sections/s6-context.tex",
+   "line": 1296,
+   "end_line": 1308,
+   "section": "6.3",
+   "section_title": "Full abstraction for weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 1298,
+     "end_line": 1474
+    }
+   ],
+   "cites": [
+    "context:prop-sm-weights",
+    "context:lem-forced",
+    "fact:staged-unification",
+    "context:prop-forced",
+    "thm:weights"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "context:prop-sm-limits"
+   ],
+   "fingerprint": "adadb0bd051f3a1d",
+   "proof_fingerprint": "e61170c45a6c9283",
+   "statement": "In this setting:\n\\begin{enumerate}\n\\item If $R_X = R_Y$ and $\\mu^F(Z) = \\mu^F(V)$, then $X \\simeq^H_\\mu Y$.\n\\item Suppose that infinitely many symbols outside $H$ occur in neither\n  $X$ nor $Y$, and that $Z$ and $V$ have finite weights and finitely many\n  classes in each degree. Then $X \\simeq^H_\\mu Y$ if and only if\n  $R_X = R_Y$ and $\\mu^F(Z) = \\mu^F(V)$; and both hold as soon as\n  $(X + T)_{\\Sym}$ and $(Y + T)_{\\Sym}$ have the same weights for every\n  plain context $T$ for $H$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-254",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "6.29",
+   "title": "Finiteness is needed",
+   "label": "context:prop-sm-limits",
+   "file": "sections/s6-context.tex",
+   "line": 1335,
+   "end_line": 1347,
+   "section": "6.3",
+   "section_title": "Full abstraction for weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 1476,
+     "end_line": 1522
+    }
+   ],
+   "cites": [
+    "context:thm-sm-weights",
+    "fact:descent",
+    "context:ex-one-degree"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "d9928e0e9a8dea71",
+   "proof_fingerprint": "49a46ed770ea74e5",
+   "statement": "Let $\\Sym$ be infinite. For each set of literals $R$ and each degree $n$,\nlet $\\sim_{R,n}$ be an equivalence relation on labelled configurations,\nand let $\\mu(Z)/{\\sim}$ be the family of the sums of the coefficients of\n$\\mu(Z)$ at the $z^n K$ over the classes of $\\sim_{R_X,n}$. Then the pair\n$(R_X, \\mu(Z)/{\\sim})$ does not decide $\\simeq^H_\\mu$, neither on the\nmodules that satisfy the hypotheses of\nTheorem~\\ref{context:thm-sm-weights}(2) except that their weights may be\n$\\infty$, nor on those that satisfy them except that a degree may have\ninfinitely many classes: each of these two classes contains modules with\nthe same pair that are not equivalent, or equivalent modules with\ndifferent pairs.",
+   "checks": []
+  },
+  {
    "id": "STR-125",
    "kind": "definition",
    "name": "Definition",
-   "number": "6.25",
+   "number": "6.30",
    "title": "Framed fibres and characters",
    "label": "def:character",
    "file": "sections/s6-context.tex",
-   "line": 1219,
-   "end_line": 1236,
+   "line": 1392,
+   "end_line": 1409,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -4497,12 +4669,12 @@
    "id": "STR-126",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "6.26",
+   "number": "6.31",
    "title": null,
    "label": "lem:cosets",
    "file": "sections/s6-context.tex",
-   "line": 1247,
-   "end_line": 1265,
+   "line": 1420,
+   "end_line": 1438,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -4511,8 +4683,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1113,
-     "end_line": 1130
+     "line": 1526,
+     "end_line": 1543
     }
    ],
    "cites": [
@@ -4524,7 +4696,8 @@
     "prop:cycle-types",
     "thm:gassmann",
     "thm:wheels",
-    "lem:inertia"
+    "lem:inertia",
+    "context:lem-linked"
    ],
    "fingerprint": "bb55471553a3e144",
    "proof_fingerprint": "18a5782f35f1849b",
@@ -4535,12 +4708,12 @@
    "id": "STR-127",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "6.27",
+   "number": "6.32",
    "title": "Counts compose",
    "label": "thm:counts-compose",
    "file": "sections/s6-context.tex",
-   "line": 1324,
-   "end_line": 1338,
+   "line": 1497,
+   "end_line": 1511,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -4549,8 +4722,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1221,
-     "end_line": 1345
+     "line": 1634,
+     "end_line": 1758
     }
    ],
    "cites": [
@@ -4572,12 +4745,12 @@
    "id": "STR-128",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "6.28",
+   "number": "6.33",
    "title": "Factoring",
    "label": "cor:factoring",
    "file": "sections/s6-context.tex",
-   "line": 1387,
-   "end_line": 1408,
+   "line": 1560,
+   "end_line": 1581,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -4586,8 +4759,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1417,
-     "end_line": 1453
+     "line": 1890,
+     "end_line": 1926
     }
    ],
    "cites": [
@@ -4602,6 +4775,7 @@
    "cited_by": [
     "thm:gassmann",
     "thm:full-counts",
+    "context:lem-readings",
     "ex:redistributed-weights"
    ],
    "fingerprint": "819abe0d41d9a3af",
@@ -4613,12 +4787,12 @@
    "id": "STR-129",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "6.29",
+   "number": "6.34",
    "title": "Cycle types do not suffice",
    "label": "prop:cycle-types",
    "file": "sections/s6-context.tex",
-   "line": 1427,
-   "end_line": 1461,
+   "line": 1600,
+   "end_line": 1634,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -4627,8 +4801,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1457,
-     "end_line": 1524
+     "line": 1930,
+     "end_line": 1997
     }
    ],
    "cites": [
@@ -4648,12 +4822,12 @@
    "id": "STR-130",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "6.30",
+   "number": "6.35",
    "title": "The Gassmann obstruction",
    "label": "thm:gassmann",
    "file": "sections/s6-context.tex",
-   "line": 1476,
-   "end_line": 1495,
+   "line": 1649,
+   "end_line": 1668,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -4662,8 +4836,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1528,
-     "end_line": 1561
+     "line": 2001,
+     "end_line": 2034
     }
    ],
    "cites": [
@@ -4688,12 +4862,12 @@
    "id": "STR-131",
    "kind": "example",
    "name": "Example",
-   "number": "6.31",
+   "number": "6.36",
    "title": "Sixteen positions",
    "label": "ex:sixteen",
    "file": "sections/s6-context.tex",
-   "line": 1546,
-   "end_line": 1577,
+   "line": 1719,
+   "end_line": 1750,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -4717,12 +4891,12 @@
    "id": "STR-132",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "6.32",
+   "number": "6.37",
    "title": "Wheels",
    "label": "thm:wheels",
    "file": "sections/s6-context.tex",
-   "line": 1593,
-   "end_line": 1610,
+   "line": 1766,
+   "end_line": 1783,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -4731,8 +4905,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1565,
-     "end_line": 1653
+     "line": 2038,
+     "end_line": 2126
     }
    ],
    "cites": [
@@ -4753,12 +4927,12 @@
    "id": "STR-133",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "6.33",
+   "number": "6.38",
    "title": "Full abstraction for counts",
    "label": "thm:full-counts",
    "file": "sections/s6-context.tex",
-   "line": 1639,
-   "end_line": 1651,
+   "line": 1835,
+   "end_line": 1857,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -4767,8 +4941,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1657,
-     "end_line": 1839
+     "line": 2453,
+     "end_line": 2551
     }
    ],
    "cites": [
@@ -4777,27 +4951,31 @@
     "prop:execution-programme",
     "context:lem-labels",
     "cor:factoring",
+    "lem:character-invariance",
+    "context:lem-linked",
+    "context:lem-readings",
+    "context:lem-contracted",
     "thm:wheels"
    ],
    "cites_sections": [],
    "cited_by": [
     "cor:counts-weights"
    ],
-   "fingerprint": "393b2db0b7c97c0a",
-   "proof_fingerprint": "1d2299c10c936684",
-   "statement": "Let $X$ and $Y$ be modules with private symbols $H$ such that $X^{\\cp}_H$\nand $Y^{\\cp}_H$ are finite in each degree, as they are when $X$ and $Y$ are\n(Corollary~\\ref{cor:characters-executions}), and the labelled lists of\n$X^{\\cp}_H$ and $Y^{\\cp}_H$ together form a one-sided literal family.\n\\begin{enumerate}\n\\item $X \\simeq^{H,\\cp}_\\# Y$ if and only if $X^{\\cp}_H$ and $Y^{\\cp}_H$\n  have the same character with labels forgotten.\n\\item If the values of these labelled lists are moreover ground, and\n  infinitely many symbols outside $H$ occur in none of them, the same holds\n  with plain contexts in place of programmes free of $H$.\n\\end{enumerate}",
+   "fingerprint": "908a65c708d7cb85",
+   "proof_fingerprint": "e99a7eecf4e218bf",
+   "statement": "Let $X$ and $Y$ be modules with private symbols $H$ such that\n$Z := X^{\\cp}_H$ and $V := Y^{\\cp}_H$ are finite in each degree, as they\nare when $X$ and $Y$ are (Corollary~\\ref{cor:characters-executions}).\n\\begin{enumerate}\n\\item If the values of $Z$ and $V$ are literals, then\n  $X \\simeq^{H,\\cp}_\\# Y$ if and only if $Z$ and $V$ have the same\n  character with labels forgotten.\n\\item If these values are moreover ground, and infinitely many symbols\n  outside $H$ occur in no labelled list of $Z$ or $V$, the same holds with\n  plain contexts in place of programmes free of $H$.\n\\item Suppose that the values of $Z$ and $V$ are literals or plain terms,\n  that $Z$ and $V$ have semiregular framed images, and that two symbols\n  $\\sy b$ and $\\sy c$ outside $H$ occur in no labelled list of $Z$ or $V$.\n  Then the following are equivalent: $X \\simeq^{H,\\cp}_\\# Y$;\n  $(X + T)^{\\cp}_{\\Sym}$ and $(Y + T)^{\\cp}_{\\Sym}$ have the same counts,\n  refined by degree, for every plain context $T$ for $H$; and\n  $\\chi N_{Z'}(n, K, K^\\ell; y) = \\chi N_{V'}(n, K, K^\\ell; y)$ for all\n  $n$, $K$ and $y$. When the values are literals, the symbol $\\sy c$ is\n  not needed, and the last condition says that $Z$ and $V$ have the same\n  character with labels forgotten.\n\\end{enumerate}",
    "checks": []
   },
   {
    "id": "STR-134",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "6.34",
+   "number": "6.39",
    "title": "Counts and weights together",
    "label": "cor:counts-weights",
    "file": "sections/s6-context.tex",
-   "line": 1688,
-   "end_line": 1693,
+   "line": 1916,
+   "end_line": 1921,
    "section": "6.5",
    "section_title": "Counts and weights together",
    "status_class": "by hand",
@@ -4806,8 +4984,8 @@
    "proofs": [
     {
      "file": "sections/s6-context.tex",
-     "line": 1696,
-     "end_line": 1703
+     "line": 1924,
+     "end_line": 1931
     }
    ],
    "cites": [
@@ -7047,7 +7225,7 @@
     "sec:calculus"
    ],
    "cited_by": [
-    "thm:full-weights"
+    "context:lem-sparse"
    ],
    "fingerprint": "d7cb364f75e14b54",
    "proof_fingerprint": "7dcf8c6238578a8c",
@@ -7055,15 +7233,15 @@
    "checks": []
   },
   {
-   "id": "STR-189",
+   "id": "STR-255",
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.12",
-   "title": null,
-   "label": "lem:inertia",
+   "title": "Sparse decomposition",
+   "label": "context:lem-sparse",
    "file": "sections/app-proofs-context.tex",
-   "line": 1144,
-   "end_line": 1156,
+   "line": 829,
+   "end_line": 842,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7072,8 +7250,81 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1159,
-     "end_line": 1187
+     "line": 845,
+     "end_line": 925
+    }
+   ],
+   "cites": [
+    "fact:descent",
+    "context:lem-gluing",
+    "lem:locality",
+    "fact:staged-unification",
+    "lem:fibred-cardinality"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:full-weights"
+   ],
+   "fingerprint": "02b6af8d5bbbdd60",
+   "proof_fingerprint": "cbc74843e3d49a53",
+   "statement": "Let $u$ be a function from the patterns to $[0, \\infty]$, and $W$ a\nprogramme. For every degree $n$ and every labelled configuration $M$,\n\\begin{leftdisplay}\n  [z^n M]\\, \\mu\\bigl((\\Pat_u + W)^{\\cp}_{\\Sym}\\bigr)\n  = \\sum_{[\\Gamma']} \\frac{w_W(\\Gamma')}{|\\Aut(\\Gamma')|}\n    \\prod_{v} \\hat u(q_v),\n\\end{leftdisplay}\nthe sum running over the classes of the sparse interactions $\\Gamma'$ over\n$\\Pat + W$ accepted on $\\Sym$ under completeness, of degree $n$, with a\nresidual that is a variant of $M$, where $w_W(\\Gamma')$ is the product of\nthe weights of the instances of $W$, and the product over the instances\n$v$ of $\\Pat$, at their patterns $q_v$.",
+   "checks": []
+  },
+  {
+   "id": "STR-256",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.13",
+   "title": "Forced positions",
+   "label": "context:lem-forced",
+   "file": "sections/app-proofs-context.tex",
+   "line": 1206,
+   "end_line": 1222,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 1225,
+     "end_line": 1260
+    }
+   ],
+   "cites": [
+    "fact:descent"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "context:prop-forced",
+    "context:thm-sm-weights"
+   ],
+   "fingerprint": "2c9ac02c7130de3e",
+   "proof_fingerprint": "303ab0291f81d081",
+   "statement": "Let $W$ be free of $H$, and $K$ a labelled list of $Z$.\n\\begin{enumerate}\n\\item In an interaction over $Z + W$ that is admissible on $\\Sym$ and\n  solvable, each link joins two complementary values, and no occurrence of\n  $Z$ labelled on $H$, and no plain term, is linked.\n\\item Let $r \\in F_K$ be unstarred and justified by $s$. In an interaction\n  over $Z + W$ that is admissible on $\\Sym$ and solvable, no occurrence at\n  $s$ of an instance of $K$ is linked to an occurrence of $Z$.\n\\item In an interaction over $Z + W$ accepted on $\\Sym$, every occurrence\n  at a position of $F_K$ of an instance of $K$ is linked.\n\\item Let $C$ be an interaction over $Z$, admissible on $\\Sym$ and\n  solvable. Then $F_{\\res(C)}$ is the least set of positions of $\\res(C)$\n  that contains those lying in the forced sets of their own instances and\n  every public position justified by one of its members.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-189",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.14",
+   "title": null,
+   "label": "lem:inertia",
+   "file": "sections/app-proofs-context.tex",
+   "line": 1557,
+   "end_line": 1569,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 1572,
+     "end_line": 1600
     }
    ],
    "cites": [
@@ -7093,12 +7344,12 @@
    "id": "STR-190",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.13",
+   "number": "A.15",
    "title": null,
    "label": "lem:character-invariance",
    "file": "sections/app-proofs-context.tex",
-   "line": 1191,
-   "end_line": 1200,
+   "line": 1604,
+   "end_line": 1613,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7107,8 +7358,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1203,
-     "end_line": 1217
+     "line": 1616,
+     "end_line": 1630
     }
    ],
    "cites": [
@@ -7117,6 +7368,7 @@
    "cites_sections": [],
    "cited_by": [
     "cor:factoring",
+    "thm:full-counts",
     "cor:characters-executions"
    ],
    "fingerprint": "dc0aa1b8bd83d775",
@@ -7128,12 +7380,12 @@
    "id": "STR-191",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "A.14",
+   "number": "A.16",
    "title": "Characters of executions",
    "label": "cor:characters-executions",
    "file": "sections/app-proofs-context.tex",
-   "line": 1350,
-   "end_line": 1367,
+   "line": 1763,
+   "end_line": 1780,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7142,8 +7394,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1370,
-     "end_line": 1386
+     "line": 1783,
+     "end_line": 1799
     }
    ],
    "cites": [
@@ -7157,7 +7409,8 @@
    "cites_sections": [],
    "cited_by": [
     "cor:factoring",
-    "thm:full-counts"
+    "thm:full-counts",
+    "context:lem-linked"
    ],
    "fingerprint": "de5322a034a48c4b",
    "proof_fingerprint": "5b7b7c98d4541f6f",
@@ -7165,15 +7418,118 @@
    "checks": []
   },
   {
+   "id": "STR-257",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.17",
+   "title": "Linked positions",
+   "label": "context:lem-linked",
+   "file": "sections/app-proofs-context.tex",
+   "line": 1804,
+   "end_line": 1824,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 1827,
+     "end_line": 1852
+    }
+   ],
+   "cites": [
+    "cor:characters-executions",
+    "lem:cosets"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:full-counts",
+    "context:lem-readings"
+   ],
+   "fingerprint": "c3162d0d5887d0b5",
+   "proof_fingerprint": "db6a952b3f9deb3b",
+   "statement": "In the setting of Corollary~\\ref{cor:characters-executions}, let $\\Gamma$\nbe a shape, and, for each instance $v$, $S_v$ the set of the positions of\nits list $K_v$ that are linked in $\\Gamma$. The automorphisms of $\\Gamma$\nthat fix every instance and every linked occurrence form the subgroup\n$\\prod_v N_{S_v}$; let $\\Aut_{\\mathrm{lk}}(\\Gamma)$ be the quotient. Then\nthe number of classes of $\\Int_{A,O}(X)$ of degree $n$ over $K$ is the\ncoefficient of $z^n$ in\n\\begin{leftdisplay}\n  \\sum_{\\Gamma} \\frac{1}{|\\Aut_{\\mathrm{lk}}(\\Gamma)|}\n  \\sum_{(\\phi, g)} \\prod_{(v_1 \\cdots v_l)}\n  \\chi N_X(K_{v_1}, S_{v_1}; g_{v_l} \\cdots g_{v_1})(z^l),\n\\end{leftdisplay}\nwhere $\\Gamma$ runs as in Corollary~\\ref{cor:characters-executions},\n$(\\phi, g)$ over one automorphism of $\\Gamma$ in each element of\n$\\Aut_{\\mathrm{lk}}(\\Gamma)$, the holonomy is read in $H_{S_{v_1}}$, and\n$\\chi N_X(K, S; y) := \\sum_{n} \\chi N_X(n, K, S; y)\\, z^n$. So the counts\nof the executions of $X$ depend on $X$ only through its characters at the\nsets of linked positions, and its obligations; under completeness on\n$\\Sym$ these sets are the sets of literal positions.",
+   "checks": []
+  },
+  {
+   "id": "STR-258",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.18",
+   "title": "Contracted fibres",
+   "label": "context:lem-contracted",
+   "file": "sections/app-proofs-context.tex",
+   "line": 2188,
+   "end_line": 2212,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 2215,
+     "end_line": 2271
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:full-counts"
+   ],
+   "fingerprint": "e514560c3c9bfbf5",
+   "proof_fingerprint": "16292a1715661a8b",
+   "statement": "For a list $K'$, let $J(K', L)$ be the set of the pairs $(N, \\eta)$ of a\nmatching $N$ of $K'$ with solvable equations and an l-map $\\eta$ from\n$(K', N)$ to $L$, and, for $a \\in \\Aut_{\\Rc}(K')$ and $y \\in H_{L^\\ell}$\nwith a representative $\\hat y$,\n\\begin{leftdisplay}\n  j(a, y) := \\frac{1}{|N_{L^\\ell}|}\\, \\#\\{(N, \\eta, u) :\n    (N, \\eta) \\in J(K', L),\\ u \\in N_{L^\\ell},\\ aN = N,\\\n    \\eta a = \\hat y u \\eta\\}.\n\\end{leftdisplay}\n\\begin{enumerate}\n\\item $j(a, y)$ depends only on the image of $a$ in $H_{K'^\\ell}$, and\n  \\begin{leftdisplay}\n    \\chi E_U(n, L; y) = \\sum_{[K']} \\frac{1}{|H_{K'^\\ell}|}\n      \\sum_{a \\in H_{K'^\\ell}} \\chi N_U(n, K', K'^\\ell; a)\\, j(a, y),\n  \\end{leftdisplay}\n  the sum running over the classes of variants $[K']$ of lists.\n\\item $J(K', L)$ is empty unless $|K'^\\tau| = |L^\\tau|$ and either\n  $|K'^\\ell| > |L^\\ell|$, or $|K'^\\ell| = |L^\\ell|$ and $K'^\\ell$ is\n  strictly more general than $L^\\ell$, or $K'$ is a variant of $L$. The\n  term of the class of $L$ is $\\chi N_U(n, L, L^\\ell; y)$.\n\\item If $U$ has semiregular framed images, $\\chi E_U(n, L; y) = 0$ unless\n  the group generated by $y$ acts semiregularly on $L^\\ell$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-259",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.19",
+   "title": "Readings",
+   "label": "context:lem-readings",
+   "file": "sections/app-proofs-context.tex",
+   "line": 2328,
+   "end_line": 2352,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:context}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-context.tex",
+     "line": 2355,
+     "end_line": 2451
+    }
+   ],
+   "cites": [
+    "cor:factoring",
+    "context:lem-linked"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:full-counts"
+   ],
+   "fingerprint": "03d6189d616f60b2",
+   "proof_fingerprint": "856f8eaa48cc0a8b",
+   "statement": "Let $L$ be a list with $L^\\ell$ nonempty, whose literals are not on $H$,\nand $Q$ one of the following contexts, with the target $T$, the degree $d$\nand the group $C$, where the symbols $\\sy b_l$, $\\sy c_l$, $\\sy b$ and\n$\\sy c$ lie outside $H$ and occur neither in $L$ nor in any list of $U$:\n\\begin{enumerate}\n\\item if $L^\\tau$ is empty, the probe $T^{L,C}$, for a cyclic subgroup $C$\n  of $\\Aut_{\\Rc}(L)$, with $T := L^{\\mathrm{m}}$ and $d := 1$;\n\\item if $L$ is ground, the wheel $W^\\lambda_L$, for a conjugacy class\n  $\\lambda$ of $\\Aut_{\\Rc}(L)$, with $T := R_\\lambda$, $d := d_\\lambda$ and\n  $C := \\mathrm{Rot}_\\lambda$;\n\\item the wheel $W^{L,y}$, with $T := T_{L,y}$, $d := h$ and $C := \\langle\n  y \\rangle$.\n\\end{enumerate}\nLet $P(n)$ be the number of the classes of $(U + Q)^{\\cp}_{\\Sym}$ of degree\n$n + d$ over $T$, and $P_{<}(n)$ the number of those whose instances of $U$\nall have degrees less than $n$. Then\n\\begin{leftdisplay}\n  P(n) = P_{<}(n) + \\frac{1}{|C|} \\sum_{c \\in C}\\ \\sum_{D \\in\n    \\mathcal{D}(L),\\ cD = D} \\chi E_U(n, L_D; c|_{L_D}),\n\\end{leftdisplay}\nwhere $c|_{L_D}$ is the element that $c$ induces on $L_D$, and $P_{<}(n)$\nis determined by $Q$ and the characters of $U$ at the sets of literal\npositions in degrees less than $n$.",
+   "checks": []
+  },
+  {
    "id": "STR-192",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.15",
+   "number": "A.20",
    "title": null,
    "label": "rem:terms",
    "file": "sections/app-proofs-context.tex",
-   "line": 1844,
-   "end_line": 1861,
+   "line": 2556,
+   "end_line": 2573,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -7194,12 +7550,12 @@
    "id": "STR-193",
    "kind": "example",
    "name": "Example",
-   "number": "A.16",
+   "number": "A.21",
    "title": "An invisible label",
    "label": "ex:invisible-label",
    "file": "sections/app-proofs-context.tex",
-   "line": 1864,
-   "end_line": 1892,
+   "line": 2576,
+   "end_line": 2604,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -7208,8 +7564,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1894,
-     "end_line": 1930
+     "line": 2606,
+     "end_line": 2642
     }
    ],
    "cites": [
@@ -7229,12 +7585,12 @@
    "id": "STR-194",
    "kind": "example",
    "name": "Example",
-   "number": "A.17",
+   "number": "A.22",
    "title": "Redistributed weights",
    "label": "ex:redistributed-weights",
    "file": "sections/app-proofs-context.tex",
-   "line": 1932,
-   "end_line": 1945,
+   "line": 2644,
+   "end_line": 2657,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -7257,7 +7613,7 @@
    "id": "STR-195",
    "kind": "example",
    "name": "Example",
-   "number": "A.18",
+   "number": "A.23",
    "title": "$\\perp^{\\mathrm{roots}}$ under staging",
    "label": "ex:roots-staging",
    "file": "sections/app-proofs-plain.tex",
@@ -7322,7 +7678,7 @@
    "id": "STR-196",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.19",
+   "number": "A.24",
    "title": "Where every literal has a partner",
    "label": "rem:mll",
    "file": "sections/app-proofs-plain.tex",
@@ -7398,7 +7754,7 @@
    "id": "STR-197",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.20",
+   "number": "A.25",
    "title": "Mechanisms without disagreement",
    "label": "rem:coincidence",
    "file": "sections/app-proofs-plain.tex",
@@ -7430,7 +7786,7 @@
    "id": "STR-198",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.21",
+   "number": "A.26",
    "title": "Redundancy under the hypotheses of the Lean library",
    "label": "prop:redundancy",
    "file": "sections/app-proofs-plain.tex",
@@ -7473,7 +7829,7 @@
    "id": "STR-199",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.22",
+   "number": "A.27",
    "title": "Staging by parts with labels",
    "label": "rem:B2prime",
    "file": "sections/app-proofs-plain.tex",
@@ -7510,7 +7866,7 @@
    "id": "STR-200",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.23",
+   "number": "A.28",
    "title": "Plain residuals",
    "label": "prop:plain-residuals",
    "file": "sections/app-proofs-plain.tex",
@@ -7546,7 +7902,7 @@
    "id": "STR-201",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.24",
+   "number": "A.29",
    "title": "The gadget",
    "label": "prop:gadget",
    "file": "sections/app-proofs-plain.tex",
@@ -7580,7 +7936,7 @@
    "id": "STR-202",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "A.25",
+   "number": "A.30",
    "title": "Plain contexts suffice",
    "label": "cor:plain-contexts",
    "file": "sections/app-proofs-plain.tex",
@@ -7614,7 +7970,7 @@
    "id": "STR-203",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.26",
+   "number": "A.31",
    "title": "Probes",
    "label": "lem:probes",
    "file": "sections/app-proofs-plain.tex",
@@ -7651,7 +8007,7 @@
    "id": "STR-204",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "A.27",
+   "number": "A.32",
    "title": "Counts",
    "label": "thm:C1",
    "file": "sections/app-proofs-plain.tex",
@@ -7690,7 +8046,7 @@
    "id": "STR-205",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "A.28",
+   "number": "A.33",
    "title": "Plain residuals, with or without stubs",
    "label": "thm:C1prime",
    "file": "sections/app-proofs-plain.tex",
@@ -7727,7 +8083,7 @@
    "id": "STR-206",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "A.29",
+   "number": "A.34",
    "title": "Counts without finiteness",
    "label": "thm:C1star",
    "file": "sections/app-proofs-plain.tex",
@@ -7764,7 +8120,7 @@
    "id": "STR-207",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.30",
+   "number": "A.35",
    "title": "One-sided contexts",
    "label": "rem:C2",
    "file": "sections/app-proofs-plain.tex",
@@ -7794,7 +8150,7 @@
    "id": "STR-208",
    "kind": "question",
    "name": "Question",
-   "number": "A.31",
+   "number": "A.36",
    "title": null,
    "label": "q:cycle",
    "file": "sections/app-proofs-plain.tex",
@@ -7818,7 +8174,7 @@
    "id": "STR-209",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.32",
+   "number": "A.37",
    "title": null,
    "label": "prop:variables",
    "file": "sections/app-proofs-plain.tex",
@@ -7850,7 +8206,7 @@
    "id": "STR-210",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.33",
+   "number": "A.38",
    "title": "Explicit forms",
    "label": "prop:explicit-forms",
    "file": "sections/app-proofs-sources.tex",
